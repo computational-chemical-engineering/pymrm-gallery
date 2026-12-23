@@ -579,6 +579,21 @@
       "value": 33.35048359372991,
       "rtol": 0.0001
     },
+    "r4_spread_B8_eps0": {
+      "kind": "value",
+      "value": 0.07397416295193132,
+      "rtol": 0.0001
+    },
+    "r4_spread_B8_eps0p05": {
+      "kind": "value",
+      "value": 0.2838695441005881,
+      "rtol": 0.0001
+    },
+    "r4_spread_ratio_B7_eps0p1": {
+      "kind": "value",
+      "value": 2.9611688418085067,
+      "rtol": 0.0001
+    },
     "r4_ext_spread_n0p5": {
       "kind": "value",
       "value": 0.0003756747735145198,
@@ -1082,6 +1097,11 @@
       "kind": "exact",
       "value": 2
     },
+    "r2_dagger_t2_B3_psi02_local": {
+      "kind": "value",
+      "value": 0.42671555383031334,
+      "rtol": 1e-06
+    },
     "r2_dagger_t3_B4_B01": {
       "kind": "value",
       "value": 682.6035530823497,
@@ -1233,6 +1253,46 @@
       "value": 0.0017830625352461826,
       "rtol": 1e-06
     },
+    "r3_gap1_eps0_B5_min": {
+      "kind": "value",
+      "value": -0.425986033535822,
+      "rtol": 1e-06
+    },
+    "r3_gap1_eps0_B5_max": {
+      "kind": "value",
+      "value": 0.08501087640345872,
+      "rtol": 1e-06
+    },
+    "r3_gap1_eps0_B7_min": {
+      "kind": "value",
+      "value": -0.031047576309501057,
+      "rtol": 1e-06
+    },
+    "r3_gap1_eps0_B7_max": {
+      "kind": "value",
+      "value": 0.12796852828149952,
+      "rtol": 1e-06
+    },
+    "r3_gap1_eps0p1_B7_min": {
+      "kind": "value",
+      "value": -0.8765599867454017,
+      "rtol": 1e-06
+    },
+    "r3_gap1_eps0p1_B7_max": {
+      "kind": "value",
+      "value": -0.6344732789322187,
+      "rtol": 1e-06
+    },
+    "r3_gap1_eps0p1_B10_min": {
+      "kind": "value",
+      "value": -0.27511330204139217,
+      "rtol": 1e-06
+    },
+    "r3_gap1_eps0p1_B10_max": {
+      "kind": "value",
+      "value": 0.06166837821796789,
+      "rtol": 1e-06
+    },
     "r3_gap_eps0p05_B20_min": {
       "kind": "value",
       "value": 0.011586697326270823,
@@ -1262,6 +1322,21 @@
     "r4_t4_n_dagger_match": {
       "kind": "exact",
       "value": 0
+    },
+    "r4_t4_dag_psi_B0_min": {
+      "kind": "value",
+      "value": 0.3835843141284177,
+      "rtol": 0.0001
+    },
+    "r4_t4_dag_psi_B0_max": {
+      "kind": "value",
+      "value": 0.4271222495552624,
+      "rtol": 0.0001
+    },
+    "r4_t4_dag_psi_eps": {
+      "kind": "value",
+      "value": 9635.362723083465,
+      "rtol": 0.0001
     },
     "r4_t4_B7_psi0": {
       "kind": "value",
@@ -1366,6 +1441,49 @@
     "v4_companion_over_finest": [
       "companion solve at psi 1e-6 high",
       "tube inlet theta^i = 0.01, not 0"
+    ],
+    "r4_spread_B8_eps0": [
+      "S* normalised by theta*, not T*"
+    ],
+    "r4_spread_B8_eps0p05": [
+      "S* normalised by theta*, not T*",
+      "h = exp(theta) at eps > 0"
+    ],
+    "r4_spread_ratio_B7_eps0p1": [
+      "S* normalised by theta*, not T*",
+      "h = exp(theta) at eps > 0"
+    ],
+    "r4_t4_n_within": [
+      "S* normalised by theta*, not T*",
+      "every printed number one unit up in its last digit",
+      "Table 4 dagger rows scanned to psi = 0.1 only"
+    ],
+    "r4_t4_n_dagger": [
+      "double daggers read as numbers"
+    ],
+    "r4_t4_n_dagger_match": [
+      "Table 4 dagger rows scanned to psi = 0.1 only"
+    ],
+    "r4_t4_dag_psi_B0_min": [
+      "S* normalised by theta*, not T*"
+    ],
+    "r4_t4_dag_psi_B0_max": [
+      "S* normalised by theta*, not T*"
+    ],
+    "r4_t4_dag_psi_eps": [
+      "S* normalised by theta*, not T*"
+    ],
+    "r4_t4_B7_psi0": [
+      "S* normalised by theta*, not T*",
+      "h = exp(theta) at eps > 0"
+    ],
+    "r4_t4_B7_hu_t4": [
+      "S* normalised by theta*, not T*",
+      "every printed number one unit up in its last digit"
+    ],
+    "r4_t4_B7_hu_t3": [
+      "S* normalised by theta*, not T*",
+      "every printed number one unit up in its last digit"
     ],
     "T_psic_S_psi0": [
       "h = exp(theta) at eps > 0"
@@ -1720,6 +1838,32 @@
       "theta_bar = 2 (gamma -> inf) in eq. 10 at finite gamma",
       "e^-1 for e^-2 in eq. 15"
     ],
+    "r3_gap1_eps0_B5_min": [
+      "e^-1 for e^-2 in eq. 15"
+    ],
+    "r3_gap1_eps0_B5_max": [
+      "e^-1 for e^-2 in eq. 15"
+    ],
+    "r3_gap1_eps0_B7_min": [
+      "e^-1 for e^-2 in eq. 15"
+    ],
+    "r3_gap1_eps0_B7_max": [
+      "e^-1 for e^-2 in eq. 15"
+    ],
+    "r3_gap1_eps0p1_B7_min": [
+      "e^-1 for e^-2 in eq. 15"
+    ],
+    "r3_gap1_eps0p1_B7_max": [
+      "e^-1 for e^-2 in eq. 15"
+    ],
+    "r3_gap1_eps0p1_B10_min": [
+      "theta_bar = 2 (gamma -> inf) in eq. 10 at finite gamma",
+      "e^-1 for e^-2 in eq. 15"
+    ],
+    "r3_gap1_eps0p1_B10_max": [
+      "theta_bar = 2 (gamma -> inf) in eq. 10 at finite gamma",
+      "e^-1 for e^-2 in eq. 15"
+    ],
     "r3_gap_eps0p05_B20_min": [
       "h = exp(theta) at eps > 0",
       "theta_bar = 2 (gamma -> inf) in eq. 10 at finite gamma",
@@ -1729,9 +1873,6 @@
       "h = exp(theta) at eps > 0",
       "theta_bar = 2 (gamma -> inf) in eq. 10 at finite gamma",
       "e^-1 for e^-2 in eq. 15"
-    ],
-    "r4_t4_B7_psi0": [
-      "h = exp(theta) at eps > 0"
     ],
     "v4_order_theta_min": [
       "grid ladder 1.5 apart, labelled 2"
@@ -1911,22 +2052,6 @@
     "r2_miss_Bge20_hu": [
       "every printed number one unit up in its last digit"
     ],
-    "r4_t4_n_within": [
-      "every printed number one unit up in its last digit",
-      "Table 4 dagger rows scanned to psi = 0.1 only"
-    ],
-    "r4_t4_n_dagger": [
-      "double daggers read as numbers"
-    ],
-    "r4_t4_n_dagger_match": [
-      "Table 4 dagger rows scanned to psi = 0.1 only"
-    ],
-    "r4_t4_B7_hu_t4": [
-      "every printed number one unit up in its last digit"
-    ],
-    "r4_t4_B7_hu_t3": [
-      "every printed number one unit up in its last digit"
-    ],
     "r2_miss_t2_B3_B01_band": [
       "flat-peak band at 1e-2, not 1e-3"
     ],
@@ -1997,10 +2122,15 @@
       "double-dagger rows scanned to psi = 100 only"
     ],
     "r2_dagger_t3_B4_B01": [
-      "double-dagger rows at order n = 1.05"
+      "double-dagger rows at order n = 1.05",
+      "double-dagger rows at inlet theta^i = 0.01, not 0"
     ],
     "r2_dagger_t3_B4_psi02": [
-      "double-dagger rows at order n = 1.05"
+      "double-dagger rows at order n = 1.05",
+      "double-dagger rows at inlet theta^i = 0.01, not 0"
+    ],
+    "r2_dagger_t2_B3_psi02_local": [
+      "double-dagger rows at inlet theta^i = 0.01, not 0"
     ],
     "r5_psic_budget": [
       "psi_c re-solved with ODE rtol 1e-6"
@@ -2010,8 +2140,8 @@
     ]
   },
   "rows": {
-    "defined": 25,
-    "recorded": 25
+    "defined": 26,
+    "recorded": 26
   },
   "rows_nan": {
     "T_psic_S_eps": [

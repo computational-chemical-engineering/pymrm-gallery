@@ -3,7 +3,7 @@ fig3_psic,0.617,97,1988,"Fig. 3 box: psi_c from the absolute sensitivity s*, n =
 fig4_psic,0.616,97,1988,"Fig. 4 box: psi_c from the normalised sensitivity S*, same conditions; repeated in the text p. 97"
 fig7_psi,0.616,100,1988,"Fig. 7 legend: the fixed psi at which S* is plotted against B (n = 1, T^i = 1, eps = 0.05)"
 fig7_Bc,20.0,100,1988,"Fig. 7 box: critical B from the maximum of S* over B"
-eq7_const,2.946,93,1988,"constant of eq. 7, psi_c = e^-1 [1 + 2.946 (n/B)^(2/3)] (also in eq. 11, p. 94)"
+eq7_const,2.946,93,1988,"constant of eq. 7, printed psi_c = e^-1 [1 + 2.946 (n/B)]^(2/3) with the exponent outside the bracket (p. 93); read as in eq. 11 (p. 94), e^-1 [1 + 2.946 (n/B)^(2/3)] at eps = 0"
 region_B_p98,7,98,1988,"'B > 7 and eps < 0.1': region of a very sharp sensitivity maximum (p. 98)"
 region_eps_p98,0.1,98,1988,"eps bound of the same region (p. 98)"
 f1b_gamma,20,706,1982,"Fig. 1b: gamma = 20"
