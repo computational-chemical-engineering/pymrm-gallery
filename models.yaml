@@ -7347,7 +7347,7 @@ models:
     title: "Tsotsis et al. (1992): packed-bed catalytic membrane reactor, conversion beyond equilibrium"
     description: >
       Ethane dehydrogenation in a packed bed inside a porous membrane tube. Without the reaction
-      in the membrane wall, the isothermal model of Tsotsis et al. cannot give their curve of
+      in the membrane wall and with the printed feed, the isothermal model of Tsotsis et al. cannot give their curve of
       conversion against residence time, whatever permeance and rate constant one chooses: its
       highest conversion is 10.07 %, the curve reaches 11.14 %. The wall passes every gas, so the
       limit is the equilibrium of feed plus sweep at the shell pressure. Tests printed curves

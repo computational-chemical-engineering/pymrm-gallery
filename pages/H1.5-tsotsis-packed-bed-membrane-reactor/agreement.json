@@ -115,6 +115,16 @@
       "value": 0.3474080562533206,
       "rtol": 1e-06
     },
+    "r1_fit_yH_abs_pct": {
+      "kind": "value",
+      "value": 12.789911905488612,
+      "rtol": 1e-06
+    },
+    "r1_fit_Kmult_abs": {
+      "kind": "value",
+      "value": 0.7493228871056516,
+      "rtol": 1e-06
+    },
     "r1_cap_fit_yH_gauge_pct": {
       "kind": "value",
       "value": 7.7297813876383366,
@@ -127,12 +137,12 @@
     },
     "r1_cap_fit_yH_abs_pct": {
       "kind": "value",
-      "value": 11.518433504332778,
+      "value": 8.635533108994322,
       "rtol": 1e-06
     },
     "r1_cap_fit_Kmult_abs_pct": {
       "kind": "value",
-      "value": 12.251244365729473,
+      "value": 8.354166122081597,
       "rtol": 1e-06
     },
     "r1_m3_gap_pt": {
@@ -279,10 +289,24 @@
       "min_margin": 0.0,
       "note": "count of 29, threshold 1.0"
     },
+    "r2_n_above_ceiling_pk": {
+      "kind": "exact",
+      "value": 11,
+      "margin": 0.10532915705249468,
+      "min_margin": 0.0,
+      "note": "count of 29, threshold 1.0"
+    },
     "r2_n_above_ceiling_abs": {
       "kind": "exact",
       "value": 2,
       "margin": 1.0366843262156191,
+      "min_margin": 0.0,
+      "note": "count of 29, threshold 1.0"
+    },
+    "r2_n_above_ceiling_pk_abs": {
+      "kind": "exact",
+      "value": 3,
+      "margin": 1.0783421250259844,
       "min_margin": 0.0,
       "note": "count of 29, threshold 1.0"
     },
@@ -1085,6 +1109,20 @@
       "dilute feed in the dense rows",
       "Fig. 3a axis shifted one grid interval (2 pt)"
     ],
+    "r1_fit_yH_abs_pct": [
+      "Cp terms dropped from K_p",
+      "dense feed without its H2 co-feed",
+      "absolute pressures in place of gauge",
+      "dilute feed in the dense rows",
+      "Fig. 3a axis shifted one grid interval (2 pt)"
+    ],
+    "r1_fit_Kmult_abs": [
+      "Cp terms dropped from K_p",
+      "dense feed without its H2 co-feed",
+      "absolute pressures in place of gauge",
+      "dilute feed in the dense rows",
+      "Fig. 3a axis shifted one grid interval (2 pt)"
+    ],
     "r1_cap_fit_yH_gauge_pct": [
       "Cp terms dropped from K_p",
       "absolute pressures in place of gauge",
@@ -1217,8 +1255,17 @@
       "dense feed without its H2 co-feed",
       "absolute pressures in place of gauge"
     ],
+    "r2_n_above_ceiling_pk": [
+      "dense feed without its H2 co-feed",
+      "absolute pressures in place of gauge",
+      "Fig. 3a axis shifted one grid interval (2 pt)"
+    ],
     "r2_n_above_ceiling_abs": [
       "Cp terms dropped from K_p",
+      "dense feed without its H2 co-feed",
+      "Fig. 3a axis shifted one grid interval (2 pt)"
+    ],
+    "r2_n_above_ceiling_pk_abs": [
       "dense feed without its H2 co-feed",
       "Fig. 3a axis shifted one grid interval (2 pt)"
     ],

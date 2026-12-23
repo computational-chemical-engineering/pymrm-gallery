@@ -17,7 +17,7 @@
 # %% [markdown]
 # ---
 # title: "Tsotsis et al. (1992): packed-bed catalytic membrane reactor, conversion beyond equilibrium"
-# description: "Without the reaction in the membrane wall, the isothermal packed-bed membrane reactor model of Tsotsis et al. (1992) cannot give their curve of conversion against residence time, whatever permeance and rate constant one chooses: its highest conversion is 10.07 %, the curve reaches 11.14 %. The limit is the equilibrium of feed plus sweep at the shell pressure."
+# description: "Without the reaction in the membrane wall and with the printed feed, the isothermal packed-bed membrane reactor model of Tsotsis et al. (1992) cannot give their curve of conversion against residence time, whatever permeance and rate constant one chooses: its highest conversion is 10.07 %, the curve reaches 11.14 %. The limit is the equilibrium of feed plus sweep at the shell pressure."
 # categories: [sec:H, struct:S7, tier:T1, data:tier4, phase:gas-solid]
 # date: 2026-11-28
 # ---
@@ -27,14 +27,13 @@
 # **Catalog ID:** `H1.5` · **Structures:** `S7` (two coupled plug-flow channels) · **Tier:** T1
 #
 # Tsotsis et al. (1992) plot model curves for ethane dehydrogenation in a packed bed inside a
-# porous membrane tube, but print no rate constants and no permeances. **Without the reaction in
-# the membrane wall and with the printed feed, their equations cannot give the curve of conversion
-# against residence time (Fig. 3b), whatever permeance and rate constant one chooses: the highest
-# conversion of the model is 10.07 %, the curve reaches 11.14 % at 10 s.** The wall passes every gas, so feed
-# and sweep mix, and the equilibrium of that mixture at the shell pressure is the highest conversion
-# that the model can give. The paper does not say whether the pressures of this figure are gauge or
-# absolute; 10.07 % is the higher of the two results. The equilibrium constant comes from tables or
-# from the paper's tube-side equilibrium line.
+# porous membrane tube, but print no rate constants or permeances. **Without the reaction in the
+# membrane wall and with the printed feed, their equations cannot give the curve of conversion
+# against residence time (Fig. 3b), whatever the permeance and rate constant: the model's highest
+# conversion is 10.07 %, the curve reaches 11.14 % at 10 s.** The wall passes every gas, so the limit is
+# the equilibrium of feed plus sweep at the shell pressure. The paper does not say whether its
+# pressures are absolute (used here) or gauge (limit 8.07 %). The
+# equilibrium constant is from tables or the paper's tube-side line.
 #
 # The authors dehydrogenated ethane in a porous alumina membrane tube packed with catalyst,
 # swept argon along the outside, and reported conversions above the equilibrium lines they
@@ -389,6 +388,12 @@ def ceiling(cfg, basis, fig, x, kmult=1.0):
     return 100 * xeq(c.K, c.feed, min(c.PF, c.PP), c.Pr * cfg.mix_pr)
 
 
+def paper_kmult(cfg, basis):
+    """Factor on the tabulated K_p that makes the tube equilibrium the Fig. 3a, 3b Xeq,tube reading."""
+    t3 = np.mean(np.concatenate([series("3a", "xeq_tube", cfg)[1], series("3b", "xeq_tube", cfg)[1]])) / 100
+    return k_of_xeq(t3, dense_feed(cfg), pressures(basis)[0]) / K_of(TK, cfg)
+
+
 def drawn_at(cfg, fig, x, name):
     """A drawn equilibrium line at ``x``: linear between its readings and beyond its first and last ones."""
     xs, ys, _ = series(fig, name, cfg)
@@ -459,9 +464,13 @@ def part_r1(cfg, M):
     km, f_km = bounded_min(lambda m: rms(dense_set(main, feed, m)[0]), 0.5, 2.5)
     M["r1_fit_Kmult"], M["r1_fit_Kmult_rms"] = km, f_km
     # the ceiling of R4 (equilibrium of feed plus sweep at the shell pressure) with either refit
-    for b, tag in ((main, "gauge"), (oth, "abs")):
-        M[f"r1_cap_fit_yH_{tag}_pct"] = 100 * xeq(K, dense_feed(cfg, yH=yH), pressures(b)[1], 1.0)
-        M[f"r1_cap_fit_Kmult_{tag}_pct"] = 100 * xeq(km * K, feed, pressures(b)[1], 1.0)
+    # each fit is made on the reading it is used on
+    yHo, _ = bounded_min(lambda y: rms(dense_set(oth, dense_feed(cfg, yH=y))[0]), 0.0, 0.3)
+    kmo, _ = bounded_min(lambda m: rms(dense_set(oth, feed, m)[0]), 0.3, 2.5)
+    M["r1_fit_yH_abs_pct"], M["r1_fit_Kmult_abs"] = 100 * yHo, kmo
+    for b, tag, y_, m_ in ((main, "gauge", yH, km), (oth, "abs", yHo, kmo)):
+        M[f"r1_cap_fit_yH_{tag}_pct"] = 100 * xeq(K, dense_feed(cfg, yH=y_), pressures(b)[1], 1.0)
+        M[f"r1_cap_fit_Kmult_{tag}_pct"] = 100 * xeq(m_ * K, feed, pressures(b)[1], 1.0)
     # the copies of one line: Xeq,shell in Figs. 3a, 3b against Figs. 2b (at 550 C) and 3c
     s3a, s3b = series("3a", "xeq_shell", cfg)[1], series("3b", "xeq_shell", cfg)[1]
     x2b, y2b, _ = series("2b", "xeq_shell", cfg)
@@ -469,9 +478,8 @@ def part_r1(cfg, M):
     M["r1_m3_gap_pt"] = float(np.mean(np.concatenate([s3a, s3b])) - np.mean(np.concatenate([y2b[x2b == 550], s3c])))
     M["r1_m3_gap_re"] = M["r1_m3_gap_pt"] / max(RE["3a"], RE["3b"], RE["3c"], RE["2b"])
     # the paper's own K: the K whose tube equilibrium is the Fig. 3a, 3b Xeq,tube reading
-    t3 = np.mean(np.concatenate([series("3a", "xeq_tube", cfg)[1], series("3b", "xeq_tube", cfg)[1]])) / 100
     for b in (main, oth):
-        M[f"r1_Kmult_paper_{'gauge' if b == main else 'abs'}"] = k_of_xeq(t3, feed, pressures(b)[0]) / K
+        M[f"r1_Kmult_paper_{'gauge' if b == main else 'abs'}"] = paper_kmult(cfg, b)
     # the plotted model lines against the model's ceiling, tabulated K and the paper's own K
     for b, tag in ((main, "gauge"), (oth, "abs")):
         for ks, m_ in (("", 1.0), ("_pk", M[f"r1_Kmult_paper_{tag}"])):
@@ -531,9 +539,10 @@ def part_r2(cfg, M):
         M[f"r2_n_above_{k}_abs__vals"] = vals
     pts = [(fig, *p) for fig in FIGS for p in zip(*series(fig, "measured", cfg))]
     for b, tag in ((cfg.basis, ""), ("abs", "_abs")):          # out of the model's reach
-        vals = np.array([(y - ceiling(cfg, b, fig, x)) / (2 * e) for fig, x, y, e in pts])
-        M[f"r2_n_above_ceiling{tag}"] = int(np.sum(vals > 1.0))
-        M[f"r2_n_above_ceiling{tag}__vals"] = vals
+        for ks, m_ in (("", 1.0), ("_pk", paper_kmult(cfg, b))):      # tabulated K_p, K_p of the paper's tube-side line
+            vals = np.array([(y - ceiling(cfg, b, fig, x, m_)) / (2 * e) for fig, x, y, e in pts])
+            M[f"r2_n_above_ceiling{ks}{tag}"] = int(np.sum(vals > 1.0))
+            M[f"r2_n_above_ceiling{ks}{tag}__vals"] = vals
     # the ceiling at the lower pressure against Xeq,mix at the shell pressure (Fig. 3c at 1 atm, absolute)
     lo = condition(cfg, "abs", "3c", float(series("3c", "measured", cfg)[0].min()))
     M["r2_ceiling_extra_1atm_pt"] = 100 * (xeq(lo.K, lo.feed, lo.PF, lo.Pr) - xeq(lo.K, lo.feed, lo.PP, lo.Pr))
@@ -993,18 +1002,18 @@ say("At 550 C the tabulated data give $K_p$ = <<K:.5f>> bar and $\\Delta H$ = <<
     pg=M["r1_n_model_above_cap_pk_gauge"], pa=M["r1_n_model_above_cap_pk_abs"], K=M["r1_K_823_bar"], H=M["r1_dH_823_kJ"], n=M["r1_n_2a_lines"], rg=M["r1_rms_2a_gauge"],
     ra=M["r1_rms_2a_abs"], q=M["r1_rms_ratio_2a"], w=M["r1_n_2a_within_2re"], g4=M["r1_rms_4a_gauge"],
     a4=M["r1_rms_4a_abs"], s5g=M["r1_smr_550_gauge_pct"], s5a=M["r1_smr_550_abs_pct"])
-say("The dense-feed lines (Figs. 2b, 3a, 3b, 3c, <<n:d>> readings) lie above what the printed dense feed "
-    "gives: mean residual (computed minus read) <<m:.2f>> points, rms <<r:.2f>> on the gauge reading "
-    "(<<ra:.2f>> absolute; the tube-side lines alone fit better on the absolute reading, <<ta:.2f>> against <<tg:.2f>>, the "
+say("On the gauge reading the dense-feed lines (Figs. 2b, 3a, 3b, 3c, <<n:d>> readings) lie above what the printed dense feed "
+    "gives: mean residual (computed minus read) <<m:.2f>> points, rms <<r:.2f>> "
+    "(<<ra:.2f>> on the absolute reading; the tube-side lines alone fit better on the absolute reading, <<ta:.2f>> against <<tg:.2f>>, the "
     "shell-side lines on the gauge reading, <<sg:.2f>> against <<sa:.2f>>); <<b:d>> of <<n:d>> lie more than two reading errors below the reading. One "
     "parameter lowers the rms either way: an H2 fraction of <<yh:.2f>> % in place of the printed 8.3 % "
     "(rms <<ry:.2f>>), or $K_p$ times <<km:.3f>> (rms <<rk:.2f>>); both are fits, not the authors' inputs, and "
     "the page does not say which input the authors used. The bound of R4 uses the printed feed and is not refitted: "
-    "with these fits, both made on the gauge reading, it would be <<cyg:.2f>> or <<ckg:.2f>> % on the gauge reading and <<cya:.2f>> or <<cka:.2f>> % on the "
-    "absolute one. The 'paper's own' $K_p$, the one whose tube equilibrium is the Fig. 3 Xeq,tube reading, "
+    "with these fits it would be <<cyg:.2f>> or <<ckg:.2f>> % on the gauge reading. The same fits made on the absolute reading "
+    "(H2 fraction <<yha:.2f>> %, or $K_p$ times <<kma:.3f>>) give <<cya:.2f>> or <<cka:.2f>> % there; neither fit lifts the limit to the curve. The 'paper's own' $K_p$, the one whose tube equilibrium is the Fig. 3 Xeq,tube reading, "
     "is <<kp:.3f>> times the tabulated value on the gauge reading and <<kpa:.3f>> on the absolute one.",
     ta=M["r1_rms_dense_tube_abs"], tg=M["r1_rms_dense_tube_gauge"], sg=M["r1_rms_dense_shell_gauge"], sa=M["r1_rms_dense_shell_abs"],
-    cyg=M["r1_cap_fit_yH_gauge_pct"], ckg=M["r1_cap_fit_Kmult_gauge_pct"], cya=M["r1_cap_fit_yH_abs_pct"], cka=M["r1_cap_fit_Kmult_abs_pct"],
+    cyg=M["r1_cap_fit_yH_gauge_pct"], ckg=M["r1_cap_fit_Kmult_gauge_pct"], yha=M["r1_fit_yH_abs_pct"], kma=M["r1_fit_Kmult_abs"], cya=M["r1_cap_fit_yH_abs_pct"], cka=M["r1_cap_fit_Kmult_abs_pct"],
     n=M["r1_n_dense_lines"], m=M["r1_mean_dense_gauge"], r=M["r1_rms_dense_gauge"], ra=M["r1_rms_dense_abs"],
     b=M["r1_n_dense_below"], yh=M["r1_fit_yH_pct"], ry=M["r1_fit_yH_rms"], km=M["r1_fit_Kmult"],
     rk=M["r1_fit_Kmult_rms"], kp=M["r1_Kmult_paper_gauge"], kpa=M["r1_Kmult_paper_abs"])
@@ -1020,18 +1029,18 @@ say("Two printed copies of one line disagree: Xeq,shellside at 550 C, dense feed
 # %%
 say("Of the <<n:d>> measured points of Figs. 2a, 2b, 3a, 3b and 3c, <<s:d>> lie above Xeq,shellside, "
     "<<t:d>> above Xeq,tubeside and <<m:d>> above the sweep-diluted equilibrium Xeq,mix (feed plus sweep "
-    "at the shell pressure, the highest conversion the model of this page reaches for any $\\Pi$ and $Da$, see R4), each by more than "
+    "at the shell pressure, the highest conversion the model of this page reaches with the tabulated $K_p$ for any $\\Pi$ and $Da$, see R4), each by more than "
     "two reading errors, all computed for the printed feeds on the gauge reading. On the absolute reading the "
     "counts are <<sa:d>>, <<ta:d>> and <<ma:d>>. The gauge count above Xeq,mix has its smallest margin "
     "<<mg:.4f>> points from the two-reading-error threshold. The paper says \"already "
     "higher than equilibrium\" of Fig. 2b; counted over all five figures it holds against both lines as "
     "computed, and against Xeq,mix for <<m:d>> of <<n:d>>. Against the lines as drawn in the paper, <<dr:d>> of <<n:d>> "
     "points lie above Xeq,shellside: the point of Fig. 3a at sweep ratio 0.25 (<<dp:.2f>> %) lies below it (<<dl:.2f>> %). "
-    "A point above Xeq,mix is out of the model's reach: <<cg:d>> of <<n:d>> on the gauge reading, <<ca:d>> on the absolute "
-    "one. (At the 1 atm point of Fig. 3c on the absolute reading the tube is just below the shell pressure; the "
+    "A point above this limit is out of the model's reach: with the tabulated $K_p$ <<cg:d>> of <<n:d>> on the gauge reading and <<ca:d>> on the absolute "
+    "one, with the $K_p$ of the paper's own tube-side line <<cgp:d>> and <<cap:d>>. (At the 1 atm point of Fig. 3c on the absolute reading the tube is just below the shell pressure; the "
     "limit there is the equilibrium at the tube pressure, <<ex:.2f>> points higher, and the counts are the same.)",
     dr=M["r2_n_above_shell_drawn"], dp=M["r2_drawn_low_point_pct"], dl=M["r2_drawn_low_line_pct"],
-    cg=M["r2_n_above_ceiling"], ca=M["r2_n_above_ceiling_abs"], ex=M["r2_ceiling_extra_1atm_pt"], n=M["r2_n_symbols"], s=M["r2_n_above_shell"], t=M["r2_n_above_tube"], m=M["r2_n_above_mix"],
+    cg=M["r2_n_above_ceiling"], ca=M["r2_n_above_ceiling_abs"], cgp=M["r2_n_above_ceiling_pk"], cap=M["r2_n_above_ceiling_pk_abs"], ex=M["r2_ceiling_extra_1atm_pt"], n=M["r2_n_symbols"], s=M["r2_n_above_shell"], t=M["r2_n_above_tube"], m=M["r2_n_above_mix"],
     sa=M["r2_n_above_shell_abs"], ta=M["r2_n_above_tube_abs"], ma=M["r2_n_above_mix_abs"], mg=M["r2_mix_min_margin_pt"])
 
 # %% [markdown]
@@ -1212,7 +1221,7 @@ BOUNDS = {
 }
 COUNTS = {"r1_n_2a_within_2re": 1.0, "r1_n_dense_below": 1.0, "r2_n_above_shell": 1.0, "r2_n_above_tube": 1.0,
           "r2_n_above_mix": 1.0, "r2_n_above_shell_abs": 1.0, "r2_n_above_tube_abs": 1.0, "r2_n_above_mix_abs": 1.0, "r3_map_n_rise_with_Da": 0.0, "r4_n_convex_windows": 0.0, "r4_var_n_rise_with_Da": 0.0, "r4_printed_n_d2_pos": 1.0,
-          "r2_n_above_ceiling": 1.0, "r2_n_above_ceiling_abs": 1.0, "r2_n_above_shell_drawn": 1.0, "r1_n_model_above_cap_gauge": 1.0,
+          "r2_n_above_ceiling": 1.0, "r2_n_above_ceiling_abs": 1.0, "r2_n_above_ceiling_pk": 1.0, "r2_n_above_ceiling_pk_abs": 1.0, "r2_n_above_shell_drawn": 1.0, "r1_n_model_above_cap_gauge": 1.0,
           "r1_n_model_above_cap_abs": 1.0, "r1_n_model_above_cap_pk_gauge": 1.0, "r1_n_model_above_cap_pk_abs": 1.0}
 for tag in ("tube", "rx"):
     for lv in ("pr", "pf", "tau"):
