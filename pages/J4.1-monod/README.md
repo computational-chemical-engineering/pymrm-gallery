@@ -30,8 +30,10 @@ run, so
 ```
 
 which for `K_sx φ < 1` is Monod with `μ_m' = μ_m/β`, `K_S' = K_sx φ a/β`. Contois (1959,
-p. 48) already noted that over a growth cycle at a fixed starting nutrient his relation
-reduces to Monod's; the explicit map and what it means for a fit are added here. The sympy
+p. 47) printed this map for continuous cultures, with the feed concentration in place of
+`a`, and found Monod's constant proportional to the feed. On p. 48 he noted that over a
+batch growth cycle at a fixed starting nutrient his relation reduces to Monod's. This page
+applies the map to a batch fit, with the inoculum counted in `a`. The sympy
 residual is exactly zero, and two fits of the two laws land on the same curve, with both
 constants agreeing to better than 1×10⁻³ and the residual RMS to less than 1×10⁻¹⁰ h⁻¹.
 
@@ -45,12 +47,13 @@ rejects at the scatter of this table. With about half the total substrate (`S0 =
 the power is 0.76<!-- claim: run2_half_substrate_power -->, and with nearly the same starting substrate (`S0 = 148`, `X0 = 0.5`) only 0.13<!-- claim: run2_similar_power -->.
 
 **Moser contains Monod at `n = 1`**, so no data can reject Moser in favour of Monod, but
-data can reject Monod when `n` is well away from 1. With a Moser law of `n = 3` as the
+data can reject Monod when `n` is well above 1. With a Moser law of `n = 3` as the
 truth, the closest Monod curve on these seven intervals is 1.62<!-- claim: sep_moser_n3_over_scatter --> times the scatter
 away.
 
 **About one run gives an even chance of rejecting Blackman; Tessier needs six to nine.**
-The number of repeats `N*` at which the expected excess sum of squares equals the 95 %
+This is for a χ² test of one law against the averages of the repeats, 7 intervals minus
+2 constants. The number of repeats `N*` at which the expected excess sum of squares equals the 95 %
 limit is 1.30<!-- claim: Nstar_blackman --> for Blackman and 10.3<!-- claim: Nstar_tessier --> for Tessier. It is a scale, not a sample
 size: at `N*` the χ² test rejects with power 0.73<!-- claim: power_at_Nstar -->. One run already gives
 0.59<!-- claim: power_one_run_blackman --> for Blackman and 0.10<!-- claim: power_one_run_tessier --> for Tessier. An even chance takes 0.82<!-- claim: Nhalf_blackman --> to
@@ -189,7 +192,7 @@ paper. **Its five growth laws are cited to Bailey & Ollis and Shuler & Kargi**,
 and nothing here is attributed to Blackman, Tessier or Moser personally.
 
 **Feed comparison and batch remark** - Contois, D. E., *J. Gen. Microbiol.* **21**,
-40-50 (1959), pp. 46 and 48; the case of `J4.3`.
+40-50 (1959), pp. 46 to 48; the case of `J4.3`.
 
 **Data** - Levenspiel, O., *Chemical Reaction Engineering*, 3rd edn (1999),
 Problem 29.18, book p. 644, read on a 600 ppi native render. Levenspiel
@@ -272,11 +275,11 @@ its own constant-yield material balance first; it is free, and it is sharp.
 ## Corrections
 
 - 2026-12-23: said that no batch experiment separates Contois from Monod and that a
-  chemostat is the experiment to run. That holds for one run. Two batch runs with a
-  different total substrate separate them.
+  chemostat is the experiment to run. That holds for one run. Two batch runs can
+  separate them when their total substrates differ enough.
 - 2026-12-23: said that Moser cannot be separated from Monod by any constant-yield batch
   run, and that Tessier is the one alternative such a run could settle. No data can reject
-  Moser in favour of Monod, but a run can reject Monod when Moser's `n` is well away from 1,
+  Moser in favour of Monod, but a run can reject Monod when Moser's `n` is well above 1,
   and Blackman is easier to settle than Tessier.
 - 2026-12-23: said that `N*` is a half-power point and that one run is not enough for
   Blackman. The power at `N*` is 0.73<!-- claim: power_at_Nstar -->, and one run rejects Blackman with power
@@ -286,5 +289,7 @@ its own constant-yield material balance first; it is free, and it is sharp.
 - 2026-12-23: called the chemostat feed comparison an experiment nobody ran. Contois (1959)
   ran it with another organism.
 - 2026-12-23: said that the exercise instructs the reader to use the printed average
-  substrate. It says only to fit the Monod equation, and the book's own preferred method is
-  the integrated equation.
+  substrate. It says only to fit the Monod equation, and of its two methods for batch data
+  the book prefers the integrated equation.
+- 2026-12-23: said that the source of the pymrm fermenter transplants unchanged into a
+  pellet. It expects both substrate and biomass.

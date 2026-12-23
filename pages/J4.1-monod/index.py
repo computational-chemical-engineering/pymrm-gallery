@@ -219,9 +219,11 @@ print("setup done")
 #    separate Contois from Monod.** Two runs can, because $K_S'$ is proportional to
 #    $a = S_0 + X_0/\varphi$, the total substrate of the run (what is there at the
 #    start plus what the inoculum stands for): Monod's $K_S$ may not change from run
-#    to run, and Contois's $K_S'$ must. Contois (1959, p. 48) already noted that over
-#    a growth cycle at a fixed starting nutrient his relation reduces to Monod's; see
-#    `J4.3`. This page adds the explicit map and what it means for a fit.
+#    to run, and Contois's $K_S'$ must. Contois (1959, p. 47) printed this
+#    map for continuous cultures, with the feed concentration in place of $a$, and found
+#    Monod's constant proportional to the feed. On p. 48 he noted that over a batch
+#    growth cycle at a fixed starting nutrient his relation reduces to Monod's. This
+#    page applies the map to a batch fit, with the inoculum counted in $a$. See `J4.3`.
 # 5. **Tessier is genuinely different.** It has no reparameterisation into Monod, so
 #    a batch run can in principle settle it, as it can Blackman, and the page
 #    computes what that takes.
@@ -401,7 +403,7 @@ print("constants by, and differ by a third of the maximum rate at S = 2 K_S.")
 # the exact average **route B**, and reports both. For Monod route B is
 # the book's own integrated batch equation (eq. 3, p. 631), and of the two ways to
 # find the constants that Levenspiel gives, he calls the integrated one *"probably
-# better, all round"* (p. 633).
+# better, all round"* (p. 633). On the same page he prefers mixed flow data to both.
 
 # %% [markdown]
 # ## The data
@@ -1518,9 +1520,9 @@ for lab, (S0_, X0_), r_ in (("little substrate", SECOND, RUN2), ("similar substr
 # chemostat sets them through the feed and the dilution rate. Rawlings' eq. (10.18)
 # with a Monod law washes out at $D_c = \mu_m S_f/(K_s + S_f)$, which **depends on the
 # feed concentration**. With a Contois law the same balance gives $\mu \to \mu_m$ as
-# $X \to 0$, so $D_c = \mu_m$ **whatever the feed**. Contois (1959, p. 46) made that
-# comparison with *Aerobacter aerogenes* and found the critical rate the same at the two
-# feed concentrations of each pair; see `J4.3`. The two predictions cross, and the crossing point
+# $X \to 0$, so $D_c = \mu_m$ **whatever the feed**. Contois (1959, p. 46) estimated
+# the critical rate of *Aerobacter aerogenes* at two feed concentrations of succinate and
+# at two of ammonium, and found it the same within each pair; see `J4.3`. The two predictions cross, and the crossing point
 # is not arbitrary.
 
 # %%
@@ -2806,27 +2808,30 @@ claims.report();   # the semicolon keeps the notebook from echoing the payload
 # 0.0663 h$^{-1}$, **1.21 times the residual scatter it is then judged against**, and
 # it makes a fitted Moser exponent too large. Integrate the law across the interval
 # instead, as Levenspiel's eq. (3) does for Monod; constant yield makes that a single
-# ODE for any law. `fit_B` on this page does it. It reads the table (`dt`, `Cc0`) and
-# the balance line from the notebook's globals, so set those first.
+# ODE for any law. `fit_B(name, y=...)` on this page does it. Pass your own
+# $\mu_i$ as `y`, because the default is this table's. It reads `dt`, `Cc0`, `NOBS` and
+# the balance line (`A_BAL`, `PHI_BAL`) from the notebook's globals, so set those first.
 #
 # **If you are choosing between growth laws:** ask first whether your experiment *can*
 # tell them apart. In one constant-yield batch run Contois gives exactly the same curve
 # as Monod (for $K_{sx}\varphi < 1$), with $\mu_m' = \mu_m/(1-K_{sx}\varphi)$ and
 # $K_S' = K_{sx}\varphi a/(1-K_{sx}\varphi)$. Moser contains Monod at $n = 1$, so no
 # data can reject Moser in favour of Monod, but a run can reject Monod when $n$ is well
-# away from 1: on these seven intervals the closest Monod curve to a Moser law with
-# $n = 3$ is 1.62 times the scatter away. About one run gives an even chance of
-# rejecting Blackman; Tessier needs six to nine.
+# above 1: on these seven intervals the closest Monod curve to a Moser law with
+# $n = 3$ is 1.62 times the scatter away. A $\chi^2$ test
+# of one law against the averages of the repeats (seven intervals minus two constants, 5
+# degrees of freedom) has an even chance of rejecting Blackman after about one run and
+# Tessier after six to nine.
 #
 # **If you need to separate Contois from Monod:** change the total substrate, not only
 # the dilution rate. A second batch run with little substrate and a small inoculum can
 # be enough: at the constants fitted here, $S_0 = 20$ and $X_0 = 1$ start growing at
 # 0.79 h$^{-1}$ under Contois and 0.44 h$^{-1}$ under Monod, and the $\chi^2$ test of one
 # Monod curve through both runs has a noncentrality of 61.6 against a limit of 21.0, so
-# it nearly always rejects at the scatter of this table. The power is 0.83 for
-# $S_0 = 20$ with the printed run's inoculum of 15.5, 0.76 for $S_0 = 100$ with
+# it nearly always rejects at the scatter of this table. The power is 0.76 for $S_0 = 100$ with
 # $X_0 = 1$, and only 0.13 for a run with nearly the same starting substrate
-# ($S_0 = 148$, $X_0 = 0.5$). Fit the whole curves of both runs together: early growth rates of runs with one common inoculum
+# ($S_0 = 148$, $X_0 = 0.5$). With $S_0 = 20$ and the printed run's inoculum of 15.5 it is
+# 0.83, but only if rates over intervals of 0.11 h are as precise as those of the table. Fit the whole curves of both runs together: early growth rates of runs with one common inoculum
 # follow Monod's form under Contois's law too, as Contois (1959, p. 48) points out. A
 # chemostat run at two or more feed concentrations does the same. Monod washes out at
 # $D_c = \mu_m S_f/(K_S+S_f)$ and Contois at $D_c = \mu_m$ regardless of $S_f$, so the

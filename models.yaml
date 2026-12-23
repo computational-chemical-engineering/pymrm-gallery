@@ -9346,8 +9346,8 @@ models:
         chemostat balances eqs. (10.18)-(10.19), NOT as a second E1.1 target, and
         nothing is adjudicated between the books. Its five growth laws are cited
         there to Bailey & Ollis and Shuler & Kargi, so nothing on the page is
-        attributed to Blackman, Tessier or Moser personally. Contois (1959) is cited for two
-        statements read on its pp. 46 and 48.
+        attributed to Blackman, Tessier or Moser personally. Contois (1959) is cited for three
+        statements read on its pp. 46 to 48.
         THE DATA COME FROM A THIRD BOOK AND FROM A DIFFERENT MONOD PUBLICATION:
         Levenspiel, "Chemical Reaction Engineering", 3rd edn (1999), Problem 29.18,
         book p. 644, which presents them as "the reported data for one of his runs"
@@ -9361,9 +9361,10 @@ models:
     note: >
       IDENTIFIABILITY IS A PROPERTY OF THE EXPERIMENT, NOT OF THE MODEL. In one
       constant-yield batch run Contois's law is the same curve as Monod's, by an exact
-      reparameterisation; a second run with a different total substrate, or a chemostat at two
-      feeds, separates them. Moser contains Monod, so only its exponent can be tested. About
-      one run gives an even chance of rejecting Blackman (N* = 1.30 <!-- claim: Nstar_blackman -->); Tessier
+      reparameterisation; a second run with much less total substrate, or a chemostat at two
+      feeds, can separate them. Moser contains Monod, so only its exponent can be tested. In a
+      chi-square test of one law against the averages of the repeats, about one run gives
+      an even chance of rejecting Blackman (N* = 1.30 <!-- claim: Nstar_blackman -->); Tessier
       needs six to nine (N* = 10.3 <!-- claim: Nstar_tessier -->).
       The ranking of the five laws on the one batch run used here depends on whether the rate
       law is evaluated at the interval-average substrate concentration or averaged across the
