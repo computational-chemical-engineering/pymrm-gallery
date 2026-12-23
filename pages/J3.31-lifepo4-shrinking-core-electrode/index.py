@@ -17,7 +17,7 @@
 # %% [markdown]
 # ---
 # title: "Srinivasan and Newman (2004): a LiFePO4 electrode with a shrinking core, and which loss to reduce first"
-# description: "The LiFePO4 electrode with a moving phase boundary in every particle, rebuilt from the paper: up to 2.5 V, doubling the diffusivity in the particles wins back more capacity than halving the contact and matrix resistances at 2.6 mA/cm2, and less at 6.5 mA/cm2; for a narrow single-phase region one group, that of Subramanian et al. (2000), sets the charge a particle takes up."
+# description: "The LiFePO4 electrode with a moving phase boundary in every particle, rebuilt from the paper: up to 2.5 V, doubling the diffusivity in the particles wins back more capacity than halving the contact and matrix resistances at 2.6 and 3.8 mA/cm2, and less at 6.5 mA/cm2. The moving front needs no detailed calculation for the capacity at constant current: a pseudo-steady shell that counts as full is enough within about 3.3 of 156 mAh/g."
 # categories: [sec:J, struct:S12, struct:S8, struct:S10, tier:T1, data:tier4]
 # date: 2026-12-22
 # ---
@@ -26,10 +26,15 @@
 #
 # **Catalog ID:** `J3.31` · **Structures:** `S12`, `S8`, `S10` · **Tier:** T1
 #
-# Srinivasan and Newman describe the discharge of a LiFePO4 electrode with a shrinking core: in every particle a
-# lithium-rich shell grows inward and consumes a lithium-poor core. This page rebuilds the particle and the electrode
-# from the paper, tests them on its figures (digitised), and asks two questions: which change wins back most capacity,
-# and does the moving front need its own calculation?
+# A LiFePO4 battery electrode delivers less charge the faster it is discharged: lithium has to diffuse through every
+# particle, and the current has to pass the electrical resistance of the solid. Srinivasan and Newman (2004) describe
+# this with a front that moves through every particle, where a lithium-rich shell grows into a lithium-poor core;
+# this page rebuilds their model and tests it on the paper's digitised figures. **In this model, with the paper's
+# fitted parameters as the page reads them and a discharge down to 2.5 V, the loss to reduce first depends on the
+# current: at 2.6 and 3.8 mA/cm2 doubling the diffusivity in the particles wins back more charge than halving the
+# electrical resistances, and at 6.5 mA/cm2 it is the other way round.** For the charge delivered at constant current
+# the moving front needs no detailed calculation: a simple steady-state profile in the shell, with the shell counted
+# as full, changes it by at most about 3.3 <!-- claim: c11_max --> of 156 mAh/g at the currents computed.
 
 # %%
 # Bootstrap: the pymrm this page was checked with, and the gallery files it was
@@ -103,10 +108,10 @@ def say(text, **v):
 # that removing the contact and matrix resistances helps mainly at high power, with little change at low and intermediate
 # rates (p. A1525), and that "while reducing contact resistances and increasing the matrix conductivity would help ..., a
 # significant effect would arise from making the particle size smaller" (p. A1526); their smaller particles are simulated
-# without those resistances (Fig. 8). The page puts numbers to these statements. It does not correct them.
+# without those resistances (Fig. 8). Their conclusion calls both smaller particles and lower ohmic losses "very critical" (p. A1527). The page puts numbers to these statements. It does not correct them.
 #
 # The pseudo-steady shell in one particle at constant current was solved before this paper, for a metal hydride: Subramanian,
-# Ploehn and White, J. Electrochem. Soc. 147(8), 2868 (2000), doi 10.1149/1.1393618.
+# Ploehn and White, J. Electrochem. Soc. 147(8), 2868 (2000), doi 10.1149/1.1393618 (Ref. 24 of the paper).
 
 # %% [markdown]
 # ## The published model
@@ -162,6 +167,8 @@ def say(text, **v):
 # $i_0^{ref}$ "$3.14\times10^{-6}$" with the unit A/m2, $\sigma = 5\times10^{-3}$ S/m, $R_c = 0.0065$ ohm m2. In the text: $c_{max}$
 # = 0.02095 mol/cm3 (p. A1521), $\delta = 0.9525$ (p. A1520), 156 mAh/g for the full charge (p. A1518), and the electrolyte
 # (Appendix B, p. A1528). The two sizes share the volume so that the surface area and the volume fraction are kept (p. A1522).
+# Table I marks the small and the large radius, $D$, $i_0^{ref}$, $\sigma$ and $R_c$ as extracted from the comparison with the measurements, and the mean radius as
+# estimated. Both changes that the page compares therefore act on fitted values.
 #
 # **Not printed, CHOSEN by the page.** 298.15 K; separator porosity 0.37; an ideal salt; a core without lithium ($c_o = 0$, as in Appendix A); a start shell of
 # $10^{-3} r_o$ in every particle; the concentration dependence of $i_0$ above; the level of 80 % at which the front
@@ -193,7 +200,7 @@ def say(text, **v):
 # | 8 | energy against power | the present cell, and 52 nm without contact and matrix resistance | other sizes, one size |
 # | 9 | gel electrolyte | not used | all |
 #
-# The measured capacities at the end of the six curves are read by eye at 2.5 V: 148 (also printed, p. A1522), 140, 130, 107, 81 and
+# The measured capacities at the end of the six curves are read by eye at 2.5 V: 148 (also printed, p. A1522), 140, 130, 107 (last symbol, at 2.58 V), 81 and
 # 10 mAh/g, each to about 1 mAh/g.
 
 # %%
@@ -261,12 +268,16 @@ print(f"{runs.count} electrode discharges")
 R0 = {i: runs(C0, i) for i in M.RATES}
 Q0 = {i: runs(C0, i, quasi=True) for i in M.RATES}
 qv = B["_q"]
-say("""**Which wins back more capacity, faster diffusion or a less resistive solid, depends on the current. Up to a 2.5 V cut-off, doubling the diffusivity in the particles
+say("""Which wins back more capacity, faster diffusion or a less resistive solid, depends on the current. Up to a 2.5 V cut-off, doubling the diffusivity in the particles
 recovers <<a:.1f>> mAh/g at 2.6 mA/cm2 and halving the contact and matrix resistances <<b:.1f>>; at 6.5 mA/cm2 the two recover <<c:.1f>> and <<d:.1f>>. The paper says that removing
-these resistances matters mainly at high power (p. A1525); at equal factors and this cut-off the order turns between 3.8 and 6.5 mA/cm2. For one particle, the closed form of
-Subramanian et al. (2000) gives the charge within 1.6 % at the paper's phase boundary, and in the electrode its pseudo-steady shell changes the capacity by at most
-about <<g:.1f>> of 156 mAh/g at the currents computed. The electrode numbers read Table I's exchange current per cm2 and correct its matrix conductivity for porosity,
-and miss the measured voltages by <<m:.0f>> mV rms (the paper's own curves miss them by <<l:.0f>> mV).**""",
+these resistances matters mainly at high power (p. A1525); at equal factors and this cut-off the order turns between 4.5 and 4.7 mA/cm2. The paper calls both smaller particles and
+lower ohmic losses "very critical" (p. A1527). In this model a faster diffusion pays more at 6.5 mA/cm2 once the resistances are lower: with the resistances halved, doubling the diffusivity wins back
+another <<h:.1f>> mAh/g.
+
+For one particle, the closed form of Subramanian et al. (2000) gives the charge within 1.6 % at the paper's phase boundary, and in the electrode this pseudo-steady shell, which counts as full
+behind the front, changes the capacity by at most about <<g:.1f>> of 156 mAh/g at the currents computed. The electrode numbers read Table I's exchange current per cm2 and correct its matrix
+conductivity for porosity, and miss the measured voltages by <<m:.0f>> mV rms (the paper's own curves miss them by <<l:.0f>> mV).""",
+    h=B["eq_diffusion_after_6.5"],
     a=B["eq_diffusion_2.6"], b=B["eq_ohmic_2.6"], c=B["eq_diffusion_6.5"], d=B["eq_ohmic_6.5"], g=B["c11_max"], m=B["meas_rms"], l=B["meas_rms_line"])
 
 # %% [markdown]
@@ -381,8 +392,12 @@ print("page minus line ends of Fig. 4b (one size, D = 5e-18 m2/s), mAh/g:",
 say("""At 1.3 mA/cm2, the current the authors used, 130 mAh/g gives <<m:.2f>> x 10⁻¹⁸ m2/s (<<lo:.2f>> to <<hi:.2f>> for 129 to 131); the paper prints
 5 x 10⁻¹⁸ (p. A1522). The other currents need other values, as the paper says (p. A1522). Refitting does not help one size: the closed form with the
 best single $D$ (<<cd:.2f>> x 10⁻¹⁸) still misses the four capacities by <<cr:.1f>> mAh/g rms, without any ohmic loss, and the full electrode by <<er:.1f>> at the best of
-three diffusivities. The paper's two sizes, at its $D$ of <<td:.0f>> x 10⁻¹⁸, miss them by <<tr:.1f>>. Two sizes are therefore enough for these data; the page does not show that they are needed,
-because other causes are not excluded.""",
+three diffusivities. The paper's two sizes, at its $D$ of <<td:.0f>> x 10⁻¹⁸, miss them by <<tr:.1f>>. Two sizes are therefore enough for these data. The page does not show that they are needed.
+The paper tried a concentration-dependent diffusivity first and found no form that met all currents with the narrow single-phase region of its Fig. 3 (Eq. 12, p. A1522).
+
+**Near full charge the value by hand is too high,** because a small error in charge is a large one in $D$. For one particle at $\\delta$ = 0.9525, without any other loss, the charge of the
+resolved front put back into the closed form gives <<h1:.2f>> times the true diffusivity at a utilisation of <<u1:.2f>> and <<h5:.2f>> times at <<u5:.2f>>.""",
+    h1=B["hand_ratio_J1"], h5=B["hand_ratio_J0.5"], u1=cv["U_d0.9525_J1"], u5=cv["U_d0.9525_J0.5"],
     m=B["c7_130"], lo=B["c7_low"], hi=B["c7_high"], cd=B["c8_closed_D"], cr=B["c8_closed_rms"], er=B["c8_best_rms"], tr=B["c8_two_rms"], td=1e18 * C0.P.D)
 
 # %% [markdown]
@@ -470,6 +485,9 @@ that by less than 0.05 (here <<gf:.3f>>). **The planned rule was "less than 3" a
 pseudo-steady model counts a particle as full at a tenth of that core volume, 1e-5 instead of 1e-4 of the particle, the difference there is just above 3 (here <<g5:.3f>>). At 0.65 mA/cm2 and above the difference is <<b:.1f>> or less, and from 3.8 mA/cm2 it changes sign. The statement is about
 the capacity at constant current, not about surface concentrations, charge, relaxation or pulses.
 
+**How the shell is counted matters.** This shell counts as full: all charge moves the front, as in the closed form. With the same pseudo-steady flux in the paper's front balance (Eq. 4), where the
+shell counts as $c_{eq}$, the capacity falls short of the resolved front by <<n3:.1f>> mAh/g at 0.3 mA/cm2 and by <<n26:.1f>> at 2.6 mA/cm2.
+
 At 0.26 mA/cm2 the run ends between 2.5 and 2.6 V (here <<v:.2f>> V),
 before the cut-off, because the particles are full ("full" in the table). The potential falls almost vertically there and its last value depends on round-off; the capacity, the last converged one, does not: <<c0:.1f>> mAh/g. Fig. 5's
 own lines at 0.26 to 1.3 mA/cm2 also stop above 2.5 V.
@@ -477,7 +495,7 @@ own lines at 0.26 to 1.3 mA/cm2 also stop above 2.5 V.
 Against the **measured** points of Fig. 5 (<<n>> points inside both curves) the page is off by <<mr:.0f>> mV rms and the paper's own lines by <<ml:.0f>>; most of it comes from the steep ends of the three
 lowest currents, where a small error in capacity is a large one in potential. In capacity at 2.5 V the page is within <<mc:.1f>> mAh/g of the measurement, which is much at 6.5 mA/cm2: <<c6:.1f>> against 10. The model is a fit, so this is no test
 of the shrinking core.""",
-    g=B["c11_max"], g0=B["c11_0.26"], g5=R0[0.26]["cap"][2.5] - _late["cap"][2.5], gf=B["c11_grid"], b=max(abs(v) for i, v in B["_gap"].items() if i > 0.6), v=R0[0.26]["V"][-1], c0=B["cap_0.26"], n=B["meas_n"],
+    n3=B["count_eq_0.3"], n26=B["count_eq_2.6"], g=B["c11_max"], g0=B["c11_0.26"], g5=R0[0.26]["cap"][2.5] - _late["cap"][2.5], gf=B["c11_grid"], b=max(abs(v) for i, v in B["_gap"].items() if i > 0.6), v=R0[0.26]["V"][-1], c0=B["cap_0.26"], n=B["meas_n"],
     mr=B["meas_rms"], ml=B["meas_rms_line"], mc=B["meas_cap_gap"], c6=B["cap_6.5"])
 
 # %% [markdown]
@@ -499,8 +517,12 @@ print("\nFig. 8: power W/m2, energy Wh/m2 (page), energy at that power (hand rea
 for line, i, pw, E, fg in B["_ragone"]:
     print(f"  {line:<22} {i} mA/cm2: {pw:6.1f}  {E:5.2f}  {fg:5.2f}")
 say("""**Up to 2.5 V, doubling the diffusivity wins back more at 2.6 mA/cm2, halving the solid's resistances more at 6.5 mA/cm2.** The model leaves <<l:.1f>> of 156 mAh/g unused at 2.6 mA/cm2. Doubling the diffusivity wins back <<a:.1f>>, halving both resistances
-<<b:.1f>>. At 6.5 mA/cm2 it is <<c:.1f>> against <<d:.1f>>. At 3.8 mA/cm2 diffusion still leads by <<e:.1f>> at 2.5 V, so the order changes between 3.8 and 6.5 mA/cm2. The paper
-says that removing the contact and matrix resistances helps mainly at high power, with little change at low and intermediate rates (p. A1525).
+<<b:.1f>>. At 6.5 mA/cm2 it is <<c:.1f>> against <<d:.1f>>. At 3.8 mA/cm2 diffusion still leads by <<e:.1f>> at 2.5 V, and the order changes between 4.5 and 4.7 mA/cm2,
+where that lead is <<k1:.1f>> and <<k2:.1f>> mAh/g. The paper says that removing the contact and matrix resistances helps mainly at high power, with little change at low and intermediate
+rates (p. A1525). Halving them agrees with this at the lower currents: it changes the capacity by <<w1:+.1f>> mAh/g at 0.65 mA/cm2 and by <<w2:+.1f>> at 1.3 mA/cm2.
+
+**At 6.5 mA/cm2 the two changes help each other.** With the resistances already halved, doubling the diffusivity wins back another <<h:.1f>> mAh/g, against <<c:.1f>> without that.
+The paper's conclusion calls both smaller particles and lower ohmic losses "very critical" (p. A1527).
 
 **The cut-off moves this current.** At 2.634 V the two changes are worth the same at 3.8 mA/cm2 (<<t1:.1f>> and <<t2:.1f>> mAh/g): there the order changes near 3.8 mA/cm2 already. With
 half the exchange current density the order is the same at 2.6 and at 6.5 mA/cm2 (table).
@@ -513,7 +535,7 @@ gives a recovery of <<o:.1f>> mAh/g there; with the page's ohmic recovery at the
 <<fr:.0f>> mV rms up to 120 mAh/g but ends <<fe:.1f>> mAh/g beyond it; the page does not know why. These two changes are not equal in size, so their ratio does not say what to do first.
 
 The energies agree with the two lines of Fig. 8 within <<e8:.1f>> %.""",
-    l=B["loss_26"], a=B["eq_diffusion_2.6"], b=B["eq_ohmic_2.6"], c=B["eq_diffusion_6.5"], d=B["eq_ohmic_6.5"], e=B["eq_lead_3.8"], t1=B["_equal"][3.8][0][1],
+    k1=B["turn_4.5"], k2=B["turn_4.7"], w1=B["low_ohmic_0.65"], w2=B["low_ohmic_1.3"], h=B["eq_diffusion_after_6.5"], l=B["loss_26"], a=B["eq_diffusion_2.6"], b=B["eq_ohmic_2.6"], c=B["eq_diffusion_6.5"], d=B["eq_ohmic_6.5"], e=B["eq_lead_3.8"], t1=B["_equal"][3.8][0][1],
     t2=B["_equal"][3.8][1][1], r1=B["eq_radius_2.6"], r2=B["eq_radius_6.5"], f=B["c12_diffusion"], o1=B["c12_ohmic"], r=B["c12_ratio"], n=B["c12_numerics"],
     q2=B["ratio_2634"], o=B["fig7_recovery"], oh=B["ohm_2634"], ro=B["fig7_ratio"], fr=B["fig7_rms"], fe=B["fig7_end"], e8=100 * B["fig8_rel"])
 
@@ -576,6 +598,8 @@ SPEC = [  # (name, kind, options)
     ("c7_low", "bound", dict(min=4.5, max=5.5, basis=CH, note="rounds to the printed 5; 129 mAh/g, 1e-18 m2/s")),
     ("c7_high", "bound", dict(min=4.5, max=5.5, basis=CH, note="rounds to the printed 5; 131 mAh/g")),
     ("c7_130", "value", V(1e-3)),
+    ("hand_ratio_J1", "value", V(1e-3)),
+    ("hand_ratio_J0.5", "value", V(1e-3)),
     ("c8_closed_rms", "bound", dict(min=4.0, basis=CH, note="one size, best single D, closed form, mAh/g")),
     ("c8_closed_D", "value", V(1e-3)),
     ("c8_electrode_rms", "value", V(1e-2)),
@@ -601,10 +625,17 @@ SPEC = [  # (name, kind, options)
     ("c11_0.26", "bound", dict(min=2.9, max=3.0, basis=CH, note="the same at 0.26 mA/cm2; window set with the value known")),
     ("c11_grid", "bound", dict(max=0.05, basis=CH, note="change of this difference at 0.26 mA/cm2 on 24 x 20 cells, mAh/g")),
     ("c11_3.8", "value", V(2e-2)),
+    ("count_eq_0.3", "value", V(1e-2)),
+    ("count_eq_2.6", "value", V(1e-2)),
     ("eq_diffusion_2.6", "value", V(5e-3)),
     ("eq_ohmic_2.6", "value", V(5e-3)),
     ("eq_diffusion_6.5", "value", V(5e-3)),
     ("eq_ohmic_6.5", "value", V(5e-3)),
+    ("eq_diffusion_after_6.5", "value", V(5e-3)),
+    ("turn_4.5", "value", V(5e-2)),
+    ("turn_4.7", "value", V(5e-2)),
+    ("low_ohmic_0.65", "value", V(2e-2)),
+    ("low_ohmic_1.3", "value", V(2e-2)),
     ("eq_lead_2.6", "bound", dict(min=5.0, basis=CH, note="D x 2 minus resistances / 2, 2.6 mA/cm2, mAh/g; window set with the value known")),
     ("eq_lead_3.8", "bound", dict(min=5.0, basis=CH, note="the same at 3.8 mA/cm2; window set with the value known")),
     ("eq_lead_6.5", "bound", dict(min=5.0, basis=CH, note="resistances / 2 minus D x 2, 6.5 mA/cm2; window set with the value known")),
@@ -664,12 +695,13 @@ ROWS = [  # (defect or competing reading, configuration, studies rerun)
     ("sensitivity: the two readings of the conductivity exchanged", replace(C0, P=replace(P0, sigma_brug=0.0), alt_brug=1.5), ("fig5", "refit", "readings", "ragone")),
     ("lines of Fig. 5 taken 20 mV too high", replace(C0, line_shift=0.02), ("fig5", "readings")),
     ("planar shell resistance in the pseudo-steady route", replace(C0, planar=True, shell_rates=(0.26, 0.3, 3.8)), ("shell",)),
+    ("shell counted as full in the paper's front balance", replace(C0, eq4_full=True), ("count",)),
     ("contact resistance of 0.02 ohm m2", replace(C0, P=replace(P0, Rc=0.02)), ("equal", "split", "start")),
-    ("ohmic resistances changed together with the diffusivity", replace(C0, both=True), ("equal",)),
+    ("ohmic resistances changed together with the diffusivity", replace(C0, both=True), ("equal", "turn")),
     ("collector potential taken from the last cell", replace(C0, collector="cell"), ("start",)),
     ("6 cells and 5 shells as production grid", replace(C0, coarse=(6, 5)), ("grid",)),
     ("sensitivity: no drop in the electrolyte", replace(C0, P=replace(P0, liquid=False)), ("fig5",)),
-    ("sensitivity: diffusivity 5 % smaller", replace(C0, P=replace(P0, D=0.95 * P0.D)), ("split",)),
+    ("sensitivity: diffusivity 5 % smaller", replace(C0, P=replace(P0, D=0.95 * P0.D)), ("split", "low")),
 ]
 claims.define_rows([r_ for r_, _, _ in ROWS])
 _s = time.time()
@@ -705,18 +737,21 @@ print(f"run time (here {time.time() - T_START:.0f} s: " + ", ".join(f"{k} {v:.1f
 # coupled unknowns, a guarded `newton` with bounds, and the checks `find_roots` and `check_jacobian`.
 #
 # The closed form for one particle and its group $J$ are those of Subramanian et al. (2000). Beyond the two papers the page adds the check of this form against
-# the resolved front, its first correction, the size of the pseudo-steady error in the whole electrode, the gain by equal changes of diffusion and
+# the resolved front, its first correction, the size of the pseudo-steady error in the whole electrode for two ways of counting the shell, the gain by equal changes of diffusion and
 # ohmic resistance at three currents (the paper says that removing the contact and matrix resistances helps mainly at high power,
-# p. A1525; the page puts numbers to this at equal factors and finds the current range in which the order turns), the comparison with a solid solution split into its two parts, and the scored readings of Table I.
+# p. A1525; the page puts numbers to this at equal factors and finds the current range in which the order turns; it calls smaller particles and lower ohmic losses both "very critical", p. A1527), the comparison with a solid solution split into its two parts, and the scored readings of Table I.
 
 # %% [markdown]
 # ## Reuse
 #
 # - **Quick estimate for a phase-change particle:** compute $J = i_n r_o/[D(c_{max}-c_{eq})F]$ and use `u0(J)`, the closed form of Subramanian et al. (2000). For $1-\delta$ up to 0.1 and $J$ from 0.05 to 300 the error stays below 2.4 %.
-#   `Params.d_by_hand` turns a measured capacity into a diffusivity, but only where ohmic losses are small and one size is a fair description.
-# - **Capacity at constant current:** `QuasiSteadyShell` in place of `ShellParticles` is enough at the currents computed here, if an error of about 3 mAh/g is accepted. Use the resolved shell for surface concentrations and for any other load.
+#   `Params.d_by_hand` turns a measured capacity into a diffusivity where ohmic losses are small, one size is a fair description and the particles are not nearly full. Near full charge
+#   a small error in charge is a large one in $D$: for one particle at $\delta$ = 0.9525 the value is 1.07 <!-- claim: hand_ratio_J1 --> times the true one at a utilisation of 0.89 and
+#   1.26 <!-- claim: hand_ratio_J0.5 --> times at 0.98.
+# - **Capacity at constant current:** `QuasiSteadyShell` in place of `ShellParticles` is enough at the currents computed here, if an error of about 3 mAh/g is accepted. Keep its default `count=1`, with which the shell counts as full: at `count=P.delta`, the paper's Eq. 4, the error reaches about 10.1 <!-- claim: count_eq_0.3 --> mAh/g. Use the resolved shell for surface concentrations and for any other load.
 # - **Table I:** take the exchange current density in A/cm2 and correct the matrix conductivity; $i_0^{ref}$ and $R_c$ may then be refitted.
-# - **Another material:** change `Params`, `ocp` and its derivative `docp`, and give `discharge` the cut-off in `levels` (default 2.5 V). A particle model needs `initial`, `step` and `content` to work in `Electrode`; the cell below runs
+# - **Another material:** change `Params` (with `delta`, `c_max` and `q_max`), set `M.ocp` and its derivative `M.docp` on the module, and give `discharge` the cut-off in `levels` (default 2.5 V).
+#   A particle model that you build yourself needs the phase boundary too, as in `M.QuasiSteadyShell(P.delta)`: its default is 0.9525, and `Electrode` raises an error when the two differ. A particle model needs `initial`, `step` and `content` to work in `Electrode`; the cell below runs
 #   `SolidSolution` and such a minimal model there.
 # - **Not covered:** charge, a second front when the current reverses, a finite solubility in the core ($c_o > 0$), a counter electrode.
 # - **Related pages:** `J3.4` and `J3.5` (porous electrodes with solid solutions), `J3.17` (DFN with a measured parameter set), `J3.18` (a growing layer), `B3.1` (shrinking core of a reacting particle).
