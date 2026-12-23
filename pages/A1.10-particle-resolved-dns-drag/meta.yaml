@@ -57,15 +57,16 @@ reference_also:
     container: "AIChE Journal 53(11) 3020 (erratum)"
     doi: "10.1002/aic.11300"
     note: "Read from a render: eqs. (1) to (4) correct the polydisperse force partition only; the page uses the monodisperse results."
+  - authors: ["Koch, D. L.", "Sangani, A. S."]
+    year: 1999
+    container: "Journal of Fluid Mechanics 400, 229-263"
+    doi: "10.1017/S0022112099006485"
+    note: "Eq. 26 and Table 3 (p. 239), read from the page image: the Stokes-flow drag of fixed random arrays below phi = 0.4. Times 1 - phi and with 16.14 for the printed 17.14, as the Stokes term it fits the middle row of Table 2 of Beetstra et al. (2007) below phi = 0.4 within rounding; the origin of the 16.14 is not known here."
 
 origin_not_consulted:
   - authors: ["van der Hoef, M. A.", "Beetstra, R.", "Kuipers, J. A. M."]
     container: "Journal of Fluid Mechanics 528, 233 (2005) (Beetstra ref. 12, 'reference I')"
     note: "Origin of the Stokes law eq. 6. Not on disk; eq. 6 is used as the 2007 paper prints it."
-  - authors: ["Koch, D. L.", "Sangani, A. S."]
-    container: "Journal of Fluid Mechanics 400, 229-263 (1999)"
-    doi: "10.1017/S0022112099006485"
-    note: "Not on disk. Hill, Koch and Ladd (2001, p. 214) mention its use of the Stokes-flow drag of fixed random arrays; the paper to check for the Stokes term of Table 2's middle row below phi = 0.4, which neither Hill paper prints."
   - authors: ["Wen, C. Y.", "Yu, Y. H."]
     container: "Chem. Eng. Progr. Symposium Series 62, 100 (1966) (Beetstra ref. 11)"
     note: "Not on disk. Used only as Beetstra describes it on p. 492 (eq. 4, beta = 3.7, Schiller and Naumann)."
@@ -99,4 +100,4 @@ caveats: >
   page leaves the cause of the gap open. Tang's standard deviations describe scatter over configurations, and the page applies Beetstra's average 2.5 % error as a fractional uncertainty proxy at each matched cell. The pair
   verdicts depend on the rescaling law (one cell turns on it) and on the chosen thresholds. The expansion balance assumes a homogeneous
   bed of particles at rest on average; Richardson-Zaki's position is a comparison, not an explanation. The Stokes-flow fit behind Table 2's
-  middle row is not printed in the paper.
+  middle row is not printed in the paper; below phi = 0.4 the row matches Koch and Sangani's (1999) fit with 16.14 where they print 17.14.

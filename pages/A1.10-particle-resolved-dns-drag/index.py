@@ -190,7 +190,9 @@ md(f"Printed fit precision, measured on the {M['r2_cells']} cells: largest |d| =
    f"From phi = 0.4 that value is Carman's as Hill, Koch and Ladd (2001a, J. Fluid Mech. 448, 213, p. 222, eq. 11) print it, times 1 - phi: `10 phi/(1 - phi)^2` fits {M['r2_middle_carman_within']} of {M['r2_middle_carman_total']} entries. "
    f"Below, it fits {M['r2_middle_carman_below']}, and the row's own values are {M['r2_middle_stokes_phi0.1']:.3f}, {M['r2_middle_stokes_phi0.2']:.3f} and {M['r2_middle_stokes_phi0.3']:.3f} at phi = 0.1, 0.2 and 0.3. "
    f"So the row is consistent with eqs. 7 and 8 on a Stokes-flow drag that the paper does not print, and it confirms the recovered values, signs included, by a second row of the table. "
-   f"Beetstra et al. say that Hill et al. give a fit for that drag (p. 491), without its formula; no such fit was found in either of the two Hill papers (the first prints eqs. 10 and 11, the second tabulates simulated values). What would settle the values below phi = 0.4 is that fit in print. Koch and Sangani (1999, J. Fluid Mech. 400, 229), whose use of the Stokes-flow drag of fixed random arrays Hill et al. mention (2001a, p. 214), is the paper to check and is not on disk.\n\n"
+   f"Beetstra et al. say that Hill et al. give a fit for that drag (p. 491), without its formula; no such fit was found in either of the two Hill papers (the first prints eqs. 10 and 11, the second tabulates simulated values). Koch and Sangani (1999, J. Fluid Mech. 400, 229), whose use of that drag Hill et al. mention (2001a, p. 214), do print one for phi < 0.4 (p. 239, eq. 26): `(1 + 3 (phi/2)^0.5 + (135/64) phi ln phi + 17.14 phi)/(1 + 0.681 phi - 8.48 phi^2 + 8.16 phi^3)`. "
+   f"Times 1 - phi and with 16.14 in place of the printed 17.14 it fits **{M['r2_ks_1614_within']} of the {M['r2_ks_total']}** entries below phi = 0.4 within rounding; with 17.14 it fits {M['r2_ks_printed_within']}. With the other constants as printed, the {M['r2_ks_total']} entries together allow a coefficient from {M['r2_ks_coef_lo']:.2f} to {M['r2_ks_coef_hi']:.2f}. "
+   f"The 17.14 is no misprint of eq. 26 against their own numbers: it gives {M['r2_ks_table3_within']} of the {len(SD.KS_TABLE3)} values in the column \"Eq. (26)\" of their Table 3 (p. 239) within rounding. So below phi = 0.4 the middle row follows their fit with a coefficient about one lower, and from phi = 0.4 it follows Carman's expression without the 0.7 that Koch and Sangani add to it (p. 239). Where the 16.14 comes from is not known here.\n\n"
    f"*Bottom row.* Wen-Yu (beta = 3.7, Schiller and Nauman, as Beetstra describes it) for phi <= 0.2 and Ergun above: it closes on the top row within rounding at {M['r2_bottom_re21_within']} of the {M['r2_bottom_re21_total']} Ergun cells at Re = 21, up to {M['r2_bottom_max_gap']:.4f} elsewhere. "
    f"The footnote leaves phi = 0.2 unassigned. The phi = 0.2 entries are closer to the Wen-Yu form in this check: the implied exponent differs from 3.7 by {M['r2_phi02_Re21_beta_minus_assumed']:.4f}, {M['r2_phi02_Re105_beta_minus_assumed']:.4f} and {M['r2_phi02_Re210_beta_minus_assumed']:.4f} at Re = 21, 105, 210, "
    f"while an Ergun b implied by the same entries is {M['r2_phi02_Re21_implied_ergun_b']:.3f}, {M['r2_phi02_Re105_implied_ergun_b']:.3f}, {M['r2_phi02_Re210_implied_ergun_b']:.3f} against 1.75. "
@@ -368,6 +370,12 @@ val("r2_middle_max_gap", "r2_middle_max_gap", 0.01)
 ex("r2_middle_one_stokes_cells", "r2_middle_one_stokes_cells", lambda M: M["r2_middle_one_stokes_edge"], 1e-4)
 ex("r2_middle_carman_within", "r2_middle_carman_within")
 ex("r2_middle_carman_total", "r2_middle_carman_total", structural=True, note="cells of the table with phi of 0.4 and more")
+ex("r2_ks_1614_within", "r2_ks_1614_within")
+ex("r2_ks_printed_within", "r2_ks_printed_within")
+ex("r2_ks_total", "r2_ks_total", structural=True, note="cells of the table with phi below 0.4")
+ex("r2_ks_table3_within", "r2_ks_table3_within")
+val("r2_ks_coef_lo", "r2_ks_coef_lo", 0.0005)
+val("r2_ks_coef_hi", "r2_ks_coef_hi", 0.0005)
 for p in (0.1, 0.2, 0.3):
     val(f"r2_middle_stokes_phi{p}", f"r2_middle_stokes_phi{p}", 0.005)
 ex("r2_bottom_re21_within", "r2_bottom_re21_within")
@@ -489,6 +497,8 @@ ROWS = [
     ("deviation sign reversed (F_sim = F (1 + d))", dict(deviation_sign="F_minus_Fsim"), ["r2_Fsim_T", "r2_Fsim_phi06_Re1049", "r2_top_reproduced", "r2_middle_one_stokes_cells"]),
     ("middle row compared with the top row", dict(middle_compare="top"), ["r2_middle_outside", "r2_middle_max_gap"]),
     ("Carman coefficient 12 instead of 10", dict(hill_carman=12.0), ["r2_middle_carman_within"]),
+    ("16.14 and 17.14 exchanged in Koch and Sangani's eq. 26", dict(ks_printed=16.14, ks_read=17.14), ["r2_ks_1614_within", "r2_ks_printed_within", "r2_ks_table3_within"]),
+    ("Koch and Sangani's 0.681 read as 0.861", dict(ks_den=0.861), ["r2_ks_1614_within", "r2_ks_table3_within", "r2_ks_coef_lo", "r2_ks_coef_hi"]),
     ("Wen-Yu beta = 2.7", dict(wenyu_beta=2.7), BETA + ["r2_bottom_max_gap"]),
     ("Ergun a = 180", dict(ergun_a=180.0), ["r2_bottom_re21_within", "r2_bottom_max_gap"] + ERGB),
     ("Beetstra's SD read as 25 %", dict(sigma_beetstra=0.25),
