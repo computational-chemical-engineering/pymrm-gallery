@@ -29,14 +29,15 @@
 # **Two rate laws compete for a reaction on a catalyst: in the impact (Eley-Rideal) law a
 # gas molecule strikes an adsorbed one, in the Langmuir-Hinshelwood law both are adsorbed,
 # and an experiment can tell them apart only at the right concentrations. For noiseless
-# rates and a tolerance of 16.86 % in the rate, the adsorbed reactant must be varied by a
-# factor of 39.8 when the range is centred on the concentration of maximum rate, but only by
-# a factor of 3.9 when it is centred at three times that concentration. Varying the
+# rates and a tolerance of 16.86 % in the rate, the reactant that is adsorbed in both laws must be varied by
+# a factor of 3.9 when the range is centred at three times the concentration of maximum rate, and by far
+# more when it is centred on that maximum. Varying the
 # other reactant needs only a factor of 2.0, provided the range is centred where its own
 # adsorption term equals the rest of the denominator. On the 40 codimer runs of Hougen and
 # Watson (1947), taken as independent, the impact law misses the measured rates by 7.4
-# percentage points more than the law with both adsorbed (95 % interval 2.0 to 12.7), and it
-# fails because it leaves out the adsorption of hydrogen. The name is disputed as well: the
+# percentage points more than the law with both adsorbed (95 % interval 2.0 to 12.7): it makes the
+# rate proportional to the hydrogen pressure, and the measured rate rises more slowly than that,
+# which shows in the 12 runs with a hydrogen pressure below 0.2 or above 1.0 atm. The name is disputed as well: the
 # source of this page argues that Langmuir proposed the impact mechanism in 1922, and that
 # Eley and Rideal studied another one.**
 #
@@ -872,7 +873,8 @@ impact law.""",
 # a chosen criterion, not a detection limit: with many runs a smaller misfit can be
 # detected. The span $w^*$ solves $\mathrm{dev}(w^*) = \text{tolerance}$ on
 # $w \in [1.05, 5\times10^4]$ with `find_roots`, exactly one root required, never read off
-# a sweep.
+# a sweep. The 401-point grid sets the third digit: on a much finer grid the span on the
+# maximum is 40.1.
 #
 # **The other direction.** At fixed $c_A$ the impact law is exactly first order in $c_B$,
 # with only $k'$ to fit, while the full Eq. (3a) has the order
@@ -962,6 +964,7 @@ def wstar_partner(tol, b0, expo=2):
 wstar_A = wstar(TOL_BOOK)
 wstar_B = wstar(TOL_BOOK, route="B")
 wstar_B_fine = wstar(TOL_BOOK, route="B", n=1601)
+wstar_tol169_fine = wstar(TOL_RATE, route="B", n=25601)
 wstar_all = {"wstar_tol844": wstar_A, "wstar_tol5": wstar(TOL_5), "wstar_tol169": wstar(TOL_RATE)}
 print({k: round(v, 4) for k, v in wstar_all.items()}, "route B:", round(wstar_B, 4))
 
@@ -976,6 +979,7 @@ claims.bound("wstar_tol844_two_routes_rel", abs(wstar_A / wstar_B - 1.0), max=1e
 claims.bound("wstar_tol844_grid_refined_rel", abs(wstar_B_fine / wstar_B - 1.0), max=2e-2,
              basis="chosen", note="about four times the measured effect of 401 to 1601 points; "
                                   "the break row uses a 21-point definition grid")
+claims.value("wstar_tol169_grid_refined", wstar_tol169_fine, rtol=1e-3)
 claims.value("smallw_quad_const", smallw_const(), rtol=1e-3)
 dev_center001 = window_misfit(wstar_A, x0=0.01)
 claims.value("dev_at_wstar_center001", dev_center001, rtol=1e-3)
@@ -1026,6 +1030,8 @@ brk("route B window centred at x0 = 0.5", "wstar_tol844_two_routes_rel",
     abs(wstar_A / wstar(TOL_BOOK, route="B", x0=0.5) - 1.0))
 brk("definition grid of 21 points", "wstar_tol844_grid_refined_rel",
     abs(wstar_B_fine / wstar(TOL_BOOK, route="B", n=21) - 1.0))
+brk("definition grid of 21 points for the span on the maximum", "wstar_tol169_grid_refined",
+    wstar(TOL_RATE, route="B", n=21))
 brk("small window centred at x0 = 0.01", "smallw_quad_const", smallw_const(x0=0.01))
 brk("misfit read at the window centred at x0 = 0.02", "dev_at_wstar_center001",
     window_misfit(wstar_A, x0=0.02))
@@ -1147,6 +1153,7 @@ FORMS = {   # number of parameters, rate as a function of (p, pH, pU, pS)
     "o": (3, lambda p, Hv, Uv, Sv: p[0] * Hv * Uv / (1 + p[1] * Uv + p[2] * Sv)),            # Eq. (3b) = mechanism (o)
     "p": (2, lambda p, Hv, Uv, Sv: p[0] * Hv * Uv / (1 + p[1] * Uv)),                        # (3b) without the product term
     "oH": (4, lambda p, Hv, Uv, Sv: p[0] * Hv * Uv / (1 + p[1] * Uv + p[2] * Sv + p[3] * Hv)),  # first power, H term allowed
+    "oP": (4, lambda p, Hv, Uv, Sv: p[0] * Hv ** p[3] * Uv / (1 + p[1] * Uv + p[2] * Sv)),   # (o) with a power of p_H
     "d": (4, lambda p, Hv, Uv, Sv: p[0] * Hv * Uv / (1 + p[1] * Hv + p[2] * Uv + p[3] * Sv) ** 2)}
 
 
@@ -1287,7 +1294,44 @@ def hydrogen_tests(held_pH=False):
         len(TEMPS), len(A) - 4 * len(TEMPS))
     mid = blk[blk.pH_atm.between(*H_MID)]
     out["meas_KH_F_200C_mid_pH"] = h_term_test(mid, held_pH)["F"]
+    tm = {T: h_term_test(A[(A.temp_C == T) & A.pH_atm.between(*H_MID)], held_pH) for T in TEMPS}
+    n_mid = int(A.pH_atm.between(*H_MID).sum())
+    out["meas_KH_F_pooled_mid_pH"] = f_test(
+        sum(q["sse_o"] for q in tm.values()), sum(q["sse_oH"] for q in tm.values()),
+        len(TEMPS), n_mid - 4 * len(TEMPS))[0]
     return out
+
+
+def n_outside_window(window=H_MID):
+    """Number of runs, at all temperatures, whose hydrogen pressure lies outside ``window`` (atm)."""
+    return int((~A.pH_atm.between(*window)).sum())
+
+
+def hydrogen_forms(rate_of=lambda b: columns(b)[3]):
+    """Sums of squared relative residuals, pooled over the temperatures, of three four-parameter laws
+    fitted per temperature: (o) with a power of p_H in the numerator, (o) + K_H p_H, and mechanism (d)."""
+    sse = {"oP": 0.0, "oH": 0.0, "d": 0.0}
+    for T in TEMPS:
+        b = A[A.temp_C == T]
+        Hv, Uv, Sv, _ = columns(b)
+        for form in sse:
+            sse[form] += float(np.sum((fit_form(form, Hv, Uv, Sv, rate_of(b))[1] / 100) ** 2))
+    return {"sse_hpow_pooled": sse["oP"], "sse_oH_pooled": sse["oH"], "sse_d_pooled": sse["d"]}
+
+
+def run_condition(runs):
+    """The condition of each run: its run number in Table A, shared by the repeats of one condition
+    (3c and 3d, 11a, 11d and 11e, ...)."""
+    return runs.str.extract(r"(\d+)")[0].astype(int).to_numpy()
+
+
+def grouped_se(diff, groups):
+    """Standard error of the mean of ``diff`` when the runs of a group are dependent: the cluster-robust
+    form sqrt(G / (G - 1) * sum_g (sum_{i in g} (d_i - mean))^2) / n."""
+    e = diff - diff.mean()
+    labels = np.unique(groups)
+    G = len(labels)
+    return float(np.sqrt(G / (G - 1) * sum(e[groups == q].sum() ** 2 for q in labels)) / len(diff))
 
 
 def all_runs_gap(rate_of=lambda b: columns(b)[3], leave_one_out=False):
@@ -1295,8 +1339,10 @@ def all_runs_gap(rate_of=lambda b: columns(b)[3], leave_one_out=False):
     law fitted per temperature: mean, standard error sd / sqrt(n), their ratio and the 95 % t interval.
     ``rate_of(block)`` gives the rates; ``leave_one_out`` predicts each run from a fit without it."""
     e = {"o": [], "d": []}
+    cond = []
     for T in TEMPS:
         b = A[A.temp_C == T]
+        cond.extend(f"{T}-{q}" for q in run_condition(b.run))
         Hv, Uv, Sv, _ = columns(b)
         r = rate_of(b)
         for form in e:
@@ -1312,7 +1358,9 @@ def all_runs_gap(rate_of=lambda b: columns(b)[3], leave_one_out=False):
     se = diff.std(ddof=1) / np.sqrt(n)
     half = t_dist.ppf(0.975, n - 1) * se
     pre = "loo_" if leave_one_out else "all_"
-    return {pre + "o_mean_pct": np.mean(e["o"]), pre + "d_mean_pct": np.mean(e["d"]), pre + "gap_pts": gap,
+    se_g = grouped_se(diff, np.array(cond))
+    return {pre + "gap_se_grouped_pts": se_g, pre + "gap_over_se_grouped": gap / se_g,
+            pre + "o_mean_pct": np.mean(e["o"]), pre + "d_mean_pct": np.mean(e["d"]), pre + "gap_pts": gap,
             pre + "gap_se_pts": se, pre + "gap_over_se": gap / se, pre + "gap_lo_pts": gap - half,
             pre + "gap_hi_pts": gap + half}
 
@@ -1366,8 +1414,16 @@ HT, AG, LG = hydrogen_tests(), all_runs_gap(), all_runs_gap(leave_one_out=True)
 for name, v in HT.items():
     claims.value(name, v, rtol=1e-2)
 for name, v in (AG | LG).items():
-    if name != "all_gap_over_se":
+    if name not in ("all_gap_over_se", "all_gap_over_se_grouped"):
         claims.value(name, v, rtol=1e-2)
+claims.bound("all_gap_over_se_grouped", AG["all_gap_over_se_grouped"], min=2.0, basis="chosen",
+             note="two standard errors, the page's convention for calling a paired difference resolved")
+HF = hydrogen_forms()
+for name, v in HF.items():
+    claims.value(name, v, rtol=1e-2)
+claims.exact("n_runs_outside_H_window", n_outside_window())
+claims.exact("n_conditions", len(np.unique(np.concatenate(
+    [[f"{T}-{q}" for q in run_condition(A[A.temp_C == T].run)] for T in TEMPS]))))
 claims.bound("all_gap_over_se", AG["all_gap_over_se"], min=2.0, basis="chosen",
              note="two standard errors, the page's convention for calling a paired difference resolved")
 claims.value("codimer_pH_span_at_scatter", codimer_pH_span_needed(TOL_RATE), rtol=1e-3)
@@ -1417,7 +1473,9 @@ def o_rates(b):
 
 
 brk_moved("rates generated by the fitted impact law in place of the measured ones",
-          all_runs_gap(o_rates) | all_runs_gap(o_rates, leave_one_out=True))
+          all_runs_gap(o_rates) | all_runs_gap(o_rates, leave_one_out=True) | hydrogen_forms(o_rates))
+brk("hydrogen window read as 0.1 to 3 atm", "n_runs_outside_H_window", n_outside_window((0.1, 3.0)))
+brk("repeats counted as separate conditions", "n_conditions", len(A))
 brk("tolerance read in R-space (the book's average deviation)", "codimer_pH_span_at_scatter",
     codimer_pH_span_needed(TOL_BOOK))
 brk("block read at 275 C only", "n_runs_all", n_runs(275))
@@ -1461,11 +1519,18 @@ resolve it:
 - **All @@na@@ runs at the three temperatures.** (o) misses by @@ao@@ % and (d) by @@ad@@ %: a gap of
   **@@ag@@ points with a standard error of @@as@@**, @@ar@@ standard errors, 95 % interval @@al@@ to
   @@ah@@ points. For runs left out of the fit the gap is @@lg@@ points with a standard error of @@ls@@
-  (interval @@ll@@ to @@lh@@), so (d)'s extra parameter does not explain it.
+  (interval @@ll@@ to @@lh@@), just beyond two standard errors. The @@na@@ runs hold @@nc@@ distinct
+  conditions; grouping the repeats raises the standard error of the first gap to @@sg@@ and leaves it
+  resolved.
 - **The hydrogen term.** Adding $K_Hp_H$ to (o) at 200 °C lowers its mean residual from @@mo2@@ % to
   @@mh@@ %: F(1, @@fd@@) = @@f2@@, p = @@p2@@. At 325 °C p = @@p3@@; at 275 °C p = @@pm@@, not
   resolved on its own; pooled, F(@@nt@@, @@pd@@) = @@fp@@, p = @@pp@@. At 200 °C the evidence sits in
-  the @@nx@@ runs @@rx@@, whose $p_H$ lies outside @@h0@@ to @@h1@@ atm: without them F = @@fm@@.
+  the runs with $p_H$ outside @@h0@@ to @@h1@@ atm (@@nx@@ at 200 °C, @@no@@ at the three temperatures): without
+  the 200 °C ones F = @@fm@@, and pooled over the three temperatures without all @@no@@ F = @@fpm@@.
+  A power of $p_H$ in the numerator of (o), with no hydrogen adsorption and four parameters like
+  (o) + $K_Hp_H$, fits at least as well: the pooled sums of squared relative residuals are @@sp@@ for the
+  power, @@sh@@ for the $K_Hp_H$ term and @@sd@@ for mechanism (d). The data show a hydrogen dependence
+  that the impact law lacks and do not show its form.
 
 **The measured rates reject the impact law on fit quality**, if the errors of the runs are independent,
 and they do so where hydrogen varies. (`C1.1` publishes a pooled d-versus-h gap of @@c1@@ points and a gap of
@@ -1492,6 +1557,9 @@ and h (exponents 2 and 3) cannot be separated by these runs.""",
     oc=f"{claims['lr_o_collapsedpH_mean_pct']:.1f}", op=f"{claims['lr_p_on_exact_d_mean_pct']:.1f}",
     na=claims["n_runs_all"], ao=f"{claims['all_o_mean_pct']:.1f}", ad=f"{claims['all_d_mean_pct']:.1f}",
     ag=f"{claims['all_gap_pts']:.1f}", ar=f"{claims['all_gap_over_se']:.1f}", al=f"{claims['all_gap_lo_pts']:.1f}",
+    nc=claims["n_conditions"], sg=f"{claims['all_gap_se_grouped_pts']:.1f}", no=claims["n_runs_outside_H_window"],
+    fpm=f"{claims['meas_KH_F_pooled_mid_pH']:.2f}", sp=f"{claims['sse_hpow_pooled']:.2f}",
+    sh=f"{claims['sse_oH_pooled']:.2f}", sd=f"{claims['sse_d_pooled']:.2f}",
     ah=f"{claims['all_gap_hi_pts']:.1f}", lg=f"{claims['loo_gap_pts']:.1f}", ls=f"{claims['loo_gap_se_pts']:.1f}",
     ll=f"{claims['loo_gap_lo_pts']:.2f}", lh=f"{claims['loo_gap_hi_pts']:.1f}",
     mh=f"{claims['meas_oH_mean_pct_200C']:.1f}", fd=claims["runs_at_200C"] - 4,
@@ -1688,8 +1756,9 @@ print(f"\n{len(bt)} break rows defined, all printed; {int(bt['fails its check'].
 
 # %%
 # Numbers typed in the opening and in the reuse advice, checked against their claims.
-for literal, name in (("16.86", "rate_tolerance_pct"), ("39.8", "wstar_tol169"), ("3.9", "wstar_tol169_center3"),
+for literal, name in (("16.86", "rate_tolerance_pct"), ("3.9", "wstar_tol169_center3"),
                       ("2.0", "wpartner_tol169_center1"), ("24", "wpartner_tol169_center01"),
+                      ("12", "n_runs_outside_H_window"), ("40.1", "wstar_tol169_grid_refined"),
                       ("40", "n_runs_all"), ("7.4", "all_gap_pts"), ("2.0", "all_gap_lo_pts"),
                       ("12.7", "all_gap_hi_pts")):
     claims.says(literal, name)

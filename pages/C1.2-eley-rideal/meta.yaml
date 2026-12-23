@@ -58,7 +58,7 @@ adds: >
   discrimination paragraph turned into numbers: the chemisorbing species
   must span a factor w* = 39.8 <!-- claim: wstar_tol169 --> (root-found) when the window is centred on the L-H
   maximum, and only 3.9 <!-- claim: wstar_tol169_center3 --> when it is centred at three times that concentration, before the
-  best impact-law fit misses noiseless L-H rates by 16.86 <!-- claim: rate_tolerance_pct --> %, the rate-space scatter published
+  best impact-law fit misses noiseless L-H rates by a chosen tolerance of 16.86 <!-- claim: rate_tolerance_pct --> %, the rate-space scatter published
   by C1.1 (mean absolute deviation of ln r; the span on the maximum is 11.8 <!-- claim: wstar_tol844 --> at 8.44 <!-- claim: codimer_tableC_avg_abs_pct --> %
   and 6.4 <!-- claim: wstar_tol5 --> at 5 %). In the colliding species a span of 2.0 <!-- claim: wpartner_tol169_center1 --> is enough when its
   window is centred at K_B c_B = 1 + K_A c_A.

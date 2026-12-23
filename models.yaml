@@ -4097,14 +4097,14 @@ models:
       into numbers: the chemisorbing species must span a root-found factor
       w* = 39.8 <!-- claim: wstar_tol169 --> when the window is centred on the L-H maximum, and only
       3.9 <!-- claim: wstar_tol169_center3 --> when it is centred at three times that concentration, before the best
-      impact-law fit misses noiseless L-H rates by 16.86 <!-- claim: rate_tolerance_pct --> %, C1.1's rate-space
+      impact-law fit misses noiseless L-H rates by a chosen tolerance of 16.86 <!-- claim: rate_tolerance_pct --> %, C1.1's rate-space
       scatter; in the colliding species a span of 2.0 <!-- claim: wpartner_tol169_center1 --> is enough when its window is
       centred at K_B c_B = 1 + K_A c_A. On the formalism's founding dataset,
       Hougen & Watson's own mechanism (o) is exactly Prins's Eq. (3b) (with the
       product's adsorption term retained), and the measured rates reject it: over
       all 40 <!-- claim: n_runs_all --> runs, taken as independent, it misses by 7.4 <!-- claim: all_gap_pts --> points more than the
-      dual-site mechanism (d), standard error 2.6 <!-- claim: all_gap_se_pts -->. It fails through the hydrogen
-      term, the book's own ground for rejecting it: with hydrogen held constant the
+      dual-site mechanism (d), standard error 2.6 <!-- claim: all_gap_se_pts -->. The book's own ground for
+      rejecting it is the hydrogen term: with hydrogen held constant the
       impact law fits noiseless mechanism-(d) rates to 3.2 <!-- claim: lr_o_collapsedpH_mean_pct --> %, over the 1947 design
       it misses them by 27.4 <!-- claim: lr_o_on_exact_d_mean_pct --> %. The source prints no
       measurement, no table and no figure, and the page claims no experimental
