@@ -1779,3 +1779,35 @@
   metric: T_high
   date: 2026-12-23
   reason: "866.3 -> 865.3: the slower step 6 of this row takes the fitted factor 0.187 that the text names, instead of 0.177 (same mean error on the fine grid); tolerance unchanged"
+- page: H1.2
+  metric: fig10b_margin
+  date: 2026-12-23
+  reason: "the pass of the Fig. 10b threshold was built in (the search window was centred on the model's value); replaced by fig10b_n_within, fig10b_n_miss, fig10b_rest_max and the four fig10b_dev_ claims"
+- page: H1.2
+  metric: fig10b_score
+  date: 2026-12-23
+  reason: "reading L does not meet the 0.010 threshold once the four symbols are read correctly; the largest deviation is still the claim fig10b_score_L, and the four deviations are claims of their own"
+- page: H1.2
+  metric: fig10b_read_max
+  date: 2026-12-23
+  reason: "the largest read, 1.0088, was a row (10 um, 400 K) where the figure shows no symbol of that series; the row is removed"
+- page: H1.2
+  metric: fig10b_n_above_one
+  date: 2026-12-23
+  reason: "it counted the reads above full coverage, which no longer decide anything; no statement uses it any more"
+- page: H1.2
+  metric: fig10b_score_le_one
+  date: 2026-12-23
+  reason: "it was the score without reads above full coverage, which no longer decides anything; replaced by fig10b_rest_max and the four fig10b_dev_ claims"
+- page: H1.2
+  metric: fig10b_score_all_points
+  date: 2026-12-23
+  reason: "it was the score without the ncc rule; no row of the corrected file falls under that rule, so it would equal fig10b_score_L"
+- page: H1.2
+  metric: fig10b_score_Tdig
+  date: 2026-12-23
+  reason: "the text no longer makes a pass or fail statement on Fig. 10b that depends on the temperatures; replaced by fig5a_score_Tdig and fig5b_score_Tdig for the flux figures"
+- page: H1.2
+  metric: fig10b_n
+  date: 2026-12-23
+  reason: "the file was read again: 34 visible symbols, all compared, instead of 32 kept rows of 41 (seven rows had no visible symbol of their series)"
