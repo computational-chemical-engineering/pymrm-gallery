@@ -965,7 +965,7 @@ models:
         year: 1999
         container: "Journal of Fluid Mechanics 400, 229-263"
         doi: 10.1017/S0022112099006485
-        note: "Eq. 26 and Table 3 (p. 239), read from the page image: the Stokes-flow drag of fixed random arrays below phi = 0.4. Times 1 - phi and with 16.14 for the printed 17.14 it is the Stokes term of the middle row of Table 2 there."
+        note: "Eq. 26 and Table 3 (p. 239), read from the page image: the Stokes-flow drag of fixed random arrays below phi = 0.4. Times 1 - phi and with 16.14 for the printed 17.14, as the Stokes term it fits the middle row of Table 2 of Beetstra et al. (2007) below phi = 0.4 within rounding; the origin of the 16.14 is not known here."
     origin_not_consulted:
       - authors: ["van der Hoef, M. A.", "Beetstra, R.", "Kuipers, J. A. M."]
         year: 2005

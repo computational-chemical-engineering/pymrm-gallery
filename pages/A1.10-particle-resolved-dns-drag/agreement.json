@@ -6,7 +6,7 @@
     "numpy": "2.5.4",
     "scipy": "1.18.1",
     "openblas_coretype": "default",
-    "threads": "default"
+    "threads": "1"
   },
   "metrics": {
     "r1_items_within_half_unit": {
