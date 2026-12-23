@@ -54,14 +54,14 @@
     },
     "s5cd_f": {
       "kind": "bound",
-      "value": 0.06655735976469322,
+      "value": 0.06655735927419601,
       "max": 0.1,
       "basis": "chosen",
       "note": "DIGITISED: distance from Fig. 5cd"
     },
     "s5cd_w": {
       "kind": "bound",
-      "value": 0.016012036060141666,
+      "value": 0.016012035957124027,
       "max": 0.03,
       "basis": "chosen",
       "note": "DIGITISED: distance from Fig. 5cd"
@@ -82,14 +82,14 @@
     },
     "s1011_f": {
       "kind": "bound",
-      "value": 0.011832546180747016,
+      "value": 0.011832546176078387,
       "max": 0.03,
       "basis": "chosen",
       "note": "DIGITISED: distance from Fig. 1011"
     },
     "s1011_w": {
       "kind": "bound",
-      "value": 0.01408280257760883,
+      "value": 0.014082802686273392,
       "max": 0.03,
       "basis": "chosen",
       "note": "DIGITISED: distance from Fig. 1011"
@@ -106,38 +106,38 @@
     },
     "s5ab_f": {
       "kind": "value",
-      "value": 0.2279186676236587,
+      "value": 0.2279186663064586,
       "rtol": 0.005
     },
     "s5ab_w": {
       "kind": "value",
-      "value": 0.6212120635762892,
+      "value": 0.6212120659993974,
       "rtol": 0.005
     },
     "s6a_f": {
       "kind": "value",
-      "value": 0.022866887815561864,
+      "value": 0.022866887658674343,
       "rtol": 0.005
     },
     "s6a_w": {
       "kind": "value",
-      "value": 0.017426008723262276,
+      "value": 0.01742600826589366,
       "rtol": 0.005
     },
     "s6b_f": {
       "kind": "value",
-      "value": 0.0065047952253483,
+      "value": 0.006504795016016372,
       "rtol": 0.005
     },
     "s6b_w": {
       "kind": "value",
-      "value": 0.015675053486845142,
+      "value": 0.01567505340171368,
       "rtol": 0.005
     },
     "n_needed": {
       "kind": "exact",
       "value": 6,
-      "margin": 0.20597781460189624,
+      "margin": 0.20597781621620315,
       "min_margin": 0.02,
       "note": "of 6 printed values: put back alone, a score misses its limit"
     },
@@ -289,17 +289,93 @@
       "value": 26.95121207079494,
       "rtol": 0.002
     },
-    "depth_co_only_f": {
+    "depth_co_all_f": {
       "kind": "value",
-      "value": 0.34534127729377584,
+      "value": 0.5908340333251827,
       "rtol": 0.005
     },
-    "depth_co_only_w": {
+    "depth_co_all_w": {
       "kind": "bound",
       "value": 0.0,
       "max": 1.0,
       "basis": "chosen",
-      "note": "points: pH held for CO only"
+      "note": "points: pH held for CO only, to SHE -2.2 V"
+    },
+    "depth_h2_all_f": {
+      "kind": "bound",
+      "value": 0.0,
+      "max": 1.0,
+      "basis": "chosen",
+      "note": "points: pH held for H2 only, to SHE -2.2 V"
+    },
+    "depth_h2_all_w": {
+      "kind": "value",
+      "value": 41.254943960752776,
+      "rtol": 0.005
+    },
+    "depth_fix_f": {
+      "kind": "bound",
+      "value": 0.0,
+      "max": 1.0,
+      "basis": "chosen",
+      "note": "points: no turn with the pH held at about equal total current"
+    },
+    "depth_fix_w": {
+      "kind": "bound",
+      "value": 0.0,
+      "max": 1.0,
+      "basis": "chosen",
+      "note": "points: no turn with the pH held at about equal total current"
+    },
+    "depth_fine_base_f": {
+      "kind": "value",
+      "value": 4.131457793684412,
+      "rtol": 0.001
+    },
+    "depth_fine_base_w": {
+      "kind": "value",
+      "value": 26.387945265353117,
+      "rtol": 0.001
+    },
+    "depth_fine_off_f": {
+      "kind": "value",
+      "value": 7.486975029241605,
+      "rtol": 0.001
+    },
+    "depth_fine_off_w": {
+      "kind": "value",
+      "value": 24.134838754710756,
+      "rtol": 0.001
+    },
+    "depth_fine_half_f": {
+      "kind": "value",
+      "value": 1.355614726783183,
+      "rtol": 0.001
+    },
+    "depth_fine_half_w": {
+      "kind": "value",
+      "value": 18.86532974414975,
+      "rtol": 0.001
+    },
+    "printed_start_f": {
+      "kind": "value",
+      "value": -1.2,
+      "rtol": 0.001
+    },
+    "printed_start_w": {
+      "kind": "value",
+      "value": -1.2,
+      "rtol": 0.001
+    },
+    "hco3_av_f": {
+      "kind": "value",
+      "value": 5.414772388327424,
+      "rtol": 0.005
+    },
+    "hco3_av_w": {
+      "kind": "value",
+      "value": 5.1147759454009085,
+      "rtol": 0.005
     },
     "ratio_off_f": {
       "kind": "bound",
@@ -414,66 +490,66 @@
     },
     "x_reaction_f": {
       "kind": "bound",
-      "value": 1.0318894516097252,
+      "value": 1.0318894514793209,
       "min": 1.0,
       "basis": "chosen",
       "note": "SHE -1.6 V: a doubled reaction raises the CO current"
     },
     "x_reaction_w": {
       "kind": "bound",
-      "value": 1.1345487289187928,
+      "value": 1.1345487288986091,
       "min": 1.0,
       "basis": "chosen",
       "note": "SHE -1.6 V: a doubled reaction raises the CO current"
     },
     "x_henry_f": {
       "kind": "value",
-      "value": 1.5339085190203907,
+      "value": 1.5339085197628546,
       "rtol": 0.001
     },
     "x_henry_w": {
       "kind": "value",
-      "value": 1.627948335659456,
+      "value": 1.6279483352117614,
       "rtol": 0.001
     },
     "x_k_f": {
       "kind": "value",
-      "value": 1.2766804884416887,
+      "value": 1.2766804885175893,
       "rtol": 0.001
     },
     "x_k_w": {
       "kind": "value",
-      "value": 1.324774031244469,
+      "value": 1.3247740313914143,
       "rtol": 0.001
     },
     "x_area_f": {
       "kind": "value",
-      "value": 1.158640485803794,
+      "value": 1.1586404857489128,
       "rtol": 0.001
     },
     "x_area_w": {
       "kind": "value",
-      "value": 1.4115307498636638,
+      "value": 1.411530749344892,
       "rtol": 0.001
     },
     "x_dco2_f": {
       "kind": "value",
-      "value": 1.1878720217967258,
+      "value": 1.1878720218170051,
       "rtol": 0.001
     },
     "x_dco2_w": {
       "kind": "value",
-      "value": 1.0000027061603167,
+      "value": 1.000002705573259,
       "rtol": 0.001
     },
     "x_sigma_f": {
       "kind": "value",
-      "value": 1.0074082813522163,
+      "value": 1.0074082812585683,
       "rtol": 0.001
     },
     "x_sigma_w": {
       "kind": "value",
-      "value": 1.0256921440780742,
+      "value": 1.025692144319926,
       "rtol": 0.001
     },
     "x_ph_f": {
@@ -503,17 +579,17 @@
     },
     "j_turn_f": {
       "kind": "value",
-      "value": 209.96399492558646,
+      "value": 209.96399494269238,
       "rtol": 0.002
     },
     "j_turn_w": {
       "kind": "value",
-      "value": 203.29229974825168,
+      "value": 203.29229981056918,
       "rtol": 0.002
     },
     "turn_half_f": {
       "kind": "bound",
-      "value": 0.9804447733595736,
+      "value": 0.9804447733307916,
       "min": 0.6,
       "max": 1.1,
       "basis": "chosen",
@@ -521,7 +597,7 @@
     },
     "turn_half_w": {
       "kind": "bound",
-      "value": 0.9586574901997071,
+      "value": 0.9586574902251135,
       "min": 0.6,
       "max": 1.1,
       "basis": "chosen",
@@ -529,7 +605,7 @@
     },
     "turn_one_f": {
       "kind": "bound",
-      "value": 0.8888899201186948,
+      "value": 0.8888899201911133,
       "min": 0.6,
       "max": 1.1,
       "basis": "chosen",
@@ -537,7 +613,7 @@
     },
     "turn_one_w": {
       "kind": "bound",
-      "value": 0.8606450651122962,
+      "value": 0.8606450653761195,
       "min": 0.6,
       "max": 1.1,
       "basis": "chosen",
@@ -545,7 +621,7 @@
     },
     "turn_two_f": {
       "kind": "bound",
-      "value": 0.7318839629963313,
+      "value": 0.7318839629261219,
       "min": 0.6,
       "max": 1.1,
       "basis": "chosen",
@@ -553,7 +629,7 @@
     },
     "turn_two_w": {
       "kind": "bound",
-      "value": 0.7296889369617758,
+      "value": 0.7296889368948085,
       "min": 0.6,
       "max": 1.1,
       "basis": "chosen",
@@ -561,17 +637,17 @@
     },
     "gain_eps_w": {
       "kind": "value",
-      "value": 81.07732968595587,
+      "value": 81.0773295385739,
       "rtol": 0.005
     },
     "gain_q_f": {
       "kind": "value",
-      "value": 113.51689342742108,
+      "value": 113.51689341657564,
       "rtol": 0.005
     },
     "gain_q_w": {
       "kind": "value",
-      "value": 257.7766854686555,
+      "value": 257.776685599649,
       "rtol": 0.005
     },
     "pl_fall": {
@@ -641,35 +717,35 @@
     },
     "route_13_f": {
       "kind": "bound",
-      "value": 1.4339072568092526e-05,
+      "value": 1.4339645696526127e-05,
       "max": 0.0002,
       "basis": "chosen",
       "note": "finite volumes against collocation, SHE -1.3 V"
     },
     "route_13_w": {
       "kind": "bound",
-      "value": 1.1458741564163155e-05,
+      "value": 1.1457915117474293e-05,
       "max": 0.0002,
       "basis": "chosen",
       "note": "finite volumes against collocation, SHE -1.3 V"
     },
     "route_16_f": {
       "kind": "bound",
-      "value": 5.208263239853128e-05,
+      "value": 5.208217955943173e-05,
       "max": 0.0002,
       "basis": "chosen",
       "note": "finite volumes against collocation, SHE -1.6 V"
     },
     "route_16_w": {
       "kind": "bound",
-      "value": 1.910050595022028e-06,
+      "value": 1.9087175244791865e-06,
       "max": 0.0002,
       "basis": "chosen",
       "note": "finite volumes against collocation, SHE -1.6 V"
     },
     "order": {
       "kind": "bound",
-      "value": 2.0011343797344208,
+      "value": 2.0011262463384187,
       "min": 1.8,
       "max": 2.2,
       "basis": "theory",
@@ -677,19 +753,19 @@
     },
     "limit_gap": {
       "kind": "bound",
-      "value": 2.2790103804126716e-08,
+      "value": 2.393624098928626e-08,
       "max": 2e-05,
       "basis": "chosen",
       "note": "extrapolated limit against collocation"
     },
     "grid_16": {
       "kind": "value",
-      "value": 0.0007521672847935479,
+      "value": 0.0007521673228720882,
       "rtol": 0.02
     },
     "grid_22": {
       "kind": "value",
-      "value": 0.0021016393527617527,
+      "value": 0.002101639325074456,
       "rtol": 0.02
     },
     "path_f": {
@@ -786,17 +862,23 @@
     }
   },
   "quoted": {
-    "off_size_f": [
-      "6.7"
+    "depth_base_w": [
+      "25"
     ],
     "off_size_w": [
       "24"
     ],
+    "per_ph": [
+      "2.75"
+    ],
     "depth_base_f": [
       "3.1"
     ],
-    "depth_base_w": [
-      "25"
+    "off_size_f": [
+      "6.7"
+    ],
+    "depth_held_f": [
+      "0"
     ],
     "j_turn_f": [
       "210"
@@ -807,8 +889,11 @@
     "supply": [
       "236"
     ],
-    "per_ph": [
-      "2.75"
+    "hco3_av_f": [
+      "5"
+    ],
+    "hco3_av_w": [
+      "5"
     ]
   },
   "breaks": {
@@ -886,11 +971,18 @@
       "temperature 293.15 K as printed",
       "reaction off and pH held together"
     ],
-    "depth_co_only_f": [
+    "depth_co_all_f": [
       "temperature 293.15 K as printed",
       "all terms in place of a held pH or an absent buffer"
     ],
-    "depth_co_only_w": [
+    "depth_co_all_w": [
+      "all terms in place of a held pH or an absent buffer"
+    ],
+    "depth_h2_all_f": [
+      "all terms in place of a held pH or an absent buffer"
+    ],
+    "depth_h2_all_w": [
+      "temperature 293.15 K as printed",
       "all terms in place of a held pH or an absent buffer"
     ],
     "ratio_off_f": [
@@ -1060,6 +1152,12 @@
     "depth_buffer_w": [
       "all terms in place of a held pH or an absent buffer"
     ],
+    "depth_fix_f": [
+      "all terms in place of a held pH or an absent buffer"
+    ],
+    "depth_fix_w": [
+      "all terms in place of a held pH or an absent buffer"
+    ],
     "min_off_all": [
       "all sets: pH held in place of the reaction off, and the reverse"
     ],
@@ -1071,6 +1169,36 @@
     ],
     "printed_base_w": [
       "printed set: reaction off in place of all terms"
+    ],
+    "printed_start_f": [
+      "printed set: reaction off in place of all terms"
+    ],
+    "printed_start_w": [
+      "printed set: reaction off in place of all terms"
+    ],
+    "depth_fine_base_f": [
+      "0.01 V depths read on the potentials of the figure"
+    ],
+    "depth_fine_base_w": [
+      "0.01 V depths read on the potentials of the figure"
+    ],
+    "depth_fine_off_f": [
+      "0.01 V depths read on the potentials of the figure"
+    ],
+    "depth_fine_off_w": [
+      "0.01 V depths read on the potentials of the figure"
+    ],
+    "depth_fine_half_f": [
+      "0.01 V depths read on the potentials of the figure"
+    ],
+    "depth_fine_half_w": [
+      "0.01 V depths read on the potentials of the figure"
+    ],
+    "hco3_av_f": [
+      "bicarbonate read at SHE -1.1 V in place of the turn"
+    ],
+    "hco3_av_w": [
+      "bicarbonate read at SHE -1.1 V in place of the turn"
     ],
     "per_ph": [
       "three quarters of the pH term in place of a held pH"
@@ -1212,7 +1340,7 @@
     ]
   },
   "rows": {
-    "defined": 36,
-    "recorded": 36
+    "defined": 38,
+    "recorded": 38
   }
 }

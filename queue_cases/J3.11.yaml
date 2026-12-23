@@ -3,10 +3,10 @@ section: J
 catalog_reference: Weng, Bell & Weber, PCCP 20 (2018)
 tier: T3
 status: unclaimed
-title: "Weng, Bell and Weber (2018): what turns the CO current in planar and gas-diffusion electrodes for CO2 reduction"
+title: "Weng, Bell and Weber (2018): loss of CO2 to hydroxide, or local pH, in planar and gas-diffusion electrodes for CO2 reduction"
 source_decision: 'DECIDED BY THE PLANNER 2026-12-22 FROM THE PAGE IMAGES (300 PPI), CHECKED 2026-12-23. ORIGIN ON DISK, READ IN FULL
   (PAGE = PDF + 16972). TABLE 1 AND EQS. 1-35 PRINT THE MODEL; ALL RESULTS ARE FIGURES, DIGITISED BY THE PLANNER. NOT PRINTED: HENRY
-  CONSTANT, K_W, SATURATION CURVE, FLUID PROPERTIES, RHE CONVERSION, PLANAR ELECTROLYTE AND LAYER (LEDGER X1-X13). ESI NOT ON DISK, NOT NEEDED.'
+  CONSTANT, K_W, SATURATION CURVE, FLUID PROPERTIES, RHE CONVERSION, WHETHER THE PLANAR CASE HAS THE 0.5 M OF P. 16975, ITS LAYER (LEDGER X1-X13). ESI NOT ON DISK, NOT NEEDED.'
 priority: P2
 structures: [S3, S10, S7]
 reference:

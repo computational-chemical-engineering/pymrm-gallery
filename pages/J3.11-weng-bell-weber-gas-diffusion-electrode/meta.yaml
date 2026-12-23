@@ -2,7 +2,7 @@
 # models.yaml is canonical; this file must not contradict it.
 id: J3.11
 slug: weng-bell-weber-gas-diffusion-electrode
-title: "Weng, Bell and Weber (2018): what turns the CO current in planar and gas-diffusion electrodes for CO2 reduction"
+title: "Weng, Bell and Weber (2018): loss of CO2 to hydroxide, or local pH, in planar and gas-diffusion electrodes for CO2 reduction"
 section: J
 status: planned
 tier: T3
@@ -26,7 +26,7 @@ reference:
     image is stored in the repository.
 
 pymrm_min_version: "3.4.1"
-runtime_seconds: 205
+runtime_seconds: 177
 datasets:
   - fig4_polarisation.csv
   - fig4_planar.csv

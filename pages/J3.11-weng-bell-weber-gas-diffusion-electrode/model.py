@@ -60,6 +60,7 @@ class Params:
     buffer: float = 1.0             # factor on k2 and k4
     ph_co: float = 1.0              # weight of the local pH in Eq. 29 for CO: 1 printed, 0 held at the bulk pH
     ph_h2: float = 1.0              # the same for H2
+    ph_fix: float = 0.0             # pH that replaces the bulk pH in Eq. 29 of the gas-diffusion electrode; 0 means the bulk pH
     # factors for the sensitivities
     x_k: float = 1.0
     x_area: float = 1.0
@@ -306,7 +307,8 @@ class GDE(Continuation):
         self.l_cl = p.load * 1e-2 / (p.rho_ag * (1 - p.eps0))                       # Eq. 24
         self.a_v = p.x_area * 3 * (1 - p.eps0) / 5e-8                                # Eq. 25
         eps_l, eps_g = (p.eps0 * p.S if self.wetted else p.eps0), p.eps0 * (1 - p.S)
-        self.ph_b, self.c_b = bulk(500.0)
+        ph_bulk, self.c_b = bulk(500.0)
+        self.ph_b = p.ph_fix or ph_bulk
         self.k_mt = p.x_k * (np.full(5, p.k_one * np.sqrt(p.q / 0.5)) if p.k_one else k_eq34(p))
         self.k_gl = D_LIQ[0] / p.film                                                # Eq. 32
         self.theta = eps_l if p.rb_eps else 1.0
@@ -486,7 +488,9 @@ class GDE(Continuation):
         carbon_out = -float(n0[:3].sum())
         k0 = float(liq.to_left @ ck)
         phi_l = s["u"][:, 4] * R * self.p.T / F
+        hco3 = s["c"][:, 1] / self.c_b[1]
         return dict(JCO=j_co, JH=j_h2, J=j_co + j_h2, FE=100 * j_co / (j_co + j_h2), K0=k0, x=liq.x_c / self.l_cl,
+                    hco3_0=float(liq.to_left @ hco3), hco3_av=float(hco3 @ liq.dx) / self.l_cl,
                     pH=ph, pH0=float(liq.to_left @ ph), pHL=float(liq.to_right @ ph), cCO2=s["c"][:, 0],
                     cCO2_0=float(liq.to_left @ s["c"][:, 0]), cK=ck, i_co=0.1 * s["i_co"], loss=carbon_out / uptake,
                     phi_l=phi_l, phi_gap=1e3 * float(np.max(np.abs(phi_l + R * self.p.T / F * np.log(ck / k0)))),
@@ -597,6 +601,8 @@ class Runs:
         missing = [e for e in potentials if e not in have]
         if missing:
             g = make()
+            if len(missing) <= 5:
+                g.E_STEP = 0.175        # few potentials asked for: fewer continuation points on the way
             have.update(g.sweep(missing))
             self.halvings[key] = self.halvings.get(key, 0) + g.halvings
             self.sweeps, self.iterations = self.sweeps + 1, self.iterations + g.iterations
@@ -723,35 +729,55 @@ def score(runs, layer, p, data, only=("4", "56", "9", "1011"), n_profile=60):
     4a rms of log10 J_CO; 4b rms of the Faradaic efficiency (points); 5ab rms of c_CO2 (mM); 5cd rms of log10 i_CO;
     6a rms of pH; 6b relative rms of K+; 9 rms (points); 1011 relative rms of the four end points of Figs. 10 and 11.
     """
-    o, i5 = {}, 0 if layer == "flooded" else 1
+    o = {}
     if "4" in only:
-        t = data["fig4"][data["fig4"].case == layer]
-        t = t.assign(she=[round(e - AXIS, 4) for e in t.E_V_RHE])
-        r = runs.gde(layer, p, tuple(sorted(set(t.she), reverse=True)))
-        for key, quantity, col in (("4a", "j_co_mA_cm2", "JCO"), ("4b", "fe_co_pct", "FE")):
-            s = t[t.quantity == quantity]
-            m = np.array([r[e][col] for e in s.she])
-            o[key] = rms(np.log10(m / s.value) if key == "4a" else m - s.value)
+        o.update(_score_polarisation(runs, layer, p, data))
     if "56" in only:
-        r = runs.gde(layer, p, tuple(round(v - 0.5, 2) for v in STATES), n_profile)
-        for key, name, col, val in (("5ab", ("fig5a", "fig5b")[i5], "c_co2_mM", lambda q: q["cCO2"]),
-                                    ("5cd", ("fig5c", "fig5d")[i5], "log10_i_co_mA_cm2", lambda q: np.log10(q["i_co"])),
-                                    ("6a", "fig6a", "ph", lambda q: q["pH"]), ("6b", "fig6b", "c_k_M", lambda q: q["cK"])):
-            t, d = data[name], []
-            for label, s in t[t.case == layer].groupby("label_V_RHE"):
-                q = r[round(label - 0.5, 2)]
-                m = np.interp(s.position, q["x"], val(q))
-                d.extend(m / s[col] - 1 if key == "6b" else m - s[col])
-            o[key] = rms(d)
+        o.update(_score_profiles(runs, layer, p, data, n_profile))
     if "9" in only:
         o["9"] = rms(np.array(runs.half_loading(layer, p)) - drawn_fig9(data, layer))
     if "1011" in only:
-        d = []
-        for name, col, field, ends in (("fig10", "porosity", "eps0", (0.3, 0.7)), ("fig11", "q_ml_min", "q", (0.05, 5.0))):
-            t = data[name][data[name].case == layer].set_index(col).j_co_mA_cm2
-            d += [runs.gde(layer, replace(p, **{field: v}), (-1.6,))[-1.6]["JCO"] / t[v] - 1 for v in ends]
-        o["1011"] = rms(d)
+        o["1011"] = _score_design(runs, layer, p, data)
     return o
+
+
+def _score_polarisation(runs, layer, p, data):
+    """Scores 4a and 4b."""
+    t = data["fig4"][data["fig4"].case == layer]
+    t = t.assign(she=[round(e - AXIS, 4) for e in t.E_V_RHE])
+    r = runs.gde(layer, p, tuple(sorted(set(t.she), reverse=True)))
+    o = {}
+    for key, quantity, col in (("4a", "j_co_mA_cm2", "JCO"), ("4b", "fe_co_pct", "FE")):
+        s = t[t.quantity == quantity]
+        m = np.array([r[e][col] for e in s.she])
+        o[key] = rms(np.log10(m / s.value) if key == "4a" else m - s.value)
+    return o
+
+
+def _score_profiles(runs, layer, p, data, n_profile):
+    """Scores 5ab, 5cd, 6a and 6b (profiles in the catalyst layer)."""
+    i5 = 0 if layer == "flooded" else 1
+    r = runs.gde(layer, p, tuple(round(v - 0.5, 2) for v in STATES), n_profile)
+    o = {}
+    for key, name, col, val in (("5ab", ("fig5a", "fig5b")[i5], "c_co2_mM", lambda q: q["cCO2"]),
+                                ("5cd", ("fig5c", "fig5d")[i5], "log10_i_co_mA_cm2", lambda q: np.log10(q["i_co"])),
+                                ("6a", "fig6a", "ph", lambda q: q["pH"]), ("6b", "fig6b", "c_k_M", lambda q: q["cK"])):
+        t, d = data[name], []
+        for label, s in t[t.case == layer].groupby("label_V_RHE"):
+            q = r[round(label - 0.5, 2)]
+            m = np.interp(s.position, q["x"], val(q))
+            d.extend(m / s[col] - 1 if key == "6b" else m - s[col])
+        o[key] = rms(d)
+    return o
+
+
+def _score_design(runs, layer, p, data):
+    """Score 1011: the end points of Figs. 10 and 11."""
+    d = []
+    for name, col, field, ends in (("fig10", "porosity", "eps0", (0.3, 0.7)), ("fig11", "q_ml_min", "q", (0.05, 5.0))):
+        t = data[name][data[name].case == layer].set_index(col).j_co_mA_cm2
+        d += [runs.gde(layer, replace(p, **{field: v}), (-1.6,))[-1.6]["JCO"] / t[v] - 1 for v in ends]
+    return rms(d)
 
 
 def drawn_fig9(data, layer):
