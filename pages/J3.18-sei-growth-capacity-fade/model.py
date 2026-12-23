@@ -47,7 +47,7 @@ def _shell_factor(y1, y2, nu):
 
 
 class SEILayer:
-    """The growing SEI layer of the page (planar or a spherical shell), one implicit step at a time.
+    """The growing SEI layer of the page (planar, or a cylindrical or spherical shell), one implicit step at a time.
 
     The cell unknown is the solvent deficit w = 1 - c^ (c^ = c / c_eq), so that the gradients, which are
     of the size of s^ at early times, are differenced from small numbers and keep their relative precision.

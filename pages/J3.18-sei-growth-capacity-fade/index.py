@@ -17,7 +17,7 @@
 # %% [markdown]
 # ---
 # title: "SEI growth and capacity fade (Pinson & Bazant): how exact the quasi-steady closed form is, and what the printed diffusivities say about aging"
-# description: "Pinson and Bazant's quasi-steady closed form for the thickness of the SEI on graphite is within 0.19 % of the full moving-boundary solution at their printed values; the curvature of the particle matters more, 1.5 % of the lithium lost after ten years at 15 °C. The page also extrapolates Ploehn et al.'s printed diffusivities from higher temperatures to 15 °C, and checks their growth constants and the per-cycle rule. No measured capacity data are compared."
+# description: "Pinson and Bazant's quasi-steady closed form for the thickness of the SEI on graphite is within 0.19 % of the full moving-boundary solution at their printed values; at these values the curvature of the 5 µm particle matters more in the long run, 1.5 % of the lithium lost after ten years at 15 °C with outward growth. The page also extrapolates Ploehn et al.'s printed diffusivities from higher temperatures to 15 °C, and checks their growth constants and the per-cycle rule. No measured capacity data are compared."
 # categories: [sec:J, struct:S12, struct:S4, struct:S3, tier:T1, data:tier2]
 # date: 2026-12-17
 # ---
@@ -29,7 +29,7 @@
 # **Pinson and Bazant's quasi-steady closed form for the thickness of the solid-electrolyte interphase (SEI) on graphite is accurate on a plane:
 # at their printed values the full moving-boundary solution differs from it by at most 0.19 %.** The error is close to proportional to ε, the
 # solvent concentration times the molar volume of the SEI (0.01 here), and reaches 2.8 % at the larger ε of Ploehn et al.'s MP cell.
-# The curvature of the graphite particle matters more: with outward growth a sphere of their size loses 1.5 % more lithium than a plane after ten years at 15 °C.
+# At Pinson and Bazant's values the curvature of the graphite particle matters more in the long run: with outward growth a sphere of 5 µm radius loses 1.5 % more lithium than a plane after ten years at 15 °C.
 # Ploehn et al.'s diffusivities from higher temperatures, extrapolated to 15 °C, give 20 % less capacity loss than their own 15 °C value, but three points
 # are too few to show that such an extrapolation fails. No measured capacity data are compared.
 #
@@ -307,7 +307,7 @@ ax.set_xlabel("time (days)"); ax.set_ylabel("SEI thickness s (nm)")
 ax.set_title("Pinson eq. [3] (solid), s = (D/k) t^ (dotted), eq. [4] (dashed); t_c = 1 h", fontsize=9)
 ax.legend(fontsize=8); plt.show()
 PLAIN = {tc: cf.plain_law_excess_pct(1.0, tc) for tc in (3600.0, 86400.0)}
-md(f"Dropping the term D/k is a larger error than the quasi-steady profile (R3): with the CHOSEN t_c = 1 h the plain square root of time is "
+md(f"At Pinson's ε, dropping the term D/k is a larger error than the quasi-steady profile (R3): with the CHOSEN t_c = 1 h the plain square root of time is "
    f"{PLAIN[3600.0]:.1f} % above eq. [3] after one year, with t_c = 1 day {PLAIN[86400.0]:.1f} %. Pinson and Bazant found the plain law less predictive "
    "for the data of Smith et al. (p. A247, Fig. 7); for those of Broussely et al. the term was \"statistically indistinguishable from zero\" (p. A247).")
 
@@ -391,8 +391,10 @@ md(" ".join(f"{T} °C: excess " + ", ".join(f"{100 * x:.3f} %" for x in RUN[f'G{
 LI_FRAC = {T: float(RUN[f"G{T}"]["vol"][-1]) * DK[T][0] / cf.graphite_layer_equivalent(P) for T in (15, 60)}
 EX20 = cf.excess_at_lithium_fraction(P, 0.2)
 md(f"The excess follows from the lithium lost: in the diffusion limit C5 gives {EX20:.1f} % when the SEI holds 20 % of the lithium that the graphite particle can store "
-   f"(372 mAh/g and 2.26 g/cm³, CHOSEN; one Li per LiF), whatever D, k and R are. After ten years the layer holds {100 * LI_FRAC[15]:.0f} % of it at 15 °C and "
-   f"{100 * LI_FRAC[60]:.0f} % at 60 °C. The 60 °C value is therefore an extrapolation far beyond the 20 % capacity loss that is often taken as the end of life of a cell.")
+   f"(372 mAh/g and 2.26 g/cm³, CHOSEN; one Li per LiF), whatever D and R are. After ten years the layer holds {100 * LI_FRAC[15]:.0f} % of it at 15 °C and "
+   f"{100 * LI_FRAC[60]:.0f} % at 60 °C. The 60 °C value is therefore an extrapolation far beyond the usual life of a cell: "
+   "a loss of 20 % of the cell's own capacity is often taken as its end (a common convention, not from these papers), and a cell normally cycles less "
+   "lithium than its graphite can store.")
 
 # %% [markdown]
 # ### R5. Arrhenius on the printed diffusivities
@@ -448,7 +450,8 @@ Q8, H8 = float(FIG8.loc["capacity", "value"]), float(FIG8.loc["capacity", "half_
 LOSS8 = cf.fig8_loss_pct(Q8, cf.val(P, "Q0_MP_15"))
 md(f"Pinson and Bazant's line in Fig. 8 reads {Q8:.3f} ± {H8:.3f} Ah at {FIG8.loc['time', 'value']} days (DIGITISED), a loss of {LOSS8:.2f} ± {100 * H8 / cf.val(P, 'Q0_MP_15'):.2f} % "
    f"of the initial {cf.val(P, 'Q0_MP_15'):.2f} Ah; the 30-60 °C line of Ploehn's diffusivities gives {100 * rows['A_MP_x_400d_15C_extrapD']:.2f} %. This compares two extrapolations "
-   "from data of the same paper and is not a validation: the measured points in Fig. 8 lie on that line or below it (an equal or a larger loss).")
+   "from data of the same paper and is not a validation: the measured points in Fig. 8 lie on that line or below it, and "
+   "the last two, near 395 and 445 days, show a loss more than one percentage point larger than the line.")
 
 # %% [markdown]
 # ### R7. Fade per cycle and the unstable SEI
@@ -776,7 +779,7 @@ C5LO15, C5HI15, C5LO60, C5HI60 = (cf.c5_excess_pct(P, cf.val(P, k) + sg * P[k][1
 md(f"""**Pinson and Bazant's quasi-steady closed form for the thickness of the solid-electrolyte interphase (SEI) on graphite is accurate on a plane:
 at their printed values the full moving-boundary solution differs from it by at most {100 * RUN['P']['maxgap']:.2f} %.** The error is close to proportional to ε, the
 solvent concentration times the molar volume of the SEI ({EPS_P:.2g} here), and reaches {100 * RUN['MP']['maxgap']:.1f} % at the larger ε of Ploehn et al.'s MP cell.
-The curvature of the graphite particle matters more: with outward growth a sphere of their size loses {100 * RUN['G15']['excess'][-1]:.1f} % more lithium than a plane after ten years at 15 °C.
+At Pinson and Bazant's values the curvature of the graphite particle matters more in the long run: with outward growth a sphere of 5 µm radius loses {100 * RUN['G15']['excess'][-1]:.1f} % more lithium than a plane after ten years at 15 °C.
 Ploehn et al.'s diffusivities from higher temperatures, extrapolated to 15 °C, give {100 * (1 - math.sqrt(X15['ratio'])):.0f} % less capacity loss than their own 15 °C value, but three points
 are too few to show that such an extrapolation fails. No measured capacity data are compared.
 

@@ -8906,7 +8906,8 @@ models:
       large-time form with an Arrhenius diffusivity for accelerated aging. The page solves the full moving-boundary problem in pymrm, with the
       transient profile, the solvent carried by the new solid and, on a sphere, the curvature, and finds that the planar
       closed form is within 0.19 % of it at the printed values, with an error close to proportional to the solvent
-      concentration times the SEI molar volume. The curvature of the particle matters more: 1.5 % more lithium lost after ten years at 15 C with outward growth.
+      concentration times the SEI molar volume. At these values the curvature of the 5 um particle
+      matters more in the long run: 1.5 % more lithium lost after ten years at 15 C with outward growth.
       It checks Ploehn et al.'s (2004) printed growth constants and diffusivities and extrapolates them from 30-60 C to 15 C, which gives 20 % less
       capacity loss than the printed 15 C value; three points are too few to show that such an extrapolation fails. It also tests the per-cycle rule on the printed silicon fade
       rates. No measured data are compared.
