@@ -33,8 +33,9 @@ reference_secondary:
   container: "AIChE Journal 42(11), 3133-3145"
   doi: "10.1002/aic.690421113"
   note: >
-    The wave model against the resolved laminar tube. Used: p. 3134 (largest errors), p. 3136 (Eq. 14 and v) and p. 3137 (Fig. 3, the limit of the
-    dispersion model), checked on the page images (journal page = PDF page + 3132). No PDF and no page image is stored in the repository.
+    The wave model against the resolved laminar tube. Used: p. 3134 (largest errors), p. 3135 (the dispersion model is an endless
+    tube), p. 3136 (Eq. 14 and v), p. 3137 (Fig. 3, the limit of the dispersion model), p. 3138 (Table 1, Fig. 4), p. 3141 (Fig. 5,
+    the concentration peaks) and p. 3144 (Eq. 35), checked on the page images (journal page = PDF page + 3132). No PDF and no page image is stored in the repository.
 
 origin_not_consulted:
   - authors: ["Westerterp, K. R.", "Dil'man, V. V.", "Kronberg, A. E.", "Benneker, A. H."]

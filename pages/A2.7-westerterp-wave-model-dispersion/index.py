@@ -162,10 +162,10 @@ def down(x, digits=1):
 # $$ j = -\frac{D_e}{1 + \tau q'(\bar c)}\,\bar c_x , $$
 #
 # which is an ordinary dispersion model with the reaction rate in its coefficient. The page solves it with
-# Eq. 2. We did not find this form in the 1995 or the 1996 paper. The 1996 paper says that agreement of a
-# Fickian equation with the exact model "can be reached only with an empirical reaction-dependent dispersion
-# coefficient (Kulkarni and Vasudeva, 1976) or through empirical manipulation with the boundary conditions"
-# (p. 3137).
+# Eq. 2. The coefficient is not fitted: it follows from Eq. 22. We did not find this form in the 1995 or the
+# 1996 paper. The 1996 paper says that agreement of a Fickian equation with the exact model "can be reached only
+# with an empirical reaction-dependent dispersion coefficient (Kulkarni and Vasudeva, 1976) or through empirical
+# manipulation with the boundary conditions" (p. 3137). The 1976 paper was not read, so a similar form may be in it.
 
 # %% [markdown]
 # ## Parameters and assumptions
@@ -177,8 +177,9 @@ def down(x, digits=1):
 # **From the paper:** the three constants, no axial molecular diffusion (p. 2016), a uniform feed, $j = 0$ at
 # the inlet.
 #
-# **CHOSEN by the page:** the outlet is the mixing cup $\overline{uc}/\bar u = \bar c + j$ (the paper names no
-# outlet quantity; the area mean is scored too); the ranges $K$ = 0.1 to 1e5 and $Da$; the second-order rate;
+# **CHOSEN by the page:** the outlet is the mixing cup $\overline{uc}/\bar u = \bar c + j$ (the 1995 paper names no
+# outlet quantity, the 1996 paper shows the area mean in Fig. 1 and the mixing cup in Figs. 2 and 3; the area mean
+# is scored too); the ranges $K$ = 0.1 to 1e5 and $Da$; the second-order rate;
 # the largest error over all lengths, in % of the feed, as the measure; the times of the fronts; every
 # threshold. The thresholds were set with the values of a planning calculation known, so passing them is
 # a regression check, not a prediction.
@@ -256,19 +257,20 @@ say("**In a laminar tube reactor with a fast first-order reaction, the wave mode
     "feed, where Taylor-Aris dispersion is off by up to <<d:.0f>> %. Most of that gain comes from one term, the reaction rate in the flux "
     "equation: Taylor-Aris dispersion with the rate put into its coefficient, $D_e/(1 + ka^2/15D)$, stays within <<r:.1f>> %, and none of the "
     "three has a fitted number. For an error below 1 % of the feed, Taylor-Aris dispersion is good enough up to $K = ka^2/D$ = <<k1:.0f>>, "
-    "with the rate in its coefficient up to <<k3:.0f>>, and the wave model up to <<k4:.0f>>. The two flux derivatives are needed at high "
-    "conversion or when the area mean is read at the outlet, and, compared with the rate in the coefficient alone, they do harm for a fast "
-    "second-order reaction. The price of two velocities is "
+    "with the rate in its coefficient up to <<k3:.0f>>, and the wave model up to <<k4:.0f>>. For a first-order reaction the two flux "
+    "derivatives are needed at high conversion or when the area mean is read at the outlet; for the mixing cup of a second-order reaction with "
+    "$K = kc_0a^2/D$ above about <<k5:.0f>> the rate in the coefficient alone has the smaller largest error. The price of two velocities is "
     "a tracer front that arrives as two jumps.**",
     w=up(100 * B["t_wave_limit"]), d=100 * B["t_disp_limit"], r=up(100 * B["t_rateonly_limit"]), k1=down(B["K_1pct_disp"], 0),
-    k3=down(B["K_1pct_rateonly"], 0), k4=down(B["K_1pct_wave"], 0))
+    k3=down(B["K_1pct_rateonly"], 0), k4=down(B["K_1pct_wave"], 0), k5=B["c22_K"])
 say("**Where it holds.** These are largest errors over all lengths, for <<n:d>> rate constants from $K$ = 0.1 to 1e5 and the closed limit of a fast "
     "reaction, with a uniform feed. They are a statement about Eq. 3, which has no axial molecular diffusion. A real tube needs more: it must be many radii "
     "long, $K \\ll Da\\,Pe$, and axial diffusion must be slow against the reaction, $K \\ll Pe^2$, with $Pe = \\bar u a/D$. At $Pe$ = 1000 and "
     "$Da$ = 1 a tube is <<l1:.0f>> radii long at $K$ = 50 and <<l2:.2f>> radii at $K$ = 1e5, so the fast limit is a bound of the equations, not a "
     "design case.\n\n"
     "**One printed constant does not help here.** With $u_a$ = 0 instead of the printed 1/4 the wave model's worst error is <<u0:.2f>> %, not "
-    "<<u4:.2f>> %. For $K \\to \\infty$ every fluid layer reacts on its own, and the exact outlet is a velocity-weighted average over the velocity distribution. For "
+    "<<u4:.2f>> %. The 1996 paper has $u_a$ = 0 as well: two-point radial collocation gives Eqs. 21-22 with $\\tau = a^2/16D$ and $u_a = 0$ (its Eq. 35, "
+    "p. 3144). It calls the difference from the printed set \"not very important\" for many calculations. For $K \\to \\infty$ every fluid layer reacts on its own, and the exact outlet is a velocity-weighted average over the velocity distribution. For "
     "the parabola that distribution is uniform between 0 and $2\\bar u$, so it is symmetric; $u_a$ = 1/4 gives the two velocities a "
     "skewness of <<sk:.3f>> that it does not have. This explains the direction only: the best $u_a$ in this limit is not 0 but negative (R2). "
     "The printed value gives the smaller error at slow reaction (R2).",
@@ -322,10 +324,10 @@ fig.tight_layout()
 plt.show()
 say("**Reading the right panel.** An error of 1 % is passed at $K$ = <<a:.2f>> by Taylor-Aris dispersion, at <<b:.1f>> with the rate in the coefficient and "
     "at <<c:.1f>> by the wave model. The first is a reaction time of <<rt:.3f>> $a^2/D$, close to the time that `A2.3` finds for the growth of the variance to come "
-    "within 10 % of Taylor's value (<<s:.3f>>). The 1996 paper names a higher limit for Eqs. 1-2, with the looser word \"adequate\": "
+    "within 10 % of Taylor's value (<<s:.3f>>). The 1996 paper gives a looser limit, for Eq. 1 in an endless tube (p. 3135), and does not say which error counts as \"adequate\": "
     "\"The SDM gives adequate results only if $\\alpha_{1,2} \\le 15$, as is well known\" (p. 3137; $\\alpha = ka^2/D$). The 1995 paper states a limit in words: Eq. 11 \"is applicable only for slow spatial variations in and "
     "slow temporal evolutions of the concentration\" (p. 2017). Above $K$ = <<kp:.1f>>, far outside that range, the largest error of Eqs. 1-2 exceeds that of plug "
-    "flow, because $D_ek/\\bar u^2$ grows without bound. With Eq. 2 the model then turns into a stirred tank, $1/(1+Da)$; in an endless tube it does "
+    "flow, because $D_ek/\\bar u^2$ grows without bound. The 1996 paper says the same of high reaction rates (p. 3137). With Eq. 2 the model then turns into a stirred tank, $1/(1+Da)$; in an endless tube it does "
     "worse still (R2). The wave model's error rises with $K$ at every step of the scan, and over the scan "
     "Eqs. 1-2 have at least <<r:.1f>> times its error.",
     a=B["K_1pct_disp"], b=B["K_1pct_rateonly"], c=B["K_1pct_wave"], rt=1 / B["K_1pct_disp"], s=SETTLE[10], kp=B["c8_K_plug"], r=down(B["c6_ratio_min"]))
@@ -353,7 +355,7 @@ for _m in ("wave", "rateonly", "disp"):
 # %%
 say("**Against the authors' own limit.** Kronberg et al. (1996, p. 3134) state, for \"arbitrary values of the reaction constants and a "
     "conversion of 99%\", that the maximum error in the bulk concentration \"does not exceed 8.7% in the case of a steady-state reactor "
-    "with a first-order chemical reaction and 16.7% for a second-order reaction.\" The page reads these as percentages of the exact value: in % of the feed its own errors are far below "
+    "with a first-order chemical reaction and 16.7% for a second-order reaction.\" The page reads these as percentages of the exact value, although p. 3137 calls the 16.7 % a \"maximum absolute error\": in % of the feed its own errors are far below "
     "them. In the limit $K \\to \\infty$ the largest error relative to the exact outlet, for outlets above 1 % of the feed, is <<a:.2f>> % for the first order and <<b:.2f>> % for the second. The first "
     "belongs to the same first-order solution whose largest error is <<f:.2f>> % of the feed over all rate constants and lengths (R1): one "
     "result in two measures.",
@@ -372,7 +374,7 @@ display(Markdown("| $K$ | $Da$ | tube outlet | wave model, % of feed | rate in t
 _o = "".join(f"| {K:g} | " + " | ".join(f"{100 * B[f'o2_{m}_K{K:g}']:.3f}" for m in ("wave", "rival", "disp")) + " |\n" for K in (1.0, 5.0, 50.0, 500.0))
 display(Markdown("Largest error for $Da$ from 0.02 to 12, % of the feed:\n\n| $K$ | wave model | rate in the coefficient | Eqs. 1-2 |\n|---|---|---|---|\n" + _o))
 say("The wave model is closer than Eqs. 1-2 at <<n:d>> of the 12 outlets, and closer than the model with the rate in its coefficient at <<m:d>> of 12. Over all "
-    "lengths the simpler model overtakes the wave model at $K$ = <<k:.2f>> (one crossing between 1 and 500). So the flux derivatives help a slow "
+    "lengths the simpler model overtakes the wave model at $K$ = <<k:.2f>> (one crossing between 1 and 500). So for the mixing cup the flux derivatives help a slow "
     "second-order reaction and not a fast one. The wave model's largest error at $K$ = 500 lies at $Da$ = <<da:.1f>>, beyond the twelve outlets.",
     n=B["c13_wave_closer"], m=B["c13_wave_closer_than_rival"], k=B["c22_K"], da=B["_o2_Da_K500"][0])
 
@@ -420,8 +422,8 @@ display(Markdown("Largest error when the outlet is read as the **area mean** $\\
                  "| $K$ | wave model | rate in the coefficient | Eqs. 1-2 |\n|---|---|---|---|\n" + _m))
 say("- **Outlet quantity.** Read as the area mean, the wave model's bound becomes <<a:.1f>> % (near the inlet, $Da$ = <<ad:.2f>>). The order of the three models at "
     "these rates stays the same, but the headline does not hold for this reading: at $K$ = 1e5 the rate term alone takes the error from <<m0:.1f>> "
-    "to <<m1:.1f>> %, the flux derivatives alone to <<m2:.1f>> %, and both together to <<m3:.1f>> %. The paper does not say which quantity is read "
-    "at the outlet.\n"
+    "to <<m1:.1f>> %, the flux derivatives alone to <<m2:.1f>> %, and both together to <<m3:.1f>> %. The 1995 paper does not say which quantity is read "
+    "at the outlet; the 1996 paper shows both.\n"
     "- **Outlet condition of Eq. 1.** In an endless tube instead of Eq. 2, Taylor-Aris dispersion is worse, <<s:.0f>> % at $K$ = 1e5. The model with the rate in "
     "its coefficient has <<r:.2f>> % at worst, so its result does not hang on Eq. 2.\n"
     "- **$u_a$.** The printed 1/4 gives a smaller error than $u_a$ = 0 below $K$ = <<k:.2f>> and a larger one above. With $D_e$ and $\\tau$ kept, the $u_a$ with "
@@ -470,9 +472,14 @@ say("With +8/105 the ratio stays within <<m:.2f>> % of 1 from $X_2$ = 10 to 20. 
 #
 # Without reaction, a step in the feed (or a step released at $t = 0$: in the tube and in the wave model
 # nothing moves upstream, so the two are one problem). For Eq. 1 the page uses the solution on an **open line**,
-# not Eq. 2, so R4 does not test the reactor model of R1. The authors describe the jumps themselves: for a sharp
-# pulse at an early stage the wave model "predicts unrealistic concentration peaks", and for a smoother initial
-# distribution its results "are not unrealistic anymore at any stage of dispersion" (1996, p. 3141).
+# not Eq. 2, so R4 does not test the reactor model of R1.
+#
+# The 1996 paper shows both jumps itself, for a step in the feed of a reactor, beside measured outlets (Fig. 5,
+# p. 3141). For a sharp pulse at an early stage the wave model "predicts unrealistic concentration peaks that,
+# however, correspond to the double-peaked behavior of the experimental breakthrough curves", and for a smoother
+# initial distribution its results "are not unrealistic anymore at any stage of dispersion" (p. 3141). The paper
+# also compares the variance and the third moment after a uniform release with the exact tube (Table 1 and
+# Fig. 4, p. 3138); the variance and skewness below recompute that comparison.
 
 # %%
 fig, ax = plt.subplots(1, 3, figsize=(13, 3.9))
