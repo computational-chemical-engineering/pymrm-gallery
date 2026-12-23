@@ -3,6 +3,7 @@
 import sys
 from pathlib import Path
 
+import numpy as np
 import pandas as pd
 
 HERE = Path(__file__).resolve().parent
@@ -40,6 +41,15 @@ def test_printed_sign_has_no_step_past_the_pole():
         assert e.n_reached < cf.n_pole(K, xr)
     else:
         raise AssertionError("the printed-sign march passed its pole")
+
+
+def test_fit_law_recovers_the_law_and_scatter_free_points_keep_the_tie():
+    c2 = dict(C, alpha_k=0.012, beta_r=2.1, E_h=27e3)
+    n = np.arange(1.0, 11.0)
+    pts = {t: (n, cf.e6(c2, t, n)) for t in (700, 620, 580, 510)}
+    law = cf.fit_law(C, pts)
+    assert max(abs(law[k] / c2[k] - 1.0) for k in ("alpha_k", "beta_r", "E_h")) < 1e-6
+    assert cf.sum_squares(pts, cf.fit_each(pts)) < 1e-12
 
 
 def test_stored_claim():

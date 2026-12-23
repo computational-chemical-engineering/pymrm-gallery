@@ -16,20 +16,25 @@
 
 # %% [markdown]
 # ---
-# title: "CaO carbonation deactivation: does the temperature law carry its own fits?"
-# description: "Criado, Arias and Abanades (2018) propose, for the Grasa-Abanades decay curve, a three-constant law (eq 6) for the same temperatures as their per-temperature fits. The page tests what the 13 printed constants decide: eq 6 ties k X_r to one value at every temperature, the note's own table does not, and over N = 1 to 10, the cycles the note measured, the two still track each other while their asymptotes differ."
+# title: "CaO carbonation deactivation: one temperature law against the measured points"
+# description: "Criado, Arias and Abanades (2018) give one law with three constants (eq 6) for the conversion of CaO at the end of the fast carbonation stage, for N = 1 to 10 cycles at 450 to 725 °C. The page reads their 50 plotted points and compares eq 6, their separate fits per temperature and refits. Eq 6 describes the points nearly as well as the separate fits, although the two sets of constants disagree; neither set gives the capacity after many cycles."
 # categories: [sec:B, struct:S1, tier:T1, data:tier2, phase:gas-solid]
 # date: 2026-12-09
 # ---
 #
-# # CaO carbonation deactivation: does the temperature law carry its own fits?
+# # CaO carbonation deactivation: one temperature law against the measured points
 #
 # **Catalog ID:** `B3.5` · **Structures:** `S1` (eq 5 as an initial-value problem in the cycle number $N$) · **Tier:** T1
 #
-# The CO2 carrying capacity of a CaO sorbent falls from cycle to cycle. Grasa and Abanades (2006) described that decay with one curve in two constants, the deactivation constant $k$ and the residual conversion $X_r$.
-# Criado, Arias and Abanades (2018) refit that curve at five carbonation temperatures (a table inside their Figure 2) and propose a law in three constants, eq 6, for the same temperatures, from a product-layer model (eqs 2 to 5).
-# This page holds the note to what it prints: does eq 6 follow from eqs 2 to 5, and does it carry the note's own per-temperature fits? The points behind the fits are printed only as figure markers, so the page uses the equations and the printed
-# numbers, nothing digitised.
+# **The law of Criado, Arias and Abanades (2018) for the capacity of a CaO sorbent after repeated use, three constants for 450 to 725 °C, describes their points nearly as well as their separate fits per temperature (rms error 0.022 against 0.020), although the two sets of constants disagree.**
+# The law fixes k X_r (deactivation constant times residual conversion) at 0.0265; the fits give 0.0255 to 0.0438.
+# Random scatter of 5 % in the points can cause this spread.
+# Both sets are for the end of the fast carbonation stage and at most ten cycles, where their curves lie within 12 % of each other.
+# Neither gives the capacity after many cycles, which depends on X_r: at 650 °C their X_r differ by 35 %.
+#
+# **Where the two sets come from.** The capacity of CaO to take up CO2 falls from cycle to cycle. Grasa and Abanades (2006) described that decay with one curve in two constants, $k$ and $X_r$ (eq 1 below).
+# Criado, Arias and Abanades (2018) fit that curve, at five carbonation temperatures, to the conversion at the end of the fast carbonation stage, which is smaller than the capacity after 5 min (a table inside their Figure 2), and propose a law in three constants, eq 6, for the same temperatures, from a product-layer model (eqs 2 to 5).
+# This page asks three questions: does eq 6 follow from eqs 2 to 5 (R1), does it agree with the note's own fits per temperature (R2, R3), and which of the two describes the measured points better (R5)? The points are printed only as figure markers; the page reads them from Figure 2.
 
 # %%
 # Bootstrap: the pymrm this page was checked with, and the gallery files it was
@@ -94,14 +99,14 @@ def say(text, **v):
 # doi 10.1021/acs.iecr.8b02111 (the standard ACS form, not resolved against Crossref), read in full from 300 ppi page images (5 pages; journal page = PDF page + 12594). **What it prints:** the decay curve as its eq 1
 # (p. 12597), attributed as "the equation proposed by Grasa et al."; the product-layer model, eqs 2 to 5 (p. 12597); eq 6 and its three constants in the body text below Figure 3 (p. 12598); the table inside the Figure 2 image, $k$ and $X_r$ of eq 1
 # fitted at 725, 650, 550, 500 and 450 °C (p. 12596); the 650 °C fit of the 5 min capacity $X_N$ and the two values it quotes from the literature (p. 12597). **What it does not print:** the value of $R$, the fit method, weights or
-# uncertainties of the table and of eq 6, the initial value from which eq 5 is integrated, the $(X_{K\text{-}D})_N$ points as numbers (Figures 1 to 3 show markers only), and $X_N$ at any temperature but 650 °C.
+# uncertainties of the table and of eq 6, the initial value from which eq 5 is integrated, the $(X_{K\text{-}D})_N$ points as numbers (Figures 2 and 3 show them as markers), and $X_N$ at any temperature but 650 °C.
 #
-# **Origin, checked.** G. S. Grasa, J. C. Abanades, *CO2 capture capacity of CaO in long series of carbonation/calcination cycles*, Ind. Eng. Chem. Res. **45**(26), 8846-8851 (2006), doi 10.1021/ie0606946: reference 15 of the note, read for this check from the page images (6 pages, 8846 to 8851): eq 5 on p. 8850 is the form of the note's eq 1, and Table 1 (p. 8850; limestone, calcination below 950 °C for at most 20 min, carbonation at 650 °C) prints $k$ = 0.52, $X_r$ = 0.075, the two values the note quotes. Its eq 4 (p. 8850) integrates the decay with the same minus sign and the same start, $X$ = 1 at $N$ = 0, that this page chooses for the note's eq 5.
-# The page takes from it only these: the form of eq 1, the two values, and the sign and start of its eq 4. It claims nothing else about the 2006 paper.
+# **Origin, checked.** G. S. Grasa, J. C. Abanades, *CO2 capture capacity of CaO in long series of carbonation/calcination cycles*, Ind. Eng. Chem. Res. **45**(26), 8846-8851 (2006), doi 10.1021/ie0606946: reference 15 of the note, read for this check from the page images (6 pages, 8846 to 8851): eq 5 on p. 8850 is the form of the note's eq 1, and the first row of Table 1 (p. 8850; a compilation of several limestones, 0.1 to 1 mm, calcination below 950 °C for at most 20 min, carbonation at 650 °C) prints $k$ = 0.52, $X_r$ = 0.075, the two values the note quotes. Its eq 3 (p. 8850) prints the surface decay with a minus sign, and its eq 4 integrates it from $X$ = 1 at $N$ = 0: the sign and the start under which the note's eq 5 gives eq 6.
+# The page takes from it only these: the form of eq 1, the two values, the sign and start of its eqs 3 and 4, and the residual conversion measured over long series (p. 8850, quoted under Reuse).
 #
 # **The claim under test.** The note says eq 6 follows "by integrating eq 5 with N" (p. 12597), that it is "analogous to eq 1" (p. 12598), and that "A reasonable good agreement" with the measured points is obtained with its three
-# constants (p. 12598), with eqs 2 to 6 holding "between 450 and 725 °C". The points are not printed, so the page cannot test the agreement with the data. It tests what the printed material decides: **does eq 6 follow from eqs 2 to 5,
-# and does it carry the note's own per-temperature fits (the Figure 2 table)?** Choices of the page are labelled CHOSEN where they enter.
+# constants (p. 12598), with eqs 2 to 6 holding "between 450 and 725 °C". It compares the points with eq 6 in Figure 3 and with the fits per temperature in Figure 2, and prints no measure of either agreement. The page tests: **does eq 6 follow from eqs 2 to 5,
+# does it agree with the note's own fits per temperature (the Figure 2 table), and how well does each of them describe the 50 points of Figure 2?** Choices of the page are labelled CHOSEN where they enter.
 
 # %% [markdown]
 # ## The published model
@@ -130,10 +135,10 @@ def say(text, **v):
 # **Re-derived on this page.** (D1) Eq 5 follows exactly from eqs 2 to 4 at fixed $T$, with the sign of eq 4: eq 2 gives $X = S h/\kappa$ (the note assumes $S_N$ identical in all experiments, p. 12597). (D2) With
 # $u = 1/(X - X_r)$, eq 5 with a **minus** sign, $dX/dN = -K(X - X_r)^2$, gives $u' = K$ and from $X(0) = 1$ exactly eq 6. With the printed (plus) sign $u' = -K$, and $u$ reaches 0 at the pole $N_p = 1/(K(1 - X_r))$.
 # (D3) Eq 2 at $N = 0$ gives $X_0 = S_0 h(T)/\kappa$, so $K X_0 = k'$ at every $T$, and eq 5 integrated from that $X_0$ gives curves at different $T$ that are proportional to $h(T)$. Eq 6 instead starts every $T$ at $X(0) = 1$,
-# which eq 2 allows only with $E_h = 0$: "analogous to eq 1" (the note's words) is accurate; "by integrating eq 5" holds with $X(0) = 1$ assumed. (D4) Eq 6 fixes $k(T)\,X_r(T) = \alpha_k\beta_r$ at every $T$, and gives $\ln k$ and $\ln X_r$
+# which eq 2 allows only with $E_h = 0$: eq 6 is "analogous to eq 1" (the note's words) and is the integral of eq 5 from $X(0) = 1$, but it does not keep the proportionality to $h(T)$ of eqs 2 and 3 (numbers in R1). (D4) Eq 6 fixes $k(T)\,X_r(T) = \alpha_k\beta_r$ at every $T$, and gives $\ln k$ and $\ln X_r$
 # slopes $+E_h/R$ and $-E_h/R$ in $1/T$: one energy for both columns. (D5) $N^* = (1/X_r - 1/(1 - X_r))/k$.
 #
-# **Misprints and ambiguities (as printed, corrected, evidence).** M1: eqs 4 and 5 print no minus sign; a decay needs $d(S/S_0)/dN < 0$, and eq 6 is the integral only with the minus sign (D2); with the printed sign the solution has a pole
+# **Misprints and ambiguities (as printed, corrected, evidence).** M1: eqs 4 and 5 print no minus sign; a decay needs $d(S/S_0)/dN < 0$, the 2006 paper prints the same decay as $-d(S/S_0)/dN = k(S/S_0 - S_r/S_0)^2$ (its eq 3, p. 8850), and eq 6 is the integral only with the minus sign (D2); with the printed sign the solution has a pole
 # (R1). Eq 6 agrees with the minus sign. M2: $M_{CaO}$ is called "molecular volume" (p. 12597 and the nomenclature) with units kg/kmol: it is the molar mass.
 # M3: eq 5 writes $dX_{K\text{-}D}/dN$ on the left and $X$ in the bracket: the same quantity. M4: "Grasa et al." for a two-author paper (reference 15). A1: "the table attached to the figure" (p. 12597) is the table inside the Figure 2 image.
 # A2: the 650 °C values of R4 are for $X_N$ (5 min); the table and eq 6 are for $(X_{K\text{-}D})_N$: different quantities. A3: the note does not say whether eq 6 was fitted to the points or to the table.
@@ -141,10 +146,10 @@ def say(text, **v):
 # %% [markdown]
 # ## Parameters and assumptions
 #
-# Every constant below names the document it came from. **CHOSEN** on this page, with the reason: $R$ = 8.314462618 J/(mol K) (the note prints no value); $T$[K] = $T$[°C] + 273.15; the minus sign of eq 5 and $X(0) = 1$
-# (the only reading under which eq 6 is the integral of eq 5, D2); the rounding model (a printed entry stands for half a unit of its last digit either side; for $\lambda^*$ the larger of the two log half-widths); unweighted least squares on
+# Every constant below names the document it came from. **CHOSEN** on this page, with the reason: $R$ = 8.314462618 J/(mol K) (the note prints no value); $T$[K] = $T$[°C] + 273.15; the minus sign of eq 5 (M1; the start $X(0) = 1$ is no choice: eq 6 gives 1 at $N$ = 0 at every $T$); the rounding model (a printed entry stands for half a unit of its last digit either side; for $\lambda^*$ the larger of the two log half-widths); unweighted least squares on
 # all five $T$ for the Arrhenius slopes (the note prints no weights); the variant without 725 °C (the note picks that point by a different rule, "the time at which the reaction rate starts to sharply decrease", p. 12597);
-# the window $N$ = 1 to 10 (the note's ten cycles) and $N$ = 60 for plots; the thresholds of verdicts (d) and (e); and the step ladder of the march. Every threshold was fixed before the run.
+# the window $N$ = 1 to 10 (the note's ten cycles) and $N$ = 60 for plots; the thresholds of verdicts (d) and (e); the step ladder of the march; and in R5 equal and relative weights side by side (the note prints no weights) and a scatter test with 5 % relative scatter, 100 trials and a fixed seed.
+# The thresholds of the verdicts were fixed before the run.
 
 # %%
 C0 = dict(cf.CONST)
@@ -158,8 +163,9 @@ print(f"CHOSEN: R = {C0['R']} J/(mol K), T0 = {C0['T0']} K, window N = 1..{C0['n
 # ## The data
 #
 # `data/criado-2018-fig2-table.csv` holds the ten numbers of the table printed inside the Figure 2 image (p. 12596): $k$ and $X_r$ of eq 1 fitted to $(X_{K\text{-}D})_N$ at five temperatures. They are **printed numbers read from the
-# figure image** at 300 ppi, stored as printed strings, not digitised points; the text layer of the PDF does not contain them. They are fitted parameters, not measurements, and their uncertainty is not printed. The markers and
-# curves of Figures 1 to 3 are not read and carry nothing on this page. `data/check_values.csv` holds the check values (their count is printed below), computed from the equations by a script of the build plan (numpy and scipy,
+# figure image** at 300 ppi, stored as printed strings, not digitised points; the text layer of the PDF does not contain them. They are fitted parameters, not measurements, and their uncertainty is not printed.
+# `data/criado-2018-fig2-markers.csv` holds the 50 measured points of Figure 2, $(X_{K\text{-}D})_N$ for $N$ = 1 to 10 at the five temperatures, **digitised** from the 600 ppi image inside the PDF. The reading error is 0.002 in conversion, and 0.004 for the
+# three 500 °C markers at $N$ = 6, 8 and 10, which are partly hidden by 450 °C markers (column `err`). The curves of Figure 2, read the same way at $N$ = 1 to 10, agree with eq 1 and the table within 0.002. The page draws nothing from Figure 1; Figure 3 served to check the reading. `data/check_values.csv` holds the check values (their count is printed below), computed from the equations by a script of the build plan (numpy and scipy,
 # no pymrm, no page code); they compare nothing with a printed number.
 
 # %%
@@ -167,14 +173,18 @@ TAB_DF = load_data("criado-2018-fig2-table.csv", page=PAGE, dtype=str)
 TAB0 = cf.table_from_frame(TAB_DF)
 print(cite_data(load_meta("criado-2018-fig2-table.csv", page=PAGE)))
 print(cite_data(load_meta("check_values.csv", page=PAGE)))
+MARK_DF = load_data("criado-2018-fig2-markers.csv", page=PAGE)
+POINTS0 = cf.points_from_frame(MARK_DF)
+print(cite_data(load_meta("criado-2018-fig2-markers.csv", page=PAGE)))
 print(TAB_DF.to_string(index=False))
+print(MARK_DF.pivot(index="N", columns="T_degC", values="X_KD")[list(cf.T_EVAL)].to_string())
 
 # %% [markdown]
 # ## PyMRM implementation
 #
 # `model.py` integrates eq 5, $dX/dN = sK(X - X_r)^2$, from $X(0)$ to $N$ = 10 by the theta-method ($\theta = 1/2$, Crank-Nicolson), one `pymrm.newton` solve per step (one unknown, analytic Jacobian $1 - h\theta\, 2sK(X - X_r)$;
-# `success` checked at every step, `NewtonBreakdown` caught and reported as a step with no solution). $s = -1$ is the page's reading (CHOSEN), $s = +1$ the printed sign. The same march on $u = 1/(X - X_r)$, $u' = -sK$, is exact for
-# any $\theta$: it is the round-off companion of the step ladder. `closed_form.py` holds eqs 1 and 6, the pole, $N^*$, the rounding tests, the Arrhenius slopes, a numpy march with each step's quadratic root in closed form,
+# `success` checked at every step, `NewtonBreakdown` caught and reported as a step with no solution). $s = -1$ is the page's reading (M1), $s = +1$ the printed sign. The same march on $u = 1/(X - X_r)$, $u' = -sK$, is exact for
+# any $\theta$: it is the round-off companion of the step ladder. `closed_form.py` holds eqs 1 and 6, the pole, $N^*$, the rounding tests, the Arrhenius slopes, the fits to the measured points (scipy `least_squares`), a numpy march with each step's quadratic root in closed form,
 # and scipy's DOP853 for the pole. **The contract:** every check value is reproduced by `closed_form.check_rows` before the first claim.
 
 # %%
@@ -277,6 +287,8 @@ def part_r2(table="printed", alpha_k_factor=1.0, beta_r_factor=1.0, lp_side="lar
     lp_ = cf.lambda_parts(C, tab, side=lp_side)
     out["r2_lambda_k_only"], out["r2_lambda_xr_only"], out["r2_lambda_two_energies"], out["r2_lambda_tie"] = (
         lp_["k_only"], lp_["xr_only"], lp_["two_energies"], lp_["tie"])
+    coarse = cf.lambda_parts(C, cf.coarse_k_table(tab), side=lp_side)
+    out["r2_lambda_k_step005"], out["r2_lambda_tie_step005"] = coarse["k_only"], coarse["tie"]
     out["r2_count_consistent"] = cf.count_consistent(C, tab)
     lo = min(out["r2_rho"], lam_all, lam_no)
     out["r2_verdict_b"], out["_m_b"] = bool(lo > 1.0), lo - 1.0
@@ -310,9 +322,11 @@ def part_r3(table="printed", n_window=None, alpha_k_factor=1.0, beta_r_factor=1.
     return out
 
 
-def part_d3(d3_x0=None):
-    """D3: eq 5 from eq 2's X_0 gives curves proportional to h(T); ``d3_x0`` starts both temperatures from one X(0)."""
-    return {"r1_d3_prop_gap": cf.d3_proportional_gap(d3_x0=d3_x0)}
+def part_d3(d3_x0=None, E_h_factor=1.0):
+    """D3: eq 5 from eq 2's X_0 gives curves proportional to h(T); ``d3_x0`` starts both temperatures from one X(0). The ratio
+    X(450)/X(725) that this gives at every N, and the ratios of eq 6 at N = 1 and 10."""
+    r_ = cf.temperature_ratios(consts(E_h=C0["E_h"] * E_h_factor))
+    return {"r1_d3_prop_gap": cf.d3_proportional_gap(d3_x0=d3_x0), "r1_ratio_h": r_["h"], "r1_ratio_eq6_N1": r_["n1"], "r1_ratio_eq6_N10": r_["n10"]}
 
 
 def part_r4(table="printed", k_2006=None, xr_2018=None, beta_r_factor=1.0):
@@ -322,6 +336,49 @@ def part_r4(table="printed", k_2006=None, xr_2018=None, beta_r_factor=1.0):
     r = cf.r4_rows(C, get_table(C, table))
     return {"r4_gap_max": r["gap"], "r4_n_gap": r["n_gap"], "r4_XN_2018_N1": r["x18_1"], "r4_XN_2018_N10": r["x18_10"],
             "r4_XN_2006_N1": r["x06_1"], "r4_XN_2006_N10": r["x06_10"], "r4_ratio_tab": r["ratio_tab"], "r4_ratio_eq6": r["ratio_eq6"]}
+
+
+def shifted_points(T_shift):
+    """The markers with those of one temperature read one cycle too early (N gets the value of N + 1; the last is kept)."""
+    out = dict(POINTS0)
+    N, X = out[T_shift]
+    out[T_shift] = (N, np.append(X[1:], X[-1]))
+    return out
+
+
+def part_r5(table="printed", shift_T=None, alpha_k_factor=1.0, beta_r_factor=1.0):
+    """R5: eq 6, the table, one refitted law and separate refits against the 50 points, with equal and with relative weights."""
+    C = consts(alpha_k_factor, beta_r_factor)
+    tab = get_table(C, table)
+    pts = POINTS0 if shift_T is None else shifted_points(shift_T)
+    n = sum(len(N) for N, _ in pts.values())
+    out = {}
+    for tag, rel in (("abs", False), ("rel", True)):
+        law, each = cf.fit_law(C, pts, rel), cf.fit_each(pts, rel)
+        sets = dict(eq6=cf.law_pairs(C, pts), table={T: (r["k"], r["xr"]) for T, r in tab.items()}, law=cf.law_pairs(law, pts), each=each)
+        ss = {k_: cf.sum_squares(pts, m_, rel) for k_, m_ in sets.items()}
+        for k_, v in ss.items():
+            out[f"r5_ss_{tag}_{k_}"], out[f"r5_rms_{tag}_{k_}"] = v, float(np.sqrt(v / n))
+        out[f"r5_F_{tag}"], out[f"r5_p_{tag}"] = cf.f_test(ss["law"], ss["each"], 3, 2 * len(pts), n)
+        for c_ in ("alpha_k", "beta_r", "E_h"):
+            out[f"r5_law_{tag}_{c_}"] = law[c_]
+        out[f"r5_law_{tag}_xr_T650"] = cf.xr6(law, 650)
+        out[f"_sets_{tag}"] = sets
+    dev = {(T, int(N_)): float(cf.e6(C, T, N_) / X_ - 1.0) for T, (N, X) in pts.items() for N_, X_ in zip(N, X)}
+    worst = max(dev, key=lambda q: abs(dev[q]))
+    out["r5_eq6_maxdev"], out["_worst"], out["_dev"] = abs(dev[worst]), worst, dev
+    out["r5_eq6_mindev"] = min(dev.values())
+    out["_mindev_at"] = min(dev, key=dev.get)
+    return out
+
+
+def part_scatter(scatter=None):
+    """R5: points exactly on eq 6 with random scatter, refitted per temperature: how often does the refitted table break the tie?"""
+    rho, lam = cf.scatter_trials(C0, TAB0, scatter)
+    both = np.minimum(rho, lam)
+    return {"r5_scatter_count_broken": int(np.sum(both > 1.0)), "_m_scatter": float(np.min(np.abs(both - 1.0))),
+            "r5_scatter_share_rho": float(np.mean(rho >= cf.rho_product(TAB0))), "r5_scatter_lambda_median": float(np.median(lam)),
+            "r5_scatter_share_lambda": float(np.mean(lam >= cf.lambda_lp(C0, TAB0)[0]))}
 
 
 def part_v2(theta=0.5, local_richardson=False, companion_via_x=False):
@@ -373,12 +430,14 @@ print(f"{'T (degC)':>8} {'k(T)':>10} {'X_r(T)':>10} {'N_p (printed sign)':>19} {
 for i, T in enumerate(T_EVAL):
     print(f"{T:8d} {R1[f'r1_k6_T{T}']:10.6f} {R1[f'r1_xr6_T{T}']:10.6f} {R1[f'r1_Np_T{T}']:19.6f} {R1['_stops'][i]:30.3f}")
 say("Eq 6 gives $k(T)X_r(T) = \\alpha_k\\beta_r$ = <<ab:.5f>> at every $T$ (D4). The march with the minus sign, after Richardson, lies <<g650:.1e>>, <<g450:.1e>> and <<g725:.1e>> (absolute, in $X$) from eq 6 at $N$ = 10 at 650, 450 and 725 °C. "
-    "With the printed sign the pole $N_p$ lies below $N$ = 2 at <<nn:d>> of 5 temperatures (largest <<npm:.3f>>, at 725 °C), and the march stops before $N$ = 2 at <<ns:d>> of 5: the printed eq 5, with $X(0) = 1$ (chosen), has no $X_2$ at any of the five temperatures. "
+    "With the printed sign the pole $N_p$ lies below $N$ = 2 at <<nn:d>> of 5 temperatures (largest <<npm:.3f>>, at 725 °C), and the march stops before $N$ = 2 at <<ns:d>> of 5: the printed eq 5, from $X(0) = 1$, has no $X_2$ at any of the five temperatures. "
     "Eq 2's group recomputed from its printed factors is $\\kappa_{CaO}$ = <<kap:.5f>>, <<hu:.2f>> half-units of the last printed digit from the printed 2.21.",
     ab=R1["r1_ak_br"], g650=MARCH["r1_march_gap_T650"], g450=MARCH["r1_march_gap_T450"], g725=MARCH["r1_march_gap_T725"],
     nn=R1["r1_count_Np_below_2"], npm=R1["_np_max"], ns=R1["r1_count_march_stops_below_2"], kap=KAP["e2_kappa"], hu=KAP["e2_kappa_halfunits"])
-D3_GAP = part_d3()["r1_d3_prop_gap"]
-say("D3 at arbitrary $k'$, $S_0$, $S_r$, $h_0$ (CHOSEN values, not printed: the identity holds for any): eq 5 from eq 2's $X_0$ gives $X_N(450\\,°C)/X_N(725\\,°C) = h(450\\,°C)/h(725\\,°C)$ at every $N$ = 0 to 60 to <<d3:.1e>> (bound 1e-12).", d3=D3_GAP)
+D3 = part_d3()
+D3_GAP = D3["r1_d3_prop_gap"]
+say("D3 at arbitrary $k'$, $S_0$, $S_r$, $h_0$ (CHOSEN values, not printed: the identity holds for any): eq 5 from eq 2's $X_0$ gives $X_N(450\\,°C)/X_N(725\\,°C) = h(450\\,°C)/h(725\\,°C)$ at every $N$ = 0 to 60 to <<d3:.1e>> (bound 1e-12). "
+    "With the note's $E_h$ that ratio is <<rh:.2f>>; eq 6 gives <<r1:.2f>> at $N$ = 1 and <<r10:.2f>> at $N$ = 10.", d3=D3_GAP, rh=D3["r1_ratio_h"], r1=D3["r1_ratio_eq6_N1"], r10=D3["r1_ratio_eq6_N10"])
 
 fig, ax = plt.subplots(figsize=(6.2, 4))
 K650, xr650 = R1["r1_k6_T650"], R1["r1_xr6_T650"]
@@ -399,6 +458,7 @@ ax.legend(fontsize=8); fig.tight_layout()
 # Eq 6 forces $k X_r$ to one value at every $T$ (D4). Three tests of the table, each with the rounding of its printed digits: $\rho$, the largest lower end of the rounding intervals of $k X_r$ over the smallest upper end ($\rho > 1$:
 # no common product exists, a necessary condition, closed form); $\lambda^*$, the smallest number of log half-widths within which some $(\alpha_k, \beta_r, E_h)$ reproduces all ten cells (scipy `linprog`; all five $T$, and without 725 °C);
 # and a count of the cells whose rounding interval meets eq 6's value over the rounding box of its three printed constants. Then the Arrhenius slopes of each column (unweighted least squares, CHOSEN; descriptive, no significance claim).
+# These tests compare with the rounding of printed digits only. They do not judge eq 6: scatter in the points breaks the tie as well (R5).
 
 # %%
 R2 = part_r2()
@@ -406,13 +466,14 @@ print(f"{'T (degC)':>8} {'k':>6} {'X_r':>7} {'k X_r':>9} {'rounding interval of 
 for T, r in TAB0.items():
     print(f"{T:8d} {r['k_str']:>6} {r['xr_str']:>7} {R2[f'r2_kxr_T{T}']:9.5f} [{R2[f'r2_kxr_lo_T{T}']:.5f}, {R2[f'r2_kxr_hi_T{T}']:.5f}]")
 say("Eq 6 needs one product $\\alpha_k\\beta_r$ = <<ab:.5f>>; the table's $k X_r$ runs from <<lo:.4f>> (550 °C) to <<hi:.4f>> (650 °C). $\\rho$ = <<rho:.4f>>. "
-    "$\\lambda^*$ = <<la:.2f>> with all five temperatures and <<ln:.2f>> without 725 °C (linprog against the vertex enumeration of `closed_form.lambda_enum`: <<rg:.1e>>; bound 1e-8): no $(\\alpha_k, \\beta_r, E_h)$ reproduces the table within <<lf:.0f>> half-units. "
+    "$\\lambda^*$ = <<la:.2f>> with all five temperatures and <<ln:.2f>> without 725 °C (linprog against the vertex enumeration of `closed_form.lambda_enum`: <<rg:.1e>>; bound 1e-8): no $(\\alpha_k, \\beta_r, E_h)$ reproduces the table within <<lf:.0f>> log half-widths. "
     "That number is set by the $k$ column alone: $k = \\alpha_k e^{E_h/RT}$ fitted to the five $k$ cells without $X_r$ gives <<lk:.2f>> (the cells at 650, 550 and 450 °C bind, which is why dropping 725 °C changes nothing), "
     "two Arrhenius laws with separate energies and no tie give <<l4:.2f>>, the $X_r$ column alone <<lx:.2f>>, and the tie alone (one common product, no Arrhenius form) <<lt:.2f>>. "
+    "Four of the five printed $k$ end in 0 or 5; if they were rounded to steps of 0.05, the $k$ column alone gives <<lkc:.1f>> and the tie <<ltc:.1f>>: still above 1, so only the sign of the test carries weight, not the size of $\\lambda^*$. "
     "The same test on eq 6's own values rounded to the table's digits gives <<le:.3f>>: it passes a table that obeys eq 6. "
     "<<nc:d>> of the 10 cells meet eq 6's value over its rounding box. Arrhenius slopes: $E_k$ = <<ek:.2f>> kJ/mol (rounding envelope <<ekl:.2f>> to <<ekh:.2f>>), $E_{X_r}$ = <<ex:.2f>> kJ/mol (<<exl:.2f>> to <<exh:.2f>>), against one $E_h$ in eq 6.",
     ab=R1["r1_ak_br"], lo=R2["r2_kxr_T550"], hi=R2["r2_kxr_T650"], rho=R2["r2_rho"], la=R2["r2_lambda_all"], ln=R2["r2_lambda_no725"], rg=R2["r2_lambda_route_gap"],
-    lf=np.floor(min(R2["r2_lambda_all"], R2["r2_lambda_no725"])), le=R2["r2_lambda_eq6_rounded"], lk=R2["r2_lambda_k_only"], l4=R2["r2_lambda_two_energies"], lx=R2["r2_lambda_xr_only"], lt=R2["r2_lambda_tie"], nc=R2["r2_count_consistent"],
+    lf=np.floor(min(R2["r2_lambda_all"], R2["r2_lambda_no725"])), le=R2["r2_lambda_eq6_rounded"], lk=R2["r2_lambda_k_only"], l4=R2["r2_lambda_two_energies"], lx=R2["r2_lambda_xr_only"], lt=R2["r2_lambda_tie"], lkc=R2["r2_lambda_k_step005"], ltc=R2["r2_lambda_tie_step005"], nc=R2["r2_count_consistent"],
     ek=R2["r2_E_k"] / 1e3, ekl=R2["r2_E_k_lo"] / 1e3, ekh=R2["r2_E_k_hi"] / 1e3, ex=R2["r2_E_xr"] / 1e3, exl=R2["r2_E_xr_lo"] / 1e3, exh=R2["r2_E_xr_hi"] / 1e3)
 
 fig, axs = plt.subplots(1, 2, figsize=(10, 3.8))
@@ -450,10 +511,11 @@ for T in T_EVAL:
 say("Over $N$ = 1 to 10 eq 6 lies within <<gm:.3f>> (relative) of the table's curves at worst (450 °C), <<g650:.3f>> at 650 °C and <<g725:.3f>> at 725 °C. The asymptotes differ by up to <<gi:.3f>> (650 °C: eq 6's $X_r$ below the table's). "
     "$N^*$ exceeds 10 for <<nd:d>> of 10 (temperature, set) pairs, smallest <<nmin:.2f>>; $1/(\\alpha_k\\beta_r)$ = <<inv:.3f>>. Where the decaying term is larger than $X_r$ in the window, a gap in $X_r$ is diluted there. "
     "The ratio of the asymptote gap to the window gap is <<r725:.2f>>, <<r650:.2f>>, <<r550:.2f>>, <<r500:.2f>> and <<r450:.2f>> at 725, 650, 550, 500 and 450 °C (verdict (e) counts 725 and 650 °C only). "
-    "At 550 and 450 °C the window gap is comparable to or larger than the asymptote gap, a gap in $k$: with the table's $X_r$ and eq 6's $k$ it is <<gk550:.3f>> and <<gk450:.3f>>, with the table's $k$ and eq 6's $X_r$ <<gx550:.3f>> and <<gx450:.3f>>.",
+    "One constant changed at a time: at 650 °C eq 6's $X_r$ with the table's $k$ shifts the curve by at most <<gx650:.3f>>, and eq 6's lower $k$ offsets part of that. "
+    "At 550 and 450 °C the window gap comes mainly from $k$: with the table's $X_r$ and eq 6's $k$ it is <<gk550:.3f>> and <<gk450:.3f>>, with the table's $k$ and eq 6's $X_r$ <<gx550:.3f>> and <<gx450:.3f>>, although at 450 °C $X_r$ differs too, by <<gi450:.3f>>.",
     gm=R3["r3_gapwin_max"], g650=R3["r3_gapwin_T650"], g725=R3["r3_gapwin_T725"], gi=R3["r3_gapinf_T650"], nd=R3["r3_count_nstar_gt10"], nmin=R3["r3_nstar_min"], inv=R3["r3_inv_akbr"],
     r725=R3["r3_ratio_T725"], r650=R3["r3_ratio_T650"], r550=R3["r3_ratio_T550"], r500=R3["r3_ratio_T500"], r450=R3["r3_ratio_T450"],
-    gk550=R3["r3_gapwin_k_T550"], gk450=R3["r3_gapwin_k_T450"], gx550=R3["r3_gapwin_xr_T550"], gx450=R3["r3_gapwin_xr_T450"])
+    gk550=R3["r3_gapwin_k_T550"], gk450=R3["r3_gapwin_k_T450"], gx550=R3["r3_gapwin_xr_T550"], gx450=R3["r3_gapwin_xr_T450"], gx650=R3["r3_gapwin_xr_T650"], gi450=R3["r3_gapinf_T450"])
 
 fig, axs = plt.subplots(1, 2, figsize=(10.5, 3.9))
 Np_ = np.arange(0, C0["n_plot"] + 1)
@@ -486,12 +548,54 @@ say("On $N$ = 1 to 10 the two curves differ by at most <<g:.4f>> (relative to th
     g=R4["r4_gap_max"], n=R4["r4_n_gap"], a1=R4["r4_XN_2018_N1"], b1=R4["r4_XN_2006_N1"], a10=R4["r4_XN_2018_N10"], b10=R4["r4_XN_2006_N10"], rt=R4["r4_ratio_tab"], re=R4["r4_ratio_eq6"])
 
 # %% [markdown]
+# ### R5. Which set describes the measured points?
+#
+# The 50 markers of Figure 2 against four descriptions, each with its number of constants: (a) eq 6 as printed (3), (b) the note's table of separate fits (10), (c) one law of eq 6's form refitted here to the markers (3), (d) eq 1 refitted here to
+# each temperature by itself (10). The measure is the sum of squares of $X_{model} - X$ (equal weights) and of $X_{model}/X - 1$ (relative weights); the note does not say which weights its fits used. Then the scatter test:
+# points exactly on eq 6 at the same $N$ and $T$, with 5 % random relative scatter, are refitted per temperature (relative weights), the constants are rounded to the digits of the table, and $\rho$ and $\lambda^*$ of R2 are computed.
+
+# %%
+t0 = time.time()
+R5 = part_r5()
+SCAT = part_scatter()
+T_R5 = time.time() - t0
+print(f"{'description':<44} {'constants':>9} {'sum sq.':>9} {'rms':>7} {'sum sq. rel.':>13} {'rms rel.':>9}")
+for k_, lab_, nc_ in (("eq6", "(a) eq 6 as printed", 3), ("table", "(b) the note's fits per temperature", 10), ("law", "(c) one law of eq 6's form, refitted", 3), ("each", "(d) eq 1 refitted per temperature", 10)):
+    print(f"{lab_:<44} {nc_:9d} {R5[f'r5_ss_abs_{k_}']:9.4f} {R5[f'r5_rms_abs_{k_}']:7.4f} {R5[f'r5_ss_rel_{k_}']:13.3f} {R5[f'r5_rms_rel_{k_}']:9.3f}")
+print("k, X_r per temperature: " + "; ".join(f"{T} degC: table {TAB0[T]['k']:.2f}, {TAB0[T]['xr']:.3f}, refit {R5['_sets_abs']['each'][T][0]:.2f}, {R5['_sets_abs']['each'][T][1]:.3f}" for T in T_EVAL))
+say("Eq 6 as printed has an rms error of <<a:.3f>> in conversion, the note's separate fits <<b:.3f>>; relative to the points <<ar:.0f>> % and <<br:.0f>> %. So the ten constants of the table describe the points somewhat better than the three of eq 6, clearly so only with relative weights. "
+    "One law of the same form, tie included, with refitted constants ($\\alpha_k$ = <<la:.4f>>, $\\beta_r$ = <<lb:.2f>>, $E_h$ = <<le:.1f>> kJ/mol, equal weights) has <<c:.3f>> (relative <<cr:.0f>> %), less than the table: the tie of eq 6 does not stop it from describing the points as well as the table does. "
+    "Separate refits reach <<d:.3f>> (<<dr:.0f>> %); their seven extra constants give $F$ = <<F:.1f>> and <<Fr:.1f>> ($p$ = <<p:.3f>> and <<pr:.3f>>, equal and relative weights, independent scatter assumed), so the points do speak against one law of this form, but the evidence is in the points and not in the table. "
+    "The largest relative miss of eq 6 is <<m:.0f>> %, at <<mT:d>> °C and $N$ = <<mN:d>> (too high); on the low side it is <<lo:.0f>> %, at <<lT:d>> °C and $N$ = <<lN:d>>. "
+    "The residual conversion stays open: at 650 °C $X_r$ is <<x6:.3f>> in eq 6, <<xt:.3f>> in the table and <<xl:.3f>> in the refitted law.",
+    a=R5["r5_rms_abs_eq6"], b=R5["r5_rms_abs_table"], c=R5["r5_rms_abs_law"], d=R5["r5_rms_abs_each"], ar=100 * R5["r5_rms_rel_eq6"], br=100 * R5["r5_rms_rel_table"], cr=100 * R5["r5_rms_rel_law"], dr=100 * R5["r5_rms_rel_each"],
+    la=R5["r5_law_abs_alpha_k"], lb=R5["r5_law_abs_beta_r"], le=R5["r5_law_abs_E_h"] / 1e3, F=R5["r5_F_abs"], Fr=R5["r5_F_rel"], p=R5["r5_p_abs"], pr=R5["r5_p_rel"], m=100 * R5["r5_eq6_maxdev"], mT=R5["_worst"][0], mN=R5["_worst"][1],
+    lo=-100 * R5["r5_eq6_mindev"], lT=R5["_mindev_at"][0], lN=R5["_mindev_at"][1], x6=R1["r1_xr6_T650"], xt=TAB0[650]["xr"], xl=R5["r5_law_abs_xr_T650"])
+say("**Scatter test.** Points on eq 6 with <<s:.0f>> % scatter give, after the refit per temperature, a table that breaks the tie beyond its rounding ($\\rho > 1$ and $\\lambda^* > 1$) in <<n:d>> of <<nt:d>> trials, and a $\\rho$ at least as large as the <<rho:.3f>> of the note's table in <<sh:.0f>> % of them; $\\lambda^*$ has a median of <<lm:.1f>> and reaches the table's value in <<sl:.0f>> %. "
+    "The mismatch between the table and eq 6 is therefore by itself no evidence against eq 6.",
+    s=100 * C0["scatter"], n=SCAT["r5_scatter_count_broken"], nt=C0["n_trials"], rho=R2["r2_rho"], sh=100 * SCAT["r5_scatter_share_rho"], lm=SCAT["r5_scatter_lambda_median"], sl=100 * SCAT["r5_scatter_share_lambda"])
+
+fig, axs = plt.subplots(1, 2, figsize=(10.5, 4), width_ratios=[1.25, 1])
+Nf = np.linspace(1, 10, 181)
+for i, T in enumerate(T_EVAL):
+    N_, X_ = POINTS0[T]
+    axs[0].plot(N_, X_, f"C{i}o", ms=4, label=f"{T} °C, Figure 2 markers")
+    for key, st in (("eq6", "-"), ("table", "--"), ("law", ":")):
+        axs[0].plot(Nf, cf.e1(Nf, *R5["_sets_abs"][key][T]), f"C{i}{st}", lw=1.2)
+    axs[1].plot(N_, [100 * R5["_dev"][(T, int(n_))] for n_ in N_], f"C{i}o-", ms=4, lw=0.8, label=f"{T} °C")
+for st, lab_ in (("-", "eq 6"), ("--", "the note's fits"), (":", "law refitted here")):
+    axs[0].plot([], [], "k" + st, label=lab_)
+axs[0].set_yscale("log"); axs[0].set_xlabel("cycle $N$"); axs[0].set_ylabel("$(X_{K-D})_N$"); axs[0].legend(fontsize=6.5, ncol=2)
+axs[1].axhline(0, color="k", lw=0.8); axs[1].set_xlabel("cycle $N$"); axs[1].set_ylabel("eq 6 over measured point, minus 1 (%)"); axs[1].legend(fontsize=7)
+fig.tight_layout()
+
+# %% [markdown]
 # ## Validation
 #
 # **V1 (analytic).** The march against eq 6 (R1, verdict (a)); the pole $N_p$ in closed form against scipy's DOP853 on the printed sign, stopped at $X - X_r$ = 1e10 (the event offset is $1/(K\cdot 10^{10})$).
 # **V2 (step ladder).** $\theta = 1/2$, $h_k = h_0/2^k$ with $h_0$ = 1/8, $k$ = 0 to 5, $X_{10}$ at 650, 450 and 725 °C: observed orders from `observed_orders` (window [1.9, 2.1] per case, fixed before the run); level 0 against the
 # numpy march at 650 and 450 °C (the check values carry no 725 °C level-0 row) with the quadratic root in closed form (check values, 1e-9); the round-off companion, the same march on $u = 1/(X - X_r)$, against eq 6 at every level (1e-12, and at least 100 times below the finest difference).
-# The rest of the page is algebra on printed numbers: no grid, no ladder.
+# The rest of the page is algebra on printed numbers and least squares on the 50 points: no grid, no ladder.
 
 # %%
 t0 = time.time()
@@ -556,10 +660,11 @@ def finalise(M_, base):
     return out
 
 
-RAW = {**R1, **MARCH, **POLE, **KAP, **R2, **R3, **R4, **V2, "r1_d3_prop_gap": D3_GAP}
+RAW = {**R1, **MARCH, **POLE, **KAP, **R2, **R3, **R4, **V2, **D3, **R5, **SCAT}
 M0 = finalise(RAW, RAW)
 MARGIN = {"r1_count_Np_below_2": R1["_m_np"], "r1_count_march_stops_below_2": R1["_m_stop"], "r1_verdict_a": MA,
-          "r2_verdict_b": R2["_m_b"], "r3_count_nstar_gt10": R3["_m_d"], "r3_count_ratio_ge3": R3["_m_e"]}
+          "r2_verdict_b": R2["_m_b"], "r3_count_nstar_gt10": R3["_m_d"], "r3_count_ratio_ge3": R3["_m_e"],
+          "r5_scatter_count_broken": SCAT["_m_scatter"]}
 STRUCT = {}
 BOUNDS = {
     "r1_d3_prop_gap": (None, 1e-12, "identity", "D3: eq 5 integrated from eq 2's X_0 gives curves proportional to h(T) (K X_0 = k' at every T); starting both temperatures from one X(0), as eq 6 does, breaks it"),
@@ -576,7 +681,9 @@ for T in T_MARCH:
 for T in (650, 450):
     BOUNDS[f"v2_level0_gap_T{T}"] = (None, 1e-9, "tolerance", "level 0 of the newton march against the numpy march with the closed-form step root")
 RTOL = {"r2_lambda_all": 1e-7, "r2_lambda_no725": 1e-7, "r2_lambda_eq6_rounded": 1e-7, "r2_lambda_k_only": 1e-7, "r2_lambda_xr_only": 1e-7,
-        "r2_lambda_two_energies": 1e-7, "r2_lambda_tie": 1e-7}
+        "r2_lambda_two_energies": 1e-7, "r2_lambda_tie": 1e-7,
+        "r2_lambda_k_step005": 1e-7, "r2_lambda_tie_step005": 1e-7, "r5_scatter_share_rho": 0.05, "r5_scatter_share_lambda": 0.1, "r5_scatter_lambda_median": 1e-3}
+RTOL.update({k_: 1e-5 for k_ in R5 if not k_.startswith("_")})   # least-squares optima
 nreg = 0
 for name, v in M0.items():
     if name.startswith("_"):
@@ -594,8 +701,8 @@ for name, v in M0.items():
 print(f"{nreg} claims registered")
 
 # %%
-P_ = dict(d3=part_d3, r1=part_r1, march=part_march, pole=part_pole, kappa=part_kappa, r2=part_r2, r3=part_r3, r4=part_r4, v2=part_v2)
-CONST_PARTS = ("r1", "r2", "r3", "r4")
+P_ = dict(d3=part_d3, r1=part_r1, march=part_march, pole=part_pole, kappa=part_kappa, r2=part_r2, r3=part_r3, r4=part_r4, v2=part_v2, r5=part_r5, scatter=part_scatter)
+CONST_PARTS = ("r1", "r2", "r3", "r4", "r5")
 
 
 def row(text, calls, by_failure=False):
@@ -614,13 +721,16 @@ DEFECTS = [
     const_row("alpha_k ten times smaller", alpha_k_factor=0.1),
     const_row("alpha_k five times larger", alpha_k_factor=5.0),
     const_row("beta_r 10 % high", beta_r_factor=1.1),
-    row("the table replaced by eq 6's own values rounded to its digits", [("r2", dict(table="eq6_rounded")), ("r3", dict(table="eq6_rounded")), ("r4", dict(table="eq6_rounded"))]),
+    row("the table replaced by eq 6's own values rounded to its digits", [("r2", dict(table="eq6_rounded")), ("r3", dict(table="eq6_rounded")), ("r4", dict(table="eq6_rounded")), ("r5", dict(table="eq6_rounded"))]),
     row("window N = 1..40, past N*", [("r3", dict(n_window=40))]),
     row("the 2006 k halved", [("r4", dict(k_2006=0.26))]),
     row("X_r of (X_K-D)_N used for the 2018 X_N curve", [("r4", dict(xr_2018=0.035))]),
     row("M_CaO as the molar mass to four digits", [("kappa", dict(M_CaO=56.08))]),
     row("lambda* by linprog with the smaller log half-width", [("r2", dict(lp_side="smaller"))]),
     row("both temperatures of D3 started from X(0) = 1", [("d3", dict(d3_x0=1.0))]),
+    row("eqs 2, 3 and 6 with E_h 10 % high", [("d3", dict(E_h_factor=1.1))]),
+    row("markers of one temperature read one cycle too early", [("r5", dict(shift_T=450))]),
+    row("scatter test without scatter", [("scatter", dict(scatter=0.0))]),
     row("theta of the method", [("march", dict(theta=0.55)), ("v2", dict(theta=0.55))]),
     row("Richardson applied at every level of the ladder", [("v2", dict(local_richardson=True))]),
     row("companion read from the X-form march", [("v2", dict(companion_via_x=True))]),
@@ -674,52 +784,63 @@ print(f"\nbreak table run time (here {time.time() - T_BREAK:.1f} s)")
 # ## What the numbers say
 
 # %%
-say("**Eq 6 ties the two fit parameters together: $k(T)X_r(T) = \\alpha_k\\beta_r$ = <<ab:.4f>> at every $T$. The note's own per-temperature fits do not obey that tie: their $k X_r$ runs from <<lo:.4f>> (550 °C) to <<hi:.4f>> (650 °C), "
-    "and one common product needs the cells moved by <<lt:.1f>> log half-widths of their printed digits. No $(\\alpha_k, \\beta_r, E_h)$ reproduces the table within <<lf:.0f>> half-widths, a number set by the $k$ column alone (<<lk:.2f>> without $X_r$ and without the tie). "
-    "Over $N$ = 1 to 10, the cycles the note measured, eq 6 still tracks those fits to <<gm:.0f>> % at worst (<<g650:.0f>> % at 650 °C, <<g725:.0f>> % at 725 °C). "
-    "At 650 and 725 °C the gap sits in the asymptote $X_r$, which eq 6 puts <<gi:.0f>> % below the 650 °C fit and which the window dilutes because the decaying term exceeds the residual there ($N^*$ > <<nmin:.0f>> at every $T$). "
-    "At 550 and 450 °C the asymptote gap is <<r550:.2f>> and <<r450:.2f>> times the window gap: there the two sets differ in $k$. Eq 6 is a correlation for $N \\le 10$ in 450 to 725 °C; "
-    "the note does not pin the long-cycle capacity.** Eq 6 is the integral of eq 5 only with the minus sign and $X(0) = 1$; as printed and with $X(0) = 1$ (chosen), eq 5 has a pole before $N$ = 2 at all five temperatures.",
-    ab=R1["r1_ak_br"], lo=R2["r2_kxr_T550"], hi=R2["r2_kxr_T650"], lf=np.floor(min(R2["r2_lambda_all"], R2["r2_lambda_no725"])), gm=100 * R3["r3_gapwin_max"],
-    g650=100 * R3["r3_gapwin_T650"], g725=100 * R3["r3_gapwin_T725"], nmin=np.floor(R3["r3_nstar_min"]), gi=100 * R3["r3_gapinf_T650"],
-    lt=R2["r2_lambda_tie"], lk=R2["r2_lambda_k_only"], r550=R3["r3_ratio_T550"], r450=R3["r3_ratio_T450"])
-print(f"run times: R1 (here {T_R1:.1f} s), ladder (here {T_V:.1f} s), break table (here {time.time() - T_BREAK:.1f} s)")
+say("**Eq 6 of the note, one law with three constants, describes the 50 measured points nearly as well as the note's separate fits with ten (rms error <<a:.3f>> against <<b:.3f>> in conversion, <<ar:.0f>> % against <<br:.0f>> % relative), although the two sets of constants disagree.** "
+    "Eq 6 fixes $k X_r$ = $\\alpha_k\\beta_r$ = <<ab:.4f>> at every $T$; the separate fits give <<lo:.4f>> (550 °C) to <<hi:.4f>> (650 °C), more than the rounding of their digits allows. This mismatch alone is no evidence against eq 6: points that follow eq 6 exactly, with <<s:.0f>> % random scatter, give one too when they are refitted per temperature (R5).",
+    a=R5["r5_rms_abs_eq6"], b=R5["r5_rms_abs_table"], ar=100 * R5["r5_rms_rel_eq6"], br=100 * R5["r5_rms_rel_table"], ab=R1["r1_ak_br"], lo=R2["r2_kxr_T550"], hi=R2["r2_kxr_T650"], s=100 * C0["scatter"])
+say("Over $N$ = 1 to 10 the two sets give curves within <<gm:.0f>> % of each other. At 650 °C a gap of <<gi:.0f>> % in $X_r$ alone would shift the curve by at most <<gx650:.0f>> % within ten cycles, because the decaying term is still the larger one ($N^*$ > <<nmin:.0f>> at every $T$); eq 6's lower $k$ offsets part of that, which leaves <<g650:.0f>> %. "
+    "At 550 and 450 °C the gap within ten cycles comes mainly from $k$ (<<gk550:.0f>> and <<gk450:.0f>> % from $k$ alone, <<gx550:.0f>> and <<gx450:.0f>> % from $X_r$ alone), although at 450 °C $X_r$ differs too, by <<gi450:.0f>> %. The ten cycles end before the decaying term has fallen to $X_r$, so neither set gives the capacity after many cycles.",
+    gm=100 * R3["r3_gapwin_max"], gi=100 * R3["r3_gapinf_T650"], gx650=100 * R3["r3_gapwin_xr_T650"], nmin=np.floor(R3["r3_nstar_min"]), g650=100 * R3["r3_gapwin_T650"],
+    gk550=100 * R3["r3_gapwin_k_T550"], gk450=100 * R3["r3_gapwin_k_T450"], gx550=100 * R3["r3_gapwin_xr_T550"], gx450=100 * R3["r3_gapwin_xr_T450"], gi450=100 * R3["r3_gapinf_T450"])
+say("**Does eq 6 follow from eqs 2 to 5?** Not from all of them. It is the integral of eq 5 with a minus sign, which eqs 4 and 5 leave out, and with $X$ = 1 at $N$ = 0 at every temperature. Eqs 2 and 3, with the same $S_N$ at every temperature, instead make the conversion proportional to $h(T)$ at every cycle, "
+    "with $X(450\\,°C)/X(725\\,°C)$ = <<rh:.2f>>; eq 6 gives <<r1:.2f>> at $N$ = 1 and <<r10:.2f>> at $N$ = 10. Eq 6 is eq 1 with an Arrhenius $k$ and an Arrhenius $X_r$.",
+    rh=D3["r1_ratio_h"], r1=D3["r1_ratio_eq6_N1"], r10=D3["r1_ratio_eq6_N10"])
+print(f"run times: R1 (here {T_R1:.1f} s), R5 (here {T_R5:.1f} s), ladder (here {T_V:.1f} s), break table (here {time.time() - T_BREAK:.1f} s)")
 
 # %% [markdown]
-# **What the page does not claim.** That eq 6 or the table is wrong, or that eq 6 misfits the data: the points are not used, and Figure 3 is the note's comparison. That $X_r$ is statistically unidentifiable (no data, no uncertainties
-# are printed). Anything taken from Grasa and Abanades (2006) beyond the form of eq 1, the two numbers and the sign and start of its eq 4. That the misprinted sign entered the note's results: eq 6 agrees with the minus sign. Anything above 725 °C
+# **What the page does not claim.** That eq 6 or the table is wrong. A value of $X_r$ or its uncertainty (the page reads the points with an error of 0.002, and the note prints no uncertainties
+# for them). That the misprinted sign entered the note's results: eq 6 agrees with the minus sign. Anything above 725 °C
 # or below 450 °C, or about other sorbents ("could be valid, by tuning", p. 12598, is the note's hedge). $X_N$ curves at other temperatures (only 650 °C is printed). That pymrm adds a capability here.
 
 # %% [markdown]
 # ## What pymrm adds
 #
-# Nothing that scipy lacks, and less than that. `pymrm.newton` solves each implicit step of eq 5 (one unknown, analytic Jacobian, `success` checked) and `pymrm.checks.observed_orders` reads the step ladder. The step is a quadratic
-# with a closed-form root, which the check values and `closed_form.theta_march_numpy` use; the march exists as the second route of D2, eq 6 from eq 5. The message of the page is algebra on 13 printed numbers plus one linear
-# programme (scipy `linprog`, no pymrm). What the page adds to the note is the question and its measurement: whether eq 6's structure carries the note's own per-temperature table, and where in $N$ the two part.
+# Nothing that scipy lacks. `pymrm.newton` solves each implicit step of eq 5 (one unknown, analytic Jacobian, `success` checked) and `pymrm.checks.observed_orders` reads the step ladder. The step is a quadratic
+# with a closed-form root, which the check values and `closed_form.theta_march_numpy` use; the march exists as the second route of D2, eq 6 from eq 5. The message of the page is algebra on 13 printed numbers, one linear
+# programme (scipy `linprog`) and least squares on 50 points (scipy `least_squares`), without pymrm. What the page adds to the note is the comparison of eq 6 with the note's own fits and a measure of how well each describes the points.
 
 # %% [markdown]
 # ## Reuse
 #
-# `closed_form.py` holds eqs 1 and 6 (`e1`, `e6`, `k6`, `xr6`), the pole, $N^*$, the rounding tests (`rho_product`, `lambda_lp`, `lambda_enum`, `count_consistent`), the Arrhenius slopes and the R3 and R4 rows, all taking one
-# constants dictionary `CONST` and a `table` dictionary; `model.py` holds the theta march of eq 5 with `pymrm.newton` (`theta_step`, `march`, `ladder`, the switches `sign`, `theta`, `x0`, `form`). To adapt: put another sorbent's
-# fitted $(k, X_r)$ table in the CSV and its three constants in `CONST`; the tests of R2 then say whether one $(\alpha_k, \beta_r, E_h)$ can carry that table. **What this page hands to the looping cluster** (`B3.10` and `I1.8`, not built):
-# eq 6 as a per-cycle capacity inside 450 to 725 °C and $N \le 10$; the caveat that its $k$ and $X_r$ differ from the note's own fits ($X_r$ most at 650 and 725 °C), which matters for a looping reactor with make-up where the sorbent sees many cycles and $X_r$ dominates;
+# `closed_form.py` holds eqs 1 and 6 (`e1`, `e6`, `k6`, `xr6`), the pole, $N^*$, the rounding tests (`rho_product`, `lambda_lp`, `lambda_enum`, `count_consistent`), the Arrhenius slopes, the fits to measured points (`fit_law`, `fit_each`, `sum_squares`, `f_test`) and the R3 and R4 rows,
+# with one constants dictionary `CONST` and a `table` dictionary; `model.py` holds the theta march of eq 5 with `pymrm.newton` (`theta_step`, `march`, `ladder`, the switches `sign`, `theta`, `x0`, `form`). 
+# To adapt: build a table dictionary with `cf.table_from_frame` (columns `T_degC`, `k`, `X_r` as strings) and call `cf.lambda_lp(cf.CONST, table)` and `cf.rho_product(table)` on it; the notebook itself stops on other numbers, because its check values and R3 rows belong to this note.
+# A $\lambda^*$ of at most 1 means that one set of three constants gives the table to within the rounding of its digits; a $\rho$ above 1 means that no single product $k X_r$ does. Values above 1 do not mean that the law fails for that sorbent: scatter in the measured points alone makes the fits per temperature break the tie.
+# To judge the law, fit its three constants to the measured points themselves (`cf.points_from_frame` with the columns `T_degC`, `N`, `X_KD`, then `cf.fit_law`) and compare the residuals with those of the fits per temperature (`cf.fit_each`, `cf.sum_squares`, `cf.f_test`).
+#
+# **What this page hands to the looping cluster** (`B3.10` and `I1.8`):
+# eq 6 as the conversion at the end of the fast stage, for $N$ = 1 to 10 at 450 to 725 °C and for the note's conditions: one natural limestone (63 to 100 µm), calcined for 5 min at 900 °C in air, carbonated in 15 vol % CO2 (p. 12596). The 12 % of R3 is the distance to the note's fits, not to its measurements:
+# against the points eq 6 is up to 39 % too high (450 °C, $N$ = 2: near 0.14 where about 0.10 was measured), with an rms error of 15 % (R5). For a reactor where the sorbent sees many cycles use neither $X_r$. For the 5 min capacity at 650 °C Grasa and Abanades (2006, p. 8850) measured a residual conversion of 0.075 to 0.08, almost constant from 50 to 500 cycles;
+# for the fast stage and for other temperatures the two papers print no such value;
 # and $X_N$ (5 min) kept apart from $(X_{K\text{-}D})_N$. **Related pages:** [`B3.1`](../B3.1-shrinking-core/) (shrinking core), [`B3.2`](../B3.2-grain-model/) (grain model) and [`B3.3`](../B3.3-random-pore-model/) (random pore model) resolve conversion within one carbonation; this page is the cycle-to-cycle
-# coordinate, a closure for their maximum conversion per cycle.
+# coordinate.
 #
 # ## References
 #
 # Criado, Y. A., Arias, B., Abanades, J. C. (2018). *Effect of the Carbonation Temperature on the CO2 Carrying Capacity of CaO.* Industrial & Engineering Chemistry Research **57**(37), 12595-12599, doi 10.1021/acs.iecr.8b02111. Read in full for this page.
 #
-# Grasa, G. S., Abanades, J. C. (2006). *CO2 capture capacity of CaO in long series of carbonation/calcination cycles.* Industrial & Engineering Chemistry Research **45**(26), 8846-8851. doi:10.1021/ie0606946. Checked for eq 5, Table 1 and eq 4 (p. 8850).
+# Grasa, G. S., Abanades, J. C. (2006). *CO2 capture capacity of CaO in long series of carbonation/calcination cycles.* Industrial & Engineering Chemistry Research **45**(26), 8846-8851. doi:10.1021/ie0606946. Checked for eqs 3 to 5, Table 1 and the residual conversion (p. 8850).
 
 # %%
 # Prose literals of README.md, meta.yaml and models.yaml, each checked against its claim; then the claims report.
 SAYS = {
-    "r1_ak_br": ["0.0265"], "r2_kxr_T550": ["0.0255"], "r2_kxr_T650": ["0.0438"], "r2_lambda_all": ["30"], "r2_lambda_tie": ["9.8"], "r2_lambda_k_only": ["30.30"], "r3_ratio_T550": ["0.61"], "r3_ratio_T450": ["1.10"], "r3_gapwin_max": ["12 %"],
-    "r3_gapwin_T650": ["6 %"], "r3_nstar_min": ["22.03"], "r3_gapinf_T650": ["35 %"], "r1_count_Np_below_2": ["5"], "r1_Np_T725": ["1.185"],
+    "r1_ak_br": ["0.0265"], "r2_kxr_T550": ["0.0255"], "r2_kxr_T650": ["0.0438"], "r2_lambda_all": ["30"], "r2_lambda_k_step005": ["7.2"], "r2_lambda_tie_step005": ["6.5"], "r2_lambda_tie": ["9.8"], "r3_gapwin_max": ["12 %"],
+    "r3_gapwin_T650": ["6 %"], "r3_gapwin_xr_T650": ["11 %"], "r3_nstar_min": ["22.03"], "r3_gapinf_T650": ["35 %"], "r1_count_Np_below_2": ["5"], "r1_Np_T725": ["1.185"],
+    "r3_gapwin_k_T550": ["6 %"], "r3_gapwin_k_T450": ["10 %"], "r3_gapwin_xr_T550": ["1 %"], "r3_gapwin_xr_T450": ["3 %"], "r3_gapinf_T450": ["14 %"], "r1_ratio_h": ["0.26"], "r1_ratio_eq6_N1": ["0.43"], "r1_ratio_eq6_N10": ["0.28"],
     "r2_rho": ["1.625"], "r2_count_consistent": ["3"], "r2_E_k": ["30238"], "r2_E_xr": ["39272"], "r4_gap_max": ["3.2 %"],
     "r4_ratio_tab": ["2.14"], "r4_ratio_eq6": ["3.28"],
+    "r5_rms_abs_eq6": ["0.022"], "r5_rms_abs_table": ["0.020"], "r5_rms_rel_eq6": ["15 %"], "r5_rms_rel_table": ["12 %"], "r5_rms_abs_law": ["0.014"], "r5_eq6_maxdev": ["39 %"],
+    "r5_ss_abs_eq6": ["0.0236"], "r5_ss_abs_table": ["0.0199"], "r5_ss_abs_law": ["0.0100"], "r5_ss_abs_each": ["0.0065"],
+    "r5_scatter_count_broken": ["100"], "r5_scatter_share_rho": ["82 %"],
 }
 for _k, _lits in SAYS.items():
     for _lit in _lits:

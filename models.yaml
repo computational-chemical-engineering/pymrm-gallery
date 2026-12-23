@@ -4043,13 +4043,13 @@ models:
     title: "CaO carbonation deactivation"
     description: >
       Capacity decay of a CaO sorbent over carbonation/calcination cycles. Criado, Arias and Abanades (2018)
-      refit the Grasa-Abanades decay curve at five carbonation temperatures and propose a
-      three-constant temperature law (eq 6) for the same temperatures. The page tests what the printed constants decide: eq 6 fixes
-      k X_r = alpha_k beta_r = 0.0265 <!-- claim: r1_ak_br --> at every temperature, the note's own table does not
-      (one common product needs 9.8 <!-- claim: r2_lambda_tie --> log half-widths; no constants reproduce the
-      table within 30 <!-- claim: r2_lambda_all -->, a number set by the k column alone), and over N = 1 to 10, the cycles
-      the note measured, eq 6 still tracks the table to 12 % <!-- claim: r3_gapwin_max -->; the asymptote X_r differs by
-      35 % <!-- claim: r3_gapinf_T650 --> at 650 C.
+      fit the Grasa-Abanades decay curve to the capacity at the end of the fast carbonation stage, at five
+      carbonation temperatures, and propose a three-constant temperature law (eq 6). Eq 6 describes their 50
+      plotted points nearly as well as the separate fits (rms error in conversion 0.022 <!-- claim: r5_rms_abs_eq6 -->
+      against 0.020 <!-- claim: r5_rms_abs_table -->), although the two sets of constants disagree: eq 6 fixes k X_r =
+      0.0265 <!-- claim: r1_ak_br -->, the fits give up to 0.0438 <!-- claim: r2_kxr_T650 -->, a spread that 5 % random scatter in
+      the points can cause. Over N = 1 to 10 their curves lie within 12 % <!-- claim: r3_gapwin_max -->; X_r differs by
+      35 % <!-- claim: r3_gapinf_T650 --> at 650 C, and neither set gives the capacity after many cycles.
     section: B
     status: published
     page: pages/B3.5-cao-carbonation-deactivation/
@@ -4058,8 +4058,8 @@ models:
     structures: [S1]
     phases: [gas-solid]
     predicts:
-      - CO2 carrying capacity per cycle against cycle number and carbonation temperature (eq 6, 450-725 C)
-      - whether a three-constant temperature law carries a table of per-temperature fits
+      - conversion of CaO at the end of the fast carbonation stage against cycle number and carbonation temperature (eq 6, N up to 10, 450-725 C)
+      - how well a three-constant temperature law and separate fits per temperature describe the measured points
     pymrm_api: [newton, observed_orders]
     reference:
       authors: ["Grasa, G. S.", "Abanades, J. C."]
@@ -4068,7 +4068,7 @@ models:
       doi: 10.1021/ie0606946
       note: >
         The origin of eq 1. Checked from the page images after the page was built: eq 5 (p. 8850) is the form of
-        eq 1, Table 1 (p. 8850) prints k = 0.52, X_r = 0.075, and eq 4 integrates with a minus sign from X = 1 at N = 0.
+        eq 1, Table 1 (p. 8850) prints k = 0.52, X_r = 0.075, and eqs 3 and 4 give the decay with a minus sign from X = 1 at N = 0.
     reference_read_from:
       authors: ["Criado, Y. A.", "Arias, B.", "Abanades, J. C."]
       year: 2018
