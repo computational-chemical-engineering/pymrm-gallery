@@ -1,6 +1,18 @@
 # J4.4: Luedeking and Piret, lactic acid fermentation at controlled pH
 
-**Six fitted pairs, one printed fermentation, and what that lets you check.**
+Luedeking and Piret (1959) write the rate of lactic acid formation in a batch
+fermentation as a growth term plus a term in the bacterial density,
+dP/dt = α dN/dt + βN, and print one
+pair (α, β) for each of six pH levels. **Over the one run the paper
+tabulates, at pH 6.0, this law describes the rate of acid formation far better than
+growth alone or density alone, both of which the authors reject: growth alone has
+5.55 <!-- claim: eq2_null_growth_only_ratio --> times and
+density alone 4.92 <!-- claim: eq2_null_density_only_ratio --> times its rms error, each with its own best constant.** Least
+squares in the authors' plotting variables gives α = 2.2666 <!-- claim: alpha_refit_eq3 --> and β = 0.5287 <!-- claim: beta_refit_eq3 -->,
+and the printed pair lies within one standard error of both. That checks the authors'
+graphical fit on their own data; it does not validate the law. The authors tested the
+form on all six runs in their Fig. 11, whose points this page does not digitise, so it
+has not checked the other five.
 
 Luedeking and Piret print their relation in the Summary itself:
 
@@ -29,16 +41,17 @@ text layer: every cell was read on a crop enlarged to digit scale.
 
 Tables I and II tabulate one fermentation, the pH 6.0 run (book p. 401: *"As an
 example, the rate information for the fermentation at pH 6·0 is tabulated in
-Tables I and II"*). The other five appear only as plotted curves in Figs. 4-11 and
-as fitted constants in Table III. A `pdftotext` search for "Table" finds the three
+Tables I and II"*). The other five appear in the figures and as fitted constants in
+Table III. The figures plot points as well as curves: Fig. 11 (p. 409) has the points
+of all six runs from which the authors took α and β. A `pdftotext` search for "Table" finds the three
 captions and two cross-references and nothing else, and the only ruled blocks are
 the three tables. **So five of Table III's six rows are transcribed, used for
-trends, and not refitted**, and no curve is digitised to manufacture them.
+trends, and not refitted**. This page digitises no figure.
 
 ## What it finds
 
 **The refit is a consistency check on the authors' own fit, not a validation.**
-Book p. 410: *"The constants α and β are determined from the plots of Fig. 11"*,
+Book p. 409: *"The constants α and β are determined from the plots of Fig. 11"*,
 and Fig. 11's axes are Table II's last two columns. Least squares on those
 22 <!-- claim: n_rows_eq3 --> points gives α = 2.2666 <!-- claim: alpha_refit_eq3 -->
 and β = 0.5287 <!-- claim: beta_refit_eq3 --> against the printed pair,
@@ -46,7 +59,11 @@ and β = 0.5287 <!-- claim: beta_refit_eq3 --> against the printed pair,
 -3.88 % <!-- claim: beta_refit_eq3_vs_printed --> in β, the printed values
 0.51 <!-- claim: printed_alpha_in_se --> and
 0.43 <!-- claim: printed_beta_in_se --> standard errors from the fit, so both
-inside one (`printed_pair_inside_one_se`).
+inside one (`printed_pair_inside_one_se`). Fig. 11 shows only part of those rows: the
+point at 2.5 h lies above its axis. Without that row the fit is
+2.231 <!-- claim: alpha_refit_eq3_without_2p5h --> and
+0.523 <!-- claim: beta_refit_eq3_without_2p5h -->, and the printed pair is still within one
+standard error.
 
 **The printed pair sits on the ridge.** The constants are correlated at
 -0.89 <!-- claim: alpha_beta_corr_eq3 -->. Holding α at the printed value returns
@@ -78,26 +95,30 @@ on the plateau is degeneracy: there d*N*/d*t* = *k*<sub>c</sub>*N* and the two
 regressors are nearly proportional.
 
 **The integral test.** The printed constants in integrated eq. (2) reproduce the
-measured acid curve to 1.70 % <!-- claim: P_curve_rms_rel --> rms and the final
-printed acid to 3.12 % <!-- claim: P_final_vs_printed -->. Table II's d*P*/d*t* is
+measured acid curve to 1.70 % <!-- claim: P_curve_rms_rel --> rms and the
+printed acid at 13.5 h, the last row with a printed *N*, to
+3.12 % <!-- claim: P_final_vs_printed -->. Table II's d*P*/d*t* is
 the *P* column differentiated graphically, so this is a coherence check between
 two reductions of one run.
 
 **The crossover the paper describes in words.** The two terms are equal at
 *k*\* = β/α, crossed at *t* = 10.1 <!-- claim: crossover_time_h --> h, root-found
-on the *k* column and again on the separate d*N*/d*t* and *N* columns (the gap
+on the *k* column and again on the d*N*/d*t* and *N* columns. The authors computed *k*
+from those two, so the second route checks the transcription, not the time (the gap
 between the two is a bounded claim, `crossover_two_routes_rel`). It is quoted
 to one decimal because a linear interpolant moves it by
 0.16 % <!-- claim: crossover_interp_band_rel -->. Over the printed window the
 growth-associated term makes 46.7 % <!-- claim: growth_assoc_share --> of the acid:
 neither term is a correction to the other.
 
-**Across pH, β collapses and α rises.** As the pH falls, β falls strictly over all
+**Across pH, β falls and α rises.** As the pH falls, β falls strictly over all
 six levels by a factor of 5.0 <!-- claim: beta_range_ph6_over_ph45 -->, α rises by
 1.61 <!-- claim: alpha_range_ph45_over_ph6 -->, so *k*\* falls
-8.07 <!-- claim: kstar_range_ph6_over_ph45 -->-fold. Six fitted pairs are six
-outputs of the Fig. 11 test, not the test, so the page claims neither that the
-form holds at the other five levels nor a functional α(pH) or β(pH).
+8.07 <!-- claim: kstar_range_ph6_over_ph45 -->-fold. Here *k*\* is the
+growth rate at which the two terms are equal, not the share of the acid each term
+makes, which also depends on how long the cells go on after growth has stopped. This
+page does not check the form at the other five levels, which the paper does in
+Fig. 11, and claims no functional α(pH) or β(pH).
 
 **Table II checks itself.** *k* and (1/*N*)(d*P*/d*t*) are quotients of its other
 columns by the paper's definition (book p. 400). The *k* identity holds to
@@ -116,8 +137,8 @@ mid-dots in the same column, far smaller than the page's one hyphen (census in t
 Table III sidecar). No value read off Fig. 10 enters a CSV, a fit or a claim. What
 the mark is cannot be settled from one copy.
 
-**Units.** Table III's footnotes are the only place the paper gives α and β units;
-the Nomenclature (book p. 411) lists *"α, β Constants"* with none.
+**Units.** Table III's footnotes give the units of α and β, and Fig. 10 (book p. 407)
+has the same units on its axes; the Nomenclature (book p. 411) lists *"α, β Constants"* with none.
 
 Table III's pH column is printed again in running text on book p. 400, and the
 notebook checks the CSV against it (`ph_column_matches_text`).
@@ -143,12 +164,16 @@ notebook checks the CSV against it (`ph_column_matches_text`).
 - **Crossings as checked roots** by `pymrm.checks.find_roots` over the whole
   printed window, raising unless there is exactly one.
 
-The plug-flow model illustrates composability; nothing in this paper tests it.
+The plug-flow model illustrates composability; nothing in this paper tests it. The
+authors report the application of their rate data to continuous fermentation in a
+companion paper (book pp. 394 and 407, their ref. 21: the same journal, 1 (1959),
+431), which was not read for this page.
 
 ## What the page cannot conclude
 
 - That the relation is correct: one run, and the constants were fitted on it.
-- That the form holds across pH: that needs the five other runs' raw data.
+- That the form holds across pH: that needs the points of Fig. 11, which this page
+  does not digitise.
 - Anything about α(pH) or β(pH) as functions.
 - That the plug-flow extension describes a real fermenter.
 
@@ -156,8 +181,8 @@ The plug-flow model illustrates composability; nothing in this paper tests it.
 
 The notebook loads J4.1's `printed-growth-laws.csv` only to search it for
 `luedeking`, `piret`, `lactic`, `product`, `alpha` and `beta`, and finds no hit
-(`j41_search_hits`). That file holds growth laws μ(*S*); Luedeking and Piret
-propose none, and eq. (2) contains no substrate concentration, so no row of it is
+(`j41_search_hits`). That file holds growth laws μ(*S*); the 1959 paper
+proposes none, and eq. (2) contains no substrate concentration, so no row of it is
 used and there is nothing to reconcile. J4.1 and J4.2 model growth, this page
 models product formation given growth, and the two compose.
 
@@ -181,10 +206,17 @@ zero-gradient outlet in place of the outflow condition.
 - **Look for arithmetic before pixels**: a column reprinted in running text, the
   same quantity on a zero-based axis, a monotone trend.
 - **Test both halves of the sentence you are quoting.**
-- **Fitted parameters at *n* conditions and raw data at one means one condition
-  can be checked.** Check it properly and scope the rest out.
-- To reuse the models, replace the prescribed *k*(*t*) by a growth law (J4.1,
-  J4.2) coupled through *N*.
+- **Fitted parameters at *n* conditions and a table at one: the table checks one.**
+  Look for plotted points of the others before leaving them out.
+- **To use a growth law μ(*S*) (J4.1, J4.2)** instead of the prescribed *k*(*t*), add the
+  substrate *S* as a third field with its own balance and a yield you supply, and
+  compute *k* = μ(*S*) from the state inside the source: `cf.k` receives only the time.
+  The operators, the types of boundary condition and the newton call stay; the field
+  count becomes 3, and an ODE integrator replaces the closed form as the check. The
+  term β*N* does not stop at *S* = 0, so end the run before *S* runs out. Close to that
+  point, newton started from the feed in every cell can report success on a solution
+  with negative *S*: check the sign of *S*, and start the plug-flow solve from a coarse
+  batch march.
 
 ## Files
 
@@ -195,3 +227,22 @@ zero-gradient outlet in place of the outflow condition.
 | `test_model.py` | fast offline checks of `model.py` |
 | `agreement.json` | the claims, written by the last cell |
 | `data/luedeking1959-table{1,2,3}-*.csv` | the three printed tables, with sidecars |
+
+## Corrections
+
+- 2026-12-23: said that at low pH "the fermentation becomes almost purely growth-associated".
+  The fall of *k*\* = β/α with the pH says only at which growth rate the two terms are
+  equal. The share of the acid each term makes also depends on how long the cells go on
+  after growth has stopped, and Table III does not give it.
+- 2026-12-23: said that the other five runs "have no printed raw data anywhere in the paper"
+  and that "only the pH 6·0 run's points are printed". Only the pH 6.0 run is tabulated, but
+  Fig. 11 (book p. 409) plots the points of all six runs, and the authors test the form there.
+  This page does not digitise or check them.
+- 2026-12-23: said of carrying the relation to continuous fermentation that "It is not something
+  Luedeking and Piret did". The paper says that this application has been reported, in its
+  ref. 21 (book pp. 394 and 407), which was not read for this page.
+- 2026-12-23: said that a growth law can replace the prescribed *k*(*t*) with "both reactor models"
+  "unchanged". A law μ(*S*) needs the substrate as a third field and *k* computed from the state
+  inside the source.
+- 2026-12-23: said that Table III's footnotes "are the only place" that gives the units of α and β.
+  Fig. 10 (book p. 407) has the same units on its axes.

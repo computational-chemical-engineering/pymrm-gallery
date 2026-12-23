@@ -2,7 +2,7 @@
   "page": "J4.4",
   "format": 2,
   "env": {
-    "pymrm": "3.4.0",
+    "pymrm": "3.4.1",
     "numpy": "2.5.4",
     "scipy": "1.18.1",
     "openblas_coretype": "Haswell",
@@ -37,6 +37,16 @@
     "beta_se_eq3": {
       "kind": "value",
       "value": 0.049837307446260894,
+      "rtol": 0.05
+    },
+    "alpha_refit_eq3_without_2p5h": {
+      "kind": "value",
+      "value": 2.230895771819696,
+      "rtol": 0.05
+    },
+    "beta_refit_eq3_without_2p5h": {
+      "kind": "value",
+      "value": 0.5233237042384085,
       "rtol": 0.05
     },
     "alpha_beta_corr_eq3": {
@@ -412,6 +422,12 @@
     "printed_beta_in_se": [
       "0.43"
     ],
+    "alpha_refit_eq3_without_2p5h": [
+      "2.231"
+    ],
+    "beta_refit_eq3_without_2p5h": [
+      "0.523"
+    ],
     "alpha_beta_corr_eq3": [
       "-0.89"
     ],
@@ -520,6 +536,12 @@
     ],
     "beta_se_eq3": [
       "Table II: the one-significant-figure t = 2.50 h row dropped",
+      "eqs. (2) and (3) fitted on the logarithmic plateau only (k >= 0.45)"
+    ],
+    "alpha_refit_eq3_without_2p5h": [
+      "eqs. (2) and (3) fitted on the logarithmic plateau only (k >= 0.45)"
+    ],
+    "beta_refit_eq3_without_2p5h": [
       "eqs. (2) and (3) fitted on the logarithmic plateau only (k >= 0.45)"
     ],
     "alpha_beta_corr_eq3": [
