@@ -27,7 +27,7 @@ Entries added on 2026-12-13 continue each subsection's numbering (and open H2, I
 | J1.9 | Equilibrium theory / shock–wave | Rhee, Aris & Amundson | Front sharpening, wave interactions | S5 | T0 | P2 |
 | J1.10 | van Deemter plate height | van Deemter, Zuiderweg & Klinkenberg, *Chem. Eng. Sci.* 5 (1956) | HETP vs velocity, A/B/C terms | S4 | T0 | **P1** |
 | J1.11 | Skarstrom PSA cycle | (1960) | Cyclic steady state, purity/recovery | S4+S7 | T0 | P2 |
-| J1.12 | TSA / VSA / VPSA cycles | Ruthven; Sircar | Cyclic separation performance | S4+S7 | T1 | P2 |
+| J1.12 | Purge of a thermal-swing adsorber | Ruthven (1984), after J. Chao's thesis (1981) | Purge-to-feed ratio versus desorption temperature | S4+S7 | T1 | P2 |
 | J1.13 | SMB triangle theory | Storti, Mazzotti, Morbidelli (1993) | Operating region for complete separation | S5+S7 | T1 | P2 |
 | J1.14 | Zeolite micropore diffusion | Kärger & Ruthven | Loading-dependent D, single-file | S9 | T1 | P2 |
 | J1.15 | CO2 direct air capture sorbent bed | Stampi-Bombelli et al., *Adsorption* 26 (2020) | Cyclic capture under dilute feed | S4 | T3 | P2 |

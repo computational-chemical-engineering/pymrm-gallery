@@ -8068,7 +8068,7 @@ models:
         Printed numbers from Ruthven's Table 11.5, the Fig. 11.21 caption and the Fig. 11.22 legend, and the patent's
         worked examples. Digitised Fig. 11.20(a) points supply the overlay and its deviation comparisons. The patent
         prints no isotherm, so none of its figures is rebuilt; the page tests its purge rule.
-    related: [J1.9, J1.10, J1.5]
+    related: [J1.9, J1.10, J1.5, J1.12]
 
   - id: J1.12
     slug: thermal-swing-purge-ratio
@@ -8154,7 +8154,7 @@ models:
           Separation Science and Technology 27, 1889 (1992)"
         note: "Not on disk; the paper takes the six SMB pilot-plant runs of Table 3 from it. Table 3 is used as the 1993 paper prints it."
     data: {tier: 2, method: table}
-    related: [J1.9, J1.11, J1.10, A2.4, J1.1, I1.10]
+    related: [J1.9, J1.11, J1.10, A2.4, J1.1, I1.10, J1.12]
 
   - id: J2.1
     slug: hulburt-katz-population-balance
@@ -9974,7 +9974,7 @@ models:
       container: "AIChE Journal 61(4), 1284-1299"
       doi: 10.1002/aic.14718
     data: {tier: 2, method: table, status: partial, note: "Table 5 printed; Figs. 5 to 8 digitised by the planner (tier 4), no headline rests on them"}
-    related: [J6.1, J6.9, A2.3, H1.3]
+    related: [J6.1, J6.9, A2.3, H1.3, J6.8]
   - id: I1.9
     slug: sorption-enhanced-reforming
     title: "Hufton, Mayorga and Sircar (1999): the equilibrium limit of sorption-enhanced steam reforming"
