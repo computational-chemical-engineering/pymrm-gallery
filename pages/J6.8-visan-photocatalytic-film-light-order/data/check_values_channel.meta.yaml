@@ -1,0 +1,28 @@
+dataset_id: check-values-channel
+title: "Second-route values for the coated channel: orders over one decade of light, best power law, saturating rate"
+status: complete
+source:
+  authors: ["Visan, A.", "van Ommen, J. R.", "Kreutzer, M. T.", "Lammertink, R. G. H."]
+  year: 2019
+  title: "Photocatalytic Reactor Design: Guidelines for Kinetic Investigation"
+  container: "Industrial & Engineering Chemistry Research 58(14), 5349-5357"
+  doi: 10.1021/acs.iecr.9b00381
+  access: >
+    The layer equation, the diffusivity and the light law are the paper's (Eqs. 6 and 18). The laminar channel, the
+    saturating rate, the decade and the power-law fit are the page's own. Nothing here is read from the paper.
+  licence: "computed values (no text, figure or page image reproduced)"
+acquisition:
+  method: computed by second routes, not by the pymrm model of the page
+  resolution: "5 to 6 significant digits; rtol 1e-3"
+  operator: "Claude Opus 5.6 (assisted), 2026-12-23. Rows order_* and misfit_*: the plan check's script coord_pc6_fine.py (scipy, exponent of the power law by a bounded minimisation; no pymrm, no page code). Rows lines_*: the build agent's second route, the class MethodOfLines of model.py (own finite volumes, scipy solve_ivp BDF, 27 light levels, 80 and 160 cells, extrapolated; no pymrm)"
+  date: 2026-12-23
+  estimated_error: "order_* and misfit_*: last printed digit; lines_*: about 1e-5"
+conditions: >
+  H = 100 um, decay length 1 um, 5 decay lengths, Deff/D = 0.045, X = 0.01, light from the liquid side; range of
+  light centred on order 1/2. order_* and misfit_* for a rate first order in the reactant, order of -ln(1 - conversion);
+  lines_* for adsorption constant times feed K = 1 and 10, order of the conversion.
+notes: "8 rows. The rows lines_* come from a class that the page also runs, on coarser grids, so they are compared with the pymrm march."
+columns:
+  - {name: name, unit: "-", description: "quantity; low and high are half a decade below and above the light of order 1/2"}
+  - {name: value, unit: "-", description: "value computed by the second route"}
+  - {name: rtol, unit: "-", description: "relative tolerance the page must meet"}

@@ -17,7 +17,7 @@
 # %% [markdown]
 # ---
 # title: "The Mears criteria: what each transport-limit test actually guarantees"
-# description: "Mears (1971) collects the diagnostic inequalities that decide whether a measured rate is chemistry or transport, each claiming a 5 % tolerance. This page solves the pellet, film and dispersion problems exactly and measures what each criterion's boundary really admits: the one that is exact, the ones the rounding broke, the window where one loses all power, and the limit where the combined criterion fails structurally."
+# description: "Mears (1971) collects the diagnostic inequalities that decide whether a measured rate is chemistry or transport, each claiming a 5 % tolerance. This page solves the pellet, film and dispersion problems exactly and measures what each criterion's boundary really admits: the one that is exact, the ones the rounding made liberal, the one that is unsafe near compensation, with a repair of this page's own, and the combined one that covers the pellet only and must be paired with the film test."
 # categories: [sec:B, struct:S3, struct:S4, tier:T0, data:tier6, phase:gas-solid]
 # date: 2026-08-06
 # ---
@@ -25,6 +25,20 @@
 # # The Mears criteria: what each transport-limit test actually guarantees
 #
 # **Catalog ID:** `B1.7` · **Structures:** `S3` (1D steady BVP) + `S4` (axial dispersion) · **Tier:** T0
+#
+# Mears (1971) collects one-line tests that should tell an experimenter whether
+# heat and mass transport change a result by more than 5 %. **Solved exactly for a
+# spherical pellet and an isothermal bed at steady state, two of them can be trusted
+# as printed: the film test for mass at first order (eq. 17), and the axial-dispersion
+# test (eqs. 30 and 32) at all conversions computed for orders 1 to 3.** The pellet test
+# for a reaction with a heat effect (eq. 9) is unsafe where that effect nearly cancels
+# the diffusion limitation ($\gamma\beta$, activation energy times heat of reaction in
+# dimensionless form, close to the reaction order), a case the paper sets apart without
+# saying how wide it is: at first order, $\gamma\beta = 0.95$ and $\gamma = 30$ it passes a rate
+# that is 44 % too low even with the stricter constant 0.75 in place of the printed 1.
+# The combined test for pellet and film (eq. 21) covers the pellet only and must be used
+# together with eq. 17, and even a rate that passes both and the isothermal pellet test
+# (eq. 1) can be 11.1 % too low in an isothermal first-order reaction.
 #
 # An experimenter measures a rate. Before that number can be called kinetics,
 # gradients must be ruled out in three domains: *intraparticle* (inside the
@@ -39,23 +53,27 @@
 # first-order perturbation expansions, several right-hand sides are rounded, and
 # one is stated with an unquantified exclusion zone. [`B1.4`](../B1.4-weisz-prater-criterion/)
 # does this audit for the Weisz-Prater criterion alone; this page does it for the
-# rest of the family. Every criterion the paper prints is solved against exactly,
-# and the page reports, per criterion, the deviation its boundary actually admits:
+# rest of the family. The pellet, film and axial criteria are solved against
+# exactly (the volume-change, radial and dilution criteria are only stated), and
+# the page reports, per criterion, the deviation its boundary actually admits:
 #
 # 1. **One criterion is exact.** The interphase mass test (eq. 17) holds its 5 %
 #    to all digits for first-order kinetics, because the film balance makes the
 #    deviation *equal* to a third of the criterion's own left side.
-# 2. **The intraparticle family is uniformly liberal by the same rounding.** The
-#    paper says "a numerical value of 0.75 … was rounded to 1". That rounding is
-#    the gap between the stated 5 % and what the printed bounds admit.
-# 3. **The nonisothermal criterion (eq. 9) has a measurable window of no
-#    power.** Its bound diverges at the compensation point $n = \gamma\beta$;
-#    the exact 5 % threshold stays finite, so near compensation the criterion
-#    certifies states with arbitrarily large deviations, and the page computes
-#    the window of $\gamma\beta$ in which even the unrounded 0.75 cannot save it.
-# 4. **The combined interphase-intraparticle criterion (eq. 21) fails
-#    structurally at low Biot number**, and passing every pellet-scale criterion
-#    at once still admits more than twice the 5 %, because the tolerances stack.
+# 2. **The isothermal intraparticle family is liberal by the same rounding.** The
+#    paper says "a numerical value of 0.75 … was rounded to 1". It says this of
+#    eqs. 2 and 6; eq. 1 has the same constant. That rounding is the gap between
+#    the stated 5 % and what the printed bounds admit.
+# 3. **The nonisothermal criterion (eq. 9) is unsafe near compensation.** Its
+#    bound diverges at $n = \gamma\beta$; the exact 5 % threshold stays finite, so
+#    close to compensation the criterion passes states with deviations approaching
+#    100 %. The page computes the window of $\gamma\beta$ in which even the
+#    unrounded 0.75 admits more than 5 %, and tests a repair of its own, a capped bound.
+# 4. **The combined criterion (eq. 21) bounds the pellet effect only.** Against the
+#    rate at surface conditions its boundary admits the same rounding again down to
+#    $\mathrm{Bi}_m = 1$ at orders 1 and 2. It says nothing about the loss
+#    across the film, so it needs eq. 17 beside it; passing eqs. 1, 17 and 21 at
+#    once still admits more than twice the 5 %, because the tolerances stack.
 # 5. **The axial-dispersion criterion (eq. 30), Mears' own, holds its claim** at
 #    every conversion and order tested.
 #
@@ -96,7 +114,8 @@ from pymrm.checks import find_roots, observed_orders
 from gallery_utils import Claims, load_claims
 from model import (Power, WeiszHicks, InhibitedLH, shoot, cross, eta_iso1,  # this page's model.py
                    Pellet, film_mass_dev, film_heat_dev, AxialVessel, frac_unconverted,
-                   axial_dev, axial_dev_covary, petersen_dev, joint_worst)
+                   axial_dev, axial_dev_covary, petersen_dev, joint_worst,
+                   leading_eigenvalue)
 
 np.seterr(all="ignore")
 plt.rcParams.update({"figure.dpi": 110, "axes.grid": True, "grid.alpha": 0.3})
@@ -133,7 +152,7 @@ def brk(row, metric, broken):
 # the safe side and sometimes not, and in the intraparticle family the deliberate
 # rounding of 0.75 to 1 moves it further. Second, wherever two effects cancel at
 # first order (the $n = \gamma\beta$ compensation case), the criterion's
-# denominator vanishes and the test loses all power; the paper says the case
+# denominator vanishes and the test becomes unsafe; the paper says the case
 # "requires further consideration", and this page measures how wide it is.
 #
 # The paper contains no data, no figures and no tables: every claim in it is an
@@ -159,11 +178,13 @@ def brk(row, metric, broken):
 # established from page 2 onward, the running head, and the ACS download stamp
 # `article-pdf/10/4/541/`.
 #
-# **This paper is a review, and the three criteria "derived by the author" are
-# derived in two companion papers, not here.** The interphase criteria (eqs. 14,
-# 17) and the interparticle radial criterion (eq. 23) cite "Mears, 1971b"
+# **This paper is a review, and three of its criteria "derived by the author" are
+# derived in two companion papers, not here.** The interphase heat criterion
+# (eq. 14) and the interparticle radial criterion (eq. 23) cite "Mears, 1971b"
 # (*J. Catal.* **20**, 127); the axial criterion (eqs. 29-32) cites "Mears,
-# 1971a" (*Chem. Eng. Sci.*, listed "in press"). **Neither companion was
+# 1971a" (*Chem. Eng. Sci.*, listed "in press"). Eq. 17, the generalisation of
+# Carberry's test, and eq. 21 carry no citation and are presented in this paper
+# (page 544). **Neither companion was
 # consulted**; this page audits the criteria exactly as the review states them,
 # which is also how the literature cites them. The remaining criteria are
 # attributed by the review to Weisz & Prater (1954), Weisz (1957), Hudgins (1968),
@@ -282,8 +303,9 @@ def brk(row, metric, broken):
 #
 # ### What is audited, and what is stated only
 #
-# The pellet-scale and axial criteria (eqs. 1-3, 6, 9, 12, 13, 14, 16, 17, 21
-# in its isothermal part, 28-32) are audited against exact solves below. Three
+# The pellet-scale and axial criteria (eqs. 1-3, 6, 9, 12, 14, 16, 17, 21
+# in its isothermal part, 28-32) are audited against exact solves below. Eq. 13
+# is a corollary of eq. 9 and is not tested separately. Three further
 # groups are **stated, not audited**, each for a reason given here: eqs. 4-5
 # (volume-change modulus) would need a pellet flux model with net convection, and
 # the paper's own position is that "in dilute cases the volume-change effect
@@ -344,9 +366,16 @@ def brk(row, metric, broken):
 #
 # **Combined (eq. 21).** The same pellet with the Dirichlet surface condition
 # replaced by the film condition $y'(1) = \mathrm{Bi}_m(1 - y(1))$,
-# $\mathrm{Bi}_m = k_cr_p/D_e$, everything now normalised on bulk:
-# $\Phi_b = \mathcal{R}r_p^2/(C_bD_e) = 3y'(1)$, $\eta_b$ against bulk
-# conditions, and $\omega = \Phi_b/\mathrm{Bi}_m$, all observables again.
+# $\mathrm{Bi}_m = k_cr_p/D_e$, with concentrations normalised on bulk:
+# $\Phi_b = \mathcal{R}r_p^2/(C_bD_e) = 3y'(1)$ and
+# $\omega = \Phi_b/\mathrm{Bi}_m$, all observables again. Two deviations are
+# distinguished. Eq. 21 is stated for "$\eta = 1 \pm 0.05$", and page 542 defines
+# $\eta$ as the actual rate over the rate "if the temperature and concentration
+# were constant throughout the catalyst particle". That is read here as constant at the
+# surface value, a reading the form of eq. 21 supports (Section 5), so eq. 21 is
+# scored with the *surface-referred* $\eta = \eta_b/y(1)^n$. The *bulk-referred* $\eta_b$, the rate
+# over the rate at bulk conditions, includes the loss across the film; it is the
+# total deviation an experimenter meets, and it is printed under that name.
 #
 # **Axial (eqs. 28-32).** Isothermal single reaction in a closed vessel with
 # axial dispersion, Danckwerts boundary conditions (the canonical treatment is
@@ -365,11 +394,15 @@ def brk(row, metric, broken):
 # and one inhibited Langmuir-Hinshelwood rate; $\gamma = 10$-$40$ (the paper's
 # "typical values 10-40"); $\gamma\beta$ from $-2$ to $+3$, inside the paper's
 # $\beta$ range "$-0.1$-$0.1$" at $\gamma = 30$; $\mathrm{Bi}_m = 0.3$-$100$;
-# conversions 0.2-0.99. Carried without test: steady state, sphere geometry (the
-# criteria are all stated for $r_p$ of a sphere), constant properties, and the
-# Prater relation inside the pellet.
+# conversions 0.2-0.99. The folded branches of Section 4 ($\beta = 0.6$ and 1) lie
+# far outside the paper's $\beta$ range on purpose, and are labelled so. Carried
+# without test: steady state, sphere geometry (the criteria are all stated for $r_p$
+# of a sphere), constant properties, and the Prater relation inside the pellet.
 
 # %%
+NCAP = 13              # values of gamma beta in the test of the capped eq. 9 bound
+CAP_CASES = ((1.0, 30.0), (2.0, 30.0), (3.0, 30.0), (1.0, 10.0), (1.0, 40.0))   # (n, gamma) of that test
+EIG_TOL = 5e-3         # bound on the leading eigenvalue (units D_e/r_p^2) where the Thiele modulus turns
 GAMMA = 30.0           # Arrhenius number of the eq. 9 audit (paper: "typical values 10-40")
 RT_REF = 1e-12         # DOP853 tolerance of the reference states pymrm is compared with
 WEISZ = {1.0: 0.6, 2.0: 0.3}   # Weisz (1957)'s linear-approximation bounds
@@ -573,7 +606,7 @@ for name, (n, key) in ISO_NAMES.items():
 _db = [claims[k] for k in ("eq3_dev_at_bound_n05", "eq1_dev_at_bound_n1", "eq3_dev_at_bound_n2",
                            "eq3_dev_at_bound_n3")]
 _d75 = [claims[k] for k in ISO_NAMES if "075" in k]
-print(f"\nAt the printed bound 1/n the deviation is {min(_db) * 100:.2f}-{max(_db) * 100:.2f} % over "
+print(f"\nOrders 1/2 to 3: at the printed bound 1/n the deviation is {min(_db) * 100:.2f}-{max(_db) * 100:.2f} % over "
       f"the four orders; at the unrounded 0.75/n it is {min(_d75) * 100:.2f}-{max(_d75) * 100:.2f} %.")
 print(f"Weisz (1957)'s 0.6 and 0.3 admit {claims['weisz_06_dev_n1'] * 100:.2f} % and "
       f"{claims['weisz_03_dev_n2'] * 100:.2f} %: conservative, as the paper says.")
@@ -701,7 +734,7 @@ print("so this checks the two pages' bookkeeping of the rate law and the observa
 # Carberry's eq. 16 group is $\eta k/(k_ca)$, and the deviation it admits depends
 # on which rate his $\eta$ references. Read bulk-referenced,
 # $\mathcal{R}/(k_caC_b) = \omega/3$ and 0.1 means $\omega = 0.3$; under Mears'
-# own $\eta$ (rate at *surface* conditions, page 542 and the nomenclature) the
+# own $\eta$ (page 542, read as the rate at *surface* conditions) the
 # group is $(C_b - C_s)/C_s$, so 0.1 pins $C_s/C_b = 1/1.1$. Neither this paper nor
 # a consulted original settles the reading, so both are printed.
 #
@@ -824,8 +857,7 @@ print("a dropped 3 moves them apart, as the break table shows.")
 
 # %%
 # Multiplicity cannot hide in the film observables. With both films active and
-# strong exothermicity one prefactor has three steady states. Unlike the
-# distributed pellet (B1.4's fold, where one observed Phi fits several eta), the
+# strong exothermicity one prefactor has three steady states. The
 # film observables determine the deviation: dev is one closed-form, monotone
 # function of (omega, gamma chi), whatever branch the state sits on.
 def both_films(kinf, kc2=0.004, h2=20.0, dH2=3e5, Cb2=100.0):
@@ -877,19 +909,20 @@ print(f"\nthe closed form reproduces the model's deviation on every branch to be
       f"(here {claims['film_closed_form_collapse_rel']:.0e});")
 print(f"{N17} of {len(FB)} states pass eq. 17 and {N14F} of {len(FB)} fail eq. 14: every state beyond the low "
       "branch fails both.")
-print("Film multiplicity therefore cannot produce the false pass B1.4 measured for the pellet, where")
-print("the fold sits inside the certified band: lumped observables determine the state, distributed")
-print("ones need not.")
+print("The film observables determine the deviation on every branch, so film multiplicity cannot")
+print("produce a false pass.")
 
 # %% [markdown]
-# ### 4. Intraparticle, nonisothermal: eq. 9's window of no power
+# ### 4. Intraparticle, nonisothermal: eq. 9's unsafe window
 #
 # Eq. 9 divides the isothermal bound by $|n - \gamma\beta|$. Near the
 # compensation point $n = \gamma\beta$ the bound diverges, but the exact 5 %
 # threshold stays finite, so there is a *window* of $\gamma\beta$ in which the
 # criterion certifies states it should reject. The window is measured against
 # the criterion's own unrounded constant: where even $0.75/|n-\gamma\beta|$ admits
-# more than 5 %. Both bounds are measured, with the paper's three printed
+# more than 5 %. Its position moves with $n$, so it is measured at $n = 1$ and
+# $n = 2$. A repair of this page's own, not in the paper, is tested beside it: the
+# bound capped at the isothermal one, $\Phi < 0.75/\max(n, |n-\gamma\beta|)$. Both printed bounds are measured, with the paper's three printed
 # statements about the compensation case: Petersen's 13, the "80 %" concentration
 # drop, and Weisz-Hicks eq. 12 as the comparison.
 #
@@ -911,7 +944,7 @@ print("ones need not.")
 
 # %%
 GBS = (-2.0, -1.0, -0.5, -0.2, 0.2, 0.5, 0.8, 1.0, 1.2, 2.0)
-KW9 = dict(lo=1e-4, hi=22.0, n_scan=110)
+KW9 = dict(lo=1e-4, hi=22.0, n_scan=50)
 
 
 def eq12_bound(gb, gamma=GAMMA, sign=1.0):
@@ -919,9 +952,25 @@ def eq12_bound(gb, gamma=GAMMA, sign=1.0):
     return float(np.exp(-sign * gb / (1 + gb / gamma)))
 
 
-def dev_at(gb, target, nu=2, gamma=GAMMA):
+def branch_roots(rate, conds, lo, hi, n_scan, **kw):
+    """States where each condition val(phi, eta, Phi, omega, y_s) is zero, all on one scan of the
+    branch, Brent-refined, deep end first. Returns one list of (t, phi, eta, Phi, omega, y_s) per
+    condition, and the scanned states."""
+    ts = np.geomspace(lo, hi, n_scan)
+    states = [shoot(rate, t, **kw) for t in ts]
+    out = []
+    for val in conds:
+        f = [np.nan if o is None else val(*o) for o in states]
+        roots = [brentq(lambda t: val(*shoot(rate, t, **kw)), ts[i], ts[i + 1], xtol=1e-13)
+                 for i in range(n_scan - 1) if f[i] * f[i + 1] < 0]
+        out.append([(t,) + shoot(rate, t, **kw) for t in roots])
+    return out, [o for o in states if o is not None]
+
+
+def dev_at(gb, target, nu=2):
     """|eta - 1| at the state of the gamma beta = gb branch where Phi = target."""
-    return abs(1 - cross(WeiszHicks(1.0, gb, gamma), lambda p, e, P, o, ys: P - target, nu=nu, **KW9)[2])
+    return abs(1 - cross(WeiszHicks(1.0, gb, GAMMA), lambda p, e, P, o, ys: P - target, nu=nu,
+                         lo=1e-4, hi=22.0, n_scan=30)[2])
 
 
 MAP9 = {}
@@ -969,27 +1018,35 @@ print(f"Approaching gb = n from below it climbs: {claims['eq9_dev_at_bound_gb02'
 print(f"past compensation it falls back through {claims['eq9_dev_at_bound_gb12'] * 100:.2f} % (gb = 1.2, "
       "a bound below the 5 % state) to")
 print(f"{claims['eq9_dev_at_bound_gb2'] * 100:.2f} % (gb = 2). 'Phi at 5 %' is the deep-side band entry.")
-print(f"Weisz-Hicks eq. 12 sits below the 5 % state in {N12} of {len(_exo)} exothermic cases (conservative,"
-      " as the paper claims);")
+# eq. 12 at weak heat effects: below a small gamma beta it is eq. 1, rounding included
+E12_SAFE = brentq(lambda gb: dev_at(gb, eq12_bound(gb)) - 0.05, 0.05, 0.2, xtol=1e-7)
+claims.value("eq12_safe_from_gb", E12_SAFE, rtol=1e-5)
+brk("pellet traced as a cylinder (nu = 1)", "eq12_safe_from_gb",
+    brentq(lambda gb: dev_at(gb, eq12_bound(gb), nu=1) - 0.05, 0.0, 0.9, xtol=1e-4))
+print(f"Weisz-Hicks eq. 12 sits below the 5 % state in {N12} of {len(_exo)} exothermic cases (gb from "
+      f"{min(_exo):g} to {max(_exo):g}).")
+print(f"Below gb = {E12_SAFE:.3f} it admits more than 5 %, up to eq. 1's {claims['eq1_dev_at_bound_n1'] * 100:.1f} % "
+      "at gb = 0; the paper claims safety only")
+print("for positive deviations (eta > 1.05), which it has.")
 print(f"endothermic, gb = -1, the deviation at its bound is {claims['eq12_dev_endo_gb_m1'] * 100:.1f} %: the "
       "failure the paper states.")
 print(f"Phi is monotone along these branches; B1.4 locates the onset of a fold in Phi at gamma beta = "
       f"{B14['observable_fold_onset_betagamma_min']:.2f}-{B14['observable_fold_onset_betagamma_max']:.2f}.")
 
 # %%
-# The window of no power. The PRINTED bound is liberal everywhere (Section 2's
+# The unsafe window. The PRINTED bound is liberal everywhere (Section 2's
 # rounding), so the window is measured against the UNROUNDED bound: the gb
 # around n where even Phi < 0.75/|n - gb| certifies deviations beyond 5 %.
 _EXCESS = {}
 
 
-def excess(gb, nu=2):
-    """Unrounded eq. 9 bound minus the deep-side 5 % state, n = 1 (cached)."""
-    key = (round(gb, 15), nu)
+def excess(gb, nu=2, n=1.0, gamma=GAMMA):
+    """Unrounded eq. 9 bound minus the deep-side 5 % state, order n (cached)."""
+    key = (round(gb, 15), nu, n, gamma)
     if key not in _EXCESS:
-        s5 = cross(WeiszHicks(1.0, gb, GAMMA), lambda p, e, P, o, ys: abs(e - 1) - 0.05,
-                   lo=1e-4, hi=22.0, n_scan=70, nu=nu)
-        _EXCESS[key] = 0.75 / abs(1 - gb) - s5[3]
+        s5 = cross(WeiszHicks(n, gb, gamma), lambda p, e, P, o, ys: abs(e - 1) - 0.05,
+                   lo=1e-4, hi=22.0, n_scan=30, nu=nu)
+        _EXCESS[key] = 0.75 / abs(n - gb) - s5[3]
     return _EXCESS[key]
 
 
@@ -1024,6 +1081,66 @@ print("past n the bound collapses like 1/(gb - 1) while the exact threshold stay
 print(f"At gb = 0.95 (|n - gb| = 0.05, inside) the unrounded bound admits "
       f"{claims['eq9_window_inside_dev_gb095'] * 100:.0f} %. That is the measured")
 print("content of the paper's 'close to or equal to zero requires further consideration'.")
+
+# where the unrounded bound admits more than 10 %
+W10_LO = scan_root(lambda g: dev_at(g, 0.75 / abs(1 - g)) - 0.10, 0.70, 0.95, 3)
+W10_HI = scan_root(lambda g: dev_at(g, 0.75 / abs(1 - g)) - 0.10, 1.05, 1.25, 3)
+_lab = "window edge read off the 3-point scan (no Brent refinement)"
+for name, x, a, b in (("eq9_10pc_window_lo", W10_LO, 0.70, 0.95), ("eq9_10pc_window_hi", W10_HI, 1.05, 1.25)):
+    claims.value(name, x, rtol=2e-5)
+    brk(_lab, name, scan_root(lambda g: dev_at(g, 0.75 / abs(1 - g)) - 0.10, a, b, 3, refine=False))
+print(f"It admits more than 10 % for gb in ({W10_LO:.3f}, {W10_HI:.3f}).")
+
+# the window moves with the order, and hardly with gamma
+WIN = {(1.0, 30.0): (W_LO, W_HI)}
+for n, g, a, b in ((1.0, 10.0, (0.10, 0.40), (1.05, 1.35)), (1.0, 40.0, (0.10, 0.40), (1.05, 1.35)),
+                   (2.0, 30.0, (0.75, 1.15), (2.05, 2.45))):
+    WIN[n, g] = tuple(scan_root(lambda gb: excess(gb, n=n, gamma=g), *ab, 3) for ab in (a, b))
+_lab = "window edge read off the 3-point scan (no Brent refinement)"
+for name, x, ab in (("eq9_unsafe_window_n2_lo", WIN[2.0, 30.0][0], (0.75, 1.15)),
+                    ("eq9_unsafe_window_n2_hi", WIN[2.0, 30.0][1], (2.05, 2.45))):
+    claims.value(name, x, rtol=2e-5)
+    brk(_lab, name, scan_root(lambda gb: excess(gb, n=2.0), *ab, 3, refine=False))
+
+
+def edge_shift(edges):
+    """Largest move of a window edge from its place at n = 1, gamma = 30."""
+    return max(abs(x - y) for w in edges for x, y in zip(w, (W_LO, W_HI)))
+
+
+claims.bound("eq9_window_shift_gamma_10_40", edge_shift((WIN[1.0, 10.0], WIN[1.0, 40.0])), max=0.01,
+             basis="chosen", note="largest move of either window edge at n = 1 when gamma is 10 or 40 instead of 30")
+brk("order 2 in place of gamma 10 and 40", "eq9_window_shift_gamma_10_40", edge_shift((WIN[2.0, 30.0],)))
+print("\nwindow of the unrounded bound per order and gamma:")
+for (n, g), (a, b) in sorted(WIN.items()):
+    print(f"  n = {n:g}, gamma = {g:.0f}: gb in ({a:.3f}, {b:.3f})")
+
+
+# This page's own repair, not in the paper: a bound that cannot diverge, Phi < 0.75/max(n, |n - gb|).
+def capped_worst(n, gamma=GAMMA, cap=True, npts=NCAP):
+    """Largest |eta - 1| over the states with Phi below the capped bound, for npts values of
+    gamma beta over the paper's range |beta| <= 0.1; cap=False leaves the bound uncapped (a
+    defect). Returns (largest deviation, gamma beta there)."""
+    worst = (0.0, np.nan)
+    for gb in np.linspace(-0.1 * gamma, 0.1 * gamma, npts):
+        b = 0.75 / (max(n, abs(n - gb)) if cap else max(abs(n - gb), 1e-6))
+        R = WeiszHicks(n, gb, gamma)
+        # Phi is monotone along these branches (gb <= 4), so the capped band needs no deeper states
+        (edge,), states = branch_roots(R, [lambda p, e, P, o, ys: P - b], 0.1 if cap else 1e-3, 22.0, 24)
+        dev = max([abs(o[1] - 1) for o in states if o[2] < b] + [abs(c[2] - 1) for c in edge])
+        worst = max(worst, (dev, float(gb)))
+    return worst
+
+
+CAP = {(n, g): capped_worst(n, g) for n, g in CAP_CASES}
+print(f"\nthis page's capped bound Phi < 0.75/max(n, |n - gb|), {NCAP} values of gb over |beta| <= 0.1:")
+for (n, g), (d, gb) in CAP.items():
+    print(f"  n = {n:g}, gamma = {g:.0f}: admits at most {d * 100:.2f} %, at gb = {gb:g}")
+claims.value("eq9_capped_worst_n1", CAP[1.0, 30.0][0], rtol=1e-5)
+claims.value("eq9_capped_worst", max(v[0] for v in CAP.values()), rtol=1e-5)
+_nocap = capped_worst(1.0, cap=False, npts=7)[0]
+brk("the bound left uncapped", "eq9_capped_worst_n1", _nocap)
+brk("the bound left uncapped", "eq9_capped_worst", _nocap)
 
 
 # Petersen's 13 and the 80 % statement, at gb = n = 1
@@ -1072,7 +1189,7 @@ def eta_peak(gb, nu=2, refine=True):
 def crossings(gb, band=0.05):
     """Every state of the gamma beta = gb branch with |eta - 1| = band (band 0.01 is a defect)."""
     return sorted(c[3] for c in cross(WeiszHicks(1.0, gb, GAMMA), lambda p, e, P, o, ys: abs(e - 1) - band,
-                                      lo=1e-4, hi=22.0, n_scan=200, which="all"))
+                                      lo=1e-4, hi=22.0, n_scan=100, which="all"))
 
 
 CR = {gb: (crossings(gb), eta_peak(gb)) for gb in (1.2, 1.5, 2.0)}
@@ -1106,7 +1223,7 @@ _PK = {}
 def phi_kinetic(gb):
     if gb not in _PK:
         _PK[gb] = cross(WeiszHicks(1.0, gb, GAMMA), lambda p, e, P, o, ys: abs(e - 1) - 0.05,
-                        lo=1e-4, hi=22.0, n_scan=140, which="kinetic")[3]
+                        lo=1e-4, hi=22.0, n_scan=60, which="kinetic")[3]
     return _PK[gb]
 
 
@@ -1125,8 +1242,9 @@ for gb, name in ((2.0, "eq9_outside_window_dev_gb2"), (2.5, "eq9_outside_window_
     brk("pellet traced as a cylinder (nu = 1)", name, dev_at(gb, 0.75 / abs(1 - gb), nu=1))
     print(f"gb = {gb}: unrounded bound {0.75 / abs(1 - gb):.4f}, kinetic-side crossing {phi_kinetic(gb):.4f}, "
           f"deviation at the bound {OUT2[gb] * 100:.2f} %")
-print(f"\nInside ({W_LO:.3f}, {W_HI:.3f}) the criterion is beyond repair. From the upper edge to gb = "
-      f"{SECOND_ONSET:.3f} the unrounded 0.75")
+print(f"\nInside ({W_LO:.3f}, {W_HI:.3f}) the unrounded bound admits more than 5 %, and more than 10 % between "
+      f"{W10_LO:.2f} and {W10_HI:.2f}.")
+print(f"From the upper edge to gb = {SECOND_ONSET:.3f} the unrounded 0.75")
 print(f"restores the stated tolerance; beyond that, to the paper's beta range edge (gb = 3), the bound "
       f"re-admits {min(OUT2.values()) * 100:.2f}-{max(OUT2.values()) * 100:.2f} %,")
 print("the same mild curvature class as eq. 14, nothing like the window.")
@@ -1151,16 +1269,22 @@ for (g, b), (ph, P, d) in AND6.items():
 claims.value("eq6_worst_devT", max(abs(v[2]) for v in AND6.values()), rtol=1e-5)
 brk("pellet traced as a cylinder (nu = 1)", "eq6_worst_devT",
     max(abs(anderson(*c, nu=1)[2]) for c in AND6_CASES))
+AND6_CORNER = anderson(40.0, 0.1)
+claims.value("eq6_devT_corner", abs(AND6_CORNER[2]), rtol=1e-5)
+brk("pellet traced as a cylinder (nu = 1)", "eq6_devT_corner", abs(anderson(40.0, 0.1, nu=1)[2]))
 print(f"\nworst |dev_T| over the six cases: {claims['eq6_worst_devT'] * 100:.2f} % (strong heat, kinetic regime);"
       " mild heat in deep")
-print("diffusion is conservative. 'Valid whether diffusional limitations exist or not' holds to about a")
-print("percentage point beyond the stated 5 %: the rounded 0.75 again.")
+print("diffusion is conservative. At the corner of the paper's typical range (gamma = 40, beta = 0.1) it is")
+print(f"{claims['eq6_devT_corner'] * 100:.1f} %, so 'valid whether diffusional limitations exist or not' holds to within two")
+print("percentage points beyond the stated 5 %: the rounded 0.75 again.")
 
 
 # %%
-# Where B1.4's fold lands on eq. 9. Trace one folded case (beta = 0.6, gamma = 40)
-# and score the same branch against both criteria's certified bands. The worst
-# certified deviation of a band Phi < b is a supremum that sits at the band edge,
+# Multiple steady states, far outside the paper's range: gamma beta = 24 against at
+# most 4 (40 x 0.1), and eq. 1 is stated for an isothermal sphere. Trace one folded
+# case (beta = 0.6, gamma = 40, the case of B1.4) and score the same branch against
+# the bands both criteria pass. The worst deviation in a band Phi < b, over every
+# steady state, stable or not, is a supremum that sits at the band edge,
 # so every edge state Phi = b is root-found on the branch.
 GB_F, GAM_F = 24.0, 40.0
 R_F = WeiszHicks(1.0, GB_F, GAM_F)
@@ -1211,7 +1335,7 @@ brk("band maximum read off the 400-state trace (edges not root-found)", "eq9_fol
 
 def turning(ts, Phi, kind, refine=True):
     """A turning point of Phi along the trace: the largest local maximum (kind='max') or the
-    smallest local minimum of the ignited part (kind='min', eta > 2), refined by a bounded
+    smallest local minimum (kind='min'), refined by a bounded
     Brent search on the shooting solution unless refine=False (a defect)."""
     sgn = 1.0 if kind == "min" else -1.0
     loc = [i for i in range(1, len(Phi) - 1) if sgn * (Phi[i] - Phi[i - 1]) < 0 < sgn * (Phi[i + 1] - Phi[i])]
@@ -1230,21 +1354,99 @@ claims.value("fold_Phi_turning_max", PHI_MAX_LOW, rtol=1e-6)
 brk("turning point read off the 400-state trace", "eq9_fold_ignited_margin",
     turning(ts4, Phi4, "min", refine=False) / B9_F)
 brk("turning point read off the 400-state trace", "fold_Phi_turning_max", turning(ts4, Phi4, "max", refine=False))
-print(f"gb = {GB_F:.0f} (beta = {GB_F / GAM_F}, gamma = {GAM_F:.0f}): Phi turns back at "
-      f"{claims['fold_Phi_turning_max']:.4f} and again at {PHI_MIN_IGN:.4f}, so Phi is multivalued.")
-print(f"eq. 1's band (Phi < 1): worst certified deviation {claims['eq1_fold_worst_certified_dev']:.0f}, "
-      f"i.e. eta of about {claims['eq1_fold_worst_certified_dev'] + 1:.0f},")
-print("  the fold-class false pass B1.4 measures.")
-print(f"eq. 9's band (Phi < 1/{abs(1 - GB_F):.0f}): worst certified deviation "
+print(f"gb = {GB_F:.0f} (beta = {GB_F / GAM_F}, gamma = {GAM_F:.0f}): Phi folds back along the branch, its outer turns at "
+      f"{claims['fold_Phi_turning_max']:.4f} and {PHI_MIN_IGN:.4f}, so Phi is multivalued.")
+
+
+def turning_t(sgn, refine=True):
+    """Branch parameter of a turning point of the Thiele modulus phi = sqrt(Phi/eta), where the
+    stability of the state changes: sgn = -1 the ignition point (largest local maximum of phi),
+    sgn = +1 the start of the ignited branch (smallest local minimum); refine=False reads it off
+    the 400-state trace (a defect)."""
+    ph = np.sqrt(Phi4 / eta4)
+    i = min((k for k in range(1, len(ph) - 1) if sgn * (ph[k] - ph[k - 1]) < 0 < sgn * (ph[k + 1] - ph[k])),
+            key=lambda k: sgn * ph[k])
+    if not refine:
+        return ts4[i]
+    return float(np.exp(minimize_scalar(lambda lt: sgn * shoot(R_F, np.exp(lt))[0], method="bounded",
+                                        bounds=np.log((ts4[i - 1], ts4[i + 1])), options={"xatol": 1e-12}).x))
+
+
+T_IGN, T_EXT = turning_t(-1), turning_t(+1)
+IGN, EXT_ = shoot(R_F, T_IGN), shoot(R_F, T_EXT)
+_lab = "turning point of phi read off the 400-state trace"
+_ign, _ext = shoot(R_F, turning_t(-1, refine=False)), shoot(R_F, turning_t(+1, refine=False))
+claims.value("fold_stable_dev_below_ignition", IGN[1] - 1, rtol=1e-4)
+claims.value("fold_ignition_Phi", IGN[2], rtol=1e-4)
+claims.value("fold_ignited_start_Phi", EXT_[2], rtol=1e-4)
+brk(_lab, "fold_stable_dev_below_ignition", _ign[1] - 1)
+brk(_lab, "fold_ignition_Phi", _ign[2])
+brk(_lab, "fold_ignited_start_Phi", _ext[2])
+claims.bound("fold_eigenvalue_at_turning_points", max(abs(leading_eigenvalue(R_F, t)) for t in (T_IGN, T_EXT)),
+             max=EIG_TOL, basis="chosen", note="the leading eigenvalue on 800 cells vanishes at the outer turns of "
+             "phi: the stability change by a second route")
+brk("eigenvalue on a cylinder's Laplacian (nu = 1)", "fold_eigenvalue_at_turning_points",
+    max(abs(leading_eigenvalue(R_F, t, nu=1)) for t in (T_IGN, T_EXT)))
+
+
+def edge_states(beta, gamma, bound):
+    """First-order states at Phi = bound with the smallest and the largest centre concentration:
+    (eta, leading eigenvalue) of each."""
+    R = WeiszHicks(1.0, beta * gamma, gamma)
+    (st,), _ = branch_roots(R, [lambda p, e, P, o, ys: P - bound], 1e-9, 30.0, 200)
+    return [(c[2], leading_eigenvalue(R, c[0])) for c in (st[0], st[-1])]
+
+
+UNST = {"beta 0.6, gamma 40, eq. 1": (0.6, 40.0, 1.0), "beta 0.6, gamma 60, eq. 9": (0.6, 60.0, 1 / 35.0),
+        "beta 1, gamma 40, eq. 9": (1.0, 40.0, 1 / 39.0)}
+_es = {k: edge_states(*v) for k, v in UNST.items()}
+UN, UN_LOW = ({k: v[i] for k, v in _es.items()} for i in (0, 1))
+claims.value("eq1_fold_state_eigenvalue", UN["beta 0.6, gamma 40, eq. 1"][1], rtol=1e-3)
+brk("eigenvalue on a cylinder's Laplacian (nu = 1)", "eq1_fold_state_eigenvalue",
+    leading_eigenvalue(R_F, W1[400][1], nu=1))
+N_UN = claims.count("fold_edge_states_unstable", [v[1] for v in UN.values()], 0.0, min_margin=1.0)
+brk("kinetic-side state at the same bound selected", "fold_edge_states_unstable", sum(v[1] > 0 for v in UN_LOW.values()))
+for name, k in (("eq9_fold_unstable_eta_g60", "beta 0.6, gamma 60, eq. 9"),
+                ("eq9_fold_unstable_eta_b1", "beta 1, gamma 40, eq. 9")):
+    claims.value(name, UN[k][0], rtol=1e-5)
+    brk("kinetic-side state at the same bound selected", name, UN_LOW[k][0])
+
+# the sign of the leading eigenvalue on every fourth state of the trace, against the branch it is on
+SAMPLE = [(t, leading_eigenvalue(R_F, t)) for t in ts4[::4]]
+
+
+def sign_mismatches(t_lo, t_hi):
+    """Sampled states whose eigenvalue sign differs from 'unstable for t_lo < t < t_hi, else stable'."""
+    return sum((lam > 0) != (t_lo < t < t_hi) for t, lam in SAMPLE)
+
+
+claims.exact("fold_stability_mismatches", sign_mismatches(T_EXT, T_IGN))
+brk("branches divided at the turning points of Phi instead of phi", "fold_stability_mismatches",
+    sign_mismatches(*(ts4[np.argmin(np.abs(Phi4 - P))] for P in (PHI_MIN_IGN, PHI_MAX_LOW))))
+print("Stability at fixed Thiele modulus and Lewis number 1 (heat and reactant spread equally fast): the leading")
+print(f"eigenvalue is zero at ignition and at the start of the ignited branch (below {EIG_TOL:g}, here "
+      f"{claims['fold_eigenvalue_at_turning_points']:.0e}).")
+print(f"  low branch, stable up to ignition: Phi = {IGN[2]:.4f}, eta = {IGN[1]:.3f}")
+print(f"  everything between them, unstable; ignited branch, stable, from Phi = {EXT_[2]:.3f}; {claims['fold_stability_mismatches']} "
+      f"of {len(SAMPLE)} sampled states disagree")
+print(f"eq. 1's band (Phi < 1), used where it does not apply: the largest deviation of a stable state is "
+      f"{claims['fold_stable_dev_below_ignition'] * 100:.0f} %,")
+print(f"  at ignition. The branch also has a deviation of {claims['eq1_fold_worst_certified_dev']:.0f} (eta of about "
+      f"{claims['eq1_fold_worst_certified_dev'] + 1:.0f}) at Phi = 1, but that state is unstable")
+print(f"  (leading eigenvalue {claims['eq1_fold_state_eigenvalue']:+.1f} D_e/r_p^2) and cannot be measured. Its second")
+print(f"  eigenvalue is negative ({leading_eigenvalue(R_F, W1[400][1], k=2):.1f}); one positive eigenvalue means "
+      "unstable at every Lewis number.")
+print(f"eq. 9's band (Phi < 1/{abs(1 - GB_F):.0f}): largest deviation "
       f"{claims['eq9_fold_worst_certified_dev'] * 100:.2f} %, at the root-found band edge,")
 print(f"  on the low branch (centre y = {claims['eq9_fold_edge_centre_y']:.3f}, near-kinetic and strongly heated);"
       " the same on")
 print(f"  the 1500-state trace: shift below 1e-9 (here {claims['eq9_fold_worst_grid_shift']:.0e}).")
-print(f"The ignited branch reaches down to Phi = {PHI_MIN_IGN:.4f}, {claims['eq9_fold_ignited_margin']:.2f} "
-      "times eq. 9's bound.")
-print("The fold that defeats eq. 1 does not defeat eq. 9: not because eq. 9 sees the fold, but")
-print("because at fold severities |n - gamma beta| is large and its bound has shrunk below the ignited")
-print("branch's reach. What its band still admits is the rounding-class liberality at its own edge.")
+print(f"The unstable branch reaches down to Phi = {PHI_MIN_IGN:.4f}, {claims['eq9_fold_ignited_margin']:.2f} "
+      "times eq. 9's bound. For stronger heat")
+print("effects it reaches into eq. 9's band as well:")
+for k, (e, lam) in UN.items():
+    print(f"  {k}: eta = {e:.4g} at the bound, leading eigenvalue {lam:+.1f}")
+print(f"{N_UN} of these {len(UN)} states are unstable, so they cannot be measured.")
 
 # %% [markdown]
 # ### 5. The combined criterion (eq. 21), and what stacking tolerances costs
@@ -1252,8 +1454,16 @@ print("branch's reach. What its band still admits is the rounding-class liberali
 # Eq. 21 repeats eq. 9 with bulk observables and two film-correction factors.
 # Audited in its isothermal reduction ($\chi = 0$, $\beta_b = 0$):
 # $\Phi_b < 1/\bigl(n(1+0.33\,n\omega)\bigr)$, with $\omega = \Phi_b/\mathrm{Bi}_m$
-# an observable. The pellet is solved with the film boundary condition and the
-# 5 % state located per Biot number; **the thermal part of eqs. 21-22 is not
+# an observable. The pellet is solved with the film boundary condition, and per
+# Biot number two states are located: the one at the bound, where the deviation
+# is read, and the exact 5 % state. Both are scored with the $\eta$ of page 542,
+# referred to the rate at surface conditions. The factor
+# $1 + 0.33\,n\omega$ only converts the surface criterion to bulk observables: put
+# $\mathcal{R}_b = \mathcal{R}(1 + 0.33\,n\omega)$ into eq. 8 (page 543) at bulk
+# conditions and the isothermal eq. 21 follows. A bound on the total deviation
+# would carry the film term itself, $n(\Phi_b/15 + \omega/3) < 0.05$. The ratio for
+# the bulk-referred deviation is printed in the last column to show what eq. 21
+# leaves out; **the thermal part of eqs. 21-22 is not
 # audited**, since it couples the film to the pellet interior and needs the
 # two-field problem.
 #
@@ -1263,26 +1473,54 @@ print("branch's reach. What its band still admits is the rounding-class liberali
 
 # %%
 def eq21(n, Bim, nu=2):
-    s5 = cross(Power(n), lambda p, e, P, o, ys: e - 0.95, lo=1e-3, hi=18.0, bim=Bim, nu=nu)
-    bound = 1 / (n * (1 + 0.33 * n * s5[4]))
-    return s5[3], s5[4], bound, s5[3] / bound
+    """Eq. 21 (isothermal) at one Biot number: the surface-referred deviation at its bound, and the
+    ratio of the exact 5 % state to the bound with eta referred to surface and to bulk conditions."""
+    def load(P, om):                                   # 1 at the bound
+        return P * n * (1 + 0.33 * n * om)
+
+    (at, surf, bulk), _ = branch_roots(
+        Power(n), [lambda p, e, P, o, ys: load(P, o) - 1, lambda p, e, P, o, ys: e / ys ** n - 0.95,
+                   lambda p, e, P, o, ys: e - 0.95], 1e-3, 18.0, 90, bim=Bim, nu=nu)
+    at = at[0] if at else (np.nan,) * 6                 # a film-limited slab never reaches the bound
+    surf, bulk = surf[0], bulk[0]
+    return dict(Phi=at[3], omega=at[4], dev=1 - at[2] / at[5] ** n, dev_bulk=1 - at[2],
+                ratio=load(surf[3], surf[4]), ratio_bulk=bulk[3] * n * (1 + 0.33 * n * bulk[4]))
 
 
 EQ21 = {(n, B): eq21(n, B) for n in (1.0, 2.0) for B in (100.0, 10.0, 3.0, 1.0, 0.3)}
-print("eq. 21 (isothermal part): exact 5 % state against the bound")
-print(f"{'n':>3} {'Bi_m':>7} {'Phi_b at 5%':>12} {'omega there':>12} {'bound(omega)':>13} {'ratio':>7}")
-for (n, B), (P, om, b, r) in EQ21.items():
-    print(f"{n:3.0f} {B:7.1f} {P:12.4f} {om:12.4f} {b:13.4f} {r:7.3f}")
-claims.value("eq21_ratio_Bim100", EQ21[(1.0, 100.0)][3], rtol=1e-5)
-claims.value("eq21_ratio_Bim03", EQ21[(1.0, 0.3)][3], rtol=1e-5)
-brk("pellet traced as a slab (nu = 0)", "eq21_ratio_Bim100", eq21(1.0, 100.0, nu=0)[3])
-brk("pellet traced as a slab (nu = 0)", "eq21_ratio_Bim03", eq21(1.0, 0.3, nu=0)[3])
-print(f"\nAt Bi_m = 100 the ratio is {claims['eq21_ratio_Bim100']:.3f}, Section 2's rounding again (the "
-      f"Dirichlet 5 % state is Phi = {claims['iso_Phi5_n1']:.3f}),")
-print(f"shifted by the bulk normalisation. As Bi_m falls the ratio collapses to {claims['eq21_ratio_Bim03']:.3f}:"
-      " the left side")
-print("Phi_b vanishes with the pellet gradient while the deviation moves into the film, which Phi_b")
-print("cannot see. Eq. 21 alone cannot detect film-dominated limitation; it must be applied with")
+print("eq. 21 (isothermal part) at its own bound, and the exact 5 % state over the bound")
+print(f"{'n':>3} {'Bi_m':>7} {'Phi_b':>8} {'omega':>8} {'dev, eta surface':>17} {'ratio surface':>14} "
+      f"{'dev, eta bulk':>14} {'ratio bulk':>11}")
+for (n, B), v in EQ21.items():
+    print(f"{n:3.0f} {B:7.1f} {v['Phi']:8.4f} {v['omega']:8.4f} {v['dev'] * 100:16.2f}% {v['ratio']:14.3f} "
+          f"{v['dev_bulk'] * 100:13.1f}% {v['ratio_bulk']:11.3f}")
+
+
+def eq21_range(tab):
+    """Smallest and largest surface-referred deviation at the bound for Bi_m >= 1."""
+    d = [v["dev"] for (n, B), v in tab.items() if B >= 1]
+    return min(d), max(d)
+
+
+EQ21_SLAB = {k: eq21(*k, nu=0) for k in EQ21}
+_lab = "pellet traced as a slab (nu = 0)"
+for name, x, broken in (
+        ("eq21_dev_surface_min", eq21_range(EQ21)[0], eq21_range(EQ21_SLAB)[0]),
+        ("eq21_dev_surface_max", eq21_range(EQ21)[1], eq21_range(EQ21_SLAB)[1]),
+        ("eq21_ratio_Bim100", EQ21[1.0, 100.0]["ratio_bulk"], EQ21_SLAB[1.0, 100.0]["ratio_bulk"]),
+        ("eq21_ratio_Bim03", EQ21[1.0, 0.3]["ratio_bulk"], EQ21_SLAB[1.0, 0.3]["ratio_bulk"])):
+    claims.value(name, x, rtol=1e-5)
+    brk(_lab, name, broken)
+claims.value("eq21_dev_surface_Bim03", EQ21[1.0, 0.3]["dev"], rtol=1e-5)
+brk("deviation taken against the rate at bulk conditions", "eq21_dev_surface_Bim03", EQ21[1.0, 0.3]["dev_bulk"])
+print(f"\nWith eta against surface conditions the bound admits {claims['eq21_dev_surface_min'] * 100:.1f}-"
+      f"{claims['eq21_dev_surface_max'] * 100:.1f} % for orders 1 and 2 and Bi_m from 1 to 100, Section 2's rounding again,")
+_om = EQ21[1.0, 0.3]["omega"]
+print(f"and {claims['eq21_dev_surface_Bim03'] * 100:.1f} % at Bi_m = 0.3 (first order), where 1 + 0.33 omega = "
+      f"{1 + 0.33 * _om:.2f} falls short of the exact C_b/C_s = {1 / (1 - _om / 3):.2f}.")
+print(f"Against the rate at bulk conditions the ratio falls from {claims['eq21_ratio_Bim100']:.3f} at Bi_m = 100 to "
+      f"{claims['eq21_ratio_Bim03']:.3f} at Bi_m = 0.3:")
+print("the film loss is not in eq. 21. It bounds the pellet effect only and must be applied with")
 print("eq. 17, which the paper does not say.")
 
 # %%
@@ -1291,7 +1529,8 @@ print("eq. 17, which the paper does not say.")
 # maximised over Bi_m, whose optimum is a kink where eqs. 1 and 17 bind together.
 BIMS = (0.3, 1.0, 3.0, 5.0, 7.0, 10.0, 30.0, 100.0)
 JW_SWEEP = {B: joint_worst(B) for B in BIMS}
-print("worst first-order deviation passing eqs. 1, 17 and 21 at once, per Bi_m:")
+print("worst deviation from the rate at bulk conditions passing eqs. 1, 17 and 21 at once, isothermal first")
+print("order, per Bi_m:")
 print("  " + "  ".join(f"Bi_m={k:g}: {v * 100:.2f}%" for k, v in JW_SWEEP.items()))
 res_j = minimize_scalar(lambda lb: -joint_worst(10 ** lb), bounds=(np.log10(3.0), np.log10(15.0)),
                         method="bounded", options={"xatol": 1e-6})
@@ -1331,11 +1570,15 @@ print(f"  at the edge state Phi_b = {Phi_j:.4f}: eq. 17 binds, |omega - 0.15| be
       f"{claims['joint_eq17_slack']:.0e})")
 print(f"  and eq. 1 on the surface observable binds too, slack below 1e-5 (here {claims['joint_eq1_slack']:.0e}): two "
       "resistances at their")
-print("  boundaries at once, which is why the tolerances stack.")
+print(f"  boundaries at once, which is why the tolerances stack: 1 - {1 - claims['eq1_dev_at_bound_n1']:.4f} x 0.95. "
+      "Eq. 21 does not bind")
+print(f"  (Phi_b = {Phi_j:.4f} against its bound {1 / (1 + 0.33 * om_j):.4f}).")
 print(f"  a denser scan (300 states) moves the worst by less than 1e-9 (here "
       f"{claims['joint_worst_scan_density_shift']:.0e});")
 print(f"  pymrm with the film surface, 800 cells, agrees to below 1e-6 (here "
       f"{claims['joint_worst_pymrm_vs_shooting']:.0e}).")
+claims.says("11.1 %", "joint_pass_worst_dev")          # the opening paragraph
+claims.says("44 %", "eq9_window_inside_dev_gb095")
 print(f"Two resistances, each inside its own 5 % criterion, compound to {JOINT_WORST * 100:.1f} %. None of "
       "the criteria")
 print("says so; the perturbation derivations treat each resistance alone.")
@@ -1345,7 +1588,7 @@ print("says so; the perturbation derivations treat each resistance alone.")
 #
 # Eq. 30's boundary fixes $\mathrm{Pe}_L = 20\,n\ln(C_o/C_f)$, so the audit is a
 # one-parameter map over conversion. First order has the classical closed form;
-# the pymrm vessel is the second route, and the only one for $n = 2$ (eq. 32).
+# the pymrm vessel is the second route, and the only one for the other orders (eq. 32).
 # Each defect row below injects its defect into the pymrm vessel on 800 cells;
 # the defect-free vessel on 800 cells passes every claim it breaks.
 
@@ -1389,8 +1632,17 @@ brk("Dirichlet inlet instead of Danckwerts", "eq32_dev_n2_X05", _ax2d[0.5])
 brk("Dirichlet inlet instead of Danckwerts", "eq32_dev_n2_worst", max(_ax2d.values()))
 for X, d in AX2.items():
     print(f"eq. 32 boundary, n = 2, X = {X}: dev = {d * 100:.3f} %  (pymrm, 800 cells)")
+AXN = {(n, X): axial_dev(X, n_react=n, n_z=800) for n in (1.5, 3) for X in (0.5, 0.9)}
+claims.value("eq32_dev_n3_X05", AXN[3, 0.5], rtol=1e-4)
+claims.value("eq32_dev_worst_n15_n3", max(AXN.values()), rtol=1e-4)
+_axnd = {k: axial_dev(k[1], n_react=k[0], n_z=800, inlet="dirichlet") for k in AXN}
+brk("Dirichlet inlet instead of Danckwerts", "eq32_dev_n3_X05", _axnd[3, 0.5])
+brk("Dirichlet inlet instead of Danckwerts", "eq32_dev_worst_n15_n3", max(_axnd.values()))
+for (n, X), d in AXN.items():
+    print(f"eq. 32 boundary, n = {n:g}, X = {X}: dev = {d * 100:.3f} %  (pymrm, 800 cells)")
 print(f"The factor n in eq. 32 does its job: second order holds the claim too "
-      f"({claims['eq32_dev_n2_worst'] * 100:.2f} % at most).")
+      f"({claims['eq32_dev_n2_worst'] * 100:.2f} % at most), and so do")
+print(f"orders 1.5 and 3 ({claims['eq32_dev_worst_n15_n3'] * 100:.2f} % at most).")
 
 # Petersen's asymptotic alpha < 1, for contrast
 PET_A = {X: petersen_dev(X) for X in (0.393, 0.632, 0.9)}
@@ -1416,16 +1668,21 @@ axes[0].set_ylabel(r"$\Phi$")
 axes[0].set_title("eq. 3: the rounding is the gap to 5 %")
 axes[0].legend(fontsize=8)
 gbs = np.array(sorted(MAP9))
-axes[1].semilogy(gbs, [MAP9[g]["Phi5"] for g in gbs], "o-", color="#1f6feb", label=r"exact $\Phi$ at 5 %")
+axes[1].semilogy(gbs, [MAP9[g]["Phi5"] for g in gbs], "o-", color="#1f6feb",
+                 label=r"exact $\Phi$ at 5 % (largest one)")
 bs = np.array([MAP9[g]["bound9"] for g in gbs])
 axes[1].semilogy(gbs, bs, "s--", color="crimson", label=r"eq. 9 bound $1/|n-\gamma\beta|$")
 axes[1].semilogy(gbs, 0.75 * bs, "d--", color="#d29922", lw=1.0, ms=4, label=r"unrounded $0.75/|n-\gamma\beta|$")
 axes[1].semilogy(gbs, [MAP9[g]["bound12"] for g in gbs], "^:", color="#3fb950", label="eq. 12 (Weisz-Hicks)")
+_g = np.linspace(-2, 2, 201)
+axes[1].semilogy(_g, 0.75 / np.maximum(1, np.abs(1 - _g)), "-", color="0.25", lw=1.0,
+                 label=r"this page: $0.75/\max(n, |n-\gamma\beta|)$")
 axes[1].axvspan(W_LO, W_HI, color="crimson", alpha=0.12)
-axes[1].text(1.0, 2e-2, "window of\nno power", ha="center", fontsize=8, color="crimson")
+axes[1].text(0.62, 0.16, "unsafe\nwindow", ha="center", fontsize=8, color="crimson")
 axes[1].set_xlabel(r"$\gamma\beta$  ($n = 1$, $\gamma = 30$)")
 axes[1].set_ylabel(r"$\Phi$")
-axes[1].set_title("eq. 9: liberal by 0.75, void near compensation")
+axes[1].set_title("eq. 9: liberal by 0.75, unsafe near compensation")
+axes[1].set_ylim(0.1, 150)
 axes[1].legend(fontsize=8, loc="upper left")
 fig.tight_layout()
 plt.show()
@@ -1444,12 +1701,14 @@ axes[0].legend(fontsize=8)
 Xs = np.linspace(0.05, 0.995, 60)
 axes[1].plot(Xs, [axial_dev(X) * 100 for X in Xs], color="#1f6feb", lw=1.6, label="first order (closed form)")
 axes[1].plot(list(AX2), [d * 100 for d in AX2.values()], "s", color="#3fb950", label="second order (pymrm)")
+for n, m in ((1.5, "^"), (3, "v")):
+    axes[1].plot([0.5, 0.9], [AXN[n, X] * 100 for X in (0.5, 0.9)], m, color="#d29922", label=f"order {n:g} (pymrm)")
 axes[1].axhline(5, color="0.4", lw=0.8, ls="--")
 axes[1].set_xlabel("conversion $X$")
 axes[1].set_ylabel(r"deviation in required $k\tau$, %")
 axes[1].set_ylim(0, 6)
 axes[1].set_title("eq. 30/32 at their own boundary: the claim that holds")
-axes[1].legend(fontsize=8)
+axes[1].legend(fontsize=8, loc="lower right")
 fig.tight_layout()
 plt.show()
 
@@ -1714,9 +1973,10 @@ print("rows that do not fail their claim: "
 # supplies the second route: the finite-volume pellet, whose surface physics
 # (Dirichlet or film) is entirely a boundary-condition dict on the outward
 # normal, with the exact Jacobian through `construct_coefficient_matrix`,
-# `newton` with bounds and the surface flux from `compute_boundary_values`; and
-# the dispersion vessel with `ConvFluxTVD` and `newton`, the only route for
-# second order. The pellet converges at second order against its reference; the
+# `newton` with bounds and the surface flux from `compute_boundary_values`; the
+# Laplacian whose eigenvalues decide which pellet states are stable; and the
+# dispersion vessel with `ConvFluxTVD` and `newton`, the only route for orders
+# other than 1. The pellet converges at second order against its reference; the
 # vessel's observed orders rise towards 2 on the ladders of the Validation
 # section (pre-asymptotic), which is what makes the audit's numbers evidence
 # rather than output.
@@ -1727,28 +1987,39 @@ display(Markdown(f"""
   identically, so its boundary admits 5 % to all digits. Zero order is exactly unaffected.
   Carberry's older 0.1 admits {claims['eq16_carberry_dev_surface'] * 100:.2f} % or
   {claims['eq16_carberry_dev'] * 100:.1f} %, depending on the reading of his $\\eta$.
-- **The intraparticle family (eqs. 1-3) is liberal by its own rounding.** At the printed bounds
-  the deviation is {min(_db) * 100:.2f}-{max(_db) * 100:.2f} % (eq. 1 alone:
-  {claims['eq1_dev_at_bound_n1'] * 100:.2f} %); at the unrounded $0.75/n$ it is
-  {min(_d75) * 100:.2f}-{max(_d75) * 100:.2f} %. An experimenter who wants the stated 5 % should use
-  $0.75/n$, the number the paper had before rounding it away.
-- **Eq. 9's exclusion zone has a width**: even with the unrounded 0.75 the bound certifies
-  deviations beyond 5 % for $\\gamma\\beta$ in ({W_LO:.3f}, {W_HI:.3f}) at $n = 1$, $\\gamma = 30$,
-  and Petersen's 13 there admits {claims['petersen13_dev_gamma30'] * 100:.0f} %, a transition-region
-  marker. Past $\\gamma\\beta = {SECOND_ONSET:.2f}$ the unrounded bound re-admits a mild
-  {min(OUT2.values()) * 100:.2f}-{max(OUT2.values()) * 100:.2f} %. On the folded branch of
-  $\\gamma\\beta = 24$, eq. 1's band certifies a deviation of {claims['eq1_fold_worst_certified_dev']:.0f}
-  while eq. 9's band admits {claims['eq9_fold_worst_certified_dev'] * 100:.2f} % at its edge.
+- **The isothermal intraparticle family (eqs. 1-3) is liberal by its own rounding.** At the printed
+  bounds the deviation is {min(_db) * 100:.2f}-{max(_db) * 100:.2f} % for orders 1/2 to 3 (eq. 1 alone:
+  {claims['eq1_dev_at_bound_n1'] * 100:.2f} %), {(claims['neg_order_eta_at_bound'] - 1) * 100:.1f} % (upward) for
+  order $-1$ and {(claims['hudgins_LH_eta_at_bound'] - 1) * 100:.1f} % (upward) for the inhibited rate; at the
+  unrounded $0.75/n$ it is {min(_d75) * 100:.2f}-{max(_d75) * 100:.2f} % for orders 1/2 to 3. An experimenter
+  who wants the stated 5 % should use $0.75/n$, the number the paper had before rounding it away.
+- **Eq. 9 has an unsafe window**: even with the unrounded 0.75 the bound admits
+  deviations beyond 5 % for $\\gamma\\beta$ in ({W_LO:.3f}, {W_HI:.3f}) at $n = 1$, $\\gamma = 30$, and in
+  ({WIN[2.0, 30.0][0]:.3f}, {WIN[2.0, 30.0][1]:.3f}) at $n = 2$. Petersen's 13 at $n = \\gamma\\beta = 1$ admits
+  {claims['petersen13_dev_gamma30'] * 100:.0f} %, a transition-region marker. Past
+  $\\gamma\\beta = {SECOND_ONSET:.2f}$ the unrounded bound re-admits a mild
+  {min(OUT2.values()) * 100:.2f}-{max(OUT2.values()) * 100:.2f} % ($n = 1$). This page's own repair, the
+  bound capped at the isothermal one, $\\Phi < 0.75/\\max(n, |n - \\gamma\\beta|)$, admits at most {claims['eq9_capped_worst'] * 100:.1f} % in the
+  {len(CAP)} cases of Section 4 (orders {min(k[0] for k in CAP):g} to {max(k[0] for k in CAP):g}, $\\gamma$ from
+  {min(k[1] for k in CAP):.0f} to {max(k[1] for k in CAP):.0f}, $|\\beta| \\le 0.1$).
+- **Far outside the paper's range** ($\\beta = 0.6$, $\\gamma = 40$) the isothermal eq. 1, used where it
+  does not apply, passes stable states up to {claims['fold_stable_dev_below_ignition'] * 100:.0f} % above the
+  surface rate; the branch also has $\\eta = {claims['eq1_fold_worst_certified_dev'] + 1:.0f}$ at $\\Phi = 1$, but
+  that state is unstable and cannot be measured. Eq. 9 admits
+  {claims['eq9_fold_worst_certified_dev'] * 100:.2f} % there.
 - **Eq. 14 is liberal by construction but only just** ({claims['eq14_dev_exo_gamma10'] * 100:.2f}-{claims['eq14_dev_exo_gamma40'] * 100:.2f} % for $\\gamma$ = 10-40), and the film observables
-  determine the deviation: the multiplicity blind spot of the pellet observable does not exist at the
-  film.
-- **Eq. 21 fails structurally at low $\\mathrm{{Bi}}_m$** (ratio of the exact 5 % state to its bound
-  {claims['eq21_ratio_Bim03']:.3f} at $\\mathrm{{Bi}}_m = 0.3$) and must be applied with eq. 17. Passing
-  eqs. 1, 17 and 21 at once still admits {JOINT_WORST * 100:.1f} %, at an interior optimum
-  $\\mathrm{{Bi}}_m = {JOINT_BIM:.2f}$ where two criteria bind at once.
+  determine the deviation on every branch.
+- **Eq. 21 bounds the intraparticle deviation, written in bulk observables**:
+  {claims['eq21_dev_surface_min'] * 100:.1f}-{claims['eq21_dev_surface_max'] * 100:.1f} % at its boundary for
+  orders 1 and 2 and $\\mathrm{{Bi}}_m$ from 1 to 100 ({claims['eq21_dev_surface_Bim03'] * 100:.1f} % at $\\mathrm{{Bi}}_m = 0.3$, first
+  order). Measured against the rate at bulk conditions the ratio of the exact 5 % state to its bound falls to
+  {claims['eq21_ratio_Bim03']:.3f} at $\\mathrm{{Bi}}_m = 0.3$, because the film loss is not in it: apply eq. 17
+  as well. Passing eqs. 1, 17 and 21 at once still admits {JOINT_WORST * 100:.1f} % for an isothermal
+  first-order reaction, at an interior optimum $\\mathrm{{Bi}}_m = {JOINT_BIM:.2f}$ where eqs. 1 and 17 bind
+  at once.
 - **Eq. 30/32, Mears' axial criterion, holds its claim everywhere tested**:
   {claims['eq30_dev_X02'] * 100:.2f}-{claims['eq30_dev_X099'] * 100:.2f} % at first order,
-  {claims['eq32_dev_n2_worst'] * 100:.2f} % at most at second order; Petersen's $\\alpha < 1$ admits
+  {max(claims['eq32_dev_n2_worst'], claims['eq32_dev_worst_n15_n3']) * 100:.2f} % at most at orders 1.5, 2 and 3; Petersen's $\\alpha < 1$ admits
   {claims['eq28_petersen_dev_X0393'] * 100:.0f}-{claims['eq28_petersen_dev_X09'] * 100:.0f} %.
 """))
 
@@ -1762,17 +2033,20 @@ display(Markdown(f"""
 # | Film instead of Dirichlet surface | `Pellet(bim=...)` and `shoot(..., bim=...)`: one bc dict, `{a:1, b:Bim, d:Bim}` on the outward normal |
 # | Slab or cylinder | `nu=0` or `1`; the printed thresholds are for the sphere, and the break table shows how much that matters |
 # | A tolerance other than 5 % | change the `0.05` in the `cross` conditions; the bounds scale linearly only at first order |
-# | Axial criterion at your conversion and order | `axial_dev(X, n_react=..., n_z=...)`; the closed form is first order only |
+# | Axial criterion at your conversion and order | `axial_dev(X, n_react=..., n_z=...)` for $n \ge 1$; the closed form (`n_z=None`) is first order only |
 #
 # **How to screen a measurement, given what is above.** Use eq. 17 as printed: it
-# is exact at first order and close otherwise. For the pellet, use $0.75/n$, not
+# is exact at first order and close otherwise. For an isothermal pellet, use $0.75/n$, not
 # $1/n$, if the 5 % is meant literally, and take $r_p$ as a radius. If the reaction
-# is exothermic, compute $\gamma\beta$ first: inside the window printed in
-# Section 4 not even the unrounded constant makes eq. 9 a 5 % test, so measure at
-# two particle sizes instead (the paper's own empirical fallback). Apply eq. 17
+# has a heat effect, of either sign, compute $\gamma\beta$ first: near $\gamma\beta = n$ eq. 9 is no 5 %
+# test. Use this page's capped bound $\Phi < 0.75/\max(n, |n - \gamma\beta|)$, whose largest
+# deviation is printed per order in Section 4; it was tested for orders 1 to 3 and the
+# paper's range of $\beta$, not outside. The window printed there moves with $n$, so do
+# not carry the $n = 1$ window to another order. Apply eq. 17
 # *alongside* eq. 21, never eq. 21 alone, and remember that passing every test
 # still admits the stacked deviation of Section 5 when two resistances sit at
-# their boundaries at once. The axial criterion can be trusted as printed.
+# their boundaries at once. The axial criterion can be trusted as
+# printed for orders 1 to 3, the range computed here.
 #
 # **Reading the paper.** The scan's text layer destroys the criteria; read every
 # threshold off a 300 dpi render (the native resolution, so higher renders only
@@ -1799,7 +2073,7 @@ display(Markdown(f"""
 # **origin of the axial criterion** (eqs. 29-32). **Not consulted.**
 #
 # Mears, D. E. (1971b). J. Catal. **20**, 127; the **origin of the interphase
-# and interparticle heat criteria** (eqs. 14, 23). **Not consulted.**
+# heat criterion and the interparticle radial criterion** (eqs. 14, 23). **Not consulted.**
 #
 # Cited by the source for the criteria it reviews, none consulted: Weisz &
 # Prater (1954); Weisz (1957); Weisz & Hicks (1962), the source of

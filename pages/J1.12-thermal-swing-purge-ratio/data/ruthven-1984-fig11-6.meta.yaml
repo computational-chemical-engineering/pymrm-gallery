@@ -1,0 +1,45 @@
+dataset_id: ruthven-1984-fig11-6
+title: 'Fig. 11.6 of Ruthven (1984): simulated bed profiles of an isothermal two-bed purge cycle (from Chao)'
+status: complete
+provenance_tier:
+  tier: 6
+  note: DIGITISED curves of a model calculation, not measurements.
+source:
+  authors:
+  - Ruthven, D. M.
+  year: 1984
+  title: Principles of Adsorption and Adsorption Processes
+  container: Wiley-Interscience (John Wiley & Sons), New York, section 11.2, ISBN 0-471-86606-7
+  doi: null
+  original: J. Chao, Ph.D. thesis, University of New Brunswick, Fredericton, N. B., Canada, 1981 (Ruthven ref. 13; not on
+    disk, not read)
+  access: Scan held outside the repository (~/papers/pymrm-gallery/), lawful access. No PDF and no page image is stored in
+    this repository.
+  licence: all rights reserved (facts extracted; no figure or page image is reproduced)
+acquisition:
+  method: digitised
+  figure: Fig. 11.6, book page 349 (PDF page 379)
+  tool: pdftoppm -r 600 -gray + the planner's script digitise_ruthven_ch11.py (numpy, Pillow), kept in the build notes (gallery-sweep-notes/j112_data/),
+    not in the repository
+  procedure: Affine axis map from the frame corners (skew removed); solid curves read along rows at fixed psi, broken curves
+    along columns at fixed x, as the centre of the dark run nearest to a hand-read guide.
+  operator: planner (Claude Opus 5.6, assisted); sidecar brought to the repository schema by the builder
+  date: '2026-12-22'
+  estimated_error: +-0.004 in x and psi (line half width); the printed ticks sit up to 0.007 off the affine map in x
+  completeness: solid curves for psi 0.02 to 0.98, broken curves where a dash meets the column; curves 1, 2, 3 and 6 as numbered
+  resolution: 600 ppi scan render
+conditions: 'Printed in the frame: lambda_a = lambda_d = 0.8, tau_c = 7.5, xi_a = 15, vd/va = 2.0. MODEL curves, not measurements.'
+columns:
+- name: step
+  unit: '-'
+  description: ads = end of adsorption (solid), des = end of desorption (broken)
+- name: cycle
+  unit: '-'
+  description: cycle number printed on the curve (6 is labelled S.S.)
+- name: x
+  unit: '-'
+  description: fractional distance through the bed from the feed end
+- name: psi
+  unit: '-'
+  description: adsorbed phase loading q/q0a
+use: 'DIGITISED: one point of the steady curve (cycle 6, end of adsorption) against the printed model.'
