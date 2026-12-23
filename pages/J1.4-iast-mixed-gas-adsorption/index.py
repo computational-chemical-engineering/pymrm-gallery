@@ -17,7 +17,7 @@
 # %% [markdown]
 # ---
 # title: "IAST 1965: mixture adsorption from pure-component isotherms alone, its equations checked on model isotherms"
-# description: "Ideal adsorbed solution theory gives mixture adsorption from pure-component isotherms alone: P y_i = P_i°(π) x_i at one common spreading pressure. The page re-derives the main equations of Myers and Prausnitz (1965) with sympy, reports two printed equation defects, and tests a solver against closed forms on model Langmuir isotherms. With equal capacities the extended Langmuir rule is the IAST solution; with unequal capacities it is not thermodynamically consistent, and on the model pair at P = 10 it misses the total amount by up to 21.5 % and gives a trace of the weaker component 51 times too high. The comparisons with experiments in the paper are left out by choice."
+# description: "Ideal adsorbed solution theory gives mixture adsorption from pure-component isotherms alone: P y_i = P_i°(π) x_i at one common spreading pressure. The page re-derives the main equations of Myers and Prausnitz (1965) with sympy, reports two printed equation defects, and tests a solver against closed forms on model Langmuir isotherms. With equal capacities the extended Langmuir rule is the IAST solution; with unequal capacities it is not thermodynamically consistent, and on the model pair at P = 10 it misses the total amount by up to 21.5 % and gives 51 times the IAST amount for a trace of the weaker component. The comparisons with experiments in the paper are left out by choice."
 # categories: [sec:J, struct:S1, struct:S10, tier:T0, data:tier6, phase:gas-solid]
 # date: 2026-08-08
 # ---
@@ -30,10 +30,10 @@
 # **The ideal adsorbed solution theory (IAST) gives the adsorption of a gas mixture from
 # its pure-component isotherms alone, and the extended Langmuir rule, often used in its
 # place, can be much further from it for a trace component than for the total amount.**
-# On two model Langmuir isotherms close to saturation, one with twice the capacity and five
-# times the affinity of the other, the rule misses the IAST total by up to
-# 21.5 % but gives a trace of the weaker component
-# 51 times too high.
+# On two model Langmuir isotherms at one pressure close to saturation, one with twice the
+# capacity and five times the affinity of the other, the rule misses the IAST total by up to
+# 21.5 % over all gas compositions but gives 51 times the IAST amount for a trace of the
+# weaker component; both differences grow with pressure.
 # With equal capacities the two agree at every pressure; with unequal capacities the rule
 # is not thermodynamically consistent, as two papers of 1948 showed (Ruthven 1984, p. 106).
 # The page checks the equations of Myers and Prausnitz (1965) and a solver on model
@@ -233,7 +233,7 @@ from pymrm.checks import observed_orders
 from gallery_utils import Claims, cite_data, load_data, load_meta
 from model import (TOL, circulation, dilute_selectivities, dualsite_pure, eqm_dev,
                    ext_langmuir, henry_pure, iast, langmuir_pure, lever_rule,
-                   n1_dilute_dev, nt_dev_sup, path_rhs_gauss, path_rhs_trap, rel_spread,
+                   n1_dilute_dev, nt_dev, nt_dev_sup, path_rhs_gauss, path_rhs_trap, rel_spread,
                    z_quad)
 
 plt.rcParams.update({"figure.dpi": 110, "axes.grid": True, "grid.alpha": 0.3})
@@ -756,7 +756,12 @@ print("(the solver's tolerance; the break rows of 7.9 move it by orders of magni
 # a trace of component 1, the stronger one, comes out 64 % too low at $P = 10$. For
 # $y_2 \to 0$ the same expression with the indices exchanged reduces to
 # $(m_2 b_2/m_1 b_1)\,P_2^{\circ}(z_1(P))/P$: a trace of component 2, the weaker one,
-# comes out 51 times too high at $P = 10$ and 6 times at $P = 1$.
+# comes out at 51 times the IAST amount at $P = 10$ and 6 times at $P = 1$. On this pair
+# the factor is $1 + 5P$; in general it is
+# $(m_2/m_1)\,[(1+b_1P)^{m_1/m_2}-1]/(b_1P)$, set by the capacity ratio and the coverage
+# and not by $b_2$. IAST reads the pure isotherm of component 2 at $P_2^{\circ}$, here 510
+# times the total pressure. With measured isotherms that is an extrapolation, so the factor
+# compares two models.
 
 # %%
 Y_EDGE = 1e-3                                  # the y1 scan stays this far inside (0, 1)
@@ -800,6 +805,11 @@ def trace2_ratio(Pt, pure2=pU2, m2=m2U):
     return float(m2*b2U*Pt/(1 + b1U*Pt)/slope_iast)
 
 
+def trace2_pressure_ratio(Pt, pure2=pU2):
+    """Pressure at which IAST reads pure isotherm 2 in the y2 -> 0 limit, over the total pressure."""
+    return float(pure2["Pinv"](pU1["z"](Pt)))/Pt
+
+
 def trace2_solver_gap(y2=1e-6, Pt=10.0):
     """Relative gap of the same ratio, computed by the solver at y2, from the closed form."""
     y2v = np.array([y2])                       # component 2 passed first, so y2 keeps its digits
@@ -810,6 +820,8 @@ def trace2_solver_gap(y2=1e-6, Pt=10.0):
 TRACE2_P10, TRACE2_P1, TRACE2_GAP = trace2_ratio(10.0), trace2_ratio(1.0), trace2_solver_gap()
 claims.value("trace2_ratio_P10", TRACE2_P10, rtol=1e-9, note="closed form, exactly 51")
 claims.value("trace2_ratio_P1", TRACE2_P1, rtol=1e-9, note="closed form, exactly 6")
+claims.value("trace2_pure_pressure_ratio", trace2_pressure_ratio(10.0), rtol=1e-9,
+             note="P2 at the spreading pressure of pure component 1 at P = 10, over P")
 claims.value("trace2_solver_vs_closed_rel", TRACE2_GAP, rtol=1e-3,
              note="solver at y2 = 1e-6, P = 10; first-order approach in y2")
 
@@ -1262,11 +1274,12 @@ ROWS = [
                                                        backward_tol=None)}),
     ("m2 -> m1 in pair U (the models coincide again)", {
         # the scan maximum without the end guard: at round-off the argmax position is noise
-        "unequal_m_nt_dev_windowsup": lambda: float(np.max(nt_dev(10.0, np.linspace(Y_EDGE, 1 - Y_EDGE, N_SCAN),
-                                                                  pU1, pU2_same_m, (m1U, b1U, m1U, b2U)))),
+        "unequal_m_nt_dev_windowsup": lambda: round(float(np.max(nt_dev(   # zero to round-off
+            10.0, np.linspace(Y_EDGE, 1 - Y_EDGE, N_SCAN), pU1, pU2_same_m, (m1U, b1U, m1U, b2U)))), 12),
         "unequal_m_n1_dilute_limit_dev": lambda: n1_dilute_dev(10.0, pU1, pU2_same_m, m1U, b1U, b2U),
         "trace2_ratio_P10": lambda: trace2_ratio(10.0, pU2_same_m, m1U),
         "trace2_ratio_P1": lambda: trace2_ratio(1.0, pU2_same_m, m1U),
+        "trace2_pure_pressure_ratio": lambda: trace2_pressure_ratio(10.0, pU2_same_m),
         "selectivity_capacity_only_ratio_P1": lambda: capacity_only_ratio(m1U),
         "loop_circulation_ext_langmuir": lambda: circulation(model_extl(m1U), **LOOP),
         "loop_circulation_over_scale": lambda: circulation(model_extl(m1U), **LOOP)/Z_SCALE,
@@ -1328,7 +1341,7 @@ ROWS = [
         "loop_dualsite_closed_abs": lambda: abs(dualsite_loops(0.5)[0]),
         "loop_dualsite_lower_half": lambda: dualsite_loops(0.5)[1],
         "loop_dualsite_upper_half": lambda: dualsite_loops(0.5)[2]}),
-    ("pair L (equal shape) in place of pair U", {
+    ("pair L (one curve shifted in log P) in place of pair U", {
         "selectivity_dilute1_P1": lambda: dilute_selectivities(1.0, pL1, pL2)[0],
         "selectivity_dilute2_P1": lambda: dilute_selectivities(1.0, pL1, pL2)[1],
         "selectivity_dilute_ratio_P1": lambda: (lambda d: d[1]/d[0])(dilute_selectivities(1.0, pL1, pL2))}),
@@ -1419,13 +1432,14 @@ print(f"claims no row fails: {missing or 'none'}")
 #    coverage but is not thermodynamically consistent (§7.6). On pair U at
 #    $P = 10$ its total amount is off by up to 21.5 % (§7.2) and its trace amounts by
 #    more: a trace of component 1 comes out 64 % too low, a trace of component 2,
-#    the weaker one, 51 times too high (6 times at $P = 1$). If you must use it,
+#    the weaker one, at 51 times the IAST amount (6 times at $P = 1$). If you must use it,
 #    check the capacity ratio and the coverage, and judge it on the trace component,
 #    not on the total. As a correlation it can still fit: Ruthven (1984, p. 107) reports
 #    that Markham and Benton described their O₂–CO data well with it and unequal
-#    capacities. The 1965 paper (p. 125) names a second weakness beside the
-#    inconsistency, a "rather poor fit of the pure-component" isotherms by the
-#    Langmuir equation.
+#    capacities. For ethylene and carbon dioxide on activated carbon the 1965
+#    paper (p. 125) reports that the predictions of the Langmuir model for mixtures
+#    "were not quantitative", and that the Langmuir equation gave "a rather poor fit of
+#    the pure-component adsorption isotherms".
 # 2. **Eq. (26) is a harmonic mix.** The arithmetic reading is the natural slip
 #    and it *fails the Gibbs isotherm* by 1.5 % on this page's mild example
 #    (§7.5), a thermodynamic error, not a numerical one: refinement converges
@@ -1446,7 +1460,7 @@ print(f"claims no row fails: {missing or 'none'}")
 #
 # **A pressure limit of the solver.** With BET isotherms (`J1.3`) as $F_i$, `iast`
 # works below the smaller of the two saturation pressures. Very close to it the solve
-# can fail, and above it `newton` stops at the starting guess (`NewtonBreakdown`),
+# can fail, and above it `newton` usually stops at the starting guess (`NewtonBreakdown`),
 # although the equations still have a solution as long as $\Sigma\,P y_i/P_i^{sat} < 1$.
 #
 # **Do not use this page as evidence that IAST works.** It contains no
@@ -1475,7 +1489,8 @@ SAYS = {
     "unequal_m_nt_dev_windowsup": ["21.5 %", "0.2151"], "unequal_m_nt_dev_y_at_sup": ["0.0996"],
     "unequal_m_nt_dev_grid_low_frac": ["0.7 %", "0.67 %"],
     "unequal_m_n1_dilute_limit_dev": ["64 %", "64.2 %", "0.6417"],
-    "trace2_ratio_P10": ["51"], "trace2_ratio_P1": ["6"], "trace2_solver_vs_closed_rel": ["1.2e-6"],
+    "trace2_ratio_P10": ["51"], "trace2_pure_pressure_ratio": ["510"],
+    "trace2_ratio_P1": ["6"], "trace2_solver_vs_closed_rel": ["1.2e-6"],
     "selectivity_capacity_only_ratio_P1": ["1.46"], "loop_dualsite_closed_abs": ["below 1e-12"],
     "loop_dualsite_lower_half": ["-0.035"], "loop_dualsite_upper_half": ["0.035"],
     "selectivity_dilute1_P1": ["13.660254"], "selectivity_dilute2_P1": ["60"],

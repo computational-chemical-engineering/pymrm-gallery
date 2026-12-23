@@ -5,7 +5,7 @@
     "pymrm": "3.4.1",
     "numpy": "2.5.4",
     "scipy": "1.18.1",
-    "openblas_coretype": "Haswell",
+    "openblas_coretype": "default",
     "threads": "1"
   },
   "metrics": {
@@ -106,6 +106,12 @@
       "value": 6.000000000000002,
       "rtol": 1e-09,
       "note": "closed form, exactly 6"
+    },
+    "trace2_pure_pressure_ratio": {
+      "kind": "value",
+      "value": 510.00000000000017,
+      "rtol": 1e-09,
+      "note": "P2 at the spreading pressure of pure component 1 at P = 10, over P"
     },
     "trace2_solver_vs_closed_rel": {
       "kind": "value",
@@ -358,6 +364,9 @@
     "trace2_ratio_P10": [
       "51"
     ],
+    "trace2_pure_pressure_ratio": [
+      "510"
+    ],
     "trace2_ratio_P1": [
       "6"
     ],
@@ -455,6 +464,7 @@
       "m2 = 0.6 in pair L (capacities made unequal)"
     ],
     "unequal_m_nt_dev_windowsup": [
+      "m2 -> m1 in pair U (the models coincide again)",
       "window supremum read off the y1 scan, not refined"
     ],
     "unequal_m_n1_dilute_limit_dev": [
@@ -464,6 +474,9 @@
       "m2 -> m1 in pair U (the models coincide again)"
     ],
     "trace2_ratio_P1": [
+      "m2 -> m1 in pair U (the models coincide again)"
+    ],
+    "trace2_pure_pressure_ratio": [
       "m2 -> m1 in pair U (the models coincide again)"
     ],
     "selectivity_capacity_only_ratio_P1": [
@@ -560,13 +573,13 @@
       "second site of equal capacities (nothing cancels the first site)"
     ],
     "selectivity_dilute1_P1": [
-      "pair L (equal shape) in place of pair U"
+      "pair L (one curve shifted in log P) in place of pair U"
     ],
     "selectivity_dilute2_P1": [
-      "pair L (equal shape) in place of pair U"
+      "pair L (one curve shifted in log P) in place of pair U"
     ],
     "selectivity_dilute_ratio_P1": [
-      "pair L (equal shape) in place of pair U"
+      "pair L (one curve shifted in log P) in place of pair U"
     ],
     "gibbs_path_arith_mean_rel": [
       "injected defects removed from the sensitivity studies"
@@ -587,10 +600,5 @@
   "rows": {
     "defined": 30,
     "recorded": 30
-  },
-  "rows_nan": {
-    "unequal_m_nt_dev_windowsup": [
-      "m2 -> m1 in pair U (the models coincide again)"
-    ]
   }
 }

@@ -3,10 +3,11 @@
 **The ideal adsorbed solution theory (IAST) gives the adsorption of a gas mixture from
 its pure-component isotherms alone, and the extended Langmuir rule, often used in its
 place, can be much further from it for a trace component than for the total amount.**
-On two model Langmuir isotherms close to saturation, one with twice the capacity and five
-times the affinity of the other, the rule misses the IAST total by up to
-21.5 % <!-- claim: unequal_m_nt_dev_windowsup --> but gives a trace of the weaker component
-51 <!-- claim: trace2_ratio_P10 --> times too high.
+On two model Langmuir isotherms at one pressure close to saturation, one with twice the
+capacity and five times the affinity of the other, the rule misses the IAST total by up to
+21.5 % <!-- claim: unequal_m_nt_dev_windowsup --> over all gas compositions but gives
+51 <!-- claim: trace2_ratio_P10 --> times the IAST amount for a trace of the weaker component;
+both differences grow with pressure.
 With equal capacities the two agree at every pressure; with unequal capacities the rule
 is not thermodynamically consistent, as two papers of 1948 showed (Ruthven 1984, p. 106).
 The page checks the equations of Myers and Prausnitz (1965) and a solver on model
@@ -109,7 +110,7 @@ Markham & Benton, Lewis et al., and Bering & Serpenskii.
    0.67 % <!-- claim: unequal_m_nt_dev_grid_low_frac --> low) and
    64.2 % <!-- claim: unequal_m_n1_dilute_limit_dev --> too low on component 1 when it
    is the trace component; a trace of component 2 is
-   51 <!-- claim: trace2_ratio_P10 --> times too high (closed-form limits, $P = 10$;
+   51 <!-- claim: trace2_ratio_P10 --> times the IAST amount (closed-form limits, $P = 10$;
    6 <!-- claim: trace2_ratio_P1 --> times at $P = 1$).
    A loop that closes does not prove consistency: a two-site extended Langmuir rule
    closes this rectangle to below 1e-12 <!-- claim: loop_dualsite_closed_abs --> while its
@@ -178,11 +179,15 @@ consistency).
 - 2026-12-23. The page said that extended Langmuir is worst for the dilute component,
   with an error of 64 %. That is the error for a trace of component 1
   (64.2 % <!-- claim: unequal_m_n1_dilute_limit_dev --> too low). A trace of component 2 on
-  the same pair at the same pressure is 51 <!-- claim: trace2_ratio_P10 --> times too high.
+  the same pair at the same pressure is 51 <!-- claim: trace2_ratio_P10 --> times the IAST amount.
 - 2026-12-23. The page said that the closed-loop integral is zero if and only if the
   model has a consistent spreading pressure. A nonzero loop proves inconsistency; a
   zero loop does not prove consistency, because errors of opposite sign inside the
-  rectangle cancel.
+  rectangle can cancel.
+- 2026-12-23. The page said that a selectivity that depends on composition under IAST measures
+  a difference of the two isotherms in shape, not in scale. A difference in capacity alone is
+  enough: at equal affinity, capacities 1 and 0.5 give dilution limits a factor
+  1.46 <!-- claim: selectivity_capacity_only_ratio_P1 --> apart at $P = 1$.
 
 ## Caveats worth reading before reusing anything
 
@@ -208,7 +213,7 @@ consistency).
   isotherms shifted in $\log P$ is derived in words in 7.8 and checked numerically; no
   source was searched for it beyond the 1965 paper.
 - **BET isotherms** as $F_i$ work in `iast` below the smaller of the two saturation
-  pressures; very close to it the solve can fail, and above it `newton` stops at its
+  pressures; very close to it the solve can fail, and above it `newton` usually stops at its
   starting guess.
 - **This page is not a rate.** Breakthrough is `J1.7` (one component, linear
   isotherm); a column with a mixture at local equilibrium is `J1.9`. `J1.1` (Langmuir) and

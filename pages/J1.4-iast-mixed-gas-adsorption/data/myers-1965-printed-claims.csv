@@ -1,7 +1,7 @@
 # Myers, A. L. & Prausnitz, J. M. (1965), AIChE Journal 11(1) 121-127.
 # EVERY NUMBER THE PAPER PRINTS OUTSIDE ITS EQUATIONS that this page uses.
 # The paper contains NO tables (its only tabular matter is the NOTATION list and
-# LITERATURE CITED) and prints NO numerical results: every entry below is an
+# LITERATURE CITED) and prints NO computed result in its text: every entry below is an
 # experimental CONDITION, a COUNT the text states, a FIGURE-FRAME legend line of
 # typeset text, or a bibliographic number from the reference list. NO CURVE IS
 # DIGITISED ANYWHERE ON THIS PAGE and no data point is taken from any figure.

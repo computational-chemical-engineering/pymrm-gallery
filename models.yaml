@@ -7948,8 +7948,8 @@ models:
       component 1 over that pressure range, where IAST closes to below
       1e-12 <!-- claim: loop_circulation_iast_abs -->. On the model pair at P = 10 the rule
       misses the total amount by up to 21.5 % <!-- claim: unequal_m_nt_dev_windowsup --> and
-      gives a trace of the weaker component 51 <!-- claim: trace2_ratio_P10 --> times too
-      high. IAST selectivity is exactly constant when the two pure isotherms are one curve
+      gives 51 <!-- claim: trace2_ratio_P10 --> times the IAST amount for a trace of the weaker
+      component. IAST selectivity is exactly constant when the two pure isotherms are one curve
       shifted in log P; unequal capacities alone make it depend on composition. The
       comparisons with experiments in the paper are left out by choice.
     section: J
