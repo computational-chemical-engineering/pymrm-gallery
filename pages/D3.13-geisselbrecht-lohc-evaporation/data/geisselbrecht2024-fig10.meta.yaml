@@ -1,0 +1,43 @@
+dataset_id: geisselbrecht2024-fig10
+title: 'Fig. 10: calculated hydrogen flow against temperature and pressure (DIGITISED)'
+status: complete
+source:
+  authors:
+  - Geißelbrecht, M.
+  - Benker, R.
+  - Seidel, A.
+  - Preuster, P.
+  year: 2024
+  title: Modeling of the Continuous Dehydrogenation of Perhydro-Dibenzyltoluene in a Cuboid Reactor
+  container: Energy Technology 12, 2300813
+  doi: 10.1002/ente.202300813
+  access: Publisher PDF held outside the repository, lawful access (open access). No PDF and no page image is stored
+    in this repository.
+  licence: CC BY-NC-ND 4.0 for the article (facts extracted; no figure or page image is reproduced)
+acquisition:
+  method: digitised (raster)
+  figure: Fig. 10, p. 7
+  tool: native raster of the PDF (988 x 638 pixels, pdfimages), numpy and scipy
+  resolution: 1 Nl/min is about 140 pixels at the 280 C edge
+  procedure: >
+    A perspective camera (11 constants and the two box ends) was fitted to 353 points on the grid lines of the box (rms 0.14
+    pixel). Mesh lines of constant pressure were traced at 280 to 310 C in steps of 2 C (the plan checker's scripts cam.py,
+    trace.py and surf.py, kept outside the repository). The vertices at 1 bar, the two corners at 4 bar and the 280 C edge were
+    read by eye; the temperatures of the 1 bar edge come from the camera, so they are not round. The vertex at 280 C
+    and 1.5 bar was read again at sub-pixel level from the lower edge of the surface on both sides of it, 2.28.
+  estimated_error: 0.01 to 0.02 Nl/min; the colour levels 2.15, 2.825 and 3.5 agree within 0.01 (plan checker)
+  completeness: 81 vertices; those under the dark area (less than 2.15 Nl/min) and most of the 4 bar edge are not readable
+  operator: Claude Opus 5.6 (assisted)
+  date: '2026-12-23'
+conditions: 10 mL/min, 200 g of 0.3 wt% Pt/Al2O3. MODEL surface of the paper, not measurements.
+columns:
+- name: T_C
+  unit: C
+  description: reactor temperature
+- name: p_bar
+  unit: bar
+  description: pressure
+- name: flow_Nl_min
+  unit: Nl/min
+  description: hydrogen flow of the paper's model
+redistribution_basis: Numerical facts extracted from a published article, re-tabulated; see docs/data-strategy.md.

@@ -5395,6 +5395,35 @@ models:
       Digitised points are the authors' own simulations. The plant recording of Fig. 1 is not used.
     related: [D3.2, D2.6, D2.4]
 
+  - id: D3.13
+    slug: geisselbrecht-lohc-evaporation
+    title: "Geisselbrecht et al. (2024): carrier evaporation, liquid residence time and hydrogen release from perhydro-dibenzyltoluene"
+    description: >
+      A cuboid fixed bed releases hydrogen from the liquid carrier perhydro-dibenzyltoluene, modelled by the
+      authors as ten stirred tanks in which carrier evaporates with the hydrogen. The printed equations leave open
+      whether the residence time of a tank is fixed by the feed or follows the liquid that evaporation leaves. The
+      page shows that Table 2 of the paper coincides with the first rule and its Fig. 10 with the second, what the
+      choice does to the release and to the best pressure, and how evaporation limits the release through one
+      number, 9 Pv/(p - Pv).
+    section: D
+    status: planned
+    tier: T1
+    priority: P2
+    structures: [S2, S3]
+    phases: [gas-liquid-solid]
+    reference:
+      authors: ["Geißelbrecht, M.", "Benker, R.", "Seidel, A.", "Preuster, P."]
+      year: 2024
+      container: "Energy Technology 12, 2300813"
+      doi: 10.1002/ente.202300813
+    pymrm_api: [construct_convflux_upwind, construct_grad, construct_div, NumJac, newton, checks.observed_orders, checks.find_roots]
+    data: {tier: 2, method: table, status: complete}
+    note: >
+      Catalogue origin: Fikrt et al., Applied Energy 194, 1-8 (2017), doi 10.1016/j.apenergy.2017.02.070, which prints no
+      kinetics or reactor equations. Table 2 is output of the authors' model; the measured flows are read from the vector
+      paths of Fig. 9. Vapour pressures, equilibrium correlation and density are cited by the paper and not printed.
+    related: [D3.9, D3.11, D1.1, D3.8, H1.4]
+
   # ---------------------------------------------------------------- section E
   - id: E2.1
     slug: kunii-levenspiel-bubbling-bed

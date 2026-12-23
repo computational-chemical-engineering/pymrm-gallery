@@ -1,0 +1,8 @@
+item,lower_Nl_min,upper_Nl_min,grey
+band,,0.8,0
+band,0.8,1.5,64
+band,1.5,2.2,128
+band,2.2,2.8,192
+band,2.8,3.5,219
+band,3.5,,255
+corner_280C_1bar,,,192
