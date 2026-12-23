@@ -4818,8 +4818,10 @@ models:
       constants) put back against the paper's own adiabatic bench-reactor
       simulations (Figs. 5 to 7) and its Klier comparison (Fig. 8), with pymrm
       solving the plug-flow reactors and the printed statistics rechecked from
-      their own digits. The plateaus of Figs. 5 to 7 are reproduced with two inputs
-      the paper does not print; the curve of Fig. 8 lies above the equilibrium of
+      their own digits. The plateaus of Figs. 5 to 7, which are adiabatic equilibria,
+      are reproduced with heats, heat capacities and an inert gas that the paper
+      does not give, apart from the temperatures of Fig. 7a; over part of its
+      range of CO2 in the feed the curve of Fig. 8 lies above the equilibrium of
       the paper's own constants at its stated condition.
     section: C
     status: published

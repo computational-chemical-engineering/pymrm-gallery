@@ -26,18 +26,20 @@
 #
 # **Catalog ID:** `C2.5` · **Structures:** `S2` · **Tier:** T1
 #
-# **The methanol kinetics of Vanden Bussche and Froment, as printed, reproduce the
-# plateaus of the paper's own simulations of an adiabatic bench reactor, but not
-# its comparison with Klier's measurements at the stated conditions.** In this
-# model CO2 is the only carbon source of methanol, and CO enters only through the
-# reverse water gas shift. The plateau temperatures of Figs. 5 to 7 are
-# reproduced with heats of reaction at 298 K and argon as the inert gas, two
-# inputs that the paper does not print, apart from a temperature axis of Fig. 7a
-# that is 2.8 to 3.7 K off. The curve of Fig. 8 lies above the equilibrium of the
-# paper's own constants (ideal gas, carbon basis) at the stated 250 °C and 75 bar,
-# so the printed rate equations cannot give it there. The 276 experiments behind
-# the parameters are not printed, so the page tests the printed model and not its
-# fit to data.
+# **The model of Vanden Bussche and Froment, as printed, reproduces the plateaus of
+# the paper's own simulations of an adiabatic bench reactor, but not, at the
+# stated conditions, its simulated curve for Klier's experiments.** In this model
+# CO2 is the only carbon source of methanol, and CO enters only through the
+# reverse water gas shift. The plateaus of Figs. 5 to 7 are adiabatic equilibria,
+# so they test the printed equilibrium constants and the heat data, not the rate
+# constants; they are met with heats of reaction at 298 K, NIST heat capacities
+# and argon as the inert gas, none of which the paper gives, apart from the
+# temperatures of Fig. 7a, which lie 2.8 to 3.7 K above the model. Between
+# 1.80 and 12.90 % CO2 the curve of Fig. 8 lies above the equilibrium of
+# the paper's own constants (ideal gas, carbon basis) at the stated 250 °C and
+# 75 bar, so the printed rate equations cannot give it there. The 276 experiments
+# behind the parameters are not printed, so the page tests the printed model and
+# not its fit to data.
 
 # %%
 # Bootstrap: the pymrm this page was checked with, and the gallery files it was
@@ -69,6 +71,7 @@ import pandas as pd
 import matplotlib.pyplot as plt
 from IPython.display import HTML, Markdown, display
 from scipy import stats
+from scipy.integrate import quad
 from scipy.optimize import minimize_scalar
 from gallery_utils import Claims, assert_check_values, cite_data, load_data, load_meta
 from pymrm.checks import find_roots, observed_orders
@@ -187,8 +190,9 @@ def bounded_min(f, lo, hi, n_scan=61, xtol=1e-7, at_end_ok=False):
 #   one of them (R3). Constant 298 K heats with temperature-dependent heat
 #   capacities do not conserve enthalpy exactly; the H298 reading is the one
 #   Fig. 5's plateau meets, not a thermodynamically consistent model. The van 't
-#   Hoff heats are those of the printed equilibrium constants; held constant,
-#   they do not conserve enthalpy exactly either.
+#   Hoff heats are those of the printed equilibrium constants. R3 prints the heat of
+#   methanol synthesis at 523.15 K from the NIST rows beside the two, because the
+#   heats belong at the reaction temperature.
 # - The bed is uniform: $\zeta = z/L = W/W_\mathrm{bed}$ with $W_\mathrm{bed}$ =
 #   34.8 g over the 0.15 m tube.
 
@@ -616,6 +620,21 @@ R3 = study_r3()
 PROF = R3.pop("_prof")
 READINGS = {"_HvH_Ar": dict(heats="HvH", inert="Ar"), "_H298_N2": dict(heats="H298", inert="N2"),
             "_HvH_N2": dict(heats="HvH", inert="N2")}
+# The plateau is the adiabatic equilibrium: it is computed again with the k5 pre-factor
+# (Table 2's A of the k5 lump) halved and doubled
+K5_PLATEAU = {f: Profile(kinetics(dict(PAR, A_k5=f * PAR["A_k5"])), TH).T(1.0) for f in (0.5, 2.0)}
+# Heat of methanol synthesis at the caption's 523.15 K from the page's NIST rows: the 298.15 K
+# heat plus the integral of (Cp_MeOH + Cp_H2O - Cp_CO2 - 3 Cp_H2); the van 't Hoff heat is constant
+T_HEAT = 523.15
+
+
+def _dcp(t):
+    c = TH.cp(np.array(t))
+    return float(c[3] + c[4] - c[1] - 3.0 * c[2])
+
+
+HEAT_MEOH = {"H298": TH.dH[0] / 1e3, "HvH": thermo("HvH").dH[0] / 1e3,
+             "T": (TH.dH[0] + quad(_dcp, 298.15, T_HEAT, epsabs=1e-8)[0]) / 1e3}
 
 
 def study_readings(**kw):
@@ -745,7 +764,12 @@ display(Markdown(
     f"plateau temperature. With the printed $K_1^*$ it is at equilibrium at "
     f"{R3['r3_T_from_K1_fig5a']:.1f} K, with $K_3^*$ at {R3['r3_T_from_K3_fig5a']:.1f} K, on "
     "either side of the figure's plateau temperature: the figure's plateau is, within these "
-    "readings, the equilibrium of the printed constants.\n\n"
+    "readings, the equilibrium of the printed constants. The rates barely move it: "
+    f"with the $k_5$ pre-factor halved and doubled the bed ends at {K5_PLATEAU[0.5]:.2f} and "
+    f"{K5_PLATEAU[2.0]:.2f} K against {R3['r3_T_plateau']:.2f} K.\n\n"
+    f"**Heats at temperature.** From the page's NIST rows the heat of methanol synthesis at "
+    f"{T_HEAT:.2f} K is {HEAT_MEOH['T']:.1f} kJ/mol; the van 't Hoff heat, "
+    f"{HEAT_MEOH['HvH']:.1f}, is near it, the 298 K heat, {HEAT_MEOH['H298']:.1f}, is not.\n\n"
     f"**Shape.** At $F$ = 1 the RMS against Fig. 5b is {R3['r3_rms_F1']:.2f} K; the bed heats up "
     f"later than the figure (half rise at $z/L$ = {R3['r3_zhalf']:.3f} against the figure's "
     f"{R3['r3_fig_zhalf']:.3f}). The factor that matches Fig. 5b best is $F$ = {F0_:.3f} (RMS "
@@ -848,8 +872,8 @@ display(Markdown(
 # position upon the introduction of water (or CO2), the strong adsorption of
 # water, and the changing level of surface oxidation", and that in its own model
 # "the evolution is solely due to the changing oxygen (or water) concentration in
-# the system". The page tests the last two causes by removing the water terms of
-# $D$.
+# the system". The page removes the water terms of $D$ (the last two causes) and then,
+# separately, the reverse reaction of methanol.
 
 # %%
 T_CAPTION, P8 = 523.15, 75.0
@@ -892,7 +916,9 @@ X_GRID = np.array([0.5, 1.0, 2.0, 3.0, 4.0, 6.0, 8.0, 12.0, 16.0, 21.0])
 
 
 def study_r5(par=PAR, T_fix=None, shift=0.0, p=P8, equil=EQ, drop=("KH2O", "Kw"), fit=True,
-             eq_shift=True, t_caption=T_CAPTION, t_alt=T_ALT, stride=8, n8=N8):
+             eq_shift=True, t_caption=T_CAPTION, t_alt=T_ALT, stride=8, n8=N8, norev=12.0):
+    """Fig. 8 studies; ``norev`` raises log10 K1* by that much, which removes the reverse
+    reaction of methanol ($1/K_1^*$ = 0 to 1e-12) in the second removal test."""
     kin = kinetics(par, equil=equil)
     out = {}
     xs, Xs = F8.x_CO2_pct.values[::stride], F8.X_MeOH_pct.values[::stride] + shift
@@ -951,6 +977,9 @@ def study_r5(par=PAR, T_fix=None, shift=0.0, p=P8, equil=EQ, drop=("KH2O", "Kw")
     out["r5_removed_X05"] = X_profile(kin_dry, T_fit, 0.5, n8)(tau_fit)
     out["r5_removed_X2"] = X_profile(kin_dry, T_fit, 2.0, n8)(tau_fit)
     out["r5_removed_X21"] = X_profile(kin_dry, T_fit, 21.0, n8)(tau_fit)
+    kin_norev = kinetics(par, equil={**equil, "K1_icpt": equil["K1_icpt"] + norev})
+    out["r5_norev_X2"] = X_profile(kin_norev, T_fit, 2.0, n8)(tau_fit)
+    out["r5_norev_X21"] = X_profile(kin_norev, T_fit, 21.0, n8)(tau_fit)
     out["r5_model_X21"] = X_profile(kin, T_fit, 21.0, n8)(tau_fit)
     out["r5_eq_X21"] = X_eq(kin, T_fit, 21.0)
     out["r5_rates_x0"] = float(np.abs(kin.rates(P8 * fig8_feed(0.0), T_fit)).max())
@@ -984,8 +1013,8 @@ display(Markdown(
     f"{R5['r5_klier_low_minus_eq']:.2f} points above it too. Eq. 3 is written in partial "
     "pressures, so none of its solutions exceeds this ideal-gas equilibrium: on the axis label's "
     "carbon basis the curve is not eq. 3 at the caption's condition. Klier's marker above it "
-    "is a measurement on a real gas; fugacities are not computed here, so the page does not say "
-    f"whether they account for it. At {R5['r5_t_alt_C']:.0f} °C the curve lies below equilibrium ({R5['r5_points_above_eq_alt']} of "
+    "is a measurement on a real gas, and p. 8 gives 225 to 250 °C for those experiments; "
+    f"fugacities are not computed here, so the page does not say which of the two accounts for it. At {R5['r5_t_alt_C']:.0f} °C the curve lies below equilibrium ({R5['r5_points_above_eq_alt']} of "
     f"{R5['r5_points_total']} points above it, the curve at least {R5['r5_alt_below_min']:.2f} points "
     f"below); on a CO-only basis equilibrium reaches it ({R5['r5_points_above_eq_co']} of "
     f"{R5['r5_points_total']} above, by at most {R5['r5_co_excess_max']:.2f} points), but eq. 3 then "
@@ -1006,9 +1035,11 @@ display(Markdown(
     f"{R5['r5_removed_X21']:.1f} % at 21 % "
     f"(equilibrium {R5['r5_eq_X21']:.1f} %, full model {R5['r5_model_X21']:.1f} %): without the "
     "water terms the maximum remains, while at high CO2 the conversion equals the equilibrium value. "
-    "So, at this point, most of the fall at high $x$ is the fall of the equilibrium itself; the "
-    f"water terms lower the conversion further, by {R5['r5_removed_X21'] - R5['r5_model_X21']:.1f} points at 21 %. "
-    "The rise at low $x$ does not need them. At $x$ = 0 both rates "
+    "So, at this point, either of two causes alone gives a fall at high $x$: without the water "
+    "terms the conversion falls with the equilibrium; without the reverse reaction of methanol "
+    f"($1/K_1^*$ = 0) it falls from {R5['r5_norev_X2']:.1f} % at 2 % to {R5['r5_norev_X21']:.1f} % at 21 %, near the "
+    f"full model's {R5['r5_model_X21']:.1f} %. The page therefore gives no split of the fall. "
+    "The rise at low $x$ needs neither. At $x$ = 0 both rates "
     f"are exactly zero (largest {R5['r5_rates_x0']:.0e}): the model cannot produce the nonzero "
     "conversion Klier's marker at 0 % CO2 shows."))
 
@@ -1187,7 +1218,7 @@ claims.count("r5_eq_increases", R5["_eq_diff"], 0.0, min_margin=1e-6,
              note="increases of the equilibrium conversion with x at the fitted T")
 for k in ("r5_excess_max", "r5_excess_x_lo", "r5_excess_x_hi", "r5_klier_low_minus_eq",
           "r5_T_fit", "r5_tau_fit", "r5_rms_fit", "r5_rms_caption", "r5_removed_X05", "r5_removed_X2",
-          "r5_removed_X21", "r5_model_X21", "r5_eq_X21", "r5_alt_below_min", "r5_co_excess_max",
+          "r5_removed_X21", "r5_norev_X2", "r5_norev_X21", "r5_model_X21", "r5_eq_X21", "r5_alt_below_min", "r5_co_excess_max",
           "r5_co_rms_caption", "r5_t_alt_C"):
     claims.value(k, R5[k], rtol=0.01)
 claims.bound("r5_rates_x0", R5["r5_rates_x0"], max=0.0, basis="identity", structural=True,
@@ -1275,6 +1306,7 @@ ROWS = [
     ("Fig. 8 beds on 20 cells", lambda: study_r5(n8=20, fit=False)),
     ("Fig. 8 caption temperature read as 260 C", lambda: study_r5(t_caption=533.15, fit=False)),
     ("only K_H2O removed in the p. 9 test", lambda: study_r5(drop=("KH2O",), fit=False)),
+    ("reverse reaction of methanol kept in the second p. 9 test", lambda: study_r5(norev=0.0, fit=False)),
     ("3 cm taken on a 0.10 m tube", lambda: study_fig5(l_tube=0.10)),
     ("direct solve with the factor 0.1 % high", lambda: study_scaling(F_direct=1.001 * F0_)),
     ("pymrm profile on 100 cells", lambda: study_scaling(n=100)),
@@ -1345,8 +1377,9 @@ print("rows whose study raised (recorded nothing):", CRASHED or "none")
 #   heat capacities. With the NIST heat capacities, 298 K heats meet Fig. 5's
 #   plateau (argon or nitrogen) and the van 't Hoff heats end above it (the table
 #   of R3). That says which heats fit the authors' figure, not which to use: for a
-#   reactor of your own the heats belong at the reaction temperature, which this
-#   page does not compute.
+#   reactor of your own the heats belong at the reaction temperature. The R3
+#   output prints the heat of methanol synthesis at 523.15 K from the same NIST
+#   data, beside the van 't Hoff and the 298 K heats.
 # - **Range.** Fitted at 180 to 280 °C, 15 to 51 bar and $p_{CO}/p_{CO_2}$ from 0
 #   to 4.1 (p. 5), on catalyst ground to 0.7 mm or less, with the absence of
 #   diffusional limitations verified (p. 3): a larger pellet needs its own

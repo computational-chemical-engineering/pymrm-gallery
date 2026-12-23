@@ -3,18 +3,20 @@
 Vanden Bussche and Froment (1996), *J. Catal.* 161, 1-10,
 doi:10.1006/jcat.1996.0156.
 
-**The methanol kinetics of Vanden Bussche and Froment, as printed, reproduce the
-plateaus of the paper's own simulations of an adiabatic bench reactor, but not
-its comparison with Klier's measurements at the stated conditions.** In this
-model CO2 is the only carbon source of methanol, and CO enters only through the
-reverse water gas shift. The plateau temperatures of Figs. 5 to 7 are
-reproduced with heats of reaction at 298 K and argon as the inert gas, two
-inputs that the paper does not print, apart from a temperature axis of Fig. 7a
-that is 2.8 <!-- claim: r4_fig7a_offset_min --> to 3.7 <!-- claim: r4_fig7a_offset_max --> K off. The curve of Fig. 8 lies above the equilibrium of the
-paper's own constants (ideal gas, carbon basis) at the stated 250 °C and 75 bar,
-so the printed rate equations cannot give it there. The 276 experiments behind
-the parameters are not printed, so the page tests the printed model and not its
-fit to data.
+**The model of Vanden Bussche and Froment, as printed, reproduces the plateaus of
+the paper's own simulations of an adiabatic bench reactor, but not, at the
+stated conditions, its simulated curve for Klier's experiments.** In this model
+CO2 is the only carbon source of methanol, and CO enters only through the
+reverse water gas shift. The plateaus of Figs. 5 to 7 are adiabatic equilibria,
+so they test the printed equilibrium constants and the heat data, not the rate
+constants; they are met with heats of reaction at 298 K, NIST heat capacities
+and argon as the inert gas, none of which the paper gives, apart from the
+temperatures of Fig. 7a, which lie 2.8 <!-- claim: r4_fig7a_offset_min --> to 3.7 <!-- claim: r4_fig7a_offset_max --> K above the model. Between
+1.80 <!-- claim: r5_excess_x_lo --> and 12.90 <!-- claim: r5_excess_x_hi --> % CO2 the curve of Fig. 8 lies above the equilibrium of
+the paper's own constants (ideal gas, carbon basis) at the stated 250 °C and
+75 bar, so the printed rate equations cannot give it there. The 276 experiments
+behind the parameters are not printed, so the page tests the printed model and
+not its fit to data.
 
 - **Structures:** `S2` (plug flow with reaction)
 - **Files:** `index.py` (the page, paired with `index.ipynb`), `model.py`
@@ -48,7 +50,8 @@ fit to data.
   1.046 <!-- claim: r3_F_lowest -->), but van 't Hoff heats with argon give
   0.913 <!-- claim: r3_F_HvH_Ar --> and 298 K heats with nitrogen
   1.363 <!-- claim: r3_F_H298_N2 -->.
-- **Figs. 6 and 7**, predicted without refitting: methanol plateaus within
+- **Figs. 6 and 7**, predicted without refitting: temperature plateaus
+  0.34 <!-- claim: r4_dT_fig6b_15bar --> and 0.37 <!-- claim: r4_dT_fig6b_30bar --> K above Fig. 6b's; methanol plateaus within
   0.033 <!-- claim: r4_fig7b_dyM_maxabs --> mol% of Fig. 7b; Fig. 7a's
   temperatures sit 2.8 <!-- claim: r4_fig7a_offset_min --> to
   3.7 <!-- claim: r4_fig7a_offset_max --> K above the model, and its base case
@@ -70,7 +73,8 @@ fit to data.
   temperature the best RMS is 5.04 <!-- claim: r5_rms_caption --> points. With
   the water terms of eq. 3 removed, the conversion at the curve's highest CO2 rises from
   21.2 <!-- claim: r5_model_X21 --> (grid error -0.08 <!-- claim: r5_X21_pymrm_minus_ivp --> points against a Radau solve) to 37.1 <!-- claim: r5_removed_X21 --> %,
-  the equilibrium value.
+  the equilibrium value; with the reverse reaction of methanol removed instead it is
+  22.0 <!-- claim: r5_norev_X21 --> %.
 
 Every figure compared is the authors' own simulation, so agreement tests the
 transcription and the unprinted inputs, not the chemistry.
@@ -86,9 +90,9 @@ values of an independent check script.
 
 ## Corrections
 
-- 2026-12-23: the page stated "every reading tested gives a factor above 1". Only the four perturbations of the 298 K, argon reading do; van 't Hoff heats with argon give 0.913 <!-- claim: r3_F_HvH_Ar -->.
-- 2026-12-23: the page stated "the steep fall at high $x$ goes with the water terms of eq. 3". Most of the fall remains when the water terms are removed and is the fall of the equilibrium; the paper itself says the behaviour can equally well be ascribed to the shift of the methanol equilibrium, the adsorption of water and the changing level of surface oxidation.
+- 2026-12-23: the page stated "every reading tested gives a factor above 1". The four perturbations of the 298 K, argon reading and both nitrogen readings do; van 't Hoff heats with argon give 0.913 <!-- claim: r3_F_HvH_Ar -->.
+- 2026-12-23: the page stated "the steep fall at high $x$ goes with the water terms of eq. 3". Either cause alone gives a fall at the fitted point: without the water terms the conversion falls with the equilibrium, without the reverse reaction of methanol it still falls to 22.0 <!-- claim: r5_norev_X21 --> %, near the full model's 21.2 <!-- claim: r5_model_X21 --> %. The paper itself says the behaviour can equally well be ascribed to the shift of the methanol equilibrium, the adsorption of water and the changing level of surface oxidation.
 - 2026-12-23: the page stated "In the catalogue, not yet built: `D3.3`". Both that page and `C2.4` are published.
-- 2026-12-23: the page stated "the van 't Hoff reading beside it is the consistent one". Constant van 't Hoff heats with temperature-dependent heat capacities do not conserve enthalpy exactly either; Fig. 5's plateau says which heats fit the authors' figure, not which to use.
-- 2026-12-23: the page stated "shows the real gas at 75 bar differs". The page computes no fugacities, so the cause of Klier's marker above the ideal-gas equilibrium is not established.
+- 2026-12-23: the page stated "the van 't Hoff reading beside it is the consistent one". Fig. 5's plateau says which heats fit the authors' figure, not which to use: the heats belong at the reaction temperature, and the heat of methanol synthesis at the caption's temperature, from the NIST rows, is near the van 't Hoff heat and far from the 298 K heat (page, R3).
+- 2026-12-23: the page stated "shows the real gas at 75 bar differs". The page computes no fugacities, and p. 8 gives a temperature range for those experiments, so which of the two accounts for Klier's marker above the ideal-gas equilibrium is not established.
 - 2026-12-23: the page stated "no pressure drop is printed". The paper calls the pressure drop of the kinetic experiments negligible (p. 5); for the bed of Table 3 it gives none.
