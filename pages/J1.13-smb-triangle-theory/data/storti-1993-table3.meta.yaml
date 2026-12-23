@@ -16,7 +16,8 @@ provenance_tier:
     Printed table. The m_j come from Eq. 82 with the switch time and mass flow rates of the runs, which are not
     printed. The experimental purities are from Storti et al. (1992), cited by the paper and not consulted. The
     calculated purities are, in the paper's words, the values predicted by the equilibrium theory model in Eqs. 1
-    to 3 (p. 485); how they were computed is not printed.
+    to 3 (p. 485). For points outside the region it refers to Storti et al. (1989, not consulted) for the solution
+    (p. 481) and prints no formula.
 acquisition:
   method: table
   date: 2026-12-21

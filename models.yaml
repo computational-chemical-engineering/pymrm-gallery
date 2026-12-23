@@ -8304,14 +8304,14 @@ models:
     slug: smb-triangle-theory
     title: "The SMB triangle: where equilibrium theory puts complete separation, and the purities just outside it"
     description: >
-      Storti, Mazzotti, Morbidelli and Carra's 1993 analysis of a four-section countercurrent adsorber turns complete
-      separation into a region of the (m2, m3) plane with explicit boundaries and an optimal vertex. This page checks
-      agreement between the explicit and implicit regions on grids for the three printed systems, derives the
-      equilibrium purities for three zones outside the region (the paper does not print them), and compares them
-      with a pymrm staged true moving bed whose two streams run in opposite directions. The closed forms' corner
-      ranges overlap the printed rounding intervals of the paper's calculated purities, value by value. The search
-      with one feed composition for all runs found no joint match, and the printed digits leave one of the six runs
-      undecided.
+      Storti, Mazzotti, Morbidelli and Carra (1993) turn complete separation in a four-section countercurrent adsorber
+      into a region of the (m2, m3) plane with explicit boundaries. Where a point leaves that region across a curved
+      edge, equilibrium theory keeps one product pure, and a flux balance gives the purity of the other. The page derives
+      these purities in closed form, confirms them with a pymrm staged true moving bed whose two streams run in
+      opposite directions, and compares them with the calculated purities of the paper's Table 3: value by value they
+      agree within the rounding of the printed inputs, while the search with one feed composition for all runs found
+      no joint match. The rounding of the printed inputs alone does not fix on which side of the boundary run J lies;
+      its printed calculated purity does (outside).
     section: J
     status: published
     page: pages/J1.13-smb-triangle-theory/
@@ -8337,7 +8337,7 @@ models:
       - authors: ["Storti, G.", "Masi, M.", "Carra, S.", "Morbidelli, M."]
         container: "Optimal Design of Multicomponent Adsorption Separation Processes Involving Nonlinear Equilibria,
           Chemical Engineering Science 44, 1329 (1989)"
-        note: "Not on disk; cited by the paper for the single-section solution and the implicit boundaries of the region. The page derives its own closed forms."
+        note: "Not on disk; cited by the paper for the single-section solution, the implicit boundaries of the region and the calculation of the outlet streams outside it (p. 481). The page derives its own closed forms; whether this work has them is not known."
       - authors: ["Storti, G.", "Mazzotti, M.", "Furlan, L. T.", "Morbidelli, M.", "Carra, S."]
         container: "Performance of a Six Port Simulated Moving Bed Adsorption Pilot Plant for Vapor-Phase Separations,
           Separation Science and Technology 27, 1889 (1992)"

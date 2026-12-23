@@ -17,7 +17,7 @@
 # %% [markdown]
 # ---
 # title: "The SMB triangle: where equilibrium theory puts complete separation, and the purities just outside it"
-# description: "Storti, Mazzotti, Morbidelli and Carra turn complete separation in a four-section countercurrent adsorber into a region of the (m2, m3) plane with explicit boundaries. The page checks the explicit region against the implicit conditions on a grid, derives equilibrium purities for three zones outside the region, compares them with a pymrm staged true moving bed, and reads the paper's six SMB runs under the rounding of their printed inputs."
+# description: "Storti, Mazzotti, Morbidelli and Carra (1993) turn complete separation in a four-section countercurrent adsorber into a region of the (m2, m3) plane. Where a point leaves that region across a curved edge, equilibrium theory keeps one product pure and a flux balance gives the purity of the other. The page derives these purities, confirms them with a pymrm staged true moving bed and compares them with the calculated purities of the paper's Table 3."
 # categories: [sec:J, struct:S5, struct:S7, tier:T1, data:tier2]
 # date: 2026-12-21
 # ---
@@ -28,21 +28,22 @@
 #
 # A simulated moving bed (SMB) separates two components, A (more adsorbed) and B, with a desorbent D of
 # intermediate strength, by moving the ports of a ring of columns so that the solid appears to move against the
-# fluid. Storti, Mazzotti, Morbidelli and Carra (1993) model the equivalent true countercurrent unit with
-# equilibrium theory (no mass-transfer resistance, no axial mixing) and the constant-selectivity stoichiometric
-# isotherm, and reduce complete separation to a region of the plane of the flow rate ratios $m_2$ and $m_3$ of the
-# two central sections, with explicit boundaries (Eqs. 65-78) and an optimal vertex W. They place six SMB runs
-# (Table 3) against that region and print experimental and calculated purities.
-# **This page finds that the explicit and implicit regions agree on the grid for the three printed systems and that
-# the boundary search approaches the paper's optimum W for $m_3 - m_2$. It derives closed-form equilibrium
-# purities for three zones outside the region (the paper does not print them), compares them with a pymrm staged
-# true moving bed whose fluid and solid streams run in opposite directions in one Newton system, and checks
-# selected purities by an equilibrium-dispersive third route. It finds that the closed forms' corner ranges
-# overlap Table 3's calculated purities' rounding intervals value by value, that the nominal inputs miss those
-# intervals, and that the search with one feed composition for all runs finds no joint match. It finds that the
-# printed digits leave run J undecided (outside at the nominal inputs) and measures how far the 99 % purity edges lie from the
-# equilibrium-theory 99 % edges at
-# three stage counts per section.** The numbers are in the Results.
+# fluid. Storti, Mazzotti, Morbidelli and Carra (1993) treat the equivalent true countercurrent unit with
+# equilibrium theory (no mass-transfer resistance, no axial mixing) and a constant-selectivity isotherm, and find the
+# region of the flow rate ratios $m_2$ and $m_3$ of the two central sections in which both products are pure.
+# **Where an operating point leaves that region across one of its two curved edges, one product stays pure, as the
+# paper says, and a flux balance over one section gives the purity of the other: 80.9, 84.7 and 99.6 % for the
+# paper's runs G, C and J, where its Table 3 prints 81.0, 84.6 and 99.4 % as calculated.** Each difference is within
+# what the rounding of the printed inputs allows. A pymrm staged true moving bed, extrapolated in its number of
+# equilibrium stages, gives the same three purities to within 0.0001 percentage points.
+#
+# The paper prints no formula for the purities outside the region; it refers to Storti et al. (1989) for their
+# calculation (p. 481). That paper was not read, so whether it has the closed forms derived here is not known. The page
+# also gives the purities for the zone in which sections 2 and 3 both sit at the feed state. On a grid, the paper's
+# explicit boundaries and its implicit conditions describe the same region for the three printed systems. The rounding
+# of run J's printed inputs allows either side of the boundary, but its printed calculated purity is reached only
+# outside, where the paper places the run. With one feed composition for all runs, the search finds no set of inputs that meets all
+# the printed purities at once.
 
 # %%
 # Bootstrap: the pymrm this page was checked with, and the gallery files it was
@@ -115,8 +116,9 @@ def say(text, **v):
 #
 # The paper tests its region against six SMB runs of Storti et al. (1992), which it cites and this page does not
 # consult, and states that the agreement between experimental and calculated purities "is not very close,
-# because of the approximations intrinsic in the equilibrium theory model" (p. 485). The page asks three things
-# of the printed material: whether the explicit boundaries and the optimum W are exact consequences of the
+# because of the approximations intrinsic in the equilibrium theory model" (p. 485). It adds that the location of the
+# runs relative to the region is "fully coherent with the observed separation performance of the unit". The page asks
+# three things of the printed material: whether the explicit boundaries and the optimum W are exact consequences of the
 # implicit conditions, where the runs fall once the rounding of the printed inputs is allowed for, and what
 # equilibrium theory gives for the purities outside the region, the numbers Table 3 prints as "Calculated".
 
@@ -131,6 +133,9 @@ def say(text, **v):
 # $$\theta_i = \frac{K_i\, y_i}{K_A y_A + K_B y_B + K_D y_D}, \qquad K_B < K_D < K_A .$$
 # Only ratios of $K$ enter. The feed (free of D) is characterised by Eq. 14 (p. 475),
 # $$\Omega_F = \frac{K_A K_B}{K_A y_A^F + K_B y_B^F}.$$
+# Storti et al. (1989, not consulted) gave the boundaries of the region in implicit form; the explicit ones are the
+# aim of the 1993 paper (p. 474).
+#
 # **Implicit conditions.** With $b_1 = K_B + K_D m_3 - (K_D - K_B)\,y_B^F (m_3 - m_2)$, $c_1 = K_B K_D m_3$,
 # $b_2 = K_A + K_D m_2 - (K_A - K_D)\,y_A^F (m_3 - m_2)$, $c_2 = K_A K_D m_2$ (Eqs. 39-42, p. 478), complete
 # separation requires (Eqs. 60-64, p. 480)
@@ -148,22 +153,30 @@ def say(text, **v):
 # (Table 1, p. 477). Table 3's $m_j$ come from the SMB through Eq. 82 (p. 484), the paper's kinematic similarity
 # between SMB and true countercurrent unit; switch time and flow rates are not printed.
 #
-# **Derived by this page, not printed by the paper.** The paper prints no formula for the purities outside the
-# region and does not say how Table 3's calculated purities were obtained beyond "the equilibrium theory model in
-# Eqs. 1 to 3" (p. 485). The page derives its own. With no A in section 3, the net upward flux of B is
+# **Derived by this page.** Outside the region the paper refers to Storti et al. (1989, not consulted), whose
+# solution of Eqs. 1 and 2 gives "the composition of every stream leaving the unit", and it states which product stays pure on
+# each side: the raffinate left of line WB, the extract above line WA; far from the region it draws no conclusion
+# (p. 481). It prints no formula for the purities, and it calls Table 3's values those of "the equilibrium theory model in Eqs. 1
+# to 3" (p. 485). The page derives closed forms of its own; whether the 1989 paper has them is not known. With no A in section 3, the net upward flux of B is
 # $f_B = m_3 y - K_B y/(K_D - (K_D - K_B) y)$, largest at $y^{\ast} = (K_D - \sqrt{K_B K_D/m_3})/(K_D - K_B)$, where it is
 # the tangency capacity $g^{\ast}(m_3) = (\sqrt{K_D m_3} - \sqrt{K_B})^2/(K_D - K_B)$; likewise the maximum net downward flux of A in
 # section 2 is $h^{\ast}(m_2) = (\sqrt{K_A} - \sqrt{K_D m_2})^2/(K_A - K_D)$. Eq. 68 is exactly
 # $(m_3 - m_2)\, y_B^F = g^{\ast}(m_3)$ and Eq. 67 exactly $(m_3 - m_2)\, y_A^F = h^{\ast}(m_2)$. With sections 1 and 4
 # regenerating and $a = m_3 - m_2$:
-# - RB zone ($e_{63} < 0 < e_{62}$, below R): raffinate pure, the B in excess of $g^{\ast}$ leaves with the extract,
+# - RB zone ($e_{63} < 0 < e_{62}$, below R, $m_3 > K_B/K_D$): raffinate pure, the B in excess of $g^{\ast}$ leaves with the extract,
 #   $P_E = a\, y_A^F / (a - g^{\ast}(m_3))$;
-# - QA zone ($e_{62} < 0 < e_{63}$, right of Q): extract pure, $P_R = a\, y_B^F / (a - h^{\ast}(m_2))$;
+# - QA zone ($e_{62} < 0 < e_{63}$, right of Q, $m_2 < K_A/K_D$): extract pure, $P_R = a\, y_B^F / (a - h^{\ast}(m_2))$;
 # - feed zone ($m_2 < \Omega_F/K_A$, $m_3 > \Omega_F/K_B$): sections 2 and 3 at the feed state,
 #   $P_E = (\theta_A^F - m_2 y_A^F)/(1 - m_2)$, $P_R = (m_3 y_B^F - \theta_B^F)/(m_3 - 1)$.
 #
 # The RB and QA formulas approach 100 % at their corresponding tangency curves. In the feed zone the extract and raffinate approach 100 % at $m_2 = \Omega_F/K_A$ and $m_3 = \Omega_F/K_B$, respectively. Between the zones (below line WR but above curve RB, for example) the page
 # derives none, and `model.et_purities` raises there and wherever sections 1 or 4 do not regenerate.
+#
+# The two limits on $m_3$ and $m_2$ come from the slope of the flux at $y = 0$. In section 3 it is
+# $m_3 - K_B/K_D$: for $m_3 < K_B/K_D$ the flux $f_B$ falls from $y = 0$ on, so $y^{\ast}$ is negative, no B moves up and all
+# of it leaves with the extract, which then has the A to B ratio of the feed. For $m_2 > K_A/K_D$, in the same way, no
+# A moves down in section 2 and the raffinate has the ratio of the feed. $g^{\ast}$ and $h^{\ast}$ do not hold there, and
+# `model.et_purities` raises (R4 shows one point beyond each limit).
 #
 # | symbol | code | meaning |
 # |---|---|---|
@@ -228,7 +241,7 @@ for name in ("storti-1993-table2.csv", "storti-1993-table3.csv", "storti-1993-fi
 # `{"outflow": True}`; `construct_div` uses `nu = 0` (Cartesian). First-order upwind then gives
 # $m_j (y_k - y_{k-1}) = \theta(y_{k+1}) - \theta(y_k)$, the countercurrent cascade of $N$ equilibrium stages per
 # section, with zero dispersion. The 16 inlet values (fluid and solid of four sections) close with 16 node rows,
-# the page's reading of the node balances of Eqs. 19-30 (p. 477): $m_1 y_{in,1} = m_4 y_{out,4}$ (desorbent free of A and B),
+# the page's reading of the node balances of Eqs. 19-30 (pp. 477-478): $m_1 y_{in,1} = m_4 y_{out,4}$ (desorbent free of A and B),
 # $y_{in,2} = y_{out,1}$ (extract), $m_3 y_{in,3} = m_2 y_{out,2} + (m_3 - m_2) y^F$ (feed),
 # $y_{in,4} = y_{out,3}$ (raffinate), and the solid entering section $j$ is the solid leaving section $j+1$
 # (section 4 receives section 1's). Outlet values are the outlet face fluxes divided by the velocity. All of it is
@@ -251,7 +264,7 @@ for name in ("storti-1993-table2.csv", "storti-1993-table3.csv", "storti-1993-fi
 
 # %%
 _t = time.time()
-B, CV = M.run(C0, DATA, ("region", "runs", "cut_et", "joint", "ladder", "cut", "ed", "jac"), times=TIMES)
+B, CV = M.run(C0, DATA, ("region", "runs", "cut_et", "joint", "ladder", "cut", "limits", "ed", "jac"), times=TIMES)
 CHECK = assert_check_values(CV, page=PAGE)
 print(f"{len(CHECK)} check values reproduced (here study times " + ", ".join(f"{k} {v:.1f} s" for k, v in TIMES.items())
       + ")")
@@ -262,20 +275,22 @@ print(f"{len(CHECK)} check values reproduced (here study times " + ", ".join(f"{
 # %%
 c5 = {r: B[f"c5_{r}"] for r in "GCJ"}
 c7 = B["c7"]
-say("**Main result. The explicit region of Eqs. 65-78 agrees with the implicit region of Eqs. 60-64 on a "
-    "<<g>> x <<g>> grid for all three printed systems (<<mm>> mismatches in <<cells>> cells), and the boundary "
-    "search approaches the paper's optimum W for $m_3 - m_2$. Outside the region the page's closed-form equilibrium purities (the paper prints none) are "
-    "reached by the pymrm staged true moving bed: at <<N>> stages per section the Richardson extrapolation "
-    "(1600, 3200, $p = 2$) differs from them by <<gG:+.1e>> (G), <<gC:+.1e>> (C) and <<gJ:+.1e>> (J) percentage "
-    "points. For <<n7>> of <<n7t>> calculated purities below 100 %, Table 3's printed "
-    "rounding interval overlaps the closed-form range over the rounding corners. The nominal predictions fall "
-    "outside those intervals, with differences from the printed values ranging from <<dmin:+.3f>> to <<dmax:+.3f>> "
-    "points. With one feed composition for all runs, the search found no input set that meets all five, and the "
-    "smallest largest excess found was <<w1:+.4f>> points. Run J "
-    "is inside at <<nJ>> of <<nc>> rounding corners: the printed digits leave its side of the "
-    "boundary undecided. At <<N2>> stages per section the 99 % purity edges on the cut through run F lie within <<d200:.1e>> "
-    "in $m_2$ of the equilibrium-theory 99 % edges.**".replace("99 %", f"{C0.target:g} %"),
-    g=1201, mm=B["c2_mismatch"], cells=B["c2_cells"], N=C0.ladder[-1], gG=c5["G"]["rich_gap"],
+say("**Main result. Beyond the curved edges of the region the flux balance gives <<cG:.1f>> % extract purity for run G "
+    "and <<cC:.1f>> and <<cJ:.1f>> % raffinate purity for runs C and J; Table 3 prints <<pG:.1f>>, <<pC:.1f>> and "
+    "<<pJ:.1f>> % as calculated.** The pymrm staged true moving bed tends to the same values: the Richardson "
+    "extrapolation (1600, 3200, $p = 2$) differs from them by <<gG:+.1e>> (G), <<gC:+.1e>> (C) and <<gJ:+.1e>> (J) "
+    "percentage points. For <<n7>> of <<n7t>> calculated purities below 100 % (run B's two included), Table 3's printed rounding interval "
+    "overlaps the closed-form range over the rounding corners. The nominal predictions fall outside those intervals, "
+    "with differences from the printed values from <<dmin:+.3f>> to <<dmax:+.3f>> points. With one feed composition "
+    "for all runs, the search found no input set that meets all five, and the smallest largest excess found was "
+    "<<w1:+.4f>> points.\n\nThe explicit region of Eqs. 65-78 agrees with the implicit region of Eqs. 60-64 on a "
+    "<<g>> x <<g>> grid for all three printed systems (<<mm>> mismatches in <<cells>> cells), and the boundary search "
+    "approaches the paper's optimum W for $m_3 - m_2$. Run J is inside at <<nJ>> of <<nc>> rounding corners of its "
+    "inputs; its printed calculated purity of <<pJ:.1f>> % is reached only outside. At <<N2>> stages per section the "
+    "99 % purity edges on the cut through run F lie within <<d200:.1e>> in $m_2$ of the equilibrium-theory 99 % "
+    "edges.".replace("99 %", f"{C0.target:g} %"),
+    cG=c5["G"]["cf"], cC=c5["C"]["cf"], cJ=c5["J"]["cf"], pG=c7["G_PE"]["printed"], pC=c7["C_PR"]["printed"],
+    pJ=c7["J_PR"]["printed"], g=1201, mm=B["c2_mismatch"], cells=B["c2_cells"], gG=c5["G"]["rich_gap"],
     gC=c5["C"]["rich_gap"], gJ=c5["J"]["rich_gap"], n7=B["c7_n_ok"], n7t=B["c7_n"],
     dmin=min(d["diff"] for d in c7.values()), dmax=max(d["diff"] for d in c7.values()),
     nJ=B["c4"]["J"]["n_in"], nc=B["c4_n_corners"], N2=C0.cut_levels[1], d200=B["c8_dev_200"],
@@ -358,26 +373,32 @@ say("The largest $m_3 - m_2$ on the <<g>>-point grid never exceeds W's (smallest
 # %%
 runs = M._runs(DATA)
 P14 = M.SYSTEMS["fig14"]
-print(f"{'run':<4} {'m2':>6} {'m3':>6} {'inside at corners':>18} {'label':>10} {'zone (nominal)':>15}")
+print(f"{'run':<4} {'m2':>6} {'m3':>6} {'inside at corners':>18} {'by inputs':>10} {'zone (nominal)':>15}")
 for r, d in B["c4"].items():
     m1, m2, m3, m4 = runs[r]
     print(f"{r:<4} {m2:6.3f} {m3:6.3f} {d['n_in']:>11d} of {B['c4_n_corners']:<4d} {d['label']:>10} "
           f"{M.et_zone(m2, m3, P14):>15}")
-lab = {r: d["label"] for r, d in B["c4"].items()}
+JM = B["c4_J_match"]
 say("F and H are inside at every rounding corner, G, C and B outside at every corner. Run J is inside at "
     "<<nJ>> of <<nc>> corners. The paper lists \"the experimental runs C, G and J, which lie outside the complete "
     "separation region in Figure 14\" and calls J \"very close to the boundary of the complete separation region\" "
     "(p. 485). At the printed inputs $e_{62}$ = <<e62:+.4f>> and J is outside. Of the five inputs varied "
     "individually to their rounding endpoints, <<nf>> flips J (<<names>>). With the other rounded inputs fixed at "
     "their printed values, J is inside on the low side of the $y_A^F$ threshold near <<yf:.4f>> (rounding range "
-    "<<lo:.3f>> to <<hi:.3f>>), so the printed digits leave it undecided. \"Line WA\" (p. 485) and \"line WB\" "
+    "<<lo:.3f>> to <<hi:.3f>>), so the printed inputs alone leave it undecided.\n\nThe "
+    "printed calculated raffinate purity places it. Inside the region equilibrium theory gives 100 %, and Table 3 "
+    "prints <<pr:.1f>> %. In <<n>> random input sets inside the rounding box of run J (uniform, seed 2, CHOSEN), "
+    "<<nin>> lie inside the region and <<nm>> give a purity that rounds to <<pr:.1f>> %; of these, <<nmi>> lie "
+    "inside, and their largest $e_{62}$ is <<em:+.4f>> (outside is negative). So the paper's own calculation has run J outside, as "
+    "it says.\n\n\"Line WA\" (p. 485) and \"line WB\" "
     "(pp. 481, 485) are read as the whole upper and left boundaries (straight segment plus curve): \"above line WA\" "
     "(p. 485) holds for C and J, which lie right of Q ($m_2$ <<qC:.3f>> and <<qJ:.3f>> "
     "against Q's <<q:.3f>>), beyond the curve QA; G lies below R ($m_3$ <<g3:.3f>> against <<r3:.3f>>), beyond the "
     "curve RB.", nJ=B["c4"]["J"]["n_in"], nc=B["c4_n_corners"], e62=B["c4_J_e62"], nf=B["c4_J_n_flip_inputs"],
     names=", ".join(f"${n}$" for n in B["c4_J_flip_names"]), yf=B["c4_J_yA_flip"], lo=C0.yA_feed - M.HALF[2],
     hi=C0.yA_feed + M.HALF[2], qC=runs["C"][1], qJ=runs["J"][1],
-    q=M.vertices(P14)["Q"][0], g3=runs["G"][2], r3=M.vertices(P14)["R"][1])
+    q=M.vertices(P14)["Q"][0], g3=runs["G"][2], r3=M.vertices(P14)["R"][1], pr=JM["printed"], n=JM["n"], nin=JM["n_in"], nm=JM["n_match"],
+    nmi=JM["n_inside"], em=JM["e62_max"])
 
 # %% [markdown]
 # ### R4: the purities outside the region, three routes
@@ -415,6 +436,17 @@ say("The equilibrium-dispersive route (`solve_bvp`) gives, at $\\delta$ = <<d1>>
     d1=C0.ed_deltas[0], d2=C0.ed_deltas[1], g1=ed["G"]["vals"][0][0], g2=ed["G"]["vals"][1][0],
     c1=ed["C"]["vals"][0][1], c2=ed["C"]["vals"][1][1], gg=ed["G"]["gap"], gc=ed["C"]["gap"])
 
+KA_, KB_, KD_ = P14[:3]
+(l2, l3), (h2, h3) = M.LIMIT_POINTS["low"], M.LIMIT_POINTS["high"]
+say("**Where the closed forms end.** The RB formula needs $m_3 > K_B/K_D$ = <<bd:.3f>> and the QA formula "
+    "$m_2 < K_A/K_D$ = <<ad:.3f>>. One point beyond each limit, at <<N>> stages per section and run F's $m_1$ and "
+    "$m_4$: at ($m_2$, $m_3$) = (<<l2:.2f>>, <<l3:.2f>>) the staged extract purity is <<ls:.2f>> %, the share of A in "
+    "the feed, where the RB formula would give <<lf:.2f>> %; at (<<h2:.2f>>, <<h3:.2f>>) the staged raffinate purity is "
+    "<<hs:.2f>> %, the share of B in the feed, where the QA formula would give <<hf:.2f>> %. `model.et_purities` "
+    "raises at <<nr>> of <<nt>> points.", bd=KB_ / KD_, ad=KA_ / KD_, N=C0.limit_N, l2=l2, l3=l3, h2=h2, h3=h3,
+    ls=B["c10_low_staged"], lf=B["c10_low_formula"], hs=B["c10_high_staged"], hf=B["c10_high_formula"],
+    nr=B["c10_n_raise"], nt=len(M.LIMIT_POINTS))
+
 fig, ax = plt.subplots(figsize=(5.5, 4))
 for r, col in zip("GCJ", ("C0", "C1", "C2")):
     ax.loglog(C0.ladder, np.abs(c5[r]["err"]), "o-", color=col, label=f"run {r}")
@@ -439,7 +471,8 @@ say("For each of the <<n>> printed values below 100 %, the closed-form range ove
     "corners meets the printed value's half-unit interval (smallest distance between opposite interval endpoints "
     "<<m:.3f>> points). At the nominal inputs the closed forms differ from the printed values by <<dG:+.3f>> (G), "
     "<<dC:+.3f>> (C), <<dJ:+.3f>> (J), <<dB1:+.3f>> and <<dB2:+.3f>> (B) points, each larger in magnitude than the "
-    "printed half unit of 0.05. The comparison is with the page's closed forms; how the paper computed its values is not printed.",
+    "printed half unit of 0.05. The comparison is with the page's closed forms; the paper refers to "
+    "Storti et al. (1989) for the calculation outside the region (p. 481) and prints no formula.",
     n=B["c7_n"], nc=B["c4_n_corners"], m=B["c7_margin"], dG=c7["G_PE"]["diff"], dC=c7["C_PR"]["diff"],
     dJ=c7["J_PR"]["diff"], dB1=c7["B_PE"]["diff"], dB2=c7["B_PR"]["diff"])
 c9 = B["c9"]
@@ -529,8 +562,9 @@ dev14["F+H"] = (f14.loc["F+H (merged)", "m2"] - 0.5 * (t3i.loc["F", "m2"] + t3i.
 B["fig14_maxdev"] = max(np.hypot(*v) for v in dev14.values())
 say("**Fig. 14.** The digitised dots lie within <<m:.3f>> of the Table 3 coordinates, using the F/H midpoint for the "
     "merged dot. Table 3 is the source of the run coordinates. **Experimental purities.** The paper says the agreement with experiment "
-    "\"is not very close, because of the approximations intrinsic in the equilibrium theory model\" (p. 485); the "
-    "page models neither the SMB nor the experiments and makes no claim about them.", m=B["fig14_maxdev"])
+    "\"is not very close, because of the approximations intrinsic in the equilibrium theory model\", and that the "
+    "location of the runs relative to the region is \"fully coherent with the observed separation performance of the "
+    "unit\" (p. 485). The page models neither the SMB nor the experiments and makes no claim about them.", m=B["fig14_maxdev"])
 
 # %% [markdown]
 # ### Readings of the ambiguous steps, side by side
@@ -617,10 +651,19 @@ SPEC = [  # (claim name, kind, options)
     ("c4_n_corners", "exact", dict(structural=True, note="2^5 corners")),
     ("c4_J_e62", "value", dict(rtol=1e-6, note="run J, e62 at the printed inputs")),
     ("c4_J_yA_flip", "value", dict(rtol=1e-6, note="run J is inside for y_A^F below this root, other inputs printed")),
+    ("c4_J_match_inside", "exact", dict(margin="c4_J_match_margin", min_margin=1e-3,
+                                        note="random input sets of run J that give its printed purity and lie inside")),
+    ("c4_J_match_e62", "bound", dict(max=0.0, basis="theory",
+                                     note="largest e62 of the sets that give run J's printed purity: outside")),
     ("c4_J_n_flip_inputs", "exact", dict(note="rounded inputs that flip run J on their own")),
     ("c5_B_dev", "bound", dict(max=1e-9, basis="theory", note="staged minus closed form, run B, all N")),
     ("c5_roundoff_ratio", "bound", dict(min=1e3, basis="theory",
                                         note="finest ladder difference over the run-B round-off spread")),
+    ("c10_low_staged", "value", dict(rtol=1e-9, note="staged P_E beyond m3 = K_B/K_D: the feed's share of A, %")),
+    ("c10_high_staged", "value", dict(rtol=1e-9, note="staged P_R beyond m2 = K_A/K_D: the feed's share of B, %")),
+    ("c10_low_formula", "value", dict(rtol=1e-9, note="the RB formula at the same point, outside its range")),
+    ("c10_high_formula", "value", dict(rtol=1e-9, note="the QA formula at the same point, outside its range")),
+    ("c10_n_raise", "exact", dict(note="points beyond a limit at which et_purities raises, of two")),
     ("c6_balance", "bound", dict(max=1e-12, basis="identity", note="overall A, B balance of every staged ladder solve")),
     ("c7_n_ok", "exact", dict(margin="c7_margin", min_margin=1e-2, note="corner windows meeting printed +-0.05")),
     ("c7_n", "exact", dict(structural=True, note="printed calculated purities below 100")),
@@ -691,11 +734,14 @@ ROWS = [  # (label, configuration, studies rerun)
     ("vertices (Eqs. 70-78) from the exchanged feed", replace(C0, vertex_feed_swap=True), ("region",)),
     ("sign of the y_A^F term in b2 flipped (Eq. 41)", replace(C0, b2_sign=-1.0), ("runs",)),
     ("rounding corners at 50 half units", replace(C0, half_scale=50.0), ("runs",)),
-    ("pymrm only: feed node fed y_A^F + 0.01, y_B^F - 0.01", replace(C0, tmb_defect="feed_yF"), ("ladder", "cut")),
+    ("pymrm only: feed node fed y_A^F + 0.01, y_B^F - 0.01", replace(C0, tmb_defect="feed_yF"),
+     ("ladder", "cut", "limits")),
     ("pymrm only: section-3 cell velocity m3 (1 + 0.2 N^-1/2), runs G, C, J, B",
      replace(C0, tmb_defect="velocity", ladder_runs=("G", "C", "J", "B")), ("ladder",)),
     ("closed forms only: K_B, K_D exchanged in g*, K_A, K_D in h*", replace(C0, swap_K=True),
-     ("runs", "ladder", "ed")),
+     ("runs", "ladder", "limits", "ed")),
+    ("closed forms only: the limits m3 > K_B/K_D and m2 < K_A/K_D left out", replace(C0, zone_limits=False), ("limits",)),
+    ("run J's calculated raffinate purity read as 100.0 %", replace(C0, PR_J=100.0), ("runs",)),
     ("closed forms only: theta^F of the feed zone from the exchanged feed", replace(C0, feed_theta_swap=True),
      ("runs", "ladder", "ed")),
     ("K_A of the Table 2 system read as 1.96", replace(C0, KA=1.96), ("runs",)),
@@ -741,12 +787,12 @@ print(f"\nrun time (here {time.time() - T_START:.1f} s; " + ", ".join(f"{k} {v:.
 
 # %% [markdown]
 # **What the page does not claim.** That Table 3 is wrong or not reproducible: for its calculated purities below 100 %,
-# the closed-form corner ranges overlap the printed rounding intervals value by value. That the paper prints the purities outside the region or how Table 3 was calculated: the
-# closed forms are the page's derivation. That any model here reproduces the experimental purities. That run J
-# lies outside the region: the printed digits leave it undecided. That Fig. 11 is a box, disk or shift erosion.
+# the closed-form corner ranges overlap the printed rounding intervals value by value. That the closed forms are absent
+# from Storti et al. (1989), to which the paper refers for the calculation outside the region (p. 481): that paper was
+# not read. That any model here reproduces the experimental purities. That Fig. 11 is a box, disk or shift erosion.
 # That more stages or dispersion raise purity in general. Anything about port switching: the page solves the true
 # moving bed, and the SMB equivalence is the paper's Eq. 82. Anything about Langmuir isotherms or an inert desorbent.
-# Which xylene is A: the paper implies p-xylene (ledger X6) and does not write it as such.
+# Which xylene is A: the paper implies p-xylene and does not write it as such.
 
 # %% [markdown]
 # ## What pymrm adds
@@ -759,19 +805,24 @@ print(f"\nrun time (here {time.time() - T_START:.1f} s; " + ", ".join(f"{k} {v:.
 # route independent of the closed forms, measures its own convergence (`observed_orders`), and finds, by root
 # finding on the staged purity (`find_roots`), where the staged 99 % purity edges lie and how far they are from the
 # equilibrium-theory 99 % edges at three stage counts per section. The staged model is a CHOSEN cascade of equilibrium stages, not the paper's model.
+# Treating the unit as a sequence of stages is older than the paper, which names Ruthven (1984) and Ching et al.
+# (1985) for it (p. 472).
 
 # %% [markdown]
 # ## Reuse
 #
 # - `model.StagedTMB(N, (K_A, K_B, K_D))` with `.solve(m, y_F, z0)`: a four-section true moving bed for any
 #   stoichiometric isotherm whose `theta` and Jacobian you supply in `model.theta`, with all $m_j > 0$ (the fluid
-#   operator is upwind for unit velocity scaled by $m_j$; `solve` raises otherwise); replace the node rows for
-#   other port layouts.
+#   operator is upwind for unit velocity scaled by $m_j$; `solve` raises otherwise). Start on 20 stages from
+#   `z0 = tmb.initial(y_F)` with `bounds=(0, 1)`, then double $N$ and start each finer solve from
+#   `tmb.refine_from(z, N_coarse)`: a cold start without bounds, or directly on many stages, can fail to converge.
+#   Replace the node rows for other port layouts.
 # - `model.conds`, `model.explicit_inside`, `model.vertices`: the implicit and explicit region of any
 #   constant-selectivity system with a desorbent of intermediate strength.
-# - `model.et_purities`: the page's closed-form purities in the RB, QA and feed zones, and 100 % purities inside the
-#   separation region. It raises at unhandled points and when sections 1 or 4 do not regenerate.
-# - Related: `J1.9` (Rhee's multicomponent chromatography), `J1.11` (an
+# - `model.et_purities`: the page's closed-form purities in the RB zone ($m_3 > K_B/K_D$), the QA zone ($m_2 < K_A/K_D$)
+#   and the feed zone, and 100 % purities inside the separation region. It raises between the zones, beyond the two
+#   limits and when sections 1 or 4 do not regenerate.
+# - Related: `I1.10` (the port switching of a simulated moving bed), `J1.9` (Rhee's multicomponent chromatography), `J1.11` (an
 #   equilibrium-theory boundary of a PSA cycle checked by a model), `J1.10` and `A2.4` (stages against
 #   dispersion), `J1.1` (Eq. 8 is the saturated limit of competitive Langmuir).
 
