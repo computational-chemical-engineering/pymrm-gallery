@@ -105,6 +105,27 @@ HALF_UNITS = dict(l_m=5e-4, l_d=5e-4, l_a=5e-5, l_c=5e-5, kappa=5e-3, c_f=5e-5, 
 
 
 # --------------------------------------------------------------------------- cathode gas diffuser
+def henry_oxygen(T):
+    """Henry constant of oxygen in the membrane, Eq. 30 (p. 2482), atm cm3/mol; ``T`` in K."""
+    return float(np.exp(-666 / T + 14.1))
+
+
+def open_circuit(T, p_H2, p_O2):
+    """Thermodynamic open-circuit potential, Eq. 27 (p. 2481), V; dry inlet partial pressures in atm."""
+    return float(1.23 - 0.9e-3 * (T - 298) + 2.3 * R * T / (4 * F) * np.log10(p_H2 ** 2 * p_O2))
+
+
+def nafion_95(K_O=None, **changes):
+    """The 95 C Nafion 117 cell of Table II and Fig. 12: pure oxygen at 5 atm, hydrogen at 4 atm.
+
+    ``K_O`` defaults to Eq. 30, which the table contradicts at 95 C (it prints 8.1e6). ``T`` = 368 K is CHOSEN
+    for the printed 95 C; the inputs that Tables I and III give for the base case only are kept."""
+    T, p_w, p_minus = 368.0, 0.784, 4.0
+    values = dict(T=T, p_w=p_w, p_minus=p_minus, n2_o2=0.0, U=open_circuit(T, p_minus - p_w, BASE.p_plus - p_w),
+                  kappa=0.21, D_O=1.69e-6, D_H=3.48e-6, mu=2.99e-3, K_O=henry_oxygen(T) if K_O is None else K_O)
+    return replace(BASE, **{**values, **changes})
+
+
 class CathodeGas:
     """Nitrogen, oxygen and vapour in the cathode diffuser: Eqs. 5, 6, 20 to 23 and Fig. 2, integrated.
 
@@ -143,6 +164,9 @@ class CathodeGas:
 
     def at(self, J):
         """State at ``J``: x_N2 and oxygen at the layer, vapour flux there and its mean over the diffuser."""
+        if self.x_L == 0:                                                 # pure oxygen (n2_o2 = 0): uniform gas
+            vap = self.vapour(0.0)
+            return dict(x_n=0.0, vap=vap, vap_mean=vap, c_O_sat=self.A * self.P.p_plus / self.P.K_O)
         nu = J * self.nu_per_J()
         if nu >= self.nu_lim():
             raise ValueError(f"J = {J} A/cm2 is above the oxygen limiting current")
@@ -496,7 +520,7 @@ class FuelCell:
         va_, vm_ = drop(P.l_a, ta, q[0], P.eps_m), drop(P.l_m, 1.0, q[na], 1.0)
         vc_ = drop(P.l_c, tc, mean(q[-nc - 1:], self.dx[-nc:]), P.eps_m)
         v_el = 2 * J * P.l_d / P.sigma
-        V = P.U + phi_out - v_el                                         # the page's own sum, not printed
+        V = P.U + phi_out - v_el                                         # Eqs. 63 and 64 of the 1991 paper, extended
         no_flux = {"a": 1, "b": 0, "d": 0}
         psi0 = float(compute_boundary_values(lay.view(u, "psi"), self.x_f, bc=(no_flux, no_flux))[0].ravel()[0])
         eta_a = -(psi0 - self.gp * p0) / self.f                          # phi_s = 0 at the outer anode face
@@ -811,6 +835,21 @@ def thickness_for_full(P=BASE, cost=0.10):
                                  n_scan=4, xtol=1e-5) for k in base}
 
 
+def hand_formula(P=BASE, layer=None, currents=J_PLAN):
+    """``closed_form`` with each layer as ``layer`` cm of membrane (default l_c/eps_m) minus the full model: smallest and
+    largest difference of the three velocities over ``currents``, 1e-5 cm/s, and the part of v_m at 0.4 A/cm2, %."""
+    layer = equivalent(P) if layer is None else layer
+    off = [1e5 * (closed_form(J, P, layer, layer)[k] - full(J, P)[k]) for J in currents for k in ("va", "vm", "vc")]
+    return {"hand_offset_min": min(off), "hand_offset_max": max(off),
+            "hand_vm_percent": 100 * (closed_form(0.4, P, layer, layer)["vm"] / full(0.4, P)["vm"] - 1)}
+
+
+def nafion_95_potential(K_O=None, J=0.4):
+    """Cell potential (V) of the 95 C Nafion 117 cell on oxygen, and the oxygen Henry constant used (default: Eq. 30)."""
+    P = nafion_95(K_O)
+    return {"n95_K_O": P.K_O, "n95_V": full(J, P)["V"]}
+
+
 def balances(P=BASE, J=0.4, water_per_electron=0.5, tight=1e-10):
     """Water, charge, hydrogen and oxygen over the cell from the face fluxes: largest relative gap (identities),
     at the page's Newton tolerance and at ``tight``."""
@@ -852,7 +891,8 @@ def table_values(P=BASE):
     w = lambda s, J: 1 + s["va"] / (0.5 * J / F / P.rho)                 # noqa: E731
     z = lambda fun: 1e3 * root(lambda J: fun(J)["ratio"] + 1.3, 0.05, 0.2, n_scan=5)  # noqa: E731
     flat = replace(P, p_plus=P.p_minus)
-    return {"t_drag": P.eps_w * F * P.rho * P.a / P.kappa / (1 + P.beta),
+    gas = CathodeGas(P)                                                  # last two terms of Eq. 25, per four electrons
+    return {"t_eq25_net": 4 * gas.vapour(gas.x_L) - gas.x_w / gas.A, "t_drag": P.eps_w * F * P.rho * P.a / P.kappa / (1 + P.beta),
             "t_ratio_full": full(0.6, flat)["ratio"],
             "t_share_a11": 100 * w(closed_form(0.4, P), 0.4), "t_share_full": 100 * full(0.4, P)["share"],
             "t_back_a11": closed_form(0.6, P)["p3"] - P.p_plus, "t_back_full": full(0.6, P)["p3"] - P.p_plus,

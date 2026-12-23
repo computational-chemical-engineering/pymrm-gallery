@@ -36,3 +36,11 @@ def test_explicit_formula():
 def test_stored_claim():
     """A stored claim: the upper edge of Eq. A-11."""
     assert abs(1e3 * M.closed_edges()["hi"] / load_claims(PAGE)["edge_a11_hi"] - 1) < 1e-9
+
+
+def test_pure_oxygen():
+    """``n2_o2 = 0`` is the limit of a small nitrogen ratio, in the closed form and in the full model; stored claim."""
+    pure, trace = M.nafion_95(), M.nafion_95(n2_o2=1e-9)
+    assert abs(M.explicit(0.4, pure)["vm"] / M.explicit(0.4, trace)["vm"] - 1) < 1e-7
+    assert abs(M.full(0.4, pure)["V"] - M.full(0.4, trace)["V"]) < 1e-8
+    assert abs(M.full(0.4, pure)["V"] / load_claims(PAGE)["n95_V"] - 1) < 1e-5

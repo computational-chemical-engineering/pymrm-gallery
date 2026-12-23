@@ -8922,9 +8922,9 @@ models:
     description: >
       The polymer-electrolyte fuel cell of Bernardi and Verbrugge with a saturated membrane, where water is driven
       by pressure and by the potential gradient. The page solves the printed model with its two catalyst layers and tests
-      the paper's explicit formula for the water velocity, which treats these layers as interfaces. It measures how far
-      the layers move the range of current that needs no external water, shows that the water flux is independent of the rate constants and the oxygen order to a fraction 0.0000093 <!-- claim: c13_change -->
-      while both gases are used up inside their layers, and gives the equivalent membrane thickness with which the formula follows the full model to within a fraction 0.0040 <!-- claim: c11_worst --> at the base case.
+      the paper's explicit formula for the water velocity, which treats these layers as interfaces. In the base case the layers move the
+      range of current that needs no external water from 193 <!-- claim: edge_a11_lo --> to 564 <!-- claim: edge_a11_hi --> mA/cm² (formula, one sign corrected) to 166 <!-- claim: edge_full_lo --> to 417 <!-- claim: edge_full_hi --> mA/cm². The page shows that the water flux is independent of the rate constants and the oxygen order to a fraction 0.0000093 <!-- claim: c13_change -->
+      while both gases are used up inside their layers, and gives the equivalent membrane thickness with which the formula gives the three reversal currents of the full model to within a fraction 0.0040 <!-- claim: c11_worst --> at the base case.
     section: J
     status: published
     page: pages/J3.7-bernardi-verbrugge-water-flux/
@@ -8948,8 +8948,8 @@ models:
     data: {tier: 6, method: digitised, status: partial, note: "Figs. 3, 4, 8 and 9 (model curves of the paper) digitised by the planner"}
     note: >
       Read in full from the page images (300 ppi). All base-case inputs are printed; the membrane permeability and the cathode
-      exchange current are fits of the authors. Eq. A-11 is used with one sign corrected. The equation for the
-      cell potential is not printed and is the page's own sum.
+      exchange current are fits of the authors. Eq. A-11 is used with one sign corrected. The 1992 paper prints no equation for the
+      cell potential; the page extends Eqs. 63 and 64 of the 1991 paper.
     related: [J3.6, J3.4, J3.1, J3.17, B1.3]
 
   - id: J3.8
