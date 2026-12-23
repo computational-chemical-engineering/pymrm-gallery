@@ -1427,3 +1427,11 @@
   metric: dense_025_D010_eq4_miss
   date: 2026-12-23
   reason: "the distance of the 0.10 m, eps_s 0.25 group of Fig. 7 from eq. 4 was set beside the gap between the 0.10 m and 0.38 m columns as a scale, but it does not scale that gap: the interpolated 0.38 m mean lies inside the 0.10 m stack there; replaced by the claims dense_D038_interp_es025 and dense_D038_interp_inside_es025"
+- page: C2.3
+  metric: r3_fail_cold_near_eq_total
+  date: 2026-12-23
+  reason: "the region is redefined: near equilibrium is now 730 K or below and 60 % of the equilibrium conversion or more on the whole page (it was 700 K and 50 %, beside a second box in the opening), so the count moves from 59 to 65"
+- page: C2.3
+  metric: r3_fail_elsewhere_total
+  date: 2026-12-23
+  reason: "follows from the one near-equilibrium region: the six failures counted elsewhere lie in it, so the count moves from 6 to 0"
