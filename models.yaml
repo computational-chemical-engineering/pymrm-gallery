@@ -4426,11 +4426,11 @@ models:
     slug: yates-satterfield-fischer-tropsch
     title: "Fischer-Tropsch on cobalt: the Yates-Satterfield rate law"
     description: >
-      The cobalt Fischer-Tropsch rate law most slurry-reactor models use, with
-      its Table V parameters at 220 and 240 C, tested against the apparent
-      activation energy the paper reports, using the parameter covariance
-      recovered from the paper's own experimental design; then put in the
-      paper's CSTR and an ideal plug-flow reactor with pymrm.
+      A widely used cobalt Fischer-Tropsch rate law. Its fitted parameters at
+      220 and 240 C carry an apparent activation energy of 133 to 159 kJ/mol,
+      not the 92.7 and 94.5 kJ/mol the paper quotes, and the rates the paper
+      measured side with the parameters. The law is then put in the paper's
+      CSTR and an ideal plug-flow reactor with pymrm.
     section: C
     status: published
     tier: T1
@@ -4456,9 +4456,10 @@ models:
       92.7 and 94.5 kJ/mol", p. 172), which Table V reaches only below every
       measured P_CO; against Table V's own standard error (a-b covariance
       recovered from the design of Figures 1 and 2) the smallest one-sample z
-      is 9.56 <!-- claim: r3_z_945 -->, and 3.00 <!-- claim: r3_z_945_pair -->
-      when the scatter of the one measured rate pair behind a quoted value is
-      counted.
+      is 9.56 <!-- claim: r3_z_945 -->. The measured rates of Figure 8 decide
+      against the quoted values: at the state of Table II 94.5 kJ/mol needs at
+      least 0.242 <!-- claim: r4_R220_needed_lo --> mmol/(min g) at 220 C, and
+      the largest rate measured there is 0.225 <!-- claim: r4_fig8_max_220 -->.
     page: pages/C2.7-yates-satterfield-fischer-tropsch/
     related: [F2.3, C1.1, C2.13, C2.1]
 

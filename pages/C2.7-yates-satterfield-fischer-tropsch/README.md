@@ -3,9 +3,20 @@
 Yates and Satterfield (1991), *Energy & Fuels* 5, 168-173,
 doi:10.1021/ef00025a029.
 
-The cobalt Fischer-Tropsch rate law -R = a P_H2 P_CO/(1 + b P_CO)^2 (eq. 16),
-fitted in a slurry CSTR at 220 and 240 C (Table V), which slurry-reactor models
-take as given (`F2.3`). The page
+**Use the rate law with its fitted parameters at 220 and 240 °C, and do not move its rate
+between the two with the 92.7 or 94.5 kJ/mol that the paper quotes. At the CO partial
+pressures measured at both temperatures (0.145 <!-- claim: r3_common_lo --> to
+0.515 <!-- claim: r3_common_hi --> MPa) the parameters carry an apparent activation energy of
+133 <!-- claim: r3_band_lo --> to 159 <!-- claim: r3_band_hi --> kJ/mol. The paper's plot of
+measured rates sides with them: at the 240 °C state that was run four times, 94.5 kJ/mol
+needs a rate of 0.242 <!-- claim: r4_R220_needed_lo --> to
+0.283 <!-- claim: r4_R220_needed_hi --> mmol/(min g) at 220 °C, and the largest of the 17
+rates measured there is 0.225 <!-- claim: r4_fig8_max_220 -->. That is a bound at one state,
+not a new activation energy. The rate counts moles of H2 plus CO, so CO alone is consumed
+at about one third of it.**
+
+The rate law is -R = a P_H2 P_CO/(1 + b P_CO)^2 (eq. 16), fitted in a slurry CSTR at 220
+and 240 °C (Table V); slurry-reactor models take it as given (`F2.3`). The page
 
 - digitises the experimental design (Figures 1 and 2): the partial pressures are
   correlated (r = 0.797 <!-- claim: r1_r_220 --> and 0.773 <!-- claim: r1_r_240 -->, from
@@ -24,12 +35,17 @@ take as given (`F2.3`). The page
   (p. 172), values Table V reaches only at
   P_CO 0.0420 <!-- claim: r3_root_927 --> and 0.0444 <!-- claim: r3_root_945 -->
   MPa, below every run. Against Table V's own standard error (a-b covariance from the
-  design) the smallest one-sample z is 9.56 <!-- claim: r3_z_945 -->; counting the
-  scatter of the one measured rate pair behind a quoted value,
-  3.00 <!-- claim: r3_z_945_pair --> (2.54 <!-- claim: r3_z_945_pair_tab4 -->
-  with Table IV's scatter); without the covariance, 0.90 <!-- claim: r3_z_945_rho0 -->.
-  Which of Table V and the quoted values is wrong the paper does not let one say;
-- checks Table V against Figure 8, Table II and Table IV;
+  design) the smallest one-sample z is 9.56 <!-- claim: r3_z_945 -->; without the
+  covariance, 0.90 <!-- claim: r3_z_945_rho0 -->. A single pair of runs scatters more, so z
+  does not settle which of the two is at odds with the data;
+- reads Figure 8, which plots the measured rate (x axis) against the prediction of eq. 16
+  (y axis), and settles it: at Table II's state the measured rates bound the apparent
+  activation energy from below, at 102 <!-- claim: r4_E_bound_lo --> kJ/mol from the lowest of
+  the four 240 °C rates and 121 <!-- claim: r4_E_bound_near --> kJ/mol with the 220 °C runs
+  nearest that state. The quoted values, not Table V, are at odds with the plotted rates;
+- compares the three runs at 230 °C with the authors' prediction: they lie
+  17 % <!-- claim: r4_fig8_230_lo --> to 29 % <!-- claim: r4_fig8_230_hi --> below it;
+- checks Table V against Table II and Table IV;
 - puts eq. 16 in the paper's CSTR and an ideal plug-flow reactor with pymrm
   (CO conversion 0.2048 <!-- claim: r6_cstr_X --> and
   0.2093 <!-- claim: r6_pfr_X --> at the Table II feed).
@@ -46,5 +62,11 @@ paper and is not covered.
 - `extract_figures.py`: regenerates the digitised CSVs from a local copy of the
   PDF (not in the repository).
 - `data/`: the printed numbers, the digitised design of Figures 1 and 2, the
-  parity plot of Figure 8 and the check values, each with a `.meta.yaml`
+  parity plot of Figure 8, its 230 °C runs and clump edge, and the check values, each with a `.meta.yaml`
   provenance sidecar.
+
+## Corrections
+
+- 2026-12-22: stated that the paper does not let one say which of Table V and the quoted
+  activation energies is wrong. It does: Figure 8 plots the measured rates, and at Table II's
+  state the quoted 94.5 kJ/mol needs a higher rate at 220 °C than any measured there.

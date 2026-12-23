@@ -26,6 +26,7 @@ datasets:
   - yates-satterfield-1991-printed-numbers.csv
   - yates-satterfield-1991-fig1-fig2-design.csv
   - yates-satterfield-1991-fig8-parity.csv
+  - yates-satterfield-1991-fig8-reads.csv
   - check_values.csv
   - "F2.3-slurry-bubble-column-ft/model.py PARAMS (imported, not a dataset)"
 
@@ -64,19 +65,25 @@ agreement: >
   2.50 <!-- claim: r3_lowest_over_root_945 --> times below the lowest measured
   P_CO. With the a-b covariance recovered from the design, the smallest
   one-sample z is 9.56 <!-- claim: r3_z_945 --> (standard error 4.03
-  <!-- claim: r3_sdE_at_min --> kJ/mol); counting the scatter of the one
-  measured rate pair behind a quoted value, 3.00 <!-- claim: r3_z_945_pair -->
-  (2.54 <!-- claim: r3_z_945_pair_tab4 --> with Table IV's scatter); without
+  <!-- claim: r3_sdE_at_min --> kJ/mol); without
   the correlation it would be 0.90 <!-- claim: r3_z_945_rho0 -->. The design
   reproduces the ratio of the printed 240 C standard errors, but implies a standard error of a at 220 C of 14.7
   <!-- claim: r2_sd_a220_design -->, a factor 10.6 <!-- claim: r2_factor_220 -->
-  above the printed one. Figure 8 agrees
-  with Table V at 240 C.
+  above the printed one. Figure 8
+  agrees with Table V at 240 C, and its measured rates decide against the quoted
+  values: at the state of Table II 94.5 kJ/mol needs 0.242
+  <!-- claim: r4_R220_needed_lo --> to 0.283 <!-- claim: r4_R220_needed_hi -->
+  mmol/(min g) at 220 C, and the largest rate measured there is 0.225
+  <!-- claim: r4_fig8_max_220 -->. This is a bound at one state, not a fitted
+  activation energy.
 
 caveats: >
   The rate data are not printed, so nothing is refitted; the covariance comes
   from the digitised design, with one run at 240 C hidden under another
-  marker. The page does not say whether Table V or the two rate pairs
-  behind the quoted activation energies are in error. The plug-flow reactor is
+  marker. The rates measured at 220 C (Figure 8) are too low for the quoted
+  activation energies at the state of Table II; how the paper obtained them is
+  not stated. The rate counts moles of H2 plus CO. At 230 C the three measured
+  rates lie 17 % <!-- claim: r4_fig8_230_lo --> to 29 %
+  <!-- claim: r4_fig8_230_hi --> below the authors' prediction. The plug-flow reactor is
   ideal and isothermal (no pore diffusion or heat removal). Standard
   conditions of the feed are not defined in the paper (0 C taken).
