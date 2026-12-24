@@ -498,6 +498,36 @@
       "rtol": 0.001,
       "note": "K, the same, largest"
     },
+    "cath10_min": {
+      "kind": "value",
+      "value": 1.3758972431410825,
+      "rtol": 0.001,
+      "note": "K, cathode heat -+10 %, least of four definitions"
+    },
+    "cath10_max": {
+      "kind": "value",
+      "value": 1.9114088722815552,
+      "rtol": 0.001,
+      "note": "K, the same, largest"
+    },
+    "cp10_min": {
+      "kind": "value",
+      "value": 0.31315934090670794,
+      "rtol": 0.001,
+      "note": "K, heat capacity of the cell -+10 %, least of four definitions"
+    },
+    "cp10_max": {
+      "kind": "value",
+      "value": 0.8807138649175386,
+      "rtol": 0.001,
+      "note": "K, the same, largest"
+    },
+    "kim_delay_155": {
+      "kind": "value",
+      "value": 3.8164696181922935,
+      "rtol": 0.005,
+      "note": "min, later peak in a 155 degC oven with the cathode constants of Kim et al."
+    },
     "li10_max": {
       "kind": "value",
       "value": 0.44622898408962897,
@@ -773,6 +803,18 @@
     "li10_max": [
       "cathode rate and lithium heat -+1 % instead of 10 %"
     ],
+    "cath10_min": [
+      "cathode rate and lithium heat -+1 % instead of 10 %"
+    ],
+    "cath10_max": [
+      "cathode rate and lithium heat -+1 % instead of 10 %"
+    ],
+    "cp10_min": [
+      "cathode rate and lithium heat -+1 % instead of 10 %"
+    ],
+    "cp10_max": [
+      "cathode rate and lithium heat -+1 % instead of 10 %"
+    ],
     "li_peak_155": [
       "cathode rate 10 % higher, uniform cell at 155 degC"
     ],
@@ -789,6 +831,9 @@
       "Kim's activation energy, rate matched at 150 degC"
     ],
     "c16_kim_max": [
+      "Kim's constants with 0.005 eV more"
+    ],
+    "kim_delay_155": [
       "Kim's constants with 0.005 eV more"
     ],
     "c17_h_down": [
