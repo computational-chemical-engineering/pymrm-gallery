@@ -1244,15 +1244,14 @@ cases:
   name: Ammonia decomposition kinetics, Chellappa, Fischer & Thomson (Ni-Pt); Di Carlo et al. (commercial Ru)
   technology: Ammonia cracking for H2 supply
   basis: both
-  evidence: 433 citations (Chellappa, Temkin-Pyzhev form, the most used NH3-cracking rate law); Di Carlo 2014 (165
+  evidence: 433 citations (Chellappa, first order in ammonia); Di Carlo 2014 (165
     cit.) gives pressure-dependent data on commercial Ru/Al2O3.
-  reproduce: Temkin-Pyzhev rate with H2 inhibition in an integral PFR; conversion vs T at several pressures; show
-    H2 inhibition by pressure.
+  reproduce: First-order rate of Chellappa et al. in a plug-flow reactor with and without the expansion of the gas (their
+    Table 3); the Temkin-Pyzhev law of Di Carlo et al. in the same reactor.
   data: figures
   structures:
-  - S1
   - S2
-  tier: T2
+  tier: T1
   priority: P1
   overlaps: 'C2.3 Temkin-Pyzhev ammonia synthesis (same rate law, reverse direction): build as companion.'
   pre2000: false
