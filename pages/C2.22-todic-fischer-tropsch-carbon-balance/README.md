@@ -5,7 +5,7 @@ Todic and co-workers fitted a rate model of Fischer-Tropsch synthesis on a cobal
 - **Structures:** `S11` (balance over the carbon number)
 - **Reference:** B. Todic, T. Bhatelia, G. F. Froment, W. Ma, G. Jacobs, B. H. Davis and D. B. Bukur, Ind. Eng. Chem. Res. 52(2), 669-679 (2013), doi `10.1021/ie3028312`, and its Supporting Information. The papers cited there (Botes; Shi and Davis; Masuku et al.) were not consulted. The sum over all chains, the tail formula (the Anderson-Schulz-Flory tail at the limiting growth probability) and the tank balance are worked out on this page. A search for a published correction on 2026-12-24 (Crossref by DOI, one web search) found none.
 - **Data:** Tables S1 (24 conditions) and S4 (constants) of the Supporting Information, transcribed (tier 3); Figs. 5a, 5b, 6 and 7, DIGITISED (tier 4), as cross-checks; formation enthalpies from the NIST WebBook; independent check values. Each file has a provenance sidecar.
-- **Status:** planned in `models.yaml` (set to published at publication)
+- **Status:** published in `models.yaml`
 - **Runtime:** see `meta.yaml` `runtime_seconds`
 
 ## Finding

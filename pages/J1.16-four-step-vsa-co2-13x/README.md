@@ -5,7 +5,7 @@ Haghpanah et al. (2013) optimised a four-step vacuum swing cycle that captures C
 - **Structures:** `S4`, `S5`, `S7` (transient column, sharp fronts, gas and adsorbed phase coupled)
 - **Reference:** R. Haghpanah, A. Majumder, R. Nilam, A. Rajendran, S. Farooq, I. A. Karimi and M. Amanullah, Ind. Eng. Chem. Res. 52(11), 4249-4265 (2013), doi `10.1021/ie302658y`. Second sources: S. Krishnamurthy et al., AIChE J. 60(5), 1830-1842 (2014), doi `10.1002/aic.14435` (pilot plant); B. J. Maring and P. A. Webley, Int. J. Greenhouse Gas Control 15, 16-31 (2013), doi `10.1016/j.ijggc.2013.01.009` (the recommendation not to compress), with its corrigendum, 29, 279-280 (2014), doi `10.1016/j.ijggc.2014.08.005` (specific work in three figures, not used here); R. Haghpanah et al., AIChE J. 59(12), 4735-4748 (2013), doi `10.1002/aic.14192` (one number).
 - **Data:** Tables 4 and 6 of the 2013 paper and Table 2 of the pilot-plant paper (tier 2); points read from three figures, DIGITISED (tier 4); three files of runs made offline for the page; independent check values. Each file has a provenance sidecar.
-- **Status:** planned in `models.yaml` (set to published at publication)
+- **Status:** published in `models.yaml`
 - **Runtime:** see `meta.yaml` `runtime_seconds`
 
 ## Finding

@@ -5,7 +5,7 @@ Lopes et al. (2009) measured the isotherms of five gases on the activated carbon
 - **Structures:** `S4` (transient column), `S5` (sharp fronts), `S7` (gas and adsorbed phase in one system)
 - **References:** F. V. S. Lopes, C. A. Grande, A. M. Ribeiro, E. L. G. Oliveira, J. M. Loureiro and A. E. Rodrigues, Ind. Eng. Chem. Res. 48, 3978-3990 (2009), doi `10.1021/ie801132t` (journal page = PDF page + 3977); F. V. S. Lopes, C. A. Grande and A. E. Rodrigues, Chem. Eng. Sci. 66, 303-317 (2011), doi `10.1016/j.ces.2010.10.034` (journal page = PDF page + 302)
 - **Data:** pure isotherms, the CO and CO₂ outlets and the thermocouple peaks of run 4, the loadings and the gas temperature at the bed inlet, all DIGITISED (tier 4); independent check values. Each file has a provenance sidecar.
-- **Status:** planned in `models.yaml` (set to published at publication)
+- **Status:** published in `models.yaml`
 - **Runtime:** see `meta.yaml` `runtime_seconds`
 
 ## Finding
