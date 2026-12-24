@@ -1,0 +1,673 @@
+{
+  "page": "J3.20",
+  "format": 2,
+  "env": {
+    "pymrm": "3.4.1",
+    "numpy": "2.5.4",
+    "scipy": "1.18.1",
+    "openblas_coretype": "Haswell",
+    "threads": "1"
+  },
+  "metrics": {
+    "c1_tdf": {
+      "kind": "bound",
+      "value": 1.9911963273021875,
+      "min": 1.9,
+      "max": 2.1,
+      "basis": "chosen",
+      "note": "Nyman TDF at 1 M with the sign of Fig. 9"
+    },
+    "c2_factor_1M": {
+      "kind": "bound",
+      "value": 2.35938778421035,
+      "min": 2.1,
+      "basis": "chosen",
+      "note": "TDF c_tot/c_0 at 1 M, c_tot = c_0 + 2c"
+    },
+    "c2_factor_alt": {
+      "kind": "bound",
+      "value": 2.1752920557562687,
+      "min": 2.1,
+      "basis": "chosen",
+      "note": "the same with c_tot = c_0 + c"
+    },
+    "c2_factor_2M": {
+      "kind": "value",
+      "value": 4.876474733301535,
+      "rtol": 1e-06
+    },
+    "c3_order_min": {
+      "kind": "bound",
+      "value": 1.9686366512054927,
+      "min": 1.7,
+      "max": 2.2,
+      "basis": "theory",
+      "note": "second order; self-convergence, three cells"
+    },
+    "c3_order_max": {
+      "kind": "bound",
+      "value": 1.9933476237794685,
+      "min": 1.7,
+      "max": 2.2,
+      "basis": "theory",
+      "note": "the same, largest"
+    },
+    "c3_rich_gap": {
+      "kind": "bound",
+      "value": 3.5875944659480297e-08,
+      "max": 0.0005,
+      "basis": "chosen",
+      "note": "limit of U(T_I) against the scipy check rows"
+    },
+    "c3_grid_error": {
+      "kind": "bound",
+      "value": 0.00010424006876519343,
+      "max": 0.0002,
+      "basis": "chosen",
+      "note": "U(T_I) on the grid of the results"
+    },
+    "c3_b_error": {
+      "kind": "bound",
+      "value": 0.0004212324924759425,
+      "max": 0.001,
+      "basis": "chosen",
+      "note": "b on the grid of the results"
+    },
+    "c4_anode_gap": {
+      "kind": "bound",
+      "value": 8.719711808158337e-06,
+      "max": 0.0001,
+      "basis": "chosen",
+      "note": "M; long pulse against quadrature"
+    },
+    "c4_cathode_gap": {
+      "kind": "bound",
+      "value": 5.21553986765344e-06,
+      "max": 0.0001,
+      "basis": "chosen",
+      "note": "M; long pulse against quadrature"
+    },
+    "c5_D_error": {
+      "kind": "bound",
+      "value": 0.002078893546260341,
+      "max": 0.005,
+      "basis": "chosen",
+      "note": "D from Eq. 3 over the input, 36 conditions"
+    },
+    "c6_gap": {
+      "kind": "bound",
+      "value": 0.01707298286906056,
+      "max": 0.03,
+      "basis": "chosen",
+      "note": "b ratio against the closed form, 36 conditions"
+    },
+    "c7_t_DMC": {
+      "kind": "value",
+      "value": 0.3264369181981709,
+      "rtol": 0.001
+    },
+    "c7_t_EMC": {
+      "kind": "value",
+      "value": 0.28191559848809433,
+      "rtol": 0.001
+    },
+    "c7_fall_DMC": {
+      "kind": "value",
+      "value": 0.19384308180182908,
+      "rtol": 0.001
+    },
+    "c7_reported_DMC": {
+      "kind": "value",
+      "value": 0.5202799724283209,
+      "rtol": 0.001
+    },
+    "c7_fall_least": {
+      "kind": "bound",
+      "value": 0.12168330209040296,
+      "min": 0.1,
+      "basis": "chosen",
+      "note": "18 corners: two solvents, window centre 0.10 to 0.25, D within 15 %"
+    },
+    "c7_short_shift": {
+      "kind": "bound",
+      "value": 0.0005483031721079668,
+      "max": 0.002,
+      "basis": "chosen",
+      "note": "2 min pulse, both solvents"
+    },
+    "c7_middle_shift": {
+      "kind": "value",
+      "value": 0.027533113741920356,
+      "rtol": 0.01
+    },
+    "c8_ratio_max": {
+      "kind": "bound",
+      "value": 0.375942692192357,
+      "max": 0.5,
+      "basis": "chosen",
+      "note": "rise of TDF with the pulse length taken out over the printed one, 0 to 50 C"
+    },
+    "c8_count": {
+      "kind": "exact",
+      "value": 6,
+      "margin": 0.12405730780764301,
+      "min_margin": 0.05,
+      "note": "of 6 cases with the rise at least halved"
+    },
+    "c10_t": {
+      "kind": "bound",
+      "value": 0.33240073311385976,
+      "min": 0.3,
+      "max": 0.35,
+      "basis": "chosen",
+      "note": "printed example a = 1.43, b = 0.75"
+    },
+    "c10_tdf": {
+      "kind": "value",
+      "value": 2.1420035505279964,
+      "rtol": 0.0001
+    },
+    "c11_count": {
+      "kind": "exact",
+      "value": 20,
+      "margin": 0.007194148596763594,
+      "min_margin": 0.001,
+      "note": "of 126 grid points with Fo < 1/16"
+    },
+    "c12_spread": {
+      "kind": "bound",
+      "value": 0.02298970352944263,
+      "max": 0.04,
+      "basis": "chosen",
+      "note": "t+ at 0.1 M EC:DMC, 10 to 50 C; strongly nonlinear"
+    },
+    "c12_spread_reported": {
+      "kind": "value",
+      "value": 0.17991879999999993,
+      "rtol": 1e-06
+    },
+    "c12_c_low": {
+      "kind": "value",
+      "value": 0.02136439493783374,
+      "rtol": 0.01
+    },
+    "c12_c_high": {
+      "kind": "value",
+      "value": 0.1838826167877079,
+      "rtol": 0.01
+    },
+    "c13_gap_direct": {
+      "kind": "bound",
+      "value": 0.002476774878442334,
+      "max": 0.005,
+      "basis": "chosen",
+      "note": "DIGITISED Fig. 7, 9 points, U at T_I"
+    },
+    "c13_gap_window": {
+      "kind": "bound",
+      "value": 0.0037978504348914477,
+      "max": 0.005,
+      "basis": "chosen",
+      "note": "the same with the window"
+    },
+    "c13_second_route": {
+      "kind": "bound",
+      "value": 0.0001028000455062239,
+      "max": 0.001,
+      "basis": "chosen",
+      "note": "another code, 6 points, 4 digits"
+    },
+    "c13_dev_500": {
+      "kind": "value",
+      "value": 0.030914512030920882,
+      "rtol": 0.01
+    },
+    "c13_dev_500_2019": {
+      "kind": "value",
+      "value": 0.05540104422022618,
+      "rtol": 0.01
+    },
+    "c13_t_3000_2019": {
+      "kind": "value",
+      "value": 0.7378297047098855,
+      "rtol": 0.001
+    },
+    "c14_Fo_DMC_50": {
+      "kind": "value",
+      "value": 0.39092329469042314,
+      "rtol": 1e-06
+    },
+    "c14_Fo_DMC_20": {
+      "kind": "value",
+      "value": 0.19152542105770873,
+      "rtol": 1e-06
+    },
+    "c14_Fo_2017_used": {
+      "kind": "value",
+      "value": 0.09342735540172963,
+      "rtol": 1e-06
+    },
+    "c14_Fo_2017_left": {
+      "kind": "value",
+      "value": 0.2491396144046123,
+      "rtol": 1e-06
+    },
+    "c15_shape_022": {
+      "kind": "value",
+      "value": 1.567500817708011,
+      "rtol": 0.0001
+    },
+    "c15_shape_cell": {
+      "kind": "bound",
+      "value": 1.3651404443170931,
+      "min": 1.25,
+      "basis": "chosen",
+      "note": "s-shape of the simulated trace, 1 M EC:DMC 50 C; the 3000 s pulse without it: below 1.2"
+    },
+    "c16_t_20": {
+      "kind": "value",
+      "value": 0.19365790760766521,
+      "rtol": 0.001
+    },
+    "c16_t_30": {
+      "kind": "value",
+      "value": 0.26643485286113533,
+      "rtol": 0.001
+    },
+    "c17_factor_50": {
+      "kind": "value",
+      "value": 1.404075383742843,
+      "rtol": 0.001
+    },
+    "c17_factor_30": {
+      "kind": "value",
+      "value": 1.1753846095934215,
+      "rtol": 0.001
+    },
+    "c17_factor_20": {
+      "kind": "value",
+      "value": 1.0650805167412547,
+      "rtol": 0.001
+    },
+    "c18_length_um": {
+      "kind": "value",
+      "value": 1095.445115010332,
+      "rtol": 1e-06
+    },
+    "c18_rho_Ltau": {
+      "kind": "value",
+      "value": 0.9892387159768713,
+      "rtol": 0.0001
+    },
+    "c19_extra_share": {
+      "kind": "value",
+      "value": 0.2885513093473944,
+      "rtol": 0.005
+    },
+    "c19_extra_mV": {
+      "kind": "value",
+      "value": 5.089786363888012,
+      "rtol": 0.005
+    },
+    "c20_steeper": {
+      "kind": "exact",
+      "value": 7,
+      "margin": 0.04585662707281912,
+      "min_margin": 0.02,
+      "note": "of 7 windows of DIGITISED Fig. 6, with either diffusivity"
+    },
+    "c20_measured_m10": {
+      "kind": "value",
+      "value": -1.164742967011929,
+      "rtol": 0.001
+    },
+    "c20_model_m10": {
+      "kind": "value",
+      "value": -1.034403768247171,
+      "rtol": 0.001
+    },
+    "c21_shift_20_DMC": {
+      "kind": "value",
+      "value": 0.047228930999128504,
+      "rtol": 0.005
+    },
+    "c21_shift_20_EMC": {
+      "kind": "value",
+      "value": 0.055557363167802576,
+      "rtol": 0.005
+    },
+    "c22_printed_closer": {
+      "kind": "exact",
+      "value": 5,
+      "margin": 0.047228930999128504,
+      "min_margin": 0.01,
+      "note": "of 5 independent values of t+ at 20 to 25 C, four sources"
+    },
+    "c23_steady_50": {
+      "kind": "value",
+      "value": 0.9828931532313646,
+      "rtol": 0.0001
+    },
+    "c24_gap_least": {
+      "kind": "bound",
+      "value": 0.4145224710815719,
+      "min": 0.35,
+      "basis": "chosen",
+      "note": "part of the slope gap of Fig. 6 closed by the measured D, 20 to 50 C, least"
+    },
+    "c24_gap_most": {
+      "kind": "bound",
+      "value": 0.6728522824478127,
+      "max": 0.75,
+      "basis": "chosen",
+      "note": "the same, most"
+    },
+    "c22_above_least": {
+      "kind": "value",
+      "value": 0.042049999999999976,
+      "rtol": 0.02,
+      "note": "the five values above the printed fit, least"
+    },
+    "c22_above_most": {
+      "kind": "value",
+      "value": 0.2499999999999999,
+      "rtol": 0.01,
+      "note": "the same, most"
+    },
+    "c25_share_20_over_needed": {
+      "kind": "bound",
+      "value": 9.015760850716275,
+      "min": 3.0,
+      "basis": "chosen",
+      "note": "as c25_share_over_needed, at 20 C"
+    },
+    "c25_share_over_needed": {
+      "kind": "bound",
+      "value": 0.9951674772472221,
+      "min": 0.7,
+      "max": 1.3,
+      "basis": "chosen",
+      "note": "FITTED extra voltage over the one that cancels the shift, 2 M EC:EMC, 50 C, measured D"
+    },
+    "c25_rms": {
+      "kind": "bound",
+      "value": 0.006873507027235795,
+      "max": 0.01,
+      "basis": "chosen",
+      "note": "FIT with the extra voltage, seven traces, both D"
+    },
+    "c25_rms_free": {
+      "kind": "bound",
+      "value": 0.011426155081542643,
+      "max": 0.015,
+      "basis": "chosen",
+      "note": "FIT of the cell alone with a free scale and Fo, seven traces"
+    },
+    "salt": {
+      "kind": "bound",
+      "value": 1.2212453270876722e-15,
+      "max": 1e-12,
+      "basis": "identity",
+      "structural": true,
+      "note": "zero flux at both ends and a conservative scheme"
+    },
+    "closure": {
+      "kind": "bound",
+      "value": 6.844488679991212e-07,
+      "max": 1e-05,
+      "basis": "identity",
+      "structural": true,
+      "note": "the correction is iterated until this holds"
+    }
+  },
+  "quoted": {
+    "c7_t_DMC": [
+      "0.33"
+    ],
+    "c7_reported_DMC": [
+      "0.52"
+    ],
+    "c21_shift_20_DMC": [
+      "0.05"
+    ],
+    "c7_fall_DMC": [
+      "0.2"
+    ]
+  },
+  "breaks": {
+    "c1_tdf": [
+      "Nyman Table 3 with its printed minus sign",
+      "ideal solution, TDF = 1, in Nyman's conversion"
+    ],
+    "c2_factor_1M": [
+      "Nyman Table 3 with its printed minus sign",
+      "ideal solution, TDF = 1, in Nyman's conversion"
+    ],
+    "c2_factor_alt": [
+      "Nyman Table 3 with its printed minus sign",
+      "ideal solution, TDF = 1, in Nyman's conversion"
+    ],
+    "c2_factor_2M": [
+      "Nyman Table 3 with its printed minus sign",
+      "ideal solution, TDF = 1, in Nyman's conversion"
+    ],
+    "c3_order_min": [
+      "electrode value taken from the first cell"
+    ],
+    "c3_order_max": [
+      "electrode value taken from the first cell"
+    ],
+    "c3_rich_gap": [
+      "Table II diffusivity 15 % higher"
+    ],
+    "c3_grid_error": [
+      "electrode value taken from the first cell",
+      "results taken from the 50-cell grid"
+    ],
+    "c3_b_error": [
+      "results taken from the 50-cell grid"
+    ],
+    "c4_anode_gap": [
+      "quadrature route only: tortuosity left out"
+    ],
+    "c4_cathode_gap": [
+      "quadrature route only: tortuosity left out"
+    ],
+    "c5_D_error": [
+      "late slope fitted from 0 to 15 % of the time"
+    ],
+    "c6_gap": [
+      "late slope fitted from 0 to 15 % of the time",
+      "closed form with D/tau^2, the length L tau"
+    ],
+    "c8_ratio_max": [
+      "pulse length not taken out"
+    ],
+    "c8_count": [
+      "pulse length not taken out"
+    ],
+    "c12_spread": [
+      "pulse length not taken out"
+    ],
+    "c12_spread_reported": [
+      "0.1 M cells without the 10 C point"
+    ],
+    "c12_c_low": [
+      "late slope fitted from 0 to 15 % of the time",
+      "0.1 M cells without the 10 C point"
+    ],
+    "c12_c_high": [
+      "late slope fitted from 0 to 15 % of the time",
+      "0.1 M cells without the 10 C point"
+    ],
+    "c17_factor_50": [
+      "late slope fitted from 0 to 15 % of the time",
+      "pulse length not taken out"
+    ],
+    "c17_factor_30": [
+      "late slope fitted from 0 to 15 % of the time",
+      "pulse length not taken out"
+    ],
+    "c17_factor_20": [
+      "late slope fitted from 0 to 15 % of the time",
+      "pulse length not taken out"
+    ],
+    "c21_shift_20_DMC": [
+      "late slope fitted from 0 to 15 % of the time",
+      "pulse length not taken out"
+    ],
+    "c21_shift_20_EMC": [
+      "late slope fitted from 0 to 15 % of the time",
+      "pulse length not taken out"
+    ],
+    "c22_printed_closer": [
+      "late slope fitted from 0 to 15 % of the time",
+      "pulse length not taken out",
+      "independent values compared with fits 10 \u00b0C warmer"
+    ],
+    "c22_above_least": [
+      "independent values compared with fits 10 \u00b0C warmer"
+    ],
+    "c22_above_most": [
+      "independent values compared with fits 10 \u00b0C warmer"
+    ],
+    "c10_t": [
+      "closed form with D/tau^2, the length L tau",
+      "Table II diffusivity 15 % higher"
+    ],
+    "c10_tdf": [
+      "closed form with D/tau^2, the length L tau",
+      "Table II diffusivity 15 % higher"
+    ],
+    "c11_count": [
+      "closed form with D/tau^2, the length L tau",
+      "criterion with D instead of D/tau",
+      "Table II diffusivity 15 % higher"
+    ],
+    "c14_Fo_DMC_50": [
+      "closed form with D/tau^2, the length L tau",
+      "Table II diffusivity 15 % higher"
+    ],
+    "c14_Fo_DMC_20": [
+      "closed form with D/tau^2, the length L tau",
+      "Table II diffusivity 15 % higher"
+    ],
+    "c14_Fo_2017_used": [
+      "2017 cell with the tortuosity 2.6 of the simulation"
+    ],
+    "c14_Fo_2017_left": [
+      "2017 cell with the tortuosity 2.6 of the simulation"
+    ],
+    "c16_t_20": [
+      "closed form with D/tau^2, the length L tau",
+      "measured points evaluated with the fitted D"
+    ],
+    "c16_t_30": [
+      "closed form with D/tau^2, the length L tau",
+      "measured points evaluated with the fitted D"
+    ],
+    "c18_length_um": [
+      "closed form with D/tau^2, the length L tau"
+    ],
+    "c18_rho_Ltau": [
+      "closed form with D/tau^2, the length L tau"
+    ],
+    "c23_steady_50": [
+      "closed form with D/tau^2, the length L tau",
+      "Table II diffusivity 15 % higher"
+    ],
+    "c7_t_DMC": [
+      "pulse of 2 min instead of 15 min",
+      "pulse length not taken out"
+    ],
+    "c7_t_EMC": [
+      "pulse of 2 min instead of 15 min",
+      "pulse length not taken out"
+    ],
+    "c7_fall_DMC": [
+      "pulse of 2 min instead of 15 min",
+      "pulse length not taken out"
+    ],
+    "c7_reported_DMC": [
+      "electrolyte with t+ = 0.33 pulsed for 3000 s"
+    ],
+    "c7_fall_least": [
+      "pulse of 2 min instead of 15 min"
+    ],
+    "c7_short_shift": [
+      "the two shorter pulses of 10 and 2 min, not 2 and 5 min"
+    ],
+    "c7_middle_shift": [
+      "pulse of 2 min instead of 15 min",
+      "the two shorter pulses of 10 and 2 min, not 2 and 5 min"
+    ],
+    "c15_shape_cell": [
+      "electrolyte with t+ = 0.33 pulsed for 3000 s"
+    ],
+    "c19_extra_share": [
+      "pulse of 2 min instead of 15 min",
+      "electrolyte with t+ = 0.33 pulsed for 3000 s"
+    ],
+    "c19_extra_mV": [
+      "pulse of 2 min instead of 15 min",
+      "electrolyte with t+ = 0.33 pulsed for 3000 s"
+    ],
+    "c13_gap_direct": [
+      "2017 curve evaluated with 1 - b/a"
+    ],
+    "c13_gap_window": [
+      "2017 curve evaluated with 1 - b/a"
+    ],
+    "c13_second_route": [
+      "2017 curve evaluated with 1 - b/a"
+    ],
+    "c13_dev_500": [
+      "2017 curve evaluated with 1 - b/a"
+    ],
+    "c13_dev_500_2019": [
+      "2019 recipe replaced by the 2017 one on the 2017 pulses"
+    ],
+    "c13_t_3000_2019": [
+      "2019 recipe replaced by the 2017 one on the 2017 pulses"
+    ],
+    "c15_shape_022": [
+      "early slope read at 0.20 instead of 0.10"
+    ],
+    "c20_steeper": [
+      "finite cell of Fig. 6 with three times the Fo",
+      "measured diffusivity of Fig. 8e read 20 % too high"
+    ],
+    "c20_measured_m10": [
+      "windows of Fig. 6 shifted by 0.05"
+    ],
+    "c20_model_m10": [
+      "finite cell of Fig. 6 with three times the Fo",
+      "windows of Fig. 6 shifted by 0.05"
+    ],
+    "c24_gap_least": [
+      "finite cell of Fig. 6 with three times the Fo"
+    ],
+    "c24_gap_most": [
+      "measured diffusivity of Fig. 8e read 20 % too high"
+    ],
+    "c25_share_20_over_needed": [
+      "finite cell of Fig. 6 with three times the Fo",
+      "measured diffusivity of Fig. 8e read 20 % too high",
+      "windows of Fig. 6 shifted by 0.05"
+    ],
+    "c25_share_over_needed": [
+      "measured diffusivity of Fig. 8e read 20 % too high",
+      "sensitivity: Table II instead of Fig. 8e in the trace fit"
+    ],
+    "c25_rms": [
+      "measured diffusivity of Fig. 8e read 20 % too high"
+    ],
+    "c25_rms_free": [
+      "cell alone fitted to Fig. 6 without a free scale"
+    ]
+  },
+  "rows": {
+    "defined": 25,
+    "recorded": 25
+  }
+}
