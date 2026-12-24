@@ -1,37 +1,9 @@
 id: A2.10
 section: A
-title: Compartment models from CFD
 catalog_reference: Bezzo & Macchietto (2004)
 priority: P3
 tier: T2
-structures: S7
 status: unclaimed
-reference:
-  authors: ["Bezzo, F.", "Macchietto, S."]
-  year: 2004
-  title: 'A general methodology for hybrid multizonal/CFD models. Part II. Automatic
-    zoning'
-  container: Computers and Chemical Engineering 28 (2004) 513-525
-  doi: 10.1016/j.compchemeng.2003.08.010
-  affiliation: Centre for Process Systems Engineering, Imperial College, London
-  received: 18 August 2003; revised 18 August 2003; accepted 20 August 2003
-paper:
-  on_disk: Bezzo2004-hybrid-multizonal-cfd-pt2-CACE28-513.pdf
-  open_access: null
-  checked: '2026-08-05'
-  identified_by: >
-    Opened on 2026-08-05 and read from its own first page: "Computers and
-    Chemical Engineering 28 (2004) 513-525 / A general methodology for hybrid
-    multizonal/CFD models / Part II. Automatic zoning / F. Bezzo, S. Macchietto".
-    Complete, 13 pp. The TWO-AUTHOR by-line is what confirms this is the paper
-    the catalogue names ("Bezzo & Macchietto (2004)").
-doi_source: >
-  crossref-VERIFIED against the document on 2026-08-05. The recorded
-  crossref-auto DOI 10.1016/j.compchemeng.2003.08.010 is printed in the PDF's own
-  Title metadata field and again in the footer of journal page 513. This one was
-  right - unlike the F1.6 / F3.4 auto-resolutions.
-blocker: null
-
 text_layer:
   quality: Born-digital Elsevier PDF (Acrobat Distiller 4.05, 2004). Clean.
   render_at: not needed
@@ -70,8 +42,25 @@ scope_warning: >
   it should not be dispatched ahead of the P1/P2 cases this batch unblocked.
 
 validation_route: printed tables (Tables 1 and 2), but see scope_warning
-notes: >
-  A2.4 (tanks-in-series) is the same structure at its simplest and is still
-  needs-paper; if A2.4 ever gets a source, build it first and copy its
-  directory, per AGENTS.md's structure-matching rule.
-updated: '2026-08-05'
+title: "Bezzo and Macchietto (2004): zone models from a flow field, and the error they are judged by"
+structures: [S1, S6]
+source_decision: 'DECIDED BY THE PLANNER 2026-12-24 FROM THE PAGE IMAGES (300 PPI). ORIGIN ON DISK, READ IN FULL (COMPUT. CHEM. ENG. 28, 513-525,
+  PAGE = PDF + 512). PRINTED: DEFINITIONS OF MEAN, SIGMA, EPS (P. 517), DELTA ALGORITHM (P. 515), ZONE EQUATIONS 5-7 (P. 519), TABLES 1 AND 2. NOT PRINTED:
+  VELOCITY FIELD, ZONE NETWORK, INTERZONE FLOWS, TURBULENCE MODEL, DIFFUSIVITY. THE PAGE TESTS THE TABLES AND USES A CHOSEN 2-D FLOW, LABELLED SO.'
+reference:
+  authors:
+  - Bezzo, F.
+  - Macchietto, S.
+  year: 2004
+  title: 'A general methodology for hybrid multizonal/CFD models. Part II. Automatic zoning'
+  container: Computers and Chemical Engineering 28, 513-525
+  doi: 10.1016/j.compchemeng.2003.08.010
+paper:
+  on_disk: /home/eajfpeters/papers/pymrm-gallery/Bezzo2004-hybrid-multizonal-cfd-pt2-CACE28-513.pdf
+  open_access: null
+  checked: '2026-12-24'
+blocker: null
+notes: 'Corrections to the case file: the inter-zone network is NOT in the paper, so it cannot be "taken from the paper"; the text layer garbles the definitions of p. 517
+  (render at 300 ppi). Misprints: ledger M1-M9 (lost exponents of the tolerances, eps 0.335 for 0.0335, eps_r normalised two ways, third moment of Case 3 differs between the tables).
+  Part I is a three-author paper, not on disk, not needed. A2.4 is published and is the one-dimensional case.'
+updated: '2026-12-24'
