@@ -44,3 +44,24 @@ def test_bound_word_inside_another_word(tmp_path):
                        "a discover 1e-11<!-- claim: res --> case")
     p = "\n".join(cc.check_page(d, {"X1.1-fixture": {"err": {"abs": 1e-7}}}))
     assert "over" not in p and "under" not in p
+
+
+def test_number_with_a_unit_before_its_tag(tmp_path):
+    # until 2026-12-24 a unit or closing markup between number and tag hid the number from the check
+    good = ("**0.72** <!-- claim: err -->, 0.72 K <!-- claim: err -->, `T = 0.72`\n<!-- claim: err -->, 72 points "
+            "<!-- claim: err -->, 0.72 W/m <!-- claim: err -->, 1e-8 kPa at most <!-- claim: res -->")
+    tags, unread = cc.readme_tags(good)
+    assert len(tags) == 6 and unread == []
+    assert cc.check_page(page(tmp_path, good), {}) == []
+
+
+def test_wrong_number_with_a_unit_is_found(tmp_path):
+    bad = ("0.69 K <!-- claim: err -->, **0.68** <!-- claim: err -->, 60 percentage points <!-- claim: err -->, "
+           "1e-10 at most <!-- claim: res -->")
+    p = cc.check_page(page(tmp_path, bad), {})
+    assert len(p) == 4 and "at most 1e-10" in p[-1]
+
+
+def test_tag_after_words_is_listed_not_read(tmp_path):
+    tags, unread = cc.readme_tags("in all six cases <!-- claim: err -->; the 97 rows give three <!-- claim: res -->")
+    assert tags == [] and unread == ["err", "res"]

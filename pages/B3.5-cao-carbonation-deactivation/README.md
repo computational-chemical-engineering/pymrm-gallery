@@ -30,7 +30,7 @@ N = 0 (eq 4), the sign and start under which the note's eq 5 gives eq 6.
   these are 6.5 <!-- claim: r2_lambda_tie_step005 --> and 7.2 <!-- claim: r2_lambda_k_step005 -->. The test compares with rounding only and
   does not judge eq 6 (see R5).
 - R3: the two sets within N = 1 to 10. At 650 °C the 35 % <!-- claim: r3_gapinf_T650 --> gap in X_r alone would shift the curve by
-  11 % at most <!-- claim: r3_gapwin_xr_T650 -->, because the decaying term is still the larger one (the smallest N* is
+  about 11 % <!-- claim: r3_gapwin_xr_T650 -->, because the decaying term is still the larger one (the smallest N* is
   22.03 <!-- claim: r3_nstar_min -->); eq 6's lower k offsets part of that, which leaves 6 % <!-- claim: r3_gapwin_T650 -->. At 550 and 450 °C the
   gap comes mainly from k (6 % <!-- claim: r3_gapwin_k_T550 --> and 10 % <!-- claim: r3_gapwin_k_T450 --> from k alone,
   1 % <!-- claim: r3_gapwin_xr_T550 --> and 3 % <!-- claim: r3_gapwin_xr_T450 --> from X_r alone), although at 450 °C X_r differs too, by
@@ -60,6 +60,7 @@ the points and the second routes), `model.py` (the theta march of eq 5 with `pym
 
 ## Corrections
 
+- 2026-12-24: said that at 650 °C the gap in `X_r` alone would shift the curve by "11 % at most". The value is 11.08 % <!-- claim: r3_gapwin_xr_T650 -->, so it is about 11 %.
 - 2026-12-23: the page said that putting another sorbent's (k, X_r) table in the CSV lets the tests of R2 say whether the law
   can carry it. The notebook stops on other numbers, and the tests reject a sorbent that obeys the law as soon as its points
   scatter. The law is judged by fitting it to the measured points.
