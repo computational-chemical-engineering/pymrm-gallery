@@ -242,7 +242,7 @@ problem would fill that gap in the meantime.
 | C2.22 | CO-insertion Fischer-Tropsch with full product distribution | Todic et al., *Industrial & Engineering Chemistry Research* 52 (2013) | Carbon-number distribution and olefin/paraffin ratio | T1 | P1 |
 | C2.23 | Methanol steam reforming on Cu/ZnO/Al2O3 (Peppley) | Peppley et al., *Applied Catalysis A: General* 179 (1999) | Methanol conversion and CO selectivity | T1 | P1 |
 | C2.24 | CO2 absorption kinetics in loaded concentrated MEA | Aboudheir et al., *Chemical Engineering Science* 58 (2003) | CO2 absorption flux in a laminar-jet absorber | T1 | P1 |
-| C2.25 | CO2 absorption into aqueous piperazine | Bishnoi & Rochelle, *Chemical Engineering Science* 55 (2000) | Absorption rate constant and CO2 solubility | T1 | P1 |
+| C2.25 | CO2 absorption into aqueous piperazine: a rate constant and the CO2 properties that belong to it | Bishnoi & Rochelle, *Chemical Engineering Science* 55 (2000); Derks et al., *Chemical Engineering Science* 61 (2006) | Absorption flux from two published rate constants, and the effect of reversibility at 40 °C | T1 | P1 |
 | C2.26 | Acid-catalysed cellulose to HMF and levulinic acid | Girisuta et al., *Green Chemistry* 8 (2006) | Glucose, HMF and levulinic acid yields versus time | T1 | P1 |
 | C2.27 | Polyolefin and polystyrene pyrolysis kinetics | Westerhout et al., *Industrial & Engineering Chemistry Research* 36 (1997) | Plastic mass loss and product lumps in pyrolysis | T1 | P1 |
 | C2.28 | Soybean-oil transesterification (Noureddini-Zhu) | Noureddini & Zhu, *Journal of the American Oil Chemists Society* 74 (1997) | Glyceride and methyl ester concentrations versus time | T1 | P1 |

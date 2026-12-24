@@ -1,0 +1,79 @@
+# Page metadata. Validated against models.yaml by scripts/check_metadata.py.
+# models.yaml is canonical; this file must not contradict it.
+id: C2.25
+slug: co2-piperazine-rate-constant-properties
+title: "CO2 absorption into aqueous piperazine: a rate constant and the CO2 properties that belong to it"
+section: C
+status: planned
+tier: T1
+priority: P1
+structures: [S3]
+phases: [gas-liquid]
+
+authors:
+  - name: "PyMRM Gallery contributors"
+    orcid: null
+
+reference:
+  authors: ["Bishnoi, S.", "Rochelle, G. T."]
+  year: 2000
+  title: "Absorption of carbon dioxide into aqueous piperazine: reaction kinetics, mass transfer and solubility"
+  container: "Chemical Engineering Science 55, 5531-5543"
+  doi: "10.1016/S0009-2509(00)00182-2"
+  note: >
+    Read from the page images (journal page = PDF page + 5530): Eqs. 1 to 5 (p. 5532), the 10 % bound of the gas film
+    (p. 5534), Eq. 23 (p. 5538), Tables 4 and 5 (p. 5540), Table 7 (p. 5541). No PDF and no page image is stored in
+    the repository.
+
+second_reference:
+  authors: ["Derks, P. W. J.", "Kleingeld, T.", "van Aken, C.", "Hogendoorn, J. A.", "Versteeg, G. F."]
+  year: 2006
+  title: "Kinetics of absorption of carbon dioxide in aqueous piperazine solutions"
+  container: "Chemical Engineering Science 61(20), 6837-6854"
+  doi: "10.1016/j.ces.2006.07.009"
+  note: >
+    A university repository copy (journal page = PDF page + 6835); the publisher's own download was not compared.
+    Eqs. 7 to 15 (p. 6840), Table 2 (p. 6841), Tables 3 to 9 (pp. 6843 to 6847), Fig. 6 and its discussion (pp. 6849,
+    6850), Appendix B (p. 6852).
+
+reference_read_from:
+  authors: ["Jassim, M. S.", "Rochelle, G.", "Eimer, D.", "Ramshaw, C."]
+  year: 2007
+  container: "Industrial & Engineering Chemistry Research 46, 2823-2833"
+  doi: "10.1021/ie051104r"
+  note: >
+    Eqs. 17 to 22 (p. 2827) only: the diffusivity and Henry constant of CO2 and N2O in water, the diffusivities after
+    Versteeg and van Swaaij (1988), the Henry constants credited there to Aboudheir et al.; Derks et al. cite Versteeg and
+    van Swaaij for the conversion and print only the diffusivity of N2O.
+
+pymrm_min_version: "3.4.1"
+runtime_seconds: 16
+datasets:
+  - derks2006-tables3-5.csv
+  - derks2006-tables6-9.csv
+  - bishnoi2000-table4.csv
+  - bishnoi2000-table5.csv
+  - check_values.csv
+
+validation:
+  - "every row of the check table agrees within its rtol before the first result; the film rows come from a collocation solve, the others follow the page's algebra and guard the coding"
+  - "the pymrm film against collocation of a one-equation form at eight points, irreversible and reversible"
+  - "second order by successive differences and against the collocation"
+  - "the printed Tables 5 (Bishnoi and Rochelle) and 6, 7 and 9 (Derks et al.) rebuilt"
+  - "each claim has a break row that moves it"
+
+adds: >
+  The reduction needs no pymrm. The film model shows why reversibility is small and checks a one-line formula that would do
+  for these runs. Added to the two papers: the size of the property effect on the printed fluxes and the film calculation at 40 C.
+
+agreement: >
+  Each constant with its own CO2 properties gives the seven series of Derks et al. at 20 to 30 C with an rms of the logarithms
+  below 6 %, a mixed set above 8 %, on the runs that pass the authors' rule. At 40 C both matched sets are more than 8 % high.
+  The values are printed on the page and checked by CI.
+
+caveats: >
+  Only the Bishnoi and Rochelle set is a prediction. The gas-film bound of that paper is as large as the gaps between the sets,
+  and the second mixed set is not separated with a piperazine diffusivity 20 % lower. Near the ceiling (55 mbar and more), with the
+  printed k_L kept, the water properties give fluxes about 20 % too low with either constant; with k_L scaled as the square
+  root of the diffusivity this difference nearly disappears. The cause of the deviation at
+  40 C is not established.

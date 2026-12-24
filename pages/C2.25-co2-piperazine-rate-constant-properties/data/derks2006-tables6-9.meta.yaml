@@ -1,0 +1,42 @@
+dataset_id: derks2006-tables6-9
+title: "Physical properties and reductions of the eight flux series, Derks et al. (2006), Tables 6 to 9"
+status: complete
+source:
+  authors: ["Derks, P. W. J.", "Kleingeld, T.", "van Aken, C.", "Hogendoorn, J. A.", "Versteeg, G. F."]
+  year: 2006
+  title: "Kinetics of absorption of carbon dioxide in aqueous piperazine solutions"
+  container: "Chemical Engineering Science 61(20), 6837-6854, Tables 6, 7 and 8 (p. 6845) and 9 (p. 6847)"
+  doi: "10.1016/j.ces.2006.07.009"
+  access: "University repository copy of the published article (journal page = PDF page + 6835); the publisher's own download was not compared. No PDF and no page image is stored in this repository."
+  licence: "all rights reserved (facts transcribed; tables not reproduced as images)"
+acquisition:
+  method: table
+  figure: "Tables 6 to 9, journal pages 6845 and 6847"
+  resolution: "as printed; every digit of the table is kept"
+  operator: "Claude Opus 5.6 (assisted), typed from 300 dpi page images; compared by script with the plan agent's independent transcription: 8 rows, no difference"
+  date: 2026-12-24
+  estimated_error: "none in the transcription; the paper states a deviation below 10 % for its estimate of the N2O diffusivity (p. 6852)"
+conditions: >
+  One row per temperature and piperazine concentration, in the order of the paper.
+notes: >
+  Table 7 prints k_L without the factor 1e-5; the Hatta numbers of the same table need it. m and D are values of N2O; the paper converts them to CO2 with cited relations that it does not print. Its footnotes give Derks et al. (2005b) and Sun et al. (2005) as the source of m, Sun et al. (2005) as the source of D at 30 and 40 C and an estimate for D at 20 and 25 C. D_PZ is an estimate from the diffusivity of MDEA (p. 6843).
+columns:
+  - {name: T_C, unit: "C", description: "temperature (printed in K)"}
+  - {name: PZ_kmol_m3, unit: "kmol/m3", description: "piperazine concentration"}
+  - {name: N_table6, unit: "-", description: "runs used in Table 6"}
+  - {name: slope_mmol_m2_s_mbar, unit: "mmol/(m2 s mbar)", description: "average flux over pressure of these runs"}
+  - {name: m_N2O, unit: "-", description: "distribution coefficient of N2O, liquid over gas"}
+  - {name: D_N2O_1e9_m2_s, unit: "1e-9 m2/s", description: "diffusivity of N2O in the solution"}
+  - {name: k_ov_table6_1e3_s, unit: "1e3 1/s", description: "overall rate constant, pseudo-first-order"}
+  - {name: kL_1e5_m_s, unit: "1e-5 m/s", description: "liquid-side mass transfer coefficient (Table 7)"}
+  - {name: Ha_table7, unit: "-", description: "Hatta number"}
+  - {name: P_CO2_table7_mbar, unit: "mbar", description: "CO2 pressure of the ceilings in Tables 7 and 9"}
+  - {name: D_PZ_1e9_m2_s, unit: "1e-9 m2/s", description: "diffusivity of piperazine (Table 7)"}
+  - {name: Einf_table7, unit: "-", description: "infinite enhancement factor, irreversible"}
+  - {name: N_table8, unit: "-", description: "runs used in Table 8"}
+  - {name: Ha_DC_table8, unit: "-", description: "Hatta number from the DeCoursey relation"}
+  - {name: k_ov_DC_table8_1e3_s, unit: "1e3 1/s", description: "overall rate constant from the DeCoursey relation (also Table 9, irreversible)"}
+  - {name: Einf_rev_table9, unit: "-", description: "infinite enhancement factor, reversible"}
+  - {name: k_ov_rev_table9_1e3_s, unit: "1e3 1/s", description: "overall rate constant with the reversible ceiling"}
+redistribution_basis: >
+  Numerical values are facts, not protected by copyright (Feist, 1991); the table is not reproduced as an image.
