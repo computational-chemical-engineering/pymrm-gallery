@@ -1834,10 +1834,8 @@ models:
       geometry. The origin (Trans. AIChE 31, 1935) is pre-DOI and was NOT consulted;
       the model is read from Bird, Stewart & Lightfoot section 18.5, which derives
       it, names the penetration model and attributes it to Higbie in the same
-      paragraph (one sentence and a footnote, which is the whole of what the book
-      says about the 1935 paper and, together with what Froment prints about it where
-      his cross-check is described, the whole of what this page attributes to it),
-      with Froment, De Wilde & Bischoff section 6.4 as an independent cross-check on
+      paragraph (the page says of the 1935 paper only what BSL and Froment print
+      about it), with Froment, De Wilde & Bischoff section 6.4 as an independent cross-check on
       the constant. Both of BSL's worked problems reproduce: 18A.4 to +0.188 % of the
       printed 0.273 g-mol/hr by closed form AND to +0.187 % by a pymrm march of
       Eq. 18.5-11 that touches no error function, the two agreeing to 4.6e-4 %, the
@@ -1857,25 +1855,34 @@ models:
       enhancement factors side by side, where the surface renewal column rounds
       correctly everywhere, the film column is high by one unit in the last printed
       place at two of six gamma, and THE PENETRATION COLUMN DISAGREES WITH THE CLOSED
-      FORM PRINTED AT ITS OWN HEAD AT ALL SIX, two of its cells being impossible on
-      the printed digits alone (0.94, below the 1 that an enhancement factor cannot
-      go under and below the 1.00 the other two columns of that row carry; and
-      10.39, above the same row's surface-renewal 10.05). That closed form is itself
+      FORM PRINTED AT ITS OWN HEAD AT ALL SIX, one of its cells being impossible as
+      printed (0.94, below the 1 that an enhancement factor cannot go under) and a
+      second (10.39 at gamma = 10) lying above the same row's surface-renewal 10.05,
+      while the closed forms put penetration between film and renewal at every
+      gamma. That closed form is itself
       re-derived from Froment's own Eq. 6.4.2-4 by quadrature to below 1e-12, which
       is what makes the table wrong rather than the reading. What pymrm adds is the
       equation BSL sets up and then declines to solve, the full Eq. 18.5-7, whose
       analytic solution it attributes to Pigford's 1941 thesis without printing it,
-      and what falls out is that BSL's two reasons for replacing it are not one
-      argument but two of very unequal weight: at Lambda = D L/(v_max delta^2) = 0.1,
-      where the front has crossed 0.63 of the film, the parabolic velocity profile
-      costs 1.92 % and the finite film 4.0e-6, a factor 4810, the wall effect taken
-      from an exact eigenfunction series that the books do not contain and confirmed
-      by the solver refined to 4800 cells. The penetration formula is within 1 % of
-      the full equation for Lambda below 0.0564, i.e. a penetration depth below
-      0.475 delta, root-found with pymrm.checks.find_roots. The page's negative
-      result is stated plainly: the sqrt(D) exponent is STILL not tested, because one
-      (k_L, D) pair cannot resolve an exponent, and the search behind that claim is
-      described rather than asserted.
+      and what falls out is a number for each of BSL's two reasons for replacing it,
+      in one order of switching: at Lambda = D L/(v_max delta^2) = 0.1, where the
+      front has crossed 0.63 of the film, the finite film costs 4.0e-6 if the liquid
+      moves at v_max everywhere (from the exact finite-slab series, BSL Eq. 12.1-31,
+      integrated over the film, and confirmed by the solver refined to 4800 cells),
+      while the parabolic velocity profile, with the wall in place, costs 1.92 %; the
+      factor 4810 is that ratio, not the effect of the wall on the real film. The
+      total uptake of Eq. 18.5-18 is within 1 % of the full equation for Lambda below
+      0.0564, i.e. a penetration depth sqrt(4 D t_exp) at the outlet below 0.475 delta, root-found
+      with pymrm.checks.find_roots; the local flux of Eq. 18.5-17 reaches 1 %
+      already at Lambda = 0.0194. For the column of Problem 18A.4, BSL Eq. 2.2-22
+      with the viscosity of water at 20 C (the column is at 16 C, so the film is somewhat
+      thicker and the correction smaller) gives a smooth-film estimate of 0.23 mm,
+      Lambda about 0.011 and a lowering of W_A by about 0.19 % (at the Reynolds number of
+      such a film BSL reports rippling). The page does not
+      test the sqrt(D) exponent, because one (k_L, D) pair cannot resolve an
+      exponent; BSL (p. 708) states that it was confirmed experimentally in several
+      gas-liquid systems, and Calderbank and Moo-Young (A3.6) report it for bubbles
+      above 2.5 mm.
     section: A
     status: published
     page: pages/A3.2-higbie-penetration/
@@ -1890,7 +1897,7 @@ models:
       - the concentration profile in a falling film at short contact time, BSL Eq. 18.5-16
       - the total gas absorbed by a wetted-wall column, BSL Eq. 18.5-18
       - the surface-averaged absorption rate of a circulating bubble, BSL Eqs. 18.5-19 and 18.5-20
-      - when the short-contact-time approximation replaces the full falling-film equation, and which half of the approximation costs what
+      - when the short-contact-time approximation replaces the full falling-film equation, and what each of BSL's two reasons for it costs, in one order of switching
       - the enhancement factor for a pseudo-first-order reaction under a uniform surface age, Froment Eq. 6.4.2-8
       - the high-net-flux correction theta_x under the penetration model, BSL Eq. 22.8-41
     pymrm_api:
@@ -1936,19 +1943,20 @@ models:
         part of the body.
     origin_not_consulted: >
       Trans. AIChE 31, 365-389 (1935) is pre-DOI and unreachable; it was not
-      consulted, it has no DOI of its own and none is recorded here. Nothing on the
-      page is attributed to the 1935 paper beyond what BSL prints about it, one
-      sentence ("This approach for studying gas absorption was apparently first
-      proposed by Higbie") and footnote 5, the citation plus a biographical note that
-      also credits him with having "provided the basis for the 'penetration model' of
-      mass transfer", and, where the Froment cross-check is being described, what
-      Froment prints about it: his "Higbie's uniform age tbar" above Eq. 6.4.1-10 and
-      his opening of section 6.4, which calls "Higbie's [1935] so-called 'penetration
-      theory'" the special case in which every surface element is exposed for the same
-      length of time.
-      BSL does not say what Higbie's own argument was or which geometries he treated,
-      so neither does the page: the falling film is BSL's section 18.5 and the rising
-      bubble is BSL's Example 18.5-1, and both are named as BSL's wherever the
+      consulted, it has no DOI of its own and none is recorded here. BSL cites it for the
+      approach ("This approach for studying gas absorption was apparently first
+      proposed by Higbie", p. 560, with footnote 5, the citation plus a biographical
+      note that also credits him with having "provided the basis for the 'penetration
+      model' of mass transfer"), for the bubble estimate with t_exp = D/v_t (p. 561,
+      note 5), for the Sherwood range of a clean spherical bubble (Eq. 22.3-46, p. 687)
+      and for "hypothetical surface residence times" (p. 640). The page says of the
+      paper only what BSL prints and, where the Froment cross-check is being
+      described, what Froment prints about it: his "Higbie's uniform age tbar" above
+      Eq. 6.4.1-10 and his opening of section 6.4, which calls "Higbie's [1935]
+      so-called 'penetration theory'" the special case in which every surface element
+      is exposed for the same length of time. The falling film is BSL's section 18.5
+      and the rising bubble is BSL's Example 18.5-1, and both are named as BSL's
+      wherever the
       exposure time L/v_max or D/v_t appears. The page says so in prose as well as in
       metadata. Two further sources are cited by
       the books and were NOT consulted: R. L. Pigford, PhD thesis, University of
@@ -1982,6 +1990,7 @@ models:
       - F3.5
       - A2.1
       - A3.4
+      - A3.6
     note: >
       CANONICAL-SOURCE (monograph) CASE, built under the textbook-canonical-sources
       standing decision. The origin was NOT consulted and the page never pretends
@@ -1991,15 +2000,15 @@ models:
       PRINTED DEFECTS: Problem 18A.7(a) naming Eq. 18.5-20 while printing
       Eq. 18.5-19's answer, a factor sqrt(3); and Froment's Table 6.4.2.1
       penetration column disagreeing with the formula printed at its own head at all
-      six gamma, two cells impossible on the printed digits alone, both reported
-      and neither repaired. THE ONE COMPARISON WITH A MEASUREMENT rests on a single
+      six gamma, one cell impossible as printed and a second above the renewal cell of
+      its row, both reported and neither repaired. THE ONE COMPARISON WITH A MEASUREMENT rests on a single
       quoted coefficient with no error bar, over a bubble at the top of the 0.3-0.5
       cm range BSL says the equation was "approximately confirmed" for; the 12 %
-      shortfall is real and parameter-free but it is one point, and the page does
-      not upgrade "approximately confirmed" to a validation. THE sqrt(D) EXPONENT IS
-      NOT TESTED and the page states that at length with the search behind it: one
-      (k_L, D) pair cannot resolve an exponent, so the question stands exactly where
-      A3.3 left it. The density of water (1.000 g/cm3) is an assumed input, flagged,
+      shortfall is parameter-free but it is one point, tests the contact-time rule,
+      the shape and the measurement together (BSL calls D/v_t a rough approximation)
+      and has no established cause; the page does not upgrade "approximately
+      confirmed" to a validation. THE sqrt(D) EXPONENT IS NOT TESTED on this page:
+      one (k_L, D) pair cannot resolve an exponent (see BSL p. 708 and A3.6). The density of water (1.000 g/cm3) is an assumed input, flagged,
       re-evaluated on the page to show that a three-figure printed answer cannot
       resolve it: the +0.188 % residual on 18A.4 is a hair OUTSIDE three-figure
       rounding (0.273513 rounds to 0.274, not the printed 0.273), and either
