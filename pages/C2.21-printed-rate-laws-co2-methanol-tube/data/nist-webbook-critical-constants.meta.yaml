@@ -1,0 +1,39 @@
+dataset_id: nist-webbook-critical-constants
+title: Critical constants and acentric factors of six species
+provenance_tier:
+  tier: 1
+  note: Auxiliary data of the fluid pages of the NIST Chemistry WebBook.
+source:
+  authors:
+  - Linstrom, P. J.
+  - Mallard, W. G. (eds.)
+  year: 2026
+  title: NIST Chemistry WebBook
+  container: NIST Standard Reference Database Number 69
+  url: https://webbook.nist.gov/chemistry/fluid/
+  access: public web database, read 2026-12-24
+  licence: data compilation copyright by the U.S. Secretary of Commerce; numerical values used as facts with citation
+acquisition:
+  method: repository
+  tool: WebBook thermophysical properties of fluid systems, isobaric table, auxiliary data
+  procedure: Critical temperature, critical pressure and acentric factor copied as printed for CAS 124-38-9, 630-08-0,
+    1333-74-0, 67-56-1, 7732-18-5 and 7727-37-9.
+  operator: Claude Opus 5.6 (assisted)
+  date: '2026-12-24'
+  estimated_error: not given there; used only in the fugacity variant
+columns:
+- name: species
+  unit: '-'
+  description: formula
+- name: Tc_K
+  unit: K
+  description: critical temperature
+- name: pc_bar
+  unit: bar
+  description: critical pressure
+- name: acentric
+  unit: '-'
+  description: acentric factor
+status: complete
+redistribution_basis: Numerical values are facts, not protected by copyright (Feist, 1991); extraction for scientific
+  research is covered by Art. 15n Auteurswet (DSM Art. 3). No figure, table image or page image is reproduced.

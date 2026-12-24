@@ -5130,6 +5130,34 @@ models:
       pymrm marches the plug-flow reactor. No pellet data (see B1.11).
     related: [C1.1, C2.1, C2.5, C2.9, C2.10]
 
+  - id: C2.21
+    slug: printed-rate-laws-co2-methanol-tube
+    title: "Which printed rate law predicts a measured methanol tube fed with CO2 and hydrogen? (Slotboom et al., 2020)"
+    description: >
+      Seven published rate laws of methanol synthesis (Graaf 1988 and 1990, Vanden Bussche and Froment 1996, Henkel's two sets, Seidel et al. with
+      their corrigendum, Nestler et al.) in the isothermal tubes of Slotboom et al., on 94 measured CO2/H2 runs that none of them was fitted to. The
+      Seidel law comes close to a law fitted to these runs in the share of the converted CO2 that becomes methanol; the others are further off, two of them
+      mainly below about 495 K. The page also tests a calibration on two runs, in the same reactor and from another one.
+    section: C
+    status: planned
+    tier: T1
+    priority: P1
+    structures: [S2]
+    phases: [gas-solid]
+    predicts: [reaction rate, conversion, selectivity, approach to equilibrium]
+    reference:
+      authors: ["Slotboom, Y.", "Bos, M. J.", "Pieper, J.", "Vrieswijk, V.", "Likozar, B.", "Kersten, S. R. A.", "Brilman, D. W. F."]
+      year: 2020
+      title: "Critical assessment of steady-state kinetic models for the synthesis of methanol over an industrial Cu/ZnO/Al2O3 catalyst"
+      container: "Chemical Engineering Journal 389, 124181"
+      doi: 10.1016/j.cej.2020.124181
+    pymrm_api: [construct_convflux_upwind, construct_div, NumJac, newton, checks.observed_orders, checks.check_jacobian]
+    data: {tier: 2, method: table, status: complete, note: "94 tube runs, Table E.10 of the Supporting Information of Slotboom et al.; constants from the tables of each paper"}
+    note: >
+      Read from the page images. Nestler et al. (2020), Chemical Engineering Journal 394, 124881, prints the constants of Graaf (1990) and Henkel (2011), which were
+      not consulted. The Seidel law is used as corrected in Chemical Engineering Science 223, 115724 (2020).
+    related: [C2.4, C2.5, C2.19, D3.3]
+
   - id: C2.25
     slug: co2-piperazine-rate-constant-properties
     title: "CO2 absorption into aqueous piperazine: a rate constant and the CO2 properties that belong to it"
