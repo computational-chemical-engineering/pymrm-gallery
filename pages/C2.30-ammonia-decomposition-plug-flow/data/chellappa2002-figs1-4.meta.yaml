@@ -1,0 +1,38 @@
+dataset_id: chellappa2002-figs1-4
+title: "Figs. 1 to 4 of Chellappa et al. (2002): ammonia conversion against W/F at 520 to 660 C"
+status: complete
+provenance_tier: {tier: 4, note: "DIGITISED figure reads, not data tables"}
+source:
+  authors: ["Chellappa, A. S.", "Fischer, C. M.", "Thomson, W. J."]
+  year: 2002
+  title: "Ammonia decomposition kinetics over Ni-Pt/Al2O3 for PEM fuel cell applications"
+  container: "Applied Catalysis A: General 227, 231-240"
+  doi: 10.1016/s0926-860x(01)00941-3
+  access: "Publisher PDF held outside the repository, lawful access. No PDF and no page image is stored in this repository."
+  licence: "all rights reserved (facts extracted; no figure or page image is reproduced)"
+acquisition:
+  method: digitised
+  resolution: "300 ppi page image; 1 px is 0.0016 to 0.0019 in X, 0.013 to 0.10 g h/mol in W/F"
+  figure: "Figs. 1, 2, 3 (p. 236) and 4 (p. 237)"
+  tool: "poppler pdftoppm; the planner's reading in the build notes (gallery-p-notes/c230_data/), not in the repository"
+  procedure: >
+    Symbol centres read by eye on crops of the page images, linear axes calibrated on the frame corners and tick labels,
+    before any rate law was evaluated on these points. The builder drew all 68 points back on the page images: every one lies on its symbol.
+  operator: "Claude Opus 5.6 (assisted): planner; overlay check by the builder"
+  date: 2026-12-24
+  estimated_error: "1.5 px: +-0.003 in X; +-0.150, 0.153, 0.024, 0.025 g h/mol in W/F for Figs. 1 to 4"
+  completeness: "Fig. 2 days 9, 10 and 14 and the two 125 um series of Fig. 3 overlap and are in chellappa2002-figs2-3-rest.csv"
+conditions: "Pure ammonia feed, Ni-Pt/Al2O3, pressure of the runs not printed. Measured conversions."
+notes: "Four points repeat runs of Table 3 (0.974 and 0.865 at 540 C with W/F lower by a factor 0.905, 0.914 at 560 C, 0.878 at 580 C)."
+use: "DIGITISED: secondary scores of the two reactor equations at low conversion"
+columns:
+  - {name: figure, unit: "-", description: "figure number"}
+  - {name: T_C, unit: "deg C", description: "temperature of the figure or series"}
+  - {name: series, unit: "-", description: "symbol series as in the caption"}
+  - {name: W_F, unit: "g h/mol", description: "catalyst mass over ammonia fed"}
+  - {name: X, unit: "-", description: "fractional ammonia conversion"}
+  - {name: W_F_err, unit: "g h/mol", description: "reading error of W_F"}
+  - {name: X_err, unit: "-", description: "reading error of X"}
+redistribution_basis: >
+  Numerical values are facts, not protected by copyright (Feist, 1991); extraction for scientific research is
+  covered by Art. 15n Auteurswet (DSM Art. 3). No figure, table image or page image is reproduced.

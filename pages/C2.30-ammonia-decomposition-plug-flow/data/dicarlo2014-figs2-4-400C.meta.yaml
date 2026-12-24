@@ -1,0 +1,36 @@
+dataset_id: dicarlo2014-figs2-4-400C
+title: "Figs. 2 to 4 of Di Carlo et al. (2014): ammonia conversion at 400 C"
+status: complete
+provenance_tier: {tier: 4, note: "DIGITISED figure reads"}
+source:
+  authors: ["Di Carlo, A.", "Vecchione, L.", "Del Prete, Z."]
+  year: 2014
+  title: "Ammonia decomposition over commercial Ru/Al2O3 catalyst: An experimental evaluation at different operative pressures and temperatures"
+  container: "International Journal of Hydrogen Energy 39, 808-814"
+  doi: 10.1016/j.ijhydene.2013.10.110
+  access: "Publisher PDF held outside the repository, lawful access. No PDF and no page image is stored in this repository."
+  licence: "all rights reserved (facts extracted; no figure or page image is reproduced)"
+acquisition:
+  method: digitised
+  resolution: "300 ppi page image; axes calibrated on grid lines"
+  figure: "Figs. 2, 3 and 4, journal page 811, diamonds"
+  tool: "poppler pdftoppm; the planner's reading in the build notes (gallery-p-notes/c230_data/), not in the repository"
+  procedure: >
+    Symbol centres read by eye; axis from the 99 and 100 %, 94 and 100 %, 80 and 100 % grid lines. Model values at these conditions
+    were known in the same planning session, so the reading was not blind.
+  operator: "Claude Opus 5.6 (assisted): planner"
+  date: 2026-12-24
+  estimated_error: "1.5 px, rounded up; column X_err"
+  completeness: "400 C only; the 450 and 500 C points lie close to equilibrium"
+conditions: "Pure ammonia, 15 ml Ru/Al2O3, 300 to 2400 normal m3/(m3 h), 400 C at the bed centre. Measured conversions."
+notes: "The point at 10 bar and 2400 1/h is also printed: 80.8 % (p. 811). Some points lie above the drawn equilibrium; the paper attributes that to a hotter wall (p. 811)."
+columns:
+  - {name: figure, unit: "-", description: "figure number"}
+  - {name: P_bar, unit: "bar", description: "reactor pressure"}
+  - {name: T_C, unit: "deg C", description: "temperature"}
+  - {name: GHSV, unit: "1/h", description: "ammonia space velocity at normal conditions"}
+  - {name: X, unit: "-", description: "fractional ammonia conversion"}
+  - {name: X_err, unit: "-", description: "reading error"}
+redistribution_basis: >
+  Numerical values are facts, not protected by copyright (Feist, 1991); extraction for scientific research is
+  covered by Art. 15n Auteurswet (DSM Art. 3). No figure, table image or page image is reproduced.
