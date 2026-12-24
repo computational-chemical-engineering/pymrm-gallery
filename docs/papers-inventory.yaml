@@ -5501,6 +5501,76 @@
   notes: >-
     Arrived 2026-12-13 via zotero; Zotero key landesfeind2019temperature, item F3KZIMAJ.
 
+- file: Landesfeind2019-temperature-concentration-dependence-ionic-transport-JElectrochemSoc166-A3079-SI.pdf
+  old_names: []
+  kind: paper
+  identity: >-
+    Landesfeind, J. & Gasteiger, H. A., Supporting Information of J. Electrochem. Soc. 166, A3079-A3097 (2019)
+  doi: "10.1149/2.0571912jes"
+  verified_by: >-
+    title page read (title and both authors), 2026-12-24
+  native_ppi: null
+  pages: 4
+  text_layer: >-
+    born-digital; the same document is beside it as .docx
+  supports:
+    - {case: J3.20, role: "supporting information of the origin", status: needs-paper}
+  notes: >-
+    No pulse of another length in it.
+
+- file: Ehrl2017-transport-parameters-liquid-binary-electrolytes-pt1-diffusion-coefficient-JElectrochemSoc164-A826.pdf
+  old_names: []
+  kind: paper
+  identity: >-
+    Ehrl, A., Landesfeind, J., Wall, W. A. & Gasteiger, H. A., "Determination of Transport Parameters in Liquid Binary Lithium Ion
+    Battery Electrolytes: I. Diffusion Coefficient", J. Electrochem. Soc. 164(4) A826-A836 (2017)
+  doi: "10.1149/2.1131704jes"
+  verified_by: >-
+    title page read, 2026-12-24; page 1 is the publisher's cover sheet
+  native_ppi: null
+  pages: 13
+  text_layer: >-
+    born-digital
+  supports:
+    - {case: J3.20, role: "cell and parameters of the simulated 2017 curve", status: needs-paper}
+  notes: >-
+    Its erratum (2018) is a separate file.
+
+- file: Ehrl2017-transport-parameters-liquid-binary-electrolytes-pt2-transference-number-JElectrochemSoc164-A2716.pdf
+  old_names: []
+  kind: paper
+  identity: >-
+    Ehrl, A., Landesfeind, J., Wall, W. A. & Gasteiger, H. A., "Determination of Transport Parameters in Liquid Binary Electrolytes:
+    Part II. Transference Number", J. Electrochem. Soc. 164(12) A2716-A2731 (2017)
+  doi: "10.1149/2.1681712jes"
+  verified_by: >-
+    title page read, 2026-12-24; page 1 is the publisher's cover sheet
+  native_ppi: null
+  pages: 17
+  text_layer: >-
+    born-digital
+  supports:
+    - {case: J3.20, role: "bias of the transference number with the pulse time (Fig. 7)", status: needs-paper}
+  notes: >-
+    Fig. 7 digitised on the page of J3.20.
+
+- file: Ehrl2018-erratum-transport-parameters-pt1-JElectrochemSoc165-X12.pdf
+  old_names: []
+  kind: paper
+  identity: >-
+    Ehrl, A. et al., Erratum to J. Electrochem. Soc. 164, A826 (2017), J. Electrochem. Soc. 165 X12 (2018)
+  doi: "10.1149/2.1171811jes"
+  verified_by: >-
+    title page and text read, 2026-12-24; page 1 is the publisher's cover sheet
+  native_ppi: null
+  pages: 2
+  text_layer: >-
+    born-digital
+  supports:
+    - {case: J3.20, role: "erratum to part I", status: needs-paper}
+  notes: >-
+    It replaces Fig. 4 on p. A831 only.
+
 - file: Gupta2006-calculation-cathode-surface-concentrations-electrochemical-JApplElectrochem36-161-repository-copy.pdf
   old_names: []
   kind: paper

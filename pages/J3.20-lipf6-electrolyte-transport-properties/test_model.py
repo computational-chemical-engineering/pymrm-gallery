@@ -47,6 +47,8 @@ def test_correction_returns_a_known_input():
 def test_wrong_units_raise():
     with pytest.raises(ValueError, match="m2/s"):
         M.pulse_bias(3e-6, 3.0, 250e-6, 300.0)
+    with pytest.raises(ValueError, match="seconds"):
+        M.pulse_bias(3e-10, 3.0, 250e-6, 15.0)
     with pytest.raises(ValueError):
         M.Cell(L=500.0)
 

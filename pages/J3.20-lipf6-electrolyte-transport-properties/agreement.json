@@ -116,9 +116,9 @@
       "value": 0.19384308180182908,
       "rtol": 0.001
     },
-    "c7_fall_EMC": {
+    "c7_reported_DMC": {
       "kind": "value",
-      "value": 0.19421440151190567,
+      "value": 0.5202799724283209,
       "rtol": 0.001
     },
     "c7_fall_least": {
@@ -145,7 +145,7 @@
       "value": 0.375942692192357,
       "max": 0.5,
       "basis": "chosen",
-      "note": "corrected over printed rise of TDF, 0 to 50 C"
+      "note": "rise of TDF with the pulse length taken out over the printed one, 0 to 50 C"
     },
     "c8_count": {
       "kind": "exact",
@@ -224,12 +224,12 @@
     },
     "c13_dev_500_2019": {
       "kind": "value",
-      "value": 0.06096433672717105,
+      "value": 0.05540104422022618,
       "rtol": 0.01
     },
     "c13_t_3000_2019": {
       "kind": "value",
-      "value": 0.7452181589726834,
+      "value": 0.7378297047098855,
       "rtol": 0.001
     },
     "c14_Fo_DMC_50": {
@@ -257,10 +257,12 @@
       "value": 1.567500817708011,
       "rtol": 0.0001
     },
-    "c15_shape_039": {
-      "kind": "value",
-      "value": 1.3734200889477362,
-      "rtol": 0.0001
+    "c15_shape_cell": {
+      "kind": "bound",
+      "value": 1.3651404443170931,
+      "min": 1.25,
+      "basis": "chosen",
+      "note": "s-shape of the simulated trace, 1 M EC:DMC 50 C; the 3000 s pulse without it: below 1.2"
     },
     "c16_t_20": {
       "kind": "value",
@@ -310,9 +312,9 @@
     "c20_steeper": {
       "kind": "exact",
       "value": 7,
-      "margin": 0.13033919876475797,
+      "margin": 0.04585662707281912,
       "min_margin": 0.02,
-      "note": "of 7 windows of DIGITISED Fig. 6"
+      "note": "of 7 windows of DIGITISED Fig. 6, with either diffusivity"
     },
     "c20_measured_m10": {
       "kind": "value",
@@ -324,17 +326,63 @@
       "value": -1.034403768247171,
       "rtol": 0.001
     },
-    "c21_shift_20": {
+    "c21_shift_20_DMC": {
+      "kind": "value",
+      "value": 0.047228930999128504,
+      "rtol": 0.005
+    },
+    "c21_shift_20_EMC": {
       "kind": "value",
       "value": 0.055557363167802576,
       "rtol": 0.005
     },
     "c22_printed_closer": {
       "kind": "exact",
-      "value": 6,
+      "value": 5,
       "margin": 0.047228930999128504,
       "min_margin": 0.01,
-      "note": "of 6 independent values of t+ at 20 to 25 C"
+      "note": "of 5 independent values of t+ at 20 to 25 C, four sources"
+    },
+    "c23_steady_50": {
+      "kind": "value",
+      "value": 0.9828931532313646,
+      "rtol": 0.0001
+    },
+    "c24_gap_least": {
+      "kind": "bound",
+      "value": 0.4145224710815719,
+      "min": 0.35,
+      "basis": "chosen",
+      "note": "part of the slope gap of Fig. 6 closed by the measured D, 20 to 50 C, least"
+    },
+    "c24_gap_most": {
+      "kind": "bound",
+      "value": 0.6728522824478127,
+      "max": 0.75,
+      "basis": "chosen",
+      "note": "the same, most"
+    },
+    "c25_share_over_needed": {
+      "kind": "bound",
+      "value": 0.9951674772472221,
+      "min": 0.7,
+      "max": 1.3,
+      "basis": "chosen",
+      "note": "FITTED extra voltage over the one that cancels the shift, 2 M EC:EMC, 50 C, measured D"
+    },
+    "c25_rms": {
+      "kind": "bound",
+      "value": 0.006873507027235795,
+      "max": 0.01,
+      "basis": "chosen",
+      "note": "FIT with the extra voltage, seven traces, both D"
+    },
+    "c25_rms_free": {
+      "kind": "bound",
+      "value": 0.011426155081542643,
+      "max": 0.015,
+      "basis": "chosen",
+      "note": "FIT of the cell alone with a free scale and Fo, seven traces"
     },
     "salt": {
       "kind": "bound",
@@ -357,17 +405,14 @@
     "c7_t_DMC": [
       "0.33"
     ],
-    "c7_t_EMC": [
-      "0.28"
+    "c7_reported_DMC": [
+      "0.52"
     ],
-    "c21_shift_20": [
-      "0.06"
+    "c21_shift_20_DMC": [
+      "0.05"
     ],
-    "c13_gap_window": [
-      "0.004"
-    ],
-    "c18_length_um": [
-      "1.1e3"
+    "c7_fall_DMC": [
+      "0.2"
     ]
   },
   "breaks": {
@@ -417,13 +462,13 @@
       "closed form with D/tau^2, the length L tau"
     ],
     "c8_ratio_max": [
-      "no correction"
+      "pulse length not taken out"
     ],
     "c8_count": [
-      "no correction"
+      "pulse length not taken out"
     ],
     "c12_spread": [
-      "no correction"
+      "pulse length not taken out"
     ],
     "c12_spread_reported": [
       "0.1 M cells without the 10 C point"
@@ -438,23 +483,27 @@
     ],
     "c17_factor_50": [
       "late slope fitted from 0 to 15 % of the time",
-      "no correction"
+      "pulse length not taken out"
     ],
     "c17_factor_30": [
       "late slope fitted from 0 to 15 % of the time",
-      "no correction"
+      "pulse length not taken out"
     ],
     "c17_factor_20": [
       "late slope fitted from 0 to 15 % of the time",
-      "no correction"
+      "pulse length not taken out"
     ],
-    "c21_shift_20": [
+    "c21_shift_20_DMC": [
       "late slope fitted from 0 to 15 % of the time",
-      "no correction"
+      "pulse length not taken out"
+    ],
+    "c21_shift_20_EMC": [
+      "late slope fitted from 0 to 15 % of the time",
+      "pulse length not taken out"
     ],
     "c22_printed_closer": [
       "late slope fitted from 0 to 15 % of the time",
-      "no correction"
+      "pulse length not taken out"
     ],
     "c10_t": [
       "closed form with D/tau^2, the length L tau",
@@ -497,70 +546,70 @@
     "c18_rho_Ltau": [
       "closed form with D/tau^2, the length L tau"
     ],
+    "c23_steady_50": [
+      "closed form with D/tau^2, the length L tau",
+      "Table II diffusivity 15 % higher"
+    ],
     "c7_t_DMC": [
       "pulse of 2 min instead of 15 min",
-      "no correction"
+      "pulse length not taken out"
     ],
     "c7_t_EMC": [
       "pulse of 2 min instead of 15 min",
-      "no correction"
+      "pulse length not taken out"
     ],
     "c7_fall_DMC": [
       "pulse of 2 min instead of 15 min",
-      "no correction"
+      "pulse length not taken out"
     ],
-    "c7_fall_EMC": [
-      "pulse of 2 min instead of 15 min",
-      "no correction"
+    "c7_reported_DMC": [
+      "electrolyte with t+ = 0.33 pulsed for 3000 s"
     ],
     "c7_fall_least": [
       "pulse of 2 min instead of 15 min"
     ],
     "c7_short_shift": [
-      "short pulse of 10 min instead of 2 min"
+      "the two shorter pulses of 10 and 2 min, not 2 and 5 min"
     ],
     "c7_middle_shift": [
       "pulse of 2 min instead of 15 min",
-      "middle pulse of 2 min instead of 5 min"
+      "the two shorter pulses of 10 and 2 min, not 2 and 5 min"
+    ],
+    "c15_shape_cell": [
+      "electrolyte with t+ = 0.33 pulsed for 3000 s"
     ],
     "c19_extra_share": [
-      "pulse of 2 min instead of 15 min"
+      "pulse of 2 min instead of 15 min",
+      "electrolyte with t+ = 0.33 pulsed for 3000 s"
     ],
     "c19_extra_mV": [
-      "pulse of 2 min instead of 15 min"
+      "pulse of 2 min instead of 15 min",
+      "electrolyte with t+ = 0.33 pulsed for 3000 s"
     ],
     "c13_gap_direct": [
-      "2017 curve evaluated with 1 - b/a",
-      "2017 cell with D/tau^2"
+      "2017 curve evaluated with 1 - b/a"
     ],
     "c13_gap_window": [
-      "2017 curve evaluated with 1 - b/a",
-      "2017 cell with D/tau^2"
+      "2017 curve evaluated with 1 - b/a"
     ],
     "c13_second_route": [
-      "2017 curve evaluated with 1 - b/a",
-      "2017 cell with D/tau^2"
+      "2017 curve evaluated with 1 - b/a"
     ],
     "c13_dev_500": [
-      "2017 curve evaluated with 1 - b/a",
-      "2017 cell with D/tau^2"
+      "2017 curve evaluated with 1 - b/a"
     ],
     "c13_dev_500_2019": [
-      "2019 recipe replaced by the 2017 one on the 2017 pulses",
-      "2017 cell with D/tau^2"
+      "2019 recipe replaced by the 2017 one on the 2017 pulses"
     ],
     "c13_t_3000_2019": [
-      "2019 recipe replaced by the 2017 one on the 2017 pulses",
-      "2017 cell with D/tau^2"
+      "2019 recipe replaced by the 2017 one on the 2017 pulses"
     ],
     "c15_shape_022": [
       "early slope read at 0.20 instead of 0.10"
     ],
-    "c15_shape_039": [
-      "early slope read at 0.20 instead of 0.10"
-    ],
     "c20_steeper": [
-      "finite cell of Fig. 6 with three times the Fo"
+      "finite cell of Fig. 6 with three times the Fo",
+      "measured diffusivity of Fig. 8e read 20 % too high"
     ],
     "c20_measured_m10": [
       "windows of Fig. 6 shifted by 0.05"
@@ -568,10 +617,26 @@
     "c20_model_m10": [
       "finite cell of Fig. 6 with three times the Fo",
       "windows of Fig. 6 shifted by 0.05"
+    ],
+    "c24_gap_least": [
+      "finite cell of Fig. 6 with three times the Fo"
+    ],
+    "c24_gap_most": [
+      "measured diffusivity of Fig. 8e read 20 % too high"
+    ],
+    "c25_share_over_needed": [
+      "measured diffusivity of Fig. 8e read 20 % too high",
+      "sensitivity: Table II instead of Fig. 8e in the trace fit"
+    ],
+    "c25_rms": [
+      "measured diffusivity of Fig. 8e read 20 % too high"
+    ],
+    "c25_rms_free": [
+      "cell alone fitted to Fig. 6 without a free scale"
     ]
   },
   "rows": {
-    "defined": 22,
-    "recorded": 22
+    "defined": 24,
+    "recorded": 24
   }
 }

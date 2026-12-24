@@ -14,7 +14,7 @@ from pymrm import (compute_boundary_values, construct_coefficient_matrix, constr
                    construct_grad, newton)
 from pymrm.checks import check_jacobian, find_roots, observed_orders
 from scipy.interpolate import CubicSpline
-from scipy.optimize import minimize_scalar
+from scipy.optimize import least_squares, minimize_scalar
 
 F, R = 96485.33212, 8.314462618        # C/mol, J/mol/K (CODATA)
 
@@ -36,6 +36,9 @@ T_P = {
             30: (2.97e-2, -2.10e-1, 4.92e-1), 40: (-1.39e-2, -9.01e-2, 5.26e-1), 50: (-5.87e-3, -1.30e-1, 6.12e-1)},
     "FEC": {0: (2.04e-1, -7.32e-1, 4.76e-1), 10: (2.08e-1, -7.92e-1, 6.08e-1), 20: (2.09e-1, -8.18e-1, 5.96e-1),
             30: (-4.75e-3, -1.46e-1, 4.77e-1), 40: (6.49e-2, -3.83e-1, 6.46e-1), 50: (2.77e-2, -2.80e-1, 6.34e-1)}}
+# printed 90 % bounds of p1, p2, p3 of the t+ fits, as fractions (LG Table III)
+T_BOUND = {("DMC", 20): (1.05, 0.31, 0.08), ("DMC", 50): (4.36, 0.59, 0.06), ("EMC", 20): (0.64, 0.51, 0.31),
+           ("EMC", 50): (7.91, 1.16, 0.15)}
 CELL_T = {-10: 265.65, 0: 275.65, 10: 285.15, 20: 293.15, 30: 303.15, 40: 313.15, 50: 323.15}  # K, LG A3081
 CURRENT = {-10: 100e-6, 0: 300e-6, 10: 300e-6, 20: 300e-6, 30: 300e-6, 40: 300e-6, 50: 500e-6}  # A, LG Table I
 TEMPS = (0, 10, 20, 30, 40, 50)
@@ -211,12 +214,12 @@ class PulseBatch:
     solution starts linearly in s; BDF2 with variable steps, first step implicit Euler.
     """
 
-    def __init__(self, pulses, grid=Grid(), face="extrapolated", tau_power=1):
+    def __init__(self, pulses, grid=Grid(), face="extrapolated"):
         self.p, self.grid, self.face = list(pulses), grid, face
         g = lambda f: np.array([f(q) for q in self.p], float)
         self.T_I, self.c0 = g(lambda q: q.T_I), g(lambda q: q.c0)
         self.L, self.T = g(lambda q: q.cell.L), g(lambda q: q.el.T)
-        self.k = g(lambda q: 1 / q.cell.tau**tau_power / q.cell.L**2)                    # D*/L^2 = k D, 1/s
+        self.k = g(lambda q: 1 / q.cell.tau / q.cell.L**2)                    # D*/L^2 = k D, 1/s
         # i/(F eps L) in M/s; the salt collects at the anode, z = 0
         self.w = g(lambda q: q.current / q.cell.area / F / q.cell.eps / q.cell.L / 1e3)
         n, m = grid.n, len(self.p)
@@ -405,7 +408,7 @@ def correct(pulses, grid=Grid(), q0=None, recipe=Recipe(), tol=1e-6, maxit=25):
     t = np.array([p.el.scaled(v).t(p.c0) for p, v in zip(pulses, q)])
     tdf = np.array([p.el.scaled(v).tdf(p.c0) for p, v in zip(pulses, q)])
     return {"q": q, "t": t, "tdf": tdf, "t_reported": e["t"], "tdf_reported": e["tdf"], "passes": it,
-            "D_ratio": e["D_ratio"], "salt": out["salt"], "faces": out["faces"], "U_end": out["U_end"]}
+            "D_ratio": e["D_ratio"], "salt": out["salt"], "faces": out["faces"], "U_end": out["U_end"], "t_rest": out["t_rest"]}
 
 
 def pulse_bias(D, tau, L, T_I, window=(0.075, 0.225)):
@@ -413,9 +416,12 @@ def pulse_bias(D, tau, L, T_I, window=(0.075, 0.225)):
 
     ``D`` is the diffusivity in the free electrolyte (m2/s), ``tau`` the tortuosity in D* = D/tau, ``L`` the distance
     between the electrodes (m). A recipe with t = 1 - b/a reports 1 - t too low by q and the thermodynamic factor too
-    high by 1/q. Raises for values that cannot be in these units.
+    high by 1/q. Raises for values that cannot be in these units, and for a pulse below 20 s: a time in minutes would
+    report no bias.
     """
-    if not (1e-14 < D < 1e-7 and tau >= 1 and 0 < L < 0.01 and T_I > 0 and 0 < window[0] < window[1] < 1):
+    if T_I < 20:
+        raise ValueError(f"T_I = {T_I} s: the pulse is given in seconds, at least 20")
+    if not (1e-14 < D < 1e-7 and tau >= 1 and 0 < L < 0.01 and 0 < window[0] < window[1] < 1):
         raise ValueError("D in m2/s, tau >= 1, L in m, T_I in s, window inside (0, 1)")
     fo = D / tau * T_I / L**2
     return fo, rho_window(fo, window)
@@ -478,8 +484,7 @@ INDEPENDENT = (
     ("Lehnert et al. 2025, eNMR, EC:EMC, 20 C", "EMC", 20, 0.343, True),     # arXiv 2512.13225, Table 2
     ("Lehnert et al. 2025, simulation, EC:EMC, 20 C", "EMC", 20, 0.373, True),
     ("Krachkovskiy et al., NMR, EC:DMC, 5 C", "DMC", 5, 0.35, True),         # LG A3092, A3093
-    ("Krachkovskiy et al., NMR, EC:DMC, 35 C", "DMC", 35, 0.32, True),
-    ("Lehnert et al. 2025, simulation, EC:EMC, 50 C", "EMC", 50, 0.373, True))
+    ("Krachkovskiy et al., NMR, EC:DMC, 35 C", "DMC", 35, 0.32, True))
 FIG7_TI = (30, 75, 150, 300, 400, 500, 1000, 2000, 3000)
 GRID_C = (0.1, 0.5, 1.0, 1.5, 2.0, 3.0)
 
@@ -501,7 +506,6 @@ class Config:
     short: float = 120.0
     middle: float = 300.0
     tau_power: int = 1                      # power of tau in D* of the closed form (2: length L tau)
-    cell_tau_power: int = 1                 # the same in the 2017 cell of pymrm
     fig7_route: str = "given tdf"           # or "b/a", the 2019 recipe
     fig7_long: str = "b/a"
     corrected: bool = True
@@ -516,7 +520,10 @@ class Config:
     fig6_fo_factor: float = 1.0
     fig6_shift: float = 0.0                 # shift of the printed windows in x
     low_temps: tuple = (10, 20, 30, 40, 50)  # 0.1 M EC:DMC; the authors discard -10 C, and 0 C is left out (CHOSEN)
-    indep_shift: float = 0.0
+    forward: float = None                    # pulse (s) of the last forward run; None: that of T_I
+    fig6_measured: bool = True              # Fig. 6: compare the fits of the measured diffusivity (False: that of Table II)
+    fig6_scale: bool = True                 # Fig. 6: the cell alone is fitted with a free scale
+    fig6_d_factor: float = 1.0              # factor on the measured diffusivity of Fig. 8e
 
 
 def lg_pulse(cfg, solvent, th, c0, win, T_I=None, d_factor=None, window=None):
@@ -525,15 +532,20 @@ def lg_pulse(cfg, solvent, th, c0, win, T_I=None, d_factor=None, window=None):
                  CURRENT[th], cfg.T_I if T_I is None else T_I, window or win[th])
 
 
+_SOLVED = {}                                # solves kept within a run, by all their inputs
+
+
 def study_ladder(cfg, data):
     p = [lg_pulse(cfg, s, th, 1.0, data["win"]) for s, th in (("DMC", 20), ("DMC", 50), ("EMC", 50))]
     runs = {}
 
     def solve(k):
-        b = PulseBatch(p, Grid().refine(k), face=cfg.face)
-        o = b.solve()
-        e = evaluate(b, o)
-        runs[k] = np.r_[o["U_end"] * 1e3, o["faces"][0], e["b_ratio"]]
+        key = ("ladder", k, cfg.face, cfg.T_I, cfg.d_factor)        # every input of these solves
+        if key not in _SOLVED:
+            b = PulseBatch(p, Grid().refine(k), face=cfg.face)
+            o = b.solve()
+            _SOLVED[key] = np.r_[o["U_end"] * 1e3, o["faces"][0], evaluate(b, o)["b_ratio"]]
+        runs[k] = _SOLVED[key]
         return runs[k]
 
     orders = []
@@ -568,7 +580,7 @@ def study_nyman(cfg, data):
 def study_fig7(cfg, data):
     """Fig. 7 of Ehrl et al. part II: apparent t+ of the simulated 2017 cell against the pulse time."""
     p = [Pulse(E2_ELECTROLYTE, E2_CELL, 1.0, 0.454e-3, float(T)) for T in FIG7_TI]
-    b = PulseBatch(p, cfg.grid, tau_power=cfg.cell_tau_power)
+    b = PulseBatch(p, cfg.grid)
     o = b.solve()
     x = np.linspace(*p[0].window, 61)
     U0 = []
@@ -586,7 +598,7 @@ def study_fig7(cfg, data):
     read = data["fig7"]
     fo = Dstar * np.array(FIG7_TI) / E2_CELL.L**2
     true = float(E2_ELECTROLYTE.t(1.0))
-    long = t_of(o["U_end"], cfg.fig7_long)
+    long = t_of(U0, cfg.fig7_long)                              # the 2019 recipe reads U(T_I) from the window
     i5, i30 = FIG7_TI.index(500), FIG7_TI.index(3000)
     return {"c13_gap_direct": np.max(np.abs(direct - read)), "c13_gap_window": np.max(np.abs(window - read)),
             "c13_second_route": max(np.max(np.abs(direct[3:] - data["fig7_route2"][0])),
@@ -606,14 +618,25 @@ def study_place(cfg, data):
             r[f"Fo_2017_{c}M_{T}"] = cfg.e2_d * np.exp(-0.375 * c) / cfg.e2_tau * T / 500e-6**2
     r["Fo_EMC_2M_50"] = fo_of(lg_pulse(cfg, "EMC", 50, 2.0, data["win"]), cfg.tau_power)
     return {"c14_Fo_DMC_50": r["Fo_DMC_50"], "c14_Fo_DMC_20": r["Fo_DMC_20"], "c14_Fo_2017_used": r["Fo_2017_1M_360"],
-            "c14_Fo_2017_left": r["Fo_2017_1M_960"], "place": r}
+            "c14_Fo_2017_left": r["Fo_2017_1M_960"], "place": r, "c23_steady_50": float(surf(r["Fo_DMC_50"])),
+            "c23_steady_20": float(surf(r["Fo_DMC_20"]))}
 
 
 def study_shape(cfg, data):
     """s-shape against bias in the linear cell."""
     fo = (0.10, 0.22, 0.39, 0.84)
     s = [s_shape(f, cfg.x_early)[0] for f in fo]
-    return {"c15_shape_022": s[1], "c15_shape_039": s[2], "shape": (fo, s, [float(rho(f)) for f in fo])}
+    return {"c15_shape_022": s[1], "shape": (fo, s, [float(rho(f)) for f in fo])}
+
+
+def trace_shape(out, j, T_I, x_early=0.10):
+    """Steepest slope of the simulated U against x over the slope at ``x_early``, and where; the end of the rest is left out."""
+    U, r = CubicSpline(out["sigma"], out["U"][:, j]), out["t_rest"][j] / T_I
+    x = np.linspace(x_early, 0.97, 1500)
+    x = x[rest_of_x(x) < 0.95 * r]
+    s = -np.gradient(U(np.sqrt(rest_of_x(x) / r)), x)
+    i = int(np.argmax(s))
+    return s[i] / s[1], x[i], s[-1] / s[i]
 
 
 def study_headline(cfg, data):
@@ -623,20 +646,20 @@ def study_headline(cfg, data):
     k = correct(p, cfg.grid, recipe=rec)
     q = k["q"] if cfg.corrected else np.ones(2)
     needed = np.array([v.el.scaled(z).t(1.0) for v, z in zip(p, q)])
-    runs = [replace(v, el=v.el.scaled(z), T_I=T) for T in (cfg.short, cfg.middle, cfg.T_I) for v, z in zip(p, k["q"])]
+    runs = [replace(v, el=v.el.scaled(z), T_I=T) for T in (cfg.short, cfg.middle, cfg.forward or cfg.T_I) for v, z in zip(p, k["q"])]
     runs += p                                                  # last two: the published set itself in the cell
     b = PulseBatch(runs, cfg.grid)
-    e = evaluate(b, b.solve(), rec)
+    o = b.solve()
+    e = evaluate(b, o, rec)
     t = e["t"].reshape(4, 2)
+    shape = trace_shape(o, 4, runs[4].T_I, cfg.x_early)
     extra = (e["U0"][4:6] - e["U0"][6:8]) / e["U0"][4:6]
     rep = np.array([v.el.t(1.0) for v in p])
-    return {"c7_t_DMC": needed[0], "c7_t_EMC": needed[1], "c7_fall_DMC": rep[0] - needed[0], "c7_fall_EMC": rep[1] - needed[1],
+    return {"c7_t_DMC": needed[0], "c7_t_EMC": needed[1], "c7_fall_DMC": rep[0] - needed[0],
+            "c7_reported_DMC": t[2, 0], "c15_shape_cell": shape[0], "trace_shape": shape,
             "c7_short_shift": np.max(np.abs(t[0] - k["t"])), "c7_middle_shift": np.max(t[1] - k["t"]),
             "c7_closure": np.max(np.abs(t[2] - rep)), "c19_extra_share": extra[0],
             "c19_extra_mV": 1e3 * (e["U0"][4] - e["U0"][6]), "headline": (rep, needed, t, k)}
-
-
-_SOLVED = {}
 
 
 def _table_solves(cfg, pk, nk):
@@ -651,6 +674,7 @@ def _table_solves(cfg, pk, nk):
     k = {n: np.concatenate([v[n] for v in parts]) for n in ("q", "t", "tdf", "t_reported", "tdf_reported", "D_ratio")}
     k["faces"] = tuple(np.concatenate([v["faces"][j] for v in parts]) for j in (0, 1))
     k["passes"], k["salt"] = [v["passes"] for v in parts], max(v["salt"] for v in parts)
+    k["rest_h"] = max(float(np.max(v["t_rest"])) for v in parts) / 3600
     return k
 
 
@@ -674,14 +698,20 @@ def study_table(cfg, data):
     ratio = np.array([v[1] / v[0] for v in rise.values()])
     ca, cb = k["faces"]
     ind = []
+    source = lambda lab: lab.split(" et al.")[0].split(" and ")[0]
     for lab, s, th, val, same in INDEPENDENT:
         if val is None:
             val = data["check"]["nyman_t_solvent_1M" if "solvent" in lab else "nyman_t_room_1M"]
         tt = (th,) if th % 10 == 0 else (th - 5, th + 5)         # between set points: the mean of the two fits
         pr, co = (np.mean([z[ix[s, 1.0, h], 0] for h in tt]) for z in (rep, new))
-        ind.append((lab, th, val + cfg.indep_shift, pr, co, same))
+        ind.append((lab, th, val, pr, co, same))
     near = [v for v in ind if 20 <= v[1] <= 25]
     gain = [abs(v[4] - v[2]) - abs(v[3] - v[2]) for v in near]   # positive: the printed value is closer
+    # one measurement in two frames of reference counts once; it counts as closer only if both frames agree
+    single = {}
+    for v, g in zip(near, gain):
+        lab = v[0].replace("solvent frame", "").replace("room frame", "")
+        single[lab] = min(g, single.get(lab, g))
     return {"c5_D_error": np.max(np.abs(k["D_ratio"][:nk] - 1)), "c6_gap": np.max(np.abs(k["q"][:nk] - lin[:nk])),
             "c8_ratio_max": np.max(ratio), "c8_count": int(np.sum(ratio <= 0.5)),
             "c8_margin": float(np.min(np.abs(ratio - 0.5))),
@@ -689,9 +719,12 @@ def study_table(cfg, data):
             "c12_c_low": float(np.min(cb[nk:])), "c12_c_high": float(np.max(ca[nk:])),
             "c17_factor_50": 1 / q[ix["DMC", 1.0, 50]], "c17_factor_30": 1 / q[ix["DMC", 1.0, 30]],
             "c17_factor_20": 1 / q[ix["DMC", 1.0, 20]],
-            "c21_shift_20": max(rep[ix[s, 1.0, 20], 0] - new[ix[s, 1.0, 20], 0] for s in ("DMC", "EMC")),
-            "c22_printed_closer": int(np.sum(np.array(gain) > 0)), "c22_margin": float(np.min(np.abs(gain))),
-            "c22_n": len(near), "salt": k["salt"], "closure": float(np.max(np.abs(k["t_reported"] - rep[:, 0]))),
+            "c21_shift_20_EMC": rep[ix["EMC", 1.0, 20], 0] - new[ix["EMC", 1.0, 20], 0],
+            "c21_shift_20_DMC": rep[ix["DMC", 1.0, 20], 0] - new[ix["DMC", 1.0, 20], 0],
+            "c22_printed_closer": sum(g > 0 for g in single.values()), "c22_margin": float(np.min(np.abs(gain))),
+            "c22_n": len(single), "c22_sources": len({source(v[0]) for v in near}),
+            "c22_simulated": sum("simulation" in lab for lab in single), "dilute_linear": 1 - (1 - rep[nk:, 0]) / lin[nk:],
+            "dilute_q": (lin[nk:], q[nk:]), "salt": k["salt"], "closure": float(np.max(np.abs(k["t_reported"] - rep[:, 0]))),
             "table": (keys + low, rep, new, q, lin, rise, k), "independent": ind}
 
 
@@ -723,21 +756,57 @@ def study_closed(cfg, data):
             "c18_length_um": 1e6 * LG_CELL.L * LG_CELL.tau**(cfg.tau_power / 2)}
 
 
+def fit_trace(fo, x, y, window):
+    """FIT of a trace: p1 (linear finite cell at ``fo``) + p2 exp(-(t - T_I)/(p3 T_I)); three starts, the best one.
+
+    Returns the share of the extrapolated U(T_I) that the added voltage has, the rms of the fit, and the constants.
+    """
+    g, r = relaxation(fo, x), rest_of_x(x)
+    fits = [least_squares(lambda p: p[0] * g + p[1] * np.exp(-r / p[2]) - y, [0.8, 0.2, s], bounds=([0, -1, 0.01], [2, 1, 5]))
+            for s in (0.03, 0.3, 2.0)]
+    p = min(fits, key=lambda s: s.cost)
+    xs = np.linspace(*window, 61)
+    cell = p.x[0] * fit_line(xs, relaxation(fo, xs))[1]
+    extra = p.x[1] * fit_line(xs, np.exp(-rest_of_x(xs) / p.x[2]))[1]
+    return extra / (cell + extra), float(np.sqrt(np.mean(p.fun**2))), p.x
+
+
 def study_fig6(cfg, data):
-    """LG Fig. 6: slope over intercept in the printed windows, measured and in the linear finite cell."""
-    rows = []
+    """LG Fig. 6 (2 M, EC:EMC) against the linear finite cell with the diffusivity of Table II and with that of Fig. 8e.
+
+    Per temperature: slope over intercept in the printed windows, and the share of the extrapolated voltage that a fit
+    with one added voltage gives that voltage, beside the share 1 - rho_w that would cancel the shift.
+    """
+    rows, share = [], []
+    to_fo = 1e-10 / LG_CELL.tau * 900 / LG_CELL.L**2 * cfg.fig6_fo_factor
     for th, w in data["win"].items():
         w = (w[0] + cfg.fig6_shift, w[1] + cfg.fig6_shift)
-        d = data["fig6"][th]
-        m = (d[:, 0] >= w[0]) & (d[:, 0] <= w[1])
-        k, b = fit_line(d[m, 0], d[m, 1])
-        fo = float(d_lg("EMC", 2.0, CELL_T[th]) / LG_CELL.tau * 900 / LG_CELL.L**2) * cfg.fig6_fo_factor
-        x = np.linspace(*w, 61)
-        km, bm = fit_line(x, relaxation(fo, x))
-        rows.append((th, fo, float(rho(fo)), k / b, km / bm, int(m.sum())))
-    r = np.array(rows)
-    return {"c20_steeper": int(np.sum(r[:, 3] < r[:, 4])), "c20_margin": float(np.min(np.abs(r[:, 3] - r[:, 4]))),
-            "c20_measured_m10": r[r[:, 0] == -10, 3][0], "c20_model_m10": r[r[:, 0] == -10, 4][0], "fig6": rows}
+        x, y = data["fig6"][th].T
+        m = (x >= w[0]) & (x <= w[1])
+        k, b = fit_line(x[m], y[m])
+        fit, (read, low, high) = 1e10 * float(d_lg("EMC", 2.0, CELL_T[th])), data["fig8"]["EMC", 2.0, th]
+        fo = [to_fo * d for d in (fit, read * cfg.fig6_d_factor)]
+        xs, long = np.linspace(*w, 61), (x >= w[0]) & (x <= 0.8)
+        km = [np.divide(*fit_line(xs, relaxation(f, xs))) for f in fo]
+        rows.append((th, *fo, float(rho(fo[0])), k / b, *km, int(m.sum()), read * cfg.fig6_d_factor / fit))
+        f3 = [fit_trace(f, x[long], y[long], w) for f in fo]
+        free = least_squares(lambda p: (p[0] if cfg.fig6_scale else 1.0) * relaxation(fo[0] * p[1], x[long]) - y[long], [1.0, 1.2],
+                             bounds=([0, 0.2], [2, 5]))
+        share.append((th, f3[0][0], 1 - rho_window(fo[0], w), f3[1][0], 1 - rho_window(fo[1], w), f3[0][1], f3[1][1],
+                      free.x[1], float(np.sqrt(np.mean(free.fun**2)))))
+        if th == 50:                                                       # the ends of the error bar of Fig. 8e
+            ends = [(fit_trace(to_fo * d, x[long], y[long], w)[0], 1 - rho_window(to_fo * d, w)) for d in (low, high)]
+    r, s = np.array(rows), np.array(share)
+    warm = r[:, 0] >= 20
+    closed = ((r[:, 6] - r[:, 5]) / (r[:, 4] - r[:, 5]))[warm]              # part of the gap that the measured D closes
+    hot = s[s[:, 0] == 50][0]
+    pick = hot[3:5] if cfg.fig6_measured else hot[1:3]
+    return {"c20_steeper": int(np.sum(np.all(r[:, 4:5] < r[:, 5:7], axis=1))), "c20_margin": float(np.min(np.abs(r[:, 4:5] - r[:, 5:7]))),
+            "c20_measured_m10": r[r[:, 0] == -10, 4][0], "c20_model_m10": r[r[:, 0] == -10, 5][0],
+            "c24_gap_least": float(closed.min()), "c24_gap_most": float(closed.max()),
+            "c25_share_over_needed": float(pick[0] / pick[1]), "c25_rms": float(s[:, 5:7].max()),
+            "c25_rms_free": float(s[:, 8].max()), "fig6": rows, "fig6_share": share, "fig6_ends": ends,
+            "fig6_d_ratio": (float(r[warm, 8].min()), float(r[warm, 8].max()))}
 
 
 STUDIES = {"ladder": study_ladder, "steady": study_steady, "nyman": study_nyman, "fig7": study_fig7,

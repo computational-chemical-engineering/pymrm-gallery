@@ -2,7 +2,7 @@
 # models.yaml is canonical; this file must not contradict it.
 id: J3.20
 slug: lipf6-electrolyte-transport-properties
-title: "LiPF6 electrolyte transport properties: how the pulse length sets the transference number"
+title: "LiPF6 electrolyte transport properties: how the pulse length shifts the reported transference number"
 section: J
 status: planned
 tier: T1
@@ -22,7 +22,7 @@ reference:
   doi: "10.1149/2.0571912jes"
   note: >
     Read from the page images (journal page = A(PDF page + 3077)): cell (A3080, A3081), Table I and Eqs. 1 to 3 (A3082),
-    Eqs. 6 to 11 (A3083), late range (A3086), Fig. 6 and Eqs. 13, 14 (A3087), Table II (A3090), comparison with other work
+    Eqs. 6 to 11 (A3083), late range (A3086), Fig. 6 and Eqs. 13, 14 (A3087), Figs. 8d, 8e (A3089), Table II (A3090), comparison with other work
     (A3091 to A3093), Table III (A3095). The Supporting Information was read; it has no pulse of another length. No PDF
     and no page image is stored in the repository.
 
@@ -54,11 +54,12 @@ origin_not_consulted:
     container: "as quoted by Landesfeind and Gasteiger (2019), pp. A3091 to A3093"
 
 pymrm_min_version: "3.4.1"
-runtime_seconds: 124
+runtime_seconds: 121
 datasets:
   - ehrl-2017-fig7.csv
   - landesfeind-gasteiger-2019-fig6.csv
   - landesfeind-gasteiger-2019-fig6-windows.csv
+  - landesfeind-gasteiger-2019-fig8-D.csv
   - check_values.csv
 
 validation:
@@ -77,6 +78,8 @@ agreement: >
   The model redraws the simulated 2017 curve within 0.004 in the transference number. The values are printed on the page and checked by CI.
 
 caveats: >
-  The page gives the size of one effect, not the true transference number. Near 25 C the corrected values lie further from the
-  independent values than the printed ones. The measured traces of Fig. 6 relax faster than the model at every temperature, so
-  something that the model leaves out acts on the voltage. The windows of Fig. 6 are used for every solvent and concentration (CHOSEN).
+  The page gives the size of one effect, not the true transference number, and does not show that the published values are too high.
+  The measured traces of Fig. 6 relax faster than the model at every temperature; about half of the gap from 20 C up comes from
+  the fitted diffusivity, the cause of the rest is not established. A fit gives them an extra voltage that can be large enough to cancel the
+  shift. From 20 to 25 C the independent values lie closer to the printed ones. The windows of Fig. 6 are used for every solvent and
+  concentration (CHOSEN).

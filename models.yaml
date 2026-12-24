@@ -9417,14 +9417,15 @@ models:
 
   - id: J3.20
     slug: lipf6-electrolyte-transport-properties
-    title: "LiPF6 electrolyte transport properties: how the pulse length sets the transference number"
+    title: "LiPF6 electrolyte transport properties: how the pulse length shifts the reported transference number"
     description: >
       Landesfeind and Gasteiger (2019) tabulate conductivity, diffusivity, thermodynamic factor and transference number of
       LiPF6 in carbonate solvents, the last two from a 15 min pulse in a lithium cell with a 500 um separator and a formula for
       semi-infinite diffusion. The same group had shown in 2017 that too long a pulse makes the transference number too high. The page
       puts the 2019 set in a pymrm model of the 2019 cell, checks the model on the 2017 curve, and computes how large the effect of a
-      15 min pulse is. It also brings the sets of Valoen and
-      Reimers (2005) and Nyman et al. (2008) to one definition of the diffusivity.
+      15 min pulse is. The measured voltages of the paper allow a second effect of about the same size that works the other way, so the net error is
+      open. The page also converts the diffusivity of Nyman et al. (2008) to Fick's law and quotes the criterion for semi-infinite diffusion given by
+      Valoen and Reimers (2005).
     section: J
     status: planned
     tier: T1
@@ -9446,7 +9447,7 @@ models:
         (2008), Electrochimica Acta 53 6356-6365, doi 10.1016/j.electacta.2008.04.023. Ehrl et al. (2017), parts I and II, Journal of The Electrochemical Society
         164(4) A826-A836 and 164(12) A2716-A2731, doi 10.1149/2.1131704jes and 10.1149/2.1681712jes, on the pulse experiment.
     pymrm_api: [construct_grad, construct_div, construct_convflux_upwind, construct_coefficient_matrix, compute_boundary_values, newton, checks.check_jacobian, checks.find_roots, checks.observed_orders]
-    data: {tier: 1, method: table, status: placeholder, note: "Tables I to III are printed; Fig. 6 and the simulated Fig. 7 of Ehrl et al. (2017, part II) digitised"}
+    data: {tier: 2, method: table, status: placeholder, note: "Tables I to III are printed; Fig. 6, points of Figs. 8d and 8e, and the simulated Fig. 7 of Ehrl et al. (2017, part II) digitised"}
     related: [J3.17, J3.4, J3.5]
 
   - id: J3.22
