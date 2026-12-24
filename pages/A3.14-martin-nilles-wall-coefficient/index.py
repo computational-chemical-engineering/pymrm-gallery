@@ -28,7 +28,7 @@
 #
 # Martin and Nilles (1993) fit a radial conductivity $\Lambda_r$ and a wall coefficient $\alpha_w$ to radial temperature profiles of gas flowing through packed tubes, and state that in general $\Lambda_r$ can be determined with greater certainty than $\alpha_w$ (p. 1472).
 #
-# **At a constant wall flux, with the flux and the wall temperature known, a developed profile is one straight line: its slope gives $\Lambda_r$, its intercept $\alpha_w$, and for the sensor radii of Nilles' profiles $\alpha_w$ is the less certain of the two when $BI_D = \alpha_wD/\Lambda_r$ ($D$ the tube diameter) exceeds about 6.9.** An error of the wall temperature adds to that of $\alpha_w$ alone: read once, with the noise of one sensor, it lowers this limit to about 3.1. In the paper's fits (Abb. means figure), with the wall temperature taken as exact, $\alpha_w$ is clearly the less certain one in Abb. 9a, and the two are comparable in 9b and 10a. This concerns the noise of one fitted profile, not the scatter between experiments.
+# **At a constant wall flux, with the flux and the wall temperature known, a developed profile is one straight line: its slope gives $\Lambda_r$, its intercept $\alpha_w$, and for the sensor radii of Nilles' profiles $\alpha_w$ is the less certain of the two when $BI_D = \alpha_wD/\Lambda_r$ ($D$ the tube diameter) exceeds about 6.9.** An error of the wall temperature adds to that of $\alpha_w$ alone: read once, with the noise of one sensor, it lowers this limit to about 3.1. In three of the paper's four fits (Abb. means figure), with the wall temperature taken as exact, $\alpha_w$ is clearly the less certain one at $BI_D$ = 26 (Abb. 9a), and the two are comparable at 8.1 and 5.6 (Abb. 9b and 10a). This concerns the noise of one fitted profile, not the scatter between experiments.
 
 # %%
 # Bootstrap: the pymrm this page was checked with, and the gallery files it was
@@ -271,16 +271,16 @@ say("**At a constant wall flux, with the flux and the wall temperature known, a 
     "**A wall temperature read once, with the noise of one sensor, lowers the crossing to <<t:.2f>>:** the error of $T_w$ shifts every ordinate alike, so it adds to the intercept alone, and $\\mathrm{rms}(h)$ is replaced by "
     "$\\sqrt{\\mathrm{rms}(h)^2 + S}$ with $S$ = <<S:.3f>> for these sensors. The covariance matrix of the straight-line fit under that common error gives <<tc:.2f>>, and every ratio of the rule is then <<f:.1f>> times larger. "
     "The page's fits hold the inlet and wall temperatures instead. The crossing then runs from <<lo:.1f>> to <<hi:.1f>> for GZ from 0.1 to 5; with the wall flux known it runs from <<qlo:.1f>> to <<qhi:.1f>>. At GZ 10 and 20 it is higher in both cases.\n\n"
-    "**Applied to the paper's fits** (the measured temperatures cancel from these ratios, which follow from the printed GZ and $BI_D$ and the sensor radii, so they do not test the rule), $\\sigma(\\alpha_w)/\\sigma(\\Lambda_r)$ is <<a:.1f>> at Pe 1.73, "
-    "<<b:.1f>> at Pe 407 and <<c:.1f>> at Pe 376 with $D/d$ = 2.33, the wall temperature taken as exact. The first is a clear case; the other two lie near the crossing. The value below 1 for 10a is not secure: it passes 1 at $BI_D$ = <<flip:.1f>>, "
+    "**In the paper's fits** $\\sigma(\\alpha_w)/\\sigma(\\Lambda_r)$, from the covariance matrix with the inlet and wall temperatures taken as exact, is <<a:.1f>> at Pe 1.73, "
+    "<<b:.1f>> at Pe 407 and <<c:.1f>> at Pe 376 with $D/d$ = 2.33. The measured temperatures cancel from these ratios, which follow from the printed GZ and $BI_D$ and the sensor radii, so they do not test the rule against data. The first is a clear case; the other two lie near the crossing. The value below 1 for 10a is not secure: it passes 1 at $BI_D$ = <<flip:.1f>>, "
     "<<rel:.0f>> % above the printed <<bd10:g>>, which carries ± <<sb10:.0f>> %, and the paper notes that such a profile is not radially symmetric. (It adds that the mean over the four measured radii is still nearly symmetric, p. 1472.) "
     "\n\nThe paper's general statement is on $\\alpha_w$, and the paper measures the uncertainty of $\\alpha_w$ by the sum $\\sigma_{BI} + \\sigma_{GZ}$ (p. 1472). That sum always exceeds $\\sigma_{GZ}$, so by this measure the statement holds in every panel (in 10b <<u4:g>> against <<q4:g>> %, from the printed box). "
-    "The sum leaves out that GZ and BI are correlated; with the correlation, and the wall temperature exact, the ratio is below 1 in 10a and 10b (<<c:.2f>> and <<r10b:.3f>>). "
+    "The sum leaves out that GZ and BI are correlated; with the computed correlation, and the wall temperature exact, the ratio is below 1 in 10a (<<c:.2f>>) and in 10b (<<p10b:.2f>> from the printed standard deviations, <<r10b:.3f>> from the page's own, which do not reproduce them). "
     "The paper follows the statement with the remark that $\\Lambda_r$ agrees with a known correlation in almost all cases (p. 1472), which this page does not examine.",
     s=B["c5_star"], w=100 * B["c5_star_share"], t=B["c5_star_tw"], S=B["c5_S"], tc=B["c5_star_tw_cov"], f=B["c5_star"] / B["c5_star_tw"],
     lo=B["c5_low"], hi=B["c5_high"], qlo=B["c5_qw_low"], qhi=B["c5_qw_high"],
     a=B["ratio_9a"], b=B["ratio_9b"], c=B["ratio_10a"], flip=B["c4_flip_10a"], bd10=M.BOX["10a"]["BD"],
-    rel=100 * (B["c4_flip_10a"] / M.BOX["10a"]["BD"] - 1), sb10=100 * M.BOX["10a"]["sB"], r10b=B["ratio_10b"],
+    rel=100 * (B["c4_flip_10a"] / M.BOX["10a"]["BD"] - 1), sb10=100 * M.BOX["10a"]["sB"], r10b=B["ratio_10b"], p10b=B["printed_10b"],
     u4=100 * (M.BOX["10b"]["sB"] + M.BOX["10b"]["sG"]), q4=100 * M.BOX["10b"]["sG"])
 assert abs(B["c5_star_tw_cov"] / B["c5_star_tw"] - 1) < 1e-6   # two routes: closed form and covariance matrix
 say("**What stays unexplained** (no cause is suggested for any of these):\n\n"
@@ -337,7 +337,7 @@ say("**Abb. 8.** The curves need $K_\\infty f(D/d)$, which the paper does not pr
     "**Abb. 7** ($D/d$ 2.55, Pe 3878): 57.5 K of 66.1 K, a share of <<p7:.3f>>; the correlations, with the inputs of Abb. 8, give <<c7:.3f>>. "
     "**Abb. 6** ($D/d$ 51, Pe 1): 0.44 K of 2.2 K, a share of <<p6:.3f>>; the correlations give <<c6:.3f>>, a factor <<f6:.2f>> lower. This is a miss. "
     "At the $BI_D$ of <<b51:.0f>> that the correlations give there, the line rule puts $\\sigma(\\alpha_w)$ at about <<ls:.0f>> times $\\sigma(\\Lambda_r)$. "
-    "Abb. 8 also shows many shares measured by Nilles, which the page did not digitise; by eye, those at small Pe lie above the curve for $D/d$ near 10, so Abb. 6 is not a lone miss.",
+    "Abb. 8 also shows many shares measured by Nilles, which the page did not digitise; by eye, those for $D/d$ near 10 at Pe below about 20, where no curve is drawn, lie above what the correlations give, so Abb. 6 is not a lone miss.",
     K=B["c7_K"], n=B["c7_n"], r=B["c7_joint"], r3=B["c7_rms_Dd3"], r10=B["c7_rms_Dd10"], r30=B["c7_rms_Dd30"], e=_c30, l8=_low["8"], l5=_low["5.78"],
     p7=57.5 / 66.1, c7=B["abb7"], p6=0.44 / 2.2, c6=B["abb6"], f6=B["abb6_ratio"], b51=M.bi_d0(51), ls=M.bi_d0(51) / B["c5_star"])
 
@@ -668,7 +668,7 @@ print(f"run time (here {time.time() - T_START:.1f} s; " + ", ".join(f"{k} {v:.1f
 #   At constant wall temperature the profile is a Bessel function: it looks nearly straight, but the intercept does not give $\alpha_w$.
 # - **Quote the correlation of the two fitted groups,** or the standard deviation of $\alpha_w$ itself. The standard deviations of GZ and BI alone do not give it.
 # - **Do not back $\alpha_w$ out of an overall coefficient** when the wall share is small: `alpha_w_error(Dd, e)` gives the error at Pe → 0, developed, for a given error in $\Lambda_r$. At constant flux a conductivity too low by more than the wall share allows leaves no wall coefficient, and the function raises a `ValueError` (at constant wall temperature it also stops with an error).
-# - **Another profile:** set `R_MM` to your tube radius and add your Pe, D/d, GZ, BI_D, standard deviations, four sums of squares and $T_w$ to `BOX`. **Another correlation:** change the constants in `bi_d0`, `bi_d`, `lam_ratio` and `f_dd`. For a velocity profile, multiply the time term of `RadialMarch` by $u(r)/u_0$.
+# - **Another profile:** set `R_MM` to your tube radius and add your Pe, D/d, GZ, BI_D, standard deviations, four sums of squares and $T_w$ to `BOX`. **Another correlation:** set the 5 of Eq. 11 and the Prandtl number with `Config(b1=..., Pr=...)` and pass it as `cfg`; the other constants are numbers in the code of `bi_d0`, `bi_d` (1.3 stands in both), `lam_ratio` and `f_dd`. For a velocity profile, multiply the time term of `RadialMarch` by $u(r)/u_0$.
 # - **Related pages:** `A3.15` (constant wall temperature with a parabolic velocity; its plug-flow case has the limit 5.783), `A3.12` (the radial conductivity alone), `D2.5` (axial conduction in a bed).
 
 # %%
