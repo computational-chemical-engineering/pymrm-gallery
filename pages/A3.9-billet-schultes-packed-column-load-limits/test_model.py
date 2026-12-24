@@ -50,3 +50,5 @@ def test_worked_example():
     ex = M.worked_example(M.C0)
     assert ex["ex_dev_max"] < 2e-3
     assert abs(ex["ex_u_V_S_psi"] / M.EXAMPLE_PRINTED["u_V_S"] - 1) < 2e-4
+    assert abs(ex["ex_ubar"] / 0.0458 - 1) < 4e-3                  # Eq. 16 with the holdup of Eq. 12, printed value
+    assert ex["ex_ubar_printed_form"] > 1.4 * ex["ex_ubar"]

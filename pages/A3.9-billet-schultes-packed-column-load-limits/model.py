@@ -484,10 +484,17 @@ class Column:
         low, top = self.area(uL)
         return low + (top - low) * (uV / self.refs(uV, uL)[1]) ** self.cfg.n13
 
-    def liquid_velocity(self, uV, uL):
-        """Eq. 16 above the loading point: effective liquid velocity, m/s."""
+    def liquid_velocity(self, uV, uL, holdup="h_S"):
+        """Eq. 16: effective liquid velocity between loading and flooding, m/s.
+
+        ``holdup`` "h_S" is the printed form (holdup of Eq. 11); "h_L" takes the holdup of Eq. 12, as the worked
+        example of the 1995 paper does. Below the loading velocity of :meth:`refs` the value is too low.
+        """
+        if holdup not in ("h_S", "h_L"):
+            raise ValueError("holdup is 'h_S' (Eq. 11, as printed) or 'h_L' (Eq. 12)")
         uS, uF = self.refs(uV, uL)
-        return uL / self.h_S(uL) * (1 - ((uV - uS) / (uF - uS)) ** 2)
+        h = self.h_S(uL) if holdup == "h_S" else self.h_L(uV, uL)
+        return uL / h * (1 - ((uV - uS) / (uF - uS)) ** 2)
 
     def beta_L(self, ubar, area, D_L):
         """Eq. 6: volumetric liquid-side coefficient, 1/s."""
@@ -943,7 +950,8 @@ def worked_example(cfg):
     back = sum(abs(calc[k] - EXAMPLE_PRINTED[k]) <= EXAMPLE_UNIT[k] / 2 for k in calc)
     u_psi = brentq(lambda u: (cfg.g / EXAMPLE_PSI_S) ** 0.5 * col._shape_S(col.h_S(u * to_load)) - u, 0.5, 6.0, xtol=1e-14)
     return {**{f"ex_{k}": v for k, v in calc.items()}, "ex_dev_max": max(dev.values()), "ex_devs": dev,
-            "ex_digits_back": back, "ex_u_V_S_psi": u_psi, "ex_u_V_op": uV}
+            "ex_digits_back": back, "ex_u_V_S_psi": u_psi, "ex_u_V_op": uV,
+            "ex_ubar": col.liquid_velocity(uV, uL, "h_L"), "ex_ubar_printed_form": col.liquid_velocity(uV, uL)}
 
 
 def study_example(cfg, ctx):

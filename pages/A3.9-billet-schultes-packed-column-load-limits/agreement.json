@@ -480,6 +480,16 @@
       "value": 0.16320410556354847,
       "rtol": 0.001
     },
+    "ex_ubar": {
+      "kind": "value",
+      "value": 0.04573449370973596,
+      "rtol": 0.001
+    },
+    "ex_ubar_printed_form": {
+      "kind": "value",
+      "value": 0.06557785300384796,
+      "rtol": 0.001
+    },
     "ex_dev_max": {
       "kind": "bound",
       "value": 0.0014479272715577363,
@@ -494,6 +504,9 @@
     ],
     "c12_in": [
       "10 %"
+    ],
+    "c12_out": [
+      "17 %"
     ],
     "c15_window_own_c": [
       "0.90"
@@ -857,6 +870,12 @@
     ],
     "c11_median_20": [
       "psi_Fl of Eq. 37 in Eq. 28"
+    ],
+    "ex_ubar": [
+      "loading and flooding velocities at the liquid load of the point in place of its flow ratio"
+    ],
+    "ex_ubar_printed_form": [
+      "loading and flooding velocities at the liquid load of the point in place of its flow ratio"
     ],
     "ex_dev_max": [
       "loading and flooding velocities at the liquid load of the point in place of its flow ratio"
