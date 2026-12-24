@@ -14,7 +14,7 @@
       "value": 1.5771592266933396,
       "max": 5.0,
       "basis": "chosen",
-      "note": "mM, a tenth of the printed 47.9"
+      "note": "mM, a tenth of the 47.9 read from Fig. 8"
     },
     "scan_ERY_change_max": {
       "kind": "bound",
@@ -35,14 +35,14 @@
       "value": 134.51774869801196,
       "min": 100.0,
       "basis": "chosen",
-      "note": "printed ERY change over the largest computed one"
+      "note": "ERY change of Fig. 8 over the largest computed one"
     },
-    "same_ERY_worst": {
+    "same_ERY_bound": {
       "kind": "bound",
-      "value": 0.9924799697336084,
-      "max": 1.0,
+      "value": 3.005615536140496,
+      "max": 5.0,
       "basis": "chosen",
-      "note": "mM, over bead size, bead diffusivity and capacity"
+      "note": "mM, no kinetics of the first enzyme; DIGITISED conversion"
     },
     "exact_gap_needed": {
       "kind": "bound",
@@ -98,7 +98,7 @@
       "value": 1.733129349140839,
       "min": 0.5,
       "basis": "chosen",
-      "note": "fall over the printed fall"
+      "note": "fall over the fall in Fig. 8"
     },
     "ERY_offset_fall_fraction": {
       "kind": "bound",
@@ -224,46 +224,6 @@
       "value": 0.19655616680076093,
       "rtol": 0.0001
     },
-    "film_ERY_change": {
-      "kind": "value",
-      "value": 0.0020724734148558355,
-      "rtol": 0.0001
-    },
-    "film_GA_low": {
-      "kind": "value",
-      "value": 40.45705401126887,
-      "rtol": 0.0001
-    },
-    "film_GA_high": {
-      "kind": "value",
-      "value": 40.26049784446811,
-      "rtol": 0.0001
-    },
-    "film_ERY_low": {
-      "kind": "value",
-      "value": 46.00515545180476,
-      "rtol": 0.0001
-    },
-    "film_ERY_high": {
-      "kind": "value",
-      "value": 46.003082978389905,
-      "rtol": 0.0001
-    },
-    "film_GA_change_105": {
-      "kind": "value",
-      "value": 0.21618832224892515,
-      "rtol": 0.0001
-    },
-    "film_GA_excess": {
-      "kind": "value",
-      "value": 0.45705401126887324,
-      "rtol": 0.0001
-    },
-    "hand_GA_excess": {
-      "kind": "value",
-      "value": 0.3211568671290755,
-      "rtol": 0.0001
-    },
     "scan_GA_max_value": {
       "kind": "value",
       "value": 1.5771592266933396,
@@ -272,31 +232,6 @@
     "scan_ERY_max_value": {
       "kind": "value",
       "value": 0.02119642732554894,
-      "rtol": 0.0001
-    },
-    "scan_GA_change_min": {
-      "kind": "value",
-      "value": 0.021390300393676398,
-      "rtol": 0.0001
-    },
-    "scan_ERY_change_min": {
-      "kind": "value",
-      "value": 0.0001737544412776515,
-      "rtol": 0.0001
-    },
-    "scan_GA_excess_max": {
-      "kind": "value",
-      "value": 3.4879105934185475,
-      "rtol": 0.0001
-    },
-    "scan_ERY_excess_max": {
-      "kind": "value",
-      "value": 0.0507185478069232,
-      "rtol": 0.0001
-    },
-    "effectiveness_min": {
-      "kind": "value",
-      "value": 0.9721609728259671,
       "rtol": 0.0001
     },
     "same_film_needed": {
@@ -322,6 +257,46 @@
     "same_ERY_ga_capacity": {
       "kind": "value",
       "value": 27.061473277840932,
+      "rtol": 0.0001
+    },
+    "same_ERY_thick": {
+      "kind": "value",
+      "value": 3.4840451665791363,
+      "rtol": 0.0001
+    },
+    "bound_conversion": {
+      "kind": "value",
+      "value": 0.5625,
+      "rtol": 0.0001
+    },
+    "bound_film": {
+      "kind": "value",
+      "value": 0.0028068262671032155,
+      "rtol": 0.0001
+    },
+    "same_ERY_bound_inlet": {
+      "kind": "value",
+      "value": 3.0044971677850967,
+      "rtol": 0.0001
+    },
+    "film_capacity_returned": {
+      "kind": "value",
+      "value": 18.66942589170149,
+      "rtol": 0.0001
+    },
+    "matched_ERY_same": {
+      "kind": "value",
+      "value": 0.5176401949666314,
+      "rtol": 0.0001
+    },
+    "matched_ERY_scaled": {
+      "kind": "value",
+      "value": 0.6278331656578828,
+      "rtol": 0.0001
+    },
+    "matched_ERY_half": {
+      "kind": "value",
+      "value": 1.0411994215815952,
       "rtol": 0.0001
     },
     "sh_needed_GA_min": {
@@ -374,6 +349,11 @@
       "value": 0.0020843333333333334,
       "rtol": 0.0001
     },
+    "conversion_mba": {
+      "kind": "value",
+      "value": 0.06253,
+      "rtol": 0.0001
+    },
     "mean_rate_ratio": {
       "kind": "value",
       "value": 2.693906924676156,
@@ -389,19 +369,9 @@
       "value": 0.02454974337389748,
       "rtol": 0.001
     },
-    "half_width_GA_min": {
-      "kind": "value",
-      "value": 23.729806159324053,
-      "rtol": 0.001
-    },
     "half_width_GA_max": {
       "kind": "value",
       "value": 61.00471808459022,
-      "rtol": 0.001
-    },
-    "half_width_ERY_min": {
-      "kind": "value",
-      "value": 6.468449442084368,
       "rtol": 0.001
     },
     "half_width_ERY_max": {
@@ -419,114 +389,39 @@
       "value": 2.066897235673324,
       "rtol": 0.001
     },
+    "capacity_end_ratio_GA": {
+      "kind": "value",
+      "value": 0.9824698575967418,
+      "rtol": 0.001
+    },
+    "fall_GA": {
+      "kind": "value",
+      "value": 48.264704656299855,
+      "rtol": 0.001
+    },
+    "fall_GA_half": {
+      "kind": "value",
+      "value": 53.06460075376192,
+      "rtol": 0.001
+    },
+    "fall_ERY": {
+      "kind": "value",
+      "value": 97.53550071741171,
+      "rtol": 0.001
+    },
+    "fall_ERY_half": {
+      "kind": "value",
+      "value": 120.4131137688318,
+      "rtol": 0.001
+    },
     "GA_one_rms": {
       "kind": "value",
       "value": 0.20720202199191842,
       "rtol": 0.001
     },
-    "GA_one_aicc": {
-      "kind": "value",
-      "value": -55.46244039984678,
-      "rtol": 0.001
-    },
-    "GA_perflow_rms": {
-      "kind": "value",
-      "value": 0.04905829783770913,
-      "rtol": 0.001
-    },
-    "GA_perflow_aicc": {
-      "kind": "value",
-      "value": -97.25650411767953,
-      "rtol": 0.001
-    },
-    "GA_perflow_capacity_rms": {
-      "kind": "value",
-      "value": 0.046766910839616864,
-      "rtol": 0.001
-    },
-    "GA_perflow_capacity_aicc": {
-      "kind": "value",
-      "value": -67.50317437864024,
-      "rtol": 0.001
-    },
-    "GA_film_rms": {
-      "kind": "value",
-      "value": 0.09773532759681869,
-      "rtol": 0.001
-    },
-    "GA_film_aicc": {
-      "kind": "value",
-      "value": -78.73397342205806,
-      "rtol": 0.001
-    },
-    "GA_offset_rms": {
-      "kind": "value",
-      "value": 0.06200054127146326,
-      "rtol": 0.001
-    },
-    "GA_offset_aicc": {
-      "kind": "value",
-      "value": -100.55781988494381,
-      "rtol": 0.001
-    },
-    "GA_time_rms": {
-      "kind": "value",
-      "value": 0.059488111237774866,
-      "rtol": 0.001
-    },
-    "GA_time_aicc": {
-      "kind": "value",
-      "value": -102.21248523434494,
-      "rtol": 0.001
-    },
-    "GA_capacity_flow_rms": {
-      "kind": "value",
-      "value": 0.07005095257254133,
-      "rtol": 0.001
-    },
-    "GA_capacity_flow_aicc": {
-      "kind": "value",
-      "value": -95.67462964635763,
-      "rtol": 0.001
-    },
-    "GA_bypass_rms": {
-      "kind": "value",
-      "value": 0.13699499254092667,
-      "rtol": 0.001
-    },
-    "GA_bypass_aicc": {
-      "kind": "value",
-      "value": -68.84576951805991,
-      "rtol": 0.001
-    },
     "ERY_one_rms": {
       "kind": "value",
       "value": 0.43813257452629906,
-      "rtol": 0.001
-    },
-    "ERY_one_aicc": {
-      "kind": "value",
-      "value": -25.509349313504885,
-      "rtol": 0.001
-    },
-    "ERY_perflow_rms": {
-      "kind": "value",
-      "value": 0.093360955966702,
-      "rtol": 0.001
-    },
-    "ERY_perflow_aicc": {
-      "kind": "value",
-      "value": -71.51794872592565,
-      "rtol": 0.001
-    },
-    "ERY_perflow_capacity_rms": {
-      "kind": "value",
-      "value": 0.04273206395990342,
-      "rtol": 0.001
-    },
-    "ERY_perflow_capacity_aicc": {
-      "kind": "value",
-      "value": -71.11222912525224,
       "rtol": 0.001
     },
     "ERY_film_rms": {
@@ -539,6 +434,36 @@
       "value": -43.3843181190055,
       "rtol": 0.001
     },
+    "GA_perflow_rms": {
+      "kind": "value",
+      "value": 0.04905829783770913,
+      "rtol": 0.001
+    },
+    "GA_perflow_aicc": {
+      "kind": "value",
+      "value": -97.25650411767953,
+      "rtol": 0.001
+    },
+    "GA_offset_rms": {
+      "kind": "value",
+      "value": 0.06200054127146326,
+      "rtol": 0.001
+    },
+    "GA_offset_aicc": {
+      "kind": "value",
+      "value": -100.55781988494381,
+      "rtol": 0.001
+    },
+    "ERY_perflow_rms": {
+      "kind": "value",
+      "value": 0.093360955966702,
+      "rtol": 0.001
+    },
+    "ERY_perflow_aicc": {
+      "kind": "value",
+      "value": -71.51794872592565,
+      "rtol": 0.001
+    },
     "ERY_offset_rms": {
       "kind": "value",
       "value": 0.07293400421225102,
@@ -549,49 +474,9 @@
       "value": -94.0613452782169,
       "rtol": 0.001
     },
-    "ERY_time_rms": {
-      "kind": "value",
-      "value": 0.0878110639665099,
-      "rtol": 0.001
-    },
-    "ERY_time_aicc": {
-      "kind": "value",
-      "value": -86.63604425309667,
-      "rtol": 0.001
-    },
-    "ERY_capacity_flow_rms": {
-      "kind": "value",
-      "value": 0.10273607193099588,
-      "rtol": 0.001
-    },
-    "ERY_capacity_flow_aicc": {
-      "kind": "value",
-      "value": -80.35701284441083,
-      "rtol": 0.001
-    },
-    "ERY_bypass_rms": {
-      "kind": "value",
-      "value": 0.27053825981372753,
-      "rtol": 0.001
-    },
-    "ERY_bypass_aicc": {
-      "kind": "value",
-      "value": -41.6270033177965,
-      "rtol": 0.001
-    },
     "GA_offset": {
       "kind": "value",
       "value": 0.7307738640453065,
-      "rtol": 0.001
-    },
-    "GA_offset_kapp_low": {
-      "kind": "value",
-      "value": 105.11405025966666,
-      "rtol": 0.001
-    },
-    "GA_offset_kapp_high": {
-      "kind": "value",
-      "value": 22.022560548633425,
       "rtol": 0.001
     },
     "GA_offset_rms_km100": {
@@ -609,29 +494,9 @@
       "value": -3.3013157672642848,
       "rtol": 0.001
     },
-    "GA_fig6_aicc_difference": {
-      "kind": "value",
-      "value": -3.3013157672642848,
-      "rtol": 0.001
-    },
-    "GA_fig7_aicc_difference": {
-      "kind": "value",
-      "value": -9.037879111939631,
-      "rtol": 0.001
-    },
     "ERY_offset": {
       "kind": "value",
       "value": 0.06635985821798801,
-      "rtol": 0.001
-    },
-    "ERY_offset_kapp_low": {
-      "kind": "value",
-      "value": 194.45113830876198,
-      "rtol": 0.001
-    },
-    "ERY_offset_kapp_high": {
-      "kind": "value",
-      "value": 25.012035903382312,
       "rtol": 0.001
     },
     "ERY_offset_rms_km100": {
@@ -649,14 +514,44 @@
       "value": -22.543396552291256,
       "rtol": 0.001
     },
+    "offset_km_GA": {
+      "kind": "value",
+      "value": 409.4791109157727,
+      "rtol": 0.001
+    },
+    "offset_km_ERY": {
+      "kind": "value",
+      "value": 358.07694876527484,
+      "rtol": 0.001
+    },
+    "offset_share_GA_min": {
+      "kind": "value",
+      "value": 0.23147730885185508,
+      "rtol": 0.001
+    },
+    "offset_share_GA_max": {
+      "kind": "value",
+      "value": 0.6589484797523053,
+      "rtol": 0.001
+    },
+    "offset_share_ERY_min": {
+      "kind": "value",
+      "value": 0.5909159235795904,
+      "rtol": 0.001
+    },
+    "offset_share_ERY_max": {
+      "kind": "value",
+      "value": 0.9787589707667849,
+      "rtol": 0.001
+    },
+    "GA_fig7_aicc_difference": {
+      "kind": "value",
+      "value": -9.037879111939631,
+      "rtol": 0.001
+    },
     "ERY_fig6_aicc_difference": {
       "kind": "value",
       "value": -19.409398892744505,
-      "rtol": 0.001
-    },
-    "ERY_fig7_aicc_difference": {
-      "kind": "value",
-      "value": -22.543396552291256,
       "rtol": 0.001
     }
   },
@@ -671,49 +566,10 @@
     "film_GA_change": [
       "bead diameters x 20"
     ],
-    "film_ERY_change": [
-      "bead diameters x 20"
-    ],
-    "film_GA_low": [
-      "bead diameters x 20"
-    ],
-    "film_GA_high": [
-      "bead diameters x 20"
-    ],
-    "film_ERY_low": [
-      "bead diameters x 20"
-    ],
-    "film_ERY_high": [
-      "bead diameters x 20"
-    ],
-    "film_GA_change_105": [
-      "bead diameters x 20"
-    ],
-    "film_GA_excess": [
-      "bead diameters x 20"
-    ],
-    "hand_GA_excess": [
-      "bead diameters x 20"
-    ],
     "scan_GA_max_value": [
       "bead diameters x 20"
     ],
     "scan_ERY_max_value": [
-      "bead diameters x 20"
-    ],
-    "scan_GA_change_min": [
-      "bead diameters x 20"
-    ],
-    "scan_ERY_change_min": [
-      "bead diameters x 20"
-    ],
-    "scan_GA_excess_max": [
-      "bead diameters x 20"
-    ],
-    "scan_ERY_excess_max": [
-      "bead diameters x 20"
-    ],
-    "effectiveness_min": [
       "bead diameters x 20"
     ],
     "sh_needed_GA_min": [
@@ -742,7 +598,7 @@
     "same_ERY_ratio": [
       "ERY tube given the GA capacity"
     ],
-    "same_ERY_worst": [
+    "same_ERY_bound": [
       "ERY tube given the GA capacity"
     ],
     "exact_gap_needed": [
@@ -752,10 +608,10 @@
       "exact route only: GA capacity 5 % high"
     ],
     "printed_GA": [
-      "printed change taken from 5 instead of 2 uL/min"
+      "sensitivity: change of Fig. 8 taken from 5 instead of 2 uL/min"
     ],
     "printed_ERY": [
-      "printed change taken from 5 instead of 2 uL/min"
+      "sensitivity: change of Fig. 8 taken from 5 instead of 2 uL/min"
     ],
     "capacity_ratio": [
       "ERY tube given the GA capacity",
@@ -763,27 +619,61 @@
     ],
     "same_film_needed": [
       "GA capacity 14 instead of 12.88 mM/min",
-      "printed change taken from 5 instead of 2 uL/min"
+      "sensitivity: change of Fig. 8 taken from 5 instead of 2 uL/min"
     ],
     "same_ERY_same": [
       "ERY tube given the GA capacity",
       "GA capacity 14 instead of 12.88 mM/min",
-      "printed change taken from 5 instead of 2 uL/min"
+      "sensitivity: change of Fig. 8 taken from 5 instead of 2 uL/min"
     ],
     "same_ERY_scaled": [
       "ERY tube given the GA capacity",
       "GA capacity 14 instead of 12.88 mM/min",
-      "printed change taken from 5 instead of 2 uL/min"
+      "sensitivity: change of Fig. 8 taken from 5 instead of 2 uL/min"
     ],
     "same_ERY_half": [
       "ERY tube given the GA capacity",
       "GA capacity 14 instead of 12.88 mM/min",
-      "printed change taken from 5 instead of 2 uL/min"
+      "sensitivity: change of Fig. 8 taken from 5 instead of 2 uL/min"
     ],
     "same_ERY_ga_capacity": [
       "GA capacity 14 instead of 12.88 mM/min",
-      "printed change taken from 5 instead of 2 uL/min",
+      "sensitivity: change of Fig. 8 taken from 5 instead of 2 uL/min",
       "exact route only: GA capacity 5 % high"
+    ],
+    "same_ERY_thick": [
+      "ERY tube given the GA capacity",
+      "GA capacity 14 instead of 12.88 mM/min",
+      "sensitivity: change of Fig. 8 taken from 5 instead of 2 uL/min"
+    ],
+    "bound_conversion": [
+      "triangles read at the middle of the bounding box"
+    ],
+    "bound_film": [
+      "triangles read at the middle of the bounding box"
+    ],
+    "same_ERY_bound_inlet": [
+      "ERY tube given the GA capacity",
+      "triangles read at the middle of the bounding box"
+    ],
+    "film_capacity_returned": [
+      "GA capacity 14 instead of 12.88 mM/min",
+      "sensitivity: change of Fig. 8 taken from 5 instead of 2 uL/min"
+    ],
+    "matched_ERY_same": [
+      "ERY tube given the GA capacity",
+      "GA capacity 14 instead of 12.88 mM/min",
+      "sensitivity: change of Fig. 8 taken from 5 instead of 2 uL/min"
+    ],
+    "matched_ERY_scaled": [
+      "ERY tube given the GA capacity",
+      "GA capacity 14 instead of 12.88 mM/min",
+      "sensitivity: change of Fig. 8 taken from 5 instead of 2 uL/min"
+    ],
+    "matched_ERY_half": [
+      "ERY tube given the GA capacity",
+      "GA capacity 14 instead of 12.88 mM/min",
+      "sensitivity: change of Fig. 8 taken from 5 instead of 2 uL/min"
     ],
     "ERY_film_over_offset": [
       "points replaced by those of the fitted film law",
@@ -819,6 +709,10 @@
       "competing reading: all ERY and GA points from Fig. 6 where visible",
       "fitted offset subtracted before the mean rates"
     ],
+    "conversion_mba": [
+      "competing reading: all ERY and GA points from Fig. 6 where visible",
+      "fitted offset subtracted before the mean rates"
+    ],
     "mean_rate_ratio": [
       "competing reading: all ERY and GA points from Fig. 6 where visible",
       "fitted offset subtracted before the mean rates"
@@ -830,14 +724,8 @@
       "triangles read at the middle of the bounding box",
       "competing reading: all ERY and GA points from Fig. 6 where visible"
     ],
-    "half_width_GA_min": [
-      "triangles read at the middle of the bounding box"
-    ],
     "half_width_GA_max": [
       "triangles read at the middle of the bounding box"
-    ],
-    "half_width_ERY_min": [
-      "competing reading: all ERY and GA points from Fig. 6 where visible"
     ],
     "half_width_ERY_max": [
       "competing reading: all ERY and GA points from Fig. 6 where visible"
@@ -848,11 +736,34 @@
     "capacity_spread_ERY": [
       "competing reading: all ERY and GA points from Fig. 6 where visible"
     ],
+    "capacity_end_ratio_GA": [
+      "triangles read at the middle of the bounding box"
+    ],
+    "fall_GA": [
+      "triangles read at the middle of the bounding box"
+    ],
+    "fall_GA_half": [
+      "triangles read at the middle of the bounding box"
+    ],
+    "fall_ERY": [
+      "competing reading: all ERY and GA points from Fig. 6 where visible"
+    ],
+    "fall_ERY_half": [
+      "competing reading: all ERY and GA points from Fig. 6 where visible"
+    ],
     "GA_one_rms": [
       "triangles read at the middle of the bounding box",
       "points replaced by those of the fitted film law"
     ],
-    "GA_one_aicc": [
+    "ERY_one_rms": [
+      "triangles read at the middle of the bounding box",
+      "points replaced by those of the fitted film law"
+    ],
+    "ERY_film_rms": [
+      "triangles read at the middle of the bounding box",
+      "points replaced by those of the fitted film law"
+    ],
+    "ERY_film_aicc": [
       "triangles read at the middle of the bounding box",
       "points replaced by those of the fitted film law"
     ],
@@ -861,22 +772,6 @@
       "points replaced by those of the fitted film law"
     ],
     "GA_perflow_aicc": [
-      "triangles read at the middle of the bounding box",
-      "points replaced by those of the fitted film law"
-    ],
-    "GA_perflow_capacity_rms": [
-      "triangles read at the middle of the bounding box",
-      "points replaced by those of the fitted film law"
-    ],
-    "GA_perflow_capacity_aicc": [
-      "triangles read at the middle of the bounding box",
-      "points replaced by those of the fitted film law"
-    ],
-    "GA_film_rms": [
-      "triangles read at the middle of the bounding box",
-      "points replaced by those of the fitted film law"
-    ],
-    "GA_film_aicc": [
       "triangles read at the middle of the bounding box",
       "points replaced by those of the fitted film law"
     ],
@@ -890,59 +785,11 @@
       "points replaced by those of the fitted film law",
       "product offset forced to zero"
     ],
-    "GA_time_rms": [
-      "triangles read at the middle of the bounding box",
-      "points replaced by those of the fitted film law"
-    ],
-    "GA_time_aicc": [
-      "triangles read at the middle of the bounding box",
-      "points replaced by those of the fitted film law"
-    ],
-    "GA_capacity_flow_rms": [
-      "triangles read at the middle of the bounding box",
-      "points replaced by those of the fitted film law"
-    ],
-    "GA_capacity_flow_aicc": [
-      "triangles read at the middle of the bounding box",
-      "points replaced by those of the fitted film law"
-    ],
-    "GA_bypass_rms": [
-      "triangles read at the middle of the bounding box",
-      "points replaced by those of the fitted film law"
-    ],
-    "GA_bypass_aicc": [
-      "triangles read at the middle of the bounding box",
-      "points replaced by those of the fitted film law"
-    ],
-    "ERY_one_rms": [
-      "triangles read at the middle of the bounding box",
-      "points replaced by those of the fitted film law"
-    ],
-    "ERY_one_aicc": [
-      "triangles read at the middle of the bounding box",
-      "points replaced by those of the fitted film law"
-    ],
     "ERY_perflow_rms": [
       "triangles read at the middle of the bounding box",
       "points replaced by those of the fitted film law"
     ],
     "ERY_perflow_aicc": [
-      "triangles read at the middle of the bounding box",
-      "points replaced by those of the fitted film law"
-    ],
-    "ERY_perflow_capacity_rms": [
-      "triangles read at the middle of the bounding box",
-      "points replaced by those of the fitted film law"
-    ],
-    "ERY_perflow_capacity_aicc": [
-      "triangles read at the middle of the bounding box",
-      "points replaced by those of the fitted film law"
-    ],
-    "ERY_film_rms": [
-      "triangles read at the middle of the bounding box",
-      "points replaced by those of the fitted film law"
-    ],
-    "ERY_film_aicc": [
       "triangles read at the middle of the bounding box",
       "points replaced by those of the fitted film law"
     ],
@@ -956,41 +803,7 @@
       "points replaced by those of the fitted film law",
       "product offset forced to zero"
     ],
-    "ERY_time_rms": [
-      "triangles read at the middle of the bounding box",
-      "points replaced by those of the fitted film law"
-    ],
-    "ERY_time_aicc": [
-      "triangles read at the middle of the bounding box",
-      "points replaced by those of the fitted film law"
-    ],
-    "ERY_capacity_flow_rms": [
-      "triangles read at the middle of the bounding box",
-      "points replaced by those of the fitted film law"
-    ],
-    "ERY_capacity_flow_aicc": [
-      "triangles read at the middle of the bounding box",
-      "points replaced by those of the fitted film law"
-    ],
-    "ERY_bypass_rms": [
-      "triangles read at the middle of the bounding box",
-      "points replaced by those of the fitted film law"
-    ],
-    "ERY_bypass_aicc": [
-      "triangles read at the middle of the bounding box",
-      "points replaced by those of the fitted film law"
-    ],
     "GA_offset": [
-      "triangles read at the middle of the bounding box",
-      "points replaced by those of the fitted film law",
-      "product offset forced to zero"
-    ],
-    "GA_offset_kapp_low": [
-      "triangles read at the middle of the bounding box",
-      "points replaced by those of the fitted film law",
-      "product offset forced to zero"
-    ],
-    "GA_offset_kapp_high": [
       "triangles read at the middle of the bounding box",
       "points replaced by those of the fitted film law",
       "product offset forced to zero"
@@ -1006,23 +819,7 @@
       "points replaced by those of the fitted film law",
       "product offset forced to zero"
     ],
-    "GA_fig6_aicc_difference": [
-      "triangles read at the middle of the bounding box"
-    ],
-    "GA_fig7_aicc_difference": [
-      "triangles read at the middle of the bounding box"
-    ],
     "ERY_offset": [
-      "triangles read at the middle of the bounding box",
-      "points replaced by those of the fitted film law",
-      "product offset forced to zero"
-    ],
-    "ERY_offset_kapp_low": [
-      "triangles read at the middle of the bounding box",
-      "points replaced by those of the fitted film law",
-      "product offset forced to zero"
-    ],
-    "ERY_offset_kapp_high": [
       "triangles read at the middle of the bounding box",
       "points replaced by those of the fitted film law",
       "product offset forced to zero"
@@ -1039,10 +836,40 @@
       "points replaced by those of the fitted film law",
       "product offset forced to zero"
     ],
-    "ERY_fig6_aicc_difference": [
+    "offset_km_GA": [
+      "triangles read at the middle of the bounding box",
+      "points replaced by those of the fitted film law",
+      "product offset forced to zero"
+    ],
+    "offset_km_ERY": [
+      "triangles read at the middle of the bounding box",
+      "points replaced by those of the fitted film law",
+      "product offset forced to zero"
+    ],
+    "offset_share_GA_min": [
+      "triangles read at the middle of the bounding box",
+      "points replaced by those of the fitted film law",
+      "product offset forced to zero"
+    ],
+    "offset_share_GA_max": [
+      "triangles read at the middle of the bounding box",
+      "points replaced by those of the fitted film law",
+      "product offset forced to zero"
+    ],
+    "offset_share_ERY_min": [
+      "triangles read at the middle of the bounding box",
+      "points replaced by those of the fitted film law",
+      "product offset forced to zero"
+    ],
+    "offset_share_ERY_max": [
+      "triangles read at the middle of the bounding box",
+      "points replaced by those of the fitted film law",
+      "product offset forced to zero"
+    ],
+    "GA_fig7_aicc_difference": [
       "triangles read at the middle of the bounding box"
     ],
-    "ERY_fig7_aicc_difference": [
+    "ERY_fig6_aicc_difference": [
       "triangles read at the middle of the bounding box"
     ],
     "bypass_GA": [

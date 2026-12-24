@@ -21,7 +21,7 @@ acquisition:
   procedure: >
     Axes from the frame and ticks. Marker centre by matching the marker shape. Triangles are referred to the centroid, not to
     the middle of the bounding box: the middle would read a triangle that points down about 0.1 mM (Figs. 6a, 7a) low and one
-    that points up as much high. The page uses the Fig. 7b reading, because the 300 mM markers at 10, 20 and 30 uL/min are hidden in Fig. 6b (empty cells).
+    that points up as much high. The page uses the Fig. 7b reading, because in Fig. 6b the 300 mM marker at 10 uL/min is hidden and those at 20 and 30 uL/min are half covered (empty cells).
   operator: "plan check (Claude Opus 5.6, assisted); sidecar and spot check of eight points of both files on the figure images by the builder"
   date: "2026-12-24"
   estimated_error: "0.001 to 0.002 mM; larger where the figures disagree"

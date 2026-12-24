@@ -272,7 +272,7 @@ Added 2026-12-13 from a literature survey of 2000 to 2026 (plus missed earlier c
 | I1.29 | Sorption-enhanced DME synthesis | van Kampen et al., *Journal of CO2 Utilization* 37 (2020) | DME breakthrough and carbon selectivity | S4+S5+S7 | T3 | P2 |
 | I1.30 | Sorption-enhanced water-gas shift on hydrotalcite | Boon et al., *Chemical Engineering Science* 122 (2015) | CO conversion and H2 purity in a PSA cycle | S4+S5+S7 | T3 | P2 |
 | I1.31 | NOx storage-reduction catalyst (lean NOx trap) | Olsson et al., *Catalysis Today* 73 (2002) | NOx storage, slip and regeneration | S4+S7+S12 | T2 | P3 |
-| I1.32 | Immobilised two-enzyme packed microreactor | Abdul Halim et al., *Journal of Biotechnology* 168 (2013) | Cascade conversion versus residence time | S4+S3 | T3 | P3 |
+| I1.32 | Immobilised two-enzyme packed microreactor | Abdul Halim et al., *Journal of Biotechnology* 168 (2013) | Apparent Km against flow rate: one film cannot explain both enzymes | S3+S8 | T3 | P3 |
 
 ### I2: Electrified and alternatively heated reactors
 

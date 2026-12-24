@@ -36,7 +36,7 @@ origin_not_consulted:
     note: "Not read; cited by the paper for film diffusion or channelling."
 
 pymrm_min_version: "3.4.1"
-runtime_seconds: 75
+runtime_seconds: 60
 datasets:
   - abdulhalim2013-ga-points.csv
   - abdulhalim2013-ery-points.csv
@@ -52,11 +52,13 @@ validation:
 
 adds: >
   The bed-and-bead system in one Newton solve gives the constant that the paper's fit returns when film and reaction compete along
-  the tube. For the textbook film it confirms a hand estimate; the fits of the 40 points need no pymrm.
+  the tube. For the textbook film it confirms the size of a hand estimate, and the exact integral without a bead gives the
+  film that the first enzyme needs, and the second enzyme's change under it, to within 1 %; the fits of the 40 points need no pymrm.
 
 agreement: >
   The paper's fit repeated on the digitised points returns its Fig. 8 closely for the transaminase and less closely for the
-  transketolase. A film in the printed bed does not give the printed changes. The values are printed on the page and checked by CI.
+  transketolase. A film with a textbook coefficient, with the enzyme spread
+  evenly, does not give the changes read from Fig. 8. The values are printed on the page and checked by CI.
 
 caveats: >
   Voidage, diffusivities, bead porosity and the constants of the co-substrates are not printed: they are CHOSEN or scanned. The fits

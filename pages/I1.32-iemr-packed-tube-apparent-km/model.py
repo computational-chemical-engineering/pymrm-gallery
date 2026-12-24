@@ -15,7 +15,7 @@ import numpy as np
 from pymrm import (BlockLayout, ConvFluxTVD, construct_coefficient_matrix, construct_div,
                    construct_grad, newton, upwind, vanleer)
 from pymrm.checks import find_roots, observed_orders
-from scipy.optimize import least_squares
+from scipy.optimize import least_squares, root
 from scipy.stats import t as student_t
 
 FLOWS = np.array([2.0, 5.0, 10.0, 20.0, 30.0])                              # uL/min, p. 572 and Fig. 8
@@ -261,9 +261,19 @@ def product(feeds, time, capacity, km, film=np.inf):
 
 
 # codehealth: allow params -- independent physical inputs or grid options
-def film_km_app(series, capacity, km, film, flow):
-    """Apparent constant from ``product``: film (1/s) only, no bead."""
-    feeds = FEEDS[series]
+def film_km_app(series, capacity, km, film, flow, feeds=None):
+    """Apparent constant from ``product``: film (1/s) only, no bead.
+
+    Parameters
+    ----------
+    series : str or None
+        Key of ``FEEDS``; not read when ``feeds`` is given.
+    capacity, km, film, flow : float
+        Capacity (mM/min per tube volume), Michaelis constant (mM), film coefficient (1/s), flow (uL/min).
+    feeds : array_like, optional
+        Feed concentrations (mM); default ``FEEDS[series]``.
+    """
+    feeds = FEEDS[series] if feeds is None else np.asarray(feeds, float)
     return lilly_hornby(feeds, product(feeds, residence_time(flow), capacity, km, 60 * film))[0]
 
 
@@ -308,9 +318,13 @@ class Config:
     film_law_data: bool = False             # replace the points by those of the fitted film law
     offset: str = "free"                    # "zero" forces the product offset to zero
     subtract_offset: bool = False           # subtract the fitted offsets before the mean rates are taken
-    fig8_flow: float = 2.0                  # uL/min, low end of the printed change
+    fig8_flow: float = 2.0                  # uL/min, low end of the change of Fig. 8
     bypass_km_factor: float = 1.0
     exact_capacity_factor: float = 1.0      # defect of the exact route only
+    protein_ga: float = 0.05                # mg/mL of immobilised enzyme, Fig. 6 caption
+    protein_ery: float = 0.4                # mg/mL, the same
+    inlet_share: float = 0.05               # CHOSEN: part of the tube that holds both enzymes in the inlet case
+    mba_feed: float = 10.0                  # mM methylbenzylamine, p. 572
     companion: float = 1e-12                # relative change of Km in the round-off companion
 
 
@@ -375,11 +389,6 @@ def study_scan(cfg, data):
     return out
 
 
-def film_needed(model, target):
-    """Film coefficient (1/s) at which Km(app) is ``target``."""
-    return one_root(lambda k: model.km_app(2.0, k) - target, 1e-3, 1.0, 8)
-
-
 def study_same_film(cfg, data):
     """R2: the film that gives GA its printed constants, applied to ERY; no film resistance at 30 uL/min."""
     fig8 = data["fig8"]
@@ -412,23 +421,59 @@ def study_same_film(cfg, data):
                                               FLOWS[low]) - base["ERY"]
     out["exact_gap_needed"] = abs(needed / k - 1)
     out["exact_gap_ERY"] = abs(out["same_ERY_scaled"] / out["exact_ERY_scaled"] - 1)
+    # a film layer thicker in proportion to the protein, on the transaminase beads
+    thick = cfg.film_ratios[1] * needed * cfg.protein_ga / cfg.protein_ery
+    out["same_ERY_thick"] = ery.km_app(FLOWS[low], thick) - free["ERY"]
+    out["protein_ratio"] = cfg.protein_ery / cfg.protein_ga
+    out.update(_matched(cfg, base, fig8["GA"][low], FLOWS[low], needed))
     return out
 
 
-def study_same_worst(cfg, data):
-    """R2: the largest ERY change over bead size, bead diffusivity and capacity, at the smallest film ratio."""
-    fig8 = data["fig8"]
-    c_max = max(ls[1] for ls in data["lines"]["ERY"])
-    worst = []
-    for capacity in (cfg.capacity_ery, max(c_max, cfg.capacity_ery)):
-        for dp in cfg.scan_dp:
-            for diff_bead in cfg.scan_diff_bead:
-                g = make_model(cfg, make_bed(cfg, "GA", km=fig8["GA"][-1], dp=dp, diff_bead=diff_bead), "GA")
-                e = make_model(cfg, make_bed(cfg, "ERY", km=fig8["ERY"][-1], capacity=capacity, dp=dp,
-                                             diff_bead=diff_bead), "ERY")
-                k = film_needed(g, g.km_app(30.0, np.inf) + fig8["GA"][0] - fig8["GA"][-1])
-                worst.append(e.km_app(2.0, min(cfg.film_ratios) * k) - e.km_app(30.0, np.inf))
-    return {"same_ERY_worst": max(worst)}
+def _matched(cfg, base, target, flow, needed):
+    """Film only: what the fit returns with the printed capacity as true rate, and the case that matches it too."""
+    tau = residence_time(flow)
+
+    def fit(capacity, film):
+        k, b, _ = lilly_hornby(FEEDS["GA"], product(FEEDS["GA"], tau, capacity, base["GA"], 60 * film))
+        return k, b / tau
+
+    sol = root(lambda z: np.array(fit(*np.exp(z))) / (target, cfg.capacity_ga) - 1,
+               np.log([10.0, 0.008]), tol=1e-12)
+    if not sol.success:
+        raise RuntimeError(sol.message)
+    capacity, film = np.exp(sol.x)
+    out = {"film_capacity_returned": fit(cfg.capacity_ga, needed)[1], "matched_capacity": capacity,
+           "matched_film": film}
+    for name, r in zip(("same", "scaled", "half"), cfg.film_ratios):
+        out[f"matched_ERY_{name}"] = film_km_app("ERY", cfg.capacity_ery, base["ERY"], r * film, flow) - base["ERY"]
+    return out
+
+
+def study_bound(cfg, data):
+    """R2 without kinetics for the first enzyme: the smallest GA film coefficient and the ERY change at it.
+
+    A film passes at most ``1 - exp(-kf a tau)`` of a feed, so the largest measured conversion at 2 uL/min
+    bounds ``kf a`` from below. The ERY film is the smallest ratio times that, with no film resistance at
+    30 uL/min, the largest line capacity of the ERY series and the worst bead of the scan.
+    """
+    tau = residence_time(2.0)                                                    # min
+    conversion = (points(cfg, data, "GA")[0] / FEEDS["GA"]).max()
+    film = -np.log1p(-conversion) / (60 * tau)                                   # 1/s
+    capacity = max(cfg.capacity_ery, *(ls[1] for ls in data["lines"]["ERY"]))
+    km, ratio = data["fig8"]["ERY"][-1], min(cfg.film_ratios)
+    changes = []
+    for dp in cfg.scan_dp:
+        for diff_bead in cfg.scan_diff_bead:
+            e = make_model(cfg, make_bed(cfg, "ERY", km=km, capacity=capacity, dp=dp, diff_bead=diff_bead), "ERY")
+            changes.append(e.km_app(2.0, ratio * film) - e.km_app(30.0, np.inf))
+    # both enzymes evenly over the first part of the tube: that part has the capacity divided by the share and
+    # the time multiplied by it, and the bound on its film coefficient follows from the same conversion
+    share = cfg.inlet_share
+    inlet_film = -np.log1p(-conversion) / (60 * tau * share)
+    p = product(FEEDS["ERY"], tau * share, capacity / share, km, 60 * ratio * inlet_film)
+    return {"bound_conversion": conversion, "bound_film": film, "bound_capacity": capacity,
+            "same_ERY_bound": max(changes), "same_ERY_bound_inlet": lilly_hornby(FEEDS["ERY"], p)[0] - km,
+            "same_ERY_bound_nobead": film_km_app("ERY", capacity, km, ratio * film, 2.0) - km}
 
 
 SH_CASES = {"GA": ((1e-4, 1e-9), (1.65e-4, 1e-9), (1.65e-4, 3e-10)),
@@ -461,6 +506,20 @@ def points(cfg, data, series):
     return p + cfg.triangle_shift * d["shift7" if (series == "ERY") != (cfg.reading == "fig6") else "shift6"]
 
 
+def _fall(feeds, low, high):
+    """Fall of the fitted constant between two flow rates and its 95 % half width.
+
+    Each line keeps its own residual variance; the degrees of freedom are those of Welch and Satterthwaite.
+    """
+    slope, var, dof = [], [], feeds.size - 2
+    for p in (low, high):
+        k, _, half = lilly_hornby(feeds, p)
+        slope.append(k)
+        var.append((half / student_t.ppf(0.975, dof))**2)
+    combined = sum(var)**2 / sum(v**2 / dof for v in var)
+    return slope[0] - slope[1], student_t.ppf(0.975, combined) * np.sqrt(sum(var))
+
+
 def study_points(cfg, data):
     """The digitised points: own consistency, the paper's fit repeated, mean rates."""
     out = {}
@@ -478,6 +537,8 @@ def study_points(cfg, data):
         out[f"capacity_spread_{s}"] = capacity.max() / capacity.min()
         out[f"half_width_{s}"] = lines[:, 2]
         out[f"half_width_{s}_max"], out[f"half_width_{s}_min"] = lines[:, 2].max(), lines[:, 2].min()
+        out[f"fall_{s}"], out[f"fall_{s}_half"] = _fall(FEEDS[s], p[0], p[-1])
+    out["capacity_end_ratio_GA"] = out["line_capacity_GA"][-1] / out["line_capacity_GA"][0]
     out["feed_dev"] = max(out["feed_dev_GA"], out["feed_dev_ERY"])
     p = points(cfg, data, "ERY")[:, 0]
     if cfg.subtract_offset:
@@ -485,6 +546,7 @@ def study_points(cfg, data):
     out["mean_rate"] = p / tau
     out["mean_rate_ratio"] = (p[-1] / tau[-1]) / (p[0] / tau[0])
     out["conversion_300"] = p.max() / 300
+    out["conversion_mba"] = p.max() / cfg.mba_feed
     out["increments"] = np.diff(p) / np.diff(tau)
     return out
 
@@ -570,6 +632,9 @@ def study_fits(cfg, data):
             out[f"{s}_{name}_rms"], out[f"{s}_{name}_aicc"] = r["rms"], r["aicc"]
         r = out["fits"][s, "offset"]
         out[f"{s}_offset"] = r["constants"][2]
+        out[f"offset_km_{s}"] = r["constants"][0]
+        share = r["constants"][2] / points(cfg, data, s)[-1]                   # of the products at 30 uL/min
+        out[f"offset_share_{s}_min"], out[f"offset_share_{s}_max"] = share.min(), share.max()
         kapp = np.array([lilly_hornby(FEEDS[s], row)[0] for row in r["model"]])
         out[f"{s}_offset_kapp"] = kapp
         out[f"{s}_offset_kapp_low"], out[f"{s}_offset_kapp_high"] = kapp[0], kapp[-1]
@@ -598,7 +663,7 @@ def study_readings(cfg, data):
 
 
 def study_bypass(cfg, data):
-    """A part of the flow that meets no enzyme: the fraction that gives each printed change."""
+    """A part of the flow that meets no enzyme: the fraction that gives each change of Fig. 8."""
     def shift(s, b):
         km = cfg.bypass_km_factor * (cfg.km_ga if s == "GA" else cfg.km_ery)
         capacity = cfg.capacity_ga if s == "GA" else cfg.capacity_ery
@@ -665,7 +730,7 @@ def study_orders(cfg, data):
     return out
 
 
-STUDIES = {"film": study_film, "scan": study_scan, "same_film": study_same_film, "same_worst": study_same_worst,
+STUDIES = {"film": study_film, "scan": study_scan, "same_film": study_same_film, "bound": study_bound,
            "sherwood": study_sherwood, "points": study_points, "fits": study_fits, "readings": study_readings,
            "profile": study_profile, "bypass": study_bypass, "orders": study_orders}
 

@@ -32,6 +32,15 @@ def test_plug_flow_identity():
         assert abs(M.film_km_app("ERY", 0.28, 46.0, np.inf, flow) / 46.0 - 1) < 1e-10
 
 
+def test_third_reaction_feeds():
+    """Feeds of a reaction that is not in FEEDS: the exact film integral against a bead with no internal resistance."""
+    feeds, capacity, km, film = [8.0, 4.0, 2.0, 1.0], 2.0, 5.0, 0.02
+    bed = M.Bed(capacity=capacity, km=km, diff_bead=1e-6)
+    ref = M.BedAndBead(bed, feeds, 80, 8).km_app(5.0, film)
+    value = M.film_km_app(None, capacity, km, film, 5.0, feeds=feeds)
+    assert value > 1.1 * km and abs(value / ref - 1) < 1e-2
+
+
 def test_stored_claim():
     """A stored claim: the change of the base bed."""
     low, high = M.change(M.make_model(M.BASE, M.make_bed(M.BASE, "GA"), "GA"))
