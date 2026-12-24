@@ -6475,7 +6475,7 @@ models:
       activity the catalyst keeps late in the run. At 50 wt% collected conversion a run of 10 min gives
       26.3 % <!-- claim: h_exp --> gasoline with the exponential decay law and 35.9 % <!-- claim: h_powr --> with the power law, at equal
       rate ratios, where the common curve gives 37.8 % <!-- claim: curve_exp -->; the digitised moving-bed conversions favour a law
-      that keeps some activity, while the paper reports that exponential decay matched earlier fixed-bed data. The page does not
+      that keeps some activity, while Weekman (1969), who had already computed the value for exponential decay, fits that law to fixed-bed runs over another catalyst. The page does not
       settle what a real fixed bed collects. Eq. 17 is used with a misprint corrected.
     section: E
     status: planned
@@ -6494,7 +6494,7 @@ models:
       doi: 10.1002/aic.690160316
     data: {tier: 4, method: digitised, status: partial, note: "Figs. 2, 3, 4, 5, 7 and 10 digitised; constants are printed"}
     note: >
-      Equations and constants read from the page images. The papers it cites for fixed beds (Weekman 1968, 1969) were not
+      Equations and constants read from the page images. Weekman (1969) was read for the collected yield of a fixed bed; Weekman (1968) was not
       consulted. The ten-lump scheme and the riser-regenerator model of the catalogue entry are not part of this page.
     related: [B2.3, B2.2, C2.14, C2.8, E2.7, E2.1]
 
