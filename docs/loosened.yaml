@@ -1935,3 +1935,15 @@
   metric: bracket
   date: 2026-12-24
   reason: "value extended, not weakened: the labels now also carry the averaged-rate reading E (E650:inside, E800:inside); the labels of A to D, B, C and the measurement are unchanged"
+- page: G1.4
+  metric: c11_Lmin
+  date: 2026-12-24
+  reason: "the relaxation length is now computed with A99's shape factors of p. 790 (4/3 for the liquid, 1 for the gas) instead of 1 and 1, so its value moves (6.12e-07 to 6.30e-07 m)."
+- page: G1.4
+  metric: c11_Lmax
+  date: 2026-12-24
+  reason: "the relaxation length is now computed with A99's shape factors of p. 790 (4/3 for the liquid, 1 for the gas) instead of 1 and 1, so its value moves (4.93e-06 to 5.81e-06 m)."
+- page: G1.4
+  metric: c11_ratio
+  date: 2026-12-24
+  reason: "the largest relaxation length over the particle diameter is now computed with A99's shape factors of p. 790 (4/3 for the liquid, 1 for the gas), so it moves from 0.00164 to 0.00194 (limit 0.01 unchanged)."
