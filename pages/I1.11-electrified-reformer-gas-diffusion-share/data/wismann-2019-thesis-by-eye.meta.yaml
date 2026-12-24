@@ -1,0 +1,28 @@
+dataset_id: wismann-2019-thesis-by-eye
+title: "Thesis, Figs. 6.1 and 6.2: markers read by eye as a check of the measured gaps"
+status: complete
+source:
+  authors: ["Wismann, S. T."]
+  year: 2019
+  title: "Electrically heated steam methane reforming (PhD thesis)"
+  container: "Technical University of Denmark (DTU), printed pp. 67 and 69 (PDF page = printed page + 15)"
+  access: "open copy at DTU Orbit (orbit.dtu.dk); not stored in the repository"
+  licence: "facts read; no figure or page image is reproduced"
+provenance_tier: {tier: 4, note: "read by eye from the page image"}
+acquisition:
+  method: digitised
+  figure: "Fig. 6.2 (p. 69), markers at 340 and 1700 Nml/min; Fig. 6.1 (p. 67), the last thermocouple in the residual catalytic region (green border) at the three flows"
+  procedure: "pixel height of the marker centre judged by eye on the page image, linear axis between the labels 0 and 140 (Fig. 6.2, 4.2 px per K) or 0 and 800 (Fig. 6.1, 0.71 px per C); the conversions of Fig. 6.1 are its printed labels"
+  resolution: "300 ppi render viewed at 0.81 of its size"
+  operator: "Claude Opus 5.6 (assisted; the page's builder)"
+  date: "2026-12-24"
+  estimated_error: "+-1 K (Fig. 6.2), +-4 C (Fig. 6.1), +-0.3 points in conversion"
+conditions: "MEASURED (tier 4). The approach is the authors' highest measured temperature minus their equilibrium temperature. Used only as a check, never in a result."
+columns:
+- {name: quantity, unit: "-", description: "approach_K (Fig. 6.2) or last_thermocouple_C (Fig. 6.1)"}
+- {name: flow_Nml_min, unit: "Nml/min", description: "feed flow"}
+- {name: X_percent, unit: "%", description: "methane conversion"}
+- {name: value, unit: "K or C", description: "the reading"}
+redistribution_basis: >
+  Numerical values are facts, not protected by copyright (Feist, 1991); extraction for scientific research is
+  covered by Art. 15n Auteurswet (DSM Art. 3). No figure, table image or page image is reproduced.

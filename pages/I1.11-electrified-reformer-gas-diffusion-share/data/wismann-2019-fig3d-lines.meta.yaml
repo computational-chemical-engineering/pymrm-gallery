@@ -1,0 +1,38 @@
+dataset_id: wismann-2019-fig3d-lines
+title: "Fig. 3D: drawn lines"
+status: complete
+source:
+  authors:
+  - Wismann, S. T.
+  - Engbæk, J. S.
+  - Vendelbo, S. B.
+  - Bendixen, F. B.
+  - Eriksen, W. L.
+  - Aasberg-Petersen, K.
+  - Frandsen, C.
+  - Chorkendorff, I.
+  - Mortensen, P. M.
+  year: 2019
+  title: 'Electrified methane reforming: A compact approach to greener industrial hydrogen production'
+  container: Science 364(6442), 756-759
+  doi: 10.1126/science.aaw8775
+  access: institutional subscription, TU Eindhoven (lawful access)
+  licence: all rights reserved (facts extracted; no figure or page image is reproduced)
+provenance_tier: {tier: 4, note: digitised from vector graphics}
+acquisition:
+  method: digitised
+  figure: Fig. 3D, journal page 757 (PDF page 2)
+  tool: poppler pdftocairo -svg and path parsing (numpy)
+  procedure: The figure is vector graphics in the publisher PDF. Vertices of the lines, clipped at 900 C. Axes calibrated on the drawn tick marks and their printed labels. Read
+    without any model of this page.
+  operator: Claude Opus 5.6 (assisted; planning agent), scripts i111_vector_paths.py and i111_vector_read.py (kept in the working notes, not in the repository)
+  date: '2026-12-23'
+  estimated_error: '+-0.05 points, +-0.3 C'
+conditions: "AUTHORS' MODEL and equilibrium line, not measured."
+columns:
+- {name: line, unit: '-', description: 'model_1700, model_1020, model_340 (Nml/min) or equilibrium'}
+- {name: X_percent, unit: '%', description: 'methane conversion'}
+- {name: T_C, unit: 'C', description: 'temperature'}
+redistribution_basis: >
+  Numerical values are facts, not protected by copyright (Feist, 1991); extraction for scientific research is
+  covered by Art. 15n Auteurswet (DSM Art. 3). No figure, table image or page image is reproduced.

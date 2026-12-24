@@ -251,7 +251,7 @@ Added 2026-12-13 from a literature survey of 2000 to 2026 (plus missed earlier c
 | I1.8 | Chemical looping combustion reactor | Adánez et al., *PECS* 38 (2012); Lyngfelt | Fuel/air reactor coupling | S7+S12 | T1 | P2 |
 | I1.9 | Sorption-enhanced reforming | Hufton, Mayorga & Sircar, *AIChE J* 45 (1999) | Reaction + in-situ CO2 capture | S4+S12 | T1 | **P1** |
 | I1.10 | Simulated moving bed (reactive) | Broughton & Gerhold (1961); triangle theory (Mazzotti, Storti, Morbidelli) | Countercurrent separation/reaction | S5+S7 | T1 | P2 |
-| I1.11 | Electrified (Joule-heated) reforming | Wismann et al., *Science* 364 (2019) | Wall-heated compact reformer | S6 | T3 | P2 |
+| I1.11 | Electrified (Joule-heated) reforming | Wismann et al., *Science* 364 (2019) | Gas-diffusion part of the measured rise of the exit temperature with flow | S6+S10 | T1 | P2 |
 | I1.12 | Rotating packed bed / HiGee | Ramshaw; Joel et al., *International Journal of Greenhouse Gas Control* 21 (2014) | Intensified mass transfer | S3 | T2 | P3 |
 | I1.13 | Catalytic plate/heat-exchanger reactor | — | Coupled endo/exothermic | S6+S7 | T2 | P2 |
 | I1.14 | Open-cell foam pressure drop and mass transfer | Giani et al., *Industrial & Engineering Chemistry Research* 44 (2005) | Delta-p and gas-solid k_m in foams | S2+S3 | T1 | P1 |

@@ -1,0 +1,16 @@
+quantity,flow_Nml_min,X_percent,value
+approach_K,340,58.0,6.9
+approach_K,340,75.3,10.5
+approach_K,340,86.5,18.1
+approach_K,340,89.7,19.5
+approach_K,340,92.6,40.0
+approach_K,340,93.2,38.8
+approach_K,340,95.0,56.9
+approach_K,340,95.6,77.6
+approach_K,340,96.5,110.7
+approach_K,1700,61.2,75.7
+approach_K,1700,72.4,81.9
+approach_K,1700,85.0,102.1
+last_thermocouple_C,1700,85,778
+last_thermocouple_C,1020,76,697
+last_thermocouple_C,340,58,599
