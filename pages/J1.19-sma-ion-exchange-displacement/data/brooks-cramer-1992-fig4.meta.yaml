@@ -1,0 +1,40 @@
+dataset_id: brooks-cramer-1992-fig4
+title: "Fig. 4 of Brooks and Cramer (1992): simulated displacement of alpha-chymotrypsinogen and cytochrome-c"
+status: complete
+provenance_tier:
+  tier: 4
+  note: DIGITISED figure reads, not data tables.
+source:
+  authors: ["Brooks, C. A.", "Cramer, S. M."]
+  year: 1992
+  title: "Steric mass-action ion exchange: Displacement profiles and induced salt gradients"
+  container: "AIChE Journal 38(12), 1969-1978"
+  doi: 10.1002/aic.690381212
+  access: Publisher PDF held outside the repository, lawful access. No PDF and no page image is stored in this repository.
+  licence: all rights reserved (facts extracted; no figure or page image is reproduced)
+acquisition:
+  method: digitised
+  resolution: "600 ppi render; 504 px/mM on the left axis, 5.38 px/mM salt on the right axis, 298 px/mL"
+  figure: "Fig. 4, journal page 1976"
+  tool: "the builder's script j119_digitise_build.py (numpy, Pillow), kept in the build notes, not in the repository"
+  procedure: >
+    The scan is rotated by 0.6 %. One affine map fitted to the printed ticks of the left, right and volume axes removes
+    the rotation (largest tick residual 0.12 mM salt, 0.0013 mM and 0.003 mL). A level is the median line centre over the
+    dashes or bar; a front is the median centre of the vertical line. The two levels that are the carrier by
+    definition (75 mM) read 74.85 and 74.96 mM; no model value entered the map.
+  operator: "Claude Opus 5.6 (assisted)"
+  date: '2026-12-24'
+  estimated_error: "3 px: 0.56 mM salt, 0.006 mM, 0.01 mL"
+  completeness: "all levels and fronts of the figure"
+conditions: >
+  MODEL curves of the paper, not measurements. Equilibrium parameters and bed capacity are in the caption. The
+  feed, the feed volume, the dead volume and the phase ratio of the simulation are not in the caption.
+columns:
+  - {name: name, unit: "-", description: "salt_* salt level (carrier; between the feed and the displacer salt fronts; ahead of the train; in the two protein zones; behind the displacer front), C_* plateau, V_* front (first salt rise, second salt rise, zone boundaries)"}
+  - {name: value, unit: "see unit", description: "reading"}
+  - {name: unit, unit: "-", description: "mM or mL"}
+  - {name: error, unit: "see unit", description: "reading error"}
+use: "scores the closed form; V_salt_feed and the zone widths give the dead volume and the feed"
+redistribution_basis: >
+  Numerical values are facts, not protected by copyright (Feist, 1991); extraction for scientific research is
+  covered by Art. 15n Auteurswet (DSM Art. 3). No figure, table image or page image is reproduced.

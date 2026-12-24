@@ -1,0 +1,755 @@
+{
+  "page": "J1.19",
+  "format": 2,
+  "env": {
+    "pymrm": "3.4.1",
+    "numpy": "2.5.4",
+    "scipy": "1.18.1",
+    "openblas_coretype": "default",
+    "threads": "1"
+  },
+  "metrics": {
+    "c1_delta": {
+      "kind": "value",
+      "value": 3.7916537828025514,
+      "rtol": 1e-09
+    },
+    "c1_salt_chy": {
+      "kind": "value",
+      "value": 119.527139278929,
+      "rtol": 1e-09
+    },
+    "c1_salt_cyt": {
+      "kind": "value",
+      "value": 116.16308777355297,
+      "rtol": 1e-09
+    },
+    "c1_salt_chy_round": {
+      "kind": "exact",
+      "value": 120,
+      "margin": 0.027139278928999033,
+      "min_margin": 0.01,
+      "note": "printed 120; margin in mM"
+    },
+    "c1_salt_cyt_round": {
+      "kind": "exact",
+      "value": 116,
+      "margin": 0.33691222644702634,
+      "min_margin": 0.01,
+      "note": "printed 116; margin in mM"
+    },
+    "c1_C_chy": {
+      "kind": "value",
+      "value": 0.7235126502231239,
+      "rtol": 1e-09
+    },
+    "c1_C_cyt": {
+      "kind": "value",
+      "value": 1.139485371074505,
+      "rtol": 1e-09
+    },
+    "c1_low_chy": {
+      "kind": "value",
+      "value": 118.93412266641728,
+      "rtol": 1e-06
+    },
+    "c1_high_chy": {
+      "kind": "value",
+      "value": 120.1225414984594,
+      "rtol": 1e-06
+    },
+    "c1_low_cyt": {
+      "kind": "value",
+      "value": 115.61629838512309,
+      "rtol": 1e-06
+    },
+    "c1_high_cyt": {
+      "kind": "value",
+      "value": 116.71085332620203,
+      "rtol": 1e-06
+    },
+    "c2_route_gap": {
+      "kind": "bound",
+      "value": 4.440892098500626e-16,
+      "max": 1e-11,
+      "basis": "tolerance",
+      "note": "Eqs. 30, 40, 41 against newton on Eqs. 10, 11, 31, 39"
+    },
+    "c3_excess_chy": {
+      "kind": "value",
+      "value": 105.33190265921549,
+      "rtol": 1e-08
+    },
+    "c3_excess_cyt": {
+      "kind": "value",
+      "value": 42.59036788496904,
+      "rtol": 1e-08
+    },
+    "c3_low_chy": {
+      "kind": "value",
+      "value": 97.43197429114147,
+      "rtol": 1e-06
+    },
+    "c3_high_chy": {
+      "kind": "value",
+      "value": 114.41094021551615,
+      "rtol": 1e-06
+    },
+    "c3_low_cyt": {
+      "kind": "value",
+      "value": 40.92816403912973,
+      "rtol": 1e-06
+    },
+    "c3_high_cyt": {
+      "kind": "value",
+      "value": 44.35135001947592,
+      "rtol": 1e-06
+    },
+    "c3_first_crossing": {
+      "kind": "bound",
+      "value": 1.4856022906832551,
+      "min": 1.4,
+      "basis": "chosen",
+      "note": "mM; end of the concentration axis of Fig. 5a"
+    },
+    "c4_inside": {
+      "kind": "exact",
+      "value": 8,
+      "margin": 0.5663201409446483,
+      "min_margin": 0.05,
+      "note": "of 8 DIGITISED levels of Fig. 4 within the reading error"
+    },
+    "c4_worst": {
+      "kind": "value",
+      "value": 0.4336798590553517,
+      "rtol": 1e-06
+    },
+    "c4_width_chy": {
+      "kind": "value",
+      "value": 0.5990000000000002,
+      "rtol": 1e-06
+    },
+    "c4_width_cyt": {
+      "kind": "value",
+      "value": 0.6729999999999996,
+      "rtol": 1e-06
+    },
+    "c4_feed_chy": {
+      "kind": "value",
+      "value": 0.4815378638707237,
+      "rtol": 1e-06
+    },
+    "c4_feed_cyt": {
+      "kind": "value",
+      "value": 0.8520818385923793,
+      "rtol": 1e-06
+    },
+    "c4_feed_err_chy": {
+      "kind": "value",
+      "value": 0.011368904472156036,
+      "rtol": 1e-06
+    },
+    "c4_feed_err_cyt": {
+      "kind": "value",
+      "value": 0.01790528517665893,
+      "rtol": 1e-06
+    },
+    "c4_beta_col": {
+      "kind": "value",
+      "value": 0.613389817989828,
+      "rtol": 1e-06
+    },
+    "c4_level_onefeed": {
+      "kind": "value",
+      "value": 82.42387277813376,
+      "rtol": 1e-06
+    },
+    "c4_level_fig6": {
+      "kind": "value",
+      "value": 83.832,
+      "rtol": 1e-06
+    },
+    "c4_level_gap_onefeed": {
+      "kind": "bound",
+      "value": 0.1895128961897236,
+      "max": 1.0,
+      "basis": "chosen",
+      "note": "reading errors, feed derived from the widths"
+    },
+    "c4_level_gap_fig6": {
+      "kind": "bound",
+      "value": 2.3249999999999864,
+      "min": 2.0,
+      "basis": "chosen",
+      "note": "reading errors, feed of Fig. 6"
+    },
+    "c4_front": {
+      "kind": "value",
+      "value": 4.947452139459573,
+      "rtol": 1e-08
+    },
+    "c4_front_gap": {
+      "kind": "value",
+      "value": 0.3204521394595732,
+      "rtol": 1e-06
+    },
+    "c4_beta": {
+      "kind": "value",
+      "value": 0.5439443478625399,
+      "rtol": 1e-06
+    },
+    "c5_salt_ahead": {
+      "kind": "bound",
+      "value": 0.4636363636363541,
+      "min": -0.56,
+      "max": 0.56,
+      "basis": "chosen",
+      "note": "mM; reading error of Fig. 6"
+    },
+    "c5_salt_chy": {
+      "kind": "bound",
+      "value": 0.05619405440432956,
+      "min": -0.56,
+      "max": 0.56,
+      "basis": "chosen",
+      "note": "mM; reading error of Fig. 6"
+    },
+    "c5_salt_cyt": {
+      "kind": "value",
+      "value": -3.763087773552968,
+      "rtol": 1e-06
+    },
+    "c5_salt_behind": {
+      "kind": "value",
+      "value": 4.13333333333334,
+      "rtol": 1e-06
+    },
+    "c5_C_chy": {
+      "kind": "value",
+      "value": -9.423375924217037,
+      "rtol": 1e-06
+    },
+    "c5_C_cyt": {
+      "kind": "value",
+      "value": 15.15724846582538,
+      "rtol": 1e-06
+    },
+    "c5_C_displacer": {
+      "kind": "value",
+      "value": -15.688888888888874,
+      "rtol": 1e-06
+    },
+    "c5_feed_chy": {
+      "kind": "value",
+      "value": 0.47911111111111115,
+      "rtol": 1e-06
+    },
+    "c5_feed_cyt": {
+      "kind": "value",
+      "value": 0.8595555555555556,
+      "rtol": 1e-06
+    },
+    "c5_recovered_chy": {
+      "kind": "value",
+      "value": 64.74474474474475,
+      "rtol": 1e-06
+    },
+    "c5_recovered_cyt": {
+      "kind": "value",
+      "value": 97.67676767676768,
+      "rtol": 1e-06
+    },
+    "c6_gap_chy": {
+      "kind": "bound",
+      "value": 1.9174596754822915e-07,
+      "max": 1e-05,
+      "basis": "chosen",
+      "note": "plateau, planned window"
+    },
+    "c6_gap_fine": {
+      "kind": "bound",
+      "value": 3.929613175623903e-05,
+      "max": 0.0001,
+      "basis": "chosen",
+      "note": "both plateaus, 200 and 400 cells"
+    },
+    "c6_gap_coarse": {
+      "kind": "value",
+      "value": 0.00010882605506723486,
+      "rtol": 0.05
+    },
+    "c6_salt_gap_chy": {
+      "kind": "bound",
+      "value": 5.5710355217897245e-09,
+      "max": 1e-05,
+      "basis": "chosen",
+      "note": "salt, planned window"
+    },
+    "c6_salt_gap_cyt": {
+      "kind": "bound",
+      "value": 2.312819125105392e-06,
+      "max": 1e-05,
+      "basis": "chosen",
+      "note": "salt, planned window"
+    },
+    "c6_gap_cyt": {
+      "kind": "value",
+      "value": 3.929613175623903e-05,
+      "rtol": 0.05
+    },
+    "c6_plateaus_inside": {
+      "kind": "exact",
+      "value": 1,
+      "margin": 0.9808254032451771,
+      "min_margin": 0.1,
+      "note": "of 2 plateaus inside the planned window 1e-5"
+    },
+    "c6_falls": {
+      "kind": "exact",
+      "value": 1,
+      "note": "number of plateaus with a smaller gap on the finest than on the coarsest grid"
+    },
+    "c6_gap_small_step": {
+      "kind": "bound",
+      "value": 5.494176027576181e-06,
+      "max": 1e-05,
+      "basis": "chosen",
+      "note": "200 cells, a fifth of the time step, larger of both plateaus"
+    },
+    "c6_edge_top": {
+      "kind": "value",
+      "value": 1.1794902119780108,
+      "rtol": 0.02
+    },
+    "c6_edge_top_coarse": {
+      "kind": "value",
+      "value": 1.171430442459042,
+      "rtol": 0.001
+    },
+    "c6_edge_width_ratio": {
+      "kind": "bound",
+      "value": 4.571428571428571,
+      "min": 2.0,
+      "basis": "chosen",
+      "note": "width above 1.01 plateau, 100 over 400 cells"
+    },
+    "c6_peak_min": {
+      "kind": "bound",
+      "value": 4.8349377348828115,
+      "min": 2.0,
+      "basis": "chosen",
+      "note": "peak over plateau at 0.3 of the length, smallest over the grids"
+    },
+    "c6_peak_rise": {
+      "kind": "bound",
+      "value": 1.3247150364653346,
+      "min": 1.1,
+      "basis": "chosen",
+      "note": "the same, finest over coarsest grid"
+    },
+    "c6_sweep_worst": {
+      "kind": "bound",
+      "value": 0.00015726012395256284,
+      "max": 0.001,
+      "basis": "chosen",
+      "note": "plateaus and salts, 6 runs"
+    },
+    "c6_sweep_top": {
+      "kind": "value",
+      "value": 1.0294764322816274,
+      "rtol": 0.001
+    },
+    "c6_width_gap": {
+      "kind": "bound",
+      "value": 3.3306690738754696e-16,
+      "max": 1e-10,
+      "basis": "identity",
+      "note": "eluted amount over plateau against Eq. 42"
+    },
+    "c6_balance": {
+      "kind": "bound",
+      "value": 6.661338147750939e-16,
+      "max": 1e-10,
+      "basis": "identity",
+      "note": "fed = eluted + held"
+    },
+    "c7_order_ratio": {
+      "kind": "bound",
+      "value": 0.7602972790214731,
+      "max": 1.0,
+      "basis": "theory",
+      "note": "Eq. 48, left over right"
+    },
+    "c7_delta_ab": {
+      "kind": "value",
+      "value": 0.005277535267698127,
+      "rtol": 1e-09
+    },
+    "c7_reversal": {
+      "kind": "value",
+      "value": 718.4516238119495,
+      "rtol": 1e-09
+    },
+    "c8_route_gap": {
+      "kind": "bound",
+      "value": 2.220446049250313e-16,
+      "max": 1e-11,
+      "basis": "tolerance",
+      "note": "made-up proteins, closed form against newton"
+    },
+    "c8_col_gap": {
+      "kind": "bound",
+      "value": 0.0001045666245478305,
+      "max": 0.001,
+      "basis": "chosen",
+      "note": "made-up proteins, column with 200 cells against the closed form"
+    },
+    "c8_weak_plateau": {
+      "kind": "bound",
+      "value": -0.5424065371148911,
+      "max": 0.0,
+      "basis": "theory",
+      "note": "mM; Eq. 41 for a protein below the operating line"
+    },
+    "c8_very_weak_plateau": {
+      "kind": "bound",
+      "value": 52.7666117063654,
+      "min": 0.0,
+      "basis": "theory",
+      "note": "mM; Eq. 41 for binding close to none, not a plateau"
+    },
+    "c8_very_weak_salt": {
+      "kind": "bound",
+      "value": -121.06644682546161,
+      "max": 0.0,
+      "basis": "theory",
+      "note": "mM; Eq. 40 for the same case"
+    },
+    "c8_weak_ahead": {
+      "kind": "bound",
+      "value": 0.9978928839775185,
+      "min": 0.99,
+      "basis": "chosen",
+      "note": "fraction eluted more than one feed volume ahead of the train"
+    }
+  },
+  "quoted": {},
+  "breaks": {
+    "c1_delta": [
+      "displacer charge 63 instead of 64"
+    ],
+    "c1_salt_chy": [
+      "displacer charge 63 instead of 64",
+      "steric factor of alpha-chymotrypsinogen 44.2 instead of 49.2",
+      "factor on sigma/nu in Eq. 40 0.99 (route A only)",
+      "characteristic charges of the two proteins exchanged",
+      "equilibrium constants of the two proteins exchanged"
+    ],
+    "c1_salt_cyt": [
+      "displacer charge 63 instead of 64",
+      "factor on sigma/nu in Eq. 40 0.99 (route A only)",
+      "characteristic charges of the two proteins exchanged",
+      "equilibrium constants of the two proteins exchanged"
+    ],
+    "c1_salt_chy_round": [
+      "displacer charge 63 instead of 64",
+      "steric factor of alpha-chymotrypsinogen 44.2 instead of 49.2",
+      "factor on sigma/nu in Eq. 40 0.99 (route A only)",
+      "characteristic charges of the two proteins exchanged",
+      "equilibrium constants of the two proteins exchanged"
+    ],
+    "c1_salt_cyt_round": [
+      "displacer charge 63 instead of 64",
+      "characteristic charges of the two proteins exchanged"
+    ],
+    "c1_C_chy": [
+      "displacer charge 63 instead of 64",
+      "steric factor of alpha-chymotrypsinogen 44.2 instead of 49.2",
+      "factor on sigma/nu in Eq. 40 0.99 (route A only)",
+      "characteristic charges of the two proteins exchanged",
+      "equilibrium constants of the two proteins exchanged"
+    ],
+    "c1_C_cyt": [
+      "displacer charge 63 instead of 64",
+      "factor on sigma/nu in Eq. 40 0.99 (route A only)",
+      "characteristic charges of the two proteins exchanged",
+      "equilibrium constants of the two proteins exchanged"
+    ],
+    "c1_low_chy": [
+      "displacer charge 63 instead of 64",
+      "steric factor of alpha-chymotrypsinogen 44.2 instead of 49.2"
+    ],
+    "c1_high_chy": [
+      "displacer charge 63 instead of 64",
+      "steric factor of alpha-chymotrypsinogen 44.2 instead of 49.2"
+    ],
+    "c1_low_cyt": [
+      "displacer charge 63 instead of 64"
+    ],
+    "c1_high_cyt": [
+      "displacer charge 63 instead of 64"
+    ],
+    "c2_route_gap": [
+      "factor on sigma/nu in Eq. 40 0.99 (route A only)"
+    ],
+    "c3_excess_chy": [
+      "displacer charge 63 instead of 64",
+      "steric factor of alpha-chymotrypsinogen 44.2 instead of 49.2",
+      "factor on sigma/nu in Eq. 40 0.99 (route A only)",
+      "salt frozen at 100 mM instead of 75 mM",
+      "characteristic charges of the two proteins exchanged",
+      "equilibrium constants of the two proteins exchanged"
+    ],
+    "c3_excess_cyt": [
+      "displacer charge 63 instead of 64",
+      "factor on sigma/nu in Eq. 40 0.99 (route A only)",
+      "salt frozen at 100 mM instead of 75 mM",
+      "characteristic charges of the two proteins exchanged",
+      "equilibrium constants of the two proteins exchanged"
+    ],
+    "c3_low_chy": [
+      "displacer charge 63 instead of 64",
+      "steric factor of alpha-chymotrypsinogen 44.2 instead of 49.2"
+    ],
+    "c3_high_chy": [
+      "displacer charge 63 instead of 64",
+      "steric factor of alpha-chymotrypsinogen 44.2 instead of 49.2"
+    ],
+    "c3_low_cyt": [
+      "displacer charge 63 instead of 64"
+    ],
+    "c3_high_cyt": [
+      "displacer charge 63 instead of 64"
+    ],
+    "c3_first_crossing": [
+      "salt frozen at 100 mM instead of 75 mM"
+    ],
+    "c4_inside": [
+      "displacer charge 63 instead of 64",
+      "steric factor of alpha-chymotrypsinogen 44.2 instead of 49.2",
+      "salt axis of Fig. 4 shifted by 10 px",
+      "concentration axis of Fig. 4 shifted by 10 px"
+    ],
+    "c4_worst": [
+      "displacer charge 63 instead of 64",
+      "steric factor of alpha-chymotrypsinogen 44.2 instead of 49.2",
+      "salt axis of Fig. 4 shifted by 10 px",
+      "concentration axis of Fig. 4 shifted by 10 px"
+    ],
+    "c4_width_chy": [
+      "first protein front of Fig. 4 read 30 px early"
+    ],
+    "c4_width_cyt": [
+      "displacer front of Fig. 4 read 30 px late"
+    ],
+    "c4_feed_chy": [
+      "displacer charge 63 instead of 64",
+      "steric factor of alpha-chymotrypsinogen 44.2 instead of 49.2",
+      "first protein front of Fig. 4 read 30 px early"
+    ],
+    "c4_feed_cyt": [
+      "displacer charge 63 instead of 64",
+      "displacer front of Fig. 4 read 30 px late"
+    ],
+    "c4_feed_err_chy": [
+      "displacer charge 63 instead of 64",
+      "steric factor of alpha-chymotrypsinogen 44.2 instead of 49.2"
+    ],
+    "c4_feed_err_cyt": [
+      "displacer charge 63 instead of 64"
+    ],
+    "c4_beta_col": [
+      "dead volume 1.25 mL"
+    ],
+    "c4_level_onefeed": [
+      "displacer charge 63 instead of 64",
+      "steric factor of alpha-chymotrypsinogen 44.2 instead of 49.2",
+      "first protein front of Fig. 4 read 30 px early",
+      "displacer front of Fig. 4 read 30 px late"
+    ],
+    "c4_level_fig6": [
+      "feed 0.48 and 0.85 mM taken for the feed of Fig. 6"
+    ],
+    "c4_level_gap_onefeed": [
+      "salt axis of Fig. 4 shifted by 10 px",
+      "displacer front of Fig. 4 read 30 px late"
+    ],
+    "c4_level_gap_fig6": [
+      "salt axis of Fig. 4 shifted by 10 px",
+      "feed 0.48 and 0.85 mM taken for the feed of Fig. 6"
+    ],
+    "c4_front": [
+      "displacer charge 63 instead of 64",
+      "dead volume 1.25 mL"
+    ],
+    "c4_front_gap": [
+      "displacer charge 63 instead of 64",
+      "displacer front of Fig. 4 read 30 px late",
+      "dead volume 1.25 mL"
+    ],
+    "c4_beta": [
+      "displacer charge 63 instead of 64",
+      "displacer front of Fig. 4 read 30 px late"
+    ],
+    "c5_salt_ahead": [
+      "displacer charge 63 instead of 64",
+      "salt axis of Fig. 6 shifted by 10 px"
+    ],
+    "c5_salt_chy": [
+      "displacer charge 63 instead of 64",
+      "salt axis of Fig. 6 shifted by 10 px"
+    ],
+    "c5_salt_cyt": [
+      "displacer charge 63 instead of 64",
+      "salt axis of Fig. 6 shifted by 10 px"
+    ],
+    "c5_salt_behind": [
+      "salt axis of Fig. 6 shifted by 10 px"
+    ],
+    "c5_C_chy": [
+      "displacer charge 63 instead of 64",
+      "concentration axis of Fig. 6 shifted by 10 px"
+    ],
+    "c5_C_cyt": [
+      "displacer charge 63 instead of 64",
+      "concentration axis of Fig. 6 shifted by 10 px"
+    ],
+    "c5_C_displacer": [
+      "concentration axis of Fig. 6 shifted by 10 px"
+    ],
+    "c5_feed_chy": [
+      "concentration axis of Fig. 6 shifted by 10 px"
+    ],
+    "c5_feed_cyt": [
+      "concentration axis of Fig. 6 shifted by 10 px"
+    ],
+    "c5_recovered_chy": [
+      "feed 0.48 and 0.85 mM taken for the feed of Fig. 6",
+      "concentration axis of Fig. 6 shifted by 10 px"
+    ],
+    "c5_recovered_cyt": [
+      "feed 0.48 and 0.85 mM taken for the feed of Fig. 6",
+      "concentration axis of Fig. 6 shifted by 10 px"
+    ],
+    "c7_order_ratio": [
+      "characteristic charges of the two proteins exchanged"
+    ],
+    "c7_delta_ab": [
+      "characteristic charges of the two proteins exchanged",
+      "equilibrium constants of the two proteins exchanged"
+    ],
+    "c7_reversal": [
+      "displacer charge 63 instead of 64",
+      "characteristic charges of the two proteins exchanged",
+      "equilibrium constants of the two proteins exchanged"
+    ],
+    "c8_route_gap": [
+      "factor on sigma/nu in Eq. 40 0.99 (route A only)"
+    ],
+    "c8_col_gap": [
+      "column only: steric factors 1 higher"
+    ],
+    "c8_weak_plateau": [
+      "weakly bound protein: K lowered 5 times instead of 20"
+    ],
+    "c8_very_weak_plateau": [
+      "very weakly bound protein: K lowered 1000 times instead of 100 000"
+    ],
+    "c8_very_weak_salt": [
+      "very weakly bound protein: K lowered 1000 times instead of 100 000"
+    ],
+    "c8_weak_ahead": [
+      "weakly bound protein: K lowered 5 times instead of 20"
+    ],
+    "c6_gap_chy": [
+      "column only: steric factors 1 higher",
+      "column only: feed volume 10 % larger",
+      "column: Courant number 1",
+      "column: 0.1 mM alpha-chymotrypsinogen in the feed"
+    ],
+    "c6_gap_fine": [
+      "column only: steric factors 1 higher",
+      "column: Courant number 1",
+      "column: 0.1 mM alpha-chymotrypsinogen in the feed"
+    ],
+    "c6_gap_coarse": [
+      "column only: steric factors 1 higher",
+      "column only: feed volume 10 % larger",
+      "column only: feed window rounded to whole steps",
+      "column: Courant number 1",
+      "column: 200 cells only, no refinement",
+      "column: 0.1 mM alpha-chymotrypsinogen in the feed"
+    ],
+    "c6_salt_gap_chy": [
+      "column only: steric factors 1 higher",
+      "column: 0.1 mM alpha-chymotrypsinogen in the feed"
+    ],
+    "c6_salt_gap_cyt": [
+      "column only: steric factors 1 higher",
+      "column: Courant number 1"
+    ],
+    "c6_gap_cyt": [
+      "column only: steric factors 1 higher",
+      "column only: feed volume 10 % larger",
+      "column only: feed window rounded to whole steps",
+      "column: Courant number 1",
+      "column: 200 cells only, no refinement",
+      "column: 0.1 mM alpha-chymotrypsinogen in the feed"
+    ],
+    "c6_plateaus_inside": [
+      "column only: steric factors 1 higher",
+      "column only: feed volume 10 % larger",
+      "column only: feed window rounded to whole steps",
+      "column: Courant number 1",
+      "column: 0.1 mM alpha-chymotrypsinogen in the feed"
+    ],
+    "c6_falls": [
+      "column only: steric factors 1 higher",
+      "column only: feed window rounded to whole steps",
+      "column: Courant number 1",
+      "column: 200 cells only, no refinement"
+    ],
+    "c6_gap_small_step": [
+      "column only: steric factors 1 higher"
+    ],
+    "c6_edge_top": [
+      "column only: steric factors 1 higher",
+      "column: Courant number 1"
+    ],
+    "c6_edge_top_coarse": [
+      "column only: steric factors 1 higher",
+      "column only: feed volume 10 % larger",
+      "column only: feed window rounded to whole steps",
+      "column: Courant number 1",
+      "column: 200 cells only, no refinement"
+    ],
+    "c6_edge_width_ratio": [
+      "column: 200 cells only, no refinement"
+    ],
+    "c6_peak_min": [
+      "column: 0.1 mM alpha-chymotrypsinogen in the feed"
+    ],
+    "c6_peak_rise": [
+      "column: Courant number 1",
+      "column: 200 cells only, no refinement"
+    ],
+    "c6_sweep_worst": [
+      "column only: steric factors 1 higher"
+    ],
+    "c6_sweep_top": [
+      "column only: steric factors 1 higher"
+    ],
+    "c6_width_gap": [
+      "column only: feed volume 10 % larger",
+      "column only: feed window rounded to whole steps"
+    ],
+    "c6_balance": [
+      "column only: feed volume 10 % larger",
+      "column only: feed window rounded to whole steps"
+    ]
+  },
+  "rows": {
+    "defined": 22,
+    "recorded": 22
+  }
+}

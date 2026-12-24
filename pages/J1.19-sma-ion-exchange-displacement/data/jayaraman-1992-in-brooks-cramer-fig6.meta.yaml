@@ -1,0 +1,41 @@
+dataset_id: jayaraman-1992-in-brooks-cramer-fig6
+title: "Fig. 6 of Brooks and Cramer (1992): measured displacement of alpha-chymotrypsinogen and cytochrome-c (Jayaraman et al., 1992)"
+status: complete
+provenance_tier:
+  tier: 4
+  note: DIGITISED figure reads, second hand (a figure reproduced by a later paper).
+source:
+  authors: ["Jayaraman, G.", "Gadam, S. D.", "Cramer, S. M."]
+  year: 1992
+  title: "Ion-Exchange Displacement Chromatography of Proteins: Dextran Based Polyelectrolytes As High Affinity Displacers"
+  container: "J. Chromatogr., in press (1992), as cited by Brooks and Cramer (1992); not consulted"
+  read_from: "Brooks, C. A. and Cramer, S. M., AIChE Journal 38(12), 1969-1978 (1992), doi 10.1002/aic.690381212"
+  access: Publisher PDF of the paper that reproduces the figure, held outside the repository, lawful access. No PDF and no page image is stored in this repository.
+  licence: all rights reserved (facts extracted; no figure or page image is reproduced)
+acquisition:
+  method: digitised
+  resolution: "600 ppi render; 504 px/mM on the left axis, 5.37 px/mM salt on the right axis, 298 px/mL; one value per 0.1 mL fraction"
+  figure: "Fig. 6, journal page 1976"
+  tool: "the builder's script j119_digitise_build.py (numpy, Pillow), kept in the build notes, not in the repository"
+  procedure: >
+    One affine map fitted to the printed ticks of the left, right and volume axes (largest tick residual 0.17 mM salt,
+    0.0018 mM and 0.006 mL). Each value is the median line centre within one fraction. No model value entered the map.
+  operator: "Claude Opus 5.6 (assisted)"
+  date: '2026-12-24'
+  estimated_error: "3 px: 0.56 mM salt, 0.006 mM; the error of the measurement itself is not printed"
+  completeness: "45 fractions from 1.0 to 5.5 mL; empty cells carry no line"
+conditions: >
+  Caption of the figure: column 100 x 5 mm ID, strong cation exchanger (8 micron); carrier 75 mM sodium phosphate, pH 6.0;
+  0.1 mL/min; fractions of 100 microL; displacer 0.75 mM; feed 0.9 mL with 0.74 mM alpha-chymotrypsinogen and
+  0.88 mM cytochrome-c.
+columns:
+  - {name: V_start, unit: mL, description: "start of the 0.1 mL fraction on the elution volume axis"}
+  - {name: salt, unit: mM, description: "Na+ (right axis)"}
+  - {name: chy, unit: mM, description: "alpha-chymotrypsinogen"}
+  - {name: cyt, unit: mM, description: "cytochrome-c"}
+  - {name: displacer, unit: mM, description: "40 kd DEAE-dextran"}
+  - {name: impurity, unit: mM, description: "bar labelled Impurity, ahead of the train"}
+use: "measured train against the closed form"
+redistribution_basis: >
+  Numerical values are facts, not protected by copyright (Feist, 1991); extraction for scientific research is
+  covered by Art. 15n Auteurswet (DSM Art. 3). No figure, table image or page image is reproduced.
