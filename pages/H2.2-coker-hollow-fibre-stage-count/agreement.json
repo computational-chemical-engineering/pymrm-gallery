@@ -1,0 +1,617 @@
+{
+  "page": "H2.2",
+  "format": 2,
+  "env": {
+    "pymrm": "3.4.1",
+    "numpy": "2.5.4",
+    "scipy": "1.18.1",
+    "openblas_coretype": "Haswell",
+    "threads": "1"
+  },
+  "metrics": {
+    "dew_shift_least": {
+      "kind": "value",
+      "value": 0.2641793995974808,
+      "rtol": 0.0001
+    },
+    "dew_shift_most": {
+      "kind": "value",
+      "value": 16.130648753155867,
+      "rtol": 0.0001
+    },
+    "eq22_max": {
+      "kind": "bound",
+      "value": 55.338424436329596,
+      "max": 100.0,
+      "basis": "chosen",
+      "note": "Eq. 22 over the 30 runs of Fig. 10 against the paper's minimum of 100 stages"
+    },
+    "dew_stages_1000_0": {
+      "kind": "value",
+      "value": -49.148028099740685,
+      "rtol": 0.0001
+    },
+    "dew_stages_1000_10": {
+      "kind": "value",
+      "value": -90.29747895081653,
+      "rtol": 0.0001
+    },
+    "dew_stages_350_0": {
+      "kind": "value",
+      "value": -16.216686057697814,
+      "rtol": 0.0001
+    },
+    "dew_stages_350_10": {
+      "kind": "value",
+      "value": -37.499435410549665,
+      "rtol": 0.0001
+    },
+    "dew_plug_1000_0": {
+      "kind": "value",
+      "value": -62.27062803766711,
+      "rtol": 0.0001
+    },
+    "dew_plug_1000_10": {
+      "kind": "value",
+      "value": -106.4281277039724,
+      "rtol": 0.0001
+    },
+    "dew_plug_350_0": {
+      "kind": "value",
+      "value": -18.915403228695567,
+      "rtol": 0.0001
+    },
+    "dew_plug_350_10": {
+      "kind": "value",
+      "value": -41.50922483729457,
+      "rtol": 0.0001
+    },
+    "printed_nearer": {
+      "kind": "exact",
+      "value": 4,
+      "margin": 2.698717170997753,
+      "min_margin": 0.5,
+      "note": "of 4, at exactly 86 % N2; margin in K"
+    },
+    "printed_rms_stages": {
+      "kind": "value",
+      "value": 4.194228038764671,
+      "rtol": 0.0001
+    },
+    "printed_rms_plug": {
+      "kind": "value",
+      "value": 13.940338187117812,
+      "rtol": 0.0001
+    },
+    "printed_rms_ratio": {
+      "kind": "bound",
+      "value": 3.323695816792944,
+      "min": 2.0,
+      "basis": "chosen",
+      "note": "rms plug flow over rms 100 stages, four printed dew points"
+    },
+    "printed_worst_stages": {
+      "kind": "value",
+      "value": 7.548028099740684,
+      "rtol": 0.0001
+    },
+    "flip_1000_0": {
+      "kind": "value",
+      "value": 0.6710916081163875,
+      "rtol": 0.001
+    },
+    "flip_1000_10": {
+      "kind": "value",
+      "value": 0.5276569523321282,
+      "rtol": 0.001
+    },
+    "flip_350_0": {
+      "kind": "value",
+      "value": 0.2335084826121899,
+      "rtol": 0.001
+    },
+    "flip_350_10": {
+      "kind": "value",
+      "value": 0.49338801628053236,
+      "rtol": 0.001
+    },
+    "flip_nearest": {
+      "kind": "value",
+      "value": 0.2335084826121899,
+      "rtol": 0.001
+    },
+    "flip_farthest": {
+      "kind": "value",
+      "value": 0.6710916081163875,
+      "rtol": 0.001
+    },
+    "fig10_nearer": {
+      "kind": "exact",
+      "value": 27,
+      "margin": 0.17262420407520285,
+      "min_margin": 0.05,
+      "note": "of 28 DIGITISED symbols; margin in K"
+    },
+    "fig10_dry": {
+      "kind": "exact",
+      "value": 23,
+      "margin": 0.007874916467892845,
+      "min_margin": 0.001,
+      "note": "of 28, model drier than the symbol; margin in K"
+    },
+    "fig10_rms_stages": {
+      "kind": "value",
+      "value": 2.6384105063899232,
+      "rtol": 0.0001
+    },
+    "fig10_rms_plug": {
+      "kind": "value",
+      "value": 9.417455995765268,
+      "rtol": 0.0001
+    },
+    "xw_shift_max": {
+      "kind": "value",
+      "value": 7.97305110530732e-05,
+      "rtol": 0.0001
+    },
+    "excess_n2_0": {
+      "kind": "value",
+      "value": 0.30232493247595027,
+      "rtol": 0.001
+    },
+    "excess_n2_5": {
+      "kind": "value",
+      "value": 0.41379364640961036,
+      "rtol": 0.001
+    },
+    "excess_n2_10": {
+      "kind": "value",
+      "value": 0.39967459524452575,
+      "rtol": 0.001
+    },
+    "excess_n2_99": {
+      "kind": "value",
+      "value": 1.494704278342196,
+      "rtol": 0.001
+    },
+    "excess_n2_largest": {
+      "kind": "bound",
+      "value": 0.41379364640961036,
+      "max": 1.0,
+      "basis": "chosen",
+      "note": "extra area, %, for 86 % N2 at 0, 5 and 10 % purge"
+    },
+    "excess_dew40_0": {
+      "kind": "value",
+      "value": 8.252396286059781,
+      "rtol": 0.001
+    },
+    "excess_dew40_5": {
+      "kind": "value",
+      "value": 8.477491806140458,
+      "rtol": 0.001
+    },
+    "excess_dew40_10": {
+      "kind": "value",
+      "value": 8.999576004590182,
+      "rtol": 0.001
+    },
+    "excess_dew60_0": {
+      "kind": "value",
+      "value": 10.762927643984877,
+      "rtol": 0.001
+    },
+    "excess_dew60_5": {
+      "kind": "value",
+      "value": 11.078274348315675,
+      "rtol": 0.001
+    },
+    "excess_dew60_10": {
+      "kind": "value",
+      "value": 11.658434379634164,
+      "rtol": 0.001
+    },
+    "excess_dew40_least": {
+      "kind": "bound",
+      "value": 8.252396286059781,
+      "min": 5.0,
+      "basis": "chosen",
+      "note": "extra area, %, for -40 C at 0, 5 and 10 % purge"
+    },
+    "product_dew40_0": {
+      "kind": "value",
+      "value": 10.068555676854384,
+      "rtol": 0.001
+    },
+    "product_dew40_5": {
+      "kind": "value",
+      "value": 9.829523538973417,
+      "rtol": 0.001
+    },
+    "product_dew40_10": {
+      "kind": "value",
+      "value": 10.001260774046683,
+      "rtol": 0.001
+    },
+    "purge_stages": {
+      "kind": "value",
+      "value": 6.128015595244512,
+      "rtol": 0.0001
+    },
+    "purge_plug": {
+      "kind": "value",
+      "value": 4.848639802938865,
+      "rtol": 0.0001
+    },
+    "doubling_0": {
+      "kind": "value",
+      "value": -0.7366832048063134,
+      "rtol": 0.0001
+    },
+    "doubling_10": {
+      "kind": "value",
+      "value": -1.4195153594816041,
+      "rtol": 0.0001
+    },
+    "fraction_stages": {
+      "kind": "exact",
+      "value": 3400
+    },
+    "fraction_dew": {
+      "kind": "value",
+      "value": -105.86849600449895,
+      "rtol": 0.0001
+    },
+    "fig6_miss": {
+      "kind": "bound",
+      "value": 0.09230725817221241,
+      "max": 0.2,
+      "basis": "chosen",
+      "note": "points of recovery, 100 stages, 20 DIGITISED symbols"
+    },
+    "fig8_miss": {
+      "kind": "bound",
+      "value": 0.12251455132765443,
+      "max": 0.25,
+      "basis": "chosen",
+      "note": "points of recovery, rule's stages, 16 DIGITISED symbols at 10 bar"
+    },
+    "fig6_miss_rule": {
+      "kind": "value",
+      "value": 0.5825171846735202,
+      "rtol": 0.0001
+    },
+    "fig8_miss_hundred": {
+      "kind": "value",
+      "value": 0.5843948563156864,
+      "rtol": 0.0001
+    },
+    "common_case_gap": {
+      "kind": "value",
+      "value": 0.5800000000000018,
+      "rtol": 0.0001
+    },
+    "fig8_5bar_rms_hundred": {
+      "kind": "value",
+      "value": 0.2139243578797613,
+      "rtol": 0.0001
+    },
+    "fig8_5bar_rms_rule": {
+      "kind": "value",
+      "value": 0.26064736839333585,
+      "rtol": 0.0001
+    },
+    "bore_atm": {
+      "kind": "value",
+      "value": 9.015126759113663,
+      "rtol": 0.0001
+    },
+    "route_gap": {
+      "kind": "bound",
+      "value": 0.007874951824305754,
+      "max": 0.02,
+      "basis": "chosen",
+      "note": "K, van Leer on 400 cells against the integration, four cases"
+    },
+    "order_stages": {
+      "kind": "bound",
+      "value": 0.96250920469955,
+      "min": 0.9,
+      "max": 1.05,
+      "basis": "theory",
+      "note": "successive differences, 800 to 3,200 stages, 10 % purge"
+    },
+    "order_stages_exact": {
+      "kind": "value",
+      "value": 0.9873728540174636,
+      "rtol": 0.001
+    },
+    "vacuum_error": {
+      "kind": "bound",
+      "value": 0.0004471347749692668,
+      "max": 0.001,
+      "basis": "chosen",
+      "note": "relative error of x_w against the closed form, 400 cells"
+    },
+    "vacuum_order_min": {
+      "kind": "bound",
+      "value": 2.0153258436226116,
+      "min": 1.9,
+      "max": 2.1,
+      "basis": "theory",
+      "note": "against the closed form"
+    },
+    "vacuum_order_max": {
+      "kind": "bound",
+      "value": 2.0284978378652356,
+      "min": 1.9,
+      "max": 2.1,
+      "basis": "theory",
+      "note": "against the closed form"
+    },
+    "still_profile": {
+      "kind": "bound",
+      "value": 1.1102230246251565e-16,
+      "max": 1e-12,
+      "basis": "identity",
+      "note": "round-off companion of the orders"
+    },
+    "balance": {
+      "kind": "bound",
+      "value": 4.551914400963142e-15,
+      "max": 1e-12,
+      "basis": "identity",
+      "note": "largest component imbalance over all solves"
+    }
+  },
+  "quoted": {
+    "excess_n2_0": [
+      "0.3"
+    ],
+    "excess_n2_5": [
+      "0.4"
+    ],
+    "excess_n2_10": [
+      "0.4"
+    ],
+    "excess_dew40_0": [
+      "8"
+    ],
+    "excess_dew40_10": [
+      "9"
+    ],
+    "dew_stages_1000_0": [
+      "-49"
+    ],
+    "dew_plug_1000_0": [
+      "-62"
+    ],
+    "printed_worst_stages": [
+      "7.5"
+    ],
+    "xw_shift_max": [
+      "8.0e-5"
+    ]
+  },
+  "breaks": {
+    "printed_nearer": [
+      "purity 0.75 points below the label"
+    ],
+    "printed_rms_stages": [
+      "800 stages in place of 100",
+      "purity 0.75 points below the label"
+    ],
+    "printed_rms_plug": [
+      "1,600 stages taken for plug flow",
+      "purity 0.75 points below the label"
+    ],
+    "printed_rms_ratio": [
+      "800 stages in place of 100",
+      "purity 0.75 points below the label"
+    ],
+    "printed_worst_stages": [
+      "800 stages in place of 100",
+      "purity 0.75 points below the label"
+    ],
+    "dew_stages_1000_0": [
+      "800 stages in place of 100",
+      "purity 0.75 points below the label"
+    ],
+    "dew_plug_1000_0": [
+      "1,600 stages taken for plug flow",
+      "purity 0.75 points below the label"
+    ],
+    "dew_stages_1000_10": [
+      "800 stages in place of 100",
+      "purity 0.75 points below the label"
+    ],
+    "dew_plug_1000_10": [
+      "1,600 stages taken for plug flow",
+      "purity 0.75 points below the label"
+    ],
+    "dew_stages_350_0": [
+      "800 stages in place of 100",
+      "purity 0.75 points below the label"
+    ],
+    "dew_plug_350_0": [
+      "1,600 stages taken for plug flow",
+      "purity 0.75 points below the label"
+    ],
+    "dew_stages_350_10": [
+      "800 stages in place of 100",
+      "purity 0.75 points below the label"
+    ],
+    "dew_plug_350_10": [
+      "1,600 stages taken for plug flow",
+      "purity 0.75 points below the label"
+    ],
+    "flip_1000_0": [
+      "800 stages in place of 100"
+    ],
+    "flip_1000_10": [
+      "800 stages in place of 100"
+    ],
+    "flip_350_0": [
+      "800 stages in place of 100"
+    ],
+    "flip_350_10": [
+      "800 stages in place of 100"
+    ],
+    "flip_nearest": [
+      "800 stages in place of 100"
+    ],
+    "flip_farthest": [
+      "800 stages in place of 100"
+    ],
+    "excess_n2_0": [
+      "800 stages in place of 100",
+      "30 stages in place of 100, nitrogen only"
+    ],
+    "excess_n2_5": [
+      "800 stages in place of 100",
+      "30 stages in place of 100, nitrogen only"
+    ],
+    "excess_n2_10": [
+      "800 stages in place of 100",
+      "30 stages in place of 100, nitrogen only"
+    ],
+    "excess_n2_largest": [
+      "30 stages in place of 100, nitrogen only"
+    ],
+    "excess_n2_99": [
+      "800 stages in place of 100"
+    ],
+    "excess_dew40_0": [
+      "800 stages in place of 100"
+    ],
+    "product_dew40_0": [
+      "800 stages in place of 100"
+    ],
+    "excess_dew40_5": [
+      "800 stages in place of 100"
+    ],
+    "product_dew40_5": [
+      "800 stages in place of 100"
+    ],
+    "excess_dew40_10": [
+      "800 stages in place of 100"
+    ],
+    "product_dew40_10": [
+      "800 stages in place of 100"
+    ],
+    "excess_dew60_0": [
+      "800 stages in place of 100"
+    ],
+    "excess_dew60_5": [
+      "800 stages in place of 100"
+    ],
+    "excess_dew60_10": [
+      "800 stages in place of 100"
+    ],
+    "excess_dew40_least": [
+      "800 stages in place of 100"
+    ],
+    "purge_stages": [
+      "800 stages in place of 100"
+    ],
+    "purge_plug": [
+      "1,600 stages taken for plug flow"
+    ],
+    "doubling_0": [
+      "800 stages in place of 100"
+    ],
+    "doubling_10": [
+      "800 stages in place of 100"
+    ],
+    "route_gap": [
+      "1,600 stages taken for plug flow",
+      "9 % purge for 10 % in the integration only"
+    ],
+    "fig10_nearer": [
+      "purity 0.5 points below the label, Fig. 10"
+    ],
+    "fig10_dry": [
+      "purity 0.5 points below the label, Fig. 10"
+    ],
+    "fig10_rms_stages": [
+      "purity 0.5 points below the label, Fig. 10"
+    ],
+    "fig10_rms_plug": [
+      "purity 0.5 points below the label, Fig. 10"
+    ],
+    "xw_shift_max": [
+      "purity 0.5 points below the label, Fig. 10"
+    ],
+    "dew_shift_least": [
+      "purity 0.5 points below the label, Fig. 10"
+    ],
+    "dew_shift_most": [
+      "purity 0.5 points below the label, Fig. 10"
+    ],
+    "eq22_max": [
+      "change per stage 0.0005 in Eq. 22"
+    ],
+    "fig6_miss": [
+      "the two stage numbers exchanged between Figs. 6 and 8",
+      "purge as a fraction of the product, recoveries"
+    ],
+    "fig6_miss_rule": [
+      "the two stage numbers exchanged between Figs. 6 and 8",
+      "purge as a fraction of the product, recoveries"
+    ],
+    "fig8_miss": [
+      "the two stage numbers exchanged between Figs. 6 and 8",
+      "purge as a fraction of the product, recoveries"
+    ],
+    "fig8_miss_hundred": [
+      "the two stage numbers exchanged between Figs. 6 and 8",
+      "purge as a fraction of the product, recoveries"
+    ],
+    "fig8_5bar_rms_hundred": [
+      "purge as a fraction of the product, recoveries"
+    ],
+    "fig8_5bar_rms_rule": [
+      "purge as a fraction of the product, recoveries"
+    ],
+    "common_case_gap": [
+      "Figs. 6 and 8 compared at 90 % nitrogen"
+    ],
+    "order_stages": [
+      "van Leer fluxes in the first-order ladder"
+    ],
+    "order_stages_exact": [
+      "van Leer fluxes in the first-order ladder"
+    ],
+    "vacuum_error": [
+      "upwind fluxes in the closed-form ladder",
+      "water at 990 GPU in the closed-form ladder only"
+    ],
+    "vacuum_order_min": [
+      "upwind fluxes in the closed-form ladder",
+      "water at 990 GPU in the closed-form ladder only"
+    ],
+    "vacuum_order_max": [
+      "upwind fluxes in the closed-form ladder",
+      "water at 990 GPU in the closed-form ladder only"
+    ],
+    "fraction_stages": [
+      "10 % of the feed fraction per stage in place of 1 %"
+    ],
+    "fraction_dew": [
+      "10 % of the feed fraction per stage in place of 1 %"
+    ],
+    "bore_atm": [
+      "viscosity 3e-5 Pa s in the bore pressure"
+    ],
+    "still_profile": [
+      "permeance 0.001 GPU for zero in the companion"
+    ],
+    "balance": [
+      "purge taken from the product and lost"
+    ]
+  },
+  "rows": {
+    "defined": 17,
+    "recorded": 17
+  }
+}
