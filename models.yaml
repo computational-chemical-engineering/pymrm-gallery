@@ -10762,6 +10762,32 @@ models:
       doi: 10.1002/aic.14718
     data: {tier: 2, method: table, status: partial, note: "Table 5 printed; Figs. 5 to 8 digitised by the planner (tier 4), no headline rests on them"}
     related: [J6.1, J6.9, A2.3, H1.3, J6.8]
+  - id: J7.1
+    slug: bulfin-ceria-steam-and-sweep-demand
+    title: "Bulfin et al. (2015): how much steam and sweep gas a ceria cycle needs"
+    description: >
+      The efficiency of a two-step ceria cycle from the equilibrium equations of Bulfin et al. The efficiency curves of the
+      paper follow within about 1 % when RT in the whole exponent of the hydrogen equilibrium is taken at the reduction
+      temperature. At the oxidation temperature, as the equation is printed, the same batch needs 2.8 to 8.5 times as much
+      steam (reduction at 1500 °C, swing 500 °C, 95 % of the oxidation), and the best cycle stops the oxidation earlier or has a
+      larger temperature swing. A transient bed shows how much of both gases is saved when they cross the ceria without mixing.
+    section: J
+    status: planned
+    tier: T1
+    priority: P1
+    structures: [S4, S5, S10]
+    phases: [gas-solid]
+    reference:
+      authors: ["Bulfin, B.", "Call, F.", "Lange, M.", "Lübben, O.", "Sattler, C.", "Pitz-Paal, R.", "Shvets, I. V."]
+      year: 2015
+      container: "Energy & Fuels 29(2), 1001-1009"
+      doi: 10.1021/ef5019912
+    pymrm_api: [construct_div, construct_convflux_upwind, newton, checks.check_jacobian, checks.find_roots, checks.observed_orders]
+    data: {tier: 4, method: digitised, status: partial, note: "computed curves of the paper: Supporting Information Figs. 1 to 5 from the vector paths, article Figs. 6 to 11 digitised; no measurements"}
+    note: >
+      Read from the page images (300 ppi), Supporting Information included. The curves are recovered when RT in the whole exponent of
+      SI Eq. 22 is taken at the reduction temperature; the equation is printed with the oxidation temperature.
+    related: [J1.12, J1.13, J1.9, I1.8, I1.9]
   - id: J8.1
     slug: velardi-barresi-vial-freeze-drying
     title: "Velardi and Barresi (2008): vial freeze-drying, and the heat that an effective shelf coefficient leaves out"

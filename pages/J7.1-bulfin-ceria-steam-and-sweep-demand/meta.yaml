@@ -1,0 +1,81 @@
+# Page metadata. Validated against models.yaml by scripts/check_metadata.py.
+# models.yaml is canonical; this file must not contradict it.
+id: J7.1
+slug: bulfin-ceria-steam-and-sweep-demand
+title: "Bulfin et al. (2015): how much steam and sweep gas a ceria cycle needs"
+section: J
+status: planned
+tier: T1
+priority: P1
+structures: [S4, S5, S10]
+phases: [gas-solid]
+
+authors:
+  - name: "PyMRM Gallery contributors"
+    orcid: null
+
+reference:
+  authors: ["Bulfin, B.", "Call, F.", "Lange, M.", "Lübben, O.", "Sattler, C.", "Pitz-Paal, R.", "Shvets, I. V."]
+  year: 2015
+  title: "Thermodynamics of CeO2 Thermochemical Fuel Production"
+  container: "Energy & Fuels 29(2), 1001-1009"
+  doi: "10.1021/ef5019912"
+  note: >
+    Read from the page images (journal page = PDF page + 1000), Supporting Information (12 pages) included. The curves are
+    recovered when RT in the whole exponent of Supporting Information Eq. 22 is taken at the reduction temperature; the equation
+    is printed with the oxidation temperature. No PDF and no page image is stored in the repository.
+
+also_read:
+  - authors: ["Brendelberger, S.", "Roeb, M.", "Lange, M.", "Sattler, C."]
+    year: 2015
+    container: "Solar Energy 122, 1011-1022"
+    doi: "10.1016/j.solener.2015.10.036"
+    note: "Counter-flow demand of sweep gas for ceria (section 2.2, Eq. 8), a stationary bed (section 3.1), stopping before equilibrium (pp. 1017, 1018)."
+  - authors: ["Bulfin, B."]
+    year: 2019
+    container: "Physical Chemistry Chemical Physics 21, 2186-2195"
+    doi: "10.1039/C8CP07077F"
+    note: "The counter-current limit in general form; Eq. 44 (second equilibrium relation) and Fig. 9."
+  - authors: ["Lidor, A.", "Bulfin, B."]
+    year: 2024
+    container: "Solar Compass 11, 100077"
+    doi: "10.1016/j.solcom.2024.100077"
+    note: "Cited for the way its Eqs. 16 and 21 are written."
+
+origin_not_consulted:
+  - authors: ["Li, S.", "et al."]
+    year: 2018
+    container: "Energy & Fuels 32, 10838-10847 and 10848-10863"
+    doi: "10.1021/acs.energyfuels.8b02081"
+    note: "Not read; credited by Bulfin (2019) for counter-current reduction and oxidation of ceria."
+
+pymrm_min_version: "3.4.1"
+runtime_seconds: 105
+datasets:
+  - bulfin-2015-si-curves.csv
+  - bulfin-2015-fig6-7-8-10-11.csv
+  - bulfin-2015-fig9-pumps.csv
+  - bulfin-2019-fig9.csv
+  - check_values.csv
+
+validation:
+  - "every row of the check table (numpy and scipy, not the page's code) agrees within its rtol before the first result"
+  - "the bed of stirred cells: one cell against the batch integral, infinitely many cells against the counter-current maximum, all cell numbers against a Radau solution"
+  - "second-order convergence of the demand in the time step"
+  - "the nitrogen limit against Eq. 8 of Brendelberger et al. (2015) and Fig. 9 of Bulfin (2019)"
+  - "each claim has a break row that moves it"
+
+adds: >
+  The transient bed of both steps with partial mixing between the batch and the counter-current limit: construct_convflux_upwind,
+  construct_div, newton with the exact Jacobian, and the checks. The other results are quadratures and one-line maxima in NumPy
+  and SciPy.
+
+agreement: >
+  With RT in the whole exponent of the hydrogen equilibrium at the reduction temperature the drawn steam, CO2 and efficiency
+  curves are redrawn without a fitted constant; as the equation is printed they are not. The values are printed on the page and
+  checked by CI.
+
+caveats: >
+  An equilibrium limit without rates, pressure drop, leakage or heat recovery between hot and cold ceria. The data are calculated curves of the
+  papers, not measurements. Why the curves have the reduction temperature in the exponent is not established. Heating value, heat of evaporation and
+  ambient temperature are not printed and are CHOSEN.

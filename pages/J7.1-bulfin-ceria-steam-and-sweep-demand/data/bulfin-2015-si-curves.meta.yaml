@@ -1,0 +1,27 @@
+dataset_id: bulfin-2015-si-curves
+title: 'Supporting Information of Bulfin et al. (2015), Figs. 1 to 5: all curves'
+status: complete
+source:
+  authors: ["Bulfin, B.", "Call, F.", "Lange, M.", "Lübben, O.", "Sattler, C.", "Pitz-Paal, R.", "Shvets, I. V."]
+  year: 2015
+  title: Thermodynamics of CeO2 Thermochemical Fuel Production (Supporting Information, 12 pages)
+  container: Energy & Fuels 29, 1001-1009
+  doi: 10.1021/ef5019912
+  access: Publisher PDF held outside the repository, lawful access. No PDF and no page image is stored in this repository.
+  licence: all rights reserved (facts extracted; no figure or page image is reproduced)
+provenance_tier: {tier: 4, note: "COMPUTED curves of the paper, not measurements"}
+acquisition:
+  method: digitised
+  resolution: 'VECTOR: nodes of the drawn polylines from the paths of the PDF (pdftocairo -svg); no pixel reading'
+  tool: 'poppler pdftocairo + the script plancheck_j71/vec.py, kept in the build notes (gallery-p-notes), not in the repository'
+  figure: SI Fig. 1 (p. 5), Fig. 2 (p. 7), Fig. 3 (p. 10), Figs. 4 and 5 (p. 12)
+  procedure: >
+    Nodes of the drawn polylines; axes from the frame lines (S2 to S5) or the major ticks (S1). Labels identified on the page images.
+  operator: 'plan checker (Claude Opus 5.6, assisted); sidecar brought to the repository schema by the builder'
+  date: '2026-12-24'
+  estimated_error: about 1e-4 in y for S1 to S4 and 1e-5 for S5
+columns:
+- {name: figure, unit: "-", description: "S1 to S5, figure of the Supporting Information"}
+- {name: curve, unit: "-", description: parameter of the curve}
+- {name: x, unit: "see figure", description: "S1: temperature in degrees C; S2 and S5: -log10(final oxygen partial pressure in bar), the last S2 curve: -log10(total pressure in bar); S3 and S4: temperature swing in K"}
+- {name: y, unit: "-", description: "S1: -log10(pO2 in bar) in 1 bar steam or CO2; S2: -log10(mean O2 fraction of the off-gas); S3: -log10(mean H2 fraction); S4: -log10(mean CO fraction); S5: fuel efficiency with CO2"}

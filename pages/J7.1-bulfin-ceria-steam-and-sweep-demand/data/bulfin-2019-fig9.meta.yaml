@@ -1,0 +1,25 @@
+dataset_id: bulfin-2019-fig9
+title: 'Fig. 9 (a) of Bulfin (2019): largest exchange extent of ceria and sweep gas, two marked values'
+status: complete
+source:
+  authors: ["Bulfin, B."]
+  year: 2019
+  title: Thermodynamic limits of countercurrent reactor systems, with examples in membrane reactors and the ceria redox cycle
+  container: Physical Chemistry Chemical Physics 21, 2186-2195
+  doi: 10.1039/C8CP07077F
+  access: Open-access article held outside the repository. No PDF and no page image is stored in this repository.
+  licence: CC BY-NC 3.0 (facts extracted; no figure or page image is reproduced)
+provenance_tier: {tier: 4, note: "COMPUTED limits of the paper, not measurements"}
+acquisition:
+  method: digitised
+  resolution: "300 dpi page image; 1 px = 2.4e-5 in kappa"
+  figure: Fig. 9 (a), p. 2194, the two vertical lines marked kappa_max
+  tool: read by eye on the page image against the axis ticks, before the calculation
+  procedure: Position of each vertical line between the ticks 0.010 and 0.015 (cocurrent) and beyond 0.015 (countercurrent).
+  operator: "planner (Claude Opus 5.6, assisted); read again by the builder: 0.01107 and 0.01726"
+  date: '2026-12-24'
+  estimated_error: 0.0001 in kappa
+conditions: 1550 C, 1 bar, 1 mol sweep gas per mol ceria, 1e-4 oxygen in the sweep gas.
+columns:
+- {name: curve, unit: "-", description: "cocurrent (CC in the figure) or countercurrent (CT)"}
+- {name: kappa_max, unit: "mol O2 per mol CeO2", description: "largest exchange extent; the vacancies per Ce are twice this"}
