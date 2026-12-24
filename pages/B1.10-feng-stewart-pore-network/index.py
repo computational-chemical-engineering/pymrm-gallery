@@ -30,19 +30,19 @@
 # runs reach low enough pressures, the diffusion flux tells how much wide pore there is but hardly how wide it is, and
 # flow depends on that width squared. For 17 of the 18 samples of Feng and Stewart (1973), pore distributions that keep
 # the computed helium flux within 2 % of the paper's two-radius fit differ in permeability by a factor of 23 to 147 if
-# pores up to 12 000 Å are allowed, and still 8.9 to 136 if the pores above the radius printed at 97.7 % of the pore
-# volume hold no more than the other 2.3 %. Only for the sample measured from 0.001 atm is it 1.3, or 1.9 with pores up to
+# pores up to 12 000 Å are allowed, and still 8.9 to 136 if the pores wider than the radius printed at 97.7 % of the
+# pore volume, all taken as straight along the flux, hold no more than the other 2.3 %. Only for the sample measured from 0.001 atm is it 1.3, or 1.9 with pores up to
 # twice its largest printed radius. So measure a flow: the paper, too, fits a permeability only where runs with a pressure
 # gradient were available.**
 #
 # **How low.** At the pressure p\* the lighter gas has equal Knudsen and molecular diffusivity in a pore: for helium and
 # nitrogen near room temperature about 800 atm over the radius in angstrom. With pores up to 12 000 Å, runs from a tenth
 # of p\* of the widest (0.007 atm) to the paper's highest pressure leave a factor up to 5.1; 0.007 to 0.07 atm alone
-# leaves up to 2033. A little pore wider than the limit can carry much of the flow unseen.
+# leaves up to 2033. A few pores wider than the limit can carry much of the flow unseen.
 #
 # **The printed fits.** Read as real pores, two radii imply 6.5 to 78 times the permeability of one radius in the 14
 # samples whose runs all lie above p\* of the wider fitted radius, and 1.1 to 5.3 times in the other 4 (partly algebra:
-# both contain that radius). In 10 of the 14 the paper's F-test rejects the single radius. Agreement is no proof: in 3 of
+# the two-radius permeability and p\* both contain that radius). In 10 of the 14 the paper's F-test rejects the single radius. Agreement is no proof: in 3 of
 # the 4 the range with pores up to 12 000 Å is 56 to 147. The 14 and 4 are no rule: with one pore limit for all samples
 # the ranges do not split this way.
 #
@@ -175,7 +175,7 @@ down = lambda x, n: f"{np.floor(x * 10**n) / 10**n:.{n}f}"
 # and the values of the viscosity and diffusivity (only their source, Hirschfelder et al. 1954, not consulted here).
 # Every flux on this page is therefore a **computed flux** of a **printed fit**. "Measured" refers only to the runs behind Table III.
 #
-# **CHOSEN by the page:** 298.15 K; pure helium and pure nitrogen at the faces; ideal gas; viscosity and diffusivity from Bird,
+# **CHOSEN by the page:** 298.15 K; pure helium and pure nitrogen at the faces; ideal gas; κ = 1 (straight pores) in the pore volume check; viscosity and diffusivity from Bird,
 # Stewart and Lightfoot (2002: Eqs. 1.4-14 to 1.4-16, 17.3-12, Tables E.1 and E.2; Eqs. 1.4-15 and 1.4-16 are Wilke's
 # mixture formula of 1950, which the paper names too), kinetic theory with the force constants printed there;
 # for the ranges a flux window of ±2 %, 10 pressures spaced evenly in the logarithm, and pores from 5 Å (1 Å for Corning, whose $r_1$ is 2 Å) up to twice the largest printed radius of the sample; for the plate a
@@ -347,6 +347,7 @@ plt.show()
 
 # %%
 WIN = M.study_windows(S)
+KAPPA3 = M.study_volume(S, replace(M.C0, kappa_wide=1 / 3))   # the pore volume check for an isotropic solid
 READ = {k: M.study_range(S, replace(M.C0, **v)) for k, v in M.READINGS.items()}
 print("largest/smallest permeability: largest of the four samples | smallest of the fourteen")
 print(f"{'flux window':<34}" + "".join(f"{f'pores to {f:g} x r_max':>24}" for f in M.R_FACTORS))
@@ -378,6 +379,8 @@ say(f"**The range spans a factor {B['span_min']:.2f} to {B['span_low_max']:.2f} 
     f"{', '.join(f'{v:.1f}' if v < 10 else f'{v:.0f}' for v in COMMON_LOW[:-1])} and {COMMON_LOW[-1]:.0f} in the four against {B['common_high_min']:.1f} to {B['common_high_max']:.0f} in the fourteen; "
     f"none of the {len(COMMON)} combinations of window and limit splits.\n\n"
     f"**The pore volume as a check.** The opening also gives the ranges with the pores above the 97.7 % radius held to {100 * M.BEYOND:.1f} % of the pore volume. "
+    f"Their weight is then at most κ times {100 * M.BEYOND:.1f} % of the void fraction, with κ = 1 for straight pores along the flux. With κ = 1/3, the paper's value for isotropic solids without dead ends (p. 144), "
+    f"the ranges are {KAPPA3['volume_min']:.1f} to {KAPPA3['volume_max']:.0f}. Cunningham's Solid 1 is left out: its 97.7 % radius is wider than {M.C0.common_limit:.0f} Å. "
     f"In {', '.join(n for n, _ in OVER[:-1])} and {OVER[-1][0]} the printed two-radius fit itself puts {', '.join(f'{v:.1f}' for _, v in OVER[:-1])} and {OVER[-1][1]:.1f} times "
     "that much above this radius, so the volume is a check and not a truth.\n\n"
     f"**The fits against the range.** The one-radius permeability lies outside the range in {B['n_one_outside']} of the 18 samples. This follows from the fluxes: a fit whose computed flux stayed within 2 % would be inside, "
@@ -578,17 +581,25 @@ print(f"{'gas pair':<22}{'p* x radius (atm A)':>20}{'runs from p*':>18}{'runs fr
 for k, (q, a, b) in OTHER.items():
     print(f"{k:<22}{q:20.0f}{f'{a.min():.2f} to {a.max():.1f}':>18}{f'{b.min():.2f} to {b.max():.2f}':>18}")
 ADV = M.study_advice(S)
+# fluxes of a printed fit reached without wide pores (raises when no distribution up to 620 A fits within the window)
+ZN = next(s for n, s in S.items() if "Zn-0103T" in n)
+M.beta_range(GAS, ZN.fits["two"], np.geomspace(*ZN.p, C0.n_p), C0.window, 5.0, 620.0, C0.n_r)
+# runs from p*/10 to p* of 12 000 A alone, per sample
+NARROW = sorted(b / a for a, b in (M.sample_range(replace(s, p=(B["p_tenth"], B["p_widest"])), replace(C0, r_limit=C0.common_limit, p_low=()), GAS) for s in S.values()))
+# the synthetic solid with the runs kept up to 20 atm
+SYN20 = np.array(M.beta_range(GAS, M.SYNTHETIC, np.geomspace(0.1 * GAS.p_star(M.SYNTHETIC[1].max()), 20.0, C0.n_p), C0.window, 5.0, M.SYNTHETIC[1].max(), C0.n_r)) / M.implied_beta(M.SYNTHETIC, C0)
 say(f"- **Have diffusion data and need a flow? Compare the lowest pressure of the runs with $p^*$ of the widest pore that the solid can hold**, from a measured pore distribution; "
-    "the wider fitted radius is a lower limit for it. `Gas(Config(T=..., pair=(light, heavy))).p_star(r)` gives $p^*$ for the pairs in the table above; name the lighter gas first. "
+    f"the wider fitted radius does not replace it: for Zn-0103T pores no wider than 620 Å give the fluxes of the fit with {ZN.fits['two'][1].max():.0f} Å within 2 %. "
+    "`Gas(Config(T=..., pair=(light, heavy))).p_star(r)` gives $p^*$ for the pairs in the table above; name the lighter gas first. "
     f"The product of $p^*$ and the radius is {B['pstar_r_273']:.0f} to {B['pstar_r_323']:.0f} atm Å for helium and nitrogen from 273 to 323 K, but very different for other gases or temperatures: compute it, do not reuse the 800.\n"
-    f"- **Use the wider radius of a two-radius fit, not the radius of a one-radius fit.** With the radius of the one-radius fit, {B['n_one_radius']} of the {B['n_high']} samples that start above $p^*$ would pass the test.\n"
+    f"- **Without a measured pore distribution, use the wider radius of a two-radius fit, not the radius of a one-radius fit.** With the radius of the one-radius fit, {B['n_one_radius']} of the {B['n_high']} samples that start above $p^*$ would pass the test.\n"
     f"- **Passing is not enough.** If no flow can be measured, extend the diffusion runs down to a tenth of that $p^*$, and keep the runs at the higher pressures. If no pore is wider than twice the largest printed radius, "
     f"runs from a tenth of $p^*$ of the wider fitted radius leave at ±2 % at most a factor {up(B['scan01_max'], 2)} for these 18 samples, and at most {up(B['other01_max'], 2)} for the other gases in the table; "
     f"runs from $p^*$ itself leave up to {up(B['scan1_max'], 1)} (up to {up(B['scan1_r2_max'], 1)} when no pore may be wider than twice $r_2$), and fluxes known to ±5 % leave up to "
     f"{M.scan_p_star(S, replace(C0, window=(-0.05, 0.05)), 0.1).max():.1f} at a tenth of $p^*$. With one widest pore of {M.C0.common_limit:.0f} Å for all samples and runs from a tenth of its $p^*$ to the highest pressure of the paper, "
-    f"the factor is at most {up(B['scan01_common_max'], 1)}; runs from a tenth of its $p^*$ to that $p^*$ alone leave up to {B['narrow_max']:.0f}, because the narrower pores of these samples are then all far below their own $p^*$. A small amount of wider pores can carry much of the flow and little of the diffusion, and the range does not show it.\n"
-    f"- **The advice tried on a synthetic solid** of three pore sizes up to {M.SYNTHETIC[1].max():.0f} Å, with runs from a tenth of $p^*$ of its widest pore up to $p^*$, that radius as the limit and fluxes within ±2 %: "
-    f"the range is {B['synth_low']:.2f} to {B['synth_high']:.2f} times the true permeability, a factor {B['synth_span']:.1f}. "
+    f"the factor is at most {up(B['scan01_common_max'], 1)}; runs from a tenth of its $p^*$ to that $p^*$ alone leave up to {B['narrow_max']:.0f}, in three samples (Corning, Haldor Topsoe, Foster's Solid 2) whose fitted pores are then all far below their own $p^*$; the other {len(NARROW) - 3} samples leave at most {up(NARROW[-4], 1)}. A small amount of wider pores can carry much of the flow and little of the diffusion, and the range does not show it.\n"
+    f"- **The range tried on a synthetic solid** of three pore sizes up to {M.SYNTHETIC[1].max():.0f} Å, with runs from a tenth of $p^*$ of its widest pore up to $p^*$, that radius as the limit and fluxes within ±2 %: "
+    f"the range is {B['synth_low']:.2f} to {B['synth_high']:.2f} times the true permeability, a factor {B['synth_span']:.1f}; with the runs kept up to 20 atm, as advised, {SYN20[0]:.2f} to {SYN20[1]:.2f}. "
     f"The truth lies inside because the limit is right. With a further weight of {M.MISSED[0]:g} at {M.MISSED[1]:.0f} Å, which that limit misses, the range is "
     f"{B['missed_low']:.2f} to {B['missed_high']:.2f} times the true permeability, although the fluxes still fit within 2 %.\n"
     "- **Your own sample:** `beta_range(gas, (W, r), pressures, window, r_min, r_max)` gives the range for any fit. Set `r_max` from what you know of the solid; the upper end follows it.\n"
