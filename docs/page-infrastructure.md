@@ -200,3 +200,19 @@ dependencies; `ipython`, `ipykernel`, `nbclient`, `pytest`, `sphinx` and the oth
 tools are extras (`notebooks`, `test`, `docs`), so installing it on Colab does not
 upgrade IPython or ipykernel under the live kernel. The smoke job (section 7) checks
 that a fresh install still runs a page.
+
+## A page that questions a published result
+
+Test: would a reader stop using a published result, data set or figure because of the page? If yes, the page is published
+without asking the maintainer first when all four hold (maintainer, 2026-12-24, decision card `gallery-critical-pages`):
+
+1. its main numbers are confirmed by separate code, written without the code of the page;
+2. two fresh text checks are done, by readers who have not seen earlier reports;
+3. the wording is neutral: what the result is, under which conditions (in the opening), without a guess at the cause or at the
+   authors' intentions ("the curves follow if ...", "the equation is printed with ...");
+4. a search for a correction by the authors is recorded, in `queue_cases/<ID>.yaml` (`correction_search`): the publisher's record in
+   Crossref for the doi (updates, relations) and a web search, with the date.
+
+A page that calls a whole paper wrong, or that touches the maintainer's own group or a co-author, needs the maintainer's decision first.
+A misprint or a single value that differs is reported as before and needs none of this. The maintainer is told of each such page when it
+goes online.
