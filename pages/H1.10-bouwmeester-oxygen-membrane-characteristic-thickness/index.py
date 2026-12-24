@@ -17,7 +17,7 @@
 # %% [markdown]
 # ---
 # title: "Surface exchange against Wagner diffusion in an oxide membrane (Bouwmeester, Kruidhof and Burggraaf 1994)"
-# description: "The characteristic thickness L_c of a mixed-conducting oxide membrane is the small-gradient limit of the thickness at which surface exchange halves the Wagner flux. At the pressure ratio of the experiment it is compared with, that thickness depends on where the exchange rate is taken: at the gas pressure of each face, at the pressure in the solid surface, or averaged between the two (the page's choice, not the paper's). The averaged rate gives the thickness closest to the one the paper estimated from experiments, and stays below it."
+# description: "The characteristic thickness L_c of a mixed-conducting oxide membrane is the small-gradient limit of the thickness at which surface exchange halves the Wagner flux. At the pressure ratio of the experiment it is compared with, that thickness depends on where the exchange rate is taken: at the gas pressure of each face, at the pressure in the solid surface, or averaged between the two (the page's choice, not the paper's). Of these three, the averaged rate comes closest to the two thicknesses the paper estimated from experiments, and stays below both."
 # categories: [sec:H, struct:S3, tier:T1, data:tier2]
 # date: 2026-12-21
 # ---
@@ -28,13 +28,15 @@
 #
 # The thickness at which the exchange of oxygen at the two surfaces halves the flux through a dense oxide membrane
 # tells how thin the membrane is worth making. Bouwmeester, Kruidhof and Burggraaf (1994) calculate it as $L_c$ for a
-# small pressure difference, and compare it with thicknesses estimated from experiments on erbia-stabilised bismuth
-# oxide (BE25) between pure oxygen and helium with about 10 Pa of oxygen. **At such a large pressure ratio the
-# half-flux thickness depends on where at each surface the exchange rate is taken: 42 $L_c$ at the pressure of the
-# gas, 1.9 $L_c$ at the pressure in the solid and 3.5 $L_c$ averaged between the two, against 3.8 and 4.2 $L_c$ from
-# the experiments at 650 and 800 °C.** The averaged rate is the page's choice, not the paper's, and is still 8 % and
-# 16 % too low. With it the order of the flux in the feed pressure rises for thinner membranes, from 0.25 to 0.52 at
-# $L_c$, the direction that the paper reports (p. 189); with the rate at the gas pressure it falls to 0.02.
+# small pressure difference, here taken at the 1e5 Pa of the feed (at 10 Pa their $L_c$ is about 30 times larger),
+# and compare it with thicknesses estimated from experiments on erbia-stabilised bismuth oxide (BE25) between pure
+# oxygen and helium with about 10 Pa of oxygen. **At such a large pressure ratio the half-flux thickness depends on
+# where at each surface the exchange rate is taken: 42 $L_c$ at the pressure of the gas, 1.9 $L_c$ at the pressure in
+# the solid and 3.5 $L_c$ averaged between the two, against 3.8 and 4.2 $L_c$ from the experiments at 650 and 800
+# °C.** The averaged rate is the page's choice, not the paper's, and is still 8 % and 16 % too low. With it, and also
+# with the rate at the pressure in the solid, the flux depends more strongly on the feed pressure as the membrane
+# gets thinner, the direction that the paper reports (p. 189); with the rate at the gas pressure it depends less
+# strongly.
 
 # %%
 # Bootstrap: the pymrm this page was checked with, and the gallery files it was
@@ -541,7 +543,9 @@ assert np.all(np.diff([v_ for v_ in ORD["B"] if np.isfinite(v_)]) > 0) and np.al
     and ORD["D"][-1] < ORD["D"][0], "order trend of B, C or D changed"
 say("Under reading A the order falls from <<a0:.2f>> to <<a1:.2f>> as $L$ goes from <<l0:g>> to <<l1:g>> $L_c$, against the"
     " paper's rise; under E it rises from <<e0:.2f>> to <<e1:.2f>>. Reading B rises where it has a solution, C rises, D falls like A."
-    " The paper's sentence excludes a falling order; it does not show that E is the reading that gives the rise.",
+    " The paper's sentence excludes a falling order; it does not show that E is the reading that gives the rise."
+    " The paper also finds an order close to 1/2 for BT40 (p. 189), whose permeation it calls surface controlled (p. 190); with the"
+    " surfaces alone the order is near 0 under A and equals $m$ under E. The paper prints no $m$ for BT40.",
     a0=B["order_A_thick"], a1=B["order_A_thin"], e0=B["order_E_thick"], e1=B["order_E_thin"], l0=S.ORDER_L[0], l1=S.ORDER_L[-1])
 
 # %% [markdown]
@@ -778,7 +782,8 @@ _jj = [M.kirchhoff(_cs(p2_), 0.16)["J"] for p2_ in (10.0, 100.0, 1000.0)]
 assert _jj[0] < _jj[1] < _jj[2], "reading A no longer rises with the permeate pressure"
 _jE = [M.kirchhoff(replace(_cs(p2_), reading="E"), 0.16)["J"] for p2_ in (10.0, 100.0, 1000.0)]
 assert _jE[0] > _jE[1] > _jE[2], "reading E no longer falls with the permeate pressure"
-say("- `model.Case` holds one membrane; change it for another oxide. `sigma_r` and `j_r` belong to `P_REF` = 1e5 Pa:"
+say("- `model.Case` holds one membrane; for another oxide set `T_C`, `sigma_r`, `j_r`, `t_ion` and the exponents `a` and `m`,"
+    " whose defaults are those of BE25 (Eq. 10 gives $m$ = 1/2 for CSZ). `sigma_r` and `j_r` belong to `P_REF` = 1e5 Pa:"
     " convert a value given at another pressure $P$ with $(10^5/P)^a$ and $(10^5/P)^m$ first. `lc_case` gives $L_c$ at 1e5 Pa;"
     " for an air feed call `lc_eq6` with the values at the feed pressure. Do not use reading A to choose a sweep gas: it"
     " takes the permeate rate at the gas pressure, so in this range the flux rises with the permeate pressure (BE25, 650 °C, 0.16 cm,"
@@ -802,9 +807,8 @@ say("- `model.Case` holds one membrane; change it for another oxide. `sigma_r` a
 # %%
 # The numbers typed in the opening above are those of the claims (the opening is markdown, so it cannot compute them).
 _open = (f"{B['Lhalf_over_Lc_A_650']:.0f} {B['Lhalf_over_Lc_B_650']:.1f} {B['Lhalf_over_Lc_E_650']:.1f} "
-         f"{B['meas_ratio_650']:.1f} {B['meas_ratio_800']:.1f} {B['E_below_meas_650']:.0f} {B['E_below_meas_800']:.0f} "
-         f"{B['order_E_thick']:.2f} {B['order_E_thin']:.2f} {B['order_A_thin']:.2f}")
-assert _open == "42 1.9 3.5 3.8 4.2 8 16 0.25 0.52 0.02", _open
+         f"{B['meas_ratio_650']:.1f} {B['meas_ratio_800']:.1f} {B['E_below_meas_650']:.0f} {B['E_below_meas_800']:.0f}")
+assert _open == "42 1.9 3.5 3.8 4.2 8 16", _open
 
 # %%
 # Claims: prints every registered number, writes agreement.json for CI, and

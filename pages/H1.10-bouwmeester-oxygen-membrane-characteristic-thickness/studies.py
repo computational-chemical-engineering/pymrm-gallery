@@ -211,7 +211,7 @@ def model_rows(P, cfg):
     out["limit_thick_J_over_JW_L1e3"] = M.kirchhoff(c650, 1e3)["J"] / M.j_wagner(c650, 1e3, mean=cfg.jw_mean)
     out["limit_dlnJ_dlnL_L0.0001"] = M.dlnJ_dlnL(c650, 1e-4)
     out["limit_dlnJ_dlnL_L1000"] = M.dlnJ_dlnL(c650, 1e3)
-    # half-flux thicknesses, four readings, both temperatures
+    # half-flux thicknesses, five readings, both temperatures
     for T in (650, 800):
         lc = out[f"Lc_{T}"]
         for r in M.ALL_READINGS:

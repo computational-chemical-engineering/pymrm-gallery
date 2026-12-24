@@ -1,16 +1,16 @@
 # H1.10: Surface exchange against Wagner diffusion in an oxide membrane (Bouwmeester, Kruidhof and Burggraaf 1994)
 
 The thickness at which the exchange of oxygen at the two surfaces halves the flux through a dense oxide membrane tells how thin
-the membrane is worth making. Bouwmeester, Kruidhof and Burggraaf (1994) calculate it as L_c for a small pressure difference, and
-compare it with thicknesses estimated from experiments on erbia-stabilised bismuth oxide (BE25) between pure oxygen and helium
-with about `10 Pa` of oxygen. **At such a large pressure ratio the half-flux thickness depends on where at each surface the
-exchange rate is taken: 42 <!-- claim: Lhalf_over_Lc_A --> L_c at the pressure of the gas, 1.9 <!-- claim: Lhalf_over_Lc_B --> L_c
-at the pressure in the solid and 3.5 <!-- claim: Lhalf_over_Lc_E --> L_c averaged between the two, against
-3.8 <!-- claim: meas_ratio_650 --> and 4.2 <!-- claim: meas_ratio_800 --> L_c from the experiments at 650 and 800 °C.** The
-averaged rate is the page's choice, not the paper's, and is still 8 <!-- claim: E_below_meas_650 --> % and
-16 <!-- claim: E_below_meas_800 --> % too low. With it the order of the flux in the feed pressure rises for thinner membranes,
-from 0.25 <!-- claim: order_E_thick --> to 0.52 <!-- claim: order_E_thin --> at L_c, the direction that the paper reports (p.
-189); with the rate at the gas pressure it falls to 0.02 <!-- claim: order_A_thin -->.
+the membrane is worth making. Bouwmeester, Kruidhof and Burggraaf (1994) calculate it as L_c for a small pressure difference, here
+taken at the `1e5 Pa` of the feed (at `10 Pa` their L_c is about `30` times larger), and compare it with thicknesses estimated
+from experiments on erbia-stabilised bismuth oxide (BE25) between pure oxygen and helium with about `10 Pa` of oxygen. **At such a
+large pressure ratio the half-flux thickness depends on where at each surface the exchange rate is taken:
+42 <!-- claim: Lhalf_over_Lc_A --> L_c at the pressure of the gas, 1.9 <!-- claim: Lhalf_over_Lc_B --> L_c at the pressure in the
+solid and 3.5 <!-- claim: Lhalf_over_Lc_E --> L_c averaged between the two, against 3.8 <!-- claim: meas_ratio_650 --> and
+4.2 <!-- claim: meas_ratio_800 --> L_c from the experiments at 650 and 800 °C.** The averaged rate is the page's choice, not the
+paper's, and is still 8 <!-- claim: E_below_meas_650 --> % and 16 <!-- claim: E_below_meas_800 --> % too low. With it, and also
+with the rate at the pressure in the solid, the flux depends more strongly on the feed pressure as the membrane gets thinner, the
+direction that the paper reports (p. 189); with the rate at the gas pressure it depends less strongly.
 
 - **Structures:** `S3` (a nonlinear diffusion problem with two wall values determined by surface conditions in one Newton system)
 - **Reference:** H. J. M. Bouwmeester, H. Kruidhof and A. J. Burggraaf, Solid State Ionics 72 185-194 (1994), doi 10.1016/0167-2738(94)90145-7 (journal page = PDF page + 184). Dou et al., the BE25 work [12], Ishigaki et al., Mizusaki et al., Wagner and Tuller are cited as the paper cites them; none was consulted.
@@ -42,4 +42,4 @@ from 0.25 <!-- claim: order_E_thick --> to 0.52 <!-- claim: order_E_thin --> at 
 - 2026-12-24: "`H1.1` (Sieverts' law, surface steps in closed form, Dirichlet walls) and `H1.7` (linear solution-diffusion) have no surface exchange at both faces; this page adds it" (What pymrm adds). `H1.1` has a surface step at both faces of a palladium wall, and `H1.2` solves nonlinear surface steps at both faces of palladium with the wall values as unknowns in one Newton system; this page uses the same construction for an oxide whose conductivity depends on the pressure.
 - 2026-12-24: "none of the four readings shown gives the measured thicknesses" (Finding). The four readings left out the exchange rate averaged between gas and solid at each face (reading E), which gives 3.5 <!-- claim: Lhalf_over_Lc_E --> L_c against 3.8 <!-- claim: meas_ratio_650 --> and 4.2 <!-- claim: meas_ratio_800 --> L_c estimated from the experiments: 8 <!-- claim: E_below_meas_650 --> % and 16 <!-- claim: E_below_meas_800 --> % below them, close but not agreeing.
 - 2026-12-24: "moving the exchange-rate evaluation pressure for both faces from feed to permeate increases that thickness by a factor of 316" (Finding). That factor is the width between two limiting cases with one rate for both faces, which Eq. (3) does not have at a finite gradient. The step the paper leaves open, the gas or the solid side of each face, moves the half-flux thickness by a factor 22 <!-- claim: spread_A_over_B --> (A over B).
-- 2026-12-24: "change it for another oxide or another anchor" (Reuse). The values `sigma_r` and `j_r` belong to the pressure of the Table 1 anchor rows (`P_REF`), so a value at another pressure is converted first; `lc_case` gives L_c at that pressure and not at an air feed; and reading A raises the flux with the permeate pressure, so it does not rank sweep gases.
+- 2026-12-24: "change it for another oxide or another anchor" (Reuse). The values `sigma_r` and `j_r` belong to the pressure of the Table 1 anchor rows (`P_REF`), so a value at another pressure is converted first; `lc_case` gives L_c at that pressure and not at an air feed; and under reading A the flux at `0.16 cm` rises with the permeate pressure from `10` to `1000 Pa`, so it does not rank sweep gases.
