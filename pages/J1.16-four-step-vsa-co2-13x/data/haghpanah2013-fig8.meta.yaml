@@ -1,0 +1,66 @@
+dataset_id: haghpanah2013-fig8
+title: 'Fig. 8b and 8c of Haghpanah et al. (2013): CO2 loading and gas fraction along the bed at the end of the
+  four steps'
+status: complete
+provenance_tier:
+  tier: 4
+  note: DIGITISED
+source:
+  authors:
+  - Haghpanah, R.
+  - Majumder, A.
+  - Nilam, R.
+  - Rajendran, A.
+  - Farooq, S.
+  - Karimi, I. A.
+  - Amanullah, M.
+  year: 2013
+  title: Multiobjective Optimization of a Four-Step Adsorption Process for Postcombustion CO2 Capture Via Finite
+    Volume Simulation
+  container: Industrial & Engineering Chemistry Research 52(11), 4249-4265
+  doi: 10.1021/ie302658y
+  access: Publisher PDF held outside the repository (~/papers/pymrm-gallery/), lawful access. No PDF and no page
+    image is stored in this repository.
+  licence: all rights reserved (facts extracted; no figure or page image is reproduced)
+acquisition:
+  method: digitised
+  resolution: 400 ppi
+  figure: Fig. 8b and 8c, journal page 4258 (PDF page 10)
+  tool: planner script digitise_fig8.py (numpy, PIL), kept in the build notes, not in the repository
+  procedure: 'DIGITISED: colour mask per pixel column, legend masked, linear interpolation to 60 positions, axes
+    from the frame. In y_evac a few positions near z = 0.16 to 0.6 lie on another curve that crosses there.'
+  operator: planner (Claude Opus 5.6, assisted); sidecar brought to the repository schema by the builder
+  date: '2026-12-24'
+  estimated_error: +-0.0003 in q/q_s0, +-0.005 in y; the press curve is hidden near z = 0.2 to 0.4 where it crosses
+    others
+conditions: MODEL curves of the paper (WENO, 1000 cells), cyclic steady state of the case of Table 4.
+columns:
+- name: z
+  unit: '-'
+  description: position over bed length
+- name: q_press
+  unit: '-'
+  description: CO2 loading over 5.84 mmol/g at the end of pressurisation
+- name: q_ads
+  unit: '-'
+  description: CO2 loading over 5.84 mmol/g at the end of adsorption
+- name: q_bd
+  unit: '-'
+  description: CO2 loading over 5.84 mmol/g at the end of blowdown
+- name: q_evac
+  unit: '-'
+  description: CO2 loading over 5.84 mmol/g at the end of evacuation
+- name: y_press
+  unit: '-'
+  description: CO2 mole fraction of the gas at the end of pressurisation
+- name: y_ads
+  unit: '-'
+  description: CO2 mole fraction of the gas at the end of adsorption
+- name: y_bd
+  unit: '-'
+  description: CO2 mole fraction of the gas at the end of blowdown
+- name: y_evac
+  unit: '-'
+  description: CO2 mole fraction of the gas at the end of evacuation
+redistribution_basis: Numerical values are facts, not protected by copyright (Feist, 1991); extraction for scientific
+  research is covered by Art. 15n Auteurswet (DSM Art. 3). No figure, table image or page image is reproduced.

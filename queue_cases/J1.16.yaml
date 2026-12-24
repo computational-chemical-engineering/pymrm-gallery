@@ -1,12 +1,16 @@
 id: J1.16
 section: J
-title: Four-step VSA for post-combustion CO2 on 13X
 catalog_reference: Haghpanah et al., Industrial & Engineering Chemistry Research 52
   (2013)
 priority: P1
 tier: T1
-structures: S4+S5+S7+S10
 status: needs-paper
+title: "Four-step VSA for CO2 on zeolite 13X: pump and compressor efficiency decide whether to compress the feed"
+source_decision: 'BUILD (PLANNER, 2026-12-24, 300 PPI PAGE IMAGES). HAGHPANAH ET AL. 2013 PRINT THE WHOLE MODEL (EQS A.1-A.21, 37-42, 57-61,
+  66-71), ALL CONSTANTS (TABLES 2-3), ONE RESULT AS NUMBERS (88.74 / 35.83 %, P. 4257) AND SEVEN OPTIMA (TABLE 6). THE PILOT PAPER PRINTS EIGHT
+  MEASURED RUNS WITH ENERGY (TABLE 2) BUT NOT THE FEED RATE, PRESSURE TIME CONSTANTS OR HEAT TRANSFER: THE PILOT RUNS ARE NOT SIMULATED. TWO
+  READINGS NEEDED: T_ADS = 30 S (TABLE 4 PRINTS 15) AND NO TORTUOSITY IN THE LDF COEFFICIENT. NO OTHER DOCUMENT NEEDED.'
+structures: [S4, S5, S7]
 reference:
   authors:
   - Haghpanah, R.
@@ -17,20 +21,23 @@ reference:
   - Karimi, I. A.
   - Amanullah, M.
   year: 2013
-  title: Multiobjective Optimization of a Four-Step Adsorption Process for Postcombustion
-    CO2 Capture Via Finite Volume Simulation
-  container: Industrial & Engineering Chemistry Research 52 4249-4265
+  title: Multiobjective Optimization of a Four-Step Adsorption Process for Postcombustion CO2 Capture Via Finite Volume Simulation
+  container: Industrial & Engineering Chemistry Research 52(11) 4249-4265
   doi: 10.1021/ie302658y
 paper:
-  on_disk: null
+  on_disk: '/home/eajfpeters/Zotero/data/storage/X5M2CI22/Haghpanah - 2013 - Multiobjective Optimization of a Four-Step Adsorption Process for Postcombustion.pdf'
   open_access: false
-  checked: '2026-12-13'
-blocker:
-  kind: paper
-  question: ''
-  detail: 'PDF not on disk; requested from zotero on 2026-12-13 (TR09 browser route).
-    Details and all references: docs/catalog-extension-2026-12.yaml.'
-  artifacts: []
-notes: 'Catalogue extension 2026-12-13. Data availability judged from abstracts: confirm
-  the paper prints its equations and data before building.'
-updated: '2026-12-13'
+  checked: '2026-12-24'
+blocker: null
+notes: 'Second source: Krishnamurthy, S.; Rao, V. R.; Guntuka, S.; Sharratt, P.; Haghpanah, R.; Rajendran, A.; Amanullah, M.; Karimi, I. A.; Farooq, S.,
+  AIChE Journal 60(5) 1830-1842 (2014), 10.1002/aic.14435. One number from Haghpanah, Nilam, Rajendran, Farooq, Karimi, AIChE Journal 59(12) 4735-4748
+  (2013), 10.1002/aic.14192. Rajagopalan et al. (2016) was searched, not used. Structures corrected from S4+S5+S7+S10. The case file was stale (status needs-paper).'
+correction_search: >-
+  CORRECTION SEARCH 2026-12-24: Crossref has no update, erratum or relation for 10.1021/ie302658y, 10.1002/aic.14192 and 10.1002/aic.14435; one web
+  search for the first found none. Maring and Webley (10.1016/j.ijggc.2013.01.009) HAS a corrigendum, Int. J. Greenhouse Gas Control 29 (2014)
+  279-280, 10.1016/j.ijggc.2014.08.005, read 2026-12-24: the specific work in Figs. 4, 6 and 7 was too high by a factor of 1.97 (unit conversion);
+  trends and the rest of the paper unaffected. The page uses the 75 % efficiency (an input, p. 19) and the advice on compression (a trend, p. 29) and no
+  energy value of that paper. The corrigendum does not name Fig. 12. SEPARATE CODE 2026-12-24 (own column of the reviewer, 30 cells, van Leer, LSODA, no
+  code of the page): works 112.0 and 1.28 kWh/t (V), 90.1 and 44.3 (W), turning ratio 0.508 (page 0.511), compression +7.1 % at 50 % and
+  -3.5 % at 30 % (page +7.0 and -3.6). It shares the page's reading of the paper (no tortuosity, no dispersion).
+updated: '2026-12-24'

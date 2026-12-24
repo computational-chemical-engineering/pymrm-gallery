@@ -1,0 +1,53 @@
+dataset_id: printed-values
+title: Single printed numbers and readings by eye used on the page
+status: complete
+provenance_tier:
+  tier: 2
+  note: printed numbers; readings by eye are tier 4
+source:
+  authors:
+  - Haghpanah, R.
+  - Majumder, A.
+  - Nilam, R.
+  - Rajendran, A.
+  - Farooq, S.
+  - Karimi, I. A.
+  - Amanullah, M.
+  year: 2013
+  title: Multiobjective Optimization of a Four-Step Adsorption Process for Postcombustion CO2 Capture Via Finite
+    Volume Simulation
+  container: Industrial & Engineering Chemistry Research 52(11), 4249-4265
+  doi: 10.1021/ie302658y
+  note: 'Main source; the column "where" names the source and page of each value. Others: Krishnamurthy et al. (2014),
+    10.1002/aic.14435; Maring and Webley (2013), 10.1016/j.ijggc.2013.01.009; Haghpanah et al. (2013), AIChE Journal
+    59(12), 4735-4748, 10.1002/aic.14192.'
+  access: Publisher PDF held outside the repository (~/papers/pymrm-gallery/), lawful access. No PDF and no page
+    image is stored in this repository.
+  licence: all rights reserved (facts extracted; no figure or page image is reproduced)
+acquisition:
+  method: table transcription
+  resolution: as printed; readings by eye to about 2 px
+  procedure: typed from the page images; "read by eye" marks a reading from a figure
+  operator: planner, plan checker and builder (Claude, assisted)
+  date: '2026-12-24'
+  estimated_error: rounding of the printed digits; +-2.3 kWh/t for fig13_press_ads_002; +-1 SLPM and +-0.03 kW for
+    Fig. 13b; +-0.001 for Fig. 8a
+conditions: see the column "where"
+columns:
+- name: name
+  unit: '-'
+  description: quantity
+- name: value
+  unit: see unit
+  description: value
+- name: unit
+  unit: '-'
+  description: unit
+- name: kind
+  unit: '-'
+  description: printed, or read by eye
+- name: where
+  unit: '-'
+  description: source and page
+redistribution_basis: Numerical values are facts, not protected by copyright (Feist, 1991); extraction for scientific
+  research is covered by Art. 15n Auteurswet (DSM Art. 3). No figure, table image or page image is reproduced.

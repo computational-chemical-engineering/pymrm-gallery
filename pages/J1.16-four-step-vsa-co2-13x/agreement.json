@@ -1,0 +1,549 @@
+{
+  "page": "J1.16",
+  "format": 2,
+  "env": {
+    "pymrm": "3.4.1",
+    "numpy": "2.5.4",
+    "scipy": "1.18.1",
+    "openblas_coretype": "Haswell",
+    "threads": "1"
+  },
+  "metrics": {
+    "c1_purity_gap": {
+      "kind": "bound",
+      "value": 0.20443505855919852,
+      "max": 0.5,
+      "basis": "chosen",
+      "note": "points, base case against 88.74 %"
+    },
+    "c1_recovery_gap": {
+      "kind": "bound",
+      "value": 0.55314255517753,
+      "max": 1.0,
+      "basis": "chosen",
+      "note": "points, base case against 35.83 %"
+    },
+    "c1_y_bd": {
+      "kind": "bound",
+      "value": 0.010472347455003694,
+      "max": 0.02,
+      "basis": "chosen",
+      "note": "gas at z = L after blowdown against DIGITISED Fig. 8c"
+    },
+    "c1_y_evac": {
+      "kind": "bound",
+      "value": 0.0112195089846161,
+      "max": 0.02,
+      "basis": "chosen",
+      "note": "gas at z = L after evacuation against DIGITISED Fig. 8c"
+    },
+    "c1_q_gap": {
+      "kind": "value",
+      "value": 2.279663637580809,
+      "rtol": 0.05,
+      "note": "%, largest deviation of the loading from DIGITISED Fig. 8b"
+    },
+    "c1_y_feed": {
+      "kind": "value",
+      "value": 0.033465953954982086,
+      "rtol": 0.05,
+      "note": "gas at the feed end after evacuation minus DIGITISED Fig. 8c"
+    },
+    "disp_recovery": {
+      "kind": "value",
+      "value": 0.34545603160901095,
+      "rtol": 0.02
+    },
+    "t6_min_purity": {
+      "kind": "bound",
+      "value": 89.5637,
+      "min": 89.0,
+      "basis": "chosen",
+      "note": "%, seven optima, 90 demanded; three rows stored"
+    },
+    "t6_min_recovery": {
+      "kind": "bound",
+      "value": 89.66122251217978,
+      "min": 89.0,
+      "basis": "chosen",
+      "note": "%, seven optima, 90 demanded; three rows stored"
+    },
+    "t6_rms": {
+      "kind": "bound",
+      "value": 5.12977847227651,
+      "max": 7.0,
+      "basis": "chosen",
+      "note": "%, energy against the seven printed totals"
+    },
+    "t6_low": {
+      "kind": "value",
+      "value": -2.5305769594271332,
+      "rtol": 0.02
+    },
+    "t6_high": {
+      "kind": "value",
+      "value": 8.620934037874296,
+      "rtol": 0.02
+    },
+    "t6_productivity": {
+      "kind": "bound",
+      "value": -3.8918333021188523,
+      "min": -7.0,
+      "max": 7.0,
+      "basis": "chosen",
+      "note": "%, against 0.49 mol/(m3 s) at 0.02 bar"
+    },
+    "pilot_median": {
+      "kind": "bound",
+      "value": 0.2962001755926251,
+      "min": 0.28,
+      "max": 0.32,
+      "basis": "chosen",
+      "note": "eight runs of Table 2"
+    },
+    "pilot_bound": {
+      "kind": "bound",
+      "value": 0.48392742487428486,
+      "max": 0.5,
+      "basis": "chosen",
+      "note": "largest upper bound of the eight runs"
+    },
+    "pilot_low": {
+      "kind": "value",
+      "value": 0.2452654260528893,
+      "rtol": 1e-06
+    },
+    "pilot_high": {
+      "kind": "value",
+      "value": 0.403938679245283,
+      "rtol": 1e-06
+    },
+    "pilot_median10": {
+      "kind": "value",
+      "value": 0.2962001755926251,
+      "rtol": 1e-06
+    },
+    "pilot_dev": {
+      "kind": "value",
+      "value": 9.224832112728345,
+      "rtol": 1e-06
+    },
+    "pilot_dev10": {
+      "kind": "value",
+      "value": 8.764605903974413,
+      "rtol": 1e-06
+    },
+    "pilot_const": {
+      "kind": "value",
+      "value": 8.87105263157895,
+      "rtol": 1e-06
+    },
+    "pilot_const10": {
+      "kind": "value",
+      "value": 13.057249655715125,
+      "rtol": 1e-06
+    },
+    "feed_low": {
+      "kind": "value",
+      "value": 47.44823965575499,
+      "rtol": 1e-06
+    },
+    "feed_high": {
+      "kind": "value",
+      "value": 52.50419961907315,
+      "rtol": 1e-06
+    },
+    "p_gap72": {
+      "kind": "bound",
+      "value": 35.27121374865736,
+      "min": 30.0,
+      "basis": "chosen",
+      "note": "%, printed optima, one efficiency"
+    },
+    "p_gap30_worst": {
+      "kind": "bound",
+      "value": 4.462137701913171,
+      "max": 5.0,
+      "basis": "chosen",
+      "note": "%, printed optima, pump 0.30, worst corner of the reading error"
+    },
+    "p_gap50_low": {
+      "kind": "value",
+      "value": 17.38423439551258,
+      "rtol": 1e-06
+    },
+    "p_gap30_low": {
+      "kind": "value",
+      "value": 1.123344074471877,
+      "rtol": 1e-06
+    },
+    "p_turn_low": {
+      "kind": "value",
+      "value": 0.3710797222887241,
+      "rtol": 1e-06
+    },
+    "p_turn_high": {
+      "kind": "value",
+      "value": 0.3974770642201836,
+      "rtol": 1e-06
+    },
+    "feasible": {
+      "kind": "bound",
+      "value": 90.06428623978594,
+      "min": 89.9,
+      "basis": "chosen",
+      "note": "%, lowest purity or recovery of V and W, 90 demanded"
+    },
+    "gap72": {
+      "kind": "value",
+      "value": 18.466390057100156,
+      "rtol": 0.02
+    },
+    "gap50": {
+      "kind": "bound",
+      "value": 6.9557118588812195,
+      "min": 5.0,
+      "basis": "chosen",
+      "note": "%, extra energy of compression with a pump of 0.50"
+    },
+    "tie30": {
+      "kind": "bound",
+      "value": 3.5778548248161846,
+      "max": 5.0,
+      "basis": "chosen",
+      "note": "%, difference of the routes with a pump of 0.30"
+    },
+    "turn_ratio": {
+      "kind": "value",
+      "value": 0.5108211782890567,
+      "rtol": 0.02
+    },
+    "turn_better": {
+      "kind": "value",
+      "value": 0.7024194234203588,
+      "rtol": 0.02,
+      "note": "turning ratio when the pump is a tenth better at 0.024 than at 0.017 bar"
+    },
+    "better30": {
+      "kind": "value",
+      "value": 10.858892566390265,
+      "rtol": 0.02,
+      "note": "%, saving of compression with a pump of 0.30 at 0.017 bar and 0.33 at 0.024 bar"
+    },
+    "mild_ratio": {
+      "kind": "bound",
+      "value": 0.5490682116831926,
+      "min": 0.4,
+      "max": 0.6,
+      "basis": "chosen",
+      "note": "largest turning ratio of the compressed designs of the offline search"
+    },
+    "productivity_ratio": {
+      "kind": "bound",
+      "value": 1.2139991505769356,
+      "min": 1.15,
+      "max": 1.27,
+      "basis": "chosen",
+      "note": "W over V"
+    },
+    "mild_own": {
+      "kind": "value",
+      "value": 0.6148069097490119,
+      "rtol": 0.02,
+      "note": "turning ratio of the design with 1.07 bar in the page's own model"
+    },
+    "reopt_saving30": {
+      "kind": "value",
+      "value": 7.4816356491142155,
+      "rtol": 0.02,
+      "note": "%, saving of compression at a pump of 0.30, both designs optimised again for D_m/3 (offline)"
+    },
+    "var_spread": {
+      "kind": "bound",
+      "value": 0.05602805787268905,
+      "max": 0.1,
+      "basis": "chosen",
+      "note": "largest distance of the turning ratio from 0.5, all readings"
+    },
+    "var_low": {
+      "kind": "value",
+      "value": 0.44397194212731095,
+      "rtol": 0.02
+    },
+    "var_high": {
+      "kind": "value",
+      "value": 0.5500042843424137,
+      "rtol": 0.02
+    },
+    "var_gap50": {
+      "kind": "bound",
+      "value": 4.792060021385569,
+      "min": 4.0,
+      "basis": "chosen",
+      "note": "%, least extra energy of compression at 0.50, all readings"
+    },
+    "var_tie30": {
+      "kind": "bound",
+      "value": 4.4356056806365896,
+      "max": 5.0,
+      "basis": "chosen",
+      "note": "%, largest difference at 0.30, all readings"
+    },
+    "lpp30": {
+      "kind": "value",
+      "value": 314.496,
+      "rtol": 1e-06
+    },
+    "order": {
+      "kind": "bound",
+      "value": 0.8467534920772922,
+      "min": 0.75,
+      "max": 1.1,
+      "basis": "theory",
+      "note": "self-convergence in time, first order"
+    },
+    "grid": {
+      "kind": "bound",
+      "value": 0.17798111233391367,
+      "max": 0.4,
+      "basis": "chosen",
+      "note": "%, energy of V, 30 against 60 cells"
+    },
+    "route": {
+      "kind": "bound",
+      "value": 0.48018340908388224,
+      "max": 1.0,
+      "basis": "chosen",
+      "note": "largest share of its tolerance, rows of the reduced model"
+    },
+    "starts": {
+      "kind": "bound",
+      "value": 4.523183785446842e-09,
+      "max": 1e-06,
+      "basis": "tolerance",
+      "note": "two starts, scaled state"
+    },
+    "periodic": {
+      "kind": "bound",
+      "value": 5.067366554006487e-07,
+      "max": 1e-06,
+      "basis": "tolerance",
+      "note": "scaled change over a cycle, the stop of the solver"
+    },
+    "balance": {
+      "kind": "bound",
+      "value": 2.512864227341677e-07,
+      "max": 1e-06,
+      "basis": "identity",
+      "note": "CO2 fed minus CO2 out, over CO2 fed"
+    },
+    "root_gap": {
+      "kind": "bound",
+      "value": 4.657385588302532e-14,
+      "max": 1e-09,
+      "basis": "identity",
+      "note": "root against the closed form"
+    },
+    "blower": {
+      "kind": "bound",
+      "value": 0.6084927767045611,
+      "max": 1.0,
+      "basis": "chosen",
+      "note": "%, energy of both routes with flue gas at 0.9 bar"
+    },
+    "stored": {
+      "kind": "bound",
+      "value": 0.004381508606776663,
+      "max": 0.1,
+      "basis": "chosen",
+      "note": "kWh/t, stored works against this run"
+    }
+  },
+  "quoted": {
+    "gap50": [
+      "7"
+    ],
+    "turn_ratio": [
+      "0.5"
+    ],
+    "t6_high": [
+      "9"
+    ]
+  },
+  "breaks": {
+    "c1_purity_gap": [
+      "base case with t_ads 15 s and D_m/3, as printed"
+    ],
+    "c1_y_bd": [
+      "base case with t_ads 15 s and D_m/3, as printed"
+    ],
+    "c1_y_evac": [
+      "base case with t_ads 15 s and D_m/3, as printed"
+    ],
+    "c1_q_gap": [
+      "base case with t_ads 15 s and D_m/3, as printed"
+    ],
+    "c1_y_feed": [
+      "base case with t_ads 15 s and D_m/3, as printed"
+    ],
+    "c1_recovery_gap": [
+      "base case with D_m/3"
+    ],
+    "disp_recovery": [
+      "base case with D_m/3"
+    ],
+    "route": [
+      "base case with D_m/3"
+    ],
+    "t6_min_recovery": [
+      "Table 6, 0.02 bar row with D_m/3"
+    ],
+    "t6_high": [
+      "Table 6, 0.02 bar row with D_m/3",
+      "Table 6 with an efficiency of 0.65"
+    ],
+    "t6_low": [
+      "Table 6 with an efficiency of 0.65"
+    ],
+    "t6_productivity": [
+      "Table 6, 0.02 bar row with D_m/3"
+    ],
+    "t6_min_purity": [
+      "Table 6, W at 1 bar in place of the 0.03 bar row"
+    ],
+    "t6_rms": [
+      "Table 6 with an efficiency of 0.65"
+    ],
+    "pilot_bound": [
+      "pilot: evacuation to 0.009 bar in every run"
+    ],
+    "pilot_median": [
+      "pilot: measured and modelled energies exchanged"
+    ],
+    "pilot_low": [
+      "pilot: measured and modelled energies exchanged"
+    ],
+    "pilot_high": [
+      "pilot: measured and modelled energies exchanged"
+    ],
+    "pilot_median10": [
+      "pilot: measured and modelled energies exchanged"
+    ],
+    "pilot_const": [
+      "pilot: measured and modelled energies exchanged"
+    ],
+    "pilot_const10": [
+      "pilot: measured and modelled energies exchanged"
+    ],
+    "pilot_dev": [
+      "pilot: 35 % instead of 30 %"
+    ],
+    "pilot_dev10": [
+      "pilot: 35 % instead of 30 %"
+    ],
+    "lpp30": [
+      "pilot: 35 % instead of 30 %"
+    ],
+    "feed_low": [
+      "pilot: modelled instead of measured recovery"
+    ],
+    "feed_high": [
+      "pilot: modelled instead of measured recovery"
+    ],
+    "p_gap72": [
+      "printed optima: 0.01 bar row in place of the 0.02 bar row"
+    ],
+    "p_gap50_low": [
+      "printed optima: 0.01 bar row in place of the 0.02 bar row"
+    ],
+    "p_gap30_low": [
+      "printed optima: 0.01 bar row in place of the 0.02 bar row"
+    ],
+    "p_turn_low": [
+      "printed optima: 0.01 bar row in place of the 0.02 bar row"
+    ],
+    "p_turn_high": [
+      "printed optima: 0.01 bar row in place of the 0.02 bar row"
+    ],
+    "p_gap30_worst": [
+      "printed optima: compressor also at 0.30"
+    ],
+    "feasible": [
+      "W with an adsorption pressure of 1 bar"
+    ],
+    "gap72": [
+      "W with an adsorption pressure of 1 bar"
+    ],
+    "turn_ratio": [
+      "W with an adsorption pressure of 1 bar"
+    ],
+    "productivity_ratio": [
+      "W with an adsorption pressure of 1 bar"
+    ],
+    "stored": [
+      "W with an adsorption pressure of 1 bar"
+    ],
+    "turn_better": [
+      "W with an adsorption pressure of 1 bar",
+      "sensitivity: pump 5 % instead of 10 % better at the milder vacuum"
+    ],
+    "better30": [
+      "sensitivity: pump 5 % instead of 10 % better at the milder vacuum"
+    ],
+    "mild_ratio": [
+      "offline search: vacuum-only design of the D_m/3 search as reference"
+    ],
+    "mild_own": [
+      "sensitivity: design with 1.07 bar in the complete offline model"
+    ],
+    "reopt_saving30": [
+      "sensitivity: designs optimised for the pore diffusivity of the page"
+    ],
+    "gap50": [
+      "pump at 0.40 instead of 0.50"
+    ],
+    "tie30": [
+      "one efficiency of 0.30 for both machines"
+    ],
+    "root_gap": [
+      "compressor without losses"
+    ],
+    "var_low": [
+      "readings: the printed optima added to the table"
+    ],
+    "var_spread": [
+      "readings: the printed optima added to the table"
+    ],
+    "var_high": [
+      "readings: W at 1 bar in the isothermal row"
+    ],
+    "var_gap50": [
+      "readings: W at 1 bar in the first row"
+    ],
+    "var_tie30": [
+      "readings: W at 1 bar in the first row"
+    ],
+    "order": [
+      "evacuation steps not refined on the last level"
+    ],
+    "grid": [
+      "first-order upwind on 30 cells against van Leer on 60"
+    ],
+    "starts": [
+      "three plain cycles instead of Newton's method"
+    ],
+    "periodic": [
+      "three plain cycles instead of Newton's method"
+    ],
+    "balance": [
+      "three plain cycles instead of Newton's method"
+    ],
+    "blower": [
+      "flue gas at 0.9 bar with the works of 1 bar"
+    ]
+  },
+  "rows": {
+    "defined": 26,
+    "recorded": 26
+  }
+}

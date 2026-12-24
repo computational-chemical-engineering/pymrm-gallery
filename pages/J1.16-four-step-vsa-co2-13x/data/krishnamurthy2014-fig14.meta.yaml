@@ -1,0 +1,52 @@
+dataset_id: krishnamurthy2014-fig14
+title: 'Fig. 14 of Krishnamurthy et al. (2014): measured and modelled energy of the ten pilot runs'
+status: complete
+provenance_tier:
+  tier: 4
+  note: DIGITISED
+source:
+  authors:
+  - Krishnamurthy, S.
+  - Rao, V. R.
+  - Guntuka, S.
+  - Sharratt, P.
+  - Haghpanah, R.
+  - Rajendran, A.
+  - Amanullah, M.
+  - Karimi, I. A.
+  - Farooq, S.
+  year: 2014
+  title: 'CO2 Capture from Dry Flue Gas by Vacuum Swing Adsorption: A Pilot Plant Study'
+  container: AIChE Journal 60(5), 1830-1842
+  doi: 10.1002/aic.14435
+  access: Publisher PDF held outside the repository (~/papers/pymrm-gallery/), lawful access. No PDF and no page
+    image is stored in this repository.
+  licence: all rights reserved (facts extracted; no figure or page image is reproduced)
+acquisition:
+  method: digitised
+  resolution: 300 ppi; 0.779 px per kWh/t
+  figure: Fig. 14, journal page 1840 (PDF page 11)
+  tool: numpy and scipy.ndimage on the page image, by the planner
+  procedure: 'DIGITISED: marker centres from the density of the marker colour, tick marks at 100 and 800 kWh/t;
+    dashed line read as the mean dark pixel in a 3 px column at the marker.'
+  operator: planner (Claude Opus 5.6, assisted); sidecar brought to the repository schema by the builder
+  date: '2026-12-24'
+  estimated_error: the eight runs that Table 2 also prints read within 2 kWh/t (measured) and 4 kWh/t (dashed line);
+    run 6 is partly covered by the solid line, +-4 kWh/t
+conditions: Only runs 6 and 7 of the figure, which Table 2 does not list, are used from this file; the others use
+  Table 2.
+columns:
+- name: fig14_run
+  unit: '-'
+  description: abscissa of the figure
+- name: table2_run
+  unit: '-'
+  description: matching run of Table 2, by value
+- name: E_measured_kWh_t
+  unit: kWh/t
+  description: measured
+- name: E_model_eta72_kWh_t
+  unit: kWh/t
+  description: model at 72 %, dashed line
+redistribution_basis: Numerical values are facts, not protected by copyright (Feist, 1991); extraction for scientific
+  research is covered by Art. 15n Auteurswet (DSM Art. 3). No figure, table image or page image is reproduced.
