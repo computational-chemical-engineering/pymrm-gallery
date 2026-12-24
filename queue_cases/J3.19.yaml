@@ -1,11 +1,15 @@
 id: J3.19
 section: J
-title: Li-ion thermal runaway, oven test
 catalog_reference: Hatchard et al., Journal of The Electrochemical Society 148 (2001)
 priority: P1
 tier: T1
-structures: S1+S4
 status: needs-paper
+title: "Hatchard et al. (2001): a lithium-ion cell in an oven, and what sets the temperature at which it runs away"
+source_decision: 'DECIDED BY THE PLANNER 2026-12-24 FROM THE PAGE IMAGES (300 PPI). ORIGIN ON DISK, READ IN FULL (J ELECTROCHEM SOC
+  148(7) A755-A761, PAGE = PDF + 753). COMPLETE SET PRINTED: TABLE I, TABLE II, EQS 1-9, H_C AND RADIATION LAW P. A760. SECOND DOCUMENT
+  KIM ET AL. 2007 (PAGE = PDF + 475) ONLY FOR ITS CATHODE CONSTANTS (TABLE 1, P. 477); ITS CONDUCTIVITIES, CAN AND T_SEI,REF ARE NOT
+  PRINTED. NOT PRINTED IN THE ORIGIN: RING NUMBER, CAN THICKNESS, RUNAWAY CRITERION, CONTENT OF THE UNIFORM MODEL.'
+structures: [S4, S1]
 reference:
   authors:
   - Hatchard, T. D.
@@ -14,18 +18,24 @@ reference:
   - Dahn, J. R.
   year: 2001
   title: Thermal Model of Cylindrical and Prismatic Lithium-Ion Cells
-  container: Journal of The Electrochemical Society 148 A755
+  container: Journal of The Electrochemical Society 148(7) A755-A761
   doi: 10.1149/1.1377592
+also:
+  authors:
+  - Kim, G.-H.
+  - Pesaran, A.
+  - Spotnitz, R.
+  year: 2007
+  title: A three-dimensional thermal abuse model for lithium-ion cells
+  container: Journal of Power Sources 170 476-489
+  doi: 10.1016/j.jpowsour.2007.04.018
 paper:
-  on_disk: null
-  open_access: true
-  checked: '2026-12-13'
-blocker:
-  kind: paper
-  question: ''
-  detail: 'PDF not on disk; requested from zotero on 2026-12-13 (TR09 browser route).
-    Details and all references: docs/catalog-extension-2026-12.yaml.'
-  artifacts: []
-notes: 'Catalogue extension 2026-12-13. Data availability judged from abstracts: confirm
-  the paper prints its equations and data before building.'
-updated: '2026-12-13'
+  on_disk: /home/eajfpeters/papers/pymrm-gallery/Hatchard2001-thermal-model-cylindrical-prismatic-lithium-JElectrochemSoc148-A755.pdf
+  open_access: true  # as in the case file, not checked by the planner
+  checked: '2026-12-24'
+blocker: null
+notes: 'Case file was stale (needs-paper, on_disk null, structures as a string, no page range). Misprints: H Eq. 2 sign of the first term;
+  frequency factors "(min)" are 1/min; Biot 0.0179 does not follow from the printed h; Table II is for Fig. 4, not Fig. 5; Fig. 5 ovens
+  sit at 141.3 to 141.6 C, not 140. Kim Table 1: 13508E5 and 1396E5 lack the decimal point; its cathode frequency factor, credited to
+  Hatchard, is 100 times the printed one. The Kim PDF is in Zotero (ZIVKU7MU), not yet in the papers folder.'
+updated: '2026-12-24'
