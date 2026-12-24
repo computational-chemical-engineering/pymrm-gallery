@@ -4725,7 +4725,7 @@
   text_layer: >-
     not assessed beyond the identity check; verify numerics against the page image
   supports:
-    - {case: I1.5, role: "origin", status: needs-paper}
+    - {case: I1.5, role: "background", status: needs-paper}
   notes: >-
     Arrived in the 2026-11-01 drop; Zotero key boger2004monolithic, item 22AQAKUS.
 
