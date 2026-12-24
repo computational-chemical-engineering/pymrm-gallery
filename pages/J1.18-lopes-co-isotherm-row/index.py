@@ -121,6 +121,8 @@ def say(text, **v):
 # $$P = \frac{q}{K_H}\exp\left(\frac{2}{S}Aq + \frac{3}{2S^2}Bq^2\right),\quad A = A_0 + \frac{A_1}{T},\quad B = B_0+\frac{B_1}{T},\quad
 #   K_H = K_\infty \exp\left(\frac{-\Delta H}{R_gT}\right).$$
 #
+# Both papers write "+ ..." after the second term; their tables give constants for these two terms only, and with these two terms the rows of the other four gases follow their points (R1).
+#
 # **Mixture** (same tables):
 #
 # $$P_i = \frac{q_i}{K_{H,i}}\exp\left(\frac{2}{S}\sum_j A_{ij}q_j + \frac{3}{2S^2}\sum_j\sum_k B_{ijk}q_jq_k\right),\quad
@@ -419,7 +421,7 @@ say("The gas temperature at bed length 0 is <<td:.1f>> K in Fig. 10a, read from 
     "\n".join(f"| {g_} | {_d[g_]:.4g} ± {_e[g_]:.2g} | {B[f'fig8_rev_{g_}']:.2f} |" for g_ in ("CO2", "CH4", "N2", "CO")) +
     "\n\nThe rows of CO₂ and CH₄ give the drawn loadings within <<g:.1f>> %, the N₂ row <<n:.2f>> times and the CO row with $A_1$ reversed <<c:.2f>> times. **With the BET area as $S$ the printed row gives no loading at all for this feed at 10 bar below <<tl:.1f>> K** "
     "(at the drawn temperature it ends at <<ld:.1f>> bar, at 303 K at <<lp:.1f>> bar), and it gives <<p23:.1f>> times the drawn loading at 323 K. For the 30 values of $S$ above and five temperatures from 303 to 323 K it never gives less than <<sm:.2f>> times. "
-    "With the printed row and the BET area, a column model has no equilibrium loading for this feed at 303 K and 10 bar. This is a statement about the printed row; it does not show which constants the simulation used.",
+    "With the printed row and the BET area, a column model has no equilibrium loading for this feed at 303 K and 10 bar. The gas drawn at the inlet is not quite the feed: Fig. 10b has about 2.4 mol/m³ N₂ there, the feed at 10 bar and 309.4 K has 2.7. This is a statement about the printed row; it does not show which constants the simulation used.",
     td=B["fig8_T_drawn"], te=DATA["fig10a"][1], tf=B["fig8_T"], t=B["fig8_T_drawn"], g=100 * B["fig8_CO2_CH4_gap"], n=B["fig8_rev_N2"], c=B["fig8_rev_CO"], tl=B["fig8_lowest_T"], ld=B["fig8_last_p_drawn"], lp=B["fig8_last_p"],
     p23=B["fig8_printed_323"], sm=np.floor(100 * B["fig8_scan_min"]) / 100)
 
@@ -427,6 +429,7 @@ say("The gas temperature at bed length 0 is <<td:.1f>> K in Fig. 10a, read from 
 # ### R6. The breakthrough of run 4
 #
 # When CO₂ moves through the bed it pushes the more weakly held CO ahead of it, so CO leaves for a while faster than it is fed. The paper sees this: CO "presents two different plateaus" (p. 310).
+# The column below is kept at 323 K and has no heat balance. It is no prediction of run 4; it compares the two rows in one bed.
 
 # %%
 fig, ax = plt.subplots(figsize=(8.4, 4.4))
@@ -442,19 +445,19 @@ fig.tight_layout()
 say("| CO at the outlet | reversed row | printed row | authors' line | measured |\n|---|---|---|---|---|\n"
     "| highest flow over the feed | <<pk:.3f>> | <<pp:.3f>> (no overshoot in this isothermal column) | <<dk:.2f>> | <<mk:.2f>> |\n| 1 % of the feed at (s) | <<a1:.0f>> | <<b1:.0f>> | | |\n| half of the feed at (s) | <<a5:.0f>> | <<b5:.0f>> | <<d5:.0f>> | |\n"
     "| overshoot half gone at (s) | <<ae:.0f>> | | <<de:.0f>> | |\n| CO held at the end (measured: at <<tm:.0f>> s) (mmol) | <<ah:.2f>> | <<bh:.1f>> | <<dh:.1f>> | <<ms:.0f>> to <<mr:.0f>> |\n\n"
-    "The outlet curve measured in run 4 leaves <<ms:.0f>> to <<mr:.0f>> mmol CO in the bed at <<tm:.0f>> s, the last point used, when the thermocouples still read a few kelvin above 323 K; at equilibrium with the feed at 323 K the printed row holds <<hp:.1f>> mmol and the reversed one <<hr:.1f>>. "
+    "The outlet curve measured in run 4 leaves <<ms:.0f>> to <<mr:.0f>> mmol CO in the bed at <<tm:.0f>> s, the last point used, when the thermocouples still read a few kelvin above 323 K; at equilibrium with the feed at 323 K the printed row holds <<hp:.1f>> mmol and the reversed one <<hr:.1f>> (at 328 K the factor between them is <<r8:.1f>>, R5). The two measured values are two countings: <<mr:.0f>> with the flows as read, <<ms:.0f>> with the flows scaled so that the points after 700 s average the feed. "
     "Of the 15 measured points <<na:d>> lie more than 10 % above the feed (one point sits <<mg:.1f>> % under that limit; a feed counted at 1 bar instead of 1 atm would include it). "
     "With $S$ = 0.971×10⁶ m²/kg the printed row gives no overshoot in this isothermal column. That is a result of the column, not of the row: no column with a heat balance was run on this page, so the overshoot does not test the row. At $S = 10^{10}$ m²/kg two-front theory gives it one of <<w:.2f>>.\n\n"
     "**This column is not the paper's column.** It is kept at 323 K, while the thermocouples of run 4 read up to <<tx:.0f>> K (2011, Fig. 4, panel 1b: <<t1:.0f>>, <<t2:.0f>> and <<t3:.0f>> K at 0.059, 0.151 and 0.239 m from the inlet), and the paper's model has heat balances. "
     "With the reversed row the column is late and its overshoot is lower than the drawn one: half of the feed after <<a5:.0f>> s against <<d5:.0f>> s, <<pk:.2f>> against <<dk:.2f>>, and the overshoot, which ends when CO₂ arrives, lasts until <<ae:.0f>> s against <<de:.0f>> s. "
-    "The amounts of CO₂ agree and the times do not: the drawn CO₂ line leaves <<c2h:.0f>> mmol in the bed and the feed equilibrium is <<c2e:.0f>> mmol (<<c2g:.1f>> % apart; the tail of the line, read to <<ep:.3f>> mmol/s, is uncertain by about <<px:.0f>> mmol), "
-    "while the drawn CO₂ flow passes half of its feed at <<c2t5:.0f>> s and 95 % of it at <<c2t95:.0f>> s. Two-front theory at one temperature puts the CO₂ front of the reversed row at <<f1:.0f>> s at 323 K and <<f2:.0f>> s at 345 K. "
+    "The amounts of CO₂ agree and the times do not: the drawn CO₂ line leaves <<c2h:.0f>> mmol in the bed and the equilibrium with the feed at 323 K, with the reversed CO row, is <<c2e:.0f>> mmol; they agree within the reading (the tail of the line, read to <<ep:.3f>> mmol/s, is uncertain by about <<px:.0f>> mmol), "
+    "while the drawn CO₂ flow passes half of its feed at <<c2t5:.0f>> s and 95 % of it at <<c2t95:.0f>> s. Two-front theory at one temperature puts the CO₂ front of the reversed row at <<f1:.0f>> s at 323 K and <<f2:.0f>> s at 345 K (there the rows are extrapolated). "
     "No column with a heat balance was run on this page, so this is not shown to be the cause. What the column shows is the difference between the two rows: with the printed row CO appears later at each level in the table. "
-    "For the first feed to a clean bed that is the unsafe side for hydrogen purity. No cycle was computed.",
+    "If the printed row holds too much CO, as it does for pure CO from 0.3 bar up, a model that uses it puts the end of the first feed to a clean bed too late, the unsafe side for hydrogen purity. No cycle was computed.",
     pk=B["col_peak"], pp=B["col_peak_printed"], dk=B["drawn_peak"], mk=B["meas_peak"], a1=B["col_t01_rev"], b1=B["col_t01_printed"], a5=B["col_t05_rev"], b5=B["col_t05_printed"], d5=B["drawn_t05"],
     ae=B["col_t_end"], de=B["drawn_t_end"], ah=RUN["rev"]["held"][2], bh=RUN["printed"]["held"][2], dh=B["drawn_held"], tm=DATA["run4"][0][-1], ms=B["meas_held_scaled"], mr=B["meas_held_read"], hp=B["held_printed"], hr=B["held_rev"],
     na=B["meas_above"], mg=100 * B["meas_margin"], w=B["fronts_printed_S1e10"], tx=DATA["tc"][1].max(), t1=DATA["tc"][1][0], t2=DATA["tc"][1][1], t3=DATA["tc"][1][2],
-    c2h=B["co2_held_drawn"], c2e=B["co2_held_equil"], c2g=100 * B["co2_balance_gap"], ep=0.004, px=0.004 * (DATA["run4_co2"][0][-1] - 1100.0), c2t5=B["co2_t05_drawn"], c2t95=B["co2_t95_drawn"],
+    c2h=B["co2_held_drawn"], c2e=B["co2_held_equil"], r8=B["held_ratio_328"], ep=0.004, px=0.004 * (DATA["run4_co2"][0][-1] - 1100.0), c2t5=B["co2_t05_drawn"], c2t95=B["co2_t95_drawn"],
     f1=B["fronts_CO2_323"], f2=B["fronts_CO2_345"])
 say("*The page's own choices.* With 8 or 40 instead of 15 in the micropore rate the half-feed time moves by at most <<o5:.1f>> s, the 1 % time by at most <<o1:.0f>> s, the overshoot by less than 0.001. Ten times the dispersion of Table 6 moves the 1 % time from <<a1:.0f>> to <<x1:.0f>> s and the half-feed time from <<a5:.0f>> to <<x5:.0f>> s, "
     "and the overshoot by less than 0.001; fifty times moves the half-feed time to <<x50:.0f>> s and lowers the overshoot to <<p50:.3f>>. So the early times depend on the dispersion, the overshoot at large dispersion, and the amount held follows from the feed alone.",
@@ -672,7 +675,7 @@ say("- **Draw every isotherm row over its own measured points** before it goes i
     "Between 303 and 323 K run both the row with $A_1$ reversed and the one with $A_0$ = +<<a0:.2f>>×10⁵ m²/mol and the other constants as printed (a value fitted on this page). For pure CO both follow the points from 0.3 to 7 bar within about <<k3:.0f>> %. "
     "Next to CO₂ (1.3 bar, with 0.01 to 0.5 bar CO) they agree with each other within <<k4:.0f>> %; that is not their error, because they share the printed Henry constant and no measured mixture isotherm tests them. "
     "Whether either is right is open. Outside 303 to 323 K they are extrapolations. Below 0.2 bar CO the points of Fig. 4 do not test them (at 0.18 bar the reversed row is <<l:.0f>> to <<h:.0f>> % low). "
-    "Fig. 6c of the 2009 paper measures 0.5 % CO in helium at 1 bar and both temperatures; it is not used on this page, so compare with it first when your CO is a trace.\n"
+    "Fig. 6c of the 2009 paper measures 0.5 % CO in helium at 1 bar and both temperatures; it is not used on this page. When your CO is a trace, compare the Henry constant with it first (bed in Table 2, p. 3979); at 0.005 bar the CO rows named here all give the Henry line, so it cannot tell them apart.\n"
     "- **Another bed:** change `Config` (mass, length, volume, porosities, flow, pressure, temperature, feed of H₂, CO₂ and CO), pass the dispersion as `dax`, and set `omega_c` and `RATE` for your own particles. The column is isothermal: the bed of run 4 warmed by tens of kelvin, and no column with a heat balance was run on this page.\n"
     "- **Choose the time step against `two_fronts`.** For a bed with 0.5 kg carbon at 2 bar and 313 K, fed with 1 % CO, steps of 8 s give a false peak of <<o8:.3f>> times the feed and steps of 4 s <<o4:.3f>>; the plateau of the theory is <<of:.3f>>.",
     o8=B["other_8s"], o4=B["other_4s"], of=B["other_fronts"],
