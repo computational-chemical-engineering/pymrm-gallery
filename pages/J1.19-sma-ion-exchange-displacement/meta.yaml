@@ -1,0 +1,71 @@
+# Page metadata. Validated against models.yaml by scripts/check_metadata.py.
+# models.yaml is canonical; this file must not contradict it.
+id: J1.19
+slug: sma-ion-exchange-displacement
+title: "Steric mass-action ion exchange: the salt that each displaced protein sees"
+section: J
+status: planned
+tier: T1
+priority: P1
+structures: [S4, S5, S10]
+phases: [liquid-solid]
+
+authors:
+  - name: "PyMRM Gallery contributors"
+    orcid: null
+
+reference:
+  authors: ["Brooks, C. A.", "Cramer, S. M."]
+  year: 1992
+  title: "Steric mass-action ion exchange: Displacement profiles and induced salt gradients"
+  container: "AIChE Journal 38(12), 1969-1978"
+  doi: "10.1002/aic.690381212"
+  note: >
+    Read from the page images (journal page = PDF page + 1968): Eqs. 1-13 (pp. 1970-1971), Eqs. 14 and 19 (pp. 1971-1972),
+    Eqs. 29-39 (p. 1974), Eqs. 40-49 (p. 1975), Figs. 4 to 6 with their captions and the two printed salts (p. 1976),
+    notation (p. 1977). No PDF and no page image is stored in the repository.
+
+reference_secondary:
+  authors: ["Osberghaus, A.", "Hepbildikler, S.", "Nath, S.", "Haindl, M.", "von Lieres, E.", "Hubbuch, J."]
+  year: 2012
+  container: "Journal of Chromatography A 1233, 54-65"
+  doi: "10.1016/j.chroma.2012.02.004"
+  note: "Prints the SMA isotherm (Eq. 4) and a column model with it (Eqs. 7 and 8), p. 56. No number of it is used."
+
+origin_not_consulted:
+  - authors: ["Gadam, S. D.", "Jayaraman, G.", "Cramer, S. M."]
+    year: 1992
+    container: "J. Chromatogr., in press, as cited by Brooks and Cramer (1992)"
+    note: "Not on disk; the Fig. 4 caption attributes the equilibrium parameters to it."
+  - authors: ["Jayaraman, G.", "Gadam, S. D.", "Cramer, S. M."]
+    year: 1992
+    container: "J. Chromatogr., in press, as cited by Brooks and Cramer (1992)"
+    note: "Not on disk; the experiment of Fig. 6 is theirs and is read second hand from Brooks and Cramer."
+
+pymrm_min_version: "3.4.1"
+runtime_seconds: 65
+datasets:
+  - brooks-cramer-1992-fig4.csv
+  - jayaraman-1992-in-brooks-cramer-fig6.csv
+  - check_values.csv
+
+validation:
+  - "every row of the check table agrees within its rtol before the first result"
+  - "the closed form (Eqs. 30, 40, 41) against newton on Eqs. 10, 11, 31 and 39"
+  - "the transient column against the closed form on 100, 200 and 400 cells, for six other inputs, and with a smaller time step"
+  - "protein balances of the column (identities)"
+  - "each claim has a break row that moves it"
+
+adds: >
+  The upwind and divergence operators, the outlet reading, newton for the second route, find_roots and
+  check_jacobian. The per-cell isotherm solve and the time march are NumPy. The closed form is the paper's.
+
+agreement: >
+  The closed form gives the two printed salts and the levels of the simulated train in Fig. 4 within the reading
+  error. The zone widths of Fig. 4 correspond to another feed than the one printed for Fig. 6. Against the measured train of Fig. 6
+  the salt ahead of the train and around the first protein agrees; the other levels differ by the amounts printed on the page.
+
+caveats: >
+  The feed, dead volume and phase ratio of the simulation in Fig. 4 are not printed. The column takes its dead
+  volume from a digitised front. It has no dispersion and no mass-transfer resistance; the heights of its fronts and
+  transient peaks do not settle on the grids used.

@@ -8540,6 +8540,50 @@ models:
     data: {tier: 2, method: table}
     related: [J1.9, J1.11, J1.10, A2.4, J1.1, I1.10, J1.12, J1.26]
 
+  - id: J1.19
+    slug: sma-ion-exchange-displacement
+    title: "Steric mass-action ion exchange: the salt that each displaced protein sees"
+    description: >
+      Brooks and Cramer (1992) give ion exchange of proteins a steric mass-action isotherm and a closed form for the
+      developed displacement train, with the salt that the displacer sets free. At their own parameters the salt around
+      the two proteins is 120 <!-- claim: c1_salt_chy_round --> and 116 <!-- claim: c1_salt_cyt_round --> mM, as printed, and
+      not the `75 mM` of the carrier; leaving it there would put the two plateaus 105.3 <!-- claim: c3_excess_chy --> % and
+      42.6 <!-- claim: c3_excess_cyt --> % too high. A transient column model with the same implicit isotherm reaches
+      the closed form from a clean bed, and the measured train that the paper reprints is set against it.
+    section: J
+    status: planned
+    tier: T1
+    priority: P1
+    structures: [S4, S5, S10]
+    phases: [liquid-solid]
+    predicts:
+      - the slope of the displacer operating line, the salt around each protein and its isotachic plateau, in closed form
+        and from a transient column model
+      - what the same operating line gives when the salt is left at the carrier value
+      - the feed that the zone widths of the simulated train in Fig. 4 correspond to
+      - the order of the train and the operating line at which it would reverse
+    pymrm_api: [construct_convflux_upwind, construct_div, compute_boundary_values, newton, check_jacobian, find_roots]
+    reference:
+      authors: ["Brooks, C. A.", "Cramer, S. M."]
+      year: 1992
+      container: "AIChE Journal 38(12), 1969-1978"
+      doi: 10.1002/aic.690381212
+    reference_secondary:
+      authors: ["Osberghaus, A.", "Hepbildikler, S.", "Nath, S.", "Haindl, M.", "von Lieres, E.", "Hubbuch, J."]
+      year: 2012
+      container: "Journal of Chromatography A 1233, 54-65"
+      doi: 10.1016/j.chroma.2012.02.004
+      note: "Prints the SMA isotherm (Eq. 4) and a column model with it (Eqs. 7 and 8), p. 56. No number of it is used."
+    origin_not_consulted:
+      - authors: ["Gadam, S. D.", "Jayaraman, G.", "Cramer, S. M."]
+        container: "Characterization of Non-Linear Adsorption Properties of Dextran Based Polyelectrolyte Displacers in Ion-Exchange Systems, J. Chromatogr., in press (1992)"
+        note: "Not on disk; the Fig. 4 caption attributes the equilibrium parameters to it. They are used as the 1992 paper prints them."
+      - authors: ["Jayaraman, G.", "Gadam, S. D.", "Cramer, S. M."]
+        container: "Ion-Exchange Displacement Chromatography of Proteins: Dextran Based Polyelectrolytes As High Affinity Displacers, J. Chromatogr., in press (1992)"
+        note: "Not on disk; the experiment of Fig. 6 is theirs, digitised second hand from Brooks and Cramer (1992)."
+    data: {tier: 4, method: digitised, status: complete}
+    related: [J1.9, J1.13, J1.5, J1.4, J1.1, J1.7]
+
   - id: J1.26
     slug: tsa-step-isotherm-shortcut
     title: "The TSA shortcut model with step isotherms: what an isothermal adsorption step leaves out"
