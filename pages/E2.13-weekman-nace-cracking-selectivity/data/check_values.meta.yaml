@@ -1,0 +1,32 @@
+dataset_id: check-values
+title: "Independent check values for the page's functions (Eq. 17, its maximum, the three beds, the collected product, scores on Fig. 4)"
+status: complete
+source:
+  authors: ["Weekman, V. W., Jr.", "Nace, D. M."]
+  year: 1970
+  title: "Kinetics of catalytic cracking selectivity in fixed, moving, and fluid bed reactors"
+  container: "AIChE Journal 16(3), 397-404"
+  doi: 10.1002/aic.690160316
+  access: >
+    The equations and constants are those of the paper: Eqs. 8-12 and 14-17 (pp. 398-399), Tables 1, 2 and 4,
+    constants on pp. 401 and 402. The collected gasoline yield, the residual activity and the mean rate constant between two
+    ages are the page's own quantities. The values are computed by other routes, not read from the paper.
+  licence: "computed values (no text, figure or page image reproduced)"
+acquisition:
+  method: computed by a second route, not by the page
+  resolution: "10 to 12 significant digits; each row's rtol is the agreement the page must reach"
+  operator: >
+    Claude Opus 5.6 (assisted). First 91 rows: the plan agent's script e213_check_values.py (numpy and scipy: Eq. 16 by
+    Gauss-Legendre panels with an integrating factor, brentq, solve_ivp, least_squares). Last 29 rows
+    (collected_y2_at_half_, S_at_half_, collected_max_residual, mean_K_5_10min_): the coordinator's scripts mk_check.py and
+    mk_v2.py (numpy and scipy: Gauss quadrature for the yield, run averages in logarithmic time). No pymrm, no page code. 2026-12-24
+  date: 2026-12-24
+  estimated_error: "none beyond floating point for the quadrature rows; rows of refitted constants carry the optimiser's tolerance (rtol 1e-6 to 1e-4)"
+conditions: >
+  900 F constants of both decay laws; test condition 5 min and 5 1/h; run lengths 1.25, 2.5, 5 and 10 min; 50 wt% collected
+  conversion where the row name says half; "pow_r_of_exp" is the power-law decay with K1/K0 and K2/K0 of the exponential fit.
+notes: "120 rows, the scripts' output, unchanged. Rows sd_, K0_fig4_, k_fig4_ and collected_max_*_refit rest on the digitised points of Fig. 4 and share the page's definition of the score."
+columns:
+  - {name: name, unit: "-", description: "quantity; units as in the row name and the equations (S and K in 1/h)"}
+  - {name: value, unit: "-", description: "value computed by the second route"}
+  - {name: rtol, unit: "-", description: "relative tolerance the page must meet"}

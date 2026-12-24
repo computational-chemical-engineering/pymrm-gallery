@@ -1,0 +1,46 @@
+dataset_id: noureddini-zhu-1997-fig5-drawn-curves
+title: Fig. 5 of Noureddini and Zhu (1997) - the five drawn model curves at 50 C, N_Re = 6200
+status: complete
+source:
+  authors:
+  - Noureddini, H.
+  - Zhu, D.
+  year: 1997
+  title: Kinetics of transesterification of soybean oil
+  container: Journal of the American Oil Chemists' Society 74(11), 1457-1463
+  doi: 10.1007/s11746-997-0254-2
+  access: Publisher PDF held outside the repository (Zotero library), lawful access. No PDF and no page image is stored
+    in this repository.
+  licence: all rights reserved (facts extracted; no figure or page image is reproduced)
+acquisition:
+  method: digitised
+  figure: Fig. 5, journal page 1461
+  tool: poppler pdfimages; the CSV is written by the planning script c228_data/make_csv.py (numpy), kept outside the repository
+  procedure: Native 1715 ppi 1-bit bitmap. Automatic column trace at eight times between the markers; ordinate from the
+    frame top (2.5) and the zero line at the same column (skew removed).
+  operator: Claude Opus 5.6 (assisted)
+  date: '2026-12-24'
+  estimated_error: +-0.004 mol/L (5 px = one line width; 1254 px per mol/L)
+  completeness: eight columns from 12.5 to 88 min
+  resolution: 1254 px per mol/L (native bitmap 1715 ppi)
+conditions: MODEL curves of the paper, not measurements. 50 C, N_Re = 6200, no shunt reaction. The curves start at the first
+  sample, 2 min.
+columns:
+- name: t_min
+  unit: min
+  description: time
+- name: E
+  unit: mol/L
+  description: methyl esters
+- name: GL
+  unit: mol/L
+  description: glycerol
+- name: TG
+  unit: mol/L
+  description: triglycerides
+- name: DG
+  unit: mol/L
+  description: diglycerides
+- name: MG
+  unit: mol/L
+  description: monoglycerides

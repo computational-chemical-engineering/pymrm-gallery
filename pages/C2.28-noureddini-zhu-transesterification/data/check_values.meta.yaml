@@ -1,0 +1,37 @@
+dataset_id: check-values
+title: Independent check values for the page's functions (Table 1 arithmetic, equilibrium yields, times, alternatives, shunt)
+status: complete
+source:
+  authors:
+  - Noureddini, H.
+  - Zhu, D.
+  year: 1997
+  title: Kinetics of transesterification of soybean oil
+  container: Journal of the American Oil Chemists' Society 74(11), 1457-1463
+  doi: 10.1007/s11746-997-0254-2
+  access: Equations 2 to 4 (p. 1459), Table 1 (p. 1459) and Table 2 (p. 1462) of the paper. The values are computed from
+    these by a second route, not read from the paper.
+  licence: computed values (no text, figure or page image reproduced)
+acquisition:
+  method: computed by a second route, not by the page
+  resolution: 9 to 12 significant digits; each row's rtol is the agreement the page must reach
+  operator: 'Claude Opus 5.6 (assisted): rows 1 to 82 the plan agent''s script c228_check_values.py (numpy and scipy: Radau,
+    cross-checked with LSODA and DOP853, brentq); rows 83 to 121 the plan checker''s script plancheck_c228/extra_rows.py
+    (scipy BDF on three states, own code). No pymrm, no page code'
+  date: '2026-12-24'
+  estimated_error: below 1e-7 relative for times and yields; none beyond floating point for the arithmetic rows
+conditions: '50 C constants of Table 2 without shunt, 6 mol methanol per mol oil, pure triglyceride at the start, 0.82 mol/L
+  (CHOSEN), energies of Table 1 for n = 0 and N_Re = 6200 unless the row name says otherwise. Suffix p: signs as printed;
+  m: minus sign on E5 and E6.'
+notes: '121 rows, the output of the two scripts, unchanged. Rows T1_*, fold_*, dH*, K_total and three shunt rows are arithmetic
+  on printed numbers: they guard the transcription. Times and yields are the independent route.'
+columns:
+- name: name
+  unit: '-'
+  description: quantity; minutes for times, fractions for yields
+- name: value
+  unit: '-'
+  description: value computed by the second route
+- name: rtol
+  unit: '-'
+  description: relative tolerance the page must meet

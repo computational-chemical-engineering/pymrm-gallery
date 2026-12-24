@@ -6127,6 +6127,7 @@
     scan with OCR layer; read numbers from the page image
   supports:
     - {case: J6.11, role: "secondary", status: unclaimed}
+    - {case: J6.10, role: "secondary", status: published}
   notes: >-
     Arrived 2026-12-13 via zotero; Zotero key vandenbekerom2019importance, item 39ITCKTB.
 
@@ -6690,3 +6691,22 @@
     - {case: J1.26, role: "origin", status: unclaimed}
   notes: >-
     Arrived 2026-12-13 via zotero; Zotero key hefti2016potential, item 48JD6BGU.
+
+- file: Noureddini1997-soybean-oil-transesterification-JAOCS74-1457.pdf
+  old_names: ["Noureddini - 1997 - Kinetics of transesterification of soybean oil.pdf"]
+  kind: paper
+  identity: >-
+    Noureddini, H. & Zhu, D., "Kinetics of Transesterification of Soybean Oil", J. Am. Oil Chem. Soc.
+    74(11) 1457-1463 (1997)
+  doi: "10.1007/s11746-997-0254-2"
+  verified_by: >-
+    page images read, 2026-12-24; the DOI is not printed in the PDF
+  native_ppi: null
+  pages: 7
+  text_layer: >-
+    typeset PDF; Figs. 1 to 7 are 1-bit bitmaps of 1200 to 1715 ppi
+  supports:
+    - {case: C2.28, role: "origin", status: published}
+  notes: >-
+    Journal page = PDF page + 1456. Table 1 prints the last two energies without a minus sign (see p. 1462).
+    The PDF is in the Zotero storage only; it has not been copied to ~/papers/pymrm-gallery.

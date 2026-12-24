@@ -1,0 +1,5 @@
+# NASA/TP-2002-211556 (McBride, Zehe and Gordon 2002), nine-coefficient fit of atomic oxygen, copied by a script from airNASA9.yaml of Cantera 3.2.0.
+# H/(RT) = -a1/T^2 + a2 ln(T)/T + a3 + a4 T/2 + a5 T^2/3 + a6 T^3/4 + a7 T^4/5 + b1/T; S/R = -a1/(2T^2) - a2/T + a3 ln T + a4 T + a5 T^2/2 + a6 T^3/3 + a7 T^4/4 + b2; standard state 1 bar.
+species,T_min_K,T_max_K,a1,a2,a3,a4,a5,a6,a7,b1,b2
+O,200.0,1000.0,-7953.6113,160.7177787,1.966226438,1.01367031e-03,-1.110415423e-06,6.5175075e-10,-1.584779251e-13,2.840362437e+04,8.40424182
+O,1000.0,6000.0,2.619020262e+05,-729.872203,3.31717727,-4.28133436e-04,1.036104594e-07,-9.43830433e-12,2.725038297e-16,3.39242806e+04,-0.667958535

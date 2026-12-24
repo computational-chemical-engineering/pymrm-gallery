@@ -163,7 +163,7 @@ generality, and it reaches a large audience outside classical reaction engineeri
 | J4.12 | Flux balance analysis | Palsson | Metabolic yields (constraint-based, not PDE) | — | T1 | P3 |
 | J4.13 | One-stage partial nitritation-anammox biofilm | Hao et al., *Biotechnology and Bioengineering* 77 (2002) | Nitrogen removal versus bulk O2 | S3+S7 | T1 | P1 |
 | J4.14 | Light-limited microalgae growth in photobioreactors | Huesemann et al., *Biotechnology and Bioengineering* 110 (2013) | Biomass productivity versus depth and irradiance | S1+S3 | T1 | P1 |
-| J4.15 | Enzymatic cellulose saccharification (NREL) | Kadam et al., *Biotechnology Progress* 20 (2004) | Glucose and cellobiose versus time | S1 | T1 | P1 |
+| J4.15 | Enzymatic cellulose saccharification (NREL) | Kadam et al., *Biotechnology Progress* 20 (2004) | Glucose and cellobiose versus time | S1+S10 | T1 | P1 |
 | J4.16 | Aerobic granular sludge SBR | de Kreuk et al., *Biotechnology and Bioengineering* 97 (2007) | N and P removal versus O2 and granule size | S3+S4+S7 | T2 | P2 |
 | J4.17 | Compartment model of a large aerated fermenter | Vrábel et al., *Chemical Engineering Science* 55 (2000) | Substrate gradients and their effect on yield | S1+S7+S4 | T2 | P2 |
 | J4.18 | Syngas and CO2 gas fermentation in a bubble column | Benalcázar et al., *Biotechnology for Biofuels* 13 (2020) | Gas conversion and product titre | S4+S7+S10 | T3 | P2 |
@@ -199,7 +199,7 @@ visibly: a bioengineer arriving at J4.7 discovers B1.1 and the whole `S3` family
 | J6.7 | Microphotoreactor with light absorption and diffusion | Aillet et al., *AIChE Journal* 61 (2015) | Conversion lost by the light gradient, the velocity profile and both together | S6+S5 | T2 | P1 |
 | J6.8 | Photocatalytic film on a channel wall: light, diffusion and flow | Visan et al., *Industrial & Engineering Chemistry Research* 58 (2019) | Apparent order of the rate in light intensity | S3+S6+S7 | T2 | P1 |
 | J6.9 | Photon flux in flow photomicroreactors by actinometry | Roibu et al., *Scientific Reports* 8 (2018) | Photon flux and optical path length | S2+S6 | T2 | P1 |
-| J6.10 | Plasma CO2 conversion benchmark | Snoeckx & Bogaerts, *Chemical Society Reviews* 46 (2017) | Conversion versus specific energy input | S1+S10 | T2 | P2 |
+| J6.10 | Plasma CO2 conversion benchmark | Snoeckx & Bogaerts, *Chemical Society Reviews* 46 (2017) | Conversion versus specific energy input | S6+S10 | T2 | P2 |
 | J6.11 | Thermal CO2 splitting in microwave plasma with quenching | Vermeiren & Bogaerts, *The Journal of Physical Chemistry C* 124 (2020) | CO yield versus quench rate | S2+S1 | T3 | P2 |
 | J6.12 | Plasma nitrogen fixation to NOx in a gliding arc | Vervloessem et al., *ACS Sustainable Chemistry & Engineering* 8 (2020) | NOx yield and energy cost | S2+S1 | T3 | P2 |
 | J6.13 | CO2 vibrational kinetics in microwave plasma | Kozak & Bogaerts, *Plasma Sources Science and Technology* 23 (2014) | Vibrational distribution and dissociation rate | S1 | T2 | P3 |

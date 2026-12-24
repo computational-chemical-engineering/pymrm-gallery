@@ -1,0 +1,35 @@
+dataset_id: noureddini-zhu-1997-folds
+title: Factors by which the rate constants change from 30 to 70 C, text of Noureddini and Zhu (1997)
+status: complete
+source:
+  authors:
+  - Noureddini, H.
+  - Zhu, D.
+  year: 1997
+  title: Kinetics of transesterification of soybean oil
+  container: Journal of the American Oil Chemists' Society 74(11), 1457-1463
+  doi: 10.1007/s11746-997-0254-2
+  access: Publisher PDF held outside the repository (Zotero library), lawful access. No PDF and no page image is stored
+    in this repository.
+  licence: all rights reserved (facts extracted; no figure or page image is reproduced)
+acquisition:
+  method: transcribed
+  figure: text, journal page 1462
+  tool: pdftoppm (page image, 300 ppi or more), read by eye
+  procedure: 'Read on the page image: a factor of about 14, about 7, 37-fold, 11-fold, reduced by only a factor of 2, reduced
+    by a factor of 10.'
+  resolution: printed digits
+  operator: Claude Opus 5.6 (assisted)
+  date: '2026-12-24'
+  estimated_error: rounded in print to one or two digits
+conditions: N_Re = 12,400 (the text describes Fig. 6).
+columns:
+- name: constant
+  unit: '-'
+  description: rate constant of Eq. 2
+- name: factor
+  unit: '-'
+  description: printed factor between 30 and 70 C
+- name: direction
+  unit: '-'
+  description: increase or decrease with temperature

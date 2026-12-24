@@ -1,0 +1,39 @@
+dataset_id: weekman-nace-1970-fig5
+title: 'Fig. 5: gasoline yield in the moving bed against space velocity, 900 F'
+status: complete
+provenance_tier:
+  tier: 4
+  note: DIGITISED figure reads, not data tables.
+source:
+  authors:
+  - Weekman, V. W., Jr.
+  - Nace, D. M.
+  year: 1970
+  title: Kinetics of catalytic cracking selectivity in fixed, moving, and fluid bed reactors
+  container: AIChE Journal 16(3), 397-404
+  doi: 10.1002/aic.690160316
+  access: Publisher PDF held outside the repository, lawful access. No PDF and no page image is stored in this repository.
+  licence: all rights reserved (facts extracted; no figure or page image is reproduced)
+acquisition:
+  method: digitised
+  resolution: '600 ppi render of a 300 ppi scan'
+  figure: Fig. 5, journal page 401
+  tool: 'poppler pdftoppm (600 dpi) and numpy, scipy.ndimage'
+  procedure: 'The four symbols of the figure key serve as templates; each marker is placed by masked correlation, its centre is the area centroid of the filled symbol; axes from the four corners of the frame. The builder read six of the markers again by eye on the image and found them within 0.006 in y2 and 0.03 in S.'
+  operator: 'plan checker (Claude Opus 5.6, assisted), script digit5.py kept in the build notes, not in the repository; sidecar written by the builder'
+  date: '2026-12-24'
+  estimated_error: '+-0.006 in y2 and +-0.03 in S'
+conditions: Mid-Continent gas oil over Durabead 5 catalyst, 900 F. Measured points of a moving bed.
+columns:
+- name: t_c_min
+  unit: 'min'
+  description: nominal catalyst residence time of the symbol, from the figure key
+- name: S_per_h
+  unit: '1/h'
+  description: liquid hourly space velocity
+- name: y2
+  unit: '-'
+  description: gasoline yield, weight fraction of the charge
+redistribution_basis: >
+  Numerical values are facts, not protected by copyright (Feist, 1991); extraction for scientific research is
+  covered by Art. 15n Auteurswet (DSM Art. 3). No figure, table image or page image is reproduced.

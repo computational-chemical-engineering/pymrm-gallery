@@ -1,0 +1,37 @@
+dataset_id: noureddini-zhu-1997-fig4
+title: Fig. 4 of Noureddini and Zhu (1997) - conversion to methyl esters against time at N_Re = 6200
+status: complete
+source:
+  authors:
+  - Noureddini, H.
+  - Zhu, D.
+  year: 1997
+  title: Kinetics of transesterification of soybean oil
+  container: Journal of the American Oil Chemists' Society 74(11), 1457-1463
+  doi: 10.1007/s11746-997-0254-2
+  access: Publisher PDF held outside the repository (Zotero library), lawful access. No PDF and no page image is stored
+    in this repository.
+  licence: all rights reserved (facts extracted; no figure or page image is reproduced)
+acquisition:
+  method: digitised
+  figure: Fig. 4, journal page 1461
+  tool: poppler pdfimages; the CSV is written by the planning script c228_data/make_csv.py (numpy), kept outside the repository
+  procedure: Native 1200 ppi 1-bit bitmap viewed at 0.4 scale. Frame corners as axes; marker centres read by eye and checked
+    on an enlarged crop of each marker.
+  operator: Claude Opus 5.6 (assisted)
+  date: '2026-12-24'
+  estimated_error: +-0.5 points of conversion
+  completeness: all markers of the five temperatures
+  resolution: marker centres read to 0.1 points (native bitmap 1200 ppi)
+conditions: Measured. Methanol to oil 6 to 1, 0.2 wt% NaOH, N_Re = 6200. Time counts from the start of the stirrer and includes
+  the initial slow region.
+columns:
+- name: T_C
+  unit: degC
+  description: temperature
+- name: t_min
+  unit: min
+  description: time
+- name: conversion_percent
+  unit: '%'
+  description: methyl esters in conversion, as plotted

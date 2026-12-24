@@ -1,0 +1,40 @@
+dataset_id: tang-2011-capacity-curves
+title: 'Discharge capacity against cycle number, seven simulated curves of Tang et al. (2011)'
+status: complete
+provenance_tier:
+  tier: 6
+  note: DIGITISED from vector graphics; the curves are the authors' own simulation, not measurements.
+source:
+  authors:
+  - Tang, A.
+  - Bao, J.
+  - Skyllas-Kazacos, M.
+  year: 2011
+  title: Dynamic modelling of the effects of ion diffusion and side reactions on the capacity loss for vanadium redox flow battery
+  container: Journal of Power Sources 196, 10737-10747
+  doi: 10.1016/j.jpowsour.2011.09.003
+  access: Publisher PDF held outside the repository, lawful access. No PDF and no page image is stored in this repository.
+  licence: all rights reserved (facts extracted; no figure or page image is reproduced)
+acquisition:
+  method: digitised
+  resolution: 'vector coordinates, 0.05 pt; the drawn steps are about 0.05 Ah (one second at 180 A)'
+  figure: Figs. 3, 7 (upper panel), 10 (upper panel), 13 (upper panel), 15 (upper panel), 17 and 18; journal pages 10741 to 10744
+  tool: pdftocairo -svg + the planner's script extract_vector.py, kept in the build notes (j321_data/), not in the repository
+  procedure: 'Read from the vector paths of the PDF, one vertex per cycle; collinear vertices are merged by the PDF, so some
+    cycles are missing. Axes calibrated on the frame rectangle. The first vertices lie within 0.05 cycle of cycle 1. No model
+    value was used.'
+  operator: planner (Claude Opus 5.6, assisted); sidecar brought to the repository schema by the builder
+  date: '2026-12-24'
+  estimated_error: about 0.01 Ah from the coordinates
+  completeness: 752 points; cycles whose vertices the PDF merged are missing
+conditions: 'Simulated: 180 A, 1.7/1.1 V, 30 dm2, 1 L per tank, 2 mol/L vanadium, 298.15 K; capacity read as the discharge capacity (scored on the page).'
+columns:
+- {name: figure, unit: '-', description: figure number}
+- {name: membrane, unit: '-', description: 'CMV, AMV (Selemion) or N115 (Nafion 115)'}
+- {name: current_efficiency, unit: '-', description: factor on the charging current of V2+ and V3+}
+- {name: cycle, unit: '-', description: cycle number}
+- {name: capacity_Ah, unit: Ah, description: capacity of the cycle}
+use: 'DIGITISED model curves: they decide between readings of the equations (R1). Not a comparison with experiment.'
+redistribution_basis: >
+  Numerical values are facts, not protected by copyright (Feist, 1991); extraction for scientific research is
+  covered by Art. 15n Auteurswet (DSM Art. 3). No figure, table image or page image is reproduced.

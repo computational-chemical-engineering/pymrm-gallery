@@ -1,0 +1,1241 @@
+{
+  "page": "E2.13",
+  "format": 2,
+  "env": {
+    "pymrm": "3.4.1",
+    "numpy": "2.5.4",
+    "scipy": "1.18.1",
+    "openblas_coretype": "default",
+    "threads": "1"
+  },
+  "metrics": {
+    "c1_fig7": {
+      "kind": "bound",
+      "value": 0.0067574832901367565,
+      "max": 0.01,
+      "basis": "chosen",
+      "note": "DIGITISED model curves of Fig. 7, conversion up to 0.7; threshold set with the planning value known"
+    },
+    "c1_fig10": {
+      "kind": "bound",
+      "value": 0.0025874283937211695,
+      "max": 0.005,
+      "basis": "chosen",
+      "note": "DIGITISED model curve of Fig. 10; threshold set with the planning value known"
+    },
+    "fig7_all": {
+      "kind": "value",
+      "value": 0.019188385659293705,
+      "rtol": 0.001
+    },
+    "c2_eps_exp": {
+      "kind": "value",
+      "value": 0.7812983917738855,
+      "rtol": 1e-06
+    },
+    "c2_eps_pow": {
+      "kind": "value",
+      "value": 0.7856140161361146,
+      "rtol": 1e-06
+    },
+    "c2_y2_exp": {
+      "kind": "value",
+      "value": 0.5092530125155721,
+      "rtol": 1e-06
+    },
+    "c2_y2_pow": {
+      "kind": "value",
+      "value": 0.5231770700286822,
+      "rtol": 1e-06
+    },
+    "c3_curve": {
+      "kind": "bound",
+      "value": 9.01559006505348e-07,
+      "max": 2e-05,
+      "basis": "identity",
+      "note": "extrapolated pymrm yields of three beds against Eq. 17"
+    },
+    "c4_1.25": {
+      "kind": "value",
+      "value": 0.5023560159476117,
+      "rtol": 1e-06
+    },
+    "c4_2.5": {
+      "kind": "value",
+      "value": 0.4824100733403306,
+      "rtol": 1e-06
+    },
+    "c4_5": {
+      "kind": "value",
+      "value": 0.41367911826203246,
+      "rtol": 1e-06
+    },
+    "c4_10": {
+      "kind": "value",
+      "value": 0.2645560279737648,
+      "rtol": 1e-06
+    },
+    "best_S_exp_1.25": {
+      "kind": "value",
+      "value": 4.1621389445615735,
+      "rtol": 1e-05
+    },
+    "best_S_exp_2.5": {
+      "kind": "value",
+      "value": 2.7747808636390587,
+      "rtol": 1e-05
+    },
+    "best_S_exp_5": {
+      "kind": "value",
+      "value": 1.3448586043532136,
+      "rtol": 1e-05
+    },
+    "best_S_exp_10": {
+      "kind": "value",
+      "value": 0.46484478330410406,
+      "rtol": 1e-05
+    },
+    "best_S_pow_1.25": {
+      "kind": "value",
+      "value": 2.359360773769102,
+      "rtol": 1e-05
+    },
+    "best_S_pow_2.5": {
+      "kind": "value",
+      "value": 1.4323618909763922,
+      "rtol": 1e-05
+    },
+    "best_S_pow_5": {
+      "kind": "value",
+      "value": 0.8695832403129753,
+      "rtol": 1e-05
+    },
+    "best_S_pow_10": {
+      "kind": "value",
+      "value": 0.5279217609718416,
+      "rtol": 1e-05
+    },
+    "c5_pow": {
+      "kind": "value",
+      "value": 0.4775386720063101,
+      "rtol": 1e-06
+    },
+    "best_same_r_10": {
+      "kind": "value",
+      "value": 0.46424720727995433,
+      "rtol": 1e-06
+    },
+    "c5_spread": {
+      "kind": "bound",
+      "value": 5.551115123125783e-17,
+      "max": 1e-09,
+      "basis": "identity",
+      "structural": true,
+      "note": "the power law has no time scale; cannot fail"
+    },
+    "mean_below_max": {
+      "kind": "bound",
+      "value": -0.0068969965679603895,
+      "max": 0.0,
+      "basis": "identity",
+      "structural": true,
+      "note": "a mean cannot exceed the maximum"
+    },
+    "cross_min": {
+      "kind": "value",
+      "value": 2.7270325242925533,
+      "rtol": 1e-05
+    },
+    "loss15_min": {
+      "kind": "value",
+      "value": 1.8534227731651651,
+      "rtol": 1e-05
+    },
+    "curve_exp": {
+      "kind": "value",
+      "value": 0.3776773859804232,
+      "rtol": 1e-06
+    },
+    "curve_pow": {
+      "kind": "value",
+      "value": 0.38525637507672694,
+      "rtol": 1e-06
+    },
+    "h_exp": {
+      "kind": "value",
+      "value": 0.26335708183793355,
+      "rtol": 1e-06
+    },
+    "h_exp_S": {
+      "kind": "value",
+      "value": 0.652335406113368,
+      "rtol": 1e-05
+    },
+    "h_powr": {
+      "kind": "value",
+      "value": 0.3593080752045918,
+      "rtol": 1e-06
+    },
+    "h_powr_S": {
+      "kind": "value",
+      "value": 1.9125845438663822,
+      "rtol": 1e-05
+    },
+    "y_half_exp_1.25": {
+      "kind": "value",
+      "value": 0.37632303614402024,
+      "rtol": 1e-06
+    },
+    "y_half_exp_2.5": {
+      "kind": "value",
+      "value": 0.3720862417251831,
+      "rtol": 1e-06
+    },
+    "y_half_exp_5": {
+      "kind": "value",
+      "value": 0.3528185600461805,
+      "rtol": 1e-06
+    },
+    "y_half_pow": {
+      "kind": "value",
+      "value": 0.36713469608783944,
+      "rtol": 1e-06
+    },
+    "below_curve_min": {
+      "kind": "value",
+      "value": 0.0013543498364029793,
+      "rtol": 0.0001
+    },
+    "above_min": {
+      "kind": "value",
+      "value": 0.9598546378616576,
+      "rtol": 1e-05
+    },
+    "above_max": {
+      "kind": "value",
+      "value": 0.9680030775899142,
+      "rtol": 1e-05
+    },
+    "r2low_exp": {
+      "kind": "value",
+      "value": 0.29222362664280144,
+      "rtol": 1e-05
+    },
+    "r2low_pow": {
+      "kind": "value",
+      "value": 0.3691660149679653,
+      "rtol": 1e-05
+    },
+    "r2high_exp": {
+      "kind": "value",
+      "value": 0.24041423571889026,
+      "rtol": 1e-05
+    },
+    "r2high_pow": {
+      "kind": "value",
+      "value": 0.34982406763394414,
+      "rtol": 1e-05
+    },
+    "rival_K_min": {
+      "kind": "value",
+      "value": 0.9317256479520934,
+      "rtol": 0.01
+    },
+    "rival_K_max": {
+      "kind": "value",
+      "value": 1.3215569558539202,
+      "rtol": 0.01
+    },
+    "w69_y2": {
+      "kind": "value",
+      "value": 0.30305651669780975,
+      "rtol": 1e-06
+    },
+    "c6_gap": {
+      "kind": "bound",
+      "value": 0.09595099336665824,
+      "min": 0.05,
+      "basis": "chosen",
+      "note": "over three times the printed 1.5 wt%; threshold set with the planning value known"
+    },
+    "c6_corners": {
+      "kind": "bound",
+      "value": 0.09827823676817932,
+      "min": 0.05,
+      "basis": "chosen",
+      "note": "smallest of 256 rounding corners, own ratios; threshold set with the planning value known"
+    },
+    "corner_exp_min": {
+      "kind": "value",
+      "value": 0.2597777285207584,
+      "rtol": 1e-05
+    },
+    "corner_exp_max": {
+      "kind": "value",
+      "value": 0.26702238419437907,
+      "rtol": 1e-05
+    },
+    "corner_pow_min": {
+      "kind": "value",
+      "value": 0.3653006209625584,
+      "rtol": 1e-05
+    },
+    "corner_pow_max": {
+      "kind": "value",
+      "value": 0.36897544518682823,
+      "rtol": 1e-05
+    },
+    "res1_half": {
+      "kind": "value",
+      "value": 0.30932512249676075,
+      "rtol": 1e-05
+    },
+    "res1_best": {
+      "kind": "value",
+      "value": 0.34842392094528535,
+      "rtol": 1e-05
+    },
+    "res2_half": {
+      "kind": "value",
+      "value": 0.328044012942335,
+      "rtol": 1e-05
+    },
+    "res2_best": {
+      "kind": "value",
+      "value": 0.38334870049680203,
+      "rtol": 1e-05
+    },
+    "res4_half": {
+      "kind": "value",
+      "value": 0.34607340126745734,
+      "rtol": 1e-05
+    },
+    "res4_best": {
+      "kind": "value",
+      "value": 0.4201704055502359,
+      "rtol": 1e-05
+    },
+    "res2_mean": {
+      "kind": "value",
+      "value": 1.1224489259556523,
+      "rtol": 1e-05
+    },
+    "early10_min": {
+      "kind": "value",
+      "value": 0.4561279858636612,
+      "rtol": 1e-05
+    },
+    "early10_max": {
+      "kind": "value",
+      "value": 0.49818723551425875,
+      "rtol": 1e-05
+    },
+    "early1_min": {
+      "kind": "value",
+      "value": 0.48988697548530685,
+      "rtol": 1e-05
+    },
+    "early1_max": {
+      "kind": "value",
+      "value": 0.5231770700286866,
+      "rtol": 1e-05
+    },
+    "early_half_min": {
+      "kind": "value",
+      "value": 0.3582311116655444,
+      "rtol": 1e-05
+    },
+    "early_half_max": {
+      "kind": "value",
+      "value": 0.3797442245965409,
+      "rtol": 1e-05
+    },
+    "equal_S_more": {
+      "kind": "exact",
+      "value": 5,
+      "margin": 0.014997331837631828,
+      "min_margin": 0.005,
+      "note": "of 9 cases at equal S and equal ratios; margin in yield"
+    },
+    "c7_eps": {
+      "kind": "bound",
+      "value": 0.03237480387375846,
+      "max": 0.04,
+      "basis": "chosen",
+      "note": "19 conditions of Fig. 4; threshold set with the planning value known"
+    },
+    "c7_y2": {
+      "kind": "bound",
+      "value": 0.019701100122439363,
+      "max": 0.025,
+      "basis": "chosen",
+      "note": "the same; threshold set with the planning value known"
+    },
+    "c8_fixed_worst": {
+      "kind": "bound",
+      "value": 0.5410835042760426,
+      "max": 0.6,
+      "basis": "chosen",
+      "note": "collected at the fixed-bed S* of Table 4 over the best, 5 and 10 min; threshold set with the planning value known"
+    },
+    "c8_fixed_5": {
+      "kind": "value",
+      "value": 0.5410835042760426,
+      "rtol": 1e-05
+    },
+    "c8_fixed_10": {
+      "kind": "value",
+      "value": 0.42325642557280374,
+      "rtol": 1e-05
+    },
+    "c8_moving_min": {
+      "kind": "value",
+      "value": 0.945232291246451,
+      "rtol": 1e-05
+    },
+    "c8_other_min": {
+      "kind": "value",
+      "value": 0.9137357456402881,
+      "rtol": 1e-05
+    },
+    "c8_other_max": {
+      "kind": "value",
+      "value": 0.9531186759336883,
+      "rtol": 1e-05
+    },
+    "c9_printed4": {
+      "kind": "bound",
+      "value": 2.1997750767700524,
+      "min": 1.5,
+      "basis": "chosen",
+      "note": "sd ratio exponential over power law, DIGITISED Fig. 4; threshold set with the planning value known"
+    },
+    "c9_printed2": {
+      "kind": "bound",
+      "value": 1.937424096403185,
+      "min": 1.5,
+      "basis": "chosen",
+      "note": "sd ratio exponential over power law, DIGITISED Fig. 2; threshold set with the planning value known"
+    },
+    "c9_refit4": {
+      "kind": "bound",
+      "value": 2.1724668583201936,
+      "min": 1.5,
+      "basis": "chosen",
+      "note": "sd ratio exponential over power law, DIGITISED Fig. 4; threshold set with the planning value known"
+    },
+    "c9_refit2": {
+      "kind": "bound",
+      "value": 2.2143650646956132,
+      "min": 1.5,
+      "basis": "chosen",
+      "note": "sd ratio exponential over power law, DIGITISED Fig. 2; threshold set with the planning value known"
+    },
+    "c9_left": {
+      "kind": "bound",
+      "value": 1.335801705731556,
+      "min": 1.0,
+      "basis": "chosen",
+      "note": "lowest refit ratio with one residence time left out, Figs. 4 and 2"
+    },
+    "fig3_exp": {
+      "kind": "value",
+      "value": 0.12114233959842702,
+      "rtol": 0.0001
+    },
+    "fig3_pow": {
+      "kind": "value",
+      "value": 0.03312823807816334,
+      "rtol": 0.0001
+    },
+    "sd4_exp": {
+      "kind": "bound",
+      "value": 0.02259123313386032,
+      "min": 0.02,
+      "max": 0.024,
+      "basis": "chosen",
+      "note": "C10: the paper prints 2.2 %; DIGITISED Fig. 4"
+    },
+    "sd2_exp": {
+      "kind": "bound",
+      "value": 0.023644487565460857,
+      "min": 0.02,
+      "max": 0.024,
+      "basis": "chosen",
+      "note": "C10: the same, Fig. 2"
+    },
+    "sd4_pow": {
+      "kind": "value",
+      "value": 0.01026979229487008,
+      "rtol": 0.0001
+    },
+    "sd2_pow": {
+      "kind": "value",
+      "value": 0.012204084593227003,
+      "rtol": 0.0001
+    },
+    "c11_min": {
+      "kind": "bound",
+      "value": 0.3467181906158393,
+      "min": 0.33,
+      "max": 0.37,
+      "basis": "chosen",
+      "note": "six refitted laws, Figs. 4 and 2; threshold set with the planning value known"
+    },
+    "c11_max": {
+      "kind": "bound",
+      "value": 0.3578236869911253,
+      "min": 0.33,
+      "max": 0.37,
+      "basis": "chosen",
+      "note": "the same, largest; threshold set with the planning value known"
+    },
+    "c12_exp4": {
+      "kind": "bound",
+      "value": 2.6644350229971487,
+      "min": 2.0,
+      "basis": "chosen",
+      "note": "sd first over second order in gas oil; threshold set with the planning value known"
+    },
+    "c12_exp2": {
+      "kind": "bound",
+      "value": 2.3544138775768633,
+      "min": 2.0,
+      "basis": "chosen",
+      "note": "sd first over second order in gas oil; threshold set with the planning value known"
+    },
+    "c12_pow4": {
+      "kind": "bound",
+      "value": 5.2499898122713775,
+      "min": 2.0,
+      "basis": "chosen",
+      "note": "sd first over second order in gas oil; threshold set with the planning value known"
+    },
+    "c12_pow2": {
+      "kind": "bound",
+      "value": 4.523582385151566,
+      "min": 2.0,
+      "basis": "chosen",
+      "note": "sd first over second order in gas oil; threshold set with the planning value known"
+    },
+    "c13_min": {
+      "kind": "bound",
+      "value": 0.9907613824565332,
+      "min": 0.97,
+      "max": 1.03,
+      "basis": "chosen",
+      "note": "first-order upwind, against the exact values, 20 quantities"
+    },
+    "c13_max": {
+      "kind": "bound",
+      "value": 1.0116850562262565,
+      "min": 0.97,
+      "max": 1.03,
+      "basis": "chosen",
+      "note": "the same, largest"
+    },
+    "self_min": {
+      "kind": "value",
+      "value": 0.9861155735277105,
+      "rtol": 0.01
+    },
+    "self_max": {
+      "kind": "value",
+      "value": 1.0173151401624143,
+      "rtol": 0.01
+    },
+    "newton_residual": {
+      "kind": "bound",
+      "value": 7.611937257779661e-13,
+      "max": 1e-10,
+      "basis": "tolerance",
+      "note": "cell balances after newton, tol 1e-11"
+    },
+    "err_over_res": {
+      "kind": "bound",
+      "value": 75845866.11590189,
+      "min": 1000.0,
+      "basis": "tolerance",
+      "note": "smallest discretisation error on 400 cells over the residual"
+    },
+    "c14_gap": {
+      "kind": "bound",
+      "value": 4.437336963203364e-06,
+      "max": 1e-05,
+      "basis": "chosen",
+      "note": "extrapolated pymrm against quadrature, collected product; threshold set with the planning value known"
+    },
+    "c15_gap": {
+      "kind": "bound",
+      "value": 2.9672536811520267e-06,
+      "max": 2e-05,
+      "basis": "chosen",
+      "note": "extrapolated pymrm against DOP853, unequal decay; threshold set with the planning value known"
+    },
+    "unequal_slow": {
+      "kind": "value",
+      "value": 0.3912433292863147,
+      "rtol": 1e-05
+    },
+    "unequal_fast": {
+      "kind": "value",
+      "value": 0.4291752425126041,
+      "rtol": 1e-05
+    },
+    "c16_fig4": {
+      "kind": "bound",
+      "value": 1.0949971536013812,
+      "min": 0.8,
+      "max": 1.6,
+      "basis": "chosen",
+      "note": "mean K between 5 and 10 min, 1/h, DIGITISED Fig. 4; threshold set with the planning value known"
+    },
+    "c16_fig2": {
+      "kind": "bound",
+      "value": 1.2550278525219518,
+      "min": 0.8,
+      "max": 1.6,
+      "basis": "chosen",
+      "note": "the same, Fig. 2; threshold set with the planning value known"
+    },
+    "c16_dist4": {
+      "kind": "value",
+      "value": 3.031857581827319,
+      "rtol": 0.001
+    },
+    "c16_dist2": {
+      "kind": "value",
+      "value": 3.637241723712547,
+      "rtol": 0.001
+    },
+    "c16_exp": {
+      "kind": "value",
+      "value": 0.17810383381072192,
+      "rtol": 1e-06
+    },
+    "c16_pow": {
+      "kind": "value",
+      "value": 1.2177081054025636,
+      "rtol": 1e-06
+    },
+    "c17": {
+      "kind": "bound",
+      "value": 0.9810177661634782,
+      "min": 0.8,
+      "max": 1.25,
+      "basis": "chosen",
+      "note": "sd ratio on the DIGITISED gasoline points of Fig. 5; threshold set with the planning value known"
+    },
+    "sd5_exp": {
+      "kind": "value",
+      "value": 0.012841410590492581,
+      "rtol": 0.0001
+    },
+    "sd5_pow": {
+      "kind": "value",
+      "value": 0.013089885864872981,
+      "rtol": 0.0001
+    },
+    "joint_ratio": {
+      "kind": "value",
+      "value": 1.3885370371414896,
+      "rtol": 0.001
+    },
+    "s15_eps": {
+      "kind": "value",
+      "value": 0.39018347552534216,
+      "rtol": 1e-06
+    },
+    "s15_exp": {
+      "kind": "value",
+      "value": 0.24488003678239711,
+      "rtol": 1e-06
+    },
+    "s15_pow": {
+      "kind": "value",
+      "value": 0.28854096291831005,
+      "rtol": 1e-06
+    },
+    "swap_exp_pow": {
+      "kind": "value",
+      "value": 0.3454804037112851,
+      "rtol": 1e-06
+    },
+    "swap_pow_exp": {
+      "kind": "value",
+      "value": 0.3002858096096299,
+      "rtol": 1e-06
+    },
+    "y_half_powr_5": {
+      "kind": "value",
+      "value": 0.35930807520459196,
+      "rtol": 1e-06
+    },
+    "gap85_1.25": {
+      "kind": "value",
+      "value": -0.040467812927216906,
+      "rtol": 0.0001
+    },
+    "gap85_5": {
+      "kind": "value",
+      "value": 0.08276018683018244,
+      "rtol": 0.0001
+    },
+    "start_eps": {
+      "kind": "value",
+      "value": 0.972302729437861,
+      "rtol": 1e-05
+    },
+    "t_above": {
+      "kind": "value",
+      "value": 3.6728876690761965,
+      "rtol": 1e-05
+    },
+    "eps_meas_max": {
+      "kind": "value",
+      "value": 0.7056,
+      "rtol": 0.0001
+    },
+    "table2b_gap": {
+      "kind": "bound",
+      "value": 9.159339953157541e-15,
+      "max": 1e-09,
+      "basis": "theory",
+      "note": "quadrature against the printed closed form"
+    }
+  },
+  "quoted": {},
+  "breaks": {
+    "c1_fig7": [
+      "Eq. 17 with y1/r1, as printed"
+    ],
+    "c1_fig10": [
+      "Eq. 17 with y1/r1, as printed"
+    ],
+    "fig7_all": [
+      "Eq. 17 with y1/r1, as printed"
+    ],
+    "c2_eps_exp": [
+      "K2 = 2.0 and 0.0221 instead of 1.7 and 0.0188"
+    ],
+    "c2_eps_pow": [
+      "K2 = 2.0 and 0.0221 instead of 1.7 and 0.0188"
+    ],
+    "c2_y2_exp": [
+      "K2 = 2.0 and 0.0221 instead of 1.7 and 0.0188"
+    ],
+    "c2_y2_pow": [
+      "K2 = 2.0 and 0.0221 instead of 1.7 and 0.0188"
+    ],
+    "c4_1.25": [
+      "K2 = 2.0 and 0.0221 instead of 1.7 and 0.0188",
+      "alpha = 40 1/h"
+    ],
+    "c4_2.5": [
+      "K2 = 2.0 and 0.0221 instead of 1.7 and 0.0188",
+      "alpha = 40 1/h"
+    ],
+    "c4_5": [
+      "K2 = 2.0 and 0.0221 instead of 1.7 and 0.0188",
+      "alpha = 40 1/h"
+    ],
+    "c4_10": [
+      "K2 = 2.0 and 0.0221 instead of 1.7 and 0.0188",
+      "alpha = 40 1/h"
+    ],
+    "best_S_exp_1.25": [
+      "K2 = 2.0 and 0.0221 instead of 1.7 and 0.0188",
+      "alpha = 40 1/h"
+    ],
+    "best_S_exp_2.5": [
+      "K2 = 2.0 and 0.0221 instead of 1.7 and 0.0188",
+      "alpha = 40 1/h"
+    ],
+    "best_S_exp_5": [
+      "K2 = 2.0 and 0.0221 instead of 1.7 and 0.0188",
+      "alpha = 40 1/h"
+    ],
+    "best_S_exp_10": [
+      "K2 = 2.0 and 0.0221 instead of 1.7 and 0.0188",
+      "alpha = 40 1/h"
+    ],
+    "best_S_pow_1.25": [
+      "K2 = 2.0 and 0.0221 instead of 1.7 and 0.0188",
+      "n = 0.6",
+      "power law of the fixed bed kept at its end-of-run value (Table 1 as printed)"
+    ],
+    "best_S_pow_2.5": [
+      "K2 = 2.0 and 0.0221 instead of 1.7 and 0.0188",
+      "n = 0.6",
+      "power law of the fixed bed kept at its end-of-run value (Table 1 as printed)"
+    ],
+    "best_S_pow_5": [
+      "K2 = 2.0 and 0.0221 instead of 1.7 and 0.0188",
+      "n = 0.6",
+      "power law of the fixed bed kept at its end-of-run value (Table 1 as printed)"
+    ],
+    "best_S_pow_10": [
+      "K2 = 2.0 and 0.0221 instead of 1.7 and 0.0188",
+      "n = 0.6",
+      "power law of the fixed bed kept at its end-of-run value (Table 1 as printed)"
+    ],
+    "c5_pow": [
+      "K2 = 2.0 and 0.0221 instead of 1.7 and 0.0188",
+      "n = 0.6",
+      "power law of the fixed bed kept at its end-of-run value (Table 1 as printed)"
+    ],
+    "best_same_r_10": [
+      "K2 = 2.0 and 0.0221 instead of 1.7 and 0.0188",
+      "n = 0.6",
+      "power law of the fixed bed kept at its end-of-run value (Table 1 as printed)"
+    ],
+    "cross_min": [
+      "K2 = 2.0 and 0.0221 instead of 1.7 and 0.0188",
+      "alpha = 40 1/h"
+    ],
+    "loss15_min": [
+      "K2 = 2.0 and 0.0221 instead of 1.7 and 0.0188",
+      "alpha = 40 1/h"
+    ],
+    "curve_exp": [
+      "K2 = 2.0 and 0.0221 instead of 1.7 and 0.0188"
+    ],
+    "curve_pow": [
+      "K2 = 2.0 and 0.0221 instead of 1.7 and 0.0188"
+    ],
+    "h_exp": [
+      "K2 = 2.0 and 0.0221 instead of 1.7 and 0.0188",
+      "alpha = 40 1/h"
+    ],
+    "h_exp_S": [
+      "alpha = 40 1/h"
+    ],
+    "h_powr": [
+      "K2 = 2.0 and 0.0221 instead of 1.7 and 0.0188",
+      "n = 0.6",
+      "power law of the fixed bed kept at its end-of-run value (Table 1 as printed)",
+      "exponential law in both fixed beds"
+    ],
+    "h_powr_S": [
+      "n = 0.6",
+      "power law of the fixed bed kept at its end-of-run value (Table 1 as printed)",
+      "exponential law in both fixed beds"
+    ],
+    "y_half_exp_1.25": [
+      "K2 = 2.0 and 0.0221 instead of 1.7 and 0.0188",
+      "alpha = 40 1/h"
+    ],
+    "y_half_exp_2.5": [
+      "K2 = 2.0 and 0.0221 instead of 1.7 and 0.0188",
+      "alpha = 40 1/h"
+    ],
+    "y_half_exp_5": [
+      "K2 = 2.0 and 0.0221 instead of 1.7 and 0.0188",
+      "alpha = 40 1/h"
+    ],
+    "y_half_pow": [
+      "K2 = 2.0 and 0.0221 instead of 1.7 and 0.0188",
+      "n = 0.6",
+      "power law of the fixed bed kept at its end-of-run value (Table 1 as printed)",
+      "exponential law in both fixed beds"
+    ],
+    "below_curve_min": [
+      "K2 = 2.0 and 0.0221 instead of 1.7 and 0.0188",
+      "alpha = 40 1/h",
+      "power law of the fixed bed kept at its end-of-run value (Table 1 as printed)"
+    ],
+    "above_min": [
+      "K2 = 2.0 and 0.0221 instead of 1.7 and 0.0188"
+    ],
+    "above_max": [
+      "K2 = 2.0 and 0.0221 instead of 1.7 and 0.0188"
+    ],
+    "r2low_exp": [
+      "alpha = 40 1/h",
+      "K2/K0 varied to 0.06 and 0.09 instead of 0.05 and 0.10"
+    ],
+    "r2low_pow": [
+      "n = 0.6",
+      "power law of the fixed bed kept at its end-of-run value (Table 1 as printed)",
+      "K2/K0 varied to 0.06 and 0.09 instead of 0.05 and 0.10",
+      "exponential law in both fixed beds"
+    ],
+    "r2high_exp": [
+      "alpha = 40 1/h",
+      "K2/K0 varied to 0.06 and 0.09 instead of 0.05 and 0.10"
+    ],
+    "r2high_pow": [
+      "n = 0.6",
+      "power law of the fixed bed kept at its end-of-run value (Table 1 as printed)",
+      "K2/K0 varied to 0.06 and 0.09 instead of 0.05 and 0.10",
+      "exponential law in both fixed beds"
+    ],
+    "w69_y2": [
+      "K2 = 2.0 and 0.0221 instead of 1.7 and 0.0188",
+      "alpha = 40 1/h"
+    ],
+    "c6_gap": [
+      "exponential law in both fixed beds"
+    ],
+    "c6_corners": [
+      "exponential law in both fixed beds"
+    ],
+    "corner_exp_min": [
+      "K2 = 2.0 and 0.0221 instead of 1.7 and 0.0188",
+      "alpha = 40 1/h"
+    ],
+    "corner_exp_max": [
+      "K2 = 2.0 and 0.0221 instead of 1.7 and 0.0188",
+      "alpha = 40 1/h"
+    ],
+    "corner_pow_min": [
+      "K2 = 2.0 and 0.0221 instead of 1.7 and 0.0188",
+      "n = 0.6",
+      "power law of the fixed bed kept at its end-of-run value (Table 1 as printed)",
+      "exponential law in both fixed beds"
+    ],
+    "corner_pow_max": [
+      "K2 = 2.0 and 0.0221 instead of 1.7 and 0.0188",
+      "n = 0.6",
+      "power law of the fixed bed kept at its end-of-run value (Table 1 as printed)",
+      "exponential law in both fixed beds"
+    ],
+    "res1_half": [
+      "K2 = 2.0 and 0.0221 instead of 1.7 and 0.0188",
+      "alpha = 40 1/h",
+      "no residual activity"
+    ],
+    "res1_best": [
+      "K2 = 2.0 and 0.0221 instead of 1.7 and 0.0188",
+      "alpha = 40 1/h",
+      "no residual activity"
+    ],
+    "res2_half": [
+      "K2 = 2.0 and 0.0221 instead of 1.7 and 0.0188",
+      "alpha = 40 1/h",
+      "no residual activity"
+    ],
+    "res2_best": [
+      "K2 = 2.0 and 0.0221 instead of 1.7 and 0.0188",
+      "alpha = 40 1/h",
+      "no residual activity"
+    ],
+    "res4_half": [
+      "K2 = 2.0 and 0.0221 instead of 1.7 and 0.0188",
+      "alpha = 40 1/h",
+      "no residual activity"
+    ],
+    "res4_best": [
+      "K2 = 2.0 and 0.0221 instead of 1.7 and 0.0188",
+      "alpha = 40 1/h",
+      "no residual activity"
+    ],
+    "res2_mean": [
+      "alpha = 40 1/h",
+      "no residual activity"
+    ],
+    "early10_min": [
+      "K2 = 2.0 and 0.0221 instead of 1.7 and 0.0188",
+      "n = 0.6",
+      "first 3 and 4 min of the power law replaced"
+    ],
+    "early10_max": [
+      "K2 = 2.0 and 0.0221 instead of 1.7 and 0.0188",
+      "n = 0.6",
+      "first 3 and 4 min of the power law replaced"
+    ],
+    "early1_min": [
+      "K2 = 2.0 and 0.0221 instead of 1.7 and 0.0188",
+      "n = 0.6",
+      "first 3 and 4 min of the power law replaced"
+    ],
+    "early1_max": [
+      "K2 = 2.0 and 0.0221 instead of 1.7 and 0.0188"
+    ],
+    "early_half_min": [
+      "K2 = 2.0 and 0.0221 instead of 1.7 and 0.0188",
+      "n = 0.6",
+      "first 3 and 4 min of the power law replaced"
+    ],
+    "early_half_max": [
+      "K2 = 2.0 and 0.0221 instead of 1.7 and 0.0188",
+      "n = 0.6",
+      "first 3 and 4 min of the power law replaced"
+    ],
+    "c8_fixed_worst": [
+      "Table 4: moving-bed row used for the fixed bed"
+    ],
+    "c8_fixed_5": [
+      "K2 = 2.0 and 0.0221 instead of 1.7 and 0.0188",
+      "alpha = 40 1/h",
+      "Table 4: moving-bed row used for the fixed bed"
+    ],
+    "c8_fixed_10": [
+      "K2 = 2.0 and 0.0221 instead of 1.7 and 0.0188",
+      "alpha = 40 1/h",
+      "Table 4: moving-bed row used for the fixed bed"
+    ],
+    "c8_moving_min": [
+      "K2 = 2.0 and 0.0221 instead of 1.7 and 0.0188",
+      "n = 0.6",
+      "power law of the fixed bed kept at its end-of-run value (Table 1 as printed)",
+      "Table 4: fixed-bed row tried as the rule for the collected product"
+    ],
+    "c8_other_min": [
+      "K2 = 2.0 and 0.0221 instead of 1.7 and 0.0188",
+      "alpha = 40 1/h",
+      "n = 0.6",
+      "power law of the fixed bed kept at its end-of-run value (Table 1 as printed)",
+      "Table 4: fixed-bed row tried as the rule for the collected product"
+    ],
+    "c8_other_max": [
+      "K2 = 2.0 and 0.0221 instead of 1.7 and 0.0188",
+      "alpha = 40 1/h",
+      "n = 0.6",
+      "power law of the fixed bed kept at its end-of-run value (Table 1 as printed)",
+      "Table 4: fixed-bed row tried as the rule for the collected product"
+    ],
+    "c9_printed4": [
+      "n = 0.6",
+      "points replaced by the exponential law",
+      "points replaced by first-order cracking in gas oil (competing reading)"
+    ],
+    "c9_printed2": [
+      "n = 0.6",
+      "points replaced by the exponential law",
+      "points replaced by first-order cracking in gas oil (competing reading)"
+    ],
+    "c9_refit4": [
+      "points replaced by the exponential law",
+      "points replaced by first-order cracking in gas oil (competing reading)"
+    ],
+    "c9_refit2": [
+      "points replaced by the exponential law",
+      "points replaced by first-order cracking in gas oil (competing reading)"
+    ],
+    "c9_left": [
+      "points replaced by the exponential law",
+      "points replaced by first-order cracking in gas oil (competing reading)"
+    ],
+    "fig3_exp": [
+      "alpha = 40 1/h",
+      "alpha = 60 1/h",
+      "points replaced by the exponential law"
+    ],
+    "fig3_pow": [
+      "n = 0.6",
+      "points replaced by the exponential law"
+    ],
+    "sd4_exp": [
+      "alpha = 40 1/h",
+      "alpha = 60 1/h",
+      "points replaced by the exponential law",
+      "points replaced by first-order cracking in gas oil (competing reading)"
+    ],
+    "sd2_exp": [
+      "alpha = 40 1/h",
+      "alpha = 60 1/h",
+      "points replaced by the exponential law",
+      "points replaced by first-order cracking in gas oil (competing reading)"
+    ],
+    "sd4_pow": [
+      "n = 0.6",
+      "points replaced by the exponential law",
+      "points replaced by first-order cracking in gas oil (competing reading)"
+    ],
+    "sd2_pow": [
+      "n = 0.6",
+      "points replaced by the exponential law",
+      "points replaced by first-order cracking in gas oil (competing reading)"
+    ],
+    "c12_exp4": [
+      "points replaced by first-order cracking in gas oil (competing reading)",
+      "second-order laws scored with t_c in minutes"
+    ],
+    "c12_exp2": [
+      "points replaced by first-order cracking in gas oil (competing reading)",
+      "second-order laws scored with t_c in minutes"
+    ],
+    "c12_pow4": [
+      "points replaced by first-order cracking in gas oil (competing reading)",
+      "second-order laws scored with t_c in minutes"
+    ],
+    "c12_pow2": [
+      "points replaced by first-order cracking in gas oil (competing reading)",
+      "second-order laws scored with t_c in minutes"
+    ],
+    "c16_fig4": [
+      "points replaced by the exponential law",
+      "points replaced by first-order cracking in gas oil (competing reading)"
+    ],
+    "c16_fig2": [
+      "points replaced by the exponential law",
+      "points replaced by first-order cracking in gas oil (competing reading)"
+    ],
+    "c16_dist4": [
+      "alpha = 40 1/h",
+      "alpha = 60 1/h",
+      "points replaced by the exponential law",
+      "points replaced by first-order cracking in gas oil (competing reading)"
+    ],
+    "c16_dist2": [
+      "alpha = 40 1/h",
+      "alpha = 60 1/h",
+      "points replaced by the exponential law",
+      "points replaced by first-order cracking in gas oil (competing reading)"
+    ],
+    "c16_exp": [
+      "alpha = 40 1/h",
+      "alpha = 60 1/h"
+    ],
+    "c16_pow": [
+      "n = 0.6"
+    ],
+    "c17": [
+      "K2 = 2.0 and 0.0221 instead of 1.7 and 0.0188",
+      "alpha = 60 1/h",
+      "n = 0.6",
+      "points replaced by the exponential law"
+    ],
+    "sd5_exp": [
+      "K2 = 2.0 and 0.0221 instead of 1.7 and 0.0188",
+      "alpha = 40 1/h",
+      "alpha = 60 1/h",
+      "points replaced by the exponential law"
+    ],
+    "sd5_pow": [
+      "K2 = 2.0 and 0.0221 instead of 1.7 and 0.0188",
+      "n = 0.6",
+      "points replaced by the exponential law"
+    ],
+    "joint_ratio": [
+      "points replaced by the exponential law",
+      "points replaced by first-order cracking in gas oil (competing reading)"
+    ],
+    "s15_eps": [
+      "alpha = 40 1/h"
+    ],
+    "s15_exp": [
+      "K2 = 2.0 and 0.0221 instead of 1.7 and 0.0188",
+      "alpha = 40 1/h"
+    ],
+    "s15_pow": [
+      "K2 = 2.0 and 0.0221 instead of 1.7 and 0.0188",
+      "alpha = 40 1/h",
+      "n = 0.6",
+      "power law of the fixed bed kept at its end-of-run value (Table 1 as printed)",
+      "exponential law in both fixed beds"
+    ],
+    "swap_exp_pow": [
+      "K2 = 2.0 and 0.0221 instead of 1.7 and 0.0188",
+      "alpha = 40 1/h",
+      "n = 0.6",
+      "power law of the fixed bed kept at its end-of-run value (Table 1 as printed)"
+    ],
+    "swap_pow_exp": [
+      "K2 = 2.0 and 0.0221 instead of 1.7 and 0.0188",
+      "alpha = 40 1/h",
+      "n = 0.6",
+      "power law of the fixed bed kept at its end-of-run value (Table 1 as printed)"
+    ],
+    "y_half_powr_5": [
+      "K2 = 2.0 and 0.0221 instead of 1.7 and 0.0188",
+      "n = 0.6",
+      "power law of the fixed bed kept at its end-of-run value (Table 1 as printed)",
+      "exponential law in both fixed beds"
+    ],
+    "gap85_1.25": [
+      "K2 = 2.0 and 0.0221 instead of 1.7 and 0.0188",
+      "alpha = 40 1/h",
+      "n = 0.6",
+      "power law of the fixed bed kept at its end-of-run value (Table 1 as printed)",
+      "exponential law in both fixed beds"
+    ],
+    "gap85_5": [
+      "K2 = 2.0 and 0.0221 instead of 1.7 and 0.0188",
+      "alpha = 40 1/h",
+      "n = 0.6",
+      "power law of the fixed bed kept at its end-of-run value (Table 1 as printed)",
+      "exponential law in both fixed beds"
+    ],
+    "start_eps": [
+      "alpha = 40 1/h"
+    ],
+    "t_above": [
+      "alpha = 40 1/h"
+    ],
+    "eps_meas_max": [
+      "points replaced by the exponential law",
+      "points replaced by first-order cracking in gas oil (competing reading)"
+    ],
+    "equal_S_more": [
+      "alpha = 60 1/h",
+      "exponential law in both fixed beds"
+    ],
+    "c7_eps": [
+      "n = 0.6"
+    ],
+    "c7_y2": [
+      "n = 0.6"
+    ],
+    "rival_K_min": [
+      "only the exponential law refitted as a rival"
+    ],
+    "rival_K_max": [
+      "only the exponential law refitted as a rival"
+    ],
+    "c11_min": [
+      "only the exponential law refitted as a rival"
+    ],
+    "c11_max": [
+      "only the exponential law refitted as a rival"
+    ],
+    "c3_curve": [
+      "uniform pymrm grid",
+      "K1 1 % high in pymrm only",
+      "gasoline cracking decays at alpha/2 in the test of the common curve",
+      "newton stopped at a step of 0.1"
+    ],
+    "c13_min": [
+      "uniform pymrm grid",
+      "K1 1 % high in pymrm only",
+      "gasoline cracking decays at alpha/2 in the test of the common curve",
+      "newton stopped at a step of 0.1"
+    ],
+    "c13_max": [
+      "uniform pymrm grid"
+    ],
+    "self_min": [
+      "uniform pymrm grid"
+    ],
+    "self_max": [
+      "uniform pymrm grid"
+    ],
+    "newton_residual": [
+      "newton stopped at a step of 0.1"
+    ],
+    "err_over_res": [
+      "newton stopped at a step of 0.1"
+    ],
+    "c14_gap": [
+      "K1 1 % high in pymrm only",
+      "newton stopped at a step of 0.1"
+    ],
+    "c15_gap": [
+      "unequal decay: equal decay in pymrm only"
+    ],
+    "unequal_slow": [
+      "unequal decay: equal decay in pymrm only"
+    ],
+    "unequal_fast": [
+      "unequal decay: equal decay in pymrm only"
+    ],
+    "table2b_gap": [
+      "alpha 1 % high in the quadrature of Table 2 (b) only"
+    ]
+  },
+  "rows": {
+    "defined": 22,
+    "recorded": 22
+  }
+}

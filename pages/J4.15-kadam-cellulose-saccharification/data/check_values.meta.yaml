@@ -1,0 +1,30 @@
+dataset_id: check-values
+title: "Independent check values for the page's functions (starts, sugar terms, concentrations of the eight runs, largest changes under the exchange, hours to a conversion with glucose held)"
+status: complete
+source:
+  authors: ["Kadam, K. L.", "Rydholm, E. C.", "McMillan, J. D."]
+  year: 2004
+  title: "Development and Validation of a Kinetic Model for Enzymatic Saccharification of Lignocellulosic Biomass"
+  container: "Biotechnology Progress 20(3), 698-705"
+  doi: 10.1021/bp034316x
+  access: >
+    The equations are Eqs. 1 to 11 (pp. 699-701) with the constants of Table 1 (p. 701). The values are computed from
+    them by other codes than the page's, not read from the paper.
+  licence: "computed values (no text, figure or page image reproduced)"
+acquisition:
+  method: computed by a second route, not by the page
+  resolution: "7 to 12 significant digits; each row's rtol is the agreement the page must reach"
+  operator: "Claude Opus 5.6 (assisted), 2026-12-24. First 60 rows: the plan agent's script j415_check_values.py (numpy and scipy: Radau at 1e-11 against LSODA at 1e-10, adsorption balance in closed form for the bound enzyme). Last 24 rows (t75_*): the plan checker's code (Newton on the adsorption balance, explicit Runge-Kutta 5(4)) and the coordinator's code mk_check.py (adsorption as a quadratic, LSODA with an event), which agree to the printed digits. No pymrm and no page code in any of them."
+  date: 2026-12-24
+  estimated_error: "below a third of each row's rtol for the first 60 rows (two integrators); rounded to 7 digits for the last 24"
+conditions: >
+  E1T = 1.77 and E2T = 0.0665 g/kg; cellulose at the first sample 60 g/kg minus the sugar already present over 1.111 or
+  1.056; starts as in the page's table of first samples, except that the 40 C run starts at 6.0 g/kg glucose here (the
+  page uses 5.25). The page reproduces the rows that contain that run (sugar_terms_min_8_runs, T40_G_168h, max_dG_*) with 6.0.
+  k_x10, k_div10 and k_div100 are the exchange with s = 10, 0.1 and 0.01; t75 and t90 are hours to 75 and 90 % conversion
+  of the cellulose at the first sample.
+notes: "84 rows, unchanged. The starts, the enzyme amounts, the rule for the cellulose and the reading of K_ad are shared by all codes and the page, so the table cannot test them."
+columns:
+  - {name: name, unit: "-", description: "quantity; units as in the row name (h, g/kg) and the equations"}
+  - {name: value, unit: "-", description: "value computed by the second route"}
+  - {name: rtol, unit: "-", description: "relative tolerance the page must meet"}

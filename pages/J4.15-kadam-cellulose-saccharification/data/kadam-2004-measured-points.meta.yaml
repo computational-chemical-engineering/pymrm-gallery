@@ -1,0 +1,29 @@
+dataset_id: kadam-2004-measured-points
+title: "Points labelled Experimental in Figs. 4 to 7 and 9 of Kadam et al. (2004)"
+status: complete
+tier: 4
+source:
+  authors: ["Kadam, K. L.", "Rydholm, E. C.", "McMillan, J. D."]
+  year: 2004
+  title: "Development and Validation of a Kinetic Model for Enzymatic Saccharification of Lignocellulosic Biomass"
+  container: "Biotechnology Progress 20(3), 698-705"
+  doi: 10.1021/bp034316x
+  access: >
+    Figs. 4 to 7 and 9, pp. 702-703.
+  licence: "numeric values read from the figures; no figure reproduced"
+acquisition:
+  method: digitised
+  resolution: "native one-bit figure images, 600 ppi, 2000 px wide"
+  operator: "Claude Opus 5.6 (assisted), scripts digitise_trace.py, digitise_segments.py and digitise_markers.py (not in the repository), scripted reads on the pixel image; no model value was used to place or choose a read"
+  date: 2026-12-24
+  estimated_error: "0.15 g/kg for filled markers, up to 0.6 g/kg for open markers cut by a curve (Figs. 5 and 9); cellobiose half of that"
+conditions: >
+  10 % w/w dilute-acid pretreated corn stover solids (about 60 % cellulose), 45 mg protein/g cellulose, 45 C unless the run
+  name gives a temperature; run names give the added sugar in g/kg (glucose30, glucose50, xylose40, cellobiose30).
+notes: "Centroid of each eroded filled marker or of the enclosed area of each open one. Fig. 4 has two vessels per time; blobs of two markers at 48, 96, 120 and 168 h were split by eye. Not read: markers in the first hour or two that lie on each other, the cellobiose of Fig. 4, the 50 and 55 C points of Fig. 9. 108 points."
+columns:
+  - {name: figure, unit: "-", description: "figure number in the paper"}
+  - {name: run, unit: "-", description: "run"}
+  - {name: quantity, unit: "-", description: "glucose or cellobiose"}
+  - {name: time_h, unit: h, description: "time elapsed"}
+  - {name: value_g_per_kg, unit: g/kg, description: "concentration per kg of total mass"}

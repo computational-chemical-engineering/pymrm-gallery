@@ -1,3 +1,4 @@
+status: needs-paper
 id: J1.19
 section: J
 title: Steric mass-action ion exchange (Brooks-Cramer)
@@ -5,26 +6,46 @@ catalog_reference: Brooks & Cramer, AIChE Journal 38 (1992)
 priority: P1
 tier: T1
 structures: S4+S5+S10
-status: needs-paper
+blocker: null
+source_decision: >
+  Build from Brooks and Cramer (1992) alone: it prints the isotherm, the closed form for the
+  isotachic train, all equilibrium parameters (Fig. 4 caption), the carrier, feed and displacer
+  concentrations and the column (Fig. 6 caption), and two numerical results (120 and 116 mM salt in
+  the two protein zones, journal p. 1976, repeated in the Fig. 5b series labels). Osberghaus et al.
+  (2012) was read on page images: it reprints Eq. 22a as its Eq. (6) with attribution and prints a
+  second SMA parameter set (Tables 1 and 2, Lambda = 800 mM); no number of it enters a claim, so the
+  page cites it only for the reprint and for the standing of the model. Gadam et al. (1992) and
+  Jayaraman et al. (1992), cited for the parameters and for the experiment of Fig. 6, are not on
+  disk and were not consulted.
 reference:
   authors:
   - Brooks, C. A.
   - Cramer, S. M.
   year: 1992
-  title: 'Steric mass-action ion exchange: Displacement profiles and induced salt
-    gradients'
+  title: 'Steric mass-action ion exchange: Displacement profiles and induced salt gradients'
   container: AIChE Journal 38 1969-1978
   doi: 10.1002/aic.690381212
+reference_second:
+  authors:
+  - Osberghaus, A.
+  - Hepbildikler, S.
+  - Nath, S.
+  - Haindl, M.
+  - von Lieres, E.
+  - Hubbuch, J.
+  year: 2012
+  title: Determination of parameters for the steric mass action model - A comparison between two approaches
+  container: Journal of Chromatography A 1233 54-65
+  doi: 10.1016/j.chroma.2012.02.004
 paper:
-  on_disk: null
+  on_disk: true
+  path_zotero: 2NMTX8SH (origin), P69N94X3 (second document)
   open_access: false
-  checked: '2026-12-13'
-blocker:
-  kind: paper
-  question: ''
-  detail: 'PDF not on disk; requested from zotero on 2026-12-13 (TR09 browser route).
-    Details and all references: docs/catalog-extension-2026-12.yaml.'
-  artifacts: []
-notes: 'Catalogue extension 2026-12-13. Data availability judged from abstracts: confirm
-  the paper prints its equations and data before building.'
-updated: '2026-12-13'
+  checked: '2026-12-24'
+notes: >
+  Equations and digits read on 300 ppi page images; the text layer garbles every Greek symbol
+  (nu -> u, Lambda -> A). Two readings settled on the images (Eq. 13 exponent nu_i - 1; the capital
+  Delta of Eqs. 32, 40, 41 is the delta of Eq. 31) and three quantities that the paper does not
+  print (the feed of the Fig. 4 simulation, the porosity and the dead volume) are in
+  j119_EQUATIONS.md section 4.
+updated: '2026-12-24'

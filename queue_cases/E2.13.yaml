@@ -1,30 +1,27 @@
 id: E2.13
 section: E
-title: 'FCC riser: Weekman-Nace and ten-lump kinetics'
 catalog_reference: Weekman & Nace, AIChE Journal 16 (1970)
 priority: P1
-tier: T0
-structures: S2+S1+S7
 status: needs-paper
+title: "Weekman and Nace (1970): the gasoline a fixed bed collects depends on the activity left late in the run"
+tier: T0
+source_decision: 'DECIDED BY THE PLANNER 2026-12-24 FROM THE PAGE IMAGES (300 AND 600 PPI). ORIGIN ON DISK, READ IN FULL (AICHE J 16(3)
+  397-404, PAGE = PDF + 396). EQUATIONS AND BOTH SETS OF CONSTANTS PRINTED; MEASURED POINTS ONLY IN FIGS. 2-6 (FIGS. 2, 3, 4 DIGITISED
+  BY THE PLANNER). TIME-AVERAGED GASOLINE YIELD NOT PRINTED. TEN LUMPS AND HAN-CHUNG NOT PLANNED HERE. REF. 17 (WEEKMAN 1969) READ 2026-12-24: IT COMPUTES THE COLLECTED YIELD FOR EXPONENTIAL DECAY. REF. 16 NOT READ.'
+structures: [S2]
 reference:
   authors:
-  - Weekman, V. W.
+  - Weekman, V. W., Jr.
   - Nace, D. M.
   year: 1970
-  title: Kinetics of catalytic cracking selectivity in fixed, moving, and fluid bed
-    reactors
-  container: AIChE Journal 16 397-404
+  title: Kinetics of catalytic cracking selectivity in fixed, moving, and fluid bed reactors
+  container: AIChE Journal 16(3) 397-404
   doi: 10.1002/aic.690160316
 paper:
-  on_disk: null
+  on_disk: '/home/eajfpeters/Zotero/data/storage/BK3MTI6G/Weekman - 1970 - Kinetics of catalytic cracking selectivity in fixed, moving, and fluid bed react.pdf'
   open_access: false
-  checked: '2026-12-13'
-blocker:
-  kind: paper
-  question: ''
-  detail: 'PDF not on disk; requested from zotero on 2026-12-13 (TR09 browser route).
-    Details and all references: docs/catalog-extension-2026-12.yaml.'
-  artifacts: []
-notes: 'Catalogue extension 2026-12-13. Data availability judged from abstracts: confirm
-  the paper prints its equations and data before building.'
-updated: '2026-12-13'
+  checked: '2026-12-24'
+blocker: null
+notes: 'Eq. 17 is misprinted (y1/r1 for y1/r2) and Table 4, fluid bed, has K0 for K1. The case file was stale (paper not on disk,
+  structures S2+S1+S7). The catalogue name promises a riser, ten lumps and a regenerator; this page has none of them.'
+updated: '2026-12-24'

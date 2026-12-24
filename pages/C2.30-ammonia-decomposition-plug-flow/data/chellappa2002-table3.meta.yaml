@@ -1,0 +1,32 @@
+dataset_id: chellappa2002-table3
+title: "Table 3 of Chellappa et al. (2002): measured and calculated ammonia conversions of 16 runs"
+status: complete
+provenance_tier: {tier: 2, note: "printed table"}
+source:
+  authors: ["Chellappa, A. S.", "Fischer, C. M.", "Thomson, W. J."]
+  year: 2002
+  title: "Ammonia decomposition kinetics over Ni-Pt/Al2O3 for PEM fuel cell applications"
+  container: "Applied Catalysis A: General 227, 231-240"
+  doi: 10.1016/s0926-860x(01)00941-3
+  access: "Publisher PDF held outside the repository, lawful access. No PDF and no page image is stored in this repository."
+  licence: "all rights reserved (facts extracted; no figure or page image is reproduced)"
+acquisition:
+  method: transcribed from a printed table
+  resolution: "as printed: W/F to 0.01 g h/mol, conversions to 0.001"
+  figure: "Table 3, journal page 238"
+  tool: "300 ppi page image (pdftoppm), read twice: planner and builder"
+  operator: "Claude Opus 5.6 (assisted)"
+  date: 2026-12-24
+  estimated_error: "none beyond the printed rounding"
+  completeness: "all 16 runs; Fig. 3 of the paper shows three more runs above 0.80 at 600 C that the table does not list"
+conditions: "Pure ammonia feed, Ni-Pt/Al2O3 (G43-A), 540 to 690 C. The pressure of a run is not printed; the study covers 0.96 to 2.0 bar at the inlet (p. 233)."
+notes: "The two runs at 540 C stand at W/F near 51.5 and 36.7 in Fig. 2 of the paper."
+columns:
+  - {name: T_C, unit: "deg C", description: "temperature"}
+  - {name: W_F, unit: "g h/mol", description: "catalyst mass over ammonia fed"}
+  - {name: X, unit: "-", description: "measured conversion"}
+  - {name: X_b, unit: "-", description: "calculated with Eqs. 14 and 15 (differential analysis)"}
+  - {name: X_c, unit: "-", description: "calculated with Eqs. 14 and 16 (integral analysis)"}
+redistribution_basis: >
+  Numerical values are facts, not protected by copyright (Feist, 1991); extraction for scientific research is
+  covered by Art. 15n Auteurswet (DSM Art. 3). No figure, table image or page image is reproduced.

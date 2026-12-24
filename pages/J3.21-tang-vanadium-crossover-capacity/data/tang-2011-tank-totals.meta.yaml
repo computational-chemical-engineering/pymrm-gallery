@@ -1,0 +1,39 @@
+dataset_id: tang-2011-tank-totals
+title: 'Total vanadium in the negative and positive electrolyte against time, simulated curves of Tang et al. (2011)'
+status: complete
+provenance_tier:
+  tier: 6
+  note: DIGITISED from vector graphics; the curves are the authors' own simulation, not measurements.
+source:
+  authors:
+  - Tang, A.
+  - Bao, J.
+  - Skyllas-Kazacos, M.
+  year: 2011
+  title: Dynamic modelling of the effects of ion diffusion and side reactions on the capacity loss for vanadium redox flow battery
+  container: Journal of Power Sources 196, 10737-10747
+  doi: 10.1016/j.jpowsour.2011.09.003
+  access: Publisher PDF held outside the repository, lawful access. No PDF and no page image is stored in this repository.
+  licence: all rights reserved (facts extracted; no figure or page image is reproduced)
+acquisition:
+  method: digitised
+  resolution: 'vector coordinates, 0.05 pt'
+  figure: Figs. 5, 9 and 12; journal pages 10741 to 10743
+  tool: pdftocairo -svg + the planner's script extract_vector.py, kept in the build notes (j321_data/), not in the repository
+  procedure: 'Read from the vector paths of the PDF. The curves are saw-toothed; each row is the mean over 0.6 h on either side
+    (one-sided at 0 h) and the last row of each curve is its last vertex. No model value was used.'
+  operator: planner (Claude Opus 5.6, assisted); sidecar brought to the repository schema by the builder
+  date: '2026-12-24'
+  estimated_error: about 0.0003 mol/L from the coordinates; the saw-tooth has an amplitude of about 0.002 to 0.004 mol/L
+  completeness: 132 points, every 5 h and the end point of six curves
+conditions: 'Simulated: 180 A, 1.7/1.1 V, no side reactions, 200 cycles.'
+columns:
+- {name: figure, unit: '-', description: figure number}
+- {name: membrane, unit: '-', description: 'CMV, AMV (Selemion) or N115 (Nafion 115)'}
+- {name: tank, unit: '-', description: 'negative (V2+ plus V3+) or positive (V4+ plus V5+)'}
+- {name: time_h, unit: h, description: time}
+- {name: total_vanadium_mol_L, unit: mol/L, description: total vanadium concentration of the tank}
+use: 'DIGITISED model curves: they test the crossover balances (R1). Not a comparison with experiment.'
+redistribution_basis: >
+  Numerical values are facts, not protected by copyright (Feist, 1991); extraction for scientific research is
+  covered by Art. 15n Auteurswet (DSM Art. 3). No figure, table image or page image is reproduced.

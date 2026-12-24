@@ -1,0 +1,31 @@
+dataset_id: check-values
+title: "Check values for the page's functions (closed form, second route, middle of the zone, transcription rows)"
+status: complete
+source:
+  authors: ["Brooks, C. A.", "Cramer, S. M."]
+  year: 1992
+  title: "Steric mass-action ion exchange: Displacement profiles and induced salt gradients"
+  container: "AIChE Journal 38(12), 1969-1978"
+  doi: 10.1002/aic.690381212
+  access: >
+    The equations are those of the paper: Eqs. 6, 8, 10 and 11 (pp. 1970-1971), Eqs. 30, 31, 33, 34 and 39 (pp. 1973-1974),
+    Eqs. 40 to 42 and 49 (p. 1975). The values are computed from them, not read from the paper.
+  licence: "computed values (no text, figure or page image reproduced)"
+acquisition:
+  method: computed by a script that is not the page
+  resolution: "up to 12 significant digits; each row's rtol is the agreement the page must reach"
+  operator: "Claude Opus 5.6 (assisted): the plan agent's script j119_check_values.py (numpy and scipy, no pymrm, no page code), 2026-12-24; the last five rows are arithmetic of the coordinator"
+  date: '2026-12-24'
+  estimated_error: "none beyond floating point for the closed-form rows"
+conditions: >
+  Lambda = 567 mM, carrier 75 mM, displacer 0.75 mM, feed 0.9 mL with 0.74 and 0.88 mM, parameters of the Fig. 4
+  caption. The two middle_of_zone rows are closed-form values, which contain no dead volume; the last row is the
+  phase ratio at the other reading of the first salt rise, 1.208 mL.
+notes: >
+  30 rows; the file is unchanged. The routeB_relgap rows are round-off of the script's second route: they
+  bound the size only. The middle_of_zone rows hold the closed-form values that the column must meet. The last five
+  rows guard the transcription of Eqs. 33 and 42 and of the phase ratio.
+columns:
+  - {name: name, unit: "-", description: "quantity; concentrations in mM, volumes in mL"}
+  - {name: value, unit: "-", description: "check value"}
+  - {name: rtol, unit: "-", description: "relative tolerance the page must meet"}

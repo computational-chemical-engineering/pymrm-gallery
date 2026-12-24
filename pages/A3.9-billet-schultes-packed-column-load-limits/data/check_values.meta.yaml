@@ -19,7 +19,7 @@ acquisition:
   estimated_error: "none beyond floating point for the film and the printed equations; the two fitted values are good to 1e-4"
 conditions: >
   Test condition: Raschig Super-Ring No. 2 metal, air and water at 20 C and 1 bar (CHOSEN properties),
-  22.6 m3/(m2 h), F_V = 3.5 Pa^0.5, column diameter 0.75 m. Film also at W = 1e-4 and 1e-3.
+  22.6 m3/(m2 h), F_V = 3.5 Pa^0.5, column diameter 0.75 m. Film also at W = 1e-4 and 1e-3. The rows on Eq. 12, the pressure drop and Fig. 3 take the loading and flooding references at the liquid load of each point.
 notes: "97 rows; the script's output, unchanged. The rows of Table 2 and the rows DIG_* use the same algebra as the page on the same CSV files: they guard transcription and arithmetic, not the digitised reads."
 columns:
   - {name: name, unit: "-", description: "quantity; units as in the row name and the equations (SI)"}

@@ -1,0 +1,36 @@
+dataset_id: weekman-nace-1970-fig10
+title: 'Fig. 10: conversion at the maximum gasoline yield, MODEL curve of the paper'
+status: complete
+provenance_tier:
+  tier: 4
+  note: DIGITISED figure reads, not data tables.
+source:
+  authors:
+  - Weekman, V. W., Jr.
+  - Nace, D. M.
+  year: 1970
+  title: Kinetics of catalytic cracking selectivity in fixed, moving, and fluid bed reactors
+  container: AIChE Journal 16(3), 397-404
+  doi: 10.1002/aic.690160316
+  access: Publisher PDF held outside the repository, lawful access. No PDF and no page image is stored in this repository.
+  licence: all rights reserved (facts extracted; no figure or page image is reproduced)
+acquisition:
+  method: digitised
+  resolution: '600 ppi render of a 300 ppi scan'
+  figure: Fig. 10, journal page 403
+  tool: 'poppler pdftoppm (600 dpi) and numpy, scipy.ndimage'
+  procedure: 'Centre of the drawn line at each abscissa (vertical run of dark pixels), away from the grid lines; axes from the frame lines.'
+  operator: 'planner (Claude Opus 5.6, assisted); values written by the script e213_data/write_csv.py, kept in the build notes, not in the repository; sidecar brought to the repository schema by the builder'
+  date: '2026-12-24'
+  estimated_error: '+-0.003 in eps_star'
+conditions: Mid-Continent gas oil over Durabead 5 catalyst, 900 F. MODEL curve of the paper, not measurements.
+columns:
+- name: K2_over_K0
+  unit: '-'
+  description: gasoline to gas oil cracking ratio
+- name: eps_star
+  unit: '-'
+  description: conversion at the maximum gasoline yield
+redistribution_basis: >
+  Numerical values are facts, not protected by copyright (Feist, 1991); extraction for scientific research is
+  covered by Art. 15n Auteurswet (DSM Art. 3). No figure, table image or page image is reproduced.

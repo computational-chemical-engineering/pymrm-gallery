@@ -1,0 +1,42 @@
+dataset_id: noureddini-zhu-1997-table1
+title: Table 1 of Noureddini and Zhu (1997) - energies of activation as printed
+status: complete
+source:
+  authors:
+  - Noureddini, H.
+  - Zhu, D.
+  year: 1997
+  title: Kinetics of transesterification of soybean oil
+  container: Journal of the American Oil Chemists' Society 74(11), 1457-1463
+  doi: 10.1007/s11746-997-0254-2
+  access: Publisher PDF held outside the repository (Zotero library), lawful access. No PDF and no page image is stored
+    in this repository.
+  licence: all rights reserved (facts extracted; no figure or page image is reproduced)
+acquisition:
+  method: transcribed
+  figure: Table 1, journal page 1459
+  tool: pdftoppm (page image, 300 ppi or more), read by eye
+  procedure: All 24 entries read on the page image. No entry carries a sign. The rows GL->MG are the last row of the printed
+    table.
+  resolution: printed digits
+  operator: Claude Opus 5.6 (assisted)
+  date: '2026-12-24'
+  estimated_error: none (printed to 1 cal/mol)
+conditions: Column E_n0 is headed Arrhenius, footnote k = A exp(-Ea/RT); column E_n1 is headed Modified Arrhenius, footnote
+  k = A T exp(-Ea/RT). Methanol to oil 6 to 1, 0.2 wt% NaOH, 30 to 70 C.
+columns:
+- name: constant
+  unit: '-'
+  description: rate constant of Eq. 2
+- name: reaction
+  unit: '-'
+  description: row label of the table
+- name: N_Re
+  unit: '-'
+  description: impeller Reynolds number at the start
+- name: E_n0_cal_mol
+  unit: cal/mol
+  description: energy for n = 0, as printed
+- name: E_n1_cal_mol
+  unit: cal/mol
+  description: energy for n = 1, as printed

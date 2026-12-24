@@ -1,0 +1,15 @@
+name,value,unit,error
+salt_carrier,74.85,mM,0.56
+salt_feed,82.53,mM,0.56
+salt_ahead,123.05,mM,0.56
+salt_chy,119.77,mM,0.56
+salt_cyt,116.23,mM,0.56
+salt_behind,74.96,mM,0.56
+C_chy,0.7242,mM,0.006
+C_cyt,1.1391,mM,0.006
+C_displacer,0.7480,mM,0.006
+V_salt_feed,1.217,mL,0.01
+V_salt_displacer,2.127,mL,0.01
+V_chy,3.355,mL,0.01
+V_chy_cyt,3.954,mL,0.01
+V_cyt_displacer,4.627,mL,0.01

@@ -245,9 +245,9 @@ problem would fill that gap in the meantime.
 | C2.25 | CO2 absorption into aqueous piperazine: a rate constant and the CO2 properties that belong to it | Bishnoi & Rochelle, *Chemical Engineering Science* 55 (2000); Derks et al., *Chemical Engineering Science* 61 (2006) | Absorption flux from two published rate constants, and the effect of reversibility at 40 °C | T1 | P1 |
 | C2.26 | Acid-catalysed cellulose to HMF and levulinic acid | Girisuta et al., *Green Chemistry* 8 (2006) | Glucose, HMF and levulinic acid yields versus time | T1 | P1 |
 | C2.27 | Polyolefin and polystyrene pyrolysis kinetics | Westerhout et al., *Industrial & Engineering Chemistry Research* 36 (1997) | Plastic mass loss and product lumps in pyrolysis | T1 | P1 |
-| C2.28 | Soybean-oil transesterification (Noureddini-Zhu) | Noureddini & Zhu, *Journal of the American Oil Chemists Society* 74 (1997) | Glyceride and methyl ester concentrations versus time | T1 | P1 |
+| C2.28 | Soybean-oil transesterification: rate constants, and the sign of two activation energies | Noureddini & Zhu, *Journal of the American Oil Chemists' Society* 74 (1997) | Ester yield against time; time to 70 % yield with either sign of two energies | T1 | P1 |
 | C2.29 | CO2 hydrogenation on K-promoted Fe (RWGS + FT) | Riedel et al., *Industrial & Engineering Chemistry Research* 40 (2001) | CO2 and CO conversion and hydrocarbon yield | T2 | P1 |
-| C2.30 | Ammonia decomposition kinetics (Ni-Pt, Ru) | Chellappa et al., *Applied Catalysis A: General* 227 (2002) | NH3 conversion with H2 inhibition versus T and p | T2 | P1 |
+| C2.30 | Ammonia decomposition kinetics (Ni-Pt, Ru) | Chellappa et al., *Applied Catalysis A: General* 227 (2002) | NH3 conversion against space time, with and without gas expansion | T1 | P1 |
 | C2.31 | Explicit CO2 solubility in aqueous alkanolamines | Gabrielsen et al., *Industrial & Engineering Chemistry Research* 44 (2005) | CO2 partial pressure versus loading | T2 | P1 |
 | C2.32 | Hydrothermal liquefaction of microalgae, lumped kinetics | Valdez et al., *Bioresource Technology* 163 (2014) | Biocrude, aqueous, gas and solid yields | T2 | P1 |
 | C2.33 | Plasma-enabled ammonia synthesis microkinetics | Mehta et al., *Nature Catalysis* 1 (2018) | NH3 rate versus N binding energy with vibrational excitation | T3 | P1 |

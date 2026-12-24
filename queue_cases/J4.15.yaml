@@ -1,31 +1,31 @@
 id: J4.15
 section: J
-title: Enzymatic cellulose saccharification (NREL)
 catalog_reference: Kadam et al., Biotechnology Progress 20 (2004)
 priority: P1
 tier: T1
-structures: S1
 status: needs-paper
+title: "Kadam, Rydholm and McMillan (2004): what saccharification runs say about sugar inhibition"
+source_decision: 'DECIDED BY THE PLANNER 2026-12-24 FROM THE PAGE IMAGES (300 PPI). ORIGIN ON DISK, READ IN FULL (PAGE = PDF + 697).
+  EQS. 1-11 AND TABLE 1 PRINTED IN FULL; TIME COURSES ONLY IN FIGS. 4-7 AND 9, DIGITISED BY THE PLANNER. NOT PRINTED: SPLIT OF THE
+  PROTEIN OVER THE TWO ENZYMES, SUGARS OF THE FIRST SAMPLE, UNCERTAINTIES. ALL RUNS AT 10 % SOLIDS AND 45 MG/G.'
+structures: [S1, S10]
 reference:
   authors:
   - Kadam, K. L.
   - Rydholm, E. C.
   - McMillan, J. D.
   year: 2004
-  title: Development and Validation of a Kinetic Model for Enzymatic Saccharification
-    of Lignocellulosic Biomass
-  container: Biotechnology Progress 20 698-705
+  title: Development and Validation of a Kinetic Model for Enzymatic Saccharification of Lignocellulosic Biomass
+  container: Biotechnology Progress 20(3) 698-705
   doi: 10.1021/bp034316x
 paper:
-  on_disk: null
+  on_disk: "/home/eajfpeters/Zotero/data/storage/34XME37A/Kadam - 2004 - Development and Validation of a Kinetic Model for Enzymatic Saccharification of.pdf"
   open_access: false
-  checked: '2026-12-13'
-blocker:
-  kind: paper
-  question: ''
-  detail: 'PDF not on disk; requested from zotero on 2026-12-13 (TR09 browser route).
-    Details and all references: docs/catalog-extension-2026-12.yaml.'
-  artifacts: []
-notes: 'Catalogue extension 2026-12-13. Data availability judged from abstracts: confirm
-  the paper prints its equations and data before building.'
-updated: '2026-12-13'
+  checked: '2026-12-24'
+blocker: null
+notes: 'Two enzyme amounts are fitted to the drawn curves of Fig. 4. The cellulose at the first sample is 60 g/kg minus what is already
+  sugar (CHOSEN; 60 itself misses Fig. 4 by 0.9 g/kg). Not reproduced with the page''s rule for the cellulose at the first sample: the 50 C and 30 g/kg glucose curves (55 and 54 g/kg, chosen to fit, do).
+  Not reproduced: the rate line of Fig. 8.
+  The unit of K_ad in Table 1 does not fit Eq. 2, and
+  the unit of k_3r in the Notation does not fit Eq. 5. The case file was stale: it listed the paper as missing.'
+updated: '2026-12-24'

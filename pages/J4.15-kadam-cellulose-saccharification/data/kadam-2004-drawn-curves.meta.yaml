@@ -1,0 +1,29 @@
+dataset_id: kadam-2004-drawn-curves
+title: "Curves labelled Predicted in Figs. 4 to 7 and 9 of Kadam et al. (2004)"
+status: complete
+tier: 4
+source:
+  authors: ["Kadam, K. L.", "Rydholm, E. C.", "McMillan, J. D."]
+  year: 2004
+  title: "Development and Validation of a Kinetic Model for Enzymatic Saccharification of Lignocellulosic Biomass"
+  container: "Biotechnology Progress 20(3), 698-705"
+  doi: 10.1021/bp034316x
+  access: >
+    Figs. 4 to 7 and 9, pp. 702-703: the calculated curves, which are model output of the paper and not measurements.
+  licence: "numeric values read from the figures; no figure reproduced"
+acquisition:
+  method: digitised
+  resolution: "native one-bit figure images, 600 ppi, 2000 px wide"
+  operator: "Claude Opus 5.6 (assisted), scripts digitise_trace.py, digitise_segments.py and digitise_markers.py (not in the repository), scripted reads on the pixel image; no model value was used to place or choose a read"
+  date: 2026-12-24
+  estimated_error: "0.1 g/kg for Figs. 4 and 6 to 9, 0.15 g/kg for Fig. 5, half of that for cellobiose (right axis); line thickness 5 to 7 px, 1 px = 0.06 to 0.11 g/kg"
+conditions: >
+  10 % w/w dilute-acid pretreated corn stover solids (about 60 % cellulose), 45 mg protein/g cellulose, 45 C unless the run
+  name gives a temperature; run names give the added sugar in g/kg (glucose30, glucose50, xylose40, cellobiose30).
+notes: "Curve centre line traced column by column, bridging markers and dash gaps, and read at the sample times only: between them the paper joins the points with a smoothing line, nearly a chord from 54 to 122 h. The first two hours are hidden by markers and are not read. The 50 C curve runs within 0.5 g/kg of the 55 C curve and could not always be told from it; the 55 C curve is not read."
+columns:
+  - {name: figure, unit: "-", description: "figure number in the paper"}
+  - {name: run, unit: "-", description: "run"}
+  - {name: quantity, unit: "-", description: "glucose or cellobiose"}
+  - {name: time_h, unit: h, description: "time elapsed"}
+  - {name: value_g_per_kg, unit: g/kg, description: "concentration per kg of total mass"}
