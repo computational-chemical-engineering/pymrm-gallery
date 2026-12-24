@@ -23,6 +23,7 @@ paper:
   open_access: false
   checked: '2026-12-24'
 blocker: null
-notes: 'KIND OF PAGE: yes, waits for the maintainer. Table 9 returns to one unit in the last digit. Its Lax-Wendroff row is the zero density at the
-  fictitious points below zero size. Eq. 10 is first order for size-dependent growth, Eq. 11 second (the paper says the reverse). 2-D is not rebuilt.'
+notes: 'QUESTIONS A PUBLISHED RESULT: rule of card gallery-critical-pages. Table 9 returns to one unit in the last digit. Its Lax-Wendroff row comes from
+  one face, at zero size, with the zero density of the fictitious points. With cell means Eq. 10 is first order for size-dependent growth, Eq. 11 second
+  (this differs from pp. 2740 and 2741). 2-D is not rebuilt.'
 updated: '2026-12-24'
