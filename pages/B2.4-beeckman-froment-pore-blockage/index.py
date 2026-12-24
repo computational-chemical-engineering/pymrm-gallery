@@ -17,7 +17,7 @@
 # %% [markdown]
 # ---
 # title: "Beeckman and Froment (1979): pores blocked by coke, and when the activity curve does not show their open ends"
-# description: "Coke covers active sites and blocks pores. When the pore sizes are not known, 16 evenly spaced points of activity against coke content with an error of 0.02 in the activity usually do not tell one open end from two, and in a dead-end pore slow diffusion at a Thiele modulus of about 2 bends the start as much as a second open end does."
+# description: "Coke covers active sites and blocks pores. When the pore sizes are not known, 16 evenly spaced points of activity against coke content with an error of 0.02 in the activity usually do not tell one open end from two for the pore set printed by the authors, and in a dead-end pore with coke formed from the product slow diffusion at a Thiele modulus of about 2 bends the start as much as a second open end does."
 # categories: [sec:B, struct:S3, struct:S1, tier:T2, data:tier6, phase:gas-solid]
 # date: 2026-12-23
 # ---
@@ -27,11 +27,10 @@
 # **Catalog ID:** `B2.4` · **Structures:** `S3`, `S1` · **Tier:** T2
 #
 # **When the pore sizes are not known, 16 evenly spaced points of catalyst activity against coke content with an error
-# of 0.02 in the activity usually do not tell whether the pores that the coke blocks have one open end or two.** In the
-# model of Beeckman and Froment (1979) a covered site closes a narrow pore at once, but in a pore with two open
-# ends the sites behind it can still be reached from the other side. For the pores that the paper prints for a
-# chromia-alumina catalyst and coke of the same size, the curves for one and two open ends differ by 0.07 to 0.10 in
-# activity, also with the scale of the coke content free, but dead-end pores of other sizes, with their own scale, follow
+# of 0.02 in the activity usually do not tell whether the pores that the coke blocks have one open end or two, for the pore set that
+# Beeckman and Froment (1979) print for a chromia-alumina catalyst.** In their model a covered site closes a narrow pore at once, but in a pore with two open
+# ends the sites behind it can still be reached from the other side. For these pores and coke of the same size, the curves for one and
+# two open ends still differ by up to 0.07 to 0.10 in activity after the scale of the coke content is fitted, but dead-end pores of other sizes, with their own scale, follow
 # the curve for two open ends within about 0.013 to 0.029. A start that bends downwards is no proof either: in the
 # dead-end pore of their 1982 paper, with coke formed from the product, slow diffusion at a Thiele modulus of about 2,
 # higher than the constants printed there give, bends it as much as the second open end does in the printed pores.
@@ -112,7 +111,7 @@ def say(text, **v):
 # The paper itself judges pore structures by the shape of this curve (pp. 251 and 253, for networks of pores).
 # For independent pores it also says that telling one open end from two asks for "a degree of accuracy in the
 # experimentation which is not likely to be reached" (p. 250). For the same pores and the same coke size this page
-# finds a difference of 0.07 to 0.10 in activity, which an error of 0.02 does resolve; the distinction is lost
+# finds a difference of up to 0.07 to 0.10 in activity after fitting the coke scale, which an error of 0.02 does resolve; the distinction is lost
 # when the pore sizes are free.
 #
 # Two later papers of the same authors extend the model. The 1980 paper (Chem. Eng. Sci. 35, 805-815) lets the
@@ -710,7 +709,8 @@ print(f"run time (here {time.time() - T_START:.1f} s; " + ", ".join(f"{k} {v:.1f
 #   always the lower one, and a better imitation may exist.
 # - **Before planning an experiment**, take the coke contents `x` and the calculated activities `y` of your points: `best_power(y - nearest_convex(x, y), sd)` is an upper bound on the chance to see the bend
 #   with an error `sd`. `fit_power(y, pair_library(x), sd, np.random.default_rng(1))`, with `x` as coverage, simulates another question: whether dead-end pores of free
-#   sizes are rejected. That chance can be higher than this bound, because not every convex curve belongs to dead-end pores. Put points inside the bend: with long pores it is so close to the fresh state that evenly spaced points miss it.
+#   sizes are rejected. The library holds pairs of sizes from 1 to 13 sites, at most 4 apart, with a coke scale from 0.5 to 3.5. Check first that `np.abs(pair_library(x) - y).max(1).min()` is about
+#   the distance that `RivalSearch` finds; if it is larger, the test also rejects real dead-end pores, such as the printed set with one open end. That chance can be higher than this bound, because not every convex curve belongs to dead-end pores. Put points inside the bend: with long pores beside many sites that cannot be blocked it is so close to the fresh state that evenly spaced points miss it.
 # - **Before reading open ends from a curve, check diffusion.** For a first-order reaction, dead-end pores with 2 to 200 equally spaced sites start
 #   convex at a Thiele modulus of 0.9 for all three coking laws; at 1.5 some do not. For other kinetics compute it: `Pore82(...)` with `slice_table` and `Chain(...).start()`.
 # - **For coke whose rate depends on the concentration in the pore, use `Chain`** (run here with 12 sites, tried with 40 and 60) rather than an averaged covering rate.
