@@ -9487,8 +9487,8 @@ models:
       along both and a membrane that blocks sodium, rebuilt from the paper and its published corrections. The cell with
       NaTi2(PO4)3 loses more voltage than the one with Na0.44MnO2, mostly in the reaction at 51 A/m2 and full energy
       recovery, as the paper says. A tenfold faster reaction saves 9 % <!-- claim: table3_saved_NTP_pct --> of its energy with
-      1 mm electrodes, as the paper reports, and 28 % <!-- claim: thin_saved_pct --> with 0.5 mm in this model. With 1 mm more than half
-      of the reaction loss removed returns as ohmic drop and membrane potential, because the potential of NaTi2(PO4)3 is nearly flat
+      1 mm electrodes, as the paper reports, and 28 % <!-- claim: thin_saved_pct --> with 0.5 mm in this model. With 1 mm at 51 A/m2
+      more than half of the reaction loss removed returns as ohmic drop and membrane potential, because the potential of NaTi2(PO4)3 is nearly flat
       and a faster reaction narrows the moving zone of current.
     section: J
     status: planned
