@@ -1,18 +1,30 @@
+status: unclaimed
 id: J2.10
 section: J
-title: Granulation / Iveson–Litster regime map
-catalog_reference: Powder Technol. (1998)
-priority: P3
+title: "Iveson and Litster's granule growth regime map, tested on all 25 drum runs"
+catalog_reference: AIChE J 44 (1998)
+priority: P2
 tier: T2
-structures: S11
-status: unclaimed
+source_decision: 'DECIDED BY THE PLANNER 2026-12-24 FROM THE PAGE IMAGES (300 PPI). ORIGIN ON DISK, READ IN FULL (AICHE J 44(7)
+  1510-1518, PAGE = PDF + 1509). PRINTED: EQS 1-6, TABLES 1-3, DRUM, SPEED, BORDERS. ONLY DRAWN: YIELD STRESS (FIG. 5), GROWTH
+  CURVES (FIG. 6), MAP POINTS (FIGS. 7, 8), ALL DIGITISED BY THE PLANNER. NOT PRINTED: UNIT OF OMEGA, YIELD STRESS OF 60 UM, THE RUNS LEFT OUT
+  OF FIG. 7, INPUTS OF FIG. 8. CITED, NOT ON DISK: IVESON AND LITSTER 1998A, B, IVESON 1997 (THESIS), NEWITT AND CONWAY-JONES 1958,
+  CAPES AND DANCKWERTS 1965, LINKSON ET AL. 1973, HAWKYARD 1969, RUMPF 1962. NO POPULATION BALANCE: S11 REMOVED.'
+structures: []
 reference:
+  authors:
+  - Iveson, S. M.
+  - Litster, J. D.
+  year: 1998
+  title: 'Growth regime map for liquid-bound granules'
+  container: AIChE Journal 44(7) 1510-1518
   doi: 10.1002/aic.690440705
 paper:
   on_disk: /home/eajfpeters/papers/pymrm-gallery/Iveson1998-growth-regime-map-liquid-bound-granules-AIChEJ44-1510.pdf
   open_access: null
-  checked: '2026-07-31'
+  checked: '2026-12-24'
 blocker: null
-notes: null
-updated: '2026-11-19'
-doi_source: crossref-auto
+notes: 'The catalogue named Powder Technol. (1998); the map is in AIChE Journal (DOI on the document stamp). De = rho U^2/Y, without a factor 2.
+  Optional, would let De be recomputed for all points: Iveson and Litster 1998a, Liquid bound granule impact deformation and coefficient of
+  restitution, Powder Technol. ("in press" in this paper).'
+updated: '2026-12-24'
