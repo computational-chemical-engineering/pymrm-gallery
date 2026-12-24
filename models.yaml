@@ -7877,8 +7877,8 @@ models:
     title: "Reverse-flow reactor: how long may the half-cycle be?"
     description: >
       Matros and Bunimovich's 1996 review uses a relaxed model to explain how a reverse-flow bed traps the heat of a
-      lean exothermic reaction in the limit of very fast switching. This page solves that limit after correcting two
-      signs and one exponent, and then solves the switched bed itself with pymrm at cyclic steady state to measure how
+      lean exothermic reaction in the limit of very fast switching. This page solves that limit after correcting one
+      sign and one exponent, and then solves the switched bed itself with pymrm at cyclic steady state to measure how
       long a half-cycle may be before the trapped heat changes or is lost, and how the review's switching rules compare.
     section: I
     status: published

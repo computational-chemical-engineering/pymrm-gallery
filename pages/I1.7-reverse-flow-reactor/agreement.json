@@ -95,6 +95,50 @@
       "structural": true,
       "note": "the number of digitised temperature points in the data file; no model input moves it"
     },
+    "k2_lam_bound_s": {
+      "kind": "value",
+      "value": 0.10799136069114468,
+      "rtol": 1e-06
+    },
+    "k2_lam_curve3_s": {
+      "kind": "value",
+      "value": 0.10021598272138227,
+      "rtol": 1e-06
+    },
+    "k2_lam_curve2_s": {
+      "kind": "value",
+      "value": 0.10026664157098937,
+      "rtol": 1e-06
+    },
+    "k2_lam_printed_s": {
+      "kind": "exact",
+      "value": 0.166,
+      "structural": true,
+      "note": "the printed caption value read from the data file; no model input moves it"
+    },
+    "k2_flat_T_C": {
+      "kind": "exact",
+      "value": 511.8,
+      "structural": true,
+      "note": "a reading of the digitised curve 3 in the data file; no model input moves it"
+    },
+    "k2_flat_x_fig_pct": {
+      "kind": "exact",
+      "value": 92.8,
+      "structural": true,
+      "note": "a reading of the digitised curve 3 in the data file; no model input moves it"
+    },
+    "k2_xeq_flat_pct": {
+      "kind": "value",
+      "value": 78.46975359093105,
+      "rtol": 0.001
+    },
+    "k2_flat_exceeds_equilibrium": {
+      "kind": "exact",
+      "value": true,
+      "margin": 12.330246409068948,
+      "min_margin": 5.0
+    },
     "r3_scurve_gap_rel": {
       "kind": "bound",
       "value": 0.0008102012800550451,
@@ -246,26 +290,126 @@
       "value": 0.03434845139217199,
       "rtol": 0.1
     },
-    "r5_long_Hx": {
-      "kind": "value",
-      "value": 2.4055800338909674,
-      "rtol": 0.05557080845794403
-    },
-    "r5_long_Hext": {
-      "kind": "value",
-      "value": 2.8337789748811946,
-      "rtol": 0.02
-    },
-    "r5_long_inside_p24": {
-      "kind": "exact",
-      "value": false,
-      "margin": 0.6555800338909674,
-      "min_margin": 0.3
-    },
     "r5_long_p24_H": {
       "kind": "value",
       "value": 3.5,
       "rtol": 1e-06
+    },
+    "r5_long_Hx": {
+      "kind": "value",
+      "value": 2.6406307777631546,
+      "rtol": 0.04450655234566639
+    },
+    "r5_long_Hext": {
+      "kind": "value",
+      "value": 2.964156629144172,
+      "rtol": 0.02
+    },
+    "r5_long_rise_max_K": {
+      "kind": "value",
+      "value": 10.632803458915305,
+      "rtol": 0.02
+    },
+    "r5_long_rise_max_H": {
+      "kind": "value",
+      "value": 1.4126716797320666,
+      "rtol": 0.02
+    },
+    "r5_long_rise_band_H": {
+      "kind": "value",
+      "value": 0.680249827382771,
+      "rtol": 0.02
+    },
+    "k1_bed_s": {
+      "kind": "exact",
+      "value": 5.0,
+      "structural": true,
+      "note": "the bed length the page chooses for this study; no model input moves it"
+    },
+    "k1_lit": {
+      "kind": "exact",
+      "value": true,
+      "margin": 0.5430918901096913,
+      "min_margin": 0.2
+    },
+    "k1_multiplier": {
+      "kind": "value",
+      "value": 0.4333007777513621,
+      "rtol": 0.001
+    },
+    "k1_dTmax_K": {
+      "kind": "value",
+      "value": 3.1175032026453593,
+      "rtol": 0.001
+    },
+    "k1_rise_K": {
+      "kind": "value",
+      "value": 12.147076466204794,
+      "rtol": 0.001
+    },
+    "k1_short_H_s": {
+      "kind": "exact",
+      "value": 2.5,
+      "structural": true,
+      "note": "the half-cycle the page chooses for this study; no model input moves it"
+    },
+    "k1_rise_both_grids_over_10": {
+      "kind": "exact",
+      "value": true,
+      "margin": 2.147076466204794,
+      "min_margin": 1.0
+    },
+    "k3_TF_eq30_K": {
+      "kind": "value",
+      "value": 803.4880655429853,
+      "rtol": 1e-06
+    },
+    "k3_TF_eq33_K": {
+      "kind": "value",
+      "value": 795.8823886007082,
+      "rtol": 1e-06
+    },
+    "k3_H37_exact_eq30": {
+      "kind": "value",
+      "value": 1.0440715287957445,
+      "rtol": 1e-06
+    },
+    "k3_H37_eq36_eq30": {
+      "kind": "value",
+      "value": 1.7393337168352168,
+      "rtol": 1e-06
+    },
+    "k3_p19_eq30": {
+      "kind": "value",
+      "value": 3.584275842168137,
+      "rtol": 1e-06
+    },
+    "k3_H37_exact_eq33": {
+      "kind": "value",
+      "value": 1.0548566023045352,
+      "rtol": 1e-06
+    },
+    "k3_H37_eq36_eq33": {
+      "kind": "value",
+      "value": 1.757300725296814,
+      "rtol": 1e-06
+    },
+    "k3_p19_eq33": {
+      "kind": "value",
+      "value": 3.621300775199453,
+      "rtol": 1e-06
+    },
+    "chosen_feed_C": {
+      "kind": "exact",
+      "value": 200.0,
+      "structural": true,
+      "note": "the inlet temperature the page chooses; a chosen input, not a result"
+    },
+    "chosen_bed_s": {
+      "kind": "exact",
+      "value": 2.5,
+      "structural": true,
+      "note": "the bed space time the page chooses; a chosen input, not a result"
     },
     "v3_orders_inside": {
       "kind": "exact",
@@ -339,6 +483,21 @@
     ],
     "r5_p19_H": [
       "3.80"
+    ],
+    "chosen_feed_C": [
+      "200"
+    ],
+    "chosen_bed_s": [
+      "2.5"
+    ],
+    "k3_H37_exact_eq30": [
+      "1.04"
+    ],
+    "k3_H37_eq36_eq30": [
+      "1.74"
+    ],
+    "k1_bed_s": [
+      "5"
     ]
   },
   "breaks": {
@@ -352,6 +511,23 @@
     "v1_gap_max_rel": [
       "doubled relaxed reaction source (half_reaction False)",
       "Robin coefficient 1 at both ends (bc_average False)"
+    ],
+    "k2_lam_bound_s": [
+      "delta T_ad of 150 C in the slope estimates"
+    ],
+    "k2_lam_curve3_s": [
+      "delta T_ad of 150 C in the slope estimates",
+      "bed length 2.0 s in the symmetry of the slope estimate"
+    ],
+    "k2_lam_curve2_s": [
+      "delta T_ad of 150 C in the slope estimates",
+      "bed length 2.0 s in the symmetry of the slope estimate"
+    ],
+    "k2_xeq_flat_pct": [
+      "reverse activation energy of 170 kJ/mol in the flat-top equilibrium"
+    ],
+    "k2_flat_exceeds_equilibrium": [
+      "reverse activation energy of 170 kJ/mol in the flat-top equilibrium"
     ],
     "r2_eq22_residual_rel": [
       "lam in eq. 22 doubled (averaging factor lost)"
@@ -462,20 +638,65 @@
     "r5_37_with_36_over": [
       "eq. 37 with the exact fold (fold_from exact)"
     ],
+    "r5_long_p24_H": [
+      "the page's bed of 2.5 s instead of the long bed"
+    ],
+    "r5_ext_routes_gap": [
+      "bisection to a bracket of 0.05 in one route only"
+    ],
     "r5_long_Hx": [
       "the page's bed of 2.5 s instead of the long bed"
     ],
     "r5_long_Hext": [
       "the page's bed of 2.5 s instead of the long bed"
     ],
-    "r5_long_inside_p24": [
+    "r5_long_rise_max_K": [
       "the page's bed of 2.5 s instead of the long bed"
     ],
-    "r5_long_p24_H": [
+    "r5_long_rise_max_H": [
       "the page's bed of 2.5 s instead of the long bed"
     ],
-    "r5_ext_routes_gap": [
-      "bisection to a bracket of 0.05 in one route only"
+    "r5_long_rise_band_H": [
+      "band from the dTad move only"
+    ],
+    "k1_rise_K": [
+      "bed of 4 s instead of 5 s (half-cycle 2.5 s)"
+    ],
+    "k1_rise_both_grids_over_10": [
+      "bed of 4 s instead of 5 s (half-cycle 2.5 s)"
+    ],
+    "k1_lit": [
+      "bed of 4 s instead of 5 s (half-cycle 4 s)"
+    ],
+    "k1_multiplier": [
+      "bed of 6 s instead of 5 s (half-cycle 6 s)"
+    ],
+    "k1_dTmax_K": [
+      "bed of 6 s instead of 5 s (half-cycle 6 s)"
+    ],
+    "k3_TF_eq30_K": [
+      "conduction group 1 % high in eqs 30 and 33"
+    ],
+    "k3_TF_eq33_K": [
+      "conduction group 1 % high in eqs 30 and 33"
+    ],
+    "k3_H37_exact_eq30": [
+      "front temperature at the relaxed maximum instead of eqs 30 and 33"
+    ],
+    "k3_H37_eq36_eq30": [
+      "front temperature at the relaxed maximum instead of eqs 30 and 33"
+    ],
+    "k3_p19_eq30": [
+      "front temperature at the relaxed maximum instead of eqs 30 and 33"
+    ],
+    "k3_H37_exact_eq33": [
+      "front temperature at the relaxed maximum instead of eqs 30 and 33"
+    ],
+    "k3_H37_eq36_eq33": [
+      "front temperature at the relaxed maximum instead of eqs 30 and 33"
+    ],
+    "k3_p19_eq33": [
+      "front temperature at the relaxed maximum instead of eqs 30 and 33"
     ],
     "v3_orders_inside": [
       "time error of order sqrt(dt) (dt_defect 0.5)"
@@ -497,7 +718,7 @@
     ]
   },
   "rows": {
-    "defined": 25,
-    "recorded": 25
+    "defined": 33,
+    "recorded": 33
   }
 }
