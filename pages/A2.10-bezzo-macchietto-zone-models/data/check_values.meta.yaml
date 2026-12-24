@@ -1,0 +1,28 @@
+dataset_id: check-values
+title: "Independent check values for the page's functions (table arithmetic, chosen flow, tracer moments, zone models, reaction, zoning algorithm)"
+status: complete
+source:
+  authors: ["Bezzo, F.", "Macchietto, S."]
+  year: 2004
+  title: "A general methodology for hybrid multizonal/CFD models. Part II. Automatic zoning"
+  container: "Computers and Chemical Engineering 28, 513-525"
+  doi: 10.1016/j.compchemeng.2003.08.010
+  access: >
+    The T rows are arithmetic on the printed Tables 1 and 2 (pp. 520, 522) with the definitions of p. 517; the zone model is
+    Eqs. 5 to 7 (p. 519) and the zoning algorithm is on p. 515. The stream function, the dispersion coefficient and the reaction
+    are the page's own choices. The values are computed by a second route, not read from the paper.
+  licence: "computed values (no text, figure or page image reproduced)"
+acquisition:
+  method: computed by a second route, not by the page
+  resolution: "12 significant digits; each row's rtol is the agreement the page must reach"
+  operator: "Claude Opus 5.6 (assisted): the plan agent's script a210_check_values.py (numpy, scipy and decimal: rounding corners, closed-form flow, bilinear finite elements with Richardson extrapolation, explicit 5 x 5 zone network and reaction by DOP853, direct transcription of the zoning algorithm; no pymrm, no page code), 2026-12-24"
+  date: 2026-12-24
+  estimated_error: "none beyond floating point for the T, F and D rows; X rows: Richardson values of the grids 100 and 200, tolerances 1e-5 to 2e-3; Z rows that use the field: 5e-4"
+conditions: >
+  Rows T: the printed digits with all rounding corners. Rows F, X, Z, R: the chosen flow with C = 2.4 and D = 0.02 m2/s at
+  100, 200 and 300 s. Rows R: k tau = 1, 10 and 100, production to 300 s. Rows D: a 6 x 6 test field.
+notes: "183 rows; the script's output, unchanged."
+columns:
+  - {name: name, unit: "-", description: "quantity; units as in the row name and the equations"}
+  - {name: value, unit: "-", description: "value computed by the second route"}
+  - {name: rtol, unit: "-", description: "relative tolerance the page must meet"}

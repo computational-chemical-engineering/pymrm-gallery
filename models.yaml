@@ -1686,6 +1686,36 @@ models:
       simplifies is not printed in full, so its condition on the Schmidt number is quoted, not tested.
     related: [A2.1, A2.4, A2.8]
 
+  - id: A2.10
+    slug: bezzo-macchietto-zone-models
+    title: "Bezzo and Macchietto (2004): zone models from a flow field, and the error they are judged by"
+    description: >
+      Zone (compartment) models replace a computed flow field by well-mixed zones with the flows between them. The page
+      tests the printed results of Bezzo and Macchietto's mixing example against their own definitions: seven of the nine
+      errors in Table 1 are smaller than the difference of the printed standard deviations. The same columns give
+      what the lost spread does to the rate of a slow second-order reaction. On a two-dimensional flow chosen by the page,
+      pymrm solves the tracer, and the same checks are run on zone models of a known field: the difference of the standard
+      deviations is a floor of the error and not its size, and a zone model without dispersion between its zones does not
+      tend to the field when the zones are refined.
+    section: A
+    status: planned
+    tier: T2
+    priority: P3
+    structures: [S1, S6]
+    phases: [liquid]
+    reference:
+      authors: ["Bezzo, F.", "Macchietto, S."]
+      year: 2004
+      title: "A general methodology for hybrid multizonal/CFD models. Part II. Automatic zoning"
+      container: "Computers and Chemical Engineering 28, 513-525"
+      doi: 10.1016/j.compchemeng.2003.08.010
+    pymrm_api: [construct_convflux_upwind, construct_grad, construct_div, construct_coefficient_matrix, newton, checks.observed_orders, checks.check_jacobian]
+    data: {tier: 2, method: table, status: partial, note: "Tables 1 and 2 (the paper's own model results); two sections of the tracer field digitised from Figs. 5 and 6; the velocity field and the zone network are not printed"}
+    note: >
+      Read in full from the page images (300 ppi). The flow on which pymrm solves the tracer is the page's own choice,
+      not the paper's CFD solution. Part I of the paper (Bezzo, Macchietto and Pantelides) was not consulted.
+    related: [A2.1, A2.4, A2.8, A2.9]
+
   - id: A2.3
     slug: taylor-aris-dispersion
     title: "Taylor–Aris dispersion"
