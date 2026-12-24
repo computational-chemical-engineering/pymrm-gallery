@@ -54,6 +54,6 @@ agreement: >
   constants or this page's fit of three of them, rises by at most about a fifth from 0.7 to 1.5 mm at the paper's load and density. These are calculations compared with calculations. The values are printed on the page and checked by CI.
 
 caveats: >
-  The value of K_NO3, the thickness of the liquid layer, the transport equations and the fate of detached organisms are not printed and are CHOSEN. The refitted set is a fit of three constants, not a
+  The value of K_NO3, the thickness of the liquid layer (none here), the transport equations and the fate of detached organisms are not printed and are CHOSEN. The refitted set is a fit of three constants, not a
   statement about the authors' program: Table AIII prints other values and the anammox curve of Fig. 3b is still missed. The digitised points are results of the paper's
   program, not measurements. A liquid layer on a real film costs oxygen as well. The table of resolved films is computed beforehand by make_film_cases.py.
