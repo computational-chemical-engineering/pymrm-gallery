@@ -312,23 +312,136 @@
       "value": 3.552713678800501e-15,
       "max": 1e-10,
       "basis": "identity"
+    },
+    "k_ratio_13": {
+      "kind": "value",
+      "value": 1.2229088820559961,
+      "rtol": 0.0001
+    },
+    "reach_995_pct": {
+      "kind": "value",
+      "value": 95.6161346757726,
+      "rtol": 1e-08
+    },
+    "eq13_mass_exp": {
+      "kind": "value",
+      "value": 3.33967975440057,
+      "rtol": 1e-08
+    },
+    "eq13_mass_plain": {
+      "kind": "value",
+      "value": 1.8428823563197265,
+      "rtol": 1e-08
+    },
+    "off_abs": {
+      "kind": "exact",
+      "value": 3,
+      "margin": 0.0013162982256440985,
+      "min_margin": 0.001,
+      "note": "of 16 runs, Eq. 16 in Eq. 14, more than 0.055 in the conversion"
+    },
+    "lnk_rms_ratio": {
+      "kind": "bound",
+      "value": 1.2107032454219,
+      "min": 1.1,
+      "basis": "chosen",
+      "note": "rms of ln k, expansion over plain: the plain equation fits better"
+    },
+    "n_hot": {
+      "kind": "exact",
+      "value": 41,
+      "structural": true,
+      "note": "digitised points from 560 C up"
+    },
+    "pressure_room": {
+      "kind": "bound",
+      "value": 1.0882867827768392,
+      "min": 1.0,
+      "basis": "chosen",
+      "note": "printed pressure ratio over the spread of the plain constants on one Arrhenius line, DIGITISED"
+    },
+    "iso_exp_better": {
+      "kind": "exact",
+      "value": 6,
+      "margin": 0.0043718192322473315,
+      "min_margin": 0.001,
+      "note": "of 7 temperatures, one constant per temperature, DIGITISED"
+    },
+    "iso_660_ratio": {
+      "kind": "bound",
+      "value": 1.74832273416622,
+      "min": 1.2,
+      "basis": "chosen",
+      "note": "rms with over without expansion at 660 C: the plain equation fits better"
+    },
+    "iso_temkin_ratio": {
+      "kind": "bound",
+      "value": 0.9750416588717454,
+      "min": 0.9,
+      "max": 1.1,
+      "basis": "chosen",
+      "note": "Temkin-Pyzhev over first order with expansion, one constant per temperature from 560 C"
+    },
+    "circ_min": {
+      "kind": "bound",
+      "value": 1.3212280872806719,
+      "min": 1.25,
+      "max": 1.45,
+      "basis": "chosen",
+      "note": "least best common pressure of the synthetic data, bar"
+    },
+    "circ_max": {
+      "kind": "bound",
+      "value": 1.37716832887142,
+      "min": 1.25,
+      "max": 1.45,
+      "basis": "chosen",
+      "note": "greatest best common pressure of the synthetic data, bar"
+    },
+    "reuse_gap_5": {
+      "kind": "bound",
+      "value": 0.06288067847916423,
+      "max": 0.1,
+      "basis": "chosen",
+      "note": "sizing advice against the true mass at 5 bar, both equations"
+    },
+    "reuse_gap_05": {
+      "kind": "bound",
+      "value": 0.06288067847916423,
+      "max": 0.1,
+      "basis": "chosen",
+      "note": "sizing advice against the true mass at 0.5 bar, both equations"
+    },
+    "reuse_unscaled_5": {
+      "kind": "value",
+      "value": 3.6043050827724454,
+      "rtol": 0.0001
+    },
+    "gap_10_pts": {
+      "kind": "value",
+      "value": 1.1079281757267911,
+      "rtol": 0.0001
+    },
+    "x_pa_10_1200_gap": {
+      "kind": "bound",
+      "value": 8.687604062729282e-05,
+      "max": 0.001,
+      "basis": "chosen",
+      "note": "distance to equilibrium at 10 bar and 1200 1/h"
     }
   },
   "quoted": {
     "k_ratio": [
       "1.6"
     ],
-    "mass_mixed_80": [
-      "1.5"
-    ],
     "mass_mixed_995": [
       "1.8"
     ],
-    "mass_own_min": [
-      "between 0.84 and 1.16"
+    "reach_995_pct": [
+      "96"
     ],
-    "mass_own_max": [
-      "between 0.84 and 1.16"
+    "k_ratio_13": [
+      "1.2"
     ]
   },
   "breaks": {
@@ -443,38 +556,114 @@
       "no expansion in either equation",
       "E of Eq. 15 with k0 of Eq. 16"
     ],
+    "k_ratio_13": [
+      "expansion 0.05 instead of 1 in Table 3",
+      "expansion 0.5 instead of 1 (one mole gives 1.5)",
+      "plain equation with expansion 0.1",
+      "no expansion in either equation",
+      "E held at 40 kcal/mol in the fit with expansion only"
+    ],
+    "reach_995_pct": [
+      "expansion 0.05 instead of 1 in Table 3",
+      "expansion 0.5 instead of 1 (one mole gives 1.5)",
+      "plain equation with expansion 0.1",
+      "no expansion in either equation"
+    ],
+    "eq13_mass_exp": [
+      "k0 of Eq. 13 read as 3.693e11",
+      "expansion 0.05 instead of 1 in Table 3",
+      "expansion 0.5 instead of 1 (one mole gives 1.5)",
+      "no expansion in either equation"
+    ],
+    "eq13_mass_plain": [
+      "k0 of Eq. 13 read as 3.693e11",
+      "plain equation with expansion 0.1"
+    ],
+    "off_abs": [
+      "E of Eq. 15 with k0 of Eq. 16"
+    ],
+    "lnk_rms_ratio": [
+      "expansion 0.05 instead of 1 in Table 3",
+      "no expansion in either equation"
+    ],
+    "reuse_gap_5": [
+      "sizing advice without the pressure factor"
+    ],
+    "reuse_gap_05": [
+      "sizing advice without the pressure factor"
+    ],
+    "reuse_unscaled_5": [
+      "expansion 0.05 instead of 1 in Table 3",
+      "expansion 0.5 instead of 1 (one mole gives 1.5)",
+      "plain equation with expansion 0.1",
+      "no expansion in either equation"
+    ],
     "rms_plain_68": [
       "plain equation with expansion 0.1"
     ],
     "rms_exp_68": [
       "expansion 0.5 instead of 1 (one mole gives 1.5)",
-      "expansion 0.25 instead of 1 on the figures"
+      "expansion 0.25 instead of 1 on the figures",
+      "no expansion in either equation"
     ],
     "k_ratio_68": [
       "expansion 0.5 instead of 1 (one mole gives 1.5)",
       "expansion 0.25 instead of 1 on the figures",
-      "plain equation with expansion 0.1"
+      "plain equation with expansion 0.1",
+      "no expansion in either equation"
     ],
     "rms_ratio_68": [
-      "expansion 0.25 instead of 1 on the figures"
+      "expansion 0.25 instead of 1 on the figures",
+      "no expansion in either equation"
     ],
     "rms_ratio_84": [
-      "expansion 0.25 instead of 1 on the figures"
+      "expansion 0.25 instead of 1 on the figures",
+      "no expansion in either equation"
     ],
     "rms_ratio_85": [
       "expansion 0.5 instead of 1 (one mole gives 1.5)",
-      "expansion 0.25 instead of 1 on the figures"
+      "expansion 0.25 instead of 1 on the figures",
+      "no expansion in either equation"
     ],
     "iso_ratio": [
-      "expansion 0.25 instead of 1 on the figures"
+      "expansion 0.25 instead of 1 on the figures",
+      "no expansion in either equation"
     ],
     "order_rival": [
       "expansion 0.5 instead of 1 (one mole gives 1.5)",
       "expansion 0.25 instead of 1 on the figures",
+      "no expansion in either equation",
       "rival without expansion of order 1 instead of 1.5"
     ],
     "temkin_ratio": [
       "Temkin-Pyzhev rival with exponent 0.5"
+    ],
+    "n_hot": [],
+    "pressure_room": [
+      "pressure range cut at 1.1 bar"
+    ],
+    "iso_exp_better": [
+      "no expansion in either equation"
+    ],
+    "iso_660_ratio": [
+      "expansion 0.25 instead of 1 on the figures",
+      "no expansion in either equation"
+    ],
+    "iso_temkin_ratio": [
+      "expansion 0.5 instead of 1 (one mole gives 1.5)",
+      "expansion 0.25 instead of 1 on the figures",
+      "no expansion in either equation",
+      "Temkin-Pyzhev rival with exponent 0.5"
+    ],
+    "circ_min": [
+      "expansion 0.5 instead of 1 (one mole gives 1.5)",
+      "expansion 0.25 instead of 1 on the figures",
+      "no expansion in either equation"
+    ],
+    "circ_max": [
+      "expansion 0.5 instead of 1 (one mole gives 1.5)",
+      "expansion 0.25 instead of 1 on the figures",
+      "no expansion in either equation"
     ],
     "fall_520_low": [
       "reading error of 1 g h/mol in W/F"
@@ -535,6 +724,17 @@
     "xeq_400_10": [
       "K of 2 NH3 used for one NH3"
     ],
+    "gap_10_pts": [
+      "rate read per two NH3",
+      "kilomoles with pressures in bar",
+      "pre-exponential factor 1.5e8",
+      "beta = 0.5",
+      "K of 2 NH3 used for one NH3"
+    ],
+    "x_pa_10_1200_gap": [
+      "pre-exponential factor 1.5e8",
+      "beta = 0.5"
+    ],
     "order_exact": [
       "uniform faces in the bed",
       "inlet flow 0.99, finite volumes only",
@@ -556,7 +756,7 @@
     ]
   },
   "rows": {
-    "defined": 22,
-    "recorded": 22
+    "defined": 23,
+    "recorded": 23
   }
 }

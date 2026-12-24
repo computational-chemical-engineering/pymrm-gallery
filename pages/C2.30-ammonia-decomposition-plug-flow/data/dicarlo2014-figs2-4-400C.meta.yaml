@@ -14,7 +14,7 @@ acquisition:
   method: digitised
   resolution: "300 ppi page image; axes calibrated on grid lines"
   figure: "Figs. 2, 3 and 4, journal page 811, diamonds"
-  tool: "poppler pdftoppm; the planner's reading in the build notes (gallery-p-notes/c230_data/), not in the repository"
+  tool: "poppler pdftoppm; an independent reading made during planning, not in the repository"
   procedure: >
     Symbol centres read by eye; axis from the 99 and 100 %, 94 and 100 %, 80 and 100 % grid lines. Model values at these conditions
     were known in the same planning session, so the reading was not blind.

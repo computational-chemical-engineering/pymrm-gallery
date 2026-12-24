@@ -40,7 +40,7 @@ reference_textbook:
   note: "Eq. 21 on p. 103 is the plug-flow equation with a constant expansion factor."
 
 pymrm_min_version: "3.4.1"
-runtime_seconds: 6
+runtime_seconds: 7
 datasets:
   - chellappa2002-table3.csv
   - chellappa2002-figs1-4.csv
@@ -62,9 +62,9 @@ adds: >
 
 agreement: >
   The paper's own plain equation returns its calculated Table 3 within the printed rounding. Refits with and without the gas expansion describe the 16 measured
-  conversions equally well, with rate constants a factor 1.59 <!-- claim: k_ratio --> apart. The 2014 pre-exponential factor cannot be used as printed; read in kilomoles and pascal
-  it comes close to the paper's own model points, which is a possibility and not a correction.
+  conversions equally well, with rate constants a factor 1.59 <!-- claim: k_ratio --> apart for a first-order rate at an assumed 1 bar. The 2014 pre-exponential factor cannot be used as printed; read in kilomoles and pascal
+  it comes close to the paper's own model point for the run at 10 bar, which is a possibility and not a correction; the condition of the second model point is not printed.
 
 caveats: >
-  The pressure of each run of the 2002 paper is not printed and 1 bar is assumed in the fits. The results at low conversion rest on digitised
-  figures and hold for a first-order rate. The unit of the partial pressures in the 2014 paper is not printed.
+  The pressure of each run of the 2002 paper is not printed (only the range 0.96 to 2.0 bar) and 1 bar is assumed in the fits. The results at low conversion rest on digitised
+  figures and hold for a first-order rate at one pressure common to all runs. The unit of the partial pressures in the 2014 paper is not printed.

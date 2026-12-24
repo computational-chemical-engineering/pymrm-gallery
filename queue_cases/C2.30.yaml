@@ -33,7 +33,7 @@ paper:
   open_access: false
   checked: '2026-12-24'
 blocker: null
-notes: 'k0,app is printed as 1.5e-9 in four places (sign misprint); read as 1.5e9 kmol m-3 s-1 with pressures in Pa it comes within 1.5 points of the model points of its Fig. 5. Chellappa Eq. 14
+notes: 'k0,app is printed as 1.5e-9 in four places (sign misprint); read as 1.5e9 kmol m-3 s-1 with pressures in Pa it gives 87.8 % at 400 C and 10 bar, where the model point of its Fig. 5 stands at 86.7 %; the condition of the second model point off equilibrium is not printed. Chellappa Eq. 14
   has no gas expansion and no pressure. "All but one within 5 %" (p. 239) is 5 of 16 rows outside by Table 3. Structure S2 only (was S1+S2).
   Chellappa is NOT a Temkin-Pyzhev law with H2 inhibition, as the catalogue evidence says: it is first order in ammonia.'
 updated: '2026-12-24'

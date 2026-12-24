@@ -14,7 +14,7 @@ acquisition:
   method: digitised
   resolution: "300 ppi page image; 1 px is 0.0016 to 0.0019 in X, 0.013 to 0.10 g h/mol in W/F"
   figure: "Figs. 1, 2, 3 (p. 236) and 4 (p. 237)"
-  tool: "poppler pdftoppm; the planner's reading in the build notes (gallery-p-notes/c230_data/), not in the repository"
+  tool: "poppler pdftoppm; an independent reading made during planning, not in the repository"
   procedure: >
     Symbol centres read by eye on crops of the page images, linear axes calibrated on the frame corners and tick labels,
     before any rate law was evaluated on these points. The builder drew all 68 points back on the page images: every one lies on its symbol.

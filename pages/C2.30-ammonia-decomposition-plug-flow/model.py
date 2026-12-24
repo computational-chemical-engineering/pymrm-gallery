@@ -16,7 +16,7 @@ from functools import lru_cache
 import numpy as np
 from scipy.integrate import quad, solve_ivp
 from scipy.interpolate import CubicSpline
-from scipy.optimize import brentq, least_squares
+from scipy.optimize import brentq, least_squares, linprog
 from scipy.special import lambertw
 
 from pymrm import NumJac, construct_convflux_upwind, construct_div, newton
@@ -57,6 +57,12 @@ class Config:
     grid_power: float = 2.0              # bed faces at (j/n)**grid_power
     nu_h2: float = 1.5                   # H2 made per NH3 in the finite volumes
     feed: float = 1.0                    # inlet NH3 flow of the finite volumes
+    p_example: float = 1.3               # bar, an example pressure of the runs (not an estimate), CHOSEN
+    band: float = 0.005                  # added to the 0.05 of the absolute reading of "within 5 %"
+    p_true: tuple = (1.0, 1.5, 2.0)      # bar, pressures of the synthetic data of the circular test
+    p_order: float = 1.0                 # order of the synthetic rate in the pressure
+    reuse_exponent: float = 1.0          # exponent of (runs pressure)/(new pressure) in the sizing advice
+    reuse_conversion: float = 0.95       # conversion of the sizing case
 
 
 C0 = Config()
@@ -173,6 +179,84 @@ def fit_isotherms(runs, inverse):
     return res
 
 
+def fit_lnk(runs, eps):
+    """Arrhenius line through ln k of each run, k = group(X, eps)/(W/F): returns k at 620 C and the rms of ln k."""
+    t, w, x = (np.asarray(v, dtype=float) for v in runs)
+    inv = 1 / (t + T_ZERO)
+    line = np.polyfit(inv, np.log(group(x, eps) / w), 1)
+    return float(np.exp(np.polyval(line, 1 / (BASE_C + T_ZERO)))), rms(np.log(group(x, eps) / w) - np.polyval(line, inv))
+
+
+def fit_weighted(runs, eps):
+    """Least squares in X weighted by 1/(1 - X), which counts the ammonia left: k at 620 C and the weighted rms."""
+    t, w, x = (np.asarray(v, dtype=float) for v in runs)
+    slope = 1e3 / R_CAL * (1 / (t + T_ZERO) - 1 / (BASE_C + T_ZERO))
+    s = least_squares(lambda q: (conversion_of_group(np.exp(q[0] - q[1] * slope) * w, eps) - x) / (1 - x), [0.0, 48.0],
+                      xtol=1e-15, ftol=1e-15, gtol=1e-15)
+    if not s.success:
+        raise RuntimeError(s.message)
+    return float(np.exp(s.x[0])), rms(s.fun)
+
+
+def arrhenius_spread(runs, eps):
+    """Smallest factor between the largest and smallest k/k_Arrhenius over a free Arrhenius line (Chebyshev fit of ln k).
+
+    ``k = group(X, eps)/(W/F)`` of each run. With a pressure of its own for each run, a first-order equation meets every
+    run when this factor does not exceed the ratio of the highest to the lowest pressure allowed.
+    """
+    t, w, x = (np.asarray(v, dtype=float) for v in runs)
+    lk, iv = np.log(group(x, eps) / w), 1e3 / (t + T_ZERO)
+    a_ub = np.vstack([np.column_stack([np.ones_like(iv), iv, np.ones_like(iv), np.zeros_like(iv)]),
+                      np.column_stack([-np.ones_like(iv), -iv, np.zeros_like(iv), -np.ones_like(iv)])])
+    s = linprog([0, 0, -1, 1], A_ub=a_ub, b_ub=np.concatenate([lk, -lk]), bounds=[(None, None)] * 4, method="highs")
+    if not s.success:
+        raise RuntimeError(s.message)
+    return float(np.exp(s.fun))
+
+
+def isotherm_scores(runs, cfg):
+    """rms of one constant per temperature, for each temperature: ``{T: (plain, with expansion)}``."""
+    out = {}
+    for tc in np.unique(runs[0]):
+        sel = tuple(v[runs[0] == tc] for v in runs)
+        out[float(tc)] = (rms(fit_isotherms(sel, first_order(cfg.eps_plain))), rms(fit_isotherms(sel, first_order(cfg.eps))))
+    return out
+
+
+def circular_pressure(runs, constant, p_true, cfg):
+    """Best common pressure for a plain-equation fit scored with the expansion, on data made with the expansion.
+
+    The data are ``X = conversion_of_group(p_true**p_order * k * W/F, eps)`` with ``k`` the printed constant; the plain
+    equation is fitted to them and then scored in the equation with expansion at one pressure for all points.
+    """
+    t, w, _ = runs
+    x = conversion_of_group(p_true ** cfg.p_order * arrhenius(constant, t) * w, cfg.eps)
+    f = fit((t, w, x), first_order(cfg.eps_plain))
+    e_cal = f["E"] * 1e3
+    return best_pressure((t, w, x), (f["k620"] * np.exp(e_cal / R_CAL / (BASE_C + T_ZERO)), e_cal), cfg.eps)
+
+
+def reuse_case(cfg):
+    """Sizing advice for another pressure, tried on synthetic runs (first order with expansion, pressure of the runs ``p_example``).
+
+    The constants are fitted to 16 conversions from 0.82 to 0.995, then the catalyst for ``reuse_conversion`` at another
+    pressure is the fitted-equation mass times ``(p_example/p_new)**reuse_exponent``. Returns the sizes over the true
+    size for each equation and pressure, and the same without the pressure factor.
+    """
+    x = np.linspace(0.82, 0.995, 16)
+    w = group(x, cfg.eps) / cfg.p_example                  # k = 1 mol/(g h bar)
+    k_plain = least_squares(lambda q: conversion_of_group(np.exp(q[0]) * w, cfg.eps_plain) - x, [0.0], xtol=1e-15, ftol=1e-15).x
+    k_full = least_squares(lambda q: conversion_of_group(np.exp(q[0]) * w, cfg.eps) - x, [0.0], xtol=1e-15, ftol=1e-15).x
+    fitted = {"plain": (cfg.eps_plain, float(np.exp(k_plain[0]))), "with expansion": (cfg.eps, float(np.exp(k_full[0])))}
+    out = {}
+    for p_new in (5.0, 0.5):
+        true = group(cfg.reuse_conversion, cfg.eps) / p_new
+        for name, (e, k) in fitted.items():
+            mass = group(cfg.reuse_conversion, e) / k
+            out[(name, p_new)] = (mass * (cfg.p_example / p_new) ** cfg.reuse_exponent / true, mass / true)
+    return out
+
+
 @lru_cache(maxsize=None)
 def tabulated(rate_kind, exponent, eps):
     """Inverse of ``u = int dX / r`` at 1 bar for an irreversible law without a closed form.
@@ -250,6 +334,7 @@ def study_table3(cfg, data):
     k = arrhenius(cfg.eq16, t)
     own = conversion_of_group(k * w, cfg.eps_plain)
     out["off_own"], out["off_own_margin"], out["rms_own"] = off(own), near(own), rms(own - x)
+    own_x = own
     for p, tag in zip(cfg.pressures, ("p1", "p2", "p3")):
         y = conversion_of_group(p * k * w, cfg.eps)
         out[f"off_{tag}"], out[f"off_{tag}_margin"], out[f"rms_{tag}"] = off(y), near(y), rms(y - x)
@@ -272,6 +357,21 @@ def study_table3(cfg, data):
     more = data["figures"].query("T_C == 600 and X > 0.8")
     plus = tuple(np.concatenate([v, more[c].to_numpy(float)]) for v, c in zip(runs, ("T_C", "W_F", "X")))
     out["k_ratio_19"] = fit(plus, first_order(cfg.eps))["k620"] / fit(plus, first_order(cfg.eps_plain))["k620"]
+    out["k_ratio_13"] = out["k_ratio"] / cfg.p_example
+    out["reach_995_pct"] = float(100 * conversion_of_group(group(0.995, cfg.eps_plain), cfg.eps))
+    k650 = arrhenius(cfg.eq13, 650.0)
+    out["eq13_mass_exp"], out["eq13_mass_plain"] = float(group(0.995, cfg.eps) / k650), float(group(0.995, cfg.eps_plain) / k650)
+    dev = np.abs(own_x - x)
+    out["off_abs"], out["off_abs_margin"] = int(np.sum(dev > cfg.limit + cfg.band)), float(np.min(np.abs(dev - cfg.limit - cfg.band)))
+    lnk_plain, lnk_exp = fit_lnk(runs, cfg.eps_plain), fit_lnk(runs, cfg.eps)
+    out |= {"lnk_k_ratio": lnk_exp[0] / lnk_plain[0], "lnk_rms_plain": lnk_plain[1], "lnk_rms_exp": lnk_exp[1], "lnk_rms_ratio": lnk_exp[1] / lnk_plain[1]}
+    w_plain, w_exp = fit_weighted(runs, cfg.eps_plain), fit_weighted(runs, cfg.eps)
+    out |= {"w_k_ratio": w_exp[0] / w_plain[0], "w_rms_plain": w_plain[1], "w_rms_exp": w_exp[1]}
+    reuse = reuse_case(cfg)
+    out["reuse"] = reuse
+    out["reuse_gap_5"] = max(abs(reuse[(n, 5.0)][0] - 1) for n in ("plain", "with expansion"))
+    out["reuse_gap_05"] = max(abs(reuse[(n, 0.5)][0] - 1) for n in ("plain", "with expansion"))
+    out["reuse_unscaled_5"] = reuse[("plain", 5.0)][1]
     return out
 
 
@@ -291,6 +391,18 @@ def study_figures(cfg, data):
     out["iso_plain"] = rms(fit_isotherms(hot, first_order(cfg.eps_plain)))
     out["iso_exp"] = rms(fit_isotherms(hot, first_order(cfg.eps)))
     out["iso_ratio"] = out["iso_exp"] / out["iso_plain"]
+    out["iso_temkin"] = rms(fit_isotherms(hot, tabulated("temkin", cfg.beta_plain, cfg.eps)))
+    out["iso_temkin_ratio"] = out["iso_temkin"] / out["iso_exp"]
+    out["n_hot"] = int(hot[0].size)
+    out["pressure_room"] = (cfg.p_range[1] / cfg.p_range[0]) / arrhenius_spread(hot, cfg.eps_plain)
+    per_t = isotherm_scores(runs, cfg)
+    out["iso_each"] = per_t
+    out["iso_exp_better"] = int(sum(e < p for p, e in per_t.values()))
+    out["iso_exp_better_margin"] = float(min(abs(e - p) for p, e in per_t.values()))
+    out["iso_660_ratio"] = per_t[660.0][1] / per_t[660.0][0]
+    circ = [circular_pressure(runs, cfg.eq16, p, cfg) for p in cfg.p_true]
+    out["circ_all"] = circ
+    out["circ_min"], out["circ_max"] = min(circ), max(circ)
     out["rms_order"] = fit(runs, tabulated("power", cfg.order_plain, 0.0))["rms"]
     out["order_rival"] = out["rms_order"] / out["rms_exp_68"]
     out["rms_temkin_exp"] = fit(runs, tabulated("temkin", 0.27, 1.0))["rms"]
@@ -419,6 +531,9 @@ def study_ruthenium(cfg, _data=None):
     out["xeq_400_10"] = law[10.0].x_eq
     out["factor_10"] = law[10.0].needed(cfg.fig5[0]) * load / k
     out["factor_5"] = law[5.0].needed(cfg.fig5[1]) * load / k
+    out["gap_10_pts"] = 100 * (out["x_pa_10"] - cfg.fig5[0])
+    out["x_pa_10_1200"] = law[10.0].conversion(unit * k / load * 2400.0 / 1200.0)
+    out["x_pa_10_1200_gap"] = law[10.0].x_eq - out["x_pa_10_1200"]
     out["pa_gap"] = max(abs(out["x_pa_10"] - cfg.fig5[0]), abs(out["x_pa_5"] - cfg.fig5[1]))
     mole, basis, second = (1, 1e3, 2, 2e3), (1, 980, 0.6, 9.8e5), (1, 1 / 60, 1 / 3600)
     bars = (1, 1 / 1.01325, 1e2, cfg.pa_per_bar, 0.1, 750.06)
