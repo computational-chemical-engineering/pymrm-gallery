@@ -518,6 +518,56 @@
       "value": 16.728982262382576,
       "rtol": 0.01
     },
+    "design_07": {
+      "kind": "value",
+      "value": 0.4826434,
+      "rtol": 0.01
+    },
+    "design_15": {
+      "kind": "value",
+      "value": 0.5901179,
+      "rtol": 0.01
+    },
+    "high_07": {
+      "kind": "value",
+      "value": 0.6580717,
+      "rtol": 0.01
+    },
+    "high_15": {
+      "kind": "value",
+      "value": 1.170895,
+      "rtol": 0.01
+    },
+    "high_ratio": {
+      "kind": "value",
+      "value": 1.7792818016638612,
+      "rtol": 0.01
+    },
+    "high_15_refitted": {
+      "kind": "value",
+      "value": 1.452522,
+      "rtol": 0.01
+    },
+    "high_ratio_refitted": {
+      "kind": "value",
+      "value": 2.48793178665396,
+      "rtol": 0.01
+    },
+    "high_N_07": {
+      "kind": "value",
+      "value": 30.9980375,
+      "rtol": 0.01
+    },
+    "high_N_15": {
+      "kind": "value",
+      "value": 46.4707,
+      "rtol": 0.01
+    },
+    "high_share": {
+      "kind": "value",
+      "value": 0.15708585220592186,
+      "rtol": 0.01
+    },
     "density_half": {
       "kind": "value",
       "value": 1.4669048882758025,
@@ -1004,6 +1054,36 @@
     "design_layer60_refitted": [
       "the paper's grid where the film is resolved",
       "the two sets of constants exchanged"
+    ],
+    "design_07": [
+      "the paper's grid where the film is resolved"
+    ],
+    "design_15": [
+      "the paper's grid where the film is resolved"
+    ],
+    "high_07": [
+      "the paper's grid where the film is resolved"
+    ],
+    "high_15": [
+      "the paper's grid where the film is resolved"
+    ],
+    "high_15_refitted": [
+      "the paper's grid where the film is resolved"
+    ],
+    "high_ratio": [
+      "the paper's grid where the film is resolved"
+    ],
+    "high_ratio_refitted": [
+      "the paper's grid where the film is resolved"
+    ],
+    "high_N_07": [
+      "the paper's grid where the film is resolved"
+    ],
+    "high_N_15": [
+      "the paper's grid where the film is resolved"
+    ],
+    "high_share": [
+      "the paper's grid where the film is resolved"
     ],
     "settle_printed": [
       "the paper's grid where the film is resolved"

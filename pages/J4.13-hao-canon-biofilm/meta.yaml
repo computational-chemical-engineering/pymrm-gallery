@@ -26,7 +26,7 @@ reference:
     choice. No PDF and no page image is stored in the repository.
 
 pymrm_min_version: "3.4.1"
-runtime_seconds: 160
+runtime_seconds: 175
 datasets:
   - hao-2002-parameters.csv
   - hao-2002-do-scans.csv
@@ -51,7 +51,7 @@ adds: >
 
 agreement: >
   On the paper's ten points the model returns the best oxygen level of Fig. 6 within a tenth at the four thicknesses. On a resolved film the level is lower and, with the printed
-  constants or this page's fit of three of them, rises by at most about a fifth from 0.7 to 1.5 mm at the paper's load and density. These are calculations compared with calculations. The values are printed on the page and checked by CI.
+  constants or this page's fit of three of them, rises by at most about a fifth from 0.7 to 1.5 mm at the paper's standard load (1.23 g N/(m2 d)) and density. These are calculations compared with calculations. The values are printed on the page and checked by CI.
 
 caveats: >
   The value of K_NO3, the thickness of the liquid layer (none here), the transport equations and the fate of detached organisms are not printed and are CHOSEN. The refitted set is a fit of three constants, not a

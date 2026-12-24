@@ -216,6 +216,14 @@ random draw,printed,K_O2_NO=0.729; K_NO3=0.343; b_AN=0.00106; b_NH=0.0525; b_NO=
 random draw,printed,K_O2_NO=0.729; K_NO3=0.343; b_AN=0.00106; b_NH=0.0525; b_NO=0.0243; mu_AN=0.0516; K_O2_AN=0.00982; K_NO2_AN=0.0122; K_NO2_NO=0.676; K_O2_NH=0.348; growth_NO=K_O2_NO; bulk=True,1.5,thin,50,50,11.8,2000,optimum,0.4221568,3.13044,2.170793,4.682833,69.29427,1.796707,0.3148988
 random draw,printed,K_O2_NO=1.1; K_NO3=1.63; b_AN=0.0024; b_NH=0.128; b_NO=0.0627; mu_AN=0.0826; K_O2_AN=0.0657; K_NO2_AN=0.0201; K_NO2_NO=0.33; K_O2_NH=0.958; growth_NO=K_O2_NO; bulk=True,0.7,thin,50,50,38.3,2000,optimum,1.023353,2.530198,1.240564,4.654562,70.91698,1.899534,0.6811486
 random draw,printed,K_O2_NO=1.1; K_NO3=1.63; b_AN=0.0024; b_NH=0.128; b_NO=0.0627; mu_AN=0.0826; K_O2_AN=0.0657; K_NO2_AN=0.0201; K_NO2_NO=0.33; K_O2_NH=0.958; growth_NO=K_O2_NO; bulk=True,1.5,thin,50,50,38.3,2000,optimum,0.9937509,2.517936,1.20925,4.617438,71.03716,1.910804,0.6495166
+thickness at a high load,printed,none,0.7,thin,100,81,0,2000,optimum,0.4826434,15.81798,4.550182,3.691411,55.37171,2.65471,0.4745988
+thickness at a high load,printed,none,1.5,thin,100,81,0,2000,optimum,0.5901179,7.986983,6.614965,4.070417,60.74403,3.054484,0.5808619
+thickness at a high load,printed,none,1.5,thin,100,200,0,2000,optimum,1.176163,26.90919,12.5598,2.543357,37.51277,6.414206,1.156726
+thickness at a high load,printed,none,1.5,thin,200,200,0,2000,optimum,1.170895,27.30703,12.52465,2.520819,37.17656,6.371736,1.161241
+thickness at a high load,refitted,none,0.7,thin,100,81,0,2000,optimum,0.3987614,19.83045,5.417592,3.3498,50.96177,2.584368,0.3909299
+thickness at a high load,refitted,none,1.5,thin,100,81,0,2000,optimum,0.5853584,5.784923,6.554621,4.136939,63.04721,3.215093,0.5756156
+thickness at a high load,refitted,none,1.5,thin,100,200,0,2000,optimum,1.505242,15.32775,16.33023,3.008654,44.81967,7.946308,1.481162
+thickness at a high load,refitted,none,1.5,thin,200,200,0,2000,optimum,1.452522,16.85765,16.08069,2.931738,43.6318,7.77182,1.440747
 scheme,printed,none,0.7,three-point,8,50,0,2000,optimum,0.478823,4.27924,2.338359,4.197075,68.62498,1.904827,0.09638263
 scheme,printed,none,1.5,three-point,8,50,0,2000,optimum,0.9396616,2.692018,2.213748,3.895221,70.76291,2.006751,0.08143124
 scheme,printed,none,0.7,points,10,50,0,2000,optimum,0.1965201,4.219867,2.445359,4.386523,68.34704,1.98059,0.1965117

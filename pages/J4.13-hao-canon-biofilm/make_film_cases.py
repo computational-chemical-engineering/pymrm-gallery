@@ -64,6 +64,8 @@ def cases():
     R += [row("layer grows with film", "printed", L, layer=round(L * 1e3 / 16 / 0.75, 1), hi=2.4) for L in (0.7, 1.5)]
     for text, d in draws():
         R += [dict(row("random draw", "printed", L, change=text, n=50, layer=d, hi=3.2), lo=0.05) for L in (0.7, 1.5)]
+    for s in both:
+        R += [row("thickness at a high load", s, L, Q=81.0, hi=2.4) for L in (0.7, 1.5)] + [row("thickness at a high load", s, 1.5, Q=200.0, n=n, hi=2.4) for n in (100, 200)]
     return R
 
 

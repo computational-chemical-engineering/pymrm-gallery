@@ -17,7 +17,7 @@
 # %% [markdown]
 # ---
 # title: "Hao, Heijnen and van Loosdrecht (2002): an anammox film, and the grid behind its best oxygen level"
-# description: "A biofilm that turns ammonium into nitrogen gas, rebuilt from the printed rates and constants. The calculated oxygen level of highest nitrogen removal doubles from 0.7 to 1.5 mm of film on the paper's ten grid points. With the film surface resolved it rises by at most about a fifth, at the paper's load and density, with the printed constants or this page's fit of three of them."
+# description: "A biofilm that turns ammonium into nitrogen gas, rebuilt from the printed rates and constants. The calculated oxygen level of highest nitrogen removal doubles from 0.7 to 1.5 mm of film on the paper's ten grid points. With the film surface resolved it rises by at most about a fifth, at the paper's standard load (1.23 g N per m2 of film per day) and density, with the printed constants or this page's fit of three of them."
 # categories: [sec:J, struct:S4, struct:S5, struct:S7, tier:T1, data:tier6]
 # date: 2026-12-24
 # ---
@@ -30,7 +30,7 @@
 # water is neither too low nor too high. Hao, Heijnen and van Loosdrecht (2002) calculated that the oxygen level with the highest
 # nitrogen removal rises from 0.6 to 1.2 g/m3 when the film grows from 0.7 to 1.5 mm. **Rebuilt here from the printed rates and
 # constants, most of that rise comes from the ten grid points of the calculation: with small grid cells at the film surface, at the
-# paper's load and density and without a liquid layer on the film, the best level lies between 0.3 and 0.4 g/m3 for both films.** On
+# paper's standard density and load (1.23 g N per m2 of film per day) and without a liquid layer on the film, the best level lies between 0.3 and 0.4 g/m3 for both films.** On
 # ten points oxygen has to diffuse through half a grid cell before any organism in the film can use it, and this loss grows with the
 # thickness. This tests a calculation and gives no set point for a plant: before you use such a level, refine the grid at the film
 # surface and include the stagnant liquid layer, which raises the level and which the paper draws (Fig. 1) without a thickness.
@@ -240,7 +240,7 @@ say("The curves of Fig. 3a and 3b are straight between points. A polyline with i
 # of film and liquid together, with an exact Jacobian. A step that fails (a singular matrix included) is repeated at a third of its size.
 #
 # **The surface flux.** With a Dirichlet value at the surface, `construct_grad` uses the surface value and the last *two* cells, a
-# second-order rule. The paper's scheme is the two-point rule over half a cell (section R2). So the operator is
+# second-order rule. The scheme that follows the paper's figures is the two-point rule over half a cell (section R2). So the operator is
 # closed at the surface and the conductance $\theta D/(h/2)$ is placed between the last cell and the liquid. A liquid layer adds
 # its resistance in series there.
 #
@@ -552,7 +552,7 @@ say("**The cause.** By Eq. 1 the best DO on 8 cells is the oxygen in the outermo
     "over half a cell, which grows with the thickness. In the resolved films of 0.7 and 1.5 mm half of the oxygen is used within <<u:.0f>> µm of the surface; the half cell is <<c:.0f>> and <<d:.0f>> µm. Dividing only the outermost cell, with the other seven unchanged, "
     "leaves <<e:.0f>> % of the rise (printed constants); with the refitted ones the level then falls with thickness.", u=np.ceil(D["half_used_um"]), c=0.7e3 / 16, d=1.5e3 / 16, e=100 * D["split_rise_printed"])
 assert D["split_rise_refitted"] < 0  # the sentence above says that the refitted level falls
-say("The paper finds that \"a biofilm thicker than 0.7 mm doesn't further increase the modelled nitrogen removal\" (p. 273). The resolved films agree: <<rem_best_07:.0f>> % at 0.7 mm and <<rem_best_15:.0f>> % at 1.5 mm, "
+say("The paper finds that \"a biofilm thicker than 0.7 mm doesn't further increase the modelled nitrogen removal\" (p. 273). At this load, 1.23 g N/(m2 d), the resolved films agree: <<rem_best_07:.0f>> % at 0.7 mm and <<rem_best_15:.0f>> % at 1.5 mm, "
     "each at its best level (printed constants, 200 cells).")
 
 # %% [markdown]
@@ -618,6 +618,21 @@ for s in SETS:
 say("From 25 to 200 m3/d the resolved level rises by a factor <<load_ratio_printed:.1f>> (printed) and <<load_ratio_refitted:.1f>> (refitted); the rise in g/m3 is <<a:.0f>> % and <<b:.0f>> % of that on 8 cells. Fig. 8 was not used in the fit: on 8 cells the refitted set follows its four "
     "levels within <<c:.0f>> % and the nitrogen removal within <<fig8_N_gap_refitted:.1f>> points, the printed set within <<d:.0f>> % and <<fig8_N_gap_printed:.1f>> points.", a=100 * D["load_rise_printed"], b=100 * D["load_rise_refitted"],
     c=np.ceil(100 * D["fig8_gap_refitted"]), d=np.ceil(100 * D["fig8_gap_printed"]))
+# thickness at two higher loads: the design load (81 m3/d) and the highest of Fig. 8 (200 m3/d)
+HIGH = "thickness at a high load"
+high8 = {(s, L, Q): M.optimum(replace(SETS[s], L=L * 1e-3, Q=Q), E8, hi=hi) for s, L, Q, hi in
+         (("printed", 0.7, 81.0, 3.2), ("printed", 1.5, 81.0, 3.2), ("printed", 1.5, 200.0, 6.0), ("refitted", 1.5, 200.0, 6.0))}
+D["design_07"], D["design_15"] = (pick(HIGH, "printed", L, Q_m3_d=81.0) for L in (0.7, 1.5))
+D["high_07"], D["high_15"] = bestR("printed", 200), pick(HIGH, "printed", 1.5, Q_m3_d=200.0, n=200)
+D["high_15_refitted"] = pick(HIGH, "refitted", 1.5, Q_m3_d=200.0, n=200)
+D["high_ratio"], D["high_ratio_refitted"] = D["high_15"] / D["high_07"], D["high_15_refitted"] / bestR("refitted", 200)
+D["high_N_07"], D["high_N_15"] = bestR("printed", 200, "N2") / P0.NH4_in * 100, pick(HIGH, "printed", 1.5, "N2", Q_m3_d=200.0, n=200) / P0.NH4_in * 100
+D["high_share"] = max((D["design_15"] - D["design_07"]) / (high8["printed", 1.5, 81.0]["DO"] - high8["printed", 0.7, 81.0]["DO"]),
+                      (D["high_15"] - D["high_07"]) / (high8["printed", 1.5, 200.0]["DO"] - best8("printed", 200)["DO"]))
+say("**Thickness at a higher load.** Where the film of 0.7 mm is too thin for its load, the best level rises with thickness on the resolved grid as well: from <<design_07:.2f>> to <<design_15:.2f>> g/m3 between 0.7 and 1.5 mm at the design load of 2 g N/(m2 d), and from "
+    "<<high_07:.2f>> to <<high_15:.2f>> g/m3 at 4.94 g N/(m2 d), the highest load of Fig. 8 (printed constants, no liquid layer; refitted at 4.94: <<a:.2f>> to about <<high_15_refitted:.1f>>, a factor <<high_ratio_refitted:.1f>>; the second level is <<high_15_refitted:.2f>> g/m3 on 200 cells and <<g:.2f>> on 100). The thick film then also removes more nitrogen, <<high_N_15:.0f>> % against <<high_N_07:.0f>> % at 4.94. "
+    "The paper infers this for the removal: \"a higher ammonium surface load needs a thicker biofilm to achieve the maximum nitrogen removal\" (p. 273). On 8 cells the levels are <<b:.2f>> and <<c:.2f>> g/m3 at the design load and <<d:.2f>> and <<e:.2f>> at the highest, "
+    "so with the printed constants at most <<f:.0f>> % of that rise is left on the resolved grid.", a=bestR("refitted", 200), g=pick(HIGH, "refitted", 1.5, Q_m3_d=200.0, n=100), b=high8["printed", 0.7, 81.0]["DO"], c=high8["printed", 1.5, 81.0]["DO"], d=best8("printed", 200)["DO"], e=high8["printed", 1.5, 200.0]["DO"], f=np.ceil(100 * D["high_share"]))
 
 # %% [markdown]
 # ### R6. What else could make the rise: other constants, and a liquid layer
@@ -662,8 +677,8 @@ D["not_steady"] = abs(pick("curve", "printed", 1.5, "N2", DO_g_m3=0.36) / pick("
 D["heavy8"] = M.optimum(replace(P0, rho=100000.0), E8, hi=2.4, xatol=2e-4)["DO"] / O8["printed", "L0.7"]["DO"] - 1
 D["heavy_resolved"] = pick("density", "printed", 0.7, change="rho=100000.0") / pick("thickness", "printed", 0.7, n=100) - 1
 say("**Constants.** With the two sets and seven single changes the resolved ratio is <<read_min:.2f>> to <<read_max:.2f>>. Time (20,000 d) and start (four films of nearly one kind) are in the table. Thickness matters again where the 0.7 mm film is too thin for the load: at half the density the ratio "
-    "is <<density_half:.2f>> (printed), and that film makes <<density_half_N2:.0f>> g N/m3 of N2 where the paper has 70. Of <<n:d>> random draws of eleven inputs, the bulk reaction and a layer up to 40 µm, <<draws:d>> have an optimum at both thicknesses (scanned from 0.05 g/m3); the largest ratio is <<draw_max:.2f>>, "
-    "in a draw with <<draw_N2_of_max:.0f>> g N/m3 at 0.7 mm. In none of these cases (the two sets, the seven single changes, these draws, and the changes of time, start and density) does the resolved ratio reach the 2.0 of Fig. 6.", n=n_draws)
+    "is <<density_half:.2f>> (printed), and that film makes <<density_half_N2:.0f>> g N/m3 of N2 where the paper has 70. A high load does the same (R5). Of <<n:d>> random draws of eleven inputs, the bulk reaction and a layer up to 40 µm, <<draws:d>> have an optimum at both thicknesses (scanned from 0.05 g/m3); the largest ratio is <<draw_max:.2f>>, "
+    "in a draw with <<draw_N2_of_max:.0f>> g N/m3 at 0.7 mm. At the standard load, in none of these cases (the two sets, the seven single changes, these draws, and the changes of time, start and density) does the resolved ratio reach the 2.0 of Fig. 6.", n=n_draws)
 say("A film of 1.5 mm (printed constants) is not steady at the wall after 2,000 d: at 0.36 g/m3 its N2 is within <<a:.1f>> % of the value after 202,000 d. Twice the density raises the best level of the 0.7 mm film by 5 to 15 % on 8 cells (here <<b:.1f>> %) and moves it by <<c:.0f>> % resolved "
     "(printed constants); the paper finds \"almost no influence on the process performance\" (pp. 273-274).", a=100 * D["not_steady"], b=100 * D["heavy8"], c=100 * D["heavy_resolved"])
 say("**One liquid layer for all films** raises both levels alike: behind 44 µm to <<a:.2f>> and <<b:.2f>> g/m3 for 0.7 and 1.5 mm (refitted <<c:.2f>> and <<d:.2f>>), so the ratio is <<layer44_printed:.2f>> (refitted <<layer44_refitted:.2f>>). **A layer chosen for each run** can reproduce Fig. 6: 10, 28, 50 and 105 µm bring the resolved film within <<p:.0f>> % of its four levels. "
@@ -808,6 +823,7 @@ SPEC = [  # name, kind, options
     ("rem_best_07", "value", V_()), ("rem_best_15", "value", V_()), ("also_max", "bound", dict(max=1.9, basis="chosen", note="below the ratio 2.0 of Fig. 6 with its reading error")),
     ("design200_DO_refitted", "value", V_()), ("design200_N_refitted", "value", V_()),
     ("half_used_um", "value", V_()),
+    *((k, "value", V_()) for k in ("design_07", "design_15", "high_07", "high_15", "high_ratio", "high_15_refitted", "high_ratio_refitted", "high_N_07", "high_N_15", "high_share")),
     ("density_half", "value", V_()), ("density_half_N2", "value", V_()),
     ("draws", "exact", dict(note="random draws with an interior optimum at both thicknesses")),
     ("draw_max", "bound", dict(max=1.9, basis="chosen", note="below the ratio 2.0 of Fig. 6 with its reading error")), ("draw_N2_of_max", "value", V_()),
@@ -892,6 +908,10 @@ def coarse_for_resolved():
                     f"design_DO_{s}": O8[s, "design"]["DO"], f"design_N_{s}": O8[s, "design"]["N_removal"], f"design13_N_{s}": N(1.0, 1.3, 81.0),
                     f"layer44_{s}": lay[1.5, 44, 50.0] / lay[0.7, 44, 50.0], f"design_layer60_{s}": lay[1.0, 60, 81.0]})
     N8 = lambda L, q: M.solve(replace(SETS["refitted"], L=L * 1e-3, DO=q), E8)[1]["N_removal"]  # noqa: E731
+    H = {k: v["DO"] for k, v in high8.items()}
+    out.update(design_07=H["printed", 0.7, 81.0], design_15=H["printed", 1.5, 81.0], high_07=best8("printed", 200)["DO"], high_15=H["printed", 1.5, 200.0], high_15_refitted=H["refitted", 1.5, 200.0],
+               high_ratio=H["printed", 1.5, 200.0] / best8("printed", 200)["DO"], high_ratio_refitted=H["refitted", 1.5, 200.0] / best8("refitted", 200)["DO"],
+               high_N_07=best8("printed", 200)["N_removal"], high_N_15=high8["printed", 1.5, 200.0]["N_removal"], high_share=1.0)
     out.update(settle_printed=max(abs(O8["printed", f"L{L}"]["DO"] - pick("thickness", "printed", L, n=200)) for L in (0.7, 1.0, 1.5)),
                resolved_min=min(O8[s, f"L{L}"]["DO"] for s in S2 for L in (0.7, 1.5)), resolved_max=max(O8[s, f"L{L}"]["DO"] for s in S2 for L in (0.7, 1.5)),
                rem_best_07=O8["printed", "L0.7"]["N_removal"], rem_best_15=O8["printed", "L1.5"]["N_removal"], also_max=D["ratio8_printed"],
@@ -1038,7 +1058,7 @@ print(f"run time (here {time.time() - T_START:.0f} s; " + ", ".join(f"{k} {v:.0f
 # - **Resolve the surface, not the whole film:** `("thin", 50)` puts the small cells where the oxygen is used. Halve the cells once more at the optimum.
 # - **Search the optimum again for each thickness, load and liquid layer.** `optimum(replace(PRINTED, L=..., Q=..., layer=...), ("thin", 50), hi=...)` (`L` and `layer` in m, `Q` in m3/d) stops with an error when the scan has no single
 #   interior maximum; raise `hi` for a thick layer or a high load, and lower `lo` for a low load (at
-#   0.2 g N/(m2 d) the best level is below the default 0.12).
+#   0.2 g N/(m2 d) the best level of a 1.5 mm film is below the default 0.12).
 # - **You must supply** the thickness d of the liquid layer; the paper draws one but gives no thickness. It lowers the oxygen at the film surface by $J_{O2}d/D_{O2}$, which equals the drop over half a coarse cell when d is one twelfth of
 #   the film (porosity 0.75, eight cells). For another reactor also `Q`, `V`, `A`, `NH4_in`, the density and the constants of your organisms.
 # - **The collocation route** needs a film that grows at the wall and has no nitrite oxidisers. Above the DO at which they invade, or in deep films, it does not apply.

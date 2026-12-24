@@ -10280,7 +10280,7 @@ models:
       bulk liquid, rebuilt from the printed rates and constants. On the ten grid points of the paper the model returns the
       paper's best dissolved oxygen level and its rise with film thickness. On a resolved grid the level is lower and, with the
       printed constants or this page's fit of three of them, rises by at most about a fifth from 0.7 to 1.5 mm at the paper's
-      load and density; on the coarse grid oxygen crosses half a cell before it is used.
+      standard load (1.23 g N/(m2 d)) and density; on the coarse grid oxygen crosses half a cell before it is used.
     section: J
     status: planned
     tier: T1
