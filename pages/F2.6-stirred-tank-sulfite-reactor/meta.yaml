@@ -51,8 +51,8 @@ agreement: >
   the grid ladder.
 
 caveats: >
-  TIER 6: nothing measured. The review prints no k_R, catalyst level, partial pressure or
-  temperature, so the page cannot place any published sulfite experiment inside or outside the
+  TIER 6: nothing measured. For no sulfite experiment does the review print k_R, catalyst level, partial
+  pressure or temperature, so the page cannot place any published sulfite experiment inside or outside the
   band; it tests only the kinetic part of the review's "even more restricted". The diffusivity is
   assumed (2.0e-9 m2/s): the page prints the diffusivity at which each box verdict flips instead
   of sweeping an invented range. A is read per liquid volume (per dispersion volume is the same

@@ -5,8 +5,11 @@ are V against the standard hydrogen electrode (SHE). Results are returned in mA/
 
 `GDE` solves the catalyst layer (liquid, solid and, when wetted, gas) and the diffusion medium (solid and gas)
 in one Newton system. `Planar` solves one stagnant liquid layer in front of a flat metal surface with the same
-kinetics. `Params` holds every parameter; its defaults are the baseline set of the page ("as drawn") and
+kinetics. `Params` holds the parameters; its defaults are the baseline set of the page ("as drawn") and
 `PRINTED` is the set as printed. The switches and the defects of the break table are fields of `Params`.
+
+Each class has its own electrolyte: `GDE` takes the KHCO3 concentration as its argument ``c_salt`` (default 500
+mol/m3, without added CO2), `Planar` reads `Params.c_salt` (default 100 mol/m3, saturated with CO2).
 """
 
 from dataclasses import dataclass, replace
@@ -36,7 +39,10 @@ K1, K2, KW = 10**-6.37 * 1e3, 10**-10.32 * 1e3, 1e-14 * 1e6
 
 @dataclass(frozen=True)
 class Params:
-    """Parameters of one run. The defaults are the baseline of the page (the set "as drawn")."""
+    """Parameters of one run. The defaults are the baseline of the page (the set "as drawn").
+
+    ``c_salt`` and ``delta`` belong to `Planar`; `GDE` does not read them and takes its electrolyte as an argument.
+    """
 
     # the six departures from the printed text (see `PRINTED`)
     T: float = 298.15               # K; printed 293.15 (Table 1)
@@ -71,11 +77,12 @@ class Params:
     migration_sign: float = 1.0     # -1: Eq. 19 with the sign as printed
     h2_hydroxide: float = 1.0       # 0: hydroxide made with H2 left out of the charge row
     co_carbon: float = 1.0          # 0: CO2 used by the electrode left out of the total-carbon row
-    # planar electrode: CHOSEN electrolyte, FITTED layer
+    # read by `Planar` only: CHOSEN electrolyte, FITTED layer
     c_salt: float = 100.0           # mol/m3 KHCO3, saturated with CO2
     delta: float = 130e-6           # m
 
 
+C_GDE = 500.0                       # mol/m3 KHCO3 of the gas-diffusion electrode (p. 16975), without added CO2
 PRINTED = Params(T=293.15, k_one=0.0, rb_eps=False, ck_eps0=False, acid=1.0, sigma_brugg=True)
 
 
@@ -300,15 +307,18 @@ class GDE(Continuation):
 
     Domains (`pymrm.BlockLayout`): liquid (n_cl, 5), solid (n_cl + n_dm, 1) with phi_s, gas (cells, 3) with
     y_CO, y_H2 and p/P0. The gas domain is the diffusion medium, and also the catalyst layer when wetted.
+
+    ``c_salt`` is the KHCO3 concentration of the bulk electrolyte (mol/m3), in equilibrium without added CO2.
+    `Params.c_salt` belongs to `Planar` and is not read here.
     """
 
-    def __init__(self, layer, p=Params(), n_cl=60, n_dm=10, stretch=3.0):
-        self.layer, self.p, self.n, self.wetted = layer, p, n_cl, layer == "wetted"
+    def __init__(self, layer, p=Params(), n_cl=60, n_dm=10, stretch=3.0, c_salt=C_GDE):
+        self.layer, self.p, self.n, self.wetted, self.c_salt = layer, p, n_cl, layer == "wetted", c_salt
         rt = R * p.T
         self.l_cl = p.load * 1e-2 / (p.rho_ag * (1 - p.eps0))                       # Eq. 24
         self.a_v = p.x_area * 3 * (1 - p.eps0) / 5e-8                                # Eq. 25
         eps_l, eps_g = (p.eps0 * p.S if self.wetted else p.eps0), p.eps0 * (1 - p.S)
-        ph_bulk, self.c_b = bulk(500.0)
+        ph_bulk, self.c_b = bulk(c_salt)
         self.ph_b = p.ph_fix or ph_bulk
         self.k_mt = p.x_k * (np.full(5, p.k_one * np.sqrt(p.q / 0.5)) if p.k_one else k_eq34(p))
         self.k_gl = D_LIQ[0] / p.film                                                # Eq. 32
@@ -500,7 +510,10 @@ class GDE(Continuation):
 
 
 class Planar(Continuation):
-    """Planar electrode: one stagnant layer of thickness ``p.delta`` between the bulk and the metal surface."""
+    """Planar electrode: one stagnant layer of thickness ``p.delta`` between the bulk and the metal surface.
+
+    The bulk is ``p.c_salt`` mol/m3 KHCO3, saturated with CO2.
+    """
 
     def __init__(self, p=Params(), n=240, stretch=5.0):
         self.p, self.n = p, n
@@ -588,10 +601,14 @@ class Runs:
     def __init__(self):
         self.kept, self.halvings, self.sweeps, self.iterations = {}, {}, 0, 0
 
-    def gde(self, layer, p, potentials, n=60, n_dm=None, **grid):
-        """``{E: post}`` of the gas-diffusion electrode (n cells in the layer, n/4 or, at 60, 10 in the medium)."""
+    def gde(self, layer, p, potentials, n=60, n_dm=None, c_salt=C_GDE, **grid):
+        """``{E: post}`` of the gas-diffusion electrode (n cells in the layer, n/4 or, at 60, 10 in the medium).
+
+        ``c_salt`` is the KHCO3 concentration of its electrolyte (mol/m3).
+        """
         n_dm = n_dm or (10 if n == 60 else n // 6 if n == 120 else n // 4)
-        return self._get(("gde", layer, p, n, n_dm, *grid.values()), potentials, lambda: GDE(layer, p, n, n_dm, **grid))
+        return self._get(("gde", layer, p, n, n_dm, c_salt, *grid.values()), potentials,
+                         lambda: GDE(layer, p, n, n_dm, c_salt=c_salt, **grid))
 
     def planar(self, p, potentials, n=240):
         """``{E: post}`` of the planar electrode; the scan of :func:`planar_scan` is computed once for each input."""
@@ -613,21 +630,22 @@ class Runs:
             self.sweeps, self.iterations = self.sweeps + 1, self.iterations + g.iterations
         return {e: have[e] for e in potentials}
 
-    def half_loading(self, layer, p, potentials=E9):
+    def half_loading(self, layer, p, potentials=E9, c_salt=C_GDE):
         """Fig. 9: change of the CO current (per cent) at half the loading of ``p``."""
-        full, half = (self.gde(layer, replace(p, load=p.load * x), potentials) for x in (1.0, 0.5))
+        full, half = (self.gde(layer, replace(p, load=p.load * x), potentials, c_salt=c_salt) for x in (1.0, 0.5))
         return [100 * (half[e]["JCO"] / full[e]["JCO"] - 1) for e in potentials]
 
-    def turn(self, layer, p, supply_k=None):
+    def turn(self, layer, p, supply_k=None, c_salt=C_GDE):
         """Where the Fig. 9 curve turns: potential, total current there (mA/cm2), and that over F k c_HCO3.
 
-        ``supply_k`` is the coefficient in the supply (default: the one of the run).
+        ``supply_k`` is the coefficient in the supply (default: the one of the run), ``c_salt`` the KHCO3
+        concentration of the electrolyte (mol/m3), which sets c_HCO3.
         """
-        y = self.half_loading(layer, p)
+        y = self.half_loading(layer, p, c_salt=c_salt)
         e_top, _ = spline_maximum(E9, y, fall(y)[1])
-        j = self.gde(layer, p, (e_top,))[e_top]["J"]
+        j = self.gde(layer, p, (e_top,), c_salt=c_salt)[e_top]["J"]
         k = p.k_one if supply_k is None else supply_k
-        return e_top, j, j / (0.1 * F * k * bulk(500.0)[1][1])
+        return e_top, j, j / (0.1 * F * k * bulk(c_salt)[1][1])
 
 
 PLANAR_E = tuple(round(-1.0 - 0.05 * k, 2) for k in range(20))      # potentials of the planar scan, V against SHE
@@ -670,8 +688,8 @@ def largest_drop(j):
 def check_rows(runs, base=Params(), printed=PRINTED, n_point=160, n_sweep=60, n_planar=240):
     """The page's value for every row of ``data/check_values.csv`` (point rows on ``n_point`` cells)."""
     o = {}
-    ph_b, c_b = bulk(500.0)
     g = GDE("flooded", base)
+    ph_b, c_b = bulk(g.c_salt)
     k34 = k_eq34(printed)
     o.update({"L_CL_um": 1e6 * g.l_cl, "roughness": g.a_v * g.l_cl, "r_p_CL_nm": 1e9 * base.film / (1 - np.sqrt(1 - base.S)),
               "pH_bulk": ph_b, "c_CO2_bulk_mM": c_b[0], "RHE_shift_V": 2.303 * R * base.T / F * ph_b,

@@ -16,23 +16,23 @@ Thermo, ln_K, delta_H
     Standard-state equilibrium constants from tabulated ideal-gas heat
     capacities and formation properties (closed-form integrals).
 xeq, k_of_xeq, smr_equilibrium
-    Equilibrium conversion of a feed (E11), its inverse, and the steam
-    reforming equilibrium of Fig. 4 (E13).
+    Equilibrium conversion of a feed, its inverse, and the steam
+    reforming equilibrium of Fig. 4.
 Case
     Feed, sweep, pressures, equilibrium constant, permeance ratios, shell
     reaction switch.
 source
-    Pointwise right-hand side of E8 for the eight flows (shared by both routes).
+    Pointwise right-hand side of the scaled balances for the eight flows (shared by both routes).
 conversion
-    The conversion definitions D1, D2, D4 (E14).
+    The conversion definitions D1, D2, D4.
 MembraneReactor
     The two channels as one pymrm finite-volume system solved by ``newton``.
 solve_ivp_reactor, drain_function_ivp
     The same model as an initial-value problem (Radau), an independent route.
 LocalEquilibrium
-    The Da -> infinity limit (E16) in the autonomous variable ``s = Pi zeta``.
+    The Da -> infinity limit in the autonomous variable ``s = Pi zeta``.
 packed_bed_x, exchange_tube_ethane, relaxation_factor, knudsen_d
-    Closed forms and quadratures of E15, E17 and E10.
+    Closed forms and quadratures for the validation and the wall.
 """
 
 from __future__ import annotations
@@ -108,20 +108,20 @@ def _idcps(T, dA, dB, dC, dD):
 
 
 def delta_H(T, thermo, nu=DEHYD):
-    """Standard reaction enthalpy at ``T`` (J/mol), E12."""
+    """Standard reaction enthalpy at ``T`` (J/mol)."""
     dA, dB, dC, dD, dH0, _ = thermo.coeffs(nu)
     return dH0 + R * _idcph(T, dA, dB, dC, dD)
 
 
 def ln_K(T, thermo, nu=DEHYD):
-    """``ln K`` (standard state 1 bar) at ``T``, E12: ``dG = dH0 - T (dH0 - dG0)/T0 + R IDCPH - R T IDCPS``."""
+    """``ln K`` (standard state 1 bar) at ``T``: ``dG = dH0 - T (dH0 - dG0)/T0 + R IDCPH - R T IDCPS``."""
     dA, dB, dC, dD, dH0, dG0 = thermo.coeffs(nu)
     dG = dH0 - T / T0 * (dH0 - dG0) + R * _idcph(T, dA, dB, dC, dD) - R * T * _idcps(T, dA, dB, dC, dD)
     return -dG / (R * T)
 
 
 def xeq(K, feed, P, Pr=0.0):
-    """Equilibrium conversion of the ethane in ``feed`` (E11), at total pressure ``P`` (Pa).
+    """Equilibrium conversion of the ethane in ``feed``, at total pressure ``P`` (Pa).
 
     ``Pr`` mol argon per mol feed is added (the sweep-diluted reference). With the
     extent ``xi = y_E0 x``: ``(1 + K') xi^2 + (p (y_Y + y_H) + K'(1 + Pr - y_E)) xi
@@ -146,7 +146,7 @@ def k_of_xeq(x, feed, P, Pr=0.0):
 
 
 def smr_equilibrium(T, P, thermo, feed=(1.0, 4.0, 0.20)):
-    """Steam reforming equilibrium (E13) per mol CH4 fed: ``(X_CH4, X_CO2)``.
+    """Steam reforming equilibrium per mol CH4 fed: ``(X_CH4, X_CO2)``.
 
     Feed ``CH4 : H2O : H2``; extents ``a`` (CH4 + H2O = CO + 3 H2) and ``b``
     (CO + H2O = CO2 + H2). For a given ``a`` the shift equilibrium is a quadratic
@@ -181,7 +181,7 @@ def smr_equilibrium(T, P, thermo, feed=(1.0, 4.0, 0.20)):
 
 @dataclass(frozen=True)
 class Case:
-    """Operating state of the isothermal model (E8).
+    """Operating state of the isothermal model.
 
     Parameters
     ----------
@@ -223,7 +223,7 @@ class Case:
 
 
 def source(n, Pi, Da, case):
-    """Right-hand side of E8, ``dn/dzeta``, for flows ``n[..., 8]`` (tube 0:4, shell 4:8).
+    """Right-hand side of the scaled balances, ``dn/dzeta``, for flows ``n[..., 8]`` (tube 0:4, shell 4:8).
 
     Permeation ``J_j = Pi q_j (y_j^F - beta y_j^P)`` leaves the tube and enters
     the shell; the tube rate is ``Da (y_E - y_Y y_H / K')`` with ``K' = K_p/P^F``;
@@ -245,9 +245,10 @@ def source(n, Pi, Da, case):
 
 
 def conversion(out, case, kind="D1"):
-    """Conversion of the outlet flows ``out[8]`` (E14).
+    """Conversion of the outlet flows ``out[8]``.
 
-    ``D1`` ethylene leaving both sides over ethane fed; ``D2`` the tube outlet
+    ``D1`` ethylene leaving both sides over ethane fed (for a feed
+    without ethylene: ethylene in the feed is counted as product); ``D2`` the tube outlet
     composition ``n_Y/(n_E + n_Y)``; ``D4`` ``1 - n_E^F/n_E0``.
     """
     yE0 = case.feed[0]
@@ -337,7 +338,7 @@ class MembraneReactor:
     def outlet(self, read="face"):
         """Outlet flows ``[8]`` read on the outlet faces with ``compute_boundary_values``.
 
-        ``read="cell"`` takes the last cells instead (pitfall P8; with the
+        ``read="cell"`` takes the last cells instead (with the
         outflow outlet the two coincide).
         """
         if read == "cell":
@@ -363,7 +364,7 @@ class MembraneReactor:
 
 
 def solve_ivp_reactor(case, Pi, Da, rtol=1e-11, events=None, dense=False):
-    """E8 as an initial-value problem in ``zeta`` (Radau): the route with no pymrm.
+    """The scaled balances as an initial-value problem in ``zeta`` (Radau): the route with no pymrm.
 
     Returns the ``solve_ivp`` result; raises ``RuntimeError`` on failure.
     """
@@ -375,7 +376,7 @@ def solve_ivp_reactor(case, Pi, Da, rtol=1e-11, events=None, dense=False):
 
 
 def drain_function_ivp(case, Pi, Da, eps, rtol=1e-11):
-    """Continuous drainage function of ``Pi`` (E18): tube outflow minus ``eps``.
+    """Continuous drainage function of ``Pi``: tube outflow minus ``eps``.
 
     When the tube flow reaches ``eps`` at ``zeta_e < 1`` the integration stops
     there and the function returns ``-(1 - zeta_e)``; both branches vanish at
@@ -405,7 +406,7 @@ def _eq_state(a, b, c, Kp):
 
 
 class LocalEquilibrium:
-    """The Da -> infinity limit (E16): the tube (and, with ``shell_rx``, the shell)
+    """The Da -> infinity limit: the tube (and, with ``shell_rx``, the shell)
     at chemical equilibrium in every section.
 
     The model is autonomous in ``s = Pi zeta``: one trajectory gives the outlet
@@ -419,7 +420,9 @@ class LocalEquilibrium:
     s_max : float
         End of the trajectory.
     eps : float or None
-        Tube flow at which the trajectory stops (drainage threshold).
+        Tube flow at which the trajectory stops (drainage threshold). Give it
+        whenever the wall can empty the tube: with ``None`` the integration
+        then does not finish.
     rtol : float
     """
 
@@ -467,7 +470,7 @@ class LocalEquilibrium:
 
 
 def packed_bed_x(case, Da):
-    """Pi = 0 (E17 i): the conversion at ``zeta = 1`` from ``zeta(xi) = int dxi/(Da g)``.
+    """Pi = 0: the conversion at ``zeta = 1`` from ``zeta(xi) = int dxi/(Da g)``.
 
     ``g(xi)`` is the tube rate over ``Da`` along the extent; the integral grows
     without bound as ``xi`` approaches equilibrium, so ``zeta(xi) = 1`` has one
@@ -491,12 +494,12 @@ def packed_bed_x(case, Da):
 
 
 def exchange_tube_ethane(yE, Pi, Pr):
-    """E17 ii (q = 1, Da = 0, beta = 1): tube ethane at ``zeta = 1``."""
+    """Pure exchange (q = 1, Da = 0, beta = 1): tube ethane at ``zeta = 1``."""
     return (yE + Pr * yE * np.exp(-Pi * (1 + 1 / Pr))) / (1 + Pr)
 
 
 def relaxation_factor(case):
-    """E15: ``-dg/dxi`` at the tube equilibrium of the feed (no co-fed ethylene)."""
+    """Relaxation factor ``-dg/dxi`` at the tube equilibrium of the feed (no co-fed ethylene)."""
     yE, _, yH, _ = case.feed
     xi = xeq(case.K, case.feed, case.PF) * yE
     d1 = -(1 + yE) / (1 + xi) ** 2
@@ -505,5 +508,5 @@ def relaxation_factor(case):
 
 
 def knudsen_d(d_pore, T, M_kg):
-    """Knudsen diffusivity ``(d_p/3) (8 R T/(pi M))^(1/2)`` (m2/s), E10."""
+    """Knudsen diffusivity ``(d_p/3) (8 R T/(pi M))^(1/2)`` (m2/s)."""
     return d_pore / 3.0 * np.sqrt(8 * R * T / (np.pi * M_kg))

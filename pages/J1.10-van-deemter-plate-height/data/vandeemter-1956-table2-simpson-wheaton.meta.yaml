@@ -14,8 +14,8 @@ reference_origin:
   note: >
     NOT ON DISK AND NOT READ. Every value here is van Deemter et al.'s
     restatement of it, and the page says so wherever one carries a result.
-    The 1956 reference list prints this entry with a damaged year field; no
-    attempt was made to repair it and no page of the original was consulted.
+    The 1956 reference list prints this entry as "54 50 45" (1954, volume 50,
+    p. 45, without the "19"); no page of the original was consulted.
 acquisition:
   method: table
   figure: "Table 2, journal p. 280, read from a 2x digit-scale crop of a 300 ppi render"

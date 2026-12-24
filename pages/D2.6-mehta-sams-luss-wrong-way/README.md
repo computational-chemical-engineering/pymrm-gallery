@@ -15,14 +15,14 @@ limiting-peak curves of Figs 4 and 5.
 ## Findings
 
 - Eq 59 (corrected) is the finite-bed peak. The model's exit temperature rises on
-  <!-- claim: r3_eq43_rising_steps --> of <!-- claim: r3_eq43_n_steps --> sampled increments
+  997 <!-- claim: r3_eq43_rising_steps --> of 997 <!-- claim: r3_eq43_n_steps --> sampled increments
   from t = z_r/v_c (the paper's line OBC) through front arrival (eq 43), consistent with the peak y_- on the front at
   t = z_r. It
   comes from the paper's front ODEs (eqs 50 to 53) in the Newton system: extrapolated in the
   time step it is 1.30177 <!-- claim: r3_peak_ext --> against eq 59's
   1.30177 <!-- claim: r3_eq59 -->, 0.0084 <!-- claim: r3_peak_in_err --> of its error
   estimates apart. That checks the closed form and its correction, not a second route to the
-  peak. The box scheme on the characteristic grid (a second code, no closed forms) meets eq 59
+  peak. The box scheme on the characteristic grid (a second code, no closed forms), extrapolated in its step, meets eq 59
   to 1e-9 <!-- claim: v2_box_max_rel -->, but its front values also come from eqs 50 to 53
   (trapezoidal rule), so no check here reaches the peak without the front ODEs. The front ODEs see no grid, so the
   peak does not depend on the cell count.
@@ -61,8 +61,8 @@ limiting-peak curves of Figs 4 and 5.
 - When v_c is close to 1, the paper expects fluid-solid heat transfer resistance and axial
   dispersion of energy "to reduce considerably the peak temperature" (p. 244). Neither the
   paper nor the page computes that.
-- Eq 34 is not wrong: it is the long-bed limit the paper says it is (p. 242). Use eq 59 for a
-  bed of finite length.
+- Eq 34 is not wrong: it is the long-bed limit the paper says it is (p. 242). For a bed of finite length use
+  corrected eq 59, not the printed one (see Misprints above).
 - The paper calls high peaks "unrealistically high values" (p. 239); the page shades y > 2 as a caution about physical interpretation.
 - Not covered: intraparticle diffusion (phi_0 > 0; the effectiveness factor for intermediate
   phi_0 is not stated, so reproducing the paper's figures would require assuming one), cooled first-order transients, multiplicity, part 2 of the series.
@@ -80,3 +80,7 @@ limiting-peak curves of Figs 4 and 5.
 | `meta.yaml` | page metadata, validated against `models.yaml` |
 | `data/mehta-sams-luss-1981-printed.csv` | the printed parameters and completion lengths, as strings, with their provenance sidecar |
 | `data/check_values.csv` | values of the page's functions at test conditions from a second route, asserted before any claim |
+
+## Corrections
+
+- 2026-12-23: advised "Use eq 59 for a bed of finite length" without saying which form. Eq 59 as printed (p. 242) gives 0.67553 <!-- claim: r3_eq59_printed_root --> at the printed condition, below the feed temperature; the corrected form gives 1.30177 <!-- claim: r3_eq59 -->.

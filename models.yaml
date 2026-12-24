@@ -4643,7 +4643,7 @@ models:
       tested as an intrinsic law. One constant effectiveness factor redraws the design curves of the paper at
       2 bar for space velocities from 5,000 to 8,500 1/h; its pellet equation, solved for an isothermal pellet
       without film, gives, for a diffusivity rising as T^0.5 to T^1.75, a factor that falls more than tenfold along
-      that bed and, with one fitted diffusivity, turns the intrinsic curve into the apparent one. The five measured outlets leave the activation energy open, and the
+      that bed and, with one fitted diffusivity, brings the intrinsic law close to the apparent curve. The five measured outlets leave the activation energy open, and the
       law is compared with Xu and Froment with and without pore diffusion.
     section: C
     status: published
@@ -5409,8 +5409,8 @@ models:
     slug: uppal-ray-poore-cstr-multiplicity
     title: "Multiplicity & ignition/extinction"
     description: >
-      Uppal, Ray and Poore print closed forms for the folds, the Hopf points and the direction of the
-      periodic branch of a cooled CSTR with a first-order reaction, and a table of seven numerical cases.
+      Uppal, Ray and Poore print a formula for the folds, a cubic for the Hopf points and, for an infinite activation
+      energy, the direction of the periodic branch of a cooled CSTR with a first-order reaction, and a table of seven numerical cases.
       An independent computation on their model tests selected criteria, compares the folds, Hopf points, regions and signs in Table 1,
       checks the limit cycles at the selected figure-caption values and examines how far the limit of an infinite activation energy
       carries to a finite one.
@@ -5533,9 +5533,9 @@ models:
     title: "Ammonia synthesis converter (multi-bed, quench/intercooled)"
     description: >
       Dyson and Simon print a rate law, a pellet model and a polynomial effectiveness factor (Eq 39) for
-      ammonia synthesis, and use the rate with Eq 39 as Eq 40, but print no converter design. Two chosen four-bed
-      converters (cold-shot and intercooled) at 150, 225 and 300 atm test whether Eq 39 sizes the beds
-      within the band of the paper's own pellet model, solved with pymrm at every quadrature node of every bed.
+      ammonia synthesis, and use the rate with Eq 39 as Eq 40, but print no bed volumes, feed rate, heat of reaction or heat capacity. Two chosen four-bed
+      converters (cold-shot and intercooled) at 150, 225 and 300 atm test whether Eq 39 gives the same bed volumes as
+      the paper's own pellet model (Eq 37 as printed), solved with pymrm at every quadrature node of every bed.
     section: D
     status: published
     page: pages/D3.2-dyson-simon-ammonia-converter/
@@ -5558,15 +5558,15 @@ models:
       container: "Industrial & Engineering Chemistry Fundamentals 7(4), 605-610"
       doi: 10.1021/i160028a013
       note: >
-        Read in full from the page images (the document of page C2.3). It prints no converter design, heat of
+        Read in full from the page images (the document of page C2.3). It prints no bed volumes, feed rate, heat of
         reaction or heat capacity: the converters, the heat of reaction (derived from Eq 2) and the heat capacity are the page's choices.
     data: {tier: 4, method: digitised, status: complete}
     note: >
-      Imports page C2.3 (rate law, Eq 39, pellet) and page B1.1 (Pellet). In the chosen converters Eq 39 agrees with
-      the band of the pellet model for 17 <!-- claim: r4_agree_total --> of 21 <!-- claim: r4_beds_total --> distinct beds and fails
-      for 2 <!-- claim: r4_fail_total -->, the last intercooled beds at two pressures. The page does not reproduce the paper's own
+      Imports page C2.3 (rate law, Eq 39, pellet) and page B1.1 (Pellet). In the chosen converters, with Eq 37 as printed, Eq 39 gives the bed volume within 4% <!-- claim: r4p_within_tol --> of the pellet model
+      for 19 <!-- claim: r4p_within4_total --> of 21 <!-- claim: r4_beds_total --> distinct beds and fails
+      for 2 <!-- claim: r4p_fail_total -->, the last intercooled beds at two pressures. The page does not reproduce the paper's own
       converter computations (Figure 4), whose conditions are not printed.
-    related: [C2.3, B1.1, D3.1, D3.6, C2.5, D3.11]
+    related: [C2.3, B1.1, D3.1, C2.5, D3.11]
 
   - id: D3.3
     slug: methanol-quasi-isothermal-tube
@@ -6273,12 +6273,13 @@ models:
       constants, but for R from 0.01 to 100 they miss the integrals by up to 6.7 % <!-- claim: maxrel_gam --> for the dissipation and 1.7 % <!-- claim: maxrel_pxy --> for the
       shear stress, beyond three significant figures, read as a relative deviation of at most half a percent (CHOSEN). The restitution coefficient reaches
       zero at R = 2.78 <!-- claim: R_e0_fit --> from the fits and R = 2.96 <!-- claim: R_e0_exact --> from the integrals,
-      neither the printed value. The checked identities among the section 4 closures (eqs 4.14-4.28) agree to round-off. At the four tested restitution values, the sampled slopes of tan phi_D above nu = 0.3
+      neither the printed value. Both maxima lie where eq 3.17 gives e < 0 <!-- claim: e_at_max_gam -->; for 0 <= e <= 1 (R up to 2.96 <!-- claim: R_e0_exact -->) the largest deviations are 5.5 % <!-- claim: maxrel_gam_e01 --> for the dissipation
+      and 0.4 % <!-- claim: maxrel_pxy_e01 --> for the shear stress.
+      The checked identities among the section 4 closures (eqs 4.14-4.28) agree to round-off. At the four tested restitution values, the sampled slopes of tan phi_D above nu = 0.3
       are positive, consistent with the rise the paper reports and attributes to a failure of the model at large nu. With its closures, pymrm solves a sheared granular layer between walls held below
       the homogeneous granular temperature, a case the paper does not pose, under that chosen wall condition, at a solids fraction in the range where the paper attributes the rise of tan phi_D with nu to "a failure of the present model at large ν" (p. 254).
     section: E
     status: published
-    page: pages/E2.9-lun-kinetic-theory-granular-shear/
     page: pages/E2.9-lun-kinetic-theory-granular-shear/
     tier: T1
     priority: P3
@@ -6307,13 +6308,14 @@ models:
     description: >
       Deshmukh, Laverman, van Sint Annaland and Kuipers feed part of the gas of a bubbling bed through membranes to oxidise
       methanol to formaldehyde, and model it as two series of tanks, bubbles and emulsion, with a bubble diameter factor fitted
-      to the conversions. The page solves the printed balances, kinetics and closures as one coupled system, compares them with
+      to the conversions. The page solves the balances, kinetics and closures as one coupled system, compares them with
       the paper's drawn curves and measured points (digitised), and separates the effect of the staged gas from that of the
       fitted step in the factor. At fixed total feed and one bubble diameter factor the computed effect on the formaldehyde yield depends
       on the oxygen fraction of the membrane gas, which the paper does not print. At the paper's feed, staged nitrogen gives a gain and
-      staged air gives a loss. Most of the nitrogen gain disappears when the bubble diameter is evaluated at the total feed velocity.
+      staged air gives a loss. The gain with nitrogen is below one point when the bubble diameter and
+      rise formulas use the overall gas velocity, as the paper defines it, and larger with the local velocity, the page's choice.
       The loss goes with a shortage of oxygen in the lower emulsion. With the distributor oxygen fraction held instead of the overall
-      oxygen fraction the order reverses. The authors stage the oxygen for safety and for yield.
+      oxygen fraction the order reverses at this feed. The authors stage the oxygen for safety and for yield.
     section: E
     status: published
     page: pages/E2.10-deshmukh-membrane-assisted-fluidised-bed/
@@ -6339,7 +6341,7 @@ models:
     data: {tier: 4, method: digitised, status: partial, note: "Figs. 5 and 8 to 11 of part 2 digitised; Table 2 is printed"}
     note: >
       Read from the page images of both parts. Not printed and chosen by the page: gas viscosity, density, diffusivity and mean
-      particle size; the gas velocity is inferred from the time axis of Fig. 10. Two closures are printed with exponents that
+      particle size; the gas velocity is inferred from the time axis of Fig. 10 and is about twice the flow printed at the after burner in Fig. 1. Two closures are printed with exponents that
       are not dimensionless; every reading is scored. The thesis cited for the kinetics (Deshmukh, Twente, 2004) was not consulted.
     related: [E2.1, E2.2, E1.1, E1.4, E2.4, H1.5, C1.3]
 
@@ -6430,10 +6432,12 @@ models:
     slug: vandu-krishna-churn-kla
     title: "Vandu and Krishna: kLa per unit gas holdup in the churn-turbulent regime"
     description: >
-      Vandu and Krishna's rule kLa = eps_G P, with P independent of the gas velocity in
-      the churn-turbulent regime and following a power of the Schmidt number, tested
-      against the paper's own exact vector plateaus, its digitised points and its
-      printed probe constants. A correlation-and-data page; it calls no pymrm operator.
+      Vandu and Krishna estimate kLa as the gas holdup times P, with P practically
+      independent of the gas velocity above 0.08 m/s and, for pure liquids, proportional
+      to Sc^-1/3. In six measured series a line fitted to P changes by at
+      most 20 % of the mean while the velocity rises 3.6 to 4.9 times; the Sc^-1/3 line misses the four liquids by -27 to +30 %,
+      and silica particles lower P by up to a factor 2.7. A correlation-and-data page;
+      it calls no pymrm operator.
     section: F
     status: published
     page: pages/F1.5-vandu-krishna-churn-kla/
@@ -6454,11 +6458,11 @@ models:
     slug: zahradnik-regime-transition
     title: "Zahradnik regime transition in a bubble column"
     description: >
-      The homogeneous to heterogeneous transition of Zahradnik et al. tested against
-      the paper's own two fitted models: neither the flux maximum of the
-      slip-velocity branch nor a meeting with the Zuber-Findlay branch fixes the
-      printed pair, which is where the plotted data leave the fitted homogeneous
-      line. A correlation page; it calls no pymrm operator.
+      Zahradnik et al. describe the homogeneous and the heterogeneous regime of a
+      bubble column by two separate models. With the paper's constants neither model,
+      nor the two together, marks the printed onset of the transition (0.04 m/s, holdup
+      0.210): that point is where the measurements leave the homogeneous curve. A
+      correlation page; it calls no pymrm operator.
     section: F
     status: published
     page: pages/F1.9-zahradnik-regime-transition/
@@ -6466,7 +6470,7 @@ models:
     priority: P1
     structures: [S1]
     phases: [gas-liquid]
-    predicts: [transition gas holdup and gas velocity between the homogeneous and the heterogeneous regime, homogeneous holdup from six hindrance functions, heterogeneous holdup by Zuber-Findlay]
+    predicts: [homogeneous holdup from six hindrance functions, largest gas velocity of the homogeneous branch, heterogeneous holdup by Zuber-Findlay]
     pymrm_api: [find_roots]
     reference:
       authors: ["Zahradnik, J.", "Fialova, M.", "Ruzicka, M.", "Drahos, J.", "Kastanek, F.", "Thomas, N. H."]
@@ -6686,15 +6690,15 @@ models:
     slug: stirred-tank-sulfite-reactor
     title: "Van 't Riet (1979): the sulfite method as a stirred-tank gas-liquid reactor"
     description: >
-      A stirred gas-liquid tank with absorption followed by liquid reaction: where van 't Riet's
-      sulfite method reads eq. 9's kLa without its kinetics, from a film coupled to the tank
-      (pymrm). Inside the review's own window the band of rate constants that reads eq. 9 to
-      within its tighter accuracy bound is W = 54.548 <!-- claim: m1_tol20_W_T --> wide for a first-order
-      reaction and 20.429 <!-- claim: m2_tol20_W_T --> for the second order at the test condition;
-      the one printed shift of k_R fits over the whole window in 2 <!-- claim: fits_whole_box_count -->
-      of four cases. At a bulk of 1 % of saturation the film carries most of the reaction only for
-      the second order; for the first order the bulk must fall below 0.0013211 <!-- claim: m1_film50_ub_T --> of
-      saturation. The second-order 20 % verdict at the test condition reverses for a diffusivity
+      A stirred gas-liquid tank with absorption followed by liquid reaction: the sulfite method for
+      measuring kLa, as reviewed by van 't Riet, computed with a film coupled to the tank (pymrm). At the
+      test condition the band of rate constants in which the method reads eq. 9's kLa to within 20 %
+      without its kinetics is W = 54.548 <!-- claim: m1_tol20_W_T --> wide for a first-order reaction and
+      20.429 <!-- claim: m2_tol20_W_T --> for the second order; it is at least as wide as the one printed
+      shift of k_R, a factor 25, over the whole window in 2 <!-- claim: fits_whole_box_count --> of four
+      cases (two orders, 20 and 40 %). At the test condition and a bulk of 1 % of saturation the film
+      carries most of the reaction for the second order only; for the first order the bulk must fall
+      below 0.0013211 <!-- claim: m1_film50_ub_T --> of saturation there. The second-order 20 % verdict at the test condition reverses for a diffusivity
       below 1.5518e-09 <!-- claim: m2_tol20_D_flip_T --> m2/s.
     section: F
     status: published
@@ -6797,25 +6801,27 @@ models:
     slug: van-krevelen-hoftijzer
     title: "Van Krevelen–Hoftijzer: the chart replaced by a solve, and the assumption behind it measured"
     description: >
-      The enhancement factor for a second-order gas-liquid reaction is an implicit
-      relation that textbooks hand over as a chart. The page solves the two film
-      equations with pymrm and prices the Van Krevelen-Hoftijzer approximation
-      against a Richardson-extrapolated reference over the whole printed chart:
-      the worst error is -2.7955 <!-- claim: vkh_worst_rel_error_pct --> % at
-      gamma = 4.728 <!-- claim: vkh_worst_gamma -->, q = 1.522 <!-- claim: vkh_worst_q -->,
-      root-found in both directions, inside the "within 10 percent" Froment, De
-      Wilde & Bischoff print for it. The assumption they state, in both of their
-      wordings (weak depletion of B at the interface, constancy of B close to it),
-      does not order the error: at the worst point beta(0) is
-      0.1647 <!-- claim: beta_interface_at_worst --> and the rate-weighted mean of
-      beta is 2.115 <!-- claim: beta_constancy_at_worst --> times beta(0), while
-      where B is gone the approximation is exact to
-      -0.00037 <!-- claim: vkh_error_at_full_depletion_pct --> %. Levenspiel's
-      instantaneous correction E_i^2(E_i-1)/M_H^2 is the large-gamma asymptote
-      of the approximation only when E_i is large too, never of the equations: the film's deficit is q beta(0),
-      exponentially small, so at M_H = 800 the printed correction is
-      44.24 <!-- claim: lev_inst_overstatement_factor --> times too large. F3.1's
-      stored VKH error is loaded and reconciled, not retyped. Data tier 6: both
+      Textbooks give the enhancement factor of a second-order gas-liquid reaction as
+      a chart that goes back to Van Krevelen and Hoftijzer, who used an approximate formula.
+      The page solves the two film equations with pymrm over the whole chart: the
+      formula is never above the numerical solution and at most
+      2.80 <!-- claim: vkh_worst_shortfall_pct --> % below it, at gamma =
+      4.728 <!-- claim: vkh_worst_gamma -->, q = 1.522 <!-- claim: vkh_worst_q -->, inside
+      the "within 10 percent" Froment, De Wilde & Bischoff print and in line with the
+      maximum below 3 % that DeCoursey (1974) quotes from de Santiago and Farina. Weak
+      depletion of B at the interface (their p. 335) is sufficient for a small error but
+      not necessary: at the worst point beta(0) is
+      0.1647 <!-- claim: beta_interface_at_worst -->, and at gamma = 1000 on the same
+      curve, where B at the interface is gone, the error is
+      -0.00037 <!-- claim: vkh_error_at_full_depletion_pct --> %. Constancy of B close to
+      the interface (p. 340) is the approximation itself: the whole error comes from beta
+      being larger than beta(0) deeper in the film. Levenspiel's instantaneous correction
+      E_i^2(E_i-1)/M_H^2 is the large-gamma asymptote of the approximation only when E_i
+      is large too, never of the equations. At E_i = 20 it helps at the edge of its range
+      (M_H = 100: error -0.85 <!-- claim: lev_inst_err_pct_M100 --> % instead of
+      3.07 <!-- claim: E_eq_Ei_err_pct_M100 --> %) and hurts at M_H = 300 and above; at M_H = 800
+      it is 44.24 <!-- claim: lev_inst_overstatement_factor --> times the true deficit, but
+      only 0.06 <!-- claim: lev_inst_correction_pct_of_Ei_M800 --> % of E_i. Data tier 6: both
       sides of every comparison are equations.
     section: F
     status: published
@@ -6836,9 +6842,8 @@ models:
         where it is half gone, nearly gone and gone
       - the asymptotic deficit E_i - E on the instantaneous branch, for the
         approximation and for the equations separately
-      - the constancy of B over the reaction zone, as a rate-weighted mean of beta
-        divided by its interfacial value, the book's second wording of the same
-        assumption
+      - how far beta rises above its interfacial value where A is present, which is
+        the whole cause of the error of the approximation
     pymrm_api: [construct_grad, construct_div, NumJac, newton, compute_boundary_values,
                 find_roots, observed_orders]
     reference:
@@ -6875,8 +6880,10 @@ models:
         Levenspiel, O. (1999), "Chemical Reaction Engineering", 3rd edn, ISBN
         0-471-25424-X, Ch. 23, Fig. 23.4 and its annotation boxes (book p. 530) and
         the chapter reference list (book p. 537), used to check Froment's constants
-        independently and to reconcile the two notations. No CSV is borrowed from
-        another page; F3.1's agreement.json is loaded.
+        independently and to reconcile the two notations. DeCoursey (1974), Chemical
+        Engineering Science 29, 1867-1872, p. 1867, quotes de Santiago and Farina
+        (1970) for a maximum error below 3 per cent. No CSV is borrowed from another
+        page; F3.1's agreement.json is loaded.
     data: {tier: 6, method: analytical, status: complete}
     related: [F3.1, F3.3, F3.5, B1.1, A3.2]
 
@@ -6885,13 +6892,13 @@ models:
     title: "DeCoursey (1974): an explicit enhancement factor for the Danckwerts surface-renewal model, tested against the exact model"
     description: >
       DeCoursey derived an explicit enhancement factor for a second-order reaction under
-      Danckwerts surface renewal, Eq. (21), and could compare it only with Higbie-model
+      Danckwerts surface renewal, Eq. (21), and compared it quantitatively only with Higbie-model
       numbers. The page solves the exact surface-renewal model (coupled transient A and B
       penetration, averaged over the exponential age distribution) over the paper's own
-      Table 2 grid, tests on that grid the paper's prediction that Eq. (21) is "within about 12 per
-      cent of the exact results for the Danckwerts model", recomputes Tables 1 and 2 with
-      the exact Higbie average of the same solution, and measures where the error comes
-      from. The film comparison is F3.1's.
+      Table 2 grid, finds Eq. (21) within 6.3 % of it, inside the "about 12 per cent" the
+      paper predicted, recomputes Tables 1 and 2 with the exact Higbie average of the same
+      solution, and measures how much of the error of Eq. (19) the bridging relation offsets
+      at equal diffusivities. The film comparison is F3.1's.
     section: F
     status: published
     tier: T1
@@ -6910,16 +6917,17 @@ models:
                 compute_boundary_values, NumJac, newton, checks.find_roots, checks.observed_orders]
     data: {tier: 6, method: table, status: complete}
     page: pages/F3.3-decoursey-danckwerts-enhancement/
-    related: [F3.1, F3.2, F3.4, F3.5]
+    related: [A3.3, F3.1, F3.2, F3.5]
 
   - id: F3.6
     slug: krishnamurthy-taylor-wetted-wall-sections
     title: "Rate-based sections of a ternary wetted-wall column (Krishnamurthy and Taylor 1985)"
     description: >
-      The nonequilibrium stage model without stage efficiencies: Maxwell-Stefan film fluxes by the
-      Krishna-Standart matrix solution, the linearized theory and a finite-volume film, at the printed
-      benzene-toluene-ethylbenzene wetted-wall sample point. It then uses those inputs to build a column of
-      rate-based sections and measures the convergence orders of the section rules.
+      Distillation of benzene, toluene and ethylbenzene in a wetted-wall column at total reflux: with
+      the arithmetic mean diffusivity for all pairs, instead of one diffusivity per pair, the computed
+      benzene fraction at the top of a 0.6 m segment is 0.0017 lower, where the segment raises it by 0.049. Maxwell-Stefan film fluxes by four routes
+      at the point printed by Taylor and Krishna (1993), and rate-based sections with measured
+      convergence orders.
     section: F
     status: published
     tier: T1
@@ -7287,13 +7295,15 @@ models:
     slug: ward-dao-palladium-limiting-step
     title: "Which step limits hydrogen permeation through palladium (Ward and Dao 1999)"
     description: >
-      Seven permeation steps in series, with rate laws and parameters from the
-      printed model. Of three readings of Eq. (31) tested, only nu0 taken at
-      each surface's own coverage meets all five figure thresholds with Table
-      1's Ns, nominal temperatures and the ncc cutoff. The diffusion and
-      desorption limits cross at 528.4 <!-- claim: tstar_1um --> K for a
-      one-micrometre membrane, and the apparent pressure exponent can fall
-      below or rise above one half.
+      Seven permeation steps in series, with the rate laws and parameters of the
+      printed model. Eq. (31) taken at each surface's own coverage, as the paper
+      says it was, reproduces the fluxes of Figs. 5a, 5b and 7; two other readings
+      miss them by 22 <!-- claim: rejected_min_factor --> times the chosen tolerance or
+      more. At P1 = 1 atm and P2 = 0 the diffusion and desorption limits cross at
+      528.4 <!-- claim: tstar_1um --> K for one micrometre with the paper's Ed of
+      10 kcal/mol H, chosen there to agree better with permeation data; with its
+      first value, 12, they cross at 655 <!-- claim: tstar_1um_Ed12 --> K. The
+      apparent pressure exponent can fall below or rise above one half.
     section: H
     status: published
     page: pages/H1.2-ward-dao-palladium-limiting-step/
@@ -7345,13 +7355,12 @@ models:
     slug: tsotsis-packed-bed-membrane-reactor
     title: "Tsotsis et al. (1992): packed-bed catalytic membrane reactor, conversion beyond equilibrium"
     description: >
-      Packed-bed membrane reactor, conversion beyond equilibrium: a porous Knudsen wall passes
-      every gas, so at a fixed pressure difference the tube drains into the shell. The page
-      tests whether the isothermal model Tsotsis et al. print, closed by named assumptions
-      because the paper prints no kinetics and no permeances, can give the model curves they
-      plot for any permeance and any rate constant; it recomputes every equilibrium line and
-      counts the points above them. Tests printed curves against the printed model; predicts
-      no physical reactor.
+      Ethane dehydrogenation in a packed bed inside a porous membrane tube. Without the reaction
+      in the membrane wall and with the printed feed, the isothermal model of Tsotsis et al. cannot give their curve of
+      conversion against residence time, whatever permeance and rate constant one chooses: its
+      highest conversion is 10.07 %, the curve reaches 11.14 %. The wall passes every gas, so the
+      limit is the equilibrium of feed plus sweep at the shell pressure. Tests printed curves
+      against the printed model; predicts no physical reactor.
     section: H
     status: published
     page: pages/H1.5-tsotsis-packed-bed-membrane-reactor/
@@ -8235,12 +8244,13 @@ models:
 
   - id: J1.10
     slug: van-deemter-plate-height
-    title: "The van Deemter equation: the three terms, the constants they were read off, and what the Gaussian costs"
+    title: "The van Deemter equation: the derivation holds, the constants are uncertain"
     description: >
-      Every chromatography textbook prints H = A + B/u + Cu and attributes it to van Deemter,
-      Zuiderweg and Klinkenberg (1956). This page rebuilds the paper's chain from the two-phase
-      balance to the three constants, computes the plate height a second way with a pymrm
-      solution of the column, and finds one printed equation that cannot be right.
+      The 1956 paper behind H = A + B/u + Cu, step by step. With the linear exchange rate that it
+      assumes, the derivation holds,
+      also when pymrm solves the column without using the formula. The constants of the gas-liquid columns
+      are uncertain: they rest on 36 plate heights, and the two fits to one column give a different A where
+      the theory requires the same. The page also corrects one misprinted denominator, in eq. (21).
     section: J
     status: published
     page: pages/J1.10-van-deemter-plate-height/
@@ -8249,8 +8259,9 @@ models:
     structures: [S4]
     phases: [gas-liquid, liquid-solid]
     predicts:
-      - the plate height of a chromatographic column as A + B/u + Cu, with each constant a product
-        of printed physical quantities rather than a fitted number
+      - the plate height of a chromatographic column as A + B/u + Cu, with each constant written in
+        diffusivities, particle size, phase fractions and film thickness; the packing factors and the
+        film thickness are themselves found from the fitted constants
       - the optimum carrier velocity and the minimum plate height, sqrt(B/C) and A + 2 sqrt(BC),
         checked against a root of dH/du found on the physical range
       - the effective liquid film thickness d_f from a measured C term, for three column/solute
@@ -8281,8 +8292,8 @@ models:
         note: >
           NOT ON DISK, NOT READ. Table 2's measurements originate with them; every value on this
           page is van Deemter et al.'s restatement of them, and the page claims nothing about the
-          original. The 1956 reference list prints this entry with a damaged year field and no
-          repair was attempted.
+          original. The 1956 reference list prints this entry as "54 50 45" (1954, volume 50, p. 45,
+          without the "19").
       - authors: ["Lapidus, L.", "Amundson, N. R."]
         container: "Journal of Physical Chemistry 56 984 (1952)"
         note: >
@@ -8414,8 +8425,8 @@ models:
       status: partial
       note: "Figs. 11.6-11.8 digitised by the planner; they are simulated curves, not measurements"
     note: >
-      The breakthrough concentration, the rate expression behind the drawn curves and the grids are not printed; the similarity
-      and the floor need none of them.
+      The breakthrough concentration, the rate expression behind the drawn curves and the grids are not printed. The floor needs
+      none of them; the scaling with b(Td)/b(Ta) holds for the printed linear rate and fails under film control.
     related: [J1.11, J1.9, J1.5, J1.1, I1.7]
 
   - id: J1.13
@@ -8893,16 +8904,16 @@ models:
     slug: springer-zawodzinski-gottesfeld
     title: "Springer, Zawodzinski and Gottesfeld (1991): water balance and resistance of a PEM fuel cell membrane"
     description: >
-      Springer, Zawodzinski and Gottesfeld's PEM fuel cell membrane model: whether the
-      membrane results of Table I, alpha = 0.4 and R_mem = 0.285 Ohm cm2, follow from the
-      printed membrane equations with the printed interface water fractions. Only with
-      the drag counted once in Eqs. 23 and 24 and with the unprinted rho_dry/M_m root-found
-      (0.0016942 <!-- claim: r4_cf_star --> mol/cm3); read literally, Eq. 24 needs alpha
-      below 0.2262 <!-- claim: r5_literal_bound -->. At that root Eq. 26 on the
-      dry thickness gives R_mem = 0.27875 <!-- claim: r4_R_star --> Ohm cm2,
-      -2.19 <!-- claim: r4_R_gap_pct --> % against the printed 0.285, and the swollen
-      conduction path over the same dry extent gives 0.30470 <!-- claim: r6_R_swollen_star -->; the paper does not say
-      which it used.
+      Springer, Zawodzinski and Gottesfeld's PEM fuel cell membrane model, solved from the printed
+      equations with the printed interface water fractions of Table I. With the drag counted once in
+      Eqs. 23 and 24, the printed alpha = 0.4 fixes the unprinted rho_dry/M_m at
+      0.0016942 <!-- claim: r4_cf_star --> mol/cm3; read literally, Eq. 24 needs alpha
+      below 0.2262 <!-- claim: r5_literal_bound -->. The membrane resistance is then
+      0.27875 <!-- claim: r4_R_star --> Ohm cm2, -2.19 <!-- claim: r4_R_gap_pct --> % against the
+      printed 0.285; the cause of this gap is not established, and the paper's resistance at full hydration
+      (0.13, p. 2339) favours the dry coordinate over a current path stretched by the swelling. With the same
+      constant the membrane gives the water flux that the printed anode humidity of the paper's second operating
+      case implies with a deviation of 0.42 <!-- claim: r8_gap_xw1_pct --> %.
     section: J
     status: published
     page: pages/J3.6-springer-zawodzinski-gottesfeld/
@@ -9034,9 +9045,11 @@ models:
     description: >
       The transient two-dimensional vanadium redox-flow cell of Shah, Watt-Smith and Walsh, with two porous
       electrodes, a membrane, current collectors and two tanks. The page solves the charge and vanadium balances
-      in one Newton system and tests the paper's statements on flow rate and porosity against a closed-form balance,
-      the drawn discharge curves and the contour maps, from which it also reads the rate constant of the negative
-      electrode.
+      in one Newton system and tests the paper's times with a one-line vanadium balance derived on the page. With the drawn
+      charge times and a start at 5 % state of charge the balance meets the discharge times the paper draws at 10 A and 1, 2 and
+      3 mL/s within 1.1 %. Eq. 34 of the paper allows one charge time for one state of charge where the paper prints three for
+      three porosities. The contour maps
+      also give the rate constant of the negative electrode.
     section: J
     status: published
     page: pages/J3.10-shah-vanadium-flow-battery/
@@ -9054,8 +9067,8 @@ models:
     data: {tier: 4, method: digitised, status: partial, note: "Measured voltages of Figs. 2 and 8, drawn curves and contour maps digitised for this page"}
     note: >
       Read in full from the page images (300 ppi). The proton diffusivity in the electrolyte, the units of the maps, the
-      flow rate of Fig. 11 and the end criterion of a discharge are not printed; the readings with competing values are scored. The 131 mV shift
-      and the rate constant k1 are fits of the authors. Water transport, pressure and migration are left out.
+      flow rate of Fig. 11 and the end voltage of a simulated discharge are not printed; the readings with competing values are scored. The 131 mV shift
+      and the rate constant k1 are fits of the authors. Water transport, pressure, the proton balance and migration are left out.
     related: [J3.1, J3.4, J3.6, J3.17]
 
   - id: J3.11
@@ -9065,7 +9078,9 @@ models:
       The one-dimensional gas-diffusion electrode of Weng, Bell and Weber for CO2 reduction to CO on silver, with six dissolved species, carbonate kinetics,
       migration and a gas phase, for a flooded and a wetted catalyst layer, and their planar electrode with one boundary layer. Switches test the cause
       of two features: without the reaction of CO2 with hydroxide the planar current has no maximum, but the reversal of the half-loading figure stays; it
-      disappears when the pH in the overpotentials is held at the bulk value or when the bicarbonate buffer is switched off.
+      disappears when the pH in the overpotentials is held at the bulk value or when the bicarbonate buffer is switched off. The curves belong to a parameter
+      set with six departures from the printed text, chosen or fitted to follow the paper's figures; with the printed values the reversal starts near -0.7 V vs RHE
+      and not near -1 V.
     section: J
     status: published
     page: pages/J3.11-weng-bell-weber-gas-diffusion-electrode/
@@ -9081,7 +9096,7 @@ models:
     pymrm_api: [construct_grad, construct_div, NumJac, BlockLayout, newton, checks.check_jacobian, checks.observed_orders]
     data: {tier: 6, method: digitised, status: complete, note: "Figs. 4 to 6 and 9 to 11 are the authors' simulated curves, digitised by the planner"}
     note: >
-      Read in full from the page images (300 ppi). The electronic supplement was not available. Henry's constant, the water dissociation rate,
+      Read in full from the page images (300 ppi). The electronic supplement was not read; items that the article does not print may be in it. Henry's constant, the water dissociation rate,
       the saturation curve and the planar boundary layer are not printed, and the article does not say whether the planar case uses its 0.5 M KHCO3;
       the saturation-curve case is not built.
     related: [J3.1, J3.4, J3.6, B1.1]
@@ -9090,13 +9105,14 @@ models:
     slug: chen-lgm50-dfn
     title: "DFN with a measured parameter set, LG M50 (Chen et al.): what the tuned parameters do"
     description: >
-      Chen et al. (2020) measure the parameters of a commercial 21700 cell (LG M50), tune eight of them to improve the
-      agreement of a Doyle-Fuller-Newman model with discharges at C/2, 1C and 1.5C, and print the set. The page builds the full
-      P2D cell from the printed equations and numbers in pymrm, with solid diffusion in every particle, and tests what
-      the paper says about its own model: that the measured Bruggeman exponents deplete the electrolyte within minutes
-      at 1C, and that the negative-electrode diffusivity is the more sensitive one. It shows that the tuned stoichiometric
-      capacity window is close to the rated capacity and that, in the model, the per-rate diffusivity changes the fully
-      relaxed voltage only through the discharged charge, since that voltage is the open-circuit voltage at that charge.
+      Chen et al. (2020) measured most of the parameters of a commercial 21700 cell (LG M50) and changed eight of them
+      to improve the agreement of a Doyle-Fuller-Newman model with discharges at C/2, 1C and 1.5C. The page
+      solves the model from the printed equations and numbers in pymrm, with solid diffusion in every
+      particle. With the measured Bruggeman exponents put back, the smallest electrolyte concentration falls
+      to 1 % of its initial value within five minutes at 1C, which supports one of the paper's reasons for
+      replacing them, and the negative-electrode diffusivity is the more sensitive one at all three rates. The tuned
+      stoichiometric capacity window is close to the rated capacity, and in the model the per-rate diffusivity
+      changes the fully relaxed voltage only through the discharged charge.
     section: J
     status: published
     page: pages/J3.17-chen-lgm50-dfn/
@@ -9129,6 +9145,8 @@ models:
       23-25, was not consulted: the page uses the fits as Chen et al. print them. Ecker et al. (2015) and
       Schmalstieg et al. (2018), cited by Chen et al. for literature activation energies and exchange currents,
       were not consulted either: the page is isothermal and uses none of their numbers.
+      Chen et al. credit the model to Newman and his collaborators: Newman and Tiedemann (1975), Doyle, Fuller and
+      Newman (1993) and Fuller, Doyle and Newman (1994), their refs. 16, 8 and 9, not consulted.
     data: {tier: 2, method: table, status: complete}
     related: [J3.4, J3.5, J3.1, D1.4, J1.7, J3.10, J3.48]
 
@@ -9181,11 +9199,13 @@ models:
     title: "Srinivasan and Newman (2004): a LiFePO4 electrode with a shrinking core, and which loss to reduce first"
     description: >
       The porous LiFePO4 electrode with a moving phase boundary in every particle, rebuilt from the paper. The page compares
-      what a faster diffusion and a smaller ohmic resistance each win back, by equal factors at three currents, and shows
-      where the order reverses up to a 2.5 V cut-off (the paper says that removing the contact and matrix
-      resistances helps mainly at high power, p. A1525). It checks the known closed form for one particle with a
+      what a faster diffusion and a smaller ohmic resistance each win back, by equal factors. Up to a 2.5 V cut-off, doubling
+      the diffusivity wins back more at 2.6 and 3.8 mA/cm2, and halving the contact and matrix resistances more at 6.5 mA/cm2 (the
+      paper says that removing these resistances helps mainly at high power, p. A1525, and calls both smaller particles and lower
+      ohmic losses "very critical", p. A1527). It checks the known closed form for one particle with a
       pseudo-steady shell against the
-      resolved front, measures what this shell changes in the capacity of the whole electrode, and compares the front with a
+      resolved front, finds that this shell, counted as full, changes the capacity of the whole electrode at constant current by at most
+      about 3.3 <!-- claim: c11_max --> of 156 mAh/g at the currents computed, and compares the front with a
       solid solution of equal diffusivity. It also reads the unit of the exchange current density and the correction of the
       matrix conductivity from the paper's own figures.
     section: J
@@ -9218,8 +9238,10 @@ models:
       The porous-electrode model of Biesheuvel and Bazant for capacitive charging, with double layers that take salt
       out of the pores, against two transmission lines in which the salt stays constant. The line with a
       voltage-dependent capacity holds within about 12 % <!-- claim: a_rule_all --> in the charge in the cases run, while the double layers
-      want less than a third of the salt in the pores, about 0.08 <!-- claim: rule_v --> V in the paper's example. At the
-      paper's `0.26 V` it gives twice the charge of the model after one diffusion time. The page adds conduction along
+      want less than a third of the salt in the pores, about 0.08 <!-- claim: rule_v --> V in the paper's example; the
+      paper's own condition, Eq. 22, is stricter. At the paper's `0.26 V` the line holds within `10 %` for the first
+      0.05 <!-- claim: early_10pct --> diffusion times and gives
+      twice the charge of the model after one. The page adds conduction along
       the pore walls, which the model leaves out, with the terms of Shocron and Suss (2017), and shows what it changes.
     section: J
     status: published
@@ -9267,7 +9289,7 @@ models:
       doi: 10.1149/1.2116607
     predicts: [current density and gas composition along the fuel channel, pressure rise in the anode, current with equilibrated and with frozen reforming]
     pymrm_api: [construct_grad, construct_div, BlockLayout, newton, checks.check_jacobian, checks.observed_orders, checks.find_roots]
-    data: {tier: 6, method: digitised, status: complete}
+    data: {tier: 4, method: digitised, status: complete}
     related: [A4.3, A4.5, D3.1, D3.8, J3.1, J3.6]
 
   - id: J3.48
@@ -9277,11 +9299,11 @@ models:
       Verbrugge and co-workers write the open-circuit potential of an insertion electrode as a sum of galleries and
       derive the chemical-potential gradient that a diffusion equation needs. This page rebuilds the model from its
       parameter table, finds that one figure and the appendix use the reciprocal of the width parameter, and solves
-      potential steps on a sphere of Table I graphite with pymrm for one constant lithium-vacancy coefficient. Read
-      as Fick's law, 10 mV steps give a diffusivity that varies about fifty-fold with composition and depends on the
-      direction of the step; dividing a single step, read at half uptake with the surface at equilibrium, by a
+      potential steps on a sphere of Table I graphite with pymrm. Even with one constant lithium-vacancy coefficient,
+      the diffusivity read from 10 mV steps changes with the potential, 39- to 57-fold between 0.05 and 0.25 V, and
+      with the direction of the step. Dividing a single step, read at half uptake with the surface at equilibrium, by a
       weighted mean of the thermodynamic factor returns the constant within 5 %, with x(U) known exactly. A slow surface
-      reaction without any such factor also gives a spread and an asymmetry. No measured diffusivity is compared.
+      reaction without any diffusion resistance gives the same two effects. No measured diffusivity is compared.
     section: J
     status: published
     page: pages/J3.48-msmr-open-circuit-potential/
@@ -9299,91 +9321,28 @@ models:
       year: 2017
       container: "Journal of The Electrochemical Society 164(11), E3243-E3253"
       doi: 10.1149/2.0341708jes
+    reference_secondary:
+      authors: ["Baker, D. R.", "Verbrugge, M. W."]
+      year: 2012
+      container: "Journal of The Electrochemical Society 159(8), A1341-A1350"
+      doi: 10.1149/2.002208jes
+      note: >
+        Flux law and Fick diffusivity. The sphere is Eq. 21 of Baker and Verbrugge (2018, J. Electrochem. Soc. 165(16),
+        A3952-A3964, doi 10.1149/2.0771816jes). Both were read. The weighted mean that corrects a step is of the type
+        of Crank (1956, The Mathematics of Diffusion, section 11.7, p. 256).
     data: {tier: 2, method: table}
-    origin_not_consulted: >
-      Baker and Verbrugge (2012, J. Electrochem. Soc. 159, A1341; ref. 7 of the paper), who described potential-step data
-      on graphite with a Darken factor and one diffusion constant, as the paper reports. Baker and Verbrugge
-      (2018, J. Electrochem. Soc. 165(16), doi 10.1149/2.0771816jes), cited in the documentation of PyBaMM for the
-      diffusion equation in the particle. Neither is on disk and neither was consulted.
     related: [J3.5, J3.17, J3.4, A4.7, J1.7, J1.1]
 
   - id: J4.1
     slug: monod
     title: "Monod: what a growth curve can and cannot pick out of the family"
     description: >
-      Froment, De Wilde & Bischoff section 1.5.2 prints the Monod equation as
-      eq. (1.5.2-1), defines its two constants by exactly two properties - the
-      asymptote r_m and the half-rate point K_S - and couples it to the biomass
-      balance eq. (1.5.2-2) and the constant-yield relation eq. (1.5.2-3); its
-      Chapter 1 reference list carries "Monod, J., Annu. Rev. Microbiol., 3, 371
-      (1949)", the exact citation this case catalogues, confirmed here on a 300 ppi
-      crop. Rawlings & Ekerdt p. 596 prints the same equation beside four
-      alternatives - Blackman, Tessier, Moser and Contois - and calls it "the
-      simplest form of the Langmuir adsorption isotherm". THIS PAGE ASKS WHETHER
-      DATA CAN PICK MONOD OUT OF THAT FAMILY, and answers with numbers.
-      TWO OF THE FOUR CANNOT BE SEPARATED FROM IT BY ANY CONSTANT-YIELD BATCH RUN,
-      AND THIS IS EXACT. Moser contains Monod at n = 1. And CONTOIS IS MONOD
-      REPARAMETERISED: constant yield makes X = phi(a - S), so
-      mu_m S/(K_sx X + S) = (mu_m/beta) S/(K_sx phi a/beta + S) with
-      beta = 1 - K_sx phi - a bijection between the two parameter pairs, sympy
-      residual exactly zero, confirmed to below 1e-3 <!-- claim: contois_map_KS_relerr --> in both constants by two
-      optimisers started from different places on the two parameterisations (the
-      exact residuals are those optimisers' exit tolerances, printed on the page
-      and registered as bounds that every run checks, not as values). Of the
-      two that ARE separable at this design, Blackman needs 1.30 <!-- claim: Nstar_blackman --> repeats of the run
-      and Tessier 10.3 <!-- claim: Nstar_tessier -->, N* being a half-power threshold rather than a
-      detection sample size.
-      MONOD AND BLACKMAN AGREE EXACTLY ON BOTH PROPERTIES FROMENT DEFINES THE
-      CONSTANTS BY - the asymptote, and the half rate at S = K_S, which sits on
-      Blackman's linear branch - and differ by EXACTLY mu_m/3 at the branch switch
-      S = 2 K_S, and by mu_m(3-2 sqrt 2)/2 = 0.0858 <!-- claim: sym_blackman_gap_lower_over_mum --> mu_m at S = (sqrt 2 - 1) K_S on
-      the lower branch. Both closed forms, both checked against a root-found
-      extremum.
-      AND ON THE ONE REAL DATASET, THE RANKING OF THE FIVE IS DECIDED BY THE DATA
-      REDUCTION, NOT BY THE DATA. Levenspiel's Problem 29.18 prints seven intervals
-      of a batch run, attributed by him to Monod (1958) p. 74 - not the 1949 paper,
-      and not consulted. Fit them as the exercise invites, comparing
-      ln(Cc_end/Cc_start)/dt with mu evaluated at the interval-AVERAGE substrate
-      concentration, and Monod comes LAST of the four two-parameter laws (RMS
-      0.054690 <!-- claim: rmsA_Monod --> 1/h against Blackman's 0.026772 <!-- claim: rmsA_Blackman -->) while Moser's exponent n = 1.93 <!-- claim: routeA_n_moser -->
-      clears the F test at F = 12.27 <!-- claim: routeA_F_moser_vs_monod --> against F(1,4) = 7.71 <!-- claim: F_crit_95 --> - a verdict CO-CAUSED
-      by the one printed cell the page flags, since at that cell's balance-implied
-      60.18 <!-- claim: balance_row4_imputed_CA --> route A gives F = 5.45 <!-- claim: routeA_F_imputed --> against the same critical value and the verdict flips. Do
-      the interval average EXACTLY instead - the same seven growth rates, the same
-      five models, no new parameter, with the substrate trajectory taken from the
-      table's own material balance rather than from the printed averages (route B
-      never reads the CA_bar column, and the balance line it uses is the SIX-ROW
-      one) - and Monod's residual falls 42 % <!-- claim: routeB_monod_rms_drop --> to 0.031466 <!-- claim: rmsB_Monod -->, Blackman becomes the
-      worst of the four, n drops to 1.51 <!-- claim: routeB_n_moser --> and F to 1.44 <!-- claim: routeB_F_moser_vs_monod -->.
-      A SEEDED BOOTSTRAP PRICES THAT, WITH A CONTROL, every draw refitted the way
-      route A fits the real data rather than read off the scan grid. On data the
-      Monod model itself generates, the reduction rejects Monod 36.5 % <!-- claim: boot_size_forward_truth --> +- 1.1 % <!-- claim: boot_size_forward_se --> of
-      the time and drives the median fitted exponent to 1.61 <!-- claim: boot_median_n_forward_truth --> +- 0.0074 <!-- claim: boot_median_n_forward_se -->; on data
-      drawn from the reduction's OWN model, where it is correctly specified, it
-      sits AT nominal size, 4.95 % <!-- claim: boot_size_control_truth --> +- 0.5 % <!-- claim: boot_size_control_se -->, and returns 1.01 <!-- claim: boot_median_n_control_truth --> +- 0.0049 <!-- claim: boot_median_n_control_se -->. Those six
-      numbers are Monte-Carlo estimates at 2000 seeded draws - four frequencies
-      and two medians, not six frequencies - and every quotation of them carries
-      its sampling error; at that draw count the frequencies are seed-independent
-      in their leading figure only and the medians to at least two figures. So the
-      small-sample F
-      approximation at n = 7 is essentially exact and is not the culprit - the
-      reduction is - and the observed F = 12.27 <!-- claim: routeA_F_moser_vs_monod --> has p = 0.23 <!-- claim: boot_p_of_observed_F --> +- 0.0094 <!-- claim: boot_p_of_observed_F_se --> against a
-      properly generated Monod null. Fits read off the scan grid without refinement
-      give 30.8 % <!-- claim: boot_gridonly_size_forward --> and a conservative-looking 2.1 % <!-- claim: boot_gridonly_size_control -->, a break row.
-      The bias behind it is
-      0.0663 <!-- claim: bias_max_abs_excl_bad_row --> 1/h at CA_bar = 9, which is 1.21 <!-- claim: bias_over_routeA_rms --> TIMES THE RESIDUAL SCATTER the
-      ranking is read off, and it has a sign: mu is concave, so the shortcut makes
-      every saturating law look too gradual near exhaustion.
-      THE EXPERIMENT THAT DOES SEPARATE CONTOIS FROM MONOD IS NAMED AND PRICED: a
-      chemostat sweeping the FEED. Monod washes out at D_c = mu_m S_f/(K_S + S_f),
-      Contois at D_c = mu_m whatever the feed; the two cross at EXACTLY S_f = a,
-      the substrate intercept of the batch run's own material balance (root-found
-      at 197.1 <!-- claim: Sf_crossing --> against 197.120 <!-- claim: balance_a -->, equal within the Contois fit's exit tolerance), and
-      differ by a factor 1.83 <!-- claim: Dc_ratio_at_Sf20 --> at S_f = 20.
-      ONE PRINTED CELL IS REPORTED AND NOT REPAIRED: the table's fourth
-      interval-average substrate concentration is off the constant-yield line the
-      other six rows fix at R^2 = 0.99996 <!-- claim: balance_R2_six_rows --> (all seven give 0.98505 <!-- claim: balance_R2_all_rows -->), and a
-      leave-one-out sweep says which row rather than merely that one is off.
+      A growth curve shows that growth saturates, but one batch run may not show which law it
+      follows: on seven intervals printed by Levenspiel, Monod's equation and four alternatives
+      all fit with a misfit below 0.04 1/h, and Contois's law is the same curve as Monod's. The
+      page fits the five laws with the exact interval average and at the printed average
+      substrate, and computes a second batch run and a chemostat that separate Contois from
+      Monod.
     section: J
     status: published
     page: pages/J4.1-monod/
@@ -9432,18 +9391,13 @@ models:
         the exact 1949 citation in its Chapter 1 reference list on book p. 58) and
         CARRIES it, coupling it to the biomass balance rather than merely printing
         the form. THE FILENAME SAYS "Froment_Bischoff": this is the THIRD edition
-        and De Wilde is a full author. Its born-digital text layer nonetheless
-        LOSES EVERY OPERATOR IN AN EQUATION - each Symbol-font operator extracts
-        as an unmappable Private-Use-Area glyph (U+F02D for the leading minus of
-        eq. (1.5.2-3), U+F03D for the = beside it), emitted by all three pdftotext
-        modes and rendering as nothing - so everything load-bearing was read on a
-        300 ppi render. This corrects the "dropped the leading term" diagnosis the
-        published J4.6 gives for eq. (1.5.1-17) of the same book.
+        and De Wilde is a full author. Equations were read on 300 ppi page images.
         RAWLINGS & EKERDT 2nd edn p. 596 is used as a MODEL CATALOGUE and for its
         chemostat balances eqs. (10.18)-(10.19), NOT as a second E1.1 target, and
         nothing is adjudicated between the books. Its five growth laws are cited
-        there to Bailey & Ollis and Shuler & Kargi, so NOTHING on the page is
-        attributed to Blackman, Tessier, Moser or Contois personally.
+        there to Bailey & Ollis and Shuler & Kargi, so nothing on the page is
+        attributed to Blackman, Tessier or Moser personally. Contois (1959) is cited for three
+        statements read on its pp. 46 to 48.
         THE DATA COME FROM A THIRD BOOK AND FROM A DIFFERENT MONOD PUBLICATION:
         Levenspiel, "Chemical Reaction Engineering", 3rd edn (1999), Problem 29.18,
         book p. 644, which presents them as "the reported data for one of his runs"
@@ -9455,17 +9409,16 @@ models:
       method: table
       status: complete
     note: >
-      IDENTIFIABILITY IS A PROPERTY OF THE EXPERIMENT, NOT OF THE MODEL, and this
-      page is that sentence made quantitative. Two of the four alternatives
-      Rawlings & Ekerdt print beside Monod are provably indistinguishable from it
-      on a constant-yield batch run - Moser by nesting, Contois by an exact
-      reparameterisation - so a batch fit that "prefers" one of them is reporting
-      its own optimiser. Of the two that are separable, only Blackman is resolvable
-      by the single run available, at N* = 1.30 <!-- claim: Nstar_blackman --> repeats against Tessier's 10.3 <!-- claim: Nstar_tessier -->.
-      The page's second finding is methodological and cost the first: the ranking
-      of the five laws on the one real dataset flips depending on whether the rate
-      law is evaluated at the interval-average substrate concentration or averaged
-      across the interval, and a seeded bootstrap WITH A CONTROL ARM shows the
+      IDENTIFIABILITY IS A PROPERTY OF THE EXPERIMENT, NOT OF THE MODEL. In one
+      constant-yield batch run Contois's law is the same curve as Monod's, by an exact
+      reparameterisation; a second run with much less total substrate, or a chemostat at two
+      feeds, can separate them. Moser contains Monod, so only its exponent can be tested. In a
+      chi-square test of one law against the averages of the repeats, about one run gives
+      an even chance of rejecting Blackman (N* = 1.30 <!-- claim: Nstar_blackman -->); Tessier
+      needs six to nine (N* = 10.3 <!-- claim: Nstar_tessier -->).
+      The ranking of the five laws on the one batch run used here depends on whether the rate
+      law is evaluated at the interval-average substrate concentration or averaged across the
+      interval, and on one doubtful printed cell. A seeded bootstrap with a control arm shows the
       shortcut rejects a true Monod 36.5 % <!-- claim: boot_size_forward_truth --> +- 1.1 % <!-- claim: boot_size_forward_se --> of the time against
       4.95 % <!-- claim: boot_size_control_truth --> +- 0.5 % <!-- claim: boot_size_control_se -->, i.e. at nominal, for its own correctly-specified model. Every empirical number is a goodness of fit and is
       labelled one; the identities are proofs and are labelled structural; and the
@@ -9478,7 +9431,7 @@ models:
       [1973]; Rawlings' mu_m S/(K_s+S+K_1 S^2)) belongs to J4.2 and gets no
       quantitative treatment here; Williams' structured model, eqs. (1.5.2-5) to
       (1.5.2-8) of the same section, is J4.9's.
-    related: [J4.2, J4.6, J4.8, J4.9, J1.1, C1.1, B1.1, J4.7, J4.10]
+    related: [J4.2, J4.3, J4.6, J4.8, J4.9, J1.1, C1.1, B1.1, J4.7, J4.10]
 
   - id: J4.2
     slug: andrews-substrate-inhibition
@@ -9785,40 +9738,26 @@ models:
     slug: michaelis-menten-briggs-haldane
     title: "Michaelis-Menten and Briggs-Haldane: one rate law, two constants, and what data can decide between them"
     description: >
-      Froment, De Wilde & Bischoff section 1.5.1 derives the enzyme rate law
-      twice: by rapid equilibrium, eq. (1.5.1-8) with K_M = k_-1/k_1, named there
-      "the Michaelis-Menten equation", and by the pseudo steady state "formulated
-      by Briggs and Haldane", the identical expression with K_M = (k_-1 + k_2)/k_1,
-      eq. (1.5.1-14). The page asks what an experiment can settle. No
-      steady-state rate measurement can: under the reparameterisation
-      k_2 = r_m/C_E0, k_-1 = k_2/rho, k_1 = (k_-1+k_2)/K_M, eq. (1.5.1-13) is
-      eq. (1.5.1-15) and d r/d rho = 0, proved in sympy and checked to below
-      1e-14 <!-- claim: rate_law_rho_degeneracy_max_rel --> over eight decades of
-      rho. A batch transient does see rho, at order eps = C_E0/(c_A0 + K_M), but
-      the largest spread, 0.9773 <!-- claim: rho_spread_induction_over_eps --> eps,
-      sits in the induction layer at t = 2.011e-7 <!-- claim: rho_spread_induction_peak_min -->
-      min. Over the window the source table samples only
-      0.242 <!-- claim: rho_spread_over_eps_trace_limit --> eps survives, and with
-      r_m, K_M and C_E0 free to compensate, telling rho = 1e-4 from 1e4 at the
-      table's 5e-4 cmol/L resolution needs eps = 5.798e-2 <!-- claim: eps_star_discrimination_with_compensation -->,
-      a factor 18.20 <!-- claim: eps_star_compensation_penalty --> more enzyme than
-      the same statistic with nothing free, at which the quasi-steady-state
-      approximation is itself off by 88.9 <!-- claim: qssa_error_at_discrimination_eps_over_resolution -->
-      times that resolution. The seven-point batch table of Rawlings & Ekerdt
-      Exercise 9.15 gives r_m = 0.162583 <!-- claim: mm_fit_rm_cmol_per_L_min -->
-      cmol/(L min) and K_M = 0.503055 <!-- claim: mm_fit_KM_cmol_per_L --> cmol/L
-      at 4.02e-3 <!-- claim: mm_fit_rms_cmol_per_L --> RMS against
-      3.90e-2 <!-- claim: null_first_order_rms_cmol_per_L --> for a first-order
-      null, and the two elementary-step parameters are not significant
-      (F = 1.90 <!-- claim: full_model_F_statistic --> against
-      F_crit,95 = 9.55 <!-- claim: full_model_F_crit_95 -->). The quasi-steady
-      state is controlled by C_E0/(c_A0 + K_M), not C_E0/c_A0, and rho* for the
-      rapid-equilibrium route is computed twice, 0.080 % <!-- claim: rho_star_equilibrium_two_route_rel_diff -->
-      apart. Two printed defects, reported and not repaired: p. 24's limit
-      "rA = k1CE0" [sic], contradicted by the book's own equations, and p. 25's
-      "Lineweaver-Burke plot of 1/r versus CA" [sic], where 1/r is strictly convex
-      in C_A and no straight line comes closer than 31.7 % <!-- claim: lineweaver_printed_axes_nonlinearity_minimax -->
-      of its range over 0.05 to 1.0 cmol/L.
+      The Michaelis constant K_M of an enzyme does not tell you how fast the enzyme
+      binds and releases its substrate. Froment, De Wilde & Bischoff (section 1.5.1)
+      derive the same rate law from binding at equilibrium, with K_M = k_-1/k_1, and
+      from a complex at steady state, with K_M = (k_-1 + k_2)/k_1. Steady-state rates
+      give r_m and K_M and cannot give the ratio rho = k_2/k_-1, proved in sympy. A
+      batch run does depend on rho, but at the same r_m and K_M it changes the
+      substrate concentration by at most about eps c_A0, with
+      eps = C_E0/(c_A0 + K_M) the parameter of Segel and Slemrod (1989), and most in
+      the first moments, while the complex forms. To tell rho = 1e4 from 1e-4 with 25
+      samples in 18 min at a resolution of 5e-4 cmol/L, eps must be
+      7.0e-3 <!-- claim: eps_star_comp_CE0_known --> when C_E0 is known and
+      5.798e-2 <!-- claim: eps_star_discrimination_with_compensation --> when it is not. The
+      seven-point batch table of Rawlings & Ekerdt Exercise 9.15 gives
+      r_m = 0.162583 <!-- claim: mm_fit_rm_cmol_per_L_min --> cmol/(L min) and
+      K_M = 0.503055 <!-- claim: mm_fit_KM_cmol_per_L --> cmol/L; it supports a second
+      parameter but does not show saturation, since a power law fits to
+      1.23 <!-- claim: power_law_rms_ratio --> times the same RMS. Two printed defects,
+      reported and not repaired: p. 24's limit "rA = k1CE0" [sic], contradicted by the
+      book's own equations, and p. 25's "Lineweaver-Burke plot of 1/r versus CA"
+      [sic], where 1/r is linear in 1/C_A and not in C_A.
     section: J
     status: published
     page: pages/J4.6-michaelis-menten-briggs-haldane/
@@ -9869,30 +9808,31 @@ models:
         second route as "formulated by Briggs and Haldane" - plus Problem 2.4's
         compound name "The Michaelis-Menten (Briggs-Haldane) mechanism", under
         which the book prints the BRIGGS-HALDANE constant. No sentence of the form
-        "Michaelis and Menten showed/assumed/argued" appears anywhere on the page
-        or in its metadata; that sweep was done deliberately, against the A3.2
-        attribution-drift defect class.
+        "Michaelis and Menten showed/assumed/argued" is attributed to Froment.
+        LEVENSPIEL DOES CITE BOTH: Problem 2.23 (p. 37) says that Michaelis and
+        Menten (1913) used an equilibrium assumption and that Briggs and Haldane,
+        Biochem. J. 19, 338 (1925), used a steady-state assumption in its place.
         AND THE BOOK PRINTS NO CITATION FOR EITHER ORIGIN - a checked negative
         claim, with the search described on the page: a full-text search of all
         902 PDF pages for michaelis|menten|briggs|haldane returns FOURTEEN lines -
         five in sections 1.5.1-1.5.2, three in Problem 2.4, three in later running
         text, three in the Subject Index, the same fourteen in all three
         pdftotext modes - none a bibliographic entry; the Chapter 1 REFERENCES list (book pp. 58-59)
-        was read in full at the alphabetical positions the entries would occupy,
-        and Graef & Andrews [1973], Monod [1949] and Williams [1967] - the other
-        named results of section 1.5 - ARE there; the Subject Index carries page
-        numbers only.
+        was read in full at the alphabetical positions the entries would occupy;
+        it does hold Graef & Andrews [1973], Monod [1949] and Williams [1967], and
+        the Lineweaver-Burke plot, also named in section 1.5, is not cited either.
+        THE GROUP eps = C_E0/(c_A0 + K_M) is from Segel, L. A. & Slemrod, M., SIAM
+        Review 31, 446-477 (1989), read on pp. 450 (eq. 18b) and 451.
         LEVENSPIEL, "Chemical Reaction Engineering", 3rd edn (1999), p. 615, is
         NOT a second canonical source and nothing is adjudicated between the two
-        books. He is cited for exactly two printed things, both read at 600 ppi
+        books. Page 615 is cited for two printed things, both read at 600 ppi
         native: the reciprocal plot's axes "1/(-r_A) versus 1/C_A", which
-        corroborates the second printed defect independently of Froment's own
-        algebra; and his claim that the direct C_A-versus-tau fit "is direct, is
-        less prone to fiddling, and is more reliable", which this page measures
-        (the reciprocal construction returns K_M -46.7 % <!-- claim: lb_KM_bias_vs_nls -->
-        and r_m -34.1 % <!-- claim: lb_rm_bias_vs_nls --> off the direct fit on the
-        one dataset, of which 14.0 % <!-- claim: lb_KM_bias_finite_difference_only -->
-        on K_M is the differencing alone).
+        corroborates the second printed defect; and his statement that the method
+        that fits C_A versus tau "is direct, is less prone to fiddling, and is more
+        reliable". On the one table the reciprocal construction returns K_M
+        -46.7 % <!-- claim: lb_KM_bias_vs_nls --> and r_m -34.1 % <!-- claim: lb_rm_bias_vs_nls --> off
+        the page's nonlinear fit; the differencing alone moves K_M by
+        14.0 % <!-- claim: lb_KM_bias_finite_difference_only --> upward.
     data:
       tier: 2
       method: >
@@ -9914,7 +9854,7 @@ models:
         0.61 % <!-- claim: mm_fit_KM_rel_dev_from_half --> of 0.5 cmol/L.
         C_E0 is not printed either, so r_m cannot be split into k_2 and the enzyme
         loading and eps cannot be evaluated for that run at all. NOTHING THE PAGE
-        CONCLUDES DEPENDS ON THE TABLE. The second dataset is the FIRST FIFTEEN of
+        CONCLUDES ABOUT THE RATE LAW DEPENDS ON THE TABLE. The second dataset is the FIRST FIFTEEN of
         the eighteen numbered equations of Froment 1.5.1 ((1.5.1-16) to
         (1.5.1-18) are competitive inhibition and are out of scope) plus nine
         prose claims, quoted verbatim with the two printed defects flagged and not
@@ -9932,10 +9872,13 @@ models:
       The seven Exercise 9.15 points are the same points the fit is reported
       against, so that agreement is a goodness of fit; the one empirical claim is
       the 9.71 <!-- claim: null_first_order_rms_ratio --> times RMS ratio against
-      the best first-order null, a claim about saturation. Everything else is an
+      the best first-order null, which supports a second parameter and does not show
+      saturation. Everything else is an
       exact algebraic identity or a computed property of the printed equations.
-      The F test's nesting is non-regular (the null sits on the boundary C_E0 = 0),
-      and the boundary makes "not justified" hold a fortiori. The misfit of a
+      The F test's nesting is non-regular (the null sits on the boundary C_E0 = 0), so
+      the table is only approximate; in simulated runs of the two-parameter law F is as
+      large as in the data in about 7 % <!-- claim: full_model_F_simulated_share --> of
+      the cases, so the extra parameters are not justified, by a small margin. The misfit of a
       wrong-rho model comes from an optimiser, an upper bound on a minimum, so
       "cannot be separated" is the safe direction. Every maximum over t is a root
       of the analytic time derivative after a logarithmic and uniform scan, and
@@ -10017,11 +9960,11 @@ models:
     slug: ray-free-radical-moments
     title: "Method of moments (free radical)"
     description: >
-      Ray's (1972) free-radical moment equations in dimensionless groups, used to test his statement that the dead polymer formed at
-      any instant has "1.5 <= mu_w/mu_n <= 2.0" and that larger values must come from variations with time or special phenomena such as the gel effect, by his two routes: the
-      moments and the dead-polymer distribution. The band is the range of instantaneous polydispersities in the long-chain limit
-      (long-chain limit 1.875 <!-- claim: r3_lch_limit --> at a combination share of one half), and the instantaneous polydispersity stays below 2 at every finite chain length in the model's domain.
-      In the chosen isothermal batch B0, accumulated polydispersity reaches 2.3526 <!-- claim: r4_b0_pdi --> as alpha varies at fixed beta = 0, against 1.9970 <!-- claim: r4_b0_frozen --> at frozen conditions.
+      In Ray's (1972) equations for free-radical polymerisation, long chains formed at one moment have a polydispersity between about 1.5
+      (all growing chains stop by joining in pairs) and just under 2 (none do); Ray states this range. The page works out the values in between
+      from his equations (long-chain limit 1.875 <!-- claim: r3_lch_limit --> when half of the growing chains stop by joining) and shows one batch without joining, with chosen parameters,
+      in which the polymer collected over time reaches 2.3526 <!-- claim: r4_b0_pdi -->, against 1.9970 <!-- claim: r4_b0_frozen --> at frozen conditions,
+      because chains made late are shorter than chains made early.
     section: J
     status: published
     tier: T0
@@ -10242,12 +10185,12 @@ models:
       The multigrain model of olefin polymerisation on a solid catalyst: diffusion through the pores of a
       growing polymer particle and through the polymer shell round each catalyst fragment. The page tests the
       paper's criteria and regime maps against its own equations and Table I, computes the temperature rise at
-      its typical operating points, and follows a particle whose shells grow at their own rates. Whether growth
-      reduces the diffusion resistance from the start depends on how the particle grows: at the lowest pore
-      diffusivity of Table I a 60 um propylene slurry particle whose shells grow at their own rates first loses
-      between a quarter and three eighths of its rate if it shows about 1000 g/(g cat h), and about two
-      thirds if it shows 4000 (both by Eq. 42, without the film), the range covering the transport terms kept (quasi-steady, storage, film, an estimated monomer flow). The growth
-      balance is the page's own.
+      its typical operating points, and follows a particle whose shells grow at their own rates, the idea of the
+      multigrain model (Yermakov et al. 1970, as cited by the paper). A strongly diffusion-limited particle first
+      loses rate, until its diameter has about doubled; from then on growth raises the rate, as the paper says. At
+      the lowest pore diffusivity of Table I a 60 um propylene slurry particle, with monomer storage and an external
+      film, loses 30 % if it starts near 900 g/(g cat h) and 69 % if it starts near 2700, without storage and film
+      (starts of 1000 and 4000) 37 and 79 %. The rate falls for about 10 s. The growth balance was derived for the page.
     section: J
     status: published
     page: pages/J5.4-floyd-multigrain-model/
@@ -10264,7 +10207,7 @@ models:
     data: {tier: 4, method: digitised, status: partial, note: "Figs. 4-12 digitised for this page; model curves of the paper, not measurements"}
     note: >
       Read in full from the page images (300 ppi). The catalyst density is not printed (2.0 g/cm3 chosen, inside the
-      window the drawn lines imply), and the paper prints no growth equation: the growing-shell balance is the page's own.
+      window the drawn lines imply), and the paper prints no growth equation: the growing-shell balance was derived for the page.
     related: [J5.1, J5.3, J5.6, B1.1, B1.4, B1.6, B3.2]
   - id: J5.6
     slug: smith-ewart-emulsion-polymerisation
@@ -10294,11 +10237,12 @@ models:
     slug: soares-hamielec-site-deconvolution
     title: "Soares and Hamielec (1995): how many site types a chain-length distribution can show"
     description: >
-      The deconvolution of a chain-length distribution into most probable distributions, one per
-      catalyst site type, rebuilt from the paper with both of its optimisers and its rules for adding
-      sites. The page recovers the printed sums of squares for two to five sites after correcting two printed masses, shows
-      that the sixth site of the test case is found because the test data carry almost no error, and
-      measures the noise and the spacing between sites at which one more site can be told apart.
+      Some polymerisation catalysts hold several kinds of active site, and the chain-length
+      distribution is a sum of one simple curve per kind. Soares and Hamielec (1995) find all
+      six kinds in a computed test because its data are almost free of error; with random errors
+      as large as those left in their polypropylene fit, the best possible test finds the sixth
+      in about 13 % of cases (71 independent points with errors of equal
+      size, 5 % false alarms).
     section: J
     status: published
     page: pages/J5.8-soares-hamielec-site-deconvolution/
@@ -10327,8 +10271,8 @@ models:
       equation with the absorption and scattering coefficients that Cassano and Alfano (2000) report
       for three TiO2 powders. Discrete ordinates in pymrm give the local rate of photon absorption
       and the plateau of the absorbed fraction, which depends on the absorption share of the
-      extinction and on the phase function and not on the loading; a transmission line does not
-      see that share. The coefficients, and so the plateaus, are digitised.
+      extinction and on the phase function and not on the loading; a transmission line
+      gives the extinction coefficient when the detector sees only the unscattered beam, and does not see that share. The coefficients, and so the plateaus, are digitised.
     section: J
     status: published
     page: pages/J6.1-zero-reflectance-radiative-transfer/
@@ -10369,7 +10313,8 @@ models:
       from conversions at six concentrations. The page recovers the path of the paper from its printed table,
       gives it a confidence interval, and refits the same table with the spread of the chords of a circle:
       the fit is as good and the flux is 5 % higher. A pymrm model of the channel cross-section, with laminar
-      flow, diffusion and light absorbed along each ray, shows that slow mixing moves the path by about 1 %
+      flow, diffusion and light absorbed along each ray, shows that slow mixing in a straight channel, at the
+      diffusivity assumed in the supplement, moves the path by about 1 %
       and the fitted flux hardly at all. For one run at an absorbance over the diameter of 3.2 <!-- claim: c8_A_run --> or more and
       a conversion of 28 <!-- claim: x_run_pct --> % or less (33 to 330 s with the light of the paper's table), the two fitted light models
       differ by about 2 % or less in flux.
@@ -10429,9 +10374,10 @@ models:
     title: "Aillet et al. (2015): diffusion limitation in a microphotoreactor, light gradient and velocity profile together"
     description: >
       The two-dimensional model of Aillet et al. for a photoreaction in a thin channel: light that fades with
-      depth, laminar flow and diffusion over the depth. In the paper's example at ten times the advised light
-      flux 6.3 points of conversion are lost: 2.1 by the light gradient alone, 1.1 by the velocity profile alone,
-      and the rest only because the slow liquid lies at the lit walls. If only the reactant absorbs and the
+      depth, laminar flow and diffusion over the depth. In the paper's example, at ten times the light
+      flux that it advises as the maximum, 6.3 points of conversion are lost against a channel mixed over its
+      depth that receives the same light: 2.1 by the light gradient alone, 1.1 by the velocity profile alone,
+      and the rest because the slow liquid lies at the lit walls. If only the reactant absorbs and the
       velocity is even, nothing is lost in this model.
     section: J
     status: published

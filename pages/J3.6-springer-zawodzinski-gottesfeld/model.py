@@ -124,6 +124,18 @@ def alpha_eq7_xO4(xO4, xI, nuO, xON):
     return ((nuO - 1.0) * q / xO4 - nuO - q) / (2.0 * q)
 
 
+def xw1_eq8(alpha, xI, nuH):
+    """Eq. 8: water fraction in the anode channel (interface 1) at a net flux alpha."""
+    q = alpha * (1.0 - xI)
+    return (nuH * xI - q) / (xI - q + nuH - 1.0)
+
+
+def xw4_eq7(alpha, xI, nuO, xON):
+    """Eq. 7: water fraction in the cathode channel (interface 4) at a net flux alpha."""
+    q = (1.0 - xI) * xON
+    return (xI * nuO + 2.0 * (1.0 + alpha) * q) / (nuO + (2.0 * alpha + 1.0) * q)
+
+
 def vcell_eq27(J, R, xO3, xliq, C, T_K, Rgas):
     """Eq. 27 solved for V_cell, with eta = V_oc - V_cell - J R_mem."""
     F = C["F"]
@@ -163,13 +175,15 @@ class Membrane:
     J, T, t : float
         Current density A/cm2, cell temperature degC, membrane thickness cm.
     C : dict
-        The printed constants (``constants``).
+        The printed constants (``constants``). ``C["eq22_lambda_min"]`` is the water
+        content above which ``d_lambda`` holds (4 for Eq. 22); a solution at or below it
+        raises ``ValueError``. With another diffusivity, set it to that function's limit.
     reading : str
         ``corrected`` or ``literal`` drag (see ``drag``).
     arrh : bool
         Include the Arrhenius factor of Eq. 22.
     d_const : float or None
-        Constant D in cm2/s in place of Eq. 22 (V1).
+        Constant D in cm2/s in place of Eq. 22 (V1); it has no lower limit in lambda.
     scheme : Scheme
         Discretisation choices.
     """
@@ -225,14 +239,24 @@ class Membrane:
         lam = lam.reshape(self.n, 1)
         return self.numjac(lambda x: self._res(x, self.u), lam)
 
+    def check_range(self):
+        """Raise ``ValueError`` when lambda, faces included, leaves the range of ``d_lambda``."""
+        lo, low = self.C["eq22_lambda_min"], min(self.lam2, self.lam3, float(self.lam.min()))
+        if self.d_const is None and low <= lo:
+            raise ValueError(
+                f"lambda falls to {low:.4g}, and the diffusivity d_lambda holds only above "
+                f"{lo:g} (Eq. 22). Keep both interface values above {lo:g}, or replace d_lambda "
+                "by a function that holds there and set C['eq22_lambda_min'] to its limit.")
+
     def solve(self, u=None):
-        """Solve for lambda at c_f = u C_REF (u kept when None)."""
+        """Solve for lambda at c_f = u C_REF (u kept when None); see ``check_range``."""
         if u is not None:
             self.u = u
         r = newton(self._fun, self.lam, tol=self.scheme.tol, stagnation=True)
         if not r.success:
             raise RuntimeError(f"membrane solve failed: {r.message}")
         self.lam = r.x.reshape(self.n, 1)
+        self.check_range()
         return self
 
     def _fun_b(self, x, alpha_target):
@@ -251,17 +275,21 @@ class Membrane:
         return res, jac
 
     def solve_alpha(self, alpha_target, u0=None):
-        """Bordered Newton: lambda and c_f together, with the row alpha - target = 0."""
+        """Bordered Newton: lambda and c_f together, with the row alpha - target = 0.
+
+        Returns the object itself; the constant found is its property ``c_f``."""
         x0 = np.concatenate((self.lam.reshape(-1), [u0 if u0 is not None else self.u]))
         r = newton(self._fun_b, x0, args=(alpha_target,), tol=self.scheme.tol,
                    stagnation=True)
         if not r.success:
             raise RuntimeError(f"bordered solve failed: {r.message}")
         self.lam, self.u = r.x[: self.n].reshape(self.n, 1), float(r.x[self.n])
+        self.check_range()
         return self
 
     @property
     def c_f(self):
+        """rho_dry/M_m, mol/cm3."""
         return self.u * C_REF
 
     def boundary_flux(self):
@@ -278,11 +306,16 @@ class Membrane:
         return self.boundary_flux()[0] / self.I
 
     def resistance(self, swollen=False):
-        """Eq. 26, R = t int dzeta/sigma (midpoint rule on the cells); ``swollen`` adds
-        the factor (1 + s lambda) of the wet thickness."""
+        """Eq. 26, R = t int dzeta/sigma (midpoint rule on the cells). ``swollen``
+        adds the factor (1 + s lambda): t is still the dry thickness, and the current
+        path is stretched by the swelling."""
         lam = self.lam.reshape(-1)
         w = (1.0 + self.C["eq21_s"] * lam) if swollen else 1.0
         return float(self.t * np.sum(np.diff(self.x_f) * w / sigma(lam, self.T, self.C)))
+
+    def swelling(self):
+        """Wet over dry thickness, int (1 + s lambda) dzeta (midpoint rule on the cells)."""
+        return float(np.sum(np.diff(self.x_f) * (1.0 + self.C["eq21_s"] * self.lam.reshape(-1))))
 
     def lam_mid(self):
         """lambda at zeta = 1/2: a face for even n, a cell centre for odd n."""

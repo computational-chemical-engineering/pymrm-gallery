@@ -134,6 +134,23 @@ def max_dev(kind, C, cfg, reading=None, d4=None):
     return out
 
 
+def max_dev_below(kind, C, cfg, r_end, d4=None):
+    """Largest |fit/integral - 1| for 0.01 <= R <= ``r_end`` (the scan below ``r_end``, the end point, and a bounded
+    refinement between the neighbours of an interior maximum), with the R where it lies."""
+    def f(R):
+        ex = exact(R, cfg)
+        return abs((M.fit_pxy(R, C) / ex[2] if kind == "pxy" else M.fit_gam(R, C, d4) / ex[3]) - 1)
+
+    grid = np.append(R_SCAN[R_SCAN < r_end], r_end)
+    v = np.array([f(R) for R in grid])
+    i = int(np.argmax(v))
+    if 0 < i < grid.size - 1:
+        r = minimize_scalar(lambda lr: -f(10**lr), bounds=(np.log10(grid[i - 1]), np.log10(grid[i + 1])),
+                            method="bounded", options={"xatol": 1e-10})
+        return -r.fun, 10**r.x
+    return v[i], grid[i]
+
+
 def s3(PR, cfg=C0):
     """Section 3: fits against the integrals, d3 and d4, series, R at given e, readings of (3.13)-(3.14), V1-V3."""
     C, S = consts(PR, cfg)
@@ -164,6 +181,8 @@ def s3(PR, cfg=C0):
             o[f"maxrel_{kind}_{rd}"], o[f"_maxrel_{kind}_{rd}_atR"] = max_dev(kind, C, cfg, reading=rd)
     o["c1_gam_margin"] = o["maxrel_gam"] - FIT_THRESHOLD
     o["c2_pxy_margin"] = o["maxrel_pxy"] - FIT_THRESHOLD
+    o["c1b_gam_unit_margin"] = o["maxrel_gam"] - 2 * FIT_THRESHOLD      # one full unit of the third digit: 1 %
+    o["c2b_pxy_unit_margin"] = o["maxrel_pxy"] - 2 * FIT_THRESHOLD
     # R3: R at given e from both routes
     def e_route(R, which, e):
         a = routes(R, C, cfg, d4)[which]
@@ -179,6 +198,23 @@ def s3(PR, cfg=C0):
         lambda R: M.e_of_R(M.fit_pxy(R, C), M.fit_gam(R, C, o["d4_root_large"])), 1.0, 5.0, n_scan=12)
     ex_s = np.array([exact(R, cfg) for R in R_SCAN])
     fit_e = [M.e_of_R(M.fit_pxy(R, C), M.fit_gam(R, C, d4)) for R in R_SCAN]
+    # R1b: the same deviations where eq 3.17 (integrals) gives 0 <= e <= 1, i.e. R <= R(e = 0), and the e at which
+    # the dissipation fit leaves the CHOSEN threshold
+    if np.isfinite(o["R_e0_exact"]):
+        o["maxrel_gam_e01"], o["maxrel_gam_e01_atR"] = max_dev_below("gam", C, cfg, o["R_e0_exact"], d4)
+        o["maxrel_pxy_e01"], o["maxrel_pxy_e01_atR"] = max_dev_below("pxy", C, cfg, o["R_e0_exact"])
+        r_ = M.find_roots(lambda R: abs(M.fit_gam(R, C, d4) / exact(R, cfg)[3] - 1) - FIT_THRESHOLD,
+                          R_SCAN[0], o["R_e0_exact"], n_scan=60, log=True, xtol=1e-12)
+        if len(r_["roots"]) > 1:
+            raise ValueError(f"dissipation fit threshold: expected one crossing, found {r_['roots']}")
+        # no crossing: the fit is beyond the threshold from the smallest R on (a defect), the claim records nothing
+        o["R_half_gam"] = r_["roots"][0] if r_["roots"] else np.nan
+        a_ = exact(o["R_half_gam"], cfg) if r_["roots"] else np.full(4, np.nan)
+        o["e_half_gam"] = M.e_of_R(a_[2], a_[3])
+        o["e_half_gam_up"] = float(np.ceil(100 * o["e_half_gam"]) / 100)   # the e quoted to two decimals, rounded up
+        for k_ in ("gam", "pxy"):
+            a_ = exact(o[f"maxrel_{k_}_atR"], cfg)
+            o[f"e_at_max_{k_}"] = M.e_of_R(a_[2], a_[3])
     o["e_monotone_count"] = int(np.sum(np.diff(M.e_of_R(ex_s[:, 2], ex_s[:, 3])) < 0) + np.sum(np.diff(fit_e) < 0))
     edge = float(S["R_e0"]) + half_unit(S["R_e0"])
     o["c5_fit_excess"] = o["R_e0_fit"] - edge

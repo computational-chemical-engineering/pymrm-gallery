@@ -23,8 +23,10 @@ reference:
   note: >
     Read from the page images (page = PDF page), with its supplement (13 pages, cited as SI p. n): Eqs. 1-8
     (p. 5), Eqs. 9-13 and Table 2 (p. 6), Fig. 4 (p. 7), the 330 s run, the 8.1 mA run and the fit of the path
-    (p. 8), Table 3 and the geometry (p. 9); SI pp. 3, 7, 8, 12 and 13. The light models with chords, the
-    intervals, the design rule and the resolved channel are the page's own. No PDF and no page image is stored
+    (p. 8), Table 3 and the geometry (p. 9); SI pp. 3, 7, 8, 12 and 13. The paper describes the chords
+    of the circle (p. 5) and then uses their average, and notes that a wrong path matters less at high
+    concentration (p. 8). Keeping the spread of the chords in the fit, the intervals, the number for the
+    absorbance and the resolved channel are added here. No PDF and no page image is stored
     in the repository.
 
 origin_not_consulted:

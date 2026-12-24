@@ -29,3 +29,7 @@ Only printed numbers and the model's consequences are tested: the measured conve
 ## Files
 
 `index.py` (the notebook source, paired with `index.ipynb`), `model.py` (the correlations, the Table 2 audit, the surface balance, the scipy route and the pymrm finite-volume model), `studies.py` (R1-R6 and the validations as functions of one configuration, for the break table, and the check-table rows), `test_model.py`, `data/` (printed tables and check values, each with a provenance sidecar).
+
+## Corrections
+
+- 2026-12-23: said that the paper shows its measured conversions as symbols in "Figs 2, 3, 6-12". Fig. 10 (p. 1358) plots wetting efficiency against the liquid Reynolds number; the measured sulfur contents are in Figs. 2, 3, 6 to 9, 11 and 12.

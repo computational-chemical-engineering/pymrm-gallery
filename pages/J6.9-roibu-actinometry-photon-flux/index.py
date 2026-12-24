@@ -26,11 +26,14 @@
 #
 # **Catalog ID:** `J6.9` · **Structures:** `S2`, `S6` · **Tier:** T2
 #
-# A photochemical reactor is designed on the photon flux that its liquid receives. An actinometer, a solution
-# with a known quantum yield, measures it: the conversion gives the absorbed photons, and a light model turns
-# these into the received flux. Roibu et al. do this with visible light in a round flow microreactor. They choose
-# the one optical path that makes the flux equal at six concentrations. This page recovers their path and flux
-# from their printed table, reads the same table with other light models, and asks what the equal fluxes prove.
+# A photochemical reactor is designed on the light that its liquid receives. An actinometer, a solution of known
+# quantum yield, shows only how much light the liquid absorbs; for the received light (the photon flux) one must
+# also know how far the rays travel through the liquid. Roibu et al. (2018) measured at six concentrations in a
+# round glass channel and chose the one path length for which the six fluxes agree best. **That agreement does
+# not prove the flux: when every ray keeps its own length across the circle and only the mean length is fitted,
+# the same printed table fits as well and the flux is 5.0 % higher.** One run that absorbs nearly all the light,
+# at an absorbance of 3.2 or more across the channel diameter and a conversion of 28 % or less, would bring the
+# two fluxes within about 2 %.
 
 # %%
 # Bootstrap: the pymrm this page was checked with, and the gallery files it was
@@ -108,13 +111,14 @@ def say(text, **v):
 # species the outlet conversion is not affected (SI p. 13).
 #
 # **What the page adds.** The size of the change in the flux when the spread of the chords is kept, at an equally flat
-# trend; a confidence interval for the path; the absorbance at which the choice of light model stops
-# mattering; and the size of the effect of laminar flow and slow diffusion.
+# trend; a confidence interval for the path; the absorbance above which the two fitted light models, one path and
+# chords, give the same flux from one run within about 2 %; and the size of the effect of laminar flow and slow diffusion.
 
 # %% [markdown]
 # ## The published model
 #
-# Page numbers are those of the article; "SI" is its supplement. All absorbances are decadic.
+# Page numbers are those of the article; "SI" is its supplement. Absorbances are decadic unless the
+# text says Napierian (2.303 times the decadic one).
 #
 # In a mixed channel in plug flow, with residence time $t$ (Eq. 4, p. 5):
 #
@@ -439,9 +443,9 @@ say("**Use the long residence times.** At 3 to 33 s and an absorbance of <<as:.1
     "(systematic: all samples share it) by <<n2:.1f>> %, both more than the <<gl:g>> % that the run should settle. "
     "At 33 to 330 s and an absorbance of <<A:.1f>> over the diameter the conversion reaches <<x3:.0f>> % and the same errors give <<n3:.1f>> and <<n4:.1f>> %. "
     "The paper analysed its 33 to 330 s samples off-line (p. 7), and dilution needs that as well.\n\n"
-    "**What it costs.** The paper calls 25 × 10⁻⁴ M difficult to use because of the on-line detection (SI p. 13). In its 0.0730 cm flow cell <<mM:.2f>> mM reads an absorbance of about <<cell:.2f>> (788.9 per M, SI Fig. S3), "
-    "and for the open form at 268 nm the same cell already reads <<l1:.0f>> and <<l2:.0f>> % low at absorbances of <<b1:.2f>> and <<b2:.2f>> (SI Fig. S2, DIGITISED, against the printed line). "
-    "So use a shorter cell, or dilute the samples of the long run only: a random error of <<er3:.1f>> % in each diluted sample gives a standard deviation of the flux of "
+    "**What it costs.** The paper calls 25 × 10⁻⁴ M difficult to use because of the on-line detection (SI p. 13). In its 0.0730 cm flow cell <<mM:.2f>> mM reads an absorbance of about <<cell:.2f>> (788.9 per M, SI Fig. S3). The paper sets a limit of 1 for all its experiments, because the calibration is straight only below it (p. 3): "
+    "for the open form at 268 nm the same cell reads <<l1:.0f>> and <<l2:.0f>> % low at absorbances of <<b1:.2f>> and <<b2:.2f>> (SI Fig. S2, DIGITISED, against the printed line). "
+    "So for this run use a shorter cell, or dilute the samples of the long run only: a random error of <<er3:.1f>> % in each diluted sample gives a standard deviation of the flux of "
     "<<d3:.1f>> % for 33 to 330 s at <<mM:.2f>> mM, and of <<ds:.0f>> % for 3 to 33 s at <<mMs:.2f>> mM. The inlet sample is included. An error that all samples share, such as the dilution factor, goes into the flux almost one to one. The solubility at this concentration is not printed.",
     x0=100 * B["X_short_first"], x=100 * B["X_short_last"], p=0.08 * 100 * _X3s, er=100 * C0.noise, n1=B["noise_short_out"], n2=B["noise_short_in"],
     gl=100 * C0.gap_level, A=B["A_run"], x3=100 * B["X_long_last"], n3=B["noise_long_out"], n4=B["noise_long_in"], mM=B["c8_mM"], cell=B["c8_cell"],
@@ -748,10 +752,11 @@ print(f"run time (here {time.time() - T_START:.1f} s; " + ", ".join(f"{k} {v:.1f
 #   concentration goes with $1/d$. The rule covers the choice between these two models; at high absorbance the reading of the flow cell becomes the
 #   weak point.
 # - **Fit another diameter:** pass `lo` and `hi` around $\pi d/4$ to `fit`, because its default bounds are for 0.1 cm; `Fit.dof` assumes six runs.
+#   Set `d`, `length`, `eps`, `phi` and `flow_rates` of `Config` to your channel and actinometer first: with the defaults the flux comes out wrong without an error.
 # - **Another channel shape:** replace the distribution of the paths in `law`. For a rectangular channel under a normal beam all paths are equal, and one path is exact.
-# - **Another reaction or slower mixing:** `Channel` takes the absorbance on the radius, the rate constant $K$ and $D/R^2$. For a second species that absorbs, the ray integral needs both concentrations.
+# - **Another reaction or slower mixing:** `Channel.march` takes the Napierian absorbance on the radius (2.303 times the decadic one), the rate constant $K$ in 1/s and $D/R^2$ in 1/s. For a second species that absorbs, the ray integral needs both concentrations.
 # - **At absorbances of 10 and more over the diameter** the light is absorbed in a thin layer: refine the grid, or compare two diffusivities on the same grid as `design_flow` does.
-# - **Related pages:** `J6.1` (light absorption with scattering in a slab), `A2.3` (laminar flow and diffusion in a tube).
+# - **Related pages:** `J6.7` (diffusion limits in a photochemical microreactor), `J6.1` (light absorption with scattering in a slab), `A2.3` (laminar flow and diffusion in a tube).
 
 # %%
 # Claims: prints every registered number, writes agreement.json for CI, and

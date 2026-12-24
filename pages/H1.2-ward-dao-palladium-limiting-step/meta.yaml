@@ -53,7 +53,7 @@ validation:
   - "all rows of the independent check table (numpy and scipy, not the page's code) agree within their rtol before the first result"
   - "pymrm monolithic route against the paper's sequential chain at five points on grids of 2 to 256 cells: an identity for the linear bulk, shown with its round-off scale"
   - "closed-form limit fluxes against the DIGITISED Fig. 11 curves; the diffusion-desorption crossing against the printed 525 K over the rounding corners of its inputs"
-  - "three readings of Eq. (31) scored against the DIGITISED model points of Figs. 5a, 5b, 7, 9b and 10b with thresholds fixed before the run"
+  - "three readings of Eq. (31) scored against the DIGITISED model points of Figs. 5a, 5b, 7, 9b and 10b; the thresholds were chosen when the scores were already known, so this is not a blind test"
   - "each non-structural claim has a break row that moves it"
 
 adds: >
@@ -64,15 +64,18 @@ adds: >
   forms. The pymrm system carries to a concentration-dependent D or a non-planar geometry, which the page does not do.
 
 agreement: >
-  Of three readings of Eq. (31) tested, only reading L (each face at its own coverage) meets all five figure
-  thresholds with Table 1's Ns, nominal temperatures and the ncc cutoff (Fig. 10b margin to its threshold
-  0.00094 <!-- claim: fig10b_margin --> in coverage). The diffusion and desorption limits cross at 528.43 <!-- claim: tstar_1um --> K for 1 um,
-  3.43 <!-- claim: tstar_minus_525 --> K above the printed "about 525 K", which lies inside the rounding-corner window
-  524.58 <!-- claim: tstar_corner_min --> to 532.33 <!-- claim: tstar_corner_max --> K at the chosen R and leaves it
-  below R = 1.98541 <!-- claim: R_flip_Tstar_window -->.
+  Of three readings of Eq. (31) tested, only beta0/nu0 at each surface's own coverage (reading L), which is what the
+  paper says it used (p. 217), reproduces the plotted fluxes (Figs. 5a, 5b and 7) within the chosen tolerances; the
+  other two miss them by 22.3 <!-- claim: rejected_min_factor --> times or more. In Fig. 10b reading L meets
+  30 <!-- claim: fig10b_n_within --> of 34 <!-- claim: fig10b_n --> symbols and misses four by 0.035 <!-- claim: fig10b_dev_10um_473 --> to
+  0.170 <!-- claim: fig10b_dev_100um_450 --> in coverage. At P1 = 1 atm and P2 = 0 the diffusion and desorption limits cross at
+  528.43 <!-- claim: tstar_1um --> K for 1 um with the paper's Ed of 10 kcal/mol H, chosen there to agree better with
+  permeation data; with its first value, 12, they cross at 655.0 <!-- claim: tstar_1um_Ed12 --> K. The printed value is
+  "about 525 K".
 
 caveats: >
   The plotted points are the paper's digitised model output. They test agreement with the selected figures under
   the stated scoring rules, not whether the model describes palladium. The fit method of the Fig. 7 exponents is not printed; the page
-  claims only their ordering. The very-low-pressure exponent is an extension of a remark on p. 227, not a result of
-  the paper.
+  claims only their ordering. The paper states that adsorption-limited permeation is linear in the upstream
+  pressure (p. 228); the exponent values at very low pressure are the rebuilt model's. All three crossings (1, 10 and 100 um, Ed = 10) of the diffusion
+  and desorption limits lie below 533 K, the lower end of the range of the diffusion data (p. 216).

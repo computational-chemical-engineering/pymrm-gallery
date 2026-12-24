@@ -2,16 +2,27 @@
   "page": "F3.2",
   "format": 2,
   "env": {
-    "pymrm": "3.4.0",
+    "pymrm": "3.4.1",
     "numpy": "2.5.4",
     "scipy": "1.18.1",
-    "openblas_coretype": "Haswell",
+    "openblas_coretype": "default",
     "threads": "1"
   },
   "metrics": {
     "vkh_worst_rel_error_pct": {
       "kind": "value",
       "value": -2.795463343661211,
+      "rtol": 0.05
+    },
+    "vkh_worst_shortfall_pct": {
+      "kind": "value",
+      "value": 2.795463343661211,
+      "rtol": 0.001,
+      "note": "quoted as at most 2.80 %, so held to 0.1 %"
+    },
+    "vkh_worst_ceiling": {
+      "kind": "value",
+      "value": 2.5217221896648656,
       "rtol": 0.05
     },
     "vkh_worst_gamma": {
@@ -84,23 +95,53 @@
       "basis": "tolerance",
       "note": "|beta(0)| at gamma = 1000 on the worst curve: exponentially small in gamma, so what the solve returns is solver noise far below the Newton tolerance on unknowns of order one"
     },
-    "depletion_falls_steps": {
-      "kind": "exact",
-      "value": 20,
-      "margin": 0.034863408061019466,
-      "min_margin": 0.001,
-      "note": "steps of ln beta(0), gamma = 0.5 to 100 on the worst curve, falling by more than 1e-6"
+    "beta_excess_at_gamma_0p5": {
+      "kind": "value",
+      "value": 0.010189785775144296,
+      "rtol": 0.05
     },
-    "constancy_rises_steps": {
-      "kind": "exact",
-      "value": 20,
-      "margin": 0.00742024319781663,
-      "min_margin": 0.001,
-      "note": "steps of the ln constancy ratio, gamma = 0.5 to 100 on the worst curve, rising by more than 1e-6"
+    "beta_excess_max": {
+      "kind": "value",
+      "value": 0.10950395733031093,
+      "rtol": 0.05
+    },
+    "gamma_at_beta_excess_max": {
+      "kind": "value",
+      "value": 4.06,
+      "rtol": 0.05
+    },
+    "beta_excess_at_gamma_100": {
+      "kind": "value",
+      "value": 0.0012485766087483702,
+      "rtol": 0.05
+    },
+    "vkh_error_identity_max_abs_diff": {
+      "kind": "bound",
+      "value": 2.910162904545821e-07,
+      "max": 1e-06,
+      "basis": "chosen",
+      "note": "two sides of the identity of section 3 at ten gamma from 0.5 to 100 on the worst curve, where they reach 1.5; measured 2.9e-7, the extrapolated grid"
+    },
+    "vkh_worst_error_vs_collocation_pct": {
+      "kind": "bound",
+      "value": 1.1547812506229604e-06,
+      "max": 1e-05,
+      "basis": "chosen",
+      "note": "the worst error, in percentage points, with the reference replaced by collocation at tol 1e-10"
     },
     "lev_small_M_1pct_threshold": {
       "kind": "value",
       "value": 0.7230861557105376,
+      "rtol": 0.05
+    },
+    "lev_small_M_1pct_threshold_q1": {
+      "kind": "value",
+      "value": 0.5674066186230343,
+      "rtol": 0.05
+    },
+    "lev_small_M_1pct_threshold_q1000": {
+      "kind": "value",
+      "value": 0.8798320757092628,
       "rtol": 0.05
     },
     "lev_pfo_expansion_err_pct": {
@@ -131,6 +172,31 @@
     "lev_inst_overstatement_factor": {
       "kind": "value",
       "value": 44.244327175316116,
+      "rtol": 0.05
+    },
+    "E_eq_Ei_err_pct_M100": {
+      "kind": "value",
+      "value": 3.071034134005779,
+      "rtol": 0.05
+    },
+    "lev_inst_err_pct_M100": {
+      "kind": "value",
+      "value": -0.8456651630864509,
+      "rtol": 0.05
+    },
+    "E_eq_Ei_err_pct_M300": {
+      "kind": "value",
+      "value": 0.15853709329287646,
+      "rtol": 0.05
+    },
+    "lev_inst_err_pct_M300": {
+      "kind": "value",
+      "value": -0.26435450776768343,
+      "rtol": 0.05
+    },
+    "lev_inst_correction_pct_of_Ei_M800": {
+      "kind": "value",
+      "value": 0.059375,
       "rtol": 0.05
     },
     "vkh_deficit_over_lev_correction_axis_end": {
@@ -253,7 +319,7 @@
     },
     "f31_cold_own_grid_rel": {
       "kind": "bound",
-      "value": 1.023170437264298e-11,
+      "value": 1.021405182655144e-14,
       "max": 1e-09,
       "basis": "chosen",
       "note": "F3.1's VKH-error definition recomputed cold on its own grid against its stored value; measured 1.0e-11, F3.1's number spreads 5e-12 across kernels"
@@ -280,7 +346,7 @@
     },
     "f31_stored_vs_recomputed_rel": {
       "kind": "bound",
-      "value": 1.292967695576408e-06,
+      "value": 1.2929779169557065e-06,
       "max": 2e-05,
       "basis": "chosen",
       "note": "this page's recomputation of F3.1's definition against F3.1's committed vkh_max_error_pct; the residual is F3.1's uniform n_x = 400 discretisation, and F3.1's own number spreads 5e-12 across kernels"
@@ -305,6 +371,45 @@
     "refinement_worth_ratio": {
       "kind": "value",
       "value": 7.162586310961456,
+      "rtol": 0.05
+    },
+    "reuse_bulk_flux": {
+      "kind": "value",
+      "value": 0.7009579612058587,
+      "rtol": 0.05
+    },
+    "reuse_bulk_enhancement": {
+      "kind": "value",
+      "value": 1.0013685160083696,
+      "rtol": 0.05
+    },
+    "reuse_bulk_max_rel_diff": {
+      "kind": "bound",
+      "value": 1.8239269761188837e-07,
+      "max": 1e-06,
+      "basis": "chosen",
+      "note": "film with dissolved gas in the bulk against collocation, four points"
+    },
+    "reuse_gas_flux": {
+      "kind": "value",
+      "value": 2.8222845636184135,
+      "rtol": 0.05
+    },
+    "reuse_gas_enhancement": {
+      "kind": "value",
+      "value": 6.479920462674912,
+      "rtol": 0.05
+    },
+    "reuse_gas_max_rel_diff": {
+      "kind": "bound",
+      "value": 2.563322887283448e-10,
+      "max": 1e-06,
+      "basis": "chosen",
+      "note": "N/alpha(0) of the film with a gas-side resistance against the saturated film at q/alpha(0), five points"
+    },
+    "froment_lumped_flux_excess_pct": {
+      "kind": "value",
+      "value": 18.107627447745813,
       "rtol": 0.05
     },
     "chart_label_max_plateau_ratio": {
@@ -356,14 +461,74 @@
     "vkh_error_at_full_depletion_pct": [
       "-0.00037"
     ],
-    "depletion_falls_steps": [
-      "20"
-    ],
-    "constancy_rises_steps": [
-      "20"
-    ],
     "lev_small_M_1pct_threshold": [
       "0.7231"
+    ],
+    "vkh_worst_shortfall_pct": [
+      "2.80"
+    ],
+    "vkh_worst_ceiling": [
+      "2.5"
+    ],
+    "beta_excess_at_gamma_0p5": [
+      "0.010"
+    ],
+    "beta_excess_max": [
+      "0.11"
+    ],
+    "gamma_at_beta_excess_max": [
+      "4.1"
+    ],
+    "beta_excess_at_gamma_100": [
+      "0.0012"
+    ],
+    "vkh_error_identity_max_abs_diff": [
+      "at most 1e-6"
+    ],
+    "vkh_worst_error_vs_collocation_pct": [
+      "at most 1e-5"
+    ],
+    "lev_small_M_1pct_threshold_q1": [
+      "0.57"
+    ],
+    "lev_small_M_1pct_threshold_q1000": [
+      "0.88"
+    ],
+    "E_eq_Ei_err_pct_M100": [
+      "3.07"
+    ],
+    "lev_inst_err_pct_M100": [
+      "-0.85"
+    ],
+    "E_eq_Ei_err_pct_M300": [
+      "0.16"
+    ],
+    "lev_inst_err_pct_M300": [
+      "-0.26"
+    ],
+    "lev_inst_correction_pct_of_Ei_M800": [
+      "0.06"
+    ],
+    "reuse_bulk_flux": [
+      "0.701"
+    ],
+    "reuse_bulk_enhancement": [
+      "1.001"
+    ],
+    "reuse_bulk_max_rel_diff": [
+      "at most 1e-6"
+    ],
+    "reuse_gas_flux": [
+      "2.822"
+    ],
+    "reuse_gas_enhancement": [
+      "6.480"
+    ],
+    "reuse_gas_max_rel_diff": [
+      "at most 1e-6"
+    ],
+    "froment_lumped_flux_excess_pct": [
+      "18"
     ],
     "lev_pfo_expansion_err_pct": [
       "-0.5366"
@@ -480,6 +645,23 @@
       "beta given a zero-gradient bulk edge instead of beta(1) = 1",
       "worst point SAMPLED on the scan grid instead of root-found"
     ],
+    "vkh_worst_shortfall_pct": [
+      "(6.3.5-1) transcribed with + where it prints -",
+      "(6.3.5-1) transcribed as F_A where it prints (F_A - 1)",
+      "q read as E_i in (6.3.5-1) - the two books' groups swapped",
+      "the depletion of B dropped from the FILM model (beta = 1 identically)",
+      "film solved on 100 cells instead of 800",
+      "beta given a zero-gradient bulk edge instead of beta(1) = 1",
+      "worst point SAMPLED on the scan grid instead of root-found"
+    ],
+    "vkh_worst_ceiling": [
+      "(6.3.5-1) transcribed with + where it prints -",
+      "(6.3.5-1) transcribed as F_A where it prints (F_A - 1)",
+      "q read as E_i in (6.3.5-1) - the two books' groups swapped",
+      "the depletion of B dropped from the FILM model (beta = 1 identically)",
+      "beta given a zero-gradient bulk edge instead of beta(1) = 1",
+      "worst point SAMPLED on the scan grid instead of root-found"
+    ],
     "vkh_worst_gamma": [
       "(6.3.5-1) transcribed with + where it prints -",
       "(6.3.5-1) transcribed as F_A where it prints (F_A - 1)",
@@ -567,20 +749,17 @@
     "beta_interface_at_axis_end": [
       "the depletion of B dropped from the FILM model (beta = 1 identically)"
     ],
-    "depletion_falls_steps": [
-      "(6.3.5-1) transcribed with + where it prints -",
-      "q read as E_i in (6.3.5-1) - the two books' groups swapped",
-      "the depletion of B dropped from the FILM model (beta = 1 identically)",
-      "beta given a zero-gradient bulk edge instead of beta(1) = 1"
-    ],
-    "constancy_rises_steps": [
-      "(6.3.5-1) transcribed with + where it prints -",
-      "q read as E_i in (6.3.5-1) - the two books' groups swapped",
-      "the depletion of B dropped from the FILM model (beta = 1 identically)",
-      "beta given a zero-gradient bulk edge instead of beta(1) = 1"
-    ],
     "lev_small_M_1pct_threshold": [
       "the depletion of B dropped from the FILM model (beta = 1 identically)"
+    ],
+    "lev_small_M_1pct_threshold_q1": [
+      "the depletion of B dropped from the FILM model (beta = 1 identically)",
+      "beta given a zero-gradient bulk edge instead of beta(1) = 1",
+      "Levenspiel's 1 + M_H^2/3 transcribed with a 2"
+    ],
+    "lev_small_M_1pct_threshold_q1000": [
+      "beta given a zero-gradient bulk edge instead of beta(1) = 1",
+      "Levenspiel's 1 + M_H^2/3 transcribed with a 2"
     ],
     "lev_pfo_expansion_err_pct": [
       "the depletion of B dropped from the FILM model (beta = 1 identically)",
@@ -613,6 +792,27 @@
     "lev_inst_overstatement_factor": [
       "the depletion of B dropped from the FILM model (beta = 1 identically)",
       "beta given a zero-gradient bulk edge instead of beta(1) = 1",
+      "Levenspiel's E_i^2(E_i - 1) transcribed as E_i(E_i - 1)"
+    ],
+    "E_eq_Ei_err_pct_M100": [
+      "the depletion of B dropped from the FILM model (beta = 1 identically)",
+      "beta given a zero-gradient bulk edge instead of beta(1) = 1"
+    ],
+    "lev_inst_err_pct_M100": [
+      "the depletion of B dropped from the FILM model (beta = 1 identically)",
+      "beta given a zero-gradient bulk edge instead of beta(1) = 1",
+      "Levenspiel's E_i^2(E_i - 1) transcribed as E_i(E_i - 1)"
+    ],
+    "E_eq_Ei_err_pct_M300": [
+      "the depletion of B dropped from the FILM model (beta = 1 identically)",
+      "beta given a zero-gradient bulk edge instead of beta(1) = 1"
+    ],
+    "lev_inst_err_pct_M300": [
+      "the depletion of B dropped from the FILM model (beta = 1 identically)",
+      "beta given a zero-gradient bulk edge instead of beta(1) = 1",
+      "Levenspiel's E_i^2(E_i - 1) transcribed as E_i(E_i - 1)"
+    ],
+    "lev_inst_correction_pct_of_Ei_M800": [
       "Levenspiel's E_i^2(E_i - 1) transcribed as E_i(E_i - 1)"
     ],
     "vkh_deficit_over_lev_correction_axis_end": [
@@ -699,6 +899,27 @@
       "(6.3.5-1) transcribed as F_A where it prints (F_A - 1)",
       "q read as E_i in (6.3.5-1) - the two books' groups swapped"
     ],
+    "beta_excess_at_gamma_0p5": [
+      "the depletion of B dropped from the FILM model (beta = 1 identically)"
+    ],
+    "beta_excess_max": [
+      "the depletion of B dropped from the FILM model (beta = 1 identically)"
+    ],
+    "gamma_at_beta_excess_max": [
+      "the depletion of B dropped from the FILM model (beta = 1 identically)"
+    ],
+    "beta_excess_at_gamma_100": [
+      "the depletion of B dropped from the FILM model (beta = 1 identically)"
+    ],
+    "vkh_error_identity_max_abs_diff": [
+      "film solved on 100 cells instead of 800",
+      "the reference taken as one graded solve at n_x = 800 instead of extrapolated"
+    ],
+    "vkh_worst_error_vs_collocation_pct": [
+      "the depletion of B dropped from the FILM model (beta = 1 identically)",
+      "film solved on 100 cells instead of 800",
+      "the reference taken as one graded solve at n_x = 800 instead of extrapolated"
+    ],
     "fv_vs_bvp_max_rel_diff": [
       "the depletion of B dropped from the FILM model (beta = 1 identically)",
       "film solved on 100 cells instead of 800",
@@ -752,11 +973,35 @@
     "chart_label_max_plateau_ratio": [
       "Froment's curve labels read as E_i, the way Levenspiel's are",
       "the smallest printed curve label dropped from the CSV"
+    ],
+    "reuse_bulk_flux": [
+      "reuse: the boundary conditions of the chart left in place"
+    ],
+    "reuse_bulk_enhancement": [
+      "reuse: the returned flux read as the enhancement factor",
+      "reuse: the boundary conditions of the chart left in place"
+    ],
+    "reuse_bulk_max_rel_diff": [
+      "reuse: the returned flux read as the enhancement factor",
+      "reuse: the boundary conditions of the chart left in place"
+    ],
+    "reuse_gas_flux": [
+      "reuse: the boundary conditions of the chart left in place"
+    ],
+    "reuse_gas_enhancement": [
+      "reuse: the returned flux read as the enhancement factor",
+      "reuse: the boundary conditions of the chart left in place"
+    ],
+    "reuse_gas_max_rel_diff": [
+      "reuse: the returned flux read as the enhancement factor"
+    ],
+    "froment_lumped_flux_excess_pct": [
+      "reuse: the boundary conditions of the chart left in place"
     ]
   },
   "rows": {
-    "defined": 19,
-    "recorded": 19
+    "defined": 21,
+    "recorded": 21
   },
   "rows_nan": {
     "gamma_at_half_depletion": [

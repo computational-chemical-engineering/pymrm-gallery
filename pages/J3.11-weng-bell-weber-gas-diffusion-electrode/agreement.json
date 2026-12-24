@@ -367,6 +367,16 @@
       "value": -1.2,
       "rtol": 0.001
     },
+    "printed_start_rhe_f": {
+      "kind": "value",
+      "value": -0.708,
+      "rtol": 0.001
+    },
+    "printed_start_rhe_w": {
+      "kind": "value",
+      "value": -0.708,
+      "rtol": 0.001
+    },
     "hco3_av_f": {
       "kind": "value",
       "value": 5.414772388327424,
@@ -635,6 +645,58 @@
       "basis": "chosen",
       "note": "current at the turn over F k c_HCO3"
     },
+    "turn_c025_f": {
+      "kind": "bound",
+      "value": 0.9273490642234958,
+      "min": 0.6,
+      "max": 1.1,
+      "basis": "chosen",
+      "note": "the same with 0.25 M KHCO3 in the electrolyte"
+    },
+    "turn_c025_w": {
+      "kind": "bound",
+      "value": 0.8698154369637529,
+      "min": 0.6,
+      "max": 1.1,
+      "basis": "chosen",
+      "note": "the same with 0.25 M KHCO3 in the electrolyte"
+    },
+    "turn_c100_f": {
+      "kind": "bound",
+      "value": 0.837377963327954,
+      "min": 0.6,
+      "max": 1.1,
+      "basis": "chosen",
+      "note": "the same with 1.0 M KHCO3 in the electrolyte"
+    },
+    "turn_c100_w": {
+      "kind": "bound",
+      "value": 0.8536226846214827,
+      "min": 0.6,
+      "max": 1.1,
+      "basis": "chosen",
+      "note": "the same with 1.0 M KHCO3 in the electrolyte"
+    },
+    "deep_gain_f": {
+      "kind": "value",
+      "value": 11.610119016362152,
+      "rtol": 0.005
+    },
+    "deep_loss_w": {
+      "kind": "value",
+      "value": 7.1089943814839245,
+      "rtol": 0.005
+    },
+    "drawn_gain_f": {
+      "kind": "value",
+      "value": 9.0,
+      "rtol": 0.001
+    },
+    "drawn_loss_w": {
+      "kind": "value",
+      "value": 7.6,
+      "rtol": 0.001
+    },
     "gain_eps_w": {
       "kind": "value",
       "value": 81.0773295385739,
@@ -894,6 +956,30 @@
     ],
     "hco3_av_w": [
       "5"
+    ],
+    "printed_base_w": [
+      "10.3"
+    ],
+    "printed_off_size_w": [
+      "27.0"
+    ],
+    "printed_held_w": [
+      "0"
+    ],
+    "printed_start_rhe_w": [
+      "-0.7"
+    ],
+    "drawn_gain_f": [
+      "9"
+    ],
+    "deep_gain_f": [
+      "12"
+    ],
+    "drawn_loss_w": [
+      "8"
+    ],
+    "deep_loss_w": [
+      "7"
     ]
   },
   "breaks": {
@@ -1176,6 +1262,12 @@
     "printed_start_w": [
       "printed set: reaction off in place of all terms"
     ],
+    "printed_start_rhe_f": [
+      "printed set: reaction off in place of all terms"
+    ],
+    "printed_start_rhe_w": [
+      "printed set: reaction off in place of all terms"
+    ],
     "depth_fine_base_f": [
       "0.01 V depths read on the potentials of the figure"
     ],
@@ -1230,6 +1322,30 @@
     ],
     "turn_two_w": [
       "supply of the baseline kept for the other coefficients"
+    ],
+    "turn_c025_f": [
+      "supply of 0.5 M kept for the other electrolytes"
+    ],
+    "turn_c025_w": [
+      "supply of 0.5 M kept for the other electrolytes"
+    ],
+    "turn_c100_f": [
+      "supply of 0.5 M kept for the other electrolytes"
+    ],
+    "turn_c100_w": [
+      "supply of 0.5 M kept for the other electrolytes"
+    ],
+    "deep_gain_f": [
+      "far end of Fig. 9 read at SHE -1.7 V in place of -2.2 V"
+    ],
+    "deep_loss_w": [
+      "far end of Fig. 9 read at SHE -1.7 V in place of -2.2 V"
+    ],
+    "drawn_gain_f": [
+      "far end of Fig. 9 read at SHE -1.7 V in place of -2.2 V"
+    ],
+    "drawn_loss_w": [
+      "far end of Fig. 9 read at SHE -1.7 V in place of -2.2 V"
     ],
     "supply": [
       "supply with twice the coefficient"
@@ -1340,7 +1456,7 @@
     ]
   },
   "rows": {
-    "defined": 38,
-    "recorded": 38
+    "defined": 40,
+    "recorded": 40
   }
 }

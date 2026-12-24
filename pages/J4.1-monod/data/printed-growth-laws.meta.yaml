@@ -88,12 +88,9 @@ flagged_rows_explained:
     "dC A dC B / dt y B dt" - an equation with no operators at all, which reads
     as a correct statement turned into a sign error.  The 300 ppi render shows
     "- dC_A/dt = dC_B/(y_B dt)" and is correct.
-    THIS CORRECTS A PUBLISHED PAGE.  J4.6 documents the same phenomenon for
-    eq. (1.5.1-17) on p. 26 of this same book as "the extractor dropped the
-    leading term"; pdftotext -layout returns that line as
-    "= C A <U+F02D> E <U+F02B> ...", so the leading term is present with PUA
-    operators.  The lesson is unchanged in both places and it is the reason this
-    file exists: a clean text layer is still not a page.
+    Eq. (1.5.1-17) on p. 26 of the same book behaves the same way: pdftotext
+    -layout returns its leading term C_A-E, with =, - and + as U+F03D, U+F02D and
+    U+F02B.  A clean text layer is still not a page.
   rawlings_tessier: >
     A DEFECT THAT IS NOT ONE.  In the Tessier row K_s appears as a coefficient
     of S inside an exponent, so it must have units of 1/concentration - unlike

@@ -18,7 +18,8 @@ from dataclasses import dataclass, replace
 from functools import lru_cache
 
 import numpy as np
-from scipy.sparse import eye_array
+from scipy.optimize import minimize_scalar
+from scipy.sparse import diags_array, eye_array
 from scipy.sparse.linalg import splu
 from scipy.special import eval_legendre, expn
 
@@ -70,6 +71,10 @@ class Config:
     share: float = None               # overrides kappa/beta wherever P25 is used
     fig27_aldrich: float = None       # overrides the digitised plateau of Aldrich in CA Fig. 27
     simple: str = "zrm"               # "zrm", "kappa_front" (kappa exp(-beta x)) or "kappa" (kappa exp(-kappa x))
+    detector_t0: tuple = (0.35, 3.5)  # optical thicknesses of the line seen by a wide detector (CHOSEN)
+    detector_share: float = 0.3       # absorption share of the wide-detector fit to BR's points (CHOSEN)
+    load_rise: float = 5.0            # loading at the rear over that at the window, linear in depth (CHOSEN)
+    load_depth: str = "t"             # depth handed to the modes: "t" (the integral of beta dx) or "x"
     alt_phase: tuple = ("eq14", 0.0)  # phase function of the rerun, with its mean cosine
     hg_cosine: float = 0.5            # mean cosine of the forward-peaked sensitivity (CHOSEN)
     mc_cosine: float = None           # another mean cosine in the Monte Carlo only
@@ -112,7 +117,7 @@ def critical_loading(size, rho, path, shape=2 / 3, thicknesses=4.6):
 
 
 def zrm_absorbed(t0, inlet="col"):
-    """Absorbed fraction without scattering: 1 - exp(-t0) (beam) or 1 - 2 E3(t0) (diffuse)."""
+    """Absorbed fraction without scattering: 1 - exp(-t0) (beam, BR Eq. 8) or 1 - 2 E3(t0) (diffuse, the page's)."""
     return -np.expm1(-t0) if inlet == "col" else 1 - 2 * expn(3, t0)
 
 
@@ -180,9 +185,12 @@ class SlabRTE:
 
     Unknowns y[i, m] on shape (n, M), depth first, direction last. For a beam one more direction, mu = 1,
     carries the beam and receives no in-scattering.
+
+    ``omega`` is a number or a function of the depth (a composition that varies). ``beta`` is the local extinction
+    coefficient per unit of the depth coordinate, 1 when the depth is t itself, or a function of the depth.
     """
 
-    def __init__(self, t0, omega, n, n_dir=16, inlet="diff", phase="iso", cosine=0.0, stretch=1.0):
+    def __init__(self, t0, omega, n, n_dir=16, inlet="diff", phase="iso", cosine=0.0, stretch=1.0, beta=1.0):
         mu, w = directions(n_dir)
         p, p_beam = scattering_matrix(mu, w, phase, cosine)
         block = p * w                                  # block[m, n'] = p(m, n') w_n'/2
@@ -190,10 +198,13 @@ class SlabRTE:
         if inlet == "col":
             mu, w, value = np.append(mu, 1.0), np.append(w, 1.0), np.append(0 * value, 1.0)
             block = np.block([[block, p_beam[:, None]], [np.zeros((1, len(mu)))]])
-        self.mu, self.w, self.share = mu, w, 1 - omega
+        self.mu, self.w = mu, w
         m = len(mu)
         self.shape = (n, m)
         self.t_f = tanh_faces(t0, n, stretch)
+        t_c = (self.t_f[1:] + self.t_f[:-1]) / 2
+        omega, beta = (q(t_c) if callable(q) else np.full(n, q) for q in (omega, beta))
+        self.kappa = beta * (1 - omega)                # absorption coefficient per cell
         inward = (mu > 0)[None, :] * 1.0
         # Outward normal. Light that travels to +x enters at t = 0 with y = value (Eq. 33a) and leaves at t0
         # with zero normal gradient; light that travels to -x enters at t0 with y = 0 (Eq. 33b) and leaves at 0.
@@ -201,8 +212,8 @@ class SlabRTE:
               {"a": inward, "b": 1 - inward, "d": 0.0})
         self.conv, self.conv_bc = construct_convflux_upwind(self.shape, self.t_f, bc=bc, v=mu[None, :])
         self.div = construct_div(self.shape, self.t_f, nu=0)      # slab
-        in_scatter = construct_coefficient_matrix(omega * block[None], shape=((n, m, 1), (n, 1, m)))
-        self.matrix = self.div @ self.conv + eye_array(n * m, format="csc") - in_scatter
+        in_scatter = construct_coefficient_matrix((beta * omega)[:, None, None] * block[None], shape=((n, m, 1), (n, 1, m)))
+        self.matrix = self.div @ self.conv + diags_array(np.repeat(beta, m), format="csc") - in_scatter
 
     def solve(self):
         """One sparse linear solve; absorbed, reflected and transmitted fractions from the face fluxes."""
@@ -211,8 +222,8 @@ class SlabRTE:
         flux = (self.conv @ y + bc).reshape(-1, len(self.mu)) * self.w     # w mu y on every face
         out, back = self.mu > 0, self.mu < 0
         g = y.reshape(self.shape) @ self.w
-        return {"A": self.share * np.diff(self.t_f) @ g, "R": -flux[0, back].sum(), "T": flux[-1, out].sum(),
-                "inflow": flux[0, out].sum(), "g": g, "t_f": self.t_f}
+        return {"A": self.kappa * np.diff(self.t_f) @ g, "R": -flux[0, back].sum(), "T": flux[-1, out].sum(),
+                "inflow": flux[0, out].sum(), "g": g, "t_f": self.t_f, "kappa": self.kappa}
 
 
 @lru_cache(maxsize=None)
@@ -643,6 +654,56 @@ def study_hemisphere(cfg, data):
             "c18_flip_one_corner": cosine(corner, 1.0)}
 
 
+def study_detector(cfg, data):
+    """R7: what a detector that collects the whole forward hemisphere makes of a transmission line.
+
+    ``det_slope_*``: slope through the origin of -ln T against the optical thickness, 1 for a narrow beam, for P25
+    at markers 8 and 9. ``fit_*``: rms in ln T of BR's points for one beta* (cm2/g) at a given absorption share.
+    """
+    f9, out = Fig9(data["fig9"], cfg), {}
+    hg = lambda g: replace(cfg, phase="hg", cosine=g)
+    t, slope, r2 = np.linspace(*cfg.detector_t0, 10), {}, []
+    for tag, c1 in (("iso", cfg), ("hg", hg(cfg.hg_cosine))):
+        for m in (8, 9):
+            y = np.array([-np.log(slab(v, f9.share("P25", m), "col", c1).T) for v in t])
+            slope[tag, m] = (t @ y) / (t @ t)
+            r2.append(np.corrcoef(t, y)[0, 1] ** 2)
+        out[f"det_slope_{tag}_min"], out[f"det_slope_{tag}_max"] = (f(slope[tag, m] for m in (8, 9)) for f in (min, max))
+    out["det_slope_max"], out["det_r2_min"] = max(slope.values()), min(r2)
+    c, y = np.array(p25_points(cfg, data)[0]).T
+    rms = lambda r: np.sqrt(np.mean(r ** 2))
+
+    def fit(share, c1):
+        miss = lambda b: rms([np.log(slab(np.exp(b) * v * cfg.path_cm * 1e-3, share, "col", c1).T) for v in c] - y)
+        q = minimize_scalar(miss, bounds=np.log([3e3, 2e5]), method="bounded", options={"xatol": 1e-9})
+        return np.exp(q.x), q.fun
+    out["fit_narrow"] = rms(y - c * (c @ y) / (c @ c))
+    out["fit_beta"], out["fit_wide"] = fit(cfg.detector_share, cfg)
+    ca, out["fit_ca_beta"] = max((k / (k + s), k + s) for k, s in (f9.at(cfg.wavelength, q) for q in READINGS))
+    out["fit_ca_iso"] = fit(ca, cfg)[1]
+    out["fit_ca_hg_beta"], out["fit_ca_hg"] = fit(ca, hg(0.8))
+    return out
+
+
+def study_loading(cfg, data):
+    """A loading of P25 that rises linearly with depth: finite volumes in x against the modes in t = int beta dx.
+
+    Marker 9, beam, 0.1 g/L on average. The depth is scaled so that the average of beta is 1. Compared are A, R
+    and the light absorbed in the front half of the slab.
+    """
+    f9 = Fig9(data["fig9"], cfg)
+    share, t0 = f9.share("P25", 9), f9.thickness(9, cfg.loadings[0])
+    front = 2 / (1 + cfg.load_rise)                    # beta at the window over its average
+    beta = lambda x: front * (1 + (cfg.load_rise - 1) * x / t0)
+    sol = [SlabRTE(t0, cfg.fv_scatter * (1 - share), n, n_dir=8, inlet="col", beta=beta).solve() for n in cfg.ns]
+    half = lambda s: (s["kappa"] * np.diff(s["t_f"]) * s["g"])[:len(s["g"]) // 2].sum()
+    q1, q2, q3 = (np.array([s["A"], s["R"], half(s)]) for s in sol)
+    m = slab(t0, share, "col", cfg, 8)
+    t_half = t0 / 2 * (front * (3 + cfg.load_rise) / 4 if cfg.load_depth == "t" else 1.0)
+    exact = np.array([m.A, m.R, m.absorbed_to(t_half, share)])
+    return {"loading_gap": np.abs((8 * q3 - 6 * q2 + q1) / 3 / exact - 1).max()}
+
+
 def smallest_excess(cfg, data, extrapolate=True):
     """Smallest ln T of BR's P25 points minus the hemisphere without absorption, 0.02 to 0.055 kg/m3."""
     ref = Fig9(data["fig9"], cfg)("P25", 11)[1]
@@ -665,6 +726,9 @@ def study_p1(cfg, data):
     err = [p1_absorbed(np.inf, share(b, m), cfg.marshak)
            / (plateau(share(b, m)) if share(b, m) < 1 else 1.0) - 1 for b, m in f9.pairs]
     out["c21_min"], out["c21_max"] = min(err), max(err)
+    beam = [p1_absorbed(np.inf, share(b, m), cfg.marshak)
+            / (plateau(share(b, m), "col") if share(b, m) < 1 else 1.0) - 1 for b, m in f9.pairs]
+    out["p1_beam_min"], out["p1_beam_max"] = min(beam), max(beam)
     e, t0 = f9.share("P25", 9), f9.thickness(9, cfg.loadings[0])
     a = cfg.marshak if cfg.marshak_fv is None else cfg.marshak_fv
     study = observed_orders(lambda n: p1_fv(t0, e, n, a, cfg.p1_centre), cfg.p1_ns)
@@ -838,7 +902,8 @@ STUDIES = {"zrm": study_zrm, "glass": study_glass, "ladder": study_ladder, "dire
            "transmission": study_transmission, "limit": study_limit,
            "p1": study_p1, "headline": study_headline, "phase": study_phase,
            "forward": study_forward, "flip": study_flip, "photons": study_photons,
-           "margins": study_margins, "refit": study_refit, "hemisphere": study_hemisphere}
+           "margins": study_margins, "refit": study_refit, "hemisphere": study_hemisphere,
+           "detector": study_detector, "loading": study_loading}
 
 
 def run(cfg, only, data):

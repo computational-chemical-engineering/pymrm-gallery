@@ -5,7 +5,7 @@
     "pymrm": "3.4.1",
     "numpy": "2.5.4",
     "scipy": "1.18.1",
-    "openblas_coretype": "Haswell",
+    "openblas_coretype": "default",
     "threads": "1"
   },
   "metrics": {
@@ -320,23 +320,16 @@
       "basis": "theory",
       "note": "extrapolated value against Eq. 40"
     },
-    "c13_gas_margin": {
+    "c13_both_gas_margin": {
       "kind": "bound",
-      "value": 0.13522560925286398,
+      "value": 0.39320773011163646,
       "min": 0.0,
       "basis": "chosen",
-      "note": "least eta_l - eta_s, ethylene gas, 60 um"
+      "note": "least eta_l - eta_s, ethylene gas, 60 um, observed 4000, both levels together"
     },
-    "c13_slurry_max": {
-      "kind": "bound",
-      "value": 0.8791839968310556,
-      "max": 0.95,
-      "basis": "chosen",
-      "note": "largest eta_s or eta_l, ethylene slurry"
-    },
-    "c13_gas_eta_s": {
+    "c13_both_gas_eta_s": {
       "kind": "value",
-      "value": 0.4718426090975111,
+      "value": 0.15939196753396467,
       "rtol": 1e-06
     },
     "c13_gas_eta_l": {
@@ -344,30 +337,36 @@
       "value": 0.6283040019889757,
       "rtol": 1e-06
     },
-    "c13_slurry_eta_s": {
+    "c13_both_gas_kC": {
       "kind": "value",
-      "value": 0.8679606522743778,
+      "value": 1582.1525616469557,
       "rtol": 1e-06
     },
-    "c13_slurry_eta_l": {
+    "c13_identity_eta_s": {
+      "kind": "bound",
+      "value": 2.220446049250313e-16,
+      "max": 1e-10,
+      "basis": "theory",
+      "note": "Eq. 23 at the k_p C* found against the eta_s used"
+    },
+    "c13_identity_rate": {
+      "kind": "bound",
+      "value": 1.1102230246251565e-16,
+      "max": 1e-10,
+      "basis": "theory",
+      "note": "Eqs. 23, 42 and 40 at the k_p C* found against 4000"
+    },
+    "c13_slurry_cap": {
       "kind": "value",
-      "value": 0.024825430068015596,
+      "value": 1715.3649054830523,
       "rtol": 1e-06
     },
-    "c13_flip_um": {
-      "kind": "value",
-      "value": 78.95902843370247,
-      "rtol": 1e-06
-    },
-    "c13_kC_gas": {
-      "kind": "value",
-      "value": 534.4629859142174,
-      "rtol": 1e-06
-    },
-    "c13_kC_slurry": {
-      "kind": "value",
-      "value": 1838.3483373098052,
-      "rtol": 1e-06
+    "c13_slurry_cap_most": {
+      "kind": "bound",
+      "value": 1874.7157436973253,
+      "max": 4000.0,
+      "basis": "chosen",
+      "note": "g/(g cat h), largest cap of three densities, ethylene slurry, 60 um"
     },
     "c13_400_eta_s": {
       "kind": "value",
@@ -382,6 +381,16 @@
     "c13_400_slurry_eta_l": {
       "kind": "value",
       "value": 0.07443181713815289,
+      "rtol": 1e-06
+    },
+    "c13_400_gas_rate": {
+      "kind": "value",
+      "value": 3027.771305631324,
+      "rtol": 1e-06
+    },
+    "c13_400_slurry_rate": {
+      "kind": "value",
+      "value": 1288.4785533618306,
       "rtol": 1e-06
     },
     "c14_order_min": {
@@ -598,6 +607,71 @@
     "o40f_back": {
       "kind": "value",
       "value": 2136.703675268783,
+      "rtol": 0.001
+    },
+    "o40q_min": {
+      "kind": "value",
+      "value": 0.2080350593595981,
+      "rtol": 0.0001
+    },
+    "o40q_back": {
+      "kind": "value",
+      "value": 8739.348514375733,
+      "rtol": 0.001
+    },
+    "o40q_t_min": {
+      "kind": "value",
+      "value": 11.186435732819369,
+      "rtol": 0.001
+    },
+    "o40_t_min": {
+      "kind": "value",
+      "value": 10.557966416054011,
+      "rtol": 0.001
+    },
+    "o40_d_min": {
+      "kind": "value",
+      "value": 2.2124827895264394,
+      "rtol": 0.001
+    },
+    "o40_loss": {
+      "kind": "value",
+      "value": 0.6921753632245478,
+      "rtol": 0.0001
+    },
+    "o40_obs": {
+      "kind": "value",
+      "value": 2674.983622968189,
+      "rtol": 0.0001
+    },
+    "o40_back_min": {
+      "kind": "value",
+      "value": 49.88048968141987,
+      "rtol": 0.001
+    },
+    "c22_t_min": {
+      "kind": "value",
+      "value": 6.744115060659555,
+      "rtol": 0.001
+    },
+    "c22_d_min": {
+      "kind": "value",
+      "value": 1.7716985885933507,
+      "rtol": 0.001
+    },
+    "c22_loss": {
+      "kind": "value",
+      "value": 0.2993463017022633,
+      "rtol": 0.0001
+    },
+    "c22_obs": {
+      "kind": "value",
+      "value": 889.6321626404158,
+      "rtol": 0.0001
+    },
+    "c22_back_min": {
+      "kind": "value",
+      "value": 2.1626986358646314,
       "rtol": 0.001
     },
     "c18_over_limit": {
@@ -843,7 +917,20 @@
       "note": "micro resistance only, tau = 9.2"
     }
   },
-  "quoted": {},
+  "quoted": {
+    "c22_loss": [
+      "30 %"
+    ],
+    "c22_back_min": [
+      "2"
+    ],
+    "o40_loss": [
+      "69 %"
+    ],
+    "o40_back_min": [
+      "50"
+    ]
+  },
   "breaks": {
     "jac_gap": [
       "Jacobian without the derivative to the modulus"
@@ -999,34 +1086,31 @@
       "Eq. 40 with alpha_s^2 for alpha_s^2/3",
       "two levels: micro flux read one face inside"
     ],
-    "c13_gas_margin": [
-      "corner with 100 um particles",
+    "c13_both_gas_margin": [
       "corner with crystallites of 0.01 um"
     ],
-    "c13_slurry_max": [
-      "corner with crystallites of 0.01 um"
-    ],
-    "c13_gas_eta_s": [
-      "corner with crystallites of 0.01 um"
+    "c13_both_gas_eta_s": [
+      "corner with crystallites of 0.01 um",
+      "corner with eta_s from Eq. 28 at the bulk concentration"
     ],
     "c13_gas_eta_l": [
       "corner with 100 um particles"
     ],
-    "c13_slurry_eta_s": [
-      "corner with crystallites of 0.01 um"
+    "c13_both_gas_kC": [
+      "corner with crystallites of 0.01 um",
+      "corner with eta_s from Eq. 28 at the bulk concentration"
     ],
-    "c13_slurry_eta_l": [
-      "corner with 100 um particles"
+    "c13_identity_eta_s": [
+      "corner with eta_s from Eq. 28 at the bulk concentration"
     ],
-    "c13_flip_um": [
-      "corner with crystallites of 0.01 um"
+    "c13_identity_rate": [
+      "corner with eta_s from Eq. 28 at the bulk concentration"
     ],
-    "c13_kC_gas": [
+    "c13_slurry_cap": [
       "corner with 100 um particles",
       "corner with crystallites of 0.01 um"
     ],
-    "c13_kC_slurry": [
-      "corner with 100 um particles",
+    "c13_slurry_cap_most": [
       "corner with crystallites of 0.01 um"
     ],
     "c13_400_eta_s": [
@@ -1037,6 +1121,14 @@
       "corner with crystallites of 0.01 um"
     ],
     "c13_400_slurry_eta_l": [
+      "corner with 100 um particles",
+      "corner with crystallites of 0.01 um"
+    ],
+    "c13_400_gas_rate": [
+      "corner with 100 um particles",
+      "corner with crystallites of 0.01 um"
+    ],
+    "c13_400_slurry_rate": [
       "corner with 100 um particles",
       "corner with crystallites of 0.01 um"
     ],
@@ -1189,6 +1281,21 @@
     "c21_low_film": [
       "kinetic 400 without storage"
     ],
+    "c22_t_min": [
+      "sensitivity: film ten times thicker (Bi 8, Sh 0.2)"
+    ],
+    "c22_d_min": [
+      "sensitivity: film ten times thicker (Bi 8, Sh 0.2)"
+    ],
+    "c22_loss": [
+      "sensitivity: film ten times thicker (Bi 8, Sh 0.2)"
+    ],
+    "c22_obs": [
+      "sensitivity: film ten times thicker (Bi 8, Sh 0.2)"
+    ],
+    "c22_back_min": [
+      "sensitivity: film ten times thicker (Bi 8, Sh 0.2)"
+    ],
     "film_min": [
       "sensitivity: film ten times thicker (Bi 8, Sh 0.2)"
     ],
@@ -1277,6 +1384,30 @@
     "o40f_back": [
       "high activity observed at 3000 g/(g cat h) in place of 4000"
     ],
+    "o40q_min": [
+      "high activity observed at 3000 g/(g cat h) in place of 4000"
+    ],
+    "o40q_back": [
+      "high activity observed at 3000 g/(g cat h) in place of 4000"
+    ],
+    "o40q_t_min": [
+      "high activity observed at 3000 g/(g cat h) in place of 4000"
+    ],
+    "o40_t_min": [
+      "high activity observed at 3000 g/(g cat h) in place of 4000"
+    ],
+    "o40_d_min": [
+      "high activity observed at 3000 g/(g cat h) in place of 4000"
+    ],
+    "o40_loss": [
+      "high activity observed at 3000 g/(g cat h) in place of 4000"
+    ],
+    "o40_obs": [
+      "high activity observed at 3000 g/(g cat h) in place of 4000"
+    ],
+    "o40_back_min": [
+      "high activity observed at 3000 g/(g cat h) in place of 4000"
+    ],
     "lim_uniform_gap": [
       "Eq. 38 with Phi_g^3 left in"
     ],
@@ -1285,10 +1416,25 @@
     ]
   },
   "rows": {
-    "defined": 60,
-    "recorded": 60
+    "defined": 61,
+    "recorded": 61
   },
   "rows_nan": {
+    "c13_both_gas_margin": [
+      "corner with 100 um particles"
+    ],
+    "c13_both_gas_eta_s": [
+      "corner with 100 um particles"
+    ],
+    "c13_both_gas_kC": [
+      "corner with 100 um particles"
+    ],
+    "c13_identity_eta_s": [
+      "corner with 100 um particles"
+    ],
+    "c13_identity_rate": [
+      "corner with 100 um particles"
+    ],
     "c25_back": [
       "D_l = 5e-6 with the monomer flow",
       "sensitivity: film ten times thicker (Bi 8, Sh 0.2)"

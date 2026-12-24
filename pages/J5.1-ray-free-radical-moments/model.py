@@ -1,7 +1,8 @@
 """Ray's (1972) free-radical batch in dimensionless groups, for page J5.1.
 
 Under the quasi-steady-state approximation every right-hand side is an explicit function of time, so the solve is a
-quadrature. Three routes to the dead-polymer state share the same groups and nothing else:
+quadrature. Three routes to the dead-polymer state share the groups and the state equations. The first two also share the
+Simpson nodes and weights, the second and third the geometric tail, and the first and third the moment rates:
 
 - the moment equations (eqs 204-207) integrated by composite Simpson or trapezoid on a uniform grid
   (:func:`moments`), and by ``scipy.integrate.quad`` (:func:`moments_quad`);

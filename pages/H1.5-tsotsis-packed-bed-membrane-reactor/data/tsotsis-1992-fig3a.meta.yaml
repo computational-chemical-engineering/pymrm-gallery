@@ -26,8 +26,8 @@ acquisition:
     line is traced as the centre of its dark run per pixel column, with the dotted grid removed (grid
     columns replaced by the AND of their neighbours 4 px away, thin runs confined to a grid row deleted)
     and text labels masked; it is read at the abscissa nodes as the mean of two one-sided linear fits
-    over 4 to 28 px from the node (the equilibrium lines are polylines with kinks at the nodes, EQUATIONS
-    M7). Reading error = max(calibration residual, half line width) = 0.056 points; doubled for a node
+    over 4 to 28 px from the node (the equilibrium lines are polylines with kinks at the nodes).
+    Reading error = max(calibration residual, half line width) = 0.056 points; doubled for a node
     read from one side only, read from columns next to a text label or grid crossing ("fallback"), and for
     a measured symbol that overlaps the model line. Symbols are read as the centroid of the dark pixels
     within 8 px of a guessed position, grid pixels removed, iterated three times. Nodes where two lines
@@ -35,7 +35,7 @@ acquisition:
     left out: the reading cannot tell the lines apart.
 
 conditions: >
-  Figure 3a (p. 2907): conversion vs sweep ratio, dense feed, T = 550 C, tau = 2.0 s, P_T^F = 30 psi, P_T^P = 15 psi. Pressures as printed ("psi", basis not stated, EQUATIONS M1).
+  Figure 3a (p. 2907): conversion vs sweep ratio, dense feed, T = 550 C, tau = 2.0 s, P_T^F = 30 psi, P_T^P = 15 psi. Pressures as printed ("psi", basis not stated).
 
 columns:
   - {name: series, unit: "-", description: "model (solid line), xeq_shell, xeq_tube (dashed lines labelled Xeq,shellside and Xeq,tubeside), xeq (calculated equilibrium line of Fig. 4), measured (symbols)"}

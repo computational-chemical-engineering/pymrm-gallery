@@ -22,7 +22,7 @@ reference:
   doi: "10.1021/ie960259j"
   note: >
     Read from the page images (journal page = PDF page + 4739): Eqs. 1-7 (p. 4742), Eqs. 8-15 (p. 4743),
-    Eqs. 16 and 17 and the apparatus (p. 4744), slopes, sizes and Figs. 3 and 4 (p. 4745), Figs. 5 and 6 and the
+    Eqs. 16 and 17 and the apparatus (p. 4744), the assumptions (p. 4741), slopes, sizes and Figs. 3 and 4 (p. 4745), Figs. 5 and 6 and the
     mixture test (p. 4746). No PDF and no page image is stored in the repository.
 reference_secondary:
   authors: ["Cassano, A. E.", "Alfano, O. M."]
@@ -54,23 +54,26 @@ validation:
   - "every row of the check table (integral equation and closed forms, no discrete directions, no pymrm) agrees within its rtol before the first result; the rows on the zero-reflectance arithmetic, the mixtures, the glass beads, the shares, the extinction ratios and the crossing of the kappa* curves, and the rows P1_*, thiele_* and k_over_beta_*, which repeat the page's own formulas, guard the transcription only"
   - "finite volumes in depth against eigenmodes that are exact in depth, with the order from three levels and against the modes"
   - "the closed forms without scattering, for a beam and for diffuse light"
+  - "a loading that varies with depth: finite volumes in the depth against eigenmodes in the optical depth"
   - "two anisotropic phase functions against photon tracking"
   - "the diffusion approximation in pymrm against its closed form"
   - "each claim except the photon balance (an identity) has a break row that moves it"
 
 adds: >
-  The comparison of the zero-reflectance model with the radiative transfer equation, which neither paper makes, the plateaus
+  The comparison of the zero-reflectance model with the radiative transfer equation with scattering (Brucato and Rizzuti note the
+  agreement without scattering, p. 4743), what a detector for the whole forward hemisphere makes of a transmission line, the plateaus
   per powder and marker for a slab without walls, the tests of the phase function with the coefficients kept and refitted, and the
   diffusion slab. Cassano and Alfano already print plateaus with the loading for their reactor (p. 195, Figs. 26 and 27), and Brucato
   and Rizzuti announce an assessment of the error of zero reflectance for their Part 2 (p. 4746, not consulted). pymrm supplies one upwind transport
   operator per direction, the in-scattering block and the checks; the model is linear and an eigenmode solution is more accurate.
 
 agreement: >
-  Seven printed results of Brucato and Rizzuti follow from their printed slopes. No curve of Cassano and Alfano is
+  Seven printed results of Brucato and Rizzuti follow from their formulas and printed inputs (five of them from slopes). No curve of Cassano and Alfano is
   reproduced: their lamp spectrum and glass optics are not printed. The values are printed on the page and checked by CI.
 
 caveats: >
-  The headline rests on absorption and scattering coefficients digitised from Fig. 9 of Cassano and Alfano, reproduced there from Cabrera et al. (1996) (tier 4); the data
+  A transmission line gives the extinction coefficient only when the detector sees the unscattered beam alone (Brucato and Rizzuti,
+  p. 4744). The headline rests on absorption and scattering coefficients digitised from Fig. 9 of Cassano and Alfano, reproduced there from Cabrera et al. (1996) (tier 4); the data
   tier 2 in models.yaml is that of the printed bead sizes, the lowest tier used. The headline is for isotropic scattering, one
   wavelength at a time and no reflecting walls. The coefficients were fitted together with a phase function. The procedure of
   Cassano and Alfano ends with the isotropic one as the best (pp. 177, 178); the caption of Fig. 9 does not name it. The lines with

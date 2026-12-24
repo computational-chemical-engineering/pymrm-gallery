@@ -4,11 +4,13 @@ Equation numbers are the paper's (journal pages 969 to 973). Routes:
 
 * route 1, the paper's closed forms: Eqs 8 to 14 (folds), 19, 20, 23 to 29 (Hopf points and region lines), 31 to 33
   (direction of the periodic branch, gamma -> infinity only);
-* route 2, never using those forms: the complex-step Jacobian of ``model.rhs`` on the steady-state branch, whose roots
+* route 2, without those forms except as stated below: the complex-step Jacobian of ``model.rhs`` on the steady-state branch, whose roots
   of det J and tr J (``pymrm.checks.find_roots``) are the folds and Hopf points, and the first Lyapunov coefficient
   (Kuznetsov, *Elements of Applied Bifurcation Theory*, Eq. 3.20) for the direction of the periodic branch.
 
-Eqs 3 and 4 and Eq 7 (the linear identity B f1 - f2 = 0 at a steady state) are shared by both routes.
+Eqs 3 and 4 and Eq 7 (the linear identity B f1 - f2 = 0 at a steady state) are shared by both routes, and
+with them the relation for Da at a given conversion (Eq 8). The Lyapunov coefficient is evaluated at the Hopf conversions
+of route 1 (``s_eq23``).
 """
 import math
 from decimal import ROUND_DOWN, ROUND_HALF_UP, Decimal

@@ -17,7 +17,7 @@
 # %% [markdown]
 # ---
 # title: "Floyd, Choi, Taylor and Ray (1986): the multigrain model and what growth does to its diffusion resistances"
-# description: "Diffusion in a growing polyolefin particle on two scales: the paper's criteria and regime maps tested against its own equations and Table I, and a particle whose shells grow at their own rates, which under stated conditions first loses rate before growth helps."
+# description: "Diffusion in a growing polyolefin particle on two scales: the paper's criteria and regime maps tested against its own equations and Table I, and a particle whose shells grow at their own rates: when strongly diffusion-limited it loses rate for some seconds, then growth raises the rate."
 # categories: [sec:J, struct:S8, struct:S12, struct:S3, tier:T1, data:tier4]
 # date: 2026-12-22
 # ---
@@ -26,28 +26,28 @@
 #
 # **Catalog ID:** `J5.4` · **Structures:** `S8`, `S12`, `S3` · **Tier:** T1
 #
-# An olefin polymerises on a porous catalyst particle that breaks into fragments and expands with the polymer
-# it makes. In the multigrain model monomer diffuses through the pores of the whole particle (macro level) and
-# then through the polymer shell round each fragment (micro level). Floyd and co-workers derive criteria and
-# regime maps for both levels. This page tests them against the paper's own equations and Table I, and then
-# asks what growth does when each shell grows at its own rate.
+# Polyethylene and polypropylene are made on porous catalyst grains that swell with the polymer formed inside
+# them, and the monomer has to diffuse in through the pores. Floyd and co-workers (1986) conclude that this
+# resistance falls as the particle grows (p. 2958). **In this page's growth model, where every layer of the
+# grain swells at its own local rate, a strongly diffusion-limited grain first does the opposite: the outer
+# layers swell fastest and lengthen the way in, so the rate falls for some seconds, until the diameter has about
+# doubled; from then on growth raises the rate, as the paper says.** In the example, a 60 µm grain in propylene
+# slurry with the slowest pore diffusion of the paper's Table I, the rate falls by 30 % and is back after
+# about 2 minutes; a grain that starts three times as fast loses 69 % and is back after 50 minutes. That
+# layers grow at their own rates is the idea of the multigrain model, which the paper credits to Yermakov and
+# co-workers (1970); the growth equations were derived for this page, and no measurement is used.
 #
-# **The paper concludes that growth reduces the diffusion resistance of the particle (p. 2958). In this page's
-# growth model that depends on how the particle grows. With one growth factor for the whole particle, as in
-# Eq. 31, and no micro resistance, the rate rises from the start. If each shell grows at its own rate, a 60 µm
-# particle in propylene slurry at the lowest pore diffusivity of Table I (1e-6 cm²/s) first loses rate: between
-# a quarter and three eighths for a particle that would show about 1000 g/(g cat h) without the external film,
-# back after 80 to 210 seconds, and about two thirds for one that would show 4000 (both by Eq. 42), back after
-# 35 to 50 minutes; the ranges come from the transport terms kept. For the first particle, with storage and
-# film, the loss is gone above a pore diffusivity of 4 to 5e-6 cm²/s, so at the upper end of Table I it shows
-# practically none. Once the rate has returned, the paper's statement holds.**
+# Both examples keep the monomer stored in the pores and a stagnant external film. The loss has conditions. For the
+# first grain it is gone above a pore diffusivity of 4 to 5e-6 cm²/s, so at the upper end of Table I (1e-5) it
+# shows practically none, and it is gone when the diffusivity of a layer rises about as the square root of its
+# growth or faster. It is smaller, about a quarter to a fifth, if the site concentration counts per litre of
+# crystallite instead of per litre of porous particle, and a product more porous than the catalyst can remove it.
+# With one growth factor for the whole particle, as in Eq. 31, and no micro resistance, the rate rises from the
+# start. The table in "The growing particle" gives the loss for each set of terms, and the limits are computed there.
 #
-# The loss depends on conditions the paper does not print. With storage and film it is gone when the diffusivity of a
-# shell rises about as the square root of its growth or faster; it is smaller, about a quarter to a fifth, if the site
-# concentration counts per litre of crystallite instead of per litre of porous particle; the external film is
-# taken as stagnant; and a product more porous than the catalyst can remove it. The growth equations are this
-# page's own: the paper prints none. The table in "The growing particle" gives the loss for each set of terms,
-# and the limits are computed there.
+# In the model monomer diffuses through the pores of the whole particle (macro level) and then through the polymer
+# shell round each catalyst fragment (micro level). The page also tests the paper's criteria and regime maps for both
+# levels against its own equations and Table I.
 
 # %%
 # Bootstrap: the pymrm this page was checked with, and the gallery files it was
@@ -109,7 +109,7 @@ def say(text, **v):
 # particles early in the lifetime of the polymer particles in gas phase reactors" (p. 2957). On growth it
 # writes: "As the polymer particle grows, this macroparticle diffusion resistance will be reduced, contrary to
 # some suggestions in the literature which ascribe the catalyst rate decay to an increase in the resistance to
-# monomer transfer" (p. 2958).
+# monomer transfer" (p. 2958). Diffusion control then shows as "an acceleration type rate behavior" (p. 2958).
 
 # %% [markdown]
 # ## The published model
@@ -133,9 +133,12 @@ def say(text, **v):
 # With them, $\frac{1}{z^2}(z^2c')' = \alpha_l^2\,c\,\exp\frac{\theta}{1+\theta/\gamma}$ with
 # $\theta = \beta\gamma(1-c)$ and $\beta = (-\Delta H_p)D_lM_S/(k_eT_S)$.
 #
-# **Growth: this page's own.** The paper announces "radial shell growth" (p. 2938) and draws shells, but prints
-# no equation for it, no grid and no transient result. The page adds: polymer formed is polymer volume added
-# where it forms; the porosity $\varepsilon$ is the same in catalyst and product; the shells stay spherical and
+# **Growth: derived here.** That shells at different radii grow at different rates is the multigrain model itself:
+# the paper says it was "originally suggested by Yermakov et al." (1970) and used in its authors' earlier work (Nagel
+# et al. 1980, Taylor et al. 1983 and Taylor's thesis of 1983) and by Laurence and Chiovetta (p. 2936). Those texts were
+# not read for this page; they may contain the balance below, and the initial loss. This paper announces "radial shell growth"
+# (p. 2938) and draws shells, but prints no equation for it, no grid and no transient result, so the balance was
+# derived for this page: polymer formed is polymer volume added where it forms; the porosity $\varepsilon$ is the same in catalyst and product; the shells stay spherical and
 # conserve volume; the particle is isothermal. With $m$ the catalyst mass fraction inside a shell,
 # $y = m^{1/3}$, $g$ the present over the original volume of a shell, $V = \int_0^m g\,dm$ and $\tau = k_gt$:
 #
@@ -149,7 +152,7 @@ def say(text, **v):
 # outer shells larger, which helps, and a grown shell is a longer path, which hurts. If all shells share one
 # $g$, Eqs. 31 and 38 come back ("uniform growth" below).
 #
-# **Terms added one at a time, also the page's own.**
+# **Terms added one at a time, also derived here** (storage from Eq. 1, the film from Eq. 3a).
 #
 # - *Storage:* the pore fluid is at rest and new pores fill with it. The left side gets
 #   $s\,\alpha_0^2[g\,\partial_\tau c - V_\tau c_y/(3y^2)]$ with $s = \kappa\varepsilon/(1-\varepsilon)$,
@@ -177,7 +180,8 @@ def say(text, **v):
 # observed activities 400 and 4000 g/(g cat h) and the diameters 20, 60 and 100 µm are those of the captions.
 #
 # **Not printed:** the catalyst density $\rho_c$, which every map needs; the molar masses; whether the
-# litre in $C_*$ ("mol sites/L cat", p. 2958) includes the pores of the catalyst; any Sherwood number; any growth equation.
+# litre in $C_*$ ("mol sites/L cat", p. 2958) includes the pores of the catalyst; any
+# value of the Sherwood number (p. 2959 defines it); any growth equation.
 #
 # **CHOSEN by the page:** $\rho_c$ = 2.0 g/cm³, inside the window that the drawn lines give below, with 1.83
 # (Fig. 5) and 2.07 as its ends; molar masses 42.08 and 28.05 g/mol; no sorption resistance ($\eta_{eq} = 1$); the verdict lines at 2.5 K and
@@ -187,8 +191,8 @@ def say(text, **v):
 # quasi-steady profile. All thresholds were set from a separate planning calculation before this page was run.
 #
 # The growing test particles also have no micro resistance ($a$ = 0), sites spread evenly over the catalyst, no
-# deactivation, and a product as porous as the catalyst. The last choice matters most: a more porous product
-# raises $D_l$ and can remove the loss.
+# deactivation, and a product as porous as the catalyst (Fig. 1 prints "constant porosity"). The last choice matters most:
+# a more porous product raises $D_l$ and can remove the loss.
 #
 # Two activities occur. The **kinetic** activity is the rate with no resistance, set by $k_pC_*$; the
 # **observed** activity, which the paper's captions give, includes every resistance and is smaller. The test
@@ -284,6 +288,7 @@ CASES = {  # tag: (label, arguments of model.study_loss)
     "o4f": ("storage, film and monomer flow, observed 400", dict(obs_args(OBS400), phi_m=PHI_M)),
     "o40": ("storage and film, observed 4000", obs_args(OBS4000)),
     "o40f": ("storage, film and monomer flow, observed 4000", dict(obs_args(OBS4000), phi_m=PHI_M)),
+    "o40q": ("quasi-steady, observed 4000", dict(OBS4000, T=3 * 3600.0 * M.k_growth(OBS4000["kC"]))),
 }
 print("(A60, a kinetic activity of 4000 g/(g cat h), unless stated; observed: the activity by Eq. 42, without the film;")
 print(" E(0) is the quasi-steady rate of the original particle, with the monomer flow where it is kept)")
@@ -291,6 +296,7 @@ print("terms kept                                       E(0)    smallest E/E(0) 
 for tag, (label, kw) in CASES.items():
     B.update(M.study_loss(tag, **kw))
     print(f"{label:47s} {B[tag + '_E0']:.4f} {B[tag + '_min']:13.4f} {B[tag + '_t_min']:12.2f} {B[tag + '_back']:10.1f}")
+B.update(t_min_first=min(B[t + "_t_min"] for t in CASES), t_min_last=max(B[t + "_t_min"] for t in CASES))
 print(f"With storage and film the particle of observed 4000 shows {B['o40_obs']:.0f} g/(g cat h) at the start "
       f"({B['o40f_obs']:.0f} with the monomer flow).")
 TIMES["growth"] = time.time() - _s
@@ -322,14 +328,17 @@ plt.show()
 # %%
 say("**The loss and its conditions.** The paper writes that \"as the polymer particle size increases, the diffusion resistance becomes smaller\" (p. 2957). "
     "A60 has a kinetic activity of <<kin:.0f>> g/(g cat h) and shows <<c17_obs:.0f>> at the start (quasi-steady); its loss for each set of terms is in the table above, "
-    "with the monomer flow as an estimate. With storage and film the loss is gone above $D_l$ = <<lim_Dl:.2f>>e-6 cm²/s (with the flow above <<lim_Dl_flow:.2f>>e-6), where Table I "
+    "with the monomer flow as an estimate. With storage and film it starts at <<c22_obs:.0f>>, and the rate is lowest after <<c22_t_min:.1f>> s, at <<c22_d_min:.2f>> times the original diameter; "
+    "the particle of observed 4000 starts at <<o40_obs:.0f>> and is lowest after <<o40_t_min:.1f>> s, at <<o40_d_min:.2f>> times. In all runs of the table the minimum lies at <<t_min_first:.0f>> to <<t_min_last:.0f>> s, "
+    "and the rate rises from there on. With storage and film the loss is gone above $D_l$ = <<lim_Dl:.2f>>e-6 cm²/s (with the flow above <<lim_Dl_flow:.2f>>e-6), where Table I "
     "runs to 1e-5; below $k_pC_*$ = <<lim_kC:.2f>> 1/s at 60 µm and 1e-6 cm²/s; and when $D_l$ of a shell rises as $g^{<<lim_q_storage_film:.2f>>}$ or faster (checked on eleven points "
     "beyond these limits, up to $g^1$ and 1e-5 cm²/s and down to 0.66 1/s: smallest ratio <<beyond_min:.4f>>). Without storage and film <<lowp:.1f>> % remains at 1e-5 cm²/s, "
-    "which has the modulus of a60. If $C_*$ counts per litre of crystallite the loss is smaller, back after <<bsf_back:.0f>> s with storage and film. "
+    "which has the modulus of a60. If $C_*$ counts per litre of crystallite the loss is smaller (<<bsf_loss:.0f>> % with storage and film), back after <<bsf_back:.0f>> s. The density does not settle the basis: "
+    "the paper calls $\\rho_c$ the density of the catalyst particle (p. 2959), and 2.0 g/cm³ at porosity 0.4 then means a solid of <<solid:.1f>> g/cm³, heavier than MgCl₂ (2.3) or TiCl₃ (2.6; both handbook values); as a crystallite density 2.0 is below both. "
     "Porosity 0.2 instead of 0.4 gives <<por_min:.3f>> and <<por_back:.0f>> s, and a start from full pores <<full_min:.3f>> (storage, no film). A 100 µm particle falls to <<big_min:.3f>> and needs <<big_bm:.0f>> minutes. "
     "A film ten times thicker ($Bi$ = 8) leaves <<bi8:.3f>>, and with the monomer flow no loss (<<bi8f:.3f>>): this is a sensitivity only, since it means $Sh$ = <<sh8:.1f>>, "
     "below the minimum of 2 for a sphere.",
-    bi8=M.study_loss("x", s=S, Bi=8.0)["x_min"], bi8f=M.study_loss("x", s=S, Bi=8.0, phi_m=PHI_M)["x_min"], big_bm=B["big_back"] / 60, lowp=100 * (1 - B["low_min"]),
+    bi8=M.study_loss("x", s=S, Bi=8.0)["x_min"], bi8f=M.study_loss("x", s=S, Bi=8.0, phi_m=PHI_M)["x_min"], big_bm=B["big_back"] / 60, bsf_loss=100 * (1 - B["bsf_min"]), solid=2.0 / (1 - M.EPS), lowp=100 * (1 - B["low_min"]),
     sh8=2.0 * 8.0 / (M.TABLE1["PPs"].D_b / 1e-6), kin=round(M.kinetic_activity(13.2), -1))
 say("**Why.** At the start the slope of the quasi-steady rate has a closed form (envelope theorem; $c$ is the starting profile $\\sinh(\\alpha_0y)/(y\\sinh\\alpha_0)$):\n\n"
     "$$\\left.\\frac{dE}{d\\tau}\\right|_0 = \\frac{3}{\\alpha_0^2}\\int_0^1y^2c_y^2\\,c\\left[\\tfrac43\\eta_l(\\alpha_0y) - 1 + q\\right]dy - a\\int_0^1y^2c^3dy .$$\n\n"
@@ -343,11 +352,11 @@ say("**Why.** At the start the slope of the quasi-steady rate has a closed form 
     "<<c24_Dl4:.4f>> for $D_l$ = 4e-6 and <<c24_Dl6:.4f>> for 6e-6 cm²/s. The quasi-steady slope of A60 vanishes at $q$ = <<c23_q_flip:.3f>>.\n\n"
     "**The paper's own particles** are given by the activity they show. Its low-activity particle shows 400 g/(g cat h) (kinetic <<kin400:.0f>>): at its point 4 "
     "(propylene slurry, 60 µm, density 2.0) the rate falls to <<o4_min:.3f>> of its start with storage and film, and to <<o4f_min:.3f>> with the monomer flow as well. "
-    "Its high-activity particle shows 4000 without the film (kinetic <<kin4000:.0f>>): the rate falls to <<o40_min:.3f>> and is back after <<bm:.0f>> minutes; with the flow <<o40f_min:.3f>> and <<bmf:.0f>> minutes. "
+    "Its high-activity particle shows 4000 without the film (kinetic <<kin4000:.0f>>): the rate falls to <<o40_min:.3f>> with storage and film and is back after <<bm:.0f>> minutes; with the flow <<o40f_min:.3f>> and <<bmf:.0f>> minutes, and without storage, film and flow <<o40q_min:.3f>> and <<bhq:.1f>> hours. "
     "Point 4 has $W$ = <<c18_W:.2f>> at \"an actual value of $D_l$ ~ $10^{-6}$\" (p. 2955), beyond the limit <<c18_W_limit:.2f>> with storage and "
     "film; at the lowest density of the window it is <<c18_over_limit:.2f>> times the limit. At $D_l$ = 1e-5 it is a tenth of this and inside the limit.",
     aa=np.sqrt(M.A60), lowp=100 * (1 - B["low_min"]), kin400=M.kinetic_activity(OBS400["kC"]), kin4000=M.kinetic_activity(OBS4000["kC"]),
-    bm=B["o40_back"] / 60, bmf=B["o40f_back"] / 60)
+    bm=B["o40_back"] / 60, bmf=B["o40f_back"] / 60, bhq=B["o40q_back"] / 3600)
 
 # %%
 say("**Micro resistance.** In the quasi-steady calculation with constant porosity, $a$ (with $C_*$ per litre of crystallite) above <<c20_a_crit:.4f>> makes the rate fall at first for every particle size (the critical size is $\\alpha_0$ = <<c20_alpha:.3f>>): the largest "
@@ -479,12 +488,18 @@ print("cells per level      20         40         80        160")
 print("eta_l eta_s   " + " ".join(f"{x:.8f}" for x in v))
 print("order from three grids: " + ", ".join(f"{x:.3f}" for x in o_self) + "; order against Eq. 40: " + ", ".join(f"{x:.3f}" for x in o_ref))
 say("The extrapolated value agrees with Eq. 40 (<<c12_product:.5f>>) to better than 5e-5 relative (here <<c12_gap:.1e>>).\n\n"
-    "**Which level limits** at the lower ends of $D_s$ and $D_l$, 60 µm, $r_c$ = 0.1 µm, an observed 4000 g/(g cat h) and $\\rho_c$ = 2.0: in ethylene gas ($M_{eq} = M_b/2$, as in the caption of Fig. 6) "
-    "$\\eta_s$ = <<c13_gas_eta_s:.3f>> is below $\\eta_l$ = <<c13_gas_eta_l:.3f>>, so the micro level costs more. In ethylene slurry both are below 0.95 "
-    "(<<c13_slurry_eta_s:.3f>> and <<c13_slurry_eta_l:.4f>>). Both verdicts hold for the three densities and at $\\Phi_g$ = 1 and 10. The gas verdict turns at a "
-    "diameter of <<c13_flip_um:.1f>> µm ($\\rho_c$ = 2.0, $\\Phi_g$ = 1). These observed rates need $k_pC_*$ = <<c13_kC_gas:.0f>> 1/s (gas) and <<c13_kC_slurry:.0f>> 1/s (slurry), "
-    "above the <<kc_max:.0f>> 1/s at which Table I ends. At <<kc_max:.0f>> 1/s the verdicts are the same: $\\eta_s$ = <<c13_400_eta_s:.3f>> against $\\eta_l$ = <<c13_400_gas_eta_l:.3f>> "
-    "in gas, and <<c13_400_eta_s:.3f>> with $\\eta_l$ = <<c13_400_slurry_eta_l:.3f>> in slurry.", kc_max=M.KC_TABLE_MAX)
+    "**Which level limits** at the lower ends of $D_s$ and $D_l$, 60 µm, $r_c$ = 0.1 µm and $\\rho_c$ = 2.0. Eqs. 23 (thick polymer shell), 40 and 42 are solved together, because "
+    "the macro level lowers the concentration round the crystallites. Eq. 28 with the bulk concentration would make $\\eta_s$ too high; the paper gives the same warning (p. 2957).\n\n"
+    "These numbers are a bound: $\\phi_g \\to \\infty$ (p. 2947) together with $\\Phi_g$ = 1. With constant porosity $\\phi_g = \\Phi_g$, so no particle passes through this state; in the original "
+    "particle $\\eta_s$ = 1 (Eq. 23) and a large enough $k_pC_*$ gives any rate.\n\n"
+    "In this bound ethylene gas ($M_{eq} = M_b/2$, as in the caption of Fig. 6) needs $k_pC_*$ = <<c13_both_gas_kC:.0f>> 1/s for an observed 4000 g/(g cat h). "
+    "Then $\\eta_s$ = <<c13_both_gas_eta_s:.3f>> is below $\\eta_l$ = <<c13_gas_eta_l:.3f>>, so the micro level costs more, for the three densities and also at $\\Phi_g$ = 10. "
+    "In ethylene slurry $\\eta_sk_pC_*$ stays below $3D_s/r_c^2$ = <<b:.0f>> 1/s, which caps the rate at <<c13_slurry_cap:.0f>> g/(g cat h) "
+    "(at most <<c13_slurry_cap_most:.0f>> over the three densities; <<cap10:.0f>> at $\\Phi_g$ = 10).\n\n"
+    "In the same bound, at the <<kc_max:.0f>> 1/s at which Table I ends, $\\eta_s$ = <<c13_400_eta_s:.3f>>. In gas $\\eta_l$ = <<c13_400_gas_eta_l:.3f>> and the rate is <<c13_400_gas_rate:.0f>> g/(g cat h): again the micro level costs more. "
+    "In slurry $\\eta_l$ = <<c13_400_slurry_eta_l:.3f>> and the rate is <<c13_400_slurry_rate:.0f>>: there the macro level costs more.\n\n"
+    "Check: Eqs. 23, 42 and 40 in turn at the $k_pC_*$ found give back $\\eta_s$ and the 4000 to better than 1e-10 (here <<c13_identity_eta_s:.0e>> and <<c13_identity_rate:.0e>>).",
+    kc_max=M.KC_TABLE_MAX, b=3 * 1e-8 / 1e-5**2, cap10=M.corner(M.TABLE1["PEs"], 2.0, Phi=10.0)["cap"])
 
 # %% [markdown]
 # ## Validation
@@ -567,12 +582,14 @@ SPEC = [  # (name, kind, options)
     ("c12_order_min", "bound", dict(min=1.9, max=2.5, basis=TH, note="from three grids")),
     ("c12_order_max", "bound", dict(min=1.9, max=2.5, basis=TH, note="from three grids")),
     ("c12_gap", "bound", dict(max=5e-5, basis=TH, note="extrapolated value against Eq. 40")),
-    ("c13_gas_margin", "bound", dict(min=0.0, basis=CH, note="least eta_l - eta_s, ethylene gas, 60 um")),
-    ("c13_slurry_max", "bound", dict(max=0.95, basis=CH, note="largest eta_s or eta_l, ethylene slurry")),
-    ("c13_gas_eta_s", "value", V(1e-6)), ("c13_gas_eta_l", "value", V(1e-6)),
-    ("c13_slurry_eta_s", "value", V(1e-6)), ("c13_slurry_eta_l", "value", V(1e-6)), ("c13_flip_um", "value", V(1e-6)),
-    ("c13_kC_gas", "value", V(1e-6)), ("c13_kC_slurry", "value", V(1e-6)), ("c13_400_eta_s", "value", V(1e-9)),
-    ("c13_400_gas_eta_l", "value", V(1e-6)), ("c13_400_slurry_eta_l", "value", V(1e-6)),
+    ("c13_both_gas_margin", "bound", dict(min=0.0, basis=CH, note="least eta_l - eta_s, ethylene gas, 60 um, observed 4000, both levels together")),
+    ("c13_both_gas_eta_s", "value", V(1e-6)), ("c13_gas_eta_l", "value", V(1e-6)), ("c13_both_gas_kC", "value", V(1e-6)),
+    ("c13_identity_eta_s", "bound", dict(max=1e-10, basis=TH, note="Eq. 23 at the k_p C* found against the eta_s used")),
+    ("c13_identity_rate", "bound", dict(max=1e-10, basis=TH, note="Eqs. 23, 42 and 40 at the k_p C* found against 4000")),
+    ("c13_slurry_cap", "value", V(1e-6)),
+    ("c13_slurry_cap_most", "bound", dict(max=4000.0, basis=CH, note="g/(g cat h), largest cap of three densities, ethylene slurry, 60 um")),
+    ("c13_400_eta_s", "value", V(1e-9)), ("c13_400_gas_eta_l", "value", V(1e-6)), ("c13_400_slurry_eta_l", "value", V(1e-6)),
+    ("c13_400_gas_rate", "value", V(1e-6)), ("c13_400_slurry_rate", "value", V(1e-6)),
     ("c14_order_min", "bound", dict(min=1.9, max=2.1, basis=TH, note="E at tau 10 and 100, from 50, 100, 200 cells")),
     ("c14_order_max", "bound", dict(min=1.9, max=2.1, basis=TH, note="E at tau 10 and 100, from 50, 100, 200 cells")),
     ("c14_gap", "bound", dict(max=1e-4, basis=TH, note="200 cells against literal shells")),
@@ -594,6 +611,9 @@ SPEC = [  # (name, kind, options)
     ("c17_t_min", "value", V(1e-3)), ("c17_obs", "value", V(1e-4)),
     ("o4_min", "value", V(1e-4)), ("o4_back", "value", V(1e-3)), ("o4f_min", "value", V(1e-4)), ("o4f_back", "value", V(1e-3)),
     ("o40_min", "value", V(1e-4)), ("o40_back", "value", V(1e-3)), ("o40f_min", "value", V(1e-4)), ("o40f_back", "value", V(1e-3)),
+    ("o40q_min", "value", V(1e-4)), ("o40q_back", "value", V(1e-3)), ("o40q_t_min", "value", V(1e-3)),
+    ("o40_t_min", "value", V(1e-3)), ("o40_d_min", "value", V(1e-3)), ("o40_loss", "value", V(1e-4)), ("o40_obs", "value", V(1e-4)), ("o40_back_min", "value", V(1e-3)),
+    ("c22_t_min", "value", V(1e-3)), ("c22_d_min", "value", V(1e-3)), ("c22_loss", "value", V(1e-4)), ("c22_obs", "value", V(1e-4)), ("c22_back_min", "value", V(1e-3)),
     ("c18_over_limit", "bound", dict(min=1.0, basis=CH, note="least W of point 4 over the limit, storage and film")),
     ("c18_W", "value", V(1e-9)), ("c18_W_limit", "value", V(2e-3)),
     ("c19_low", "bound", dict(max=1.0, basis=CH, note="yield ratio over initial ratio, kinetic 400")),
@@ -626,6 +646,8 @@ SPEC = [  # (name, kind, options)
 ]
 for name, kind, opt in SPEC:
     getattr(claims, kind)(name, float(B[name]), **opt)
+for text, name in (("30 %", "c22_loss"), ("2", "c22_back_min"), ("69 %", "o40_loss"), ("50", "o40_back_min")):
+    claims.says(text, name)                       # the numbers of the opening
 
 # %%
 _loss = lambda tag, **new: (lambda: M.study_loss(tag, **dict(CASES[tag][1], **new)))      # noqa: E731
@@ -658,6 +680,7 @@ ROWS = [  # (label, studies rerun with one argument changed)
     ("two levels: micro flux read one face inside", [_st(M.study_nested, flux="cells")]),
     ("corner with 100 um particles", [_st(M.study_corner, dc_um=100.0)]),
     ("corner with crystallites of 0.01 um", [_st(M.study_corner, rc_um=0.01)]),
+    ("corner with eta_s from Eq. 28 at the bulk concentration", [_st(M.study_corner, coupled=False)]),
     ("growth factor of the inner cell on a face", [_st(M.study_convergence, face="cell"), _st(M.study_slope, face="cell")]),
     ("Eq. 42 at a modulus 0.1 % too high", [_st(M.study_convergence, ref_scale=1.001)]),
     ("slopes at alpha_0 = 2.6", [_st(M.study_slope, a02s=(2.6**2, 2.6**2))]),
@@ -689,7 +712,7 @@ ROWS = [  # (label, studies rerun with one argument changed)
     ("kinetic 400 at twice the modulus; 60 um for 100 um", [_loss("low", a02=M.A60 / 5), _loss("big", a02=M.A60)]),
     ("sensitivity: porosity 0.3 in place of 0.2", [_st(M.study_porosity, eps=0.3)]),
     ("point 4 observed at 500 g/(g cat h) in place of 400", [_loss("o4", **obs_args(OBS500)), _loss("o4f", **obs_args(OBS500))]),
-    ("high activity observed at 3000 g/(g cat h) in place of 4000", [_loss("o40", **obs_args(OBS3000)), _loss("o40f", **obs_args(OBS3000))]),
+    ("high activity observed at 3000 g/(g cat h) in place of 4000", [_loss("o40", **obs_args(OBS3000)), _loss("o40f", **obs_args(OBS3000)), _loss("o40q", **OBS3000)]),
     ("Eq. 38 with Phi_g^3 left in", [_st(M.study_exact_limits, Phi_power=3.0)]),
     ("closed micro growth law with a = 0.5", [_st(M.study_exact_limits, a_closed=0.5)]),
 ]
@@ -717,11 +740,11 @@ print(f"\n{len(ROWS)} rows; {len(_caught)} of {len(claims.metrics)} claims are f
 print(f"run time (here {time.time() - T_START:.1f} s; " + ", ".join(f"{k} {v:.1f}" for k, v in TIMES.items()) + ")")
 
 # %%
-say("**What the page does not claim.** That the paper's statement on growth is wrong: it depends on how the particle grows, and it "
-    "holds again once the rate has returned. That the initial loss is new, or that it explains the decay of real catalysts over hours: for the test "
-    "particle it lasts seconds to minutes, for one that shows 4000 g/(g cat h) at the start without the film up to about <<bm:.0f>> minutes, and deactivation and break-up are not "
+say("**What the page does not claim.** That the paper's statement on growth is wrong: in this model the resistance rises only until the minimum "
+    "(<<t_min_first:.0f>> to <<t_min_last:.0f>> s in the runs of the table) and falls from then on. That the initial loss is new, or that it explains the decay of real catalysts over hours: for the test "
+    "particle the rate is back after seconds to minutes, for one that shows 4000 g/(g cat h) at the start without the film after <<bm:.0f>> minutes with storage and film and <<bhq:.1f>> hours without, and deactivation and break-up are not "
     "in the model. That the authors used a density of 2.0, $\\gamma$ = 20 in Fig. 7 or 0.01 µm in Fig. 5: the drawn lines coincide with these. "
-    "That the paper simulated growth or printed a Sherwood number. Nothing here is tested against an experiment.", bm=B["o40_back"] / 60)
+    "That the paper simulated growth or gave a value for the Sherwood number. Nothing here is tested against an experiment.", bm=B["o40_back"] / 60, bhq=B["o40q_back"] / 3600)
 
 # %% [markdown]
 # ## What pymrm adds
@@ -730,18 +753,27 @@ say("**What the page does not claim.** That the paper's statement on growth is w
 # (`construct_grad` and `construct_div` in the catalyst-mass coordinate, with the surface value as an external vector), the
 # two resolved levels in one system (`BlockLayout`), the non-isothermal particle with its modulus unknown (`newton`, `NumJac`) and
 # the checks (`observed_orders`, `find_roots`, `check_jacobian`). The time integration is SciPy, and the micro level during growth is
-# Eq. 23. The growth balance, the slope formula and the limits are the page's own work, not a feature of the library.
+# Eq. 23. The growth balance, the slope formula and the limits were derived for this page (the idea of the growing shells is the
+# multigrain model's, see above); they are not a feature of the library.
 
 # %% [markdown]
 # ## Reuse
 #
-# - **Another catalyst or monomer:** build a `System` and compute `alpha02`, `k_growth`, `storage_number` and
-#   `monomer_fraction`; pass them to `GrowingParticle` (`study_loss` converts times
-#   and the observed activity with the propylene-slurry values).
+# - **Another catalyst or monomer in slurry:** build a `System` `sys`. `GrowingParticle(alpha02(dc_um, kC, D_l), s=storage_number(sys),
+#   phi_m=monomer_fraction(sys), Bi=sys.D_b/D_l)` is the particle with storage, monomer flow and stagnant film, and its
+#   `march(T)` returns the rate over the kinetic rate, $E$, and the volume as functions of $\tau$ up to `T`. Seconds are
+#   $\tau$ over `k_growth(kC, sys)`; the activity is $E$ times `kinetic_activity(kC, rho_c, sys)`. Do not use `study_loss`:
+#   it holds the propylene-slurry values.
 # - **State the volume basis of $C_*$.** Per litre of particle or of crystallite changes the modulus and the depth of the loss.
 # - **From an observed rate use $W$,** and solve for the modulus (`Pellet.reaction(W=...)`). Do not read Fig. 8 against $\alpha_l/3$.
-# - **For a 2 K limit use the $\delta$ computed above,** not $\delta = 1$.
-# - **A gas-phase particle** has no liquid to replace: leave `phi_m` at zero. Strong heating needs Eq. 37 in the growing particle, which is not done here.
+# - **For a 2 K limit use the $\delta$ computed above,** not $\delta = 1$. It holds at the temperatures of Table I (343 K for
+#   propylene, 353 K for ethylene); a hotter particle needs a smaller $\delta$.
+# - **A gas-phase particle:** the paper names two cases (p. 2950). In a one-component gas it expects a substantial
+#   convective flow and assumes a negligible resistance of the pores: take $E$ = 1, no particle model is needed (`phi_m` = 1 says the same,
+#   but the starting iteration of `GrowingParticle` then fails above $\alpha_0^2$ of about 20). With an inert gas, a transfer agent or a comonomer, which the paper calls the usual case,
+#   counterdiffusion applies. With an inert that stays in the pores, set `phi_m` to the mole fraction of monomer in the
+#   gas. Zero is plain diffusion, which the paper uses for this case (Eq. 37); it is right for dilute monomer and overstates the
+#   resistance otherwise. Strong heating needs Eq. 37 in the growing particle, which is not done here.
 # - **Related pages:** `J5.1`, `J5.3`, `J5.6` (polymerisation without gradients inside a particle), `B1.1`, `B1.4`, `B1.6`
 #   (diffusion and reaction in a fixed pellet), `B3.2` (grains in a pellet that shrink instead of grow).
 

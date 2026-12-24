@@ -94,8 +94,8 @@ acquisition:
 
 printed_defect_reported_not_repaired:
   levenspiel_surname_has_a_terminal_s: >
-    LEVENSPIEL SPELLS THE FIRST AUTHOR "van Krevelens", WITH A TERMINAL s, IN
-    BOTH PLACES HE NAMES HIM.  Verbatim, from the caption of Fig. 23.4 on book
+    LEVENSPIEL SPELLS THE FIRST AUTHOR "van Krevelens", WITH A TERMINAL s, AT
+    EVERY PLACE FOUND (pp. 530, 537, 558, 562 and the index).  Verbatim, from the caption of Fig. 23.4 on book
     p. 530, read on a 600 ppi render: "modified from the numerical solution of
     van Krevelens and Hoftijzer (1954)."  And from the Chapter 23 reference
     list on book p. 537, same render: "van Krevelens, D. W., and Hoftijzer,
@@ -111,7 +111,7 @@ printed_defect_reported_not_repaired:
     author two ways, and only one of them adds an s.
     REPORTED, NOT REPAIRED.  This file carries both spellings verbatim; the
     page names Van Krevelen without the s in its own prose, because that is the
-    spelling the E1.1 target and the catalogue use, and says so.
+    spelling Froment and the catalogue use, and says so.
   levenspiel_1954_page_number_prints_as_5360: >
     NOT FILED AS A DEFECT, BECAUSE IT CANNOT BE CHECKED HERE.  The 1954 half of
     Levenspiel's reference-list entry prints "Trans. I. Chem. E., 32, 5360
@@ -136,7 +136,7 @@ columns:
   source:
     units: "-"
     description: >
-      `froment` = Froment, De Wilde & Bischoff (2011), the E1.1 target;
+      `froment` = Froment, De Wilde & Bischoff (2011), the book the equations are read from;
       `levenspiel` = Levenspiel (1999), used on this page only as an
       independent check on constants and to reconcile the two notations.
   book_page:

@@ -23,7 +23,7 @@ reference:
   doi: null
   note: >
     Read from the page images (book page = PDF page - 30): Eqs. 11.1-11.4 and the groups (pp. 347-348), Figs. 11.6-11.8
-    (pp. 349-351), Eq. 8.15 (p. 228), the remarks on purge volume (pp. 343, 353, 387, 388), Eq. 12.24 (p. 389), and
+    (pp. 349-351), Eq. 8.15 (p. 228), the remarks on purge volume (pp. 306, 343, 353, 387, 388), Table 11.3 (p. 346), Eq. 12.24 (p. 389), and
     Fig. 11.12b with the heat balance (pp. 355-357). A book of 1984 without a DOI. No PDF
     and no page image is stored in the repository.
 
@@ -57,7 +57,7 @@ adds: >
 
 agreement: >
   The printed equations and the drawn curves do not agree. The three thermal-swing curves go below the mass-balance floor of the printed
-  equations, also at their best bed length (one of them within the rounding of its labels), and the isothermal curves are not redrawn either. The best bed length hardly moves with temperature in both. The
+  equations, also at their best bed length (one of them within the rounding of its labels), and the isothermal curves are not redrawn either (one of the four is, in one of two figures). The best bed length hardly moves with temperature in both. The
   values are printed on the page and checked by CI.
 
 caveats: >

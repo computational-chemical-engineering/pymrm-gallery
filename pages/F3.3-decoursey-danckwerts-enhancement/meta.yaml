@@ -22,7 +22,7 @@ reference:
     doi: 10.1016/0009-2509(74)85003-7
 
 pymrm_min_version: "3.4.1"
-runtime_seconds: 215
+runtime_seconds: 191
 datasets:
   - decoursey-1974-printed-numbers.csv
   - check_values.csv
@@ -35,7 +35,7 @@ validation:
   - every number the page states is a registered claim; every non-structural claim has a break row that moves it (the structural ones are named in the break-table cell)
 
 adds: >
-  The exact surface-renewal model the paper could not test against: pymrm solves the
+  The exact surface-renewal model, for which the paper knew no numerical solution: pymrm solves the
   coupled transient A/B equations in similarity variables (construct_grad, construct_div,
   construct_coefficient_matrix and two construct_convflux_upwind operators averaged into a
   central flux, assembled once on a graded grid; compute_boundary_values for the interface
