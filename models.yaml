@@ -10486,6 +10486,43 @@ models:
       and the norm of the fit are not printed; the supplement gives an assumed diffusivity of 1e-5 cm2/s and the path of
       the flow cell (0.0730 cm). The light models and the straight laminar channel are the page's own choices.
     related: [J6.1, A2.3, J6.7]
+  - id: J6.10
+    slug: snoeckx-bogaerts-plasma-co2-thermal-limit
+    title: "Snoeckx and Bogaerts (2017): the thermal limit on the plasma CO2 plot is for gas that is all heated"
+    description: >
+      Reviews compare plasma reactors for CO2 splitting with a thermal equilibrium limit in a plot of energy
+      efficiency against conversion. The page recomputes the limit of Snoeckx and Bogaerts from the equilibrium of CO2,
+      CO, O2 and O: it holds for gas heated all to one temperature. If only a part of the gas is heated (the review
+      says that a gliding arc processes about a fifth of it) and is cooled without loss of CO, the same equilibrium at
+      1 atm allows up to 48 <!-- claim: c4_eta --> % at low conversion too, an argument that van den Bekerom et al.
+      (2019) made for microwave plasmas and Vermeiren and Bogaerts (2020) for gliding arcs in words. A pymrm model of
+      heat that spreads from the hot core with the gas at equilibrium connects the two limits. The page does not decide
+      whether a given reactor is in equilibrium.
+    section: J
+    status: planned
+    tier: T2
+    priority: P2
+    structures: [S6, S10]
+    phases: [gas]
+    reference:
+      authors: ["Snoeckx, R.", "Bogaerts, A."]
+      year: 2017
+      title: "Plasma technology - a novel solution for CO2 conversion?"
+      container: "Chemical Society Reviews 46, 5805-5863"
+      doi: 10.1039/c6cs00066e
+    reference_secondary:
+      authors: ["van den Bekerom, D. C. M.", "Palomares Linares, J. M.", "Verreycken, T.", "van Veldhuizen, E. M.", "Nijdam, S.", "Berden, G.", "Bongers, W. A.", "van de Sanden, M. C. M.", "van Rooij, G. J."]
+      year: 2019
+      title: "The importance of thermal dissociation in CO2 microwave discharges investigated by power pulsing and rotational Raman scattering"
+      container: "Plasma Sources Science and Technology 28, 055015"
+      doi: 10.1088/1361-6595/aaf519
+      note: "Source of the argument for a gas that is heated in part (Eqs. 12-15) and of the terms ideal and super-ideal quenching."
+    pymrm_api: [construct_grad, construct_div, NumJac, newton, checks.check_jacobian, checks.observed_orders, checks.find_roots]
+    data: {tier: 2, method: table, status: partial, note: "printed percentages of p. 5808 and ranges for gliding arcs; Figs. 2, 22 and 24 digitised in part (tier 4), no headline rests on them; thermodynamic data NASA TM-4513 and NIST-JANAF"}
+    note: >
+      Read from the page images (300 ppi). The pressure and the species of the published limit are not printed; the
+      printed conversions fit 0.91 <!-- claim: c3_lo --> to 1.02 <!-- claim: c3_hi --> atm with O atoms. The model of the spreading heat is the page's own choice.
+    related: [D3.8, I1.9, J6.9, A3.15]
   - id: J6.8
     slug: visan-photocatalytic-film-light-order
     title: "Visan et al. (2019): how diffusion changes the order in light intensity of a photocatalytic film"

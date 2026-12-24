@@ -1,0 +1,88 @@
+# Page metadata. Validated against models.yaml by scripts/check_metadata.py.
+# models.yaml is canonical; this file must not contradict it.
+id: J6.10
+slug: snoeckx-bogaerts-plasma-co2-thermal-limit
+title: "Snoeckx and Bogaerts (2017): the thermal limit on the plasma CO2 plot is for gas that is all heated"
+section: J
+status: planned
+tier: T2
+priority: P2
+structures: [S6, S10]
+phases: [gas]
+
+authors:
+  - name: "PyMRM Gallery contributors"
+    orcid: null
+
+reference:
+  authors: ["Snoeckx, R.", "Bogaerts, A."]
+  year: 2017
+  title: "Plasma technology - a novel solution for CO2 conversion?"
+  container: "Chemical Society Reviews 46, 5805-5863"
+  doi: "10.1039/c6cs00066e"
+  note: >
+    Read from the page images: Fig. 2 and the text values of the limit (p. 5808), Eqs. 1-8 (p. 5825), the
+    benchmarks (p. 5826), gliding arcs (pp. 5831-5833), Fig. 24 and the conclusions (pp. 5833-5834), dry reforming
+    (p. 5845). No PDF and no page image is stored in the repository.
+
+reference_secondary:
+  authors: ["van den Bekerom, D. C. M.", "Palomares Linares, J. M.", "Verreycken, T.", "van Veldhuizen, E. M.", "Nijdam, S.", "Berden, G.", "Bongers, W. A.", "van de Sanden, M. C. M.", "van Rooij, G. J."]
+  year: 2019
+  title: "The importance of thermal dissociation in CO2 microwave discharges investigated by power pulsing and rotational Raman scattering"
+  container: "Plasma Sources Science and Technology 28, 055015"
+  doi: "10.1088/1361-6595/aaf519"
+  note: "Source of the argument for a gas that is heated in part (Eqs. 12-15, pp. 10-12) and of the terms ideal and super-ideal quenching."
+
+also_consulted:
+  - authors: ["Vermeiren, V.", "Bogaerts, A."]
+    year: 2020
+    container: "The Journal of Physical Chemistry C 124, 18401-18415"
+    doi: "10.1021/acs.jpcc.0c04257"
+    note: "Read from the authors' manuscript, pp. 2-4 and 33: heating of a limited gas volume in gliding arcs, in words."
+  - authors: ["Wang, W.", "Mei, D.", "Tu, X.", "Bogaerts, A."]
+    year: 2017
+    container: "Chemical Engineering Journal 330, 11-25"
+    doi: "10.1016/j.cej.2017.07.133"
+    note: "Read from the authors' manuscript, pp. 7, 9, 10 and 12-14: gas temperature, arc radius and the comparison with a thermal limit."
+  - authors: ["Sun, S. R.", "Wang, H. X.", "Mei, D. H.", "Tu, X.", "Bogaerts, A."]
+    year: 2017
+    container: "Journal of CO2 Utilization 17, 220-234"
+    note: "Read from the authors' manuscript, PDF pp. 5, 8 and 9: assumed share, temperature, arc radius and time."
+  - authors: ["Wolf, A. J.", "et al."]
+    year: 2020
+    container: "Plasma Sources Science and Technology 29, 025005"
+    note: "p. 9: efficiencies of thermal conversion quoted from other work."
+
+pymrm_min_version: "3.4.1"
+runtime_seconds: 60
+datasets:
+  - nasa-tm4513-gas.csv
+  - nasa-tp2002-211556-atomic-oxygen.csv
+  - snoeckx-2017-fig2-curves.csv
+  - snoeckx-2017-fig24-line.csv
+  - snoeckx-2017-ga-markers-above-44.csv
+  - snoeckx-2017-ga-kim-marker.csv
+  - check_values.csv
+
+validation:
+  - "every row of the check table (another script, no page code) agrees within its rtol before the first result"
+  - "the equilibrium limit against a Gibbs minimum with element potentials, and against a second set of thermodynamic data"
+  - "the pymrm model of spreading heat against a Bessel series, with second order in space and time"
+  - "enthalpy balance and the end state of uniform gas"
+  - "each claim has a break row that moves it"
+
+adds: >
+  The limit and the lines for a heated share need one root solver per temperature and nothing from pymrm. pymrm
+  carries the model of heat that spreads from a hot core with the gas at equilibrium (construct_grad, construct_div,
+  NumJac, newton). The argument for part-heated gas is that of van den Bekerom et al. (2019); the page puts numbers on
+  it in the review's own plot.
+
+agreement: >
+  At 1 atm with O atoms the eight printed percentages are met within one unit of their last digit. The efficiency drawn
+  in the review's figures peaks somewhat lower than the page's; the cause is not established. The values are printed on
+  the page and checked by CI.
+
+caveats: >
+  The pressure, the species and the data of the published limit are not printed; they are inferred from its printed
+  values. The model of the spreading heat is the page's own choice, given against a dimensionless time. The page does
+  not decide whether a given reactor is in equilibrium.

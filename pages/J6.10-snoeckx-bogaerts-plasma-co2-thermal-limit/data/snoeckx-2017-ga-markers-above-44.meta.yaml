@@ -1,0 +1,46 @@
+dataset_id: snoeckx-2017-ga-markers-above-44
+title: 'Fig. 22c (p. 5832): gliding-arc markers with an efficiency above 44 %, and the same markers in Fig. 24'
+status: complete
+provenance_tier:
+  tier: 4
+  note: DIGITISED figure reads, not data tables; no headline number rests on them.
+source:
+  authors:
+  - Snoeckx, R.
+  - Bogaerts, A.
+  year: 2017
+  title: Plasma technology - a novel solution for CO2 conversion?
+  container: Chemical Society Reviews 46, 5805-5863
+  doi: 10.1039/c6cs00066e
+  access: open access article; read from a PDF held outside the repository
+  licence: CC BY 3.0 (article); points extracted, no image reproduced
+acquisition:
+  method: digitised
+  figure: Fig. 22c, journal page 5832 (PDF page 29); Fig. 24, journal page 5834 (PDF page 31)
+  resolution: 300 ppi; 1 pixel = 0.05 points of conversion, 0.11 points of efficiency in Fig. 22c
+  tool: poppler pdfimages (embedded image) and the planner's script j610_data/j610_digitise.py (NumPy, SciPy ndimage),
+    kept in the build notes (gallery-p-notes/), not in the repository
+  procedure: Centre of the bounding box of each connected marker, series by the colour in the legend. The figure
+    caption says experimental; the series Sun (Calc.) is calculated. Markers below 44 % are not in this file.
+  operator: Claude Opus 5.6 (assisted; plan agent)
+  date: '2026-12-24'
+  estimated_error: about 0.3 points; the two figures agree within 0.8 points of conversion and 0.5 points of efficiency
+columns:
+- name: series
+  unit: '-'
+  description: label in the legend of Fig. 22, with the review's reference number
+- name: conversion_pct
+  unit: '%'
+  description: conversion, Fig. 22c
+- name: efficiency_pct
+  unit: '%'
+  description: energy efficiency, Fig. 22c
+- name: fig24_conversion_pct
+  unit: '%'
+  description: nearest marker of Fig. 24 within 1.5 points; empty for the marker at 60 %, which lies under the target
+    line there
+- name: fig24_efficiency_pct
+  unit: '%'
+  description: the same marker's efficiency in Fig. 24
+use: Count of the markers above the ceiling (R2) and the main figure.
+redistribution_basis: Points are facts read from a figure of a CC BY 3.0 article; no figure or page image is reproduced.

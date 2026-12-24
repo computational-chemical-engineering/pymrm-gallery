@@ -1,0 +1,38 @@
+dataset_id: snoeckx-2017-ga-kim-marker
+title: 'Fig. 22c (p. 5832): the gliding-arc marker of the series Kim [160] at 43 % efficiency'
+status: complete
+provenance_tier:
+  tier: 4
+  note: DIGITISED figure reads, not data tables; no headline number rests on them.
+source:
+  authors:
+  - Snoeckx, R.
+  - Bogaerts, A.
+  year: 2017
+  title: Plasma technology - a novel solution for CO2 conversion?
+  container: Chemical Society Reviews 46, 5805-5863
+  doi: 10.1039/c6cs00066e
+  access: open access article; read from a PDF held outside the repository
+  licence: CC BY 3.0 (article); points extracted, no image reproduced
+acquisition:
+  method: digitised
+  figure: Fig. 22c, journal page 5832 (PDF page 29)
+  resolution: 300 ppi; 1 pixel = 0.05 points of conversion, 0.11 points of efficiency
+  tool: poppler pdfimages (embedded image) with NumPy and SciPy ndimage; the axis calibration of the planner's script
+    j610_data/j610_digitise.py (build notes, gallery-p-notes/, not in the repository)
+  procedure: Centre of the bounding box of the connected marker, with the axis calibration of snoeckx-2017-ga-markers-above-44.
+  operator: Claude Opus 5.6 (assisted; build agent)
+  date: '2026-12-24'
+  estimated_error: about 0.3 points
+columns:
+- name: series
+  unit: '-'
+  description: label in the legend of Fig. 22, with the review's reference number
+- name: conversion_pct
+  unit: '%'
+  description: conversion
+- name: efficiency_pct
+  unit: '%'
+  description: energy efficiency
+use: The separate marker nearest to the example of the opening (R2).
+redistribution_basis: Points are facts read from a figure of a CC BY 3.0 article; no figure or page image is reproduced.
