@@ -1,31 +1,47 @@
 id: J1.18
 section: J
-title: Hydrogen purification PSA, layered beds
 catalog_reference: Lopes et al., Chemical Engineering Science 66 (2011)
 priority: P1
 tier: T1
-structures: S4+S5+S7
-status: needs-paper
+title: 'CO isotherm row of an activated carbon for hydrogen purification, against its own measurements and in a bed'
+status: planned
+source_decision: 'DECIDED BY THE PLANNER 2026-12-24 FROM THE PAGE IMAGES (300 PPI, CONSTANTS AT 600). ON DISK: IECR 48 (2009) 3978-3990 [PAGE = PDF + 3977]:
+  VIRIAL EQUATION, 30 CONSTANTS (TABLE 7), BET AREA (TABLE 1), MEASURED PURE ISOTHERMS (FIGS. 3, 4, DIGITISED). CES 66 (2011) 303-317 [PAGE = PDF + 302]: SAME 30 CONSTANTS
+  (TABLE 3), BED, FEEDS, BREAKTHROUGHS (FIGURES). NOT PRINTED: S OF THE ISOTHERM AS SUCH, FEED REFERENCE PRESSURE, LDF FACTORS, HEAT CAPACITIES, WALL DATA.
+  NO LAYERED BED IN EITHER. STRUCTURES S4+S5+S7.'
+structures: [S4, S5, S7]
 reference:
   authors:
   - Lopes, F. V. S.
   - Grande, C. A.
   - Rodrigues, A. E.
   year: 2011
-  title: 'Activated carbon for hydrogen purification by pressure swing adsorption:
-    Multicomponent breakthrough curves and PSA performance'
+  title: 'Activated carbon for hydrogen purification by pressure swing adsorption: Multicomponent breakthrough curves and PSA performance'
   container: Chemical Engineering Science 66 303-317
   doi: 10.1016/j.ces.2010.10.034
+reference_secondary:
+  authors:
+  - Lopes, F. V. S.
+  - Grande, C. A.
+  - Ribeiro, A. M.
+  - Oliveira, E. L. G.
+  - Loureiro, J. M.
+  - Rodrigues, A. E.
+  year: 2009
+  title: Enhancing Capacity of Activated Carbons for Hydrogen Purification
+  container: Industrial and Engineering Chemistry Research 48 3978-3990
+  doi: 10.1021/ie801132t
 paper:
-  on_disk: null
+  on_disk: '/home/eajfpeters/papers/pymrm-gallery/Lopes2009-enhancing-capacity-activated-carbons-hydrogen-purification-IECR48-3978.pdf;
+    /home/eajfpeters/Zotero/data/storage/B277W2ZX/Lopes - 2011 - Activated carbon for hydrogen purification by pressure swing adsorption Multicom.pdf'
   open_access: false
-  checked: '2026-12-13'
-blocker:
-  kind: paper
-  question: ''
-  detail: 'PDF not on disk; requested from zotero on 2026-12-13 (TR09 browser route).
-    Details and all references: docs/catalog-extension-2026-12.yaml.'
-  artifacts: []
-notes: 'Catalogue extension 2026-12-13. Data availability judged from abstracts: confirm
-  the paper prints its equations and data before building.'
-updated: '2026-12-13'
+  checked: '2026-12-24'
+blocker: null
+correction_search: >-
+  CORRECTION SEARCH 2026-12-24: Crossref records of 10.1021/ie801132t and 10.1016/j.ces.2010.10.034 (and of 10.1080/01496390902729130) have no update-to, no
+  updated-by and an empty relation; filter=updates:<doi> returns 0 for each. One web search on the titles with erratum or correction found none.
+  The publishers' pages were not opened.
+separate_code: 'SEPARATE CODE 2026-12-24: j118_check_values.py and j118_isotherm.py (planner, two solvers, from the printed equations; the digitised points are shared); j118_fv_route.py for the column.'
+notes: 'QUESTIONS A PUBLISHED RESULT (the CO row, A1 = -105.46, in both tables): rule of card gallery-critical-pages, option A. The old title said layered beds; there is one carbon bed.
+  The 2011 reference list prints "production" for "Purification" in the title of the 2009 paper.'
+updated: '2026-12-24'

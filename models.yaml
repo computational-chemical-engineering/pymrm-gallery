@@ -8891,6 +8891,40 @@ models:
     data: {tier: 2, method: table}
     related: [J1.9, J1.11, J1.10, A2.4, J1.1, I1.10, J1.12, J1.26]
 
+  - id: J1.18
+    slug: lopes-co-isotherm-row
+    title: "CO on activated carbon for hydrogen purification: a printed isotherm row against its own measurements, and in a bed"
+    description: >
+      Lopes et al. (2009, 2011) print one Virial isotherm row for CO on the activated carbon AC5-KS in two papers. The page compares
+      it with the CO isotherm measured in the first paper: as printed, the row has no solution or lies above the Henry line for every
+      specific area, while the rows of four other gases follow their data; with the sign of one constant reversed the CO row follows
+      the points above 0.9 bar within 5 %. It shows which other changes of the row do nearly as well, and what either row gives for the
+      CO held and the CO overshoot in the breakthrough of H2, CO2 and CO of the second paper, with an isothermal pymrm column whose
+      gas velocity varies.
+    section: J
+    status: planned
+    tier: T1
+    priority: P1
+    structures: [S4, S5, S7]
+    phases: [gas-solid]
+    predicts:
+      - the pressure maximum of a Virial isotherm row, and the lower bound on its loading when both coefficients are negative
+      - pure-gas loadings of five gases on AC5-KS at 303 and 323 K against the measured points
+      - the CO held by a bed at feed equilibrium and the CO overshoot at its outlet, for two CO rows
+    pymrm_api: [ConvFluxTVD, construct_grad, construct_div, newton, checks.check_jacobian, checks.observed_orders, checks.find_roots]
+    reference:
+      authors: ["Lopes, F. V. S.", "Grande, C. A.", "Rodrigues, A. E."]
+      year: 2011
+      container: "Chemical Engineering Science 66, 303-317"
+      doi: 10.1016/j.ces.2010.10.034
+    reference_secondary:
+      authors: ["Lopes, F. V. S.", "Grande, C. A.", "Ribeiro, A. M.", "Oliveira, E. L. G.", "Loureiro, J. M.", "Rodrigues, A. E."]
+      year: 2009
+      container: "Industrial & Engineering Chemistry Research 48, 3978-3990"
+      doi: 10.1021/ie801132t
+    data: {tier: 4, method: digitised, status: partial, note: "Isotherm constants, bed and feed as printed; pure isotherms (2009, Figs. 3 and 4), the CO and CO2 outlet lines of run 4 and its thermocouple peaks (2011, Fig. 4), the inlet loadings of a cycle (2011, Fig. 8) and the inlet gas temperature (2011, Fig. 10a) digitised (tier 4)"}
+    related: [J1.9, J1.4, J1.5, J1.1, J1.11, J1.12, J1.26]
+
   - id: J1.16
     slug: four-step-vsa-co2-13x
     title: "Four-step VSA for CO2 on zeolite 13X: pump and compressor efficiency decide whether to compress the feed"

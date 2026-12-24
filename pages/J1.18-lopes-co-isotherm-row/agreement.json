@@ -1,0 +1,1566 @@
+{
+  "page": "J1.18",
+  "format": 2,
+  "env": {
+    "pymrm": "3.4.1",
+    "numpy": "2.5.4",
+    "scipy": "1.18.1",
+    "openblas_coretype": "Haswell",
+    "threads": "1"
+  },
+  "metrics": {
+    "tables_equal": {
+      "kind": "exact",
+      "value": 30,
+      "note": "of 30 constants, 2009 Table 7 against 2011 Table 3"
+    },
+    "S_min": {
+      "kind": "value",
+      "value": 954724.5307985991,
+      "rtol": 0.0001
+    },
+    "S_max": {
+      "kind": "value",
+      "value": 970532.1459977606,
+      "rtol": 0.0001
+    },
+    "S_off": {
+      "kind": "bound",
+      "value": 0.01676155427538706,
+      "max": 0.05,
+      "basis": "chosen",
+      "note": "free S against the BET area; limit set with planning values known"
+    },
+    "control_line": {
+      "kind": "bound",
+      "value": 0.014595344271989719,
+      "max": 0.02,
+      "basis": "chosen",
+      "note": "four gases against the authors' lines; limit set with planning values known"
+    },
+    "control_rms_min": {
+      "kind": "value",
+      "value": 0.005845634009707291,
+      "rtol": 0.0001
+    },
+    "control_rms_max": {
+      "kind": "value",
+      "value": 0.0474604965034884,
+      "rtol": 0.0001
+    },
+    "co2_7bar_303": {
+      "kind": "value",
+      "value": 6.691400307960386,
+      "rtol": 0.0001
+    },
+    "A_corner_max": {
+      "kind": "bound",
+      "value": -341336.0681114551,
+      "max": 0.0,
+      "basis": "theory",
+      "note": "negative over the 64 rounding corners, 303 and 323 K"
+    },
+    "B_corner_max": {
+      "kind": "bound",
+      "value": -66331518151.815186,
+      "max": 0.0,
+      "basis": "theory",
+      "note": "negative over the 64 rounding corners, 303 and 323 K"
+    },
+    "henry_ratio_first_303": {
+      "kind": "value",
+      "value": 1.4968048120171729,
+      "rtol": 0.0001
+    },
+    "henry_ratio_first_323": {
+      "kind": "value",
+      "value": 1.2575676964447782,
+      "rtol": 0.0001
+    },
+    "henry_ratio_min_303": {
+      "kind": "value",
+      "value": 1.4968048120171729,
+      "rtol": 0.0001
+    },
+    "henry_ratio_min_323": {
+      "kind": "value",
+      "value": 1.2574329628763252,
+      "rtol": 0.0001
+    },
+    "henry_ratio_last_303": {
+      "kind": "value",
+      "value": 2.6489520515902996,
+      "rtol": 0.0001
+    },
+    "henry_ratio_last_323": {
+      "kind": "value",
+      "value": 2.0137516194907468,
+      "rtol": 0.0001
+    },
+    "henry_error_min": {
+      "kind": "bound",
+      "value": 1.208568760456096,
+      "min": 1.1,
+      "basis": "chosen",
+      "note": "Henry line over measured, reading error against it; limit set with planning values known"
+    },
+    "henry_error_last": {
+      "kind": "bound",
+      "value": 2.0008214677174396,
+      "min": 1.5,
+      "basis": "chosen",
+      "note": "the same at the last points; limit set with planning values known"
+    },
+    "henry_7bar": {
+      "kind": "bound",
+      "value": 5.3588602688207185,
+      "min": 5.3,
+      "basis": "chosen",
+      "note": "mol/kg at 7 bar, 303 K, lowest over the rounding corners"
+    },
+    "read_q7": {
+      "kind": "value",
+      "value": 2.03676,
+      "rtol": 0.001
+    },
+    "over_henry_S1.3e7": {
+      "kind": "bound",
+      "value": 1.8565650908997386,
+      "min": 1.0,
+      "basis": "theory",
+      "note": "solved printed row over its Henry value"
+    },
+    "over_henry_S1e10": {
+      "kind": "bound",
+      "value": 1.000392073786046,
+      "min": 1.0,
+      "basis": "theory",
+      "note": "the same"
+    },
+    "pmax_303": {
+      "kind": "value",
+      "value": 0.5529287319295162,
+      "rtol": 0.0001
+    },
+    "pmax_323": {
+      "kind": "value",
+      "value": 1.0060258818902112,
+      "rtol": 0.0001
+    },
+    "qmax_303": {
+      "kind": "value",
+      "value": 1.034984622135548,
+      "rtol": 0.0001
+    },
+    "qmax_323": {
+      "kind": "value",
+      "value": 1.0425287985028813,
+      "rtol": 0.0001
+    },
+    "smin7_303": {
+      "kind": "value",
+      "value": 12292723.469588913,
+      "rtol": 0.0001
+    },
+    "smin7_323": {
+      "kind": "value",
+      "value": 6756287.410050713,
+      "rtol": 0.0001
+    },
+    "pmax_corner_max_323": {
+      "kind": "value",
+      "value": 1.0087933395768762,
+      "rtol": 0.0001
+    },
+    "pmax_corner": {
+      "kind": "bound",
+      "value": 1.0087933395768762,
+      "max": 1.1,
+      "basis": "chosen",
+      "note": "bar, both temperatures, 64 corners; limit set with planning values known"
+    },
+    "beyond": {
+      "kind": "exact",
+      "value": 17,
+      "margin": 0.027110751920759624,
+      "min_margin": 0.02,
+      "note": "of 26 measured CO points"
+    },
+    "beyond_303": {
+      "kind": "exact",
+      "value": 9,
+      "note": "of 12"
+    },
+    "beyond_323": {
+      "kind": "exact",
+      "value": 8,
+      "note": "of 14"
+    },
+    "low_solution": {
+      "kind": "value",
+      "value": 0.6629174977439993,
+      "rtol": 0.0001
+    },
+    "high_solution": {
+      "kind": "value",
+      "value": 1.4989061972937603,
+      "rtol": 0.0001
+    },
+    "pmax_CH4_303": {
+      "kind": "value",
+      "value": 18.86243053925757,
+      "rtol": 0.0001
+    },
+    "pmax_CH4_323": {
+      "kind": "value",
+      "value": 11.401637460024862,
+      "rtol": 0.0001
+    },
+    "pmax_N2_323": {
+      "kind": "value",
+      "value": 12.597594397254612,
+      "rtol": 0.0001
+    },
+    "reversed_pmax_min": {
+      "kind": "value",
+      "value": 15.130455543114463,
+      "rtol": 0.0001
+    },
+    "rev_rms_303": {
+      "kind": "value",
+      "value": 0.018863048182244116,
+      "rtol": 0.0001
+    },
+    "rev_rms_323": {
+      "kind": "value",
+      "value": 0.023301406661925362,
+      "rtol": 0.0001
+    },
+    "rev_rms_worse": {
+      "kind": "bound",
+      "value": 0.023301406661925362,
+      "max": 0.05,
+      "basis": "chosen",
+      "note": "limit of the page; limit set with planning values known"
+    },
+    "rev_line": {
+      "kind": "bound",
+      "value": 0.003687584169638214,
+      "max": 0.01,
+      "basis": "chosen",
+      "note": "limit of the page; limit set with planning values known"
+    },
+    "rev_worst": {
+      "kind": "bound",
+      "value": 0.046733650321406195,
+      "max": 0.05,
+      "basis": "chosen",
+      "note": "worst of the points above 0.9 bar"
+    },
+    "low_apart": {
+      "kind": "value",
+      "value": 0.22913007140732589,
+      "rtol": 0.0001
+    },
+    "low_printed_303": {
+      "kind": "value",
+      "value": -0.00020760670231678713,
+      "rtol": 0.0001,
+      "atol": 1e-06
+    },
+    "low_printed_323": {
+      "kind": "value",
+      "value": -0.18736360409795652,
+      "rtol": 0.0001,
+      "atol": 1e-06
+    },
+    "low_reversed_303": {
+      "kind": "value",
+      "value": -0.18658536101639456,
+      "rtol": 0.0001,
+      "atol": 1e-06
+    },
+    "low_reversed_323": {
+      "kind": "value",
+      "value": -0.2675643843545549,
+      "rtol": 0.0001,
+      "atol": 1e-06
+    },
+    "low_henry_303": {
+      "kind": "value",
+      "value": -0.11345353666161273,
+      "rtol": 0.0001,
+      "atol": 1e-06
+    },
+    "low_henry_323": {
+      "kind": "value",
+      "value": -0.23294999961222196,
+      "rtol": 0.0001,
+      "atol": 1e-06
+    },
+    "printed_high_min": {
+      "kind": "value",
+      "value": 0.17087433007852115,
+      "rtol": 0.0001
+    },
+    "printed_high_max": {
+      "kind": "value",
+      "value": 1.11661096761406,
+      "rtol": 0.0001
+    },
+    "border_0": {
+      "kind": "value",
+      "value": 0.07602474526380279,
+      "rtol": 0.0001
+    },
+    "border_0.25": {
+      "kind": "value",
+      "value": 0.026783988786261384,
+      "rtol": 0.0001
+    },
+    "turn_rev_max": {
+      "kind": "bound",
+      "value": 0.029969237776231252,
+      "max": 0.05,
+      "basis": "chosen",
+      "note": "the limit on the points at 6 borders and 2 specific areas"
+    },
+    "turn_line_S100": {
+      "kind": "value",
+      "value": 0.013937548155635637,
+      "rtol": 0.0001
+    },
+    "turn_A0fit_min": {
+      "kind": "value",
+      "value": 0.03869604447450143,
+      "rtol": 0.0001
+    },
+    "turn_A0fit_max": {
+      "kind": "value",
+      "value": 0.062381993769291405,
+      "rtol": 0.0001
+    },
+    "turn_both_min": {
+      "kind": "value",
+      "value": 0.04087937949745447,
+      "rtol": 0.0001
+    },
+    "turn_both_max": {
+      "kind": "value",
+      "value": 0.07230626193879612,
+      "rtol": 0.0001
+    },
+    "fit_A1": {
+      "kind": "value",
+      "value": 106611104.45180358,
+      "rtol": 0.0001
+    },
+    "fit_A1_rms": {
+      "kind": "value",
+      "value": 0.020564402097668067,
+      "rtol": 0.0001
+    },
+    "fit_A0": {
+      "kind": "value",
+      "value": 671007.87225681,
+      "rtol": 0.0001
+    },
+    "fit_A0_rms": {
+      "kind": "bound",
+      "value": 0.035636635117673884,
+      "max": 0.05,
+      "basis": "chosen",
+      "note": "passes the limit on the points"
+    },
+    "A0fit_line": {
+      "kind": "value",
+      "value": 0.06227602941124221,
+      "rtol": 0.0001
+    },
+    "A0fit_worst": {
+      "kind": "value",
+      "value": 0.06888329038022123,
+      "rtol": 0.0001
+    },
+    "both_303": {
+      "kind": "value",
+      "value": 0.05391485753645611,
+      "rtol": 0.0001
+    },
+    "both_323": {
+      "kind": "value",
+      "value": 0.036073119308168936,
+      "rtol": 0.0001
+    },
+    "both_line": {
+      "kind": "value",
+      "value": 0.0690036063522298,
+      "rtol": 0.0001
+    },
+    "others_best": {
+      "kind": "value",
+      "value": 0.23538159195350858,
+      "rtol": 0.0001
+    },
+    "fit_A1_S095": {
+      "kind": "value",
+      "value": 105469479.40213788,
+      "rtol": 0.0001
+    },
+    "fit_A1_S100": {
+      "kind": "value",
+      "value": 108236555.45889986,
+      "rtol": 0.0001
+    },
+    "A_lo_303": {
+      "kind": "value",
+      "value": 312905.15430741117,
+      "rtol": 0.0001
+    },
+    "A_lo_323": {
+      "kind": "value",
+      "value": 288237.8489296192,
+      "rtol": 0.0001
+    },
+    "A_hi_303": {
+      "kind": "value",
+      "value": 360420.7536022202,
+      "rtol": 0.0001
+    },
+    "A_hi_323": {
+      "kind": "value",
+      "value": 354889.74579414626,
+      "rtol": 0.0001
+    },
+    "free_A_min": {
+      "kind": "value",
+      "value": 207592.13951983163,
+      "rtol": 0.001
+    },
+    "free_A_max": {
+      "kind": "value",
+      "value": 545734.7801261672,
+      "rtol": 0.001
+    },
+    "fixedA_best": {
+      "kind": "bound",
+      "value": 0.06258920755601872,
+      "min": 0.05,
+      "basis": "chosen",
+      "note": "A as printed, K_H and B free at each temperature: above the limit"
+    },
+    "fixedA_rms_303": {
+      "kind": "value",
+      "value": 0.06258920755601872,
+      "rtol": 0.001
+    },
+    "fixedA_rms_323": {
+      "kind": "value",
+      "value": 0.07184732000382275,
+      "rtol": 0.001
+    },
+    "fixedA_KH_303": {
+      "kind": "value",
+      "value": 0.4799941917559285,
+      "rtol": 0.001
+    },
+    "fixedA_KH_323": {
+      "kind": "value",
+      "value": 0.6466318129179275,
+      "rtol": 0.001
+    },
+    "fixedA_all_303": {
+      "kind": "value",
+      "value": 0.16400784302716392,
+      "rtol": 0.001
+    },
+    "fixedA_all_323": {
+      "kind": "value",
+      "value": 0.14729262694679135,
+      "rtol": 0.001
+    },
+    "held_printed": {
+      "kind": "value",
+      "value": 54.58696200302536,
+      "rtol": 0.0001
+    },
+    "held_rev": {
+      "kind": "value",
+      "value": 12.954051229191538,
+      "rtol": 0.0001
+    },
+    "held_ratio": {
+      "kind": "value",
+      "value": 4.213891163253654,
+      "rtol": 0.0001
+    },
+    "held_ratio_318": {
+      "kind": "value",
+      "value": 5.810908856581097,
+      "rtol": 0.0001
+    },
+    "held_ratio_328": {
+      "kind": "value",
+      "value": 3.3531714110739914,
+      "rtol": 0.0001
+    },
+    "held_ratio_S095": {
+      "kind": "value",
+      "value": 4.364566165991993,
+      "rtol": 0.0001
+    },
+    "held_ratio_S100": {
+      "kind": "value",
+      "value": 4.0309839418350935,
+      "rtol": 0.0001
+    },
+    "last_p_323": {
+      "kind": "value",
+      "value": 6.232387354214399,
+      "rtol": 0.0001
+    },
+    "last_p_303": {
+      "kind": "value",
+      "value": 3.565314299387904,
+      "rtol": 0.0001
+    },
+    "lowest_T": {
+      "kind": "value",
+      "value": 314.8340749181647,
+      "rtol": 0.0001
+    },
+    "load_ratio_trace": {
+      "kind": "value",
+      "value": 3.8689427935083,
+      "rtol": 0.0001
+    },
+    "load_ratio_low": {
+      "kind": "value",
+      "value": 4.146010435526245,
+      "rtol": 0.0001
+    },
+    "load_ratio_feed": {
+      "kind": "value",
+      "value": 5.197189114651082,
+      "rtol": 0.0001
+    },
+    "load_ratio_noCO2_trace": {
+      "kind": "value",
+      "value": 1.077938651108344,
+      "rtol": 0.0001
+    },
+    "load_ratio_noCO2_feed": {
+      "kind": "value",
+      "value": 1.2043456577387606,
+      "rtol": 0.0001
+    },
+    "held_scan_min": {
+      "kind": "value",
+      "value": 24.43581011517924,
+      "rtol": 0.0001
+    },
+    "load_ratio_scan_min": {
+      "kind": "bound",
+      "value": 3.8687562857441464,
+      "min": 3.0,
+      "basis": "chosen",
+      "note": "printed over reversed CO loading, 0.0001 to 4 % CO next to 26 % CO2"
+    },
+    "held_over_3": {
+      "kind": "bound",
+      "value": 4.213891163253654,
+      "min": 3.0,
+      "basis": "chosen",
+      "note": "printed over reversed row; limit set with planning values known"
+    },
+    "fig8_T": {
+      "kind": "value",
+      "value": 309.8897552048349,
+      "rtol": 0.001
+    },
+    "fig8_T_drawn": {
+      "kind": "value",
+      "value": 309.4,
+      "rtol": 0.001
+    },
+    "fig8_CO2_CH4_gap": {
+      "kind": "value",
+      "value": 0.005951378500520521,
+      "rtol": 0.001
+    },
+    "fig8_rev_CO": {
+      "kind": "value",
+      "value": 1.1685693515297608,
+      "rtol": 0.001
+    },
+    "fig8_rev_N2": {
+      "kind": "value",
+      "value": 1.1086866725314515,
+      "rtol": 0.001
+    },
+    "fig8_last_p": {
+      "kind": "value",
+      "value": 7.867122979946494,
+      "rtol": 0.001
+    },
+    "fig8_last_p_drawn": {
+      "kind": "value",
+      "value": 9.347927867904001,
+      "rtol": 0.001
+    },
+    "fig8_lowest_T": {
+      "kind": "value",
+      "value": 311.9704009367401,
+      "rtol": 0.001
+    },
+    "fig8_printed_323": {
+      "kind": "value",
+      "value": 6.6347528752048195,
+      "rtol": 0.001
+    },
+    "fig8_T_gap": {
+      "kind": "bound",
+      "value": 0.4897552048349212,
+      "max": 1.5,
+      "basis": "chosen",
+      "note": "K, temperature fitted to CO2, CH4 and N2 against the drawn one; limit set with the value known"
+    },
+    "co2_held_drawn": {
+      "kind": "value",
+      "value": 512.8739922095579,
+      "rtol": 0.001
+    },
+    "co2_balance_gap": {
+      "kind": "bound",
+      "value": 0.005796059714733293,
+      "max": 0.05,
+      "basis": "chosen",
+      "note": "relative, drawn CO2 line against the feed equilibrium; limit twice the reading error of the tail"
+    },
+    "fixedA_high_rms_303": {
+      "kind": "value",
+      "value": 0.03257199520690897,
+      "rtol": 0.001
+    },
+    "fixedA_high_rms_323": {
+      "kind": "value",
+      "value": 0.03476419770124958,
+      "rtol": 0.001
+    },
+    "low_ctrl_min": {
+      "kind": "value",
+      "value": 2.641522624692094,
+      "rtol": 0.001
+    },
+    "low_ctrl_max": {
+      "kind": "value",
+      "value": 22.587781235832505,
+      "rtol": 0.001
+    },
+    "low_offset": {
+      "kind": "value",
+      "value": 11.055831951354339,
+      "rtol": 0.001
+    },
+    "from03_worst": {
+      "kind": "value",
+      "value": 6.888329038022123,
+      "rtol": 0.001
+    },
+    "mix_two_rows_gap": {
+      "kind": "value",
+      "value": 0.07362105876364566,
+      "rtol": 0.001
+    },
+    "fig8_scan_min": {
+      "kind": "bound",
+      "value": 2.454642771533186,
+      "min": 2.0,
+      "basis": "chosen",
+      "note": "printed row over the drawn loading, 30 S and 5 T"
+    },
+    "meas_peak": {
+      "kind": "value",
+      "value": 1.5976429678146058,
+      "rtol": 0.0001
+    },
+    "meas_above": {
+      "kind": "exact",
+      "value": 6,
+      "margin": 0.009871949651620193,
+      "min_margin": 0.005,
+      "note": "of 15 measured points, more than 10 % above the feed"
+    },
+    "drawn_peak": {
+      "kind": "value",
+      "value": 1.4368271253557727,
+      "rtol": 0.0001
+    },
+    "drawn_t05": {
+      "kind": "value",
+      "value": 273.65769230769234,
+      "rtol": 1e-05
+    },
+    "drawn_t_end": {
+      "kind": "value",
+      "value": 618.9473776223776,
+      "rtol": 1e-05
+    },
+    "col_t_end": {
+      "kind": "value",
+      "value": 950.9565343016347,
+      "rtol": 0.005
+    },
+    "drawn_held": {
+      "kind": "value",
+      "value": 11.829211515791558,
+      "rtol": 0.0001
+    },
+    "meas_held_read": {
+      "kind": "value",
+      "value": 10.82972841754069,
+      "rtol": 0.0001
+    },
+    "meas_held_scaled": {
+      "kind": "value",
+      "value": 7.475042774466968,
+      "rtol": 0.0001
+    },
+    "fronts_rev": {
+      "kind": "value",
+      "value": 1.2831516340678315,
+      "rtol": 0.0001
+    },
+    "fronts_printed": {
+      "kind": "value",
+      "value": 0.5948979668141989,
+      "rtol": 0.0001
+    },
+    "fronts_printed_S1e10": {
+      "kind": "value",
+      "value": 1.0770531655984013,
+      "rtol": 0.0001
+    },
+    "col_peak": {
+      "kind": "value",
+      "value": 1.2832512724515088,
+      "rtol": 0.001
+    },
+    "col_peak_gap": {
+      "kind": "bound",
+      "value": 9.963838367732514e-05,
+      "max": 0.002,
+      "basis": "chosen",
+      "note": "overshoot against two-front theory, n = 100; limit set with planning values known"
+    },
+    "col_peak_printed": {
+      "kind": "bound",
+      "value": 0.9999999978962143,
+      "max": 1.0001,
+      "basis": "chosen",
+      "note": "no overshoot with the printed row at the BET area"
+    },
+    "col_t01_rev": {
+      "kind": "value",
+      "value": 271.7481818519483,
+      "rtol": 0.005
+    },
+    "col_t01_printed": {
+      "kind": "value",
+      "value": 321.48948176773735,
+      "rtol": 0.005
+    },
+    "col_t05_rev": {
+      "kind": "value",
+      "value": 326.5624241893841,
+      "rtol": 0.005
+    },
+    "col_t05_printed": {
+      "kind": "value",
+      "value": 450.0245030151171,
+      "rtol": 0.005
+    },
+    "col_held_gap": {
+      "kind": "bound",
+      "value": 7.705747151476317e-11,
+      "max": 1e-06,
+      "basis": "tolerance",
+      "note": "CO in the bed at 1600 s against the feed equilibrium"
+    },
+    "col_closure": {
+      "kind": "bound",
+      "value": 1.8030021919912542e-13,
+      "max": 1e-08,
+      "basis": "identity",
+      "note": "gas in minus out against gas held"
+    },
+    "col_front_gap": {
+      "kind": "bound",
+      "value": 0.004264634614421059,
+      "max": 0.01,
+      "basis": "chosen",
+      "note": "centre of the CO front against two-front theory, relative; limit set after a first run"
+    },
+    "order_space_min": {
+      "kind": "bound",
+      "value": 1.5128916365271865,
+      "min": 1.4,
+      "max": 2.2,
+      "basis": "chosen",
+      "note": "van Leer, self-convergence; window set after a first run"
+    },
+    "order_space_max": {
+      "kind": "bound",
+      "value": 2.064728365309597,
+      "min": 1.4,
+      "max": 2.2,
+      "basis": "chosen",
+      "note": "the same"
+    },
+    "order_time": {
+      "kind": "bound",
+      "value": 1.853260284917772,
+      "min": 1.6,
+      "max": 2.1,
+      "basis": "chosen",
+      "note": "BDF2, self-convergence; window set after a first run"
+    },
+    "err_space": {
+      "kind": "bound",
+      "value": 0.07747263248927538,
+      "max": 0.5,
+      "basis": "chosen",
+      "note": "s, n = 200"
+    },
+    "err_time": {
+      "kind": "bound",
+      "value": 0.07809948942855272,
+      "max": 0.5,
+      "basis": "chosen",
+      "note": "s, 1 s steps"
+    },
+    "other_8s": {
+      "kind": "value",
+      "value": 1.212223637537004,
+      "rtol": 0.005
+    },
+    "other_4s": {
+      "kind": "value",
+      "value": 1.1800469961162783,
+      "rtol": 0.005
+    },
+    "other_fronts": {
+      "kind": "value",
+      "value": 1.1776890784273206,
+      "rtol": 0.0001
+    },
+    "dax50_peak": {
+      "kind": "value",
+      "value": 1.1700968164971495,
+      "rtol": 0.005
+    },
+    "fronts_CO2_323": {
+      "kind": "value",
+      "value": 959.1603800494925,
+      "rtol": 0.0001
+    },
+    "fronts_CO2_345": {
+      "kind": "value",
+      "value": 607.5802228833966,
+      "rtol": 0.0001
+    },
+    "dax10_t01": {
+      "kind": "value",
+      "value": 167.52882244077182,
+      "rtol": 0.005
+    },
+    "dax10_t05": {
+      "kind": "value",
+      "value": 297.8206813996169,
+      "rtol": 0.005
+    },
+    "dax10_peak": {
+      "kind": "bound",
+      "value": 5.050255452032637e-05,
+      "max": 0.001,
+      "basis": "chosen",
+      "note": "ten times the dispersion"
+    },
+    "pmax_gap": {
+      "kind": "bound",
+      "value": 2.220446049250313e-16,
+      "max": 1e-09,
+      "basis": "tolerance",
+      "note": "quadratic against a bounded search"
+    }
+  },
+  "quoted": {
+    "henry_7bar": [
+      "more than 5.3"
+    ],
+    "read_q7": [
+      "2.04"
+    ],
+    "rev_worst": [
+      "5 %"
+    ],
+    "held_ratio": [
+      "4.2"
+    ]
+  },
+  "breaks": {
+    "tables_equal": [
+      "one entry of the 2011 table with another sign"
+    ],
+    "A_corner_max": [
+      "the CO row with A1 reversed judged in place of the printed one"
+    ],
+    "B_corner_max": [
+      "the H2 row judged in place of the CO row"
+    ],
+    "henry_ratio_first_303": [
+      "heat term of K_H with the other sign",
+      "all points counted, from 0.1 bar"
+    ],
+    "henry_ratio_last_303": [
+      "heat term of K_H with the other sign"
+    ],
+    "henry_ratio_min_303": [
+      "heat term of K_H with the other sign",
+      "all points counted, from 0.1 bar"
+    ],
+    "henry_ratio_first_323": [
+      "heat term of K_H with the other sign",
+      "all points counted, from 0.1 bar"
+    ],
+    "henry_ratio_last_323": [
+      "heat term of K_H with the other sign"
+    ],
+    "henry_ratio_min_323": [
+      "heat term of K_H with the other sign",
+      "all points counted, from 0.1 bar"
+    ],
+    "henry_error_min": [
+      "heat term of K_H with the other sign",
+      "all points counted, from 0.1 bar"
+    ],
+    "henry_error_last": [
+      "heat term of K_H with the other sign"
+    ],
+    "henry_7bar": [
+      "heat term of K_H with the other sign"
+    ],
+    "over_henry_S1.3e7": [
+      "the CO row with A1 reversed judged in place of the printed one"
+    ],
+    "over_henry_S1e10": [
+      "the CO row with A1 reversed judged in place of the printed one"
+    ],
+    "pmax_303": [
+      "the CO row with A1 reversed judged in place of the printed one",
+      "S = 0.7003e6 m2/kg, the area of the original carbon (2009, Table 1)",
+      "B term left out"
+    ],
+    "qmax_303": [
+      "the CO row with A1 reversed judged in place of the printed one",
+      "S = 0.7003e6 m2/kg, the area of the original carbon (2009, Table 1)",
+      "B term left out"
+    ],
+    "smin7_303": [
+      "the CO row with A1 reversed judged in place of the printed one",
+      "B term left out"
+    ],
+    "beyond_303": [
+      "the CO row with A1 reversed judged in place of the printed one",
+      "S = 0.7003e6 m2/kg, the area of the original carbon (2009, Table 1)",
+      "B term left out"
+    ],
+    "pmax_CH4_303": [
+      "S = 0.7003e6 m2/kg, the area of the original carbon (2009, Table 1)"
+    ],
+    "pmax_323": [
+      "the CO row with A1 reversed judged in place of the printed one",
+      "S = 0.7003e6 m2/kg, the area of the original carbon (2009, Table 1)",
+      "B term left out"
+    ],
+    "qmax_323": [
+      "the CO row with A1 reversed judged in place of the printed one",
+      "S = 0.7003e6 m2/kg, the area of the original carbon (2009, Table 1)",
+      "B term left out"
+    ],
+    "pmax_corner_max_323": [
+      "the CO row with A1 reversed judged in place of the printed one",
+      "S = 0.7003e6 m2/kg, the area of the original carbon (2009, Table 1)",
+      "B term left out"
+    ],
+    "smin7_323": [
+      "the CO row with A1 reversed judged in place of the printed one",
+      "B term left out"
+    ],
+    "beyond_323": [
+      "the CO row with A1 reversed judged in place of the printed one",
+      "S = 0.7003e6 m2/kg, the area of the original carbon (2009, Table 1)",
+      "B term left out"
+    ],
+    "pmax_CH4_323": [
+      "S = 0.7003e6 m2/kg, the area of the original carbon (2009, Table 1)"
+    ],
+    "pmax_N2_323": [
+      "S = 0.7003e6 m2/kg, the area of the original carbon (2009, Table 1)"
+    ],
+    "beyond": [
+      "the CO row with A1 reversed judged in place of the printed one",
+      "S = 0.7003e6 m2/kg, the area of the original carbon (2009, Table 1)",
+      "B term left out"
+    ],
+    "pmax_corner": [
+      "the CO row with A1 reversed judged in place of the printed one",
+      "B term left out"
+    ],
+    "reversed_pmax_min": [
+      "S = 0.7003e6 m2/kg, the area of the original carbon (2009, Table 1)"
+    ],
+    "A_lo_303": [
+      "S = 0.7003e6 m2/kg, the area of the original carbon (2009, Table 1)"
+    ],
+    "A_hi_303": [
+      "S = 0.7003e6 m2/kg, the area of the original carbon (2009, Table 1)"
+    ],
+    "fixedA_rms_303": [
+      "the CO row with A1 reversed judged in place of the printed one",
+      "S = 0.7003e6 m2/kg, the area of the original carbon (2009, Table 1)"
+    ],
+    "fixedA_KH_303": [
+      "the CO row with A1 reversed judged in place of the printed one",
+      "S = 0.7003e6 m2/kg, the area of the original carbon (2009, Table 1)"
+    ],
+    "fixedA_all_303": [
+      "the CO row with A1 reversed judged in place of the printed one",
+      "S = 0.7003e6 m2/kg, the area of the original carbon (2009, Table 1)"
+    ],
+    "A_lo_323": [
+      "S = 0.7003e6 m2/kg, the area of the original carbon (2009, Table 1)"
+    ],
+    "A_hi_323": [
+      "S = 0.7003e6 m2/kg, the area of the original carbon (2009, Table 1)"
+    ],
+    "fixedA_rms_323": [
+      "the CO row with A1 reversed judged in place of the printed one",
+      "S = 0.7003e6 m2/kg, the area of the original carbon (2009, Table 1)"
+    ],
+    "fixedA_KH_323": [
+      "the CO row with A1 reversed judged in place of the printed one",
+      "S = 0.7003e6 m2/kg, the area of the original carbon (2009, Table 1)"
+    ],
+    "fixedA_all_323": [
+      "the CO row with A1 reversed judged in place of the printed one",
+      "S = 0.7003e6 m2/kg, the area of the original carbon (2009, Table 1)"
+    ],
+    "free_A_min": [
+      "S = 0.7003e6 m2/kg, the area of the original carbon (2009, Table 1)"
+    ],
+    "free_A_max": [
+      "S = 0.7003e6 m2/kg, the area of the original carbon (2009, Table 1)"
+    ],
+    "fixedA_best": [
+      "the CO row with A1 reversed judged in place of the printed one"
+    ],
+    "held_printed": [
+      "the CO row with A1 reversed judged in place of the printed one",
+      "B term left out",
+      "S = 0.95e6 m2/kg",
+      "gas space without the pellet pores"
+    ],
+    "held_rev": [
+      "B term left out",
+      "A1 = +60e6 in the reversed row",
+      "S = 0.95e6 m2/kg",
+      "gas space without the pellet pores",
+      "A_ij without its factor 1/2"
+    ],
+    "held_ratio": [
+      "the CO row with A1 reversed judged in place of the printed one",
+      "B term left out",
+      "A1 = +60e6 in the reversed row",
+      "S = 0.95e6 m2/kg",
+      "gas space without the pellet pores"
+    ],
+    "held_ratio_318": [
+      "the CO row with A1 reversed judged in place of the printed one",
+      "B term left out",
+      "A1 = +60e6 in the reversed row",
+      "S = 0.95e6 m2/kg",
+      "gas space without the pellet pores"
+    ],
+    "held_ratio_328": [
+      "the CO row with A1 reversed judged in place of the printed one",
+      "B term left out",
+      "A1 = +60e6 in the reversed row",
+      "S = 0.95e6 m2/kg",
+      "gas space without the pellet pores"
+    ],
+    "held_ratio_S095": [
+      "the CO row with A1 reversed judged in place of the printed one",
+      "B term left out",
+      "A1 = +60e6 in the reversed row",
+      "gas space without the pellet pores"
+    ],
+    "held_ratio_S100": [
+      "the CO row with A1 reversed judged in place of the printed one",
+      "B term left out",
+      "A1 = +60e6 in the reversed row",
+      "gas space without the pellet pores"
+    ],
+    "held_scan_min": [
+      "the CO row with A1 reversed judged in place of the printed one",
+      "gas space without the pellet pores"
+    ],
+    "last_p_323": [
+      "the CO row with A1 reversed judged in place of the printed one",
+      "B term left out",
+      "S = 0.95e6 m2/kg"
+    ],
+    "last_p_303": [
+      "the CO row with A1 reversed judged in place of the printed one",
+      "B term left out",
+      "S = 0.95e6 m2/kg"
+    ],
+    "load_ratio_trace": [
+      "the CO row with A1 reversed judged in place of the printed one",
+      "B term left out",
+      "A1 = +60e6 in the reversed row",
+      "S = 0.95e6 m2/kg"
+    ],
+    "load_ratio_noCO2_trace": [
+      "the CO row with A1 reversed judged in place of the printed one",
+      "B term left out",
+      "A1 = +60e6 in the reversed row",
+      "S = 0.95e6 m2/kg"
+    ],
+    "load_ratio_low": [
+      "the CO row with A1 reversed judged in place of the printed one",
+      "B term left out",
+      "A1 = +60e6 in the reversed row",
+      "S = 0.95e6 m2/kg"
+    ],
+    "load_ratio_feed": [
+      "the CO row with A1 reversed judged in place of the printed one",
+      "B term left out",
+      "A1 = +60e6 in the reversed row",
+      "S = 0.95e6 m2/kg"
+    ],
+    "load_ratio_noCO2_feed": [
+      "the CO row with A1 reversed judged in place of the printed one",
+      "B term left out",
+      "A1 = +60e6 in the reversed row",
+      "S = 0.95e6 m2/kg"
+    ],
+    "load_ratio_scan_min": [
+      "the CO row with A1 reversed judged in place of the printed one",
+      "A1 = +60e6 in the reversed row"
+    ],
+    "held_over_3": [
+      "the CO row with A1 reversed judged in place of the printed one"
+    ],
+    "fig8_T": [
+      "S = 0.7003e6 m2/kg, the area of the original carbon (2009, Table 1)",
+      "S = 0.95e6 m2/kg"
+    ],
+    "fig8_T_drawn": [
+      "inlet temperature of Fig. 10a read 3 K too high"
+    ],
+    "fig8_T_gap": [
+      "S = 0.7003e6 m2/kg, the area of the original carbon (2009, Table 1)",
+      "inlet temperature of Fig. 10a read 3 K too high"
+    ],
+    "fig8_rev_CO": [
+      "S = 0.7003e6 m2/kg, the area of the original carbon (2009, Table 1)",
+      "A1 = +60e6 in the reversed row",
+      "S = 0.95e6 m2/kg",
+      "inlet temperature of Fig. 10a read 3 K too high"
+    ],
+    "fig8_rev_N2": [
+      "S = 0.7003e6 m2/kg, the area of the original carbon (2009, Table 1)",
+      "A1 = +60e6 in the reversed row",
+      "S = 0.95e6 m2/kg",
+      "inlet temperature of Fig. 10a read 3 K too high"
+    ],
+    "fig8_CO2_CH4_gap": [
+      "S = 0.7003e6 m2/kg, the area of the original carbon (2009, Table 1)",
+      "A1 = +60e6 in the reversed row",
+      "S = 0.95e6 m2/kg",
+      "inlet temperature of Fig. 10a read 3 K too high"
+    ],
+    "fig8_last_p": [
+      "the CO row with A1 reversed judged in place of the printed one",
+      "S = 0.7003e6 m2/kg, the area of the original carbon (2009, Table 1)",
+      "S = 0.95e6 m2/kg"
+    ],
+    "fig8_last_p_drawn": [
+      "the CO row with A1 reversed judged in place of the printed one",
+      "S = 0.7003e6 m2/kg, the area of the original carbon (2009, Table 1)",
+      "S = 0.95e6 m2/kg",
+      "inlet temperature of Fig. 10a read 3 K too high"
+    ],
+    "fig8_printed_323": [
+      "the CO row with A1 reversed judged in place of the printed one",
+      "S = 0.95e6 m2/kg"
+    ],
+    "fig8_scan_min": [
+      "the CO row with A1 reversed judged in place of the printed one"
+    ],
+    "fronts_rev": [
+      "B term left out",
+      "A1 = +60e6 in the reversed row",
+      "gas space without the pellet pores"
+    ],
+    "fronts_printed": [
+      "the CO row with A1 reversed judged in place of the printed one",
+      "B term left out",
+      "gas space without the pellet pores"
+    ],
+    "fronts_printed_S1e10": [
+      "gas space without the pellet pores"
+    ],
+    "fronts_CO2_323": [
+      "B term left out",
+      "A1 = +60e6 in the reversed row",
+      "gas space without the pellet pores"
+    ],
+    "fronts_CO2_345": [
+      "B term left out",
+      "A1 = +60e6 in the reversed row",
+      "gas space without the pellet pores"
+    ],
+    "rev_rms_303": [
+      "heat term of K_H with the other sign",
+      "S = 0.7003e6 m2/kg, the area of the original carbon (2009, Table 1)",
+      "B term left out",
+      "all points counted, from 0.1 bar"
+    ],
+    "rev_rms_323": [
+      "heat term of K_H with the other sign",
+      "S = 0.7003e6 m2/kg, the area of the original carbon (2009, Table 1)",
+      "B term left out",
+      "all points counted, from 0.1 bar"
+    ],
+    "rev_line": [
+      "heat term of K_H with the other sign",
+      "S = 0.7003e6 m2/kg, the area of the original carbon (2009, Table 1)",
+      "B term left out"
+    ],
+    "rev_rms_worse": [
+      "heat term of K_H with the other sign",
+      "S = 0.7003e6 m2/kg, the area of the original carbon (2009, Table 1)",
+      "B term left out",
+      "all points counted, from 0.1 bar"
+    ],
+    "low_printed_303": [
+      "heat term of K_H with the other sign",
+      "S = 0.7003e6 m2/kg, the area of the original carbon (2009, Table 1)",
+      "B term left out"
+    ],
+    "low_reversed_303": [
+      "heat term of K_H with the other sign",
+      "S = 0.7003e6 m2/kg, the area of the original carbon (2009, Table 1)",
+      "B term left out"
+    ],
+    "low_henry_303": [
+      "heat term of K_H with the other sign"
+    ],
+    "low_printed_323": [
+      "heat term of K_H with the other sign",
+      "S = 0.7003e6 m2/kg, the area of the original carbon (2009, Table 1)",
+      "B term left out"
+    ],
+    "low_reversed_323": [
+      "heat term of K_H with the other sign",
+      "S = 0.7003e6 m2/kg, the area of the original carbon (2009, Table 1)",
+      "B term left out"
+    ],
+    "low_henry_323": [
+      "heat term of K_H with the other sign"
+    ],
+    "printed_high_min": [
+      "heat term of K_H with the other sign",
+      "S = 0.7003e6 m2/kg, the area of the original carbon (2009, Table 1)",
+      "B term left out"
+    ],
+    "printed_high_max": [
+      "heat term of K_H with the other sign",
+      "S = 0.7003e6 m2/kg, the area of the original carbon (2009, Table 1)",
+      "B term left out"
+    ],
+    "rev_worst": [
+      "heat term of K_H with the other sign",
+      "S = 0.7003e6 m2/kg, the area of the original carbon (2009, Table 1)",
+      "B term left out",
+      "all points counted, from 0.1 bar",
+      "all points counted, from 0.1 bar"
+    ],
+    "low_apart": [
+      "heat term of K_H with the other sign",
+      "S = 0.7003e6 m2/kg, the area of the original carbon (2009, Table 1)",
+      "B term left out"
+    ],
+    "read_q7": [
+      "last measured loading read 1 % high"
+    ],
+    "S_min": [
+      "B term left out"
+    ],
+    "S_max": [
+      "B term left out"
+    ],
+    "S_off": [
+      "S = 0.7003e6 m2/kg, the area of the original carbon (2009, Table 1)",
+      "B term left out"
+    ],
+    "control_line": [
+      "S = 0.7003e6 m2/kg, the area of the original carbon (2009, Table 1)",
+      "B term left out"
+    ],
+    "control_rms_min": [
+      "S = 0.7003e6 m2/kg, the area of the original carbon (2009, Table 1)",
+      "B term left out"
+    ],
+    "control_rms_max": [
+      "S = 0.7003e6 m2/kg, the area of the original carbon (2009, Table 1)",
+      "B term left out"
+    ],
+    "co2_7bar_303": [
+      "S = 0.7003e6 m2/kg, the area of the original carbon (2009, Table 1)",
+      "B term left out"
+    ],
+    "low_ctrl_min": [
+      "S = 0.7003e6 m2/kg, the area of the original carbon (2009, Table 1)",
+      "B term left out"
+    ],
+    "low_ctrl_max": [
+      "S = 0.7003e6 m2/kg, the area of the original carbon (2009, Table 1)",
+      "B term left out"
+    ],
+    "low_offset": [
+      "pressure reading error doubled (0.04 bar)"
+    ],
+    "border_0": [
+      "S = 0.7003e6 m2/kg, the area of the original carbon (2009, Table 1)"
+    ],
+    "border_0.25": [
+      "S = 0.7003e6 m2/kg, the area of the original carbon (2009, Table 1)"
+    ],
+    "turn_rev_max": [
+      "S = 0.7003e6 m2/kg, the area of the original carbon (2009, Table 1)"
+    ],
+    "turn_A0fit_min": [
+      "S = 0.7003e6 m2/kg, the area of the original carbon (2009, Table 1)"
+    ],
+    "turn_A0fit_max": [
+      "S = 0.7003e6 m2/kg, the area of the original carbon (2009, Table 1)"
+    ],
+    "turn_both_min": [
+      "S = 0.7003e6 m2/kg, the area of the original carbon (2009, Table 1)"
+    ],
+    "turn_both_max": [
+      "S = 0.7003e6 m2/kg, the area of the original carbon (2009, Table 1)"
+    ],
+    "turn_line_S100": [
+      "S = 0.7003e6 m2/kg, the area of the original carbon (2009, Table 1)"
+    ],
+    "meas_peak": [
+      "feed counted at 1 bar instead of 1 atm"
+    ],
+    "meas_above": [
+      "feed counted at 1 bar instead of 1 atm"
+    ],
+    "drawn_peak": [
+      "drawn outlet line not scaled to the feed"
+    ],
+    "drawn_t05": [
+      "drawn outlet line not scaled to the feed"
+    ],
+    "drawn_t_end": [
+      "drawn outlet line not scaled to the feed"
+    ],
+    "drawn_held": [
+      "feed counted at 1 bar instead of 1 atm",
+      "drawn outlet line not scaled to the feed"
+    ],
+    "meas_held_read": [
+      "feed counted at 1 bar instead of 1 atm"
+    ],
+    "meas_held_scaled": [
+      "feed counted at 1 bar instead of 1 atm"
+    ],
+    "co2_held_drawn": [
+      "sensitivity: drawn CO2 line scaled to end at the feed",
+      "feed counted at 1 bar instead of 1 atm"
+    ],
+    "co2_balance_gap": [
+      "S = 0.7003e6 m2/kg, the area of the original carbon (2009, Table 1)",
+      "feed counted at 1 bar instead of 1 atm"
+    ],
+    "lowest_T": [
+      "S = 0.95e6 m2/kg"
+    ],
+    "fig8_lowest_T": [
+      "S = 0.95e6 m2/kg"
+    ],
+    "fit_A1": [
+      "S = 0.95e6 m2/kg",
+      "points above 2.5 bar only",
+      "all points counted, from 0.1 bar"
+    ],
+    "fit_A1_rms": [
+      "S = 0.95e6 m2/kg",
+      "points above 2.5 bar only",
+      "all points counted, from 0.1 bar"
+    ],
+    "fit_A0": [
+      "S = 0.95e6 m2/kg",
+      "points above 2.5 bar only",
+      "all points counted, from 0.1 bar"
+    ],
+    "fit_A0_rms": [
+      "all points counted, from 0.1 bar"
+    ],
+    "fit_A1_S095": [
+      "points above 2.5 bar only",
+      "all points counted, from 0.1 bar"
+    ],
+    "fit_A1_S100": [
+      "points above 2.5 bar only",
+      "all points counted, from 0.1 bar"
+    ],
+    "others_best": [
+      "S = 0.95e6 m2/kg",
+      "points above 2.5 bar only",
+      "all points counted, from 0.1 bar"
+    ],
+    "A0fit_line": [
+      "S = 0.95e6 m2/kg",
+      "points above 2.5 bar only",
+      "all points counted, from 0.1 bar"
+    ],
+    "A0fit_worst": [
+      "S = 0.95e6 m2/kg",
+      "points above 2.5 bar only",
+      "all points counted, from 0.1 bar"
+    ],
+    "both_303": [
+      "S = 0.95e6 m2/kg",
+      "points above 2.5 bar only",
+      "all points counted, from 0.1 bar"
+    ],
+    "both_323": [
+      "S = 0.95e6 m2/kg",
+      "points above 2.5 bar only",
+      "all points counted, from 0.1 bar"
+    ],
+    "both_line": [
+      "S = 0.95e6 m2/kg"
+    ],
+    "from03_worst": [
+      "S = 0.95e6 m2/kg",
+      "points above 2.5 bar only",
+      "all points counted, from 0.1 bar"
+    ],
+    "mix_two_rows_gap": [
+      "S = 0.95e6 m2/kg",
+      "points above 2.5 bar only",
+      "all points counted, from 0.1 bar"
+    ],
+    "fixedA_high_rms_303": [
+      "points above 2.5 bar only"
+    ],
+    "fixedA_high_rms_323": [
+      "points above 2.5 bar only"
+    ],
+    "col_peak": [
+      "column: the two CO rows exchanged",
+      "column: velocity kept at the feed value"
+    ],
+    "col_peak_gap": [
+      "column: the two CO rows exchanged",
+      "column: velocity kept at the feed value"
+    ],
+    "col_peak_printed": [
+      "column: the two CO rows exchanged"
+    ],
+    "col_t01_rev": [
+      "column: the two CO rows exchanged"
+    ],
+    "col_t05_rev": [
+      "column: the two CO rows exchanged"
+    ],
+    "col_t01_printed": [
+      "column: the two CO rows exchanged"
+    ],
+    "col_t05_printed": [
+      "column: the two CO rows exchanged"
+    ],
+    "col_held_gap": [
+      "column: the two CO rows exchanged",
+      "column: gas space of the bed voids only"
+    ],
+    "col_closure": [
+      "column: outlet flow read without its velocity"
+    ],
+    "col_front_gap": [
+      "column: the two CO rows exchanged",
+      "column: velocity kept at the feed value"
+    ],
+    "col_t_end": [
+      "column: gas space of the bed voids only"
+    ],
+    "order_space_min": [
+      "column: first-order upwind"
+    ],
+    "order_space_max": [
+      "column: first-order upwind"
+    ],
+    "err_space": [
+      "column: first-order upwind"
+    ],
+    "order_time": [
+      "column: backward Euler"
+    ],
+    "err_time": [
+      "column: backward Euler"
+    ],
+    "dax10_t01": [
+      "column: dispersion a hundred times Table 6"
+    ],
+    "dax10_t05": [
+      "column: dispersion a hundred times Table 6"
+    ],
+    "dax10_peak": [
+      "column: dispersion a hundred times Table 6"
+    ],
+    "dax50_peak": [
+      "column: dispersion a hundred times Table 6"
+    ],
+    "other_8s": [
+      "other bed: steps of 8 and 4 s exchanged"
+    ],
+    "other_4s": [
+      "other bed: steps of 8 and 4 s exchanged"
+    ],
+    "other_fronts": [
+      "other bed: steps of 8 and 4 s exchanged"
+    ],
+    "low_solution": [
+      "second loading looked for at 0.45 bar"
+    ],
+    "high_solution": [
+      "second loading looked for at 0.45 bar"
+    ],
+    "pmax_gap": [
+      "bounded search that stops at 1.03 mol/kg"
+    ]
+  },
+  "rows": {
+    "defined": 28,
+    "recorded": 28
+  }
+}

@@ -1,0 +1,48 @@
+dataset_id: lopes2011-fig8-inlet
+title: Loadings drawn at the bed inlet at the end of the feed step, simulation 13 (Fig. 8 of Lopes et al., 2011)
+status: complete
+provenance_tier:
+  tier: 4
+  note: DIGITISED reads of drawn simulation lines, not measurements.
+source:
+  authors:
+  - Lopes, F. V. S.
+  - Grande, C. A.
+  - Rodrigues, A. E.
+  year: 2011
+  title: 'Activated carbon for hydrogen purification by pressure swing adsorption: Multicomponent breakthrough curves
+    and PSA performance'
+  container: Chemical Engineering Science 66, 303-317
+  doi: 10.1016/j.ces.2010.10.034
+  access: Publisher PDF held outside the repository, lawful access. No PDF and no page image is stored in this repository.
+  licence: all rights reserved (facts extracted; no figure or page image is reproduced)
+acquisition:
+  method: digitised
+  resolution: 600 ppi rendering; 1 px is 0.0021 (CO2), 0.00014 (CH4), 0.000042 (CO) and 0.000019 mol/kg (N2)
+  figure: Fig. 8a to 8e, journal page 313 (PDF page 11)
+  tool: poppler pdftoppm and a numpy column scan
+  procedure: 'Centre of the solid line "tFeed end" 3 to 14 px right of the left axis, between the centres of the
+    bottom and top frame lines (N2: axis ticks). The steep CO2 line is extended to the axis. The H2 line lies on
+    the axis at the inlet.'
+  operator: 'builder (Claude Opus 5.6, assisted), read on the image before the builder calculated a loading for
+    this feed. Not blind: the plan check had read 2.97, 0.113, 0.0213 and 0.0091 mol/kg, and the builder had seen
+    these values'
+  date: '2026-12-24'
+  estimated_error: 'column reading_error_mol_kg: about two line widths for CO2, about half a line width for the
+    others'
+conditions: 'Simulation 13 of Table 8: 10 bar feed, 303 K, H2 0.79, CO2 0.17, CH4 0.021, CO 0.012, N2 0.007; cyclic
+  steady state. The gas temperature at the inlet, same simulation and step, is drawn in Fig. 10a (p. 315): see lopes2011-fig10a-inlet-temperature.'
+columns:
+- name: gas
+  unit: '-'
+  description: gas
+- name: loading_mol_kg
+  unit: mol/kg
+  description: loading at z = 0
+- name: reading_error_mol_kg
+  unit: mol/kg
+  description: estimated reading error
+redistribution_basis: 'Numerical values are facts, not protected by copyright (Feist, 1991); extraction for scientific
+  research is covered by Art. 15n Auteurswet (DSM Art. 3). No figure, table image or page image is reproduced.
+
+  '
