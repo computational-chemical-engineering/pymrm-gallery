@@ -1951,3 +1951,15 @@
   metric: m6_n
   date: 2026-12-24
   reason: "the count of Fig. 4 couples checked against Eq. 7 changed from 8 to all 19 couples of the figure (5 printed one unit high, unchanged); the published 8 was a subset chosen without a stated reason"
+- page: I1.7
+  metric: r5_long_inside_p24
+  date: 2026-12-24
+  reason: "the verdict INSIDE P24 counted only a drop of the maximum temperature on the bed of 3.5 s, where the maximum first rises; it is replaced by the claims r5_long_rise_max_K, r5_long_rise_max_H and r5_long_rise_band_H"
+- page: I1.7
+  metric: r5_long_Hx
+  date: 2026-12-24
+  reason: "the half-cycle of the 3.95 K drop on the bed of 3.5 s was read on one grid of 50 cells (2.41 s); it is now extrapolated from 50 and 100 cells (2.64 s), as for the bed of 2.5 s, and agrees with an independent solver (2.65 s)"
+- page: I1.7
+  metric: r5_long_Hext
+  date: 2026-12-24
+  reason: "the extinction of the bed of 3.5 s was read on one grid of 50 cells (2.83 s); it is now extrapolated from 50 and 100 cells (2.96 s); an independent solver has it between 2.91 and 2.95 s"
