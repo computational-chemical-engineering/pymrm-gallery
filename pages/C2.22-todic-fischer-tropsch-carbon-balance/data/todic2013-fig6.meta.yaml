@@ -1,0 +1,63 @@
+dataset_id: todic2013-fig6
+title: 'Fig. 6 of Todic et al. (2013): total rate and olefin/paraffin ratio against carbon number'
+status: complete
+provenance_tier:
+  tier: 4
+  note: DIGITISED figure reads, not data tables.
+source:
+  authors:
+  - Todic, B.
+  - Bhatelia, T.
+  - Froment, G. F.
+  - Ma, W.
+  - Jacobs, G.
+  - Davis, B. H.
+  - Bukur, D. B.
+  year: 2013
+  title: Kinetic Model of Fischer-Tropsch Synthesis in a Slurry Reactor on Co-Re/Al2O3 Catalyst
+  container: Industrial & Engineering Chemistry Research 52(2), 669-679
+  doi: 10.1021/ie3028312
+  access: Publisher PDF held outside the repository, lawful access. No PDF and no page image is stored in this repository.
+  licence: all rights reserved (facts extracted; no figure or page image is reproduced)
+acquisition:
+  method: digitised
+  figure: Fig. 6b, c, e, f, h, i, journal page 675
+  tool: poppler pdfimages + the planner's script digitise_todic.py (numpy, scipy), kept in the build notes (gallery-p-notes/c222_data/),
+    not in the repository
+  procedure: 'Embedded 300 ppi colour bitmap. Curve: one straight line fitted per segment between carbon numbers to the
+    centres of the blue pixels; node = mean of the two adjoining lines. Marker: centre of the bounding box of its red
+    pixels. Axes from tick rows and tick columns.'
+  operator: planner (Claude Opus 5.6, assisted); sidecar brought to the repository schema by the builder
+  date: '2026-12-24'
+  estimated_error: rates 1 px = 1.6 to 1.9 %, n = 1 up to 8 % (steep segment); ratio 1 px = 0.0062 to 0.0077; olefin/paraffin
+    at n = 2 in this figure is unreliable (use Fig. 7)
+  completeness: n = 1 to 15; experimental ratio markers at large n merge with the curve (nan or biased)
+  resolution: 300 ppi; 1 px = 1.6 to 1.9 % of a rate, 0.0062 to 0.0077 of a ratio
+conditions: 478 K, 1.5 MPa, 3.7 NL/(g h), X_CO 37 %; 493 K, 2.5 MPa, 6.1 NL/(g h), 57 %; 503 K, 2.5 MPa, 11.5 NL/(g h),
+  52 %; H2/CO 2.1. Columns calc are the MODEL curves of the paper, columns exp the measurements.
+columns:
+- name: case
+  unit: '-'
+  description: temperature of the condition
+- name: n
+  unit: '-'
+  description: carbon number
+- name: rate_calc_mol_gcat_h
+  unit: mol/(g_cat h)
+  description: drawn model curve, paraffin + olefin
+- name: rate_exp_mol_gcat_h
+  unit: mol/(g_cat h)
+  description: drawn measurement
+- name: opr_calc
+  unit: mol/mol
+  description: drawn model 1-olefin/n-paraffin
+- name: opr_exp
+  unit: mol/mol
+  description: drawn measured 1-olefin/n-paraffin
+- name: node_gap_px
+  unit: px
+  description: difference of the two segment lines at the node (rate curve)
+use: 'DIGITISED READING: measured and drawn rates against Table S4, the slope factor and the measured C1 to C15 carbon
+  (R4).'
+redistribution_basis: Numerical values are facts, not protected by copyright (Feist, 1991); extraction for scientific
+  research is covered by Art. 15n Auteurswet (DSM Art. 3). No figure, table image or page image is reproduced.

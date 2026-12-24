@@ -1,11 +1,20 @@
 id: C2.22
 section: C
-title: CO-insertion Fischer-Tropsch with full product distribution
 catalog_reference: Todic et al., Industrial & Engineering Chemistry Research 52 (2013)
 priority: P1
 tier: T1
-structures: S1
 status: needs-paper
+blocker:
+  kind: paper
+  question: ''
+  detail: 'PDF not on disk; requested from zotero on 2026-12-13 (TR09 browser route).
+    Details and all references: docs/catalog-extension-2026-12.yaml.'
+  artifacts: []
+title: "Todic et al. (2013): a Fischer-Tropsch product distribution whose carbon balance needs the products above C15"
+source_decision: 'DECIDED BY THE PLANNER 2026-12-24 FROM THE PAGE IMAGES. PAPER (IECR 52(2) 669-679, PAGE = PDF + 668) AND SUPPORTING INFORMATION (11 PAGES) ON DISK.
+  CARBIDE MECHANISM, NOT CO INSERTION. ALL CONSTANTS (TABLE S4) AND 24 CONDITIONS (TABLE S1) PRINTED. NOT PRINTED: UPPER LIMIT OF THE SITE BALANCE, P_H2O,
+  RATES AS NUMBERS. TABLE S4 DOES NOT REDRAW FIGS. 6 AND 7. HEADLINE FROM PRINTED NUMBERS ONLY. KIND OF PAGE YES (EQS. 31-32).'
+structures: [S11]
 reference:
   authors:
   - Todic, B.
@@ -16,20 +25,19 @@ reference:
   - Davis, B. H.
   - Bukur, D. B.
   year: 2013
-  title: Kinetic Model of Fischer-Tropsch Synthesis in a Slurry Reactor on Co-Re/Al2O3
-    Catalyst
-  container: Industrial & Engineering Chemistry Research 52 669-679
+  title: 'Kinetic Model of Fischer-Tropsch Synthesis in a Slurry Reactor on Co-Re/Al2O3 Catalyst'
+  container: Industrial & Engineering Chemistry Research 52(2) 669-679
   doi: 10.1021/ie3028312
 paper:
-  on_disk: null
+  on_disk: '/home/eajfpeters/Zotero/data/storage/WS6B54ZD/Todic - 2013 - Kinetic Model of Fischer–Tropsch Synthesis in a Slurry Reactor on Co–Re Al 2 O 3.pdf'
+  supporting_information: '/home/eajfpeters/papers/pymrm-gallery/Todic2013-kinetic-model-Fischer-Tropsch-slurry-Co-Re-Al2O3-IECR52-669-SI.pdf'
   open_access: false
-  checked: '2026-12-13'
-blocker:
-  kind: paper
-  question: ''
-  detail: 'PDF not on disk; requested from zotero on 2026-12-13 (TR09 browser route).
-    Details and all references: docs/catalog-extension-2026-12.yaml.'
-  artifacts: []
-notes: 'Catalogue extension 2026-12-13. Data availability judged from abstracts: confirm
-  the paper prints its equations and data before building.'
-updated: '2026-12-13'
+  checked: '2026-12-24'
+correction_search:
+  date: '2026-12-24'
+  crossref: 'works/10.1021/ie3028312: update-to none, updated-by none, relation empty; filter updates:10.1021/ie3028312: 0 records'
+  web: 'one search on title and doi with correction/erratum/corrigendum: none found; publisher page not opened'
+  note: 'erratum 10.1016/j.cattod.2014.08.020 belongs to another paper (Catal. Today 228 (2014) 32)'
+notes: 'Catalogue called this a CO-insertion model; it is a carbide model. Misprint: Eq. 10 has a factor P_H2 too many (S.2 of the SI has none). Open, not decided: limit behind
+  Fig. 5b, constants behind Figs. 6 and 7, drawn H2/CO 2.03.'
+updated: '2026-12-24'
