@@ -9260,6 +9260,43 @@ models:
     data: {tier: 2, method: table, status: complete}
     related: [J3.5, J3.4, J3.17, B3.1, B3.2, J4.10]
 
+  - id: J3.19
+    slug: hatchard-lithium-cell-oven-test
+    title: "Hatchard et al. (2001): a lithium-ion cell in an oven, and what sets the temperature at which it runs away"
+    description: >
+      The oven test of an 18650 LiCoO2/graphite cell, rebuilt from the paper: radial conduction, three exothermic
+      reactions of immobile reactants, and convection plus radiation at the surface. The page removes the
+      reactions one at a time, compares the cell with a uniform cell of the same contents, sets that difference beside
+      the up to 3 K that the paper reports between its two models, and measures what the cathode constants printed by
+      Kim et al. (2007) change.
+    section: J
+    status: planned
+    tier: T1
+    priority: P1
+    structures: [S4, S1]
+    phases: [liquid-solid]
+    reference:
+      authors: ["Hatchard, T. D.", "MacNeil, D. D.", "Basu, A.", "Dahn, J. R."]
+      year: 2001
+      container: "Journal of The Electrochemical Society 148(7), A755-A761"
+      doi: 10.1149/1.1377592
+    also:
+      authors: ["Kim, G.-H.", "Pesaran, A.", "Spotnitz, R."]
+      year: 2007
+      container: "Journal of Power Sources 170, 476-489"
+      doi: 10.1016/j.jpowsour.2007.04.018
+      note: "Table 1: cathode frequency factor and activation energy, compared with the origin's"
+    predicts:
+      - temperature of a cell in an oven against time, uniform and with a radial profile
+      - critical oven temperature under four definitions, and its shift with the Biot number
+      - effect of each reaction and of the heat transfer coefficient on the critical oven temperature
+    pymrm_api: [construct_grad, construct_div, compute_boundary_values, NumJac, checks.check_jacobian, checks.observed_orders, checks.find_roots]
+    data: {tier: 6, method: digitised, status: complete, note: "peaks of the paper's own computed curves, Figs. 2 to 10; no measurements used"}
+    note: >
+      Read in full from the page images (300 ppi). The number of rings, the can thickness, a runaway criterion and the
+      content of the uniform model are not printed; every reading is scored against the drawn peaks.
+    related: [J3.18, J3.17, D2.2, D2.3, D2.4]
+
   - id: J3.36
     slug: danilov-thin-film-solid-state-cell
     title: "Danilov et al. (2011): a thin-film solid-state Li-ion cell and its recombination constant"

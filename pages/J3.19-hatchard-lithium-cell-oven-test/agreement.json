@@ -1,0 +1,743 @@
+{
+  "page": "J3.19",
+  "format": 2,
+  "env": {
+    "pymrm": "3.4.1",
+    "numpy": "2.5.4",
+    "scipy": "1.18.1",
+    "openblas_coretype": "Haswell",
+    "threads": "1"
+  },
+  "metrics": {
+    "c1_dT": {
+      "kind": "bound",
+      "value": 1.14734232693786,
+      "max": 2.0,
+      "basis": "chosen",
+      "note": "K, four DSC peaks of Fig. 9, DIGITISED model curves"
+    },
+    "c1_dW": {
+      "kind": "bound",
+      "value": 0.005586854855584855,
+      "max": 0.04,
+      "basis": "chosen",
+      "note": "W/g, the same"
+    },
+    "c2_height_max": {
+      "kind": "bound",
+      "value": 0.3340714298611167,
+      "max": 0.4,
+      "basis": "chosen",
+      "note": "K of oven temperature, eight DIGITISED curves of Figs. 2 to 4, by height"
+    },
+    "c2_time_max": {
+      "kind": "bound",
+      "value": 0.6485890977626826,
+      "max": 0.7,
+      "basis": "chosen",
+      "note": "K, the same by time"
+    },
+    "c2_figs6to10_max": {
+      "kind": "value",
+      "value": 0.7962743386456147,
+      "rtol": 0.01,
+      "note": "K, twelve DIGITISED maxima of Figs. 6, 7, 8, 10, by height"
+    },
+    "c2_rms_printed": {
+      "kind": "value",
+      "value": 0.35516203244971517,
+      "rtol": 0.01,
+      "note": "K, rms oven offset of heights and times, Figs. 2 to 4"
+    },
+    "c2_rms_can40": {
+      "kind": "value",
+      "value": 0.2392847151749874,
+      "rtol": 0.01,
+      "note": "K, the same with a can in the outer of 40 rings"
+    },
+    "c3_mean": {
+      "kind": "bound",
+      "value": 1.3697950692992673,
+      "min": 1.0,
+      "max": 1.7,
+      "basis": "chosen",
+      "note": "K, four DIGITISED curves of Fig. 5"
+    },
+    "c3_spread": {
+      "kind": "bound",
+      "value": 0.3082510897700579,
+      "max": 0.5,
+      "basis": "chosen",
+      "note": "K, the same"
+    },
+    "c3_same_cell_140": {
+      "kind": "value",
+      "value": 0.2451112890755422,
+      "rtol": 0.02,
+      "note": "K, the 140 degC curve of Fig. 8"
+    },
+    "out_safe_max": {
+      "kind": "value",
+      "value": 17.738103688499336,
+      "rtol": 0.001,
+      "note": "K, largest overshoot of a cell without runaway in the paper, high-area carbon apart"
+    },
+    "out_run_min": {
+      "kind": "value",
+      "value": 24.254779583747563,
+      "rtol": 0.001,
+      "note": "K, smallest overshoot of a cell with runaway in the paper"
+    },
+    "out_high130": {
+      "kind": "value",
+      "value": 36.944225123443175,
+      "rtol": 0.001,
+      "note": "K, high-area carbon at 130 degC"
+    },
+    "tc_uniform": {
+      "kind": "value",
+      "value": 150.47421946817437,
+      "rtol": 1e-05,
+      "note": "degC, steepest"
+    },
+    "tc_resolved": {
+      "kind": "value",
+      "value": 150.28027205784667,
+      "rtol": 1e-05,
+      "note": "degC, steepest"
+    },
+    "tc_low": {
+      "kind": "value",
+      "value": 148.16189801043538,
+      "rtol": 1e-05,
+      "note": "degC, lowest of four definitions and two cells"
+    },
+    "tc_high": {
+      "kind": "value",
+      "value": 150.83529621656123,
+      "rtol": 1e-05,
+      "note": "degC, highest of these"
+    },
+    "tc_slope": {
+      "kind": "value",
+      "value": 15.769052897679785,
+      "rtol": 0.001,
+      "note": "K of peak per K of oven"
+    },
+    "tc_E_rounding": {
+      "kind": "value",
+      "value": 1.8243750656007478,
+      "rtol": 0.001,
+      "note": "K, for 0.005 eV"
+    },
+    "c12_width": {
+      "kind": "bound",
+      "value": 2.527710078252767,
+      "min": 2.0,
+      "max": 3.0,
+      "basis": "chosen",
+      "note": "K, from 20 to 50 K overshoot"
+    },
+    "c13_sei_max": {
+      "kind": "bound",
+      "value": 0.02649508863166261,
+      "max": 0.05,
+      "basis": "chosen",
+      "note": "K, four definitions"
+    },
+    "c13_a5": {
+      "kind": "bound",
+      "value": 0.042505959453876585,
+      "max": 0.05,
+      "basis": "chosen",
+      "note": "K, four definitions, cathode A3/5"
+    },
+    "c13_late": {
+      "kind": "value",
+      "value": 0.7364045604027751,
+      "rtol": 0.01,
+      "note": "K, SEI reaction 100 times slower"
+    },
+    "c13_high": {
+      "kind": "value",
+      "value": 12.348320014697237,
+      "rtol": 0.001,
+      "note": "K, high-area carbon"
+    },
+    "sei_spent": {
+      "kind": "value",
+      "value": 17.86553302456268,
+      "rtol": 0.001,
+      "note": "min, 99 % of the SEI spent, 150 degC"
+    },
+    "peak_time_150": {
+      "kind": "value",
+      "value": 79.79078039666337,
+      "rtol": 0.001,
+      "note": "min, uniform cell"
+    },
+    "peak_150": {
+      "kind": "value",
+      "value": 189.99968276987784,
+      "rtol": 0.0001,
+      "note": "degC, resolved cell"
+    },
+    "c14_li": {
+      "kind": "bound",
+      "value": 2.8710780651859693,
+      "min": 2.0,
+      "max": 4.0,
+      "basis": "chosen",
+      "note": "K, steepest"
+    },
+    "c14_li_min": {
+      "kind": "value",
+      "value": 2.4303036912985476,
+      "rtol": 0.001,
+      "note": "K, over four definitions"
+    },
+    "c14_li_max": {
+      "kind": "value",
+      "value": 4.947590554087185,
+      "rtol": 0.001,
+      "note": "K, over four definitions"
+    },
+    "c15_overshoot": {
+      "kind": "bound",
+      "value": 10.553886833395012,
+      "max": 20.0,
+      "basis": "chosen",
+      "note": "K, ovens 120 to 300 degC without cathode reaction"
+    },
+    "c15_overshoot_value": {
+      "kind": "value",
+      "value": 10.553886833395012,
+      "rtol": 0.001,
+      "note": "K, the same as a value"
+    },
+    "c16_kim_min": {
+      "kind": "bound",
+      "value": 0.7335871083843131,
+      "min": 0.5,
+      "max": 1.8,
+      "basis": "chosen",
+      "note": "K, least of four definitions"
+    },
+    "c16_kim_max": {
+      "kind": "bound",
+      "value": 1.5675339932567454,
+      "min": 0.5,
+      "max": 1.8,
+      "basis": "chosen",
+      "note": "K, largest of four definitions"
+    },
+    "c17_h_down": {
+      "kind": "bound",
+      "value": 1.4791902200354912,
+      "min": 1.0,
+      "max": 2.0,
+      "basis": "chosen",
+      "note": "K, h -10 %"
+    },
+    "c17_h_up": {
+      "kind": "bound",
+      "value": 1.3480672543448406,
+      "min": 1.0,
+      "max": 2.0,
+      "basis": "chosen",
+      "note": "K, h +10 %"
+    },
+    "c17_h_min": {
+      "kind": "value",
+      "value": 1.3006436608577303,
+      "rtol": 0.001,
+      "note": "K, least over both signs and four definitions"
+    },
+    "c17_h_max": {
+      "kind": "value",
+      "value": 1.4791902200354912,
+      "rtol": 0.001,
+      "note": "K, largest of these"
+    },
+    "bi_150": {
+      "kind": "value",
+      "value": 0.027685807239895957,
+      "rtol": 1e-06,
+      "note": "h R/(2 k) at 150 degC"
+    },
+    "lam": {
+      "kind": "value",
+      "value": 14.089040095610693,
+      "rtol": 0.001,
+      "note": "K, d Tc/d ln h"
+    },
+    "c4_order_min": {
+      "kind": "bound",
+      "value": 1.9907050448766175,
+      "min": 1.9,
+      "max": 2.1,
+      "basis": "chosen",
+      "note": "orders against collocation, 150 and 155 degC"
+    },
+    "c4_order_max": {
+      "kind": "bound",
+      "value": 2.0217745815383474,
+      "min": 1.9,
+      "max": 2.1,
+      "basis": "chosen",
+      "note": "the same"
+    },
+    "c5_gap": {
+      "kind": "bound",
+      "value": 0.00071365187380934,
+      "max": 0.002,
+      "basis": "chosen",
+      "note": "K, 40 volumes against collocation, 150 degC"
+    },
+    "c6_gap": {
+      "kind": "bound",
+      "value": 0.00015877838299616087,
+      "max": 0.001,
+      "basis": "chosen",
+      "note": "K, 20 volumes against the Bessel series, 10 min"
+    },
+    "c7_gap": {
+      "kind": "bound",
+      "value": 0.00021307206009169022,
+      "max": 0.002,
+      "basis": "chosen",
+      "note": "K, k x 10^4 against the uniform cell"
+    },
+    "c8_shift_max": {
+      "kind": "bound",
+      "value": 0.26469209784502823,
+      "max": 1.0,
+      "basis": "chosen",
+      "note": "K, radii of Table II"
+    },
+    "c8_shift_min": {
+      "kind": "bound",
+      "value": 0.1556088193262326,
+      "min": 0.05,
+      "basis": "chosen",
+      "note": "K, the same"
+    },
+    "c9_min": {
+      "kind": "bound",
+      "value": 0.14568812787308616,
+      "min": 0.1,
+      "max": 0.3,
+      "basis": "chosen",
+      "note": "K, four definitions at 0.9 cm"
+    },
+    "c9_max": {
+      "kind": "bound",
+      "value": 0.19394741032769502,
+      "min": 0.1,
+      "max": 0.3,
+      "basis": "chosen",
+      "note": "K, the same"
+    },
+    "c10_law": {
+      "kind": "bound",
+      "value": 0.0008959933348313687,
+      "max": 0.05,
+      "basis": "chosen",
+      "note": "closed estimate over computed shift, minus one"
+    },
+    "c10_law_low_k": {
+      "kind": "value",
+      "value": 0.0883,
+      "rtol": 0.02,
+      "note": "the same at k = 0.5 W/(m K), Bi 0.19"
+    },
+    "c11_ratio_min": {
+      "kind": "bound",
+      "value": 19.469033276501744,
+      "min": 10.0,
+      "basis": "chosen",
+      "note": "printed k over the k for a shift of 3 K"
+    },
+    "k1_biot": {
+      "kind": "bound",
+      "value": 0.15722954323391863,
+      "min": 0.1,
+      "max": 0.2,
+      "basis": "chosen",
+      "note": "Biot number at a shift of 1 K"
+    },
+    "c20_min": {
+      "kind": "bound",
+      "value": 0.12345517283600316,
+      "min": 0.1,
+      "max": 0.25,
+      "basis": "chosen",
+      "note": "K, 12 ring schemes against a uniform cell of the same content"
+    },
+    "c20_max": {
+      "kind": "bound",
+      "value": 0.21930885187310878,
+      "min": 0.1,
+      "max": 0.25,
+      "basis": "chosen",
+      "note": "K, the same"
+    },
+    "can6": {
+      "kind": "value",
+      "value": 2.797857625438951,
+      "rtol": 0.001,
+      "note": "K, can in the outer of six rings against the uniform cell without can"
+    },
+    "ends_09": {
+      "kind": "value",
+      "value": 2.030419236307921,
+      "rtol": 0.001,
+      "note": "K, end faces in the uniform cell only, 0.9 cm"
+    },
+    "ends_13": {
+      "kind": "value",
+      "value": 2.7831312794795053,
+      "rtol": 0.001,
+      "note": "K, the same, 1.3 cm"
+    },
+    "read_sei_max": {
+      "kind": "bound",
+      "value": 0.009086755809391889,
+      "max": 0.05,
+      "basis": "chosen",
+      "note": "K, over the readings of R6"
+    },
+    "read_top_max": {
+      "kind": "bound",
+      "value": 11.447124804596541,
+      "max": 20.0,
+      "basis": "chosen",
+      "note": "K, over the readings of R6"
+    },
+    "read_h_min": {
+      "kind": "value",
+      "value": 1.1668288679553314,
+      "rtol": 0.001,
+      "note": "K, over the readings"
+    },
+    "read_h_max": {
+      "kind": "value",
+      "value": 1.4934266347854077,
+      "rtol": 0.001,
+      "note": "K, over the readings"
+    },
+    "read_profile_max": {
+      "kind": "value",
+      "value": 0.26585626070343066,
+      "rtol": 0.001,
+      "note": "K, over the readings"
+    },
+    "c18_low": {
+      "kind": "value",
+      "value": 0.7242350489475622,
+      "rtol": 0.0001,
+      "note": "cathode factor for 155 degC"
+    },
+    "c18_high": {
+      "kind": "value",
+      "value": 1.0348358888391782,
+      "rtol": 0.0001,
+      "note": "cathode factor for 150 degC"
+    },
+    "c18_ratio": {
+      "kind": "bound",
+      "value": 1.428867451724371,
+      "min": 1.3,
+      "max": 1.6,
+      "basis": "chosen",
+      "note": "ratio of the two"
+    },
+    "c19_margin": {
+      "kind": "bound",
+      "value": 7.1958016690262525,
+      "min": 0.0,
+      "basis": "identity",
+      "note": "K; holds because alpha (1 - alpha) is at most 1/4"
+    },
+    "c19_routes": {
+      "kind": "bound",
+      "value": 2.842170943040401e-14,
+      "max": 1e-06,
+      "basis": "tolerance",
+      "note": "K, tangency by formula and by search"
+    },
+    "semenov_half": {
+      "kind": "value",
+      "value": 146.14783677735474,
+      "rtol": 1e-06,
+      "note": "degC"
+    },
+    "reuse_low": {
+      "kind": "bound",
+      "value": 0.9963685731229216,
+      "min": 0.95,
+      "max": 1.05,
+      "basis": "chosen",
+      "note": "closed estimate over computed shift, Bi 0.01"
+    },
+    "reuse_high": {
+      "kind": "value",
+      "value": 1.0777973384041115,
+      "rtol": 0.01,
+      "note": "the same, Bi 0.18"
+    }
+  },
+  "quoted": {
+    "tc_uniform": [
+      "150"
+    ],
+    "tc_resolved": [
+      "150"
+    ],
+    "c15_overshoot_value": [
+      "at most 11"
+    ],
+    "c17_h_min": [
+      "1.3"
+    ],
+    "c17_h_max": [
+      "1.5"
+    ],
+    "c13_sei_max": [
+      "at most 0.05"
+    ],
+    "c9_min": [
+      "0.1"
+    ],
+    "c9_max": [
+      "0.2"
+    ],
+    "c20_max": [
+      "0.2"
+    ],
+    "bi_150": [
+      "0.03"
+    ]
+  },
+  "breaks": {
+    "c1_dT": [
+      "frequency factor in 1/s instead of 1/min"
+    ],
+    "c1_dW": [
+      "frequency factor in 1/s instead of 1/min",
+      "cathode constants of Kim et al. in Figs. 4 and 9"
+    ],
+    "c2_height_max": [
+      "cathode constants of Kim et al. in Figs. 4 and 9",
+      "h from the printed Biot number 0.0179 (one curve)"
+    ],
+    "c2_time_max": [
+      "h from the printed Biot number 0.0179 (one curve)"
+    ],
+    "c3_mean": [
+      "heat exchange through the end faces, Fig. 5 (two curves)"
+    ],
+    "c3_spread": [
+      "heat exchange through the end faces, Fig. 5 (two curves)"
+    ],
+    "c3_same_cell_140": [
+      "heat exchange through the end faces, Fig. 5 (two curves)"
+    ],
+    "c2_figs6to10_max": [
+      "h 10 % higher, Fig. 7 at 155 degC"
+    ],
+    "c2_rms_printed": [
+      "printed set scored with a can in 1 of 40 rings"
+    ],
+    "c2_rms_can40": [
+      "40-ring reading scored without its can"
+    ],
+    "tc_uniform": [
+      "cathode activation energy 1.275 eV"
+    ],
+    "tc_high": [
+      "cathode activation energy 1.275 eV"
+    ],
+    "tc_resolved": [
+      "cathode activation energy 1.275 eV"
+    ],
+    "tc_low": [
+      "cathode activation energy 1.275 eV"
+    ],
+    "out_safe_max": [
+      "cathode activation energy 1.275 eV"
+    ],
+    "out_run_min": [
+      "cathode activation energy 1.275 eV"
+    ],
+    "out_high130": [
+      "cathode activation energy 1.275 eV"
+    ],
+    "semenov_half": [
+      "cathode activation energy 1.275 eV"
+    ],
+    "tc_E_rounding": [
+      "rounding margin for 0.004 eV instead of 0.005"
+    ],
+    "c12_width": [
+      "no intercalated lithium"
+    ],
+    "tc_slope": [
+      "no intercalated lithium"
+    ],
+    "c13_sei_max": [
+      "SEI heat of the high-area carbon"
+    ],
+    "c13_a5": [
+      "SEI heat of the high-area carbon"
+    ],
+    "c13_late": [
+      "SEI reaction 30 times slower instead of 100"
+    ],
+    "c13_high": [
+      "high-area carbon with the printed start value of x_f"
+    ],
+    "sei_spent": [
+      "heat capacity 10 % higher"
+    ],
+    "peak_time_150": [
+      "heat capacity 10 % higher"
+    ],
+    "peak_150": [
+      "heat capacity 10 % higher"
+    ],
+    "c14_li": [
+      "lithium reaction ten times slower instead of removed"
+    ],
+    "c14_li_min": [
+      "lithium reaction ten times slower instead of removed"
+    ],
+    "c14_li_max": [
+      "lithium reaction ten times slower instead of removed"
+    ],
+    "c15_overshoot": [
+      "cathode reaction kept, ovens 120 to 150 degC"
+    ],
+    "c15_overshoot_value": [
+      "cathode reaction kept, ovens 120 to 150 degC"
+    ],
+    "c16_kim_min": [
+      "Kim's activation energy, rate matched at 150 degC"
+    ],
+    "c16_kim_max": [
+      "Kim's constants with 0.005 eV more"
+    ],
+    "c17_h_down": [
+      "h -+1 % instead of 10 %"
+    ],
+    "c17_h_up": [
+      "h -+1 % instead of 10 %"
+    ],
+    "c17_h_min": [
+      "h -+1 % instead of 10 %"
+    ],
+    "c17_h_max": [
+      "h -+1 % instead of 10 %"
+    ],
+    "read_h_min": [
+      "h -+1 % instead of 10 %"
+    ],
+    "read_h_max": [
+      "h -+15 % instead of 10 %"
+    ],
+    "bi_150": [
+      "half the conductivity"
+    ],
+    "c9_max": [
+      "half the conductivity"
+    ],
+    "read_profile_max": [
+      "half the conductivity"
+    ],
+    "c11_ratio_min": [
+      "a quarter of the printed conductivity"
+    ],
+    "lam": [
+      "Lambda of Kim's cathode constants"
+    ],
+    "c4_order_min": [
+      "wall flux from the outer volume (Eq. 2)"
+    ],
+    "c4_order_max": [
+      "wall flux from the outer volume (Eq. 2)"
+    ],
+    "c5_gap": [
+      "conductivity 10 % higher in one route"
+    ],
+    "c6_gap": [
+      "series with twice the conductivity"
+    ],
+    "c7_gap": [
+      "conductivity 10 times higher"
+    ],
+    "c8_shift_min": [
+      "conductivity 10 times higher"
+    ],
+    "c9_min": [
+      "conductivity 10 times higher"
+    ],
+    "c8_shift_max": [
+      "conductivity 0.11 W/(m K), overshoot 30 K"
+    ],
+    "c10_law": [
+      "Bi for Bi/2 in the closed estimate"
+    ],
+    "c10_law_low_k": [
+      "Bi for Bi/2 in the closed estimate"
+    ],
+    "reuse_low": [
+      "Bi for Bi/2 in the closed estimate"
+    ],
+    "reuse_high": [
+      "Bi for Bi/2 in the closed estimate"
+    ],
+    "k1_biot": [
+      "Biot number for 3 K instead of 1 K"
+    ],
+    "c20_min": [
+      "five rings, conductivity 10 times higher"
+    ],
+    "c20_max": [
+      "five rings with a can against the uniform cell without can"
+    ],
+    "can6": [
+      "five rings with a can against the uniform cell without can"
+    ],
+    "ends_09": [
+      "end faces of a cell twice as long"
+    ],
+    "ends_13": [
+      "end faces of a cell twice as long"
+    ],
+    "read_sei_max": [
+      "high-area carbon as a reading"
+    ],
+    "read_top_max": [
+      "high-area carbon as a reading"
+    ],
+    "c18_low": [
+      "ovens of 145 and 150 degC instead of 150 and 155"
+    ],
+    "c18_high": [
+      "ovens of 145 and 150 degC instead of 150 and 155"
+    ],
+    "c18_ratio": [
+      "ovens 10 K apart (145 and 155 degC)"
+    ],
+    "c19_margin": [
+      "conversion frozen at 0.1 instead of 1/2"
+    ],
+    "c19_routes": [
+      "search with conversion 0.45, formula with 1/2"
+    ]
+  },
+  "rows": {
+    "defined": 38,
+    "recorded": 38
+  }
+}

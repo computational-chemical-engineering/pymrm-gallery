@@ -1,0 +1,44 @@
+dataset_id: hatchard2001-figs6to10-peaks
+title: "Maxima of twelve computed curves of Hatchard et al. (2001), Figs. 6, 7, 8 and 10"
+status: complete
+provenance_tier:
+  tier: 4
+  note: DIGITISED points of the paper's own COMPUTED curves; not measurements.
+source:
+  authors: ["Hatchard, T. D.", "MacNeil, D. D.", "Basu, A.", "Dahn, J. R."]
+  year: 2001
+  title: "Thermal Model of Cylindrical and Prismatic Lithium-Ion Cells"
+  container: "Journal of The Electrochemical Society 148(7), A755-A761"
+  doi: 10.1149/1.1377592
+  access: >
+    Publisher PDF held outside the repository (~/papers/pymrm-gallery/), lawful access. No PDF and no page image is stored in this repository.
+  licence: "all rights reserved (facts extracted; no figure or page image is reproduced)"
+acquisition:
+  method: digitised
+  resolution: "native 1-bit bitmaps of 300 ppi enlarged twofold (600 ppi); one native pixel is 0.24 degC in Figs. 6 and 7, 0.23 in Fig. 8, 0.55 in Fig. 10"
+  figure: "Fig. 6 and Fig. 7a (p. A759), Fig. 8 (p. A760), Fig. 10a (p. A761)"
+  tool: poppler pdfimages + the builder's script digitise_figs6to8.py (numpy, PIL), kept in the build notes (gallery-p-notes/j319_data/), not in the repository
+  procedure: >
+    Axes from the frame lines and ticks; dark runs listed column by column and their centres converted. The table was
+    written before any oven offset was computed for these figures. The planner's checker had read some of them by eye before.
+    The tops of Figs. 7 (175 degC) and 10 meet a vertical dashed line of the drawing, hence their larger error.
+  operator: page builder (Claude Opus 5.6, assisted)
+  date: '2026-12-24'
+  estimated_error: columns err_degC and err_min; the time of a flat first maximum is uncertain by minutes
+  completeness: every curve with a maximum inside the frame; the 15 mm cell at 160 degC and the high-area cells at 140 and 150 degC leave the frame. The LiCoO2 curve of Fig. 10 (140 degC) is not read, its cell is that of Fig. 8.
+conditions: >
+  Computed curves. "first" marks the first maximum of a curve that stays flat (its later maximum lies outside the frame or is
+  lower); "highest" the top of the curve. Fig. 6: prismatic cells of Table I; the paper prints h_c for the 18650 cell only.
+columns:
+- {name: figure, unit: '-', description: figure of the paper}
+- {name: curve, unit: '-', description: label of the curve}
+- {name: oven_label_degC, unit: degC, description: printed oven temperature}
+- {name: variant, unit: '-', description: 'cell: Table I, or the change stated in the text for the figure'}
+- {name: maximum, unit: '-', description: first or highest maximum}
+- {name: peak_degC, unit: degC, description: temperature of the maximum}
+- {name: peak_time_min, unit: min, description: time of the maximum}
+- {name: err_degC, unit: degC, description: reading error of the temperature}
+- {name: err_min, unit: min, description: reading error of the time}
+redistribution_basis: >
+  Numerical values are facts, not protected by copyright (Feist, 1991); extraction for scientific research is
+  covered by Art. 15n Auteurswet (DSM Art. 3). No figure, table image or page image is reproduced.
