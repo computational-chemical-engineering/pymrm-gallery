@@ -33,14 +33,15 @@
 # $k_L = 2\sqrt{\mathscr{D}_{AB}/\pi t_{\rm exp}}$ goes as the square root of the
 # diffusivity where film theory has the diffusivity itself. **For a smooth laminar
 # falling film the formula gives the total uptake to within 1 % of the full film
-# equation as long as the solute has penetrated no further than 0.475 of the film thickness
+# equation as long as the penetration depth $\sqrt{4\mathscr{D}_{AB}t_{\rm exp}}$ does not exceed 0.475 of the film thickness
 # ($\Lambda = \mathscr{D}_{AB}L/(v_{\max}\delta^{2})$ up to 0.0564).** The contact
 # time is not fitted: it is $L/v_{\max}$ for a wetted wall and the bubble diameter
 # over its rise velocity for a rising bubble, and for the one measured bubble
 # coefficient on this page (Hammerton and Garner, quoted by BSL) the formula deviates
 # from it by -12.0 %. The page does not test the
 # square-root dependence, which needs coefficients at several diffusivities and which
-# Bird, Stewart and Lightfoot (p. 708) report as confirmed by experiment; it reads the
+# Bird, Stewart and Lightfoot (p. 708) report as confirmed by experiment in several
+# gas-liquid systems; it reads the
 # model from their book and from Froment, not from Higbie's 1935 paper.
 #
 # **Where this page reads the model from, and where it does not.** R. Higbie,
@@ -253,7 +254,7 @@ def rel(a, b):
 # $$(N_A)_{\rm avg} = \sqrt{\frac{4\mathscr{D}_{AB}v_t}{3\pi D}}\;c_{A0},$$
 #
 # attributed to Levich, lower than Eq. 18.5-19 by exactly $\sqrt3$. BSL adds that a
-# surfactant skin prevents the internal circulation, after which the rate follows the
+# surfactant skin on small bubbles prevents the internal circulation, after which the rate follows the
 # law of a solid sphere. It prints "the $\frac13$ power of the diffusivity" there, but
 # the solid-sphere equation it refers to (Eq. 22.3-21,
 # ${\rm Sh}_m = 2+0.60\,{\rm Re}^{1/2}{\rm Sc}^{1/3}$) gives $k\propto\mathscr{D}^{2/3}$
@@ -411,7 +412,7 @@ display(fro)
 # (1-\xi^{2})\frac{\partial u}{\partial\zeta} = \Lambda\frac{\partial^{2}u}{\partial\xi^{2}},$$
 #
 # with $u(\xi,0)=0$, $u(0,\zeta)=1$ and $\partial u/\partial\xi\vert_{\xi=1}=0$. The
-# penetration depth relative to the film is $\sqrt{4\Lambda}$, so $\Lambda\to0$ is
+# penetration depth relative to the film is $\sqrt{4\Lambda}$ (depth $\sqrt{4\mathscr{D}t}$; BSL's penetration thickness, Eq. 12.1-9, is $4\sqrt{\alpha t}$, twice this), so $\Lambda\to0$ is
 # BSL's short-contact-time limit. One class, `Film` in `model.py`, covers every case
 # the page needs by switching two things independently:
 #
@@ -763,7 +764,8 @@ read backwards ($1/{TW["ratio"]:.4f} - 1 = {(1/TW["ratio"]-1)*100:+.1f}$ %).
 # [`A3.6`](../A3.6-calderbank-moo-young/)) report, from experiments in which the
 # diffusivity was varied with glycol and glycerol solutions, the 1/2 power for
 # bubbles above 2.5 mm and the 2/3 power for small bubbles that behave as rigid
-# spheres. What
+# spheres. They also find $k_L$ of bubble swarms independent of bubble size and slip
+# velocity (p. 42). What
 # section 18.5, its problems and Froment offer is less:
 #
 # - BSL section 18.5 (book pp. 558-561) carries **no numerical result**; the only
@@ -1114,7 +1116,7 @@ ax.axvline(lam_star, color="0.6", lw=0.8)
 ax.set_ylim(1e-12, 30)
 ax.set_xlabel(r"$\Lambda = \mathscr{D}L/(v_{\max}\delta^2)$ (-)")
 ax.set_ylabel("shortfall of Eq. 18.5-18 (%)")
-ax.set_title("what the penetration approximation costs, and which half costs it")
+ax.set_title("what the penetration approximation costs, and what each of BSL's two reasons costs")
 ax.legend(fontsize=7)
 fig.tight_layout()
 plt.show()
@@ -1252,7 +1254,9 @@ wall, gives it from the printed average velocity; with the kinematic viscosity o
 water at 20 C ({nu_w} cm$^2$/s, BSL Table 1.1-2) a smooth film is about
 **{delta_est*10:.2f} mm** thick, so $\Lambda\approx$ {lam_est:.4f}, and the full
 equation lowers $W_A$ by about **{corr_est*100:.2f} %**, to
-{WA_hr() * (1 - corr_est):.5f} g-mol/hr. That is an estimate, not a prediction for
+{WA_hr() * (1 - corr_est):.4f} g-mol/hr. The column is at 16 C, where water is more
+viscous, so its film is somewhat thicker and the correction smaller; the near-match
+with the residual below therefore means nothing. That is an estimate, not a prediction for
 that column: its Re = $4\delta\langle v\rangle/\nu$ is about {re_est:.0f}, in the range
 (20 to 1500) where BSL (p. 46) reports pronounced rippling, and BSL calls its
 smooth-film formulas useful only up to about Re = 20. The correction is of the size
@@ -1654,13 +1658,15 @@ renewal's and **{claims["froment_penetration_vs_film_at_gamma_1"]*100:+.2f} %** 
 the film's. Over $\gamma$ from 1e-3 to 1e3 the largest gaps are
 **{GAP_PEN*100:.1f} %** (penetration against film, at $\gamma$ = {G_PEN:.2f}) and
 **{GAP_REN*100:.1f} %** (renewal against film, at $\gamma$ = {G_REN:.2f}). Froment,
-reporting Huang and Kuo's comparison of film, surface renewal and penetration
-theories, concludes that "the
+reporting Huang and Kuo's comparison of film, surface renewal and film penetration
+theories (the last is the model of Toor and Marchello with surface elements of
+limited depth, not the penetration model of this page), concludes that "the
 choice of the model matters little for design calculations: the predicted
 differences are negligible with respect to the uncertainties of prediction of some
-of the model or operating parameters"; he names one exception, reversible reactions
-whose product diffuses more slowly than the reactant, where film and surface renewal
-can differ by a factor of 2 (p. 356).
+of the model or operating parameters". Just before that he reports one larger
+difference: for reversible reactions whose product diffuses more slowly than the
+reactant, the enhancement factor can differ by a factor of 2 between film and
+surface renewal (p. 356).
 """))
 
 # %% [markdown]
@@ -2015,7 +2021,7 @@ print("rows that do not fail their claim: "
 # Pigford's 1941 thesis, which it does not print and which was not among the sources
 # read. Solving it directly turns BSL's two-sentence justification for Eq. 18.5-11
 # into a number: the total uptake of Eq. 18.5-18 is within 1 % of the full equation
-# while the penetration depth at the outlet stays below 0.475 of the film thickness
+# while the penetration depth $\sqrt{4\mathscr{D}t_{\rm exp}}$ at the outlet stays below 0.475 of the film thickness
 # ($\Lambda$ below 0.0564); the local flux of Eq. 18.5-17 reaches 1 % already at
 # $\Lambda$ = 0.019. Both thresholds are root-found rather than read off a sweep.
 #
@@ -2060,15 +2066,17 @@ print("rows that do not fail their claim: "
 # page: $k_L=2\sqrt{\mathscr{D}/\pi t_{\rm exp}}$ with $t_{\rm exp}$ from the
 # geometry, $L/v_{\max}$ for a wetted wall and $D/v_t$ for a circulating bubble. On
 # the one measurement BSL quotes it runs low by the amount *Results 3* prints, with
-# no adjustable constant. For a smooth laminar wetted wall $t_{\rm exp}=L/v_{\max}$;
+# no adjustable constant. For a smooth laminar wetted wall (BSL p. 46: rippling is negligible for
+# ${\rm Re}=4\delta\langle v\rangle/\nu$ below about 20) $t_{\rm exp}=L/v_{\max}$;
 # check first that $\Lambda=\mathscr{D}L/(v_{\max}\delta^2)$ is below 0.056 for the
 # total uptake (0.019 for the local flux), otherwise solve the full equation with
 # `Film`. For a clean, circulating bubble BSL gives Eq. 18.5-19 for potential flow
 # ($t_{\rm exp}=D/v_t$) and Eq. 18.5-20 for creeping flow, a factor $\sqrt3$ lower;
 # it reports the first as approximately confirmed for 0.3 to 0.5 cm bubbles in
 # carefully purified water, and on the one coefficient it quotes it is 12 % low. Very
-# small bubbles, and bubbles with a surfactant skin, behave as solid spheres: use
-# Eq. 22.3-21, with $k\propto\mathscr{D}^{2/3}$ at large Sc.
+# small bubbles, and small bubbles with a surfactant skin, behave as solid spheres: use
+# Eq. 22.3-21, which gives $k\propto\mathscr{D}^{2/3}$ when the second term is much
+# larger than 2 and a higher power for the smallest bubbles.
 #
 # **If you are choosing between film, penetration and surface renewal**, read
 # *Results 3* and *4* before *Results 5*. For the enhancement factor of a

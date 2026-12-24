@@ -5,7 +5,7 @@ is exposed to the gas for a fixed contact time `t_exp`, absorbs by unsteady
 diffusion and is then replaced, so that `k_L = 2 sqrt(D_AB / pi t_exp)` goes as the
 square root of the diffusivity where film theory has the diffusivity itself. **For a
 smooth laminar falling film the formula gives the total uptake to within 1 % of the
-full film equation as long as the solute has penetrated no further than
+full film equation as long as the penetration depth `sqrt(4 D_AB t_exp)` does not exceed
 0.475 <!-- claim: pen_depth_over_delta_at_1pct --> of the film thickness
 (`Lambda = D_AB L / (v_max delta^2)` up to 0.0564 <!-- claim: lambda_star_1pct -->).**
 The contact time is not fitted: it is `L/v_max` for a wetted wall and the bubble
@@ -13,7 +13,8 @@ diameter over its rise velocity for a rising bubble, and for the one measured bu
 coefficient on this page (Hammerton and Garner, quoted by BSL) the formula deviates
 from it by -12.0 % <!-- claim: higbie_kL_vs_hg_measured_rel -->. The page does not test the
 square-root dependence, which needs coefficients at several diffusivities and which
-Bird, Stewart and Lightfoot (p. 708) report as confirmed by experiment; it reads the
+Bird, Stewart and Lightfoot (p. 708) report as confirmed by experiment in several
+gas-liquid systems; it reads the
 model from their book and from Froment, not from Higbie's 1935 paper.
 
 ## Where the model comes from
@@ -97,13 +98,14 @@ and Crank-Nicolson at equal cost, and locates the 1 % threshold with
   this order of switching; it is not the effect of the wall on the real film, which
   the page does not compute. The total uptake of Eq. 18.5-18 is within 1 % of the
   full equation for Lambda up to 0.0564 <!-- claim: lambda_star_1pct -->, a
-  penetration depth at the outlet that reaches 0.475 <!-- claim: pen_depth_over_delta_at_1pct -->
+  penetration depth `sqrt(4 D t_exp)` at the outlet that reaches 0.475 <!-- claim: pen_depth_over_delta_at_1pct -->
   of delta; the local flux of Eq. 18.5-17 reaches 1 % already at
   Lambda = 0.0194 <!-- claim: lambda_star_flux_1pct -->, penetration depth
   0.278 <!-- claim: pen_depth_over_delta_at_flux_1pct --> of delta.
 - **An estimate of the film thickness of Problem 18A.4.** The problem prints none.
   BSL Eq. 2.2-22 for a smooth film on a vertical wall, with the viscosity of water
-  at 20 C (Table 1.1-2), gives about 233 <!-- claim: film_delta_estimate_um -->
+  at 20 C (Table 1.1-2; the column is at 16 C, where water is more viscous, so the film
+  is somewhat thicker and the correction smaller), gives about 233 <!-- claim: film_delta_estimate_um -->
   um, so Lambda is about 0.0114 <!-- claim: film_lambda_estimate --> and the
   full equation lowers the absorption rate by about
   0.19 % <!-- claim: film_correction_estimate -->. That is an estimate, not a
@@ -167,13 +169,19 @@ it and none is invented.
   between the three models on this axis" (gamma = 1). Over gamma from 10^-3 to 10^3 the
   largest gaps are 6.3 % <!-- claim: froment_max_gap_penetration_vs_film --> (penetration
   against film) and 8.8 % <!-- claim: froment_max_gap_renewal_vs_film --> (renewal
-  against film), and Froment names one exception to his conclusion: reversible
-  reactions whose product diffuses more slowly than the reactant, where film and
+  against film), and Froment, who concludes that the choice of the model matters little,
+  also reports one larger difference: reversible reactions whose product diffuses more slowly than the reactant, where film and
   surface renewal can differ by a factor of 2.
 - 2026-12-24: said "two cells are impossible on the printed digits alone". Only 0.94
   is, since an enhancement factor cannot be below 1. The cell 10.39 at gamma = 10
   lies above the surface-renewal cell of its row, against the order the closed forms
   give at every gamma, which the table does not print.
+- 2026-12-24: said Froment compared "film, surface renewal and penetration" theories.
+  Froment compares film, surface renewal and film penetration theories; the last is
+  the model of Toor and Marchello with surface elements of limited depth, not the
+  penetration model of this page.
+- 2026-12-24: said that a surfactant skin makes bubbles behave as solid spheres. BSL
+  (p. 561) says this of small bubbles.
 - 2026-12-24: said "so it is the only one of the three that can be wrong, and it is,
   by 12 %". The comparison tests the contact-time rule `D/v_t`, which BSL calls a
   rough approximation, the bubble shape and the measurement together, and the

@@ -111,7 +111,7 @@ adds: >
   1941 thesis, does not print it, and replaces it by Eq. 18.5-11. Solving
   Eq. 18.5-7 directly turns that replacement into a number: the penetration
   total uptake is within 1 % of the full equation for Lambda = D L/(v_max delta^2)
-  below 0.05643, i.e. while the penetration depth at the outlet stays below
+  below 0.05643, i.e. while the penetration depth sqrt(4 D t_exp) at the outlet stays below
   0.475 delta; the local flux of Eq. 18.5-17 reaches 1 % already at
   Lambda = 0.0194; for Problem 18A.4's column, the total-uptake threshold means
   any water film thicker than 105 um. The threshold
@@ -228,7 +228,8 @@ caveats: >
   viscosity and no flow rate. The finite-thickness correction is reported as a
   threshold in Lambda and as the delta at which it reaches 1 %, and then as an
   estimate: BSL Eq. 2.2-22 for a smooth film on a vertical wall with the
-  viscosity of water at 20 C (BSL Table 1.1-2) gives delta of about 0.23 mm,
+  viscosity of water at 20 C (BSL Table 1.1-2; the column is at 16 C, so the film is
+  somewhat thicker and the correction smaller) gives delta of about 0.23 mm,
   Lambda of about 0.011 and a lowering of W_A by about 0.19 %. At the Reynolds number of
   such a film BSL reports pronounced rippling, so this is an estimate, not a prediction for
   that column.

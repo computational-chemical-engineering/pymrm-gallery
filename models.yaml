@@ -1872,10 +1872,11 @@ models:
       while the parabolic velocity profile, with the wall in place, costs 1.92 %; the
       factor 4810 is that ratio, not the effect of the wall on the real film. The
       total uptake of Eq. 18.5-18 is within 1 % of the full equation for Lambda below
-      0.0564, i.e. a penetration depth at the outlet below 0.475 delta, root-found
+      0.0564, i.e. a penetration depth sqrt(4 D t_exp) at the outlet below 0.475 delta, root-found
       with pymrm.checks.find_roots; the local flux of Eq. 18.5-17 reaches 1 %
       already at Lambda = 0.0194. For the column of Problem 18A.4, BSL Eq. 2.2-22
-      with the viscosity of water at 20 C gives a smooth-film estimate of 0.23 mm,
+      with the viscosity of water at 20 C (the column is at 16 C, so the film is somewhat
+      thicker and the correction smaller) gives a smooth-film estimate of 0.23 mm,
       Lambda about 0.011 and a lowering of W_A by about 0.19 % (at the Reynolds number of
       such a film BSL reports rippling). The page does not
       test the sqrt(D) exponent, because one (k_L, D) pair cannot resolve an
@@ -1896,7 +1897,7 @@ models:
       - the concentration profile in a falling film at short contact time, BSL Eq. 18.5-16
       - the total gas absorbed by a wetted-wall column, BSL Eq. 18.5-18
       - the surface-averaged absorption rate of a circulating bubble, BSL Eqs. 18.5-19 and 18.5-20
-      - when the short-contact-time approximation replaces the full falling-film equation, and which half of the approximation costs what
+      - when the short-contact-time approximation replaces the full falling-film equation, and what each of BSL's two reasons for it costs, in one order of switching
       - the enhancement factor for a pseudo-first-order reaction under a uniform surface age, Froment Eq. 6.4.2-8
       - the high-net-flux correction theta_x under the penetration model, BSL Eq. 22.8-41
     pymrm_api:
