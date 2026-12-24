@@ -1,12 +1,16 @@
 id: J1.16
 section: J
-title: Four-step VSA for post-combustion CO2 on 13X
 catalog_reference: Haghpanah et al., Industrial & Engineering Chemistry Research 52
   (2013)
 priority: P1
 tier: T1
-structures: S4+S5+S7+S10
 status: needs-paper
+title: "Four-step VSA for CO2 on zeolite 13X: the vacuum pump decides whether to compress the feed"
+source_decision: 'BUILD (PLANNER, 2026-12-24, 300 PPI PAGE IMAGES). HAGHPANAH ET AL. 2013 PRINT THE WHOLE MODEL (EQS A.1-A.21, 37-42, 57-61,
+  66-71), ALL CONSTANTS (TABLES 2-3), ONE RESULT AS NUMBERS (88.74 / 35.83 %, P. 4257) AND SEVEN OPTIMA (TABLE 6). THE PILOT PAPER PRINTS EIGHT
+  MEASURED RUNS WITH ENERGY (TABLE 2) BUT NOT THE FEED RATE, PRESSURE TIME CONSTANTS OR HEAT TRANSFER: THE PILOT RUNS ARE NOT SIMULATED. TWO
+  READINGS NEEDED: T_ADS = 30 S (TABLE 4 PRINTS 15) AND NO TORTUOSITY IN THE LDF COEFFICIENT. NO OTHER DOCUMENT NEEDED.'
+structures: [S4, S5, S7]
 reference:
   authors:
   - Haghpanah, R.
@@ -17,20 +21,15 @@ reference:
   - Karimi, I. A.
   - Amanullah, M.
   year: 2013
-  title: Multiobjective Optimization of a Four-Step Adsorption Process for Postcombustion
-    CO2 Capture Via Finite Volume Simulation
-  container: Industrial & Engineering Chemistry Research 52 4249-4265
+  title: Multiobjective Optimization of a Four-Step Adsorption Process for Postcombustion CO2 Capture Via Finite Volume Simulation
+  container: Industrial & Engineering Chemistry Research 52(11) 4249-4265
   doi: 10.1021/ie302658y
 paper:
-  on_disk: null
+  on_disk: '/home/eajfpeters/Zotero/data/storage/X5M2CI22/Haghpanah - 2013 - Multiobjective Optimization of a Four-Step Adsorption Process for Postcombustion.pdf'
   open_access: false
-  checked: '2026-12-13'
-blocker:
-  kind: paper
-  question: ''
-  detail: 'PDF not on disk; requested from zotero on 2026-12-13 (TR09 browser route).
-    Details and all references: docs/catalog-extension-2026-12.yaml.'
-  artifacts: []
-notes: 'Catalogue extension 2026-12-13. Data availability judged from abstracts: confirm
-  the paper prints its equations and data before building.'
-updated: '2026-12-13'
+  checked: '2026-12-24'
+blocker: null
+notes: 'Second source: Krishnamurthy, S.; Rao, V. R.; Guntuka, S.; Sharratt, P.; Haghpanah, R.; Rajendran, A.; Amanullah, M.; Karimi, I. A.; Farooq, S.,
+  AIChE Journal 60(5) 1830-1842 (2014), 10.1002/aic.14435. One number from Haghpanah, Nilam, Rajendran, Farooq, Karimi, AIChE Journal 59(12) 4735-4748
+  (2013), 10.1002/aic.14192. Rajagopalan et al. (2016) was searched, not used. Structures corrected from S4+S5+S7+S10. The case file was stale (status needs-paper).'
+updated: '2026-12-24'
