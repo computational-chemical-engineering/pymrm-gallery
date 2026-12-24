@@ -7778,9 +7778,9 @@ cases:
   reproduce: Compile conversion X and specific energy input SEI from the review's tables; fit the one-parameter
     characteristic-energy model X = 1 - exp(-SEI/E_c) per plasma type, compare with the thermal-equilibrium limit
     computed in pymrm (0-D Gibbs/equilibrium at given energy input) and the 'efficiency target' line.
-  data: tables
+  data: figures and printed percentages (no table of data points)
   structures:
-  - S1
+  - S6
   - S10
   tier: T2
   priority: P2

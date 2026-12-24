@@ -1,0 +1,36 @@
+dataset_id: snoeckx-2017-fig24-line
+title: 'Fig. 24 (p. 5834): the dashed line ''Thermal equilibrium limit'''
+status: complete
+provenance_tier:
+  tier: 4
+  note: DIGITISED figure reads, not data tables; no headline number rests on them.
+source:
+  authors:
+  - Snoeckx, R.
+  - Bogaerts, A.
+  year: 2017
+  title: Plasma technology - a novel solution for CO2 conversion?
+  container: Chemical Society Reviews 46, 5805-5863
+  doi: 10.1039/c6cs00066e
+  access: open access article; read from a PDF held outside the repository
+  licence: CC BY 3.0 (article); points extracted, no image reproduced
+acquisition:
+  method: digitised
+  figure: Fig. 24, journal page 5834 (PDF page 31)
+  resolution: 300 ppi; 1 pixel = 0.09 points of conversion, 0.12 points of efficiency
+  tool: poppler pdfimages (embedded image) and the planner's script j610_data/j610_digitise.py (NumPy, SciPy ndimage),
+    kept in the build notes (gallery-p-notes/), not in the repository
+  procedure: Centroid of each dash by its colour; axes from the centres of the tick marks. Dashes hidden by markers
+    are missing.
+  operator: Claude Opus 5.6 (assisted; plan agent)
+  date: '2026-12-24'
+  estimated_error: about one pixel in each direction
+columns:
+- name: conversion_pct
+  unit: '%'
+  description: conversion
+- name: efficiency_pct
+  unit: '%'
+  description: energy efficiency
+use: Scores the readings of the limit (R1); drawn in the main figure.
+redistribution_basis: Points are facts read from a figure of a CC BY 3.0 article; no figure or page image is reproduced.

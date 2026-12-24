@@ -1,26 +1,27 @@
 id: J6.10
 section: J
-title: Plasma CO2 conversion benchmark
 catalog_reference: Snoeckx & Bogaerts, Chemical Society Reviews 46 (2017)
 priority: P2
 tier: T2
-structures: S1+S10
 status: unclaimed
+title: "Snoeckx and Bogaerts (2017): the thermal limit on the plasma CO2 plot is for gas that is all heated"
+structures: [S6, S10]
+source_decision: 'DECIDED BY THE PLANNER 2026-12-24 FROM THE PAGE IMAGES (300 PPI). ORIGIN ON DISK (CHEM. SOC. REV. 46, 5805-5863, PAGE = PDF + 5803). PRINTED:
+  LIMIT AT 1954, 2000, 3500, 5000 K (P. 5808), DEFINITIONS EQS. 1-8 (P. 5825), PROCESSED GAS FRACTION 20 AND 40 % (P. 5831), RANGES FOR GLIDING ARCS. NOT PRINTED:
+  PRESSURE, SPECIES AND DATA OF THE LIMIT; NO DATA POINT IS PRINTED AS A NUMBER, SO THE CATALOGUE FIT PER PLASMA TYPE IS DROPPED. SECOND DOCUMENT VAN DEN BEKEROM 2019 (PART-HEATED GAS).'
 reference:
   authors:
   - Snoeckx, R.
   - Bogaerts, A.
   year: 2017
-  title: Plasma technology - a novel solution for CO2 conversion?
-  container: Chemical Society Reviews 46 5805-5863
+  title: 'Plasma technology - a novel solution for CO2 conversion?'
+  container: Chemical Society Reviews 46, 5805-5863
   doi: 10.1039/c6cs00066e
 paper:
-  on_disk: [Snoeckx2017-plasma-technology-novel-solution-co-ChemSocRev46-5805.pdf, Bogaerts2018-plasma-technology-emerging-technology-energy-ACSEnergyLett3-1013.pdf]
+  on_disk: [Snoeckx2017-plasma-technology-novel-solution-co-ChemSocRev46-5805.pdf, vandenBekerom2019-importance-thermal-dissociation-co2-microwave-PSST28-055015.pdf, Vermeiren2020-plasma-co2-conversion-quench-or-JPCC124-18401-repository-copy.pdf, Bogaerts2018-plasma-technology-emerging-technology-energy-ACSEnergyLett3-1013.pdf]
   open_access: true
-  checked: '2026-12-13'
-  identified_by: >
-    Title pages verified on 2026-12-13 (title, first author, journal); see docs/papers-inventory.yaml.
+  checked: '2026-12-24'
 blocker: null
-notes: 'Catalogue extension 2026-12-13. Data availability judged from abstracts: confirm
-  the paper prints its equations and data before building.'
-updated: '2026-12-13'
+notes: 'Corrections to the case file: S1+S10 becomes S6+S10; the catalogue says "tables", the review has no table of data. Bogaerts 2018 repeats Fig. 24 and is not needed for a number.
+  van den Bekerom 2019 (inventory: J6.11 only) is a source of this page too. Misprints: ledger M1-M5 (7.9 MJ/mol; reaction enthalpies 245 and 206).'
+updated: '2026-12-24'

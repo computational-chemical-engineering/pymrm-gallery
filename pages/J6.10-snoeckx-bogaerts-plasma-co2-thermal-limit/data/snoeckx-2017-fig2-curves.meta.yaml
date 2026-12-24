@@ -1,0 +1,39 @@
+dataset_id: snoeckx-2017-fig2-curves
+title: 'Fig. 2 (p. 5808): thermal conversion and energy efficiency against temperature'
+status: complete
+provenance_tier:
+  tier: 4
+  note: DIGITISED figure reads, not data tables; no headline number rests on them.
+source:
+  authors:
+  - Snoeckx, R.
+  - Bogaerts, A.
+  year: 2017
+  title: Plasma technology - a novel solution for CO2 conversion?
+  container: Chemical Society Reviews 46, 5805-5863
+  doi: 10.1039/c6cs00066e
+  access: open access article; read from a PDF held outside the repository
+  licence: CC BY 3.0 (article); points extracted, no image reproduced
+acquisition:
+  method: digitised
+  figure: Fig. 2, journal page 5808 (PDF page 5)
+  resolution: 300 ppi; 1 pixel = 7 K, 0.19 points of conversion, 0.09 points of efficiency
+  tool: poppler pdfimages (embedded image) and the planner's script j610_data/j610_digitise.py (NumPy, SciPy ndimage),
+    kept in the build notes (gallery-p-notes/), not in the repository
+  procedure: Centroid of the line pixels in each column, sampled every 50 K from 1700 K; axes from the centres of
+    the tick marks. Samples where the two curves touch or cross are missing.
+  operator: Claude Opus 5.6 (assisted; plan agent)
+  date: '2026-12-24'
+  estimated_error: about one pixel in each direction
+columns:
+- name: curve
+  unit: '-'
+  description: conversion (left axis) or efficiency (right axis)
+- name: T_K
+  unit: K
+  description: temperature
+- name: value_pct
+  unit: '%'
+  description: value of the curve
+use: Scores the readings of the limit (R1). CALCULATED curves of the review, not measurements.
+redistribution_basis: Points are facts read from a figure of a CC BY 3.0 article; no figure or page image is reproduced.

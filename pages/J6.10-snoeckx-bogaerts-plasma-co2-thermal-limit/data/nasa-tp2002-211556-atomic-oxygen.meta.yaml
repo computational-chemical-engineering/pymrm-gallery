@@ -1,0 +1,38 @@
+dataset_id: nasa-tp2002-211556-atomic-oxygen
+title: Nine-coefficient thermodynamic fit of atomic oxygen, 200 to 6000 K
+status: complete
+provenance_tier:
+  tier: 2
+  note: Published coefficient table of evaluated reference data, read from the data file of Cantera 3.2.0, which
+    cites the report; the report itself was not read.
+source:
+  authors:
+  - McBride, B. J.
+  - Zehe, M. J.
+  - Gordon, S.
+  year: 2002
+  title: NASA Glenn Coefficients for Calculating Thermodynamic Properties of Individual Species
+  container: NASA/TP-2002-211556
+  access: public report; coefficients taken from the Cantera data file
+  licence: US government work; coefficients only
+acquisition:
+  method: table
+  tool: script reading airNASA9.yaml, sha256 34f53fdbe840b3e4aec7f8a082335cc026cb6c02b2e2fc13f8a23230aa75f1e3
+  procedure: A script copied the decimal literals of the file; nothing was typed by hand.
+  operator: Claude Opus 5.6 (assisted; plan agent)
+  date: '2026-12-24'
+  estimated_error: none in the copy; the page compares its two data sets
+columns:
+- name: species
+  unit: '-'
+  description: gas species
+- name: T_min_K
+  unit: K
+  description: lower end of the range
+- name: T_max_K
+  unit: K
+  description: upper end of the range
+- name: a1 to a7, b1, b2
+  unit: '-'
+  description: coefficients of H/(RT) and S/R as in the header of the file
+redistribution_basis: Factual reference data, US government work; coefficients only.

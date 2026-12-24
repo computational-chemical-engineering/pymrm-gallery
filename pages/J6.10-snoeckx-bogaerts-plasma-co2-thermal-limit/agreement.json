@@ -1,0 +1,791 @@
+{
+  "page": "J6.10",
+  "format": 2,
+  "env": {
+    "pymrm": "3.4.1",
+    "numpy": "2.5.4",
+    "scipy": "1.18.1",
+    "openblas_coretype": "Haswell",
+    "threads": "1"
+  },
+  "metrics": {
+    "c1_max_units": {
+      "kind": "bound",
+      "value": 0.5597489798533886,
+      "max": 1.0,
+      "basis": "chosen",
+      "note": "eight printed percentages, units of the last digit"
+    },
+    "c1_rounds": {
+      "kind": "exact",
+      "value": 6,
+      "margin": 0.020261731796463067,
+      "min_margin": 0.01,
+      "note": "of 8 printed percentages that are the rounded value"
+    },
+    "c2_cost_gap": {
+      "kind": "bound",
+      "value": 0.004767226562723992,
+      "max": 0.01,
+      "basis": "chosen",
+      "note": "relative, against 602 kJ/mol"
+    },
+    "c2_cost": {
+      "kind": "value",
+      "value": 599.1301296092402,
+      "rtol": 1e-06
+    },
+    "c3_width": {
+      "kind": "bound",
+      "value": 0.10131938700220122,
+      "min": 0.0,
+      "basis": "chosen",
+      "note": "atm; the windows of the conversions at 2000 and 3500 K meet"
+    },
+    "c3_inside": {
+      "kind": "bound",
+      "value": 0.015129372307398192,
+      "min": 0.0,
+      "basis": "chosen",
+      "note": "atm; distance of 1 atm to the nearer end"
+    },
+    "c3_lo": {
+      "kind": "value",
+      "value": 0.913809985305197,
+      "rtol": 1e-06
+    },
+    "c3_hi": {
+      "kind": "value",
+      "value": 1.0151293723073982,
+      "rtol": 1e-06
+    },
+    "fig2_rms_X": {
+      "kind": "value",
+      "value": 0.4035037462068378,
+      "rtol": 0.0001
+    },
+    "fig2_rms_eta": {
+      "kind": "value",
+      "value": 0.30321766649407417,
+      "rtol": 0.0001
+    },
+    "fig24_rms": {
+      "kind": "value",
+      "value": 0.6402245403346674,
+      "rtol": 0.0001
+    },
+    "c4_eta": {
+      "kind": "bound",
+      "value": 48.04055652508376,
+      "min": 47.9,
+      "max": 48.1,
+      "basis": "chosen",
+      "note": "ceiling at 1 atm, %"
+    },
+    "c4_X": {
+      "kind": "bound",
+      "value": 69.60802131733507,
+      "min": 69.4,
+      "max": 69.8,
+      "basis": "chosen",
+      "note": "its local conversion, %"
+    },
+    "c4_gibbs_gap": {
+      "kind": "bound",
+      "value": 9.422240765388779e-12,
+      "max": 1e-08,
+      "basis": "tolerance",
+      "note": "ceiling and its conversion against the Gibbs route, 0.05, 1, 10 atm"
+    },
+    "c5_gap": {
+      "kind": "bound",
+      "value": 0.02659393335395066,
+      "max": 0.1,
+      "basis": "chosen",
+      "note": "points, second set of thermodynamic data"
+    },
+    "c5_second_set": {
+      "kind": "value",
+      "value": 48.01396259172981,
+      "rtol": 1e-06
+    },
+    "c6_line": {
+      "kind": "bound",
+      "value": 19.490954728795828,
+      "min": 19.3,
+      "max": 19.7,
+      "basis": "chosen",
+      "note": "all gas heated, X = 10 %"
+    },
+    "c6_share_line": {
+      "kind": "bound",
+      "value": 45.46139239637035,
+      "min": 45.3,
+      "max": 45.7,
+      "basis": "chosen",
+      "note": "20 % heated, X = 10 %"
+    },
+    "c6_gibbs_gap": {
+      "kind": "bound",
+      "value": 2.4202861936828413e-14,
+      "max": 1e-08,
+      "basis": "tolerance",
+      "note": "both states of the example against the Gibbs route"
+    },
+    "c6_T": {
+      "kind": "value",
+      "value": 3059.6039088420516,
+      "rtol": 1e-05
+    },
+    "c7_below_line": {
+      "kind": "bound",
+      "value": 25.509045271204172,
+      "min": 2.0,
+      "basis": "chosen",
+      "note": "points of 45 % above the line"
+    },
+    "c7_below_ceiling": {
+      "kind": "bound",
+      "value": 3.0405565250837596,
+      "min": 2.0,
+      "basis": "chosen",
+      "note": "points of 45 % below the ceiling"
+    },
+    "c8_count": {
+      "kind": "exact",
+      "value": 10,
+      "margin": 1.4105565250837557,
+      "min_margin": 0.6,
+      "note": "DIGITISED markers above the ceiling; margin in points"
+    },
+    "c8_kim": {
+      "kind": "exact",
+      "value": 7,
+      "note": "of them Kim [160]"
+    },
+    "c8_sun": {
+      "kind": "exact",
+      "value": 3,
+      "note": "of them Sun (Calc.) [97]"
+    },
+    "c8_super": {
+      "kind": "exact",
+      "value": 3,
+      "margin": 1.7084461445668495,
+      "min_margin": 0.6,
+      "note": "DIGITISED markers above the super-ideal value"
+    },
+    "highest_below": {
+      "kind": "value",
+      "value": 46.63,
+      "rtol": 1e-06
+    },
+    "lowest_above": {
+      "kind": "value",
+      "value": 50.47,
+      "rtol": 1e-06
+    },
+    "c9_low": {
+      "kind": "bound",
+      "value": 50.92919285205097,
+      "min": 50.8,
+      "max": 51.0,
+      "basis": "chosen",
+      "note": "0.05 atm"
+    },
+    "c9_high": {
+      "kind": "bound",
+      "value": 45.31398281928193,
+      "min": 45.2,
+      "max": 45.4,
+      "basis": "chosen",
+      "note": "10 atm"
+    },
+    "c9_atm_45": {
+      "kind": "value",
+      "value": 12.71194417186894,
+      "rtol": 1e-05
+    },
+    "c10_super": {
+      "kind": "bound",
+      "value": 63.39844614456685,
+      "min": 62.0,
+      "basis": "chosen",
+      "note": "super-ideal quench at 1 atm, 60 % by more than 2 points"
+    },
+    "c10_super_value": {
+      "kind": "value",
+      "value": 63.39844614456685,
+      "rtol": 1e-06
+    },
+    "c10_atm_60": {
+      "kind": "value",
+      "value": 7.717583692951067,
+      "rtol": 1e-05
+    },
+    "c11_gap": {
+      "kind": "bound",
+      "value": 6.247723671748417e-08,
+      "max": 0.0002,
+      "basis": "chosen",
+      "note": "core at the ceiling, tau 0.01 and 0.1, pymrm against the series"
+    },
+    "c12_order_min": {
+      "kind": "bound",
+      "value": 1.9763446853411182,
+      "min": 1.9,
+      "max": 2.1,
+      "basis": "theory",
+      "note": "five read-outs, tau 0.01 to 1, three grids"
+    },
+    "c12_order_max": {
+      "kind": "bound",
+      "value": 2.0458057736305615,
+      "min": 1.9,
+      "max": 2.1,
+      "basis": "theory",
+      "note": "the same, largest"
+    },
+    "c12_roundoff_ratio": {
+      "kind": "bound",
+      "value": 108606519.96261905,
+      "min": 1000.0,
+      "basis": "tolerance",
+      "note": "finest grid difference over the error of the enthalpy balance"
+    },
+    "c13_eta_001": {
+      "kind": "bound",
+      "value": 38.49610860595008,
+      "min": 38.3,
+      "max": 38.7,
+      "basis": "chosen",
+      "note": "arc of the opening, tau 0.01"
+    },
+    "c13_eta_01": {
+      "kind": "bound",
+      "value": 22.869184347230405,
+      "min": 22.7,
+      "max": 23.1,
+      "basis": "chosen",
+      "note": "arc of the opening, tau 0.1"
+    },
+    "c13_gap": {
+      "kind": "bound",
+      "value": 1.718858089194697e-07,
+      "max": 0.0002,
+      "basis": "chosen",
+      "note": "the arc, pymrm against the series"
+    },
+    "c13_best_01": {
+      "kind": "value",
+      "value": 29.733999500897717,
+      "rtol": 0.0001
+    },
+    "c14_far_gap": {
+      "kind": "bound",
+      "value": 1.3738787885131387e-11,
+      "max": 1e-05,
+      "basis": "chosen",
+      "note": "tau 5 against uniform gas of the mean energy"
+    },
+    "c14_arc": {
+      "kind": "bound",
+      "value": 2.5087709687454662e-11,
+      "max": 1e-05,
+      "basis": "chosen",
+      "note": "the same for the arc"
+    },
+    "c15_balance": {
+      "kind": "bound",
+      "value": 4.662936703425657e-13,
+      "max": 1e-10,
+      "basis": "identity",
+      "note": "total enthalpy, core at the ceiling"
+    },
+    "c15_arc": {
+      "kind": "bound",
+      "value": 4.993783164763954e-13,
+      "max": 1e-10,
+      "basis": "identity",
+      "note": "total enthalpy, the arc"
+    },
+    "c16_lo": {
+      "kind": "bound",
+      "value": 0.11362616184630678,
+      "min": 0.1126,
+      "max": 0.1146,
+      "basis": "chosen",
+      "note": "least heated share for (10 %, 45 %)"
+    },
+    "c16_hi": {
+      "kind": "bound",
+      "value": 0.20706219417165073,
+      "min": 0.2061,
+      "max": 0.2081,
+      "basis": "chosen",
+      "note": "largest heated share"
+    },
+    "c16_margin": {
+      "kind": "bound",
+      "value": 0.007062194171650715,
+      "min": 0.0,
+      "basis": "chosen",
+      "note": "20 % lies inside"
+    },
+    "c17_lo": {
+      "kind": "value",
+      "value": 0.1220823946779246,
+      "rtol": 1e-05
+    },
+    "c17_hi": {
+      "kind": "value",
+      "value": 0.2632293615232041,
+      "rtol": 1e-05
+    },
+    "c17_line": {
+      "kind": "value",
+      "value": 21.083578068750114,
+      "rtol": 1e-05
+    },
+    "c17_share": {
+      "kind": "value",
+      "value": 46.807983426998824,
+      "rtol": 1e-05
+    },
+    "s_best_01": {
+      "kind": "value",
+      "value": 37.18154275032714,
+      "rtol": 0.0001
+    },
+    "s_bowl_0": {
+      "kind": "value",
+      "value": 42.25624750824768,
+      "rtol": 0.0001
+    },
+    "s_bowl_01": {
+      "kind": "value",
+      "value": 36.549731818486116,
+      "rtol": 0.0001
+    },
+    "s_keep_01": {
+      "kind": "value",
+      "value": 31.596281101139507,
+      "rtol": 0.0001
+    },
+    "s_expo_01": {
+      "kind": "value",
+      "value": 33.001741090654946,
+      "rtol": 0.0001
+    },
+    "x_X_1200": {
+      "kind": "value",
+      "value": 0.0008438357765864666,
+      "rtol": 0.0001
+    },
+    "x_X_2400": {
+      "kind": "value",
+      "value": 9.216139876489624,
+      "rtol": 1e-05
+    },
+    "x_X_2700": {
+      "kind": "value",
+      "value": 23.621327080245603,
+      "rtol": 1e-05
+    },
+    "x_eta_2400": {
+      "kind": "value",
+      "value": 18.42205869070656,
+      "rtol": 1e-05
+    },
+    "x_eta_2700": {
+      "kind": "value",
+      "value": 33.05503843001939,
+      "rtol": 1e-05
+    },
+    "c13_X_01": {
+      "kind": "value",
+      "value": 5.030462804094859,
+      "rtol": 0.0001
+    },
+    "c13_line_01": {
+      "kind": "value",
+      "value": 11.824022025550429,
+      "rtol": 0.0001
+    },
+    "s_best_X_01": {
+      "kind": "value",
+      "value": 20.266502669578873,
+      "rtol": 0.0001
+    },
+    "v_T": {
+      "kind": "value",
+      "value": 2961.8698395126767,
+      "rtol": 1e-05
+    },
+    "v_X": {
+      "kind": "value",
+      "value": 68.63702742961152,
+      "rtol": 1e-05
+    },
+    "v_eta": {
+      "kind": "value",
+      "value": 50.32961574517307,
+      "rtol": 1e-05
+    },
+    "v_X_bare": {
+      "kind": "value",
+      "value": 80.687190133728,
+      "rtol": 1e-05
+    },
+    "v_eta_bare": {
+      "kind": "value",
+      "value": 59.1656635939375,
+      "rtol": 1e-05
+    },
+    "v_gap_bare": {
+      "kind": "bound",
+      "value": 0.3128098662720049,
+      "max": 0.5,
+      "basis": "chosen",
+      "note": "points; the two numbers without O atoms against the printed 81 and 59 %, half a unit of the last printed digit"
+    },
+    "v_best_eta": {
+      "kind": "value",
+      "value": 50.330652767013916,
+      "rtol": 1e-05
+    },
+    "v_best_eV": {
+      "kind": "value",
+      "value": 3.9779220884341076,
+      "rtol": 1e-05
+    },
+    "x_est_tau_min": {
+      "kind": "value",
+      "value": 10.789495022594892,
+      "rtol": 0.001
+    },
+    "x_est_tau_max": {
+      "kind": "value",
+      "value": 34.52638407230366,
+      "rtol": 0.001
+    },
+    "x_est_us_min": {
+      "kind": "value",
+      "value": 23.17068588256085,
+      "rtol": 0.001
+    },
+    "x_est_us_max": {
+      "kind": "value",
+      "value": 92.6827435302434,
+      "rtol": 0.001
+    }
+  },
+  "quoted": {
+    "c4_eta": [
+      "48"
+    ],
+    "c4_X": [
+      "70"
+    ],
+    "c6_T": [
+      "3060"
+    ],
+    "c6_share_line": [
+      "45"
+    ],
+    "c6_line": [
+      "19"
+    ]
+  },
+  "breaks": {
+    "c1_max_units": [
+      "no O atoms",
+      "energy cost by the recipe of the text"
+    ],
+    "c1_rounds": [
+      "no O atoms"
+    ],
+    "c2_cost_gap": [
+      "no O atoms",
+      "energy cost by the recipe of the text"
+    ],
+    "c2_cost": [
+      "no O atoms",
+      "energy cost by the recipe of the text"
+    ],
+    "c3_width": [
+      "no O atoms"
+    ],
+    "c3_inside": [
+      "no O atoms"
+    ],
+    "c3_lo": [
+      "no O atoms"
+    ],
+    "c3_hi": [
+      "no O atoms"
+    ],
+    "fig2_rms_X": [
+      "no O atoms"
+    ],
+    "fig2_rms_eta": [
+      "no O atoms"
+    ],
+    "fig24_rms": [
+      "no O atoms"
+    ],
+    "c4_eta": [
+      "no O atoms"
+    ],
+    "c4_X": [
+      "no O atoms"
+    ],
+    "c4_gibbs_gap": [
+      "no O atoms"
+    ],
+    "c5_gap": [
+      "no O atoms",
+      "enthalpy of O 5 kJ/mol higher in the second data set"
+    ],
+    "c5_second_set": [
+      "enthalpy of O 5 kJ/mol higher in the second data set"
+    ],
+    "c6_line": [
+      "10 atm instead of 1 atm",
+      "line read at the conversion of the heated share"
+    ],
+    "c6_share_line": [
+      "no O atoms",
+      "10 atm instead of 1 atm",
+      "all gas heated instead of 20 %"
+    ],
+    "c6_gibbs_gap": [
+      "no O atoms"
+    ],
+    "c6_T": [
+      "no O atoms",
+      "10 atm instead of 1 atm",
+      "all gas heated instead of 20 %"
+    ],
+    "c7_below_line": [
+      "line read at the conversion of the heated share"
+    ],
+    "c7_below_ceiling": [
+      "10 atm instead of 1 atm",
+      "ceiling of the example at 20 atm",
+      "example at 47 % efficiency"
+    ],
+    "c9_low": [
+      "no O atoms",
+      "pressure not passed on (1 atm for 0.05 and 10 atm)"
+    ],
+    "c9_high": [
+      "no O atoms",
+      "pressure not passed on (1 atm for 0.05 and 10 atm)"
+    ],
+    "c16_lo": [
+      "no O atoms",
+      "10 atm instead of 1 atm",
+      "example at 40 % efficiency",
+      "example at 47 % efficiency"
+    ],
+    "c16_hi": [
+      "no O atoms",
+      "10 atm instead of 1 atm",
+      "example at 40 % efficiency",
+      "example at 47 % efficiency"
+    ],
+    "c16_margin": [
+      "10 atm instead of 1 atm",
+      "all gas heated instead of 20 %",
+      "example at 47 % efficiency"
+    ],
+    "c17_lo": [
+      "no O atoms"
+    ],
+    "c17_hi": [
+      "no O atoms"
+    ],
+    "c17_line": [
+      "no O atoms"
+    ],
+    "c17_share": [
+      "no O atoms"
+    ],
+    "s_best_01": [
+      "no O atoms"
+    ],
+    "s_bowl_0": [
+      "no O atoms"
+    ],
+    "s_bowl_01": [
+      "no O atoms"
+    ],
+    "s_keep_01": [
+      "no O atoms"
+    ],
+    "x_X_1200": [
+      "10 atm instead of 1 atm"
+    ],
+    "x_X_2400": [
+      "no O atoms",
+      "10 atm instead of 1 atm"
+    ],
+    "x_X_2700": [
+      "no O atoms",
+      "10 atm instead of 1 atm"
+    ],
+    "x_eta_2400": [
+      "no O atoms",
+      "10 atm instead of 1 atm"
+    ],
+    "x_eta_2700": [
+      "no O atoms",
+      "10 atm instead of 1 atm"
+    ],
+    "s_best_X_01": [
+      "no O atoms"
+    ],
+    "v_T": [
+      "no O atoms",
+      "quench of Vermeiren and Bogaerts at 10 atm instead of 100 mbar"
+    ],
+    "v_X": [
+      "no O atoms",
+      "quench of Vermeiren and Bogaerts at 10 atm instead of 100 mbar"
+    ],
+    "v_eta": [
+      "no O atoms",
+      "quench of Vermeiren and Bogaerts at 10 atm instead of 100 mbar"
+    ],
+    "v_X_bare": [
+      "quench of Vermeiren and Bogaerts at 10 atm instead of 100 mbar",
+      "O atoms allowed in the second pair of numbers of that quench (sensitivity)"
+    ],
+    "v_eta_bare": [
+      "quench of Vermeiren and Bogaerts at 10 atm instead of 100 mbar",
+      "O atoms allowed in the second pair of numbers of that quench (sensitivity)"
+    ],
+    "v_gap_bare": [
+      "quench of Vermeiren and Bogaerts at 10 atm instead of 100 mbar",
+      "O atoms allowed in the second pair of numbers of that quench (sensitivity)"
+    ],
+    "v_best_eta": [
+      "no O atoms",
+      "quench of Vermeiren and Bogaerts at 10 atm instead of 100 mbar"
+    ],
+    "v_best_eV": [
+      "no O atoms",
+      "quench of Vermeiren and Bogaerts at 10 atm instead of 100 mbar"
+    ],
+    "c10_super": [
+      "O atoms make no CO in the super-ideal quench"
+    ],
+    "c10_super_value": [
+      "O atoms make no CO in the super-ideal quench"
+    ],
+    "c8_count": [
+      "markers compared with the line",
+      "markers compared with the super-ideal value"
+    ],
+    "c8_kim": [
+      "markers compared with the super-ideal value"
+    ],
+    "c8_sun": [
+      "markers compared with the super-ideal value"
+    ],
+    "c8_super": [
+      "O atoms make no CO in the super-ideal quench"
+    ],
+    "highest_below": [
+      "markers compared with the super-ideal value"
+    ],
+    "lowest_above": [
+      "markers compared with the line",
+      "markers compared with the super-ideal value"
+    ],
+    "c9_atm_45": [
+      "example at 47 % efficiency"
+    ],
+    "c10_atm_60": [
+      "efficiency target 62 %"
+    ],
+    "c11_gap": [
+      "diffusivity 5 % high in pymrm only",
+      "backward Euler",
+      "divergence with nu = 0"
+    ],
+    "c12_order_min": [
+      "backward Euler"
+    ],
+    "c12_order_max": [
+      "backward Euler"
+    ],
+    "c12_roundoff_ratio": [
+      "divergence with nu = 0"
+    ],
+    "c13_eta_001": [
+      "core at the ceiling temperature instead of the arc"
+    ],
+    "c13_eta_01": [
+      "diffusivity 5 % high in pymrm only",
+      "divergence with nu = 0",
+      "core at the ceiling temperature instead of the arc"
+    ],
+    "c13_gap": [
+      "diffusivity 5 % high in pymrm only",
+      "backward Euler",
+      "divergence with nu = 0"
+    ],
+    "c13_best_01": [
+      "diffusivity 5 % high in pymrm only",
+      "backward Euler",
+      "divergence with nu = 0"
+    ],
+    "c14_far_gap": [
+      "divergence with nu = 0",
+      "mean energy of the far end 10 % high"
+    ],
+    "c14_arc": [
+      "divergence with nu = 0",
+      "mean energy of the far end 10 % high"
+    ],
+    "c15_balance": [
+      "divergence with nu = 0"
+    ],
+    "c15_arc": [
+      "divergence with nu = 0"
+    ],
+    "c13_X_01": [
+      "diffusivity 5 % high in pymrm only",
+      "backward Euler",
+      "divergence with nu = 0",
+      "core at the ceiling temperature instead of the arc"
+    ],
+    "c13_line_01": [
+      "diffusivity 5 % high in pymrm only",
+      "backward Euler",
+      "divergence with nu = 0",
+      "core at the ceiling temperature instead of the arc"
+    ],
+    "s_expo_01": [
+      "D as T^1.0 instead of T^0.7"
+    ],
+    "x_est_tau_min": [
+      "thermal conductivity ten times lower"
+    ],
+    "x_est_tau_max": [
+      "thermal conductivity ten times lower"
+    ],
+    "x_est_us_min": [
+      "thermal conductivity ten times lower"
+    ],
+    "x_est_us_max": [
+      "thermal conductivity ten times lower"
+    ]
+  },
+  "rows": {
+    "defined": 23,
+    "recorded": 23
+  }
+}

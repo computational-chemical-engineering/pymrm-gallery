@@ -1,0 +1,41 @@
+dataset_id: nasa-tm4513-gas
+title: Seven-coefficient thermodynamic fits of CO2, CO, O2 and O, 200 to 6000 K
+status: complete
+provenance_tier:
+  tier: 2
+  note: Published coefficient table of evaluated reference data, read from the data file of Cantera 3.2.0, which
+    cites the report; the report itself was not read.
+source:
+  authors:
+  - McBride, B. J.
+  - Gordon, S.
+  - Reno, M. A.
+  year: 1993
+  title: Coefficients for Calculating Thermodynamic and Transport Properties of Individual Species
+  container: NASA TM-4513
+  access: public report; coefficients taken from the Cantera data file
+  licence: US government work; coefficients only
+acquisition:
+  method: table
+  tool: script reading nasa_gas.yaml, sha256 4de6199d65d2d3db782e30573720c723130953707336add59713b02d8667e4db
+  procedure: A script copied the decimal literals of the file; nothing was typed by hand.
+  operator: Claude Opus 5.6 (assisted; plan agent)
+  date: '2026-12-24'
+  estimated_error: none in the copy; the page compares its two data sets
+columns:
+- name: species
+  unit: '-'
+  description: gas species
+- name: T_min_K
+  unit: K
+  description: lower end of the range
+- name: T_max_K
+  unit: K
+  description: upper end of the range
+- name: a1 to a7
+  unit: '-'
+  description: coefficients of cp/R, H/(RT) and S/R as in the header of the file
+- name: source_note
+  unit: '-'
+  description: source code printed with the fit
+redistribution_basis: Factual reference data, US government work; coefficients only.
