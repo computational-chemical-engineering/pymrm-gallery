@@ -15,6 +15,7 @@ import scipy.sparse as sp
 from scipy.interpolate import CubicSpline
 from scipy.linalg import expm
 from scipy.optimize import minimize_scalar
+from scipy.sparse.linalg import spsolve
 from pymrm import (BlockLayout, NumJac, compute_boundary_values, construct_coefficient_matrix, construct_div,
                    construct_grad, newton)
 from pymrm.checks import find_roots, observed_orders
@@ -174,13 +175,15 @@ class Cases:
         Relative rise of the flux from the middle to the end of the heated length.
     drop : array_like
         Added catalyst-side temperature drop, K at a methane flux of 0.05 mol/m2/s.
+    drop_from : array_like
+        Position from the start of the coat, m, where the drop begins; by default it acts everywhere.
     """
 
-    NAMES = ("flow", "q", "f_d", "lewis", "l_bare", "tilt", "drop")
+    NAMES = ("flow", "q", "f_d", "lewis", "l_bare", "tilt", "drop", "drop_from")
 
-    def __init__(self, flow, q, f_d=1.0, lewis=1.0, l_bare=0.05, tilt=0.0, drop=0.0):
+    def __init__(self, flow, q, f_d=1.0, lewis=1.0, l_bare=0.05, tilt=0.0, drop=0.0, drop_from=-np.inf):
         arrays = np.broadcast_arrays(*(np.atleast_1d(np.asarray(v, float))
-                                       for v in (flow, q, f_d, lewis, l_bare, tilt, drop)))
+                                       for v in (flow, q, f_d, lewis, l_bare, tilt, drop, drop_from)))
         for name, a in zip(self.NAMES, arrays):
             setattr(self, name, a.copy())
         self.m = arrays[0].size
@@ -263,8 +266,9 @@ class March:
         return ((c.lewis / c.f_d)[:, None] * conc_d[..., 1]
                 * (v[..., :5] * self.gas.cp(v[..., 5] * 1e3)).sum(-1))
 
-    def _step(self, u, old, q, coated):
-        """Residual and Jacobian of one axial step."""
+    def _step(self, u, old, q, coated, drop=None):
+        """Residual and Jacobian of one axial step; ``drop`` is the catalyst-side drop of each case here."""
+        drop = self.cases.drop if drop is None else drop
         lay, gas, m, nr, dz = self.layout, self.gas, self.cases.m, self.nr, self.dz
         a, n_scale = self.tube.radius, self.RATE
         y_old, g_old = old
@@ -330,12 +334,12 @@ class March:
         # rate rows: equilibrium at the catalyst temperature in the coated part, no reaction before it
         deq_wall, deq_rate = np.zeros((m, 2, 6)), np.zeros((m, 2, 2))
         if coated:
-            t_cat = wall[:, 5] * 1e3 - self.cases.drop * rate[:, 0]
+            t_cat = wall[:, 5] * 1e3 - drop * rate[:, 0]
             res_rate = (np.log(wall[:, :5]) @ NU.T + np.array([2.0, 0.0]) * np.log(gas.p / 1e5) - gas.ln_k(t_cat))
             dk = gas.dln_k(t_cat)
             deq_wall[..., :5] = NU / wall[:, None, :5]
             deq_wall[..., 5] = -dk * 1e3
-            deq_rate[..., 0] = dk * self.cases.drop[:, None]
+            deq_rate[..., 0] = dk * drop[:, None]
         else:
             res_rate = rate.copy()
             deq_rate[:] = np.eye(2)
@@ -384,7 +388,8 @@ class March:
                 low = np.full(lay.size, -np.inf)
                 lay.view(low, "wall")[:, :5] = 0.0
                 bounds = (low, np.full(lay.size, np.inf))
-            sol = newton(self._step, u, args=(old, q, coated), tol=1e-8, maxfev=60, bounds=bounds, stagnation=True)
+            drop = np.where((k + 0.5 - n_bare) * dz >= cs.drop_from, cs.drop, 0.0)
+            sol = newton(self._step, u, args=(old, q, coated, drop), tol=1e-8, maxfev=60, bounds=bounds, stagnation=True)
             if not sol.success:
                 raise RuntimeError(f"step {k}: {sol.message}")
             self.newton_steps += sol.nit
@@ -451,6 +456,26 @@ def graetz_limits():
     weight = np.polynomial.Polynomial([0, 4, 0, -4])  # 2 r u/u_mean
     mean = (profile * weight).integ()(1.0)
     return profile(1.0) - mean, abs(profile(0.0) - profile(1.0))
+
+
+def graetz_errors(cells, plug=False):
+    """Error of the discrete wall-minus-mean value of :func:`graetz_limits`, on the radial operators of :class:`March`.
+
+    Solves ``(1/r) d/dr(r dc/dr) = 2 u/u_mean`` (unit radius, wall value 0, unit wall flux ``dc/dr = 1``) with
+    ``construct_grad`` and ``construct_div`` (``nu = 1``) and returns ``mean wall minus mixed value - 11/24``
+    for each number of cells. ``plug=True`` gives a flat velocity profile (its exact value is 1/4).
+    """
+    out = []
+    for n in cells:
+        r_f = np.linspace(0.0, 1.0, n + 1)
+        grad, _, _ = construct_grad((n, 1), r_f, bc=({"a": 1, "b": 0, "d": 0}, {"a": 0, "b": 1, "d": 1}), axis=0,
+                                    shapes_d=(None, (1, 1)))  # axis: dc/dr = 0; wall: c = 0
+        div = construct_div((n, 1), r_f, nu=1, axis=0)  # nu = 1: cylindrical
+        cum = r_f**2 / 2 if plug else r_f**2 - r_f**4 / 2
+        velocity = np.diff(cum) / (np.diff(r_f**2) / 2)
+        c = spsolve(sp.csc_array(div @ grad), 2 * velocity)
+        out.append(-(np.diff(cum) / cum[-1]) @ c - (1 / 4 if plug else 11 / 24))
+    return np.array(out)
 
 
 def film_gap(gas, tube, flow, x, sherwood=48 / 11):
@@ -528,7 +553,7 @@ def gap_curves(gas, tube, sets, nr=20, dz=5e-3, plug=False, last_cell=False):
         Read the temperature from the last cell instead of the wall (a defect for the break table).
     """
     kw = {k: [] for k in Cases.NAMES}
-    default = dict(f_d=1.0, lewis=1.0, l_bare=0.05, tilt=0.0, drop=0.0)
+    default = dict(f_d=1.0, lewis=1.0, l_bare=0.05, tilt=0.0, drop=0.0, drop_from=-np.inf)
     ends = [0]
     for opt, xs in sets:
         opt = {**default, **opt}
@@ -607,8 +632,10 @@ class Config:
     equal_flux: bool = False  # additivity test at equal heat flux instead of equal conversion
     shift: int = 0  # thermocouple list shifted by this many places
     swap_ladders: bool = False
+    z_run: tuple = (66, 132, 264)  # axial steps actually run for the three levels of the z ladder
     swap_readings: bool = False
     fit_d: bool = True
+    drop_from: float = 0.28  # start of the extra resistance, m from the start of the coat: the end of the full coat
     rival_data: str = "measured"  # or "gas": the gas gaps at 0.4 times the diffusivities
     top: float = 0.0  # added to the measured exit temperatures at 1700 Nml/min, half of it at 1020, K
     eye_factor: float = 1.0  # factor on the approach temperatures read from the thesis
@@ -808,12 +835,52 @@ class Studies:
             part = run.t_wall[-1] - np.array(drops) * run.n1[-1] / March.RATE - gas.t_eq(x)
         return dict(split_change=np.abs(part - part[0]).max(), split_gas=part, split_total=total)
 
+    def residual(self, cfg):
+        """Gas part at the thermocouple with an extra resistance behind the full coat, at the second conversion.
+
+        The tube is 32 cm long (the full coat and 4 cm of residual layer up to the last thermocouple). A
+        catalyst-side drop, uniform from ``cfg.drop_from`` on, is fitted at 1700 and at 340 Nml/min so that the
+        calculated total gap equals the measured one.
+        """
+        gas, meas = self.gas(cfg), self.measured(cfg)
+        x = meas[1700][1, 0]
+        tube = replace(cfg.tube, l_coat=0.32)
+        flows = (1700, 340)
+        target = np.array([np.interp(x, meas[f][:, 0], meas[f][:, 1]) for f in flows])
+
+        def solve(drops):
+            cur, _ = gap_curves(gas, tube, [(dict(flow=f, f_d=cfg.f_d, drop=d, drop_from=cfg.drop_from),
+                                             (0.71, 0.76, 0.82)) for f, d in zip(flows, drops)], nr=12)
+            part = np.array([float(c.gap(x)) for c in cur])
+            flux = np.array([float(c.n1(x)) for c in cur])
+            return part, part + drops * flux / March.RATE, flux
+
+        d0, d1 = np.array([66.0, 20.0]), np.array([76.0, 21.0])  # first trial drops, K
+        miss0 = solve(d0)[1] - target
+        for _ in range(8):
+            part, total, flux = solve(d1)
+            miss1 = total - target
+            if np.abs(miss1).max() < 1e-3:
+                break
+            slope = (miss1 - miss0) / (d1 - d0)
+            d0, miss0, d1 = d1, miss1, d1 - miss1 / slope
+        else:
+            raise RuntimeError("the fit of the extra resistance did not converge")
+        rise = part[0] - part[1]
+        return dict(residual_gas_1700=part[0], residual_gas_340=part[1], residual_rise=rise,
+                    residual_share=rise / (target[0] - target[1]), residual_drop_1700=d1[0],
+                    residual_drop_340=d1[1], residual_flux_1700=flux[0])
+
     def position(self, cfg):
         """The 1700 Nml/min, 85 % point of Fig. 3D against the thermocouples of Fig. 3A."""
         t = self.data["measured"].query("flow_Nml_min == 1700")["T_exit_C"].max()
         w = self.data["wall"]
         read = lambda z: w["T_wall_C"].to_numpy()[np.abs(w["z_cm"] - z).to_numpy().argmin() + cfg.shift]  # noqa: E731
-        return dict(pos_43=abs(t - read(43)), pos_39=t - read(39))
+        la = self.data["line_a"]  # the authors' model, drawn in Fig. 3A; the lines are sampled every 0.5 cm
+        eq = lambda z: la["T_equilibrium_C"].to_numpy()[np.abs(la["z_cm"] - z).to_numpy().argmin() + cfg.shift]  # noqa: E731
+        eq_rise = eq(43) - eq(39)
+        return dict(pos_43=abs(t - read(43)), pos_39=t - read(39), eq_rise_4cm=eq_rise,
+                    behind_gap=t - read(39) - eq_rise, gap_meas_85=self.measured(cfg)[1700][2, 1])
 
     def by_eye(self, cfg):
         """Measured gaps against the approach temperatures read by eye from Fig. 6.2 of the thesis."""
@@ -899,12 +966,20 @@ class Studies:
                 gas, cfg.tube, [(dict(flow=1700, f_d=cfg.f_d), (0.70, 0.7242, 0.75))], nr=nr, dz=length / nz, plug=cfg.plug))
             return float(run.curve(slice(None), cfg.last_cell).gap(x))
 
-        z = observed_orders(lambda n: gap(20, n), (66, 132, 264))
-        r = observed_orders(lambda n: gap(n, 66), (10, 20, 40, 80))
+        z = observed_orders(lambda n: gap(20, dict(zip((66, 132, 264), cfg.z_run))[n]), (66, 132, 264))
+        r = observed_orders(lambda n: gap(n, 66), (10, 20, 40))
         oz, orr = z["orders"][0], r["orders"]
         if cfg.swap_ladders:
-            oz, orr = orr[-1], [oz, oz]
-        return dict(order_z=oz, order_r=orr[0], order_r_fine=orr[1], ladder_z=z["values"], ladder_r=r["values"],
+            oz, orr = orr[-1], [oz]
+        lin = dict(zip((5, 6, 7, 8, 9, 10, 11, 12, 14, 20, 40, 80, 160, 320), graetz_errors(
+            (5, 6, 7, 8, 9, 10, 11, 12, 14, 20, 40, 80, 160, 320), cfg.plug)))
+        h = 1 / np.array(list(lin))
+        expansion = h**2 / 24 - 3 * h**3 / 8 + h**4 / 6 + h**6 / 12
+        return dict(lin_cells=min(lin, key=lambda n: abs(lin[n]) if n <= 20 else np.inf),
+                    lin_order_80=np.log2(lin[40] / lin[80]), lin_order_160=np.log2(lin[80] / lin[160]),
+                    lin_order_320=np.log2(lin[160] / lin[320]), lin_errors=lin,
+                    lin_expansion_gap=np.abs(np.array(list(lin.values())) - expansion).max(),
+                    order_z=oz, order_r=orr[0], ladder_z=z["values"], ladder_r=r["values"],
                     limit_z=float(z["extrapolated"]), grid_error=abs(z["values"][0] / float(z["extrapolated"]) - 1),
                     radial_spread=np.ptp(r["values"]) / r["values"][-1])
 
@@ -922,6 +997,15 @@ class Studies:
         return dict(film_worst=np.abs(four).max(), film_errors=four, film_error_85=err(1700, x3), film_scan=scan,
                     film_scan_worst=max(abs(e[2]) for e in scan),
                     film_rise_61=rise(x1), film_rise_72=rise(x2), film_rise_85=rise(x3))
+
+    def film_limits(self, cfg):
+        """Where the film estimate is off: a longer bare wall on this tube, and a wider tube at 5 bar."""
+        gas, x = self.gas(cfg), self.measured(cfg)[1700][1, 0]
+        gas5 = Gas(self.shomate, self.volumes, pressure=5.0e5, feed=(0.24, 0.72, 0.04, 0.0, 0.0))
+        tube5 = Tube(d_outer=10e-3, wall=0.5e-3, coat=50e-6, l_coat=0.60)
+        cur5, _ = self._once(("film5bar",), lambda: gap_curves(
+            gas5, tube5, [(dict(flow=6000, l_bare=0.10), (0.51, 0.55, 0.59))], nr=12, dz=1e-2))
+        return dict(film_low_5bar=1 - film_gap(gas5, tube5, 6000, 0.55, cfg.sherwood) / float(cur5[0].gap(0.55)))
 
     def sensitivity(self, cfg):
         """Gas part of the rise 340 to 1700 at the second conversion for the other choices of the page."""
@@ -942,7 +1026,20 @@ class Studies:
                 hi, lo = (float(cur[2 * j + k].gap(x)) for k in (0, 1))
                 out.append((name, hi, lo, hi - lo, (hi - lo) / m))
         s = [o[4] for o in out]
-        return dict(sens=out, sens_min=min(s), sens_max=max(s))
+        r = dict(sens=out, sens_min=min(s), sens_max=max(s))
+        bare10 = next(o[1] for o in out if o[0] == "bare heated wall 10 cm")  # its gas gap at 1700 Nml/min
+        r["film_bare10"] = film_gap(gas, cfg.tube, 1700, x, cfg.sherwood) / bare10 - 1
+        low = meas[1700][1, 2] - np.interp(x, meas[340][:, 0], meas[340][:, 3])  # all bars closing the rise
+        combos = (("tilt", "heat flux rising 20 % and D ×0.8", dict(tilt=0.2)),
+                  ("three", "the same and bare heated wall 1 cm", dict(tilt=0.2, l_bare=0.01)))
+        cur, _ = self._once(("combo", cfg.pressure, cfg.tube), lambda: gap_curves(
+            gas, cfg.tube, [(dict(flow=f, f_d=0.8, **o), near) for *_, o in combos for f in (1700, 340)], nr=12))
+        r["combos"] = []
+        for j, (tag, name, _) in enumerate(combos):
+            rise = float(cur[2 * j].gap(x) - cur[2 * j + 1].gap(x))
+            r.update({f"combo_{tag}": rise / m, f"combo_{tag}_bars": rise / low})
+            r["combos"].append((name, rise, rise / m, rise / low))
+        return r
 
 
 def _minimum(fun, lo, hi, n=61):

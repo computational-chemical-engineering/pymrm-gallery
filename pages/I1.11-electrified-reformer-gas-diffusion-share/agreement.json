@@ -5,7 +5,7 @@
     "pymrm": "3.4.1",
     "numpy": "2.5.4",
     "scipy": "1.18.1",
-    "openblas_coretype": "default",
+    "openblas_coretype": "Haswell",
     "threads": "1"
   },
   "metrics": {
@@ -64,6 +64,13 @@
       "min": 2.0,
       "basis": "chosen",
       "note": "without the middle flow, 4 points"
+    },
+    "lin_expansion_gap": {
+      "kind": "bound",
+      "value": 6.794408717830484e-15,
+      "max": 1e-09,
+      "basis": "theory",
+      "note": "discrete wall-minus-mean error against its expansion"
     },
     "split_change": {
       "kind": "bound",
@@ -358,14 +365,9 @@
       "value": 0.9274764850916407,
       "rtol": 0.02
     },
-    "order_r_fine": {
-      "kind": "value",
-      "value": 1.6577917303541132,
-      "rtol": 0.02
-    },
     "radial_spread": {
       "kind": "value",
-      "value": 0.0004909343649700186,
+      "value": 0.0004425765014014653,
       "rtol": 0.01
     },
     "grid_error": {
@@ -403,6 +405,91 @@
       "value": 0.3181077403098724,
       "rtol": 0.001
     },
+    "residual_gas_1700": {
+      "kind": "value",
+      "value": 15.866458471779199,
+      "rtol": 0.001
+    },
+    "residual_gas_340": {
+      "kind": "value",
+      "value": 3.8963371038691594,
+      "rtol": 0.001
+    },
+    "residual_rise": {
+      "kind": "value",
+      "value": 11.97012136791004,
+      "rtol": 0.001
+    },
+    "residual_share": {
+      "kind": "value",
+      "value": 0.16382370786241943,
+      "rtol": 0.001
+    },
+    "eq_rise_4cm": {
+      "kind": "value",
+      "value": 24.17870000000005,
+      "rtol": 0.001
+    },
+    "behind_gap": {
+      "kind": "value",
+      "value": 46.6857,
+      "rtol": 0.001
+    },
+    "gap_meas_85": {
+      "kind": "value",
+      "value": 100.9014450630981,
+      "rtol": 0.001
+    },
+    "combo_tilt": {
+      "kind": "value",
+      "value": 0.4150098788338978,
+      "rtol": 0.001
+    },
+    "combo_tilt_bars": {
+      "kind": "value",
+      "value": 0.48647702845625396,
+      "rtol": 0.001
+    },
+    "combo_three": {
+      "kind": "value",
+      "value": 0.48737877994768375,
+      "rtol": 0.001
+    },
+    "combo_three_bars": {
+      "kind": "value",
+      "value": 0.5713082813059476,
+      "rtol": 0.001
+    },
+    "film_bare10": {
+      "kind": "value",
+      "value": 0.24963243552787562,
+      "rtol": 0.001
+    },
+    "film_low_5bar": {
+      "kind": "value",
+      "value": 0.09729352706806826,
+      "rtol": 0.001
+    },
+    "lin_cells": {
+      "kind": "value",
+      "value": 9.0,
+      "rtol": 0.001
+    },
+    "lin_order_80": {
+      "kind": "value",
+      "value": 1.8080812994334068,
+      "rtol": 0.001
+    },
+    "lin_order_160": {
+      "kind": "value",
+      "value": 1.9121192445263913,
+      "rtol": 0.001
+    },
+    "lin_order_320": {
+      "kind": "value",
+      "value": 1.9578148361609695,
+      "rtol": 0.001
+    },
     "order_r_in_window": {
       "kind": "exact",
       "value": 0,
@@ -421,6 +508,21 @@
     ],
     "share_72_low_d": [
       "34 %"
+    ],
+    "residual_rise": [
+      "12"
+    ],
+    "pos_39": [
+      "71"
+    ],
+    "eq_rise_4cm": [
+      "24"
+    ],
+    "behind_gap": [
+      "47"
+    ],
+    "gap_meas_85": [
+      "101"
     ]
   },
   "breaks": {
@@ -586,14 +688,50 @@
     "sens_max": [
       "exit temperatures 5 K high at 1700 and 2.5 K at 1020 Nml/min"
     ],
-    "split_change": [
-      "split compared at equal heat flux"
+    "film_bare10": [
+      "Sherwood number 3.66 (uniform wall value)"
+    ],
+    "combo_tilt": [
+      "exit temperatures 5 K high at 1700 and 2.5 K at 1020 Nml/min"
+    ],
+    "combo_tilt_bars": [
+      "exit temperatures 5 K high at 1700 and 2.5 K at 1020 Nml/min"
+    ],
+    "combo_three": [
+      "exit temperatures 5 K high at 1700 and 2.5 K at 1020 Nml/min"
+    ],
+    "combo_three_bars": [
+      "exit temperatures 5 K high at 1700 and 2.5 K at 1020 Nml/min"
     ],
     "pos_43": [
       "thermocouple list shifted by one"
     ],
     "pos_39": [
       "thermocouple list shifted by one"
+    ],
+    "eq_rise_4cm": [
+      "thermocouple list shifted by one"
+    ],
+    "behind_gap": [
+      "thermocouple list shifted by one"
+    ],
+    "gap_meas_85": [
+      "exit temperatures 5 K high at 1700 and 2.5 K at 1020 Nml/min"
+    ],
+    "residual_gas_1700": [
+      "chosen: the extra resistance over the whole coat (sensitivity)"
+    ],
+    "residual_gas_340": [
+      "chosen: the extra resistance over the whole coat (sensitivity)"
+    ],
+    "residual_rise": [
+      "chosen: the extra resistance over the whole coat (sensitivity)"
+    ],
+    "residual_share": [
+      "chosen: the extra resistance over the whole coat (sensitivity)"
+    ],
+    "split_change": [
+      "split compared at equal heat flux"
     ],
     "line_centre": [
       "the two readings of the line exchanged",
@@ -624,8 +762,23 @@
     "route_gap": [
       "flat velocity profile in the pymrm route only"
     ],
+    "lin_cells": [
+      "flat velocity profile in the pymrm route only"
+    ],
+    "lin_order_80": [
+      "flat velocity profile in the pymrm route only"
+    ],
+    "lin_order_160": [
+      "flat velocity profile in the pymrm route only"
+    ],
+    "lin_order_320": [
+      "flat velocity profile in the pymrm route only"
+    ],
+    "lin_expansion_gap": [
+      "flat velocity profile in the pymrm route only"
+    ],
     "order_z": [
-      "the two grid ladders exchanged"
+      "finest level of the z ladder run with 198 steps, not 264"
     ],
     "order_r": [
       "flat velocity profile in the pymrm route only",
@@ -635,14 +788,10 @@
     "order_r_in_window": [
       "flat velocity profile in the pymrm route only"
     ],
-    "order_r_fine": [
-      "flat velocity profile in the pymrm route only",
-      "wall temperature read from the last cell",
-      "the two grid ladders exchanged"
-    ],
     "grid_error": [
       "flat velocity profile in the pymrm route only",
-      "wall temperature read from the last cell"
+      "wall temperature read from the last cell",
+      "finest level of the z ladder run with 198 steps, not 264"
     ],
     "radial_spread": [
       "flat velocity profile in the pymrm route only",
@@ -662,10 +811,13 @@
     ],
     "film_rise_85": [
       "Sherwood number 3.66 (uniform wall value)"
+    ],
+    "film_low_5bar": [
+      "Sherwood number 3.66 (uniform wall value)"
     ]
   },
   "rows": {
-    "defined": 15,
-    "recorded": 15
+    "defined": 17,
+    "recorded": 17
   }
 }

@@ -10533,12 +10533,13 @@ models:
 
   - id: I1.11
     slug: electrified-reformer-gas-diffusion-share
-    title: "Electrically heated reformer tube: how much of the exit temperature is gas diffusion?"
+    title: "Electrically heated reformer tube: how much of the exit temperature rise is gas diffusion?"
     description: >
       Wismann and co-workers' laboratory reformer, a thin metal tube heated by its own electrical resistance and coated inside with
       a nickel catalyst. For the same conversion the exit must be hotter at higher flow, in which the authors see the limit set by
       diffusion in the gas. A two-dimensional laminar model without any catalyst kinetics, with the gas at the wall at equilibrium,
-      gives the part of that rise that diffusion in the gas accounts for: about a quarter at 72 % conversion.
+      gives the part of that rise that diffusion in the gas accounts for: about a quarter at 72 % conversion, less if the coat is
+      weak near the exit. Much of the rest seems to arise behind the full coat, where the temperature is measured.
     section: I
     status: planned
     tier: T1
