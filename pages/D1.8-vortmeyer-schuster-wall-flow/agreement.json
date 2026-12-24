@@ -1,0 +1,462 @@
+{
+  "page": "D1.8",
+  "format": 2,
+  "env": {
+    "pymrm": "3.4.1",
+    "numpy": "2.5.4",
+    "scipy": "1.18.1",
+    "openblas_coretype": "Haswell",
+    "threads": "1"
+  },
+  "metrics": {
+    "share_markers_min": {
+      "kind": "value",
+      "value": 0.20047915489266585,
+      "rtol": 0.02
+    },
+    "share_markers_max": {
+      "kind": "value",
+      "value": 0.24776956480517984,
+      "rtol": 0.02
+    },
+    "share_formula_min": {
+      "kind": "value",
+      "value": 0.3332408048444036,
+      "rtol": 0.02
+    },
+    "share_formula_max": {
+      "kind": "value",
+      "value": 0.46521332448080815,
+      "rtol": 0.02
+    },
+    "n1_formula_ratio_min": {
+      "kind": "bound",
+      "value": 1.4609301095313993,
+      "min": 1.3,
+      "basis": "chosen",
+      "note": "threshold set with the planning values known"
+    },
+    "n1_formula_ratio_max": {
+      "kind": "value",
+      "value": 1.9425254197932658,
+      "rtol": 0.02
+    },
+    "v_ratio_min": {
+      "kind": "value",
+      "value": 1.4877542855956427,
+      "rtol": 0.02
+    },
+    "v_ratio_max": {
+      "kind": "value",
+      "value": 1.9949806184327266,
+      "rtol": 0.02
+    },
+    "bed_fluid_ratio_min": {
+      "kind": "value",
+      "value": 1.126462634685314,
+      "rtol": 0.02
+    },
+    "bed_fluid_ratio_max": {
+      "kind": "value",
+      "value": 1.5224127566588028,
+      "rtol": 0.02
+    },
+    "n2_bed_fitted_ratio_min": {
+      "kind": "bound",
+      "value": 0.9711945730494722,
+      "min": 0.8,
+      "basis": "chosen",
+      "note": "threshold set with the planning values known"
+    },
+    "n2_bed_fitted_ratio_max": {
+      "kind": "bound",
+      "value": 1.2203868015608217,
+      "max": 1.25,
+      "basis": "chosen",
+      "note": "threshold set with the planning values known"
+    },
+    "deklerk_fluid_ratio_min": {
+      "kind": "value",
+      "value": 1.3609197492121001,
+      "rtol": 0.02
+    },
+    "deklerk_fluid_ratio_max": {
+      "kind": "value",
+      "value": 1.7423573326374417,
+      "rtol": 0.02
+    },
+    "deklerk_fitted_ratio_min": {
+      "kind": "value",
+      "value": 1.209427508782827,
+      "rtol": 0.02
+    },
+    "deklerk_fitted_ratio_max": {
+      "kind": "value",
+      "value": 1.3888408149126115,
+      "rtol": 0.02
+    },
+    "hold_77_532": {
+      "kind": "value",
+      "value": 1.001337883192313,
+      "rtol": 0.01
+    },
+    "n3_needed_V_min": {
+      "kind": "bound",
+      "value": 13.231816401013832,
+      "min": 8.0,
+      "basis": "chosen",
+      "note": "threshold set with the planning values known"
+    },
+    "needed_V_max": {
+      "kind": "value",
+      "value": 24.239780079655223,
+      "rtol": 0.02
+    },
+    "n3_needed_bed_max": {
+      "kind": "bound",
+      "value": 3.891834622761693,
+      "max": 5.0,
+      "basis": "chosen",
+      "note": "threshold set with the planning values known"
+    },
+    "needed_V_peak_min": {
+      "kind": "value",
+      "value": 1.384493810098509,
+      "rtol": 0.02
+    },
+    "needed_V_peak_max": {
+      "kind": "value",
+      "value": 1.660080632557086,
+      "rtol": 0.02
+    },
+    "section_spread": {
+      "kind": "value",
+      "value": 0.1772314161011889,
+      "rtol": 0.02
+    },
+    "formula_offset_min": {
+      "kind": "value",
+      "value": 1.3633791024378579,
+      "rtol": 0.02
+    },
+    "formula_offset_max": {
+      "kind": "value",
+      "value": 2.3123244704659296,
+      "rtol": 0.02
+    },
+    "bed_error_min": {
+      "kind": "value",
+      "value": 0.788891468270623,
+      "rtol": 0.02
+    },
+    "bed_error_max": {
+      "kind": "value",
+      "value": 1.387406367423296,
+      "rtol": 0.02
+    },
+    "rival_worst": {
+      "kind": "value",
+      "value": 0.10660201892254895,
+      "rtol": 0.02
+    },
+    "low_wall_share_ratio": {
+      "kind": "value",
+      "value": 0.9303532774549093,
+      "rtol": 0.02
+    },
+    "molerus_ratio_max": {
+      "kind": "value",
+      "value": 1.244498973946817,
+      "rtol": 0.02
+    },
+    "fitted_C_min": {
+      "kind": "value",
+      "value": 0.30877576576402144,
+      "rtol": 0.02
+    },
+    "fitted_C_max": {
+      "kind": "value",
+      "value": 0.3325400730461637,
+      "rtol": 0.02
+    },
+    "n4_drawn_gap": {
+      "kind": "bound",
+      "value": 0.007000000000000006,
+      "max": 0.01,
+      "basis": "chosen",
+      "note": "threshold set with the planning values known"
+    },
+    "n4_solved_max": {
+      "kind": "bound",
+      "value": 0.18585227481372116,
+      "max": 0.2,
+      "basis": "chosen",
+      "note": "threshold set with the planning values known"
+    },
+    "solved_z_min": {
+      "kind": "value",
+      "value": 0.1021561521491098,
+      "rtol": 0.02
+    },
+    "n5_order_min": {
+      "kind": "bound",
+      "value": 1.9889262682757975,
+      "min": 1.9,
+      "basis": "theory"
+    },
+    "n5_order_max": {
+      "kind": "bound",
+      "value": 2.0501192309741407,
+      "max": 2.1,
+      "basis": "theory"
+    },
+    "order_noise": {
+      "kind": "bound",
+      "value": 3.539747338837877e-08,
+      "max": 0.01,
+      "basis": "tolerance"
+    },
+    "n5_empty_tube_gap": {
+      "kind": "bound",
+      "value": 1.6601409136285383e-10,
+      "max": 1e-06,
+      "basis": "theory"
+    },
+    "n5_bessel_gap": {
+      "kind": "bound",
+      "value": 7.679308300367893e-10,
+      "max": 1e-06,
+      "basis": "theory"
+    },
+    "fig7c_ratio_min": {
+      "kind": "value",
+      "value": 0.988120132296418,
+      "rtol": 0.02
+    },
+    "fig7c_ratio_max": {
+      "kind": "value",
+      "value": 1.0590157422716995,
+      "rtol": 0.02
+    },
+    "force_balance": {
+      "kind": "bound",
+      "value": 7.318367334672708e-15,
+      "max": 1e-08,
+      "basis": "identity"
+    },
+    "jacobian_gap": {
+      "kind": "bound",
+      "value": 2.2058799052488057e-09,
+      "max": 1e-06,
+      "basis": "tolerance"
+    },
+    "check_values_worst": {
+      "kind": "bound",
+      "value": 0.15034003754132996,
+      "max": 1.0,
+      "basis": "chosen",
+      "note": "threshold set with the planning values known"
+    }
+  },
+  "quoted": {
+    "share_formula_min": [
+      "33 %"
+    ],
+    "share_formula_max": [
+      "47 %"
+    ],
+    "share_markers_min": [
+      "20 %"
+    ],
+    "share_markers_max": [
+      "25 %"
+    ],
+    "n1_formula_ratio_min": [
+      "1.5"
+    ],
+    "n1_formula_ratio_max": [
+      "1.9"
+    ]
+  },
+  "breaks": {
+    "share_markers_min": [
+      "marker rule without the no-slip point"
+    ],
+    "share_markers_max": [
+      "marker rule without the no-slip point"
+    ],
+    "share_formula_min": [
+      "closed formula: coefficient n 20 % low",
+      "closed formula: coefficient n halved"
+    ],
+    "share_formula_max": [
+      "closed formula: coefficient n 20 % low",
+      "closed formula: coefficient n halved"
+    ],
+    "n1_formula_ratio_min": [
+      "closed formula: coefficient n halved"
+    ],
+    "n1_formula_ratio_max": [
+      "closed formula: coefficient n 20 % low",
+      "closed formula: coefficient n halved"
+    ],
+    "v_ratio_min": [
+      "marker rule without the no-slip point",
+      "V's averaged voidage reaches 1 at the wall",
+      "inertial constant 2.5 instead of 1.75"
+    ],
+    "v_ratio_max": [
+      "V's averaged voidage reaches 1 at the wall",
+      "inertial constant 2.5 instead of 1.75"
+    ],
+    "bed_fluid_ratio_min": [
+      "measured voidage replaced by V's averaged one"
+    ],
+    "bed_fluid_ratio_max": [
+      "marker rule without the no-slip point",
+      "measured voidage replaced by V's averaged one"
+    ],
+    "n2_bed_fitted_ratio_min": [
+      "ten times the fitted viscosities"
+    ],
+    "n2_bed_fitted_ratio_max": [
+      "measured voidage replaced by V's averaged one",
+      "viscosity of the fluid instead of the fitted ones",
+      "fitted viscosity 5 instead of 13 at Re_p 532",
+      "inertial constant 2.5 instead of 1.75"
+    ],
+    "deklerk_fluid_ratio_min": [
+      "marker rule without the no-slip point"
+    ],
+    "deklerk_fluid_ratio_max": [
+      "marker rule without the no-slip point",
+      "inertial constant 2.5 instead of 1.75"
+    ],
+    "deklerk_fitted_ratio_min": [
+      "ten times the fitted viscosities",
+      "viscosity of the fluid instead of the fitted ones"
+    ],
+    "deklerk_fitted_ratio_max": [
+      "marker rule without the no-slip point",
+      "ten times the fitted viscosities",
+      "viscosity of the fluid instead of the fitted ones",
+      "fitted viscosity 5 instead of 13 at Re_p 532",
+      "inertial constant 2.5 instead of 1.75"
+    ],
+    "hold_77_532": [
+      "ten times the fitted viscosities",
+      "viscosity of the fluid instead of the fitted ones",
+      "fitted viscosity 5 instead of 13 at Re_p 532",
+      "inertial constant 2.5 instead of 1.75"
+    ],
+    "section_spread": [
+      "marker rule without the no-slip point"
+    ],
+    "formula_offset_min": [
+      "closed formula: coefficient n 20 % low",
+      "marker rule without the no-slip point",
+      "marker offset 0.08 instead of 0.04"
+    ],
+    "formula_offset_max": [
+      "closed formula: coefficient n 20 % low",
+      "marker rule without the no-slip point",
+      "marker offset 0.08 instead of 0.04"
+    ],
+    "bed_error_min": [
+      "viscosity of the fluid instead of the fitted ones",
+      "reading error of the voidage 0.06 instead of 0.03"
+    ],
+    "bed_error_max": [
+      "marker rule without the no-slip point",
+      "viscosity of the fluid instead of the fitted ones",
+      "reading error of the voidage 0.06 instead of 0.03"
+    ],
+    "rival_worst": [
+      "marker rule without the no-slip point",
+      "viscosity of the fluid instead of the fitted ones",
+      "exponential with V's decay instead of the steep one"
+    ],
+    "low_wall_share_ratio": [
+      "viscosity of the fluid instead of the fitted ones",
+      "wall voidage 0.6 instead of 0.8"
+    ],
+    "molerus_ratio_max": [
+      "marker rule without the no-slip point",
+      "viscosity of the fluid instead of the fitted ones"
+    ],
+    "fig7c_ratio_min": [
+      "measured voidage replaced by V's averaged one",
+      "inertial constant 2.5 instead of 1.75"
+    ],
+    "fig7c_ratio_max": [
+      "measured voidage replaced by V's averaged one",
+      "inertial constant 2.5 instead of 1.75"
+    ],
+    "n3_needed_V_min": [
+      "voidage curves exchanged",
+      "needed viscosities in a tube 4 d_p wide instead of 9.3"
+    ],
+    "needed_V_max": [
+      "voidage curves exchanged",
+      "V's averaged voidage reaches 1 at the wall",
+      "needed viscosities in a tube 4 d_p wide instead of 9.3"
+    ],
+    "n3_needed_bed_max": [
+      "voidage curves exchanged"
+    ],
+    "needed_V_peak_min": [
+      "voidage curves exchanged",
+      "V's averaged voidage reaches 1 at the wall",
+      "needed viscosities in a tube 4 d_p wide instead of 9.3"
+    ],
+    "needed_V_peak_max": [
+      "voidage curves exchanged",
+      "V's averaged voidage reaches 1 at the wall",
+      "needed viscosities in a tube 4 d_p wide instead of 9.3"
+    ],
+    "fitted_C_min": [
+      "C fitted with decay 3 instead of 2"
+    ],
+    "fitted_C_max": [
+      "C fitted with decay 3 instead of 2"
+    ],
+    "n4_drawn_gap": [
+      "distances of Fig. 8 divided by 9 mm instead of 8 mm"
+    ],
+    "n4_solved_max": [
+      "V's averaged voidage reaches 1 at the wall"
+    ],
+    "solved_z_min": [
+      "V's averaged voidage reaches 1 at the wall",
+      "inertial constant 2.5 instead of 1.75"
+    ],
+    "check_values_worst": [
+      "inertial constant 1.76 instead of 1.75"
+    ],
+    "n5_order_min": [
+      "voidage read at the cell face"
+    ],
+    "n5_order_max": [
+      "ladder refined by 2.3 per level but taken as 2"
+    ],
+    "order_noise": [
+      "results kept in single precision"
+    ],
+    "n5_empty_tube_gap": [
+      "slab instead of a tube (nu 0)"
+    ],
+    "n5_bessel_gap": [
+      "slab instead of a tube (nu 0)"
+    ],
+    "jacobian_gap": [
+      "Jacobian of the quadratic drag without its factor 2"
+    ],
+    "force_balance": [
+      "force balance: drag with 1.76, solution with 1.75"
+    ]
+  },
+  "rows": {
+    "defined": 24,
+    "recorded": 24
+  }
+}
