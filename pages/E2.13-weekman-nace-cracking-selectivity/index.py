@@ -17,7 +17,7 @@
 # %% [markdown]
 # ---
 # title: "Weekman and Nace (1970): the gasoline a fixed bed collects depends on the activity left late in the run"
-# description: "Three-lump cracking of gas oil over a decaying catalyst: one gasoline curve holds for moving, fluid and instantaneous fixed beds, and at 50 wt% conversion the product a fixed bed collects over a run lies below it by an amount that depends on the decay law."
+# description: "Three-lump cracking of gas oil over a decaying catalyst: moving, fluid and fixed beds give the same gasoline yield at equal conversion, for a fixed bed at one instant only; what a fixed bed collects over a run depends also on how much activity the catalyst keeps late in the run."
 # categories: [sec:E, struct:S2, tier:T0, data:tier4]
 # date: 2026-12-24
 # ---
@@ -95,9 +95,10 @@ def say(text, **v):
 # a fixed bed.
 #
 # The paper's central result is that a plot of gasoline against conversion does not show any of this. If both
-# reactions lose activity at the same rate, one curve holds for "any vapor-phase, plug flow, reactor system"
-# (p. 402). For a fixed bed the paper limits it to the instantaneous selectivity, "that is, prior to any
-# time averaging" (p. 402). It gives the time-averaged *conversion* of a fixed bed (Table 2), because products of
+# reactions lose activity at the same rate, one curve "holds for moving beds (or riser crackers) and fluid beds
+# as well as for the instantaneous selectivity of fixed bed reactors (that is, prior to any time averaging)"
+# (p. 402). The summary of the paper (p. 404) says that the selectivity of the three beds "will be identical" and
+# does not repeat that limit. It gives the time-averaged *conversion* of a fixed bed (Table 2), because products of
 # screening tests "are allowed to accumulate over the course of reaction" (p. 399). It prints no formula, number
 # or curve for the time-averaged *gasoline yield*, and refers to an earlier paper, its ref. 17, for the
 # selectivity of fixed beds "in more detail" (p. 399). That paper was not read for this page.
@@ -174,10 +175,10 @@ print(f"power law:   K0 {C0.P0}, K1 {C0.P1}, K2 {C0.P2}, n {C0.n}; r1 = {C0.rp[0
 # %% [markdown]
 # ## The data
 #
-# The paper has no table of runs. Its measured points, all from a moving bed, are only in Figs. 2 to 6. Five sets of points are digitised (tier 4):
+# The paper has no table of runs. Its measured points, all from a moving bed, are only in Figs. 2 to 6. Four sets of points are digitised (tier 4):
 #
 # - **Fig. 4**, conversion against $S$: 19 runs at 1.3, 2.4, 5 and 10 min. This is the main set.
-# - **Fig. 2**, the same runs in reciprocal coordinates; **Fig. 3**, the apparent rate constant at nine short residence times, with one
+# - **Fig. 2**, the same runs in reciprocal coordinates; **Fig. 3**, the apparent rate constant, nine readings at residence times from 0.93 to 5.1 min, with one
 #   run at 0.93 min that Figs. 2 and 4 lack. Both serve as a repeat reading, not as new evidence.
 # - **Fig. 5**, gasoline yield against $S$, 16 readings.
 #
@@ -230,12 +231,14 @@ print(f"{len(CHECK)} of {len(_tab)} check values reproduced, each within its rto
 # ### The message
 
 # %%
-say("**Weekman and Nace show that at equal conversion a moving bed, a fluid bed and a fixed bed at one instant give the same "
-    "gasoline yield; what a fixed bed collects over a run also depends on the activity left late in "
-    "it.** At 50 wt% collected conversion in 10 min the curve gives <<curve_exp:.0%>> % gasoline, exponential decay <<h_exp:.0%>> % and power-law "
-    "decay <<h_powr:.0%>> % by weight (same rate ratios; the exponential case needs <<h_exp_S:.2f>> 1/h, a space velocity below the paper's range). "
-    "Moving-bed conversions read from Fig. 4 give a mean rate constant of about <<c16_fig4:.1f>> 1/h between 5 and 10 min, against <<c16_exp:.2f>> "
-    "(exponential) and <<c16_pow:.2f>> (power law). The model assumes plug flow and equal, time-only decay; the page does not settle what a real fixed bed collects.")
+say("**In the cracking model of Weekman and Nace (1970), moving, fluid and fixed beds give the same gasoline yield at equal conversion of gas oil, "
+    "for a fixed bed at one instant only; what a fixed bed collects over a run depends also on how much activity the catalyst keeps late in the run.** "
+    "For a run of 10 min that converts half of the gas oil, this page computes <<h_exp:.0%>> wt% gasoline if the activity falls exponentially and "
+    "<<h_powr:.0%>> wt% if it falls as a power of time (same ratios of the rate constants), against <<curve_exp:.0%>> wt% at one instant. "
+    "The paper's moving-bed conversions favour a catalyst that keeps some activity after 5 min, as with the power law; the paper also reports that "
+    "exponential decay matched fixed-bed data of earlier work, which were not read for this page. "
+    "The model assumes plug flow of the vapour and one loss of activity, with time alone, for both cracking steps in every bed. "
+    "The <<h_exp:.0%>> wt% needs a space velocity below that of the paper's runs and, at the start of the run, a conversion above any they measured.")
 
 # %% [markdown]
 # ### R1. The equations as used
@@ -246,8 +249,9 @@ say("**Eq. 17.** With $y_1/r_2$ the curve redraws the four curves of Fig. 7 with
     "$r_1 - r_2$ = <<z:.3f>> instead of zero.\n\n"
     "**The maximum of the curve:** <<c2_y2_exp:.2%>> wt% at a conversion of <<c2_eps_exp:.2%>> wt% with the exponential fit, <<c2_y2_pow:.2%>> wt% at "
     "<<c2_eps_pow:.2%>> wt% with the power-law fit. The runs stop short of it, as the paper says (pp. 402 and 403).\n\n"
-    "**Two more entries read as misprints or shorthand.** Table 4, fluid bed, has $K_0$ under the root where Eq. 21 with Table 2 (d) gives $K_1$, as in "
-    "the other two rows. Table 1, fixed bed with power-law decay, has no $\\theta$; the page follows Table 2 (f), which has it.",
+    "**One more misprint and one shorthand.** Table 4, fluid bed, has $K_0$ under the root where Eq. 21 with Table 2 (d) gives $K_1$, as in "
+    "the other two rows. Table 1, fixed bed with power-law decay, has $t_c^n$ without $\\theta$, as Table 2 (e) has: the value at the end of the run. "
+    "The average in Table 2 (f), which the page follows, has $\\theta$.",
     z=float(M.gasoline(1.0, C0.re, True)))
 
 # %% [markdown]
@@ -271,19 +275,31 @@ rows = "\n".join(f"| {m:g} | {100 * B[f'half_exp_{m:g}'][0]:.2f} | {B[f'half_exp
                  f"{B[f'half_powr_{m:g}'][1]:.2f} | {100 * B[f'half_pow_{m:g}'][0]:.2f} |" for m in M.RUNS)
 say("| run, min | exponential, wt% | its $S$, 1/h | power law, wt% | its $S$, 1/h | power law with its own $r_1, r_2$, wt% |\n|---|---|---|---|---|---|\n" + rows
     + "\n\nOn the curve itself 50 wt% conversion gives <<curve_exp:.2%>> wt% (<<curve_pow:.2%>> with the ratios of the power-law fit).")
-say("**Of these four runs the two laws part clearly only in the longest.** At 1.25 and 2.5 min the exponential law gives more, at 5 min the two are within one point, and at 10 min the "
+say("**At the printed constants and 50 wt% conversion the two laws part clearly only in the longest of these four runs.** At 1.25 and 2.5 min the exponential law gives more, at 5 min the two are within one point, and at 10 min the "
     "power law gives <<c6_gap:.1%>> points more. With each law's own ratios, the gap at 10 min is at least <<c6_corners:.1%>> points over all 256 combinations of the "
     "half-unit rounding corners of the eight printed constants (exponential <<a:.1%>> to <<b:.1%>>, power law <<p:.1%>> to <<q:.1%>> wt%). "
     "With $K_2/K_0$ = 0.05 or 0.10 instead of the fitted 0.074 the two laws collect <<r2low_exp:.1%>> and <<r2low_pow:.1%>> wt%, or <<r2high_exp:.1%>> and <<r2high_pow:.1%>> wt%.\n\n"
     "**The collected product does not lie below the curve at every conversion.** It does so from 50 wt% up to a collected conversion of <<above_min:.1%>> to <<above_max:.1%>> wt%, depending on the law and the run; "
     "nearer to full conversion it lies above.",
     a=B["corner_exp"][0], b=B["corner_exp"][1], p=B["corner_pow"][0], q=B["corner_pow"][1])
+say("At <<e:.0%>> wt% conversion, with the ratios of the exponential fit, the power law collects <<gap85_5:.1%>> points more than the exponential law "
+    "in a run of 5 min and <<g:.1%>> points less in a run of 1.25 min.", e=C0.eps_high, g=-B["gap85_1.25"])
+say("**Inside the paper's space velocities** (1.5 to 10 1/h, Fig. 6). At <<S:g>> 1/h, the lowest of them, the exponential law converts <<s15_eps:.1%>> wt% "
+    "of the gas oil in a run of 10 min. At that conversion it collects <<s15_exp:.1%>> wt% gasoline and the power law <<s15_pow:.1%>> wt% (ratios of the exponential fit).",
+    S=C0.S_low)
+say("**The low yield of the exponential law uses the curve beyond the measured conversions.** In the 10 min run at 50 wt% collected conversion the bed starts "
+    "at <<start_eps:.0%>> wt% conversion and stays above <<e:.0%>> wt% for <<t_above:.1f>> min; <<e:.0%>> wt% is about the highest measured (Fig. 6, read from "
+    "the figure; the highest in Fig. 4 is <<eps_meas_max:.0%>> wt%).", e=C0.eps_ref)
 say("**The power law gives the same yield for every run length by construction.** It has no time scale: $t_c$ and $S$ enter only as $t_c^{-n}/S$. "
-    "This rests on its infinite rate at zero age, which no point covers: the shortest measured residence times are 0.93 min (Fig. 3) and 1.3 min (Fig. 4). "
+    "This rests on its infinite rate at zero age, which no point resolves: the shortest measured residence times are 0.93 min (Fig. 3) and 1.3 min (Fig. 4). "
     "The first minute can be replaced, below, and the 10 min result changes little.")
 say("**A small residual activity closes much of the gap.** The exponential law with an activity that falls to 1, 2 or 4 % instead of zero collects <<res1_half:.1%>>, <<res2_half:.1%>> "
     "and <<res4_half:.1%>> wt% at 50 wt% conversion in 10 min, against <<h_exp:.1%>>. The 2 % case raises the mean activity that a moving bed sees at 10 min by only "
     "<<m:.0%>> %.", m=B["res2_mean"] - 1)
+say("**Exchanging only the activity after <<s:g>> min** moves most of the gap (10 min run, 50 wt% conversion, ratios of the exponential fit, each case with its own $S$). "
+    "The exponential law up to <<s:g>> min and the power law after it collect <<swap_exp_pow:.1%>> wt%, against <<h_exp:.1%>> for the exponential law throughout. "
+    "The power law up to <<s:g>> min and the exponential law after it collect <<swap_pow_exp:.1%>> wt%, against <<h_powr:.1%>> for the power law throughout.",
+    s=60 * C0.swap_age)
 
 # %%
 fig, ax = plt.subplots(1, 2, figsize=(10.5, 4.2))
@@ -318,7 +334,7 @@ say("- With the exponential law the best yield falls from <<c4_1.25:.1%>> wt% fo
     "standard deviation for gasoline, at a run of <<loss15_min:.2f>> min. With the power law it is <<c5_pow:.1%>> wt%, or <<best_same_r_10:.1%>> wt% with the ratios of the exponential fit. "
     "The two printed fits cross at <<cross_min:.2f>> min.\n"
     "- **Several of these space velocities lie below the 1.5 to 10 1/h of the paper's runs:** for the exponential law those at 5 and 10 min, for the power law those from 2.5 min on.\n"
-    "- Table 4 gives a space velocity for the maximum gasoline yield. Its fixed-bed row combines Eq. 21 with the *instantaneous* conversion at the end of the run, so it is not meant for the collected product: "
+    "- Table 4 gives a space velocity for the maximum gasoline yield. Its fixed-bed row combines Eq. 21 with the *instantaneous* conversion at the end of the run, which the paper does not point out. It does not give the best collected product: "
     "there the exponential law collects <<c8_fixed_5:.2f>> and <<c8_fixed_10:.2f>> of its best yield at 5 and 10 min.\n"
     "- The moving-bed row uses the mean activity over the run. Used for the collected product, each law with its own mean activity, it reaches between <<c8_moving_min:.3f>> and 1 of the best yield over the four run lengths. "
     "With the exponential formula in a bed that follows the power law it is between <<c8_other_min:.3f>> and <<c8_other_max:.3f>>.")
@@ -354,7 +370,7 @@ say("**Scores of the two printed laws** (standard deviation of the conversion in
     "The paper reports ±2.2 % conversion for the exponential law (p. 401), and the two readings give values between 2.0 and 2.4 %. It says that the power-law fit was \"even slightly better\" (p. 402). "
     "In the readings used here its standard deviation in conversion is about half. The ratio stays above 1 with any one of the four residence times left out (lowest <<c9_left:.2f>>, over both figures). "
     "On the nine readings of Fig. 3 the relative rms deviations are <<fig3_exp:.1%>> % and <<fig3_pow:.1%>> %.")
-say("**The gasoline points do not separate the laws.** On Fig. 5 the printed constants give <<sd5_exp:.2%>> and <<sd5_pow:.2%>> wt%, a ratio of <<c17:.2f>> (the paper: ±1.5 wt% for the exponential law, p. 402). "
+say("**At the printed constants the gasoline points do not separate the laws.** On Fig. 5 the printed constants give <<sd5_exp:.2%>> and <<sd5_pow:.2%>> wt%, a ratio of <<c17:.2f>> (the paper: ±1.5 wt% for the exponential law, p. 402). "
     "With all four constants of each law refitted to Figs. 4 and 5 together, the rms ratio in gasoline is <<joint_ratio:.2f>>, again in favour of the power law.")
 rows = "\n".join(f"| {q} | {100 * a[2]:.2f} | {100 * a[3]:.1f} | {100 * b[2]:.2f} | {100 * b[3]:.1f} | {a[4]:.2f}, {b[4]:.2f} |"
                  for q, a, b in zip(C0.rivals, B["rivals"][:len(C0.rivals)], B["rivals"][len(C0.rivals):]))
@@ -463,6 +479,8 @@ SPEC = {
     "c16_dist4": V(1e-3), "c16_dist2": V(1e-3), "c16_exp": V(1e-6), "c16_pow": V(1e-6),
     "c17": BD(min=0.8, max=1.25, note="sd ratio on the DIGITISED gasoline points of Fig. 5; " + KNOWN),
     "sd5_exp": V(1e-4), "sd5_pow": V(1e-4), "joint_ratio": V(1e-3),
+    **{k: V(1e-6) for k in ("s15_eps", "s15_exp", "s15_pow", "swap_exp_pow", "swap_pow_exp", "y_half_powr_5")},
+    "gap85_1.25": V(1e-4), "gap85_5": V(1e-4), "start_eps": V(), "t_above": V(), "eps_meas_max": V(1e-4),
     "table2b_gap": BD("theory", max=1e-9, note="quadrature against the printed closed form"),
 }
 
@@ -476,6 +494,8 @@ def derive(R):
                 D[f"best_S_{k}_{m:g}"] = R[f"best_{k}_{m:g}"][0]
         if f"half_exp_{m:g}" in R:
             D[f"y_half_exp_{m:g}"] = R[f"half_exp_{m:g}"][0]
+    if "half_powr_5" in R:
+        D["y_half_powr_5"] = R["half_powr_5"][0]
     if "half_pow_10" in R:
         D["y_half_pow"] = R["half_pow_10"][0]
         for k in ("exp", "pow"):
@@ -494,12 +514,13 @@ ROWS = [  # (label, configuration, studies rerun)
     ("alpha = 40 1/h", replace(C0, alpha=40.0), ("best", "cross", "half", "residual", "equal_S", "points")),
     ("alpha = 60 1/h", replace(C0, alpha=60.0), ("points", "equal_S")),
     ("n = 0.6", replace(C0, n=0.6), ("best", "half", "early", "moving", "points")),
-    ("no run time in the power law of the fixed bed (Table 1 as printed)", replace(C0, theta=False), ("best", "half")),
+    ("power law of the fixed bed kept at its end-of-run value (Table 1 as printed)", replace(C0, theta=False), ("best", "half")),
     ("K2/K0 varied to 0.06 and 0.09 instead of 0.05 and 0.10", replace(C0, r2_other=(0.06, 0.09)), ("half",)),
     ("exponential law in both fixed beds", replace(C0, second_law="exp"), ("half", "equal_S")),
     ("Table 4: moving-bed row used for the fixed bed", replace(C0, rule="moving"), ("best",)),
     ("Table 4: fixed-bed row tried as the rule for the collected product", replace(C0, moving_rule="fixed"), ("best",)),
     ("points replaced by the exponential law", replace(C0, points="exp"), ("points",)),
+    ("points replaced by first-order cracking in gas oil (competing reading)", replace(C0, points="first"), ("points",)),
     ("second-order laws scored with t_c in minutes", replace(C0, minutes=True), ("points",)),
     ("only the exponential law refitted as a rival", replace(C0, rivals=("exponential",)), ("rivals",)),
     ("uniform pymrm grid", replace(C0, stretch=1), ("beds",)),
@@ -547,7 +568,8 @@ print(f"run time (here {time.time() - T_START:.1f} s; " + ", ".join(f"{k} {v:.1f
 #   You supply $K(t)$, the two ratios and the run length. For a law with a jump or a kink, pass its age in `kinks`.
 # - **Before you use a fitted decay law for a run,** look at the activity it leaves late in the run, not only at its fit to mean conversions. `activity_between` takes it from moving-bed runs at several residence times.
 # - **Unequal decay:** `solve_beds(law, r, S, tc, n, "collected", law2)` with `law2` the law of gasoline cracking, scaled so that `law2` equals `law` at equal decay. Solve on two grids and extrapolate; the scheme is first order.
-# - **A first guess for the space velocity** of the largest collected yield is the one that brings a moving bed with the same residence time to the maximum of the curve (R4). It is a rule of thumb, tested for the cases shown there and one more decay law.
+# - **The space velocity of the largest collected yield** comes from `best`. The moving-bed formula of Table 4 is only
+#   a first guess, tested for the cases shown in R4 alone.
 # - **Related pages:** `B2.3` (what one run hides about the class of deactivation), `B2.2` (coke profiles along a fixed bed), `C2.14` (catalyst of mixed ages in a fluidised bed), `C2.8` (thermal cracking in plug flow), `E2.1` and `E2.7` (hydrodynamic models of
 #   fluidised beds and risers, which this page leaves out).
 

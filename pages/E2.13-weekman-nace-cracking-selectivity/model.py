@@ -326,6 +326,8 @@ def activity_between(D, tc_err=0.04):
     ``t_c S eps/(1 - eps)`` is the integral of K over the ages 0 to t_c for any decay law, so the
     difference of two residence times is the integral between them. Returns rows
     (t_a, t_b, mean K, scatter, effect of a relative error ``tc_err`` in each t_c), ages in h.
+    An error in a t_c moves both its integral and the length of the interval, so the mean K over
+    (t_a, t_b) changes by ``tc_err * t_i (k_i - K) / (t_b - t_a)``, with k_i the mean K from 0 to t_i.
     """
     ts = np.unique(D[:, 0])
     k = D[:, 1] * D[:, 2] / (1 - D[:, 2])
@@ -333,8 +335,10 @@ def activity_between(D, tc_err=0.04):
     se = np.r_[0, [t * k[D[:, 0] == t].std(ddof=1) / np.sqrt((D[:, 0] == t).sum()) for t in ts]]
     ts = np.r_[0, ts]
     d = np.diff(ts)
-    return np.c_[ts[:-1], ts[1:], np.diff(I) / d, np.hypot(se[1:], se[:-1]) / d,
-                 tc_err * np.hypot(I[1:], I[:-1]) / d]
+    mean = np.diff(I) / d
+    k0 = np.r_[0, I[1:] / ts[1:]]
+    return np.c_[ts[:-1], ts[1:], mean, np.hypot(se[1:], se[:-1]) / d,
+                 tc_err * np.hypot(ts[1:] * (k0[1:] - mean), ts[:-1] * (k0[:-1] - mean)) / d]
 
 
 # ---------------------------------------------------------------- studies, with one field per defect
@@ -368,6 +372,10 @@ class Config:
     curve_decay: float = 1.0       # the same ratio in the test of the common curve
     alpha_quad: float = 1.0        # factor on alpha in the quadrature of Table 2 (b) only
     residuals: tuple = (0.01, 0.02, 0.04)
+    S_low: float = 1.5             # 1/h, lowest space velocity of the paper's runs (Fig. 6)
+    eps_high: float = 0.85         # second collected conversion at which the two laws are compared
+    eps_ref: float = 0.72          # conversion, about the highest measured one in Fig. 6
+    swap_age: float = 5 / 60       # h, age from which the two laws are exchanged
     r2_other: tuple = (0.05, 0.10)  # K2/K0 on both sides of the fitted 0.074, with K1/K0 as fitted
     early: tuple = (0.93, 1.3)     # min, the shortest measured residence times (Figs. 3 and 4)
 
@@ -402,6 +410,10 @@ def points(c, data):
     f4, f2, f5 = (data[k].to_numpy(float) for k in ("fig4", "fig2", "fig5"))
     P = {"4": np.c_[f4[:, 0] / 60, f4[:, 1:]], "2": np.c_[f2[:, 0] / 60, 1 / f2[:, 1], 1 - 1 / f2[:, 2]],
          "5": np.c_[f5[:, 0] / 60, f5[:, 1:]]}
+    if c.points == "first":    # conversions of a first-order-in-gas-oil fit with exponential decay
+        for k in ("4", "2"):
+            law = refit("exponential", P[k], order=1)["law"]
+            P[k][:, 2] = conversion(law, P[k], order=1)
     if c.points == "exp":
         for k in P:
             e = conversion(c.exp, P[k])
@@ -475,6 +487,20 @@ def study_half(c, data):
     out["h_exp"], out["h_exp_S"] = out["half_exp_10"]
     out["h_powr"], out["h_powr_S"] = out["half_powr_10"]
     out["c6_gap"] = out["h_powr"] - out["h_exp"]
+    out["s15_eps"], out["s15_exp"] = collected(c.exp, c.re, c.S_low, 1 / 6)
+    L2 = c.exp if c.second_law == "exp" else c.fixed_pow(1 / 6)
+    out["s15_pow"] = at_conversion(L2, c.re, 1 / 6, out["s15_eps"])[0]
+    for m in (1.25, 5):
+        Lm = c.exp if c.second_law == "exp" else c.fixed_pow(m / 60)
+        out[f"gap85_{m:g}"] = (at_conversion(Lm, c.re, m / 60, c.eps_high)[0]
+                               - at_conversion(c.exp, c.re, m / 60, c.eps_high)[0])
+    A0 = c.K0 / out["h_exp_S"]                        # fresh catalyst in the 10 min run
+    out["start_eps"] = A0 / (1 + A0)
+    out["t_above"] = float(60 * np.log(A0 * (1 - c.eps_ref) / c.eps_ref) / c.alpha)    # minutes above eps_ref
+    s = c.swap_age
+    for k, a, b in (("exp_pow", c.exp, c.fixed_pow(1 / 6)), ("pow_exp", c.fixed_pow(1 / 6), c.exp)):
+        law = Decay(lambda t, a=a, b=b: np.where(t < s, a.rate(t), b.rate(t)), kinks=(s,))    # a up to s, b after
+        out[f"swap_{k}"] = at_conversion(law, c.re, 1 / 6)[0]
     out["below_curve_min"] = min(out["curve_exp"] - out[f"half_{k}_{m:g}"][0] for k in ("exp", "powr") for m in RUNS)
     tc = 1 / 6
     e = [at_conversion(exponential(q[0], q[3]), (q[1] / q[0], q[2] / q[0]), tc)[0]
@@ -514,7 +540,7 @@ def study_residual(c, data):
 
 
 def study_early(c, data):
-    """The first minute of the power law, which no point covers, replaced in two ways."""
+    """The first minute of the power law, which no point resolves, replaced in two ways."""
     out = {"early": []}
     for t0, kind in product(c.early, ("capped", "same integral")):
         L = first_minutes(c.pow, t0 / 60, kind)
@@ -582,6 +608,7 @@ def study_points(c, data):
     for t, L in (("exp", c.exp), ("pow", c.pow)):
         out[f"c16_{t}"] = float((L.integral(1 / 6) - L.integral(1 / 12)) * 12)
     out["n_runs"] = len(P["4"])
+    out["eps_meas_max"] = float(P["4"][:, 2].max())
     return out
 
 

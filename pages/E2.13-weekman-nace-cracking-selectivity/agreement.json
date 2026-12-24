@@ -595,12 +595,12 @@
     },
     "c16_dist4": {
       "kind": "value",
-      "value": 2.375199740271461,
+      "value": 3.031857581827319,
       "rtol": 0.001
     },
     "c16_dist2": {
       "kind": "value",
-      "value": 2.7459436489439053,
+      "value": 3.637241723712547,
       "rtol": 0.001
     },
     "c16_exp": {
@@ -635,6 +635,61 @@
       "kind": "value",
       "value": 1.3885370371414896,
       "rtol": 0.001
+    },
+    "s15_eps": {
+      "kind": "value",
+      "value": 0.39018347552534216,
+      "rtol": 1e-06
+    },
+    "s15_exp": {
+      "kind": "value",
+      "value": 0.24488003678239711,
+      "rtol": 1e-06
+    },
+    "s15_pow": {
+      "kind": "value",
+      "value": 0.28854096291831005,
+      "rtol": 1e-06
+    },
+    "swap_exp_pow": {
+      "kind": "value",
+      "value": 0.3454804037112851,
+      "rtol": 1e-06
+    },
+    "swap_pow_exp": {
+      "kind": "value",
+      "value": 0.3002858096096299,
+      "rtol": 1e-06
+    },
+    "y_half_powr_5": {
+      "kind": "value",
+      "value": 0.35930807520459196,
+      "rtol": 1e-06
+    },
+    "gap85_1.25": {
+      "kind": "value",
+      "value": -0.040467812927216906,
+      "rtol": 0.0001
+    },
+    "gap85_5": {
+      "kind": "value",
+      "value": 0.08276018683018244,
+      "rtol": 0.0001
+    },
+    "start_eps": {
+      "kind": "value",
+      "value": 0.972302729437861,
+      "rtol": 1e-05
+    },
+    "t_above": {
+      "kind": "value",
+      "value": 3.6728876690761965,
+      "rtol": 1e-05
+    },
+    "eps_meas_max": {
+      "kind": "value",
+      "value": 0.7056,
+      "rtol": 0.0001
     },
     "table2b_gap": {
       "kind": "bound",
@@ -702,32 +757,32 @@
     "best_S_pow_1.25": [
       "K2 = 2.0 and 0.0221 instead of 1.7 and 0.0188",
       "n = 0.6",
-      "no run time in the power law of the fixed bed (Table 1 as printed)"
+      "power law of the fixed bed kept at its end-of-run value (Table 1 as printed)"
     ],
     "best_S_pow_2.5": [
       "K2 = 2.0 and 0.0221 instead of 1.7 and 0.0188",
       "n = 0.6",
-      "no run time in the power law of the fixed bed (Table 1 as printed)"
+      "power law of the fixed bed kept at its end-of-run value (Table 1 as printed)"
     ],
     "best_S_pow_5": [
       "K2 = 2.0 and 0.0221 instead of 1.7 and 0.0188",
       "n = 0.6",
-      "no run time in the power law of the fixed bed (Table 1 as printed)"
+      "power law of the fixed bed kept at its end-of-run value (Table 1 as printed)"
     ],
     "best_S_pow_10": [
       "K2 = 2.0 and 0.0221 instead of 1.7 and 0.0188",
       "n = 0.6",
-      "no run time in the power law of the fixed bed (Table 1 as printed)"
+      "power law of the fixed bed kept at its end-of-run value (Table 1 as printed)"
     ],
     "c5_pow": [
       "K2 = 2.0 and 0.0221 instead of 1.7 and 0.0188",
       "n = 0.6",
-      "no run time in the power law of the fixed bed (Table 1 as printed)"
+      "power law of the fixed bed kept at its end-of-run value (Table 1 as printed)"
     ],
     "best_same_r_10": [
       "K2 = 2.0 and 0.0221 instead of 1.7 and 0.0188",
       "n = 0.6",
-      "no run time in the power law of the fixed bed (Table 1 as printed)"
+      "power law of the fixed bed kept at its end-of-run value (Table 1 as printed)"
     ],
     "cross_min": [
       "K2 = 2.0 and 0.0221 instead of 1.7 and 0.0188",
@@ -753,12 +808,12 @@
     "h_powr": [
       "K2 = 2.0 and 0.0221 instead of 1.7 and 0.0188",
       "n = 0.6",
-      "no run time in the power law of the fixed bed (Table 1 as printed)",
+      "power law of the fixed bed kept at its end-of-run value (Table 1 as printed)",
       "exponential law in both fixed beds"
     ],
     "h_powr_S": [
       "n = 0.6",
-      "no run time in the power law of the fixed bed (Table 1 as printed)",
+      "power law of the fixed bed kept at its end-of-run value (Table 1 as printed)",
       "exponential law in both fixed beds"
     ],
     "y_half_exp_1.25": [
@@ -776,13 +831,13 @@
     "y_half_pow": [
       "K2 = 2.0 and 0.0221 instead of 1.7 and 0.0188",
       "n = 0.6",
-      "no run time in the power law of the fixed bed (Table 1 as printed)",
+      "power law of the fixed bed kept at its end-of-run value (Table 1 as printed)",
       "exponential law in both fixed beds"
     ],
     "below_curve_min": [
       "K2 = 2.0 and 0.0221 instead of 1.7 and 0.0188",
       "alpha = 40 1/h",
-      "no run time in the power law of the fixed bed (Table 1 as printed)"
+      "power law of the fixed bed kept at its end-of-run value (Table 1 as printed)"
     ],
     "above_min": [
       "K2 = 2.0 and 0.0221 instead of 1.7 and 0.0188"
@@ -796,7 +851,7 @@
     ],
     "r2low_pow": [
       "n = 0.6",
-      "no run time in the power law of the fixed bed (Table 1 as printed)",
+      "power law of the fixed bed kept at its end-of-run value (Table 1 as printed)",
       "K2/K0 varied to 0.06 and 0.09 instead of 0.05 and 0.10",
       "exponential law in both fixed beds"
     ],
@@ -806,7 +861,7 @@
     ],
     "r2high_pow": [
       "n = 0.6",
-      "no run time in the power law of the fixed bed (Table 1 as printed)",
+      "power law of the fixed bed kept at its end-of-run value (Table 1 as printed)",
       "K2/K0 varied to 0.06 and 0.09 instead of 0.05 and 0.10",
       "exponential law in both fixed beds"
     ],
@@ -827,13 +882,13 @@
     "corner_pow_min": [
       "K2 = 2.0 and 0.0221 instead of 1.7 and 0.0188",
       "n = 0.6",
-      "no run time in the power law of the fixed bed (Table 1 as printed)",
+      "power law of the fixed bed kept at its end-of-run value (Table 1 as printed)",
       "exponential law in both fixed beds"
     ],
     "corner_pow_max": [
       "K2 = 2.0 and 0.0221 instead of 1.7 and 0.0188",
       "n = 0.6",
-      "no run time in the power law of the fixed bed (Table 1 as printed)",
+      "power law of the fixed bed kept at its end-of-run value (Table 1 as printed)",
       "exponential law in both fixed beds"
     ],
     "res1_half": [
@@ -914,39 +969,44 @@
     "c8_moving_min": [
       "K2 = 2.0 and 0.0221 instead of 1.7 and 0.0188",
       "n = 0.6",
-      "no run time in the power law of the fixed bed (Table 1 as printed)",
+      "power law of the fixed bed kept at its end-of-run value (Table 1 as printed)",
       "Table 4: fixed-bed row tried as the rule for the collected product"
     ],
     "c8_other_min": [
       "K2 = 2.0 and 0.0221 instead of 1.7 and 0.0188",
       "alpha = 40 1/h",
       "n = 0.6",
-      "no run time in the power law of the fixed bed (Table 1 as printed)",
+      "power law of the fixed bed kept at its end-of-run value (Table 1 as printed)",
       "Table 4: fixed-bed row tried as the rule for the collected product"
     ],
     "c8_other_max": [
       "K2 = 2.0 and 0.0221 instead of 1.7 and 0.0188",
       "alpha = 40 1/h",
       "n = 0.6",
-      "no run time in the power law of the fixed bed (Table 1 as printed)",
+      "power law of the fixed bed kept at its end-of-run value (Table 1 as printed)",
       "Table 4: fixed-bed row tried as the rule for the collected product"
     ],
     "c9_printed4": [
       "n = 0.6",
-      "points replaced by the exponential law"
+      "points replaced by the exponential law",
+      "points replaced by first-order cracking in gas oil (competing reading)"
     ],
     "c9_printed2": [
       "n = 0.6",
-      "points replaced by the exponential law"
+      "points replaced by the exponential law",
+      "points replaced by first-order cracking in gas oil (competing reading)"
     ],
     "c9_refit4": [
-      "points replaced by the exponential law"
+      "points replaced by the exponential law",
+      "points replaced by first-order cracking in gas oil (competing reading)"
     ],
     "c9_refit2": [
-      "points replaced by the exponential law"
+      "points replaced by the exponential law",
+      "points replaced by first-order cracking in gas oil (competing reading)"
     ],
     "c9_left": [
-      "points replaced by the exponential law"
+      "points replaced by the exponential law",
+      "points replaced by first-order cracking in gas oil (competing reading)"
     ],
     "fig3_exp": [
       "alpha = 40 1/h",
@@ -960,48 +1020,60 @@
     "sd4_exp": [
       "alpha = 40 1/h",
       "alpha = 60 1/h",
-      "points replaced by the exponential law"
+      "points replaced by the exponential law",
+      "points replaced by first-order cracking in gas oil (competing reading)"
     ],
     "sd2_exp": [
       "alpha = 40 1/h",
       "alpha = 60 1/h",
-      "points replaced by the exponential law"
+      "points replaced by the exponential law",
+      "points replaced by first-order cracking in gas oil (competing reading)"
     ],
     "sd4_pow": [
       "n = 0.6",
-      "points replaced by the exponential law"
+      "points replaced by the exponential law",
+      "points replaced by first-order cracking in gas oil (competing reading)"
     ],
     "sd2_pow": [
       "n = 0.6",
-      "points replaced by the exponential law"
+      "points replaced by the exponential law",
+      "points replaced by first-order cracking in gas oil (competing reading)"
     ],
     "c12_exp4": [
+      "points replaced by first-order cracking in gas oil (competing reading)",
       "second-order laws scored with t_c in minutes"
     ],
     "c12_exp2": [
+      "points replaced by first-order cracking in gas oil (competing reading)",
       "second-order laws scored with t_c in minutes"
     ],
     "c12_pow4": [
+      "points replaced by first-order cracking in gas oil (competing reading)",
       "second-order laws scored with t_c in minutes"
     ],
     "c12_pow2": [
+      "points replaced by first-order cracking in gas oil (competing reading)",
       "second-order laws scored with t_c in minutes"
     ],
     "c16_fig4": [
-      "points replaced by the exponential law"
+      "points replaced by the exponential law",
+      "points replaced by first-order cracking in gas oil (competing reading)"
     ],
     "c16_fig2": [
-      "points replaced by the exponential law"
+      "points replaced by the exponential law",
+      "points replaced by first-order cracking in gas oil (competing reading)"
     ],
     "c16_dist4": [
       "alpha = 40 1/h",
       "alpha = 60 1/h",
-      "points replaced by the exponential law"
+      "points replaced by the exponential law",
+      "points replaced by first-order cracking in gas oil (competing reading)"
     ],
     "c16_dist2": [
       "alpha = 40 1/h",
       "alpha = 60 1/h",
-      "points replaced by the exponential law"
+      "points replaced by the exponential law",
+      "points replaced by first-order cracking in gas oil (competing reading)"
     ],
     "c16_exp": [
       "alpha = 40 1/h",
@@ -1028,7 +1100,64 @@
       "points replaced by the exponential law"
     ],
     "joint_ratio": [
-      "points replaced by the exponential law"
+      "points replaced by the exponential law",
+      "points replaced by first-order cracking in gas oil (competing reading)"
+    ],
+    "s15_eps": [
+      "alpha = 40 1/h"
+    ],
+    "s15_exp": [
+      "K2 = 2.0 and 0.0221 instead of 1.7 and 0.0188",
+      "alpha = 40 1/h"
+    ],
+    "s15_pow": [
+      "K2 = 2.0 and 0.0221 instead of 1.7 and 0.0188",
+      "alpha = 40 1/h",
+      "n = 0.6",
+      "power law of the fixed bed kept at its end-of-run value (Table 1 as printed)",
+      "exponential law in both fixed beds"
+    ],
+    "swap_exp_pow": [
+      "K2 = 2.0 and 0.0221 instead of 1.7 and 0.0188",
+      "alpha = 40 1/h",
+      "n = 0.6",
+      "power law of the fixed bed kept at its end-of-run value (Table 1 as printed)"
+    ],
+    "swap_pow_exp": [
+      "K2 = 2.0 and 0.0221 instead of 1.7 and 0.0188",
+      "alpha = 40 1/h",
+      "n = 0.6",
+      "power law of the fixed bed kept at its end-of-run value (Table 1 as printed)"
+    ],
+    "y_half_powr_5": [
+      "K2 = 2.0 and 0.0221 instead of 1.7 and 0.0188",
+      "n = 0.6",
+      "power law of the fixed bed kept at its end-of-run value (Table 1 as printed)",
+      "exponential law in both fixed beds"
+    ],
+    "gap85_1.25": [
+      "K2 = 2.0 and 0.0221 instead of 1.7 and 0.0188",
+      "alpha = 40 1/h",
+      "n = 0.6",
+      "power law of the fixed bed kept at its end-of-run value (Table 1 as printed)",
+      "exponential law in both fixed beds"
+    ],
+    "gap85_5": [
+      "K2 = 2.0 and 0.0221 instead of 1.7 and 0.0188",
+      "alpha = 40 1/h",
+      "n = 0.6",
+      "power law of the fixed bed kept at its end-of-run value (Table 1 as printed)",
+      "exponential law in both fixed beds"
+    ],
+    "start_eps": [
+      "alpha = 40 1/h"
+    ],
+    "t_above": [
+      "alpha = 40 1/h"
+    ],
+    "eps_meas_max": [
+      "points replaced by the exponential law",
+      "points replaced by first-order cracking in gas oil (competing reading)"
     ],
     "equal_S_more": [
       "alpha = 60 1/h",
@@ -1097,7 +1226,7 @@
     ]
   },
   "rows": {
-    "defined": 21,
-    "recorded": 21
+    "defined": 22,
+    "recorded": 22
   }
 }

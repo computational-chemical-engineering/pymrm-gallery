@@ -107,7 +107,7 @@ the original papers could only sketch with a handful of points.
 | E2.10 | Membrane-assisted fluidised bed | Deshmukh, van Sint Annaland & Kuipers (TU/e) | S7+H | T2 | **P1** |
 | E2.11 | Spouted bed | Mathur & Epstein | S7 | T2 | P3 |
 | E2.12 | Fluidised bed FT / MTO / polyolefin | Various | S7 | T2 | P2 |
-| E2.13 | FCC riser: Weekman-Nace and ten-lump kinetics | Weekman & Nace, *AIChE Journal* 16 (1970) | S2+S1+S7 | T0 | P1 |
+| E2.13 | Weekman-Nace three-lump cracking: gasoline collected by a fixed bed under two decay laws | Weekman & Nace, *AIChE Journal* 16 (1970) | S2 | T0 | P1 |
 | E2.14 | Calcium-looping CFB carbonator | Alonso et al., *Chemical Engineering Science* 64 (2009) | S7+S11 | T2 | P2 |
 | E2.15 | Sorption-enhanced SMR in a bubbling fluidised bed | Johnsen et al., *Chemical Engineering Science* 61 (2006) | S7+S1 | T2 | P3 |
 
