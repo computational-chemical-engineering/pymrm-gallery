@@ -10481,12 +10481,12 @@ models:
     related: [C2.1, I1.2, I1.3, D2.6]
   - id: I1.30
     slug: steam-rinse-co2-peak
-    title: "The steam rinse of a sorption-enhanced shift column: steam uptake sets the height of the CO2 peak"
+    title: "The steam rinse of a sorption-enhanced shift column: steam uptake adds more to the CO2 peak than displacement does"
     description: >
       Boon, Cobden, van Dijk and van Sint Annaland's 2015 column model for sorption-enhanced water-gas shift on
       potassium-promoted hydrotalcite, for the steam-rinse step of their Case 1. In the rinse a CO2 peak runs ahead of the
       steam. Equilibrium theory and a pymrm column with variable flow separate two causes: the uptake of steam, which leaves
-      the gas richer in CO2, and the lower CO2 loading in the presence of steam. The first sets most of the height of the
+      the gas richer in CO2, and the lower CO2 loading in the presence of steam. With the page's isotherm constants the first adds more to the height of the
       peak; the amount of CO2 in the peak does not tell them apart. The cycle itself is not simulated.
     section: I
     status: planned
@@ -10496,7 +10496,7 @@ models:
     phases: [gas-solid]
     predicts:
       - the CO2 fraction behind the hydrogen front of the steam rinse, in closed form and from the column model
-      - the share of the CO2 peak that remains when steam no longer lowers the CO2 loading, and when no steam is taken up
+      - the share of the height of the CO2 peak that remains when steam no longer lowers the CO2 loading, and when no steam is taken up
       - CO2 fraction and loadings along the bed during the rinse, against the paper's drawn profiles
       - how the height of the peak and the two shares depend on axial dispersion
     pymrm_api: [ConvFluxTVD, construct_div, construct_grad, NumJac, BlockLayout, newton, check_jacobian, find_roots]

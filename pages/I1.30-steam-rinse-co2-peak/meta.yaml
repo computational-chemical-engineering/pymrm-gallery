@@ -2,7 +2,7 @@
 # models.yaml is canonical; this file must not contradict it.
 id: I1.30
 slug: steam-rinse-co2-peak
-title: "The steam rinse of a sorption-enhanced shift column: steam uptake sets the height of the CO2 peak"
+title: "The steam rinse of a sorption-enhanced shift column: steam uptake adds more to the CO2 peak than displacement does"
 section: I
 status: planned
 tier: T3
@@ -37,18 +37,19 @@ reference_read_from:
     size of the axial dispersion. Yang (1987), cited by the 2015 paper for the roll-up effect, was not read.
 
 pymrm_min_version: "3.4.1"
-runtime_seconds: 104
+runtime_seconds: 141
 datasets:
   - boon-2015-fig2-isotherm.csv
   - boon-2015-fig5-adsorption-rinse.csv
   - boon-2015-fig9-kldf.csv
   - check_values.csv
+  - corner_table.csv
 
 validation:
   - "63 of the 67 check values, computed without pymrm and without the page's code, agree within their rtol before the first result; 12 of them are column peaks from central differences and another time integrator"
   - "the column brought to local equilibrium against the closed form, in four variants (one misses its window, and the page says so)"
   - "the order in time of backward Euler from three levels, and the peak on three grids"
-  - "the balances of CO2 and steam in every run on a uniform bed"
+  - "the balances of CO2 and steam in the 24 runs of the split"
   - "each claim has a break row that moves it"
 
 adds: >
@@ -63,6 +64,6 @@ agreement: >
 
 caveats: >
   The figures are curves of the authors' model, not measurements. Critical data, D_p and D_z are not printed: the first are
-  general knowledge, D_p is read from Fig. 9, D_z is fitted to Fig. 5d-f at both times, and it trades off with D_p. The
+  general knowledge, D_p is read from Fig. 9, D_z is a compromise fit to Fig. 5d-f at both times, and it trades off with D_p. The
   variants are diagnostics, not thermodynamic models. The statement is about the height of the peak, not about the amount
-  of CO2 in it. One rinse step at constant pressure and temperature; no shift reaction and no cycle.
+  of CO2 in it, and at some corners of the 90 % intervals of the isotherm constants the order of the two causes reverses. One rinse step at constant pressure and temperature; no shift reaction and no cycle.

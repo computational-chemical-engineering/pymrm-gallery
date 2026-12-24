@@ -16,27 +16,31 @@
 
 # %% [markdown]
 # ---
-# title: "The steam rinse of a sorption-enhanced shift column: steam uptake sets the height of the CO2 peak"
-# description: "During the steam rinse of a pressure-swing column for CO2 capture a CO2 peak runs ahead of the steam. In the column model of Boon et al. (2015) most of its height comes from the uptake of steam, and less from steam lowering the CO2 loading; the amount of CO2 in the peak does not separate the two."
+# title: "The steam rinse of a sorption-enhanced shift column: steam uptake adds more to the CO2 peak than displacement does"
+# description: "During the steam rinse of a pressure-swing column for CO2 capture a CO2 peak runs ahead of the steam. In the column model of Boon et al. (2015) with the page's isotherm constants the uptake of steam adds more to its height than steam lowering the CO2 loading does; the amount of CO2 in the peak does not separate the two."
 # categories: [sec:I, struct:S4, struct:S5, struct:S7, tier:T3, data:tier6, phase:gas-solid]
 # date: 2026-12-24
 # ---
 #
-# # The steam rinse of a sorption-enhanced shift column: steam uptake sets the height of the CO2 peak
+# # The steam rinse of a sorption-enhanced shift column: steam uptake adds more to the CO2 peak than displacement does
 #
 # **Catalog ID:** `I1.30` · **Structures:** `S4` (transient column), `S5` (sharp fronts), `S7` (gas and sorbent coupled) · **Tier:** T3
 #
-# **Before a pressure-swing column gives up its captured CO2, a rinse with steam pushes the remaining syngas out, and a peak of CO2 runs ahead of the steam;
-# to predict that peak, a column model needs the property of the sorbent that makes it. In the model of Boon et al. (2015), at 24 bar, 400 °C and 0.06 mol of steam per mol of carbon fed, most of the
-# height of this peak comes from the uptake of steam, which leaves the gas richer in CO2, and less from steam lowering the CO2 loading.
-# At local equilibrium without dispersion the CO2 fraction rises from 0.251 <!-- claim: drawn_y_plateau --> to 0.353 <!-- claim: front_full -->; uptake alone gives
-# 81 % <!-- claim: share_uptake --> of that rise and displacement alone 20 % <!-- claim: share_displacement --> (69 % <!-- claim: uptake_interval_min --> to
-# 99.3 % <!-- claim: uptake_interval_max --> and 3 % <!-- claim: displacement_interval_min --> to 32 % <!-- claim: displacement_interval_max --> over the 90 % intervals of the isotherm constants).
-# With an axial dispersion that brings the model close to the paper's profiles, uptake alone gives 74 % <!-- claim: height_uptake_70 --> of the height and displacement alone
-# 41 % <!-- claim: height_displacement_70 -->, and the extra amount of CO2 in the peak does not separate them (72 % <!-- claim: extra_uptake_70 --> against 79 % <!-- claim: extra_displacement_70 -->).**
+# **Before a pressure-swing column gives up its captured CO2, a rinse with steam pushes the remaining syngas out, and a peak of CO2 runs ahead of the steam.
+# Boon et al. (2015) put this peak down to the roll-up effect, in which a stronger adsorbate, here steam, displaces a weaker one, here CO2.
+# In their model (Case 1, 24 bar, 400 °C) the uptake of the steam itself adds more to the height of the peak, because gas that loses steam is left richer in CO2.
+# In a column with an axial dispersion fitted to the paper's curves, the peak keeps 74 % <!-- claim: height_uptake_70 --> of its height when steam is taken up but does not lower
+# the CO2 loading, and 41 % <!-- claim: height_displacement_70 --> when it lowers the loading but is not taken up; the two overlap, and they do not hold for the amount of CO2 in the peak;
+# with the constants at the ends of their 90 % intervals the order can reverse (59 % <!-- claim: corner_height_uptake --> against 69 % <!-- claim: corner_height_displacement --> in the worst combination).
+# A column model of this rinse with the central constants that leaves out the uptake of steam misses more than half of the height.**
 #
 # "Displacement" is steam lowering the CO2 loading, the cause that the paper names. Both causes are real. In the dispersed column their shares add up to
-# more than 100 % because each still acts on a front that the other has changed; without dispersion they add up to nearly 100 %.
+# more than 100 %, probably because the rinse is too short for a flat zone behind the front, so that each cause still acts on a front that the other has changed; without dispersion they add up to nearly 100 %.
+#
+# **At equilibrium.** Without dispersion the CO2 fraction would rise from 0.251 <!-- claim: drawn_y_plateau --> (read from Fig. 5d) to 0.353 <!-- claim: front_full --> (computed); uptake alone gives
+# 81 % <!-- claim: share_uptake --> of that rise and displacement alone 20 % <!-- claim: share_displacement --> (69 % <!-- claim: uptake_interval_min --> to
+# 99.3 % <!-- claim: uptake_interval_max --> and 3 % <!-- claim: displacement_interval_min --> to 32 % <!-- claim: displacement_interval_max --> over the 90 % intervals of the isotherm constants).
+# Case 1 does not reach this level: the peak drawn in Fig. 5d is 0.287 <!-- claim: drawn_peak -->.
 
 # %%
 # Bootstrap: the pymrm this page was checked with, and the gallery files it was
@@ -101,8 +105,10 @@ def say(text, **v):
 # CO2 adsorbed" (p. 223), and on p. 225 they write that "CO2 is partially desorbed and displaced, exhibiting a small roll-up effect".
 #
 # Steam does two things to the CO2 in the gas. It lowers the CO2 loading a little (displacement). It is also taken up itself, in large amounts, and what is removed
-# from the gas leaves the rest richer in CO2. The paper has a run without steam adsorption, but there "($q_{H_2O} = 0$, $A_{H_2O} = 0$)" (p. 225), so both
-# effects are switched off together. This page switches them off one at a time.
+# from the gas leaves the rest richer in CO2. The paper has a run without steam adsorption,
+# "($q_{H_2O} = 0$, $A_{H_2O} = 0$)" (p. 225). It was made to assess the effect of the rinse, and the paper concludes from it that steam adsorption makes the rinse more efficient;
+# it was not made to explain the peak, and it switches both effects off together. The paper does note that "a significant amount of steam is adsorbed" (p. 224) and that CO2
+# adsorption "is only slightly affected by the steam partial pressure" (p. 221). This page switches the two effects off one at a time.
 
 # %% [markdown]
 # ## The published model
@@ -131,7 +137,8 @@ def say(text, **v):
 # The sum condition gives $G$, which falls where steam is taken up. The particle balance is the paper's when $dq_i/dt = (\partial q_i/\partial c_i)\,dc_i/dt$; the page keeps the whole $dq_i/dt$,
 # so that both sorbates are conserved.
 #
-# **The gas behind the hydrogen front (worked out on this page; not in the two papers).** H2, CO and the inert gases are not adsorbed and none enters with the steam. At local equilibrium without
+# **The gas behind the hydrogen front (worked out on this page; not in the two papers).** Ruthven (1984, pp. 231-232) treats two adsorbed gases with a changing velocity for small changes;
+# the balance here is over the whole front. H2, CO and the inert gases are not adsorbed and none enters with the steam. At local equilibrium without
 # dispersion they leave behind one front, and the gas behind it holds CO2 and steam only. That front moves with the gas ahead, at $G_P/[(\epsilon_b + (1-\epsilon_b)\epsilon_p)c_t]$. The balances of CO2 (1) and steam (2) over it give
 #
 # $$\frac{y_{1}}{1-y_{1}} = \frac{q_1(y_1) - q_{1,P}}{q_2(y_1) - q_{2,P}},$$
@@ -156,7 +163,7 @@ def say(text, **v):
 # the isotherms drawn in Fig. 2 of 2015, and prints the results with the printed digits beside them. The critical data in Eqs. 7 and 8 are general knowledge (CO2 7.374 MPa, 304.12 K; H2O 22.064 MPa, 647.14 K): the two papers name them in
 # their nomenclature without values.
 #
-# **Not printed, CHOSEN by the page:** one $D_p$ of 6.5e-7 m²/s for all gases, from the $k_{LDF}$ of Fig. 9; $D_z$ = 7e-4 m²/s, fitted to Fig. 5d-f (R3), which says nothing about what the authors used; no film resistance ($c_{int}$ is the bed gas);
+# **Not printed, CHOSEN by the page:** one $D_p$ of 6.5e-7 m²/s for all gases, from the $k_{LDF}$ of Fig. 9; $D_z$ = 7e-4 m²/s, a compromise fit to Fig. 5d-f at 194 and 233 s (R3), which says nothing about what the authors used; no film resistance ($c_{int}$ is the bed gas);
 # steam in the bed gas equal to steam in the particle at the drawn start; two start states ahead of the rinse. The closed form starts from the plateau of Fig. 5 at 156 s. The runs on a uniform bed start from the
 # composition of the check table, the feed shifted with an equilibrium constant of 7.2, which differs from the drawn plateau by at most 0.0011 in either mole fraction.
 #
@@ -175,19 +182,30 @@ for n_, a_, b_, c_ in zip(M.NAMES, M.PRINTED, M.INTERVAL, M.PAGE):
 # %% [markdown]
 # ## The data
 #
-# Three figures of the 2015 paper, read from the vector paths of the PDF (tier 6). **All are curves of the authors' model, not measurements**: agreement tests the page's reconstruction, not nature. Of Fig. 5 the first drawn vertex of each curve (the inlet cell)
+# Three figures of the 2015 paper, read from the vector paths of the PDF (tier 6). **All are curves of the authors' model, not measurements**: agreement shows that the page rebuilds the authors' model, not that the model is right.
+# The isotherm constants were fitted to Fig. 2, $D_p$ is taken from Fig. 9 and $D_z$ was fitted to Fig. 5d-f; the comparison with Fig. 5e in R1 uses constants fitted to Fig. 2 alone and needs neither $D_p$ nor $D_z$. Of Fig. 5 the first drawn vertex of each curve (the inlet cell)
 # is missing and is not extrapolated to. The check values were computed by other scripts, without pymrm and without the page's code.
 #
 # **What the page leaves out.** Fig. 7a and b (p. 226) draw the gas composition at the end of the rinse with and without steam adsorption, as stacked areas in a bitmap. The CO2 peak is visible in 7a and not in 7b, where the paper switches both causes off;
 # that agrees with the zero rise found here for that case, and the figure is not scored. Fig. 5g-l, Figs. 8 and 10
 # to 13 and Table 5 belong to later steps or to the whole cycle. Of Fig. 9 the depressurisation and purge symbols are not used. The measured loadings in Figs. 2 to 6 of the 2014 paper are not used; their scatter is what the 90 % intervals express.
+#
+# Figs. 7 and 8 of that 2014 paper are not used either, and they limit what the split says about the real sorbent. In a measured counter-current steam rinse (Fig. 8a, p. 413)
+# about 1.2 mol of dry gas had left the column at the end of the rinse, where the authors' model gives about 0.2 mol (both read from the figure). For the slower desorption of CO2
+# in their model they name a difference in the amount of CO2 adsorbed and pressure dynamics of the test unit as possible reasons. In Fig. 7 (p. 412), breakthrough runs, steam frees
+# traces of CO2 that the model curves do not show, which they take as an indication of interaction between high-pressure steam and small amounts of adsorbed CO2. Eqs. 4 and 5 have
+# no such interaction on the surface sites. The shares on this page are those of the model.
 
 # %%
 DATA = {"fig2": load_data("boon-2015-fig2-isotherm.csv", page=PAGE), "fig5": load_data("boon-2015-fig5-adsorption-rinse.csv", page=PAGE),
-        "fig9": load_data("boon-2015-fig9-kldf.csv", page=PAGE)}
-for f in ("boon-2015-fig2-isotherm.csv", "boon-2015-fig5-adsorption-rinse.csv", "boon-2015-fig9-kldf.csv", "check_values.csv"):
+        "fig9": load_data("boon-2015-fig9-kldf.csv", page=PAGE),
+        "corners": load_data("corner_table.csv", page=PAGE)}
+for f in ("boon-2015-fig2-isotherm.csv", "boon-2015-fig5-adsorption-rinse.csv", "boon-2015-fig9-kldf.csv", "check_values.csv", "corner_table.csv"):
     print(cite_data(load_meta(f, page=PAGE)))
-print({k: len(v) for k, v in DATA.items()}, "points")
+print({k: len(v) for k, v in DATA.items()}, "rows")
+FEED = M.study_feed(C0, DATA)
+say("**The feed of one column.** Table 4 is headed \"for a single train of 9 columns\" (p. 223), and two columns adsorb at a time. Fig. 5a and b support the reading as one column: they show <<a:.1f>> kmol/m² of CO2 stored during "
+    "the adsorption step, against <<b:.1f>> kmol/m² of carbon fed if one column takes the whole feed.", a=FEED["co2_stored"], b=FEED["carbon_fed"])
 
 # %% [markdown]
 # ## PyMRM implementation
@@ -211,6 +229,11 @@ TIMES["closed form"] = time.time() - _t
 _t = time.time()
 B.update(M.run(C0, ("split", "time", "grid"), DATA))
 TIMES["uniform bed"] = time.time() - _t
+_t = time.time()
+B.update(M.run(C0, ("corner_column", "corner_table", "ratio", "roots"), DATA))
+B.update(FEED)
+TIMES["corner, ratio"] = time.time() - _t
+assert abs(B["corner_height_uptake"] - B["table_worst_uptake"]) < 1e-5 and abs(B["corner_height_displacement"] - B["table_worst_displacement"]) < 1e-5
 JAC = M.RinseColumn(C0, M.isotherm(C0), 1.6, 60, C0.D_z).jacobian_error()
 assert JAC < 1e-4
 print(f"check_jacobian on a smooth state that varies in every cell: largest relative mismatch below 1e-4 (here {JAC:.1e})")
@@ -310,7 +333,8 @@ say("**Why uptake matters so much here.** Over the front the molar flow doubles 
     g=B["flow_ratio"], qa=B["q1_ahead"], qb=B["q1_behind"], wa=B["q2_ahead"], wb=B["q2_behind"], dq=B["drawn_q1_peak"], dp=B["drawn_q1_plateau"])
 say("**With no competition at all the rise would be larger**, <<n:.2f>> times the full one: CO2 also lowers the steam loading, and that reduces the uptake of steam. The 2014 paper says that \"the impact of CO2 on the capacity for H2O is much "
     "stronger than vice versa\" (p. 412). The split agrees with that remark; the remark is not about the peak, which that paper does not mention. The mismatch of the full isotherm with the thermodynamic condition: behind the front "
-    "$\\partial q_1/\\partial\\ln p_2$ = <<x:.3f>> and $\\partial q_2/\\partial\\ln p_1$ = <<y:.3f>> mol/kg.", n=B["share_none"], x=B["slope_12"], y=B["slope_21"])
+    "$\\partial q_1/\\partial\\ln p_2$ = <<x:.3f>> and $\\partial q_2/\\partial\\ln p_1$ = <<y:.3f>> mol/kg (with the printed digits of the constants <<xp:.3f>> and <<yp:.3f>>).", n=B["share_none"], x=B["slope_12"], y=B["slope_21"],
+    xp=B["slope_12_printed"], yp=B["slope_21_printed"])
 say("**Basis.** The rise is in the mole fraction of the whole gas, as the paper draws it. As a fraction of CO2 plus steam only, CO2 falls at the front, from <<a:.3f>> to <<b:.3f>>: hydrogen and the other gases are gone there.", a=B["dry_basis_ahead"], b=B["front_full"])
 
 # %% [markdown]
@@ -324,7 +348,7 @@ _t = time.time()
 START = M.start_from_figure(C0, DATA["fig5"], 200)
 SCAN = (2.8e-5, 2.3e-4, 5e-4, 7e-4, 8e-4, 1.05e-3)
 FIG = {D: M.study_figure(C0, DATA, D_z=D, start=START) for D in SCAN}
-ALT = M.study_figure(replace(C0, D_p=C0.D_p / 2), DATA, D_z=5e-4, start=START)
+ALT = M.study_figure(replace(C0, D_p=C0.D_p / 2), DATA, D_z=6e-4, start=START)
 TIMES["Fig. 5"] = time.time() - _t
 print("D_z, m2/s   score 194 s  score 233 s   rms at 233 s: y, q_CO2, q_H2O (limits 0.008, 0.015, 0.010)   peak at 233 s")
 for D, r in FIG.items():
@@ -351,14 +375,17 @@ BEST = {t_: min(FIG, key=lambda D: FIG[D][f"score_{t_}"]) for t_ in (194, 233)}
 assert BEST == {194: 8e-4, 233: 7e-4}, "the text below names the best values of the scan"
 say("With $D_z$ = 7e-4 m²/s the rms gaps at 233 s are <<a:.4f>> (CO2 fraction), <<b:.4f>> and <<c:.4f>> mol/kg (CO2 and steam loading), within the CHOSEN limits 0.008, 0.015 and 0.010. The peak is <<p:.4f>>, <<g:.4f>> below the drawn <<d:.4f>>. "
     "The error of 200 time steps is much smaller: about <<e:.4f>> in the peak (Validation).", a=B["c4_y_233"], b=B["c4_qc_233"], c=B["c4_qw_233"], p=B["c4_peak"], g=B["c4_peak_gap"], d=B["drawn_peak"], e=B["time_error"])
-say("**How $D_z$ was chosen, and what the figure does not fix.** Of the six values scanned the lowest score at 194 s is at 8e-4 m²/s (<<s8:.4f>>, against <<s7:.4f>> at 7e-4), and at 233 s at 7e-4 (<<t7:.4f>>, against <<t8:.4f>>). So 7e-4 is a compromise between the "
-    "two times, and the 233 s curves are no blind test of it. The 194 s curves alone would pick 8e-4, and then the steam loading at 233 s misses its limit (<<q:.4f>> against 0.010). $D_z$ and $D_p$ also trade off: with $D_p$ halved, 5e-4 m²/s scores <<x:.4f>> "
-    "on the two times together, against <<y:.4f>> for the page's pair.", s8=B["score_194_80"], s7=B["score_194_70"], t7=B["score_233_70"], t8=B["score_233_80"], q=B["c4_qw_80"], x=B["alt_score"], y=B["score_194_70"] + B["score_233_70"])
+y70, y80 = B["score_194_70"] + B["score_233_70"], B["score_194_80"] + B["score_233_80"]
+assert abs(y70 - y80) < 5e-4 and B["alt_score"] < y70 and B["c4_qw_80"] > 0.010 and C0.D_p / 2 < 1e-7 * B["c3_Dp_min"]
+say("**How $D_z$ was chosen, and what the figure does not fix.** Of the six values scanned the lowest score at 194 s is at 8e-4 m²/s (<<s8:.4f>>, against <<s7:.4f>> at 7e-4), and at 233 s at 7e-4 (<<t7:.4f>>, against <<t8:.4f>>). So 7e-4 is CHOSEN as a compromise between the "
+    "two times, and the 233 s curves are no blind test of it. On the two times together 7e-4 and 8e-4 score the same (<<y7:.4f>> and <<y8:.4f>>); 7e-4 is kept because at 8e-4 the steam loading at 233 s misses its limit (<<q:.4f>> against 0.010). $D_z$ and $D_p$ also trade off: "
+    "with $D_p$ halved, 6e-4 m²/s scores <<x:.4f>> on the two times together, lower than the page's pair, but the symbols of Fig. 9 give the larger $D_p$.",
+    s8=B["score_194_80"], s7=B["score_194_70"], t7=B["score_233_70"], t8=B["score_233_80"], y7=y70, y8=y80, q=B["c4_qw_80"], x=B["alt_score"])
 say("A dispersion of this size is plausible. Ruthven (1984, Eq. 7.11, p. 213) gives, after Wakao, a limiting expression for particles with a rectangular isotherm; at the rinse velocity it gives <<a:.1f>>e-4 m²/s for CO2 in steam and <<b:.1f>>e-4 for steam in hydrogen "
     "(molecular diffusivities by the method of Fuller, general knowledge). These two values bound the sweep below. The 2015 paper lists this book among its sources for constitutive equations (p. 221), but does not print a $D_z$ or name a formula for it.", a=B["wakao_low"], b=B["wakao_high"])
 
 # %% [markdown]
-# **The split in the dispersed column.** Runs on a uniform bed of 1.6 m, 77.8 s of rinse. "Height" is the largest CO2 fraction minus the start value; "extra CO2" is the integral of the rise along the bed gas.
+# **The split in the dispersed column.** Runs on a uniform bed of 1.6 m, 77.8 s of rinse; the split starts from that uniform bed, not from the profiles drawn in Fig. 5. "Height" is the largest CO2 fraction minus the start value; "extra CO2" is the integral of the rise along the bed gas.
 
 # %%
 print("D_z, m2/s   peak (full)   share of the height: uptake, displacement, no competition   share of the extra CO2: the same")
@@ -375,12 +402,17 @@ fig.tight_layout()
 plt.show()
 
 # %%
-say("**At each of the three dispersions uptake alone gives the higher peak**: <<u1:.1f>> to <<u2:.1f>> % of the height, against <<d1:.1f>> to <<d2:.1f>> % for displacement alone (smallest difference <<o:.3f>>). These are for the page's isotherm constants. The two shares now add up "
-    "to more than 100 %, <<s1:.2f>>, <<s2:.2f>> and <<s3:.2f>> from the lowest to the highest dispersion, against <<s0:.2f>> without dispersion. Removing one cause also changes the width and the position of the front that the other acts on, so the share depends on the order: at 7e-4 m²/s uptake gives <<a:.0f>> % when added first and <<b:.0f>> % when removed first.",
+say("**At each of the three dispersions uptake alone gives the higher peak**: <<u1:.1f>> to <<u2:.1f>> % of the height, against <<d1:.1f>> to <<d2:.1f>> % for displacement alone (smallest difference <<o:.3f>>). The two shares now add up "
+    "to more than 100 %, <<s1:.2f>>, <<s2:.2f>> and <<s3:.2f>> from the lowest to the highest dispersion, against <<s0:.2f>> without dispersion. The share depends on the order in which the causes are removed: at 7e-4 m²/s uptake gives <<a:.0f>> % when added first and <<b:.0f>> % when removed first. "
+    "A probable reason is that the rinse is too short for a flat zone behind the front, so that removing one cause also changes the width and position of the front that the other acts on.",
     u1=100 * LOW(min(B[f"height_uptake_{t_}"] for t_ in (23, 70, 87))), u2=100 * HIGH(max(B[f"height_uptake_{t_}"] for t_ in (23, 70, 87))),
     d1=100 * LOW(min(B[f"height_displacement_{t_}"] for t_ in (23, 70, 87))), d2=100 * HIGH(max(B[f"height_displacement_{t_}"] for t_ in (23, 70, 87))), o=LOW(B["c8_order"]),
     s1=B["height_uptake_23"] + B["height_displacement_23"], s2=B["height_uptake_70"] + B["height_displacement_70"], s3=B["height_uptake_87"] + B["height_displacement_87"], s0=B["share_sum"],
     a=100 * B["height_uptake_70"], b=100 * (1 - B["height_displacement_70"]))
+say("**This order holds for the page's isotherm constants, not over all of their 90 % intervals.** At the corner with $q^s$, $m_{CO_2}$ and $K_{H_2O}$ low and the other six constants high, uptake alone gives <<cu:.0f>> % of the height and displacement alone <<cd:.0f>> %, "
+    "at 7e-4 m²/s. Of the <<n:.0f>> corners, each computed in the column, <<r:.0f>> reverse the order, this one by the most. The closed form keeps the order at all of them. A corner combines nine separate intervals (Table 4 prints no correlations), so it is an extreme case. "
+    "The count comes from a table computed offline with the page's column (`data/corner_table.csv`); the page runs the worst corner itself.",
+    cu=100 * B["corner_height_uptake"], cd=100 * B["corner_height_displacement"], n=len(DATA["corners"]), r=B["corners_reversed"])
 say("**The amount of extra CO2 does not separate the causes.** At 7e-4 m²/s uptake alone gives <<a:.1f>> % of it and displacement alone <<b:.1f>> %. Without steam uptake the hump is lower but wider: no flow is lost to the sorbent, so the hydrogen front moves about twice as fast. The statement of this page is about the height.",
     a=100 * B["extra_uptake_70"], b=100 * B["extra_displacement_70"])
 
@@ -394,14 +426,14 @@ _t = time.time()
 B.update(M.study_equilibrium(C0))
 TIMES["equilibrium"] = time.time() - _t
 say("| variant | column minus closed form, absolute gap | window 2e-4 |\n|---|---|---|\n| full | <<a:.1e>> | met |\n| uptake only | <<b:.1e>> | met |\n| displacement only | <<c:.2e>> | **missed** |\n| no competition | <<d:.1e>> | met |\n\n"
-    "Three of the four gaps are within the window that was set before this run; the one for displacement only is not. With 400 steps it is <<e:.2e>>, so the time step makes up part of it.", a=B["c6_full"], b=B["c6_uptake"], c=B["c6_displacement"], d=B["c6_none"], e=B["c6_displacement_fine"])
+    "Three of the four gaps are within the window that was set before this run; the one for displacement only is not. With 400 steps it is <<e:.2e>>, it falls with the time step.", a=B["c6_full"], b=B["c6_uptake"], c=B["c6_displacement"], d=B["c6_none"], e=B["c6_displacement_fine"])
 assert max(B["c6_full"], B["c6_uptake"], B["c6_none"]) < 2e-4 < B["c6_displacement"]
 _a, _b, _c = B["time_ladder"]
 say("**Time step.** At the baseline (full, 7e-4 m²/s, 100 cells per metre) the peak is <<a:.6f>>, <<b:.6f>> and <<c:.6f>> with 100, 200 and 400 steps. The observed order in time from these three levels (self-convergence) is <<o:.3f>>, in the window 0.9 to 1.1 for a first-order method. "
     "The extrapolated value <<x:.6f>> can be compared with the second route, central differences and a variable-order integrator: over the 12 column rows of the check table the largest relative difference is <<g:.1e>>.", a=_a, b=_b, c=_c, o=B["time_order"], x=B["peak_70"], g=B["c9_second_route"])
 _a, _b, _c = B["grid_ladder"]
 say("**Grid.** With 100 steps the same peak is <<a:.6f>>, <<b:.6f>> and <<c:.6f>> on 50, 100 and 200 cells per metre. The change from 50 to 100 is <<d:.1e>> (CHOSEN limit 6e-4) and from 100 to 200 <<e:.1e>>.", a=_a, b=_b, c=_c, d=B["c9_grid"], e=B["grid_100_200"])
-say("**Balance (an identity of the scheme, it tests the coding only).** CO2 and steam in, minus out, minus stored, close to below 1e-9 of the inventory in each of the 24 runs on the uniform bed (here <<g:.0e>>).", g=B["c13_balance"])
+say("**Balance (an identity of the scheme, it tests the coding only).** CO2 and steam in, minus out, minus stored, close to below 1e-9 of the inventory in each of the 24 runs of the split (here <<g:.0e>>).", g=B["c13_balance"])
 
 # %% [markdown]
 # ### Claims and break table
@@ -435,12 +467,15 @@ SPEC = [  # (name, kind, options)
     ("time_order", "bound", dict(min=0.9, max=1.1, basis="theory", note="backward Euler; self-convergence, 100, 200, 400 steps")), ("time_error", "value", V(1e-2)),
     ("c9_grid", "bound", dict(max=6e-4, basis=CH, note="50 to 100 cells per m")), ("grid_100_200", "value", V(1e-1)),
     ("c9_second_route", "bound", dict(max=1e-3, basis=CH, note="12 column rows of the check table, relative")),
+    *[(k, "value", V(5e-4)) for k in ("corner_height_uptake", "corner_height_displacement")],
+    ("corners_reversed", "value", V(1e-9)), ("rise_ratio", "value", V(1e-3)), ("front_roots_low_steam", "value", V(1e-9)),
+    *[(k, "value", V(1e-5)) for k in ("co2_stored", "carbon_fed", "slope_12_printed", "slope_21_printed")],
     ("c13_balance", "bound", dict(max=1e-9, basis="identity", note="CO2 and H2O, relative to the inventory")),
 ]
 for name, kind, opt in SPEC:
     getattr(claims, kind)(name, float(B[name]), **opt)
 for lit, name in (("0.251", "drawn_y_plateau"), ("0.353", "front_full"), ("81 %", "share_uptake"), ("20 %", "share_displacement"), ("69 %", "uptake_interval_min"), ("99.3 %", "uptake_interval_max"),
-                  ("3 %", "displacement_interval_min"), ("32 %", "displacement_interval_max"), ("74 %", "height_uptake_70"), ("41 %", "height_displacement_70"), ("72 %", "extra_uptake_70"), ("79 %", "extra_displacement_70")):
+                  ("3 %", "displacement_interval_min"), ("32 %", "displacement_interval_max"), ("74 %", "height_uptake_70"), ("41 %", "height_displacement_70"), ("59 %", "corner_height_uptake"), ("69 %", "corner_height_displacement"), ("0.287", "drawn_peak")):
     claims.says(lit, name)
 
 # %%
@@ -477,13 +512,19 @@ ROWS = [  # (label, study that returns claim values)
     ("uptake-only run with steam on the surface sites only", lambda: M.run(replace(C0, uptake_variant="surface steam"), ("front", "corners"), DATA)),
     ("the two switches exchanged", lambda: M.run(replace(C0, uptake_variant="displacement only", displacement_variant="uptake only"), ("front", "corners", "split"), DATA)),
     ("Fig. 5 read at 194 s and, for the plateau, at 5 m", lambda: M.study_drawn(replace(C0, figure_time=194, plateau_z=5.0), DATA)),
-    ("Fig. 5 run with D_z = 2.8e-5", lambda: from_scan([(70, 2.8e-5), (80, 2.8e-5)])),
-    ("D_p not halved in the alternative pair", lambda: {"alt_score": FIG[5e-4]["score_194"] + FIG[5e-4]["score_233"]}),
+    ("sensitivity: Fig. 5 run with D_z = 2.8e-5", lambda: from_scan([(70, 2.8e-5), (80, 2.8e-5)])),
+    ("sensitivity: the page's D_p and D_z in place of the alternative pair", lambda: {"alt_score": FIG[7e-4]["score_194"] + FIG[7e-4]["score_233"]}),
     ("dispersions mixed up: 7e-4, 2.3e-4, 7e-4 solved for 2.3e-4, 7e-4, 8.7e-4", lambda: M.study_split(replace(C0, sweep_solved=(7e-4, 2.3e-4, 7e-4)))),
     ("column route only: 20 bar (100 steps)", lambda: M.study_equilibrium(replace(C0, column_pressure=2.0, equilibrium_steps=100))),
     ("last level of the time ladder with 250 steps, not 400", lambda: M.study_time(replace(C0, last_ladder_steps=250))),
-    ("grid ladder with D_z = 2.8e-5 (100 steps)", lambda: M.study_grid(replace(C0, D_z=2.8e-5))),
-    ("page's column only: D_p doubled", lambda: second_route(replace(C0, D_p=2 * C0.D_p))),
+    ("sensitivity: grid ladder with D_z = 2.8e-5 (100 steps)", lambda: M.study_grid(replace(C0, D_z=2.8e-5))),
+    ("sensitivity: page's column only with D_p doubled", lambda: second_route(replace(C0, D_p=2 * C0.D_p))),
+    ("sensitivity: worst corner replaced by the page constants", lambda: M.study_corner_column(replace(C0, corner_at_page=True))),
+    ("corner table read with the two shares exchanged", lambda: M.study_corner_table(replace(C0, table_exchanged=True), DATA)),
+    ("sensitivity: ratio of the rises against the column at D_z = 2.8e-5", lambda: M.study_ratio(replace(SHORT, D_z=2.8e-5))),
+    ("sensitivity: roots counted with 10 % steam ahead", lambda: M.study_roots(replace(C0, roots_plateau=(0.25, 0.10)))),
+    ("feed split over the two columns that adsorb", lambda: M.study_feed(replace(C0, columns_fed=2), DATA)),
+    ("stored CO2 without the gas in bed and pores", lambda: M.study_feed(replace(C0, store_gas=False), DATA)),
     ("outlet flux of the old time level in the balance (100 steps)", lambda: {"c13_balance": M.rinse(replace(SHORT, old_outlet=True), "full", C0.D_z)["gap"]}),
 ]
 claims.define_rows([r_ for r_, _ in ROWS])
@@ -516,13 +557,16 @@ print(f"run time (here {time.time() - T_START:.1f} s; " + ", ".join(f"{k} {v:.1f
 
 # %% [markdown]
 # ## Reuse
-#
-# - **A quick estimate for another sorbent, pressure or feed:** `front_gas(loads, (y1, y2), p)` takes any function `loads(p1, p2)` that returns two loadings. The conditions are those stated under "The published model": two adsorbed gases of which one is the pure rinse gas,
-#   other gases that are not adsorbed, local equilibrium, no dispersion. The amount of rinse gas does not enter, but it must be large enough for a zone of constant composition to form behind the front.
-# - **To see which cause matters for your isotherm**, compute the variants: `Isotherm(..., variant=...)`, or the same switches in your own function.
-# - **With dispersion and a finite rate** use `RinseColumn(cfg, loads, length, cells, D_z)`. Its peak is lower than the estimate. Extrapolate in the time step, or take small steps: backward Euler is first order.
-# - **Related pages:** `I1.9` (the equilibrium of sorption-enhanced reforming, without a column), `J1.11` (a pressure-swing cycle), `J1.12` (the purge of a thermal-swing adsorber), `J1.9` (fronts of several adsorbed components at constant velocity),
-#   `J1.5` (the linear driving force).
+
+# %%
+say("- **The level that a long rinse approaches, for another sorbent, pressure or feed:** `front_gas(loads, (y1, y2), p)` takes any function `loads(p1, p2)` that returns two loadings (pressures in MPa). The conditions are those stated under "
+    "\"The published model\": two adsorbed gases of which one is the pure rinse gas, other gases that are not adsorbed, constant pressure and temperature, no reaction, local equilibrium, no dispersion, and enough rinse gas for a zone of constant "
+    "composition behind the front. It is not an estimate of the peak of a short rinse: Case 1 does not meet the last condition, and there the closed form gives <<r:.2f>> times the rise of the column at 7e-4 m²/s. The function stops with an error unless it finds "
+    "exactly one root below 0.95; with this isotherm that happens at <<p:.0f>> bar when the gas ahead has <<a:.0f>> % CO2 and <<b:.0f>> % steam or less.\n"
+    "- **To see which cause matters for your isotherm**, compute the variants: `Isotherm(..., variant=...)`, or the same switches in your own function.\n"
+    "- **With dispersion and a finite rate** use `RinseColumn(cfg, loads, length, cells, D_z)`. Extrapolate in the time step, or take small steps: backward Euler is first order.\n"
+    "- **Related pages:** `I1.9` (the equilibrium of sorption-enhanced reforming, without a column), `J1.11` (a pressure-swing cycle), `J1.12` (the purge of a thermal-swing adsorber), `J1.9` (fronts of several adsorbed components at constant velocity), "
+    "`J1.5` (the linear driving force).", r=B["rise_ratio"], p=10 * C0.p, a=100 * C0.roots_plateau[0], b=100 * C0.roots_plateau[1])
 
 # %%
 # Claims: prints every registered number, writes agreement.json for CI, and

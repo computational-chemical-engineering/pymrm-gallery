@@ -1,0 +1,45 @@
+dataset_id: corner-table
+title: Height shares of the two causes in the column at the 512 corners of the 90 % intervals of the isotherm constants
+status: complete
+source:
+  authors:
+  - Boon, J.
+  - Cobden, P. D.
+  - van Dijk, H. A. J.
+  - Hoogland, C.
+  - van Selow, E. R.
+  - van Sint Annaland, M.
+  year: 2014
+  title: Isotherm model for high-temperature, high-pressure adsorption of CO2 and H2O on K-promoted hydrotalcite
+  container: Chemical Engineering Journal 248, 406-414
+  doi: 10.1016/j.cej.2014.03.056
+  access: Table 4 (p. 411), estimates and 90 % intervals of the nine constants. The shares are computed with the
+    page's model, not read from the paper.
+  licence: computed values (no text, figure or page image reproduced)
+acquisition:
+  method: computed offline with the page's own column (model.rinse on the uniform bed, D_z 7e-4 m2/s), not a second route
+  resolution: every corner on 50 cells per m with 100 time steps and no extrapolation; each corner whose uptake share
+    exceeds the displacement share by less than 0.04, or falls below it, again at the page's resolution (100 cells per
+    m, extrapolated from 100 and 200 steps)
+  operator: Claude (assisted), 2026-12-24
+  date: '2026-12-24'
+  estimated_error: about 0.01 in a share at the coarse resolution
+conditions: the sign string gives the end of the interval (+ high, - low) in the order q_s, K_CO2, E_CO2, m_CO2,
+  K_H2O, n, E_H2O, m_H2O, V_0.
+notes: '512 rows. The page recomputes the worst corner and compares it with its row.'
+columns:
+- name: corner
+  unit: '-'
+  description: ends of the nine intervals
+- name: share_uptake
+  unit: '-'
+  description: peak height with steam uptake only over that of the full model
+- name: share_displacement
+  unit: '-'
+  description: the same with displacement only
+- name: cells_per_m
+  unit: 1/m
+  description: cells per metre of bed
+- name: fine_steps
+  unit: '-'
+  description: time steps of the finest march

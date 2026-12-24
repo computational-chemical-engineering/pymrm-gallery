@@ -311,7 +311,7 @@
     },
     "alt_score": {
       "kind": "value",
-      "value": 0.07248477800323992,
+      "value": 0.06555052859905827,
       "rtol": 0.001
     },
     "peak_23": {
@@ -491,6 +491,51 @@
       "basis": "chosen",
       "note": "12 column rows of the check table, relative"
     },
+    "corner_height_uptake": {
+      "kind": "value",
+      "value": 0.5917932586868336,
+      "rtol": 0.0005
+    },
+    "corner_height_displacement": {
+      "kind": "value",
+      "value": 0.6908569660224726,
+      "rtol": 0.0005
+    },
+    "corners_reversed": {
+      "kind": "value",
+      "value": 16.0,
+      "rtol": 1e-09
+    },
+    "rise_ratio": {
+      "kind": "value",
+      "value": 2.644841005360213,
+      "rtol": 0.001
+    },
+    "front_roots_low_steam": {
+      "kind": "value",
+      "value": 3.0,
+      "rtol": 1e-09
+    },
+    "co2_stored": {
+      "kind": "value",
+      "value": 3.149572970695908,
+      "rtol": 1e-05
+    },
+    "carbon_fed": {
+      "kind": "value",
+      "value": 3.3146464827722433,
+      "rtol": 1e-05
+    },
+    "slope_12_printed": {
+      "kind": "value",
+      "value": -0.08736813722487469,
+      "rtol": 1e-05
+    },
+    "slope_21_printed": {
+      "kind": "value",
+      "value": -0.10475191886127888,
+      "rtol": 1e-05
+    },
     "c13_balance": {
       "kind": "bound",
       "value": 1.4851166436405832e-14,
@@ -530,11 +575,14 @@
     "height_displacement_70": [
       "41 %"
     ],
-    "extra_uptake_70": [
-      "72 %"
+    "corner_height_uptake": [
+      "59 %"
     ],
-    "extra_displacement_70": [
-      "79 %"
+    "corner_height_displacement": [
+      "69 %"
+    ],
+    "drawn_peak": [
+      "0.287"
     ]
   },
   "breaks": {
@@ -710,6 +758,14 @@
     "wakao_high": [
       "rinse at 20 bar in the closed form"
     ],
+    "slope_12_printed": [
+      "rinse at 20 bar in the closed form",
+      "plateau (0.20, 0.30) instead of the drawn one"
+    ],
+    "slope_21_printed": [
+      "rinse at 20 bar in the closed form",
+      "plateau (0.20, 0.30) instead of the drawn one"
+    ],
     "peak_23": [
       "dispersions mixed up: 7e-4, 2.3e-4, 7e-4 solved for 2.3e-4, 7e-4, 8.7e-4"
     ],
@@ -807,37 +863,37 @@
       "Fig. 5 read at 194 s and, for the plateau, at 5 m"
     ],
     "c4_y_233": [
-      "Fig. 5 run with D_z = 2.8e-5"
+      "sensitivity: Fig. 5 run with D_z = 2.8e-5"
     ],
     "c4_qc_233": [
-      "Fig. 5 run with D_z = 2.8e-5"
+      "sensitivity: Fig. 5 run with D_z = 2.8e-5"
     ],
     "c4_qw_233": [
-      "Fig. 5 run with D_z = 2.8e-5"
+      "sensitivity: Fig. 5 run with D_z = 2.8e-5"
     ],
     "c4_qw_80": [
-      "Fig. 5 run with D_z = 2.8e-5"
+      "sensitivity: Fig. 5 run with D_z = 2.8e-5"
     ],
     "c4_peak": [
-      "Fig. 5 run with D_z = 2.8e-5"
+      "sensitivity: Fig. 5 run with D_z = 2.8e-5"
     ],
     "c4_peak_gap": [
-      "Fig. 5 run with D_z = 2.8e-5"
+      "sensitivity: Fig. 5 run with D_z = 2.8e-5"
     ],
     "score_194_70": [
-      "Fig. 5 run with D_z = 2.8e-5"
+      "sensitivity: Fig. 5 run with D_z = 2.8e-5"
     ],
     "score_194_80": [
-      "Fig. 5 run with D_z = 2.8e-5"
+      "sensitivity: Fig. 5 run with D_z = 2.8e-5"
     ],
     "score_233_70": [
-      "Fig. 5 run with D_z = 2.8e-5"
+      "sensitivity: Fig. 5 run with D_z = 2.8e-5"
     ],
     "score_233_80": [
-      "Fig. 5 run with D_z = 2.8e-5"
+      "sensitivity: Fig. 5 run with D_z = 2.8e-5"
     ],
     "alt_score": [
-      "D_p not halved in the alternative pair"
+      "sensitivity: the page's D_p and D_z in place of the alternative pair"
     ],
     "c6_full": [
       "column route only: 20 bar (100 steps)"
@@ -861,17 +917,38 @@
       "last level of the time ladder with 250 steps, not 400"
     ],
     "c9_grid": [
-      "grid ladder with D_z = 2.8e-5 (100 steps)"
+      "sensitivity: grid ladder with D_z = 2.8e-5 (100 steps)"
     ],
     "grid_100_200": [
-      "grid ladder with D_z = 2.8e-5 (100 steps)"
+      "sensitivity: grid ladder with D_z = 2.8e-5 (100 steps)"
     ],
     "c9_second_route": [
-      "page's column only: D_p doubled"
+      "sensitivity: page's column only with D_p doubled"
+    ],
+    "corner_height_uptake": [
+      "sensitivity: worst corner replaced by the page constants"
+    ],
+    "corner_height_displacement": [
+      "sensitivity: worst corner replaced by the page constants"
+    ],
+    "corners_reversed": [
+      "corner table read with the two shares exchanged"
+    ],
+    "rise_ratio": [
+      "sensitivity: ratio of the rises against the column at D_z = 2.8e-5"
+    ],
+    "front_roots_low_steam": [
+      "sensitivity: roots counted with 10 % steam ahead"
+    ],
+    "co2_stored": [
+      "stored CO2 without the gas in bed and pores"
+    ],
+    "carbon_fed": [
+      "feed split over the two columns that adsorb"
     ]
   },
   "rows": {
-    "defined": 18,
-    "recorded": 18
+    "defined": 24,
+    "recorded": 24
   }
 }

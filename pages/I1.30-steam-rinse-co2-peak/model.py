@@ -64,7 +64,7 @@ class Config:
     vm_exponent: float = 0.6  # Eq. 8
     y_plateau: tuple = (0.2513, 0.2964)  # CO2, H2O ahead of the rinse (Fig. 5 at 156 s)
     D_p: float = 6.5e-7  # m2/s, CHOSEN from Fig. 9
-    D_z: float = 7e-4  # m2/s, CHOSEN, fitted to Fig. 5d-f at 194 s
+    D_z: float = 7e-4  # m2/s, CHOSEN, a compromise between Fig. 5d-f at 194 s and 233 s
     K_shift: float = 7.2  # only for the start composition of the column runs (the check table's)
     sweep: tuple = (2.3e-4, 7e-4, 8.7e-4)  # m2/s
     cells_per_m: int = 100
@@ -84,6 +84,12 @@ class Config:
     old_outlet: bool = False  # balance with the outlet flux of the old time level
     slope: str = "tangent"  # slope of the isotherm in k_LDF: tangent or secant
     test_pressure: float | None = None  # pressure at which Fig. 5e is recomputed
+    corner_signs: tuple = (-1, 1, 1, -1, -1, 1, 1, 1, 1)  # ends of the 90 % intervals, order of NAMES
+    corner_at_page: bool = False  # the corner column on the page's constants instead
+    table_exchanged: bool = False  # read the corner table with the two shares exchanged
+    roots_plateau: tuple = (0.25, 0.05)  # CO2, H2O ahead, for the count of roots
+    columns_fed: int = 1  # columns that share the feed of Table 4
+    store_gas: bool = True  # count the CO2 in bed and pore gas in the stored amount
 
     @property
     def c_t(self):
@@ -442,23 +448,31 @@ def study_isotherm(cfg, data):
     return out
 
 
+def cross_slopes(cfg, consts):
+    """dq_CO2/dln p_H2O and dq_H2O/dln p_CO2 behind the front, mol/kg."""
+    iso, p, h = isotherm(cfg, "full", consts), cfg.p, 1e-6
+    y = front_gas(iso, cfg.y_plateau, p)
+    p1, p2 = y * p, (1 - y) * p
+    d12 = (iso(p1, p2 * np.exp(h))[0] - iso(p1, p2 * np.exp(-h))[0]) / (2 * h)
+    d21 = (iso(p1 * np.exp(h), p2)[1] - iso(p1 * np.exp(-h), p2)[1]) / (2 * h)
+    return d12, d21
+
+
 def study_front(cfg, data=None):
     """R2: the gas behind the hydrogen front and the split of its CO2 rise, in closed form."""
     y, s = split(cfg)
     _, sp_ = split(cfg, PRINTED)
     iso, P, p = isotherm(cfg), cfg.y_plateau, cfg.p
     ahead, behind = iso(P[0] * p, P[1] * p), iso(y["full"] * p, (1 - y["full"]) * p)
-    h = 1e-6
-    lo, hi = (np.log(np.array([y["full"], 1 - y["full"]]) * p) - h, np.log(np.array([y["full"], 1 - y["full"]]) * p) + h)
-    d12 = (iso(y["full"] * p, np.exp(hi[1]))[0] - iso(y["full"] * p, np.exp(lo[1]))[0]) / (2 * h)
-    d21 = (iso(np.exp(hi[0]), (1 - y["full"]) * p)[1] - iso(np.exp(lo[0]), (1 - y["full"]) * p)[1]) / (2 * h)
+    d12, d21 = cross_slopes(cfg, cfg.consts)
     return {"front_full": y["full"], "front_uptake": y["uptake only"], "front_displacement": y["displacement only"],
             "front_none": y["no competition"], "share_uptake": s["uptake only"], "share_displacement": s["displacement only"],
             "share_none": s["no competition"], "share_sum": s["uptake only"] + s["displacement only"],
             "share_uptake_printed": sp_["uptake only"], "share_displacement_printed": sp_["displacement only"],
             "q1_ahead": ahead[0], "q2_ahead": ahead[1], "q1_behind": behind[0], "q2_behind": behind[1],
             "q1_gain": behind[0] - ahead[0], "flow_ratio": flow_ratio(cfg, iso, y["full"]),
-            "dry_basis_ahead": P[0] / sum(P), "slope_12": d12, "slope_21": d21}
+            "dry_basis_ahead": P[0] / sum(P), "slope_12": d12, "slope_21": d21, **dict(zip(
+                ("slope_12_printed", "slope_21_printed"), cross_slopes(cfg, PRINTED)))}
 
 
 def study_corners(cfg, data=None):
@@ -532,6 +546,52 @@ def study_split(cfg, data=None):
     return out
 
 
+def study_corner_column(cfg, data=None):
+    """Height shares in the column at one corner of the 90 % intervals."""
+    consts = tuple(np.array(PRINTED) + np.array(cfg.corner_signs) * np.array(INTERVAL))
+    c = cfg if cfg.corner_at_page else replace(cfg, consts=consts)
+    rise = {v: rinse(c, v, cfg.D_z)["rise"] for v in ("full", "uptake only", "displacement only")}
+    return {"corner_height_uptake": rise["uptake only"] / rise["full"],
+            "corner_height_displacement": rise["displacement only"] / rise["full"]}
+
+
+def study_corner_table(cfg, data):
+    """The 512 corners in the column, from the table computed offline with this module."""
+    t = data["corners"]
+    u, d = t.share_uptake.to_numpy(), t.share_displacement.to_numpy()
+    if cfg.table_exchanged:
+        u, d = d, u
+    worst = np.argmin(u - d)
+    return {"corners_reversed": float((u < d).sum()), "table_worst_uptake": u[worst],
+            "table_worst_displacement": d[worst]}
+
+
+def study_ratio(cfg, data=None):
+    """Rise of the closed form over the rise of the column at cfg.D_z."""
+    y, _ = split(cfg)
+    return {"rise_ratio": (y["full"] - cfg.y_plateau[0]) / rinse(cfg, "full", cfg.D_z)["rise"]}
+
+
+def study_roots(cfg, data=None):
+    """Number of roots of the front condition below 0.95 for the state cfg.roots_plateau."""
+    iso, P = isotherm(cfg), cfg.roots_plateau
+    r = find_roots(lambda y: float(front_condition(y, iso, P, cfg.p)), P[0] + 1e-9, 0.95, n_scan=200, xtol=1e-14)
+    return {"front_roots_low_steam": float(len(r["roots"]))}
+
+
+def study_feed(cfg, data):
+    """CO2 stored in the adsorption step (Fig. 5a, b) and carbon fed to one column, kmol/m2."""
+    fig5, z = data["fig5"], np.linspace(0.0, cfg.length, 2001)
+
+    def gain(panel):
+        return np.trapezoid(on_grid(z, fig5, panel, 156) - on_grid(z, fig5, panel, 0), z)
+
+    stored = (1 - cfg.eps_b) * cfg.rho_p * gain("b") + cfg.store_gas * cfg.eps_t * cfg.c_t * gain("a")
+    y = feed_fractions()
+    fed = feed_flux(cfg) * (y["CO2"] + y["CO"]) * cfg.t_cycle * 4 / 18 / cfg.columns_fed
+    return {"co2_stored": stored / 1e3, "carbon_fed": fed / 1e3}
+
+
 def study_time(cfg, data=None):
     """Baseline peak with 100, 200 and 400 steps, its order in time and the error left at 200 steps."""
     c = replace(cfg, extrapolate=False)
@@ -590,7 +650,8 @@ def study_wakao(cfg, data=None):
 
 
 STUDIES = {"drawn": study_drawn, "wakao": study_wakao, "isotherm": study_isotherm, "front": study_front, "corners": study_corners, "equilibrium": study_equilibrium,
-           "split": study_split, "time": study_time, "grid": study_grid, "figure": study_figure}
+           "split": study_split, "corner_column": study_corner_column, "corner_table": study_corner_table, "ratio": study_ratio,
+           "roots": study_roots, "feed": study_feed, "time": study_time, "grid": study_grid, "figure": study_figure}
 
 
 def run(cfg, names, data):
