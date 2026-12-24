@@ -5058,6 +5058,30 @@ models:
       pymrm marches the plug-flow reactor. No pellet data (see B1.11).
     related: [C1.1, C2.1, C2.5, C2.9, C2.10]
 
+  - id: C2.25
+    slug: co2-piperazine-rate-constant-properties
+    title: "CO2 absorption into aqueous piperazine: a rate constant and the CO2 properties that belong to it"
+    description: >
+      The printed absorption rates of Derks et al. (2006, stirred cell) for CO2 in aqueous piperazine, calculated with
+      a film model from two published rate constants, theirs and that of Bishnoi and Rochelle (2000, wetted wall), each
+      with its own CO2 diffusivity and solubility and with those of the other paper. The film is also solved with the
+      reversible 2:1 reaction, to see how much of the deviation at 40 C reversibility explains.
+    section: C
+    status: planned
+    tier: T1
+    priority: P1
+    structures: [S3]
+    phases: [gas-liquid]
+    predicts: [reaction rate constant, enhancement factor, absorption flux, film concentration profiles]
+    pymrm_api: [construct_grad, construct_div, construct_coefficient_matrix, newton, compute_boundary_values, checks.check_jacobian, checks.find_roots]
+    reference:
+      authors: ["Bishnoi, S.", "Rochelle, G. T."]
+      year: 2000
+      container: "Chemical Engineering Science 55, 5531-5543"
+      doi: 10.1016/S0009-2509(00)00182-2
+    data: {tier: 2, method: table, status: complete, note: "Bishnoi and Rochelle Table 4 (23 runs); Derks et al. 2006 (10.1016/j.ces.2006.07.009) Tables 3 to 9 (158 runs), read from a repository copy"}
+    related: [F3.1, F3.2, F3.3, F3.5, F3.6, A3.2]
+
   - id: C2.26
     slug: girisuta-cellulose-levulinic-acid
     title: "Acid-catalysed cellulose to HMF and levulinic acid (Girisuta et al.): batch yields, and the residence time behind the stirred tank's 76 mol %"
