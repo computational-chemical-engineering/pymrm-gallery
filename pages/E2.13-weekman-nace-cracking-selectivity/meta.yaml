@@ -1,0 +1,79 @@
+# Page metadata. Validated against models.yaml by scripts/check_metadata.py.
+# models.yaml is canonical; this file must not contradict it.
+id: E2.13
+slug: weekman-nace-cracking-selectivity
+title: "Weekman and Nace (1970): the gasoline a fixed bed collects depends on the activity left late in the run"
+section: E
+status: planned
+tier: T0
+priority: P1
+structures: [S2]
+phases: [gas-solid]
+
+authors:
+  - name: "PyMRM Gallery contributors"
+    orcid: null
+
+reference:
+  authors: ["Weekman, V. W., Jr.", "Nace, D. M."]
+  year: 1970
+  title: "Kinetics of catalytic cracking selectivity in fixed, moving, and fluid bed reactors"
+  container: "AIChE Journal 16(3), 397-404"
+  doi: "10.1002/aic.690160316"
+  note: >
+    Read from the page images (journal page = PDF page + 396): Eqs. 3-15 (p. 398), Eqs. 16 and 17 (p. 399),
+    Figs. 2-4 and Table 1 (p. 400), Table 2, Fig. 5 and the constants of the exponential fit (p. 401), the constants
+    of the power-law fit and Table 3 (p. 402), Eq. 21, Fig. 10 and Table 4 (p. 403). Eq. 17 is used with y1/r2 where the
+    paper prints y1/r1. No PDF and no page image is stored in the repository.
+
+reference_secondary:
+  authors: ["Froment, G. F.", "De Wilde, J.", "Bischoff, K. B."]
+  year: 2011
+  title: "Chemical Reactor Analysis and Design, 3rd edition"
+  container: "Wiley"
+  note: "p. 293, on the limits of an activity that is a function of time alone."
+
+origin_not_consulted:
+  - authors: ["Weekman, V. W."]
+    year: 1968
+    container: "Industrial & Engineering Chemistry Process Design and Development 7, 90"
+    doi: "10.1021/i260025a018"
+    note: "Ref. 16 of the paper, cited for fixed-bed data; not read for this page."
+  - authors: ["Weekman, V. W."]
+    year: 1969
+    container: "Industrial & Engineering Chemistry Process Design and Development 8, 385"
+    doi: "10.1021/i260031a015"
+    note: "Ref. 17 of the paper, cited for the selectivity of fixed beds; not read for this page."
+
+pymrm_min_version: "3.4.1"
+runtime_seconds: 30
+datasets:
+  - weekman-nace-1970-fig2.csv
+  - weekman-nace-1970-fig3.csv
+  - weekman-nace-1970-fig4.csv
+  - weekman-nace-1970-fig5.csv
+  - weekman-nace-1970-fig7.csv
+  - weekman-nace-1970-fig10.csv
+  - check_values.csv
+
+validation:
+  - "every row of the check table (numpy and scipy, not the page's code) agrees within its rtol before the first result; the rows for scores and refits share the page's definitions and guard the transcription only"
+  - "the beds solved with pymrm against the closed forms and the quadrature, with orders of convergence on three grids"
+  - "unequal decay of the two reactions against an ODE solver"
+  - "the printed formula for the collected conversion against the page's quadrature"
+  - "each claim that is not an identity has a break row that fails it"
+
+adds: >
+  Little that is needed: every headline number is a closed form or one quadrature. pymrm solves the plug-flow
+  balances as a second route, all instants of a run in one newton call, and covers unequal decay.
+
+agreement: >
+  Eq. 17 with y1/r2 redraws Figs. 7 and 10. The printed exponential law gives the standard deviation in conversion that
+  the paper states, on the digitised points of Figs. 2 and 4; the printed power law gives about half of it. On the gasoline points of
+  Fig. 5 the two laws score alike. The values are printed on the page and checked by CI.
+
+caveats: >
+  Plug flow of the vapour, isothermal bed, equal decay of both reactions, and an activity that depends on time alone and is
+  the same function in moving and fixed beds, as the paper assumes. All measured points are digitised and come from a moving bed;
+  the paper cites earlier work, not read for this page, in which exponential decay matched fixed-bed data. The page does not settle what a real
+  fixed bed collects. The power law in the first minute is an extrapolation. The thresholds were set with planning values known.
