@@ -536,8 +536,9 @@ def study_ruthenium(cfg, _data=None):
     out["factor_10"] = law[10.0].needed(cfg.fig5[0]) * load / k
     out["factor_5"] = law[5.0].needed(cfg.fig5[1]) * load / k
     out["gap_10_pts"] = 100 * (out["x_pa_10"] - cfg.fig5[0])
-    out["x_pa_10_1200"] = law[10.0].conversion(unit * k / load * 2400.0 / 1200.0)
-    out["x_pa_10_1200_gap"] = law[10.0].x_eq - out["x_pa_10_1200"]
+    out["x_pa_5_600"] = law[5.0].conversion(unit * k / load * 2400.0 / 600.0)
+    for p in (1, 5, 10):                                     # equilibrium at the sizing example of the opening
+        out[f"xeq_620_{p}"] = TemkinPyzhev(620.0, float(p), keq_power=cfg.keq_power).x_eq
     out["pa_gap"] = max(abs(out["x_pa_10"] - cfg.fig5[0]), abs(out["x_pa_5"] - cfg.fig5[1]))
     mole, basis, second = (1, 1e3, 2, 2e3), (1, 980, 0.6, 9.8e5), (1, 1 / 60, 1 / 3600)
     bars = (1, 1 / 1.01325, 1e2, cfg.pa_per_bar, 0.1, 750.06)

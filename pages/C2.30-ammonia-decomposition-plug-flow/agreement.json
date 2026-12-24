@@ -422,12 +422,15 @@
       "value": 1.1079281757267911,
       "rtol": 0.0001
     },
-    "x_pa_10_1200_gap": {
-      "kind": "bound",
-      "value": 8.687604062729282e-05,
-      "max": 0.001,
-      "basis": "chosen",
-      "note": "distance to equilibrium at 10 bar and 1200 1/h"
+    "x_pa_5_600": {
+      "kind": "value",
+      "value": 0.9591185791001428,
+      "rtol": 0.0001
+    },
+    "xeq_620_10": {
+      "kind": "value",
+      "value": 0.9917742429184487,
+      "rtol": 0.0001
     }
   },
   "quoted": {
@@ -442,6 +445,9 @@
     ],
     "k_ratio_13": [
       "1.2"
+    ],
+    "xeq_620_10": [
+      "0.992"
     ]
   },
   "breaks": {
@@ -731,9 +737,13 @@
       "beta = 0.5",
       "K of 2 NH3 used for one NH3"
     ],
-    "x_pa_10_1200_gap": [
+    "x_pa_5_600": [
       "pre-exponential factor 1.5e8",
-      "beta = 0.5"
+      "beta = 0.5",
+      "K of 2 NH3 used for one NH3"
+    ],
+    "xeq_620_10": [
+      "K of 2 NH3 used for one NH3"
     ],
     "order_exact": [
       "uniform faces in the bed",
