@@ -36,7 +36,7 @@
 # termination coefficient that does not depend on it, and weak branching (`kl = 0.5`; rate of initiation inferred); the relation itself is
 # poor, its z-average is 39 % too low.
 #
-# Three limits belong to it (R2). The insensitivity is lost as the second moment approaches its divergence (between `kl = 1` and `1.345`,
+# Three limits belong to it (R2). The insensitivity is lost as the second moment approaches its divergence (for these constants between `kl = 1` and `1.345`,
 # where it diverges within the batch once the growing chains' share is dropped). The argument stops when the rate of attack rises faster than
 # the first power of the chain length. And the third moment supplied must not run away from the true one: ten times the relation supplies
 # 6 to 10 times the true value and does no harm, but a run fed with ten times its own third moment drives its own growth and passes through a
@@ -318,7 +318,7 @@ plt.show()
 # %%
 say("**Where the closure does matter.** Hulburt and Katz (p. 564) advise to compute the third moment from its own balance and to confront it with the relation. Applied here, with the relation in place, "
     "the relation gives $P_z$ = <<a:.0f>> and the balance <<b:.0f>>: the relation is <<d:.0f>> % lower, which the page reads as a warning (the paper prints no tolerance), without any full distribution. The closure-free moments give <<c:.0f>>; against that the relation is <<e:.0f>> % low. "
-    "The warning concerns the third moment and says nothing about the error of $P_w$. For that they have a second guide, the stability of the lower moments when the truncation is changed (p. 574); the factors above are a test in that spirit. `J2.1` finds the same direction for its case: the check overstates the miss of the lower moment.",
+    "They use the check to judge whether the leading term, the gamma distribution, is close enough to the distribution; here it is not (R3). The check does not measure the error of $P_w$. Closer to that question is their second guide, for choosing the truncation: the stability of the earlier moments when more terms are kept (p. 574); the factors above are a test in that spirit. `J2.1` finds the same direction for its case: the check overstates the miss of the lower moment.",
     a=B["r2_Pz_relation"], b=B["r2_Pz_own"], c=B["r2_Pz_true"], d=100 * B["r2_relation_below_own"], e=100 * B["r2_relation_below_true"])
 
 # %% [markdown]
@@ -543,10 +543,12 @@ say("The case $k_l = 0.8$ with a combination share of 0.3 was also solved as a f
 # ## Reuse
 #
 # - **For $P_w$ with transfer to polymer, write the second-moment balance over all chains and, in the balance for the length of the growing chains, put the second moment of all chains in place of that of the finished ones.** No closure is needed: `three_equations(kin)` solves for the monomer, the number of chains and $T_2$. It was run for the cases printed above, against
-#   the full moments and once against the full distribution. It needs a rate of initiation `ks I`, an attack proportional to the chain length and a constant $k_t$ (it stops with an error for the other settings of `Kinetics`), and its error grows towards the divergence of the second moment.
-# - **Before you trust an average from closed moments, change the closure and see whether that average moves** (in the spirit of Hulburt and Katz, p. 574). In the table of R2 the change of $P_w$ when the relation is set to zero is 0.3 to 3.2 times its error for `kl` from 0.5 to 1.3, so it gives the order of magnitude only. Their comparison of the third moment with its own balance (p. 564) tells about the third moment.
+#   the full moments and once against the full distribution. It needs a rate of initiation `ks I`, an attack proportional to the chain length and a constant $k_t$ (it stops with an error for the other settings of `Kinetics`), and its error grows towards the divergence of the second moment. It takes the growing chains as quasi-steady. The divergence depends on all constants
+#   (a smaller $k_t$ lowers it): find it first with `critical_kl(kin, lo, hi)`, with `lo` and `hi` on either side of it. Beyond it `three_equations` does not return.
+# - **Before you trust an average from closed moments, change the closure and see whether that average moves** (in the spirit of Hulburt and Katz, p. 574). In the table of R2 the change of $P_w$ when the relation is set to zero is 0.3 to 3.2 times its error for `kl` from 0.5 to 1.3, so it gives the order of magnitude only. Their comparison of the third moment with its own balance (p. 564) tells whether the gamma distribution is close to the distribution, not how far $P_w$ is off.
 # - **When the tail matters, or $k_t$ depends on the chain length, solve the distribution:** `ChainLengthModel(kin, q, Numerics(longest=...)).solve()`. Use at least two values of `q` and extrapolate; the averages converge with second order once the grid is long enough. Check that first: compare the averages with those on a longer grid (or with the moments where they close) and look at the share of the polymer in the last cell, `solve()["last_cell"]`. The default end of the grid served the runs of this page at `kl = 0.5` and `0.8`; at `kl = 1.2` it gives a weight average well below that of the moments, and a grid ten times as long agrees with them closely.
-# - **Another system:** change the constants in `Kinetics`. A faster initiator needs more time steps: the stages stop with an error when the initiator or the growing chains turn negative.
+# - **Another system:** change the constants in `Kinetics`. A faster initiator needs more time steps, `Numerics(steps=...)`: with too few, a run stops with an error or gives averages that are off without one. Double the steps
+#   until the averages stop moving.
 # - **Related pages:** `J2.1` (Hulburt and Katz for growing particles; there this relation is the check, not the closure), `J2.4` (the fixed pivot), `J2.5` (closing moments by quadrature), `J5.1` (moments of radical polymerisation), `J5.3` (the gel effect), `J5.6` (emulsion polymerisation), `J5.8` (site types from a chain-length distribution).
 
 # %%
