@@ -7645,11 +7645,12 @@ models:
     slug: bouwmeester-oxygen-membrane-characteristic-thickness
     title: "Surface exchange against Wagner diffusion in an oxide membrane (Bouwmeester, Kruidhof and Burggraaf 1994)"
     description: >
-      The characteristic thickness of a mixed-conducting oxide membrane is the small-gradient limit of the
-      thickness at which surface exchange halves the Wagner flux. At the pressure ratio of the experiment it
-      is compared with, moving the exchange-rate evaluation pressure for both faces from feed to permeate
-      increases that thickness by a factor of 316 <!-- claim: spread_D_over_C --> (an identity of the model class),
-      and none of the four readings shown gives the measured values.
+      The characteristic thickness L_c of a mixed-conducting oxide membrane is the small-gradient
+      limit of the thickness at which surface exchange halves the Wagner flux. At a pressure ratio of
+      about 10^4 that thickness depends on where the exchange rate is taken: 42 L_c with the rate at
+      the gas pressure of each face, 1.9 L_c at the pressure in the solid surface, and 3.5 L_c with
+      the rate averaged between the two (the page's choice, not the paper's). The thicknesses the
+      paper estimated from experiments are 3.8 and 4.2 L_c.
     section: H
     status: published
     page: pages/H1.10-bouwmeester-oxygen-membrane-characteristic-thickness/
@@ -7664,7 +7665,7 @@ models:
       container: "Solid State Ionics 72 185-194"
       doi: 10.1016/0167-2738(94)90145-7
     data: {tier: 2, method: table}
-    related: [H1.1, H1.7, B1.1, J3.4]
+    related: [H1.1, H1.2, H1.7, B1.1, J3.4]
 
   - id: H1.15
     slug: cechetto-ammonia-membrane-reactor

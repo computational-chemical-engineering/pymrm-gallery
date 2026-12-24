@@ -8,7 +8,7 @@ values and every defect a break row injects (each through one field, everywhere 
 from dataclasses import dataclass, replace
 
 import numpy as np
-from scipy.optimize import brentq
+from scipy.optimize import brentq, least_squares
 
 from pymrm.checks import find_roots, observed_orders
 
@@ -163,6 +163,32 @@ def lc_T(P, cfg, T):
                     f2=cfg.f2, kelvin=cfg.kelvin)
 
 
+ORDER_P1 = np.geomspace(5.0e3, 1.0e5, 8)     # feed pressures of the order fit (Pa); permeate at cfg.P2
+ORDER_L = (1000.0, 30.0, 4.0, 1.0)           # thickness over L_c of the order table
+
+
+def flux_order(P, cfg, reading, l_over_lc):
+    """Order n of J in the feed pressure, J = beta (P1^n - P2^n), at L = l_over_lc * L_c(1e5 Pa).
+
+    A least-squares fit of the relative error over ``ORDER_P1`` (n and beta free); nan where reading B has no
+    solution on its kept branch at some feed pressure.
+    """
+    L = l_over_lc * lc_T(P, cfg, 650)
+    try:
+        y = np.array([M.kirchhoff(case(P, cfg, 650, reading, P1=p1), L)["J"] for p1 in ORDER_P1])
+    except ValueError:
+        return np.nan
+    p2 = cfg.P2 / M.P_REF
+    pp = ORDER_P1 / M.P_REF
+
+    def resid(n):
+        x = (pp ** n - p2 ** n) / n if abs(n) > 1e-9 else np.log(pp / p2)
+        beta = np.sum(x * y / y ** 2) / np.sum((x / y) ** 2)
+        return beta * x / y - 1.0
+
+    return float(least_squares(lambda z: resid(z[0]), [0.3], xtol=1e-14, ftol=1e-14).x[0])
+
+
 def model_rows(P, cfg):
     """Test point, J(L) curve, limits, half-flux thicknesses, window, bound, small-gradient slope, identities."""
     out = {}
@@ -188,13 +214,14 @@ def model_rows(P, cfg):
     # half-flux thicknesses, four readings, both temperatures
     for T in (650, 800):
         lc = out[f"Lc_{T}"]
-        for r in M.READINGS:
+        for r in M.ALL_READINGS:
             lh = M.l_half(case(P, cfg, T, r))
             out[f"Lhalf_{r}_{T}"] = lh
             out[f"Lhalf_over_Lc_{r}_{T}"] = lh / lc
     out["T_identity_gap"] = max(abs(out[f"Lhalf_over_Lc_{r}_650"] / out[f"Lhalf_over_Lc_{r}_800"] - 1.0)
-                                for r in M.READINGS)
+                                for r in M.ALL_READINGS)
     out["readings_spread_D_over_C"] = out["Lhalf_over_Lc_D_650"] / out["Lhalf_over_Lc_C_650"]
+    out["readings_spread_A_over_B"] = out["Lhalf_over_Lc_A_650"] / out["Lhalf_over_Lc_B_650"]
     cC = case(P, cfg, 650, "C")
     out["spread_identity_gap"] = abs(out["readings_spread_D_over_C"] / (cC.P1 / cC.P2) ** cC.m - 1.0)
     out["LhalfA_650_over_Lc_1e1_printed"] = out["Lhalf_A_650"] / float(P["anchors"][650]["Lc_1e1"])
@@ -226,16 +253,24 @@ def model_rows(P, cfg):
     out["meas_ratio_overlap"] = out["win_hi"] - out["win_lo"]
     # readings over the P'' scan (650 C; the ratio does not depend on T)
     scan = {r: np.array([M.l_half(case(P, cfg, 650, r, P2=p2)) for p2 in P2_SCAN]) / out["Lc_650"]
-            for r in M.READINGS}
+            for r in M.ALL_READINGS}
     for p2 in (5.0, 20.0):
-        for r in M.READINGS:
+        for r in M.ALL_READINGS:
             out[f"Lhalf_over_Lc_{r}_650_P2_{p2:g}"] = M.l_half(case(P, cfg, 650, r, P2=p2)) / out["Lc_650"]
     out["factor_A_above_window"] = out["Lhalf_over_Lc_A_650"] / out["win_hi"]
     out["factor_B_below_window"] = out["win_lo"] / out["Lhalf_over_Lc_B_650"]
     out["factor_A_above_worst"] = float(np.min(scan["A"])) / out["win_hi"]
     out["factor_B_below_worst"] = out["win_lo"] / float(np.max(scan["B"]))
-    out["readings_ordered"] = bool(np.all(scan["C"] < scan["B"]) and np.all(scan["B"] < scan["A"])
-                                   and np.all(scan["A"] < scan["D"]))
+    out["readings_ordered"] = bool(np.all(scan["C"] < scan["B"]) and np.all(scan["B"] < scan["E"])
+                                   and np.all(scan["E"] < scan["A"]) and np.all(scan["A"] < scan["D"]))
+    # the averaged rate E against the measured thicknesses (nominal, P'' = 10 Pa) and against the window
+    for T in (650, 800):
+        out[f"Lhalf_E_{T}_cm"] = out[f"Lhalf_E_{T}"]
+        out[f"E_below_meas_{T}"] = 100.0 * (1.0 - out[f"Lhalf_E_{T}"] / float(P["meas"][T]))
+    out["factor_E_below_window"] = out["win_lo"] / float(np.max(scan["E"]))
+    out["pressure_ratio"] = cC.P1 / cC.P2
+    out["order_A_thick"], out["order_A_thin"] = (flux_order(P, cfg, "A", x) for x in (ORDER_L[0], ORDER_L[-1]))
+    out["order_E_thick"], out["order_E_thin"] = (flux_order(P, cfg, "E", x) for x in (ORDER_L[0], ORDER_L[-1]))
     out["scan"] = scan
     # factors against each temperature's own corner interval (the union of the two intervals)
     lo_T = min(out[f"meas_ratio_{T}_lo"] for T in (650, 800))
@@ -267,7 +302,7 @@ def model_rows(P, cfg):
     for T in (650, 800):
         lc5 = out[f"Lc_{T}"]
         lc1 = lc5 * 1e-4 ** (cfg.a - cfg.m)
-        for r in M.READINGS + ("meas",):
+        for r in M.ALL_READINGS + ("meas",):
             v = out[f"Lhalf_{r}_{T}"] if r != "meas" else float(P["meas"][T])
             lab.append(f"{r}{T}:" + ("below" if v < lc5 else "above" if v > lc1 else "inside"))
     out["bracket_labels"] = " ".join(lab)
@@ -311,6 +346,7 @@ def model_rows(P, cfg):
     out["small_slope_richardson"] = 2.0 * f[2] - f[1]      # first-order Richardson on the two smallest steps
     out["small_slope_analytic"] = (cfg.m - cfg.a) / 2.0
     out["small_limit_gap"] = abs(ratio(1e-7, "A") - 1.0)
+    out["small_limit_gap_E"] = abs(ratio(1e-7, "E") - 1.0)
     rr = find_roots(lambda d: ratio(d, "A") - 1.1, 1e-3, 3.0, n_scan=48, xtol=1e-13)
     out["small_Delta10"] = rr["roots"][0] if len(rr["roots"]) == 1 else np.nan
     out["small_P2_over_P1_at_10pct"] = np.exp(-out["small_Delta10"])
@@ -347,6 +383,14 @@ def fv_rows(P, cfg):
     out["fv_a0_gap"] = max(abs(M.MembraneFV(c0, L_CONV, n, face=cfg.fv_face, sigma_factor=cfg.fv_sigma).solve()["J"]
                                / e0["J"] - 1.0) for n in (40, 1280))
     out["fv_finest_over_a0"] = (abs(sols[1280]["J"] - sols[640]["J"]) / abs(exact["J"])) / max(out["fv_a0_gap"], 1e-300)
+    # reading E (averaged rate) at the test thickness: Richardson (320, 640) of J against the closed form
+    # (run where the pymrm route itself differs from the baseline; a break row that leaves it alone records nan)
+    out["fvE_richardson_gap"] = np.nan
+    if (cfg.fv_face, cfg.fv_sigma) != (C0.fv_face, C0.fv_sigma) or cfg == C0:
+        cE = case(P, cfg, 650, "E")
+        jE = {n: M.MembraneFV(cE, L_TEST, n, face=cfg.fv_face, sigma_factor=cfg.fv_sigma).solve()["J"]
+              for n in (320, 640)}
+        out["fvE_richardson_gap"] = abs((4.0 * jE[640] - jE[320]) / 3.0 / M.kirchhoff(cE, L_TEST)["J"] - 1.0)
     # test point by pymrm (reading A, L = 0.16 cm), for the profile figure and the check
     out["fv_test_sol"] = M.MembraneFV(c, L_TEST, 640, face=cfg.fv_face, sigma_factor=cfg.fv_sigma).solve()
     out["fv_test_nit"] = out["fv_test_sol"]["nit"]
