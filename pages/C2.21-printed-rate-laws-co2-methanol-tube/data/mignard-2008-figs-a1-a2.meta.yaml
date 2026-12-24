@@ -1,0 +1,31 @@
+dataset_id: mignard-2008-figs-a1-a2
+title: 'Figs. A1 and A2 of Mignard and Pritchard (2008): carbon conversion to methanol calculated by them with the 1996 law'
+provenance_tier:
+  tier: 4
+  note: Read by eye from the page image.
+source:
+  authors:
+  - Mignard, D.
+  - Pritchard, C.
+  year: 2008
+  title: On the use of electrolytic hydrogen from variable renewable energies for the enhanced conversion of biomass to fuels
+  container: Chemical Engineering Research and Design 86(5), 473-487
+  doi: 10.1016/j.cherd.2007.12.008
+  access: Publisher PDF held outside the repository, lawful access. No PDF and no page image is stored in this repository.
+  licence: facts extracted; no figure or page image is reproduced
+acquisition:
+  method: digitised
+  resolution: 400 ppi page image
+  figure: Figs. A1 and A2, p. 484
+  procedure: Open markers (the calculated values) at 2, 4, 10 and 20 % CO2, read by eye against the axis ticks.
+  operator: Claude Opus 5.6 (assisted)
+  date: '2026-12-24'
+  estimated_error: 2 points of conversion
+conditions: The feeds of Klier et al. (1982), 70 % H2, CO2 as given, the rest CO; 75 bar.
+columns:
+- {name: T_C, unit: degC, description: temperature}
+- {name: CO2_percent, unit: '%', description: CO2 in the feed}
+- {name: A1_percent, unit: '%', description: carbon conversion to methanol with the constants of 1996 (Fig. A1)}
+- {name: A2_percent, unit: '%', description: the same after the change of two energies (Fig. A2)}
+status: complete
+redistribution_basis: Numerical values are facts, not protected by copyright (Feist, 1991); extraction for scientific research is covered by Art. 15n Auteurswet (DSM Art. 3). No figure or page image is reproduced.

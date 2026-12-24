@@ -1,0 +1,40 @@
+dataset_id: seidel-2018-fig2-phi
+title: 'Fig. 2 of Seidel et al. (2018): share of reduced sites in 140 steady experiments'
+provenance_tier:
+  tier: 4
+  note: DIGITISED from vector graphics; values of the MODEL.
+source:
+  authors:
+  - Seidel, C.
+  - Jörke, A.
+  - Vollbrecht, B.
+  - Seidel-Morgenstern, A.
+  - Kienle, A.
+  year: 2018
+  title: Kinetic modeling of methanol synthesis from renewable resources
+  container: Chemical Engineering Science 175, 130-138
+  doi: 10.1016/j.ces.2017.09.043
+  access: Publisher PDF and Supporting Information held outside the repository, lawful access. No PDF and no page
+    image is stored in this repository.
+  licence: facts extracted; no figure or page image is reproduced
+acquisition:
+  method: digitised
+  resolution: 1e-4 in phi
+  figure: Fig. 2, p. 135
+  tool: poppler pdftocairo and the planner's scripts, kept in the build notes (c221_data/), not in the repository
+  procedure: Vector path of the drawn line, calibrated on the grid lines; experiment numbers come out as integers.
+  operator: planner (Claude Opus 5.6, assisted); sidecar by the builder
+  date: '2026-12-24'
+  estimated_error: about 1e-3 in phi
+conditions: 503.15 to 533.15 K, 30 to 60 bar, feeds from CO2 to CO; the temperature of each experiment is not used
+  by the page.
+columns:
+- name: experiment
+  unit: '-'
+  description: number of the experiment
+- name: phi_fig2
+  unit: '-'
+  description: share of reduced sites
+status: complete
+redistribution_basis: Numerical values are facts, not protected by copyright (Feist, 1991); extraction for scientific
+  research is covered by Art. 15n Auteurswet (DSM Art. 3). No figure, table image or page image is reproduced.

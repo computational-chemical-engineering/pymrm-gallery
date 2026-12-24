@@ -1,0 +1,93 @@
+dataset_id: slotboom-2020-si-table-e10
+title: 'Table E.10 of the Supporting Information of Slotboom et al. (2020): 94 methanol tube runs with a CO2/H2
+  feed'
+status: complete
+provenance_tier:
+  tier: 2
+  note: PRINTED table of measured values.
+source:
+  authors:
+  - Slotboom, Y.
+  - Bos, M. J.
+  - Pieper, J.
+  - Vrieswijk, V.
+  - Likozar, B.
+  - Kersten, S. R. A.
+  - Brilman, D. W. F.
+  year: 2020
+  title: Critical assessment of steady-state kinetic models for the synthesis of methanol over an industrial Cu/ZnO/Al2O3
+    catalyst
+  container: Chemical Engineering Journal 389, 124181
+  doi: 10.1016/j.cej.2020.124181
+  access: Publisher PDF and Supporting Information held outside the repository, lawful access. No PDF and no page
+    image is stored in this repository.
+  licence: facts extracted; no figure or page image is reproduced
+acquisition:
+  method: transcribed
+  resolution: 'as printed: two decimals in the mole percentages and the contraction'
+  figure: Table E.10, Supporting Information pp. 16 and 17
+  tool: text layer of the PDF (poppler pdftotext), compared row by row with the 300 ppi page images and digit by
+    digit with a second transcription
+  procedure: 'All 94 rows (runs 141 to 234) and all 17 columns. Exit compositions also equal the vector parity plots
+    of Figs. 9 and 10 within 1e-4. Element balances: the rows off by more than 1 % with the contraction 1/(1 + 2
+    y_CH3OH) are Twente runs and are listed on the page.'
+  operator: Claude Opus 5.6 (assisted)
+  date: '2026-12-24'
+  estimated_error: 'rounding of the print: 0.005 mole percent, 0.005 in gamma'
+conditions: 'Isothermal fixed beds, Johnson Matthey CP-488, 178 to 260 °C, 20 to 50 bar. Runs 141 to 223: Ljubljana,
+  bed 31.6 mm x 6.35 mm; 224 to 234: Twente, bed 0.28 m x 3 mm (paper, p. 7). Flow at 293 K and 1e5 Pa (paper, p.
+  2).'
+columns:
+- name: N
+  unit: '-'
+  description: run number
+- name: T_C
+  unit: °C
+  description: bed temperature
+- name: p_bar
+  unit: bar
+  description: pressure
+- name: flow_mL_min
+  unit: mL/min
+  description: feed flow at 293 K and 1e5 Pa
+- name: T_in_C
+  unit: °C
+  description: temperature of the feed gas
+- name: CO2_in
+  unit: mol %
+  description: feed
+- name: CO_in
+  unit: mol %
+  description: feed
+- name: H2_in
+  unit: mol %
+  description: feed
+- name: N2_in
+  unit: mol %
+  description: feed
+- name: CO2
+  unit: mol %
+  description: exit
+- name: CO
+  unit: mol %
+  description: exit
+- name: H2
+  unit: mol %
+  description: exit
+- name: CH3OH
+  unit: mol %
+  description: exit
+- name: H2O
+  unit: mol %
+  description: exit
+- name: N2
+  unit: mol %
+  description: exit
+- name: gamma
+  unit: '-'
+  description: contraction of the volume flow, two digits
+- name: rho_app
+  unit: kg/m3
+  description: apparent density of the catalyst bed
+redistribution_basis: Numerical values are facts, not protected by copyright (Feist, 1991); extraction for scientific
+  research is covered by Art. 15n Auteurswet (DSM Art. 3). No figure, table image or page image is reproduced.

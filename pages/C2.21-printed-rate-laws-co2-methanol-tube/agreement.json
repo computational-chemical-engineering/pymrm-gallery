@@ -1,0 +1,1129 @@
+{
+  "page": "C2.21",
+  "format": 2,
+  "env": {
+    "pymrm": "3.4.1",
+    "numpy": "2.5.4",
+    "scipy": "1.18.1",
+    "openblas_coretype": "Haswell",
+    "threads": "1"
+  },
+  "metrics": {
+    "k1_tube_ratio_min": {
+      "kind": "bound",
+      "value": 0.954798631009944,
+      "min": 0.94,
+      "basis": "chosen",
+      "note": "planning values were known when this limit was set"
+    },
+    "k1_tube_ratio_max": {
+      "kind": "bound",
+      "value": 1.00925778944015,
+      "max": 1.03,
+      "basis": "chosen",
+      "note": "planning values were known when this limit was set"
+    },
+    "k1_run_order_gap": {
+      "kind": "bound",
+      "value": 7.00000000000145e-05,
+      "max": 0.0001,
+      "basis": "chosen",
+      "note": "half a unit of the printed table is 5e-5"
+    },
+    "k2_phi_rms": {
+      "kind": "bound",
+      "value": 0.0015181514324471331,
+      "max": 0.005,
+      "basis": "chosen",
+      "note": "planning values were known when this limit was set"
+    },
+    "k3_X_seidel": {
+      "kind": "value",
+      "value": 3.1508667022147225,
+      "rtol": 0.005,
+      "unit": "points"
+    },
+    "k3_S_seidel": {
+      "kind": "value",
+      "value": 6.681718452974675,
+      "rtol": 0.005,
+      "unit": "points"
+    },
+    "k3_X_henkel_berty": {
+      "kind": "value",
+      "value": 7.6212551024805775,
+      "rtol": 0.005,
+      "unit": "points"
+    },
+    "k3_S_henkel_berty": {
+      "kind": "value",
+      "value": 10.497326684990686,
+      "rtol": 0.005,
+      "unit": "points"
+    },
+    "k3_X_henkel_fixed": {
+      "kind": "value",
+      "value": 8.193534149752342,
+      "rtol": 0.005,
+      "unit": "points"
+    },
+    "k3_S_henkel_fixed": {
+      "kind": "value",
+      "value": 10.787781079566853,
+      "rtol": 0.005,
+      "unit": "points"
+    },
+    "k3_S_graaf1988": {
+      "kind": "value",
+      "value": 15.132556739739714,
+      "rtol": 0.005,
+      "unit": "points"
+    },
+    "k3_S_graaf1990": {
+      "kind": "value",
+      "value": 15.320253926703101,
+      "rtol": 0.005,
+      "unit": "points"
+    },
+    "k3_S_nestler": {
+      "kind": "value",
+      "value": 20.41671490696033,
+      "rtol": 0.005,
+      "unit": "points"
+    },
+    "k3_X_bussche": {
+      "kind": "value",
+      "value": 3.3271381357226684,
+      "rtol": 0.005,
+      "unit": "points"
+    },
+    "k3_S_bussche": {
+      "kind": "value",
+      "value": 22.540539822584083,
+      "rtol": 0.005,
+      "unit": "points"
+    },
+    "k3_S_slotboom": {
+      "kind": "value",
+      "value": 5.468179605881571,
+      "rtol": 0.005,
+      "unit": "points"
+    },
+    "k3_Y_slotboom": {
+      "kind": "value",
+      "value": 1.4458229410262484,
+      "rtol": 0.005,
+      "unit": "points"
+    },
+    "k3_seidel_S_ideal": {
+      "kind": "bound",
+      "value": 6.681718452974675,
+      "max": 8.0,
+      "basis": "chosen",
+      "note": "planning values were known when this limit was set"
+    },
+    "k3_seidel_S_srk": {
+      "kind": "bound",
+      "value": 6.585100108419693,
+      "max": 8.0,
+      "basis": "chosen",
+      "note": "planning values were known when this limit was set"
+    },
+    "k3_seidel_X_ideal": {
+      "kind": "bound",
+      "value": 3.1508667022147225,
+      "max": 4.0,
+      "basis": "chosen",
+      "note": "planning values were known when this limit was set"
+    },
+    "k3_seidel_X_srk": {
+      "kind": "bound",
+      "value": 3.624548017497906,
+      "max": 4.0,
+      "basis": "chosen",
+      "note": "planning values were known when this limit was set"
+    },
+    "k3_gap_ideal": {
+      "kind": "bound",
+      "value": 3.815608232016011,
+      "min": 2.0,
+      "basis": "chosen",
+      "note": "planning values were known when this limit was set"
+    },
+    "k3_gap_srk": {
+      "kind": "bound",
+      "value": 4.916265378807848,
+      "min": 2.0,
+      "basis": "chosen",
+      "note": "planning values were known when this limit was set"
+    },
+    "k3_yield_five_max": {
+      "kind": "bound",
+      "value": 2.9222910621357676,
+      "max": 3.0,
+      "basis": "chosen",
+      "note": "planning values were known when this limit was set"
+    },
+    "k3_variants_seidel_first": {
+      "kind": "exact",
+      "value": 14,
+      "margin": 1.86398200072981,
+      "min_margin": 0.5
+    },
+    "k3_series_seidel_first": {
+      "kind": "exact",
+      "value": 13,
+      "margin": 0.28600811175506635,
+      "min_margin": 0.05
+    },
+    "k3_boot_low": {
+      "kind": "value",
+      "value": 2.2312880876137164,
+      "rtol": 0.05,
+      "unit": "points",
+      "note": "2.5 % point of the lead, whole series drawn at random, seed 0"
+    },
+    "k3_boot_high": {
+      "kind": "value",
+      "value": 5.083749906196402,
+      "rtol": 0.05,
+      "unit": "points",
+      "note": "97.5 % point of the same"
+    },
+    "k3_cold_lead": {
+      "kind": "value",
+      "value": 2.399932089225217,
+      "rtol": 0.01,
+      "unit": "points"
+    },
+    "k4_share_bussche": {
+      "kind": "value",
+      "value": 0.6192095690472299,
+      "rtol": 0.005,
+      "unit": "fraction of the converted CO2"
+    },
+    "k4_yield_ratio_bussche": {
+      "kind": "value",
+      "value": 0.6820539228587155,
+      "rtol": 0.005,
+      "unit": "median calculated over measured methanol"
+    },
+    "k4_share_nestler": {
+      "kind": "value",
+      "value": 0.567715530368941,
+      "rtol": 0.005,
+      "unit": "fraction of the converted CO2"
+    },
+    "k4_yield_ratio_nestler": {
+      "kind": "value",
+      "value": 0.7947227246456241,
+      "rtol": 0.005,
+      "unit": "median calculated over measured methanol"
+    },
+    "k4_share_seidel": {
+      "kind": "value",
+      "value": 0.33292599756865526,
+      "rtol": 0.005,
+      "unit": "fraction of the converted CO2"
+    },
+    "k4_yield_ratio_seidel": {
+      "kind": "value",
+      "value": 1.1605443202689407,
+      "rtol": 0.005,
+      "unit": "median calculated over measured methanol"
+    },
+    "k4_conversion_ratio_seidel": {
+      "kind": "value",
+      "value": 1.2476237519707258,
+      "rtol": 0.005,
+      "unit": "median calculated over measured conversion"
+    },
+    "k4_share_measured": {
+      "kind": "value",
+      "value": 0.2848770077901296,
+      "rtol": 0.005,
+      "unit": "fraction of the converted CO2"
+    },
+    "k4_hot_difference": {
+      "kind": "bound",
+      "value": 0.04035036784746371,
+      "max": 0.5,
+      "basis": "chosen",
+      "note": "planning values were known when this limit was set; points"
+    },
+    "r3_seidel_cold_outside": {
+      "kind": "exact",
+      "value": 35
+    },
+    "r3_nestler_cold_outside": {
+      "kind": "exact",
+      "value": 23
+    },
+    "r3_nestler_cold_inside_S": {
+      "kind": "value",
+      "value": 22.458452157229083,
+      "rtol": 0.005,
+      "unit": "points"
+    },
+    "k4_hot_S_seidel_ideal": {
+      "kind": "bound",
+      "value": 4.91133669774491,
+      "max": 8.0,
+      "basis": "chosen",
+      "note": "planning values were known when this limit was set"
+    },
+    "k4_hot_S_seidel_srk": {
+      "kind": "bound",
+      "value": 5.08646188213987,
+      "max": 8.0,
+      "basis": "chosen",
+      "note": "planning values were known when this limit was set"
+    },
+    "k4_hot_S_nestler_ideal": {
+      "kind": "bound",
+      "value": 6.390349472039637,
+      "max": 8.0,
+      "basis": "chosen",
+      "note": "planning values were known when this limit was set"
+    },
+    "k4_hot_S_nestler_srk": {
+      "kind": "bound",
+      "value": 7.620562468683743,
+      "max": 8.0,
+      "basis": "chosen",
+      "note": "planning values were known when this limit was set"
+    },
+    "k4_hot_S_bussche_ideal": {
+      "kind": "bound",
+      "value": 4.8709863298974465,
+      "max": 8.0,
+      "basis": "chosen",
+      "note": "planning values were known when this limit was set"
+    },
+    "k4_hot_S_bussche_srk": {
+      "kind": "bound",
+      "value": 5.303723969721522,
+      "max": 8.0,
+      "basis": "chosen",
+      "note": "planning values were known when this limit was set"
+    },
+    "k4_low_bussche": {
+      "kind": "exact",
+      "value": 33,
+      "margin": 0.001405990075749967,
+      "min_margin": 0.0005,
+      "note": "margin lowered after the first run"
+    },
+    "k4_low_nestler": {
+      "kind": "exact",
+      "value": 29,
+      "margin": 0.005472565470296028,
+      "min_margin": 0.0005,
+      "note": "margin lowered after the first run"
+    },
+    "k5_own_pair_159_162": {
+      "kind": "bound",
+      "value": 1.915979643910772,
+      "max": 2.6,
+      "basis": "chosen",
+      "note": "planning values were known when this limit was set"
+    },
+    "k5_own_pair_171_175": {
+      "kind": "bound",
+      "value": 2.4504808898296115,
+      "max": 2.6,
+      "basis": "chosen",
+      "note": "planning values were known when this limit was set"
+    },
+    "k5_own_pair_194_197": {
+      "kind": "bound",
+      "value": 2.091842545421375,
+      "max": 2.6,
+      "basis": "chosen",
+      "note": "planning values were known when this limit was set"
+    },
+    "k5_printed_min": {
+      "kind": "bound",
+      "value": 3.012335888593326,
+      "min": 3.0,
+      "basis": "chosen",
+      "note": "planning values were known when this limit was set"
+    },
+    "k5_printed_max": {
+      "kind": "value",
+      "value": 6.115615423901222,
+      "rtol": 0.005,
+      "unit": "points"
+    },
+    "k5_printed_seidel": {
+      "kind": "value",
+      "value": 2.2607938417826694,
+      "rtol": 0.005,
+      "unit": "points"
+    },
+    "k5_twente_min": {
+      "kind": "value",
+      "value": 2.1573882189506963,
+      "rtol": 0.01,
+      "unit": "points"
+    },
+    "k5_twente_max": {
+      "kind": "value",
+      "value": 2.9381412824351814,
+      "rtol": 0.01,
+      "unit": "points"
+    },
+    "k5_twente_better": {
+      "kind": "exact",
+      "value": 6,
+      "margin": 0.07419460615814444,
+      "min_margin": 0.02,
+      "note": "limit set after the run"
+    },
+    "k5_twente_loss": {
+      "kind": "bound",
+      "value": 0.22182876803299978,
+      "min": 0.1,
+      "basis": "chosen",
+      "note": "limit set after the run: smallest loss against the worst of the three Ljubljana pairs"
+    },
+    "k5_cross_worse": {
+      "kind": "exact",
+      "value": 20,
+      "margin": 0.022076441798525526,
+      "min_margin": 0.001,
+      "note": "limit set after the run"
+    },
+    "k5_cross_worse_contraction": {
+      "kind": "exact",
+      "value": 33,
+      "margin": 0.010349484140310228,
+      "min_margin": 0.001,
+      "note": "limit set after the run"
+    },
+    "k5_within_near": {
+      "kind": "exact",
+      "value": 121,
+      "margin": 0.1255091054391908,
+      "min_margin": 0.001,
+      "note": "limit set after the run"
+    },
+    "k5_within": {
+      "kind": "exact",
+      "value": 58,
+      "margin": 0.11571163660028772,
+      "min_margin": 0.001,
+      "note": "limit set after the run"
+    },
+    "k5_scan_fits": {
+      "kind": "exact",
+      "value": 84,
+      "structural": true,
+      "note": "14 series times 6 laws"
+    },
+    "k5_scan_worse_240": {
+      "kind": "exact",
+      "value": 3
+    },
+    "k5_scan_third_230": {
+      "kind": "exact",
+      "value": 0,
+      "margin": 0.2206436409718182,
+      "min_margin": 0.001,
+      "note": "limit set after the run: fits that do worse, revealed by a third run at 230 \u00b0C"
+    },
+    "k5_scan_at_50bar": {
+      "kind": "exact",
+      "value": 66,
+      "margin": 0.6866039680062137,
+      "min_margin": 0.001,
+      "note": "limit set after the run"
+    },
+    "k5_scan_better_230": {
+      "kind": "exact",
+      "value": 82
+    },
+    "k5_scan_better_240": {
+      "kind": "exact",
+      "value": 81
+    },
+    "k5_scan_better_260": {
+      "kind": "exact",
+      "value": 69
+    },
+    "k5_scan_ran_away_240": {
+      "kind": "exact",
+      "value": 4
+    },
+    "k5_scan_median_max": {
+      "kind": "value",
+      "value": 2.103703264585505,
+      "rtol": 0.01,
+      "unit": "points"
+    },
+    "r2_adjusted_S": {
+      "kind": "value",
+      "value": 9.97568590905705,
+      "rtol": 0.005,
+      "unit": "points"
+    },
+    "r2_adjusted_X": {
+      "kind": "value",
+      "value": 4.582918883928549,
+      "rtol": 0.005,
+      "unit": "points"
+    },
+    "r2_klier_A1": {
+      "kind": "bound",
+      "value": 0.5284300039110921,
+      "max": 2.0,
+      "basis": "chosen",
+      "note": "points; the reading error of the figure is about 2"
+    },
+    "r2_klier_kept": {
+      "kind": "value",
+      "value": 61.948593277868824,
+      "rtol": 0.01,
+      "unit": "% carbon conversion"
+    },
+    "r2_klier_pivot": {
+      "kind": "value",
+      "value": 69.48249086621668,
+      "rtol": 0.01,
+      "unit": "% carbon conversion"
+    },
+    "r2_adjusted_pivot_S": {
+      "kind": "value",
+      "value": 22.06769312532859,
+      "rtol": 0.005,
+      "unit": "points"
+    },
+    "r2_adjusted_level_methanol": {
+      "kind": "value",
+      "value": 2.2085055668185487,
+      "rtol": 0.01
+    },
+    "r2_adjusted_level_shift": {
+      "kind": "value",
+      "value": 0.45116906205680873,
+      "rtol": 0.01
+    },
+    "r4_lab_gap": {
+      "kind": "value",
+      "value": 11.993772967714955,
+      "rtol": 0.01,
+      "unit": "points"
+    },
+    "r4_above_equilibrium": {
+      "kind": "exact",
+      "value": 13,
+      "margin": 0.00020617799890523814,
+      "min_margin": 0.0001
+    },
+    "r4_above_equilibrium_srk": {
+      "kind": "exact",
+      "value": 8,
+      "margin": 0.0004954196937320132,
+      "min_margin": 0.0001
+    },
+    "d_balance_rows": {
+      "kind": "exact",
+      "value": 5,
+      "margin": 0.019027413279370207,
+      "min_margin": 0.01,
+      "note": "margin lowered after the first run"
+    },
+    "r7_S_bussche_refit": {
+      "kind": "value",
+      "value": 4.040140291202802,
+      "rtol": 0.005,
+      "unit": "points"
+    },
+    "r7_S_seidel_refit": {
+      "kind": "value",
+      "value": 7.269523989109344,
+      "rtol": 0.005,
+      "unit": "points"
+    },
+    "r7_S_graaf_refit": {
+      "kind": "value",
+      "value": 6.801441068983638,
+      "rtol": 0.005,
+      "unit": "points"
+    },
+    "r7_S_bussche_refit_b": {
+      "kind": "value",
+      "value": 13.357974346524776,
+      "rtol": 0.005,
+      "unit": "points"
+    },
+    "k4_hot_near_equilibrium": {
+      "kind": "exact",
+      "value": 29,
+      "note": "limit set after the run: hot runs above 0.9 of the equilibrium conversion"
+    },
+    "k4_hot_runs": {
+      "kind": "exact",
+      "value": 44,
+      "structural": true
+    },
+    "r7_curve_b": {
+      "kind": "bound",
+      "value": 0.5840609153333864,
+      "max": 1.5,
+      "basis": "chosen",
+      "note": "planning values were known when this limit was set"
+    },
+    "r7_curve_B": {
+      "kind": "bound",
+      "value": 10.691538962329641,
+      "min": 8.0,
+      "basis": "chosen",
+      "note": "planning values were known when this limit was set"
+    },
+    "r7_basket_seidel": {
+      "kind": "value",
+      "value": 11.686250871246193,
+      "rtol": 0.02,
+      "unit": "points"
+    },
+    "r7_basket_bussche": {
+      "kind": "value",
+      "value": 47.85125060073309,
+      "rtol": 0.02,
+      "unit": "points"
+    },
+    "r7_basket_nestler": {
+      "kind": "value",
+      "value": 44.76897899506953,
+      "rtol": 0.02,
+      "unit": "points"
+    },
+    "r7_basket_graaf1988": {
+      "kind": "value",
+      "value": 3.734147127494134,
+      "rtol": 0.02,
+      "unit": "points"
+    },
+    "r7_basket_graaf1990": {
+      "kind": "value",
+      "value": 4.715146923227769,
+      "rtol": 0.02,
+      "unit": "points"
+    },
+    "r7_basket_henkel_fixed": {
+      "kind": "value",
+      "value": 5.509130238963966,
+      "rtol": 0.02,
+      "unit": "points"
+    },
+    "r7_other_measured": {
+      "kind": "value",
+      "value": 0.5068622514917739,
+      "rtol": 0.005,
+      "unit": "CO in the products"
+    },
+    "r7_other_bussche": {
+      "kind": "value",
+      "value": 0.5657087281948313,
+      "rtol": 0.005,
+      "unit": "CO in the products"
+    },
+    "r7_other_seidel": {
+      "kind": "value",
+      "value": 0.3299715268829032,
+      "rtol": 0.005,
+      "unit": "CO in the products"
+    },
+    "r7_other_nestler": {
+      "kind": "value",
+      "value": 0.6675800272300872,
+      "rtol": 0.005,
+      "unit": "CO in the products"
+    },
+    "r7_other_slotboom": {
+      "kind": "value",
+      "value": 0.22799147515299717,
+      "rtol": 0.005,
+      "unit": "CO in the products"
+    },
+    "r7_other_order": {
+      "kind": "bound",
+      "value": 11.804424790581326,
+      "min": 5.0,
+      "basis": "chosen",
+      "note": "limit set after the run: points by which the mean of the 1996 law is nearer to the measured mean than Seidel's"
+    },
+    "r7_other_nearer": {
+      "kind": "exact",
+      "value": 6
+    },
+    "r7_other_flow_spread": {
+      "kind": "value",
+      "value": 7.573860660031428,
+      "rtol": 0.01
+    },
+    "v_order_dev": {
+      "kind": "bound",
+      "value": 0.04503337269222574,
+      "max": 0.05,
+      "basis": "theory",
+      "note": "first-order upwind; largest distance from 1 over eight laws, X and S"
+    },
+    "v_order_signal": {
+      "kind": "bound",
+      "value": 0.00030065064205161973,
+      "min": 1e-05,
+      "basis": "tolerance",
+      "note": "the finest change is at least 1e4 times the newton and LSODA tolerances (1e-9)"
+    },
+    "v_route_gap": {
+      "kind": "bound",
+      "value": 9.011318463092444e-06,
+      "max": 1e-05,
+      "basis": "tolerance",
+      "note": "Richardson(200, 400) against LSODA"
+    },
+    "v_zero_conversion": {
+      "kind": "bound",
+      "value": 3.733872454392273e-06,
+      "max": 0.0001,
+      "basis": "theory"
+    },
+    "v_long_tube": {
+      "kind": "bound",
+      "value": 2.220446049250313e-16,
+      "max": 1e-05,
+      "basis": "tolerance"
+    },
+    "v_jacobian": {
+      "kind": "bound",
+      "value": 0.0006295687747428704,
+      "max": 0.002,
+      "basis": "tolerance",
+      "note": "NumJac takes one-sided differences; limit raised from 1e-4 after the first run"
+    },
+    "v_elements": {
+      "kind": "bound",
+      "value": 1.887379141862766e-15,
+      "max": 1e-09,
+      "basis": "identity",
+      "structural": true
+    },
+    "n_runs": {
+      "kind": "exact",
+      "value": 94,
+      "structural": true,
+      "note": "rows of Table E.10"
+    },
+    "o_six_min": {
+      "kind": "value",
+      "value": 10.497326684990686,
+      "rtol": 0.005,
+      "unit": "points"
+    },
+    "o_six_max": {
+      "kind": "value",
+      "value": 22.540539822584083,
+      "rtol": 0.005,
+      "unit": "points"
+    }
+  },
+  "quoted": {
+    "n_runs": [
+      "94"
+    ],
+    "k4_share_measured": [
+      "28 %"
+    ],
+    "k4_share_bussche": [
+      "62 %"
+    ],
+    "k4_share_seidel": [
+      "33 %"
+    ],
+    "r3_seidel_cold_outside": [
+      "35"
+    ],
+    "r3_nestler_cold_outside": [
+      "23"
+    ],
+    "r3_nestler_cold_inside_S": [
+      "22.5"
+    ],
+    "r4_lab_gap": [
+      "12"
+    ],
+    "k3_gap_ideal": [
+      "4"
+    ],
+    "k3_cold_lead": [
+      "2"
+    ],
+    "k3_S_graaf1988": [
+      "15"
+    ],
+    "k4_yield_ratio_bussche": [
+      "0.68"
+    ],
+    "k4_yield_ratio_seidel": [
+      "1.16"
+    ]
+  },
+  "breaks": {
+    "k3_X_seidel": [
+      "every temperature 3 K high",
+      "catalyst per flow 10 % high"
+    ],
+    "k3_S_seidel": [
+      "every temperature 3 K high"
+    ],
+    "k3_X_henkel_berty": [
+      "every temperature 3 K high",
+      "catalyst per flow 10 % high"
+    ],
+    "k3_S_henkel_berty": [
+      "every temperature 3 K high",
+      "catalyst per flow 10 % high"
+    ],
+    "k3_X_henkel_fixed": [
+      "every temperature 3 K high",
+      "catalyst per flow 10 % high"
+    ],
+    "k3_S_henkel_fixed": [
+      "every temperature 3 K high",
+      "catalyst per flow 10 % high"
+    ],
+    "k3_S_graaf1988": [
+      "every temperature 3 K high",
+      "catalyst per flow 10 % high"
+    ],
+    "k3_S_graaf1990": [
+      "every temperature 3 K high",
+      "catalyst per flow 10 % high"
+    ],
+    "k3_S_nestler": [
+      "every temperature 3 K high",
+      "catalyst per flow 10 % high"
+    ],
+    "k3_X_bussche": [
+      "every temperature 3 K high",
+      "catalyst per flow 10 % high"
+    ],
+    "k3_S_bussche": [
+      "every temperature 3 K high",
+      "catalyst per flow 10 % high"
+    ],
+    "k3_S_slotboom": [
+      "every temperature 3 K high",
+      "catalyst per flow 10 % high"
+    ],
+    "k3_Y_slotboom": [
+      "every temperature 3 K high",
+      "catalyst per flow 10 % high"
+    ],
+    "k4_yield_ratio_bussche": [
+      "every temperature 3 K high"
+    ],
+    "k4_yield_ratio_nestler": [
+      "every temperature 3 K high"
+    ],
+    "k4_yield_ratio_seidel": [
+      "every temperature 3 K high"
+    ],
+    "k4_conversion_ratio_seidel": [
+      "every temperature 3 K high"
+    ],
+    "k4_share_seidel": [
+      "every temperature 3 K high"
+    ],
+    "r3_nestler_cold_inside_S": [
+      "every temperature 3 K high"
+    ],
+    "k3_cold_lead": [
+      "every temperature 3 K high"
+    ],
+    "r4_above_equilibrium": [
+      "sensitivity: equilibrium constants of the corrigendum"
+    ],
+    "r4_above_equilibrium_srk": [
+      "sensitivity: equilibrium constants of the corrigendum"
+    ],
+    "r3_seidel_cold_outside": [
+      "the data ranges of Seidel's and Nestler's law exchanged"
+    ],
+    "r3_nestler_cold_outside": [
+      "the data ranges of Seidel's and Nestler's law exchanged"
+    ],
+    "k1_tube_ratio_max": [
+      "catalyst per flow 10 % high"
+    ],
+    "k1_tube_ratio_min": [
+      "ideal gas in the comparison with the authors' tubes"
+    ],
+    "k1_run_order_gap": [
+      "runs of the parity plot shifted by one"
+    ],
+    "k2_phi_rms": [
+      "Seidel's law with the energies of 2018",
+      "Seidel's law as printed in 2018"
+    ],
+    "k3_seidel_X_ideal": [
+      "Seidel's law with the energies of 2018"
+    ],
+    "k3_seidel_X_srk": [
+      "Seidel's law with the energies of 2018"
+    ],
+    "k3_seidel_S_ideal": [
+      "Seidel's law as printed in 2018"
+    ],
+    "k3_seidel_S_srk": [
+      "Seidel's law as printed in 2018"
+    ],
+    "k3_gap_ideal": [
+      "Seidel's law as printed in 2018"
+    ],
+    "k3_gap_srk": [
+      "Seidel's law as printed in 2018"
+    ],
+    "k3_variants_seidel_first": [
+      "Seidel's law as printed in 2018"
+    ],
+    "k3_series_seidel_first": [
+      "Seidel's law as printed in 2018"
+    ],
+    "k3_boot_low": [
+      "Seidel's law as printed in 2018"
+    ],
+    "k3_boot_high": [
+      "Seidel's law as printed in 2018"
+    ],
+    "k5_printed_seidel": [
+      "Seidel's law as printed in 2018"
+    ],
+    "k4_hot_S_seidel_ideal": [
+      "Seidel's law as printed in 2018"
+    ],
+    "k4_hot_S_seidel_srk": [
+      "Seidel's law as printed in 2018"
+    ],
+    "r2_adjusted_S": [
+      "sensitivity: adjusted energies with the fitted values kept at 501.57 K"
+    ],
+    "r2_adjusted_X": [
+      "adjusted constants, 3 K high"
+    ],
+    "r2_adjusted_pivot_S": [
+      "adjusted constants, 3 K high"
+    ],
+    "r2_klier_A1": [
+      "feeds of Klier et al. at a contact time of 5 for 13 kg s/mol"
+    ],
+    "r2_klier_kept": [
+      "feeds of Klier et al. at a contact time of 5 for 13 kg s/mol"
+    ],
+    "r2_klier_pivot": [
+      "feeds of Klier et al. at a contact time of 5 for 13 kg s/mol"
+    ],
+    "r2_adjusted_level_methanol": [
+      "adjusted constants compared at 483 K for 501.57 K"
+    ],
+    "r2_adjusted_level_shift": [
+      "adjusted constants compared at 483 K for 501.57 K"
+    ],
+    "k4_share_bussche": [
+      "shift five times slower"
+    ],
+    "k4_share_nestler": [
+      "shift five times slower"
+    ],
+    "k4_low_bussche": [
+      "shift five times slower"
+    ],
+    "k4_low_nestler": [
+      "shift five times slower"
+    ],
+    "k5_printed_min": [
+      "shift five times slower"
+    ],
+    "k4_hot_S_nestler_ideal": [
+      "shift five times slower"
+    ],
+    "k4_hot_S_nestler_srk": [
+      "shift five times slower"
+    ],
+    "k4_hot_difference": [
+      "methanol rate of the 1996 constants 0.3 times as fast"
+    ],
+    "k4_hot_S_bussche_ideal": [
+      "methanol rate of the 1996 constants 0.3 times as fast"
+    ],
+    "k4_hot_S_bussche_srk": [
+      "methanol rate of the 1996 constants 0.3 times as fast"
+    ],
+    "k4_share_measured": [
+      "the cold window taken as all 94 runs"
+    ],
+    "k3_yield_five_max": [
+      "methanol rates 1.5 times as fast"
+    ],
+    "k5_printed_max": [
+      "methanol rates 1.5 times as fast"
+    ],
+    "k5_own_pair_159_162": [
+      "one factor for both reactions"
+    ],
+    "k5_own_pair_171_175": [
+      "one factor for both reactions"
+    ],
+    "k5_own_pair_194_197": [
+      "one factor for both reactions"
+    ],
+    "k5_twente_min": [
+      "one factor for both reactions"
+    ],
+    "k5_twente_max": [
+      "one factor for both reactions"
+    ],
+    "k5_twente_better": [
+      "one factor for both reactions"
+    ],
+    "k5_within_near": [
+      "factors from two Twente runs scored on the Ljubljana runs"
+    ],
+    "k5_within": [
+      "factors from two Twente runs scored on the Ljubljana runs"
+    ],
+    "k5_twente_loss": [
+      "all 83 Ljubljana runs fitted instead of the eleven Twente runs"
+    ],
+    "k5_cross_worse": [
+      "sensitivity: the two contractions of the Twente data exchanged"
+    ],
+    "k5_cross_worse_contraction": [
+      "sensitivity: the two contractions of the Twente data exchanged"
+    ],
+    "k5_scan_better_230": [
+      "scan with the runs at 260 \u00b0C for those at 240 \u00b0C"
+    ],
+    "k5_scan_better_240": [
+      "scan with the runs at 260 \u00b0C for those at 240 \u00b0C"
+    ],
+    "k5_scan_median_max": [
+      "scan with the runs at 260 \u00b0C for those at 240 \u00b0C"
+    ],
+    "k5_scan_ran_away_240": [
+      "scan with the runs at 260 \u00b0C for those at 240 \u00b0C"
+    ],
+    "k5_scan_worse_240": [
+      "scan with the runs at 260 \u00b0C for those at 240 \u00b0C"
+    ],
+    "k5_scan_third_230": [
+      "third run at 260 \u00b0C for the one at 230 \u00b0C"
+    ],
+    "k5_scan_at_50bar": [
+      "fits at 50 bar with the runs at 260 \u00b0C for those at 240 \u00b0C"
+    ],
+    "r7_S_bussche_refit_b": [
+      "water constant of Table B.3 taken from B instead of b"
+    ],
+    "k4_hot_near_equilibrium": [
+      "sensitivity: closeness to equilibrium with fugacity coefficients"
+    ],
+    "k5_scan_better_260": [
+      "scan with the runs at 240 \u00b0C for those at 260 \u00b0C"
+    ],
+    "r4_lab_gap": [
+      "laboratories compared without a correction for flow and feed"
+    ],
+    "d_balance_rows": [
+      "element balances with the printed contraction"
+    ],
+    "r7_S_bussche_refit": [
+      "refitted and mixed-reactor cases 3 K high"
+    ],
+    "r7_S_seidel_refit": [
+      "refitted and mixed-reactor cases 3 K high"
+    ],
+    "r7_S_graaf_refit": [
+      "refitted and mixed-reactor cases 3 K high"
+    ],
+    "r7_basket_seidel": [
+      "refitted and mixed-reactor cases 3 K high"
+    ],
+    "r7_basket_graaf1988": [
+      "refitted and mixed-reactor cases 3 K high"
+    ],
+    "r7_basket_graaf1990": [
+      "refitted and mixed-reactor cases 3 K high"
+    ],
+    "r7_basket_henkel_fixed": [
+      "refitted and mixed-reactor cases 3 K high"
+    ],
+    "r7_basket_bussche": [
+      "mixed reactor with the shift five times slower"
+    ],
+    "r7_basket_nestler": [
+      "mixed reactor with the shift five times slower"
+    ],
+    "r7_other_bussche": [
+      "runs of Mbatha et al. with the shift five times slower"
+    ],
+    "r7_other_seidel": [
+      "runs of Mbatha et al. with the shift five times slower"
+    ],
+    "r7_other_nestler": [
+      "runs of Mbatha et al. with the shift five times slower"
+    ],
+    "r7_other_slotboom": [
+      "runs of Mbatha et al. with the shift five times slower"
+    ],
+    "r7_other_order": [
+      "runs of Mbatha et al. with the shift five times slower"
+    ],
+    "r7_other_nearer": [
+      "runs of Mbatha et al. with the shift five times slower"
+    ],
+    "r7_other_measured": [
+      "runs of Mbatha et al.: the hot runs in the mean, only the cold ones in the span of the flows"
+    ],
+    "r7_other_flow_spread": [
+      "runs of Mbatha et al.: the hot runs in the mean, only the cold ones in the span of the flows"
+    ],
+    "r7_curve_b": [
+      "the two prints of the energy in Table B.2 exchanged"
+    ],
+    "r7_curve_B": [
+      "the two prints of the energy in Table B.2 exchanged"
+    ],
+    "v_order_dev": [
+      "uniform grid"
+    ],
+    "v_route_gap": [
+      "uniform grid",
+      "LSODA tubes with 0.1 % more catalyst"
+    ],
+    "v_order_signal": [
+      "tubes with 1e-4 of the catalyst"
+    ],
+    "v_zero_conversion": [
+      "shift constant 10 % high in the closed form only"
+    ],
+    "v_long_tube": [
+      "equilibrium roots with the other printed constants"
+    ],
+    "v_jacobian": [
+      "Jacobian of another law"
+    ],
+    "o_six_min": [
+      "every temperature 3 K high"
+    ],
+    "o_six_max": [
+      "every temperature 3 K high"
+    ]
+  },
+  "rows": {
+    "defined": 39,
+    "recorded": 39
+  }
+}
