@@ -335,31 +335,6 @@
       "value": 0.7501971604370723,
       "rtol": 0.001
     },
-    "line_f_3cm": {
-      "kind": "value",
-      "value": 1.073247433708513,
-      "rtol": 0.001
-    },
-    "line_f_10cm": {
-      "kind": "value",
-      "value": 0.4455025215697073,
-      "rtol": 0.001
-    },
-    "line_rms_3cm": {
-      "kind": "value",
-      "value": 0.14446004489409153,
-      "rtol": 0.001
-    },
-    "line_rms_10cm": {
-      "kind": "value",
-      "value": 0.6863652625297554,
-      "rtol": 0.001
-    },
-    "line_q_only": {
-      "kind": "value",
-      "value": 1.1475327028115136,
-      "rtol": 0.001
-    },
     "order_r": {
       "kind": "value",
       "value": 0.9274764850916407,
@@ -430,9 +405,29 @@
       "value": 24.17870000000005,
       "rtol": 0.001
     },
-    "behind_gap": {
+    "coat_gap": {
       "kind": "value",
-      "value": 46.6857,
+      "value": 40.6345881886092,
+      "rtol": 0.001
+    },
+    "coat_gas": {
+      "kind": "value",
+      "value": 24.745217090666188,
+      "rtol": 0.001
+    },
+    "coat_share": {
+      "kind": "value",
+      "value": 0.6089693089987518,
+      "rtol": 0.001
+    },
+    "coat_share_low_d": {
+      "kind": "value",
+      "value": 0.7591780692068865,
+      "rtol": 0.001
+    },
+    "coat_share_high_d": {
+      "kind": "value",
+      "value": 0.5086096146687658,
       "rtol": 0.001
     },
     "gap_meas_85": {
@@ -518,8 +513,11 @@
     "eq_rise_4cm": [
       "24"
     ],
-    "behind_gap": [
-      "47"
+    "coat_gas": [
+      "25"
+    ],
+    "coat_gap": [
+      "41"
     ],
     "gap_meas_85": [
       "101"
@@ -712,9 +710,6 @@
     "eq_rise_4cm": [
       "thermocouple list shifted by one"
     ],
-    "behind_gap": [
-      "thermocouple list shifted by one"
-    ],
     "gap_meas_85": [
       "exit temperatures 5 K high at 1700 and 2.5 K at 1020 Nml/min"
     ],
@@ -730,37 +725,47 @@
     "residual_share": [
       "chosen: the extra resistance over the whole coat (sensitivity)"
     ],
+    "coat_gap": [
+      "no extra resistance behind the coat: a coat at equilibrium up to 43 cm"
+    ],
+    "coat_gas": [
+      "no extra resistance behind the coat: a coat at equilibrium up to 43 cm"
+    ],
+    "coat_share": [
+      "no extra resistance behind the coat: a coat at equilibrium up to 43 cm"
+    ],
+    "coat_share_low_d": [
+      "no extra resistance behind the coat: a coat at equilibrium up to 43 cm"
+    ],
+    "coat_share_high_d": [
+      "no extra resistance behind the coat: a coat at equilibrium up to 43 cm"
+    ],
     "split_change": [
       "split compared at equal heat flux"
     ],
     "line_centre": [
-      "the two readings of the line exchanged",
-      "line fits with the heat flux only"
+      "the two readings of the line exchanged"
     ],
     "line_cup": [
       "the two readings of the line exchanged"
     ],
     "line_centre_f": [
-      "the two readings of the line exchanged",
-      "line fits with the heat flux only"
-    ],
-    "line_q_only": [
-      "one-parameter line fit with D x0.75"
-    ],
-    "line_f_3cm": [
-      "extra line fits made with 5 cm of bare wall"
-    ],
-    "line_rms_3cm": [
-      "extra line fits made with 5 cm of bare wall"
-    ],
-    "line_f_10cm": [
-      "extra line fits made with 5 cm of bare wall"
-    ],
-    "line_rms_10cm": [
-      "extra line fits made with 5 cm of bare wall"
+      "the two readings of the line exchanged"
     ],
     "route_gap": [
       "flat velocity profile in the pymrm route only"
+    ],
+    "order_r": [
+      "flat velocity profile in the pymrm route only",
+      "wall temperature read from the last cell",
+      "the two grid ladders exchanged"
+    ],
+    "order_r_in_window": [
+      "flat velocity profile in the pymrm route only"
+    ],
+    "radial_spread": [
+      "flat velocity profile in the pymrm route only",
+      "wall temperature read from the last cell"
     ],
     "lin_cells": [
       "flat velocity profile in the pymrm route only"
@@ -780,22 +785,9 @@
     "order_z": [
       "finest level of the z ladder run with 198 steps, not 264"
     ],
-    "order_r": [
-      "flat velocity profile in the pymrm route only",
-      "wall temperature read from the last cell",
-      "the two grid ladders exchanged"
-    ],
-    "order_r_in_window": [
-      "flat velocity profile in the pymrm route only"
-    ],
     "grid_error": [
-      "flat velocity profile in the pymrm route only",
       "wall temperature read from the last cell",
       "finest level of the z ladder run with 198 steps, not 264"
-    ],
-    "radial_spread": [
-      "flat velocity profile in the pymrm route only",
-      "wall temperature read from the last cell"
     ],
     "film_worst": [
       "Sherwood number 3.66 (uniform wall value)"
@@ -817,7 +809,7 @@
     ]
   },
   "rows": {
-    "defined": 17,
-    "recorded": 17
+    "defined": 15,
+    "recorded": 15
   }
 }

@@ -27,7 +27,7 @@ reference:
     and 67 to 69, which shows the same measurements, and pp. 71, 86, 120 and 137 to 139. No PDF and no page image is stored in the repository.
 
 pymrm_min_version: "3.4.1"
-runtime_seconds: 170
+runtime_seconds: 145
 datasets:
   - wismann-2019-fig3d-measured.csv
   - wismann-2019-fig3d-lines.csv
@@ -49,7 +49,7 @@ adds: >
 
 agreement: >
   About a quarter of the measured rise of the exit temperature from 340 to 1700 Nml/min at 72 % conversion is diffusion in the gas in
-  this model, for a coat that is active up to the thermocouple; less if the coat is weak near the exit. The share grows with conversion,
+  this model (a fifth to a half with the other choices tried), for a coat that is active up to the thermocouple; less if the coat is weak near the exit. Within the full coat, in one run, gas diffusion is the larger part of the distance to equilibrium. The share grows with conversion,
   and above 80 % the verdict is open. The values are printed on the page and checked by CI.
 
 caveats: >

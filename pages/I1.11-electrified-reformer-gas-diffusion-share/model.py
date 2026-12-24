@@ -634,13 +634,11 @@ class Config:
     swap_ladders: bool = False
     z_run: tuple = (66, 132, 264)  # axial steps actually run for the three levels of the z ladder
     swap_readings: bool = False
-    fit_d: bool = True
     drop_from: float = 0.28  # start of the extra resistance, m from the start of the coat: the end of the full coat
+    coat_drop: bool = True  # False: no extra resistance behind the full coat in the 36 cm study
     rival_data: str = "measured"  # or "gas": the gas gaps at 0.4 times the diffusivities
     top: float = 0.0  # added to the measured exit temperatures at 1700 Nml/min, half of it at 1020, K
     eye_factor: float = 1.0  # factor on the approach temperatures read from the thesis
-    line_fixed_d: float = 1.0  # diffusivity factor of the one-parameter line fit
-    line_bare: tuple = (0.03, 0.10)  # bare heated lengths of the two extra line fits, m
 
 
 FLOWS = (1700, 1020, 340)
@@ -871,6 +869,47 @@ class Studies:
                     residual_share=rise / (target[0] - target[1]), residual_drop_1700=d1[0],
                     residual_drop_340=d1[1], residual_flux_1700=flux[0])
 
+    def coat(self, cfg):
+        """Measured gap and gas part at 36 cm, inside the full coat, in the run of Fig. 3A (1700 Nml/min, 85.0 %).
+
+        The 32 cm tube with the catalyst-side drop behind the full coat. Drop and heat flux are chosen so that
+        the tube ends at the third measured conversion with the measured exit temperature; the conversion at
+        36 cm then follows from the heat balance. Diffusivities as they are, 0.8 and 1.2 times.
+        """
+        gas, meas = self.gas(cfg), self.measured(cfg)
+        x_end, target = meas[1700][2, 0], meas[1700][2, 1]
+        tube = replace(cfg.tube, l_coat=0.32)
+        f_d = cfg.f_d * np.array([1.0, 0.8, 1.2])
+
+        def solve(drops):
+            cur, _ = gap_curves(gas, tube, [(dict(flow=1700, f_d=f, drop=d, drop_from=cfg.drop_from),
+                                             (0.83, 0.88, 0.93)) for f, d in zip(f_d, drops)], nr=12)
+            total = np.array([float(c.gap(x_end)) + d * float(c.n1(x_end)) / March.RATE for c, d in zip(cur, drops)])
+            return total - target, np.array([float(c.q(x_end)) for c in cur])
+
+        d1 = np.zeros(3)
+        if cfg.coat_drop:
+            d0, d1 = np.full(3, 70.0), np.full(3, 85.0)  # first trial drops, K
+            miss0, _ = solve(d0)
+            for _ in range(8):
+                miss1, q = solve(d1)
+                if np.abs(miss1).max() < 1e-2:
+                    break
+                d0, miss0, d1 = d1, miss1, d1 - miss1 * (d1 - d0) / (miss1 - miss0)
+            else:
+                raise RuntimeError("the fit of the drop behind the coat did not converge")
+        else:
+            _, q = solve(d1)
+        run = March(gas, tube, Cases(1700, q, f_d=f_d, drop=d1, drop_from=cfg.drop_from), nr=12).solve()
+        k = int(np.argmin(np.abs(run.z - 0.25)))  # 36 cm: the coat starts at 11 cm
+        w = self.data["wall"]
+        t_meas = w["T_wall_C"].to_numpy()[np.abs(w["z_cm"] - 36.0).to_numpy().argmin()] + KELVIN
+        t_eq = np.array([gas.t_eq(v) for v in run.x_cup[k]])
+        gap, part = t_meas - t_eq, run.t_wall[k] - t_eq
+        return dict(coat_gap=gap[0], coat_gas=part[0], coat_share=part[0] / gap[0],
+                    coat_share_low_d=part[1] / gap[1], coat_share_high_d=part[2] / gap[2], coat_drop_fit=d1[0],
+                    coat_x=run.x_cup[k, 0])
+
     def position(self, cfg):
         """The 1700 Nml/min, 85 % point of Fig. 3D against the thermocouples of Fig. 3A."""
         t = self.data["measured"].query("flow_Nml_min == 1700")["T_exit_C"].max()
@@ -879,8 +918,7 @@ class Studies:
         la = self.data["line_a"]  # the authors' model, drawn in Fig. 3A; the lines are sampled every 0.5 cm
         eq = lambda z: la["T_equilibrium_C"].to_numpy()[np.abs(la["z_cm"] - z).to_numpy().argmin() + cfg.shift]  # noqa: E731
         eq_rise = eq(43) - eq(39)
-        return dict(pos_43=abs(t - read(43)), pos_39=t - read(39), eq_rise_4cm=eq_rise,
-                    behind_gap=t - read(39) - eq_rise, gap_meas_85=self.measured(cfg)[1700][2, 1])
+        return dict(pos_43=abs(t - read(43)), pos_39=t - read(39), eq_rise_4cm=eq_rise, gap_meas_85=self.measured(cfg)[1700][2, 1])
 
     def by_eye(self, cfg):
         """Measured gaps against the approach temperatures read by eye from Fig. 6.2 of the thesis."""
@@ -909,26 +947,17 @@ class Studies:
         carbon, heat = March(self.gas(cfg), cfg.tube, Cases(FLOWS, q)).solve().balances()
         return dict(carbon=np.abs(carbon).max(), heat=np.abs(heat).max())
 
-    def line_a(self, cfg, extra=False):
+    def line_a(self, cfg):
         """The conversion line of Fig. 3A as gas on the axis or as mixed gas, heat flux and D refitted in both."""
         gas, d = self.gas(cfg), self.data["line_a"]
         d = d[d["z_cm"].between(11.5, 39.0)]
         z, x = (d["z_cm"].to_numpy() - 11.0) / 100, d["X_model_percent"].to_numpy() / 100
-        fit = lambda reading, **kw: self._once(  # noqa: E731
-            # a converged two-parameter fit does not depend on its start
-            ("line", cfg.pressure, cfg.tube, reading, kw.get("l_bare", 0.05), kw.get("fit_d", True) or kw["start"]),
-            lambda: fit_line(gas, cfg.tube, z, x, reading, **kw))
-        names = ("x_cup", "x_centre") if cfg.swap_readings else ("x_centre", "x_cup")
         start = {"x_centre": (18.3e3, 0.75), "x_cup": (16.5e3, 0.3)}  # each found by a scan of heat flux and factor
-        a, b = (fit(n, fit_d=cfg.fit_d, start=start[n] if cfg.fit_d else (17.5e3, 1.0)) for n in names)
-        r = dict(line_centre=a["rms"], line_cup=b["rms"], line_centre_f=a["f_d"], line_cup_f=b["f_d"],
-                 line_centre_q=a["q"], line_points=len(z))
-        if extra:
-            r["line_q_only"] = fit("x_centre", fit_d=False, start=(18.3e3, cfg.line_fixed_d))["rms"]
-            for tag, bare, first in zip(("3cm", "10cm"), cfg.line_bare, (1.07, 0.45)):
-                c = fit("x_centre", l_bare=bare, start=(18.3e3, first))
-                r[f"line_f_{tag}"], r[f"line_rms_{tag}"] = c["f_d"], c["rms"]
-        return r
+        fit = lambda reading: self._once(  # noqa: E731
+            ("line", cfg.pressure, cfg.tube, reading), lambda: fit_line(gas, cfg.tube, z, x, reading, start=start[reading]))
+        a, b = (fit(n) for n in (("x_cup", "x_centre") if cfg.swap_readings else ("x_centre", "x_cup")))
+        return dict(line_centre=a["rms"], line_cup=b["rms"], line_centre_f=a["f_d"], line_cup_f=b["f_d"],
+                    line_centre_q=a["q"], line_points=len(z))
 
     ROUTE = ((1700, (0.58, 0.6114, 0.67, 0.7242, 0.78), ("61.1", "72.4")),
              (1020, (0.60, 0.6288, 0.69, 0.7561, 0.8222, 0.86), ("62.9", "75.6", "82.2")))
@@ -956,32 +985,38 @@ class Studies:
         gaps = [abs(v / ref[k] - 1) for k, v in rows.items() if k.startswith("gas_gap")]
         return dict(route_rows=rows, route_gap=max(gaps))
 
-    def orders(self, cfg):
-        """Ladders in z and in r of the gas gap at 1700 Nml/min and the second conversion, self-convergence."""
+    def _ladder_gap(self, cfg, nr, nz):
+        """Gas gap at 1700 Nml/min and the second conversion on ``nr`` radial cells and ``nz`` axial steps."""
         gas, x = self.gas(cfg), self.data["measured"].query("flow_Nml_min == 1700")["X_percent"].sort_values().iloc[1] / 100
         length = cfg.tube.l_coat + 0.05
+        _, run = self._once(("ladder", cfg.pressure, cfg.tube, cfg.plug, cfg.f_d, nr, nz), lambda: gap_curves(
+            gas, cfg.tube, [(dict(flow=1700, f_d=cfg.f_d), (0.70, 0.7242, 0.75))], nr=nr, dz=length / nz, plug=cfg.plug))
+        return float(run.curve(slice(None), cfg.last_cell).gap(x))
 
-        def gap(nr, nz):
-            _, run = self._once(("ladder", cfg.pressure, cfg.tube, cfg.plug, cfg.f_d, nr, nz), lambda: gap_curves(
-                gas, cfg.tube, [(dict(flow=1700, f_d=cfg.f_d), (0.70, 0.7242, 0.75))], nr=nr, dz=length / nz, plug=cfg.plug))
-            return float(run.curve(slice(None), cfg.last_cell).gap(x))
+    def radial(self, cfg):
+        """Ladder in r of the gas gap, self-convergence on 10, 20 and 40 cells."""
+        r = observed_orders(lambda n: self._ladder_gap(cfg, n, 66), (10, 20, 40))
+        return dict(order_r=r["orders"][0], ladder_r=r["values"], radial_spread=np.ptp(r["values"]) / r["values"][-1])
 
-        z = observed_orders(lambda n: gap(20, dict(zip((66, 132, 264), cfg.z_run))[n]), (66, 132, 264))
-        r = observed_orders(lambda n: gap(n, 66), (10, 20, 40))
-        oz, orr = z["orders"][0], r["orders"]
+    def orders(self, cfg):
+        """Ladders in z and in r of the gas gap, self-convergence."""
+        z = observed_orders(lambda n: self._ladder_gap(cfg, 20, dict(zip((66, 132, 264), cfg.z_run))[n]), (66, 132, 264))
+        out = dict(order_z=z["orders"][0], ladder_z=z["values"], limit_z=float(z["extrapolated"]),
+                   grid_error=abs(z["values"][0] / float(z["extrapolated"]) - 1), **self.radial(cfg))
         if cfg.swap_ladders:
-            oz, orr = orr[-1], [oz]
-        lin = dict(zip((5, 6, 7, 8, 9, 10, 11, 12, 14, 20, 40, 80, 160, 320), graetz_errors(
-            (5, 6, 7, 8, 9, 10, 11, 12, 14, 20, 40, 80, 160, 320), cfg.plug)))
-        h = 1 / np.array(list(lin))
+            out["order_z"], out["order_r"] = out["order_r"], out["order_z"]
+        return out
+
+    def linear(self, cfg):
+        """The radial operators alone against the exact laminar value 11/24, and the expansion of their error."""
+        cells = (5, 6, 7, 8, 9, 10, 11, 12, 14, 20, 40, 80, 160, 320)
+        lin = dict(zip(cells, graetz_errors(cells, cfg.plug)))
+        h = 1 / np.array(cells)
         expansion = h**2 / 24 - 3 * h**3 / 8 + h**4 / 6 + h**6 / 12
         return dict(lin_cells=min(lin, key=lambda n: abs(lin[n]) if n <= 20 else np.inf),
                     lin_order_80=np.log2(lin[40] / lin[80]), lin_order_160=np.log2(lin[80] / lin[160]),
                     lin_order_320=np.log2(lin[160] / lin[320]), lin_errors=lin,
-                    lin_expansion_gap=np.abs(np.array(list(lin.values())) - expansion).max(),
-                    order_z=oz, order_r=orr[0], ladder_z=z["values"], ladder_r=r["values"],
-                    limit_z=float(z["extrapolated"]), grid_error=abs(z["values"][0] / float(z["extrapolated"]) - 1),
-                    radial_spread=np.ptp(r["values"]) / r["values"][-1])
+                    lin_expansion_gap=np.abs(np.array(list(lin.values())) - expansion).max())
 
     def film(self, cfg):
         """The film estimate against the tube model, at the points and for the rise with flow."""

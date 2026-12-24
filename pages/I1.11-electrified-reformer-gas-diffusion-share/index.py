@@ -17,7 +17,7 @@
 # %% [markdown]
 # ---
 # title: "Electrically heated reformer tube: how much of the exit temperature rise is gas diffusion?"
-# description: "For the same methane conversion the exit of Wismann and co-workers' electrically heated reformer must be hotter at higher flow. A laminar tube model without catalyst kinetics gives the part of that rise that diffusion in the gas accounts for: about a quarter at 72 % conversion, less if the coat is weak near the exit."
+# description: "For the same methane conversion the exit of Wismann and co-workers' electrically heated reformer must be hotter at higher flow. A laminar tube model without catalyst kinetics gives the part of that rise that diffusion in the gas accounts for: about a quarter at 72 % conversion, less if the coat is weak near the exit; within the full coat, in one run, the larger part of the gap."
 # categories: [sec:I, struct:S6, struct:S10, tier:T1, data:tier4, phase:gas-solid]
 # date: 2026-12-24
 # ---
@@ -28,16 +28,18 @@
 #
 # **In the electrically heated reformer tube of Wismann et al. (2019), the exit has to be hotter at higher flow for the same
 # methane conversion: at 72 %, 73 °C hotter at 1700 than at 340 Nml/min (read from their Fig. 3D). The authors see the limit
-# set by diffusion in the gas in this rise. Calculated for a coat that keeps the gas at the wall at equilibrium, slow diffusion
-# in the laminar gas gives about 19 °C of it, a quarter; if the coat is weak near the exit, as the thin residual layer there
-# suggests, it gives less, 12 °C in the case computed here. Much of the rest seems to arise behind the full coat, where the
-# exit temperature is measured. So before you read a hotter exit as gas diffusion, calculate the gas part and ask how much
-# catalyst is left at the thermocouple.**
+# set by diffusion in the gas in this rise. For a coat that keeps the gas at the wall at equilibrium, diffusion in the laminar
+# gas gives an estimated 19 °C of it, a quarter, or a fifth to a half with the other choices tried; if the coat is weak near
+# the exit, like the thin residual layer there, it gives less, 12 °C in the case computed here. Within the full coat gas
+# diffusion seems to be the larger part of the distance to equilibrium (calculated for one run, at 1700 Nml/min), but much of
+# the rise seems to come from behind the coat, where the exit temperature is measured. So before you read a hotter exit as gas
+# diffusion, calculate the gas part and ask how much catalyst is left at the thermocouple.**
 #
-# In the run of their Fig. 3A (1700 Nml/min, 85 %) the exit temperature is 71 K above the thermocouple at 39 cm, the end of the
-# full coat, while the equilibrium temperature drawn from the authors' model rises 24 K from 39 to 43 cm: about 47 of the 101 K
-# gap arise behind the full coat. The first author's thesis calls the reaction there kinetically limited (p. 67). The cause is
-# not established here.
+# In their Fig. 3A run (1700 Nml/min, 85 %) the exit is 71 K hotter than the end of the full coat, while the drawn equilibrium
+# temperature (their model, gas on the axis) rises 24 K: about half of the 101 K gap arises behind the full coat. The thesis
+# (Fig. 6.1, read by eye) shows a jump there of about 50 K at 1020 Nml/min and 76 %, and 7 K at 340 and 58 %. It calls the
+# reaction there kinetically limited (p. 67); the cause is not established. Inside the coat, at 36 cm, the model gives the gas
+# part as about 25 of 41 K in this run, with the conversion from a heat balance.
 #
 # The gas part is an estimate, not a bound: 21 to 34 % of the rise for diffusivities 20 % higher or lower, taken at the end of
 # the full coat.
@@ -131,12 +133,13 @@ def say(text, **v):
 # The thesis puts the reading at its strongest: "The linear part at low conversion indicate mass transfer limitation, while
 # the exponential part indicate kinetic limitation" (caption of Fig. 6.2, p. 69), and, for industrial conditions, "external
 # mass transfer is limiting for the majority of the reactor length, as predicted based on Figure 6.2" (p. 86). The calculated
-# share of this page goes the other way: it grows with conversion.
+# share of the rise does not follow the caption: it grows with conversion. The sentence of p. 86 is about the length of the
+# reactor, and within the full coat this page finds gas diffusion the larger part too (below).
 # The thesis appends a follow-up paper that prints a description of a model of this reactor (pp. 120, 137 to 139), and it
 # prints a calculated heat flux (Fig. 6.4, p. 71); this page does not use them.
 #
 # **Where the temperature is read.** The paper calls it the "catalyst exit temperature" (Fig. 3D) and gives no position. The thesis takes the "highest
-# measured temperature" and prints z = 44.5 cm (p. 69); in its Fig. 6.1 the last thermocouple in the
+# measured temperature" and prints z = 44.5 (cm on the axis of its Fig. 6.1; p. 69); in its Fig. 6.1 the last thermocouple in the
 # residual catalytic region is drawn near 43 cm. The full coat ends at 39 cm. Behind it lies what the paper calls "a thin
 # residual layer of catalytically active coat (<5 µm)" (p. 757), and of
 # the stretch from 40 to 45 cm the thesis says that "the steeper slope indicates it is kinetically limited" (p. 67).
@@ -213,7 +216,7 @@ print("Fuller diffusivity at 900 K and the tube pressure, cm2/s, water with " + 
 # to matter beside the heats of reaction. Page `A4.5` supplies the diffusion volumes. Its findings matter here: the mean error of 4.3 % that the correlation is known for is a fit error,
 # single simple-gas points miss by more than 10 %, and its data were measured mostly far below the temperatures of a reformer. The band of ±20 % allows for this.
 #
-# **Not used:** Fig. 3B and C and Fig. 4 of the paper; the temperature profiles at 1020 and 340 Nml/min in Fig. 6.1 of the thesis; one more point in its Fig. 6.2, at the middle flow and
+# **Not used:** Fig. 3B and C and Fig. 4 of the paper; one more point in its Fig. 6.2, at the middle flow and
 # 50 % conversion, below the axis of Fig. 3D.
 
 # %%
@@ -243,10 +246,10 @@ for v in names.values():
 # %%
 S = M.Studies(shomate, volumes, data)
 B = {}
-for study in (S.equilibrium, S.shares, S.rival, S.split, S.residual, S.position, S.by_eye, S.route, S.orders, S.film, S.film_limits,
+for study in (S.equilibrium, S.shares, S.rival, S.split, S.residual, S.position, S.by_eye, S.route, S.orders, S.linear, S.coat, S.film, S.film_limits,
               S.sensitivity, S.balance):
     B.update(study(C0))
-B.update(S.line_a(C0, extra=True))
+B.update(S.line_a(C0))
 T_BASE = time.time() - T_START
 
 # %%
@@ -389,10 +392,13 @@ assert all(p[2] > p[5] for p in B["points"])
 
 # %%
 say("In the run of Fig. 3A (1700 Nml/min, 85.0 %) the exit temperature of Fig. 3D is within <<a:.1f>> K of the thermocouple at 43 cm and <<b:.0f>> K above the one at 39 cm, the end of the full coat. "
-    "The equilibrium temperature drawn from the authors' model rises by <<e:.0f>> K over these 4 cm. So about <<c:.0f>> K of the measured gap of <<g:.0f>> K arises behind the full coat. "
-    "The thesis calls the reaction there kinetically limited (p. 67). Diffusion inside the coat, which the paper names too, would also be in the rest. "
-    "This page does not test the authors' reading for the full coat itself.",
-    a=B["pos_43"] + 0.05, b=B["pos_39"], e=B["eq_rise_4cm"], c=B["behind_gap"], g=B["gap_meas_85"])
+    "The equilibrium temperature drawn from the authors' model (gas on the axis) rises by <<e:.0f>> K over these 4 cm. So about half of the measured gap of <<g:.0f>> K arises behind the full coat. "
+    "The thesis (Fig. 6.1, read by eye) shows a jump there of about 50 K at 1020 Nml/min and 76 %, and 7 K at 340 and 58 %. "
+    "It calls the reaction there kinetically limited (p. 67). Diffusion inside the coat, which the paper names too, would also be in the rest.",
+    a=B["pos_43"] + 0.05, b=B["pos_39"], e=B["eq_rise_4cm"], g=B["gap_meas_85"])
+say("Within the full coat the authors' reading holds up in this run: at 36 cm the gas part is about <<gas:.0f>> of <<gap:.0f>> K, a share of <<s:.2f>> (<<hi:.2f>> to <<lo:.2f>> for diffusivities 20 % higher or lower). "
+    "This is a model result for one run at one flow. The conversion there is not measured; it follows from the heat balance of the model, with the resistance behind the coat fitted to the exit temperature.",
+    gas=B["coat_gas"], gap=B["coat_gap"], s=B["coat_share"], hi=B["coat_share_high_d"], lo=B["coat_share_low_d"])
 
 # %% [markdown]
 # ### The other choices of the page
@@ -422,9 +428,8 @@ say("Combined, the choices go further: together they reach one half (<<a:.2f>>, 
 
 # %%
 say("As **gas on the axis** the line is matched to <<a:.2f>> points rms over <<n:d>> positions; as **mixed gas** the best fit is <<b:.1f>> points off. So the line behaves as the conversion on the axis, and the page's tube has the "
-    "shape of the authors' model. This does *not* fix the diffusivities. The fitted factor is <<f:.2f>> with 5 cm of bare heated wall, <<g:.2f>> with 3 cm (rms <<gr:.2f>>) and <<h:.2f>> with 10 cm (rms <<hr:.2f>>). "
-    "With Fuller's diffusivities and only the heat flux free the rms is <<q:.2f>> points.",
-    a=B["line_centre"], b=B["line_cup"], n=B["line_points"], f=B["line_centre_f"], g=B["line_f_3cm"], gr=B["line_rms_3cm"], h=B["line_f_10cm"], hr=B["line_rms_10cm"], q=B["line_q_only"])
+    "shape of the authors' model. The fitted factor on the diffusivities is <<f:.2f>>, with 5 cm of bare heated wall; this is a choice of the page, so no diffusivity is taken from the fit.",
+    a=B["line_centre"], b=B["line_cup"], n=B["line_points"], f=B["line_centre_f"])
 _d = data["line_a"][data["line_a"]["z_cm"].between(11.5, 39)]
 _run = M.March(gas, C0.tube, M.Cases(1700, B["line_centre_q"], f_d=B["line_centre_f"]), nr=12).solve()
 fig, ax = plt.subplots(figsize=(6, 3.6))
@@ -500,9 +505,9 @@ SPEC = [  # (name, kind, options)
 VALUES = """rise_meas_72 rise_gas_72 share_61 share_63 share_72 share_72_low_d share_72_high_d share_76 share_82 share_85
 corner_82 corner_85 share_smallest gap_meas_72 gap_gas_72 x_third x_corner_half f_third_72 f_half_72 f_third_76 f_half_76
 mid_low_min mid_low_max mid_low_corner high_mid_min high_mid_max high_mid_corner rival_83_f rival_83_rms rival_83_shift_f rival_83_shift_offset
-rival_90_f rival_two_f eye_used eye_worst eye_rise_72 eye_last_worst line_centre_f line_f_3cm line_f_10cm line_rms_3cm line_rms_10cm line_q_only
+rival_90_f rival_two_f eye_used eye_worst eye_rise_72 eye_last_worst line_centre_f
 order_r radial_spread grid_error film_scan_worst film_error_85 film_rise_72 film_rise_85 sens_min sens_max
-residual_gas_1700 residual_gas_340 residual_rise residual_share eq_rise_4cm behind_gap gap_meas_85 combo_tilt combo_tilt_bars
+residual_gas_1700 residual_gas_340 residual_rise residual_share eq_rise_4cm coat_gap coat_gas coat_share coat_share_low_d coat_share_high_d gap_meas_85 combo_tilt combo_tilt_bars
 combo_three combo_three_bars film_bare10 film_low_5bar lin_cells lin_order_80 lin_order_160 lin_order_320""".split()
 LOOSE = {"order_r": 0.02, "radial_spread": 0.01, "grid_error": 0.01}
 SPEC += [(n, "value", dict(rtol=LOOSE.get(n, 1e-3))) for n in VALUES]
@@ -518,25 +523,23 @@ claims.says("34 %", "share_72_low_d")
 claims.says("12", "residual_rise")
 claims.says("71", "pos_39")
 claims.says("24", "eq_rise_4cm")
-claims.says("47", "behind_gap")
+claims.says("25", "coat_gas")
+claims.says("41", "coat_gap")
 claims.says("101", "gap_meas_85")
 
 # %%
-extra_line = lambda cfg: S.line_a(cfg, extra=True)   # noqa: E731
 ROWS = [  # (label, configuration, studies rerun)
     ("pressure without the 50 mbar", replace(C0, pressure=M.ATM), (S.equilibrium, S.by_eye)),
     ("all diffusivities x0.4", replace(C0, f_d=0.4), (lambda c: S.shares(c, table=False),)),
     ("exit temperatures 5 K high at 1700 and 2.5 K at 1020 Nml/min", replace(C0, top=5.0), (S.shares, S.rival, S.by_eye, S.sensitivity, S.position)),
     ("chosen: the extra resistance over the whole coat (sensitivity)", replace(C0, drop_from=-np.inf), (S.residual,)),
+    ("no extra resistance behind the coat: a coat at equilibrium up to 43 cm", replace(C0, coat_drop=False), (S.coat,)),
     ("thesis markers taken 3 % too high", replace(C0, eye_factor=1.03), (S.by_eye,)),
     ("rival: measured gaps replaced by gas gaps at D x0.4", replace(C0, rival_data="gas"), (S.rival,)),
     ("split compared at equal heat flux", replace(C0, equal_flux=True), (S.split,)),
     ("thermocouple list shifted by one", replace(C0, shift=1), (S.position,)),
     ("the two readings of the line exchanged", replace(C0, swap_readings=True), (S.line_a,)),
-    ("line fits with the heat flux only", replace(C0, fit_d=False), (S.line_a,)),
-    ("extra line fits made with 5 cm of bare wall", replace(C0, line_bare=(0.05, 0.05)), (extra_line,)),
-    ("one-parameter line fit with D x0.75", replace(C0, line_fixed_d=0.75), (extra_line,)),
-    ("flat velocity profile in the pymrm route only", replace(C0, plug=True), (S.route, S.orders)),
+    ("flat velocity profile in the pymrm route only", replace(C0, plug=True), (S.route, S.radial, S.linear)),
     ("wall temperature read from the last cell", replace(C0, last_cell=True), (S.orders,)),
     ("the two grid ladders exchanged", replace(C0, swap_ladders=True), (S.orders,)),
     ("finest level of the z ladder run with 198 steps, not 264", replace(C0, z_run=(66, 132, 198)), (S.orders,)),
@@ -586,7 +589,8 @@ say("- **Before you read a rise of the exit temperature with flow as gas diffusi
     w=np.ceil(100 * B["film_scan_worst"]), a=100 * B["film_bare10"], b=100 * B["film_low_5bar"], c=100 * B["film_error_85"])
 
 # %% [markdown]
-# - **Another tube or flow:** `gap_curves(gas, Tube(d_outer=..., l_coat=...), [(dict(flow=...), conversions)])` returns the gap against conversion. Pressure and feed are set in
+# - **Another tube or flow:** `curves, _ = gap_curves(gas, tube, [(dict(flow=...), (0.45, 0.55, 0.65))])`, then `curves[0].gap(0.55)` is the gas gap in K, with
+#   `tube = Tube(d_outer=..., l_coat=...)`. Give at least two conversions, on both sides of the one you want. Pressure and feed are set in
 #   `M.Gas(shomate, volumes, pressure=..., feed=...)`. The march rounds the coat and bare lengths to whole axial steps without an error, so choose a step that divides them.
 #   The page runs it for this tube from 340 to 1700 Nml/min and for the 10 mm tube above.
 # - **Compare at equal conversion.** At equal heat flux the gas part and the catalyst part do not add up (break table).
