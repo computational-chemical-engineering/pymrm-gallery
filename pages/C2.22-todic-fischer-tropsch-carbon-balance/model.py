@@ -563,7 +563,11 @@ def study_tank(printed, cfg, sites=(ALL, 15), waters=None):
                 out["cases"][site, fac, water] = dict(short=X[0], full=X[1], ratio=X[0] / X[1], heat_per_co=q,
                                                       heat=(X[0] * q[0]) / (X[1] * q[1]), excess=q[0] / q[1] - 1)
     v = list(out["cases"].values())
-    return out | {"tank_ratio_max": max(k["ratio"].max() for k in v), "tank_ratio_min": min(k["ratio"].min() for k in v),
+    q_all = [q for k in v for q in k["heat_per_co"]]
+    if waters is None and cfg.heat_per_co == "enthalpies":       # the gas without water, all chains in the site balance, is a tank case of the page too
+        q_all += [q for k in study_tank(printed, cfg, sites=(ALL,), waters=(0.0,))["cases"].values() for q in k["heat_per_co"]]
+    return out | {"heat_co_min": min(q.min() for q in q_all), "heat_co_max": max(q.max() for q in q_all),
+                  "tank_ratio_max": max(k["ratio"].max() for k in v), "tank_ratio_min": min(k["ratio"].min() for k in v),
                   "tank_heat_max": max(k["heat"].max() for k in v),
                   "heat_excess_min": min(k["excess"].min() for k in v), "heat_excess_max": max(k["excess"].max() for k in v)}
 
@@ -730,17 +734,26 @@ def study_substitute(printed, cfg):
         s = p[0] + p[1] * u[m] + np.log(c["pco"][m] * c["ph2"][m])
         return s - 2 * np.log1p(np.exp(p[2] + p[3] * u[m]) * c["pco"][m]) if cfg.ys_inhibition else s
 
-    rich = c["h"] < 2
-    fits = []
-    for s0 in itertools.product((-3.0, 0.0, 3.0), (0.0, 10.0, 20.0), (-1.0, 1.0, 2.5), (-5.0, 0.0, 5.0)):
-        f = least_squares(lambda p: np.r_[form(p, ~rich) - lny[~rich], 1e-3 * p[3]], s0, max_nfev=400)
-        fits.append((f.cost, np.exp(form(f.x, rich) - lny[rich])))
-    best = min(f[0] for f in fits)
-    near = np.array([q for cost, q in fits if cost < best + 1e-6])
-    ratio = near[np.argmin([cost for cost, q in fits if cost < best + 1e-6])]
+    starts = list(itertools.product((-3.0, 0.0, 3.0), (0.0, 10.0, 20.0), (-1.0, 1.0, 2.5), (-5.0, 0.0, 5.0)))
+
+    def refit(out):
+        """Form refitted to the conditions not in ``out``, predicted over measured at ``out``, from many starts."""
+        fits = []
+        for s0 in starts:
+            f = least_squares(lambda p: np.r_[form(p, ~out) - lny[~out], 1e-3 * p[3]], s0, max_nfev=400)
+            fits.append((f.cost, np.exp(form(f.x, out) - lny[out])))
+        best = min(f[0] for f in fits)
+        near = np.array([q for cost, q in fits if cost < best + 1e-6])
+        return near[np.argmin([cost for cost, q in fits if cost < best + 1e-6])], near
+
+    ratio, near = refit(c["h"] < 2)
+    groups = [c["h"] > 2] + [c["T"] == T for T in (478.0, 493.0, 503.0)]       # the other splits of study_law
+    others = np.concatenate([refit(g)[0] for g in groups])
+    allsplits = np.concatenate([ratio, others])
     return {"c27_ratio": r27, "c27_min": r27.min(), "c27_max": r27.max(),
             "c27_493_min": r27[t493].min(), "c27_493_max": r27[t493].max(),
-            "ys_ratio": ratio, "ys_min": ratio.min(), "ys_max": ratio.max(), "ys_starts": len(near), "ys_total": len(fits),
+            "ys_ratio": ratio, "ys_min": ratio.min(), "ys_max": ratio.max(), "ys_starts": len(near), "ys_total": len(starts),
+            "ys_all_min": allsplits.min(), "ys_all_max": allsplits.max(),
             "ys_spread": max(np.ptp(near.min(axis=1)), np.ptp(near.max(axis=1)))}
 
 

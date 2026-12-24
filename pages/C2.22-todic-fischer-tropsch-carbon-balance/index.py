@@ -17,7 +17,7 @@
 # %% [markdown]
 # ---
 # title: "Todic et al. (2013): a Fischer-Tropsch product distribution whose carbon balance needs the products above C15"
-# description: "A Fischer-Tropsch rate model resolved by carbon number, on a cobalt-rhenium catalyst. With its printed constants most of the carbon lies in products above C15, which the printed sums for CO and H2 consumption leave out; the sum over all chains is no safe replacement either: it misses the measured consumption with both readings of the site balance, whose upper limit is not printed."
+# description: "A Fischer-Tropsch rate model resolved by carbon number, on a cobalt-rhenium catalyst. With its printed constants, at the 24 conditions of the experiments, most of the carbon lies in products above C15, which the printed sums for CO and H2 consumption leave out; the sum over all chains is no safe replacement either: it is 0.49 to 3.2 times the measured consumption with one reading of the site balance and 0.76 to 11 times with the other, and the paper prints no upper limit for that balance."
 # categories: [sec:C, struct:S11, tier:T1, data:tier3]
 # date: 2026-12-24
 # ---
@@ -29,10 +29,11 @@
 # Fischer-Tropsch synthesis builds hydrocarbon chains from CO and H₂, one carbon atom at a time. Todic et al. fitted a
 # rate model for a cobalt-rhenium catalyst to the products with one to fifteen carbon atoms (C1 to C15), and, as the
 # paper says, its sums for the CO and H₂ consumption leave the heavier products out. **With the printed constants,
-# 62 to 96 % of the carbon in the model's products lies above C15 at the 24 conditions of the experiments, so a reactor
-# balance with these sums misses most of the CO that the model consumes.** That heavy part is an extrapolation, and it looks
-# too large where it can be tested: at the three conditions whose distribution the paper draws, the model puts 66 to 79 % of the
-# carbon above C15, while the measurements, read from the figure, leave room for only about 52 to 64 %. Use the model for the
+# 62 to 96 % of the carbon in the model's products lies above C15 at the 24 conditions of the experiments, so these sums
+# miss most of the CO that the model consumes at the same temperature and pressures.** That heavy part is an extrapolation,
+# and at 493 and 503 K it is larger than the measurements leave room for: at the three conditions whose product rates the
+# paper draws, the model puts 66 to 79 % of the carbon above C15, while the measurements, read from the figure, leave at most
+# about 52 to 64 % (at 478 K the difference is within the error of the carbon balance). Use the model for the
 # distribution of C1 to C15, take the CO consumption from a measurement or from a rate fitted to it on the same catalyst and
 # used inside the conditions of that fit, and count the difference as heavier products and by-products.
 
@@ -116,7 +117,7 @@ def down(x, digits):
 # The rates were fitted to C1 to C15 on purpose. The paper reports (p. 671) that products accumulate in such reactors, that
 # this is dominant above C17 (Shi and Davis; Masuku et al., cited there), and "Therefore our kinetic analysis focused only on hydrocarbons in
 # C1−C15 range." The question of this page is what that range means for somebody who puts the model into a reactor
-# balance, which needs the CO and H₂ consumption and the heat release. The paper recommends this use: with mass and energy
+# balance, which needs the CO and H₂ consumption and the heat release. The paper names this use: with mass and energy
 # balances the model can "be used as the basis for advanced design, scale-up, and optimization of all FTS reactor
 # types" (p. 677).
 
@@ -403,10 +404,13 @@ say("A reactor balance with the printed sum gives a lower conversion and a lower
     "balance. Over both site limits and both values of $k_1$ the ratio is <<a:.2f>> to <<b:.2f>> for the conversion and at most <<c:.2f>> for the heat "
     "release. Without water in the gas, and with all chains in the site balance, it is at most <<w:.2f>> for the conversion. (Without water and with the limit 15 the full sum "
     "uses up the hydrogen at all <<n1:d>> conditions of feed ratio 1.4 (<<n2:d>> with the lowered $k_1$), which then have no tank solution; at the others the ratio is at most <<rr:.2f>>.) The heat falls a little less than the conversion, because the short sum contains relatively more methane and light paraffin and "
-    "so releases <<d:.1f>> to <<e:.1f>> % more heat per mol of CO.",
+    "so releases <<d:.1f>> to <<e:.1f>> % more heat per mol of CO. "
+    "Over all these tank cases, with the gas without water and all chains in the site balance included, the model's heat per mol of CO is <<q1:.1f>> to <<q2:.1f>> kJ "
+    "(ideal gas at 298 K, no condensation, NIST enthalpies).",
     a=D0["tank_ratio_min"], b=D0["tank_ratio_max"], c=up(D0["tank_heat_max"], 2), d=down(100 * D0["heat_excess_min"], 1),
     e=up(100 * D0["heat_excess_max"], 1), w=up(M.study_tank(DATA, C0, sites=(ALL,), waters=(0.0,))["tank_ratio_max"], 2),
-    n1=len(_tu[1.0]["none"]), n2=len(_tu[C0.k1_low]["none"]), rr=up(max(v["ratio"].max() for v in _tu.values()), 2))
+    n1=len(_tu[1.0]["none"]), n2=len(_tu[C0.k1_low]["none"]), rr=up(max(v["ratio"].max() for v in _tu.values()), 2),
+    q1=D0["heat_co_min"], q2=D0["heat_co_max"])
 
 # %% [markdown]
 # ### R4. The paper's own figures (DIGITISED)
@@ -483,7 +487,7 @@ say("**What the measurements say about the missing carbon.** The measured C1 to 
 
 # %% [markdown]
 # **Fig. 5b.** The figure plots measured against calculated consumption. The page pairs its 24 CO markers with the
-# conditions by the measured value and asks which sum the calculated value follows. The first table uses only the paper's figures; Table S1 enters it only in the pairing.
+# conditions by the measured value and compares the calculated value with both sums; the paper calculates it with Eq. 31 (p. 676). The first table uses only the paper's figures; Table S1 enters it only in the pairing.
 
 # %%
 print("calculated CO of Fig. 5b over the C1-C15 carbon of the drawn curves of Fig. 6 (nearest marker first)")
@@ -514,8 +518,9 @@ say("At 478 and 503 K one marker fits the condition; at 493 K three do, within t
     "printed. The smallest of all is <<a:.2f>>. With the nearest pairing the drawn values are at least <<b:.2f>> times the sum to C15 from Table S4 in each of the four readings, "
     "and at least <<b2:.2f>> times in every pairing that the reading error allows (every one-to-one pairing of the 24 markers with the 24 conditions inside the same window, "
     "each pair forced and the rest paired). The rule > 1.3 that was set before the run holds for the nearest pairing only. "
-    "So the calculated consumption in Fig. 5b is larger than the printed sum gives, with the drawn curves at the three conditions of Fig. 6 and with Table S4 at all 24. "
-    "Which sum it does follow is left open: the paper does not say, and since the table does not redraw the curves the comparison cannot name a limit. "
+    "So the calculated consumption in Fig. 5b is larger than Eq. 31 gives, with the drawn curves at the three conditions of Fig. 6 and with Table S4 at all 24. "
+    "The paper says that it was calculated with Eqs. 31 and 32 (p. 676). The page does not reproduce the drawn values that way, and the cause is not established: "
+    "with which constants and which site limit the figures were made is not stated. "
     "In fairness to the statement on p. 676: of the values *as plotted*, <<c:d>> of 24 for CO and <<d:d>> of 24 for H₂ lie inside the paper's ±30 % lines.",
     a=D0["fig5b_ratio_min"], b=down(D0["fig5b_short_min"], 2), b2=down(D0["fig5b_any_min"], 2), c=D0["fig5b_inside_CO"], d=D0["fig5b_inside_H2"])
 
@@ -561,14 +566,17 @@ print(f"rate of C2.7 with its constants over converted CO: 24 conditions {SUB['c
       f"{_n493} conditions at 493 K {SUB['c27_493_min']:.3f} to {SUB['c27_493_max']:.3f}")
 print(f"form of C2.7 refitted to feed 2.1, predicted at feed 1.4: {SUB['ys_min']:.3f} to {SUB['ys_max']:.3f} "
       f"({SUB['ys_starts']:.0f} of {SUB['ys_total']:.0f} starts end at the best fit; spread of the result between them (here {SUB['ys_spread']:.0e}))")
+print(f"the same refit for each of the five groups left out (feed 1.4, feed 2.1, 478, 493 and 503 K) together: {SUB['ys_all_min']:.3f} to {SUB['ys_all_max']:.3f}")
 say("The lumped rate of [`C2.7`](../C2.7-yates-satterfield-fischer-tropsch/) (a Co/MgO catalyst on silica; $a$ and $b$ at 220 and 240 °C from its page, continued to 478 K "
     "by a straight line in $\\ln a$ and $\\ln b$ against $1/T$, which is below the 493 to 513 K of its data; CO taken as $1/(1+<<u:.2f>>)$ of the H₂ plus CO consumption, "
     "with the usage ratio of the tank balance) gives <<a:.2f>> to <<b:.2f>> of the converted CO at the 24 conditions and <<c:.2f>> to <<d:.2f>> at the <<n:d>> conditions at 493 K: "
     "it shows the form of a rate, not its level. The same form with its four constants fitted to the <<n21:d>> conditions of feed ratio 2.1 gives <<e:.2f>> to <<f:.2f>> times the "
     "measurement at the <<n14:d>> of feed ratio 1.4 (the same result from <<st:d>> of <<tt:d>> starts), where the power law gives <<g:.2f>> to <<h:.2f>>. "
+    "With each of the five groups left out in turn (both feed ratios and the three temperatures) the refitted form gives <<ya:.2f>> to <<yb:.2f>> and the power law <<pa:.2f>> to <<pb:.2f>>. "
     "A limit shown with one form is a limit of that form.",
     u=C0.usage, a=SUB["c27_min"], b=SUB["c27_max"], c=SUB["c27_493_min"], d=SUB["c27_493_max"], n=_n493, n21=_n21, n14=int(RICH.sum()),
-    e=SUB["ys_min"], f=SUB["ys_max"], st=int(SUB["ys_starts"]), tt=int(SUB["ys_total"]), g=_k14.min(), h=_k14.max())
+    e=SUB["ys_min"], f=SUB["ys_max"], st=int(SUB["ys_starts"]), tt=int(SUB["ys_total"]), g=_k14.min(), h=_k14.max(),
+    ya=SUB["ys_all_min"], yb=SUB["ys_all_max"], pa=L["law_group_min"], pb=L["law_group_max"])
 
 # %% [markdown]
 # ## Validation
@@ -648,6 +656,8 @@ SPEC = [  # (name, study, kind, options)
     ("fig5b_any_min", "fig5b", "bound", dict(min=1.1, basis=CH, note="DIGITISED; every pairing that the reading error allows, Table S4, four readings")),
     ("c27_min", "substitute", "value", V()), ("c27_max", "substitute", "value", V()),
     ("ys_min", "substitute", "value", V(1e-3)), ("ys_max", "substitute", "value", V(1e-3)),
+    ("ys_all_min", "substitute", "value", V(1e-3)), ("ys_all_max", "substitute", "value", V(1e-3)),
+    ("heat_co_min", "tank", "value", V()), ("heat_co_max", "tank", "value", V()),
     ("law_min", "law", "value", V()), ("law_max", "law", "value", V()),
     ("law_group_min", "law", "value", V()), ("law_group_max", "law", "value", V()),
 ]
@@ -708,7 +718,7 @@ for name, _, kind, _ in SPEC:
 print(f"run time (here {time.time() - T_START:.1f} s; " + ", ".join(f"{k} {v:.1f}" for k, v in TIMES.items()) + ")")
 
 # %% [markdown]
-# **What the page does not claim.** How the values of Fig. 5b were computed, or with which constants the curves of
+# **What the page does not claim.** Why the drawn values of Fig. 5b are larger than Eq. 31 gives here, or with which constants the curves of
 # Figs. 6 and 7 were drawn: the table and the figures differ, and that is all that can be seen. That the rate equations
 # are wrong. That the calculated tail exists in the reactor, or that the carbon missing from the measured C1 to C15 is wax.
 
@@ -730,12 +740,14 @@ _cf = [v["carbon"][15] for v in F["cases"].values()]
 say(r"""1. **Products C1 to C15.** Use the model for how the carbon is distributed over C1 to C15; this does not
    depend on the site limit, and at the three conditions of Fig. 6 Table S4 does about as well as the drawn curves
    (R4). For absolute C1 to C15 rates state the site limit: 15 comes near the measured rates at the three conditions of Fig. 6, all at feed 2.1, and all chains stays below them (R4).
-   `rates` has no default for it. To close the carbon, take the CO consumption from item 2 and the C1 to C15 rates with site limit 15, and count the rest as one lump
+   The constants were fitted at 478 to 503 K, 1.5 and 2.5 MPa and feed ratios 1.4 and 2.1, and the paper gives a mean absolute relative residual of 26.6 % for the fit (p. 674);
+   pressures are in MPa, and the code checks neither the range nor the unit. `rates` has no default for the site limit. To close the carbon, take the CO consumption from item 2 and the C1 to C15 rates with site limit 15, and count the rest as one lump
    (heavier hydrocarbons, oxygenates, CO₂ and the error of both rates). With the measured consumption that lump is <<l1:.2f>> to <<l2:.2f>> of the converted CO at the 24 conditions
    (with the water of this page); the C1 to C15 carbon itself was compared with measurements only at the three conditions of Fig. 6, all at feed ratio 2.1 (<<c1:.2f>> to <<c2:.2f>> times, R4).
 2. **CO consumption, conversion and heat.** Do not take them from Eqs. 31 and 32. Take a measured consumption or a rate fitted to it on your own catalyst, inside the conditions of the fit
-   (R5 shows what happens outside). The form matters: with the feed ratio 1.4 left out, the power law of R5 gives <<p1:.2f>> to <<p2:.2f>> of the measured rate and the form of
-   [`C2.7`](../C2.7-yates-satterfield-fischer-tropsch/) refitted <<y1:.2f>> to <<y2:.2f>>. `C2.7` shows a common form; do not take over its constants, which belong to another cobalt catalyst
+   (R5 shows what happens outside). The heat follows from the consumption with about <<h1:.0f>> to <<h2:.0f>> kJ per mol of CO (R3). The form matters: with the feed ratio 1.4 left out, the power law of R5 gives <<p1:.2f>> to <<p2:.2f>> of the measured rate and the form of
+   [`C2.7`](../C2.7-yates-satterfield-fischer-tropsch/) refitted <<y1:.2f>> to <<y2:.2f>>; over all five groups left out in R5 it gives <<ya:.2f>> to <<yb:.2f>> (the power law <<pa:.2f>> to <<pb:.2f>>),
+   so neither form is a licence to extrapolate. `C2.7` shows a common form; do not take over its constants, which belong to another cobalt catalyst
    and give <<s1:.2f>> to <<s2:.2f>> of the converted CO here.
 3. **If you do sum over all chains,** use $k_1P_{CO}[H\text{-}S](1+\sum x_n)$, or add the tail $T_N\,[N+(1+b)/b]$ to a sum that stops at
    $N$, with $T_N=k_1P_{CO}[H\text{-}S]\,x_N$ and $b=k_5P_{H_2}/(k_1P_{CO})$. The formula leaves out the olefins above $N$: with these constants it is good to 1 % from $N=15$, not at $N=5$ (R5);
@@ -743,10 +755,16 @@ say(r"""1. **Products C1 to C15.** Use the model for how the carbon is distribut
    chains in the site balance and <<f3:.1f>> to <<f4:.0f>> times with the limit 15.
 4. **Another catalyst:** pass its constants as the same table to `Kinetics`. Compute `share_above(15)` before using sums that stop at C15.""",
     l1=D0["lump_min"], l2=D0["lump_max"], c1=min(_cf), c2=max(_cf), p1=_k14.min(), p2=_k14.max(), y1=SUB["ys_min"], y2=SUB["ys_max"], s1=SUB["c27_min"], s2=SUB["c27_max"],
+    ya=SUB["ys_all_min"], yb=SUB["ys_all_max"], pa=L["law_group_min"], pb=L["law_group_max"], h1=D0["heat_co_min"], h2=D0["heat_co_max"],
     f1=D0["full14_min_all"], f2=D0["full14_max_all"], f3=D0["full14_min_15"], f4=D0["full14_max_15"])
 
 # %% [markdown]
 # ```python
+# from gallery_utils import load_data
+# from model import Kinetics, parameters
+#
+# PAGE = "C2.22-todic-fischer-tropsch-carbon-balance"
+# table_s4 = load_data("todic2013-si-table-s4.csv", page=PAGE)
 # kin = Kinetics(parameters(table_s4))
 # r = kin.rates(493.0, 0.55, 1.14, 0.72, site_limit=15)     # K, MPa (CO, H2, H2O)
 # r.product, r.chain.share_above(15), r.co(15), r.co("all")

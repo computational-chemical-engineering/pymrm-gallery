@@ -357,7 +357,7 @@
     "fig5b_any_min": {
       "kind": "bound",
       "value": 1.14831243805087,
-      "min": 1.0,
+      "min": 1.1,
       "basis": "chosen",
       "note": "DIGITISED; every pairing that the reading error allows, Table S4, four readings"
     },
@@ -380,6 +380,26 @@
       "kind": "value",
       "value": 1.1073309848845974,
       "rtol": 0.001
+    },
+    "ys_all_min": {
+      "kind": "value",
+      "value": 0.7016540385617951,
+      "rtol": 0.001
+    },
+    "ys_all_max": {
+      "kind": "value",
+      "value": 1.5425038687566508,
+      "rtol": 0.001
+    },
+    "heat_co_min": {
+      "kind": "value",
+      "value": 152.00336840611175,
+      "rtol": 1e-06
+    },
+    "heat_co_max": {
+      "kind": "value",
+      "value": 165.09513327811823,
+      "rtol": 1e-06
     },
     "law_min": {
       "kind": "value",
@@ -693,6 +713,16 @@
     "fig5b_any_min": [
       "sums over all chains in place of C15"
     ],
+    "heat_co_min": [
+      "heat taken as proportional to the CO consumption",
+      "tank with 2.3 mol H2 per CO instead of 2.13"
+    ],
+    "heat_co_max": [
+      "sums over all chains in place of C15",
+      "sums to C55 in place of C15",
+      "heat taken as proportional to the CO consumption",
+      "tank with 2.3 mol H2 per CO instead of 2.13"
+    ],
     "c27_min": [
       "litre at 24.055 L/mol"
     ],
@@ -703,6 +733,12 @@
       "refit of the form of C2.7 without the CO inhibition term"
     ],
     "ys_max": [
+      "refit of the form of C2.7 without the CO inhibition term"
+    ],
+    "ys_all_min": [
+      "refit of the form of C2.7 without the CO inhibition term"
+    ],
+    "ys_all_max": [
       "refit of the form of C2.7 without the CO inhibition term"
     ],
     "route_gap": [
