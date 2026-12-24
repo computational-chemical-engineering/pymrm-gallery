@@ -1,0 +1,43 @@
+dataset_id: check-values
+title: Independent check values for the page's functions (chain populations, both consumption sums, the tank and the
+  readings of the figures)
+status: complete
+source:
+  authors:
+  - Todic, B.
+  - Bhatelia, T.
+  - Froment, G. F.
+  - Ma, W.
+  - Jacobs, G.
+  - Davis, B. H.
+  - Bukur, D. B.
+  year: 2013
+  title: Kinetic Model of Fischer-Tropsch Synthesis in a Slurry Reactor on Co-Re/Al2O3 Catalyst
+  container: Industrial & Engineering Chemistry Research 52(2), 669-679
+  doi: 10.1021/ie3028312
+  access: The equations and constants are those of the paper (Eqs. 7, 13 to 20, 28, 29, 31, 32) and of its Supporting
+    Information (Tables S1 and S4). The sum over all chains, the tail formula and the tank balance are the page's own.
+    The values are computed from them, not read from the paper; rows ending in _dig also use the digitised figures.
+  licence: computed values (no text, figure or page image reproduced)
+acquisition:
+  method: computed by a separate script, not by the page
+  resolution: 12 significant digits; each row's rtol is the agreement the page must reach
+  operator: 'Claude Opus 5.6 (assisted): the plan agent''s script c222_check_values.py (numpy and scipy: recursion to
+    n = 200 with a closed tail, scipy least_squares, linear_sum_assignment and brentq; no pymrm, no page code), 2026-12-24'
+  date: '2026-12-24'
+  estimated_error: none beyond floating point for the closed-form rows; rows at rtol 1e-7 to 1e-5 are tank roots, digitised
+    values and fitted slope factors
+conditions: The 24 conditions of Table S1 (478, 493 and 503 K); site limit 15 or all chains; one water per CO converted
+  in the gas, or none; 22.414 L/mol. Names end in temperature_time on stream.
+notes: '294 rows; the script''s output, unchanged. The same recursion and closed tail as in the page: the rows test the
+  transcription, the pymrm route tests the sum.'
+columns:
+- name: name
+  unit: '-'
+  description: quantity; units as in the row name and the equations
+- name: value
+  unit: '-'
+  description: value computed by the separate script
+- name: rtol
+  unit: '-'
+  description: relative tolerance the page must meet

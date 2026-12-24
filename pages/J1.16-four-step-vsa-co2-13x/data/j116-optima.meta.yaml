@@ -1,0 +1,73 @@
+dataset_id: j116-optima
+title: Offline search for the designs of least energy
+status: complete
+source:
+  authors:
+  - PyMRM Gallery contributors
+  year: 2026
+  title: Offline optimisation of the four-step cycle
+  container: computed for this page, not data from a paper
+  access: open
+  licence: computed values
+acquisition:
+  method: computed offline
+  resolution: purity and recovery within 0.03 of the bound of 90 %
+  tool: planner scripts j116_opt.py and j116_vsa.py (numpy, scipy, numba; complete printed model, 30 cells, LSODA),
+    kept in the build notes
+  procedure: successive linear programs on all free operating values. Bounds of the search - adsorption 20 to 100 s,
+    blowdown 30 to 200 s, evacuation 30 to 200 s, adsorption pressure 1 to 10 bar, feed velocity 0.1 to 2 m/s, as in Table 5 of
+    Haghpanah et al. (2013); blowdown pressure 0.02 to 3 bar and evacuation pressure 0.004 to 0.5 bar, with lower limits below those
+    of Table 5 (0.05 bar for VSA and 0.13 bar for PVSA). Purity and recovery at least 90 %; a local search, so the optimum is not proven global
+  operator: planner (Claude Opus 5.6, assisted)
+  date: '2026-12-24'
+  estimated_error: +-0.3 kWh/t from the stop of the search
+conditions: Compressor efficiency 0.72 throughout; "page" means D_p = D_m and a pressure rate of 0.5 1/s.
+columns:
+- name: case
+  unit: '-'
+  description: route and start of the search
+- name: reading
+  unit: '-'
+  description: reading of the model
+- name: eta_v
+  unit: '-'
+  description: vacuum pump efficiency minimised for
+- name: t_ads_s
+  unit: s
+  description: adsorption time
+- name: t_bd_s
+  unit: s
+  description: blowdown time
+- name: t_evac_s
+  unit: s
+  description: evacuation time
+- name: P_I_bar
+  unit: bar
+  description: blowdown pressure
+- name: P_L_bar
+  unit: bar
+  description: evacuation pressure
+- name: P_H_bar
+  unit: bar
+  description: adsorption pressure
+- name: v_feed_m_s
+  unit: m/s
+  description: feed velocity
+- name: purity_pct
+  unit: '%'
+  description: purity
+- name: recovery_pct
+  unit: '%'
+  description: recovery
+- name: productivity_mol_m3_s
+  unit: mol/(m3 s)
+  description: productivity
+- name: E_compression_at_072
+  unit: kWh/t
+  description: compressor energy at 72 %
+- name: E_vacuum_at_072
+  unit: kWh/t
+  description: vacuum pump energy at 72 %
+- name: E_total_at_eta_v
+  unit: kWh/t
+  description: total at eta_v

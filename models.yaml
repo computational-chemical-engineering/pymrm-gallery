@@ -4825,7 +4825,7 @@ models:
       least 0.242 <!-- claim: r4_R220_needed_lo --> mmol/(min g) at 220 C, and
       the largest rate measured there is 0.225 <!-- claim: r4_fig8_max_220 -->.
     page: pages/C2.7-yates-satterfield-fischer-tropsch/
-    related: [F2.3, C1.1, C2.13, C2.1]
+    related: [F2.3, C1.1, C2.13, C2.1, C2.22]
 
   - id: C2.13
     slug: voltz-co-propylene-oxidation
@@ -5199,6 +5199,31 @@ models:
       Read from the page images. Nestler et al. (2020), Chemical Engineering Journal 394, 124881, prints the constants of Graaf (1990) and Henkel (2011), which were
       not consulted. The Seidel law is used as corrected in Chemical Engineering Science 223, 115724 (2020).
     related: [C2.4, C2.5, C2.19, D3.3]
+
+  - id: C2.22
+    slug: todic-fischer-tropsch-carbon-balance
+    title: "Todic et al. (2013): a Fischer-Tropsch product distribution whose carbon balance needs the products above C15"
+    description: >
+      The carbide-mechanism kinetics of Todic and co-workers for a cobalt-rhenium catalyst, resolved by carbon number, with an olefin
+      desorption energy that grows with chain length. All constants and the 24 conditions come from the Supporting Information. The
+      page computes how much of the carbon lies above C15, where the printed CO and H2 consumption sums stop, compares both sums
+      with the measured conversions and with the paper's parity plot, and shows the effect in a stirred tank.
+    section: C
+    status: published
+    page: pages/C2.22-todic-fischer-tropsch-carbon-balance/
+    tier: T1
+    priority: P1
+    structures: [S11]
+    phases: [gas-liquid-solid]
+    predicts: [product distribution, chain growth probability, olefin to paraffin ratio, CO consumption, conversion]
+    pymrm_api: [construct_convflux_upwind, construct_div, newton, checks.find_roots]
+    reference:
+      authors: ["Todic, B.", "Bhatelia, T.", "Froment, G. F.", "Ma, W.", "Jacobs, G.", "Davis, B. H.", "Bukur, D. B."]
+      year: 2013
+      container: "Industrial & Engineering Chemistry Research 52(2), 669-679"
+      doi: 10.1021/ie3028312
+    data: {tier: 3, method: table, status: complete, note: "Tables S1 and S4 of the Supporting Information; Figs. 5 to 7 digitised as cross-checks"}
+    related: [C2.7, F2.3, F2.4, J2.4]
 
   - id: C2.25
     slug: co2-piperazine-rate-constant-properties
@@ -6039,7 +6064,7 @@ models:
       container: "Chemical Engineering Science 50(4), 565-580"
       doi: 10.1016/0009-2509(94)00443-U
     data: {tier: 6, method: digitised, status: complete}
-    related: [I1.7, C1.3, D2.6]
+    related: [I1.7, C1.3, D2.6, J1.16]
 
   - id: D3.11
     slug: morud-skogestad-converter-instability
@@ -6933,7 +6958,7 @@ models:
       container: "Catalysis Today 52(2-3) 279–289"
       doi: 10.1016/S0920-5861(99)00082-6
     data: {tier: 4, method: digitised, status: complete}
-    related: [F1.4, F2.2, C2.7, F3.1]
+    related: [F1.4, F2.2, C2.7, F3.1, C2.22]
   - id: F2.4
     slug: krishna-sie-slurry-ft-dense-phase-mixing
     title: "Krishna and Sie (2000): in a two-phase dispersion model at the printed 10 m2/s, the syngas conversion of the 7 m Fischer-Tropsch slurry column at 0.35 m/s is closer to plug flow than to well mixed"
@@ -6977,7 +7002,7 @@ models:
       168-173, the basis of the measured rate. The correlations' original sources are cited as the paper cites them,
       not consulted. The catalogue's "Chem. Eng.
       Sci. 55 (2000)" matches neither document.
-    related: [F2.3, F2.1, F2.2, F1.4, C2.7, D3.7]
+    related: [F2.3, F2.1, F2.2, F1.4, C2.7, D3.7, C2.22]
 
   - id: F2.6
     slug: stirred-tank-sulfite-reactor
@@ -8371,7 +8396,7 @@ models:
       renders eq. (37)'s coefficient a factor ten too large, which would reverse the
       paper's conclusion; it is carried as a break row.
     page: pages/J1.1-langmuir-isotherm/
-    related: [J1.3, J1.5, C1.1, A2.1]
+    related: [J1.3, J1.5, C1.1, A2.1, J1.18]
 
   - id: J1.3
     slug: bet-multimolecular-adsorption
@@ -8543,6 +8568,7 @@ models:
     - J1.5
     - J1.2
     - A4.2
+    - J1.18
 
   - id: J1.5
     slug: ldf-breakthrough
@@ -8570,7 +8596,7 @@ models:
       year: 1955
       container: "Transactions of the Faraday Society 51 1540–1551"
       doi: 10.1039/tf9555101540
-    related: [J1.7, J1.10, J1.1, B1.1, D1.4, J1.26]
+    related: [J1.7, J1.10, J1.1, B1.1, D1.4, J1.26, J1.16, J1.18]
 
   - id: J1.7
     slug: rosen-solid-diffusion-breakthrough
@@ -8633,7 +8659,7 @@ models:
     predicts: [roots omega and constant states of Langmuir mixtures, shock and simple-wave fronts of Langmuir mixtures, the column length at which three solutes separate, finite-volume orders of convergence per wave type]
     pymrm_api: [construct_convflux_upwind, interp_cntr_to_stagg_tvd, construct_div, construct_grad, find_roots, observed_orders]
     data: {tier: 2, method: table, status: complete}
-    related: [J1.1, J1.4, J1.5, J1.12, J1.13, J1.26, J2.12]
+    related: [J1.1, J1.4, J1.5, J1.12, J1.13, J1.26, J2.12, J1.18]
 
   - id: J1.10
     slug: van-deemter-plate-height
@@ -8778,7 +8804,7 @@ models:
         Printed numbers from Ruthven's Table 11.5, the Fig. 11.21 caption and the Fig. 11.22 legend, and the patent's
         worked examples. Digitised Fig. 11.20(a) points supply the overlay and its deviation comparisons. Two points of
         Fig. 11.22 were read by eye. The patent prints no isotherm, so none of its figures is rebuilt; the page tests its purge rule.
-    related: [J1.9, J1.10, J1.5, J1.12, J1.26]
+    related: [J1.9, J1.10, J1.5, J1.12, J1.26, J1.16, J1.18]
 
   - id: J1.12
     slug: thermal-swing-purge-ratio
@@ -8820,7 +8846,7 @@ models:
     note: >
       The breakthrough concentration, the rate expression behind the drawn curves and the grids are not printed. The floor needs
       none of them; the scaling with b(Td)/b(Ta) holds for the printed linear rate and fails under film control.
-    related: [J1.11, J1.9, J1.5, J1.1, I1.7]
+    related: [J1.11, J1.9, J1.5, J1.1, I1.7, J1.16, J1.18]
 
   - id: J1.13
     slug: smb-triangle-theory
@@ -8866,6 +8892,71 @@ models:
         note: "Not on disk; the paper takes the six SMB pilot-plant runs of Table 3 from it. Table 3 is used as the 1993 paper prints it."
     data: {tier: 2, method: table}
     related: [J1.9, J1.11, J1.10, A2.4, J1.1, I1.10, J1.12, J1.26]
+
+  - id: J1.18
+    slug: lopes-co-isotherm-row
+    title: "CO on activated carbon for hydrogen purification: a printed isotherm row against its own measurements, and in a bed"
+    description: >
+      Lopes et al. (2009, 2011) print one Virial isotherm row for CO on the activated carbon AC5-KS in two papers. The page compares
+      it with the CO isotherm measured in the first paper: as printed, the row has no solution or lies above the Henry line for every
+      specific area, while the rows of four other gases follow their data; with the sign of one constant reversed the CO row follows
+      the points above 0.9 bar within 5 %. It shows which other changes of the row do nearly as well, and what either row gives for the
+      CO held and the CO overshoot in the breakthrough of H2, CO2 and CO of the second paper, with an isothermal pymrm column whose
+      gas velocity varies.
+    section: J
+    status: published
+    page: pages/J1.18-lopes-co-isotherm-row/
+    tier: T1
+    priority: P1
+    structures: [S4, S5, S7]
+    phases: [gas-solid]
+    predicts:
+      - the pressure maximum of a Virial isotherm row, and the lower bound on its loading when both coefficients are negative
+      - pure-gas loadings of five gases on AC5-KS at 303 and 323 K against the measured points
+      - the CO held by a bed at feed equilibrium and the CO overshoot at its outlet, for two CO rows
+    pymrm_api: [ConvFluxTVD, construct_grad, construct_div, newton, checks.check_jacobian, checks.observed_orders, checks.find_roots]
+    reference:
+      authors: ["Lopes, F. V. S.", "Grande, C. A.", "Rodrigues, A. E."]
+      year: 2011
+      container: "Chemical Engineering Science 66, 303-317"
+      doi: 10.1016/j.ces.2010.10.034
+    reference_secondary:
+      authors: ["Lopes, F. V. S.", "Grande, C. A.", "Ribeiro, A. M.", "Oliveira, E. L. G.", "Loureiro, J. M.", "Rodrigues, A. E."]
+      year: 2009
+      container: "Industrial & Engineering Chemistry Research 48, 3978-3990"
+      doi: 10.1021/ie801132t
+    data: {tier: 4, method: digitised, status: partial, note: "Isotherm constants, bed and feed as printed; pure isotherms (2009, Figs. 3 and 4), the CO and CO2 outlet lines of run 4 and its thermocouple peaks (2011, Fig. 4), the inlet loadings of a cycle (2011, Fig. 8) and the inlet gas temperature (2011, Fig. 10a) digitised (tier 4)"}
+    related: [J1.9, J1.4, J1.5, J1.1, J1.11, J1.12, J1.26]
+
+  - id: J1.16
+    slug: four-step-vsa-co2-13x
+    title: "Four-step VSA for CO2 on zeolite 13X: pump and compressor efficiency decide whether to compress the feed"
+    description: >
+      Haghpanah et al. (2013) find that compressing dry flue gas before a vacuum swing cycle on zeolite 13X costs more energy, and Maring
+      and Webley (2013) do not recommend it, each with one efficiency for compressor and vacuum pump. The page rebuilds the non-isothermal column of the first paper in
+      pymrm, finds its cyclic steady state by Newton's method on the whole cycle, reproduces the printed optima closely, and gives the two machines
+      their own efficiencies. The choice hangs on the ratio of the two: for dry gas with 15 % CO2 the cycle without compression needs less
+      energy while the vacuum pump is more than about half as efficient as the compressor. Beside a compressor of 72 %, at the 30 % derived for the pumps of a pilot plant
+      and if the pump is equally efficient at both vacuum levels, the two routes differ by less than 5 % in the page's model, and which one is cheaper depends on the designs compared.
+    section: J
+    status: published
+    page: pages/J1.16-four-step-vsa-co2-13x/
+    tier: T1
+    priority: P1
+    structures: [S4, S5, S7]
+    phases: [gas-solid]
+    predicts:
+      - purity, recovery, productivity and energy of the four-step cycle at seven printed optima and in one printed base case
+      - the ratio of vacuum pump to compressor efficiency at which mild feed compression and a deeper vacuum cost the same energy
+      - the pump efficiency behind the energies measured in eight pilot-plant runs, with an upper bound that needs no column model
+    pymrm_api: [ConvFluxTVD, construct_grad, construct_div, construct_boundary_value_matrices, NumJac, checks.find_roots, checks.observed_orders]
+    reference:
+      authors: ["Haghpanah, R.", "Majumder, A.", "Nilam, R.", "Rajendran, A.", "Farooq, S.", "Karimi, I. A.", "Amanullah, M."]
+      year: 2013
+      container: "Industrial & Engineering Chemistry Research 52(11), 4249-4265"
+      doi: 10.1021/ie302658y
+    data: {tier: 2, method: table, note: "Tables 2 to 4 and 6 of the 2013 paper; Table 2 of the pilot plant paper (Krishnamurthy et al., AIChE Journal 60(5), 1830-1842, 2014, 10.1002/aic.14435); digitised points for comparison only"}
+    related: [J1.11, J1.26, J1.12, J1.5, I1.30, D3.10]
 
   - id: J1.19
     slug: sma-ion-exchange-displacement
@@ -8949,7 +9040,7 @@ models:
       doi: 10.1039/c6fd00040a
       note: "Supplies every isotherm and column number; both papers were read from the page images."
     data: {tier: 2, method: table, note: "Tables 1 to 5 of Hefti et al.; the Fig. 6 contours and Fig. 8 points are digitised and used for comparison only"}
-    related: [J1.5, J1.9, J1.11, J1.13]
+    related: [J1.5, J1.9, J1.11, J1.13, J1.16, J1.18]
 
   - id: J2.1
     slug: hulburt-katz-population-balance
@@ -9058,7 +9149,7 @@ models:
       doi: 10.1016/0009-2509(96)88489-2
     pymrm_api: [checks.check_jacobian, checks.observed_orders, checks.find_roots]
     data: {tier: 6, method: digitised, status: complete}
-    related: [B2.5, J2.1, J2.6, J2.7, J2.10, J2.12]
+    related: [B2.5, J2.1, J2.6, J2.7, J2.10, J2.12, C2.22]
 
   - id: J2.5
     slug: mcgraw-quadrature-method-of-moments
@@ -11371,7 +11462,7 @@ models:
       doi: 10.1016/j.cej.2014.03.056
       note: "Isotherm constants with 90 % intervals (Table 4) and the reference pressure and molar volume (Eqs. 7-8), which the 2015 paper does not print."
     data: {tier: 6, method: digitised}
-    related: [I1.9, J1.11, J1.12, J1.9, J1.5]
+    related: [I1.9, J1.11, J1.12, J1.9, J1.5, J1.16]
   - id: I1.10
     slug: simulated-moving-bed-port-switching
     title: "Simulated against true moving bed: the cost of port switching, counted in tanks"

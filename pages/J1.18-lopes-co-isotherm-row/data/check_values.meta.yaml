@@ -1,0 +1,43 @@
+dataset_id: check-values
+title: Independent check values for the page's functions (isotherm constants, pressure maxima, loadings, readings
+  of the figures, refits, feed equilibria, two-front theory)
+status: complete
+source:
+  authors:
+  - Lopes, F. V. S.
+  - Grande, C. A.
+  - Ribeiro, A. M.
+  - Oliveira, E. L. G.
+  - Loureiro, J. M.
+  - Rodrigues, A. E.
+  year: 2009
+  title: Enhancing Capacity of Activated Carbons for Hydrogen Purification
+  container: Industrial & Engineering Chemistry Research 48, 3978-3990
+  doi: 10.1021/ie801132t
+  access: The equations are those of Lopes et al. (2009), Table 3 (p. 3979), and Lopes, Grande and Rodrigues (2011),
+    Tables 1 to 8 (pp. 304 to 307), doi 10.1016/j.ces.2010.10.034. The pressure maximum, the two-front theory and
+    the refits are the page's own. The values are computed from these equations by a second route, not read from
+    the papers.
+  licence: computed values (no text, figure or page image reproduced)
+acquisition:
+  method: computed by a second route, not by the page
+  resolution: 12 significant digits; each row's rtol is the agreement the page must reach
+  operator: 'Claude Opus 5.6 (assisted): the plan agent''s script j118_check_values.py (numpy and scipy; no pymrm,
+    no page code), 2026-12-24'
+  date: '2026-12-24'
+  estimated_error: none beyond floating point for the closed-form rows; the refits are bounded searches (rtol 1e-5
+    to 1e-7)
+conditions: S = 0.971e6 m2/kg; mixtures at 323 K and 5 bar; feed reference 1 atm (both CHOSEN by the page). The
+  rows named read_ and fit_ use the same digitised points as the page.
+notes: '208 rows; the script''s output, unchanged. Shared with the page, so not tested by it: the specific area,
+  the digitised points, the 1 atm reference and the mixing rule.'
+columns:
+- name: name
+  unit: '-'
+  description: quantity; units as in the row name; flip means A1 of CO reversed
+- name: value
+  unit: '-'
+  description: value computed by the second route
+- name: rtol
+  unit: '-'
+  description: relative tolerance the page must meet

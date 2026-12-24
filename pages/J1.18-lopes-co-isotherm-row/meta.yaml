@@ -1,0 +1,89 @@
+# Page metadata. Validated against models.yaml by scripts/check_metadata.py.
+# models.yaml is canonical; this file must not contradict it.
+id: J1.18
+slug: lopes-co-isotherm-row
+title: "CO on activated carbon for hydrogen purification: a printed isotherm row against its own measurements, and in a bed"
+section: J
+status: published
+tier: T1
+priority: P1
+structures: [S4, S5, S7]
+phases: [gas-solid]
+
+authors:
+  - name: "PyMRM Gallery contributors"
+    orcid: null
+
+reference:
+  authors: ["Lopes, F. V. S.", "Grande, C. A.", "Rodrigues, A. E."]
+  year: 2011
+  title: "Activated carbon for hydrogen purification by pressure swing adsorption: Multicomponent breakthrough curves and PSA performance"
+  container: "Chemical Engineering Science 66, 303-317"
+  doi: "10.1016/j.ces.2010.10.034"
+  note: >
+    Read from the page images (journal page = PDF page + 302): bed (Table 1, p. 304), feeds and isotherm constants
+    (Tables 2 and 3, p. 305), model (Table 4, p. 306), transport parameters and cycles (Tables 6 and 8, p. 307), run 4
+    (Fig. 4, p. 309, and p. 310), loadings in the cycle (Fig. 8, p. 313), gas temperature in the cycle (Fig. 10a, p. 315).
+
+reference_secondary:
+  authors: ["Lopes, F. V. S.", "Grande, C. A.", "Ribeiro, A. M.", "Oliveira, E. L. G.", "Loureiro, J. M.", "Rodrigues, A. E."]
+  year: 2009
+  title: "Enhancing Capacity of Activated Carbons for Hydrogen Purification"
+  container: "Industrial & Engineering Chemistry Research 48, 3978-3990"
+  doi: "10.1021/ie801132t"
+  note: >
+    Read from the page images (journal page = PDF page + 3977): BET areas and the Virial equation (Tables 1 and 3,
+    p. 3979), pure isotherms (Fig. 3, p. 3983; Fig. 4, p. 3984) and constants (Table 7, p. 3984).
+
+pymrm_min_version: "3.4.1"
+runtime_seconds: 118
+datasets:
+  - lopes2009-fig3-co2-323.csv
+  - lopes2009-fig3-co2-323-line.csv
+  - lopes2009-fig4-ch4-303.csv
+  - lopes2009-fig4-ch4-303-line.csv
+  - lopes2009-fig4-ch4-323.csv
+  - lopes2009-fig4-ch4-323-line.csv
+  - lopes2009-fig4-co-303.csv
+  - lopes2009-fig4-co-303-line.csv
+  - lopes2009-fig4-co-323.csv
+  - lopes2009-fig4-co-323-line.csv
+  - lopes2009-fig4-h2-303.csv
+  - lopes2009-fig4-h2-303-line.csv
+  - lopes2009-fig4-h2-323.csv
+  - lopes2009-fig4-h2-323-line.csv
+  - lopes2009-fig4-n2-303.csv
+  - lopes2009-fig4-n2-303-line.csv
+  - lopes2009-fig4-n2-323.csv
+  - lopes2009-fig4-n2-323-line.csv
+  - lopes2011-fig4-run4-co-symbols.csv
+  - lopes2011-fig4-run4-co-line.csv
+  - lopes2011-fig4-run4-co2-line.csv
+  - lopes2011-fig4-thermocouple-peaks.csv
+  - lopes2011-fig8-inlet.csv
+  - lopes2011-fig10a-inlet-temperature.csv
+  - check_values.csv
+
+validation:
+  - "every row of the check table (a separate numpy and scipy script) agrees within its rtol before the first result"
+  - "the rows of H2, CO2, CH4 and N2 against the authors' lines and the measured points"
+  - "the pressure maximum by the quadratic and by a bounded search"
+  - "the column against two-front equilibrium theory (overshoot and front time) and against the feed equilibrium"
+  - "orders in space and time by self-convergence"
+  - "each claim has a break row that moves it"
+
+adds: >
+  To the finding nothing: it needs the Virial equation and the measured points. pymrm supplies an isothermal column with a
+  gas velocity that changes with the uptake, solved as one Newton system for gas, adsorbed phase and velocity.
+
+agreement: >
+  As printed, the CO row does not describe the CO isotherm measured in the 2009 paper; with the sign of A1 reversed it
+  follows the points above 0.9 bar within 5 %, and a changed A0 does nearly as well. The rows of the four other gases follow
+  their lines. The isothermal column is later than the authors' drawn curve, most of all in the arrival of CO2, and its CO overshoot is lower; no column with a heat
+  balance was run, so the cause is not shown. The values are printed on the page and checked by CI.
+
+caveats: >
+  The specific area of the isotherm is not printed as such: the page uses the BET area (CHOSEN; four gases support it). The
+  comparison rests on digitised points. The points below about 0.2 bar do not test the row. The factor
+  between the CO held with the two rows belongs to 323 K. Why the row and the points differ is not known. The column has
+  no heat balance, and the feed is counted at 1 atm (CHOSEN).

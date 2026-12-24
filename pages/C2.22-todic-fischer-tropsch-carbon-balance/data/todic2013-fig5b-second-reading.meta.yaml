@@ -1,0 +1,63 @@
+dataset_id: todic2013-fig5b-second-reading
+title: 'Fig. 5b of Todic et al. (2013): second reading of all 24 CO and 24 H2 markers'
+status: complete
+provenance_tier:
+  tier: 4
+  note: DIGITISED figure reads, not data tables.
+source:
+  authors:
+  - Todic, B.
+  - Bhatelia, T.
+  - Froment, G. F.
+  - Ma, W.
+  - Jacobs, G.
+  - Davis, B. H.
+  - Bukur, D. B.
+  year: 2013
+  title: Kinetic Model of Fischer-Tropsch Synthesis in a Slurry Reactor on Co-Re/Al2O3 Catalyst
+  container: Industrial & Engineering Chemistry Research 52(2), 669-679
+  doi: 10.1021/ie3028312
+  access: Publisher PDF held outside the repository, lawful access. No PDF and no page image is stored in this repository.
+  licence: all rights reserved (facts extracted; no figure or page image is reproduced)
+acquisition:
+  method: digitised
+  figure: Fig. 5b, journal page 674
+  tool: poppler pdfimages + the planner's script read_fig5b_second.py (numpy, scipy), kept in the build notes (gallery-p-notes/c222_data/),
+    not in the repository
+  procedure: 'Axes from the frame and tick rows (x: 112 px = 0, 466 px = 0.1; y: 1745 px = 0, 1152 px = 0.2). CO: a position
+    is allowed when every pixel of an isolated marker''s shape (17 or 18 px) is red or drawn over; per cluster the smallest
+    set of allowed positions that covers all red pixels is taken, and positions less than 2 px apart are one marker.
+    No start positions. H2: outline template. Saved before any rate was computed from Tables S1 and S4; the reader had
+    seen three values of the first reading before.'
+  operator: planner (Claude Opus 5.6, assisted); sidecar brought to the repository schema by the builder
+  date: '2026-12-24'
+  estimated_error: +-0.5 px = +-1.4e-4 (calculated), +-1.7e-4 (experimental); calc_lo..exp_hi give the range over all
+    smallest covers
+  completeness: all 24 CO and all 24 H2 markers
+  resolution: 300 ppi; 1 px = 2.8e-4 (calculated), 3.4e-4 (experimental) mol/(g h)
+conditions: Condition per marker not printed; Table S1 gives it through the experimental coordinate
+columns:
+- name: species
+  unit: '-'
+  description: CO or H2
+- name: calculated_mol_gcat_h
+  unit: mol/(g_cat h)
+  description: abscissa
+- name: experimental_mol_gcat_h
+  unit: mol/(g_cat h)
+  description: ordinate
+- name: calc_lo
+  unit: mol/(g_cat h)
+  description: lowest abscissa
+- name: calc_hi
+  unit: mol/(g_cat h)
+  description: highest abscissa
+- name: exp_lo
+  unit: mol/(g_cat h)
+  description: lowest ordinate
+- name: exp_hi
+  unit: mol/(g_cat h)
+  description: highest ordinate
+use: 'DIGITISED READING, second pass: the pairing with the 24 conditions and the counts inside the 30 % lines (R4).'
+redistribution_basis: Numerical values are facts, not protected by copyright (Feist, 1991); extraction for scientific
+  research is covered by Art. 15n Auteurswet (DSM Art. 3). No figure, table image or page image is reproduced.

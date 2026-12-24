@@ -1,0 +1,18 @@
+species,n,kind,dHf_kJ_mol,reference
+carbon monoxide,1,CO,-110.53,Cox et al. 1984 (CODATA)
+water,0,H2O,-241.826,Cox et al. 1984 (CODATA)
+methane,1,paraffin,-74.6,Manion 2002
+ethane,2,paraffin,-84.0,Manion 2002
+propane,3,paraffin,-104.7,Pittam and Pilcher 1972
+butane,4,paraffin,-125.6,Pittam and Pilcher 1972
+pentane,5,paraffin,-146.8,Good 1970
+hexane,6,paraffin,-167.1,Good and Smith 1969
+decane,10,paraffin,-249.7,Prosen and Rossini 1945
+hexadecane,16,paraffin,-374.9,Fraser and Prosen 1955
+ethylene,2,olefin,52.4,Manion 2002
+propene,3,olefin,20.41,Furuyama et al. 1969
+1-butene,4,olefin,-0.63,Prosen et al. 1951
+1-pentene,5,olefin,-22,average of 6 values
+1-hexene,6,olefin,-42,average of 10 values
+1-octene,8,olefin,-82.93,Rockenfeller and Rossini 1961
+1-decene,10,olefin,-124.6,Bretschneider and Rogers 1970

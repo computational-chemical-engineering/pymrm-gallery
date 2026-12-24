@@ -1,0 +1,64 @@
+# Page metadata. Validated against models.yaml by scripts/check_metadata.py.
+# models.yaml is canonical; this file must not contradict it.
+id: C2.22
+slug: todic-fischer-tropsch-carbon-balance
+title: "Todic et al. (2013): a Fischer-Tropsch product distribution whose carbon balance needs the products above C15"
+section: C
+status: published
+tier: T1
+priority: P1
+structures: [S11]
+phases: [gas-liquid-solid]
+
+authors:
+  - name: "PyMRM Gallery contributors"
+    orcid: null
+
+reference:
+  authors: ["Todic, B.", "Bhatelia, T.", "Froment, G. F.", "Ma, W.", "Jacobs, G.", "Davis, B. H.", "Bukur, D. B."]
+  year: 2013
+  title: "Kinetic Model of Fischer-Tropsch Synthesis in a Slurry Reactor on Co-Re/Al2O3 Catalyst"
+  container: "Industrial & Engineering Chemistry Research 52(2), 669-679"
+  doi: 10.1021/ie3028312
+  note: >
+    Read from the page images (journal page = PDF page + 668): the range fitted (p. 671), Eqs. 13 to 20 (p. 673),
+    Fig. 5 (p. 674), Fig. 6 (p. 675), Eqs. 31 and 32, the text on them and Fig. 7 (p. 676), Conclusions (p. 677).
+    Constants from Table S4 (p. S-5) and conditions from Table S1 (p. S-2) of the Supporting Information. The sum over
+    all chains, the tail formula and the tank balance are worked out on this page. A search for a published correction
+    (Crossref by DOI and one web search, 2026-12-24) found none; the publisher's page was not opened. No PDF and no page image is
+    stored in the repository.
+
+pymrm_min_version: "3.4.1"
+runtime_seconds: 21
+datasets:
+  - todic2013-si-table-s1.csv
+  - todic2013-si-table-s4.csv
+  - todic2013-fig5a.csv
+  - todic2013-fig5b-co.csv
+  - todic2013-fig5b-second-reading.csv
+  - todic2013-fig6.csv
+  - todic2013-fig7.csv
+  - nist-formation-enthalpies.csv
+  - check_values.csv
+
+validation:
+  - "every row of the check table (a separate script, no pymrm and no page code) agrees within its rtol before the first result"
+  - "the chain balance solved by pymrm as convection along the carbon number against the running product and its closed tail (identity)"
+  - "one CO per chain start or growth step against the carbon in the products, and H2 as twice the CO plus the paraffins (identity)"
+  - "the converted CO of Table S1 against the experimental axis of Fig. 5b"
+  - "each claim has a break row that moves it"
+
+adds: >
+  Little: the model is a product, a sum and one root in numpy. pymrm supplies the second route for the chain balance
+  (construct_convflux_upwind, construct_div, newton) and the root finder of the tank balance (checks.find_roots).
+
+agreement: >
+  With Table S4 the olefin/paraffin ratios of Fig. 6 are reproduced; the drawn slope and level are not. With the site limit 15
+  the table describes the measured C1 to C15 rates as well as the drawn curves do, with all chains it does not.
+  The printed sum for the CO consumption is below the converted CO at all 24 conditions. The values are printed on the page and checked by CI.
+
+caveats: >
+  The upper limit of the site balance and the water pressure are not printed; both site limits are shown side by side, and
+  one water per converted CO in the gas is CHOSEN. The products above C15 are an extrapolation of a fit to C1 to C15, and
+  their share depends on the constants. Statements on Figs. 5 to 7 rest on digitised points. The tank takes no
+  condensation into account in the heat release.

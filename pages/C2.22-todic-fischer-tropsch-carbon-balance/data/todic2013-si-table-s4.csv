@@ -1,0 +1,11 @@
+parameter,value,unit,energy,energy_kJ_mol
+k1,1.83e10,mol/(gcat h MPa),E1,100.4
+K2,5.08,-,dH2,8.68
+K3,24.4,1/MPa,dH3,9.44
+K4,2.90,-,dH4,7.9
+k5,4.49e5,mol/(gcat h MPa),E5,72.4
+k6,7.47e8,mol/(gcat h),E6_0,97.2
+K7,1.00e-3,1/MPa,dH7,-25.0
+k5M,8.43e5,mol/(gcat h MPa),E5M,63.0
+k6E,7.03e8,mol/(gcat h),E6E_0,108.8
+dE,,-,dE_per_CH2,1.12

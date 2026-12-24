@@ -711,3 +711,26 @@ rows and lists any that pymrm already cites as `(gl N)` while they are still ope
 | 684 | 2026-12-24 | `C2.24` | "At most 5 %" held for two of four totals and left out the runs in between: a bound names its range and takes the largest value of the table that it summarises. |
 | 685 | 2026-12-24 | `C2.24` | Advice to "bracket" with two values is run where the two data sets disagree; at 7 mol/dm3 both ends lay on the same side. |
 | 686 | 2026-12-24 | `C2.24` | "Free MEA, the part not bound to CO2" gives other numbers than the paper's free MEA (carbamate and protonated amine both count): define a quantity so that the reader's own arithmetic gives the page's number. |
+| 687 | 2026-12-24 | `C2.22` | A sibling page's rate named as a substitute is run at this page's conditions first: the C2.7 constants gave 0.04 to 0.11 of the CO rate here. |
+| 688 | 2026-12-24 | `C2.22` | "At least x" on matched markers is taken over all admissible pairings, not over the best one: 1.51 became 1.15. |
+| 689 | 2026-12-24 | `C2.22` | A limit shown with one fitted form is a limit of that form: 0.10 to 0.31 with a power law, 0.77 to 1.11 with a Langmuir form. |
+| 690 | 2026-12-24 | `C2.22` | A fitted rate is tested by leaving out one group of runs, not one point: single points gave 0.79 to 1.25, a whole feed ratio 0.10. |
+| 691 | 2026-12-24 | `C2.22` | The ranges of two quantities are paired by condition before they stand in one sentence: 66 to 79 % beside 52 to 64 % hid the pairs 66/60, 75/64 and 79/52. |
+| 692 | 2026-12-24 | `C2.22` | "The paper does not say" is searched in the paragraph before the equation too: the paper named the sum it used for the figure just above it. |
+| 693 | 2026-12-24 | `C2.22` | "The measured rates do not fix the share" was computed for three conditions and stated for all 24: a sentence on what data fix names the data that were refitted. |
+| 694 | 2026-12-24 | `J1.16` | A spread over readings on a coarse time level stood beside an extrapolated headline (extra energy 5.3 % at 41 steps, 4.8 % extrapolated): both are taken at the same level or both extrapolated. |
+| 695 | 2026-12-24 | `J1.16` | The rms error of single energies (5.1 %) was used as the error of a DIFFERENCE between two designs in the same model: the printed pair gives that error directly (model +3.2 %, print +1.1 to +2.6 %). |
+| 696 | 2026-12-24 | `J1.16` | A break-even between two machines used one pump efficiency at two suction pressures: a pump a tenth better at the milder pressure moves the turning ratio from 0.51 to 0.70. |
+| 697 | 2026-12-24 | `J1.16` | A threshold sentence in the opening names the feed on which it depends: 0.51 at 15 % CO2, 0.42 at 12 %, 0.66 at 20 %. |
+| 698 | 2026-12-24 | `J1.16` | "Advise against" was written of a paper that reports a higher energy AND names the reason to do it anyway (smaller plant): keep apart what a source finds, what it recommends and who recommends it, also in the description, which stands alone. |
+| 699 | 2026-12-24 | `J1.16` | "Not printed" was said of pressure histories that one figure of the article draws: before a denial, look through the figures, not only the tables and the text. |
+| 700 | 2026-12-24 | `J1.16` | Advice that asks a supplier for an efficiency gives the ideal work that the reader needs to compute it. |
+| 701 | 2026-12-24 | `J1.16` | "They name X as the reason" was written of a paper that gives two reasons; the first (no deep vacuum) was the one that speaks against the page's cheaper route. |
+| 702 | 2026-12-24 | `J1.16` | A bound at one pair of values ("less than 5 % at 30 %") names both machines' values and the assumption of equal efficiency at both vacuum levels; with the page's own sensitivity it was 10.9 %. |
+| 703 | 2026-12-24 | `J1.16` | The search for corrections covers every paper that the page cites, not only the paper of the page: the second source had a corrigendum (corr/crossref_updates.py, one minute). |
+| 704 | 2026-12-24 | `J1.18` | A brief that names a data file says "copy it, do not read the figure again": a second reading of the same line gave 527 mmol where the first had 513, and one of the two had to be chosen and explained. |
+| 705 | 2026-12-24 | `J1.18` | "Run it at your lowest temperature" failed on the page's own rows: the CH4 row ends at 18.9 bar at 303 K and at 11.4 bar at 323 K. Advice on where to test is tried at both ends of the range. |
+| 706 | 2026-12-24 | `J1.18` | "Which of the two is right is open" says that one of them is right. When neither is shown to be right, write "whether either is right". |
+| 707 | 2026-12-24 | `J1.18` | Two rows that agree within 8 % share a printed constant: agreement between two variants is not their error, and the page says what they have in common. |
+| 708 | 2026-12-24 | `J1.18` | "Traces need new measurements" was written while another figure of the same paper measures traces; before advice says that data are missing, look through all figures. |
+| 709 | 2026-12-24 | `J1.18` | An amount taken from an outlet curve names its end time and the bed temperature at that time before it stands beside an equilibrium at the feed temperature. |

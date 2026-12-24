@@ -1,0 +1,98 @@
+dataset_id: krishnamurthy2014-table2
+title: 'Table 2 of Krishnamurthy et al. (2014): eight vacuum swing runs in a pilot plant, measured and modelled'
+status: complete
+provenance_tier:
+  tier: 2
+  note: printed table
+source:
+  authors:
+  - Krishnamurthy, S.
+  - Rao, V. R.
+  - Guntuka, S.
+  - Sharratt, P.
+  - Haghpanah, R.
+  - Rajendran, A.
+  - Amanullah, M.
+  - Karimi, I. A.
+  - Farooq, S.
+  year: 2014
+  title: 'CO2 Capture from Dry Flue Gas by Vacuum Swing Adsorption: A Pilot Plant Study'
+  container: AIChE Journal 60(5), 1830-1842
+  doi: 10.1002/aic.14435
+  access: Publisher PDF held outside the repository (~/papers/pymrm-gallery/), lawful access. No PDF and no page
+    image is stored in this repository.
+  licence: all rights reserved (facts extracted; no figure or page image is reproduced)
+acquisition:
+  method: table transcription
+  resolution: every digit as printed
+  figure: Table 2, journal page 1833 (PDF page 4)
+  procedure: typed from the 300 ppi page image
+  operator: planner (Claude Opus 5.6, assisted); sidecar brought to the repository schema by the builder
+  date: '2026-12-24'
+  estimated_error: error bars as printed
+conditions: 'Columns of 0.3 m by 0.867 m, zeolite 13X, dry 15 % CO2 in N2, P_H = 1.5 bar in every run (footnote).
+  Runs 1 to 5: basic four-step cycle; runs 6 to 8: light-product pressurisation on two columns. The measured energy
+  is that of the two vacuum pumps, the only power-consuming equipment (p. 1833).'
+columns:
+- name: run
+  unit: '-'
+  description: number in Table 2
+- name: t_press_s
+  unit: s
+  description: pressurisation time
+- name: t_ads_s
+  unit: s
+  description: adsorption time
+- name: t_bd_s
+  unit: s
+  description: blowdown time
+- name: t_evac_s
+  unit: s
+  description: evacuation time
+- name: P_I_bar
+  unit: bar
+  description: blowdown pressure
+- name: P_L_bar
+  unit: bar
+  description: evacuation pressure
+- name: purity_exp
+  unit: '%'
+  description: purity, measured
+- name: purity_err
+  unit: '%'
+  description: purity, printed error bar
+- name: purity_theo
+  unit: '%'
+  description: purity, authors' model
+- name: recovery_exp
+  unit: '%'
+  description: recovery, measured
+- name: recovery_err
+  unit: '%'
+  description: recovery, printed error bar
+- name: recovery_theo
+  unit: '%'
+  description: recovery, authors' model
+- name: productivity_exp
+  unit: t/(m3 day)
+  description: productivity, measured
+- name: productivity_err
+  unit: t/(m3 day)
+  description: productivity, printed error bar
+- name: productivity_theo
+  unit: t/(m3 day)
+  description: productivity, authors' model
+- name: E_exp
+  unit: kWh/t
+  description: measured energy of the vacuum pumps
+- name: E_err
+  unit: kWh/t
+  description: printed error bar
+- name: E_eta72
+  unit: kWh/t
+  description: model energy at 72 %
+- name: E_eta30
+  unit: kWh/t
+  description: model energy at 30 %
+redistribution_basis: Numerical values are facts, not protected by copyright (Feist, 1991); extraction for scientific
+  research is covered by Art. 15n Auteurswet (DSM Art. 3). No figure, table image or page image is reproduced.

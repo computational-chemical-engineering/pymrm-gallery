@@ -1,0 +1,38 @@
+dataset_id: j116-table6-stored
+title: Three of the seven optima of Table 6 computed by the model of this page
+status: complete
+source:
+  authors:
+  - PyMRM Gallery contributors
+  year: 2026
+  title: Stored runs of the column model of this page
+  container: computed for this page, not data from a paper
+  access: open
+  licence: computed values
+acquisition:
+  method: computed offline with model.py of this page
+  resolution: 6 significant digits
+  tool: model.solve_point(Design(...), levels=(1, 2)), cold start, 30 cells, pymrm 3.4.1
+  operator: builder (Claude, assisted)
+  date: '2026-12-24'
+  estimated_error: the same as the four rows that the page computes live
+conditions: Rows P_L = 0.005, 0.07 and 0.1 bar of Table 6 of Haghpanah et al. (2013); stored to keep the page short.
+columns:
+- name: P_L_bar
+  unit: bar
+  description: evacuation pressure
+- name: purity
+  unit: '%'
+  description: purity
+- name: recovery
+  unit: '%'
+  description: recovery
+- name: productivity
+  unit: mol/(m3 s)
+  description: productivity
+- name: W_v
+  unit: kWh/t
+  description: ideal work of the vacuum pump
+- name: W_c
+  unit: kWh/t
+  description: ideal work of the compressor

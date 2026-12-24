@@ -1,0 +1,52 @@
+dataset_id: todic2013-fig5b-co
+title: 'Fig. 5b of Todic et al. (2013): the 24 CO points'
+status: complete
+provenance_tier:
+  tier: 4
+  note: DIGITISED figure reads, not data tables.
+source:
+  authors:
+  - Todic, B.
+  - Bhatelia, T.
+  - Froment, G. F.
+  - Ma, W.
+  - Jacobs, G.
+  - Davis, B. H.
+  - Bukur, D. B.
+  year: 2013
+  title: Kinetic Model of Fischer-Tropsch Synthesis in a Slurry Reactor on Co-Re/Al2O3 Catalyst
+  container: Industrial & Engineering Chemistry Research 52(2), 669-679
+  doi: 10.1021/ie3028312
+  access: Publisher PDF held outside the repository, lawful access. No PDF and no page image is stored in this repository.
+  licence: all rights reserved (facts extracted; no figure or page image is reproduced)
+acquisition:
+  method: digitised
+  figure: Fig. 5b, journal page 674
+  tool: poppler pdfimages + the planner's script digitise_todic.py (numpy, scipy), kept in the build notes (gallery-p-notes/c222_data/),
+    not in the repository
+  procedure: 'Isolated markers: centre of the red region. Overlapping markers: start position read by eye on a 6x enlargement,
+    then moved by at most 2 px to the best match of the mask of an isolated marker. The start positions were read by
+    eye after the planner had seen the model sums, so the template match and not the eye sets the centre; a search window
+    of 4 px instead of 2 px was tried as a check.'
+  operator: planner (Claude Opus 5.6, assisted); sidecar brought to the repository schema by the builder
+  date: '2026-12-24'
+  estimated_error: isolated +-0.5 px = +-1.4e-4 (calculated), +-1.7e-4 (experimental); split markers +-1 px
+  completeness: all 24 CO points
+  resolution: 300 ppi; 1 px = 2.8e-4 (calculated), 3.4e-4 (experimental) mol/(g h)
+conditions: all 24 balances, conditions per point not printed
+columns:
+- name: species
+  unit: '-'
+  description: CO
+- name: calculated_mol_gcat_h
+  unit: mol/(g_cat h)
+  description: abscissa
+- name: experimental_mol_gcat_h
+  unit: mol/(g_cat h)
+  description: ordinate
+- name: method
+  unit: '-'
+  description: isolated or template
+use: 'DIGITISED READING, first pass: the candidate markers at the three conditions of Fig. 6 (R4).'
+redistribution_basis: Numerical values are facts, not protected by copyright (Feist, 1991); extraction for scientific
+  research is covered by Art. 15n Auteurswet (DSM Art. 3). No figure, table image or page image is reproduced.

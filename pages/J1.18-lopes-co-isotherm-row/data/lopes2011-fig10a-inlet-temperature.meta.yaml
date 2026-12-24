@@ -1,0 +1,42 @@
+dataset_id: lopes2011-fig10a-inlet-temperature
+title: Gas temperature at the bed inlet at the end of the feed step, late cycles, simulation 13 (Fig. 10a of Lopes et al., 2011)
+status: complete
+provenance_tier:
+  tier: 4
+  note: DIGITISED read of a drawn simulation line, not a measurement.
+source:
+  authors:
+  - Lopes, F. V. S.
+  - Grande, C. A.
+  - Rodrigues, A. E.
+  year: 2011
+  title: 'Activated carbon for hydrogen purification by pressure swing adsorption: Multicomponent breakthrough curves
+    and PSA performance'
+  container: Chemical Engineering Science 66, 303-317
+  doi: 10.1016/j.ces.2010.10.034
+  access: Publisher PDF held outside the repository, lawful access. No PDF and no page image is stored in this repository.
+  licence: all rights reserved (facts extracted; no figure or page image is reproduced)
+acquisition:
+  method: digitised
+  resolution: 600 ppi rendering; 1 px is 0.024 K
+  figure: Fig. 10a, journal page 315 (PDF page 13), curves of cycles 11 to 296 at bed length 0
+  tool: poppler pdfimages and a pixel trace with nodes set by eye on an enlargement (numpy, scipy), kept in the
+    build notes, not in the repository
+  procedure: Axis frame and ticks (10 K major, 5 K minor) located by pixel search. The bundle of the late cycles meets the left axis between 309.2 and 310.3 K (edges of the strokes extrapolated to the axis); the value is the lowest stroke, the steady-state curves, and the error covers the bundle.
+  operator: builder (Claude Sonnet 5.5, assisted), read on the page image
+  date: '2026-12-24'
+  estimated_error: about 0.5 K (the width of the bundle of strokes at the axis)
+  independence: "not blind; the operator knew the reviewers' readings of the same figure and the temperature that the page fits"
+  completeness: see procedure
+conditions: 'Simulation 13 of Table 8: 10 bar feed, cyclic steady state; the same simulation and step as Fig. 8d'
+columns:
+- name: gas_temperature_K
+  unit: K
+  description: gas temperature at bed length 0
+- name: reading_error_K
+  unit: K
+  description: estimated reading error
+redistribution_basis: 'Numerical values are facts, not protected by copyright (Feist, 1991); extraction for scientific
+  research is covered by Art. 15n Auteurswet (DSM Art. 3). No figure, table image or page image is reproduced.
+
+  '
