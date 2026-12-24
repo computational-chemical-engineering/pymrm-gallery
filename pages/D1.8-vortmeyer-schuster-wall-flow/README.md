@@ -6,7 +6,7 @@ Vortmeyer and Schuster (1983) computed velocity profiles in packed tubes from th
 - **Reference:** D. Vortmeyer and J. Schuster, Chem. Eng. Sci. 38(10), 1691-1699 (1983), doi `10.1016/0009-2509(83)85026-X` (journal page = PDF page + 1690)
 - **Other sources read:** M. Giese, K. Rottschäfer and D. Vortmeyer, AIChE J. 44(2), 484-490 (1998), doi `10.1002/aic.690440225`; A. de Klerk, AIChE J. 49(8), 2022-2029 (2003), doi `10.1002/aic.690490812`
 - **Data:** DIGITISED (tier 4): voidage, velocities and calculated peaks of Giese et al. (Figs. 2a, 2b, 3, 4, 7c), drawn velocity peaks and voidage curves of Vortmeyer and Schuster (Figs. 5, 6, 8, 16, 17); independent check values. Each file has a provenance sidecar.
-- **Status:** planned in `models.yaml` (set to published at publication)
+- **Status:** published in `models.yaml`
 - **Runtime:** see `meta.yaml` `runtime_seconds`
 
 ## Finding

@@ -5,7 +5,7 @@ Smith and Dmello (2016) model a desalination cell with two equal electrodes that
 - **Structures:** `S4`, `S6`, `S7`, `S10`
 - **Reference:** K. C. Smith and R. Dmello, J. Electrochem. Soc. 163(3), A530-A539 (2016), doi `10.1149/2.0761603jes`; the authors' Comment, doi `10.1149/2.0601610jes`, corrects four relations and is used here. K. C. Smith, Electrochim. Acta 230, 333 (2017), was read as a manuscript.
 - **Data:** Tables II and III as printed; Figs. 2, 5, 7 and 8, DIGITISED model curves (tier 6, no measurements); independent check values; four offline variants of a second code; refined runs and other offline runs of `model.py`. Each file has a provenance sidecar.
-- **Status:** planned in `models.yaml` (set to published at publication)
+- **Status:** published in `models.yaml`
 - **Runtime:** see `meta.yaml` `runtime_seconds`
 
 ## Finding

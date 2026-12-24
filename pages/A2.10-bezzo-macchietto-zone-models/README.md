@@ -5,7 +5,7 @@ Zone (compartment) models replace a computed flow field by well-mixed zones with
 - **Structures:** `S1` (zones: ordinary equations in time), `S6` (tracer on a two-dimensional grid)
 - **Reference:** F. Bezzo and S. Macchietto, Computers and Chemical Engineering 28, 513-525 (2004), doi `10.1016/j.compchemeng.2003.08.010` (journal page = PDF page + 512). Part I of the paper (Bezzo, Macchietto and Pantelides) was not consulted.
 - **Data:** Tables 1 and 2 as printed (the paper's own model results); two sections of the tracer field, DIGITISED from Figs. 5 and 6 by one reader; independent check values. Each file has a provenance sidecar.
-- **Status:** planned in `models.yaml` (set to published at publication)
+- **Status:** published in `models.yaml`
 - **Runtime:** see `meta.yaml` `runtime_seconds`
 
 ## Finding

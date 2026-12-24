@@ -5,7 +5,7 @@ Wismann et al. (2019) reform methane in a thin metal tube that is heated by its 
 - **Structures:** `S6` (two-dimensional tube), `S10` (equilibrium at the wall as algebraic equations)
 - **Reference:** S. T. Wismann et al., Science 364(6442), 756-759 (2019), doi `10.1126/science.aaw8775` (journal page = PDF page + 755). Also read: S. T. Wismann, Electrically heated steam methane reforming, PhD thesis, Technical University of Denmark (2019), pp. 47, 48, 67 to 69, 71, 86, 120 and 137 to 139. The supplement of the paper was not consulted.
 - **Data:** Fig. 3A and 3D, DIGITISED from the vector drawing (tier 4): measured points, and lines of the authors' model labelled as such; a few markers of the thesis read by eye as a check; independent check values. Each file has a provenance sidecar.
-- **Status:** planned in `models.yaml` (set to published at publication)
+- **Status:** published in `models.yaml`
 - **Runtime:** see `meta.yaml` `runtime_seconds`
 
 ## Finding

@@ -1137,6 +1137,7 @@ models:
       - A2.6
       - A2.8
       - D1.2
+      - A2.10
     note: >
       ONE FITTED NUMBER, and the page is built around what it is worth. E14.4 fits N
       from exactly two numbers - the difference of two means and the difference of two
@@ -1564,6 +1565,7 @@ models:
       - A2.5
       - A2.6
       - A2.9
+      - A2.10
     note: >
       Nothing is fitted anywhere on this page. The model takes one dimensionless
       group, K = kc0*tau, straight from Zwietering's own column heading, and the number
@@ -1699,7 +1701,8 @@ models:
       per cell without dispersion between the zones is further from the field than one hundred square blocks. Dispersion
       between the zones is tested on two flows and two coefficients: it is not a general remedy.
     section: A
-    status: planned
+    status: published
+    page: pages/A2.10-bezzo-macchietto-zone-models/
     tier: T2
     priority: P3
     structures: [S1, S6]
@@ -5136,7 +5139,8 @@ models:
       wetted wall), each with its own CO2 diffusivity and solubility and with those of the other paper. A film is also
       solved with the reversible 2:1 reaction, to see how much of the deviation at 40 C reversibility explains.
     section: C
-    status: planned
+    status: published
+    page: pages/C2.25-co2-piperazine-rate-constant-properties/
     tier: T1
     priority: P1
     structures: [S3]
@@ -5394,7 +5398,8 @@ models:
       measured inside a bed of spheres 9.3 particle diameters wide: how much of the flow passes within half a particle
       diameter of the wall, and how close each profile lies to the measured one, by voidage curve and viscosity.
     section: D
-    status: planned
+    status: published
+    page: pages/D1.8-vortmeyer-schuster-wall-flow/
     tier: T1
     priority: P1
     structures: [S3, S10]
@@ -5642,7 +5647,7 @@ models:
       simulation (Figs. 3, 5, 6 and 7, digitised, and the zero of a rate read on Fig. 4). Kinetics loaded from C2.1, Shomate rows from C2.5,
       Fuller volumes from A4.5. T1 is the catalogue's model rank, not a data claim.
     page: pages/D3.1-xu-froment-reformer-tube/
-    related: [C2.1, D1.1, B1.1, C2.10, D3.5, A4.1, A4.5, C2.5, C2.2]
+    related: [C2.1, D1.1, B1.1, C2.10, D3.5, A4.1, A4.5, C2.5, C2.2, I1.11]
 
   - id: D3.2
     slug: dyson-simon-ammonia-converter
@@ -6846,7 +6851,8 @@ models:
       equilibrium. The sizes themselves are not predicted, because they move with the gas hold-up,
       which is not printed, and with a contact time known only to an order of magnitude.
     section: F
-    status: planned
+    status: published
+    page: pages/F2.8-prince-blanch-bubble-column-size-maximum/
     tier: T1
     priority: P2
     structures: [S2, S3, S11]
@@ -6897,7 +6903,7 @@ models:
     pymrm_api: [construct_grad, construct_div, NumJac, newton, find_roots, observed_orders]
     data: {tier: 6, method: table, status: complete}
     page: pages/F3.5-co2-amine-absorption/
-    related: [F3.1, F3.2, A4.9, J4.8]
+    related: [F3.1, F3.2, A4.9, J4.8, C2.25]
 
   - id: F3.1
     slug: hatta-regimes
@@ -7033,7 +7039,7 @@ models:
         (1970) for a maximum error below 3 per cent. No CSV is borrowed from another
         page; F3.1's agreement.json is loaded.
     data: {tier: 6, method: analytical, status: complete}
-    related: [F3.1, F3.3, F3.5, B1.1, A3.2]
+    related: [F3.1, F3.3, F3.5, B1.1, A3.2, C2.25]
 
   - id: F3.3
     slug: decoursey-danckwerts-enhancement
@@ -7065,7 +7071,7 @@ models:
                 compute_boundary_values, NumJac, newton, checks.find_roots, checks.observed_orders]
     data: {tier: 6, method: table, status: complete}
     page: pages/F3.3-decoursey-danckwerts-enhancement/
-    related: [A3.3, F3.1, F3.2, F3.5]
+    related: [A3.3, F3.1, F3.2, F3.5, C2.25]
 
   - id: F3.6
     slug: krishnamurthy-taylor-wetted-wall-sections
@@ -7861,7 +7867,8 @@ models:
       such as water the dew point follows the logarithm. All results are
       simulations, in the paper and here.
     section: H
-    status: planned
+    status: published
+    page: pages/H2.2-coker-hollow-fibre-stage-count/
     tier: T1
     priority: P1
     structures: [S7, S10]
@@ -7953,7 +7960,7 @@ models:
       container: "AIChE Journal 22(3) 477-484"
       doi: 10.1002/aic.690220310
     data: {tier: 6, method: table, status: complete}
-    related: [I1.2, A3.15, C2.1, D2.2, J6.8]
+    related: [I1.2, A3.15, C2.1, D2.2, J6.8, I1.11]
 
   - id: I1.4
     slug: groppi-tronconi-honeycomb-conductivity
@@ -9283,7 +9290,7 @@ models:
       Read in full from the page images (300 ppi). The proton diffusivity in the electrolyte, the units of the maps, the
       flow rate of Fig. 11 and the end voltage of a simulated discharge are not printed; the readings with competing values are scored. The 131 mV shift
       and the rate constant k1 are fits of the authors. Water transport, pressure, the proton balance and migration are left out.
-    related: [J3.1, J3.4, J3.6, J3.17]
+    related: [J3.1, J3.4, J3.6, J3.17, J3.52]
 
   - id: J3.11
     slug: weng-bell-weber-gas-diffusion-electrode
@@ -9420,7 +9427,8 @@ models:
       follow when two printed inputs are corrected and the reference viscosity is chosen; Fig. 6b also needs another value of
       the assumed rate constant of the carbonate reaction, or depends on the mesh.
     section: J
-    status: planned
+    status: published
+    page: pages/J3.22-gupta-co2-reduction-surface-ph/
     tier: T1
     priority: P1
     structures: [S3, S4]
@@ -9538,7 +9546,7 @@ models:
       Read in full in the journal article. The figures are model curves, and the paper has no measurements. Curve
       times are not printed and are fitted, one per curve. The group in the rule is that of Bazant, Thornton and
       Ajdari (2004).
-    related: [J3.4, J3.5, J3.1]
+    related: [J3.4, J3.5, J3.1, J3.52]
 
   - id: J3.52
     slug: smith-dmello-na-ion-desalination
@@ -9552,7 +9560,8 @@ models:
       more than half of the reaction loss removed returns as ohmic drop and membrane potential, because the potential of NaTi2(PO4)3 is nearly flat
       and a faster reaction narrows the moving zone of current.
     section: J
-    status: planned
+    status: published
+    page: pages/J3.52-smith-dmello-na-ion-desalination/
     tier: T1
     priority: P3
     structures: [S4, S6, S7, S10]
@@ -10765,7 +10774,8 @@ models:
       than in the wall model with the same inputs, while the two curves in Fig. 7 of the paper end together. The absolute drying times of the paper are not
       reproduced with its printed inputs.
     section: J
-    status: planned
+    status: published
+    page: pages/J8.1-velardi-barresi-vial-freeze-drying/
     tier: T1
     priority: P1
     structures: [S12, S4, S7]
@@ -10819,7 +10829,8 @@ models:
       the gas richer in CO2, and the lower CO2 loading in the presence of steam. With the page's isotherm constants the first adds more to the height of the
       peak; the amount of CO2 in the peak does not tell them apart. The cycle itself is not simulated.
     section: I
-    status: planned
+    status: published
+    page: pages/I1.30-steam-rinse-co2-peak/
     tier: T3
     priority: P2
     structures: [S4, S5, S7]
@@ -10906,7 +10917,8 @@ models:
       weak near the exit. Much of the rest seems to arise behind the full coat, where the temperature is measured. Near the end of the full
       coat, calculated for one run, gas diffusion seems to be the larger part of the distance to equilibrium.
     section: I
-    status: planned
+    status: published
+    page: pages/I1.11-electrified-reformer-gas-diffusion-share/
     tier: T1
     priority: P2
     structures: [S6, S10]

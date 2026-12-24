@@ -5,7 +5,7 @@ Boon, Cobden, van Dijk and van Sint Annaland (2015) simulate a pressure-swing cy
 - **Structures:** `S4` (transient column), `S5` (sharp fronts), `S7` (gas and sorbent coupled)
 - **Reference:** J. Boon, P. D. Cobden, H. A. J. van Dijk and M. van Sint Annaland, Chem. Eng. Sci. 122, 219-231 (2015), doi `10.1016/j.ces.2014.09.034`. The isotherm, its intervals and Eqs. 7 and 8 are from Boon et al., Chem. Eng. J. 248, 406-414 (2014), doi `10.1016/j.cej.2014.03.056`. Ruthven (1984), `Eq. 7.11`, was read for the size of the axial dispersion.
 - **Data:** Figs. 2, 5a-f and 9 of the 2015 paper, from the vector paths of the PDF (tier 6): curves of the authors' model, not measurements; independent check values. Each file has a provenance sidecar.
-- **Status:** planned in `models.yaml` (set to published at publication)
+- **Status:** published in `models.yaml`
 - **Runtime:** see `meta.yaml` `runtime_seconds`
 
 ## Finding

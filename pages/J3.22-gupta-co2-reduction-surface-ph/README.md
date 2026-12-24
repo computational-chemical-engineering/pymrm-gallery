@@ -5,7 +5,7 @@ The page rebuilds a model of the boundary layer at a copper cathode that reduces
 - **Structures:** `S3` (steady 1-D boundary-value problem), `S4` (its transient)
 - **Reference:** N. Gupta, M. Gattrell and B. MacDougall, J. Appl. Electrochem. 36(2), 161-172 (2006), doi `10.1007/s10800-005-9058-y`. The rate constant of CO2 with water is from L.-C. Weng, A. T. Bell and A. Z. Weber, Phys. Chem. Chem. Phys. 20, 16973-16984 (2018), Table 1.
 - **Data:** Figs. 6, 8 and 10 of the paper, DIGITISED model curves (tier 4), and independent check values. Each file has a provenance sidecar. The paper compares with no measured pH or CO2.
-- **Status:** planned in `models.yaml` (set to published at publication)
+- **Status:** published in `models.yaml`
 - **Runtime:** see `meta.yaml` `runtime_seconds`
 
 ## Finding

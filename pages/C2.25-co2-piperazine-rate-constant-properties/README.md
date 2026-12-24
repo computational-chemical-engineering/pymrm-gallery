@@ -5,7 +5,7 @@ Bishnoi and Rochelle (2000) and Derks et al. (2006) measured the rate constant o
 - **Structures:** `S3` (steady film boundary value problem)
 - **Reference:** S. Bishnoi and G. T. Rochelle, Chem. Eng. Sci. 55, 5531-5543 (2000), doi `10.1016/S0009-2509(00)00182-2` (journal page = PDF page + 5530); P. W. J. Derks et al., Chem. Eng. Sci. 61, 6837-6854 (2006), doi `10.1016/j.ces.2006.07.009`, read from a university repository copy; the N2O and CO2 relations in water from Jassim et al. (2007), doi `10.1021/ie051104r`, p. 2827. Not consulted: Sun et al. (2005), DeCoursey (1974), Hogendoorn et al. (1997), Versteeg and van Swaaij (1988).
 - **Data:** printed tables of both papers (tier 2) and independent check values, each with a provenance sidecar. No digitised point.
-- **Status:** planned in `models.yaml` (set to published at publication)
+- **Status:** published in `models.yaml`
 - **Runtime:** see `meta.yaml` `runtime_seconds`
 
 ## Finding

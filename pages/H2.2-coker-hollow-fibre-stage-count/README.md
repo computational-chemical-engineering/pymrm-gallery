@@ -5,7 +5,7 @@ Humid air is separated in a counter-current hollow-fibre module with a permeate 
 - **Structures:** `S7` (two coupled 1-D streams), `S10` (bore pressure solved together with the flows)
 - **Reference:** D. T. Coker, B. D. Freeman and G. K. Fleming, AIChE J. 44(6), 1289-1302 (1998), doi `10.1002/aic.690440607` (journal page = PDF page + 1288). Vapour pressure of water: D. M. Murphy and T. Koop, Q. J. R. Meteorol. Soc. 131, 1539-1565 (2005), Eqs. 7 and 10.
 - **Data:** Tables 1 and 2 and four dew points printed in the text (tier 2); Figs. 6, 8 and 10, DIGITISED (tier 4); independent check values. All of the paper's results are simulations. Each file has a provenance sidecar.
-- **Status:** planned in `models.yaml` (set to published at publication)
+- **Status:** published in `models.yaml`
 - **Runtime:** see `meta.yaml` `runtime_seconds`
 
 ## Finding

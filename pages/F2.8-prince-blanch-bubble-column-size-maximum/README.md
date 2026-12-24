@@ -5,7 +5,7 @@ Prince and Blanch (1990) measured the mean bubble volume at two heights of a bub
 - **Structures:** `S2` (marching in height), `S3` (boundary-value problem with gas dispersion), `S11` (population balance in the bubble volume)
 - **Reference:** M. J. Prince and H. W. Blanch, AIChE J. 36(10), 1485-1499 (1990), doi `10.1002/aic.690361004` (journal page = PDF page + 1484). Gas hold-up: K. Akita and F. Yoshida (1973), doi `10.1021/i260045a015`, Eq. 11 (page `F1.1`). Second break-up law: H. Luo and H. F. Svendsen (1996), doi `10.1002/aic.690420505`, Eq. 27 (page `J2.8`). Dispersion scale: W.-D. Deckwer, R. Burckhart and G. Zoll (1974), doi `10.1016/0009-2509(74)80025-4`, Eq. 1 (page `F2.1`). Background: K. Akita and F. Yoshida (1974), doi `10.1021/i260049a016`, pp. 86 and 87.
 - **Data:** Fig. 6 and one point of Fig. 5, DIGITISED on page `J2.9` (tier 4) and loaded from there, as is Fig. 8; the zero-salt point of Fig. 13, digitised for this page; independent check values. Each file has a provenance sidecar.
-- **Status:** planned in `models.yaml` (set to published at publication)
+- **Status:** published in `models.yaml`
 - **Runtime:** see `meta.yaml` `runtime_seconds`
 
 ## Finding

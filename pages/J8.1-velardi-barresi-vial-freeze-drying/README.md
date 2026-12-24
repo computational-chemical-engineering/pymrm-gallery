@@ -5,7 +5,7 @@ Velardi and Barresi (2008) model primary freeze-drying in a glass vial: ice belo
 - **Structures:** `S12` (moving front), `S4` (transient), `S7` (product and glass coupled in two layers)
 - **Reference:** S. A. Velardi and A. A. Barresi, Chem. Eng. Res. Des. 86, 9-22 (2008), doi `10.1016/j.cherd.2007.10.007` (journal page = PDF page + 8)
 - **Data:** Tables 1 and 3, printed (tier 2); independent check values. Each file has a provenance sidecar.
-- **Status:** planned in `models.yaml` (set to published at publication)
+- **Status:** published in `models.yaml`
 - **Runtime:** see `meta.yaml` `runtime_seconds`
 
 ## Finding
