@@ -10448,6 +10448,31 @@ models:
       doi: 10.1002/aic.14718
     data: {tier: 2, method: table, status: partial, note: "Table 5 printed; Figs. 5 to 8 digitised by the planner (tier 4), no headline rests on them"}
     related: [J6.1, J6.9, A2.3, H1.3, J6.8]
+  - id: J8.1
+    slug: velardi-barresi-vial-freeze-drying
+    title: "Velardi and Barresi (2008): vial freeze-drying, and the heat that an effective shelf coefficient leaves out"
+    description: >
+      Primary drying in a shielded vial: a sublimation front between a dried and a frozen layer, with heat conduction in
+      the glass wall beside them. The wall shortens drying by about
+      16 % because the ring of glass takes heat from the shelf too. The paper's effective coefficient for a model without a wall
+      comes from the temperature drop over the ice and leaves out the 12 % of the heat that rises in the glass; with it drying is
+      7 to 9 % too long. The paper's absolute drying times are not reproduced with its printed inputs.
+    section: J
+    status: planned
+    tier: T1
+    priority: P1
+    structures: [S12, S4, S7]
+    # note: the catalogue line (docs/catalog-C-adjacent.md) says S12+S3; the detailed model is transient and couples
+    # product and glass in two layers, hence S4 and S7.
+    phases: [solid, gas]
+    reference:
+      authors: ["Velardi, S. A.", "Barresi, A. A."]
+      year: 2008
+      container: "Chemical Engineering Research and Design 86, 9-22"
+      doi: 10.1016/j.cherd.2007.10.007
+    pymrm_api: [construct_grad, construct_div, construct_convflux_upwind, BlockLayout, newton, checks.check_jacobian, checks.find_roots, checks.observed_orders]
+    data: {tier: 2, method: table, status: partial, note: "Tables 1 and 3 printed"}
+    related: [J3.18, B3.1, J3.31, A4.4, D3.13]
   - id: I1.9
     slug: sorption-enhanced-reforming
     title: "Hufton, Mayorga and Sircar (1999): the equilibrium limit of sorption-enhanced steam reforming"
