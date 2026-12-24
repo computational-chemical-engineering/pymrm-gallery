@@ -1,0 +1,74 @@
+# Page metadata. Validated against models.yaml by scripts/check_metadata.py.
+# models.yaml is canonical; this file must not contradict it.
+id: J4.15
+slug: kadam-cellulose-saccharification
+title: "Kadam, Rydholm and McMillan (2004): what saccharification runs say about sugar inhibition"
+section: J
+status: planned
+tier: T1
+priority: P1
+structures: [S1, S10]
+phases: [liquid-solid]
+
+authors:
+  - name: "PyMRM Gallery contributors"
+    orcid: null
+
+reference:
+  authors: ["Kadam, K. L.", "Rydholm, E. C.", "McMillan, J. D."]
+  year: 2004
+  title: "Development and Validation of a Kinetic Model for Enzymatic Saccharification of Lignocellulosic Biomass"
+  container: "Biotechnology Progress 20(3), 698-705"
+  doi: "10.1021/bp034316x"
+  note: >
+    Read from the page images (journal page = PDF page + 697): Eqs. 2 to 10 (p. 700), Table 1, Eq. 11 and the
+    conditions (p. 701), Figs. 2 to 4 and the efficiencies (p. 702), Figs. 5 to 9 (p. 703), Notation (p. 704).
+    No PDF and no page image is stored in the repository.
+
+reference_secondary:
+  authors: ["Scott, F.", "et al."]
+  year: 2015
+  container: "Bioresource Technology 177, 255-265"
+  doi: "10.1016/j.biortech.2014.11.062"
+  note: "Read from the page images: pp. 256 and 259 only. Cited for the use of the model in flowsheets, for its report on Sin et al. and for the correlated parameters."
+
+origin_not_consulted:
+  - authors: ["Sin, G.", "Meyer, A. S.", "Gernaey, K. V."]
+    year: 2010
+    title: "Assessing reliability of cellulose hydrolysis models to support biofuel process design - Identifiability and uncertainty analysis"
+    container: "Computers & Chemical Engineering 34, 1385-1392"
+    doi: "10.1016/j.compchemeng.2010.02.012"
+    note: "Abstract only."
+  - authors: ["Oh et al."]
+    year: null
+    container: "as cited by Kadam et al. (2004), ref 46"
+    note: "Not on disk; two inhibition constants are taken as Kadam et al. quote them (p. 702)."
+
+pymrm_min_version: "3.4.1"
+runtime_seconds: 105
+datasets:
+  - kadam-2004-drawn-curves.csv
+  - kadam-2004-measured-points.csv
+  - kadam-2004-fig8.csv
+  - check_values.csv
+
+validation:
+  - "every row of the check table (other codes, not the page's) agrees within its rtol before the first result"
+  - "the implicit march against an explicit integrator with the adsorption balance in closed form"
+  - "order in time by two definitions, and the extrapolated limit against the second route"
+  - "each claim has a break row that fails its check"
+
+adds: >
+  pymrm supplies NumJac and newton for a march whose adsorption balances are implicit rows, and the checks for the
+  Jacobian, the orders and the roots; a SciPy integrator would do as well. The page extends the paper with an exchange
+  between rate and inhibition constants, its size on the paper's runs, and the case with glucose held at a level.
+
+agreement: >
+  The printed law redraws the calculated curves of Figs. 4, 6, 7 and the 40 C curve of Fig. 9 closely and gives the
+  printed 24-h efficiencies within a point. The 30 g/kg glucose curve, the 50 C curve and the rate line of Fig. 8 are not
+  reproduced. The values are printed on the page and checked by CI.
+
+caveats: >
+  The split of the protein over the two enzymes and the sugars of the first sample are not printed: the first is fitted to
+  Fig. 4, the second read from the figures. Forecasts with glucose held use the printed law below every glucose level of
+  the time courses, and their hours depend on the law and on the refit.

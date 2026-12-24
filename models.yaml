@@ -9956,6 +9956,36 @@ models:
       Read in full from the page images. Every equation, constant and initial value is printed. The difference
       formula of the original program is not; the readings of it differ in the last digits of the printed table.
     related: [J4.8, J4.1, J4.3, J3.18]
+  - id: J4.15
+    slug: kadam-cellulose-saccharification
+    title: "Kadam, Rydholm and McMillan (2004): what saccharification runs say about sugar inhibition"
+    description: >
+      The NREL rate law for the enzymatic breakdown of cellulose to cellobiose and glucose, with adsorbed enzyme and
+      inhibition by three sugars, rebuilt from the printed equations and constants. All time courses start with far more
+      glucose than the printed glucose inhibition constants of the two cellulose reactions, so they fix at most products
+      of rate and inhibition constants: a tenfold exchange between the two moves the calculated glucose by less than
+      0.2 <!-- claim: c5_change_div10 --> g/kg. With glucose held at 1 g/kg the law reaches 75 % conversion in
+      14 <!-- claim: c16_held1_x10 --> to 17 <!-- claim: c16_held1_div10 --> h instead of about
+      148 <!-- claim: c16_batch_printed --> h, whichever set is used; with no glucose at all the three sets give
+      0.1 <!-- claim: c16_held0_x10 -->, 0.9 <!-- claim: c16_held0_printed --> and 7 <!-- claim: c16_held0_div10 --> h.
+    section: J
+    status: planned
+    tier: T1
+    priority: P1
+    structures: [S1, S10]
+    phases: [liquid-solid]
+    predicts: [glucose and cellobiose over time, cellulose conversion, effect of glucose removal]
+    reference:
+      authors: ["Kadam, K. L.", "Rydholm, E. C.", "McMillan, J. D."]
+      year: 2004
+      container: "Biotechnology Progress 20(3), 698-705"
+      doi: 10.1021/bp034316x
+    pymrm_api: [NumJac, newton, checks.check_jacobian, checks.observed_orders, checks.find_roots]
+    data: {tier: 4, method: digitised, status: partial, note: "Figs. 4-9 digitised by the planner; the 55 C curve, the 50 and 55 C points and the cellobiose points of Fig. 4 are not read"}
+    note: >
+      Read in full from the page images. The split of the protein over the two enzymes and the sugars of the first
+      sample are not printed; the page fits the first to Fig. 4 and reads the second from the figures.
+    related: [J4.6, J4.2, J4.3, J4.4]
   - id: J5.1
     slug: ray-free-radical-moments
     title: "Method of moments (free radical)"
