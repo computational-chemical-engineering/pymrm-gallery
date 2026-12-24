@@ -1,0 +1,52 @@
+dataset_id: todic2013-si-table-s4
+title: 'Table S4 of the Supporting Information of Todic et al. (2013): parameters of model FTS-I'
+status: complete
+provenance_tier:
+  tier: 3
+  note: Printed table of the Supporting Information, transcribed.
+source:
+  authors:
+  - Todic, B.
+  - Bhatelia, T.
+  - Froment, G. F.
+  - Ma, W.
+  - Jacobs, G.
+  - Davis, B. H.
+  - Bukur, D. B.
+  year: 2013
+  title: Kinetic Model of Fischer-Tropsch Synthesis in a Slurry Reactor on Co-Re/Al2O3 Catalyst
+  container: Industrial & Engineering Chemistry Research 52(2), 669-679
+  doi: 10.1021/ie3028312
+  access: Free at the publisher's site according to the paper; PDF held outside the repository. No PDF and no page image
+    is stored in this repository.
+  licence: all rights reserved (facts extracted; no figure or page image is reproduced)
+  document: Supporting Information of the paper, PDF of 11 pages (S-1 to S-11)
+acquisition:
+  method: table
+  table: Table S4, page S-5
+  procedure: Typed from the page image at 300 dpi and compared with the PDF text layer.
+  operator: planner (Claude Opus 5.6, assisted); compared once more with the page image by the builder
+  date: '2026-12-24'
+  estimated_error: half a unit of the last printed digit
+  resolution: as printed
+  tool: typed from the page image at 300 dpi; compared with the PDF text layer
+conditions: Fit to the data at all temperatures; k = A exp(-E/(RT)), K = A exp(-dH/(RT)) (Eqs. 28 and 29 of the paper)
+columns:
+- name: parameter
+  unit: '-'
+  description: constant the row belongs to
+- name: value
+  unit: see unit
+  description: pre-exponential factor A; empty for dE
+- name: unit
+  unit: '-'
+  description: unit of A
+- name: energy
+  unit: '-'
+  description: printed name of the energy
+- name: energy_kJ_mol
+  unit: kJ/mol
+  description: activation energy or reaction enthalpy; dE per CH2 group
+use: All constants of the model.
+redistribution_basis: Numerical values are facts, not protected by copyright (Feist, 1991); extraction for scientific
+  research is covered by Art. 15n Auteurswet (DSM Art. 3). No figure, table image or page image is reproduced.

@@ -1,0 +1,67 @@
+dataset_id: todic2013-si-table-s1
+title: 'Table S1 of the Supporting Information of Todic et al. (2013): the 24 process conditions'
+status: complete
+provenance_tier:
+  tier: 3
+  note: Printed table of the Supporting Information, transcribed.
+source:
+  authors:
+  - Todic, B.
+  - Bhatelia, T.
+  - Froment, G. F.
+  - Ma, W.
+  - Jacobs, G.
+  - Davis, B. H.
+  - Bukur, D. B.
+  year: 2013
+  title: Kinetic Model of Fischer-Tropsch Synthesis in a Slurry Reactor on Co-Re/Al2O3 Catalyst
+  container: Industrial & Engineering Chemistry Research 52(2), 669-679
+  doi: 10.1021/ie3028312
+  access: Free at the publisher's site according to the paper; PDF held outside the repository. No PDF and no page image
+    is stored in this repository.
+  licence: all rights reserved (facts extracted; no figure or page image is reproduced)
+  document: Supporting Information of the paper, PDF of 11 pages (S-1 to S-11)
+acquisition:
+  method: table
+  table: Table S1, page S-2
+  procedure: Typed from the page image at 300 dpi; all 24 rows equal to the PDF text layer.
+  operator: planner (Claude Opus 5.6, assisted); compared once more with the page image by the builder
+  date: '2026-12-24'
+  estimated_error: half a unit of the last printed digit
+  resolution: as printed
+  tool: typed from the page image at 300 dpi; compared with the PDF text layer
+conditions: Three runs in a 1 L slurry reactor at 493, 478 and 503 K; P_H2O is not in the table
+columns:
+- name: run
+  unit: '-'
+  description: run number
+- name: T_K
+  unit: K
+  description: temperature
+- name: TOS_h
+  unit: h
+  description: time on stream
+- name: P_MPa
+  unit: MPa
+  description: total pressure
+- name: H2_CO_feed
+  unit: mol/mol
+  description: feed ratio
+- name: WHSV_NL_gcat_h
+  unit: NL/(g_cat h)
+  description: space velocity; the reference state of the normal litre is not printed
+- name: X_CO_percent
+  unit: '%'
+  description: CO conversion
+- name: P_CO_MPa
+  unit: MPa
+  description: CO partial pressure
+- name: P_H2_MPa
+  unit: MPa
+  description: H2 partial pressure
+- name: replicated
+  unit: '-'
+  description: yes for the rows highlighted in the table (replicated conditions)
+use: The 24 conditions at which everything on the page is computed.
+redistribution_basis: Numerical values are facts, not protected by copyright (Feist, 1991); extraction for scientific
+  research is covered by Art. 15n Auteurswet (DSM Art. 3). No figure, table image or page image is reproduced.

@@ -1,0 +1,42 @@
+dataset_id: nist-formation-enthalpies
+title: Ideal-gas formation enthalpies at 298.15 K of CO, water, n-paraffins and 1-olefins
+status: complete
+provenance_tier:
+  tier: 1
+  note: Values given on the NIST Chemistry WebBook with their own references.
+source:
+  authors:
+  - Linstrom, P. J.
+  - Mallard, W. G. (eds.)
+  year: 2026
+  title: NIST Chemistry WebBook
+  container: NIST Standard Reference Database Number 69
+  url: https://webbook.nist.gov/chemistry/
+  access: public web database, read 2026-12-24
+  licence: data compilation copyright by the U.S. Secretary of Commerce; numerical values used as facts with citation
+acquisition:
+  method: repository
+  tool: WebBook species pages (Mask=1, gas-phase thermochemistry)
+  procedure: One value per species, copied as printed; where the WebBook lists several, the one named in the column reference.
+  operator: Claude Opus 5.6 (assisted)
+  date: '2026-12-24'
+  estimated_error: 0.2 to 2 kJ/mol; up to 9 kJ/mol for 1-pentene (average of scattered values)
+conditions: 298.15 K, ideal gas
+columns:
+- name: species
+  unit: '-'
+  description: name
+- name: n
+  unit: '-'
+  description: carbon number (0 for water)
+- name: kind
+  unit: '-'
+  description: CO, H2O, paraffin or olefin
+- name: dHf_kJ_mol
+  unit: kJ/mol
+  description: formation enthalpy of the gas
+- name: reference
+  unit: '-'
+  description: reference given by the WebBook
+use: Heat release per mol of CO in the stirred tank (R3). Values to n = 6 and the CH2 increment from hexane to decane
+  are used; hexadecane, 1-octene and 1-decene show that the increment holds.

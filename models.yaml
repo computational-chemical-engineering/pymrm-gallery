@@ -5141,6 +5141,30 @@ models:
       pymrm marches the plug-flow reactor. No pellet data (see B1.11).
     related: [C1.1, C2.1, C2.5, C2.9, C2.10]
 
+  - id: C2.22
+    slug: todic-fischer-tropsch-carbon-balance
+    title: "Todic et al. (2013): a Fischer-Tropsch product distribution whose carbon balance needs the products above C15"
+    description: >
+      The carbide-mechanism kinetics of Todic and co-workers for a cobalt-rhenium catalyst, resolved by carbon number, with an olefin
+      desorption energy that grows with chain length. All constants and the 24 conditions come from the Supporting Information. The
+      page computes how much of the carbon lies above C15, where the printed CO and H2 consumption sums stop, compares both sums
+      with the measured conversions and with the paper's parity plot, and shows the effect in a stirred tank.
+    section: C
+    status: planned
+    tier: T1
+    priority: P1
+    structures: [S11]
+    phases: [gas-liquid-solid]
+    predicts: [product distribution, chain growth probability, olefin to paraffin ratio, CO consumption, conversion]
+    pymrm_api: [construct_convflux_upwind, construct_div, newton, checks.find_roots]
+    reference:
+      authors: ["Todic, B.", "Bhatelia, T.", "Froment, G. F.", "Ma, W.", "Jacobs, G.", "Davis, B. H.", "Bukur, D. B."]
+      year: 2013
+      container: "Industrial & Engineering Chemistry Research 52(2), 669-679"
+      doi: 10.1021/ie3028312
+    data: {tier: 3, method: table, status: complete, note: "Tables S1 and S4 of the Supporting Information; Figs. 5 to 7 digitised as cross-checks"}
+    related: [C2.7, F2.3, F2.4, J2.4]
+
   - id: C2.25
     slug: co2-piperazine-rate-constant-properties
     title: "CO2 absorption into aqueous piperazine: a rate constant and the CO2 properties that belong to it"

@@ -1,0 +1,574 @@
+{
+  "page": "C2.22",
+  "format": 2,
+  "env": {
+    "pymrm": "3.4.1",
+    "numpy": "2.5.4",
+    "scipy": "1.18.1",
+    "openblas_coretype": "Haswell",
+    "threads": "1"
+  },
+  "metrics": {
+    "share_min": {
+      "kind": "value",
+      "value": 0.6238889181911151,
+      "rtol": 1e-06
+    },
+    "share_max": {
+      "kind": "value",
+      "value": 0.9550595273483004,
+      "rtol": 1e-06
+    },
+    "share_corner_min": {
+      "kind": "bound",
+      "value": 0.5960070035647653,
+      "min": 0.5,
+      "basis": "chosen",
+      "note": "more than half with Table S4, constants and pressures moved by half a printed unit"
+    },
+    "share_low_min": {
+      "kind": "value",
+      "value": 0.4918560614073486,
+      "rtol": 1e-06
+    },
+    "share_low_max": {
+      "kind": "value",
+      "value": 0.9297608479176207,
+      "rtol": 1e-06
+    },
+    "share_low_over_half": {
+      "kind": "exact",
+      "value": 23,
+      "margin": 0.01628787718530278,
+      "min_margin": 0.005
+    },
+    "share_feed21_max": {
+      "kind": "value",
+      "value": 0.8080239337156563,
+      "rtol": 1e-06
+    },
+    "share_feed14_min": {
+      "kind": "value",
+      "value": 0.8344331494400207,
+      "rtol": 1e-06
+    },
+    "alpha3": {
+      "kind": "value",
+      "value": 0.865251379983841,
+      "rtol": 1e-06
+    },
+    "alpha15": {
+      "kind": "value",
+      "value": 0.9424690909089776,
+      "rtol": 1e-06
+    },
+    "alpha15_corner_min": {
+      "kind": "bound",
+      "value": 0.939790934098167,
+      "min": 0.935,
+      "basis": "chosen",
+      "note": "the label of Fig. 7a ends at 0.93"
+    },
+    "refit_share_min": {
+      "kind": "value",
+      "value": 0.3395136727023568,
+      "rtol": 0.001
+    },
+    "refit_share_max": {
+      "kind": "value",
+      "value": 0.8836624068389637,
+      "rtol": 0.001
+    },
+    "refit_dev_max": {
+      "kind": "value",
+      "value": 0.20184695190531274,
+      "rtol": 0.001
+    },
+    "inside_short_max": {
+      "kind": "bound",
+      "value": 1.0,
+      "max": 2.0,
+      "basis": "chosen",
+      "note": "of 24, largest count over four readings"
+    },
+    "short_max_all": {
+      "kind": "value",
+      "value": 0.3132900873540586,
+      "rtol": 1e-06
+    },
+    "short_max_15": {
+      "kind": "value",
+      "value": 0.7922962074866615,
+      "rtol": 1e-06
+    },
+    "full_min_all": {
+      "kind": "value",
+      "value": 0.4873238112126208,
+      "rtol": 1e-06
+    },
+    "full_max_all": {
+      "kind": "value",
+      "value": 3.1838385474118134,
+      "rtol": 1e-06
+    },
+    "full_min_15": {
+      "kind": "value",
+      "value": 0.7557074084222682,
+      "rtol": 1e-06
+    },
+    "full_max_15": {
+      "kind": "value",
+      "value": 10.923782791539974,
+      "rtol": 1e-06
+    },
+    "full14_min": {
+      "kind": "bound",
+      "value": 1.032380838504196,
+      "min": 1.0,
+      "basis": "chosen",
+      "note": "feed 1.4: all chains above the converted CO, both site limits"
+    },
+    "tank_ratio_max": {
+      "kind": "bound",
+      "value": 0.6399883961284593,
+      "max": 0.7,
+      "basis": "chosen",
+      "note": "both site limits, k1 x 1 and x 0.786"
+    },
+    "tank_heat_max": {
+      "kind": "bound",
+      "value": 0.6645179735972153,
+      "max": 0.7,
+      "basis": "chosen",
+      "note": "both site limits, k1 x 1 and x 0.786"
+    },
+    "tank_ratio_min": {
+      "kind": "value",
+      "value": 0.14206252733264024,
+      "rtol": 1e-06
+    },
+    "heat_excess_min": {
+      "kind": "value",
+      "value": 0.027539699908744053,
+      "rtol": 1e-06
+    },
+    "heat_excess_max": {
+      "kind": "value",
+      "value": 0.051015109851417995,
+      "rtol": 1e-06
+    },
+    "fig5b_ratio_min": {
+      "kind": "bound",
+      "value": 1.5672516606921394,
+      "min": 1.5,
+      "basis": "chosen",
+      "note": "DIGITISED; every candidate marker, both readings"
+    },
+    "fig5b_short_min": {
+      "kind": "bound",
+      "value": 1.5067875096200174,
+      "min": 1.3,
+      "basis": "chosen",
+      "note": "DIGITISED; Table S4, four readings"
+    },
+    "fig5b_inside_CO": {
+      "kind": "exact",
+      "value": 14,
+      "margin": 0.024609325371617363,
+      "min_margin": 0.01
+    },
+    "fig5b_inside_H2": {
+      "kind": "exact",
+      "value": 14,
+      "margin": 0.044413665743305686,
+      "min_margin": 0.01
+    },
+    "best_worst_factor": {
+      "kind": "bound",
+      "value": 1.2250733587594604,
+      "min": 1.15,
+      "basis": "chosen",
+      "note": "DIGITISED; 45 drawn rates, best site limit"
+    },
+    "slope_factor_478": {
+      "kind": "value",
+      "value": 0.7863472754197269,
+      "rtol": 0.0001
+    },
+    "opr_dev": {
+      "kind": "bound",
+      "value": 0.059276839990614505,
+      "max": 0.1,
+      "basis": "chosen",
+      "note": "DIGITISED; olefin/paraffin, n = 3 to 10"
+    },
+    "dev_s4": {
+      "kind": "value",
+      "value": 0.21089476621274625,
+      "rtol": 1e-06
+    },
+    "dev_drawn": {
+      "kind": "value",
+      "value": 0.20825091025915152,
+      "rtol": 1e-06
+    },
+    "dev_gap": {
+      "kind": "bound",
+      "value": 0.0026438559535947315,
+      "max": 0.05,
+      "basis": "chosen",
+      "note": "DIGITISED; site limit 15, against the drawn curves"
+    },
+    "dist_printed_max": {
+      "kind": "value",
+      "value": 0.23449103725879994,
+      "rtol": 1e-06
+    },
+    "dist_drawn_max": {
+      "kind": "value",
+      "value": 0.19670765182883557,
+      "rtol": 1e-06
+    },
+    "measured_share_min": {
+      "kind": "value",
+      "value": 0.36333708996559394,
+      "rtol": 1e-06
+    },
+    "measured_share_max": {
+      "kind": "value",
+      "value": 0.48163648695652167,
+      "rtol": 1e-06
+    },
+    "tail_data_min": {
+      "kind": "value",
+      "value": 0.15412926924929443,
+      "rtol": 1e-06
+    },
+    "tail_data_max": {
+      "kind": "value",
+      "value": 0.31796809527250885,
+      "rtol": 1e-06
+    },
+    "axis_gap": {
+      "kind": "bound",
+      "value": 0.0005042763595333559,
+      "max": 0.0006,
+      "basis": "chosen",
+      "note": "DIGITISED; mol/(g h), under two pixels"
+    },
+    "route_gap": {
+      "kind": "bound",
+      "value": 8.881784197001252e-15,
+      "max": 1e-11,
+      "basis": "identity",
+      "note": "pymrm upwind against the product, chains to C200"
+    },
+    "route_share_gap": {
+      "kind": "bound",
+      "value": 6.661338147750939e-16,
+      "max": 1e-11,
+      "basis": "identity",
+      "note": "share above C15, 3000 cells against the closed tail"
+    },
+    "events_gap": {
+      "kind": "bound",
+      "value": 2.886579864025407e-15,
+      "max": 1e-10,
+      "basis": "identity",
+      "note": "one CO per start or growth step"
+    },
+    "tail_dev": {
+      "kind": "bound",
+      "value": 0.007035798725580689,
+      "max": 0.01,
+      "basis": "chosen",
+      "note": "closed tail formula at N = 15"
+    },
+    "law_min": {
+      "kind": "value",
+      "value": 0.7857754629341214,
+      "rtol": 1e-06
+    },
+    "law_max": {
+      "kind": "value",
+      "value": 1.2520864689602833,
+      "rtol": 1e-06
+    },
+    "law_group_min": {
+      "kind": "value",
+      "value": 0.09904573721975077,
+      "rtol": 1e-06
+    },
+    "law_group_max": {
+      "kind": "value",
+      "value": 1.6462386089388499,
+      "rtol": 1e-06
+    }
+  },
+  "quoted": {
+    "share_min": [
+      "62 %"
+    ],
+    "share_max": [
+      "96 %"
+    ],
+    "share_low_min": [
+      "49 %"
+    ],
+    "share_low_max": [
+      "93 %"
+    ],
+    "full_min_all": [
+      "0.48"
+    ],
+    "full_max_all": [
+      "3.2"
+    ],
+    "full_max_15": [
+      "11"
+    ],
+    "measured_share_min": [
+      "0.36"
+    ],
+    "measured_share_max": [
+      "0.49",
+      "0.48"
+    ],
+    "fig5b_ratio_min": [
+      "at least 1.5"
+    ],
+    "tank_ratio_max": [
+      "at most 0.7"
+    ],
+    "tank_heat_max": [
+      "at most 0.7"
+    ]
+  },
+  "breaks": {
+    "share_min": [
+      "exponential removed, olefin constant of C3 kept",
+      "k1 x 0.786 taken for the printed constant",
+      "sums to C55 in place of C15",
+      "olefin rate with the factor P_H2 of Eq. 10"
+    ],
+    "share_max": [
+      "exponential removed, olefin constant of C3 kept",
+      "k1 x 0.786 taken for the printed constant",
+      "sums to C55 in place of C15",
+      "olefin rate with the factor P_H2 of Eq. 10"
+    ],
+    "share_corner_min": [
+      "exponential removed, olefin constant of C3 kept",
+      "k1 x 0.786 taken for the printed constant",
+      "sums to C55 in place of C15"
+    ],
+    "share_low_min": [
+      "exponential removed, olefin constant of C3 kept",
+      "lowered growth constant 0.9 instead of 0.786",
+      "sums to C55 in place of C15",
+      "olefin rate with the factor P_H2 of Eq. 10"
+    ],
+    "share_low_max": [
+      "exponential removed, olefin constant of C3 kept",
+      "lowered growth constant 0.9 instead of 0.786",
+      "sums to C55 in place of C15",
+      "olefin rate with the factor P_H2 of Eq. 10"
+    ],
+    "share_low_over_half": [
+      "exponential removed, olefin constant of C3 kept",
+      "lowered growth constant 0.9 instead of 0.786",
+      "sums to C55 in place of C15",
+      "olefin rate with the factor P_H2 of Eq. 10"
+    ],
+    "share_feed21_max": [
+      "exponential removed, olefin constant of C3 kept",
+      "k1 x 0.786 taken for the printed constant",
+      "sums to C55 in place of C15",
+      "olefin rate with the factor P_H2 of Eq. 10"
+    ],
+    "share_feed14_min": [
+      "exponential removed, olefin constant of C3 kept",
+      "k1 x 0.786 taken for the printed constant",
+      "sums to C55 in place of C15",
+      "olefin rate with the factor P_H2 of Eq. 10"
+    ],
+    "alpha3": [
+      "k1 x 0.786 taken for the printed constant",
+      "olefin rate with the factor P_H2 of Eq. 10"
+    ],
+    "alpha15": [
+      "exponential removed, olefin constant of C3 kept",
+      "k1 x 0.786 taken for the printed constant",
+      "olefin rate with the factor P_H2 of Eq. 10"
+    ],
+    "alpha15_corner_min": [
+      "exponential removed, olefin constant of C3 kept",
+      "k1 x 0.786 taken for the printed constant"
+    ],
+    "refit_share_min": [
+      "exponential removed, olefin constant of C3 kept",
+      "sums to C55 in place of C15"
+    ],
+    "refit_share_max": [
+      "exponential removed, olefin constant of C3 kept",
+      "sums to C55 in place of C15"
+    ],
+    "refit_dev_max": [
+      "exponential removed, olefin constant of C3 kept"
+    ],
+    "fig5b_ratio_min": [
+      "sums to C55 in place of C15",
+      "litre at 24.055 L/mol"
+    ],
+    "slope_factor_478": [
+      "exponential removed, olefin constant of C3 kept",
+      "k1 x 0.786 taken for the printed constant",
+      "olefin rate with the factor P_H2 of Eq. 10"
+    ],
+    "opr_dev": [
+      "exponential removed, olefin constant of C3 kept",
+      "olefin rate with the factor P_H2 of Eq. 10"
+    ],
+    "dev_s4": [
+      "exponential removed, olefin constant of C3 kept",
+      "k1 x 0.786 taken for the printed constant",
+      "olefin rate with the factor P_H2 of Eq. 10",
+      "site limit all in the comparison with the measured rates"
+    ],
+    "dev_drawn": [
+      "deviations divided by the drawn rate"
+    ],
+    "dev_gap": [
+      "exponential removed, olefin constant of C3 kept",
+      "site limit all in the comparison with the measured rates"
+    ],
+    "dist_printed_max": [
+      "exponential removed, olefin constant of C3 kept",
+      "k1 x 0.786 taken for the printed constant",
+      "olefin rate with the factor P_H2 of Eq. 10",
+      "deviations divided by the drawn rate"
+    ],
+    "dist_drawn_max": [
+      "deviations divided by the drawn rate"
+    ],
+    "measured_share_min": [
+      "litre at 24.055 L/mol"
+    ],
+    "measured_share_max": [
+      "litre at 24.055 L/mol"
+    ],
+    "tail_data_min": [
+      "measured slope continued from C5 instead of C10"
+    ],
+    "tail_data_max": [
+      "measured slope continued from C5 instead of C10"
+    ],
+    "axis_gap": [
+      "litre at 24.055 L/mol"
+    ],
+    "inside_short_max": [
+      "sums over all chains in place of C15"
+    ],
+    "short_max_all": [
+      "k1 x 0.786 taken for the printed constant",
+      "sums over all chains in place of C15",
+      "no water in the gas",
+      "litre at 24.055 L/mol"
+    ],
+    "short_max_15": [
+      "k1 x 0.786 taken for the printed constant",
+      "sums over all chains in place of C15",
+      "no water in the gas",
+      "litre at 24.055 L/mol"
+    ],
+    "full_min_all": [
+      "k1 x 0.786 taken for the printed constant",
+      "no water in the gas",
+      "litre at 24.055 L/mol"
+    ],
+    "full_max_all": [
+      "k1 x 0.786 taken for the printed constant",
+      "no water in the gas",
+      "litre at 24.055 L/mol"
+    ],
+    "full_min_15": [
+      "k1 x 0.786 taken for the printed constant",
+      "no water in the gas",
+      "litre at 24.055 L/mol"
+    ],
+    "full_max_15": [
+      "k1 x 0.786 taken for the printed constant",
+      "no water in the gas",
+      "litre at 24.055 L/mol"
+    ],
+    "full14_min": [
+      "k1 x 0.786 taken for the printed constant",
+      "feed 2.1 in place of 1.4"
+    ],
+    "best_worst_factor": [
+      "k1 x 0.786 taken for the printed constant"
+    ],
+    "tank_ratio_max": [
+      "sums over all chains in place of C15",
+      "sums to C55 in place of C15"
+    ],
+    "tank_heat_max": [
+      "sums over all chains in place of C15",
+      "sums to C55 in place of C15"
+    ],
+    "tank_ratio_min": [
+      "sums over all chains in place of C15",
+      "sums to C55 in place of C15",
+      "tank with 2.3 mol H2 per CO instead of 2.13"
+    ],
+    "heat_excess_min": [
+      "sums over all chains in place of C15",
+      "sums to C55 in place of C15",
+      "heat taken as proportional to the CO consumption",
+      "tank with 2.3 mol H2 per CO instead of 2.13"
+    ],
+    "heat_excess_max": [
+      "sums over all chains in place of C15",
+      "sums to C55 in place of C15",
+      "heat taken as proportional to the CO consumption",
+      "tank with 2.3 mol H2 per CO instead of 2.13"
+    ],
+    "fig5b_short_min": [
+      "sums over all chains in place of C15"
+    ],
+    "fig5b_inside_CO": [
+      "parity lines at 20 % instead of 30 %"
+    ],
+    "fig5b_inside_H2": [
+      "parity lines at 20 % instead of 30 %"
+    ],
+    "route_gap": [
+      "pymrm route only: loss one carbon number off"
+    ],
+    "route_share_gap": [
+      "pymrm route only: loss one carbon number off"
+    ],
+    "events_gap": [
+      "event count without the chain start"
+    ],
+    "tail_dev": [
+      "tail formula with the growth probability at C15"
+    ],
+    "law_min": [
+      "power law without P_H2"
+    ],
+    "law_max": [
+      "power law without P_H2"
+    ],
+    "law_group_min": [
+      "power law without P_H2"
+    ],
+    "law_group_max": [
+      "power law without P_H2"
+    ]
+  },
+  "rows": {
+    "defined": 19,
+    "recorded": 19
+  }
+}

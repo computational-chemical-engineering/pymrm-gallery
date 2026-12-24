@@ -1,0 +1,58 @@
+dataset_id: todic2013-fig5a
+title: 'Fig. 5a of Todic et al. (2013): parity plot of product group rates'
+status: complete
+provenance_tier:
+  tier: 4
+  note: DIGITISED figure reads, not data tables.
+source:
+  authors:
+  - Todic, B.
+  - Bhatelia, T.
+  - Froment, G. F.
+  - Ma, W.
+  - Jacobs, G.
+  - Davis, B. H.
+  - Bukur, D. B.
+  year: 2013
+  title: Kinetic Model of Fischer-Tropsch Synthesis in a Slurry Reactor on Co-Re/Al2O3 Catalyst
+  container: Industrial & Engineering Chemistry Research 52(2), 669-679
+  doi: 10.1021/ie3028312
+  access: Publisher PDF held outside the repository, lawful access. No PDF and no page image is stored in this repository.
+  licence: all rights reserved (facts extracted; no figure or page image is reproduced)
+acquisition:
+  method: digitised
+  figure: Fig. 5a, journal page 674
+  tool: poppler pdfimages + the planner's script digitise_todic.py (numpy, scipy), kept in the build notes (gallery-p-notes/c222_data/),
+    not in the repository
+  procedure: 'Centres of connected regions of one colour. Merged markers are NOT split: rows with more than 280 pixels
+    hold two or more markers.'
+  operator: planner (Claude Opus 5.6, assisted); sidecar brought to the repository schema by the builder
+  date: '2026-12-24'
+  estimated_error: 1 px = 6e-6 (calculated), 7e-6 (experimental)
+  completeness: isolated markers complete; at least 23 of the 24 C5-15 squares can be told apart by eye; the methane
+    point of the 503 K condition of Fig. 6 (experimental 7.4e-3) lies outside the axes
+  resolution: 300 ppi; 1 px = 6e-6 (calculated), 7e-6 (experimental) mol/(g h)
+conditions: all 24 balances, conditions per point not printed (Table S1 of the Supporting Information)
+columns:
+- name: group
+  unit: '-'
+  description: product group
+- name: calculated_mol_gcat_h
+  unit: mol/(g_cat h)
+  description: abscissa
+- name: experimental_mol_gcat_h
+  unit: mol/(g_cat h)
+  description: ordinate
+- name: pixels
+  unit: px
+  description: area
+- name: height_px
+  unit: px
+  description: height
+- name: width_px
+  unit: px
+  description: width
+use: 'DIGITISED READING: one row of the check table (upper bound of a C1 to C15 sum from the largest group rates); no
+  claim rests on it.'
+redistribution_basis: Numerical values are facts, not protected by copyright (Feist, 1991); extraction for scientific
+  research is covered by Art. 15n Auteurswet (DSM Art. 3). No figure, table image or page image is reproduced.
