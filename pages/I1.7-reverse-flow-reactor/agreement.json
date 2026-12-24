@@ -290,34 +290,34 @@
       "value": 0.03434845139217199,
       "rtol": 0.1
     },
-    "r5_long_Hx": {
-      "kind": "value",
-      "value": 2.4055800338909674,
-      "rtol": 0.05557080845794403
-    },
-    "r5_long_Hext": {
-      "kind": "value",
-      "value": 2.8337789748811946,
-      "rtol": 0.02
-    },
     "r5_long_p24_H": {
       "kind": "value",
       "value": 3.5,
       "rtol": 1e-06
     },
+    "r5_long_Hx": {
+      "kind": "value",
+      "value": 2.6406307777631546,
+      "rtol": 0.04450655234566639
+    },
+    "r5_long_Hext": {
+      "kind": "value",
+      "value": 2.964156629144172,
+      "rtol": 0.02
+    },
     "r5_long_rise_max_K": {
       "kind": "value",
-      "value": 8.370145881961207,
+      "value": 10.632803458915305,
       "rtol": 0.02
     },
     "r5_long_rise_max_H": {
       "kind": "value",
-      "value": 1.3424282119338362,
+      "value": 1.4126716797320666,
       "rtol": 0.02
     },
     "r5_long_rise_band_H": {
       "kind": "value",
-      "value": 0.754713674860157,
+      "value": 0.680249827382771,
       "rtol": 0.02
     },
     "k1_bed_s": {
@@ -341,6 +341,23 @@
       "kind": "value",
       "value": 3.1175032026453593,
       "rtol": 0.001
+    },
+    "k1_rise_K": {
+      "kind": "value",
+      "value": 12.147076466204794,
+      "rtol": 0.001
+    },
+    "k1_short_H_s": {
+      "kind": "exact",
+      "value": 2.5,
+      "structural": true,
+      "note": "the half-cycle the page chooses for this study; no model input moves it"
+    },
+    "k1_rise_both_grids_over_10": {
+      "kind": "exact",
+      "value": true,
+      "margin": 2.147076466204794,
+      "min_margin": 1.0
     },
     "k3_TF_eq30_K": {
       "kind": "value",
@@ -621,17 +638,17 @@
     "r5_37_with_36_over": [
       "eq. 37 with the exact fold (fold_from exact)"
     ],
-    "r5_long_Hx": [
-      "the page's bed of 2.5 s instead of the long bed"
-    ],
-    "r5_long_Hext": [
-      "the page's bed of 2.5 s instead of the long bed"
-    ],
     "r5_long_p24_H": [
       "the page's bed of 2.5 s instead of the long bed"
     ],
     "r5_ext_routes_gap": [
       "bisection to a bracket of 0.05 in one route only"
+    ],
+    "r5_long_Hx": [
+      "the page's bed of 2.5 s instead of the long bed"
+    ],
+    "r5_long_Hext": [
+      "the page's bed of 2.5 s instead of the long bed"
     ],
     "r5_long_rise_max_K": [
       "the page's bed of 2.5 s instead of the long bed"
@@ -641,6 +658,12 @@
     ],
     "r5_long_rise_band_H": [
       "band from the dTad move only"
+    ],
+    "k1_rise_K": [
+      "bed of 4 s instead of 5 s (half-cycle 2.5 s)"
+    ],
+    "k1_rise_both_grids_over_10": [
+      "bed of 4 s instead of 5 s (half-cycle 2.5 s)"
     ],
     "k1_lit": [
       "bed of 4 s instead of 5 s (half-cycle 4 s)"
@@ -695,7 +718,7 @@
     ]
   },
   "rows": {
-    "defined": 32,
-    "recorded": 32
+    "defined": 33,
+    "recorded": 33
   }
 }

@@ -28,15 +28,16 @@
 #
 # A reverse-flow reactor keeps a hot zone in its bed by turning the flow around before that zone can leave, and the
 # review of Matros and Bunimovich (1996) gives estimates of how long the half-cycle between two turns may be. **In
-# the bed computed here (constants printed under the review's Fig. 6 without the reverse reaction, feed at 200 °C and
-# a bed of 2.5 s, the last two chosen by the page), the hot zone is at 491.5 °C in the limit of very fast switching,
-# has lost 3.95 K at a half-cycle of 0.92 s, and goes out at about 1.33 s; the half-cycle is given divided by the
-# solid-to-gas heat-capacity ratio.** The review's eq. 37 puts the limit at 1.11 s, on the safe side, with the exact
-# shortest bed, but at 1.85 s, too long, with the shortest bed of its eq. 36 (hot front taken at the highest
-# temperature, chosen; with the review's eq. 30 for the front the two are 1.04 and 1.74 s). Its rule for long beds
-# (p. 24) would allow 2.5 s, too long for this short bed, while a bed of 5 s with the same feed still keeps its hot
-# zone at the longest half-cycle of that rule. The switched-bed results that the review prints are for other
-# reactions, mainly sulphur dioxide oxidation, and are not compared here.
+# the bed computed here (constants printed under the review's Fig. 6, which do not reproduce that figure, without the
+# reverse reaction, feed at 200 °C and a bed of 2.5 s, the last two chosen by the page), the hot zone is at 491.5 °C
+# in the limit of very fast switching, has lost 3.95 K at a half-cycle of 0.92 s, and goes out at about 1.33 s; the
+# half-cycle is given divided by the solid-to-gas heat-capacity ratio.** The review's eq. 37 puts the limit at 1.11
+# s, on the safe side, with the exact shortest bed, but at 1.85 s, too long, with the shortest bed of its eq. 36 (hot
+# front taken at the highest temperature, chosen; with the review's eq. 30 for the front the two are 1.04 and 1.74
+# s). Its rule for long beds (p. 24) would allow 2.5 s, too long for this short bed; with the same feed a bed of 3.5
+# s, which the review counts as long (p. 20), also goes out before the longest half-cycle of that rule, while a bed
+# of 5 s still keeps its hot zone there. The switched-bed results that the review prints are for other reactions,
+# mainly sulphur dioxide oxidation, and are not compared here.
 
 # %%
 # Bootstrap: the pymrm this page was checked with, and the gallery files it was
@@ -89,7 +90,7 @@ TIMES = {}
 #
 # A reverse-flow reactor passes the feed through a fixed catalyst bed and reverses the flow direction every half-cycle. A lean exothermic reaction (volatile organic compounds in air, sulphur dioxide) then runs at a high bed temperature: the hot solid stores the reaction heat and each end of the bed acts as a heat exchanger for the incoming gas. Matros and Bunimovich's 1996 review (*Catal. Rev.-Sci. Eng.* 38(1) 1-68) collects the models and the engineering rules. The review gives the **relaxed** limit of switching so fast that the bed holds one temperature profile (eqs 17 to 23, attributed to Boreskov and co-workers), estimates for the minimum bed length and the switching time (eqs 28, 31, 36, 37 and two unnumbered rules), and the Fig. 6 caption parameters for its relaxed calculations (Figs 6 and 7, p. 19: "We did these calculations on the basis of a relaxed steady-state model"). The review gives theory for both limits: the relaxed model for very fast switching (eqs 17 to 23) and the creeping front for slow switching in a long bed (eqs 24 to 30).
 #
-# **The question.** The review says the cycle duration "does not greatly influence" the maximum temperature and the average conversion for an intermediate duration (the rule on p. 24, stated "in a long reactor operating at low inlet temperature"), that the bed goes out for $t_c > 2L/u_F$ (p. 19; a sufficient condition, the review adds that "the process can still be extinguished even at short cycle duration"), and that the bed must be longer than $L^{\ast} \approx L_R^{\ast} + (t_c/2)u_F$ (eq. 37). **How long may the half-cycle be before the heat the bed traps changes or is lost?** The review prints switched-bed results for sulphur dioxide oxidation: profiles in Fig. 5, conversion and maximum temperature against the cycle period in Fig. 12 (p. 36), and pilot runs with measured and simulated values in Table 2 (p. 46). Page D3.10 treats the model behind Fig. 12. For the parameters of Fig. 6 the review gives the relaxed calculation only, so the switched bed is solved here from the review's model and is not compared with a printed switched-bed result. The originals the review cites for the relaxed theory (Boreskov et al., Matros 1989, Eigenberger and Nieken, Wicke and Vortmeyer, Snyder and Subramaniam) are cited as the review cites them, not consulted.
+# **The question.** The review says the cycle duration "does not greatly influence" the maximum temperature and the average conversion for an intermediate duration (the rule on p. 24, stated "in a long reactor operating at low inlet temperature"), that the bed goes out for $t_c > 2L/u_F$ (p. 19; a sufficient condition, the review adds that "the process can still be extinguished even at short cycle duration"), and that the bed must be longer than $L^{\ast} \approx L_R^{\ast} + (t_c/2)u_F$ (eq. 37). **How long may the half-cycle be before the heat the bed traps changes or is lost?** The review prints switched-bed results, mainly for sulphur dioxide oxidation, among them profiles in Fig. 5, conversion and maximum temperature against the cycle period in Fig. 12 (p. 36), and pilot runs with measured and simulated values in Table 2 (p. 46). Page D3.10 treats the model behind Fig. 12. For the parameters of Fig. 6 the review gives the relaxed calculation only, so the switched bed is solved here from the review's model and is not compared with a printed switched-bed result. The originals the review cites for the relaxed theory (Boreskov et al., Matros 1989, Eigenberger and Nieken, Wicke and Vortmeyer, Snyder and Subramaniam) are cited as the review cites them, not consulted.
 
 # %% [markdown]
 # ## The published model
@@ -106,7 +107,7 @@ TIMES = {}
 #
 # $\lambda T'(0) = (T(0) - T_{inp})/2$, $\lambda T'(\tau_c) = -(T(\tau_c) - T_{inp})/2$ (the cycle average of the end conditions, "similar to eqs. (4) and (5)"), $x_\to(0) = 0$, $x_\leftarrow(\tau_c) = 0$. **One printed sign is wrong and carried on:** eq. 17 prints the reaction term with a minus (the bed would cool where it reacts) and eq. 19, the integral of eq. 17 as printed, carries the same sign (it prints $(x_\to - x_\leftarrow)$ where the corrected eq. 17 gives $(x_\leftarrow - x_\to)$); eq. 22 prints $u$ where $u^2$ is needed for its units (K/m against K/s on the left side). With the sign corrected one integration gives $\lambda T' = \tfrac12\Delta T_{ad}(x_\leftarrow - x_\to)$, hence $T(0) = T_{inp} + \Delta T_{ad}x_{out}$ (eq. 20) and the symmetry $T(\tau) = T(\tau_c - \tau)$ with the maximum where $x_\to = x_\leftarrow$ (eq. 21). For the irreversible reaction $(1-x_\to)(1-x_\leftarrow)$ is constant, which gives eq. 22 corrected, $\int_{T_{inp}+\Delta T_{ad}x_{out}}^{T_{max}} k\,dT = (1-\sqrt{1-x_{out}})^2\,\Delta T_{ad}/(2\lambda)$, in closed form with the exponential integral (derived here, labelled **G11**).
 #
-# **The review's estimates (credited by the review to Boreskov et al. [71] and Matros [20] for eqs 31 and 36, pp. 21 and 24, and to Eigenberger and Nieken [53] and refs. 122 to 124 for eq. 37; none consulted).** Eq. 31, $T_R^{lim} \ge x_e\sqrt{(E/mR)\,\Delta T_{ad}/(k(1-e^{-Ze}))/\lambda}$ with $m = 2$ (a Frank-Kamenetskii estimate of the long-bed maximum temperature, read as an implicit equation); eq. 36, $\tau_c^{\ast} > 4\lambda\,((T_R^{lim} - T_{inp})/(\Delta T_{ad}x_{out}) - 1)$ for the shortest bed that holds the high-temperature state, with the page's pseudohomogeneous conduction group; eq. 28 for the speed $u_F$ of the creeping heat front (the review says $u_F$ in eq. 37 can be determined from eqs 30 and 33, p. 24; the page evaluates eq. 28 with the upper relaxed maximum as its **CHOSEN** proxy for $T_F$ and reports the fold-temperature alternative in R5); eq. 37, $L^{\ast} \approx L_R^{\ast} + (t_c/2)u_F$; the unnumbered rule on p. 24, $2(L/u)\varepsilon \le t_c \le 2(L/u)\gamma$; and the extinction limit of p. 19, $t_c > 2L/u_F$.
+# **The review's estimates (credited by the review to Boreskov et al. [71] for the irreversible form of eq. 31 (p. 21), with m = 2 from Matros [20] (p. 22); to both for eq. 36 (p. 24); to Wicke and Vortmeyer [92] for eq. 28 (p. 18); and to refs. 53 and 122 to 124 for eq. 37 (p. 24); none consulted).** Eq. 31, $T_R^{lim} \ge x_e\sqrt{(E/mR)\,\Delta T_{ad}/(k(1-e^{-Ze}))/\lambda}$ with $m = 2$ (a Frank-Kamenetskii estimate of the long-bed maximum temperature, read as an implicit equation); eq. 36, $\tau_c^{\ast} > 4\lambda\,((T_R^{lim} - T_{inp})/(\Delta T_{ad}x_{out}) - 1)$ for the shortest bed that holds the high-temperature state, with the page's pseudohomogeneous conduction group; eq. 28 for the speed $u_F$ of the creeping heat front (the review says $u_F$ in eq. 37 can be determined from eqs 30 and 33, p. 24; the page evaluates eq. 28 with the upper relaxed maximum as its **CHOSEN** proxy for $T_F$ and reports the fold-temperature alternative in R5); eq. 37, $L^{\ast} \approx L_R^{\ast} + (t_c/2)u_F$; the unnumbered rule on p. 24, $2(L/u)\varepsilon \le t_c \le 2(L/u)\gamma$; and the extinction limit of p. 19, $t_c > 2L/u_F$.
 #
 # | symbol | meaning | code |
 # |---|---|---|
@@ -788,21 +789,17 @@ B("eq. 37 with L_R* from eq. 36 (fold_from eq36)", "r5_37_margin_TF_fold", lambd
 B("front speed taken at the fold temperature", "r5_H37_exact", lambda: H37_TF)
 B("eq. 37 with the exact fold (fold_from exact)", "r5_37_with_36_over", lambda: bool(H37_exact - Hext_fl >= H_C37O))
 
-# the long bed (3.5 s, long by the review's p. 20 measure) on n = 50, not extrapolated
+# the long bed (3.5 s, long by the review's p. 20 measure) on n = 50 and 100, first-order Richardson value
 if not tauc35_ok:
     raise RuntimeError("the 3.5 s bed did not solve")
 rows_def(["the page's bed of 2.5 s instead of the long bed"])
-claims.value("r5_long_Hx", RS["t35"]["Hx"], rtol=max(Hx_err / Hx, 1e-3))
-claims.value("r5_long_Hext", RS["t35"]["ext"]["floquet"], rtol=0.02)   # that row's bracket is 0.05
 claims.value("r5_long_p24_H", P24_35, rtol=1e-6)
-B("the page's bed of 2.5 s instead of the long bed", "r5_long_Hx", lambda: G[50]["Hx"])
-B("the page's bed of 2.5 s instead of the long bed", "r5_long_Hext", lambda: G[50]["ext"]["floquet"])
 B("the page's bed of 2.5 s instead of the long bed", "r5_long_p24_H", lambda: P24)
 B("bisection to a bracket of 0.05 in one route only", "r5_ext_routes_gap",
   lambda: (lambda e: abs(e["bisect"] - e["floquet"]))(st.h_ext(G[50]["sw"], tol=0.05)))
 base50 = abs(G[50]["ext"]["bisect"] - G[50]["ext"]["floquet"])
 
-# ---- the rise of Tmax on the long bed (n = 50, not extrapolated): largest rise over the relaxed value and where it passes the band
+# ---- the long bed on n = 50 and 100: largest rise of Tmax over the relaxed value, where it passes the band, H_x and H_ext
 H_RISE = np.arange(0.4, 2.65, 0.2)
 
 
@@ -830,28 +827,50 @@ def rise_band_H(sw, TmR, band, H_peak, lo=0.4):
 
 
 sw35, TmR35 = RS["t35"]["sw"], RS["t35"]["TmR"]
-rise_max, H_rise_max = rise_peak(sw35, TmR35)
-H_rise_band = rise_band_H(sw35, TmR35, BAND, H_rise_max)
-claims.value("r5_long_rise_max_K", rise_max, rtol=0.02)
-claims.value("r5_long_rise_max_H", H_rise_max, rtol=0.02)
-claims.value("r5_long_rise_band_H", H_rise_band, rtol=0.02)
-B("the page's bed of 2.5 s instead of the long bed", "r5_long_rise_max_K", lambda: rise_peak(G[50]["sw"], G[50]["TmR"])[0])
-B("the page's bed of 2.5 s instead of the long bed", "r5_long_rise_max_H", lambda: rise_peak(G[50]["sw"], G[50]["TmR"])[1])
-B("band from the dTad move only", "r5_long_rise_band_H", lambda: rise_band_H(sw35, TmR35, abs(rows["band_dTmax_dTad_K"]), H_rise_max))
-# the same rise on n = 100 at the half-cycle of the n = 50 maximum (printed, not a claim)
 p35 = {**pI, "tauc": 3.5}
 rel35_100 = st.relaxed_state(p35, 100)
 sw35_100 = st.Sweep(p35, 100, rel35_100["T"])
-for H_w in (0.6, 1.0):      # continuation from the relaxed profile in steps
-    sw35_100.at(H_w)
-rise_100 = sw35_100.tmax(round(H_rise_max, 3)) - rel35_100["Tmax"]
+for H_s, T_s in sw35.start.items():      # every n = 50 solution, interpolated to the n = 100 cells, starts the n = 100 solves
+    if H_s > 0.0:
+        sw35_100.start[H_s] = np.interp(sw35_100.xc, sw35.xc, T_s)
+
+
+def long_bed(sw, TmR, band=BAND):
+    """The long bed's numbers on one grid: ``rise`` (largest rise of Tmax over the relaxed value) at ``H_rise``, ``H_band`` where
+    the rise passes ``band``, ``Hx`` where Tmax is lower than the relaxed value by ``band`` and ``ext`` (the extinction by the Floquet route)."""
+    r, Hm = rise_peak(sw, TmR)
+    return dict(rise=r, H_rise=Hm, H_band=rise_band_H(sw, TmR, band, Hm), Hx=st.h_x(sw, TmR, band, lo=0.4, hi=2.8),
+                ext=st.h_ext(sw, H_lit=1.1, step=0.4, tol=0.05)["floquet"])
+
+
+LB = {50: long_bed(sw35, TmR35), 100: long_bed(sw35_100, rel35_100["Tmax"])}
+LBX = {k: 2.0 * LB[100][k] - LB[50][k] for k in LB[50]}      # first order in the cell size
+LB_DIFF = {k: abs(LB[100][k] - LB[50][k]) for k in LB[50]}
+claims.value("r5_long_Hx", LBX["Hx"], rtol=max(LB_DIFF["Hx"] / LBX["Hx"], 1e-3))
+claims.value("r5_long_Hext", LBX["ext"], rtol=0.02)   # that row's bracket is 0.05
+claims.value("r5_long_rise_max_K", LBX["rise"], rtol=0.02)
+claims.value("r5_long_rise_max_H", LBX["H_rise"], rtol=0.02)
+claims.value("r5_long_rise_band_H", LBX["H_band"], rtol=0.02)
+rise_max, H_rise_max, H_rise_band = LBX["rise"], LBX["H_rise"], LBX["H_band"]
+
+
+def band_H_ext(band):
+    """The H at which the rise passes ``band``, first-order Richardson value over n = 50 and 100."""
+    return 2.0 * rise_band_H(sw35_100, rel35_100["Tmax"], band, LB[100]["H_rise"]) - rise_band_H(sw35, TmR35, band, LB[50]["H_rise"])
+
+
+B("the page's bed of 2.5 s instead of the long bed", "r5_long_Hx", lambda: G[50]["Hx"])
+B("the page's bed of 2.5 s instead of the long bed", "r5_long_Hext", lambda: G[50]["ext"]["floquet"])
+B("the page's bed of 2.5 s instead of the long bed", "r5_long_rise_max_K", lambda: rise_peak(G[50]["sw"], G[50]["TmR"])[0])
+B("the page's bed of 2.5 s instead of the long bed", "r5_long_rise_max_H", lambda: rise_peak(G[50]["sw"], G[50]["TmR"])[1])
+B("band from the dTad move only", "r5_long_rise_band_H", lambda: band_H_ext(abs(rows["band_dTmax_dTad_K"])))
 
 # ---- K1: the bed of 5 s at 200 C, half-cycle at the p. 24 rule's upper end (H = tauc), on n = 50, 100, 200
 K1_BED = 5.0
 
 
-def k1_study(tauc, n, tinp_c=None):
-    """The bed of ``tauc`` s at ``H = tauc`` (the p. 24 rule's upper end): ``dict(lit, mu, dT)`` with ``dT`` the Tmax of the
+def k1_study(tauc, n, tinp_c=None, H=None):
+    """The bed of ``tauc`` s at ``H = tauc`` (the p. 24 rule's upper end, or ``H`` when given): ``dict(lit, mu, dT)`` with ``dT`` the Tmax of the
     cyclic steady state minus the relaxed Tmax. The shooting starts from the relaxed profile; when that fails it is
     repeated from the solved states at half and three quarters of ``H`` (a solved neighbour)."""
     p = {**pI, "tauc": tauc}
@@ -859,7 +878,7 @@ def k1_study(tauc, n, tinp_c=None):
         p["Tinp"] = tinp_c + pI["zero_c"]
     rel = st.relaxed_state(p, n)
     sw = st.Sweep(p, n, rel["T"], maxfev=30)
-    H = tauc
+    H = tauc if H is None else H
     c = sw.at(H)
     if c is None:
         sw.cache.pop(round(H, 9))
@@ -889,7 +908,15 @@ claims.exact("k1_bed_s", K1_BED, structural=True, note="the bed length the page 
 claims.exact("k1_lit", K1["res"][200]["lit"], margin=float(1.0 - K1["res"][200]["mu"]), min_margin=0.2)
 claims.value("k1_multiplier", K1["mu"], rtol=1e-3)
 claims.value("k1_dTmax_K", abs(K1["dT"]), rtol=1e-3)
-rows_def(["bed of 4 s instead of 5 s (half-cycle 4 s)", "bed of 6 s instead of 5 s (half-cycle 6 s)"])
+# the rise of Tmax over the relaxed value at the half-cycle of 2.5 s (a shorter half-cycle than the rule's upper end), n = 50 and 100
+K1_H_SHORT = 2.5
+K1_RISE = {n: k1_study(K1_BED, n, H=K1_H_SHORT)["dT"] for n in (50, 100)}
+claims.value("k1_rise_K", K1_RISE[50], rtol=1e-3)
+claims.exact("k1_short_H_s", K1_H_SHORT, structural=True, note="the half-cycle the page chooses for this study; no model input moves it")
+claims.exact("k1_rise_both_grids_over_10", bool(min(K1_RISE.values()) > 10.0), margin=float(min(K1_RISE.values()) - 10.0), min_margin=1.0)
+rows_def(["bed of 4 s instead of 5 s (half-cycle 4 s)", "bed of 6 s instead of 5 s (half-cycle 6 s)", "bed of 4 s instead of 5 s (half-cycle 2.5 s)"])
+B("bed of 4 s instead of 5 s (half-cycle 2.5 s)", "k1_rise_K", lambda: k1_study(4.0, 50, H=K1_H_SHORT)["dT"])
+B("bed of 4 s instead of 5 s (half-cycle 2.5 s)", "k1_rise_both_grids_over_10", lambda: bool(k1_study(4.0, 50, H=K1_H_SHORT)["dT"] > 10.0))
 B("bed of 4 s instead of 5 s (half-cycle 4 s)", "k1_lit", lambda: k1_study(4.0, 200)["lit"])
 B("bed of 6 s instead of 5 s (half-cycle 6 s)", "k1_multiplier", lambda: k1_ladder(6.0)["mu"])
 B("bed of 6 s instead of 5 s (half-cycle 6 s)", "k1_dTmax_K", lambda: abs(k1_ladder(6.0)["dT"]))
@@ -923,9 +950,12 @@ for tag in ("eq30", "eq33"):
 claims.exact("chosen_feed_C", float(p0["Tinp"] - p0["zero_c"]), structural=True, note="the inlet temperature the page chooses; a chosen input, not a result")
 claims.exact("chosen_bed_s", float(pI["tauc"]), structural=True, note="the bed space time the page chooses; a chosen input, not a result")
 
-md(f"**The long bed of 3.5 s (n = 50, not extrapolated).** The maximum temperature of the cyclic steady state first rises above the relaxed value with the half-cycle: it passes the band ({BAND:.2f} K) at H = {H_rise_band:.2f} s and reaches {rise_max:.1f} K above the relaxed value at H = {H_rise_max:.2f} s "
-   f"(on n = 100 the rise at that half-cycle is {rise_100:.1f} K); it is below the relaxed value by the band at H_x = {RS['t35']['Hx']:.2f} s and the bed goes out at H_ext = {RS['t35']['ext']['floquet']:.2f} s. "
+md(f"**The long bed of 3.5 s (grids n = 50 and 100; the Richardson value is first order in the cell size, the difference of the two grids is its error indicator).** "
+   f"The maximum temperature of the cyclic steady state first rises above the relaxed value with the half-cycle. Per grid (n = 50, n = 100, extrapolated): "
+   f"the rise passes the band ({BAND:.2f} K) at H = {LB[50]['H_band']:.2f}, {LB[100]['H_band']:.2f}, {LBX['H_band']:.2f} s; the largest rise is {LB[50]['rise']:.2f}, {LB[100]['rise']:.2f}, {LBX['rise']:.2f} K at H = {LB[50]['H_rise']:.2f}, {LB[100]['H_rise']:.2f}, {LBX['H_rise']:.2f} s; "
+   f"Tmax is below the relaxed value by the band at H_x = {LB[50]['Hx']:.2f}, {LB[100]['Hx']:.2f}, {LBX['Hx']:.2f} s; the bed goes out at H_ext = {LB[50]['ext']:.2f}, {LB[100]['ext']:.2f}, {LBX['ext']:.2f} s. "
    f"The verdict INSIDE P24 counts only a drop, so it is not stated for this bed.  \n\n"
+   f"**The 5 s bed at 200 C, half-cycle {K1_H_SHORT:g} s.** The rise of Tmax over the relaxed value is {K1_RISE[50]:.1f} K on n = 50 and {K1_RISE[100]:.1f} K on n = 100.  \n\n"
    f"**The 5 s bed at 200 C, half-cycle 5 s (the p. 24 rule's upper end).** Grids n = 50, 100, 200: Floquet multiplier "
    + ", ".join(f"{K1['res'][n]['mu']:.3f}" for n in GRIDS) + "; Tmax of the cyclic steady state minus the relaxed Tmax "
    + ", ".join(f"{K1['res'][n]['dT']:+.2f}" for n in GRIDS) + f" K (lit on every grid: {all(K1['res'][n]['lit'] for n in GRIDS)}). Extrapolated: multiplier {K1['mu']:.3f}, difference {K1['dT']:+.2f} K "
@@ -1025,12 +1055,12 @@ TIMES["break rows and claims"] = time.time() - T_START - sum(TIMES.values())
 # %% [markdown]
 # ## What pymrm adds
 #
-# The review gives the relaxed theory in the $t_c \to 0$ limit and switched-bed results for sulphur dioxide oxidation (Fig. 5, Fig. 12, Table 2), none for the parameters of Fig. 6. pymrm contributes the means to solve the switched bed itself, which is what the answer to the page's question needs. `construct_grad` and `construct_div` give the conduction with the Danckwerts and zero-gradient ends written as outward-normal conditions; `interp_cntr_to_stagg` and `compute_boundary_values` give the central convective face values and the outlet temperature; the quasi-steady conversion enters as algebraic rows of the same Newton system, with the rate by `NumJac` on an `(n, 2)` array; `newton` solves each backward-Euler step, and banded solves with the step Jacobians propagate the sensitivities that assemble the shooting Jacobian (V4 prints the half-cycles plain substitution takes). The same operators give the relaxed bed as the cycle average of the switched bed on interior rows (its end rows use the averaged Robin condition, which is second order; the literal average of the switched end rows is first order, and V2 is checked on interior rows only), the bordered S-curve and its fold, and `find_roots` and `observed_orders` give $H_x$, $H_{ext}$ and the orders. **What pymrm does not add:** the relaxed theory, its estimates and Fig. 6 are the review's; the page corrects one printed sign and one exponent, finds that the printed caption does not give Fig. 6, and adds a switched-bed calculation with fully specified parameters.
+# The review gives the relaxed theory in the $t_c \to 0$ limit and switched-bed results, mainly for sulphur dioxide oxidation (among them Fig. 5, Fig. 12, Table 2), none for the parameters of Fig. 6. pymrm contributes the means to solve the switched bed itself, which is what the answer to the page's question needs. `construct_grad` and `construct_div` give the conduction with the Danckwerts and zero-gradient ends written as outward-normal conditions; `interp_cntr_to_stagg` and `compute_boundary_values` give the central convective face values and the outlet temperature; the quasi-steady conversion enters as algebraic rows of the same Newton system, with the rate by `NumJac` on an `(n, 2)` array; `newton` solves each backward-Euler step, and banded solves with the step Jacobians propagate the sensitivities that assemble the shooting Jacobian (V4 prints the half-cycles plain substitution takes). The same operators give the relaxed bed as the cycle average of the switched bed on interior rows (its end rows use the averaged Robin condition, which is second order; the literal average of the switched end rows is first order, and V2 is checked on interior rows only), the bordered S-curve and its fold, and `find_roots` and `observed_orders` give $H_x$, $H_{ext}$ and the orders. **What pymrm does not add:** the relaxed theory, its estimates and Fig. 6 are the review's; the page corrects one printed sign and one exponent, finds that the printed caption does not give Fig. 6, and adds a switched-bed calculation with fully specified parameters.
 
 # %% [markdown]
 # ## Reuse
 #
-# Change the parameters with `closed_form.params` (caption values, inlet temperature, bed length) in a script; the notebook itself stops at its check values when the data file is changed. `model.SwitchedBed(p, n).css` returns the cyclic steady state if the shooting converges; start it from a solved neighbour, because the relaxed profile can fail as a start on a longer bed (the bed of K1 does at small half-cycles), and `studies.h_ext` needs a starting half-cycle `H_lit` that is lit. The switched bed takes the reversible reaction too (`k0m`), with the Newton start profile as the one choice to revisit. Give `studies.h_x` its own window and band: `closed_form.band_moves` raises each of `E`, `dTad`, `lam` and `k0` by the half unit of the printed caption (0.5 kJ/mol, 0.5 C, 0.0005 s, 0.005e6 1/s), so for other values it is the move for those steps, not the precision of a printed value. `studies.h_x` finds a drop of the maximum temperature, not a rise. Sulphur dioxide oxidation needs separate gas and solid temperatures and stored SO3: see D3.10.
+# Change the parameters with `closed_form.params` (caption values, inlet temperature, bed length) in a script; the notebook itself stops at its check values when the data file is changed. `model.SwitchedBed(p, n).css` returns the cyclic steady state if the shooting converges; start it from a solved neighbour, because the relaxed profile can fail as a start on a longer bed (the bed of K1 does at small half-cycles), and `studies.h_ext` needs a starting half-cycle `H_lit` that is lit and, for a long bed, a `cap` above the expected answer (default 4 s); the window of `studies.h_x` must hold lit half-cycles only. The switched bed takes the reversible reaction too (`k0m`), with the Newton start profile as the one choice to revisit. Give `studies.h_x` its own window and band: `closed_form.band_moves` raises each of `E`, `dTad`, `lam` and `k0` by the half unit of the printed caption (0.5 kJ/mol, 0.5 C, 0.0005 s, 0.005e6 1/s), so for other values it is the move for those steps, not the precision of a printed value. `studies.h_x` finds a drop of the maximum temperature, not a rise. Sulphur dioxide oxidation needs separate gas and solid temperatures and stored SO3: see D3.10.
 
 # %%
 TIMES["total"] = time.time() - T_START
