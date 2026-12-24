@@ -5217,7 +5217,7 @@ models:
     structures: [S1]
     phases: [liquid]
     predicts:
-      - ester yield and glyceride composition against time in an isothermal batch at 6 mol methanol per mol oil
+      - ester yield and glyceride composition against time in an isothermal batch at 6 mol methanol per mol oil and 0.20 wt% NaOH on oil
       - equilibrium ester yield from three ratios of rate constants, 30 to 70 C
       - time to 70 % ester yield at 30 to 70 C with either sign of the last step's activation energies
     pymrm_api: [NumJac, newton, checks.find_roots, checks.observed_orders]

@@ -61,4 +61,5 @@ caveats: >
   The times are calculated from the printed constants, not measured, and start after the slow first region. The unit of the
   constants, the initial concentration, the 70 % target and the anchor at 50 C are CHOSEN. The figures are
   digitised. The conversions alone do not settle the sign. Against Fig. 4 the
-  times with the minus signs are too short at 40 and 50 C and too long at 70 C. One methanol ratio, 30 to 70 C.
+  times with the minus signs are too short at 40 and 50 C and too long at 70 C. One methanol ratio, one catalyst
+  loading (0.20 wt% NaOH on oil), 30 to 70 C.

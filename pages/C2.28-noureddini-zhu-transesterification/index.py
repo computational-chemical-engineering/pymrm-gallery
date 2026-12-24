@@ -31,15 +31,15 @@
 # two energies of the last step, monoglyceride to glycerol and back, without a minus sign, so both constants would rise
 # with temperature, while the text on p. 1462 and Figs. 6 and 7 report that they fall. **At 70 °C the time to 70 % ester
 # yield calculated from the two tables is 3.8 min with the energies as printed and 7.8 min with a minus sign on those
-# two.** To follow the paper's text, put the minus sign on both energies, and treat the times as estimates: Fig. 4 shows
+# two.** To follow p. 1462 and Figs. 6 and 7, put the minus sign on both energies, and treat the times as estimates: Fig. 4 shows
 # about 7.1 min at 70 °C, and at 50 °C, where the sign plays no part, about 22 min where Table 2 gives 15, slow start
 # included.
 #
-# Conditions: energies for an impeller Reynolds number of 6200, 6 mol methanol per mol oil, pure oil at the start of the
+# Conditions: energies for an impeller Reynolds number of 6200, 6 mol methanol per mol oil, 0.20 wt% sodium hydroxide on oil, pure oil at the start of the
 # kinetic region (the slow first minutes, when oil and methanol are still two liquids, are left out, as in the paper's own
 # fit), 0.82 mol/L oil. The 22 min is the run at the stirring speed of Table 2; at twice that speed Fig. 2 reaches 70 %
-# after about 15 min. The times are calculated from the printed constants, not measured. At 50 °C the sign changes nothing,
-# by construction. The minus sign is what the paper's text and figures need; it says nothing about the barrier of the
+# after about 15 min. The times are calculated from the printed constants, not measured. Fig. 4 counts from the start of the stirrer, so its 7.1 min includes the slow start and the 7.8 min does not. At 50 °C the sign changes nothing,
+# by construction. The minus sign is what p. 1462 and Figs. 6 and 7 need; it says nothing about the barrier of the
 # elementary step.
 
 # %%
@@ -156,7 +156,7 @@ def say(text, **v):
 # %% [markdown]
 # ## Parameters and assumptions
 #
-# **Printed:** 6 mol methanol per mol oil (p. 1458), six constants at 50 °C (Table 2, p. 1462, column "Without shunt
+# **Printed:** 6 mol methanol per mol oil and 0.20 wt% sodium hydroxide on oil (p. 1458), six constants at 50 °C (Table 2, p. 1462, column "Without shunt
 # reaction"), 24 energies (Table 1, p. 1459), temperatures 30, 40, 50, 60 and 70 °C.
 #
 # **CHOSEN by the page**, because the paper prints no value or because a choice is needed:
@@ -420,9 +420,8 @@ r_all = list(Q["ratio"].values())
 others = sorted(r12)
 assert others[-1] == Q["ratio"]["T2_E6200"] and others[0] == min(r_all)
 say("""<<t:.1f>> (Table 2 with the energies for 6200) is the largest factor of the twelve sets; the others give <<a:.2f>> to <<n:.2f>>. Two single
-changes that nearly redraw Fig. 5 give up to <<b:.2f>>. At the corners of Table 2 the factor lies between <<c:.3f>> and <<d:.3f>>. The verdict rule asked for a
-factor above 1.4 and a gain in equilibrium yield above 3 points in every case: the smallest values are <<a:.2f>> and <<e:.1f>> points. The margin in
-the factor is small: a threshold of 1.5 would fail. The energies also carry the regression errors of R1, which are not propagated here.""",
+changes that nearly redraw Fig. 5 give up to <<b:.2f>>. At the corners of Table 2 the factor lies between <<c:.3f>> and <<d:.3f>>. In every case tried the
+factor is above 1.4 and the gain in equilibrium yield above 3 points; the smallest values are <<a:.2f>> and <<e:.1f>> points. The energies also carry the regression errors of R1, which are not propagated here.""",
     t=others[-1], a=min(r_all), n=others[-2], b=max(r_all), c=K["ratio"].min(), d=K["ratio"].max(), e=100 * min(min(d12), K["dy"].min()))
 
 # %% [markdown]
@@ -449,11 +448,17 @@ print("              printed signs          minus signs        (RMS in points, l
 for (f, t_) in [(4, 30), (4, 40), (4, 60), (4, 70), (3, 60), (3, 70)]:
     a, b = C[f, t_, "p"], C[f, t_, "m"]
     print(f"Fig. {f}, {t_} C  RMS {a['rms']:5.2f} lag {a['lag']:5.2f}   RMS {b['rms']:5.2f} lag {b['lag']:5.2f}")
+_last = lambda f, T: float(DATA[f][DATA[f].T_C == T].sort_values("t_min").conversion_percent.iloc[-1])   # noqa: E731
+_end = {T: min(_last(f, T) for f in ("fig3", "fig4")) for T in (60, 70)}
+assert all(_end[T] > 100 * G["y"][T, "p"] for T in _end) and _end[60] > 100 * G["y"][60, "m"]
 n_plus = sum(C[4, t_, "p"]["rms"] < C[4, t_, "m"]["rms"] for t_ in (30, 40, 60, 70))
 say("""At 70 °C the minus signs score better (Fig. 4: <<a:.1f>> against <<b:.1f>> points; Fig. 3: <<c:.1f>> against <<d:.1f>>). At 30, 40 and 60 °C in Fig. 4 the printed
-signs score slightly better, so they win at <<n>> of 4 temperatures there. For the 60 °C run of Fig. 3 both are poor and the lag sits at its upper limit. With
-these constants the conversions give no verdict on the sign.
+signs score slightly better, so they win at <<n>> of 4 temperatures there. For the 60 °C run of Fig. 3 both are poor and the lag sits at its upper limit. The last
+samples lean to the minus signs: after 90 min the four runs of Figs. 3 and 4 at 60 and 70 °C stand at <<e6:.1f>> % or more (60 °C) and <<e7:.1f>> % or more (70 °C), above
+the equilibrium yields of the printed signs, <<y6:.1f>> and <<y7:.1f>> %. The runs at 60 °C also end above that of the minus signs, <<z6:.1f>> %, so this does not settle
+it. Taken together, the conversions give no verdict on the sign with these constants.
 The case for the minus sign rests on p. 1462 and on the constants in Figs. 6 and 7.""",
+    e6=_end[60], e7=_end[70], y6=100 * G["y"][60, "p"], y7=100 * G["y"][70, "p"], z6=100 * G["y"][60, "m"],
     a=C[4, 70, "m"]["rms"], b=C[4, 70, "p"]["rms"], c=C[3, 70, "m"]["rms"], d=C[3, 70, "p"]["rms"], n=n_plus)
 
 # %% [markdown]
@@ -677,11 +682,12 @@ print(f"run time (here {time.time() - T_START:.0f} s, of which {time.time() - T_
 # - **Another temperature or methanol ratio:** `time_to_yield(T, target, k50, E, signs, methanol, c0)`. Give `c0`, the initial oil
 #   concentration, yourself when you change the methanol ratio: the default of 0.82 mol/L belongs to 6:1 and is used without a warning. You must name the signs: `MINUS` follows p. 1462, `PRINTED` follows Table 1. The
 #   function stops with an error outside 30 to 70 °C and for a target above the equilibrium yield. The constants were measured at 6 mol methanol per mol oil
-#   only; another ratio is an extrapolation of the rate law.
+#   and 0.20 wt% sodium hydroxide on oil only. Another methanol ratio is an extrapolation of the rate law. Eq. 3 has no catalyst term, and the paper gives no
+#   correction for another catalyst loading.
 # - **Run both signs** and report the difference if your conclusion depends on a temperature other than 50 °C.
 # - **Take the $n = 0$ columns of Table 1** (R1).
 # - **At 30, 40, 50, 60 or 70 °C you need no energy:** pass the six constants of Fig. 7 for that temperature as `k50` with `E = np.zeros(6)`; the sign
-#   then plays no part.
+#   then plays no part. At 30 °C these constants give an equilibrium yield just below 70 %, so the function stops for that target.
 
 # %%
 dT = {T_: M.time_to_yield(T_, 0.7, k50, E62, M.MINUS) / M.time_to_yield(T_, 0.7, k50, E62, M.PRINTED) - 1 for T_ in (45.0, 55.0, 60.0)}
