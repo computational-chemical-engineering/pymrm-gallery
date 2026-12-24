@@ -120,8 +120,8 @@
     "gap_left_k1000": {
       "kind": "bound",
       "value": 0.7581970844900243,
-      "min": 0.65,
-      "max": 0.9,
+      "min": 0.7,
+      "max": 0.85,
       "basis": "chosen",
       "note": "page grid"
     },
@@ -312,14 +312,14 @@
       "value": 0.74,
       "min": 0.65,
       "basis": "chosen",
-      "note": "4 offline runs of the second code"
+      "note": "4 variants run with the second code"
     },
     "offline_max": {
       "kind": "bound",
       "value": 0.81,
       "max": 0.9,
       "basis": "chosen",
-      "note": "4 offline runs of the second code"
+      "note": "4 variants run with the second code"
     },
     "order_axial": {
       "kind": "bound",
@@ -349,6 +349,187 @@
       "max": 1e-10,
       "basis": "identity",
       "note": "relative to the charge, all runs"
+    },
+    "saved_kWh_NTP": {
+      "kind": "value",
+      "value": 0.16384100324957407,
+      "rtol": 0.03
+    },
+    "table3_saved_NTP": {
+      "kind": "value",
+      "value": 0.1499999999999999,
+      "rtol": 1e-06
+    },
+    "table3_saved_NTP_pct": {
+      "kind": "value",
+      "value": 0.09090909090909083,
+      "rtol": 1e-06
+    },
+    "thin_saved_pct": {
+      "kind": "value",
+      "value": 0.2763097439537828,
+      "rtol": 0.02
+    },
+    "thin_reaction": {
+      "kind": "value",
+      "value": 0.7397515120404623,
+      "rtol": 0.02
+    },
+    "thin_ohmic": {
+      "kind": "value",
+      "value": 0.2093676856747442,
+      "rtol": 0.02
+    },
+    "thin_reaction_ratio": {
+      "kind": "bound",
+      "value": 1.6812315625531962,
+      "min": 1.3,
+      "basis": "chosen",
+      "note": "reaction loss at 0.5 mm over that at 1 mm"
+    },
+    "thin_ohmic_ratio": {
+      "kind": "bound",
+      "value": 0.4462913643909579,
+      "max": 0.6,
+      "basis": "chosen",
+      "note": "ohmic loss at 0.5 mm over that at 1 mm"
+    },
+    "returned_NTP_k10": {
+      "kind": "bound",
+      "value": 0.5835641755655773,
+      "min": 0.5,
+      "basis": "chosen",
+      "note": "more than half returns, k x 10"
+    },
+    "gather_NTP_k10": {
+      "kind": "bound",
+      "value": 1.343762353037581,
+      "min": 1.1,
+      "basis": "chosen",
+      "note": "rise of max/mean membrane current, k x 1 to x 10"
+    },
+    "conv_gap": {
+      "kind": "value",
+      "value": 0.43599999999999994,
+      "rtol": 1e-06
+    },
+    "conv_reaction_gap": {
+      "kind": "value",
+      "value": 0.377,
+      "rtol": 1e-06
+    },
+    "refined_gather_k1": {
+      "kind": "value",
+      "value": 2.2652179,
+      "rtol": 0.001
+    },
+    "refined_gather_k1000": {
+      "kind": "value",
+      "value": 3.5802823,
+      "rtol": 0.001
+    },
+    "refined_saved_NTP": {
+      "kind": "value",
+      "value": 0.34094105386166457,
+      "rtol": 0.001
+    },
+    "table3_worst_ny16": {
+      "kind": "value",
+      "value": 0.010129152542372899,
+      "rtol": 0.02
+    },
+    "thin_saved_kWh": {
+      "kind": "value",
+      "value": 0.4784694999999999,
+      "rtol": 0.02
+    },
+    "fig5d_NMO_77": {
+      "kind": "value",
+      "value": 0.17013424036281177,
+      "rtol": 0.02
+    },
+    "fig5d_NMO_low_min": {
+      "kind": "value",
+      "value": 0.07296885429499389,
+      "rtol": 0.02
+    },
+    "fig5d_NMO_low_max": {
+      "kind": "value",
+      "value": 0.07811551558678753,
+      "rtol": 0.02
+    },
+    "fig5d_NTP_worst": {
+      "kind": "bound",
+      "value": 0.015872859272703654,
+      "max": 0.02,
+      "basis": "chosen",
+      "note": "3 drawn currents"
+    },
+    "fig5d_order_page": {
+      "kind": "bound",
+      "value": 1.1034965084646098,
+      "min": 1.0,
+      "basis": "chosen",
+      "note": "NTP over NMO energy at about 77 A/m2, page model"
+    },
+    "fig5d_order_drawn": {
+      "kind": "bound",
+      "value": 0.9279818594104308,
+      "max": 1.0,
+      "basis": "chosen",
+      "note": "the same as drawn in Fig. 5d"
+    },
+    "saved_steep_oldcut": {
+      "kind": "value",
+      "value": 0.7504680309902608,
+      "rtol": 0.01
+    },
+    "saved_flat_newcut": {
+      "kind": "value",
+      "value": 0.4383315109151768,
+      "rtol": 0.01
+    },
+    "inputs_left_constant": {
+      "kind": "value",
+      "value": 0.6603029135400007,
+      "rtol": 0.005
+    },
+    "inputs_left_half": {
+      "kind": "value",
+      "value": 0.6200026714306216,
+      "rtol": 0.005
+    },
+    "inputs_left_double": {
+      "kind": "value",
+      "value": 0.7428696426801342,
+      "rtol": 0.005
+    },
+    "inputs_left_salt": {
+      "kind": "value",
+      "value": 0.3990001830896594,
+      "rtol": 0.005
+    },
+    "inputs_removal_salt": {
+      "kind": "value",
+      "value": 0.50975439,
+      "rtol": 0.005
+    },
+    "grid_ny_NMO": {
+      "kind": "value",
+      "value": -0.010359385608204152,
+      "rtol": 0.05
+    },
+    "grid_rest_NMO": {
+      "kind": "value",
+      "value": 0.012085210944547953,
+      "rtol": 0.05
+    },
+    "norec_ratio_max": {
+      "kind": "bound",
+      "value": 0.9686967757091677,
+      "max": 0.999,
+      "basis": "chosen",
+      "note": "below 1: NTP needs less without energy recovery"
     }
   },
   "quoted": {
@@ -358,17 +539,26 @@
     "refined_gap": [
       "0.43"
     ],
-    "table3_gap_k10": [
-      "0.32"
-    ],
-    "table3_gap_k1": [
-      "0.42"
-    ],
     "reaction_gap": [
       "0.36"
     ],
     "gap": [
       "0.43"
+    ],
+    "conv_reaction_gap": [
+      "0.38"
+    ],
+    "conv_gap": [
+      "0.44"
+    ],
+    "table3_saved_NTP": [
+      "0.15"
+    ],
+    "table3_saved_NTP_pct": [
+      "9 %"
+    ],
+    "thin_saved_pct": [
+      "28 %"
     ]
   },
   "breaks": {
@@ -492,6 +682,11 @@
     "salt_balance": [
       "no salt flux at the membrane, NMO at k x 1"
     ],
+    "saved_kWh_NTP": [
+      "plateau of NTP 8 times steeper in the NTP cell",
+      "rate constants x 1000 in both base cells",
+      "NTP cell in the place of the NMO cell"
+    ],
     "slope_NTP": [
       "plateau of NTP 8 times steeper in the NTP cell"
     ],
@@ -512,6 +707,18 @@
     "refined_returned": [
       "refined runs of the two cells interchanged"
     ],
+    "refined_gather_k1": [
+      "refined comparison with the rate constants x 1000 at k x 1",
+      "refined runs of the two cells interchanged"
+    ],
+    "refined_gather_k1000": [
+      "refined comparison with the rate constants x 1000 at k x 1",
+      "refined runs of the two cells interchanged"
+    ],
+    "refined_saved_NTP": [
+      "refined comparison with the rate constants x 1000 at k x 1",
+      "refined runs of the two cells interchanged"
+    ],
     "table3_left": [
       "energy of NTP taken from the row for 1 S/m in Table III",
       "Table III with its rate constants as printed"
@@ -530,6 +737,14 @@
       "Table III with its rate constants as printed"
     ],
     "table3_worst": [
+      "energy of NTP taken from the row for 1 S/m in Table III",
+      "Table III with its rate constants as printed"
+    ],
+    "table3_saved_NTP": [
+      "energy of NTP taken from the row for 1 S/m in Table III",
+      "Table III with its rate constants as printed"
+    ],
+    "table3_saved_NTP_pct": [
       "energy of NTP taken from the row for 1 S/m in Table III",
       "Table III with its rate constants as printed"
     ],
@@ -597,10 +812,93 @@
     ],
     "jacobian": [
       "1 % error in one derivative of the Jacobian"
+    ],
+    "thin_saved_pct": [
+      "thin runs without the tenfold rate constant",
+      "1 mm electrodes in the thin runs (sensitivity)"
+    ],
+    "thin_reaction": [
+      "1 mm electrodes in the thin runs (sensitivity)"
+    ],
+    "thin_ohmic": [
+      "1 mm electrodes in the thin runs (sensitivity)"
+    ],
+    "thin_reaction_ratio": [
+      "1 mm electrodes in the thin runs (sensitivity)"
+    ],
+    "thin_ohmic_ratio": [
+      "1 mm electrodes in the thin runs (sensitivity)"
+    ],
+    "returned_NTP_k10": [
+      "NMO in the place of NTP at k x 10 (sensitivity)"
+    ],
+    "gather_NTP_k10": [
+      "NMO in the place of NTP at k x 10 (sensitivity)"
+    ],
+    "conv_gap": [
+      "second code: energies at k x 1000 for k x 1",
+      "second code: rows of the two cells interchanged"
+    ],
+    "conv_reaction_gap": [
+      "second code: rows of the two cells interchanged"
+    ],
+    "table3_worst_ny16": [
+      "32 cells along the flow for the 16-cell and middle runs (sensitivity)"
+    ],
+    "thin_saved_kWh": [
+      "thin electrode compared at k x 10 instead of k x 100 (sensitivity)"
+    ],
+    "fig5d_NMO_77": [
+      "Fig. 5d read without energy recovery (sensitivity)"
+    ],
+    "fig5d_NMO_low_min": [
+      "Fig. 5d read without energy recovery (sensitivity)"
+    ],
+    "fig5d_NMO_low_max": [
+      "Fig. 5d read without energy recovery (sensitivity)"
+    ],
+    "fig5d_NTP_worst": [
+      "Fig. 5d read without energy recovery (sensitivity)"
+    ],
+    "fig5d_order_page": [
+      "cells at 77 A/m2 interchanged"
+    ],
+    "fig5d_order_drawn": [
+      "cells at 77 A/m2 interchanged"
+    ],
+    "saved_steep_oldcut": [
+      "cut-off changed together with the plateau (sensitivity)"
+    ],
+    "saved_flat_newcut": [
+      "cut-off changed together with the plateau (sensitivity)"
+    ],
+    "inputs_left_constant": [
+      "page inputs in place of the changed inputs (sensitivity)"
+    ],
+    "inputs_left_half": [
+      "page inputs in place of the changed inputs (sensitivity)"
+    ],
+    "inputs_left_double": [
+      "page inputs in place of the changed inputs (sensitivity)"
+    ],
+    "inputs_left_salt": [
+      "page inputs in place of the changed inputs (sensitivity)"
+    ],
+    "inputs_removal_salt": [
+      "page inputs in place of the changed inputs (sensitivity)"
+    ],
+    "grid_ny_NMO": [
+      "32 cells along the flow for the 16-cell and middle runs (sensitivity)"
+    ],
+    "grid_rest_NMO": [
+      "32 cells along the flow for the 16-cell and middle runs (sensitivity)"
+    ],
+    "norec_ratio_max": [
+      "energy with recovery in the place of without"
     ]
   },
   "rows": {
-    "defined": 26,
-    "recorded": 26
+    "defined": 38,
+    "recorded": 38
   }
 }

@@ -9251,9 +9251,10 @@ models:
     description: >
       The two-dimensional porous-electrode model of a desalination cell with two identical sodium intercalation electrodes, flow
       along both and a membrane that blocks sodium, rebuilt from the paper and its published corrections. The cell with
-      NaTi2(PO4)3 needs more energy than the one with Na0.44MnO2, mostly as reaction overpotential, as the paper says. The page
-      computes what a faster reaction would save: about a quarter of the difference. The potential of NaTi2(PO4)3 is nearly flat, so a
-      faster reaction gathers the current in a moving front and the loss returns as ohmic drop and membrane potential.
+      NaTi2(PO4)3 loses more voltage than the one with Na0.44MnO2, mostly in the reaction at 51 A/m2 and full energy
+      recovery, as the paper says. A tenfold faster reaction saves 9 % <!-- claim: table3_saved_NTP_pct --> of its energy with
+      1 mm electrodes and 28 % <!-- claim: thin_saved_pct --> with 0.5 mm: the potential of NaTi2(PO4)3 is nearly flat, so a
+      faster reaction narrows the moving zone of current, and part of the loss returns as ohmic drop and membrane potential.
     section: J
     status: planned
     tier: T1

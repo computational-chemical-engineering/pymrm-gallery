@@ -26,21 +26,24 @@
 #
 # **Catalog ID:** `J3.52` · **Structures:** `S4`, `S6`, `S7`, `S10` · **Tier:** T1
 #
-# **Smith and Dmello (2016) compute that a desalination cell needs more energy with electrodes of NaTi2(PO4)3 than with
-# Na0.44MnO2, and name the slower reaction as a cause. In their model the difference is indeed mostly the voltage that
-# drives the reaction: 0.37 of 0.43 kWh per m3 of water in the first discharge. A faster reaction would still save
-# little of it: with both rate constants ten times larger, their own Table III leaves 0.32 of a difference of 0.42, and
-# with no reaction loss at all the model leaves about three quarters. The potential of NaTi2(PO4)3 hardly changes with
-# its sodium content, so little spreads the reaction along the channel; a faster reaction gathers the current in a
-# moving front, and the loss returns as ohmic drop and membrane potential.**
+# **Smith and Dmello (2016) model a cell that desalts water with two sodium-ion battery electrodes, and name the slow
+# reaction of NaTi2(PO4)3 as the cause of its high voltage loss. With electrodes 1 mm thick at 51 A/m2 and full energy
+# recovery, however, a reaction ten times faster saves only 0.15 kWh per m3 of desalinated water, 9 % of the energy (their
+# Table III). The potential of NaTi2(PO4)3 hardly changes with its sodium content, so a faster reaction narrows the zone
+# of current that moves from the inlet to the outlet, and more than half of the reaction loss removed returns as ohmic
+# drop and at the membrane. With electrodes 0.5 mm thick the same step saves 28 % in this model; there the reaction loss
+# is larger and the ohmic drop smaller.**
 #
-# The reason is computed below by changing one property: with the same electrode and a steeper potential, a faster reaction
-# saves most of its loss. Parts of this are in print. The paper itself reports that a tenfold faster reaction lowers the
-# energy by only "4-9%" (p. A534), and Smith (2017) names the membrane potential as the cause of the moving reaction zone. This page
-# adds the split of the voltage, the comparison of the two cells with fast reactions, and the test of the slope.
+# The reason is computed below by changing the slope of the potential (and with it the cut-off voltage). Parts of this are
+# in print: the paper reports the moving zone in both cells with a membrane and that a tenfold faster reaction lowers the
+# energy by "4-9%" (both p. A534), and Smith (2017) explains the zone by the membrane potential. This page adds the split
+# of the voltage, the comparison of the two cells with fast reactions, the thinner electrode and the test of the slope. In
+# Table III the labels of the NTP rows are interchanged (see The data).
 #
-# The first two numbers come from runs on a refined grid; the grid of this page gives 0.36 of 0.43. The two rate constants are those of the two cells. In Table III the labels of the NTP rows are
-# interchanged (see The data).
+# At 51 A/m2 and with full energy recovery the NaTi2(PO4)3 cell needs 0.43 kWh per m3 more than the Na0.44MnO2 cell, and
+# 0.37 of that drives the reaction (runs on a refined grid; the grid of this page gives 0.36 of 0.43). A second code with
+# second-order schemes gives 0.38 of 0.44, so each number is good to about 0.01. The two rate constants are those of the
+# two cells.
 #
 # All numbers here are model results; the paper has no measurement of a desalination cell, and it calls its findings
 # "optimistic predictions" (p. A538).
@@ -108,8 +111,8 @@ def say(text, **v):
 # membrane between them lets chloride through and blocks sodium. So one stream loses salt while the other gains it, and at the end of a
 # step the current and the two streams are switched.
 #
-# Two materials are compared: Na$_{0.44}$MnO$_2$ (**NMO**) and NaTi$_2$(PO$_4$)$_3$ (**NTP**). They differ in the speed of the reaction and
-# in the **equilibrium potential**, the voltage at which the material neither takes up nor releases sodium. That of NMO falls steadily as sodium
+# Two materials are compared: Na$_{0.44}$MnO$_2$ (**NMO**) and NaTi$_2$(PO$_4$)$_3$ (**NTP**). They differ in the speed of the reaction, in
+# capacity and particle surface (pp. A531, A532), and in the **equilibrium potential**, the voltage at which the material neither takes up nor releases sodium. That of NMO falls steadily as sodium
 # goes in; that of NTP is nearly constant over most of its range.
 #
 # The paper asks how well such a cell desalts and how much energy it needs. It finds that the NTP cell loses more voltage and writes that this is "due to the low reaction
@@ -120,7 +123,7 @@ def say(text, **v):
 #
 # Every electrode is a porous mixture of particles, carbon and water. At each point there are a salt concentration $c$, an ionic potential $\phi_e$ (the reduced electrochemical
 # potential of Na$^+$), an electronic potential $\phi_s$ and the intercalated fraction $x$. Page numbers are those of the paper; Y17 is the
-# authors' Comment, which corrects three equations and states that the results were computed with the correct ones.
+# authors' Comment, which corrects four relations and states that the results were computed with the correct ones.
 #
 # | balance | equation | source |
 # |---|---|---|
@@ -159,6 +162,8 @@ def say(text, **v):
 # | particle surface $a$, 1/m | 5.73·10⁶ | 2.14·10⁷ | A532 |
 # | cut-off voltage, V | ±0.455 | ±0.200 | A534 |
 #
+# The authors fitted both rate constants to four polarization values of a battery cell (p. A533, Table I).
+#
 # Both cells: 298 K, $t_+=0.39$, $D_0=1.61\cdot10^{-9}$ m²/s, $D$ and $\kappa$ reduced by $\varepsilon^{1.5}$, $\sigma_s=100$ S/m (p. A532); electrodes 1 mm thick and 20 mm long,
 # porosity 0.40, 50 vol% active material, 700 mol/m³ influent, 50 % water recovery (p. A533); 51 A/m² and a target removal of 68 % (p. A534).
 #
@@ -171,7 +176,7 @@ def say(text, **v):
 # - **Salt flux at the membrane.** The paper imposes "null Na-ion transport" (p. A532). The current at the membrane is then carried by chloride alone, which fixes
 #   $D\,\partial c/\partial n=\pm t_+i_m/F$ on its two faces. The authors' own validation profile (p. A533) has this slope.
 # - **The number of cations per salt molecule** in $i_0$ is 1 for NaCl.
-# - **Grid and time step.** The paper uses first-order steps in time and upwind convection (p. A533) without a grid. So does this page: 5 × 32 cells per electrode, steps up to
+# - **Grid and time step.** The paper uses first-order steps in time and upwind convection (p. A533) and prints no grid. So does this page: 5 × 32 cells per electrode, steps up to
 #   120 s, CHOSEN; the error is measured below.
 #
 # Concentration differences inside the particles are neglected, as in the paper (p. A532).
@@ -180,14 +185,15 @@ def say(text, **v):
 # ## The data
 #
 # All data are the paper's own model results or inputs, not measurements: the potential curves of Fig. 2, the removals and utilisations of Figs. 5, 7 and 8 (DIGITISED from the vector
-# graphics) and the numbers of Tables II and III. **Table III prints the rate constants of NTP in reverse order**: it lists 1.50 kWh/m³ at $6.31\cdot10^{-14}$ and 3.11 at $6.31\cdot10^{-12}$, while the text (p. A534) says that the energy *falls* by
-# 4 to 9 % when $k$ rises tenfold and that the NTP cell fails at the low constant. The page interchanges the two labels.
+# graphics) and the numbers of Tables II and III. **Table III prints the rate constants of NTP in reverse order**: it lists 1.50 kWh/m³ at $6.31\cdot10^{-14}$ and 3.11 at $6.31\cdot10^{-12}$, while the text says that the energy *falls* by
+# 4 to 9 % when $k$ rises tenfold (p. A534) and that the NTP cell fails at the low constant (p. A535). The page interchanges the two labels.
 
 # %%
 DATA = {k: load_data(f"smith-dmello-2016-{k}.csv", page=PAGE)
         for k in ("fig2-ocp-nmo", "fig2-ocp-ntp", "fig5", "fig7", "fig8", "tables2-3")}
 REFINED = load_data("refined_runs.csv", page=PAGE)
 OFFLINE = load_data("offline_shares.csv", page=PAGE)
+LONG = load_data("offline_runs.csv", page=PAGE)
 print(cite_data(load_meta("smith-dmello-2016-fig2-ocp-nmo.csv", page=PAGE)))
 OCP = {"NMO": M.ocp(DATA["fig2-ocp-nmo"]), "NTP": M.ocp(DATA["fig2-ocp-ntp"])}
 TILT = 8.0  # CHOSEN: the plateau of NTP made eight times steeper
@@ -246,7 +252,7 @@ RUNS = {}
 
 def run(cell, k=1, march=(), **options):
     """First cycle of a cell with the rate constant times ``k``; solved once per page run."""
-    key = (cell, k, tuple(march), tuple(sorted(options.items())))
+    key = (cell, k, tuple(march), repr(sorted(options.items())))
     if key not in RUNS:
         RUNS[key] = M.DesalinationCell(**CELLS[cell], k_factor=float(k), **options).cycle(**dict(march))
     return RUNS[key]
@@ -255,6 +261,7 @@ def run(cell, k=1, march=(), **options):
 R = {(c, k): run(c, k) for c in ("NMO", "NTP") for k in (1, 10, 1000)}
 R.update({("NTP tilted", k): run("NTP tilted", k) for k in (1, 1000)})
 LADDER = [run("NMO", ny=n) for n in (8, 16)] + [R["NMO", 1]]
+THIN = {k: run("NTP", k, case=M.Case(w=5e-4)) for k in (1, 10)}
 t_runs = time.time() - T_START
 
 # %% [markdown]
@@ -264,7 +271,8 @@ t_runs = time.time() - T_START
 # conductivity law, which no row tests.
 #
 # Two `conv_` rows, the reaction parts, are tighter (3 %) than the error of the page's grid. They are compared with runs of the same `model.py`
-# refined in all three directions together, made offline and stored in `refined_runs.csv`.
+# refined in all three directions together, made offline with `DesalinationCell(..., nx=20, ny=64).cycle(dt_max=15, dV=0.003)` and stored in
+# `refined_runs.csv`. Other studies that are too long for this page run are stored in `offline_runs.csv`.
 
 # %%
 POINTS = M.removal_points(DATA["fig5"], DATA["fig7"], DATA["fig8"])
@@ -290,6 +298,15 @@ def refined(cell, k):
 
 
 FINE = {(c, k): refined(c, k) for c in ("NMO", "NTP") for k in (1, 1000)}
+
+
+def long_run(study, cell, k, **where):
+    """One stored offline run of `offline_runs.csv`, chosen by its inputs."""
+    r = LONG[(LONG.study == study) & (LONG.cell == cell) & (LONG.k_factor == k)]
+    for column, value in where.items():
+        r = r[r[column] == value] if isinstance(value, str) else r[np.isclose(r[column], value, rtol=1e-3, atol=0)]
+    assert len(r) == 1
+    return {**r.iloc[0].to_dict(), "E": float(r.energy_kWh_m3.iloc[0])}
 lo, hi = corners(PRINTED)
 computed = {**M.closed_form_rows(POINTS), "table3_gap_left_k10": printed_gap(PRINTED), "table3_gap_left_k10_lo": lo,
             "table3_gap_left_k10_hi": hi}
@@ -323,10 +340,30 @@ for c, k, e_p, e, g_, u_p, u in TABLE:
 CONV_MISS = {c: CHECK[f"conv_{c}_energy_kWh_m3"] / PRINTED[c, 1][0] - 1 for c in ("NMO", "NTP")}
 drawn = {c: float(DATA["fig5"].query("quantity == 's' and cell == @c and 51 < i_A_m2 < 52").value.iloc[0]) for c in ("NMO", "NTP")}
 say("The four energies that the page computes from Table III miss the printed values by at most <<worst:.1%>>, and every one is low. Against the converged values of the second code the misses at the "
-    "printed rate constants are <<nmo:.1%>> (NMO) and <<ntp:.1%>> (NTP). The paper prints neither its grid nor its time step, so the page names no cause. "
+    "printed rate constants are <<nmo:.1%>> (NMO) and <<ntp:.1%>> (NTP). The paper prints neither its grid nor its time step. With 16 instead of 32 cells "
+    "along the flow (offline runs) the page meets all four within <<n16:.2f>> %, so a coarser grid in the paper may be the reason; this is not established. "
     "The salt removal on discharge is <<s1:.1f>> % (NMO) and <<s2:.1f>> % (NTP), against <<d1:.1f>> and <<d2:.1f>> % in Fig. 5b (DIGITISED).",
     worst=max(abs(t[4]) for t in TABLE), nmo=CONV_MISS["NMO"], ntp=CONV_MISS["NTP"], s1=100 * R["NMO", 1]["removal"],
-    s2=100 * R["NTP", 1]["removal"], d1=drawn["NMO"], d2=drawn["NTP"])
+    s2=100 * R["NTP", 1]["removal"], d1=drawn["NMO"], d2=drawn["NTP"],
+    n16=np.ceil(1e4 * max(abs(long_run("ny16", c, k)["E"] / v[0] - 1) for (c, k), v in PRINTED.items())) / 100)  # rounded up
+
+
+def fig5d_miss(cell, i, quantity="E"):
+    """Offline run over the energy drawn in Fig. 5d at the current ``i``, minus one."""
+    d = DATA["fig5"].query("quantity == @quantity and cell == @cell")
+    d = d[np.isclose(d.i_A_m2, i, rtol=1e-3, atol=0)]
+    assert len(d) == 1
+    return long_run("fig5", cell, 1, i_A_m2=i)["E"] / float(d.value.iloc[0]) - 1
+
+
+I_NMO, I_NTP = (6.382, 12.762, 25.519, 76.563), (6.231, 24.926, 74.75)  # A/m2, drawn currents of Fig. 5d run offline
+print("Fig. 5d, offline runs over drawn (DIGITISED) minus one")
+for c, currents in (("NMO", I_NMO), ("NTP", I_NTP)):
+    print(f"  {c}: " + ", ".join(f"{i:.1f} A/m2 {fig5d_miss(c, i):+.1%}" for i in currents))
+say("At other currents (Fig. 5d, DIGITISED; offline runs of `model.py`) the NTP cell is within <<t:.0%>>, but the NMO cell is <<lo:.0f>> to <<hi:.0%>> low at 6 to 26 A/m² and <<h:.0%>> low at 77 A/m². "
+    "There the order of the two cells reverses in the paper and not in the page's model. The cause is not established.",
+    t=max(abs(fig5d_miss("NTP", i)) for i in I_NTP), lo=min(-100 * fig5d_miss("NMO", i) for i in I_NMO[:3]),
+    hi=max(-fig5d_miss("NMO", i) for i in I_NMO[:3]), h=-fig5d_miss("NMO", I_NMO[3]))
 UTIL_WINDOW = 100 * R["NTP", 1]["util"]
 UTIL_PRINTED_CAPACITY = UTIL_WINDOW * M.areal_capacity(M.NTP) / 16.1
 say("The utilisation of NTP is counted on <<cap:.1f>> mAh/cm², the charge between the two start states of Fig. 2. The paper prints 16.1 (p. A533); on that basis the "
@@ -373,7 +410,7 @@ for (c, k), r in FINE.items():
     print(f"{c:<12} {k:8g} {r['E']:8.2f} " + " ".join(f"{v:8.3f}" for v in losses(r)))
 closing = max(r["closing"] for r in R.values())
 print(f"\nsum of the parts against the cell voltage, {len(R)} runs: below 1e-8 V (here {closing:.0e})")
-say("At the printed rate constants NTP needs <<gap:.2f>> kWh/m³ more than NMO, and <<re:.2f>> of that is reaction overpotential, a share of <<sh:.2f>>. The refined runs give "
+say("At the printed rate constants, 51 A/m² and full energy recovery, NTP needs <<gap:.2f>> kWh/m³ more than NMO, and <<re:.2f>> of that is reaction overpotential, a share of <<sh:.2f>>. The refined runs give "
     "<<gf:.2f>>, <<rf:.2f>> and <<sf:.2f>>. So the split agrees with the authors, who write that \"NTP cells show higher kinetic polarization due to its lower kinetic rate-constant\" (p. A536).",
     gap=D_PAGE["gap"], re=D_PAGE["reaction"], sh=D_PAGE["share"], gf=D_FINE["gap"], rf=D_FINE["reaction"], sf=D_FINE["share"])
 
@@ -405,11 +442,30 @@ print(f"  refined runs, k x 1000     {D_FINE['left']:.2f}")
 print("\nchecked offline with the second code (k x 1000), not run on this page:")
 for r in OFFLINE.itertuples():
     print(f"  {r.condition:<44} {r.share_left:.2f}")
+
+
+def inputs_runs(kappa="page", salt=1.0):
+    """The four runs (both cells, k x 1 and k x 1000) with one unprinted input changed, from the offline runs."""
+    return {(c, k): long_run("inputs", c, k, kappa=kappa, membrane_salt=salt) for c in ("NMO", "NTP") for k in (1, 1000)}
+
+
+INPUTS = {"conductivity independent of salt": inputs_runs("constant"), "conductivity halved": inputs_runs("0.5"),
+          "conductivity doubled": inputs_runs("2"), "half the salt flux at the membrane": inputs_runs(salt=0.5)}
+SHARE_IN = {name: M.gap_left(*(v[key]["E"] for key in (("NMO", 1), ("NTP", 1), ("NMO", 1000), ("NTP", 1000)))) for name, v in INPUTS.items()}
+say("Two inputs that the paper does not print move the share at $k$ × 1000. With a conductivity independent of salt it is <<a:.2f>>, with the conductivity halved and doubled <<b:.2f>> and <<c:.2f>>, "
+    "and with half the salt flux at the membrane <<d:.2f>> (offline runs). The last reading also spoils the drawn removal: <<r:.0%>> in NMO against <<dr:.1f>> % in Fig. 5b.",
+    a=SHARE_IN["conductivity independent of salt"], b=SHARE_IN["conductivity halved"], c=SHARE_IN["conductivity doubled"],
+    d=SHARE_IN["half the salt flux at the membrane"], r=INPUTS["half the salt flux at the membrane"]["NMO", 1]["removal"], dr=drawn["NMO"])
 GATHER = {c: R[c, 1000]["gather"] / R[c, 1]["gather"] for c in CELLS}
 say("In NTP the fast reaction removes <<rem:.2f>> kWh/m³ of reaction loss and saves only <<sav:.2f>>. The ohmic, membrane and concentration parts grow by <<ret:.0%>> of what was removed "
-    "(refined runs: <<retf:.0%>>). The membrane current shows why: its maximum over its mean along the channel, averaged over the discharge, rises from <<g1:.1f>> to <<g2:.1f>> in NTP and only from <<h1:.2f>> to <<h2:.2f>> in NMO.",
+    "(refined runs: <<retf:.0%>>). The membrane current shows why: its maximum over its mean along the channel, averaged over the discharge, rises from <<g1:.1f>> to <<g2:.1f>> in NTP and only from <<h1:.2f>> to <<h2:.2f>> in NMO "
+    "(refined runs for NTP: <<f1:.1f>> to <<f2:.1f>>).",
     rem=R["NTP", 1]["reaction"] - R["NTP", 1000]["reaction"], sav=R["NTP", 1]["E"] - R["NTP", 1000]["E"], ret=D_PAGE["returned_NTP"],
-    retf=D_FINE["returned_NTP"], g1=R["NTP", 1]["gather"], g2=R["NTP", 1000]["gather"], h1=R["NMO", 1]["gather"], h2=R["NMO", 1000]["gather"])
+    retf=D_FINE["returned_NTP"], g1=R["NTP", 1]["gather"], g2=R["NTP", 1000]["gather"], h1=R["NMO", 1]["gather"], h2=R["NMO", 1000]["gather"],
+    f1=FINE["NTP", 1]["gather"], f2=FINE["NTP", 1000]["gather"])
+say("With electrodes 0.5 mm thick, a tenfold faster reaction saves <<p:.0%>> of the NTP cell's energy (<<e1:.2f>> to <<e2:.2f>> kWh/m³). The reaction loss there is <<r:.2f>> kWh/m³ against <<r1:.2f>> at 1 mm, and the ohmic drop <<o:.2f>> against <<o1:.2f>>.",
+    p=1 - THIN[10]["E"] / THIN[1]["E"], e1=THIN[1]["E"], e2=THIN[10]["E"], r=THIN[1]["reaction"], r1=R["NTP", 1]["reaction"],
+    o=THIN[1]["ohmic"], o1=R["NTP", 1]["ohmic"])
 
 fig, axes = plt.subplots(1, 3, figsize=(10.5, 3.5), sharey=True)
 y_c = (np.arange(32) + 0.5) / 32 * CASE.L * 1e3
@@ -422,19 +478,22 @@ for ax, c in zip(axes, ("NMO", "NTP", "NTP tilted")):
     ax.set(title={"NMO": "NMO", "NTP": "NTP", "NTP tilted": "NTP, plateau 8 times steeper"}[c], xlabel="distance from the inlet, mm")
 axes[0].set_ylabel("membrane current / mean")
 axes[1].legend(fontsize=7)
-fig.suptitle("Membrane current at 25, 50 and 75 % of the discharge: a front forms in NTP", y=1.02)
+fig.suptitle("Membrane current at 25, 50 and 75 % of the discharge: a fast reaction sharpens the zone in NTP", y=1.02)
 plt.show()
 
 # %% [markdown]
-# Smith (2017) names the membrane potential as the cause of the "streamwise propagation of an intercalation reaction zone" (manuscript p. 14), and writes for a stack with flow channels that "the high current density at the inlet is
-# responsible for the higher polarization and lower capacity" (manuscript pp. 16-17). Both steps of the mechanism, a zone made by the membrane potential and a voltage cost of gathered current, are therefore his. The paper itself
-# notes that the outlet of the NTP cell is "underutilized at the end of the charge cycle" (p. A534). Page `J3.31` rebuilds a battery electrode with a flat potential.
+# The paper reports that "a reaction zone propagates from the inlet to the outlet in the two cells having Na-blocking membranes" (p. A534). Smith
+# (2017) names the membrane potential as its cause (manuscript p. 14), and writes for a stack with 17 membranes and parallel flow that "the high
+# current density at the inlet is responsible for the higher polarization and lower capacity" (manuscript pp. 16-17). The zone and the voltage cost
+# of gathered current are therefore in print. The paper also notes that electroactive material at the outlet of the NTP cell is "underutilized at the
+# end of the charge cycle" (p. A534), and that a tenfold slower reaction leaves that cell with "less than 1% utilization" (p. A535). Page `J3.31`
+# rebuilds a battery electrode with a flat potential.
 
 # %% [markdown]
-# ### R4. The cause: change the slope of the potential, and nothing else
+# ### R4. The cause: a steeper potential in the same electrode
 #
-# The two materials differ in more than one property, so the comparison above names no cause. Here one property of NTP changes: between $x$ = 0.25 and 0.85 its potential falls eight times more steeply. Rate constant,
-# capacity and start states stay. The cut-off voltage follows from the paper's own rule, the difference between the potentials of the start states.
+# The two materials differ in more than one property, so the comparison above names no cause. Here the potential of NTP changes: between $x$ = 0.25 and 0.85 it falls eight times more steeply. Rate constant,
+# capacity and start states stay. The cut-off voltage changes with it, by the paper's own rule, the difference between the potentials of the start states.
 
 # %%
 SLOPE = {}
@@ -448,8 +507,12 @@ for c in CELLS:
     a, b = R[c, 1], R[c, 1000]
     print(f"{c:<12} {SLOPE[c]:14.3f} {a['reaction']:20.2f} {a['E'] - b['E']:16.2f} {SAVED[c]:16.2f} {RETURNED[c]:11.2f} {a['gather']:18.2f} {b['gather']:10.2f}")
 say("With the steeper plateau (<<s8:.2f>> V per unit of $x$ instead of <<s1:.3f>>, cut-off <<v:.3f>> V) the current gathers little more when the reaction is fast, and <<a:.0%>> of the reaction loss is saved instead of <<b:.0%>>. "
-    "The slope therefore decides what a faster reaction is worth in this cell. The page does not claim that the energy rises steadily as the potential gets flatter; only these two slopes were run here.",
-    s8=SLOPE["NTP tilted"], s1=SLOPE["NTP"], v=V_TILT, a=SAVED["NTP tilted"], b=SAVED["NTP"])
+    "With 1 mm electrodes at 51 A/m² the nearly flat potential is therefore why a faster reaction saves so little. Thickness matters as well: see the runs with 0.5 mm. "
+    "Offline controls separate the two changes: the steeper plateau with the old cut-off saves <<c1:.0%>> of the reaction loss, the printed plateau with the new cut-off <<c2:.0%>>. "
+    "The page does not claim that the energy rises steadily as the potential gets flatter; only these two slopes were run here.",
+    s8=SLOPE["NTP tilted"], s1=SLOPE["NTP"], v=V_TILT, a=SAVED["NTP tilted"], b=SAVED["NTP"],
+    c1=M.saved(*(long_run("cutoff", "NTP", k, plateau_factor=TILT) for k in (1, 1000))),
+    c2=M.saved(*(long_run("cutoff", "NTP", k, plateau_factor=1) for k in (1, 1000))))
 
 # %% [markdown]
 # ### R5. The limit of a perfectly flat potential, in closed form
@@ -464,7 +527,7 @@ D_OUT, D_MEAN = M.membrane_potential(CASE.target), M.membrane_potential_mean(CAS
 FRONT_GAP = max(abs(b / a - 1) for a, b in FRONT.values())
 for dU, (a, b) in FRONT.items():
     print(f"dU = {1e3 * dU:3.0f} mV: closed form {a:.3f} times the minimum, marched on 100 cells {b:.3f}")
-say("At 68 % removal and equal flows the front costs <<o:.1f>> mV against a mean of <<m:.1f>> mV, <<r:.2f>> times the minimum. This is not NTP's number: the potential of NTP rises at the ends of its range, and the real cell has the losses left out here.",
+say("At 68 % removal and equal flows the front costs <<o:.1f>> mV against a mean of <<m:.1f>> mV, <<r:.2f>> times the minimum. This is not NTP's number: the potential of NTP bends steeply at the low-sodium end of its range, and the real cell has the losses left out here.",
     o=1e3 * D_OUT, m=1e3 * D_MEAN, r=D_OUT / D_MEAN)
 
 # %% [markdown]
@@ -501,7 +564,7 @@ TOL_MOVE = abs(run("NMO", march=TIGHT, **small)["E"] - run("NMO", **small)["E"])
 
 def jacobian_error(factor=1.0):
     """Largest relative mismatch between the exact Jacobian and central differences, at a disturbed state."""
-    cell = M.DesalinationCell(M.NMO, OCP["NMO"], nx=3, ny=4, jac_factor=factor)
+    cell = M.DesalinationCell(M.NMO, OCP["NMO"], nx=3, ny=4, defects={"jac_factor": factor})
     lay, y = cell.layout, cell.initial()
     y = y + 0.02 * np.random.default_rng(1).standard_normal(y.size)
     y[lay.index("im").ravel()] += 1.0
@@ -519,6 +582,9 @@ print(f"Jacobian against central differences: below 1e-4 (here {JAC:.0e})")
 print(f"salt balance of the discharge: charge/F = salt lost by the stream + salt lost by the pores, below 1e-10 (here {SALT:.0e})")
 GRID = {f"{q_}_{c}": abs(R[c, 1][q_] / FINE[c, 1][q_] - 1) for q_ in ("E", "reaction") for c in ("NMO", "NTP")}
 print("page grid against refined runs: " + ", ".join(f"{k_} {v:.1%}" for k_, v in GRID.items()))
+NY64 = long_run("ny64", "NMO", 1)["E"]
+say("In NMO the page's energy is close to the refined run because two errors cancel: refining the cells along the flow from 32 to 64 changes it by <<a:+.1%>>, and the rest of the refinement by <<b:+.1%>>.",
+    a=NY64 / R["NMO", 1]["E"] - 1, b=FINE["NMO", 1]["E"] / NY64 - 1)
 ROUTE = {(c, k): R[c, k]["E"] / CHECK[f"planner_trapezoid_{c}_5x32" + ("" if k == 1 else "_k1000")] - 1
          for c in ("NMO", "NTP") for k in (1, 1000)}
 CONV = {(c, k): R[c, k]["E"] / CHECK[f"conv_{c}_energy_" + ("kWh_m3" if k == 1 else "k1000")] - 1
@@ -541,7 +607,7 @@ say("Reservoir profile: printed over solved with pymrm operators is <<a:.3f>> at
     a=RES_RATIO, m68=M.minimum_energy(0.68), m63=M.minimum_energy(0.63), x=100 * (EXCESS - 1), l=np.floor(100 * (EXCESS_LO - 1)))
 
 # %% [markdown]
-# **Readings that were rejected offline.** Three printed relations are corrected in the Comment (above). A salt flux of zero at the membrane is the page's own rejected reading; it is the first row of the break table. The printed condition
+# **Readings that were rejected offline.** Four printed relations are corrected in the Comment (above). A salt flux of zero at the membrane is the page's own rejected reading; it is the first row of the break table. The printed condition
 # $-\hat n\cdot\nabla\phi_e=0$ (p. A532) is not imposed as well, because together with the two flux conditions it would overdetermine the membrane.
 #
 # ### Claims and break table
@@ -567,6 +633,7 @@ def cell_claims(runs):
         "grid_error_E": max(abs(runs[c, 1]["E"] / FINE[c, 1]["E"] - 1) for c in ("NMO", "NTP")),
         "grid_error_reaction": max(abs(runs[c, 1]["reaction"] / FINE[c, 1]["reaction"] - 1) for c in ("NMO", "NTP")),
         "salt_balance": max(runs[key]["salt_gap"] for key in runs),
+        "saved_kWh_NTP": b["E"] - b_f["E"],
     }
 
 
@@ -575,7 +642,8 @@ def table_claims(table, runs=R):
     low, high = corners(table)
     return {"table3_left": printed_gap(table), "table3_left_lo": low, "table3_left_hi": high,
             "table3_gap_k1": table["NTP", 1][0] - table["NMO", 1][0],
-            "table3_gap_k10": table["NTP", 10][0] - table["NMO", 10][0], "table3_worst": max(abs(runs[key]["E"] / v[0] - 1) for key, v in table.items())}
+            "table3_gap_k10": table["NTP", 10][0] - table["NMO", 10][0], "table3_worst": max(abs(runs[key]["E"] / v[0] - 1) for key, v in table.items()),
+            "table3_saved_NTP": table["NTP", 1][0] - table["NTP", 10][0], "table3_saved_NTP_pct": 1 - table["NTP", 10][0] / table["NTP", 1][0]}
 
 
 def front_claims(even=False, cost=0.5):
@@ -591,10 +659,72 @@ def flow_claims(printed=False):
 
 def fine_claims(runs):
     d = derive(runs)
-    return {"refined_gap": d["gap"], "refined_reaction_gap": d["reaction"], "refined_share": d["share"], "refined_left": d["left"], "refined_returned": d["returned_NTP"]}
+    return {"refined_gap": d["gap"], "refined_reaction_gap": d["reaction"], "refined_share": d["share"], "refined_left": d["left"], "refined_returned": d["returned_NTP"],
+            "refined_gather_k1": runs["NTP", 1]["gather"], "refined_gather_k1000": runs["NTP", 1000]["gather"], "refined_saved_NTP": d["saved_NTP"]}
 
 
-B = {**cell_claims({k: r for k, r in R.items() if k[0] != "NTP tilted"}), **table_claims(PRINTED), **front_claims(), **flow_claims(), **fine_claims(FINE),
+def thin_claims(w=5e-4, k=10):
+    """Claims on the NTP cell with thinner electrodes: two runs, the second with ``k`` times the rate constant."""
+    options = {} if w == CASE.w else {"case": M.Case(w=w)}  # 1 mm: the runs of the page
+    a, b = run("NTP", 1, **options), run("NTP", k, **options)
+    return {"thin_saved_pct": 1 - b["E"] / a["E"], "thin_reaction": a["reaction"], "thin_ohmic": a["ohmic"],
+            "thin_reaction_ratio": a["reaction"] / R["NTP", 1]["reaction"], "thin_ohmic_ratio": a["ohmic"] / R["NTP", 1]["ohmic"]}
+
+
+def tenfold_claims(cell="NTP"):
+    """Where the loss goes when the rate constant is ten times larger (1 mm electrodes)."""
+    a, b = R[cell, 1], R[cell, 10]
+    return {"returned_NTP_k10": M.returned(a, b), "gather_NTP_k10": b["gather"] / a["gather"]}
+
+
+def conv_claims(k="", swap=False):
+    """Energy and reaction differences between the cells from the rows of the second code; ``k`` picks the energy rows."""
+    low, high = ("NTP", "NMO") if swap else ("NMO", "NTP")
+    suffix = "_k1000" if k else "_kWh_m3"
+    return {"conv_gap": CHECK[f"conv_{high}_energy{suffix}"] - CHECK[f"conv_{low}_energy{suffix}"],
+            "conv_reaction_gap": CHECK[f"conv_{high}_reaction_part"] - CHECK[f"conv_{low}_reaction_part"]}
+
+
+def long_claims(ny=16, thin_k=100, quantity="E", cut_changed=False, kappa=("constant", "0.5", "2"), salt=0.5, ny_mid=64, swap=False):
+    """Claims on the offline runs of `offline_runs.csv`; the arguments pick other runs or other drawn values."""
+    a16 = {key: (R[key] if ny == 32 else long_run("ny16", *key)) for key in PRINTED}
+    nmo, ntp = ("NTP", "NMO") if swap else ("NMO", "NTP")
+    at = {"NMO": I_NMO[3], "NTP": I_NTP[2]}
+    drawn_77 = {c: long_run("fig5", c, 1, i_A_m2=i)["E"] / (1 + fig5d_miss(c, i, quantity)) for c, i in at.items()}
+    page_77 = {c: long_run("fig5", c, 1, i_A_m2=i)["E"] for c, i in at.items()}
+    if cut_changed:  # steeper plateau with the new cut-off, printed plateau with the old one
+        steep, flat = (R["NTP tilted", 1], R["NTP tilted", 1000]), (R["NTP", 1], R["NTP", 1000])
+    else:
+        steep = [long_run("cutoff", "NTP", k, plateau_factor=TILT) for k in (1, 1000)]
+        flat = [long_run("cutoff", "NTP", k, plateau_factor=1) for k in (1, 1000)]
+    names = ("inputs_left_constant", "inputs_left_half", "inputs_left_double")
+    inputs = {name: (R if v == "page" else inputs_runs(v)) for name, v in zip(names, kappa)}
+    inputs["inputs_left_salt"] = R if salt == 1.0 else inputs_runs(salt=salt)
+    share = {name: M.gap_left(*(v[key]["E"] for key in (("NMO", 1), ("NTP", 1), ("NMO", 1000), ("NTP", 1000)))) for name, v in inputs.items()}
+    mid = R["NMO", 1]["E"] if ny_mid == 32 else long_run("ny64", "NMO", 1)["E"]
+    thin = [long_run("thin", "NTP", k)["E"] for k in (1, thin_k)]
+    return {"table3_worst_ny16": max(abs(a16[key]["E"] / v[0] - 1) for key, v in PRINTED.items()),
+            "thin_saved_kWh": thin[0] - thin[1],
+            "fig5d_NMO_77": -fig5d_miss("NMO", I_NMO[3], quantity),
+            "fig5d_NMO_low_min": min(-fig5d_miss("NMO", i, quantity) for i in I_NMO[:3]),
+            "fig5d_NMO_low_max": max(-fig5d_miss("NMO", i, quantity) for i in I_NMO[:3]),
+            "fig5d_NTP_worst": max(abs(fig5d_miss("NTP", i, quantity)) for i in I_NTP),
+            "fig5d_order_page": page_77[ntp] / page_77[nmo], "fig5d_order_drawn": drawn_77[ntp] / drawn_77[nmo],
+            "saved_steep_oldcut": M.saved(*steep), "saved_flat_newcut": M.saved(*flat), **share,
+            "inputs_removal_salt": (R if salt == 1.0 else inputs_runs(salt=salt))["NMO", 1]["removal"],
+            "grid_ny_NMO": mid / R["NMO", 1]["E"] - 1, "grid_rest_NMO": FINE["NMO", 1]["E"] / mid - 1}
+
+
+def norec_claims(quantity="E0"):
+    """Largest ratio of NTP to NMO energy at the currents of Fig. 5d drawn for both cells (nearest pairs)."""
+    d = DATA["fig5"].query("quantity == @quantity")
+    a, b = (d[d.cell == c].sort_values("i_A_m2").value.to_numpy() for c in ("NMO", "NTP"))
+    n = min(len(a), len(b))
+    return {"norec_ratio_max": float(np.max(b[:n] / a[:n]))}
+
+
+B = {**thin_claims(), **tenfold_claims(), **conv_claims(), **long_claims(), **norec_claims(),
+     **cell_claims({k: r for k, r in R.items() if k[0] != "NTP tilted"}), **table_claims(PRINTED), **front_claims(), **flow_claims(), **fine_claims(FINE),
      "split_closes": closing, "gap_left_k10": LEFT_10, "E_NMO_k10": R["NMO", 10]["E"], "E_NTP_k10": R["NTP", 10]["E"],
      "saved_tilted": SAVED["NTP tilted"], "gather_tilted": GATHER["NTP tilted"], "slope_NTP": SLOPE["NTP"], "slope_tilted": SLOPE["NTP tilted"],
      "util_gap_NTP": abs(UTIL_WINDOW - PRINTED["NTP", 1][1]), "removal_gap": MISFIT, "order_axial": ORDER["orders"][0],
@@ -614,7 +744,7 @@ SPEC = [  # (name, kind, options)
     ("table3_left_lo", "bound", dict(min=0.7, basis=CH, note="printed energies, lowest of 16 rounding corners")),
     ("table3_left_hi", "bound", dict(max=0.85, basis=CH, note="printed energies, highest of 16 rounding corners")),
     ("gap_left_k10", "value", V(0.02)),
-    ("gap_left_k1000", "bound", dict(min=0.65, max=0.9, basis=CH, note="page grid")),
+    ("gap_left_k1000", "bound", dict(min=0.7, max=0.85, basis=CH, note="page grid")),
     ("returned_NTP", "bound", dict(min=0.5, basis=CH, note="rise of the other losses over the reaction loss removed")),
     ("saved_NTP", "value", V(0.03)), ("saved_tilted", "bound", dict(min=0.5, basis=CH, note="most of the reaction loss")),
     ("gather_NTP", "bound", dict(min=1.3, basis=CH, note="rise of max/mean membrane current, k x 1 to x 1000")),
@@ -636,12 +766,30 @@ SPEC = [  # (name, kind, options)
     ("grid_error_reaction", "bound", dict(max=0.06, basis=CH, note="page grid against the refined runs")),
     ("refined_gap", "value", V(1e-3)), ("refined_reaction_gap", "value", V(1e-3)), ("refined_share", "value", V(1e-3)),
     ("refined_left", "bound", dict(min=0.65, max=0.9, basis=CH, note="refined runs")), ("refined_returned", "value", V(1e-3)),
-    ("offline_min", "bound", dict(min=0.65, basis=CH, note="4 offline runs of the second code")),
-    ("offline_max", "bound", dict(max=0.9, basis=CH, note="4 offline runs of the second code")),
+    ("offline_min", "bound", dict(min=0.65, basis=CH, note="4 variants run with the second code")),
+    ("offline_max", "bound", dict(max=0.9, basis=CH, note="4 variants run with the second code")),
     ("order_axial", "bound", dict(min=0.8, max=1.3, basis=CH, note="upwind convection, self-convergence, 8-16-32 cells")),
     ("newton_tolerance", "bound", dict(max=1e-6, basis="tolerance", note="kWh/m3, 3 x 4 cells, page setting against a step below 1e-9")),
     ("jacobian", "bound", dict(max=1e-4, basis="tolerance", note="central differences")),
     ("salt_balance", "bound", dict(max=1e-10, basis="identity", note="relative to the charge, all runs")),
+    ("saved_kWh_NTP", "value", V(0.03)), ("table3_saved_NTP", "value", V(1e-6)), ("table3_saved_NTP_pct", "value", V(1e-6)),
+    ("thin_saved_pct", "value", V(0.02)), ("thin_reaction", "value", V(0.02)), ("thin_ohmic", "value", V(0.02)),
+    ("thin_reaction_ratio", "bound", dict(min=1.3, basis=CH, note="reaction loss at 0.5 mm over that at 1 mm")),
+    ("thin_ohmic_ratio", "bound", dict(max=0.6, basis=CH, note="ohmic loss at 0.5 mm over that at 1 mm")),
+    ("returned_NTP_k10", "bound", dict(min=0.5, basis=CH, note="more than half returns, k x 10")),
+    ("gather_NTP_k10", "bound", dict(min=1.1, basis=CH, note="rise of max/mean membrane current, k x 1 to x 10")),
+    ("conv_gap", "value", V(1e-6)), ("conv_reaction_gap", "value", V(1e-6)),
+    ("refined_gather_k1", "value", V(1e-3)), ("refined_gather_k1000", "value", V(1e-3)), ("refined_saved_NTP", "value", V(1e-3)),
+    ("table3_worst_ny16", "value", V(0.02)), ("thin_saved_kWh", "value", V(0.02)),
+    ("fig5d_NMO_77", "value", V(0.02)), ("fig5d_NMO_low_min", "value", V(0.02)), ("fig5d_NMO_low_max", "value", V(0.02)),
+    ("fig5d_NTP_worst", "bound", dict(max=0.02, basis=CH, note="3 drawn currents")),
+    ("fig5d_order_page", "bound", dict(min=1.0, basis=CH, note="NTP over NMO energy at about 77 A/m2, page model")),
+    ("fig5d_order_drawn", "bound", dict(max=1.0, basis=CH, note="the same as drawn in Fig. 5d")),
+    ("saved_steep_oldcut", "value", V(0.01)), ("saved_flat_newcut", "value", V(0.01)),
+    ("inputs_left_constant", "value", V(0.005)), ("inputs_left_half", "value", V(0.005)), ("inputs_left_double", "value", V(0.005)),
+    ("inputs_left_salt", "value", V(0.005)), ("inputs_removal_salt", "value", V(0.005)),
+    ("grid_ny_NMO", "value", V(0.05)), ("grid_rest_NMO", "value", V(0.05)),
+    ("norec_ratio_max", "bound", dict(max=0.999, basis=CH, note="below 1: NTP needs less without energy recovery")),
 ]
 assert sorted(n for n, _, _ in SPEC) == sorted(B)
 for name, kind, opt in SPEC:
@@ -659,7 +807,7 @@ def end_sum(key):
 
 
 def central_order():
-    e = [run("NMO", ny=n, central=True)["E"] for n in (8, 16, 32)]
+    e = [run("NMO", ny=n, defects={"central": True})["E"] for n in (8, 16, 32)]
     return M.observed_order(*e)
 
 
@@ -670,7 +818,7 @@ def without(part):
 
 LOOSE = (("tol", 0.3), ("backward_tol", None))
 ROWS = [  # (label, function that returns the claims with the defect)
-    ("no salt flux at the membrane, NMO at k x 1", lambda: cell_claims({**SIX, ("NMO", 1): run("NMO", membrane_salt=0.0)})),
+    ("no salt flux at the membrane, NMO at k x 1", lambda: cell_claims({**SIX, ("NMO", 1): run("NMO", defects={"membrane_salt": 0.0})})),
     ("plateau of NTP 8 times steeper in the NTP cell", lambda: {**cell_claims(TILTED), "slope_NTP": SLOPE["NTP tilted"]}),
     ("rate constants x 1000 in both base cells", lambda: cell_claims({**SIX, ("NMO", 1): R["NMO", 1000], ("NTP", 1): R["NTP", 1000],
                                                                     ("NMO", 1000): R["NMO", 1], ("NTP", 1000): R["NTP", 1]})),
@@ -699,6 +847,18 @@ ROWS = [  # (label, function that returns the claims with the defect)
     ("central instead of upwind convection", lambda: {"order_axial": central_order()}),
     ("Newton stopped at a step of 0.3", lambda: {"newton_tolerance": abs(run("NMO", march=LOOSE, **small)["E"] - run("NMO", march=TIGHT, **small)["E"])}),
     ("1 % error in one derivative of the Jacobian", lambda: {"jacobian": jacobian_error(1.01)}),
+    ("thin runs without the tenfold rate constant", lambda: thin_claims(k=1)),
+    ("1 mm electrodes in the thin runs (sensitivity)", lambda: thin_claims(w=1e-3)),
+    ("NMO in the place of NTP at k x 10 (sensitivity)", lambda: tenfold_claims("NMO")),
+    ("second code: energies at k x 1000 for k x 1", lambda: {"conv_gap": conv_claims(k="1000")["conv_gap"]}),
+    ("second code: rows of the two cells interchanged", lambda: conv_claims(swap=True)),
+    ("32 cells along the flow for the 16-cell and middle runs (sensitivity)", lambda: long_claims(ny=32, ny_mid=32)),
+    ("thin electrode compared at k x 10 instead of k x 100 (sensitivity)", lambda: long_claims(thin_k=10)),
+    ("Fig. 5d read without energy recovery (sensitivity)", lambda: long_claims(quantity="E0")),
+    ("cells at 77 A/m2 interchanged", lambda: long_claims(swap=True)),
+    ("cut-off changed together with the plateau (sensitivity)", lambda: long_claims(cut_changed=True)),
+    ("page inputs in place of the changed inputs (sensitivity)", lambda: long_claims(kappa=("page",) * 3, salt=1.0)),
+    ("energy with recovery in the place of without", lambda: norec_claims("E")),
 ]
 claims.define_rows([r_ for r_, _ in ROWS])
 BREAK = []
@@ -717,11 +877,12 @@ print(f"\n{len(ROWS)} rows; {len(_caught)} of {len(claims.metrics)} claims are f
 print(f"run time (here {time.time() - T_START:.0f} s, of which {t_runs:.0f} s for the first cycles)")
 
 # %% [markdown]
-# **What the page does not claim.** Anything about real NTP or NMO cells: all numbers are model results for one thickness, one salinity and one water recovery. That NTP is the worse material in general. That the equations for the
-# conductivity and the salt flux at the membrane are the ones the authors used: neither is printed.
+# **What the page does not claim.** Anything about real NTP or NMO cells: all numbers are model results for one salinity and one water recovery, and unless stated for 51 A/m², 1 mm electrodes and full
+# recovery of the energy that the cell gives back. Without that recovery the NTP cell needs less energy than the NMO cell at every current drawn for both in Fig. 5d. That NTP is the worse material in
+# general. That the equations for the conductivity and the salt flux at the membrane are the ones the authors used: neither is printed.
 #
-# **Left out:** Table I, Figs. 1, 3, 4, 6 and 9, and the panels of Figs. 5, 7 and 8 on polarisation and energy. The rows of Table III with a tenfold *lower* rate constant and the rows of Table II for other
-# electronic conductivities were not run.
+# **Left out:** Table I, Figs. 1, 3, 4, 6 and 9, and the panels of Figs. 5, 7 and 8 on polarisation, and the other energy panels except Fig. 5d. The rows of Table III with a tenfold *lower* rate constant
+# and the rows of Table II for other electronic conductivities were not run.
 
 # %% [markdown]
 # ## What pymrm adds
@@ -731,9 +892,14 @@ print(f"run time (here {time.time() - T_START:.0f} s, of which {t_runs:.0f} s fo
 
 # %% [markdown]
 # ## Reuse
-#
-# - **Before you look for a faster material, split the voltage and repeat the run with a very fast reaction.** The difference between the two energies is what kinetics can save; the reaction part of the split alone can overstate it.
-#   `DesalinationCell(material, phi_eq, case, k_factor)` does both. The advice was tried on another constant set, made up for the test: NMO with a tenfold lower rate constant, 0.5 mm electrodes and 25.5 A/m². There the reaction part was a good guide, as the steep potential of NMO suggests.
+
+# %%
+say("- **Before you look for a faster material, repeat the run with a faster reaction.** The difference between the two energies is what kinetics can save; the reaction part of the split "
+    "overstates it (NTP, 51 A/m²: <<a:.2f>> against <<b:.2f>> kWh/m³ at 1 mm, <<c:.2f>> against <<d:.2f>> at 0.5 mm). `DesalinationCell(material, phi_eq, case, k_factor)` does both. "
+    "Raise `k_factor` in steps (10, 30, 100) until the energy settles: at 1000 the solver can stop without convergence.",
+    a=R["NTP", 1]["reaction"], b=R["NTP", 1]["E"] - R["NTP", 1000]["E"], c=THIN[1]["reaction"], d=THIN[1]["E"] - long_run("thin", "NTP", 100)["E"])
+
+# %% [markdown]
 # - **Another material:** make a `Material` and pass its equilibrium potential as a SciPy interpolator with a `derivative()`.
 # - **Limits:** the class has equal flows in both electrodes (50 % water recovery), a membrane that blocks sodium completely, and no concentration differences inside the particles.
 # - **Related pages:** `J3.10` (a flow battery with the same structures and dissolved reactants), `J3.32` (desalting by double layers, without a reaction), `J3.4` (the porous-electrode battery cell), `J3.31` (an electrode with a flat potential and a phase
@@ -742,7 +908,8 @@ print(f"run time (here {time.time() - T_START:.0f} s, of which {t_runs:.0f} s fo
 # %%
 # Claims: prints every registered number, writes agreement.json for CI, and
 # raises when a claim fails its own check or has no break row.
-for literal, name in (("0.37", "refined_reaction_gap"), ("0.43", "refined_gap"), ("0.32", "table3_gap_k10"), ("0.42", "table3_gap_k1"),
-                      ("0.36", "reaction_gap"), ("0.43", "gap")):
+for literal, name in (("0.37", "refined_reaction_gap"), ("0.43", "refined_gap"),
+                      ("0.36", "reaction_gap"), ("0.43", "gap"), ("0.38", "conv_reaction_gap"), ("0.44", "conv_gap"),
+                      ("0.15", "table3_saved_NTP"), ("9 %", "table3_saved_NTP_pct"), ("28 %", "thin_saved_pct")):
     claims.says(literal, name)
 claims.report();   # the semicolon keeps the notebook from echoing the payload

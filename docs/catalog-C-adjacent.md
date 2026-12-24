@@ -135,7 +135,7 @@ CSD fronts are exactly where naive PBE discretisations smear.
 | J3.49 | Silicon/graphite composite negative electrode DFN | Ai et al., *Journal of Power Sources* 527 (2022) | Voltage and per-material lithiation | S8+S10 | T3 | P2 |
 | J3.50 | Coupled degradation mechanisms in one cell model | O'Kane et al., *Physical Chemistry Chemical Physics* 24 (2022) | Capacity and resistance versus cycles | S8+S10+S1 | T2 | P3 |
 | J3.51 | 2-D flow-between capacitive deionization cell | Hemmatifar et al., *The Journal of Physical Chemistry C* 119 (2015) | Effluent concentration versus time | S6+S10+S4 | T2 | P3 |
-| J3.52 | Na-ion intercalation desalination cell | Smith & Dmello, *Journal of The Electrochemical Society* 163 (2016) | Effluent salt and energy per ion removed | S8+S10+S4 | T3 | P3 |
+| J3.52 | Na-ion intercalation desalination cell | Smith & Dmello, *Journal of The Electrochemical Society* 163 (2016) | Desalination energy and utilisation of Tables II and III | S4+S6+S7+S10 | T1 | P3 |
 | J3.53 | Double layer in CO2 electroreduction (GMPNP) | Bohra et al., *Energy & Environmental Science* 12 (2019) | Potential, cation and CO2 profiles near the cathode | S3+S10 | T3 | P3 |
 | J3.54 | Electrochemical pH-swing CO2 capture with quinones | Jin et al., *Energy & Environmental Science* 13 (2020) | Minimum work and capture per cycle | S1+S10 | T3 | P3 |
 

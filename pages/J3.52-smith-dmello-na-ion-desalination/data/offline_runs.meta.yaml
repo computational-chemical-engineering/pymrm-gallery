@@ -1,0 +1,48 @@
+dataset_id: offline-runs
+title: "First discharge of the cell for the studies that are too long for the page run, by the page's own model.py"
+status: complete
+source:
+  authors: ["Smith, K. C.", "Dmello, R."]
+  year: 2016
+  title: "Na-Ion Desalination (NID) Enabled by Na-Blocking Membranes and Symmetric Na-Intercalation: Porous-Electrode Modeling"
+  container: "Journal of The Electrochemical Society 163(3), A530-A539"
+  doi: 10.1149/2.0761603jes
+  access: "Computed from the paper's corrected equations with this page's model.py; not read from the paper."
+  licence: "computed values (no text, figure or page image reproduced)"
+acquisition:
+  method: computed offline with model.py of this page (pymrm 3.4.1)
+  resolution: "8 significant digits"
+  operator: >
+    Claude Sonnet 5.6 (assisted): DesalinationCell(material, phi_eq, Case(i=i_A_m2, w=w_m), k_factor, V_cut=V_cut_V,
+    nx=nx, ny=ny, defects={"membrane_salt": membrane_salt}).cycle(dt_max=dt_max_s), one run per row; plateau_factor 8 is
+    ocp(points, slope=8); kappa is the bulk conductivity of model.kappa_0 replaced for that run: "constant" holds it at
+    1.6 / 0.4**1.5 S/m at every salt concentration, "0.5" and "2" multiply it by that number, "page" leaves it. The driver
+    script is kept outside the repository.
+  date: 2026-12-24
+  estimated_error: "that of the grid in columns nx, ny with steps up to dt_max_s"
+conditions: "700 mol/m3 influent, 50 % water recovery, electrodes 20 mm long, first cycle; current and thickness in the columns."
+notes: >
+  Studies: thin (NTP, 0.5 mm electrodes), ny16 and ny64 (cells along the flow), fig5 (the other current densities of Fig. 5d,
+  largest time step 120 s times 51 A/m2 over the current), cutoff (potential plateau and cut-off voltage changed one at a time),
+  inputs (the two inputs that the paper does not print). NTP with 0.5 mm electrodes at k_factor 1000 stops with "no
+  convergence" at t = 5374 s and has no row.
+columns:
+  - {name: study, unit: "-", description: "which study the run belongs to"}
+  - {name: cell, unit: "-", description: "electrode material"}
+  - {name: k_factor, unit: "-", description: "factor on the rate constant"}
+  - {name: i_A_m2, unit: A/m2, description: "applied current density"}
+  - {name: w_m, unit: m, description: "electrode thickness"}
+  - {name: nx, unit: "-", description: "cells from collector to membrane, per electrode"}
+  - {name: ny, unit: "-", description: "cells along the flow"}
+  - {name: V_cut_V, unit: V, description: "cut-off voltage"}
+  - {name: plateau_factor, unit: "-", description: "factor on the mean slope of the potential plateau"}
+  - {name: kappa, unit: "-", description: "conductivity law, see operator"}
+  - {name: membrane_salt, unit: "-", description: "factor on the salt flux at the membrane"}
+  - {name: dt_max_s, unit: s, description: "largest time step"}
+  - {name: energy_kWh_m3, unit: kWh/m3, description: "energy of the first discharge per volume of desalinated water"}
+  - {name: reaction, unit: kWh/m3, description: "part lost in the reaction overpotential"}
+  - {name: ohmic, unit: kWh/m3, description: "part lost in ohmic drop"}
+  - {name: membrane, unit: kWh/m3, description: "part that crosses the membrane potential"}
+  - {name: concentration, unit: kWh/m3, description: "part from the salt gradients in the electrodes"}
+  - {name: removal, unit: "-", description: "salt removal of the discharge"}
+  - {name: gather, unit: "-", description: "maximum over mean of the membrane current along the channel, time mean"}

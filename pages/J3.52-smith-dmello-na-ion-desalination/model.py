@@ -236,20 +236,24 @@ class DesalinationCell:
         Cut-off voltage; the material's by default.
     nx, ny : int
         Cells per electrode across and along the flow.
-    membrane_salt : float
-        1: the salt flux t+ i_m/F at the membrane; 0 leaves it out (a defect for the break table).
-    central : bool
-        Central instead of upwind convection.
-    jac_factor : float
-        Multiplies the derivative of the reaction to x_Na in the Jacobian only (a defect for the break table).
+    defects : dict, optional
+        Changes of the model for the break table and the sensitivity runs. ``membrane_salt``: factor on the salt
+        flux t+ i_m/F at the membrane (1 by default, 0 leaves it out). ``central``: central instead of upwind
+        convection. ``jac_factor``: multiplies the derivative of the reaction to x_Na in the Jacobian only.
+
+    Notes
+    -----
+    Very fast reactions can stop the time stepping with "no convergence". Seen for NTP at ``k_factor`` = 1000:
+    with 0.5 mm electrodes, and with 5 x 128 cells on 1 mm electrodes.
     """
 
     def __init__(self, material, phi_eq, case=Case(), k_factor=1.0, V_cut=None, nx=5, ny=32,
-                 membrane_salt=1.0, central=False, jac_factor=1.0):
+                 defects=None):
+        opts = {"membrane_salt": 1.0, "central": False, "jac_factor": 1.0, **(defects or {})}
         self.m, self.case, self.k_factor, self.nx, self.ny = material, case, k_factor, nx, ny
         self.phi_eq, self.dphi_eq = phi_eq, phi_eq.derivative()
         self.V_cut = material.V_cut if V_cut is None else V_cut
-        self.membrane_salt, self.central, self.jac_factor = membrane_salt, central, jac_factor
+        self.membrane_salt, self.central, self.jac_factor = opts["membrane_salt"], opts["central"], opts["jac_factor"]
         self.shape = (2, nx, ny)
         fields = {name: self.shape for name in ("c", "e", "s", "x")}
         self.layout = pymrm.BlockLayout({**fields, "im": (1, 1, ny), "V": (1, 1, 1)}, axis=None)
