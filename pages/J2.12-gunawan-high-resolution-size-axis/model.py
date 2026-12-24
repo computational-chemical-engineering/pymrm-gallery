@@ -8,6 +8,7 @@ nucleation rate as inflow. Units: sizes in um, times in s, densities in um^-3 um
 from dataclasses import dataclass, replace
 
 import numpy as np
+from scipy.integrate import quad
 from scipy.linalg import solve_banded
 from scipy.special import erf
 
@@ -126,10 +127,12 @@ def advance(f, coef, steps, scheme, fixed=(), source="after", decay=0.0, nuclei=
     source : {'after', 'old', 'before'}
         Decay and nuclei added after the transport step (p. 2741), decay taken from the density
         before the step, or both added before the step.
-    decay, nuclei : float
-        ``k/tau`` and ``k B0/h``; the nuclei go into the first cell.
-    inflow : ndarray, shape (runs,), optional
-        Density at zero size. No correction term acts on face 0, and the slope in the first cell uses
+    decay : float
+        ``k/tau``.
+    nuclei : float or ndarray, shape (steps,)
+        ``k B0/h``, constant or one value for each step; the nuclei go into the first cell.
+    inflow : ndarray, shape (runs,) or (steps, runs), optional
+        Density at zero size, constant or one row for each step. No correction term acts on face 0, and the slope in the first cell uses
         this value half a cell away in place of a zero point; the nuclei go into the first cell as
         before. ``None`` keeps the zero points of the paper.
     """
@@ -146,15 +149,18 @@ def advance(f, coef, steps, scheme, fixed=(), source="after", decay=0.0, nuclei=
         phi[:, 0] = 0.0
     if linear:                                     # constant coefficients: fold phi in once
         a, b = c - phi * el, phi * er
-    for _ in range(steps):
+    nuclei = np.broadcast_to(nuclei, steps)
+    if inflow is not None:
+        inflow = np.broadcast_to(inflow, (steps, f.shape[0]))
+    for m in range(steps):
         g = f
         if source == "before":
             g = f * (1 - decay)
-            g[:, 0] += nuclei
+            g[:, 0] += nuclei[m]
         ext[:, 2:-1] = g
         ext[:, -1] = g[:, -1]
         if inflow is not None:
-            ext[:, 1] = 2 * inflow - g[:, 0]
+            ext[:, 1] = 2 * inflow[m] - g[:, 0]
         if linear:
             flux = a * ext[:, 1:-1] + b * ext[:, 2:]
         else:
@@ -173,7 +179,7 @@ def advance(f, coef, steps, scheme, fixed=(), source="after", decay=0.0, nuclei=
         elif source == "old":
             new -= decay * f
         if source != "before":
-            new[:, 0] += nuclei
+            new[:, 0] += nuclei[m]
         f = new
     return f
 
@@ -234,13 +240,36 @@ def march_example4(runs, base=Crystallizer(), h=0.01, k=0.01, t=400.0, n=700):
 
 
 # codehealth: allow params -- physical inputs and numerical settings of one run
-def march(cr, f_start, h, k, t, scheme="hr", face="inflow", eq=10):
+def error_history(cases, base, h, k, times, n):
+    """Summed absolute error of Example 4 at several end times (centre values, decay after the step).
+
+    ``cases`` maps a label to ``(z, scheme)`` and ``times`` is increasing. Returns a dict from end time to
+    ``{label: sum over the cells}``.
+    """
+    x = (np.arange(n) + 0.5) * h
+    out = {float(t): {} for t in times}
+    for scheme in dict.fromkeys(s for _, s in cases.values()):
+        labels = [q for q, (_, s) in cases.items() if s == scheme]
+        crs = [replace(base, z=cases[q][0]) for q in labels]
+        coef = tuple(np.array(c) for c in zip(*(coefficients(10, cr.growth, cr.growth_slope, h, k, n) for cr in crs)))
+        start = np.array([cr.steady(x) for cr in crs])
+        f, done = start, 0
+        for t in times:
+            steps = int(round(t / k))
+            f = advance(f, coef, steps - done, scheme, decay=k / base.tau, nuclei=k * base.B0 / h)
+            done = steps
+            out[float(t)].update(zip(labels, np.abs(f - start).sum(axis=1)))
+    return out
+
+
+# codehealth: allow params -- physical inputs and numerical settings of one run
+def march(cr, f_start, h, k, t, scheme="hr", face="inflow", eq=10, nucleation=None):
     """March any crystallizer with a printed scheme and a stated treatment of the face at zero size.
 
     Parameters
     ----------
     cr : Crystallizer
-        Growth law, nucleation rate and residence time.
+        Growth law, nucleation rate and residence time. The growth rate at zero size must be above zero.
     f_start : array_like, shape (cells,)
         Start densities.
     h, k, t : float
@@ -255,6 +284,9 @@ def march(cr, f_start, h, k, t, scheme="hr", face="inflow", eq=10):
         ``zero points``: zero densities below zero size and ``phi`` from the scheme, as in the paper.
     eq : {10, 11}
         Printed equation.
+    nucleation : callable, optional
+        Nucleation rate as a function of time, in place of the constant ``cr.B0``. The nuclei of a step
+        use its value halfway the step, the density ``B0/G(0)`` its value at the start of the step.
     """
     f_start = np.asarray(f_start, float)
     n = f_start.size
@@ -267,9 +299,15 @@ def march(cr, f_start, h, k, t, scheme="hr", face="inflow", eq=10):
     steps = int(round(t / k))
     if steps < 1 or abs(steps * k - t) > 1e-9 * t:
         raise ValueError("t must be a whole number of time steps")
+    now, halfway = cr.B0, cr.B0
+    if nucleation is not None:
+        now = np.array([nucleation(m * k) for m in range(steps)], float)
+        halfway = np.array([nucleation((m + 0.5) * k) for m in range(steps)], float)
+        if min(now.min(), halfway.min()) < 0:
+            raise ValueError("the nucleation rate must not be negative")
     coef = tuple(c[None, :] for c in coefficients(eq, cr.growth, cr.growth_slope, h, k, n))
     return advance(f_start[None, :], coef, steps, scheme, [(0, 0, 0.0)] if face == "closed" else [], "after",
-                   k / cr.tau, k * cr.B0 / h, np.array([cr.B0 / cr.G0]) if face == "inflow" else None)[0]
+                   k / cr.tau, k * halfway / h, np.reshape(now / cr.G0, (-1, 1)) if face == "inflow" else None)[0]
 
 
 # --------------------------------------------------------------------------------------------------
@@ -315,8 +353,10 @@ LAWS = {  # growth rate, its slope, and the start size of a crystal that has siz
 
 # codehealth: allow params -- physical inputs and numerical settings of one run
 def smooth_seed(n, eq=10, scheme="lw", law="linear", nu_max=0.9, term=0.0, at="mean", L_max=3.0, t=0.5,
-                mean=1.0, sd=0.15):
+                mean=1.0, sd=0.15, k=None):
     """Error for a Gaussian seed under size-dependent growth, against the characteristics (dimensionless).
+
+    ``nu_max`` is the largest Courant number; a time step ``k``, when given, takes its place.
 
     Returns
     -------
@@ -325,7 +365,7 @@ def smooth_seed(n, eq=10, scheme="lw", law="linear", nu_max=0.9, term=0.0, at="m
     """
     growth, slope, foot = LAWS[law]
     h = L_max / n
-    steps = int(round(t * growth(L_max) / (nu_max * h)))
+    steps = int(round(t * growth(L_max) / (nu_max * h) if k is None else t / k))
     k = t / steps
     L_f = np.arange(n + 1) * h
 
@@ -335,11 +375,11 @@ def smooth_seed(n, eq=10, scheme="lw", law="linear", nu_max=0.9, term=0.0, at="m
     if at == "mean":
         x = L_f[1:] - h / 2
         exact = lambda s: np.diff(number_below(L_f, s)) / h  # noqa: E731
-    elif at == "right":                            # f_n read as the density at n h
-        x, d = L_f[1:], 1e-5
+    elif at in ("right", "centre"):                # f_n read as the density at n h, or at the cell centre
+        x, d = L_f[1:] - (h / 2 if at == "centre" else 0), 1e-5
         exact = lambda s: (number_below(x + d, s) - number_below(x - d, s)) / (2 * d)  # noqa: E731
     else:
-        raise ValueError("at is 'mean' or 'right'")
+        raise ValueError("at is 'mean', 'right' or 'centre'")
     coef = tuple(c[None, :] for c in coefficients(eq, growth, slope, h, k, n, term))
     e = advance(exact(0.0)[None, :], coef, steps, scheme)[0] - exact(t)
     return np.abs(e).sum() * h, (e * x).sum() * h, k
@@ -412,9 +452,13 @@ class SizeBalance:
         Density at zero size over ``B0/G0``; 1 is the nucleation rate as inflow.
     first_cell : float
         Share of the nucleation rate put into the first cell as a source (0 with ``inflow=1``).
+    distance : float
+        Distance from the boundary value to the first cell centre, in cells, for the slope that the
+        limiter reads. pymrm's rule is 0.5; 1 is a value one full cell away.
     """
 
-    def __init__(self, cr=Crystallizer(), h=0.01, L_max=6.0, scheme=vanleer, inflow=1.0, first_cell=0.0):
+    def __init__(self, cr=Crystallizer(), h=0.01, L_max=6.0, scheme=vanleer, inflow=1.0, first_cell=0.0,
+                 distance=0.5):
         n = int(round(L_max / h))
         self.cr, self.h = cr, L_max / n
         self.L_f = np.linspace(0.0, L_max, n + 1)
@@ -427,7 +471,9 @@ class SizeBalance:
         # left end, L = 0:      G f = B0, that is f/(B0/G0) = inflow (a value, so the normal plays no part)
         # right end, L = L_max: crystals leave the axis with the density of the last cell
         bc = ({"a": 0, "b": 1, "d": inflow}, {"outflow": True})
-        self.flux = ConvFluxTVD(shape, self.L_f, bc=bc, tvd_limiter=scheme, axis=0)
+        faces = self.L_f.copy()
+        faces[0] = (0.5 - distance) * self.h
+        self.flux = ConvFluxTVD(shape, faces, self.L_c, bc=bc, tvd_limiter=scheme, axis=0)
         self.div = construct_div(shape, self.L_f, nu=0, axis=0)     # nu = 0: size is a Cartesian axis
         from scipy.sparse import eye_array
         self.eye = eye_array(n, format="csc")
@@ -455,13 +501,29 @@ class SizeBalance:
 # --------------------------------------------------------------------------------------------------
 # the check for a reader's own code
 # --------------------------------------------------------------------------------------------------
+def _expected_number(n0, t, rate, tau, k):
+    """Number of crystals after ``t`` from ``dN/dt = rate(t) - N/tau``, exact or in steps ``k``."""
+    if k is None:
+        kept = np.exp(-t / tau)
+        born = quad(lambda s: rate(s) * np.exp(-(t - s) / tau), 0, t, limit=500, epsabs=0, epsrel=1e-10)[0]
+        return n0 * kept + born
+    steps = int(round(t / k))
+    if not 0 < k < tau or steps < 1 or abs(steps * k - t) > 1e-9 * t:
+        raise ValueError("needs 0 < k < tau and t a whole number of time steps")
+    n = n0
+    for m in range(steps):
+        n = n * (1 - k / tau) + k * rate((m + 0.5) * k)
+    return n
+
+
 # codehealth: allow params -- physical inputs and numerical settings of one run
-def number_balance(f_end, f_start, h, t, nucleation, tau=np.inf, tail=1e-6):
+def number_balance(f_end, f_start, h, t, nucleation, tau=np.inf, k=None, tail=1e-6, missing=0.01):
     """Number of crystals in a run over the number that nucleation and outflow allow.
 
-    For a constant nucleation rate and a well-mixed outflow, growth moves crystals but makes none, so
-    ``dN/dt = B0 - N/tau`` whatever the growth law. A result away from 1 means crystals entered or left
-    through a face. A result of 1 does not show that the distribution is accurate.
+    With a well-mixed outflow, growth moves crystals but makes none, so ``dN/dt = B0 - N/tau`` whatever
+    the growth law. A result away from 1 means crystals entered or left through a face, or, without
+    ``k``, that the time step is not small against ``tau`` (1.03 at ``k/tau = 0.1``, for one residence
+    time from an empty vessel). A result of 1 does not show that the distribution is accurate.
 
     Parameters
     ----------
@@ -469,26 +531,33 @@ def number_balance(f_end, f_start, h, t, nucleation, tau=np.inf, tail=1e-6):
         Densities in cells of width ``h`` at the end and at the start.
     h, t : float
         Cell width and elapsed time.
-    nucleation : float
-        Nucleation rate, crystals per volume and time.
+    nucleation : float or callable
+        Nucleation rate, crystals per volume and time: a constant or a function of time.
     tau : float
         Residence time; infinite for a batch.
+    k : float, optional
+        Time step of the run. When given, the expected number is computed with the same steps as
+        :func:`march` (decay ``1 - k/tau`` per step), and a run without a leak returns 1 to round-off.
     tail : float
         Largest density allowed in the last cell over the largest density. Above it crystals may have
         left the axis at the large end, and the function raises.
+    missing : float
+        Share of the expected crystals that may be missing. Above it the function raises, as for a seed
+        that has left the axis. Crystals that left and are fewer than this share are not reported.
     """
     f_end, f_start = np.asarray(f_end, float), np.asarray(f_start, float)
     if f_end.ndim != 1 or f_end.shape != f_start.shape:
         raise ValueError("f_end and f_start must be densities on the same cells")
-    if not (h > 0 and t > 0 and tau > 0 and nucleation >= 0):
-        raise ValueError("needs h > 0, t > 0, tau > 0 and nucleation >= 0")
+    rate = nucleation if callable(nucleation) else lambda s: float(nucleation)
+    if not (h > 0 and t > 0 and tau > 0 and rate(0.0) >= 0):
+        raise ValueError("needs h > 0, t > 0, tau > 0 and a nucleation rate that is not negative")
     if abs(f_end[-1]) > tail * np.abs(f_end).max():
         raise ValueError("crystals reach the end of the size axis: extend it, or add their outflow to the balance")
-    n0 = f_start.sum() * h
-    if np.isinf(tau):
-        expected = n0 + nucleation * t
-    else:
-        expected = nucleation * tau + (n0 - nucleation * tau) * np.exp(-t / tau)
+    expected = _expected_number(f_start.sum() * h, t, rate, tau, k)
     if not expected > 0:
         raise ValueError("no crystals are expected: nothing to compare with")
-    return f_end.sum() * h / expected
+    ratio = f_end.sum() * h / expected
+    if ratio < 1 - missing:
+        raise ValueError(f"only {ratio:.3f} of the expected crystals are on the size axis: some left at the large end or "
+                         "through another face, or the time step is not small against tau (then give k)")
+    return ratio

@@ -58,6 +58,41 @@ def test_number_balance_sees_the_open_face():
         M.SizeBalance(cr, h=0.5, L_max=20.0)
 
 
+def test_number_balance_with_the_time_step():
+    """A coarse time step moves the balance of a closed run; with ``k`` given it is 1 to round-off."""
+    cr = M.Crystallizer(G0=0.01, B0=1.0, tau=100.0, gamma=1.0, z=0.0)
+    f0 = np.zeros(2000)
+    f = M.march(cr, f0, 0.2, 10.0, 100.0, "lw", "closed")
+    assert abs(M.number_balance(f, f0, 0.2, 100.0, 1.0, 100.0) - 1.030) < 1e-3
+    assert abs(M.number_balance(f, f0, 0.2, 100.0, 1.0, 100.0, k=10.0) - 1) < 1e-12
+
+
+def test_number_balance_raises_when_the_seed_has_left():
+    """A seed grown past the end of the axis, with nucleation behind it."""
+    cr = M.Crystallizer(G0=0.02, B0=1.0, tau=np.inf, gamma=0.05, z=0.0)
+    x = (np.arange(300) + 0.5) * 0.1
+    f0 = 300 * np.exp(-(x - 24) ** 2 / 0.5)
+    f = M.march(cr, f0, 0.1, 1.0, 600.0)
+    with pytest.raises(ValueError, match="expected crystals"):
+        M.number_balance(f, f0, 0.1, 600.0, 1.0)
+
+
+def test_changing_nucleation_rate_and_zero_growth():
+    """A rate that is a function of time closes the balance, a constant function changes nothing, and G(0) = 0 raises."""
+    cr = M.Crystallizer(G0=0.05, B0=2.0, tau=300.0, gamma=0.02, z=0.4)
+    f0 = np.zeros(400)
+
+    def rate(s):
+        return 2.0 * (1 + 0.9 * np.sin(2 * np.pi * s / 50))
+
+    f = M.march(cr, f0, 0.5, 0.5, 300.0, nucleation=rate)
+    assert abs(M.number_balance(f, f0, 0.5, 300.0, rate, 300.0, k=0.5) - 1) < 1e-10
+    assert abs(M.number_balance(f, f0, 0.5, 300.0, rate, 300.0) - 1) < 2e-3
+    assert np.array_equal(M.march(cr, f0, 0.5, 0.5, 300.0), M.march(cr, f0, 0.5, 0.5, 300.0, nucleation=lambda s: 2.0))
+    with pytest.raises(ValueError, match="G0 > 0"):
+        M.Crystallizer(G0=0.0)
+
+
 def test_stored_claim():
     """A stored claim: the steady ratio at h = 0.01 um."""
     assert abs(M.unlimited_steady(M.Crystallizer(), 0.00168, 0.01)[0] / load_claims(PAGE)["c3_ratio_h001"] - 1) < 1e-6

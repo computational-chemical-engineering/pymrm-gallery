@@ -26,18 +26,21 @@
 #
 # **Catalog ID:** `J2.12` · **Structures:** `S11`, `S5` · **Tier:** T1
 #
-# A crystallizer model must carry a crystal size distribution through size space without smearing it, and numerical schemes for this are ranked by their error on test problems. For a steady crystallizer Table 9 of Gunawan, Fusman and Braatz (2004) gives their high-resolution scheme an average error over 200 times smaller than the classical Lax-Wendroff scheme. **Rebuilt from the printed equations, that factor comes from one cell face: with the zero density that the paper sets below zero size, the correction term of Lax-Wendroff becomes an inflow of crystals at zero size, and the limiter of the high-resolution scheme switches this term off there.** Switched off at that one face, the Lax-Wendroff error falls from 9.2e-10 to 3.7e-13; left on there in the high-resolution scheme, that error rises from 4.0e-12 to 8.7e-10. So on this smooth distribution (Example 4, Courant number 0.0017) the table shows how each scheme treats the jump at zero size and not how accurate it is at larger sizes; for sharp seeds the limiter is needed, as the paper says.
+# A crystallizer model must carry the crystal size distribution along a size axis without smearing it, and numerical schemes for this are compared by their error on test problems. For a steady crystallizer, Table 9 of Gunawan, Fusman and Braatz (2004) gives their high-resolution scheme an error over 200 times smaller than that of the classical Lax-Wendroff scheme. **Rebuilt from the printed equations, that factor comes from one place, the face at zero size: with the zero density that the paper sets below zero size, the correction term of Lax-Wendroff lets extra crystals in there, almost as many as nucleation supplies, and the high-resolution scheme switches this term off.** With the term off at that face only, the summed error of Lax-Wendroff falls from 92 % of the crystals to 0.04 %; with it on there, that of the high-resolution scheme rises from 0.4 % to 87 %. So for this smooth distribution the gap between these two entries shows how each scheme treats the jump at zero size, not how accurately it carries crystals at larger sizes; for sharp distributions the high-resolution scheme is the more accurate one, as the paper shows.
 #
-# The number of cells (2000) and the densities at cell centres are not printed. They are deduced: with them all six
+# **Conditions.** This is Example 4 of the paper, 400 s after a start at the exact steady state, with a Courant number of 0.0017 at zero size. The percentages
+# hold for both growth laws of the example. The number of cells (2000) and the densities at cell centres are not printed. They are deduced: with them all six
 # entries of the table return within one unit of the last printed digit (1997 to 2002 cells do so as well).
+# In the unit of the table, µm⁻³ µm⁻¹, the four errors are 9.2e-10, 3.7e-13, 4.0e-12 and 8.7e-10 for growth that does not depend on size.
+# The upwind entry does not depend on this face; its error is numerical diffusion, as the paper says (p. 2747).
 #
 # **Terms.** The size axis is cut into *cells*; a *face* is the border between two cells, and crystals grow through it.
 # The *upwind* scheme carries the density of the cell that the crystals leave, which smears the distribution.
 # *Lax-Wendroff* adds a *correction term* (the paper says antidiffusion term), proportional to the density difference across the
 # face, which removes most of the smearing. A *limiter* reduces that term where the distribution is not smooth; the
 # paper calls the result *high-resolution*. The *Courant number* is the part of a cell that a crystal grows in one time step.
-# The errors in the opening are averages over the cells of the absolute density error, in µm⁻³ µm⁻¹, for growth that does not
-# depend on size; the density itself is about 1.2e-7 at zero size.
+# The *summed error* is the absolute density error times the cell width, summed over the cells; the opening divides it by the number of crystals at the
+# exact steady state, $B_0\tau$. The table prints the average of the absolute error over the cells instead.
 
 # %%
 # Bootstrap: the pymrm this page was checked with, and the gallery files it was
@@ -106,10 +109,10 @@ def say(text, **v):
 # the paper writes that the high-resolution algorithms "were an order of magnitude more accurate than the upwind and two-orders of magnitude more
 # accurate than the Lax-Wendroff" (p. 2747).
 #
-# The paper also gives a cause. It attributes the small crystals that Lax-Wendroff produces to numerical dispersion associated with the
-# antidiffusion term (p. 2744 for Example 2, p. 2747 for Example 4). For Example 1 it names the boundary condition at zero size, which "is numerically
-# equivalent to having a discontinuity at zero size" (p. 2743). This page adds at which face the term acts in Example 4,
-# and how large its effect is.
+# The paper also gives a cause. For Example 2 it attributes the small crystals of Lax-Wendroff to "numerical dispersion associated with the
+# antidiffusion term" (p. 2744), which is the correction term of this page, and for Example 4 to "numerical dispersion" (p. 2747). For Example 1 it names the
+# boundary condition at zero size, which "is numerically equivalent to having a discontinuity at zero size", and "the propagation of the
+# boundary condition error" (p. 2743). This page adds at which face the term acts in Example 4, and how large its effect is.
 
 # %% [markdown]
 # ## The published model
@@ -132,7 +135,7 @@ def say(text, **v):
 # growth rate at the cell centres.
 #
 # **At zero size (p. 2741)** the paper uses "fictitious points" at $-h$ and $-2h$ "that have population densities of zero at all times", so
-# $f_0 = f_{-1} = 0$. The source is added after each transport step (p. 2741).
+# $f_0 = f_{-1} = 0$ (we take the paper's value "at zero size" as the first cell, from 0 to $h$). The source is added after each transport step (p. 2741).
 #
 # **What this does on the face at zero size** (worked out here; the paper does not say it). That face carries
 #
@@ -161,12 +164,13 @@ def say(text, **v):
 # - **Number of cells $N$ (not printed).** The average divides by it. One value has to return six entries.
 # - **What $f_n$ is.** Eq. 3 defines it as a cell mean. Table 9 returns with the density at the cell centre.
 # - **Where the nuclei go:** into the first cell. **The decay** uses the density after or before the transport step; both are scored.
-# - **The time of the errors** in Table 9 is not stated; the figures show 400 s, which is used.
+# - **The time of the errors** in Table 9 is not stated; the figures show 400 s, which is used. The entries support it (scored below).
 # - Of the size axis 7 µm is computed. Beyond it the density is negligible: the code stops if the last cell carries more than 1e-10 of
 #   the summed error.
 # - The order study and the box seed are test problems of this page (CHOSEN).
 #
-# The thresholds of the claims were set by the plan of this page with the results of trial runs known. One rule (the share in Table 4) was
+# The thresholds of the claims were set with the results of trial runs known: most by the plan of this page and its check, those for the second face
+# (`c2_second`), for the advice (`ru_`), for Fig. 15 (`c19_`), for the opening (`op_`) and for the small time step (`c10_small`) during the build. One rule (the share in Table 4) was
 # reset before the build, when a check of the plan found a fault in the integration.
 
 # %%
@@ -185,14 +189,14 @@ print(f"\nCourant number at zero size {BASE.G0 * K / H:.5f}; decay length G0 tau
 # ## The data
 #
 # - **Tables 5, 8 and 9**, copied from the page images. Table 9 is the target.
-# - **Figs. 3a and 7**, DIGITISED curves of the paper's Example 2. They are used for one comparison each, and neither the opening nor the
+# - **Figs. 3a, 7 and 15**, DIGITISED curves of the paper's Examples 2 and 5. They are used for one comparison each, and neither the opening nor the
 #   rebuilt table rests on them.
 # - **Check values**: numbers computed by a separate script that shares no code with this page.
 
 # %%
 FIG = {n: load_data(f"gunawan-2004-{n}.csv", page=PAGE).sort_values("length_um")
-       for n in ("fig3a-exact", "fig3a-lax-wendroff", "fig7-exact", "fig7-lw-h0.1", "fig7-lw-h1")}
-for n in ("gunawan-2004-table9.csv", "gunawan-2004-table5.csv", "gunawan-2004-fig3a-lax-wendroff.csv", "gunawan-2004-fig7-lw-h0.1.csv"):
+       for n in ("fig3a-exact", "fig3a-lax-wendroff", "fig7-exact", "fig7-lw-h0.1", "fig7-lw-h1", "fig15-lax-wendroff")}
+for n in ("gunawan-2004-table9.csv", "gunawan-2004-table5.csv", "gunawan-2004-fig3a-lax-wendroff.csv", "gunawan-2004-fig7-lw-h0.1.csv", "gunawan-2004-fig15-lax-wendroff.csv"):
     print(cite_data(load_meta(n, page=PAGE)))
 print("\nTable 9 as printed\n" + T9.to_string())
 
@@ -232,9 +236,11 @@ def runs_for(z):
     for _, src, at in READINGS:
         out += [R(z, s, source=src, at=at) for s in ("hr", "up", "lw")]
         out += [R(z, "lw", 0.0, source=src, at=at), R(z, "hr", 1.0, source=src, at=at)]
+        if at in ("centre", "mean"):
+            out += [R(z, "hr", phi1=1.0, source=src, at=at)]
     out += [R(z, s, eq=11) for s in ("hr", "up", "lw")] + [R(z, s, eq=11, source="old") for s in ("hr", "up", "lw")]
     out += [R(z, s, source=src) for s in ("minmod", "mc") for src in ("after", "old")]
-    out += [R(z, "hr", 0.01), R(z, "lw", 0.01), R(z, "hr", phi1=1.0), R(z, "hr", inflow=True)]
+    out += [R(z, "hr", 0.01), R(z, "lw", 0.01), R(z, "hr", inflow=True)]
     out += [R(z, "hr", term=q) for q in (1.0, 1000.0) if z]
     return out
 
@@ -247,6 +253,11 @@ TIMES["marches of Example 4"] = time.time() - _s
 def err(law, scheme, phi0=None, n_avg=N_AVG, **kw):
     """Average absolute error as in Table 9."""
     return D[R(LAW[law], scheme, phi0, **kw)]["sum"] / n_avg
+
+
+def share(law, scheme, phi0=None, **kw):
+    """Summed absolute error times the cell width, over the number of crystals at the exact steady state."""
+    return D[R(LAW[law], scheme, phi0, **kw)]["sum"] * H / (BASE.B0 * BASE.tau)
 
 
 print(f"{len(D)} runs of {round(T_END / K)} steps on {N_CELL} cells")
@@ -337,8 +348,25 @@ def cell_window(units=1, **kw):
     return [n for n in range(300, 20001) if table9(n, units, **kw)["count"] == 6]
 
 
-print("average absolute error; printed values first; the last two columns are not in the paper")
-print(f"{'reading':<40}" + "".join(f"{law + ' ' + s:>11}" for law in LAW for s in ("HR", "UP", "LW", "LW closed", "HR open")) + "   within 1 unit")
+def times_that_fit(errors, units=1):
+    """End times for which some number of cells from 300 to 20000 returns all six entries."""
+    counts = np.arange(300, 20001)
+    ok = {}
+    for t, e in errors.items():
+        fit = np.ones(counts.size, bool)
+        for (law, s), total in e.items():
+            fit &= np.abs(total / counts / UNIT[s] - round(PRINT[law, s] / UNIT[s])) < units + 0.5
+        if fit.any():
+            ok[t] = counts[fit]
+    return ok
+
+
+_s = time.time()
+HISTORY = M.error_history({(law, s): (z, s) for law, z in LAW.items() for s in NAMES}, BASE, H, K, np.arange(10.0, 1001.0, 10.0), N_CELL)
+TIMES["errors to 1000 s"] = time.time() - _s
+FIT_T = times_that_fit(HISTORY)
+print("average absolute error; printed values first; the last two columns of each law (face closed, face open) are not in the paper")
+print(f"{'reading':<40}" + "".join(f"{law + ' ' + s:>11}" for law in LAW for s in ("HR", "UP", "LW", "LW cl.", "HR op.")) + "   within 1 unit")
 print(f"{'printed (Table 9)':<40}" + "".join(f"{PRINT[law, s]:11.3g}" if s in NAMES else f"{'-':>11}" for law in LAW for s in ("hr", "up", "lw", "a", "b")))
 for lab, src, at in READINGS:
     kw = dict(source=src, at=at)
@@ -357,7 +385,9 @@ C1_COUNT = {src: table9(source=src) for src in ("after", "old")}
 say("With densities at the cell centres and $N = 2000$, <<a:d>> of 6 entries return within one unit of the last printed digit when the decay follows the step, and "
     "<<b:d>> of 6 when it uses the old density. Of all $N$ from 300 to 20 000, those that return all six are <<lo:d>> to <<hi:d>>, for both readings. "
     "2000 is the round number in this window. With cell means (Eq. 3) the high-resolution entries are <<m1:.1f>> % and <<m2:.1f>> % too low, and <<k:d>> values of $N$ "
-    "return all six, also when two units are allowed (<<k2:d>>). So the table is rebuilt for one reading of the density, and the results below that go into the opening are given for the other readings too.",
+    "return all six, also when two units are allowed (<<k2:d>>). So the table is rebuilt for one reading of the density; the factors and ratios that follow are given for the other readings too. "
+    "The end time is supported in the same way: of the times 10, 20, ... 1000 s only <<t0:.0f>> to <<t1:.0f>> s return all six entries for some $N$ from 300 to 20 000 (decay after the step).",
+    t0=min(FIT_T), t1=max(FIT_T),
     a=C1_COUNT["after"]["count"], b=C1_COUNT["old"]["count"], lo=BOTH[0], hi=BOTH[-1],
     m1=-100 * (err("indep", "hr", at="mean") / PRINT["indep", "hr"] - 1), m2=-100 * (err("dep", "hr", at="mean") / PRINT["dep", "hr"] - 1),
     k=WIN_MEAN[1], k2=WIN_MEAN[2])
@@ -375,11 +405,14 @@ def swap(law, open_=1.0, closed=0.0, **kw):
 
 
 SW = {law: swap(law) for law in LAW}
-print("average absolute error      face at zero size closed      open        open/closed")
+SHARE = {law: {"lw open": share(law, "lw"), "lw closed": share(law, "lw", 0.0), "hr open": share(law, "hr", 1.0), "hr closed": share(law, "hr")} for law in LAW}
+print("face at zero size:         average absolute error              summed error, % of the crystals")
+print("                           closed        open   open/closed        closed        open")
 for law in LAW:
     for s in ("hr", "lw"):
         a, b = SW[law][f"{s} closed"], SW[law][f"{s} open"]
-        print(f"  {law:<6} {NAMES[s]:<14}          {a:10.3g}       {b:10.3g}      {b / a:8.0f}" + ("    <- printed: closed" if s == "hr" else "    <- printed: open"))
+        print(f"  {law:<6} {NAMES[s]:<14}{a:10.3g}  {b:10.3g}      {b / a:8.0f}    {100 * SHARE[law][f'{s} closed']:10.3f}  {100 * SHARE[law][f'{s} open']:10.2f}"
+              + ("    <- printed: closed" if s == "hr" else "    <- printed: open"))
 
 fig, ax = plt.subplots(1, 2, figsize=(10.4, 4.1), gridspec_kw={"width_ratios": [1.7, 1]})
 _st = [("lw open", "C3", "-", 2.2), ("hr open", "C0", "--", 2.2), ("lw closed", "C3", ":", 2.6), ("hr closed", "C0", "-.", 1.6)]
@@ -394,10 +427,11 @@ ax[0].annotate("growth in 400 s", (BASE.G0 * T_END, 0.7), xytext=(4, 0), textcoo
 ax[0].set(xlim=(0, 1.0), ylim=(0, None), xlabel="crystal size (µm)", ylabel="density (10⁻⁷ µm⁻³ µm⁻¹)", title="Density near zero size after 400 s")
 ax[0].legend(fontsize=8)
 for i, (key, col, ls, lw) in enumerate(_st):
-    ax[1].plot(SW["indep"][key], 3 - i, "o" if "open" in key else "s", color=col, ms=9)
-    ax[1].annotate(f"{SW['indep'][key]:.1e}", (SW["indep"][key], 3 - i), xytext=(0, 9), textcoords="offset points", ha="center", fontsize=8)
+    _v = 100 * SHARE["indep"][key]
+    ax[1].plot(_v, 3 - i, "o" if "open" in key else "s", color=col, ms=9)
+    ax[1].annotate(f"{_v:.2g} %", (_v, 3 - i), xytext=(0, 9), textcoords="offset points", ha="center", fontsize=8)
 ax[1].set_yticks([3, 2, 1, 0], [f"{_lab[k[:2]]}\nface {k[3:]}" for k, *_ in _st], fontsize=8)
-ax[1].set(xscale="log", xlim=(8e-14, 6e-9), ylim=(-0.5, 3.6), xlabel="average absolute error (µm⁻³ µm⁻¹)", title="Opening the face raises both errors")
+ax[1].set(xscale="log", xlim=(8e-3, 6e2), ylim=(-0.5, 3.6), xlabel="summed error (% of the crystals)", title="Opening the face raises both errors")
 fig.tight_layout()
 plt.show()
 
@@ -405,9 +439,21 @@ plt.show()
 READ_C2 = [dict(source=src, at=at) for _, src, at in READINGS[:5]]      # the five readings that keep the size of the entries
 
 
-def second_face(law, phi1=1.0):
+def second_face(law, phi1=1.0, **kw):
     """High-resolution error with ``phi1`` on the face between cells 1 and 2, over the closed Lax-Wendroff error."""
-    return err(law, "hr", phi1=phi1) / err(law, "lw", 0.0)
+    return err(law, "hr", phi1=phi1, **kw) / err(law, "lw", 0.0, **kw)
+
+
+def extra_inflow(law, phi0=1.0):
+    """Crystals that the correction term lets in at zero size at 400 s, over the nucleation rate."""
+    nu = BASE.G0 * K / H
+    f1 = D[R(LAW[law], "lw", None if phi0 == 1.0 else phi0)]["f"][0]
+    return 0.5 * (1 - nu) * phi0 * BASE.G0 * f1 / BASE.B0
+
+
+def upwind_with_inflow(law, scheme=upwind):
+    """Error of the steady pymrm balance with nucleation as the inflow, over the upwind march of Table 9."""
+    return steady_error(law, scheme) / err(law, "up")
 
 
 def swap_ratios(open_=1.0, readings=({},)):
@@ -420,14 +466,20 @@ C2B, C2B_ALL = swap_ratios(), swap_ratios(readings=READ_C2)
 RATIO_ALL = min(err(law, "hr", **kw) / err(law, "lw", 0.0, **kw) for law in LAW for kw in READ_C2)
 say("**The large error follows the face, not the scheme.** Opening the face multiplies the error by <<a:.0f>> and <<b:.0f>> (high-resolution, growth independent of and dependent on size) and by "
     "<<c:.0f>> and <<d:.0f>> (Lax-Wendroff). Over the first five readings in the table above the smallest of these factors is <<m:.0f>>. "
-    "The three limiters tried here (van Leer, minmod, MC) all give $\\phi_0 = 0$ for $\\theta_0 = 0$, so all three close the face.",
+    "The three limiters tried here (van Leer, minmod, MC) all give $\\phi_0 = 0$ for $\\theta_0 = 0$, so all three close the face. "
+    "Through the open face Lax-Wendroff takes in, at 400 s, <<x:.2f>> and <<y:.2f>> times the nucleation rate on top of the nuclei.",
+    x=extra_inflow("indep"), y=extra_inflow("dep"),
     a=C2B["indep", "hr"], b=C2B["dep", "hr"], c=C2B["indep", "lw"], d=C2B["dep", "lw"], m=min(C2B_ALL.values()))
+SECOND = {(i, law): second_face(law, **kw) for i, kw in enumerate(READ_C2) for law in LAW}
+say("**The upwind entry is different.** It is smearing (numerical diffusion, p. 2747), and the face at zero size plays no part in it: upwind has no correction term, and a steady "
+    "upwind balance with nucleation as the inflow (below) has <<a:.3f>> and <<b:.3f>> times the error of the march.", a=upwind_with_inflow("indep"), b=upwind_with_inflow("dep"))
 say("**This is no ranking the other way round.** With the face closed the Lax-Wendroff error is <<a:.1f>> and <<b:.1f>> times smaller than the high-resolution entry (<<r:.1f>> at the least over the five readings), but "
-    "that is a boundary effect too. In the first cell the density jumps up from the zero point and then falls, so $\\theta_1 < 0$ and the limiter also sets $\\phi_1 = 0$ on the "
-    "next face. With $\\phi_1 = 1$ on that next face only (the face at zero size stays closed), the high-resolution error is <<c:.3g>> and <<d:.3g>>, "
-    "<<e:.2f>> and <<f:.2f>> times the closed Lax-Wendroff error. On this distribution the two schemes are then equally accurate.",
-    a=1 / (SW["indep"]["lw closed"] / SW["indep"]["hr closed"]), b=SW["dep"]["hr closed"] / SW["dep"]["lw closed"], r=RATIO_ALL,
-    c=err("indep", "hr", phi1=1.0), d=err("dep", "hr", phi1=1.0), e=second_face("indep"), f=second_face("dep"))
+    "that comes from the next face, where the limiter also switches the correction term off: in the first cell the density jumps up from the zero point and then falls, so $\\theta_1 < 0$ and $\\phi_1 = 0$. "
+    "With the full term on that next face only ($\\phi_1 = 1$, the face at zero size still closed), the high-resolution error is <<c:.2f>> times the closed Lax-Wendroff error with the decay after the step and "
+    "<<d:.2f>> times with the old density, the two readings that rebuild Table 9 (size-independent growth). Over the five readings of what the paper does not print, and both growth laws, the ratio is <<e:.2f>> to <<f:.2f>>: the two errors "
+    "have the same size, and which one is smaller depends on the reading.",
+    a=SW["indep"]["hr closed"] / SW["indep"]["lw closed"], b=SW["dep"]["hr closed"] / SW["dep"]["lw closed"], r=RATIO_ALL,
+    c=SECOND[0, "indep"], d=SECOND[1, "indep"], e=min(SECOND.values()), f=max(SECOND.values()))
 
 
 def held(law, scheme, phi0=None):
@@ -471,9 +523,28 @@ for law in LAW:
 print("Courant number at zero size, h = 1e-4 um:   computed (indep, dep)      2/(1 + nu0)")
 for q in (1e-6, 0.1, 0.5, 0.9):
     print(f"  {q:<8g}" + " " * 34 + "  ".join(f"{M.unlimited_steady(replace(BASE, z=z), q, 1e-4)[0]:.5f}" for z in LAW.values()) + f"      {M.excess_factor(q):.5f}")
-say("A finer grid does not remove these crystals: the ratio rises at each halving, towards <<f:.3f>>. After 400 s in Example 4 it is <<n:.2f>> (size-independent growth). "
+say("A finer grid at the same Courant number does not remove these crystals: the ratio rises at each halving, towards <<f:.3f>>. After 400 s in Example 4 it is <<n:.2f>> (size-independent growth). "
     "It falls with the Courant number, and it tends to 2 towards zero Courant number, where the scheme becomes central differences in size.",
     f=M.excess_factor(NU), n=held("indep", "lw")[0])
+
+# %% [markdown]
+# **The paper's Example 5** (p. 2748) is the same crystallizer with size-dependent growth and a spike added at the start. The lower panel of its Fig. 15 draws the
+# Lax-Wendroff curve and the steady state. The page does not rebuild the spike; it reads the two lines below 0.4 µm (DIGITISED).
+
+# %%
+PIXEL15 = 10 ** (10 / 624.1)       # one pixel of the page image at 300 ppi, as a factor in density (10 decades on 624.1 pixels)
+
+
+def fig15(shift=0, phi0=1.0):
+    """Lax-Wendroff over the solid line of Fig. 15 at each reading, and the steady ratio computed here (``shift`` in pixels)."""
+    d = FIG["fig15-lax-wendroff"]
+    return (d["density_lax_wendroff"] / d["density_solid"]).to_numpy() * PIXEL15 ** shift, ladder("dep", phi0)[0][1]
+
+
+F15, F15_CALC = fig15()
+say("**The same factor is seen in the paper's Fig. 15.** Below 0.4 µm the Lax-Wendroff curve is <<a:.2f>> to <<b:.2f>> times the steady state, read at <<n:d>> places on the page image "
+    "(one pixel is <<p:.0f>> % in this ratio); the ratio computed here for the number of crystals at steady state, with size-dependent growth and the same grid, is <<c:.3f>>. The number of cells and the other readings were fixed without this figure.",
+    a=F15.min(), b=F15.max(), n=len(F15), p=100 * (PIXEL15 - 1), c=F15_CALC)
 
 # %% [markdown]
 # **The paper's own Example 2 on two grids.** Table 5 (p. 2744) prints errors for $h$ = 1 and 0.1 µm, and Fig. 7 (p. 2745) draws the Lax-Wendroff curves.
@@ -497,6 +568,14 @@ def fig7(fine="fig7-lw-h0.1", lo=1.2, hi=5.0):
     x = x[(x > lo) & (x < hi)]
     ex = curve("fig7-exact", x)
     return x, curve(fine, x) / ex, curve("fig7-lw-h1", x) / ex
+
+
+def fig7_shared(fine="fig7-lw-h0.1"):
+    """Dashes of the fine-grid curve that lie in the range of all three curves, and how many are further off than the coarse grid."""
+    lo = max(FIG[n]["length_um"].min() for n in ("fig7-exact", "fig7-lw-h0.1", "fig7-lw-h1"))
+    hi = min(FIG[n]["length_um"].max() for n in ("fig7-exact", "fig7-lw-h0.1", "fig7-lw-h1"))
+    x, a, b = fig7(fine, lo - 1e-9, hi + 1e-9)
+    return len(x), int((a > b).sum()), x.max()
 
 
 def fig7_reading_error(name="fig7-lw-h0.1", density=0.001, length=0.009):
@@ -535,9 +614,10 @@ print("Fig. 7 (DIGITISED), Lax-Wendroff over exact")
 for x_, a_, b_ in zip(*F7):
     print(f"  {x_:5.2f} um    h = 0.1: {a_:.2f}    h = 1: {b_:.2f}")
 say("For size-dependent growth a grid ten times finer lowers the printed Lax-Wendroff error by a factor <<a:.2f>> only (upwind <<b:.1f>>, high-resolution <<c:.0f>>); for size-independent growth by <<d:.1f>>. "
-    "In Fig. 7 the finer grid is even further from the exact curve at small sizes, at <<k:d>> of the <<n:d>> dashes between 1.2 and 5 µm, by at least <<m:.2f>> in this ratio. One pixel in every reading at once shifts one ratio by at most <<q:.2f>>, and the difference is at least <<w:.1f>> times the shift of the two ratios together. "
+    "In Fig. 7 the finer grid is even further from the exact curve at small sizes, at <<k:d>> of the <<n:d>> dashes between 1.2 and 5 µm, by at least <<m:.2f>> in this ratio (and at <<k1:d>> of the <<n1:d>> dashes that all three curves share, up to <<x1:.0f>> µm). One pixel in every reading at once shifts one ratio by at most <<q:.2f>>, and the difference is at least <<w:.1f>> times the shift of the two ratios together. "
     "The size-dependent errors and Fig. 7 are what an excess that the grid does not cure would give; the size-independent error falls by more, which the page does not explain. In Fig. 3a (0.5 µm) the extra small crystals between the first and the last dash that can be read make up "
     "<<s:.2f>> of the printed average error of Table 4 (<<s1:.2f>> with the tail up to 25 µm, <<s2:.2f>> with the sizes below the first dash as well), with $N = 3200$ cells as printed.",
+    n1=fig7_shared()[0], k1=fig7_shared()[1], x1=fig7_shared()[2],
     a=table5_factor("Lax-Wendroff"), b=table5_factor("Upwind"), c=table5_factor("High res."), d=table5_factor("Lax-Wendroff", "indep"),
     k=int((F7[1] > F7[2]).sum()), n=len(F7[0]), q=F7_ERR.max(), w=np.floor(10 * ((F7[1] - F7[2]) / (F7_ERR + F7_ERR1)).min()) / 10, m=np.floor(100 * (F7[1] - F7[2]).min()) / 100, s=table4_share(), s1=table4_share("tail"), s2=table4_share("all"))
 
@@ -582,10 +662,12 @@ def first_cell_gap(law, inflow=0.0, first_cell=1.0):
     return steady_error(law, inflow=inflow, first_cell=first_cell) / err(law, "hr") - 1
 
 
+FULL_CELL = {law: steady_error(law, distance=1.0) for law in LAW}
 say("With nucleation as inflow the van Leer balance is second order, and its error at $h = 0.01$ µm is <<a:.1f>> and <<b:.1f>> times smaller than the high-resolution entries. "
     "With the zero density and the nuclei in the first cell the same solver returns those entries to <<c:.2f>> % and <<d:.2f>> %. Only the treatment of zero size changed between these two, so "
-    "the high-resolution entry of Table 9 is mostly a boundary error as well. With the right inflow, central and van Leer differ by a factor <<e:.2f>> and <<f:.2f>> only; this last "
-    "factor belongs to pymrm's half-cell rule at the boundary.",
+    "the high-resolution entry of Table 9 is mostly a boundary error as well. With the right inflow, central and van Leer differ by a factor <<e:.2f>> and <<f:.2f>> only. All these "
+    "factors belong to pymrm's half-cell rule at the boundary: with the value a full cell from the first centre in the slope that the limiter reads, the van Leer error is <<g:.3g>> and <<h:.3g>>, still <<i:.1f>> and <<j:.1f>> times below the entries.",
+    g=FULL_CELL["indep"], h=FULL_CELL["dep"], i=err("indep", "hr") / FULL_CELL["indep"], j=err("dep", "hr") / FULL_CELL["dep"],
     a=err("indep", "hr") / PM["indep", "van Leer"][0][1], b=err("dep", "hr") / PM["dep", "van Leer"][0][1],
     c=100 * abs(first_cell_gap("indep")), d=100 * abs(first_cell_gap("dep")),
     e=PM["indep", "central (no limiter)"][0][1] / PM["indep", "van Leer"][0][1], f=PM["dep", "central (no limiter)"][0][1] / PM["dep", "van Leer"][0][1])
@@ -593,36 +675,50 @@ say("With nucleation as inflow the van Leer balance is second order, and its err
 # %% [markdown]
 # ### Second result: the order for growth that depends on size
 #
-# The paper calls Eq. 10 without limiter formally second-order accurate, and Eq. 11 not (p. 2740; repeated on pp. 2741 and 2743). Averaged over a time step, the exact flux is
+# The paper, with reference to LeVeque (2002), calls Eq. 10 without limiter formally second-order accurate, and Eq. 11 not (p. 2740; p. 2741 repeats it, p. 2743 for Eq. 10 only). Averaged over a time step, the exact flux is
 #
 # $$G f - \tfrac{k}{2} G (G f)' = G f - \tfrac{k}{2} G^2 f' - \tfrac{k}{2} G G' f .$$
 #
-# With $f_n$ the cell mean of Eq. 3, Eq. 10 with $\phi=1$ contains the first two terms and lacks the third; Eq. 11 contains all three. So **with cell means and a grid refined at a fixed Courant
-# number, Eq. 10 is first order and Eq. 11 second order when the growth rate depends on size. This differs from the statement in the paper.** Tested on a Gaussian seed (CHOSEN) with two growth laws,
-# against the exact solution by characteristics.
+# With $f_n$ the cell mean of Eq. 3, Eq. 10 with $\phi=1$ contains the first two terms and lacks the third; Eq. 11 contains all three. So with cell means, and with the
+# grid and the time step refined together at a fixed Courant number, Eq. 10 is first order and Eq. 11 second order when the growth rate depends on size. The missing term is proportional
+# to the time step: refined in the cell width alone, at a small time step, Eq. 10 is second order as well. LeVeque (2002) was not consulted. Tested on a Gaussian seed (CHOSEN) with
+# two growth laws, against the exact solution by characteristics.
 
 # %%
-def seed_orders(eq, law="linear", scheme="lw", nu_max=0.9, term=0.0, at="mean", ns=NS):
-    """L1 errors, and the orders of the first moment and of L1 against the exact solution."""
-    v = [M.smooth_seed(n, eq, scheme, law, nu_max, term, at) for n in ns]
+def seed_orders(eq, law="linear", scheme="lw", nu_max=0.9, term=0.0, at="mean", ns=NS, k=None):
+    """L1 errors, and the orders of the first moment and of L1 against the exact solution (``k``: one time step for all grids)."""
+    v = [M.smooth_seed(n, eq, scheme, law, nu_max, term, at, k=k) for n in ns]
     o = lambda j: [float(np.log2(abs(a[j] / b[j]))) for a, b in zip(v[:-1], v[1:])]  # noqa: E731
     return dict(L1=[a[0] for a in v], m1=[a[1] for a in v], k=[a[2] for a in v], o_m1=o(1), o_L1=o(0))
 
 
 _s = time.time()
-ORD = {(eq, law, at, nu): seed_orders(eq, law, nu_max=nu, at=at) for eq in (10, 11) for law in M.LAWS for at in ("mean", "right") for nu in (0.9, 0.3)}
+ORD = {(eq, law, at, nu): seed_orders(eq, law, nu_max=nu, at=at) for eq in (10, 11) for law in M.LAWS for at in ("mean", "centre", "right") for nu in (0.9, 0.3)}
 print("no limiter; orders against the exact solution for n = 200, 400, 800, 1600")
-print(f"  {'growth law':<18}{'f_n is':<16}{'max Courant':<13}{'':<8}{'first moment':<24}{'L1':<24}L1 error at n = 200, 400")
+print(f"  {'growth law':<18}{'f_n is':<17}{'max Courant':<13}{'':<8}{'first moment':<24}{'L1':<24}L1 error at n = 200, 400")
 for (eq, law, at, nu), v in sorted(ORD.items(), key=lambda q: (q[0][1], q[0][2], -q[0][3], q[0][0])):
-    print(f"  {'0.5 (1 + L)' if law == 'linear' else '(1 + L)^0.3':<18}{'cell mean' if at == 'mean' else 'value at n h':<16}{nu:<13g}Eq. {eq:<4}"
+    print(f"  {'0.5 (1 + L)' if law == 'linear' else '(1 + L)^0.3':<18}{dict(mean='cell mean', centre='value at centre', right='value at n h')[at]:<17}{nu:<13g}Eq. {eq:<4}"
           + f"{' '.join(f'{o:.3f}' for o in v['o_m1']):<24}{' '.join(f'{o:.3f}' for o in v['o_L1']):<24}{v['L1'][0]:.2e} {v['L1'][1]:.2e}")
+K_SMALL, N_SMALL = 5e-5, (100, 200, 400, 800)
+
+
+def small_step(eq=10, k=K_SMALL):
+    """L1 orders in the cell width alone, at one time step for all grids, both growth laws."""
+    return [o for law in M.LAWS for o in seed_orders(eq, law, ns=N_SMALL, k=k)["o_L1"]]
+
+
+SMALL = {eq: small_step(eq) for eq in (10, 11)}
+print(f"  cell means, n = 100, 200, 400, 800 at one time step of {K_SMALL:g}: L1 orders (two laws)  Eq. 10 " + " ".join(f"{o:.3f}" for o in SMALL[10])
+      + "   Eq. 11 " + " ".join(f"{o:.3f}" for o in SMALL[11]))
 LIMITED = {q: seed_orders(10, scheme="hr", term=q) for q in (0.0, 1.0, -1.0)}
 TIMES["order study"] = time.time() - _s
 OVER = [m / prediction(k) for m, k in zip(ORD[10, "linear", "mean", 0.9]["m1"], ORD[10, "linear", "mean", 0.9]["k"])]
 say("The first moment shows the order plainly. Its error in Eq. 10 is the missing term: to first order the crystals grow at the rate $G(1 + kG'/2)$, and the error over that prediction is <<a:.4f>> to <<b:.4f>>. "
     "In the density itself (L1) the first order shows late: at 200 cells and a largest Courant number of 0.9 Eq. 10 has the *smaller* error, and at 0.3 its L1 order between 400 and 800 cells is still <<c:.2f>>. "
-    "If $f_n$ is read as the density at $nh$, both schemes are first order. With the van Leer limiter (linear law, largest Courant number 0.9, last pair of grids) Eq. 10 has L1 order <<d:.2f>>, and with the "
+    "Refined in the cell width alone, at a small time step, Eq. 10 has L1 orders of <<s1:.2f>> to <<s2:.2f>> and Eq. 11 of <<s3:.2f>> to <<s4:.2f>>. "
+    "Densities at the cell centres, the reading of Table 9, give the same orders as cell means at a fixed Courant number. If $f_n$ is read as the density at $nh$, both schemes are first order. With the van Leer limiter (linear law, largest Courant number 0.9, last pair of grids) Eq. 10 has L1 order <<d:.2f>>, and with the "
     "missing term added <<e:.2f>>. **Table 9 is not affected**: there the term changes the high-resolution entry by <<g:.3f>> %, because the time step is very small.",
+    s1=min(SMALL[10]), s2=max(SMALL[10]), s3=min(SMALL[11]), s4=max(SMALL[11]),
     a=min(OVER), b=max(OVER), c=ORD[10, "linear", "mean", 0.3]["o_L1"][1], d=LIMITED[0.0]["o_L1"][-1], e=LIMITED[1.0]["o_L1"][-1],
     g=100 * (err("dep", "hr", term=1.0) / err("dep", "hr") - 1))
 
@@ -677,7 +773,7 @@ def eq34_maximum(c0=13.3, c1=0.136, c2=3.48e-4):
 CORNERS = [eq34_maximum(13.3 + a * 0.05, 0.136 + b * 0.0005, 3.48e-4 + c * 0.005e-4) for a in (-1, 1) for b in (-1, 1) for c in (-1, 1)]
 say("- **Example 1** (Table 2, p. 2743): the printed inputs give largest errors of <<a:.3f>> (Eq. 10) and <<b:.1f>> (Eq. 11) against the printed 1.37 and 16.3; a start density 2 % higher, a fitted factor that the paper does not print, "
     "gives <<c:.2f>> and <<d:.1f>>.\n"
-    "- **Examples 2 and 3**: the initial solute concentration is not printed, and the seed of Eq. 34 is negative at every size as printed (largest value <<e:.4f>>; the rounding of its three coefficients allows <<f:.2f>> to <<g:+.2f>>), so the page rebuilds neither, "
+    "- **Examples 2 and 3**: the initial solute concentration is not printed, and the seed of Eq. 34 is negative at every size with its coefficients as rounded in print (largest value <<e:.4f>>; the rounding allows <<f:.2f>> to <<g:+.2f>>, so both signs), so the page rebuilds neither, "
     "and nothing here concerns growth in two dimensions.", a=EX1[10], b=EX1[11], c=EX1_LIFT[10], d=EX1_LIFT[11], e=eq34_maximum(), f=min(CORNERS), g=max(CORNERS))
 
 # %% [markdown]
@@ -708,7 +804,8 @@ print(f"number of crystals in pymrm: 1 to 1e-8 (here {ID['id_pymrm_number']:.0e}
 # ### The advice, tried on other cases
 #
 # The Reuse section gives three pieces of advice for the face at zero size. Here they are run on other crystallizers, time steps and starts: an MSMPR with other constants (growth rate 0.02 µm/s,
-# residence time 500 s, $z=0.5$), started at the steady state or empty; the crystallizer of Table 8 with longer time steps and another residence time; and two batches without nucleation.
+# residence time 500 s, $z=0.5$), started at the steady state or empty; the crystallizer of Table 8 with longer time steps and another residence time; two batches without nucleation; and a nucleation rate that changes in time.
+# The exact distributions come from Eq. 45 or, for the batches and the changing rate, from following the crystals back along their growth curve.
 
 # %%
 OTHER = M.Crystallizer(G0=0.02, B0=5.0, tau=500.0, gamma=0.05, z=0.5)
@@ -721,7 +818,30 @@ def front(cr, t):
     return ((1 + cr.gamma * e * cr.G0 * t) ** (1 / e) - 1) / cr.gamma
 
 
-CASES = [  # (label, crystallizer, h, k, cells, start, exact end or None)
+def by_growth_curve(cr, start, t, rate):
+    """Exact density at time ``t`` for a nucleation rate ``rate(time)`` and a start distribution."""
+    e = 1 - cr.z
+
+    def density(x):
+        q = (1 + cr.gamma * x) ** e
+        age = (q - 1) / (cr.gamma * e * cr.G0)                  # time to grow from zero size to x
+        x0 = (np.maximum(q - cr.gamma * e * cr.G0 * t, 1) ** (1 / e) - 1) / cr.gamma
+        old = start(x0) * cr.growth(x0) * np.exp(-t / cr.tau)
+        return np.where(age < t, rate(np.maximum(t - age, 0)) * np.exp(-age / cr.tau), old) / cr.growth(x)
+    return density
+
+
+def seed_exp(x):
+    """Exponential seed, largest at zero size."""
+    return np.exp(-x / 5)
+
+
+def seed_40(x):
+    """Seed around 40 um."""
+    return np.exp(-(x - 40) ** 2 / 50)
+
+
+CASES = [  # (label, crystallizer, h, k, cells, start, exact end)
     ("other constants, steady start, small step", OTHER, 0.2, 1 / 6, 3500, OTHER.steady, OTHER.steady),
     ("other constants, steady start, large step", OTHER, 0.2, 5 / 6, 3500, OTHER.steady, OTHER.steady),
     ("other constants, empty start, large step", OTHER, 0.2, 5 / 6, 3500, lambda x: 0 * x,
@@ -729,8 +849,9 @@ CASES = [  # (label, crystallizer, h, k, cells, start, exact end or None)
     ("Table 8, step 0.1 s", BASE, 0.01, 0.1, 700, BASE.steady, BASE.steady),
     ("Table 8, step 1 s", BASE, 0.01, 1.0, 700, BASE.steady, BASE.steady),
     ("Table 8 with tau = 400 s, step 0.1 s", replace(BASE, tau=400.0), 0.01, 0.1, 2500, replace(BASE, tau=400.0).steady, replace(BASE, tau=400.0).steady),
-    ("batch, no nucleation, exponential seed", BATCH, 0.2, 5 / 6, 3500, lambda x: np.exp(-x / 5), None),
-    ("batch, no nucleation, seed at 40 um", BATCH, 0.2, 5 / 6, 3500, lambda x: np.exp(-(x - 40) ** 2 / 50), None),
+    ("batch, no nucleation, exponential seed", BATCH, 0.2, 5 / 6, 3500, seed_exp, by_growth_curve(BATCH, seed_exp, T_END, lambda s: 0 * s)),
+    ("batch, no nucleation, seed at 40 um", BATCH, 0.2, 5 / 6, 3500, seed_40, by_growth_curve(BATCH, seed_40, T_END, lambda s: 0 * s)),
+    ("Table 8, step 5 s (Courant number 0.84)", BASE, 0.01, 5.0, 700, BASE.steady, BASE.steady),
 ]
 
 
@@ -740,8 +861,36 @@ def advice(case, scheme, face):
     x = (np.arange(n) + 0.5) * h
     f0 = start(x)
     f = M.march(cr, f0, h, k, T_END, scheme, face)
-    e = np.nan if exact is None else np.abs(f - exact(x)).sum() / exact(x).sum()
-    return M.number_balance(f, f0, h, T_END, cr.B0, cr.tau), e
+    return M.number_balance(f, f0, h, T_END, cr.B0, cr.tau), np.abs(f - exact(x)).sum() / exact(x).sum()
+
+
+def rising_falling(s, swing=0.9):
+    """Nucleation rate of the case that changes in time (period 100 s)."""
+    return OTHER.B0 * (1 + swing * np.sin(2 * np.pi * np.asarray(s) / 100))
+
+
+def changing_rate(present=True, face="inflow", scheme="hr"):
+    """High-resolution error with zero points over the error with ``B0/G(0)``, and the number balance.
+
+    ``present`` takes the rate of the moment for the density at zero size; otherwise its mean value.
+    """
+    h, k, x = 0.05, 5 / 12, (np.arange(8000) + 0.5) * 0.05
+    f0 = OTHER.steady(x)
+    exact = by_growth_curve(OTHER, OTHER.steady, T_END, rising_falling)(x)
+    zero = M.march(OTHER, f0, h, k, T_END, "hr", "zero points", nucleation=rising_falling)
+    f = M.march(OTHER, f0, h, k, T_END, scheme, face, nucleation=rising_falling)
+    if not present:                                 # the right nuclei, the mean rate in the density at zero size
+        steps = round(T_END / k)
+        coef = tuple(c[None, :] for c in M.coefficients(10, OTHER.growth, OTHER.growth_slope, h, k, x.size))
+        nuclei = k / h * rising_falling((np.arange(steps) + 0.5) * k)
+        f = M.advance(f0[None, :], coef, steps, scheme, decay=k / OTHER.tau, nuclei=nuclei, inflow=np.array([OTHER.B0 / OTHER.G0]))[0]
+    return np.abs(zero - exact).sum() / np.abs(f - exact).sum(), M.number_balance(f, f0, h, T_END, rising_falling, OTHER.tau, k=k)
+
+
+def step_effect(k=10.0, given=None):
+    """Number balance of a closed run over one residence time from an empty vessel, with time step ``k`` against tau = 100 s."""
+    f0 = np.zeros(2000)
+    return M.number_balance(M.march(BASE, f0, 0.02, k, 100.0, "lw", "closed"), f0, 0.02, 100.0, BASE.B0, BASE.tau, k=given)
 
 
 _s = time.time()
@@ -752,19 +901,44 @@ print(f"{'':<44}number of crystals over the expected number        relative L1 e
 print(f"{'case':<44}{'LW open':>9}{'LW closed':>11}{'HR':>9}{'HR inflow':>11}{'upwind':>9}   {'LW closed':>10}{'HR':>10}{'HR inflow':>11}{'upwind':>10}")
 for i, c in enumerate(CASES):
     v = [ADV[i, "lw", "zero points"], ADV[i, "lw", "closed"], ADV[i, "hr", "zero points"], ADV[i, "hr", "inflow"], ADV[i, "up", "zero points"]]
-    print(f"{c[0]:<44}{v[0][0]:9.4f}{v[1][0]:11.4f}{v[2][0]:9.4f}{v[3][0]:11.4f}{v[4][0]:9.4f}   " + ("" if c[6] is None else
-          f"{v[1][1]:10.2e}{v[2][1]:10.2e}{v[3][1]:11.2e}{v[4][1]:10.2e}"))
+    print(f"{c[0]:<44}{v[0][0]:9.4f}{v[1][0]:11.4f}{v[2][0]:9.4f}{v[3][0]:11.4f}{v[4][0]:9.4f}   "
+          f"{v[1][1]:10.2e}{v[2][1]:10.2e}{v[3][1]:11.2e}{v[4][1]:10.2e}")
+
+
+def advice_of(i, s, f):
+    """Result of one case, taken from the table when it is there."""
+    return ADV[i, s, f] if (i, s, f) in ADV else advice(CASES[i], s, f)
+
+
+def gain(i, with_value=("hr", "inflow")):
+    """High-resolution error with zero points over the error with another scheme or face."""
+    return advice_of(i, "hr", "zero points")[1] / advice_of(i, *with_value)[1]
+
+
+NUCLEATION, NO_NUCLEATION, LARGE_STEP = range(6), (6, 7), 8     # indices in CASES
 
 
 def advice_scores(good="closed", good_hr="inflow", blind="up", cases=range(8)):
     """The numbers behind the advice; the arguments swap in another treatment of the face."""
-    a = lambda i, s, f: ADV[i, s, f] if (i, s, f) in ADV else advice(CASES[i], s, f)  # noqa: E731
-    ex = [i for i in cases if CASES[i][6] is not None]
-    gains = [a(i, "hr", "zero points")[1] / a(i, "hr", good_hr)[1] for i in ex]
-    return dict(ru_balance_gap=max(abs(a(i, s, f)[0] - 1) for i in cases for s, f in (("lw", good), ("hr", good_hr), ("up", "zero points"))),
-                ru_gain_min=min(gains), ru_gain_max=max(gains), ru_blind_ratio=a(3, blind, "zero points")[1] / a(3, "hr", good_hr)[1])
+    gains = [gain(i, ("hr", good_hr)) for i in NUCLEATION]
+    return dict(ru_balance_gap=max(abs(advice_of(i, s, f)[0] - 1) for i in cases for s, f in (("lw", good), ("hr", good_hr), ("up", "zero points"))),
+                ru_gain_min=min(gains), ru_gain_max=max(gains), ru_blind_ratio=advice_of(3, blind, "zero points")[1] / advice_of(3, "hr", good_hr)[1])
 
 
+def advice_limits(with_value=("hr", "inflow"), open_="zero points"):
+    """Where the density at zero size does not help, and the open face at a large time step."""
+    b = [gain(i, with_value) for i in NO_NUCLEATION]
+    return dict(ru_gain_batch_low=min(b), ru_gain_batch_high=max(b), ru_gain_large_step=gain(LARGE_STEP, with_value),
+                ru_open_large_step=advice_of(LARGE_STEP, "lw", open_)[0])
+
+
+def advice_changing(now=True, mean=False, face="inflow", scheme="hr"):
+    """The case with a nucleation rate that changes in time."""
+    g, balance = changing_rate(now, face, scheme)
+    return dict(ru_osc_now=g, ru_osc_mean=changing_rate(mean)[0], ru_osc_balance=abs(balance - 1))
+
+
+LIMITS, CHANGING, STEP = advice_limits(), advice_changing(), step_effect()
 ADVICE = advice_scores()
 OTHERS = [(OTHER, 700.0, 1200), (OTHER, 1000.0, 1200), (M.Crystallizer(G0=1e-3, B0=1e3, tau=3600.0, gamma=2.0, z=-1.0), 20.0, 600)]
 
@@ -774,13 +948,19 @@ def pymrm_elsewhere(scheme=vanleer):
     return max(M.SizeBalance(cr, h=L / n, L_max=L, scheme=scheme).solve()["area"] / (cr.B0 * cr.tau) for cr, L, n in OTHERS)
 
 
-say("With the face open, Lax-Wendroff fails the number balance in every case with nucleation, by a factor <<a:.2f>> to <<b:.2f>>. In the batch with an exponential seed the excess is <<c:.1f>> %, and with a seed away from zero size there is none. "
+say("With the face open, Lax-Wendroff fails the number balance in the six cases with nucleation and a small time step, by a factor <<a:.2f>> to <<b:.2f>>; at a Courant number of 0.84 at zero size the factor is <<o:.2f>>. In the batch with an exponential seed the excess is <<c:.1f>> %, and with a seed away from zero size there is none. "
     "With the face closed, and for the two other schemes, the balance holds to better than 0.1 % everywhere (here <<d:.2f>> %). "
-    "Using $B_0/G(0)$ as the density at zero size for the limiter lowers the high-resolution error in all <<n:d>> cases with a known solution, by a factor <<e:.2f>> to <<f:.1f>>: the gain is largest in the three cases with a short time step and "
-    "smallest for the empty start, where the distribution ends in a sharp front. **The number balance cannot see smearing:** upwind passes it, and in the case with a step of 0.1 s its error is <<g:.0f>> times that of the high-resolution scheme with the inflow value. The pymrm balance, solved for three other combinations of "
+    "Using $B_0/G(0)$ as the density at zero size for the limiter lowers the high-resolution error in all <<n:d>> cases with nucleation and a small time step, by a factor <<e:.2f>> to <<f:.1f>>: the gain is largest in the three cases with a short time step and "
+    "smallest for the empty start, where the distribution ends in a sharp front. Without nucleation it changes nothing (<<l1:.3f>> and <<l2:.3f>>), and at a Courant number of 0.84 at zero size there is no gain either (<<l3:.3f>>). **The number balance cannot see smearing:** upwind passes it, and in the case with a step of 0.1 s its error is <<g:.0f>> times that of the high-resolution scheme with the inflow value. The pymrm balance, solved for three other combinations of "
     "constants and largest size, is within <<p:.1e>> of Eq. 45 (relative L1).",
+    o=LIMITS["ru_open_large_step"], l1=LIMITS["ru_gain_batch_low"], l2=LIMITS["ru_gain_batch_high"], l3=LIMITS["ru_gain_large_step"],
     a=min(ADV[i, "lw", "zero points"][0] for i in range(6)), b=max(ADV[i, "lw", "zero points"][0] for i in range(6)), c=100 * (ADV[6, "lw", "zero points"][0] - 1),
     d=100 * ADVICE["ru_balance_gap"], n=6, e=ADVICE["ru_gain_min"], f=ADVICE["ru_gain_max"], g=ADVICE["ru_blind_ratio"], p=pymrm_elsewhere())
+
+say("**A nucleation rate that changes in time.** The first crystallizer, with a nucleation rate that rises and falls by 90 % in periods of 100 s: with $B_0/G(0)$ of the moment the high-resolution error is <<a:.2f>> times smaller than with "
+    "zero points; with the mean rate in $B_0/G(0)$ it is larger, a factor <<b:.2f>>. The number of crystals agrees with the integral of the nucleation rate (gap below 1e-6, from the crystals that grow past the end of the size axis; it falls when the axis is made longer). **A coarse time step moves the number balance too:** with every face closed, a "
+    "time step of a tenth of the residence time gives <<c:.3f>> for one residence time from an empty vessel. With `k` given, `number_balance` counts in the same time steps and this effect is gone.",
+    a=CHANGING["ru_osc_now"], b=CHANGING["ru_osc_mean"], c=STEP)
 
 # %% [markdown]
 # ### Claims and break table
@@ -802,6 +982,9 @@ def s_errors(at="centre", hr="hr"):
     """The entries of Table 9 and the two more errors of the swap table."""
     out = {f"c1_{s}_{law}": err(law, hr if s == "hr" else s, at=at) for law in LAW for s in NAMES}
     out |= {f"c2_closed_{law}": err(law, "lw", 0.0, at=at) for law in LAW}
+    for law in LAW:
+        out |= {f"op_lw_open_{law}": share(law, "lw", at=at), f"op_lw_closed_{law}": share(law, "lw", 0.0, at=at),
+                f"op_hr_closed_{law}": share(law, hr, at=at), f"op_hr_open_{law}": share(law, "hr", 1.0, at=at)}
     return out | {f"c2b_open_{law}": err(law, "hr", 1.0, at=at) for law in LAW}
 
 
@@ -809,7 +992,8 @@ def s_faces(closed=0.0, phi1=1.0):
     """What the closed face does; ``closed`` is the limiter value on the closed face."""
     q = lambda law, **kw: err(law, "hr", **kw) / err(law, "lw", None if closed == 1.0 else closed, **kw)  # noqa: E731
     return {"c2_ratio_indep": q("indep"), "c2_ratio_dep": q("dep"), "c2_ratio_least": min(q(law, **kw) for law in LAW for kw in READ_C2),
-            "c2_second_indep": second_face("indep", phi1), "c2_second_dep": second_face("dep", phi1)}
+            "c2_second_after": second_face("indep", phi1), "c2_second_old": second_face("indep", phi1, source="old"),
+            "c2_second_low": min(second_face(law, phi1, **kw) for law in LAW for kw in READ_C2), "c2_second_high": max(second_face(law, phi1, **kw) for law in LAW for kw in READ_C2)}
 
 
 def s_swap(open_=1.0):
@@ -875,7 +1059,7 @@ def s_box(lw="lw", hr="hr", nu15=0.5):
 def s_figures(fine="fig7-lw-h0.1", scale=1.0):
     """The digitised curves of Example 2."""
     x, a, b = fig7(fine)
-    return dict(c16_count=int((a - b > 1e-6).sum()), c16_margin=float((a - b).min()), c17_share=table4_share("marks", scale), c17_tail=table4_share("tail", scale), c17_all=table4_share("all", scale))
+    return dict(c16_shared=fig7_shared(fine)[1], c16_count=int((a - b > 1e-6).sum()), c16_margin=float((a - b).min()), c17_share=table4_share("marks", scale), c17_tail=table4_share("tail", scale), c17_all=table4_share("all", scale))
 
 
 def s_table5(growth="dep", lw="Lax-Wendroff"):
@@ -896,7 +1080,45 @@ def s_reuse(good="closed", good_hr="inflow", open_="zero points", away=7, scheme
                 ru_pymrm=pymrm_elsewhere(scheme))
 
 
-STUDIES = [s_table, s_errors, s_faces, s_swap, s_factor, s_ladder, s_held, s_pymrm, s_order, s_limited, s_box, s_figures, s_table5, s_seed, s_reuse,
+def s_inflow(phi0=1.0):
+    """Crystals let in through the open face at 400 s, over the nucleation rate."""
+    return {f"op_inflow_{law}": extra_inflow(law, phi0) for law in LAW}
+
+
+def s_fig15(shift=0, phi0=1.0):
+    """The readings of Fig. 15 and the computed steady ratio."""
+    v, c = fig15(shift, phi0)
+    return dict(c19_low=float(v.min()), c19_high=float(v.max()), c19_steady=c, c19_gap=float(abs(np.median(v) / c - 1)))
+
+
+def s_full_cell(distance=1.0):
+    """The other rule for the boundary value in pymrm."""
+    e = {law: steady_error(law, distance=distance) for law in LAW}
+    return dict(c6_full_cell_error=e["indep"], c6_full_cell_error_dep=e["dep"], c6_full_cell_gain=min(err(law, "hr") / e[law] for law in LAW))
+
+
+def s_small(k=K_SMALL):
+    """Orders in the cell width alone at a small time step."""
+    v = {eq: SMALL[eq] if k == K_SMALL else small_step(eq, k) for eq in (10, 11)}
+    return dict(c10_small_low=min(v[10]), c10_small_high=max(v[10]), c10_small_eq11=max(abs(o - 2) for o in v[11]))
+
+
+def s_centre(at="centre", term=0.0):
+    """Orders in the first moment for densities at the cell centres, both laws, two Courant numbers."""
+    off = {(eq, target): max(abs(o - target) for law in M.LAWS for nu in (0.9, 0.3)
+                             for o in seed_orders(eq, law, nu_max=nu, at=at, term=term if eq == 10 else 0.0)["o_m1"]) for eq, target in ((10, 1), (11, 2))}
+    return dict(c10_centre_eq10=off[10, 1], c10_centre_eq11=off[11, 2])
+
+
+def s_time(units=1):
+    """End times that return Table 9."""
+    t = times_that_fit(HISTORY, units)
+    return dict(c1_t_low=int(min(t)), c1_t_high=int(max(t)))
+
+
+STUDIES = [s_inflow, s_fig15, s_full_cell, s_small, s_centre, s_time, advice_limits, advice_changing,
+           lambda scheme=upwind: {f"c2_upwind_{law}": upwind_with_inflow(law, scheme) for law in LAW}, lambda given=None: dict(ru_step=step_effect(given=given)),
+           s_table, s_errors, s_faces, s_swap, s_factor, s_ladder, s_held, s_pymrm, s_order, s_limited, s_box, s_figures, s_table5, s_seed, s_reuse,
            lambda k=K: dict(courant=BASE.G0 * k / H),
            lambda inflow=0.0, first_cell=1.0: dict(c7_gap=max(abs(first_cell_gap(law, inflow, first_cell)) for law in LAW)),
            lambda **kw: dict(c9_gap=route_gap(**kw)),
@@ -904,6 +1126,7 @@ STUDIES = [s_table, s_errors, s_faces, s_swap, s_factor, s_ladder, s_held, s_pym
            lambda e=EX1: dict(ex1_eq10=e[10], ex1_eq11=e[11]),
            lambda at="mean": dict(c10_eq11_nh=max(seed_orders(11, law, at=at if at == "mean" else "right")["o_m1"][-1] for law in M.LAWS)),
            lambda nu=0.3: dict(c10_l1_late=seed_orders(10, nu_max=nu, ns=(400, 800))["o_L1"][0])]
+s_upwind, s_step = STUDIES[8:10]
 s_courant, s_first, s_route, s_term, s_ex1, s_nh, s_late = STUDIES[-7:]
 _s = time.time()
 B = {}
@@ -928,7 +1151,14 @@ SPEC = [  # (name, kind, options)
     *[(f"c2b_{s}_{law}", "bound", dict(min=100, basis=CH, note="open over closed face")) for s in ("hr", "lw") for law in LAW],
     ("c2b_least", "bound", dict(min=100, basis=CH, note="the smallest over five readings, two schemes, two laws")),
     *[(f"c2_ratio_{q}", "bound", dict(min=5, basis=CH, note="high-resolution over closed Lax-Wendroff")) for q in ("indep", "dep", "least")],
-    *[(f"c2_second_{law}", "bound", dict(min=0.9, max=1.1, basis=CH, note="phi = 1 on the second face too; rule set after a trial run")) for law in LAW],
+    ("c2_second_after", "value", V(1e-3)), ("c2_second_old", "value", V(1e-3)),
+    *[(f"c2_second_{q}", "bound", dict(min=1 / 3, max=3, basis=CH, note="phi = 1 on the second face, face at zero size closed; five readings, two laws; rule set during the build")) for q in ("low", "high")],
+    *[(f"c2_upwind_{law}", "bound", dict(min=0.98, max=1.02, basis=CH, note="upwind with nucleation as inflow over the upwind march")) for law in LAW],
+    *[(f"op_{s}_{f}_{law}", "value", V(1e-3)) for law in LAW for s in ("lw", "hr") for f in ("open", "closed")],
+    *[(f"op_inflow_{law}", "bound", dict(min=0.9, max=1.0, basis=CH, note="extra inflow at 400 s over the nucleation rate")) for law in LAW],
+    ("c1_t_low", "exact", dict(note="s; first of 10, 20, ... 1000 s that returns all six entries")), ("c1_t_high", "exact", dict(note="s; last of them")),
+    ("c19_low", "value", V(1e-2)), ("c19_high", "value", V(1e-2)), ("c19_steady", "value", V(1e-4)),
+    ("c19_gap", "bound", dict(max=0.038, basis=CH, note="DIGITISED Fig. 15, median reading against the computed ratio; one pixel")),
     ("c3_rising", "exact", dict(note="rises of the steady ratio at 8 halvings, two growth laws")),
     ("c3_gap_indep", "bound", dict(max=1e-3, basis=CH, note="extrapolated ratio against 2/(1 + nu)")), ("c3_gap_dep", "bound", dict(max=1e-3, basis=CH, note="the same")),
     ("c3_ratio_h001", "value", V(1e-6)), ("c4_gap", "bound", dict(max=1e-3, basis=CH, note="Courant numbers 0.1, 0.5, 0.9, both laws")), ("c4_small_step", "value", V(1e-6)),
@@ -937,6 +1167,7 @@ SPEC = [  # (name, kind, options)
     ("c6_order_low", "bound", dict(min=1.9, basis="theory", note="against the exact solution, both laws")), ("c6_order_high", "bound", dict(min=1.9, max=2.1, basis="theory", note="the same")),
     ("c6_self_low", "value", V(1e-3)), ("c6_self_high", "value", V(1e-3)),
     ("c6_gain", "bound", dict(min=10, basis=CH, note="high-resolution entry over the pymrm error")), ("c6_error_indep", "value", V(1e-3)), ("c6_error_dep", "value", V(1e-3)),
+    ("c6_full_cell_error", "value", V(1e-3)), ("c6_full_cell_error_dep", "value", V(1e-3)), ("c6_full_cell_gain", "value", V(1e-3)),
     ("c7_gap", "bound", dict(max=0.02, basis=CH, note="pymrm with zero density and nuclei in cell 1 against the march")),
     ("c8_ratio_indep", "bound", dict(min=0.5, max=2.0, basis=CH, note="central over van Leer")), ("c8_ratio_dep", "bound", dict(min=0.5, max=2.0, basis=CH, note="the same")),
     ("c9_gap", "bound", dict(max=1e-4, basis=CH, note="pymrm against closed forms and scipy")),
@@ -944,6 +1175,9 @@ SPEC = [  # (name, kind, options)
     ("c10_eq11_low", "bound", dict(min=1.95, max=2.05, basis="theory", note="Eq. 11, first moment, two laws, cell means")), ("c10_eq11_high", "bound", dict(min=1.95, max=2.05, basis="theory", note="the same")),
     ("c10_eq11_nh", "bound", dict(min=0.95, max=1.05, basis="theory", note="Eq. 11 with the density at n h, last pair")),
     ("c10_l1_n200", "bound", dict(max=1.0, basis=CH, note="L1 error of Eq. 10 over Eq. 11 at 200 cells")), ("c10_l1_late", "value", V(1e-3)),
+    ("c10_small_low", "bound", dict(min=1.9, max=2.1, basis="theory", note="Eq. 10, L1, one small time step")), ("c10_small_high", "bound", dict(min=1.9, max=2.1, basis="theory", note="the same")),
+    ("c10_small_eq11", "bound", dict(max=0.05, basis="theory", note="Eq. 11, distance of its L1 orders to 2")),
+    ("c10_centre_eq10", "bound", dict(max=0.05, basis="theory", note="centre values, first moment, distance to order 1")), ("c10_centre_eq11", "bound", dict(max=0.05, basis="theory", note="the same, distance to order 2")),
     ("c11_low", "bound", dict(min=0.99, max=1.01, basis=CH, note="error over k G'/2 prediction")), ("c11_high", "bound", dict(min=0.99, max=1.01, basis=CH, note="the same")),
     ("c12_eq10", "bound", dict(max=1.3, basis=CH, note="van Leer, L1, last pair, Courant 0.9")), ("c12_repaired", "bound", dict(min=1.8, basis=CH, note="the same with the missing term")),
     ("c13_change", "bound", dict(max=1e-3, basis=CH, note="effect of the missing term on Table 9")),
@@ -951,6 +1185,7 @@ SPEC = [  # (name, kind, options)
     ("c14_wins", "exact", dict(note="of 8 runs with the smaller L1 error for the high-resolution scheme")),
     ("c15_l1", "bound", dict(min=0.05, basis=CH, note="share of the crystals")), ("c15_third", "bound", dict(max=1e-3, basis=CH, note="third moment")),
     ("c16_count", "exact", dict(margin=B["c16_margin"], min_margin=0.02, note="of 6 dashes, DIGITISED Fig. 7; margin in the ratio")), ("c16_margin", "value", V(1e-3)),
+    ("c16_shared", "exact", dict(note="dashes of all three curves of Fig. 7 at which the finer grid is further off")),
     ("c17_share", "bound", dict(min=0.6, basis=CH, note="DIGITISED Fig. 3a, dashes only; rule reset after the plan check")), ("c17_tail", "value", V(1e-3)), ("c17_all", "value", V(1e-3)),
     ("c18_max", "bound", dict(max=0.0, basis="theory", note="Eq. 34 as printed")), ("c18_low", "bound", dict(max=-0.1, basis=CH, note="rounding corners")), ("c18_high", "bound", dict(min=0.1, basis=CH, note="rounding corners")),
     ("t5_lw", "value", V(1e-6)), ("t5_up", "value", V(1e-6)), ("t5_hr", "value", V(1e-6)), ("t5_lw_indep", "value", V(1e-6)),
@@ -958,6 +1193,10 @@ SPEC = [  # (name, kind, options)
     ("ru_open_low", "bound", dict(min=1.1, basis=CH, note="Lax-Wendroff, face open: crystals over expected, 6 cases with nucleation")), ("ru_open_high", "value", V(1e-3)),
     ("ru_balance_gap", "bound", dict(max=1e-3, basis=CH, note="closed face or limiter, 8 cases, 3 schemes")), ("ru_batch", "value", V(1e-3)), ("ru_away", "bound", dict(max=1e-12, basis="tolerance", note="seed at 40 um, face open")),
     ("ru_gain_min", "bound", dict(min=1.02, basis=CH, note="high-resolution error, zero points over inflow value, 6 cases")), ("ru_gain_max", "value", V(1e-3)),
+    *[(f"ru_gain_batch_{q}", "bound", dict(min=0.98, max=1.02, basis=CH, note="the same, two batches without nucleation")) for q in ("low", "high")],
+    ("ru_gain_large_step", "bound", dict(min=0.95, max=1.05, basis=CH, note="the same at a Courant number of 0.84")), ("ru_open_large_step", "value", V(1e-3)),
+    ("ru_osc_now", "bound", dict(min=1.05, basis=CH, note="changing nucleation rate, rate of the moment")), ("ru_osc_mean", "bound", dict(max=0.95, basis=CH, note="the same with the mean rate")),
+    ("ru_osc_balance", "bound", dict(max=1e-6, basis=CH, note="number balance with a changing rate, steps given; crystals beyond 400 um")), ("ru_step", "value", V(1e-3)),
     ("ru_blind_ratio", "value", V(1e-3)), ("ru_pymrm", "bound", dict(max=1e-3, basis=CH, note="relative L1 against Eq. 45, three other problems")),
     ("id_pymrm_number", "bound", dict(max=1e-8, basis="identity", structural=True, note="closes by construction")),
     ("id_box_number", "bound", dict(max=1e-11, basis="identity", structural=True, note="flux form")), ("id_exact_shift", "bound", dict(max=1e-12, basis="identity", structural=True, note="Courant number 1")),
@@ -967,19 +1206,34 @@ for name, kind, opt in SPEC:
 assert set(B) == {n for n, *_ in SPEC}, set(B) ^ {n for n, *_ in SPEC}
 
 # The opening, number by number.
-for lit, name in (("over 200", "t9_factor_indep"), ("9.2e-10", "c1_lw_indep"), ("3.7e-13", "c2_closed_indep"), ("4.0e-12", "c1_hr_indep"), ("8.7e-10", "c2b_open_indep"),
-                  ("0.0017", "courant"), ("1997", "c1_n_low"), ("2002", "c1_n_high")):
+_says = [("over 200", "t9_factor_indep"), ("over 200", "t9_factor_dep"), ("0.0017", "courant"), ("1997", "c1_n_low"), ("2002", "c1_n_high"),
+         ("9.2e-10", "c1_lw_indep"), ("3.7e-13", "c2_closed_indep"), ("4.0e-12", "c1_hr_indep"), ("8.7e-10", "c2b_open_indep")]
+_says += [(lit, f"{q}_{law}") for law in LAW for lit, q in (("92 %", "op_lw_open"), ("0.04 %", "op_lw_closed"), ("0.4 %", "op_hr_closed"), ("87 %", "op_hr_open"))]
+for lit, name in _says:
     claims.says(lit, name)
 
 # %%
 ROWS = [  # (label, study, arguments)
     ("time step 0.02 s", s_courant, dict(k=0.02)),
+    ("extra inflow with the face opened by 1 % only", s_inflow, dict(phi0=0.01)),
+    ("end time: two units of the last digit allowed instead of one", s_time, dict(units=2)),
+    ("upwind entry: van Leer in the balance with inflow", s_upwind, dict(scheme=vanleer)),
+    ("Fig. 15: Lax-Wendroff line read two pixels higher", s_fig15, dict(shift=2)),
+    ("Fig. 15: computed ratio with the face closed", s_fig15, dict(phi0=0.0)),
+    ("pymrm: sensitivity, value half a cell from the first centre in place of a full cell", s_full_cell, dict(distance=0.5)),
+    ("order in the cell width: time step 20 times larger", s_small, dict(k=1e-3)),
+    ("centre values: missing term added to Eq. 10", s_centre, dict(term=1.0)),
+    ("centre values: density at n h instead", s_centre, dict(at="right")),
+    ("limits of the advice: upwind in place of the high-resolution scheme, face closed", advice_limits, dict(with_value=("up", "zero points"), open_="closed")),
+    ("changing rate: mean rate and rate of the moment swapped", advice_changing, dict(now=False, mean=True)),
+    ("changing rate: Lax-Wendroff with the face open", advice_changing, dict(face="zero points", scheme="lw")),
+    ("number balance with the time step given", s_step, dict(given=10.0)),
     ("minmod in place of the van Leer limiter", s_table, dict(schemes=("minmod", "up", "lw"))),
     ("reading: cell means (Eq. 3)", s_table, dict(at="mean")),
     ("two units of the last digit allowed instead of one", s_table, dict(units=2)),
     ("reading: density at n h", s_errors, dict(at="right")),
     ("face at zero size left open where it should be closed", s_faces, dict(closed=1.0)),
-    ("second face left to the limiter", s_faces, dict(phi1=None)),
+    ("second face left to the limiter, five readings", s_faces, dict(phi1=None)),
     ("face opened by 1 % only (phi_0 = 0.01)", s_swap, dict(open_=0.01)),
     ("Lax-Wendroff with the face closed in Table 9", s_factor, dict(phi0=0.0)),
     ("steady state with the face closed", s_ladder, dict(phi0=0.0)),
@@ -1024,6 +1278,8 @@ for q, _, _ in ROWS:
     hit = [(m, x) for a, m, x, c in BREAK if a == q and c]
     print(f"{q:<74} {len(hit):6d}  " + "; ".join(f"{m}: {x + 0.0:.3g}" for m, x in hit[:3]))
 _caught = {m for _, m, _, c in BREAK if c}
+_quiet = [q for q, _, _ in ROWS if not any(c for a, _, _, c in BREAK if a == q)]
+assert not _quiet, _quiet
 _open = sorted(set(claims.metrics) - _caught - set(ID))
 print(f"\n{len(ROWS)} rows; {len(_caught)} of {len(claims.metrics)} claims are failed by at least one row; {len(ID)} are identities; open: {', '.join(_open) or 'none'}")
 print(f"run time (here {time.time() - T_START:.0f} s; " + ", ".join(f"{k} {v:.1f}" for k, v in TIMES.items()) + ")")
@@ -1045,13 +1301,15 @@ print(f"run time (here {time.time() - T_START:.0f} s; " + ", ".join(f"{k} {v:.1f
 #
 # For a population balance with growth and nucleation:
 #
-# 1. **Let nucleation be the only thing that enters at zero size.** With a scheme that has a correction term and zero densities below zero size, set the term to zero on that face (`face="closed"`). A van Leer, minmod or MC limiter
-#    does this by itself; Lax-Wendroff and central differences do not.
-# 2. **Give a limiter the right density at zero size**, $B_0/G(0)$, half a cell away from the first centre (`face="inflow"`), or use it as the boundary value of a pymrm balance.
-# 3. **Check the number balance.** Growth makes no crystals: $dN/dt = B_0 - N/\tau$. `number_balance` compares a run with it for a constant nucleation rate. It finds crystals that enter through a face; it does not find smearing, so refine the grid as well.
+# 1. **Let nucleation be the only thing that enters at zero size.** Put the nuclei, $B_0 k/h$, into the first cell and set the correction term to zero on the face at zero size (`face="closed"`). A van Leer, minmod or MC limiter
+#    does this by itself with zero densities below zero size; Lax-Wendroff and central differences do not.
+# 2. **Give a limiter the right density at zero size**, $B_0/G(0)$ with the nucleation rate of that moment, half a cell away from the first centre (`face="inflow"`), or use it as the boundary value of a pymrm balance.
+#    This needs $G(0) > 0$; `Crystallizer` raises otherwise. It helps at small Courant numbers.
+# 3. **Check the number balance.** Growth makes no crystals: $dN/dt = B_0 - N/\tau$. `number_balance` compares a run with it, for a constant nucleation rate or a function of time (`march` takes the same function as `nucleation`).
+#    Give it the time step `k` when that is not small against $\tau$. It finds crystals that enter through a face; it does not find smearing, so refine the grid as well.
 # 4. **Keep the limiter for sharp seeds.** Compare a scheme on point values too: moments can be good when the distribution is not.
 #
-# The cases on which this was tried are in the table under Validation. `number_balance` raises when crystals reach the end of the size axis.
+# The cases on which this was tried are in the table under Validation. `number_balance` raises when crystals stand in the last cell at the end of the run, and when more than 1 % of the expected crystals are missing, as after a seed has left the axis; a smaller loss at the large end shows only as a result below 1.
 
 # %%
 # A crystallizer of your own: change the constants, the grid and the start.
@@ -1060,7 +1318,7 @@ h_, k_, t_ = 0.5, 0.5, 600.0                                         # um, s, s
 start = np.zeros(1200)                                              # an empty vessel
 for scheme, face in (("lw", "zero points"), ("lw", "closed"), ("hr", "inflow")):
     end = M.march(mine, start, h_, k_, t_, scheme, face)
-    print(f"{scheme}, face at zero size '{face}': crystals over expected {M.number_balance(end, start, h_, t_, mine.B0, mine.tau):.3f}")
+    print(f"{scheme}, face at zero size '{face}': crystals over expected {M.number_balance(end, start, h_, t_, mine.B0, mine.tau, k=k_):.3f}")
 steady = M.SizeBalance(mine, h=h_, L_max=600.0).solve()
 print(f"steady state in pymrm: relative L1 distance to Eq. 45 {steady['area'] / (mine.B0 * mine.tau):.1e}")
 

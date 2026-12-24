@@ -23,10 +23,10 @@ reference:
   note: >
     Read from the page images: Eqs. 3, 6, 8, 10 and 11 (p. 2740), the treatment of zero size and of the source
     (p. 2741), Table 2 (p. 2743), Eq. 34 and Tables 4 and 5 (p. 2744), Fig. 7 (p. 2745), Eqs. 43 to 45 and
-    Tables 8 and 9 (p. 2747). No PDF and no page image is stored in the repository.
+    Tables 8 and 9 (p. 2747), Fig. 15 (p. 2748). No PDF and no page image is stored in the repository.
 
 pymrm_min_version: "3.4.1"
-runtime_seconds: 47
+runtime_seconds: 56
 datasets:
   - gunawan-2004-table5.csv
   - gunawan-2004-table8.csv
@@ -36,6 +36,7 @@ datasets:
   - gunawan-2004-fig7-exact.csv
   - gunawan-2004-fig7-lw-h0.1.csv
   - gunawan-2004-fig7-lw-h1.csv
+  - gunawan-2004-fig15-lax-wendroff.csv
   - check_values.csv
 
 validation:
@@ -55,5 +56,5 @@ agreement: >
 
 caveats: >
   The paper does not print the number of cells, what a cell value is in the comparison, or the time of the errors.
-  The finding holds for Example 4, a smooth distribution at a very small Courant number. Example 1 does not return, and
-  the batch and two-dimensional examples are not rebuilt. Two comparisons rest on digitised curves.
+  The finding holds for Example 4, a smooth distribution at a very small Courant number. Example 1 does not return,
+  and Examples 2, 3 and 5 are not rebuilt. Three comparisons rest on digitised curves.

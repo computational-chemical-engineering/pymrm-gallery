@@ -9005,9 +9005,9 @@ models:
     description: >
       Crystal growth is convection on a size axis. The page rebuilds the paper's steady crystallizer test (its Table 9)
       with the printed upwind, Lax-Wendroff and flux-limited schemes, traces the Lax-Wendroff error to one cell face, at
-      zero size, where the paper sets a zero density, gives that error in closed form, and compares with a pymrm balance
-      in which nucleation is the inflow. It also measures the order of two printed schemes for size-dependent growth and
-      shows on a box seed where the limiter is needed. One size coordinate only.
+      zero size, where the paper sets a zero density, gives the number of extra crystals at steady state in
+      closed form, and compares with a pymrm balance in which nucleation is the inflow. It also measures the order of two
+      printed schemes for size-dependent growth and shows on a box seed where the limiter is needed. One size coordinate only.
     section: J
     status: planned
     page: pages/J2.12-gunawan-high-resolution-size-axis/
@@ -9021,11 +9021,11 @@ models:
       container: "AIChE Journal 50(11), 2738-2749"
       doi: 10.1002/aic.10228
     pymrm_api: [ConvFluxTVD, construct_div, newton, checks.observed_orders, checks.check_jacobian]
-    data: {tier: 2, method: table, status: complete, note: "Tables 5, 8 and 9 as printed; Figs. 3a and 7 digitised"}
+    data: {tier: 2, method: table, status: complete, note: "Tables 5, 8 and 9 as printed; Figs. 3a, 7 and 15 digitised"}
     note: >
       Read on the page images (300 ppi). The cell count of the test is not printed; six neighbouring values return all
-      six errors within one unit of the last digit, and the round one is taken. The paper's batch and two-dimensional
-      examples lack the initial concentration and are not rebuilt.
+      six errors within one unit of the last digit, and the round one is taken. Examples 2 and 3 lack
+      the initial solute concentration and are not rebuilt; Example 1 does not return.
     related: [J1.9, J2.1, J2.4, J2.5]
 
   - id: J3.4
