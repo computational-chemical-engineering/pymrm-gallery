@@ -58,34 +58,63 @@
       "value": 0.034728984096072724,
       "rtol": 0.001
     },
+    "r1_table_transfer_Pw": {
+      "kind": "value",
+      "value": 3188.0,
+      "rtol": 0.001
+    },
+    "r1_table_closing_Pw": {
+      "kind": "value",
+      "value": 3081.0,
+      "rtol": 0.001
+    },
+    "r1_print_resolution": {
+      "kind": "value",
+      "value": 0.0003245699448231094,
+      "rtol": 0.01
+    },
+    "r1_kskp_met": {
+      "kind": "exact",
+      "value": 8,
+      "margin": 0.0017089193483154283,
+      "min_margin": 0.0001,
+      "note": "of 10 averages within 2.5 %, ks and kp refitted"
+    },
+    "r1_kskf_met": {
+      "kind": "exact",
+      "value": 8,
+      "margin": 0.008922002597969138,
+      "min_margin": 0.0001,
+      "note": "of 10, ks and kf refitted"
+    },
     "r1_rate_ksI": {
       "kind": "value",
-      "value": 0.006817316489897363,
+      "value": 0.006864111309113463,
       "rtol": 0.01
     },
     "r1_rate_printed": {
       "kind": "value",
-      "value": 0.6872353611418954,
+      "value": 2.1972923910163678,
       "rtol": 0.01
     },
     "r1_rate_one": {
       "kind": "value",
-      "value": 0.13667716043377642,
+      "value": 0.12024272607150654,
       "rtol": 0.01
     },
     "r1_rate_ks_kt": {
       "kind": "value",
-      "value": 0.018570345815107636,
+      "value": 0.018231775440356812,
       "rtol": 0.01
     },
     "r1_rate_ks_kf_averages": {
       "kind": "value",
-      "value": 0.015823585830162745,
+      "value": 0.016077997402030864,
       "rtol": 0.01
     },
     "r1_fig4_X20": {
       "kind": "value",
-      "value": -0.16869440539419822,
+      "value": 0.20292706615813372,
       "rtol": 0.01
     },
     "r1_fig4_X20_value": {
@@ -95,7 +124,7 @@
     },
     "r1_fig4_Pw": {
       "kind": "value",
-      "value": 0.018055625711445034,
+      "value": 0.017735401932313266,
       "rtol": 0.01
     },
     "r2_Pw_free": {
@@ -162,6 +191,46 @@
     "r2_own_x10": {
       "kind": "value",
       "value": -0.9141158982769065,
+      "rtol": 0.02
+    },
+    "r2_rel10_supplied_lo": {
+      "kind": "value",
+      "value": 6.116680668792742,
+      "rtol": 0.02
+    },
+    "r2_rel10_supplied_hi": {
+      "kind": "value",
+      "value": 9.99408238777319,
+      "rtol": 0.02
+    },
+    "r2_own10_supplied_1e4": {
+      "kind": "value",
+      "value": 40298.57148729881,
+      "rtol": 0.02
+    },
+    "r2_own10_share_max": {
+      "kind": "value",
+      "value": 5.346812700871654,
+      "rtol": 0.02
+    },
+    "r2_square_blowup_11": {
+      "kind": "value",
+      "value": 43813.124113902755,
+      "rtol": 0.01
+    },
+    "r2_square_blowup_20": {
+      "kind": "value",
+      "value": 11308.702468014495,
+      "rtol": 0.01
+    },
+    "r2_zero_over_error_lo": {
+      "kind": "value",
+      "value": 0.29118183050819346,
+      "rtol": 0.02
+    },
+    "r2_zero_over_error_hi": {
+      "kind": "value",
+      "value": 3.225465281808922,
       "rtol": 0.02
     },
     "r2_share_10s": {
@@ -500,26 +569,38 @@
     }
   },
   "quoted": {
-    "r2_shift_x1": [
-      "0.002 %"
+    "r1_table_closing_Pw": [
+      "3081"
+    ],
+    "r1_table_transfer_Pw": [
+      "3188"
     ],
     "r2_max_shift_0_to_10": [
       "less than 0.05 %"
     ],
-    "r2_Pz_relation": [
-      "5393"
-    ],
-    "r2_Pz_true": [
-      "8802"
-    ],
-    "r3_gamma_above_1e4": [
-      "2.6 %"
-    ],
-    "r3_above_1e4": [
-      "5.8 %"
+    "r2_relation_below_true": [
+      "39 %"
     ],
     "r2_kl_divergence": [
       "1.35"
+    ],
+    "r2_rel10_supplied_lo": [
+      "6"
+    ],
+    "r2_rel10_supplied_hi": [
+      "10"
+    ],
+    "r1_printed_gap": [
+      "3.5 %"
+    ],
+    "r2_shift_x1": [
+      "0.002 %"
+    ],
+    "r2_zero_over_error_lo": [
+      "0.3"
+    ],
+    "r2_zero_over_error_hi": [
+      "3.2"
     ]
   },
   "breaks": {
@@ -554,6 +635,21 @@
     ],
     "r1_printed_gap": [
       "gap of the last two rows read from P_n"
+    ],
+    "r1_table_transfer_Pw": [
+      "gap of the last two rows read from P_n"
+    ],
+    "r1_table_closing_Pw": [
+      "gap of the last two rows read from P_n"
+    ],
+    "r1_print_resolution": [
+      "gap of the last two rows read from P_n"
+    ],
+    "r1_kskp_met": [
+      "kt 10 % higher in every rate set"
+    ],
+    "r1_kskf_met": [
+      "kt 10 % higher in every rate set"
     ],
     "r1_rate_ksI": [
       "kt 10 % higher in every rate set"
@@ -651,6 +747,43 @@
       "finished chains lose 0.2 % more squared length than growing ones gain",
       "combination term of the second moment halved",
       "kt 10 % higher in the moments"
+    ],
+    "r2_rel10_supplied_lo": [
+      "finished chains lose 0.2 % more squared length than growing ones gain",
+      "combination term of the second moment halved",
+      "factor 2 of the closing relation dropped",
+      "kt 10 % higher in the moments"
+    ],
+    "r2_rel10_supplied_hi": [
+      "combination term of the second moment halved",
+      "factor 2 of the closing relation dropped"
+    ],
+    "r2_own10_supplied_1e4": [
+      "finished chains lose 0.2 % more squared length than growing ones gain",
+      "combination term of the second moment halved",
+      "kt 10 % higher in the moments"
+    ],
+    "r2_own10_share_max": [
+      "finished chains lose 0.2 % more squared length than growing ones gain",
+      "combination term of the second moment halved",
+      "kt 10 % higher in the moments"
+    ],
+    "r2_square_blowup_11": [
+      "combination share 0.6 in the moments",
+      "attack proportional to the length in the test of the squared length"
+    ],
+    "r2_square_blowup_20": [
+      "combination share 0.6 in the moments",
+      "attack proportional to the length in the test of the squared length"
+    ],
+    "r2_zero_over_error_lo": [
+      "finished chains lose 0.2 % more squared length than growing ones gain",
+      "combination share 0.6 in the moments"
+    ],
+    "r2_zero_over_error_hi": [
+      "finished chains lose 0.2 % more squared length than growing ones gain",
+      "combination term of the second moment halved",
+      "combination share 0.6 in the moments"
     ],
     "r2_share_10s": [
       "combination term of the second moment halved",

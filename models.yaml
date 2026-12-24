@@ -10297,7 +10297,8 @@ models:
       Wulkow's radical polymerisation with transfer to polymer, rebuilt from Eq. 12 and Table 3 as moment equations and as full
       chain-length distributions on a graded grid. He finds that the closing relation of Hulburt and Katz works in this case.
       For the weight average it does, and so does the same relation multiplied by 0, 2 or 10: transfer to polymer changes no
-      chain length, so the third moment drops out of the balance over all chains. The page shows where that ends (strong
+      chain length, so the third moment cancels from the balance over all chains and returns only through the growing chains,
+      which hold little of the second moment. The page shows where that ends (strong
       branching, an attack that rises faster than the chain length) and what the relation misses (the longest chains), and
       compares the printed rate of initiation with the printed averages.
     section: J

@@ -4,6 +4,8 @@ import sys
 from dataclasses import replace
 from pathlib import Path
 
+import pytest
+
 HERE = Path(__file__).resolve().parent
 sys.path.insert(0, str(HERE))
 sys.path.insert(0, str(HERE.parents[1] / "shared"))
@@ -40,3 +42,13 @@ def test_three_equations():
     """The reuse advice against the full moments for another transfer constant and combination share."""
     kin = replace(M.BASIC, kl=0.8, pair_share=0.3)
     assert abs(M.three_equations(kin) / M.moments(kin)["Pw"] - 1) < 2e-4
+
+
+def test_reduced_studies_reject_other_kinetics():
+    """The reduced studies have the rate ks I and a constant kt only, and say so."""
+    for other in (dict(law="IM"), dict(gel="exp"), dict(alpha=0.4)):
+        kin = replace(TRANSFER, **other)
+        for call in (lambda: M.three_equations(kin), lambda: M.order_study(kin, 1, 0.0, 0.5),
+                     lambda: M.inverse_second_moment(0.5, kin)):
+            with pytest.raises(ValueError):
+                call()

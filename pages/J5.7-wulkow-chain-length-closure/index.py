@@ -26,17 +26,22 @@
 #
 # **Catalog ID:** `J5.7` · **Structures:** `S11`, `S1` · **Tier:** T2
 #
-# When growing polymer chains attack finished ones, the moment equations for the average chain lengths ask for a third moment, and
-# Wulkow (1996) supplies it with a closing relation of Hulburt and Katz (1964). He compares the averages with those of his solver for the
-# full distribution and concludes that in this case the relation works. **Rebuilt from his equations, the relation gives the weight average
-# to 0.002 %, and the same relation multiplied by 0, 2 or 10 still gives it to less than 0.05 %: the attack swaps a growing and a
-# finished chain without changing either length, so the third moment drops out of the balance over all chains.** The relation says less
-# about the longest chains: it gives a z-average of 5393 where the moment balances give 8802, and the gamma distribution behind it holds 2.6 % of
-# the mass in chains above 10 000 units where the computed distribution holds 5.8 %. This holds for a rate of attack proportional to the chain length, a constant
-# termination coefficient, `kl = 0.5` and a rate of initiation `ks I` (inferred).
+# When growing polymer chains attack finished ones, the balance for the second moment of the finished chains asks for the third;
+# Wulkow (1996) takes it from a relation of Hulburt and Katz (1964) and finds a weight average of 3081, against 3188 from his solver for
+# the full distribution, "so in this case the closing relation works". **Solved again from his equations, the weight average hardly depends
+# on that relation: multiplied by 0 or by 10, it changes the result by less than 0.05 %. The attack turns a growing chain into a finished
+# one and the reverse without changing a length, so the third moment cancels from the second-moment balance over all chains and comes back
+# only through the growing chains, which hold a very small share of that moment.** Write that balance over all chains, neglect the growing
+# chains' share of it, and the weight average needs no closing relation. This holds for an attack proportional to the chain length, a
+# termination coefficient that does not depend on it, and weak branching (`kl = 0.5`; rate of initiation inferred); the relation itself is
+# poor, its z-average is 39 % too low.
 #
-# Two limits belong to it. The insensitivity is lost as the second moment approaches its divergence (between `kl = 1` and `1.35`, R2), and
-# the argument stops when the rate of attack rises faster than the first power of the chain length.
+# Three limits belong to it (R2). The insensitivity is lost as the second moment approaches its divergence (between `kl = 1` and `1.35`,
+# where it diverges within the batch once the growing chains' share is dropped). The argument stops when the rate of attack rises faster than
+# the first power of the chain length. And the third moment supplied must not run away from the true one: ten times the relation supplies
+# 6 to 10 times the true value and does no harm, but a run fed with ten times its own third moment drives its own growth and passes through a
+# state without physical meaning (more squared length in the growing chains than in all chains). Wulkow's own two averages differ by 3.5 %;
+# in the page's equations the relation changes the weight average by only 0.002 %, so it does not explain that gap.
 
 # %%
 # Bootstrap: the pymrm this page was checked with, and the gallery files it was
@@ -100,7 +105,7 @@ def say(text, **v):
 #
 # Hulburt and Katz (1964) obtained the relation (their Eq. 3.14, p. 563) from the leading term of a Laguerre series, which is a gamma distribution. They offer
 # it as a check: compute the third moment from its own balance as well and confront the two (p. 564). `J2.1` treats that check for a population balance of growing particles.
-# Moments for this kind of branching are older than the paper: Ray (1972, p. 50) credits Beasley, and Bamford and Tompa, whose papers were not read here.
+# Moments for this kind of branching are older than the paper: Ray (1972, p. 50) credits Beasley, and Bamford and Tompa, whose papers were not read here. Ray also lists later workers (p. 50) and credits Bamford and Tompa with a Laguerre series for chain-length distributions (p. 27).
 
 # %% [markdown]
 # ## The published model
@@ -157,7 +162,8 @@ print("runs of Table 3:", ", ".join(M.RUNS), "and the closing relation")
 #
 # Table 3 (p. 413) is transcribed as printed. The curves of Fig. 4 and the peak heights of Figs. 5 to 7 are **DIGITISED** model curves of the paper; no
 # verdict rests on them. There are no measurements. Two further files hold values computed by other scripts, without pymrm and without the page's code: the check values,
-# and averages from direct solves of every size class. Fig. 8 of the paper shows no result of this example and is not used.
+# and averages from direct solves of every size class. Both files are stored; this notebook does not run those solves. Fig. 8 of the paper
+# shows no result of this example and is not used.
 
 # %%
 table = load_data("wulkow-1996-table3.csv", page=PAGE)
@@ -174,7 +180,7 @@ DATA = {"table3": table, "fig4": fig4, "peaks": peaks,
 # ## PyMRM implementation
 #
 # **Moments.** Eleven ODEs (SciPy, BDF): $I$, $M$, the moments of order 0 to 3 of the growing chains and of order 0 to 4 of all chains. The free
-# run takes $\mu_3 = T_3 - l_3$ from the balances; the closed run takes it from the relation. pymrm plays no part here.
+# run takes $\mu_3 = T_3 - l_3$ from the balances (the balance of $l_3$ takes $\mu_4 = T_4$); the closed run takes it from the relation. pymrm plays no part here.
 #
 # **Distributions.** The chain length is the coordinate of the pymrm operators.
 #
@@ -186,6 +192,7 @@ DATA = {"table3": table, "fig4": fig4, "peaks": peaks,
 # - Combination uses the fixed pivot of `J2.4`, which keeps the number and the mass of the chains.
 # - $I$, $M$, $P$ and $D$ form one Newton system with the exact dense Jacobian. The unknowns are scaled: $P$ is about $10^{-9}$ and an unscaled step tolerance would accept anything. Growing chains are not taken as quasi-steady.
 # - 100 L-stable two-stage time steps. Every stage asserts that Newton converged and that initiator and growing chains stay positive (down to round-off for a consumed initiator).
+# The termination row with the rate $k_s I M$ uses 400 time steps and $q$ = 1.2 and 1.1 instead.
 #
 # **Reading of the peak, CHOSEN.** The cell values of $s^2 D_s$ carry a small scatter from the uneven integer cell widths, and a flat maximum turns that into an uncertain position; so the peak is read from a local fit
 # (a cubic in $\ln s$ through the cells within 0.2 of the highest one, a parabola when there are fewer than five), for every run. The reading was chosen after comparison with the direct solve of all size classes, for the basic and the transfer run.
@@ -221,7 +228,7 @@ def averages_table(tag):
         print(f"{r.example:<18}{r.Pn:>12d}{n:>10.1f}{100 * dn:>+8.2f}{r.Pw:>13d}{w:>10.1f}{100 * dw:>+8.2f}")
 
 
-print("rate of initiation ks I (inferred); deviation = printed / computed - 1")
+print("deviation = printed / computed - 1 in all tables of this page\n\nrate of initiation ks I (inferred)")
 averages_table("ksI")
 print("\nrate of initiation ks I M (as printed)")
 averages_table("printed")
@@ -239,19 +246,20 @@ say("**The two last rows.** The solver's 3188 lies <<g:.1f>> % above the 3081 of
 
 # %% [markdown]
 # **The rate of initiation.** There is a discrepancy between the printed rate $k_s I M$ and the printed results: the paper prints the factor $M$ consistently (pp. 395, 411 and 412), yet the results in Table 3 follow without it.
-# The table below scores rates and constants on seven printed numbers: $P_n$ and $P_w$ of the basic, gel-effect and closing rows, and the conversion of "about 52%" (p. 412). The changed constants come from a search done before this page; the page computes only their scores.
+# The table below scores rates and constants on seven printed numbers: $P_n$ and $P_w$ of the basic, gel-effect and closing rows, and the conversion of "about 52%" (p. 412). The $P_w$ of the termination and transfer rows are left out: the first needs a full distribution for each set, and the second shares its computed value with the closing row, so no set can bring both closer than about half the gap between their two printed values. The changed constants come from a search done before this page; the page computes only their scores.
 
 # %%
 print(f"{'rate and constants':<46}{'worst of 7':>11}{'averages':>10}{'  P_w of Fig. 4, 20 to 100 ks':>30}{'conversion, 20 ks':>19}")
 for k, v in B["rates"].items():
     print(f"{k:<46}{100 * v['worst']:>9.1f} %{100 * v['averages']:>8.1f} %{100 * v['Pw_lo']:>+15.1f} to{100 * v['Pw_hi']:>+6.1f} %{100 * v['X20']:>+17.1f} %")
 say("$k_s I$ is the reading in this table that changes no constant and stays within 1 % (worst <<a:.2f>> %). The printed rate misses by up to <<b:.0f>> %, and by <<c:.0f>> % after the best change of $k_s$ alone that the search found. With **two** constants changed it comes "
-    "close as well (<<d:.1f>> % with $k_s$ and $k_t$; averages within <<e:.1f>> % with $k_s$ and $k_f$, conversion off by <<h:.1f>> %). So the rate $k_s I$ is inferred, not established. The DIGITISED conversion curve of Fig. 4 fits none of them: at 20 000 s it reads <<x:.3f>>, "
+    "close as well (<<d:.1f>> % with $k_s$ and $k_t$; averages within <<e:.1f>> % with $k_s$ and $k_f$, conversion off by <<h:.1f>> %). On all ten averages two refits of the printed rate also meet 8 "
+    "($k_s$ with $k_p$: <<m:d>>; $k_s$ with $k_f$: <<q:d>>). So the rate $k_s I$ is inferred, not established. The DIGITISED conversion curve of Fig. 4 fits none of them: at 20 000 s it reads <<x:.3f>>, "
     "computed <<y:.3f>> with $k_s I$, while the end value agrees.",
     a=100 * B["r1_rate_ksI"], b=100 * B["r1_rate_printed"], c=100 * B["r1_rate_one"], d=100 * B["r1_rate_ks_kt"], e=100 * B["r1_rate_ks_kf_averages"],
-    h=100 * B["rates"]["ks I M, ks = 1.29e-5, kf = 0.0185"]["worst"], x=fig4.conversion.iloc[0], y=B["r1_fig4_X20_value"])
+    h=100 * B["rates"]["ks I M, ks = 1.29e-5, kf = 0.0185"]["worst"], m=B["r1_kskp_met"], q=B["r1_kskf_met"], x=fig4.conversion.iloc[0], y=B["r1_fig4_X20_value"])
 say("**The message does not rest on this choice.** Over the <<n:d>> sets of the table, setting the third moment to zero moves $P_w$ by at most <<a:.1e>>, the relation itself by at most <<b:.1e>>, and the relation's "
-    "z-average is <<c:.2f>> to <<d:.2f>> times the one from the balances.", n=len(B["rate_shifts"]), a=B["r2_sets_x0_max"] * 1.05, b=B["r2_sets_x1_max"] * 1.05,
+    "z-average is <<c:.2f>> to <<d:.2f>> times the one from the balances.", n=len(B["rate_shifts"]), a=B["r2_sets_x0_max"], b=B["r2_sets_x1_max"],
     c=B["r2_sets_Pz_min"], d=B["r2_sets_Pz_max"])
 
 # %% [markdown]
@@ -263,7 +271,7 @@ say("**The message does not rest on this choice.** Over the <<n:d>> sets of the 
 # \frac{dl_1}{dt} = R_i + k_p M l_0 + k_f M (l_0 - l_1) - k_t l_0 l_1 + k_l (l_0 \mu_2 - \mu_1 l_1)$$
 #
 # No third moment appears. It enters only in the balance of $l_2$, the squared length of the *growing* chains, and $\mu_2 = T_2 - l_2$ needs $l_2$ as a small correction. A larger third moment
-# makes $l_2$ larger and $\mu_2$ smaller, so $P_w$ falls. The argument takes three conditions: a rate of attack proportional to the chain length (or to a lower power), a termination coefficient that does not depend on the chain length,
+# makes $l_2$ larger and $\mu_2$ smaller, so $P_w$ falls. The argument takes three conditions: a rate of attack proportional to the chain length, a termination coefficient that does not depend on the chain length,
 # and growing chains that hold a small share of the second moment. Combination or disproportionation makes no difference to the cancellation. This is worked out for this page, not claimed as new; adding up growing and finished chains is an established device.
 #
 # The test multiplies the closing relation by a factor, so that the closed equations stay a model on their own.
@@ -278,18 +286,27 @@ print(f"\n{'kl':>5}{'P_w':>10}{'relation x 0':>15}{'relation x 1':>15}")
 for k in M.KLS:
     print(f"{k:>5g}{B[f'r2_kl{k:g}_Pw']:>10.0f}{100 * B[f'r2_kl{k:g}_x0']:>+13.4f} %{100 * B[f'r2_kl{k:g}_x1']:>+13.4f} %")
 say("**Limit 1: strong branching.** The insensitivity is lost as $k_l$ grows: setting the third moment to zero moves $P_w$ by <<a:.2f>> % at $k_l = 1$, <<b:.2f>> % at 1.2 and <<c:.1f>> % at 1.3. From $k_l$ = <<d:.3f>> the second moment "
-    "diverges within the batch (growing chains quasi-steady, their squared length dropped). Nothing is said beyond 1.3.",
+    "diverges within the batch if the growing chains' share is dropped (growing chains quasi-steady). In the full balances it stays finite, because the growing chains hold at most the monomer charged. No average is given beyond 1.3.",
     a=100 * B["r2_kl1_x0"], b=100 * B["r2_kl1.2_x0"], c=100 * B["r2_kl1.3_x0"], d=B["r2_kl_divergence"])
 say("**Limit 2: order of the attack.** If the rate of attack goes as the chain length squared (the page's own case, $k = 0.5/3071$, growing chains quasi-steady), the relation times 0, 0.5 and 1 gives $P_w$ = <<a:.0f>>, <<b:.0f>> and <<c:.0f>>, because the first "
-    "moment of the growing chains then needs the third moment; larger factors are not computed here.", a=B["r2_square_x0"], b=B["r2_square_x0.5"], c=B["r2_square_x1"])
-say("**Limit 3: a closure that feeds on itself.** The factor multiplies the relation of Hulburt and Katz, which uses lower moments. Taking instead twice the third moment of the run's own balance changes $P_w$ by <<a:+.2f>> %, and ten times it by "
-    "<<b:+.0f>> %, because the error then grows with the solution. So the statement is about the relation and its multiples from 0 to 100 at $k_l = 0.5$, not about any third moment whatever.", a=100 * B["r2_own_x2"], b=100 * B["r2_own_x10"])
+    "moment of the growing chains then needs the third moment. At 1.1 and 2 times the relation the second moment runs away within the batch (it passes <<L:.0e>> at <<d:.0f>> s and <<e:.0f>> s).",
+    a=B["r2_square_x0"], b=B["r2_square_x0.5"], c=B["r2_square_x1"], d=B["r2_square_blowup_11"], e=B["r2_square_blowup_20"], L=M.BLOWUP_T2)
+print(f"{'time (s)':>9}{'relation x 10: supplied / true':>32}{'own x 10: supplied / true':>27}{'l2 / T2':>9}{'P_w':>8}")
+for t, a, b, share, pw in B["own10_course"]:
+    print(f"{t:>9.0f}{a:>32.1f}{b:>27.3g}{share:>9.2g}{pw:>8.0f}")
+say("**Limit 3: size of the third moment.** What counts is the third moment supplied against the true one. From 1000 s on the relation times 10 supplies <<lo:.0f>> to <<hi:.0f>> times the true one. Ten times the "
+    "third moment of the run's own balance is another thing: it drives its own growth and is <<r:.0e>> times the true one at 10 000 s. At some of the printed times the growing chains then hold more squared length than all chains together "
+    "($\\mu_2 < 0$, $l_2 / T_2$ up to <<s:.1f>>). That run is unphysical; it ends <<b:+.0f>> % off. Twice the own third moment changes $P_w$ by <<a:+.2f>> %.",
+    lo=B["r2_rel10_supplied_lo"], hi=B["r2_rel10_supplied_hi"], r=B["r2_own10_supplied_1e4"], s=B["r2_own10_share_max"],
+    b=100 * B["r2_own_x10"], a=100 * B["r2_own_x2"])
+say("The 0.002 % of the relation is a difference between two moment runs (tolerance 1e-10). The direct solve confirms $P_w$ to <<d:.3f>> % and Table 3 is printed to <<p:.2f>> %, so neither could show it.",
+    d=100 * B["r2_direct_gap"], p=100 * B["r1_print_resolution"])
 
 # %%
 fig, ax = plt.subplots(1, 2, figsize=(10, 3.8))
 for f, m in ((0, "o"), (1, "s")):
     ax[0].semilogy(M.KLS, [100 * B[f"r2_kl{k:g}_x{f}"] for k in M.KLS], m + "-", label=f"closing relation times {f}")
-ax[0].axvline(B["r2_kl_divergence"], color="k", ls=":", label="second moment diverges")
+ax[0].axvline(B["r2_kl_divergence"], color="k", ls=":", label="second moment diverges\n(growing share dropped)")
 ax[0].set(xlabel="transfer constant $k_l$", ylabel="change of $P_w$ (%)", title="Error of the weight average")
 ax[0].legend()
 t = np.geomspace(10, 150000, 60)
@@ -300,8 +317,8 @@ plt.show()
 
 # %%
 say("**Where the closure does matter.** Hulburt and Katz (p. 564) advise to compute the third moment from its own balance and to confront it with the relation. Applied here, with the relation in place, "
-    "the relation gives $P_z$ = <<a:.0f>> and the balance <<b:.0f>>: the relation is <<d:.0f>> % lower, so their check does raise a warning, without any full distribution. The closure-free moments give <<c:.0f>>; against that the relation is <<e:.0f>> % low. "
-    "The warning concerns the third moment and says nothing about the error of $P_w$. `J2.1` finds the same direction for its case: the check overstates the miss of the lower moment.",
+    "the relation gives $P_z$ = <<a:.0f>> and the balance <<b:.0f>>: the relation is <<d:.0f>> % lower, which the page reads as a warning (the paper prints no tolerance), without any full distribution. The closure-free moments give <<c:.0f>>; against that the relation is <<e:.0f>> % low. "
+    "The warning concerns the third moment and says nothing about the error of $P_w$. For that they have a second guide, the stability of the lower moments when the truncation is changed (p. 574); the factors above are a test in that spirit. `J2.1` finds the same direction for its case: the check overstates the miss of the lower moment.",
     a=B["r2_Pz_relation"], b=B["r2_Pz_own"], c=B["r2_Pz_true"], d=100 * B["r2_relation_below_own"], e=100 * B["r2_relation_below_true"])
 
 # %% [markdown]
@@ -317,7 +334,8 @@ print(f"gamma distribution: shape {gam.shape:.4f}, scale {gam.scale:.1f}")
 print(f"{'':<34}{'computed':>10}{'gamma':>10}")
 print(f"{'highest s^2 D_s':<34}{B['r3_peak']:>10.3f}{B['r3_gamma_peak']:>10.3f}")
 print(f"{'  at the chain length':<34}{B['r3_peak_s']:>10.0f}{B['r3_gamma_peak_s']:>10.0f}")
-middle = [100 * (d.mass_above(1e3) - d.mass_above(1e4)) for d in (fine, gam)]
+a3 = [M.grid(M.RUNS["Transfer"], q).mass_above(1e3) for q in (1.1, 1.05)]
+middle = [100 * (a3[1] + (a3[1] - a3[0]) / 3 - B["r3_above_1e4"]), 100 * (gam.mass_above(1e3) - gam.mass_above(1e4))]
 print(f"{'mass from 1000 to 10 000 (%)':<34}{middle[0]:>10.1f}{middle[1]:>10.1f}")
 print(f"{'mass above 10 000 units (%)':<34}{100 * B['r3_above_1e4']:>10.2f}{100 * B['r3_gamma_above_1e4']:>10.2f}")
 print(f"{'mass above 20 000 units (%)':<34}{100 * B['r3_above_2e4']:>10.3f}{100 * B['r3_gamma_above_2e4']:>10.3f}")
@@ -359,7 +377,7 @@ say("The computed peak heights lie within <<g:.2f>> of the DIGITISED ones (readi
 # %% [markdown]
 # ## Validation
 #
-# Independent of the page's equations: the direct solve of all size classes (rows `d_` of the check table and the file of size-class values). Independent of each other: the moments (no grid) and the distributions (no moment equation).
+# Independent of the page's moment equations, grid and time steps, with the same balances and constants: the direct solve of all size classes (rows `d_` of the check table and the file of size-class values). Independent of each other: the moments (no grid) and the distributions (no moment equation).
 # The self-convergence order needs no reference; the error of the extrapolated limit uses one.
 
 # %%
@@ -369,7 +387,7 @@ for n in ref:
     v = B[f"ladder_{n}"]
     print(f"{n:<12}" + "".join(f"{x:>9.1f}" for x in v) + f"{B['v_order_' + n]:>9.3f}{v[2] + (v[2] - v[1]) / 3:>14.2f}{ref[n]:>14.2f}")
 say("**Grid.** The self-convergence orders of $P_w$ run from <<a:.2f>> to <<b:.2f>> (window 1.7 to 2.2). The limits extrapolated with order 2 differ from the moments by <<c:.1e>> (basic) and <<d:.1e>> (transfer), and from the direct solve by <<e:.1e>> (termination, whose moments do not close); the bound is 1e-3. "
-    "The mass above 10 000 units differs from that of the direct solve by a relative <<f:.0e>>.",
+    "The mass above 10 000 units agrees with the direct solve to its four digits (relative difference <<f:.0e>>).",
     a=B["v_order_min"], b=B["v_order_max"], c=B["v_limit_basic"], d=B["v_limit_transfer"], e=B["v_limit_termination"], f=B["r3_tail_gap"])
 say("**Round-off companion.** The finest difference of the basic ladder is more than 1000 times the effect of a thousandfold looser Newton tolerance. **Time.** 50, 100 and 200 steps give the order <<o:.2f>> for $P_w$; from 100 to 200 steps it changes by <<s:.1e>> ($q$ = 1.1, transfer run).",
     o=B["v_step_order"], s=B["v_step_change"])
@@ -398,6 +416,9 @@ SPEC = {
     "r1_met_printed": ("exact", dict(margin=B["r1_margin_printed"], min_margin=1e-3, note="of 10, rate ks I M")),
     "r1_largest_ksI": V(1e-2), "r1_largest_printed": V(1e-2), "r1_X_ksI": V(1e-4), "r1_X_printed": V(1e-4),
     "r1_transfer_dev": V(1e-2), "r1_termination_dev": V(1e-2), "r1_printed_gap": V(),
+    "r1_table_transfer_Pw": V(), "r1_table_closing_Pw": V(), "r1_print_resolution": V(1e-2),
+    "r1_kskp_met": ("exact", dict(margin=B["r1_kskp_margin"], min_margin=1e-4, note="of 10 averages within 2.5 %, ks and kp refitted")),
+    "r1_kskf_met": ("exact", dict(margin=B["r1_kskf_margin"], min_margin=1e-4, note="of 10, ks and kf refitted")),
     "r1_rate_ksI": V(1e-2), "r1_rate_printed": V(1e-2), "r1_rate_one": V(1e-2), "r1_rate_ks_kt": V(1e-2), "r1_rate_ks_kf_averages": V(1e-2),
     "r1_fig4_X20": V(1e-2), "r1_fig4_X20_value": V(1e-3), "r1_fig4_Pw": V(1e-2),
     "r2_Pw_free": V(1e-5), "r2_Pw_relation": V(1e-5),
@@ -408,6 +429,8 @@ SPEC = {
     "r2_shift_x2": V(2e-2), "r2_shift_x10": V(2e-2), "r2_shift_x100": V(2e-2),
     "r2_max_shift_0_to_10": bound(CH, "largest change of P_w, relation times 0, 0.5, 1, 2, 10", max=5e-4),
     "r2_own_x2": V(2e-2), "r2_own_x10": V(2e-2),
+    "r2_rel10_supplied_lo": V(2e-2), "r2_rel10_supplied_hi": V(2e-2), "r2_own10_supplied_1e4": V(2e-2), "r2_own10_share_max": V(2e-2),
+    "r2_square_blowup_11": V(1e-2), "r2_square_blowup_20": V(1e-2), "r2_zero_over_error_lo": V(2e-2), "r2_zero_over_error_hi": V(2e-2),
     "r2_share_10s": V(1e-2), "r2_share_1000s": V(1e-2), "r2_share_10000s": V(1e-2), "r2_share_30000s": V(1e-2), "r2_share_end": V(1e-2),
     "r2_Pz_true": V(1e-4), "r2_Pz_relation": V(1e-4), "r2_Pz_own": V(1e-4), "r2_relation_below_true": V(), "r2_relation_below_own": V(),
     "r2_sets_x0_max": bound(CH, "third moment zero, eight rate sets", max=2e-4), "r2_sets_x1_max": bound(CH, "the relation, eight rate sets", max=1e-4),
@@ -459,8 +482,8 @@ ROWS = [  # (label, configuration, studies rerun)
     ("ks I put in place of the printed rate", replace(C0, printed_law="I", table_levels=(1.2, 1.1)), ("table",)),
     ("printed rate ks I M put in place of ks I", replace(C0, base=replace(K0, law="IM"), table_levels=(1.2, 1.1)), ("table",)),
     ("gap of the last two rows read from P_n", replace(C0, gap_column="Pn"), ("table",)),
-    ("kt 10 % higher in every rate set", replace(C0, pair_scale=1.1), ("rates",)),
-    ("finished chains lose 0.2 % more squared length than growing ones gain", replace(C0, leak=-0.002), ("closure", "kl", "rates")),
+    ("kt 10 % higher in every rate set", replace(C0, pair_scale=1.1), ("rates", "sets")),
+    ("finished chains lose 0.2 % more squared length than growing ones gain", replace(C0, leak=-0.002), ("closure", "kl", "sets")),
     ("combination term of the second moment halved", replace(C0, pair_l1=0.5), ("closure", "kl")),
     ("factor 2 of the closing relation dropped", replace(C0, two=1.0), ("closure", "distribution")),
     ("combination share 0.6 in the moments", replace(C0, base=replace(K0, pair_share=0.6)), ("kl",)),
@@ -492,8 +515,9 @@ caught = {n for _, n, _, c in BREAK if c}
 print(f"\n{len(ROWS)} rows; {len(caught)} of {len(SPEC)} claims are failed by at least one row; open: {', '.join(sorted(set(SPEC) - caught)) or 'none'}")
 print(f"run time (here {time.time() - T_START:.0f} s)")
 # the numbers of the opening paragraph
-for literal, name in (("0.002 %", "r2_shift_x1"), ("less than 0.05 %", "r2_max_shift_0_to_10"), ("5393", "r2_Pz_relation"), ("8802", "r2_Pz_true"),
-                      ("2.6 %", "r3_gamma_above_1e4"), ("5.8 %", "r3_above_1e4"), ("1.35", "r2_kl_divergence")):
+for literal, name in (("3081", "r1_table_closing_Pw"), ("3188", "r1_table_transfer_Pw"), ("less than 0.05 %", "r2_max_shift_0_to_10"),
+                      ("39 %", "r2_relation_below_true"), ("1.35", "r2_kl_divergence"), ("6", "r2_rel10_supplied_lo"), ("10", "r2_rel10_supplied_hi"),
+                      ("3.5 %", "r1_printed_gap"), ("0.002 %", "r2_shift_x1"), ("0.3", "r2_zero_over_error_lo"), ("3.2", "r2_zero_over_error_hi")):
     claims.says(literal, name)
 
 # %% [markdown]
@@ -519,11 +543,11 @@ say("The case $k_l = 0.8$ with a combination share of 0.3 was also solved as a f
 # ## Reuse
 #
 # - **For $P_w$ with transfer to polymer, write the second-moment balance over all chains and drop the growing chains' share.** No closure is needed: `three_equations(kin)` solves for the monomer, the number of chains and $T_2$. It was run for the cases printed above, against
-#   the full moments and once against the full distribution. It needs an attack proportional to the chain length and a constant $k_t$, and its error grows towards the divergence of the second moment.
-# - **Before you trust a closed third moment, compare it with its own balance**, as Hulburt and Katz advise. Read the outcome as a statement about the third moment only.
-# - **When the tail matters, or $k_t$ depends on the chain length, solve the distribution:** `ChainLengthModel(kin, q).solve()`. Use at least two values of `q` and extrapolate; the averages converge with second order.
+#   the full moments and once against the full distribution. It needs a rate of initiation `ks I`, an attack proportional to the chain length and a constant $k_t$ (it stops with an error for the other settings of `Kinetics`), and its error grows towards the divergence of the second moment.
+# - **Before you trust an average from closed moments, change the closure and see whether that average moves** (in the spirit of Hulburt and Katz, p. 574). In the table of R2 the change of $P_w$ when the relation is set to zero is 0.3 to 3.2 times its error for `kl` from 0.5 to 1.3, so it gives the order of magnitude only. Their comparison of the third moment with its own balance (p. 564) tells about the third moment.
+# - **When the tail matters, or $k_t$ depends on the chain length, solve the distribution:** `ChainLengthModel(kin, q, Numerics(longest=...)).solve()`. Use at least two values of `q` and extrapolate; the averages converge with second order once the grid is long enough. Check that first: compare the averages with those on a longer grid (or with the moments where they close) and look at the share of the polymer in the last cell, `result["last_cell"]`. The default end of the grid served the runs of this page at `kl = 0.5` and `0.8`; at `kl = 1.2` it gives a weight average well below that of the moments, and a grid ten times as long agrees with them closely.
 # - **Another system:** change the constants in `Kinetics`. A faster initiator needs more time steps: the stages stop with an error when the initiator or the growing chains turn negative.
-# - **Related pages:** `J2.1` (the same closing relation for growing particles), `J2.4` (the fixed pivot), `J2.5` (closing moments by quadrature), `J5.1` (moments of radical polymerisation), `J5.3` (the gel effect), `J5.6` (emulsion polymerisation), `J5.8` (site types from a chain-length distribution).
+# - **Related pages:** `J2.1` (Hulburt and Katz for growing particles; there this relation is the check, not the closure), `J2.4` (the fixed pivot), `J2.5` (closing moments by quadrature), `J5.1` (moments of radical polymerisation), `J5.3` (the gel effect), `J5.6` (emulsion polymerisation), `J5.8` (site types from a chain-length distribution).
 
 # %%
 # Claims: prints every registered number, writes agreement.json for CI, and

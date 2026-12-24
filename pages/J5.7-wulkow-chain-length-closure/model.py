@@ -185,11 +185,23 @@ def growing_quasi_steady(M, I, kin):
     return l0, kin.kf * M + kin.kt0 * l0
 
 
-def order_study(kin, power, factor, k_attack):
+BLOWUP_T2 = 1e12                        # second moment at which a run of the order study counts as run away (CHOSEN)
+
+
+def _reduced_conditions(kin):
+    """Stop for the settings of ``Kinetics`` that the reduced studies do not have."""
+    if kin.law != "I" or kin.gel != "none" or kin.alpha:
+        raise ValueError("needs the rate ks I and a constant kt")
+
+
+def order_study(kin, power, factor, k_attack, blowup=False):
     """Weight average when the rate of attack goes as ``k_attack * r**power`` (growing chains quasi-steady, l2 dropped).
 
     With ``power = 1`` the balance of l1 needs m2, with ``power = 2`` it needs m3, taken as ``factor`` times the relation.
+    With ``blowup`` the return value is the time at which T2 passes ``BLOWUP_T2``, or the end of the batch if it does not.
+    Needs the rate ``ks I`` and a constant ``kt``.
     """
+    _reduced_conditions(kin)
     scale = np.array([10.0, 1e-2, 1e4])
 
     def rhs(t, z):
@@ -203,9 +215,16 @@ def order_study(kin, power, factor, k_attack):
         return np.array([-R - (kin.kp + kin.kf) * M * l0, R + kin.kf * M * l0 - ktc / 2 * l0**2,
                          R + kin.kp * M * (2 * l1 + l0) + kin.kf * M * l0 + ktc * l1**2]) / scale
 
-    sol = solve_ivp(rhs, (0.0, kin.t_end), np.array([kin.M0, 0.0, 0.0]) / scale, method="LSODA", rtol=1e-10, atol=1e-13)
-    if sol.status != 0:
+    def run_away(t, z):
+        return z[2] * scale[2] - BLOWUP_T2
+
+    run_away.terminal = True
+    sol = solve_ivp(rhs, (0.0, kin.t_end), np.array([kin.M0, 0.0, 0.0]) / scale, method="LSODA", rtol=1e-10, atol=1e-13,
+                    events=run_away if blowup else None)
+    if sol.status < 0:
         raise RuntimeError(f"order study: {sol.message}")
+    if blowup:
+        return float(sol.t[-1])
     M, _, T2 = sol.y[:, -1] * scale
     return T2 / (kin.M0 - M)
 
@@ -216,14 +235,17 @@ def three_equations(kin):
     The balance over all chains contains no transfer to polymer; the squared length of the growing chains is dropped. Needs
     the rate ``ks I``, a constant ``kt`` and an attack proportional to the length.
     """
+    _reduced_conditions(kin)
     return order_study(kin, 1, 0.0, kin.kl)
 
 
 def inverse_second_moment(kl, kin=BASIC, t_switch=1000.0):
     """1/T2 at the end of the batch (growing chains quasi-steady, l2 dropped); negative when T2 diverged on the way.
 
-    The inverse passes through zero smoothly, so the divergence is an ordinary root in ``kl``.
+    The inverse passes through zero smoothly, so the divergence is an ordinary root in ``kl``. Needs the rate ``ks I``
+    and a constant ``kt``.
     """
+    _reduced_conditions(kin)
     ktc = kin.pair_share * kin.kt0
 
     def rates(t, M):
@@ -628,42 +650,58 @@ def study_table(cfg, data):
                 f"r1_X_{tag}": moments(c.base)["X"]}
     p = data["table3"].set_index("example")[cfg.gap_column]
     out["r1_printed_gap"] = p["Transfer"] / p["Closing relation"] - 1
+    out["r1_table_transfer_Pw"], out["r1_table_closing_Pw"] = float(p["Transfer"]), float(p["Closing relation"])
+    out["r1_print_resolution"] = 1 / p["Closing relation"]
     out["r1_transfer_dev"] = out["dev_ksI"]["Transfer"][1]
     out["r1_termination_dev"] = out["dev_ksI"]["Termination"][1]
     return out
 
 
 def score_rates(kin, data):
-    """Worst miss of a rate set over seven printed numbers, and its misses on the digitised P_w and conversion of Fig. 4."""
+    """Worst miss (printed over computed minus 1) of a rate set over seven printed numbers, and on Fig. 4 (DIGITISED)."""
     p, fig = data["table3"].set_index("example"), data["fig4"]
     fig = fig[(fig.t_ks >= 20) & (fig.t_ks <= 100)]
     g, h = moments(replace(kin, gel="exp")), moments(replace(kin, kl=0.5), RELATION)
     course = moments(kin, FREE, tuple(1e3 * t for t in fig.t_ks))
     b = moments(kin)
-    miss = [o[k] / p.loc[r, k] - 1 for r, o in (("Basic model", b), ("Gel-effect", g), ("Closing relation", h)) for k in ("Pn", "Pw")]
-    pw = [o["Pw"] / v - 1 for o, v in zip(course, fig.Pw)]
-    return {"averages": max(np.abs(miss)), "worst": max(np.abs(miss + [b["X"] / 0.52 - 1])), "X20": course[0]["X"] / fig.conversion.iloc[0] - 1,
+    miss = [p.loc[r, k] / o[k] - 1 for r, o in (("Basic model", b), ("Gel-effect", g), ("Closing relation", h)) for k in ("Pn", "Pw")]
+    pw = [v / o["Pw"] - 1 for o, v in zip(course, fig.Pw)]
+    return {"averages": max(np.abs(miss)), "worst": max(np.abs(miss + [0.52 / b["X"] - 1])), "X20": fig.conversion.iloc[0] / course[0]["X"] - 1,
             "X20_value": course[0]["X"], "Pw_lo": min(pw), "Pw_hi": max(pw)}
 
 
+def rate_sets(cfg):
+    return {k: replace(v, kt0=v.kt0 * cfg.pair_scale) for k, v in RATE_SETS.items()}
+
+
 def study_rates(cfg, data):
-    """R1: scores of the rates of initiation, and what the message does under them."""
-    sets = {k: replace(v, kt0=v.kt0 * cfg.pair_scale) for k, v in RATE_SETS.items()}
+    """R1: scores of the rates of initiation on seven numbers, and of two refits of the printed rate on all ten."""
+    sets = rate_sets(cfg)
     score = {k: score_rates(v, data) for k, v in sets.items()}
+    names = list(sets)
+    worst = np.array([score[k]["worst"] for k in names])
+    out = {}
+    for tag, k in (("kskp", names[5]), ("kskf", names[6])):
+        dev, _ = table3(replace(cfg, base=sets[k], table_levels=(1.2, 1.1)), data["table3"])
+        d = np.abs([v for pair in dev.values() for v in pair])
+        out |= {f"r1_{tag}_met": int((d <= 0.025).sum()), f"r1_{tag}_margin": float(np.abs(d - 0.025).min())}
+    return {**out, "rates": score, "r1_rate_ksI": worst[0], "r1_rate_printed": worst[1], "r1_rate_one": worst[3],
+            "r1_rate_ks_kt": worst[4], "r1_rate_ks_kf_averages": score[names[6]]["averages"],
+            "r1_rate_ks_kp": worst[5], "r1_rate_kt_kp": worst[7],
+            "r1_fig4_X20": score[names[0]]["X20"], "r1_fig4_X20_value": score[names[0]]["X20_value"],
+            "r1_fig4_Pw": max(abs(score[names[0]]["Pw_lo"]), abs(score[names[0]]["Pw_hi"]))}
+
+
+def study_sets(cfg, data):
+    """R2: what the message does under the rate sets."""
+    sets = rate_sets(cfg)
     shifts = {}
     for k, v in sets.items():
         t = replace(v, kl=cfg.kl)
         f, z, h = moments(t, cfg.closure()), moments(t, cfg.closure("relation", 0.0)), moments(t, cfg.closure("relation"))
         shifts[k] = (z["Pw"] / f["Pw"] - 1, h["Pw"] / f["Pw"] - 1, h["Pz_relation"] / f["Pz"], 3188 / f["Pw"] - 1)
-    names = list(sets)
-    worst = np.array([score[k]["worst"] for k in names])
     s = np.array(list(shifts.values()))
-    return {"rates": score, "rate_shifts": shifts, "r1_rate_ksI": worst[0], "r1_rate_printed": worst[1], "r1_rate_one": worst[3],
-            "r1_rate_ks_kt": worst[4], "r1_rate_ks_kf_averages": score[names[6]]["averages"],
-            "r1_rate_ks_kp": worst[5], "r1_rate_kt_kp": worst[7],
-            "r1_fig4_X20": score[names[0]]["X20"], "r1_fig4_X20_value": score[names[0]]["X20_value"],
-            "r1_fig4_Pw": max(abs(score[names[0]]["Pw_lo"]), abs(score[names[0]]["Pw_hi"])),
-            "r2_sets_x0_max": np.abs(s[:, 0]).max(), "r2_sets_x1_max": np.abs(s[:, 1]).max(),
+    return {"rate_shifts": shifts, "r2_sets_x0_max": np.abs(s[:, 0]).max(), "r2_sets_x1_max": np.abs(s[:, 1]).max(),
             "r2_sets_Pz_min": s[:, 2].min(), "r2_sets_Pz_max": s[:, 2].max()}
 
 
@@ -684,6 +722,14 @@ def study_closure(cfg, data):
            "r2_relation_below_true": 1 - hk["Pz_relation"] / free["Pz"], "r2_relation_below_own": 1 - hk["Pz_relation"] / hk["Pz"],
            "r2_own_x2": moments(t, cfg.closure("free", 2.0))["Pw"] / free["Pw"] - 1,
            "r2_own_x10": moments(t, cfg.closure("free", 10.0))["Pw"] / free["Pw"] - 1, "shift": shift}
+    times = (1e3, 3e3, 1e4, 3e4, 6e4, 1e5, t.t_end)          # supplied over true third moment from 1000 s on
+    true, rel, own = (moments(t, c, times) for c in (cfg.closure(), cfg.closure("relation", 10.0), cfg.closure("free", 10.0)))
+    third = [o["m1"] * o["Pw"] * o["Pz"] for o in true]
+    supplied_rel = [10 * o["Pz_relation"] * o["m1"] * o["Pw"] / m for o, m in zip(rel, third)]
+    supplied_own = [10 * o["Pz"] * o["m1"] * o["Pw"] / m for o, m in zip(own, third)]
+    out |= {"r2_rel10_supplied_lo": min(supplied_rel), "r2_rel10_supplied_hi": max(supplied_rel),
+            "r2_own10_supplied_1e4": supplied_own[times.index(1e4)], "r2_own10_share_max": max(o["live_share"] for o in own),
+            "own10_course": list(zip(times, supplied_rel, supplied_own, [o["live_share"] for o in own], [o["Pw"] for o in own]))}
     out["r2_direct_gap"] = abs(free["Pw"] / data["direct"]["transfer_Pw"] - 1)
     out |= {f"r2_shift_x{f:g}": s for f, s in shift.items()}
     out |= {f"r2_share_{n}": o["live_share"] for n, o in zip(("10s", "1000s", "10000s", "30000s", "end"), course)}
@@ -705,6 +751,10 @@ def study_kl(cfg, data):
     k = 0.5 if cfg.power == 1 else 0.5 / 3071
     for f in (0.0, 0.5, 1.0):
         out[f"r2_square_x{f:g}"] = order_study(cfg.base, cfg.power, f, k)
+    for n, f in (("11", 1.1), ("20", 2.0)):
+        out[f"r2_square_blowup_{n}"] = order_study(cfg.base, cfg.power, f, k, blowup=True)
+    ratio = [abs(out[f"r2_kl{kl:g}_x0"] / out[f"r2_kl{kl:g}_x1"] - 1) for kl in KLS]
+    out["r2_zero_over_error_lo"], out["r2_zero_over_error_hi"] = min(ratio), max(ratio)
     return out
 
 
@@ -808,7 +858,7 @@ def study_peaks(cfg, data):
             "v_three_point": abs(grid(cfg.transfer, 1.05).peak(cfg.narrow_band)[0] / data["direct"]["transfer_peak_s"] - 1)}
 
 
-STUDIES = {"table": study_table, "rates": study_rates, "closure": study_closure, "kl": study_kl, "advice": study_advice,
+STUDIES = {"table": study_table, "rates": study_rates, "sets": study_sets, "closure": study_closure, "kl": study_kl, "advice": study_advice,
            "distribution": study_distribution, "grid": study_grid, "steps": study_steps, "peaks": study_peaks}
 
 

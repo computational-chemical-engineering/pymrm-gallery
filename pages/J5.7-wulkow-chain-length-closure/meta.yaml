@@ -42,7 +42,7 @@ origin_not_consulted:
     note: "Not read; the same credit."
 
 pymrm_min_version: "3.4.1"
-runtime_seconds: 131
+runtime_seconds: 147
 datasets:
   - wulkow-1996-table3.csv
   - wulkow-1996-fig4.csv
@@ -51,7 +51,7 @@ datasets:
   - check_values.csv
 
 validation:
-  - "every row of the check table agrees within its rtol before the first result; the rows from a direct solve of all size classes are independent of the page, the moment rows guard the transcription"
+  - "every row of the check table agrees within its rtol before the first result; the rows from a direct solve of all size classes are independent of the page's routes (same balances), the moment rows guard the transcription"
   - "distributions (no moment equation) against moments (no grid), extrapolated in the grid"
   - "termination run against a direct solve of all size classes"
   - "self-convergence orders in the grid and in time, with a round-off companion"
@@ -69,5 +69,5 @@ agreement: >
 
 caveats: >
   The insensitivity holds for an attack proportional to the chain length, a constant termination coefficient and kl well
-  below the value at which the second moment diverges. The rate of initiation is inferred. Figs. 4 to 7 are digitised model
+  below the value at which, with the growing chains' share dropped, the second moment diverges. The rate of initiation is inferred. Figs. 4 to 7 are digitised model
   curves and carry no verdict. There are no measurements.
