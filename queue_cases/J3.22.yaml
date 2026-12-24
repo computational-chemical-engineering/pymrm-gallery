@@ -1,31 +1,31 @@
 id: J3.22
 section: J
-title: Planar CO2 electroreduction boundary layer
 catalog_reference: Gupta et al., Journal of Applied Electrochemistry 36 (2006)
 priority: P1
 tier: T1
-structures: S3+S10
 status: needs-paper
+title: "Gupta, Gattrell and MacDougall (2006): slow reactions of CO2 set the pH and the CO2 at a cathode in bicarbonate"
+source_decision: 'DECIDED BY THE PLANNER 2026-12-24 FROM THE PAGE IMAGES (300 PPI). ORIGIN ON DISK, READ IN FULL (J APPL
+  ELECTROCHEM 36(2) 161-172, PAGE = PDF + 159; THE NRC FILE HOLDS THE TYPESET PAGES). ALL EQUATIONS (6-9, 15-24) AND CONSTANTS
+  (TABLES 1-4) PRINTED EXCEPT THE REFERENCE VISCOSITY. RESULTS AS NUMBERS: PP. 166-169, 171; THE REST FIGS. 6, 7, 8, 10, DIGITISED
+  BY THE PLANNER. SECOND SOURCES: WENG ET AL. 2018 TABLE 1 (ION DIFFUSION COEFFICIENTS, RATE CONSTANTS, CO2 WITH WATER INCLUDED).'
+structures: [S3, S4]
 reference:
   authors:
   - Gupta, N.
   - Gattrell, M.
   - MacDougall, B.
   year: 2006
-  title: Calculation for the cathode surface concentrations in the electrochemical
-    reduction of CO2 in KHCO3 solutions
-  container: Journal of Applied Electrochemistry 36 161-172
+  title: 'Calculation for the cathode surface concentrations in the electrochemical reduction of CO2 in KHCO3 solutions'
+  container: Journal of Applied Electrochemistry 36(2) 161-172
   doi: 10.1007/s10800-005-9058-y
 paper:
-  on_disk: null
+  on_disk: /home/eajfpeters/papers/pymrm-gallery/Gupta2006-calculation-cathode-surface-concentrations-electrochemical-JApplElectrochem36-161-repository-copy.pdf
   open_access: true
-  checked: '2026-12-13'
-blocker:
-  kind: paper
-  question: ''
-  detail: 'PDF not on disk; requested from zotero on 2026-12-13 (TR09 browser route).
-    Details and all references: docs/catalog-extension-2026-12.yaml.'
-  artifacts: []
-notes: 'Catalogue extension 2026-12-13. Data availability judged from abstracts: confirm
-  the paper prints its equations and data before building.'
-updated: '2026-12-13'
+  checked: '2026-12-24'
+blocker: null
+notes: 'Eq. 16 leaves out the hydroxide made with hydrogen (reaction 14); Table 2 lists D of HCO3- and CO3(2-) interchanged
+  (against Weng 2018 Table 1); Table 1 labels k2r = k1f/K2 (value is k2f/K2); p. 171 says Table 2 for Table 3. The catalogue code
+  S3+S10 is corrected to S3+S4: finite rates, no algebraic rows, and a transient pulse. The case file was stale (needs-paper,
+  on_disk null, structures as a string). The repository copy is byte-identical to the Zotero PDF.'
+updated: '2026-12-24'
