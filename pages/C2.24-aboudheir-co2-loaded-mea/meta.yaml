@@ -2,7 +2,7 @@
 # models.yaml is canonical; this file must not contradict it.
 id: C2.24
 slug: aboudheir-co2-loaded-mea
-title: "The termolecular rate law for CO2 in loaded MEA and the effect of loading at equal free MEA (Aboudheir et al. 2003)"
+title: "The termolecular rate law for CO2 in loaded MEA, tested on two solutions with equal free MEA (Aboudheir et al. 2003)"
 section: C
 status: planned
 tier: T1
@@ -22,7 +22,7 @@ reference:
   doi: 10.1016/j.ces.2003.08.014
   note: >
     Journal page = PDF page + 5194. Read from the page images: Table 2 and Eqs. 15-22 (p. 5199), Figs. 7 and 8 (p. 5203),
-    Table 3 (p. 5204), Tables 4 and 5, Eqs. 43 and 44 (p. 5205), Fig. 14 (p. 5206), Fig. 15 (p. 5207), the conclusions
+    Table 3 (p. 5204), Tables 4 and 5, Eqs. 43 and 44, Fig. 10 (p. 5205), Figs. 12 and 14 (p. 5206), Fig. 15 (p. 5207), the conclusions
     (p. 5208). No PDF and no page image is stored in the repository.
 
 reference_read_from:
@@ -36,18 +36,27 @@ origin_not_consulted:
     year: 2002
     container: "thesis, Appendix F, as cited by Aboudheir et al. (2003)"
     note: "Not on disk; holds the runs in tabular form."
+  - authors: ["Aboudheir, A.", "Tontiwachwuthikul, P.", "Chakma, A.", "Idem, R."]
+    year: 2003
+    container: "Canadian Journal of Chemical Engineering 81, 604-612, as cited by Aboudheir et al. (2003)"
+    note: "Holds the details of the numerical absorption model."
+  - authors: ["Hikita, H."]
+    year: 1979
+    container: "as cited by Aboudheir et al. (2003)"
+    note: "Not on disk; its constants at 298 K are read from Figs. 10 and 12 of Aboudheir et al. (2003)."
   - authors: ["Weiland, R. H."]
     year: 1998
     container: "as cited by Aboudheir et al. (2003)"
     note: "Not on disk; the density correlation that the paper used."
 
 pymrm_min_version: "3.4.1"
-runtime_seconds: 160
+runtime_seconds: 125
 datasets:
   - aboudheir-2003-fig7.csv
   - aboudheir-2003-fig7-first-reading.csv
   - aboudheir-2003-fig8.csv
   - aboudheir-2003-fig8-first-reading.csv
+  - aboudheir-2003-fig10-12-hikita.csv
   - aboudheir-2003-fig14.csv
   - aboudheir-2003-fig15.csv
   - check_values.csv
@@ -63,11 +72,11 @@ validation:
 adds: >
   The transient penetration model with the reversible reaction and the charge balance in one Newton system: the level that
   depletion of MEA at the interface causes, the conversion of enhancement ratios into rate ratios, and the column estimates.
-  The gap at equal free MEA and its limit are arithmetic and need no pymrm.
+  The ratio at nearly equal free MEA, its limit and the comparison of total MEA with loading are arithmetic and need no pymrm.
 
 agreement: >
-  At about 2.1 mol/dm3 free MEA the measured rate constant per mole of free MEA is larger in the leaner solution by a factor that
-  the law cannot give with positive constants at 303 to 333 K, unless that solution is the denser one. The law predicts less
+  At about 2.1 mol/dm3 free MEA the measured rate constant per mole of free MEA is larger in the 3 mol/dm3 solution than in the
+  5 mol/dm3 solution, at 303 to 333 K by more than positive constants in the law can give at equal density. The law predicts less
   absorption than measured in all runs of the second data set. The values are printed on the page and checked by CI.
 
 caveats: >

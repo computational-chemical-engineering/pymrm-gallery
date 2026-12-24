@@ -5132,12 +5132,12 @@ models:
 
   - id: C2.24
     slug: aboudheir-co2-loaded-mea
-    title: "The termolecular rate law for CO2 in loaded MEA and the effect of loading at equal free MEA (Aboudheir et al. 2003)"
+    title: "The termolecular rate law for CO2 in loaded MEA, tested on two solutions with equal free MEA (Aboudheir et al. 2003)"
     description: >
       The termolecular rate law that Aboudheir et al. fitted to laminar-jet absorption of CO2 in loaded, concentrated
-      aqueous MEA, set against the two data sets of the same paper. At equal free MEA of about 2.1 mol/dm3 the measured apparent
-      rate constant is larger in the solution that carries less CO2, at 303 to 333 K by more than positive constants in the law can
-      give unless that solution is the denser one. A transient penetration model with the reversible reaction and the charge balance
+      aqueous MEA, set against the two data sets of the same paper. At nearly equal free MEA of about
+      2.1 mol/dm3 the measured apparent rate constant is larger in a 3 mol/dm3 solution with little CO2 than in a 5 mol/dm3
+      solution with more, at 303 to 333 K by more than positive constants in the law can give at equal density. A transient penetration model with the reversible reaction and the charge balance
       shows how much depletion of MEA at the interface contributes. The page gives the size and sign of the error of the law per
       solution and what it does to a packing height.
     section: C
@@ -5153,7 +5153,7 @@ models:
       year: 2003
       container: "Chemical Engineering Science 58, 5195-5210"
       doi: 10.1016/j.ces.2003.08.014
-    data: {tier: 2, method: table, status: complete, note: "Tables 2 to 5; Figs. 7, 8, 14 and 15 digitised"}
+    data: {tier: 2, method: table, status: complete, note: "Tables 2 to 5; Figs. 7, 8, 10, 12, 14 and 15 digitised"}
     related: [F3.5, C2.25, A3.2, F3.1]
 
   - id: C2.25

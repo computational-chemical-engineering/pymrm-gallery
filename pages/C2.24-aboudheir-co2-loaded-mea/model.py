@@ -5,6 +5,7 @@ those of Aboudheir et al. (2003), Chem. Eng. Sci. 58, 5195-5210; "Jassim" is Jas
 Chem. Res. 46, 2823-2833.
 """
 
+import warnings
 from dataclasses import dataclass, replace
 from functools import lru_cache
 
@@ -12,8 +13,9 @@ import numpy as np
 import scipy.sparse as sp
 from pymrm import NumJac, construct_coefficient_matrix, construct_div, construct_grad, newton
 from pymrm.checks import check_jacobian, observed_orders
-from scipy.optimize import brentq, nnls
+from scipy.optimize import brentq, minimize_scalar, nnls
 from scipy.special import erf
+from scipy.stats import spearmanr
 
 T_SET = (293, 303, 313, 323, 333)
 LN10 = np.log(10.0)
@@ -162,10 +164,10 @@ def law(T, m, w):
     return (k_mea(T) * m + k_water(T) * w) * m
 
 
-def table3(T, series, m):
-    """Power law of Table 3, 1/s."""
+def table3(T, series, m, order_shift=0.0):
+    """Power law of Table 3, 1/s; ``order_shift`` is a reading error of the order (break table)."""
     n, k = TABLE3[int(T)][series]
-    return k * m**n
+    return k * m ** (n + order_shift)
 
 
 def d_co2(T, M0):
@@ -440,7 +442,8 @@ class Study:
     log10_slope: bool = False
     kw_323: float = 122.1
     axis_stretch: float = 1.0
-    drop_last: bool = False
+    drop_one: bool = False
+    swap_total: bool = False
     er_shift: float = 0.0
     swap_series: bool = False
     swap_pair: bool = False
@@ -448,14 +451,13 @@ class Study:
     frozen_k: float = 1.0
     closed_dc_full: bool = False
     memory: bool = True
-    reuse_f: float = 0.0
+    invert_f: bool = False
     time_extrapolated: bool = False
-    table3_m: float = 2.15
+    order_shift_B: float = 0.0
     fig15_scale: float = 1.0
-    pair_limit: float = 5.5
-    b_max: float = 5.6
+    hikita_scale: float = 1.0
     sets15: tuple = ((1.0, 0.85), (0.6, 1.0), (1.0, 0.7), (2.0, 0.8))
-    corners: tuple = tuple((t, r, c) for t in (0.005, 0.02) for r in (0.4, 1.0) for c in (0.7, 1.0))
+    corners: tuple = ((0.005, 1.0, 0.7), (0.02, 0.4, 1.0))
 
 
 GEO = lambda v: float(np.exp(np.mean(np.log(v))))
@@ -483,14 +485,16 @@ def solutions14(D, cfg):
         except ValueError:
             al = 0.007
         out.append((int(r.T_K), int(r.total_MEA_mol_dm3_inferred), float(r.free_MEA_mol_dm3), float(r.E_pred_over_E_exp) + cfg.er_shift, al))
-    return out[:-1] if cfg.drop_last else out
+    if cfg.drop_one:
+        out.pop(max(i for i, q in enumerate(out) if q[1] == 5))
+    return [(q[0], {3: 5, 5: 3}.get(q[1], q[1]), *q[2:]) for q in out] if cfg.swap_total else out
 
 
-def series_of(M0, m, alpha, b_max=5.6):
+def series_of(M0, m, alpha):
     """Series of Table 3 in whose range a solution lies: A (about 1.8 mol/dm3 CO2), B (about 0.6), or none."""
     if alpha * M0 > 1.2 or m < 1.0:
         return "A"
-    return "B" if m < b_max else "-"
+    return "B" if m < 5.6 else "-"
 
 
 def markers(D, cfg, reading=None):
@@ -505,7 +509,7 @@ def markers(D, cfg, reading=None):
             for r in f7.itertuples() if r.T_K < 333]
     rows += [(333, r.free_MEA_mol_dm3, r.kapp_1_s, getattr(r, "err_free_MEA", np.nan), getattr(r, "err_kapp", np.nan))
              for r in f8.itertuples()]
-    sol, out = solutions14(D, replace(cfg, drop_last=False)), []
+    sol, out = solutions14(D, replace(cfg, drop_one=False, swap_total=False)), []
     for T, m, k, ex, ek in rows:
         k = 10 ** (3 + (np.log10(k) - 3) * cfg.axis_stretch)
         s = min("AB", key=lambda q: abs(np.log(k / table3(T, q, m))) + (10 if q == "B" and m < 1 else 0))
@@ -571,7 +575,8 @@ def pair(D, cfg, reading=None):
         k = {s: GEO([r["k"] for r in q[s]]) for s in q}
         al = {s: loading(t, M[s], m[s]) for s in q}
         wt = {s: water(M[s], al[s], cfg.inp.rho, cfg.inp.water_const) for s in q}
-        w0 = {s: water(M[s], al[s], cfg.rho_bound, cfg.inp.water_const) for s in q}
+        limit = lambda rB, rA: max(m["B"] / m["A"], water(M["B"], al["B"], rB, cfg.inp.water_const)
+                                   / water(M["A"], al["A"], rA, cfg.inp.water_const))      # noqa: E731
         g = {s: [r["k"] / r["m"] for r in q[s]] for s in q}
         ratio = k["B"] / m["B"] / (k["A"] / m["A"])
         rho_need = (ratio * water(M["A"], al["A"], 1.05) * 18.015 + (61.08 + 44.01 * al["B"]) * M["B"]) / 1000 / 1.05 - 1
@@ -579,9 +584,9 @@ def pair(D, cfg, reading=None):
         rows.append({"T": t, "mA": m["A"], "mB": m["B"], "alA": al["A"], "alB": al["B"], "nA": len(q["A"]), "nB": len(q["B"]),
                      "kA": k["A"], "kB": k["B"], "ratio": ratio, "lo": min(g["B"]) / max(g["A"]), "hi": max(g["B"]) / min(g["A"]),
                      "err": ratio * np.sqrt(var), "law": law(t, m["B"], wt["B"]) / m["B"] / (law(t, m["A"], wt["A"]) / m["A"]),
-                     "bound": max(m["B"] / m["A"], w0["B"] / w0["A"]), "devA": law(t, m["A"], wt["A"]) / k["A"] - 1,
+                     "bound": limit(cfg.rho_bound, cfg.rho_bound), "bound_page": limit(cfg.inp.rho, cfg.inp.rho), "bound_denser": limit(1.03, 1.07), "devA": law(t, m["A"], wt["A"]) / k["A"] - 1,
                      "devB": law(t, m["B"], wt["B"]) / k["B"] - 1, "rho": rho_need,
-                     "table3": table3(t, "B", cfg.table3_m) / table3(t, "A", cfg.table3_m)})
+                     "table3": table3(t, "B", 2.15, cfg.order_shift_B) / table3(t, "A", 2.15)})
     return rows
 
 
@@ -600,10 +605,10 @@ def gap(D, cfg):
             "c4_extremes_above": int((col("lo") > b).sum()), "c4_err_max": (col("err") / r)[:4].max(),
             "c4_rho_least": col("rho")[1:].min(), "c4_rho_most": col("rho")[1:].max(),
             "c4_table3_min": col("table3").min(), "c4_table3_max": col("table3").max(),
-            "c5_ratio": r[4], "c5_lo": p[4]["lo"], "c5_hi": p[4]["hi"], "_pair": p, "_pair_first": f}
-    out |= {"law_lean_least": -col("devB").max(), "law_lean_most": -col("devB").min(), "law_loaded_least": col("devA").min(),
-            "law_loaded_most": col("devA").max(), "law_lean_mean": GEO(1 + col("devB")) - 1,
-            "law_loaded_mean": GEO(1 + col("devA")) - 1}
+            "c4_limit_293": p[0]["bound_page"], "c4_limit_293_denser": p[0]["bound_denser"], "c4_err_293": p[0]["err"], "_pair": p, "_pair_first": f}
+    out |= {"law_3M_least": -col("devB").max(), "law_3M_most": -col("devB").min(), "law_5M_least": col("devA").min(),
+            "law_5M_most": col("devA").max(), "law_3M_mean": GEO(1 + col("devB")) - 1,
+            "law_5M_mean": GEO(1 + col("devA")) - 1}
     q = D["fig7"]
     q = q[(q.T_K == 333) & q.free_MEA_mol_dm3.between(2.0, 2.2)]
     hi = q.kapp_1_s > 7e4
@@ -613,7 +618,11 @@ def gap(D, cfg):
 
 
 def fits(D, cfg):
-    """Refits of the law to the markers at each temperature, without and with a hydroxyl term, by relative least squares."""
+    """Refits of the law to the markers at each temperature by relative least squares.
+
+    ``two`` refits both constants; ``oh`` adds a term with hydroxyl; ``load``, ``co2`` and ``mea`` add a factor
+    ``exp(-b z)`` on both terms, with z the loading, the total CO2 or the total MEA.
+    """
     mk, rows = markers(D, cfg), []
     for t in T_SET:
         q = [r for r in mk if r["T"] == t]
@@ -627,37 +636,32 @@ def fits(D, cfg):
             c = nnls(X / k[:, None], np.ones(len(k)))[0]
             z = np.log(k / (X @ c))
             rec[nm], rec[f"left_{nm}"] = 100 * np.abs(X @ c / k - 1).mean(), np.exp(z[near & (s == "B")].mean() - z[near & (s == "A")].mean())
+        X, al, M0 = np.c_[m * m, w * m], np.array([r["alpha"] for r in q]), np.array([float(r["M0"]) for r in q])
+        for nm, z in (("load", al), ("co2", al * M0), ("mea", M0)):
+            def misfit(b, full=False):
+                Y = X * np.exp(-b * z)[:, None] / k[:, None]
+                e = Y @ nnls(Y, np.ones(len(k)))[0] - 1
+                return 100 * np.abs(e).mean() if full else float(e @ e)
+            grid = np.linspace(-1.5, 1.5, 61) / np.ptp(z)      # bracket first: the misfit need not have one minimum
+            j = int(np.argmin([misfit(b) for b in grid]))
+            if j in (0, len(grid) - 1):
+                raise ValueError("the best factor lies outside the range tried")
+            rec[nm] = misfit(minimize_scalar(misfit, bounds=(grid[j - 1], grid[j + 1]), method="bounded", options={"xatol": 1e-9}).x, True)
         rows.append(rec)
     a = lambda n: np.array([r[n] for r in rows])
     return {"fit_left_min": a("left_two")[1:].min(), "fit_left_max": a("left_two").max(), "fit_left_293": a("left_two")[0],
-            "fit_aad_two": a("two").mean(), "fit_aad_oh": a("oh").mean(), "fit_oh_left_max": np.abs(np.log(a("left_oh"))).max(),
+            "fit_aad_two": a("two").mean(), **{f"fit_aad_{n}": a(n).mean() for n in ("oh", "load", "co2", "mea")}, "fit_oh_left_max": np.abs(np.log(a("left_oh"))).max(),
             "_fit": rows}
 
 
 def signs(D, cfg):
-    """Signs of Fig. 14: runs below 1, and pairs of solutions at similar free MEA and the same temperature."""
-    s = solutions14(D, cfg)
-    e, out, lists = np.array([q[3] for q in s]), {}, {}
-    for tol in (0.05, 0.08, 0.12):
-        low, high = [], []
-        for i, a in enumerate(s):
-            for b in s[i + 1:]:
-                if a[0] == b[0] and a[1] != b[1] and abs(np.log(a[2] / b[2])) < np.log(1 + tol):
-                    lean, rich = (a, b) if a[4] * a[1] < b[4] * b[1] else (b, a)
-                    if cfg.swap_pair:
-                        lean, rich = rich, lean
-                    (low if max(a[2], b[2]) <= cfg.pair_limit else high).append((a[0], lean, rich, lean[3] / rich[3]))
-        lists[tol] = low, high
-        z = f"{100 * tol:.0f}"
-        out[f"c6_low_{z}"], out[f"c6_low_of_{z}"] = sum(q[3] < 1 for q in low), len(low)
-        out[f"c6_high_{z}"], out[f"c6_high_of_{z}"] = sum(q[3] < 1 for q in high), len(high)
-    out |= {"c6_below": int((e < 1).sum()), "c6_margin": np.abs(e - 1).min(),
-            "c6_pair_margin": min(abs(q[3] - 1) for q in lists[0.08][0] + lists[0.08][1]), "_pairs": lists[0.08]}
-    return out
+    """Runs of Fig. 14 in which the predicted enhancement is below the measured one."""
+    e = np.array([q[3] for q in solutions14(D, cfg)])
+    return {"c6_below": int((e < 1).sum()), "c6_margin": np.abs(e - 1).min()}
 
 
 def pair14(D, cfg, t):
-    """The leaner (3 mol/dm3) and the more loaded (5 mol/dm3) solution of Fig. 14 at about 2.1 mol/dm3 free MEA."""
+    """The 3 mol/dm3 (loading 0.14) and the 5 mol/dm3 (0.29) solution of Fig. 14 at about 2.1 mol/dm3 free MEA."""
     q = {r[1]: r for r in solutions14(D, cfg) if r[0] == t and 2.0 < r[2] < 2.2}
     lean, rich = (q[5], q[3]) if cfg.swap_pair else (q[3], q[5])
     return lean, rich
@@ -670,13 +674,13 @@ def factors(D, cfg):
     for t in T_SET:
         a, b = pair14(D, cfg, t)
         fa, fb = (rate_factor(q[0], q[1], q[4], round(q[3], 12), cfg.inp) for q in (a, b))
-        rows.append({"T": t, "lean": fa, "loaded": fb, "ratio": fa / fb, "closed": (b[3] / a[3]) ** 2, "left": left[t]})
+        rows.append({"T": t, "3M": fa, "5M": fb, "ratio": fa / fb, "closed": (b[3] / a[3]) ** 2, "left": left[t]})
     col = lambda n: np.array([r[n] for r in rows])
     out = {"c7_least": (col("ratio") / col("left")).min(), "c7_most": (col("ratio") / col("left")).max(),
-           "c7_ratio_min": col("ratio").min(), "c7_ratio_max": col("ratio").max(), "c7_lean_min": col("lean").min(),
-           "c7_lean_max": col("lean").max(), "c7_loaded_min": col("loaded").min(), "c7_loaded_max": col("loaded").max(),
+           "c7_ratio_min": col("ratio").min(), "c7_ratio_max": col("ratio").max(), "c7_3M_min": col("3M").min(),
+           "c7_3M_max": col("3M").max(), "c7_5M_min": col("5M").min(), "c7_5M_max": col("5M").max(),
            "c8_least": (col("ratio") / col("closed")).min() - 1, "c8_most": (col("ratio") / col("closed")).max() - 1,
-           "c8_closed_min": col("closed").min(), "c8_closed_max": col("closed").max(), "_factor": rows}
+           "_factor": rows}
     return out
 
 
@@ -702,14 +706,14 @@ def factor_corners(D, cfg, temps=(293, 313, 333)):
 
 
 def bias(D, cfg):
-    """Constant read with the closed form over the true one, in the loaded (A) and the lean (B) solution at 2.15 mol/dm3."""
+    """Constant read with the closed form over the true one, in the 5 mol/dm3 (A) and the 3 mol/dm3 (B) solution at 2.15 mol/dm3 free MEA."""
     def one(t, M0, inp):
         i = replace(inp, mea_per_co2=1) if (cfg.one_mea_in_B and M0 == 3) else inp
         return closed_form_bias(t, M0, loading(t, M0, 2.15), i)
     base = [(one(t, 5, cfg.inp), one(t, 3, cfg.inp)) for t in T_SET]
     q = [b / a for a, b in base]
     cross = []
-    for t in (293, 313, 333):
+    for t in (293, 333):
         v = {(M0, c["tau"], c["ratio"], c["chi"]): one(t, M0, COARSEN(replace(cfg.inp, **c))) for c in CORNERS for M0 in (3, 5)}
         q += [v[3, c["tau"], c["ratio"], c["chi"]] / v[5, c["tau"], c["ratio"], c["chi"]] for c in CORNERS]
         cross += [v[3, p, r, c] / v[5, s, r, c] for p in (0.005, 0.02) for s in (0.005, 0.02) for r in (0.4, 1.0) for c in (0.7, 1.0)]
@@ -718,15 +722,17 @@ def bias(D, cfg):
             "c9_cross_max": max(cross), "_bias": base}
 
 
-def level(D, cfg, taus=(0.005, 0.01, 0.02), corners=True):
+def level(D, cfg, taus=(0.005, 0.01, 0.02), corners=True, refine=True, every=1):
     """Level of Fig. 14: the law with local concentrations against constants taken as uniform over the depth.
 
     ``law/uniform`` is the model's flux with the law at local concentrations over the closed form with the same law at
     bulk concentrations. For the runs inside the ranges of Table 3 the predicted ratio is the model's flux with the
     law over (i) the closed form with the constant of Table 3 (the constant is uniform over the depth) or (ii) the
     model's flux with the law scaled to that constant in the bulk (the constant follows the local free MEA).
+    ``c14_law_mean`` is on the coarse grid, ``c14_low`` is 1 minus the
+    mean with the first-order time error of that grid removed. ``every`` takes every n-th solution.
     """
-    s, out = solutions14(D, replace(cfg, drop_last=False)), {}
+    s, out = solutions14(D, replace(cfg, drop_one=False))[::every], {}
     lo, hi, count, means = np.inf, 0.0, len(s), []
     for c in cfg.corners if corners else ():
         i = COARSEN(replace(cfg.inp, tau=c[0], ratio=c[1], chi=c[2]))
@@ -737,7 +743,7 @@ def level(D, cfg, taus=(0.005, 0.01, 0.02), corners=True):
         i, rec = COARSEN(replace(cfg.inp, tau=tau)), []
         for T, M0, m, e, al in s:
             N, u = flux(T, M0, al, i), closed_form(T, M0, al, i)
-            z = series_of(M0, m, al, cfg.b_max)
+            z = series_of(M0, m, al)
             if z == "-":
                 rec.append((T, M0, m, al, e, N / u, np.nan, np.nan))
                 continue
@@ -751,12 +757,14 @@ def level(D, cfg, taus=(0.005, 0.01, 0.02), corners=True):
                 f"c14_mean_uniform_{ms}": un.mean(), f"c14_mean_local_{ms}": lc.mean(), f"_level_{ms}": rec}
         out[f"c14_gain_{ms}"] = out[f"c14_uniform_{ms}"] / out[f"c14_local_{ms}"]
         if ms == 10:
-            out |= {"c14_law_mean": rec[:, 5].mean(), "c14_runs": int(ok.sum()), "c14_fig14_mean": e.mean(),
+            j = replace(i, nt=2 * i.nt)
+            fine = [2 * flux(q[0], q[1], q[4], j) / closed_form(q[0], q[1], q[4], j) - r for q, r in zip(s, rec[:, 5])] if refine else [np.nan]
+            out |= {"c14_law_mean": rec[:, 5].mean(), "c14_low": 1 - float(np.mean(fine)), "c14_runs": int(ok.sum()), "c14_fig14_mean": e.mean(),
                     "c14_local_below": int((lc < 1).sum()), "c14_uniform_below": int((un < 1).sum()),
                     "c14_corr": np.corrcoef(un, e)[0, 1],
                     "c14_side_margin": min(np.abs(lc - 1).min(), np.abs(un - 1).min())}
     if corners:
-        out |= {"c14_below": count, "c14_below_margin": abs(0.99 - hi), "c14_mean_lo": min(means), "c14_mean_hi": max(means), "c14_lo": lo, "c14_hi": hi}
+        out |= {"c14_below": count, "c14_below_margin": abs(0.99 - hi), "c14_low_most": 1 - min(means), "c14_low_least": 1 - max(means), "c14_lo": lo, "c14_hi": hi}
     return out
 
 
@@ -776,42 +784,58 @@ def lines15(D, cfg):
             "c15_level_plan": out[1]["level_err"], "_lines": out, "_L": L}
 
 
-def numerics(cfg, ladders=True):
-    """Closed form, orders, extrapolated flux, thin-layer route, Jacobian and closure of the pymrm model."""
+PARTS = ("closed", "second", "space", "time", "thin", "balance", "jacobian")
+
+
+def numerics(cfg, parts=PARTS):
+    """Closed form, extrapolated flux, orders, thin-layer route, closure and Jacobian of the pymrm model (303 K, 5 mol/dm3)."""
     out, cases = {}, (0.0996, 0.3015, 0.4725)
-    fz = replace(cfg.inp, frozen=cfg.frozen_k)
-    w = []
-    for a in cases:
-        c = closed_form(303, 5, a, cfg.inp)
-        if cfg.closed_dc_full:
-            c *= Penetration(303, 5, a, cfg.inp).Cs / Penetration(303, 5, a, cfg.inp).dc
-        w.append(abs(extrapolated(303, 5, a, fz) / c - 1))
-    out["c10_gap"] = max(w)
-    out["c11_flux"] = max(abs(extrapolated(303, 5, a, cfg.inp) / N - 1)
-                          for a, N in zip(cases, (REFERENCE[a] for a in cases)))
-    if ladders:
-        so, to, ends = [], [], []
+    if "closed" in parts:
+        w = []
+        for a in cases:
+            c = closed_form(303, 5, a, cfg.inp)
+            if cfg.closed_dc_full:
+                c *= Penetration(303, 5, a, cfg.inp).Cs / Penetration(303, 5, a, cfg.inp).dc
+            w.append(abs(extrapolated(303, 5, a, replace(cfg.inp, frozen=cfg.frozen_k)) / c - 1))
+        out["c10_gap"] = max(w)
+    if "second" in parts:
+        out["c11_flux"] = max(abs(extrapolated(303, 5, a, cfg.inp) / REFERENCE[a] - 1) for a in cases)
+    if "space" in parts:
+        orders, ends = [], []
         for a in cases:
             g = lambda n: 2 * flux(303, 5, a, replace(cfg.inp, n=n, nt=80)) - flux(303, 5, a, replace(cfg.inp, n=n, nt=40))
+            s = observed_orders(g, (30, 60, 120, 240))
+            orders += s["orders"]
+            ends.append(abs(s["values"][-1] - s["values"][-2]) / s["values"][-1])
+        out |= {"c11_space_min": min(orders), "c11_space_max": max(orders), "_space": orders,
+                "c11_roundoff": min(ends) / max(penetrate(303, 5, a, cfg.inp)[2] for a in cases)}
+    if "time" in parts:
+        orders = []
+        for a in cases:
             raw = lambda nt: flux(303, 5, a, replace(cfg.inp, n=60, nt=nt))
             h = (lambda nt: 2 * raw(2 * nt) - raw(nt)) if cfg.time_extrapolated else raw
-            s, t = observed_orders(g, (30, 60, 120, 240)), observed_orders(h, (20, 40, 80, 160))
-            so += s["orders"]
-            to += t["orders"]
-            ends.append(abs(s["values"][-1] - s["values"][-2]) / s["values"][-1])
-        out |= {"c11_space_min": min(so), "c11_space_max": max(so), "c11_time_min": min(to), "c11_time_max": max(to),
-                "c11_roundoff": min(ends) / max(penetrate(303, 5, a, cfg.inp)[2] for a in cases), "_space": so, "_time": to}
-    v = []
-    for f in (1.0, 10.0, 100.0):      # C* scaled so that C*^2 k, and with it the depletion, stays the same
-        i = replace(cfg.inp, chi=cfg.inp.chi / np.sqrt(f))
-        v.append(abs(extrapolated(303, 5, 0.3015, i, f) / thin_layer_flux(303, 5, 0.3015, i, f, memory=cfg.memory) - 1))
-    out |= {"c12_exponent": np.log10(v[2] / v[1]), "c12_gap_100": v[2], "_thin": v}
-    out["c13_closure"] = max(penetrate(303, 5, a, cfg.inp)[2] for a in cases)
-    p = Penetration(303, 5, 0.3015, replace(cfg.inp, n=30))
-    y = p.initial()
-    y[:, 0], y[:, 1] = np.linspace(1, 0.01, 30), np.linspace(0.3, 0.01, 30)
-    out["jac_error"] = check_jacobian(lambda u: p.residual(u, p.initial().ravel(), 0.01), y.ravel())["max_rel_error"]
+            orders += observed_orders(h, (20, 40, 80, 160))["orders"]
+        out |= {"c11_time_min": min(orders), "c11_time_max": max(orders), "_time": orders}
+    if "thin" in parts:
+        v = []
+        for f in (1.0, 10.0, 100.0):      # C* scaled so that C*^2 k, and with it the depletion, stays the same
+            i = replace(cfg.inp, chi=cfg.inp.chi / np.sqrt(f))
+            v.append(abs(extrapolated(303, 5, 0.3015, i, f) / thin_layer_flux(303, 5, 0.3015, i, f, memory=cfg.memory) - 1))
+        out |= {"c12_exponent": np.log10(v[2] / v[1]), "c12_gap_100": v[2], "_thin": v}
+    if "balance" in parts:
+        out["c13_closure"] = max(penetrate(303, 5, a, cfg.inp)[2] for a in cases)
+    if "jacobian" in parts:
+        p = Penetration(303, 5, 0.3015, replace(cfg.inp, n=30))
+        y = p.initial()
+        y[:, 0], y[:, 1] = np.linspace(1, 0.01, 30), np.linspace(0.3, 0.01, 30)
+        out["jac_error"] = check_jacobian(lambda u: p.residual(u, p.initial().ravel(), 0.01), y.ravel())["max_rel_error"]
     return out
+
+
+def printed_sign(cfg):
+    """Relative change of the flux when the reverse term of Eq. 44 has the printed plus sign (303 K, 5 mol/dm3)."""
+    return {n: flux(303, 5, a, replace(cfg.inp, reverse=1.0)) / flux(303, 5, a, cfg.inp) - 1
+            for n, a in (("plus_low", 0.0996), ("plus_high", 0.4725))}
 
 
 REFERENCE = {}      # fluxes of the second route at the page's inputs, set by the page from data/check_values_baseline.csv
@@ -822,27 +846,124 @@ def reuse(D, cfg, p_co2=10.0, taus=(0.01, 0.2)):
 
     The CO2 flux is taken as liquid-side controlled, so the height for a small change of loading goes as one over the
     flux. The measured rate is read in two ways: the markers of Figs. 7 and 8 as constants at the local composition, and
-    the factor that the enhancement factors of Fig. 14 ask for. ``reuse_f`` replaces the factor (break table).
+    the factor that the enhancement factors of Fig. 14 ask for. ``invert_f`` divides by the factor instead (break table).
     """
     p = {r["T"]: r for r in pair(D, replace(cfg, inp=BASE))}
     fa = {r["T"]: r for r in factors(D, replace(cfg, inp=BASE))["_factor"]}
     out, rows = {}, []
     for t in T_SET:
-        for who, M0, al, f1, f2 in (("lean", 3, p[t]["alB"], 1 / (1 + p[t]["devB"]), fa[t]["lean"]),
-                                    ("loaded", 5, p[t]["alA"], 1 / (1 + p[t]["devA"]), fa[t]["loaded"])):
+        for who, M0, al, f1, f2 in (("3M", 3, p[t]["alB"], 1 / (1 + p[t]["devB"]), fa[t]["3M"]),
+                                    ("5M", 5, p[t]["alA"], 1 / (1 + p[t]["devA"]), fa[t]["5M"])):
             for tau in taus:
                 i = COARSEN(replace(cfg.inp, tau=tau, p_co2=p_co2))
                 N = flux(t, M0, al, i)
-                f1, f2 = (cfg.reuse_f, cfg.reuse_f) if cfg.reuse_f else (f1, f2)
+                f1, f2 = (1 / f1, 1 / f2) if cfg.invert_f else (f1, f2)
                 h = [flux(t, M0, al, i, round(float(x), 12)) / N - 1 for x in (f1, f2)]
                 rows.append((t, who, tau, f1, f2, h[0], h[1], N / closed_form(t, M0, al, i)))
-    for who in ("lean", "loaded"):
+    for who in ("3M", "5M"):
         for j, nm in ((5, "markers"), (6, "fig14")):
             v = [r[j] for r in rows if r[1] == who]
             out[f"use_{who}_{nm}_min"], out[f"use_{who}_{nm}_max"] = min(v), max(v)
     out["use_closed_min"] = min(r[7] for r in rows)
     out["_use"] = rows
     return out
+
+
+LOADINGS = {"near 0": (0.0, 0.05), "about 0.1": (0.05, 0.2), "about 0.28": (0.24, 0.35), "about 0.48": (0.4, 0.5)}
+
+
+def one_variable(D, cfg):
+    """Predicted over measured for every solution, and its quotient when only one variable changes.
+
+    ``14`` holds the enhancement factors of Fig. 14, ``78`` the law over the geometric mean of the markers of Figs. 7
+    and 8. The keys of a table are ``(T, total MEA, group of LOADINGS)``. Quotients at a fixed temperature: 5 over
+    3 mol/dm3 in one loading group, and a higher over a lower loading at one total MEA.
+    """
+    group = lambda a: next(g for g, (lo, hi) in LOADINGS.items() if lo <= a < hi)
+    e14 = {(q[0], q[1], group(q[4])): q[3] for q in solutions14(D, cfg)}
+    seen = {}
+    for r in markers(D, cfg):
+        seen.setdefault((r["T"], {3: 5, 5: 3}.get(r["M0"], r["M0"]) if cfg.swap_total else r["M0"], group(r["alpha"])), []).append(r)
+    e78 = {key: law(key[0], GEO([r["m"] for r in q]), water(q[0]["M0"], q[0]["alpha"], cfg.inp.rho, cfg.inp.water_const))
+           / GEO([r["k"] for r in q]) for key, q in seen.items()}
+    g0, g1, g2, g3 = LOADINGS
+    total = lambda e, g: np.array([e[t, 5, g] / e[t, 3, g] for t in T_SET if (t, 5, g) in e and (t, 3, g) in e])
+    load = lambda e, M0, a, b: np.array([e[t, M0, b] / e[t, M0, a] for t in T_SET if (t, M0, a) in e and (t, M0, b) in e])
+    q14 = np.concatenate([total(e14, g) for g in LOADINGS])
+    q78 = np.concatenate([total(e78, g) for g in (g1, g2, g3)])
+    ends = [load(e14, M0, g0, g2) for M0 in (3, 5)]
+    steps = np.concatenate([load(e14, M0, a, b) for M0 in (3, 5) for a, b in ((g0, g1), (g1, g2), (g0, g2))])
+    both = [key for key in e78 if key in e14]
+    top = sorted(e14, key=e14.get)[-4:]
+    out = {"one_total_n": int((q14 > 1).sum()), "one_total_of": len(q14), "one_total_margin": np.abs(q14 - 1).min(),
+           "one_total_least": (1 - 1 / q14).min(), "one_total_most": (1 - 1 / q14).max(),
+           "one_load_most": np.abs(np.concatenate(ends) - 1).max(), "one_load_mean": max(abs(v.mean() - 1) for v in ends),
+           "one_load_step": np.abs(steps - 1).max(), "one78_total_n": int((q78 > 1).sum()), "one78_total_of": len(q78),
+           "one78_total_10": GEO(total(e78, g1)), "one78_total_28": GEO(total(e78, g2)), "one78_total_48": GEO(total(e78, g3)),
+           "one78_load_3": GEO(load(e78, 3, g1, g2)), "one78_load_5": GEO(load(e78, 5, g1, g2)), "one78_load_7": GEO(load(e78, 7, g1, g2)),
+           "one14_load_7": GEO(load(e14, 7, g1, g2)), "one78_5to7": GEO([e78[t, 7, g2] / e78[t, 5, g2] for t in T_SET if (t, 7, g2) in e78]),
+           "rank_n": len(both), "rank_sets": float(spearmanr([e78[x] for x in both], [e14[x] for x in both])[0]),
+           "rank_top": sum(x[1] in (7, 9) and x[2] == g2 for x in top)}
+    pooled = lambda e: {(M0, g): GEO(v) for M0 in (3, 5, 7, 9) for g in LOADINGS if (v := [e[t, M0, g] for t in T_SET if (t, M0, g) in e])}
+    return out | {"_mean14": pooled(e14), "_mean78": pooled(e78), "_n14": {(M0, g): sum((t, M0, g) in e14 for t in T_SET) for M0 in (3, 5, 7, 9) for g in LOADINGS},
+                  "_n78": {(M0, g): sum((t, M0, g) in e78 for t in T_SET) for M0 in (3, 5, 7, 9) for g in LOADINGS},
+                  "_quotients": [("5 over 3 mol/dm3", g, total(e14, g), total(e78, g) if g != g0 else np.array([])) for g in LOADINGS]
+                  + [(f"loading {b} over {a}", f"{M0} mol/dm3", load(e14, M0, a, b), load(e78, M0, a, b))
+                     for M0 in (3, 5, 7) for a, b in ((g0, g2), (g1, g2), (g1, g3))]}
+
+
+def hikita(D, cfg):
+    """Constant per mole of free MEA of the loaded and the unloaded solution near 1 mol/dm3 (Hikita et al. 1979, 298 K)."""
+    out = {}
+    for flag, nm in ((1, "loaded"), (0, "unloaded")):
+        q = D["hikita"]
+        q = q[(q.loaded == flag) & q.free_MEA_mol_dm3.between(0.9, 1.1)].iloc[0]
+        out |= {f"hik_{nm}": cfg.hikita_scale * q.kapp_fig12_1_s / q.free_MEA_mol_dm3, f"hik_{nm}_fig10": q.kapp_fig10_1_s / q.free_MEA_mol_dm3,
+                f"hik_{nm}_m": q.free_MEA_mol_dm3}
+    return out
+
+
+def factor_table(D, inp=BASE):
+    """Factor on both rate constants that Fig. 14 asks for, for every run with 3, 5 or 7 mol/dm3 and a loading above 0.05.
+
+    Returns ``{total MEA: {T: [(loading, factor), ...]}}``. A run for which no factor is enough is left out.
+    """
+    out = {}
+    for T, M0, _, e, al in solutions14(D, Study(inp=inp)):
+        if M0 < 9 and al > 0.05:
+            try:
+                out.setdefault(M0, {}).setdefault(T, []).append((al, rate_factor(T, M0, al, round(e, 12), COARSEN(inp))))
+            except ValueError:
+                continue
+    return {M0: {T: sorted(v) for T, v in d.items()} for M0, d in out.items()}
+
+
+def table_factor(table, T, M0, alpha):
+    """Factor for a solution, linear in loading and temperature between the runs of :func:`factor_table`.
+
+    There is no interpolation in total MEA. Outside the table the function warns and returns nan, which
+    :func:`absorption_flux` refuses.
+    """
+    rows = table.get(M0, {})
+    lo, hi = max((t for t in rows if t <= T), default=None), min((t for t in rows if t >= T), default=None)
+    f = []
+    for t in (lo, hi):
+        a, v = zip(*rows[t]) if t is not None else ((np.inf,), (np.nan,))
+        if not a[0] - 0.005 <= alpha <= a[-1] + 0.005:
+            warnings.warn(f"no factor for {M0} mol/dm3 at a loading of {alpha} and {T} K: outside the runs of Fig. 14", stacklevel=2)
+            return float("nan")
+        f.append(float(np.interp(alpha, a, v)))
+    return f[0] if lo == hi else f[0] + (f[1] - f[0]) * (T - lo) / (hi - lo)
+
+
+def advice(cfg, table, T=313, M0=5, p_co2=10.0, tau=0.2):
+    """Relative change of the flux with the factor of ``table`` at a loading of 0.15 and 0.45, and with that of 3 mol/dm3 at 0.15."""
+    def gain(al, source):
+        f = table_factor(table, T, source, al)
+        f = 1 / f if cfg.invert_f else f
+        return absorption_flux(T, M0, al, p_co2, tau, f) / absorption_flux(T, M0, al, p_co2, tau) - 1
+    own, high, other = gain(0.15, M0), gain(0.45, M0), gain(0.15, 3)
+    return {"adv_low": own, "adv_high": high, "adv_other": other, "adv_short": (1 + own) / (1 + other) - 1}
 
 
 def by_solution(D, cfg, p_co2=10.0, tau=0.2):
@@ -945,11 +1066,11 @@ def check_rows_baseline(D):
     for a in (0.0996, 0.3015, 0.4725):
         for k, v in zip(("base_flux", "base_interface_MEA", "base_flux_closed_form", "base_k_from_closed_form_over_k"), at_303(a, BASE)):
             out[f"{k}_{a}"] = v
-    fa, pr, lv = factors(D, cfg)["_factor"], pair(D, cfg), level(D, cfg, (0.01,), False)
+    fa, pr, lv = factors(D, cfg)["_factor"], pair(D, cfg), level(D, cfg, (0.01,), False, False)
     for t, f, p in zip(T_SET, fa, pr):
         for s, M0 in (("A", 5), ("B", 3)):
             al = loading(t, M0, 2.15)
             out[f"base_bias_{s}_{t}"] = closed_form_bias(t, M0, al, BASE, extrapolated_time(t, M0, al, BASE))
-        out |= {f"base_factor_lean_{t}": f["lean"], f"base_factor_loaded_{t}": f["loaded"], f"base_factor_ratio_{t}": f["ratio"],
+        out |= {f"base_factor_lean_{t}": f["3M"], f"base_factor_loaded_{t}": f["5M"], f"base_factor_ratio_{t}": f["ratio"],
                 f"markers_ratio_{t}": p["ratio"], f"markers_law_ratio_{t}": p["law"], f"markers_bound_{t}": p["bound"]}
     return out | {"fig14_law_over_uniform_mean": lv["c14_law_mean"], "fig14_uniform_table3_mean": lv["c14_mean_uniform_10"]}

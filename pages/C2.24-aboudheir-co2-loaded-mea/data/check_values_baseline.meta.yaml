@@ -22,7 +22,8 @@ acquisition:
     finite volumes with LSODA, own speciation; numpy and scipy, no pymrm, no page code)'
   date: '2026-12-24'
   estimated_error: about 1e-6 for the flux rows (n = 160 and 320, extrapolated); the two means over Fig. 14 are
-    on one grid of 100 cells, rtol 1e-2
+    on one grid of 100 cells; their rtol is 1e-2 because the page compares them on its coarse grid of 60 cells and 20 steps, which
+    lies about 0.4 % lower
 conditions: contact time 0.01 s, diffusivity ratio 1, solubility ratio 0.85, density 1.05 kg/dm3; free MEA 2.15
   mol/dm3 for the base_bias rows.
 notes: 54 rows. The markers_ rows repeat the page's arithmetic on the markers with another speciation code.

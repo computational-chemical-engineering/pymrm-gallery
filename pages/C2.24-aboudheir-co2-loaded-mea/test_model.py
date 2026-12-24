@@ -44,6 +44,15 @@ def test_absorption_flux_refuses_wrong_input():
         M.absorption_flux(333, 5, 0.47, 10.0, 0.1)
 
 
+def test_table_factor_keeps_the_total_mea():
+    """Linear between the runs at one total MEA; a warning and nan outside the table."""
+    table = {5: {303: [(0.1, 1.2), (0.3, 1.4)], 313: [(0.1, 1.4), (0.3, 1.6)]}}
+    assert abs(M.table_factor(table, 308, 5, 0.2) - 1.4) < 1e-12
+    for T, M0, alpha in ((308, 3, 0.2), (308, 5, 0.45), (323, 5, 0.2)):
+        with pytest.warns(UserWarning, match="outside the runs"):
+            assert M.table_factor(table, T, M0, alpha) != M.table_factor(table, 308, 5, 0.2)
+
+
 def test_stored_claim():
     """A stored claim: the most that the law can give is the larger ratio of water or free MEA."""
     c = load_claims(PAGE)

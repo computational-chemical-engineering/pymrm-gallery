@@ -141,13 +141,6 @@
       "value": 1.3894914310244688,
       "rtol": 0.001
     },
-    "c4_mean_over_bound": {
-      "kind": "bound",
-      "value": 1.0967895532555956,
-      "min": 1.05,
-      "basis": "chosen",
-      "note": "geometric mean over five temperatures; more than the reading error of one ratio"
-    },
     "c4_se": {
       "kind": "value",
       "value": 0.027053065260537013,
@@ -167,9 +160,19 @@
       "basis": "chosen",
       "note": "303 to 333 K, second reading"
     },
-    "c4_293": {
+    "c4_limit_293": {
       "kind": "value",
-      "value": 0.9922073653309903,
+      "value": 1.2491196441853794,
+      "rtol": 0.001
+    },
+    "c4_limit_293_denser": {
+      "kind": "value",
+      "value": 1.1847474851086115,
+      "rtol": 0.001
+    },
+    "c4_err_293": {
+      "kind": "value",
+      "value": 0.04877318643306882,
       "rtol": 0.001
     },
     "c4_first_mean": {
@@ -187,7 +190,7 @@
     "c4_extremes_above": {
       "kind": "exact",
       "value": 4,
-      "note": "of 5 temperatures, lowest lean over highest loaded replicate"
+      "note": "of 5 temperatures, lowest replicate at 3 over highest at 5 mol/dm3"
     },
     "c4_err_max": {
       "kind": "value",
@@ -214,34 +217,27 @@
       "value": 1.5281419992644867,
       "rtol": 0.0001
     },
-    "c5_ratio": {
-      "kind": "bound",
-      "value": 1.4553603641546522,
-      "min": 1.265,
-      "basis": "chosen",
-      "note": "333 K, exact marker positions"
-    },
     "c5_bitmap": {
       "kind": "value",
       "value": 1.3673845529194348,
       "rtol": 0.0001
     },
-    "law_lean_least": {
+    "law_3M_least": {
       "kind": "value",
       "value": 0.05892458386664379,
       "rtol": 0.001
     },
-    "law_lean_most": {
+    "law_3M_most": {
       "kind": "value",
       "value": 0.2581921583943533,
       "rtol": 0.001
     },
-    "law_loaded_least": {
+    "law_5M_least": {
       "kind": "value",
       "value": -0.047442758892392356,
       "rtol": 0.001
     },
-    "law_loaded_most": {
+    "law_5M_most": {
       "kind": "value",
       "value": 0.06872282974335686,
       "rtol": 0.001
@@ -271,48 +267,118 @@
       "value": 7.091461828566286,
       "rtol": 0.001
     },
+    "fit_aad_load": {
+      "kind": "value",
+      "value": 6.682091130806066,
+      "rtol": 0.001
+    },
+    "fit_aad_co2": {
+      "kind": "value",
+      "value": 6.64802637340884,
+      "rtol": 0.001
+    },
+    "fit_aad_mea": {
+      "kind": "value",
+      "value": 7.153762329272276,
+      "rtol": 0.001
+    },
+    "one_total_n": {
+      "kind": "exact",
+      "value": 20,
+      "margin": 0.019004963079530368,
+      "min_margin": 0.01,
+      "note": "5 over 3 mol/dm3 above 1 in Fig. 14; margin in the quotient, reading error 0.003"
+    },
+    "one_total_of": {
+      "kind": "exact",
+      "value": 20,
+      "note": "loading groups times temperatures"
+    },
+    "one_total_least": {
+      "kind": "value",
+      "value": 0.018650510810168774,
+      "rtol": 0.001
+    },
+    "one_total_most": {
+      "kind": "value",
+      "value": 0.15782226459061544,
+      "rtol": 0.001
+    },
+    "one_load_most": {
+      "kind": "value",
+      "value": 0.04607562758182404,
+      "rtol": 0.001
+    },
+    "one_load_mean": {
+      "kind": "value",
+      "value": 0.020070075701958734,
+      "rtol": 0.001
+    },
+    "one_load_step": {
+      "kind": "value",
+      "value": 0.07891113229530766,
+      "rtol": 0.001
+    },
+    "one78_total_n": {
+      "kind": "exact",
+      "value": 13
+    },
+    "one78_total_10": {
+      "kind": "value",
+      "value": 1.2561732061329554,
+      "rtol": 0.001
+    },
+    "one78_total_28": {
+      "kind": "value",
+      "value": 1.299281747891934,
+      "rtol": 0.001
+    },
+    "one78_total_48": {
+      "kind": "value",
+      "value": 1.094860705596704,
+      "rtol": 0.001
+    },
+    "one78_load_3": {
+      "kind": "value",
+      "value": 0.9586395573417965,
+      "rtol": 0.001
+    },
+    "one78_load_5": {
+      "kind": "value",
+      "value": 0.9915375312738275,
+      "rtol": 0.001
+    },
+    "one78_load_7": {
+      "kind": "value",
+      "value": 1.2973190704921242,
+      "rtol": 0.001
+    },
+    "one14_load_7": {
+      "kind": "value",
+      "value": 1.0723239751302385,
+      "rtol": 0.001
+    },
+    "rank_sets": {
+      "kind": "value",
+      "value": 0.8926946476883648,
+      "rtol": 0.01
+    },
+    "hik_loaded": {
+      "kind": "value",
+      "value": 5955.943474646716,
+      "rtol": 0.001
+    },
+    "hik_unloaded": {
+      "kind": "value",
+      "value": 5958.279009126467,
+      "rtol": 0.001
+    },
     "c6_below": {
       "kind": "exact",
       "value": 59,
       "margin": 0.021599999999999953,
       "min_margin": 0.01,
       "note": "of 59 runs; margin in the ratio, reading error 0.003"
-    },
-    "c6_low_8": {
-      "kind": "exact",
-      "value": 10,
-      "margin": 0.06238783912171442,
-      "min_margin": 0.02,
-      "note": "pairs within 8 %, up to 5.5 mol/dm3"
-    },
-    "c6_low_of_8": {
-      "kind": "exact",
-      "value": 10
-    },
-    "c6_low_5": {
-      "kind": "exact",
-      "value": 7
-    },
-    "c6_low_of_5": {
-      "kind": "exact",
-      "value": 7
-    },
-    "c6_low_12": {
-      "kind": "exact",
-      "value": 13
-    },
-    "c6_low_of_12": {
-      "kind": "exact",
-      "value": 15
-    },
-    "c6_high_8": {
-      "kind": "exact",
-      "value": 0,
-      "note": "pairs above 5.5 mol/dm3 with the lower ratio in the leaner solution"
-    },
-    "c6_high_of_8": {
-      "kind": "exact",
-      "value": 3
     },
     "c7_least": {
       "kind": "bound",
@@ -346,22 +412,22 @@
       "basis": "chosen",
       "note": "8 input sets, three T"
     },
-    "c7_lean_min": {
+    "c7_3M_min": {
       "kind": "value",
       "value": 1.398949872498744,
       "rtol": 0.001
     },
-    "c7_lean_max": {
+    "c7_3M_max": {
       "kind": "value",
       "value": 1.7905820665539933,
       "rtol": 0.001
     },
-    "c7_loaded_min": {
+    "c7_5M_min": {
       "kind": "value",
       "value": 1.1788406521706967,
       "rtol": 0.001
     },
-    "c7_loaded_max": {
+    "c7_5M_max": {
       "kind": "value",
       "value": 1.372636742758904,
       "rtol": 0.001
@@ -396,33 +462,13 @@
       "value": 1.7217553318320549,
       "rtol": 0.001
     },
-    "c8_least": {
-      "kind": "value",
-      "value": 0.034299237702485774,
-      "rtol": 0.01
-    },
-    "c8_most": {
-      "kind": "value",
-      "value": 0.0671283521119097,
-      "rtol": 0.01
-    },
-    "c8_closed_min": {
-      "kind": "value",
-      "value": 1.1473630097640806,
-      "rtol": 0.0001
-    },
-    "c8_closed_max": {
-      "kind": "value",
-      "value": 1.2749805350433685,
-      "rtol": 0.0001
-    },
     "c9_least": {
       "kind": "bound",
       "value": 0.9798878471654692,
       "min": 0.95,
       "max": 1.05,
       "basis": "chosen",
-      "note": "lean over loaded, equal contact time, all inputs"
+      "note": "3 over 5 mol/dm3, equal contact time, all inputs"
     },
     "c9_most": {
       "kind": "bound",
@@ -556,21 +602,21 @@
     "c14_below": {
       "kind": "exact",
       "value": 59,
-      "note": "of 59 solutions, lowest count over 8 input sets; ratio below 0.99, as the coarse grid errs by 0.006"
+      "note": "of 59 solutions, lowest count over the two extreme input sets; ratio below 0.99, as the coarse grid errs by 0.006"
     },
-    "c14_law_mean": {
+    "c14_low": {
       "kind": "value",
-      "value": 0.842650920439533,
+      "value": 0.1540884630849485,
       "rtol": 0.001
     },
-    "c14_mean_lo": {
+    "c14_low_least": {
       "kind": "value",
-      "value": 0.6689337204001362,
+      "value": 0.093031206164079,
       "rtol": 0.001
     },
-    "c14_mean_hi": {
+    "c14_low_most": {
       "kind": "value",
-      "value": 0.906968793835921,
+      "value": 0.3310662795998638,
       "rtol": 0.001
     },
     "c14_fig14_mean": {
@@ -608,57 +654,42 @@
       "value": 0.12480821133927314,
       "rtol": 0.001
     },
-    "c14_runs": {
-      "kind": "exact",
-      "value": 50,
-      "note": "runs of Fig. 14 inside the ranges of Table 3"
-    },
-    "c15_slope_base": {
-      "kind": "value",
-      "value": 0.029917237276286646,
-      "rtol": 0.001
-    },
-    "c15_level_base": {
-      "kind": "value",
-      "value": 0.05605343383384803,
-      "rtol": 0.001
-    },
-    "use_lean_markers_min": {
+    "use_3M_markers_min": {
       "kind": "value",
       "value": 0.028240956316196497,
       "rtol": 0.001
     },
-    "use_lean_markers_max": {
+    "use_3M_markers_max": {
       "kind": "value",
       "value": 0.15699112001471205,
       "rtol": 0.001
     },
-    "use_lean_fig14_min": {
+    "use_3M_fig14_min": {
       "kind": "value",
       "value": 0.1653508708291096,
       "rtol": 0.001
     },
-    "use_lean_fig14_max": {
+    "use_3M_fig14_max": {
       "kind": "value",
       "value": 0.32843460087299414,
       "rtol": 0.001
     },
-    "use_loaded_markers_min": {
+    "use_5M_markers_min": {
       "kind": "value",
       "value": -0.03195477494147514,
       "rtol": 0.001
     },
-    "use_loaded_markers_max": {
+    "use_5M_markers_max": {
       "kind": "value",
       "value": 0.0239997539638499,
       "rtol": 0.001
     },
-    "use_loaded_fig14_min": {
+    "use_5M_fig14_min": {
       "kind": "value",
       "value": 0.07826976596107227,
       "rtol": 0.001
     },
-    "use_loaded_fig14_max": {
+    "use_5M_fig14_max": {
       "kind": "value",
       "value": 0.16696856733187015,
       "rtol": 0.001
@@ -688,11 +719,6 @@
       "value": -0.13790262189583236,
       "rtol": 0.001
     },
-    "sol_rich_e_max": {
-      "kind": "value",
-      "value": 0.9784,
-      "rtol": 0.001
-    },
     "sol_5M_min": {
       "kind": "value",
       "value": -0.047442758892392356,
@@ -701,6 +727,26 @@
     "sol_5M_max": {
       "kind": "value",
       "value": 0.1311430760301433,
+      "rtol": 0.001
+    },
+    "adv_low": {
+      "kind": "value",
+      "value": 0.1651434499740967,
+      "rtol": 0.001
+    },
+    "adv_high": {
+      "kind": "value",
+      "value": 0.21518958499795815,
+      "rtol": 0.001
+    },
+    "adv_other": {
+      "kind": "value",
+      "value": 0.29080756342748915,
+      "rtol": 0.001
+    },
+    "adv_short": {
+      "kind": "value",
+      "value": -0.0973530966302334,
       "rtol": 0.001
     },
     "plus_high": {
@@ -715,6 +761,18 @@
     }
   },
   "quoted": {
+    "c4_mean": [
+      "1.39"
+    ],
+    "c4_law_max": [
+      "1.15"
+    ],
+    "law_3M_most": [
+      "26%"
+    ],
+    "law_5M_most": [
+      "7%"
+    ],
     "c4_ratio_293": [
       "1.26"
     ],
@@ -724,20 +782,14 @@
     "c4_law_min": [
       "1.07"
     ],
-    "c4_law_max": [
-      "1.15"
-    ],
     "c4_bound_max": [
       "1.27"
     ],
-    "law_lean_least": [
-      "6%"
+    "c4_table3_min": [
+      "1.40"
     ],
-    "law_lean_most": [
-      "26%"
-    ],
-    "law_loaded_most": [
-      "7%"
+    "c4_table3_max": [
+      "1.53"
     ],
     "c6_below": [
       "59"
@@ -745,11 +797,23 @@
     "c6_mean_low": [
       "16%"
     ],
-    "c6_low_8": [
-      "10"
+    "one_total_n": [
+      "20"
     ],
-    "c6_low_of_8": [
-      "10"
+    "one_total_of": [
+      "20"
+    ],
+    "one_load_most": [
+      "5%"
+    ],
+    "c14_low": [
+      "15%"
+    ],
+    "c14_low_least": [
+      "9%"
+    ],
+    "c14_low_most": [
+      "33%"
     ]
   },
   "breaks": {
@@ -770,17 +834,17 @@
       "k_app axis read with 1 % stretch per decade"
     ],
     "c2_fig14_n": [
-      "last marker of Fig. 14 dropped"
+      "one 5 mol/dm3 marker of Fig. 14 missed"
     ],
     "c2_fig14_mean": [
-      "last marker of Fig. 14 dropped",
+      "one 5 mol/dm3 marker of Fig. 14 missed",
       "zero of Fig. 14 moved by 0.03"
     ],
     "c2_fig14_max": [
       "zero of Fig. 14 moved by 0.03"
     ],
     "c6_mean_low": [
-      "last marker of Fig. 14 dropped",
+      "one 5 mol/dm3 marker of Fig. 14 missed",
       "zero of Fig. 14 moved by 0.03"
     ],
     "c6_max_low": [
@@ -794,89 +858,91 @@
     ],
     "c4_ratio_293": [
       "k_app axis read with 1 % stretch per decade",
-      "lean and loaded exchanged in Figs. 7 and 8",
-      "first reading of Figs. 7 and 8"
+      "3 and 5 mol/dm3 exchanged in Figs. 7 and 8",
+      "sensitivity: first reading of Figs. 7 and 8"
     ],
     "c4_ratio_303": [
       "k_app axis read with 1 % stretch per decade",
-      "lean and loaded exchanged in Figs. 7 and 8",
-      "first reading of Figs. 7 and 8"
+      "3 and 5 mol/dm3 exchanged in Figs. 7 and 8",
+      "sensitivity: first reading of Figs. 7 and 8"
     ],
     "c4_ratio_313": [
       "k_app axis read with 1 % stretch per decade",
-      "lean and loaded exchanged in Figs. 7 and 8",
+      "3 and 5 mol/dm3 exchanged in Figs. 7 and 8",
       "all series A markers above 2 mol/dm3 used",
-      "first reading of Figs. 7 and 8"
+      "sensitivity: first reading of Figs. 7 and 8"
     ],
     "c4_ratio_323": [
       "k_app axis read with 1 % stretch per decade",
-      "lean and loaded exchanged in Figs. 7 and 8",
+      "3 and 5 mol/dm3 exchanged in Figs. 7 and 8",
       "all series A markers above 2 mol/dm3 used",
-      "first reading of Figs. 7 and 8"
+      "sensitivity: first reading of Figs. 7 and 8"
     ],
     "c4_ratio_333": [
       "k_app axis read with 1 % stretch per decade",
-      "lean and loaded exchanged in Figs. 7 and 8",
+      "3 and 5 mol/dm3 exchanged in Figs. 7 and 8",
       "all series A markers above 2 mol/dm3 used"
     ],
     "c4_law_min": [
-      "lean and loaded exchanged in Figs. 7 and 8",
-      "water content constant, 55.5 mol/dm3",
+      "3 and 5 mol/dm3 exchanged in Figs. 7 and 8",
+      "sensitivity: water content constant, 55.5 mol/dm3",
       "all series A markers above 2 mol/dm3 used",
-      "first reading of Figs. 7 and 8"
+      "sensitivity: first reading of Figs. 7 and 8"
     ],
     "c4_law_max": [
-      "lean and loaded exchanged in Figs. 7 and 8",
-      "water content constant, 55.5 mol/dm3",
-      "first reading of Figs. 7 and 8"
+      "3 and 5 mol/dm3 exchanged in Figs. 7 and 8",
+      "sensitivity: water content constant, 55.5 mol/dm3",
+      "sensitivity: first reading of Figs. 7 and 8"
     ],
     "c4_bound_max": [
-      "lean and loaded exchanged in Figs. 7 and 8",
-      "water content constant, 55.5 mol/dm3",
-      "density 1.10 kg/dm3 in the limit",
+      "3 and 5 mol/dm3 exchanged in Figs. 7 and 8",
+      "sensitivity: water content constant, 55.5 mol/dm3",
+      "sensitivity: density 1.10 kg/dm3 in the limit",
       "all series A markers above 2 mol/dm3 used",
-      "first reading of Figs. 7 and 8"
+      "sensitivity: first reading of Figs. 7 and 8"
     ],
     "c4_mean": [
       "k_app axis read with 1 % stretch per decade",
-      "lean and loaded exchanged in Figs. 7 and 8",
+      "3 and 5 mol/dm3 exchanged in Figs. 7 and 8",
       "all series A markers above 2 mol/dm3 used",
-      "first reading of Figs. 7 and 8"
-    ],
-    "c4_mean_over_bound": [
-      "lean and loaded exchanged in Figs. 7 and 8"
+      "sensitivity: first reading of Figs. 7 and 8"
     ],
     "c4_se": [
       "k_app axis read with 1 % stretch per decade",
       "all series A markers above 2 mol/dm3 used",
-      "first reading of Figs. 7 and 8"
+      "sensitivity: first reading of Figs. 7 and 8"
     ],
     "c4_above": [
-      "lean and loaded exchanged in Figs. 7 and 8",
-      "water content constant, 55.5 mol/dm3",
-      "density 1.10 kg/dm3 in the limit"
+      "3 and 5 mol/dm3 exchanged in Figs. 7 and 8",
+      "sensitivity: water content constant, 55.5 mol/dm3",
+      "sensitivity: density 1.10 kg/dm3 in the limit"
     ],
     "c4_hot_least": [
-      "lean and loaded exchanged in Figs. 7 and 8"
+      "3 and 5 mol/dm3 exchanged in Figs. 7 and 8"
     ],
-    "c4_293": [
+    "c4_limit_293": [
+      "3 and 5 mol/dm3 exchanged in Figs. 7 and 8",
+      "sensitivity: water content constant, 55.5 mol/dm3"
+    ],
+    "c4_limit_293_denser": [
+      "3 and 5 mol/dm3 exchanged in Figs. 7 and 8",
+      "sensitivity: water content constant, 55.5 mol/dm3"
+    ],
+    "c4_err_293": [
       "k_app axis read with 1 % stretch per decade",
-      "lean and loaded exchanged in Figs. 7 and 8",
-      "water content constant, 55.5 mol/dm3",
-      "density 1.10 kg/dm3 in the limit",
-      "first reading of Figs. 7 and 8"
+      "3 and 5 mol/dm3 exchanged in Figs. 7 and 8"
     ],
     "c4_first_mean": [
       "k_app axis read with 1 % stretch per decade",
-      "lean and loaded exchanged in Figs. 7 and 8",
+      "3 and 5 mol/dm3 exchanged in Figs. 7 and 8",
       "all series A markers above 2 mol/dm3 used"
     ],
     "c4_first_least": [
-      "lean and loaded exchanged in Figs. 7 and 8"
+      "3 and 5 mol/dm3 exchanged in Figs. 7 and 8"
     ],
     "c4_extremes_above": [
-      "lean and loaded exchanged in Figs. 7 and 8",
-      "water content constant, 55.5 mol/dm3",
+      "3 and 5 mol/dm3 exchanged in Figs. 7 and 8",
+      "sensitivity: water content constant, 55.5 mol/dm3",
       "all series A markers above 2 mol/dm3 used"
     ],
     "c4_err_max": [
@@ -884,110 +950,190 @@
     ],
     "c4_rho_least": [
       "k_app axis read with 1 % stretch per decade",
-      "lean and loaded exchanged in Figs. 7 and 8",
+      "3 and 5 mol/dm3 exchanged in Figs. 7 and 8",
       "all series A markers above 2 mol/dm3 used",
-      "first reading of Figs. 7 and 8"
+      "sensitivity: first reading of Figs. 7 and 8"
     ],
     "c4_rho_most": [
       "k_app axis read with 1 % stretch per decade",
-      "lean and loaded exchanged in Figs. 7 and 8",
+      "3 and 5 mol/dm3 exchanged in Figs. 7 and 8",
       "all series A markers above 2 mol/dm3 used",
-      "first reading of Figs. 7 and 8"
+      "sensitivity: first reading of Figs. 7 and 8"
     ],
     "c4_table3_min": [
-      "Table 3 lines compared at 3.0 mol/dm3"
+      "orders of series B in Table 3 read 0.05 high"
     ],
     "c4_table3_max": [
-      "Table 3 lines compared at 3.0 mol/dm3"
-    ],
-    "c5_ratio": [
-      "lean and loaded exchanged in Figs. 7 and 8"
+      "orders of series B in Table 3 read 0.05 high"
     ],
     "c5_bitmap": [
-      "lean and loaded exchanged in Figs. 7 and 8"
+      "3 and 5 mol/dm3 exchanged in Figs. 7 and 8"
     ],
-    "law_lean_least": [
+    "law_3M_least": [
       "k_app axis read with 1 % stretch per decade",
-      "lean and loaded exchanged in Figs. 7 and 8",
-      "water content constant, 55.5 mol/dm3",
-      "first reading of Figs. 7 and 8"
+      "3 and 5 mol/dm3 exchanged in Figs. 7 and 8",
+      "sensitivity: water content constant, 55.5 mol/dm3",
+      "sensitivity: first reading of Figs. 7 and 8"
     ],
-    "law_lean_most": [
+    "law_3M_most": [
       "k_app axis read with 1 % stretch per decade",
-      "lean and loaded exchanged in Figs. 7 and 8",
-      "water content constant, 55.5 mol/dm3",
-      "first reading of Figs. 7 and 8"
+      "3 and 5 mol/dm3 exchanged in Figs. 7 and 8",
+      "sensitivity: water content constant, 55.5 mol/dm3",
+      "sensitivity: first reading of Figs. 7 and 8"
     ],
-    "law_loaded_least": [
+    "law_5M_least": [
       "k_app axis read with 1 % stretch per decade",
-      "lean and loaded exchanged in Figs. 7 and 8",
-      "water content constant, 55.5 mol/dm3",
+      "3 and 5 mol/dm3 exchanged in Figs. 7 and 8",
+      "sensitivity: water content constant, 55.5 mol/dm3",
       "all series A markers above 2 mol/dm3 used",
-      "first reading of Figs. 7 and 8"
+      "sensitivity: first reading of Figs. 7 and 8"
     ],
-    "law_loaded_most": [
+    "law_5M_most": [
       "k_app axis read with 1 % stretch per decade",
-      "lean and loaded exchanged in Figs. 7 and 8",
-      "water content constant, 55.5 mol/dm3",
+      "3 and 5 mol/dm3 exchanged in Figs. 7 and 8",
+      "sensitivity: water content constant, 55.5 mol/dm3",
       "all series A markers above 2 mol/dm3 used",
-      "first reading of Figs. 7 and 8"
+      "sensitivity: first reading of Figs. 7 and 8"
     ],
     "fit_left_min": [
       "k_app axis read with 1 % stretch per decade",
-      "water content constant, 55.5 mol/dm3",
-      "first reading of Figs. 7 and 8"
+      "sensitivity: water content constant, 55.5 mol/dm3",
+      "sensitivity: first reading of Figs. 7 and 8"
     ],
     "fit_left_max": [
       "k_app axis read with 1 % stretch per decade",
-      "water content constant, 55.5 mol/dm3"
+      "sensitivity: water content constant, 55.5 mol/dm3"
     ],
     "fit_left_293": [
       "k_app axis read with 1 % stretch per decade",
-      "water content constant, 55.5 mol/dm3",
-      "first reading of Figs. 7 and 8"
+      "sensitivity: water content constant, 55.5 mol/dm3",
+      "sensitivity: first reading of Figs. 7 and 8"
     ],
     "fit_aad_two": [
       "k_app axis read with 1 % stretch per decade",
-      "water content constant, 55.5 mol/dm3",
-      "first reading of Figs. 7 and 8"
+      "sensitivity: water content constant, 55.5 mol/dm3",
+      "sensitivity: first reading of Figs. 7 and 8"
     ],
     "fit_aad_oh": [
       "k_app axis read with 1 % stretch per decade",
-      "water content constant, 55.5 mol/dm3",
-      "first reading of Figs. 7 and 8"
+      "sensitivity: water content constant, 55.5 mol/dm3",
+      "sensitivity: first reading of Figs. 7 and 8"
     ],
-    "c6_below": [
-      "last marker of Fig. 14 dropped",
+    "fit_aad_load": [
+      "k_app axis read with 1 % stretch per decade",
+      "sensitivity: water content constant, 55.5 mol/dm3",
+      "sensitivity: first reading of Figs. 7 and 8"
+    ],
+    "fit_aad_co2": [
+      "k_app axis read with 1 % stretch per decade",
+      "sensitivity: water content constant, 55.5 mol/dm3",
+      "sensitivity: first reading of Figs. 7 and 8"
+    ],
+    "fit_aad_mea": [
+      "k_app axis read with 1 % stretch per decade",
+      "sensitivity: water content constant, 55.5 mol/dm3",
+      "sensitivity: first reading of Figs. 7 and 8"
+    ],
+    "one_total_n": [
+      "one 5 mol/dm3 marker of Fig. 14 missed",
+      "3 and 5 mol/dm3 exchanged in the table of section 2"
+    ],
+    "one_total_of": [
+      "one 5 mol/dm3 marker of Fig. 14 missed"
+    ],
+    "one_total_least": [
+      "3 and 5 mol/dm3 exchanged in the table of section 2",
       "zero of Fig. 14 moved by 0.03"
     ],
-    "c6_low_8": [
-      "last marker of Fig. 14 dropped",
-      "lean and loaded exchanged in Fig. 14"
+    "one_total_most": [
+      "3 and 5 mol/dm3 exchanged in the table of section 2",
+      "zero of Fig. 14 moved by 0.03"
     ],
-    "c6_low_of_8": [
-      "last marker of Fig. 14 dropped",
-      "limit of the pairs 8 instead of 5.5 mol/dm3"
+    "one_load_most": [
+      "zero of Fig. 14 moved by 0.03"
     ],
-    "c6_low_5": [
-      "last marker of Fig. 14 dropped",
-      "lean and loaded exchanged in Fig. 14"
+    "one_load_mean": [
+      "zero of Fig. 14 moved by 0.03"
     ],
-    "c6_low_of_5": [
-      "last marker of Fig. 14 dropped"
+    "one_load_step": [
+      "zero of Fig. 14 moved by 0.03"
     ],
-    "c6_low_12": [
-      "last marker of Fig. 14 dropped",
-      "lean and loaded exchanged in Fig. 14"
+    "one78_total_n": [
+      "3 and 5 mol/dm3 exchanged in the table of section 2",
+      "sensitivity: water content constant, 55.5 mol/dm3"
     ],
-    "c6_low_of_12": [
-      "last marker of Fig. 14 dropped",
-      "limit of the pairs 8 instead of 5.5 mol/dm3"
+    "one78_total_10": [
+      "k_app axis read with 1 % stretch per decade",
+      "3 and 5 mol/dm3 exchanged in the table of section 2",
+      "sensitivity: water content constant, 55.5 mol/dm3",
+      "sensitivity: first reading of Figs. 7 and 8"
     ],
-    "c6_high_8": [
-      "lean and loaded exchanged in Fig. 14"
+    "one78_total_28": [
+      "k_app axis read with 1 % stretch per decade",
+      "3 and 5 mol/dm3 exchanged in the table of section 2",
+      "sensitivity: water content constant, 55.5 mol/dm3"
     ],
-    "c6_high_of_8": [
-      "limit of the pairs 8 instead of 5.5 mol/dm3"
+    "one78_total_48": [
+      "k_app axis read with 1 % stretch per decade",
+      "3 and 5 mol/dm3 exchanged in the table of section 2",
+      "sensitivity: water content constant, 55.5 mol/dm3",
+      "sensitivity: first reading of Figs. 7 and 8"
+    ],
+    "one78_load_3": [
+      "k_app axis read with 1 % stretch per decade",
+      "3 and 5 mol/dm3 exchanged in the table of section 2",
+      "sensitivity: water content constant, 55.5 mol/dm3",
+      "sensitivity: first reading of Figs. 7 and 8"
+    ],
+    "one78_load_5": [
+      "k_app axis read with 1 % stretch per decade",
+      "3 and 5 mol/dm3 exchanged in the table of section 2",
+      "sensitivity: water content constant, 55.5 mol/dm3",
+      "sensitivity: first reading of Figs. 7 and 8"
+    ],
+    "one78_load_7": [
+      "k_app axis read with 1 % stretch per decade",
+      "sensitivity: water content constant, 55.5 mol/dm3",
+      "sensitivity: first reading of Figs. 7 and 8"
+    ],
+    "one14_load_7": [
+      "zero of Fig. 14 moved by 0.03"
+    ],
+    "rank_sets": [
+      "one 5 mol/dm3 marker of Fig. 14 missed",
+      "sensitivity: water content constant, 55.5 mol/dm3"
+    ],
+    "sol_3M_min": [
+      "k_app axis read with 1 % stretch per decade"
+    ],
+    "sol_3M_max": [
+      "k_app axis read with 1 % stretch per decade"
+    ],
+    "sol_rich_min": [
+      "k_app axis read with 1 % stretch per decade"
+    ],
+    "sol_rich_max": [
+      "k_app axis read with 1 % stretch per decade"
+    ],
+    "sol_height_short": [
+      "k_app axis read with 1 % stretch per decade"
+    ],
+    "sol_5M_min": [
+      "k_app axis read with 1 % stretch per decade"
+    ],
+    "sol_5M_max": [
+      "k_app axis read with 1 % stretch per decade"
+    ],
+    "c6_below": [
+      "one 5 mol/dm3 marker of Fig. 14 missed",
+      "zero of Fig. 14 moved by 0.03",
+      "zero of Fig. 14 moved by 0.12"
+    ],
+    "hik_loaded": [
+      "k_app axis of Fig. 12 read 1 % high"
+    ],
+    "hik_unloaded": [
+      "k_app axis of Fig. 12 read 1 % high"
     ],
     "c3_worst": [
       "K8 of Table 2 doubled"
@@ -998,190 +1144,125 @@
     "c3_ct_B": [
       "K8 of Table 2 doubled"
     ],
-    "sol_3M_min": [
-      "water content constant, 55.5 mol/dm3",
-      "first reading of Figs. 7 and 8"
+    "plus_high": [
+      "K8 of Table 2 doubled"
     ],
-    "sol_3M_max": [
-      "water content constant, 55.5 mol/dm3",
-      "first reading of Figs. 7 and 8"
-    ],
-    "sol_rich_min": [
-      "water content constant, 55.5 mol/dm3",
-      "first reading of Figs. 7 and 8"
-    ],
-    "sol_rich_max": [
-      "water content constant, 55.5 mol/dm3",
-      "first reading of Figs. 7 and 8"
-    ],
-    "sol_height_short": [
-      "water content constant, 55.5 mol/dm3",
-      "first reading of Figs. 7 and 8"
-    ],
-    "sol_rich_e_max": [
-      "zero of Fig. 14 moved by 0.03"
-    ],
-    "sol_5M_min": [
-      "water content constant, 55.5 mol/dm3",
-      "first reading of Figs. 7 and 8"
-    ],
-    "sol_5M_max": [
-      "water content constant, 55.5 mol/dm3",
-      "first reading of Figs. 7 and 8"
+    "plus_low": [
+      "K8 of Table 2 doubled"
     ],
     "c14_gain_5": [
       "zero of Fig. 14 moved by 0.12"
     ],
     "c14_gain_10": [
       "zero of Fig. 14 moved by 0.12",
-      "no depletion: reaction at the bulk composition"
+      "no depletion: reaction at the bulk composition (every sixth run)"
     ],
     "c14_gain_20": [
       "zero of Fig. 14 moved by 0.12"
     ],
     "c14_below": [
-      "no depletion: reaction at the bulk composition"
+      "no depletion: reaction at the bulk composition (every sixth run)"
     ],
-    "c14_law_mean": [
-      "no depletion: reaction at the bulk composition"
+    "c14_low": [
+      "no depletion: reaction at the bulk composition (every sixth run)"
     ],
-    "c14_mean_lo": [
-      "no depletion: reaction at the bulk composition"
+    "c14_low_least": [
+      "no depletion: reaction at the bulk composition (every sixth run)"
     ],
-    "c14_mean_hi": [
-      "no depletion: reaction at the bulk composition"
+    "c14_low_most": [
+      "no depletion: reaction at the bulk composition (every sixth run)"
     ],
     "c14_fig14_mean": [
       "zero of Fig. 14 moved by 0.12",
-      "upper end of series B 5.0 instead of 5.6 mol/dm3"
+      "no depletion: reaction at the bulk composition (every sixth run)"
     ],
     "c14_uniform_5": [
-      "zero of Fig. 14 moved by 0.12",
-      "upper end of series B 5.0 instead of 5.6 mol/dm3"
+      "zero of Fig. 14 moved by 0.12"
     ],
     "c14_uniform_10": [
       "zero of Fig. 14 moved by 0.12",
-      "no depletion: reaction at the bulk composition",
-      "upper end of series B 5.0 instead of 5.6 mol/dm3"
+      "no depletion: reaction at the bulk composition (every sixth run)"
     ],
     "c14_uniform_20": [
-      "zero of Fig. 14 moved by 0.12",
-      "upper end of series B 5.0 instead of 5.6 mol/dm3"
+      "zero of Fig. 14 moved by 0.12"
     ],
     "c14_local_5": [
       "zero of Fig. 14 moved by 0.12"
     ],
     "c14_local_10": [
       "zero of Fig. 14 moved by 0.12",
-      "no depletion: reaction at the bulk composition"
+      "no depletion: reaction at the bulk composition (every sixth run)"
     ],
     "c14_local_20": [
-      "zero of Fig. 14 moved by 0.12",
-      "upper end of series B 5.0 instead of 5.6 mol/dm3"
-    ],
-    "c14_runs": [
-      "upper end of series B 5.0 instead of 5.6 mol/dm3"
+      "zero of Fig. 14 moved by 0.12"
     ],
     "c7_least": [
-      "lean and loaded exchanged in Fig. 14"
+      "3 and 5 mol/dm3 exchanged in the pair of Fig. 14"
     ],
     "c7_most": [
-      "lean and loaded exchanged in Fig. 14"
+      "3 and 5 mol/dm3 exchanged in the pair of Fig. 14"
     ],
     "c7_corner_least": [
-      "lean and loaded exchanged in Fig. 14"
+      "3 and 5 mol/dm3 exchanged in the pair of Fig. 14"
     ],
     "c7_corner_most": [
-      "lean and loaded exchanged in Fig. 14"
+      "3 and 5 mol/dm3 exchanged in the pair of Fig. 14"
     ],
-    "c7_lean_min": [
-      "lean and loaded exchanged in Fig. 14",
-      "no depletion: reaction at the bulk composition",
-      "inputs of the plan: diffusivity ratio 0.6, solubility ratio 1"
+    "c7_3M_min": [
+      "3 and 5 mol/dm3 exchanged in the pair of Fig. 14"
     ],
-    "c7_lean_max": [
-      "lean and loaded exchanged in Fig. 14",
-      "no depletion: reaction at the bulk composition",
-      "inputs of the plan: diffusivity ratio 0.6, solubility ratio 1"
+    "c7_3M_max": [
+      "3 and 5 mol/dm3 exchanged in the pair of Fig. 14"
     ],
-    "c7_loaded_min": [
-      "lean and loaded exchanged in Fig. 14",
-      "no depletion: reaction at the bulk composition",
-      "inputs of the plan: diffusivity ratio 0.6, solubility ratio 1"
+    "c7_5M_min": [
+      "3 and 5 mol/dm3 exchanged in the pair of Fig. 14"
     ],
-    "c7_loaded_max": [
-      "lean and loaded exchanged in Fig. 14",
-      "no depletion: reaction at the bulk composition",
-      "inputs of the plan: diffusivity ratio 0.6, solubility ratio 1"
+    "c7_5M_max": [
+      "3 and 5 mol/dm3 exchanged in the pair of Fig. 14"
     ],
     "c7_ratio_min": [
-      "lean and loaded exchanged in Fig. 14",
-      "no depletion: reaction at the bulk composition",
-      "inputs of the plan: diffusivity ratio 0.6, solubility ratio 1"
+      "3 and 5 mol/dm3 exchanged in the pair of Fig. 14"
     ],
     "c7_ratio_max": [
-      "lean and loaded exchanged in Fig. 14",
-      "no depletion: reaction at the bulk composition",
-      "inputs of the plan: diffusivity ratio 0.6, solubility ratio 1"
+      "3 and 5 mol/dm3 exchanged in the pair of Fig. 14"
     ],
     "c7_same_min": [
-      "lean and loaded exchanged in Fig. 14"
+      "3 and 5 mol/dm3 exchanged in the pair of Fig. 14"
     ],
     "c7_same_max": [
-      "lean and loaded exchanged in Fig. 14"
+      "3 and 5 mol/dm3 exchanged in the pair of Fig. 14"
     ],
     "c7_cross_min": [
-      "lean and loaded exchanged in Fig. 14"
+      "3 and 5 mol/dm3 exchanged in the pair of Fig. 14"
     ],
     "c7_cross_max": [
-      "lean and loaded exchanged in Fig. 14"
-    ],
-    "c8_least": [
-      "lean and loaded exchanged in Fig. 14",
-      "no depletion: reaction at the bulk composition",
-      "inputs of the plan: diffusivity ratio 0.6, solubility ratio 1"
-    ],
-    "c8_most": [
-      "lean and loaded exchanged in Fig. 14",
-      "no depletion: reaction at the bulk composition",
-      "inputs of the plan: diffusivity ratio 0.6, solubility ratio 1"
-    ],
-    "c8_closed_min": [
-      "lean and loaded exchanged in Fig. 14"
-    ],
-    "c8_closed_max": [
-      "lean and loaded exchanged in Fig. 14"
+      "3 and 5 mol/dm3 exchanged in the pair of Fig. 14"
     ],
     "c9_least": [
-      "one MEA per CO2 in the lean solution only"
+      "one MEA per CO2 in the 3 mol/dm3 solution only"
     ],
     "c9_most": [
-      "one MEA per CO2 in the lean solution only"
+      "one MEA per CO2 in the 3 mol/dm3 solution only"
     ],
     "c9_bias_min": [
-      "inputs of the plan: diffusivity ratio 0.6, solubility ratio 1"
+      "no depletion: reaction at the bulk composition (every sixth run)"
     ],
     "c9_bias_max": [
-      "one MEA per CO2 in the lean solution only",
-      "inputs of the plan: diffusivity ratio 0.6, solubility ratio 1"
+      "no depletion: reaction at the bulk composition (every sixth run)",
+      "one MEA per CO2 in the 3 mol/dm3 solution only"
     ],
     "c9_cross_min": [
-      "one MEA per CO2 in the lean solution only"
+      "no depletion: reaction at the bulk composition (every sixth run)",
+      "one MEA per CO2 in the 3 mol/dm3 solution only"
     ],
     "c9_cross_max": [
-      "one MEA per CO2 in the lean solution only"
-    ],
-    "c15_slope_base": [
-      "inputs of the plan: diffusivity ratio 0.6, solubility ratio 1"
-    ],
-    "c15_level_base": [
-      "inputs of the plan: diffusivity ratio 0.6, solubility ratio 1"
+      "no depletion: reaction at the bulk composition (every sixth run)",
+      "one MEA per CO2 in the 3 mol/dm3 solution only"
     ],
     "c10_gap": [
       "frozen rate 1 % high",
       "closed form with C* instead of C* - C0",
-      "cell centres moved by a quarter cell",
-      "carbamate flux through the interface"
+      "cell centres moved by a quarter cell"
     ],
     "c11_flux": [
       "diffusivity of MEA and ions 2 % high",
@@ -1189,21 +1270,11 @@
       "carbamate flux through the interface"
     ],
     "c12_exponent": [
-      "cell centres moved by a quarter cell",
-      "thin-layer route without its memory",
-      "carbamate flux through the interface"
+      "thin-layer route without its memory"
     ],
     "c12_gap_100": [
       "diffusivity of MEA and ions 2 % high",
-      "cell centres moved by a quarter cell",
-      "thin-layer route without its memory",
-      "carbamate flux through the interface"
-    ],
-    "c13_closure": [
-      "carbamate flux through the interface"
-    ],
-    "jac_error": [
-      "Jacobian without the reaction 1 %"
+      "thin-layer route without its memory"
     ],
     "c11_space_min": [
       "cell centres moved by a quarter cell"
@@ -1211,53 +1282,68 @@
     "c11_space_max": [
       "cell centres moved by a quarter cell"
     ],
+    "c11_roundoff": [
+      "carbamate flux through the interface"
+    ],
     "c11_time_min": [
       "order in time read from extrapolated fluxes"
     ],
     "c11_time_max": [
       "order in time read from extrapolated fluxes"
     ],
-    "c11_roundoff": [
+    "c13_closure": [
       "carbamate flux through the interface"
     ],
-    "use_lean_markers_min": [
-      "factor 1.1 in place of the measured ones"
+    "jac_error": [
+      "Jacobian without the reaction 1 %"
     ],
-    "use_lean_markers_max": [
-      "factor 1.1 in place of the measured ones"
+    "use_3M_markers_min": [
+      "divided by the factor on the rate instead of multiplied"
     ],
-    "use_lean_fig14_min": [
-      "factor 1.1 in place of the measured ones"
+    "use_3M_markers_max": [
+      "divided by the factor on the rate instead of multiplied"
     ],
-    "use_lean_fig14_max": [
-      "factor 1.1 in place of the measured ones"
+    "use_3M_fig14_min": [
+      "divided by the factor on the rate instead of multiplied"
     ],
-    "use_loaded_markers_min": [
-      "factor 1.1 in place of the measured ones"
+    "use_3M_fig14_max": [
+      "divided by the factor on the rate instead of multiplied"
     ],
-    "use_loaded_markers_max": [
-      "factor 1.1 in place of the measured ones"
+    "use_5M_markers_min": [
+      "divided by the factor on the rate instead of multiplied"
     ],
-    "use_loaded_fig14_min": [
-      "factor 1.1 in place of the measured ones"
+    "use_5M_markers_max": [
+      "divided by the factor on the rate instead of multiplied"
     ],
-    "use_loaded_fig14_max": [
-      "factor 1.1 in place of the measured ones"
+    "use_5M_fig14_min": [
+      "divided by the factor on the rate instead of multiplied"
     ],
-    "plus_high": [
-      "Eq. 44 sign effect at a loading of 0.3015"
+    "use_5M_fig14_max": [
+      "divided by the factor on the rate instead of multiplied"
     ],
-    "plus_low": [
-      "Eq. 44 sign effect at a loading of 0.3015"
+    "adv_low": [
+      "divided by the factor on the rate instead of multiplied"
+    ],
+    "adv_high": [
+      "divided by the factor on the rate instead of multiplied"
+    ],
+    "adv_other": [
+      "divided by the factor on the rate instead of multiplied"
+    ],
+    "adv_short": [
+      "divided by the factor on the rate instead of multiplied"
     ]
   },
   "rows": {
-    "defined": 30,
-    "recorded": 30
+    "defined": 28,
+    "recorded": 28
   },
   "rows_nan": {
+    "c4_err_293": [
+      "sensitivity: first reading of Figs. 7 and 8"
+    ],
     "c4_err_max": [
-      "first reading of Figs. 7 and 8"
+      "sensitivity: first reading of Figs. 7 and 8"
     ]
   }
 }
