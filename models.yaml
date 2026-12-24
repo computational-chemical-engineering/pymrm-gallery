@@ -5304,7 +5304,7 @@ models:
       Random chain breaking with evaporation of short fragments, the model Westerhout et al. fitted to polyethene, solved as a
       balance over chain lengths in a batch and in a stirred tank. At 430 °C and 95 % conversion the tank must hold 21 minutes
       of feed as melt; the batch rate or a first-order law matched at 70 to 90 % asks for 35 to 40 % less, and a tank of that
-      size converts about half. On this model the area under the batch curve of melt left, each time weighted with the washout of the tank, gives the right size. The page also gives the closed form as two first-order steps and compares the published
+      size converts about half. On this model the area under the batch curve of melt left, each time weighted with exp(-t/tau), tau the melt held over the melt outflow, gives the right size. The page also gives the closed form as two first-order steps and compares the published
       first-order constants at 430 °C.
     section: C
     status: planned

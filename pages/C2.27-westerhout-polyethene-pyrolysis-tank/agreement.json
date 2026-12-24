@@ -243,19 +243,19 @@
       "value": 0.48914426051972415,
       "rtol": 1e-06
     },
-    "r2_age_min": {
+    "r2_area_min": {
       "kind": "value",
       "value": 20.845030496560952,
       "rtol": 1e-06
     },
-    "r2_age_gap": {
+    "r2_area_gap": {
       "kind": "bound",
       "value": 0.0006535517055028528,
       "max": 0.002,
       "basis": "chosen",
       "note": "weighted area under 13 samples of the batch curve, melt rounded to three decimals, against the balance"
     },
-    "r2_age_cut_min": {
+    "r2_area_cut_min": {
       "kind": "value",
       "value": 21.10765759847039,
       "rtol": 1e-06
@@ -442,12 +442,12 @@
       "value": 0.9298280199797111,
       "rtol": 1e-06
     },
-    "r6_age_harmon_lo": {
+    "r6_area_harmon_lo": {
       "kind": "value",
       "value": 1.2068999353122838,
       "rtol": 1e-06
     },
-    "r6_age_harmon_hi": {
+    "r6_area_harmon_hi": {
       "kind": "value",
       "value": 2.783643315344892,
       "rtol": 1e-06
@@ -462,7 +462,7 @@
       "value": 19.881274414107494,
       "rtol": 1e-06
     },
-    "r6_age_power": {
+    "r6_area_power": {
       "kind": "value",
       "value": 0.20115712495954158,
       "rtol": 1e-06
@@ -764,7 +764,7 @@
       "feed chains of 2 L atoms",
       "80 % conversion asked instead of 95 % (sensitivity)"
     ],
-    "r2_age_min": [
+    "r2_area_min": [
       "703.15 K instead of 703 K",
       "L = 28 instead of 29 in the design (sensitivity)",
       "feed chains of L atoms (first-order kinetics)",
@@ -772,11 +772,11 @@
       "batch curve sampled every 30 min instead of 5",
       "melt of the sampled batch curve rounded to two decimals instead of three"
     ],
-    "r2_age_gap": [
+    "r2_area_gap": [
       "batch curve sampled every 30 min instead of 5",
       "melt of the sampled batch curve rounded to two decimals instead of three"
     ],
-    "r2_age_cut_min": [
+    "r2_area_cut_min": [
       "703.15 K instead of 703 K",
       "L = 28 instead of 29 in the design (sensitivity)",
       "feed chains of L atoms (first-order kinetics)",
@@ -902,10 +902,10 @@
       "Tables 4 and 5 compared at 673 K",
       "exponents m and n of Harmon Eq. 6 swapped"
     ],
-    "r6_age_harmon_lo": [
+    "r6_area_harmon_lo": [
       "exponents m and n of Harmon Eq. 6 swapped"
     ],
-    "r6_age_harmon_hi": [
+    "r6_area_harmon_hi": [
       "exponents m and n of Harmon Eq. 6 swapped"
     ],
     "r6_own_lo": [
@@ -918,7 +918,7 @@
       "Tables 4 and 5 compared at 673 K",
       "exponents m and n of Harmon Eq. 6 swapped"
     ],
-    "r6_age_power": [
+    "r6_area_power": [
       "power law of order 1.5 instead of 2 in the melt left (sensitivity)"
     ],
     "r6_size7_t_ratio": [

@@ -668,8 +668,8 @@ def study_age(cfg, data):
     m_early = np.r_[1.0 - r10 * np.linspace(0.0, 0.1 / r10, 20)[:-1], m[late]]
     dense = tank_from_batch(y, m, cfg.target) / c / exact - 1.0
     assert abs(dense) < 1e-3, f"the dense batch curve gives the balance only within {dense}"
-    return {"r2_age_min": size, "r2_age_gap": abs(size / exact - 1.0), "r2_age_cut_min": cut,
-            "r2_age_cut_gap": abs(cut / exact - 1.0), "r2_early_min": tank_from_batch(y_early, m_early, cfg.target) / c,
+    return {"r2_area_min": size, "r2_area_gap": abs(size / exact - 1.0), "r2_area_cut_min": cut,
+            "r2_area_cut_gap": abs(cut / exact - 1.0), "r2_early_min": tank_from_batch(y_early, m_early, cfg.target) / c,
             "r2_melt_age_min": avg["age"], "r2_conv_mean_stay": avg["X_wrong"],
             **{f"r2_stop_{round(100 * x_stop)}_min": v for x_stop, v in zip(STOPS, stop)},
             "_age": (t, melt, last, exact, dense)}
@@ -747,11 +747,11 @@ def study_harmon(cfg, data):
         avg = tank_from_batch(*harmon_curve(fit, cfg.T), X)
         rule = X * (1.0 - X) / harmon_rate(X, fit, cfg.T)         # batch-rate rule, exact for a rate of conversion alone
         return dict(k79=k79, t95=tt, over_T4=k79 / k4, size=th / s, size_t=th / s_t, conv=convert(s), conv_t=convert(s_t),
-                    age_over_rule=avg / rule, as_printed=rule)
+                    area_over_rule=avg / rule, as_printed=rule)
     H = {key: one((A, E, n, m) if cfg.swap_mn else (A, E, m, n)) for key, (A, E, m, n) in data.harmon.items()}
     res = {"_H": H, "r6_conv_T4": convert(k4 / k_batch), "r6_size_T4": th * k_batch / k4 / c}
     for tag, q, f in (("size7", "size", 1 / c), ("conv7", "conv", 1.0), ("size7_t", "size_t", 1 / c), ("conv7_t", "conv_t", 1.0),
-                      ("conv6", "conv", 1.0), ("age_harmon", "age_over_rule", 1.0)):
+                      ("conv6", "conv", 1.0), ("area_harmon", "area_over_rule", 1.0)):
         v = [f * h[q] for key, h in H.items() if not (tag == "conv6" and key == HARMON_WORST)]
         res[f"r6_{tag}_lo"], res[f"r6_{tag}_hi"] = min(v), max(v)
     res["r6_size7_t_ratio"] = max(h["size_t"] for h in H.values()) / th
@@ -759,7 +759,7 @@ def study_harmon(cfg, data):
     res["r6_own_lo"], res["r6_own_hi"] = (f(h["as_printed"] / 60 for h in H.values()) for f in (min, max))
     # a power law of conversion alone, order ``power_order`` in the melt left (unit rate constant): the weighted area over the rule
     n_p, t_p = cfg.power_order, np.linspace(0.0, 400.0, 6001)
-    res["r6_age_power"] = tank_from_batch(t_p, (1.0 + (n_p - 1.0) * t_p) ** (-1.0 / (n_p - 1.0)), X) / (X * (1.0 - X) / (1.0 - X) ** n_p)
+    res["r6_area_power"] = tank_from_batch(t_p, (1.0 + (n_p - 1.0) * t_p) ** (-1.0 / (n_p - 1.0)), X) / (X * (1.0 - X) / (1.0 - X) ** n_p)
     return res
 
 
