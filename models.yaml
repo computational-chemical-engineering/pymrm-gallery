@@ -9001,15 +9001,14 @@ models:
 
   - id: J2.10
     slug: iveson-litster-growth-regime-map
-    title: "Iveson and Litster's granule growth regime map, tested on all 25 drum runs"
+    title: "Iveson and Litster's granule growth regime map, tested on the authors' own drum runs"
     description: >
       The map of granule growth regimes against pore saturation and a deformation number (impact energy over yield
-      stress), tested on the 25 drum runs of the paper. With the same glycerol content, 31 um and 60 um glass have
-      about the same yield stress and close saturations, and the map puts both in the induction region; in the drum the
-      first stays small for 4000 revolutions and the second grows at once. Neither the two coordinates of 1998 nor the
-      binder viscosity named in the revision of 2001 separates them. The page converts between the
-      coordinates of 1998 and 2001, a factor of 8 in the deformation number. A data page: pymrm contributes only a
-      root finder.
+      stress), tested on the drum runs of the paper. One glycerol run with 60 um glass grows from the start, while
+      31 um glass with nearly the same liquid content stays small for 3000 <!-- claim: revs_31_small --> revolutions,
+      although the map puts both in its induction region. The yield stress of the 60 um run is an estimate (measured at
+      a higher glycerol content, with wide error bars) and the cause is not established. The page also converts between
+      the coordinates of 1998 and 2001. A data page: pymrm contributes only a root finder.
     section: J
     status: planned
     tier: T2

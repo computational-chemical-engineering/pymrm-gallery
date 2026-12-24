@@ -1,7 +1,7 @@
 status: unclaimed
 id: J2.10
 section: J
-title: "Iveson and Litster's granule growth regime map, tested on all 25 drum runs"
+title: "Iveson and Litster's granule growth regime map, tested on the authors' own drum runs"
 catalog_reference: AIChE J 44 (1998)
 priority: P2
 tier: T2
@@ -27,6 +27,7 @@ paper:
 blocker: null
 notes: 'The catalogue named Powder Technol. (1998); the map is in AIChE Journal (DOI on the document stamp). De = rho U^2/Y, without a factor 2; the
   2001 paper uses rho U^2/(2Y) with half the velocity, a factor 8. Also read, both on disk in the same folder: Iveson and Litster, Powder Technol. 99
-  (1998) 234-242 (yield stresses, Fig. 10 has 60 um with glycerol) and Iveson et al., Powder Technol. 117 (2001) 83-97 (revised map). Finding: two
-  runs with the same glycerol content, 31 and 60 um glass, grow differently although the map puts both in the induction region.'
+  (1998) 234-242 (yield stresses, Fig. 10 has 60 um with glycerol) and Iveson et al., Powder Technol. 117 (2001) 83-97 (revised map). Finding: one
+  glycerol run with 60 um glass grows from the start, three with 31 um glass and nearly the same liquid content stay small for 3000 revolutions, although the
+  map puts all four in its induction region; the place of the 60 um run is an estimate and the cause is not established.'
 updated: '2026-12-24'

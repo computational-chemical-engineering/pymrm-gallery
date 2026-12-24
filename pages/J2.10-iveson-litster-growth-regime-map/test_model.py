@@ -48,3 +48,13 @@ def test_wrong_units_are_refused(bad):
 def test_stored_claim():
     """The study reproduces a stored claim."""
     assert abs(M.study(_tables())["De_60g_high"] / load_claims(PAGE)["De_60g_high"] - 1) < 1e-9
+
+
+def test_place_without_wet_tapped_porosity():
+    """Without the tapped porosity the saturation of 1998 is None and the density is that of the granules."""
+    out = M.place_on_map(**{**GOOD, "eps_wet_tapped": None}, eps_granule=0.367)
+    ref = M.place_on_map(**GOOD)
+    assert out["map_1998"]["s"] is None and out["map_2001"]["s"] is not None
+    assert abs(out["map_1998"]["De"] / ref["map_1998"]["De"] - 1) < 1e-12
+    with pytest.raises(ValueError):
+        M.place_on_map(**{**GOOD, "eps_wet_tapped": None})

@@ -5,7 +5,7 @@
     "pymrm": "3.4.1",
     "numpy": "2.5.4",
     "scipy": "1.18.1",
-    "openblas_coretype": "Haswell",
+    "openblas_coretype": "default",
     "threads": "1"
   },
   "metrics": {
@@ -72,6 +72,10 @@
       "kind": "exact",
       "value": 7
     },
+    "undrawn_right_rapid": {
+      "kind": "exact",
+      "value": 6
+    },
     "flips_reading": {
       "kind": "exact",
       "value": 0
@@ -97,6 +101,38 @@
       "value": 4000.0,
       "rtol": 0.01
     },
+    "size_31_3000": {
+      "kind": "bound",
+      "value": 4.8,
+      "max": 5.0,
+      "basis": "chosen",
+      "note": "limit set with the planning values known"
+    },
+    "revs_31_small": {
+      "kind": "value",
+      "value": 3000.0,
+      "rtol": 0.01
+    },
+    "revs_449_end": {
+      "kind": "value",
+      "value": 3900.0,
+      "rtol": 0.01
+    },
+    "size_449_end": {
+      "kind": "value",
+      "value": 28.1,
+      "rtol": 0.01
+    },
+    "dup_31w_low": {
+      "kind": "value",
+      "value": 2.8,
+      "rtol": 0.01
+    },
+    "dup_31w_high": {
+      "kind": "value",
+      "value": 12.2,
+      "rtol": 0.01
+    },
     "size_60g_900": {
       "kind": "value",
       "value": 7.0,
@@ -112,21 +148,9 @@
       "value": 900.0,
       "rtol": 0.01
     },
-    "size_gap_60": {
-      "kind": "bound",
-      "value": 0.0,
-      "max": 0.6,
-      "basis": "chosen",
-      "note": "limit set with the planning values known"
-    },
     "size_31w_least": {
       "kind": "value",
       "value": 9.3,
-      "rtol": 0.01
-    },
-    "size_31w_most": {
-      "kind": "value",
-      "value": 12.2,
       "rtol": 0.01
     },
     "s_31g": {
@@ -134,29 +158,23 @@
       "value": 0.7606348773841961,
       "rtol": 0.01
     },
-    "De_31g": {
-      "kind": "value",
-      "value": 0.005293026315949162,
-      "rtol": 0.01
-    },
     "s_60g": {
       "kind": "value",
       "value": 0.7413056300268096,
       "rtol": 0.01
     },
-    "De_60g": {
+    "four_in_induction": {
+      "kind": "exact",
+      "value": 4
+    },
+    "eps_drop_60g": {
       "kind": "value",
-      "value": 0.0052428554503951424,
+      "value": 0.011820638820638829,
       "rtol": 0.01
     },
-    "De_31w": {
+    "eps_drop_31g": {
       "kind": "value",
-      "value": 0.04864618636645846,
-      "rtol": 0.01
-    },
-    "De_31_ratio": {
-      "kind": "value",
-      "value": 9.190618648517917,
+      "value": 0.005820638820638824,
       "rtol": 0.01
     },
     "De_60g_low": {
@@ -186,24 +204,22 @@
       "value": 83.64975871105449,
       "rtol": 0.01
     },
-    "De_60w_low": {
+    "Y_margin_60g": {
       "kind": "bound",
-      "value": 0.07043702007022909,
-      "min": 0.02,
+      "value": 3.7896104529720276,
+      "min": 1.0,
       "basis": "chosen",
       "note": "limit set with the planning values known"
+    },
+    "De_60w_low": {
+      "kind": "value",
+      "value": 0.07043702007022909,
+      "rtol": 0.01
     },
     "De_60w_high": {
       "kind": "value",
       "value": 0.11606847536665478,
       "rtol": 0.01
-    },
-    "bars_overlap": {
-      "kind": "bound",
-      "value": 1.5841584158415842,
-      "min": 1.0,
-      "basis": "chosen",
-      "note": "limit set with the planning values known"
     },
     "Y_60g_490": {
       "kind": "value",
@@ -230,16 +246,6 @@
       "value": 40.25157232704402,
       "rtol": 0.01
     },
-    "De_60g_490": {
-      "kind": "value",
-      "value": 0.002667611873289043,
-      "rtol": 0.01
-    },
-    "De_31g_490": {
-      "kind": "value",
-      "value": 0.002921371400283451,
-      "rtol": 0.01
-    },
     "fig10_agree": {
       "kind": "exact",
       "value": 5
@@ -254,24 +260,14 @@
       "value": 0.031331592689294974,
       "rtol": 0.01
     },
-    "fig10_dev_worst_pct": {
-      "kind": "value",
-      "value": 16.79626749611196,
-      "rtol": 0.01
-    },
-    "rate_31g": {
-      "kind": "value",
-      "value": 0.4,
-      "rtol": 0.01
-    },
     "rate_60g": {
       "kind": "value",
       "value": 5.555555555555555,
       "rtol": 0.01
     },
-    "rate_60w": {
+    "rate_60g_first": {
       "kind": "value",
-      "value": 5.555555555555555,
+      "value": 4.375,
       "rtol": 0.01
     },
     "rate_ratio": {
@@ -321,11 +317,9 @@
       "kind": "exact",
       "value": 4
     },
-    "pairs_undecided": {
+    "pairs_same_rapid": {
       "kind": "exact",
-      "value": 1,
-      "structural": true,
-      "note": "the run whose samples disagree, named by hand"
+      "value": 3
     },
     "glycerol_delayed": {
       "kind": "exact",
@@ -343,6 +337,11 @@
     "St_border": {
       "kind": "value",
       "value": 0.0025,
+      "rtol": 0.01
+    },
+    "St_nucleation_max": {
+      "kind": "value",
+      "value": 0.002135,
       "rtol": 0.01
     },
     "St_steady_min": {
@@ -379,6 +378,10 @@
       "kind": "exact",
       "value": 6
     },
+    "glass2001_undecided": {
+      "kind": "exact",
+      "value": 2
+    },
     "fig13_glass_ratio_min": {
       "kind": "bound",
       "value": 0.9965782230554495,
@@ -405,17 +408,35 @@
       "value": 0.35111464968152867,
       "rtol": 0.01
     },
-    "fig13_density_need_min": {
+    "fig13_over_min": {
       "kind": "bound",
-      "value": 1.4328968209935997,
-      "min": 1.0,
+      "value": 1.7457319943879137,
+      "min": 1.5,
+      "max": 2.5,
       "basis": "chosen",
       "note": "limit set with the planning values known"
     },
-    "fig13_density_need_max": {
-      "kind": "value",
-      "value": 1.6130050977147083,
-      "rtol": 0.01
+    "fig13_over_max": {
+      "kind": "bound",
+      "value": 2.1024617717864236,
+      "min": 1.5,
+      "max": 2.5,
+      "basis": "chosen",
+      "note": "limit set with the planning values known"
+    },
+    "St_halved_induction_max": {
+      "kind": "bound",
+      "value": 0.000745,
+      "max": 0.001,
+      "basis": "chosen",
+      "note": "limit set with the planning values known"
+    },
+    "St_halved_steady_min": {
+      "kind": "bound",
+      "value": 0.00316,
+      "min": 0.003,
+      "basis": "chosen",
+      "note": "limit set with the planning values known"
     },
     "crumb_above": {
       "kind": "exact",
@@ -424,10 +445,6 @@
     "marks_above": {
       "kind": "exact",
       "value": 20
-    },
-    "crumb_below": {
-      "kind": "exact",
-      "value": 0
     },
     "area_steady": {
       "kind": "value",
@@ -441,29 +458,20 @@
     }
   },
   "quoted": {
-    "s_31g": [
-      "0.76"
-    ],
-    "s_60g": [
-      "0.74"
-    ],
-    "size_31g_max": [
-      "at most 4"
-    ],
-    "revs_31g": [
-      "4000"
+    "size_60g_900": [
+      "7"
     ],
     "revs_60g": [
       "900"
     ],
-    "size_60g_900": [
-      "7"
+    "size_31_3000": [
+      "at most 5"
     ],
-    "size_60w_900": [
-      "7"
+    "revs_31_small": [
+      "3000"
     ],
-    "De_over_St": [
-      "8"
+    "four_in_induction": [
+      "4"
     ]
   },
   "breaks": {
@@ -543,6 +551,10 @@
       "41 % porosity of the pellets",
       "border of steady growth at De = 0.1"
     ],
+    "undrawn_right_rapid": [
+      "dry-tapped porosity",
+      "41 % porosity of the pellets"
+    ],
     "flips_reading": [
       "border of rapid growth at a drawn point, s = 0.783"
     ],
@@ -564,6 +576,24 @@
       "31 um water run in the place of 31 um glycerol",
       "31 um glycerol 0.449 in the place of 0.441"
     ],
+    "size_31_3000": [
+      "31 um glycerol 0.454 in the place of 0.449 beside 60 um"
+    ],
+    "revs_31_small": [
+      "31 um glycerol 0.454 in the place of 0.449 beside 60 um"
+    ],
+    "revs_449_end": [
+      "31 um glycerol 0.454 in the place of 0.449 beside 60 um"
+    ],
+    "size_449_end": [
+      "31 um glycerol 0.454 in the place of 0.449 beside 60 um"
+    ],
+    "dup_31w_low": [
+      "31 um glycerol run in the place of 31 um water"
+    ],
+    "dup_31w_high": [
+      "31 um glycerol run in the place of 31 um water"
+    ],
     "size_60g_900": [
       "31 um glycerol run in the place of 60 um glycerol"
     ],
@@ -573,14 +603,7 @@
     "revs_60g": [
       "31 um glycerol run in the place of 60 um glycerol"
     ],
-    "size_gap_60": [
-      "31 um glycerol run in the place of 60 um glycerol",
-      "31 um glycerol run in the place of 60 um water"
-    ],
     "size_31w_least": [
-      "31 um glycerol run in the place of 31 um water"
-    ],
-    "size_31w_most": [
       "31 um glycerol run in the place of 31 um water"
     ],
     "s_31g": [
@@ -588,41 +611,31 @@
       "41 % porosity of the pellets",
       "31 um glycerol 0.449 in the place of 0.441"
     ],
-    "De_31g": [
-      "dry-tapped porosity",
-      "41 % porosity of the pellets",
-      "speed of the rim in De",
-      "De with a factor 1/2",
-      "granule density without liquid",
-      "31 um water run in the place of 31 um glycerol",
-      "31 um glycerol 0.449 in the place of 0.441"
-    ],
     "s_60g": [
       "dry-tapped porosity",
       "41 % porosity of the pellets",
       "31 um glycerol run in the place of 60 um glycerol"
     ],
-    "De_60g": [
-      "dry-tapped porosity",
-      "41 % porosity of the pellets",
-      "speed of the rim in De",
-      "De with a factor 1/2",
-      "granule density without liquid",
+    "four_in_induction": [
+      "border of rapid growth at s = 0.75",
+      "31 um glycerol 0.454 in the place of 0.449 beside 60 um",
       "yield stress with water for the 60 um glycerol run"
     ],
-    "De_31w": [
+    "eps_drop_60g": [
       "dry-tapped porosity",
       "41 % porosity of the pellets",
-      "speed of the rim in De",
-      "De with a factor 1/2",
-      "granule density without liquid",
-      "31 um glycerol run in the place of 31 um water"
+      "border of rapid growth at s = 0.79",
+      "border of rapid growth at s = 0.75",
+      "border of rapid growth at a drawn point, s = 0.783",
+      "31 um glycerol run in the place of 60 um glycerol"
     ],
-    "De_31_ratio": [
-      "granule density without liquid",
-      "31 um water run in the place of 31 um glycerol",
-      "31 um glycerol 0.449 in the place of 0.441",
-      "31 um glycerol run in the place of 31 um water"
+    "eps_drop_31g": [
+      "dry-tapped porosity",
+      "41 % porosity of the pellets",
+      "border of rapid growth at s = 0.79",
+      "border of rapid growth at s = 0.75",
+      "border of rapid growth at a drawn point, s = 0.783",
+      "31 um glycerol 0.449 in the place of 0.441"
     ],
     "De_60g_low": [
       "dry-tapped porosity",
@@ -658,10 +671,10 @@
       "granule density without liquid",
       "border of steady growth at De = 0.1"
     ],
-    "De_60w_low": [
-      "speed of the rim in De"
+    "Y_margin_60g": [
+      "lower end of the 60 um glycerol bar at a quarter of its height"
     ],
-    "De_60w_high": [
+    "De_60w_low": [
       "dry-tapped porosity",
       "41 % porosity of the pellets",
       "speed of the rim in De",
@@ -670,7 +683,13 @@
       "31 um glycerol run in the place of 60 um water",
       "60 um symbols of Fig. 10 read at half height"
     ],
-    "bars_overlap": [
+    "De_60w_high": [
+      "dry-tapped porosity",
+      "41 % porosity of the pellets",
+      "speed of the rim in De",
+      "De with a factor 1/2",
+      "granule density without liquid",
+      "31 um glycerol run in the place of 60 um water",
       "60 um symbols of Fig. 10 read at half height"
     ],
     "Y_60g_490": [
@@ -693,24 +712,6 @@
     "Y_ratio_glycerol_water_60": [
       "60 um water symbol of Fig. 10 read 10 % high"
     ],
-    "De_60g_490": [
-      "dry-tapped porosity",
-      "41 % porosity of the pellets",
-      "speed of the rim in De",
-      "De with a factor 1/2",
-      "granule density without liquid",
-      "60 um symbols of Fig. 10 read at half height",
-      "all symbols of Fig. 10 read 10 % high"
-    ],
-    "De_31g_490": [
-      "dry-tapped porosity",
-      "41 % porosity of the pellets",
-      "speed of the rim in De",
-      "De with a factor 1/2",
-      "granule density without liquid",
-      "all symbols of Fig. 10 read 10 % high",
-      "31 um pellets at 0.441 beside 60 um at 0.490"
-    ],
     "fig10_agree": [
       "all symbols of Fig. 10 read 10 % high"
     ],
@@ -720,18 +721,11 @@
     "fig10_dev_second": [
       "all symbols of Fig. 10 read 10 % high"
     ],
-    "fig10_dev_worst_pct": [
-      "all symbols of Fig. 10 read 10 % high"
-    ],
-    "rate_31g": [
-      "31 um water run in the place of 31 um glycerol",
-      "31 um glycerol 0.449 in the place of 0.441"
-    ],
     "rate_60g": [
       "31 um glycerol run in the place of 60 um glycerol"
     ],
-    "rate_60w": [
-      "31 um glycerol run in the place of 60 um water"
+    "rate_60g_first": [
+      "31 um glycerol run in the place of 60 um glycerol"
     ],
     "rate_ratio": [
       "31 um water run in the place of 31 um glycerol",
@@ -770,6 +764,10 @@
     "pairs_same": [
       "31 um glycerol 0.441 read as steady"
     ],
+    "pairs_same_rapid": [
+      "dry-tapped porosity",
+      "41 % porosity of the pellets"
+    ],
     "glycerol_delayed": [
       "border of rapid growth at s = 0.75",
       "31 um glycerol 0.441 read as steady"
@@ -790,6 +788,11 @@
       "St_def with its 2 applied twice",
       "St_def with omega D"
     ],
+    "St_nucleation_max": [
+      "St_def without its 2",
+      "St_def with its 2 applied twice",
+      "St_def with omega D"
+    ],
     "St_steady_min": [
       "St_def with its 2 applied twice"
     ],
@@ -803,6 +806,9 @@
     "mix_slow_as_steady": [
       "speed of the rim in De",
       "De with a factor 1/2"
+    ],
+    "glass2001_undecided": [
+      "saturations of Fig. 13 (2001) read 0.05 low"
     ],
     "fig13_glass_ratio_min": [
       "St_def without its 2",
@@ -820,24 +826,28 @@
     "fig13_eps_max": [
       "saturations of Fig. 13 (2001) read 0.05 low"
     ],
-    "fig13_density_need_min": [
-      "St_def without its 2",
-      "St_def with omega D",
-      "powders of 2001 twice as dense"
-    ],
-    "fig13_density_need_max": [
+    "fig13_over_min": [
       "St_def without its 2",
       "St_def with its 2 applied twice",
       "St_def with omega D",
       "powders of 2001 twice as dense"
     ],
+    "fig13_over_max": [
+      "St_def without its 2",
+      "St_def with its 2 applied twice",
+      "St_def with omega D",
+      "powders of 2001 twice as dense"
+    ],
+    "St_halved_induction_max": [
+      "sensitivity: iron ore and chalcopyrite of Fig. 13 doubled, not halved"
+    ],
+    "St_halved_steady_min": [
+      "sensitivity: iron ore and chalcopyrite of Fig. 13 at a quarter"
+    ],
     "crumb_above": [
       "crumb border at 0.4"
     ],
     "marks_above": [
-      "crumb border at 0.4"
-    ],
-    "crumb_below": [
       "crumb border at 0.4"
     ],
     "area_steady": [
@@ -848,7 +858,7 @@
     ]
   },
   "rows": {
-    "defined": 29,
-    "recorded": 29
+    "defined": 33,
+    "recorded": 33
   }
 }

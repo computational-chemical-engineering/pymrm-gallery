@@ -33,6 +33,8 @@ RUNS = {(60, "water"): (0.441, 0.490, 0.515, 0.539), (60, "glycerol"): (0.441, 0
 #: (2001, Tables 1 and 3, p. 91).
 DRUMS_2001 = {"chalcopyrite + water": (3796.0, 0.30, 20.0, (300e3, 305e3)),
               "iron ore + water": (4260.0, 0.475, 20.0, (124e3, 132e3))}
+#: Binder contents (g/g) and granule porosities of the same powders (2001, Tables 3 and 4), lowest and highest.
+GRANULES_2001 = {"chalcopyrite + water": ((0.105, 0.110), (0.29, 0.31)), "iron ore + water": ((0.08, 0.10), (0.24, 0.29))}
 
 
 # ---------------------------------------------------------------- the published groups
@@ -79,10 +81,11 @@ def place_on_map(rpm, diameter, eps_wet_tapped, binder_content, rho_s, rho_l, yi
         Drum speed in revolutions per minute (not rad/s).
     diameter : float
         Drum diameter in m.
-    eps_wet_tapped : float
-        Wet-tapped porosity of the powder, a fraction: the porosity behind the borders of 1998.
+    eps_wet_tapped : float or None
+        Wet-tapped porosity of the powder, a fraction: the porosity behind the borders of 1998. None when
+        it is not known; the saturation of 1998 is then None and De uses the density at ``eps_granule``.
     binder_content : float
-        Volume of liquid per volume of solid.
+        Volume of liquid per volume of solid (g/g times the density of the solid over that of the liquid).
     rho_s, rho_l : float
         Densities of solid and liquid in kg/m3.
     yield_stress : float
@@ -101,8 +104,10 @@ def place_on_map(rpm, diameter, eps_wet_tapped, binder_content, rho_s, rho_l, yi
     Raises
     ------
     ValueError
-        For a value outside its physical range or, by its size, in another unit.
+        For a value outside its physical range or, by its size, in another unit, and without any porosity.
     """
+    if eps_wet_tapped is None and eps_granule is None:
+        raise ValueError("give eps_wet_tapped, eps_granule or both")
     for name, e in (("eps_wet_tapped", eps_wet_tapped), ("eps_granule", eps_granule)):
         if e is not None and not 0 < e < 1:
             raise ValueError(f"{name} = {e}: give the porosity as a fraction between 0 and 1")
@@ -120,8 +125,10 @@ def place_on_map(rpm, diameter, eps_wet_tapped, binder_content, rho_s, rho_l, yi
 
     def s(e):
         return saturation(w, e, rho_s, rho_l)
-    first = {"s": s(eps_wet_tapped), "s_change": s(eps_wet_tapped - eps_error) - s(eps_wet_tapped),
-             "De": deformation_number(granule_density(w, eps_wet_tapped, rho_s), u, yield_stress),
+    tapped = eps_wet_tapped is not None
+    first = {"s": s(eps_wet_tapped) if tapped else None,
+             "s_change": s(eps_wet_tapped - eps_error) - s(eps_wet_tapped) if tapped else None,
+             "De": deformation_number(granule_density(w, eps_wet_tapped if tapped else eps_granule, rho_s), u, yield_stress),
              "borders": {"rapid growth": "s > 0.78", "steady growth": "0.02 < De < 0.2",
                          "induction": "De < 0.02", "crumb": "De > 0.2"}}
     e2 = eps_wet_tapped if eps_granule is None else eps_granule
@@ -147,6 +154,7 @@ class Config:
     line: tuple = DRAWN_LINE
     run_31g: tuple = (31, "glycerol", 0.441)
     run_60g: tuple = (60, "glycerol", 0.441)
+    runs_31: tuple = (0.417, 0.441, 0.449)   # glycerol contents of the 31 um runs set beside 60 um
     run_31w: tuple = (31, "water", 0.441)
     run_60w: tuple = (60, "water", 0.441)
     y60_factor: float = 1.0              # on the 60 um symbols of Fig. 10
@@ -161,6 +169,8 @@ class Config:
     eq5_two: float = 2.0
     s13_shift: float = 0.0               # on the saturations of Fig. 13 of 2001
     solid_density_factor: float = 1.0    # on the powders of 2001
+    drawn_factor: float = 0.5            # on the drawn St_def of iron ore and chalcopyrite when the band is tested
+    y60_bar_factor: float = 1.0          # on the lower end of the 60 um glycerol bar of Fig. 10
 
 
 class Tables:
@@ -304,6 +314,25 @@ def drawn_wrong(tab, cut=None, line=None):
     return int(((s > border) != rapid).sum())
 
 
+def glass_2001(tab, s_shift=0.0):
+    """The four glass points of Fig. 13 of 2001 on the borders printed in 2001 (pp. 93, 94).
+
+    Returns dicts with the run of 1998 behind the point, both drawn coordinates, the drawn De of 1998 and
+    the region: 'undecided' for a saturation in the printed range 0.8 to 0.9 or St_def in 0.001 to 0.003.
+    """
+    named = {"nucleation": (19, "water", 0.441), "steady": (19, "water", 0.466), "rapid": (19, "water", 0.490),
+             "induction": (19, "glycerol", 0.441)}               # binder contents inferred from the class
+    de = {(p["size"], p["liquid"], p["w"]): p["De"] for p in tab.named7()}
+    lo, hi = PRINTED["St_steady"]
+    out = []
+    for r in tab.fig13[tab.fig13.system.str.startswith("ballotini")].itertuples():
+        s, run = r.s + s_shift, named[r.regime_drawn]
+        region = ("nucleation" if s < 0.8 else "undecided" if s <= 0.9 or lo <= r.St_def <= hi
+                  else "rapid" if s > 1 else "steady" if r.St_def > hi else "induction")
+        out.append(dict(run=run, s=s, St_def=r.St_def, De_1998=de[run], observed=r.regime_drawn, region=region))
+    return out
+
+
 def crumb_scan(tab, border):
     """Marks of Fig. 8 above ``border``: (crumb, all), and crumb marks below it."""
     o, c = tab.fig8.rhoU2_over_sigma_t.to_numpy(), (tab.fig8.regime_drawn == "crumb").to_numpy()
@@ -333,6 +362,7 @@ def study(tab, cfg=Config()):
         m[f"{tag}_right_line"] = sum(r["verdict_line"] == "right" for r in rr)
     m["map25_wrong"] = sum(r["verdict"] == "wrong" for r in runs)
     m["undrawn_right"] = m["map25_right"] - m["map16_right"]
+    m["undrawn_right_rapid"] = sum(r["verdict"] == "right" and r["regime"] == "rapid" and r["s"] >= 0.79 for r in runs if not r["drawn"])
     m["flips_reading"] = sum(abs(p["s"] - cfg.s_rapid) <= 0.0005 or (p["s"] < cfg.s_rapid and abs(p["De"] / cfg.de_steady - 1) <= 0.01)
                              for p in tab.named7())
     m["flips_porosity"] = sum(abs(r["s"] - cfg.s_rapid) <= r["s"] * PRINTED["eps_err"][r["run"][0]]
@@ -342,42 +372,48 @@ def study(tab, cfg=Config()):
     m["size_31g_max"] = max(x[1].max() for x in g31)
     m["size_31g_600"] = float(g31[0][1][0])
     m["revs_31g"] = float(g31[0][0][-1])
+    beside = [x for w in cfg.runs_31 for x in tab.sizes((31, "glycerol", w))]
+    m["size_31_3000"] = max(d[n <= 3000].max() for n, d in beside)
+    m["revs_31_small"] = min(max([0.0, *n[d <= 5.0]]) for n, d in beside)
+    n, d = beside[-1]
+    m["revs_449_end"], m["size_449_end"] = float(n[-1]), float(d[-1])
+    dup = [float(d[n == 600][0]) for n, d in w31]
+    m["dup_31w_low"], m["dup_31w_high"] = min(dup), max(dup)
     m["size_60g_900"], m["size_60w_900"] = float(g60[0][1][-1]), float(w60[0][1][-1])
     m["revs_60g"] = float(g60[0][0][-1])
-    m["size_gap_60"] = abs(m["size_60g_900"] - m["size_60w_900"])
-    m["size_31w_least"], m["size_31w_most"] = min(x[1][-1] for x in w31), max(x[1][-1] for x in w31)
+    m["size_31w_least"] = min(x[1][-1] for x in w31)
     y31, y60 = tab.y5(*cfg.run_31g), tab.y5(31, cfg.y60g_liquid, 0.441)
-    m["s_31g"], m["De_31g"] = coords(cfg, cfg.run_31g, y31)
-    m["s_60g"], m["De_60g"] = coords(cfg, cfg.run_60g, y60)
-    m["De_31w"] = coords(cfg, cfg.run_31w, tab.y5(*cfg.run_31w))[1]
-    m["De_31_ratio"] = m["De_31w"] / m["De_31g"]
+    m["s_31g"], de_31g = coords(cfg, cfg.run_31g, y31)
+    m["s_60g"], de_60g = coords(cfg, cfg.run_60g, y60)
+    place = {r["run"]: (r["s"], r["De"]) for r in runs}
+    four = [(m["s_60g"], de_60g)] + [place[31, "glycerol", w] for w in cfg.runs_31]
+    m["four_in_induction"] = sum(s < cfg.s_rapid and de < cfg.de_steady for s, de in four)
+    for tag, (size, _, w) in (("60g", cfg.run_60g), ("31g", cfg.run_31g)):
+        m[f"eps_drop_{tag}"] = cfg.eps[size] - w / (w + cfg.s_rapid)      # porosity at which s reaches the border
     src = glycerol_yields(tab) if cfg.y60g_liquid == "glycerol" else [("water", y60, y60)]
     m["De_60g_low"] = coords(cfg, cfg.run_60g, max(v for _, v, _ in src))[1]
     m["De_60g_high"] = coords(cfg, cfg.run_60g, min(v for _, v, _ in src))[1]
     m["De_60g_bar"] = coords(cfg, cfg.run_60g, np.nanmin([b for *_, b in src]))[1]
     m["De_60g_bar_0391"] = coords(cfg, cfg.run_60g, tab.y5(31, "glycerol", 0.391, "Y_bar_low"))[1]
     m["Y_needed_60g"] = coords(cfg, cfg.run_60g, 1.0)[1] / cfg.de_steady
+    m["Y_margin_60g"] = tab.y10(60, "glycerol", 0.490, "Y_bar_low") * cfg.y60_bar_factor / m["Y_needed_60g"]
     m["De_60w_low"], m["De_60w_high"] = (coords(cfg, cfg.run_60w, y)[1] for y in undrawn_yield(tab, (60, "water", 0.441), cfg)[:0:-1])
     # --- the measured yield stress of 60 um glass
     y = {(d, l): tab.y10(d, l, 0.490 if d == 60 else cfg.pellet_31) * (cfg.y60_factor if d == 60 else 1) * cfg.fig10_factor
          for d in (31, 60) for l in ("glycerol", "water")}
     y[60, "water"] *= cfg.y60w_factor
-    lows = {d: tab.y10(d, "glycerol", 0.490, "Y_bar_low") for d in (31, 60)}
-    m["bars_overlap"] = min(y[31, "glycerol"] / lows[60], y[60, "glycerol"] / lows[31])
     m["Y_60g_490"], m["Y_31g_490"], m["Y_60w_490"] = y[60, "glycerol"], y[31, "glycerol"], y[60, "water"]
     m["Y_ratio_60_31_glycerol"] = y[60, "glycerol"] / y[31, "glycerol"]
     m["Y_ratio_glycerol_water_60"] = y[60, "glycerol"] / y[60, "water"]
-    m["De_60g_490"] = coords(cfg, (60, "glycerol", 0.490), y[60, "glycerol"])[1]
-    m["De_31g_490"] = coords(cfg, (31, "glycerol", 0.490), y[31, "glycerol"])[1]
     both = [(tab.y10(d, l, w) / tab.y5(d, l, w)) for d, l, w in ((31, "glycerol", 0.441), (31, "glycerol", 0.490), (31, "water", 0.441),
             (31, "water", 0.490), (19, "water", 0.441), (19, "water", 0.490))]
     dev10 = np.sort(abs(np.array(both) * cfg.fig10_factor - 1))
     m["fig10_agree"] = int((dev10 <= 0.05).sum())
     m["fig10_dev_worst"], m["fig10_dev_second"] = dev10[-1], dev10[-2]
-    m["fig10_dev_worst_pct"] = 100 * dev10[-1]
     # --- growth over particle size (2001, Eq. 5)
     r31, r60 = end_rate(*g31[0]), end_rate(*g60[0])
-    m["rate_31g"], m["rate_60g"], m["rate_60w"] = r31, r60, end_rate(*w60[0])
+    n, d = g60[0]
+    m["rate_60g"], m["rate_60g_first"] = r60, 1e3 * (d[-1] - d[0]) / (n[-1] - n[0])
     m["rate_ratio"], m["G_ratio"] = r60 / r31, (r60 / 60) / (r31 / cfg.size_31)
     at900 = (np.interp(900, *g31[0]) - START_MM) / 0.9
     m["rate_ratio_900"], m["G_ratio_900"] = r60 / at900, (r60 / 60) / (at900 / cfg.size_31)
@@ -390,7 +426,7 @@ def study(tab, cfg=Config()):
              for w in ws if (k[0], "glycerol", w) in reg]
     m["pairs"] = len(pairs)
     m["pairs_same"] = sum(a == b for *_, a, b in pairs)
-    m["pairs_undecided"] = sum("undecided" in (a, b) for *_, a, b in pairs)
+    m["pairs_same_rapid"] = sum(a == b and place[k, "water", w][0] > cfg.s_rapid for k, w, a, b in pairs)
     delayed = [r for r in runs if r["run"][1] == "glycerol" and r["s"] < cfg.s_rapid and r["regime"] in ("nucleation", "induction")]
     m["glycerol_delayed"] = len(delayed)
     m["glycerol_low_s"] = sum(r["run"][1] == "glycerol" and r["s"] < cfg.s_rapid and r["regime"] != "undecided" for r in runs)
@@ -401,6 +437,7 @@ def study(tab, cfg=Config()):
     steady = [p["De"] for p in tab.named7() if p["regime"] == "steady"]
     slow = [p["De"] for p in tab.named7() if p["regime"] in ("induction", "nucleation") and p["De"] < PRINTED["De_steady"]]
     induction = [p["De"] for p in tab.named7() if p["regime"] == "induction"]
+    m["St_nucleation_max"] = max(p["De"] for p in tab.named7() if p["regime"] == "nucleation") * k
     m["St_steady_min"], m["St_induction_max"] = min(steady) * k, max(induction) * k
     m["mix_steady_lost"] = sum(d * k < cfg.de_steady for d in steady)
     m["mix_steady_total"], m["mix_slow_total"] = len(steady), len(slow)
@@ -408,25 +445,30 @@ def study(tab, cfg=Config()):
     # Fig. 13 of 2001: 19 um glass, with the porosity implied by the drawn saturation
     q, eps13 = [], []
     f = tab.fig13
-    for st, s, regime in f[f.system.str.startswith("ballotini")][["St_def", "s", "regime_drawn"]].itertuples(index=False):
-        liquid, w = {"nucleation": ("water", 0.441), "steady": ("water", 0.466), "rapid": ("water", 0.490),
-                     "induction": ("glycerol", 0.441)}[regime]
+    glass = glass_2001(tab, cfg.s13_shift)
+    m["glass2001_undecided"] = sum(p["region"] == "undecided" for p in glass)
+    for p in glass:
+        (_, liquid, w), st = p["run"], p["St_def"]
         yk = tab.y5(19, "water", w) if liquid == "water" else tab.y10(19, "glycerol", w)
-        e13 = w / (w + s + cfg.s13_shift)
+        e13 = w / (w + p["s"])
         eps13.append(e13)
         rho = granule_density(w * rl[liquid] / rs, e13, rs)
         q.append(rho * (cfg.stokes_speed * omega_d(30, 0.30)) ** 2 / (cfg.stokes_two * yk * 1e3) / st)
     m["fig13_glass_ratio_min"], m["fig13_glass_ratio_max"] = min(q), max(q)
     m["fig13_eps_min"], m["fig13_eps_max"] = min(eps13), max(eps13)
-    # density that the drawn St_def of the other two powders would need, over the density of the solid
-    need = []
+    # drawn St_def of the other two powders over that of the printed definition, speeds, stresses and porosities
+    over = []
     for name, (rho_solid, d, rpm, ys) in DRUMS_2001.items():
+        v, (ws, es) = cfg.stokes_speed * omega_d(rpm, d), GRANULES_2001[name]
         for st in f[f.system == name].St_def:
-            v = cfg.stokes_speed * omega_d(rpm, d)
-            need += [st * cfg.stokes_two * yy / v ** 2 / (rho_solid * cfg.solid_density_factor) for yy in ys]
-    m["fig13_density_need_min"], m["fig13_density_need_max"] = min(need), max(need)
+            over += [st * cfg.stokes_two * yy / (v ** 2 * granule_density(wb, e, rho_solid * cfg.solid_density_factor))
+                     for yy, wb in zip(ys, ws) for e in es]
+    m["fig13_over_min"], m["fig13_over_max"] = min(over), max(over)
+    halved = f.St_def * np.where(f.system.isin(list(DRUMS_2001)), cfg.drawn_factor, 1.0)
+    m["St_halved_induction_max"] = halved[f.regime_drawn == "induction"].max()
+    m["St_halved_steady_min"] = halved[f.regime_drawn == "steady"].min()
     # --- the crumb border on literature data (Fig. 8)
-    m["crumb_above"], m["marks_above"], m["crumb_below"] = crumb_scan(tab, cfg.de_crumb)
+    m["crumb_above"], m["marks_above"], _ = crumb_scan(tab, cfg.de_crumb)
     # --- what De means for a cylinder (Eq. 5)
     m["area_steady"], m["area_crumb"] = (area_growth(d, cfg.eq5_two) for d in (0.02, 0.2))
     return m
