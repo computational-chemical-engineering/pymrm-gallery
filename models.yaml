@@ -10457,15 +10457,13 @@ models:
       16 % <!-- claim: c2_cut_IIb_15 --> because the ring of glass takes heat from the shelf too. The coefficient that the paper computes for
       a model without a wall, from the temperature drop over the ice, leaves out the 12 % <!-- claim: c3_glass_share --> of the heat that
       rises in the glass; on this page drying then takes 7 % <!-- claim: c5_time_2025_min --> to 9 % <!-- claim: c5_time_2025_max --> longer
-      than in the wall model with the same inputs, which Fig. 7 of the paper does not show. The absolute drying times of the paper are not
+      than in the wall model with the same inputs, while the two curves in Fig. 7 of the paper end together. The absolute drying times of the paper are not
       reproduced with its printed inputs.
     section: J
     status: planned
     tier: T1
     priority: P1
     structures: [S12, S4, S7]
-    # note: the catalogue line (docs/catalog-C-adjacent.md) says S12+S3; the detailed model is transient and couples
-    # product and glass in two layers, hence S4 and S7.
     phases: [solid, gas]
     reference:
       authors: ["Velardi, S. A.", "Barresi, A. A."]

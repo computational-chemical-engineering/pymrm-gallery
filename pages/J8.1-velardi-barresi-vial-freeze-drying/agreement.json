@@ -55,14 +55,6 @@
       "value": 0.07792207792207795,
       "rtol": 0.02
     },
-    "c3_eq57_gap": {
-      "kind": "bound",
-      "value": 0.16588659353993762,
-      "max": 0.3,
-      "basis": "chosen",
-      "unit": "W/m2/K",
-      "note": "CHOSEN after planning runs, values known"
-    },
     "c3_Kv_eq57": {
       "kind": "value",
       "value": 20.084113406460062,
@@ -145,10 +137,36 @@
       "rtol": 0.05,
       "unit": "K"
     },
-    "c12_fig7_bound": {
+    "c13_shelf": {
       "kind": "value",
-      "value": 9.647604938271604,
-      "rtol": 0.005,
+      "value": 264.9332888984641,
+      "rtol": 0.003,
+      "unit": "K"
+    },
+    "c13_pressure": {
+      "kind": "value",
+      "value": 12.483807598437668,
+      "rtol": 0.05,
+      "unit": "Pa"
+    },
+    "c13_case2_time": {
+      "kind": "value",
+      "value": 9.308929610226555,
+      "rtol": 0.02,
+      "unit": "h"
+    },
+    "c13_case2_Tmax": {
+      "kind": "bound",
+      "value": 0.020799571649661175,
+      "max": 0.1,
+      "basis": "chosen",
+      "unit": "K",
+      "note": "CHOSEN after planning runs, values known"
+    },
+    "c13_I_time": {
+      "kind": "value",
+      "value": 9.263538014320678,
+      "rtol": 0.02,
       "unit": "h"
     },
     "c9_short_min": {
@@ -168,13 +186,6 @@
       "basis": "identity",
       "structural": true,
       "note": "all shelf heat reaches the front in the steady model"
-    },
-    "c4_product_gap": {
-      "kind": "bound",
-      "value": 0.012018862922266615,
-      "max": 0.02,
-      "basis": "chosen",
-      "note": "CHOSEN after planning runs, values known"
     },
     "c4_product": {
       "kind": "value",
@@ -246,18 +257,6 @@
       "value": 1.0673515178007826,
       "rtol": 0.01
     },
-    "c9_time_over_printed_max": {
-      "kind": "bound",
-      "value": 0.9530069272322289,
-      "max": 0.97,
-      "basis": "chosen",
-      "note": "CHOSEN after planning runs, values known"
-    },
-    "c9_time_over_printed_min": {
-      "kind": "value",
-      "value": 0.88525757909305,
-      "rtol": 0.02
-    },
     "c9_repairs": {
       "kind": "exact",
       "value": 4,
@@ -325,8 +324,14 @@
     "c12_fig7_gap_max": [
       "1"
     ],
-    "c12_fig7_bound": [
-      "9.6"
+    "c13_shelf": [
+      "264.9"
+    ],
+    "c13_pressure": [
+      "12.5"
+    ],
+    "c13_case2_time": [
+      "9.3"
     ],
     "c6_time_heat": [
       "at most 1 %"
@@ -359,10 +364,6 @@
       "shelf coefficient of the ring x 0.9",
       "no shelf heat into the ring"
     ],
-    "c3_eq57_gap": [
-      "no shelf heat into the ring",
-      "glass conductivity x 4"
-    ],
     "c3_Kv_eq57": [
       "no shelf heat into the ring",
       "glass conductivity x 4"
@@ -373,9 +374,6 @@
     ],
     "c6_Kv_heat": [
       "no shelf heat into the ring"
-    ],
-    "c4_product_gap": [
-      "glass conductivity 0.25 W/m/K"
     ],
     "c4_product": [
       "glass conductivity 0.25 W/m/K"
@@ -408,12 +406,6 @@
     ],
     "c8_corner_max": [
       "radius ratio not squared in the area rule"
-    ],
-    "c9_time_over_printed_max": [
-      "shelf coefficient 10 % lower"
-    ],
-    "c9_time_over_printed_min": [
-      "shelf coefficient 10 % lower"
     ],
     "c9_short_min": [
       "shelf coefficient 10 % lower"
@@ -457,8 +449,22 @@
     "c12_fig7_gap_max": [
       "total-heat coefficient in place of 20.25 in the Fig. 7 gap"
     ],
-    "c12_fig7_bound": [
-      "case 2 of Table 3 taken for case 1 in the Fig. 7 bound"
+    "c13_shelf": [
+      "maximum temperature of case 1 taken 1 K higher"
+    ],
+    "c13_pressure": [
+      "maximum temperature of case 1 taken 1 K higher"
+    ],
+    "c13_case2_time": [
+      "printed shelf temperature in the wall model at the fitted pressure"
+    ],
+    "c13_case2_Tmax": [
+      "maximum temperature of case 1 taken 1 K higher",
+      "printed shelf temperature in the wall model at the fitted pressure"
+    ],
+    "c13_I_time": [
+      "maximum temperature of case 1 taken 1 K higher",
+      "total-heat coefficient in place of 20.25 in model I of Fig. 7"
     ],
     "c9_repairs": [
       "no shelf heat into the ring, in the test of single changes"
@@ -480,7 +486,7 @@
     ]
   },
   "rows": {
-    "defined": 25,
-    "recorded": 25
+    "defined": 27,
+    "recorded": 27
   }
 }
