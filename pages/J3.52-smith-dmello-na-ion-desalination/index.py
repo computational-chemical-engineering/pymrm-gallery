@@ -29,11 +29,11 @@
 # **Smith and Dmello (2016) model a cell that desalts water with two sodium-ion battery electrodes. They name the slow
 # reaction of NaTi2(PO4)3 as the cause of its high voltage loss, and report that a reaction ten times faster lowers that
 # cell's energy by 9 %, 0.15 kWh per m3 of desalinated water (1 mm electrodes, 51 A/m2, full energy recovery; Table III,
-# with two interchanged rate constants put right, as the text on p. A534 requires). This page computes why it is not more:
-# the potential of NaTi2(PO4)3 hardly changes with its sodium content, so a faster reaction narrows the zone of current
-# moving from inlet to outlet, and more than half of the reaction loss removed at 1 mm returns as ohmic drop and at the
-# membrane. With 0.5 mm electrodes at the same current this step saves 28 % in this model: half the particle surface makes
-# the reaction loss larger, and the ohmic drop is smaller.**
+# with two interchanged rate constants put right, as the text on p. A534 requires). This page computes why it is not
+# more: the potential of NaTi2(PO4)3 hardly changes with its sodium content, so a faster reaction narrows the zone of
+# current moving from inlet to outlet, and more than half of the reaction loss removed at 1 mm and 51 A/m2 returns as
+# ohmic drop and at the membrane. With 0.5 mm electrodes at the same current this step saves 28 % in this model: half
+# the particle surface makes the reaction loss larger, and the ohmic drop is smaller.**
 #
 # The reason is computed below by changing the slope of the potential (and with it the cut-off voltage). Parts of this are
 # in print: the paper reports the moving zone in both cells with a membrane and that a tenfold faster reaction lowers the
@@ -44,8 +44,7 @@
 #
 # At 51 A/m2 and with full energy recovery the NaTi2(PO4)3 cell needs 0.43 kWh per m3 more than the Na0.44MnO2 cell, and
 # 0.37 of that drives the reaction (runs on a refined grid; the grid of this page gives 0.36 of 0.43). A second code with
-# second-order schemes gives 0.38 of 0.44, so each number is good to about 0.01. The two rate constants are those of the
-# two cells.
+# second-order schemes gives 0.38 of 0.44, so each number is good to about 0.01.
 #
 # All numbers here are model results; the paper has no measurement of a desalination cell, and it calls its findings
 # "optimistic predictions" (p. A538).
@@ -365,7 +364,7 @@ for c, currents in (("NMO", I_NMO), ("NTP", I_NTP)):
 POL = {c: float(long_run("fig5a", c, 1).get("polarisation_V")) for c in ("NMO", "NTP")}
 POL_DRAWN = {c: float(DATA["fig5"].query("quantity == 'pol' and cell == @c and 70 < i_A_m2 < 80").value.iloc[0]) for c in ("NMO", "NTP")}
 print(f"polarisation at about 77 A/m2: page {1e3 * POL['NTP']:.0f} mV (NTP), {1e3 * POL['NMO']:.0f} mV (NMO); Fig. 5a {POL_DRAWN['NTP']:.0f} and {POL_DRAWN['NMO']:.0f} mV")
-say("At other currents (Fig. 5d, DIGITISED; offline runs of `model.py`) the NTP cell is within <<t:.0%>>, but the NMO cell is <<lo:.0f>> to <<hi:.0%>> low at 6 to 26 A/m² and <<h:.0%>> low at 77 A/m². "
+say("At the other currents compared (Fig. 5d, DIGITISED; offline runs of `model.py`) the NTP cell is within <<t:.0%>> (6, 25 and 75 A/m²), but the NMO cell is <<lo:.0f>> to <<hi:.0%>> low at 6 to 26 A/m² and <<h:.0%>> low at 77 A/m². "
     "There the paper's NMO cell needs more energy than its NTP cell and the page's does not. In the paper's polarisation (Fig. 5a) NTP stays above NMO at that current, as in the page's model. The cause is not established.",
     t=max(abs(fig5d_miss("NTP", i)) for i in I_NTP), lo=min(-100 * fig5d_miss("NMO", i) for i in I_NMO[:3]),
     hi=max(-fig5d_miss("NMO", i) for i in I_NMO[:3]), h=-fig5d_miss("NMO", I_NMO[3]))
@@ -925,7 +924,8 @@ print(f"run time (here {time.time() - T_START:.0f} s, of which {t_runs:.0f} s fo
 # recovery of the energy that the cell gives back. Without that recovery the NTP cell needs less energy than the NMO cell at every current drawn for both in Fig. 5d. That NTP is the worse material in
 # general. That the equations for the conductivity and the salt flux at the membrane are the ones the authors used: neither is printed.
 #
-# **Left out:** Table I, Figs. 1, 3, 4, 6 and 9, and the panels of Figs. 5, 7 and 8 on polarisation, and the other energy panels except Fig. 5d. The rows of Table III with a tenfold *lower* rate constant
+# **Left out:** Table I, Figs. 1, 3, 4, 6 and 9, the polarisation panels of Figs. 5, 7 and 8 except Fig. 5a at about 77 A/m², the other energy panels except Fig. 5d,
+# and in Fig. 5d the NTP points at 12 A/m² and from 100 A/m² up; a trial run at 100 A/m² was further from the drawn point than the currents compared. The rows of Table III with a tenfold *lower* rate constant
 # and the rows of Table II for other electronic conductivities were not run.
 
 # %% [markdown]
