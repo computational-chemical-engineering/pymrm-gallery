@@ -415,6 +415,16 @@
       "value": 0.7822342881419767,
       "rtol": 0.001
     },
+    "g4a_021_bound": {
+      "kind": "value",
+      "value": 1.1696202062403769,
+      "rtol": 0.001
+    },
+    "g4a_021_load_max": {
+      "kind": "value",
+      "value": 1.5454953340291349,
+      "rtol": 0.001
+    },
     "c13_both": {
       "kind": "exact",
       "value": 5,
@@ -487,6 +497,16 @@
     "c14_ratio_max": {
       "kind": "value",
       "value": 0.9178023672369634,
+      "rtol": 1e-06
+    },
+    "c14_ratio_hi_min": {
+      "kind": "value",
+      "value": 0.9385503120612824,
+      "rtol": 1e-06
+    },
+    "c14_ratio_hi_max": {
+      "kind": "value",
+      "value": 0.9839638942351773,
       "rtol": 1e-06
     },
     "c15_meet": {
@@ -753,7 +773,29 @@
       "rtol": 0.0001
     }
   },
-  "quoted": {},
+  "quoted": {
+    "c4_aw_min": [
+      "542"
+    ],
+    "c4_aw_max": [
+      "822"
+    ],
+    "c4_di_min": [
+      "627"
+    ],
+    "c4_di_max": [
+      "745"
+    ],
+    "c13_within": [
+      "9"
+    ],
+    "series_used": [
+      "11"
+    ],
+    "c13_max": [
+      "1.24"
+    ]
+  },
   "breaks": {
     "test_lower": [
       "exponent 4 for 5 in eq. 20",
@@ -939,6 +981,16 @@
       "K2 without its size term",
       "water at 15 C",
       "60 deg for every packing",
+      "flooding input 1200 Pa/m"
+    ],
+    "g4a_021_bound": [
+      "exponent 4 for 5 in eq. 20",
+      "K2 without its size term",
+      "water at 15 C",
+      "60 deg for every packing",
+      "flooding input 1200 Pa/m"
+    ],
+    "g4a_021_load_max": [
       "flooding input 1200 Pa/m"
     ],
     "c13_both": [
@@ -1241,6 +1293,12 @@
       "F_s' divided by 10"
     ],
     "c14_ratio_max": [
+      "F_s' divided by 10"
+    ],
+    "c14_ratio_hi_min": [
+      "F_s' divided by 10"
+    ],
+    "c14_ratio_hi_max": [
       "F_s' divided by 10"
     ],
     "c15_meet": [

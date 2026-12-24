@@ -702,7 +702,7 @@ def study_floods(D, cfg):
         rows.append((k, r["U_LS_m_s"], r["pressure_bar"], a, b, Fm, F))
     q = np.array(q)
     used = sum(r["dPdZ_below_Pa_m"] < cfg.PF <= r["dPdZ_above_Pa_m"] for r in D["brackets"])
-    short, g4a = [], math.nan
+    short, g4a, g4a_max, g4a_bound = [], math.nan, math.nan, math.nan
     for r in D["highest"]:
         if r["dPdZ_highest_Pa_m"] >= cfg.PF:
             continue
@@ -714,21 +714,25 @@ def study_floods(D, cfg):
                       r["F_s_highest"] / F, r["note"]))
         if r["packing"] == "Gempak 4A" and str(r["U_LS_m_s"]) == "0.021":
             g4a = r["F_s_highest"] / F
-    return {"series_used": int(used), "g4a_021_ratio": g4a, "_series_all": len(D["highest"]), "_not_reached": short,
+            # a pressure drop that rises at least with the square of the load: the load at PF is at most this
+            g4a_max = r["F_s_highest"] * (cfg.PF / r["dPdZ_highest_Pa_m"]) ** 0.5
+            g4a_bound = F / g4a_max
+    return {"series_used": int(used), "g4a_021_ratio": g4a, "g4a_021_load_max": g4a_max, "g4a_021_bound": g4a_bound, "_series_all": len(D["highest"]), "_not_reached": short,
             "c13_within": int(np.sum(abs(q - 1) <= cfg.within)), "c13_both": both, "c13_neither": out,
             "c13_min": q.min(), "c13_max": q.max(), "c13_mean": q.mean(), "_flood": rows,
             "_c13_margin": float(np.min(abs(abs(q - 1) - cfg.within))), "_c13_both_margin": min(bm), "_c13_both_up": both_up}
 
 
 def study_static(D, cfg):
-    """R6, C14: static share of eq. 16 at zero gas load and the three liquid loads, and eq. 24 over eq. 16 at 0.007 m/s."""
+    """R6, C14: static share of eq. 16 at zero gas load and the three liquid loads, and eq. 24 over eq. 16 at the three loads."""
     out = {}
     for u, tag in zip(LOADS, ("", "_021", "_035")):
         hs = [holdup_eq16(D["packings"][k], _water(cfg), u, cfg) for k in D["table2"]]
         sh = [h[1] / h[0] for h in hs]
         out.update({f"c14{tag}_min": min(sh), f"c14{tag}_max": max(sh)})
     ra = [_aw(D, k, 0.007, cfg).h0 / holdup_eq16(D["packings"][k], _water(cfg), 0.007, cfg)[0] for k in D["table2"]]
-    out.update(c14_ratio_min=min(ra), c14_ratio_max=max(ra))
+    rh = [_aw(D, k, u, cfg).h0 / holdup_eq16(D["packings"][k], _water(cfg), u, cfg)[0] for k in D["table2"] for u in LOADS[1:]]
+    out.update(c14_ratio_min=min(ra), c14_ratio_max=max(ra), c14_ratio_hi_min=min(rh), c14_ratio_hi_max=max(rh))
     return out
 
 
