@@ -10490,14 +10490,16 @@ models:
     slug: snoeckx-bogaerts-plasma-co2-thermal-limit
     title: "Snoeckx and Bogaerts (2017): the thermal limit on the plasma CO2 plot is for gas that is all heated"
     description: >
-      Reviews compare plasma reactors for CO2 splitting with a thermal equilibrium limit in a plot of energy
-      efficiency against conversion. The page recomputes the limit of Snoeckx and Bogaerts from the equilibrium of CO2,
-      CO, O2 and O: it holds for gas heated all to one temperature. If only a part of the gas is heated (the review
-      says that a gliding arc processes about a fifth of it) and is cooled without loss of CO, the same equilibrium at
-      1 atm allows up to 48 <!-- claim: c4_eta --> % at low conversion too, an argument that van den Bekerom et al.
-      (2019) made for microwave plasmas and Vermeiren and Bogaerts (2020) for gliding arcs in words. A pymrm model of
-      heat that spreads from the hot core with the gas at equilibrium connects the two limits. The page does not decide
-      whether a given reactor is in equilibrium.
+      A review of plasma CO2 splitting (Snoeckx and Bogaerts, 2017) draws a thermal equilibrium limit in a plot of
+      energy efficiency against conversion and counts results above it as evidence that gliding arcs do more than heat
+      the gas. The page recomputes the limit from the equilibrium of CO2, CO, O2 and O: it is the limit for gas that is
+      all heated to one temperature. If only a part of the gas is heated (the review says that a gliding arc processes
+      about a fifth of it) and the CO made there survives the cooling, the same equilibrium, recalculated at 1 atm,
+      allows up to 48 <!-- claim: c4_eta --> % efficiency at low conversion too, an argument that van den Bekerom et al.
+      (2019) made, with numbers, for microwave plasmas. A reactor in which much of the gas stays cold is to be compared
+      with the maximum of the line, not with the line at its own conversion. A pymrm model of heat that spreads from
+      the hot core with the gas at equilibrium connects the two limits. The page does not decide whether a given
+      reactor is in equilibrium.
     section: J
     status: planned
     tier: T2

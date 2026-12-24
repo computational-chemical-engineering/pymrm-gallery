@@ -530,6 +530,8 @@ class Config:
     ladder: tuple = (50, 100, 200)  # rings; steps between read-outs are a tenth
     expo: float = 0.7               # exponent of the sensitivity run with D(T)
     target: float = 0.60            # efficiency target of the review, p. 5826
+    quench_bar: float = 0.1         # pressure of the quench of Vermeiren and Bogaerts, bar (their 100 mbar)
+    quench_atoms: float = 1e-30     # O atoms in the second pair of numbers of that quench: 1e-30 none, 1 with
 
 
 # printed percentages of the review, p. 5808: quantity, temperature, value, one unit of the last digit
@@ -537,6 +539,9 @@ PRINTED = (("X", 2000, 1.5, 0.1), ("X", 3500, 80.0, 1.0), ("X", 5000, 100.0, 1.0
            ("X", 3000, 45.0, 1.0), ("eta", 2000, 4.4, 0.1), ("eta", 3500, 47.0, 1.0), ("eta", 5000, 35.0, 1.0))
 RECIPE = {2000: (92.0, 0.015, 245.0), 3500: (184.0, 0.80, 206.0)}   # heat, conversion, reaction enthalpy
 COST_3500 = 602.0
+# Vermeiren and Bogaerts (2020, manuscript pp. 31 to 33): purely thermal conversion with 4 eV per molecule,
+# quenched at maximum conversion, at 100 mbar: conversion and efficiency as printed (fractions)
+VERMEIREN = {"X": 0.81, "eta": 0.59, "eV": 4.0, "bar": 0.1}
 WINDOWS = ((2000, 0.0145, 0.0155), (3500, 0.795, 0.805))            # printed conversions with half units
 
 
@@ -714,12 +719,15 @@ class Studies:
                 "roundoff_ratio": float(np.min(np.abs(table[2] / table[1] - 1)[1:6]) / max(balance, 1e-16)),
                 "far_gap": float(abs(eta[-1] / float(far.eta) - 1)), "far_eta": 100 * float(far.eta),
                 "balance": balance,
-                "eta_001": 100 * float(eta[i]), "eta_01": 100 * float(eta[j])}
+                "eta_001": 100 * float(eta[i]), "eta_01": 100 * float(eta[j]),
+                "X_01": 100 * float(self.limit_run(cfg)[1][j])}
 
     def arc(self, cfg):
         """The core of the example while its heat spreads (claims c11 to c15)."""
         q = self.spreading(cfg)
+        line = self.gas(cfg.p_atm, cfg.atoms).at_x(q["X_01"] / 100)    # all gas at one temperature, same conversion
         return {"c13_eta_001": q["eta_001"], "c13_eta_01": q["eta_01"], "c13_gap": q["gap"],
+                "c13_X_01": q["X_01"], "c13_line_01": 100 * float(line.eta),
                 "c14_arc": q["far_gap"], "c15_arc": q["balance"], "arc": q}
 
     def base(self, cfg):
@@ -743,6 +751,7 @@ class Studies:
                "bowl": [bowl.best_core(t, top) for t in taus],
                "same_bowl": [100 * bowl.read(t, self.core_ratio(cfg))[0] for t in taus]}
         out.update(s_best_001=100 * out["step"][2][1], s_best_01=100 * out["step"][4][1],
+                   s_best_X_01=100 * step.read(0.1, out["step"][4][0])[1],
                    s_bowl_0=100 * out["bowl"][0][1], s_bowl_01=100 * out["bowl"][4][1], s_keep_01=out["keep_eta"][4])
         return out
 
@@ -759,7 +768,29 @@ class Studies:
             after = BesselRoute(gas, share).read(0.1, float(local.H / best.H))[0]
             rows.append((label, [100 * float(best.eta), 100 * float(best.X), float(local.T), 100 * float(local.eta),
                                  100 * float(gas.at_x(cfg.point[0]).eta), 100 * after]))
+        gas = self.gas()
+        best, local = gas.best(), gas.at_x(cfg.point[0] / cfg.share)
+        line = 100 * float(gas.at_x(cfg.point[0]).eta)
+        eta_after = 100 * self.limit_run(cfg, cfg.expo)[0][TAUS.index(0.1)]
+        rows.append((f"D as T^{cfg.expo:g} (the core of the example)", [100 * float(best.eta), 100 * float(best.X), float(local.T),
+                                                                          100 * float(local.eta), line, eta_after]))
+        bowl = self.route(cfg, profile="parabola")             # parabolic core with the conversion of the example
+        ratio = bowl.core_for(0.0, cfg.point[0], float(gas.state(T_TOP).H / best.H))
+        rows.append(("parabolic core (T at its centre)", [100 * float(best.eta), 100 * float(best.X), float(gas.at_h(ratio * bowl.H_ref).T),
+                                                          100 * bowl.read(0.0, ratio)[0], line, 100 * bowl.read(0.1, ratio)[0]]))
         return {"opening": rows}
+
+    def quench(self, cfg):
+        """Purely thermal conversion with 4 eV per molecule at 100 mbar (Vermeiren and Bogaerts, 2020): the equilibrium of this
+        page, and the same without O atoms, against the printed 81 and 59 %."""
+        energy = VERMEIREN["eV"] * EV
+        q = Gas(self.nasa, cfg.quench_bar, cfg.atoms).at_h(energy)
+        bare = Gas(self.nasa, cfg.quench_bar, cfg.quench_atoms).at_h(energy)
+        best = Gas(self.nasa, cfg.quench_bar, cfg.atoms).best()
+        gap = max(abs(100 * float(bare.X) - 100 * VERMEIREN["X"]), abs(100 * float(bare.eta) - 100 * VERMEIREN["eta"]))
+        return {"v_T": float(q.T), "v_X": 100 * float(q.X), "v_eta": 100 * float(q.eta),
+                "v_X_bare": 100 * float(bare.X), "v_eta_bare": 100 * float(bare.eta), "v_gap_bare": gap,
+                "v_best_eta": 100 * float(best.eta), "v_best_eV": float(best.H) / EV}
 
     def variable(self, cfg):
         """Core at the ceiling with a diffusivity that rises as a power of the temperature."""

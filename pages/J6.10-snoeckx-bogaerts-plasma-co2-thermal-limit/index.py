@@ -17,7 +17,7 @@
 # %% [markdown]
 # ---
 # title: "Snoeckx and Bogaerts (2017): the thermal limit on the plasma CO2 plot is for gas that is all heated"
-# description: "The thermal equilibrium limit that reviews draw in the efficiency against conversion plot of plasma CO2 splitting holds for gas heated all to one temperature. The page recomputes it, gives the limit when only a share of the gas is heated, and follows what is lost when the heat spreads."
+# description: "The thermal equilibrium limit that a review of plasma CO2 splitting draws in its plot of energy efficiency against conversion is for gas that is all heated to one temperature. The page recomputes it, gives the higher efficiency that equilibrium allows when only a share of the gas is heated and its CO survives the cooling, and follows what is lost when the heat spreads."
 # categories: [sec:J, struct:S6, struct:S10, tier:T2, data:tier2]
 # date: 2026-12-24
 # ---
@@ -26,23 +26,25 @@
 #
 # **Catalog ID:** `J6.10` · **Structures:** `S6`, `S10` · **Tier:** T2
 #
-# Plots of energy efficiency against conversion for plasma splitting of CO2 carry a "thermal equilibrium limit".
-# **The limit in the review of Snoeckx and Bogaerts (2017) is that of gas heated all to one temperature; if only a share
-# of the gas is heated, evenly, and is cooled without loss of CO, the same equilibrium at 1 atm allows 48 % at most, at a
-# conversion of 70 % of that share.** The review says that a gliding arc processes about 20 % of the gas: with all of that
-# share at 3060 K and its CO kept, equilibrium gives a conversion of 10 % at 45 %, where the line stands at 19 %; if the gas
-# stays in equilibrium while its heat spreads, the same arc falls to 23 % once the heat has spread over about a third of
-# the arc's radius. So a point above the line does not by itself show non-equilibrium, and a point higher than 48 % needs
-# something beyond this limit: non-equilibrium, O atoms that react with CO2 on cooling, or recovered heat. Van den Bekerom
-# et al. (2019) made this argument for microwave plasmas and Vermeiren and Bogaerts (2020) stated it for gliding arcs in
-# words; this page puts numbers on it in the review's own plot.
+# Snoeckx and Bogaerts (2017) compare plasma reactors that split CO2 into CO and oxygen in a plot of energy efficiency
+# against conversion, and count results above its "thermal equilibrium limit" as evidence that gliding arcs, thin electric
+# arcs blown along by the gas, do more than heat the gas. **That limit is for gas that is all heated to one temperature; if
+# only a part is heated and the CO made there survives the cooling, the same equilibrium, recalculated here at 1 atm, allows
+# up to 48 % efficiency at low conversion too.** With 20 % of the gas at 3060 K, for example, 10 % of all the CO2 is converted
+# at about 45 % efficiency, where the line stands at 19 %; CO that burns back while the arc cools lowers both the conversion
+# and the efficiency. So compare a reactor in which much of the gas stays cold with the maximum of the line, which the review
+# also quotes, and not with the line at its own conversion: below 70 % conversion, a point under the maximum does not by
+# itself show that more than heating is at work, while a point above the maximum needs something that this equilibrium
+# leaves out. Van den Bekerom et al. (2019) made this argument, with numbers, for microwave plasmas; this page repeats it at
+# 1 atm in the review's own plot and computes what is lost when the heat spreads.
 #
 # **The terms.** *Conversion* is the part of all the CO2 fed that has become CO. *Energy efficiency* is the reaction
 # enthalpy stored in that CO, divided by the electrical energy put in. The *specific energy input* (SEI) is that energy per
 # mole or per molecule of all the CO2 fed. A *gliding arc* is a thin electric arc that a gas stream blows along two
 # electrodes; much of the gas passes beside it. *Quenching* is cooling the hot gas so fast that the CO in it does not burn
-# back to CO2. *Non-equilibrium* here means that the plasma splits CO2 in another way than by heating the gas, for example
-# through molecules that vibrate more strongly than the gas temperature implies.
+# back to CO2. *Non-equilibrium* here means that the gas is not at chemical equilibrium at its temperature: the plasma splits CO2 in
+# another way than by heating it, for example through molecules that vibrate more strongly than the gas temperature implies,
+# or the reactions lag behind the heating.
 
 # %%
 # Bootstrap: the pymrm this page was checked with, and the gallery files it was
@@ -75,6 +77,7 @@ import time
 from dataclasses import replace
 
 import numpy as np
+import scipy.sparse as sp
 import matplotlib.pyplot as plt
 from IPython.display import Markdown, display
 from pymrm.checks import check_jacobian
@@ -100,10 +103,11 @@ def say(text, **v):
 #
 # Plasma reactors can split CO2 into CO and oxygen with electricity. The review of Snoeckx and Bogaerts collects the
 # results of many reactors in one plot, its Fig. 24 (p. 5834): energy efficiency against conversion, one marker per
-# experiment. It draws a dashed line, the "Thermal equilibrium limit", into the plot, and reads the markers of the gliding
-# arcs against it: "almost all of the results obtained are far above the thermal equilibrium limit", and "This demonstrates
-# the non-equilibrium character of this type of plasma, even at atmospheric pressure" (p. 5833). It uses the same comparison
-# for the dry reforming of methane (p. 5845).
+# result, a few of them calculated. It draws a dashed line, the "Thermal equilibrium limit", into the plot. On gliding arcs it
+# writes that the best results reach its efficiency target of 60 %, that "almost all of the results obtained are far above the
+# thermal equilibrium limit", and that "This demonstrates the non-equilibrium character of this type of plasma, even at
+# atmospheric pressure" (p. 5833). Results at 60 % lie above the ceiling of this page too, so this page answers the second
+# observation and not the first. The review uses the same comparison for the dry reforming of methane (p. 5845).
 #
 # The review has more support for that reading than the plot. It cites models of gliding arcs in which vibrating CO2 is split by electrons
 # (p. 5832). It also has a second benchmark, the maximum of the line, which it quotes as "~45-50%" (p. 5826) and which it uses for microwave
@@ -123,7 +127,7 @@ def say(text, **v):
 # $$\eta = \frac{X\,\Delta H^\circ}{\mathrm{SEI}}, \qquad \text{energy cost} = \frac{\mathrm{SEI}}{X}.$$
 #
 # **The limit (Fig. 2 and text, p. 5808).** The review heats 1 mole of CO2 from 300 K to a temperature $T$, lets it reach
-# equilibrium there, and divides. It prints the result at four temperatures and as two curves. It does not print the
+# equilibrium there, and divides. It prints the result at three temperatures (2000, 3500 and 5000 K) and as two curves. It does not print the
 # pressure, the list of species or the thermodynamic data (the text of all 60 pages was searched for them), nor what happens to the CO on
 # cooling. This page writes the calculation as van den Bekerom et al. do (Eqs. 12 and 13, p. 10), for CO2, CO, O2 and O:
 #
@@ -146,7 +150,8 @@ def say(text, **v):
 # temperature reaches the ceiling at every conversion up to $X^*$. Above $X^*$ the uniform line is the limit. Once the
 # definition of $\eta$ is given, this is an identity, not a test.
 #
-# **Heat that spreads (CHOSEN by this page, in neither paper).** Gas flows as a plug through a tube. At time zero a core of
+# **Heat that spreads (CHOSEN by this page; the model is in neither paper).** Van den Bekerom et al. (p. 9) let a hot core heat a
+# cold shell, with kinetics and one transfer coefficient. Here gas flows as a plug through a tube. At time zero a core of
 # radius $r_c$ that holds the share $f$ of the flow is at one temperature and the rest at 300 K. The heat spreads by diffusion and the gas
 # stays at equilibrium everywhere, so CO burns back where the gas cools. With one diffusivity $D$ for heat and for all
 # species, the total enthalpy $H$ per mole of CO2 follows
@@ -247,18 +252,39 @@ core._step(0.002)                   # a state in which every term is active
 known = core.u[:, 0].copy()
 
 
-def one_stage(u):
+def central_blocks(u, h=1e-6):
+    """Jacobian of the two algebraic rows by central differences, one 3 x 3 block per ring (NumJac's differences are one-sided)."""
+    blocks = np.zeros((len(u), 3, 3))
+    for k in range(3):
+        step = np.zeros_like(u)
+        step[:, k] = h
+        blocks[:, :, k] = (core._local(u + step) - core._local(u - step)) / (2 * h)
+    return blocks
+
+
+def one_stage(u, central=False):
     """Residual and Jacobian of one implicit stage of 0.001 from the state above."""
     matrix = core.unit - 0.001 * core._spread(u)
-    res, jac = core.numjac(core._local, u)
-    res = res.reshape(core.shape).copy()
+    if central:
+        res, jac = core._local(u).copy(), sp.block_diag([sp.coo_array(b) for b in central_blocks(u)], format="csc")
+    else:
+        res, jac = core.numjac(core._local, u)
+        res = res.reshape(core.shape).copy()
     res[:, 0] += matrix @ u[:, 0] - known
     return res, jac + core.first @ matrix @ core.first.T
 
 
+# NumJac differences are one-sided, so its Jacobian matches the central differences of check_jacobian only to about 1e-3, most in the cold
+# rings at 300 K; with central differences in the two algebraic rows (below) the same check agrees to the accuracy of the central differences.
 test = check_jacobian(one_stage, core.u.copy(), rtol=1e-2)
 assert test["ok"], test
-print(f"check_jacobian: relative mismatch below 1e-2 (here {test['max_rel_error']:.1e})")
+exact = check_jacobian(lambda u: one_stage(u, True), core.u.copy(), rtol=1e-4)
+assert exact["ok"], exact
+_one_sided = core.numjac(core._local, core.u.copy())[1]
+_ring = [np.abs(_one_sided[3 * i:3 * i + 3, 3 * i:3 * i + 3].toarray() - b).max() / np.abs(b).max() for i, b in enumerate(central_blocks(core.u))]
+print(f"check_jacobian: relative mismatch below 1e-2 (here {test['max_rel_error']:.1e}); with central differences in the two algebraic rows "
+      f"below 1e-4 (here {exact['max_rel_error']:.1e}). The one-sided differences of NumJac differ from the central ones by at most "
+      f"(here {max(_ring[:10]):.1e}) of the largest entry of a ring in the core and (here {max(_ring[10:]):.1e}) in the cold rings at 300 K.")
 
 _t = time.time()
 CHECK = assert_check_values(M.check_table(S, C), page=PAGE)
@@ -266,7 +292,7 @@ TIMES["check table"] = time.time() - _t
 
 # %%
 _t = time.time()
-NAMES = ("printed", "limits", "example", "markers", "marker", "arc", "base", "cores", "variable", "crossings", "estimate", "opening")
+NAMES = ("printed", "limits", "example", "markers", "marker", "arc", "base", "cores", "variable", "crossings", "estimate", "opening", "quench")
 B = M.run_studies(S, C, NAMES)
 TIMES["results"] = time.time() - _t
 G = S.gas()
@@ -310,9 +336,10 @@ _max24 = DATA["fig24"].efficiency_pct.max()
 say("**Where the figures differ (DIGITISED).** The efficiency drawn in the review peaks at <<a:.1f>> % in Fig. 2 and at <<b:.1f>> % in "
     "Fig. 24; the page's calculation peaks at <<c:.1f>> %. That is more than the reading error of about 0.1 points. The line "
     "of Fig. 24 taken alone therefore lies closer to the calculation at 2 atm (rms <<d:.2f>> against <<e:.2f>> points), but the "
-    "conversions that the review prints for 2000 and 3500 K exclude 2 atm (at 3500 K it would be <<f:.0f>> %, printed 80). The cause of the lower peak is not established. Read with the review's own "
+    "conversions that the review prints for 2000 and 3500 K exclude 2 atm (at 3500 K it would be <<f:.0f>> %, printed 80), and so does the conversion curve of Fig. 2 (rms <<g:.2f>> against <<h:.2f>> points). The cause of the lower peak is not established. Read with the review's own "
     "peak, the ceiling of the opening is 47 instead of 48 %.",
-    a=_max2, b=_max24, c=B["c4_eta"], d=READ["2 atm"]["fig24_rms"], e=B["fig24_rms"], f=100 * float(S.gas(2.0).state(3500.0).X))
+    a=_max2, b=_max24, c=B["c4_eta"], d=READ["2 atm"]["fig24_rms"], e=B["fig24_rms"], f=100 * float(S.gas(2.0).state(3500.0).X),
+    g=READ["2 atm"]["fig2_rms_X"], h=B["fig2_rms_X"])
 RECIPE = {T: h / X + dh for T, (h, X, dh) in M.RECIPE.items()}
 say("**Numbers in the text that do not fit each other (p. 5808).** The text adds the heat per mole converted and the reaction enthalpy. "
     "At 2000 K its inputs (92 kJ/mol, 1.5 %, 245 kJ/mol) give <<a:.1f>> MJ/mol, not the printed ~7.9, while the printed 4.4 % does "
@@ -340,8 +367,8 @@ ax.plot(100 * line.X, 100 * line.eta, "k-", lw=2, label="all gas at one temperat
 ax.plot(DATA["fig24"].conversion_pct, DATA["fig24"].efficiency_pct, "x", ms=4, color="0.45", label="limit line of Fig. 24, DIGITISED")
 for f, c in ((0.4, "C2"), (0.2, "C0")):
     ax.plot(100 * f * line.X, 100 * line.eta, "-", color=c, label=f"{100 * f:.0f} % of the gas at one temperature, the rest cold")
-ax.axhline(B["c4_eta"], color="C3", ls="--", lw=1.8)
-ax.text(99, B["c4_eta"] + 0.8, f"ceiling: {B['c4_eta']:.0f} % for any share heated", color="C3", ha="right")
+ax.plot([0, B["c4_X"]], [B["c4_eta"]] * 2, color="C3", ls="--", lw=1.8)     # the ceiling holds up to X* only
+ax.text(B["c4_X"], B["c4_eta"] + 0.8, f"ceiling {B['c4_eta']:.0f} %, reached with the best share heated", color="C3", ha="right")
 k = [i for i, t in enumerate(M.TAUS) if t <= 1]
 ax.plot(100 * np.r_[C.point[0], arc["X"][k]], np.r_[B["c6_share_line"], 100 * arc["eta"][k]], "o-", color="C1", ms=5,
         label="the same arc while its heat spreads ($\\tau$ = 0 to 1)")
@@ -354,7 +381,7 @@ for (name, d), m in zip(hot.groupby("series"), ("<", ">")):
             label=f"{name}, {'calculated' if 'Calc' in name else 'measured'}, DIGITISED")
 ax.plot(DATA["near"].conversion_pct, DATA["near"].efficiency_pct, "<", color="C4", mfc="w", ms=7, label="Kim [160], marker nearest to the example, DIGITISED")
 ax.set(xlabel="conversion of all the CO2 fed, %", ylabel="energy efficiency, %", xlim=(0, 100), ylim=(0, 70),
-       title="Heating a share of the gas lifts the thermal limit at low conversion")
+       title="Heating a share of the gas lifts the thermal limit at low conversion\n(gliding-arc markers below the ceiling are not drawn)")
 ax.legend(fontsize=7.5, loc="lower right")
 fig.tight_layout()
 plt.show()
@@ -369,7 +396,11 @@ say("**The temperature it needs.** With 20 % of the gas heated, 10 % conversion 
     x1=B["x_X_1200"], x2=B["x_X_2400"], x3=B["x_X_2700"], e2=B["x_eta_2400"], e3=B["x_eta_2700"])
 say("So the example shows what the line does not exclude. It does not show that a gliding arc is that hot. The review's conclusion has support outside the plot, and so has "
     "the same conclusion of Wang et al., who also draw a thermal limit (their Fig. 3, manuscript p. 9) and write that their arc \"clearly operates in non-equilibrium conditions\" "
-    "(p. 10): their model has a local conversion of 80 % (p. 13) in an arc of at most about 2700 K, against <<x:.0f>> % at equilibrium.", x=B["x_X_2700"])
+    "(p. 10), because the electrons are much hotter than the gas. That is another meaning of non-equilibrium than this page's; "
+    "the argument that fits it is their local conversion of 80 % (p. 13) in an arc of at most about 2700 K, against <<x:.0f>> % at equilibrium. "
+    "A measured temperature is of the same size: Wang et al. quote Nunnally et al., who measured a rotational gas temperature of 2700 +/- 50 K in a gliding arc "
+    "in CO2 with 1 % N2 at atmospheric pressure and estimated a vibrational temperature of about 6000 K from N2 spectra (manuscript pp. 8 and 16). That is evidence for "
+    "vibrational non-equilibrium in the N2 of that gas, which Wang et al. read as support for their model, and it does not use the plot.", x=B["x_X_2700"])
 say("**Which share fits a point.** The point (10 %, 45 %) is within equilibrium for a heated share from <<a:.3f>> to <<b:.3f>>. The review's 20 % lies inside, but only "
     "<<m:.3f>> from the upper end: with 20 % heated evenly the efficiency at this conversion is <<e:.1f>> %.",
     a=B["c16_lo"], b=B["c16_hi"], m=B["c16_margin"], e=B["c6_share_line"])
@@ -402,9 +433,17 @@ say("**Pressure.** The ceiling falls from <<a:.1f>> % at 0.05 atm to <<b:.1f>> %
 say("**O atoms on cooling.** Van den Bekerom et al. call it super-ideal quenching when O atoms react with CO2 to more CO (p. 12). If every O atom did so, "
     "the best efficiency at 1 atm would be <<a:.1f>> %, above the review's target of 60 % up to <<p:.1f>> atm. <<n:d>> of the ten markers above the ceiling are higher "
     "still. Wolf et al. (2020, p. 9) quote about 50 % for thermal conversion and over 70 % with super-ideal quenching from other work and give no pressure in that passage. "
-    "The kinetic model of Vermeiren and Bogaerts (2020, manuscript p. 33) prints 59 % for purely thermal conversion quenched at 100 mbar; the page's ideal quench gives at most <<v:.1f>> % at "
-    "that pressure, and the difference was not examined. At the other end, if all CO burns back on slow cooling, the efficiency is zero.",
-    a=B["c10_super"], p=B["c10_atm_60"], n=B["c8_super"], v=100 * float(M.Gas(S.nasa, 0.1).best().eta))
+    "At the other end, if all CO burns back on slow cooling, the efficiency is zero.",
+    a=B["c10_super"], p=B["c10_atm_60"], n=B["c8_super"])
+say("**Heated gas that is not at equilibrium.** Vermeiren and Bogaerts (2020, manuscript pp. 32 and 33) print <<xp:.0f>> % conversion and <<ep:.0f>> % efficiency "
+    "for gas that is only heated, with <<eV:.0f>> eV per molecule, quenched at <<mb:.0f>> mbar. That is the result of a kinetic model. The page's equilibrium at that "
+    "pressure and energy gives <<x:.0f>> % and <<e:.0f>> % (<<T:.0f>> K); it gives <<xb:.0f>> % and <<eb:.0f>> % if O2 is not allowed to split into atoms (at fixed energy the "
+    "two numbers are one agreement, not two). So their number fits gas that keeps its oxygen as O2; why their model ends there is not established, and their reaction list was not read. "
+    "The authors ask for caution with their exact values (p. 33). A point above the ceiling can therefore also come from heated gas whose composition is not the equilibrium one. "
+    "Van den Bekerom et al. calculate at a constant pressure of 100 mbar (p. 10). There the page's best efficiency is <<b:.1f>> % at <<be:.1f>> eV per molecule. "
+    "Their Fig. 15 has 50 % at 4 eV, but their Fig. 14b and text (p. 11) put the maximum at 4.89 eV, drawn at about 52 %. The cause is not established.",
+    xp=100 * M.VERMEIREN["X"], ep=100 * M.VERMEIREN["eta"], eV=M.VERMEIREN["eV"], mb=1e3 * C.quench_bar, x=B["v_X"], e=B["v_eta"], T=B["v_T"],
+    xb=B["v_X_bare"], eb=B["v_eta_bare"], b=B["v_best_eta"], be=B["v_best_eV"])
 
 # %% [markdown]
 # ### R4. What is lost when the heat spreads (pymrm, CHOSEN model)
@@ -433,8 +472,8 @@ ax[0].axhline(B["c6_share_line"], color="C0", ls="--", label="composition frozen
 ax[0].semilogx(M.TAUS, 100 * arc["eta"], "o-", color="C1", label="pymrm, gas stays at equilibrium")
 ax[0].semilogx(M.TAUS, 100 * arc["exact"], "k+", ms=9, label="Bessel series")
 ax[0].semilogx(M.TAUS, [arc["far_eta"]] * 7, "k:", label="all gas at one temperature, same energy")
-ax[0].set(xlabel="spreading $\\tau = D\\,t/r_c^2$", ylabel="energy efficiency, %", title="Spreading at equilibrium loses the gain", ylim=(-1, 50))
-ax[0].legend(fontsize=8, loc="lower left", bbox_to_anchor=(0.0, 0.08))
+ax[0].set(xlabel="spreading $\\tau = D\\,t/r_c^2$", ylabel="energy efficiency, %", title="Spreading at equilibrium loses the gain", ylim=(-1, 75))
+ax[0].legend(fontsize=8, loc="upper right")
 for t, c in ((0.003, "C0"), (0.03, "C2"), (0.1, "C1"), (0.3, "C3")):
     h = M.HotCore(G, C.share, 100, S.core_ratio(C))
     h.march(10, tuple(x for x in M.TAUS if x <= t))
@@ -446,15 +485,15 @@ plt.show()
 
 # %%
 say("**The same arc.** Its efficiency falls from <<a:.1f>> to <<b:.1f>> % at $\\tau$ = 0.01 and to <<c:.1f>> % at $\\tau$ = 0.1. The length $\\sqrt{D t}$ is then "
-    "<<r:.2f>> of the core radius, the \"about a third\" of the opening. At $\\tau$ = 1 almost nothing is left (<<d:.2f>> %). In the end all gas is at one temperature and the efficiency is on the uniform "
+    "<<r:.2f>> of the core radius, about a third. At $\\tau$ = 1 almost nothing is left (<<d:.2f>> %). In the end all gas is at one temperature and the efficiency is on the uniform "
     "line. In this model the line for a heated share and the line for uniform gas are the two ends of one transport problem. Where a reactor lies between "
     "them depends on how fast the CO burns back compared with the cooling, which this page does not compute.",
     a=B["c6_share_line"], b=B["c13_eta_001"], c=B["c13_eta_01"], r=np.sqrt(0.1), d=100 * arc["eta"][5])
-say("**What changes the loss.** If more energy goes into the core so that the conversion stays at 10 %, <<a:.1f>> % is left at $\\tau$ = 0.1. The best even core up to 5000 K keeps <<b:.1f>> %. "
-    "The shape of the core matters too: a parabolic enthalpy profile gives at most <<c:.1f>> % before any heat spreads, because not all of the gas is at the "
+say("**What changes the loss.** If more energy goes into the core so that the conversion stays at 10 %, <<a:.1f>> % is left at $\\tau$ = 0.1. The best even core up to 5000 K keeps <<b:.1f>> %, at a total conversion of <<bx:.0f>> % instead of 10 %. "
+    "The shape of the core matters too: a parabolic enthalpy profile (it falls to zero at <<w:.2f>> core radii) gives at most <<c:.1f>> % before any heat spreads, because not all of the gas is at the "
     "best temperature, and <<d:.1f>> % at $\\tau$ = 0.1. The 48 % is reached only by a core at one temperature. A diffusivity that rises as $T^{0.7}$ (referred to the ceiling temperature) leaves <<e:.1f>> instead of <<f:.1f>> % at $\\tau$ = 0.1 "
     "for a core that starts at the ceiling. The gas is taken not to expand; that effect is not computed.",
-    a=B["s_keep_01"], b=B["s_best_01"], c=B["s_bowl_0"], d=B["s_bowl_01"], e=B["s_expo_01"], f=B["c13_best_01"])
+    a=B["s_keep_01"], b=B["s_best_01"], c=B["s_bowl_0"], d=B["s_bowl_01"], e=B["s_expo_01"], f=B["c13_best_01"], bx=B["s_best_X_01"], w=np.sqrt(2))
 say("**ESTIMATE of $\\tau$ for a real arc, an order of magnitude only.** Printed inputs: thermal conductivity 1.4 W/(m K) at 3000 K and 160 mbar (van den Bekerom et al., p. 10); "
     "arc radius 0.5 to 0.575 mm and 8 ms in the arc, both assumed in the model of Sun et al. (2017, PDF pp. 8 and 9); radius about 1 mm and a cycle of 10 ms (Wang et al., manuscript pp. 7 and 13). With density and heat "
     "capacity from the equilibrium of this page, and a conductivity taken as independent of pressure, $D$ at 1 atm is about <<D:.0e>> m²/s. Then $\\tau$ over the time in the arc is about <<a:.0f>> to <<b:.0f>>, and $\\tau$ = 0.1 is passed "
@@ -466,11 +505,12 @@ say("**ESTIMATE of $\\tau$ for a real arc, an order of magnitude only.** Printed
 # ### The numbers of the opening under other choices
 
 # %%
-print(f"{'choice':<34}{'ceiling':>9}{'its local X':>13}{'T needed':>10}{'eta there':>11}{'line':>8}{'tau = 0.1':>11}")
-print(f"{'':<34}{'%':>9}{'%':>13}{'K':>10}{'%':>11}{'%':>8}{'%':>11}")
+print(f"{'choice':<40}{'ceiling':>9}{'its local X':>13}{'T needed':>10}{'eta there':>11}{'line':>8}{'tau = 0.1':>11}")
+print(f"{'':<40}{'%':>9}{'%':>13}{'K':>10}{'%':>11}{'%':>8}{'%':>11}")
 for label, v in B["opening"]:
-    print(f"{label:<34}{v[0]:>9.1f}{v[1]:>13.1f}{v[2]:>10.0f}{v[3]:>11.1f}{v[4]:>8.1f}{v[5]:>11.1f}")
-print("columns 4 to 7: conversion 10 % of all the gas with the heated share of the row (20 % unless stated)")
+    print(f"{label:<40}{v[0]:>9.1f}{v[1]:>13.1f}{v[2]:>10.0f}{v[3]:>11.1f}{v[4]:>8.1f}{v[5]:>11.1f}")
+print("columns 4 to 7: conversion 10 % of all the gas with the heated share of the row (20 % unless stated); in the last two rows the core of the example, "
+      "with the temperature at the centre and the efficiency before any spreading for the parabolic core")
 
 # %% [markdown]
 # ## Validation
@@ -559,6 +599,10 @@ SPEC = [  # (name, kind, options)
     ("c17_lo", "value", V(1e-5)), ("c17_hi", "value", V(1e-5)), ("c17_line", "value", V(1e-5)), ("c17_share", "value", V(1e-5)),
     ("s_best_01", "value", V(1e-4)), ("s_bowl_0", "value", V(1e-4)), ("s_bowl_01", "value", V(1e-4)), ("s_keep_01", "value", V(1e-4)), ("s_expo_01", "value", V(1e-4)),
     ("x_X_1200", "value", V(1e-4)), ("x_X_2400", "value", V(1e-5)), ("x_X_2700", "value", V(1e-5)), ("x_eta_2400", "value", V(1e-5)), ("x_eta_2700", "value", V(1e-5)),
+    ("c13_X_01", "value", V(1e-4)), ("c13_line_01", "value", V(1e-4)), ("s_best_X_01", "value", V(1e-4)),
+    ("v_T", "value", V(1e-5)), ("v_X", "value", V(1e-5)), ("v_eta", "value", V(1e-5)), ("v_X_bare", "value", V(1e-5)), ("v_eta_bare", "value", V(1e-5)),
+    ("v_gap_bare", "bound", dict(max=0.5, basis="chosen", note="points; the two numbers without O atoms against the printed 81 and 59 %, half a unit of the last printed digit")),
+    ("v_best_eta", "value", V(1e-5)), ("v_best_eV", "value", V(1e-5)),
     ("x_est_tau_min", "value", V(1e-3)), ("x_est_tau_max", "value", V(1e-3)), ("x_est_us_min", "value", V(1e-3)), ("x_est_us_max", "value", V(1e-3)),
 ]
 
@@ -576,12 +620,14 @@ for name, kind, opt in SPEC:
         getattr(claims, kind)(name, float(D0[name]), **opt)
 
 # the numbers typed in the opening
-for literal, name in (("48", "c4_eta"), ("70", "c4_X"), ("3060", "c6_T"), ("45", "c6_share_line"), ("19", "c6_line"), ("23", "c13_eta_01")):
+for literal, name in (("48", "c4_eta"), ("70", "c4_X"), ("3060", "c6_T"), ("45", "c6_share_line"), ("19", "c6_line")):
     claims.says(literal, name)
 
 # %%
 ROWS = [  # (label, configuration, studies rerun)
-    ("no O atoms", replace(C, atoms=1e-30), ("printed", "limits", "example", "marker", "cores")),
+    ("no O atoms", replace(C, atoms=1e-30), ("printed", "limits", "example", "marker", "cores", "quench")),
+    ("quench of Vermeiren and Bogaerts at 10 atm instead of 100 mbar", replace(C, quench_bar=10.0 * M.P_ATM), ("quench",)),
+    ("O atoms allowed in the second pair of numbers of that quench (sensitivity)", replace(C, quench_atoms=1.0), ("quench",)),
     ("energy cost by the recipe of the text", replace(C, recipe=True), ("printed",)),
     ("10 atm instead of 1 atm", replace(C, p_atm=10.0), ("example",)),
     ("enthalpy of O 5 kJ/mol higher in the second data set", replace(C, second_set_shift=5.0), ("limits",)),
@@ -631,17 +677,16 @@ print(f"run time (here {time.time() - T_START:.1f} s; " + ", ".join(f"{k} {v:.1f
 # %% [markdown]
 # ## What pymrm adds
 #
-# The limit, the ceiling and the lines for a heated share (R1 to R3) need one root solver per temperature and nothing from
-# pymrm. pymrm carries the spreading model of R4 only: `construct_grad` and `construct_div` for the radial transport, `NumJac` for the
+# The limit, the ceiling and the lines for a heated share (R1 to R3) need one root solver per temperature, and from
+# pymrm only its root finder `checks.find_roots`, which SciPy could replace. pymrm carries the spreading model of R4 only: `construct_grad` and `construct_div` for the radial transport, `NumJac` for the
 # equilibrium rows and `newton` for both together, plus the checks. With a constant diffusivity the series does the same
 # job; with a diffusivity that depends on temperature it does not apply, and the pymrm model needs one argument.
 #
 # The argument that heating a part of the gas lifts the thermal efficiency is that of van den Bekerom et al. (2019). They also write that "only the
 # energy efficiencies have to be compared" (p. 12), without the conversion, and that "only few plasma reactors reported in literature outperform the best possible
-# thermal efficiency" (p. 10). Vermeiren and Bogaerts (2020, manuscript pp. 3 and 4) say that the power in gliding arcs goes into a limited gas volume, which gives "a much higher local
-# SEI", and that most such plasmas appear close to thermal equilibrium; by that they mean equal gas and
-# vibrational temperatures, not chemical equilibrium. This page puts the numbers into the review's conversion plot, for any distribution of
-# heat and with the loss by spreading.
+# thermal efficiency" (p. 10). Vermeiren and Bogaerts (2020, manuscript pp. 3 and 4) say that the power in gliding arcs goes into a limited gas volume.
+# Van den Bekerom et al. also have numbers, at 100 mbar: their Fig. 14b draws the limit for any heated share as a horizontal line, and their Fig. 15 has an example with a quarter of the gas
+# heated. This page repeats the argument at 1 atm in the review's conversion plot and extends it to any distribution of heat, with the loss by spreading.
 
 # %% [markdown]
 # ## Reuse

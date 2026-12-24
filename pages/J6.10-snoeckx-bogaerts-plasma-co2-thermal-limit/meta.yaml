@@ -38,12 +38,12 @@ also_consulted:
     year: 2020
     container: "The Journal of Physical Chemistry C 124, 18401-18415"
     doi: "10.1021/acs.jpcc.0c04257"
-    note: "Read from the authors' manuscript, pp. 2-4 and 33: heating of a limited gas volume in gliding arcs, in words."
+    note: "Read from the authors' manuscript, pp. 2-4 and 31-33: the power in gliding arcs goes into a limited gas volume; a kinetic model of purely thermal conversion with 4 eV per molecule, quenched at 100 mbar."
   - authors: ["Wang, W.", "Mei, D.", "Tu, X.", "Bogaerts, A."]
     year: 2017
     container: "Chemical Engineering Journal 330, 11-25"
     doi: "10.1016/j.cej.2017.07.133"
-    note: "Read from the authors' manuscript, pp. 7, 9, 10 and 12-14: gas temperature, arc radius and the comparison with a thermal limit."
+    note: "Read from the authors' manuscript, pp. 7-10 and 12-16: gas temperature, arc radius, the comparison with a thermal limit and a measured temperature quoted from Nunnally et al."
   - authors: ["Sun, S. R.", "Wang, H. X.", "Mei, D. H.", "Tu, X.", "Bogaerts, A."]
     year: 2017
     container: "Journal of CO2 Utilization 17, 220-234"
@@ -54,7 +54,7 @@ also_consulted:
     note: "p. 9: efficiencies of thermal conversion quoted from other work."
 
 pymrm_min_version: "3.4.1"
-runtime_seconds: 60
+runtime_seconds: 66
 datasets:
   - nasa-tm4513-gas.csv
   - nasa-tp2002-211556-atomic-oxygen.csv
@@ -72,10 +72,11 @@ validation:
   - "each claim has a break row that moves it"
 
 adds: >
-  The limit and the lines for a heated share need one root solver per temperature and nothing from pymrm. pymrm
-  carries the model of heat that spreads from a hot core with the gas at equilibrium (construct_grad, construct_div,
-  NumJac, newton). The argument for part-heated gas is that of van den Bekerom et al. (2019); the page puts numbers on
-  it in the review's own plot.
+  The limit and the lines for a heated share need one root solver per temperature, and from pymrm only its root
+  finder checks.find_roots, which SciPy could replace. pymrm carries the model of heat that spreads from a hot core
+  with the gas at equilibrium (construct_grad, construct_div, NumJac, newton). The argument for part-heated gas is that
+  of van den Bekerom et al. (2019), who have numbers at 100 mbar for microwave plasmas; the page repeats it at 1 atm in
+  the review's own plot and extends it to any distribution of heat, with the loss by spreading.
 
 agreement: >
   At 1 atm with O atoms the eight printed percentages are met within one unit of their last digit. The efficiency drawn

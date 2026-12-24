@@ -402,6 +402,63 @@
       "value": 33.05503843001939,
       "rtol": 1e-05
     },
+    "c13_X_01": {
+      "kind": "value",
+      "value": 5.030462804094859,
+      "rtol": 0.0001
+    },
+    "c13_line_01": {
+      "kind": "value",
+      "value": 11.824022025550429,
+      "rtol": 0.0001
+    },
+    "s_best_X_01": {
+      "kind": "value",
+      "value": 20.266502669578873,
+      "rtol": 0.0001
+    },
+    "v_T": {
+      "kind": "value",
+      "value": 2961.8698395126767,
+      "rtol": 1e-05
+    },
+    "v_X": {
+      "kind": "value",
+      "value": 68.63702742961152,
+      "rtol": 1e-05
+    },
+    "v_eta": {
+      "kind": "value",
+      "value": 50.32961574517307,
+      "rtol": 1e-05
+    },
+    "v_X_bare": {
+      "kind": "value",
+      "value": 80.687190133728,
+      "rtol": 1e-05
+    },
+    "v_eta_bare": {
+      "kind": "value",
+      "value": 59.1656635939375,
+      "rtol": 1e-05
+    },
+    "v_gap_bare": {
+      "kind": "bound",
+      "value": 0.3128098662720049,
+      "max": 0.5,
+      "basis": "chosen",
+      "note": "points; the two numbers without O atoms against the printed 81 and 59 %, half a unit of the last printed digit"
+    },
+    "v_best_eta": {
+      "kind": "value",
+      "value": 50.330652767013916,
+      "rtol": 1e-05
+    },
+    "v_best_eV": {
+      "kind": "value",
+      "value": 3.9779220884341076,
+      "rtol": 1e-05
+    },
     "x_est_tau_min": {
       "kind": "value",
       "value": 10.789495022594892,
@@ -438,9 +495,6 @@
     ],
     "c6_line": [
       "19"
-    ],
-    "c13_eta_01": [
-      "23"
     ]
   },
   "breaks": {
@@ -589,6 +643,41 @@
       "no O atoms",
       "10 atm instead of 1 atm"
     ],
+    "s_best_X_01": [
+      "no O atoms"
+    ],
+    "v_T": [
+      "no O atoms",
+      "quench of Vermeiren and Bogaerts at 10 atm instead of 100 mbar"
+    ],
+    "v_X": [
+      "no O atoms",
+      "quench of Vermeiren and Bogaerts at 10 atm instead of 100 mbar"
+    ],
+    "v_eta": [
+      "no O atoms",
+      "quench of Vermeiren and Bogaerts at 10 atm instead of 100 mbar"
+    ],
+    "v_X_bare": [
+      "quench of Vermeiren and Bogaerts at 10 atm instead of 100 mbar",
+      "O atoms allowed in the second pair of numbers of that quench (sensitivity)"
+    ],
+    "v_eta_bare": [
+      "quench of Vermeiren and Bogaerts at 10 atm instead of 100 mbar",
+      "O atoms allowed in the second pair of numbers of that quench (sensitivity)"
+    ],
+    "v_gap_bare": [
+      "quench of Vermeiren and Bogaerts at 10 atm instead of 100 mbar",
+      "O atoms allowed in the second pair of numbers of that quench (sensitivity)"
+    ],
+    "v_best_eta": [
+      "no O atoms",
+      "quench of Vermeiren and Bogaerts at 10 atm instead of 100 mbar"
+    ],
+    "v_best_eV": [
+      "no O atoms",
+      "quench of Vermeiren and Bogaerts at 10 atm instead of 100 mbar"
+    ],
     "c10_super": [
       "O atoms make no CO in the super-ideal quench"
     ],
@@ -667,6 +756,18 @@
     "c15_arc": [
       "divergence with nu = 0"
     ],
+    "c13_X_01": [
+      "diffusivity 5 % high in pymrm only",
+      "backward Euler",
+      "divergence with nu = 0",
+      "core at the ceiling temperature instead of the arc"
+    ],
+    "c13_line_01": [
+      "diffusivity 5 % high in pymrm only",
+      "backward Euler",
+      "divergence with nu = 0",
+      "core at the ceiling temperature instead of the arc"
+    ],
     "s_expo_01": [
       "D as T^1.0 instead of T^0.7"
     ],
@@ -684,7 +785,7 @@
     ]
   },
   "rows": {
-    "defined": 21,
-    "recorded": 21
+    "defined": 23,
+    "recorded": 23
   }
 }
