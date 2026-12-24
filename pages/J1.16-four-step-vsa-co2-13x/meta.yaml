@@ -2,7 +2,7 @@
 # models.yaml is canonical; this file must not contradict it.
 id: J1.16
 slug: four-step-vsa-co2-13x
-title: "Four-step VSA for CO2 on zeolite 13X: the vacuum pump decides whether to compress the feed"
+title: "Four-step VSA for CO2 on zeolite 13X: pump and compressor efficiency decide whether to compress the feed"
 section: J
 status: planned
 tier: T1
@@ -22,11 +22,11 @@ reference:
   doi: "10.1021/ie302658y"
   note: >
     Read from the page images (journal page = PDF page + 4248): the model (Eqs. 37-42, 57-61, 66-71 and
-    A.1-A.9), Tables 2 to 6, the printed base case (p. 4257), Figs. 8 and 13, the advice on compression
+    A.1-A.9), Tables 2 to 6, the printed base case (p. 4257), Figs. 8 and 13, the statements on compression
     (abstract p. 4249, pp. 4261-4262). Second sources, read from the page images: Krishnamurthy et al. (2014), AIChE Journal
     60(5), 1830-1842, doi 10.1002/aic.14435 (pilot plant, Table 2 p. 1833, Figs. 13 and 14 p. 1840, efficiencies p. 1841);
     Maring and Webley (2013), International Journal of Greenhouse Gas Control 15, 16-31,
-    doi 10.1016/j.ijggc.2013.01.009 (one efficiency of 75 %, p. 19; the same advice, pp. 26, 27 and 29); one number from
+    doi 10.1016/j.ijggc.2013.01.009 (one efficiency of 75 %, p. 19; the recommendation not to compress, pp. 26, 27 and 29); one number from
     Haghpanah et al. (2013), AIChE Journal 59(12), 4735-4748, doi 10.1002/aic.14192 (p. 4746). No PDF and
     no page image is stored in the repository.
 
@@ -63,5 +63,5 @@ agreement: >
 caveats: >
   Dry gas with 15 % CO2, 25 C, 90 % purity and recovery, the basic four-step cycle, constant efficiencies. The two designs come from a
   local search made offline. At the pump efficiency of the pilot plant the two
-  routes differ by less than 5 %, and which one is cheaper depends on the designs compared. Drying the flue gas is not counted. The pilot-plant runs are not simulated, because their feed rate and
-  pressure histories are not printed.
+  routes differ by less than 5 % in the page's model, and which one is cheaper depends on the designs compared. Drying the flue gas is not counted. The pilot-plant runs are not
+  simulated: the article draws pressures and outlet flows for run 1 (Fig. 7), but we found no feed rates as numbers in it.

@@ -8810,14 +8810,14 @@ models:
 
   - id: J1.16
     slug: four-step-vsa-co2-13x
-    title: "Four-step VSA for CO2 on zeolite 13X: the vacuum pump decides whether to compress the feed"
+    title: "Four-step VSA for CO2 on zeolite 13X: pump and compressor efficiency decide whether to compress the feed"
     description: >
-      Haghpanah et al. (2013) and Maring and Webley (2013) advise against compressing dry flue gas before a vacuum swing cycle
-      on zeolite 13X, each with one efficiency for compressor and vacuum pump. The page rebuilds the non-isothermal column of the first paper in
+      Haghpanah et al. (2013) find that compressing dry flue gas before a vacuum swing cycle on zeolite 13X costs more energy, and Maring
+      and Webley (2013) do not recommend it, each with one efficiency for compressor and vacuum pump. The page rebuilds the non-isothermal column of the first paper in
       pymrm, finds its cyclic steady state by Newton's method on the whole cycle, reproduces the printed optima closely, and gives the two machines
       their own efficiencies. The choice hangs on the ratio of the two: for dry gas with 15 % CO2 the cycle without compression needs less
       energy while the vacuum pump is more than about half as efficient as the compressor. At the efficiency of the pumps of a pilot plant
-      the two routes differ by less than 5 %, and which one is cheaper depends on the designs compared.
+      the two routes differ by less than 5 % in the page's model, and which one is cheaper depends on the designs compared.
     section: J
     status: planned
     tier: T1

@@ -246,6 +246,12 @@
       "rtol": 0.02,
       "note": "turning ratio of the design with 1.07 bar in the page's own model"
     },
+    "reopt_saving30": {
+      "kind": "value",
+      "value": 7.4816356491142155,
+      "rtol": 0.02,
+      "note": "%, saving of compression at a pump of 0.30, both designs optimised again for D_m/3 (offline)"
+    },
     "var_spread": {
       "kind": "bound",
       "value": 0.05602805787268905,
@@ -481,6 +487,9 @@
     "mild_own": [
       "sensitivity: design with 1.07 bar in the complete offline model"
     ],
+    "reopt_saving30": [
+      "sensitivity: designs optimised for the pore diffusivity of the page"
+    ],
     "gap50": [
       "pump at 0.40 instead of 0.50"
     ],
@@ -525,7 +534,7 @@
     ]
   },
   "rows": {
-    "defined": 25,
-    "recorded": 25
+    "defined": 26,
+    "recorded": 26
   }
 }

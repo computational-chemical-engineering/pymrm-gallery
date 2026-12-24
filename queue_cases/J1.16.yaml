@@ -5,7 +5,7 @@ catalog_reference: Haghpanah et al., Industrial & Engineering Chemistry Research
 priority: P1
 tier: T1
 status: needs-paper
-title: "Four-step VSA for CO2 on zeolite 13X: the vacuum pump decides whether to compress the feed"
+title: "Four-step VSA for CO2 on zeolite 13X: pump and compressor efficiency decide whether to compress the feed"
 source_decision: 'BUILD (PLANNER, 2026-12-24, 300 PPI PAGE IMAGES). HAGHPANAH ET AL. 2013 PRINT THE WHOLE MODEL (EQS A.1-A.21, 37-42, 57-61,
   66-71), ALL CONSTANTS (TABLES 2-3), ONE RESULT AS NUMBERS (88.74 / 35.83 %, P. 4257) AND SEVEN OPTIMA (TABLE 6). THE PILOT PAPER PRINTS EIGHT
   MEASURED RUNS WITH ENERGY (TABLE 2) BUT NOT THE FEED RATE, PRESSURE TIME CONSTANTS OR HEAT TRANSFER: THE PILOT RUNS ARE NOT SIMULATED. TWO
