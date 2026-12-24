@@ -47,7 +47,7 @@ agreement: >
   The computed effect of the wall on the drying time agrees with Table 3. The drying times themselves are 5 % <!-- claim: c9_short_min --> to
   12 % <!-- claim: c9_short_max --> shorter than printed, and the common end of the two curves in Fig. 7 is not reproduced: with the same
   inputs model I takes 7 % <!-- claim: c5_time_2025_min --> to 9 % <!-- claim: c5_time_2025_max --> longer than the wall model. Different
-  inputs of the two models would explain it; that is one possible reading. The values are printed on the page and checked by CI.
+  inputs in the paper's two runs could explain it; that is one possible reading. The values are printed on the page and checked by CI.
 
 caveats: >
   The paper does not print the water vapour pressure in the chamber for the runs of Table 3, nor the vapour viscosity, or the density and

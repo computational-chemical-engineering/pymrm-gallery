@@ -169,6 +169,16 @@
       "rtol": 0.02,
       "unit": "h"
     },
+    "c13_equal_min": {
+      "kind": "value",
+      "value": 0.07512300011836048,
+      "rtol": 0.05
+    },
+    "c13_equal_max": {
+      "kind": "value",
+      "value": 0.08687640903766591,
+      "rtol": 0.05
+    },
     "c9_short_min": {
       "kind": "value",
       "value": 0.046993072767771094,
@@ -333,6 +343,12 @@
     "c13_case2_time": [
       "9.3"
     ],
+    "c13_equal_min": [
+      "7.5"
+    ],
+    "c13_equal_max": [
+      "8.7 %"
+    ],
     "c6_time_heat": [
       "at most 1 %"
     ]
@@ -466,6 +482,12 @@
       "maximum temperature of case 1 taken 1 K higher",
       "total-heat coefficient in place of 20.25 in model I of Fig. 7"
     ],
+    "c13_equal_min": [
+      "total-heat coefficient in place of 20.25 at the fitted inputs"
+    ],
+    "c13_equal_max": [
+      "total-heat coefficient in place of 20.25 at the fitted inputs"
+    ],
     "c9_repairs": [
       "no shelf heat into the ring, in the test of single changes"
     ],
@@ -486,7 +508,7 @@
     ]
   },
   "rows": {
-    "defined": 27,
-    "recorded": 27
+    "defined": 28,
+    "recorded": 28
   }
 }
