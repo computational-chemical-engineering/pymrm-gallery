@@ -37,7 +37,7 @@ reference_read_from:
     size of the axial dispersion. Yang (1987), cited by the 2015 paper for the roll-up effect, was not read.
 
 pymrm_min_version: "3.4.1"
-runtime_seconds: 141
+runtime_seconds: 145
 datasets:
   - boon-2015-fig2-isotherm.csv
   - boon-2015-fig5-adsorption-rinse.csv

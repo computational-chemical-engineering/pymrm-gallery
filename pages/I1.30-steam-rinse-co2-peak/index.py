@@ -40,8 +40,8 @@
 # 99.3 % <!-- claim: uptake_interval_max --> and 3 % <!-- claim: displacement_interval_min --> to 32 % <!-- claim: displacement_interval_max --> over the 90 % intervals of the isotherm constants).
 # Case 1 does not reach this level: the peak drawn in Fig. 5d is 0.287 <!-- claim: drawn_peak -->.
 #
-# **Where the order reverses.** At one corner of the 90 % intervals uptake alone gives 59 % <!-- claim: corner_height_uptake --> of the height and displacement alone
-# 69 % <!-- claim: corner_height_displacement --> (R3).
+# **Where the order reverses.** At equilibrium the order holds at all 512 corners of these intervals. In the dispersed column (axial dispersion 7e-4 m²/s) a few corners reverse it; at the worst one uptake alone gives
+# 59 % <!-- claim: corner_height_uptake --> of the height and displacement alone 69 % <!-- claim: corner_height_displacement --> (R3).
 
 # %%
 # Bootstrap: the pymrm this page was checked with, and the gallery files it was
@@ -161,7 +161,7 @@ def say(text, **v):
 # **Printed** (2015, Tables 3 and 4, pp. 222-223): column 12.2 m by 3.66 m, $\rho_p$ 1329 kg/m³, $\epsilon_b$ 0.38, $\epsilon_p$ 0.65, $d_p$ 4.75 mm; feed 15.05 kg/s during 4/18 of the cycle; rinse with pure steam at 24 bar during
 # 2/18 of the cycle; Case 1 has a cycle of 700 s and a rinse of 0.06 mol steam per mol of carbon fed (p. 223). The page takes the feed flow as that of one column.
 #
-# **Isotherm constants.** Table 4 of the 2014 paper (p. 411) gives nine constants with their 90 % intervals; Table 3 of the 2015 paper repeats the values. The page uses values CHOSEN inside the printed rounding, fitted to
+# **Isotherm constants.** Table 4 of the 2014 paper (p. 411) gives nine constants, each with a confidence interval; the level, 90 %, is taken from the text of that page, the table does not print it. Table 3 of the 2015 paper repeats the values. The page uses values CHOSEN inside the printed rounding, fitted to
 # the isotherms drawn in Fig. 2 of 2015, and prints the results with the printed digits beside them. The critical data in Eqs. 7 and 8 are general knowledge (CO2 7.374 MPa, 304.12 K; H2O 22.064 MPa, 647.14 K): the two papers name them in
 # their nomenclature without values.
 #
@@ -192,11 +192,11 @@ for n_, a_, b_, c_ in zip(M.NAMES, M.PRINTED, M.INTERVAL, M.PAGE):
 # that agrees with the zero rise found here for that case, and the figure is not scored. Fig. 5g-l, Figs. 8 and 10
 # to 13 and Table 5 belong to later steps or to the whole cycle. Of Fig. 9 the depressurisation and purge symbols are not used. The measured loadings in Figs. 2 to 6 of the 2014 paper are not used; their scatter is what the 90 % intervals express.
 #
-# Figs. 7 and 8 of that 2014 paper are not used either. In a measured counter-current steam rinse (Fig. 8a, p. 413)
+# Fig. 7 of that 2014 paper is not used; Fig. 8a is used only in Validation. In a measured counter-current steam rinse (Fig. 8a, p. 413)
 # about 1.2 mol of dry gas had left the column at the end of the rinse, where the authors' model gives about 0.2 mol (both read from the figure). For the slower desorption of CO2
 # in their model they name a difference in the amount of CO2 adsorbed and pressure dynamics of the test unit as possible reasons. In Fig. 7 (p. 412), breakthrough runs, steam frees
 # traces of CO2 that the model curves do not show, which they take as an indication of interaction between high-pressure steam and small amounts of adsorbed CO2. Eqs. 4 and 5 have
-# no such interaction on the surface sites. No figure of the two papers shows a measured CO2 profile of a rinse, so the shares on this page are those of the model; the misfit in Fig. 8 does not test them.
+# no such interaction on the surface sites. No figure printed in the two papers shows a measured CO2 profile of a rinse (the supplement of the 2014 paper was not read), so the shares on this page are those of the model; the misfit in Fig. 8 does not test them.
 
 # %%
 DATA = {"fig2": load_data("boon-2015-fig2-isotherm.csv", page=PAGE), "fig5": load_data("boon-2015-fig5-adsorption-rinse.csv", page=PAGE),
@@ -233,6 +233,16 @@ B.update(M.run(C0, ("split", "time", "grid"), DATA))
 TIMES["uniform bed"] = time.time() - _t
 _t = time.time()
 B.update(M.run(C0, ("corner_column", "corner_table", "ratio", "roots"), DATA))
+FOUR = (0, 0, 1, -1, 0, 0, 1, 0, 1)  # E_CO2 high, m_CO2 low, E_H2O high, V0 high, order of M.NAMES
+
+
+def four_constants(cfg, signs):
+    """Height shares in the column with the constants of ``signs`` at an end and the others printed."""
+    r = M.study_corner_column(replace(cfg, corner_signs=signs))
+    return {"four_height_uptake": r["corner_height_uptake"], "four_height_displacement": r["corner_height_displacement"]}
+
+
+B.update(four_constants(C0, FOUR))
 B.update(FEED)
 TIMES["corner, ratio"] = time.time() - _t
 assert abs(B["corner_height_uptake"] - B["table_worst_uptake"]) < 1e-5 and abs(B["corner_height_displacement"] - B["table_worst_displacement"]) < 1e-5
@@ -412,11 +422,12 @@ say("**At each of the three dispersions uptake alone gives the higher peak**: <<
     s1=B["height_uptake_23"] + B["height_displacement_23"], s2=B["height_uptake_70"] + B["height_displacement_70"], s3=B["height_uptake_87"] + B["height_displacement_87"], s0=B["share_sum"],
     a=100 * B["height_uptake_70"], b=100 * (1 - B["height_displacement_70"]))
 P_CORNER = chi2.sf(9 * norm.ppf(0.95) ** 2, 9)  # each constant at 1.645 standard deviations, the end of a 90 % interval
-assert P_CORNER < 0.01
+assert chi2.cdf(4 * norm.ppf(0.95) ** 2, 9) < 0.90  # four constants at 1.645 standard deviations, the other five at zero
 say("**This order holds for the page's isotherm constants, not over all of their 90 % intervals.** At the corner with $q^s$, $m_{CO_2}$ and $K_{H_2O}$ low and the other six constants high, uptake alone gives <<cu:.0f>> % of the height and displacement alone <<cd:.0f>> %, "
-    "at 7e-4 m²/s. Of the <<n:.0f>> corners, each computed in the column, <<r:.0f>> reverse the order, this one by the most. The closed form keeps the order at all of them. A corner puts all nine constants at an end of their intervals at once. With independent normal errors the probability of lying farther out than a corner is <<pc:.4f>>, so it lies outside the joint 99 % region and is an extreme case; Table 4 prints no correlations. "
+    "at 7e-4 m²/s. Of the <<n:.0f>> corners, each computed in the column, <<r:.0f>> reverse the order, this one by the most. The closed form keeps the order at all of them. A corner puts all nine constants at an end of their intervals at once. With independent normal errors the probability of lying farther out than a corner is <<pc:.4f>>, but a reversal does not need a corner: with $E_{H_2O}$, $V_0$ and $E_{CO_2}$ high, $m_{CO_2}$ low and the other five at their printed values, uptake alone gives <<fu:.0f>> % and displacement alone <<fd:.0f>> %, and for independent normal errors that point lies inside the joint 90 % region. Table 4 prints no correlations. "
     "The count comes from a table computed offline with the page's column (`data/corner_table.csv`); the page runs the worst corner itself. Any row can be repeated with `M.study_corner_column(replace(C0, corner_signs=(...)))`, nine signs in the order of `M.NAMES` (+1 for a `+` in the table, -1 for a `-`); rows with 50 cells per metre also need `cells_per_m=50, extrapolate=False`.",
-    cu=100 * B["corner_height_uptake"], cd=100 * B["corner_height_displacement"], n=len(DATA["corners"]), r=B["corners_reversed"], pc=P_CORNER)
+    cu=100 * B["corner_height_uptake"], cd=100 * B["corner_height_displacement"], n=len(DATA["corners"]), r=B["corners_reversed"], pc=P_CORNER,
+    fu=100 * B["four_height_uptake"], fd=100 * B["four_height_displacement"])
 say("**The amount of extra CO2 does not separate the causes.** At 7e-4 m²/s uptake alone gives <<a:.1f>> % of it and displacement alone <<b:.1f>> %. Without steam uptake the hump is lower but wider: no flow is lost to the sorbent, so the hydrogen front moves about twice as fast. The statement of this page is about the height.",
     a=100 * B["extra_uptake_70"], b=100 * B["extra_displacement_70"])
 
@@ -438,6 +449,13 @@ say("**Time step.** At the baseline (full, 7e-4 m²/s, 100 cells per metre) the 
 _a, _b, _c = B["grid_ladder"]
 say("**Grid.** With 100 steps the same peak is <<a:.6f>>, <<b:.6f>> and <<c:.6f>> on 50, 100 and 200 cells per metre. The change from 50 to 100 is <<d:.1e>> (CHOSEN limit 6e-4) and from 100 to 200 <<e:.1e>>.", a=_a, b=_b, c=_c, d=B["c9_grid"], e=B["grid_100_200"])
 say("**Balance (an identity of the scheme, it tests the coding only).** CO2 and steam in, minus out, minus stored, close to below 1e-9 of the inventory in each of the 24 runs of the split (here <<g:.0e>>).", g=B["c13_balance"])
+_t = time.time()
+B.update(M.study_rinse_2014(C0))
+TIMES["rinse of 2014"] = time.time() - _t
+say("**A measured rinse (2014, Fig. 8a, p. 413).** At the conditions printed for that test (pp. 409-410: bed at 17 % CO2 and 25 % steam in nitrogen, 27 bar, 400 °C, 30 slpm of steam, 6 m by 38 mm) and with this page's isotherm, $D_p$ and $D_z$, "
+    "the column releases <<a:.2f>> mol of dry gas in <<t:.0f>> s, the end of the rinse as drawn, and <<b:.2f>> mol if steam is not taken up. Measured were about 1.2 mol; the curve of the authors' model gives about 0.2 mol (both read from the figure). "
+    "The equations and constants used here therefore do not give the large gap of that curve; its cause is not established. This compares the gas that leaves, not the shares of the peak.",
+    a=B["rinse_2014"], b=B["rinse_2014_no_uptake"], t=C0.rinse_2014_time)
 
 # %% [markdown]
 # ### Claims and break table
@@ -472,6 +490,8 @@ SPEC = [  # (name, kind, options)
     ("c9_grid", "bound", dict(max=6e-4, basis=CH, note="50 to 100 cells per m")), ("grid_100_200", "value", V(1e-1)),
     ("c9_second_route", "bound", dict(max=1e-3, basis=CH, note="12 column rows of the check table, relative")),
     *[(k, "value", V(5e-4)) for k in ("corner_height_uptake", "corner_height_displacement")],
+    *[(k, "value", V(5e-4)) for k in ("four_height_uptake", "four_height_displacement")],
+    *[(k, "value", V(5e-3)) for k in ("rinse_2014", "rinse_2014_no_uptake")],
     ("corners_reversed", "value", V(1e-9)), ("rise_ratio", "value", V(1e-3)), ("front_roots_low_steam", "value", V(1e-9)),
     *[(k, "value", V(1e-5)) for k in ("co2_stored", "carbon_fed", "slope_12_printed", "slope_21_printed")],
     ("c13_balance", "bound", dict(max=1e-9, basis="identity", note="CO2 and H2O, relative to the inventory")),
@@ -524,6 +544,9 @@ ROWS = [  # (label, study that returns claim values)
     ("sensitivity: grid ladder with D_z = 2.8e-5 (100 steps)", lambda: M.study_grid(replace(C0, D_z=2.8e-5))),
     ("sensitivity: page's column only with D_p doubled", lambda: second_route(replace(C0, D_p=2 * C0.D_p))),
     ("sensitivity: worst corner replaced by the page constants", lambda: M.study_corner_column(replace(C0, corner_at_page=True))),
+    ("sensitivity: the four-constant reversal with E_H2O at its printed value (100 steps)", lambda: four_constants(replace(C0, extrapolate=False), (0, 0, 1, -1, 0, 0, 0, 0, 1))),
+    ("slpm of the measured rinse taken at 20 °C instead of 0 °C", lambda: M.study_rinse_2014(replace(C0, rinse_2014_slpm_T=293.15))),
+    ("run of the measured rinse without steam uptake", lambda: M.study_rinse_2014(replace(C0, rinse_2014_variant="displacement only"))),
     ("corner table read with the two shares exchanged", lambda: M.study_corner_table(replace(C0, table_exchanged=True), DATA)),
     ("sensitivity: ratio of the rises against the column at D_z = 2.8e-5", lambda: M.study_ratio(replace(SHORT, D_z=2.8e-5))),
     ("sensitivity: roots counted with 10 % steam ahead", lambda: M.study_roots(replace(C0, roots_plateau=(0.25, 0.10)))),

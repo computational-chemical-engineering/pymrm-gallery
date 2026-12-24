@@ -90,6 +90,9 @@ class Config:
     roots_plateau: tuple = (0.25, 0.05)  # CO2, H2O ahead, for the count of roots
     columns_fed: int = 1  # columns that share the feed of Table 4
     store_gas: bool = True  # count the CO2 in bed and pore gas in the stored amount
+    rinse_2014_time: float = 135.0  # s, end of the rinse drawn in Fig. 8a of the 2014 paper
+    rinse_2014_slpm_T: float = 273.15  # K, reference temperature of the standard litre (nomenclature of 2014)
+    rinse_2014_variant: str = "full"  # isotherm of the run of the measured rinse
 
     @property
     def c_t(self):
@@ -555,6 +558,26 @@ def study_corner_column(cfg, data=None):
             "corner_height_displacement": rise["displacement only"] / rise["full"]}
 
 
+def study_rinse_2014(cfg, data=None):
+    """Dry gas (mol) released in the measured rinse of Boon et al. (2014), Fig. 8a, pp. 409-413.
+
+    The bed starts uniform at 17 % CO2 and 25 % steam in nitrogen, 27 bar, 400 C, and is rinsed with
+    30 slpm of steam (Table 3: 6 m by 38 mm). Isotherm, D_p and D_z are those of the page.
+    """
+    c = replace(cfg, p=2.7, eps_b=0.4, eps_p=0.3, rho_p=1074.0, d_p=4.4e-3)
+    area = np.pi * 0.038**2 / 4  # m2
+    steam = 30e-3 / 60 * 101325 / (R_GAS * cfg.rinse_2014_slpm_T)  # mol/s
+    out = {}
+    for key, variant in (("rinse_2014", cfg.rinse_2014_variant), ("rinse_2014_no_uptake", cfg.displacement_variant)):
+        col = RinseColumn(c, isotherm(c, variant), 6.0, 120, c.D_z)
+        col.u_in = steam / area / col.c_t
+        U0 = col.uniform((0.17, 0.25))
+        U, _, _ = col.run(U0, c.rinse_2014_time, 100)
+        lost = (col.stored(U0) - col.stored(U)).sum(axis=0) * (col.z_f[1] - col.z_f[0]) * col.c_t * area
+        out[key] = float(lost[[0, 2, 3, 5]].sum())  # CO2 and nitrogen, gas and sorbate; none enters
+    return out
+
+
 def study_corner_table(cfg, data):
     """The 512 corners in the column, from the table computed offline with this module."""
     t = data["corners"]
@@ -651,7 +674,7 @@ def study_wakao(cfg, data=None):
 
 STUDIES = {"drawn": study_drawn, "wakao": study_wakao, "isotherm": study_isotherm, "front": study_front, "corners": study_corners, "equilibrium": study_equilibrium,
            "split": study_split, "corner_column": study_corner_column, "corner_table": study_corner_table, "ratio": study_ratio,
-           "roots": study_roots, "feed": study_feed, "time": study_time, "grid": study_grid, "figure": study_figure}
+           "roots": study_roots, "rinse_2014": study_rinse_2014, "feed": study_feed, "time": study_time, "grid": study_grid, "figure": study_figure}
 
 
 def run(cfg, names, data):

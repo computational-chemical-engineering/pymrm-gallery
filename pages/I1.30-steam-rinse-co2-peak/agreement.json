@@ -5,7 +5,7 @@
     "pymrm": "3.4.1",
     "numpy": "2.5.4",
     "scipy": "1.18.1",
-    "openblas_coretype": "default",
+    "openblas_coretype": "Haswell",
     "threads": "1"
   },
   "metrics": {
@@ -501,6 +501,26 @@
       "value": 0.6908569660224726,
       "rtol": 0.0005
     },
+    "four_height_uptake": {
+      "kind": "value",
+      "value": 0.6133979401925882,
+      "rtol": 0.0005
+    },
+    "four_height_displacement": {
+      "kind": "value",
+      "value": 0.6493890359960516,
+      "rtol": 0.0005
+    },
+    "rinse_2014": {
+      "kind": "value",
+      "value": 0.8881291043206311,
+      "rtol": 0.005
+    },
+    "rinse_2014_no_uptake": {
+      "kind": "value",
+      "value": 1.7536658908391105,
+      "rtol": 0.005
+    },
     "corners_reversed": {
       "kind": "value",
       "value": 16.0,
@@ -931,6 +951,19 @@
     "corner_height_displacement": [
       "sensitivity: worst corner replaced by the page constants"
     ],
+    "four_height_uptake": [
+      "sensitivity: the four-constant reversal with E_H2O at its printed value (100 steps)"
+    ],
+    "four_height_displacement": [
+      "sensitivity: the four-constant reversal with E_H2O at its printed value (100 steps)"
+    ],
+    "rinse_2014": [
+      "slpm of the measured rinse taken at 20 \u00b0C instead of 0 \u00b0C",
+      "run of the measured rinse without steam uptake"
+    ],
+    "rinse_2014_no_uptake": [
+      "slpm of the measured rinse taken at 20 \u00b0C instead of 0 \u00b0C"
+    ],
     "corners_reversed": [
       "corner table read with the two shares exchanged"
     ],
@@ -948,7 +981,7 @@
     ]
   },
   "rows": {
-    "defined": 24,
-    "recorded": 24
+    "defined": 27,
+    "recorded": 27
   }
 }
