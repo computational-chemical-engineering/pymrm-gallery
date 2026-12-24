@@ -20,8 +20,8 @@ acquisition:
   method: digitised
   resolution: '600 ppi render of the 300 ppi page scan'
   figure: Abb. 9a and 9b (journal page 1471), Abb. 10a and 10b (journal page 1472)
-  tool: the planner's digitising script (numpy, Pillow), kept in the build notes (gallery-p-notes/a314_data/), not in
-    the repository
+  tool: a digitising script (numpy, Pillow) that is not kept; the procedure below says what it did, and the
+    digitised table is the record
   procedure: >
     Symbol centres by template matching (octagon and square outlines, filled squares). Temperature from the printed
     axis ticks, piecewise linear. The scan is skewed (about 0.3 mm in r over the height of a panel); the skew was
