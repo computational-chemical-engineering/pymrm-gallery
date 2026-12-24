@@ -24,7 +24,8 @@ paper:
   checked: '2026-12-24'
 blocker: null
 notes: 'Two enzyme amounts are fitted to the drawn curves of Fig. 4. The cellulose at the first sample is 60 g/kg minus what is already
-  sugar (CHOSEN; 60 itself misses Fig. 4 by 0.9 g/kg). Not reproduced: the 50 C curve, the 30 g/kg glucose curve, the rate line of Fig. 8.
+  sugar (CHOSEN; 60 itself misses Fig. 4 by 0.9 g/kg). Not reproduced with the page''s rule for the cellulose at the first sample: the 50 C and 30 g/kg glucose curves (55 and 54 g/kg, chosen to fit, do).
+  Not reproduced: the rate line of Fig. 8.
   The unit of K_ad in Table 1 does not fit Eq. 2, and
   the unit of k_3r in the Notation does not fit Eq. 5. The case file was stale: it listed the paper as missing.'
 updated: '2026-12-24'

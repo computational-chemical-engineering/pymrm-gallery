@@ -38,7 +38,7 @@ origin_not_consulted:
     title: "Assessing reliability of cellulose hydrolysis models to support biofuel process design - Identifiability and uncertainty analysis"
     container: "Computers & Chemical Engineering 34, 1385-1392"
     doi: "10.1016/j.compchemeng.2010.02.012"
-    note: "Abstract only."
+    note: "Not read; its result as Scott et al. (2015, p. 256) report it."
   - authors: ["Oh et al."]
     year: null
     container: "as cited by Kadam et al. (2004), ref 46"
@@ -65,8 +65,8 @@ adds: >
 
 agreement: >
   The printed law redraws the calculated curves of Figs. 4, 6, 7 and the 40 C curve of Fig. 9 closely and gives the
-  printed 24-h efficiencies within a point. The 30 g/kg glucose curve and the 50 C curve are met with another cellulose at the first sample than the page's
-  rule gives, and not with the rule; the rate line of Fig. 8 is not reproduced. The values are printed on the page and checked by CI.
+  printed 24-h efficiencies within a point. The 30 g/kg glucose curve and the 50 C curve are not reproduced with the page's rule for the cellulose at the
+  first sample; a value chosen to fit each of them does, and the one for 30 g/kg makes the 50 g/kg glucose curve worse; the rate line of Fig. 8 is not reproduced. The values are printed on the page and checked by CI.
 
 caveats: >
   The split of the protein over the two enzymes and the sugars of the first sample are not printed: the first is fitted to

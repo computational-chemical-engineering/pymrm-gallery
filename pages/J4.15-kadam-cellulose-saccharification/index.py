@@ -91,12 +91,13 @@ def say(text, **v):
 # it helps is a question about the rate at low sugar. Kadam et al. validated the model on batch runs, among them runs with
 # up to 50 g/kg added glucose, write that inhibition by the three sugars "is well captured by the model" (p. 702) and that
 # it "has the potential to be used for *in silico* optimization of the hydrolysis portion of a bioethanol process"
-# (p. 704); they make no forecast for glucose removal. Scott et al. (2015, p. 256) write that it "has been used in a
+# (p. 704). They also write that it "is capable of predicting hydrolysis performance beyond the range of experimental
+# conditions used to estimate the model parameters" (p. 704), and they make no forecast for glucose removal. Scott et al. (2015, p. 256) write that it "has been used in a
 # number of biofuel production processes flowsheets evaluation". This page asks which predictions of glucose removal the
 # paper's own runs support.
 #
-# **What was known.** Sin, Meyer and Gernaey (2010) analysed the identifiability of this model; of their paper only the
-# abstract was seen. Scott et al. (2015, p. 256) report its result as 6 of 26 parameters identifiable from the original data. Scott et al.
+# **What was known.** Sin, Meyer and Gernaey (2010) analysed the identifiability of this model; their paper
+# was not read. Scott et al. (2015, p. 256) report its result as 6 of 26 parameters identifiable from the original data. Scott et al.
 # refit the law to other corn stover runs and write that, for correlated parameters, "one can calculate sets of parameter
 # values showing the same fit to the experimental values" (p. 259). For their extended model on their data they write that
 # "large variation in the value of K1IG only produces small changes in J" (p. 263), $J$ being their objective function.
@@ -253,15 +254,18 @@ say("**Enzymes that turn cellulose into sugar are slowed by the sugar they make,
     "constants of the two cellulose reactions ten times larger and their rate constants ten times smaller, or the reverse, and "
     "the calculated glucose moves by less than 0.2 g/kg. This page then uses the law for glucose removal, which the paper does "
     "not calculate and its runs do not cover. With glucose held at 1 g/kg all three sets of constants reach 75 % conversion "
-    "about ten times sooner than the standard run without removal. With no glucose at all their times differ by a factor of "
-    "almost seventy, so these runs do not support a forecast of what is gained there.**")
+    "about ten times sooner than the standard run without removal, but with constants refitted to the measured points the gain "
+    "ranges at least from <<u:.1f>> to <<v:.0f>> times. With no glucose at all the times of the three sets differ by a factor of "
+    "almost seventy, so these runs do not support a forecast of what is gained there.**",
+    u=K10[7]["batch"] / K10[7]["held"][1.0], v=RANGE["gain"][1])
 say("**Condition.** The paper does not calculate glucose removal, and 1 g/kg is below every glucose level in its time courses, "
     "so these hours come from the printed law used outside its data. The three sets give <<x:.0f>> to <<y:.0f>> h, against about "
     "<<b:.0f>> h without removal. They are less certain than the exchange suggests: with the other constants refitted to the "
     "measured points the hours are about <<lo:.0f>> to <<hi:.0f>> for $K_{1IG}$ from 0.01 to 3 g/kg, and <<t1:.0f>> or <<t2:.0f>> h "
     "with $K_{1IG}$ = 10 g/kg (11 or 7 constants free), where the fit is a little worse (rms <<e1:.2f>> or <<e2:.2f>> against "
-    "<<e3:.2f>> to <<e4:.2f>> g/kg up to 3 g/kg; R4), and <<sq:.0f>> h with $R_S$ squared, a rival law that fits those points "
-    "better than the printed law when 60 g/kg cellulose is taken at the first sample (R4). The batch with glucose held at 1 g/kg "
+    "<<e3:.2f>> to <<e4:.2f>> g/kg up to 3 g/kg; R4). That is no upper limit: with seven constants free the hours keep rising with $K_{1IG}$ (R4). "
+    "With $R_S$ squared, a rival law that fits those points better than the printed law when 60 g/kg cellulose is taken at the "
+    "first sample (R4), it is <<sq:.0f>> h. The batch with glucose held at 1 g/kg "
     "is <<g1:.1f>> to <<g2:.1f>> times faster in the three sets, about <<g3:.0f>> to <<g4:.0f>> times in the refits up to 3 g/kg, "
     "<<u1:.0f>> or <<u2:.1f>> times at 10 g/kg (11 or 7 free) and <<g5:.0f>> times with $R_S$ squared.",
     x=min(H1[t] for t in ("x10", "printed", "div10")), y=max(H1[t] for t in ("x10", "printed", "div10")), b=HB["printed"],
@@ -305,7 +309,7 @@ ALT = {r: M.Points(CURVES, [r]).rms(v) for r, v in (("glucose30", S54), ("T50", 
 say("Fitting the two enzyme amounts to the 18 reads of Fig. 4 gives $E_{1T}$ = <<e1:.3f>> and $E_{2T}$ = <<e2:.4f>> g/kg. With the rounded values, the "
     "rms difference to the drawn curves in g/kg is:\n\n| curve | rms |\n|---|---|\n" + "\n".join(f"| {FIG[r]} | {SC[r]:.2f} |" for r in FIG)
     + "\n\nFig. 4 was used for the two amounts; the others are predictions. **Not reproduced:** the 30 g/kg glucose curve and the 50 °C "
-    "curve. Both depend on the cellulose at the first sample, which the paper does not print: with <<s1:.0f>> instead of <<r1:.1f>> g/kg "
+    "curve. Both depend on the cellulose at the first sample, which the paper does not print: with a value chosen here to fit each curve, <<s1:.0f>> instead of <<r1:.1f>> g/kg "
     "(30 g/kg run) and <<s2:.0f>> instead of <<r2:.1f>> g/kg (50 °C run) the rms falls to <<a:.2f>> and <<b:.2f>>. The first change makes "
     "the 50 g/kg curve worse (rms <<c:.2f>> instead of <<d:.2f>>), so this does not show which start the authors used. The paper also draws "
     "its 50 and 55 °C curves almost on top of each other, which Eq. 10 does not give; the cause of that is not established.",
@@ -354,11 +358,11 @@ for r in FITS:
 _r7 = {r["K"]: r["rms"] for r in FITS if r["free"] == 7}
 _r11 = {r["K"]: r["rms"] for r in FITS if r["free"] == 11}
 say("**How far up can the constants go?** With both glucose constants raised together and seven others refitted, the rms goes from <<a:.2f>> "
-    "($K_{1IG}$ = 0.1) and <<b:.2f>> (1) to <<c:.2f>> (10) and <<d:.2f>> g/kg (100). So the points speak against 100, and against 10 only mildly. So within a factor of ten the runs show little more than "
-    "products of a rate constant and an inhibition constant; k/100 and $K_{1IG}$ = 100 g/kg are visibly worse. With $K_{1IG}$ alone held and "
-    "eleven others free the scores at 10 and 100 are <<e:.2f>> and <<f:.2f>>. The refitted constants themselves are not quoted: several are not determined. Each refit stops after at most 30 "
+    "($K_{1IG}$ = 0.1) and <<b:.2f>> (1) to <<c:.2f>> (10) and <<d:.2f>> g/kg (100). So the points speak against 100, and against 10 only mildly. Within a factor of ten the runs therefore show little more than "
+    "products of a rate constant and an inhibition constant; k/100 without a refit, and $K_{1IG}$ = 100 g/kg with seven constants free, are visibly worse. "
+    "With $K_{1IG}$ alone held and eleven others free the scores at 10 and 100 are <<e:.2f>> and <<f:.2f>>, both better than the <<p:.2f>> of the printed law. The refitted constants themselves are not quoted: several are not determined. Each refit stops after at most 30 "
     "iterations in a flat valley, so the hours it implies are rounded in the text. The paper's own regression used the standard shake-flask runs (p. 701), not all these points.",
-    a=_r7[0.1], b=_r7[1.0], c=_r7[10.0], d=_r7[100.0], e=_r11[10.0], f=_r11[100.0])
+    a=_r7[0.1], b=_r7[1.0], c=_r7[10.0], d=_r7[100.0], e=_r11[10.0], f=_r11[100.0], p=RMS["printed"])
 say("**A rival law.** $R_S$ squared with 60 g/kg cellulose at the first sample, without refitting Table 1 (the two enzyme amounts follow from Fig. 4), scores <<q:.2f>> against <<p:.2f>> "
     "for the printed law on the points. The paper uses the first power (Eq. 11). The rival is here because it changes the hours: <<h:.0f>> h at 1 g/kg.",
     q=SQ_RMS, p=RMS["printed"], h=SQ["held"][1.0]["printed"])
@@ -721,7 +725,8 @@ for label, run in ROWS.items():
 # Little in numerics: five unknowns and no space, so a SciPy integrator would do, and the second route here is one. pymrm supplies
 # `NumJac` and `newton` for a march in which the adsorption balances stay implicit rows and many cases run at once, `checks.check_jacobian`,
 # `checks.observed_orders` and `checks.find_roots`. The scores and the refits do not use it. The page extends the paper with the exchange written out, its size on the paper's runs, and
-# the case with glucose held at a level. That constants of this model are correlated was already in Sin et al. (2010, abstract) and Scott et al. (2015).
+# the case with glucose held at a level. That few constants of this model can be identified from the original data was already in Sin et al. (2010), as
+# Scott et al. (2015, p. 256) report, and that sets of correlated constants can fit equally well is in Scott et al. (p. 259).
 
 # %% [markdown]
 # ## Reuse
