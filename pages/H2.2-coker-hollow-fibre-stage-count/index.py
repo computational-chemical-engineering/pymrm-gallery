@@ -28,7 +28,7 @@
 #
 # **Coker, Freeman and Fleming (1998) compute a hollow-fibre membrane module as a row of mixed stages and give a
 # rule for their number. For their air-drying runs the rule gives 100, which is fine enough for the nitrogen purity
-# but too coarse for the dew point: at a water permeance of 1,000 GPU, with or without purge, those stages ask for 8
+# but too coarse for the dew point: at a water permeance of 1,000 GPU, without purge and with up to 10 % purge, those stages ask for 8
 # to 9 % more membrane area than plug flow to reach a dew point of -40 °C (over ice, at the residue pressure), and for
 # only 0.3 to 0.4 % more to reach 86 % nitrogen. The rule limits the change of mole fraction per stage, not of its
 # logarithm, and for a trace component such as water the dew point follows the logarithm. The authors suggest a limit
@@ -38,15 +38,16 @@
 #
 # The areas are per unit of feed; per unit of dry product the extra area for -40 °C is about 10 %. The dew-point
 # definition is the page's choice: over liquid water or at 1 bar the 8 to 9 % become 5.7 to 8.6 %, at 350 GPU 5.9 to
-# 6.4 % (see Results). These numbers are for a
-# water permeance of 1,000 GPU (1 GPU = $3.346\times10^{-13}$ kmol/(m² s Pa)); the two dew points below are at exactly
-# 86 % nitrogen. They compare simulations with simulations: the paper prints no measurement and neither does this page.
+# 6.4 % (see Results). All other areas above are for a
+# water permeance of 1,000 GPU (1 GPU = $3.346\times10^{-13}$ kmol/(m² s Pa)); the two computed dew points below are at exactly
+# 86 % nitrogen. Simulations are compared with simulations: the paper prints no measurement and neither does this page.
 #
 # - At 86 % nitrogen without purge the dew point is -49 °C on 100 stages and -62 °C in plug flow.
 # - The paper prints -41.6 °C without purge and -89.7 °C with 10 % purge at 86 % nitrogen (p. 1297). Both are nearer
 #   to 100 stages than to plug flow, also when the purity is lower by the 0.5 points that the rounding of the label
-#   allows; for the two values at 350 GPU that is not so (see Results). The first is 7.5 K off all the same; the
-#   cause is not established.
+#   allows; for the two values at 350 GPU that is not so (see Results). The first is 7.5 K off at exactly 86 %. On 100
+#   stages a purity within the rounding of the label would remove that miss; the paper does not print the purity more
+#   precisely, so the cause is not established.
 # - The authors write that a smaller change per stage "never significantly changed the computed compositions, flow
 #   rates, or pressures" (p. 1293). In mole fraction that holds here: over the runs of their Figure 10 the water
 #   fraction differs by at most 8.0e-5 between 100 stages and plug flow. The dew point follows its logarithm.
@@ -200,7 +201,7 @@ print(f"cubic instead of hexagonal ice at 167 K would lower the dew point by at 
 #
 # The four dew points at 86 % nitrogen are printed in the text (p. 1297). The symbols of Figs. 6, 8 and 10 are
 # DIGITISED from page scans; they are results of the paper's simulations, not measurements. Of Fig. 6 only the recovery $R'/F$ is
-# used. The curves of Figs. 4, 5 and 9 (purity, recovery and oxygen for the same air case) are not compared here.
+# used. Its other curve, $R''/F$, is drawn as $R'(1+s)/F$; with the purge as the paper defines it, it would be $R'/((1-s)F)$. The curves of Figs. 4, 5 and 9 (purity, recovery and oxygen for the same air case) are not compared here.
 
 # %%
 fig6, fig8, fig10 = (load_data(f"coker1998-fig{k}.csv", page=PAGE) for k in (6, 8, 10))
@@ -763,8 +764,11 @@ print(f"run time (here {time.time() - T_START:.0f} s)")
 # gas, carbon dioxide, trace gas; the names do not matter, the feed fractions do.
 #
 # - Judge the grid on the component you design for. Run `scheme="vanleer"` with 100 and 200 cells and compare $\ln x$ of
-#   the trace gas. At high purity a coarse van Leer grid can fail to converge, and `outlet` then raises `RuntimeError`;
-#   use more cells, if needed with a new `Solver`.
+#   the trace gas. A van Leer solve can fail to converge, and `outlet` then raises `RuntimeError`. Then call the same
+#   `Solver` first with `scheme="stages"` at the same purity and number of cells; the van Leer solve starts from that
+#   profile. If it still fails, as on a coarse grid at high purity, use more cells. If the stages fail too, the first feed
+#   flow may be too far off (0.75 m³(STP)/(m² h), chosen for this air case): on a new `Solver`, set
+#   `solver.last[water] = (air.feed(guess), None)` before the first call.
 # - With a stage model only, double $N$ until $\ln x$ of the trace gas changes by less than your tolerance. Convergence is
 #   first order, so the error that remains is about as large as the last change (see the note below). The recovery
 #   changes far less and does not warn you.

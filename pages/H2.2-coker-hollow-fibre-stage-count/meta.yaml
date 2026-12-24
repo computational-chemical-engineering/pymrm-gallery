@@ -66,5 +66,5 @@ agreement: >
 
 caveats: >
   All results are simulations, in the paper and here. The paper prints no stage number for any figure and no dew-point formula,
-  phase or pressure. The page chooses ice below 0 C at the residue pressure and a viscosity of 2e-5 Pa s. One printed dew
-  point is missed by several kelvins; the cause is not established. Plug flow is an assumption, not a measured module.
+  phase or pressure. The page chooses ice below 0 C at the residue pressure and a viscosity of 2e-5 Pa s. At exactly 86 % N2
+  one printed dew point is missed by several kelvins on 100 stages; the rounding of that label can cover it, but the cause is not established. Plug flow is an assumption, not a measured module.
