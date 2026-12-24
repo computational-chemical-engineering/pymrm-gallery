@@ -101,7 +101,8 @@ def clock(name, start):
 # conclude that self-similar networks use catalyst and volume optimally "in the sense that they have virtually the highest activity
 # per unit catalyst mass in a given volume". This page asks how both can hold at once, and what the second one tells a designer.
 #
-# Part of the answer is in the literature. For molecular diffusion the paper calls the optima "rather shallow" and
+# Part of the answer is in the literature. The paper ties the effectiveness factor to the porosity: with molecular diffusion and 15 x 15 pores the best self-similar network has up to 25% more of it than the best uniform one, "although the yields of the two are almost identical" (p. 817), because it reaches its best yield "at a relatively higher porosity" (p. 818).
+# For molecular diffusion the paper calls the optima "rather shallow" and
 # gives numbers: "a 2% change in the position or size of the outermost channels can change production by as much as 10%, whereas a 50%
 # change in the size of the central channel produces an insignificant 2% change in the overall yield" (p. 815). With Knudsen diffusion
 # it calls them "less shallow" (p. 815).
@@ -139,7 +140,7 @@ def clock(name, start):
 # | $D_0/D_e$, $D_K/D_e$ | `D0`, `DK` | pore diffusivities |
 # | $Y^*$, $\eta$ | `Y`, `eta` | yield, effectiveness factor |
 #
-# **Self-similar network.** Pore widths follow $d_n=d_0/\lambda^n$ (pp. 816, 817) for a network "constructed iteratively from downscaled copies of itself"
+# **Self-similar network.** Pore widths follow $d_n=d_0/\lambda^n$ (p. 816) for a network "constructed iteratively from downscaled copies of itself"
 # (p. 816), with $2^n$ pores of width $d_n$ and equal blocks: 15 pores have 4 generations, 31 have 5. The uniform network has equal pores and the same blocks.
 
 # %% [markdown]
@@ -594,7 +595,8 @@ say("""With molecular diffusion the ratio of the two effectiveness factors falls
 **All these comparisons hold at a fixed number of pores**, as in the paper ("with the same number of pores", p. 817). With molecular diffusion a plain uniform grid of 31 x 31 pores yields <<u:.0f>> % more than the best
 network of 15 x 15. With both resistances and with Knudsen diffusion it yields <<v:.0f>> and <<w:.0f>> % less, because narrow pores then conduct less. Johannessen et al. (2007) give the general result for molecular diffusion in pellets without corners, and in squares when only the skin contributes to the yield (p. 4252): with many
 straight channels the best network needs no branches, and channels of constant diameter do almost as well. They explain why the 2004 paper and a later study of the square (Wang et al., not read here) differ by the "limited number of channels" of the 2004 paper, which "accentuate finite-size effects, in particular, the role played by corners and edges" (p. 4246).
-The 31 x 31 grid here is one example of the first statement; the page does not test the explanation.""",
+The page tests neither the general result nor the explanation: its pores cross, and 31 per side is far from the many channels meant (about 1000 at this modulus, p. 4248). At 31 x 31 pores the best network still yields <<n31:.0f>> % more than the best uniform grid.""",
+    n31=100 * (ratio(PORES["mol", 5]["best"], PORES["mol", 5]["uni"], "Y") - 1),
     a=ratio(PORES["mol", 3]["ss"], PORES["mol", 3]["best"], "eta"), b=ratio(C["mol"]["ss"], C["mol"]["best"], "eta"), c=ratio(PORES["mol", 5]["ss"], PORES["mol", 5]["best"], "eta"),
     lo=100 * (min(ratio(PORES["mol", g]["best"], PORES["mol", g]["ss"], "Y") for g in (3, 4, 5)) - 1), hi=100 * (max(ratio(PORES["mol", g]["best"], PORES["mol", g]["ss"], "Y") for g in (3, 4, 5)) - 1),
     u=100 * (U31["mol"] - 1), v=100 * (1 - U31["mix"]), w=100 * (1 - U31["kn"]))
@@ -901,7 +903,7 @@ clock("grid example", _s)
 say("""- **Your own network:** `Pellet(w, b, D0=..., DK=...).solve(phi2)` takes any mirror-symmetric list of pore and block widths of the side (an odd number of pores, fractions that add up to 1) and returns `Y` and `eta`.
   State the length: `phi2` is on the full side, and `DK` is the diffusivity of a pore as wide as the full side. Use `extrapolated` for the yield and look at its order: at a modulus of 100 one coarse grid is
   <<a:.0f>>, <<b:.0f>> and <<c:.0f>> % low for 7, 3 and 1 pores (uniform networks of porosity 0.5, molecular diffusion), against the limit of finer grids. With one pore the default grids are too coarse as well (<<h:.0f>> % high): take `levels=(4, 8, 16)`.
-- **Before you quote a best porosity or its effectiveness factor**, compute `c = compare(...)` and `F = Front(dict(c, kw=dict(c["kw"], level=2)))`, and run `F.content_at_loss(0.01, lo, hi)` on both sides of 1; keep `hi` below 1 over the catalyst content of the best network (`F.s0`), where no pores are left. `Front(c)` uses the coarse grid, which can favour another order of the pores and give another range. If 1 % of yield spans a wide range of catalyst contents, report the range.
+- **Before you quote a best porosity or its effectiveness factor**, compute `c = compare(...)` and `F = Front(dict(c, kw=dict(c["kw"], level=2)))`, and run `F.content_at_loss(0.01, lo, hi)` on both sides of 1; keep `hi` below 1 over the catalyst content of the best network (`F.s0`), where no pores are left. If the optimiser stops with an error, as it does at a modulus of 10 with Knudsen diffusion and with both resistances, give `Front` the looser `ftol=1e-7`. `Front(c)` uses the coarse grid, which can favour another order of the pores and give another range. If 1 % of yield spans a wide range of catalyst contents, report the range.
 - **To compare two shapes**, give both the same catalyst content `s` without changing them: multiply the blocks by `sqrt(s)/sum(b)` and the pores by `(1 - sqrt(s))/sum(w)`. Do it at several contents, because the ranking can change: the self-similar and the uniform line cross in the upper left panel above. `optimise(..., solid=s)` changes the shape; it gives the best network at that content, as the reference. To choose a pellet of a given volume, compare `Y`. The number of pores is a separate choice: vary it too.
 - **With Knudsen diffusion, start the optimiser from many networks** (`random_starts`) and look at the spread of the results. `best_porosity` stops with an error when the yield of a family does not have one maximum inside its scan (porosity 0.05 to 0.95); then scan it yourself.
 - **Related pages:** `B1.1` (effectiveness factor of a pellet with one pore scale), `B1.4` (diffusion limitation from a measured rate), `B1.9` (diffusivity of a pellet with two pore sizes, without reaction),
