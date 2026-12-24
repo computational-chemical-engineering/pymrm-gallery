@@ -1,0 +1,40 @@
+dataset_id: bezzo-macchietto-2004-tables-1-2
+title: "Tables 1 and 2 of Bezzo and Macchietto (2004): mean, standard deviation, third moment and error of the zone models"
+status: complete
+provenance_tier: {tier: 2, note: "Printed tables of the paper's own model results; no measurement."}
+source:
+  authors: ["Bezzo, F.", "Macchietto, S."]
+  year: 2004
+  title: "A general methodology for hybrid multizonal/CFD models. Part II. Automatic zoning"
+  container: "Computers and Chemical Engineering 28, 513-525"
+  doi: 10.1016/j.compchemeng.2003.08.010
+  access: "Publisher PDF held outside the repository, lawful access. No PDF and no page image is stored in this repository."
+  licence: "all rights reserved (facts extracted; no table image is reproduced)"
+acquisition:
+  method: table
+  table: "Table 1 (p. 520) and Table 2 (p. 522); zone counts of Table 1 from Step 3 (p. 519)"
+  resolution: "all printed digits, kept as printed"
+  operator: "planner (Claude Opus 5.6, assisted) from 300 ppi page images; checked again by the builder on 300 ppi (Table 1) and 170 ppi (Table 2) images"
+  date: '2026-12-24'
+  estimated_error: "half a unit of the last printed digit"
+conditions: >
+  Step of species B in the feed of a 10 m x 2 m x 10 m tank, 500 kg/s, 1000 kg/m3. Table 2 prints no time; its CFD,
+  Case 2 and Case 3 columns equal those of Table 1 at 200 s (except the third moment of Case 3), so 200 s is entered.
+notes: >
+  eps of Case 2'' is entered as printed (0.335); the printed eps_r of 9.09 % gives 0.0335 over the zone model's own mean (0.0329 over the CFD mean), which is used. The third moment of Case 3 at
+  200 s is 0.60e-2 in Table 1 and 9.68e-3 in Table 2; the page uses neither. Empty cells are printed as a dash or not printed.
+columns:
+  - {name: table, unit: "-", description: "table number"}
+  - {name: time_s, unit: s, description: "time after the step"}
+  - {name: case, unit: "-", description: "CFD, zone-model case (1, 2, 3, and 2', 2'', 3', 3'' after merging small zones), or mixed (perfectly mixed tank)"}
+  - {name: zones, unit: "-", description: "number of zones (cells for CFD)"}
+  - {name: mean, unit: "-", description: "average mass fraction of B"}
+  - {name: sigma, unit: "-", description: "standard deviation"}
+  - {name: third_moment, unit: "-", description: "third moment as printed, to be multiplied by third_moment_factor"}
+  - {name: third_moment_factor, unit: "-", description: "factor of the printed column"}
+  - {name: eps, unit: "-", description: "error against CFD as printed"}
+  - {name: eps_r_percent, unit: "%", description: "relative error as printed"}
+  - {name: cpu_s, unit: s, description: "computing time, Table 2 only"}
+redistribution_basis: >
+  Numerical values are facts, not protected by copyright (Feist, 1991); extraction for scientific research is
+  covered by Art. 15n Auteurswet (DSM Art. 3). No figure, table image or page image is reproduced.
