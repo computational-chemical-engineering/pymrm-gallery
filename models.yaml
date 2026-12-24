@@ -2854,7 +2854,7 @@ models:
     pymrm_api: [construct_grad, construct_div, checks.observed_orders, checks.find_roots]
     data: {tier: 2, method: table, status: partial, note: "Tables 1, 2 and 3 of Mou et al. (2025), typed from the page images; measurements of five earlier papers"}
     note: >
-      Origin not on disk. The gas conductivity is not printed and is recovered from the printed
+      Origin not on disk. The gas conductivity is plotted but not tabulated, and is recovered from the printed
       predictions. Contact fraction and gas correction are those of Mou et al.
     related: [A3.12, A3.15, D1.1]
 
