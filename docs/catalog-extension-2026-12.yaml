@@ -7111,14 +7111,15 @@ cases:
   basis: technology
   evidence: Smith & Dmello 195 citations, Smith 2017 128; the porous-electrode (DFN-type) formulation for intercalation-based
     desalination with flow, the reference model of the Faradaic deionization subfield.
-  reproduce: Two NaxMnO2/NiHCF intercalation electrodes with an anion-exchange membrane, flow through the electrodes,
-    Na solid diffusion; effluent salinity and energy per ion removed vs current (figures).
+  reproduce: Two equal sodium intercalation electrodes (Na0.44MnO2 or NaTi2(PO4)3) with a Na-blocking membrane and flow
+    along both; desalination energy and utilisation of Tables II and III.
   data: thin
   structures:
-  - S8
-  - S10
   - S4
-  tier: T3
+  - S6
+  - S7
+  - S10
+  tier: T1
   priority: P3
   overlaps: J3.4 (same DFN structure), J3.12 (capacitive analogue).
   pre2000: false

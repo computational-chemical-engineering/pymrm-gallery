@@ -1,0 +1,27 @@
+dataset_id: check-values
+title: "Independent check values: closed forms, the paper's Table III, and two other codes for the two-dimensional cell"
+status: complete
+source:
+  authors: ["Smith, K. C.", "Dmello, R."]
+  year: 2016
+  title: "Na-Ion Desalination (NID) Enabled by Na-Blocking Membranes and Symmetric Na-Intercalation: Porous-Electrode Modeling"
+  container: "Journal of The Electrochemical Society 163(3), A530-A539"
+  doi: 10.1149/2.0761603jes
+  access: >
+    The equations are Eqs. 1-6 (pp. A531-A532) with the corrections of the authors' Comment (doi 10.1149/2.0601610jes); Tables II
+    and III are printed on p. A535. The values are computed from these by other code, not read from the paper.
+  licence: "computed values (no text, figure or page image reproduced)"
+acquisition:
+  method: computed by other codes, not by the page
+  resolution: "each row's rtol is the agreement the page must reach"
+  operator: "Claude Opus 5.6 (assisted): the plan agent's script j352_check_values.py (numpy and scipy; no pymrm, no page code); the conv_ rows come from the plan checker's own code (second-order upwind convection, second-order time step, refined in time and along the channel); the cell_ and planner_ rows from the planner's other codes. The scripts are kept outside the repository."
+  date: 2026-12-24
+  estimated_error: "none beyond floating point for the closed forms; the cell_, conv_ and planner_ rows carry the errors of their codes, covered by the rtol"
+conditions: >
+  700 mol/m3 influent, 50 % water recovery, 51 A/m2, electrodes 1 mm thick and 20 mm long, first cycle; k1000 marks both rate
+  constants times 1000. The cell_ and planner_trapezoid_ rows share the page's scheme (first-order upwind, implicit Euler).
+notes: "41 rows, unchanged. All codes share the equations, the digitised points of Fig. 2 and the conductivity law; no row tests those."
+columns:
+  - {name: name, unit: "-", description: "quantity; the unit is in the row name where there is one"}
+  - {name: value, unit: "-", description: "value computed by the other code"}
+  - {name: rtol, unit: "-", description: "relative tolerance the page must meet"}

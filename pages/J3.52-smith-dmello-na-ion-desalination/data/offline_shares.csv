@@ -1,0 +1,5 @@
+condition,share_left
+"charge and discharge of cycle 3",0.74
+"first discharge at 6.4 A/m2",0.78
+"conductivity from Nernst-Einstein",0.81
+"conductivity 1.55 S/m at 700 mol/m3",0.79

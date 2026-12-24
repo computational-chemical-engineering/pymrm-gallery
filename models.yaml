@@ -9419,6 +9419,39 @@ models:
       Ajdari (2004).
     related: [J3.4, J3.5, J3.1]
 
+  - id: J3.52
+    slug: smith-dmello-na-ion-desalination
+    title: "Smith and Dmello (2016): a sodium-ion desalination cell, and what a faster reaction would save"
+    description: >
+      The two-dimensional porous-electrode model of a desalination cell with two identical sodium intercalation electrodes, flow
+      along both and a membrane that blocks sodium, rebuilt from the paper and its published corrections. The cell with
+      NaTi2(PO4)3 loses more voltage than the one with Na0.44MnO2, mostly in the reaction at 51 A/m2 and full energy
+      recovery, as the paper says. A tenfold faster reaction saves 9 % <!-- claim: table3_saved_NTP_pct --> of its energy with
+      1 mm electrodes, as the paper reports, and 28 % <!-- claim: thin_saved_pct --> with 0.5 mm in this model. With 1 mm more than half
+      of the reaction loss removed returns as ohmic drop and membrane potential, because the potential of NaTi2(PO4)3 is nearly flat
+      and a faster reaction narrows the moving zone of current.
+    section: J
+    status: planned
+    tier: T1
+    priority: P3
+    structures: [S4, S6, S7, S10]
+    phases: [liquid-solid]
+    reference:
+      authors: ["Smith, K. C.", "Dmello, R."]
+      year: 2016
+      container: "Journal of The Electrochemical Society 163(3), A530-A539"
+      doi: 10.1149/2.0761603jes
+    predicts:
+      - effluent salinity, cell voltage and energy per volume of water over a charge and a discharge
+      - where the cell voltage goes (reaction, ohmic drop, membrane)
+      - what is left of the energy difference between two electrode materials when the reaction is fast
+    pymrm_api: [construct_grad, construct_div, construct_convflux_upwind, construct_coefficient_matrix, BlockLayout, newton]
+    data: {tier: 6, method: digitised, status: partial, note: "Tables II and III as printed; model curves of Figs. 2, 5, 7 and 8 read from the vector graphics"}
+    note: >
+      Read in full from the page images (300 ppi), with the authors' Comment (doi 10.1149/2.0601610jes). The equilibrium
+      potentials are printed only as curves; the conductivity against concentration, the grid and the time step are not printed.
+    related: [J3.10, J3.32, J3.4, J3.31]
+
   - id: J3.27
     slug: zhu-sofc-anode-elementary-chemistry
     title: "Zhu et al. (2005): what the reforming kinetics are worth in a solid-oxide fuel cell anode"

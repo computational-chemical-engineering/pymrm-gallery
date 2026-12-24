@@ -1,27 +1,29 @@
 id: J3.52
 section: J
-title: Na-ion intercalation desalination cell
 catalog_reference: Smith & Dmello, Journal of The Electrochemical Society 163 (2016)
-priority: P3
-tier: T3
-structures: S8+S10+S4
 status: unclaimed
+title: "Smith and Dmello (2016): a sodium-ion desalination cell, and what a faster reaction would save"
+source_decision: 'DECIDED BY THE PLANNER 2026-12-23 FROM THE PAGE IMAGES (300 PPI). ORIGIN ON DISK, READ IN FULL (JES 163(3)
+  A530-A539, PAGE = PDF + 528; PDF PAGE 12 IS THE AUTHORS COMMENT, JES 163(10) Y17, WHICH CORRECTS THREE EQUATIONS). EQUATIONS AND CONSTANTS
+  PRINTED; TABLES II AND III AS NUMBERS; EQUILIBRIUM POTENTIALS ONLY AS THE CURVES OF FIG. 2, READ FROM THE VECTOR GRAPHICS. NOT PRINTED:
+  CONDUCTIVITY AGAINST CONCENTRATION (ONE VALUE), GRID, TIME STEP. SMITH 2017 IS CITED ONLY.'
+priority: P3
+tier: T1
+structures: [S4, S6, S7, S10]
 reference:
   authors:
   - Smith, K. C.
   - Dmello, R.
   year: 2016
-  title: 'Na-Ion Desalination (NID) Enabled by Na-Blocking Membranes and Symmetric
-    Na-Intercalation: Porous-Electrode Modeling'
-  container: Journal of The Electrochemical Society 163 A530-A539
+  title: 'Na-Ion Desalination (NID) Enabled by Na-Blocking Membranes and Symmetric Na-Intercalation: Porous-Electrode Modeling'
+  container: Journal of The Electrochemical Society 163(3) A530-A539
   doi: 10.1149/2.0761603jes
 paper:
   on_disk: [Smith2016-na-ion-desalination-nid-enabled-JElectrochemSoc163-A530.pdf, Smith2017-theoretical-evaluation-electrochemical-cell-architectures-ElectrochimActa230-333-repository-copy.pdf]
   open_access: true
-  checked: '2026-12-13'
-  identified_by: >
-    Title pages verified on 2026-12-13 (title, first author, journal); see docs/papers-inventory.yaml. 1 of 2 files are repository or preprint copies: check equations and data against the journal version when it arrives.
+  checked: '2026-12-23'
 blocker: null
-notes: 'Catalogue extension 2026-12-13. Data availability judged from abstracts: confirm
-  the paper prints its equations and data before building.'
-updated: '2026-12-13'
+notes: 'The PDF is the publisher version, born digital (the inventory calls it a scan with OCR). Use the corrected equations of the Comment
+  (doi 10.1149/2.0601610jes). Table III prints the NTP rate constants in reverse order. The case file had the structures as the string S8+S10+S4;
+  S8 is wrong, S6 and S7 were missing. The catalogue entry names NiHCF electrodes and Na diffusion in the solid; the paper has neither.'
+updated: '2026-12-24'
