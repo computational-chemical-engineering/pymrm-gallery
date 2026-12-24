@@ -6350,7 +6350,7 @@ models:
     title: "Weekman and Nace (1970): the gasoline a fixed bed collects depends on the activity left late in the run"
     description: >
       In the cracking model of Weekman and Nace (1970), moving, fluid and fixed beds give the same gasoline yield at equal
-      conversion of gas oil, for a fixed bed at one instant only; what a fixed bed collects over a run depends also on how much
+      conversion of gas oil, in a fixed bed at each instant; what a fixed bed collects over a run depends also on how much
       activity the catalyst keeps late in the run. At 50 wt% collected conversion a run of 10 min gives
       26.3 % <!-- claim: h_exp --> gasoline with the exponential decay law and 35.9 % <!-- claim: h_powr --> with the power law, at equal
       rate ratios, where the common curve gives 37.8 % <!-- claim: curve_exp -->; the digitised moving-bed conversions favour a law
