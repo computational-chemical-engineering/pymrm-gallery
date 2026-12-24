@@ -163,7 +163,7 @@ from 20.9 to 8.6 % <!-- claim: film_spread_cuso4 -->. But it leaves alcohol at
 4.0 % <!-- claim: film_spread_nacl --> and puts $k$ of water
 15 % <!-- claim: film_k_water_over_his --> above his value: a candidate, not a
 diagnosis. A developing velocity profile is excluded as the explanation. At the upper
-head the profile of water develops over 4.6 cm
+head the profile of water needs 4.6 cm to develop
 <!-- claim: entrance_length_water_head_I --> of the 9.8 cm tube (with 0.8 mPa s, a value
 not in the paper), but correcting for that
 would widen the spread.
