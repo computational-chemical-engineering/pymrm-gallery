@@ -145,6 +145,8 @@ class Config:
     organic: Fluids = field(default_factory=chlorobenzene_ethylbenzene)
     ring_b: float = 117.1        # a of the 50 mm plastic Hiflow row used in panel b
     window: float = 0.97         # largest F_V scored, over the drawn flood end
+    ratio_refs: bool = True      # loading and flooding references at the flow ratio L/V of each operating point (False: at its liquid load)
+    flood_end: bool = False      # with ratio_refs, panels b and c: h_L,Fl and a_Ph,Fl at the flooding liquid load of each point
     point_refs: bool = False     # panel a: loading and flooding references at the liquid load of each point
     full_room: bool = False      # panel a: (eps - h_L,S)^(1/2) of Eq. 8 varies with the load, not in the lump
     synthetic: bool = False      # Fig. 3 curves replaced by curves computed as printed
@@ -400,10 +402,21 @@ class Column:
         w = 6 * self.a**2 * self.eps * self.f.nuL * uL / self.cfg.g
         return brentq(lambda h: h**3 * (3 * h - self.eps) - w, self.eps / 3, self.eps, xtol=1e-15)
 
+    def refs(self, uV, uL):
+        """Loading and flooding gas velocity that the operating point (uV, uL) is measured against.
+
+        The paper writes its load limits for a given L/V (Billet and Schultes 1995, p. 373 and the worked example of
+        its appendix), so by default they are those at the flow ratio of the point; ``cfg.ratio_refs = False`` takes
+        those at the liquid load of the point instead.
+        """
+        if self.cfg.ratio_refs:
+            return self.at_ratio(uL * self.f.root / uV)
+        return self.u_S(uL), self.u_Fl(uL)
+
     def h_L(self, uV, uL):
         """Eq. 12: theoretical holdup at any gas velocity below flooding."""
         h = self.h_S(uL)
-        return h + (self.h_Fl(uL) - h) * (uV / self.u_Fl(uL)) ** self.cfg.n13
+        return h + (self.h_Fl(uL) - h) * (uV / self.refs(uV, uL)[1]) ** self.cfg.n13
 
     # -- load limits
     def _shape_S(self, h):
@@ -469,11 +482,11 @@ class Column:
     def area_ratio(self, uV, uL):
         """Eq. 14: a_Ph/a at any gas velocity below flooding."""
         low, top = self.area(uL)
-        return low + (top - low) * (uV / self.u_Fl(uL)) ** self.cfg.n13
+        return low + (top - low) * (uV / self.refs(uV, uL)[1]) ** self.cfg.n13
 
     def liquid_velocity(self, uV, uL):
         """Eq. 16 above the loading point: effective liquid velocity, m/s."""
-        uS, uF = self.u_S(uL), self.u_Fl(uL)
+        uS, uF = self.refs(uV, uL)
         return uL / self.h_S(uL) * (1 - ((uV - uS) / (uF - uS)) ** 2)
 
     def beta_L(self, ubar, area, D_L):
@@ -613,16 +626,6 @@ def study_fig4(cfg, ctx):
                 c13_out=min(load[q] for q in (90.5, 113.2, 135.8)))
 
 
-def study_flip(cfg, ctx):
-    """Pressure drop level below which C13's smallest error at 90.5 to 135.8 m3/(m2 h) is under 5 %."""
-    def excess(level):
-        return study_fig4(replace(cfg, dp_level=level), ctx)["c13_out"] - 0.05
-    r = checks.find_roots(excess, 300.0, 700.0, n_scan=41)
-    if len(r["roots"]) != 1 or r["failed"]:
-        raise RuntimeError(r["message"])
-    return dict(c13_flip=r["roots"][0])
-
-
 def _load_at(col, uL, level):
     """Gas capacity factor at which Eq. 28 reaches ``level``; the pressure drop rises with the gas load."""
     top = col.u_Fl(uL) * (1 - 1e-9)
@@ -656,6 +659,7 @@ class Panel:
         self.col = col = Column(pick(ctx.rows, name, a), fluids, cfg)
         self.load, self.n13 = load, cfg.n13
         self.point_refs = cfg.point_refs and not load
+        self.ratio_refs = cfg.ratio_refs and bool(load)
         self.full_room = cfg.full_room and not load
         # panel a: molar L/V = 1 and nearly equal molar masses, so mass L/V = 1 and FP = sqrt(rhoV/rhoL)
         ends = (col.u_S(load), col.u_Fl(load)) if load else col.at_ratio(1 / fluids.root)
@@ -685,6 +689,12 @@ class Panel:
             uL_end = uL
             F_S, F_Fl = (np.array([f(u) * col.F for u in uL]) for f in (col.u_S, col.u_Fl))
             h_end = np.array([col.h_Fl(u) for u in uL])
+        elif self.ratio_refs:       # constant liquid load: the flow ratio changes with the gas load
+            ends = np.array([col.at_ratio(self.load * col.f.root / (f / col.F)) for f in F])
+            F_S, F_Fl = ends[:, 0] * col.F, ends[:, 1] * col.F
+            if col.cfg.flood_end:
+                uL_end = F_Fl / F * self.load        # u_L,Fl = u_V,Fl (u_L/u_V) at this point's flow ratio
+                h_end = np.array([col.h_Fl(u) for u in uL_end])
         x = (F / F_Fl) ** self.n13
         base = np.array([col.area(u)[0] for u in uL])
         low = base
@@ -884,6 +894,8 @@ def study_fit(cfg, ctx):
     out["c17_rms_own"] = out["forms"][0.97]["own"][0]
     for k in FORMS[1:]:
         out[f"c17_whole_{k}"] = out["forms"][WHOLE][k][0]
+    tops = (*WINDOWS, WHOLE)
+    out["c17_own_lowest"] = sum(min(FORMS, key=lambda f: out["forms"][t][f][0]) == "own" for t in tops)
     out["c17_rival_drift"] = out["windows"][0.99]["rival_best"] / out["windows"][0.95]["rival_best"] - 1
     return out
 
@@ -901,30 +913,42 @@ def measured_scores(cfg, ctx, measured):
     return out
 
 
-# ---------------------------------------------------------------- the reading at the operating L/V
-def at_operating_ratio(cfg, ctx):
-    """Rejected reading: the loading and flooding references of Eqs. 12, 14 and 16 at the operating L/V."""
-    col = Column(ctx.sr2, cfg.fig4, cfg, cfg.d_S)
-    dev = {q: np.array([_dp_ratio_reading(col, F / col.F, q / HOUR) / y - 1
-                        for F, y in zip(r.FV_sqrtPa, r.dp_Pa_m)])
-           for q, r in ctx.fig4.groupby("uL_m3_m2_h") if q}
-    mean = [float(np.abs(np.concatenate([d for q, d in dev.items() if (q > PRESSURE_DROP_TOP) == out])).mean())
-            for out in (False, True)]
-    p = Panel("b", cfg, ctx)
-    uV = p.F / p.col.F
-    ends = np.array([p.col.at_ratio(p.load / v * p.col.f.root) for v in uV])
-    low, flood = p.col.area(p.load)[0], np.array([p.col.area(p.load / v * e[1])[1] for v, e in zip(uV, ends)])
-    A = 1 + (flood / low - 1) * (uV / ends[:, 1]) ** cfg.n13
-    B = 1 - np.clip((uV - ends[:, 0]) / (ends[:, 1] - ends[:, 0]), 0, None) ** 2
-    up = B < 1
-    q, _ = bounded_min(lambda v: float(np.sum(np.log(PLATEAU * A * B**v / p.y)[up] ** 2)), 0.2, 3.0)
-    return dict(fig4_in=mean[0], fig4_out=mean[1], peak=float((PLATEAU * A * B**0.5)[up].max() / p.y.max()), q=q)
+# ---------------------------------------------------------------- the worked example of Billet and Schultes (1995)
+EXAMPLE_G = 9.806                 # the example's g, m/s2 (9.81 in one line of it)
+EXAMPLE_MASS_FLOWS = (1353.23, 1780.5)   # liquid and gas, kg/h (p. 378)
+EXAMPLE_PRINTED = {   # pp. 378 and 379 of the paper, read on the page image
+    "u_V_S": 2.470, "u_V_Fl": 3.442, "u_L_Fl": 3.113e-3, "h_L_S": 0.0347, "h_L_Fl": 0.309, "h_L": 0.0497}
+EXAMPLE_UNIT = {"u_V_S": 1e-3, "u_V_Fl": 1e-3, "u_L_Fl": 1e-6, "h_L_S": 1e-4, "h_L_Fl": 1e-3, "h_L": 1e-4}   # last printed digit
+EXAMPLE_PSI_S = 0.307             # the example's rounded psi_S, with which it finds u_V,S = 2.470
 
 
-def _dp_ratio_reading(col, uV, uL):
-    uF = col.at_ratio(uL / uV * col.f.root)[1]
-    h = col.h_S(uL) + (col.h_Fl(uL / uV * uF) - col.h_S(uL)) * (uV / uF) ** col.cfg.n13
-    return col.psi(uV, uL, h) * col.a / (col.eps - h) ** 3 * uV**2 * col.f.rhoV / 2 * col.wall()
+def worked_example(cfg):
+    """The appendix example of the 1995 paper (50 mm plastic Hiflow ring, air and water at 25 C) on :class:`Column`.
+
+    The operating gas velocity is 0.8 of the flooding velocity at the flow ratio L/V of the example. Returns the
+    calculated counterparts of :data:`EXAMPLE_PRINTED` (keys ``ex_<name>``), their largest relative deviation, the
+    number that return the printed digit, and u_V,S with the example's rounded psi_S.
+    """
+    cfg = replace(cfg, g=EXAMPLE_G)
+    fluids = Fluids(1.187, 18.75e-6, 998.0, 0.998e-3, 0.07214, 0.07214)
+    pack = Packing("Hiflow-ring", "Plastic", "50", "1995 appendix", 117.1, 0.925, 2.894, 1.871, np.nan, np.nan, 1.487, 0.345)
+    col, ratio = Column(pack, fluids, cfg), EXAMPLE_MASS_FLOWS[0] / EXAMPLE_MASS_FLOWS[1]
+    to_load = ratio / fluids.root**2                  # u_L over u_V at this flow ratio
+    uV = 0.8 * col.at_ratio(ratio / fluids.root)[1]
+    uL = uV * to_load
+    uS, uF = col.refs(uV, uL)
+    calc = {"u_V_S": uS, "u_V_Fl": uF, "u_L_Fl": uF * to_load, "h_L_S": col.h_S(uL), "h_L_Fl": col.h_Fl(uL),
+            "h_L": col.h_L(uV, uL)}
+    dev = {k: abs(calc[k] / EXAMPLE_PRINTED[k] - 1) for k in calc}
+    back = sum(abs(calc[k] - EXAMPLE_PRINTED[k]) <= EXAMPLE_UNIT[k] / 2 for k in calc)
+    u_psi = brentq(lambda u: (cfg.g / EXAMPLE_PSI_S) ** 0.5 * col._shape_S(col.h_S(u * to_load)) - u, 0.5, 6.0, xtol=1e-14)
+    return {**{f"ex_{k}": v for k, v in calc.items()}, "ex_dev_max": max(dev.values()), "ex_devs": dev,
+            "ex_digits_back": back, "ex_u_V_S_psi": u_psi, "ex_u_V_op": uV}
+
+
+def study_example(cfg, ctx):
+    """C19: the worked example of the 1995 paper against the page's :class:`Column`."""
+    return worked_example(cfg)
 
 
 # ---------------------------------------------------------------- running
@@ -941,9 +965,9 @@ class Context:
 
 STUDIES = {"film": study_film, "continuation": study_continuation, "dropped": study_dropped_term,
            "jump": study_jump, "fraction": study_fraction, "trend": study_trend, "step": study_step,
-           "flood_dp": study_flood_dp, "fig4": study_fig4, "flip": study_flip, "ends": study_ends, "fig3": study_fig3,
+           "flood_dp": study_flood_dp, "fig4": study_fig4, "ends": study_ends, "fig3": study_fig3,
            "lumps": study_lumps,
-           "fit": study_fit}
+           "fit": study_fit, "example": study_example}
 
 
 def run(cfg, names, ctx):
@@ -975,7 +999,8 @@ def _check_film(ctx):
 
 def _check_test(ctx):
     """The test condition: Super-Ring 2, air/water 20 degC, 22.6 m3/(m2 h), F_V 3.5 Pa^0.5, d_S 0.75 m."""
-    c, uL = Column(ctx.sr2, C0.aw, C0, 0.75), 22.6 / HOUR
+    # the independent values of the check table take the references at the liquid load (cfg.ratio_refs False)
+    c, uL = Column(ctx.sr2, C0.aw, replace(C0, ratio_refs=False), 0.75), 22.6 / HOUR
     uV, h = 3.5 / c.F, c.h_L(3.5 / c.F, uL)
     low, top = c.area(uL)
     area, ubar, ah = c.area_ratio(uV, uL), c.liquid_velocity(uV, uL), c.hydraulic_area(uL)

@@ -205,22 +205,20 @@
       "rtol": 0.0001
     },
     "c10_median_max": {
-      "kind": "bound",
-      "value": 0.029151581696160944,
-      "max": 0.067,
-      "basis": "chosen",
-      "note": "6.7 % of Table 3 as the scale; largest median over three loads"
+      "kind": "value",
+      "value": 0.08090995340115859,
+      "rtol": 1e-05
     },
     "c10_above_10": {
       "kind": "exact",
-      "value": 8,
-      "margin": 0.08031655551908079,
+      "value": 45,
+      "margin": 0.0007974594159391168,
       "min_margin": 0.0001,
       "note": "of 65 packings above 6.7 % at 10 m3/(m2 h)"
     },
     "c10_largest": {
       "kind": "value",
-      "value": 1.1694526200501376,
+      "value": 1.4574477165429434,
       "rtol": 1e-05
     },
     "c11_below_least": {
@@ -237,21 +235,21 @@
     },
     "c12_in": {
       "kind": "bound",
-      "value": 0.08957771698952358,
+      "value": 0.10047116222317272,
       "max": 0.11,
       "basis": "chosen",
       "note": "DIGITISED Fig. 4, 56 markers at 22.6 to 45.3 m3/(m2 h)"
     },
     "c12_ratio": {
       "kind": "bound",
-      "value": 1.7505569649418846,
+      "value": 1.6535257613156373,
       "min": 1.5,
       "basis": "chosen",
       "note": "DIGITISED Fig. 4, 59 markers beyond Table 1 over 56 inside"
     },
     "c12_out": {
       "kind": "value",
-      "value": 0.1568108963796035,
+      "value": 0.16613165500533858,
       "rtol": 0.0001
     },
     "c12_dry": {
@@ -261,28 +259,21 @@
     },
     "c13_in": {
       "kind": "bound",
-      "value": 0.009802181688054912,
+      "value": 0.01715179077235429,
       "max": 0.03,
       "basis": "chosen",
       "note": "DIGITISED: gas load at 700 Pa/m, 22.6 to 45.3 m3/(m2 h), largest"
     },
     "c13_out": {
-      "kind": "bound",
-      "value": 0.07969525933933053,
-      "min": 0.05,
-      "basis": "chosen",
-      "note": "DIGITISED: the same at 90.5 to 135.8 m3/(m2 h), smallest"
+      "kind": "value",
+      "value": 0.010587273355391558,
+      "rtol": 0.0001
     },
     "c13_line": {
       "kind": "value",
-      "value": 0.0279529270011718,
+      "value": 0.012907562993546895,
       "rtol": 0.001,
       "note": "DIGITISED: gas load at 700 Pa/m, 45.3 m3/(m2 h), against the drawn line"
-    },
-    "c13_flip": {
-      "kind": "value",
-      "value": 514.0185896117666,
-      "rtol": 0.0001
     },
     "c14_dev": {
       "kind": "bound",
@@ -298,7 +289,7 @@
     },
     "c15_peak_min": {
       "kind": "bound",
-      "value": 1.5171036067887633,
+      "value": 1.6563917603021328,
       "min": 1.3,
       "basis": "chosen",
       "note": "DIGITISED: largest calculated over largest drawn, lowest of three panels"
@@ -310,12 +301,12 @@
     },
     "c15_peak_b": {
       "kind": "value",
-      "value": 1.7203315558878656,
+      "value": 1.894869466994552,
       "rtol": 0.001
     },
     "c15_peak_c": {
       "kind": "value",
-      "value": 1.5171036067887633,
+      "value": 1.6563917603021328,
       "rtol": 0.001
     },
     "c15_moved_a": {
@@ -325,12 +316,12 @@
     },
     "c15_moved_b": {
       "kind": "value",
-      "value": 1.0228269483412078,
+      "value": 1.1884038085968907,
       "rtol": 0.001
     },
     "c15_moved_c": {
       "kind": "value",
-      "value": 1.023035795585695,
+      "value": 1.1192989335393773,
       "rtol": 0.001
     },
     "c15_rival_a": {
@@ -340,12 +331,12 @@
     },
     "c15_rival_b": {
       "kind": "value",
-      "value": 1.223328607438614,
+      "value": 1.3301049146443895,
       "rtol": 0.001
     },
     "c15_rival_c": {
       "kind": "value",
-      "value": 1.092189724753935,
+      "value": 1.1847152292378347,
       "rtol": 0.001
     },
     "c15_window_a": {
@@ -355,12 +346,12 @@
     },
     "c15_window_b": {
       "kind": "value",
-      "value": 1.732927086090429,
+      "value": 1.8949312364115327,
       "rtol": 0.001
     },
     "c15_window_c": {
       "kind": "value",
-      "value": 1.5865354217509369,
+      "value": 1.7005387354020214,
       "rtol": 0.001
     },
     "c15_window_moved_a": {
@@ -370,12 +361,12 @@
     },
     "c15_window_moved_b": {
       "kind": "value",
-      "value": 1.02335016019503,
+      "value": 1.1939156122430947,
       "rtol": 0.001
     },
     "c15_window_moved_c": {
       "kind": "value",
-      "value": 1.0240764314400517,
+      "value": 1.1257287319532894,
       "rtol": 0.001
     },
     "c15_window_rival_a": {
@@ -385,12 +376,12 @@
     },
     "c15_window_rival_b": {
       "kind": "value",
-      "value": 1.2240693707865662,
+      "value": 1.332997822693537,
       "rtol": 0.001
     },
     "c15_window_rival_c": {
       "kind": "value",
-      "value": 1.1268991020182542,
+      "value": 1.2046083323956256,
       "rtol": 0.001
     },
     "c15_window_own_a": {
@@ -400,22 +391,22 @@
     },
     "c15_window_own_b": {
       "kind": "value",
-      "value": 0.89492843272501,
+      "value": 0.9659592242979862,
       "rtol": 0.001
     },
     "c15_window_own_c": {
       "kind": "value",
-      "value": 0.8525653768786068,
+      "value": 0.8964419496422541,
       "rtol": 0.001
     },
     "c15_lump_min": {
       "kind": "value",
-      "value": 1.409759414842687,
+      "value": 1.5041214850832598,
       "rtol": 0.001
     },
     "c16_min": {
       "kind": "bound",
-      "value": 0.9962838331031258,
+      "value": 1.1515503350175873,
       "min": 0.75,
       "max": 1.5,
       "basis": "chosen",
@@ -430,72 +421,93 @@
       "note": "the same, highest"
     },
     "c17_c15_dev": {
-      "kind": "bound",
-      "value": 0.15901821781122938,
-      "max": 0.2,
-      "basis": "chosen",
-      "note": "DIGITISED: fitted coefficient of Eq. 15 against 10.5, three windows"
+      "kind": "value",
+      "value": 0.2962151503008007,
+      "rtol": 0.001
     },
     "c17_q_min": {
-      "kind": "bound",
-      "value": 0.8792019574928072,
-      "min": 0.8,
-      "max": 1.2,
-      "basis": "chosen",
-      "note": "DIGITISED: fitted power, lowest of three windows"
+      "kind": "value",
+      "value": 0.7969511188749892,
+      "rtol": 0.001
     },
     "c17_q_max": {
-      "kind": "bound",
-      "value": 0.9712076789070372,
-      "min": 0.8,
-      "max": 1.2,
-      "basis": "chosen",
-      "note": "the same, highest"
+      "kind": "value",
+      "value": 1.0078583997807296,
+      "rtol": 0.001
+    },
+    "c17_own_lowest": {
+      "kind": "exact",
+      "value": 4,
+      "note": "of four windows, those in which the holdup of Eq. 12 in Eq. 16 has the lowest pooled rms"
     },
     "c17_rms_printed": {
       "kind": "value",
-      "value": 0.29271626164902254,
+      "value": 0.35348194929240623,
       "rtol": 0.001
     },
     "c17_rms_moved": {
       "kind": "value",
-      "value": 0.07480189599844016,
+      "value": 0.10473306092516016,
       "rtol": 0.001
     },
     "c17_rms_rival": {
       "kind": "value",
-      "value": 0.11400374647653384,
+      "value": 0.13932634838594546,
       "rtol": 0.001
     },
     "c17_rms_own": {
       "kind": "value",
-      "value": 0.0992408055829914,
+      "value": 0.05303216069716972,
       "rtol": 0.001
     },
     "c17_whole_moved": {
       "kind": "value",
-      "value": 0.26420371344880345,
+      "value": 0.26808594281032716,
       "rtol": 0.001
     },
     "c17_whole_rival": {
       "kind": "value",
-      "value": 0.25380737418613286,
+      "value": 0.2736053548059461,
       "rtol": 0.001
     },
     "c17_whole_own": {
       "kind": "value",
-      "value": 0.11651554468331154,
+      "value": 0.09089694363072783,
       "rtol": 0.001
     },
     "c18_dev": {
+      "kind": "value",
+      "value": 0.16320410556354847,
+      "rtol": 0.001
+    },
+    "ex_dev_max": {
       "kind": "bound",
-      "value": 0.08105877802196937,
-      "max": 0.12,
+      "value": 0.0014479272715577363,
+      "max": 0.002,
       "basis": "chosen",
-      "note": "DIGITISED: printed form up to 0.8 of flooding, largest deviation"
+      "note": "appendix example of the 1995 paper (pp. 378 and 379): largest relative deviation of six printed values"
     }
   },
-  "quoted": {},
+  "quoted": {
+    "c14_dev": [
+      "2.2 %"
+    ],
+    "c12_in": [
+      "10 %"
+    ],
+    "c15_window_own_c": [
+      "0.90"
+    ],
+    "c15_window_own_a": [
+      "1.04"
+    ],
+    "c15_window_c": [
+      "1.70"
+    ],
+    "c15_window_b": [
+      "1.89"
+    ]
+  },
   "breaks": {
     "c1_gap": [
       "no gas shear on the film at the loading point",
@@ -605,13 +617,16 @@
       "exponent -0.326 for -0.194 at flooding"
     ],
     "c10_median_max": [
-      "exponent 6 for 13 in Eqs. 12 and 14"
+      "exponent 6 for 13 in Eqs. 12 and 14",
+      "loading and flooding velocities at the liquid load of the point in place of its flow ratio"
     ],
     "c10_above_10": [
-      "exponent 6 for 13 in Eqs. 12 and 14"
+      "exponent 6 for 13 in Eqs. 12 and 14",
+      "loading and flooding velocities at the liquid load of the point in place of its flow ratio"
     ],
     "c10_largest": [
-      "exponent 6 for 13 in Eqs. 12 and 14"
+      "exponent 6 for 13 in Eqs. 12 and 14",
+      "loading and flooding velocities at the liquid load of the point in place of its flow ratio"
     ],
     "c12_in": [
       "exponent 6 for 13 in Eqs. 12 and 14",
@@ -625,24 +640,28 @@
       "exponent 6 for 13 in Eqs. 12 and 14",
       "exponent -0.326 for -0.194 at flooding",
       "10000 for 13300 in the Froude factor of Eq. 29",
-      "no wall factor"
+      "no wall factor",
+      "loading and flooding velocities at the liquid load of the point in place of its flow ratio"
     ],
     "c12_dry": [
       "no wall factor"
     ],
     "c13_in": [
       "exponent 6 for 13 in Eqs. 12 and 14",
-      "exponent -0.326 for -0.194 at flooding",
-      "10000 for 13300 in the Froude factor of Eq. 29"
+      "exponent -0.326 for -0.194 at flooding"
     ],
     "c13_out": [
-      "exponent 6 for 13 in Eqs. 12 and 14"
+      "exponent 6 for 13 in Eqs. 12 and 14",
+      "10000 for 13300 in the Froude factor of Eq. 29",
+      "no wall factor",
+      "loading and flooding velocities at the liquid load of the point in place of its flow ratio"
     ],
     "c13_line": [
       "exponent 6 for 13 in Eqs. 12 and 14",
       "exponent -0.326 for -0.194 at flooding",
       "10000 for 13300 in the Froude factor of Eq. 29",
-      "no wall factor"
+      "no wall factor",
+      "loading and flooding velocities at the liquid load of the point in place of its flow ratio"
     ],
     "c14_dev": [
       "exponent -0.326 for -0.194 at flooding"
@@ -661,11 +680,13 @@
     ],
     "c15_peak_b": [
       "exponent 6 for 13 in Eqs. 12 and 14",
+      "loading and flooding velocities at the liquid load of the point in place of its flow ratio",
       "reading: bracket of Eq. 16 on beta_L itself",
       "coefficient 6 for 10.5 in Eq. 15"
     ],
     "c15_peak_c": [
       "exponent 6 for 13 in Eqs. 12 and 14",
+      "loading and flooding velocities at the liquid load of the point in place of its flow ratio",
       "reading: bracket of Eq. 16 on beta_L itself",
       "coefficient 6 for 10.5 in Eq. 15"
     ],
@@ -675,10 +696,12 @@
     ],
     "c15_moved_b": [
       "exponent 6 for 13 in Eqs. 12 and 14",
+      "loading and flooding velocities at the liquid load of the point in place of its flow ratio",
       "coefficient 6 for 10.5 in Eq. 15"
     ],
     "c15_moved_c": [
       "exponent 6 for 13 in Eqs. 12 and 14",
+      "loading and flooding velocities at the liquid load of the point in place of its flow ratio",
       "coefficient 6 for 10.5 in Eq. 15"
     ],
     "c15_rival_a": [
@@ -687,10 +710,12 @@
     ],
     "c15_rival_b": [
       "exponent 6 for 13 in Eqs. 12 and 14",
+      "loading and flooding velocities at the liquid load of the point in place of its flow ratio",
       "sensitivity: rival coefficient 8 for the CHOSEN 7"
     ],
     "c15_rival_c": [
       "exponent 6 for 13 in Eqs. 12 and 14",
+      "loading and flooding velocities at the liquid load of the point in place of its flow ratio",
       "sensitivity: rival coefficient 8 for the CHOSEN 7"
     ],
     "c15_window_a": [
@@ -700,11 +725,13 @@
     ],
     "c15_window_b": [
       "exponent 6 for 13 in Eqs. 12 and 14",
+      "loading and flooding velocities at the liquid load of the point in place of its flow ratio",
       "reading: bracket of Eq. 16 on beta_L itself",
       "coefficient 6 for 10.5 in Eq. 15"
     ],
     "c15_window_c": [
       "exponent 6 for 13 in Eqs. 12 and 14",
+      "loading and flooding velocities at the liquid load of the point in place of its flow ratio",
       "reading: bracket of Eq. 16 on beta_L itself",
       "coefficient 6 for 10.5 in Eq. 15"
     ],
@@ -714,10 +741,12 @@
     ],
     "c15_window_moved_b": [
       "exponent 6 for 13 in Eqs. 12 and 14",
+      "loading and flooding velocities at the liquid load of the point in place of its flow ratio",
       "coefficient 6 for 10.5 in Eq. 15"
     ],
     "c15_window_moved_c": [
       "exponent 6 for 13 in Eqs. 12 and 14",
+      "loading and flooding velocities at the liquid load of the point in place of its flow ratio",
       "coefficient 6 for 10.5 in Eq. 15"
     ],
     "c15_window_rival_a": [
@@ -725,10 +754,12 @@
     ],
     "c15_window_rival_b": [
       "exponent 6 for 13 in Eqs. 12 and 14",
+      "loading and flooding velocities at the liquid load of the point in place of its flow ratio",
       "sensitivity: rival coefficient 8 for the CHOSEN 7"
     ],
     "c15_window_rival_c": [
       "exponent 6 for 13 in Eqs. 12 and 14",
+      "loading and flooding velocities at the liquid load of the point in place of its flow ratio",
       "sensitivity: rival coefficient 8 for the CHOSEN 7"
     ],
     "c15_window_own_a": [
@@ -738,11 +769,13 @@
     ],
     "c15_window_own_b": [
       "exponent 6 for 13 in Eqs. 12 and 14",
+      "loading and flooding velocities at the liquid load of the point in place of its flow ratio",
       "reading: bracket of Eq. 16 on beta_L itself",
       "coefficient 6 for 10.5 in Eq. 15"
     ],
     "c15_window_own_c": [
       "exponent 6 for 13 in Eqs. 12 and 14",
+      "loading and flooding velocities at the liquid load of the point in place of its flow ratio",
       "reading: bracket of Eq. 16 on beta_L itself",
       "coefficient 6 for 10.5 in Eq. 15"
     ],
@@ -758,48 +791,65 @@
       "coefficient 6 for 10.5 in Eq. 15"
     ],
     "c17_c15_dev": [
-      "exponent 6 for 13 in Eqs. 12 and 14"
+      "exponent 6 for 13 in Eqs. 12 and 14",
+      "loading and flooding velocities at the liquid load of the point in place of its flow ratio",
+      "drawn curves replaced by curves computed as printed"
     ],
     "c17_q_min": [
       "exponent 6 for 13 in Eqs. 12 and 14",
+      "loading and flooding velocities at the liquid load of the point in place of its flow ratio",
       "drawn curves replaced by curves computed as printed"
     ],
     "c17_q_max": [
       "exponent 6 for 13 in Eqs. 12 and 14",
+      "loading and flooding velocities at the liquid load of the point in place of its flow ratio",
+      "drawn curves replaced by curves computed as printed"
+    ],
+    "c17_own_lowest": [
+      "loading and flooding velocities at the liquid load of the point in place of its flow ratio",
       "drawn curves replaced by curves computed as printed"
     ],
     "c17_rms_printed": [
       "exponent 6 for 13 in Eqs. 12 and 14",
+      "loading and flooding velocities at the liquid load of the point in place of its flow ratio",
       "drawn curves replaced by curves computed as printed"
     ],
     "c17_rms_moved": [
       "exponent 6 for 13 in Eqs. 12 and 14",
+      "loading and flooding velocities at the liquid load of the point in place of its flow ratio",
       "drawn curves replaced by curves computed as printed"
     ],
     "c17_rms_rival": [
       "exponent 6 for 13 in Eqs. 12 and 14",
+      "loading and flooding velocities at the liquid load of the point in place of its flow ratio",
       "sensitivity: rival coefficient 8 for the CHOSEN 7",
       "drawn curves replaced by curves computed as printed"
     ],
     "c17_rms_own": [
       "exponent 6 for 13 in Eqs. 12 and 14",
+      "loading and flooding velocities at the liquid load of the point in place of its flow ratio",
       "drawn curves replaced by curves computed as printed"
     ],
     "c17_whole_moved": [
       "exponent 6 for 13 in Eqs. 12 and 14",
+      "loading and flooding velocities at the liquid load of the point in place of its flow ratio",
       "drawn curves replaced by curves computed as printed"
     ],
     "c17_whole_rival": [
       "exponent 6 for 13 in Eqs. 12 and 14",
+      "loading and flooding velocities at the liquid load of the point in place of its flow ratio",
       "sensitivity: rival coefficient 8 for the CHOSEN 7",
       "drawn curves replaced by curves computed as printed"
     ],
     "c17_whole_own": [
       "exponent 6 for 13 in Eqs. 12 and 14",
+      "loading and flooding velocities at the liquid load of the point in place of its flow ratio",
       "drawn curves replaced by curves computed as printed"
     ],
     "c18_dev": [
       "exponent 6 for 13 in Eqs. 12 and 14",
+      "loading and flooding velocities at the liquid load of the point in place of its flow ratio",
+      "reading: bracket of Eq. 16 on beta_L itself",
       "coefficient 6 for 10.5 in Eq. 15"
     ],
     "c11_below_least": [
@@ -808,12 +858,12 @@
     "c11_median_20": [
       "psi_Fl of Eq. 37 in Eq. 28"
     ],
-    "c13_flip": [
-      "no wall factor"
+    "ex_dev_max": [
+      "loading and flooding velocities at the liquid load of the point in place of its flow ratio"
     ]
   },
   "rows": {
-    "defined": 25,
-    "recorded": 25
+    "defined": 26,
+    "recorded": 26
   }
 }

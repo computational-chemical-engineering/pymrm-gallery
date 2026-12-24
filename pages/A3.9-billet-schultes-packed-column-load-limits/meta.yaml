@@ -24,12 +24,24 @@ reference:
     Read from the page images (journal page = PDF page + 497): Table 1 and Eqs. 1-16 (p. 499), Eqs. 17-27
     (p. 500), Table 2a (p. 501), Table 2b and Figs. 3 and 4 (p. 502), Table 3, Eqs. 28-40 and the two
     conditions on the film (p. 503), Eqs. 41-44 (p. 504). The DOI and the issue number are from Crossref, not
-    printed. The film balance behind Eqs. 11, 13, 31 and 36 is the page's own derivation, checked on the page.
+    printed. The film and the loading and flooding conditions behind Eqs. 11, 13, 31 and 36 are printed in Billet and Schultes (1993) and (1995), also read on page images; the algebra and the solve are the page's.
     No PDF and no page image is stored in the repository.
 
+reference_secondary:
+  - authors: ["Billet, R.", "Schultes, M."]
+    year: 1993
+    container: "Chemical Engineering & Technology 16(6) 370-375"
+    doi: "10.1002/ceat.270160603"
+    note: "Read on page images (page = PDF page + 369). Prints the film with gas shear (Eqs. 1 to 4), the loading condition (Eq. 9) and the holdup with the exponent 13 (Eq. 21)."
+  - authors: ["Billet, R.", "Schultes, M."]
+    year: 1995
+    container: "Chemical Engineering & Technology 18(6) 371-379"
+    doi: "10.1002/ceat.270180602"
+    note: "Read on page images (page = PDF page + 370). States the flooding conditions du_V/dh_L = 0 and du_L/dh_L = 0 (p. 373), prints the load equations, Eq. 31 in two forms and a worked example (pp. 378 and 379)."
+
 origin_not_consulted: >
-  The authors' earlier papers and book, references 1 to 12 of the 1999 paper, are not on disk. The page
-  makes no statement about their content, or about how the authors derived Eqs. 11, 13, 31 and 36.
+  References 1 to 12 of the 1999 paper, apart from Billet and Schultes (1993) and (1995), are not on disk. The page
+  makes no statement about their content.
 
 pymrm_min_version: "3.4.1"
 runtime_seconds: 12
@@ -49,21 +61,20 @@ validation:
 
 adds: >
   Little: pymrm solves the film balance, which has a closed form, so it verifies the load equations of
-  the paper and does not extend them. The method itself is printed algebra. The two routes to the
-  flooding velocity, the turning point behind the flooding holdup and the scores on the digitised
-  figures are the page's additions.
+  the paper and does not extend them. The method itself is printed algebra. The film and the flooding
+  conditions are the authors' (1993, 1995); the page adds the solve, the test of the zero-gradient condition of
+  the 1999 paper, the check against the worked example of the 1995 paper and the scores on the digitised figures.
 
 agreement: >
-  One laminar film under gas shear returns the four load equations, with a resistance coefficient that
-  does not depend on the holdup. The flooding velocity (Eq. 36) follows from the condition the paper
-  names, zero velocity gradient at the packing, if the gas pressure gradient also acts on the film, and
-  from the turning point of the film with shear alone, the largest gas velocity at which the film still
-  carries the liquid load down (at a resistance coefficient that does not depend on the holdup). Of these
-  two conditions only the turning point gives the flooding holdup (Eq. 13). The paper prints no
-  derivation, so the page does not say which route the authors took. The method run from the printed
-  constants is scored on the digitised markers of Fig. 4 and on the flood ends and calculated curves of
-  Fig. 3. In the scored windows of Fig. 3, the printed Eqs. 6 and 14 to 16 give higher peaks than the drawn curves; three readings come
-  closer, and which formula was meant stays open. The values are printed on the page and checked by CI.
+  One laminar film under gas shear returns the four load equations, with a resistance coefficient that does
+  not depend on the holdup. Flooding is the turning point of the film, which the authors' 1995 paper states as
+  the flooding condition. The zero-gradient condition that the 1999 paper names gives the flooding velocity
+  (Eq. 36) only if the gas pressure gradient also acts on the film, and never the flooding holdup (Eq. 13). The
+  method run from the printed constants, with the load limits at the flow ratio of each operating point, is
+  scored on the digitised markers of Fig. 4 and on the flood ends and calculated curves of Fig. 3. In the scored
+  windows of Fig. 3, the printed Eqs. 6 and 14 to 16 give higher peaks than the drawn curves; three readings come
+  closer, and the holdup of Eq. 12 in Eq. 16, which the worked example of the 1995 paper uses, comes closest. The
+  paper does not confirm that it drew Fig. 3 so. The values are printed on the page and checked by CI.
 
 caveats: >
   The numerical fluid-property inputs for Figs. 3 and 4 are CHOSEN, as are the thresholds, which were set after a planning

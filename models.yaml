@@ -2668,10 +2668,10 @@ models:
     description: >
       Loading, flooding, holdup, pressure drop and mass transfer of dumped and arranged packings from closed
       equations and six packing-specific constant columns in Table 2. A film balance solved with pymrm returns the loading and
-      flooding equations: the flooding velocity follows from the film's turning point and, if the gas
-      pressure gradient also acts on the film, from the condition the paper names; the flooding holdup
-      follows from the turning point. The paper prints no derivation, and the page does not say which
-      route the authors took.
+      flooding equations: the flooding velocity and holdup follow from the film's turning point, the flooding condition of
+      the authors' 1995 paper, while the zero-gradient condition of the 1999 paper gives the velocity only if the gas
+      pressure gradient also acts on the film. The film and its conditions are in the authors' 1993 and 1995 papers; the page
+      solves the film, tests the condition of the 1999 paper and scores the method on the paper's own figures.
     section: A
     status: published
     page: pages/A3.9-billet-schultes-packed-column-load-limits/
@@ -2685,6 +2685,17 @@ models:
       year: 1999
       container: "Chemical Engineering Research and Design (Trans. IChemE Part A) 77(6) 498-504"
       doi: 10.1205/026387699526520
+    reference_secondary:
+      - authors: ["Billet, R.", "Schultes, M."]
+        year: 1993
+        container: "Chemical Engineering & Technology 16(6) 370-375"
+        doi: 10.1002/ceat.270160603
+        note: "Read on page images. Prints the film with gas shear, the loading condition and the holdup with the exponent 13."
+      - authors: ["Billet, R.", "Schultes, M."]
+        year: 1995
+        container: "Chemical Engineering & Technology 18(6) 371-379"
+        doi: 10.1002/ceat.270180602
+        note: "Read on page images. States the flooding conditions du_V/dh_L = 0 and du_L/dh_L = 0 and prints a worked example."
     data: {tier: 4, method: digitised}
     related: [A3.8, A1.1, G1.3, D2.4, A3.10]
 

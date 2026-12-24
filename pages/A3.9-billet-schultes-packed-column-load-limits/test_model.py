@@ -43,3 +43,10 @@ def test_stored_claim():
     col = M.Column(_ring(), M.C0.aw)
     jump = abs(col.k_S(0.4, True) / col.k_S(0.4, False) - 1)
     assert abs(jump / load_claims(PAGE)["c7_jump"] - 1) < 1e-6
+
+
+def test_worked_example():
+    """The appendix example of the 1995 paper: six printed values within 0.2 % with the references at its flow ratio."""
+    ex = M.worked_example(M.C0)
+    assert ex["ex_dev_max"] < 2e-3
+    assert abs(ex["ex_u_V_S_psi"] / M.EXAMPLE_PRINTED["u_V_S"] - 1) < 2e-4
