@@ -26,7 +26,7 @@
 #
 # **Catalog ID:** `C2.14` · **Structures:** `S2`, `S7`, `S11` · **Tier:** T1
 #
-# **Coked methanol-to-olefins catalyst turns a larger share of the methanol into ethene, so Bos, Tromp and Akse (1995) proposed to pass the catalyst of a fluidised bed through two mixed stages in series. Their formula gives the whole bed the coke of the catalyst that leaves the second stage; at a residence time of 30 min that catalyst would carry away more than twice the coke that the gas lays down. With a coke balance that closes, two equal stages raise the ethene selectivity over that of one stage with the same residence time by 0.9 percentage point if the methanol meets the older catalyst first (the formula gives 6.0), and lower it if the gas is split or meets the fresh catalyst first. At equal mean coke in the bed, the basis the paper names for its Fig. 8, the first of these gas paths gains about 2 points. All of this is calculated with the paper's rate constants at 99 % methanol conversion; no staged bed was measured.**
+# **Coked methanol-to-olefins catalyst turns a larger share of the methanol into ethene, so Bos, Tromp and Akse (1995) proposed to pass the catalyst of a fluidised bed through two mixed stages in series. Their formula gives the whole bed the coke of the catalyst that leaves the second stage; at a residence time of 30 min that catalyst would carry away more than twice the coke that the gas lays down. With a coke balance that closes, two equal stages raise the ethene selectivity over that of one stage with the same residence time by 0.9 percentage point if the methanol meets the older catalyst first (the formula gives 6.0), and lower it if the gas is split or meets the fresh catalyst first. At equal mean coke in the bed, the basis the paper names for its Fig. 8, the first of these gas paths gains about 2 points; the split gas gains there too, but needs more catalyst than one stage. All of this is calculated with the paper's rate constants at 99 % methanol conversion; no staged bed was measured.**
 
 # %%
 # Bootstrap: the pymrm this page was checked with, and the gallery files it was
@@ -97,7 +97,7 @@ def table(head, rows):
 #
 # Methanol turns into ethene, propene and butenes over the zeolite-like catalyst SAPO-34. Coke fills the
 # catalyst within minutes. It slows every reaction, but the three that make ethene least (Table 2), so old catalyst
-# makes the most ethene. In a fluidised bed with circulation to a regenerator the catalyst has a spread of ages, and
+# turns the largest share of the methanol into ethene. In a fluidised bed with circulation to a regenerator the catalyst has a spread of ages, and
 # the selectivity is an average over that spread.
 #
 # Bos, Tromp and Akse fitted twelve rate constants to pulse experiments and used them to choose a reactor. For
@@ -186,10 +186,12 @@ print(f"\ninlet methanol pressure P* = {C0.p_in} bar, conversion {C0.conv:.0%}, 
 
 # %% [markdown]
 # - **Taken from the paper:** Table 2 at 450 °C; 99 % methanol conversion; a total pressure of 1.7 bar (p. 3812);
-#   isothermal operation; gas in plug flow; fresh catalyst without coke.
+#   isothermal operation; gas in plug flow; two equal mixed stages (Eq. 38 has one residence time per stage); fresh catalyst without coke.
+#   The paper dilutes the catalyst fourfold with binder in its reactors (p. 3811); the page counts pure catalyst, so an absolute mass of
+#   solids is four times larger. Selectivities, coke contents and ratios do not change.
 # - **Inferred:** pure methanol feed, so $P^* = 1.7$ bar for the beds. The paper does not print $P^*$ for them. With 1.7 bar the model meets the printed sentence
 #   on the one-stage bed (R2); with 1.4 bar it does not.
-# - **CHOSEN by the page:** the three gas paths, two equal stages, coke from propene in the coke history of the closed bed,
+# - **CHOSEN by the page:** the three gas paths, coke from propene in the coke history of the closed bed,
 #   and every threshold in the claims table.
 # - **Total residence time.** All residence times are totals over the stages; per stage it is half.
 # - **Points.** Selectivity is a percentage of the converted CH2, coke included, except for Table 1, which leaves coke out.
@@ -425,21 +427,21 @@ table(["methanol conversion, 30 min, older catalyst first", *[f"{100 * z:g} %" f
       [["gain at equal time, points", *[f"{x[0]:+.2f}" for x in _r.values()]], ["gain at equal mean coke, points", *[f"{x[1]:+.2f}" for x in _r.values()]]])
 _z = B["zero_conversion"]
 table(["total residence time, min", *[f"{t:g}" for t in T]], [["conversion where the gain at equal time vanishes, %", *[f"{100 * _z[t][0]:.1f}" for t in M.TIMES]]])
-say("""At equal residence time the closed bed gains <<a:.2f>> to <<b:.2f>> points over the four sets, at most <<c:.0%>> of what the formula gives with the same
+say("""At equal residence times of 5, 30 and 60 min the closed bed gains <<a:.2f>> to <<b:.2f>> points over the four sets, at most <<c:.0%>> of what the formula gives with the same
 constants. At equal mean coke the shortfall against Eq. 38 is not robust: with the ceiling at 60 min the closed bed gains more than the formula. The set with a
 ceiling gains <<l:.1f>> to <<u:.1f>> points at equal mean coke at 30 and 60 min.
 
 The rate constant of coking from methanol, $k_{70}$, is printed as 30 with a standard deviation of 42 (Table 2). With 30 plus 42 the closed bed with the
 older catalyst first gains <<k:.2f>> points at 30 min and equal time.
 
-The gain at equal time needs a high conversion. It vanishes at <<z:.1f>> % for 30 min and already at <<zm:.1f>> % for 1 min (one crossing between 50 and 99.99 % at each time);
-below that, staging costs ethene at equal time. At 90 % and 30 min it still gives <<q:.2f>> point at equal mean coke. The formula shows no such reversal at 90 %
+The gain of two equal stages at equal time needs a high conversion. It vanishes at <<z:.1f>> % for 30 min and already at <<zm:.1f>> % for 1 min (one crossing between 50 and 99.99 % at each time);
+below that, two equal stages cost ethene at equal time. At 90 % and 30 min it still gives <<q:.2f>> point at equal mean coke. The formula shows no such reversal at 90 %
 (<<h:.1f>> points at equal time). With $P^*$ = 0.6 bar the gain at 30 min is <<p:.2f>> points instead of <<g:.2f>>.""",
     a=B["c22_min"], b=B["c22_max"], c=np.ceil(100 * B["c22_ratio"]) / 100, z=100 * B["c19_conversion"], zm=100 * B["c19_highest"], q=B["r1_conv90_coke"],
     h=CV["gain_eq38_tc30_conv0.9"], p=B["r2_pressure"], g=B["c9_gain_30"], l=B["c22_cap_low"], u=B["c22_cap_high"], k=B["c22_k7_high"])
 
 # %% [markdown]
-# ### R7. Why: the order of contact, not the lack of young catalyst
+# ### R7. Why the bed with the older catalyst first gains: the order of contact, not the lack of young catalyst
 
 # %%
 _c = np.linspace(0, 25, 300)
@@ -460,15 +462,15 @@ ax.legend()
 plt.tight_layout()
 plt.show()
 say("""The paper explains the gain by the coke distribution: the fraction of catalyst with little coke "is much lower in the case of two stages" (p. 3815). That holds for the catalyst that
-**leaves**: <<l:.2f>> % of it has less than 5 wt% coke, against <<o:.1f>> % in one stage. It does not hold for the catalyst in the closed bed that gains, at 30 min.
+**leaves**: <<l:.2f>> % of it has less than 5 wt% coke, against <<o:.1f>> % in one stage. It does not hold for the catalyst in the closed bed with the older catalyst first, at 30 min.
 There <<b:.1f>> % has less than 5 wt%, more than in one stage of equal residence time (<<o:.1f>> %) or of equal mean coke (<<e:.1f>> %). The bed holds more young catalyst
 because stage 1 is young (<<s:.0f>> % below 5 wt%). It still makes more ethene, because the gas has lost <<m:.0f>> % of its
-methanol to the old catalyst before it reaches the young. Reversing the gas path turns the gain into a loss (R4 and R5).""",
+methanol to the old catalyst before it reaches the young. Reversing the gas path turns the gain into a loss (R4 and R5). The split bed, which gains at equal mean coke, has no order of contact; this explanation does not cover it.""",
     l=100 * B["c21_leaving"], o=100 * B["c21_one"], b=100 * B["c21_bed"], e=100 * B["c21_one_coke"], s=100 * B["young"]["stage"][0], m=100 * (1 - _b["between"]))
 
 # %% [markdown]
 # **Fair to the paper.** The paper names both bases of comparison, "the same total solids residence time or, more conveniently, at the same
-# average coke content" (p. 3815), and draws the second. Its aim, little contact between fresh catalyst and methanol feed, is met by the gas path that gains. Its conclusion that
+# average coke content" (p. 3815), and draws the second. Its aim, little contact between fresh catalyst and methanol feed, is met by the path with the older catalyst first. Its conclusion that
 # staging helps stands at equal mean coke unless the gas meets the fresh catalyst first, and at equal residence time only for the
 # older catalyst first, at 99 % conversion. What changes is the size, and at equal time the condition on the gas path.
 #
