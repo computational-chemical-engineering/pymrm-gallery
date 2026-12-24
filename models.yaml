@@ -5201,6 +5201,43 @@ models:
           Not on disk, not read. Origin of the glucose constants; the page takes its glucose kinetic parameters from Table 2 of the 2007 paper as printed.
     data: {tier: 2, method: table, status: complete}
     related: [B3.9, C1.5, C2.11, C2.7, C2.8, C2.13]
+
+  - id: C2.30
+    slug: ammonia-decomposition-plug-flow
+    title: "Ammonia cracking in a plug-flow reactor: what the gas expansion does to a fitted rate constant"
+    description: >
+      First-order ammonia decomposition in an isothermal plug-flow reactor whose gas expands. Refits the 16 high
+      conversions of Chellappa, Fischer and Thomson (2002) with and without the expansion and shows what the choice
+      does to the rate constant and the catalyst mass; a second section puts the Temkin-Pyzhev law of Di Carlo,
+      Vecchione and Del Prete (2014) in the same reactor.
+    section: C
+    status: planned
+    page: pages/C2.30-ammonia-decomposition-plug-flow/
+    tier: T1
+    priority: P1
+    structures: [S2]
+    phases: [gas-solid]
+    reference:
+      authors: ["Chellappa, A. S.", "Fischer, C. M.", "Thomson, W. J."]
+      year: 2002
+      container: "Applied Catalysis A: General 227, 231-240"
+      doi: 10.1016/s0926-860x(01)00941-3
+    reference_secondary:
+      authors: ["Di Carlo, A.", "Vecchione, L.", "Del Prete, Z."]
+      year: 2014
+      container: "International Journal of Hydrogen Energy 39, 808-814"
+      doi: 10.1016/j.ijhydene.2013.10.110
+    predicts: [ammonia conversion against space time with gas expansion, equilibrium conversion of ammonia]
+    pymrm_api: [construct_div, construct_convflux_upwind, NumJac, newton, checks.observed_orders]
+    data: {tier: 2, method: table, status: complete, note: "Table 3 as printed; Figs. 1-4 of the 2002 paper and Figs. 2-5 of the 2014 paper digitised (the 2014 points at 400 C and the points of its parity plot Fig. 5)"}
+    note: >
+      Read from the page images. The pressure of each run (2002) and the unit of the partial pressures (2014) are not printed.
+      The 2014 paper prints the pre-exponential factor
+      as 1.5e-9 mol m-3 s-1 in four places; read as 1.5e9 kmol m-3 s-1 with pressures in Pa it gives 87.8 % at 400 C, 10 bar and
+      2400 1/h, where the model point of its Fig. 5 stands at 86.7 % (DIGITISED); the condition of the second model point off equilibrium is not
+      printed, and the three supplier points cannot be tested.
+    related: [C2.3, C2.19, C2.26, J4.6]
+
   - id: D1.1
     slug: froment-fixed-bed-ladder
     title: "Five fixed-bed models on one reactor: how much each transport step shifts the feed limit"

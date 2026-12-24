@@ -1,0 +1,7 @@
+series,X_exp,X_model,X_err
+This work,0.810,0.867,0.003
+This work,0.950,0.920,0.003
+This work,0.947,0.958,0.003
+ACTA Results,0.910,0.928,0.005
+ACTA Results,0.600,0.589,0.005
+ACTA Results,0.440,0.420,0.005

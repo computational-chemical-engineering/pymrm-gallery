@@ -1,0 +1,70 @@
+# Page metadata. Validated against models.yaml by scripts/check_metadata.py.
+# models.yaml is canonical; this file must not contradict it.
+id: C2.30
+slug: ammonia-decomposition-plug-flow
+title: "Ammonia cracking in a plug-flow reactor: what the gas expansion does to a fitted rate constant"
+section: C
+status: planned
+tier: T1
+priority: P1
+structures: [S2]
+phases: [gas-solid]
+
+authors:
+  - name: "PyMRM Gallery contributors"
+    orcid: null
+
+reference:
+  authors: ["Chellappa, A. S.", "Fischer, C. M.", "Thomson, W. J."]
+  year: 2002
+  title: "Ammonia decomposition kinetics over Ni-Pt/Al2O3 for PEM fuel cell applications"
+  container: "Applied Catalysis A: General 227, 231-240"
+  doi: 10.1016/s0926-860x(01)00941-3
+  note: >
+    Read from the page images: Eqs. 12 and 13 (p. 237), Eqs. 14 and 15 and Table 3 (p. 238), Eq. 16 (p. 239), Figs. 1 to 3 (p. 236)
+    and 4 (p. 237). No PDF and no page image is stored in the repository.
+
+reference_secondary:
+  authors: ["Di Carlo, A.", "Vecchione, L.", "Del Prete, Z."]
+  year: 2014
+  title: "Ammonia decomposition over commercial Ru/Al2O3 catalyst: An experimental evaluation at different operative pressures and temperatures"
+  container: "International Journal of Hydrogen Energy 39, 808-814"
+  doi: 10.1016/j.ijhydene.2013.10.110
+  note: "Read from the page images: Figs. 2 to 4 (p. 811), Eqs. 14 to 17 (p. 812), Table 2 and Fig. 5 (p. 813)."
+
+reference_textbook:
+  authors: ["Levenspiel, O."]
+  year: 1999
+  title: "Chemical Reaction Engineering, 3rd ed."
+  container: "John Wiley and Sons, New York"
+  note: "Eq. 21 on p. 103 is the plug-flow equation with a constant expansion factor."
+
+pymrm_min_version: "3.4.1"
+runtime_seconds: 7
+datasets:
+  - chellappa2002-table3.csv
+  - chellappa2002-figs1-4.csv
+  - chellappa2002-figs2-3-rest.csv
+  - dicarlo2014-figs2-4-400C.csv
+  - dicarlo2014-fig5.csv
+  - check_values.csv
+
+validation:
+  - "every row of the check table (numpy and scipy, not the page's code) agrees within its rtol before the first result"
+  - "the closed form with expansion against an adaptive integration, pure and diluted feed"
+  - "the finite-volume bed against the closed form and the quadrature, with orders of convergence by both definitions"
+  - "nitrogen and hydrogen balances of the bed (an identity)"
+  - "each claim has a break row that fails it"
+
+adds: >
+  Little: the first-order reactor is a closed form from a textbook and the Temkin-Pyzhev reactor a quadrature. pymrm solves the same reactor as
+  finite volumes for three molar flows and agrees with both.
+
+agreement: >
+  The paper's own plain equation returns its calculated Table 3 within the printed rounding. Refits with and without the gas expansion describe the 16 measured
+  conversions equally well, with rate constants a factor 1.59 <!-- claim: k_ratio --> apart for a first-order rate at an assumed 1 bar. The 2014 pre-exponential factor cannot be used as printed; read in kilomoles and pascal
+  it comes close to the paper's own model point for the run at 10 bar, which is a possibility and not a correction; the condition of the second model point is not printed.
+
+caveats: >
+  The pressure of each run of the 2002 paper is not printed (only the range 0.96 to 2.0 bar) and 1 bar is assumed in the fits. The results at low conversion rest on digitised
+  figures and hold for a first-order rate at one pressure common to all runs. The unit of the partial pressures in the 2014 paper is not printed.
