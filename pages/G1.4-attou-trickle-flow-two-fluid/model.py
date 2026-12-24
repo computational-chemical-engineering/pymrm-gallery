@@ -321,9 +321,9 @@ def gradient_star(alpha, c, cl=Closure()):
 def fold(cond_at_Re, cl=Closure(), Re_lo=1.0, Re_hi=300.0):
     """Fold of the trickle branch at j_G = 0.
 
-    The fold exists only at ``j_G`` = 0 exactly: with a gas flow the closure has one root at every ``Re_L`` tried
-    (6 MPa, ``j_G`` 0.001 and 0.01 m/s, ``Re_L`` 5 to 70). A fold outside ``(Re_lo, Re_hi)`` is not found and the
-    call raises, so widen the range for a liquid or particle whose fold lies below 1 or above 300.
+    Call it with ``j_G`` = 0 only; it raises for a gas flow. A small gas flow does not remove the fold (water and
+    nitrogen, 0.3 and 6 MPa: three roots remain at ``j_G`` 1e-4 m/s, one root at 0.001 and 0.01 m/s for ``Re_L`` 5 to 70).
+    A fold outside ``(Re_lo, Re_hi)`` is not found and the call raises, so widen the range for a liquid or particle whose fold lies below 1 or above 300.
 
     ``F`` tends to ``+inf`` at both ends of ``(0, 1)`` under readings c and d, so it has two roots or none;
     they merge where the minimum of ``F`` is zero. The minimum is the root of ``dF/dalpha`` on

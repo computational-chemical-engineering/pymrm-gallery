@@ -7075,7 +7075,7 @@ models:
       fraction and pressure gradient with no adjustable constant. The page
       reproduces the model curves of Figs 4, 5 and 9 on the stated windows with
       borrowed properties, infers the unprinted static saturation, finds that
-      reading c fits the 6 MPa water curve of Fig. 3 above the split but not the
+      the printed equation with the gas-liquid drag active fits the 6 MPa water curve of Fig. 3 above the split but not the
       0.3 MPa one (N2 chosen for both),
       locates that branch's fold, re-solves without the gas-liquid drag,
       and integrates the axial gas expansion as one monolithic system.

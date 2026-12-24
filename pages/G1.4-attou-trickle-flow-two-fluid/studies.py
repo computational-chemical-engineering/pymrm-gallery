@@ -64,6 +64,8 @@ class Config:
     id_ergun_scale : float
         Identity checks only: Eq. 10's ``A`` and ``B`` (the closed form of reading a and the limit of Eq. 12c)
         times ``1 + id_ergun_scale``.
+    probe_jG : float
+        Gas flux (m/s) of the small-gas-flow probe of the fold (Reuse).
     mu_probe : float
         Fig. 3 only: the water viscosity (Pa s) of the probe that rescores the split of reading c with N2 (Table 2
         prints 1.0 mPa s, so 1.01 mPa s lies within its last printed digit).
@@ -89,6 +91,7 @@ class Config:
     radau_H: float = 1.0
     id_ergun_scale: float = 0.0
     mu_probe: float = 1.01e-3
+    probe_jG: float = 1e-4
 
 
 C0 = Config()
@@ -427,6 +430,28 @@ def inertia(tab, cfg):
         L.append(M.relaxation_length(a, c, cl, gamma_L=cfg.gamma_L, gamma_G=cfg.gamma_G, p=P6)[0])
     L = np.concatenate(L)
     return {"c11_Lmin": float(L.min()), "c11_Lmax": float(L.max()), "c11_ratio": float(L.max() / bed.d_p)}
+
+
+# ---- Reuse: a small gas flow and the fold ---------------------------------------------------------------------
+def small_gas(tab, cfg):
+    """Roots of the stagnant-gas closure with a small gas flow (water and N2, 0.3 and 6 MPa).
+
+    Returns the number of roots at ``Re_L`` 40 and 45 (below the fold of ``j_G`` = 0 at both pressures) and the
+    saturation ``1 - alpha`` that ``solve_sweep`` returns at ``Re_L`` 55 (past it), with ``j_G = cfg.probe_jG``.
+    """
+    gases, liq, v = fluids(tab)
+    bed, W = wammes_bed(cfg), liq["water"]
+    cl = closure(cfg, p_rho=M.gas_density(1e5, gases["N2"], cfg.T))
+    out = {}
+    for tag, p in (("6", P6), ("03", P03)):
+        Re = np.array([40.0, 45.0, 55.0])
+        c = cond(cfg, cfg.probe_jG, Re * W.mu / (W.rho * bed.d_p), p, gases["N2"], W, bed)
+        sw = M.solve_sweep(c, cl, second_route=False)
+        out[f"sg_roots_{tag}"] = sw["n_roots"][:2].astype(int)
+        out[f"sg_flood_{tag}"] = float(1 - sw["alpha"][2])
+    return {"c15_roots_min": int(min(out["sg_roots_6"].min(), out["sg_roots_03"].min())),
+            "c15_flood_min": min(out["sg_flood_6"], out["sg_flood_03"]),
+            "_detail": out}
 
 
 # ---- R6: axial profile ------------------------------------------------------------------------------------
