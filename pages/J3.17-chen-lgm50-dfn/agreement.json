@@ -346,13 +346,27 @@
       "rtol": 0.005,
       "unit": "s"
     },
+    "n8_tdep_app_lin_min": {
+      "kind": "value",
+      "value": 18.772018144970577,
+      "rtol": 0.005,
+      "unit": "min",
+      "note": "the apparent coefficient alone, continued linearly outside 0.2 to 2.0 mol/dm3"
+    },
+    "n9_tdep_pair_lin_min": {
+      "kind": "value",
+      "value": 22.0062415887845,
+      "rtol": 0.005,
+      "unit": "min",
+      "note": "the pair, the coefficient continued linearly outside 0.2 to 2.0 mol/dm3"
+    },
     "n3_tdep_min_min": {
       "kind": "bound",
-      "value": 22.277333828808256,
+      "value": 22.0062415887845,
       "min": 20.0,
       "basis": "chosen",
       "unit": "min",
-      "note": "'more than 20 minutes' in both variants with the apparent diffusivity"
+      "note": "'more than 20 minutes' for the pair, the smaller of the two treatments outside 0.2 to 2.0 mol/dm3 (end values, linear)"
     },
     "n7_app_over_dtilde_1M": {
       "kind": "value",
@@ -806,7 +820,7 @@
     "n2_tdep_app_troom": [
       "eq. 23 values at the readings in place of the apparent diffusivity",
       "apparent diffusivity read 10 % low",
-      "t+ of Chen et al. kept in the variant with the transport number with respect to the room"
+      "t+ of Chen et al. kept in the pair (apparent diffusivity, transport number with respect to the room)"
     ],
     "n3_tdep_min_min": [
       "eq. 23 values at the readings in place of the apparent diffusivity",
@@ -815,6 +829,13 @@
     "n7_app_over_dtilde_1M": [
       "eq. 23 values at the readings in place of the apparent diffusivity",
       "apparent diffusivity read 10 % low"
+    ],
+    "n8_tdep_app_lin_min": [
+      "apparent diffusivity read 10 % low"
+    ],
+    "n9_tdep_pair_lin_min": [
+      "apparent diffusivity read 10 % low",
+      "t+ of Chen et al. kept in the pair (apparent diffusivity, transport number with respect to the room)"
     ],
     "n5_ratio_1C_app": [
       "D_s,n x 10 in the 1C ranking with the apparent diffusivity"

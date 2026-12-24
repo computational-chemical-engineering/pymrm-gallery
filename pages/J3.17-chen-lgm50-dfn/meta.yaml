@@ -59,7 +59,7 @@ origin_not_consulted:
 
 pymrm_min_version: "3.4.0"
 modules: [closed_form.py, studies.py]
-runtime_seconds: 290
+runtime_seconds: 314
 datasets:
   - chen-2020-table6.csv
   - chen-2020-table7.csv
@@ -85,12 +85,13 @@ agreement: >
   Not compared with measurements: the discharges are printed only as a figure (Fig. 17). Under the page's readings, the Table VII
   Bruggeman exponents with the rest of the set tuned bring the minimum electrolyte concentration to the chosen depletion threshold at
   266.7 <!-- claim: k5_tdep_VIIb --> s at 1C with the electrolyte diffusivity of Chen et al.'s eq. 23 as the coefficient of Fick's law (Nyman et al. define it for the
-  thermodynamic driving force), and after 1337 <!-- claim: n1_tdep_app --> s, more than 20 <!-- claim: n3_tdep_min_min --> minutes, with the apparent diffusion
-  coefficient that Nyman et al. measured (read from their Fig. 12); and discharge capacity is more sensitive to the negative diffusivity than to the positive
+  thermodynamic driving force; the paper states that it assumes an ideal electrolyte), and after 1627 <!-- claim: n2_tdep_app_troom --> s, more than 20 <!-- claim: n3_tdep_min_min --> minutes,
+  with the apparent diffusion coefficient and the transport number with respect to the room that Nyman et al. measured (read from their Figs. 12 and 11; 1337 <!-- claim: n1_tdep_app --> s
+  with the coefficient alone); and discharge capacity is more sensitive to the negative diffusivity than to the positive
   diffusivity at all three tested rates.
 
 caveats: >
   Isothermal DFN with the printed OCP fits (the paper's simulations interpolate the measured OCV data, which the article does not print but says are available in the PyBaMM package; not used here); the depletion times use
-  both electrolyte diffusivities outside the range of the readings (Nyman et al.: \"valid between 0.2 and 2.0 mol/dm3\"); the factor 2 in Butler-Volmer, the depletion
+  both electrolyte diffusivities outside the range of the readings (Nyman et al. print "valid between 0.2 and 2.0 mol/dm3"); the depletion runs leave it on both sides; the factor 2 in Butler-Volmer, the depletion
   level, the reading of "a few minutes" and "noticeable", and F and R are page choices (CHOSEN). The sensitivities use one-at-a-time steps of
   ±0.1 in ln p on one grid.

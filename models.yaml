@@ -9410,7 +9410,7 @@ models:
       to 1 % of its initial value within five minutes at 1C with the electrolyte diffusivity of eq. 23 as the
       coefficient of Fick's law, which supports one of the paper's reasons for replacing them; but Nyman et al.
       (2008) define that polynomial for the thermodynamic driving force, and with their apparent diffusion coefficient
-      the time is more than 20 minutes. The negative-electrode diffusivity is the more sensitive one at all three
+      and transport number with respect to the room the time is more than 20 <!-- claim: n3_tdep_min_min --> minutes. The negative-electrode diffusivity is the more sensitive one at all three
       rates, also at 1C with the apparent electrolyte diffusivity. The tuned
       stoichiometric capacity window is close to the rated capacity, and in the model the per-rate diffusivity
       changes the fully relaxed voltage only through the discharged charge.

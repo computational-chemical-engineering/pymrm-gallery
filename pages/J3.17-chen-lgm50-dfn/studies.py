@@ -183,20 +183,21 @@ def lowrate(P, crates=(0.05, 0.025, 0.0125), f=2, ocv_offset=0.0, run_as=None):
     return {"gaps": gaps, "orders": orders, "limit": g_lim, "Q_cut": qcut}
 
 
-def with_electrolyte(P, c_dm3, d, scale=1.0, tplus=None):
+def with_electrolyte(P, c_dm3, d, scale=1.0, tplus=None, tail="end"):
     """``P`` with ``d_e`` through the measured points (``c_dm3`` in mol/dm3, ``d`` in m2/s,
-    readings times ``scale``) and, when given, the transport number ``tplus``."""
-    Q = dict(P, d_e=cf.tabulated_de(c_dm3, d, scale))
+    readings times ``scale``, continued outside their range as ``tail``) and, when given,
+    the transport number ``tplus``."""
+    Q = dict(P, d_e=cf.tabulated_de(c_dm3, d, scale, tail))
     if tplus is not None:
         Q["tplus"] = tplus
     return Q
 
 
-def apparent_depletion(P, c_dm3, d, scale=1.0, tplus=None, fs=(2, 4), dt=10.0, ce_floor=10.0, keep_f=None):
+def apparent_depletion(P, c_dm3, d, scale=1.0, tplus=None, fs=(2, 4), dt=10.0, ce_floor=10.0, keep_f=None, tail="end"):
     """Depletion time at 1C of ``P`` with the electrolyte diffusivity taken through the
     points ``d`` (and the transport number ``tplus``, when given): the event ladder
     on the grids ``fs`` and its Richardson value, at the step ``dt``."""
-    return event_ladder(with_electrolyte(P, c_dm3, d, scale, tplus), 1.0, fs=fs, dt=dt, ce_floor=ce_floor, keep_f=keep_f)
+    return event_ladder(with_electrolyte(P, c_dm3, d, scale, tplus, tail), 1.0, fs=fs, dt=dt, ce_floor=ce_floor, keep_f=keep_f)
 
 
 def apparent_ratio(P, c_dm3, d, scale=1.0, c=1000.0):

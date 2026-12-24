@@ -17,7 +17,7 @@
 # %% [markdown]
 # ---
 # title: "DFN with a measured parameter set, LG M50 (Chen et al.): what the tuned parameters do"
-# description: "Solves the Doyle-Fuller-Newman model of Chen et al. (2020) for the LG M50 cell from its printed numbers: with the measured Bruggeman exponents put back the electrolyte is nearly depleted within five minutes at 1C with the electrolyte diffusivity as printed, but only after more than twenty minutes with the apparent diffusivity that its source (Nyman et al.) measured, and the negative-electrode diffusivity weighs more than the positive one at C/2, 1C and 1.5C."
+# description: "Solves the Doyle-Fuller-Newman model of Chen et al. (2020) for the LG M50 cell from its printed numbers: with the measured Bruggeman exponents put back the electrolyte is nearly depleted within five minutes at 1C, but only after more than twenty minutes with the diffusivity and transport number that its source (Nyman et al.) gives for a concentration gradient, and the negative-electrode diffusivity weighs more than the positive one at C/2, 1C and 1.5C."
 # categories: [sec:J, struct:S8, struct:S10, struct:S3, tier:T1, data:tier2]
 # date: 2026-12-16
 # ---
@@ -27,18 +27,19 @@
 # **Catalog ID:** `J3.17` · **Structures:** `S8`, `S10`, `S3` · **Tier:** T1
 #
 # Chen et al. (2020) measured most of the parameters of a commercial lithium-ion cell (LG M50, 5 Ah) and then changed
-# eight of them, so that their battery model would follow measured discharges better. This page solves that model
+# eight of them, so that their battery model would follow measured discharges better; this page solves that model
 # (Doyle-Fuller-Newman, DFN: lithium moves through the electrolyte between the two electrodes and by diffusion inside
 # the electrode particles) from the printed numbers, to see what the changes do. **With the measured exponents for
-# transport through the pores put back and the other changes kept, the model as printed runs out of salt in the
-# electrolyte after 267 s of a discharge at 1C (5 A, about one hour), which supports the paper's reason for replacing
-# them, that the electrolyte "depletes after a few minutes"; but with the diffusion coefficient that belongs in the
-# model's salt balance it takes more than 20 minutes.** The paper takes its polynomial from Nyman et al. (2008), who
-# define it for another driving force, the thermodynamic one; the coefficient for a concentration gradient, which they
-# give too, is 2.1 times as large at 1 mol/dm³ ("runs out" means here that the smallest concentration falls to 1 % of
-# its initial value). The paper also calls lithium diffusion in the negative electrode the more sensitive one, and in
-# the model it is: the discharged capacity responds 15.6, 4.5 and 1.4 times more strongly to it than to diffusion in the
-# positive electrode at C/2, 1C and 1.5C, each with the negative diffusivity that the paper gives for that rate.
+# transport through the pores put back and the other changes kept, the smallest salt concentration in the electrolyte of
+# the model as printed falls to 1 % of its initial value after 267 s of a discharge at 1C (5 A, about one hour), which
+# supports one of the paper's reasons for replacing them, that the electrolyte "depletes after a few minutes". With the
+# diffusion coefficient and the transport number that the paper's source for the electrolyte, Nyman et al. (2008), gives
+# for a concentration gradient it takes more than 20 minutes, still long before the end of the discharge.** The paper
+# assumes an ideal electrolyte and uses the coefficient that Nyman et al. define for the thermodynamic driving force;
+# the one for a concentration gradient is 2.1 times as large at 1 mol/dm³. The paper also calls lithium diffusion in the
+# negative electrode the more sensitive one, and in the model it is: the discharged capacity responds 15.6, 4.5 and 1.4
+# times more strongly to it than to diffusion in the positive electrode at C/2, 1C and 1.5C, each with the negative
+# diffusivity that the paper gives for that rate.
 #
 # <!-- Page for the refreshed layout (docs/page-infrastructure.md): index.py is the source, index.ipynb its pair. -->
 
@@ -248,7 +249,11 @@ LEVEL = {fl: S.event_ladder(VIIb_set, 1.0, fs=(2, 4), dt=2.5, ce_floor=fl) for f
 ALONE = {k: S.event_ladder(cf.parameters(s, "tuned", **{f"b_{k}": PM[f"b_{k}"]}), 1.0, ce_floor=10.0, keep_f=2) for k in ("p", "s")}
 lap("depletion and single-exponent ladders")
 NY = {"app": S.apparent_depletion(VIIb_set, C_NY, D_APP, keep_f=2),                          # apparent diffusivity, t+ of Chen et al.
-      "app_t": S.apparent_depletion(VIIb_set, C_NY, D_APP, tplus=TP_ROOM, keep_f=2)}       # and t+ with respect to the room
+      "app_t": S.apparent_depletion(VIIb_set, C_NY, D_APP, tplus=TP_ROOM, keep_f=2),       # and t+ with respect to the room (the pair)
+      "app_lin": S.apparent_depletion(VIIb_set, C_NY, D_APP, tail="linear"),                # the same two, the diffusivity continued linearly
+      "app_t_lin": S.apparent_depletion(VIIb_set, C_NY, D_APP, tplus=TP_ROOM, tail="linear", keep_f=2)}      # outside 0.2 to 2.0 mol/dm3
+NY_LEVEL = {fl: S.apparent_depletion(VIIb_set, C_NY, D_APP, tplus=TP_ROOM, ce_floor=fl)["rich"] for fl in (100.0, 1.0)}     # the pair at the levels of LEVEL
+ce_hi = {k: float(NY[k]["run"]["model"].fields(NY[k]["run"]["y"])[0].max()) for k in ("app_t", "app_t_lin")}      # largest c_e (mol/m3) at depletion
 NY_RATIO = S.apparent_ratio(PT, C_NY, D_APP)                                                # apparent over eq. 23 at 1 mol/dm3
 NY_RANK = S.ranking_1c(PT, C_NY, D_APP, DSN["1C"])                                          # S_Dsn / S_Dsp at 1C with the apparent diffusivity
 lap("apparent electrolyte diffusivity")
@@ -429,8 +434,8 @@ of 10 give {LEVEL[100.0]['rich']:.1f} and {LEVEL[1.0]['rich']:.1f} s, respective
 {DEP['bn']['rich']:.1f} s; with $b_p$ alone or $b_s$ alone it does not deplete before 2.5 V (smallest $c_e$ at the cut-off {ALONE['p']['rich_ce']:.1f} and
 {ALONE['s']['rich_ce']:.1f} mol m⁻³). With b = 1.5 the smallest $c_e$ over the 1C discharge (all step ends, f = 2) is {b15_min:.1f} mol m⁻³. The measured
 $\\varepsilon^b$ is {eb['n']:.4f} in the negative against {eb['s']:.4f} (separator) and {eb['p']:.4f} (positive), giving the negative electrode the smallest
-electrolyte transport multiplier as the concentration near the positive collector falls to the chosen depletion threshold. Nyman et al. print their polynomials as "valid between 0.2 and 2.0 mol/dm³" (Table 3), and the depletion runs go to the chosen threshold, far below that range. These times hold for eq. 23 used as Fick's
-diffusivity; the subsection "The electrolyte diffusivity behind the depletion time" gives them with the apparent diffusivity of Nyman et al.""")
+electrolyte transport multiplier as the concentration near the positive collector falls to the chosen depletion threshold. Nyman et al. print their polynomials as "valid between 0.2 and 2.0 mol/dm³" (Table 3), and the depletion runs leave that range on both sides. These times hold for eq. 23 used as Fick's
+diffusivity; the subsection "The electrolyte diffusivity behind the depletion time" gives them with the apparent diffusivity and the transport number that Nyman et al. give for a concentration gradient.""")
 
 # %% [markdown]
 # ### R4. What the diffusivities do
@@ -454,36 +459,49 @@ $|S_b|/S_{{D_{{s,n}}}}$ = {SB['C2']:.2f}, {SB['1C']:.2f}, {SB['1p5C']:.2f} for t
 # ### The electrolyte diffusivity behind the depletion time (R3, R4)
 #
 # Eq. 23 is the polynomial that Nyman et al. print for $\tilde D$, the salt diffusion coefficient with respect to the thermodynamic driving
-# force; their Fig. 12 draws it (open squares) beside the apparent salt diffusion coefficient $D$ (filled circles), which is the coefficient
-# of the concentration gradient in their salt balance. The model of Chen et al. and this page put eq. 23 into Fick's law. The next cell runs
-# the depletion of R3 with the apparent coefficient instead, through the seven circles (monotone cubic between them, the end value beyond
-# 0.2 and 2.0 mol dm⁻³, the range of the readings and of the polynomials), once with $t^+$ of Chen et al. and once also with the transport number
-# with respect to the room that Fig. 11 gives at 1 mol dm⁻³, the one that goes with the apparent coefficient. Everything else is unchanged.
+# force; their Fig. 12 draws a line fitted to its values (open squares at each concentration) beside the apparent salt diffusion coefficient $D$
+# (filled circles), which is the coefficient of the concentration gradient in their salt balance. The paper assumes an ideal electrolyte (p. 17:
+# "we do not include the activity coefficient as we assumed an ideal electrolyte") and the model of Chen et al. and this page put eq. 23 into
+# Fick's law. The next cell runs the depletion of R3 with the apparent coefficient instead, through the seven circles (monotone cubic between
+# them). Outside 0.2 to 2.0 mol dm⁻³, the range of the readings and of the polynomials, it is held at its end values or continued linearly
+# from its last two points on each side, bounded below by a tenth of the smallest reading (CHOSEN) so that it never becomes negative; the line
+# through the last two readings reaches zero inside the range of concentrations that the runs reach (below). Each treatment is run once with $t^+$ of Chen et al. and once also with the
+# transport number with respect to the room that Fig. 11 gives at 1 mol dm⁻³, the one that goes with the apparent coefficient; the pair is the
+# main variant. Everything else is unchanged.
 # With $D$ and the transport number $t^+$ with respect to the room, the salt balance of Nyman et al. (eq. 12, with Table 1: $(1-cV_m)(1-t^+_{\rm EC-EMC})
 # = 1-t^+$) has the form of the DFN salt balance of the table above; with $\tilde D$ and $t^+_{\rm EC-EMC}$ it has that form only when the thermodynamic
-# factor, $c_{tot}/c_{solvent}$ and $1-cV_m$ are all taken as 1.
+# factor, $c_{tot}/c_{solvent}$ and $1-cV_m$ are all taken as 1. The potential equation of the model keeps a thermodynamic factor of 1 and uses the same
+# $t^+$; Nyman et al. (eq. 13) have their thermodynamic factor and the transport number with respect to the solvent there, so a voltage computed with
+# the apparent coefficient lacks part of the diffusion potential.
 
 # %%
 cc = np.linspace(0.2, 2.0, 91)
+sl = (D_APP[-1] - D_APP[-2]) / (C_NY[-1] - C_NY[-2])                      # slope of the line through the last two readings
+c_zero, c_floor = C_NY[-1] - D_APP[-1] / sl, C_NY[-1] + (0.1 * D_APP.min() - D_APP[-1]) / sl
 fig, ax = plt.subplots(1, 2, figsize=(11, 3.8))
 ax[0].plot(cc, 1e10 * M.d_e(1000 * cc, PT), label="eq. 23 (Nyman et al.: $\\tilde D$, thermodynamic driving force)")
 ax[0].plot(cc, 1e10 * cf.tabulated_de(C_NY, D_APP)(1000 * cc, PT), label="apparent, through the readings")
+ax[0].axvline(2.0, color="0.5", lw=0.8, ls=":"); ax[0].axvline(0.2, color="0.5", lw=0.8, ls=":")
 ax[0].errorbar(C_NY, 1e10 * D_APP, yerr=1e10 * ny12["reading_error_m2_s"].to_numpy(), fmt="o", color="C1", capsize=2, label="Fig. 12, filled circles")
 ax[0].set_xlabel("c (mol/dm3)"); ax[0].set_ylabel("D (1e-10 m2/s)"); ax[0].legend(fontsize=7)
-for lab, r in (("eq. 23 as printed", DEP["VIIb"]["run"]), ("apparent diffusivity", NY["app"]["run"]), ("apparent, t+ with respect to the room", NY["app_t"]["run"])):
+for lab, r in (("eq. 23 as printed", DEP["VIIb"]["run"]), ("apparent diffusivity, t+ of Chen et al.", NY["app"]["run"]),
+               ("apparent diffusivity, t+ with respect to the room", NY["app_t"]["run"]), ("the pair, continued linearly", NY["app_t_lin"]["run"])):
     ax[1].semilogy(r["t"] / 60, r["ce_min"], label=lab)
 ax[1].axhline(10, color="k", lw=0.8, ls="--"); ax[1].set_xlabel("t (min)"); ax[1].set_ylabel("min c_e (mol/m3)"); ax[1].legend(fontsize=8)
 plt.tight_layout(); plt.show()
 md(f"""At 1 mol dm⁻³ the apparent coefficient read from Fig. 12 is {1e10 * D_APP[3]:.2f}e-10 m² s⁻¹ (reading error {1e10 * ny12['reading_error_m2_s'].iloc[3]:.2f}e-10) against {1e10 * M.d_e(1000.0, PT):.2f}e-10 for eq. 23,
-a ratio of {NY_RATIO:.2f}. With the Table VII exponents and the rest tuned, depletion (10 mol m⁻³) takes {DEP['VIIb']['rich']:.0f} s with eq. 23 as printed,
-{NY['app']['rich']:.0f} s ({NY['app']['rich'] / 60:.1f} min) with the apparent coefficient and {NY['app_t']['rich']:.0f} s ({NY['app_t']['rich'] / 60:.1f} min) with
-$t^+$ = {TP_ROOM:.3f} (Fig. 11, with respect to the room, at 1 mol dm⁻³) as well (f = 2 and 4 Richardson, dt 10 s). The $t^+$ = {PT['tplus']:.4f}
-of Chen et al. is the polynomial of Nyman et al. (their Table 3, the same coefficients as eq. 25) for the transport number with respect to the solvent mixture, at 1 mol dm⁻³. At 1C the ratio $S_{{D_{{s,n}}}}/S_{{D_{{s,p}}}}$ with the apparent
-coefficient is {NY_RANK:.2f}, against {SR['1C']:.2f} with eq. 23: the negative diffusivity still weighs more.
+a ratio of {NY_RATIO:.2f}. With the Table VII exponents and the rest tuned, depletion (10 mol m⁻³) takes {DEP['VIIb']['rich']:.0f} s with eq. 23 as printed and, with the apparent coefficient
+and $t^+$ = {TP_ROOM:.3f} (Fig. 11, with respect to the room, at 1 mol dm⁻³; the pair), {NY['app_t']['rich']:.0f} s ({NY['app_t']['rich'] / 60:.1f} min) with the end values beyond 0.2 and 2.0 mol dm⁻³ and
+{NY['app_t_lin']['rich']:.0f} s ({NY['app_t_lin']['rich'] / 60:.1f} min) with the coefficient continued linearly there. With the apparent coefficient alone and the $t^+$ = {PT['tplus']:.4f} of Chen et al. the times are
+{NY['app']['rich']:.0f} s ({NY['app']['rich'] / 60:.1f} min) and {NY['app_lin']['rich']:.0f} s ({NY['app_lin']['rich'] / 60:.1f} min); the pair is the one whose coefficient and transport number belong together. The pair's depletion levels of 100 and 1 mol m⁻³
+instead of 10 give {NY_LEVEL[100.0] / 60:.1f} and {NY_LEVEL[1.0] / 60:.1f} min (end values; eq. 23 gives {LEVEL[100.0]['rich'] / 60:.1f} and {LEVEL[1.0]['rich'] / 60:.1f} min; f = 2 and 4 Richardson, dt 10 s for the variants).
+The $t^+$ of Chen et al. is the polynomial of Nyman et al. (their Table 3, the same coefficients as eq. 25) for the transport number with respect to the solvent mixture, at 1 mol dm⁻³. At 1C the ratio
+$S_{{D_{{s,n}}}}/S_{{D_{{s,p}}}}$ with the apparent coefficient is {NY_RANK:.2f}, against {SR['1C']:.2f} with eq. 23: the negative diffusivity still weighs more.
 
-The readings cover 0.2 to 2.0 mol dm⁻³ only, while the depletion runs go down to 10 mol m⁻³; both coefficients are used beyond that range (eq. 23 as a
-polynomial, the apparent one at its end value). The Fig. 12 and Fig. 11 readings carry the errors in their sidecars (the smaller ones 1 to 2 %); the break table
-reads the apparent coefficient 10 % low as a sensitivity.""")
+The readings cover 0.2 to 2.0 mol dm⁻³ only, and the runs leave that range on both sides: at depletion the concentration is below 0.2 mol dm⁻³ near the positive collector and as high as
+{ce_hi['app_t'] / 1000:.1f} mol dm⁻³ (end values; {ce_hi['app_t_lin'] / 1000:.1f} with the linear continuation) in the negative electrode. Eq. 23 is used there as a polynomial. The line through the last two readings reaches zero at {c_zero:.1f} mol dm⁻³; the lower bound of the linear
+continuation (a tenth of the smallest reading) is active above {c_floor:.1f} mol dm⁻³ and is a choice, not a measurement. The Fig. 12 and Fig. 11 readings carry the errors in their sidecars (the
+smaller ones 1 to 2 %); the break table reads the apparent coefficient 10 % low as a sensitivity.""")
 
 # %% [markdown]
 # ### The Table I form of Butler-Volmer (A2)
@@ -557,7 +575,7 @@ ROWS = ["c_max,n = 33133 and c_max,p = 63104 in the measured set", "x_n at 100 %
         "bv_factor = 1.9 in the variant", "fresh-LU route only: t+ = 0.2694", "D_s,n = 3.3e-14 at C/2 and 1.5C",
         "D_s,p x 2 in the 1C run and its rests", "x_p at 100 % SOC = 0.28 in the tuned set",
         "eq. 23 values at the readings in place of the apparent diffusivity", "apparent diffusivity read 10 % low",
-        "t+ of Chen et al. kept in the variant with the transport number with respect to the room", "D_s,n x 10 in the 1C ranking with the apparent diffusivity"]
+        "t+ of Chen et al. kept in the pair (apparent diffusivity, transport number with respect to the room)", "D_s,n x 10 in the 1C ranking with the apparent diffusivity"]
 claims.define_rows(ROWS)
 TOL_RICH = 1e-5
 
@@ -641,7 +659,9 @@ claims.bound("k5_b15_cemin", b15_min, min=100.0, basis="chosen", note="b = 1.5: 
 
 claims.value("n1_tdep_app", NY["app"]["rich"], rtol=5e-3, unit="s")
 claims.value("n2_tdep_app_troom", NY["app_t"]["rich"], rtol=5e-3, unit="s")
-claims.bound("n3_tdep_min_min", min(NY["app"]["rich"], NY["app_t"]["rich"]) / 60.0, min=20.0, basis="chosen", unit="min", note="'more than 20 minutes' in both variants with the apparent diffusivity")
+claims.value("n8_tdep_app_lin_min", NY["app_lin"]["rich"] / 60.0, rtol=5e-3, unit="min", note="the apparent coefficient alone, continued linearly outside 0.2 to 2.0 mol/dm3")
+claims.value("n9_tdep_pair_lin_min", NY["app_t_lin"]["rich"] / 60.0, rtol=5e-3, unit="min", note="the pair, the coefficient continued linearly outside 0.2 to 2.0 mol/dm3")
+claims.bound("n3_tdep_min_min", min(NY["app_t"]["rich"], NY["app_t_lin"]["rich"]) / 60.0, min=20.0, basis="chosen", unit="min", note="'more than 20 minutes' for the pair, the smaller of the two treatments outside 0.2 to 2.0 mol/dm3 (end values, linear)")
 claims.value("n7_app_over_dtilde_1M", NY_RATIO, rtol=0.03, note="apparent coefficient read from Fig. 12 over eq. 23, at 1 mol/dm3")
 
 # ---- R4
@@ -814,11 +834,14 @@ lap("break rows 31-32")
 dt33 = M.d_e(1000.0 * C_NY, PT)                                  # eq. 23 at the readings' concentrations
 b33 = [S.apparent_depletion(VIIb_set, C_NY, dt33, tplus=tp)["rich"] for tp in (None, TP_ROOM)]
 rec(R[33], "n1_tdep_app", b33[0]); rec(R[33], "n2_tdep_app_troom", b33[1])
-rec(R[33], "n3_tdep_min_min", min(b33) / 60.0); rec(R[33], "n7_app_over_dtilde_1M", S.apparent_ratio(PT, C_NY, dt33))
-b34 = [S.apparent_depletion(VIIb_set, C_NY, D_APP, scale=0.9, tplus=tp)["rich"] for tp in (None, TP_ROOM)]
-rec(R[34], "n1_tdep_app", b34[0]); rec(R[34], "n2_tdep_app_troom", b34[1])
-rec(R[34], "n3_tdep_min_min", min(b34) / 60.0); rec(R[34], "n7_app_over_dtilde_1M", S.apparent_ratio(PT, C_NY, D_APP, scale=0.9))
-rec(R[35], "n2_tdep_app_troom", S.apparent_depletion(VIIb_set, C_NY, D_APP)["rich"])
+rec(R[33], "n3_tdep_min_min", b33[1] / 60.0)
+rec(R[33], "n7_app_over_dtilde_1M", S.apparent_ratio(PT, C_NY, dt33))
+b34 = {(tp, tl): S.apparent_depletion(VIIb_set, C_NY, D_APP, scale=0.9, tplus=tp, tail=tl)["rich"] for tp in (None, TP_ROOM) for tl in ("end", "linear")}
+rec(R[34], "n1_tdep_app", b34[(None, "end")]); rec(R[34], "n2_tdep_app_troom", b34[(TP_ROOM, "end")])
+rec(R[34], "n8_tdep_app_lin_min", b34[(None, "linear")] / 60.0); rec(R[34], "n9_tdep_pair_lin_min", b34[(TP_ROOM, "linear")] / 60.0)
+rec(R[34], "n3_tdep_min_min", min(b34[(TP_ROOM, "end")], b34[(TP_ROOM, "linear")]) / 60.0)
+rec(R[34], "n7_app_over_dtilde_1M", S.apparent_ratio(PT, C_NY, D_APP, scale=0.9))
+rec(R[35], "n2_tdep_app_troom", NY["app"]["rich"]); rec(R[35], "n9_tdep_pair_lin_min", NY["app_lin"]["rich"] / 60.0)
 b36 = S.ranking_1c(PT, C_NY, D_APP, 10 * DSN["1C"])
 rec(R[36], "n5_ratio_1C_app", b36); rec(R[36], "n6_neg_more_sensitive_app", int(b36 > 1))
 lap("break rows 33-36")
@@ -849,8 +872,10 @@ lap("break rows 33-36")
 # - the electrolyte functions `d_e(c, P)` and `sigma_e(c, P)`, with `c` in mol m⁻³. The model puts `d_e` into Fick's law, so it must be the
 #   coefficient of the concentration gradient in the salt balance (the apparent diffusion coefficient of Nyman et al.), not a diffusivity
 #   defined for another driving force: eq. 23 is Nyman's $\tilde D$ for the thermodynamic driving force, and `closed_form.tabulated_de` builds
-#   a `d_e` from measured points. `tplus` must belong to the same definition (with respect to the solvent for $\tilde D$, to the room for the
-#   apparent coefficient);
+#   a `d_e` from measured points. `tplus` must belong to the same definition (for the apparent coefficient:
+#   with respect to the room). The potential equation keeps a thermodynamic factor of 1 and uses the same `tplus`; Nyman et al. (eq. 13) have their
+#   thermodynamic factor and the transport number with respect to the solvent there, so a voltage computed with the apparent coefficient lacks part of
+#   the diffusion potential;
 # - the 1C current density `I1C`;
 # - the stoichiometries at 100 % SOC, `xn100` and `xp100` (the start of the discharge), and at 0 % SOC, `xn0` and `xp0` (the capacity window).
 #

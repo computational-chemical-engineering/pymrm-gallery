@@ -64,16 +64,32 @@ def coefficients(s, key):
     return [float(v) for v in s[key].split(";")]
 
 
-def tabulated_de(c_dm3, d, scale=1.0):
+def tabulated_de(c_dm3, d, scale=1.0, tail="end", floor_frac=0.1):
     """A diffusivity ``d_e(c, P)`` through measured points (``c_dm3`` in mol/dm3, ``d`` in m2/s).
 
-    Monotone cubic (PCHIP) between the points and the end value outside their range
-    (the measurements cover only that range); ``c`` in mol/m3, as for :func:`model.d_e`;
-    ``scale`` multiplies the readings (a sensitivity to their reading error).
+    Monotone cubic (PCHIP) between the points; ``scale`` multiplies the readings (a
+    sensitivity to their reading error). Outside the range of the points (the measurements
+    cover only that range) ``tail="end"`` holds the end value and ``tail="linear"`` continues
+    the line through the last two points on each side, bounded below by ``floor_frac`` times
+    the smallest reading so that the diffusivity never becomes negative (the line through
+    the last two readings reaches zero within the concentrations of the page's depletion
+    runs). ``c`` is in mol/m3, as for :func:`model.d_e`.
     """
-    f = PchipInterpolator(np.asarray(c_dm3, float), scale * np.asarray(d, float), extrapolate=False)
-    lo, hi = float(c_dm3[0]), float(c_dm3[-1])
-    return lambda c, P: f(np.clip(np.asarray(c, float) / 1000.0, lo, hi))
+    if tail not in ("end", "linear"):
+        raise ValueError(f"tail must be 'end' or 'linear', not {tail!r}")
+    x, v = np.asarray(c_dm3, float), scale * np.asarray(d, float)
+    f = PchipInterpolator(x, v, extrapolate=False)
+    s_lo, s_hi = (v[1] - v[0]) / (x[1] - x[0]), (v[-1] - v[-2]) / (x[-1] - x[-2])
+    floor = floor_frac * v.min()
+
+    def d_e_tab(c, P):
+        u = np.asarray(c, float) / 1000.0
+        y = f(np.clip(u, x[0], x[-1]))
+        if tail == "linear":
+            y = np.where(u < x[0], v[0] + s_lo * (u - x[0]), np.where(u > x[-1], v[-1] + s_hi * (u - x[-1]), y))
+            y = np.maximum(y, floor)
+        return y
+    return d_e_tab
 
 
 def parameters(s, which="tuned", **change):

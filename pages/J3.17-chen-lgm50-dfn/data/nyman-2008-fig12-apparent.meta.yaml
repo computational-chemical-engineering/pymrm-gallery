@@ -12,7 +12,7 @@ source:
   licence: "all rights reserved (values read as facts from the markers; no figure or page image reproduced)"
 
 conditions:
-  quantity: "apparent salt diffusion coefficient D_LiPF6 of the flux in Eq. 6 divided by the solvent flux factor, m2/s"
+  quantity: "apparent salt diffusion coefficient D_LiPF6 (Table 1: the coefficient of the concentration gradient in Eq. 6 times the solvent flux factor 1 - c V_m), m2/s"
   system: "LiPF6 in EC-EMC, 298 K, 0.2 to 2.0 mol/dm3 (range of validity of the polynomials, Table 3)"
   figure: "Fig. 12 (the filled circles; the open squares are the coefficient with respect to the thermodynamic driving force), journal page 6363"
 
