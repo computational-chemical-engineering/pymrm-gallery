@@ -1,0 +1,36 @@
+dataset_id: giese1998-fig2a-markers
+title: 'Fig. 2a: porosity markers in the bed of spheres'
+status: complete
+provenance_tier:
+  tier: 4
+  note: DIGITISED figure reads, not data tables.
+source:
+  authors:
+  - Giese, M.
+  - Rottschäfer, K.
+  - Vortmeyer, D.
+  year: 1998
+  title: Measured and modeled superficial flow profiles in packed beds with liquid flow
+  container: AIChE Journal 44(2), 484-490
+  doi: 10.1002/aic.690440225
+  access: Publisher PDF held outside the repository, lawful access. No PDF and no page image is stored in this repository.
+  licence: all rights reserved (facts extracted; no figure or page image is reproduced)
+acquisition:
+  method: digitised
+  resolution: 300 ppi; 1 px = 0.009 in distance
+  figure: Fig. 2a, journal page 486
+  tool: poppler pdftoppm (300 ppi); hole centres of the hollow markers found with scipy.ndimage
+  procedure: Marker centres found by machine, axes from the printed ticks and tick labels.
+  operator: fix round (Claude Sonnet 5.6, assisted)
+  date: '2026-12-24'
+  estimated_error: +-0.02 in porosity, +-0.02 in distance
+  completeness: all markers found by machine, without the drawn line; markers hidden by the line may be missing
+  second_look: 'The seven markers nearer the wall than 0.5 d_p agree with giese1998-fig2a-porosity.csv within 0.012 in distance and value.'
+conditions: MEASURED by the authors.
+columns:
+- name: wall_distance_over_dp
+  unit: '-'
+  description: distance from the wall
+- name: porosity
+  unit: '-'
+  description: porosity

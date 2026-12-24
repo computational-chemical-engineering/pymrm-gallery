@@ -28,7 +28,7 @@ diffed between rungs. No single paper owns this hierarchy; Froment & Bischoff,
 | D1.5 | 2D pseudo-homogeneous with radial dispersion + wall heat transfer | S6 | T0 | **P1** |
 | D1.6 | 2D heterogeneous | S6+S8 | T1 | P2 |
 | D1.7 | Particle-resolved CFD (reference only, not reproduced) | — | T1 | P3 |
-| D1.8 | Radial voidage and velocity in narrow packed tubes | S3+S10 | T1 | P1 |
+| D1.8 | Flow near the wall of a packed tube (closed formula and Brinkman equation against measured profiles) | S3+S10 | T1 | P1 |
 | D1.9 | Winterberg-Tsotsas radial transport coefficients | S6+S3 | T1 | P2 |
 | D1.10 | Slender packed beds from resolved simulations | S6 | T2 | P2 |
 | D1.11 | Catalyst particle design for flexible CO2 methanation | S8+S4 | T3 | P2 |

@@ -30,7 +30,7 @@ other_sources:
     year: 1998
     container: "AIChE Journal 44(2), 484-490"
     doi: "10.1002/aic.690440225"
-    note: "Read from the page images (journal page = PDF page + 483): the measured profiles (Fig. 3), the measured voidage (Fig. 2a), the fitted viscosities (p. 487), Fig. 7c, Eqs. 2-4."
+    note: "Read from the page images (journal page = PDF page + 483): the measured profiles (Fig. 3), the measured voidage (Figs. 2a and 2b), the deformed spheres (Fig. 4), the fitted viscosities (p. 487), Fig. 7c, Eqs. 2-4."
   - authors: ["de Klerk, A."]
     year: 2003
     container: "AIChE Journal 49(8), 2022-2029"
@@ -42,13 +42,16 @@ other_sources:
     note: "Not consulted; credited there with the form of the closed formula."
 
 pymrm_min_version: "3.4.1"
-runtime_seconds: 12
+runtime_seconds: 15
 datasets:
   - giese1998-fig2a-porosity.csv
   - giese1998-fig3-near-wall.csv
   - giese1998-fig7c-peaks.csv
   - vs1983-velocity-peaks.csv
   - vs1983-porosity-curves.csv
+  - giese1998-fig4-near-wall.csv
+  - giese1998-fig2b-porosity.csv
+  - giese1998-fig2a-markers.csv
   - check_values.csv
 
 validation:
@@ -61,16 +64,18 @@ validation:
 adds: >
   Little to the physics: equation, formula, voidage curves and viscosities are those of the papers. pymrm supplies
   the tube operators on a graded grid, newton for the velocities and the pressure gradient in one system, and
-  checks.find_roots, checks.observed_orders and checks.check_jacobian. The page compares the formula and the
-  equation with the measured profiles by the share of the flow near the wall.
+  checks.find_roots, checks.observed_orders and checks.check_jacobian. The page compares the closed formula with
+  the profiles measured inside the bed, by the share of the flow near the wall and by an rms difference.
 
 agreement: >
-  The closed formula gives clearly more flow near the wall than the markers of Giese et al.; the equation with the
-  measured voidage and the viscosities fitted to those markers comes within about 25 %. The values are printed on
-  the page and checked by CI.
+  The closed formula gives clearly more flow near the wall than the markers of Giese et al. Uniform flow gives
+  about the measured share, so the share does not judge the equation; by the rms difference of the profile the
+  equation with the measured voidage and the fitted viscosities is far closer than uniform flow or the formula.
+  The values are printed on the page and checked by CI.
 
 caveats: >
   One bed of spheres, one tube ratio, four Reynolds numbers, markers and voidage DIGITISED from figures. The
   viscosities were fitted to the same profiles. The constant of the averaged voidage is not printed and is CHOSEN.
-  The Ergun equation is used outside its range next to the wall. One other bed of the same paper (deformed
-  spheres at Reynolds number 185) does not show the excess of the closed formula.
+  The Ergun equation is used outside its range next to the wall. In a bed of deformed spheres of the same paper
+  (Fig. 4) the closed formula is also high at three of four Reynolds numbers; at 185 it is about right and the
+  equation is low.
