@@ -5137,8 +5137,8 @@ models:
       Seven published rate laws of methanol synthesis (Graaf 1988 and 1990, Vanden Bussche and Froment 1996, Henkel's two sets, Seidel et al. with
       their corrigendum, Nestler et al.) in the isothermal tubes of Slotboom et al., on 94 measured CO2/H2 runs that none of them was fitted to. The
       Seidel law comes close to a law fitted to these runs in the share of the converted CO2 that becomes methanol, also below 503 K where its own
-      data end; the others are further off, two of them mainly at 220 °C and below. On other catalysts the order differs. The page also tests a
-      calibration on two runs, in the same reactor and from another one.
+      data end; the others are further off, two of them mainly at 220 °C and below. In two small sets of runs on other catalysts
+      the order was different. The page also tests a calibration on two runs, in the same reactor and from another one.
     section: C
     status: planned
     tier: T1

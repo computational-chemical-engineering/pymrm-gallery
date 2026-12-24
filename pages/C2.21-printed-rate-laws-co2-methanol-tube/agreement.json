@@ -425,6 +425,20 @@
       "kind": "exact",
       "value": 3
     },
+    "k5_scan_third_230": {
+      "kind": "exact",
+      "value": 0,
+      "margin": 0.2206436409718182,
+      "min_margin": 0.001,
+      "note": "limit set after the run: fits that do worse, revealed by a third run at 230 \u00b0C"
+    },
+    "k5_scan_at_50bar": {
+      "kind": "exact",
+      "value": 66,
+      "margin": 0.6866039680062137,
+      "min_margin": 0.001,
+      "note": "limit set after the run"
+    },
     "k5_scan_better_230": {
       "kind": "exact",
       "value": 82
@@ -536,6 +550,22 @@
       "value": 6.801441068983638,
       "rtol": 0.005,
       "unit": "points"
+    },
+    "r7_S_bussche_refit_b": {
+      "kind": "value",
+      "value": 13.357974346524776,
+      "rtol": 0.005,
+      "unit": "points"
+    },
+    "k4_hot_near_equilibrium": {
+      "kind": "exact",
+      "value": 29,
+      "note": "limit set after the run: hot runs above 0.9 of the equilibrium conversion"
+    },
+    "k4_hot_runs": {
+      "kind": "exact",
+      "value": 44,
+      "structural": true
     },
     "r7_curve_b": {
       "kind": "bound",
@@ -988,6 +1018,18 @@
     "k5_scan_worse_240": [
       "scan with the runs at 260 \u00b0C for those at 240 \u00b0C"
     ],
+    "k5_scan_third_230": [
+      "third run at 260 \u00b0C for the one at 230 \u00b0C"
+    ],
+    "k5_scan_at_50bar": [
+      "fits at 50 bar with the runs at 260 \u00b0C for those at 240 \u00b0C"
+    ],
+    "r7_S_bussche_refit_b": [
+      "water constant of Table B.3 taken from B instead of b"
+    ],
+    "k4_hot_near_equilibrium": [
+      "sensitivity: closeness to equilibrium with fugacity coefficients"
+    ],
     "k5_scan_better_260": [
       "scan with the runs at 240 \u00b0C for those at 260 \u00b0C"
     ],
@@ -1081,7 +1123,7 @@
     ]
   },
   "rows": {
-    "defined": 35,
-    "recorded": 35
+    "defined": 39,
+    "recorded": 39
   }
 }

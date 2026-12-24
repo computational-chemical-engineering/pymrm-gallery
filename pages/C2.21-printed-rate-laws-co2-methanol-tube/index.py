@@ -30,13 +30,14 @@
 # printed constants, in the tubes of Slotboom and co-workers (2020): 94 measured runs with one commercial catalyst, to which none
 # of the seven was fitted. **At 220 °C and below the laws disagree on where the CO2 goes: 28 % of the converted CO2 was measured as
 # CO, the law of Vanden Bussche and Froment (1996) gives 62 % and that of Seidel et al. (2018, with its corrigendum) 33 %; from
-# 240 °C up these two do equally well on this share.** On this catalyst, take a law that Slotboom et al. fitted to these runs. On
-# another catalyst the order can change, so measure CO and methanol in two runs of your own and fit one factor per reaction.
+# 240 °C up these two do equally well on this share.** On this catalyst, take the six-parameter law of Slotboom et al. (their
+# Table 9), fitted to data that include these runs. On another catalyst the order can change, so measure CO and methanol in two runs
+# of your own and fit one factor per reaction.
 #
 # This holds for this catalyst and these conditions. Each law comes with the catalyst and the range of its own data. All 35 runs at
 # 220 °C and below lie under the lowest temperature of Seidel's data (503 K); 23 of them lie outside the data behind Nestler's law,
-# which start at 220 °C and 50 bar, and in the other 12 that law still misses the methanol share by 22.5 points. The 1996 paper claims
-# 180 to 280 °C and 15 to 51 bar, feeds without CO included. Law and catalyst cannot be separated here.
+# which start at 220 °C and 50 bar, and in the other 12 that law still misses the methanol share by 22.5 points. The data of 1996
+# span 180 to 280 °C and 15 to 51 bar, feeds without CO included. Law and catalyst cannot be separated here.
 #
 # The two laboratories behind the runs differ by up to about 12 points at the same temperature and pressure (after a correction for
 # flow and feed), so a few points at one condition do not rank two laws. Over the 94 runs Seidel's law leads the next one, Henkel's
@@ -192,7 +193,7 @@ table(["law", "constants from"], [[q.label, q.source] for q in LAWS.values()])
 # composition. Runs 141 to 223 were made in Ljubljana, 224 to 234 at the University of Twente, on the same commercial catalyst. The conversion and the methanol share follow from Eqs. 53
 # and 54 of the paper, which need the contraction of the gas, $\gamma$. The page takes $\gamma = 1/(1+2y_{CH_3OH})$, exact for these reactions, for the
 # Ljubljana runs, and the printed two-digit $\gamma$ for the Twente runs, where it returns the values drawn in Figs. 5 and 6 of the paper. The other
-# choices are scored below.
+# choices are scored below. The CO of the feed (50 ppm) is subtracted from the CO formed, which Eq. 54 does not do.
 
 # %%
 D = load_data("slotboom-2020-si-table-e10.csv", page=PAGE)
@@ -509,7 +510,7 @@ the scoreboard is this set. It misses the methanol share by <<s:.1f>> points (co
 At that contact time neither reading of the prefactors redraws their Fig. A2 (p. 484): at 225 °C and 2 % CO2 the figure shows a conversion of <<f2:.0f>> %, the calculation gives <<k1:.0f>> % with the prefactors of 1996 and <<k2:.0f>> % when the rate constants keep their fitted values at 501.57 K; over the twelve points
 the errors are <<r2:.0f>> and <<r3:.0f>> points. In their own reactor the change made "a small difference only" (p. 486). Do not take the <<s:.0f>> points as a recommendation of the set.
 
-Each new energy lies within the 95 % interval that the 1996 paper prints for it, the second one at its limit. That does not make the change small: with the prefactors of 1996 the methanol
+Each new energy lies within the 95 % interval that the 1996 paper prints for it, as they note (p. 485), the second one at its limit. That does not make the change small: with the prefactors of 1996 the methanol
 constant becomes <<m:.1f>> times and the shift constant <<w:.2f>> times as large at 501.57 K, where the 1996 paper gives their fitted values with intervals of about 7 and 2.4 % (Table 1, p. 6). With the values at 501.57 K kept,
 the error in the methanol share of the 94 runs is <<p:.1f>> points, against <<o:.1f>> without a change. So here the lower error comes from the changed level of the two rates.""",
     s=SC["adjusted"][1], sc=M.score(SHOW["adjusted"], MEAS, COLD)[1], sh=M.score(SHOW["adjusted"], MEAS, HOT)[1], x=SC["adjusted"][0], b=100 * (SHOW["adjusted"] - MEAS)[:, 0].mean(),
@@ -701,6 +702,21 @@ b230, o230, m230 = tally(230)
 b240, o240, m240 = tally(240)
 b260, o260, m260 = tally(260)
 mT = tally(240, 1, PRINTED_TW)[2]
+BAD = [(k, j) for k in SIX for j in range(len(STARTS)) if SCAN[240, k][0][j] >= PRINTED[k]]
+
+
+def third_run(hot):
+    """Error of the fits in BAD on one more run of the same series, at `hot` °C, minus that of the printed constants on that run."""
+    out = []
+    for k, j in BAD:
+        i = [next(i for i in SERIES[j] if TC[i] == hot)]
+        out.append(M.yield_error(tubes(LAWS[k], RUNS.take(i), factors=SCAN[240, k][2][[j]]), MEAS[i]) - M.yield_error(tubes(k)[i], MEAS[i]))
+    return np.array(out)
+
+
+THIRD = {hot: third_run(hot) for hot in (230, 260)}
+AT50 = np.array([RUNS.p[s] == 50 for s in STARTS])
+gain50 = {hot: np.concatenate([SCAN[hot, k][0][AT50] - PRINTED[k] for k in SIX]) for hot in (240, 260)}
 worse = [(k, STARTS[j], SCAN[240, k][2][j], SCAN[240, k][0][j]) for k in SIX for j in range(len(STARTS)) if SCAN[240, k][0][j] >= PRINTED[k]]
 n_fit = len(STARTS) * len(SIX)
 table(["median over 14 series, points", "as printed, Ljubljana", "fit at the lowest temperature and 230 °C", "same, 240 °C", "same, 260 °C", "as printed, Twente", "Ljubljana factors (240 °C) on the Twente runs"],
@@ -708,6 +724,7 @@ table(["median over 14 series, points", "as printed, Ljubljana", "fit at the low
 say("""**In the same reactor it works, with the right two runs.** Every temperature series of the Ljubljana data was used once: its lowest temperature (210 °C, in one
 series 220 °C) with its run at 240 °C. For the six laws other than Seidel's, <<b:d>> of <<n:d>> such fits do better on the other 81 runs than the printed constants, and the medians
 lie between <<m0:.1f>> and <<m1:.1f>> points, about where Seidel's law stands as printed (<<se:.2f>>). The other <<wn:d>> do worse: <<wl:s>>.
+These fits were made at <<bp:s>> bar, and <<b5:d>> of the 83 Ljubljana runs are at 50 bar. All <<g5:d>> of <<h5:d>> fits made at 50 bar improve. A third run at 230 °C, between the two of the fit, shows the fault in <<t3:d>> of the <<wn:d>> cases: there the fit looks better than the printed constants. At 260 °C it shows <<t6:d>>.
 With 230 °C for the hotter run the count is <<b0:d>> of <<n:d>>, with 260 °C it falls to <<b2:d>>.
 
 **A fit can run away.** Every fit starts at the printed constants. At 240 °C, <<ra:d>> of the <<n:d>> run away from there to large factors, at which the tubes are at equilibrium and the exit no longer depends on the rates; these are series at the lowest flow, with a hotter run close to equilibrium. A second start,
@@ -720,13 +737,15 @@ with both rates at $e^{-2}$ of the printed ones, finds a minimum with ordinary f
 (<<p0:.1f>> to <<p1:.1f>>) for each law, though for one only just (Graaf 1990: <<ga:.2f>> against <<gb:.2f>>). Each law does better with any of the three pairs from the reactor itself (<<w0:.1f>> to <<w1:.1f>>).
 Two Twente runs are not enough: over the <<np:d>> pairs of a cold and a hot run, <<xa:d>> of <<xb:d>> fits do worse on the Ljubljana runs than the printed constants, and <<xc:d>> when the contraction $1/(1+2y)$ is used for the Twente data.
 The catalyst is the same; why the factors differ is not established.""",
-    b=b240, n=n_fit, m0=min(m240.values()), m1=max(m240.values()), se=PRINTED["seidel"], b0=b230, ra=RAN_AWAY[240], b2=b260, t0=min(FIT_ALL.values()), t1=max(FIT_ALL.values()),
+    bp=" and ".join(f"{v:.0f}" for v in sorted({float(RUNS.p[STARTS[j]]) for _, j in BAD})), b5=int(np.sum(RUNS.p[LJ] == 50)), g5=int(np.sum(gain50[240] < 0)), h5=len(gain50[240]),
+    t3=int(np.sum(THIRD[230] > 0)), t6=int(np.sum(THIRD[260] > 0)), b=b240, n=n_fit, m0=min(m240.values()), m1=max(m240.values()), se=PRINTED["seidel"], b0=b230, ra=RAN_AWAY[240], b2=b260, t0=min(FIT_ALL.values()), t1=max(FIT_ALL.values()),
     wn=len(worse), wl="; ".join(f"{SHORT[k]} from runs {N[i]} and {N[next(j for j in SERIES[STARTS.index(i)] if TC[j] == 240)]}, factors {f[0]:.2f} and {f[1]:.2f}, {e:.1f} against {PRINTED[k]:.1f} points" for k, i, f, e in worse),
     wa=int(np.sum(WITHIN_NEAR < 0)), wb=WITHIN_NEAR.size, nn=len(NEAR), wo=int(np.isnan(WITHIN_NEAR).sum()), wc=int(np.sum(WITHIN < 0)), wd=WITHIN.size, ga=FIT_ALL["graaf1990"], gb=PRINTED["graaf1990"], np=len(CROSS), xa=int(np.sum(ACROSS > 0)), xb=ACROSS.size, xc=int(np.sum(ACROSS_ST > 0)),
     p0=min(PRINTED[k] for k in SIX), p1=max(PRINTED[k] for k in SIX), w0=min(min(FITTED[k][:3]) for k in SIX), w1=max(max(FITTED[k][:3]) for k in SIX))
 
 # %% [markdown]
-# So the two runs belong to your own reactor, the hotter one well away from equilibrium, and a third run should test the factors.
+# So the two runs belong to your own reactor, at the pressure you will use, the hotter one well away from equilibrium. The fits that did worse were made at a lower pressure than most of the runs they
+# were scored on, and a third run between their two temperatures did not reveal them. So test the factors at the far end of your range in pressure and flow. All this was tried on one catalyst only.
 #
 # ### R7. Refitted sets, a second reactor and another catalyst
 #
@@ -752,15 +771,19 @@ def curve_gap(law, dT=0.0):
 GR = M.REFITTED["graaf_refit"]
 GR_PRINT = GR.edited(k2=(3.590e10, -116900.0))
 gap_b, gap_B = curve_gap(GR), curve_gap(GR_PRINT)
+BU = M.REFITTED["bussche_refit"]
+BU_PRINT = BU.edited(K_w=(1.587e-7, 1124.0 * M.R))
+S_BU_PRINT = M.score(tubes(BU_PRINT), MEAS)[1]
 BAS = {k: comp[f"basket_rms_S_{k}"] for k in LAWS}
-say("""**A misprint to know before you copy Table B.2.** It prints the energy of the shift constant twice: as B = -116900 J/mol and as b = 14380 K, which is
+say("""**Two pairs to know before you copy Tables B.2 and B.3.** Table B.2 prints the energy of the shift constant twice: as B = -116900 J/mol and as b = 14380 K, which is
 -119560 J/mol. With the second the page meets the refitted Graaf curve of Fig. 5 within <<b:.1f>> points of methanol share (rms), with the first it misses it by <<B:.1f>> points.
+Table B.3 has a second pair that does not agree: for the water constant it prints B = 93410 J/mol, which is 11235 K, and b = -1124 K. Use B. With b the refitted form of 1996 misses the methanol share of the 94 runs by <<wb:.1f>> points (rms), with B by <<wB:.1f>>.
 
 **For this catalyst** the refitted forms of Graaf, Vanden Bussche and Seidel miss the methanol share by <<r0:.1f>> to <<r1:.1f>> points and the six-parameter law by <<r2:.1f>>. After a fit to data that include these runs the forms lie within a few points of each other.
 
 **A second reactor.** In Graaf's mixed reactor (483.5 K, 11.5 % CO2 in hydrogen, 18 digitised runs, another catalyst) Graaf's own set (<<g:.0f>> points), his set of 1990 (<<g9:.0f>>) and Henkel's fixed-bed set (<<h:.0f>>) are closest in the methanol share. Then come
 Seidel's law (<<s:.0f>>), Henkel's Berty set (<<hb:.0f>>), Nestler et al. (<<n:.0f>>) and the constants of 1996 (<<v:.0f>>); the law fitted to the 94 runs misses it by <<f:.0f>>.""",
-    b=gap_b, B=gap_B, s=BAS["seidel"], v=BAS["bussche"], n=BAS["nestler"], g=BAS["graaf1988"], h=BAS["henkel_fixed"], g9=BAS["graaf1990"], hb=BAS["henkel_berty"], f=BAS["slotboom"],
+    wb=S_BU_PRINT, wB=REF["bussche_refit"][1], b=gap_b, B=gap_B, s=BAS["seidel"], v=BAS["bussche"], n=BAS["nestler"], g=BAS["graaf1988"], h=BAS["henkel_fixed"], g9=BAS["graaf1990"], hb=BAS["henkel_berty"], f=BAS["slotboom"],
     r0=min(REF[k][1] for k in M.REFITTED), r1=max(REF[k][1] for k in M.REFITTED), r2=SC["slotboom"][1])
 
 # %%
@@ -800,7 +823,7 @@ table(["run", "°C", "bar", "CO in the feed, bar", "conversion, %", "outlet flow
        + [f"{100 * MBL[k][where[i]]:.0f}" if i in where else "" for k in MB_KEYS] for i, q in enumerate(MB.itertuples())])
 near = np.abs(MBL["bussche"] - MBS[MB8]) < np.abs(MBL["seidel"] - MBS[MB8])
 order_gap = lambda a, b, m: 100 * (abs(b.mean() - m.mean()) - abs(a.mean() - m.mean()))
-say("""**Another catalyst that points the other way.** Mbatha et al. (2023, Table A1, p. 29) print twenty runs on another commercial catalyst, twelve of them without CO in the feed and eight of these at 210 °C (40 to 77 bar). In these eight, <<a:.0f>> to <<b:.0f>> % of the
+say("""**Runs on another catalyst, with a warning.** Mbatha et al. (2023, Table A1, p. 29) print twenty runs on another commercial catalyst, twelve of them without CO in the feed and eight of these at 210 °C (40 to 77 bar). In these eight, <<a:.0f>> to <<b:.0f>> % of the
 carbon in the products is CO, <<m:.0f>> % in the mean. At the measured conversion the constants of 1996 give <<v:.0f>> %, Seidel's law <<s:.0f>> %, Nestler's <<n:.0f>> % and the law fitted to the 94 runs <<f:.0f>> %. The constants of 1996 are nearer than Seidel's law in <<k:d>> of the <<l:d>> runs. That is the
 opposite of the order in the tubes of Slotboom et al. at the same temperature.
 
@@ -950,6 +973,8 @@ claims.count("k5_within_near", np.where(np.isfinite(WITHIN_NEAR), WITHIN_NEAR, n
 claims.count("k5_within", WITHIN, 0.0, above=False, min_margin=1e-3, note=AFTER)
 claims.exact("k5_scan_fits", n_fit, structural=True, note="14 series times 6 laws")
 claims.exact("k5_scan_worse_240", len(worse))
+claims.count("k5_scan_third_230", THIRD[230], 0.0, min_margin=1e-3, note=AFTER + ": fits that do worse, revealed by a third run at 230 °C")
+claims.count("k5_scan_at_50bar", gain50[240], 0.0, above=False, min_margin=1e-3, note=AFTER)
 claims.exact("k5_scan_better_230", b230)
 claims.exact("k5_scan_better_240", b240)
 claims.exact("k5_scan_better_260", b260)
@@ -970,6 +995,9 @@ claims.count("r4_above_equilibrium_srk", MEAS[:, 0] - xeq_srk, 0.0, min_margin=1
 claims.count("d_balance_rows", worst, 0.01, min_margin=0.01, note="margin lowered after the first run")
 for q in M.REFITTED.values():
     claims.value(f"r7_S_{q.key}", REF[q.key][1], rtol=0.005, unit="points")
+claims.value("r7_S_bussche_refit_b", S_BU_PRINT, rtol=0.005, unit="points")
+claims.exact("k4_hot_near_equilibrium", int(np.sum(MEAS[HOT, 0] > 0.9 * XEQ[HOT])), note=AFTER + ": hot runs above 0.9 of the equilibrium conversion")
+claims.exact("k4_hot_runs", len(MEAS[HOT]), structural=True)
 claims.bound("r7_curve_b", gap_b, max=1.5, basis="chosen", note=CH)
 claims.bound("r7_curve_B", gap_B, min=8.0, basis="chosen", note=CH)
 for k in ("seidel", "bussche", "nestler", "graaf1988", "graaf1990", "henkel_fixed"):
@@ -1049,6 +1077,10 @@ row("all 83 Ljubljana runs fitted instead of the eleven Twente runs", k5_twente_
 row("sensitivity: the two contractions of the Twente data exchanged", k5_cross_worse=int(np.sum(ACROSS_ST > 0)), k5_cross_worse_contraction=int(np.sum(ACROSS > 0)))
 row("scan with the runs at 260 °C for those at 240 °C", k5_scan_better_230=b260, k5_scan_better_240=b260, k5_scan_median_max=max(m260.values()), k5_scan_ran_away_240=RAN_AWAY[260],
     k5_scan_worse_240=sum(int(np.sum(SCAN[260, k][0] >= PRINTED[k])) for k in SIX))
+row("third run at 260 °C for the one at 230 °C", k5_scan_third_230=int(np.sum(THIRD[260] > 0)))
+row("fits at 50 bar with the runs at 260 °C for those at 240 °C", k5_scan_at_50bar=int(np.sum(gain50[260] < 0)))
+row("water constant of Table B.3 taken from B instead of b", r7_S_bussche_refit_b=REF["bussche_refit"][1])
+row("sensitivity: closeness to equilibrium with fugacity coefficients", k4_hot_near_equilibrium=int(np.sum(MEAS[HOT, 0] > 0.9 * equilibrium_x(crit=CRIT)[HOT])))
 row("scan with the runs at 240 °C for those at 260 °C", k5_scan_better_260=b240)
 row("laboratories compared without a correction for flow and feed", r4_lab_gap=np.abs(g_raw[:, 1]).max())
 row("element balances with the printed contraction", d_balance_rows=int(np.sum(np.abs(balance("printed")).max(1) > 0.01)))
@@ -1084,7 +1116,7 @@ print("claims that no row fails:", ", ".join(left) or "none", "(v_elements is an
 #
 # A test, not a numerical method. pymrm solves the 94 tubes of a law as one sparse system with `newton`; an ordinary differential equation solver gives the same numbers, and
 # the page uses one for the fits. The page puts printed laws side by side on printed runs they were not fitted to, splits the error into conversion and methanol share,
-# and shows the temperature window, the effect of the corrigendum, how far a two-run calibration carries, and that runs on another catalyst can point the other way. That Seidel's constants come closest was known from the
+# and shows the temperature window, the effect of the corrigendum, how far a two-run calibration carries, and that the order was different in a small set of runs on another catalyst. That Seidel's constants come closest was known from the
 # paper (see above); no search of the literature after 2020 was made beyond the two comparisons named at the top.
 
 # %% [markdown]
@@ -1114,15 +1146,16 @@ print(f"factors {fac[0]:.2f} (methanol) and {fac[1]:.3f} (shift); run 161 at 230
 # %% [markdown]
 # - **Choosing.** On this catalyst use a law that was fitted to these runs: `slotboom`, or one of the sets in `model.REFITTED`. On another one, for a feed of CO2 and hydrogen at 220 °C and below, compare both the CO and the methanol of a law with
 #   a measurement before you use it. In these runs the constants of 1996 give about two thirds of the measured methanol and more than twice the CO share; Seidel's law gives about a sixth too much methanol at a conversion that is about a quarter too high. Both are statements about this catalyst.
-# - **Two calibration runs.** Take them in your own reactor, one at the low end of your temperatures and one 20 to 30 K higher, both well away from equilibrium, and keep a third run to test the factors (R6). `calibrate` raises when the runs do
+# - **Two calibration runs.** Take them in your own reactor, one at the low end of your temperatures and one 20 to 30 K higher, both at the pressure you will use and well away from equilibrium. Test the factors on a run at the far end of your range, not between the two (R6). `calibrate` raises when the runs do
 #   not determine the factors. Factors hide the cause, so do not carry them outside the range of your runs or to another reactor.
 # - **Copying constants.** Go to the source in the last column.
 #
-# | law | printed wrongly or twice in | use |
+# | law | prints that differ | use |
 # |---|---|---|
 # | Seidel et al. | the 2018 paper (site factors, energies); Table B.4 of the Supporting Information of Slotboom et al. lists the energies of the 2018 print | the corrigendum of 2020 |
 # | Vanden Bussche and Froment | Nestler et al., Table 7: 3.45338 for the constant 3453.38; Bisotti et al., Table 7: the methanol constant with the opposite sign in the exponent and ten times the prefactor | Table 2 of the 1996 paper |
 # | Graaf, refitted | Supporting Information of Slotboom et al., Table B.2: the shift energy as B = -116900 J/mol and as b = 14380 K | b = 14380 K |
+# | Vanden Bussche and Froment, refitted | Supporting Information of Slotboom et al., Table B.3: the water constant as B = 93410 J/mol and as b = -1124 K | B = 93410 J/mol |
 # | Graaf 1990 | Bisotti et al., Table 7 print 11 300 J/mol for the CO route, Nestler et al., Table 6 print 113,000 | the 1990 paper, which was not read; this page uses 113,000 |
 #
 # - **A bed that is not isothermal** needs an energy balance and the pressure drop: page `D3.3` has a cooled methanol tube.

@@ -91,6 +91,6 @@ agreement: >
 
 caveats: >
   One commercial catalyst, two laboratories that differ among themselves, CO2 and hydrogen feeds only. Law and catalyst cannot be separated.
-  Ideal gas in the base case; the constants of Henkel (2011) and Graaf et al. (1990) are second hand. On other catalysts the order of the laws
-  differs (Graaf's mixed reactor, runs of Mbatha et al.). The set with the energies of Mignard and Pritchard (2008) and the prefactors of 1996 is a
+  Ideal gas in the base case; the constants of Henkel (2011) and Graaf et al. (1990) are second hand. In two small sets of runs on
+  other catalysts the order was different (Graaf's mixed reactor, runs of Mbatha et al.). The set with the energies of Mignard and Pritchard (2008) and the prefactors of 1996 is a
   reading of this page: it does not redraw their Fig. A2.
