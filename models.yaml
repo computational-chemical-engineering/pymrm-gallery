@@ -5141,6 +5141,33 @@ models:
       pymrm marches the plug-flow reactor. No pellet data (see B1.11).
     related: [C1.1, C2.1, C2.5, C2.9, C2.10]
 
+  - id: C2.24
+    slug: aboudheir-co2-loaded-mea
+    title: "The termolecular rate law for CO2 in loaded MEA, tested on two solutions with nearly equal free MEA (Aboudheir et al. 2003)"
+    description: >
+      The termolecular rate law that Aboudheir et al. fitted to laminar-jet absorption of CO2 in loaded, concentrated
+      aqueous MEA, set against the two data sets of the same paper. At nearly equal free MEA of about
+      2.1 mol/dm3 the measured apparent rate constant is larger in a 3 mol/dm3 solution with little CO2 than in a 5 mol/dm3
+      solution with more, at 303 to 333 K by more than positive constants in the law can give at equal density.
+      Between 3 and 5 mol/dm3 the error of the law goes with the total MEA; the cause is not established. A transient penetration model with the reversible reaction and the charge balance
+      shows how much depletion of MEA at the interface contributes. The page gives the size and sign of the error of the law per
+      solution and what it does to a packing height.
+    section: C
+    status: planned
+    tier: T1
+    priority: P1
+    structures: [S4, S10]
+    phases: [gas-liquid]
+    predicts: [apparent rate constant, enhancement factor, absorption flux, interface depletion]
+    pymrm_api: [construct_grad, construct_div, construct_coefficient_matrix, NumJac, newton]
+    reference:
+      authors: ["Aboudheir, A.", "Tontiwachwuthikul, P.", "Chakma, A.", "Idem, R."]
+      year: 2003
+      container: "Chemical Engineering Science 58, 5195-5210"
+      doi: 10.1016/j.ces.2003.08.014
+    data: {tier: 2, method: table, status: complete, note: "Tables 2 to 5; Figs. 7, 8, 10, 12, 14 and 15 digitised"}
+    related: [F3.5, C2.25, A3.2, F3.1]
+
   - id: C2.21
     slug: printed-rate-laws-co2-methanol-tube
     title: "Which printed rate law predicts a measured methanol tube fed with CO2 and hydrogen? (Slotboom et al., 2020)"

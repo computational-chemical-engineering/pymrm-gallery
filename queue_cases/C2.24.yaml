@@ -1,11 +1,16 @@
 id: C2.24
 section: C
-title: CO2 absorption kinetics in loaded concentrated MEA
 catalog_reference: Aboudheir et al., Chemical Engineering Science 58 (2003)
 priority: P1
 tier: T1
-structures: S4+S10
 status: needs-paper
+title: The termolecular rate law for CO2 in loaded MEA, tested on two solutions with nearly equal free MEA (Aboudheir et al. 2003)
+source_decision: 'DECIDED BY THE PLANNER 2026-12-24 FROM THE PAGE IMAGES (300 PPI). ORIGIN, ON DISK (ZOTERO SN7UGCMK): CHEM. ENG. SCI. 58 (2003) 5195-5210
+  [PAGE = PDF + 5194]. PRINTED: EQS 15-47, TABLES 2-5. ONLY AS FIGURES: KAPP (FIGS 7-8), EPRED/EEXP OF A SECOND DATA SET (FIG. 14), RATES AT 303 K (FIG. 15); FIGS 8, 14, 15
+  READ FROM THE PDF DRAWING COMMANDS. NOT PRINTED: THE JET RUNS (THESIS ABOUDHEIR 2002, APP. F), DENSITY (WEILAND 1998), HE (WANG 1992, TSAI 2000), D (KO 2001, SNIJDER 1993),
+  K2 AND K10 (PINSENT 1956), KRNH2 (BARTH 1986), THE FORMULA FOR [H2O]. SECOND DOCUMENT, FOR D_CO2 AND HE IN WATER ONLY: JASSIM ET AL., IND. ENG. CHEM. RES. 46 (2007) 2823-2833
+  [PAGE = PDF + 2822], EQS 17-21, WHICH REPRINTS THE KO CORRELATION. STRUCTURES S4 + S10.'
+structures: [S4, S10]
 reference:
   authors:
   - Aboudheir, A.
@@ -13,20 +18,17 @@ reference:
   - Chakma, A.
   - Idem, R.
   year: 2003
-  title: Kinetics of the reactive absorption of carbon dioxide in high CO2-loaded,
-    concentrated aqueous monoethanolamine solutions
+  title: Kinetics of the reactive absorption of carbon dioxide in high CO2-loaded, concentrated aqueous monoethanolamine solutions
   container: Chemical Engineering Science 58 5195-5210
   doi: 10.1016/j.ces.2003.08.014
 paper:
-  on_disk: null
+  on_disk: '/home/eajfpeters/Zotero/data/storage/SN7UGCMK/Aboudheir - 2003 - Kinetics of the reactive absorption of carbon dioxide in high CO2-loaded, concen.pdf'
   open_access: false
-  checked: '2026-12-13'
-blocker:
-  kind: paper
-  question: ''
-  detail: 'PDF not on disk; requested from zotero on 2026-12-13 (TR09 browser route).
-    Details and all references: docs/catalog-extension-2026-12.yaml.'
-  artifacts: []
-notes: 'Catalogue extension 2026-12-13. Data availability judged from abstracts: confirm
-  the paper prints its equations and data before building.'
-updated: '2026-12-13'
+  checked: '2026-12-24'
+blocker: null
+notes: 'The old note asked whether equations and data are printed: equations yes, jet data no. Misprints: Eq. 44 plus sign before the reverse term; Eq. 24 against Eqs 25 and 29 sign of r;
+  Eq. 20 [CO=]; Table 5 cites Eqs (6.4) and (6.5) for (42) and (43). QUESTIONS A PUBLISHED RESULT: rule of card gallery-critical-pages.'
+updated: '2026-12-24'
+correction_search: >-
+  CORRECTION SEARCH 2026-12-24: Crossref has no update, erratum or relation for doi 10.1016/j.ces.2003.08.014 (record and updates filter); one
+  web search found none. The publisher page was not checked.

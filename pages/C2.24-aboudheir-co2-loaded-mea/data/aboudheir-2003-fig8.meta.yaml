@@ -1,0 +1,51 @@
+dataset_id: aboudheir-2003-fig8
+title: 'Fig. 8 of Aboudheir et al. (2003): apparent rate constant against free MEA at 333 K'
+status: complete
+source:
+  authors:
+  - Aboudheir, A.
+  - Tontiwachwuthikul, P.
+  - Chakma, A.
+  - Idem, R.
+  year: 2003
+  title: Kinetics of the reactive absorption of carbon dioxide in high CO2-loaded, concentrated aqueous monoethanolamine
+    solutions
+  container: Chemical Engineering Science 58, 5195-5210
+  doi: 10.1016/j.ces.2003.08.014
+  access: Publisher PDF held outside the repository, lawful access. No PDF and no page image is stored in this repository.
+  licence: all rights reserved (facts extracted; no figure or page image is reproduced)
+acquisition:
+  method: digitised
+  figure: Fig. 8, journal page 5203
+  tool: poppler pdftocairo -svg
+  procedure: Vector figure. Centre of each marker outline from the PDF drawing commands; axes from the drawn ticks.
+    Read without knowledge of any earlier reading or of a model.
+  resolution: exact marker positions; tick residuals up to 0.006 decades
+  estimated_error: about 0.7 % in free MEA and 0.9 % in kapp
+  completeness: '27 markers: the first 15 rows are filled diamonds (series A), the last 12 open diamonds (series
+    B)'
+  operator: Claude Opus 5.6 (assisted)
+  date: '2026-12-24'
+conditions: 333 K; mean total CO2 1.85 M (A) and 0.64 M (B) in the legend.
+columns:
+- name: T_K
+  unit: K
+  description: temperature
+- name: free_MEA_mol_dm3
+  unit: mol/dm3
+  description: free MEA
+- name: kapp_1_s
+  unit: 1/s
+  description: apparent first-order rate constant
+- name: err_free_MEA
+  unit: mol/dm3
+  description: reading error, absolute
+- name: err_kapp
+  unit: 1/s
+  description: reading error, absolute
+- name: uncertain
+  unit: '-'
+  description: 1 when the marker could not be separated with certainty from another symbol
+- name: note
+  unit: '-'
+  description: overlap and fit remarks of the reader

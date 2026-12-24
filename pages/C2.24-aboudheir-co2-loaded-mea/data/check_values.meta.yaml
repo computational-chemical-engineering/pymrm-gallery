@@ -1,0 +1,38 @@
+dataset_id: check-values
+title: Independent check values for the page's functions, with the inputs of the plan
+status: complete
+source:
+  authors:
+  - Aboudheir, A.
+  - Tontiwachwuthikul, P.
+  - Chakma, A.
+  - Idem, R.
+  year: 2003
+  title: Kinetics of the reactive absorption of carbon dioxide in high CO2-loaded, concentrated aqueous monoethanolamine
+    solutions
+  container: Chemical Engineering Science 58, 5195-5210
+  doi: 10.1016/j.ces.2003.08.014
+  access: The equations are those of the paper (Eqs. 15 to 44, Tables 2 to 4) with property correlations from Jassim
+    et al. (2007). The values are computed from them by a second route, not read from the paper.
+  licence: computed values (no text, figure or page image reproduced)
+acquisition:
+  method: computed by a second route, not by the page
+  resolution: 12 significant digits; each row's rtol is the agreement the page must reach
+  operator: 'Claude Opus 5.6 (assisted): the plan agent''s script c224_check_values.py (numpy and scipy: nested
+    bisection for the speciation, finite volumes with BDF, Volterra integral, regressions; no pymrm, no page code)'
+  date: '2026-12-24'
+  estimated_error: below 3e-5 for the flux rows; closed-form and speciation rows to floating point
+conditions: 303 K, 5 mol/dm3, loading 0.3015 unless named; contact time 0.01 s, diffusivity ratio 0.6, solubility
+  ratio 1, density 1.05 kg/dm3. The rows fig8_ use aboudheir-2003-fig8-first-reading.csv.
+notes: 115 rows; the script's output, unchanged. Rows fig8_, fig14_mean, fig14_max, fig14_largest, fig14_factor_floor,
+  fig14_pair_floor and fig15_ repeat the page's arithmetic on the data files.
+columns:
+- name: name
+  unit: '-'
+  description: quantity; units as in the row name and the equations (mol/dm3, m, s, K, kPa)
+- name: value
+  unit: '-'
+  description: value computed by the second route
+- name: rtol
+  unit: '-'
+  description: relative tolerance the page must meet
