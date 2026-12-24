@@ -56,3 +56,15 @@ def test_dispersed_port_follows_depth():
     w0 = s.start(0.0355)
     assert abs(s.mean(M.dispersed_port(s, w0, 1.0, cells=20)) / s.mean(M.dispersed_port(s, w0, 1.0, 20, 320.0, 300.0)) - 1) < 1e-12
     assert s.mean(M.dispersed_port(s, w0, 1.0, cells=20)) != s.mean(M.dispersed_port(s, w0, 1.0, 20, 120.0, 100.0))
+
+
+def test_dispersed_port_refuses_a_port_outside_the_domain():
+    """A depth of 100 cm or less leaves no room above the upper port; a port above the surface is refused too."""
+    s = M.balance_at(1.746, replace(M.FAST, depth=90.0))
+    w0 = s.start(0.0355)
+    for args in ((), (20, 120.0, 150.0)):
+        try:
+            M.dispersed_port(s, w0, 1.0, *args) if args else M.dispersed_port(s, w0, 1.0, cells=20)
+        except ValueError:
+            continue
+        raise AssertionError("no ValueError")

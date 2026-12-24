@@ -40,13 +40,14 @@
 # about 1 cm/s after 4 m. At the corners of the contact times, hold-ups and dissipation rates tried (R3) it lies at 1.25 to 2.46 cm/s
 # after 1 m and at 0.58 to 1.54 cm/s after 4 m, where 0.58 cm/s is the lower end of the search. At equilibrium the mean volume falls
 # from 0.58 to 3.5 cm/s by a factor of 4 to 5.4 over the cases tried, and at 0.58 cm/s the computed volume at 1.8 m is at most a
-# quarter of the equilibrium volume over the same cases. Other readings of the paper's equations (the size range, the hold-up law; R5)
-# take the fall down to 1.9 and that share up to 0.31.
+# quarter of the equilibrium volume over the same cases. Counting only bubbles up to 0.16 cm³, as in the paper's bar charts (R5),
+# takes the fall down to 1.9 and that share up to 0.31.
 
 # %% [markdown]
-# With the break-up law of Luo and Svendsen (1996) in place of the paper's, both statements stay but are weaker: the equilibrium
-# volume falls by a factor of 2.2 to 3.1 over the same gas rates, and at 0.58 cm/s the computed volume at 1.8 m is 0.37 to 0.72 of the
-# equilibrium volume, over two limits for the smallest bubble counted. The maximum then lies at 1.0 to 1.2 cm/s after 1 m.
+# With the break-up law of Luo and Svendsen (1996) in place of the paper's, the hold-up of Eq. 11 and contact-time factors of 1 to 3,
+# both statements stay but are weaker: the equilibrium volume falls by a factor of 2.2 to 3.1 over the same gas rates, and the maximum
+# lies at 1.0 to 1.2 cm/s after 1 m. At 0.58 cm/s the computed volume at 1.8 m is 0.37 to 0.72 of the equilibrium volume, over the
+# contact times, hold-ups and dissipation rates tried and two limits for the smallest bubble counted.
 
 # %%
 # Bootstrap: the pymrm this page was checked with, and the gallery files it was
@@ -127,7 +128,7 @@ def timed(name, study, *args, **kwargs):
 #
 # This page carries the balance up the column. It asks what the paper's laws say at the six gas rates below 4 cm/s, for which the paper
 # compares no computed size with a measured one, and what happens to the maximum on the way up. The paper's own computed equilibrium
-# sizes do not rise with the gas rate either (Fig. 2 at 3.5 cm/s and the printed radii at 4.4 and 5.2 cm/s; the means differ, see The data).
+# sizes do not rise with the gas rate either (Fig. 2 at 3.5 cm/s, the model bars of Fig. 8 at 5.2 cm/s and the printed radii at 4.4 and 5.2 cm/s; see The data).
 # Page `J2.9` has the two rate laws and the equilibrium radii, page `J2.8` the second break-up law, page `J2.4` the pivots.
 
 # %% [markdown]
@@ -149,7 +150,7 @@ def timed(name, study, *args, **kwargs):
 # bubbles; the density is added in Eq. 29; the wave number in Eq. 26 is $1/d_e$. Eq. 20 prints $r_b$ and leaves unequal pairs open; $r_{ij}$ is used here
 # (R5 has three other rules). The absolute value in Eq. 9 is added. Page 1489 has a second initial film thickness, $10^{-3}$ cm, which acts as $c=0.75$
 # (R3 gives the share of the equilibrium volume at that value). The factor $c$ is not in the paper: it stands for the
-# length in Eq. 20, whose choice the paper calls "arbitrary" (p. 1488). The printed closure is $c=1$. A bubble
+# length in Eq. 20: the paper calls the choice of length "arbitrary", says it "may be considered to be an adjustable variable" and remarks on "the sensitivity of the model to this variable" (p. 1488). The printed closure is $c=1$. A bubble
 # breaks into two daughters "of random size" (p. 1494), taken as uniform in volume.
 #
 # **The column** (this page). With $n(v,z)$ the number of bubbles per volume and unit of $v$ at the height $z$ above the
@@ -206,7 +207,7 @@ for u_ in (0.58, 3.493):
 # Three other figures show the same quantity. Fig. 13 (p. 1495) has a mean volume without salt at 5.2 cm/s, digitised here; Fig. 8
 # (p. 1494) a size distribution at 5.2 cm/s, from `J2.9`. Fig. 2 (p. 1491) is a computed equilibrium distribution at 3.5 cm/s, treated on `J2.9`,
 # as are the printed equilibrium radii at 4.4 and 5.2 cm/s. Here they serve one comparison only: the mean volume of the eight bars of Fig. 2 (digitised
-# on `J2.9`; the bars sum to 1) and the printed radii of the paper's computation at 4.4 and 5.2 cm/s (p. 1494).
+# on `J2.9`; the bars sum to 1), that of the model bars of Fig. 8 (the column `model` of its file) and the printed radii of the paper's computation at 4.4 and 5.2 cm/s (p. 1494).
 
 # %%
 J29 = "J2.9-prince-blanch-coalescence-contact-time"
@@ -222,11 +223,12 @@ MEAS = M.study_measured(PORTS, ZERO_SALT)
 print(FIG[["U_cm_s", "V_bottom_cm3", "V_top_cm3"]].to_string(index=False))
 PRINTED_RADIUS = {4.4: 0.24, 5.2: 0.23}                       # cm, mean radius of the paper's computed equilibrium (p. 1494)
 V_FIG2 = float((FIG2.V_cm3 * FIG2.fraction).sum() / FIG2.fraction.sum())
-say("**The sizes the paper computes.** The bars of its Fig. 2, the equilibrium at 3.5 cm/s, have a mean volume of <<v:.3f>> cm³, the volume of a sphere of radius <<r:.2f>> cm. "
-    "The paper prints mean radii of <<a:.2f>> and <<b:.2f>> cm at 4.4 and 5.2 cm/s. So its computed equilibrium size does not rise with the gas rate. The means are not defined alike "
-    "(a mean volume against a mean radius), so this is a direction, not a size.",
-    v=V_FIG2, r=(3 * V_FIG2 / (4 * np.pi)) ** (1 / 3), a=PRINTED_RADIUS[4.4], b=PRINTED_RADIUS[5.2])
-assert (3 * V_FIG2 / (4 * np.pi)) ** (1 / 3) > PRINTED_RADIUS[4.4] > PRINTED_RADIUS[5.2]
+V_FIG8 = float((FIG8.V_cm3 * FIG8.model).sum() / FIG8.model.sum())
+say("**The sizes the paper computes.** The bars of its Fig. 2 (3.5 cm/s) have a mean volume of <<v:.3f>> cm³, the volume of a sphere of radius <<r:.2f>> cm, and the model bars of its Fig. 8 (5.2 cm/s) "
+    "<<w:.3f>> cm³. So its computed equilibrium size falls between these two gas rates. The paper also prints mean radii of <<a:.2f>> and <<b:.2f>> cm at 4.4 and 5.2 cm/s, "
+    "which fall in the same way.",
+    v=V_FIG2, r=(3 * V_FIG2 / (4 * np.pi)) ** (1 / 3), w=V_FIG8, a=PRINTED_RADIUS[4.4], b=PRINTED_RADIUS[5.2])
+assert V_FIG2 > V_FIG8 and (3 * V_FIG2 / (4 * np.pi)) ** (1 / 3) > PRINTED_RADIUS[4.4] > PRINTED_RADIUS[5.2]
 
 # %% [markdown]
 # ## PyMRM implementation
@@ -255,7 +257,7 @@ CHECK = assert_check_values({k: float(v) for k, v in timed("check table", M.chec
 # %% [markdown]
 # ## Results
 #
-# ### R1. The maximum moves down with height, in the data and in the laws
+# ### R1. The maximum lies at a lower gas rate at the upper port, in the data and in the laws
 
 # %%
 FIGURE = timed("figure", M.study_figure, C0, PORTS)
@@ -317,11 +319,13 @@ say("**The data.** From 1.746 to 3.493 cm/s the volume rises by a factor <<a:.3f
     "and each change is a factor of <<a:.2f>> (up at the lower port) and <<ib:.2f>> (down at the upper port). What supports the shift is the course of the two curves: the lower-port volume rises at <<n1:d>> of the <<m1:d>> steps up to 3.5 cm/s, "
     "and the upper-port volume falls at <<n2:d>> of the <<m2:d>> steps above 1.75 cm/s. The exact places are less certain. At the lower port the curve is flat above 3.5 cm/s: the next point is lower by less than twice "
     "the reading error. At the upper port the largest value is <<p:.3f>> and <<q:.3f>> times its two neighbours. Taking the scatter <<r:.2f>> as the resolution, the data put the upper maximum between "
-    "<<ulo:.2f>> and <<uhi:.2f>> cm/s and the lower maximum at <<llo:.2f>> cm/s or above, not at one value, so the direction of the shift is firmer than its size. The paper does not comment on the shift.",
+    "<<ulo:.2f>> and <<uhi:.2f>> cm/s and the lower maximum at <<llo:.2f>> cm/s or above, not at one value, so the direction of the shift is firmer than its size. "
+    "The two ranges meet at <<ml:.2f>> cm/s, so this resolution alone does not exclude the same gas rate at both ports. The paper does not comment on the shift.",
     a=MEAS["c2b_lower"], b=MEAS["c2b_upper"], ib=1 / MEAS["c2b_upper"], aw=outward(MEAS["c2b_lower_worst"], 2, "least"), bw=outward(MEAS["c2b_upper_worst"], 2, "most"),
     p=MEAS["r1_over_131"], q=MEAS["r1_over_262"], r=SCATTER,
     n1=int((np.diff(PORTS.lower[:6]) > 0).sum()), m1=len(PORTS.lower[:6]) - 1, n2=int((np.diff(PORTS.upper[3:]) < 0).sum()), m2=len(PORTS.upper[3:]) - 1,
-    ulo=min(up_set_), uhi=max(up_set_), llo=min(low_set_))
+    ulo=min(up_set_), uhi=max(up_set_), llo=min(low_set_), ml=max(up_set_))
+assert max(up_set_) == min(low_set_)                                # the two ranges share one end point
 assert PORTS.rates[3] == 1.746 and PORTS.rates[5] == 3.493 and len(PORTS.upper[3:]) == 5       # the steps counted in the text
 assert up_set_ == [r_ for r_ in PORTS.rates if min(up_set_) <= r_ <= max(up_set_)] and low_set_ == [r_ for r_ in PORTS.rates if r_ >= min(low_set_)]
 assert PORTS.lower[5] - PORTS.lower[6] < 2 * 0.0003
@@ -513,6 +517,14 @@ say("With Eq. 27 of Luo and Svendsen for the break-up, an inner maximum stays in
     n=SWAP["c9_lost"], p=outward(SWAP["c9_prominence"], 3, "least"), s=SWAP["c9_step"], a=SWAP["c9_fall_min"], b=SWAP["c9_fall_max"], c=PEAK_LUO["min_1m"], d=PEAK_LUO["max_1m"],
     e=PEAK_LUO["min_2m"], f=PEAK_LUO["max_2m"], g=PEAK_LUO["max_4m"], h=SWAP["c9_area_min"], i=SWAP["c9_area_max"],
     lo1=LUO_LIMITS["lows"][0], hi1=LUO_LIMITS["highs"][0], lo2=LUO_LIMITS["lows"][1], hi2=LUO_LIMITS["highs"][1])
+SWAP_SWARM = M.study_swap_holdup(FAST, PORTS)
+print("hold-up from U = 25 phi (1 - phi)^1.4, c = 1: smallest bubble counted (cm3), largest upper-port volume at (cm/s), rise of the equilibrium volume at the two highest of the six rates (%), fall 0.58 to 3.493 cm/s")
+for r_ in SWAP_SWARM["rows"]:
+    print(f"  {r_[0]:7.0e}  {r_[1]:6.3f}  {r_[2]:+.1f}  {r_[3]:.2f}")
+say("These runs use the hold-up of Eq. 11. With the hold-up from $U = 25\\phi(1-\\phi)^{1.4}$ and $c=1$ the equilibrium volume rises again, by <<a:.1f>> % with the smallest bubble counted at 1e-5 cm³ and "
+    "<<b:.1f>> % at 1e-3 cm³, from <<u1:.2f>> to <<u2:.3f>> cm/s, and with 1e-5 cm³ the largest upper-port volume is at <<m:.3f>> cm/s, the end of the range. The statements above are for the hold-up of Eq. 11.",
+    a=SWAP_SWARM["rows"][0][2], b=SWAP_SWARM["rows"][1][2], u1=PORTS.rates[4], u2=PORTS.rates[5], m=SWAP_SWARM["rows"][0][1])
+assert SWAP_SWARM["rows"][0][1] == PORTS.rates[5] and min(r_[2] for r_ in SWAP_SWARM["rows"]) > 0
 
 # %% [markdown]
 # ### R7. Backmixing of the gas
@@ -533,9 +545,12 @@ say("At $c=2$ and the hold-up of Eq. 11, at one and two times the liquid value t
     a=outward(100 * MIX["c10_drop_1"], 1, "most"), b=outward(100 * MIX["c10_drop_2"], 1, "most"), c=MIX["c10_rate_2"], e=MIX["c10_prominence_10"], f=MIX["c10_rate_5"])
 MIX_C1 = timed("dispersion", M.study_dispersion, replace(FAST, contact=1.0), PORTS, (1.0, 2.0))
 MIX_H75 = timed("dispersion", M.study_dispersion, replace(FAST, holdup_factor=0.75), PORTS, (1.0, 2.0))
+MIX_H15 = timed("dispersion", M.study_dispersion, replace(FAST, holdup_factor=1.5), PORTS, (1.0, 2.0))
 say("At $c=1$ the drops are at most <<a:.1f>> % and <<b:.1f>> %: the 10 % that holds at $c=2$ does not hold at $c=1$. At 0.75 times the hold-up, with no dispersion the largest value is at <<c:.3f>> cm/s "
-    "and with one or two times the liquid value it moves to <<d:.3f>> cm/s. An inner maximum stays in both: the dispersion changes its place by one measured rate.",
-    a=outward(100 * MIX_C1["c10_drop_1"], 1, "most"), b=outward(100 * MIX_C1["c10_drop_2"], 1, "most"), c=PORTS.rates[int(np.argmax(MIX_H75["plain"]))], d=MIX_H75["c10_rate_1"])
+    "and with one or two times the liquid value it moves to <<d:.3f>> cm/s. An inner maximum stays in both: the dispersion changes its place by one measured rate. "
+    "At 1.5 times the hold-up of Eq. 11 and $c=2$ the drops are at most <<e:.1f>> % and <<f:.1f>> %.",
+    a=outward(100 * MIX_C1["c10_drop_1"], 1, "most"), b=outward(100 * MIX_C1["c10_drop_2"], 1, "most"), c=PORTS.rates[int(np.argmax(MIX_H75["plain"]))], d=MIX_H75["c10_rate_1"],
+    e=outward(100 * MIX_H15["c10_drop_1"], 1, "most"), f=outward(100 * MIX_H15["c10_drop_2"], 1, "most"))
 assert MIX_C1["c10_rate_1"] == MIX_C1["c10_rate_2"] == PORTS.rates[3] and MIX_H75["c10_rate_1"] == MIX_H75["c10_rate_2"] and 1 < MIX_C1["c10_prominence_1"] and 1 < MIX_H75["c10_prominence_1"]
 assert 0 < int(np.argmax(MIX_H75["plain"])) < 5 and PORTS.rates.index(MIX_H75["c10_rate_1"]) == PORTS.rates.index(PORTS.rates[int(np.argmax(MIX_H75["plain"]))]) + 1
 
@@ -768,17 +783,17 @@ print(f"run time (here {time.time() - T_START:.0f} s: " + ", ".join(f"{k} {v:.0f
 #
 # - **Before reading a measured size as an equilibrium size, compute the rise it needs.** `approach(u_gas, cfg, v0)` gives the rise in cm
 #   over which bubbles grow from the mean volume `v0` (cm³) to 0.9 of the equilibrium volume. It returns 0 for every `v0` above that,
-#   also for bubbles far larger than equilibrium: compare `v0` with `balanced(u_gas, cfg)[0]` first. Set `diameter`, `depth` (cm) and
+#   also for bubbles far larger than equilibrium: compare `v0` with `balanced(u_gas, cfg)[0]` first. `approach` uses the number mean, which depends on the smallest bubbles; for the law of Luo and Svendsen follow `balance.sauter` over `balance.march` instead. Set `diameter`, `depth` (cm) and
 #   `contact` in `Config`; the default `contact` is 2, not the printed closure 1. The example below does it for a column of
 #   60 cm with 4 m of water at 2 cm/s and a start at 0.03 cm³.
 # - **Supply your own hold-up.** The level depends on it. `holdup_factor` scales Eq. 11 of Akita and Yoshida, whose runs with water and air cover
-#   23.8 to 1510 m/h (0.66 to 42 cm/s) in columns of 15 and 60 cm.
+#   23.8 to 894 m/h in columns of 15 cm and 44.2 to 1510 m/h (1.2 to 42 cm/s) in one of 60 cm.
 # - **Do not use these laws for the effect of the column diameter.** Below 4.0 cm/s they contain it in the hold-up only, and in Eq. 11
 #   it cancels. Measured sizes do depend on it: Akita and Yoshida (1974, p. 87) found for the volume-to-surface mean diameter an exponent of
-#   $-0.3 \pm 0.04$ on the column diameter, from water and air in columns of 7.7, 15 and 30 cm.
+#   $-0.3 \pm 0.04$ on the column diameter, from four liquids with air: water in columns of 7.7, 15 and 30 cm, and methanol, glycol and carbon tetrachloride in 7.7 and 15 cm.
 # - **Backmixing:** `dispersed_port(balance, w0, multiple)` needs a dispersion coefficient of the gas, given as a multiple of the liquid
 #   value; the page has only that scale. `domain` (lower port to surface) and `port` (the height read), both in cm above the lower port,
-#   default to `Config.depth - 80` and `Config.depth - 100`, the values of this column (120 and 100 at a depth of 200 cm); set them for other ports.
+#   default to `Config.depth - 80` and `Config.depth - 100`, the values of this column (120 and 100 at a depth of 200 cm); set them for other ports. It returns the size distribution (`balance.mean` gives the mean volume). For a depth of 100 cm or less the defaults leave no room above the upper port and it raises `ValueError`: set `domain` and `port` yourself.
 # - **Another break-up law:** `Config(breakup="luo")`. For that law compare Sauter diameters, not number means.
 # - **Related pages:** `J2.9` (the two rate laws), `J2.8` (the second break-up law), `J2.4` (the fixed pivot), `J2.7` and `J2.1` (population balances),
 #   `F2.1` (dispersion in tall columns), `F1.1` (the hold-up correlation).

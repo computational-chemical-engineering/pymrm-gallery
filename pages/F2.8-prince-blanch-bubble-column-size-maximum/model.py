@@ -509,9 +509,13 @@ def dispersed_port(balance, w0, multiple, cells=60, domain=None, port=None):
     ``domain`` is the height from the lower port to the liquid surface and ``port`` the height read, both in cm above
     the lower port. They follow ``balance.cfg.depth``: the lower port stands 80 cm above the spargers and the upper
     port 20 cm below the surface (p. 1492), so a depth of 200 cm gives 120 and 100.
+    Raises ``ValueError`` unless ``0 < port <= domain``, which a depth of 100 cm or less violates with the defaults.
     """
     domain = balance.cfg.depth - LOWER_PORT if domain is None else domain
     port = balance.cfg.depth - LOWER_PORT - 20.0 if port is None else port
+    if not 0 < port <= domain:
+        raise ValueError(f"port {port:g} cm must lie above the lower port and not above the surface, domain {domain:g} cm; "
+                         "for a depth of 100 cm or less set domain and port")
     spread = multiple * liquid_dispersion(balance.u_gas, balance.cfg)
     guess = column(balance, w0, cells, domain, max(spread, 0.0)).w
     return column(balance, w0, cells, domain, spread, "vanleer", guess).at(port)
@@ -903,6 +907,21 @@ def study_swap(cfg, ports, contacts=CONTACTS, firsts=(1e-5, 1e-3)):
     return {"rows": rows, "c9_lost": int((~inside).sum()),
             "c9_prominence": prom.min(), "c9_step": step.max(), "c9_fall_min": fall.min(), "c9_fall_max": fall.max(),
             "c9_area_min": area.min(), "c9_area_max": area.max()}
+
+
+def study_swap_holdup(cfg, ports, law="swarm", contact=1.0, firsts=(1e-5, 1e-3)):
+    """C9: the break-up law of Luo and Svendsen with another hold-up law, at one contact-time factor.
+
+    Each row is (smallest bubble counted, rate of the largest upper-port volume, rise of the equilibrium volume
+    from the second highest to the highest of the six rates, in %, fall of the equilibrium volume over the six rates).
+    """
+    six, rows = ports.first(6), []
+    for first in firsts:
+        k = replace(cfg, contact=contact, breakup="luo", first=first, holdup_law=law)
+        eq = equilibrium_curve(k, six.rates)
+        _, i = prominence(port_curve(k, six))
+        rows.append((first, six.rates[i], 100 * (eq[-1] / eq[-2] - 1), eq[0] / eq[-1]))
+    return {"rows": rows, "c9_rise_pct": max(r[2] for r in rows)}
 
 
 READINGS = (  # (name, changes of the configuration, start distribution, factor or value of the lower-port sizes)
