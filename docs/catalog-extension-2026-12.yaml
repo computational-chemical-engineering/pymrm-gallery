@@ -6947,9 +6947,9 @@ cases:
   - S10
   tier: T3
   priority: P2
-  overlaps: J3.22 (steady version), J3.11.
+  overlaps: J3.22 (steady, and a galvanostatic pulse), J3.11.
   pre2000: false
-  note: 'Pairs with J3.22: the same page code with a time loop.'
+  note: Pairs with J3.22, which already has the time loop.
   search_cluster: ECHEM
   references:
   - role: primary

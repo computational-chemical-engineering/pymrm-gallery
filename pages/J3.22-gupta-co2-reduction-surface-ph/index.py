@@ -27,14 +27,14 @@
 # **Catalog ID:** `J3.22` · **Structures:** `S3`, `S4` · **Tier:** T1
 #
 # **A cathode that reduces CO2 in bicarbonate solution makes hydroxide, which raises the pH at its surface and uses up
-# part of the CO2 there. Gupta, Gattrell and MacDougall (2006) computed both with one slow step, the reaction of CO2 with
-# hydroxide, and left out the reaction of CO2 with water. This page adds it with the rate constant of Weng et al. (2018);
-# it is then the faster of the two below pH 8.8. After the current of the paper's pulse stops (0.1 M KHCO3, a layer of
-# 0.1 mm, 5 s at 50 A/m2), the computed pH comes back to within 0.3 of the bulk value in 4.0 s instead of 10.5 s; at the
-# end of the paper's 5 s rest it is 6.9 instead of 8.3. In stronger solutions the reaction changes less, and no
-# measurement on this page tests these results.**
+# part of the CO2 there. Gupta, Gattrell and MacDougall (2006) computed both with one slow step, the reaction of CO2
+# with hydroxide, and left out the reaction of CO2 with water as negligible above pH 7.4. This page adds it with the
+# rate constant of Weng et al. (2018); it is then the faster of the two below pH 8.8. After the current of the paper's
+# pulse stops (0.1 M KHCO3, a layer of 0.1 mm, 5 s at 50 A/m2), the computed pH comes back to within 0.3 of the bulk
+# value in 4.0 s instead of 10.5 s; at the end of the paper's 5 s rest it is 6.9 instead of 8.3. In stronger solutions
+# the pH at the end of that rest changes less, and no measurement on this page tests these results.**
 #
-# These two return times assume that the rest goes on beyond the 5 s of the paper.
+# The 10.5 s needs a longer rest than the paper's; both times depend strongly on the thickness of the layer.
 #
 # In the steady state the CO2 at the electrode lies between two closed-form limits. In 0.5 M KHCO3 at 50 A/m² and a layer
 # of 0.1 mm the paper's scheme leaves 0.0247 M. It would be 0.0052 M with all reactions at equilibrium and 0.0302 M if
@@ -197,7 +197,7 @@ print("bulk pH: " + ", ".join(f"{c:g} M {M.ph_of(M.bulk_state(c)[3]):.2f}" for c
 #
 # Used: Fig. 6 (28 surface symbols; the 14 bulk symbols are not used), Fig. 8 (14 potentials) and Fig. 10 (two pulses).
 # Not used in the scores: Figs. 2 to 5 and 9 (surfaces in three dimensions). For the base case the text prints the end of
-# Fig. 2, pH 9.3, and Fig. 3 ends at about 0.0247 M CO2 (read by eye, to about 0.0002); section C compares. Also not used:
+# Fig. 2, pH 9.3, and Fig. 3 ends at about 0.0246 M CO2 (read by eye, to about 0.0002); section C compares. Also not used:
 # Fig. 7 (the shares of formate and CO are not printed) and Fig. 11, which draws the pulse of p. 171 from about pH 6.8 to
 # 9.2 and back to 8.4, where the text prints 9.79 and 8.31.
 
@@ -492,6 +492,9 @@ TIMES["B"] = time.time() - _t
 # 2. **Table 2** lists the two values under each other's heading. Weng et al. (2018), Table 1, print 1.185e-5 cm²/s for HCO$_3^-$ and 0.923e-5 for
 #    CO$_3^{2-}$; Gupta et al. print 9.23e-10 m²/s under HCO$_3^-$ and 1.19e-9 under CO$_3^{2-}$. The page has this one printed source for the order.
 #
+# Other inconsistencies in print: Table 1 labels the reverse constant of reaction (4) $k_{1f}/K_2$, its value is $k_{2f}/K_2$; p. 171 names
+# Table 2 for the product mix of Table 3; Fig. 11 draws other pulse values than p. 171 prints.
+#
 # The table gives the largest pH gap between model and figure. $k_{2f}$ is taken as printed (1e8, "assumed") and then fitted, one number for each row, to all of Figs. 6
 # and 8 with equal weights (0.01 pH, 1 % CO2; CHOSEN). Fig. 10 is in no fit. The digitised pH is good to about 0.01 (Figs. 6 and 8) and 0.02 (Fig. 10).
 
@@ -548,7 +551,7 @@ The match holds for the CHOSEN reference viscosity: the paper gives the coeffici
 gap on Fig. 6a is <<vw:.2f>>. With hydrogen counted and Table 2 as printed, Fig. 6b is missed by <<bh:.3f>>.
 
 **Fig. 3.** For the base case the page computes <<f3:.4f>> M CO2 at the electrode; with Eq. 16 as printed it computes <<f3h:.4f>> M and with Table 2 as printed <<f3d:.4f>> M
-(Fig. 3 ends at about 0.0247 M, read by eye).
+(Fig. 3 ends at about 0.0246 M, read by eye).
 
 **Other constants free.** With Table 2 as printed and four other constants fitted, Figs. 6 and 8 come within <<r1:.3f>>, but Fig. 10, which was not
 fitted, is missed by <<r2:.2f>>. Without hydrogen and with three constants fitted, Fig. 8 is still missed by <<r3:.2f>>.
@@ -766,7 +769,7 @@ print(f"after 2 s on: pH {M.pulse_end(_p, 0)[0]:.2f}; after 3 s off: pH {M.pulse
 #
 # %%
 # The CO2 of the gas is an input: 10 % CO2 instead of 101.3 kPa, at 5 A/m² in 0.5 M KHCO3.
-_g = M.Case(current=5.0)
+_g = M.Case(current=5.0, kw=M.KW_WENG)
 for lab_, case_ in (("101.3 kPa CO2", _g), ("10 % CO2", replace(_g, co2_bulk=0.1 * M.CO2_BULK))):
     q_ = M.surface_state(case_)
     print(f"{lab_}: CO2 at the electrode {q_['co2']:.4f} M, pH {q_['pH']:.2f}")
@@ -780,8 +783,8 @@ for lab_, case_ in (("101.3 kPa CO2", _g), ("10 % CO2", replace(_g, co2_bulk=0.1
 # - rate and equilibrium constants at your temperature. The defaults are for 25 °C, `ph_of` takes 1e-14 for the ion product of water, and the temperature of $k_w$ is unchecked;
 # - the viscosity `mu` of your solution (mPa s) if it is not KHCO3 up to 2 M (the table ends there).
 #
-# **Keep the reaction with water** (`kw`) in the model: it costs one term. In a steady state it matters most at small currents (Fig. 8). In a rest it changes when the pH falls to that of
-# the bulk, so the difference rises to a maximum during the rest and is small once both schemes are back: run your own pulse with and without `kw`. Stronger solutions leave less to change. Look at the
+# **Keep the reaction with water** (`kw=M.KW_WENG`; the default 0 is the paper's scheme) in the model: it costs one term. In a steady state it matters most at small currents (Fig. 8). In a rest it changes when the pH falls to that of
+# the bulk, so the difference rises to a maximum during the rest and is small once both schemes are back: run your own pulse with and without `kw`. At the end of a 5 s rest stronger solutions leave less to change. Look at the
 # sign of the surface CO2: a negative value means that the layer cannot supply the current with that product mix. Migration (`migration=True`) matters for weak solutions at high current.
 #
 # **Related pages:** `J3.11` (the same kind of layer on silver, with both CO2 reactions, migration and electrode kinetics), `J3.1` (electrode kinetics alone), `F3.1` (the Hatta number), `F3.5` (reversible
