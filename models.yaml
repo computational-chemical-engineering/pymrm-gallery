@@ -9204,7 +9204,7 @@ models:
       Selemion AMV, fades slowest at first and ends worst, its capacity running down towards zero, while Selemion CMV
       and Nafion 115 settle at a level. A vanadium balance derived on the page gives the reason: with AMV the negative tank
       loses vanadium at every state of charge. The page also gives the number of cycles between remixings. Water transfer,
-      migration and convection are left out, and no measured data are compared.
+      migration and convection are left out, and no measurement tests the levels.
     section: J
     status: planned
     tier: T1

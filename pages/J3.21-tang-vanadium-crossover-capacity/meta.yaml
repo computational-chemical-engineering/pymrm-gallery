@@ -56,7 +56,7 @@ adds: >
   bounds, BlockLayout, checks.check_jacobian, checks.observed_orders and checks.find_roots. One Newton solve of a closed
   cycle gives the level without a long march. The level, the condition for it, the course of AMV after cycle 200, the
   effect of errors in the coefficients and the remixing intervals are the page's own. The paper already says that AMV
-  declines more slowly at first and ends lower at cycle 200, and that relative values of the coefficients matter
+  declines more slowly than CMV at first and ends lower at cycle 200, and that relative values of the coefficients matter
   (pp. 10741, 10742, 10745).
 
 agreement: >

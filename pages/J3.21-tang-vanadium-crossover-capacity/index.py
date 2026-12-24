@@ -27,18 +27,18 @@
 # **Catalog ID:** `J3.21` · **Structures:** `S1` · **Tier:** T1
 #
 # A vanadium flow battery loses capacity when vanadium ions leak through its membrane (crossover) and pile up in one of the two tanks.
-# **In the leak model of Tang, Bao and Skyllas-Kazacos (2011) the membrane that leaks least, Selemion AMV, fades slowest at first and ends worst: started
-# from equal tanks and followed past the paper's 200 cycles, its capacity runs down towards zero, while the two leakier membranes settle, near 85 % of the
-# first cycle for Selemion CMV and near 89 % for Nafion 115.**
-# The paper itself reports AMV as the slowest at first and the lowest at cycle 200 (pp. 10741, 10742); where each cell ends is worked out here.
-# The reason lies in the ratios of the four leak coefficients of AMV, not in their size: its negative tank loses vanadium at every state of charge, at any current and voltage limits, so the loss
-# goes on until the capacity is zero. The model has diffusion only, no side reactions and one set of measured coefficients; in a real cell the current, the water
-# and the flow also carry vanadium and can turn the direction of the loss, so this is no advice on which membrane to choose.
+# **In the leak model of Tang, Bao and Skyllas-Kazacos (2011), run from equal tanks at 60 mA/cm² and 1.7/1.1 V but past its 200 cycles, the membrane that leaks
+# least, Selemion AMV, fades slowest at first and ends worst: its capacity runs down towards zero, while the two leakier membranes settle, near 85 % of the first
+# cycle for Selemion CMV and near 89 % for Nafion 115.**
+# The paper already shows the slow start of AMV, its lowest capacity at cycle 200 and the role of the relative leak coefficients (pp. 10741, 10742); where each cell ends is worked out here.
+# With the coefficient ratios of AMV the negative tank loses vanadium at every state of charge, at any current and voltage limits, so the loss goes on until the capacity is zero.
+# The model has diffusion only and one set of measured coefficients; in a real cell the current and the water also carry vanadium and can turn the direction of the loss, so this
+# is no advice on choosing a membrane.
 #
 # **Remixing** is here a return to the start state; the charge that separates the electrolyte again is not counted. At 60 mA/cm² and 1.7/1.1 V the model stays at
 # or above 95 % up to cycle 66 for AMV, 42 for Nafion 115 and 29 for CMV. Do not choose a membrane by this order: at 90 % Nafion 115 comes first (143, against 113 for AMV
-# and 66 for CMV). At 20 mA/cm² and 95 % the counts are 15 for AMV, 8 for Nafion 115 and 6 for CMV, and with random errors of 10 % in the coefficients AMV has the
-# largest count at 95 % in only about half of the draws.
+# and 66 for CMV). At 20 mA/cm² and 95 % the counts are 15 for AMV, 8 for Nafion 115 and 6 for CMV. Random errors of 10 % in the coefficients change the order too: at 60 mA/cm² and
+# 95 % AMV has the largest count in only about half of the draws.
 #
 # **Not in the model:** water transfer, migration and convection through the membrane. They can turn the direction of the
 # net transfer: the model of Knehr et al. (2012, p. A1456), which has them, finds vanadium moving from the positive to the negative tank with Nafion 117,
@@ -103,14 +103,14 @@ def say(text, **v):
 # A vanadium flow battery holds V²⁺/V³⁺ in the negative tank and V⁴⁺/V⁵⁺ in the positive one. All four ions leak through the
 # membrane, react with what they meet, and shift vanadium from one tank to the other. The capacity falls with the tank that runs
 # short. Tang et al. put measured diffusion coefficients for three membranes into a mixed-tank model and simulated 200 cycles.
-# They report 85.5, 81.2 and 89.4 % of the capacity left, and say that CMV and Nafion 115 reach or approach a steady state in that time
+# They report 85.5 % (CMV), 81.2 % (AMV) and 89.4 % (Nafion 115) of the capacity left, and say that CMV and Nafion 115 reach or approach a steady state in that time
 # (pp. 10741 to 10743). For AMV they expect one as well: concentrations and capacity "should reach a steady state after a certain number of
 # charge–discharge cycles, although this is not observed within the 200 cycles simulated here" (p. 10742). No level is printed for it.
 # This page asks where each cell ends.
 #
 # **What is already in print.** Tang et al. state that larger coefficients level off in fewer cycles (p. 10747), that the relative
 # values set the direction of the accumulation (p. 10743) and matter for reaching a steady state (p. 10742), that the capacity with AMV declines much more slowly than with CMV at first and has still dropped more after 200 cycles (p. 10741), that its decline
-# continues where CMV reaches a steady state (p. 10742), that other relative values of the coefficients could possibly give different trends even in the same order of diffusion rates (p. 10745, from extra simulations), and that remixing the tanks restores this loss (p. 10739). Knehr et al. (2012) say
+# continues where CMV reaches a steady state (p. 10742), that other relative values of the coefficients could possibly give different trends even in the same order of diffusion rates (p. 10745, from extra simulations), and that remixing the tanks restores this loss (p. 10739). They propose the model for deciding when to remix (abstract, pp. 10738, 10747), without giving an interval. Knehr et al. (2012) say
 # that the depleted half-cell limits the charging time (p. A1455), and report that the models before theirs explain the direction by the average coefficients of V²⁺ and V³⁺
 # against those of V⁴⁺ and V⁵⁺ (p. A1456). Neyhouse et al. (2022, PDF pp. 10 and 11) compute capacities that approach a steady value for other redox couples,
 # discuss remixing at a threshold, and cite experiments in which more selective membranes faded faster. The level formula, the
@@ -136,7 +136,7 @@ def say(text, **v):
 # - Eq. 10 prints the sign ± in front of all four currents. Vanadium would then be made on charge; reactions (1) and (2) consume V³⁺ and V⁴⁺.
 # - Table 1 gives the coefficients in dm/s, the symbol list in dm²/s, and Eq. 10 divides by the thickness $d$. The page reads Table 1 as already divided by $d$.
 # - Eq. 12 has no resistance term, although the text announces it.
-# - The paper does not say whether "capacity" is that of charge or discharge, or which cycle is 100 %.
+# - The paper does not say whether "capacity" is that of charge or discharge, and says only "original capacity" (p. 10743), not which cycle is 100 %.
 #
 # | symbol | meaning | code |
 # |---|---|---|
@@ -174,9 +174,9 @@ print(f"Nafion 115 with k2 in dm2/s: V2+ at 1 mol/L would leak {M.MEMBRANES['N11
 # %% [markdown]
 # ## The data
 #
-# **No measurement is used on this page.** The two files hold the paper's own simulated curves, read from the vector graphics of the PDF
+# **No measurement decides anything on this page.** The two files hold the paper's own simulated curves, read from the vector graphics of the PDF
 # (DIGITISED, tier 6): the capacity against cycle number of seven runs, and the vanadium in each tank against time of three. They show which
-# reading of the equations the authors solved. The measured curves in Figs. 1 and 2 are not used (see Validation). Figures of the same runs that were not
+# reading of the equations the authors solved. Two points of the measured curve of Fig. 1b are read by eye for a remark under Validation; Fig. 2 is not used. Figures of the same runs that were not
 # digitised: 4, 16 and 19 (voltage), 6, 8, 11, 14, 15 (lower panel) and 20 (each ion), 21 (tank totals with side reactions) and 22 (protons).
 # The check values come from separate scripts, not from this page's code.
 
@@ -430,8 +430,9 @@ FIG1B = {3: 90.0, 40: 56.9}  # mAh, read by eye from Fig. 1b (p. 10738) at 600 p
 _read = 100 * FIG1B[40] / FIG1B[3]
 say("**A measured curve.** The measured curves of Figs. 1 and 2 are not a test of the model. For the sealed cell of Fig. 1 the paper gives the current density (20 mA/cm²) and "
     "\"a perfluorinated cation exchange membrane\" (p. 10738), but the text and captions name no membrane, vanadium concentration or volume (searched by words). Fig. 2 is an open cell "
-    "whose loss the paper attributes mainly to air oxidation (p. 10739). Fig. 1b, whose loss the paper attributes mainly to diffusion (p. 10738), falls from <<a:.0f>> mAh at cycle 3 to <<b:.0f>> mAh at cycle 40, "
-    "<<r:.0f>> % (read from the figure, each within 0.5 mAh), and is still falling. The model with the Nafion 115 coefficients keeps <<m:.0f>> % between the same cycles at 20 mA/cm², "
+    "whose loss the paper attributes mainly to air oxidation (p. 10739). The authors set its loss of 86 % in 20 cycles beside their run with a current efficiency η = 0.9 (87 %) and conclude a 10 % loss of current "
+    "efficiency (p. 10744); η is chosen there, so this too is no test of the leak terms. Fig. 1b, whose loss the paper attributes mainly to diffusion (p. 10738), falls from <<a:.0f>> mAh at cycle 3 to <<b:.0f>> mAh at cycle 40, "
+    "<<r:.0f>> % (read from the figure, each within 0.5 mAh), and is still falling. The model with the Nafion 115 coefficients keeps <<m:.0f>> % between the same cycles at 20 mA/cm², 2 mol/L and 1.7/1.1 V (the measured cell was discharged to about 0.5 V, Fig. 1a), "
     "<<g:.0f>> points more, and the same at any tank volume: at a tenth of the volume the two fractions agree to 10⁻⁹ in relative terms (here <<v:.0e>>). The cell is not identified, so this is no test and no measurement supports the levels of this page.",
     a=FIG1B[3], b=FIG1B[40], r=_read, m=B["sealed_kept"], g=B["sealed_kept"] - _read, v=B["sealed_volume_gap"])
 
@@ -601,7 +602,7 @@ print(f"run time (here {time.time() - T_START:.0f} s; " + ", ".join(f"{k} {v:.1f
 # Little, and no spatial operator: four concentrations in time are an ordinary initial value problem, and SciPy solves it as well. pymrm supplies
 # `newton` with bounds and an exact Jacobian, `BlockLayout` for concentrations and unknown times in one vector, and the checks `check_jacobian`, `observed_orders` and
 # `find_roots`. The one practical gain is the level from a single Newton solve of a closed cycle in place of a march of hundreds of cycles. The page adds to the paper the
-# level, the condition for it, the course of AMV after cycle 200, the effect of errors in the coefficients and the remixing intervals. The paper already says that AMV declines more slowly at first and ends lower at cycle 200,
+# level, the condition for it, the course of AMV after cycle 200, the effect of errors in the coefficients and the remixing intervals. The paper already says that AMV declines more slowly than CMV at first and ends lower at cycle 200, that the model can tell when to remix,
 # and that relative values of the coefficients matter (pp. 10741, 10742, 10745).
 
 # %% [markdown]
@@ -610,7 +611,8 @@ print(f"run time (here {time.time() - T_START:.0f} s; " + ", ".join(f"{k} {v:.1f
 # - **Another membrane or cell:** `Cell(k=(k2, k3, k4, k5), current=..., ...)`. Supply the four coefficients divided by the thickness, in dm/s (m²/s over m, times 10), the area, the
 #   volume of one tank, the resistance, the current and the voltage limits. `march(cell, n)` gives the cycles and `level(cell)` the level.
 # - **Estimate first:** `closed_level(k)` needs the four coefficients and no solver. It holds for equal tanks and nearly full charge and discharge. It returns `has_level`, True when a level above zero
-#   exists (the numerator of the fraction is positive), and `fraction`, the level as a part of $c_0FV$; call `level` only when `has_level` is True, since a fraction above zero or above 1 can come with no level (R2).
+#   exists (the numerator of the fraction is positive), and `fraction`, the level as a part of $c_0FV$; call `level` only when `has_level` is True, since a fraction above zero or above 1 can come with no level (R2). For tanks that do not start at 2 mol/L pass `c0`.
+# - **When `march` or `level` stops with "held by a bound",** the cell cannot reach its voltage limits: check the units of the coefficients, the current and the limits.
 # - **A higher current** also raises the ohmic drop and narrows the swing, and the closed form gets worse; the next cell shows by how much for a made-up membrane.
 # - **Before trusting a level, vary the coefficients** within their errors, as in R3.
 # - **Unequal starts:** `start_state(a)` puts `a` mol/L in the negative and `4 - a` in the positive tank. `closed_level` does not cover them.
