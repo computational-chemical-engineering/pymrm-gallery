@@ -42,11 +42,12 @@ reference_read_from:
   container: "Industrial & Engineering Chemistry Research 46, 2823-2833"
   doi: "10.1021/ie051104r"
   note: >
-    Eqs. 17 to 22 (p. 2827) only: the diffusivity and Henry constant of CO2 and N2O in water, after Versteeg and van
-    Swaaij (1988), which Derks et al. cite and, except for one, do not print.
+    Eqs. 17 to 22 (p. 2827) only: the diffusivity and Henry constant of CO2 and N2O in water, the diffusivities after
+    Versteeg and van Swaaij (1988), the Henry constants credited there to Aboudheir et al.; Derks et al. cite Versteeg and
+    van Swaaij for the conversion and print only the diffusivity of N2O.
 
 pymrm_min_version: "3.4.1"
-runtime_seconds: 13
+runtime_seconds: 16
 datasets:
   - derks2006-tables3-5.csv
   - derks2006-tables6-9.csv
@@ -72,5 +73,6 @@ agreement: >
 
 caveats: >
   Only the Bishnoi and Rochelle set is a prediction. The gas-film bound of that paper is as large as the gaps between the sets,
-  and the second mixed set is not separated on all runs or with a lower piperazine diffusivity. The cause of the deviation at
+  and the second mixed set is not separated with a piperazine diffusivity 20 % lower. Near the ceiling (55 mbar and more) the
+  water properties give fluxes about 20 % too low with either constant. The cause of the deviation at
   40 C is not established.

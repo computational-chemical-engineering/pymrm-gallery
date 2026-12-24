@@ -5063,9 +5063,9 @@ models:
     title: "CO2 absorption into aqueous piperazine: a rate constant and the CO2 properties that belong to it"
     description: >
       The printed absorption rates of Derks et al. (2006, stirred cell) for CO2 in aqueous piperazine, calculated with
-      a film model from two published rate constants, theirs and that of Bishnoi and Rochelle (2000, wetted wall), each
-      with its own CO2 diffusivity and solubility and with those of the other paper. The film is also solved with the
-      reversible 2:1 reaction, to see how much of the deviation at 40 C reversibility explains.
+      DeCoursey's enhancement factor from two published rate constants, theirs and that of Bishnoi and Rochelle (2000,
+      wetted wall), each with its own CO2 diffusivity and solubility and with those of the other paper. A film is also
+      solved with the reversible 2:1 reaction, to see how much of the deviation at 40 C reversibility explains.
     section: C
     status: planned
     tier: T1

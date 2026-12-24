@@ -46,6 +46,8 @@ class Config:
         Let the lines of BR's Fig. 12 have an intercept.
     kg_move : float
         Relative change of BR's gas-film coefficient in the test of their 10 % bound.
+    rule : float
+        Factor of DK's run rule, E_inf > rule x E.
     """
 
     nu: float = 2.0
@@ -60,6 +62,7 @@ class Config:
     newton_tol: float = 1e-9
     intercept: bool = True
     kg_move: float = 0.1
+    rule: float = 1.2
 
 
 BASE = Config()
@@ -275,11 +278,11 @@ class Series:
         # the authors' run rule, E_inf > 1.2 E, always with the printed D_PZ and k_L, so that a variant keeps the runs
         r0 = np.sqrt(float(row["D_PZ_1e9_m2_s"]) * 1e-9 / self.D)
         E0 = self.J / (float(row["kL_1e5_m_s"]) * 1e-5 * self.interface(self.P))
-        self.margin = einf_irreversible(self.c, self.interface(self.P), r0, cfg.nu) / (1.2 * E0) - 1.0
+        self.margin = einf_irreversible(self.c, self.interface(self.P), r0, cfg.nu) / (cfg.rule * E0) - 1.0
         self.used = self.margin > 0.0
         self.r = np.sqrt(self.D_pz / self.D)
         self.E = self.J / (self.kL * self.interface(self.P))
-        self.margin_rev = einf_reversible(self.c, self.interface(self.P), self.r, self.K) / (1.2 * self.E) - 1.0
+        self.margin_rev = einf_reversible(self.c, self.interface(self.P), self.r, self.K) / (cfg.rule * self.E) - 1.0
 
     def interface(self, P, m=None):
         """CO2 concentration in the liquid at the interface, kmol/m3."""
@@ -458,6 +461,7 @@ def study_orders(data, cfg=BASE, ns=(100, 200, 400, 800)):
     """Orders of E at the eight points: from successive differences and against the collocation; round-off companion."""
     own, ref, table = [], [], {}
     floor = {True: [], False: []}
+    start, diff = [], []                                           # diff: (ratio, grid difference over E) at 463 mbar
     for name, Ha, c, ci, r, K in _film_cases(load_series(data["runs"], data["table"], cfg)):
         E = [ReactiveFilm(Ha, c, ci, r, K, n, cfg).solve().E for n in ns]
         d = np.abs(np.diff(E))
@@ -465,12 +469,17 @@ def study_orders(data, cfg=BASE, ns=(100, 200, 400, 800)):
         o1, o2 = np.log2(d[:-1] / d[1:]), np.log2(e[:-1] / e[1:])
         film = ReactiveFilm(Ha, c, ci, r, K, ns[-1], cfg)          # the finest solve again from another start
         guess = film.initial_guess() * np.array([1.05, 0.95])
-        floor[ci > 0.01].append(abs(film.solve(guess).E - E[-1]) / d[-1])   # above 0.01 kmol/m3: the 463 mbar point
+        change = abs(film.solve(guess).E - E[-1])
+        floor[ci > 0.01].append(change / d[-1])                    # above 0.01 kmol/m3: the 463 mbar point
+        start.append(change / E[-1])
+        if ci > 0.01:
+            diff.append((change / d[-1], d[-1] / E[-1]))
         own += list(o1)
         ref += list(o2)
         table[name] = (E, o1, o2)
     return {"c2_order_min": min(own), "c2_order_max": max(own), "c2_ref_order_min": min(ref), "c2_ref_order_max": max(ref),
-            "c2_roundoff": max(floor[False]), "c2_roundoff_463mbar": max(floor[True]), "_orders": table}
+            "c2_roundoff": max(floor[False]), "c2_start_change": max(start), "_roundoff_463mbar": max(floor[True]),
+            "_diff_463mbar": max(diff)[1], "_orders": table}
 
 
 def study_tables(data, cfg=BASE):
@@ -515,7 +524,50 @@ def study_flux(data, cfg=BASE):
         out |= {f"{group}_{tag}_low": F[k][:7].min(), f"{group}_{tag}_high": F[k][:7].max(), f"c5_rms_{tag}": rms[k],
                 f"c6_{tag}": F[k][7]}
     out |= {"c5_BRmix_short_low": -out.pop("c5_BRmix_high"), "c5_BRmix_short_high": -out.pop("c5_BRmix_low")}   # shortfalls
+    out |= ceiling_and_run_values(series)
+    kg_mix = kg_rows(series, data["bishnoi"], cfg.kg_move, water=False)[1.0 - cfg.kg_move]
+    out |= {"c5_mix_kg_short": -kg_mix[:7].max(),
+            "c5_rms_BR_kg": rms_log(1.0 + moved[1.0 - cfg.kg_move][:7] / 100.0)}
     return out
+
+
+def run_ratios(series):
+    """Predicted over measured flux, run by run, for each set: ``{set: [array per series]}``."""
+    return {name: [s.predicted(k2(s.T), water) / s.J for s in series.values()] for name, (k2, water) in SETS.items()}
+
+
+def ceiling_and_run_values(series):
+    """The runs at 20 to 30 C (the seven series): outside the rule, and the rms taken run by run.
+
+    Shortfalls are positive. ``c5_conv_*`` is the BR constant converted with each series' own CO2 properties.
+    """
+    seven = {k: v for k, v in series.items() if k != WARM}
+    used = np.concatenate([s.used for s in seven.values()])
+    pressure = np.concatenate([s.P for s in seven.values()]) / 100.0
+    ratios = {k: np.concatenate(v) for k, v in run_ratios(seven).items()}
+    mean = lambda a: geometric_mean(a) if a.size else np.nan   # noqa: E731  (a defect can leave no run outside)
+    short = {k: 100.0 * (1.0 - mean(v[~used])) for k, v in ratios.items()}
+    tags = (("BRown", "BR"), ("DKown", "DK"), ("BRk2_DKprops", "BRmix"), ("DKk2_water", "DKmix"))
+    out = {f"c5_run_{t}": rms_log(ratios[k][used]) for k, t in tags}
+    out |= {f"c5_run_all_{t}": rms_log(ratios[k]) for k, t in tags}
+    out["c5_run_lead_DKmix"] = out["c5_run_all_DKmix"] - max(out[f"c5_run_all_{t}"] for t in ("BR", "DK", "BRmix"))
+    mixed_outside = [100.0 * (1.0 - mean(r[~s.used])) for r, s in zip(run_ratios(seven)["DKk2_water"], seven.values())]
+    conv = []
+    for s in seven.values():
+        Dw, mw = s.properties(True)
+        D, m = s.properties(False)
+        k2 = convert_k2(k2_bishnoi(s.T), Dw, mw, D, m)
+        conv.append(absorption_flux(k2, D, m, s.kL, s.D_pz, s.P, s.T, s.c, s.cfg.nu) / s.J)
+    inside = [abs(geometric_mean(r[s.used]) - 1.0) for r, s in zip(conv, seven.values())]
+    return out | {
+        "c5_ceiling_water": short["BRown"], "c5_ceiling_water_DK": short["DKk2_water"],
+        "c5_ceiling_solution": short["DKown"], "c5_ceiling_solution_BR": short["BRk2_DKprops"],
+        "c5_ceiling_ratio": min(short["BRown"], short["DKk2_water"]) / max(short["DKown"], short["BRk2_DKprops"]),
+        "c5_ceiling_n": int((~used).sum()), "c5_n_cold": int(used.size),
+        "c5_ceiling_Pmax": pressure[used].max(), "c5_ceiling_Pmin": pressure[~used].min(initial=np.inf),
+        "c5_DKmix_out_low": min(mixed_outside), "c5_DKmix_out_high": max(mixed_outside),
+        "c5_conv_in_max": 100.0 * max(inside),
+        "c5_conv_out": 100.0 * (1.0 - mean(np.concatenate(conv)[~used]))}
 
 
 def kg_rows(series, bishnoi, move=0.1, groups="ABCD", water=True):
@@ -540,11 +592,16 @@ def study_reversibility(data, cfg=BASE):
     irr = {k: 100.0 * (geometric_mean((s.film_flux(k2(s.T), w, s.used) / s.J[s.used])) - 1.0) for k, (k2, w) in SETS.items() if "own" in k}
     rev = {k: 100.0 * (geometric_mean((s.film_flux(k2(s.T), w, s.used, s.K) / s.J[s.used])) - 1.0) for k, (k2, w) in SETS.items() if "own" in k}
     share = [1.0 - np.log1p(rev[k] / 100.0) / np.log1p(irr[k] / 100.0) for k in irr]
+    half = k_equilibrium(s.T, replace(cfg, k_eq=0.5 * cfg.k_eq))
+    half_share = [1.0 - np.log(geometric_mean(s.film_flux(k2(s.T), w, s.used, half) / s.J[s.used])) / np.log1p(irr[k] / 100.0)
+                  for k, (k2, w) in SETS.items() if "own" in k]
     ci, E = s.interface(640.0), film_enhancement(491.0, s.c, s.interface(640.0), s.r, s.K, cfg=cfg)
     return {"c7_film": geometric_mean(q["film"]), "c7_approximate": geometric_mean(q["approximate"]), "c7_n_runs": int(q["runs"].sum()),
             "c7_film_max": q["film"].max(), "c7_route_error_low": q["route_error"].min(), "c7_route_error_high": q["route_error"].max(),
             "c7_route_k2_gap": 100.0 * (geometric_mean(q["approximate"]) / geometric_mean(q["film"]) - 1.0), "c7_one_line_gap": np.abs(q["one_line"] / q["film"] - 1.0).max(),
             "c7_BR_reversible": rev["BRown"], "c7_DK_reversible": rev["DKown"], "c7_share": max(share),
+            "c7_share_low_pct": 100.0 * min(share), "c7_share_high_pct": 100.0 * max(share),
+            "c7_share_halfK_pct": 100.0 * max(half_share),
             "c7_interface_co2": 100.0 * co2_equilibrium(E[1], ci, s.K), "_n_margin": float(n_margin), "_rev": q, "_warm": s,
             "_irr40": irr}
 
@@ -569,14 +626,30 @@ def study_reuse(data, cfg=BASE, c=0.8, T_C=25):
     film = lambda k, Di, mi, P: kL * mi * P / (R_GAS * T * 1e3) * film_enhancement(   # noqa: E731
         np.sqrt(k * c * Di) / kL, c, mi * P / (R_GAS * T * 1e3), np.sqrt(D_pz / Di), cfg=cfg)[0]
     top = checks.find_roots(lambda P: new(P) / own(P) - 1.05, 100.0, 5e4, log=True)["roots"]
-    return {"c5_reuse_k2": k2_new / 1e3, "c5_reuse_flux": 1e6 * new(500.0), "c5_reuse_gap": 100.0 * (new(500.0) / own(500.0) - 1.0),
+    converted = {}
+    for conc in (0.6, 1.0, 1.5):
+        Ds, ms = solution_at(data["table"], T_C, conc)[:2]
+        converted[f"c5_reuse_k2_{round(10 * conc):02d}"] = (convert_k2(k2, Dw, mw, Ds, ms) if not cfg.exchange else k2) / 1e3
+    return converted | {"c5_reuse_k2": k2_new / 1e3, "c5_reuse_flux": 1e6 * new(500.0), "c5_reuse_gap": 100.0 * (new(500.0) / own(500.0) - 1.0),
             "c5_reuse_film_gap": 100.0 * abs(new(500.0) / film(k2_new, D, m, 500.0) - 1.0),
             "c5_reuse_gap_high": 100.0 * (new(46300.0) / own(46300.0) - 1.0), "c5_reuse_P5_mbar": top[0] / 100.0 if top else -1.0,
             "_n_roots": len(top), "_reuse": (T, c, D, m, Dw, mw, kL, D_pz, k2, k2_new, own(500.0), film(k2, Dw, mw, 500.0))}
 
 
+def study_hatta(data, cfg=BASE):
+    """The one-line Hatta number against the film's, reversible and irreversible, at three runs of every series."""
+    gap = []
+    for s in load_series(data["runs"], data["table"], cfg).values():
+        ok = np.where(s.used & (s.margin_rev > 0.0))[0]
+        for i in ok[[0, len(ok) // 2, -1]]:
+            ci = s.interface(s.P[i])
+            for K in (s.K, np.inf):
+                gap.append(one_line_hatta(s.E[i], s.c, ci, s.r, K) / film_hatta(s.E[i], s.c, ci, s.r, K, cfg=cfg) - 1.0)
+    return {"c7_hatta_gap": 100.0 * np.abs(gap).max(), "c7_hatta_n": len(gap) // 2}
+
+
 STUDIES = {"routes": study_routes, "orders": study_orders, "tables": study_tables, "flux": study_flux, "reuse": study_reuse,
-           "reversibility": study_reversibility}
+           "reversibility": study_reversibility, "hatta": study_hatta}
 
 
 def check_rows(data):

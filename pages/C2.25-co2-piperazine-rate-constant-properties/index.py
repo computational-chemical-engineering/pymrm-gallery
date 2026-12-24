@@ -26,13 +26,15 @@
 #
 # **Catalog ID:** `C2.25` · **Structures:** `S3` · **Tier:** T1
 #
-# **A rate constant for CO2 with piperazine belongs to the diffusivity and solubility of CO2 it was reduced with.
-# Bishnoi and Rochelle (2000) give 53.7 m³/(mol s) at 25 °C, reduced with the CO2 properties of water; Derks et al.
-# (2006) give 70, with those of the solution. Each constant with its own properties gives the seven flux series of
-# Derks et al. at 20 to 30 °C within 9 % in the series mean, for the runs that pass their own selection rule. Mixed, the
-# first constant with the solution properties falls 10 to 18 % short, and the second with those of water is 1 to 17 % too
-# high. At 40 °C both matched sets give 11 to 14 % more flux than was measured, and a film calculation says that
-# reversibility of the reaction explains only a small part of that.**
+# **A rate constant for CO2 with piperazine is only meaningful together with the CO2 diffusivity and solubility it was
+# derived with, because in the fast-reaction regime a measured flux fixes only a combination of the three; Derks et al.
+# (2006) therefore compare the product of constant and diffusivity. This page gives the size of the effect on their
+# measured fluxes into fresh piperazine solution, at 20 to 30 °C and up to 36 mbar CO2. There the constant of Bishnoi
+# and Rochelle (2000), with the properties of water that they used, predicts the mean flux of every series within 9 %,
+# but with the properties of the solution it is 10 % or more too low. At higher pressures the flux hardly depends on the
+# constant, and with the water properties it is about 20 % too low, more than twice as far off as with those of the
+# solution. At 40 °C the published temperature dependence of both constants gives too much flux, and the reversibility of
+# the reaction explains only a small part of that.**
 #
 # Derks et al. made the comparison behind this before: they plot the product of rate constant and diffusivity instead of
 # the constant, "to avoid the comparison being influenced too much by the used estimation method for the diffusion
@@ -144,9 +146,11 @@ def say(text):
 # ## Parameters and assumptions
 #
 # - Per series, printed by Derks et al.: $m$ and $D$ of N2O (Table 6), $k_L$ and $D_{PZ}$ (Table 7). $D_{PZ}$ is their estimate
-#   from the diffusivity of another amine, MDEA.
-# - The equilibrium constant is that of their Table 2, 8.0e4 at 25 °C and 2.2e4 at 40 °C (in m⁻¹, used as m³/kmol, as in their
-#   Appendix B). CHOSEN: van 't Hoff between and beyond the two temperatures.
+#   from the diffusivity of another amine, MDEA. At 30 and 40 °C they took $m$ and $D$ from Sun et al. (2005); at 20 and
+#   25 °C they took $m$ from Derks et al. (2005b) and estimated $D$ from the viscosity, an estimate that lies up to 8.8 % below
+#   the measured values they compare it with (30 °C, Table A.2).
+# - The equilibrium constant is that of their Table 2, 8.0e4 at 25 °C and 2.2e4 at 40 °C (printed in m⁻¹, that is per molal, and used as m³/kmol,
+#   as in their Appendix B). CHOSEN: van 't Hoff between and beyond the two temperatures.
 # - **Runs.** Derks et al. keep the runs with $E_\infty > 1.2\,E$ (p. 6845), "therewith excluding data with a low sensitivity towards
 #   the kinetics". The same rule is used here for all four sets, always with their printed properties.
 # - **Mean.** CHOSEN: predicted over measured flux, averaged per series as a logarithm (geometric mean). A root mean square
@@ -163,7 +167,8 @@ def say(text):
 # Not used: four more fluxes at loadings of 0.29 to 0.67 in Table 7 of Bishnoi and Rochelle (p. 5541), where they report that
 # their equation underestimates the flux; their solubility and NMR data; and the runs of Derks et al. with protonated
 # piperazine. Derks et al. also compare with Sun et al. (2005), whose constants lie much lower (p. 6849); that paper was
-# not consulted.
+# not consulted. Table 15 of Derks et al. lists 59 for Bishnoi and Rochelle, who print 53.7; a footnote says that some
+# constants there were extrapolated from other temperatures.
 
 # %%
 DATA = {"runs": load_data("derks2006-tables3-5.csv", page=PAGE), "table": load_data("derks2006-tables6-9.csv", page=PAGE),
@@ -242,6 +247,10 @@ for k, v in F.items():
     print(f"{NAMES[k]:<24}" + "".join(f"{x:+12.1f}" for x in v[:7]) + f"{RMS[k]:11.1f} |{v[7]:+12.1f}")
 n7, n8 = sum(int(s.used.sum()) for k, s in SERIES.items() if k != M.WARM), B["flux"]["c4_n_runs"]
 print(f"runs: {n7} in the seven series, {n8} with 40 C, of {len(DATA['runs'])} (rule of Derks et al., E_inf > 1.2 E)")
+print("\n20 to 30 C, rms of ln in %" + f"{'runs inside the rule':>30}{'all runs':>30}")
+print(f"{'set':<28}" + 2 * f"{'7 series means':>15}{'run by run':>15}")
+for k, tag in (("BRown", "BR"), ("DKown", "DK"), ("BRk2_DKprops", "BRmix"), ("DKk2_water", "DKmix")):
+    print(f"{NAMES[k]:<28}{RMS[k]:15.1f}{B['flux']['c5_run_' + tag]:15.1f}{B['flux']['c5_all_' + tag]:15.1f}{B['flux']['c5_run_all_' + tag]:15.1f}")
 print("property factor sqrt(D m^2 / (D m^2 of water)):", np.round([M.convert_k2(1.0, s.D, s.m, *M.water_properties(s.T)) ** 0.5 for s in SERIES.values()], 2))
 
 # %%
@@ -294,21 +303,35 @@ print(f"{'':<22}" + "".join(f"{NAMES[k]:>32}" for k in M.SETS) + "\n" + f"{'':<2
 VAR = {}
 for lab, kw, runs in VARIANTS:
     VAR[lab] = {k: 100 * (v - 1) for k, v in M.flux_table(M.load_series(DATA["runs"], DATA["table"], Config(**kw)), runs=runs).items()}
-    print(f"{lab:<22}" + "".join(f"{M.rms_log(1 + v[:7] / 100):12.1f}{v[:7].min():+7.1f}..{v[:7].max():+5.1f}{v[7]:+6.1f}" for v in VAR[lab].values()))
+# the gas film of Bishnoi and Rochelle moves their two rows only
+KG = {w: M.kg_rows(SERIES, DATA["bishnoi"], 0.1, water=w) for w in (True, False)}
+for factor in (0.9, 1.1):
+    VAR[f"k_g x {factor} (BR sets)"] = VAR["rule of Derks et al."] | {"BRown": KG[True][factor], "BRk2_DKprops": KG[False][factor]}
+for lab, v_ in VAR.items():
+    print(f"{lab:<22}" + "".join(f"{M.rms_log(1 + v[:7] / 100):12.1f}{v[:7].min():+7.1f}..{v[:7].max():+5.1f}{v[7]:+6.1f}" for v in v_.values()))
 low_mix = [v["BRk2_DKprops"][:7].max() for v in VAR.values()]
-assert max(low_mix) < -7
-say(f"The first mix (Bishnoi k2, solution properties) is low in all seven series under all {len(VARIANTS)} variants, by more than 7 %. **The second mix is not "
-    f"separated so firmly.** With a piperazine diffusivity 20 % lower its rms is {f['c5_rms_mix_dpz08']:.1f} %, against {f['c5_rms_BR_dpz08']:.1f} % for the matched Bishnoi "
-    f"set. Scored on all runs, also those near the ceiling that the authors leave out, it has {f['c5_all_DKmix']:.1f} %, against {f['c5_all_BR']:.1f} and "
-    f"{f['c5_all_DK']:.1f} % for the matched sets. Near the ceiling the flux depends on $k_L$, $D_{{PZ}}$ and $D$ and hardly on $k_2$, so those runs test other inputs.")
+assert max(low_mix) < 0
+say(f"The first mix (Bishnoi k2, solution properties) is low in all seven series under all {len(VAR)} variants, but with the gas-film coefficient "
+    f"10 % lower by as little as {f['c5_mix_kg_short']:.1f} %, and its rms ({f['c5_rms_BRmix_kg']:.1f} %) is then close to that of the matched set "
+    f"({f['c5_rms_BR_kg']:.1f} %). **The second mix is not separated so firmly by the series means:** with a piperazine diffusivity 20 % lower "
+    f"its rms is {f['c5_rms_mix_dpz08']:.1f} %, against {f['c5_rms_BR_dpz08']:.1f} % for the matched Bishnoi set. Over all runs its series means even "
+    f"have the lowest rms, {f['c5_all_DKmix']:.1f} %, but that is a cancellation: the set is {f['c5_DKmix_low']:.0f} to {f['c5_DKmix_high']:.0f} % "
+    f"too high on the runs inside the rule and {f['c5_DKmix_out_low']:.0f} to {f['c5_DKmix_out_high']:.0f} % too low on those outside it. Run by run, "
+    f"over the {f['c5_n_cold']} runs at 20 to 30 °C, it is the worst of the four, {f['c5_run_all_DKmix']:.1f} %, against {f['c5_run_all_BR']:.1f} % "
+    f"(Bishnoi, water), {f['c5_run_all_BRmix']:.1f} % (Bishnoi, solution) and {f['c5_run_all_DK']:.1f} % (Derks, solution). Outside the rule, from "
+    f"{f['c5_ceiling_Pmin']:.0f} mbar up, the flux depends on $k_L$, $D_{{PZ}}$ and $D$ and hardly on $k_2$: both sets with the water properties are "
+    f"{min(f['c5_ceiling_water'], f['c5_ceiling_water_DK']):.0f} to {max(f['c5_ceiling_water'], f['c5_ceiling_water_DK']):.0f} % too low there, both "
+    f"with those of the solution {min(f['c5_ceiling_solution'], f['c5_ceiling_solution_BR']):.0f} to "
+    f"{max(f['c5_ceiling_solution'], f['c5_ceiling_solution_BR']):.0f} %.")
 
 # %% [markdown]
 # ### R3. 40 °C, with the reversible film
 #
 # Both matched sets give too much flux at 40 °C. Derks et al. write that the exception at 313 K "is partly due to the effect of
 # reversibility of the reaction on our experimental results at this temperature" (p. 6849), and that "it was decided to omit this data point
-# from the Arrhenius fit" (p. 6850). Their approximate route raises the constant from 95.3 to 104.1 (Table 9), from which they
-# conclude that reversibility "only has a marginal influence on the actual kinetics experiments" (p. 6846). They add that the
+# from the Arrhenius fit" (p. 6850). Their approximate route raises the constant from 95.3 to 104.1 (Table 9). They conclude that
+# reversibility "only has a marginal influence on the actual kinetics experiments", on the ground that the reversible and
+# irreversible ceilings differ by no more than "10-20%", with 10 % as the largest effect on the constant (p. 6846). They add that the
 # approximation brings an error into the constant, and cite Hogendoorn et al. (1997) for an average deviation from the exact numerical
 # solution that is "always less than 5%" for their conditions.
 #
@@ -327,6 +350,9 @@ print(f"\nmean over the same {R['c7_n_runs']} runs: film {R['c7_film']:.3f}, app
 print("excess flux at 40 C on the", int(s.used.sum()), "runs of the flux table, %: "
       f"irreversible film {R['_irr40']['BRown']:+.1f} (Bishnoi set) and {R['_irr40']['DKown']:+.1f} (Derks set); "
       f"reversible film {R['c7_BR_reversible']:+.1f} and {R['c7_DK_reversible']:+.1f}")
+for factor in (0.5, 2.0):
+    X = M.study_reversibility(DATA, Config(k_eq=factor))
+    print(f"K x {factor}: factor in the film {X['c7_film']:.3f}, share of the excess removed {X['c7_share_low_pct']:.1f} to {X['c7_share_high_pct']:.1f} %")
 print("the same factor, all series (one-line formula):", " ".join(
     f"{M.geometric_mean(M.one_line_factor(x, x.used & (x.margin_rev > 0))):.3f}" for x in SERIES.values()))
 
@@ -357,11 +383,14 @@ plt.show()
 say(f"On the same {R['c7_n_runs']} runs reversibility raises the constant by {100 * (R['c7_film'] - 1):.1f} % in the film and by {100 * (R['c7_approximate'] - 1):.1f} % by the approximate "
     f"route (printed: {100 * (pr - 1):.1f} %). The film shows why its effect is small: at 6.4 mbar the equilibrium CO2 at the interface is {R['c7_interface_co2']:.2f} % of the dissolved CO2. "
     f"The effect grows with pressure, to a factor {R['c7_film_max']:.2f} for the highest run. The approximate route lowers the ceiling instead. At the same constant its $E$ lies "
-    f"{-R['c7_route_error_high']:.1f} to {-R['c7_route_error_low']:.1f} % below the film on these runs. In $k_2$ that is {R['c7_route_k2_gap']:.1f} % on average, more than the effect it is meant to estimate. The deviation of less than 5 % that the authors quote "
-    "holds here for $E$, not for $k_2$; their conclusion that the influence is marginal is supported, and more strongly than by their own estimate.")
+    f"{-R['c7_route_error_high']:.1f} to {-R['c7_route_error_low']:.1f} % below the film on these runs. In $k_2$ that is {R['c7_route_k2_gap']:.1f} % on average, more than the effect it is meant to estimate. Derks et al. do not say whether their 5 % is "
+    "meant for $E$ or for the constant; against the film of this page a deviation of less than 5 % holds for $E$, not for $k_2$. In the film their conclusion that the "
+    "influence is marginal is supported, and more strongly than by their own estimate.")
 say(f"With the reversible film the excess at 40 °C goes from {R['_irr40']['BRown']:.1f} to {R['c7_BR_reversible']:.1f} % for the Bishnoi set and from {R['_irr40']['DKown']:.1f} to {R['c7_DK_reversible']:.1f} % for the "
-    f"Derks set: less than a quarter of it (here {100 * R['c7_share']:.1f} %), counted in logarithms. The cause of the rest is not established. Derks et al. print no gas-side coefficient, "
-    f"so a gas-side resistance can be neither shown nor excluded. That the first mixed set is only {F['BRk2_DKprops'][7]:.1f} % high at 40 °C is no support for it: its shortfall at "
+    f"Derks set: {R['c7_share_low_pct']:.0f} to {R['c7_share_high_pct']:.0f} % of it, counted in logarithms, with the printed equilibrium constant and one diffusivity for "
+    f"all piperazine species. With half the equilibrium constant it is up to {R['c7_share_halfK_pct']:.0f} %. Products that diffuse more slowly than piperazine are "
+    "not computed here. The cause of the rest is not established. Derks et al. treat the gas as pure CO2 (p. 6840) and print no gas-side coefficient, "
+    f"so a gas-side resistance from the water vapour can be neither shown nor excluded. That the first mixed set is only {F['BRk2_DKprops'][7]:.1f} % high at 40 °C is no support for it: its shortfall at "
     "the lower temperatures and the excess at 40 °C cancel.")
 
 # %% [markdown]
@@ -382,12 +411,13 @@ for k, (a, b) in B["routes"]["_routes"].items():
 o = B["orders"]
 print(f"largest relative gap below 1e-5 (here {B['routes']['c1_route_gap']:.1e})")
 print(f"round-off over the last grid difference: below 1e-3 at the six points up to 42.1 mbar (here {o['c2_roundoff']:.1e}); "
-      f"below 0.05 at 463 mbar (here {o['c2_roundoff_463mbar']:.1e})")
+      f"change of E from another starting profile, relative: below 1e-8 at all eight points (here {o['c2_start_change']:.1e})")
+
+# %%
+say(f"The planned window of 1e-3 for the ratio of round-off to grid difference was missed at 463 mbar (here {o['_roundoff_463mbar']:.1e}), "
+    f"because the last grid difference there is only (here {o['_diff_463mbar']:.0e}) of $E$.")
 
 # %% [markdown]
-# The round-off window of 1e-3 was set for all eight points and is missed at 463 mbar, where the film is so close to its ceiling that the
-# grid differences are much smaller than at the other points. The orders there still rest on differences at least twenty times larger than round-off.
-#
 # ### Claims and break table
 #
 # All rules were set with the values of a planning calculation known, so a claim that passes is a check of the page, not a test passed
@@ -406,7 +436,7 @@ SPEC = [  # (name, kind, options)
     ("c2_ref_order_min", "bound", dict(min=1.8, max=2.2, basis="theory", note="against the collocation")),
     ("c2_ref_order_max", "bound", dict(min=1.8, max=2.2, basis="theory", note="against the collocation")),
     ("c2_roundoff", "bound", dict(max=1e-3, basis="tolerance", note="other start over last grid difference, 6 points up to 42.1 mbar")),
-    ("c2_roundoff_463mbar", "bound", dict(max=0.05, basis="tolerance", note="the same at 463 mbar, where the window 1e-3 is missed")),
+    ("c2_start_change", "bound", dict(max=1e-8, basis="tolerance", note="relative change of E from another start, 8 points")),
     ("c3_table6_dev", "bound", dict(max=1.0, basis=CH, note="%, k_ov of Derks Table 6, worst of 8")),
     ("c3_table7_dev", "bound", dict(max=1.0, basis=CH, note="%, E_inf of Derks Table 7, worst of 8")),
     ("c3_table9_gap", "bound", dict(max=0.015, basis=CH, note="k_ov ratio of Derks Table 9, worst of 8")),
@@ -422,6 +452,19 @@ SPEC = [  # (name, kind, options)
     ("c5_all_BR", "value", V()), ("c5_all_DK", "value", V()), ("c5_all_BRmix", "value", V()), ("c5_all_DKmix", "value", V()),
     ("c5_reuse_k2", "value", V()), ("c5_reuse_flux", "value", V()), ("c5_reuse_gap", "value", V()), ("c5_reuse_gap_high", "value", V()),
     ("c5_reuse_P5_mbar", "value", V()),
+    ("c5_reuse_k2_06", "value", V()), ("c5_reuse_k2_10", "value", V()), ("c5_reuse_k2_15", "value", V()),
+    ("c5_ceiling_water", "value", V()), ("c5_ceiling_water_DK", "value", V()), ("c5_ceiling_solution", "value", V()),
+    ("c5_ceiling_solution_BR", "value", V()),
+    ("c5_ceiling_ratio", "bound", dict(min=2.0, basis=CH, note="shortfall with water over with solution properties, the opening says more than twice")),
+    ("c5_ceiling_n", "exact", dict(margin=B["flux"]["_n_margin"], min_margin=1e-3, note="runs at 20 to 30 C outside the rule")),
+    ("c5_n_cold", "exact", dict(structural=True, note="rows of the data in the seven series")),
+    ("c5_ceiling_Pmax", "value", V()), ("c5_ceiling_Pmin", "value", V()),
+    ("c5_run_BR", "value", V()), ("c5_run_DK", "value", V()), ("c5_run_BRmix", "value", V()), ("c5_run_DKmix", "value", V()),
+    ("c5_run_all_BR", "value", V()), ("c5_run_all_DK", "value", V()), ("c5_run_all_BRmix", "value", V()), ("c5_run_all_DKmix", "value", V()),
+    ("c5_run_lead_DKmix", "bound", dict(min=0.0, basis=CH, note="second mix minus the worst of the other three, run by run, all runs")),
+    ("c5_DKmix_out_low", "value", V()), ("c5_DKmix_out_high", "value", V()),
+    ("c5_conv_in_max", "value", V()), ("c5_conv_out", "value", V()),
+    ("c5_mix_kg_short", "value", V()), ("c5_rms_BR_kg", "value", V()),
     ("c5_reuse_film_gap", "bound", dict(max=0.1, basis=CH, note="%, absorption_flux against the pymrm film, 0.8 M, 5 mbar")),
     ("c6_min_matched", "bound", dict(min=8.0, basis=CH, note="%, 40 C, the smaller excess of the two matched sets")),
     ("c6_BR", "value", V()), ("c6_DK", "value", V()), ("c6_BRmix", "value", V()), ("c6_DKmix", "value", V()),
@@ -434,19 +477,22 @@ SPEC = [  # (name, kind, options)
     ("c7_one_line_gap", "bound", dict(max=2e-3, basis=CH, note="one-line factor against the film, worst run")),
     ("c7_BR_reversible", "value", V(1e-5)), ("c7_DK_reversible", "value", V(1e-5)),
     ("c7_share", "bound", dict(max=0.25, basis=CH, note="share of the 40 C excess (ln) that reversibility removes")),
+    ("c7_share_low_pct", "value", V(1e-5)), ("c7_share_high_pct", "value", V(1e-5)), ("c7_share_halfK_pct", "value", V(1e-5)),
+    ("c7_hatta_gap", "value", V(1e-5)),
+    ("c7_hatta_n", "exact", dict(structural=True, note="three runs in each of eight series")),
 ]
 for name, kind, opt in SPEC:
     if kind == "exact":
         claims.exact(name, int(D0[name]), **opt)
     else:
         getattr(claims, kind)(name, float(D0[name]), **opt)
-for literal, name in (("9", "c4_max_dev"), ("10", "c5_BRmix_short_low"), ("18", "c5_BRmix_short_high"), ("1", "c5_DKmix_low"),
-                      ("17", "c5_DKmix_high"), ("11", "c6_BR"), ("14", "c6_DK")):
+for literal, name in (("9", "c4_max_dev"), ("10", "c5_BRmix_short_low"), ("20", "c5_ceiling_water"), ("36", "c5_ceiling_Pmax")):
     claims.says(literal, name)          # the opening paragraph
 
 # %%
 ROWS = [  # (defect, configuration, studies rerun)
     ("pymrm film only: r = D_PZ/D instead of its square root", Config(r_power=1.0), ("routes", "reuse")),
+    ("pymrm film only: exponent 0.6 instead of the square root", Config(r_power=0.6), ("hatta",)),
     ("uniform grid", Config(stretch=0.0), ("orders",)),
     ("film solves stopped at a step of 1e-2", Config(newton_tol=1e-2), ("orders",)),
     ("one mole of piperazine per mole of CO2 in Eq. 10", Config(nu=1.0), ("tables", "flux", "reuse")),
@@ -454,6 +500,7 @@ ROWS = [  # (defect, configuration, studies rerun)
     ("Bishnoi's lines forced through the origin", Config(intercept=False), ("tables",)),
     ("property sets exchanged, constant not converted", Config(exchange=True), ("flux", "reuse")),
     ("40 C fluxes x 1.10", Config(flux40=1.10), ("flux",)),
+    ("run rule E_inf > 1.5 E instead of the authors' 1.2 E", Config(rule=1.5), ("flux",)),
     ("D_PZ x 1.6", Config(dpz=1.6), ("flux",)),
     ("gas-film coefficient moved by 20 % instead of 10 %", Config(kg_move=0.2), ("flux",)),
     ("equilibrium constant x 0.3", Config(k_eq=0.3), ("routes", "reversibility")),
@@ -480,7 +527,7 @@ print(f"run time (here {time.time() - T_START:.0f} s)")
 # converge to a different number. The two definitions are therefore both kept.
 #
 # **What the page does not claim.** That either constant or either paper is in error, or that 70 or 53.7 is the constant of the reaction. That the
-# runs show which CO2 properties are right. What causes the deviation at 40 °C. Anything on the data of Sun et al. (2005).
+# runs show which CO2 properties are right. What causes the deviation at 40 °C. Anything on the rate constants of Sun et al. (2005).
 
 # %% [markdown]
 # ## What pymrm adds
@@ -492,12 +539,22 @@ print(f"run time (here {time.time() - T_START:.0f} s)")
 
 # %% [markdown]
 # ## Reuse
-#
-# - **Take a rate constant together with its $D$ and $m$.** `absorption_flux(k2, D, m, kL, D_pz, P, T, c)` returns the flux into unloaded
-#   piperazine.
-# - **To use a constant with other CO2 properties, convert it:** $k_2' = k_2\,D m^2/(D' m'^2)$, `convert_k2`. This keeps the
-#   pseudo-first-order flux. It fails where the ceiling matters, because $D$ also sets the ceiling.
-#
+
+# %%
+u, f = B["reuse"], B["flux"]
+say(f"- **Below the ceiling, take a rate constant together with its $D$ and $m$.** `absorption_flux(k2, D, m, kL, D_pz, P, T, c)` returns the flux "
+    f"into unloaded piperazine. In the runs of this page \"below the ceiling\" is $E_\\infty > 1.2\\,E$, up to {f['c5_ceiling_Pmax']:.0f} mbar at 20 to 30 °C. "
+    f"On the {f['c5_ceiling_n']} runs at 20 to 30 °C outside the rule the matched sets are low by {f['c5_ceiling_solution']:.0f} % (Derks set) to "
+    f"{f['c5_ceiling_water']:.0f} % (Bishnoi set) on average.\n"
+    f"- **For a calculation that also reaches the ceiling, convert the constant to the properties of the solution:** $k_2' = k_2\\,D m^2/(D' m'^2)$, "
+    f"`convert_k2`. This keeps the pseudo-first-order flux, and the ceiling, which the constant does not affect, then gets the diffusivity of the "
+    f"solution. On the runs of Derks et al. the constant of Bishnoi and Rochelle converted in this way is within {f['c5_conv_in_max']:.0f} % in every "
+    f"series mean inside the rule and {f['c5_conv_out']:.0f} % too low outside it; with the water properties it is {f['c5_ceiling_water']:.1f} % too "
+    f"low there. The result belongs to the composition at which $D$ and $m$ are taken (25 °C: {u['c5_reuse_k2_06']:.0f} at 0.6 M, "
+    f"{u['c5_reuse_k2_10']:.0f} at 1.0 M, {u['c5_reuse_k2_15']:.0f} at 1.5 M; {u['c5_reuse_k2']:.1f} at the 0.8 M used below, in m³/(mol s)) "
+    f"and is no new measurement of the constant.")
+
+# %% [markdown]
 # Both, tried at a composition that neither paper measured, 0.8 M at 25 °C (solution properties interpolated between 0.6 and 1.0 M):
 
 # %%
@@ -508,11 +565,16 @@ for P in (500.0, 2000.0, 46300.0):
     a, b = (1e6 * M.absorption_flux(k_, D_, m_, kL, D_pz, P, T, c) for k_, D_, m_ in ((k2, Dw, mw), (k2n, D, m)))
     print(f"P = {P / 100:5.0f} mbar: k2 = {k2 / 1e3:.1f} with water {a:.3f}, k2' = {k2n / 1e3:.1f} with the solution {b:.3f} mmol/(m2 s), {100 * (b / a - 1):+.1f} %")
 say(f"The constant 53.7 becomes {u['c5_reuse_k2']:.1f} m³/(mol s) for the solution properties. At 5 mbar the two fluxes differ by {u['c5_reuse_gap']:.1f} %, at {u['c5_reuse_P5_mbar']:.0f} mbar by 5 %, and at 463 mbar by "
-    f"{u['c5_reuse_gap_high']:.0f} %. At 5 mbar the pymrm film gives the flux of the converted constant within 0.1 % (here {u['c5_reuse_film_gap']:.4f} %).")
+    f"{u['c5_reuse_gap_high']:.0f} %. At 5 mbar the pymrm film gives the flux of the converted constant within 0.1 % (here {u['c5_reuse_film_gap']:.4f} %). "
+    f"On the runs of Derks et al. outside the rule the measurements are closer to the flux of the converted constant than to that of the original "
+    f"pair ({f['c5_conv_out']:.0f} against {f['c5_ceiling_water']:.1f} % low).")
+
+# %%
+say(f"- **Reversibility:** `one_line_hatta(E, c, ci, r, K)` gives the Hatta number from a measured enhancement factor with the 2:1 equilibrium. At "
+    f"{B['hatta']['c7_hatta_n']} runs in the eight series, with and without the equilibrium, it is within (here {B['hatta']['c7_hatta_gap']:.2f} %) of "
+    "the film's Hatta number. For a loaded solution the bulk terms have to be added first.")
 
 # %% [markdown]
-# - **Reversibility:** `one_line_hatta(E, c, ci, r, K)` gives the Hatta number from a measured enhancement factor with the 2:1 equilibrium. It was
-#   compared with the film on the runs at 40 °C only. For a loaded solution the bulk terms have to be added first.
 # - **Related pages:** `F3.1`, `F3.2` and `F3.3` test the enhancement-factor formulas themselves (`F3.3` that of DeCoursey against the surface renewal
 #   model), `F3.5` is CO2 in amine-promoted carbonate, `F3.6` a wetted-wall column section, `A3.2` the penetration theory.
 

@@ -65,12 +65,12 @@
       "basis": "tolerance",
       "note": "other start over last grid difference, 6 points up to 42.1 mbar"
     },
-    "c2_roundoff_463mbar": {
+    "c2_start_change": {
       "kind": "bound",
-      "value": 0.006085964244960061,
-      "max": 0.05,
+      "value": 3.3090814580325447e-10,
+      "max": 1e-08,
       "basis": "tolerance",
-      "note": "the same at 463 mbar, where the window 1e-3 is missed"
+      "note": "relative change of E from another start, 8 points"
     },
     "c3_table6_dev": {
       "kind": "bound",
@@ -252,6 +252,148 @@
       "value": 17.564074496401904,
       "rtol": 1e-06
     },
+    "c5_reuse_k2_06": {
+      "kind": "value",
+      "value": 64.05652835854617,
+      "rtol": 1e-06
+    },
+    "c5_reuse_k2_10": {
+      "kind": "value",
+      "value": 75.3611259327809,
+      "rtol": 1e-06
+    },
+    "c5_reuse_k2_15": {
+      "kind": "value",
+      "value": 96.22623089665038,
+      "rtol": 1e-06
+    },
+    "c5_ceiling_water": {
+      "kind": "value",
+      "value": 19.543097982641523,
+      "rtol": 1e-06
+    },
+    "c5_ceiling_water_DK": {
+      "kind": "value",
+      "value": 19.28392661647871,
+      "rtol": 1e-06
+    },
+    "c5_ceiling_solution": {
+      "kind": "value",
+      "value": 8.302241159002154,
+      "rtol": 1e-06
+    },
+    "c5_ceiling_solution_BR": {
+      "kind": "value",
+      "value": 8.817824032512245,
+      "rtol": 1e-06
+    },
+    "c5_ceiling_ratio": {
+      "kind": "bound",
+      "value": 2.1869257705049274,
+      "min": 2.0,
+      "basis": "chosen",
+      "note": "shortfall with water over with solution properties, the opening says more than twice"
+    },
+    "c5_ceiling_n": {
+      "kind": "exact",
+      "value": 40,
+      "margin": 0.0031849047662904084,
+      "min_margin": 0.001,
+      "note": "runs at 20 to 30 C outside the rule"
+    },
+    "c5_n_cold": {
+      "kind": "exact",
+      "value": 133,
+      "structural": true,
+      "note": "rows of the data in the seven series"
+    },
+    "c5_ceiling_Pmax": {
+      "kind": "value",
+      "value": 36.3,
+      "rtol": 1e-06
+    },
+    "c5_ceiling_Pmin": {
+      "kind": "value",
+      "value": 55.1,
+      "rtol": 1e-06
+    },
+    "c5_run_BR": {
+      "kind": "value",
+      "value": 6.393170645833791,
+      "rtol": 1e-06
+    },
+    "c5_run_DK": {
+      "kind": "value",
+      "value": 5.18305731759978,
+      "rtol": 1e-06
+    },
+    "c5_run_BRmix": {
+      "kind": "value",
+      "value": 13.586682463079919,
+      "rtol": 1e-06
+    },
+    "c5_run_DKmix": {
+      "kind": "value",
+      "value": 9.779712831157653,
+      "rtol": 1e-06
+    },
+    "c5_run_all_BR": {
+      "kind": "value",
+      "value": 13.410677137827012,
+      "rtol": 1e-06
+    },
+    "c5_run_all_DK": {
+      "kind": "value",
+      "value": 7.315380680535235,
+      "rtol": 1e-06
+    },
+    "c5_run_all_BRmix": {
+      "kind": "value",
+      "value": 12.845786455502337,
+      "rtol": 1e-06
+    },
+    "c5_run_all_DKmix": {
+      "kind": "value",
+      "value": 14.671267866467891,
+      "rtol": 1e-06
+    },
+    "c5_run_lead_DKmix": {
+      "kind": "bound",
+      "value": 1.2605907286408797,
+      "min": 0.0,
+      "basis": "chosen",
+      "note": "second mix minus the worst of the other three, run by run, all runs"
+    },
+    "c5_DKmix_out_low": {
+      "kind": "value",
+      "value": 15.136499736309306,
+      "rtol": 1e-06
+    },
+    "c5_DKmix_out_high": {
+      "kind": "value",
+      "value": 21.164866646660528,
+      "rtol": 1e-06
+    },
+    "c5_conv_in_max": {
+      "kind": "value",
+      "value": 10.851447920250479,
+      "rtol": 1e-06
+    },
+    "c5_conv_out": {
+      "kind": "value",
+      "value": 8.11739451410497,
+      "rtol": 1e-06
+    },
+    "c5_mix_kg_short": {
+      "kind": "value",
+      "value": 2.8664662901582316,
+      "rtol": 1e-06
+    },
+    "c5_rms_BR_kg": {
+      "kind": "value",
+      "value": 6.438843495113302,
+      "rtol": 1e-06
+    },
     "c5_reuse_film_gap": {
       "kind": "bound",
       "value": 0.0026125094134688,
@@ -355,6 +497,32 @@
       "max": 0.25,
       "basis": "chosen",
       "note": "share of the 40 C excess (ln) that reversibility removes"
+    },
+    "c7_share_low_pct": {
+      "kind": "value",
+      "value": 9.11295369643832,
+      "rtol": 1e-05
+    },
+    "c7_share_high_pct": {
+      "kind": "value",
+      "value": 13.904793000389448,
+      "rtol": 1e-05
+    },
+    "c7_share_halfK_pct": {
+      "kind": "value",
+      "value": 25.268958578974942,
+      "rtol": 1e-05
+    },
+    "c7_hatta_gap": {
+      "kind": "value",
+      "value": 0.2799973278459156,
+      "rtol": 1e-05
+    },
+    "c7_hatta_n": {
+      "kind": "exact",
+      "value": 24,
+      "structural": true,
+      "note": "three runs in each of eight series"
     }
   },
   "quoted": {
@@ -364,20 +532,11 @@
     "c5_BRmix_short_low": [
       "10"
     ],
-    "c5_BRmix_short_high": [
-      "18"
+    "c5_ceiling_water": [
+      "20"
     ],
-    "c5_DKmix_low": [
-      "1"
-    ],
-    "c5_DKmix_high": [
-      "17"
-    ],
-    "c6_BR": [
-      "11"
-    ],
-    "c6_DK": [
-      "14"
+    "c5_ceiling_Pmax": [
+      "36"
     ]
   },
   "breaks": {
@@ -410,10 +569,23 @@
       "one mole of piperazine per mole of CO2 in Eq. 10",
       "property sets exchanged, constant not converted"
     ],
+    "c5_reuse_k2_06": [
+      "property sets exchanged, constant not converted"
+    ],
+    "c5_reuse_k2_10": [
+      "property sets exchanged, constant not converted"
+    ],
+    "c5_reuse_k2_15": [
+      "property sets exchanged, constant not converted"
+    ],
     "c5_reuse_film_gap": [
       "pymrm film only: r = D_PZ/D instead of its square root",
       "one mole of piperazine per mole of CO2 in Eq. 10"
     ],
+    "c7_hatta_gap": [
+      "pymrm film only: exponent 0.6 instead of the square root"
+    ],
+    "c7_hatta_n": [],
     "c2_order_min": [
       "uniform grid"
     ],
@@ -430,7 +602,7 @@
     "c2_roundoff": [
       "film solves stopped at a step of 1e-2"
     ],
-    "c2_roundoff_463mbar": [
+    "c2_start_change": [
       "film solves stopped at a step of 1e-2"
     ],
     "c3_table6_dev": [
@@ -455,6 +627,7 @@
     "c4_BR_low": [
       "one mole of piperazine per mole of CO2 in Eq. 10",
       "property sets exchanged, constant not converted",
+      "run rule E_inf > 1.5 E instead of the authors' 1.2 E",
       "D_PZ x 1.6"
     ],
     "c4_BR_high": [
@@ -473,16 +646,19 @@
       "one mole of piperazine per mole of CO2 in Eq. 10",
       "N2O properties not converted to CO2",
       "property sets exchanged, constant not converted",
+      "run rule E_inf > 1.5 E instead of the authors' 1.2 E",
       "D_PZ x 1.6"
     ],
     "c4_n_runs": [
       "one mole of piperazine per mole of CO2 in Eq. 10",
       "N2O properties not converted to CO2",
-      "40 C fluxes x 1.10"
+      "40 C fluxes x 1.10",
+      "run rule E_inf > 1.5 E instead of the authors' 1.2 E"
     ],
     "c4_kg_shift": [
       "one mole of piperazine per mole of CO2 in Eq. 10",
       "property sets exchanged, constant not converted",
+      "run rule E_inf > 1.5 E instead of the authors' 1.2 E",
       "D_PZ x 1.6",
       "gas-film coefficient moved by 20 % instead of 10 %"
     ],
@@ -490,6 +666,7 @@
       "one mole of piperazine per mole of CO2 in Eq. 10",
       "N2O properties not converted to CO2",
       "property sets exchanged, constant not converted",
+      "run rule E_inf > 1.5 E instead of the authors' 1.2 E",
       "D_PZ x 1.6",
       "gas-film coefficient moved by 20 % instead of 10 %"
     ],
@@ -512,6 +689,7 @@
       "one mole of piperazine per mole of CO2 in Eq. 10",
       "N2O properties not converted to CO2",
       "property sets exchanged, constant not converted",
+      "run rule E_inf > 1.5 E instead of the authors' 1.2 E",
       "D_PZ x 1.6"
     ],
     "c5_BRmix_short_high": [
@@ -523,6 +701,7 @@
     "c5_DKmix_low": [
       "one mole of piperazine per mole of CO2 in Eq. 10",
       "property sets exchanged, constant not converted",
+      "run rule E_inf > 1.5 E instead of the authors' 1.2 E",
       "D_PZ x 1.6"
     ],
     "c5_DKmix_high": [
@@ -535,6 +714,7 @@
       "one mole of piperazine per mole of CO2 in Eq. 10",
       "N2O properties not converted to CO2",
       "property sets exchanged, constant not converted",
+      "run rule E_inf > 1.5 E instead of the authors' 1.2 E",
       "D_PZ x 1.6",
       "gas-film coefficient moved by 20 % instead of 10 %"
     ],
@@ -542,12 +722,14 @@
       "one mole of piperazine per mole of CO2 in Eq. 10",
       "N2O properties not converted to CO2",
       "property sets exchanged, constant not converted",
+      "run rule E_inf > 1.5 E instead of the authors' 1.2 E",
       "D_PZ x 1.6"
     ],
     "c5_rms_BR_dpz08": [
       "one mole of piperazine per mole of CO2 in Eq. 10",
       "N2O properties not converted to CO2",
       "property sets exchanged, constant not converted",
+      "run rule E_inf > 1.5 E instead of the authors' 1.2 E",
       "D_PZ x 1.6"
     ],
     "c5_all_BR": [
@@ -572,6 +754,142 @@
       "property sets exchanged, constant not converted",
       "D_PZ x 1.6"
     ],
+    "c5_ceiling_water": [
+      "N2O properties not converted to CO2",
+      "property sets exchanged, constant not converted",
+      "run rule E_inf > 1.5 E instead of the authors' 1.2 E",
+      "D_PZ x 1.6"
+    ],
+    "c5_ceiling_water_DK": [
+      "N2O properties not converted to CO2",
+      "property sets exchanged, constant not converted",
+      "run rule E_inf > 1.5 E instead of the authors' 1.2 E",
+      "D_PZ x 1.6"
+    ],
+    "c5_ceiling_solution": [
+      "N2O properties not converted to CO2",
+      "property sets exchanged, constant not converted",
+      "run rule E_inf > 1.5 E instead of the authors' 1.2 E",
+      "D_PZ x 1.6"
+    ],
+    "c5_ceiling_solution_BR": [
+      "N2O properties not converted to CO2",
+      "property sets exchanged, constant not converted",
+      "run rule E_inf > 1.5 E instead of the authors' 1.2 E",
+      "D_PZ x 1.6"
+    ],
+    "c5_ceiling_ratio": [
+      "property sets exchanged, constant not converted",
+      "D_PZ x 1.6"
+    ],
+    "c5_ceiling_n": [
+      "one mole of piperazine per mole of CO2 in Eq. 10",
+      "N2O properties not converted to CO2",
+      "run rule E_inf > 1.5 E instead of the authors' 1.2 E"
+    ],
+    "c5_n_cold": [],
+    "c5_ceiling_Pmax": [
+      "one mole of piperazine per mole of CO2 in Eq. 10",
+      "N2O properties not converted to CO2",
+      "run rule E_inf > 1.5 E instead of the authors' 1.2 E"
+    ],
+    "c5_ceiling_Pmin": [
+      "run rule E_inf > 1.5 E instead of the authors' 1.2 E"
+    ],
+    "c5_run_BR": [
+      "one mole of piperazine per mole of CO2 in Eq. 10",
+      "N2O properties not converted to CO2",
+      "property sets exchanged, constant not converted",
+      "run rule E_inf > 1.5 E instead of the authors' 1.2 E",
+      "D_PZ x 1.6"
+    ],
+    "c5_run_DK": [
+      "one mole of piperazine per mole of CO2 in Eq. 10",
+      "N2O properties not converted to CO2",
+      "property sets exchanged, constant not converted",
+      "run rule E_inf > 1.5 E instead of the authors' 1.2 E",
+      "D_PZ x 1.6"
+    ],
+    "c5_run_BRmix": [
+      "one mole of piperazine per mole of CO2 in Eq. 10",
+      "N2O properties not converted to CO2",
+      "property sets exchanged, constant not converted",
+      "run rule E_inf > 1.5 E instead of the authors' 1.2 E",
+      "D_PZ x 1.6"
+    ],
+    "c5_run_DKmix": [
+      "one mole of piperazine per mole of CO2 in Eq. 10",
+      "N2O properties not converted to CO2",
+      "property sets exchanged, constant not converted",
+      "run rule E_inf > 1.5 E instead of the authors' 1.2 E",
+      "D_PZ x 1.6"
+    ],
+    "c5_run_all_BR": [
+      "one mole of piperazine per mole of CO2 in Eq. 10",
+      "property sets exchanged, constant not converted",
+      "D_PZ x 1.6"
+    ],
+    "c5_run_all_DK": [
+      "one mole of piperazine per mole of CO2 in Eq. 10",
+      "N2O properties not converted to CO2",
+      "property sets exchanged, constant not converted",
+      "D_PZ x 1.6"
+    ],
+    "c5_run_all_BRmix": [
+      "one mole of piperazine per mole of CO2 in Eq. 10",
+      "N2O properties not converted to CO2",
+      "property sets exchanged, constant not converted",
+      "D_PZ x 1.6"
+    ],
+    "c5_run_all_DKmix": [
+      "one mole of piperazine per mole of CO2 in Eq. 10",
+      "property sets exchanged, constant not converted",
+      "D_PZ x 1.6"
+    ],
+    "c5_run_lead_DKmix": [
+      "one mole of piperazine per mole of CO2 in Eq. 10",
+      "N2O properties not converted to CO2",
+      "property sets exchanged, constant not converted"
+    ],
+    "c5_DKmix_out_low": [
+      "property sets exchanged, constant not converted",
+      "run rule E_inf > 1.5 E instead of the authors' 1.2 E",
+      "D_PZ x 1.6"
+    ],
+    "c5_DKmix_out_high": [
+      "N2O properties not converted to CO2",
+      "property sets exchanged, constant not converted",
+      "run rule E_inf > 1.5 E instead of the authors' 1.2 E",
+      "D_PZ x 1.6"
+    ],
+    "c5_conv_in_max": [
+      "one mole of piperazine per mole of CO2 in Eq. 10",
+      "N2O properties not converted to CO2",
+      "property sets exchanged, constant not converted",
+      "D_PZ x 1.6"
+    ],
+    "c5_conv_out": [
+      "N2O properties not converted to CO2",
+      "property sets exchanged, constant not converted",
+      "run rule E_inf > 1.5 E instead of the authors' 1.2 E",
+      "D_PZ x 1.6"
+    ],
+    "c5_mix_kg_short": [
+      "one mole of piperazine per mole of CO2 in Eq. 10",
+      "N2O properties not converted to CO2",
+      "property sets exchanged, constant not converted",
+      "run rule E_inf > 1.5 E instead of the authors' 1.2 E",
+      "D_PZ x 1.6",
+      "gas-film coefficient moved by 20 % instead of 10 %"
+    ],
+    "c5_rms_BR_kg": [
+      "one mole of piperazine per mole of CO2 in Eq. 10",
+      "N2O properties not converted to CO2",
+      "property sets exchanged, constant not converted",
+      "run rule E_inf > 1.5 E instead of the authors' 1.2 E",
+      "D_PZ x 1.6",
+      "gas-film coefficient moved by 20 % instead of 10 %"
+    ],
     "c6_min_matched": [
       "N2O properties not converted to CO2",
       "property sets exchanged, constant not converted",
@@ -581,6 +899,7 @@
       "one mole of piperazine per mole of CO2 in Eq. 10",
       "property sets exchanged, constant not converted",
       "40 C fluxes x 1.10",
+      "run rule E_inf > 1.5 E instead of the authors' 1.2 E",
       "D_PZ x 1.6"
     ],
     "c6_DK": [
@@ -588,6 +907,7 @@
       "N2O properties not converted to CO2",
       "property sets exchanged, constant not converted",
       "40 C fluxes x 1.10",
+      "run rule E_inf > 1.5 E instead of the authors' 1.2 E",
       "D_PZ x 1.6"
     ],
     "c6_BRmix": [
@@ -595,12 +915,14 @@
       "N2O properties not converted to CO2",
       "property sets exchanged, constant not converted",
       "40 C fluxes x 1.10",
+      "run rule E_inf > 1.5 E instead of the authors' 1.2 E",
       "D_PZ x 1.6"
     ],
     "c6_DKmix": [
       "one mole of piperazine per mole of CO2 in Eq. 10",
       "property sets exchanged, constant not converted",
       "40 C fluxes x 1.10",
+      "run rule E_inf > 1.5 E instead of the authors' 1.2 E",
       "D_PZ x 1.6"
     ],
     "c7_film": [
@@ -655,10 +977,54 @@
     "c7_share": [
       "equilibrium constant x 0.3",
       "equilibrium constant x 0.05"
+    ],
+    "c7_share_low_pct": [
+      "equilibrium constant x 0.3",
+      "equilibrium constant x 0.05",
+      "equilibrium constant x 10"
+    ],
+    "c7_share_high_pct": [
+      "equilibrium constant x 0.3",
+      "equilibrium constant x 0.05",
+      "equilibrium constant x 10"
+    ],
+    "c7_share_halfK_pct": [
+      "equilibrium constant x 0.3",
+      "equilibrium constant x 0.05",
+      "equilibrium constant x 10"
     ]
   },
   "rows": {
-    "defined": 13,
-    "recorded": 13
+    "defined": 15,
+    "recorded": 15
+  },
+  "rows_nan": {
+    "c5_ceiling_water": [
+      "one mole of piperazine per mole of CO2 in Eq. 10"
+    ],
+    "c5_ceiling_water_DK": [
+      "one mole of piperazine per mole of CO2 in Eq. 10"
+    ],
+    "c5_ceiling_solution": [
+      "one mole of piperazine per mole of CO2 in Eq. 10"
+    ],
+    "c5_ceiling_solution_BR": [
+      "one mole of piperazine per mole of CO2 in Eq. 10"
+    ],
+    "c5_ceiling_ratio": [
+      "one mole of piperazine per mole of CO2 in Eq. 10"
+    ],
+    "c5_ceiling_Pmin": [
+      "one mole of piperazine per mole of CO2 in Eq. 10"
+    ],
+    "c5_DKmix_out_low": [
+      "one mole of piperazine per mole of CO2 in Eq. 10"
+    ],
+    "c5_DKmix_out_high": [
+      "one mole of piperazine per mole of CO2 in Eq. 10"
+    ],
+    "c5_conv_out": [
+      "one mole of piperazine per mole of CO2 in Eq. 10"
+    ]
   }
 }

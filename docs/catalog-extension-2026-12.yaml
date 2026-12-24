@@ -1014,9 +1014,8 @@ cases:
   evidence: 'Bishnoi & Rochelle: 768 citations, the reference PZ kinetic and VLE study; Derks et al. 2006 (open
     access, 238 citations) give independent kinetics; Freeman et al. (457 citations) establish concentrated PZ as
     the benchmark solvent.'
-  reproduce: Wetted-wall / stirred-cell flux with film theory and the PZ rate law (second order in PZ, base-catalysed);
-    reproduce k2 Arrhenius plot and absorption flux data (tables); compare Bishnoi vs Derks rate constants on the
-    same film model.
+  reproduce: 'Printed stirred-cell fluxes (Derks et al., Tables 3 to 5) from both rate constants, first order in CO2
+    and in piperazine, each with its own and the other paper''s CO2 properties; reversible 2:1 film at 40 C.'
   data: tables
   structures:
   - S3
