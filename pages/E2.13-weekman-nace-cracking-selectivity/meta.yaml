@@ -33,17 +33,22 @@ reference_secondary:
   container: "Wiley"
   note: "p. 293, on the limits of an activity that is a function of time alone."
 
+reference_also:
+  - authors: ["Weekman, V. W., Jr."]
+    year: 1969
+    title: "Kinetics and dynamics of catalytic cracking selectivity in fixed-bed reactors"
+    container: "Industrial & Engineering Chemistry Process Design and Development 8(3), 385-391"
+    doi: "10.1021/i260031a015"
+    note: >
+      Ref. 17 of the paper. Defines the collected (time-averaged) gasoline yield, Eq. 7b, and computes it for exponential decay with
+      the same constants (Figs. 2 to 5); fixed-bed runs with refitted constants in Fig. 7. Its Eq. 6 is corrected in 9(4), 640 (1970).
+
 origin_not_consulted:
   - authors: ["Weekman, V. W."]
     year: 1968
     container: "Industrial & Engineering Chemistry Process Design and Development 7, 90"
     doi: "10.1021/i260025a018"
     note: "Ref. 16 of the paper, cited for fixed-bed data; not read for this page."
-  - authors: ["Weekman, V. W."]
-    year: 1969
-    container: "Industrial & Engineering Chemistry Process Design and Development 8, 385"
-    doi: "10.1021/i260031a015"
-    note: "Ref. 17 of the paper, cited for the selectivity of fixed beds; not read for this page."
 
 pymrm_min_version: "3.4.1"
 runtime_seconds: 28
@@ -75,5 +80,5 @@ agreement: >
 caveats: >
   Plug flow of the vapour, isothermal bed, equal decay of both reactions, and an activity that depends on time alone and is
   the same function in moving and fixed beds, as the paper assumes. All measured points are digitised and come from a moving bed;
-  the paper cites earlier work, not read for this page, in which exponential decay matched fixed-bed data. The page does not settle what a real
+  Weekman (1969) fits exponential decay, with other constants, to fixed-bed runs over another catalyst, which this page does not use. The page does not settle what a real
   fixed bed collects. The power law in the first minute is an extrapolation. The thresholds were set with planning values known.

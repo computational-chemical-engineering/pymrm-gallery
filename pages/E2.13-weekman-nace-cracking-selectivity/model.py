@@ -487,6 +487,7 @@ def study_half(c, data):
     out["h_exp"], out["h_exp_S"] = out["half_exp_10"]
     out["h_powr"], out["h_powr_S"] = out["half_powr_10"]
     out["c6_gap"] = out["h_powr"] - out["h_exp"]
+    out["w69_y2"] = collected(c.exp, c.re, 2.0, 7.5 / 60)[1]    # Weekman (1969), Fig. 2: S = 2 1/h, 7.5 min
     out["s15_eps"], out["s15_exp"] = collected(c.exp, c.re, c.S_low, 1 / 6)
     L2 = c.exp if c.second_law == "exp" else c.fixed_pow(1 / 6)
     out["s15_pow"] = at_conversion(L2, c.re, 1 / 6, out["s15_eps"])[0]
