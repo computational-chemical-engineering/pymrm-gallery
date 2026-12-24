@@ -1,11 +1,14 @@
 id: J2.12
 section: J
-title: High-resolution FV algorithms for multidimensional PBEs
 catalog_reference: Gunawan et al., AIChE Journal 50 (2004)
 priority: P1
 tier: T1
-structures: S11+S5
 status: needs-paper
+title: "Gunawan, Fusman and Braatz (2004): high-resolution schemes on a crystal-size axis"
+source_decision: 'DECIDED BY THE PLANNER 2026-12-24 FROM THE PAGE IMAGES (300 PPI). ORIGIN ON DISK (AICHE J 50(11) 2738-2749, PAGE = PDF + 2737).
+  EXAMPLE 4 (EQS. 10, 43-45, TABLES 8 AND 9) IS PRINTED IN FULL BUT FOR THE CELL COUNT, WHICH THE SIX ERRORS FIX (N = 2000). EXAMPLES 2 AND 3 CANNOT BE
+  REBUILT: C(0) NOT PRINTED, SEED OF EQS. 34 AND 42 NEGATIVE AS PRINTED. EXAMPLE 1 DOES NOT COME BACK. LEVEQUE 2002 NOT ON DISK, NOT NEEDED.'
+structures: [S11, S5]
 reference:
   authors:
   - Gunawan, R.
@@ -13,18 +16,13 @@ reference:
   - Braatz, R. D.
   year: 2004
   title: High resolution algorithms for multidimensional population balance equations
-  container: AIChE Journal 50 2738-2749
+  container: AIChE Journal 50(11) 2738-2749
   doi: 10.1002/aic.10228
 paper:
-  on_disk: null
+  on_disk: "/home/eajfpeters/Zotero/data/storage/CTUSMT76/Gunawan - 2004 - High resolution algorithms for multidimensional population balance equations.pdf"
   open_access: false
-  checked: '2026-12-13'
-blocker:
-  kind: paper
-  question: ''
-  detail: 'PDF not on disk; requested from zotero on 2026-12-13 (TR09 browser route).
-    Details and all references: docs/catalog-extension-2026-12.yaml.'
-  artifacts: []
-notes: 'Catalogue extension 2026-12-13. Data availability judged from abstracts: confirm
-  the paper prints its equations and data before building.'
-updated: '2026-12-13'
+  checked: '2026-12-24'
+blocker: null
+notes: 'KIND OF PAGE: yes, waits for the maintainer. Table 9 returns to one unit in the last digit. Its Lax-Wendroff row is the zero density at the
+  fictitious points below zero size. Eq. 10 is first order for size-dependent growth, Eq. 11 second (the paper says the reverse). 2-D is not rebuilt.'
+updated: '2026-12-24'
