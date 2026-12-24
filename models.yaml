@@ -9291,10 +9291,10 @@ models:
       - critical oven temperature under four definitions, and its shift with the Biot number
       - effect of each reaction and of the heat transfer coefficient on the critical oven temperature
     pymrm_api: [construct_grad, construct_div, compute_boundary_values, NumJac, checks.check_jacobian, checks.observed_orders, checks.find_roots]
-    data: {tier: 6, method: digitised, status: complete, note: "peaks of the paper's own computed curves, Figs. 2 to 10; no measurements used"}
+    data: {tier: 6, method: digitised, status: complete, note: "peaks of the paper's own computed curves, Figs. 2 to 10; no measured curve digitised"}
     note: >
       Read in full from the page images (300 ppi). The number of rings, the can thickness, a runaway criterion and the
-      content of the uniform model are not printed; every reading is scored against the drawn peaks.
+      content of the uniform model are not printed; the printed contents and one can are scored against the drawn peaks.
     related: [J3.18, J3.17, D2.2, D2.3, D2.4]
 
   - id: J3.36

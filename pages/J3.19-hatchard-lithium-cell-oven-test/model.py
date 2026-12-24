@@ -26,7 +26,7 @@ RGAS = 8.314462618        # gas constant, J/(mol K)
 K0 = 273.15               # K at 0 degC
 D2 = 0.1                  # K; step of the second difference that locates the steepest point
 CAN = (7917.0, 460.0)     # density kg/m3 and specific heat J/(kg K) of the can (Table I)
-BI_MAX = 0.2              # largest Biot number for which `closed_shift` was tried
+BI_MAX = 0.2              # largest Biot number for which `closed_shift` was compared with the resolved cell
 
 
 @dataclass(frozen=True)
@@ -103,7 +103,10 @@ VARIANTS = {"standard": {}, "thin prismatic": THIN, "thick prismatic": THICK, "A
 
 
 def of_radius(r_cm, **kw):
-    """Cell of radius `r_cm` with the electrode masses of Table II."""
+    """Cell of radius `r_cm` with the electrode masses of Table II (grams per cell, which do not follow the size)."""
+    if round(r_cm, 2) not in TABLE2:
+        raise ValueError(f"radius {r_cm} cm is not in Table II {sorted(TABLE2)}: the electrode masses mc and mp are grams per cell "
+                         "and must be scaled with the volume for another size")
     mc, mp = TABLE2[round(r_cm, 2)]
     return Cell(R=r_cm / 100, mc=mc, mp=mp, **kw)
 
@@ -444,6 +447,20 @@ def steepest(F, near, half, n_scan, xtol):
     return r
 
 
+def steepest_relative(cell, near=150.4):
+    """Oven temperature (degC) at which the relative change of the temperature rise, d ln(peak - oven) / d oven, is largest.
+
+    Zero of the second difference of ln(peak - oven), step `D2`; `D2.3` normalises its sensitivity in this way.
+    """
+    F, mid = peak_of(cell), coarse(cell, near)
+
+    def g(x):
+        lo, m, hi = triples(F, float(x))[0]
+        return log(hi - x - D2) - 2 * log(m - x) + log(lo - x + D2)
+
+    return one_root(g, mid - 3.0, mid + 1.0, 8, 1e-5, "relative steepest point")
+
+
 def overshoot(F, dT, lo, hi, n_scan=5, xtol=1e-6):
     """Oven temperature at which the peak exceeds the oven by `dT` K; one crossing must lie between `lo` and `hi`."""
     return one_root(lambda x: F(x) - x - dT, lo, hi, n_scan, xtol, f"overshoot {dT} K")
@@ -501,20 +518,20 @@ def h_sensitivity(cell, near=150.4, step=0.10):
     return lo, hi, (hi - lo) / log((1 + step) / (1 - step))
 
 
-def closed_shift(cell, TwC, lam, share=0.5):
+def closed_shift(cell, TwC, lam, share=None):
     """Closed estimate of how much a uniform temperature raises the critical oven temperature, K.
 
-    A uniform heat source makes the mean temperature exceed the surface by q R^2/(8 k), so 1/h_eff = 1/h + R/(4 k) and
-    the shift is `lam` ln(1 + Bi/2), with `lam` = d Tc/d ln h from two runs of the uniform cell. `share` is the 1/2.
+    A uniform heat source makes the mean temperature exceed the surface by q R^2/(8 k) in a cylinder and q R^2/(3 k) in a
+    slab (a prismatic cell, R half the thickness), so 1/h_eff = 1/h + R/(4 k) or 1/h + R/(3 k) and the shift is
+    `lam` ln(1 + Bi `share`) with Bi = h (V/A)/k and `share` = 1/2 for the cylinder and 1/3 for the slab. `lam` = d Tc/d ln h
+    comes from two runs of the uniform cell.
     """
-    if cell.W is not None:
-        raise ValueError("the estimate is derived for a cylinder")
     if not lam > 0:
         raise ValueError("lam = d Tc/d ln h must be positive")
     Bi = cell.biot(TwC)
     if not 0 < Bi <= BI_MAX:
         raise ValueError(f"Bi = {Bi:.3g} is outside 0 to {BI_MAX}, where the estimate was compared with the resolved cell")
-    return lam * log1p(share * Bi)
+    return lam * log1p((share if share is not None else (0.5 if cell.W is None else 1 / 3)) * Bi)
 
 
 def conductivity_for(target, bracket, probe="surface", n=40):

@@ -22,7 +22,7 @@ reference:
   doi: 10.1149/1.1377592
   note: >
     Read in full (seven pages; journal page = PDF page + 753): Eqs. 1-9 (pp. A755-A756), Table I (p. A757), Table II (p. A759),
-    the heat transfer law (p. A760), Figs. 2 to 10. Fig. 1 (a steel cylinder) and the measured half of Fig. 2 are not used for a claim.
+    the heat transfer law (p. A760), Figs. 2 to 10. Fig. 1 (a steel cylinder) is not used; of the measured half of Fig. 2 only the two outcomes at 150 and 155 degC are used (R7).
     No PDF and no page image is stored in the repository.
 
 also:
@@ -34,7 +34,7 @@ also:
   note: "Table 1 (p. 477): cathode frequency factor and activation energy; statements on pp. 483 and 486. Its own runs are not rebuilt: we found no value for the thermal conductivities or the can thickness."
 
 pymrm_min_version: "3.4.1"
-runtime_seconds: 155
+runtime_seconds: 163
 datasets:
   - hatchard2001-figs2to5-peaks.csv
   - hatchard2001-figs6to10-peaks.csv
@@ -49,13 +49,13 @@ validation:
 
 adds: >
   pymrm supplies the radial finite volumes, the surface condition, the Jacobian and the checks; scipy does the time stepping and the
-  uniform cell. The physics, the order of the reactions and the remark that the Biot number is small are the paper's. The page adds the
+  uniform cell. The physics, the limit of about 150 degC for the printed cell, the order of the reactions and the remark that the Biot number is small are the paper's. The page adds the
   size of each effect on the critical oven temperature.
 
 agreement: >
-  With the printed constants the resolved cell meets the heights of eight computed curves of the paper (Figs. 2 to 4) with the oven at most 0.4 K
-  warmer. The maxima of Figs. 6 to 10 need up to 0.8 K, and the four curves of Fig. 5 between 1.2 and 1.6 K, as if their oven were near 141.4 degC. No
-  comparison with measured curves is made.
+  With the printed constants the resolved cell meets the heights of eight computed curves of the paper (Figs. 2 to 4) with the oven at most 0.4 <!-- claim: c2_height_max --> K
+  warmer. The maxima of Figs. 6 to 10 need up to 0.8 <!-- claim: c2_figs6to10_max --> K (reading error 0.4 <!-- claim: c2_figs6to10_err --> K), and four of the five curves of Fig. 5
+  need 1.4 <!-- claim: c3_mean --> K on average, as if their oven were warmer than its label. No comparison with measured curves is made.
 
 caveats: >
   A model of an oven test, not of cell safety: it leaves out the later cathode reactions and the electrolyte decomposition. The paper

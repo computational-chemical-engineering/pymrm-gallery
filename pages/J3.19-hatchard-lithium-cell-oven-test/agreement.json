@@ -485,6 +485,131 @@
       "value": 1.0777973384041115,
       "rtol": 0.01,
       "note": "the same, Bi 0.18"
+    },
+    "cat10_min": {
+      "kind": "value",
+      "value": 1.2798505229987427,
+      "rtol": 0.001,
+      "note": "K, cathode rate -+10 %, least of four definitions"
+    },
+    "cat10_max": {
+      "kind": "value",
+      "value": 1.4665064517519966,
+      "rtol": 0.001,
+      "note": "K, the same, largest"
+    },
+    "li10_max": {
+      "kind": "value",
+      "value": 0.44622898408962897,
+      "rtol": 0.001,
+      "note": "K, lithium heat -+10 %, largest of four definitions"
+    },
+    "li_peak_155": {
+      "kind": "value",
+      "value": 92.81494527105087,
+      "rtol": 0.001,
+      "note": "K above the oven, uniform cell, 155 degC, with the lithium reaction"
+    },
+    "noli_peak_155": {
+      "kind": "value",
+      "value": 45.6229348634634,
+      "rtol": 0.001,
+      "note": "K, the same without it"
+    },
+    "d23_gap": {
+      "kind": "value",
+      "value": 0.994,
+      "rtol": 0.01,
+      "note": "K, steepest rise minus the relative rise of D2.3, uniform cell"
+    },
+    "def_wrong_20": {
+      "kind": "exact",
+      "value": 0.0,
+      "note": "outcomes of the paper (high-area carbon apart) that the 20 K definition gets wrong"
+    },
+    "def_wrong_other_min": {
+      "kind": "exact",
+      "value": 2.0,
+      "note": "fewest wrong outcomes of the steepest, 30 K and 50 K definitions"
+    },
+    "fig6_thin_overshoot": {
+      "kind": "value",
+      "value": 6.773978240614326,
+      "rtol": 0.01,
+      "note": "K, thin prismatic cell at 160 degC, resolved"
+    },
+    "can6_conserved": {
+      "kind": "value",
+      "value": -0.323,
+      "rtol": 0.02,
+      "note": "K, can in 1 of 6 rings, Table I masses kept, against the uniform cell"
+    },
+    "c2_rms_can6": {
+      "kind": "value",
+      "value": 1.6541071841071924,
+      "rtol": 0.01,
+      "note": "K, rms oven offset of heights and times, Figs. 2 to 4, can in 1 of 6 rings"
+    },
+    "check_rows_collocation": {
+      "kind": "exact",
+      "value": 26.0,
+      "note": "rows of the check table that come by collocation"
+    },
+    "c2_figs6to10_err": {
+      "kind": "value",
+      "value": 0.4200647047293495,
+      "rtol": 0.02,
+      "note": "K, reading error of the largest offset of Figs. 6 to 10"
+    },
+    "c10_slab": {
+      "kind": "bound",
+      "value": 0.00261993419809059,
+      "max": 0.05,
+      "basis": "chosen",
+      "note": "closed estimate over computed shift, minus one, 15 mm prismatic cell"
+    },
+    "lam_est_min": {
+      "kind": "value",
+      "value": 0.8526269158799492,
+      "rtol": 0.001,
+      "note": "k_B T^2 / E over Lambda, least over the cells tried"
+    },
+    "lam_est_max": {
+      "kind": "value",
+      "value": 0.9147921604664299,
+      "rtol": 0.001,
+      "note": "the same, largest"
+    },
+    "s4_unscaled": {
+      "kind": "value",
+      "value": 154.2556312234598,
+      "rtol": 0.0001,
+      "note": "degC, 1.05 cm cell with the masses of the 0.9 cm cell"
+    },
+    "s4_scaled": {
+      "kind": "value",
+      "value": 148.31388909564018,
+      "rtol": 0.0001,
+      "note": "degC, masses scaled with the volume"
+    },
+    "read_li_min": {
+      "kind": "value",
+      "value": 2.0101332507407506,
+      "rtol": 0.001,
+      "note": "K, no lithium reaction, least over the readings and four definitions"
+    },
+    "read_li_max": {
+      "kind": "value",
+      "value": 5.069929176781471,
+      "rtol": 0.001,
+      "note": "K, the same, largest"
+    },
+    "semenov_margin20": {
+      "kind": "bound",
+      "value": 4.590369005143657,
+      "min": 0.0,
+      "basis": "identity",
+      "note": "K; cathode alone, overshoot of 20 K, minus the Semenov temperature; holds for overshoots above k_B T^2/E"
     }
   },
   "quoted": {
@@ -504,7 +629,22 @@
       "1.5"
     ],
     "c13_sei_max": [
-      "at most 0.05"
+      "less than 0.05"
+    ],
+    "cat10_min": [
+      "1.3"
+    ],
+    "cat10_max": [
+      "1.5"
+    ],
+    "c14_li_min": [
+      "2.4"
+    ],
+    "c14_li_max": [
+      "4.9"
+    ],
+    "li10_max": [
+      "less than 0.5"
     ],
     "c9_min": [
       "0.1"
@@ -547,6 +687,9 @@
       "h 10 % higher, Fig. 7 at 155 degC"
     ],
     "c2_rms_printed": [
+      "printed set scored with a can in 1 of 40 rings"
+    ],
+    "c2_rms_can6": [
       "printed set scored with a can in 1 of 40 rings"
     ],
     "c2_rms_can40": [
@@ -592,7 +735,7 @@
       "SEI heat of the high-area carbon"
     ],
     "c13_late": [
-      "SEI reaction 30 times slower instead of 100"
+      "SEI timing: only a factor of 30 tried, not 3 to 10000"
     ],
     "c13_high": [
       "high-area carbon with the printed start value of x_f"
@@ -614,6 +757,27 @@
     ],
     "c14_li_max": [
       "lithium reaction ten times slower instead of removed"
+    ],
+    "read_li_min": [
+      "lithium reaction ten times slower instead of removed"
+    ],
+    "read_li_max": [
+      "lithium reaction ten times slower instead of removed"
+    ],
+    "cat10_min": [
+      "cathode rate and lithium heat -+1 % instead of 10 %"
+    ],
+    "cat10_max": [
+      "cathode rate and lithium heat -+1 % instead of 10 %"
+    ],
+    "li10_max": [
+      "cathode rate and lithium heat -+1 % instead of 10 %"
+    ],
+    "li_peak_155": [
+      "cathode rate 10 % higher, uniform cell at 155 degC"
+    ],
+    "noli_peak_155": [
+      "cathode rate 10 % higher, uniform cell at 155 degC"
     ],
     "c15_overshoot": [
       "cathode reaction kept, ovens 120 to 150 degC"
@@ -732,12 +896,51 @@
     "c19_margin": [
       "conversion frozen at 0.1 instead of 1/2"
     ],
+    "semenov_margin20": [
+      "conversion frozen at 0.1 instead of 1/2"
+    ],
+    "def_wrong_20": [
+      "heat transfer 10 % higher in the three cells judged by the outcomes"
+    ],
+    "def_wrong_other_min": [
+      "heat transfer 10 % higher in the three cells judged by the outcomes"
+    ],
+    "fig6_thin_overshoot": [
+      "heat transfer 10 % higher for the thin prismatic cell"
+    ],
+    "can6_conserved": [
+      "can in 1 of 5 rings with the electrode masses of Table I kept"
+    ],
+    "d23_gap": [
+      "relative rise of D2.3 at heat transfer 10 % higher"
+    ],
+    "s4_unscaled": [
+      "1.05 cm cell with heat transfer 10 % higher"
+    ],
+    "s4_scaled": [
+      "1.05 cm cell with heat transfer 10 % higher"
+    ],
+    "c10_slab": [
+      "closed estimate with Bi/2 on the prismatic cell"
+    ],
+    "lam_est_min": [
+      "activation energy of the SEI (1.4 eV) in k_B T^2/E"
+    ],
+    "lam_est_max": [
+      "activation energy of the SEI (1.4 eV) in k_B T^2/E"
+    ],
+    "check_rows_collocation": [
+      "check rows counted without the peak_ rows"
+    ],
+    "c2_figs6to10_err": [
+      "reading error from the slope on a cathode ten times more reactive"
+    ],
     "c19_routes": [
       "search with conversion 0.45, formula with 1/2"
     ]
   },
   "rows": {
-    "defined": 38,
-    "recorded": 38
+    "defined": 49,
+    "recorded": 49
   }
 }
