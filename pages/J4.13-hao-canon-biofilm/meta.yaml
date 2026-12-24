@@ -1,0 +1,58 @@
+# Page metadata. Validated against models.yaml by scripts/check_metadata.py.
+# models.yaml is canonical; this file must not contradict it.
+id: J4.13
+slug: hao-canon-biofilm
+title: "Hao, Heijnen and van Loosdrecht (2002): an anammox film, and the grid behind its best oxygen level"
+section: J
+status: planned
+tier: T1
+priority: P1
+structures: [S4, S5, S7]
+phases: [liquid-solid]
+
+authors:
+  - name: "PyMRM Gallery contributors"
+    orcid: null
+
+reference:
+  authors: ["Hao, X.", "Heijnen, J. J.", "van Loosdrecht, M. C. M."]
+  year: 2002
+  title: "Sensitivity analysis of a biofilm model describing a one-stage completely autotrophic nitrogen removal (CANON) process"
+  container: "Biotechnology and Bioengineering 77(3), 266-277"
+  doi: "10.1002/bit.10105"
+  note: >
+    Read from the page images (journal page = PDF page + 265): text p. 268-275, Table II (p. 271), Table AI (p. 275), Tables AII to AIV (p. 276),
+    Figs. 2 to 4 and 6 to 8. The paper names the program AQUASIM and prints no transport equations; those on the page are this page's
+    choice. No PDF and no page image is stored in the repository.
+
+pymrm_min_version: "3.4.1"
+runtime_seconds: 195
+datasets:
+  - hao-2002-parameters.csv
+  - hao-2002-do-scans.csv
+  - hao-2002-fig3-traces.csv
+  - hao-2002-fig3-kinks.csv
+  - hao-2002-optimum.csv
+  - film-cases.csv
+  - film-scores.csv
+  - check_values.csv
+
+validation:
+  - "every row of the check table (other programs, no page code) agrees within its rtol before the first claim"
+  - "the steady film by collocation, without cells: outputs at 0.36 g/m3, orders on 50, 100 and 200 cells, and the best oxygen level at 0.35, 0.7 and 0.85 mm"
+  - "the nitrogen balance of the stoichiometry and of the reactor"
+  - "films of 0.85, 1.0 and 1.5 mm after 202,000 d against each other"
+  - "each claim has a break row that moves it"
+
+adds: >
+  Diffusion, reaction, displacement of the organisms and the balance of the liquid in one Newton system with an exact Jacobian, on any list of cell faces, so the
+  coarse and the resolved film are the same model. The judge of the grid is a scipy collocation route, not pymrm. The refit of three constants is this page's.
+
+agreement: >
+  On the paper's ten points the model returns the best oxygen level of Fig. 6 within a tenth at the four thicknesses. On a resolved film the level is lower and rises by at
+  most about a fifth from 0.7 to 1.5 mm. These are calculations compared with calculations. The values are printed on the page and checked by CI.
+
+caveats: >
+  K_NO3, the liquid layer, the transport equations and the fate of detached organisms are not printed and are CHOSEN. The refitted set is a fit of three constants, not a
+  statement about the authors' program: Table AIII prints other values and the anammox curve of Fig. 3b is still missed. The digitised points are results of the paper's
+  program, not measurements. A liquid layer on a real film costs oxygen as well. The table of resolved films is computed beforehand by make_film_cases.py.

@@ -1,0 +1,86 @@
+dataset_id: film-cases
+title: Best oxygen level and effluent of the film on several grids, thicknesses, loads and constants
+status: complete
+provenance_tier:
+  tier: 6
+  note: COMPUTED by the page's own model, not data.
+source:
+  authors:
+  - Hao, X.
+  - Heijnen, J. J.
+  - van Loosdrecht, M. C. M.
+  year: 2002
+  title: Sensitivity analysis of a biofilm model describing a one-stage completely autotrophic nitrogen removal (CANON)
+    process
+  container: Biotechnology and Bioengineering 77(3), 266-277
+  doi: 10.1002/bit.10105
+  access: The equations and constants are those of the paper (Tables AI to AIV and II); the values are computed on this
+    page and are not in the paper.
+  licence: computed values (no text, figure or page image reproduced)
+acquisition:
+  method: computed by the page's own model
+  resolution: 7 significant digits
+  figure: none
+  tool: make_film_cases.py with model.py (pymrm 3.4.1)
+  procedure: 'kind optimum: nine log-spaced oxygen levels with one interior maximum of N2, then a bounded search (step
+    1e-3 g/m3); on more than 50 thin cells the search starts within 15 % of the 50-cell optimum. kind point: the given
+    level. Empty results: the scan shows no single interior maximum. Rows collocation: scipy solve_bvp, no cells.'
+  operator: Claude Opus 5.6 (assisted)
+  date: '2026-12-24'
+  estimated_error: optimum about 1e-3 g/m3 from the search; the error of the grid is what the table is for
+conditions: Standard case of the paper unless a column says otherwise; start with equal thirds of the three organisms.
+columns:
+- name: study
+  unit: '-'
+  description: group of cases
+- name: set
+  unit: '-'
+  description: printed or refitted constants
+- name: change
+  unit: '-'
+  description: constants changed, name=value; none
+- name: L_mm
+  unit: mm
+  description: film thickness
+- name: grid
+  unit: '-'
+  description: 'thin: geometric cells, thinnest at the surface; equal; split: outermost of 8 cells divided; three-point;
+    points; collocation'
+- name: n
+  unit: '-'
+  description: cells (of the divided one for split)
+- name: Q_m3_d
+  unit: m3/d
+  description: flow
+- name: layer_um
+  unit: um
+  description: liquid layer
+- name: T_d
+  unit: d
+  description: simulated time; inf is a steady solution
+- name: kind
+  unit: '-'
+  description: optimum, point or invasion (level at which nitrite oxidisers can grow)
+- name: DO_g_m3
+  unit: g O2/m3
+  description: oxygen in the liquid
+- name: NH4
+  unit: g N/m3
+  description: effluent ammonium
+- name: NO2
+  unit: g N/m3
+  description: effluent nitrite
+- name: NO3
+  unit: g N/m3
+  description: effluent nitrate
+- name: N2
+  unit: g N/m3
+  description: effluent dinitrogen
+- name: JO2
+  unit: g O2/(m2 d)
+  description: oxygen flux into the film
+- name: Oc
+  unit: g O2/m3
+  description: oxygen in the outermost cell
+use: Results R3 to R6 and the long runs of the Validation; one row is computed again on the page and one in test_model.py.
+redistribution_basis: Computed on this page; no text, figure or image of the source is reproduced.

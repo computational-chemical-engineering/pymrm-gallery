@@ -1,0 +1,48 @@
+dataset_id: hao-2002-fig3-traces
+title: 'Fig. 3: traces of X_AN (panels a, b) and reads of O2 (panels c, d)'
+status: complete
+provenance_tier:
+  tier: 6
+  note: 'DIGITISED points of calculated curves: results of the authors'' program, not measurements.'
+source:
+  authors:
+  - Hao, X.
+  - Heijnen, J. J.
+  - van Loosdrecht, M. C. M.
+  year: 2002
+  title: Sensitivity analysis of a biofilm model describing a one-stage completely autotrophic nitrogen removal (CANON)
+    process
+  container: Biotechnology and Bioengineering 77(3), 266-277
+  doi: 10.1002/bit.10105
+  access: Publisher PDF held outside the repository, lawful access. No PDF and no page image is stored in this repository.
+  licence: all rights reserved (facts extracted; no figure or page image is reproduced)
+acquisition:
+  method: digitised
+  resolution: about 300 ppi (1-bit image embedded in the PDF)
+  figure: Fig. 3 (p. 270)
+  tool: poppler pdfimages + the planner's script digitise_hao.py (numpy), kept in the build notes (gallery-p-notes/j413_data/),
+    not in the repository
+  procedure: 'Embedded 300 ppi 1-bit image; axes from the printed frame; a read is the centre of the run of ink in the
+    pixel column of the abscissa. The curve of each run was assigned by eye from the line style. No model value enters.
+    Reads are left out where curves merge. '
+  operator: Claude Opus 5.6 (assisted)
+  date: '2026-12-24'
+  estimated_error: 20 g COD/m3, 2 um; O2 0.005 (c) and 0.02 (d) g/m3
+conditions: Model output of the authors, DO 0.6 (a, c) and 2.0 (b, d) g/m3, 0.7 mm.
+note: The traces are straight between the grid points of the authors; their kinks give the grid.
+columns:
+- name: panel
+  unit: '-'
+  description: panel
+- name: curve
+  unit: '-'
+  description: X_AN or O2
+- name: z_um
+  unit: um
+  description: distance from the substratum
+- name: value
+  unit: g COD/m3 or g O2/m3
+  description: read
+use: 'X_AN: the places of the grid points and the score of Fig. 3a and 3b. O2: the line to the surface value (R2, R6).'
+redistribution_basis: Numerical values are facts, not protected by copyright (Feist, 1991); extraction for scientific
+  research is covered by Art. 15n Auteurswet (DSM Art. 3). No figure, table image or page image is reproduced.

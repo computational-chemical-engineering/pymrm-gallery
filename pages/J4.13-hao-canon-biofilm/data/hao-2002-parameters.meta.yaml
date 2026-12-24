@@ -1,0 +1,45 @@
+dataset_id: hao-2002-parameters
+title: Printed constants of the standard case
+status: complete
+provenance_tier:
+  tier: 2
+  note: PRINTED TABLES and text, typed from the page images.
+source:
+  authors:
+  - Hao, X.
+  - Heijnen, J. J.
+  - van Loosdrecht, M. C. M.
+  year: 2002
+  title: Sensitivity analysis of a biofilm model describing a one-stage completely autotrophic nitrogen removal (CANON)
+    process
+  container: Biotechnology and Bioengineering 77(3), 266-277
+  doi: 10.1002/bit.10105
+  access: Publisher PDF held outside the repository, lawful access. No PDF and no page image is stored in this repository.
+  licence: all rights reserved (facts extracted; no figure or page image is reproduced)
+acquisition:
+  method: table
+  resolution: every digit as printed
+  figure: Tables II, AIII, AIV and p. 269
+  tool: typed from the page image (300 ppi)
+  procedure: Typed from the image and compared with the text layer.
+  operator: Claude Opus 5.6 (assisted)
+  date: '2026-12-24'
+  estimated_error: exact transcription
+conditions: 30 C, pH 7 to 8
+note: K_NO3, which the anoxic rates need, is not printed anywhere in the paper.
+columns:
+- name: name
+  unit: '-'
+  description: constant
+- name: value
+  unit: see unit
+  description: printed value
+- name: unit
+  unit: '-'
+  description: unit
+- name: where
+  unit: '-'
+  description: table and page
+use: Every constant of the model; the page asserts that model.py holds the same values.
+redistribution_basis: Numerical values are facts, not protected by copyright (Feist, 1991); extraction for scientific
+  research is covered by Art. 15n Auteurswet (DSM Art. 3). No figure, table image or page image is reproduced.

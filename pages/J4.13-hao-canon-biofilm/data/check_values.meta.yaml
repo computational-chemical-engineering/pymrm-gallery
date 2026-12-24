@@ -1,0 +1,45 @@
+dataset_id: check-values
+title: Check values from programs that share no code with the page
+status: complete
+provenance_tier:
+  tier: 6
+  note: COMPUTED by other programs, not data.
+source:
+  authors:
+  - Hao, X.
+  - Heijnen, J. J.
+  - van Loosdrecht, M. C. M.
+  year: 2002
+  title: Sensitivity analysis of a biofilm model describing a one-stage completely autotrophic nitrogen removal (CANON)
+    process
+  container: Biotechnology and Bioengineering 77(3), 266-277
+  doi: 10.1002/bit.10105
+  access: The equations and constants are those of the paper (Tables AI to AIV and II); the values are computed on this
+    page and are not in the paper.
+  licence: computed values (no text, figure or page image reproduced)
+acquisition:
+  method: computed by a second route, not by the page
+  resolution: 12 significant digits, or as many as the row has; each row's rtol is the agreement the page must reach
+  figure: none
+  tool: numpy and scipy only; no pymrm, no page code
+  procedure: 'j413_check_values.py of the planner: the 8 cells as ordinary differential equations (cell8_DO0.6_*), collocation
+    of the steady film (exact_*), and a finite-volume program with the page''s scheme (cell8_opt_*, thin100_opt_*: these
+    guard the transcription only). own_film.py of the plan checker, on nodes instead of cells: the refit_* and *_Nremoval_pct
+    rows. Both scripts are kept in the build notes, not in the repository.'
+  operator: 'Claude Opus 5.6 (assisted): planner and plan checker'
+  date: '2026-12-24'
+  estimated_error: smaller than the rtol of the row
+conditions: 'Standard case unless the row name says otherwise: DO, L in mm, Q in m3/d; design is Q 81, 1 mm.'
+note: 53 rows.
+columns:
+- name: name
+  unit: '-'
+  description: quantity; units as in the page
+- name: value
+  unit: '-'
+  description: value of the second route
+- name: rtol
+  unit: '-'
+  description: relative tolerance the page must meet
+use: Asserted on the page before the first claim.
+redistribution_basis: Computed values; no text, figure or image of the source is reproduced.
