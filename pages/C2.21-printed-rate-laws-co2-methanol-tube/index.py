@@ -27,8 +27,8 @@
 # **Catalog ID:** `C2.21` · **Structures:** `S2` · **Tier:** T1
 #
 # You feed CO2 and hydrogen to a methanol reactor and must choose a published rate law. This page puts seven of them, with their
-# printed constants, in the tubes of Slotboom and co-workers (2020): 94 measured runs with one commercial catalyst, to which none
-# of the seven was fitted. **At 220 °C and below the laws disagree on where the CO2 goes: 28 % of the converted CO2 was measured as
+# printed constants, in the tubes of Slotboom and co-workers (2020): 94 measured runs with one commercial catalyst, Johnson
+# Matthey CP-488, to which none of the seven was fitted. **At 220 °C and below the laws disagree on where the CO2 goes: 28 % of the converted CO2 was measured as
 # CO, the law of Vanden Bussche and Froment (1996) gives 62 % and that of Seidel et al. (2018, with its corrigendum) 33 %; from
 # 240 °C up these two do equally well on this share.** On this catalyst, take the six-parameter law of Slotboom et al. (their
 # Table 9), fitted to data that include these runs. On another catalyst the order can change, so measure CO and methanol in two runs
@@ -149,7 +149,7 @@ def table(head, rows):
 #   of the copper sites that the gas keeps reduced. The corrigendum (2020) replaces the shift factor $\phi(1-\phi)$
 #   of the 2018 paper by $\phi/(1-\phi)$, adds a term $-0.1$ to $\phi$, and gives the two energies in $\phi$ as ten times the
 #   printed ones. It says that Slotboom et al. had pointed out that information was missing.
-# - *Slotboom et al. (2020)*, six parameters, Table 9 (p. 14). It was fitted to data that include these runs. It is shown as a yardstick
+# - *Slotboom et al. (2020)*, six parameters, Table 9 (p. 14). The table leaves the equilibrium constants to Graaf and Winkelman (2016); this page uses the constants it gives to all laws. It was fitted to data that include these runs. It is shown as a yardstick
 #   and not ranked.
 #
 # `model.py` holds the full expressions and every constant with its table. The constants were read from page images. Henkel (2011) and
@@ -460,7 +460,7 @@ over = {k: int(np.sum(MEAS[COLD, 1] - CALC[k][COLD, 1] > 0.15)) for k in ("bussc
 YR = {k: np.median((M.yields(CALC[k])[:, 0] / M.yields(MEAS)[:, 0])[COLD]) for k in LAWS}      # methanol yield, calculated over measured
 XR = {k: np.median((CALC[k][:, 0] / MEAS[:, 0])[COLD]) for k in LAWS}
 hot_both = {k: M.score(tubes(k, crit=CRIT, keq=M.keq_corrigendum), MEAS, HOT)[1] for k in ("seidel", "nestler", "bussche")}
-say("""**Over all runs the yield separates the laws less than the split; in the cold runs it separates them too.** For five laws (Graaf's two sets, Seidel, Vanden Bussche, Nestler)
+say("""**Over all runs the yield separates the laws less than the methanol share; in the cold runs it separates them too.** For five laws (Graaf's two sets, Seidel, Vanden Bussche, Nestler)
 the rms error of the methanol yield lies between <<y0:.1f>> and <<y1:.1f>> points, against <<yf:.1f>> for the fitted law, while their error in the methanol share runs from <<s0:.1f>> to <<s1:.1f>> points.
 In the cold runs the median ratio of calculated to measured methanol is <<rb:.2f>> for the constants of 1996, <<rn:.2f>> for Nestler et al., <<rg:.2f>> for Graaf's set of 1988, <<rs:.2f>> for Seidel's law and
 <<rf:.2f>> for the fitted law; the mean measured yield there is <<ym:.1f>> %.
@@ -546,9 +546,9 @@ ne_cold_S = M.score(CALC["nestler"], MEAS, ne_in)[1]
 
 # %% [markdown]
 # The ranges are those of the data behind the constants: Seidel et al. (p. 134), Vanden Bussche and Froment (p. 5), Graaf et al.
-# (Table 5, p. 3190), and for Henkel and for the data of Park et al. behind Nestler's set the bars in Fig. 1 of Nestler et al. (p. 4, read by eye). Nestler et al.
+# (Table 5, p. 3190, feeds 1 to 5; the constants were not fitted to the CO2 feed, p. 3191), and for Henkel and for the data of Park et al. behind Nestler's set the bars in Fig. 1 of Nestler et al. (p. 4, read by eye). Nestler et al.
 # say that Henkel's set probably misses the effect of much water, because he measured only up to the CO2 shares in the table (p. 4), so
-# a feed without CO lies outside his data. They call their own law "a working base" (p. 5) and warn against extrapolation (abstract, p. 8). They also note that the 1996 paper gives no range for the ratio of hydrogen to carbon oxides (p. 4).
+# a feed without CO lies outside his data. It also lies outside the feeds behind Graaf's set of 1988, whose largest share is 0.80. They call their own law "a working base" (p. 5) and warn against extrapolation (abstract, p. 8). They also note that the 1996 paper gives no range for the ratio of hydrogen to carbon oxides (p. 4).
 #
 # In temperature and pressure the set of 1996 covers nearly all runs, feeds without CO included, so its error is not one of extrapolation in these variables. Why it differs, by the catalyst or by the law, is not established here.
 # Seidel's law, by contrast, is extrapolated in all cold runs, and Nestler's in most of them; in the cold runs that lie inside its range Nestler's law still sends too much CO2 to CO. Extrapolation alone therefore does not
@@ -639,7 +639,7 @@ say("""Among the seven laws Seidel's has the smallest error in the methanol shar
 <<l:d>> temperature series (lead by series below; a negative lead means that another law is closer). In the base case it leads the next law, Henkel's Berty set, by <<g:.1f>> points over all runs and by <<c:.1f>> in the cold runs.
 
 **Does the lead depend on a few series?** The runs of one series share pressure, flow and feed, so whole series were drawn at random with replacement, <<d:d>> times. Seidel's law comes first in <<f:.0f>> % of the draws; 95 % of the leads lie between <<x:.1f>> and <<y:.1f>> points.
-Henkel's sets fail on the conversion too, which they miss by <<h1:.1f>> and <<h2:.1f>> points.""",
+Henkel's two sets, used here above the largest CO2 share of his data, miss the conversion by <<h1:.1f>> and <<h2:.1f>> points.""",
     n=int((first_by > 0).sum()), m=len(VAR), a=first_by.min(), b=first_by.max(), k=int((lead > 0).sum()), l=len(SERIES), g=SC["henkel_berty"][1] - SC["seidel"][1], c=cold_lead,
     d=len(boot), f=100 * np.mean(boot > 0), x=boot_low, y=boot_high, h1=SC["henkel_berty"][0], h2=SC["henkel_fixed"][0])
 print("lead by series (first run):", ", ".join(f"{N[s[0]]}: {v:+.1f}" for s, v in zip(SERIES, lead)))
@@ -724,7 +724,7 @@ table(["median over 14 series, points", "as printed, Ljubljana", "fit at the low
 say("""**In the same reactor it works, with the right two runs.** Every temperature series of the Ljubljana data was used once: its lowest temperature (210 °C, in one
 series 220 °C) with its run at 240 °C. For the six laws other than Seidel's, <<b:d>> of <<n:d>> such fits do better on the other 81 runs than the printed constants, and the medians
 lie between <<m0:.1f>> and <<m1:.1f>> points, about where Seidel's law stands as printed (<<se:.2f>>). The other <<wn:d>> do worse: <<wl:s>>.
-These fits were made at <<bp:s>> bar, and <<b5:d>> of the 83 Ljubljana runs are at 50 bar. All <<g5:d>> of <<h5:d>> fits made at 50 bar improve. A third run at 230 °C, between the two of the fit, shows the fault in <<t3:d>> of the <<wn:d>> cases: there the fit looks better than the printed constants. At 260 °C it shows <<t6:d>>.
+These fits were made at <<bp:s>> bar, and <<b5:d>> of the 83 Ljubljana runs are at 50 bar. Of the <<h5:d>> fits made at 50 bar, <<g5:d>> improve. A third run at 230 °C, between the two of the fit, shows the fault in <<t3:d>> of the <<wn:d>> cases: there the fit looks better than the printed constants. At 260 °C it shows <<t6:d>>.
 With 230 °C for the hotter run the count is <<b0:d>> of <<n:d>>, with 260 °C it falls to <<b2:d>>.
 
 **A fit can run away.** Every fit starts at the printed constants. At 240 °C, <<ra:d>> of the <<n:d>> run away from there to large factors, at which the tubes are at equilibrium and the exit no longer depends on the rates; these are series at the lowest flow, with a hotter run close to equilibrium. A second start,

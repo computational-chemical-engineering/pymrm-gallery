@@ -204,7 +204,7 @@ LAWS = {q.key: q for q in (
     Law("graaf1988", "Graaf 1988", form_graaf,
         dict(unit=_BAR, k1=(4.36e2, -65200.0), k2=(7.31e8, -123400.0), k3=(2.69e7, -109900.0),
              K1=(7.99e-7, 58100.0), K2=(1.02e-7, 67400.0), K3=(4.13e-11, 104500.0)),
-        "Haldor Topsoe MK-101", "Eqs. 43-51 (p. 3192)", (483.5, 516.7), (15, 50)),
+        "Haldor Topsoe MK-101", "Eqs. 43-51 (p. 3192)", (483.5, 516.7), (15, 50), 0.80),
     Law("graaf1990", "Graaf 1990", form_graaf,
         dict(unit=_BAR, k1=(1.09e5, -87500.0), k2=(9.64e11, -152900.0), k3=(4.89e7, -113000.0),
              K1=(2.16e-5, 46800.0), K2=(7.05e-7, 61700.0), K3=(6.37e-9, 84000.0)),
@@ -229,7 +229,7 @@ SEIDEL_2018 = replace(LAWS["seidel"].edited(dG=1134.8 - 769.3, offset=0.0, shift
                       key="seidel_2018print", label="Seidel, print of 2018")
 SEIDEL_SI = replace(LAWS["seidel"].edited(dG=1134.8 - 769.3), key="seidel_SI",
                     label="Seidel, sites of 2020, energies of 2018 (SI Table B.4)")
-_POOL = dict(T_range=(451.0, 533.15), p_range=(20, 60), catalyst="Johnson Matthey CP-488 and BASF S3-86", fitted_here=True)
+_POOL = dict(T_range=(451.0, 533.15), p_range=(20, 60), catalyst="Johnson Matthey CP-488 and BASF S3-86", fitted_here=True, co2_share_max=1.0)
 REFITTED = {
     "bussche_refit": replace(LAWS["bussche"], key="bussche_refit", label="Bussche form, refitted (SI Table B.3)", source="SI Table B.3", **_POOL,
                              c=dict(k5=(0.1749, 44450.0), k1=(1.446e12, -122600.0), K_wh=3322.0, K_h=(0.7089, 8526.0), K_w=(1.587e-7, 93410.0))),
@@ -248,7 +248,7 @@ ADJUSTED = replace(LAWS["bussche"].edited(k5=(1.07, 40000.0), k1=(1.22e10, -9808
                    source="energies: Mignard and Pritchard (2008), Appendix A (p. 485)", p_range=(15, 75))
 #: Graaf form refitted by Bisotti et al.; the data behind it were not read
 BISOTTI = replace(LAWS["graaf1988"], key="bisotti", label="Graaf form, refitted by Bisotti et al. (2022, Table 7)", catalyst="not read",
-                  source="Bisotti et al. (2022), Table 7 (p. H)", T_range=None, p_range=None,
+                  source="Bisotti et al. (2022), Table 7 (p. H)", T_range=None, p_range=None, co2_share_max=1.0,
                   c=dict(unit=_BAR, k1=(9.205e1, -45889.0), k2=(4.241e13, -149856.0), k3=(2.240e7, -106729.0),
                          K1=(1.540e-3, 14936.0), K2=(8.206e-9, 76594.0), K3=(3.818e-9, 97350.0)))
 
@@ -600,7 +600,7 @@ def calibrate(law, runs, meas, one=False, window=(0.05, 20.0), near=0.9, **kw):
 
     At least two runs are needed for two factors, and at least one of them well below equilibrium: a run at
     equilibrium holds no rate. Raises when the runs do not determine the factors. Warns when a measured conversion exceeds
-    `near` times that of `equilibrium`, and when a factor leaves `window`: keep a third run to test the factors.
+    `near` times that of `equilibrium`, and when a factor leaves `window`. Test the factors at the far end of your range.
     """
     if len(runs) < (1 if one else 2):
         raise ValueError("two factors need at least two runs")
@@ -614,5 +614,5 @@ def calibrate(law, runs, meas, one=False, window=(0.05, 20.0), near=0.9, **kw):
         raise ValueError(f"{law.label}: these runs do not determine the factors")
     if q.min() < window[0] or q.max() > window[1]:
         warnings.warn(f"{law.label}: a factor lies outside {window[0]:g} to {window[1]:g} ({q[0]:.3g}, {q[1]:.3g}); "
-                      "test it on a third run", stacklevel=2)
+                      "test it at the far end of your range in pressure and flow", stacklevel=2)
     return q
