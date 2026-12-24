@@ -1,0 +1,56 @@
+# Page metadata. Validated against models.yaml by scripts/check_metadata.py.
+# models.yaml is canonical; this file must not contradict it.
+id: I1.11
+slug: electrified-reformer-gas-diffusion-share
+title: "Electrically heated reformer tube: how much of the exit temperature is gas diffusion?"
+section: I
+status: planned
+tier: T1
+priority: P2
+structures: [S6, S10]
+phases: [gas-solid]
+
+authors:
+  - name: "PyMRM Gallery contributors"
+    orcid: null
+
+reference:
+  authors: ["Wismann, S. T.", "Engbæk, J. S.", "Vendelbo, S. B.", "Bendixen, F. B.", "Eriksen, W. L.", "Aasberg-Petersen, K.", "Frandsen, C.", "Chorkendorff, I.", "Mortensen, P. M."]
+  year: 2019
+  title: "Electrified methane reforming: A compact approach to greener industrial hydrogen production"
+  container: "Science 364(6442), 756-759"
+  doi: "10.1126/science.aaw8775"
+  note: >
+    Read from the page images (journal page = PDF page + 755): reactions (p. 756), tube, coat, feed, pressure and Fig. 3
+    (p. 757), the statements on external diffusion (p. 758). The supplement (kinetics, heat flux, figs. S1 to S12) was not consulted.
+    Also read: S. T. Wismann, Electrically heated steam methane reforming, PhD thesis, Technical University of Denmark (2019), pp. 47, 48
+    and 67 to 69, which shows the same measurements. No PDF and no page image is stored in the repository.
+
+pymrm_min_version: "3.4.1"
+runtime_seconds: 150
+datasets:
+  - wismann-2019-fig3d-measured.csv
+  - wismann-2019-fig3d-lines.csv
+  - wismann-2019-fig3a-wall-temperature.csv
+  - wismann-2019-fig3a-model-lines.csv
+  - wismann-2019-thesis-by-eye.csv
+  - check_values.csv
+
+validation:
+  - "every row of the check table (two other codes, numpy and scipy only) agrees within its rtol before the first claim"
+  - "the drawn equilibrium line of Fig. 3D from the printed feed and pressure"
+  - "the conversion line of Fig. 3A as gas on the axis or as mixed gas, heat flux and diffusivities refitted in both"
+  - "grid ladders in both directions; the radial order misses the window set for it, and the page says so"
+  - "each claim has a break row that moves it, except two balances labelled as identities"
+
+adds: >
+  The two-dimensional tube with equilibrium at the wall: developing profiles, a falling wall flux and the gas on the axis. Below about
+  76 % conversion a film estimate without pymrm gives nearly the same gas part.
+
+agreement: >
+  About a quarter of the measured rise of the exit temperature from 340 to 1700 Nml/min at 72 % conversion is diffusion in the gas in
+  this model. The share grows with conversion, and above 82 % the verdict is open. The values are printed on the page and checked by CI.
+
+caveats: >
+  The gas part is calculated with gas properties and a wall-equilibrium model chosen by the page; the paper prints none. The cause of the rest of the rise
+  is not established. One tube and one feed at ambient pressure. The thresholds were set with planning values known.

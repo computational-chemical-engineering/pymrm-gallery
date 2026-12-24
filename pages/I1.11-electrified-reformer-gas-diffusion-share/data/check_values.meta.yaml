@@ -1,0 +1,28 @@
+dataset_id: check-values
+title: "Independent check values for the page's functions (equilibrium, measured gaps, film estimate, Graetz limits, gas gaps from two other tube codes)"
+status: complete
+source:
+  authors: ["Wismann, S. T.", "Engbæk, J. S.", "Vendelbo, S. B.", "Bendixen, F. B.", "Eriksen, W. L.", "Aasberg-Petersen, K.", "Frandsen, C.", "Chorkendorff, I.", "Mortensen, P. M."]
+  year: 2019
+  title: "Electrified methane reforming: A compact approach to greener industrial hydrogen production"
+  container: "Science 364(6442), 756-759"
+  doi: 10.1126/science.aaw8775
+  access: >
+    The printed tube, feed, pressure and flows of the paper and its Fig. 3 (digitised) are the inputs; the transport model is
+    the page's own (the paper prints none). The values are computed by other routes, not read from the paper.
+  licence: "computed values (no text, figure or page image reproduced)"
+acquisition:
+  method: computed by a second route, not by the page
+  resolution: "each row's rtol is the agreement the page must reach"
+  operator: >
+    Claude Opus 5.6 (assisted), 2026-12-24. Plan agent's script i111_check_values.py (numpy and scipy; no pymrm, no page code): eq_, lnK, meas_gap, film,
+    graetz and gas_ rows, the last from its own finite-volume march, extrapolated in both grids. The rise_ rows come from the plan checker's 2-D code
+    (Maxwell-Stefan fluxes, equilibrium constants after Twigg, 12 radial cells).
+  date: 2026-12-24
+  estimated_error: "round-off for the closed forms; 0.2 to 0.4 % for the gas_ rows; 1 to 3 % for the rise_ rows"
+conditions: "Fig. 3D points; feed CH4/H2O/H2 30/60/10, 1.06325 bar; 28 cm of coat after 5 cm of bare heated wall."
+notes: "62 rows; the scripts' output, unchanged. The gas_ rows use the page's equations in another scheme and guard transcription and numerics; the rise_ rows use another diffusion law and other equilibrium constants."
+columns:
+  - {name: name, unit: "-", description: "quantity; units K, W/m2, mol/m2/s as in the page"}
+  - {name: value, unit: "-", description: "value computed by the second route"}
+  - {name: rtol, unit: "-", description: "relative tolerance the page must meet"}

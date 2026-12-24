@@ -1,0 +1,37 @@
+dataset_id: wismann-2019-fig3a-wall-temperature
+title: "Fig. 3A: measured wall temperature, 1.7 NL/min"
+status: complete
+source:
+  authors:
+  - Wismann, S. T.
+  - Engbæk, J. S.
+  - Vendelbo, S. B.
+  - Bendixen, F. B.
+  - Eriksen, W. L.
+  - Aasberg-Petersen, K.
+  - Frandsen, C.
+  - Chorkendorff, I.
+  - Mortensen, P. M.
+  year: 2019
+  title: 'Electrified methane reforming: A compact approach to greener industrial hydrogen production'
+  container: Science 364(6442), 756-759
+  doi: 10.1126/science.aaw8775
+  access: institutional subscription, TU Eindhoven (lawful access)
+  licence: all rights reserved (facts extracted; no figure or page image is reproduced)
+provenance_tier: {tier: 4, note: digitised from vector graphics}
+acquisition:
+  method: digitised
+  figure: Fig. 3A, journal page 757 (PDF page 2)
+  tool: poppler pdftocairo -svg and path parsing (numpy)
+  procedure: The figure is vector graphics in the publisher PDF. Marker centre = centre of the circle. Axes calibrated on the drawn tick marks and their printed labels. Read
+    without any model of this page. The markers were compared by eye with the page image at 300 ppi.
+  operator: Claude Opus 5.6 (assisted; planning agent), scripts i111_vector_paths.py and i111_vector_read.py (kept in the working notes, not in the repository)
+  date: '2026-12-23'
+  estimated_error: '+-0.02 cm, +-0.5 C'
+conditions: "MEASURED (tier 4), thermocouples welded to the outside of the tube. The conversion marker of the same panel reads 85.0 %."
+columns:
+- {name: z_cm, unit: 'cm', description: 'axial position'}
+- {name: T_wall_C, unit: 'C', description: 'wall temperature'}
+redistribution_basis: >
+  Numerical values are facts, not protected by copyright (Feist, 1991); extraction for scientific research is
+  covered by Art. 15n Auteurswet (DSM Art. 3). No figure, table image or page image is reproduced.

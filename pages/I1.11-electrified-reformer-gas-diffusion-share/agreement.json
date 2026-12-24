@@ -1,0 +1,671 @@
+{
+  "page": "I1.11",
+  "format": 2,
+  "env": {
+    "pymrm": "3.4.1",
+    "numpy": "2.5.4",
+    "scipy": "1.18.1",
+    "openblas_coretype": "default",
+    "threads": "1"
+  },
+  "metrics": {
+    "eq_line_gap": {
+      "kind": "bound",
+      "value": 0.2226271783826519,
+      "max": 0.4,
+      "basis": "chosen",
+      "note": "points of conversion, 25 vertices of the drawn line"
+    },
+    "s1_largest": {
+      "kind": "bound",
+      "value": 0.27619508473827886,
+      "max": 0.3333333333333333,
+      "basis": "chosen",
+      "note": "largest share of the rise 340 to 1700, 61 to 76 %"
+    },
+    "s2_largest": {
+      "kind": "bound",
+      "value": 0.4178688588759852,
+      "max": 0.5,
+      "basis": "chosen",
+      "note": "the same with D x0.8 and all bars closing the rise"
+    },
+    "rival_83_chi": {
+      "kind": "bound",
+      "value": 3.0002157051954845,
+      "min": 2.0,
+      "basis": "chosen",
+      "note": "misfit over bars, D refitted, 7 points"
+    },
+    "rival_83_shift_chi": {
+      "kind": "bound",
+      "value": 2.7690027630243637,
+      "min": 2.0,
+      "basis": "chosen",
+      "note": "the same with a constant offset"
+    },
+    "rival_83_chi_wide": {
+      "kind": "bound",
+      "value": 2.6388375453598973,
+      "min": 2.0,
+      "basis": "chosen",
+      "note": "the same with the bars on X added"
+    },
+    "rival_90_chi": {
+      "kind": "bound",
+      "value": 5.744371437512073,
+      "min": 2.0,
+      "basis": "chosen",
+      "note": "10 points below 90 %"
+    },
+    "rival_two_chi": {
+      "kind": "bound",
+      "value": 2.435782328769769,
+      "min": 2.0,
+      "basis": "chosen",
+      "note": "without the middle flow, 4 points"
+    },
+    "split_change": {
+      "kind": "bound",
+      "value": 0.008037194208768028,
+      "max": 0.5,
+      "basis": "chosen",
+      "note": "K, change of the gas part with a 50 K catalyst-side drop"
+    },
+    "pos_43": {
+      "kind": "bound",
+      "value": 1.125599999999963,
+      "max": 3.0,
+      "basis": "chosen",
+      "note": "K, Fig. 3D against Fig. 3A at 43 cm"
+    },
+    "pos_39": {
+      "kind": "bound",
+      "value": 70.86440000000005,
+      "min": 50.0,
+      "basis": "chosen",
+      "note": "K, Fig. 3D minus Fig. 3A at 39 cm"
+    },
+    "line_centre": {
+      "kind": "bound",
+      "value": 0.203911793375961,
+      "max": 0.5,
+      "basis": "chosen",
+      "note": "points rms, axis reading, q and D fitted"
+    },
+    "line_cup": {
+      "kind": "bound",
+      "value": 3.9214065284702455,
+      "min": 2.0,
+      "basis": "chosen",
+      "note": "points rms, mixed-gas reading, q and D fitted"
+    },
+    "route_gap": {
+      "kind": "bound",
+      "value": 0.0003789280197876721,
+      "max": 0.02,
+      "basis": "chosen",
+      "note": "gas gap against the check table's code, 5 points"
+    },
+    "order_z": {
+      "kind": "bound",
+      "value": 0.9763496899373044,
+      "min": 0.7,
+      "max": 1.2,
+      "basis": "theory",
+      "note": "self-convergence, 66-132-264 steps"
+    },
+    "film_worst": {
+      "kind": "bound",
+      "value": 0.09561441221370748,
+      "max": 0.12,
+      "basis": "chosen",
+      "note": "film against tube at four points, 61 to 76 %"
+    },
+    "carbon": {
+      "kind": "bound",
+      "value": 8.881784197001252e-16,
+      "max": 1e-10,
+      "basis": "identity",
+      "structural": true,
+      "note": "conservative scheme"
+    },
+    "heat": {
+      "kind": "bound",
+      "value": 2.9976021664879227e-15,
+      "max": 1e-10,
+      "basis": "identity",
+      "structural": true,
+      "note": "conservative scheme"
+    },
+    "rise_meas_72": {
+      "kind": "value",
+      "value": 73.0670885435132,
+      "rtol": 0.001
+    },
+    "rise_gas_72": {
+      "kind": "value",
+      "value": 19.0869207759486,
+      "rtol": 0.001
+    },
+    "share_61": {
+      "kind": "value",
+      "value": 0.20852871683527444,
+      "rtol": 0.001
+    },
+    "share_63": {
+      "kind": "value",
+      "value": 0.21389034427349238,
+      "rtol": 0.001
+    },
+    "share_72": {
+      "kind": "value",
+      "value": 0.26122459723548286,
+      "rtol": 0.001
+    },
+    "share_72_low_d": {
+      "kind": "value",
+      "value": 0.33830560833660056,
+      "rtol": 0.001
+    },
+    "share_72_high_d": {
+      "kind": "value",
+      "value": 0.21313385191672804,
+      "rtol": 0.001
+    },
+    "share_76": {
+      "kind": "value",
+      "value": 0.27619508473827886,
+      "rtol": 0.001
+    },
+    "share_82": {
+      "kind": "value",
+      "value": 0.3552177857769183,
+      "rtol": 0.001
+    },
+    "share_85": {
+      "kind": "value",
+      "value": 0.4203409720052388,
+      "rtol": 0.001
+    },
+    "corner_82": {
+      "kind": "value",
+      "value": 0.5566524357046898,
+      "rtol": 0.001
+    },
+    "corner_85": {
+      "kind": "value",
+      "value": 0.6758354261743768,
+      "rtol": 0.001
+    },
+    "share_smallest": {
+      "kind": "value",
+      "value": 0.20852871683527444,
+      "rtol": 0.001
+    },
+    "gap_meas_72": {
+      "kind": "value",
+      "value": 81.31848285795456,
+      "rtol": 0.001
+    },
+    "gap_gas_72": {
+      "kind": "value",
+      "value": 23.47948948072723,
+      "rtol": 0.001
+    },
+    "x_third": {
+      "kind": "value",
+      "value": 0.8092287224753933,
+      "rtol": 0.001
+    },
+    "x_corner_half": {
+      "kind": "value",
+      "value": 0.8024728784446892,
+      "rtol": 0.001
+    },
+    "f_third_72": {
+      "kind": "value",
+      "value": 0.8100052395127849,
+      "rtol": 0.001
+    },
+    "f_half_72": {
+      "kind": "value",
+      "value": 0.5855563106709263,
+      "rtol": 0.001
+    },
+    "f_third_76": {
+      "kind": "value",
+      "value": 0.8546667492585768,
+      "rtol": 0.001
+    },
+    "f_half_76": {
+      "kind": "value",
+      "value": 0.6248636650488855,
+      "rtol": 0.001
+    },
+    "mid_low_min": {
+      "kind": "value",
+      "value": 0.16902665709839151,
+      "rtol": 0.001
+    },
+    "mid_low_max": {
+      "kind": "value",
+      "value": 0.22933497493947919,
+      "rtol": 0.001
+    },
+    "mid_low_corner": {
+      "kind": "value",
+      "value": 0.39749736490341575,
+      "rtol": 0.001
+    },
+    "high_mid_min": {
+      "kind": "value",
+      "value": 0.2888592633471821,
+      "rtol": 0.001
+    },
+    "high_mid_max": {
+      "kind": "value",
+      "value": 0.3434396791676104,
+      "rtol": 0.001
+    },
+    "high_mid_corner": {
+      "kind": "value",
+      "value": 0.7190103064511466,
+      "rtol": 0.001
+    },
+    "rival_83_f": {
+      "kind": "value",
+      "value": 0.3754204614969834,
+      "rtol": 0.001
+    },
+    "rival_83_rms": {
+      "kind": "value",
+      "value": 12.04108232285317,
+      "rtol": 0.001
+    },
+    "rival_83_shift_f": {
+      "kind": "value",
+      "value": 0.40416994142907436,
+      "rtol": 0.001
+    },
+    "rival_83_shift_offset": {
+      "kind": "value",
+      "value": 7.508698037190305,
+      "rtol": 0.001
+    },
+    "rival_90_f": {
+      "kind": "value",
+      "value": 0.5477871781699825,
+      "rtol": 0.001
+    },
+    "rival_two_f": {
+      "kind": "value",
+      "value": 0.37373850505080797,
+      "rtol": 0.001
+    },
+    "eye_used": {
+      "kind": "value",
+      "value": 1.8465345063991894,
+      "rtol": 0.001
+    },
+    "eye_worst": {
+      "kind": "value",
+      "value": 4.539789813939336,
+      "rtol": 0.001
+    },
+    "eye_rise_72": {
+      "kind": "value",
+      "value": 72.0006881566738,
+      "rtol": 0.001
+    },
+    "eye_last_worst": {
+      "kind": "value",
+      "value": 1.0028999999998405,
+      "rtol": 0.001
+    },
+    "line_centre_f": {
+      "kind": "value",
+      "value": 0.7501971604370723,
+      "rtol": 0.001
+    },
+    "line_f_3cm": {
+      "kind": "value",
+      "value": 1.073247433708513,
+      "rtol": 0.001
+    },
+    "line_f_10cm": {
+      "kind": "value",
+      "value": 0.4455025215697073,
+      "rtol": 0.001
+    },
+    "line_rms_3cm": {
+      "kind": "value",
+      "value": 0.14446004489409153,
+      "rtol": 0.001
+    },
+    "line_rms_10cm": {
+      "kind": "value",
+      "value": 0.6863652625297554,
+      "rtol": 0.001
+    },
+    "line_q_only": {
+      "kind": "value",
+      "value": 1.1475327028115136,
+      "rtol": 0.001
+    },
+    "order_r": {
+      "kind": "value",
+      "value": 0.9274764850916407,
+      "rtol": 0.02
+    },
+    "order_r_fine": {
+      "kind": "value",
+      "value": 1.6577917303541132,
+      "rtol": 0.02
+    },
+    "radial_spread": {
+      "kind": "value",
+      "value": 0.0004909343649700186,
+      "rtol": 0.01
+    },
+    "grid_error": {
+      "kind": "value",
+      "value": 0.0012637994869553193,
+      "rtol": 0.01
+    },
+    "film_scan_worst": {
+      "kind": "value",
+      "value": 0.09938785621252122,
+      "rtol": 0.001
+    },
+    "film_error_85": {
+      "kind": "value",
+      "value": 0.3079044050020705,
+      "rtol": 0.001
+    },
+    "film_rise_72": {
+      "kind": "value",
+      "value": 0.0718324706295852,
+      "rtol": 0.001
+    },
+    "film_rise_85": {
+      "kind": "value",
+      "value": 0.33062384099609265,
+      "rtol": 0.001
+    },
+    "sens_min": {
+      "kind": "value",
+      "value": 0.20751497167589378,
+      "rtol": 0.001
+    },
+    "sens_max": {
+      "kind": "value",
+      "value": 0.3181077403098724,
+      "rtol": 0.001
+    },
+    "order_r_in_window": {
+      "kind": "exact",
+      "value": 0,
+      "note": "radial order on 10-20-40 cells in the window 1.7 to 2.4: a miss is recorded as 0"
+    }
+  },
+  "quoted": {
+    "rise_meas_72": [
+      "73"
+    ],
+    "rise_gas_72": [
+      "19"
+    ],
+    "share_72_high_d": [
+      "21 %"
+    ],
+    "share_72_low_d": [
+      "34 %"
+    ]
+  },
+  "breaks": {
+    "eq_line_gap": [
+      "pressure without the 50 mbar"
+    ],
+    "eye_last_worst": [
+      "exit temperatures 5 K high at 1700 and 2.5 K at 1020 Nml/min"
+    ],
+    "eye_worst": [
+      "pressure without the 50 mbar",
+      "exit temperatures 5 K high at 1700 and 2.5 K at 1020 Nml/min",
+      "thesis markers taken 3 % too high"
+    ],
+    "eye_used": [
+      "pressure without the 50 mbar",
+      "exit temperatures 5 K high at 1700 and 2.5 K at 1020 Nml/min",
+      "thesis markers taken 3 % too high"
+    ],
+    "eye_rise_72": [
+      "thesis markers taken 3 % too high"
+    ],
+    "share_61": [
+      "all diffusivities x0.4",
+      "exit temperatures 5 K high at 1700 and 2.5 K at 1020 Nml/min"
+    ],
+    "share_63": [
+      "all diffusivities x0.4",
+      "exit temperatures 5 K high at 1700 and 2.5 K at 1020 Nml/min"
+    ],
+    "rise_meas_72": [
+      "exit temperatures 5 K high at 1700 and 2.5 K at 1020 Nml/min"
+    ],
+    "rise_gas_72": [
+      "all diffusivities x0.4"
+    ],
+    "share_72": [
+      "all diffusivities x0.4",
+      "exit temperatures 5 K high at 1700 and 2.5 K at 1020 Nml/min"
+    ],
+    "share_72_low_d": [
+      "all diffusivities x0.4",
+      "exit temperatures 5 K high at 1700 and 2.5 K at 1020 Nml/min"
+    ],
+    "share_72_high_d": [
+      "all diffusivities x0.4",
+      "exit temperatures 5 K high at 1700 and 2.5 K at 1020 Nml/min"
+    ],
+    "share_76": [
+      "all diffusivities x0.4",
+      "exit temperatures 5 K high at 1700 and 2.5 K at 1020 Nml/min"
+    ],
+    "share_82": [
+      "all diffusivities x0.4",
+      "exit temperatures 5 K high at 1700 and 2.5 K at 1020 Nml/min"
+    ],
+    "corner_82": [
+      "all diffusivities x0.4",
+      "exit temperatures 5 K high at 1700 and 2.5 K at 1020 Nml/min"
+    ],
+    "share_85": [
+      "all diffusivities x0.4",
+      "exit temperatures 5 K high at 1700 and 2.5 K at 1020 Nml/min"
+    ],
+    "corner_85": [
+      "all diffusivities x0.4",
+      "exit temperatures 5 K high at 1700 and 2.5 K at 1020 Nml/min"
+    ],
+    "s1_largest": [
+      "all diffusivities x0.4"
+    ],
+    "s2_largest": [
+      "all diffusivities x0.4"
+    ],
+    "share_smallest": [
+      "all diffusivities x0.4",
+      "exit temperatures 5 K high at 1700 and 2.5 K at 1020 Nml/min"
+    ],
+    "gap_meas_72": [
+      "exit temperatures 5 K high at 1700 and 2.5 K at 1020 Nml/min"
+    ],
+    "gap_gas_72": [
+      "all diffusivities x0.4"
+    ],
+    "mid_low_min": [
+      "exit temperatures 5 K high at 1700 and 2.5 K at 1020 Nml/min"
+    ],
+    "mid_low_max": [
+      "exit temperatures 5 K high at 1700 and 2.5 K at 1020 Nml/min"
+    ],
+    "mid_low_corner": [
+      "exit temperatures 5 K high at 1700 and 2.5 K at 1020 Nml/min"
+    ],
+    "high_mid_min": [
+      "exit temperatures 5 K high at 1700 and 2.5 K at 1020 Nml/min"
+    ],
+    "high_mid_max": [
+      "exit temperatures 5 K high at 1700 and 2.5 K at 1020 Nml/min"
+    ],
+    "high_mid_corner": [
+      "exit temperatures 5 K high at 1700 and 2.5 K at 1020 Nml/min"
+    ],
+    "x_third": [
+      "exit temperatures 5 K high at 1700 and 2.5 K at 1020 Nml/min"
+    ],
+    "x_corner_half": [
+      "exit temperatures 5 K high at 1700 and 2.5 K at 1020 Nml/min"
+    ],
+    "rival_83_f": [
+      "exit temperatures 5 K high at 1700 and 2.5 K at 1020 Nml/min",
+      "rival: measured gaps replaced by gas gaps at D x0.4"
+    ],
+    "rival_83_chi": [
+      "rival: measured gaps replaced by gas gaps at D x0.4"
+    ],
+    "rival_83_rms": [
+      "exit temperatures 5 K high at 1700 and 2.5 K at 1020 Nml/min",
+      "rival: measured gaps replaced by gas gaps at D x0.4"
+    ],
+    "rival_83_chi_wide": [
+      "rival: measured gaps replaced by gas gaps at D x0.4"
+    ],
+    "rival_83_shift_f": [
+      "exit temperatures 5 K high at 1700 and 2.5 K at 1020 Nml/min",
+      "rival: measured gaps replaced by gas gaps at D x0.4"
+    ],
+    "rival_83_shift_chi": [
+      "rival: measured gaps replaced by gas gaps at D x0.4"
+    ],
+    "rival_83_shift_offset": [
+      "exit temperatures 5 K high at 1700 and 2.5 K at 1020 Nml/min",
+      "rival: measured gaps replaced by gas gaps at D x0.4"
+    ],
+    "rival_90_f": [
+      "exit temperatures 5 K high at 1700 and 2.5 K at 1020 Nml/min",
+      "rival: measured gaps replaced by gas gaps at D x0.4"
+    ],
+    "rival_90_chi": [
+      "rival: measured gaps replaced by gas gaps at D x0.4"
+    ],
+    "rival_two_f": [
+      "exit temperatures 5 K high at 1700 and 2.5 K at 1020 Nml/min",
+      "rival: measured gaps replaced by gas gaps at D x0.4"
+    ],
+    "rival_two_chi": [
+      "rival: measured gaps replaced by gas gaps at D x0.4"
+    ],
+    "f_half_72": [
+      "exit temperatures 5 K high at 1700 and 2.5 K at 1020 Nml/min"
+    ],
+    "f_third_72": [
+      "exit temperatures 5 K high at 1700 and 2.5 K at 1020 Nml/min"
+    ],
+    "f_half_76": [
+      "exit temperatures 5 K high at 1700 and 2.5 K at 1020 Nml/min"
+    ],
+    "f_third_76": [
+      "exit temperatures 5 K high at 1700 and 2.5 K at 1020 Nml/min"
+    ],
+    "sens_min": [
+      "exit temperatures 5 K high at 1700 and 2.5 K at 1020 Nml/min"
+    ],
+    "sens_max": [
+      "exit temperatures 5 K high at 1700 and 2.5 K at 1020 Nml/min"
+    ],
+    "split_change": [
+      "split compared at equal heat flux"
+    ],
+    "pos_43": [
+      "thermocouple list shifted by one"
+    ],
+    "pos_39": [
+      "thermocouple list shifted by one"
+    ],
+    "line_centre": [
+      "the two readings of the line exchanged",
+      "line fits with the heat flux only"
+    ],
+    "line_cup": [
+      "the two readings of the line exchanged"
+    ],
+    "line_centre_f": [
+      "the two readings of the line exchanged",
+      "line fits with the heat flux only"
+    ],
+    "line_q_only": [
+      "one-parameter line fit with D x0.75"
+    ],
+    "line_f_3cm": [
+      "extra line fits made with 5 cm of bare wall"
+    ],
+    "line_rms_3cm": [
+      "extra line fits made with 5 cm of bare wall"
+    ],
+    "line_f_10cm": [
+      "extra line fits made with 5 cm of bare wall"
+    ],
+    "line_rms_10cm": [
+      "extra line fits made with 5 cm of bare wall"
+    ],
+    "route_gap": [
+      "flat velocity profile in the pymrm route only"
+    ],
+    "order_z": [
+      "the two grid ladders exchanged"
+    ],
+    "order_r": [
+      "flat velocity profile in the pymrm route only",
+      "wall temperature read from the last cell",
+      "the two grid ladders exchanged"
+    ],
+    "order_r_in_window": [
+      "flat velocity profile in the pymrm route only"
+    ],
+    "order_r_fine": [
+      "flat velocity profile in the pymrm route only",
+      "wall temperature read from the last cell",
+      "the two grid ladders exchanged"
+    ],
+    "grid_error": [
+      "flat velocity profile in the pymrm route only",
+      "wall temperature read from the last cell"
+    ],
+    "radial_spread": [
+      "flat velocity profile in the pymrm route only",
+      "wall temperature read from the last cell"
+    ],
+    "film_worst": [
+      "Sherwood number 3.66 (uniform wall value)"
+    ],
+    "film_error_85": [
+      "Sherwood number 3.66 (uniform wall value)"
+    ],
+    "film_scan_worst": [
+      "Sherwood number 3.66 (uniform wall value)"
+    ],
+    "film_rise_72": [
+      "Sherwood number 3.66 (uniform wall value)"
+    ],
+    "film_rise_85": [
+      "Sherwood number 3.66 (uniform wall value)"
+    ]
+  },
+  "rows": {
+    "defined": 15,
+    "recorded": 15
+  }
+}
