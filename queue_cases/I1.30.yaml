@@ -1,11 +1,16 @@
 id: I1.30
 section: I
-title: Sorption-enhanced water-gas shift on hydrotalcite
 catalog_reference: Boon et al., Chemical Engineering Science 122 (2015)
 priority: P2
 tier: T3
-structures: S4+S5+S7
+blocker: null
+title: 'The steam rinse of a sorption-enhanced shift column: in the model, steam uptake raises the CO2 peak more than displacement does'
 status: unclaimed
+source_decision: 'Decided 2026-12-23 from page images (300 ppi). Boon et al., CES 122 (2015) 219-231 (PDF page = page - 217): Eqs. 4-6 (p. 221),
+  Tables 1-4 (pp. 222-223), Figs. 2, 5, 9 as vector curves. Boon et al., Chem Eng J 248 (2014) 406-414 (PDF page = page - 404): the same isotherm with 90 %
+  intervals (Table 4, p. 411) and p0, v_m by Eqs. 7-8 (p. 409). Not printed: critical data, D_p, D_z. D_p is read from Fig. 9, D_z fitted to Fig. 5d-f.
+  Scope: the rinse step of Case 1, started from the printed profiles; no adsorption step, no cycle. Structures S4, S5, S7.'
+structures: S4+S5+S7
 reference:
   authors:
   - Boon, J.
@@ -13,17 +18,15 @@ reference:
   - van Dijk, H. A. J.
   - van Sint Annaland, M.
   year: 2015
-  title: High-temperature pressure swing adsorption cycle design for sorption-enhanced
-    water-gas shift
-  container: Chemical Engineering Science 122 219-231
+  title: High-temperature pressure swing adsorption cycle design for sorption-enhanced water-gas shift
+  container: Chemical Engineering Science 122, 219-231
   doi: 10.1016/j.ces.2014.09.034
 paper:
   on_disk: [Boon2015-high-temperature-pressure-swing-adsorption-CES122-219-repository-copy.pdf, vanSelow2009-carbon-capture-sorption-enhanced-watergas-IECR48-4184-repository-copy.pdf]
   open_access: true
-  checked: '2026-12-13'
-  identified_by: >
-    Title pages verified on 2026-12-13 (title, first author, journal); see docs/papers-inventory.yaml. 2 of 2 files are repository or preprint copies: check equations and data against the journal version when it arrives.
-blocker: null
-notes: 'Catalogue extension 2026-12-13. Data availability judged from abstracts: confirm
-  the paper prints its equations and data before building.'
-updated: '2026-12-13'
+  checked: '2026-12-23'
+  identified_by: 'Title page (PDF 2) and running heads read as images: title, four authors, journal, volume, pages. The file is the
+    journal typeset behind an ECN cover sheet (PDF 1).'
+notes: 'Heat-source sign in Table 1 C and the unit of F_m in the nomenclature are misprints; neither is used. 15.05 kg/s is the feed
+  of one column (Fig. 5 stores 0.313 of the 0.330 mol C/kg fed).'
+updated: '2026-12-23'

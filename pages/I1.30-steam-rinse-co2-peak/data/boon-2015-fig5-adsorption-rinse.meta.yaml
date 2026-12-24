@@ -1,0 +1,59 @@
+dataset_id: boon-2015-fig5-adsorption-rinse
+title: 'Fig. 5a-f of Boon et al. (2015): CO2 fraction and loadings along the bed in the adsorption and rinse steps
+  of Case 1'
+status: complete
+provenance_tier:
+  tier: 6
+  note: Read from the vector paths of the figure; curves of the authors' model, not measurements.
+source:
+  authors:
+  - Boon, J.
+  - Cobden, P. D.
+  - van Dijk, H. A. J.
+  - van Sint Annaland, M.
+  year: 2015
+  title: High-temperature pressure swing adsorption cycle design for sorption-enhanced water-gas shift
+  container: Chemical Engineering Science 122, 219-231
+  doi: 10.1016/j.ces.2014.09.034
+  access: Repository copy held outside the repository (~/papers/pymrm-gallery/). No PDF and no page image is stored
+    in this repository.
+  licence: all rights reserved (facts extracted; no figure or page image is reproduced)
+acquisition:
+  method: digitised
+  resolution: 0.004 m, 0.0003 in y and 0.0004 mol/kg (path coordinates quantised at about 0.03 pt)
+  figure: Fig. 5a-f, journal page 224
+  tool: poppler pdftocairo -svg and the plan agent's script svgp.py, kept in the build notes (gallery-p-notes/i130_scripts/),
+    not in the repository
+  procedure: Vertices of the drawn polylines, or centres of the drawn symbols, from the vector paths of the PDF,
+    not from pixels. Axes calibrated linearly on the drawn ticks. No model value was used in the extraction.
+  operator: plan agent (Claude Opus 5.6, assisted); sidecar brought to the repository schema by the builder
+  date: '2026-12-23'
+  estimated_error: 0.0003 in y and 0.0004 mol/kg on the smooth parts; 0.002 to 0.005 at the peak (line thickness,
+    plan check on a 900 ppi raster)
+  completeness: The vertices lie on the centres of 200 cells of 61 mm. The first drawn vertex of each curve (inlet
+    cell, z = 0.03 m) and the last are missing, with vertices the plotting program dropped as collinear; never extrapolate
+    to the inlet cell, where at 233 s the figure shows y about 0.10, q_CO2 0.47 and q_H2O 1.06 mol/kg.
+conditions: 'Case 1: cycle 700 s, S/C rinse 0.06, S/C purge 0.1, 24 bar. SIMULATED curves of the paper, not measurements.
+  The legend''s 156, 194 and 233 s are 155.56, 194.44 and 233.33 s.'
+columns:
+- name: panel
+  unit: '-'
+  description: panel of Fig. 5
+- name: step
+  unit: '-'
+  description: adsorption or rinse
+- name: quantity
+  unit: '-'
+  description: y_CO2, q_CO2 or q_H2O
+- name: t_s
+  unit: s
+  description: time in the legend
+- name: z_m
+  unit: m
+  description: position from the inlet
+- name: value
+  unit: '- or mol/kg'
+  description: mole fraction or loading
+use: Start of the rinse (156 s), scores of the column (194 and 233 s), D_p (loadings at 156 and 233 s).
+redistribution_basis: Numerical values are facts, not protected by copyright (Feist, 1991); extraction for scientific
+  research is covered by Art. 15n Auteurswet (DSM Art. 3). No figure, table image or page image is reproduced.

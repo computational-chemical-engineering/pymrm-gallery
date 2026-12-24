@@ -10574,6 +10574,40 @@ models:
     data: {tier: 6, method: table, status: complete}
     page: pages/I1.9-sorption-enhanced-reforming/
     related: [C2.1, I1.2, I1.3, D2.6]
+  - id: I1.30
+    slug: steam-rinse-co2-peak
+    title: "The steam rinse of a sorption-enhanced shift column: in the model, steam uptake raises the CO2 peak more than displacement does"
+    description: >
+      Boon, Cobden, van Dijk and van Sint Annaland's 2015 column model for sorption-enhanced water-gas shift on
+      potassium-promoted hydrotalcite, for the steam-rinse step of their Case 1. In the rinse a CO2 peak runs ahead of the
+      steam. Equilibrium theory and a pymrm column with variable flow separate two causes: the uptake of steam, which leaves
+      the gas richer in CO2, and the lower CO2 loading in the presence of steam. With the page's isotherm constants the first adds more to the height of the
+      peak; the amount of CO2 in the peak does not tell them apart. The cycle itself is not simulated.
+    section: I
+    status: planned
+    tier: T3
+    priority: P2
+    structures: [S4, S5, S7]
+    phases: [gas-solid]
+    predicts:
+      - the CO2 fraction behind the hydrogen front of the steam rinse, in closed form and from the column model
+      - the share of the height of the CO2 peak that remains when steam no longer lowers the CO2 loading, and when no steam is taken up
+      - CO2 fraction and loadings along the bed during the rinse, against the paper's drawn profiles
+      - how the height of the peak and the two shares depend on axial dispersion
+    pymrm_api: [ConvFluxTVD, construct_div, construct_grad, NumJac, BlockLayout, newton, check_jacobian, find_roots]
+    reference:
+      authors: ["Boon, J.", "Cobden, P. D.", "van Dijk, H. A. J.", "van Sint Annaland, M."]
+      year: 2015
+      container: "Chemical Engineering Science 122, 219-231"
+      doi: 10.1016/j.ces.2014.09.034
+    reference_read_from:
+      authors: ["Boon, J.", "Cobden, P. D.", "van Dijk, H. A. J.", "Hoogland, C.", "van Selow, E. R.", "van Sint Annaland, M."]
+      year: 2014
+      container: "Chemical Engineering Journal 248, 406-414"
+      doi: 10.1016/j.cej.2014.03.056
+      note: "Isotherm constants with 90 % intervals (Table 4) and the reference pressure and molar volume (Eqs. 7-8), which the 2015 paper does not print."
+    data: {tier: 6, method: digitised}
+    related: [I1.9, J1.11, J1.12, J1.9, J1.5]
   - id: I1.10
     slug: simulated-moving-bed-port-switching
     title: "Simulated against true moving bed: the cost of port switching, counted in tanks"
