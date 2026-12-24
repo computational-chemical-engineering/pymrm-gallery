@@ -1,0 +1,44 @@
+dataset_id: landesfeind-gasteiger-2019-fig6
+title: 'Fig. 6 of Landesfeind and Gasteiger (2019): normalised voltage relaxation after the pulse, seven temperatures'
+status: complete
+provenance_tier:
+  tier: 4
+  note: DIGITISED figure reads, not data tables.
+source:
+  authors:
+  - Landesfeind, J.
+  - Gasteiger, H. A.
+  year: 2019
+  title: Temperature and Concentration Dependence of the Ionic Transport Properties of Lithium-Ion Battery Electrolytes
+  container: Journal of The Electrochemical Society 166(14), A3079-A3097
+  doi: 10.1149/2.0571912jes
+  access: open access
+  licence: CC BY-NC-ND 4.0 (facts extracted; no figure image is reproduced)
+acquisition:
+  method: digitised
+  figure: Fig. 6, journal page A3087
+  resolution: 1200 ppi render; ordinate 1914 px per unit
+  tool: poppler pdftoppm and the planner's script dig.py (numpy colour match per curve), kept in the build notes
+    (gallery-p-notes/j320_scripts/), not in the repository
+  procedure: Plot frame at x = 0 and 1, y = 0 and 1.2; tick marks read back within 2e-4. Traced before any comparison
+    with a model.
+  operator: planner (Claude Opus 5.6, assisted); sidecar brought to the repository schema by the builder
+  date: '2026-12-24'
+  estimated_error: +-0.004 in the ordinate (line width 8 px) plus the plotted noise; 0.01 where the 20, 30 and 40
+    C curves cross (x = 0.12 to 0.26), where the mean of two merged strokes was taken
+  completeness: points at fixed steps in x along each curve
+conditions: Symmetric Li-Li coin cell, 500 um separator, 2.0 M LiPF6 in EC:EMC (3:7 w:w), second (negative current)
+  15 min pulse, set points -10 to 50 C. MEASURED curves.
+columns:
+- name: temperature_C
+  unit: degC
+  description: set-point temperature of the legend
+- name: one_minus_tau_star
+  unit: '-'
+  description: abscissa, 1 - sqrt(T_I)/(sqrt(t) + sqrt(t - T_I))
+- name: U_over_UTI
+  unit: '-'
+  description: voltage over the authors' extrapolated U(T_I)
+use: 'DIGITISED READING: slope over intercept in the printed windows, a stated limit of the model.'
+redistribution_basis: Numerical values are facts, not protected by copyright (Feist, 1991); extraction for scientific
+  research is covered by Art. 15n Auteurswet (DSM Art. 3). No figure, table image or page image is reproduced.

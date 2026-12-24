@@ -1,0 +1,82 @@
+# Page metadata. Validated against models.yaml by scripts/check_metadata.py.
+# models.yaml is canonical; this file must not contradict it.
+id: J3.20
+slug: lipf6-electrolyte-transport-properties
+title: "LiPF6 electrolyte transport properties: how the pulse length sets the transference number"
+section: J
+status: planned
+tier: T1
+priority: P1
+structures: [S4]
+phases: [liquid]
+
+authors:
+  - name: "PyMRM Gallery contributors"
+    orcid: null
+
+reference:
+  authors: ["Landesfeind, J.", "Gasteiger, H. A."]
+  year: 2019
+  title: "Temperature and Concentration Dependence of the Ionic Transport Properties of Lithium-Ion Battery Electrolytes"
+  container: "Journal of The Electrochemical Society 166(14), A3079-A3097"
+  doi: "10.1149/2.0571912jes"
+  note: >
+    Read from the page images (journal page = A(PDF page + 3077)): cell (A3080, A3081), Table I and Eqs. 1 to 3 (A3082),
+    Eqs. 6 to 11 (A3083), late range (A3086), Fig. 6 and Eqs. 13, 14 (A3087), Table II (A3090), comparison with other work
+    (A3091 to A3093), Table III (A3095). The Supporting Information was read; it has no pulse of another length. No PDF
+    and no page image is stored in the repository.
+
+also_consulted:
+  - authors: ["Ehrl, A.", "Landesfeind, J.", "Wall, W. A.", "Gasteiger, H. A."]
+    year: 2017
+    container: "Journal of The Electrochemical Society 164(4), A826-A836 (part I) and 164(12), A2716-A2731 (part II)"
+    doi: "10.1149/2.1681712jes"
+    note: "The condition, the bias curve (part II, Fig. 7) and the rejected 960 s pulses. Part I (doi 10.1149/2.1131704jes) has the parameters of the simulation; its erratum of 2018 replaces Fig. 4 only."
+  - authors: ["Nyman, A.", "Behm, M.", "Lindbergh, G."]
+    year: 2008
+    container: "Electrochimica Acta 53, 6356-6365"
+    doi: "10.1016/j.electacta.2008.04.023"
+  - authors: ["Valøen, L. O.", "Reimers, J. N."]
+    year: 2005
+    container: "Journal of The Electrochemical Society 152(5), A882-A891"
+    doi: "10.1149/1.1872737"
+  - authors: ["Lehnert, L.", "et al."]
+    year: 2025
+    container: "arXiv 2512.13225 (preprint), and arXiv 2401.09173 (preprint, 2024)"
+
+origin_not_consulted:
+  - authors: ["Hafezi, H.", "Newman, J."]
+    year: 2000
+    container: "Journal of The Electrochemical Society 147, 3036"
+    note: "The criterion for semi-infinite diffusion, read as quoted by Valøen and Reimers (p. A888)."
+  - authors: ["Farkhondeh, M.", "et al.; Krachkovskiy, S. A., et al."]
+    year: null
+    container: "as quoted by Landesfeind and Gasteiger (2019), pp. A3091 to A3093"
+
+pymrm_min_version: "3.4.1"
+runtime_seconds: 124
+datasets:
+  - ehrl-2017-fig7.csv
+  - landesfeind-gasteiger-2019-fig6.csv
+  - landesfeind-gasteiger-2019-fig6-windows.csv
+  - check_values.csv
+
+validation:
+  - "the simulated 2017 curve of the same group, nine digitised points"
+  - "56 check values by a second route (scipy) before the first result; the nine cell rows come from another discretisation"
+  - "self-convergence on four levels and the limit against the second route; steady state against quadrature"
+  - "the nonlinear cell against the series of the linear finite cell"
+  - "each claim that is not an identity has a break row that fails it"
+
+adds: >
+  The nonlinear cell for many experiments in one Newton solve, with electrolyte and cell as arguments, so that the 2017 curve
+  and the 2019 recipe run through the same code. The size of the bias follows from a one-line series; the condition and the bias
+  itself are results of Ehrl et al. (2017).
+
+agreement: >
+  The model redraws the simulated 2017 curve within 0.004 in the transference number. The values are printed on the page and checked by CI.
+
+caveats: >
+  The page gives the size of one effect, not the true transference number. Near 25 C the corrected values lie further from the
+  independent values than the printed ones. The measured traces of Fig. 6 relax faster than the model at every temperature, so
+  something that the model leaves out acts on the voltage. The windows of Fig. 6 are used for every solvent and concentration (CHOSEN).
