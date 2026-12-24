@@ -199,7 +199,7 @@ visibly: a bioengineer arriving at J4.7 discovers B1.1 and the whole `S3` family
 | J6.7 | Microphotoreactor with light absorption and diffusion | Aillet et al., *AIChE Journal* 61 (2015) | Conversion lost by the light gradient, the velocity profile and both together | S6+S5 | T2 | P1 |
 | J6.8 | Photocatalytic film on a channel wall: light, diffusion and flow | Visan et al., *Industrial & Engineering Chemistry Research* 58 (2019) | Apparent order of the rate in light intensity | S3+S6+S7 | T2 | P1 |
 | J6.9 | Photon flux in flow photomicroreactors by actinometry | Roibu et al., *Scientific Reports* 8 (2018) | Photon flux and optical path length | S2+S6 | T2 | P1 |
-| J6.10 | Plasma CO2 conversion benchmark | Snoeckx & Bogaerts, *Chemical Society Reviews* 46 (2017) | Conversion versus specific energy input | S1+S10 | T2 | P2 |
+| J6.10 | Plasma CO2 conversion benchmark | Snoeckx & Bogaerts, *Chemical Society Reviews* 46 (2017) | Conversion versus specific energy input | S6+S10 | T2 | P2 |
 | J6.11 | Thermal CO2 splitting in microwave plasma with quenching | Vermeiren & Bogaerts, *The Journal of Physical Chemistry C* 124 (2020) | CO yield versus quench rate | S2+S1 | T3 | P2 |
 | J6.12 | Plasma nitrogen fixation to NOx in a gliding arc | Vervloessem et al., *ACS Sustainable Chemistry & Engineering* 8 (2020) | NOx yield and energy cost | S2+S1 | T3 | P2 |
 | J6.13 | CO2 vibrational kinetics in microwave plasma | Kozak & Bogaerts, *Plasma Sources Science and Technology* 23 (2014) | Vibrational distribution and dissociation rate | S1 | T2 | P3 |

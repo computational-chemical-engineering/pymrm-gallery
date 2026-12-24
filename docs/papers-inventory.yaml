@@ -6127,6 +6127,7 @@
     scan with OCR layer; read numbers from the page image
   supports:
     - {case: J6.11, role: "secondary", status: unclaimed}
+    - {case: J6.10, role: "secondary", status: published}
   notes: >-
     Arrived 2026-12-13 via zotero; Zotero key vandenbekerom2019importance, item 39ITCKTB.
 
