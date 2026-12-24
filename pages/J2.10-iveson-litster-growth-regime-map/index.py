@@ -305,14 +305,16 @@ So the page takes every glycerol yield stress in the two papers from 0.415 mL/mL
 for 60 µm glass at 0.490. One bar in Fig. 5 reaches lower: that of 31 µm glass at 0.391 mL/mL, drier than any drum run, which would give De = <<x:.3f>>.
 
 **Along s the margin is smaller.** The 1998 paper did not measure the porosity of the granules; it assumes that of the powder tapped down in liquid. Granules less porous by <<d60:.3f>> (60 µm) or <<d31:.3f>> (31 µm at 0.441 mL/mL; at 0.449 less than the error in Table 1 is enough)
-lie beyond s = 0.78, where the map expects rapid growth; that is <<r60:.1f>> and <<r31:.1f>> times the error of the tapped porosity in Table 1. So near a border the answer of the map depends on a porosity that the paper assumes.
+lie beyond s = 0.78, where the map expects rapid growth; that is <<r60:.1f>> and <<r31:.1f>> times the error of the tapped porosity in Table 1.
+Real shifts can be larger: the authors expect granules to compact further than a tapped powder (2001, p. 86), and the numbers of 2001 fit granules of 19 µm glass with a porosity of <<e1:.2f>> to <<e2:.2f>> instead of 0.382 (see below).
+The borders of 1998 were drawn with the tapped porosity, so a shift that all runs share would move the borders as well; what counts here is a difference between the two powders, and it was not measured. So near a border the answer of the map depends on a porosity that the paper assumes.
 A steady 60 µm run would be in the wrong region there too.
 
 The two figures of yield stress agree for <<n5:.0f>> of the six symbols that both show (within <<d2:.1f>> %); the sixth, 19 µm with water at 0.490, is drawn <<d1:.0f>> % higher in 1998a than in 1998. The bars also
 differ between the papers. The page uses the 1998 value, which also fits the glass points of the 2001 paper below.""",
     y60=R["Y_60g_490"], y31=R["Y_31g_490"], q=R["Y_ratio_60_31_glycerol"], yw=R["Y_60w_490"], qw=R["Y_ratio_glycerol_water_60"], lo=R["De_60g_low"], hi=R["De_60g_high"],
     q1=B10["Y_bar_low"][60] / B10["Y_bar_high"][31], q2=B10["Y_bar_high"][60] / B10["Y_bar_low"][31], mar=R["Y_margin_60g"], d60=R["eps_drop_60g"], d31=R["eps_drop_31g"],
-    r60=R["eps_drop_60g"] / K["eps_err"][60], r31=R["eps_drop_31g"] / K["eps_err"][31], bar=R["De_60g_bar"], need=R["Y_needed_60g"], x=R["De_60g_bar_0391"], n5=R["fig10_agree"], d2=100 * R["fig10_dev_second"], d1=100 * R["fig10_dev_worst"])
+    e1=R["fig13_eps_min"], e2=R["fig13_eps_max"], r60=R["eps_drop_60g"] / K["eps_err"][60], r31=R["eps_drop_31g"] / K["eps_err"][31], bar=R["De_60g_bar"], need=R["Y_needed_60g"], x=R["De_60g_bar_0391"], n5=R["fig10_agree"], d2=100 * R["fig10_dev_second"], d1=100 * R["fig10_dev_worst"])
 
 # %% [markdown]
 # ### Does growth in units of the particle size remove the difference?
@@ -363,7 +365,8 @@ Each entry is one run or a few, and duplicates differ: with 19 µm and glycerol 
 # rapid above 25, induction below 5 followed by rapid growth. For the nine runs that Fig. 7 does not show this page calls rapid what grows faster than
 # 25 and steady the rest, except the undecided one. Their yield stresses are estimates of this page: with water, 60 µm glass has the value of 1998a at 0.490 mL/mL, carried to the
 # binder content with the trend of the finer glass in Fig. 5, and 19 µm glass its value at 0.490; with glycerol, 60 µm glass has the value of 1998a at 0.490, or at 0.441 that of 31 µm glass, and
-# 19 µm glass that of 31 µm glass. The ranges follow the readings used for the estimate, not all errors of the measurement.
+# 19 µm glass that of 31 µm glass. The ranges follow the readings used for the estimate, not all errors of the measurement. For the 16 drawn runs the kind
+# is the one Fig. 7 draws; two of them, 19 µm glass with water at 0.441 and 0.490 mL/mL, would be slow and steady growth by the rate used here.
 
 # %%
 t = pd.DataFrame([(f"{r['run'][0]} µm {r['run'][1]}", r["run"][2], r["s"], r["De"], "" if r["drawn"] else f"{min(r['De_lo'], r['De_hi']):.4f} to {max(r['De_lo'], r['De_hi']):.4f}",
@@ -422,7 +425,7 @@ the <<n2:.0f>> induction and nucleation runs with De below 0.02 in the steady re
 **The saturation borders of 2001 can be applied only to the four glass runs in the table.** They belong to measured porosities of the granules. Fig. 13 of 2001 contains "a sub-set of the original data" of 1998 "for which the actual final product
 porosity had been experimentally measured" (p. 93); those porosities are in a paper not read here (its Ref. 16). The glass is the 19 µm powder (2001, Table 1); the binder contents are inferred here from the kind of growth, and with them the drawn saturations fit
 a porosity of <<e1:.2f>> to <<e2:.2f>> instead of 0.382. With that, the printed formula returns the four drawn St_def within <<q:.1f>> %.
-Growth starts between s of 0.8 and 0.9 on the map of 2001, so the borders leave <<und:.0f>> of the four undecided, the nucleation and the induction run. The border drawn in the figure, near 0.83, puts both on its nucleation side: right for the first, not for the second. The steady run is in the right region. The rapid run lies at s = <<sr:.3f>>, just short of the 1.00 above
+Growth starts between s of 0.8 and 0.9 on the map of 2001, so the borders leave <<und:.0f>> of the four undecided, the nucleation and the induction run. The border drawn in the figure, near 0.83, puts both on its nucleation side: right for the first, not for the second. The authors note the low saturation of this induction run themselves and think of the viscosity of glycerol (p. 94). The steady run is in the right region. The rapid run lies at s = <<sr:.3f>>, just short of the 1.00 above
 which the paper reports rapid growth for all. None of the four has 31 or 60 µm glass, so this does not place the two glycerol runs.
 
 **Fig. 13, iron ore and chalcopyrite** (a copper mineral). For these two powders the drawn numbers are about twice (<<o1:.1f>> to <<o2:.1f>> times) what the printed definition gives with the printed speeds and porosities and the peak stresses of Table 3 (slow compression tests, p. 90); the cause is not established.
@@ -585,7 +588,8 @@ for bad in (dict(eps_wet_tapped=36.7), dict(yield_stress=39.5), dict(rho_s=2.45)
 # %%
 P20 = sorted(float(n[np.argmax(d > 20)]) for n, d in TAB.sizes((19, "glycerol", 0.441)))      # first sample above 20 mm
 say("""- **Do not carry the kind of growth over from another particle size.** With one binder and one drum, 31 and 60 µm glass behaved differently at nearly the same place on the map.
-  Test your own powder, more than once, for at least as many revolutions as the process and at the same collision speed (drum speed times diameter): 31 µm glass with glycerol at 0.449 mL/mL stayed below 5 mm for <<n:.0f>> revolutions and was at <<g:.0f>> mm at <<ng:.0f>>,
+  Test your own powder, more than once, for at least as many revolutions as the process and, where the drum allows it, at the same collision speed (drum speed times diameter). A drum much smaller than that of the process
+  centrifuges before it reaches that speed, and it may need more revolutions, because the number of collisions may go with the distance tumbled (2001, p. 87); such a test can miss growth. Two examples of late growth: 31 µm glass with glycerol at 0.449 mL/mL stayed below 5 mm for <<n:.0f>> revolutions and was at <<g:.0f>> mm at <<ng:.0f>>,
   and three series with 19 µm glass and glycerol at 0.441, in which each point is a fresh batch, passed 20 mm at <<p1:.0f>>, <<p2:.0f>> and <<p3:.0f>> revolutions. A test that stops before that shows small granules only.
 - **The authors' advice.** In 1998 they saw in the map the potential to customise formulations "without the need to perform any granulation experiments" (p. 1517). In 2001 they call it a tool to compare powders "with liquid binders of similar viscosities in the same piece of equipment"
   (p. 96); the runs above meet both conditions and still differ. They also write that its parameters cannot all be determined "without prior granulation experience with the given formulation and piece of equipment" (p. 95), so they too ask for experience with the formulation, and with the equipment.

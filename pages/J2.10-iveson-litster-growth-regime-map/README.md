@@ -10,17 +10,19 @@ Wet powder tumbled in a drum forms granules, and Iveson and Litster (1998) sort 
 
 ## Finding
 
-The authors report both behaviours (1998, p. 1515): steady growth of `60 µm` glass with glycerol, and delayed growth in one run with `31 µm` glass. They read their runs together as qualitative support for the map, which expects delayed growth more often as the yield stress rises. This page adds the place of the `60 µm` run at `0.441 mL/mL`, which their Fig. 7 does not show.
+The authors report both behaviours (1998, p. 1515): steady growth of `60 µm` glass with glycerol, and delayed growth in one run with `31 µm` glass. They read their runs as qualitative support for the map, which expects delayed growth more often as the yield stress rises. This page adds the place of the `60 µm` run at `0.441 mL/mL`, which their Fig. 7 does not show.
 
-**The map as a whole.** Of the 25 runs, 22 <!-- claim: map25_right --> fall in the right region of the map, two do not and one is undecided. This is no independent test, because the borders come from Fig. 7, which shows 16 of these runs.
+**How firm is that place?** The map would expect steady growth, as observed, if the yield stress were about 84 <!-- claim: Y_needed_60g --> kPa or less. For this glass with glycerol the papers read here give a value only at `0.490 mL/mL`; the lower end of its error bar is 3.8 <!-- claim: Y_margin_60g --> times the 84 kPa, but the yield stress is lower with less glycerol. The lowest error bar of any glycerol value from `0.415 mL/mL` up gives a deformation number of 0.0118 <!-- claim: De_60g_bar -->, below the border of `0.02`.
 
-**The place of the `60 µm` run.** The map would expect the steady growth that was seen if the yield stress were about 84 <!-- claim: Y_needed_60g --> kPa or less. At a higher glycerol content the lower end of the error bar for this glass is 3.8 <!-- claim: Y_margin_60g --> times that. The liquid filling of the pores is less certain, because the paper assumes the porosity of the granules. A porosity lower by 0.012 <!-- claim: eps_drop_60g --> would put this run in the region of rapid growth, which was not seen either. For the `31 µm` run with the same liquid content 0.006 <!-- claim: eps_drop_31g --> is enough, and for the one at `0.449 mL/mL` less than the printed error of the porosity.
+The filling of the pores is less certain, because the paper uses the porosity of the tapped powder. If the granules of the `60 µm` run alone were less porous by 0.012 <!-- claim: eps_drop_60g -->, the map would expect rapid growth, which was not seen either. For the `31 µm` run with the same liquid content 0.006 <!-- claim: eps_drop_31g --> is enough.
 
-**Scatter.** The `60 µm` side is a single run, and repeated runs differ: two runs of `31 µm` glass with equal water had granules of 2.8 <!-- claim: dup_31w_low --> and 12.2 <!-- claim: dup_31w_high --> mm after `600` revolutions. A run that stays small can still grow later: one of the three `31 µm` runs with glycerol reached 28 <!-- claim: size_449_end --> mm at 3900 <!-- claim: revs_449_end --> revolutions.
+**All runs.** Of the 25 runs, 22 <!-- claim: map25_right --> lie in the right region, two do not and one is undecided. That is no independent test: the borders come from Fig. 7, which shows 16 of these runs.
 
-**Two versions of the map.** In 2001 the authors defined the number for the deformation with half the velocity and a factor 1/2. A number of 1998 is about 8 <!-- claim: De_over_St --> times that of 2001 (their own conversion, 2001, p. 86). Take coordinates and borders from the same paper.
+**Scatter.** The `60 µm` side is a single run, and repeated runs differ: after `600` revolutions, two runs of `31 µm` glass with equal water had granules of 2.8 <!-- claim: dup_31w_low --> and 12.2 <!-- claim: dup_31w_high --> mm. A small run can grow late: one `31 µm` run with glycerol reached 28 <!-- claim: size_449_end --> mm at 3900 <!-- claim: revs_449_end --> revolutions.
 
-**Limits.** The runs come from one drum at one speed, the samples were biased towards small granules, and sizes and yield stresses are read from figures. The sizes `60` and `31 µm` are surface means; the mass means are `122` and `68 µm`. One of the three `31 µm` curves is taken as `0.417 mL/mL`, where Fig. 7 has a point, although its symbol in Fig. 6d is that of `0.490`.
+**Two maps.** In 2001 the authors used half the velocity and added a factor 1/2, so a deformation number of 1998 is about 8 <!-- claim: De_over_St --> times that of 2001 (their conversion, p. 86). Take number and borders from one paper.
+
+**Limits.** All runs come from one drum at one speed, samples were biased towards small granules, and sizes and yield stresses are read from figures. `60` and `31 µm` are surface means; the mass means are `122` and `68 µm`. One `31 µm` curve is taken as `0.417 mL/mL`, where Fig. 7 has a point, although its symbol in Fig. 6d is that of `0.490`.
 
 ## Files
 
