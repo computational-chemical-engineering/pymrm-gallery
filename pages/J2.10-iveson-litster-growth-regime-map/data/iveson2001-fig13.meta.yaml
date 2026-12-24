@@ -1,0 +1,31 @@
+dataset_id: iveson2001-fig13
+title: "Fig. 13: drum granulation runs on the map of 2001 (Iveson et al. 2001)"
+status: complete
+source:
+  authors: ["Iveson, S. M.", "Wauters, P. A. L.", "Forrest, S.", "Litster, J. D.", "Meesters, G. M. H.", "Scarlett, B."]
+  year: 2001
+  title: "Growth regime map for liquid-bound granules: further development and experimental validation"
+  container: "Powder Technology 117, 83-97"
+  doi: 10.1016/S0032-5910(01)00317-5
+  access: "Publisher PDF held outside the repository, lawful access. No PDF and no page image is stored in this repository."
+  licence: "all rights reserved (facts extracted; no figure or page image is reproduced)"
+acquisition:
+  method: "digitised"
+  figure: "Fig. 13, journal page 94"
+  tool: "poppler pdftoppm + digitise_i01_fig13.py (numpy, scipy.ndimage)"
+  resolution: "600 dpi render; 1 px = 0.7 % in St_def and 0.0003 in s"
+  procedure: >
+    Axes from the frame; the middle of the box around each mark. The powder of a mark follows from the arrows and labels of the figure; the steady mark at 0.917 has no arrow of its own and is taken as ballotini with water, whose printed inputs return it.
+  operator: "Claude Opus 5.6 (assisted)"
+  date: "2026-12-24"
+  estimated_error: "+-0.002 in s, +-2 % in St_def"
+  completeness: >
+    All 11 marks. The mark at 0.815 has no arrow either and is taken as ballotini with water for the same reason.
+columns:
+  - {name: system, unit: "-", description: "powder and binder"}
+  - {name: s, unit: "-", description: "pore saturation with the measured porosity of the granules"}
+  - {name: St_def, unit: "-", description: "Stokes deformation number as drawn"}
+  - {name: regime_drawn, unit: "-", description: "regime of the drawn mark"}
+redistribution_basis: >
+  Numerical values are facts, not protected by copyright (Feist, 1991); extraction for scientific research is
+  covered by Art. 15n Auteurswet (DSM Art. 3). The original figure image is NOT reproduced.

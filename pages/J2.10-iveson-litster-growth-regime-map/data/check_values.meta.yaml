@@ -1,0 +1,24 @@
+dataset_id: check-values
+title: "Independent check values for the page's functions (saturation, De, borders, counts, Eq. 5)"
+status: complete
+source:
+  authors: ["Iveson, S. M.", "Litster, J. D."]
+  year: 1998
+  title: "Growth regime map for liquid-bound granules"
+  container: "AIChE Journal 44(7), 1510-1518"
+  doi: 10.1002/aic.690440705
+  access: >
+    The equations are Eqs. 4, 5 and 6 of the paper (p. 1512), the inputs those of pp. 1514 and 1515 and the digitised
+    Figs. 5 to 8. The values are computed by a second route, not read from the paper.
+  licence: "computed values (no text, figure or page image reproduced)"
+acquisition:
+  method: computed by a second route, not by the page
+  resolution: "12 significant digits; each row's rtol is the agreement the page must reach"
+  operator: "Claude Opus 5.6 (assisted): the plan agent's script j210_check_values.py (numpy and scipy: saturation from volumes, De from kinetic energy over Y/2, Eq. 5 by the Lambert W function, linear programme for the best straight border; no pymrm, no page code), 2026-12-24"
+  date: 2026-12-24
+  estimated_error: "none beyond floating point; the counts and the rows fig7_*, fig8_* and rate_* are computed from the same digitised points as the page and guard the transcription only"
+notes: "133 rows; the script's output, unchanged. Some rows belong to quantities that the page does not discuss."
+columns:
+  - {name: name, unit: "-", description: "quantity; units as in the row name"}
+  - {name: value, unit: "-", description: "value computed by the second route"}
+  - {name: rtol, unit: "-", description: "relative tolerance the page must meet"}

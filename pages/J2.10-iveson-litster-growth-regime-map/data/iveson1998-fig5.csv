@@ -1,0 +1,19 @@
+size_um,liquid,kind,binder_mL_per_mL,Y_kPa,Y_bar_low,Y_bar_high
+31,glycerol,symbol,0.391,198.2,50.2,348.2
+31,glycerol,symbol,0.415,340.8,191.2,488.8
+31,glycerol,symbol,0.441,319.1,168.8,466.8
+31,glycerol,symbol,0.490,586.4,436.1,735.7
+19,water,symbol,0.391,61.4,54.0,70.2
+19,water,symbol,0.415,51.9,44.3,68.1
+19,water,symbol,0.441,92.4,,101.0
+19,water,symbol,0.464,60.7,53.1,69.3
+19,water,symbol,0.490,64.3,,74.2
+31,water,symbol,0.441,33.4,,37.2
+31,water,symbol,0.464,39.5,34.7,44.2
+31,water,symbol,0.490,38.3,33.4,42.7
+31,water,symbol,0.540,25.2,22.2,28.3
+31,water,drawn curve,0.417,30.7,,
+31,water,drawn curve,0.515,33.0,,
+31,glycerol,drawn curve,0.449,368.6,,
+31,glycerol,drawn curve,0.454,389.4,,
+31,glycerol,drawn curve,0.466,436.9,,

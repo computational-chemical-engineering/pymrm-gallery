@@ -1,0 +1,45 @@
+dataset_id: hatchard2001-figs2to5-peaks
+title: "Highest points of twelve computed curves of Hatchard et al. (2001), Figs. 2 (top), 3a, 4 and 5"
+status: complete
+provenance_tier:
+  tier: 4
+  note: DIGITISED points of the paper's own COMPUTED curves; not measurements.
+source:
+  authors: ["Hatchard, T. D.", "MacNeil, D. D.", "Basu, A.", "Dahn, J. R."]
+  year: 2001
+  title: "Thermal Model of Cylindrical and Prismatic Lithium-Ion Cells"
+  container: "Journal of The Electrochemical Society 148(7), A755-A761"
+  doi: 10.1149/1.1377592
+  access: >
+    Publisher PDF held outside the repository (~/papers/pymrm-gallery/), lawful access. No PDF and no page image is stored in this repository.
+  licence: "all rights reserved (facts extracted; no figure or page image is reproduced)"
+acquisition:
+  method: digitised
+  resolution: "native 1-bit bitmaps, 300 ppi; one to two pixels are in the columns err_degC and err_min"
+  figure: "Fig. 2 top (p. A757), Fig. 3a and Fig. 4 (p. A758), Fig. 5 (p. A759)"
+  tool: poppler pdfimages + the planner's script digitise_hatchard.py (numpy, PIL), kept in the build notes (gallery-p-notes/j319_data/), not in the repository
+  procedure: >
+    Axes from the frame lines; dark runs traced column by column and their centres converted. No model curve was
+    overlaid or used to steer the reading (a first calculation existed). The curves of Fig. 4 are told apart by the order of the radii.
+    Fig. 3a joins points one minute apart, so its peak is a lower bound. In Fig. 5 the top for emissivity 0.60 lies next to a gap of
+    the dashes, and the curve for 0.05 leaves the frame, so it is not in the table.
+  operator: planner (Claude Opus 5.6, assisted); sidecar brought to the repository schema by the builder
+  date: '2026-12-24'
+  estimated_error: columns err_degC and err_min
+  completeness: every curve of the four figures with a peak inside the frame; the 140 and 145 degC curves of Fig. 2 are not read
+conditions: >
+  Computed curves of an 18650 cell. The oven temperature is the printed label. After burn-out the curves of Fig. 5
+  settle at 141.6 degC (235 to 240 min) although the oven is labelled 140 degC; those of Fig. 2 settle at 149.9 and 154.9 degC.
+columns:
+- {name: figure, unit: '-', description: figure of the paper}
+- {name: curve, unit: '-', description: label of the curve}
+- {name: oven_label_degC, unit: degC, description: printed oven temperature}
+- {name: radius_cm, unit: cm, description: cell radius}
+- {name: emissivity, unit: '-', description: surface emissivity}
+- {name: peak_degC, unit: degC, description: highest temperature of the drawn curve}
+- {name: peak_time_min, unit: min, description: time of the highest temperature}
+- {name: err_degC, unit: degC, description: reading error of the temperature}
+- {name: err_min, unit: min, description: 'reading error of the time, more for flat tops'}
+redistribution_basis: >
+  Numerical values are facts, not protected by copyright (Feist, 1991); extraction for scientific research is
+  covered by Art. 15n Auteurswet (DSM Art. 3). No figure, table image or page image is reproduced.

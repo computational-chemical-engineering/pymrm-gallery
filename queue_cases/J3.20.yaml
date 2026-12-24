@@ -1,29 +1,33 @@
 id: J3.20
 section: J
-title: Concentrated LiPF6 electrolyte transport properties
 catalog_reference: Valoen & Reimers, Journal of The Electrochemical Society 152 (2005)
 priority: P1
 tier: T1
-structures: S4+S10
 status: needs-paper
+title: Concentrated LiPF6 electrolyte transport properties, and the pulse length behind the transference number (Landesfeind and Gasteiger 2019)
+source_decision: 'DECIDED BY THE PLANNER 2026-12-24 FROM THE PAGE IMAGES (300 PPI, FIG. 6 1200 PPI). ALL THREE PAPERS ON DISK.
+  MAIN SOURCE: LANDESFEIND AND GASTEIGER 2019 (CELL, PULSE, EVALUATION EQS 3, 9-14, TABLES I-III; OPEN ACCESS). ALSO:
+  VALOEN AND REIMERS 2005 (ORIGIN OF THE CATALOGUE CASE; TABLES I-III; THE HAFEZI-NEWMAN CRITERION, P. A888) AND NYMAN ET
+  AL. 2008 (TABLES 1-3). DIGITISED, LABELLED: LG FIG. 6. READ BY THE PLAN CHECKER: LG SUPPORTING INFORMATION; EHRL ET AL.
+  2017 PARTS I AND II (LG REFS 5, 6), WHO PUBLISHED THE EFFECT FIRST. NOT CONSULTED: HAFEZI AND NEWMAN 2000. STRUCTURE S4, NOT S4+S10.'
+structures: [S4]
 reference:
   authors:
-  - Valoen, L. O.
-  - Reimers, J. N.
-  year: 2005
-  title: Transport Properties of LiPF6-Based Li-Ion Battery Electrolytes
-  container: Journal of The Electrochemical Society 152 A882
-  doi: 10.1149/1.1872737
+  - Landesfeind, J.
+  - Gasteiger, H. A.
+  year: 2019
+  title: Temperature and Concentration Dependence of the Ionic Transport Properties of Lithium-Ion Battery Electrolytes
+  container: Journal of The Electrochemical Society 166(14) A3079-A3097
+  doi: 10.1149/2.0571912jes
 paper:
-  on_disk: null
+  on_disk: /home/eajfpeters/Zotero/data/storage/HNXW3FHF/   # also Y9GACJY9 (Valoen), K83A3UB9 (Nyman)
   open_access: true
-  checked: '2026-12-13'
-blocker:
-  kind: paper
-  question: ''
-  detail: 'PDF not on disk; requested from zotero on 2026-12-13 (TR09 browser route).
-    Details and all references: docs/catalog-extension-2026-12.yaml.'
-  artifacts: []
-notes: 'Catalogue extension 2026-12-13. Data availability judged from abstracts: confirm
-  the paper prints its equations and data before building.'
-updated: '2026-12-13'
+  checked: '2026-12-24'
+blocker: null
+notes: 'Catalogue reference was Valoen and Reimers 2005 (now under also:). Misprints: Nyman Table 3 sign of 0.74678 c (Fig. 9 has
+  plus); Valoen Eq. 14 ln for log10; Valoen T_o not given. Planning side result for J3.17: see the plan, last section.'
+updated: '2026-12-24'
+correction_search: >-
+  CORRECTION SEARCH 2026-12-24: Crossref has no update, erratum or relation for doi 10.1149/2.0571912jes; three web searches found none. The
+  errata of this group belong to other papers (10.1149/2.1171811jes to part I of 2017; the one named on p. A3080 to the older ferrocene
+  method, which the 2019 paper gave up).

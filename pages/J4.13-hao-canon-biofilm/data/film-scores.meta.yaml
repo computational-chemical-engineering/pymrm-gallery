@@ -1,0 +1,75 @@
+dataset_id: film-scores
+title: Differences between the rebuilt model and the digitised curves for several constants and grids
+status: complete
+provenance_tier:
+  tier: 6
+  note: COMPUTED by the page's own model, not data.
+source:
+  authors:
+  - Hao, X.
+  - Heijnen, J. J.
+  - van Loosdrecht, M. C. M.
+  year: 2002
+  title: Sensitivity analysis of a biofilm model describing a one-stage completely autotrophic nitrogen removal (CANON)
+    process
+  container: Biotechnology and Bioengineering 77(3), 266-277
+  doi: 10.1002/bit.10105
+  access: The equations and constants are those of the paper (Tables AI to AIV and II); the values are computed on this
+    page and are not in the paper.
+  licence: computed values (no text, figure or page image reproduced)
+acquisition:
+  method: computed by the page's own model
+  resolution: 6 significant digits
+  figure: scored on Figs. 2, 3a, 3b, 4a to 4f and 7
+  tool: make_film_cases.py with model.py (pymrm 3.4.1)
+  procedure: Root-mean-square difference over the digitised points of each figure; mean is the average of the eight figures
+    with an oxygen axis.
+  operator: Claude Opus 5.6 (assisted)
+  date: '2026-12-24'
+  estimated_error: the reading error of the points, 0.5 to 1.5 g N/m3
+conditions: 0.7 mm, 50 m3/d, 80 g N/m3, with the constant that each panel changes.
+columns:
+- name: name
+  unit: '-'
+  description: which constants, grid and layer
+- name: grid
+  unit: '-'
+  description: equal or thin
+- name: n
+  unit: '-'
+  description: cells
+- name: mean
+  unit: g N/m3
+  description: mean of the eight figures
+- name: fig2
+  unit: g N/m3
+  description: rms difference on Fig. 2
+- name: fig4a
+  unit: g N/m3
+  description: rms difference on Fig. 4a
+- name: fig4b
+  unit: g N/m3
+  description: rms difference on Fig. 4b
+- name: fig4c
+  unit: g N/m3
+  description: rms difference on Fig. 4c
+- name: fig4d
+  unit: g N/m3
+  description: rms difference on Fig. 4d
+- name: fig4e
+  unit: g N/m3
+  description: rms difference on Fig. 4e
+- name: fig4f
+  unit: g N/m3
+  description: rms difference on Fig. 4f
+- name: fig7
+  unit: g N/m3
+  description: rms difference on Fig. 7
+- name: X_AN_3a
+  unit: g COD/m3
+  description: rms difference of the anammox curve, Fig. 3a
+- name: X_AN_3b
+  unit: g COD/m3
+  description: rms difference of the anammox curve, Fig. 3b
+use: Result R1 (fit of three constants) and the layer test of R6.
+redistribution_basis: Computed on this page; no text, figure or image of the source is reproduced.

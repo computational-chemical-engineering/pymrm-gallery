@@ -1,0 +1,56 @@
+dataset_id: landesfeind-gasteiger-2019-fig8-D
+title: 'Figs. 8d and 8e of Landesfeind and Gasteiger (2019): measured diffusivity at nine conditions'
+status: complete
+provenance_tier:
+  tier: 4
+  note: DIGITISED figure reads, not data tables.
+source:
+  authors:
+  - Landesfeind, J.
+  - Gasteiger, H. A.
+  year: 2019
+  title: Temperature and Concentration Dependence of the Ionic Transport Properties of Lithium-Ion Battery Electrolytes
+  container: Journal of The Electrochemical Society 166(14), A3079-A3097
+  doi: 10.1149/2.0571912jes
+  access: open access
+  licence: CC BY-NC-ND 4.0 (facts extracted; no figure image is reproduced)
+acquisition:
+  method: digitised
+  figure: Fig. 8e (EC:EMC, 2.0 M at seven temperatures and 1.0 M at 50 C) and Fig. 8d (EC:DMC, 1.0 M at 50 C), journal
+    page A3089
+  resolution: none; the figure is a vector drawing, and the coordinates are those of its lines
+  tool: poppler pdftocairo -svg and the script fig8.py, kept in the build notes (gallery-p-notes/j320_fix_scripts/), not
+    in the repository
+  procedure: Straight-line scale through the seven ticks from 0 to 3 M and the six ticks from 0 to 10 (tick residual below
+    0.003). A value is the centre of its cross, the bars are the caps of its error bar. The colour gives the temperature; the
+    order was checked with the drawn fit lines, which lie within 0.03 (2 M, EC:EMC) of Eq. 18 with Table II.
+  operator: Claude Opus 5.6, assisted
+  date: '2026-12-24'
+  estimated_error: +-0.005 in 1e-6 cm2/s (reading); the error bars of the paper are larger
+  completeness: every cross of Fig. 8e at 2.0 M, and the crosses of Figs. 8d and 8e at 1.0 M and 50 C; the other
+    crosses were not taken
+conditions: Symmetric Li-Li coin cells, 500 um separator, 15 min pulses; MEASURED values from the late decay (Eq. 3). The
+  legend gives the cell temperatures -7.5, 2.5, 12, 20, 30, 40 and 50 C.
+columns:
+- name: solvent
+  unit: '-'
+  description: DMC is EC:DMC (1:1 w:w), EMC is EC:EMC (3:7 w:w)
+- name: concentration_M
+  unit: mol/L
+  description: LiPF6 concentration
+- name: temperature_C
+  unit: degC
+  description: set-point temperature (-10, 0 and 10 for the cell temperatures -7.5, 2.5 and 12)
+- name: D_1e-6_cm2_s
+  unit: 1e-6 cm2/s
+  description: measured diffusivity (centre of the cross)
+- name: bar_low
+  unit: 1e-6 cm2/s
+  description: low cap of the error bar (standard deviation of the weighted mean, caption of Fig. 8)
+- name: bar_high
+  unit: 1e-6 cm2/s
+  description: high cap of the error bar
+use: 'DIGITISED READING: diffusivity of the finite cell that is compared with the traces of Fig. 6, and the check of the
+  fit at 1 M and 50 C.'
+redistribution_basis: Numerical values are facts, not protected by copyright (Feist, 1991); extraction for scientific
+  research is covered by Art. 15n Auteurswet (DSM Art. 3). No figure, table image or page image is reproduced.

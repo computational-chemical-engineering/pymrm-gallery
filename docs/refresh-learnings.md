@@ -674,3 +674,28 @@ rows and lists any that pymrm already cites as `(gl N)` while they are still ope
 | 647 | 2026-12-24 | `C2.28` | A comparison "in size" must say so everywhere it is repeated, above all on a page about a sign. |
 | 648 | 2026-12-24 | `C2.28` | When a count has an exception (11 of 12 match), look at whether the exception is the one input that carries the result (the factor fell from 2.04 to 1.65). |
 | 649 | 2026-12-24 | `C2.28` | Name every condition that the paper held constant next to the headline, not only the one that the page varies (catalyst loading, 0.20 wt%). |
+| 650 | 2026-12-24 | `J2.10` | Ask for the papers behind a quoted "in press" value before a page says "not printed": the missing yield stress of the 60 µm glass stood in the companion paper of the same year. |
+| 651 | 2026-12-24 | `J2.10` | "A third coordinate is missing" needs a pair of runs that differ in that coordinate: the two runs here shared the liquid, so viscosity could not be the reason (found by the builder). |
+| 652 | 2026-12-24 | `J2.10` | Before "nobody remarked on this", read the page around the data: the authors had set the two powders side by side on p. 1515. |
+| 653 | 2026-12-24 | `J2.10` | Advice to run a test names all conditions of the test: length, repeats and collision speed; a short test or a small drum shows the opposite of the process. |
+| 654 | 2026-12-24 | `J2.10` | Borders that were drawn through the data are no test of those data: say how many of the runs the borders come from. |
+| 655 | 2026-12-24 | `J3.19` | Leaving a reaction out and changing an input by 10 % are two different questions: show them as two groups, never on one scale without a word. |
+| 656 | 2026-12-24 | `J3.19` | Read a measured curve to the end of its record: a cell that "fell back" was rising again where the drawing stops. |
+| 657 | 2026-12-24 | `J3.19` | A search that starts from a guess can land on a second, lower solution without a message: run the reuse function from guesses on both sides and print what it returns. |
+| 658 | 2026-12-24 | `J3.19` | State the default inputs that a user must replace (heat transfer coefficient, emissivity, cell length), above all when the error is on the unsafe side. |
+| 659 | 2026-12-24 | `J3.19` | A cause that the source already names is credited before the page measures it. |
+| 660 | 2026-12-24 | `J3.20` | When measured curves differ from the model, fit the named rival and print its size next to the size that would cancel the result: at 50 °C 0.178 against 0.179, so the net error stayed open and the message changed from "too high" to "open". |
+| 661 | 2026-12-24 | `J3.20` | A constant borrowed from a fit keeps the range of its data: a "simulated value at 50 °C" came from simulations between -20 and 20 °C. |
+| 662 | 2026-12-24 | `J3.20` | Advice on a sensitivity study covers both signs when the sign of the error is open, and each condition with its own size (0.2 at 50 °C, 0.05 at 20 °C). |
+| 663 | 2026-12-24 | `J3.20` | Look for the source's own second check before saying that it missed something (the s-shape test). |
+| 664 | 2026-12-24 | `J3.20` | Outside values that are "closer" are worth less than the statement that all of them lie on one side. |
+| 665 | 2026-12-24 | `J4.13` | An optimum search on a rippled curve can stop on a ripple: scan first, keep the better of scan and search. |
+| 666 | 2026-12-24 | `J4.13` | The height of an optimum converges later than its place. |
+| 667 | 2026-12-24 | `J4.13` | The condition "without a liquid layer" was missing in a text that two reviewers had proposed themselves: a proposed replacement text is checked like any other. |
+| 668 | 2026-12-24 | `J4.13` | A wrongly rounded table cell (0.38565 as 0.38) passed the claim check, which allows one unit in the last place, and showed a fall that is not there. |
+| 669 | 2026-12-24 | `J4.13` | "At the paper's load" is no condition when the paper uses four loads: give the number, and run the main result at the paper's own design case. The second blind reader found this; two reviews and a first text check had not. |
+| 670 | 2026-12-24 | `J7.1` | Run a stated solver range at its corners with the largest number of cells: "swings of 400 to 640 °C" stopped at 560 °C, 1e-5 bar and 320 cells. |
+| 671 | 2026-12-24 | `J7.1` | A limit that holds "for any contact" needs every condition written out; an independent check found two that were hidden (one pressure, a uniform start). |
+| 672 | 2026-12-24 | `J7.1` | A printed value that a page meets at a pressure of its own choice is no agreement: free the pressure first (16 % became 17 to 18 %). |
+| 673 | 2026-12-24 | `J7.1` | Wording about another group's paper is read against the approval sentence by sentence; two harmless sentences side by side can still suggest an error. |
+| 674 | 2026-12-24 | `J7.1` | "Only if" needs a test of all alternatives; "if" says what was shown. |

@@ -1,0 +1,38 @@
+dataset_id: hatchard2001-fig9-dsc-peaks
+title: "Highest points of the four computed DSC traces of Hatchard et al. (2001), Fig. 9"
+status: complete
+provenance_tier:
+  tier: 4
+  note: DIGITISED points of the paper's own COMPUTED curves; not measurements.
+source:
+  authors: ["Hatchard, T. D.", "MacNeil, D. D.", "Basu, A.", "Dahn, J. R."]
+  year: 2001
+  title: "Thermal Model of Cylindrical and Prismatic Lithium-Ion Cells"
+  container: "Journal of The Electrochemical Society 148(7), A755-A761"
+  doi: 10.1149/1.1377592
+  access: >
+    Publisher PDF held outside the repository (~/papers/pymrm-gallery/), lawful access. No PDF and no page image is stored in this repository.
+  licence: "all rights reserved (facts extracted; no figure or page image is reproduced)"
+acquisition:
+  method: digitised
+  resolution: "native 1-bit bitmap, 300 ppi; 7.17 px per K, 286 px per W/g"
+  figure: Fig. 9, p. A760
+  tool: poppler pdfimages + the planner's script digitise_hatchard.py (numpy, PIL), kept in the build notes (gallery-p-notes/j319_data/), not in the repository
+  procedure: >
+    Axes from the ticks, highest dark run in a window around each peak, after a first calculation existed but without
+    overlay. The top of the solid curve in the upper panel touches the panel title, hence its larger error.
+  operator: planner (Claude Opus 5.6, assisted); sidecar brought to the repository schema by the builder
+  date: '2026-12-24'
+  estimated_error: columns err_degC and err_W_g
+  completeness: all four traces
+conditions: Computed traces of the cathode reaction in a temperature ramp of 5 and 1 K/min; LiCoO2, and the same with ten times the frequency factor.
+columns:
+- {name: curve, unit: '-', description: cathode}
+- {name: sweep_K_min, unit: K/min, description: ramp rate}
+- {name: peak_degC, unit: degC, description: temperature of the peak}
+- {name: peak_W_g, unit: W/g, description: height of the peak}
+- {name: err_degC, unit: degC, description: reading error of the temperature}
+- {name: err_W_g, unit: W/g, description: reading error of the height}
+redistribution_basis: >
+  Numerical values are facts, not protected by copyright (Feist, 1991); extraction for scientific research is
+  covered by Art. 15n Auteurswet (DSM Art. 3). No figure, table image or page image is reproduced.

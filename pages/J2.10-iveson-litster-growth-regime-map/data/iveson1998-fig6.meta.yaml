@@ -1,0 +1,50 @@
+dataset_id: iveson1998-fig6
+title: 'Fig. 6: mass-median granule size against drum revolutions, 25 formulations (Iveson and Litster 1998)'
+status: complete
+source:
+  authors:
+  - Iveson, S. M.
+  - Litster, J. D.
+  year: 1998
+  title: Growth regime map for liquid-bound granules
+  container: AIChE Journal 44(7), 1510-1518
+  doi: 10.1002/aic.690440705
+  access: Publisher PDF held outside the repository (~/papers/pymrm-gallery/), lawful access. No PDF and no page image is
+    stored in this repository.
+  licence: all rights reserved (facts extracted; no figure or page image is reproduced)
+acquisition:
+  method: digitised
+  figure: Fig. 6, journal page 1516
+  tool: poppler pdfimages + digitise_iveson.py (numpy)
+  procedure: Native 300 ppi 1-bit scan; axes from straight lines fitted to the frame sides (skew removed), checked against
+    the printed ticks. Centres of the symbols on the native scan. The start (2 mm at 0 revolutions, common to all series)
+    is not listed. Series numbers separate repeated runs where the drawn lines do.
+  resolution: 300 ppi (native 1-bit scan); 1 px as given under estimated_error
+  operator: Claude Opus 5.6 (assisted)
+  date: '2026-12-24'
+  estimated_error: +-0.3 mm, +-10 revolutions (31 um glycerol +-40)
+  completeness: All visible marks except hidden ones near the start and marks of 31 um glycerol 0.417 and 0.441 that lie
+    under others. Lines leaving the frame at 1000 revolutions show that some runs were longer. Samples from the top of the
+    bed are biased to small granules (the paper, p. 1515). Fig. 6d draws the flat 31 um
+    glycerol series with the filled triangle of 0.490 in the legend; it is entered as 0.417, which Fig. 7 and the text need.
+columns:
+- name: size_um
+  unit: um
+  description: surface mean size x32 of the ballotini (Table 1); ? where the figure does not decide
+- name: liquid
+  unit: '-'
+  description: water or glycerol
+- name: binder_mL_per_mL
+  unit: mL/mL
+  description: binder content, mL liquid per mL solid
+- name: series
+  unit: '-'
+  description: running number of the drawn series
+- name: revolutions
+  unit: rev
+  description: number of drum revolutions
+- name: median_size_mm
+  unit: mm
+  description: mass-median granule size
+redistribution_basis: Numerical values are facts, not protected by copyright (Feist, 1991); extraction for scientific research
+  is covered by Art. 15n Auteurswet (DSM Art. 3). The original figure image is NOT reproduced.

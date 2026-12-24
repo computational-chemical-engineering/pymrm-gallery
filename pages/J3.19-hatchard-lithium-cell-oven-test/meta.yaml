@@ -1,0 +1,65 @@
+# Page metadata. Validated against models.yaml by scripts/check_metadata.py.
+# models.yaml is canonical; this file must not contradict it.
+id: J3.19
+slug: hatchard-lithium-cell-oven-test
+title: "Hatchard et al. (2001): a lithium-ion cell in an oven, and what sets the temperature at which it runs away"
+section: J
+status: published
+tier: T1
+priority: P1
+structures: [S4, S1]
+phases: [liquid-solid]
+
+authors:
+  - name: "PyMRM Gallery contributors"
+    orcid: null
+
+reference:
+  authors: ["Hatchard, T. D.", "MacNeil, D. D.", "Basu, A.", "Dahn, J. R."]
+  year: 2001
+  title: "Thermal Model of Cylindrical and Prismatic Lithium-Ion Cells"
+  container: "Journal of The Electrochemical Society 148(7), A755-A761"
+  doi: 10.1149/1.1377592
+  note: >
+    Read in full (seven pages; journal page = PDF page + 753): Eqs. 1-9 (pp. A755-A756), Table I (p. A757), Table II (p. A759),
+    the heat transfer law (p. A760), Figs. 2 to 10. Fig. 1 (a steel cylinder) is not used; of the measured half of Fig. 2 only the two outcomes at 150 and 155 degC (R7)
+    and a reading by eye of the 150 degC curve (R2) are used.
+    No PDF and no page image is stored in the repository.
+
+also:
+  authors: ["Kim, G.-H.", "Pesaran, A.", "Spotnitz, R."]
+  year: 2007
+  title: "A three-dimensional thermal abuse model for lithium-ion cells"
+  container: "Journal of Power Sources 170, 476-489"
+  doi: 10.1016/j.jpowsour.2007.04.018
+  note: "Table 1 (p. 477): cathode frequency factor and activation energy; statements on pp. 483 and 486. Its own runs are not rebuilt: we found no value for the thermal conductivities or the can thickness."
+
+pymrm_min_version: "3.4.1"
+runtime_seconds: 163
+datasets:
+  - hatchard2001-figs2to5-peaks.csv
+  - hatchard2001-figs6to10-peaks.csv
+  - hatchard2001-fig9-dsc-peaks.csv
+  - check_values.csv
+
+validation:
+  - "every row of the check table (numpy and scipy, not the page's code) agrees within its rtol before the first result"
+  - "the pymrm finite volumes converge at second order to an orthogonal collocation solution"
+  - "heating without reactions against the Bessel series; very high conductivity against the uniform cell"
+  - "each claim has a break row that moves it"
+
+adds: >
+  pymrm supplies the radial finite volumes, the surface condition, the Jacobian and the checks; scipy does the time stepping and the
+  uniform cell. The physics, the limit of about 150 degC for the printed cell, the order of the reactions and the remark that the Biot number is small are the paper's. The page adds the
+  size of each effect on the critical oven temperature.
+
+agreement: >
+  With the printed constants the resolved cell meets the heights of eight computed curves of the paper (Figs. 2 to 4) with the oven at most 0.4 <!-- claim: c2_height_max --> K
+  warmer. The maxima of Figs. 6 to 10 need up to 0.8 <!-- claim: c2_figs6to10_max --> K (reading error 0.4 <!-- claim: c2_figs6to10_err --> K), and four of the five curves of Fig. 5
+  need 1.4 <!-- claim: c3_mean --> K on average, as if their oven were warmer than its label. The measured curves are not scored; in the 150 degC oven
+  the measured cell peaked at about 166 degC, the paper's model cell at 195 degC.
+
+caveats: >
+  A model of an oven test, not of cell safety: it leaves out the later cathode reactions and the electrolyte decomposition. The paper
+  prints no ring number, no can thickness and no criterion for runaway; the page leaves the can out and uses four CHOSEN definitions of the
+  critical oven temperature. All drawn points are digitised computed curves.

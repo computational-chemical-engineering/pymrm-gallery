@@ -103,7 +103,7 @@ CSD fronts are exactly where naive PBE discretisations smear.
 | J3.17 | DFN with a measured parameter set, LG M50 | Chen et al., *Journal of The Electrochemical Society* 167 (2020) | Discharge voltage at several C-rates | S8+S10+S3 | T1 | P1 |
 | J3.18 | SEI growth and capacity fade | Pinson & Bazant, *Journal of The Electrochemical Society* 160 (2013) | Capacity fade versus time and cycles | S3+S12+S1 | T1 | P1 |
 | J3.19 | Li-ion thermal runaway, oven test | Hatchard et al., *Journal of The Electrochemical Society* 148 (2001) | Cell temperature in oven tests | S1+S4 | T1 | P1 |
-| J3.20 | Concentrated LiPF6 electrolyte transport properties | Valoen & Reimers, *Journal of The Electrochemical Society* 152 (2005) | Conductivity, diffusivity and transference number | S4+S10 | T1 | P1 |
+| J3.20 | LiPF6 electrolyte transport properties and the pulse length | Landesfeind & Gasteiger, *Journal of The Electrochemical Society* 166 (2019) | Transference number reported by a 15 min pulse in a lithium cell | S4 | T1 | P1 |
 | J3.21 | Vanadium flow battery capacity loss by crossover | Tang et al., *Journal of Power Sources* 196 (2011) | Capacity versus cycle number | S1 | T1 | P1 |
 | J3.22 | Planar CO2 electroreduction boundary layer | Gupta et al., *Journal of Applied Electrochemistry* 36 (2006) | Surface pH and CO2 against current density and in a current pulse | S3+S4 | T1 | P1 |
 | J3.23 | CO2 reduction gas-diffusion electrode (Burdyny-Smith) | Burdyny & Smith, *Energy & Environmental Science* 12 (2019) | Local pH and CO2 in the catalyst layer | S3+S10 | T2 | P1 |
@@ -161,7 +161,7 @@ generality, and it reaches a large audience outside classical reaction engineeri
 | J4.10 | Biofilm reactor model | Wanner & Gujer (1986) | Multispecies biofilm gradients | S12+S4+S5 | T1 | P2 |
 | J4.11 | Fed-batch fermentation optimisation | — | Feeding policy | S1 | T1 | P2 |
 | J4.12 | Flux balance analysis | Palsson | Metabolic yields (constraint-based, not PDE) | — | T1 | P3 |
-| J4.13 | One-stage partial nitritation-anammox biofilm | Hao et al., *Biotechnology and Bioengineering* 77 (2002) | Nitrogen removal versus bulk O2 | S3+S7 | T1 | P1 |
+| J4.13 | One-stage partial nitritation-anammox biofilm | Hao et al., *Biotechnology and Bioengineering* 77 (2002) | Nitrogen removal versus bulk O2 | S4+S5+S7 | T1 | P1 |
 | J4.14 | Light-limited microalgae growth in photobioreactors | Huesemann et al., *Biotechnology and Bioengineering* 110 (2013) | Biomass productivity versus depth and irradiance | S1+S3 | T1 | P1 |
 | J4.15 | Enzymatic cellulose saccharification (NREL) | Kadam et al., *Biotechnology Progress* 20 (2004) | Glucose and cellobiose versus time | S1+S10 | T1 | P1 |
 | J4.16 | Aerobic granular sludge SBR | de Kreuk et al., *Biotechnology and Bioengineering* 97 (2007) | N and P removal versus O2 and granule size | S3+S4+S7 | T2 | P2 |

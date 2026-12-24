@@ -1,0 +1,47 @@
+dataset_id: ehrl-2017-fig7
+title: 'Fig. 7 of Ehrl et al. (2017), part II: apparent transference number against pulse time'
+status: complete
+provenance_tier:
+  tier: 4
+  note: DIGITISED figure reads, not data tables.
+source:
+  authors:
+  - Ehrl, A.
+  - Landesfeind, J.
+  - Wall, W. A.
+  - Gasteiger, H. A.
+  year: 2017
+  title: Determination of Transport Parameters in Liquid Binary Lithium Ion Battery Electrolytes, Part II. Transference
+    Number
+  container: Journal of The Electrochemical Society 164(12), A2716-A2731
+  doi: 10.1149/2.1681712jes
+  access: Publisher PDF held outside the repository (~/papers/pymrm-gallery/), lawful access. No PDF and no page
+    image is stored in this repository.
+  licence: facts extracted; no figure image is reproduced
+acquisition:
+  method: digitised
+  figure: Fig. 7, journal page A2724
+  resolution: 600 ppi
+  tool: poppler pdftoppm and the plan checker's script fig7dig.py (numpy, Pillow), kept in the build notes (gallery-p-notes/plancheck_j320/),
+    not in the repository
+  procedure: Frame lines as calibration (0 to 4000 s, 0.45 to 0.65); the ticks at 0.60, 0.55 and 0.50 read back
+    within 1e-4. Centre of the bars of each cross. Points at 30, 75 and 150 s from the inset.
+  operator: plan checker (Claude Opus 5.6, assisted); sidecar written by the builder
+  date: '2026-12-24'
+  estimated_error: +-0.0005
+  completeness: all nine points
+conditions: 'SIMULATED by the authors, not measured: cell and electrolyte of part I, Table II (A831), 0.454 mA,
+  1 M.'
+columns:
+- name: T_I_s
+  unit: s
+  description: pulse time
+- name: t_plus
+  unit: '-'
+  description: apparent transference number
+- name: source
+  unit: '-'
+  description: panel read
+use: 'DIGITISED READING of a simulated curve: validation of the cell model and of the 2017 recipe.'
+redistribution_basis: Numerical values are facts, not protected by copyright (Feist, 1991); extraction for scientific
+  research is covered by Art. 15n Auteurswet (DSM Art. 3). No figure, table image or page image is reproduced.
