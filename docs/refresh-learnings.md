@@ -699,3 +699,15 @@ rows and lists any that pymrm already cites as `(gl N)` while they are still ope
 | 672 | 2026-12-24 | `J7.1` | A printed value that a page meets at a pressure of its own choice is no agreement: free the pressure first (16 % became 17 to 18 %). |
 | 673 | 2026-12-24 | `J7.1` | Wording about another group's paper is read against the approval sentence by sentence; two harmless sentences side by side can still suggest an error. |
 | 674 | 2026-12-24 | `J7.1` | "Only if" needs a test of all alternatives; "if" says what was shown. |
+| 675 | 2026-12-24 | `J2.12` | A comparison of numerical schemes near a boundary needs the swap: each scheme with each treatment of the boundary; the error followed the face, not the scheme. |
+| 676 | 2026-12-24 | `J2.12` | "The table shows" is tested on every row of the table: one of three rows did not depend on the face. |
+| 677 | 2026-12-24 | `J2.12` | When a paper's result returns with a deduced input, look for a second place in the same paper that shows the same number (Fig. 15, 1.9 to 2.0 against 1.94). |
+| 678 | 2026-12-24 | `J2.12` | State the error of a scheme as a share of the quantity that is carried; numbers of the form 9.2e-10 say nothing to a reader. |
+| 679 | 2026-12-24 | `J2.12` | A conservation check is tried with a coarse time step and with material that has left the domain before it is offered for reuse. |
+| 680 | 2026-12-24 | `C2.21` | When one table prints a constant twice and the two disagree, check every pair of every table of that source: the second trap (a factor of ten in b, Table B.3) stood one table further. |
+| 681 | 2026-12-24 | `C2.21` | "Keep a third run as a test" was advice nobody had run: on the page's own data it revealed none of the three bad fits; what separated them was the pressure of the fit. |
+| 682 | 2026-12-24 | `C2.21` | The range of the data behind a fitted law is the range of the runs that were FITTED, not of all runs in the paper (Graaf 1988: feeds 1 to 5, largest CO2 share 0.80, not 1). |
+| 683 | 2026-12-24 | `C2.24` | The variable that a comparison is named after is tested by changing one variable at a time over all solutions; the pair of the headline changed two (total MEA and loading), and the error followed the other one. |
+| 684 | 2026-12-24 | `C2.24` | "At most 5 %" held for two of four totals and left out the runs in between: a bound names its range and takes the largest value of the table that it summarises. |
+| 685 | 2026-12-24 | `C2.24` | Advice to "bracket" with two values is run where the two data sets disagree; at 7 mol/dm3 both ends lay on the same side. |
+| 686 | 2026-12-24 | `C2.24` | "Free MEA, the part not bound to CO2" gives other numbers than the paper's free MEA (carbamate and protonated amine both count): define a quantity so that the reader's own arithmetic gives the page's number. |

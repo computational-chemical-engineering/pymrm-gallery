@@ -2025,6 +2025,7 @@ models:
       - A2.1
       - A3.4
       - A3.6
+      - C2.24
     note: >
       CANONICAL-SOURCE (monograph) CASE, built under the textbook-canonical-sources
       standing decision. The origin was NOT consulted and the page never pretends
@@ -5139,7 +5140,7 @@ models:
       Read in full from the page images. The initial rates and most conversions are only plotted;
       29 conversions at 275 C and one equilibrium constant are printed in Froment, De Wilde and Bischoff (2011); the paper's own data tables are in a 1963 Ghent thesis that is not on disk. The regressions are scipy;
       pymrm marches the plug-flow reactor. No pellet data (see B1.11).
-    related: [C1.1, C2.1, C2.5, C2.9, C2.10]
+    related: [C1.1, C2.1, C2.5, C2.9, C2.10, C2.21]
 
   - id: C2.24
     slug: aboudheir-co2-loaded-mea
@@ -5153,7 +5154,8 @@ models:
       shows how much depletion of MEA at the interface contributes. The page gives the size and sign of the error of the law per
       solution and what it does to a packing height.
     section: C
-    status: planned
+    status: published
+    page: pages/C2.24-aboudheir-co2-loaded-mea/
     tier: T1
     priority: P1
     structures: [S4, S10]
@@ -5178,7 +5180,8 @@ models:
       data end; the others are further off, two of them mainly at 220 °C and below. In two small sets of runs on other catalysts
       the order was different. The page also tests a calibration on two runs, in the same reactor and from another one.
     section: C
-    status: planned
+    status: published
+    page: pages/C2.21-printed-rate-laws-co2-methanol-tube/
     tier: T1
     priority: P1
     structures: [S2]
@@ -5220,7 +5223,7 @@ models:
       container: "Chemical Engineering Science 55, 5531-5543"
       doi: 10.1016/S0009-2509(00)00182-2
     data: {tier: 2, method: table, status: complete, note: "Bishnoi and Rochelle Table 4 (23 runs); Derks et al. 2006 (10.1016/j.ces.2006.07.009) Tables 3 to 9 (158 runs), read from a repository copy"}
-    related: [F3.1, F3.2, F3.3, F3.5, F3.6, A3.2]
+    related: [F3.1, F3.2, F3.3, F3.5, F3.6, A3.2, C2.24]
 
   - id: C2.26
     slug: girisuta-cellulose-levulinic-acid
@@ -7072,7 +7075,7 @@ models:
     pymrm_api: [construct_grad, construct_div, NumJac, newton, find_roots, observed_orders]
     data: {tier: 6, method: table, status: complete}
     page: pages/F3.5-co2-amine-absorption/
-    related: [F3.1, F3.2, A4.9, J4.8, C2.25]
+    related: [F3.1, F3.2, A4.9, J4.8, C2.25, C2.24]
 
   - id: F3.1
     slug: hatta-regimes
@@ -7118,7 +7121,7 @@ models:
     pymrm_api: [construct_grad, construct_div, NumJac, newton, find_roots, observed_orders]
     data: {tier: 6, method: analytical, status: complete}
     page: pages/F3.1-hatta-regimes/
-    related: [F3.2, F3.3, F3.5, B1.1, A4.9]
+    related: [F3.2, F3.3, F3.5, B1.1, A4.9, C2.24]
 
   - id: F3.2
     slug: van-krevelen-hoftijzer
@@ -8630,7 +8633,7 @@ models:
     predicts: [roots omega and constant states of Langmuir mixtures, shock and simple-wave fronts of Langmuir mixtures, the column length at which three solutes separate, finite-volume orders of convergence per wave type]
     pymrm_api: [construct_convflux_upwind, interp_cntr_to_stagg_tvd, construct_div, construct_grad, find_roots, observed_orders]
     data: {tier: 2, method: table, status: complete}
-    related: [J1.1, J1.4, J1.5, J1.12, J1.13, J1.26]
+    related: [J1.1, J1.4, J1.5, J1.12, J1.13, J1.26, J2.12]
 
   - id: J1.10
     slug: van-deemter-plate-height
@@ -8983,7 +8986,7 @@ models:
     predicts: [number density evolution, moment closure miss, how the adequacy guides track the first-moment miss]
     pymrm_api: [construct_convflux_upwind, construct_div, newton, ConvFluxTVD, observed_orders, find_roots]
     data: {tier: 6, method: analytical, status: complete}
-    related: [J2.2, J2.6, J2.7, J5.6]
+    related: [J2.2, J2.6, J2.7, J5.6, J2.12]
 
   - id: J2.2
     slug: msmpr-crystalliser
@@ -9055,7 +9058,7 @@ models:
       doi: 10.1016/0009-2509(96)88489-2
     pymrm_api: [checks.check_jacobian, checks.observed_orders, checks.find_roots]
     data: {tier: 6, method: digitised, status: complete}
-    related: [B2.5, J2.1, J2.6, J2.7, J2.10]
+    related: [B2.5, J2.1, J2.6, J2.7, J2.10, J2.12]
 
   - id: J2.5
     slug: mcgraw-quadrature-method-of-moments
@@ -9099,7 +9102,7 @@ models:
       his QMOM run starts from rounded or exact moments. The page chooses an integrator, scores both QMOM
       starts against Fig. 3, and scores two ways to obtain the Laguerre higher moments against Fig. 2, whose
       curves follow McGraw's p. 259.
-    related: [J2.1, J2.4, J2.6, J2.7]
+    related: [J2.1, J2.4, J2.6, J2.7, J2.12]
 
   - id: J2.6
     slug: smoluchowski-coagulation-kinetics
@@ -9224,7 +9227,8 @@ models:
       closed form, and compares with a pymrm balance in which nucleation is the inflow. It also measures the order of two
       printed schemes for size-dependent growth and shows on a box seed where the limiter is needed. One size coordinate only.
     section: J
-    status: planned
+    status: published
+    page: pages/J2.12-gunawan-high-resolution-size-axis/
     tier: T1
     priority: P1
     structures: [S11, S5]

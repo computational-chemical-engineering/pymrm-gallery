@@ -5,7 +5,7 @@ Growth moves crystals along a size axis, so a population balance needs a scheme 
 - **Structures:** `S11` (population balance in the crystal size), `S5` (convective face flux, upwind against limited)
 - **Reference:** R. Gunawan, I. Fusman and R. D. Braatz, AIChE J. 50(11), 2738-2749 (2004), doi `10.1002/aic.10228` (journal page = PDF page + 2737). LeVeque (2002), which the paper cites for its schemes, was not consulted.
 - **Data:** Tables 5, 8 and 9 as printed (tier 2); Figs. 3a, 7 and 15, DIGITISED model curves of the paper (tier 4), for three comparisons only; independent check values. Each file has a provenance sidecar.
-- **Status:** planned in `models.yaml` (set to published at publication)
+- **Status:** published in `models.yaml`
 - **Runtime:** see `meta.yaml` `runtime_seconds`
 
 ## Finding

@@ -5,7 +5,7 @@ The page sets the rate law that Aboudheir et al. fitted to laminar-jet absorptio
 - **Structures:** `S4` (transient diffusion with reaction), `S10` (charge balance in the same system)
 - **Reference:** A. Aboudheir, P. Tontiwachwuthikul, A. Chakma and R. Idem, Chem. Eng. Sci. 58, 5195-5210 (2003), doi `10.1016/j.ces.2003.08.014`. Properties of CO2 from the correlations reprinted by Jassim et al., Ind. Eng. Chem. Res. 46, 2823-2833 (2007), Eqs. 17 to 21. The thesis with the tabulated runs was not available.
 - **Data:** Figs. 7, 8, 10, 12, 14 and 15, DIGITISED; Tables 2 to 5 as printed; two tables of independent check values. Each file has a provenance sidecar.
-- **Status:** planned in `models.yaml` (set to published at publication)
+- **Status:** published in `models.yaml`
 - **Runtime:** see `meta.yaml` `runtime_seconds`
 
 ## Finding

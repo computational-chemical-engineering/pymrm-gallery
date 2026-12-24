@@ -5,7 +5,7 @@ Seven published rate laws of methanol synthesis are put, with their printed cons
 - **Structures:** `S2` (steady plug flow marched in the catalyst mass)
 - **Reference:** Y. Slotboom et al., Chem. Eng. J. 389, 124181 (2020), doi `10.1016/j.cej.2020.124181`, with its Supporting Information. The laws: Seidel et al. (2018) with the corrigendum of 2020, Vanden Bussche and Froment (1996), Graaf et al. (1988), Nestler et al. (2020). The notebook also reads the energies of Mignard and Pritchard (2008) and uses Table A1 of Mbatha et al. (2023). The constants of Graaf et al. (1990) and Henkel (2011) are read from Nestler et al.; those two sources were not read.
 - **Data:** Table E.10 of the Supporting Information and Table A1 of Mbatha et al. (printed, tier 2); vector, scan and eye readings of figures (tier 4) for checks and for Graaf's mixed reactor; critical constants from the NIST WebBook; independent check values. Each file has a provenance sidecar.
-- **Status:** planned in `models.yaml` (set to published at publication)
+- **Status:** published in `models.yaml`
 - **Runtime:** see `meta.yaml` `runtime_seconds`
 
 ## Finding
