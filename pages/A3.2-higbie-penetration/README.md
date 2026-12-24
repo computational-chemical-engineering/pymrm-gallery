@@ -1,14 +1,25 @@
 # A3.2: Higbie penetration theory
 
-A liquid surface is exposed to a gas for a definite length of time, absorbs by
-unsteady diffusion the whole while, and is then swept away. Nothing reaches a
-steady state and no film thickness appears anywhere, so the coefficient is
-`k_L = 2 sqrt(D / pi t_exp)` and `k_L ~ D^(1/2)` against film theory's `k_L ~ D`.
+Penetration theory (Higbie) replaces the steady film of film theory by liquid that
+is exposed to the gas for a fixed contact time `t_exp`, absorbs by unsteady
+diffusion and is then replaced, so that `k_L = 2 sqrt(D_AB / pi t_exp)` goes as the
+square root of the diffusivity where film theory has the diffusivity itself. **For a
+smooth laminar falling film the formula gives the total uptake to within 1 % of the
+full film equation as long as the solute has penetrated no further than
+0.475 <!-- claim: pen_depth_over_delta_at_1pct --> of the film thickness
+(`Lambda = D_AB L / (v_max delta^2)` up to 0.0564 <!-- claim: lambda_star_1pct -->).**
+The contact time is not fitted: it is `L/v_max` for a wetted wall and the bubble
+diameter over its rise velocity for a rising bubble, and for the one measured bubble
+coefficient on this page (Hammerton and Garner, quoted by BSL) the formula deviates
+from it by -12.0 % <!-- claim: higbie_kL_vs_hg_measured_rel -->. The page does not test the
+square-root dependence, because that needs coefficients at several diffusivities,
+and it reads the model from Bird, Stewart and Lightfoot and from Froment, not from
+Higbie's 1935 paper.
 
 ## Where the model comes from
 
 R. Higbie, *Trans. AIChE* **31**, 365-389 (1935) is the origin. It is pre-DOI,
-it is not on disk, and **it was not consulted**. Everything here is read from
+it is not among the sources read, and **it was not consulted**. Everything here is read from
 **Bird, Stewart & Lightfoot, *Transport Phenomena*, 2nd edn (Wiley, 2002),
 section 18.5** (book pp. 558-561), which derives the result, names the
 "penetration model", attributes it to Higbie in the same paragraph and prints the
@@ -18,12 +29,12 @@ page is BSL's, and every digit was read on 300 dpi renders at the scan's native
 resolution; its ABBYY text layer destroys equations and was used only to find
 pages.
 
-That one sentence and that footnote are **all** BSL prints about the 1935 paper,
-so nothing on the page is attributed to it beyond what BSL prints and, where the
-Froment cross-check is described, what Froment prints about it (his "Higbie's
-uniform age"). The two geometries the contact time is read off, the falling film
-(`t_exp = L/v_max`) and the rising bubble (`t_exp = D/v_t`), are BSL's section
-18.5 and BSL's Example 18.5-1; the page does not claim they are Higbie's.
+BSL cites the 1935 paper for the approach (p. 560), for the bubble estimate with
+`t_exp = D/v_t` (p. 561, note 5), for the Sherwood range of a clean spherical
+bubble (Eq. 22.3-46, p. 687) and for "hypothetical surface residence times"
+(p. 640). This page says of the paper only what BSL and Froment print (Froment: his
+"Higbie's uniform age"). The falling film contact time `t_exp = L/v_max` is BSL's
+section 18.5.
 
 **Froment, De Wilde & Bischoff, 3rd edn (Wiley, 2011), section 6.4** is a
 cross-check only: an independent statement of the same constant, the closed-form
@@ -59,48 +70,115 @@ and Crank-Nicolson at equal cost, and locates the 1 % threshold with
 - **A printed defect in the pinned source.** Problem 18A.7(a) says "Use
   Eq. 18.5-20" and prints Eq. 18.5-19's answer. The two differ by exactly
   sqrt(3). Reported, not repaired.
-- **The one empirical test on disk.** For the same bubble the penetration
+- **One measured coefficient to set it against.** For the same bubble the penetration
   prediction carries no adjustable constant, `t_exp = D/v_t`, and comes out
   **-12.0 % <!-- claim: higbie_kL_vs_hg_measured_rel -->** from Hammerton &
   Garner's measured `k_c`. Creeping flow would be
   -49.2 % <!-- claim: creeping_kL_vs_hg_measured_rel --> from it.
-- **The three-way comparison, taken.** Froment's Table 6.4.2.1 is the only place
-  in either book with film, surface renewal and penetration side by side. Its
-  surface-renewal column rounds correctly everywhere; its film column is high by
+- **The three-way comparison, taken.** Froment's Table 6.4.2.1 puts film, surface
+  renewal and penetration side by side. Its surface-renewal column rounds correctly everywhere; its film column is high by
   one unit in the last printed place at 2 <!-- claim: froment_t6421_film_cells_off_rounding -->
   of six; **its penetration column disagrees with the formula printed at its own
   head at all 6 <!-- claim: froment_t6421_penetration_cells_off_rounding -->**,
-  and two cells are impossible on the printed digits alone (0.94 where an
-  enhancement factor cannot be below 1, and 10.39 above the same row's
-  surface-renewal 10.05).
-- **The penetration approximation, decomposed.** BSL justifies Eq. 18.5-11 with
-  two arguments as though they were one. Solving Eq. 18.5-7, which BSL sets up
-  and then declines to solve, shows they are worth a factor
-  4810 <!-- claim: profile_over_wall_effect_at_lambda_0p1 --> apart: at
-  Lambda = 0.1 the velocity profile costs
-  1.92 % <!-- claim: profile_effect_at_lambda_0p1 --> and the finite film
-  4.0e-6 <!-- claim: wall_effect_series_at_lambda_0p1 -->, from the exact
-  series and confirmed by the solver refined to 4800 cells
-  (4.0e-6 <!-- claim: wall_effect_solver_refined_at_lambda_0p1 -->). The 1 %
-  threshold is Lambda* = 0.0564 <!-- claim: lambda_star_1pct -->, the
-  penetration depth at which it is reached is 0.475 <!-- claim: pen_depth_over_delta_at_1pct -->
-  of delta.
+  and one cell is impossible as printed (0.94, where an enhancement factor cannot
+  be below 1); a second, 10.39 at gamma = 10, lies above the surface-renewal
+  10.05, while the closed forms put penetration between film and renewal at every
+  gamma.
+- **The penetration approximation, decomposed.** BSL gives two reasons for
+  Eq. 18.5-11 (the solute has the impression that the film moves at `v_max`, and it
+  does not sense the wall) and does not say how much each is worth. Solving
+  Eq. 18.5-7, which BSL sets up and then declines to solve, at Lambda = 0.1: the
+  finite film costs 4.0e-6 <!-- claim: wall_effect_series_at_lambda_0p1 --> **if the
+  liquid moves at `v_max` everywhere** (exact series; the solver refined to 4800
+  cells gives 4.0e-6 <!-- claim: wall_effect_solver_refined_at_lambda_0p1 -->),
+  while the parabolic velocity profile, with the wall in place, costs
+  1.92 % <!-- claim: profile_effect_at_lambda_0p1 -->. The factor
+  4810 <!-- claim: profile_over_wall_effect_at_lambda_0p1 --> is that ratio, for
+  this order of switching; it is not the effect of the wall on the real film, which
+  the page does not compute. The total uptake of Eq. 18.5-18 is within 1 % of the
+  full equation for Lambda up to 0.0564 <!-- claim: lambda_star_1pct -->, a
+  penetration depth at the outlet that reaches 0.475 <!-- claim: pen_depth_over_delta_at_1pct -->
+  of delta; the local flux of Eq. 18.5-17 reaches 1 % already at
+  Lambda = 0.0194 <!-- claim: lambda_star_flux_1pct -->, penetration depth
+  0.278 <!-- claim: pen_depth_over_delta_at_flux_1pct --> of delta.
+- **An estimate of the film thickness of Problem 18A.4.** The problem prints none.
+  BSL Eq. 2.2-22 for a smooth film on a vertical wall, with the viscosity of water
+  at 20 C (Table 1.1-2), gives about 233 <!-- claim: film_delta_estimate_um -->
+  um, so Lambda is about 0.0114 <!-- claim: film_lambda_estimate --> and the
+  full equation lowers the absorption rate by about
+  0.19 % <!-- claim: film_correction_estimate -->. That is an estimate, not a
+  prediction for that column: at the Reynolds number of such a film BSL reports
+  pronounced rippling.
 
 ## What it does not do
 
-It does **not** test the sqrt(D) exponent. One measured coefficient at one
-diffusivity cannot resolve an exponent, and the page carries the search behind
-that statement rather than asserting it. The exponent question stands where
-[`A3.3`](../A3.3-danckwerts-surface-renewal/) left it: film theory and surface
-renewal each fit a single datum exactly, one free constant each, zero residual
-each. What is new is that on this datum penetration theory has no free constant at
-all, so it is the only one of the three that can be wrong, and it is, by 12 %.
+It does **not** test the sqrt(D) exponent: one measured coefficient at one
+diffusivity cannot. BSL (p. 708) states that it was confirmed experimentally in
+several gas-liquid systems, and Calderbank and Moo-Young
+([`A3.6`](../A3.6-calderbank-moo-young/)) report it for bubbles above 2.5 mm. What is new here is that on this datum penetration theory, with BSL's contact
+time `D/v_t` for a sphere, has no free constant. It deviates from the
+measurement by -12.0 % <!-- claim: higbie_kL_vs_hg_measured_rel -->. BSL calls that contact time
+a rough approximation, and the cause of the 12 % is not established here. Film theory
+and surface renewal each fit this single datum exactly with one free constant
+([`A3.3`](../A3.3-danckwerts-surface-renewal/)).
 
 The measurement is quoted from BSL, not consulted; BSL prints no error bar for
-it and none is invented. The film thickness of Problem 18A.4's column is not
-printed and is not inferred.
+it and none is invented.
 
 ## Corrections
+
+- 2026-12-24: said of the sqrt(D) exponent "Nothing on disk tests it for this case"
+  and that "nothing on disk settles it". This page's own coefficient, at one
+  diffusivity, does not test it, but BSL (p. 708) states that the square-root
+  dependence has been confirmed experimentally for the liquid phase in several
+  gas-liquid systems, and Calderbank and Moo-Young (`A3.6`, p. 41) report the 1/2
+  power for bubbles above 2.5 mm and the 2/3 power for small rigid-sphere bubbles.
+- 2026-12-24: said "That one sentence and that footnote are all BSL prints about the
+  1935 paper". BSL cites Higbie's paper also for the bubble estimate with
+  `t_exp = D/v_t` (p. 561, note 5), for the Sherwood range of a clean spherical
+  bubble (Eq. 22.3-46, p. 687) and for hypothetical surface residence times
+  (p. 640).
+- 2026-12-24: listed "Four exponents, then, in one chapter", with 1/3 for a
+  surfactant-skinned bubble, as BSL prints on p. 561. The solid-sphere equation BSL
+  refers to (Eq. 22.3-21) gives the 2/3 power of the diffusivity at large Sc (1/3 is
+  the power of Sc), as do BSL section 18.6 and Calderbank and Moo-Young. The
+  exponents are 1 (film of fixed thickness), 1/2 (mobile interface) and 2/3 (rigid
+  interface).
+- 2026-12-24: called the exact wall series one "that the books do not print". BSL
+  prints it for the heating of a finite slab (Eq. 12.1-31, p. 377), and the page's
+  series is that one integrated over the film.
+- 2026-12-24: said "the penetration formula is within 1 % of the full equation
+  whenever the penetration depth stays below" a threshold. That holds for the total
+  uptake of Eq. 18.5-18; the local flux of Eq. 18.5-17 reaches 1 % already at
+  Lambda = 0.0194 <!-- claim: lambda_star_flux_1pct -->.
+- 2026-12-24: said "they are worth a factor" 4810 apart, as though that were the
+  weight of the wall in the real film. The ratio compares the wall effect with the
+  liquid at `v_max` everywhere with the profile effect, for that order of switching;
+  the wall effect of the real film is not computed on this page.
+- 2026-12-24: said "BSL justifies Eq. 18.5-11 with two arguments as though they were
+  one". BSL gives two reasons and does not say how much each is worth.
+- 2026-12-24: said "The film thickness of Problem 18A.4's column is not printed and
+  is not inferred". BSL Eq. 2.2-22 and the viscosity of water at 20 C (Table 1.1-2)
+  give a smooth-film estimate of 233 <!-- claim: film_delta_estimate_um --> um, with
+  a lowering of the absorption rate of
+  0.19 % <!-- claim: film_correction_estimate -->; it is an estimate, because BSL
+  reports rippling at the Reynolds number of such a film.
+- 2026-12-24: said "Those two numbers are the whole of the practical difference
+  between the three models on this axis" (gamma = 1). Over gamma from 10^-3 to 10^3 the
+  largest gaps are 6.3 % <!-- claim: froment_max_gap_penetration_vs_film --> (penetration
+  against film) and 8.8 % <!-- claim: froment_max_gap_renewal_vs_film --> (renewal
+  against film), and Froment names one exception to his conclusion: reversible
+  reactions whose product diffuses more slowly than the reactant, where film and
+  surface renewal can differ by a factor of 2.
+- 2026-12-24: said "two cells are impossible on the printed digits alone". Only 0.94
+  is, since an enhancement factor cannot be below 1. The cell 10.39 at gamma = 10
+  lies above the surface-renewal cell of its row, against the order the closed forms
+  give at every gamma, which the table does not print.
+- 2026-12-24: said "so it is the only one of the three that can be wrong, and it is,
+  by 12 %". The comparison tests the contact-time rule `D/v_t`, which BSL calls a
+  rough approximation, the bubble shape and the measurement together, and the
+  measured coefficient lies above the upper end of BSL's range for a clean spherical
+  bubble (Eq. 22.3-46); the cause of the gap is not established.
 
 - 2026-10-31: said the solver "cannot see the wall effect at all", because at its
   settings its discretisation error was of the same size (its estimate 1.04e-5

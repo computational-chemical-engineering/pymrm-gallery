@@ -2,7 +2,7 @@
   "page": "A3.2",
   "format": 2,
   "env": {
-    "pymrm": "3.3.0",
+    "pymrm": "3.4.1",
     "numpy": "2.5.4",
     "scipy": "1.18.1",
     "openblas_coretype": "Haswell",
@@ -157,6 +157,10 @@
       "value": 1.1363851125600801,
       "rtol": 0.05
     },
+    "froment_closed_forms_order_violations": {
+      "kind": "exact",
+      "value": 0
+    },
     "froment_t6421_film_worst_rel": {
       "kind": "value",
       "value": 0.009786991253343813,
@@ -283,6 +287,16 @@
       "value": 104.56490559311095,
       "rtol": 0.001
     },
+    "lambda_star_flux_1pct": {
+      "kind": "value",
+      "value": 0.01935203424564292,
+      "rtol": 0.001
+    },
+    "pen_depth_over_delta_at_flux_1pct": {
+      "kind": "value",
+      "value": 0.27822317837047955,
+      "rtol": 0.001
+    },
     "wall_ladder_grid_order": {
       "kind": "bound",
       "value": 1.9999298675773423,
@@ -324,6 +338,21 @@
       "max": 0.0001,
       "basis": "chosen",
       "note": "r_full at Lambda* on 2400 cells and 1600/3200 steps"
+    },
+    "film_delta_estimate_um": {
+      "kind": "value",
+      "value": 233.12501914957943,
+      "rtol": 0.001
+    },
+    "film_lambda_estimate": {
+      "kind": "value",
+      "value": 0.011351979609117942,
+      "rtol": 0.001
+    },
+    "film_correction_estimate": {
+      "kind": "value",
+      "value": 0.0019129759321973028,
+      "rtol": 0.01
     },
     "pen_profile_vs_eq18516_max_abs": {
       "kind": "value",
@@ -500,6 +529,16 @@
       "kind": "value",
       "value": 0.050018470162895845,
       "rtol": 0.05
+    },
+    "froment_max_gap_penetration_vs_film": {
+      "kind": "value",
+      "value": 0.06278097910239211,
+      "rtol": 0.001
+    },
+    "froment_max_gap_renewal_vs_film": {
+      "kind": "value",
+      "value": 0.08806050814369937,
+      "rtol": 0.001
     }
   },
   "quoted": {},
@@ -640,6 +679,19 @@
     "froment_eq6428_closed_vs_quadrature_worst": [
       "erf(1 gamma) for erf(2 gamma/sqrt(pi)) in Froment Eq. 6.4.2-8"
     ],
+    "froment_max_gap_penetration_vs_film": [
+      "erf(1 gamma) for erf(2 gamma/sqrt(pi)) in Froment Eq. 6.4.2-8",
+      "gamma window cut to 1e-3 to 0.5 (the largest gaps lie beyond it)",
+      "film enhancement taken as its large-gamma limit gamma at all gamma"
+    ],
+    "froment_closed_forms_order_violations": [
+      "erf(1 gamma) for erf(2 gamma/sqrt(pi)) in Froment Eq. 6.4.2-8",
+      "gamma^2 halved in the surface-renewal closed form"
+    ],
+    "froment_max_gap_renewal_vs_film": [
+      "gamma window cut to 1e-3 to 0.5 (the largest gaps lie beyond it)",
+      "film enhancement taken as its large-gamma limit gamma at all gamma"
+    ],
     "froment_t6421_pen_bracket_violations": [
       "printed penetration column tested against a bracket widened by 0.1",
       "the gamma = 0.01 and 10 penetration cells transcribed as 1.00 and 10.04"
@@ -752,6 +804,30 @@
     ],
     "lambda_star_roots_in_range": [
       "root search confined to [1e-3, 0.02]"
+    ],
+    "lambda_star_flux_1pct": [
+      "velocity profile flattened to plug flow inside the full model",
+      "local-flux threshold read off the 12-point sweep by interpolation",
+      "local-flux threshold read off a 5-point sweep by interpolation"
+    ],
+    "pen_depth_over_delta_at_flux_1pct": [
+      "velocity profile flattened to plug flow inside the full model",
+      "local-flux threshold read off the 12-point sweep by interpolation",
+      "local-flux threshold read off a 5-point sweep by interpolation"
+    ],
+    "film_delta_estimate_um": [
+      "viscosity of water read from the 40 C row of BSL Table 1.1-2 (0.006581 cm2/s)",
+      "the factor 3 left out of BSL Eq. 2.2-22"
+    ],
+    "film_lambda_estimate": [
+      "viscosity of water read from the 40 C row of BSL Table 1.1-2 (0.006581 cm2/s)",
+      "the factor 3 left out of BSL Eq. 2.2-22",
+      "v_max taken equal to the average velocity in Lambda"
+    ],
+    "film_correction_estimate": [
+      "viscosity of water read from the 40 C row of BSL Table 1.1-2 (0.006581 cm2/s)",
+      "the factor 3 left out of BSL Eq. 2.2-22",
+      "v_max taken equal to the average velocity in Lambda"
     ],
     "wall_effect_series_at_lambda_0p1": [
       "wall series truncated after 2 terms"

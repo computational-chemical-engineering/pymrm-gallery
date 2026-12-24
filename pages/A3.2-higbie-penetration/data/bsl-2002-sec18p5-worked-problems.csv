@@ -17,7 +17,7 @@
 #   input          = printed in the problem statement or read off its figure
 #   printed_answer = the value BSL prints under "Answer(s):"
 #   measurement    = an experimental value BSL quotes from another paper
-#   constant       = a physical constant taken from BSL's own Table E.1
+#   constant       = a physical constant taken from BSL's own Table E.1 or Table 1.1-2
 id,problem,quantity,value,unit,book_page,role,note
 film_R,18A.4,inside radius of the wetted-wall column,1.4,cm,569,input,"printed as R = 1.4 cm on Fig. 18A.4"
 film_L,18A.4,wetted length of the column,13,cm,569,input,"printed as L = 13 cm on Fig. 18A.4"
@@ -36,3 +36,4 @@ bub_kc_measured,18A.7,surface-averaged mass-transfer coefficient measured by Ham
 bub_Na_printed_a,18A.7,molar absorption flux from part (a),1.17e-6,g-mol/(cm2 s),570,printed_answer,"""Answers: (a) 1.17 x 10^-6 g-mol/cm^2 s"""
 bub_Na_printed_b,18A.7,molar absorption flux from part (b),1.33e-6,g-mol/(cm2 s),570,printed_answer,"""(b) 1.33 x 10^-6 g-mol/cm^2 s"""
 M_Cl2,18A.4,molecular weight of Cl2,70.905,g/g-mol,864,constant,"BSL Table E.1, ""Lennard-Jones (6-12) Potential Parameters and Critical Properties"", row Cl2, column ""Molecular Weight M"""
+nu_water_20C,18A.4,kinematic viscosity of liquid water at 20 C,0.010037,cm2/s,14,constant,"BSL Table 1.1-2 (viscosity of water and air at 1 atm), row 20 C, column ""Kinematic viscosity nu (cm2/s)"""

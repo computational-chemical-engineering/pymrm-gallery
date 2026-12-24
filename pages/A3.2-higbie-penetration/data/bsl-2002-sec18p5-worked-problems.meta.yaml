@@ -54,18 +54,20 @@ conditions:
     Trans. AIChE 31, 365-389 (1935) in footnote 5, which is that citation plus a
     biographical note crediting him with having "provided the basis for the
     'penetration model' of mass transfer".
-    That one sentence and that footnote are ALL the book prints about the
-    1935 paper: it does not say what Higbie's own argument was, which geometries
-    he treated, or what he compared his result against. The falling film is BSL's
-    section 18.5 and the rising bubble is BSL's Example 18.5-1; neither is
-    attributed to Higbie here. The section itself contains NO numbers. Every
-    number in this CSV comes from the two problems that apply it, 18A.4 and
-    18A.7, plus one molecular weight from Table E.1.
+    BSL cites the 1935 paper for the approach (p. 560), for the bubble estimate
+    with t_exp = D/v_t (p. 561, note 5), for the Sherwood range of a clean
+    spherical bubble (Eq. 22.3-46, p. 687) and for "hypothetical surface
+    residence times" (p. 640). The falling film is BSL's section 18.5 and the
+    rising bubble is BSL's Example 18.5-1. The section itself contains NO
+    numbers. Every number in this CSV comes from the two problems that apply it,
+    18A.4 and 18A.7, plus one molecular weight from Table E.1 and the kinematic
+    viscosity of water at 20 C from Table 1.1-2 (book p. 14), which the film
+    thickness estimate of Problem 18A.4 uses.
   the_only_measurement: >
     `bub_kc_measured` is the only MEASURED quantity anywhere in this file: the
     surface-averaged k_c of 117 cm/hr that D. Hammerton and F. H. Garner,
     Trans. Inst. Chem. Engrs. (London), 32, S18-S24 (1954), obtained for CO2
-    bubbles rising through purified water. THAT PAPER IS NOT ON DISK AND WAS NOT
+    bubbles rising through purified water. THAT PAPER IS NOT AMONG THE SOURCES READ AND WAS NOT
     CONSULTED; the value is recorded exactly as BSL quotes it, with no error bar,
     no bubble-size distribution and no statement of how many bubbles it averages
     over, because BSL prints none of those. Section 18.5 says of Eq. 18.5-19

@@ -16,8 +16,8 @@
 
 # %% [markdown]
 # ---
-# title: "Higbie's penetration model: what a fixed contact time predicts, and the one measurement on disk that can test it"
-# description: "Replace the steady film by a surface element exposed for a fixed time and k_L becomes 2 sqrt(D / pi t_exp), with the contact time supplied by the hydrodynamics, not fitted. Read from Bird, Stewart & Lightfoot section 18.5; cross-checked against Froment, De Wilde & Bischoff section 6.4; and set against Whitman's film and Danckwerts' surface renewal on the one printed table that carries all three."
+# title: "Higbie's penetration model: what a fixed contact time predicts, and one measured bubble coefficient to set it against"
+# description: "Replace the steady film by a surface element exposed for a fixed time and k_L becomes 2 sqrt(D / pi t_exp), with the contact time supplied by the hydrodynamics, not fitted. Read from Bird, Stewart & Lightfoot section 18.5; cross-checked against Froment, De Wilde & Bischoff section 6.4; and set against Whitman's film and Danckwerts' surface renewal on a printed table that carries all three."
 # categories: [sec:A, struct:S4, tier:T0, data:tier6, phase:gas-liquid]
 # date: 2026-08-09
 # ---
@@ -27,22 +27,28 @@
 # **Catalog ID:** `A3.2` · **Structures:** `S4` (1-D transient diffusion,
 # marched in the flow direction) · **Tier:** T0
 #
-# A liquid surface is exposed to a gas for a definite length of time, absorbs by
-# unsteady diffusion the whole while, and is then swept away and replaced. Nothing
-# reaches a steady state; there is no film thickness anywhere in the argument. The
-# mass-transfer coefficient that comes out is
-#
-# $$k_L = 2\sqrt{\frac{\mathscr{D}_{AB}}{\pi\,t_{\rm exp}}},$$
-#
-# so $k_L \propto \mathscr{D}^{1/2}$ where film theory gives $k_L \propto \mathscr{D}$.
+# Penetration theory (Higbie) replaces the steady film of film theory by liquid that
+# is exposed to the gas for a fixed contact time $t_{\rm exp}$, absorbs by unsteady
+# diffusion and is then replaced, so that
+# $k_L = 2\sqrt{\mathscr{D}_{AB}/\pi t_{\rm exp}}$ goes as the square root of the
+# diffusivity where film theory has the diffusivity itself. **For a smooth laminar
+# falling film the formula gives the total uptake to within 1 % of the full film
+# equation as long as the solute has penetrated no further than 0.475 of the film thickness
+# ($\Lambda = \mathscr{D}_{AB}L/(v_{\max}\delta^{2})$ up to 0.0564).** The contact
+# time is not fitted: it is $L/v_{\max}$ for a wetted wall and the bubble diameter
+# over its rise velocity for a rising bubble, and for the one measured bubble
+# coefficient on this page (Hammerton and Garner, quoted by BSL) the formula deviates
+# from it by -12.0 %. The page does not test the square-root dependence, because that needs
+# coefficients at several diffusivities, and it reads the model from Bird, Stewart and
+# Lightfoot and from Froment, not from Higbie's 1935 paper.
 #
 # **Where this page reads the model from, and where it does not.** R. Higbie,
-# *Trans. AIChE* **31**, 365-389 (1935) is the origin. It is pre-DOI, it is not on
-# disk, and **it was not consulted**. Everything below is read from
+# *Trans. AIChE* **31**, 365-389 (1935) is the origin. It is pre-DOI, it is not among
+# the sources read, and **it was not consulted**. Everything below is read from
 # **Bird, Stewart & Lightfoot, *Transport Phenomena*, 2nd edn (Wiley, 2002),
 # section 18.5** (book pp. 558-561), which derives the result, names it the
 # "penetration model", attributes it to Higbie in the same paragraph, and prints
-# the full citation with a biographical footnote. A second book on disk,
+# the full citation with a biographical footnote. A second book among the sources read,
 # **Froment, De Wilde & Bischoff, *Chemical Reactor Analysis and Design*, 3rd edn
 # (Wiley, 2011), section 6.4**, is used as a **cross-check only**: it treats
 # Higbie's picture as the uniform-surface-age special case of surface renewal and
@@ -55,7 +61,7 @@
 # cannot separate the three pictures from their own sources. This page takes the
 # comparison, with two things the others do not have: **one measured
 # mass-transfer coefficient** (Hammerton & Garner's 117 cm/hr for CO2 bubbles,
-# quoted in BSL's Problem 18A.7) and **one printed table carrying all three models
+# quoted in BSL's Problem 18A.7) and **a printed table carrying all three models
 # side by side** (Froment's Table 6.4.2.1). What those two can and cannot settle is
 # the subject of *Results*.
 
@@ -89,7 +95,7 @@ import pandas as pd
 import matplotlib.pyplot as plt
 from IPython.display import Markdown, display
 from scipy.integrate import quad
-from scipy.optimize import brentq
+from scipy.optimize import brentq, minimize_scalar
 from scipy.special import erf, erfc
 from pymrm.checks import find_roots, observed_orders
 from gallery_utils import load_data, load_meta, cite_data, Claims
@@ -127,18 +133,17 @@ def rel(a, b):
 # established at all**: the solute penetrates a short distance into a surface that
 # is moving past, and then that piece of surface is gone.
 #
-# **Whose argument that is, exactly.** All BSL prints about the 1935 paper is one
-# sentence, "This approach for studying gas absorption was apparently first
-# proposed by Higbie", plus footnote 5, which is the citation and a biographical
-# note that also credits him with having "provided the basis for the 'penetration
-# model' of mass transfer". It does not say what Higbie's own argument was, which
-# geometries he treated, or what he compared his result against. The origin was not
-# consulted here, so **nothing on this page is attributed to the 1935 paper beyond
-# what BSL prints about it and, where Froment's cross-check is described, what
-# Froment prints about it**: his "Higbie's uniform age $\bar t$", printed
-# immediately above his Eq. 6.4.1-10, and his opening of section 6.4. Every
-# problem, example and contact time below is BSL's or Froment's, and is named as
-# such.
+# **Whose argument that is, exactly.** BSL writes "This approach for studying gas
+# absorption was apparently first proposed by Higbie" (p. 560), with a footnote that
+# credits him with having "provided the basis for the 'penetration model' of mass
+# transfer". It cites the 1935 paper again for the bubble estimate with
+# $t_{\rm exp}=D/v_t$ (p. 561, note 5) and for the range of the Sherwood number of a
+# clean spherical bubble (Eq. 22.3-46, p. 687), and it says of Higbie and Danckwerts
+# that they introduced "hypothetical surface residence times" (p. 640). The 1935 paper
+# was not consulted, so **this page says of it only what BSL and Froment print**;
+# of Froment that is his "Higbie's uniform age $\bar t$", printed immediately above
+# his Eq. 6.4.1-10, and his opening of section 6.4. Every problem, example and
+# contact time below is BSL's or Froment's, and is named as such.
 #
 # That changes what has to be solved. The film gives an ordinary differential
 # equation in one steady coordinate; penetration gives the transient diffusion
@@ -163,7 +168,7 @@ def rel(a, b):
 # their conclusions are referred to as theirs.
 #
 # **A source that does not qualify.** Levenspiel's *Chemical Reaction Engineering*
-# (3rd edn, 1999) is on disk and mentions Higbie ("Alternatives to the film theory
+# (3rd edn, 1999) is among the sources read and mentions Higbie ("Alternatives to the film theory
 # are also in use. These models [Higbie (1935); Danckwerts (1950, 1955)] view that
 # the liquid at the interface is continually washed ..."), with the reference in the
 # chapter list. Named and attributed, but neither derived nor tested. It is not used
@@ -246,21 +251,22 @@ def rel(a, b):
 #
 # $$(N_A)_{\rm avg} = \sqrt{\frac{4\mathscr{D}_{AB}v_t}{3\pi D}}\;c_{A0},$$
 #
-# attributed to Levich, lower than Eq. 18.5-19 by exactly $\sqrt3$. BSL also records
-# that a surfactant skin, by killing the internal circulation, drops the exponent to
-# $\mathscr{D}^{1/3}$ "as for a solid sphere", and section 18.6 (a solid dissolving
-# into a falling film, where the velocity gradient at the interface is finite rather
-# than zero) gives $\mathscr{D}^{2/3}$. **Four exponents, then, in one chapter:**
-# $\mathscr{D}^{1}$ (film), $\mathscr{D}^{1/2}$ (penetration, mobile interface),
-# $\mathscr{D}^{2/3}$ (linear velocity gradient) and $\mathscr{D}^{1/3}$ (rigid
-# sphere).
+# attributed to Levich, lower than Eq. 18.5-19 by exactly $\sqrt3$. BSL adds that a
+# surfactant skin prevents the internal circulation, after which the rate follows the
+# law of a solid sphere. It prints "the $\frac13$ power of the diffusivity" there, but
+# the solid-sphere equation it refers to (Eq. 22.3-21,
+# ${\rm Sh}_m = 2+0.60\,{\rm Re}^{1/2}{\rm Sc}^{1/3}$) gives $k\propto\mathscr{D}^{2/3}$
+# at large Sc; 1/3 is the power of Sc. Section 18.6 (a solid dissolving into a falling
+# film, where the velocity gradient at the interface is finite rather than zero) gives
+# the same $\mathscr{D}^{2/3}$. So the exponent is 1 for a film of fixed thickness,
+# 1/2 at a mobile interface and 2/3 at a rigid one.
 #
 # **The cross-check.** Froment, De Wilde & Bischoff section 6.4 arrives at the same
 # constant from the other direction. Treating Higbie's uniform surface age $\bar t$
 # as a special case of the surface-age distribution, their Eq. 6.4.1-10 is followed
 # by: "since, for purely physical absorption, $N_A = 2C_{Ai}\sqrt{D_A/\pi\bar t}$,
 # but also $N_A = k_L C_{Ai}$." That is BSL's coefficient, from a different book,
-# a different derivation and a different starting point. They also print, as their
+# stated independently and from a different starting point. They also print, as their
 # Eq. 6.4.2-8, the enhancement factor Higbie's uniform age gives for a
 # pseudo-first-order reaction,
 #
@@ -276,8 +282,9 @@ def rel(a, b):
 # ## Parameters and assumptions
 #
 # **Nothing on this page uses a transport property that is not printed in a source
-# on disk.** The two worked problems supply their own diffusivities, solubilities
-# and velocities; the one molecular weight needed comes from BSL's own Table E.1.
+# read.** The two worked problems supply their own diffusivities, solubilities
+# and velocities; the one molecular weight needed comes from BSL's own Table E.1, and the
+# viscosity of water used for the film thickness estimate from its Table 1.1-2.
 #
 # - **`18A.4`, chlorine into a falling water film.** $R=1.4$ cm and $L=13$ cm are
 #   text labels on Fig. 18A.4 (nothing is traced or digitised); $\langle v\rangle
@@ -299,13 +306,14 @@ def rel(a, b):
 # - **`18A.7`, CO$_2$ from a rising bubble.** $D=0.5$ cm, $v_t=22$ cm/s,
 #   $\mathscr{D}_{AB}=1.46\times10^{-5}$ cm$^2$/s and $c_{A0}=0.041$ g-mol/liter at
 #   18 C, 1 atm, all printed; and Hammerton & Garner's measured surface-averaged
-#   $k_c=117$ cm/hr, quoted by BSL from a paper that is **not on disk and was not
+#   $k_c=117$ cm/hr, quoted by BSL from a paper that is **not among the sources read and was not
 #   consulted**.
-# - **$\delta$ is never invented.** Problem 18A.4 prints no film thickness, no
-#   viscosity and no flow rate, so the finite-thickness correction is reported as a
+# - **$\delta$ is estimated, not printed.** Problem 18A.4 prints no film thickness,
+#   no viscosity and no flow rate. The finite-thickness correction is reported as a
 #   threshold in the dimensionless group $\Lambda = \mathscr{D}_{AB}L/(v_{\max}
-#   \delta^{2})$ and as the $\delta$ at which that correction reaches 1 %, rather
-#   than as a number for that column.
+#   \delta^{2})$ and as the $\delta$ at which that correction reaches 1 %, and then
+#   as an estimate: BSL Eq. 2.2-22 for a smooth film on a vertical wall, with the
+#   viscosity of water at 20 C from BSL Table 1.1-2 (*Results 7*).
 # - **Nothing on this page is stochastic.**
 
 # %% [markdown]
@@ -318,7 +326,7 @@ def rel(a, b):
 # 1. `bsl-2002-sec18p5-worked-problems.csv`: the inputs and printed answers of
 #    Problems 18A.4 and 18A.7, plus the molecular weight of Cl$_2$ from BSL's
 #    Table E.1. One row, `bub_kc_measured`, is a **measurement**: Hammerton &
-#    Garner's 117 cm/hr, quoted by BSL. That paper is not on disk and was not
+#    Garner's 117 cm/hr, quoted by BSL. That paper is not among the sources read and was not
 #    consulted; BSL prints no error bar for it and none is invented.
 # 2. `bsl-2002-penetration-vs-film-tables.csv`: BSL's Table 20.1-1 (Arnold's
 #    $\varphi$ and $\psi$) and Table 22.8-2, headed *Comparison of Film and
@@ -328,7 +336,7 @@ def rel(a, b):
 #    $\psi$ appear here only because Eq. 22.8-41 needs them.
 # 3. `froment-2011-table6p4p2-1-three-models.csv`: Froment's Table 6.4.2.1,
 #    film, surface renewal and penetration enhancement factors at six $\gamma$.
-#    Froment prints it "After Beek [1968]"; **Beek 1968 is not on disk and was not
+#    Froment prints it "After Beek [1968]"; **Beek 1968 is not among the sources read and was not
 #    consulted**, so every statement made about these numbers is a statement about
 #    Froment's printing.
 #
@@ -370,9 +378,9 @@ display(fro)
 #   0.2 %-level statement, and 18A.4's residual is *at* that level, not under it.
 # - Section 18.5 itself carries **no numerical result**. The only figures printed
 #   anywhere in it are the "0.3 to 0.5 cm" bubble-diameter range over which BSL
-#   says Eq. 18.5-19 was approximately confirmed, and the $\mathscr{D}^{1/3}$
-#   exponent of a surfactant-skinned bubble, which book p. 561 contrasts with the
-#   $\mathscr{D}^{1/2}$ of Eq. 18.5-19. (The $\mathscr{D}^{2/3}$ belongs to
+#   says Eq. 18.5-19 was approximately confirmed, and the "$\frac13$ power
+#   of the diffusivity" of a surfactant-skinned bubble (its own Eq. 22.3-21 gives
+#   $\frac23$, see above). (The $\mathscr{D}^{2/3}$ belongs to
 #   **section 18.6**, not to 18.5: book p. 563 is where BSL writes "in §18.5,
 #   $W_A\propto(\mathscr{D}_{AB}L)^{1/2}$, whereas in this section
 #   $W_A\propto(\mathscr{D}_{AB}L)^{2/3}$".) Everything else is derivation and
@@ -669,7 +677,7 @@ printed {Na_b:.2e}: part (b) reproduces and pins the units of the measurement.
 """))
 
 # %% [markdown]
-# ### 3. The only empirical test on disk, and how big it is
+# ### 3. The one measured coefficient, and how big the gap is
 #
 # The penetration prediction for this bubble (BSL's Example 18.5-1 evaluated on
 # Problem 18A.7's printed inputs) carries **no adjustable constant**: the exposure
@@ -719,7 +727,13 @@ fit, so each reproduces it with zero residual whatever it had been. That is
 `A3.3`'s argument, inherited rather than re-derived. What is new is the other half:
 **the model with no free constant is
 {abs(claims["higbie_kL_vs_hg_measured_rel"])*100:.1f} % low**, and BSL's own words
-for that agreement are "approximately confirmed".
+for that agreement are "approximately confirmed". BSL calls $D/v_t$ "a rough
+approximation" (p. 561) and gives Eqs. 18.5-20 and 18.5-19 as the lower and upper end
+of the range of the Sherwood number of a clean spherical bubble (Eq. 22.3-46,
+p. 687). The measured coefficient lies {(kc_meas_hr/(kL_19*3600) - 1)*100:.1f} % above
+that upper end, so this bubble is outside BSL's range for a clean sphere. The
+{abs(claims["higbie_kL_vs_hg_measured_rel"])*100:.1f} % tests the contact-time rule,
+the shape and the measurement together; the cause is not established here.
 
 Inverting the same measurement through the other two pictures gives the constants
 they would need: a film **{TW["delta_um"]:.2f} um** thick, or a renewal rate
@@ -738,9 +752,18 @@ read backwards ($1/{TW["ratio"]:.4f} - 1 = {(1/TW["ratio"]-1)*100:+.1f}$ %).
 # ### 4. Where the exponent question actually stands
 #
 # The discriminating claim of penetration theory, as of surface renewal, is
-# $k_L\propto\mathscr{D}^{1/2}$ against the film's $\mathscr{D}^{1}$. **Nothing on
-# disk tests it for this case, and the reason is not "no data" but "one datum".**
-# Here is the search behind that statement, because a negative claim needs one:
+# $k_L\propto\mathscr{D}^{1/2}$ against the film's $\mathscr{D}^{1}$ at fixed
+# $\delta$. **This page does not test it: its one measured coefficient is at one
+# diffusivity.** The test exists elsewhere. BSL states (p. 708), without data or a
+# reference at that place, that the square-root dependence "has been confirmed
+# experimentally for the liquid phase in several gas-liquid mass transfer systems,
+# including short wetted-wall columns, packed columns, and liquids around gas
+# bubbles in certain instances". Calderbank and Moo-Young (1961, p. 41, page
+# [`A3.6`](../A3.6-calderbank-moo-young/)) report, from experiments in which the
+# diffusivity was varied with glycol and glycerol solutions, the 1/2 power for
+# bubbles above 2.5 mm and the 2/3 power for small bubbles that behave as rigid
+# spheres. What
+# section 18.5, its problems and Froment offer is less:
 #
 # - BSL section 18.5 (book pp. 558-561) carries **no numerical result**; the only
 #   figures in it are the "0.3 to 0.5 cm" bubble range over which Eq. 18.5-19 is
@@ -767,13 +790,11 @@ read backwards ($1/{TW["ratio"]:.4f} - 1 = {(1/TW["ratio"]-1)*100:+.1f}$ %).
 #   $(N_AA_v/C_{Ai})^2$ against $k$, whose intercept gives $s$, **but prints no
 #   measured values**.
 #
-# One $(k_L, \mathscr{D})$ pair cannot resolve an exponent, so the exponent question
-# is still exactly where `A3.3` left it, and this page does not claim to have moved
-# it. What has moved is the *magnitude* question, which `A3.1` and `A3.3` could not
-# touch at all.
+# One $(k_L, \mathscr{D})$ pair cannot resolve an exponent. What this page adds is a
+# comparison of the *magnitude* of $k_L$.
 
 # %% [markdown]
-# ### 5. The one printed table that carries all three models
+# ### 5. A printed table that carries all three models
 #
 # Froment's Table 6.4.2.1 tabulates the film, surface-renewal and penetration
 # enhancement factors for a pseudo-first-order reaction at six values of
@@ -816,6 +837,20 @@ PEN_PR, FILM_PR, REN_PR = (t3[c].to_numpy() for c in
 OUT, OUT_DIST = bracket_test(PEN_PR, FILM_PR, REN_PR)
 t3["printed_pen_outside_printed_bracket"] = OUT
 
+
+
+ORDER_POINTS = 2001
+
+
+def order_violations(film=FA_film, pen=FA_penetration, renew=FA_renewal):
+    """Points of gamma from 1e-3 to 1e3 (``ORDER_POINTS``, log-spaced) where the
+    closed forms break the order film <= penetration <= surface renewal."""
+    g = np.logspace(-3, 3, ORDER_POINTS)
+    return int(((film(g) > pen(g)) | (pen(g) > renew(g))).sum())
+
+
+# The bracket test above assumes that order, which the table does not print.
+claims.exact("froment_closed_forms_order_violations", order_violations())
 claims.value("froment_t6421_film_worst_rel", t3["film_rel"].abs().max())
 claims.value("froment_t6421_renewal_worst_rel", t3["renewal_rel"].abs().max())
 claims.value("froment_t6421_penetration_worst_rel", t3["penetration_rel"].abs().max())
@@ -863,25 +898,28 @@ disagrees with the closed form printed at the head of its own column at
 {N_OFF["penetration"]} of six**, worst
 {claims["froment_t6421_penetration_worst_rel"]*100:.1f} %.
 
-Two of those cells are wrong on the table's own evidence, with no computation
-needed:
+One of those cells is impossible as printed, and a second is out of order:
 
 - at $\gamma=0.01$ the printed value is **{PEN_PR[0]:.2f}**, while the other two
-  columns of the same row both read {FILM_PR[0]:.2f}. An enhancement factor below 1
-  would mean a reaction that *suppresses* absorption;
+  columns of the same row both read {FILM_PR[0]:.2f}. An enhancement factor cannot
+  be below 1: that would mean a reaction that *suppresses* absorption;
 - at $\gamma=10$ the printed value is **{PEN_PR[-1]:.2f}**, above the
-  surface-renewal column's {REN_PR[-1]:.2f} in the same row, while Froment's own
-  text two paragraphs earlier says the three expressions "differ only by a few
-  percent". The closed form is {claims["froment_t6421_pen_at_gamma_10_rel"]*100:+.1f} %
-  from what is printed, and it lies between the other two columns as it should.
+  surface-renewal column's {REN_PR[-1]:.2f} in the same row, while the closed forms
+  put penetration between film and surface renewal at every $\gamma$ from 1e-3 to
+  1e3 ({claims["froment_closed_forms_order_violations"]} violations of that order on
+  {ORDER_POINTS} points). The closed form gives {FA_penetration(10.0):.2f} there,
+  {claims["froment_t6421_pen_at_gamma_10_rel"]*100:+.1f} % from what is printed. The
+  value is {(PEN_PR[-1]/REN_PR[-1]-1)*100:.1f} % above the surface-renewal cell, inside Froment's own "few percent",
+  so on the digits alone it is not impossible.
 
-`froment_t6421_pen_bracket_violations` = {int(OUT.sum())} counts exactly those two.
-The test is: is the printed penetration cell outside the interval spanned by the
-*printed* film and surface-renewal cells of the same row, by more than one unit
-({BRACKET_TOL}) in the last decimal place those two columns are printed to? It uses
-**the printed digits alone** and none of the closed forms.
+`froment_t6421_pen_bracket_violations` = {int(OUT.sum())} counts both cells. The test
+is: is the printed penetration cell outside the interval spanned by the *printed* film
+and surface-renewal cells of the same row, by more than one unit ({BRACKET_TOL}) in
+the last decimal place those two columns are printed to? It uses the printed digits
+and the order film $\le$ penetration $\le$ surface renewal, which the table does
+not print and the closed forms satisfy.
 
-Froment prints the table "After Beek [1968]"; Beek 1968 is not on disk and was not
+Froment prints the table "After Beek [1968]"; Beek 1968 is not among the sources read and was not
 consulted, so this is a statement about Froment's printing and nothing more.
 **Nothing is repaired**: the CSV holds the cells as printed, and the curves above
 are the closed forms, not the cells.
@@ -1041,6 +1079,22 @@ claims.value("lambda_star_1pct", lam_star, rtol=1e-3)
 claims.value("pen_depth_over_delta_at_1pct", np.sqrt(4 * lam_star), rtol=1e-3)
 delta_star = np.sqrt(D_cl * L / (v_max * lam_star))
 claims.value("delta_star_18A4_um", delta_star * 1e4, rtol=1e-3)
+
+
+def r_flux(Lam, profile="parabolic", n_x=NX, n_t=NT):
+    """Interfacial flux at the outlet over Eq. 18.5-17's, step-extrapolated."""
+    f = Film(Lam, XI=1.0, n_x=n_x, stretch=STR, profile=profile)
+    one, two = (float(f.interface_flux(f.march(n)["u"])[0]) for n in (n_t, 2 * n_t))
+    return (2.0 * two - one) / np.sqrt(Lam / np.pi)
+
+
+# The same 1 % threshold for the local flux of Eq. 18.5-17 (not for the total uptake).
+ROOTS_FLUX = find_roots(lambda l: r_flux(l) - 0.99, 1e-3, 0.5, n_scan=8, log=True, xtol=1e-10)
+if len(ROOTS_FLUX["roots"]) != 1:
+    raise RuntimeError(f"expected one root of the local-flux threshold: {ROOTS_FLUX['message']}")
+lam_star_flux = ROOTS_FLUX["roots"][0]
+claims.value("lambda_star_flux_1pct", lam_star_flux, rtol=1e-3)
+claims.value("pen_depth_over_delta_at_flux_1pct", np.sqrt(4 * lam_star_flux), rtol=1e-3)
 # The same threshold read off sweeps by interpolation, for the break table.
 lam_star_swept = float(np.interp(-0.99, -rf, lams))
 lams_coarse = np.logspace(-4, -0.7, 5)
@@ -1123,19 +1177,42 @@ LS_SHIFT = lam_star_shift(n_x=2400, n_t=1600)
 claims.bound("lambda_star_grid_shift_rel", LS_SHIFT, max=1e-4, basis="chosen",
              note="r_full at Lambda* on 2400 cells and 1600/3200 steps")
 
+# A smooth-film estimate of Problem 18A.4's thickness: BSL Eq. 2.2-22 on a vertical
+# wall, delta = sqrt(3 nu <v> / g), with nu of water at 20 C from BSL Table 1.1-2.
+G_STD = 980.665          # cm/s2, standard gravity (not printed in the sources read)
+nu_w = P("nu_water_20C")
+
+
+def film_estimate(nu=nu_w, v=v_avg, three=3.0, vmax_over_avg=1.5):
+    """Thickness (cm), Lambda and the finite-film correction of the 18A.4 column."""
+    delta = np.sqrt(three * nu * v / G_STD)
+    lam = D_cl * L / (vmax_over_avg * v * delta ** 2)
+    return delta, lam, 1.0 - r_full(lam)
+
+
+delta_est, lam_est, corr_est = film_estimate()
+re_est = 4.0 * delta_est * v_avg / nu_w          # BSL's Re = 4 delta <v> / nu
+claims.value("film_delta_estimate_um", delta_est * 1e4, rtol=1e-3)
+claims.value("film_lambda_estimate", lam_est, rtol=1e-3)
+claims.value("film_correction_estimate", corr_est, rtol=1e-2)
+
 display(Markdown(rf"""
-**The two halves of BSL's argument are not equally load-bearing.** At
-$\Lambda={L_MARK}$, where the penetration depth has reached
+**BSL gives two reasons for Eq. 18.5-11** (the solute has the impression that the
+film moves at $v_{{\max}}$, and it does not sense the wall) and does not say how
+much each is worth. At $\Lambda={L_MARK}$, where the penetration depth has reached
 $\sqrt{{4\Lambda}}$ = {np.sqrt(4*L_MARK):.2f} of the film thickness, the finite
-film costs {WE*100:.5f} % while the parabolic velocity profile costs
-{PE*100:.2f} %, a factor **{PE/WE:.0f}** between them.
+film costs {WE*100:.5f} % **if the liquid moves at $v_{{\max}}$ everywhere**, while
+the parabolic velocity profile, with the wall in place, costs {PE*100:.2f} %. The
+factor **{PE/WE:.0f}** is that ratio, for this order of switching; it is not the
+effect of the wall on the real film, which this page does not compute.
 
 The reason is visible in the series: a reflecting wall only returns solute that a
 semi-infinite film would have retained anyway, so what is lost is only the far tail
 of the erfc profile, the part that would have reached beyond about *twice* the
-film thickness, and the series puts that at {WE:.1e} here. What actually breaks
-Eq. 18.5-18 is that the liquid *below* the surface moves more slowly than
-$v_{{\max}}$ and therefore has longer to load up.
+film thickness, and the series puts that at {WE:.1e} here. What breaks
+Eq. 18.5-18 first is that the liquid *below* the surface moves more slowly than
+$v_{{\max}}$: it saturates more, which lowers the gradient at the surface, and less
+of it flows past.
 
 **Why the wall effect comes from the series.** On the production grid of {NX}
 cells the solver's estimate is {WE_SOLVER:.2e}, a factor
@@ -1157,15 +1234,30 @@ halves of the ratio on different grids breaks the cancellation (break table).
 
 **The 1 % threshold, root-found rather than read off the sweep:**
 $\Lambda^{{\ast}}$ = **{lam_star:.5f}** (one sign change on the scanned range, located
-by `pymrm.checks.find_roots`), i.e. Eq. 18.5-18 is within 1 % of the full
-Eq. 18.5-7 for any film in which the penetration depth stays below
+by `pymrm.checks.find_roots`), i.e. the total uptake of Eq. 18.5-18 is within 1 % of
+the full Eq. 18.5-7 while the penetration depth at the outlet stays below
 **{np.sqrt(4*lam_star):.3f}$\,\delta$**. On 2400 cells with 1600/3200 steps,
 $r_{{\rm full}}(\Lambda^{{\ast}})$ moves $\Lambda^{{\ast}}$ by
-{LS_SHIFT:.1e} relative. For Problem 18A.4's column that means any water film
-thicker than **{delta_star*1e4:.0f} um**; the penetration depth there is
-{pen_depth_film*1e4:.1f} um. Problem 18A.4 prints no film thickness, no viscosity
-and no flow rate, so **this page does not state a correction for that column**: it
-states the threshold, which is what the printed data support.
+{LS_SHIFT:.1e} relative. **The local flux of Eq. 18.5-17 at the outlet reaches 1 %
+sooner**, at $\Lambda$ = {lam_star_flux:.4f} (penetration depth
+{np.sqrt(4*lam_star_flux):.3f}$\,\delta$), found the same way. For Problem 18A.4's
+column the total-uptake threshold means any water film thicker than
+**{delta_star*1e4:.0f} um**; the penetration depth there is
+{pen_depth_film*1e4:.1f} um.
+
+**An estimate of that column's film thickness.** Problem 18A.4 prints no film
+thickness. BSL Eq. 2.2-22, $\delta=\sqrt{{3\mu\langle v\rangle/\rho g}}$ for a vertical
+wall, gives it from the printed average velocity; with the kinematic viscosity of
+water at 20 C ({nu_w} cm$^2$/s, BSL Table 1.1-2) a smooth film is about
+**{delta_est*10:.2f} mm** thick, so $\Lambda\approx$ {lam_est:.4f}, and the full
+equation lowers $W_A$ by about **{corr_est*100:.2f} %**, to
+{WA_hr() * (1 - corr_est):.5f} g-mol/hr. That is an estimate, not a prediction for
+that column: its Re = $4\delta\langle v\rangle/\nu$ is about {re_est:.0f}, in the range
+(20 to 1500) where BSL (p. 46) reports pronounced rippling, and BSL calls its
+smooth-film formulas useful only up to about Re = 20. The correction is of the size
+of the {claims["eq18518_vs_printed_18A4_rel"]*100:+.3f} % residual against the printed
+answer, which is why it is stated, but the page does not attribute that residual
+to it.
 
 A sampled crossing is not a root: reading the threshold off the twelve-point sweep
 plotted above, or off a five-point sweep over the same range, moves it by the
@@ -1253,8 +1345,9 @@ $(1-\xi^2)$ weight out of the cup in the full model.
 # %% [markdown]
 # ### 2. The wall branch against an exact series
 #
-# Plug flow with a no-flux wall has a closed solution by separation of variables
-# that the books do not print, and which shares nothing with the solver: with
+# Plug flow with a no-flux wall is the same problem as the heating of a finite slab,
+# for which BSL prints the series (Eq. 12.1-31, p. 377). Integrated over the film it
+# gives $\Phi$, and it shares nothing with the solver: with
 # $v=1-u$, $v(0)=0$, $v_\xi(1)=0$, $v(\xi,0)=1$,
 #
 # $$v = \sum_{n\ge0}\frac{2}{\lambda_n}\sin(\lambda_n\xi)\,e^{-\Lambda\lambda_n^{2}\zeta},
@@ -1472,6 +1565,7 @@ claims.value("cn_profile_err_drop_4x_steps", CN_PROF_DROP)
 claims.value("euler_extrap_profile_err_drop_4x_steps",
              E0["euler, extrapolated"][1] / E1["euler, extrapolated"][1])
 
+BEST_PROF = min(E1, key=lambda k: E1[k][1])
 display(Markdown(rf"""
 At {3*INT_NT[0]} solves, BDF2's cup error is {claims["bdf2_over_euler_extrap_cup_err"]:.1f}
 times and Crank-Nicolson's {claims["cn_over_euler_extrap_cup_err"]:.2f} times that of
@@ -1481,8 +1575,11 @@ extrapolated backward-Euler profile error by
 Crank-Nicolson one only by {CN_PROF_DROP:.1f}, and Crank-Nicolson needs backward-Euler
 start-up steps (the break table runs it without). So on the cup Crank-Nicolson gains
 a factor {1/claims["cn_over_euler_extrap_cup_err"]:.1f} at equal cost and BDF2 loses
-a factor {claims["bdf2_over_euler_extrap_cup_err"]:.1f}; neither changes what the
-page can resolve. The page keeps backward Euler: it needs no start-up rule, its two
+a factor {claims["bdf2_over_euler_extrap_cup_err"]:.1f}. On the profile at
+{3*INT_NT[1]} solves the maximum errors are
+{E1["BDF2"][1]:.1e} (BDF2), {E1["Crank-Nicolson"][1]:.1e} (Crank-Nicolson) and
+{E1["euler, extrapolated"][1]:.1e} (extrapolated backward Euler), so {BEST_PROF} is
+the most accurate there. Neither changes what the page can resolve. The page keeps backward Euler: it needs no start-up rule, its two
 levels give an error estimate, and its plain sum of step fluxes is the quadrature
 that closes the mixing-cup identity of *Validation 1*.
 """))
@@ -1522,6 +1619,29 @@ claims.bound("froment_eq6428_closed_vs_quadrature_worst", np.abs(FA_penetration(
 claims.value("froment_penetration_vs_renewal_at_gamma_1", rel(FA_penetration(1.0), FA_renewal(1.0)))
 claims.value("froment_penetration_vs_film_at_gamma_1", rel(FA_penetration(1.0), FA_film(1.0)))
 
+
+def max_gap(model, film=FA_film, lo=1e-3, hi=1e3, n_scan=4001, strict=True):
+    """Largest |model/film - 1| over gamma in [lo, hi]: a log scan, then a bounded
+    maximisation around its best point. With ``strict`` it raises if the maximum
+    sits on a window end (it is then at or beyond that end)."""
+    g = np.logspace(np.log10(lo), np.log10(hi), n_scan)
+    gap = np.abs(model(g) / film(g) - 1)
+    i = int(np.argmax(gap))
+    if i in (0, n_scan - 1):
+        if strict:
+            raise ValueError("the largest gap is at the end of the window")
+        return float(g[i]), float(gap[i])
+    res = minimize_scalar(lambda t: -abs(model(np.exp(t)) / film(np.exp(t)) - 1),
+                          bounds=(np.log(g[i - 1]), np.log(g[i + 1])), method="bounded",
+                          options={"xatol": 1e-12})
+    return float(np.exp(res.x)), float(-res.fun)
+
+
+G_PEN, GAP_PEN = max_gap(FA_penetration)
+G_REN, GAP_REN = max_gap(FA_renewal)
+claims.value("froment_max_gap_penetration_vs_film", GAP_PEN, rtol=1e-3)
+claims.value("froment_max_gap_renewal_vs_film", GAP_REN, rtol=1e-3)
+
 display(Markdown(rf"""
 Eq. 6.4.2-8 as printed and the quadrature of Eq. 6.4.2-4 agree to below 1e-12
 relative over eight $\gamma$ from {gg.min()} to {gg.max()}, at round-off: tightening the quadrature tolerance from 1e-10 to 1e-13 leaves the gap (here {QGAP_LOOSE:.0e} and {claims["froment_eq6428_closed_vs_quadrature_worst"]:.0e}).
@@ -1530,11 +1650,16 @@ Both transcriptions are therefore right.
 At $\gamma=1$ the penetration enhancement sits
 **{claims["froment_penetration_vs_renewal_at_gamma_1"]*100:+.2f} %** from surface
 renewal's and **{claims["froment_penetration_vs_film_at_gamma_1"]*100:+.2f} %** from
-the film's. Those two numbers are the *whole* of the practical difference between the
-three models on this axis, and they are the reason Froment concludes that "the
+the film's. Over $\gamma$ from 1e-3 to 1e3 the largest gaps are
+**{GAP_PEN*100:.1f} %** (penetration against film, at $\gamma$ = {G_PEN:.2f}) and
+**{GAP_REN*100:.1f} %** (renewal against film, at $\gamma$ = {G_REN:.2f}). Froment,
+reporting Huang and Kuo's comparison of film, surface renewal and penetration
+theories, concludes that "the
 choice of the model matters little for design calculations: the predicted
 differences are negligible with respect to the uncertainties of prediction of some
-of the model or operating parameters".
+of the model or operating parameters"; he names one exception, reversible reactions
+whose product diffuses more slowly than the reactant, where film and surface renewal
+can differ by a factor of 2 (p. 356).
 """))
 
 # %% [markdown]
@@ -1675,6 +1800,17 @@ _fm = froment_metrics(pen=_pen_b)
 brk(_lab, "froment_t6421_penetration_worst_rel", _fm["penetration_worst"])
 brk(_lab, "froment_t6421_pen_at_gamma_10_rel", _fm["pen_g10"])
 brk(_lab, "froment_eq6428_closed_vs_quadrature_worst", np.abs(_pen_b(gg) / qq - 1).max())
+brk(_lab, "froment_max_gap_penetration_vs_film", max_gap(_pen_b, strict=False)[1])
+brk(_lab, "froment_closed_forms_order_violations", order_violations(pen=_pen_b))
+brk("gamma^2 halved in the surface-renewal closed form", "froment_closed_forms_order_violations",
+    order_violations(renew=lambda x: np.sqrt(1 + x * x / 2)))
+_hi = 0.5
+_lab = f"gamma window cut to 1e-3 to {_hi:g} (the largest gaps lie beyond it)"
+brk(_lab, "froment_max_gap_penetration_vs_film", max_gap(FA_penetration, hi=_hi, strict=False)[1])
+brk(_lab, "froment_max_gap_renewal_vs_film", max_gap(FA_renewal, hi=_hi, strict=False)[1])
+_lab = "film enhancement taken as its large-gamma limit gamma at all gamma"
+brk(_lab, "froment_max_gap_renewal_vs_film", max_gap(FA_renewal, film=lambda x: x, strict=False)[1])
+brk(_lab, "froment_max_gap_penetration_vs_film", max_gap(FA_penetration, film=lambda x: x, strict=False)[1])
 _tol = 10 * BRACKET_TOL
 brk(f"printed penetration column tested against a bracket widened by {_tol:g}",
     "froment_t6421_pen_bracket_violations", int(bracket_test(PEN_PR, FILM_PR, REN_PR, tol=_tol)[0].sum()))
@@ -1798,6 +1934,25 @@ for _lab, _ls in ((f"threshold read off the {lams.size}-point sweep by interpola
     brk(_lab, "lambda_star_1pct", _ls)
     brk(_lab, "pen_depth_over_delta_at_1pct", np.sqrt(4 * _ls))
     brk(_lab, "delta_star_18A4_um", np.sqrt(D_cl * L / (v_max * _ls)) * 1e4)
+_flat_flux = find_roots(lambda l: r_flux(l, "plug") - 0.99, 0.05, 2.0, n_scan=8, log=True,
+                        xtol=1e-10)["roots"][0]
+_lab = "velocity profile flattened to plug flow inside the full model"
+brk(_lab, "lambda_star_flux_1pct", _flat_flux)
+brk(_lab, "pen_depth_over_delta_at_flux_1pct", np.sqrt(4 * _flat_flux))
+for _lab, _grid in ((f"local-flux threshold read off the {lams.size}-point sweep by interpolation", lams),
+                    (f"local-flux threshold read off a {lams_coarse.size}-point sweep by interpolation",
+                     lams_coarse)):
+    _ls = float(np.interp(-0.99, -np.array([r_flux(l) for l in _grid]), _grid))
+    brk(_lab, "lambda_star_flux_1pct", _ls)
+    brk(_lab, "pen_depth_over_delta_at_flux_1pct", np.sqrt(4 * _ls))
+for _lab, _kw in (("viscosity of water read from the 40 C row of BSL Table 1.1-2 (0.006581 cm2/s)",
+                   {"nu": 0.006581}),
+                  ("the factor 3 left out of BSL Eq. 2.2-22", {"three": 1.0}),
+                  ("v_max taken equal to the average velocity in Lambda", {"vmax_over_avg": 1.0})):
+    _d, _l, _c = film_estimate(**_kw)
+    brk(_lab, "film_delta_estimate_um", _d * 1e4)
+    brk(_lab, "film_lambda_estimate", _l)
+    brk(_lab, "film_correction_estimate", _c)
 _terms = 2
 brk(f"wall series truncated after {_terms} terms", "wall_effect_series_at_lambda_0p1",
     1 - r_wall(L_MARK, _terms))
@@ -1856,33 +2011,35 @@ print("rows that do not fail their claim: "
 #
 # **1. The equation BSL declines to solve.** Section 18.5 sets up Eq. 18.5-7 in full
 # and then says its analytic solution is "in the form of an infinite series" in
-# Pigford's 1941 thesis, which it does not print and which is not on disk. Solving it
-# directly turns BSL's two-sentence justification for Eq. 18.5-11 into a number: the
-# penetration formula is within 1 % of the full equation whenever the penetration
-# depth stays below $\sqrt{4\Lambda^{\ast}}$ of the film thickness, a threshold that is
-# root-found rather than read off a sweep.
+# Pigford's 1941 thesis, which it does not print and which was not among the sources
+# read. Solving it directly turns BSL's two-sentence justification for Eq. 18.5-11
+# into a number: the total uptake of Eq. 18.5-18 is within 1 % of the full equation
+# while the penetration depth at the outlet stays below 0.475 of the film thickness
+# ($\Lambda$ below 0.0564); the local flux of Eq. 18.5-17 reaches 1 % already at
+# $\Lambda$ = 0.019. Both thresholds are root-found rather than read off a sweep.
 #
-# **2. The two halves of that justification are not equal.** BSL offers two reasons
-# for Eq. 18.5-11 (the solute does not sense the wall, and it thinks the film moves
-# at $v_{\max}$) as though they were the same argument. They are not: where the
-# front has crossed most of the film, the velocity profile is worth a couple of
-# percent and the wall a few parts per million, measured with the exact series and
-# confirmed by the refined solver. A reflecting wall returns solute that a
-# semi-infinite film would have retained anyway, whereas slower liquid below the
-# surface has genuinely longer to load. **That decomposition is not in either
-# book.**
+# **2. What the two reasons are worth, in one order of switching.** BSL gives two
+# reasons for Eq. 18.5-11 (the solute has the impression that the film moves at
+# $v_{\max}$, and it does not sense the wall) and does not say how much each is
+# worth. At $\Lambda=0.1$ the finite film costs a few parts per million if the liquid
+# moves at $v_{\max}$ everywhere, while the parabolic velocity profile, with the wall
+# in place, costs a couple of percent (*Results 7*, from the exact series and
+# confirmed by the refined solver). The ratio is that of this order of switching, not
+# the effect of the wall on the real film.
 #
 # **3. The three-way comparison, taken, with its limits stated.** Froment's Table
 # 6.4.2.1 puts all three enhancement factors side by side (and its penetration
 # column disagrees with its own printed formula); Hammerton & Garner's single
 # measured $k_c$ is the one datum on which the penetration model is the only one of
-# the three that predicts without a fitted constant. **The exponent question is not
-# closed**: one $(k_L,\mathscr{D})$ pair cannot resolve $n$.
+# the three that predicts without a fitted constant. **This page does not test the
+# exponent**: one $(k_L,\mathscr{D})$ pair cannot; BSL p. 708 and `A3.6` report that it
+# was confirmed (*Results 4*).
 #
 # **4. Two printed defects, proved from the sources' own numbers.** Problem 18A.7(a)
 # names Eq. 18.5-20 and prints Eq. 18.5-19's answer, a factor $\sqrt3$ apart; and two
-# cells of Froment's Table 6.4.2.1 are impossible against the printed digits of the
-# other two columns of their own rows. Both are reported and neither is repaired.
+# cells of Froment's Table 6.4.2.1 are wrong on the table's own evidence (0.94, below
+# 1, and a 10.39 above the surface-renewal cell of its row, against the closed forms'
+# order). Both defects are reported and neither is repaired.
 #
 # **Which parts are pymrm.** The transverse diffusion operator and its boundary
 # terms (`construct_grad`, `construct_div`), the interfacial flux
@@ -1902,19 +2059,26 @@ print("rows that do not fail their claim: "
 # page: $k_L=2\sqrt{\mathscr{D}/\pi t_{\rm exp}}$ with $t_{\rm exp}$ from the
 # geometry, $L/v_{\max}$ for a wetted wall and $D/v_t$ for a circulating bubble. On
 # the one measurement BSL quotes it runs low by the amount *Results 3* prints, with
-# no adjustable constant. Use Eq. 18.5-19 for a mobile interface and Eq. 18.5-20 for
-# creeping flow, and note that a surfactant skin moves you off this page entirely:
-# BSL says the exponent then becomes $\mathscr{D}^{1/3}$, as for a rigid sphere.
+# no adjustable constant. For a smooth laminar wetted wall $t_{\rm exp}=L/v_{\max}$;
+# check first that $\Lambda=\mathscr{D}L/(v_{\max}\delta^2)$ is below 0.056 for the
+# total uptake (0.019 for the local flux), otherwise solve the full equation with
+# `Film`. For a clean, circulating bubble BSL gives Eq. 18.5-19 for potential flow
+# ($t_{\rm exp}=D/v_t$) and Eq. 18.5-20 for creeping flow, a factor $\sqrt3$ lower;
+# it reports the first as approximately confirmed for 0.3 to 0.5 cm bubbles in
+# carefully purified water, and on the one coefficient it quotes it is 12 % low. Very
+# small bubbles, and bubbles with a surfactant skin, behave as solid spheres: use
+# Eq. 22.3-21, with $k\propto\mathscr{D}^{2/3}$ at large Sc.
 #
 # **If you are choosing between film, penetration and surface renewal**, read
-# *Results 3* and *4* before *Results 5*. On the practical axis (an enhancement
-# factor for a pseudo-first-order reaction) the three differ by a few percent at
-# $\gamma = 1$ (*Validation 4*), which is Froment's own conclusion; the choice is not
-# worth agonising over for design. On the *scientific* axis, the exponent on
-# diffusivity, nothing on disk settles it, and the sibling pages
-# [`A3.1`](../A3.1-whitman-two-film/) and
-# [`A3.3`](../A3.3-danckwerts-surface-renewal/) explain from their own sources why.
-# What does distinguish the three is how many free constants they need: two of them
+# *Results 3* and *4* before *Results 5*. For the enhancement factor of a
+# pseudo-first-order reaction the three differ by at most 8.8 % (*Validation 4*). For
+# reversible reactions with a slower product Froment reports up to a factor of 2
+# (p. 356), so there the choice matters. On the exponent on diffusivity this page has
+# no evidence of its own; BSL (p. 708) and Calderbank and Moo-Young
+# ([`A3.6`](../A3.6-calderbank-moo-young/)) report the 1/2 power for mobile
+# gas-liquid interfaces. [`A3.1`](../A3.1-whitman-two-film/) and
+# [`A3.3`](../A3.3-danckwerts-surface-renewal/) explain why their own sources cannot
+# show it. What does distinguish the three is how many free constants they need: two of them
 # need one each, and penetration needs none.
 #
 # **If you are building a falling-film or wetted-wall model**, `Film` in `model.py`
@@ -1925,13 +2089,13 @@ print("rows that do not fail their claim: "
 # nonlinear reaction or a second species turns the step into a `newton` solve with
 # the same constant operator. `A3.3` marches the same structure in surface age
 # rather than axial distance, and `F3.1` (Hatta) is where reaction enhancement in
-# this geometry belongs. Extrapolate a backward-Euler march in the step, and then
+# a stagnant film belongs. Extrapolate a backward-Euler march in the step, and then
 # refine the grid: after the extrapolation the grid error is the one left.
 #
-# **Do not take from this page**: a validated diffusivity exponent (none is
-# established); an error bar on the comparison with Hammerton & Garner (BSL prints
+# **Do not take from this page**: a test of the diffusivity exponent (this page has
+# one diffusivity; see `A3.6`); an error bar on the comparison with Hammerton & Garner (BSL prints
 # none for their number and none is invented); a film thickness for Problem 18A.4's
-# column (not printed, not inferred); or Froment's Table 6.4.2.1 penetration column
+# column other than the smooth-film estimate of *Results 7*; or Froment's Table 6.4.2.1 penetration column
 # as data (*Results 5*).
 #
 # **Cite the sources, not this page.** The origin is R. Higbie, *Trans. AIChE* **31**,
