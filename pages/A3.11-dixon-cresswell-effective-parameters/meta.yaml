@@ -25,7 +25,10 @@ reference:
     first PDF page): Eqs. 1-12 (p. 665), Eqs. 13-25 (p. 666), Eqs. 26-33 (p. 667), Eqs. 34-38 (p. 668),
     Eqs. 39-44 and Fig. 5 (p. 669), Eqs. 45-47 (p. 670), Table 1 and Eqs. 48-50 (p. 671), Appendix
     (pp. 673-676) with two worked cases (p. 675). The deep-bed mode, the closed form for equal Biot
-    numbers and the apparent parameters of the full bed are the page's own. No PDF and no page image is
+    numbers and the apparent parameters of the full bed are not in the paper. The deep-bed fit is in the
+    spirit of the matching that "usually means equating the first terms of respective infinite series
+    solutions" (p. 665); Olbrich's exact solution was not consulted, so no priority is claimed. The reply
+    of Cresswell and Dixon (AIChE J. 28(3), 511-512, 1982) was read on p. 511. No PDF and no page image is
     stored in the repository.
 
 origin_not_consulted:
@@ -62,11 +65,14 @@ adds: >
   support the orders and the crossings.
 
 agreement: >
-  The worked cases of p. 675 are reproduced, apart from the perturbation line of case (2). The radial Peclet
-  numbers the paper fitted to its measurements (Fig. 5, digitised) lie with its formulas: they follow Eq. 24 and not
-  the deep full two-phase bed with the same inputs, and the range printed for the measured Biot numbers
-  (p. 671) holds Eq. 36 and none of the page's full-bed values with an infinite solid/wall Biot number. The
-  values are printed on the page and checked by CI.
+  The worked cases of p. 675 are reproduced, apart from the perturbation line of case (2). In the two-phase
+  bed at Re = 50 to 1000 the contact between solid and wall shows up in the apparent wall Biot number and hardly
+  in the radial Peclet number; at the paper's case (2), Re = 1, it does not hold in the same way. The radial
+  Peclet numbers the paper fitted to its measurements (Fig. 5, digitised) lie with its formulas: they follow
+  Eq. 24 and not the deep full two-phase bed with the same inputs, and the range printed for the measured Biot
+  numbers (p. 671) holds Eq. 36 and none of the page's full-bed values with an infinite solid/wall Biot number.
+  The solid/wall coefficient was not measured, so these data do not show which parameter carries the contact.
+  The values are printed on the page and checked by CI.
 
 caveats: >
   The result is about the two-phase continuum model with the printed inputs, not about real beds. The

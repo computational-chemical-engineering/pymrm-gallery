@@ -502,16 +502,16 @@ def yagi_wakao(ratio, parabola=False):
     return lam, lam * j1(lam) / j0(lam)
 
 
-def deep_parameters(g, n=24, use_bis=True, hold_bi=False, points="gauss"):
+def deep_parameters(g, n=24, use_bis=True, hold_bi=False, points="gauss", pe_a_fixed=None):
     """Apparent parameters far downstream, where the fluid profile is one mode.
 
     lambda comes from the least-squares fit of a J0(lambda y) to the mode (weights y dy), or from the
     ratio rule of Eq. 49; then Bi = lambda J1/J0 and Pe'_R = lambda^2/(mu + mu^2/Pe'_A), Pe'_A by Eq. 23.
-    ``hold_bi`` fixes Bi at Bi_f instead of fitting it.
+    ``hold_bi`` fixes Bi at Bi_f instead of fitting it; ``pe_a_fixed`` replaces the axial Peclet number of Eq. 23 in the rate.
     """
     mu, phi, w, y = deep_mode(g, n, points)
     pe_r, pe_a, _ = relations(g, use_bis)
-    rate = mu + mu**2 / relations(g)[1]
+    rate = mu + mu**2 / (relations(g)[1] if pe_a_fixed is None else pe_a_fixed)
 
     def slope(lam):                             # derivative of the squared correlation, up to a factor > 0
         p, dp = j0(lam * y), -y * j1(lam * y)
@@ -842,6 +842,8 @@ def study_scan(c, data=None):
     for key, q in (("c9_PeR", "PeR"), ("c9_Bi", "Bi"), ("c9_eq24", "PeR24")):
         lo, hi, n = extremes(lambda s: par(s)[q], 0.0, 0.5)
         out[key], out[key + "_range"] = hi / lo, (lo, hi, n)
+    lo, hi, _ = extremes(lambda s: par(s)["Bi"] / par(s)["PeR"], 0.0, 1 / c.low_bis)
+    out["bound_hw"] = hi / lo
     for tag, low in (("bound", c.low_bis), ("ten", c.low_bis * 10 / 7.95)):
         for key in ("PeR", "Bi", "PeR24"):
             lo, hi, _ = extremes(lambda s: par(s)[key], 0.0, 1 / low)
@@ -877,13 +879,25 @@ def study_conditions(c, data=None):
         lo, hi, _ = extremes(lambda s: par(s)["mu_formulas"] / par(s)["mu"], 0.0, 0.5)
         p = par(0.0)
         bif = groups(Re, krs, d, nufs_factor=c.scan_nufs)["Bif"]
-        rows.append((Re, krs, d, *row, lo, hi, p["PeR"] / p["PeR24"], p["Bi"] / bif, p["mu_formulas"] / p["mu"]))
+        rows.append((Re, krs, d, *row, lo, hi, p["PeR"] / p["PeR24"], p["Bi"] / bif, p["mu_formulas"] / p["mu"],
+                     decay_rate(p["PeR24"], p["PeA"], p["Bi"]) / p["mu"]))
     a = np.array(rows)
     return dict(cond=a, cond_PeR_min=a[:, 3].min(), cond_PeR_max=a[:, 3].max(), cond_Bi_min=a[:, 4].min(),
                 cond_Bi_max=a[:, 4].max(), cond_eq24_min=a[:, 5].min(), cond_eq24_max=a[:, 5].max(),
                 cond_f_PeR_min=a[:, 8].min(), cond_f_PeR_max=a[:, 8].max(), cond_f_Bi_min=a[:, 9].min(),
                 cond_f_Bi_max=a[:, 9].max(), cond_mu_min=a[:, 6].min(), cond_mu_max=a[:, 7].max(),
+                cond_set_min=a[:, 10].min(), cond_set_max=a[:, 10].max(), cond_mix_min=a[:, 11].min(), cond_mix_max=a[:, 11].max(),
                 cond_count=int((a[:, 3] < a[:, 5]).sum()), cond_margin=float((a[:, 5] / a[:, 3] - 1).min()))
+
+
+def study_case2(c, data=None):
+    """Case (2), Re = 1: the split of the contact over Bi and Pe'_R, and the decay rate of the formulas."""
+    lo, hi = (deep_parameters({**c.case2(), "Bis": b}) for b in (c.low_bis, INF))
+    pa = relations({**c.case2(), "Bis": INF})[1]
+    lo_a, hi_a = (deep_parameters({**c.case2(), "Bis": b}, pe_a_fixed=pa) for b in (c.low_bis, INF))
+    mix = decay_rate(hi["PeR24"], hi["PeA"], hi["Bi"]) / hi["mu"]
+    return dict(case2_Bi=hi["Bi"] / lo["Bi"], case2_PeR=hi["PeR"] / lo["PeR"], case2_PeR24=lo["PeR24"] / hi["PeR24"],
+                case2_PeR_one_PeA=hi_a["PeR"] / lo_a["PeR"], case2_PeA=pa, case2_set=hi["mu_formulas"] / hi["mu"], case2_mix=mix)
 
 
 def study_cause(c, data=None):
@@ -936,7 +950,9 @@ def study_fig5(c, data):
     r = fig5_scores(rows, c.fig5_bis, **kw)
     m, n, margin = _score(r)
     three = {b: _score(fig5_scores(rows, b, **kw))[0][2] for b in ("Bif", "34", INF)}
-    return dict(fig5=r, c12_eq24=m[0], c12_full=m[2], c12_eq44=m[1], c12_count=n, c12_margin=margin,
+    worst = int(np.abs(np.log(r[:, 0])).argmax())
+    return dict(fig5=r, c12_eq24_worst=float(np.exp(np.abs(np.log(r[:, 0])).max())), c12_worst_Re=rows[worst][2],
+                c12_worst_dp=rows[worst][0], c12_worst_krs=rows[worst][1], c12_eq24=m[0], c12_full=m[2], c12_eq44=m[1], c12_count=n, c12_margin=margin,
                 c13_min=min(three.values()), three=three, fig5_full_over_44=(r[:, 1] / r[:, 2]).min(),
                 full_over_44=((r[:, 1] / r[:, 2]).min(), (r[:, 1] / r[:, 2]).max()))
 
@@ -955,6 +971,10 @@ def study_fig5_depth(c, data):
     out = {}
     for tag, depth in (("10dp", lambda dp: 10 * dp), ("178", lambda dp: 178.0), ("204", lambda dp: 204.0)):
         out[f"fig5_{tag}"] = mean_factor(fig5_at_depth(data["fig5"], depth, c.fig5_bis, c.fig5_shift, c.krs_factor), 1.0)
+    full51 = fig5_at_depth(data["fig5"], lambda dp: 51.0, c.fig5_bis, c.fig5_shift, c.krs_factor)
+    eq24 = fig5_scores(data["fig5"], c.fig5_bis, shift=c.fig5_shift, krs_factor=c.krs_factor)[:, 0]
+    out["fig5_51"] = mean_factor(full51, 1.0)
+    out["fig5_51_closer"] = int((np.abs(np.log(eq24)) < np.abs(np.log(full51))).sum())
     out["krs_flip"], out["krs_flip_factor"] = krs_flip(data, c.fig5_shift)
     return out
 
@@ -1055,19 +1075,25 @@ def _inside(v):
 
 def study_unique(c, data=None):
     """R7, C16: Bi d_p/R of the deep full bed at one Re, for six packings, and the printed range of the measurements."""
-    def group(Re, bis):
-        return np.array([deep_parameters(groups(Re, k, d, fw=c.unique_fw, Bis=bis))["Bi"] * 2 / d
+    ds = [d for _ in (7.0, 18.0) for d in (5.0, 7.5, 12.0)]
+
+    def bi_values(Re, bis):
+        return np.array([deep_parameters(groups(Re, k, d, fw=c.unique_fw, Bis=bis))["Bi"]
                          for k in (7.0, 18.0) for d in (5.0, 7.5, 12.0)])
+
+    def group(Re, bis):
+        return bi_values(Re, bis) * 2 / np.array(ds)
 
     out = {Re: group(Re, c.fig5_bis) for Re in (100, 200, 400)}
     bound = np.concatenate([group(Re, "34") for Re in (50, 100, 200, 400)])
     eq36 = [groups(Re, 7.0, 7.5, fw=c.unique_fw)["Bif"] / 3.75 for Re in out]
     full = np.concatenate(list(out.values()))
+    n_gt10 = int((np.concatenate([bi_values(Re, c.fig5_bis) for Re in out]) > 10.0).sum())
     spread = {Re: v.max() / v.min() for Re, v in out.items()}
     (n_full, m_full), (n_36, m_36) = _inside(full), _inside(eq36)
     return dict(unique=out, spread=spread, c16_min=min(spread.values()), c16_max=max(spread.values()), unique_n=full.size,
                 unique_full_inside=n_full, unique_full_margin=m_full, unique_eq36_inside=n_36, unique_eq36_margin=m_36,
-                unique_low=full.min(), unique_high=full.max(), unique34_low=bound.min(), unique34_high=bound.max())
+                unique_low=full.min(), unique_high=full.max(), unique_Bi_gt10=n_gt10, unique34_low=bound.min(), unique34_high=bound.max())
 
 
 def study_table1(c, data):
@@ -1107,7 +1133,7 @@ def study_table1(c, data):
 
 
 STUDIES = {"cases": study_cases, "grid": study_grid, "routes": study_routes, "outlet": study_outlet, "equal": study_equal,
-           "depth10": study_depth10, "joint": study_joint, "flip10": study_flip10, "scan": study_scan, "conditions": study_conditions, "cause": study_cause,
+           "depth10": study_depth10, "joint": study_joint, "flip10": study_flip10, "scan": study_scan, "conditions": study_conditions, "case2": study_case2, "cause": study_cause,
            "fig5": study_fig5, "fig5_depth": study_fig5_depth, "bars": study_bars, "readings": study_readings, "runs": study_runs, "unique": study_unique,
            "table1": study_table1}
 
