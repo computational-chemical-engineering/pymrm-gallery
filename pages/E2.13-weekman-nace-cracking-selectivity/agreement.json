@@ -246,6 +246,11 @@
       "value": 1.3215569558539202,
       "rtol": 0.01
     },
+    "w69_y2": {
+      "kind": "value",
+      "value": 0.30305651669780975,
+      "rtol": 1e-06
+    },
     "c6_gap": {
       "kind": "bound",
       "value": 0.09595099336665824,
@@ -864,6 +869,10 @@
       "power law of the fixed bed kept at its end-of-run value (Table 1 as printed)",
       "K2/K0 varied to 0.06 and 0.09 instead of 0.05 and 0.10",
       "exponential law in both fixed beds"
+    ],
+    "w69_y2": [
+      "K2 = 2.0 and 0.0221 instead of 1.7 and 0.0188",
+      "alpha = 40 1/h"
     ],
     "c6_gap": [
       "exponential law in both fixed beds"
