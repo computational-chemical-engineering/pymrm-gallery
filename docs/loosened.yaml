@@ -1927,3 +1927,7 @@
   metric: full_model_F_crit_95
   date: 2026-12-23
   reason: "value 9.5521 -> 19.0, tolerance unchanged: the 95 % point of F(2, 2) instead of F(2, 3), for the same reason"
+- page: H1.6
+  metric: r2_centre_ratio_half
+  date: 2026-12-24
+  reason: "0.507 was the centre ratio at which the wall flux has doubled, not the condition for a limiting film; replaced by r2_two_ratio_film_2D (centre ratio below which the film limits at 4x, from the two curves with one film conductance and one permeate pressure), with r2_two_control_half, r2_two_ratio_vacuum, r2_two_ratio_film_1D, r2_two_ratio_film_2u, r2_two_ratio_film_q4 and r2_two_ratio_film_rich"
