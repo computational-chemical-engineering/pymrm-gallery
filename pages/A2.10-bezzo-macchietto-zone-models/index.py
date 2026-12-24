@@ -16,13 +16,13 @@
 
 # %% [markdown]
 # ---
-# title: "Bezzo and Macchietto (2004): zone models from a flow field, their spread and their printed errors"
-# description: "Seven of the nine errors printed for three zone models of a stirred flow are smaller than the difference of the printed standard deviations, although the printed definition always gives at least that much; the page also works out what the lost spread does to a slow reaction."
+# title: "Bezzo and Macchietto (2004): zone models from a flow field, their spread and the rate of a slow reaction"
+# description: "By the printed means and standard deviations, zone models drawn from the dissipation rate overstate the early rate of a slow reaction between old and new fluid in a computed tank flow; seven of the nine printed rms errors are smaller than the difference of the printed standard deviations, which the printed formula does not allow."
 # categories: [sec:A, struct:S1, struct:S6, tier:T2, data:tier2]
 # date: 2026-12-24
 # ---
 #
-# # Bezzo and Macchietto (2004): zone models from a flow field, their spread and their printed errors
+# # Bezzo and Macchietto (2004): zone models from a flow field, their spread and the rate of a slow reaction
 #
 # **Catalog ID:** `A2.10` · **Structures:** `S1`, `S6` · **Tier:** T2
 
@@ -96,7 +96,7 @@ def say(text, **v):
 #
 # - **Case 1:** zones from the turbulent dissipation rate, inside strongly connected parts of the flow (105 zones, p. 519).
 # - **Case 2:** zones from the dissipation rate alone (102 zones, p. 519).
-# - **Case 3:** zones from the tracer field itself at 100, 200, 400 and 600 s (103 zones, p. 519).
+# - **Case 3:** zones from the tracer field itself at 100, 200, 400 and 600 s (103 zones, p. 519); the same tracer run is the reference of the comparison.
 #
 # The paper concludes that Case 3 has "the best accuracy" (p. 521), that Cases 1 and 2 "result in too high a
 # degree of mixing" and that their mixing simulation is "definitely incorrect" (p. 522). It adds that they are
@@ -235,12 +235,12 @@ assert B["t1_count"] == 7 and B["limit_gap_sigma"] < 2e-6 and B["count_tracer"] 
 # %%
 say("A zone model replaces a computed flow field by well-mixed zones, so it can mix the fluid more than the field does. Bezzo and Macchietto (2004) compare "
     "zone models of about a hundred zones with the field by the mean, the spread (standard deviation, third moment), the rms error and colour maps, and find zones "
-    "drawn from the tracer best, which the printed standard deviations bear out. **By the printed means and standard deviations, the rate at 100 s of a slow reaction between "
-    "old and new fluid, proportional to the product of their fractions, is <<rate_t100_case1:.0f>> and <<rate_t100_case2:.0f>> % higher than in the field for the two sets of zones "
-    "drawn from the dissipation rate, and <<rate_t100_case3:.0f>> % higher for zones drawn from the tracer.** The printed rms errors do not fit these standard deviations: "
+    "drawn from the tracer best, which the printed standard deviations bear out. **By the printed means and standard deviations, the rate of a slow reaction between "
+    "old and new fluid, proportional to the product of their fractions, is <<rate_t100_case1:.0f>> and <<rate_t100_case2:.0f>> % higher than in the computed field for the two sets of zones "
+    "drawn from the dissipation rate, and <<rate_t100_case3:.0f>> % higher for zones drawn from the tracer, 100 s after the feed is switched (residence time <<tau:.0f>> s) and while little has reacted.** The printed rms errors do not fit these standard deviations: "
     "<<t1_count_word>> of the nine are smaller than the difference of the two standard deviations, which the printed formula does not allow, and the cause is not established. "
-    "So compare the standard deviations beside the error, as the paper does, and for such a reaction compare m(1 - m) - s² in both (m the mean tracer fraction, "
-    "s its standard deviation).", t1_count_word=["zero", "one", "two", "three", "four", "five", "six", "seven", "eight", "nine"][B["t1_count"]])
+    "So compare the standard deviations beside the error, as the paper does, and for such a reaction compare m(1 - m) - s² in both (m the volume-averaged tracer fraction, "
+    "s its standard deviation).", tau=M.TAU, t1_count_word=["zero", "one", "two", "three", "four", "five", "six", "seven", "eight", "nine"][B["t1_count"]])
 
 # %% [markdown]
 # ### The printed error and the printed standard deviations
@@ -331,7 +331,7 @@ say("| reading of the printed error | Tables 1 and 2 | the two sections (DIGITIS
     "| rms of the zone averages only | fits all 13 entries; the zones of Cases 1 and 2 then hide <<hidden_min:.0f>> to <<hidden_max:.0f>> % of the CFD variance in Table 1 | areas of equal value in the two sections "
     "alone give <<zone_average_layers_1:.3f>>, <<zone_average_layers_2:.3f>>, <<zone_average_layers_3:.3f>> | open only if the layers not drawn compensate |\n\n"
     "Of the readings tried, three stay open: a common factor, a forgotten square root, and an error of zone averages. The drawn sections fit neither of the last two well. "
-    "A fourth, the mean absolute difference, is how p. 518 describes the error in words. Tables 1 and 2 allow it; with the two drawn sections it needs a cell of Case 2 that differs by at least "
+    "A fourth, the mean absolute difference, is one way to read the words on p. 518 (\"an absolute measure of the average difference in a cell\"; \"absolute\" may also only mean \"not relative\"). Tables 1 and 2 allow it; with the two drawn sections it needs a cell of Case 2 that differs by at least "
     "<<mabs_cell_2_min:.2f>> to <<mabs_cell_2_max:.2f>>, against <<mabs_drawn_2_max:.2f>> at most in the drawn sections, so it is unlikely. "
     "**The cause is not established**, and the set of readings tried here is not complete.")
 
@@ -396,13 +396,18 @@ say("rms error / floor over rms error / excess of the slow rate (%, whole per ce
     "- **With the page's dispersion coefficient, refining the zones without dispersion between them does not lead to the field.** With one zone per cell, Eq. 5 is a first-order upwind scheme without the dispersion $D$. Its error is "
     "larger than that of the 100 blocks at <<cells_worse:d>> of 3 times. Adding $D$ between the same zones lowers the error to <<cells_with_100:.3f>>, <<cells_with_200:.3f>> and <<cells_with_300:.3f>>, so here the "
     "missing dispersion is the cause. This was computed for a $D$ (<<d:.3f>> m²/s) larger than the average numerical dispersion of the cells, $|u|\\Delta x/2$ = <<scheme_dispersion:.3f>> m²/s. "
-    "**For a smaller dispersion coefficient, $D$ = <<small:.3f>> m²/s of the field, the picture changes**: the error of Eq. 5 falls with every refinement at <<refine_falls_small:d>> of 3 times "
-    "(<<refine_small_25_100:.3f>>, <<refine_small_100_100:.3f>>, <<refine_small_625_100:.3f>> and <<refine_small_2500_100:.3f>> for 25, 100, 625 and 2500 zones at 100 s), and the table below shows that dispersion between the zones then raises the error. "
+    "**For a smaller dispersion coefficient, $D$ = <<small:.3f>> m²/s of the field, the same happens at smaller zones**: the error of Eq. 5 falls with every refinement down to zones of 0.2 m at <<refine_falls_small:d>> of 3 times "
+    "(<<refine_small_25_100:.3f>>, <<refine_small_100_100:.3f>>, <<refine_small_625_100:.3f>> and <<refine_small_2500_100:.3f>> for 25, 100, 625 and 2500 zones at 100 s) and rises again for 10 000 zones of 0.1 m, at <<refine_rises_small:d>> of 3 times: against a field on 200 x 200 cells "
+    "the error at 100 s is <<fine_2500_without_100:.3f>> for 2500 zones and <<fine_10000_without_100:.3f>> for 10 000, and <<fine_10000_with_100:.3f>> for 10 000 with $D$ between the zones. "
+    "The flows between well-mixed zones act like a dispersion of about $|u|$ times half the zone width, <<scheme_dispersion:.4f>> m²/s at 0.2 m and <<half_fine:.4f>> m²/s at 0.1 m: "
+    "it falls with the zone width, so on refinement the model without $D$ loses dispersion it needed. For zones of 1 m and 0.2 m the table below shows that dispersion between them raises the error in "
+    "<<raised_small:d>> of 12 cases at this $D$. "
     "It cannot be judged for the paper's tank, whose diffusivity is not printed. There, more zones always gave a better simulation, \"although improvements after 150 zones were nearly insignificant\" (p. 522). "
     "The paper also warns there that zone models may have \"a upper bound to the precision which can be obtained\", and advises to verify the effect of the zone discretisation.\n"
     "- The printed tolerances give <<count_tracer:d>> zones on this flow with 100 cells per side, against 103 in the paper's three-dimensional field; on 50 cells per side they give <<count_tracer_n50:d>>. "
     "The numbers of zones differ between the rows, so the table does not rank the ways of drawing zones.",
-    sw=np.ceil(B["share_worst"] * 100) / 100, d=C0.dispersion, small=C0.small_dispersion)
+    sw=np.ceil(B["share_worst"] * 100) / 100, d=C0.dispersion, small=C0.small_dispersion, half_fine=B["scheme_dispersion"] / 2,
+    raised_small=sum(B[f"zd_{f}_small_{z}_with_{t}"] > B[f"zd_{f}_small_{z}_without_{t}"] for f in ("chosen", "other") for z in ("m1", "m02") for t in (100, 200, 300)))
 
 # %%
 _d = []
@@ -486,6 +491,11 @@ SPEC = [
     ("disp_raises_small_02_other", "exact", dict(margin=B["disp_margin"], min_margin=0.01, note="of 3 times, second flow: raises, smaller D, 0.2 m zones")),
     ("disp_raises_big_m1_chosen", "exact", dict(margin=B["disp_margin"], min_margin=0.01, note="of 3 times, chosen flow: raises, larger D, 1 m zones")),
     ("disp_raises_big_m1_other", "exact", dict(margin=B["disp_margin"], min_margin=0.01, note="of 3 times, second flow: raises, larger D, 1 m zones")),
+    ("refine_rises_small", "exact", dict(margin=B["refine_rises_margin"], min_margin=0.01, note="of 3 times: 10 000 zones of 0.1 m without D are further from a field on 200 x 200 cells than 2500 zones, smaller D")),
+    ("crit_above", "exact", dict(note="of 24 cases of the dispersion table, those with D above |u| times half the zone width")),
+    ("crit_above_lowered", "exact", dict(margin=B["crit_margin"], min_margin=0.01, note="of those with D above |u| w/2: dispersion between the zones lowers the error")),
+    ("crit_below", "exact", dict(note="of 24 cases of the dispersion table, those with D below |u| times half the zone width")),
+    ("crit_below_raised", "exact", dict(margin=B["crit_margin"], min_margin=0.01, note="of those with D below |u| w/2: dispersion between the zones raises the error")),
     ("refine_falls_small", "exact", dict(note="of 3 times: error of Eq. 5 falls with each of 25, 100, 625, 2500 zones, smaller D")),
     ("sec_order", "exact", dict(note="of 8 DIGITISED scores with Case 3 < Case 1 < Case 2")),
     ("two_layers_count", "exact", dict(note="of 3 cases, DIGITISED, border 2, a section taken as one layer of ten")),
@@ -564,7 +574,7 @@ ROWS = [  # (label, configuration, studies run again)
     ("zone averages: zones not weighted by volume", replace(C0, split_weights=False), ("zones",)),
     ("floor: one zone in place of the 100 blocks", replace(C0, floor_zones="one"), ("zones",)),
     ("2500 zones: half the dispersion between zones", replace(C0, cells_exchange=0.5), ("zones", "reuse")),
-    ("2500 zones: dispersion in the model without it", replace(C0, cells_dispersion=1.0), ("zones", "reuse")),
+    ("2500 zones: dispersion in the model without it", replace(C0, cells_dispersion=1.0), ("zones", "reuse", "dispersion")),
     ("zones: no dispersion in the models that should have it", replace(C0, cells_exchange=0.0), ("dispersion",)),
     (f"sensitivity, not a defect: small dispersion {C0.dispersion:g} in place of {C0.small_dispersion:g}", replace(C0, small_dispersion=C0.dispersion), ("dispersion",)),
     ("summed matrix only: net flows between zones", replace(C0, net_flows=True), ("network",)),
@@ -601,9 +611,9 @@ print(f"\n{len(ROWS)} rows; {len(_caught)} of {len(claims.metrics)} claims are f
 print(f"run time (here {time.time() - T_START:.1f} s; " + ", ".join(f"{k} {v:.1f}" for k, v in TIMES.items()) + ")")
 
 # %% [markdown]
-# **What the page does not claim.** That the paper's zone models are wrong, or why the printed errors are small. That the printed standard deviations are checked beyond the two drawn sections.
+# **What the page does not claim.** That the paper's zone models are wrong, or why the printed errors are small. That the printed standard deviations are checked beyond the two drawn sections at 200 s; at 100 s, the time of the message, nothing is drawn.
 # That the chosen flow is the paper's, or that any number computed on it holds for the paper's tank. That more zones are worse in general. That one way of drawing zones is better than another on the chosen flow.
-# A rate excess once the reactants are used up. That dispersion between zones is a general remedy: with a small dispersion coefficient it raises the error.
+# A rate excess once the reactants are used up. That dispersion between zones is a general remedy: for zones so wide that $|u|$ times half their width exceeds the dispersion coefficient, it mostly raised the error.
 
 # %% [markdown]
 # ## What pymrm adds
@@ -621,15 +631,16 @@ print(f"run time (here {time.time() - T_START:.1f} s; " + ", ".join(f"{k} {v:.1f
 # %%
 say("Each piece of advice was run on a second flow, the chosen one with the circulation reversed ($C$ = <<c:.1f>>), with 10 x 10 blocks.\n\n"
     "1. **Print the standard deviation of both fields beside the error**, and check that the error is at least their difference: `error_floor(mean_h, sigma_h, mean_c, sigma_c, half=...)` "
-    "gives the floor, with `half` for rounded input. On the second flow the floor is <<reuse_share_min:.2f>> to <<reuse_share_max:.2f>> of the error.\n"
+    "gives the floor, with `half` for rounded input. Take both means and standard deviations over the same cells, weighted by volume, not over the list of zones. On the second flow the floor is <<reuse_share_min:.2f>> to <<reuse_share_max:.2f>> of the error.\n"
     "2. **For a slow reaction between two unmixed feeds compare $\\bar x(1-\\bar x) - \\sigma^2$ of both fields** (`slow_rate`). On the second flow it gives the rate excess of the direct average, "
     "<<reuse_rate_100:+.1f>> % at 100 s, to round-off.\n"
     "3. **Do not use the standard deviation alone.** The floor can be a small part of the error, on both flows.\n"
     "4. **Test dispersion between the zones; do not add it by rule.** The flows between well-mixed zones already spread the tracer like a dispersion of about $|u|$ times the zone width over 2. "
     "On both flows adding $D$ = <<d:.3f>> m²/s lowered the error of 0.2 m zones, where that product is <<scheme_dispersion:.3f>> m²/s on average. On the chosen flow it raised the error of 1 m zones at 200 and 300 s "
     "(at 300 s from <<zd_chosen_big_m1_without_300:.3f>> to <<zd_chosen_big_m1_with_300:.3f>>), on the second flow at all three times, and with $D$ = <<small:.3f>> m²/s it raised the error of 0.2 m zones at all three times "
-    "on the chosen flow and at two of three on the second (table above).\n\n"
-    "**Your own flow:** replace `stream` in `model.py` by your stream function (same 10 m section, inflow through the left wall and outflow through the right one; tried with the outlet at mid-height); `delta_zones` takes any properties on a square grid and `zone_matrix` sums the matrix over the zones.\n\n"
+    "on the chosen flow and at two of three on the second (table above). In the table above it lowered the error in <<crit_above_lowered:d>> of <<crit_above:d>> cases with $D$ above $|u|$ times half the zone width and raised it in "
+    "<<crit_below_raised:d>> of <<crit_below:d>> with $D$ below.\n\n"
+    "**Your own flow:** replace `stream` in `model.py` by your stream function (same 10 m section, inflow through the left wall and outflow through the right one; tried with the outlet at mid-height; a flow that enters through the outlet port raises `ValueError`, and the fractions must stay between 0 and 1); `delta_zones` takes any properties on a square grid and `zone_matrix` sums the matrix over the zones.\n\n"
     "**Related pages:** `A2.4` (a chain of tanks, the one-dimensional zone model), `A2.8` (bounds on mixing for a known residence time distribution), `A2.1` (inlet and outlet conditions of a vessel), `A2.9` (micromixing).",
     c=C0.other_strength, d=C0.dispersion, small=C0.small_dispersion)
 

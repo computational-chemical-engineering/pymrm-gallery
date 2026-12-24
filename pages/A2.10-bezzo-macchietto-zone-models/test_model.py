@@ -63,3 +63,12 @@ def test_zone_exchange_conserves_and_is_symmetric():
     assert abs(area @ E).max() < 1e-12
     W = E * area[:, None]
     assert abs(W - W.T).max() < 1e-12 and E[0, 1] > 0
+
+
+def test_reversed_flow_is_refused(monkeypatch):
+    """A stream function with the sign reversed (inflow through the outlet port) raises."""
+    import pytest
+    stream = M.stream
+    monkeypatch.setattr(M, "stream", lambda x, y, s: -stream(x, y, s))
+    with pytest.raises(ValueError, match="inflow through the left wall"):
+        M.face_velocities(10, M.C0.strength)

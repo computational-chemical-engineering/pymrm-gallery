@@ -1688,7 +1688,7 @@ models:
 
   - id: A2.10
     slug: bezzo-macchietto-zone-models
-    title: "Bezzo and Macchietto (2004): zone models from a flow field, their spread and their printed errors"
+    title: "Bezzo and Macchietto (2004): zone models from a flow field, their spread and the rate of a slow reaction"
     description: >
       Zone (compartment) models replace a computed flow field by well-mixed zones with the flows between them. The page
       tests the printed results of Bezzo and Macchietto's mixing example against their own definitions: seven of the nine

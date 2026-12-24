@@ -2,7 +2,7 @@
 # models.yaml is canonical; this file must not contradict it.
 id: A2.10
 slug: bezzo-macchietto-zone-models
-title: "Bezzo and Macchietto (2004): zone models from a flow field, their spread and their printed errors"
+title: "Bezzo and Macchietto (2004): zone models from a flow field, their spread and the rate of a slow reaction"
 section: A
 status: planned
 tier: T2
@@ -33,7 +33,7 @@ origin_not_consulted:
     note: "Not on disk; not needed for the tests of this page."
 
 pymrm_min_version: "3.4.1"
-runtime_seconds: 87
+runtime_seconds: 131
 datasets:
   - bezzo-macchietto-2004-tables-1-2.csv
   - bezzo-macchietto-2004-fig5-6-tracer-maps.csv

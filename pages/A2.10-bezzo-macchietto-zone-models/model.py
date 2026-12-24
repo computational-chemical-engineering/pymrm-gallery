@@ -1,4 +1,4 @@
-"""Zone models of a stirred flow: table tests, section scores, and a tracer on a flow chosen by the page.
+"""Zone models of a computed tank flow: table tests, section scores, and a tracer on a flow chosen by the page.
 
 Source of the printed equations: Bezzo and Macchietto (2004), Computers and Chemical
 Engineering 28, 513-525 (criteria p. 517, zoning algorithm p. 515, zone balances
@@ -483,12 +483,21 @@ def strain_property(x, y, strength, d):
 
 
 def face_velocities(n, strength):
-    """Mean velocities on the faces of an n x n grid (m/s), divergence free by construction."""
+    """Mean velocities on the faces of an n x n grid (m/s), divergence free by construction.
+
+    Raises
+    ------
+    ValueError
+        If the flow enters through the right wall or leaves through the left one.
+    """
     g = np.linspace(0, LENGTH, n + 1)
     p = stream(g[:, None], g[None, :], strength)
     u, v = np.diff(p, axis=1), -np.diff(p, axis=0)
     u[abs(u) < 1e-15] = 0
     v[abs(v) < 1e-15] = 0
+    if u[0].min() < 0 or u[-1].min() < 0:
+        raise ValueError("the stream function must give inflow through the left wall and outflow "
+                         "through the right wall (u >= 0 on both); the tracer feed is c = 1 on the left wall")
     return u * n / LENGTH, v * n / LENGTH
 
 
@@ -868,6 +877,59 @@ def reuse(cfg, data):
     return D
 
 
+def finer_zones(cfg, s, d):
+    """Eq. 5 with one zone per cell on 50 x 50 and 100 x 100 cells, against a field on 200 x 200.
+
+    All errors are on the 0.2 m cells and against the same field, so the two zone sizes are
+    comparable.  ``without`` has ``cells_dispersion * d`` between the zones, ``with`` has
+    ``cells_exchange * d``.  The count ``refine_rises_small`` is the number of times of 3 at
+    which the 10 000 zones are further from the field than the 2500 zones, both without ``D``.
+    """
+    F = field(200, s, d, cfg.antidiffusion)
+    x = {t: to_cells(F[t], 200) for t in TIMES}
+    D = {}
+    for name, f in (("without", cfg.cells_dispersion), ("with", cfg.cells_exchange)):
+        for n in (M, 2 * M):
+            A, b = tracer_operator(n, s, f * d, False)
+            y = march(A, b, 50.0 / n, TIMES)
+            for t in TIMES:
+                D[f"fine_{n * n}_{name}_{t:.0f}"] = rms(to_cells(y[t], n) - x[t])
+    D["refine_rises_small"] = sum(D[f"fine_10000_without_{t:.0f}"] > D[f"fine_2500_without_{t:.0f}"]
+                                  for t in TIMES)
+    D["refine_rises_margin"] = min(abs(D[f"fine_10000_without_{t:.0f}"] / D[f"fine_2500_without_{t:.0f}"] - 1)
+                                   for t in TIMES)
+    return D
+
+
+def criterion(D, cfg):
+    """Cases of the dispersion table with ``D`` above or below ``|u| w / 2`` for zones of width ``w``.
+
+    ``|u| w / 2`` is the numerical dispersion of the flows between well-mixed zones (the mean
+    speed of the larger component times half the zone width).  Of the 24 cases (two flows, two
+    coefficients, zones of 1 m and 0.2 m, three times) the count above, the count of those where
+    dispersion between the zones lowers the error, the count below and the count of those where
+    it raises it.
+    """
+    out = dict(crit_above=0, crit_above_lowered=0, crit_below=0, crit_below_raised=0)
+    margin = np.inf
+    for flow, strength in (("chosen", cfg.strength), ("other", cfg.other_strength)):
+        u, v = face_velocities(M, strength)
+        half = max(abs(u).mean(), abs(v).mean()) * LENGTH / M / 2
+        for dk, d in (("big", cfg.dispersion), ("small", cfg.small_dispersion)):
+            for zs, width in (("m1", 5), ("m02", 1)):
+                for t in TIMES:
+                    w_, wo_ = (D[f"zd_{flow}_{dk}_{zs}_{k}_{t:.0f}"] for k in ("with", "without"))
+                    margin = min(margin, abs(w_ / wo_ - 1))
+                    if d > half * width:
+                        out["crit_above"] += 1
+                        out["crit_above_lowered"] += int(w_ < wo_)
+                    else:
+                        out["crit_below"] += 1
+                        out["crit_below_raised"] += int(w_ > wo_)
+    out["crit_margin"] = margin
+    return out
+
+
 def dispersion(cfg, data):
     """Dispersion between zones on two flows and two coefficients, and the refinement of zones.
 
@@ -896,6 +958,8 @@ def dispersion(cfg, data):
                         D[f"refine_{dk}_{k * k}_{t:.0f}"] = rms(sol[t][zk] - x[t])
                 for t in TIMES:       # one zone per cell: the march above, Eq. 5 without dispersion
                     D[f"refine_{dk}_2500_{t:.0f}"] = D[f"zd_chosen_{dk}_m02_without_{t:.0f}"]
+            if flow == "chosen" and dk == "small":
+                D.update(finer_zones(cfg, s, d))
     pairs = [(f, t) for f in ("chosen", "other") for t in TIMES]
     cmp = lambda dk, zs, op: [op(D[f"zd_{f}_{dk}_{zs}_with_{t:.0f}"],   # noqa: E731
                                  D[f"zd_{f}_{dk}_{zs}_without_{t:.0f}"]) for f, t in pairs]
@@ -904,6 +968,7 @@ def dispersion(cfg, data):
     D["disp_raises_small_02_other"] = sum(cmp("small", "m02", lambda a, b: a > b)[3:])
     D["disp_raises_big_m1_chosen"] = sum(cmp("big", "m1", lambda a, b: a > b)[:3])
     D["disp_raises_big_m1_other"] = sum(cmp("big", "m1", lambda a, b: a > b)[3:])
+    D.update(criterion(D, cfg))
     D["disp_margin"] = min(abs(r) for r in (cmp("big", "m02", lambda a, b: a / b - 1)
                                             + cmp("small", "m02", lambda a, b: a / b - 1)
                                             + cmp("big", "m1", lambda a, b: a / b - 1)))
