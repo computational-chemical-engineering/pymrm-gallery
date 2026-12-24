@@ -9407,8 +9407,11 @@ models:
       to improve the agreement of a Doyle-Fuller-Newman model with discharges at C/2, 1C and 1.5C. The page
       solves the model from the printed equations and numbers in pymrm, with solid diffusion in every
       particle. With the measured Bruggeman exponents put back, the smallest electrolyte concentration falls
-      to 1 % of its initial value within five minutes at 1C, which supports one of the paper's reasons for
-      replacing them, and the negative-electrode diffusivity is the more sensitive one at all three rates. The tuned
+      to 1 % of its initial value within five minutes at 1C with the electrolyte diffusivity of eq. 23 as the
+      coefficient of Fick's law, which supports one of the paper's reasons for replacing them; but Nyman et al.
+      (2008) define that polynomial for the thermodynamic driving force, and with their apparent diffusion coefficient
+      the time is more than 20 minutes. The negative-electrode diffusivity is the more sensitive one at all three
+      rates, also at 1C with the apparent electrolyte diffusivity. The tuned
       stoichiometric capacity window is close to the rated capacity, and in the model the per-rate diffusivity
       changes the fully relaxed voltage only through the discharged charge.
     section: J
@@ -9438,9 +9441,16 @@ models:
         Cited for its abstract only (model against measured discharges; the carbon diffusivity fitted to rate
         data; solution-phase diffusion limitation at high rates). DOI from docs/papers-inventory.yaml; the scan
         prints none.
+    consulted:
+      - authors: ["Nyman, A.", "Behm, M.", "Lindbergh, G."]
+        year: 2008
+        container: "Electrochimica Acta 53, 6356-6365 (ref. 48 of Chen et al.)"
+        doi: 10.1016/j.electacta.2008.04.023
+        note: >
+          Origin of eqs. 23 and 25 of Chen et al. (their Table 3 has the same coefficients). Read from the publisher PDF on page images: Tables 1 and 3,
+          eqs. 6 and 12, Figs. 11 and 12; the filled circles of Fig. 12 and the triangles of Fig. 11 are digitised.
     origin_not_consulted: >
-      Nyman, Behm and Lindbergh (2008, Electrochimica Acta 53, 6356; ref. 48 of Chen et al.), the origin of eqs.
-      23-25, was not consulted: the page uses the fits as Chen et al. print them. Ecker et al. (2015) and
+      Ecker et al. (2015) and
       Schmalstieg et al. (2018), cited by Chen et al. for literature activation energies and exchange currents,
       were not consulted either: the page is isothermal and uses none of their numbers.
       Chen et al. credit the model to Newman and his collaborators: Newman and Tiedemann (1975), Doyle, Fuller and

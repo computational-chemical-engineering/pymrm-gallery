@@ -1,0 +1,30 @@
+dataset_id: nyman-2008-fig12-apparent
+title: "Nyman et al. (2008), Fig. 12: apparent salt diffusion coefficient (filled circles)"
+status: complete
+
+source:
+  authors: ["Nyman, A.", "Behm, M.", "Lindbergh, G."]
+  year: 2008
+  title: "Electrochemical characterisation and modelling of the mass transport phenomena in LiPF6-EC-EMC electrolyte"
+  container: "Electrochimica Acta 53, 6356-6365"
+  doi: "10.1016/j.electacta.2008.04.023"
+  access: "Read from the publisher PDF on disk (TU Eindhoven library access); the markers were located on a 300 ppi render of the page, the axes calibrated on the gridlines and the frame."
+  licence: "all rights reserved (values read as facts from the markers; no figure or page image reproduced)"
+
+conditions:
+  quantity: "apparent salt diffusion coefficient D_LiPF6 of the flux in Eq. 6 divided by the solvent flux factor, m2/s"
+  system: "LiPF6 in EC-EMC, 298 K, 0.2 to 2.0 mol/dm3 (range of validity of the polynomials, Table 3)"
+  figure: "Fig. 12 (the filled circles; the open squares are the coefficient with respect to the thermodynamic driving force), journal page 6363"
+
+acquisition:
+  method: digitised
+  tool: "pdftoppm 300 ppi; marker centres by connected-component centroids and by eye on a 3x enlargement; Python with scipy.ndimage"
+  operator: "Claude Sonnet 5.5 (assisted), fix agent, 2026-12-24"
+  date: 2026-12-24
+  calibration: "y: gridlines 0 and 5e-10 m2/s (775.5 and 285.8 px rows of the 300 ppi render, 97.9 px per 1e-10 m2/s); x: frame lines 0 and 2.5 mol/dm3 (317 px per mol/dm3); both read from the gridline rows and frame columns of the image."
+  estimated_error: "5e-12 m2/s for isolated markers (1 to 2 %), 2e-11 m2/s at 0.2 mol/dm3 (overlapped markers); the abscissa is exact to 0.003 mol/dm3."
+
+columns:
+  - {name: c_mol_dm3, unit: mol/dm3, description: "salt concentration of the marker (the seven measured concentrations)"}
+  - {name: D_apparent_m2_s, unit: m2/s, description: "apparent salt diffusion coefficient read from the filled circle"}
+  - {name: reading_error_m2_s, unit: m2/s, description: "reading error: 5e-12 for an isolated marker (about 3 px of the 98 px per 1e-10 m2/s), 2e-11 at 0.2 mol/dm3 where the circle lies among the squares and crosses"}

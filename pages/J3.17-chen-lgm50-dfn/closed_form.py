@@ -10,6 +10,7 @@ from __future__ import annotations
 
 import numpy as np
 from pymrm.checks import find_roots
+from scipy.interpolate import PchipInterpolator
 
 from model import F_CONST, R_GAS, d_e, ocp_n, ocp_p, sigma_e
 
@@ -61,6 +62,18 @@ def printed(t7, t9, txt, t6):
 def coefficients(s, key):
     """A printed coefficient list (semicolon-separated strings) as floats."""
     return [float(v) for v in s[key].split(";")]
+
+
+def tabulated_de(c_dm3, d, scale=1.0):
+    """A diffusivity ``d_e(c, P)`` through measured points (``c_dm3`` in mol/dm3, ``d`` in m2/s).
+
+    Monotone cubic (PCHIP) between the points and the end value outside their range
+    (the measurements cover only that range); ``c`` in mol/m3, as for :func:`model.d_e`;
+    ``scale`` multiplies the readings (a sensitivity to their reading error).
+    """
+    f = PchipInterpolator(np.asarray(c_dm3, float), scale * np.asarray(d, float), extrapolate=False)
+    lo, hi = float(c_dm3[0]), float(c_dm3[-1])
+    return lambda c, P: f(np.clip(np.asarray(c, float) / 1000.0, lo, hi))
 
 
 def parameters(s, which="tuned", **change):

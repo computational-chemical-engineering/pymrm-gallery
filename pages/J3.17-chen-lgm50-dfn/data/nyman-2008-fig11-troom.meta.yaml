@@ -1,0 +1,30 @@
+dataset_id: nyman-2008-fig11-troom
+title: "Nyman et al. (2008), Fig. 11: lithium-ion transport number with respect to the room (triangles)"
+status: complete
+
+source:
+  authors: ["Nyman, A.", "Behm, M.", "Lindbergh, G."]
+  year: 2008
+  title: "Electrochemical characterisation and modelling of the mass transport phenomena in LiPF6-EC-EMC electrolyte"
+  container: "Electrochimica Acta 53, 6356-6365"
+  doi: "10.1016/j.electacta.2008.04.023"
+  access: "Read from the publisher PDF on disk (TU Eindhoven library access); the markers were located on a 300 ppi render of the page, the axes calibrated on the gridlines and the frame."
+  licence: "all rights reserved (values read as facts from the markers; no figure or page image reproduced)"
+
+conditions:
+  quantity: "lithium-ion transport number with respect to the room (Hittorf transport number), fitted to the whole set of experiments at each concentration"
+  system: "LiPF6 in EC-EMC, 298 K, 0.2 to 2.0 mol/dm3 (range of validity of the polynomials, Table 3)"
+  figure: "Fig. 11 (the triangles; circles: with respect to the solvent; crosses: single experiments), journal page 6362"
+
+acquisition:
+  method: digitised
+  tool: "pdftoppm 300 ppi; marker centres by connected-component centroids and by eye on a 3x enlargement; Python with scipy.ndimage"
+  operator: "Claude Sonnet 5.5 (assisted), fix agent, 2026-12-24"
+  date: 2026-12-24
+  calibration: "y: gridlines 0 and 0.45 (820 and 288.5 px rows of the 300 ppi render, 59.06 px per 0.05); x: frame lines 0 and 2.5 mol/dm3 (344.8 px per mol/dm3)."
+  estimated_error: "0.005 in t+ for isolated triangles, 0.01 at 0.2 mol/dm3; the centre of a triangle is read as the centre of its bounding box."
+
+columns:
+  - {name: c_mol_dm3, unit: mol/dm3, description: "salt concentration of the marker"}
+  - {name: t_plus_room, unit: "-", description: "transport number with respect to the room, read from the centre of the triangle"}
+  - {name: reading_error, unit: "-", description: "reading error of the triangle centre: 0.005 (about 3 px, with 59 px per 0.05), 0.01 at 0.2 mol/dm3 where it overlaps the circle"}

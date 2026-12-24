@@ -37,26 +37,37 @@ looked_up:
       Only the Butler-Volmer prefactor, pybamm/models/submodels/interface/kinetics/butler_volmer.py (2 j0 sinh), and the scaling of the
       exchange current, pybamm/parameters/standard_parameters_lithium_ion.py. The OCV tables and parameter files are not used.
 
+consulted:
+  - authors: ["Nyman, A.", "Behm, M.", "Lindbergh, G."]
+    year: 2008
+    title: "Electrochemical characterisation and modelling of the mass transport phenomena in LiPF6-EC-EMC electrolyte"
+    container: "Electrochimica Acta 53, 6356-6365 (ref. 48 of Chen et al.)"
+    doi: "10.1016/j.electacta.2008.04.023"
+    note: >
+      Origin of eqs. 23 and 25 of Chen et al. (Table 3: the same coefficients for the salt diffusion coefficient with respect to the thermodynamic
+      driving force and for the transport number with respect to the solvent mixture). Read from the publisher PDF on 300 ppi page images:
+      Tables 1 and 3, eqs. 6 and 12, Figs. 11 and 12. The filled circles of Fig. 12 (apparent salt diffusion coefficient) and the triangles of
+      Fig. 11 (transport number with respect to the room) are digitised.
+
 origin_not_consulted:
   - authors: ["Newman, J. S.", "Tiedemann, W.", "Doyle, M.", "Fuller, T. F."]
     container: "AIChE J. 21, 25 (1975); J. Electrochem. Soc. 140, 1526 (1993); J. Electrochem. Soc. 141, 1 (1994) (refs. 16, 8 and 9 of Chen et al.)"
     note: "Origin of the model as Chen et al. credit it (p. 1); not consulted."
-  - authors: ["Nyman, A.", "Behm, M.", "Lindbergh, G."]
-    container: "Electrochimica Acta (ref. 48 of Chen et al.)"
-    note: "Origin of eqs. 23-25; not consulted. The page uses the fits as Chen et al. print them."
   - authors: ["Ecker, M.", "Schmalstieg, J.", "et al."]
     container: "J. Electrochem. Soc. 162 (2015), 165 (2018) (refs. 19-21 of Chen et al.)"
     note: "Cited by Chen et al. for literature activation energies and exchange currents; the page is isothermal and uses none of their numbers."
 
 pymrm_min_version: "3.4.0"
 modules: [closed_form.py, studies.py]
-runtime_seconds: 264
+runtime_seconds: 290
 datasets:
   - chen-2020-table6.csv
   - chen-2020-table7.csv
   - chen-2020-table8.csv
   - chen-2020-table9.csv
   - chen-2020-text-numbers.csv
+  - nyman-2008-fig12-apparent.csv
+  - nyman-2008-fig11-troom.csv
   - check_values.csv
 
 validation:
@@ -73,10 +84,13 @@ adds: >
 agreement: >
   Not compared with measurements: the discharges are printed only as a figure (Fig. 17). Under the page's readings, the Table VII
   Bruggeman exponents with the rest of the set tuned bring the minimum electrolyte concentration to the chosen depletion threshold at
-  266.7 <!-- claim: k5_tdep_VIIb --> s at 1C, and discharge capacity is more sensitive to the negative diffusivity than to the positive
+  266.7 <!-- claim: k5_tdep_VIIb --> s at 1C with the electrolyte diffusivity of Chen et al.'s eq. 23 as the coefficient of Fick's law (Nyman et al. define it for the
+  thermodynamic driving force), and after 1337 <!-- claim: n1_tdep_app --> s, more than 20 <!-- claim: n3_tdep_min_min --> minutes, with the apparent diffusion
+  coefficient that Nyman et al. measured (read from their Fig. 12); and discharge capacity is more sensitive to the negative diffusivity than to the positive
   diffusivity at all three tested rates.
 
 caveats: >
-  Isothermal DFN with the printed OCP fits (the paper's simulations interpolate the measured OCV data, which the article does not print but says are available in the PyBaMM package; not used here); the factor 2 in Butler-Volmer, the depletion
+  Isothermal DFN with the printed OCP fits (the paper's simulations interpolate the measured OCV data, which the article does not print but says are available in the PyBaMM package; not used here); the depletion times use
+  both electrolyte diffusivities outside the range of the readings (Nyman et al.: \"valid between 0.2 and 2.0 mol/dm3\"); the factor 2 in Butler-Volmer, the depletion
   level, the reading of "a few minutes" and "noticeable", and F and R are page choices (CHOSEN). The sensitivities use one-at-a-time steps of
   ±0.1 in ln p on one grid.
