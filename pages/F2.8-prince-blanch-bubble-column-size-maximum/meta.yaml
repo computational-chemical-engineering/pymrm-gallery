@@ -1,0 +1,79 @@
+# Page metadata. Validated against models.yaml by scripts/check_metadata.py.
+# models.yaml is canonical; this file must not contradict it.
+id: F2.8
+slug: prince-blanch-bubble-column-size-maximum
+title: "Prince and Blanch (1990): in a bubble column the gas rate of the largest bubbles falls with height"
+section: F
+status: planned
+tier: T1
+priority: P2
+structures: [S2, S3, S11]
+phases: [gas-liquid]
+
+authors:
+  - name: "PyMRM Gallery contributors"
+    orcid: null
+
+reference:
+  authors: ["Prince, M. J.", "Blanch, H. W."]
+  year: 1990
+  title: "Bubble coalescence and break-up in air-sparged bubble columns"
+  container: "AIChE Journal 36(10), 1485-1499"
+  doi: "10.1002/aic.690361004"
+  note: >
+    Read from the page images (journal page = PDF page + 1484): Eqs. 1 to 6 (p. 1486), Eqs. 7 to 13 (p. 1487), Eqs. 14 to 21
+    (p. 1488), Eqs. 22, 25 and 26 (p. 1489), Eqs. 29 to 33 (p. 1490), the equilibrium calculation (pp. 1491 and 1494),
+    the column (p. 1492), Fig. 6 and its text (p. 1493), Fig. 13 (p. 1495), Eq. A5 (p. 1499). No PDF and no page
+    image is stored in the repository.
+
+other_sources_read:
+  - authors: ["Akita, K.", "Yoshida, F."]
+    year: 1973
+    container: "Industrial & Engineering Chemistry Process Design and Development 12(1), 76-80"
+    doi: "10.1021/i260045a015"
+    note: "Eq. 11 (p. 78), the gas hold-up, and Tables I and II (p. 77), its range; page F1.1."
+  - authors: ["Akita, K.", "Yoshida, F."]
+    year: 1974
+    container: "Industrial & Engineering Chemistry Process Design and Development 13(1), 84-91"
+    doi: "10.1021/i260049a016"
+    note: "Background: one sentence of p. 86 is quoted; water at 20 C from Table II."
+  - authors: ["Luo, H.", "Svendsen, H. F."]
+    year: 1996
+    container: "AIChE Journal 42(5), 1225-1233"
+    doi: "10.1002/aic.690420505"
+    note: "Eqs. 27 and 28, the second break-up law; page J2.8."
+  - authors: ["Deckwer, W.-D.", "Burckhart, R.", "Zoll, G."]
+    year: 1974
+    container: "Chemical Engineering Science 29(11), 2177-2188"
+    doi: "10.1016/0009-2509(74)80025-4"
+    note: "Eq. 1 (p. 2180), a dispersion coefficient of the liquid, used as a scale for the gas; page F2.1."
+
+pymrm_min_version: "3.4.1"
+runtime_seconds: 121
+datasets:
+  - prince1990-fig13-zero-salt.csv
+  - check_values.csv
+
+validation:
+  - "every row of the check table (collocation in the bubble size, no pivots, no pymrm) agrees within its rtol before the first result"
+  - "the pymrm column (upwind, extrapolated) against scipy's BDF on the same pivots: checks the height scheme"
+  - "observed orders in height and in bubble size, by self-convergence and against a second route"
+  - "the exact Jacobian against central differences; the gas volume at the upper port"
+  - "each claim has a break row that moves it"
+
+adds: >
+  pymrm carries bubble size as the field axis and height as the space axis in one Newton system. Without gas dispersion
+  scipy's solve_ivp does the job as well; the result with backmixing of the gas needs the boundary-value solve. The
+  coalescence and break-up terms are NumPy.
+
+agreement: >
+  Computed and digitised sizes at the upper port share an inner maximum below 4 cm/s, over all the unprinted inputs
+  scanned. The level is not predicted: it moves with the gas hold-up and the contact time, which the paper does not
+  print. The growth between the ports falls with gas rate in the data and has an inner maximum in the model. The
+  values are printed on the page and checked by CI.
+
+caveats: >
+  Fig. 6 is digitised. The hold-up is a correlation used below its water-air range at the lowest gas rate; water
+  properties, the contact length and the size distribution at the lower port are CHOSEN. Statements on the shape of the
+  curves stop at 3.5 cm/s, because laminar shear is switched on at 4.0 cm/s. The gas dispersion coefficient is a
+  multiple of a liquid value.

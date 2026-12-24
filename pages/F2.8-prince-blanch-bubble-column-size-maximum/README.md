@@ -1,0 +1,28 @@
+# F2.8: Prince and Blanch (1990): in a bubble column the gas rate of the largest bubbles falls with height
+
+Prince and Blanch (1990) measured the mean bubble volume at two heights of a bubble column at eight gas rates, and computed bubble sizes at the equilibrium between coalescence and break-up. The page carries the same two rate laws up the column, as one population balance in height and bubble size, and compares the maximum of the size at the two heights.
+
+- **Structures:** `S2` (marching in height), `S3` (boundary-value problem with gas dispersion), `S11` (population balance in the bubble volume)
+- **Reference:** M. J. Prince and H. W. Blanch, AIChE J. 36(10), 1485-1499 (1990), doi `10.1002/aic.690361004` (journal page = PDF page + 1484). Gas hold-up: K. Akita and F. Yoshida (1973), doi `10.1021/i260045a015`, Eq. 11 (page `F1.1`). Second break-up law: H. Luo and H. F. Svendsen (1996), doi `10.1002/aic.690420505`, Eq. 27 (page `J2.8`). Dispersion scale: W.-D. Deckwer, R. Burckhart and G. Zoll (1974), doi `10.1016/0009-2509(74)80025-4`, Eq. 1 (page `F2.1`). Background: K. Akita and F. Yoshida (1974), doi `10.1021/i260049a016`, p. 86.
+- **Data:** Fig. 6 and one point of Fig. 5, DIGITISED on page `J2.9` (tier 4) and loaded from there, as is Fig. 8; the zero-salt point of Fig. 13, digitised for this page; independent check values. Each file has a provenance sidecar.
+- **Status:** planned in `models.yaml` (set to published at publication)
+- **Runtime:** see `meta.yaml` `runtime_seconds`
+
+## Finding
+
+**In the `27 cm` bubble column of Prince and Blanch (1990) the gas rate that gives the largest bubbles falls with height: about 3.5 <!-- claim: c2b_rate_lower --> cm/s at `0.8 m` above the spargers and 1.75 <!-- claim: c2b_rate_upper --> cm/s at `1.8 m` (read from their Fig. 6).** The paper's own laws for coalescence and break-up shift it the same way when they are carried up from the lower port: to about 1.9 <!-- claim: c4_max_1m --> cm/s after `1 m` and about 1 <!-- claim: c4_max_4m --> cm/s after `4 m`. At equilibrium between the two processes, the state that the paper computes, these laws give no maximum: from `0.58` to `3.5 cm/s` the mean volume falls all the way, by a factor of 4 <!-- claim: c3_fall_min --> to 5.4 <!-- claim: c3_fall_max -->. So at a low gas rate a bubble size measured at one height is not an equilibrium size: at `0.58 cm/s` the computed volume at `1.8 m` is at most a quarter of the equilibrium volume. The sizes themselves are not predicted, because they move with the gas hold-up and the contact time, which the paper does not print.
+
+With the break-up law of Luo and Svendsen (1996) in place of the paper's, both statements stay but are weaker: the equilibrium volume falls by a factor of 2.2 <!-- claim: c9_fall_min --> to 3.1 <!-- claim: c9_fall_max --> over the same gas rates, and at `0.58 cm/s` the computed volume at `1.8 m` is 0.40 <!-- claim: c7_luo_share_min --> to 0.72 <!-- claim: c7_luo_share_max --> of the equilibrium volume. The maximum then lies at 1.0 <!-- claim: c9_min_1m --> to 1.2 <!-- claim: c9_max_1m --> cm/s after `1 m`.
+
+- **In the data.** From `1.746` to `3.493 cm/s` the volume changes by a factor 1.209 <!-- claim: c2b_lower --> at the lower port and 0.827 <!-- claim: c2b_upper --> at the upper port, far outside the reading error. The exact places of the two maxima are less certain than the shift.
+- **What the laws miss.** The measured growth between the ports falls with gas rate from 2.22 <!-- claim: r1_growth_first -->; the computed growth has an inner maximum. For the experiment the page does not establish why the maximum shifts.
+- **Distance from equilibrium at `0.58 cm/s`.** Over 120 cases of unprinted inputs and both break-up laws, the shortest rise from the measured lower-port size to `0.9` of the equilibrium volume is 1.81 <!-- claim: c6_rise_min --> m, more than the liquid left above that port.
+- **The level.** With the contact time as the one fitted constant the laws leave a factor 1.228 <!-- claim: c8_alone --> to the six points below `4 cm/s`, worse than one constant size, 1.164 <!-- claim: c8_constant -->; with the hold-up fitted as well, two constants, they leave 1.117 <!-- claim: c8_pair -->.
+- **Both ports from one rise.** One start volume at the spargers for all gas rates and one contact-time factor (two fitted constants) give both curves of Fig. 6 below `4 cm/s` within a factor 1.19 <!-- claim: r8_prince -->. The other break-up law does as well, so this does not choose between them.
+- **Backmixing.** With gas dispersion of one and two times a liquid value the largest relative drop of the upper-port volume is 0.046 <!-- claim: c10_drop_1 --> and 0.088 <!-- claim: c10_drop_2 -->; it leaves the maximum among the measured rates where it was.
+- **Misprints and conflicts in the paper.** None is new here. The readings of Eq. 19 (place of the factor 1/2), Eq. 29 (density) and Eq. 36 (an extra factor `2`) are findings of page `J2.9`.
+- **Limits.** Fig. 6 is digitised. The hold-up is a correlation; the lowest gas rate lies below its runs with water and air. Water properties, the contact length and the size distribution at the lower port are CHOSEN. The statements on shape stop at `3.5 cm/s`, because the laminar shear collisions switch on at `4.0 cm/s`.
+
+## Files
+
+`index.py` (the notebook source, paired with `index.ipynb`), `model.py` (the rate laws, the balance on fixed pivots, the pymrm column, and the studies as functions of one configuration for the break table), `test_model.py`, `data/` (the zero-salt point and the check values, each with a provenance sidecar).
