@@ -1,0 +1,38 @@
+dataset_id: giani-2005-fig7-plateaus
+title: 'Fig. 7 plateau symbols, CO conversion of sample E'
+status: complete
+source:
+  authors:
+  - Giani, L.
+  - Groppi, G.
+  - Tronconi, E.
+  year: 2005
+  title: Mass-Transfer Characterization of Metallic Foams as Supports for Structured Catalysts
+  container: Industrial & Engineering Chemistry Research 44(14), 4993-5002
+  doi: 10.1021/ie0490886
+  access: Publisher PDF held outside the repository (~/papers/pymrm-gallery/), lawful access. No PDF and no page image is
+    stored in this repository.
+  licence: all rights reserved (facts extracted; no figure or page image is reproduced)
+acquisition:
+  method: digitised
+  figure: Fig. 7a and 7b, journal page 4997
+  tool: poppler pdfimages + digitise_giani.py (numpy, scipy.ndimage; the script is kept outside the repository)
+  resolution: 600 dpi
+  procedure: Embedded 600 dpi 1-bit image; axes from the printed ticks; symbol centre = centre of the bounding box. Read before any comparison with a model. Only the symbols after light-off; at 3 % CO and 6000 cm3/min five triangles touch and only the first and last are read.
+  operator: Claude Opus 5.6 (assisted)
+  date: '2026-12-23'
+  estimated_error: 0.2 points for squares, 0.5 for triangles (anchor point unknown); 1 px = 0.10 points
+conditions: Foam E, 6 mm deep, 9 mm tube, CO in air; measured values
+columns:
+- name: flow_cm3_min_STP
+  unit: 'cm3/min at 273 K, 1 atm'
+  description: feed flow
+- name: CO_feed_pct
+  unit: '% v/v'
+  description: CO in the feed
+- name: foam_front_T_C
+  unit: 'C'
+  description: thermocouple at the inlet face
+- name: conversion_pct
+  unit: '%'
+  description: CO conversion

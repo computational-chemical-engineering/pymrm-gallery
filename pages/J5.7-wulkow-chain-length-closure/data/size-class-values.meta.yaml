@@ -1,0 +1,25 @@
+dataset_id: size-class-values
+title: "Averages, tail and peak from direct solves of every size class (no grid in chain length, no moment equation)"
+status: complete
+source:
+  authors: ["Wulkow, M."]
+  year: 1996
+  title: "The simulation of molecular weight distributions in polyreaction kinetics by discrete Galerkin methods"
+  container: "Macromolecular Theory and Simulations 5, 393-416"
+  doi: 10.1002/mats.1996.040050303
+  access: "Computed from Eq. 12 and the constants of pp. 412 and 413 with the rate of initiation ks I; not read from the paper."
+  licence: "computed values (no text, figure or page image reproduced)"
+acquisition:
+  method: computed by other routes, not by the page
+  resolution: "as printed by the scripts: 8 digits (termination), 4 to 5 digits (transfer)"
+  operator: "Claude Opus 5.6 (assisted): termination by the plan agent's script j57_term_route.py (fixed point on the loss frequency, RK4, FFT sums); transfer by the plan checker's scripts direct.py and gam.py (RK4 on all chains, recursion, FFT sums); numpy and scipy, no pymrm, no page code"
+  date: 2026-12-23
+  estimated_error: "termination P_w: 6e-5 between 12 and 24 time steps, 3e-3 between 131072 and 262144 classes, so about 1e-3 or less at 262144; transfer: P_w within 1e-4 of the moments"
+conditions: >
+  End of the batch, t = 150000 s; growing chains quasi-steady. Termination: k_t0 = 5e8, alpha = 0.4. Transfer: kl = 0.5.
+notes: "Independent of the page's grid route and moment route; they share the rate equations and constants."
+columns:
+  - {name: name, unit: "-", description: "quantity"}
+  - {name: value, unit: "-", description: "chain lengths in monomer units; mass above a length as a share of the dead polymer"}
+  - {name: size_classes, unit: "-", description: "number of chain lengths solved"}
+  - {name: route, unit: "-", description: "planner or checker script"}

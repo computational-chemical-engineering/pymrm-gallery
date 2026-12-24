@@ -876,8 +876,10 @@ print(f"Relative error in concentration on {R3['r3_band_lo'][0]} to {R3['r3_band
 # remove the missing terms one at a time, at T: (i) eq. 26 fed with those forms (the row where
 # eq. 37 is exact by construction); (ii) a normal curve with the film's share of the variance,
 # $k_2 = \gamma x(2/5 + 2\nu)$; (iii) the same plus the third cumulant
-# $k_3 = \gamma x(12/35 + 12\nu/5 + 6\nu^2)$ (Edgeworth). Row (ii) may not be this page's own:
-# Rosen's later paper (Ind. Eng. Chem. 46, 1590, 1954) was not read and may contain it.
+# $k_3 = \gamma x(12/35 + 12\nu/5 + 6\nu^2)$ (Edgeworth). Row (ii) is Rosen's own
+# later result: eq. 5 of Ind. Eng. Chem. 46, 1590 (1954), p. 1591, is the same expression, printed
+# for large $x$ (here $\gamma x$) as
+# $u = \frac{1}{2}[1 + \mathrm{erf}(\frac{3y/2x - 1}{2\sqrt{(1 + 5\nu)/5x}})]$.
 
 # %%
 def study_r4(K=K0, show=False):
@@ -1221,8 +1223,8 @@ print(f"Cause at T: the third cumulant removes a factor {R4['r4_skew_factor'][0]
 # carry; the film variance it also omits leaves a floor at $\nu > 0$. Nothing here concerns
 # eq. 36 ("accurate to 0.5 percent", quoted only), the film criterion
 # $\gamma x/\nu > 5$ (p. 391), elution (eq. 7) or axial dispersion. Rosen's later paper (Ind. Eng.
-# Chem. 46, 1590, 1954) was not read; it may contain eq. 37 with the film's variance, row (ii)
-# of R4, or other corrected forms.
+# Chem. 46, 1590, 1954) prints eq. 37 with the film's variance as its eq. 5, row (ii) of R4; its
+# table of 280 computed values is not compared here.
 
 # %% [markdown]
 # ## What pymrm adds

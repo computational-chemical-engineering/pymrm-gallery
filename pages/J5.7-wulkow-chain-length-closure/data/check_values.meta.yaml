@@ -1,0 +1,31 @@
+dataset_id: check-values
+title: "Independent check values for the page's functions (averages by moments, closing relation times a factor, range of kl, start of the batch, all size classes solved directly, gamma distribution)"
+status: complete
+source:
+  authors: ["Wulkow, M."]
+  year: 1996
+  title: "The simulation of molecular weight distributions in polyreaction kinetics by discrete Galerkin methods"
+  container: "Macromolecular Theory and Simulations 5, 393-416"
+  doi: 10.1002/mats.1996.040050303
+  access: >
+    The equations and constants are those of Wulkow (1996): Eq. 12 (p. 411), the balances and constants (p. 412), k_l (p. 413) and
+    the closing relation (p. 414). The values are computed from these equations, not read from the paper.
+  licence: "computed values (no text, figure or page image reproduced)"
+acquisition:
+  method: computed by other routes, not by the page
+  resolution: "12 significant digits or more; each row's rtol is the agreement the page must reach"
+  operator: "Claude Opus 5.6 (assisted): the plan agent's script j57_check_values.py and, for the rows own_, relation_, no_third_moment_, live_share_ and gamma_, the coordinator's script mk_check.py (numpy and scipy, no pymrm, no page code), 2026-12-24"
+  date: 2026-12-24
+  estimated_error: "about 1e-9 for the moment rows; the rows d_ take the growing chains as quasi-steady, which moves P_w by about 1e-4, hence their rtol of 1e-3 to 1e-2"
+conditions: >
+  End of the batch, t = 150000 s, unless a name ends in the time (t20 to t100 in 1000 s, t1000 to t30000 in s) or begins with t0_
+  (constant conditions of t = 0). Rate of initiation ks I, except printed_ (rate ks I M). The rows transfer_kl1_Pw and
+  transfer_kl1_D are defined with the third moment of the dead chains set to that of all chains (the growing share is dropped);
+  the page computes these two rows with the same definition.
+notes: >
+  94 rows, unchanged script output. The rows d_ come from a direct solve of every size class without a moment equation: they are
+  independent of the page's routes (same balances and constants). All other rows come from moment equations like the page's own, so they guard the transcription only.
+columns:
+  - {name: name, unit: "-", description: "quantity; units as in the row name and the equations"}
+  - {name: value, unit: "-", description: "value computed by the other route"}
+  - {name: rtol, unit: "-", description: "relative tolerance the page must meet"}

@@ -1,0 +1,43 @@
+dataset_id: abdulhalim2013-ga-points
+title: "Product f[A0] at the outlet of the packed tube, glycolaldehyde (GA), transketolase: Figs. 6a and 7a"
+status: complete
+provenance_tier:
+  tier: 4
+  note: DIGITISED figure reads, not a data table.
+source:
+  authors: ["Abdul Halim, A.", "Szita, N.", "Baganz, F."]
+  year: 2013
+  title: "Characterization and multi-step transketolase-omega-transaminase bioconversions in an immobilized enzyme microreactor (IEMR) with packed tube"
+  container: "Journal of Biotechnology 168, 567-575"
+  doi: 10.1016/j.jbiotec.2013.09.001
+  access: >
+    Open access (CC BY, footnote on p. 567). PDF held outside the repository; no PDF and no page image is stored here.
+  licence: "CC BY"
+acquisition:
+  method: digitised
+  figure: "Figs. 6a and 7a, journal page 573"
+  resolution: "1000 ppi bitmaps embedded in the PDF"
+  tool: "poppler pdfimages, template matching with numpy and scipy; the readings are the arrays of the plan check's file data40.py, kept in the build notes (gallery-p-notes/plancheck_i132/), not in the repository"
+  procedure: >
+    Axes from the frame and ticks. Marker centre by matching the marker shape. Triangles are referred to the centroid, not to
+    the middle of the bounding box: the middle would read a triangle that points down about 0.1 mM (Figs. 6a, 7a) low and one
+    that points up as much high. The page uses the Fig. 6a reading.
+  operator: "plan check (Claude Opus 5.6, assisted); sidecar and spot check of eight points of both files on the figure images by the builder"
+  date: "2026-12-24"
+  estimated_error: "0.05 mM (2 px at 600 ppi); the two figures differ by at most 0.08 mM"
+conditions: >
+  50, 25, 15, 10 mM GA with 100 mM hydroxypyruvate; 2, 5, 10, 20, 30 uL/min; tube 500 um x 5 cm; room temperature.
+notes: >
+  Consistency: product_fig7 / (1 - exp(-fig7_abscissa)) returns the feed of each point within 3 %. The paper gives no
+  error bars for these figures.
+columns:
+  - {name: flow_uL_per_min, unit: uL/min, description: "flow rate"}
+  - {name: feed_mM, unit: mM, description: "feed concentration of the varied substrate"}
+  - {name: product_fig6_mM, unit: mM, description: "f[A0] read from Fig. 6a"}
+  - {name: product_fig7_mM, unit: mM, description: "f[A0] read from Fig. 7a"}
+  - {name: fig7_abscissa, unit: "-", description: "abscissa of Fig. 7a, labelled ln(1-f); its values are -ln(1-f)"}
+  - {name: product_used_mM, unit: mM, description: "the reading used by the page"}
+use: "DIGITISED measurements: the fits of R3."
+redistribution_basis: >
+  Open access under CC BY; numerical values are facts (Feist, 1991; Art. 15n Auteurswet, DSM Art. 3). No figure or page
+  image is reproduced.

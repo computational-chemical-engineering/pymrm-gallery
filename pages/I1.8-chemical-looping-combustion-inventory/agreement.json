@@ -339,7 +339,7 @@
     },
     "m6_n": {
       "kind": "exact",
-      "value": 8,
+      "value": 19,
       "structural": true,
       "note": "Fig. 4 couples checked"
     },
@@ -350,9 +350,21 @@
       "min_margin": 0.05,
       "note": "Fig. 4 R_O one unit high (margin in half units)"
     },
+    "m6_n_round": {
+      "kind": "exact",
+      "value": 14,
+      "margin": 0.11518096305985637,
+      "min_margin": 0.05,
+      "note": "Fig. 4 R_O that round to the printed value (margin in half units)"
+    },
     "m5_roc": {
       "kind": "value",
       "value": 2.8000000000000003,
+      "rtol": 1e-09
+    },
+    "m5_roc_NiO": {
+      "kind": "value",
+      "value": 12.85197879290955,
       "rtol": 1e-09
     },
     "h_cr_min_pct": {
@@ -374,6 +386,65 @@
       "kind": "value",
       "value": 24.3712890330267,
       "rtol": 1e-05
+    },
+    "cq_dist_pct_0p2": {
+      "kind": "value",
+      "value": 2.601250968939084,
+      "rtol": 1e-06
+    },
+    "cq_dist_pct_0p4": {
+      "kind": "value",
+      "value": 3.348000032683718,
+      "rtol": 1e-06
+    },
+    "cq_dist_pct_0p6": {
+      "kind": "value",
+      "value": 2.7631727469966227,
+      "rtol": 1e-06
+    },
+    "cq_rule_pct_0p2": {
+      "kind": "value",
+      "value": 57.665490422957475,
+      "rtol": 1e-06
+    },
+    "cq_rule_pct_0p4": {
+      "kind": "value",
+      "value": 46.40703708342861,
+      "rtol": 1e-06
+    },
+    "cq_rule_pct_0p6": {
+      "kind": "value",
+      "value": 31.853455532245967,
+      "rtol": 1e-06
+    },
+    "cq_tot_pct_0p2": {
+      "kind": "value",
+      "value": 61.76676552026721,
+      "rtol": 1e-06
+    },
+    "cq_tot_pct_0p4": {
+      "kind": "value",
+      "value": 51.30874473283307,
+      "rtol": 1e-06
+    },
+    "cq_tot_pct_0p6": {
+      "kind": "value",
+      "value": 35.49679428148631,
+      "rtol": 1e-06
+    },
+    "cq_mc_gap": {
+      "kind": "bound",
+      "value": 0.00018158901295732094,
+      "max": 0.0006,
+      "basis": "chosen",
+      "note": "Delta X_s of the Monte Carlo at the quadrature's kappa over the quadrature's, 0.6 loop (about three times the spread over 12 seeds)"
+    },
+    "cq_const_gap": {
+      "kind": "bound",
+      "value": 6.550315845288424e-14,
+      "max": 1e-09,
+      "basis": "identity",
+      "note": "quadrature with constant rates against the exact loop, relative"
     },
     "c1_width_CH4": {
       "kind": "bound",
@@ -569,6 +640,61 @@
     "ro_R_O_Fe2O3Al2O3": {
       "kind": "value",
       "value": 0.044000561042218424,
+      "rtol": 1e-09
+    },
+    "ro_R_O_CaSO4": {
+      "kind": "value",
+      "value": 0.4700956410595442,
+      "rtol": 1e-09
+    },
+    "ro_R_O_Co3O4Co": {
+      "kind": "value",
+      "value": 0.26576963807388027,
+      "rtol": 1e-09
+    },
+    "ro_R_O_CoO": {
+      "kind": "value",
+      "value": 0.21351358565099024,
+      "rtol": 1e-09
+    },
+    "ro_R_O_CuOCu2O": {
+      "kind": "value",
+      "value": 0.10056571751838582,
+      "rtol": 1e-09
+    },
+    "ro_R_O_Cu2O": {
+      "kind": "value",
+      "value": 0.11180996708388367,
+      "rtol": 1e-09
+    },
+    "ro_R_O_CuAl2O4CuAlO2": {
+      "kind": "value",
+      "value": 0.044072923209150114,
+      "rtol": 1e-09
+    },
+    "ro_R_O_Fe2O3FeO": {
+      "kind": "value",
+      "value": 0.10018974619098611,
+      "rtol": 1e-09
+    },
+    "ro_R_O_Fe2TiO5": {
+      "kind": "value",
+      "value": 0.050088129310587724,
+      "rtol": 1e-09
+    },
+    "ro_R_O_Mn2O3": {
+      "kind": "value",
+      "value": 0.10134095127095831,
+      "rtol": 1e-09
+    },
+    "ro_R_O_Mn2O3Mn3O4": {
+      "kind": "value",
+      "value": 0.03378031709031943,
+      "rtol": 1e-09
+    },
+    "ro_R_O_NiAl2O4": {
+      "kind": "value",
+      "value": 0.09056738351457377,
       "rtol": 1e-09
     },
     "c5_fresh_0p5": {
@@ -843,8 +969,14 @@
     "m6_n_high": [
       "M_O = 32 g/mol (O2 for O)"
     ],
+    "m6_n_round": [
+      "M_O = 32 g/mol (O2 for O)"
+    ],
     "m5_roc": [
       "Fig. 4 R_O one unit high in the last digit"
+    ],
+    "m5_roc_NiO": [
+      "M_O = 32 g/mol (O2 for O)"
     ],
     "c1_width_CH4": [
       "d(CH4) = 1.5 in reaction (3)",
@@ -1004,6 +1136,39 @@
       "M_O = 32 g/mol (O2 for O)"
     ],
     "ro_R_O_Fe2O3Al2O3": [
+      "M_O = 32 g/mol (O2 for O)"
+    ],
+    "ro_R_O_CaSO4": [
+      "M_O = 32 g/mol (O2 for O)"
+    ],
+    "ro_R_O_Co3O4Co": [
+      "M_O = 32 g/mol (O2 for O)"
+    ],
+    "ro_R_O_CoO": [
+      "M_O = 32 g/mol (O2 for O)"
+    ],
+    "ro_R_O_CuOCu2O": [
+      "M_O = 32 g/mol (O2 for O)"
+    ],
+    "ro_R_O_Cu2O": [
+      "M_O = 32 g/mol (O2 for O)"
+    ],
+    "ro_R_O_CuAl2O4CuAlO2": [
+      "M_O = 32 g/mol (O2 for O)"
+    ],
+    "ro_R_O_Fe2O3FeO": [
+      "M_O = 32 g/mol (O2 for O)"
+    ],
+    "ro_R_O_Fe2TiO5": [
+      "M_O = 32 g/mol (O2 for O)"
+    ],
+    "ro_R_O_Mn2O3": [
+      "M_O = 32 g/mol (O2 for O)"
+    ],
+    "ro_R_O_Mn2O3Mn3O4": [
+      "M_O = 32 g/mol (O2 for O)"
+    ],
+    "ro_R_O_NiAl2O4": [
       "M_O = 32 g/mol (O2 for O)"
     ],
     "c4_dev_max": [
@@ -1279,10 +1444,49 @@
     ],
     "c15_mc_n_in": [
       "Monte Carlo only: kappa_A = 1.05 kappa"
+    ],
+    "cq_dist_pct_0p2": [
+      "continuing core, quadrature only: kappa_A = 1.05 kappa",
+      "continuing core closure under the per-visit rule"
+    ],
+    "cq_dist_pct_0p4": [
+      "continuing core, quadrature only: kappa_A = 1.05 kappa",
+      "continuing core closure under the per-visit rule"
+    ],
+    "cq_dist_pct_0p6": [
+      "continuing core, quadrature only: kappa_A = 1.05 kappa",
+      "continuing core closure under the per-visit rule"
+    ],
+    "cq_rule_pct_0p2": [
+      "continuing core, quadrature only: kappa_A = 1.05 kappa",
+      "continuing core closure under the per-visit rule"
+    ],
+    "cq_rule_pct_0p4": [
+      "continuing core, quadrature only: kappa_A = 1.05 kappa",
+      "continuing core closure under the per-visit rule"
+    ],
+    "cq_rule_pct_0p6": [
+      "continuing core, quadrature only: kappa_A = 1.05 kappa",
+      "continuing core closure under the per-visit rule"
+    ],
+    "cq_tot_pct_0p2": [
+      "continuing core, quadrature only: kappa_A = 1.05 kappa"
+    ],
+    "cq_tot_pct_0p4": [
+      "continuing core, quadrature only: kappa_A = 1.05 kappa"
+    ],
+    "cq_tot_pct_0p6": [
+      "continuing core, quadrature only: kappa_A = 1.05 kappa"
+    ],
+    "cq_mc_gap": [
+      "continuing core, quadrature only: kappa_A = 1.05 kappa"
+    ],
+    "cq_const_gap": [
+      "continuing core, quadrature only: kappa_A = 1.05 kappa"
     ]
   },
   "rows": {
-    "defined": 21,
-    "recorded": 21
+    "defined": 23,
+    "recorded": 23
   }
 }

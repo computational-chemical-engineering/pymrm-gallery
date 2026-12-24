@@ -1,0 +1,53 @@
+dataset_id: baath2022-table-s1-tfc
+title: 'Table S1 of Arnling Bååth et al. (2022): constants of the inverse series of TfC, global and local fits'
+status: complete
+provenance_tier:
+  tier: 2
+  note: Printed table of fitted constants (supporting information, p. S-5).
+source:
+  authors:
+  - Arnling Bååth, J.
+  - Jensen, K.
+  - Borch, K.
+  - Westh, P.
+  - Kari, J.
+  year: 2022
+  title: Sabatier Principle for Rationalizing Enzymatic Hydrolysis of a Synthetic Polyester
+  container: JACS Au 2, 1223-1231
+  doi: 10.1021/jacsau.2c00204
+  access: Journal text and supporting information read; figures read on the bioRxiv preprint 10.1101/2022.03.30.486378
+    (page = PDF page). Files held outside the repository; no PDF and no page image is stored in it.
+  licence: preprint CC-BY-NC 4.0 (facts extracted; no figure or page image is reproduced)
+acquisition:
+  method: table
+  resolution: as printed
+  figure: Tables S1A and S1B, p. S-5 of the supporting information
+  tool: page image at 200 dpi
+  procedure: Copied from the page image and compared with the text layer.
+  operator: builder (Claude Opus 5.6, assisted)
+  date: '2026-12-23'
+  estimated_error: none beyond the printed digits
+  completeness: TfC, inverse series only; the conventional constants, efficiencies, R2 and LCC are left out
+conditions: Constants fitted by the authors. No definition of the +- was found in the supporting information.
+columns:
+- name: fit
+  unit: '-'
+  description: global (Table S1A, shared constant and slope) or local (Table S1B, each curve alone)
+- name: CTAB_uM
+  unit: uM
+  description: surfactant concentration
+- name: Vmax_nmol_g_s
+  unit: nmol/(g s)
+  description: inv Vmax/S0*
+- name: Vmax_err
+  unit: nmol/(g s)
+  description: printed +-
+- name: KM_nM
+  unit: nM
+  description: inv KM
+- name: KM_err_nM
+  unit: nM
+  description: printed +-
+use: Comparison with the refit and with the binding constant of the balance.
+redistribution_basis: Numerical values are facts, not protected by copyright (Feist, 1991); extraction for scientific
+  research is covered by Art. 15n Auteurswet (DSM Art. 3). No figure, table image or page image is reproduced.

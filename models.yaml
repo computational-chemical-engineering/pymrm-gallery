@@ -2963,7 +2963,7 @@ models:
         sweep, plus the drawn correlation traced as a calibration control) is not
         yet reviewed. The re-analysis (results 1 to 3) uses no digitised marker; its
         bed voidage is fitted to a line drawn in Figure 2.
-    related: [A3.5, D1.3, B1.1, A2.3]
+    related: [A3.5, D1.3, B1.1, A2.3, I1.5]
 
   - id: B1.1
     slug: thiele-weisz-hicks
@@ -3263,6 +3263,32 @@ models:
     pymrm_api: [construct_grad, construct_div, newton, checks.find_roots, checks.observed_orders]
     data: {tier: 2, method: table, status: complete}
     related: [A4.3, A4.4, A4.8, B1.1, B1.4]
+
+  - id: B1.10
+    slug: feng-stewart-pore-network
+    title: "Feng and Stewart (1973): pore radii fitted to diffusion can leave the permeability open"
+    description: >
+      The Feng-Stewart flux equations for a cross-linked pore network, with one lumped radius, two, or
+      the full pore distribution. From the constants the paper prints for 18 samples the page computes
+      the permeability that each fit implies and the range that the diffusion fluxes allow. The fits
+      disagree least where the lowest pressure is at or below that at which the widest fitted pore has
+      equal Knudsen and molecular diffusivity; how far the fluxes fix the permeability depends on the
+      widest pore that the solid can hold. A plate with a pressure difference shows how soon that matters.
+    section: B
+    status: published
+    page: pages/B1.10-feng-stewart-pore-network/
+    tier: T2
+    priority: P3
+    structures: [S9]
+    phases: [gas-solid]
+    reference:
+      authors: ["Feng, C.", "Stewart, W. E."]
+      year: 1973
+      container: "Industrial & Engineering Chemistry Fundamentals 12(2), 143-147"
+      doi: 10.1021/i160046a001
+    pymrm_api: [construct_grad, construct_div, construct_boundary_value_matrices, NumJac, newton, checks.find_roots, checks.observed_orders]
+    data: {tier: 2, method: table, status: complete}
+    related: [A4.2, A4.3, A4.4, B1.9, B1.13]
 
   - id: B1.12
     slug: contour-averaged-particle
@@ -7073,9 +7099,10 @@ models:
     description: >
       Interphase force closures in separated-phase momentum balances give gas
       fraction and pressure gradient with no adjustable constant. The page
-      reproduces the tested model curves on the stated windows with borrowed
-      properties, infers the unprinted static saturation, finds that reading c
-      fits the 6 MPa water curve above the split with chosen N2 inputs,
+      reproduces the model curves of Figs 4, 5 and 9 on the stated windows with
+      borrowed properties, infers the unprinted static saturation, finds that
+      the printed equation with the gas-liquid drag active fits the 6 MPa water curve of Fig. 3 above the split but not the
+      0.3 MPa one (N2 chosen for both),
       locates that branch's fold, re-solves without the gas-liquid drag,
       and integrates the axial gas expansion as one monolithic system.
     section: G
@@ -7385,10 +7412,11 @@ models:
     slug: gallucci-membrane-film-limitation
     title: "Gallucci et al. (2013): membrane or bed-to-wall film, which limits the hydrogen flux"
     description: >
-      A review says thin Pd membranes made the bed-to-wall film the limiting step. On the
-      scale of flux elasticity its Fig. 16 decides that with no unprinted number, its Fig. 15
-      cannot without a permeate pressure the review does not print, and a pymrm membrane
-      module shows where the film starts to set the membrane area.
+      A review says thin Pd membranes made the bed-to-wall film the limiting step of
+      packed-bed membrane reactors. On the scale of flux elasticity its Fig. 16 shows a
+      limiting gas film in a permeation cell with sweep gas, not in a catalyst bed; its Fig. 15,
+      from a packed-bed model, does not show one up to four times the permeability; and a
+      pymrm membrane module shows where the film starts to set the membrane area.
     section: H
     status: published
     page: pages/H1.6-gallucci-membrane-film-limitation/
@@ -7645,11 +7673,13 @@ models:
     slug: bouwmeester-oxygen-membrane-characteristic-thickness
     title: "Surface exchange against Wagner diffusion in an oxide membrane (Bouwmeester, Kruidhof and Burggraaf 1994)"
     description: >
-      The characteristic thickness of a mixed-conducting oxide membrane is the small-gradient limit of the
-      thickness at which surface exchange halves the Wagner flux. At the pressure ratio of the experiment it
-      is compared with, moving the exchange-rate evaluation pressure for both faces from feed to permeate
-      increases that thickness by a factor of 316 <!-- claim: spread_D_over_C --> (an identity of the model class),
-      and none of the four readings shown gives the measured values.
+      The characteristic thickness L_c of a mixed-conducting oxide membrane is the small-gradient
+      limit of the thickness at which surface exchange halves the Wagner flux. At a pressure ratio of
+      about 10^4 that thickness depends on where the exchange rate is taken: 42 L_c with the rate at
+      the gas pressure of each face, 1.9 L_c at the pressure in the solid surface, and 3.5 L_c with
+      the rate averaged between the two (the page's choice, not the paper's). The thicknesses the
+      paper estimated from experiments are 3.8 and 4.2 L_c (650 and 800 C), with L_c at the feed
+      pressure of 1e5 Pa.
     section: H
     status: published
     page: pages/H1.10-bouwmeester-oxygen-membrane-characteristic-thickness/
@@ -7664,7 +7694,7 @@ models:
       container: "Solid State Ionics 72 185-194"
       doi: 10.1016/0167-2738(94)90145-7
     data: {tier: 2, method: table}
-    related: [H1.1, H1.7, B1.1, J3.4]
+    related: [H1.1, H1.2, H1.7, B1.1, J3.4]
 
   - id: H1.15
     slug: cechetto-ammonia-membrane-reactor
@@ -7808,15 +7838,47 @@ models:
       container: "AIChE Journal 42(8) 2382-2387"
       doi: 10.1002/aic.690420829
     data: {tier: 2, method: table}
-    related: [I1.3, I1.2, A3.12, A3.15]
+    related: [I1.3, I1.2, A3.12, A3.15, I1.5]
+
+  - id: I1.5
+    slug: open-cell-foam-vs-packed-bed
+    title: "Open-cell foam against a bed of spheres at the same pressure drop"
+    description: >
+      Giani, Groppi and Tronconi's metal foam as a support for a fast reaction, compared with a bed of spheres at the same gas,
+      flow, pressure drop, area per volume and conversion. The size of the advantage depends on the packed-bed correlation: the
+      page compares the one in the paper's Table 2 with three standard correlations and with the measured points of page A3.4,
+      and solves the bed with axial dispersion.
+    section: I
+    status: published
+    page: pages/I1.5-open-cell-foam-vs-packed-bed/
+    tier: T2
+    priority: P2
+    structures: [S3]
+    phases: [gas-solid]
+    predicts:
+      - volume and frontal area of a sphere bed that replaces an open-cell foam at the same pressure drop
+      - conversion of an externally limited bed with and without axial dispersion
+      - the tradeoff index between mass transfer and pressure drop of foam and packed bed
+    pymrm_api: [construct_grad, construct_div, construct_convflux_upwind, compute_boundary_values, checks.find_roots, checks.observed_orders]
+    reference:
+      authors: ["Giani, L.", "Groppi, G.", "Tronconi, E."]
+      year: 2005
+      container: "Industrial & Engineering Chemistry Research 44(14) 4993-5002"
+      doi: 10.1021/ie0490886
+    data: {tier: 2, method: table, status: complete, note: "Tables 1 and 2 are printed; Figs. 7, 8, 9, 10 and 14 digitised"}
+    note: >
+      Read in full from the page images (300 ppi). Axial dispersion, gas property values and the temperature of the flow in Eq. 9 are not
+      printed (properties were taken at the mean of the two thermocouples, p. 4997); the dispersion model and the air properties are the
+      page's own choice.
+    related: [A3.4, A3.5, I1.3, I1.4, A2.1, A1.1]
 
   - id: I1.7
     slug: reverse-flow-reactor
     title: "Reverse-flow reactor: how long may the half-cycle be?"
     description: >
       Matros and Bunimovich's 1996 review uses a relaxed model to explain how a reverse-flow bed traps the heat of a
-      lean exothermic reaction in the limit of very fast switching. This page solves that limit after correcting two
-      signs and one exponent, and then solves the switched bed itself with pymrm at cyclic steady state to measure how
+      lean exothermic reaction in the limit of very fast switching. This page solves that limit after correcting one
+      sign and one exponent, and then solves the switched bed itself with pymrm at cyclic steady state to measure how
       long a half-cycle may be before the trapped heat changes or is lost, and how the review's switching rules compare.
     section: I
     status: published
@@ -7857,14 +7919,17 @@ models:
       lets every particle enter each reactor at the mean conversion. This page checks the review's circulation
       numbers against its own enthalpy table, compares its reactivity table with the residence-time integral at
       tested points, and solves the coupled reactors with pymrm for the constant-rate law and a transfer operator
-      for the shrinking-core law. Under perfect mixing of solids, the same kinetic law in both reactors and
-      equal reduction and oxidation times, the symmetric loop needs an estimated
-      13.6 <!-- claim: h_cr_min_pct --> % to 19.6 <!-- claim: h_cr_max_pct --> % more oxygen
-      carrier than the mean-inlet estimate for a constant-rate carrier, and 18.4 <!-- claim: h_scm_min_pct --> %
-      to 24.4 <!-- claim: h_scm_max_pct --> % for a shrinking-core carrier under the review's per-visit rule,
-      over the review's range of the conversion change. The review calls its inventory a minimum for another
-      reason, the missing bubble-emulsion gas transfer resistance (p. 264); the loop gives a second reason,
-      inside perfectly stirred reactors.
+      for the shrinking-core law. With perfectly mixed solids, the same kinetic law in both reactors and
+      equal reduction and oxidation times and equal carrier mass, the symmetric loop needs 13.6 <!-- claim: h_cr_min_pct --> % to
+      19.6 <!-- claim: h_cr_max_pct --> % more carrier than the mean-inlet inventory for a constant-rate carrier,
+      over the review's range of the conversion change. For a shrinking-core carrier the excess is 18.4 <!-- claim: h_scm_min_pct --> % to 24.4
+      <!-- claim: h_scm_max_pct --> % under the review's rule that each visit starts on the curve of a
+      fresh particle, and 35.5 <!-- claim: cq_tot_pct_0p6 --> % to 61.8 <!-- claim: cq_tot_pct_0p2 --> %
+      if its unconverted material is always one compact core; in the second case the spread of the inlets
+      alone adds 2.6 <!-- claim: cq_dist_pct_0p2 --> % to 3.3 <!-- claim: cq_dist_pct_0p4 --> %. The
+      review ascribes its minimum to the gas transfer resistance, which it says can multiply the inventory
+      by "a factor from 2 to 10" (p. 264); the spread of the inlets is a second reason, inside perfectly
+      stirred reactors, and a smaller one.
     section: I
     status: published
     page: pages/I1.8-chemical-looping-combustion-inventory/
@@ -7890,7 +7955,8 @@ models:
       Abad, Adanez, Garcia-Labiano, de Diego, Gayan and Celaya, Chem. Eng. Sci. 62, 533-549 (2007) (ref. 124 of the
       review), which the review cites for the characteristic reactivity, Eq. 4 and the Fig. 24 data. Not on disk
       and not consulted; Eq. 4 and Table 12 are taken from the review, and the page derives the inventory formula
-      and checks the printed split rule.
+      and checks the printed split rule. Abad et al., Energy Fuels 21, 1843 (2007), the review's ref. 232, print the
+      same inventory relation for one reacting gas (their Eq. 14, p. 1850, citing the review's [124] among others).
     related: [B3.1, B3.2, J2.1, A2.8, I1.9]
 
   # ---------------------------------------------------------------- section J
@@ -9194,6 +9260,36 @@ models:
     data: {tier: 2, method: table, status: complete}
     related: [J3.5, J3.4, J3.17, B3.1, B3.2, J4.10]
 
+  - id: J3.36
+    slug: danilov-thin-film-solid-state-cell
+    title: "Danilov et al. (2011): a thin-film solid-state Li-ion cell and its recombination constant"
+    description: >-
+      A lithium film, 1.5 um of Li3PO4 and 320 nm of LiCoO2: how much voltage the solid electrolyte costs, which recombination
+      constant the paper's own electrolyte curves need, and how far that constant changes the largest steady current.
+    section: J
+    status: published
+    page: pages/J3.36-danilov-thin-film-solid-state-cell/
+    tier: T2
+    priority: P2
+    structures: [S4, S10]
+    phases: [solid]
+    predicts:
+      - Li-ion concentration profiles in the solid electrolyte
+      - diffusion and migration overpotential of the electrolyte
+      - lithium profile and usable charge of the electrode film
+      - largest steady current of the film against the recombination constant
+    pymrm_api: [construct_grad, construct_div, interp_cntr_to_stagg, NumJac, newton, checks.observed_orders, checks.find_roots]
+    reference:
+      authors: ["Danilov, D.", "Niessen, R. A. H.", "Notten, P. H. L."]
+      year: 2011
+      container: "Journal of The Electrochemical Society 158(3) A215-A222"
+      doi: 10.1149/1.3521414
+    also:
+      - {authors: ["Fabre, S. D.", "Guy-Bouyssou, D.", "Bouillon, P.", "Le Cras, F.", "Delacourt, C."], year: 2012, container: "Journal of The Electrochemical Society 159(2) A104-A115", doi: 10.1149/2.041202jes}
+      - {authors: ["Kazemi, N.", "Danilov, D. L.", "Haverkate, L.", "Dudney, N. J.", "Unnikrishnan, S.", "Notten, P. H. L."], year: 2019, container: "Solid State Ionics 334, 111-116", doi: 10.1016/j.ssi.2019.02.003}
+    data: {tier: 4, method: digitised, status: partial, note: "Figs. 3, 8, 11 and 12 taken from the vector paths; Table II as printed."}
+    related: [J3.4, J3.5, J3.17, J3.1]
+
   - id: J3.31
     slug: lifepo4-shrinking-core-electrode
     title: "Srinivasan and Newman (2004): a LiFePO4 electrode with a shrinking core, and which loss to reduce first"
@@ -9868,6 +9964,7 @@ models:
       - C1.1
       - B2.3
       - C1.2
+      - J4.19
     note: >
       The seven Exercise 9.15 points are the same points the fit is reported
       against, so that agreement is a goodness of fit; the one empirical claim is
@@ -9988,6 +10085,33 @@ models:
       Read in full from the page images. The split of the protein over the two enzymes and the sugars of the first
       sample are not printed; the page fits the first to Fig. 4 and reads the second from the figures.
     related: [J4.6, J4.2, J4.3, J4.4]
+
+  - id: J4.19
+    slug: pet-hydrolase-half-saturation-constant
+    title: "Arnling Bååth et al. (2022): what the half-saturation constant of a PET hydrolase counts"
+    description: >
+      Conventional and inverse Michaelis-Menten rate laws for two enzymes that hydrolyse solid PET, with the enzyme
+      bound to the surface sites kept in the balance. The page tests whether the constant of the inverse law measures
+      affinity at the published conditions without surfactant, puts the bound enzyme into the authors' own law for
+      the effect of a surfactant, and compares it with the digitised rates and with rival laws.
+    section: J
+    status: published
+    page: pages/J4.19-pet-hydrolase-half-saturation-constant/
+    tier: T3
+    priority: P2
+    structures: [S10]
+    phases: [liquid-solid]
+    predicts: [initial rate against enzyme dose and PET load, attack site density, enzyme needed for coverage]
+    reference:
+      authors: ["Arnling Bååth, J.", "Jensen, K.", "Borch, K.", "Westh, P.", "Kari, J."]
+      year: 2022
+      container: "JACS Au 2, 1223-1231"
+      doi: 10.1021/jacsau.2c00204
+    pymrm_api: [newton, NumJac, checks.check_jacobian, checks.find_roots]
+    data: {tier: 4, method: digitised, status: complete}
+    note: >
+      Journal text and supporting information read; figures read on the bioRxiv preprint 10.1101/2022.03.30.486378.
+    related: [J4.6, J4.2, J1.1, B3.1]
   - id: J5.1
     slug: ray-free-radical-moments
     title: "Method of moments (free radical)"
@@ -10265,6 +10389,32 @@ models:
     pymrm_api: [construct_convflux_upwind, construct_div, newton, checks.find_roots, checks.observed_orders]
     data: {tier: 0, method: table, status: complete}
     related: [J5.3, J5.1, J5.2, J2.1, J2.2, J2.6, J5.4, J5.8]
+  - id: J5.7
+    slug: wulkow-chain-length-closure
+    title: "Wulkow (1996): why the weight average hardly depends on the moment closure"
+    description: >
+      Wulkow's radical polymerisation with transfer to polymer, rebuilt from Eq. 12 and Table 3 as moment equations and as full
+      chain-length distributions on a graded grid. He finds that the closing relation of Hulburt and Katz works in this case.
+      For the weight average it does, and so does the same relation multiplied by 0, 2 or 10: transfer to polymer changes no
+      chain length, so the third moment cancels from the balance over all chains and returns only through the growing chains,
+      which hold little of the second moment. The page shows where that ends (strong
+      branching, an attack that rises faster than the chain length) and what the relation misses (the longest chains), and
+      compares the printed rate of initiation with the printed averages.
+    section: J
+    status: published
+    page: pages/J5.7-wulkow-chain-length-closure/
+    tier: T2
+    priority: P3
+    structures: [S11, S1]
+    phases: [liquid]
+    reference:
+      authors: ["Wulkow, M."]
+      year: 1996
+      container: "Macromolecular Theory and Simulations 5, 393-416"
+      doi: 10.1002/mats.1996.040050303
+    pymrm_api: [construct_convflux_upwind, construct_grad, construct_div, newton, checks.find_roots, checks.check_jacobian]
+    data: {tier: 2, method: table, status: partial, note: "Table 3 as printed; curves of Fig. 4 and peaks of Figs. 5 to 7 digitised and labelled"}
+    related: [J2.1, J5.1, J5.3, J5.6, J5.8, J2.4, J2.5]
   - id: J5.8
     slug: soares-hamielec-site-deconvolution
     title: "Soares and Hamielec (1995): how many site types a chain-length distribution can show"
@@ -10508,6 +10658,43 @@ models:
       follow from Eq. 7 with the printed ratios, column volumes and switch times. The page varies the plate count and a
       common shift and compares three layouts. Mixed tanks stand for plates and are CHOSEN.
     related: [J1.13, J1.9, J1.11, I1.7, J1.10, A2.4]
+
+  - id: I1.32
+    slug: iemr-packed-tube-apparent-km
+    title: "Abdul Halim, Szita and Baganz (2013): one film cannot explain the apparent Km of two immobilised enzymes"
+    description: >
+      A packed-tube immobilised enzyme microreactor whose apparent Michaelis constants fall with the flow rate, by 47.9 <!-- claim: printed_GA --> mM for a
+      transketolase and by 93.9 <!-- claim: printed_ERY --> mM for a transaminase from the lowest to the highest flow rate (read from Fig. 8 of the paper).
+      The paper suggests a liquid film around the beads and asks for further investigation. A film that lets through what the first enzyme
+      converts changes the constant of the second by at most about 3 <!-- claim: same_ERY_bound --> mM in the same kind of bed, so one such film
+      cannot explain both falls. The size of the changes is uncertain, as each constant is
+      fitted to only four points. With a textbook film coefficient a bed-and-bead model gives 0.2 <!-- claim: film_GA_change --> mM for the first
+      enzyme. The page also fits all 40 digitised conversions with other descriptions that have one Michaelis constant per enzyme. The cause of
+      the trend is not established.
+    section: I
+    status: published
+    page: pages/I1.32-iemr-packed-tube-apparent-km/
+    tier: T3
+    priority: P3
+    structures: [S3, S8]
+    phases: [liquid-solid]
+    predicts:
+      - apparent Michaelis constant of a packed immobilised-enzyme bed, fitted as the Lilly-Hornby slope
+      - film and intraparticle contribution to that constant over a flow range
+      - the change of the second enzyme's constant under the film that gives the first its change
+    pymrm_api: [ConvFluxTVD, construct_grad, construct_div, construct_coefficient_matrix, BlockLayout, newton, checks.check_jacobian, checks.find_roots, checks.observed_orders]
+    reference:
+      authors: ["Abdul Halim, A.", "Szita, N.", "Baganz, F."]
+      year: 2013
+      container: "Journal of Biotechnology 168, 567-575"
+      doi: 10.1016/j.jbiotec.2013.09.001
+    data: {tier: 4, method: digitised, status: complete}
+    note: >
+      Read in full from the page images (300 ppi). The Fig. 7 abscissa is -ln(1-f)
+      though labelled ln(1-f), and C/Q is a concentration as C times the tube volume over Q.
+      Voidage, diffusivities, bead porosity and the Michaelis constants of the co-substrates are not
+      printed and are chosen or scanned. The immobilised-enzyme mg/mL refers to the 100 uL loaded (p. 570; 0.1 mg/mL is given as 10 ug, p. 571).
+    related: [J4.6, A3.4, B1.4, D1.4]
 
   - id: H1.3
     slug: pd-membrane-concentration-polarisation

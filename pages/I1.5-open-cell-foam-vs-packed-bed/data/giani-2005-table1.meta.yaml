@@ -1,0 +1,44 @@
+dataset_id: giani-2005-table1
+title: 'Table 1, geometric properties of the metal foam samples'
+status: complete
+source:
+  authors:
+  - Giani, L.
+  - Groppi, G.
+  - Tronconi, E.
+  year: 2005
+  title: Mass-Transfer Characterization of Metallic Foams as Supports for Structured Catalysts
+  container: Industrial & Engineering Chemistry Research 44(14), 4993-5002
+  doi: 10.1021/ie0490886
+  access: Publisher PDF held outside the repository (~/papers/pymrm-gallery/), lawful access. No PDF and no page image is
+    stored in this repository.
+  licence: all rights reserved (facts extracted; no figure or page image is reproduced)
+acquisition:
+  method: table
+  figure: Table 1, journal page 4996
+  tool: poppler pdftoppm, 300 ppi
+  resolution: printed digits
+  procedure: Typed from the 300 ppi page image, digit by digit.
+  operator: Claude Opus 5.6 (assisted)
+  date: '2026-12-23'
+  estimated_error: half a unit in the last printed digit
+conditions: a and eps measured; dS and SV calculated by the authors (eqs 5, 7)
+columns:
+- name: sample
+  unit: '-'
+  description: sample letter
+- name: a_mm
+  unit: 'mm'
+  description: pore size
+- name: eps_pct
+  unit: '%'
+  description: open void fraction
+- name: cell_density_ppi
+  unit: '1/inch'
+  description: cell density
+- name: dS_mm
+  unit: 'mm'
+  description: strut equivalent cylinder diameter
+- name: SV_m2_m3
+  unit: 'm2/m3'
+  description: specific area

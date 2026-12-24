@@ -58,8 +58,9 @@ a central band of breakthrough fractions (stated on the page). The paper's model
   but not its skewness. Adding the film's variance moves the largest error at the corner only to
   0.0127 <!-- claim: r4_filmvar_T -->; adding the third cumulant brings it to
   0.00060 <!-- claim: r4_edgeworth_T -->. For a bed length group from 5 and a film group up to
-  0.1 the largest error of that Edgeworth form is 0.008 <!-- claim: ew_worst -->. Rosen's later paper
-  (Ind. Eng. Chem. 46, 1590, 1954) was not read and may contain the form with the film's variance.
+  0.1 the largest error of that Edgeworth form is 0.008 <!-- claim: ew_worst -->. The form
+  with the film's variance is Rosen's own: eq. 5 of his later paper (Ind. Eng. Chem. 46, 1590, 1954,
+  [doi:10.1021/ie50536a026](https://doi.org/10.1021/ie50536a026), p. 1591).
 - **Table IV.** The exact column reproduces at all but
   1 <!-- claim: r2_u_cells_off_print --> of the 5 <!-- claim: r2_u_total --> finite entries; at the σθ row printed "1.0" the print "0.808" is
   12.8 <!-- claim: r2_u_st1p0_halfunits --> half-units from 0.814416 <!-- claim: r2_u_st1p0 -->.

@@ -3924,18 +3924,16 @@ cases:
   basis: technology
   evidence: 92 citations (OA); characterises an immobilised-enzyme packed tube with kinetics and a cascade; one
     of few flow-biocatalysis papers giving both kinetic parameters and residence-time data.
-  reproduce: Packed-bed PFR with axial dispersion and immobilised Michaelis-Menten kinetics, two-step cascade; conversion
-    versus residence time (paper figures).
+  reproduce: Packed bed of porous beads with a film and Michaelis-Menten kinetics; apparent Km against flow rate for two
+    enzymes (paper Figs. 6 to 8).
   data: thin
   structures:
-  - S4
   - S3
+  - S8
   tier: T3
   priority: P3
   overlaps: J4.7 (immobilised enzyme pellet) is the particle-scale counterpart.
   pre2000: false
-  note: 'Weakest entry: the flow-biocatalysis literature is large but rarely prints a full reactor model with data.
-    Keep as a placeholder for the sub-area; replace if a better-documented study is found.'
   search_cluster: CIRC
   references:
   - role: primary
@@ -6429,7 +6427,6 @@ cases:
     measurements (figures).'
   data: figures
   structures:
-  - S3
   - S4
   - S10
   tier: T2

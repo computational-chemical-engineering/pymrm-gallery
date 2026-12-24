@@ -1,0 +1,35 @@
+dataset_id: wulkow-1996-fig4
+title: "Fig. 4 of Wulkow (1996): course of the basic run, DIGITISED"
+status: complete
+
+source:
+  authors: ["Wulkow, M."]
+  year: 1996
+  title: "The simulation of molecular weight distributions in polyreaction kinetics by discrete Galerkin methods"
+  container: "Macromolecular Theory and Simulations 5, 393-416"
+  doi: "10.1002/mats.1996.040050303"
+  access: >
+    Publisher PDF held outside the repository (~/papers/pymrm-gallery/), lawful access. No PDF
+    and no page image is stored in this repository.
+  licence: "all rights reserved (facts extracted; no figure or page image is reproduced)"
+
+acquisition:
+  method: digitised
+  figure: "Fig. 4, journal page 412 (PDF page 20)"
+  tool: "poppler pdftoppm at 400 ppi, page image; the planner's digitiser script in the private notes folder"
+  resolution: "400 ppi"
+  procedure: >
+    Axes calibrated on the drawn frame: bottom axis 0, tick 2.4e3 (0.6) 559.5 px above it; left axis t = 0, right frame t = 150, 911 px apart. Each curve read as the centre of its dark run in the column at t, by pixel position only, but after the computed curves were known to the reader. The solid line is the conversion (caption), the dotted line P_w, the dash-dot line P_n.
+  operator: "Claude Opus 5.6 (assisted)"
+  date: 2026-12-23
+  estimated_error: "about 1 px: 4 in P_w and P_n, 0.001 in conversion; 0.16 ks in time"
+  completeness: "7 times, 3 curves; the last column is just inside the right frame"
+
+conditions: >
+  Basic run (k_t = 3e7, k_l = 0). Used only as a labelled reading, never for a pass or fail verdict of the page.
+
+columns:
+  - {name: t_ks, unit: "1000 s", description: "time"}
+  - {name: conversion, unit: "-", description: "monomer conversion, solid line"}
+  - {name: Pw, unit: "-", description: "weight average, dotted line"}
+  - {name: Pn, unit: "-", description: "number average, dash-dot line"}

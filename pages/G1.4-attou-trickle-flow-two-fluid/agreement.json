@@ -419,6 +419,16 @@
       "value": 0.021166567501417856,
       "rtol": 1e-06
     },
+    "c5_rms_c_6_mu101": {
+      "kind": "value",
+      "value": 0.006890389633881704,
+      "rtol": 1e-06
+    },
+    "c5_rms_c_03_mu101": {
+      "kind": "value",
+      "value": 0.006082374827768172,
+      "rtol": 1e-06
+    },
     "c8_end_gap_6": {
       "kind": "value",
       "value": 2.408964482442748,
@@ -441,17 +451,17 @@
     },
     "c11_Lmin": {
       "kind": "value",
-      "value": 6.122778774301666e-07,
+      "value": 6.304461556819712e-07,
       "rtol": 1e-06
     },
     "c11_Lmax": {
       "kind": "value",
-      "value": 4.928237660667533e-06,
+      "value": 5.808056720199007e-06,
       "rtol": 1e-06
     },
     "c11_ratio": {
       "kind": "value",
-      "value": 0.0016427458868891775,
+      "value": 0.0019360189067330023,
       "rtol": 1e-06
     },
     "c13_T0": {
@@ -723,7 +733,7 @@
     },
     "c11_margin": {
       "kind": "bound",
-      "value": 0.008357254113110823,
+      "value": 0.008063981093266998,
       "min": 0.0,
       "basis": "chosen",
       "note": "c11_ratio at most 0.01; threshold fixed in the plan before the run (CHOSEN)"
@@ -772,6 +782,18 @@
       "kind": "exact",
       "value": 3,
       "note": "0.3 MPa split points beyond the He fold, reading c"
+    },
+    "c15_roots_min": {
+      "kind": "exact",
+      "value": 3,
+      "note": "roots of the closure at Re_L 40 and 45, water and N2 at 0.3 and 6 MPa, j_G 1e-4 m/s: three, so the fold does not vanish with a small gas flow"
+    },
+    "c15_flood_min": {
+      "kind": "bound",
+      "value": 0.9890478283636316,
+      "min": 0.95,
+      "basis": "chosen",
+      "note": "1 - alpha that solve_sweep returns at Re_L 55 past the fold, j_G 1e-4 m/s: the nearly flooded root; threshold fixed in the plan before the run (CHOSEN)"
     },
     "c5_nosol_c_6He": {
       "kind": "exact",
@@ -847,6 +869,30 @@
       "basis": "chosen",
       "structural": true,
       "note": "+-2 px reading error of the DIGITISED Fig. 4 curves over the curve value; data only"
+    },
+    "c3_stop_eg": {
+      "kind": "exact",
+      "value": 6.0,
+      "structural": true,
+      "note": "Re_L where a Fig. 3 curve ends: digitised (data) or read by hand at 300 ppi"
+    },
+    "c3_stop_ethanol": {
+      "kind": "exact",
+      "value": 20.5,
+      "structural": true,
+      "note": "Re_L where a Fig. 3 curve ends: digitised (data) or read by hand at 300 ppi"
+    },
+    "c3_drawn_end_eg": {
+      "kind": "exact",
+      "value": 9.9,
+      "structural": true,
+      "note": "Re_L where a Fig. 3 curve ends: digitised (data) or read by hand at 300 ppi"
+    },
+    "c3_drawn_end_ethanol": {
+      "kind": "exact",
+      "value": 23.1,
+      "structural": true,
+      "note": "Re_L where a Fig. 3 curve ends: digitised (data) or read by hand at 300 ppi"
     },
     "fig4_n": {
       "kind": "exact",
@@ -1426,6 +1472,20 @@
       "gas density at 1 bar inside f_GL",
       "temperature 20 K (degC read as K) everywhere"
     ],
+    "c5_rms_c_6_mu101": [
+      "f_GL removed everywhere (the same closure without gas-liquid drag)",
+      "Wammes bed porosity 0.40 for the printed 0.39",
+      "gas density at 1 bar inside f_GL",
+      "water viscosity of the Fig. 3 probe 1.02 mPa s for 1.01",
+      "temperature 20 K (degC read as K) everywhere"
+    ],
+    "c5_rms_c_03_mu101": [
+      "f_GL removed everywhere (the same closure without gas-liquid drag)",
+      "Wammes bed porosity 0.40 for the printed 0.39",
+      "gas density at 1 bar inside f_GL",
+      "water viscosity of the Fig. 3 probe 1.02 mPa s for 1.01",
+      "temperature 20 K (degC read as K) everywhere"
+    ],
     "c8_end_gap_6": [
       "Wammes bed porosity 0.40 for the printed 0.39",
       "gas viscosity set to the liquid viscosity everywhere",
@@ -1798,6 +1858,17 @@
       "gas viscosity set to the liquid viscosity everywhere",
       "temperature 20 K (degC read as K) everywhere"
     ],
+    "c15_roots_min": [
+      "f_GL removed everywhere (the same closure without gas-liquid drag)",
+      "gas viscosity set to the liquid viscosity everywhere",
+      "gas density at 1 bar inside f_GL",
+      "gas flux 1e-3 m/s for 1e-4 in the small-gas-flow probe of the fold"
+    ],
+    "c15_flood_min": [
+      "f_GL removed everywhere (the same closure without gas-liquid drag)",
+      "gas flux 1e-3 m/s for 1e-4 in the small-gas-flow probe of the fold",
+      "temperature 20 K (degC read as K) everywhere"
+    ],
     "c5_nosol_c_6He": [
       "f_GL removed everywhere (the same closure without gas-liquid drag)",
       "Wammes bed porosity 0.40 for the printed 0.39",
@@ -1834,8 +1905,8 @@
     "rd_inlet_n": []
   },
   "rows": {
-    "defined": 20,
-    "recorded": 20
+    "defined": 22,
+    "recorded": 22
   },
   "rows_nan": {
     "c8_bt_water_03": [
@@ -1939,6 +2010,12 @@
       "gas viscosity set to the liquid viscosity everywhere"
     ],
     "c5_rms_c_6He": [
+      "gas viscosity set to the liquid viscosity everywhere"
+    ],
+    "c5_rms_c_6_mu101": [
+      "gas viscosity set to the liquid viscosity everywhere"
+    ],
+    "c5_rms_c_03_mu101": [
       "gas viscosity set to the liquid viscosity everywhere"
     ],
     "c13_T0": [

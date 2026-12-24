@@ -22,16 +22,20 @@ acquisition:
     the repository) reproduces every row from them. Axes calibrated piecewise linear between the printed tick marks
     (located by scanning beside the axis lines; Fig. 3 abscissa log10). Model curves: column runs assigned to the
     three curve families (ethylene glycol, ethanol, the water pair) by iterated band assignment from hand anchors;
-    curve ends near the markers are truncated by the assignment. Below Re 41 the continuous 6 MPa line and the dotted
-    0.3 MPa line run a few pixels apart, the continuous line above, and the band assignment does not separate them:
-    water_pair is one track between the two lines. Above Re 41 the continuous
+    curve ends near the markers are truncated by the assignment: the digitised glycol and ethanol curves stop at Re_L
+    6.0 and 20.5, the drawn curves go on to 9.9 and 23.1 (read by hand on the 300 ppi page image, no points added).
+    The legend keys of all four series are broken (close dashes for water 6 MPa, wide dashes for water 0.3 MPa), but the
+    plot has one continuous thin line and one broken line, so the assignment of the continuous line to 6 MPa is the
+    inference made on the page (CHOSEN, readings b, c and d all put the 6 MPa curve on top at low Re_L). Below Re 41 the
+    continuous line (taken as 6 MPa) and the broken line (taken as 0.3 MPa) run a few pixels apart, the continuous
+    line above, and the band assignment does not separate them: water_pair is one track between the two lines. Above Re 41 the continuous
     6 MPa line and the separate dots of the 0.3 MPa line are kept as water_6MPa_split and water_0.3MPa_split. Markers:
     hole-filled ink blobs after a 9x9 opening; centroid; series from the ink fill fraction (open symbol about 0.6-0.7,
     filled circle 0.8-0.94, filled square 1.0) and blob size.'
   resolution: embedded 600 ppi bitmaps, every 5th pixel column kept for the curves
   operator: Claude Opus 5.5 (assisted), planner agent
   date: '2026-12-21'
-  estimated_error: +-2 px = +-0.0017 in beta_dyn, +-0.8 % in Re. For water_pair the track is uncertain by the distance
+  estimated_error: +-2 px = +-0.0017 in beta_dyn, +-0.8 % in Re (about 0.003 in beta_dyn at the split, where the curve is steep). For water_pair the track is uncertain by the distance
     of its two lines, not by 2 px. Five markers sit in clusters of touching symbols
     (series merged_cluster) and are not split; markers are not used for any result. Drawing accuracy of the original
     unknown.

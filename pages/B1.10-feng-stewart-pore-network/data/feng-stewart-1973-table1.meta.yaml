@@ -1,0 +1,59 @@
+dataset_id: feng-stewart-1973-table1
+title: 'Table I of Feng and Stewart (1973): pore distribution data and fitted constants of 18 solids'
+status: complete
+provenance_tier:
+  tier: 2
+  note: numbers printed in tables of the paper
+source:
+  authors:
+  - Feng, C.
+  - Stewart, W. E.
+  year: 1973
+  title: Practical Models for Isothermal Diffusion and Flow of Gases in Porous Solids
+  container: Industrial & Engineering Chemistry Fundamentals 12(2), 143-147
+  doi: 10.1021/i160046a001
+  access: publisher PDF held outside the repository, lawful access
+  licence: all rights reserved (facts extracted; no table image or page image reproduced)
+acquisition:
+  method: table
+  figure: Table I, journal pages 144 and 145
+  resolution: 300 ppi (native scan) and 450 ppi crops, read by eye; no text layer used
+  tool: poppler pdftoppm
+  procedure: Printed numbers transcribed character by character by the plan agent on enlarged page images and compared by the build agent with the page images. No value
+    was corrected.
+  operator: Claude Opus 5.6 (assisted)
+  date: '2026-12-23'
+  estimated_error: none beyond the printed rounding (half a unit in the last place)
+conditions: 'Radii in Angstrom, beta in g cm s-2 atm-1. eq16 stands for Eq. 15 with the radii of Eq. 16. The constants
+  of Cadle''s four solids are those of Table II (note b). Surface diffusivities are for nitrogen; the paper set
+  those of helium to zero (note a). W2 = 0.0000 of G-3B(2) and G-3B(2R): the fit would have been negative (note
+  d). Rows the plan flags, values as printed: Zn-0103T (r1 of Eq. 16 below r0.25), Foster Solid 2 and Corning (W1
+  + W2 above the void fraction), Foster Solid 1 and 2 (kappa of Eq. 14 times the void fraction does not follow the
+  other fits). Haldor Topsoe is printed with an o-slash.'
+columns:
+- name: experimenter, solid
+  unit: '-'
+  description: as printed
+- name: eps_inf
+  unit: '-'
+  description: total void fraction epsilon(infinity)
+- name: r25_A, r50_A, r75_A
+  unit: Angstrom
+  description: radii at 25, 50 and 75 % of the pore volume
+- name: eq13_epskappa, eq13_r1_A
+  unit: -, Angstrom
+  description: constants of Eq. 13
+- name: eq14_kappa
+  unit: '-'
+  description: constant of Eq. 14
+- name: eqNN_DsN2_cm2_s
+  unit: cm2/s
+  description: effective surface diffusivity of nitrogen
+- name: eqNN_beta
+  unit: g cm s-2 atm-1
+  description: fitted permeability
+- name: eq15_*, eq16_*
+  unit: -, Angstrom
+  description: 'W1, W2, r1, r2 of Eq. 15 with m = 2: radii fitted (eq15), radii from Eq. 16 (eq16)'
+redistribution_basis: Numerical values are facts, not protected by copyright (Feist, 1991); extraction for scientific
+  research is covered by Art. 15n Auteurswet (DSM Art. 3). No table image or page image is reproduced.

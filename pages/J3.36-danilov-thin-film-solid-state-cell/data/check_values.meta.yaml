@@ -1,0 +1,27 @@
+dataset_id: check-values
+title: "Independent check values for the page's functions (electrolyte faces and overpotentials, limiting currents, scales, electrode film)"
+status: complete
+source:
+  authors: ["Danilov, D.", "Niessen, R. A. H.", "Notten, P. H. L."]
+  year: 2011
+  title: "Modeling All-Solid-State Li-Ion Batteries"
+  container: "Journal of The Electrochemical Society 158(3), A215-A222"
+  doi: 10.1149/1.3521414
+  access: >
+    The equations are Eqs. 8 and 15 to 21 (pp. A216-A217) with the constants of Table II (p. A220). The values are
+    computed from these equations by a second route, not read from the paper.
+  licence: "computed values (no text, figure or page image reproduced)"
+acquisition:
+  method: computed by a second route, not by the page
+  resolution: "12 significant digits; each row's rtol is the agreement the page must reach"
+  operator: "Claude Opus 5.6 (assisted): the plan agent's script j336_check_values.py (numpy and scipy: Eq. 18 by Chebyshev collocation with 64 nodes and Radau, solve_bvp for the limiting currents, series and closed forms; no pymrm, no page code), 2026-12-23"
+  date: 2026-12-23
+  estimated_error: "none beyond floating point for the closed-form rows; the collocation rows changed by at most 1.5e-7 (relative) between 48 and 64 nodes"
+conditions: >
+  Discharge at 51.2 C = 5.12 A/m2 unless the row says 3.2 C (0.32 A/m2), 25 C, Table II, time from switch-on.
+  kr100 is a recombination constant of 0.90e-6 m3/(mol s), krprinted the printed 0.90e-8.
+notes: "95 rows; the script's output, unchanged. The face, overpotential, depletion and limiting-current rows come from another discretisation than the page's; the closed-form rows guard the transcription only."
+columns:
+  - {name: name, unit: "-", description: "quantity; units as in the row name and the equations (concentrations in mol/m3)"}
+  - {name: value, unit: "-", description: "value computed by the second route"}
+  - {name: rtol, unit: "-", description: "relative tolerance the page must meet"}

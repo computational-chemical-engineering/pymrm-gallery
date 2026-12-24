@@ -32,7 +32,7 @@ acquisition:
 conditions: >
   Feed pressures 10, 15, 20, 26 bar. Categories as in the legend: depletion, concentration
   polarisation, Pd membrane, membrane support; their definitions (which bulk average) are not
-  printed. The source is a permeation cell with sweep gas (Caravella et al. 2009, p. 622),
+  printed. The source is a permeation cell with sweep gas (Caravella et al. 2009, p. 623),
   not a catalyst bed.
 
 columns:

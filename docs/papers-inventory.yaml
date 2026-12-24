@@ -1122,7 +1122,7 @@
   supports:
     - {case: B1.10, role: "origin", status: unclaimed}
   notes: >-
-    Downstream of the published A4.3; validation is structural - test the two-radius claim.
+    Downstream of the published A4.3; the page tests what the fitted radii say about the permeability.
 
 - file: Fletcher1992-CPD-model-pt3-13C-NMR-EnergyFuels6-414.pdf
   old_names: ["ef00034a011.pdf"]

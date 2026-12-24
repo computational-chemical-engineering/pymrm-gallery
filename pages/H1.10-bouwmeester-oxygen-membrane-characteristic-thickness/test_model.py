@@ -47,3 +47,13 @@ def test_stored_claim():
     """The stored reading-A ratio against the check table."""
     ref, _ = _check("Lhalf_over_Lc_A_650")
     assert abs(load_claims(PAGE)["Lhalf_over_Lc_A"] / ref - 1.0) < 1e-9
+
+
+def test_reading_E_against_closed_form_and_claim():
+    """Reading E: pymrm at n = 160 against its closed form, and the stored half-flux ratio."""
+    c = _case("E")
+    exact = M.kirchhoff(c, 0.16)["J"]
+    sol = M.MembraneFV(c, 0.16, 160).solve()
+    assert sol["restarts"] == 0 and abs(sol["J"] / exact - 1.0) < 1e-5
+    assert abs(M.bvp_flux(c, 0.16) / exact - 1.0) < 1e-7
+    assert abs(M.l_half(c) / M.lc_case(c) / load_claims(PAGE)["Lhalf_over_Lc_E"] - 1.0) < 1e-9
