@@ -1,30 +1,29 @@
 id: C2.28
 section: C
-title: Soybean-oil transesterification (Noureddini-Zhu)
 catalog_reference: Noureddini & Zhu, Journal of the American Oil Chemists Society
   74 (1997)
 priority: P1
 tier: T1
-structures: S1
 status: needs-paper
+title: 'Noureddini and Zhu (1997): soybean-oil transesterification, and the sign of two activation energies'
+source_decision: 'DECIDED BY THE PLANNER 2026-12-24 FROM THE PAGE IMAGES (300 PPI, ALL SEVEN PAGES; JOURNAL PAGE = PDF PAGE + 1456).
+  THE PAPER CARRIES THE PAGE ALONE: EQS. 2-4, TABLE 1 (P. 1459), TABLE 2 AND THE FOLD FACTORS (P. 1462). TIME COURSES AND K(T) ARE
+  FIGURES ONLY (FIGS. 1-7), DIGITISED BY THE PLANNER AS EVIDENCE. UNIT OF K NOT PRINTED: L/(MOL MIN), SETTLED ON FIG. 5.'
+structures: [S1]
 reference:
   authors:
   - Noureddini, H.
   - Zhu, D.
   year: 1997
   title: Kinetics of transesterification of soybean oil
-  container: Journal of the American Oil Chemists Society 74 1457-1463
+  container: Journal of the American Oil Chemists' Society 74(11), 1457-1463
   doi: 10.1007/s11746-997-0254-2
 paper:
-  on_disk: null
+  on_disk: '/home/eajfpeters/Zotero/data/storage/J9XSB8CR/Noureddini - 1997 - Kinetics of transesterification of soybean oil.pdf'
   open_access: true
-  checked: '2026-12-13'
-blocker:
-  kind: paper
-  question: ''
-  detail: 'PDF not on disk; requested from zotero on 2026-12-13 (TR09 browser route).
-    Details and all references: docs/catalog-extension-2026-12.yaml.'
-  artifacts: []
-notes: 'Catalogue extension 2026-12-13. Data availability judged from abstracts: confirm
-  the paper prints its equations and data before building.'
-updated: '2026-12-13'
+  checked: '2026-12-24'
+blocker: null
+notes: 'Title, authors, volume, issue, pages read on the images; the DOI is not printed in the PDF (it is the catalogue''s, and the
+  publisher''s record found by web search has it). Case file held structures as a string and no issue number. Misprints M1 to M7 in
+  c228_EQUATIONS.md section 4. Freedman, Butterfield and Pryde 1986 (JAOCS 63 1375) is cited for the shunt; not on disk, not needed.'
+updated: '2026-12-24'
