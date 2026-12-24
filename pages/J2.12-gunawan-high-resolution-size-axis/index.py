@@ -29,7 +29,7 @@
 # A crystallizer model must carry the crystal size distribution along a size axis without smearing it, and numerical schemes for this are compared by their error on test problems. For a steady crystallizer, Table 9 of Gunawan, Fusman and Braatz (2004) gives their high-resolution scheme an error over 200 times smaller than that of the classical Lax-Wendroff scheme. **Rebuilt from the printed equations, that factor comes from one place, the face at zero size: with the zero density that the paper sets below zero size, the correction term of Lax-Wendroff lets extra crystals in there, almost as many as nucleation supplies, and the high-resolution scheme switches this term off.** With the term off at that face only, the summed error of Lax-Wendroff falls from 92 % of the crystals to 0.04 %; with it on there, that of the high-resolution scheme rises from 0.4 % to 87 %. So for this smooth distribution the gap between these two entries shows how each scheme treats the jump at zero size, not how accurately it carries crystals at larger sizes; for sharp distributions the high-resolution scheme is the more accurate one, as the paper shows.
 #
 # **Conditions.** This is Example 4 of the paper, 400 s after a start at the exact steady state, with a Courant number of 0.0017 at zero size. The percentages
-# hold for both growth laws of the example. The number of cells (2000) and the densities at cell centres are not printed. They are deduced: with them all six
+# hold for both growth laws of the example. The number of cells (2000) and the densities at cell centres are not printed (Eq. 3 defines cell averages). They are deduced: with them all six
 # entries of the table return within one unit of the last printed digit (1997 to 2002 cells do so as well).
 # In µm⁻³ µm⁻¹, the unit that follows from Table 8, the four errors are 9.2e-10, 3.7e-13, 4.0e-12 and 8.7e-10 for growth that does not depend on size.
 # The upwind entry does not depend on this face; its error is numerical diffusion, as the paper says (p. 2747).
@@ -542,7 +542,7 @@ def fig15(shift=0, phi0=1.0):
 
 
 F15, F15_CALC = fig15()
-say("**The extra crystals are also seen in the paper's Fig. 15.** Below 0.4 µm the Lax-Wendroff curve is <<a:.2f>> to <<b:.2f>> times the steady state, read at <<n:d>> places on the page image "
+say("**The extra crystals are also seen in the paper's Fig. 15.** The steady state drawn there is that of growth that does not depend on size; the ratio is nearly the same for both. Below 0.4 µm the Lax-Wendroff curve is <<a:.2f>> to <<b:.2f>> times the steady state, read at <<n:d>> places on the page image "
     "(one pixel is <<p:.0f>> % in this ratio); the ratio computed here for the number of crystals at steady state on the same grid is <<c:.3f>> for growth that depends on size and <<ci:.3f>> for growth that does not. The number of cells and the other readings were fixed without this figure.",
     a=F15.min(), b=F15.max(), n=len(F15), p=100 * (PIXEL15 - 1), c=F15_CALC, ci=ladder("indep", 1.0)[0][1])
 
@@ -1306,7 +1306,8 @@ print(f"run time (here {time.time() - T_START:.0f} s; " + ", ".join(f"{k} {v:.1f
 # 2. **Give a limiter the right density at zero size**, $B_0/G(0)$ with the nucleation rate of that moment, half a cell away from the first centre (`face="inflow"`), or use it as the boundary value of a pymrm balance.
 #    This needs $G(0) > 0$; `Crystallizer` raises otherwise. It helps at small Courant numbers.
 # 3. **Check the number balance.** Growth makes no crystals: $dN/dt = B_0 - N/\tau$. `number_balance` compares a run with it, for a constant nucleation rate or a function of time (`march` takes the same function as `nucleation`).
-#    Give it the time step `k` when that is not small against $\tau$. It finds crystals that enter through a face; it does not find smearing, so refine the grid as well.
+#    For a run of `march` whose time step is not small against $\tau$, give it `k`: it then counts the decay in the
+#    same steps, $1 - k/\tau$ each. For another time integration leave `k` out and keep the step small against $\tau$. It finds crystals that enter through a face; it does not find smearing, so refine the grid as well.
 # 4. **Keep the limiter for sharp seeds.** Compare a scheme on point values too: moments can be good when the distribution is not.
 #
 # The cases on which this was tried are in the table under Validation. `number_balance` raises when crystals stand in the last cell at the end of the run, and when more than 1 % of the expected crystals are missing, as after a seed has left the axis; a smaller loss at the large end shows only as a result below 1.

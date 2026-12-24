@@ -560,6 +560,7 @@ def number_balance(f_end, f_start, h, t, nucleation, tau=np.inf, k=None, tail=1e
         raise ValueError("no crystals are expected: nothing to compare with")
     ratio = f_end.sum() * h / expected
     if ratio < 1 - missing:
+        step = ", or the time step is not small against tau (for a run of `march` give k)" if k is None else ""
         raise ValueError(f"only {ratio:.3f} of the expected crystals are on the size axis: some left at the large end or "
-                         "through another face, or the time step is not small against tau (then give k)")
+                         "through another face" + step)
     return ratio
