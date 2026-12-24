@@ -439,8 +439,8 @@ for _k, _A_, _tt in (("short", B["A_level"], C0.times), ("long", B["A_run"], C0.
 _X3s = M.noise_cost(C0, B["fits"], B["A_d_lo"], C0.times)[2]   # conversion after 3 s at the lowest concentration
 say("**Use the long residence times.** At 3 to 33 s and an absorbance of <<as:.1f>> over the diameter the conversion is only <<x0:.1f>> to <<x:.1f>> %. "
     "The supplement gives a detection noise of 8 % of the change of absorbance after 3 s at 3 × 10⁻⁴ M (SI p. 7), which is about <<p:.1f>> % of the absorbance. "
-    "An error of <<er:.1f>> % of $c(0)$ at each outlet (random, independent) moves the flux by <<n1:.1f>> %, and the same error at the inlet "
-    "(systematic: all samples share it) by <<n2:.1f>> %, both more than the <<gl:g>> % that the run should settle. "
+    "An error of <<er:.1f>> % of $c(0)$ at each outlet (random, independent) moves the flux by <<n1:.1f>> %, and the same error in the inlet sample alone "
+    "(it enters every difference $c(0)-c(t)$) by <<n2:.1f>> %, both more than the <<gl:g>> % that the run should settle. "
     "At 33 to 330 s and an absorbance of <<A:.1f>> over the diameter the conversion reaches <<x3:.0f>> % and the same errors give <<n3:.1f>> and <<n4:.1f>> %. "
     "The paper analysed its 33 to 330 s samples off-line (p. 7), and dilution needs that as well.\n\n"
     "**What it costs.** The paper calls 25 × 10⁻⁴ M difficult to use because of the on-line detection (SI p. 13). In its 0.0730 cm flow cell <<mM:.2f>> mM reads an absorbance of about <<cell:.2f>> (788.9 per M, SI Fig. S3). The paper sets a limit of 1 for all its experiments, because the calibration is straight only below it (p. 3): "
