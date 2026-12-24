@@ -3264,6 +3264,31 @@ models:
     data: {tier: 2, method: table, status: complete}
     related: [A4.3, A4.4, A4.8, B1.1, B1.4]
 
+  - id: B1.10
+    slug: feng-stewart-pore-network
+    title: "Feng and Stewart (1973): pore radii fitted to diffusion can leave the permeability open"
+    description: >
+      The Feng-Stewart flux equations for a cross-linked pore network, with one lumped radius, two, or
+      the full pore distribution. From the constants the paper prints for 18 samples the page computes
+      the permeability that each fit implies and the range that the diffusion fluxes allow. The fits
+      disagree least where the lowest pressure is at or below that at which the widest fitted pore has
+      equal Knudsen and molecular diffusivity; how far the fluxes fix the permeability depends on the
+      widest pore that the solid can hold. A plate with a pressure difference shows how soon that matters.
+    section: B
+    status: planned
+    tier: T2
+    priority: P3
+    structures: [S9]
+    phases: [gas-solid]
+    reference:
+      authors: ["Feng, C.", "Stewart, W. E."]
+      year: 1973
+      container: "Industrial & Engineering Chemistry Fundamentals 12(2), 143-147"
+      doi: 10.1021/i160046a001
+    pymrm_api: [construct_grad, construct_div, construct_boundary_value_matrices, NumJac, newton, checks.find_roots, checks.observed_orders]
+    data: {tier: 2, method: table, status: complete}
+    related: [A4.2, A4.3, A4.4, B1.9, B1.13]
+
   - id: B1.12
     slug: contour-averaged-particle
     title: "Contour-averaged model for non-spherical catalyst particles"

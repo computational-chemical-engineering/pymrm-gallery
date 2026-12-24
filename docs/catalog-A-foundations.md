@@ -144,7 +144,7 @@ exercise. It is the perfect "why this library exists" demonstration.
 | B1.7 | Mears criteria | *IEC Proc. Des. Dev.* 10 (1971) | External/internal gradient screening | — | T0 | P1 |
 | B1.8 | Wheeler pore model | *Adv. Catal.* 3 (1951) | Effective diffusivity from pore structure | S3 | T0 | P2 |
 | B1.9 | Wakao–Smith random pore | *Chem. Eng. Sci.* 17 (1962) | D_eff for bidisperse pore systems | S3 | T1 | P2 |
-| B1.10 | Feng–Stewart pore network | *IEC Fundam.* 12 (1973) | Multicomponent pore transport | S9 | T2 | P3 |
+| B1.10 | Feng–Stewart pore network | *IEC Fundam.* 12 (1973) | Permeability left open by pore radii fitted to diffusion | S9 | T2 | P3 |
 | B1.11 | Multicomponent pellet with MS/DGM | Ethanol dehydrogenation, SMR pellets | Coupled selectivity in pellets | S9+S3 | T1 | P2 |
 | B1.12 | Contour-averaged non-spherical pellet | Peters (this suite's `particle_model` project) | η for arbitrary pellet shape via 1D reduction | S13 | T3 | *deferred* |
 | B1.13 | Gheorghiu–Coppens optimal pore networks | *AIChE J* 50 (2004) | Large pores in a nanoporous pellet, yield against catalyst content | S6 | T2 | P2 |

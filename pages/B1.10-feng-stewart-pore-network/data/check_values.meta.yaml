@@ -1,0 +1,29 @@
+dataset_id: check-values
+title: "Independent check values for the page's functions (gas properties, fluxes, implied permeabilities, permeability ranges and plates)"
+status: complete
+source:
+  authors: ["Feng, C.", "Stewart, W. E."]
+  year: 1973
+  title: "Practical Models for Isothermal Diffusion and Flow of Gases in Porous Solids"
+  container: "Industrial & Engineering Chemistry Fundamentals 12(2), 143-147"
+  doi: 10.1021/i160046a001
+  access: >
+    The equations and constants are those of the paper: Eqs. 2-4 and 7 (p. 143), Eqs. 10-15 (p. 144), Table I (pp. 144-145),
+    Tables II and III (pp. 145-146); gas properties from Bird, Stewart and Lightfoot (2002). The implied permeabilities, the
+    ranges and the plates are not in the paper. The values are computed, not read from the paper.
+  licence: "computed values (no text, figure or page image reproduced)"
+acquisition:
+  method: computed by a second route, not by the page
+  resolution: "12 significant digits or more; each row's rtol is the agreement the page must reach"
+  operator: "Claude Opus 5.6 (assisted). Rows 1 to 34: the plan agent's script b110_check_values.py (numpy and scipy: closed forms against quadrature, linear programmes, plates by a root search in the plane of composition and pressure, compared there with solve_bvp). Rows 35 to 160: a second script (interior-point linear programmes on 4000 radii, plates by shooting with solve_ivp). No pymrm, no page code, 2026-12-23"
+  date: 2026-12-23
+  estimated_error: "none beyond floating point for the closed forms; range rows at rtol 5e-4 to 2e-3 depend on the grid of radii, plate rows at 1e-6 to 1e-5"
+conditions: >
+  Helium (z = 0) against nitrogen (z = L), pure gases, 298.15 K (CHOSEN; the paper prints neither). Rows per sample: fluxes within 2 % of the
+  printed two-radius fit at 10 pressures, pores up to twice the largest printed radius; plate at the geometric mean pressure with a
+  pressure difference of 5 %.
+notes: "160 rows; the scripts' output, unchanged. Units: beta1, beta2, lp_min and lp_max in g cm s-2 atm-1; beta_* and bound_* rows of the first 34 in 1e-6 g cm s-2 atm-1; plate_harshaw rows in mol cm-1 s-1 (flux times thickness)."
+columns:
+  - {name: name, unit: "-", description: "quantity and sample or condition"}
+  - {name: value, unit: "-", description: "value computed by the second route"}
+  - {name: rtol, unit: "-", description: "relative tolerance the page must meet"}
