@@ -8999,6 +8999,36 @@ models:
       Akita and Yoshida (1973), page F1.1. The salt solutions of the paper are not modelled.
     related: [F1.1, J2.1, J2.4, J2.5, J2.6, J2.7, J2.8]
 
+  - id: J2.10
+    slug: iveson-litster-growth-regime-map
+    title: "Iveson and Litster's granule growth regime map, tested on all 25 drum runs"
+    description: >
+      The map of granule growth regimes against pore saturation and a deformation number (impact energy over yield
+      stress), tested on the 25 drum runs of the paper. With the same glycerol content, 31 um and 60 um glass have
+      about the same yield stress and close saturations, and the map puts both in the induction region; in the drum the
+      first stays small for 4000 revolutions and the second grows at once. Neither the two coordinates of 1998 nor the
+      binder viscosity named in the revision of 2001 separates them. The page converts between the
+      coordinates of 1998 and 2001, a factor of 8 in the deformation number. A data page: pymrm contributes only a
+      root finder.
+    section: J
+    status: planned
+    tier: T2
+    priority: P2
+    structures: []
+    phases: [gas-liquid-solid]
+    reference:
+      authors: ["Iveson, S. M.", "Litster, J. D."]
+      year: 1998
+      container: "AIChE Journal 44(7), 1510-1518"
+      doi: 10.1002/aic.690440705
+    pymrm_api: [checks.find_roots]
+    data: {tier: 4, method: digitised, status: complete, note: "Figs. 5-8 of the map paper, Fig. 10 of Powder Technology 99 (1998) 234 and Fig. 13 of Powder Technology 117 (2001) 83, digitised; the surfactant series of Fig. 5 is left out"}
+    note: >
+      Read in full from the page images (300 ppi), with the follow-up of 2001 and the yield stresses of Iveson and
+      Litster, Powder Technology 99 (1998) 234. The inputs of the literature data in Fig. 8 are not printed. The paper
+      has no population balance.
+    related: [A1.7, E2.3, J2.1, J2.4, J2.6]
+
   - id: J3.4
     slug: doyle-fuller-newman
     title: "Doyle–Fuller–Newman lithium-ion battery model"

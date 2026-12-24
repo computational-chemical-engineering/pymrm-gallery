@@ -25,7 +25,8 @@ paper:
   open_access: null
   checked: '2026-12-24'
 blocker: null
-notes: 'The catalogue named Powder Technol. (1998); the map is in AIChE Journal (DOI on the document stamp). De = rho U^2/Y, without a factor 2.
-  Optional, would let De be recomputed for all points: Iveson and Litster 1998a, Liquid bound granule impact deformation and coefficient of
-  restitution, Powder Technol. ("in press" in this paper).'
+notes: 'The catalogue named Powder Technol. (1998); the map is in AIChE Journal (DOI on the document stamp). De = rho U^2/Y, without a factor 2; the
+  2001 paper uses rho U^2/(2Y) with half the velocity, a factor 8. Also read, both on disk in the same folder: Iveson and Litster, Powder Technol. 99
+  (1998) 234-242 (yield stresses, Fig. 10 has 60 um with glycerol) and Iveson et al., Powder Technol. 117 (2001) 83-97 (revised map). Finding: two
+  runs with the same glycerol content, 31 and 60 um glass, grow differently although the map puts both in the induction region.'
 updated: '2026-12-24'

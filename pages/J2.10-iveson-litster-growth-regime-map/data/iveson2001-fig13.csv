@@ -1,0 +1,12 @@
+system,s,St_def,regime_drawn
+iron ore + water,0.797,0.00644,nucleation
+iron ore + water,0.896,0.00632,steady
+iron ore + water,1.096,0.00609,rapid
+ballotini + water,0.815,0.00224,nucleation
+ballotini + water,0.917,0.00353,steady
+ballotini + water,0.995,0.00335,rapid
+ballotini + glycerol,0.819,0.000745,induction
+chalcopyrite + water,0.843,0.000989,nucleation
+chalcopyrite + water,0.887,0.000985,induction
+chalcopyrite + water,0.976,0.000953,induction
+chalcopyrite + water,1.065,0.000935,rapid
