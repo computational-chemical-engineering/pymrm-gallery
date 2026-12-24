@@ -28,12 +28,13 @@
 #
 # **A rate constant for CO2 with piperazine is only meaningful together with the CO2 diffusivity and solubility it was
 # derived with, because a flux in the fast-reaction regime fixes only a combination of the three. For the fluxes that
-# Derks et al. (2006) measured into fresh solution at 20 to 30 °C and up to 36 mbar CO2, the constant printed by Bishnoi
-# and Rochelle (2000) gives the mean of every series within 9 % with the properties of water that they used, and 10 % or
-# more too low with those of the solution. The runs do not show which properties are right: refitted with a gas-film
-# coefficient 10 % lower, their constant fits equally well with both. At 40 °C and up to 61 mbar both constants, each
-# with its own properties, give on average 11 and 14 % more flux than was measured; the reversibility of the reaction
-# explains only a small part of that, and the cause of the rest is not established.**
+# Derks et al. (2006) measured into fresh solution at 20 to 30 °C and up to 36 mbar CO2, and with their printed mass
+# transfer coefficients, the constant printed by Bishnoi and Rochelle (2000) gives the mean of every series within 9 %
+# with the properties of water that they used, and 10 % or more too low with those of the solution. The runs do not show
+# which properties are right: refitted with a gas-film coefficient 10 % lower, their constant fits equally well with
+# both. At 40 °C and up to 61 mbar both constants, each with its own properties, give on average 11 and 14 % more flux
+# than was measured; the reversibility of the reaction explains only a small part of that, and the cause of the rest is
+# not established.**
 #
 # Derks et al. made the comparison behind this before: they plot the product of rate constant and diffusivity instead of
 # the constant, "to avoid the comparison being influenced too much by the used estimation method for the diffusion
@@ -93,7 +94,7 @@ def say(text):
 # ## Background
 #
 # Piperazine reacts fast with CO2 and speeds up the absorption of CO2 in amine solutions. Its rate constant is
-# measured by absorbing CO2 into a solution and dividing the chemistry out of the flux, and for that the solubility and the
+# measured by absorbing CO2 into a solution and dividing the transport out of the flux, and for that the solubility and the
 # diffusivity of unreacted CO2 in the solution are needed. They cannot be measured with CO2 itself, because it reacts.
 #
 # - **Bishnoi and Rochelle (2000)** use a wetted-wall column with 0.2 and 0.6 M piperazine at 7 to 195 Pa of CO2 at the
@@ -282,7 +283,8 @@ plt.show()
 
 # %% [markdown]
 # **How to read the table.** Only the row "Bishnoi k2, water" is a prediction: that constant was measured in another apparatus, at
-# other pressures and at 0.2 and 0.6 M. The constant of Derks et al. was obtained from these runs. Their activation temperature also
+# other pressures and at 0.2 and 0.6 M. The constant of Derks et al. was obtained from the runs at 20 to 30 °C;
+# they left the point at 40 °C out of the fit (p. 6850). Their activation temperature also
 # rests on other data: the line in their Fig. 6 "neglects the data of Sun et al. (2005)", so it is read here as including the points of
 # Bishnoi and Rochelle.
 
@@ -291,7 +293,7 @@ f = B["flux"]
 say(f"**What the runs do not decide.** Bishnoi and Rochelle state that their gas-film correlation matches measurements within 10 % (p. 5534), and "
     f"the gas film holds 30 to 55 % of their resistance (p. 5532). Refitted with a gas-film coefficient 10 % lower or higher, the constant of Bishnoi "
     f"and Rochelle moves the series means at 20 to 30 °C by up to {f['c4_kg_shift']:.1f} points ({f['c4_kg_shift_06']:.1f} if only their 0.6 M series "
-    f"are fitted). That is as large as the gaps in the table. With the coefficient 10 % lower both property pairs fit equally well (rms "
+    f"are fitted). That is comparable with the difference between the two Bishnoi rows at 0.6 and 1.0 M, and less than half of it at 1.5 M. With the coefficient 10 % lower both property pairs fit equally well (rms "
     f"{f['c5_rms_BRmix_kg']:.1f} % with the solution properties, {f['c5_rms_BR_kg']:.1f} % with water). The table tests the constants as "
     "printed; the runs do not say which property set is right.")
 print("Bishnoi row for a gas-film coefficient x 0.9:", np.round(f["_kg"][0.9], 1), " x 1.1:", np.round(f["_kg"][1.1], 1))
@@ -579,8 +581,8 @@ say(f"The constant 53.7 becomes {u['c5_reuse_k2']:.1f} m³/(mol s) for the solut
 
 # %%
 say(f"- **Reversibility:** `one_line_hatta(E, c, ci, r, K)` gives the Hatta number from a measured enhancement factor with the 2:1 equilibrium. At "
-    f"{B['hatta']['c7_hatta_n']} runs in the eight series, with and without the equilibrium, it differs from the film's Hatta number by at most "
-    f"{B['hatta']['c7_hatta_gap']:.2f} %. For a loaded solution the bulk terms have to be added first.")
+    f"{B['hatta']['c7_hatta_n']} runs in the eight series that the rule keeps, with and without the equilibrium, it differs from the film's Hatta number by at most "
+    f"{B['hatta']['c7_hatta_gap']:.2f} %. Use it only there ($E_\\infty > 1.2\\,E$, with the reversible ceiling): closer to the ceiling it gives too high a value. For a loaded solution the bulk terms have to be added first.")
 
 # %% [markdown]
 # - **Related pages:** `F3.1`, `F3.2` and `F3.3` test the enhancement-factor formulas themselves (`F3.3` that of DeCoursey against the surface renewal
