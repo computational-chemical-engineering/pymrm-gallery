@@ -228,7 +228,7 @@ Added 2026-12-13 from a literature survey of 2000 to 2026 (plus missed earlier c
 
 | ID | Model | Canonical reference | Predicts | S | T | P |
 |---|---|---|---|---|---|---|
-| J8.1 | Vial freeze-drying, primary drying (Velardi-Barresi) | Velardi & Barresi, *Chemical Engineering Research and Design* 86 (2008) | Sublimation front and product temperature | S12+S3 | T1 | P1 |
+| J8.1 | Vial freeze-drying, primary drying (Velardi-Barresi) | Velardi & Barresi, *Chemical Engineering Research and Design* 86 (2008) | Sublimation front and product temperature | S12+S4+S7 | T1 | P1 |
 | J8.2 | Continuous spin freeze-drying with infrared heating | Van Bockstal et al., *European Journal of Pharmaceutics and Biopharmaceutics* 114 (2017) | Drying time and front position | S12+S3+S13 | T3 | P2 |
 
 

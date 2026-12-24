@@ -26,6 +26,6 @@ paper:
 blocker: null
 notes: 'Misprints that matter: p(Ti) of Table 1 is in bar and its last bracket is (1 - T/273.156); the two latent heats need 10^3 and are
   exchanged; exponent of alpha_II (Table 4) is +1/2; the constants of Eq. 66 do not satisfy the boundary conditions as printed. The
-  absolute times of Table 3 are not reproduced with the printed inputs (4 to 12 % short); the effect of the wall is. The case file was
+  absolute times of Table 3 are not reproduced with the printed inputs (5 to 12 % short); the effect of the wall is. The case file was
   stale: needs-paper, on_disk null, structures as a string.'
 updated: '2026-12-24'

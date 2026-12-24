@@ -17,7 +17,7 @@
 # %% [markdown]
 # ---
 # title: "Velardi and Barresi (2008): vial freeze-drying, and the heat that an effective shelf coefficient leaves out"
-# description: "The glass wall of a vial shortens freeze-drying by about 16 % in the model of Velardi and Barresi. Their effective coefficient for a model without a wall counts only the heat that the ice carries; with the same inputs drying then takes 7 to 9 % longer than in the wall model. The coefficient of the total heat gives the time within 1 %."
+# description: "The glass wall of a vial shielded from radiation shortens primary drying by about 16 % in the model of Velardi and Barresi. Their coefficient for a model without a wall, computed from the temperature drop over the ice, leaves out the heat that rises in the glass: on this page drying then takes 7 to 9 % longer than in the wall model, which Fig. 7 of the paper does not show. The coefficient of the total heat gives the time within 1 %."
 # categories: [sec:J, struct:S12, struct:S4, struct:S7, tier:T1, data:tier2]
 # date: 2026-12-24
 # ---
@@ -26,16 +26,22 @@
 #
 # **Catalog ID:** `J8.1` · **Structures:** `S12`, `S4`, `S7` · **Tier:** T1
 #
-# **Velardi and Barresi (2008) compute that the glass wall of a vial shortens freeze-drying by 16.2 %, because the ring of
-# glass under the wall also takes heat from the shelf; a model of their case gives 15.1 to 16.2 %. For a model without a wall
-# they propose an effective shelf coefficient, 20.25 W/m²/K, read from the temperature drop over the ice. It counts only the
-# heat that the ice carries, and leaves out the 12 % that rises in the glass: with the same inputs drying then takes 7 to 9 %
-# longer than in the wall model. The coefficient of the total heat, 22.8 W/m²/K, gives the time within 1 %, with a maximum
-# front temperature 0.3 to 0.7 K too high. So take the coefficient from the weight loss, not from temperatures in the ice.**
+# **In freeze-drying, the ring of glass under the wall of a vial takes heat from the shelf too: Velardi and Barresi (2008)
+# compute that this shortens primary drying by 16.2 % for a vial shielded from radiation, and the page's model of the same
+# case gives about the same cut. A model without a wall therefore needs a larger shelf coefficient. The paper's value for a
+# comparison of its two models, 20.25 W/m²/K, is computed from the temperature drop over the ice and misses the 12 % of the
+# heat that rises in the glass: on this page drying then takes 7 to 9 % longer than with the wall, a difference that the
+# paper's Fig. 7 does not show. The coefficient of all the heat, 22.8 W/m²/K, gives the time within 1 %. To measure it, take
+# the heat from the weight loss of the vial, and divide by the inner cross-section and by the temperature difference between
+# the shelf and the bottom of the product.**
 #
-# Two things in the paper are not reproduced. The drying times of Table 3 come out 4 to 12 % shorter with the printed inputs;
-# several single changes of an input bring both times back, so no cause is named. And in the paper's Fig. 7 the model with
-# 20.25 ends together with the detailed model, at about 9.2 h (read by eye), where this page finds the difference of 7 to 9 %.
+# Two things in the paper are not reproduced. The drying times of Table 3 come out 5 to 12 % shorter with the printed inputs,
+# and no cause is named. And in the paper's Fig. 7, which the authors call "fairly good" (p. 19), the model with 20.25 follows
+# the detailed model: the front temperatures lie within about 0.2 K and the curves end together at about 9.2 h (read by eye),
+# where this page finds about 1 K and 7 to 9 % more time. The paper prints no drying time for that run. Fig. 7 does not fit
+# Table 3 either. If case 1 (no wall, 11.1 h) has the 17.68 W/m²/K of case 2, and the other resistances only weaken the
+# effect of the shelf coefficient, then the front moves at most in proportion to that coefficient, and a model without a
+# wall with 20.25 needs at least 9.6 h.
 
 # %%
 # Bootstrap: the pymrm this page was checked with, and the gallery files it was
@@ -97,8 +103,10 @@ def say(text):
 # Velardi and Barresi (2008) model the glass wall beside the product as well. They find that it shortens drying, and give the
 # reason: the heat that the shelf gives to the glass "is exchanged with the product mainly at the bottom and in part at the
 # vial sidewall" (p. 16, repeated on p. 18). They then derive two simpler models. In model I, which has no wall, "the
-# value of $K_v$ in the model should be amplified" (p. 19). They determine the amplified value from the temperatures
-# of the detailed model. This page asks how large it is, what it leaves out, and what that costs.
+# value of $K_v$ in the model should be amplified" (p. 19). To compare the two models they compute the amplified value from
+# the temperatures of the detailed model. For experimental data, they write, it "would be a fitting parameter" (p. 19). They
+# call the agreement "fairly good" (p. 19) and conclude that for shielded vials the simplified models give "almost the same
+# results as the detailed one" (p. 21). This page asks what the computed value leaves out, and what that costs.
 
 # %% [markdown]
 # ## The published model
@@ -151,11 +159,11 @@ def say(text):
 # - **Latent heats.** The powers of ten need the opposite sign, and the two labels are exchanged: the heat of sublimation is
 #   the entry 2840.3, not 2687.4.
 #
-# The paper does not print the following inputs. All of them are CHOSEN here:
+# The paper does not print the following inputs for the runs of Table 3. All of them are CHOSEN here:
 #
 # | input | value | reason |
 # |---|---|---|
-# | water vapour pressure in the chamber | 9.75 Pa, and 15 Pa as second case | ice at the printed start temperature is in equilibrium with 9.75 Pa; 15 Pa is the total pressure, so the upper bound |
+# | water vapour pressure in the chamber | 9.75 Pa, and 15 Pa as second case | ice at the printed start temperature of the shelf is in equilibrium with 9.75 Pa; 15 Pa is the total pressure, so the upper bound. In the experiment of Fig. 3 the chamber vapour pressure is about 19 of 26 Pa (read by eye); the same share of 15 Pa is 11 Pa |
 # | vapour viscosity | 8e-6 Pa s | rounded value for water vapour at these temperatures |
 # | glass density, heat capacity | 2230 kg/m³, 830 J/kg/K | typical of borosilicate glass; used in the transient model only |
 # | first dried layer, end of the march | 0.01 $L$, 0.99 $L$ | transient model only: both ends are singular in its coordinates |
@@ -219,7 +227,8 @@ CUT, CUT_LO, CUT_HI = printed_cut(1, 2)
 RAD, RAD_LO, RAD_HI = printed_cut(3, 4)
 say(f"""The wall cuts the drying time by {100 * CUT:.1f} % without radiation (cases 1 and 2); the rounding of the two entries allows
 {100 * CUT_LO:.2f} to {100 * CUT_HI:.2f} %. With radiation (cases 3 and 4) the cut is {100 * RAD:.1f} % ({100 * RAD_LO:.1f} to
-{100 * RAD_HI:.1f} %).""")
+{100 * RAD_HI:.1f} %). The paper prints {100 * (t3.time_h[3] - t3.time_h[4]) / t3.time_h[1]:.1f} % for the step from case 3 to 4 (p. 16): the same
+{t3.time_h[3] - t3.time_h[4]:.1f} h divided by the time of case 1.""")
 
 # %% [markdown]
 # ## PyMRM implementation
@@ -345,7 +354,7 @@ for tag, p in (("975", {}), ("15", P15)):
         q = dry(m, **p)
         lines.append(f"| {m} | {p.get('p_c', VIAL.p_c):.2f} | {i['time']:.3f} | {q['time']:.3f} | {100 * C[f'{m}_{tag}']:.2f} | "
                      f"{i['Tmax']:.2f}, {q['Tmax']:.2f} |")
-lines.append(f"| transient | {VIAL.p_c:.2f} | {TR_NO['time']:.3f} | {TR['time']:.3f} | {100 * C['tr']:.2f} | {TR_NO['Tmax']:.2f}, {TR['Tmax']:.2f} |")
+lines.append(f"| transient, 0.01 to 0.99 $L$ | {VIAL.p_c:.2f} | {TR_NO['time']:.3f} | {TR['time']:.3f} | {100 * C['tr']:.2f} | {TR_NO['Tmax']:.2f}, {TR['Tmax']:.2f} |")
 say("\n".join(lines))
 ratios = time_ratios()
 off, halfring = (1 - dry("IIb", ring=g)["time"] / dry("I")["time"] for g in (0.0, 0.5))
@@ -359,6 +368,19 @@ of Table 3 allows ({100 * CUT_LO:.2f} to {100 * CUT_HI:.2f} %); model II lies ju
 If the ring takes no heat from the shelf, the cut is {100 * off:.2f} %. In the model the shelf is the only source of heat, so this follows
 from the boundary conditions and is no finding.""")
 
+# %%
+FIG6_READ = {240: 53.0, 245: 28.7, 250: 19.5, 260: 12.1, 280: 7.2, 300: 5.6}   # shelf K: drying time h at 15 Pa, read by eye from Fig. 6 (p. 17)
+
+
+def fig6_ratios(L=VIAL.L, kv=VIAL.Kv):
+    """Model IIb over the times read from Fig. 6 (15 Pa, shelf constant after 3 h, ramp start as in Table 3)."""
+    return np.array([dry("IIb", Ts1=float(T), p_c=15.0, L=L, Kv=kv)["time"] / x for T, x in FIG6_READ.items()])
+
+
+F8, F7 = fig6_ratios(), fig6_ratios(L=float(t1["L"]))
+say(f"""The times are short against Fig. 6 too (with the wall, 15 Pa; the ramp is taken to start as in Table 3, which the paper does not say): model IIb gives {F8.min():.2f} to {F8.max():.2f} of the times read by eye there with $L$ = {1e3 * VIAL.L:g} mm, and {F7.min():.2f} to {F7.max():.2f} with the
+{1e3 * float(t1["L"]):g} mm of Table 1 (the paper does not say which height Fig. 6 has).""")
+
 # %% [markdown]
 # **Is there one input that explains the miss?** The next cell changes one input at a time until model I needs the printed time of
 # case 1, and then computes case 2 with the same change (model IIb).
@@ -366,7 +388,7 @@ from the boundary conditions and is no finding.""")
 # %%
 REPAIR = [("shelf coefficient, W/m²/K", "Kv", 10.0, VIAL.Kv, 1), ("heat of sublimation, kJ/kg", "dHs", VIAL.dHs, 4e6, 1e-3),
           ("density of the dried layer, kg/m³", "rho_I", 0.0, VIAL.rho_I, 1), ("product height, mm", "L", VIAL.L, 11e-3, 1e3),
-          ("water vapour pressure, Pa", "p_c", VIAL.p_c, 30.0, 1), ("Knudsen constant $c_1$, 1e-6", "c1", 3e-6, VIAL.c1, 1e6)]
+          ("Knudsen constant $c_1$, 1e-6", "c1", 3e-6, VIAL.c1, 1e6)]
 
 
 def repairs(**kw):
@@ -385,8 +407,28 @@ say("\n".join(["| input changed | used here | value that gives case 1 its 11.1 h
 MISS = [abs(i["Tmax"] - t3.Tmax_K[1]) for *_, i, _ in REP]
 REP_GAP = [abs(q["time"] - t3.time_h[2]) for *_, q in REP]
 say(f"""{sum(g < half for g in REP_GAP)} of the {len(REP)} single changes bring case 2 to the printed 9.3 h as well. The times therefore do not
-single out an input, and no cause is named. None of the six gives all four printed entries: the temperatures of case 1 miss by {min(MISS):.2f} to
-{max(MISS):.2f} K.""")
+single out an input, and no cause is named. Each of the {len(REP)} changes an input that the paper prints, and none gives all four printed entries: the temperatures of case 1 miss by {min(MISS):.2f} to
+{max(MISS):.2f} K. The water vapour pressure cannot repair case 1: at its upper bound, 15 Pa, model I needs {dry("I", **P15)["time"]:.2f} h.""")
+
+# %% [markdown]
+# **Does the difference between 20.25 and the wall model survive the miss?** The next cell makes each of these changes in both models, computes the mean of Eq. 57
+# again for the changed vial, and compares model I with that mean to the wall models II and IIb.
+
+# %%
+def both_models(rep=REP, coefficient=0):
+    """Per single change: model I with its own mean coefficient (0: Eq. 57, 1: total heat) over II and IIb, minus 1."""
+    out = []
+    for (_, key, _, _, unit), (_, _, c, _, _) in zip(REPAIR, rep):
+        x = c / unit
+        K = M.mean_coefficients(M.replace(VIAL, **{key: x}))[coefficient]
+        t = dry("I", **{key: x, "Kv": K})["time"]
+        out += [t / dry(m, **{key: x})["time"] - 1 for m in ("II", "IIb")]
+    return np.array(out)
+
+
+BOTH = both_models()
+say(f"""With any of these {len(REP)} changes made in both models, and Eq. 57 computed again, model I takes {100 * BOTH.min():.1f} to {100 * BOTH.max():.1f} % longer than the
+wall models. The difference found below with the printed inputs survives the miss.""")
 
 # %% [markdown]
 # ### Where 20.25 comes from
@@ -400,16 +442,31 @@ single out an input, and no cause is named. None of the six gives all four print
 # is $Q/(T_s - T_B)$. Both are per product cross-section.
 #
 # An estimate needs only printed numbers. If product and glass had one temperature at each height, the shelf heat would be
-# $K_v (R_e/R_i)^2 (T_s - T_B)$, and the ice would carry the fraction $a_{II}$ of it, a weight in the paper's Table 4 (p. 20):
+# $K_v (R_e/R_i)^2 (T_s - T_B)$, and the ice would carry the fraction $a_{II}$ of it, its share of the axial conductance and a weight in the paper's Table 4 (p. 20).
+# It is an estimate of the heat share of the ice, which differs where product and glass are not at one temperature:
 #
 # $$K_{v,\mathrm{Eq.57}} \approx K_v \left(\frac{R_e}{R_i}\right)^2 a_{II}, \qquad
 #   a_{II} = \left[1 + \frac{\lambda_{gl}(R_e^2 - R_i^2)}{k_{II} R_i^2}\right]^{-1} .$$
 
 # %%
-def product_gap(**kw):
+def product_gap(power=1.0, **kw):
     """Relative gap between Kv (Re/Ri)^2 a_II and the mean of Eq. 57."""
     v = M.replace(VIAL, **kw)
-    return v.Kv * v.area_ratio * v.ice_share / M.mean_coefficients(v)[0] - 1
+    return v.Kv * v.area_ratio**power * v.ice_share / M.mean_coefficients(v)[0] - 1
+
+
+def eq57_in_time(levels=80, **kw):
+    """Eq. 57 on the stored transient run: coefficient per time step, its time mean and maximum."""
+    r = _transient(levels, True, tuple(sorted(kw.items())), ())
+    v = M.replace(VIAL, **kw)
+    t, h = r["t"][1:] * 3600, r["h"][1:]
+    Ts = np.array([v.shelf(x) for x in t])
+    K = v.kII / (v.L * (1 - h)) * (r["T_bottom"][1:] - r["T_front"][1:]) / (Ts - r["T_bottom"][1:])
+    return float(np.sum((K[1:] + K[:-1]) / 2 * np.diff(t)) / (t[-1] - t[0])), float(K.max())
+
+
+KV57T, KV57T_MAX = eq57_in_time()
+LG4 = {f: (1 - M.replace(VIAL, lg=f * VIAL.lg).ice_share, 1 - np.divide(*M.mean_coefficients(M.replace(VIAL, lg=f * VIAL.lg)))) for f in (0.25, 1, 4)}
 
 
 PRODUCT = KVAREA * VIAL.ice_share
@@ -418,10 +475,13 @@ S = M.WallSolution(VIAL, H)
 share = 1 - S.Kv_eq57 / S.Kv_heat
 SHARE = 1 - KV57 / KVHEAT
 balance = float(np.max(np.abs(S.shelf_heat / S.U_front - 1)))
-say(f"""The page's own wall solution gives a mean of Eq. 57 over the front height of {KV57:.2f} W/m²/K (paper: {KV_PAPER}). The estimate is
+say(f"""The page's own wall solution gives a mean of Eq. 57 over the front height of {KV57:.2f} W/m²/K (paper: {KV_PAPER}). The paper takes Eq. 57 from its transient model
+and does not print how it averaged. The time mean on the page's transient run is {KV57T:.2f} W/m²/K (largest value {KV57T_MAX:.2f}). The estimate is
 {VIAL.Kv} x {VIAL.area_ratio:.3f} x {VIAL.ice_share:.3f} = {PRODUCT:.2f} W/m²/K, {100 * product_gap():.1f} % above that mean. The coefficient of the total
 heat has the mean {KVHEAT:.2f} W/m²/K. The two means differ by {100 * SHARE:.1f} %: the heat that rises in the glass. At a fixed front the
 share is {100 * share.min():.1f} to {100 * share[H <= 6e-3].max():.1f} % up to a front height of 6 mm, and rises to {100 * share.max():.0f} % in the last ice.
+The estimate takes $1 - a_{{II}}$ for that share: {', '.join(f'{a:.3f} against {b:.3f} at {f:g} times the glass conductivity' for f, (a, b) in LG4.items())}. At 4 times it
+is {100 * abs(product_gap(lg=4 * VIAL.lg)):.0f} % below the mean of Eq. 57.
 That all shelf heat arrives at the front is an identity of the steady model: it holds to better than 1e-10 (here {balance:.0e}).""")
 
 fig, ax = plt.subplots(1, 2, figsize=(10.5, 4))
@@ -460,6 +520,20 @@ def against_wall(K, tr=None, **kw):
     return out
 
 
+def fig7_gap(K=KV_PAPER):
+    """Front temperature of the transient model minus that of model I with coefficient K, least and largest, 4 to 8 h."""
+    th, _, Tf = dry("I", Kv=K)["curve"]()
+    r, x = _transient(FINE[1], True, (), ()), np.linspace(4, 8, 401)
+    d = np.interp(x, r["t"], r["T_front"]) - np.interp(x, th, Tf)
+    return float(d.min()), float(d.max())
+
+
+def fig7_bound(case=1):
+    """Lower bound for the time of model I with 20.25 from the printed time of ``case`` of Table 3 at Kv = 17.68."""
+    return (t3.time_h[case] - half) * VIAL.Kv / KV_PAPER
+
+
+FIG7_GAP, FIG7_BOUND = fig7_gap(), fig7_bound()
 A = {K: against_wall(K) for K in (KV_PAPER, KVHEAT, KVAREA)}
 lines = ["| compared with | " + " | ".join(f"{K:.2f}: time, %; temperature, K" for K in A) + " |", "|---|" + "---|" * len(A)]
 for key in A[KV_PAPER]:
@@ -472,14 +546,17 @@ say(f"""With the paper's {KV_PAPER} W/m²/K drying takes {100 * min(long_):.1f} 
 total heat the time agrees within {100 * max(map(abs, heat_t)):.2f} %, and the highest front temperature is {min(heat_T):.2f} to {max(heat_T):.2f} K too high.
 
 The paper calls the agreement with 20.25 "fairly good" (p. 19). In its Fig. 7 the two models end together, at about 9.2 h (read by eye on the
-page image). Here, with the same inputs in both models, model I with 20.25 ends at {dry('I', Kv=KV_PAPER)['time']:.2f} h and the wall model at
-{dry('II')['time']:.2f} h (II) or {dry('IIb')['time']:.2f} h (IIb). This difference is not resolved.""")
+page image). The paper prints no drying time for that run. Here, with the same inputs in both models, model I with 20.25 ends at {dry('I', Kv=KV_PAPER)['time']:.2f} h and the wall model at
+{dry('II')['time']:.2f} h (II) or {dry('IIb')['time']:.2f} h (IIb). From 4 to 8 h the front temperature of model I with 20.25 is {FIG7_GAP[0]:.2f} to {FIG7_GAP[1]:.2f} K below that of the
+transient model; in Fig. 7 the two lie within about 0.2 K (read by eye). Fig. 7 does not fit Table 3 either. Under two assumptions (case 1 has the 17.68 W/m²/K of case 2, and the other
+resistances only weaken the effect of the shelf coefficient) the drying time falls at most in proportion to the coefficient, so case 1 with {KV_PAPER} needs at least
+{FIG7_BOUND:.2f} h. The page does not know how the curves of Fig. 7 were computed.""")
 
 # %% [markdown]
 # ### For a designer: the area rule and its range
 #
-# The ring takes heat with the same $K_v$ per unit of its own area. So the coefficient per product cross-section is at most
-# $K_v (R_e/R_i)^2$. This is the area rule: outer area for heat, inner area for vapour. It is not a result of this page. The page tests where it
+# The ring takes heat with the same $K_v$ per unit of its own area. For the paper's vial the coefficient per product cross-section stays just below
+# $K_v (R_e/R_i)^2$, because the glass at the bottom is warmer than the ice. This is the area rule: outer area for heat, inner area for vapour. It is not a result of this page. The page tests where it
 # returns the drying time of wall model IIb.
 
 # %%
@@ -520,15 +597,54 @@ say(f"""With one input changed at a time the area rule gives the time within {10
 is off by more than 2 %, with ratios from {COR.min():.3f} to {COR.max():.3f}. The rule assumes that ring and bottom touch the shelf equally well: if the
 coefficient of the ring is {', '.join(f'{g:g}' for g in RING)} times that of the product, the wall cuts the time by {', '.join(f'{100 * c:.1f}' for c in ring_cuts)} %.""")
 
+# %%
+UPPER = float(np.max(S.Kv_heat)) / KVAREA
+
+
+def over_area_rule(**kw):
+    """Largest coefficient of the total heat over the front height, over Kv times the area ratio."""
+    v = M.replace(VIAL, **kw)
+    return float(np.max(M.WallSolution(v, H / VIAL.L * v.L).Kv_heat)) / (v.Kv * v.area_ratio)
+
+
+ABOVE = [over_area_rule(**c) for c in CORNERS]
+say(f"""The largest coefficient of the total heat of the paper's vial over the front height is {UPPER:.3f} times $K_v (R_e/R_i)^2$. It exceeds that value at
+{sum(x > 1 for x in ABOVE)} of the {len(ABOVE)} combinations above, by at most {100 * (max(ABOVE) - 1):.1f} %.""")
+
 # %% [markdown]
 # **Use.**
 #
-# - Take the coefficient from the weight loss: heat of sublimation times the mass loss rate, divided by the area and by the difference between the shelf
-#   temperature and the product temperature at the bottom.
+# - Take the coefficient from the weight loss: heat of sublimation times the mass lost by the vial, divided by the inner cross-section and by the time
+#   integral, over the same interval, of the shelf temperature minus the temperature at the bottom of the product. The next cell tests this on the page's own model only;
+#   no measured weight loss is tested.
 # - Divide by the **outer** cross-section and multiply once by $(R_e/R_i)^2$ for a model without a wall; or divide by the inner (product) cross-section and do not
 #   multiply. The two are the same number.
 # - A coefficient per product cross-section, such as Eq. 57 gives, must not be multiplied.
 # - The rule is for shielded vials. In Table 3 itself the wall matters less when there is radiation: the cut is then half as large (see The data).
+
+# %%
+WINDOWS = ((0.05, 0.25), (0.05, 0.5), (0.05, 0.9))     # front height / L at the start and end of the weighed interval
+
+
+def weight_loss_K(a, b, temperature="T_bottom"):
+    """Coefficient from the mass sublimed between front heights ``a`` and ``b`` of the stored transient run, per inner cross-section."""
+    r = _transient(FINE[1], True, (), ())
+    m = (r["h"] >= a) & (r["h"] <= b)
+    t, h = r["t"][m] * 3600, r["h"][m]
+    dT = np.array([VIAL.shelf(x) for x in t]) - r[temperature][m]
+    mass = (VIAL.rho_II - VIAL.rho_I) * VIAL.L * (h[-1] - h[0])
+    return VIAL.dHs * mass / float(np.sum((dT[1:] + dT[:-1]) / 2 * np.diff(t)))
+
+
+def weight_loss_test(temperature="T_bottom"):
+    """Coefficients over the windows, and the time of model I with each over that of wall model IIb, minus 1."""
+    K = [weight_loss_K(*w, temperature=temperature) for w in WINDOWS]
+    return K, [dry("I", Kv=k)["time"] / dry("IIb")["time"] - 1 for k in K]
+
+
+KWL, TWL = weight_loss_test()
+say("\n".join(["| front from, to (of $L$) | coefficient from the weight loss, W/m²/K | model I over wall model IIb, time, % |", "|---|---|---|"]
+              + [f"| {a:g}, {b:g} | {k:.2f} | {100 * x:+.2f} |" for (a, b), k, x in zip(WINDOWS, KWL, TWL)]))
 
 # %% [markdown]
 # ## Validation
@@ -612,6 +728,21 @@ claims.value("c2_cut_printed_radiation", RAD, rtol=0.02)
 claims.bound("c3_eq57_gap", abs(KV57 - KV_PAPER), max=0.3, basis="chosen", unit="W/m2/K", note=OTHER)
 claims.value("c3_Kv_eq57", KV57, rtol=0.01, unit="W/m2/K")
 claims.value("c3_glass_share", SHARE, rtol=0.05)
+claims.value("c3_Kv_eq57_time_mean", KV57T, rtol=0.005, unit="W/m2/K")
+claims.value("c4_estimate_gap_lg4", abs(product_gap(lg=4 * VIAL.lg)), rtol=0.05)
+claims.bound("c5_both_min", BOTH.min(), min=0.05, basis="chosen", note=OTHER)
+claims.value("c5_both_max", BOTH.max(), rtol=0.05)
+claims.value("c6_Kwl_min", min(KWL), rtol=0.005, unit="W/m2/K")
+claims.value("c6_Kwl_max", max(KWL), rtol=0.005, unit="W/m2/K")
+claims.value("c6_time_wl_min", min(TWL), rtol=0.05)
+claims.value("c6_time_wl_max", max(TWL), rtol=0.05)
+claims.bound("c8_area_upper", UPPER, max=1.0, basis="chosen", note="the paper's vial")
+claims.bound("c11_fig6_ratio_max", max(F8.max(), F7.max()), max=0.97, basis="chosen", note=OTHER)
+claims.value("c12_fig7_gap_min", FIG7_GAP[0], rtol=0.05, unit="K")
+claims.value("c12_fig7_gap_max", FIG7_GAP[1], rtol=0.05, unit="K")
+claims.value("c12_fig7_bound", FIG7_BOUND, rtol=0.005, unit="h")
+claims.value("c9_short_min", 1 - max(ratios), rtol=0.05)
+claims.value("c9_short_max", 1 - min(ratios), rtol=0.05)
 claims.bound("c3_heat_balance", balance, max=1e-10, basis="identity", structural=True, note="all shelf heat reaches the front in the steady model")
 claims.bound("c4_product_gap", abs(product_gap()), max=0.02, basis="chosen", note=OTHER)
 claims.value("c4_product", PRODUCT, rtol=0.01, unit="W/m2/K")
@@ -663,7 +794,12 @@ def order_row(**kw):
 
 def ratio_row(**kw):
     r = time_ratios(**kw)
-    return dict(c9_time_over_printed_max=max(r), c9_time_over_printed_min=min(r))
+    return dict(c9_time_over_printed_max=max(r), c9_time_over_printed_min=min(r), c9_short_min=1 - max(r), c9_short_max=1 - min(r))
+
+
+def wl_row(temperature):
+    K, t = weight_loss_test(temperature)
+    return dict(c6_Kwl_min=min(K), c6_Kwl_max=max(K), c6_time_wl_min=min(t), c6_time_wl_max=max(t))
 
 
 v4 = M.replace(VIAL, lg=0.25)
@@ -680,6 +816,14 @@ ROWS = [
     ("coefficient 24 W/m2/K in place of the total-heat coefficient", lambda: coefficient_row(24.0)),
     ("radius ratio not squared in the area rule", lambda: scan_row(0.5)),
     ("shelf coefficient 10 % lower", lambda: ratio_row(Kv=0.9 * VIAL.Kv)),
+    ("front temperature in place of the bottom temperature, weight loss", lambda: wl_row("T_front")),
+    ("glass conductivity x 4, Eq. 57 on the transient run", lambda: dict(c3_Kv_eq57_time_mean=eq57_in_time(40, lg=4 * VIAL.lg)[0])),
+    ("radius ratio not squared in the estimate of 20.25", lambda: dict(c4_estimate_gap_lg4=abs(product_gap(0.5, lg=4 * VIAL.lg)))),
+    ("total-heat coefficient in place of Eq. 57, single changes", lambda: dict(c5_both_min=both_models(coefficient=1).min(), c5_both_max=both_models(coefficient=1).max())),
+    ("sensitivity: glass x 4, fill 20 mm, Kv 60, radius 5 mm, wall 2 mm", lambda: dict(c8_area_upper=over_area_rule(lg=4 * VIAL.lg, L=20e-3, Kv=60.0, Ri=5e-3, d=2e-3))),
+    ("sensitivity: shelf coefficient 15 % lower in the Fig. 6 runs", lambda: dict(c11_fig6_ratio_max=fig6_ratios(kv=0.85 * VIAL.Kv).max())),
+    ("total-heat coefficient in place of 20.25 in the Fig. 7 gap", lambda: dict(c12_fig7_gap_min=fig7_gap(KVHEAT)[0], c12_fig7_gap_max=fig7_gap(KVHEAT)[1])),
+    ("case 2 of Table 3 taken for case 1 in the Fig. 7 bound", lambda: dict(c12_fig7_bound=fig7_bound(2))),
     ("no shelf heat into the ring, in the test of single changes", lambda: dict(c9_repairs=sum(abs(q["time"] - t3.time_h[2]) < half for *_, q in repairs(ring=0.0)))),
     ("heat capacities x 0.1", lambda: dict(c10_heat_capacity=heat_capacity_cost(COARSE, caps=0.1))),
     ("backward Euler in place of BDF2", lambda: order_row(options=(("second_order", False),))),
@@ -701,7 +845,7 @@ for label, fn in ROWS:
 #
 # pymrm supplies the operators of the transient model on two layers that meet at a moving front, and one Newton system for all temperatures and
 # the front height, with its exact Jacobian. The quasi-steady model, which carries the reasoning of the page, uses scipy and a small linear system; its drying time
-# is about 1 % shorter than that of the transient model. To the paper the page adds the size of the effective coefficient, the heat that
+# is about 1 % shorter than that of the transient model. To the paper the page adds an estimate that explains the value 20.25, the heat that
 # Eq. 57 leaves out, and the effect of that on time and temperature. That the wall shortens drying, why it does, and that the coefficient must be amplified
 # are the paper's.
 
@@ -727,12 +871,12 @@ say(f"The transient model gives {tr['time']:.2f} h from 0.01 to 0.99 of the heig
 # Not covered: vials at the edge of the shelf, radiation, sorbed water, and glass bottoms that do not touch the shelf evenly.
 #
 # **Related pages.** `B3.1` (shrinking core, a moving front with one chain of resistances), `J3.18` (a growing layer with a moving boundary), `J3.31` (shrinking
-# cores in an electrode), `A4.4` (Knudsen and molecular diffusion in pores, the first term of the cake resistance), `D3.13` (evaporation that is limited by heat supply in a fixed bed).
+# cores in an electrode), `A4.4` (Knudsen and molecular diffusion in pores, the first term of the cake resistance), `D3.13` (a carrier that evaporates into the hydrogen it releases, in a fixed bed).
 
 # %%
 # Numbers of the opening, checked against the claims.
-for text, name in (("15.1 %", "c2_cut_II_975"), ("16.2 %", "c2_cut_IIb_15"), ("12 %", "c3_glass_share"), ("7 %", "c5_time_2025_min"), ("9 %", "c5_time_2025_max"),
-                   ("22.8", "c6_Kv_heat"), ("0.3", "c7_Tmax_heat_min"), ("0.7", "c7_Tmax_heat_max")):
+for text, name in (("12 %", "c3_glass_share"), ("7 %", "c5_time_2025_min"), ("9 %", "c5_time_2025_max"), ("22.8", "c6_Kv_heat"),
+                   ("5 %", "c9_short_min"), ("12 %", "c9_short_max"), ("1", "c12_fig7_gap_max"), ("9.6", "c12_fig7_bound")):
     claims.says(text, name)
 claims.says("at most 1 %", "c6_time_heat")
 print(f"run time so far (here {time.time() - T_START:.0f} s)")

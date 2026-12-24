@@ -10453,10 +10453,12 @@ models:
     title: "Velardi and Barresi (2008): vial freeze-drying, and the heat that an effective shelf coefficient leaves out"
     description: >
       Primary drying in a shielded vial: a sublimation front between a dried and a frozen layer, with heat conduction in
-      the glass wall beside them. The wall shortens drying by about
-      16 % because the ring of glass takes heat from the shelf too. The paper's effective coefficient for a model without a wall
-      comes from the temperature drop over the ice and leaves out the 12 % of the heat that rises in the glass; with it drying is
-      7 to 9 % too long. The paper's absolute drying times are not reproduced with its printed inputs.
+      the glass wall beside them. The wall shortens primary drying by about
+      16 % <!-- claim: c2_cut_IIb_15 --> because the ring of glass takes heat from the shelf too. The coefficient that the paper computes for
+      a model without a wall, from the temperature drop over the ice, leaves out the 12 % <!-- claim: c3_glass_share --> of the heat that
+      rises in the glass; on this page drying then takes 7 % <!-- claim: c5_time_2025_min --> to 9 % <!-- claim: c5_time_2025_max --> longer
+      than in the wall model with the same inputs, which Fig. 7 of the paper does not show. The absolute drying times of the paper are not
+      reproduced with its printed inputs.
     section: J
     status: planned
     tier: T1
