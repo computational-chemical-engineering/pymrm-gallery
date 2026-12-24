@@ -7918,16 +7918,16 @@ models:
       numbers against its own enthalpy table, compares its reactivity table with the residence-time integral at
       tested points, and solves the coupled reactors with pymrm for the constant-rate law and a transfer operator
       for the shrinking-core law. With perfectly mixed solids, the same kinetic law in both reactors and
-      equal reduction and oxidation times, the symmetric loop needs 13.6 <!-- claim: h_cr_min_pct --> % to
+      equal reduction and oxidation times and equal carrier mass, the symmetric loop needs 13.6 <!-- claim: h_cr_min_pct --> % to
       19.6 <!-- claim: h_cr_max_pct --> % more carrier than the mean-inlet inventory for a constant-rate carrier,
-      over the review's range of the conversion change. For a shrinking-core carrier whose particles continue on
-      their own conversion curve the spread of the inlets adds 2.6 <!-- claim: cq_dist_pct_0p2 --> % to
-      3.3 <!-- claim: cq_dist_pct_0p4 --> %; the review's rule that a partly converted particle restarts the fresh
-      curve is the larger source: against the review's inventory the same loop needs 35.5
-      <!-- claim: cq_tot_pct_0p6 --> % to 61.8 <!-- claim: cq_tot_pct_0p2 --> % more carrier (if the rule is kept,
-      18.4 <!-- claim: h_scm_min_pct --> % to 24.4 <!-- claim: h_scm_max_pct --> %). The review ascribes its
-      minimum to the gas transfer resistance, which it says can multiply the inventory by "a factor from 2 to 10"
-      (p. 264); the spread of the inlets is a second reason, inside perfectly stirred reactors, and a smaller one.
+      over the review's range of the conversion change. For a shrinking-core carrier the excess is 18.4 <!-- claim: h_scm_min_pct --> % to 24.4
+      <!-- claim: h_scm_max_pct --> % under the review's rule that each visit starts on the curve of a
+      fresh particle, and 35.5 <!-- claim: cq_tot_pct_0p6 --> % to 61.8 <!-- claim: cq_tot_pct_0p2 --> %
+      if its unconverted material is always one compact core; in the second case the spread of the inlets
+      alone adds 2.6 <!-- claim: cq_dist_pct_0p2 --> % to 3.3 <!-- claim: cq_dist_pct_0p4 --> %. The
+      review ascribes its minimum to the gas transfer resistance, which it says can multiply the inventory
+      by "a factor from 2 to 10" (p. 264); the spread of the inlets is a second reason, inside perfectly
+      stirred reactors, and a smaller one.
     section: I
     status: published
     page: pages/I1.8-chemical-looping-combustion-inventory/
@@ -7954,7 +7954,7 @@ models:
       review), which the review cites for the characteristic reactivity, Eq. 4 and the Fig. 24 data. Not on disk
       and not consulted; Eq. 4 and Table 12 are taken from the review, and the page derives the inventory formula
       and checks the printed split rule. Abad et al., Energy Fuels 21, 1843 (2007), the review's ref. 232, print the
-      same inventory relation for one reacting gas (their Eq. 14, p. 1850).
+      same inventory relation for one reacting gas (their Eq. 14, p. 1850, citing the review's [124] among others).
     related: [B3.1, B3.2, J2.1, A2.8, I1.9]
 
   # ---------------------------------------------------------------- section J

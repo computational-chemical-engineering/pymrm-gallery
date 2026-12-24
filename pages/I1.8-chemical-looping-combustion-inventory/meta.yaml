@@ -57,32 +57,29 @@ adds: >
   Pymrm solve of the coupled population balance of the fuel and air reactors: upwind convection in the oxidation degree
   (construct_convflux_upwind, construct_div), the boundary atoms as external unknowns through shapes_d and the
   outflow faces as outflow boundaries, one sparse linear solve. For the constant-rate law an exact solution also
-  exists, which the page uses as the check; for any rate that depends on the oxidation degree only the loop can be
+  exists, which the page uses as the check; for a rate that depends on the oxidation degree only and completes the conversion in a finite time the loop can be
   solved by quadrature as well, so the pymrm solve is a second route. Under the review's per-visit rule, the shrinking-core loop uses a transfer operator in the
   oxidation degree and runs outside pymrm. The population balance is not new: the review cites it as its
   approach (2), and its Table 9 (p. 252) lists one with a fuel and an air reactor model (Xu et al. [340], not read
   here), so the coupled solve is not claimed as new.
 
 agreement: >
-  With perfectly mixed solids, the same kinetic law in both reactors and equal reduction and oxidation times, the
+  With perfectly mixed solids, the same kinetic law in both reactors, equal reduction and oxidation times and equal carrier mass, the
   symmetric loop needs 13.6 <!-- claim: h_cr_min_pct --> % to 19.6 <!-- claim: h_cr_max_pct --> % more
   carrier than the review's mean-inlet inventory for a constant-rate carrier, over the review's "about 0.2–0.6" (p. 264) in Delta X_s
-  (search peak at Delta X_s = 0.3125 <!-- claim: c14_argmax_dX -->). For a shrinking-core carrier whose particles
-  continue on their own conversion curve the spread of the inlets adds 2.6 <!-- claim: cq_dist_pct_0p2 --> % to
-  3.3 <!-- claim: cq_dist_pct_0p4 --> %; the review's rule that a partly converted particle restarts the fresh curve
-  (p. 262) is the larger source: against the review's inventory the same loop needs 35.5
-  <!-- claim: cq_tot_pct_0p6 --> % to 61.8 <!-- claim: cq_tot_pct_0p2 --> % more carrier, of which 31.9
-  <!-- claim: cq_rule_pct_0p6 --> % to 57.7 <!-- claim: cq_rule_pct_0p2 --> % is due to the rule alone (if the rule is
-  kept the loop needs 18.4 <!-- claim: h_scm_min_pct --> % to 24.4 <!-- claim: h_scm_max_pct --> % more). The review
-  ascribes its "minimum" to the gas transfer resistance, which it says can multiply the inventory by "a factor from 2
-  to 10" (p. 264); the spread of the inlets is a second reason, inside perfectly stirred reactors, and a smaller one.
+  (search peak at Delta X_s = 0.3125 <!-- claim: c14_argmax_dX -->). For a shrinking-core carrier the excess is 18.4 <!-- claim: h_scm_min_pct --> % to 24.4
+  <!-- claim: h_scm_max_pct --> % under the review's rule that each visit starts on the curve of a fresh
+  particle, and 35.5 <!-- claim: cq_tot_pct_0p6 --> % to 61.8 <!-- claim: cq_tot_pct_0p2 --> % if its
+  unconverted material is always one compact core; in the second case the spread of the inlets alone adds 2.6
+  <!-- claim: cq_dist_pct_0p2 --> % to 3.3 <!-- claim: cq_dist_pct_0p4 --> %. The review ascribes its "minimum"
+  to the gas transfer resistance, which it says can multiply the inventory by "a factor from 2 to 10" (p. 264);
+  the spread of the inlets is a second reason, inside perfectly stirred reactors, and a smaller one.
   Table 12 agrees with Eq. 66 at the points tested under the review's per-visit rule. The 63
   <!-- claim: c6_n_reads --> DIGITISED reads of Fig. 21 lie within the 0.010 <!-- claim: c6_maxdev --> window of its second row's level curves or the diagonal.
 
 caveats: >
-  The loop numbers hold under perfect mixing of solids, the same kinetic law in both reactors and
-  tau_ox = tau_red. The review gives no tau_red or tau_ox for the carriers in Figs. 23-24, so the page reports
-  normalized inventories and uses the printed scale for the Fig. 24 comparison. The per-visit rule is the review's rule, not physics: under it a partly converted
-  shrinking-core particle restarts the fresh curve. The rho of Fig. 24 (0.751 <!-- claim: c9_rho -->, 0.69
+  The loop numbers hold under perfect mixing of solids, the same kinetic law in both reactors,
+  tau_ox = tau_red and equal carrier mass in both reactors. The review gives no tau_red or tau_ox for the carriers in Figs. 23-24, so the page reports
+  normalized inventories and uses the printed scale for the Fig. 24 comparison. The per-visit rule is the review's assumption. The rho of Fig. 24 (0.751 <!-- claim: c9_rho -->, 0.69
   <!-- claim: c9_rho_lo --> to 0.81 <!-- claim: c9_rho_hi --> for the line shifted by its dash thickness) is a
   fit to the Ni40Al-FG figure under the chosen laws, a reading of a figure.

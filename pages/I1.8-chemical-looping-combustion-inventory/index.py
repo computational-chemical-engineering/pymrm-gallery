@@ -29,12 +29,13 @@
 # In chemical-looping combustion a metal-oxide carrier brings oxygen from an air reactor to a fuel reactor, and the
 # review of Adanez and co-workers (2012) estimates how much carrier each reactor needs as if every particle entered
 # with the mean conversion. **In two perfectly mixed reactors the particles enter with a spread of conversions, and a
-# carrier that reacts at a constant rate then needs 13.6 to 19.6 % more than this estimate (same rate law and equal
-# conversion times in both reactors, conversion change across a reactor of 0.2 to 0.6).** For particles that react as
-# a shrinking core and continue where they left off, the spread itself adds only 2.6 to 3.3 %, but the loop needs
-# 35.5 to 61.8 % more than the estimate, mostly because the review restarts each partly converted particle on the
-# curve of a fresh one (p. 262). The review calls its estimate a minimum for another reason, the resistance to gas
-# transfer in the bed, which it says can multiply the inventory by "a factor from 2 to 10" (p. 264).
+# carrier that reacts at a constant rate then needs 13.6 to 19.6 % more than this estimate (same rate law, equal
+# conversion times and the same carrier mass in both reactors, conversion change across a reactor of 0.2 to 0.6).**
+# For a shrinking core the excess depends on what is assumed for a particle that enters partly converted: 18.4 to
+# 24.4 % if each visit starts on the curve of a fresh particle, as the review assumes (p. 262), and 35.5 to 61.8 % if
+# its unconverted material is always one compact core. The review calls its estimate a minimum for another reason,
+# the resistance to gas transfer in the bed, which it says can multiply the inventory by "a factor from 2 to 10" (p.
+# 264).
 
 # %%
 # Bootstrap: the pymrm this page was checked with, and the gallery files it was
@@ -135,12 +136,13 @@ def say(text, **v):
 # (\mathrm{d}X_s/\mathrm{d}t)\,E(t)\,\mathrm{d}t$, written through Eq. 67 as $(\overline{-r_O}) =
 # (\Phi_j/\delta)(-r_O)$ with $(-r_O)$ the rate at $X_s = 0$. The review states the rule for a particle that
 # enters partly converted: "The variation of solids conversion proceeds from $X_s = 0$ at $t = 0$ to $X_s =
-# 1-\bar X_{s,in}$ at $t = \tau_c$ [124,126]" (p. 262). **This per-visit rule is the review's rule, not a
-# physical law:** every visit runs the conversion-time curve of a fresh particle from its start, stopped
-# when the particle is fully converted. For the constant-rate law that is exact physics; for the shrinking
-# core it is not, because a partly converted shrinking-core particle restarts the fresh curve under it
-# instead of continuing on its own. With perfect mixing, "Perfect mixing of solids was assumed" (p. 262),
-# and $\kappa = t_m/\tau$, Table 12 gives $\Phi_j$ for three laws, $X = \bar X_{s,in}$, $\Delta = \Delta
+# 1-\bar X_{s,in}$ at $t = \tau_c$ [124,126]" (p. 262). **This per-visit rule is an assumption of the
+# review:** every visit runs the conversion-time curve of a fresh particle from its start, stopped when the
+# particle is fully converted. For the constant-rate law it is exact. For a shrinking core it is exact as long
+# as the front stays in the shell that the other reactor has just formed, because that front starts again at the
+# outer surface; deeper in it is an approximation. A single compact core of unconverted material (a rate that
+# depends on $x$ only) is another assumption, compared in the Results. With perfect mixing, "Perfect mixing of
+# solids was assumed" (p. 262), and $\kappa = t_m/\tau$, Table 12 gives $\Phi_j$ for three laws, $X = \bar X_{s,in}$, $\Delta = \Delta
 # X_s$:
 #
 # | law $t/\tau$ | Table 12 (p. 262) | $\delta$ |
@@ -159,7 +161,7 @@ def say(text, **v):
 # $m_{tot}(x) = 1/\Phi_{FR}(1 - x) + \rho/\Phi_{AR}(x - \Delta X_s)$ with $x = \bar X_{o,inFR}$ and $\rho =
 # \tau_{ox}/\tau_{red}$. Since $\Phi_j = \Delta X_s\,\tau_j/t_j$, the ratio of two inventories for the same reactor at fixed
 # $\Delta X_s$, oxygen flow, carrier capacity and full-conversion time is the inverse ratio of their $\Phi_j$. Abad et al., Energy Fuels 21,
-# 1843 (2007), the review's ref. [232], print the same relation for one reacting gas (their Eq. 14, p. 1850).
+# 1843 (2007), the review's ref. [232], print the same relation for one reacting gas (their Eq. 14, p. 1850, which cites [124] among others).
 #
 # **The loop (the page's model of approach (2)).** With $x$ the oxidation degree, the per-visit rule moves a
 # particle by a decrement $D = F(T/\tau)$ per visit, $T$ exponential with mean $t_j$, $F$ the fresh law:
@@ -199,7 +201,7 @@ def say(text, **v):
 #
 # - perfect mixing of solids and an exponential residence-time distribution in each bed: the review's
 #   (Table 12, p. 262);
-# - the per-visit rule: the review's (p. 262), a rule, not physics (see above);
+# - the per-visit rule: the review's (p. 262), an assumption (see above);
 # - the same kinetic law in both reactors and $\rho = \tau_{ox}/\tau_{red} = 1$ for the loop (R4, R5):
 #   CHOSEN. Table 12 gives the reactivity for each of three alternative laws, and the review gives no $\rho$
 #   for the Fig. 24 carrier;
@@ -284,7 +286,7 @@ print(f"{len(CHECK)} check values reproduced, largest relative deviation (here "
 pct = lambda r: 100 * (r - 1)
 K = B["kappas"]
 say("**Main result. Under perfect mixing of solids, the same kinetic law in both reactors and $\\tau_{ox} = "
-    "\\tau_{red}$, the symmetric loop needs an estimated <<a:.1f>> to <<b:.1f>> % more oxygen carrier "
+    "\\tau_{red}$, the symmetric loop needs <<a:.1f>> to <<b:.1f>> % more oxygen carrier "
     "than the review's mean-inlet closure for a constant-rate carrier over $\\Delta X_s$ <<lo:g>>-<<hi:g>> "
     "(search peak <<c:.2f>> % at $\\Delta X_s$ = <<d:.4f>>, pymrm checked against an exact solution), and "
     "<<e:.1f>> to <<f:.1f>> % for a shrinking-core carrier under the review's per-visit rule (transfer "
@@ -293,18 +295,18 @@ say("**Main result. Under perfect mixing of solids, the same kinetic law in both
     "perfectly stirred reactor because this method does not consider the bubble-emulsion gas transfer "
     "resistance in the bed\" (p. 264); the loop gives a second reason, inside perfectly stirred reactors, and a smaller one: the review says "
     "that the gas transfer resistance can multiply the inventory by \"a factor from 2 to 10\" (p. 264).** "
-    "The shrinking-core numbers are the excess under the review's per-visit rule, which is a rule, not "
-    "physics; the next paragraph gives them for a core that continues on its own curve.",
+    "The shrinking-core numbers hold under the review's per-visit rule; the next paragraph gives them for "
+    "a rate that depends on the oxidation degree only.",
     a=pct(B["c14_min"]), b=pct(B["c14_max"]), lo=M.DXS[0], hi=M.DXS[-1], c=pct(B["c14_max"]),
     d=B["c14_argmax_dX"], e=B["h_scm_min_pct"], f=pct(B["op_at_argmax_ratio"]))
 tg = ("0p2", "0p4", "0p6")
 cq = {q: [B[f"cq_{q}_pct_{t}"] for t in tg] for q in ("dist", "rule", "tot")}
-say("**A shrinking core that continues on its own conversion curve (rates $3x^{2/3}$ and $3(1-x)^{2/3}$ over the "
+say("**A shrinking core whose unconverted material is always one compact core (rates $3x^{2/3}$ and $3(1-x)^{2/3}$ over the "
     "full-conversion time, the same $\\kappa$ in both reactors), at $\\Delta X_s$ = 0.2, 0.4 and 0.6.** The loop "
     "is solved by quadrature (`model.loop_quadrature`; its density times the rate is one flux, so the two balances "
     "reduce to one first-order equation). Against the mean-inlet closure of the same continuing core, the spread of "
     "the inlets adds <<d0:.1f>>, <<d1:.1f>> and <<d2:.1f>> % of inventory. That closure is itself <<r0:.1f>>, "
-    "<<r1:.1f>> and <<r2:.1f>> % above the review's Table 12 row 2, which restarts the curve at every visit, so "
+    "<<r1:.1f>> and <<r2:.1f>> % above the review's Table 12 row 2, which starts the fresh curve at every visit, so "
     "the loop needs <<t0:.1f>>, <<t1:.1f>> and <<t2:.1f>> % more than the review's inventory. A Monte Carlo of "
     "the same loop (<<nm>> particles) gives $\\Delta X_s$ at the $\\kappa$ of the 0.6 loop within 6e-4 of 0.6 in "
     "relative terms (here <<g:.1e>>, standard error <<se:.1e>>), and the quadrature with constant rates equals the "
@@ -793,7 +795,7 @@ print(f"\nrun time (here {time.time() - T_START:.1f} s; " + ", ".join(f"{k} {v:.
 # inventories of Figs. 23 or 24: the review gives no $\tau_{red}$ or $\tau_{ox}$ for those carriers. That $\hat\rho$ is the kinetics of Ni40Al-FG: it is a reading of a figure.
 # Anything about the factor for bubble-emulsion transfer, CFD, gas conversion or the work of any one author
 # the review cites. That the population balance is new: the review cites it ([339, 340]). That the per-visit
-# rule is physics: it is the review's rule. That "Eq. (70)" was surely Eq. 67. That the loop numbers hold
+# rule holds for a shrinking core beyond the newly formed shell: it is the review's assumption. That "Eq. (70)" was surely Eq. 67. That the loop numbers hold
 # without perfect mixing, the same law in both reactors and $\tau_{ox} = \tau_{red}$. That "2 wt%" is wrong:
 # no fuel is named.
 
@@ -805,7 +807,8 @@ print(f"\nrun time (here {time.time() - T_START:.1f} s; " + ", ".join(f"{k} {v:.
 # and the outflow faces as `{"outflow": True}`, so the whole loop is one sparse linear solve whose atoms come
 # from the operator's own face fluxes. For the constant-rate law an exact solution also exists (linear, with
 # constant coefficients), which the page uses as the check. An exact solution by quadrature exists for every rate
-# that depends on $x$ only: the flux $u = \mu_F r_F g = \mu_A r_A h$ obeys $\mathrm{d}u/\mathrm{d}x = u\,[1/(\mu_F r_F) -
+# that depends on $x$ only and completes the conversion in a finite time (the constant rate and the shrinking core do;
+# a first-order rate, zero in proportion to $x$, does not): the flux $u = \mu_F r_F g = \mu_A r_A h$ obeys $\mathrm{d}u/\mathrm{d}x = u\,[1/(\mu_F r_F) -
 # 1/(\mu_A r_A)]$, with $P_0 = u(0)$, $P_1 = u(1)$ and $\int g + P_0 = 1$ (`model.loop_quadrature`). For this loop the
 # pymrm solve is a second route, not the only one. Under the per-visit rule the shrinking-core loop uses a transfer operator in $x$, so
 # R5 runs outside pymrm (transfer operator and Monte Carlo). The population balance itself is not new: the
@@ -817,8 +820,10 @@ print(f"\nrun time (here {time.time() - T_START:.1f} s; " + ", ".join(f"{k} {v:.
 #
 # - `model.LoopPBE(n, mu_F, mu_A).solve()`: the loop of two perfectly mixed reactors with growth that does
 #   not depend on $x$; its `dX_F` and ratios are for that constant rate. For a rate that depends on the oxidation
-#   degree take `model.loop_quadrature(rate_F, rate_A, mu_F, mu_A)`, exact for any rates of $x$ only (checked here
-#   against the exact constant-rate loop and, for a shrinking core, against a Monte Carlo).
+#   degree take `model.loop_quadrature(rate_F, rate_A, mu_F, mu_A)`, exact for rates of $x$ only that complete the
+#   conversion in a finite time (checked here against the exact constant-rate loop and, for a shrinking core, against a
+#   Monte Carlo); for a first-order rate ($r = x$) it raises `ValueError`, because full conversion then takes an infinite
+#   time.
 # - `model.transfer_loop(r, n, kappa_F, kappa_A)`: the loop under the per-visit rule for Table 12 rows 1 and 2,
 #   unequal residence times included; `model.mc_loop(r, kappa, ...)`: the same by Monte Carlo (`kappa_A_factor` for
 #   unequal times). Use their `dX` and mean inlets; the `ratio` they return is for the FR alone and compares with the

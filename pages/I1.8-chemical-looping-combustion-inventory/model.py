@@ -642,8 +642,26 @@ def mc_loop(r, kappa, chains, steps, burn, batches, seed, kappa_A_factor=1.0):
     return {k: (float(np.mean(v)), float(np.std(v, ddof=1) / math.sqrt(batches))) for k, v in vals.items()}
 
 # codehealth: allow params -- the two rate functions and the two residence times of the loop
+def _finite_conversion_time(rate, a_far=1e-6, a_near=1e-12, growth=1.5):
+    """True when ``rate`` completes the conversion in a finite time at both ends of (0, 1).
+
+    The time to convert is the integral of 1/rate. It is finite at x = 0 when rate/x grows without bound
+    as x -> 0 (``x^p`` with p < 1), and infinite when rate/x stays bounded (a first-order rate, or
+    slower). The test compares rate/a at a = ``a_far`` and ``a_near`` at each end and asks for growth
+    by at least ``growth``; ``x^p`` grows by ``10^(6 (1 - p))``, so p up to 0.95 passes.
+    """
+    for end in (0, 1):
+        v = []
+        for a in (a_far, a_near):
+            x, y = (a, 1.0 - a) if end == 0 else (1.0 - a, a)
+            v.append(rate(x, y) / a)
+        if not v[1] >= growth * v[0]:
+            return False
+    return True
+
+
 def loop_quadrature(rate_F, rate_A, mu_F, mu_A):
-    """Exact loop for any rates that depend on the oxidation degree x only, by quadrature.
+    """Exact loop for rates of the oxidation degree x only that complete the conversion in a finite time.
 
     The FR moves x down at the speed ``v_F = mu_F rate_F(x, 1 - x)``, the AR up at ``v_A = mu_A rate_A(x,
     1 - x)``. Adding the two balances of :class:`LoopPBE` gives one flux ``u = v_F g = v_A h`` at every x,
@@ -655,7 +673,8 @@ def loop_quadrature(rate_F, rate_A, mu_F, mu_A):
     ----------
     rate_F, rate_A : callable
         ``rate(x, y)`` with ``y = 1 - x`` passed separately because it is exact near x = 1; positive on
-        (0, 1), possibly zero at an end.
+        (0, 1) and, at each end, going to zero more slowly than linearly (``x^p`` with p < 1), so that
+        full conversion takes a finite time.
     mu_F, mu_A : float
         Mean residence over the full-conversion time in the FR and the AR.
 
@@ -663,7 +682,19 @@ def loop_quadrature(rate_F, rate_A, mu_F, mu_A):
     -------
     dict
         P0, P1, xinF, xinA and dX = xinF - xinA.
+
+    Raises
+    ------
+    ValueError
+        If a rate is zero in proportion to ``x`` or ``1 - x`` or faster at an end (a first-order rate):
+        full conversion then takes an infinite time, the atom at the end is zero and the recipe has no
+        solution.
     """
+    for rate in (rate_F, rate_A):
+        if not _finite_conversion_time(rate):
+            raise ValueError("loop_quadrature: the conversion takes an infinite time for a rate that is zero in "
+                             "proportion to x or 1 - x (or faster) at an end; the loop is not solved by quadrature")
+
     def rhs(p, z):
         s, c = math.sin(p), math.cos(p)
         a, b = s ** 6, c ** 6

@@ -3,6 +3,8 @@
 import sys
 from pathlib import Path
 
+import pytest
+
 HERE = Path(__file__).resolve().parent
 sys.path.insert(0, str(HERE))
 sys.path.insert(0, str(HERE.parents[1] / "shared"))
@@ -53,6 +55,8 @@ def test_loop_quadrature():
     one = lambda x, y: 1.0
     q = M.loop_quadrature(one, one, 0.5, 0.2)
     assert abs(q["dX"] / M.loop_exact(0.5, 0.2)["dX"] - 1.0) < 1e-9
+    with pytest.raises(ValueError, match="infinite time"):
+        M.loop_quadrature(lambda x, y: x, lambda x, y: y, 0.1, 0.1)
     t = M.transfer_loop(1, 200, 0.3, 0.3)
     inv = M.inventory_ratios(0.3, 0.3, t["xinF"], t["xinF"] - t["dX"], t["dX"], law=1)
     assert abs(t["ratio"] / inv["ratio_FR"] - 1.0) < 1e-12
