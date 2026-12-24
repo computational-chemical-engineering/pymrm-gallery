@@ -31,7 +31,7 @@
 # **Conditions.** This is Example 4 of the paper, 400 s after a start at the exact steady state, with a Courant number of 0.0017 at zero size. The percentages
 # hold for both growth laws of the example. The number of cells (2000) and the densities at cell centres are not printed. They are deduced: with them all six
 # entries of the table return within one unit of the last printed digit (1997 to 2002 cells do so as well).
-# In the unit of the table, µm⁻³ µm⁻¹, the four errors are 9.2e-10, 3.7e-13, 4.0e-12 and 8.7e-10 for growth that does not depend on size.
+# In µm⁻³ µm⁻¹, the unit that follows from Table 8, the four errors are 9.2e-10, 3.7e-13, 4.0e-12 and 8.7e-10 for growth that does not depend on size.
 # The upwind entry does not depend on this face; its error is numerical diffusion, as the paper says (p. 2747).
 #
 # **Terms.** The size axis is cut into *cells*; a *face* is the border between two cells, and crystals grow through it.
@@ -100,8 +100,8 @@ def say(text, **v):
 #
 # A population balance follows how many crystals there are of each size. Growth moves crystals along the size axis, so in the
 # balance it is convection with the growth rate as velocity, and the same numerical trouble appears as for a sharp front in a
-# pipe: first-order schemes smear it, and most second-order schemes can oscillate around it (p. 2739). Gunawan, Fusman and Braatz bring the high-resolution
-# finite-volume schemes of gas dynamics to this problem, for growth rates that depend on size as well, and compare them with
+# pipe: first-order schemes smear it, and most second-order schemes can oscillate around it (p. 2739). Following Ma et al. (2002), Gunawan, Fusman and Braatz apply
+# the high-resolution finite-volume schemes of gas dynamics to this problem, for growth rates that depend on size as well, and compare them with
 # upwind and Lax-Wendroff.
 #
 # Example 4 is a continuous, well-mixed crystallizer (MSMPR, mixed suspension, mixed product removal) at steady state. The
@@ -528,7 +528,7 @@ say("A finer grid at the same Courant number does not remove these crystals: the
     f=M.excess_factor(NU), n=held("indep", "lw")[0])
 
 # %% [markdown]
-# **The paper's Example 5** (p. 2748) is the same crystallizer with size-dependent growth and a spike added at the start. The lower panel of its Fig. 15 draws the
+# **The paper's Example 5** (p. 2748) is the same crystallizer with a spike added at the start. The lower panel of its Fig. 15 draws the
 # Lax-Wendroff curve and the steady state. The page does not rebuild the spike; it reads the two lines below 0.4 µm (DIGITISED).
 
 # %%
@@ -542,9 +542,9 @@ def fig15(shift=0, phi0=1.0):
 
 
 F15, F15_CALC = fig15()
-say("**The same factor is seen in the paper's Fig. 15.** Below 0.4 µm the Lax-Wendroff curve is <<a:.2f>> to <<b:.2f>> times the steady state, read at <<n:d>> places on the page image "
-    "(one pixel is <<p:.0f>> % in this ratio); the ratio computed here for the number of crystals at steady state, with size-dependent growth and the same grid, is <<c:.3f>>. The number of cells and the other readings were fixed without this figure.",
-    a=F15.min(), b=F15.max(), n=len(F15), p=100 * (PIXEL15 - 1), c=F15_CALC)
+say("**The extra crystals are also seen in the paper's Fig. 15.** Below 0.4 µm the Lax-Wendroff curve is <<a:.2f>> to <<b:.2f>> times the steady state, read at <<n:d>> places on the page image "
+    "(one pixel is <<p:.0f>> % in this ratio); the ratio computed here for the number of crystals at steady state on the same grid is <<c:.3f>> for growth that depends on size and <<ci:.3f>> for growth that does not. The number of cells and the other readings were fixed without this figure.",
+    a=F15.min(), b=F15.max(), n=len(F15), p=100 * (PIXEL15 - 1), c=F15_CALC, ci=ladder("indep", 1.0)[0][1])
 
 # %% [markdown]
 # **The paper's own Example 2 on two grids.** Table 5 (p. 2744) prints errors for $h$ = 1 and 0.1 µm, and Fig. 7 (p. 2745) draws the Lax-Wendroff curves.

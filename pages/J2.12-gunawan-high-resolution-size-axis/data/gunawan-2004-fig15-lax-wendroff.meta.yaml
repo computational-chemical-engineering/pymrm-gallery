@@ -26,7 +26,7 @@ acquisition:
   estimated_error: "about half a pixel for each line, 2 % in density; about one pixel, 4 %, in the ratio of the two"
   completeness: "the dashes of the upper line that a column cuts in full; the gaps between dashes give no value"
 conditions: >
-  Example 5, the steady crystallizer of Example 4 with size-dependent growth and a spike added at the start. Below 0.4 um the
+  Example 5, the steady crystallizer of Example 4 with a spike added at the start. Below 0.4 um the
   lines for 500 and 1000 s are not told apart. MODEL curves of the paper.
 columns:
 - {name: length_um, unit: um, description: "crystal size"}

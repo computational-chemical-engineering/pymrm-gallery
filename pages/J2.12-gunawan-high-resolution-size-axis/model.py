@@ -549,8 +549,10 @@ def number_balance(f_end, f_start, h, t, nucleation, tau=np.inf, k=None, tail=1e
     if f_end.ndim != 1 or f_end.shape != f_start.shape:
         raise ValueError("f_end and f_start must be densities on the same cells")
     rate = nucleation if callable(nucleation) else lambda s: float(nucleation)
-    if not (h > 0 and t > 0 and tau > 0 and rate(0.0) >= 0):
-        raise ValueError("needs h > 0, t > 0, tau > 0 and a nucleation rate that is not negative")
+    if not (h > 0 and t > 0 and tau > 0 and all(rate(s) >= 0 for s in np.linspace(0.0, t, 201))):
+        raise ValueError("needs h > 0, t > 0, tau > 0 and a nucleation rate that is not negative between 0 and t")
+    if not (np.isfinite(f_end).all() and np.isfinite(f_start).all()):
+        raise ValueError("the densities must be finite")
     if abs(f_end[-1]) > tail * np.abs(f_end).max():
         raise ValueError("crystals reach the end of the size axis: extend it, or add their outflow to the balance")
     expected = _expected_number(f_start.sum() * h, t, rate, tau, k)

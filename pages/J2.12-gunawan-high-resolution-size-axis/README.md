@@ -12,16 +12,18 @@ Growth moves crystals along a size axis, so a population balance needs a scheme 
 
 A crystallizer model must carry the crystal size distribution along a size axis without smearing it, and numerical schemes for this are compared by their error on test problems. For a steady crystallizer, Table 9 of Gunawan, Fusman and Braatz (2004) gives their high-resolution scheme an error over 200 <!-- claim: t9_factor_indep --> times smaller than that of the classical Lax-Wendroff scheme. **Rebuilt from the printed equations, that factor comes from one place, the face at zero size: with the zero density that the paper sets below zero size, the correction term of Lax-Wendroff lets extra crystals in there, almost as many as nucleation supplies, and the high-resolution scheme switches this term off.** With the term off at that face only, the summed error of Lax-Wendroff falls from 92 % <!-- claim: op_lw_open_indep --> of the crystals to 0.04 % <!-- claim: op_lw_closed_indep -->; with it on there, that of the high-resolution scheme rises from 0.4 % <!-- claim: op_hr_closed_indep --> to 87 % <!-- claim: op_hr_open_indep -->. So for this smooth distribution the gap between these two entries shows how each scheme treats the jump at zero size, not how accurately it carries crystals at larger sizes; for sharp distributions the high-resolution scheme is the more accurate one, as the paper shows.
 
-This is Example 4 at 400 s and a Courant number of 0.0017 <!-- claim: courant -->. The number of cells is not printed; 1997 <!-- claim: c1_n_low --> to 2002 <!-- claim: c1_n_high --> return all six entries. The upwind error is numerical diffusion, as the paper says, whatever this face does.
+This is Example 4 at 400 s and a Courant number of 0.0017 <!-- claim: courant -->. The summed error adds absolute density error times cell width. The number of cells and the place of a cell value are deduced, not printed: with densities at the cell centres, 1997 <!-- claim: c1_n_low --> to 2002 <!-- claim: c1_n_high --> cells return all six entries. The upwind error is numerical diffusion, as the paper says.
 
-- **The same factor is seen in the paper's Fig. 15:** near zero size Lax-Wendroff is 1.9 <!-- claim: c19_low --> to 2.0 <!-- claim: c19_high --> times the steady state; we compute 1.94 <!-- claim: c19_steady -->.
-- **No ranking the other way round.** With the face closed, Lax-Wendroff has the smaller error, because the limiter also acts on the next face; with the full term there, the errors are similar (ratio 0.52 <!-- claim: c2_second_low --> to 1.10 <!-- claim: c2_second_high -->).
-- **Growth that depends on size.** The paper, citing LeVeque (2002), calls Eq. 10 without limiter second order. It is when the cell width alone is refined; with the time step refined too, its first moment is first order.
-- **Limits.** Examples 1, 2, 3 and 5 are not reproduced.
-- **For your own balance:**
-  1. Put nuclei into the first cell; switch the correction term off at zero size.
-  2. Give a limiter the density `B0/G(0)` there (needs `G(0) > 0`).
-  3. Compare the number of crystals with nucleation minus outflow (`model.number_balance`); then refine the grid.
+- **The paper's Fig. 15 shows the extra crystals too:** near zero size Lax-Wendroff is 1.9 <!-- claim: c19_low --> to 2.0 <!-- claim: c19_high --> times the steady state; we compute 1.94 <!-- claim: c19_steady -->.
+- **No ranking the other way round:** the limiter also acts on the next face, which raises the high-resolution error.
+- **Size-dependent growth:** the paper, citing LeVeque (2002), calls Eq. 10 without limiter formally second order. We find this for the cell width at a small time step; with both refined together the order is one.
+- Examples 1, 2, 3 and 5 are not reproduced.
+
+For your own balance:
+
+1. Put nuclei into the first cell; switch the correction term off at zero size.
+2. Give a limiter the density `B0/G(0)` there, half a cell from the first centre (`G(0) > 0`).
+3. Compare the number of crystals with nucleation minus outflow (`model.number_balance`, with your time step `k`); then refine the grid, because smearing does not show there.
 
 ## Files
 
