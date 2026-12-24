@@ -32,7 +32,7 @@ fold
     Fold of the trickle branch at j_G = 0 (``F = 0`` and ``dF/dalpha = 0``): the root in ``Re`` of the
     minimum of ``F``, the minimum located as the root of ``dF/dalpha``, both by ``pymrm.checks.find_roots``.
 relaxation_length
-    Length over which the dropped inertia terms of Eq. 14 relax (linearised, shape factors ``gamma``).
+    Length over which the dropped inertia terms of Eq. 14 relax (linearised, shape factors ``gamma_L`` and ``gamma_G``).
 AxialBed
     The axial profile ``p(z), alpha(z)`` over a bed: pymrm finite volumes and a ``solve_ivp`` route.
 """
@@ -321,6 +321,10 @@ def gradient_star(alpha, c, cl=Closure()):
 def fold(cond_at_Re, cl=Closure(), Re_lo=1.0, Re_hi=300.0):
     """Fold of the trickle branch at j_G = 0.
 
+    Call it with ``j_G`` = 0 only; it raises for a gas flow. A small gas flow does not remove the fold (water and
+    nitrogen, 0.3 and 6 MPa: three roots remain at ``j_G`` 1e-4 m/s, one root at 0.001 and 0.01 m/s for ``Re_L`` 5 to 70).
+    A fold outside ``(Re_lo, Re_hi)`` is not found and the call raises, so widen the range for a liquid or particle whose fold lies below 1 or above 300.
+
     ``F`` tends to ``+inf`` at both ends of ``(0, 1)`` under readings c and d, so it has two roots or none;
     they merge where the minimum of ``F`` is zero. The minimum is the root of ``dF/dalpha`` on
     ``(1e-6, 1 - 1e-6)`` and the fold is the root in ``Re`` of ``F`` at that minimum, both located by
@@ -360,13 +364,14 @@ def fold(cond_at_Re, cl=Closure(), Re_lo=1.0, Re_hi=300.0):
 
 
 # codehealth: allow params -- state, condition, closure and the inertia shape factor of one physical evaluation
-def relaxation_length(alpha, c, cl=Closure(), gamma=1.0, p=None):
+def relaxation_length(alpha, c, cl=Closure(), gamma_L=4.0 / 3.0, gamma_G=1.0, p=None):
     """Relaxation length (m) of the inertia terms of Eq. 14 at a fully developed state.
 
     With ``rho_G alpha u_G`` and ``j_L`` constant and an ideal isothermal gas, Eq. 14 gives
-    ``alpha' = alpha (1 - alpha) (dL - dG) / D``, ``D = alpha (1 - M^2) gamma rho_L j_L^2 / (1 - alpha)^2 +
-    gamma rho_G u_G^2 (1 - alpha)``, ``M^2 = gamma rho_G u_G^2 / p``. Linearised at the root,
-    ``lambda = -alpha (1 - alpha) F'(alpha) / D``; the length is ``1 / |lambda|``.
+    ``alpha' = alpha (1 - alpha) (dL - dG) / D``, ``D = alpha (1 - M^2) gamma_L rho_L j_L^2 / (1 - alpha)^2 +
+    gamma_G rho_G u_G^2 (1 - alpha)``, ``M^2 = gamma_G rho_G u_G^2 / p``. Linearised at the root,
+    ``lambda = -alpha (1 - alpha) F'(alpha) / D``; the length is ``1 / |lambda|``. The defaults are the shape
+    factors of A99 p. 790: 4/3 for a laminar liquid film, 1 for a fully turbulent gas.
 
     Returns
     -------
@@ -374,8 +379,8 @@ def relaxation_length(alpha, c, cl=Closure(), gamma=1.0, p=None):
         ``(length, lambda)``.
     """
     u_G = c.jG / alpha
-    M2 = gamma * c.rhoG * u_G ** 2 / p
-    D = alpha * (1 - M2) * gamma * c.rhoL * c.jL ** 2 / (1 - alpha) ** 2 + gamma * c.rhoG * u_G ** 2 * (1 - alpha)
+    M2 = gamma_G * c.rhoG * u_G ** 2 / p
+    D = alpha * (1 - M2) * gamma_L * c.rhoL * c.jL ** 2 / (1 - alpha) ** 2 + gamma_G * c.rhoG * u_G ** 2 * (1 - alpha)
     lam = -alpha * (1 - alpha) * dF_dalpha(alpha, c, cl) / D
     return 1.0 / np.abs(lam), lam
 

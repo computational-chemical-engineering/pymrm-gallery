@@ -43,8 +43,8 @@ class Config:
         Reading d computed with ``j_r**2``.
     rho_fgl_1bar : bool
         Gas density at 1 bar inside ``f_GL`` only.
-    gamma : float
-        Shape factors of the inertia terms (relaxation length).
+    gamma_L, gamma_G : float
+        Shape factors of the liquid and gas inertia terms (relaxation length); A99 p. 790: 4/3 and 1.
     fv_frozen : bool
         pymrm axial route only: gas density frozen at the inlet.
     fv_src_c, fv_src_pow : float
@@ -64,6 +64,11 @@ class Config:
     id_ergun_scale : float
         Identity checks only: Eq. 10's ``A`` and ``B`` (the closed form of reading a and the limit of Eq. 12c)
         times ``1 + id_ergun_scale``.
+    probe_jG : float
+        Gas flux (m/s) of the small-gas-flow probe of the fold (Reuse).
+    mu_probe : float
+        Fig. 3 only: the water viscosity (Pa s) of the probe that rescores the split of reading c with N2 (Table 2
+        prints 1.0 mPa s, so 1.01 mPa s lies within its last printed digit).
     """
     fgl: bool = True
     eps_wammes: float = 0.39
@@ -73,7 +78,8 @@ class Config:
     eg_mu_water: bool = False
     d_square: bool = False
     rho_fgl_1bar: bool = False
-    gamma: float = 1.0
+    gamma_L: float = 4.0 / 3.0
+    gamma_G: float = 1.0
     fv_frozen: bool = False
     fv_src_c: float = 0.0
     fv_src_pow: float = 0.5
@@ -84,6 +90,8 @@ class Config:
     brentq_shift: float = 0.0
     radau_H: float = 1.0
     id_ergun_scale: float = 0.0
+    mu_probe: float = 1.01e-3
+    probe_jG: float = 1e-4
 
 
 C0 = Config()
@@ -297,7 +305,7 @@ def fig3(data, tab, cfg, beta_stat):
     cur = data["fig3-curves"]
     out, arr = {}, {}
 
-    def bt(name, r, gas=N2, mask=None, only=None):
+    def bt(name, r, gas=N2, mask=None, only=None, liqs=None):
         """beta_tot of reading r at every point of a curve (nan where there is no trickle root).
 
         ``only``: score against the model at this pressure alone (a curve that holds two pressures).
@@ -309,7 +317,7 @@ def fig3(data, tab, cfg, beta_stat):
             Re, y = Re[mask(Re)], y[mask(Re)]
         lq, ps = FIG3[name]
         ps = ps if only is None else [only]
-        l_ = liq[lq]
+        l_ = (liqs or liq)[lq]
         res = []
         for p in ps:
             c = cond(cfg, 0.0, Re * l_.mu / (l_.rho * bed.d_p), p, gas, l_, bed)
@@ -342,6 +350,12 @@ def fig3(data, tab, cfg, beta_stat):
                 out[f"c5_rms_{r}_{tag}"] = float(np.sqrt(np.mean((y[ok] - (b[ok] - beta_stat)) ** 2)))
             arr[f"_split_{r}_{tag}"] = (Re, y, b)
         out[f"c5_last_Re_{tag}"] = float(Re.max())
+    probe = dict(liq, water=replace(liq["water"], mu=cfg.mu_probe))      # same beta_stat, only the water viscosity moves
+    for name, tag in (("water_6MPa_split", "6"), ("water_0.3MPa_split", "03")):
+        Re, y, b = bt(name, "c", liqs=probe)
+        ok = np.isfinite(b)
+        out[f"c5_rms_c_{tag}_mu101"] = float(np.sqrt(np.mean((y[ok] - (b[ok] - beta_stat)) ** 2)))
+        out[f"c5_nosol_c_{tag}_mu101"] = int((~ok).sum())
     Re, y, b = bt("water_0.3MPa_split", "c", gas=gases["He"])
     ok = np.isfinite(b)
     out["c5_rms_c_03He"] = float(np.sqrt(np.mean((y[ok] - (b[ok] - beta_stat)) ** 2)))
@@ -413,9 +427,31 @@ def inertia(tab, cfg):
     for g, jG in FIG4_CURVES:
         c = cond(cfg, jG, np.array([0.0005, 0.005, 0.013]), P6, gases[g], liq["water"], bed)
         a = M.solve_sweep(c, cl, second_route=False)["alpha"]
-        L.append(M.relaxation_length(a, c, cl, gamma=cfg.gamma, p=P6)[0])
+        L.append(M.relaxation_length(a, c, cl, gamma_L=cfg.gamma_L, gamma_G=cfg.gamma_G, p=P6)[0])
     L = np.concatenate(L)
     return {"c11_Lmin": float(L.min()), "c11_Lmax": float(L.max()), "c11_ratio": float(L.max() / bed.d_p)}
+
+
+# ---- Reuse: a small gas flow and the fold ---------------------------------------------------------------------
+def small_gas(tab, cfg):
+    """Roots of the stagnant-gas closure with a small gas flow (water and N2, 0.3 and 6 MPa).
+
+    Returns the number of roots at ``Re_L`` 40 and 45 (below the fold of ``j_G`` = 0 at both pressures) and the
+    saturation ``1 - alpha`` that ``solve_sweep`` returns at ``Re_L`` 55 (past it), with ``j_G = cfg.probe_jG``.
+    """
+    gases, liq, v = fluids(tab)
+    bed, W = wammes_bed(cfg), liq["water"]
+    cl = closure(cfg, p_rho=M.gas_density(1e5, gases["N2"], cfg.T))
+    out = {}
+    for tag, p in (("6", P6), ("03", P03)):
+        Re = np.array([40.0, 45.0, 55.0])
+        c = cond(cfg, cfg.probe_jG, Re * W.mu / (W.rho * bed.d_p), p, gases["N2"], W, bed)
+        sw = M.solve_sweep(c, cl, second_route=False)
+        out[f"sg_roots_{tag}"] = sw["n_roots"][:2].astype(int)
+        out[f"sg_flood_{tag}"] = float(1 - sw["alpha"][2])
+    return {"c15_roots_min": int(min(out["sg_roots_6"].min(), out["sg_roots_03"].min())),
+            "c15_flood_min": min(out["sg_flood_6"], out["sg_flood_03"]),
+            "_detail": out}
 
 
 # ---- R6: axial profile ------------------------------------------------------------------------------------
@@ -539,7 +575,7 @@ def check_rows(tab, res):
     g0 = M.gradient_star(a0, c, off)[0]
     cv.update({"E_T0_noFGL_beta_tot": 1 - a0[0], "E_T0_noFGL_dpstar_total": g0,
                "E_T0_noFGL_dpstar_rel_change": g0 / tot - 1})
-    L, lam = M.relaxation_length(a, c, p=P6)
+    L, lam = M.relaxation_length(a, c, gamma_L=1.0, p=P6)  # the check row is stored at gamma_L = gamma_G = 1
     cv["F_T0_relaxation_eigenvalue_1_per_m"], cv["F_T0_relaxation_length_m"] = float(lam[0]), float(L[0])
     ax = res["axial"]
     for tag, nm in (("T0", "N2_6MPa_jG0.11_jL0.005"), ("LP", "N2_0.3MPa_jG0.11_jL0.012")):
