@@ -134,16 +134,6 @@
       "value": 2.3123244704659296,
       "rtol": 0.02
     },
-    "bed_error_min": {
-      "kind": "value",
-      "value": 0.788891468270623,
-      "rtol": 0.02
-    },
-    "bed_error_max": {
-      "kind": "value",
-      "value": 1.387406367423296,
-      "rtol": 0.02
-    },
     "rival_worst": {
       "kind": "value",
       "value": 0.10660201892254895,
@@ -354,19 +344,14 @@
       "value": 0.9893264093776403,
       "rtol": 0.02
     },
-    "uniform_area_min": {
+    "rms_equation_unmoved_max": {
       "kind": "value",
-      "value": 0.8212943075084529,
+      "value": 0.8176080430360163,
       "rtol": 0.02
     },
-    "uniform_area_max": {
+    "rms_equation_532_moved": {
       "kind": "value",
-      "value": 1.0150268902384787,
-      "rtol": 0.02
-    },
-    "fig4_share_Re6": {
-      "kind": "value",
-      "value": 0.27857523928473876,
+      "value": 0.6098850633529744,
       "rtol": 0.02
     },
     "fig4_formula_Re6": {
@@ -377,11 +362,6 @@
     "fig4_eq_Re6": {
       "kind": "value",
       "value": 0.9466848446971476,
-      "rtol": 0.02
-    },
-    "fig4_share_Re64": {
-      "kind": "value",
-      "value": 0.289639478224843,
       "rtol": 0.02
     },
     "fig4_formula_Re64": {
@@ -409,11 +389,6 @@
       "value": 0.6151205568151318,
       "rtol": 0.02
     },
-    "fig4_share_Re185_shifted": {
-      "kind": "value",
-      "value": 0.32517387241734697,
-      "rtol": 0.02
-    },
     "fig4_formula_Re185_shifted": {
       "kind": "value",
       "value": 1.053907780916539,
@@ -439,16 +414,6 @@
       "value": 1.0467352202401268,
       "rtol": 0.02
     },
-    "deklerk_other_ratio_min": {
-      "kind": "value",
-      "value": 0.9833563357701842,
-      "rtol": 0.02
-    },
-    "deklerk_other_ratio_max": {
-      "kind": "value",
-      "value": 1.2028859426859095,
-      "rtol": 0.02
-    },
     "deklerk_other_drop_min": {
       "kind": "value",
       "value": 0.18539359708514724,
@@ -469,6 +434,16 @@
       "value": 1.3219758218987707,
       "rtol": 0.02
     },
+    "bed_markers_moved_min": {
+      "kind": "value",
+      "value": 1.022734702666856,
+      "rtol": 0.02
+    },
+    "bed_markers_moved_max": {
+      "kind": "value",
+      "value": 1.4321294106896296,
+      "rtol": 0.02
+    },
     "mean_voidage_V": {
       "kind": "value",
       "value": 0.4688674456887106,
@@ -487,6 +462,16 @@
     "gain_ratio_max": {
       "kind": "value",
       "value": 1.2103303899711348,
+      "rtol": 0.02
+    },
+    "gain_Re4_min": {
+      "kind": "value",
+      "value": 1.276130981299607,
+      "rtol": 0.02
+    },
+    "gain_Re4_max": {
+      "kind": "value",
+      "value": 1.7021962563644935,
       "rtol": 0.02
     },
     "check_values_worst": {
@@ -589,15 +574,6 @@
       "marker rule without the no-slip point",
       "marker offset 0.08 instead of 0.04 (sensitivity)"
     ],
-    "bed_error_min": [
-      "viscosity of the fluid instead of the fitted ones",
-      "reading error of the voidage 0.06 instead of 0.03 (sensitivity)"
-    ],
-    "bed_error_max": [
-      "marker rule without the no-slip point",
-      "viscosity of the fluid instead of the fitted ones",
-      "reading error of the voidage 0.06 instead of 0.03 (sensitivity)"
-    ],
     "rival_worst": [
       "marker rule without the no-slip point",
       "viscosity of the fluid instead of the fitted ones",
@@ -648,16 +624,14 @@
       "uniform flow 30 % too slow",
       "profile comparison in a tube 4 d_p wide instead of 9.3"
     ],
-    "uniform_area_min": [
-      "uniform flow 30 % too slow",
-      "profile comparison in a tube 4 d_p wide instead of 9.3"
+    "rms_equation_unmoved_max": [
+      "measured voidage replaced by V's averaged one",
+      "ten times the fitted viscosities"
     ],
-    "uniform_area_max": [
-      "uniform flow 30 % too slow",
-      "profile comparison in a tube 4 d_p wide instead of 9.3"
-    ],
-    "fig4_share_Re6": [
-      "marker rule without the no-slip point"
+    "rms_equation_532_moved": [
+      "measured voidage replaced by V's averaged one",
+      "ten times the fitted viscosities",
+      "inertial constant 2.5 instead of 1.75"
     ],
     "fig4_formula_Re6": [
       "closed formula: coefficient n 20 % low",
@@ -667,9 +641,6 @@
     "fig4_eq_Re6": [
       "ten times the fitted viscosities of Fig. 4",
       "Fig. 2b replaced by V's averaged voidage"
-    ],
-    "fig4_share_Re64": [
-      "marker rule without the no-slip point"
     ],
     "fig4_formula_Re64": [
       "closed formula: coefficient n 20 % low",
@@ -692,10 +663,6 @@
       "marker rule without the no-slip point",
       "ten times the fitted viscosities of Fig. 4",
       "Fig. 2b replaced by V's averaged voidage"
-    ],
-    "fig4_share_Re185_shifted": [
-      "marker rule without the no-slip point",
-      "axis offset of Fig. 4c 0.16 instead of 0.08 (sensitivity)"
     ],
     "fig4_formula_Re185_shifted": [
       "closed formula: coefficient n 20 % low",
@@ -720,14 +687,6 @@
       "ten times the fitted viscosities of Fig. 4",
       "Fig. 2b replaced by V's averaged voidage"
     ],
-    "deklerk_other_ratio_min": [
-      "ten times the fitted viscosities",
-      "eps_b of de Klerk 0.45 instead of 0.40 (sensitivity)"
-    ],
-    "deklerk_other_ratio_max": [
-      "ten times the fitted viscosities",
-      "eps_b of de Klerk 0.45 instead of 0.40 (sensitivity)"
-    ],
     "deklerk_other_drop_min": [
       "ten times the fitted viscosities",
       "eps_b of de Klerk 0.45 instead of 0.40 (sensitivity)"
@@ -741,6 +700,14 @@
       "markers-only table replaced by the markers and line"
     ],
     "bed_markers_ratio_max": [
+      "ten times the fitted viscosities",
+      "markers-only table replaced by the markers and line"
+    ],
+    "bed_markers_moved_min": [
+      "ten times the fitted viscosities",
+      "markers-only table replaced by the markers and line"
+    ],
+    "bed_markers_moved_max": [
       "ten times the fitted viscosities",
       "markers-only table replaced by the markers and line"
     ],
@@ -761,6 +728,14 @@
       "closed formula: coefficient n 20 % low",
       "closed formula: coefficient n halved",
       "Eq. 8 with b of the deformed spheres, 2.0e-3 (sensitivity)"
+    ],
+    "gain_Re4_min": [
+      "closed formula: coefficient n 20 % low",
+      "closed formula: coefficient n halved"
+    ],
+    "gain_Re4_max": [
+      "closed formula: coefficient n 20 % low",
+      "closed formula: coefficient n halved"
     ],
     "fig7c_ratio_min": [
       "measured voidage replaced by V's averaged one",

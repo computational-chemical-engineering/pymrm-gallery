@@ -69,7 +69,7 @@ adds: >
 
 agreement: >
   The closed formula gives clearly more flow near the wall than the markers of Giese et al. Uniform flow gives
-  about the measured share, so the share does not judge the equation; by the rms difference of the profile the
+  0.76 to 0.99 times the measured share, so the share does not judge the equation; by the rms difference of the profile the
   equation with the measured voidage and the fitted viscosities is far closer than uniform flow or the formula.
   The values are printed on the page and checked by CI.
 

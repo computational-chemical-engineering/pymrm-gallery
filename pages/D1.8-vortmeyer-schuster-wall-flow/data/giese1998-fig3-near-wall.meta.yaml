@@ -24,7 +24,7 @@ acquisition:
   procedure: Marker centres read by eye on enlarged page images. Axes from the printed ticks.
   operator: planner (Claude Opus 5.6, assisted); sidecar brought to the repository schema by the builder
   date: '2026-12-24'
-  estimated_error: +-0.03 to 0.04 in distance (the same markers sit 0.03 to 0.04 further out in Fig. 7), +-0.05
+  estimated_error: +-0.03 to 0.04 in distance (between Fig. 3d and Figs. 7a to 7c the same markers differ by -0.03 to +0.03), +-0.05
     in velocity
   completeness: markers with wall distance below about 0.5 d_p; two cross sections
   second_look: 'The builder read six of the points again from the page image: they agree within 0.02 in distance

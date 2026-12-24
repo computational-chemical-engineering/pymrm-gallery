@@ -20,7 +20,7 @@ acquisition:
   resolution: 300 ppi; 1 px = 0.009 in distance
   figure: Fig. 4a-d, journal page 487
   tool: poppler pdftoppm (300 ppi); hole centres of the hollow markers found with scipy.ndimage
-  procedure: Marker centres found by machine, axes from the printed ticks and tick labels. The two marker types are not told apart.
+  procedure: Marker centres found by machine, axes from the axis lines and the centres of the printed numbers. The two marker types are not told apart.
   operator: fix round (Claude Sonnet 5.6, assisted)
   date: '2026-12-24'
   estimated_error: +-0.02 in distance, +-0.05 in velocity (read scatter, not the position error of the measurement)
