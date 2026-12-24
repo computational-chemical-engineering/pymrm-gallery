@@ -5,7 +5,7 @@ Arnling Bååth, Jensen, Borch, Westh and Kari (2022) measure how fast two enzym
 - **Structures:** `S10` (algebraic balances)
 - **Reference:** J. Arnling Bååth, K. Jensen, K. Borch, P. Westh and J. Kari, JACS Au 2, 1223-1231 (2022), doi `10.1021/jacsau.2c00204`. The journal text and the supporting information were read; figures were read on the bioRxiv preprint `10.1101/2022.03.30.486378`. Andersen et al. (2018), Math. Biosci. 296, 93-97, is known from its abstract only; Kari et al. (2017), ACS Catal. 7, 4904-4914, was not read.
 - **Data:** Figs. 2, 3 and 5, DIGITISED (tier 4); Table S1 for TfC, inverse series (printed); independent check values. Each file has a provenance sidecar.
-- **Status:** planned in `models.yaml` (set to published at publication)
+- **Status:** published in `models.yaml`
 - **Runtime:** see `meta.yaml` `runtime_seconds`
 
 ## Finding

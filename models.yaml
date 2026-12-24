@@ -3275,7 +3275,8 @@ models:
       equal Knudsen and molecular diffusivity; how far the fluxes fix the permeability depends on the
       widest pore that the solid can hold. A plate with a pressure difference shows how soon that matters.
     section: B
-    status: planned
+    status: published
+    page: pages/B1.10-feng-stewart-pore-network/
     tier: T2
     priority: P3
     structures: [S9]
@@ -7848,7 +7849,8 @@ models:
       page compares the one in the paper's Table 2 with three standard correlations and with the measured points of page A3.4,
       and solves the bed with axial dispersion.
     section: I
-    status: planned
+    status: published
+    page: pages/I1.5-open-cell-foam-vs-packed-bed/
     tier: T2
     priority: P2
     structures: [S3]
@@ -9265,7 +9267,8 @@ models:
       A lithium film, 1.5 um of Li3PO4 and 320 nm of LiCoO2: how much voltage the solid electrolyte costs, which recombination
       constant the paper's own electrolyte curves need, and how far that constant changes the largest steady current.
     section: J
-    status: planned
+    status: published
+    page: pages/J3.36-danilov-thin-film-solid-state-cell/
     page: null
     tier: T2
     priority: P2
@@ -10059,7 +10062,8 @@ models:
       affinity at the published conditions without surfactant, puts the bound enzyme into the authors' own law for
       the effect of a surfactant, and compares it with the digitised rates and with rival laws.
     section: J
-    status: planned
+    status: published
+    page: pages/J4.19-pet-hydrolase-half-saturation-constant/
     tier: T3
     priority: P2
     structures: [S10]

@@ -5,7 +5,7 @@ A lithium film, `1.5 um` of Li3PO4 and `320 nm` of LiCoO2. The page solves the s
 - **Structures:** `S4` (transient transport in one dimension), `S10` (algebraic rows: electroneutrality and the current)
 - **Reference:** D. Danilov, R. A. H. Niessen and P. H. L. Notten, J. Electrochem. Soc. 158(3), A215-A222 (2011), doi `10.1149/1.3521414`. Cited for single statements: S. D. Fabre et al., J. Electrochem. Soc. 159(2), A104-A115 (2012), doi `10.1149/2.041202jes`; N. Kazemi et al., Solid State Ionics 334, 111-116 (2019), doi `10.1016/j.ssi.2019.02.003` (accepted version read).
 - **Data:** Figs. 3, 8, 11 and 12, DIGITISED from the vector paths (tier 4), Table II as printed, and independent check values. Each file has a provenance sidecar.
-- **Status:** planned in `models.yaml` (set to published at publication)
+- **Status:** published in `models.yaml`
 - **Runtime:** see `meta.yaml` `runtime_seconds`
 
 ## Finding

@@ -5,7 +5,7 @@ Feng and Stewart (1973) describe diffusion and flow of gases in a porous solid b
 - **Structures:** `S9` (implicit multicomponent flux with a linear solve per face)
 - **Reference:** C. Feng and W. E. Stewart, Ind. Eng. Chem. Fundam. 12(2), 143-147 (1973), doi `10.1021/i160046a001` (journal page = PDF page + 142). Gas properties from Bird, Stewart and Lightfoot (2002). The papers with the measured fluxes (Satterfield and Cadle 1968, Cunningham and Geankoplis 1968, Foster, Butt and Bliss 1967, Brown, Haynes and Manogue 1969) are cited by the paper, not consulted.
 - **Data:** Tables I to III of the paper (tier 2, printed numbers) and independent check values. Each file has a provenance sidecar. The paper prints no flux and has no figure.
-- **Status:** planned in `models.yaml` (set to published at publication)
+- **Status:** published in `models.yaml`
 - **Runtime:** see `meta.yaml` `runtime_seconds`
 
 ## Finding

@@ -598,3 +598,11 @@ rows and lists any that pymrm already cites as `(gl N)` while they are still ope
 | 571 | 2026-12-23 | `B2.4` | An upper bound for one test is no bound for another question: a fit of the full family was rejected more often than the bound for the nearest single curve allowed. |
 | 572 | 2026-12-23 | `B2.5` | A model that prints only its two limiting cases should be solved in between before a mechanism is read from the result: the order of one limit came out with the other step holding 86 % of the resistance. |
 | 573 | 2026-12-23 | `B2.5` | "Measuring X would settle it" must be refitted with the remaining free parameter: known fresh sizes left a gap of 0.7 % between two size laws. |
+| 574 | 2026-12-24 | `J4.19` | A constant fitted to a dose series is compared with the number of sites before it is read as an affinity. |
+| 575 | 2026-12-24 | `J4.19` | A range in the opening must come from one kind of fit; mixing two fits gave an end that no table printed. |
+| 576 | 2026-12-24 | `I1.5` | A conversion of a correlation to another length needs both Re and Sh on it; converting one of them gives constants that are wrong in the other direction. |
+| 577 | 2026-12-24 | `I1.5` | "Equal area per volume" is a choice that carries a size comparison: give the sphere size at which the advantage in volume vanishes. |
+| 578 | 2026-12-24 | `B1.10` | A range that a measurement leaves open must respect every other number the source prints for the same sample (here the pore volume of Table I): 23 to 147 became 8.9 to 136. |
+| 579 | 2026-12-24 | `B1.10` | Follow the advice literally on a case where its assumption fails: "keep the pressures up to p*" left a factor of 2033. The faulty wording came from a review, so replacement texts of reviewers need the same test. |
+| 580 | 2026-12-24 | `B1.10` | A limit scaled with each case's own fitted value can carry the split that it tests. |
+| 581 | 2026-12-24 | `J3.36` | "Weakly fixed" depends on what is held: a constant that fits over a factor of two with all other constants free was fixed to about 10 % once the measured total lithium was held. Score a constant at the measured values of the others before calling it loose. |

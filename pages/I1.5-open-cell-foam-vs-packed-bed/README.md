@@ -5,7 +5,7 @@ Giani, Groppi and Tronconi (2005) measure mass transfer and pressure drop in met
 - **Structures:** `S3` (steady 1-D convection, dispersion and reaction)
 - **Reference:** L. Giani, G. Groppi and E. Tronconi, Ind. Eng. Chem. Res. 44(14), 4993-5002 (2005), doi `10.1021/ie0490886` (journal page = PDF page + 4992). Packed-bed lines: Froment, De Wilde and Bischoff, Chemical Reactor Analysis and Design, 3rd ed. (2011), p. 158; Bird, Stewart and Lightfoot, Transport Phenomena, 2nd ed. (2002), p. 441; Wakao and Funazkri (1978), page `A3.4`. The handbook that the paper cites for its own packed-bed line (Perry, 7th ed.) was not read.
 - **Data:** Table 1, typed; Figs. 7, 8, 9, 10 and 14, DIGITISED; the packed-bed points of page `A3.4` (borrowed, extraction provisional); independent check values. Each file has a provenance sidecar.
-- **Status:** planned in `models.yaml` (set to published at publication)
+- **Status:** published in `models.yaml`
 - **Runtime:** see `meta.yaml` `runtime_seconds`
 
 ## Finding
