@@ -1,0 +1,30 @@
+dataset_id: check-values
+title: "Independent check values for the page's functions (transfer units of a dispersed bed, geometry, tradeoff index, bed-to-foam volume and frontal-area ratios)"
+status: complete
+source:
+  authors: ["Giani, L.", "Groppi, G.", "Tronconi, E."]
+  year: 2005
+  title: "Mass-Transfer Characterization of Metallic Foams as Supports for Structured Catalysts"
+  container: "Industrial & Engineering Chemistry Research 44(14), 4993-5002"
+  doi: 10.1021/ie0490886
+  access: >
+    The equations are Eqs. 5, 7, 10, 14 to 19 and Table 2 of the paper, the packed-bed lines of Froment, De Wilde and Bischoff (2011), p. 158,
+    Bird, Stewart and Lightfoot (2002), p. 441, and Wakao and Funazkri (1978), and Danckwerts' closed vessel. The values are computed
+    from these equations, not read from the papers.
+  licence: "computed values (no text, figure or page image reproduced)"
+acquisition:
+  method: computed by a second route, not by the page
+  resolution: "9 to 16 significant digits; each row's rtol is the agreement the page must reach"
+  operator: >
+    Claude Opus 5.6 (assisted), 2026-12-23: the plan agent's script i15_check_values.py (numpy and scipy, closed forms) for the N_, Re_max_, dS_, SV_, I_, dpSV_ and
+    foam_over_bed_ rows; the coordinator's script mk_check.py (numpy and scipy, every quantity with dimensions, solve_bvp for the dispersed bed) for the
+    V_bed_over_foam_, frontal_, N_bed_ and depth_ rows. No pymrm, no page code.
+  date: 2026-12-23
+  estimated_error: "none beyond floating point for the closed forms; rows at rtol 1e-5 come from solve_bvp"
+conditions: >
+  Duty rows: conversion 0.99, foam void fraction 0.95, bed void fraction 0.40, Sc 0.75, equal area per volume and pressure drop; the number at the end of a name is the foam Reynolds number.
+notes: "131 rows; the scripts' output, unchanged. The N_, geometry and index rows use the same closed forms as the page and guard the transcription only."
+columns:
+  - {name: name, unit: "-", description: "quantity; units as in the row name"}
+  - {name: value, unit: "-", description: "value computed by the second route"}
+  - {name: rtol, unit: "-", description: "relative tolerance the page must meet"}

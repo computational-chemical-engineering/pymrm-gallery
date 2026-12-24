@@ -1,0 +1,93 @@
+# Page metadata. Validated against models.yaml by scripts/check_metadata.py.
+# models.yaml is canonical; this file must not contradict it.
+id: B1.10
+slug: feng-stewart-pore-network
+title: "Feng and Stewart (1973): pore radii fitted to diffusion can leave the permeability open"
+section: B
+status: published
+tier: T2
+priority: P3
+structures: [S9]
+phases: [gas-solid]
+
+authors:
+  - name: "PyMRM Gallery contributors"
+    orcid: null
+
+reference:
+  authors: ["Feng, C.", "Stewart, W. E."]
+  year: 1973
+  title: "Practical Models for Isothermal Diffusion and Flow of Gases in Porous Solids"
+  container: "Industrial & Engineering Chemistry Fundamentals 12(2), 143-147"
+  doi: "10.1021/i160046a001"
+  note: >
+    Read from the page images (journal page = PDF page + 142): Eqs. 1-7 (p. 143), Eqs. 9-15 and the first half of
+    Table I (p. 144), the second half, Eq. 16 and Table II (p. 145), Table III (p. 146), nomenclature (p. 147).
+    No PDF and no page image is stored in the repository.
+
+also_read:
+  - authors: ["Froment, G. F.", "De Wilde, J.", "Bischoff, K. B."]
+    year: 2011
+    container: "Chemical Reactor Analysis and Design, 3rd edition, Wiley"
+    note: "p. 233: the permeability r^2/8 of a long cylinder."
+  - authors: ["Bird, R. B.", "Stewart, W. E.", "Lightfoot, E. N."]
+    year: 2002
+    container: "Transport Phenomena, 2nd edition, Wiley"
+    note: "Gas properties: Eq. 1.4-14 (p. 26), Eqs. 1.4-15 and 1.4-16 (p. 27), Eq. 17.3-12 (p. 526), Tables E.1 (p. 864) and E.2 (p. 866)."
+
+origin_not_consulted:
+  - authors: ["Satterfield, C. N.", "Cadle, P. J."]
+    year: 1968
+    container: "Industrial & Engineering Chemistry Fundamentals 7, 202, as cited by Feng and Stewart (1973)"
+    note: "Not on disk; the measured fluxes of Cadle's four solids."
+  - authors: ["Cunningham, R. S.", "Geankoplis, C. J."]
+    year: 1968
+    container: "Industrial & Engineering Chemistry Fundamentals 7, 535, as cited by Feng and Stewart (1973)"
+    note: "Not on disk."
+  - authors: ["Foster, R. N.", "Butt, J. B.", "Bliss, H."]
+    year: 1967
+    container: "Journal of Catalysis 7, 179, as cited by Feng and Stewart (1973)"
+    note: "Not on disk."
+  - authors: ["Brown, L. F.", "Haynes, H. W.", "Manogue, W. H."]
+    year: 1969
+    container: "Journal of Catalysis 14, 220, as cited by Feng and Stewart (1973)"
+    note: "Not on disk."
+  - authors: ["Hirschfelder, J. O.", "Curtiss, C. F.", "Bird, R. B."]
+    year: 1954
+    container: "Molecular Theory of Gases and Liquids, Wiley, as cited by Feng and Stewart (1973)"
+    note: "Not on disk; the paper's source of viscosity and diffusivity."
+  - authors: ["Mason, E. A.", "Evans, R. B., III"]
+    year: 1969
+    container: "Journal of Chemical Education 46, 358, as cited by Feng and Stewart (1973)"
+    note: "Not on disk; the flux model that the paper extends."
+
+pymrm_min_version: "3.4.1"
+runtime_seconds: 61
+datasets:
+  - feng-stewart-1973-table1.csv
+  - feng-stewart-1973-table2.csv
+  - feng-stewart-1973-table3.csv
+  - check_values.csv
+
+validation:
+  - "every row of the check table (other codes, not the page's) agrees within its rtol before the first result"
+  - "the finite-volume plate against collocation, for the printed Harshaw constants and for the plates of all samples"
+  - "the plate at equal pressure against the closed form of the flux, all samples"
+  - "second-order convergence of the plate, from successive grids and against the collocation value"
+  - "each claim that is no identity has a break row that moves it"
+
+adds: >
+  pymrm solves the plate with a pressure difference, where composition and pressure are coupled. The implied
+  permeabilities and the fluxes at equal pressure are closed forms, the permeability ranges are linear programmes in SciPy.
+
+agreement: >
+  For Harshaw, the only sample with a printed permeability, the two fitted radii imply a value close to the printed
+  one and the single radius does not. No flux is printed in the paper, so no flux is compared with a measurement.
+
+caveats: >
+  The paper prints no temperature, no gas compositions at the faces and no gas properties: each is CHOSEN; the temperature and the face compositions are scanned. The upper end of
+  every permeability range depends on the largest pore allowed. The fits disagree least where the lowest pressure is at or below that at
+  which the widest fitted pore has equal Knudsen and molecular diffusivity; how far the fluxes fix the permeability depends on the widest
+  pore that the solid can hold. The split of the ranges belongs to a pore limit scaled with each sample's own radii: with one limit for all
+  samples there is none, and with the scaled limit it fails with each sample's own printed scatter and no pore wider than the largest
+  printed radius.

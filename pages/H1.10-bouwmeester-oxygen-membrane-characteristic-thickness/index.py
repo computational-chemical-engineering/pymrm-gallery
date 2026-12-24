@@ -17,7 +17,7 @@
 # %% [markdown]
 # ---
 # title: "Surface exchange against Wagner diffusion in an oxide membrane (Bouwmeester, Kruidhof and Burggraaf 1994)"
-# description: "The characteristic thickness of a mixed-conducting oxide membrane is the small-gradient limit of the thickness at which surface exchange halves the Wagner flux. At the pressure ratio of the experiment it is compared with, moving the exchange-rate evaluation pressure for both faces from feed to permeate increases that thickness by a factor of (P'/P'')^m, and none of the four readings shown gives the measured values."
+# description: "The characteristic thickness L_c of a mixed-conducting oxide membrane is the small-gradient limit of the thickness at which surface exchange halves the Wagner flux. At the pressure ratio of the experiment it is compared with, that thickness depends on where the exchange rate is taken: at the gas pressure of each face, at the pressure in the solid surface, or averaged between the two (the page's choice, not the paper's). Of these three, the averaged rate comes closest to the two thicknesses the paper estimated from experiments, and stays below both."
 # categories: [sec:H, struct:S3, tier:T1, data:tier2]
 # date: 2026-12-21
 # ---
@@ -26,13 +26,17 @@
 #
 # **Catalog ID:** `H1.10` · **Structures:** `S3` · **Tier:** T1
 #
-# Oxygen crosses a dense mixed-conducting oxide by Wagner diffusion in the bulk and by an exchange reaction at
-# each face. Bouwmeester, Kruidhof and Burggraaf (1994) write the two in series (their Eq. 3) and define a
-# characteristic thickness $L_c$ below which surface exchange predominantly controls the flux (Eqs 6 and 8), derived for small
-# oxygen-pressure gradients. They tabulate $L_c$ for three oxide conductors (Table 1) and the perovskite-type oxides of Table 2 (each material at one or more temperatures), and compare it for erbia-stabilised bismuth oxide (BE25) with half-flux thicknesses estimated from experiments at a
-# pressure ratio of about $10^4$. This page recomputes the tables, shows that $L_c$ is the small-gradient limit of
-# the half-flux thickness of Eq. (3), solves Eq. (3) at the experiment's finite gradient with pymrm, and asks what
-# that comparison can decide.
+# The thickness at which the exchange of oxygen at the two surfaces halves the flux through a dense oxide membrane
+# tells how thin the membrane is worth making. Bouwmeester, Kruidhof and Burggraaf (1994) calculate it as $L_c$ for a
+# small pressure difference, here taken at the 1e5 Pa of the feed (at 10 Pa their $L_c$ is about 30 times larger),
+# and compare it with thicknesses estimated from experiments on erbia-stabilised bismuth oxide (BE25) between pure
+# oxygen and helium with about 10 Pa of oxygen. **At such a large pressure ratio the half-flux thickness depends on
+# where at each surface the exchange rate is taken: 42 $L_c$ at the pressure of the gas, 1.9 $L_c$ at the pressure in
+# the solid and 3.5 $L_c$ averaged between the two, against 3.8 and 4.2 $L_c$ from the experiments at 650 and 800
+# °C.** The averaged rate is the page's choice, not the paper's, and is still 8 % and 16 % too low. With it, and also
+# with the rate at the pressure in the solid, the flux depends more strongly on the feed pressure as the membrane
+# gets thinner, the direction that the paper reports (p. 189); with the rate at the gas pressure it depends less
+# strongly.
 
 # %%
 # Bootstrap: the pymrm this page was checked with, and the gallery files it was
@@ -120,12 +124,17 @@ def say(text, **v):
 # > between the calculated L<sub>c</sub> values given in table 1." (p. 189)
 #
 # and concludes: "The L<sub>c</sub> values for erbia-stabilized bismuth oxide (BE25) and calcia-stabilized zirconia
-# (CSZ) are in good agreement with empirical results." (p. 193)
+# (CSZ) are in good agreement with empirical results." (p. 193) It also reports how the order of the flux in the oxygen
+# pressure changes with thickness, 1/4 for thick BE25 membranes:
+#
+# > "The experimental order increases gradually with decreasing specimen thickness (or temperature) due to the change
+# > from diffusion-control to surface-control." (p. 189)
 #
 # **The question.** What do the printed numbers decide, and what does the paper's own Eq. (3), solved at the
-# experiment's gradient, say about that comparison? The paper does not say where the exchange rate $j^0_{ex}$ is
-# evaluated when the two faces see very different pressures, so the page shows four readings side by side and
-# says which it takes as baseline (CHOSEN, not the paper's).
+# experiment's gradient, say about that comparison? The paper does not state where the exchange rate $j^0_{ex}$ is
+# evaluated when the two faces see very different pressures, so the page shows five readings side by side, says which
+# it takes as baseline (A, CHOSEN, not the paper's) and tests each against the experiment's thicknesses and against
+# the observed trend of the order.
 
 # %% [markdown]
 # ## The published model
@@ -157,21 +166,33 @@ def say(text, **v):
 # scalar root. The Wagner flux without surfaces is $J_W = K(\Phi(s_{g1}) - \Phi(s_{g2}))/L$, and the half-flux
 # thickness $L_{1/2}$ is where $J = J_W/2$. Eq. (6) at $P_{ref}$ is $L_c = 2K\sigma_r/j_r$.
 #
-# **Where $j^0_{ex}$ sits at a finite gradient (four readings).** The paper derives Eq. (6) where "j<sup>0</sup>′<sub>ex</sub>
-# ≈ j<sup>0</sup>″<sub>ex</sub>" (p. 188) and does not say what to use when the faces differ:
+# **Where $j^0_{ex}$ sits at a finite gradient (five readings).** The paper derives Eq. (6) where "j<sup>0</sup>′<sub>ex</sub>
+# ≈ j<sup>0</sup>″<sub>ex</sub>" (p. 188). Eq. (3) gives each face its own rate, $j^{0\prime}_{ex}$ and
+# $j^{0\prime\prime}_{ex}$ ("Single and double primes refer to the high and low pressure side", p. 187), but the paper does
+# not state whether a rate belongs to the gas or to the solid side of its face:
 #
-# - **A** (CHOSEN gas-pressure reading of Eqs 3 and 9): each face at its own gas, $j^{0\prime} = j^0(P')$,
-#   $j^{0\prime\prime} = j^0(P'')$;
+# - **A** (CHOSEN gas-pressure reading of Eqs 3 and 9, the baseline of the pymrm runs and of figure 1): each face at its
+#   own gas, $j^{0\prime} = j^0(P')$, $j^{0\prime\prime} = j^0(P'')$. Its order of the flux in the feed pressure falls
+#   for thinner membranes, against the paper's observation (R5);
 # - **B**: each face at its solid surface value, $J = j^0(s_1)(s_{g1} - s_1)$. This feed law is not monotone in
 #   $s_1$: it peaks at $s_1 = s_{g1} - 1/m$. The page keeps the branch connected to equilibrium,
 #   $s_{g1} - 1/m \le s_1 \le s_{g1}$ (CHOSEN), down to the smallest thickness on that branch, printed in R3;
-# - **C**: both faces at $j^0(P')$; **D**: both faces at $j^0(P'')$.
+# - **E** (the page's choice, not printed in the paper): each face with the rate averaged over $\ln P$ between its gas
+#   and its solid surface, $J = (j_r/m)(P_{gas}^m - P_{solid}^m)$ at the feed face (pressures over $P_{ref}$) and
+#   $J = (j_r/m)(P_{solid}^m - P_{gas}^m)$ at the permeate face. It has the small-gradient limit $L_c$, lies between A
+#   and B and has no second branch.
+#
+# Two limiting cases give both faces one rate, which Eq. (3) does not have at a finite gradient: **C**, both faces at
+# $j^0(P')$, and **D**, both at $j^0(P'')$.
 
 # %% [markdown]
 # ## Parameters and assumptions
 #
 # - BE25 at 650 and 800 °C, $\sigma_{el}$ and $j^0_{ex}$ from the 1e5 Pa rows of Table 1 (CHOSEN anchor of the power
-#   laws; the 1e1 Pa $\sigma_{el}$ cells are exactly the anchor times $(10^{-4})^{1/4}$), $t_{ion}$ as printed;
+#   laws; the 1e1 Pa $\sigma_{el}$ cells are exactly the anchor times $(10^{-4})^{1/4}$), $t_{ion}$ as printed. The paper
+#   calculates the BE25 $L_c$ "using data obtained from permeability measurements" (p. 189), and says that the exchange
+#   rate so obtained agrees with the one measured by isotopic exchange [12] (not consulted), so this
+#   $L_c$ is built from permeation data and not from a separate measurement of $j^0_{ex}$;
 # - $P'$ = 1e5 Pa (pure oxygen), $P''$ = 10 Pa (printed "≈ 10 Pa") with a scan over 5 to 20 Pa (CHOSEN);
 # - $R$ and $F$ from CODATA, $T$ = t + 273.15 (CHOSEN; the paper prints none of them);
 # - the measured thicknesses are compared through the rounding corners of their printed digits and of the Table 1
@@ -342,12 +363,12 @@ say("At the measured 650 °C thickness, <<lm>> cm (reading A), the flux is <<j:.
 # %%
 _t = time.time()
 c650 = S.case(P, S.C0, 650)
-Ls = np.geomspace(1e-4, 1e3, 120)
+Ls = np.geomspace(1e-4, 1e3, 70)
 fig, ax = plt.subplots(1, 2, figsize=(11, 4.2))
-for r_, st in zip(M.READINGS, ("-", "--", ":", "-.")):
+for r_, st in zip(M.ALL_READINGS, ("-", "--", ":", "-.", (0, (5, 1, 1, 1, 1, 1)))):
     cr = replace(c650, reading=r_)
     ok = [L for L in Ls if r_ != "B" or L > B["B_Lmin_650_cm"]]
-    ax[0].loglog(ok, [M.kirchhoff(cr, L)["J"] for L in ok], st, label=f"reading {r_}")
+    ax[0].loglog(ok, [M.kirchhoff(cr, L)["J"] for L in ok], ls=st, label=f"reading {r_}")
 ax[0].loglog(Ls, M.j_wagner(c650, Ls), "k", lw=0.8, label="$J_W$ (no surface)")
 ax[0].axvline(B["Lc_650"], color="0.5", lw=0.8)
 ax[0].axvline(float(P["meas"][650]), color="r", lw=0.8)
@@ -366,10 +387,14 @@ ax[1].set(xlabel="x (cm)", ylabel="P$_{O_2}$ in the solid (Pa)", title=f"profile
 ax[1].legend(fontsize=8)
 plt.tight_layout()
 plt.show()
+say("Reading A is the baseline of this figure and of the pymrm runs. Its order of the flux in the feed pressure falls"
+    " from <<a0:.2f>> to <<a1:.2f>> as $L$ goes from <<l0:g>> to <<l1:g>> $L_c$ (R5), against the paper's observation that"
+    " the order increases for thinner membranes.", a0=B["order_A_thick"], a1=B["order_A_thin"], l0=S.ORDER_L[0],
+    l1=S.ORDER_L[-1])
 TIMES["figure 1"] = time.time() - _t
 
 # %% [markdown]
-# Left: the flux against thickness for the four readings, with the Wagner flux. Right: the oxygen pressure in the
+# Left: the flux against thickness for the five readings, with the Wagner flux. Right: the oxygen pressure in the
 # solid at the measured thickness under reading A; most of the drop sits at the two faces, the permeate face above
 # all, where $j^0_{ex}$ is that of 10 Pa.
 #
@@ -382,8 +407,9 @@ claims.bound("small_slope", B["small_slope_richardson"], min=0.1874, max=0.1876,
              note="(m - a)/2 = 3/16 for BE25, first-order Richardson on Delta = 0.02, 0.01")
 claims.value("small_Delta10", B["small_Delta10"])
 claims.value("small_P2_over_P1", B["small_P2_over_P1_at_10pct"])
+assert B["small_limit_gap_E"] < 1e-6, "reading E has another small-gradient limit than L_c"
 say("As $\\Delta = \\ln(P'/P'') \\to 0$, $L_{1/2}/L_c \\to 1$ (here <<g:.1e>> from 1 at $\\Delta$ = 1e-7): Eq. (6) is"
-    " the common limit of the half-flux thickness of Eq. (3): as $\\Delta \\to 0$ the four readings have the same face"
+    " the common limit of the half-flux thickness of Eq. (3): as $\\Delta \\to 0$ the five readings have the same face"
     " exchange rates. This is an identity of the model class, not a test of the paper's data. Under reading A, to first order"
     " $L_{1/2}/L_c = 1 + (m - a)\\Delta/2$: the permeate $j^{0\\prime\\prime} = j_r e^{-m\\Delta}$ raises the surface"
     " resistance of the two faces by the fraction $m\\Delta/2$, and the fall of $\\sigma$ lowers the mean bulk"
@@ -396,20 +422,29 @@ say("As $\\Delta = \\ln(P'/P'') \\to 0$, $L_{1/2}/L_c \\to 1$ (here <<g:.1e>> fr
     d=B["small_Delta10"], r=B["small_P2_over_P1_at_10pct"])
 
 # %% [markdown]
-# ### R5: the half-flux thickness at the experiment's gradient, four readings
+# ### R5: the half-flux thickness at the experiment's gradient, five readings
 #
 # The paper's validity statements bear directly on this section: the Onsager surface law is "valid only at
 # conditions near to equilibrium" (p. 187), and Eqs (6) and (8) are "valid only for small P<sub>O2</sub> gradients"
 # (p. 188). The comparison of p. 189 is made at $P''/P' \approx 10^{-4}$.
 
 # %%
-for r_ in M.READINGS:
+for r_ in M.ALL_READINGS:
     claims.value(f"Lhalf_over_Lc_{r_}", B[f"Lhalf_over_Lc_{r_}_650"])
+claims.value("Lhalf_E_650_cm", B["Lhalf_E_650_cm"], unit="cm")
+claims.value("Lhalf_E_800_cm", B["Lhalf_E_800_cm"], unit="cm")
+claims.value("E_below_meas_650", B["E_below_meas_650"], unit="%",
+             note="reading E at P'' = 10 Pa, 100 (1 - L_1/2 / measured thickness) at 650 C")
+claims.value("E_below_meas_800", B["E_below_meas_800"], unit="%", note="as E_below_meas_650, at 800 C")
+claims.value("factor_E_below", B["factor_E_below_window"],
+             note="reading E over P'' 5-20 Pa: lower end of the measured window over the largest E thickness")
 claims.value("Lhalf_A_650_cm", B["Lhalf_A_650"], unit="cm")
 claims.value("Lhalf_A_800_cm", B["Lhalf_A_800"], unit="cm")
 claims.value("Lhalf_A_cells", B["Lhalf_over_Lc_A_cells_650"])
 claims.value("LhalfA_over_printed_Lc_1e1", B["LhalfA_650_over_Lc_1e1_printed"])
 claims.value("spread_D_over_C", B["readings_spread_D_over_C"])
+claims.value("spread_A_over_B", B["readings_spread_A_over_B"],
+             note="the step the paper leaves open, gas or solid side of each face: reading A over reading B")
 claims.bound("spread_identity", B["spread_identity_gap"], max=1e-12, basis="identity", structural=True,
              note="D/C = (P'/P'')^m for any sigma(P): both readings have equal j0 at both faces")
 claims.bound("T_identity", B["T_identity_gap"], max=1e-12, basis="identity", structural=True,
@@ -439,43 +474,79 @@ say("**The measured window.** <<l6>> cm is <<m6:.3f>> $L_c$ at 650 °C and <<l8>
     " window from the rounding corners of their printed digits and of the Table 1 inputs of $L_c$ (CHOSEN). The"
     " two corner intervals overlap (by <<ov:.3f>>) in <<lo:.4f>> to <<hi:.4f>> $L_c$.",
     l6=P["meas"][650], l8=P["meas"][800], m6=B["meas_ratio_650"], m8=B["meas_ratio_800"], ov=B["meas_ratio_overlap"], lo=B["win_lo"], hi=B["win_hi"])
-say("**The four readings** at $P''$ = 10 Pa give $L_{1/2}/L_c$ = <<A:.2f>> (A, CHOSEN baseline), <<Bv:.3f>> (B),"
-    " <<C:.3f>> (C) and <<D:.1f>> (D), the same at both temperatures (an identity of the model class: $K$, $\\sigma_r$"
-    " and $j_r$ cancel; equal within 1e-12 (here <<ti:.0e>>)). The spread $D/C$ = <<sp:.2f>> is $(P'/P'')^m$ exactly, an identity"
-    " too: the unstated step alone moves the half-flux thickness by that factor. Over $P''$ from 5 to 20 Pa the"
+say("**The five readings** at $P''$ = 10 Pa give $L_{1/2}/L_c$ = <<A:.2f>> (A, CHOSEN baseline), <<Bv:.3f>> (B),"
+    " <<C:.3f>> (C), <<D:.1f>> (D) and <<Ev:.3f>> (E, the averaged rate), the same at both temperatures (an identity of the model class: $K$, $\\sigma_r$"
+    " and $j_r$ cancel; equal within 1e-12 (here <<ti:.0e>>)). The spread $D/C$ = <<sp:.2f>> is $(P'/P'')^m$ exactly, an identity:"
+    " it is the width between the two limiting cases C and D. The step the paper leaves open, the gas or the solid side of"
+    " each face, moves the half-flux thickness by a factor <<ab:.0f>> (A over B). Over $P''$ from 5 to 20 Pa the"
     " readings span A <<a0:.1f>> to <<a1:.1f>>, B <<b0:.3f>> to <<b1:.3f>>, C <<c0:.3f>> to <<c1:.3f>>, D <<d0:.1f>> to"
-    " <<d1:.1f>>.", A=B["Lhalf_over_Lc_A_650"], Bv=B["Lhalf_over_Lc_B_650"], C=B["Lhalf_over_Lc_C_650"],
-    D=B["Lhalf_over_Lc_D_650"], ti=B["T_identity_gap"], sp=B["readings_spread_D_over_C"],
+    " <<d1:.1f>>, E <<e0:.3f>> to <<e1:.3f>>.", A=B["Lhalf_over_Lc_A_650"], Bv=B["Lhalf_over_Lc_B_650"], C=B["Lhalf_over_Lc_C_650"],
+    D=B["Lhalf_over_Lc_D_650"], Ev=B["Lhalf_over_Lc_E_650"], ab=B["readings_spread_A_over_B"],
+    ti=B["T_identity_gap"], sp=B["readings_spread_D_over_C"], e0=sc["E"].min(), e1=sc["E"].max(),
     a0=sc["A"].min(), a1=sc["A"].max(), b0=sc["B"].min(), b1=sc["B"].max(), c0=sc["C"].min(), c1=sc["C"].max(),
     d0=sc["D"].min(), d1=sc["D"].max())
-say("**None of the four readings gives the measured thicknesses.** Over the whole scan the readings keep the order C < B < A < D;"
+say("**Readings A to D do not give the measured thicknesses, and the averaged rate E stays below them.** Over the whole scan the readings keep the order C < B < E < A < D;"
     " B, the nearest below, stays a factor <<fb:.3f>> or more under the window's lower end, and A, the nearest above,"
     " a factor <<fa:.2f>> or more over its upper end (thresholds 1.5 and 5, CHOSEN). Reading A in centimetres:"
     " <<la:.3f>> cm at 650 °C and <<lb:.3f>> cm at 800 °C against the measured <<l6>> and <<l8>> cm. Anchoring reading A"
     " on both printed $j^0_{ex}$ cells instead of the 1e5 Pa cell and $m$ gives <<ac:.1f>> $L_c$ (650 °C), so the"
     " anchor does not change this. The paper's own words for the comparison, \"intermediate between the calculated"
-    " L<sub>c</sub> values given in table 1\", hold for the measurement and for reading B at both temperatures;"
+    " L<sub>c</sub> values given in table 1\", hold for the measurement and for readings B and E at both temperatures;"
     " A and D lie above the 1e1 Pa $L_c$ (reading A at 650 °C is <<ap:.3f>> times the printed <<p1>> cm) and C below the"
-    " 1e5 Pa value. The page does not say which reading is right: the paper does not state it."
-    " Tables 1 and 2 use the small-gradient expressions common to the four readings. The reported thick-membrane"
+    " 1e5 Pa value. Reading E gives <<e6:.3f>> cm at 650 °C and <<e8:.3f>> cm at 800 °C, <<p6:.0f>> % and <<p8:.0f>> % below the"
+    " measured <<l6>> and <<l8>> cm at $P''$ = 10 Pa, and over $P''$ from 5 to 20 Pa it stays a factor <<fe:.3f>> or more"
+    " below the window. The thresholds 1.5 and 5 are not met by E, so the page does not place it with B and A, and does not"
+    " call it agreement: it is outside the window, and the averaged rate is the page's choice. The paper does not say at which side of a face"
+    " the rate is taken, but it reports that the order in oxygen, 1/4 for thick BE25 membranes, \"increases gradually"
+    " with decreasing specimen thickness\" (p. 189); the table below shows the order under each reading."
+    " Tables 1 and 2 use the small-gradient expressions common to the five readings. The reported thick-membrane"
     " order of 1/4 (pp. 188 to 189) is the conductivity exponent in the Wagner limit, and the paper fits Figs. 3"
     " and 4 with the bulk expression in Eq. (13), which has no surface term.",
     l6=P["meas"][650], l8=P["meas"][800], p1=P["anchors"][650]["Lc_1e1"],
     fb=B["factor_B_below_worst"], fa=B["factor_A_above_worst"], la=B["Lhalf_A_650"], lb=B["Lhalf_A_800"],
-    ac=B["Lhalf_over_Lc_A_cells_650"], ap=B["LhalfA_650_over_Lc_1e1_printed"])
+    ac=B["Lhalf_over_Lc_A_cells_650"], ap=B["LhalfA_650_over_Lc_1e1_printed"], e6=B["Lhalf_E_650_cm"],
+    e8=B["Lhalf_E_800_cm"], p6=B["E_below_meas_650"], p8=B["E_below_meas_800"], fe=B["factor_E_below_window"])
 say("**Against each temperature's own corner interval** (their union, <<ol:.4f>> to <<oh:.4f>> $L_c$) B stays a"
     " factor <<fbo:.3f>> below and A a factor <<fao:.2f>> above, margins of <<mb:.3f>> and <<ma:.2f>> over the"
     " thresholds 1.5 and 5; the overlap window above gives <<fb:.3f>> and <<fa:.2f>>, the largest.",
     ol=B["own_lo"], oh=B["own_hi"], fbo=B["factor_B_below_own"], fao=B["factor_A_above_own"],
     mb=B["factor_B_below_own"] - 1.5, ma=B["factor_A_above_own"] - 5.0, fb=B["factor_B_below_worst"],
     fa=B["factor_A_above_worst"])
-say("**One exchange rate at one pressure.** The four readings are a discrete set, and the verdict is over that set."
+say("**One exchange rate at one pressure.** The readings are a discrete set, and the verdicts on A to D are over that set."
     " Where $j^0$ is evaluated at a single pressure $P^*$ at both faces, $L_{1/2}$ scales as $1/j^0(P^*)$ (the"
     " identity behind the $D/C$ spread), so $L_{1/2}/L_c$ runs monotonically from C ($P^* = P'$) to D ($P^* = P''$),"
     " and it enters the window of <<wl:.3f>> to <<wh:.3f>> $L_c$ for $P^*$ between <<plo:.0f>> and <<phi:.0f>> Pa at"
     " 650 °C. The paper names no such pressure, and the page does not claim that one is right.",
     wl=B["win_lo"], wh=B["win_hi"], plo=B["pstar_lo_Pa"], phi=B["pstar_hi_Pa"])
 print("bracket [L_c(1e5 Pa), L_c(1e1 Pa)] by Eq. (6) with Eq. (9):", B["bracket_labels"])
+
+# %% [markdown]
+# ### R5, continued: the order of the flux in the feed pressure
+#
+# The paper reports an order of 1/4 for thick BE25 membranes that rises as the specimen gets thinner (p. 189). Each
+# reading gives a flux $J(P')$ at $P''$ = 10 Pa and a thickness $L$ (in units of $L_c$ at 1e5 Pa); the order $n$ is the one
+# of the best fit $J = \beta\,(P'^n - P''^n)$ (Eq. 13, $\beta$ free, least squares on the relative error) over the feed
+# pressures $P'$ = 5000 to 100000 Pa, 8 points in geometric progression (CHOSEN).
+
+# %%
+claims.value("order_A_thick", B["order_A_thick"], note=f"order of J in P', reading A, L = {S.ORDER_L[0]:g} L_c")
+claims.value("order_A_thin", B["order_A_thin"], note=f"as order_A_thick, L = {S.ORDER_L[-1]:g} L_c")
+claims.value("order_E_thick", B["order_E_thick"], note=f"order of J in P', reading E, L = {S.ORDER_L[0]:g} L_c")
+claims.value("order_E_thin", B["order_E_thin"], note=f"as order_E_thick, L = {S.ORDER_L[-1]:g} L_c")
+ORD = {r_: [S.flux_order(P, S.C0, r_, x_) for x_ in S.ORDER_L] for r_ in M.ALL_READINGS}
+print("order of J in P' (fit of J = beta (P'^n - P''^n), P'' = 10 Pa, P' = 5e3 to 1e5 Pa); 'none': no solution on the kept branch")
+print(f"{'L / L_c':>10}" + "".join(f"{x_:>9g}" for x_ in S.ORDER_L))
+for r_ in M.ALL_READINGS:
+    print(f"{'reading ' + r_:>10}" + "".join(f"{'none':>9}" if not np.isfinite(v_) else f"{v_:9.3f}" for v_ in ORD[r_]))
+assert ORD["A"][-1] < ORD["A"][0] and ORD["E"][-1] > ORD["E"][0], "order trend of A or E changed"
+assert np.all(np.diff([v_ for v_ in ORD["B"] if np.isfinite(v_)]) > 0) and np.all(np.diff(ORD["C"]) > 0) \
+    and ORD["D"][-1] < ORD["D"][0], "order trend of B, C or D changed"
+say("Under reading A the order falls from <<a0:.2f>> to <<a1:.2f>> as $L$ goes from <<l0:g>> to <<l1:g>> $L_c$, against the"
+    " paper's rise; under E it rises from <<e0:.2f>> to <<e1:.2f>>. Reading B rises where it has a solution, C rises, D falls like A."
+    " The paper's sentence excludes a falling order; it does not show that E is the reading that gives the rise."
+    " The paper also finds an order close to 1/2 for BT40 (p. 189), whose permeation it calls surface controlled (p. 190); with the"
+    " surfaces alone the order is near 0 under A and equals $m$ under E. The paper prints no $m$ for BT40.",
+    a0=B["order_A_thick"], a1=B["order_A_thin"], e0=B["order_E_thick"], e1=B["order_E_thin"], l0=S.ORDER_L[0], l1=S.ORDER_L[-1])
 
 # %% [markdown]
 # ### R5, continued: the two surfaces alone, under reading A
@@ -503,7 +574,7 @@ say("Even with no bulk resistance at all, the two faces of reading A in series p
 # %%
 _t = time.time()
 fig, ax = plt.subplots(1, 2, figsize=(11, 4.0))
-for r_, mk in zip(M.READINGS, ("o", "s", "^", "v")):
+for r_, mk in zip(M.ALL_READINGS, ("o", "s", "^", "v", "D")):
     ax[0].semilogy(S.P2_SCAN, sc[r_], mk + "-", ms=3, label=f"reading {r_}")
 ax[0].axhspan(B["win_lo"], B["win_hi"], color="r", alpha=0.25, label="measured, corners")
 ax[0].axhline(1.0, color="0.5", lw=0.8)
@@ -522,7 +593,7 @@ plt.show()
 TIMES["figure 2"] = time.time() - _t
 
 # %% [markdown]
-# Left: $L_{1/2}/L_c$ under the four readings across the permeate range, against the measured window (red band).
+# Left: $L_{1/2}/L_c$ under the five readings across the permeate range, against the measured window (red band).
 # Right: the digitised perovskite points of Figs. 3 and 4 with the Table 3 lines of Eq. (13).
 #
 # ### R6: Figs. 3-4 against Table 3 (digitised)
@@ -568,6 +639,8 @@ claims.bound("fv_a0", B["fv_a0_gap"], max=1e-12, basis="identity",
 claims.bound("fv_finest_over_roundoff", B["fv_finest_over_a0"], min=1e3, basis="theory",
              note="finest relative difference of J at least 1e3 times the round-off companion")
 claims.bound("bvp_gap", B["bvp_gap"], max=1e-7, basis="tolerance", note="solve_bvp tol 1e-10, bc_tol 1e-13")
+claims.bound("fvE_richardson", B["fvE_richardson_gap"], max=2e-9, basis="theory",
+             note="reading E, 650 C, L = 0.16 cm: Richardson (320, 640) of J from pymrm against the closed form, relative")
 print(f"{'n':>6} {'J (mol cm-2 s-1)':>22} {'max |s - s_exact|':>18} {'Newton its':>10}")
 for n_ in S.LADDER:
     e_ = B["fv_errs"].get(n_, np.nan)
@@ -579,10 +652,11 @@ say("Observed orders of $J$ on the four triples from (40, 80, 160): <<o>>; order
     " face fluxes is within 1e-10 (here <<s:.0e>>). The round-off companion with $a$ = 0 ($\\sigma$ constant, exact"
     " profile linear) agrees within 1e-12 (here <<z:.0e>>), and the finest difference of $J$ is more than 1e3 times"
     " that round-off level (here <<q:.0e>>), so the orders are not fitted to noise. `solve_bvp` at the test point agrees with the closed"
-    " form within 1e-7 (here <<b:.0e>>).",
+    " form within 1e-7 (here <<b:.0e>>). The pymrm solve under reading E (surface balances with the averaged rate,"
+    " at the test thickness) agrees with its closed form after Richardson from (320, 640) within 2e-9 (here <<re:.1e>>).",
     o=", ".join(f"{v:.3f}" for v in B["fv_J_orders"]), p=", ".join(f"{v:.3f}" for v in B["fv_prof_orders"]),
     r=B["fv_richardson_gap"], r2=B["fv_richardson_gap_1280"], s=B["fv_spread_max"],
-    z=B["fv_a0_gap"], q=B["fv_finest_over_a0"], b=B["bvp_gap"])
+    z=B["fv_a0_gap"], q=B["fv_finest_over_a0"], b=B["bvp_gap"], re=B["fvE_richardson_gap"])
 
 # %% [markdown]
 # Further checks: the independent check table (numpy and scipy, not this page's code) agrees row by row before any
@@ -630,7 +704,7 @@ KEY = {  # claim name -> result key (count claims count their overlaps above 0)
     "Lhalf_over_Lc_B": "Lhalf_over_Lc_B_650", "Lhalf_over_Lc_C": "Lhalf_over_Lc_C_650",
     "Lhalf_over_Lc_D": "Lhalf_over_Lc_D_650", "Lhalf_A_650_cm": "Lhalf_A_650", "Lhalf_A_800_cm": "Lhalf_A_800",
     "Lhalf_A_cells": "Lhalf_over_Lc_A_cells_650", "LhalfA_over_printed_Lc_1e1": "LhalfA_650_over_Lc_1e1_printed",
-    "spread_D_over_C": "readings_spread_D_over_C", "spread_identity": "spread_identity_gap",
+    "spread_D_over_C": "readings_spread_D_over_C", "spread_A_over_B": "readings_spread_A_over_B", "spread_identity": "spread_identity_gap",
     "T_identity": "T_identity_gap", "meas_ratio_650": "meas_ratio_650", "meas_ratio_800": "meas_ratio_800",
     "win_lo": "win_lo", "win_hi": "win_hi", "meas_overlap": "meas_ratio_overlap",
     "factor_B_below": "factor_B_below_worst", "factor_A_above": "factor_A_above_worst", "bracket": "bracket_labels",
@@ -645,6 +719,10 @@ KEY = {  # claim name -> result key (count claims count their overlaps above 0)
     "fv_J_orders_max": "fv_J_orders_max", "fv_prof_orders_min": "fv_prof_orders_min",
     "fv_prof_orders_max": "fv_prof_orders_max", "fv_richardson": "fv_richardson_gap", "fv_face_spread": "fv_spread_max",
     "fv_a0": "fv_a0_gap", "fv_finest_over_roundoff": "fv_finest_over_a0", "bvp_gap": "bvp_gap",
+    "Lhalf_over_Lc_E": "Lhalf_over_Lc_E_650", "Lhalf_E_650_cm": "Lhalf_E_650_cm", "Lhalf_E_800_cm": "Lhalf_E_800_cm",
+    "E_below_meas_650": "E_below_meas_650", "E_below_meas_800": "E_below_meas_800",
+    "factor_E_below": "factor_E_below_window", "order_A_thick": "order_A_thick", "order_A_thin": "order_A_thin",
+    "order_E_thick": "order_E_thick", "order_E_thin": "order_E_thin", "fvE_richardson": "fvE_richardson_gap",
 }
 assert set(KEY) == set(claims.metrics), sorted(set(KEY) ^ set(claims.metrics))
 _t = time.time()
@@ -689,24 +767,48 @@ print(f"\nrun time (here {time.time() - T_START:.1f} s; " + ", ".join(f"{k} {v:.
 # and it gives the R3 and R5 verdicts; pymrm is not needed for any of them. pymrm solves the nonlinear finite-gradient problem itself: a pressure-dependent
 # conductivity with two wall values constrained by surface flux balances in one Newton system (`construct_grad` with
 # `shapes_d`, `construct_div`, `newton` with the exact Jacobian), matching the closed form at second order, and it
-# gives the profile in the solid. The finite-volume formulation also applies when $\sigma(P)$ has no closed-form integral;
-# the page tests it under reading A with the power-law conductivity and $j^0$ evaluated at each gas pressure. A reading-B solve, with $j^0$ at the solid surface value, is not shown. `H1.1` (Sieverts' law, surface steps in closed form, Dirichlet walls) and
-# `H1.7` (linear solution-diffusion) have no surface exchange at both faces; this page adds it, with a
-# pressure-dependent conductivity and the small-gradient limit of a design rule.
+# gives the profile in the solid. The finite-volume formulation does not use the Kirchhoff integral;
+# the page tests it under readings A and E with the power-law conductivity. A reading-B solve, with $j^0$ at the solid
+# surface value, is not shown. `H1.1` has a surface step at both faces of a palladium wall in closed form, and `H1.2` solves nonlinear surface steps at both faces of palladium
+# with the wall values as unknowns in one Newton system. This page uses the same construction for an oxide, with a
+# conductivity that depends on the pressure. Its small-gradient limit is the paper's own $L_c$.
 
 # %% [markdown]
 # ## Reuse
-#
-# - `model.Case` holds one membrane (temperature, $\sigma_r$, $j_r$, exponents, pressures, reading); change it for
-#   another oxide or another anchor. `kirchhoff` and `l_half` give the flux and half-flux thickness for the power-law
-#   cases used here, on the retained branch under reading B. `j_top` gives the surface-only flux for fixed face exchange rates.
-# - `MembraneFV(case, L, n)` is the general route as this page checks it, under reading A: use a positive
-#   differentiable conductivity in `Case.sigma` and its matching derivative in `residual`; the wall unknowns and surface rows have the same form. Under reading B the wall entries of the Jacobian assume the power law of `Case.j0`, and the page does
+
+# %%
+_cs = lambda p2: replace(c650, P1=2.1e4, P2=p2, reading="A")      # BE25, 650 °C, air feed (2.1e4 Pa), reading A
+_jj = [M.kirchhoff(_cs(p2_), 0.16)["J"] for p2_ in (10.0, 100.0, 1000.0)]
+assert _jj[0] < _jj[1] < _jj[2], "reading A no longer rises with the permeate pressure"
+_jE = [M.kirchhoff(replace(_cs(p2_), reading="E"), 0.16)["J"] for p2_ in (10.0, 100.0, 1000.0)]
+assert _jE[0] > _jE[1] > _jE[2], "reading E no longer falls with the permeate pressure"
+say("- `model.Case` holds one membrane; for another oxide set `T_C`, `sigma_r`, `j_r`, `t_ion` and the exponents `a` and `m`,"
+    " whose defaults are those of BE25 (Eq. 10 gives $m$ = 1/2 for CSZ). `sigma_r` and `j_r` belong to `P_REF` = 1e5 Pa:"
+    " convert a value given at another pressure $P$ with $(10^5/P)^a$ and $(10^5/P)^m$ first. `lc_case` gives $L_c$ at 1e5 Pa;"
+    " for an air feed call `lc_eq6` with the values at the feed pressure. Do not use reading A to choose a sweep gas: it"
+    " takes the permeate rate at the gas pressure, so in this range the flux rises with the permeate pressure (BE25, 650 °C, 0.16 cm,"
+    " air feed: <<j0:.2e>>, <<j1:.2e>> and <<j2:.2e>> mol cm$^{-2}$ s$^{-1}$ at 10, 100 and 1000 Pa, a factor <<f:.1f>> from 10 to"
+    " 1000 Pa), while it falls under reading E (<<e0:.2e>>, <<e1:.2e>> and <<e2:.2e>>). The exchange rate also depends on the gas mixture"
+    " \"even at the same oxygen partial pressure\" and on the sample (p. 188).",
+    j0=_jj[0], j1=_jj[1], j2=_jj[2], f=_jj[2] / _jj[0], e0=_jE[0], e1=_jE[1], e2=_jE[2])
+
+# %% [markdown]
+# - `kirchhoff` and `l_half` give the flux and half-flux thickness for the power-law cases used here, on the retained
+#   branch under reading B. `j_top` gives the surface-only flux for fixed face exchange rates (and under E).
+# - `MembraneFV(case, L, n)` is the general route as this page checks it, under readings A and E with the power-law
+#   conductivity. Another conductivity needs a change in `Case.sigma` and in the Jacobian line of `residual`, and the page
+#   does not check that. Under reading B the wall entries of the Jacobian assume the power law of `Case.j0`, and the page does
 #   not check that route.
 # - `lc_eq6` and the corner helpers (`corner_range`, `overlap_half_units`) recompute any printed table of Eq. (6) or
 #   Eq. (8) against its rounding.
-# - Related: `H1.1` (Sieverts permeation), `H1.7` (solution-diffusion), `B1.1` and `J3.4` (diffusion against a
+# - Related: `H1.1` (surface steps at both faces of a palladium wall in closed form), `H1.2` (surface steps at both faces of a palladium membrane with the wall values as unknowns), `H1.7` (solution-diffusion), `B1.1` and `J3.4` (diffusion against a
 #   surface or reaction resistance in a solid, the same structure).
+
+# %%
+# The numbers typed in the opening above are those of the claims (the opening is markdown, so it cannot compute them).
+_open = (f"{B['Lhalf_over_Lc_A_650']:.0f} {B['Lhalf_over_Lc_B_650']:.1f} {B['Lhalf_over_Lc_E_650']:.1f} "
+         f"{B['meas_ratio_650']:.1f} {B['meas_ratio_800']:.1f} {B['E_below_meas_650']:.0f} {B['E_below_meas_800']:.0f}")
+assert _open == "42 1.9 3.5 3.8 4.2 8 16", _open
 
 # %%
 # Claims: prints every registered number, writes agreement.json for CI, and

@@ -24,12 +24,13 @@ from scipy.integrate import solve_bvp
 from scipy.optimize import brentq
 from scipy.sparse import diags_array, eye_array, hstack, vstack
 
-from pymrm import construct_div, construct_grad, newton
+from pymrm import NewtonBreakdown, construct_div, construct_grad, newton
 
 R_GAS = 8.314462618       # J mol-1 K-1 (CODATA; CHOSEN, the paper prints none)
 FARADAY = 96485.33212     # C mol-1 (CODATA; CHOSEN)
 P_REF = 1.0e5             # Pa, the anchor of the power laws (Table 1's 1e5 Pa rows, CHOSEN)
 READINGS = ("A", "B", "C", "D")
+ALL_READINGS = READINGS + ("E",)
 
 
 @dataclass(frozen=True)
@@ -48,7 +49,9 @@ class Case:
         Feed and permeate oxygen pressures (Pa).
     reading : str
         Where j0 sits at a finite gradient: ``"A"`` each face at its gas, ``"B"`` each face at its solid surface
-        value, ``"C"`` both at j0(P1), ``"D"`` both at j0(P2).
+        value, ``"C"`` both at j0(P1), ``"D"`` both at j0(P2), ``"E"`` each face with the rate averaged over
+        ln P between its gas and its solid surface, J = (j_r / m)(P_gas^m - P_solid^m) in units of ``P_REF``
+        (the page's own choice, not printed in the paper).
     t_ion : float
         Ionic transference number (Table 1 prints 1 for BE25).
     kelvin : float
@@ -159,6 +162,8 @@ def _j0_faces(case, s1=None, s2=None):
         return case.j0(case.sg1), case.j0(case.sg1)
     if r == "D":
         return case.j0(case.sg2), case.j0(case.sg2)
+    if r == "E":
+        raise ValueError("reading E has no constant face rates: use surface_states or j_top")
     raise ValueError(f"unknown reading {r!r}")
 
 
@@ -183,6 +188,10 @@ def l_min_B(case):
 
 def surface_states(case, J):
     """Solid surface values (s1, s2) at flux J from the two surface laws of Eq. (3)."""
+    if case.reading == "E":
+        # J = (j_r / m)(exp(m sg1) - exp(m s1)) at the feed face and (j_r / m)(exp(m s2) - exp(m sg2)) at the permeate face
+        k = case.m * J / case.j_r
+        return (np.log(np.exp(case.m * case.sg1) - k) / case.m, np.log(np.exp(case.m * case.sg2) + k) / case.m)
     if case.reading != "B":
         j1, j2 = _j0_faces(case)
         return case.sg1 - J / j1, case.sg2 + J / j2
@@ -197,10 +206,13 @@ def surface_states(case, J):
 
 
 def j_top(case, faces=2):
-    """Surface-only flux (zero bulk resistance, s1 = s2) under a constant-j0 reading.
+    """Surface-only flux (zero bulk resistance, s1 = s2) under a constant-j0 reading or reading E.
 
     ``faces=1`` keeps the feed face only (a break row).
     """
+    if case.reading == "E":
+        e = case.j_r / case.m * (np.exp(case.m * case.sg1) - np.exp(case.m * case.sg2))
+        return e if faces == 1 else e / 2.0
     j1, j2 = _j0_faces(case)
     d = case.sg1 - case.sg2
     return d * j1 if faces == 1 else d / (1.0 / j1 + 1.0 / j2)
@@ -284,6 +296,10 @@ def bvp_flux(case, L, j0_factor=1.0, tol=1e-10):
         return np.vstack([-L * y[1] * jw / (case.K * case.sigma(y[0])), np.zeros_like(y[1])])
 
     def bc(ya, yb):
+        if case.reading == "E":
+            q1 = case.j_r / case.m * (np.exp(case.m * case.sg1) - np.exp(case.m * ya[0]))
+            q2 = case.j_r / case.m * (np.exp(case.m * yb[0]) - np.exp(case.m * case.sg2))
+            return np.array([ya[1] * jw - j0_factor * q1, yb[1] * jw - j0_factor * q2]) / jw
         if case.reading == "B":
             j1, j2 = case.j0(ya[0]), case.j0(yb[0])
         else:
@@ -370,18 +386,24 @@ class MembraneFV:
         dF = -c.K * (diags_array(sf, format="csc") @ self.G
                      + diags_array(g, format="csc") @ self.A @ diags_array(c.a * self._sigma(u), format="csc"))
         s1, s2 = u[0], u[-1]
-        if c.reading == "B":
+        if c.reading == "E":
+            q1 = c.j_r / c.m * (np.exp(c.m * c.sg1) - np.exp(c.m * s1))   # averaged-rate exchange flux, feed face
+            q2 = c.j_r / c.m * (np.exp(c.m * s2) - np.exp(c.m * c.sg2))   # and permeate face
+            d1, d2 = c.j_r * np.exp(c.m * s1), -c.j_r * np.exp(c.m * s2)
+        elif c.reading == "B":
             j1, j2 = c.j0(s1), c.j0(s2)
             d1 = -j1 * (c.m * (c.sg1 - s1) - 1.0)       # d/ds1 of -j0(s1)(sg1 - s1)
             d2 = -j2 * (c.m * (s2 - c.sg2) + 1.0)       # d/ds2 of -j0(s2)(s2 - sg2)
+            q1, q2 = j1 * (c.sg1 - s1), j2 * (s2 - c.sg2)
         else:
             j1, j2 = _j0_faces(c)
             d1, d2 = j1, -j2
+            q1, q2 = j1 * (c.sg1 - s1), j2 * (s2 - c.sg2)
         res = self.M @ F
-        # feed face: bulk flux at x = 0 equals the exchange flux j0' (sg1 - s1)
-        res[0] -= j1 * (c.sg1 - s1)
-        # permeate face: bulk flux at x = L equals the exchange flux j0'' (s2 - sg2)
-        res[-1] -= j2 * (s2 - c.sg2)
+        # feed face: bulk flux at x = 0 equals the exchange flux q1
+        res[0] -= q1
+        # permeate face: bulk flux at x = L equals the exchange flux q2
+        res[-1] -= q2
         wall = np.zeros(n + 2)
         wall[0], wall[-1] = d1, d2
         jac = self.M @ dF + diags_array(wall, format="csc")
@@ -403,8 +425,12 @@ class MembraneFV:
             (cells), ``nit``, ``restarts``.
         """
         restarts = 0
-        res = newton(self.residual, self.guess(), tol=tol, maxfev=maxfev, damping="none", stagnation=True)
-        if not res.success:
+        try:
+            with np.errstate(over="ignore", invalid="ignore"):
+                res = newton(self.residual, self.guess(), tol=tol, maxfev=maxfev, damping="none", stagnation=True)
+        except NewtonBreakdown:       # a full step left the physical range (reading E: exp overflow)
+            res = None
+        if res is None or not res.success:
             restarts = 1
             res = newton(self.residual, self.guess(), tol=tol, maxfev=200, damping="monotone", stagnation=True)
             if not res.success:

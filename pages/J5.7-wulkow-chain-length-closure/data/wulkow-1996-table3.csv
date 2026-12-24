@@ -1,0 +1,6 @@
+example,k_sr,kl,Pn,Pw,D,variables_hp
+Basic model,constant,0,751,2080,2.77,112
+Gel-effect,k_t*(1 - X_M),0,830,2400,2.89,122
+Termination,k_t/(s + r)^alpha,0,733,3244,4.43,124
+Transfer,constant,0.5,751,3188,4.25,146
+Closing relation,constant,0.5,749,3081,4.11,moments only

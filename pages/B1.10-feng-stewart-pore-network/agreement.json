@@ -1,0 +1,1145 @@
+{
+  "page": "B1.10",
+  "format": 2,
+  "env": {
+    "pymrm": "3.4.1",
+    "numpy": "2.5.4",
+    "scipy": "1.18.1",
+    "openblas_coretype": "default",
+    "threads": "1"
+  },
+  "metrics": {
+    "k1_gap_he": {
+      "kind": "bound",
+      "value": 5.589868568023348e-10,
+      "max": 1e-07,
+      "basis": "tolerance",
+      "note": "Harshaw, 10 atm, 0.1 atm difference"
+    },
+    "k1_gap_n2": {
+      "kind": "bound",
+      "value": 1.2523593273527922e-10,
+      "max": 1e-07,
+      "basis": "tolerance"
+    },
+    "k1_gap_siblings": {
+      "kind": "bound",
+      "value": 7.94669863246611e-09,
+      "max": 1e-07,
+      "basis": "tolerance",
+      "note": "1 and 65 atm"
+    },
+    "k1_gap_plates": {
+      "kind": "bound",
+      "value": 7.123746947890197e-08,
+      "max": 1e-07,
+      "basis": "tolerance",
+      "note": "the 36 plates of R3"
+    },
+    "k2_gap": {
+      "kind": "bound",
+      "value": 9.82169900964891e-10,
+      "max": 1e-07,
+      "basis": "tolerance",
+      "note": "18 samples at equal pressure"
+    },
+    "k3_order_min": {
+      "kind": "bound",
+      "value": 1.9969436615260696,
+      "min": 1.9,
+      "max": 2.1,
+      "basis": "theory"
+    },
+    "k3_order_max": {
+      "kind": "bound",
+      "value": 1.998457421053217,
+      "min": 1.9,
+      "max": 2.1,
+      "basis": "theory"
+    },
+    "k3_ref_min": {
+      "kind": "value",
+      "value": 1.9973771920360293,
+      "rtol": 0.01
+    },
+    "k3_ref_max": {
+      "kind": "value",
+      "value": 1.999907899533419,
+      "rtol": 0.01
+    },
+    "k3_roundoff": {
+      "kind": "bound",
+      "value": 2.0590465347368804e-05,
+      "max": 0.001,
+      "basis": "identity",
+      "structural": true,
+      "note": "a converged steady flux is the same on every face"
+    },
+    "k4_low_max": {
+      "kind": "bound",
+      "value": 5.272594022594022,
+      "max": 6.0,
+      "basis": "chosen",
+      "note": "set with the planning value known"
+    },
+    "k4_high_min": {
+      "kind": "bound",
+      "value": 6.535506864381505,
+      "min": 6.0,
+      "basis": "chosen",
+      "note": "set with the planning value known"
+    },
+    "k5_low_max": {
+      "kind": "bound",
+      "value": 3.8178369193120614,
+      "max": 5.0,
+      "basis": "chosen",
+      "note": "set with the planning value known"
+    },
+    "k5_high_min": {
+      "kind": "bound",
+      "value": 10.375755217051651,
+      "min": 8.0,
+      "basis": "chosen",
+      "note": "set with the planning value known"
+    },
+    "k6_low_max": {
+      "kind": "bound",
+      "value": 1.0057260383181341,
+      "max": 1.02,
+      "basis": "chosen",
+      "note": "set with the planning value known"
+    },
+    "k6_high_min": {
+      "kind": "bound",
+      "value": 1.0618989908348186,
+      "min": 1.04,
+      "basis": "chosen",
+      "note": "set with the planning value known"
+    },
+    "k7_two": {
+      "kind": "bound",
+      "value": 1.0236885154012958,
+      "min": 0.95,
+      "max": 1.05,
+      "basis": "chosen",
+      "note": "set with the planning value known"
+    },
+    "k7_one": {
+      "kind": "bound",
+      "value": 0.0648777050028409,
+      "max": 0.1,
+      "basis": "chosen",
+      "note": "set with the planning value known"
+    },
+    "k7_pct": {
+      "kind": "value",
+      "value": 0.7539480854914772,
+      "rtol": 1e-06
+    },
+    "k8_min": {
+      "kind": "value",
+      "value": 0.2551019285821894,
+      "rtol": 0.002
+    },
+    "k8_max": {
+      "kind": "value",
+      "value": 9.018196542492667,
+      "rtol": 0.002
+    },
+    "k8_min_01": {
+      "kind": "value",
+      "value": 0.6591240256364632,
+      "rtol": 0.002
+    },
+    "k8_max_01": {
+      "kind": "value",
+      "value": 2.5190838951349703,
+      "rtol": 0.002
+    },
+    "k8_min_001": {
+      "kind": "value",
+      "value": 0.7049379912540884,
+      "rtol": 0.002
+    },
+    "k8_max_001": {
+      "kind": "value",
+      "value": 1.46310468035733,
+      "rtol": 0.002
+    },
+    "k1_gap_c46_fine": {
+      "kind": "bound",
+      "value": 1.0512684500696423e-08,
+      "max": 3e-08,
+      "basis": "tolerance",
+      "note": "C-46 plates, 320 and 640 cells"
+    },
+    "common_cun": {
+      "kind": "value",
+      "value": 1.3286353385242053,
+      "rtol": 0.002
+    },
+    "common_wide_min": {
+      "kind": "value",
+      "value": 23.54129283568785,
+      "rtol": 0.002
+    },
+    "common_low_max": {
+      "kind": "value",
+      "value": 146.57003838201265,
+      "rtol": 0.002
+    },
+    "common_low_wide_min": {
+      "kind": "value",
+      "value": 56.27231057938953,
+      "rtol": 0.002
+    },
+    "common_high_min": {
+      "kind": "value",
+      "value": 23.54129283568785,
+      "rtol": 0.002
+    },
+    "common_high_max": {
+      "kind": "value",
+      "value": 113.17423018911838,
+      "rtol": 0.002
+    },
+    "synth_span": {
+      "kind": "value",
+      "value": 2.2196270089375956,
+      "rtol": 0.002
+    },
+    "synth_low": {
+      "kind": "value",
+      "value": 0.5758726120072944,
+      "rtol": 0.002
+    },
+    "synth_high": {
+      "kind": "value",
+      "value": 1.2782224033188314,
+      "rtol": 0.002
+    },
+    "scan01_common_max": {
+      "kind": "value",
+      "value": 5.127731198759841,
+      "rtol": 0.002
+    },
+    "volume_min": {
+      "kind": "value",
+      "value": 8.872415147427422,
+      "rtol": 0.002
+    },
+    "volume_max": {
+      "kind": "value",
+      "value": 136.20279007451987,
+      "rtol": 0.002
+    },
+    "narrow_max": {
+      "kind": "value",
+      "value": 2032.6035210188113,
+      "rtol": 0.002
+    },
+    "missed_low": {
+      "kind": "value",
+      "value": 0.3970041020137407,
+      "rtol": 0.002
+    },
+    "missed_high": {
+      "kind": "value",
+      "value": 0.6927431166655423,
+      "rtol": 0.002
+    },
+    "p_tenth": {
+      "kind": "value",
+      "value": 0.00696020676438702,
+      "rtol": 0.002
+    },
+    "p_widest": {
+      "kind": "value",
+      "value": 0.0696020676438702,
+      "rtol": 0.002
+    },
+    "n_common_wide": {
+      "kind": "exact",
+      "value": 17
+    },
+    "n_common_low_wide": {
+      "kind": "exact",
+      "value": 3
+    },
+    "n_common_fail": {
+      "kind": "exact",
+      "value": 20
+    },
+    "n_ten": {
+      "kind": "exact",
+      "value": 14
+    },
+    "n_ftest_high": {
+      "kind": "exact",
+      "value": 10
+    },
+    "n_noflag_high": {
+      "kind": "exact",
+      "value": 4
+    },
+    "n_gap_outside": {
+      "kind": "exact",
+      "value": 5
+    },
+    "spread_corner_low_max": {
+      "kind": "value",
+      "value": 7.065301216266272,
+      "rtol": 1e-05
+    },
+    "spread_corner_high_min": {
+      "kind": "value",
+      "value": 7.012458655196874,
+      "rtol": 1e-05
+    },
+    "ratio_noflag_min": {
+      "kind": "value",
+      "value": 7.026293702707657,
+      "rtol": 1e-05
+    },
+    "ratio_noflag_max": {
+      "kind": "value",
+      "value": 51.63235521062438,
+      "rtol": 1e-05
+    },
+    "gap_g3b": {
+      "kind": "value",
+      "value": 15.350538817563919,
+      "rtol": 1e-05
+    },
+    "gap_g35": {
+      "kind": "value",
+      "value": 18.916806289749154,
+      "rtol": 1e-05
+    },
+    "allow_g35": {
+      "kind": "value",
+      "value": 5.432595573440646,
+      "rtol": 1e-05
+    },
+    "cun_plate_p": {
+      "kind": "value",
+      "value": 0.0282842712474619,
+      "rtol": 1e-05
+    },
+    "cun_plate_5": {
+      "kind": "value",
+      "value": 1.1031708634071908,
+      "rtol": 1e-05
+    },
+    "flip_T_lo": {
+      "kind": "value",
+      "value": 261.54575785344974,
+      "rtol": 1e-05
+    },
+    "flip_T_hi": {
+      "kind": "value",
+      "value": 590.8854750962656,
+      "rtol": 1e-05
+    },
+    "n_low": {
+      "kind": "exact",
+      "value": 4,
+      "margin": 0.14231039798388534,
+      "min_margin": 0.05
+    },
+    "n_high": {
+      "kind": "exact",
+      "value": 14
+    },
+    "x_low_max": {
+      "kind": "value",
+      "value": 0.9434585622177262,
+      "rtol": 1e-06
+    },
+    "x_high_min": {
+      "kind": "value",
+      "value": 2.432877916784796,
+      "rtol": 1e-06
+    },
+    "pstar_r": {
+      "kind": "value",
+      "value": 835.2248117264422,
+      "rtol": 1e-06
+    },
+    "pstar_r_273": {
+      "kind": "value",
+      "value": 753.8214707071483,
+      "rtol": 1e-06
+    },
+    "pstar_r_323": {
+      "kind": "value",
+      "value": 917.5428807852613,
+      "rtol": 1e-06
+    },
+    "ratio_min": {
+      "kind": "value",
+      "value": 1.148916890141726,
+      "rtol": 1e-06
+    },
+    "ratio_low_max": {
+      "kind": "value",
+      "value": 5.272594022594022,
+      "rtol": 1e-06
+    },
+    "ratio_high_min": {
+      "kind": "value",
+      "value": 6.535506864381505,
+      "rtol": 1e-06
+    },
+    "ratio_max": {
+      "kind": "value",
+      "value": 78.33117592576218,
+      "rtol": 1e-06
+    },
+    "corner_low_max": {
+      "kind": "value",
+      "value": 5.398969493453736,
+      "rtol": 1e-06
+    },
+    "corner_high_min": {
+      "kind": "value",
+      "value": 6.509856331415962,
+      "rtol": 1e-06
+    },
+    "spread_low_max": {
+      "kind": "value",
+      "value": 6.859260403508378,
+      "rtol": 1e-06
+    },
+    "spread_high_min": {
+      "kind": "value",
+      "value": 7.026293702707657,
+      "rtol": 1e-06
+    },
+    "beta_har_two": {
+      "kind": "value",
+      "value": 0.8394245826290625,
+      "rtol": 1e-06
+    },
+    "beta_har_one": {
+      "kind": "value",
+      "value": 0.0499558328521875,
+      "rtol": 1e-06
+    },
+    "beta_har_pct": {
+      "kind": "value",
+      "value": 0.5805400258284374,
+      "rtol": 1e-06
+    },
+    "n_one_radius": {
+      "kind": "exact",
+      "value": 13
+    },
+    "span_min": {
+      "kind": "value",
+      "value": 1.8782400227238965,
+      "rtol": 0.002
+    },
+    "span_low_max": {
+      "kind": "value",
+      "value": 3.8178369193120614,
+      "rtol": 0.002
+    },
+    "span_high_min": {
+      "kind": "value",
+      "value": 10.375755217051651,
+      "rtol": 0.002
+    },
+    "span_max": {
+      "kind": "value",
+      "value": 222.51753036697968,
+      "rtol": 0.002
+    },
+    "cun_0.1": {
+      "kind": "value",
+      "value": 14.962677544095687,
+      "rtol": 0.002
+    },
+    "cun_0.3": {
+      "kind": "value",
+      "value": 56.33774712817844,
+      "rtol": 0.002
+    },
+    "har_0.1": {
+      "kind": "value",
+      "value": 2.22712193736453,
+      "rtol": 0.002
+    },
+    "har_0.01": {
+      "kind": "value",
+      "value": 1.6714026032763738,
+      "rtol": 0.002
+    },
+    "har_min": {
+      "kind": "value",
+      "value": 0.2705337155005207,
+      "rtol": 0.002
+    },
+    "har_max": {
+      "kind": "value",
+      "value": 2.8069916099928944,
+      "rtol": 0.002
+    },
+    "har_wide_min": {
+      "kind": "value",
+      "value": 0.0769276594522669,
+      "rtol": 0.002
+    },
+    "har_wide_max": {
+      "kind": "value",
+      "value": 3.576440076517905,
+      "rtol": 0.002
+    },
+    "own1_low_max": {
+      "kind": "value",
+      "value": 3.6864021663666526,
+      "rtol": 0.002
+    },
+    "own1_high_min": {
+      "kind": "value",
+      "value": 3.006946330976384,
+      "rtol": 0.002
+    },
+    "s1_low_max": {
+      "kind": "value",
+      "value": 2.917078933784074,
+      "rtol": 0.002
+    },
+    "s1_high_min": {
+      "kind": "value",
+      "value": 2.457408587032696,
+      "rtol": 0.002
+    },
+    "read_ratio_min": {
+      "kind": "value",
+      "value": 1.5503783300214518,
+      "rtol": 0.002
+    },
+    "r2_low_max": {
+      "kind": "value",
+      "value": 3.7806655964829132,
+      "rtol": 0.002
+    },
+    "r2_high_min": {
+      "kind": "value",
+      "value": 5.861462013844735,
+      "rtol": 0.002
+    },
+    "scan1_r2_max": {
+      "kind": "value",
+      "value": 8.00998956254338,
+      "rtol": 0.002
+    },
+    "scan1_min": {
+      "kind": "value",
+      "value": 3.3506923576479295,
+      "rtol": 0.002
+    },
+    "scan1_max": {
+      "kind": "value",
+      "value": 15.378607554845583,
+      "rtol": 0.002
+    },
+    "scan01_min": {
+      "kind": "value",
+      "value": 1.701761245632338,
+      "rtol": 0.002
+    },
+    "scan01_max": {
+      "kind": "value",
+      "value": 2.9573550591568063,
+      "rtol": 0.002
+    },
+    "other01_max": {
+      "kind": "value",
+      "value": 3.0842876094959153,
+      "rtol": 0.002
+    },
+    "n_window_fail": {
+      "kind": "exact",
+      "value": 2
+    },
+    "n_read_split": {
+      "kind": "exact",
+      "value": 8
+    },
+    "n_one_outside": {
+      "kind": "exact",
+      "value": 16
+    },
+    "plate_low_max": {
+      "kind": "value",
+      "value": 1.0057260383181341,
+      "rtol": 1e-05
+    },
+    "plate_high_min": {
+      "kind": "value",
+      "value": 1.0618989908348186,
+      "rtol": 1e-05
+    },
+    "plate_max": {
+      "kind": "value",
+      "value": 2.755565555203894,
+      "rtol": 1e-05
+    },
+    "flip_T": {
+      "kind": "value",
+      "value": 283.68198314646344,
+      "rtol": 1e-05
+    },
+    "flip_dp": {
+      "kind": "value",
+      "value": 0.03241851152521871,
+      "rtol": 1e-05
+    },
+    "moment_gap": {
+      "kind": "bound",
+      "value": 0.0007352188781302171,
+      "max": 0.002,
+      "basis": "theory",
+      "note": "first correction read at p*/1000"
+    }
+  },
+  "quoted": {
+    "n_common_wide": [
+      "17"
+    ],
+    "common_wide_min": [
+      "23"
+    ],
+    "common_low_max": [
+      "147"
+    ],
+    "volume_min": [
+      "8.9"
+    ],
+    "volume_max": [
+      "136"
+    ],
+    "common_cun": [
+      "1.3"
+    ],
+    "span_min": [
+      "1.9"
+    ],
+    "pstar_r": [
+      "8e2"
+    ],
+    "p_tenth": [
+      "0.007"
+    ],
+    "p_widest": [
+      "0.07"
+    ],
+    "scan01_common_max": [
+      "5.1"
+    ],
+    "narrow_max": [
+      "2033"
+    ],
+    "ratio_high_min": [
+      "6.5"
+    ],
+    "ratio_max": [
+      "78"
+    ],
+    "n_high": [
+      "14"
+    ],
+    "ratio_min": [
+      "1.1"
+    ],
+    "ratio_low_max": [
+      "5.3"
+    ],
+    "n_low": [
+      "4"
+    ],
+    "n_ftest_high": [
+      "10"
+    ],
+    "n_common_low_wide": [
+      "3"
+    ],
+    "common_low_wide_min": [
+      "56"
+    ],
+    "beta_har_two": [
+      "0.84"
+    ],
+    "beta_har_one": [
+      "0.05"
+    ]
+  },
+  "breaks": {
+    "k1_gap_he": [
+      "viscous flow left out in the pymrm route only",
+      "left-cell concentration on the faces of the plate"
+    ],
+    "k1_gap_n2": [
+      "viscous flow left out in the pymrm route only",
+      "left-cell concentration on the faces of the plate"
+    ],
+    "k1_gap_siblings": [
+      "viscous flow left out in the pymrm route only",
+      "left-cell concentration on the faces of the plate"
+    ],
+    "k1_gap_plates": [
+      "viscous flow left out in the pymrm route only",
+      "left-cell concentration on the faces of the plate"
+    ],
+    "k2_gap": [
+      "flux ratio M_A/M_B instead of its square root, closed form only",
+      "left-cell concentration on the faces of the plate"
+    ],
+    "k3_order_min": [
+      "left-cell concentration on the faces of the plate"
+    ],
+    "k3_order_max": [
+      "left-cell concentration on the faces of the plate"
+    ],
+    "k3_ref_min": [
+      "viscous flow left out in the pymrm route only",
+      "left-cell concentration on the faces of the plate"
+    ],
+    "k3_ref_max": [
+      "viscous flow left out in the pymrm route only",
+      "left-cell concentration on the faces of the plate"
+    ],
+    "k3_roundoff": [],
+    "moment_gap": [
+      "flux ratio M_A/M_B instead of its square root, closed form only",
+      "low-pressure limit read at p*/10"
+    ],
+    "k1_gap_c46_fine": [
+      "left-cell concentration on the faces of the plate"
+    ],
+    "k4_low_max": [
+      "Harshaw taken from 0.3 atm",
+      "773 K instead of 298 K"
+    ],
+    "k4_high_min": [
+      "Cunningham Solid 1 taken from 1 atm",
+      "sensitivity: dividing value of p_low/p* 0.1 instead of 1.1",
+      "sum W r instead of sum W r^2"
+    ],
+    "k7_two": [
+      "r^2/4 instead of r^2/8",
+      "sum W r instead of sum W r^2"
+    ],
+    "k7_one": [
+      "r^2/4 instead of r^2/8"
+    ],
+    "k7_pct": [
+      "r^2/4 instead of r^2/8",
+      "sum W r instead of sum W r^2"
+    ],
+    "ratio_min": [
+      "sum W r instead of sum W r^2"
+    ],
+    "ratio_max": [
+      "sum W r instead of sum W r^2"
+    ],
+    "spread_low_max": [
+      "Harshaw taken from 0.3 atm",
+      "sensitivity: dividing value of p_low/p* 0.1 instead of 1.1",
+      "sum W r instead of sum W r^2",
+      "773 K instead of 298 K"
+    ],
+    "spread_high_min": [
+      "Cunningham Solid 1 taken from 1 atm",
+      "sensitivity: dividing value of p_low/p* 0.1 instead of 1.1",
+      "sum W r instead of sum W r^2"
+    ],
+    "n_ftest_high": [
+      "Harshaw taken from 0.3 atm",
+      "sensitivity: dividing value of p_low/p* 0.1 instead of 1.1",
+      "773 K instead of 298 K"
+    ],
+    "n_noflag_high": [
+      "Cunningham Solid 1 taken from 1 atm",
+      "sensitivity: dividing value of p_low/p* 0.1 instead of 1.1"
+    ],
+    "ratio_noflag_min": [
+      "Cunningham Solid 1 taken from 1 atm",
+      "sensitivity: dividing value of p_low/p* 0.1 instead of 1.1",
+      "sum W r instead of sum W r^2"
+    ],
+    "ratio_noflag_max": [
+      "sum W r instead of sum W r^2"
+    ],
+    "spread_corner_low_max": [
+      "Harshaw taken from 0.3 atm",
+      "sensitivity: dividing value of p_low/p* 0.1 instead of 1.1",
+      "sum W r instead of sum W r^2",
+      "773 K instead of 298 K"
+    ],
+    "spread_corner_high_min": [
+      "Cunningham Solid 1 taken from 1 atm",
+      "sensitivity: dividing value of p_low/p* 0.1 instead of 1.1",
+      "sum W r instead of sum W r^2"
+    ],
+    "gap_g3b": [
+      "Eq. 4 with 9.0e-5 instead of 9.7e-5",
+      "773 K instead of 298 K"
+    ],
+    "gap_g35": [
+      "Eq. 4 with 9.0e-5 instead of 9.7e-5",
+      "773 K instead of 298 K"
+    ],
+    "allow_g35": [
+      "Eq. 15 deviations left out of the allowed difference"
+    ],
+    "n_gap_outside": [
+      "Eq. 15 deviations left out of the allowed difference",
+      "773 K instead of 298 K"
+    ],
+    "ratio_low_max": [
+      "Harshaw taken from 0.3 atm",
+      "sensitivity: dividing value of p_low/p* 0.1 instead of 1.1",
+      "sum W r instead of sum W r^2",
+      "773 K instead of 298 K"
+    ],
+    "ratio_high_min": [
+      "Cunningham Solid 1 taken from 1 atm",
+      "sensitivity: dividing value of p_low/p* 0.1 instead of 1.1",
+      "sum W r instead of sum W r^2",
+      "773 K instead of 298 K"
+    ],
+    "n_low": [
+      "Cunningham Solid 1 taken from 1 atm",
+      "Harshaw taken from 0.3 atm",
+      "sensitivity: dividing value of p_low/p* 0.1 instead of 1.1",
+      "773 K instead of 298 K"
+    ],
+    "n_high": [
+      "Cunningham Solid 1 taken from 1 atm",
+      "Harshaw taken from 0.3 atm",
+      "sensitivity: dividing value of p_low/p* 0.1 instead of 1.1",
+      "773 K instead of 298 K"
+    ],
+    "x_low_max": [
+      "sensitivity: dividing value of p_low/p* 0.1 instead of 1.1",
+      "Eq. 4 with 9.0e-5 instead of 9.7e-5",
+      "773 K instead of 298 K"
+    ],
+    "x_high_min": [
+      "sensitivity: dividing value of p_low/p* 0.1 instead of 1.1",
+      "Eq. 4 with 9.0e-5 instead of 9.7e-5",
+      "773 K instead of 298 K"
+    ],
+    "corner_low_max": [
+      "Harshaw taken from 0.3 atm",
+      "sensitivity: dividing value of p_low/p* 0.1 instead of 1.1",
+      "sum W r instead of sum W r^2",
+      "773 K instead of 298 K"
+    ],
+    "corner_high_min": [
+      "Cunningham Solid 1 taken from 1 atm",
+      "sensitivity: dividing value of p_low/p* 0.1 instead of 1.1",
+      "sum W r instead of sum W r^2",
+      "773 K instead of 298 K"
+    ],
+    "pstar_r": [
+      "Eq. 4 with 9.0e-5 instead of 9.7e-5",
+      "773 K instead of 298 K"
+    ],
+    "pstar_r_273": [
+      "Eq. 4 with 9.0e-5 instead of 9.7e-5",
+      "773 K instead of 298 K"
+    ],
+    "pstar_r_323": [
+      "Eq. 4 with 9.0e-5 instead of 9.7e-5",
+      "773 K instead of 298 K"
+    ],
+    "n_one_radius": [
+      "Cunningham Solid 1 taken from 1 atm",
+      "Harshaw taken from 0.3 atm",
+      "sensitivity: dividing value of p_low/p* 0.1 instead of 1.1",
+      "773 K instead of 298 K"
+    ],
+    "beta_har_two": [
+      "r^2/4 instead of r^2/8",
+      "sum W r instead of sum W r^2"
+    ],
+    "beta_har_one": [
+      "r^2/4 instead of r^2/8",
+      "sum W r instead of sum W r^2"
+    ],
+    "beta_har_pct": [
+      "r^2/4 instead of r^2/8",
+      "sum W r instead of sum W r^2"
+    ],
+    "k5_low_max": [
+      "Cunningham Solid 1 from 0.3 atm, group kept",
+      "sensitivity: flux window +-5 % instead of +-2 %",
+      "sensitivity: pores to 3 x instead of 2 x the largest radius"
+    ],
+    "k5_high_min": [
+      "Harshaw from 0.1 atm, group kept"
+    ],
+    "span_min": [
+      "Cunningham Solid 1 taken from 1 atm",
+      "Cunningham Solid 1 from 0.3 atm, group kept",
+      "sensitivity: flux window +-5 % instead of +-2 %",
+      "sensitivity: pores to 3 x instead of 2 x the largest radius"
+    ],
+    "span_max": [
+      "Cunningham Solid 1 taken from 1 atm",
+      "sensitivity: flux window +-5 % instead of +-2 %",
+      "sensitivity: pores to 3 x instead of 2 x the largest radius"
+    ],
+    "n_ten": [
+      "Cunningham Solid 1 taken from 1 atm",
+      "Cunningham Solid 1 from 0.3 atm, group kept",
+      "Harshaw from 0.1 atm, group kept"
+    ],
+    "span_low_max": [
+      "Cunningham Solid 1 from 0.3 atm, group kept",
+      "sensitivity: flux window +-5 % instead of +-2 %",
+      "sensitivity: pores to 3 x instead of 2 x the largest radius"
+    ],
+    "span_high_min": [
+      "Harshaw from 0.1 atm, group kept",
+      "sensitivity: flux window +-5 % instead of +-2 %",
+      "sensitivity: pores to 3 x instead of 2 x the largest radius"
+    ],
+    "n_one_outside": [
+      "Cunningham Solid 1 taken from 1 atm",
+      "Cunningham Solid 1 from 0.3 atm, group kept",
+      "sensitivity: flux window +-5 % instead of +-2 %"
+    ],
+    "common_cun": [
+      "Cunningham Solid 1 taken from 1 atm",
+      "sensitivity: flux window +-5 % instead of +-2 %",
+      "sensitivity: one pore limit of 20 000 A instead of 12 000 A"
+    ],
+    "common_wide_min": [
+      "Cunningham Solid 1 taken from 1 atm",
+      "sensitivity: flux window +-5 % instead of +-2 %",
+      "sensitivity: one pore limit of 20 000 A instead of 12 000 A"
+    ],
+    "common_low_max": [
+      "sensitivity: flux window +-5 % instead of +-2 %",
+      "sensitivity: one pore limit of 20 000 A instead of 12 000 A",
+      "sensitivity: dividing value of p_low/p* 0.1 instead of 1.1"
+    ],
+    "common_low_wide_min": [
+      "sensitivity: flux window +-5 % instead of +-2 %",
+      "sensitivity: one pore limit of 20 000 A instead of 12 000 A"
+    ],
+    "common_high_min": [
+      "Cunningham Solid 1 taken from 1 atm",
+      "sensitivity: flux window +-5 % instead of +-2 %",
+      "sensitivity: one pore limit of 20 000 A instead of 12 000 A"
+    ],
+    "common_high_max": [
+      "sensitivity: flux window +-5 % instead of +-2 %",
+      "sensitivity: one pore limit of 20 000 A instead of 12 000 A",
+      "sensitivity: dividing value of p_low/p* 0.1 instead of 1.1"
+    ],
+    "n_common_wide": [
+      "Cunningham Solid 1 taken from 1 atm"
+    ],
+    "n_common_low_wide": [
+      "sensitivity: dividing value of p_low/p* 0.1 instead of 1.1"
+    ],
+    "volume_min": [
+      "sensitivity: flux window +-5 % instead of +-2 %",
+      "sensitivity: one pore limit of 20 000 A instead of 12 000 A"
+    ],
+    "volume_max": [
+      "sensitivity: flux window +-5 % instead of +-2 %",
+      "sensitivity: one pore limit of 20 000 A instead of 12 000 A"
+    ],
+    "n_common_fail": [
+      "sensitivity: dividing value of p_low/p* 0.1 instead of 1.1"
+    ],
+    "n_window_fail": [
+      "Cunningham Solid 1 from 0.3 atm, group kept",
+      "Harshaw from 0.1 atm, group kept"
+    ],
+    "own1_low_max": [
+      "Cunningham Solid 1 from 0.3 atm, group kept"
+    ],
+    "own1_high_min": [
+      "Harshaw from 0.1 atm, group kept"
+    ],
+    "s1_low_max": [
+      "Cunningham Solid 1 from 0.3 atm, group kept"
+    ],
+    "s1_high_min": [
+      "Harshaw from 0.1 atm, group kept"
+    ],
+    "n_read_split": [
+      "Cunningham Solid 1 from 0.3 atm, group kept",
+      "Harshaw from 0.1 atm, group kept"
+    ],
+    "read_ratio_min": [
+      "Cunningham Solid 1 from 0.3 atm, group kept",
+      "Harshaw from 0.1 atm, group kept"
+    ],
+    "r2_low_max": [
+      "Cunningham Solid 1 from 0.3 atm, group kept"
+    ],
+    "r2_high_min": [
+      "Harshaw from 0.1 atm, group kept"
+    ],
+    "scan1_min": [
+      "sensitivity: flux window +-5 % instead of +-2 %",
+      "sensitivity: pores to 3 x instead of 2 x the largest radius"
+    ],
+    "scan1_max": [
+      "sensitivity: flux window +-5 % instead of +-2 %",
+      "sensitivity: pores to 3 x instead of 2 x the largest radius"
+    ],
+    "scan01_min": [
+      "sensitivity: flux window +-5 % instead of +-2 %",
+      "sensitivity: pores to 3 x instead of 2 x the largest radius"
+    ],
+    "scan01_max": [
+      "sensitivity: flux window +-5 % instead of +-2 %",
+      "sensitivity: pores to 3 x instead of 2 x the largest radius"
+    ],
+    "other01_max": [
+      "sensitivity: flux window +-5 % instead of +-2 %",
+      "sensitivity: pores to 3 x instead of 2 x the largest radius"
+    ],
+    "scan1_r2_max": [
+      "sensitivity: flux window +-5 % instead of +-2 %",
+      "sensitivity: pores to 3 x instead of 2 x the largest radius"
+    ],
+    "synth_span": [
+      "sensitivity: flux window +-5 % instead of +-2 %"
+    ],
+    "synth_low": [
+      "sensitivity: flux window +-5 % instead of +-2 %"
+    ],
+    "synth_high": [
+      "sensitivity: flux window +-5 % instead of +-2 %"
+    ],
+    "scan01_common_max": [
+      "sensitivity: flux window +-5 % instead of +-2 %",
+      "sensitivity: one pore limit of 20 000 A instead of 12 000 A"
+    ],
+    "narrow_max": [
+      "sensitivity: flux window +-5 % instead of +-2 %",
+      "sensitivity: one pore limit of 20 000 A instead of 12 000 A"
+    ],
+    "missed_low": [
+      "sensitivity: flux window +-5 % instead of +-2 %"
+    ],
+    "missed_high": [
+      "sensitivity: flux window +-5 % instead of +-2 %"
+    ],
+    "p_tenth": [
+      "sensitivity: one pore limit of 20 000 A instead of 12 000 A"
+    ],
+    "p_widest": [
+      "sensitivity: one pore limit of 20 000 A instead of 12 000 A"
+    ],
+    "cun_0.1": [
+      "sensitivity: flux window +-5 % instead of +-2 %"
+    ],
+    "cun_0.3": [
+      "sensitivity: flux window +-5 % instead of +-2 %"
+    ],
+    "har_0.1": [
+      "sensitivity: flux window +-5 % instead of +-2 %"
+    ],
+    "har_0.01": [
+      "sensitivity: flux window +-5 % instead of +-2 %"
+    ],
+    "cun_plate_p": [
+      "plate at the highest pressure instead of the mean"
+    ],
+    "cun_plate_5": [
+      "pressure difference 0.5 % instead of 5 %",
+      "r^2/4 instead of r^2/8"
+    ],
+    "k6_low_max": [
+      "plate at the highest pressure instead of the mean"
+    ],
+    "k6_high_min": [
+      "pressure difference 0.5 % instead of 5 %"
+    ],
+    "plate_max": [
+      "pressure difference 0.5 % instead of 5 %",
+      "plate at the highest pressure instead of the mean",
+      "r^2/4 instead of r^2/8"
+    ],
+    "plate_low_max": [
+      "pressure difference 0.5 % instead of 5 %",
+      "plate at the highest pressure instead of the mean",
+      "r^2/4 instead of r^2/8"
+    ],
+    "plate_high_min": [
+      "pressure difference 0.5 % instead of 5 %",
+      "plate at the highest pressure instead of the mean",
+      "r^2/4 instead of r^2/8"
+    ],
+    "flip_T": [
+      "Eq. 4 with 9.0e-5 instead of 9.7e-5"
+    ],
+    "flip_dp": [
+      "Eq. 4 with 9.0e-5 instead of 9.7e-5"
+    ],
+    "flip_T_lo": [
+      "Eq. 4 with 9.0e-5 instead of 9.7e-5"
+    ],
+    "flip_T_hi": [
+      "Eq. 4 with 9.0e-5 instead of 9.7e-5"
+    ],
+    "k8_min": [
+      "Harshaw bounds with the lowest pressure 0.01 atm throughout",
+      "Harshaw bounds with twice the printed deviations"
+    ],
+    "k8_max": [
+      "Harshaw bounds with the lowest pressure 0.01 atm throughout",
+      "Harshaw bounds with twice the printed deviations"
+    ],
+    "k8_min_01": [
+      "Harshaw bounds with the lowest pressure 0.01 atm throughout",
+      "Harshaw bounds with twice the printed deviations"
+    ],
+    "k8_max_01": [
+      "Harshaw bounds with the lowest pressure 0.01 atm throughout",
+      "Harshaw bounds with twice the printed deviations"
+    ],
+    "k8_min_001": [
+      "Harshaw bounds with twice the printed deviations"
+    ],
+    "k8_max_001": [
+      "Harshaw bounds with twice the printed deviations"
+    ],
+    "har_min": [
+      "Harshaw bounds with the lowest pressure 0.01 atm throughout"
+    ],
+    "har_max": [
+      "Harshaw bounds with the lowest pressure 0.01 atm throughout"
+    ],
+    "har_wide_min": [
+      "Harshaw bounds with the lowest pressure 0.01 atm throughout",
+      "Harshaw bounds with twice the printed deviations"
+    ],
+    "har_wide_max": [
+      "Harshaw bounds with the lowest pressure 0.01 atm throughout",
+      "Harshaw bounds with twice the printed deviations"
+    ]
+  },
+  "rows": {
+    "defined": 21,
+    "recorded": 21
+  },
+  "rows_nan": {
+    "common_low_wide_min": [
+      "sensitivity: dividing value of p_low/p* 0.1 instead of 1.1"
+    ]
+  }
+}

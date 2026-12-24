@@ -119,7 +119,7 @@ CSD fronts are exactly where naive PBE discretisations smear.
 | J3.33 | 1-D two-phase PEM electrolyser MEA | Garcia-Salaberri, *Journal of Power Sources* 521 (2022) | Saturation, membrane hydration and polarisation | S3+S7+S10 | T2 | P2 |
 | J3.34 | Alkaline electrolyser process model with gas impurity | Haug et al., *International Journal of Hydrogen Energy* 42 (2017) | H2 in O2 versus current density | S1+S7 | T2 | P2 |
 | J3.35 | Flow-through porous electrode mass transfer | Milshtein et al., *Journal of The Electrochemical Society* 164 (2017) | Limiting current and Sherwood correlation | S3+S4+S5 | T2 | P2 |
-| J3.36 | All-solid-state thin-film Li-ion battery | Danilov et al., *Journal of The Electrochemical Society* 158 (2011) | Discharge curves with solid-electrolyte migration | S3+S4+S10 | T2 | P2 |
+| J3.36 | All-solid-state thin-film Li-ion battery | Danilov et al., *Journal of The Electrochemical Society* 158 (2011) | Voltage loss of the solid electrolyte and its recombination constant | S4+S10 | T2 | P2 |
 | J3.37 | Lithium-sulfur cell, polysulfide model | Kumaresan et al., *Journal of The Electrochemical Society* 155 (2008) | Two-plateau discharge curve and shuttle | S1+S10+S8 | T2 | P2 |
 | J3.38 | Full-cell 1-D CO2 electrolyser with buffer layer | Delacourt et al., *Journal of The Electrochemical Society* 155 (2008) | Cell voltage breakdown and product currents | S7+S10+S3 | T2 | P2 |
 | J3.39 | Reverse electrodialysis stack with brines | Tedesco et al., *Chemical Engineering Research and Design* 93 (2015) | Power density versus flow and concentration | S2+S10 | T2 | P2 |
@@ -167,7 +167,7 @@ generality, and it reaches a large audience outside classical reaction engineeri
 | J4.16 | Aerobic granular sludge SBR | de Kreuk et al., *Biotechnology and Bioengineering* 97 (2007) | N and P removal versus O2 and granule size | S3+S4+S7 | T2 | P2 |
 | J4.17 | Compartment model of a large aerated fermenter | Vrábel et al., *Chemical Engineering Science* 55 (2000) | Substrate gradients and their effect on yield | S1+S7+S4 | T2 | P2 |
 | J4.18 | Syngas and CO2 gas fermentation in a bubble column | Benalcázar et al., *Biotechnology for Biofuels* 13 (2020) | Gas conversion and product titre | S4+S7+S10 | T3 | P2 |
-| J4.19 | Enzymatic PET hydrolysis kinetics | Arnling Bååth et al., *JACS Au* 2 (2022) | Initial rates versus enzyme and substrate loading | S1 | T3 | P2 |
+| J4.19 | What the half-saturation constant of a PET hydrolase counts | Arnling Bååth et al., *JACS Au* 2 (2022) | Half-saturation constant against binding sites, enzyme on the solid subtracted | S10 | T3 | P2 |
 
 **Note.** J4.7 is literally the Thiele problem (B1.1) with Michaelis–Menten
 kinetics. Cross-linking it makes the gallery's structure-code axis pay off
@@ -183,7 +183,7 @@ visibly: a bioengineer arriving at J4.7 discovers B1.1 and the whole `S3` family
 | J5.4 | Multigrain model | Floyd, Choi, Taylor & Ray (1986) | Ziegler–Natta particle growth | S8 | T1 | P2 |
 | J5.5 | Polymer particle growth / broken-grain | — | Fragmentation and diffusion limitation | S8+S12 | T2 | P3 |
 | J5.6 | Smith–Ewart emulsion polymerisation | (1948) | Particle number, rate | S1+S11 | T0 | P2 |
-| J5.7 | Full MWD via PBE / Galerkin | Wulkow | Chain length distribution | S11 | T2 | P3 |
+| J5.7 | Full MWD via PBE / Galerkin | Wulkow | Weight average hardly depends on the moment closure | S1+S11 | T2 | P3 |
 | J5.8 | Multi-site Ziegler–Natta deconvolution | Soares & Hamielec | MWD from site heterogeneity | none | T1 | P2 |
 
 ## J6 — Emerging / cross-cutting

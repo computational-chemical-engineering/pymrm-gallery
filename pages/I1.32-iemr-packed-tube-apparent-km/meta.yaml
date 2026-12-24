@@ -1,0 +1,65 @@
+# Page metadata. Validated against models.yaml by scripts/check_metadata.py.
+# models.yaml is canonical; this file must not contradict it.
+id: I1.32
+slug: iemr-packed-tube-apparent-km
+title: "Abdul Halim, Szita and Baganz (2013): one film cannot explain the apparent Km of two immobilised enzymes"
+section: I
+status: published
+tier: T3
+priority: P3
+structures: [S3, S8]
+phases: [liquid-solid]
+
+authors:
+  - name: "PyMRM Gallery contributors"
+    orcid: null
+
+reference:
+  authors: ["Abdul Halim, A.", "Szita, N.", "Baganz, F."]
+  year: 2013
+  title: "Characterization and multi-step transketolase-omega-transaminase bioconversions in an immobilized enzyme microreactor (IEMR) with packed tube"
+  container: "Journal of Biotechnology 168, 567-575"
+  doi: "10.1016/j.jbiotec.2013.09.001"
+  note: >
+    Read from the page images (journal page = PDF page + 566): geometry (pp. 569, 570), the Lilly-Hornby relation, the flow
+    and feed ranges and the suggested film (p. 572), Figs. 6 to 8 and the capacities (p. 573), the call for further
+    investigation (pp. 573-574). No PDF and no page image is stored in the repository.
+
+origin_not_consulted:
+  - authors: ["Lilly, M. D.", "Hornby, W. E.", "Crook, E. M."]
+    year: 1966
+    container: "Biochemical Journal 100, 718-723"
+    note: "Not read; its relation is printed in full in the paper."
+  - authors: ["Toda, K."]
+    year: 1975
+    container: "Biotechnology and Bioengineering 17, 1729"
+    note: "Not read; cited by the paper for film diffusion or channelling."
+
+pymrm_min_version: "3.4.1"
+runtime_seconds: 59
+datasets:
+  - abdulhalim2013-ga-points.csv
+  - abdulhalim2013-ery-points.csv
+  - abdulhalim2013-fig8.csv
+  - check_values.csv
+
+validation:
+  - "every row of the check table (numpy and scipy, not the page's code) agrees within its rtol before the first result"
+  - "observed orders on axial and radial grids, and against the exact film integral"
+  - "the film for both enzymes by the exact integral without a bead"
+  - "each digitised point of Fig. 7 returns its own feed concentration"
+  - "each claim has a break row that moves it"
+
+adds: >
+  The bed-and-bead system in one Newton solve gives the constant that the paper's fit returns when film and reaction compete along
+  the tube. For the textbook film it confirms the size of a hand estimate, and the exact integral without a bead gives the
+  film that the first enzyme needs, and the second enzyme's change under it, to within 1 %; the fits of the 40 points need no pymrm.
+
+agreement: >
+  The paper's fit repeated on the digitised points returns its Fig. 8 closely for the transaminase and less closely for the
+  transketolase. A film with a textbook coefficient, with the enzyme spread
+  evenly, does not give the changes read from Fig. 8. The values are printed on the page and checked by CI.
+
+caveats: >
+  Voidage, diffusivities, bead porosity and the constants of the co-substrates are not printed: they are CHOSEN or scanned. The fits
+  rest on digitised points without error bars. The cause of the flow dependence is not established.

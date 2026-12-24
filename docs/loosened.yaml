@@ -1927,3 +1927,39 @@
   metric: full_model_F_crit_95
   date: 2026-12-23
   reason: "value 9.5521 -> 19.0, tolerance unchanged: the 95 % point of F(2, 2) instead of F(2, 3), for the same reason"
+- page: H1.6
+  metric: r2_centre_ratio_half
+  date: 2026-12-24
+  reason: "0.507 was the centre ratio at which the wall flux has doubled, not the condition for a limiting film; replaced by r2_two_ratio_film_2D (centre ratio below which the film limits at 4x, from the two curves with one film conductance and one permeate pressure), with r2_two_control_half, r2_two_ratio_vacuum, r2_two_ratio_film_1D, r2_two_ratio_film_2u, r2_two_ratio_film_q4 and r2_two_ratio_film_rich"
+- page: H1.10
+  metric: bracket
+  date: 2026-12-24
+  reason: "value extended, not weakened: the labels now also carry the averaged-rate reading E (E650:inside, E800:inside); the labels of A to D, B, C and the measurement are unchanged"
+- page: G1.4
+  metric: c11_Lmin
+  date: 2026-12-24
+  reason: "the relaxation length is now computed with A99's shape factors of p. 790 (4/3 for the liquid, 1 for the gas) instead of 1 and 1, so its value moves (6.12e-07 to 6.30e-07 m)."
+- page: G1.4
+  metric: c11_Lmax
+  date: 2026-12-24
+  reason: "the relaxation length is now computed with A99's shape factors of p. 790 (4/3 for the liquid, 1 for the gas) instead of 1 and 1, so its value moves (4.93e-06 to 5.81e-06 m)."
+- page: G1.4
+  metric: c11_ratio
+  date: 2026-12-24
+  reason: "the largest relaxation length over the particle diameter is now computed with A99's shape factors of p. 790 (4/3 for the liquid, 1 for the gas), so it moves from 0.00164 to 0.00194 (limit 0.01 unchanged)."
+- page: I1.8
+  metric: m6_n
+  date: 2026-12-24
+  reason: "the count of Fig. 4 couples checked against Eq. 7 changed from 8 to all 19 couples of the figure (5 printed one unit high, unchanged); the published 8 was a subset chosen without a stated reason"
+- page: I1.7
+  metric: r5_long_inside_p24
+  date: 2026-12-24
+  reason: "the verdict INSIDE P24 counted only a drop of the maximum temperature on the bed of 3.5 s, where the maximum first rises; it is replaced by the claims r5_long_rise_max_K, r5_long_rise_max_H and r5_long_rise_band_H"
+- page: I1.7
+  metric: r5_long_Hx
+  date: 2026-12-24
+  reason: "the half-cycle of the 3.95 K drop on the bed of 3.5 s was read on one grid of 50 cells (2.41 s); it is now extrapolated from 50 and 100 cells (2.64 s), as for the bed of 2.5 s, and agrees with an independent solver (2.65 s)"
+- page: I1.7
+  metric: r5_long_Hext
+  date: 2026-12-24
+  reason: "the extinction of the bed of 3.5 s was read on one grid of 50 cells (2.83 s); it is now extrapolated from 50 and 100 cells (2.96 s); an independent solver has it between 2.91 and 2.95 s"
