@@ -24,7 +24,7 @@ conditions: >
   the page computes these two rows with the same definition.
 notes: >
   94 rows, unchanged script output. The rows d_ come from a direct solve of every size class without a moment equation: they are
-  independent of the page's routes. All other rows come from moment equations like the page's own, so they guard the transcription only.
+  independent of the page's routes (same balances and constants). All other rows come from moment equations like the page's own, so they guard the transcription only.
 columns:
   - {name: name, unit: "-", description: "quantity; units as in the row name and the equations"}
   - {name: value, unit: "-", description: "value computed by the other route"}

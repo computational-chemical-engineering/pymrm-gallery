@@ -17,7 +17,7 @@
 # %% [markdown]
 # ---
 # title: "Wulkow (1996): why the weight average hardly depends on the moment closure"
-# description: "Radical polymerisation with transfer to polymer, as moment equations and as full chain-length distributions: the closing relation of Hulburt and Katz gives Wulkow's weight average almost exactly, and so does the same relation multiplied by 0, 2 or 10; the longest chains show the difference."
+# description: "Radical polymerisation with transfer to polymer, as moment equations and as full chain-length distributions: the weight average from Wulkow's equations hardly changes when the closing relation of Hulburt and Katz is multiplied by 0, 2 or 10; the longest chains show what the relation misses."
 # categories: [sec:J, struct:S11, struct:S1, tier:T2, data:tier2]
 # date: 2026-12-24
 # ---
@@ -32,11 +32,11 @@
 # on that relation: multiplied by 0 or by 10, it changes the result by less than 0.05 %. The attack turns a growing chain into a finished
 # one and the reverse without changing a length, so the third moment cancels from the second-moment balance over all chains and comes back
 # only through the growing chains, which hold a very small share of that moment.** Write that balance over all chains, neglect the growing
-# chains' share of it, and the weight average needs no closing relation. This holds for an attack proportional to the chain length, a
+# chains' share of the second moment, and the weight average needs no closing relation. This holds for an attack proportional to the chain length, a
 # termination coefficient that does not depend on it, and weak branching (`kl = 0.5`; rate of initiation inferred); the relation itself is
 # poor, its z-average is 39 % too low.
 #
-# Three limits belong to it (R2). The insensitivity is lost as the second moment approaches its divergence (between `kl = 1` and `1.35`,
+# Three limits belong to it (R2). The insensitivity is lost as the second moment approaches its divergence (between `kl = 1` and `1.345`,
 # where it diverges within the batch once the growing chains' share is dropped). The argument stops when the rate of attack rises faster than
 # the first power of the chain length. And the third moment supplied must not run away from the true one: ten times the relation supplies
 # 6 to 10 times the true value and does no harm, but a run fed with ten times its own third moment drives its own growth and passes through a
@@ -235,11 +235,11 @@ averages_table("printed")
 say("With the rate $k_s I$ and every printed constant unchanged, <<a:d>> of the 10 averages are met within 2.5 %; with the printed rate, <<b:d>> of 10. "
     "The two misses are $P_w$ of the termination run (<<t:+.1f>> %) and of the transfer run (<<f:+.1f>> %). For comparison, the paper's own $P_w$ of the basic run differs by "
     "<<o:.1f>> % between Table 3 (<<p:d>>) and the end of the DIGITISED curve in Fig. 4 (<<q:d>>). **Cause of the misses not established.** "
-    "Only 8 of the 10 averages are independent: transfer to polymer changes neither the number nor the mass of the chains, so three rows share one computed $P_n$ (the paper notes this too, p. 414). The gel-effect row uses $\\exp(-X_M)$ "
+    "Only 7 of the 10 computed averages are independent: transfer to polymer changes neither the number nor the mass of the chains, so three rows share one computed $P_n$ (the paper notes this too, p. 414), and the last two rows share one computed $P_w$ to <<s:.3f>> %. The gel-effect row uses $\\exp(-X_M)$ "
     "from the text (p. 412); the $(1 - X_M)$ of its label in Table 3 gives a $P_w$ of <<g:.0f>> against the printed 2400.",
     a=B["r1_met_ksI"], b=B["r1_met_printed"], t=100 * B["r1_termination_dev"], f=100 * B["r1_transfer_dev"],
     o=100 * (table.Pw[0] / fig4.Pw.iloc[-1] - 1), p=int(table.Pw[0]), q=int(fig4.Pw.iloc[-1]),
-    g=M.moments(replace(M.BASIC, gel="lin"))["Pw"])
+    g=M.moments(replace(M.BASIC, gel="lin"))["Pw"], s=100 * B["r2_shift_x1"])
 say("**The two last rows.** The solver's 3188 lies <<g:.1f>> % above the 3081 of the closing relation. In the page's equations the closing relation changes $P_w$ by <<c:.4f>> %; the rest of the gap is numerical "
     "or an unstated difference between the runs. For the rate $k_s I$ the solver's value is the one further from the computed <<w:.0f>>.",
     g=100 * B["r1_printed_gap"], c=100 * B["r2_shift_x1"], w=B["r2_Pw_free"])
@@ -280,7 +280,7 @@ say("**The message does not rest on this choice.** Over the <<n:d>> sets of the 
 print(f"P_w without a closure {B['r2_Pw_free']:.3f}; with the closing relation {B['r2_Pw_relation']:.3f}; direct solve of all size classes {DATA['direct']['transfer_Pw']:.2f}")
 print("relation times  " + "".join(f"{f:>11g}" for f in M.FACTORS))
 print("change of P_w   " + "".join(f"{100 * s:>+9.4f} %" for s in B["shift"].values()))
-print("\nshare of the growing chains in the second moment: " + ", ".join(
+print(f"\nshare of the growing chains in the second moment, kl = {M.RUNS['Transfer'].kl:g}: " + ", ".join(
     f"{t} s {B['r2_share_' + n]:.1e}" for t, n in (("10", "10s"), ("1000", "1000s"), ("10 000", "10000s"), ("30 000", "30000s"), ("150 000", "end"))))
 print(f"\n{'kl':>5}{'P_w':>10}{'relation x 0':>15}{'relation x 1':>15}")
 for k in M.KLS:
@@ -516,7 +516,7 @@ print(f"\n{len(ROWS)} rows; {len(caught)} of {len(SPEC)} claims are failed by at
 print(f"run time (here {time.time() - T_START:.0f} s)")
 # the numbers of the opening paragraph
 for literal, name in (("3081", "r1_table_closing_Pw"), ("3188", "r1_table_transfer_Pw"), ("less than 0.05 %", "r2_max_shift_0_to_10"),
-                      ("39 %", "r2_relation_below_true"), ("1.35", "r2_kl_divergence"), ("6", "r2_rel10_supplied_lo"), ("10", "r2_rel10_supplied_hi"),
+                      ("39 %", "r2_relation_below_true"), ("1.345", "r2_kl_divergence"), ("6", "r2_rel10_supplied_lo"), ("10", "r2_rel10_supplied_hi"),
                       ("3.5 %", "r1_printed_gap"), ("0.002 %", "r2_shift_x1"), ("0.3", "r2_zero_over_error_lo"), ("3.2", "r2_zero_over_error_hi")):
     claims.says(literal, name)
 
@@ -542,10 +542,10 @@ say("The case $k_l = 0.8$ with a combination share of 0.3 was also solved as a f
 # %% [markdown]
 # ## Reuse
 #
-# - **For $P_w$ with transfer to polymer, write the second-moment balance over all chains and drop the growing chains' share.** No closure is needed: `three_equations(kin)` solves for the monomer, the number of chains and $T_2$. It was run for the cases printed above, against
+# - **For $P_w$ with transfer to polymer, write the second-moment balance over all chains and, in the balance for the length of the growing chains, put the second moment of all chains in place of that of the finished ones.** No closure is needed: `three_equations(kin)` solves for the monomer, the number of chains and $T_2$. It was run for the cases printed above, against
 #   the full moments and once against the full distribution. It needs a rate of initiation `ks I`, an attack proportional to the chain length and a constant $k_t$ (it stops with an error for the other settings of `Kinetics`), and its error grows towards the divergence of the second moment.
 # - **Before you trust an average from closed moments, change the closure and see whether that average moves** (in the spirit of Hulburt and Katz, p. 574). In the table of R2 the change of $P_w$ when the relation is set to zero is 0.3 to 3.2 times its error for `kl` from 0.5 to 1.3, so it gives the order of magnitude only. Their comparison of the third moment with its own balance (p. 564) tells about the third moment.
-# - **When the tail matters, or $k_t$ depends on the chain length, solve the distribution:** `ChainLengthModel(kin, q, Numerics(longest=...)).solve()`. Use at least two values of `q` and extrapolate; the averages converge with second order once the grid is long enough. Check that first: compare the averages with those on a longer grid (or with the moments where they close) and look at the share of the polymer in the last cell, `result["last_cell"]`. The default end of the grid served the runs of this page at `kl = 0.5` and `0.8`; at `kl = 1.2` it gives a weight average well below that of the moments, and a grid ten times as long agrees with them closely.
+# - **When the tail matters, or $k_t$ depends on the chain length, solve the distribution:** `ChainLengthModel(kin, q, Numerics(longest=...)).solve()`. Use at least two values of `q` and extrapolate; the averages converge with second order once the grid is long enough. Check that first: compare the averages with those on a longer grid (or with the moments where they close) and look at the share of the polymer in the last cell, `solve()["last_cell"]`. The default end of the grid served the runs of this page at `kl = 0.5` and `0.8`; at `kl = 1.2` it gives a weight average well below that of the moments, and a grid ten times as long agrees with them closely.
 # - **Another system:** change the constants in `Kinetics`. A faster initiator needs more time steps: the stages stop with an error when the initiator or the growing chains turn negative.
 # - **Related pages:** `J2.1` (Hulburt and Katz for growing particles; there this relation is the check, not the closure), `J2.4` (the fixed pivot), `J2.5` (closing moments by quadrature), `J5.1` (moments of radical polymerisation), `J5.3` (the gel effect), `J5.6` (emulsion polymerisation), `J5.8` (site types from a chain-length distribution).
 
