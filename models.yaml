@@ -7705,7 +7705,8 @@ models:
       stages as in the paper and in the plug-flow limit. For the drying runs the paper's rule gives 100 stages. That
       is fine enough for the nitrogen purity and too coarse for the dew point: at a water permeance of 1,000 GPU, 100
       stages ask for 8 to 9 % more membrane area than plug flow to reach -40 C (over ice, at the residue pressure).
-      Water is a trace component and the rule limits the change of mole fraction per stage. All results are
+      The rule limits the change of mole fraction per stage, not of its logarithm, and for a trace component
+      such as water the dew point follows the logarithm. All results are
       simulations, in the paper and here.
     section: H
     status: planned

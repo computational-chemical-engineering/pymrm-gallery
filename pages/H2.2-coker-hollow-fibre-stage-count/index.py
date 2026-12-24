@@ -30,13 +30,15 @@
 # rule for their number. For their air-drying runs the rule gives 100, which is fine enough for the nitrogen purity
 # but too coarse for the dew point: at a water permeance of 1,000 GPU, with or without purge, those stages ask for 8
 # to 9 % more membrane area than plug flow to reach a dew point of -40 °C (over ice, at the residue pressure), and for
-# only 0.3 to 0.4 % more to reach 86 % nitrogen. The rule limits the change of mole fraction per stage, which says
-# little about a trace component such as water, whose dew point follows the logarithm of that fraction. The authors
-# name a remedy themselves, a limit relative to the feed fraction; a second-order scheme needs far fewer cells. The
+# only 0.3 to 0.4 % more to reach 86 % nitrogen. The rule limits the change of mole fraction per stage, not of its
+# logarithm, and for a trace component such as water the dew point follows the logarithm. The authors suggest a limit
+# relative to the feed fraction themselves, which works if it is small; a second-order scheme needs far fewer cells. The
 # comparison is between simulations, and plug flow is the ideal: concentration polarisation and uneven flow would make
 # a real module wetter.**
 #
-# The areas are per unit of feed; per unit of dry product the extra area for -40 °C is about 10 %. These numbers are for a
+# The areas are per unit of feed; per unit of dry product the extra area for -40 °C is about 10 %. The dew-point
+# definition is the page's choice: over liquid water or at 1 bar the 8 to 9 % become 5.7 to 8.6 %, at 350 GPU 5.9 to
+# 6.4 % (see Results). These numbers are for a
 # water permeance of 1,000 GPU (1 GPU = $3.346\times10^{-13}$ kmol/(m² s Pa)); the two dew points below are at exactly
 # 86 % nitrogen. They compare simulations with simulations: the paper prints no measurement and neither does this page.
 #
@@ -422,6 +424,13 @@ def study_vacuum(ch, sv):
     return {"vacuum_error": abs(np.expm1(y[-1] - ref)), "vacuum_order_min": min(order), "vacuum_order_max": max(order)}
 
 
+def study_fraction_gap(ch, sv):
+    """Dew point above plug flow, K, at 10 % purge, with the relative limit of Eq. 22 at two fractions."""
+    ref = LIMIT[0.10].dew
+    return {f"fraction_gap_{name}": M.fraction_rule(sv, replace(ch, fraction=f))[1] - ref
+            for name, f in (("coarse", ch.fraction_coarse), ("fine", ch.fraction))}
+
+
 def study_fraction(ch, sv):
     """Eq. 22 with a fraction of the feed composition."""
     return dict(zip(("fraction_stages", "fraction_dew"), M.fraction_rule(sv, ch)))
@@ -438,7 +447,7 @@ def run(ch, sv, *studies):
 ATM10, BAR5 = replace(AIR, p_feed=10 * 101325.0), M.Solver(replace(AIR, p_feed=5e5))
 B = run(C0, S, study_dew, study_flip, study_area, study_purge, study_fig10, study_rule, study_recovery, study_common,
         study_routes, study_order, study_doubling, study_vacuum, study_fraction, study_other, study_liquid, study_bar,
-        study_gpu, study_far, study_ntu)
+        study_gpu, study_far, study_ntu, study_fraction_gap)
 B.update(study_5bar(C0, BAR5), bore_atm=10 * M.bore_pressure(ATM10), balance=S.imbalance,
          still_profile=max(M.still_profile(n, q) for n, q in ((3200, "stages"), (400, "vanleer"))))
 assert S.restarts == 0 and BAR5.restarts == 0, "a Newton solve needed a restart"
@@ -487,7 +496,7 @@ lower than the label by <<f1:.2f>> to <<f2:.2f>> points, while a label of "86 %"
 values at 1,000 GPU and is open for the two at 350 GPU. Of the 28 readable symbols of Fig. 10, 100 stages is nearer at
 <<m>> (rms <<c:.1f>> against <<d:.1f>> K), but too dry at <<dry>> (<<clear>> by more than the <<err>> K reading error). The
 paper prints no stage number for the figure, only that "Most simulation results were obtained using N = 100, the
-minimum value" (p. 1293). These values agree with that and do not prove it.
+minimum value" (p. 1293). These values are nearer to that than to plug flow and do not prove it.
 
 The 8 to 9 % of the opening are for 1,000 GPU and a dew point over ice at the residue pressure. Over liquid water they
 are <<l0:.1f>> and <<l1:.1f>> %, with the dew point taken at 1 bar <<p0:.1f>> and <<p1:.1f>> %, at 350 GPU <<g0:.1f>> and
@@ -566,10 +575,12 @@ the dew point follows that logarithm. Doubling the
 Two changes remove the shift, which shows that the stage number causes it:
 
 - **a relative rule**, the authors' own suggestion (p. 1294): with 1 % of each feed fraction as the change per stage (the
-  1 % is CHOSEN), Eq. 22 gives <<n:,>> stages at 10 % purge, and the dew point is <<t:.1f>> °C against <<p:.1f>> °C in plug flow;
+  1 % is CHOSEN), Eq. 22 gives <<n:,>> stages at 10 % purge, and the dew point is <<t:.1f>> °C against <<p:.1f>> °C in plug flow,
+  <<fine:.2f>> K above it. The limit has to be small: with 10 % of each feed fraction the dew point stays <<coarse:.1f>> K above;
 - **a second-order flux** on the same 100 cells: van Leer fluxes in pymrm come within <<v:.2f>> K of their own 400-cell result in all 30 runs.""",
     lo=M.rule(AIR.eq22(S.outlet(0.95).feed, 1000.0).max()), hi=M.rule(AIR.eq22(S.outlet(0.99).feed, 1000.0).max()),
     ntu=B["stages_per_ntu"], d0=B["doubling_0"], d10=B["doubling_10"], n=B["fraction_stages"], t=B["fraction_dew"], p=LIMIT[0.10].dew,
+    fine=B["fraction_gap_fine"], coarse=B["fraction_gap_coarse"],
     v=np.ceil(100 * VL100) / 100)
 
 # %% [markdown]
@@ -658,6 +669,7 @@ SPEC = [
     ("fig10_dry_clear", "exact", {"margin": B["fig10_clear_margin"], "min_margin": 0.01, "note": "of 28, drier by more than the 0.35 K reading error; margin in K"}),
     ("doubling_0", "value", V()), ("doubling_10", "value", V()),
     ("fraction_stages", "exact", {}), ("fraction_dew", "value", V()),
+    ("fraction_gap_coarse", "value", V(1e-3)), ("fraction_gap_fine", "value", V(1e-3)),
     ("fig6_miss", "bound", {"max": 0.20, "basis": CH, "note": "points of recovery, 100 stages, 20 DIGITISED symbols"}),
     ("fig8_miss", "bound", {"max": 0.25, "basis": CH, "note": "points of recovery, rule's stages, 16 DIGITISED symbols at 10 bar"}),
     ("fig6_miss_rule", "value", V()), ("fig8_miss_hundred", "value", V()), ("common_case_gap", "value", V()),
@@ -715,7 +727,9 @@ ROWS = [  # (label, study with the defect)
     ("van Leer fluxes in the first-order ladder", vanleer_order),
     ("upwind fluxes in the closed-form ladder", lambda: run(replace(C0, vacuum_scheme="stages"), S, study_vacuum)),
     ("water at 990 GPU in the closed-form ladder only", lambda: run(replace(C0, vacuum_water=990.0), S, study_vacuum)),
-    ("10 % of the feed fraction per stage in place of 1 %", lambda: run(replace(C0, fraction=0.10), S, study_fraction)),
+    ("10 % of the feed fraction per stage in place of 1 %", lambda: run(replace(C0, fraction=0.10), S, study_fraction, study_fraction_gap)),
+    ("sensitivity: 5 % in place of 10 % in the coarse relative limit",
+     lambda: run(replace(C0, fraction_coarse=0.05), S, study_fraction_gap)),
     ("viscosity 3e-5 Pa s in the bore pressure", lambda: {"bore_atm": 10 * M.bore_pressure(replace(ATM10, mu=3e-5))}),
     ("permeance 0.001 GPU for zero in the companion", lambda: {"still_profile": M.still_profile(3200, "stages", 1e-3)}),
     ("purge taken from the product and lost", lost_purge),
@@ -750,13 +764,14 @@ print(f"run time (here {time.time() - T_START:.0f} s)")
 #
 # - Judge the grid on the component you design for. Run `scheme="vanleer"` with 100 and 200 cells and compare $\ln x$ of
 #   the trace gas. At high purity a coarse van Leer grid can fail to converge, and `outlet` then raises `RuntimeError`;
-#   use more cells.
+#   use more cells, if needed with a new `Solver`.
 # - With a stage model only, double $N$ until $\ln x$ of the trace gas changes by less than your tolerance. Convergence is
 #   first order, so the error that remains is about as large as the last change (see the note below). The recovery
 #   changes far less and does not warn you.
 # - `outlet` takes the purity of the main product. For a wanted dew point, search it, with `brentq` of `scipy.optimize`
 #   and two purities `lo` and `hi` that bracket the answer:
-#   `brentq(lambda p: solver.outlet(p, purge, water, 100, "vanleer").dew - target, lo, hi)`.
+#   `brentq(lambda p: solver.outlet(p, purge, water, 100, "vanleer").dew - target, lo, hi)`. Keep `hi` so low that the
+#   dew point stays above about -160 °C; below that `dew` raises `ValueError`, and `x[3]` still gives the water fraction.
 # - `plug_flow_ode` gives an independent value for plug flow. Start it from a stage solution.
 # - Plug flow is the ideal. A finer grid makes the computed module smaller; put the margin for mass transfer and uneven
 #   flow in explicitly.
@@ -773,6 +788,7 @@ say("""Here 1,600 stages are still <<a:.1f>> and <<b:.1f>> K from plug flow (0 a
 # %%
 for literal, name in (("0.3", "excess_n2_0"), ("0.4", "excess_n2_5"), ("0.4", "excess_n2_10"), ("8", "excess_dew40_0"), ("9", "excess_dew40_10"),
                       ("10", "product_dew40_0"), ("10", "product_dew40_10"),
+                      ("5.7", "excess_bar_0"), ("8.6", "excess_liquid_10"), ("5.9", "excess_gpu350_0"), ("6.4", "excess_gpu350_10"),
                       ("-49", "dew_stages_1000_0"), ("-62", "dew_plug_1000_0"), ("7.5", "printed_worst_stages"),
                       ("8.0e-5", "xw_shift_max")):
     claims.says(literal, name)

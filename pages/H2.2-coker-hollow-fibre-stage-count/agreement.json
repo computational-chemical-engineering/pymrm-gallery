@@ -323,6 +323,16 @@
       "value": -105.86849600449895,
       "rtol": 0.0001
     },
+    "fraction_gap_coarse": {
+      "kind": "value",
+      "value": 4.519606427324334,
+      "rtol": 0.001
+    },
+    "fraction_gap_fine": {
+      "kind": "value",
+      "value": 0.5517567476491365,
+      "rtol": 0.001
+    },
     "fig6_miss": {
       "kind": "bound",
       "value": 0.09230725817221241,
@@ -446,6 +456,18 @@
     ],
     "product_dew40_10": [
       "10"
+    ],
+    "excess_bar_0": [
+      "5.7"
+    ],
+    "excess_liquid_10": [
+      "8.6"
+    ],
+    "excess_gpu350_0": [
+      "5.9"
+    ],
+    "excess_gpu350_10": [
+      "6.4"
     ],
     "dew_stages_1000_0": [
       "-49"
@@ -704,6 +726,12 @@
     "fraction_dew": [
       "10 % of the feed fraction per stage in place of 1 %"
     ],
+    "fraction_gap_coarse": [
+      "sensitivity: 5 % in place of 10 % in the coarse relative limit"
+    ],
+    "fraction_gap_fine": [
+      "10 % of the feed fraction per stage in place of 1 %"
+    ],
     "bore_atm": [
       "viscosity 3e-5 Pa s in the bore pressure"
     ],
@@ -715,7 +743,7 @@
     ]
   },
   "rows": {
-    "defined": 22,
-    "recorded": 22
+    "defined": 23,
+    "recorded": 23
   }
 }

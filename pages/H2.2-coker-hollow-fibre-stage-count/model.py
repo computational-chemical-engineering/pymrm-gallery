@@ -379,6 +379,7 @@ class Choices:
     liquid: bool = False               # dew point over liquid water everywhere
     common: float = 0.99               # N2 fraction at which Figs. 6 and 8 are compared
     fraction: float = 0.01             # change per stage as a fraction of the feed mole fraction
+    fraction_coarse: float = 0.10      # a second, larger fraction for the same limit
     water: float = 1000.0              # water permeance of the area comparison, GPU
     dew_pressure: float = 0.0          # Pa at which the area comparison takes its dew point; 0: residue's own
     alt_liquid: bool = True            # phase of the dew point in the liquid-water variant

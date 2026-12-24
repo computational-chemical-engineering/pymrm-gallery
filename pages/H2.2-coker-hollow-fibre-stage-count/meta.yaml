@@ -38,7 +38,7 @@ further_references:
     note: "Eq. 6, the check on the ice formula; read."
 
 pymrm_min_version: "3.4.1"
-runtime_seconds: 124
+runtime_seconds: 127
 datasets:
   - coker1998-fig6.csv
   - coker1998-fig8.csv
