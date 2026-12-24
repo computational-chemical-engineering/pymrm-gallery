@@ -39,6 +39,18 @@
       "rtol": 1e-06,
       "note": "closed-form arithmetic on the printed inputs"
     },
+    "eq6_constant_g1000": {
+      "kind": "value",
+      "value": 225.0,
+      "rtol": 1e-06,
+      "note": "closed-form arithmetic on the printed inputs"
+    },
+    "eq8_constant_g1000": {
+      "kind": "value",
+      "value": 1006230.5898749054,
+      "rtol": 1e-06,
+      "note": "closed-form arithmetic on the printed inputs"
+    },
     "constants_slip_min_shift_pct": {
       "kind": "value",
       "value": 90.0,
@@ -125,6 +137,18 @@
     "AB_rows_null_baseline_nonstrict": {
       "kind": "exact",
       "value": 21
+    },
+    "AB_rows_agreeing_geldart_verdict": {
+      "kind": "exact",
+      "value": 21
+    },
+    "AB_discriminating_rows_agreeing_geldart_verdict": {
+      "kind": "exact",
+      "value": 3
+    },
+    "AB_rows_null_baseline_geldart_verdict": {
+      "kind": "exact",
+      "value": 18
     },
     "AB_disagree_row_prod6": {
       "kind": "value",
@@ -261,9 +285,45 @@
       "rtol": 1e-06,
       "note": "arithmetic on the printed columns"
     },
-    "eq3_K0eff_geomean_se_pct": {
+    "eq3_K0eff_geomean_diakon": {
       "kind": "value",
-      "value": 9.578876067366787,
+      "value": 1.0299552665390328,
+      "rtol": 1e-06,
+      "note": "arithmetic on the printed columns"
+    },
+    "eq3_U0_size_exponent_diakon": {
+      "kind": "value",
+      "value": 1.5363258253250265,
+      "rtol": 1e-06,
+      "note": "arithmetic on the printed columns"
+    },
+    "eq3_K0eff_geomean_fresh": {
+      "kind": "value",
+      "value": 1.432520134713216,
+      "rtol": 1e-06,
+      "note": "arithmetic on the printed columns"
+    },
+    "eq3_U0_size_exponent_fresh": {
+      "kind": "value",
+      "value": 1.332944850021391,
+      "rtol": 1e-06,
+      "note": "arithmetic on the printed columns"
+    },
+    "eq3_K0eff_geomean_spent": {
+      "kind": "value",
+      "value": 0.6271302623920276,
+      "rtol": 1e-06,
+      "note": "arithmetic on the printed columns"
+    },
+    "eq3_U0_size_exponent_spent": {
+      "kind": "value",
+      "value": 1.2375114492682977,
+      "rtol": 1e-06,
+      "note": "arithmetic on the printed columns"
+    },
+    "eq3_K0eff_variance_explained_pct": {
+      "kind": "value",
+      "value": 91.55443255056818,
       "rtol": 1e-06,
       "note": "arithmetic on the printed columns"
     },
@@ -340,6 +400,42 @@
       "margin": 0.1978073607062304,
       "min_margin": 0.05,
       "note": "no zero of W and u_br/u_f below 1"
+    },
+    "cloud_U0_wenyu_sand_600um": {
+      "kind": "value",
+      "value": 26.65033819605782,
+      "rtol": 1e-06,
+      "note": "E1.2's model with Wen and Yu's U_0, or the root of u_f = u_br found on 50 to 5000 um"
+    },
+    "cloud_RcR_wenyu_sand_600um": {
+      "kind": "value",
+      "value": 1.761908118671955,
+      "rtol": 1e-06,
+      "note": "E1.2's model with Wen and Yu's U_0, or the root of u_f = u_br found on 50 to 5000 um"
+    },
+    "cloud_U0_wenyu_sand_700um": {
+      "kind": "value",
+      "value": 34.004965484470596,
+      "rtol": 1e-06,
+      "note": "E1.2's model with Wen and Yu's U_0, or the root of u_f = u_br found on 50 to 5000 um"
+    },
+    "cloud_RcR_wenyu_sand_700um": {
+      "kind": "value",
+      "value": 2.202538673527408,
+      "rtol": 1e-06,
+      "note": "E1.2's model with Wen and Yu's U_0, or the root of u_f = u_br found on 50 to 5000 um"
+    },
+    "cloud_vanishes_um_eq3": {
+      "kind": "value",
+      "value": 626.9564524382431,
+      "rtol": 1e-06,
+      "note": "E1.2's model with Wen and Yu's U_0, or the root of u_f = u_br found on 50 to 5000 um"
+    },
+    "cloud_vanishes_um_wenyu": {
+      "kind": "value",
+      "value": 844.1964097186936,
+      "rtol": 1e-06,
+      "note": "E1.2's model with Wen and Yu's U_0, or the root of u_f = u_br found on 50 to 5000 um"
     },
     "cloud_pymrm_vs_closed_form": {
       "kind": "value",
@@ -494,6 +590,19 @@
     "eq8_davies_taylor_vs_geldart_pct": [
       "c_ubr: 0.711 -> 0.5",
       "d_ubr: 25 -> 12.5"
+    ],
+    "eq6_constant_g1000": [
+      "mu: 0.00018 -> 0.0018",
+      "mu: 0.00018 -> 1.8e-05",
+      "K_MB: 100 -> 10",
+      "C3: 0.0008 -> 0.008"
+    ],
+    "eq8_constant_g1000": [
+      "mu: 0.00018 -> 0.0018",
+      "mu: 0.00018 -> 1.8e-05",
+      "C3: 0.0008 -> 0.008",
+      "eps_0: 0.4 -> 0.5",
+      "d_B: 25 -> 50"
     ],
     "worked_U0_dev_pct": [
       "mu: 0.00018 -> 0.0018",
@@ -708,6 +817,31 @@
       "U_0 of the 78 um diakon row: 0.52 -> nan",
       "Table 1 transcribed without its last row"
     ],
+    "AB_rows_agreeing_geldart_verdict": [
+      "REFERENCE: the null model, group A for everything (thr6: 225 -> inf)",
+      "thr6: 225 -> 150",
+      "thr6: 225 -> 500",
+      "thr6: 225 -> 2250 (decimal slip)",
+      "criterion inverted (A when the product exceeds 225)",
+      "size: d' in um -> d' left in cm",
+      "U_0 and U_MB columns swapped",
+      "U_0 of the em-dash row: missing -> 0",
+      "U_0 of the 78 um diakon row: 0.52 -> nan",
+      "Table 1 transcribed without its last row"
+    ],
+    "AB_discriminating_rows_agreeing_geldart_verdict": [
+      "REFERENCE: the null model, group A for everything (thr6: 225 -> inf)",
+      "thr6: 225 -> 500",
+      "thr6: 225 -> 2250 (decimal slip)",
+      "criterion inverted (A when the product exceeds 225)",
+      "size: d' in um -> d' left in cm"
+    ],
+    "AB_rows_null_baseline_geldart_verdict": [
+      "U_0 and U_MB columns swapped",
+      "U_0 of the em-dash row: missing -> 0",
+      "U_0 of the 78 um diakon row: 0.52 -> nan",
+      "Table 1 transcribed without its last row"
+    ],
     "AB_rows_in_225_to_229_gap": [
       "REFERENCE: the null model, group A for everything (thr6: 225 -> inf)",
       "thr6: 225 -> 150",
@@ -873,7 +1007,46 @@
       "U_0 column: measured -> the U_MB column",
       "d_sv_um column: um -> cm"
     ],
-    "eq3_K0eff_geomean_se_pct": [
+    "eq3_K0eff_geomean_diakon": [
+      "exponent: 2 -> 1",
+      "exponent: 2 -> 3",
+      "dens: rho_s - rho_f -> rho_s",
+      "mu: 0.00018 -> 0.0018",
+      "C3: 0.0008 -> 0.008",
+      "g: 981 -> 9.81",
+      "U_0 column: measured -> the U_MB column",
+      "d_sv_um column: um -> cm"
+    ],
+    "eq3_U0_size_exponent_diakon": [
+      "U_0 column: measured -> the U_MB column"
+    ],
+    "eq3_K0eff_geomean_fresh": [
+      "exponent: 2 -> 1",
+      "exponent: 2 -> 3",
+      "dens: rho_s - rho_f -> rho_s",
+      "mu: 0.00018 -> 0.0018",
+      "C3: 0.0008 -> 0.008",
+      "g: 981 -> 9.81",
+      "U_0 column: measured -> the U_MB column",
+      "d_sv_um column: um -> cm"
+    ],
+    "eq3_U0_size_exponent_fresh": [
+      "U_0 column: measured -> the U_MB column"
+    ],
+    "eq3_K0eff_geomean_spent": [
+      "exponent: 2 -> 1",
+      "exponent: 2 -> 3",
+      "dens: rho_s - rho_f -> rho_s",
+      "mu: 0.00018 -> 0.0018",
+      "C3: 0.0008 -> 0.008",
+      "g: 981 -> 9.81",
+      "U_0 column: measured -> the U_MB column",
+      "d_sv_um column: um -> cm"
+    ],
+    "eq3_U0_size_exponent_spent": [
+      "U_0 column: measured -> the U_MB column"
+    ],
+    "eq3_K0eff_variance_explained_pct": [
       "exponent: 2 -> 1",
       "exponent: 2 -> 3",
       "dens: rho_s - rho_f -> rho_s",
@@ -917,6 +1090,45 @@
       "K_MB: 100 -> 10",
       "K_MB: 100 -> 1000"
     ],
+    "cloud_U0_wenyu_sand_600um": [
+      "mu: 0.00018 -> 0.0018",
+      "wy_c2: 0.0408 -> 0.408"
+    ],
+    "cloud_RcR_wenyu_sand_600um": [
+      "d_ubr: 25 -> 12.5",
+      "eps_0: 0.4 -> 0.8",
+      "far_field: robin -> dirichlet",
+      "nu_div: 2 -> 1",
+      "sink_coeff: 2 -> 1",
+      "n: 1600 -> 100",
+      "c_ubr: 0.711 -> 0.5",
+      "mu: 0.00018 -> 0.0018"
+    ],
+    "cloud_U0_wenyu_sand_700um": [
+      "mu: 0.00018 -> 0.0018",
+      "wy_c2: 0.0408 -> 0.408"
+    ],
+    "cloud_RcR_wenyu_sand_700um": [
+      "eps_0: 0.4 -> 0.8",
+      "far_field: robin -> dirichlet",
+      "nu_div: 2 -> 1",
+      "sink_coeff: 2 -> 1",
+      "n: 1600 -> 100",
+      "mu: 0.00018 -> 0.0018"
+    ],
+    "cloud_vanishes_um_eq3": [
+      "d_ubr: 25 -> 12.5",
+      "eps_0: 0.4 -> 0.8",
+      "c_ubr: 0.711 -> 0.5",
+      "mu: 0.00018 -> 0.0018"
+    ],
+    "cloud_vanishes_um_wenyu": [
+      "d_ubr: 25 -> 12.5",
+      "eps_0: 0.4 -> 0.8",
+      "c_ubr: 0.711 -> 0.5",
+      "mu: 0.00018 -> 0.0018",
+      "wy_c2: 0.0408 -> 0.408"
+    ],
     "cloud_RcR_sand_100um": [
       "d_ubr: 25 -> 12.5",
       "eps_0: 0.4 -> 0.8",
@@ -924,24 +1136,28 @@
       "nu_div: 2 -> 1",
       "sink_coeff: 2 -> 1",
       "n: 1600 -> 100",
-      "c_ubr: 0.711 -> 0.5"
+      "c_ubr: 0.711 -> 0.5",
+      "mu: 0.00018 -> 0.0018"
     ],
     "cloud_RcR_sand_600um": [
       "eps_0: 0.4 -> 0.8",
       "far_field: robin -> dirichlet",
       "nu_div: 2 -> 1",
       "sink_coeff: 2 -> 1",
-      "n: 1600 -> 100"
+      "n: 1600 -> 100",
+      "mu: 0.00018 -> 0.0018"
     ],
     "cloud_absent_sand_700um": [
-      "eps_0: 0.4 -> 0.8"
+      "eps_0: 0.4 -> 0.8",
+      "mu: 0.00018 -> 0.0018"
     ],
     "cloud_pymrm_vs_closed_form": [
       "eps_0: 0.4 -> 0.8",
       "far_field: robin -> dirichlet",
       "nu_div: 2 -> 1",
       "sink_coeff: 2 -> 1",
-      "n: 1600 -> 100"
+      "n: 1600 -> 100",
+      "mu: 0.00018 -> 0.0018"
     ],
     "cloud_beds_groups": [
       "thr8: 1e+06 -> 500000"
@@ -987,6 +1203,11 @@
     "eq3_K0eff_diakon_gt100_worst_pct": [
       "d_sv_um column: um -> cm"
     ],
+    "cloud_RcR_wenyu_sand_700um": [
+      "c_ubr: 0.711 -> 0.5",
+      "d_ubr: 25 -> 12.5",
+      "wy_c2: 0.0408 -> 0.408"
+    ],
     "cloud_RcR_sand_600um": [
       "c_ubr: 0.711 -> 0.5",
       "d_ubr: 25 -> 12.5"
@@ -994,6 +1215,9 @@
     "cloud_pymrm_vs_closed_form": [
       "c_ubr: 0.711 -> 0.5",
       "d_ubr: 25 -> 12.5"
+    ],
+    "cloud_RcR_wenyu_sand_600um": [
+      "wy_c2: 0.0408 -> 0.408"
     ]
   }
 }

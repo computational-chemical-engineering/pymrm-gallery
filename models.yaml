@@ -704,7 +704,7 @@ models:
       The four letters everyone quotes come from two inequalities, and both are
       quantitative predictions that can be checked. Recomputed from the
       expressions Geldart derives them from, they are 229.4 <!-- claim: eq6_constant_recomputed --> and 1.016e6 <!-- claim: eq8_constant_recomputed --> against
-      the printed 225 and 1e6: his own roundings, and harmless. The A/B
+      the printed 225 and 1e6: a little higher, and harmless. The A/B
       criterion sorts 20 <!-- claim: AB_rows_agreeing --> of the 21 <!-- claim: AB_rows_compared --> fractions of his own measured Table 1 the same
       way their measured U_MB/U_0 does, the two routes sharing no input column,
       but a null model that calls every powder group A already scores 19 <!-- claim: AB_rows_null_baseline -->, so
@@ -714,12 +714,12 @@ models:
       own prose sides with the criterion.
       The correlation underneath it, Davies and Richardson's minimum
       fluidization velocity, is the sloppy half: the constant each measured row
-      implies spans a factor 6.4 <!-- claim: eq3_K0eff_spread_factor --> with a geometric mean of 0.998 <!-- claim: eq3_K0eff_geomean --> (standard
-      error 9.6 <!-- claim: eq3_K0eff_geomean_se_pct --> %). And the B/D boundary turns out to be the Davidson
+      implies spans a factor 6.4 <!-- claim: eq3_K0eff_spread_factor -->; it falls with size within each powder and its mean differs per
+      powder (1.03 <!-- claim: eq3_K0eff_geomean_diakon -->, 1.43 <!-- claim: eq3_K0eff_geomean_fresh --> and 0.63 <!-- claim: eq3_K0eff_geomean_spent --> times 8e-4). And the B/D boundary is the Davidson
       cloud-existence condition written in other symbols: Geldart's 1/sqrt(2)
-      against Davies-Taylor's 0.711, 0.55 <!-- claim: eq8_davies_taylor_vs_geldart_pct --> % apart, less than the rounding he applied
-      to his own answer, which makes the whole diagram a contour map of the
-      smallest bubble a powder can wrap a cloud around.
+      against Davies-Taylor's 0.711, 0.55 <!-- claim: eq8_davies_taylor_vs_geldart_pct --> % apart, less than the 1.59 <!-- claim: eq8_constant_dev_pct --> % between the recomputed
+      and the printed constant, which makes the diagram, where eq. (3) holds, a contour map
+      of the smallest bubble a powder can wrap a cloud around.
     section: A
     status: published          # staged; integrator flips to published on merge
     page: pages/A1.7-geldart-classification/
@@ -758,7 +758,7 @@ models:
       tier: 2
       method: table
       status: complete
-    related: [A1.6, A1.1, A1.8, E1.1, E1.2, E2.1]
+    related: [A1.6, A1.1, E2.3, E1.1, E1.2, E2.1]
 
   - id: A1.8
     slug: gas-solid-drag-closures
