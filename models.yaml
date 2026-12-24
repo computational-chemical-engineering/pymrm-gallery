@@ -9492,6 +9492,33 @@ models:
     data: {tier: 2, method: table, status: complete}
     related: [J3.5, J3.4, J3.17, B3.1, B3.2, J4.10]
 
+  - id: J3.21
+    slug: tang-vanadium-crossover-capacity
+    title: "Tang, Bao and Skyllas-Kazacos (2011): where vanadium crossover leaves the capacity of a flow battery"
+    description: >
+      The leak model of Tang, Bao and Skyllas-Kazacos for a vanadium flow battery whose four vanadium ions cross the
+      membrane and react, cycled between two voltage limits. The page meets the seven end capacities that the paper prints and
+      follows the model from equal tanks past the paper's 200 cycles, without side reactions: the membrane that leaks least,
+      Selemion AMV, fades slowest at first and ends worst, its capacity running down towards zero, while Selemion CMV
+      and Nafion 115 settle at a level. A vanadium balance derived on the page gives the reason: with AMV the negative tank
+      loses vanadium at every state of charge. The page also gives the number of cycles between remixings. Water transfer,
+      migration and convection are left out, and no measurement tests the levels.
+    section: J
+    status: planned
+    tier: T1
+    priority: P1
+    structures: [S1]
+    phases: [liquid]
+    reference:
+      authors: ["Tang, A.", "Bao, J.", "Skyllas-Kazacos, M."]
+      year: 2011
+      container: "Journal of Power Sources 196, 10737-10747"
+      doi: 10.1016/j.jpowsour.2011.09.003
+    predicts: [capacity against cycle number for three membranes, the level at which crossover loss stops or its absence, vanadium totals of the two tanks, capacity loss by gassing at a given current efficiency]
+    pymrm_api: [BlockLayout, newton, checks.check_jacobian, checks.observed_orders, checks.find_roots]
+    data: {tier: 6, method: digitised, status: complete, note: "The paper's own simulated curves, read from the vector paths of the PDF"}
+    related: [J3.10, J3.18, J1.11, D3.10]
+
   - id: J3.22
     slug: gupta-co2-reduction-surface-ph
     title: "Gupta, Gattrell and MacDougall (2006): the pH and the CO2 at a cathode in bicarbonate, with the slow reactions of CO2"

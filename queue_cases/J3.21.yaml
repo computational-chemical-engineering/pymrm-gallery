@@ -1,31 +1,29 @@
 id: J3.21
 section: J
-title: Vanadium flow battery capacity loss by crossover
 catalog_reference: Tang et al., Journal of Power Sources 196 (2011)
 priority: P1
 tier: T1
-structures: S1
 status: needs-paper
+title: "Tang, Bao and Skyllas-Kazacos (2011): where vanadium crossover leaves the capacity of a flow battery"
+source_decision: 'DECIDED BY THE PLANNER 2026-12-24 FROM THE PAGE IMAGES (300 PPI, TABLE 1 AND EQ. 10 AT 500). ORIGIN ON DISK,
+  READ IN FULL (J. POWER SOURCES 196, 10737-10747, PAGE = PDF + 10736). ALL EQUATIONS, TWELVE COEFFICIENTS, CELL DATA AND SEVEN END
+  CAPACITIES PRINTED; CURVES READ FROM THE VECTOR PATHS. NOT PRINTED: LEVEL OF THE STEADY STATE FOR AMV, TIME STEP, CHARGE OR
+  DISCHARGE CAPACITY (SETTLED BY SCORE, 7 OF 7). NO OTHER DOCUMENT NEEDED.'
+structures: [S1]
 reference:
   authors:
   - Tang, A.
   - Bao, J.
   - Skyllas-Kazacos, M.
   year: 2011
-  title: Dynamic modelling of the effects of ion diffusion and side reactions on the
-    capacity loss for vanadium redox flow battery
-  container: Journal of Power Sources 196 10737-10747
+  title: Dynamic modelling of the effects of ion diffusion and side reactions on the capacity loss for vanadium redox flow battery
+  container: Journal of Power Sources 196, 10737-10747
   doi: 10.1016/j.jpowsour.2011.09.003
 paper:
-  on_disk: null
+  on_disk: "/home/eajfpeters/Zotero/data/storage/3GQSH5G8/Tang - 2011 - Dynamic modelling of the effects of ion diffusion and side reactions on the capa.pdf"
   open_access: false
-  checked: '2026-12-13'
-blocker:
-  kind: paper
-  question: ''
-  detail: 'PDF not on disk; requested from zotero on 2026-12-13 (TR09 browser route).
-    Details and all references: docs/catalog-extension-2026-12.yaml.'
-  artifacts: []
-notes: 'Catalogue extension 2026-12-13. Data availability judged from abstracts: confirm
-  the paper prints its equations and data before building.'
-updated: '2026-12-13'
+  checked: '2026-12-24'
+blocker: null
+notes: 'Table 1 holds k/d in dm/s. Eq. 10 prints one sign for all four currents (misprint); Eq. 12 lacks the resistance term.
+  CMV k4 has one digit; the printed 85.5 % needs 2.00e-7. The case file was stale (paper not on disk, structures as a string).'
+updated: '2026-12-24'
