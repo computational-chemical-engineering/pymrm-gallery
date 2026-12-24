@@ -1656,14 +1656,14 @@ models:
     description: >
       The engulfment (E) model of micromixing for two unmixed feeds, rebuilt from its two papers for
       semi-batch, stirred-tank and plug-flow reactors, and scored against every printed product
-      distribution that can be recomputed. With the reaction constants the papers print, and four steps
-      they leave open read as in R3, the engulfment model reproduces 126 of the 130 printed results that
+      distribution that can be recomputed. With the reaction constants the papers print, and the readings
+      of R3 where a step can be read in more than one way, the engulfment model reproduces 126 of the 130 printed results that
       can be recomputed to within one unit of the last digit, and 107 of them round to the print. The
       authors say that 20 feed parts are too few for three
       figures but acceptable for experimental accuracy; the page adds the order and the limit to their table. The number of
       feed parts is the step of a first-order march in the feed, with a limit that is one more
       differential equation, while the steady state of the stirred tank does not depend on it. The page
-      also tests the printed ranking of the reactors over a wide range of conditions, the effect of
+      also tests the printed ranking of the reactors over a wide range of conditions (with the semi-batch reactor fed slowly), the effect of
       self-engulfment, and the assumption of an instantaneous first reaction.
     section: A
     status: published
