@@ -1,11 +1,13 @@
 id: C2.21
 section: C
-title: Methanol synthesis kinetic models compared on one data set
 catalog_reference: Slotboom et al., Chemical Engineering Journal 389 (2020)
 priority: P1
 tier: T1
-structures: S1+S2
 status: needs-paper
+title: "Which printed rate law predicts a measured methanol tube fed with CO2 and hydrogen? (Slotboom et al., 2020)"
+structures: [S2]
+source_decision: 'DECIDED BY THE PLANNER 2026-12-24 FROM THE PAGE IMAGES (300 TO 400 PPI). MEASURED DATA: 94 CO2/H2 TUBE RUNS, TABLE E.10 OF THE SUPPORTING INFORMATION OF SLOTBOOM ET AL. (ON DISK SINCE 24 DEC). LAWS PRINTED IN FULL: GRAAF 1988; GRAAF 1990, HENKEL (TWO SETS) AND NESTLER 2020 IN NESTLER TABLES 2, 4, 6; VANDEN BUSSCHE 1996; SEIDEL 2018 WITH CORRIGENDUM 2020; SLOTBOOM TABLES 8, 9 (FITTED TO THESE RUNS).
+  SLOTBOOM''S REFITTED GRAAF, BUSSCHE AND SEIDEL CONSTANTS: SI TABLES B.2 TO B.4.'
 reference:
   authors:
   - Slotboom, Y.
@@ -16,20 +18,14 @@ reference:
   - Kersten, S. R. A.
   - Brilman, D. W. F.
   year: 2020
-  title: Critical assessment of steady-state kinetic models for the synthesis of methanol
-    over an industrial Cu/ZnO/Al2O3 catalyst
-  container: Chemical Engineering Journal 389 124181
+  title: Critical assessment of steady-state kinetic models for the synthesis of methanol over an industrial Cu/ZnO/Al2O3 catalyst
+  container: Chemical Engineering Journal 389, 124181
   doi: 10.1016/j.cej.2020.124181
 paper:
-  on_disk: null
+  on_disk: /home/eajfpeters/Zotero/data/storage/UCISG56C (Slotboom); /home/eajfpeters/papers/pymrm-gallery/Nestler2020-kinetic-modelling-methanol-synthesis-commercial-ChemEngJ394-124881.pdf; /home/eajfpeters/Zotero/data/storage/RYPB36TF (Seidel, corrigendum at the end)
   open_access: true
-  checked: '2026-12-13'
-blocker:
-  kind: paper
-  question: ''
-  detail: 'PDF not on disk; requested from zotero on 2026-12-13 (TR09 browser route).
-    Details and all references: docs/catalog-extension-2026-12.yaml.'
-  artifacts: []
-notes: 'Catalogue extension 2026-12-13. Data availability judged from abstracts: confirm
-  the paper prints its equations and data before building.'
-updated: '2026-12-13'
+  checked: '2026-12-24'
+blocker: null
+notes: 'Wanted: Mignard and Pritchard 2008 (readjusted Bussche constants), Bisotti 2022, Mbatha 2023 (later comparisons). Henkel 2011 and Graaf 1990 are read from Nestler
+  and were not consulted. Misprints: Nestler K1,B 3.45338 for 3453.38 (Table 7) and Eq. A.19; Seidel 2018 site factors and energies (corrected 2020); Slotboom captions of Figs. 9, 10 exchange the two groups.'
+updated: '2026-12-24'
