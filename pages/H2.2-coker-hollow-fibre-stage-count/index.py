@@ -17,37 +17,42 @@
 # %% [markdown]
 # ---
 # title: "Coker, Freeman and Fleming (1998): stage count and dew point in a hollow-fibre module"
-# description: "The paper computes a membrane module as a row of mixed stages and gives a rule for their number. For drying air the rule gives 100 stages, which is fine enough for the nitrogen purity but too coarse for the dew point: compared with plug flow they ask for 8 to 9 % more membrane area to reach -40 °C."
+# description: "The paper computes a membrane module as a row of mixed stages and gives a rule for their number. For drying air the rule gives 100 stages, which is fine enough for the nitrogen purity but too coarse for the dew point: at a water permeance of 1,000 GPU they ask for 8 to 9 % more membrane area than plug flow to reach -40 °C (over ice, at the residue pressure)."
 # categories: [sec:H, struct:S7, struct:S10, tier:T1, data:tier2, phase:gas]
 # date: 2026-12-24
 # ---
 #
 # # Coker, Freeman and Fleming (1998): stage count and dew point in a hollow-fibre module
 #
-# **Catalog ID:** `H2.2` · **Structures:** `S7` (two coupled 1-D streams), `S10` (counter-current contact) · **Tier:** T1
+# **Catalog ID:** `H2.2` · **Structures:** `S7` (two coupled 1-D streams), `S10` (bore pressure solved together with the flows) · **Tier:** T1
 #
 # **Coker, Freeman and Fleming (1998) compute a hollow-fibre membrane module as a row of mixed stages and give a
-# rule for how many to take. For drying air the rule gives 100, their minimum, and that is fine enough for the
-# nitrogen purity but too coarse for the dew point. Compared with plug flow, which the paper assumes, 100 stages ask
-# for 0.3 to 0.4 % more membrane area for the same feed to reach 86 % nitrogen, but for 8 to 9 % more to reach a dew
-# point of -40 °C, with 0 to 10 % of the dry gas used as purge. At 86 % nitrogen without purge the dew point is -49 °C
-# on 100 stages and -62 °C in plug flow. The rule limits the change of mole fraction per stage, and water is a trace
-# component; so for a trace component double the number of stages until its logarithm no longer changes, or use a
-# second-order scheme.**
+# rule for their number. For their air-drying runs the rule gives 100, which is fine enough for the nitrogen purity
+# but too coarse for the dew point: at a water permeance of 1,000 GPU, with or without purge, those stages ask for 8
+# to 9 % more membrane area than plug flow to reach a dew point of -40 °C (over ice, at the residue pressure), and for
+# only 0.3 to 0.4 % more to reach 86 % nitrogen. The rule limits the change of mole fraction per stage, which says
+# little about a trace component such as water, whose dew point follows the logarithm of that fraction. The authors
+# name a remedy themselves, a limit relative to the feed fraction; a second-order scheme needs far fewer cells. The
+# comparison is between simulations, and plug flow is the ideal: concentration polarisation and uneven flow would make
+# a real module wetter.**
 #
-# These numbers are for a water permeance of 1,000 GPU (1 GPU = $3.346\times10^{-13}$ kmol/(m² s Pa)) and exactly
+# The areas are per unit of feed; per unit of dry product the extra area for -40 °C is about 10 %. These numbers are for a
+# water permeance of 1,000 GPU (1 GPU = $3.346\times10^{-13}$ kmol/(m² s Pa)); the two dew points below are at exactly
 # 86 % nitrogen. They compare simulations with simulations: the paper prints no measurement and neither does this page.
 #
-# - The paper prints -41.6 °C without purge and -89.7 °C with 10 % purge at 86 % nitrogen (p. 1297). At exactly
-#   86 % both are nearer to 100 stages than to plug flow, a verdict that turns within the rounding of that label (see
-#   Results). The first is 7.5 K off all the same; the cause is not established.
+# - At 86 % nitrogen without purge the dew point is -49 °C on 100 stages and -62 °C in plug flow.
+# - The paper prints -41.6 °C without purge and -89.7 °C with 10 % purge at 86 % nitrogen (p. 1297). Both are nearer
+#   to 100 stages than to plug flow, also when the purity is lower by the 0.5 points that the rounding of the label
+#   allows; for the two values at 350 GPU that is not so (see Results). The first is 7.5 K off all the same; the
+#   cause is not established.
 # - The authors write that a smaller change per stage "never significantly changed the computed compositions, flow
 #   rates, or pressures" (p. 1293). In mole fraction that holds here: over the runs of their Figure 10 the water
 #   fraction differs by at most 8.0e-5 between 100 stages and plug flow. The dew point follows its logarithm.
 # - They also name the other choice themselves: to set the change per stage "to a fraction of the feed composition
 #   rather than an absolute number" (p. 1294).
-# - Plug flow is an assumption of the paper (p. 1290), not a measured module. Mass-transfer limits and
-#   uneven shell flow (p. 1297) make a real module wetter; the paper's runs with a water permeance of 350 GPU stand for that.
+# - Plug flow is an assumption of the paper (p. 1290), not a measured module. Mass-transfer limits and uneven shell
+#   flow would make a real module wetter (p. 1297 says they lower the efficiency of removing water, and offers its runs
+#   with a water permeance of 350 GPU as a rough guide).
 
 # %%
 # Bootstrap: the pymrm this page was checked with, and the gallery files it was
@@ -158,6 +163,8 @@ def say(text, **v):
 # **Printed (Tables 1 and 2, p. 1294).** Feed in the bore at 10 bar and 40 °C, permeate at 1 bar; 300,000 fibres,
 # 300/150 µm outer/inner diameter, 1 m long with 0.1 m potted at each end, so 0.8 m active and 226 m². Feed mole fractions and
 # permeances: N₂ 0.7841, 3.57 GPU; O₂ 0.2084, 20 GPU; CO₂ 0.0003, 60 GPU; H₂O 0.0072, 1,000 GPU, and 350 GPU in a second set of runs (p. 1297).
+# The purge stream is taken from the residue product; "A purge level of 10% implies that 10% of the residue gas exiting
+# the module is introduced into the permeate stream on the residue end of the module" (p. 1295).
 #
 # **Assumed by the paper (pp. 1290, 1291):** no pressure drop in the shell, no axial mixing, plug flow on both sides, all
 # resistance in the wall, steady state. Temperature and permeances are constant, as in Tables 1 and 2.
@@ -167,9 +174,8 @@ def say(text, **v):
 # - viscosity $2\times10^{-5}$ Pa s, the value of the paper's example on p. 1302 (its runs use a mixture rule);
 # - the dew point is taken at the residue's own pressure, over ice below 0 °C, with the vapour pressures of
 #   Murphy and Koop (2005), Q. J. R. Meteorol. Soc. 131, 1539-1565, Eqs. 7 (ice) and 10 (liquid). The paper states
-#   neither formula, phase nor pressure. Below 200 K the ice may be cubic (Murphy and Koop, p. 1546), which is worth less than 1 K here;
-# - the purge as a fraction of the residue leaving the module, as the sentence quoted above says, with the
-#   composition of that residue;
+#   neither formula, phase nor pressure. It does give the feed water as "saturation at 40°C and ten atmospheres total
+#   pressure" (p. 1294), so it counts the feed at the module pressure too. Below 200 K the ice may be cubic (Murphy and Koop, p. 1546), which is worth less than 1 K here;
 # - every threshold in a verdict below. The thresholds were set with planning values of the same quantities known, so
 #   passing them is no blind test.
 #
@@ -219,7 +225,7 @@ print(f"points used: Fig. 6 {len(P6)}, Fig. 8 {len(P8)} at 10 bar and {len(P8_5B
 # exact Jacobian (`construct_coefficient_matrix` on 9 by 9 cell blocks), because the water flow falls to $10^{-8}$ of its feed value, too small for a differenced one. `newton` solves the whole
 # module at once; the paper uses successive substitution. A secant search on the feed flow sets the nitrogen purity.
 #
-# Every function is held against independent check values first (`data/check_values.csv`). The stage rows come from a march
+# The main functions are held against independent check values first (`data/check_values.csv`). The stage rows come from a march
 # over the stages and the plug-flow rows from an integration, neither with pymrm. The rows for area, vapour pressure
 # and Eq. 22 repeat the same formulas and guard the transcription only.
 
@@ -286,6 +292,43 @@ def study_flip(ch, sv):
     return {**f, "flip_nearest": min(f.values()), "flip_farthest": max(f.values())}
 
 
+def study_other(ch, sv):
+    """The four printed dew points against another number of stages."""
+    d = M.dew_misses(sv, M.PRINTED, replace(ch, stages=ch.other_stages))
+    return {"printed_nearer_800": int(np.sum(d["lead"] > 0)), "printed_rms_800": d["rms_stages"]}
+
+
+def _excess(ch, sv, name):
+    """Extra area, %, for -40 C with one choice of the dew point or the water permeance changed."""
+    return {f"excess_{name}_{100 * s:.0f}": 100 * (M.area_for_dew(sv, ch, -40, s)["ratio"] - 1) for s in (0.0, 0.10)}
+
+
+def study_liquid(ch, sv):
+    """Dew point over supercooled water."""
+    return _excess(replace(ch, liquid=ch.alt_liquid), sv, "liquid")
+
+
+def study_bar(ch, sv):
+    """Dew point taken at 1 bar, over ice."""
+    return _excess(replace(ch, dew_pressure=ch.alt_pressure), sv, "bar")
+
+
+def study_gpu(ch, sv):
+    """A water permeance of 350 GPU."""
+    return _excess(replace(ch, water=ch.alt_water), sv, "gpu350")
+
+
+def study_far(ch, sv):
+    """Distance of the dew point from plug flow, K, at a large number of stages, no purge and 10 % purge."""
+    return {f"far_{100 * s:.0f}": sv.outlet(0.86, s, 1000.0, ch.far_stages).dew - LIMIT[s].dew for s in (0.0, 0.10)}
+
+
+def study_ntu(ch, sv):
+    """Stages that Eq. 22 itself asks for per transfer unit of water (permeate at zero pressure)."""
+    x = sv.air.x[M.H2O]
+    return {"stages_per_ntu": x * (1 - x + ch.dx) / ch.dx}
+
+
 def study_area(ch, sv):
     """Extra membrane area, %, with the rule's stages."""
     out = {f"excess_n2_{100 * s:.0f}": 100 * (M.area_for_purity(sv, ch, s) - 1) for s in SHOWN}
@@ -318,6 +361,8 @@ def study_fig10(ch, sv):
     shift = [a.dew - b.dew for _, _, _, a, b, _ in runs]
     return {"fig10_nearer": int(np.sum(d["lead"] > 0)), "fig10_lead_least": np.abs(d["lead"]).min(),
             "fig10_dry": int(np.sum(d["miss"][:, 0] < 0)), "fig10_dry_least": np.abs(d["miss"][:, 0]).min(),
+            "fig10_dry_clear": int(np.sum(d["miss"][:, 0] < -ch.read_error)),
+            "fig10_clear_margin": np.abs(d["miss"][:, 0] + ch.read_error).min(),
             "fig10_rms_stages": d["rms_stages"], "fig10_rms_plug": d["rms_plug"],
             "xw_shift_max": max(abs(a.x[M.H2O] - b.x[M.H2O]) for _, _, _, a, b, _ in runs),
             "dew_shift_least": min(shift), "dew_shift_most": max(shift)}
@@ -392,7 +437,8 @@ def run(ch, sv, *studies):
 
 ATM10, BAR5 = replace(AIR, p_feed=10 * 101325.0), M.Solver(replace(AIR, p_feed=5e5))
 B = run(C0, S, study_dew, study_flip, study_area, study_purge, study_fig10, study_rule, study_recovery, study_common,
-        study_routes, study_order, study_doubling, study_vacuum, study_fraction)
+        study_routes, study_order, study_doubling, study_vacuum, study_fraction, study_other, study_liquid, study_bar,
+        study_gpu, study_far, study_ntu)
 B.update(study_5bar(C0, BAR5), bore_atm=10 * M.bore_pressure(ATM10), balance=S.imbalance,
          still_profile=max(M.still_profile(n, q) for n, q in ((3200, "stages"), (400, "vanleer"))))
 assert S.restarts == 0 and BAR5.restarts == 0, "a Newton solve needed a restart"
@@ -435,13 +481,22 @@ stages for every run: the largest value of Eq. 22 is <<eq:.1f>> (water), so the 
                f"{B[f'dew_plug_{w:.0f}_{100 * s:.0f}']:.1f} |" for w, _, s, t in M.PRINTED) + """
 
 At exactly 86 % nitrogen, 100 stages is nearer than plug flow at <<n>> of 4 printed values (rms <<a:.1f>> against
-<<b:.1f>> K). **That verdict rests on the last digit of the label.** It turns when the true purity is lower than the
-label by <<f1:.2f>> to <<f2:.2f>> points, depending on the value, while a label of "86 %" leaves room for 0.5. Of the 28 readable symbols
-of Fig. 10, 100 stages is nearer at <<m>> (rms <<c:.1f>> against <<d:.1f>> K), but too dry at <<dry>>. The paper does not state the
-stage number of the figure, and these values do not settle it.""",
+<<b:.1f>> K). This does not select 100: 800 stages are also nearer than plug flow at <<n8>> of the four (rms
+<<r8:.1f>> K). **For two of the four, that verdict rests on the last digit of the label.** It turns when the true purity is
+lower than the label by <<f1:.2f>> to <<f2:.2f>> points, while a label of "86 %" leaves room for 0.5: it holds for the two
+values at 1,000 GPU and is open for the two at 350 GPU. Of the 28 readable symbols of Fig. 10, 100 stages is nearer at
+<<m>> (rms <<c:.1f>> against <<d:.1f>> K), but too dry at <<dry>> (<<clear>> by more than the <<err>> K reading error). The
+paper prints no stage number for the figure, only that "Most simulation results were obtained using N = 100, the
+minimum value" (p. 1293). These values agree with that and do not prove it.
+
+The 8 to 9 % of the opening are for 1,000 GPU and a dew point over ice at the residue pressure. Over liquid water they
+are <<l0:.1f>> and <<l1:.1f>> %, with the dew point taken at 1 bar <<p0:.1f>> and <<p1:.1f>> %, at 350 GPU <<g0:.1f>> and
+<<g1:.1f>> % (0 and 10 % purge; each changes one thing).""",
     lo=B["dew_shift_least"], hi=B["dew_shift_most"], eq=B["eq22_max"], n=B["printed_nearer"], a=B["printed_rms_stages"],
     b=B["printed_rms_plug"], f1=B["flip_nearest"], f2=B["flip_farthest"], m=B["fig10_nearer"],
-    c=B["fig10_rms_stages"], d=B["fig10_rms_plug"], dry=B["fig10_dry"])
+    c=B["fig10_rms_stages"], d=B["fig10_rms_plug"], dry=B["fig10_dry"], clear=B["fig10_dry_clear"], err=C0.read_error,
+    n8=B["printed_nearer_800"], r8=B["printed_rms_800"], l0=B["excess_liquid_0"], l1=B["excess_liquid_10"],
+    p0=B["excess_bar_0"], p1=B["excess_bar_10"], g0=B["excess_gpu350_0"], g1=B["excess_gpu350_10"])
 
 # %% [markdown]
 # The same scores under the choices the page had to make. Each row changes one thing.
@@ -500,8 +555,12 @@ a2.legend(fontsize=8);
 
 # %%
 VL100 = max(abs(S.outlet(x, s, w, 100, "vanleer").dew - b.dew) for w, x, s, _, b, _ in ROWS30)
-say("""Eq. 22 allows each stage to change a mole fraction by 0.005. Water enters at 0.0072, so the rule is met however many orders
-of magnitude the water fraction falls, and the dew point follows the logarithm of that fraction. Doubling the
+say("""Eq. 22 allows each stage to change a mole fraction by 0.005, estimated at the feed. Its number does grow with the
+membrane area per feed (<<lo>> to <<hi>> stages at 95 to 99 % nitrogen without purge, table under Validation), and water sets it.
+But a limit on the mole fraction is no limit on its logarithm: once the water fraction is below 0.005, a stage could remove
+all that is left within that limit. Eq. 22 itself, before the rounding up to 100, asks for only <<ntu:.1f>> stages per
+transfer unit of water (permeate at zero pressure). The shortfall of each stage against plug flow adds up in $\\ln x_w$, and
+the dew point follows that logarithm. Doubling the
 100 stages changes $\\ln x_w$ by <<d0:.2f>> without purge and by <<d10:.2f>> with 10 % purge: the test shows the problem at once.
 
 Two changes remove the shift, which shows that the stage number causes it:
@@ -509,13 +568,15 @@ Two changes remove the shift, which shows that the stage number causes it:
 - **a relative rule**, the authors' own suggestion (p. 1294): with 1 % of each feed fraction as the change per stage (the
   1 % is CHOSEN), Eq. 22 gives <<n:,>> stages at 10 % purge, and the dew point is <<t:.1f>> °C against <<p:.1f>> °C in plug flow;
 - **a second-order flux** on the same 100 cells: van Leer fluxes in pymrm come within <<v:.2f>> K of their own 400-cell result in all 30 runs.""",
-    d0=B["doubling_0"], d10=B["doubling_10"], n=B["fraction_stages"], t=B["fraction_dew"], p=LIMIT[0.10].dew,
+    lo=M.rule(AIR.eq22(S.outlet(0.95).feed, 1000.0).max()), hi=M.rule(AIR.eq22(S.outlet(0.99).feed, 1000.0).max()),
+    ntu=B["stages_per_ntu"], d0=B["doubling_0"], d10=B["doubling_10"], n=B["fraction_stages"], t=B["fraction_dew"], p=LIMIT[0.10].dew,
     v=np.ceil(100 * VL100) / 100)
 
 # %% [markdown]
 # ## Validation
 #
-# **Recovery against the paper's figures.** The two figures disagree on the stage number.
+# **Recovery against the paper's figures.** The two figures point to different stage numbers; the paper prints none for
+# either, and no feed pressure in the caption of Fig. 6 or where it discusses it (10 bar of Table 1 assumed).
 
 # %%
 lines = ["| N₂, % | stages by the rule | Fig. 6: largest miss with 100 / with the rule, points | Fig. 8, 10 bar: with 100 / with the rule |",
@@ -591,6 +652,10 @@ SPEC = [
     ("excess_dew40_least", "bound", {"min": 5.0, "basis": CH, "note": "extra area, %, for -40 C at 0, 5 and 10 % purge"}),
     *((f"product_dew40_{t}", "value", V(1e-3)) for t in ("0", "5", "10")),
     ("purge_stages", "value", V()), ("purge_plug", "value", V()),
+    ("printed_nearer_800", "exact", {}), ("printed_rms_800", "value", V()),
+    *((f"excess_{n}_{t}", "value", V(1e-3)) for n in ("liquid", "bar", "gpu350") for t in ("0", "10")),
+    ("far_0", "value", V(1e-3)), ("far_10", "value", V(1e-3)), ("stages_per_ntu", "value", V()),
+    ("fig10_dry_clear", "exact", {"margin": B["fig10_clear_margin"], "min_margin": 0.01, "note": "of 28, drier by more than the 0.35 K reading error; margin in K"}),
     ("doubling_0", "value", V()), ("doubling_10", "value", V()),
     ("fraction_stages", "exact", {}), ("fraction_dew", "value", V()),
     ("fig6_miss", "bound", {"max": 0.20, "basis": CH, "note": "points of recovery, 100 stages, 20 DIGITISED symbols"}),
@@ -620,19 +685,34 @@ def lost_purge():
     return {"balance": sv.imbalance}
 
 
+def vanleer_order():
+    """The order study with van Leer fluxes, warm-started from the stage solution on its own coarsest grid."""
+    sv = M.Solver(AIR)
+    sv.outlet(0.86, 0.10, 1000.0, NS[3])
+    out = study_order(replace(C0, order_scheme="vanleer"), sv)
+    assert sv.restarts == 0, "a Newton solve needed a restart"
+    return out
+
+
 ROWS = [  # (label, study with the defect)
     ("800 stages in place of 100", lambda: run(replace(C0, stages=800), S, study_dew, study_flip, study_area, study_purge, study_doubling)),
+    ("sensitivity: 400 stages in place of 800", lambda: run(replace(C0, other_stages=400), S, study_other)),
+    ("sensitivity: 3,200 stages in place of 1,600", lambda: run(replace(C0, far_stages=3200), S, study_far)),
+    ("ice in place of liquid water in the liquid-water variant", lambda: run(replace(C0, alt_liquid=False), S, study_liquid)),
+    ("residue pressure in place of 1 bar in the 1 bar variant", lambda: run(replace(C0, alt_pressure=0.0), S, study_bar)),
+    ("1,000 GPU in place of 350 in the 350 GPU variant", lambda: run(replace(C0, alt_water=1000.0), S, study_gpu)),
     ("1,600 stages taken for plug flow", lambda: run(replace(C0, limit=UP1600), S, study_dew, study_purge, study_routes)),
     ("30 stages in place of 100, nitrogen only", lambda: run(replace(C0, stages=30), S, study_n2)),
-    ("purity 0.75 points below the label", lambda: run(replace(C0, label=-0.0075), S, study_dew)),
+    ("sensitivity: purity 0.75 points below the label (800 stages leave the count at 4)",
+     lambda: run(replace(C0, label=-0.0075), S, study_dew, study_other)),
     ("purity 0.5 points below the label, Fig. 10", lambda: run(replace(C0, label=-0.005), S, study_fig10)),
-    ("change per stage 0.0005 in Eq. 22", lambda: run(replace(C0, dx=5e-4), S, study_rule)),
+    ("change per stage 0.0005 in Eq. 22", lambda: run(replace(C0, dx=5e-4), S, study_rule, study_ntu)),
     ("the two stage numbers exchanged between Figs. 6 and 8", lambda: run(replace(C0, fig6="rule", fig8="hundred"), S, study_recovery)),
     ("purge as a fraction of the product, recoveries", lambda: {**study_recovery(replace(C0, purge_left=True), S),
                                                                **study_5bar(replace(C0, purge_left=True), BAR5)}),
     ("Figs. 6 and 8 compared at 90 % nitrogen", lambda: run(replace(C0, common=0.90), S, study_common)),
     ("9 % purge for 10 % in the integration only", lambda: run(replace(C0, ode_purge=0.09), S, study_routes)),
-    ("van Leer fluxes in the first-order ladder", lambda: run(replace(C0, order_scheme="vanleer"), S, study_order)),
+    ("van Leer fluxes in the first-order ladder", vanleer_order),
     ("upwind fluxes in the closed-form ladder", lambda: run(replace(C0, vacuum_scheme="stages"), S, study_vacuum)),
     ("water at 990 GPU in the closed-form ladder only", lambda: run(replace(C0, vacuum_water=990.0), S, study_vacuum)),
     ("10 % of the feed fraction per stage in place of 1 %", lambda: run(replace(C0, fraction=0.10), S, study_fraction)),
@@ -668,12 +748,23 @@ print(f"run time (here {time.time() - T_START:.0f} s)")
 # `Solver(air).outlet(purity, purge, water, n, scheme)`. The model needs four gases in the order main product, second
 # gas, carbon dioxide, trace gas; the names do not matter, the feed fractions do.
 #
-# - Judge the grid on the component you design for. Print $\ln x$ of the trace gas for $N$ and $2N$ stages, and go on doubling until the change
-#   is small enough for your purpose. Convergence is first order, so the error that remains is at least about as large as the
-#   last change. The recovery changes far less and does not warn you.
-# - Or run `scheme="vanleer"` with 100 and 200 cells and compare the two; this needs far fewer cells.
+# - Judge the grid on the component you design for. Run `scheme="vanleer"` with 100 and 200 cells and compare $\ln x$ of
+#   the trace gas. At high purity a coarse van Leer grid can fail to converge, and `outlet` then raises `RuntimeError`;
+#   use more cells.
+# - With a stage model only, double $N$ until $\ln x$ of the trace gas changes by less than your tolerance. Convergence is
+#   first order, so the error that remains is about as large as the last change (see the note below). The recovery
+#   changes far less and does not warn you.
+# - `outlet` takes the purity of the main product. For a wanted dew point, search it, with `brentq` of `scipy.optimize`
+#   and two purities `lo` and `hi` that bracket the answer:
+#   `brentq(lambda p: solver.outlet(p, purge, water, 100, "vanleer").dew - target, lo, hi)`.
 # - `plug_flow_ode` gives an independent value for plug flow. Start it from a stage solution.
-#
+# - Plug flow is the ideal. A finer grid makes the computed module smaller; put the margin for mass transfer and uneven
+#   flow in explicitly.
+
+# %%
+say("""Here 1,600 stages are still <<a:.1f>> and <<b:.1f>> K from plug flow (0 and 10 % purge).""", a=B["far_0"], b=B["far_10"])
+
+# %% [markdown]
 # Not in the model: concentration polarisation, uneven shell flow, permeances that depend on pressure or humidity.
 #
 # Related pages: `H1.4` and `H1.5` (membrane reactors, two coupled streams with reaction), `H1.7` (transport through one dense
@@ -681,6 +772,7 @@ print(f"run time (here {time.time() - T_START:.0f} s)")
 
 # %%
 for literal, name in (("0.3", "excess_n2_0"), ("0.4", "excess_n2_5"), ("0.4", "excess_n2_10"), ("8", "excess_dew40_0"), ("9", "excess_dew40_10"),
+                      ("10", "product_dew40_0"), ("10", "product_dew40_10"),
                       ("-49", "dew_stages_1000_0"), ("-62", "dew_plug_1000_0"), ("7.5", "printed_worst_stages"),
                       ("8.0e-5", "xw_shift_max")):
     claims.says(literal, name)

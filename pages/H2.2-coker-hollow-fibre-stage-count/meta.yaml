@@ -38,7 +38,7 @@ further_references:
     note: "Eq. 6, the check on the ice formula; read."
 
 pymrm_min_version: "3.4.1"
-runtime_seconds: 113
+runtime_seconds: 124
 datasets:
   - coker1998-fig6.csv
   - coker1998-fig8.csv
@@ -59,8 +59,10 @@ adds: >
 
 agreement: >
   The recoveries of Fig. 6 are followed with 100 stages and those of Fig. 8 at 10 bar with the stages of the paper's rule;
-  the two figures disagree on the stage number. The four printed dew points are nearer to 100 stages than to plug flow at
-  exactly 86 % N2, a verdict that turns within the rounding of that label. The values are printed on the page and checked by CI.
+  the two figures point to different stage numbers, and the paper prints none. The four printed dew points are nearer to
+  100 stages than to plug flow at exactly 86 % N2; within the rounding of that label this holds for the two at 1,000 GPU
+  only. At a water permeance of 1,000 GPU, 100 stages ask for 8 to 9 % more membrane area than plug flow to reach -40 C
+  (over ice, at the residue pressure). The values are printed on the page and checked by CI.
 
 caveats: >
   All results are simulations, in the paper and here. The paper prints no stage number for any figure and no dew-point formula,

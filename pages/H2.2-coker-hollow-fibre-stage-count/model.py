@@ -379,6 +379,14 @@ class Choices:
     liquid: bool = False               # dew point over liquid water everywhere
     common: float = 0.99               # N2 fraction at which Figs. 6 and 8 are compared
     fraction: float = 0.01             # change per stage as a fraction of the feed mole fraction
+    water: float = 1000.0              # water permeance of the area comparison, GPU
+    dew_pressure: float = 0.0          # Pa at which the area comparison takes its dew point; 0: residue's own
+    alt_liquid: bool = True            # phase of the dew point in the liquid-water variant
+    alt_pressure: float = 1e5          # Pa in the variant with the dew point taken at 1 bar
+    alt_water: float = 350.0           # GPU in the slower-water variant
+    other_stages: int = 800            # second stage number held against the printed dew points
+    far_stages: int = 1600             # stage number at which the distance from plug flow is taken
+    read_error: float = 0.35           # K, reading error of a Fig. 10 symbol (data sidecar)
 
 
 BASE = Choices()
@@ -449,12 +457,19 @@ def _one_root(f, x, y):
     raise RuntimeError("root polishing did not converge")
 
 
-def purity_at_dew(solver, dew, purge, grid):
-    """N2 fraction at which the residue has the dew point ``dew`` (C); search on ln p_w."""
-    target = np.log(p_ice(dew + T_ZERO))
+# codehealth: allow params -- independent operating conditions, the grid and the choices
+def purity_at_dew(solver, dew, purge, grid, ch=None):
+    """N2 fraction at which the residue has the dew point ``dew`` (C); search on ln p_w.
+
+    ``ch.water`` is the water permeance in GPU, ``ch.liquid`` takes the dew point over liquid water and
+    a nonzero ``ch.dew_pressure`` takes it at that pressure in Pa instead of the residue's own.
+    """
+    ch = BASE if ch is None else ch
+    target = np.log((p_liquid if ch.liquid else p_ice)(dew + T_ZERO))
 
     def f(x):
-        return np.log(solver.outlet(x, purge, 1000.0, *grid).pw) - target
+        out = solver.outlet(x, purge, ch.water, *grid)
+        return np.log(out.x[H2O] * (ch.dew_pressure or out.pressure)) - target
 
     nodes = PURITY_NODES if purge == 0 else PURITY_NODES[PURITY_NODES < 0.885]
     return _one_root(f, nodes, np.array([f(x) for x in nodes]))
@@ -479,8 +494,8 @@ def area_for_purity(solver, ch, purge):
 def area_for_dew(solver, ch, dew, purge):
     """The same area ratio at a dew point; also per product, and the two N2 fractions."""
     grids = ((ch.stages, "stages"), ch.limit)
-    x = [purity_at_dew(solver, dew, purge, g) for g in grids]
-    a, b = (solver.outlet(xi, purge, 1000.0, *g) for xi, g in zip(x, grids))
+    x = [purity_at_dew(solver, dew, purge, g, ch) for g in grids]
+    a, b = (solver.outlet(xi, purge, ch.water, *g) for xi, g in zip(x, grids))
     return {"ratio": b.per_area / a.per_area, "x": x,
             "per_product": b.per_area * b.recovery / (a.per_area * a.recovery)}
 

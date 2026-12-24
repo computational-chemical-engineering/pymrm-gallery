@@ -7702,10 +7702,11 @@ models:
     title: "Coker, Freeman and Fleming (1998): stage count and dew point in a hollow-fibre module"
     description: >
       Counter-current separation of humid air in a hollow-fibre module with a permeate purge, computed as mixed
-      stages as in the paper and in the plug-flow limit. For the drying runs the paper's rule gives 100 stages. That is
-      fine enough for the nitrogen purity and too coarse for the dew point, where 100 stages ask for 8 to 9 % more
-      membrane area than plug flow to reach -40 C: water is a trace component and the rule limits the change of mole
-      fraction per stage. All results are simulations, in the paper and here.
+      stages as in the paper and in the plug-flow limit. For the drying runs the paper's rule gives 100 stages. That
+      is fine enough for the nitrogen purity and too coarse for the dew point: at a water permeance of 1,000 GPU, 100
+      stages ask for 8 to 9 % more membrane area than plug flow to reach -40 C (over ice, at the residue pressure).
+      Water is a trace component and the rule limits the change of mole fraction per stage. All results are
+      simulations, in the paper and here.
     section: H
     status: planned
     tier: T1
