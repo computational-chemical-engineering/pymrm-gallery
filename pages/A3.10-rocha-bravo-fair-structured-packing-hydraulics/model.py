@@ -700,7 +700,7 @@ def study_floods(D, cfg):
         bm.append(min(abs(lo - (1 - cfg.within)), abs(hi - (1 + cfg.within))))
         out += lo > 1 + cfg.within or hi < 1 - cfg.within
         rows.append((k, r["U_LS_m_s"], r["pressure_bar"], a, b, Fm, F))
-    q = np.array(q)
+    q, air = np.array(q), np.array([row[2] == "atmospheric" for row in rows])
     used = sum(r["dPdZ_below_Pa_m"] < cfg.PF <= r["dPdZ_above_Pa_m"] for r in D["brackets"])
     short, g4a, g4a_max, g4a_bound = [], math.nan, math.nan, math.nan
     for r in D["highest"]:
@@ -718,7 +718,8 @@ def study_floods(D, cfg):
             g4a_max = r["F_s_highest"] * (cfg.PF / r["dPdZ_highest_Pa_m"]) ** 0.5
             g4a_bound = F / g4a_max
     return {"series_used": int(used), "g4a_021_ratio": g4a, "g4a_021_load_max": g4a_max, "g4a_021_bound": g4a_bound, "_series_all": len(D["highest"]), "_not_reached": short,
-            "c13_within": int(np.sum(abs(q - 1) <= cfg.within)), "c13_both": both, "c13_neither": out,
+            "c13_within": int(np.sum(abs(q - 1) <= cfg.within)), "c13_within_air": int(np.sum(abs(q[air] - 1) <= cfg.within)),
+            "c13_within_dist": int(np.sum(abs(q[~air] - 1) <= cfg.within)), "c13_both": both, "c13_neither": out,
             "c13_min": q.min(), "c13_max": q.max(), "c13_mean": q.mean(), "_flood": rows,
             "_c13_margin": float(np.min(abs(abs(q - 1) - cfg.within))), "_c13_both_margin": min(bm), "_c13_both_up": both_up}
 

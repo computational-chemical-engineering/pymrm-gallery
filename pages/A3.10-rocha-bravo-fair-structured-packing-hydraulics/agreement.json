@@ -405,6 +405,20 @@
       "min_margin": 0.0001,
       "note": "of 11 DIGITISED measured series, 20 C"
     },
+    "c13_within_dist": {
+      "kind": "exact",
+      "value": 7,
+      "margin": 0.016936858671137173,
+      "min_margin": 0.0001,
+      "note": "of 7 DIGITISED distillation series"
+    },
+    "c13_within_air": {
+      "kind": "exact",
+      "value": 2,
+      "margin": 0.016936858671137173,
+      "min_margin": 0.0001,
+      "note": "of 4 DIGITISED air/water series, 20 C"
+    },
     "series_used": {
       "kind": "exact",
       "value": 11,
@@ -789,6 +803,12 @@
     "c13_within": [
       "9"
     ],
+    "c13_within_dist": [
+      "7"
+    ],
+    "c13_within_air": [
+      "2"
+    ],
     "series_used": [
       "11"
     ],
@@ -967,6 +987,20 @@
       "gas viscosity x 100"
     ],
     "c13_within": [
+      "exponent 4 for 5 in eq. 20",
+      "K2 without its size term",
+      "60 deg for every packing",
+      "flooding input 1200 Pa/m",
+      "band of 5 % instead of 10 % for flood loads"
+    ],
+    "c13_within_dist": [
+      "exponent 4 for 5 in eq. 20",
+      "K2 without its size term",
+      "60 deg for every packing",
+      "flooding input 1200 Pa/m",
+      "band of 5 % instead of 10 % for flood loads"
+    ],
+    "c13_within_air": [
       "exponent 4 for 5 in eq. 20",
       "K2 without its size term",
       "60 deg for every packing",

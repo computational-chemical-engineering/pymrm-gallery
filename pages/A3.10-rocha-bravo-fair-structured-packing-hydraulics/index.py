@@ -29,12 +29,14 @@
 # A corrugated structured packing floods when the gas holds up so much liquid that the pressure drop runs away.
 # Rocha, Bravo and Fair (1993) compute this from two coupled equations: liquid holdup raises the pressure drop, and
 # pressure drop raises the holdup, up to a flooding pressure drop that the user puts in, 1025 Pa/m in the paper.
-# **The equations stop having a solution below that input: they end at a fold, where two solutions meet, at 542
-# to 822 Pa/m for the paper's eight packings with air and water and at 627 to 745 Pa/m for its twelve distillation
-# cases, so the points that the paper draws at 1000 and 2000 Pa/m do not solve them.** The gas load at the fold is
-# still a fair estimate of the measured load at 1025 Pa/m: within 10 % in 9 of the 11 measured series that can be
-# tested directly, and 1.24 times too high in the worst. The angle of the packing in air and water (45°) and the
-# water temperature (20 °C) are the page's choices, because the paper prints neither.
+# **As the gas load rises, the solution ends at a fold, where two solutions meet, before the pressure drop reaches
+# that input: at 542 to 822 Pa/m for the paper's eight packings with air and water (liquid loads 0.007 to 0.035 m/s)
+# and at 627 to 745 Pa/m for its twelve distillation cases; the calculated points that the paper draws near 1000 and
+# 2000 Pa/m do not solve the equations, which reach 1000 Pa/m only on the second solution, at a lower gas load.** The
+# gas load at the fold is still a fair estimate of the measured load at 1025 Pa/m: within 10 % in 9 of the 11
+# measured series that can be tested directly (all 7 in distillation, 2 of the 4 in air and water), and 1.24 times
+# the measured load in the worst. The corrugation angle (45° for every packing) and the water temperature (20 °C) are
+# the page's choices, because the paper prints neither.
 #
 # The page covers hydraulics only: part 2 of the work (mass transfer) is not used.
 
@@ -185,7 +187,8 @@ def say(text, **v):
 #
 # - $\theta$ = 45° for every packing, recovered from the paper's calculated points in R3. It is not a printed or a
 #   manufacturer's value. The paper says that the only packing characteristics its model needs are the packing size and the void fraction
-#   (p. 649), which is consistent with one angle for all packings.
+#   (p. 649), although the abstract (p. 641) names the corrugation angle among the
+#   variables of the model; the two agree if one angle was used for all packings.
 # - Air and water at 20 °C, standard rounded values typed in by the page. This set was picked after its score against the figures was
 #   seen, so the scores at 15 and 25 °C stand beside it wherever a count depends on it.
 # - The liquid loads of the figure legends (0.007, 0.021, 0.035 m/s), not the lower bound 0.0068 m/s of Table II, and
@@ -538,7 +541,7 @@ print(f"{'packing':<14} {'U_LS (m/s)':>13} {'P (bar)':>12}  {'markers F_s':>14} 
 for k, u, p, a, b, Fm, F in B["_flood"]:
     print(f"{k:<14} {u:>13} {p:>12}  {a:6.3f} {b:6.3f}  {Fm:12.3f} {F:12.3f} {F / Fm:10.3f}")
 say("The authors read a flood point off these curves themselves: \"Figures 7-9 indicate that the predictions of the flood point by this model in the air/water system appear reasonable\", "
-    "and for distillation \"An accurate indication of the flood point is also achieved\" (p. 649). Of its holdup model, with measured pressure drops put in (Fig. 5), it says \"the model predicts a sharp increase in holdup at the experimentally-obtained flood point\" (p. 645). The numbers below measure that statement. "
+    "and for distillation \"An accurate indication of the flood point is also achieved\" (p. 649). Of their holdup model, with measured pressure drops put in (Fig. 5), they say \"the model predicts a sharp increase in holdup at the experimentally-obtained flood point\" (p. 645); the page does not test that. The numbers below measure the two statements of p. 649. "
     "<<u:d>> of <<a:d>> measured series have two visible markers on either side of 1025 Pa/m and are used (the highest marker below it and the lowest above it); "
     "<<r:d>> of the <<a:d>> reach 1025 Pa/m at all. Of those, <<x:d>> are not used (Flexipac 1 at 0.007 m/s and Gempak 2A at 1.63 bar): their markers next below it are partly covered by other symbols and were not digitised; <<o:d>> do not reach it.", u=B["series_used"], a=B["_series_all"],
     r=sum(r_["dPdZ_highest_Pa_m"] >= 1025 for r_ in D["highest"]), x=sum(r_["dPdZ_highest_Pa_m"] >= 1025 for r_ in D["highest"]) - B["series_used"],
@@ -551,9 +554,10 @@ G4A = [r_ for r_ in B["_not_reached"] if r_[1] == "Gempak 4A" and str(r_[2]) == 
 say("The Gempak 4A series at 0.021 m/s (Fig. 8) is one of them: its highest visible marker is at $F_s$ = <<f:.2f>>, <<p:.0f>> Pa/m, a ratio of <<g:.2f>> to a fold at <<ff:.2f>>. "
     "So the count of agreement below (<<w:d>> of <<n:d>> within 10 %) describes the <<u:d>> series of <<a:d>> that pass the rule, and not all measured series. "
     "A highest marker below 1025 Pa/m still gives a lower bound of the measured load at 1025 Pa/m. If the pressure drop of this Gempak 4A series rises at least with the square of "
-    "the gas load above its highest marker, the measured load at 1025 Pa/m is at most <<m:.2f>> and its fold load is about <<e:.0f>> % above it, so it would not pass the 10 % test.",
+    "the gas load above its highest marker, the measured load at 1025 Pa/m is at most <<m:.2f>> and its fold load is at least <<e:.0f>> % above it (<<e2:.0f>> % with the second reading of that marker, 820 Pa/m "
+    "at $F_s$ = 1.42), so it would not pass the 10 % test.",
     f=G4A[4], p=G4A[5], g=B["g4a_021_ratio"], ff=G4A[6], u=B["series_used"], a=B["_series_all"], w=B["c13_within"], n=len(B["_flood"]),
-    m=B["g4a_021_load_max"], e=100 * (B["g4a_021_bound"] - 1))
+    m=B["g4a_021_load_max"], e=np.floor(100 * (B["g4a_021_bound"] - 1)), e2=np.floor(100 * (G4A[6] / (1.42 * (1025 / 820) ** 0.5) - 1)))
 say("Although the fold lies below the printed range of flooding pressure drops, its gas load is close to the measured one at 1025 Pa/m in most series, though not in the Gempak 4A series at 0.021 m/s above, which is outside the count. In <<w:d>> of <<n:d>> series the two agree "
     "within 10 % after interpolation between two markers. Without interpolation the statement is weaker: in <<b:d>> series the fold is within 10 % "
     "of both markers (with the fold loads 1 % higher it would be <<bu:d>>, the margin of the count being <<bm:.2f>> % of a ratio), in <<o:d>> it is within 10 % of neither. The ratio runs from <<lo:.3f>> to <<hi:.3f>>, mean <<m:.3f>>. At 15 and 25 °C the count is <<w15:d>> and "
@@ -674,6 +678,8 @@ SPEC = [  # (name, kind, options)
     ("c12_gap", "bound", dict(max=1e-6, basis="tolerance", note="closed form against a central difference")),
     ("c12_900_min", "value", V()), ("c12_900_max", "value", V()), ("c12_1200_min", "value", V()), ("c12_1200_max", "value", V()),
     ("c13_within", "exact", E_(B["_c13_margin"], "of 11 DIGITISED measured series, 20 C")),
+    ("c13_within_dist", "exact", E_(B["_c13_margin"], "of 7 DIGITISED distillation series")),
+    ("c13_within_air", "exact", E_(B["_c13_margin"], "of 4 DIGITISED air/water series, 20 C")),
     ("series_used", "exact", dict(note="of 26 measured series, DIGITISED: a visible marker below and one above 1025 Pa/m")),
     ("g4a_021_ratio", "value", V(1e-3)), ("g4a_021_bound", "value", V(1e-3)), ("g4a_021_load_max", "value", V(1e-3)),
     ("c13_both", "exact", E_(B["_c13_both_margin"], "of 11, within 10 % of both markers")), ("c13_neither", "exact", dict(note="of 11, within 10 % of neither marker")),
@@ -709,7 +715,7 @@ def derive(R):
 D0 = derive(B)
 for name, kind, opt in SPEC:
     getattr(claims, kind)(name, int(D0[name]) if kind == "exact" else float(D0[name]), **opt)
-for lit_, name_ in (("542", "c4_aw_min"), ("822", "c4_aw_max"), ("627", "c4_di_min"), ("745", "c4_di_max"), ("9", "c13_within"),
+for lit_, name_ in (("542", "c4_aw_min"), ("822", "c4_aw_max"), ("627", "c4_di_min"), ("745", "c4_di_max"), ("9", "c13_within"), ("7", "c13_within_dist"), ("2", "c13_within_air"),
                     ("11", "series_used"), ("1.24", "c13_max")):
     assert claims.says(lit_, name_), name_            # the numbers of the opening
 
@@ -792,7 +798,8 @@ _k2 = [M.Bed(D["packings"]["Gempak 2A"], M.Fluid(_gw.rg, 1010.0, _gw.mg, 1.5e-3,
 say("- **The fold is an estimate and no safe limit.** In the <<n:d>> measured series of R5 the fold load is <<lo:.2f>> to <<hi:.2f>> times the measured gas load at 1025 Pa/m, "
     "and it is above the measured load in <<k:d>> of the <<m:d>> air/water series used.\n"
     "- **Check the surface tension.** Between 0.045 and 0.055 N/m the two branches of the contact angle (R6) give different answers: for Gempak 2A with a liquid of 1010 kg/m³ "
-    "and 1.5 mPa s at 0.014 m/s the fold load is <<a:.2f>> at 0.0549 N/m and <<b:.2f>> at 0.0551 N/m. No fluid of the paper lies in this range, so the paper cannot decide.\n"
+    "and 1.5 mPa s at 0.014 m/s the fold load is <<a:.2f>> at 0.0549 N/m and <<b:.2f>> at 0.0551 N/m. No fluid of the paper lies in this range, so the paper cannot decide. "
+    "Eq. 27 gives the lower fold load; take it as the cautious value, also just above 0.055 N/m (`replace(M.C0, sigma_switch=1.0)`).\n"
     "- **Other methods.** The paper cites Stichlmair et al. (1989) for another calculation of pressure drop and flooding point (p. 646); it was not consulted.",
     n=len(B["_flood"]), lo=B["c13_min"], hi=B["c13_max"], k=sum(r_ > 1 for r_ in _aw_rows), m=len(_aw_rows), a=_k2[0], b=_k2[1])
 
