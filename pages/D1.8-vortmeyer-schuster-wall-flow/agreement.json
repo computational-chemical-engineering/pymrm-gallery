@@ -1,0 +1,880 @@
+{
+  "page": "D1.8",
+  "format": 2,
+  "env": {
+    "pymrm": "3.4.1",
+    "numpy": "2.5.4",
+    "scipy": "1.18.1",
+    "openblas_coretype": "default",
+    "threads": "1"
+  },
+  "metrics": {
+    "share_markers_min": {
+      "kind": "value",
+      "value": 0.20047915489266585,
+      "rtol": 0.02
+    },
+    "share_markers_max": {
+      "kind": "value",
+      "value": 0.24776956480517984,
+      "rtol": 0.02
+    },
+    "share_formula_min": {
+      "kind": "value",
+      "value": 0.3332408048444036,
+      "rtol": 0.02
+    },
+    "share_formula_max": {
+      "kind": "value",
+      "value": 0.46521332448080815,
+      "rtol": 0.02
+    },
+    "n1_formula_ratio_min": {
+      "kind": "bound",
+      "value": 1.4609301095313993,
+      "min": 1.3,
+      "basis": "chosen",
+      "note": "threshold set with the planning values known"
+    },
+    "n1_formula_ratio_max": {
+      "kind": "value",
+      "value": 1.9425254197932658,
+      "rtol": 0.02
+    },
+    "v_ratio_min": {
+      "kind": "value",
+      "value": 1.4877542855956427,
+      "rtol": 0.02
+    },
+    "v_ratio_max": {
+      "kind": "value",
+      "value": 1.9949806184327266,
+      "rtol": 0.02
+    },
+    "bed_fluid_ratio_min": {
+      "kind": "value",
+      "value": 1.126462634685314,
+      "rtol": 0.02
+    },
+    "bed_fluid_ratio_max": {
+      "kind": "value",
+      "value": 1.5224127566588028,
+      "rtol": 0.02
+    },
+    "n2_bed_fitted_ratio_min": {
+      "kind": "bound",
+      "value": 0.9711945730494722,
+      "min": 0.8,
+      "basis": "chosen",
+      "note": "threshold set with the planning values known"
+    },
+    "n2_bed_fitted_ratio_max": {
+      "kind": "bound",
+      "value": 1.2203868015608217,
+      "max": 1.25,
+      "basis": "chosen",
+      "note": "threshold set with the planning values known"
+    },
+    "deklerk_fluid_ratio_max": {
+      "kind": "value",
+      "value": 1.7423573326374417,
+      "rtol": 0.02
+    },
+    "deklerk_fitted_ratio_min": {
+      "kind": "value",
+      "value": 1.209427508782827,
+      "rtol": 0.02
+    },
+    "deklerk_fitted_ratio_max": {
+      "kind": "value",
+      "value": 1.3888408149126115,
+      "rtol": 0.02
+    },
+    "n3_needed_V_min": {
+      "kind": "bound",
+      "value": 13.231816401013832,
+      "min": 8.0,
+      "basis": "chosen",
+      "note": "threshold set with the planning values known"
+    },
+    "needed_V_max": {
+      "kind": "value",
+      "value": 24.239780079655223,
+      "rtol": 0.02
+    },
+    "n3_needed_bed_max": {
+      "kind": "bound",
+      "value": 3.891834622761693,
+      "max": 5.0,
+      "basis": "chosen",
+      "note": "threshold set with the planning values known"
+    },
+    "needed_V_peak_min": {
+      "kind": "value",
+      "value": 1.384493810098509,
+      "rtol": 0.02
+    },
+    "needed_V_peak_max": {
+      "kind": "value",
+      "value": 1.660080632557086,
+      "rtol": 0.02
+    },
+    "section_spread": {
+      "kind": "value",
+      "value": 0.1772314161011889,
+      "rtol": 0.02
+    },
+    "formula_offset_min": {
+      "kind": "value",
+      "value": 1.3633791024378579,
+      "rtol": 0.02
+    },
+    "formula_offset_max": {
+      "kind": "value",
+      "value": 2.3123244704659296,
+      "rtol": 0.02
+    },
+    "rival_worst": {
+      "kind": "value",
+      "value": 0.10660201892254895,
+      "rtol": 0.02
+    },
+    "low_wall_share_ratio": {
+      "kind": "value",
+      "value": 0.9303532774549093,
+      "rtol": 0.02
+    },
+    "fitted_C_min": {
+      "kind": "value",
+      "value": 0.30877576576402144,
+      "rtol": 0.02
+    },
+    "fitted_C_max": {
+      "kind": "value",
+      "value": 0.3325400730461637,
+      "rtol": 0.02
+    },
+    "wall1_z_fig8_Re1": {
+      "kind": "value",
+      "value": 0.236501118447184,
+      "rtol": 0.02
+    },
+    "wall1_z_fig8_Re10": {
+      "kind": "value",
+      "value": 0.21170118374163382,
+      "rtol": 0.02
+    },
+    "wall1_z_fig8_Re100": {
+      "kind": "value",
+      "value": 0.13679274888167883,
+      "rtol": 0.02
+    },
+    "wall1_z_fig16_Re100": {
+      "kind": "value",
+      "value": 0.12332485769726857,
+      "rtol": 0.02
+    },
+    "n4_drawn_gap": {
+      "kind": "bound",
+      "value": 0.007000000000000006,
+      "max": 0.01,
+      "basis": "chosen",
+      "note": "threshold set with the planning values known"
+    },
+    "n4_solved_max": {
+      "kind": "bound",
+      "value": 0.18585227481372116,
+      "max": 0.2,
+      "basis": "chosen",
+      "note": "threshold set with the planning values known"
+    },
+    "solved_z_min": {
+      "kind": "value",
+      "value": 0.1021561521491098,
+      "rtol": 0.02
+    },
+    "n5_order_min": {
+      "kind": "bound",
+      "value": 1.9889262682757975,
+      "min": 1.9,
+      "basis": "theory"
+    },
+    "n5_order_max": {
+      "kind": "bound",
+      "value": 2.0501192309741407,
+      "max": 2.1,
+      "basis": "theory"
+    },
+    "n5_empty_tube_gap": {
+      "kind": "bound",
+      "value": 1.6601409136285383e-10,
+      "max": 1e-06,
+      "basis": "theory"
+    },
+    "n5_bessel_gap": {
+      "kind": "bound",
+      "value": 7.679308300367893e-10,
+      "max": 1e-06,
+      "basis": "theory"
+    },
+    "fig7c_ratio_min": {
+      "kind": "value",
+      "value": 0.988120132296418,
+      "rtol": 0.02
+    },
+    "fig7c_ratio_max": {
+      "kind": "value",
+      "value": 1.0590157422716995,
+      "rtol": 0.02
+    },
+    "force_balance": {
+      "kind": "bound",
+      "value": 7.318367334672708e-15,
+      "max": 1e-08,
+      "basis": "identity"
+    },
+    "jacobian_gap": {
+      "kind": "bound",
+      "value": 2.2058799052488057e-09,
+      "max": 1e-06,
+      "basis": "tolerance"
+    },
+    "reading_uniform_min": {
+      "kind": "value",
+      "value": 0.6849632820343173,
+      "rtol": 0.02
+    },
+    "reading_uniform_max": {
+      "kind": "value",
+      "value": 1.2772234647982135,
+      "rtol": 0.02
+    },
+    "reading_V_min": {
+      "kind": "value",
+      "value": 1.3433888777617586,
+      "rtol": 0.02
+    },
+    "reading_V_max": {
+      "kind": "value",
+      "value": 2.3691902820738977,
+      "rtol": 0.02
+    },
+    "reading_bed_min": {
+      "kind": "value",
+      "value": 0.9096295602685572,
+      "rtol": 0.02
+    },
+    "reading_bed_max": {
+      "kind": "value",
+      "value": 1.9379257755239025,
+      "rtol": 0.02
+    },
+    "reading_bed_fit_min": {
+      "kind": "value",
+      "value": 0.788891468270623,
+      "rtol": 0.02
+    },
+    "reading_bed_fit_max": {
+      "kind": "value",
+      "value": 1.6599915429376546,
+      "rtol": 0.02
+    },
+    "reading_K_min": {
+      "kind": "value",
+      "value": 1.1638487731733085,
+      "rtol": 0.02
+    },
+    "reading_K_max": {
+      "kind": "value",
+      "value": 2.2664175164799323,
+      "rtol": 0.02
+    },
+    "reading_K_fit_min": {
+      "kind": "value",
+      "value": 1.0898214612460235,
+      "rtol": 0.02
+    },
+    "reading_K_fit_max": {
+      "kind": "value",
+      "value": 1.8938853547510641,
+      "rtol": 0.02
+    },
+    "share_uniform": {
+      "kind": "value",
+      "value": 0.2034917331483409,
+      "rtol": 0.02
+    },
+    "rms_equation_min": {
+      "kind": "value",
+      "value": 0.13602667697427603,
+      "rtol": 0.02
+    },
+    "rms_equation_max": {
+      "kind": "value",
+      "value": 0.2625359348079076,
+      "rtol": 0.02
+    },
+    "rms_uniform_min": {
+      "kind": "value",
+      "value": 0.6787304324987941,
+      "rtol": 0.02
+    },
+    "rms_uniform_max": {
+      "kind": "value",
+      "value": 1.0361604950144412,
+      "rtol": 0.02
+    },
+    "rms_formula_min": {
+      "kind": "value",
+      "value": 1.0909189842044749,
+      "rtol": 0.02
+    },
+    "rms_formula_max": {
+      "kind": "value",
+      "value": 1.4083957272775558,
+      "rtol": 0.02
+    },
+    "uniform_ratio_min": {
+      "kind": "value",
+      "value": 0.7599828830942407,
+      "rtol": 0.02
+    },
+    "uniform_ratio_max": {
+      "kind": "value",
+      "value": 0.9893264093776403,
+      "rtol": 0.02
+    },
+    "rms_equation_unmoved_max": {
+      "kind": "value",
+      "value": 0.8176080430360163,
+      "rtol": 0.02
+    },
+    "rms_equation_532_moved": {
+      "kind": "value",
+      "value": 0.6098850633529744,
+      "rtol": 0.02
+    },
+    "fig4_formula_Re6": {
+      "kind": "value",
+      "value": 1.6126642469182455,
+      "rtol": 0.02
+    },
+    "fig4_eq_Re6": {
+      "kind": "value",
+      "value": 0.9466848446971476,
+      "rtol": 0.02
+    },
+    "fig4_formula_Re64": {
+      "kind": "value",
+      "value": 1.2837345724539775,
+      "rtol": 0.02
+    },
+    "fig4_eq_Re64": {
+      "kind": "value",
+      "value": 0.8874497441507742,
+      "rtol": 0.02
+    },
+    "fig4_share_Re185": {
+      "kind": "value",
+      "value": 0.3438396730009187,
+      "rtol": 0.02
+    },
+    "fig4_formula_Re185": {
+      "kind": "value",
+      "value": 0.9734338764810527,
+      "rtol": 0.02
+    },
+    "fig4_eq_Re185": {
+      "kind": "value",
+      "value": 0.6151205568151318,
+      "rtol": 0.02
+    },
+    "fig4_formula_Re185_shifted": {
+      "kind": "value",
+      "value": 1.053907780916539,
+      "rtol": 0.02
+    },
+    "fig4_eq_Re185_shifted": {
+      "kind": "value",
+      "value": 0.8014955648349311,
+      "rtol": 0.02
+    },
+    "fig4_share_Re430": {
+      "kind": "value",
+      "value": 0.24300233088090747,
+      "rtol": 0.02
+    },
+    "fig4_formula_Re430": {
+      "kind": "value",
+      "value": 1.3613802121258674,
+      "rtol": 0.02
+    },
+    "fig4_eq_Re430": {
+      "kind": "value",
+      "value": 1.0467352202401268,
+      "rtol": 0.02
+    },
+    "deklerk_other_drop_min": {
+      "kind": "value",
+      "value": 0.18539359708514724,
+      "rtol": 0.02
+    },
+    "deklerk_other_drop_max": {
+      "kind": "value",
+      "value": 0.2751057901995877,
+      "rtol": 0.02
+    },
+    "bed_markers_ratio_min": {
+      "kind": "value",
+      "value": 1.141505493600057,
+      "rtol": 0.02
+    },
+    "bed_markers_ratio_max": {
+      "kind": "value",
+      "value": 1.3219758218987707,
+      "rtol": 0.02
+    },
+    "bed_markers_moved_min": {
+      "kind": "value",
+      "value": 1.022734702666856,
+      "rtol": 0.02
+    },
+    "bed_markers_moved_max": {
+      "kind": "value",
+      "value": 1.4321294106896296,
+      "rtol": 0.02
+    },
+    "mean_voidage_V": {
+      "kind": "value",
+      "value": 0.4688674456887106,
+      "rtol": 0.02
+    },
+    "mean_voidage_bed": {
+      "kind": "value",
+      "value": 0.4036931723764443,
+      "rtol": 0.02
+    },
+    "gain_ratio_min": {
+      "kind": "value",
+      "value": 1.0462252425527983,
+      "rtol": 0.02
+    },
+    "gain_ratio_max": {
+      "kind": "value",
+      "value": 1.2103303899711348,
+      "rtol": 0.02
+    },
+    "gain_Re4_min": {
+      "kind": "value",
+      "value": 1.276130981299607,
+      "rtol": 0.02
+    },
+    "gain_Re4_max": {
+      "kind": "value",
+      "value": 1.7021962563644935,
+      "rtol": 0.02
+    },
+    "check_values_worst": {
+      "kind": "bound",
+      "value": 0.15034003754132996,
+      "max": 1.0,
+      "basis": "chosen",
+      "note": "threshold set with the planning values known"
+    }
+  },
+  "quoted": {
+    "share_markers_min": [
+      "20 %"
+    ],
+    "share_markers_max": [
+      "25 %"
+    ],
+    "n1_formula_ratio_min": [
+      "1.5"
+    ],
+    "n1_formula_ratio_max": [
+      "1.9"
+    ],
+    "share_uniform": [
+      "20 %"
+    ]
+  },
+  "breaks": {
+    "share_markers_min": [
+      "marker rule without the no-slip point"
+    ],
+    "share_markers_max": [
+      "marker rule without the no-slip point"
+    ],
+    "share_formula_min": [
+      "closed formula: coefficient n 20 % low",
+      "closed formula: coefficient n halved"
+    ],
+    "share_formula_max": [
+      "closed formula: coefficient n 20 % low",
+      "closed formula: coefficient n halved"
+    ],
+    "n1_formula_ratio_min": [
+      "closed formula: coefficient n halved"
+    ],
+    "n1_formula_ratio_max": [
+      "closed formula: coefficient n 20 % low",
+      "closed formula: coefficient n halved"
+    ],
+    "v_ratio_min": [
+      "marker rule without the no-slip point",
+      "V's averaged voidage reaches 1 at the wall (sensitivity)",
+      "inertial constant 2.5 instead of 1.75"
+    ],
+    "v_ratio_max": [
+      "V's averaged voidage reaches 1 at the wall (sensitivity)",
+      "inertial constant 2.5 instead of 1.75"
+    ],
+    "bed_fluid_ratio_min": [
+      "measured voidage replaced by V's averaged one"
+    ],
+    "bed_fluid_ratio_max": [
+      "marker rule without the no-slip point",
+      "measured voidage replaced by V's averaged one"
+    ],
+    "n2_bed_fitted_ratio_min": [
+      "ten times the fitted viscosities"
+    ],
+    "n2_bed_fitted_ratio_max": [
+      "measured voidage replaced by V's averaged one",
+      "viscosity of the fluid instead of the fitted ones",
+      "fitted viscosity 5 instead of 13 at Re_p 532",
+      "inertial constant 2.5 instead of 1.75"
+    ],
+    "deklerk_fluid_ratio_max": [
+      "marker rule without the no-slip point",
+      "inertial constant 2.5 instead of 1.75"
+    ],
+    "deklerk_fitted_ratio_min": [
+      "ten times the fitted viscosities",
+      "viscosity of the fluid instead of the fitted ones"
+    ],
+    "deklerk_fitted_ratio_max": [
+      "marker rule without the no-slip point",
+      "ten times the fitted viscosities",
+      "viscosity of the fluid instead of the fitted ones",
+      "fitted viscosity 5 instead of 13 at Re_p 532",
+      "inertial constant 2.5 instead of 1.75"
+    ],
+    "section_spread": [
+      "marker rule without the no-slip point"
+    ],
+    "formula_offset_min": [
+      "closed formula: coefficient n 20 % low",
+      "marker rule without the no-slip point",
+      "marker offset 0.08 instead of 0.04 (sensitivity)"
+    ],
+    "formula_offset_max": [
+      "closed formula: coefficient n 20 % low",
+      "marker rule without the no-slip point",
+      "marker offset 0.08 instead of 0.04 (sensitivity)"
+    ],
+    "rival_worst": [
+      "marker rule without the no-slip point",
+      "viscosity of the fluid instead of the fitted ones",
+      "exponential with V's decay instead of the steep one (sensitivity)"
+    ],
+    "low_wall_share_ratio": [
+      "viscosity of the fluid instead of the fitted ones",
+      "wall voidage 0.6 instead of 0.8 (sensitivity)"
+    ],
+    "share_uniform": [
+      "uniform flow 30 % too slow",
+      "profile comparison in a tube 4 d_p wide instead of 9.3"
+    ],
+    "rms_equation_min": [
+      "measured voidage replaced by V's averaged one",
+      "ten times the fitted viscosities",
+      "profile comparison in a tube 4 d_p wide instead of 9.3",
+      "inertial constant 2.5 instead of 1.75"
+    ],
+    "rms_equation_max": [
+      "measured voidage replaced by V's averaged one",
+      "ten times the fitted viscosities",
+      "profile comparison in a tube 4 d_p wide instead of 9.3",
+      "inertial constant 2.5 instead of 1.75"
+    ],
+    "rms_uniform_min": [
+      "uniform flow 30 % too slow"
+    ],
+    "rms_uniform_max": [
+      "uniform flow 30 % too slow"
+    ],
+    "rms_formula_min": [
+      "closed formula: coefficient n 20 % low",
+      "closed formula: coefficient n halved",
+      "profile comparison in a tube 4 d_p wide instead of 9.3",
+      "marker offset 0.08 instead of 0.04 (sensitivity)"
+    ],
+    "rms_formula_max": [
+      "closed formula: coefficient n 20 % low",
+      "closed formula: coefficient n halved",
+      "profile comparison in a tube 4 d_p wide instead of 9.3"
+    ],
+    "uniform_ratio_min": [
+      "uniform flow 30 % too slow",
+      "profile comparison in a tube 4 d_p wide instead of 9.3"
+    ],
+    "uniform_ratio_max": [
+      "uniform flow 30 % too slow",
+      "profile comparison in a tube 4 d_p wide instead of 9.3"
+    ],
+    "rms_equation_unmoved_max": [
+      "measured voidage replaced by V's averaged one",
+      "ten times the fitted viscosities"
+    ],
+    "rms_equation_532_moved": [
+      "measured voidage replaced by V's averaged one",
+      "ten times the fitted viscosities",
+      "inertial constant 2.5 instead of 1.75"
+    ],
+    "fig4_formula_Re6": [
+      "closed formula: coefficient n 20 % low",
+      "closed formula: coefficient n halved",
+      "marker rule without the no-slip point"
+    ],
+    "fig4_eq_Re6": [
+      "ten times the fitted viscosities of Fig. 4",
+      "Fig. 2b replaced by V's averaged voidage"
+    ],
+    "fig4_formula_Re64": [
+      "closed formula: coefficient n 20 % low",
+      "closed formula: coefficient n halved",
+      "marker rule without the no-slip point"
+    ],
+    "fig4_eq_Re64": [
+      "ten times the fitted viscosities of Fig. 4",
+      "Fig. 2b replaced by V's averaged voidage"
+    ],
+    "fig4_share_Re185": [
+      "marker rule without the no-slip point"
+    ],
+    "fig4_formula_Re185": [
+      "closed formula: coefficient n 20 % low",
+      "closed formula: coefficient n halved",
+      "marker rule without the no-slip point"
+    ],
+    "fig4_eq_Re185": [
+      "marker rule without the no-slip point",
+      "ten times the fitted viscosities of Fig. 4",
+      "Fig. 2b replaced by V's averaged voidage"
+    ],
+    "fig4_formula_Re185_shifted": [
+      "closed formula: coefficient n 20 % low",
+      "closed formula: coefficient n halved",
+      "marker rule without the no-slip point",
+      "axis offset of Fig. 4c 0.16 instead of 0.08 (sensitivity)"
+    ],
+    "fig4_eq_Re185_shifted": [
+      "ten times the fitted viscosities of Fig. 4",
+      "Fig. 2b replaced by V's averaged voidage",
+      "axis offset of Fig. 4c 0.16 instead of 0.08 (sensitivity)"
+    ],
+    "fig4_share_Re430": [
+      "marker rule without the no-slip point"
+    ],
+    "fig4_formula_Re430": [
+      "closed formula: coefficient n 20 % low",
+      "closed formula: coefficient n halved",
+      "marker rule without the no-slip point"
+    ],
+    "fig4_eq_Re430": [
+      "ten times the fitted viscosities of Fig. 4",
+      "Fig. 2b replaced by V's averaged voidage"
+    ],
+    "deklerk_other_drop_min": [
+      "ten times the fitted viscosities",
+      "eps_b of de Klerk 0.45 instead of 0.40 (sensitivity)"
+    ],
+    "deklerk_other_drop_max": [
+      "ten times the fitted viscosities",
+      "eps_b of de Klerk 0.45 instead of 0.40 (sensitivity)"
+    ],
+    "bed_markers_ratio_min": [
+      "ten times the fitted viscosities",
+      "markers-only table replaced by the markers and line"
+    ],
+    "bed_markers_ratio_max": [
+      "ten times the fitted viscosities",
+      "markers-only table replaced by the markers and line"
+    ],
+    "bed_markers_moved_min": [
+      "ten times the fitted viscosities",
+      "markers-only table replaced by the markers and line"
+    ],
+    "bed_markers_moved_max": [
+      "ten times the fitted viscosities",
+      "markers-only table replaced by the markers and line"
+    ],
+    "mean_voidage_V": [
+      "voidage curves exchanged",
+      "V's averaged voidage reaches 1 at the wall (sensitivity)"
+    ],
+    "mean_voidage_bed": [
+      "measured voidage replaced by V's averaged one",
+      "voidage curves exchanged"
+    ],
+    "gain_ratio_min": [
+      "closed formula: coefficient n 20 % low",
+      "closed formula: coefficient n halved",
+      "Eq. 8 with b of the deformed spheres, 2.0e-3 (sensitivity)"
+    ],
+    "gain_ratio_max": [
+      "closed formula: coefficient n 20 % low",
+      "closed formula: coefficient n halved",
+      "Eq. 8 with b of the deformed spheres, 2.0e-3 (sensitivity)"
+    ],
+    "gain_Re4_min": [
+      "closed formula: coefficient n 20 % low",
+      "closed formula: coefficient n halved"
+    ],
+    "gain_Re4_max": [
+      "closed formula: coefficient n 20 % low",
+      "closed formula: coefficient n halved"
+    ],
+    "fig7c_ratio_min": [
+      "measured voidage replaced by V's averaged one",
+      "inertial constant 2.5 instead of 1.75"
+    ],
+    "fig7c_ratio_max": [
+      "measured voidage replaced by V's averaged one",
+      "inertial constant 2.5 instead of 1.75"
+    ],
+    "reading_uniform_min": [
+      "uniform flow 30 % too slow",
+      "marker offset 0.08 instead of 0.04 (sensitivity)"
+    ],
+    "reading_uniform_max": [
+      "uniform flow 30 % too slow",
+      "marker offset 0.08 instead of 0.04 (sensitivity)"
+    ],
+    "reading_V_min": [
+      "V's averaged voidage reaches 1 at the wall (sensitivity)",
+      "marker offset 0.08 instead of 0.04 (sensitivity)"
+    ],
+    "reading_V_max": [
+      "V's averaged voidage reaches 1 at the wall (sensitivity)",
+      "marker offset 0.08 instead of 0.04 (sensitivity)"
+    ],
+    "reading_bed_min": [
+      "marker offset 0.08 instead of 0.04 (sensitivity)",
+      "reading error of the voidage 0.06 instead of 0.03 (sensitivity)"
+    ],
+    "reading_bed_max": [
+      "measured voidage replaced by V's averaged one",
+      "marker offset 0.08 instead of 0.04 (sensitivity)",
+      "reading error of the voidage 0.06 instead of 0.03 (sensitivity)"
+    ],
+    "reading_bed_fit_min": [
+      "ten times the fitted viscosities",
+      "viscosity of the fluid instead of the fitted ones",
+      "marker offset 0.08 instead of 0.04 (sensitivity)",
+      "reading error of the voidage 0.06 instead of 0.03 (sensitivity)"
+    ],
+    "reading_bed_fit_max": [
+      "measured voidage replaced by V's averaged one",
+      "ten times the fitted viscosities",
+      "viscosity of the fluid instead of the fitted ones",
+      "marker offset 0.08 instead of 0.04 (sensitivity)"
+    ],
+    "reading_K_min": [
+      "marker offset 0.08 instead of 0.04 (sensitivity)"
+    ],
+    "reading_K_max": [
+      "marker offset 0.08 instead of 0.04 (sensitivity)"
+    ],
+    "reading_K_fit_min": [
+      "ten times the fitted viscosities",
+      "viscosity of the fluid instead of the fitted ones",
+      "marker offset 0.08 instead of 0.04 (sensitivity)"
+    ],
+    "reading_K_fit_max": [
+      "ten times the fitted viscosities",
+      "viscosity of the fluid instead of the fitted ones",
+      "marker offset 0.08 instead of 0.04 (sensitivity)"
+    ],
+    "n3_needed_V_min": [
+      "voidage curves exchanged",
+      "needed viscosities in a tube 4 d_p wide instead of 9.3"
+    ],
+    "needed_V_max": [
+      "voidage curves exchanged",
+      "V's averaged voidage reaches 1 at the wall (sensitivity)",
+      "needed viscosities in a tube 4 d_p wide instead of 9.3"
+    ],
+    "n3_needed_bed_max": [
+      "voidage curves exchanged"
+    ],
+    "needed_V_peak_min": [
+      "voidage curves exchanged",
+      "V's averaged voidage reaches 1 at the wall (sensitivity)",
+      "needed viscosities in a tube 4 d_p wide instead of 9.3"
+    ],
+    "needed_V_peak_max": [
+      "voidage curves exchanged",
+      "V's averaged voidage reaches 1 at the wall (sensitivity)",
+      "needed viscosities in a tube 4 d_p wide instead of 9.3"
+    ],
+    "fitted_C_min": [
+      "C fitted with decay 3 instead of 2 (sensitivity)"
+    ],
+    "fitted_C_max": [
+      "C fitted with decay 3 instead of 2 (sensitivity)"
+    ],
+    "wall1_z_fig8_Re1": [
+      "wall voidage 0.9 instead of 1 for C (sensitivity)"
+    ],
+    "wall1_z_fig8_Re10": [
+      "wall voidage 0.9 instead of 1 for C (sensitivity)",
+      "inertial constant 2.5 instead of 1.75"
+    ],
+    "wall1_z_fig8_Re100": [
+      "wall voidage 0.9 instead of 1 for C (sensitivity)",
+      "inertial constant 2.5 instead of 1.75"
+    ],
+    "wall1_z_fig16_Re100": [
+      "wall voidage 0.9 instead of 1 for C (sensitivity)",
+      "inertial constant 2.5 instead of 1.75"
+    ],
+    "n4_drawn_gap": [
+      "distances of Fig. 8 divided by 9 mm instead of 8 mm"
+    ],
+    "n4_solved_max": [
+      "V's averaged voidage reaches 1 at the wall (sensitivity)"
+    ],
+    "solved_z_min": [
+      "V's averaged voidage reaches 1 at the wall (sensitivity)",
+      "inertial constant 2.5 instead of 1.75"
+    ],
+    "check_values_worst": [
+      "inertial constant 1.76 instead of 1.75"
+    ],
+    "n5_order_min": [
+      "voidage read at the cell face"
+    ],
+    "n5_order_max": [
+      "ladder refined by 2.3 per level but taken as 2"
+    ],
+    "n5_empty_tube_gap": [
+      "slab instead of a tube (nu 0)"
+    ],
+    "n5_bessel_gap": [
+      "slab instead of a tube (nu 0)"
+    ],
+    "jacobian_gap": [
+      "Jacobian of the quadratic drag without its factor 2"
+    ],
+    "force_balance": [
+      "force balance: drag with 1.76, solution with 1.75"
+    ]
+  },
+  "rows": {
+    "defined": 32,
+    "recorded": 32
+  }
+}

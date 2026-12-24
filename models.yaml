@@ -5351,6 +5351,29 @@ models:
       o-xylene 1-D/2-D comparison is owned by C2.10 and is reconciled, not re-run.
     related: [D1.1, D1.4, D2.2, C2.10, A2.6, A3.12]
 
+  - id: D1.8
+    slug: vortmeyer-schuster-wall-flow
+    title: "Flow near the wall of a packed tube: closed velocity formula, Brinkman equation and measured voidage (Vortmeyer and Schuster 1983)"
+    description: >
+      The extended Brinkman equation for the radial velocity profile in a packed tube, with the pressure gradient as an
+      unknown, compared with the closed formula of Vortmeyer and Schuster and with the profiles that Giese et al. (1998)
+      measured inside a bed of spheres 9.3 particle diameters wide: how much of the flow passes within half a particle
+      diameter of the wall, and how close each profile lies to the measured one, by voidage curve and viscosity.
+    section: D
+    status: planned
+    tier: T1
+    priority: P1
+    structures: [S3, S10]
+    phases: [gas-solid, liquid-solid]
+    pymrm_api: [construct_grad, construct_div, newton, checks.find_roots, checks.observed_orders]
+    reference:
+      authors: ["Vortmeyer, D.", "Schuster, J."]
+      year: 1983
+      container: "Chemical Engineering Science 38(10), 1691-1699"
+      doi: 10.1016/0009-2509(83)85026-X
+    data: {tier: 4, method: digitised}
+    related: [A1.1, A3.14, D1.1, D1.5]
+
   - id: D2.1
     slug: barkelew-runaway-diagram
     title: "Barkelew's runaway diagram"

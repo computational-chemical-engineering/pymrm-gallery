@@ -1,0 +1,51 @@
+dataset_id: vs1983-velocity-peaks
+title: 'Figs. 8 and 16: peak and centre of the drawn velocity curves'
+status: complete
+provenance_tier:
+  tier: 4
+  note: DIGITISED figure reads, not data tables.
+source:
+  authors:
+  - Vortmeyer, D.
+  - Schuster, J.
+  year: 1983
+  title: Evaluation of steady flow profiles in rectangular and circular packed beds by a variational method
+  container: Chemical Engineering Science 38(10), 1691-1699
+  doi: 10.1016/0009-2509(83)85026-X
+  access: Publisher PDF held outside the repository, lawful access. No PDF and no page image is stored in this repository.
+  licence: all rights reserved (facts extracted; no figure or page image is reproduced)
+acquisition:
+  method: digitised
+  resolution: 300 ppi; read on a 3x enlargement
+  figure: Fig. 8 (D/d_p 5) journal page 1694; Fig. 16 (full line, D/d_p 10) journal page 1697
+  tool: poppler pdftoppm (300 ppi) + the planner's script digitise_d18.py, kept in the build notes (d18_data/),
+    not in the repository
+  procedure: Marker centres or line centres read by eye on enlarged page images, before any model value for them
+    was fitted. Axes from the printed ticks.
+  operator: planner (Claude Opus 5.6, assisted); sidecar brought to the repository schema by the builder
+  date: '2026-12-24'
+  estimated_error: +-0.02 in distance, +-0.03 in velocity
+  completeness: three curves of Fig. 8, one of Fig. 16
+conditions: CALCULATED by the authors.
+columns:
+- name: figure
+  unit: '-'
+  description: figure number
+- name: Re_p
+  unit: '-'
+  description: particle Reynolds number
+- name: D_over_dp
+  unit: '-'
+  description: tube to particle diameter ratio
+- name: dp_mm
+  unit: mm
+  description: particle diameter
+- name: peak_distance_over_dp
+  unit: '-'
+  description: distance of the maximum from the wall
+- name: peak_w_over_wbar
+  unit: '-'
+  description: maximum
+- name: centre_w_over_wbar
+  unit: '-'
+  description: centre value

@@ -1,0 +1,25 @@
+# D1.8: Flow near the wall of a packed tube: closed velocity formula, Brinkman equation and measured voidage (Vortmeyer and Schuster 1983)
+
+Vortmeyer and Schuster (1983) computed velocity profiles in packed tubes from the Brinkman equation with the Ergun drag law and a smooth averaged voidage, and condensed them into a closed formula. Giese et al. (1998) measured profiles and voidage inside such beds. The page compares the formula and the equation with these measurements by the share of the flow within half a particle diameter of the wall, and by the rms difference of the velocity profile.
+
+- **Structures:** `S3` (boundary-value problem over the radius), `S10` (the pressure gradient as an unknown fixed by the mean velocity)
+- **Reference:** D. Vortmeyer and J. Schuster, Chem. Eng. Sci. 38(10), 1691-1699 (1983), doi `10.1016/0009-2509(83)85026-X` (journal page = PDF page + 1690)
+- **Other sources read:** M. Giese, K. Rottschäfer and D. Vortmeyer, AIChE J. 44(2), 484-490 (1998), doi `10.1002/aic.690440225`; A. de Klerk, AIChE J. 49(8), 2022-2029 (2003), doi `10.1002/aic.690490812`
+- **Data:** DIGITISED (tier 4): voidage, velocities and calculated peaks of Giese et al. (Figs. 2a, 2b, 3, 4, 7c), drawn velocity peaks and voidage curves of Vortmeyer and Schuster (Figs. 5, 6, 8, 16, 17); independent check values. Each file has a provenance sidecar.
+- **Status:** planned in `models.yaml` (set to published at publication)
+- **Runtime:** see `meta.yaml` `runtime_seconds`
+
+## Finding
+
+**Near the wall of a packed tube the packing is loose, and the gas or liquid runs faster there. For spheres in a tube `9.3` sphere diameters wide, the closed velocity formula of Vortmeyer and Schuster (1983) sends 1.5 <!-- claim: n1_formula_ratio_min --> to 1.9 <!-- claim: n1_formula_ratio_max --> times as much flow through the outer half sphere diameter as Giese et al. (1998) measured inside the bed (20 % <!-- claim: share_markers_min --> to 25 % <!-- claim: share_markers_max --> of the total, integrated here from their figure). Uniform flow gives 0.76 <!-- claim: uniform_ratio_min --> to 0.99 <!-- claim: uniform_ratio_max --> times the measured share, because the fast stream at the wall and the slow ring behind it largely cancel. Giese et al. found that the equation behind the formula describes their profiles, stream and ring, when it is solved with the measured voidage and a viscosity raised to fit them. So do not take the wall flow of such a bed from the closed formula: solve the equation, with a voidage measured in your own bed and the viscosity that Giese et al. fitted for spheres.**
+
+The share judges the formula, the profile the equation. The rms difference of the velocity (over its mean) from the markers within half a diameter, each run moved by at most `0.04` diameters, is 0.14 <!-- claim: rms_equation_min --> to 0.26 <!-- claim: rms_equation_max --> for the equation, 0.68 <!-- claim: rms_uniform_min --> to 1.04 <!-- claim: rms_uniform_max --> for uniform flow and 1.09 <!-- claim: rms_formula_min --> to 1.41 <!-- claim: rms_formula_max --> for the formula.
+
+- **What makes the difference** (ratios to the measured share, Reynolds numbers `4` to `532`). Viscosity of the fluid: 1.49 <!-- claim: v_ratio_min --> to 1.99 <!-- claim: v_ratio_max --> with the averaged voidage of Vortmeyer and Schuster, 1.13 <!-- claim: bed_fluid_ratio_min --> to 1.52 <!-- claim: bed_fluid_ratio_max --> with the measured one. Fitted viscosities: 0.97 <!-- claim: n2_bed_fitted_ratio_min --> to 1.22 <!-- claim: n2_bed_fitted_ratio_max --> with the measured voidage, 1.21 <!-- claim: deklerk_fitted_ratio_min --> to 1.39 <!-- claim: deklerk_fitted_ratio_max --> with de Klerk's.
+- **Limits.** The viscosities were fitted to these profiles. With the reading errors the formula gives 1.36 <!-- claim: formula_offset_min --> to 2.31 <!-- claim: formula_offset_max --> and the equation 0.79 <!-- claim: reading_bed_fit_min --> to 1.66 <!-- claim: reading_bed_fit_max --> times the measured share. With deformed spheres in the same tube uniform flow is not close: the share is 24 % <!-- claim: fig4_share_Re430 --> to 34 % <!-- claim: fig4_share_Re185 -->, against its 20 % <!-- claim: share_uniform -->; the formula gives 0.97 <!-- claim: fig4_formula_Re185 --> to 1.6 <!-- claim: fig4_formula_Re6 --> times that share.
+- **The maximum** is at a quarter of a diameter in the paper (p. 1694). Solved here for Reynolds numbers `1` to `100` it lies at 0.19 <!-- claim: n4_solved_max --> to 0.10 <!-- claim: solved_z_min --> diameters with the chosen voidage constant, 0.24 <!-- claim: wall1_z_fig8_Re1 --> to 0.12 <!-- claim: wall1_z_fig16_Re100 --> with a voidage of `1` at the wall.
+- **Misprints.** Vortmeyer and Schuster, Eqs. 4, 18b and 23; Giese et al., caption of Fig. 7 (panels a, c).
+
+## Files
+
+`index.py` (the notebook source, paired with `index.ipynb`), `model.py` (voidage curves, closed formula, `WallFlow` solved by `pymrm.newton`, the marker rule, the limits), `test_model.py`, `data/` (eight digitised sets and the check values, each with a provenance sidecar).
