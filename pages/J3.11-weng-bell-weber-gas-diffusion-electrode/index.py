@@ -17,7 +17,7 @@
 # %% [markdown]
 # ---
 # title: "Weng, Bell and Weber (2018): loss of CO2 to hydroxide, or local pH, in planar and gas-diffusion electrodes for CO2 reduction"
-# description: "The one-dimensional model of Weng, Bell and Weber for CO2 reduction to CO on silver, rebuilt for a flooded and a wetted catalyst layer and for a planar electrode, with switches that test which term makes the maximum of the planar CO current and which one the reversal of the half-loading curve."
+# description: "The one-dimensional model of Weng, Bell and Weber for CO2 reduction to CO on silver, rebuilt with six departures from the printed text that follow the paper's figures, for a flooded and a wetted catalyst layer and for a planar electrode, with switches that test which term makes the maximum of the planar CO current and which one the reversal of the half-loading curve."
 # categories: [sec:J, struct:S3, struct:S10, struct:S7, tier:T3, data:tier6]
 # date: 2026-12-23
 # ---
@@ -26,22 +26,36 @@
 #
 # **Catalog ID:** `J3.11` · **Structures:** `S3`, `S10`, `S7` · **Tier:** T3
 #
-# **Weng, Bell and Weber simulate electrodes that reduce CO2 to CO on silver and trace two features of the CO current
-# to one loss: CO2 reacts with the hydroxide that the electrode makes. In the rebuilt model this holds for the maximum
-# of the CO current at a planar electrode, which is gone without that reaction. It does not hold for a feature of their
-# gas-diffusion electrodes: halving the catalyst loading costs a smaller and smaller share of the CO current as the
-# potential becomes more negative, until near -1 V that share grows again. In a catalyst layer with gas in its pores it
-# grows by 25 percentage points, by 24 without that reaction, and not at all when the electrode reactions do not feel
-# the rise of the pH. That a higher pH slows the CO reaction, 2.75 times per pH unit at a fixed potential against
-# the standard hydrogen electrode, is an assumption of the model, and nothing here tests it for a real electrode.**
+# Weng, Bell and Weber simulate electrodes that reduce CO2 to CO on silver and trace two features of the CO current to
+# one loss: CO2 reacts with the hydroxide that the electrode makes. **In a model rebuilt from their paper and adjusted
+# to follow its figures, that loss makes the maximum of the CO current at a planar electrode, but not the turn that they
+# find when the catalyst loading of a gas-diffusion electrode is halved: that turn needs the effect of the rising pH on
+# the speed of the electrode reactions.** With half the loading, that is half the silver, the electrode loses a share of its CO
+# current; this share shrinks as the potential becomes more negative, until near -1 V it grows again, which is the
+# turn. In a catalyst layer with gas in its pores it grows by 25 percentage points, by 24 without the reaction of CO2 with hydroxide, and not at all when the electrode
+# reactions do not feel the rise of the pH. That a higher pH slows the CO reaction, 2.75 times per pH unit at a fixed
+# potential against the standard hydrogen electrode, is an assumption of the model, and nothing here tests it for a real
+# electrode.
 #
-# The -1 V is against the reversible hydrogen electrode (RHE), as on the paper's axis. In a catalyst layer whose pores
-# are full of liquid the same three numbers are 3.1, 6.7 and 0 percentage points; there the loss first turns into a small
-# gain and then returns. The paper is right that the rise of
-# the pH makes the turn (p. 16982); the page adds through which term it does so. The turn comes where the total current,
-# 210 mA/cm2 (pores full of liquid) or 203 mA/cm2 (gas in the pores), approaches the 236 mA/cm2 whose hydroxide the
-# bicarbonate from the electrolyte can bind (with the electrolyte-side coefficient FITTED to the figures; 8.3 mA/cm2 with
-# Eq. 34 of the paper). The bicarbonate concentration in the layer is then about 5 % of its bulk value, on average.
+# The -1 V is against the reversible hydrogen electrode (RHE), as on the paper's axis. In the adjusted model six
+# terms or values depart from the printed text; they were chosen or fitted with the figures in view. For the planar
+# electrode, where the article does not say which electrolyte and layer thickness its curve uses, the electrolyte is
+# also chosen and the thickness fitted to Fig. 4. With the six set back to the printed text, the turn in the layer with
+# gas in its pores is 10.3 percentage points deep, 27.0 without the reaction and 0 when the electrode reactions do not
+# feel the rise of the pH, and it starts near -0.7 V and not near -1 V.
+#
+# In a catalyst layer whose pores are full of liquid the three numbers of the adjusted model are 3.1, 6.7 and 0. There
+# the loss first turns into a small gain, returns near -1.1 V, and beyond about -1.2 V half the loading gives more CO
+# current again: 9 % more at -1.7 V in Fig. 9 of the paper, 12 % in the model. The paper gives the poor use of the
+# catalyst in such a layer as the reason (p. 16982); the page does not test that. In the layer with gas in its pores the
+# loss shrinks again beyond about -1.2 V, to 8 % at -1.7 V in Fig. 9 and 7 % in the model.
+#
+# The paper is right that the rise of the pH makes the turn (p. 16982); the page adds through which term it does so. The
+# turn comes where the total current, 210 mA/cm2 (pores full of liquid) or 203 mA/cm2 (gas in the pores), approaches the
+# 236 mA/cm2 whose hydroxide the bicarbonate from the electrolyte can bind (with the electrolyte-side coefficient FITTED
+# to the figures; 8.3 mA/cm2 with Eq. 34 of the paper). The bicarbonate concentration in the layer is then about 5 % of
+# its bulk value, on average. In the model the turn follows that supply also when the electrolyte is 0.25 or 1.0 M KHCO3
+# and not the 0.5 M of the paper, a change that played no part in the adjustment.
 #
 # **How to read this.** Fig. 9 of the paper shows the change of the CO current when the catalyst loading is halved. *Flooded*
 # means that liquid fills all pores of the catalyst layer; *wetted* means that a 10 nm liquid film covers the pore walls and gas
@@ -160,7 +174,7 @@ def pair(a, b, fmt):
 # same film stands at the boundary with the diffusion medium. **Electrolyte side (Eqs. 34, 35):** $N_j = k_{MT,j}(c_j^b-c_j)$ at $x=0$.
 #
 # The page leaves out the catalyst layer with a saturation curve (Figs. 7, 8 and the grey line of Fig. 4), because the article
-# does not print that curve. The electronic supplement was not available. Fig. 8, the change of the CO current with the
+# does not print that curve. The electronic supplement was not read; items that the article does not print may be in it. Fig. 8, the change of the CO current with the
 # wettability, also reverses near -1 V; that reversal is not tested here.
 
 # %% [markdown]
@@ -213,7 +227,7 @@ say("""Both shifts between SHE and the axes are close to $2.303RT/F$ times a bul
 # ## The data
 #
 # The article has no table of results. Its Figs. 4 to 6 and 9 to 11 were digitised from the 300 ppi images. **They are the authors' simulated curves, not measurements**, except
-# the five measured points of a gas-diffusion electrode in Fig. 4a, which are drawn below without a verdict. Left out: the measured points of a planar electrode in Fig. 4 (Hatsukade et al.), and Figs. S2 and S3 of the supplement, which was not available. Each file has a provenance sidecar. The check values come from an
+# the five measured points of a gas-diffusion electrode in Fig. 4a, which are drawn below without a verdict. Left out: the measured points of a planar electrode in Fig. 4 (Hatsukade et al.), and Figs. S2 and S3 of the supplement, which was not read. Each file has a provenance sidecar. The check values come from an
 # independent script (collocation with an adaptive mesh), not from the page.
 
 # %%
@@ -304,6 +318,17 @@ _start, _j = printed_start({})
 put("printed_start", _start)
 PRINTED_OFF_START, _j_off = printed_start(SW["reaction_off"])
 PRINTED_J = _j + _j_off
+DEEP = {(l, src): (M.drawn_fig9(DATA, l) if src == "drawn" else RUNS.half_loading(l, BASE)) for l in LAYERS for src in ("drawn", "deep")}
+
+
+def deep_end(e):
+    """Fig. 9 at the potential ``e``: gain of the flooded and loss of the wetted layer (%), as drawn and in the model."""
+    i = E9.index(e)
+    return {f"{src}_{n}": float(s * DEEP[l, src][i]) for src in ("drawn", "deep") for n, l, s in (("gain_f", "flooded", 1), ("loss_w", "wetted", -1))}
+
+
+V.update(deep_end(-2.2))
+GAIN_FROM = next(e for i, e in enumerate(E9) if all(y > 0 for y in DEEP["flooded", "deep"][i:]))
 put("depth_drawn", [M.fall(M.drawn_fig9(DATA, layer))[0] for layer in LAYERS])
 
 fig, axs = plt.subplots(1, 2, figsize=(11.5, 4.3), sharex=True)
@@ -383,6 +408,9 @@ the turn of the model with all terms, and also from there to -2.2 V (largest fal
 at the potentials of the figure and <<depth_fine_half_f:.2f>> / <<depth_fine_half_w:.1f>> when read every 0.01 V. With the pH held for CO only, <<depth_co_all_f:.1f>> / <<depth_co_all_w:.0f>> points are left down to SHE -2.2 V; held for hydrogen only, <<depth_h2_all_f:.0f>> / <<depth_h2_all_w:.0f>>.
 So in the wetted layer the term in the CO reaction makes the turn, and the CO reaction carries the effect there; in the flooded layer holding either one leaves less than 1 point.
 
+**Beyond the turn** the curves rise again. In the flooded layer half the loading gives more CO current at every computed potential from SHE <<gain_from:.2f>> V (axis <<gain_axis:.1f>> V) on, up to <<deep_gain_f:.1f>> % more at -2.2 V (<<drawn_gain_f:.1f>> % in Fig. 9).
+The paper says so for potentials below -1.2 V vs. RHE and gives the "poor catalyst utilization in flooded GDEs" as the reason (p. 16982). That reason is not tested here. In the wetted layer half the loading costs CO current at every potential of the figure, at SHE -2.2 V still <<deep_loss_w:.1f>> % (<<drawn_loss_w:.1f>> % in Fig. 9).
+
 Without the reaction the flooded turn is deeper. The reaction removes hydroxide and so softens the rise of the pH, first at full loading and at a slightly more negative potential at half loading: in the flooded layer, switching it off
 lowers the CO current at SHE -1.55 V by <<cost_full_155:.1f>> % at full and <<cost_half_155:.1f>> % at half loading, and at -1.65 V by <<cost_full_165:.1f>> % and <<cost_half_165:.1f>> %. So the reaction lowers the top of the curve and raises its bottom, and the turn is shallower with it.
 
@@ -400,7 +428,7 @@ the curve is the same one moved by <<sh_f:.2f>> / <<sh_w:.2f>> V, again without 
 
 The size of the pH term is a kinetic assumption. With a constant exchange current density, Eqs. 27 and 29 divide the CO current by <<per_ph:.2f>> for each pH unit at a fixed potential against SHE.
 Whether silver behaves like that is not tested here. The paper takes the first electron transfer to CO2 as the rate-limiting step (p. 16976). That step contains neither a proton nor hydroxide, so by itself it gives no
-dependence on pH at a fixed potential against SHE; the factor comes from Eq. 29 with an exchange current density that does not change with pH.""", lo_f=100 * (1 - V["ratio_off_f"]), lo_w=100 * (1 - V["ratio_off_w"]),
+dependence on pH at a fixed potential against SHE; the factor comes from Eq. 29 with an exchange current density that does not change with pH.""", lo_f=100 * (1 - V["ratio_off_f"]), lo_w=100 * (1 - V["ratio_off_w"]), gain_from=GAIN_FROM, gain_axis=GAIN_FROM + M.AXIS,
     ps_off_f=PRINTED_OFF_START[0], ps_off_w=PRINTED_OFF_START[1], axis_f=V["printed_start_f"] + M.AXIS, pj_max=10 * np.ceil(max(PRINTED_J) / 10),
     fix_f=PH_FIX["flooded"], fix_w=PH_FIX["wetted"], sh_f=_rt * (PH_FIX["flooded"] - M.bulk(500.0)[0]), sh_w=_rt * (PH_FIX["wetted"] - M.bulk(500.0)[0]), **V)
 
@@ -451,6 +479,11 @@ put("hco3_0", [share_left(l, "hco3_0") for l in LAYERS])
 K34 = M.k_eq34(PRINTED)
 SUPPLY_34 = 0.1 * M.F * K34[1] * M.bulk(500.0)[1][1]          # Eq. 34, the coefficient of bicarbonate
 TURN_34 = {l: RUNS.turn(l, replace(BASE, k_one=0.0), K34[1]) for l in LAYERS}
+SALT = {0.25: "c025", 1.0: "c100"}                             # M KHCO3 in place of 0.5 M, all else as in the baseline
+TURN_C = {(l, c): RUNS.turn(l, BASE, c_salt=1000 * c) for l in LAYERS for c in SALT}
+SUPPLY_C = {c: 0.1 * M.F * BASE.k_one * M.bulk(1000 * c)[1][1] for c in SALT}
+for c, n in SALT.items():
+    put(f"turn_{n}", [TURN_C[l, c][2] for l in LAYERS])
 TURN_OFF = {l: RUNS.turn(l, replace(BASE, reaction=0.0)) for l in LAYERS}
 for x, n in ((0.5, "half"), (1.0, "one"), (2.0, "two")):
     put(f"turn_{n}", [TURN[l, x][2] for l in LAYERS])
@@ -466,12 +499,19 @@ plt.show()
 table(["electrolyte-side coefficient", "supply F k c(HCO3), mA/cm2", "total current at the turn (flooded / wetted)", "over the supply (flooded / wetted)"],
       [[f"{x:g} times", f"{x * V['supply']:.0f}", pair(TURN["flooded", x][1], TURN["wetted", x][1], ".0f"), pair(TURN["flooded", x][2], TURN["wetted", x][2], ".2f")] for x in (0.5, 1.0, 2.0)]
       + [["Eq. 34, each species its own", f"{SUPPLY_34:.1f}", pair(TURN_34["flooded"][1], TURN_34["wetted"][1], ".1f"), pair(TURN_34["flooded"][2], TURN_34["wetted"][2], ".2f")]])
+table(["KHCO3 in the electrolyte", "supply F k c(HCO3), mA/cm2", "potential of the turn, V vs SHE", "total current at the turn (flooded / wetted)", "over the supply (flooded / wetted)"],
+      [[f"{c:g} M", f"{s:.0f}"] + [pair(t["flooded"][i], t["wetted"][i], fmt) for i, fmt in ((0, ".2f"), (1, ".0f"), (2, ".2f"))] for c, s, t in (
+          (0.25, SUPPLY_C[0.25], {l: TURN_C[l, 0.25] for l in LAYERS}), (0.5, V["supply"], {l: TURN[l, 1.0] for l in LAYERS}), (1.0, SUPPLY_C[1.0], {l: TURN_C[l, 1.0] for l in LAYERS}))])
 assert round(SUPPLY_34, 1) == 8.3, "the text below the opening prints this supply"
 PH_PAIR = {(l, e, x): RUNS.gde(l, replace(BASE, load=BASE.load * x), E9)[e]["pHL"] for l in LAYERS for e in (-1.45, -1.7) for x in (1.0, 0.5)}
 say("""Each electron makes one hydroxide ion, and bicarbonate takes it up by turning into carbonate. The electrolyte can deliver bicarbonate at a rate that corresponds to <<supply:.0f>> mA/cm2.
 The curve turns (maximum of the cubic spline through the computed points) at a total current, at full loading, of <<j_turn_f:.0f>> / <<j_turn_w:.0f>> mA/cm2, close to that supply, and there the pH climbs steeply.
 At that potential bicarbonate is at <<hco3_0_f:.0f>> / <<hco3_0_w:.0f>> % of its bulk value at the electrolyte side and at <<hco3_av_f:.0f>> / <<hco3_av_w:.0f>> % on average in the layer.
 When the coefficient is halved or doubled, the turn moves with the supply, though not in proportion, and with Eq. 34, at a supply of <<supply34:.1f>> mA/cm2, the curve turns close to the supply again. With the reaction off, and all else as above, it turns at <<off_r_f:.2f>> / <<off_r_w:.2f>> times the supply.
+
+**Another electrolyte.** The coefficient was fitted to the figures; the concentration of the bicarbonate was not. With 0.25 and 1.0 M KHCO3 in place of 0.5 M, and nothing else changed, the curve turns at <<turn_c025_f:.2f>> / <<turn_c025_w:.2f>>
+and <<turn_c100_f:.2f>> / <<turn_c100_w:.2f>> times the supply of that electrolyte. So in the model the current at the turn follows the bicarbonate supply nearly in proportion. In the flooded layer the ratio to the supply falls slowly, as it does when the coefficient is raised. This is not compared with a measurement.
+
 With the buffer off ($k_2=k_4=0$) the pH rises from the start, there is no steep climb, and there is no turn (<<depth_buffer_f:.0f>> / <<depth_buffer_w:.0f>> points). So in this model the turn needs both the pH term and the buffer.
 
 **Why the loading matters.** At one potential the electrode with full loading passes at least as much current as the half-loaded one and comes near the supply first. At SHE -1.45 V the pH at the gas side is <<a_f:.2f>> with full and <<b_f:.2f>> with half loading
@@ -872,6 +912,7 @@ both("depth_fix", "bound", max=1.0, basis=CH, note="points: another held pH, an 
 for name in ("depth_fine_base", "depth_fine_off", "depth_fine_half"):
     both(name, "value", rtol=1e-3)
 both("printed_start", "value", rtol=1e-3)
+both("printed_start_rhe", "value", rtol=1e-3)
 both("hco3_av", "value", rtol=5e-3)
 both("ratio_off", "bound", max=1.0, basis=CH, note="SHE -1.6 V: without the reaction the CO current is lower")
 both("ratio_held", "bound", min=3.0, basis=CH, note="SHE -1.6 V: with the pH held it is much higher")
@@ -891,6 +932,9 @@ SPEC += [("supply", "value", val(1e-6))]
 both("j_turn", "value", rtol=2e-3)
 for n in ("half", "one", "two"):
     both(f"turn_{n}", "bound", min=0.6, max=1.1, basis=CH, note="current at the turn over F k c_HCO3")
+for n, c in (("c025", 0.25), ("c100", 1.0)):
+    both(f"turn_{n}", "bound", min=0.6, max=1.1, basis=CH, note=f"the same with {c} M KHCO3 in the electrolyte")
+SPEC += [(n, "value", val(5e-3)) for n in ("deep_gain_f", "deep_loss_w")] + [(n, "value", val(1e-3)) for n in ("drawn_gain_f", "drawn_loss_w")]
 SPEC += [("gain_eps_w", "value", val(5e-3))]
 both("gain_q", "value", rtol=5e-3)
 SPEC += [("pl_fall", "bound", dict(min=0.90, basis=CH, note="planar, 130 um: fall after the maximum")), ("pl_drop_off", "bound", dict(max=0.01, basis=CH, note="planar: largest fall without the reaction")),
@@ -919,6 +963,8 @@ def derived(d):
         for new, old in ((f"off_size_{t}", f"depth_off_{t}"), (f"printed_off_size_{t}", f"printed_off_{t}"), (f"ratio_off_size_{t}", f"ratio_off_{t}"), (f"ratio_held_size_{t}", f"ratio_held_{t}")):
             if old in d:
                 d[new] = d[old]
+        if f"printed_start_{t}" in d:
+            d[f"printed_start_rhe_{t}"] = d[f"printed_start_{t}"] + M.AXIS
         if f"ph_off_{t}" in d:
             d[f"ph_rise_{t}"] = d[f"ph_off_{t}"] - d[f"ph_base_{t}"]
     if "cost_max" in d:
@@ -931,8 +977,10 @@ V = derived(V)
 for name, kind, opt in SPEC:
     getattr(claims, kind)(name, V[name] if kind == "exact" else float(V[name]), **opt)
 for literal, name in (("25", "depth_base_w"), ("24", "off_size_w"), ("2.75", "per_ph"), ("3.1", "depth_base_f"), ("6.7", "off_size_f"),
-                      ("0", "depth_held_f"), ("210", "j_turn_f"), ("203", "j_turn_w"), ("236", "supply"), ("5", "hco3_av_f"), ("5", "hco3_av_w")):
-    claims.says(literal, name)                 # the numbers of the opening and of the paragraph under it
+                      ("0", "depth_held_f"), ("210", "j_turn_f"), ("203", "j_turn_w"), ("236", "supply"), ("5", "hco3_av_f"), ("5", "hco3_av_w"),
+                      ("10.3", "printed_base_w"), ("27.0", "printed_off_size_w"), ("0", "printed_held_w"), ("-0.7", "printed_start_rhe_w"),
+                      ("9", "drawn_gain_f"), ("12", "deep_gain_f"), ("8", "drawn_loss_w"), ("7", "deep_loss_w")):
+    claims.says(literal, name)                 # the numbers of the opening and of the paragraphs under it
 
 # %%
 _t = time.time()
@@ -1011,6 +1059,8 @@ ROWS = {
                                            **two("turn_one", [TURN[l, 1.0][1] / (0.1 * M.F * K34[1] * M.bulk(500.0)[1][1]) for l in LAYERS])),
     "reaction halved in place of doubled": lambda: two("x_reaction", ratio_at(BASE, dict(reaction=0.5))),
     "supply of the baseline kept for the other coefficients": lambda: {**two("turn_half", [TURN[l, 0.5][1] / V["supply"] for l in LAYERS]), **two("turn_two", [TURN[l, 2.0][1] / V["supply"] for l in LAYERS])},
+    "supply of 0.5 M kept for the other electrolytes": lambda: {k: v for c, n in SALT.items() for k, v in two(f"turn_{n}", [TURN_C[l, c][1] / V["supply"] for l in LAYERS]).items()},
+    "far end of Fig. 9 read at SHE -1.7 V in place of -2.2 V": lambda: deep_end(-1.7),
     "supply with twice the coefficient": lambda: dict(supply=2 * V["supply"]),
     "planar layer 120 um": lambda: planar_row(LAYER_120),
     "planar layer 60 um": lambda: planar_row(replace(BASE, delta=60e-6)),
@@ -1058,6 +1108,8 @@ print(f"(here {time.time() - T_START:.0f} s in all, {RUNS.sweeps} sweeps, {RUNS.
 # ## Reuse
 #
 # - **Other electrodes of this kind.** `Params(load=..., eps0=..., q=...)` and `GDE("flooded" or "wetted", p).sweep([-1.6])`. Tried for loadings of 1 to 4 mg/cm², porosities of 0.3 to 0.7 and flow rates of 0.05 to 5 ml/min, down to SHE -2.2 V.
+#   The electrolyte is an argument of `GDE` itself: `GDE("flooded", p, c_salt=1000.0)` is 1.0 M KHCO3, and the default is 0.5 M. Tried for 0.1 to 1.5 M with the other parameters at their defaults, down to SHE -2.2 V.
+#   `Params.c_salt` and `Params.delta` are read by `Planar` only and do nothing in `GDE`.
 #   These runs solve, but at the most negative potentials the concentrations are far beyond what a dilute-solution model can describe (the values of the base set and of the paper's
 #   warning about precipitation are printed below). The largest grid error found
 #   is that of the flooded layer with 4 mg/cm², printed in *Validation*; use 160 cells when that matters. The flow rate enters through its square root, which was compared with Fig. 11 only.

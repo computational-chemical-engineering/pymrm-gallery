@@ -179,15 +179,34 @@ def eq37_H(Tmax, p, fold_from="exact", tau_fold=None, tau_eq36=None):
     return (p["tauc"] - tau_R) / gamma_omega(Tmax, p)
 
 
+def tf_eq30(p):
+    """Front temperature of eq. 30 for the irreversible case (``x_e = 1``, ``eps_g omega`` dropped).
+
+    The root of ``int_{Tinp}^{T_F} lam k(T)/dTad dT = 1`` (K). Eq. 30 reads ``x_e = int lam_ef k /(u^2 (1 - eps_g omega)^2
+    c_g rho_g dTad x_e) dT``; ``lam`` is ``lam_ef/(u^2 c_g rho_g)`` and ``eps_g omega`` is below 1e-3 here.
+    """
+    return brentq(lambda T: int_k(p["Tinp"], T, p) * p["lam"] / p["dTad"] - 1.0, p["Tinp"] + 1.0, 2000.0, xtol=1e-12)
+
+
+def tf_eq33(p):
+    """Front temperature of eq. 33 for the irreversible case (``x_e = 1``, effectiveness factor 1): the root of
+    ``T_F = sqrt(E dTad/(R k(T_F) lam))`` (K)."""
+    return brentq(lambda T: math.sqrt(p["E"] * p["dTad"] / (p["R"] * rate_k(T, p) * p["lam"])) - T,
+                  p["Tinp"] + 1.0, 2000.0, xtol=1e-12)
+
+
 def band_moves(p):
     """``Tmax`` moves of the upper state when one printed caption value is raised by half a unit of its last digit.
 
+    The steps are those of the printed caption of Fig. 6 (E 84 kJ/mol: 0.5 kJ/mol, dTad 100 C: 0.5 C, lam 0.166 s:
+    0.0005 s, k0 3.13e6 1/s: 0.005e6 1/s), added to the values in ``p``. For other values of the four constants the
+    result is the move for those same steps, not the precision of a printed value.
     Returns ``{"E": ..., "dTad": ..., "lam": ..., "k0": ...}`` in K.
     """
     base = branch(upper_P(p), p)[0]
     out = {}
-    for name, key, val in (("E", "E", 84.5e3), ("dTad", "dTad", 100.5), ("lam", "lam", 0.1665), ("k0", "k0", 3.135e6)):
-        q = {**p, key: val}
+    for name, key, step in (("E", "E", 0.5e3), ("dTad", "dTad", 0.5), ("lam", "lam", 0.0005), ("k0", "k0", 0.005e6)):
+        q = {**p, key: p[key] + step}
         out[name] = branch(upper_P(q), q)[0] - base
     return out
 

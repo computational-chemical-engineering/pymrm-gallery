@@ -1,0 +1,68 @@
+# Page metadata. Validated against models.yaml by scripts/check_metadata.py.
+# models.yaml is canonical; this file must not contradict it.
+id: J4.19
+slug: pet-hydrolase-half-saturation-constant
+title: "Arnling Bååth et al. (2022): what the half-saturation constant of a PET hydrolase counts"
+section: J
+status: published
+tier: T3
+priority: P2
+structures: [S10]
+phases: [liquid-solid]
+
+authors:
+  - name: "PyMRM Gallery contributors"
+    orcid: null
+
+reference:
+  authors: ["Arnling Bååth, J.", "Jensen, K.", "Borch, K.", "Westh, P.", "Kari, J."]
+  year: 2022
+  title: "Sabatier Principle for Rationalizing Enzymatic Hydrolysis of a Synthetic Polyester"
+  container: "JACS Au 2, 1223-1231"
+  doi: "10.1021/jacsau.2c00204"
+  note: >
+    The text of the journal version and the supporting information (Eq. S1, Tables S1A and S1B) were read; the equations and
+    figures were read from the page images of the bioRxiv preprint 10.1101/2022.03.30.486378. The balance of the bound
+    enzyme is standard; the page writes it out itself. No PDF and no page image is stored in the repository.
+
+origin_not_consulted:
+  - authors: ["Andersen, M.", "Kari, J.", "Borch, K.", "Westh, P."]
+    year: 2018
+    container: "Mathematical Biosciences 296, 93-97"
+    doi: "10.1016/j.mbs.2017.11.011"
+    note: "Ref. 51 of the paper. Known here from its abstract (PubMed): a kinetic model solved in closed form for any initial condition, which merges with the conventional and the reverse Michaelis-Menten equation when these are valid."
+  - authors: ["Kari, J.", "Andersen, M.", "Borch, K.", "Westh, P."]
+    year: 2017
+    container: "ACS Catalysis 7, 4904-4914"
+    note: "Ref. 52 of the paper; not read. Cited there for the inverse Michaelis-Menten equation and its validity."
+
+pymrm_min_version: "3.4.1"
+runtime_seconds: 49
+datasets:
+  - baath2022-fig2-rates.csv
+  - baath2022-fig3-vmax.csv
+  - baath2022-fig5-isotherm.csv
+  - baath2022-table-s1-tfc.csv
+  - check_values.csv
+
+validation:
+  - "every row of the check table (numpy and scipy, not the page's code) agrees within its rtol before the first result; the rows of the fits use the same digitised rates and guard the transcription and the optimiser"
+  - "an unweighted fit of the digitised rates returns the constants that the paper prints in Table S1A"
+  - "the two balances solved by newton against the closed form, with the Jacobian against central differences"
+  - "each claim has a break row that moves it"
+
+adds: >
+  Very little: the finding is algebra and least squares in NumPy and SciPy. pymrm supplies newton with NumJac for the two balances per
+  dose, checks.check_jacobian and checks.find_roots.
+
+agreement: >
+  For TfC, at the printed site density, tight binding gives a half-saturation constant within two printed errors of the printed one. With the
+  bound enzyme subtracted, a law with as many constants as the authors' leaves less than half of their squared error under every data
+  rule tried, and the fitted site density of TfC agrees with the isotherm (that of LCC does not: 18 against 40 nmol/g). The isotherm's own
+  dissociation constant of TfC does not agree with the rates, and the LCC isotherm does not describe the LCC rates. For LCC the same
+  calculation gives 431.5 nM against the printed 86 ± 25 nM. The values are printed on the page and checked by CI.
+
+caveats: >
+  The rates are DIGITISED from Fig. 2, the maximal rates from Fig. 3 and the isotherm from Fig. 5 (tier 4). The site density measured at
+  50 g/L is assumed to hold at 10 g/L, and the rate to follow the covered sites. All thresholds were set with the values known. A tanh curve
+  fits almost as well as the balance, and at 40 and 60 uM of surfactant the authors' law is closer. The message is for TfC, not for LCC.

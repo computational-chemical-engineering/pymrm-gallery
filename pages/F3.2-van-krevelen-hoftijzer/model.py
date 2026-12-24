@@ -126,9 +126,19 @@ class Film:
     bc_beta_bulk : {"dirichlet", "neumann"}
         Condition on ``beta`` at the bulk edge: ``beta(1) = 1`` (the model), or
         ``dbeta/dxi = 0`` there (a break-table defect that cuts the supply of B).
+    alpha_bulk : float
+        ``C_Ab/C_Ai``, dissolved gas in the bulk liquid. The returned flux is
+        ``N_A/(k_L C_Ai)``; divide by ``1 - alpha_bulk`` for the enhancement factor.
+    biot : float, optional
+        ``Bi = k_G H/k_L``, a gas-side resistance in series; ``None`` for a
+        saturated interface. ``alpha`` and ``q`` are then scaled with
+        ``C* = p_Ab/H`` instead of ``C_Ai``, the returned flux ``N`` is
+        ``N_A/(k_L C*)`` and the enhancement factor is ``N/(1 - N/Bi)``.
     """
 
-    def __init__(self, n_x=800, stretch=8.0, bc_beta_bulk="dirichlet"):
+    # codehealth: allow params -- grid (2) and the boundary conditions of the film (3)
+    def __init__(self, n_x=800, stretch=8.0, bc_beta_bulk="dirichlet",
+                 alpha_bulk=0.0, biot=None):
         self.n_x, self.stretch = n_x, stretch
         self._memo = {}
         self.shape = (n_x, 2)                  # spatial axis first, then (alpha, beta)
@@ -139,10 +149,13 @@ class Film:
         # xi = 0, the interface: alpha = 1 (saturated, C_A = C_Ai) and
         # -dbeta/dxi = 0 (B non-volatile, no flux of B through the interface).
         left = {"a": [[0.0, 1.0]], "b": [[1.0, 0.0]], "d": [[1.0, 0.0]]}
+        if biot is not None:
+            # gas film in series: -dalpha/dxi = Bi (1 - alpha), so dalpha/dn + Bi alpha = Bi
+            left = {"a": [[1.0, 1.0]], "b": [[biot, 0.0]], "d": [[biot, 0.0]]}
         if bc_beta_bulk == "dirichlet":
-            # xi = 1, the bulk edge: alpha = 0 (C_Ab = 0, no reaction in the bulk)
+            # xi = 1, the bulk edge: alpha = C_Ab/C_Ai (0 on the chart, no reaction in the bulk)
             # and beta = 1 (B at its bulk value C_Bb).
-            right = {"a": [[0.0, 0.0]], "b": [[1.0, 1.0]], "d": [[0.0, 1.0]]}
+            right = {"a": [[0.0, 0.0]], "b": [[1.0, 1.0]], "d": [[alpha_bulk, 1.0]]}
         else:
             # xi = 1, the break-table variant: alpha = 0 and dbeta/dxi = 0, a
             # zero-gradient bulk edge, so no B enters the film at all.
@@ -272,6 +285,42 @@ class Film:
                                else float((w * b).sum() / s) / b0)
         return self._memo[key]
 
+    def beta_excess(self, gamma, q, **kw):
+        """How far ``beta`` rises above ``beta(0)`` where A is present.
+
+        With ``h`` the profile of A when ``beta`` is frozen at ``beta(0)``,
+        ``h'' = gamma^2 beta(0) h``, and ``T = -h'(0)`` its enhancement factor,
+        the film equations give exactly
+        ``F_A - T = gamma^2 int (beta - beta(0)) alpha h dxi``.
+
+        Parameters
+        ----------
+        gamma, q : float
+            The two groups of the film problem.
+        **kw
+            Passed to :meth:`solve`.
+
+        Returns
+        -------
+        numpy.ndarray
+            The mean of ``beta - beta(0)`` weighted with ``alpha``, the left side
+            and the right side of the identity.
+        """
+        key = ("excess", gamma, q, tuple(sorted(kw.items())))
+        if key not in self._memo:
+            u = self.solve(gamma, q, **kw)
+            f, w, a = self.enhancement(u), np.diff(self.x_f), u[:, 0]
+            b0 = max(1.0 - (f - 1.0) / q, 1e-300)      # beta(0), by the first integral
+            g = gamma * np.sqrt(b0)
+            # sinh(g (1 - x))/sinh(g), written so that it cannot overflow
+            h = (np.exp(-g * self.x_c) * np.expm1(-2.0 * g * (1.0 - self.x_c))
+                 / np.expm1(-2.0 * g)) if g > 1e-8 else 1.0 - self.x_c
+            t = g / np.tanh(g) if g > 1e-8 else 1.0
+            ex = u[:, 1] - b0
+            self._memo[key] = np.array([w @ (ex * a) / (w @ a), f - t,
+                                        gamma**2 * (w @ (ex * a * h))])
+        return self._memo[key]
+
     def f_a(self, gamma, q, **kw):
         """``(F_A, beta(0))`` at one point, memoised on ``(gamma, q, kw)``.
 
@@ -327,6 +376,12 @@ class Extrapolated:
         f = self.fine.beta_constancy(gamma, q, **kw)
         return f + (f - c) * self.w
 
+    def beta_excess(self, gamma, q, **kw):
+        """Extrapolated excess and identity; see :meth:`Film.beta_excess`."""
+        c = self.coarse.beta_excess(gamma, q, **kw)
+        f = self.fine.beta_excess(gamma, q, **kw)
+        return f + (f - c) * self.w
+
 
 _GRIDS = {}
 
@@ -348,7 +403,7 @@ def graded_film(n_x, stretch):
 
 # ------------------------------------------------ the film, by collocation
 @functools.lru_cache(maxsize=None)
-def f_a_bvp(gamma, q, tol=1e-10, n0=200):
+def f_a_bvp(gamma, q, tol=1e-10, n0=200, alpha_bulk=0.0, biot=None):
     """The same two-point problem by adaptive collocation (``solve_bvp``).
 
     Parameters
@@ -359,6 +414,8 @@ def f_a_bvp(gamma, q, tol=1e-10, n0=200):
         ``solve_bvp`` tolerance.
     n0 : int
         Initial mesh size (graded towards the interface).
+    alpha_bulk, biot : float, optional
+        Dissolved gas in the bulk and gas-side resistance, as in :class:`Film`.
 
     Returns
     -------
@@ -375,7 +432,8 @@ def f_a_bvp(gamma, q, tol=1e-10, n0=200):
         return np.vstack([y[1], r, y[3], r / q])
 
     def bc(ya, yb):
-        return np.array([ya[0] - 1.0, yb[0], ya[3], yb[2] - 1.0])
+        surface = ya[0] - 1.0 if biot is None else ya[1] + biot * (1.0 - ya[0])
+        return np.array([surface, yb[0] - alpha_bulk, ya[3], yb[2] - 1.0])
 
     x = np.expm1(6.0 * np.linspace(0, 1, n0)) / np.expm1(6.0)
     y = np.zeros((4, x.size))

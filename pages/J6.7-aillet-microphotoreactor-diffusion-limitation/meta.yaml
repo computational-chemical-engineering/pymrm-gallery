@@ -25,7 +25,8 @@ reference:
     (pp. 1288 to 1290), Eq. 36 and Figs. 5 and 6 (p. 1292), Table 5 and Fig. 7 (p. 1293), Fig. 8 (p. 1294),
     the example (pp. 1296 and 1297). The Supporting Information (boundary conditions, limit cases,
     concentration fields) was not read. The split of the loss, the exact result for a transparent
-    product at an even velocity and the losses at the paper's limit are the page's own. No PDF and no page image is stored in the repository.
+    product at an even velocity and the losses at the paper's limit were worked out for this page and are not in
+    the article; older photochemistry literature was not searched for them. No PDF and no page image is stored in the repository.
 
 related: [J6.1, J6.9, A2.3, H1.3]
 pymrm_min_version: "3.4.1"
@@ -49,8 +50,8 @@ validation:
   - "each claim has a break row that moves it"
 
 adds: >
-  The coupled march over depth and length for any product absorption, with the light as upwind transport and
-  many cases in one Newton system. For equal absorption eigenvalues or a quadrature do the same, and even light
+  The paper solves the same coupled model with finite elements. Here it is solved with the light as upwind
+  transport and many cases in one Newton system. For equal absorption eigenvalues or a quadrature do the same, and even light
   at other values was computed with SciPy only. The split of the loss into causes is the page's own.
 
 agreement: >

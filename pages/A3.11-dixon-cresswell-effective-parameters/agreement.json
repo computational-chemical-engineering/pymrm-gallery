@@ -343,6 +343,41 @@
       "value": 1.3072723511047195,
       "rtol": 1e-05
     },
+    "bound_hw": {
+      "kind": "value",
+      "value": 3.1358826237041866,
+      "rtol": 1e-05
+    },
+    "case2_Bi": {
+      "kind": "value",
+      "value": 4.389128872587619,
+      "rtol": 1e-05
+    },
+    "case2_PeR": {
+      "kind": "value",
+      "value": 1.2958634546735155,
+      "rtol": 1e-05
+    },
+    "case2_PeR24": {
+      "kind": "value",
+      "value": 1.1010463534554729,
+      "rtol": 1e-05
+    },
+    "case2_PeR_one_PeA": {
+      "kind": "value",
+      "value": 1.0153220153614955,
+      "rtol": 1e-05
+    },
+    "case2_PeA": {
+      "kind": "value",
+      "value": 2.323753109598372,
+      "rtol": 1e-05
+    },
+    "case2_set": {
+      "kind": "value",
+      "value": 1.6856554487814301,
+      "rtol": 1e-05
+    },
     "ten_Bi": {
       "kind": "value",
       "value": 2.7654404037130518,
@@ -420,6 +455,26 @@
     "cond_mu_max": {
       "kind": "value",
       "value": 1.088799349973429,
+      "rtol": 1e-05
+    },
+    "cond_set_min": {
+      "kind": "value",
+      "value": 0.8505189381056294,
+      "rtol": 1e-05
+    },
+    "cond_set_max": {
+      "kind": "value",
+      "value": 1.088799349973429,
+      "rtol": 1e-05
+    },
+    "cond_mix_min": {
+      "kind": "value",
+      "value": 1.1505545940068143,
+      "rtol": 1e-05
+    },
+    "cond_mix_max": {
+      "kind": "value",
+      "value": 1.5538493096870902,
       "rtol": 1e-05
     },
     "cond_f_PeR_min": {
@@ -512,6 +567,11 @@
       "basis": "chosen",
       "note": "the same for the deep full bed"
     },
+    "c12_eq24_worst": {
+      "kind": "value",
+      "value": 1.3233826650345093,
+      "rtol": 1e-05
+    },
     "c12_count": {
       "kind": "exact",
       "value": 22,
@@ -534,6 +594,11 @@
       "value": 1.3682304904538263,
       "rtol": 0.0001
     },
+    "fig5_51": {
+      "kind": "value",
+      "value": 1.238451950747956,
+      "rtol": 0.0001
+    },
     "krs_flip": {
       "kind": "value",
       "value": 1.35398870152911,
@@ -543,6 +608,11 @@
       "kind": "value",
       "value": 1.2046075596606007,
       "rtol": 0.0001
+    },
+    "fig5_51_closer": {
+      "kind": "exact",
+      "value": 20,
+      "note": "of 22 DIGITISED symbols, Eq. 24 closer than the full bed fitted at 51 mm"
     },
     "bars_eq24": {
       "kind": "exact",
@@ -688,6 +758,11 @@
       "min_margin": 0.02,
       "note": "of 18 full-bed values of Bi d_p/R in the printed range 0.7 to 1.2"
     },
+    "unique_Bi_gt10": {
+      "kind": "exact",
+      "value": 9,
+      "note": "of 18 full-bed values of Bi (Bi_s infinite) above 10"
+    },
     "unique_eq36_inside": {
       "kind": "exact",
       "value": 3,
@@ -806,6 +881,7 @@
     ],
     "bound_Bi": [
       "Bi_f of both cases from Eq. 37",
+      "sensitivity: Bi_s lower end 3.97 instead of 7.95 in case (2) and the scan",
       "deep fit with Bi held at Bi_f",
       "exchange N_S, N_F halved"
     ],
@@ -816,16 +892,25 @@
     ],
     "bound_PeR24": [
       "Bi_f of both cases from Eq. 37",
+      "sensitivity: Bi_s lower end 3.97 instead of 7.95 in case (2) and the scan",
       "Eq. 24 without its Bi_s",
+      "exchange N_S, N_F halved"
+    ],
+    "bound_hw": [
+      "Bi_f of both cases from Eq. 37",
+      "sensitivity: Bi_s lower end 3.97 instead of 7.95 in case (2) and the scan",
+      "deep fit with Bi held at Bi_f",
       "exchange N_S, N_F halved"
     ],
     "ten_Bi": [
       "Bi_f of both cases from Eq. 37",
+      "sensitivity: Bi_s lower end 3.97 instead of 7.95 in case (2) and the scan",
       "deep fit with Bi held at Bi_f",
       "exchange N_S, N_F halved"
     ],
     "ten_PeR24": [
       "Bi_f of both cases from Eq. 37",
+      "sensitivity: Bi_s lower end 3.97 instead of 7.95 in case (2) and the scan",
       "Eq. 24 without its Bi_s",
       "exchange N_S, N_F halved"
     ],
@@ -898,6 +983,27 @@
       "sensitivity: solid/wall Biot number 7.95 (Eq. 34) instead of infinity",
       "sensitivity: case (1) with Bi_s = Bi_f",
       "exchange N_S, N_F halved"
+    ],
+    "case2_Bi": [
+      "K of case (2) 10 % high",
+      "sensitivity: Bi_s lower end 3.97 instead of 7.95 in case (2) and the scan"
+    ],
+    "case2_PeR": [
+      "K of case (2) 10 % high",
+      "sensitivity: Bi_s lower end 3.97 instead of 7.95 in case (2) and the scan"
+    ],
+    "case2_PeR24": [
+      "sensitivity: Bi_s lower end 3.97 instead of 7.95 in case (2) and the scan"
+    ],
+    "case2_PeR_one_PeA": [
+      "K of case (2) 10 % high",
+      "sensitivity: Bi_s lower end 3.97 instead of 7.95 in case (2) and the scan"
+    ],
+    "case2_PeA": [
+      "K of case (2) 10 % high"
+    ],
+    "case2_set": [
+      "K of case (2) 10 % high"
     ],
     "c6_order_min": [
       "pymrm bed only: upwind convection without the central term",
@@ -982,6 +1088,18 @@
       "Eq. 24 without its Bi_s",
       "eight conditions with Nu_fs x 1/4"
     ],
+    "cond_set_min": [
+      "eight conditions with Nu_fs x 1/4"
+    ],
+    "cond_set_max": [
+      "eight conditions with Nu_fs x 1/4"
+    ],
+    "cond_mix_min": [
+      "eight conditions with Nu_fs x 1/4"
+    ],
+    "cond_mix_max": [
+      "eight conditions with Nu_fs x 1/4"
+    ],
     "cond_f_PeR_min": [
       "eight conditions with Nu_fs x 1/4"
     ],
@@ -1039,6 +1157,10 @@
     "c12_full": [
       "k_rs/k_g 50 % high"
     ],
+    "c12_eq24_worst": [
+      "sensitivity: Fig. 5 and uniqueness with Bi_s = Bi_f",
+      "k_rs/k_g 50 % high"
+    ],
     "c12_count": [
       "sensitivity: Fig. 5 and uniqueness with Bi_s = Bi_f",
       "k_rs/k_g 50 % high"
@@ -1084,6 +1206,9 @@
     "unique_full_inside": [
       "sensitivity: Fig. 5 and uniqueness with Bi_s = Bi_f"
     ],
+    "unique_Bi_gt10": [
+      "sensitivity: Fig. 5 and uniqueness with Bi_s = Bi_f"
+    ],
     "unique_eq36_inside": [
       "sensitivity: Nu_fw by Eq. 32 in the uniqueness test"
     ],
@@ -1110,10 +1235,16 @@
     "fig5_204": [
       "all reads of Fig. 5 0.3 high"
     ],
+    "fig5_51": [
+      "all reads of Fig. 5 0.3 high"
+    ],
     "krs_flip": [
       "all reads of Fig. 5 0.3 high"
     ],
     "krs_flip_factor": [
+      "all reads of Fig. 5 0.3 high"
+    ],
+    "fig5_51_closer": [
       "all reads of Fig. 5 0.3 high"
     ],
     "runs_Bi_gap": [
@@ -1158,7 +1289,7 @@
     ]
   },
   "rows": {
-    "defined": 35,
-    "recorded": 35
+    "defined": 36,
+    "recorded": 36
   }
 }

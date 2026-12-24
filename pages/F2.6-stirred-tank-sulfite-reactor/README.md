@@ -4,14 +4,27 @@ van 't Riet, K. (1979), "Review of measuring methods and results in nonviscous g
 transfer in stirred vessels", *Ind. Eng. Chem. Process Des. Dev.* 18(3), 357-364,
 doi:10.1021/i260071a001.
 
-The review judges the sulfite method "even more restricted" than the other ways of measuring
-k_L A, and its body (p. 358) gives as the first reason that the apparent k_L A must be converted
-with a rate constant and an order that are hard to know. This page builds the reactor the method uses (not in the review): a stagnant film
-coupled to a well-mixed tank, with an m-th order reaction of the dissolved oxygen and k_L A from
-the review's eq. 9. One group decides everything, Al = k_L^2/(D k_L A), from printed numbers plus
-an assumed diffusivity. The page asks, inside the review's own window (P/V and v_s of eq. 9 and
-Figure 4), whether there is a band of rate constants where the method reads eq. 9's k_L A within
-its printed accuracy, "accurate for 20-40%", without any conversion, how wide it is, and whether the printed 25-fold shift of k_R fits:
+The sulfite method measures the mass transfer coefficient k_L A of a stirred, gassed tank by letting
+the absorbed oxygen react with dissolved sodium sulfite. Van 't Riet's 1979 review calls it "even
+more restricted" than the other methods; its conclusions are that the reaction kinetics must be
+established for each experiment and that the liquid represents only strong ionic solutions. This
+page tests the first point with a textbook model, a liquid film coupled to a well-mixed tank. **When
+the reaction is neither too slow nor too fast, the reading needs no conversion with a rate constant:
+at the test condition the model reads k_L A to within 20 % for rate constants that span a factor of
+55 <!-- claim: m1_tol20_W_T --> if the reaction is first order in oxygen, and a factor of 20
+<!-- claim: m2_tol20_W_T --> if it is second order.** Both widths rest on an assumed oxygen
+diffusivity (2.0e-9 m²/s) and on the review's film coefficient of 4e-4 m/s, and the review prints no
+rate constant, so the page cannot say which published measurements were inside this band.
+
+The test condition T is the middle of the review's range of power input (eq. 9, its correlation for
+k_L A) at the gas velocity of its Figure 4 sulfite line. The model is in Bird, Stewart and Lightfoot
+(2002, Examples 18.4-1 and 22.5-2), who also note that there is a region where the reaction does not
+change the absorption. For a given reaction order and tolerance one group sets the width of the
+band, Al = k_L^2/(D k_L A). The review prints that the methods are "accurate for 20-40%" and that 5
+% glycerin changes k_R by a factor of 25; "the shift fits" below means that the band is at least
+that wide, and the reading then stays in the band only if k_R starts near its upper edge (within a
+factor W/25).
+
 
 - at the test condition (centre of eq. 9's P/V range, Figure 4's Reith sulphite line,
   `k_L = 4e-4 m/s`) Al = 333.43 <!-- claim: Al_T -->; the band width W = k_hi/k_lo is
@@ -19,8 +32,8 @@ its printed accuracy, "accurate for 20-40%", without any conversion, how wide it
   (second order) at `20 %`, 292.18 <!-- claim: m1_tol40_W_T --> and
   175.26 <!-- claim: m2_tol40_W_T --> at `40 %`: the 25-fold shift fits in
   3 <!-- claim: fits_at_T_count --> of the four cases; the second-order `20 %` verdict at T
-  reverses for a diffusivity below 1.5518e-09 <!-- claim: m2_tol20_D_flip_T --> m2/s (first order:
-  up to 4.6178e-09 <!-- claim: m1_tol20_D_flip_T --> m2/s), or once k_L exceeds
+  reverses for a diffusivity below 1.5518e-09 <!-- claim: m2_tol20_D_flip_T --> m2/s (the first-order verdict
+  holds up to 4.6178e-09 <!-- claim: m1_tol20_D_flip_T --> m2/s), or once k_L exceeds
   4.5411e-04 <!-- claim: m2_tol20_kL_flip_T --> m/s (the first-order verdict once k_L falls under the flip value 2.6324e-04 <!-- claim: m1_tol20_kL_flip_T --> m/s);
 - over the box, Al runs from 116.85 <!-- claim: box_kL4e-4_Al_min --> to
   1521 <!-- claim: box_kL4e-4_Al_max -->, W at `20 %` from 20.684 <!-- claim: box_m1_tol20_kL4e-4_W_min -->
@@ -56,9 +69,12 @@ its printed accuracy, "accurate for 20-40%", without any conversion, how wide it
   strength or a total ion molarity; the pseudo-m-th-order rate holds at the band edges (E_inf about
   17.529 <!-- claim: E_inf_10gL --> at `10 g/L`, under assumed C* and diffusivity ratio).
 
+The assumed diffusivity is close to that in water; Kloeckner et al. (2013, J. Biol. Eng. 7, 28, Table 1) list `1.90e-9` in 0.5 M
+and `1.69e-9 m2/s` in 1 M sodium sulfite at 25 °C, nearer to the values at which two of the verdicts change.
+
 Only the kinetic part of "more restricted" is tested. The page does not say that any published
-sulfite experiment sat inside or outside the band: the review prints no k_R, catalyst level,
-partial pressure or temperature. The 25 is the effect of "5% glycerin" (Onken and Schalk), not the
+sulfite experiment sat inside or outside the band: for no sulfite experiment does the review print
+k_R, catalyst level, partial pressure or temperature. The 25 is the effect of "5% glycerin" (Onken and Schalk), not the
 uncertainty of k_R in a clean experiment. Ion effects on A and k_L, gas-phase depletion and
 scale-up are not modelled.
 

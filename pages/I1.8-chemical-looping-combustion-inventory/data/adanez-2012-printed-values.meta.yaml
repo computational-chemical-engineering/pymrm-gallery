@@ -24,7 +24,7 @@ acquisition:
     Mn3O4 and Fe2O3 contents are recorded in the where column.
   operator: "Claude Opus 5.5 (builder), 2026-12-21, after the planner's reading at 300 ppi"
   estimated_error: "half a unit of the last printed digit"
-use: "Flows and thresholds tested in C2 and C3, M_O and the riser limit of Eq. 4, Fig. 4 R_O of the oxide contents (C3) and of the R_O check (M6), Table 11's 14 wt% CuO row (M5), the 32 kg/MWth scale of Fig. 24 (C10)."
+use: "Flows and thresholds tested in C2 and C3, M_O and the riser limit of Eq. 4, Fig. 4 R_O of the oxide contents (C3) and the 19 Fig. 4 bar labels of the R_O check (M6), Table 11's 14 wt% CuO row (M5), the 32 kg/MWth scale of Fig. 24 (C10)."
 columns:
 - {name: name, unit: "-", description: "quantity"}
 - {name: printed, unit: "-", description: "value as printed"}

@@ -1,0 +1,44 @@
+dataset_id: smith-dmello-2016-tables2-3
+title: 'Tables II and III of Smith and Dmello (2016): energy and utilisation on discharge'
+status: complete
+source:
+  authors:
+  - Smith, K. C.
+  - Dmello, R.
+  year: 2016
+  title: 'Na-Ion Desalination (NID) Enabled by Na-Blocking Membranes and Symmetric Na-Intercalation: Porous-Electrode
+    Modeling'
+  container: Journal of The Electrochemical Society 163(3), A530-A539
+  doi: 10.1149/2.0761603jes
+  access: Publisher PDF (open access) held outside the repository (~/papers/pymrm-gallery/). No PDF and no page image
+    is stored in this repository.
+  licence: CC BY-NC-ND 4.0 (facts extracted; no figure or page image is reproduced)
+acquisition:
+  method: transcribed
+  figure: Tables II and III, journal page A535
+  tool: typed from 300 ppi page images
+  procedure: Read from the 300 ppi page image and compared with the text layer.
+  operator: Claude Opus 5.6 (assisted)
+  date: '2026-12-23'
+  estimated_error: as printed
+  completeness: all 14 rows
+  resolution: as printed
+conditions: MODEL curves of the paper, not measurements. First cycle, membrane cell, 20 mm long, 40 % porosity, 50 vol%
+  active material. 1 mm electrodes, 700 mM, 51 A/m2, 50 % recovery.
+columns:
+- name: varied
+  unit: '-'
+  description: 'sigma_s_S_m: effective electronic conductivity (Table II); k_mol_m2_s: rate constant (Table III)'
+- name: value_as_printed
+  unit: S/m or mol/m2-s per (mol/m3)^1.5
+  description: value of the varied parameter AS PRINTED; the rate constants of NTP are in reverse order in the paper
+    (6.31e-14 belongs to 3.11 kWh/m3)
+- name: cell
+  unit: '-'
+  description: NMO or NTP
+- name: energy_kWh_m3
+  unit: kWh/m3
+  description: desalination energy
+- name: utilisation_percent
+  unit: '%'
+  description: utilisation on discharge

@@ -68,5 +68,5 @@ agreement: >
 caveats: >
   The profiles are digitised. The paper prints no inlet temperature, heat flux, bed length or number of points, nor how its
   standard deviations were computed. The rule for the crossing of the two uncertainties holds for a developed profile, sensors
-  spread evenly over the cross-section, a known constant wall flux and equal noise. The profile of Abb. 10a is not radially symmetric
+  spread evenly over the cross-section, a known constant wall flux, a wall temperature known without error and equal noise. The profile of Abb. 10a is not radially symmetric
   (p. 1472 of the paper).

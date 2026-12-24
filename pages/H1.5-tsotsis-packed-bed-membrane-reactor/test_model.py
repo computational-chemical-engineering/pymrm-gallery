@@ -38,7 +38,7 @@ def test_atom_balances_fv():
 
 
 def test_exchange_closed_form():
-    """q = 1, Da = 0, beta = 1: the IVP matches the closed form of E17 ii."""
+    """q = 1, Da = 0, beta = 1: the IVP matches the pure-exchange closed form."""
     case = _case(q=np.ones(4))
     from dataclasses import replace
     case = replace(case, PP=case.PF)

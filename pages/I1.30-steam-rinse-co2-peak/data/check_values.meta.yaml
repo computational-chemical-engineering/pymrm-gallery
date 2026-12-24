@@ -1,0 +1,42 @@
+dataset_id: check-values
+title: Independent check values for the page's functions (feed, isotherm, closed form behind the hydrogen front,
+  column peaks)
+status: complete
+source:
+  authors:
+  - Boon, J.
+  - Cobden, P. D.
+  - van Dijk, H. A. J.
+  - van Sint Annaland, M.
+  year: 2015
+  title: High-temperature pressure swing adsorption cycle design for sorption-enhanced water-gas shift
+  container: Chemical Engineering Science 122, 219-231
+  doi: 10.1016/j.ces.2014.09.034
+  access: Eqs. 4-6 (p. 221), Tables 3 and 4 (pp. 222-223) of Boon et al. (2015); Eqs. 7 and 8 (p. 409) and Table
+    4 (p. 411) of Boon et al. (2014), doi 10.1016/j.cej.2014.03.056; critical data are general knowledge. The values
+    are computed from these equations by a second route, not read from the papers.
+  licence: computed values (no text, figure or page image reproduced)
+acquisition:
+  method: computed by a second route, not by the page
+  resolution: as printed; each row's rtol is the agreement the page must reach
+  operator: plan agent's script i130_check_values.py and the coordinator's own route mk_check.py (numpy and scipy,
+    no pymrm, no page code), Claude (assisted), 2026-12-23
+  date: '2026-12-23'
+  estimated_error: none beyond floating point for the algebraic rows; column_peak_ rows are Richardson values of
+    a method of lines with central differences on 100 and 200 cells, rtol 1e-3
+conditions: 'front_ and share_ rows: tag ''drawn'' is the plateau (0.2513, 0.2964), tag ''K7p2'' the shifted feed
+  (0.251757, 0.295375); ''page'' and ''printed'' name the isotherm constants. column_peak_ rows: uniform start (0.251757,
+  0.295375), 1 m of bed, 77.78 s, D_p 6.5e-7 m2/s.'
+notes: '67 rows; the scripts'' output, unchanged. The page computes 63 of them: 12 of the 16 column rows. The four
+  rows at D_z 6e-4 m2/s are not computed on the page, to keep its run time down; they were compared once while the
+  page was built.'
+columns:
+- name: name
+  unit: '-'
+  description: quantity; units as in the row name
+- name: value
+  unit: '-'
+  description: value computed by the second route
+- name: rtol
+  unit: '-'
+  description: relative tolerance the page must meet

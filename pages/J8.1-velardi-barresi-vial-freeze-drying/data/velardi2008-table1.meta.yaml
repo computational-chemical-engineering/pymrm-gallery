@@ -1,0 +1,35 @@
+dataset_id: velardi2008-table1
+title: "Table 1 of Velardi and Barresi (2008): values of the variables and parameters"
+status: complete
+provenance_tier: {tier: 2, note: "Printed table."}
+source:
+  authors: ["Velardi, S. A.", "Barresi, A. A."]
+  year: 2008
+  title: "Development of simplified models for the freeze-drying process and investigation of the optimal operating conditions"
+  container: "Chemical Engineering Research and Design 86, 9-22"
+  doi: 10.1016/j.cherd.2007.10.007
+  access: "Subscription; PDF held outside the repository. No PDF and no page image is stored in this repository."
+  licence: "publisher copyright; numerical values only"
+acquisition:
+  method: table
+  table: "Table 1 (p. 15)"
+  tool: "read from a 300 ppi page image"
+  resolution: "as printed"
+  estimated_error: "none (printed)"
+  completeness: "all rows"
+  operator: "planner (Claude Opus 5.6, assisted); every entry read again from the page image by the builder"
+  date: "2026-12-24"
+conditions: >
+  The table belongs to the comparison with the experiments (26 Pa, L 7.15 mm). The runs of Table 3 take 15 Pa and L = 8 mm
+  and "the other parameters" from here (p. 16).
+notes: >
+  Printed as in the paper, misprints included. p(Ti): the value is in bar and the last bracket has to be (1 - T/273.156).
+  dH_s and dH_v: the exponent has to be +3 and the two labels are exchanged. The page shows the evidence. Three entries have
+  no unit in the paper (c1, c2, kappa).
+columns:
+  - {name: symbol, unit: "-", description: "symbol of the paper, written in ASCII"}
+  - {name: value, unit: "see unit", description: "value or formula as printed"}
+  - {name: unit, unit: "-", description: "unit as printed"}
+redistribution_basis: >
+  Numerical values are facts, not protected by copyright (Feist, 1991); extraction for scientific research is
+  covered by Art. 15n Auteurswet (DSM Art. 3). No figure, table image or page image is reproduced.

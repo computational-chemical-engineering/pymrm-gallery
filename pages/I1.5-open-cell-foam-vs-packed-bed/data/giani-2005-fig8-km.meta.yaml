@@ -1,0 +1,38 @@
+dataset_id: giani-2005-fig8-km
+title: 'Fig. 8, mass-transfer coefficients by eq 9'
+status: complete
+source:
+  authors:
+  - Giani, L.
+  - Groppi, G.
+  - Tronconi, E.
+  year: 2005
+  title: Mass-Transfer Characterization of Metallic Foams as Supports for Structured Catalysts
+  container: Industrial & Engineering Chemistry Research 44(14), 4993-5002
+  doi: 10.1021/ie0490886
+  access: Publisher PDF held outside the repository (~/papers/pymrm-gallery/), lawful access. No PDF and no page image is
+    stored in this repository.
+  licence: all rights reserved (facts extracted; no figure or page image is reproduced)
+acquisition:
+  method: digitised
+  figure: Fig. 8, journal page 4997
+  tool: poppler pdfimages + digitise_giani.py (numpy, scipy.ndimage; the script is kept outside the repository)
+  resolution: 600 dpi
+  procedure: Embedded 600 dpi 1-bit image; axes from the printed ticks; symbol centre = centre of the bounding box. Read before any comparison with a model. Touching symbols separated by template fits. Minor ticks sit at multiples of 1/9 of the major interval; only the labelled ticks were used for the scale.
+  operator: Claude Opus 5.6 (assisted)
+  date: '2026-12-23'
+  estimated_error: 0.5 % in Q, 1 % in km (3 px anchor uncertainty for triangles)
+conditions: Reduced by the authors from measured conversions; foam depth printed for E only
+columns:
+- name: sample
+  unit: '-'
+  description: foam sample, Table 1
+- name: CO_feed_pct
+  unit: '% v/v'
+  description: printed for sample A only
+- name: Q_inlet_1e-5_m3_s
+  unit: '1e-5 m3/s'
+  description: flow rate at inlet conditions
+- name: km_m_s
+  unit: 'm/s'
+  description: mass-transfer coefficient

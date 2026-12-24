@@ -17,7 +17,7 @@
 # %% [markdown]
 # ---
 # title: "Martin and Nilles (1993): how well a radial profile fixes the wall coefficient of a packed tube"
-# description: "In a developed profile with a known constant wall flux the radial conductivity follows from the slope and the wall coefficient from the intercept of one straight line. That sets when each is the less certain one, and the sums of squares and standard deviations printed in the paper's figures are recomputed from the digitised points."
+# description: "In a developed profile with a known constant wall flux and a known wall temperature the radial conductivity follows from the slope and the wall coefficient from the intercept of one straight line. That sets when each is the less certain one, and the sums of squares and standard deviations printed in the paper's figures are recomputed from the digitised points."
 # categories: [sec:A, struct:S6, tier:T1, data:tier4]
 # date: 2026-12-22
 # ---
@@ -26,17 +26,9 @@
 #
 # **Catalog ID:** `A3.14` · **Structures:** `S6` · **Tier:** T1
 #
-# Martin and Nilles fit two parameters, a radial conductivity $\Lambda_r$ and a wall coefficient $\alpha_w$, to
-# radial temperature profiles in packed tubes, and print the standard deviations and sums of squares of four fits
-# inside their Abb. 9 and 10. On the certainty of the two they write: "Generell läßt sich die radiale
-# Wärmeleitfähigkeit mit größerer Sicherheit bestimmen als der Wandwärmeübergangskoeffizient." (p. 1472; the page's
-# translation: in general the radial conductivity can be determined with greater certainty than the wall
-# coefficient.) They call $\alpha_w$ poorly determined at Pe = 1.73 and considerably more certain at Pe = 407. This page puts numbers on that
-# statement: it recomputes the printed statistics from the digitised points, shows that in a developed profile with a known constant wall flux
-# $\Lambda_r$ follows from the slope and $\alpha_w$ from the intercept of one straight line, and derives from it when each of the two
-# is the less certain one.
+# Martin and Nilles (1993) fit a radial conductivity $\Lambda_r$ and a wall coefficient $\alpha_w$ to radial temperature profiles of gas flowing through packed tubes, and state that in general $\Lambda_r$ can be determined with greater certainty than $\alpha_w$ (p. 1472).
 #
-# **With the wall flux known, a developed profile is one straight line: its slope gives $\Lambda_r$, its intercept $\alpha_w$, and for Nilles' sensor radii $\alpha_w$ is the less certain of the two when $BI_D$ exceeds about 6.9.** In the paper's fits $\alpha_w$ is clearly the less certain one in Abb. 9a, and the two are comparable in 9b and 10a. This concerns the noise of one fitted profile, not the scatter between experiments. The printed sums of squares are recovered from the digitised points, but of the three scored panels only 9b tests the printed GZ. Unexplained remain the wall share of Abb. 6 (about twice that of the paper's correlations), the printed $BI_D$ of 10a against its drawn line, the correlation read from the sums of 9b, and the standard deviations of 10b.
+# **At a constant wall flux, with the flux and the wall temperature known, a developed profile is one straight line: its slope gives $\Lambda_r$, its intercept $\alpha_w$, and for the sensor radii of Nilles' profiles $\alpha_w$ is the less certain of the two when $BI_D = \alpha_wD/\Lambda_r$ ($D$ the tube diameter) exceeds about 6.9.** An error of the wall temperature adds to that of $\alpha_w$ alone: read once, with the noise of one sensor, it lowers this limit to about 3.1. In three of the paper's four fits (Abb. means figure), with the wall temperature taken as exact, $\alpha_w$ is clearly the less certain one at $BI_D$ = 26 (Abb. 9a), and the two are comparable at 8.1 and 5.6 (Abb. 9b and 10a). This concerns the noise of one fitted profile, not the scatter between experiments.
 
 # %%
 # Bootstrap: the pymrm this page was checked with, and the gallery files it was
@@ -107,6 +99,15 @@ def say(text, **v):
 # Two questions follow for a user of such data. How much of the total resistance sits at the wall? And how well does
 # a profile fix each of the two parameters? The paper answers the first in Abb. 8 and prints the material for the
 # second in the boxes of Abb. 9 and 10.
+#
+# On the certainty of the two the paper writes: "Generell läßt sich die radiale Wärmeleitfähigkeit mit größerer
+# Sicherheit bestimmen als der Wandwärmeübergangskoeffizient." (p. 1472; the page's translation: in general the radial
+# conductivity can be determined with greater certainty than the wall coefficient.) It calls $\alpha_w$ poorly determined at
+# Pe = 1.73 with $D/d$ = 23.3, and considerably more certain at Pe = 407 with $D/d$ = 9.3, and gives the reason in words: "Der Sprung an der
+# Wand ist relativ klein im Vergleich zum gesamten Temperaturunterschied." (the jump at the wall is small compared with the whole
+# temperature difference, p. 1472). This page puts numbers on it: it recomputes the printed statistics from the digitised points, shows that in a
+# developed profile at constant wall flux $\Lambda_r$ follows from the slope and $\alpha_w$ from the intercept of one straight line,
+# and derives from it when each of the two is the less certain one.
 
 # %% [markdown]
 # ## The published model
@@ -131,7 +132,7 @@ def say(text, **v):
 # $Nu_w = Nu_{w0} + 0.19\,Pe^{0.75}Pr^{-0.42}$, $Nu_{w0} = (1.3 + 5\,d/D)\,\lambda_{bed}/\lambda_f$. The paper prints neither $K_\infty$
 # nor $f$.
 #
-# **What the page derives (elementary, not in the paper).** With $x = r/R$, $\zeta = z\Lambda_r/(\varrho_fc_{pf}u_0R^2)$, so that $\zeta = 1/GZ$ at
+# **What the page derives (elementary; the paper gives only the reason in words, see Background).** With $x = r/R$, $\zeta = z\Lambda_r/(\varrho_fc_{pf}u_0R^2)$, so that $\zeta = 1/GZ$ at
 # the height $L$ of the profile, and $\theta = (T - T_{ein})\Lambda_r/(\dot q_wR)$, the standard model at constant wall
 # flux has the Bessel series
 #
@@ -147,7 +148,9 @@ def say(text, **v):
 #
 # $$\frac{\sigma(\alpha_w)/\alpha_w}{\sigma(\Lambda_r)/\Lambda_r} = \mathrm{rms}(h)\,\frac{BI_D}{2},$$
 #
-# whatever the noise level. This holds when the wall flux is known. If instead the inlet and wall temperatures are known and the wall flux follows from the heat balance, as in the fits below (reading A), the slope and the intercept both enter $\Lambda_r$, and the ratio must be taken from the covariance matrix, also for a developed profile.
+# whatever the noise level. This holds when the wall flux and the wall temperature are known. The ordinate is $T_w - T$, so an error of $T_w$ shifts the
+# intercept one to one and leaves the slope alone. A wall temperature with standard error $\sigma_w$, against $\sigma_T$ of one sensor, replaces
+# $\mathrm{rms}(h)$ by $\sqrt{\mathrm{rms}(h)^2 + S\,(\sigma_w/\sigma_T)^2}$, with $S = \sum(h-\bar h)^2$ over the sensors. If instead the inlet and wall temperatures are known and the wall flux follows from the heat balance, as in the fits below (reading A), the slope and the intercept both enter $\Lambda_r$, and the ratio must be taken from the covariance matrix, also for a developed profile.
 #
 # For a profile that is not developed, the same ratio follows from the covariance matrix of the fit. In
 # the paper's groups $\Lambda_r\propto 1/GZ$ and $\alpha_w\propto BI/GZ$, so
@@ -203,7 +206,7 @@ for k in M.PANELS:
 # the fit results as numbers. The points were **DIGITISED** (tier 4), as were the three calculated curves of Abb. 8 and two points of the
 # drawn line in Abb. 10a.
 #
-# The curves of Abb. 8 are the authors' calculation, not measurements. The profiles were measured by
+# The curves of Abb. 8 are the authors' calculation; the figure also shows many measured shares, which the page did not digitise. The profiles were measured by
 # Nilles; his thesis is cited by the paper and was not consulted. Each file has a provenance sidecar. The check values come from a separate script.
 
 # %%
@@ -260,21 +263,26 @@ for name in M.STUDIES:
 # %%
 assert B["ratio_9a"] > 2 and 0.75 < B["ratio_9b"] < 1.33 and B["ratio_10a"] < 1
 assert B["c5_qw_10"] > B["c5_qw_high"] and B["c5_cross_10"] > B["c5_high"] and B["c5_qw_20"] > B["c5_qw_high"]
-say("**In a developed profile with a known constant wall flux the standard model is a straight line in $h = (1 - (r/R)^2)/2$: its slope gives $\\Lambda_r$ and "
+say("**At a constant wall flux, with the flux and the wall temperature known, a developed profile is a straight line in $h = (1 - (r/R)^2)/2$: its slope gives $\\Lambda_r$ and "
     "its intercept at the wall $\\alpha_w$. So the relative uncertainty of $\\alpha_w$ over that of $\\Lambda_r$ is $\\mathrm{rms}(h)\\,BI_D/2$, "
     "whatever the noise. With Nilles' sensor radii $\\alpha_w$ is the less certain one when $BI_D$ exceeds about <<s:.1f>>, "
     "that is when the wall carries less than about <<w:.0f>> % of the resistance; below that it is $\\Lambda_r$.**\n\n"
-    "This rule is for a developed profile, a known constant wall flux, sensors spread evenly over the cross-section and equal noise at every sensor. "
+    "This rule is for a developed profile, a known constant wall flux, a wall temperature known without error, sensors spread evenly over the cross-section and equal noise at every sensor. "
+    "**A wall temperature read once, with the noise of one sensor, lowers the crossing to <<t:.2f>>:** the error of $T_w$ shifts every ordinate alike, so it adds to the intercept alone, and $\\mathrm{rms}(h)$ is replaced by "
+    "$\\sqrt{\\mathrm{rms}(h)^2 + S}$ with $S$ = <<S:.3f>> for these sensors. The covariance matrix of the straight-line fit under that common error gives <<tc:.2f>>, and every ratio of the rule is then <<f:.1f>> times larger. "
     "The page's fits hold the inlet and wall temperatures instead. The crossing then runs from <<lo:.1f>> to <<hi:.1f>> for GZ from 0.1 to 5; with the wall flux known it runs from <<qlo:.1f>> to <<qhi:.1f>>. At GZ 10 and 20 it is higher in both cases.\n\n"
-    "**The paper's fits follow this order.** From the printed parameters and the digitised points, $\\sigma(\\alpha_w)/\\sigma(\\Lambda_r)$ is <<a:.1f>> at Pe 1.73, "
-    "<<b:.1f>> at Pe 407 and <<c:.1f>> at Pe 376 with $D/d$ = 2.33. The first is a clear case; the other two lie near the crossing. The value below 1 for 10a is not secure: it passes 1 at $BI_D$ = <<flip:.1f>>, "
+    "**In the paper's fits** $\\sigma(\\alpha_w)/\\sigma(\\Lambda_r)$, from the covariance matrix with the inlet and wall temperatures taken as exact, is <<a:.1f>> at Pe 1.73, "
+    "<<b:.1f>> at Pe 407 and <<c:.1f>> at Pe 376 with $D/d$ = 2.33. The measured temperatures cancel from these ratios, which follow from the printed GZ and $BI_D$ and the sensor radii, so they do not test the rule against data. The first is a clear case; the other two lie near the crossing. The value below 1 for 10a is not secure: it passes 1 at $BI_D$ = <<flip:.1f>>, "
     "<<rel:.0f>> % above the printed <<bd10:g>>, which carries ± <<sb10:.0f>> %, and the paper notes that such a profile is not radially symmetric. (It adds that the mean over the four measured radii is still nearly symmetric, p. 1472.) "
-    "\n\nComparing only the printed σ(BI) with the printed σ(GZ), the paper's general statement holds in 9a, 9b and 10a (<<p1:g>> against <<q1:g>>, <<p2:g>> against <<q2:g>>, <<p3:g>> against <<q3:g>> %) and not in 10b (<<p4:g>> against <<q4:g>> %). "
+    "\n\nThe paper's general statement is on $\\alpha_w$, and the paper measures the uncertainty of $\\alpha_w$ by the sum $\\sigma_{BI} + \\sigma_{GZ}$ (p. 1472). That sum always exceeds $\\sigma_{GZ}$, so by this measure the statement holds in every panel (in 10b <<u4:g>> against <<q4:g>> %, from the printed box). "
+    "The sum leaves out that GZ and BI are correlated; with the computed correlation, and the wall temperature exact, the ratio is below 1 in 10a (<<c:.2f>>) and in 10b (<<p10b:.2f>> from the printed standard deviations, <<r10b:.3f>> from the page's own, which do not reproduce them). "
     "The paper follows the statement with the remark that $\\Lambda_r$ agrees with a known correlation in almost all cases (p. 1472), which this page does not examine.",
-    s=B["c5_star"], w=100 * B["c5_star_share"], lo=B["c5_low"], hi=B["c5_high"], qlo=B["c5_qw_low"], qhi=B["c5_qw_high"],
+    s=B["c5_star"], w=100 * B["c5_star_share"], t=B["c5_star_tw"], S=B["c5_S"], tc=B["c5_star_tw_cov"], f=B["c5_star"] / B["c5_star_tw"],
+    lo=B["c5_low"], hi=B["c5_high"], qlo=B["c5_qw_low"], qhi=B["c5_qw_high"],
     a=B["ratio_9a"], b=B["ratio_9b"], c=B["ratio_10a"], flip=B["c4_flip_10a"], bd10=M.BOX["10a"]["BD"],
-    rel=100 * (B["c4_flip_10a"] / M.BOX["10a"]["BD"] - 1), sb10=100 * M.BOX["10a"]["sB"],
-    **{f"p{i}": 100 * M.BOX[k]["sB"] for i, k in enumerate(M.PANELS, 1)}, **{f"q{i}": 100 * M.BOX[k]["sG"] for i, k in enumerate(M.PANELS, 1)})
+    rel=100 * (B["c4_flip_10a"] / M.BOX["10a"]["BD"] - 1), sb10=100 * M.BOX["10a"]["sB"], r10b=B["ratio_10b"], p10b=B["printed_10b"],
+    u4=100 * (M.BOX["10b"]["sB"] + M.BOX["10b"]["sG"]), q4=100 * M.BOX["10b"]["sG"])
+assert abs(B["c5_star_tw_cov"] / B["c5_star_tw"] - 1) < 1e-6   # two routes: closed form and covariance matrix
 say("**What stays unexplained** (no cause is suggested for any of these):\n\n"
     "- Abb. 6 (Pe 1, $D/d$ 51): the printed temperature differences give a wall share of <<p6:.3f>>, the paper's correlations <<c6:.3f>>.\n"
     "- Abb. 9b: the correlation of GZ and BI read from the four printed sums of squares is <<r9:.2f>>, the computed one <<q9:.2f>>.\n"
@@ -328,7 +336,8 @@ say("**Abb. 8.** The curves need $K_\\infty f(D/d)$, which the paper does not pr
     "and <<l5:.3f>> with 5.78.\n\n"
     "**Abb. 7** ($D/d$ 2.55, Pe 3878): 57.5 K of 66.1 K, a share of <<p7:.3f>>; the correlations, with the inputs of Abb. 8, give <<c7:.3f>>. "
     "**Abb. 6** ($D/d$ 51, Pe 1): 0.44 K of 2.2 K, a share of <<p6:.3f>>; the correlations give <<c6:.3f>>, a factor <<f6:.2f>> lower. This is a miss. "
-    "At the $BI_D$ of <<b51:.0f>> that the correlations give there, the line rule puts $\\sigma(\\alpha_w)$ at about <<ls:.0f>> times $\\sigma(\\Lambda_r)$.",
+    "At the $BI_D$ of <<b51:.0f>> that the correlations give there, the line rule puts $\\sigma(\\alpha_w)$ at about <<ls:.0f>> times $\\sigma(\\Lambda_r)$. "
+    "Abb. 8 also shows many shares measured by Nilles, which the page did not digitise; by eye, those for $D/d$ near 10 at Pe below about 20, where no curve is drawn, lie above what the correlations give, so Abb. 6 is not a lone miss.",
     K=B["c7_K"], n=B["c7_n"], r=B["c7_joint"], r3=B["c7_rms_Dd3"], r10=B["c7_rms_Dd10"], r30=B["c7_rms_Dd30"], e=_c30, l8=_low["8"], l5=_low["5.78"],
     p7=57.5 / 66.1, c7=B["abb7"], p6=0.44 / 2.2, c6=B["abb6"], f6=B["abb6_ratio"], b51=M.bi_d0(51), ls=M.bi_d0(51) / B["c5_star"])
 
@@ -406,7 +415,7 @@ for k, c in zip(M.SCORED, ("C0", "C1", "C3")):
     ax[0].plot(M.h_of(x), (b["Tw"] - T) / scale, "o", color=c, mfc="none", label=f"Abb. {k}")
     ax[0].plot(hh, hh + 2 / b["BD"], color=c)
 ax[0].set(xlabel="$h = (1 - (r/R)^2)/2$", ylabel=r"$(T_w - T)\,\Lambda_r/(\dot q_w R)$",
-          title="Developed profile: slope 1, intercept $2/BI_D$", xlim=(0, None), ylim=(0, None))
+          title="Line of a developed profile: slope 1, intercept $2/BI_D$\n(9b is not developed)", xlim=(0, None), ylim=(0, None))
 ax[0].legend(title="points; line: developed")
 _BD = np.geomspace(1, 60, 60)
 _x9 = DATA["panels"]["9b"][0]
@@ -423,10 +432,10 @@ plt.show()
 
 # %%
 say("| $\\sigma(\\alpha_w)/\\sigma(\\Lambda_r)$ | 9a | 9b | 10a |\n|---|---|---|---|\n"
-    "| covariance of the fit, digitised points | <<a1:.2f>> | <<a2:.2f>> | <<a3:.2f>> |\n"
+    "| covariance of the fit at the printed GZ and $BI_D$, sensor radii | <<a1:.2f>> | <<a2:.2f>> | <<a3:.2f>> |\n"
     "| straight line, $\\mathrm{rms}(h)BI_D/2$ | <<b1:.2f>> | <<b2:.2f>> | <<b3:.2f>> |\n"
     "| printed σ(GZ) and σ(BI) with the computed correlation | <<c1:.2f>> | <<c2:.2f>> | <<c3:.2f>> |\n\n"
-    "Verdict rules, fixed before the run: 9a above 2, 9b between 0.75 and 1.33, 10a below 1. Both first routes meet them. GZ and BI are strongly correlated (<<r1:.2f>>, <<r2:.2f>>, <<r3:.2f>>), "
+    "GZ and BI are strongly correlated (<<r1:.2f>>, <<r2:.2f>>, <<r3:.2f>>), "
     "and that is why $\\sigma(\\alpha_w)$ is <<s1:.0f>>, <<s2:.0f>> and <<s3:.0f>> %, not the sums $\\sigma_{BI} + \\sigma_{GZ}$ = 38.6, 9.5 and 51 % that the text of p. 1472 quotes for the same panels. The paper prints no correlation.\n\n"
     "Read from the printed sums of squares, taken as a linear estimate, the correlation is <<p1:.2f>>, <<p2:.2f>> and <<p3:.2f>>; on 9b this does not agree with the computed value.",
     **{f"a{i}": B[f"ratio_{k}"] for i, k in enumerate(M.SCORED, 1)}, **{f"b{i}": B[f"line_{k}"] for i, k in enumerate(M.SCORED, 1)},
@@ -545,7 +554,8 @@ SPEC = [  # (name, kind, options)
     ("ratio_free3_9b", "value", V(1e-3)), ("ratio_free3_10a", "value", V(1e-3)),
     *[(f"{n}_read{q}", "value", V(1e-3)) for n in ("rms", "rms9a") for q in "ABC"], ("shift2C_9b", "value", V(1e-3)),
     *[(n, "value", V(1e-4)) for n in ("c8_rel_lo", "c8_rel_hi", "c8_needed_rel", "c8_Dd_flip_rel", "c8_Pe_back", "c8_Pe_back_rel")],
-    ("c5_star", "value", V(1e-6)),
+    ("c5_star", "value", V(1e-6)), ("c5_star_tw", "value", V(1e-6)), ("c5_star_tw_cov", "value", V(1e-6)), ("c5_S", "value", V(1e-6)),
+    ("ratio_10b", "value", V(1e-3)),
     ("c5_star_share", "value", V(1e-6)),
     ("c5_dev_a", "bound", dict(min=-0.06, max=0.06, basis=CH, note="crossing at GZ 1 against 2/rms(h)")),
     ("c5_dev_b", "bound", dict(min=-0.06, max=0.06, basis=CH, note="crossing at GZ 5 against 2/rms(h)")),
@@ -604,6 +614,7 @@ ROWS = [  # (label, configuration, studies rerun)
     ("free parabola a + b r instead of a + b r^2", replace(C, power=1.0), ("weak",)),
     ("sensitivity: sums within 5 % instead of 10 % of the print", replace(C, sum_window=0.05), ("weak",)),
     ("printed standard deviations read 10 % high", replace(C, sigma_scale=1.1), ("readings",)),
+    ("wall temperature read with twice the noise of one sensor", replace(C, sw=2.0), ("crossing",)),
     ("crossing taken at GZ 10 and 20", replace(C, gz_cross=(10.0, 20.0)), ("crossing",)),
     ("core constants 8 and 5.78 exchanged", replace(C, nu_q=M.NU_T, nu_T=M.NU_Q), ("limits", "share")),
     ("5 d/D left out of Eq. 11", replace(C, b1=0.0), ("share", "abb8", "overall", "hennecke")),
@@ -636,9 +647,9 @@ print(f"\n{len(ROWS)} rows; {len(_caught)} of {len(claims.metrics)} claims are f
 print(f"run time (here {time.time() - T_START:.1f} s; " + ", ".join(f"{k} {v:.1f}" for k, v in TIMES.items()) + ")")
 
 # %% [markdown]
-# **Limits of the page.** The inferred inlet temperatures are the page's, not the paper's. The rule for the crossing holds for a developed profile, a known constant wall flux and
+# **Limits of the page.** The inferred inlet temperatures are the page's, not the paper's. The rule for the crossing holds for a developed profile, a known constant wall flux, a wall temperature known without error and
 # sensors spread evenly over the cross-section; sensors spread evenly in $r$ move it (break table). The correlations 10 and 11 are
-# tested against data only at the two wall shares of Abb. 6 and 7, and the paper's finding that $\alpha_w$ does not depend on the bed length (Abb. 13) is not examined. The straight-line form is
+# compared with the wall shares of Abb. 6 and 7 and with the curves of Abb. 8; the measured shares of Abb. 8 are not digitised, and the paper's finding that $\alpha_w$ does not depend on the bed length (Abb. 13) is not examined. The straight-line form is
 # elementary regression, and no novelty is claimed for it.
 
 # %% [markdown]
@@ -652,17 +663,18 @@ print(f"run time (here {time.time() - T_START:.1f} s; " + ", ".join(f"{k} {v:.1f
 # %% [markdown]
 # ## Reuse
 #
-# - **Before trusting a fitted wall coefficient, plot $T_w - T$ against $(1 - (r/R)^2)/2$.** A developed profile is a straight line with intercept $\dot q_w/\alpha_w$. With the wall flux
-#   known and equal noise, the ratio of the two relative uncertainties is then `rms_h(x) * BI_D / 2` with your sensor radii.
+# - **Before trusting a fitted wall coefficient from a bed with constant wall flux, plot $T_w - T$ against $(1 - (r/R)^2)/2$.** A developed profile is then a straight line with intercept $\dot q_w/\alpha_w$. With the flux and $T_w$ known and equal noise at the sensors,
+#   the ratio of the two relative uncertainties is `rms_h(x) * BI_D / 2`, $x = r/R$ of your sensors and $BI_D = \alpha_wD/\Lambda_r$; an uncertain $T_w$ makes it larger (see The published model).
+#   At constant wall temperature the profile is a Bessel function: it looks nearly straight, but the intercept does not give $\alpha_w$.
 # - **Quote the correlation of the two fitted groups,** or the standard deviation of $\alpha_w$ itself. The standard deviations of GZ and BI alone do not give it.
-# - **Do not back $\alpha_w$ out of an overall coefficient** when the wall share is small: `alpha_w_error(Dd, e)` gives the error at Pe → 0, developed, for a given error in $\Lambda_r$.
-# - **Another bed:** change `Dd`, the correlation constants and `Config`. For a velocity profile, multiply the time term of `RadialMarch` by $u(r)/u_0$.
+# - **Do not back $\alpha_w$ out of an overall coefficient** when the wall share is small: `alpha_w_error(Dd, e)` gives the error at Pe → 0, developed, for a given error in $\Lambda_r$. At constant flux a conductivity too low by more than the wall share allows leaves no wall coefficient, and the function raises a `ValueError` (at constant wall temperature it also stops with an error).
+# - **Another profile:** set `R_MM` to your tube radius and add your Pe, D/d, GZ, BI_D, standard deviations, four sums of squares and $T_w$ to `BOX`. **Another correlation:** set the 5 of Eq. 11 and the Prandtl number with `Config(b1=..., Pr=...)` and pass it as `cfg`; the other constants are numbers in the code of `bi_d0`, `bi_d` (1.3 stands in both), `lam_ratio` and `f_dd`. For a velocity profile, multiply the time term of `RadialMarch` by $u(r)/u_0$.
 # - **Related pages:** `A3.15` (constant wall temperature with a parabolic velocity; its plug-flow case has the limit 5.783), `A3.12` (the radial conductivity alone), `D2.5` (axial conduction in a bed).
 
 # %%
 # Numbers written in the opening, tied to their claims.
 claims.says("6.9", "c5_star")
-claims.says("2", "abb6_ratio")             # "about twice"
+claims.says("3.1", "c5_star_tw")
 
 # %%
 # Claims: prints every registered number, writes agreement.json for CI, and

@@ -1,0 +1,40 @@
+dataset_id: vs1983-porosity-curves
+title: 'Figs. 5, 6 and 17: the averaged porosity curves'
+status: complete
+provenance_tier:
+  tier: 4
+  note: DIGITISED figure reads, not data tables.
+source:
+  authors:
+  - Vortmeyer, D.
+  - Schuster, J.
+  year: 1983
+  title: Evaluation of steady flow profiles in rectangular and circular packed beds by a variational method
+  container: Chemical Engineering Science 38(10), 1691-1699
+  doi: 10.1016/0009-2509(83)85026-X
+  access: Publisher PDF held outside the repository, lawful access. No PDF and no page image is stored in this repository.
+  licence: all rights reserved (facts extracted; no figure or page image is reproduced)
+acquisition:
+  method: digitised
+  resolution: 300 ppi; read on a 4x enlargement (Figs. 5 and 6) and at native resolution (Fig. 17)
+  figure: Fig. 5 (dashed) and Fig. 6 (dashed), journal page 1693; Fig. 17 (full), journal page 1697
+  tool: poppler pdftoppm (300 ppi) + the planner's script digitise_d18.py, kept in the build notes (d18_data/),
+    not in the repository
+  procedure: 'Marker centres or line centres read by eye on enlarged page images, before any model value for them
+    was fitted. Axes from the printed ticks. Points nearer the wall than 0.25 d_p were left out: there the drawn
+    line merges with the line up to 1.'
+  operator: planner (Claude Opus 5.6, assisted); sidecar brought to the repository schema by the builder
+  date: '2026-12-24'
+  estimated_error: +-0.01 in porosity, +-0.02 in distance
+  completeness: smooth part of each curve
+conditions: Drawn approximation curves of the authors, not measurements.
+columns:
+- name: figure
+  unit: '-'
+  description: figure number
+- name: wall_distance_over_dp
+  unit: '-'
+  description: distance from the wall
+- name: porosity
+  unit: '-'
+  description: porosity

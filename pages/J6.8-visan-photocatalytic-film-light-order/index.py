@@ -26,17 +26,18 @@
 #
 # **Catalog ID:** `J6.8` · **Structures:** `S3`, `S6`, `S7` · **Tier:** T2
 #
-# **Recombination of the charge carriers is a known reason why the rate on a photocatalytic film can grow with the
-# square root of the light intensity. Visan et al. (2019) point out that slow diffusion of the reactant lowers the
-# order in light too; this page computes how far, for a rate proportional to the light and to the reactant
-# concentration. Diffusion inside a film lit from the liquid side takes the order from 1 down to 1/2, the same square
-# root, and stops there. With a laminar liquid channel 100 µm high above the film it does not stop: the order falls
-# from about 3/4 to below 1/3 within one decade of light and goes on towards zero. Over that decade the rate
-# constant calculated from the conversion stays within 9 % of a power law with an exponent close to 1/2, so scattered data need a wider range of light to show the
-# difference.**
+# The *order in light intensity* of a photocatalyst, a solid that uses light to drive a reaction, is 1 when the rate
+# is proportional to the light and 1/2 when it follows the square root of the light. Recombination of the charges that
+# the light makes is a known reason for 1/2; Visan et al. (2019) name slow diffusion of the reactant as another
+# possible explanation of orders that vary with the light, and this page computes its effect for a rate proportional
+# to the light and to the reactant concentration. **With a laminar liquid channel 100 µm high above a photocatalytic
+# film, diffusion takes the order from about 3/4 to below 1/3 within the decade of light around order 1/2, and on
+# towards zero.** Diffusion inside the film alone, lit from the liquid side, stops at 1/2, the textbook limit of
+# strong diffusion limitation in pores. In the channel, over that decade, the rate constant calculated from the conversion stays
+# within 9 % of a power law with an exponent close to 1/2, so a short series of scattered data can pass for a
+# square-root law.
 #
-# The *order in light intensity* is the slope of ln(rate) against ln(intensity): 1 when the rate is
-# proportional to the light, 1/2 when it follows its square root, 0 when more light changes nothing. For the channel
+# In numbers, the order is the slope of ln(rate) against ln(intensity); it is 0 when more light changes nothing. For the channel
 # with a first-order rate, the rate is here the rate constant that follows from the conversion, $-\ln(1-\text{conversion})$.
 #
 # **Conditions of these numbers.** The intrinsic order is 1. The channel is 100 µm high with one coated wall, the
@@ -116,14 +117,17 @@ def say(text, **v):
 # electron-hole recombination and photocatalytic reactions", an assumption that they find "unreliable" at
 # quantum efficiencies of "less than 1%". (The sentence does not name the assumption; the page reads it as that competition.) For
 # the rate that they take from Nielsen et al., proportional to the product of holes and electrons (Eqs. 1 to 3), the order
-# is 1; Nielsen et al. also allow a constant order below 1, as a property of the material (pp. 5350 and 5351). For the orders found
+# is 1; the review concludes that for ideal intrinsic semiconductors the rate is linear in light "if mass transfer is accurately
+# accounted for" (p. 5355). Nielsen et al. also allow a constant order below 1, as a property of the material (pp. 5350 and 5351). For the orders found
 # in the literature Visan et al. give "another possible explanation": at high intensity the reaction is fast and diffusion
 # prevails (p. 5351). They support it with another paper of their group, not consulted here, in which the order remains 1
 # over a wide range of light once transport is modelled. From Nielsen et al. they report an apparent order that falls to an asymptotic value as the catalyst gets thicker.
 #
 # This page puts numbers on that explanation. How low does diffusion push the order, how fast, and could one tell
-# from a measured line? That a rate limited by transport from the liquid does not depend on the light is
-# textbook film theory; the page computes how the order gets there.
+# from a measured line? Both ends are textbook results: a rate limited by transport from the liquid does not depend
+# on the light, and strong diffusion limitation inside a film gives order 1/2. The second also follows from the review for even light: the flux of
+# Eq. 8 goes as $\phi\tanh\phi$, and $\phi^2$ is proportional to the light (Eq. 18, $\gamma=1$). The page computes how the order gets
+# there when the light decays in the film and a channel lies above it.
 
 # %% [markdown]
 # ## The published model
@@ -257,7 +261,7 @@ for t, k in (("as printed", "c3_printed"), ("prefactor -1/phi only", "c3_prefact
 print(f"  {'both':<44} 1 + less than 1e-6 (here {B['c1_gap']:.1e})")
 say("With both terms repaired the formula and the solved layer agree to better than one part in a million at all 12 points. With one repair or none, "
     "the formula is off by a factor of at least <<m:.0f>> at some point. As printed its value also depends on the unit of length: "
-    "at $\\phi$ = 2 and a layer of 2 decay lengths it is <<u:.1e>> times larger in metres than in micrometres. The repaired form is for light from the "
+    "at $\\phi$ = 2, a decay length of 2 µm and a layer of 4 µm it is <<u:.1e>> times larger in metres than in micrometres. The repaired form is for light from the "
     "liquid side. At low light it tends to $(1-e^{-\\gamma\\alpha\\delta})/(\\gamma\\alpha\\delta)$ and not to 1, because it counts the loss of light in "
     "the layer as well as that of reactant. (This says nothing about the paper from which the review took the formula; the page did not consult it.)",
     m=B["c3_least_miss"] + 1, u=B["c2_unit_ratio"])
@@ -321,7 +325,7 @@ say("**Over one decade of light centred on order 1/2 the order falls from betwee
     "and between 0.40 and 0.60 over a factor of <<w3:.2f>> to <<w4:.2f>>.",
     a=B["c10_low_min"], b=B["c10_low_max"], c=B["c10_high_min"], d=B["c10_high_max"], n=B["cases"], e=named.span()["low"], f=named.span()["high"],
     w1=B["width_min"], w2=B["width_max"], w3=B["width40_min"], w4=B["width40_max"])
-say("Outside these ranges the fall is gentler. A channel ten times shorter ($X$ = 0.001) gives extremes of <<a:.3f>> and <<b:.3f>>, and a layer with $D_{eff}/D$ = 0.01 gives <<c:.3f>> and <<d:.3f>>.",
+say("For a shorter channel or a slower layer the fall is gentler. A channel ten times shorter ($X$ = 0.001) gives extremes of <<a:.3f>> and <<b:.3f>>, and a layer with $D_{eff}/D$ = 0.01 gives <<c:.3f>> and <<d:.3f>>.",
     a=B["short_low"], b=B["short_high"], c=B["slow_low"], d=B["slow_high"])
 _h = M.height_for_a_third()
 _, _L, _side = M.highest_upper_end(_h)
@@ -347,9 +351,9 @@ print("which resistance does what (first order; light from the liquid side, thic
 print("  no film, no resistance in the layer : order 1 at all light")
 print("  layer only                          : order 1 to 1/2, the end value")
 print(f"  film only                           : 1/(1 + Ca), a factor {(0.55 / 0.45) ** 2:.3f} in light inside the window")
-print(f"  layer and film                      : a decade inside the window needs Bi = km/(Deff alpha) = {B['c7_biot']:.2f}")
-say("**What it would take to look like a square-root law.** For the order to stay between 0.45 and 0.55 over a decade (first-order rate, light from the liquid side), the film Biot number on the decay length has to be <<b:.1f>>; "
-    "between 0.40 and 0.60, <<b4:.1f>>. At a tortuosity of 10 and a decay length of 1 µm, these are liquid films of <<f:.2f>> µm and <<f4:.2f>> µm. The channel's own film, $H/\\mathrm{Sh}$, is at least <<o:.1f>> µm for $X$ of 0.01 and more: "
+print(f"  layer and film                      : a decade inside the window needs Bi = km/(Deff alpha) of at least {B['c7_biot']:.2f}")
+say("**What it would take to look like a square-root law.** For the order to stay between 0.45 and 0.55 over a decade (first-order rate, light from the liquid side), the film Biot number on the decay length has to be at least <<b:.1f>>; "
+    "between 0.40 and 0.60, <<b4:.1f>>. At a tortuosity of 10 and a decay length of 1 µm, these are liquid films of at most <<f:.2f>> µm and <<f4:.2f>> µm. The channel's own film, $H/\\mathrm{Sh}$, is at least <<o:.1f>> µm for $X$ of 0.01 and more: "
     "<<r:.1f>> and <<r4:.1f>> times too thick. A thin layer needs a higher Biot number than a thick one (<<b3:.0f>> at 0.3 decay lengths).",
     b=B["c7_biot"], b4=B["c7_biot_40"], f=B["c8_film_um"], f4=B["c8_film_um_40"], o=np.floor(10 * B["c8_own_um"]) / 10, r=B["c8_ratio"], r4=B["c8_ratio_40"], b3=B["c9_biot_L03"])
 
@@ -640,20 +644,27 @@ print(f"run time (here {time.time() - T_START:.1f} s; " + ", ".join(f"{k} {v:.1f
 # For the first-order rate, little: the problem is linear, and Bessel functions and Galerkin modes from SciPy give the scan. pymrm supplies the
 # model that these do not reach, a layer and a channel in one operator with any rate law, any light profile and any velocity profile, solved
 # by `newton` with `NumJac`, and the checks `observed_orders`, `find_roots` and `check_jacobian`. The review has the order 1/2 from recombination, the remark
-# that diffusion lowers the order, and the asymptote with thickness (from Nielsen et al.), and it describes the laminar microreactor with a porous film on its wall (p. 5355). The numbers for the channel and for light through the support, the repair of Eq. 17, the
+# that diffusion lowers the order, the equations from which the order 1/2 of strong diffusion limitation in a film follows (Eqs. 8 and 18), and the asymptote with thickness (from Nielsen et al.), and it describes the laminar microreactor with a porous film on its wall (p. 5355). The numbers for the channel and for light through the support, the repair of Eq. 17, the
 # width of the half-order range and the saturating rate are the page's additions.
 
 # %% [markdown]
 # ## Reuse
 #
-# - **Before reading a mechanism from an order in light,** compute what transport alone would give:
-#   `Film(H=..., decay=..., ratio=..., L=..., X=..., side=...).span()` returns the orders at both ends of a decade and the misfit of the best power law
-#   (lengths in µm, `ratio` is $D_{eff}/D$, `L` in decay lengths; first order in the reactant only).
+# The functions and classes below are in `model.py`, imported here as `M` (so `M.Film`, `M.one_root`).
+#
+# - **Before reading a mechanism from an order in light,** compute what transport alone would give at your light. Take
+#   `F = Film(H=..., decay=..., ratio=..., L=..., X=..., side=...)` (lengths in µm, `ratio` is $D_{eff}/D$, `L` in decay lengths; first order in
+#   the reactant only). `F.order(t)` is the order at `t` $= \ln(k_f\,\ell^2/D_{eff})$, with $k_f$ the rate constant at the lit face and $\ell$ the decay
+#   length. If you know the conversion and not $k_f$, set `rate = -np.log(1 - conversion) / X` and find
+#   `t = one_root(lambda t: float(F.log_rate(t)) - np.log(rate), *F._range())`; this needs a rate below the plateau of transport from the liquid.
+#   `F.span()` returns the orders at both ends of the decade centred on order 1/2, which need not be your range, and the misfit of the best power
+#   law there.
 # - **Your own rate law:** `CoatedChannel(n, rate=f)` with `f(c)` relative to the rate at the feed concentration and `c` relative to the feed. Then
-#   `march(ch.strength(Lam), X)` gives the outlet concentration. For the order, take `rates = channel_rates(ch, X)`, find the light of order 1/2 with
+#   `march(ch.strength(Lam), X)` gives the outlet concentration. `rates = channel_rates(ch, X)` is the rate from the conversion, so its order also falls because the reactant runs out
+#   (first-order rate without any transport limit: 1/2 at 72 % conversion); read it as transport only while the conversion is a few per cent. Find the light of order 1/2 with
 #   `c = OrderCurve(rates, -7, 7, 21).at(0.5)` (a wide range of ln(light)), and give it to `local_decade(rates, c)`.
 # - **Your own light profile:** `light=g`, with `g(s)` the light at a distance `s` (µm) from the lit face, relative to that face.
-# - **Your own channel:** `H`, `thickness`, `ratio` and `velocity=v`, with `v(y)` relative to the mean over $0 \le y \le 1$.
+# - **Your own channel:** `H`, `thickness`, `ratio` and `velocity=v`, with `v(y)` relative to the mean over $0 \le y \le 1$ and $y = 0$ at the film.
 # - **Refine:** run 40, 80 and 160 cells. If you read an order from a curve through several light levels, add levels until it stops moving;
 #   a saturating rate needs more.
 # - **Related pages:** `B1.1` (effectiveness factor), `B1.7` (what Carberry's and Mears' criteria admit), `A3.15` and `I1.3` (channel with a reacting wall),

@@ -30,16 +30,17 @@
 # hydrogen out. Which change would recover more hydrogen: a better membrane, a better catalyst, or another pressure?
 #
 # **Hydrogen stops passing a palladium membrane when its pressure in the gas has fallen to the pressure behind it,
-# so for a feed of pure ammonia without sweep the feed pressure and the pressure behind the membrane alone set a
-# highest possible recovery. At 450 °C
-# and the lowest feed flow tested, doubling the feed pressure recovered more hydrogen than any better membrane or
-# catalyst could have: from 3 to 6 bar, with 1 bar behind the membrane, the measured recovery rose by 13.8 points,
+# so for a feed of pure ammonia, without sweep and with only hydrogen behind the membrane, the feed pressure and the pressure behind the membrane alone set a
+# highest possible recovery. At 450 °C, the lowest feed flow tested and 1 bar behind the membrane,
+# doubling the feed pressure recovered more hydrogen than any better membrane or
+# catalyst could have: from 3 to 6 bar the measured recovery rose by 13.8 points,
 # while at 3 bar it was only 4.7 points below that limit. This is arithmetic on the printed measurements; the paper
 # has no reactor model. At 5 bar and twice the feed flow little or nothing of this advantage is left: in this
 # page's fitted reactor models twice the feed pressure then gains about as much as twice the membrane and catalyst.**
 #
-# The other measured doubling, 2 to 4 bar, gained 36.8 points where 16.9 were open. At 2 to 6 bar and 0.5 L_N/min
-# the gas leaves with 1.07 to 1.19 bar of hydrogen. At 400 °C and 4 bar the reactor ends 37.3 points below its limit,
+# The other doubling measured with 1 bar behind the membrane, 2 to 4 bar, gained 36.8 points where 16.9 were open. A third, 1 to 2 bar
+# under vacuum (Fig. 7), gained only a few points; it cannot be set against its limit, because the permeate pressure is not printed.
+# In the 450 °C runs of Table 3 (2 to 6 bar, 0.5 L_N/min) the gas leaves with 1.07 to 1.19 bar of hydrogen. At 400 °C and 4 bar the reactor ends 37.3 points below its limit,
 # and no doubling of the pressure was measured there.
 
 # %%
@@ -116,11 +117,12 @@ def clock(name, t0):
 # side. Nitrogen stays behind and dilutes what is left, so the hydrogen pressure falls along the bed. Where it meets
 # the permeate pressure, permeation stops: the recovery has a ceiling that no membrane and no catalyst can pass.
 #
-# The paper reports experiments: conversion, recovery and purity at 400 to 450 °C, 2 to 6 bar and 0.5 to
+# The paper reports experiments: conversion, recovery and purity at 400 to 450 °C, 2 to 6 bar (down to 1 bar under vacuum) and 0.5 to
 # 1.0 L_N/min, with the permeate at atmospheric pressure or under vacuum. It explains its trends itself, and this page
 # puts numbers on that explanation; it does not correct it. The paper says that recovery rises with pressure "As the
 # driving force for hydrogen separation is higher" (p. 5), that vacuum raises that driving force (pp. 4, 6, 8), that a
-# higher feed lowers recovery through the residence time (p. 6), and that at 400 °C "the system is limited by kinetics"
+# higher feed lowers recovery through the residence time (p. 6), that a higher pressure lowers the purity of the hydrogen and
+# vacuum is a "potential solution" to that trade-off (p. 6), and that at 400 °C "the system is limited by kinetics"
 # (p. 5). It gives no limiting recovery and no hydrogen pressure at the exit.
 #
 # The formula of the ceiling is not new here: it is the pinch recovery of `H1.6` (its row E13, with
@@ -151,8 +153,10 @@ def clock(name, t0):
 #
 # **What the ceiling assumes:** steady state; pure ammonia feed; a permeate of (nearly) pure hydrogen at one total pressure
 # $p_p$; no sweep (none is mentioned); a retentate pressure nowhere above $P$. **What it does not assume:** a flow pattern,
-# a rate law, a permeation law or a temperature profile. Where the gas is below $p_p$ the membrane can only give hydrogen back and
-# the reaction only adds it, so the gas cannot leave below $p_p$; axial mixing does not change that.
+# a rate law, a permeation law or a temperature profile. Once the gas holds more hydrogen than $p_p$ it cannot
+# fall below $p_p$ again: there the membrane would only give hydrogen back, and the reaction adds it; axial mixing does not
+# change that. Every run with a positive recovery has been above $p_p$. A run that converts too little to get there takes
+# hydrogen from the permeate: its recovery is negative, so below $R_{max}(1)$ for $r$ < 3/4, but $R_{max}(X)$ is then no bound.
 #
 # **The page's own reactor (CHOSEN).** An isothermal, isobaric bed in plug flow, per mol of ammonia fed, with total flow $N$
 # and mole fractions $y_i$:
@@ -581,7 +585,8 @@ say("Doubling the feed pressure instead of halving the permeate pressure is wort
     "These are margins at the printed recoveries. With the recovery at 1.0 L_N/min <<s1:.1f>> or <<s2:.1f>> points higher, the largest margin of half the permeate pressure over twice the reactor "
     "becomes <<h1:.1f>> or <<h2:.1f>> points, above the CHOSEN 1 point. The closures with a positive margin then number <<m1:d>> and <<m2:d>> of <<n:d>>. "
     "Twice the feed pressure is more sensitive: with the recovery <<s1:.1f>> or <<s2:.1f>> points higher it gains <<a0:+.2f>> to <<a1:+.2f>> or <<b0:+.2f>> to <<b1:+.2f>> points more than twice the reactor, "
-    "positive in all <<n:d>> closures; with the recovery as much lower it gains less in all <<n:d>>. **At 1.0 L_N/min the repeatability of the runs, not the choice of closure, decides between these two.**",
+    "positive in all <<n:d>> closures; with the recovery as much lower it gains less in all <<n:d>>. **At 1.0 L_N/min the runs do not settle which of these two gains more: at the printed recovery that depends on the closure (twice the feed pressure is ahead in <<k0:d>> of <<n:d>>), and a recovery <<s1:.1f>> points higher or lower gives all <<n:d>> the same sign.**",
+    k0=sum(v > 0 for v in PRESS10),
     a0=min(PHIGH[M.SHIFTS[0]]), a1=max(PHIGH[M.SHIFTS[0]]), b0=min(PHIGH[M.SHIFTS[1]]), b1=max(PHIGH[M.SHIFTS[1]]),
     p0=min(PRESS10), p1=max(PRESS10), p2=min(PRESS06), p3=max(PRESS06), s1=M.SHIFTS[0], s2=M.SHIFTS[1], h1=max(HIGH[M.SHIFTS[0]]), h2=max(HIGH[M.SHIFTS[1]]),
     m1=sum(v > 0 for v in HIGH[M.SHIFTS[0]]), m2=sum(v > 0 for v in HIGH[M.SHIFTS[1]]), n=len(DESCRIBE))
@@ -1067,12 +1072,14 @@ for text, name in (("13.8", "gain_3to6"), ("4.7", "room_T3_P3"), ("36.8", "gain_
 #
 # - **Compute the room before changing the hardware.** `ceiling(P, p_perm)` minus the measured recovery is all that a membrane or a catalyst can still add, for pure ammonia and a permeate of
 #   pure hydrogen without sweep. If it is smaller than the gain you need, change the pressure ratio.
+#   That has a price, which the paper names (p. 6): from 3 to 6 bar the impurity of the recovered hydrogen rose from 110 to
+#   200 ppm (Table 3), and vacuum also lowers the purity and "makes the system more complex".
 # - **Know where the ceiling ends.** It falls to zero at $p_p/P$ = 3/4, the hydrogen fraction of cracked ammonia; above that no hydrogen can be recovered. The next cell runs the formula and the
 #   reactor up to that edge.
 # - **Do not take `Pi`, `kc` or `k` from this page.** Fit them to your own runs, with more than one rate law, and include runs
 #   well below their ceiling: near it wrong constants fit as well. `fit` assumes a permeate at 1 bar and the membrane of
 #   this paper: for other runs pass `pp` (bar) and `area` (your membrane area over 83.57 cm²). With a finite rate pass also
-#   `free=("Pi", "kc", "k")` and a start for `k` from `rate_constant`; otherwise `k` is held. `calibrate`, `levers`,
+#   `free=("Pi", "kc", "k")` and a start for `k` from `rate_constant` (pass it the `X`, `P` and `q` of your own bed without membrane); otherwise `k` is held. `calibrate`, `levers`,
 #   `lever_table` and `left_out` keep the permeate at 1 bar: for another one compare the remedies with
 #   `rx.recovery_pt(cl, P, q, pp=..., area=..., cat=...)`. For another temperature give `Closure` its `K`; the catalyst mass
 #   is `W_CAT` in `model.py`.

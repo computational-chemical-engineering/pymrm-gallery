@@ -320,11 +320,12 @@ def _run_job(i):
 
 def pmap(thunks, processes=None):
     """Run zero-argument callables, in forked worker processes on Linux when several cores exist (results in order, identical
-    to a serial run: every job is independent and deterministic), otherwise serially."""
+    to a serial run: every job is independent and deterministic), otherwise serially. The environment variable
+    ``GALLERY_PROCESSES`` sets the number of workers (1 runs serially)."""
     import multiprocessing as mp
     import os
     import sys
-    n = min(len(thunks), processes or (os.cpu_count() or 1), 12)
+    n = min(len(thunks), processes or int(os.environ.get("GALLERY_PROCESSES", 0)) or (os.cpu_count() or 1), 12)
     if n < 2 or not sys.platform.startswith("linux") or "fork" not in mp.get_all_start_methods():
         return [t() for t in thunks]
     _JOBS[:] = list(thunks)

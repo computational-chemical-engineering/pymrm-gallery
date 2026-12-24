@@ -1,0 +1,42 @@
+dataset_id: danilov2011-table2
+title: 'Table II of Danilov et al. (2011): model parameters'
+status: complete
+source:
+  authors:
+  - Danilov, D.
+  - Niessen, R. A. H.
+  - Notten, P. H. L.
+  year: 2011
+  title: Modeling All-Solid-State Li-Ion Batteries
+  container: Journal of The Electrochemical Society 158(3), A215-A222
+  doi: 10.1149/1.3521414
+  access: Publisher PDF held outside the repository, lawful access. No PDF and no page image is
+    stored in this repository.
+  licence: all rights reserved (facts extracted; no figure or page image is reproduced)
+acquisition:
+  method: table
+  resolution: digits as printed
+  figure: Table II, journal page A220
+  tool: read by eye from the page image (300 ppi)
+  procedure: Read digit by digit from the page image at 300 ppi.
+  operator: Claude Opus 5.6 (assisted)
+  date: '2026-12-22'
+  estimated_error: 'as printed'
+  completeness: 'all 12 rows'
+conditions: '25 C. Which entries are fitted follows the footnotes of the table'
+columns:
+- name: symbol
+  unit: '-'
+  description: 'symbol (page notation)'
+- name: value
+  unit: 'see unit'
+  description: 'value as printed'
+- name: unit
+  unit: '-'
+  description: 'unit as printed'
+- name: origin
+  unit: '-'
+  description: 'design, NDP analysis or model optimisation (footnotes a, b, c)'
+- name: description
+  unit: '-'
+  description: 'description'

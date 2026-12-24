@@ -4,12 +4,14 @@ import sys
 from pathlib import Path
 
 import numpy as np
+import pytest
 
 HERE = Path(__file__).resolve().parent
 sys.path.insert(0, str(HERE))
 sys.path.insert(0, str(HERE.parents[1] / "shared"))
 
 from gallery_utils import load_claims, load_data  # noqa: E402
+import model  # noqa: E402
 from model import Membrane, constants, lam_iso, psat  # noqa: E402
 
 PAGE = HERE.name
@@ -53,3 +55,24 @@ def test_stored_claim():
     stored = load_claims(PAGE)
     bound = 2 * C["eq18_ndrag_sat"] * l2**2 / C["eq18_lambda_ref"] ** 2
     assert np.isclose(bound, stored["r5_literal_bound"], rtol=1e-9, atol=0)
+
+
+def test_range_of_eq22(monkeypatch):
+    """lambda at or below 4 raises (interface value or solve_alpha); a constant D, or an own
+    d_lambda with its own lower limit in C, does not."""
+    C, l2, l3 = table()
+    args = (l3, C["J"], C["T_cell"], C["t_mem"])
+    for low in (3.2, 4.0):
+        with pytest.raises(ValueError, match="eq22_lambda_min"):
+            Membrane(50, low, *args, C).solve(1.7)
+    with pytest.raises(ValueError, match="eq22_lambda_min"):
+        Membrane(50, 3.9, *args, C).solve_alpha(0.3, 1.7)
+    Membrane(50, l2, *args, C).solve(1.7)
+    Membrane(50, 3.2, *args, C, d_const=4e-6).solve(1.7)
+    monkeypatch.setattr(model, "d_lambda", lambda lam, T, C, arrh=True: 4e-6 + 0.0 * lam)
+    own = dict(C, eq22_lambda_min=2.0)
+    a = Membrane(50, 3.2, *args, own).solve(1.7).alpha()
+    b = Membrane(50, 3.2, *args, C, d_const=4e-6).solve(1.7).alpha()
+    assert abs(a / b - 1) < 1e-9
+    with pytest.raises(ValueError, match="eq22_lambda_min"):
+        Membrane(50, 2.0, *args, own).solve(1.7)

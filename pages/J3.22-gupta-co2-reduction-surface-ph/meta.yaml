@@ -1,0 +1,70 @@
+# Page metadata. Validated against models.yaml by scripts/check_metadata.py.
+# models.yaml is canonical; this file must not contradict it.
+id: J3.22
+slug: gupta-co2-reduction-surface-ph
+title: "Gupta, Gattrell and MacDougall (2006): the pH and the CO2 at a cathode in bicarbonate, with the slow reactions of CO2"
+section: J
+status: published
+tier: T1
+priority: P1
+structures: [S3, S4]
+phases: [liquid-solid]
+
+authors:
+  - name: "PyMRM Gallery contributors"
+    orcid: null
+
+reference:
+  authors: ["Gupta, N.", "Gattrell, M.", "MacDougall, B."]
+  year: 2006
+  title: "Calculation for the cathode surface concentrations in the electrochemical reduction of CO2 in KHCO3 solutions"
+  container: "Journal of Applied Electrochemistry 36(2), 161-172"
+  doi: "10.1007/s10800-005-9058-y"
+  note: >
+    Read from the page images of the repository copy (journal page = PDF page + 159): Eqs. 1-9 (p. 163), Eqs. 10-21 and
+    Tables 1-4 (p. 164), Fig. 6 (p. 167), the text on hydrogen (p. 168), Fig. 8 and the Tafel slope (p. 169), Fig. 10 (p. 170), the pulse
+    (p. 171). No PDF and no page image is stored in the repository.
+
+also:
+  - authors: ["Weng, L.-C.", "Bell, A. T.", "Weber, A. Z."]
+    year: 2018
+    title: "Modeling gas-diffusion electrodes for CO2 reduction"
+    container: "Physical Chemistry Chemical Physics 20, 16973-16984"
+    doi: "10.1039/c8cp01319e"
+    note: "Table 1 (p. 16977) only: the rate constants of CO2 with water and with hydroxide and the ion diffusion coefficients."
+
+origin_not_consulted:
+  - authors: ["Hori, Y.", "et al."]
+    year: 1989
+    container: "ref. 9 of Gupta et al. (2006)"
+    note: "Not on disk; its partial currents are read second hand from Fig. 8 of Gupta et al."
+
+pymrm_min_version: "3.4.1"
+runtime_seconds: 152
+datasets:
+  - gupta2006-fig6-surface-ph.csv
+  - gupta2006-fig8-polarisation.csv
+  - gupta2006-fig10-surface-ph.csv
+  - gupta2006-fig10-surface-co2.csv
+  - check_values.csv
+
+validation:
+  - "every row of the check table (collocation, algebra and other finite-volume codes, not the page's code) agrees within its rtol before the first result"
+  - "the finite volumes reach both closed-form limits when the reaction of CO2 is made very fast and very slow, with the carbonate reaction fast"
+  - "the pH after the rest from a second route without pymrm, with the carbonate reaction at equilibrium"
+  - "self-convergence in the mesh and in the time step; the last mesh order misses its planned window and is reported as measured"
+  - "each claim has a break row that moves it"
+
+adds: >
+  Four coupled species with a mesh refined at the wall, steady and pulsed, in one Newton system with an exact
+  Jacobian. The limits and the pH at which the two CO2 reactions are equally fast are closed form.
+
+agreement: >
+  With hydrogen counted in Eq. 16 and the coefficients of bicarbonate and carbonate interchanged, the model redraws, at the chosen reference viscosity, Figs. 6a, 8 and 10 of the
+  paper (digitised model curves) and meets the printed pulse values. Fig. 6b also needs another value of the assumed rate constant of the carbonate reaction,
+  or depends on the mesh, which is not printed. The values are printed on the page and checked by CI.
+
+caveats: >
+  The page compares with no measured pH or CO2. The reference viscosity is chosen, the temperature of the rate
+  constant of CO2 with water is not checked, and the effect of that reaction on the rest pH depends on the pulse. Migration is left out of the main
+  results.

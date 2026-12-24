@@ -3,6 +3,8 @@
 import sys
 from pathlib import Path
 
+import pytest
+
 HERE = Path(__file__).resolve().parent
 sys.path.insert(0, str(HERE))
 sys.path.insert(0, str(HERE.parents[1] / "shared"))
@@ -32,3 +34,19 @@ def test_stored_factor():
     from pymrm.checks import find_roots
     s = find_roots(lambda i: M.solid_utilisation(i) - 0.8, 0.1, 5.0, n_scan=8, xtol=1e-12)["roots"][0]
     assert abs(s / (M.j_of_u(0.8) * 0.0475) / load_claims(PAGE)["c6_closed"] - 1) < 1e-9
+
+
+def test_phase_boundary_must_agree():
+    """A particle left at its default delta is refused by an electrode with another phase boundary."""
+    P = M.Params(delta=0.90)
+    for cls in (M.ShellParticles, M.QuasiSteadyShell):
+        with pytest.raises(ValueError, match="delta"):
+            M.Electrode(P, cls())
+    assert M.Electrode(P, M.QuasiSteadyShell(delta=P.delta)).particle.delta == M.Electrode(P).particle.delta == 0.90
+
+
+def test_count_of_the_shell():
+    """Counted at c_eq the pseudo-steady shell falls short of the resolved front by the stored claim."""
+    P = M.Params()
+    q = [M.Electrode(P, p).discharge(2.6)["cap"][2.5] for p in (None, M.QuasiSteadyShell(P.delta, count=P.delta))]
+    assert abs((q[0] - q[1]) / load_claims(PAGE)["count_eq_2.6"] - 1) < 1e-2

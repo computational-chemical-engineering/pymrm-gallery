@@ -10,7 +10,7 @@ source:
   access: >
     The equations are those of the paper (the isothermal packed-bed catalytic membrane reactor
     model, eqs. 1, 3 and 5, with Knudsen permeation of every species), closed by the named page
-    assumptions of the build plan's equations file (cocurrent plug flow, a stated rate form,
+    assumptions of the page (cocurrent plug flow, a stated rate form,
     equilibrium constants from standard thermodynamic data, gauge pressures). The paper prints no
     kinetics and no permeances; the values are not read from the paper but computed from these
     equations by a second route.

@@ -24,9 +24,11 @@ acquisition:
     Page rendered at 300 ppi with pdftoppm (vector figures, rasterised). Axes calibrated by an affine map fitted to
     the major ticks on all four frame sides (pixel = a + b value + s other pixel, which corrects page skew and
     shear; tick residuals at most 1 px), log axes in log10. Each symbol is located by normalised cross-correlation
-    (ncc) with a template cut from the figure's own legend, searched in a window of 7 px around a guess; the read is
-    the template's bounding-box centre (the legend symbol is cut the same way, so the offset cancels). Rule fixed
-    before any comparison: points with ncc below 0.4 are overlapped by curves or other symbols and are excluded from
+    (ncc) with a template cut from the figure's own legend, searched in a window of
+    14 px around a guess, and the guess was the value of the rebuilt model (reading U for the surface-to-bulk curve); the read is
+    the template's bounding-box centre (the legend symbol is cut the same way, so the offset cancels). No second
+    reading without a model value was made of this figure. Points
+    with ncc below 0.4 are overlapped by curves or other symbols and are excluded from
     every comparison on the page. Abscissae of the comparison are the nominal plotted temperatures (or pressures);
     the digitised abscissa is kept as a column. The builder swapped the labels desorption and diffusion_1um of the
     planner's file in every row: the values were read with the square (desorption) and triangle (diffusion)

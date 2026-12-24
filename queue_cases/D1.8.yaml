@@ -1,30 +1,31 @@
 id: D1.8
 section: D
-title: Radial voidage and velocity in narrow packed tubes
 catalog_reference: S3+S10
 priority: P1
 tier: T1
-structures: S3+S10
 status: needs-paper
+title: 'Flow near the wall of a packed tube: closed velocity formula, Brinkman equation and measured voidage (Vortmeyer and Schuster 1983)'
+source_decision: 'DECIDED BY THE PLANNER 2026-12-24 FROM THE PAGE IMAGES (300 PPI). ORIGIN ON DISK, READ IN FULL (CES 38(10)
+  1691-1699, PAGE = PDF + 1690). TWO MORE SOURCES ON DISK SUPPLY NUMBERS: GIESE, ROTTSCHAEFER AND VORTMEYER 1998 (AICHE J 44,
+  484-490; FITTED VISCOSITIES, FIGS. 3-6 AND P. 488) AND DE KLERK 2003 (AICHE J 49, 2022-2029; VOIDAGE, EQ. 3). NO TABLE OF VELOCITIES
+  IN ANY OF THEM. NOT PRINTED: C OF EQS. 5-6 AND THE STEP WIDTH (V), A FORMULA FOR THE MEASURED VOIDAGE AND THE FIT CRITERION (G).
+  BEY AND EIGENBERGER 1997 IS NOT ON DISK AND NOT NEEDED.'
+structures: [S3, S10]
 reference:
   authors:
   - Vortmeyer, D.
   - Schuster, J.
   year: 1983
-  title: Evaluation of steady flow profiles in rectangular and circular packed beds
-    by a variational method
-  container: Chemical Engineering Science 38 1691-1699
+  title: Evaluation of steady flow profiles in rectangular and circular packed beds by a variational method
+  container: Chemical Engineering Science 38(10) 1691-1699
   doi: 10.1016/0009-2509(83)85026-X
 paper:
-  on_disk: null
+  on_disk: /home/eajfpeters/Zotero/data/storage/5UV2EICG/Vortmeyer - 1983 - Evaluation of steady flow profiles in rectangular
+    and circular packed beds by a.pdf
   open_access: false
-  checked: '2026-12-13'
-blocker:
-  kind: paper
-  question: ''
-  detail: 'PDF not on disk; requested from zotero on 2026-12-13 (TR09 browser route).
-    Details and all references: docs/catalog-extension-2026-12.yaml.'
-  artifacts: []
-notes: 'Catalogue extension 2026-12-13. Data availability judged from abstracts: confirm
-  the paper prints its equations and data before building.'
-updated: '2026-12-13'
+  checked: '2026-12-24'
+blocker: null
+notes: 'The case file said needs-paper; all three papers are on disk. DOI from the PII in the PDF metadata (not printed). Misprints: V
+  Eq. 4 (f2 and 175 rho for the viscous Ergun factor), Eq. 18b ("x" for "+"), Eq. 23 (signs of a and n); G Fig. 7 caption (a and c swapped).
+  Structures as a list, not a string.'
+updated: '2026-12-24'

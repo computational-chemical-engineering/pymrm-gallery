@@ -1,0 +1,37 @@
+dataset_id: giese1998-fig7c-peaks
+title: 'Fig. 7c: height of the first maximum of the three calculated curves at Re_p 532'
+status: complete
+provenance_tier:
+  tier: 4
+  note: DIGITISED figure reads, not data tables.
+source:
+  authors:
+  - Giese, M.
+  - Rottschäfer, K.
+  - Vortmeyer, D.
+  year: 1998
+  title: Measured and modeled superficial flow profiles in packed beds with liquid flow
+  container: AIChE Journal 44(2), 484-490
+  doi: 10.1002/aic.690440225
+  access: Publisher PDF held outside the repository, lawful access. No PDF and no page image is stored in this repository.
+  licence: all rights reserved (facts extracted; no figure or page image is reproduced)
+acquisition:
+  method: digitised
+  resolution: 300 ppi; 1 px = 0.009 in velocity
+  figure: Fig. 7c, journal page 489
+  tool: poppler pdftoppm (300 ppi), rows of dark pixels listed with numpy
+  procedure: Centre of the pen stroke at the top of each curve (three pixels below its upper edge). Zero from the
+    axis line, scale from the faint grid lines at 1, 1.5 and 3.5 (116.4 px per unit).
+  operator: builder (Claude Opus 5.6, assisted)
+  date: '2026-12-24'
+  estimated_error: +-0.05 in velocity (half the pen stroke and the scale)
+  completeness: the first maximum of each of the three curves
+conditions: CALCULATED by the authors for the bed of spheres, D/d_p 9.3, wall voidage 1, Ergun constants. The caption
+  of Fig. 7 exchanges panels (a) and (c); the legend in the panel and p. 487 identify it.
+columns:
+- name: eta_eff_over_eta
+  unit: '-'
+  description: effective viscosity over that of the fluid
+- name: peak_v_over_vbar
+  unit: '-'
+  description: height of the first maximum over the mean velocity

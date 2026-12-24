@@ -2,10 +2,10 @@
   "page": "J4.1",
   "format": 2,
   "env": {
-    "pymrm": "3.4.0",
+    "pymrm": "3.4.1",
     "numpy": "2.5.4",
     "scipy": "1.18.1",
-    "openblas_coretype": "Haswell",
+    "openblas_coretype": "default",
     "threads": "1"
   },
   "metrics": {
@@ -225,6 +225,31 @@
       "value": 1.7380794668275377,
       "rtol": 0.01
     },
+    "rmsB_max_five_laws": {
+      "kind": "bound",
+      "value": 0.039554197746461614,
+      "max": 0.04,
+      "basis": "chosen",
+      "unit": "1/h",
+      "note": "largest route-B RMS of the five laws: 'all fit with a misfit below 0.04 1/h'"
+    },
+    "mu_max_interval": {
+      "kind": "value",
+      "value": 0.7794632271729464,
+      "rtol": 0.001
+    },
+    "levenspiel_eq3_dt_relerr": {
+      "kind": "bound",
+      "value": 1.6502688104935714e-11,
+      "max": 1e-08,
+      "basis": "tolerance",
+      "note": "Levenspiel's integrated eq. (3) at route B's Monod constants and predicted end biomass, against the printed dt; LSODA at rtol 1e-12"
+    },
+    "logmean_error_max": {
+      "kind": "value",
+      "value": 1.9139960771894864,
+      "rtol": 0.01
+    },
     "contois_map_mum_relerr": {
       "kind": "bound",
       "value": 2.6796158411402693e-08,
@@ -356,6 +381,91 @@
       "max": 1e-07,
       "basis": "tolerance",
       "note": "sep_contois over the route-B scatter"
+    },
+    "power_at_Nstar": {
+      "kind": "value",
+      "value": 0.7289732659019866,
+      "rtol": 0.05
+    },
+    "power_one_run_blackman": {
+      "kind": "value",
+      "value": 0.5942158975279908,
+      "rtol": 0.05
+    },
+    "Nhalf_blackman": {
+      "kind": "value",
+      "value": 0.8232144170884045,
+      "rtol": 0.05
+    },
+    "Nhalf_blackman_dof": {
+      "kind": "value",
+      "value": 1.1525001839237665,
+      "rtol": 0.05
+    },
+    "power_one_run_tessier": {
+      "kind": "value",
+      "value": 0.10282837596596243,
+      "rtol": 0.05
+    },
+    "Nhalf_tessier": {
+      "kind": "value",
+      "value": 6.485768693865828,
+      "rtol": 0.05
+    },
+    "Nhalf_tessier_dof": {
+      "kind": "value",
+      "value": 9.080076171412163,
+      "rtol": 0.05
+    },
+    "sep_moser_n3_over_scatter": {
+      "kind": "value",
+      "value": 1.6155686174898898,
+      "rtol": 0.05
+    },
+    "run2_KS_apparent": {
+      "kind": "value",
+      "value": 2.4020792447011075,
+      "rtol": 0.05
+    },
+    "run2_early_mu_contois": {
+      "kind": "value",
+      "value": 0.7864634449883083,
+      "rtol": 0.005
+    },
+    "run2_early_mu_monod": {
+      "kind": "value",
+      "value": 0.43552487673841755,
+      "rtol": 0.05
+    },
+    "run2_chi2": {
+      "kind": "value",
+      "value": 61.63657929070704,
+      "rtol": 0.05
+    },
+    "run2_similar_chi2": {
+      "kind": "value",
+      "value": 2.3121810733276926,
+      "rtol": 0.05
+    },
+    "run2_chi2_limit": {
+      "kind": "value",
+      "value": 21.02606981748307,
+      "rtol": 0.05
+    },
+    "run2_similar_power": {
+      "kind": "value",
+      "value": 0.12523839491361613,
+      "rtol": 0.05
+    },
+    "run2_same_inoculum_power": {
+      "kind": "value",
+      "value": 0.8301477455333132,
+      "rtol": 0.05
+    },
+    "run2_half_substrate_power": {
+      "kind": "value",
+      "value": 0.7626179448374911,
+      "rtol": 0.05
     },
     "Sf_crossing": {
       "kind": "value",
@@ -507,11 +617,6 @@
       "value": 0.9848061684475133,
       "rtol": 0.0001
     },
-    "blackman_Nstar_shortfall": {
-      "kind": "value",
-      "value": 0.303539187117714,
-      "rtol": 0.05
-    },
     "rawlings_Dc_closed_form": {
       "kind": "value",
       "value": 0.8333333333333334,
@@ -626,6 +731,19 @@
       "kind": "value",
       "value": 0.0406459891984897,
       "rtol": 0.001
+    },
+    "rmsA_imputed_Tessier": {
+      "kind": "value",
+      "value": 0.03566793031996509,
+      "rtol": 0.001
+    },
+    "routeA_imputed_tessier_first_margin": {
+      "kind": "bound",
+      "value": 0.004978058878524608,
+      "min": 0.0,
+      "basis": "chosen",
+      "unit": "1/h",
+      "note": "route-A Blackman RMS minus Tessier's with row 4 imputed: Tessier is then the best of the four two-parameter laws exactly when this is positive"
     },
     "routeA_imputed_blackman_margin": {
       "kind": "value",
@@ -753,6 +871,9 @@
     "rmsB_Blackman": [
       "0.03955"
     ],
+    "rmsB_max_five_laws": [
+      "below 0.04"
+    ],
     "rmsB_Tessier": [
       "0.02631"
     ],
@@ -801,6 +922,78 @@
     ],
     "Nstar_blackman": [
       "1.30"
+    ],
+    "power_at_Nstar": [
+      "0.73"
+    ],
+    "power_one_run_blackman": [
+      "0.59"
+    ],
+    "power_one_run_tessier": [
+      "0.10"
+    ],
+    "Nhalf_blackman": [
+      "0.82"
+    ],
+    "Nhalf_blackman_dof": [
+      "1.15"
+    ],
+    "Nhalf_tessier": [
+      "6.5"
+    ],
+    "Nhalf_tessier_dof": [
+      "9.1"
+    ],
+    "sep_moser_n3_over_scatter": [
+      "1.62"
+    ],
+    "sep_over_scatter_blackman": [
+      "1.10"
+    ],
+    "run2_early_mu_contois": [
+      "0.79"
+    ],
+    "run2_early_mu_monod": [
+      "0.44"
+    ],
+    "run2_KS_apparent": [
+      "2.40"
+    ],
+    "run2_chi2": [
+      "61.6"
+    ],
+    "run2_chi2_limit": [
+      "21.0"
+    ],
+    "run2_similar_chi2": [
+      "2.3"
+    ],
+    "run2_similar_power": [
+      "0.13"
+    ],
+    "run2_same_inoculum_power": [
+      "0.83"
+    ],
+    "run2_half_substrate_power": [
+      "0.76"
+    ],
+    "mu_max_interval": [
+      "0.78"
+    ],
+    "routeA_over_routeB_monod_rms": [
+      "1.7"
+    ],
+    "logmean_error_max": [
+      "1.9"
+    ],
+    "levenspiel_eq3_dt_relerr": [
+      "below 1e-8"
+    ],
+    "rmsA_imputed_Tessier": [
+      "0.0357"
+    ],
+    "routeA_imputed_tessier_first_margin": [
+      "above 0"
     ],
     "Dc_ratio_at_Sf20": [
       "1.83"
@@ -896,9 +1089,6 @@
     "balance_R2_loo_max_other": [
       "0.9848",
       "0.984806"
-    ],
-    "blackman_Nstar_shortfall": [
-      "30 %"
     ],
     "rawlings_Dc_closed_form": [
       "0.8333"
@@ -1081,8 +1271,66 @@
       "N* computed at 99 % instead of 95 %",
       "every separation measured at 3 of the 7 design points"
     ],
-    "blackman_Nstar_shortfall": [
-      "N* computed at 99 % instead of 95 %"
+    "power_at_Nstar": [
+      "power read as the chance that the excess alone passes the limit"
+    ],
+    "power_one_run_blackman": [
+      "power read as the chance that the excess alone passes the limit"
+    ],
+    "Nhalf_blackman": [
+      "power read as the chance that the excess alone passes the limit"
+    ],
+    "Nhalf_blackman_dof": [
+      "power read as the chance that the excess alone passes the limit"
+    ],
+    "power_one_run_tessier": [
+      "power read as the chance that the excess alone passes the limit"
+    ],
+    "Nhalf_tessier": [
+      "power read as the chance that the excess alone passes the limit"
+    ],
+    "Nhalf_tessier_dof": [
+      "power read as the chance that the excess alone passes the limit"
+    ],
+    "rmsB_max_five_laws": [
+      "the five laws evaluated at the printed average substrate"
+    ],
+    "sep_moser_n3_over_scatter": [
+      "the Moser truth given n = 1.5 instead of 3"
+    ],
+    "run2_chi2": [
+      "the second batch run given nearly the same starting substrate",
+      "Monod itself as the truth of both batch runs"
+    ],
+    "run2_KS_apparent": [
+      "the second batch run given nearly the same starting substrate"
+    ],
+    "run2_early_mu_contois": [
+      "the second batch run given nearly the same starting substrate"
+    ],
+    "run2_early_mu_monod": [
+      "the second batch run given nearly the same starting substrate"
+    ],
+    "run2_similar_chi2": [
+      "Monod itself as the truth of both batch runs"
+    ],
+    "run2_similar_power": [
+      "Monod itself as the truth of both batch runs"
+    ],
+    "run2_same_inoculum_power": [
+      "Monod itself as the truth of both batch runs"
+    ],
+    "run2_half_substrate_power": [
+      "Monod itself as the truth of both batch runs"
+    ],
+    "run2_chi2_limit": [
+      "the two fitted constants not counted in the two-run limit"
+    ],
+    "levenspiel_eq3_dt_relerr": [
+      "Levenspiel's eq. (3) with his C_M halved"
+    ],
+    "logmean_error_max": [
+      "the ARITHMETIC mean taken as the interval's average biomass"
     ],
     "Nstar_tessier": [
       "scatter taken from route A instead of route B",
@@ -1174,6 +1422,9 @@
       "mu itself from a forward difference over the ARITHMETIC-mean biomass"
     ],
     "rmsB_zero_order": [
+      "mu itself from a forward difference over the ARITHMETIC-mean biomass"
+    ],
+    "mu_max_interval": [
       "mu itself from a forward difference over the ARITHMETIC-mean biomass"
     ],
     "rmsB_Monod": [
@@ -1284,6 +1535,12 @@
     "rmsA_imputed_Blackman": [
       "the row-4 imputation left at the printed cell"
     ],
+    "rmsA_imputed_Tessier": [
+      "the row-4 imputation left at the printed cell"
+    ],
+    "routeA_imputed_tessier_first_margin": [
+      "the row-4 imputation left at the printed cell"
+    ],
     "routeA_imputed_blackman_margin": [
       "the row-4 imputation left at the printed cell"
     ],
@@ -1367,9 +1624,12 @@
     ]
   },
   "rows": {
-    "defined": 53,
-    "recorded": 53
+    "defined": 61,
+    "recorded": 61
   },
+  "rows_missing_only": [
+    "route-A Moser scan restricted to n <= 1.5"
+  ],
   "rows_nan": {
     "routeA_n_moser": [
       "route-A Moser scan restricted to n <= 1.5"

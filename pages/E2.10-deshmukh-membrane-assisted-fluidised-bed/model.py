@@ -34,7 +34,9 @@ OXYGEN = np.array([1, 2, 1, 1, 1, 1, 2, 0], dtype=float)
 class Reading:
     """Unprinted inputs, readings of ambiguous steps, and defects for the break table.
 
-    The defaults are the page's baseline: every closure as printed, in SI units.
+    The defaults are the page's baseline: the printed formulas in SI units, with the local gas velocity
+    in all bubble closures. The velocity is the page's choice; ``velocity="total"`` puts the overall
+    velocity, the paper's definition of u_0, in the diameter and rise formulas.
     """
 
     mu: float = 2.74e-5          # gas viscosity, Pa s (CHOSEN)
@@ -47,7 +49,7 @@ class Reading:
     growth: str = "SI"           # exponent 0.55 z/(H_mf D_T): "SI", "cm", or "z/D_T"
     bubble_inlet: str = "part 2"  # u_b,0: (1-F) u_tot delta_b0, or "part 1 Table 2": u_br,0 delta_b0
     expansion: str = "SI"        # exponent 0.275/D_T: "SI" or "cm"
-    velocity: str = "local"      # u_0 in the bubble closures: "local", "total", or "d_b total" (diameter alone)
+    velocity: str = "local"      # u_0: "local", "total" (overall, in diameter and rise), "d_b total" (diameter alone)
     cap: bool = False            # d_b0 limited to D_T
     membrane: str = "fraction"   # membrane gas split by phase fraction, or all to the "bubbles"
     mole_change: bool = True     # reactions change the gas flow
@@ -59,6 +61,9 @@ class Reading:
 
     @property
     def nu(self):
+        """Coefficients of the reactions; row 5 of ``NU`` is DME oxidation and takes ``nu_dme_hcho``."""
+        if len(NU) < 5:
+            raise ValueError("Reading.nu writes into row 5 of NU (DME oxidation): with fewer than five reactions, override Reading.nu")
         nu = NU.copy()
         nu[4, F_] = self.nu_dme_hcho
         nu[:, O] *= self.oxygen_use
@@ -70,14 +75,16 @@ class Reading:
 
 
 BASE = Reading()
+LOCAL = "local gas velocity (the page's choice)"      # the baseline
+OVERALL = "overall velocity in d_b and rise"          # u_0 as part 1 defines it (p. 5964)
 READINGS = {
-    "baseline: closures as printed, SI": BASE,
+    LOCAL: BASE,
     "exp(-0.55 z/D_T)": replace(BASE, growth="z/D_T"),
     "exp(-0.55 z/(H_mf D_T)) in cm": replace(BASE, growth="cm"),
     "u_b0 = u_br0 delta_b0 (part 1)": replace(BASE, bubble_inlet="part 1 Table 2"),
     "u_br0 delta_b0 and z/D_T": replace(BASE, bubble_inlet="part 1 Table 2", growth="z/D_T"),
     "exp(-0.275/D_T) in cm": replace(BASE, expansion="cm"),
-    "bubble closures at u_tot": replace(BASE, velocity="total"),
+    OVERALL: replace(BASE, velocity="total"),
     "d_b0 capped at D_T": replace(BASE, cap=True),
     "membrane gas to the bubbles": replace(BASE, membrane="bubbles"),
     "no mole change": replace(BASE, mole_change=False),

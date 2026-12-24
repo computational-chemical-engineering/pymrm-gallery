@@ -11,7 +11,7 @@ from __future__ import annotations
 import numpy as np
 from pymrm.checks import find_roots
 
-from model import F_CONST, R_GAS, ocp_n, ocp_p
+from model import F_CONST, R_GAS, d_e, ocp_n, ocp_p, sigma_e
 
 
 def half_unit(s):
@@ -75,7 +75,10 @@ def parameters(s, which="tuned", **change):
         simulation values (D_s,n of 1C; c_max, x_p at 100 % SOC, b = 1.5).
     **change
         Any key replaced after the set is built (break rows and variants), for
-        example ``b_n=2.91`` or ``Dsn=1.3e-14``.
+        example ``b_n=2.91`` or ``Dsn=1.3e-14``. The material functions are keys too:
+        ``ocp_n(x, Un_coef)``, ``ocp_p(x, Up_coef)``, ``d_e(c, P)``, ``sigma_e(c, P)``
+        (default eqs. 9, 8, 23, 24 in ``model.py``; ``c`` in mol/m3). ``I1C`` is a current
+        density and does not follow a changed ``area``.
     """
     f = lambda k: float(s[k])
     area = f("length") * f("width")
@@ -88,12 +91,18 @@ def parameters(s, which="tuned", **change):
              m_n=f("m_n"), m_p=f("m_p"), tplus=f("tplus"), ce0=f("ce0"), T=f("T"),
              area=area, I1C=f("I1C") / area, bv_factor=2.0,
              Up_coef=coefficients(s, "Up_coef"), Un_coef=coefficients(s, "Un_coef"),
+             ocp_n=ocp_n, ocp_p=ocp_p, d_e=d_e, sigma_e=sigma_e,
              De_coef=coefficients(s, "De_coef")[:3], sigma_e_coef=coefficients(s, "sigma_e_coef"))
     if which == "tuned":
         b = f("tuned_b")
         P.update(Dsn=f("tuned_Dsn"), Dsp=f("tuned_Dsp"), cmax_n=f("tuned_cmax_n"),
                  cmax_p=f("tuned_cmax_p"), xp100=f("tuned_xp100"), b_n=b, b_s=b, b_p=b)
+    if set(change) - set(P):
+        raise ValueError(f"unknown parameter(s) {sorted(set(change) - set(P))}; the keys are {sorted(P)}")
     P.update(change)
+    for k in ("eps_n", "eps_s", "eps_p", "act_n", "act_p"):
+        if not 0 < P[k] < 1:
+            raise ValueError(f"{k} = {P[k]:g}: volume fractions lie between 0 and 1")
     return P
 
 
@@ -136,8 +145,8 @@ def capacity_corner(s, which, side, electrode, area_printed=False):
 def ocv_path(P, Q):
     """Open-circuit voltage after ``Q`` Ah discharged from 100 % SOC (uniform particles)."""
     c = capacities(P)
-    return (ocp_p(P["xp100"] + Q / c["Qp_full"], P["Up_coef"])
-            - ocp_n(P["xn100"] - Q / c["Qn_full"], P["Un_coef"]))
+    return (P["ocp_p"](P["xp100"] + Q / c["Qp_full"], P["Up_coef"])
+            - P["ocp_n"](P["xn100"] - Q / c["Qn_full"], P["Un_coef"]))
 
 
 def ocv_slope(P, Q):

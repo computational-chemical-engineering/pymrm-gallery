@@ -1,19 +1,32 @@
 id: I1.5
 section: I
-title: Open-cell foam reactor
-catalog_reference: Boger & Heibel; Giani, Groppi & Tronconi (2005)
 priority: P2
 tier: T2
-structures: S6
 status: unclaimed
-reference: {}
+title: "Open-cell foam against a bed of spheres at the same pressure drop"
+catalog_reference: Giani, Groppi & Tronconi (2005)
+source_decision: 'DECIDED BY THE PLANNER 2026-12-23 FROM THE PAGE IMAGES (300 PPI). ORIGIN ON DISK, READ IN FULL (IECR 44(14)
+  4993-5002, PAGE = PDF + 4992). PRINTED: TABLES 1-2, EQS 1-19, CONVERSIONS 96 % (3000) AND 80 % (6000 CM3/MIN STP) FOR FOAM E, 6 MM.
+  FIGS 7, 8, 9, 14 DIGITISED BY THE PLANNER. MESSAGE CHANGED BY THE PLAN CHECK: FOAM AGAINST SPHERE BED. NOT PRINTED: DISPERSION, GAS PROPERTIES, DEPTHS OF A-D, TEMPERATURE OF Q (LEDGER X1-X7).
+  PERRY 7TH ED., HAWTHORN 1974, RICHARDSON 2003 NOT ON DISK AND NOT NEEDED.'
+structures: [S3]
+reference:
+  authors:
+  - Giani, L.
+  - Groppi, G.
+  - Tronconi, E.
+  year: 2005
+  title: Mass-Transfer Characterization of Metallic Foams as Supports for Structured Catalysts
+  container: Industrial & Engineering Chemistry Research 44(14) 4993-5002
+  doi: 10.1021/ie0490886
 paper:
-  on_disk: [/home/eajfpeters/papers/pymrm-gallery/Boger2004-monolithic-catalysts-chemical-industry-IECR43-4602.pdf, Giani2005-mass-transfer-metallic-foams-structured-catalysts-IECR44-4993.pdf]
+  on_disk:
+  - /home/eajfpeters/papers/pymrm-gallery/Giani2005-mass-transfer-metallic-foams-structured-catalysts-IECR44-4993.pdf
+  - /home/eajfpeters/papers/pymrm-gallery/BOOK-FromentDeWildeBischoff-2011-chemical-reactor-analysis-and-design-3ed.pdf
+  - /home/eajfpeters/papers/pymrm-gallery/Boger2004-monolithic-catalysts-chemical-industry-IECR43-4602.pdf
   open_access: null
-  checked: '2026-12-13'
-  identified_by: >
-    Title pages verified on 2026-12-13 (title, first author, journal); see docs/papers-inventory.yaml.
+  checked: '2026-12-23'
 blocker: null
-notes: '2026-11-19: arrived and on disk: boger2004monolithic. Still needed (Zotero
-  "Needed for planned pages", see needed-remaining.bib): giani2005mass.'
-updated: '2026-12-13'
+notes: 'Boger, T., Heibel, A. K. & Sorensen, C. M. (2004), IECR 43(16) 4602-4611, doi 10.1021/ie030730q: background only. The old note
+  "still needed: giani2005mass" is stale. Structure corrected from S6 to S3. Sample F is an anisotropic cell (p. 4997).'
+updated: '2026-12-23'

@@ -714,6 +714,26 @@
       "value": 6.858300515268384,
       "rtol": 1e-06
     },
+    "c5_star_tw": {
+      "kind": "value",
+      "value": 3.1159308151752976,
+      "rtol": 1e-06
+    },
+    "c5_star_tw_cov": {
+      "kind": "value",
+      "value": 3.1159308151752945,
+      "rtol": 1e-06
+    },
+    "c5_S": {
+      "kind": "value",
+      "value": 0.3269470940448502,
+      "rtol": 1e-06
+    },
+    "ratio_10b": {
+      "kind": "value",
+      "value": 0.08994636737169481,
+      "rtol": 0.001
+    },
     "c5_star_share": {
       "kind": "value",
       "value": 0.538419585186018,
@@ -1003,8 +1023,8 @@
     "c5_star": [
       "6.9"
     ],
-    "abb6_ratio": [
-      "2"
+    "c5_star_tw": [
+      "3.1"
     ]
   },
   "breaks": {
@@ -1477,6 +1497,12 @@
       "correlation of GZ and BI set to 0",
       "slope and intercept exchanged"
     ],
+    "ratio_10b": [
+      "reading: constant wall temperature series",
+      "reading: the printed BI_D is BI",
+      "correlation of GZ and BI set to 0",
+      "slope and intercept exchanged"
+    ],
     "bd_lo_9a": [
       "sensitivity: sums within 5 % instead of 10 % of the print"
     ],
@@ -1547,6 +1573,17 @@
       "sensor radii spread evenly in r"
     ],
     "c5_star": [
+      "sensor radii spread evenly in r"
+    ],
+    "c5_star_tw": [
+      "sensor radii spread evenly in r",
+      "wall temperature read with twice the noise of one sensor"
+    ],
+    "c5_star_tw_cov": [
+      "sensor radii spread evenly in r",
+      "wall temperature read with twice the noise of one sensor"
+    ],
+    "c5_S": [
       "sensor radii spread evenly in r"
     ],
     "c5_star_share": [
@@ -1745,7 +1782,7 @@
     ]
   },
   "rows": {
-    "defined": 26,
-    "recorded": 26
+    "defined": 27,
+    "recorded": 27
   }
 }

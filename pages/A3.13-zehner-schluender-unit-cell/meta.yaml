@@ -78,6 +78,6 @@ agreement: >
   checked by CI.
 
 caveats: >
-  The gas conductivity is not printed and is recovered from the printed predictions, so for the formula the
+  The gas conductivity is plotted but not tabulated, and is recovered from the printed predictions, so for the formula the
   comparison is that of the printed column. The contact disc and the local gas gap are the page's readings.
   The page does not claim that rarefied gas explains the data. No radiation and no flow.

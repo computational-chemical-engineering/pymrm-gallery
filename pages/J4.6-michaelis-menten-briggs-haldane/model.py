@@ -38,6 +38,10 @@ def s_closed(t, s0, rm, KM):
     ndarray
         C_A(t) from K_M ln(s0/s) + (s0 - s) = r_m t, inverted with the principal
         branch of Lambert W.
+
+    Notes
+    -----
+    The exponential overflows, and the result is inf, when s0/KM exceeds about 700.
     """
     z = (s0/KM)*np.exp((s0 - rm*np.asarray(t, float))/KM)
     return KM*np.real(lambertw(z, 0))

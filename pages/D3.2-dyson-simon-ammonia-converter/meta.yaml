@@ -32,20 +32,20 @@ reference_read_from:
   doi: "10.1021/i160028a013"
   note: >
     Read in full from the page images at 300 ppi (the document of page C2.3): the plug-flow balance (Eqs 14 and 15), Figure 2,
-    Eqs 39 and 40. It prints no converter design, heat of reaction or heat capacity. No PDF and no page image is stored in the repository.
+    Eqs 39 and 40. It prints no bed volumes, feed rate, heat of reaction or heat capacity. No PDF and no page image is stored in the repository.
 
 pymrm_min_version: "3.4.0"
 modules: [closed_form.py]
-runtime_seconds: 224
+runtime_seconds: 450
 datasets:
   - dyson-simon-1968-fig2-noses.csv
   - dyson-simon-1968-fig2-trajectory.csv
   - check_values.csv
 
 validation:
-  - "PRIMARY - two chosen four-bed converters (cold-shot and intercooled) at 150, 225 and 300 atm, the bed integral with Eq 39 against the band of the paper's pellet model under four readings (pellet solved with pymrm at every Gauss-Legendre node of every bed, Richardson of 400 and 800 cells), rule fixed in the plan, with the planner's check values known: Eq 39 agrees (AGREE) for 17 <!-- claim: r4_agree_total --> of 21 <!-- claim: r4_beds_total --> distinct beds, 12 <!-- claim: r4_agree_quench --> of them quench beds, is MARGINAL for 2 <!-- claim: r4_marginal_total --> and fails for 2 <!-- claim: r4_fail_total -->, the last intercooled bed at 150 and 225 atm, where Eq 39 stays above 1 over the whole bed (smallest values 1.0282 <!-- claim: r4_xi39_min_I150_b4 --> and 1.0428 <!-- claim: r4_xi39_min_I225_b4 -->); no verdict is undecided (0 <!-- claim: r4_undecided_beds -->); the failures depend on the chosen bed inlet temperature (with beds 2 to 4 of the intercooled converter at 703.15 K no bed fails<!-- claim: r4_tin703_fail_total -->, at 733.71 K every bed agrees<!-- claim: r4_tin734_nonagree_total -->) and the thresholds were fixed in the plan, with the planner's check values known (under page C2.3's thresholds of 2% and 10% one bed fails<!-- claim: r4_c23rule_fail_total -->)"
+  - "PRIMARY - two chosen four-bed converters (cold-shot and intercooled) at 150, 225 and 300 atm, the bed integral with Eq 39 against the band of the paper's pellet model (pellet solved with pymrm at every Gauss-Legendre node of every bed, Richardson of 400 and 800 cells), rule fixed in the plan, with the planner's check values known: with Eq 37 as printed (the compressibility of Eq 34 taken as 1 or from Eqs 6 to 8) Eq 39 is within 4% <!-- claim: r4p_within_tol --> of the band for 19 <!-- claim: r4p_within4_total --> of 21 <!-- claim: r4_beds_total --> distinct beds, AGREE for 9 <!-- claim: r4p_agree_total -->, MARGINAL for 10 <!-- claim: r4p_marginal_total --> and FAIL for 2 <!-- claim: r4p_fail_total -->, the last intercooled bed at 150 and 225 atm, where Eq 39 stays above 1 over the whole bed (smallest values 1.0282 <!-- claim: r4_xi39_min_I150_b4 --> and 1.0428 <!-- claim: r4_xi39_min_I225_b4 -->); with two further readings that leave the inerts out of the numerator of Eq 37 (which the paper does not print) the band is wider and the counts are 17 <!-- claim: r4_agree_total -->, 2 <!-- claim: r4_marginal_total --> and 2 <!-- claim: r4_fail_total --> (12 <!-- claim: r4_agree_quench --> quench beds AGREE); no verdict is undecided (0 <!-- claim: r4_undecided_beds -->); the failures depend on the chosen bed inlet temperature (for the 8 <!-- claim: r4_tin_beds_total --> beds of the intercooled converters at 150 and 225 atm, with beds 2 to 4 at 703.15 K no bed fails<!-- claim: r4p_tin703_fail_total --> (all four readings: none<!-- claim: r4_tin703_fail_total -->), at 733.71 K 2 <!-- claim: r4p_tin734_nonagree_total --> are not AGREE with Eq 37 as printed and none<!-- claim: r4_tin734_nonagree_total --> with all four readings) and the thresholds were fixed in the plan, with the planner's check values known (with 2% <!-- claim: r4_loose_agree_tol --> and 10% <!-- claim: r4_loose_fail_tol --> on the bed volume 1 <!-- claim: r4_loose_fail_total --> bed fails; page C2.3's rule is set on the effectiveness factor at a point and counts Eq 39 above 1 as a failure, which holds at every point of both failing beds)"
   - "the maximum-rate locus, obtained by solving the condition derived from Eqs 1, 2, 6 to 8 and 18, passes within the reading error of 5 <!-- claim: r2_nose_within_reading_error --> of the 5 digitised maxima of Figure 2's contours; the heat of reaction derived from Eq 2 and Eqs 6 to 8 is -26123 <!-- claim: r1_dH_real_TC --> cal/mol N2 at 150 atm and 723.15 K (not printed in the paper)"
-  - "heat-capacity sensitivity (the chosen value): 16 <!-- claim: r4_cp6p3_agree -->, 3 <!-- claim: r4_cp6p3_marginal --> and 2 <!-- claim: r4_cp6p3_fail --> beds AGREE, MARGINAL and FAIL at 6.3 cal/(mol K); 17 <!-- claim: r4_cp7p7_agree -->, 1 <!-- claim: r4_cp7p7_marginal --> and 3 <!-- claim: r4_cp7p7_fail --> at 7.7 cal/(mol K)"
+  - "heat-capacity sensitivity (the chosen value 7.0 <!-- claim: r4_cp_base --> cal/(mol K)), with Eq 37 as printed: 7 <!-- claim: r4p_cp6p3_agree -->, 12 <!-- claim: r4p_cp6p3_marginal --> and 2 <!-- claim: r4p_cp6p3_fail --> beds AGREE, MARGINAL and FAIL at 6.3 <!-- claim: r4_cp_low --> cal/(mol K); 7 <!-- claim: r4p_cp7p7_agree -->, 11 <!-- claim: r4p_cp7p7_marginal --> and 3 <!-- claim: r4p_cp7p7_fail --> at 7.7 <!-- claim: r4_cp_high --> cal/(mol K); with all four readings 16 <!-- claim: r4_cp6p3_agree -->, 3 <!-- claim: r4_cp6p3_marginal --> and 2 <!-- claim: r4_cp6p3_fail --> at 6.3 <!-- claim: r4_cp_low --> and 17 <!-- claim: r4_cp7p7_agree -->, 1 <!-- claim: r4_cp7p7_marginal --> and 3 <!-- claim: r4_cp7p7_fail --> at 7.7 <!-- claim: r4_cp_high -->"
 
 adds: >
   For the verdict, pymrm contributes the pellet solve at every quadrature node (B1.1's finite-volume Pellet through C2.3's mapping:
@@ -53,10 +53,10 @@ adds: >
   noses, and observed_orders and residual_check for the validation. The bed integral uses Gauss-Legendre quadrature in conversion, and the locus is obtained numerically from the stationarity condition. What the page adds to the paper is the question: Eq 40 with Eq 39 against the paper's own pellet model on the bed volume.
 
 agreement: >
-  Eq 39 agrees with the band of the pellet model for 17 <!-- claim: r4_agree_total --> of 21 <!-- claim: r4_beds_total --> distinct beds of the two chosen converters and fails
-  for the last intercooled bed at 150 and 225 atm.
+  With Eq 37 as printed, Eq 39 gives the bed volume within 4% <!-- claim: r4p_within_tol --> of the pellet model for 19 <!-- claim: r4p_within4_total --> of 21 <!-- claim: r4_beds_total --> distinct beds of the two chosen converters
+  and fails (5% <!-- claim: r4_fail_tol --> or more) for the last intercooled bed at 150 and 225 atm.
 
 caveats: >
-  The converters, the heat capacity, the inlet and the exit rule are the page's choices (the paper prints no converter design, heat of reaction or heat capacity); the page does not
+  The converters, the heat capacity, the inlet and the exit rule are the page's choices (the paper prints no bed volumes, feed rate, heat of reaction or heat capacity); the page does not
   reproduce the paper's own converter computations (Figure 4) or compare with Nielsen's data, and claims nothing about Temkin and Pyzhev or Nielsen. The counts are for this family of converters,
   not a rule, and the page names no cause for the failures of Eq 39.

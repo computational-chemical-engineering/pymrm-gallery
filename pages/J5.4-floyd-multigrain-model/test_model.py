@@ -38,3 +38,13 @@ def test_growing_particle():
 def test_stored_claim():
     """A stored claim: the critical modulus of the quasi-steady slope."""
     assert abs(M.study_critical()["c16_alpha"] / load_claims(PAGE)["c16_alpha"] - 1) < 1e-7
+
+
+def test_both_levels_together():
+    """Eqs. 23, 42 and 40 in turn at the rate constant found give back eta_s and the observed rate."""
+    gas = dict(D_l=1e-4, meq=0.5)
+    r = M.corner(M.TABLE1["PEg"], 2.0, **gas)
+    es, el, rate = M.corner_at(r["kC"], M.TABLE1["PEg"], 2.0, **gas)
+    assert abs(es / r["eta_s"] - 1) < 1e-10 and abs(rate / 4000.0 - 1) < 1e-10
+    slurry = M.corner(M.TABLE1["PEs"], 2.0)
+    assert not slurry["kC"] > 0.0 and slurry["cap"] < 4000.0

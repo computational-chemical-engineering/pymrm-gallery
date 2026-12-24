@@ -1,22 +1,29 @@
 id: F2.8
 section: F
-title: Bubble column with PBE (bubble size distribution)
 catalog_reference: Luo & Svendsen; Prince & Blanch
-priority: P3
-tier: T2
-structures: S11
 status: unclaimed
+title: "Prince and Blanch (1990): higher up their bubble column the largest bubbles came at a lower gas rate"
+source_decision: 'DECIDED BY THE PLANNER 2026-12-24 FROM THE PAGE IMAGES (300 PPI). ORIGIN PRINCE AND BLANCH 1990, ON DISK, ALL 15 PAGES READ (PAGE = PDF + 1484).
+  TEST DATA: FIG. 6 (P. 1493), DIGITISED ON PAGE J2.9. THE PAPER COMPUTES EQUILIBRIUM SIZES ONLY (PP. 1491, 1494). HOLD-UP: AKITA AND YOSHIDA 1973 EQ. 11. SECOND BREAKAGE KERNEL: LUO AND
+  SVENDSEN 1996 EQ. 27 (PAGE J2.8). GAS DISPERSION SCALE: DECKWER 1974 EQ. 1, A LIQUID VALUE (PAGE F2.1). ALL ON DISK; NOTHING IS WAITED FOR.'
+tier: T1
+priority: P2
+structures: [S2, S3, S11]
 reference:
-  doi: 10.1002/aic.690420505
+  authors:
+  - Prince, M. J.
+  - Blanch, H. W.
+  year: 1990
+  title: 'Bubble coalescence and break-up in air-sparged bubble columns'
+  container: AIChE Journal 36(10) 1485-1499
+  doi: 10.1002/aic.690361004
 paper:
   on_disk:
-  - /home/eajfpeters/papers/pymrm-gallery/Luo1996-drop-bubble-breakup-turbulent-AIChEJ42-1225.pdf
   - /home/eajfpeters/papers/pymrm-gallery/Prince1990-bubble-coalescence-breakup-sparged-columns-AIChEJ36-1485.pdf
+  - /home/eajfpeters/papers/pymrm-gallery/Luo1996-drop-bubble-breakup-turbulent-AIChEJ42-1225.pdf
   open_access: null
-  checked: '2026-07-31'
+  checked: '2026-12-24'
 blocker: null
-notes: 'DOI corrected 2026-11-19: Luo & Svendsen, AIChE J. 42 (1996), first named
-  in the catalogue; Prince & Blanch is 10.1002/aic.690361004. The previous DOI was
-  a 2025 dissertation.'
-updated: '2026-11-19'
-doi_source: crossref-auto
+notes: 'Case file error: its reference doi was that of Luo and Svendsen (10.1002/aic.690420505), without authors; the column, the data and the kernels are those of Prince and Blanch. Tier and
+  priority were T2 and P3. Akita and Yoshida 1974 (10.1021/i260049a016) is background: one height (150 cm), read there as a coalescence-breakup balance.'
+updated: '2026-12-24'

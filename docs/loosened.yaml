@@ -1779,3 +1779,195 @@
   metric: T_high
   date: 2026-12-23
   reason: "866.3 -> 865.3: the slower step 6 of this row takes the fitted factor 0.187 that the text names, instead of 0.177 (same mean error on the fine grid); tolerance unchanged"
+- page: H1.2
+  metric: fig10b_margin
+  date: 2026-12-23
+  reason: "the pass of the Fig. 10b threshold was built in (the search window was centred on the model's value); replaced by fig10b_n_within, fig10b_n_miss, fig10b_rest_max and the four fig10b_dev_ claims"
+- page: H1.2
+  metric: fig10b_score
+  date: 2026-12-23
+  reason: "reading L does not meet the 0.010 threshold once the four symbols are read correctly; the largest deviation is still the claim fig10b_score_L, and the four deviations are claims of their own"
+- page: H1.2
+  metric: fig10b_read_max
+  date: 2026-12-23
+  reason: "the largest read, 1.0088, was a row (10 um, 400 K) where the figure shows no symbol of that series; the row is removed"
+- page: H1.2
+  metric: fig10b_n_above_one
+  date: 2026-12-23
+  reason: "it counted the reads above full coverage, which no longer decide anything; no statement uses it any more"
+- page: H1.2
+  metric: fig10b_score_le_one
+  date: 2026-12-23
+  reason: "it was the score without reads above full coverage, which no longer decides anything; replaced by fig10b_rest_max and the four fig10b_dev_ claims"
+- page: H1.2
+  metric: fig10b_score_all_points
+  date: 2026-12-23
+  reason: "it was the score without the ncc rule; no row of the corrected file falls under that rule, so it would equal fig10b_score_L"
+- page: H1.2
+  metric: fig10b_score_Tdig
+  date: 2026-12-23
+  reason: "the text no longer makes a pass or fail statement on Fig. 10b that depends on the temperatures; replaced by fig5a_score_Tdig and fig5b_score_Tdig for the flux figures"
+- page: H1.2
+  metric: fig10b_n
+  date: 2026-12-23
+  reason: "the file was read again: 34 visible symbols, all compared, instead of 32 kept rows of 41 (seven rows had no visible symbol of their series)"
+- page: J5.1
+  metric: r3_quad_gap
+  date: 2026-12-23
+  reason: "the README no longer repeats this number (the sentence went when Ray's own formulas between the end cases were credited); the claim, its value and its check are unchanged and the notebook prints it from the computation"
+- page: J5.1
+  metric: r3_quad_gap_events
+  date: 2026-12-23
+  reason: "the README no longer repeats this number (the sentence went when Ray's own formulas between the end cases were credited); the claim, its value and its check are unchanged and the notebook prints it from the computation"
+- page: F1.9
+  metric: r4_ub_rz_overtakes
+  date: 2026-12-23
+  reason: "it found where the residuals of two forms cross when both get the same imposed terminal velocity (both fit badly there), and was quoted as the result of a free velocity; replaced by the least-squares fit of the velocity for each form: r4_fit_ub_*, r4_fit_rms_*, r4_fit_best, r4_fit_second"
+- page: F1.9
+  metric: r2_c_pair
+  date: 2026-12-23
+  reason: "value corrected from 0.1363 to 0.107677 m/s: the kinematic wave speed at fixed total flux is (1 - eps) dj_h/deps, not dj_h/deps; checked by the front speed of a finite-volume run (r2_c_front, v1_wave_front_gap)"
+- page: F1.9
+  metric: r2_c_gw_ucrit
+  date: 2026-12-23
+  reason: "value corrected from 0.132759 to 0.103880 m/s for the same reason as r2_c_pair"
+- page: J5.4
+  metric: c13_gas_margin
+  date: 2026-12-23
+  reason: "wrong value: the micro effectiveness factor came from Eq. 28 at the bulk concentration, without the drop over the macro level (0.1352); replaced by c13_both_gas_margin (0.3932), Eqs. 23, 40 and 42 solved together, same bound"
+- page: J5.4
+  metric: c13_gas_eta_s
+  date: 2026-12-23
+  reason: "wrong value: the micro effectiveness factor came from Eq. 28 at the bulk concentration, without the drop over the macro level (0.472, where Eq. 23 at the stated k_p C* gives 0.360); replaced by c13_both_gas_eta_s (0.159) and by the identity claims c13_identity_eta_s and c13_identity_rate"
+- page: J5.4
+  metric: c13_kC_gas
+  date: 2026-12-23
+  reason: "wrong value: the micro effectiveness factor came from Eq. 28 at the bulk concentration, without the drop over the macro level (534 1/s); replaced by c13_both_gas_kC (1582 1/s)"
+- page: J5.4
+  metric: c13_slurry_max
+  date: 2026-12-23
+  reason: "wrong value: the micro effectiveness factor came from Eq. 28 at the bulk concentration, without the drop over the macro level; with a thick polymer shell round the crystallites an observed 4000 g/(g cat h) cannot be reached in ethylene slurry at Phi_g = 1, so there is no pair of factors to bound; replaced by c13_slurry_cap_most (largest cap 1875 g/(g cat h), below 4000)"
+- page: J5.4
+  metric: c13_slurry_eta_s
+  date: 2026-12-23
+  reason: "wrong value: the micro effectiveness factor came from Eq. 28 at the bulk concentration, without the drop over the macro level (0.868, where Eq. 23 at the stated k_p C* gives 0.140); with a thick polymer shell no rate constant gives the rate; replaced by c13_slurry_cap (1715 g/(g cat h))"
+- page: J5.4
+  metric: c13_slurry_eta_l
+  date: 2026-12-23
+  reason: "belongs to an observed 4000 g/(g cat h) in ethylene slurry, which with a thick polymer shell no rate constant gives; replaced by c13_slurry_cap and by the factors at 400 1/s (kept) with c13_400_slurry_rate"
+- page: J5.4
+  metric: c13_kC_slurry
+  date: 2026-12-23
+  reason: "wrong value: the micro effectiveness factor came from Eq. 28 at the bulk concentration, without the drop over the macro level (1838 1/s); with a thick polymer shell no rate constant gives the rate; replaced by c13_slurry_cap"
+- page: J5.4
+  metric: c13_flip_um
+  date: 2026-12-23
+  reason: "wrong value: the micro effectiveness factor came from Eq. 28 at the bulk concentration, without the drop over the macro level; with both levels solved together the gas verdict does not turn at 79.0 um (the particle cannot show 4000 g/(g cat h) at that size); removed"
+- page: J3.10
+  metric: c4_cell_2_dh0
+  date: 2026-12-23
+  reason: "value 6.877 -> 6.632, tolerance unchanged: the end of the drawn 2 mL/s curve of Fig. 8 was read again, 70.74 min and 0.70 V instead of 70.56 min and 0.748 V"
+- page: J3.10
+  metric: c4_cell_2_dh93
+  date: 2026-12-23
+  reason: "value 4.954 -> 5.306, tolerance unchanged: the end of the drawn 2 mL/s curve of Fig. 8 was read again, 70.74 min and 0.70 V instead of 70.56 min and 0.748 V"
+- page: J3.10
+  metric: c6_cell_12
+  date: 2026-12-23
+  reason: "value 124 -> 133.8, tolerance unchanged: the end of the drawn 2 mL/s curve of Fig. 8 was read again, 70.74 min and 0.70 V instead of 70.56 min and 0.748 V"
+- page: J3.10
+  metric: c6_cell_12_dh0
+  date: 2026-12-23
+  reason: "value 102 -> 120, tolerance unchanged: the end of the drawn 2 mL/s curve of Fig. 8 was read again, 70.74 min and 0.70 V instead of 70.56 min and 0.748 V"
+- page: J3.10
+  metric: c6_cell_23
+  date: 2026-12-23
+  reason: "value 31.97 -> 22.19, tolerance unchanged: the end of the drawn 2 mL/s curve of Fig. 8 was read again, 70.74 min and 0.70 V instead of 70.56 min and 0.748 V"
+- page: J3.10
+  metric: c6_cell_23_dh0
+  date: 2026-12-23
+  reason: "value 24.57 -> 6.643, tolerance unchanged: the end of the drawn 2 mL/s curve of Fig. 8 was read again, 70.74 min and 0.70 V instead of 70.56 min and 0.748 V"
+- page: J3.10
+  metric: c6_cell_23_dh93
+  date: 2026-12-23
+  reason: "value 56.17 -> 54.54, tolerance unchanged: the end of the drawn 2 mL/s curve of Fig. 8 was read again, 70.74 min and 0.70 V instead of 70.56 min and 0.748 V"
+- page: J3.10
+  metric: c6_drawn_12
+  date: 2026-12-23
+  reason: "value 160.2 -> 171, tolerance unchanged: the end of the drawn 2 mL/s curve of Fig. 8 was read again, 70.74 min and 0.70 V instead of 70.56 min and 0.748 V"
+- page: J3.10
+  metric: c6_drawn_23
+  date: 2026-12-23
+  reason: "value 43.2 -> 32.4, tolerance unchanged: the end of the drawn 2 mL/s curve of Fig. 8 was read again, 70.74 min and 0.70 V instead of 70.56 min and 0.748 V"
+- page: J3.10
+  metric: c6_cell_12_dh93
+  date: 2026-12-23
+  reason: "break row replaced, value 134.6 -> 136.2, tolerance unchanged: with the drawn curve now ending at 0.70 V, the row 'cell run to 0.6 V instead of the last voltage read' moves this value by less than its 2 % tolerance; the new row 'printed 2017 s where the drawn charge time of 1 mL/s is meant' moves it to 116.6"
+- page: D3.2
+  metric: r4_c23rule_fail_total
+  date: 2026-12-23
+  reason: "renamed r4_loose_fail_total: the count (2 % and 10 % on the bed volume) was called page C2.3's rule, which is set on the effectiveness factor at a point and also fails Eq 39 above 1; the number is unchanged"
+- page: J4.1
+  metric: blackman_Nstar_shortfall
+  date: 2026-12-23
+  reason: "claim and its break entry removed: it supported the statement that one run is within 30 % of enough for Blackman, which rested on reading N* as a half-power point. The computed powers (power_at_Nstar, power_one_run_*, Nhalf_*) replace it; Nstar_blackman stays, with the same break row."
+- page: F3.2
+  metric: depletion_falls_steps
+  date: 2026-12-23
+  reason: "removed: it only served the argument that both assumption measures are monotone in gamma and so cannot explain the error, which was wrong; replaced by the identity and the mean of beta - beta(0)"
+- page: F3.2
+  metric: constancy_rises_steps
+  date: 2026-12-23
+  reason: "removed with the same argument: the ratio beta_w/beta(0) grows without bound only because beta(0) goes to zero; replaced by the claims on beta - beta(0) (beta_excess_*, vkh_error_identity_max_abs_diff)"
+- page: J4.6
+  metric: full_model_F_statistic
+  date: 2026-12-23
+  reason: "value 1.9009 -> 1.2673, tolerance unchanged: both models start from the first data point, so six points are free, not seven, and the denominator has 2 degrees of freedom, not 3"
+- page: J4.6
+  metric: full_model_F_crit_95
+  date: 2026-12-23
+  reason: "value 9.5521 -> 19.0, tolerance unchanged: the 95 % point of F(2, 2) instead of F(2, 3), for the same reason"
+- page: H1.6
+  metric: r2_centre_ratio_half
+  date: 2026-12-24
+  reason: "0.507 was the centre ratio at which the wall flux has doubled, not the condition for a limiting film; replaced by r2_two_ratio_film_2D (centre ratio below which the film limits at 4x, from the two curves with one film conductance and one permeate pressure), with r2_two_control_half, r2_two_ratio_vacuum, r2_two_ratio_film_1D, r2_two_ratio_film_2u, r2_two_ratio_film_q4 and r2_two_ratio_film_rich"
+- page: H1.10
+  metric: bracket
+  date: 2026-12-24
+  reason: "value extended, not weakened: the labels now also carry the averaged-rate reading E (E650:inside, E800:inside); the labels of A to D, B, C and the measurement are unchanged"
+- page: G1.4
+  metric: c11_Lmin
+  date: 2026-12-24
+  reason: "the relaxation length is now computed with A99's shape factors of p. 790 (4/3 for the liquid, 1 for the gas) instead of 1 and 1, so its value moves (6.12e-07 to 6.30e-07 m)."
+- page: G1.4
+  metric: c11_Lmax
+  date: 2026-12-24
+  reason: "the relaxation length is now computed with A99's shape factors of p. 790 (4/3 for the liquid, 1 for the gas) instead of 1 and 1, so its value moves (4.93e-06 to 5.81e-06 m)."
+- page: G1.4
+  metric: c11_ratio
+  date: 2026-12-24
+  reason: "the largest relaxation length over the particle diameter is now computed with A99's shape factors of p. 790 (4/3 for the liquid, 1 for the gas), so it moves from 0.00164 to 0.00194 (limit 0.01 unchanged)."
+- page: I1.8
+  metric: m6_n
+  date: 2026-12-24
+  reason: "the count of Fig. 4 couples checked against Eq. 7 changed from 8 to all 19 couples of the figure (5 printed one unit high, unchanged); the published 8 was a subset chosen without a stated reason"
+- page: I1.7
+  metric: r5_long_inside_p24
+  date: 2026-12-24
+  reason: "the verdict INSIDE P24 counted only a drop of the maximum temperature on the bed of 3.5 s, where the maximum first rises; it is replaced by the claims r5_long_rise_max_K, r5_long_rise_max_H and r5_long_rise_band_H"
+- page: I1.7
+  metric: r5_long_Hx
+  date: 2026-12-24
+  reason: "the half-cycle of the 3.95 K drop on the bed of 3.5 s was read on one grid of 50 cells (2.41 s); it is now extrapolated from 50 and 100 cells (2.64 s), as for the bed of 2.5 s, and agrees with an independent solver (2.65 s)"
+- page: I1.7
+  metric: r5_long_Hext
+  date: 2026-12-24
+  reason: "the extinction of the bed of 3.5 s was read on one grid of 50 cells (2.83 s); it is now extrapolated from 50 and 100 cells (2.96 s); an independent solver has it between 2.91 and 2.95 s"
+- page: A1.7
+  metric: eq3_K0eff_geomean_se_pct
+  date: 2026-12-24
+  reason: "removed: SD divided by the square root of 21 is not an error of the centre of three powder series; the per-powder geometric means (eq3_K0eff_geomean_diakon, _fresh, _spent), the size exponents and eq3_K0eff_variance_explained_pct replace it"
+- page: A3.14
+  metric: abb6_ratio
+  date: 2026-12-24
+  reason: "the sentence 'about twice that of the correlations' left the opening, which now carries the condition on the wall temperature; the value and its check stay in the Results"

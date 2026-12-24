@@ -44,3 +44,27 @@ def test_one_march():
     stored = load_claims(PAGE)
     assert abs(h.danckwerts(24.0) / stored["t_ED"] - 1) < 5e-4
     assert math.isclose(stored["t_ED"], ref, rel_tol=1e-6)
+
+
+def test_bulk_gas_not_zero():
+    """Bulk gas A_0 = 0.3 A_i, B frozen, rate a - A_0/A_i: the averages divided by
+    1 - A_0/A_i give E = 1 without reaction and sqrt(1 + M) with it."""
+    a0 = 0.3
+
+    class BulkGas(RenewalMarch):
+        rate = 1.0
+
+        def _build_operators(self):
+            self.bc[1]["d"][0] = a0                    # a = A_0/A_i at eta_max
+            super()._build_operators()
+
+        def _source(self, theta):
+            return lambda u: np.stack([-self.rate * theta * (u[..., 0] - a0), 0 * u[..., 1]], axis=-1)
+
+    class NoReaction(BulkGas):
+        rate = 0.0
+
+    for cls, expected in ((NoReaction, 1.0), (BulkGas, 5.0)):
+        h = cls(np.inf, 1.0, n=100, dsigma=0.08, theta_end=1e3).run()
+        assert abs(h.danckwerts(24.0) / (1 - a0) / expected - 1) < 2e-3
+    assert abs(NoReaction(np.inf, 1.0, n=100, dsigma=0.08, theta_end=1e3).run().higbie(24.0) / (1 - a0) - 1) < 2e-3

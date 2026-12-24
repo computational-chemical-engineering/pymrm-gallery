@@ -13,8 +13,9 @@ source:
     Oxide, Iron Phosphate, and Layered Nickel-Manganese-Cobalt Oxide'
   container: Journal of The Electrochemical Society 164(11), E3243-E3253
   doi: 10.1149/2.0341708jes
-  access: The equations are those of the paper (Eqs. 3, 9-12, 22, 28, 29 and Table I); the sphere, the flux law
-    and the readings are the page's own. The values are computed from these equations by a second route, not read
+  access: The equations are those of the paper (Eqs. 3, 9-12, 22, 28, 29 and Table I); the flux law is Eq. 8 of
+    Baker and Verbrugge (2012, doi 10.1149/2.002208jes), the sphere Eq. 21 of Baker and Verbrugge (2018, doi 10.1149/2.0771816jes),
+    and the finite steps and their readings are chosen by the page. The values are computed from these equations by a second route, not read
     from the paper.
   licence: computed values (no text, figure or page image reproduced)
 acquisition:

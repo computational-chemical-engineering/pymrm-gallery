@@ -17,7 +17,7 @@
 # %% [markdown]
 # ---
 # title: "Soares and Hamielec (1995): how many site types a chain-length distribution can show"
-# description: "The deconvolution of a chain-length distribution into most probable distributions, one per catalyst site type, rebuilt with both optimisers of the paper; the page recovers the printed sums of squares for two to five sites after correcting two printed masses, and measures the noise and the spacing between sites at which one more site can be told apart."
+# description: "Some polymerisation catalysts hold several kinds of active site, and the chain-length distribution is a sum of one simple curve per kind. Soares and Hamielec (1995) find all six kinds in a computed test because its data are almost free of error; with random errors as large as those left in their polypropylene fit, the best possible test finds the sixth in about 13 % of cases (71 independent points with errors of equal size, 5 % false alarms)."
 # categories: [sec:J, tier:T1, data:tier2, phase:liquid]
 # date: 2026-12-22
 # ---
@@ -26,17 +26,18 @@
 #
 # **Catalog ID:** `J5.8` · **Structures:** none (a sum of closed forms and a least-squares fit) · **Tier:** T1
 #
-# A catalyst with several types of active site makes a polymer with a broad chain-length distribution. Soares and Hamielec
-# write that distribution as a sum of most probable distributions, one per site type, and recover the sites by least
-# squares. They test two optimisers on a made-up catalyst with six sites and then apply them to a polypropylene sample.
-# This page rebuilds the test and asks how many site types such a curve can show.
+# Some catalysts for making plastics hold several kinds of active site, and each kind makes chains with its own spread of
+# lengths. Soares and Hamielec (1995) describe the measured spread as a sum of such curves, one per kind, and add kinds until
+# the fit stops improving and the misfit looks random. In their computed test with six kinds the method finds all six.
+# **It can do so because the test data are almost free of error: with random errors as large as the misfit left in their own
+# polypropylene example, even the best possible statistical test would find the sixth kind in only about 13 % of cases.** That
+# number is for 71 independent points, errors of the same size everywhere and 5 % false alarms; more points, smaller errors or
+# kinds of site that differ more make the sixth easier to find.
 #
-# **The method returns the paper's sums of squares for two to five sites from the paper's own first guesses, with either
-# optimiser, once two masses of Table 1 are corrected. The sixth site is found because the test data carry almost no
-# error. With independent random errors as large as those left in the paper's own polypropylene fit, on the 71 points at
-# which this page samples the curve, even the best possible test would mostly miss it; more independent points or smaller
-# errors bring it back.** The numbers and the conditions behind this statement are under "The answer" at the end of the
-# results.
+# The paper compares two optimisers on that test and then applies them to a polypropylene sample. This page rebuilds both. From the
+# paper's own first guesses either optimiser returns its sums of squares for two to five kinds of site ("sites" from here on),
+# once two masses of Table 1 are corrected. The numbers and the conditions behind the statement in bold are under "The answer" at
+# the end of the results.
 
 # %%
 # Bootstrap: the pymrm this page was checked with, and the gallery files it was
@@ -109,7 +110,7 @@ def table(rows):
 # Such a fit is an inverse problem. The shapes of neighbouring sites overlap strongly, so the question is not only whether
 # an optimiser converges but what the data can tell. The paper tests its method "for a case in which all of our
 # assumptions about the catalyst are valid" (p. 2259): a computed curve of six sites, without added noise. It reports no
-# test with noise, no standard errors and no numerical threshold for the number of sites. Those are the parts this page adds.
+# test with noise, no standard errors and no numerical threshold for the number of sites. This page works out those parts.
 
 # %% [markdown]
 # ## The published model
@@ -126,7 +127,9 @@ def table(rows):
 # with its peak at $r = 2/\tau$ and a peak height of $4\ln(10)\,e^{-2}$ times the mass of the site.
 #
 # **All sites (Eqs. 2 to 4, p. 2258).** $\hat W = \sum_j m_j w_j$ with $\sum_j m_j = 1$, coded as
-# $\hat W = w_n + \sum_{j<n} m_j (w_j - w_n)$.
+# $\hat W = w_n + \sum_{j<n} m_j (w_j - w_n)$. This holds for polymer made at one moment. For a sample collected over a whole run the
+# paper names four conditions (p. 2258): a steady reactor with the same distribution everywhere, a constant ratio of transfer to
+# propagation rates at every site type, constant shares of the site types in the polymer, and negligible mass- and heat-transfer effects.
 #
 # **Two optimisers (Eqs. 5 to 11, p. 2258).**
 #
@@ -159,7 +162,8 @@ def table(rows):
 # %% [markdown]
 # ### What the page derives
 #
-# These tools are the page's, not the paper's.
+# These tools are not in the paper, and none is claimed as new: the start is algebra, the shared stationary points and the convex
+# optimum are first-order conditions, the best test is the Neyman-Pearson lemma, and the last item is a series expansion.
 #
 # - **The two-site start in closed form.** With $s = 1/\tau$, $a = 1/\bar n_n$, $b = \bar n_w/2$ and $c = \bar n_z \bar n_w/6$,
 #   the two values of $s$ solve $s^2 - p s + q = 0$ with $p = (c - b/a)/(b - 1/a)$ and $q = (p - b)/a$. The mass of the site with
@@ -277,7 +281,7 @@ def averages(tau, m):
 
 
 def two_site_start(nn, nw, nz, half=0.5):
-    """Two sites with the averages (nn, nw, nz): Eqs. 12 to 14 solved in closed form (page's derivation)."""
+    """Two sites with the averages (nn, nw, nz): Eqs. 12 to 14 solved in closed form."""
     a, b = 1.0 / nn, half * nw
     c = nz * b / 3.0
     p = (c - b / a) / (b - 1.0 / a)
@@ -431,12 +435,47 @@ def best(w, starts, r=R, positive=True, **form):
 NEW_SITES = 10.0 ** np.linspace(-4.3, -1.6, 10)  # ten places for an added site (CHOSEN)
 
 
-def ladder(w, n_max, r=R, **form):
-    """Best fits with 2 to n_max sites: each from the previous one plus a site at ten places and at rule (iii)."""
-    fits = {2: best(w, [two_site_start(1594, 6780, 15604)[0], [2e-4, 2e-3]], r, **form)}
+TEST_STARTS = dict(first=[two_site_start(*MODEL_AVERAGES)[0], [2e-4, 2e-3]], places=NEW_SITES)  # for the test case
+
+
+def curve_averages(w, r):
+    """Number, mass and z average chain length of a curve w(log r), by the trapezoidal rule in log r."""
+    a = [np.trapezoid(w * r**k, np.log10(r)) for k in (-1.0, 0.0, 1.0, 2.0)]
+    return a[1] / a[0], a[2] / a[1], a[3] / a[2]
+
+
+def ladder(w, n_max, r=R, first=None, places=None, **form):
+    """Best fits with 2 to n_max sites: each from the previous one plus a site at every place and at rule (iii).
+
+    Parameters
+    ----------
+    w : array
+        The curve w(log r), per decade of chain length and with unit area.
+    n_max : int
+        Largest number of sites.
+    r : array
+        Chain lengths of the points of ``w``.
+    first : list of two values of tau, optional
+        Starts of the two-site fit. Default: the pair with the averages of the curve, and pairs of ``places``.
+    places : array, optional
+        Values of tau tried for an added site. Default: ten from 1/max(r) to 4/min(r), below 0.5.
+
+    Returns
+    -------
+    dict
+        For each number of sites (sum of squares, tau, m). It is (inf, None, None) when no start reached a fit with
+        positive masses for that number of sites or for a smaller one."""
+    if places is None:
+        places = np.geomspace(1.0 / r.max(), min(4.0 / r.min(), 0.5), 10)
+    if first is None:
+        with np.errstate(all="ignore"):  # noise can spoil the averages; that start is then passed over
+            first = [two_site_start(*curve_averages(w, r))[0]]
+        first += [places[[i, j]] for i in (0, 3, 6) for j in (3, 6, 9) if i < j]
+    fits = {2: best(w, first, r, **form)}
     for n in range(3, n_max + 1):
         tau, m = fits[n - 1][1:]
-        fits[n] = best(w, [np.append(tau, t) for t in NEW_SITES] + [add_site(tau, m)[0]], r, **form)
+        starts = [] if tau is None else [np.append(tau, t) for t in places] + [add_site(tau, m)[0]]
+        fits[n] = best(w, starts, r, **form)
     return fits
 
 
@@ -541,7 +580,7 @@ def check_table():
     for label, a in (("model", MODEL_AVERAGES), ("pp", PP_AVERAGES)):
         t, m = two_site_start(*a)
         out.update({f"start_{label}_tau1": t[0], f"start_{label}_tau2": t[1], f"start_{label}_m1": m[0]})
-    exact = ladder(W_TEST, 5)
+    exact = ladder(W_TEST, 5, **TEST_STARTS)
     exact[1] = project(W_TEST, [3.4e-4])
     out.update({f"ssr{n}": f[0] for n, f in exact.items()})
     for n in (2, 3, 4, 5):
@@ -550,7 +589,7 @@ def check_table():
     half_grid = R[::2]
     for label, w, r in (("_5digits", significant(W_TEST), R), ("_table1_masses", distribution(TAU, M_PRINTED), R),
                         ("_36points", distribution(TAU, M_USED, half_grid), half_grid)):
-        out.update({f"ssr{n}{label}": f[0] for n, f in ladder(w, 5, r).items()})
+        out.update({f"ssr{n}{label}": f[0] for n, f in ladder(w, 5, r, **TEST_STARTS).items()})
     out.update({f"ssr6_{k}digits": project(significant(W_TEST, k), TAU)[0] for k in (4, 5, 6)})
     wrong = project(W_TEST, [1.7e-4, 1.08e-3, 0.05])
     out.update(ssr3_wrong_minimum=wrong[0], tau3_wrong_minimum=wrong[1][2], wrong_over_min=wrong[0] / exact[3][0])
@@ -568,7 +607,7 @@ def check_table():
                table5_nn_six_as_printed=averages(TAU6_PRINTED, MASS6)[0], dist2_five_six=distance2(TAU6),
                dist2_five_six_as_printed=distance2(TAU6_PRINTED),
                dist2_bound_table4=(np.sqrt(TABLE4[5]) + np.sqrt(TABLE4[6])) ** 2)
-    pp = ladder(pp_curve(), 6, R_PP)
+    pp = ladder(pp_curve(), 6, R_PP, **TEST_STARTS)
     out.update({f"digitised_pp_ssr{n}": f[0] for n, f in pp.items()})
     out.update(digitised_pp_tau6=pp[6][1][5], digitised_pp_m1=pp[6][2][0])
     pair = np.array([-0.5, 0.5])
@@ -635,7 +674,7 @@ def study_table2(w=None, cap=5000, itmax=5000, gp_itmax=None):
     lm, gp = (grow(k, w, start, 5, itmax=n) for k, n in (("LM", itmax), ("GP", gp_itmax or itmax)))
     lm[6] = optimise("LM", w, *add_site(lm[5]["tau"], lm[5]["m"]), itmax=cap)
     gp[6] = optimise("GP", w, *add_site(gp[5]["tau"], gp[5]["m"]))
-    low = ladder(w, 5)
+    low = ladder(w, 5, **TEST_STARTS)
     out = {f"c5_ssr{n}": gp[n]["ssr"] for n in range(2, 6)}
     out["c5_max_units"] = max(max(units_off({n: f[n]["ssr"] for n in range(2, 6)}).values()) for f in (lm, gp))
     out["c6_gap_2to5"] = max(abs(lm[n]["ssr"] / gp[n]["ssr"] - 1.0) for n in range(2, 6))
@@ -647,7 +686,7 @@ def study_table2(w=None, cap=5000, itmax=5000, gp_itmax=None):
 def readings():
     """R2: the largest |SSR/Table 2 - 1| over 2 to 5 sites for each reading of what the paper does not print."""
     def score(w, r=R, scale=1.0, **form):
-        return max(abs(scale * f[0] / TABLE2[n] - 1.0) for n, f in ladder(w, 5, r, **form).items())
+        return max(abs(scale * f[0] / TABLE2[n] - 1.0) for n, f in ladder(w, 5, r, **TEST_STARTS, **form).items())
 
     def grid(lo, hi, step):
         r = 10.0 ** (lo + step * np.arange(int(round((hi - lo) / step)) + 1))
@@ -671,7 +710,7 @@ def study_floor(digits=5, coarse=4, seven_digits=None):
     six = project(significant(W_TEST, digits), TAU)[0]
     seven = best(significant(W_TEST, seven_digits or digits),
                  [np.append(TAU, t) for t in np.geomspace(1.2e-4, 2.2e-3, 12)], positive=False)[0]
-    five = ladder(significant(W_TEST, coarse), 5)[5][0]
+    five = ladder(significant(W_TEST, coarse), 5, **TEST_STARTS)[5][0]
     return dict(c7_ssr6=six, c7_ratio=six / TABLE2[6], c7_seven_over_six=seven / six,
                 c7_coarse_margin=five / project(significant(W_TEST, coarse), TAU)[0])
 
@@ -679,7 +718,7 @@ def study_floor(digits=5, coarse=4, seven_digits=None):
 def study_residuals(masses=M_USED, digits=5):
     """R2, R3: drawn residuals (DIGITISED) against recomputed ones, in the units of each axis."""
     w = significant(distribution(TAU, masses), digits)
-    fits = ladder(w, 5)
+    fits = ladder(w, 5, **TEST_STARTS)
     fits[6] = project(w, TAU)
     e = {k: (w - distribution(*fits[n][1:])) / u for k, n, u in (("3b", 4, 1e-3), ("4b", 5, 1e-3), ("5b", 6, 1e-6))}
     rms = {k: float(np.sqrt(np.mean((FIG[k][:, 1] - e[k]) ** 2))) for k in e}
@@ -689,10 +728,11 @@ def study_residuals(masses=M_USED, digits=5):
 
 # %%
 def study_printed_iterations(sites=("2", "3", "4", "5", "6")):
-    """R4: rows of Tables 3 and 6 in which Golub-Pereyra needs more iterations."""
+    """R4: rows of Tables 3 and 6 in which Golub-Pereyra needs more iterations, and in which it needs less time."""
     rows = T36[T36.sites.isin(sites)].astype(int)
     more = [int(np.sum(rows[f"{k}_gp_iter"] > rows[f"{k}_lm_iter"])) for k in ("model", "pp")]
-    return dict(c9_more=sum(more), c9_total=2 * len(rows))
+    less = [int(np.sum(rows[f"{k}_gp_s"] < rows[f"{k}_lm_s"])) for k in ("model", "pp")]
+    return dict(c9_more=sum(more), c9_time=sum(less), c9_total=2 * len(rows))
 
 
 def study_iterations(start=None, lm_damping=1e-3):
@@ -715,7 +755,7 @@ def study_start(third=0.05, itmax=5000):
     tau0 = np.array([1.7e-4, 1.08e-3, third])
     m0 = np.clip(gp_problem(W_TEST, 3)[2](logit(tau0))[1], 1e-3, None)
     m0 /= m0.sum()
-    least = ladder(W_TEST, 3)[3][0]
+    least = ladder(W_TEST, 3, **TEST_STARTS)[3][0]
     lm, gp = (optimise(k, W_TEST, tau0, m0, itmax=itmax) for k in ("LM", "GP"))
     minpack = []
     for (res, jac, _), p0 in ((lm_problem(W_TEST, 3), np.r_[logit(tau0), logit(m0[:-1])]),
@@ -726,7 +766,7 @@ def study_start(third=0.05, itmax=5000):
 
 
 # %%
-_exact = ladder(W_TEST, 5)
+_exact = ladder(W_TEST, 5, **TEST_STARTS)
 CLOSEST = {n: W_TEST - distribution(*_exact[n][1:]) for n in (4, 5)}  # what the best n-site curve misses
 
 
@@ -903,6 +943,32 @@ def study_table5(as_printed=TAU6_PRINTED, corrected=TAU6):
                 c19_printed_over=distance2(as_printed) / BOUND, c19_corrected_over=distance2(corrected) / BOUND)
 
 
+def three_sites(tau, lo, hi):
+    """An exact curve of three sites with masses 0.3, 0.4 and 0.3 on 130 points, for the check of ``ladder``."""
+    r = 10.0 ** np.linspace(lo, hi, 130)
+    return distribution(tau, np.array([0.3, 0.4, 0.3]), r), r
+
+
+FAR = {"long": (np.array([3e-6, 1.5e-5, 8e-5]), 3.0, 7.3), "short": (np.array([5e-3, 2e-2, 6e-2]), 0.5, 4.0)}  # CHOSEN
+
+
+def study_far(**starts):
+    """Validation: ``ladder`` on two three-site curves with chains far longer and far shorter than the test case."""
+    three, two = {}, {}
+    for name, (tau, lo, hi) in FAR.items():
+        w, r = three_sites(tau, lo, hi)
+        fits = ladder(w, 3, r, **starts)
+        three[name] = fits[3][0]
+        two[name] = fits[2][0] / one_site_fewer(tau, np.array([0.3, 0.4, 0.3]), r)[0] - 1.0
+    return dict(c22_three=max(three.values()), c22_two=max(abs(v) for v in two.values())), three
+
+
+def study_no_fit(width=0.1):
+    """Validation: numbers of sites, of two to four, without a positive fit for a Gaussian peak in log r."""
+    w = norm.pdf(LOGR, 3.5, width)
+    return dict(c22_no_fit=sum(np.isinf(f[0]) for f in ladder(w, 4).values()))
+
+
 def last_site(fits, n):
     """R7: what the n-th site brings: relative gain in SSR, and the relative gap of the closest pair of tau."""
     tau = fits[n]["tau"]
@@ -1062,16 +1128,19 @@ B.update(_it)
 _s = {k: study_start(t) for k, t in (("agree", 0.05), ("differ", 0.3), ("rule", 1.0 / MODEL_AVERAGES[0]))}
 B.update(c11_gap=_s["agree"]["gap"], c11_ratio=min(_s["agree"]["lm"], _s["agree"]["gp"]), c11_tau3=_s["agree"]["tau3"],
          c12_gp=_s["differ"]["gp"], c12_lm=_s["differ"]["lm"], v_minpack=max(v["minpack"] for v in _s.values()))
-table([{"sites": T36.sites[i], "Table 3, LM": T36.model_lm_iter[i], "Table 3, GP": T36.model_gp_iter[i],
-                       "Table 6, LM": T36.pp_lm_iter[i], "Table 6, GP": T36.pp_gp_iter[i]} for i in range(len(T36))])
+table([{"sites": T36.sites[i], **{f"Table {k}, {name}: iterations (time)": f"{T36[f'{c}_iter'][i]} ({T36[f'{c}_s'][i]} s)"
+                                 for k, name, c in ((3, "LM", "model_lm"), (3, "GP", "model_gp"), (6, "LM", "pp_lm"), (6, "GP", "pp_gp"))}}
+       for i in range(len(T36))])
+B.update({f"total_{c}": int(T36[c].iloc[-1]) for c in T36.columns if c != "sites"})  # the printed row "Total"
 print("page's loops, trial steps LM/GP to within 1 % of the final SSR, five-digit data: "
       + "; ".join(f"{n} sites {STEPS['five digits'][n][0]}/{STEPS['five digits'][n][1]}" for n in range(2, 6)))
 print(f"six sites (here {STEPS['five digits'][6][0]}/{STEPS['five digits'][6][1]}; with exact data {STEPS['exact'][6][0]}/{STEPS['exact'][6][1]})")
 B["rule_start"] = 1.0 / MODEL_AVERAGES[0]
 B.update(study_table3())
 say("""
-**Iterations.** The paper says that Golub-Pereyra "requires fewer iterations" (p. 2261). That holds for the printed totals. Row by row, it needs *more*
-iterations in <<c9_more>> of the <<c9_total>> rows of Tables 3 and 6; the six-site rows decide the totals. The page's own loops need at most <<c10_low:.2f>> times as many steps with LM as with GP for two to five
+**Iterations.** The paper says that Golub-Pereyra "requires fewer iterations and is much faster" (p. 2261). Both hold for the printed totals:
+<<total_model_gp_iter>> against <<total_model_lm_iter>> iterations and <<total_model_gp_s>> against <<total_model_lm_s>> s in Table 3, <<total_pp_gp_iter>> against <<total_pp_lm_iter>> and <<total_pp_gp_s>> against <<total_pp_lm_s>> s in Table 6.
+Row by row it needs *more* iterations in <<c9_more>> of the <<c9_total>> rows, but less time in <<c9_time>> of the <<c9_total>>. The six-site rows decide the totals of the iterations. The page's own loops need at most <<c10_low:.2f>> times as many steps with LM as with GP for two to five
 sites, and more than three times as many for six. At three sites this differs from the paper: Table 3 has LM slower (<<c9_lm3:.0f>> against <<c9_gp3:.0f>>), the page's loop does not. The counts themselves are
 not reproduced: the paper prints neither its convergence criterion nor what it counts as an iteration.
 
@@ -1121,9 +1190,10 @@ $\\log r$ on the 71 points of this page's grid. A method that has to fit the sit
 The levels and correlations varied one at a time on 71 points give at most <<c13_power_max:.3f>>. The square-root law lets $d'$ grow with the square root of the number of points.
 
 The correlated case matters because the paper's own residuals are correlated: the lag-1 correlation is <<c13_lag1_8b:.2f>> in Fig. 8b and <<c13_lag1_9b:.2f>> in Fig. 9b (DIGITISED).
+The paper judges Fig. 8b by eye: its residuals "do not seem to be very correlated, except for the low-molecular-weight tail" (p. 2261).
 At a lag-1 correlation of 0.97 the detection rate would be <<c13_power_97:.2f>>, so the figure is not a bound for errors that are correlated more strongly than these.
 
-**Where the verdict turns.** Detection reaches 25 % at an error of <<c13_share_25:.3%>> of the peak, 50 % at <<c13_share_50:.3%>> and 95 % at
+**Where the verdict turns.** Detection reaches 25 % at an error of <<c13_share_25:.3%>> of the peak of the test curve, 50 % at <<c13_share_50:.3%>> and 95 % at
 <<c13_share_95:.4%>>. Four sites are a different matter: the best four-site curve is $d'$ = <<c14_dprime:.2f>> away from the six-site one and is told apart in practically every case.
 
 **What the sixth site would be worth.** At this error the linearised standard error of the mass of site 1 is <<c15_mass1:.1f>> times the mass itself, and that of $\\ln\\tau_2$ is
@@ -1131,7 +1201,7 @@ At a lag-1 correlation of 0.97 the detection rate would be <<c13_power_97:.2f>>,
 """)
 say("""
 **The paper's rule on simulated data.** One hundred noisy copies of the six-site curve and one hundred of its best five-site curve were fitted with three to six sites (positive masses). The rule asks
-whether the SSR improves "significantly" and prints no threshold, so two readings are CHOSEN. The part of the rule about correlated residuals is not simulated.
+whether the SSR improves "significantly" and prints no threshold, so two readings are CHOSEN.
 
 | reading of "does not improve significantly" | copies of the six-site curve | copies of the five-site curve |
 |---|---|---|
@@ -1139,7 +1209,8 @@ whether the SSR improves "significantly" and prints no threshold, so two reading
 | SSR must fall below <<loose:.3f>> times (the step from five to six sites that the paper refuses in Table 4) | five sites in (here <<c16_ratio_stop5>>) of 100, six in none | six in none |
 | SSR must fall to <<strict:.3f>> times (the step from four to five sites that it accepts) | four sites in (here <<c16_strict_stop4>>) of 100 | |
 
-So with these chosen readings the rule stops at five sites on at least nine in ten copies of the six-site curve, and at four on at least as many if read strictly. The simulated detection rate stays below the
+With these chosen readings the sum-of-squares part of the rule stops at five sites on at least nine in ten copies of the six-site curve; read strictly, this part alone stops at four. The rule also asks
+that the residuals are not correlated (p. 2259), which is why the paper itself goes on from four sites to five, and from five to six, in its test (p. 2260). That part is not simulated here, so neither four nor five is a result of the whole rule. The simulated detection rate stays below the
 bound.
 
 The F test is the page's reading, not the paper's practice. On Table 4 the F test would accept the sixth polypropylene site (F = <<v_ft_f71:.1f>> against a critical <<v_ft_fc71:.2f>> with 71 points,
@@ -1166,7 +1237,7 @@ one site fewer 3.29 $\\sigma$ away, at the error level of R5:
 Two sites 9 % apart can be told from one. That rests on knowing the shape of a single site exactly, so it need not hold
 for a measured curve. Each further site needs a wider spacing. Six equal sites need a factor of <<c17_q6:.2f>>, and the test catalyst has <<paper_ratio:.3f>> on average. With the paper's masses the
 factor is <<c17_paper_masses:.3f>>. Moving the centre of the chain by a factor of two either way, or widening the window to $\\log r$ = 0.5 to 6.5, gives <<c17_low:.3f>> to
-<<c17_high:.3f>>. The verdict turns with the error: below <<c17_flip_share:.3%>> of the peak, six equal sites at the paper's mean ratio could be told from five.
+<<c17_high:.3f>>. The verdict turns with the error: below <<c17_flip_share:.3%>> of the peak of the test curve, six equal sites at the paper's mean ratio could be told from five.
 
 For two close sites the distance is known in closed form: the sum of squares tends to 0.94442 $(\\ln q)^4$. At $q$ = 1.01 the fit gives <<c18_pair:.5f>>.
 """)
@@ -1179,7 +1250,7 @@ for n, c in ((5, "C0"), (4, "C1")):
                    label=f"six sites against the best {'five' if n == 5 else 'four'}")
 ax[0].axvline(100 * B["c13_sigma_share"], color="k", ls="--", lw=1, label="error left in the polypropylene fit")
 ax[0].axhline(0.05, color="0.5", ls=":", lw=1, label="false alarms")
-ax[0].set(xlabel="random error, % of the peak", ylabel="detection rate of the best test", title="Noise that hides a site (R5)")
+ax[0].set(xlabel="random error, % of the peak of the test curve", ylabel="detection rate of the best test", title="Noise that hides a site (R5)")
 ax[0].legend(fontsize=7)
 ax[1].plot(range(2, 7), [B[f"c17_q{n}"] for n in range(2, 7)], "o-", label="needed, equal sites")
 ax[1].axhline(PAPER_RATIO, color="k", ls="--", lw=1, label="test catalyst, mean ratio")
@@ -1206,7 +1277,8 @@ did not bring it below <<c19_box_over:.2f>> times. With 1.86e-2 it is <<c19_corr
 <<c19_nn_corrected:.0f>> when corrected and <<c19_nn_printed:.0f>> as printed, and Fig. 6 prints 842. The measured curve starts at $\\log r$ = 1.37; over that window the rebuilt curve has the three averages of Fig. 6 to within
 <<v_pp_averages:.2%>>.
 
-**Table 4 comes back** from the rebuilt curve, by LM along the printed rules, to within <<c20_max:.2%>> for two to seven sites.
+**Table 4 comes back** from the rebuilt curve, by LM along the printed rules, to within <<c20_max:.2%>> for two to seven sites. The curve is the paper's five-site fit plus the digitised five-site residuals, so the row for five sites
+tests only the digitising.
 
 **Why the seventh site changes nothing.** The convex optimum over all positive mixtures with $\\tau$ in the chosen range has <<c21_sites_8b>> sites on the curve rebuilt from Fig. 8b and <<c21_sites_9b>> on the one from
 Fig. 9b, and its certificate $D$ is zero to rounding (below 1e-9). No mixture of positive sites in that range, whatever their number, fits these curves better than six. In LM the seventh site falls on an existing one and the sum
@@ -1244,17 +1316,20 @@ plt.show()
 
 # %%
 say("""
-**The method reproduces Table 2 for two to five sites: from the printed first guesses and rules both optimisers end within one unit of its last digit, once two masses of Table 1 are corrected. The
-sixth site is found because the test data carry almost no error; data exact to five digits reproduce the printed floor. With random errors as large as those left in the paper's own polypropylene fit
-(<<c13_sigma_share:.2%>> of the peak), independent from point to point on the 71 points of this page's grid, even the best possible test sees this sixth site in <<c13_power:.0%>> of cases, and it takes errors of <<c13_share_95:.4%>> of the peak or less to see it in 95 %. In simulated data
-the paper's rule, in the readings chosen here, stops at five sites on at least nine in ten copies (at four if read strictly). Six equal sites need a factor of about <<c17_q6:.1f>> between neighbouring $\\tau$ to be told from five at the polypropylene error level; the test catalyst has
-<<paper_ratio:.1f>> on average.**
+**The sixth site is found because the test data carry almost no error. With random errors as large as those left in the paper's own polypropylene fit
+(<<c13_sigma_share:.2%>> of the peak of the test curve), independent from point to point on the 71 points of this page's grid, even the best possible test sees this sixth site in <<c13_power:.0%>> of cases at 5 % false alarms, and
+it takes errors of <<c13_share_95:.4%>> of that peak or less to see it in 95 %.**
+
+The method reproduces Table 2 for two to five sites: from the printed first guesses and rules both optimisers end within one unit of its last digit, once two masses of Table 1 are corrected. Data exact
+to five digits reproduce the printed floor for six. In simulated data the sum-of-squares part of the paper's rule, in the readings chosen here, stops at five sites on at least nine in ten copies.
+Six equal sites need a factor of about <<c17_q6:.1f>> between neighbouring $\\tau$ to be told from five at the polypropylene error level; the test catalyst has <<paper_ratio:.1f>> on average.
 
 The <<c13_power:.0%>> is a bound for a known error level, two known curves, independent Gaussian errors of constant size in $\\log r$, 71 points and 5 % false alarms.
 The rate is for the 71 points of this page's grid (CHOSEN: $\\log r = 1.5\\,(0.05)\\,5.0$, as many as the markers drawn in Figs. 3b, 4b and 5b, p. 2259 and p. 2260). At the same error per point the independent errors give
 <<c13_power_n100:.0%>> of cases for 100 points, <<c13_power_n230:.0%>> for 230 and <<c13_power_n701:.0%>> for 701. The other error levels tried on 71 points give <<c13_levels_low:.0%>> to <<c13_levels_high:.0%>>, and a lag-1
 correlation of 0.97 gives <<c13_power_97:.0%>>. It is a statement about this
 catalyst at this error: wider spacing (R6), smaller errors or more independent points (R5) show the site.
+Errors of the same rms size that are proportional to the signal would show the site far more often.
 """)
 
 # %% [markdown]
@@ -1267,12 +1342,26 @@ catalyst at this error: wider spacing (R6), smaller errors or more independent p
 # - the closed-form start put back into Eqs. 12 to 14 (an identity: zero by construction, up to rounding);
 # - the simulated detection rate against the closed-form bound;
 # - the sum of squares that one site leaves on two close sites against its limit in closed form;
+# - the function `ladder`, offered under Reuse, on two curves far from the test case (below);
 # - the polypropylene curve rebuilt twice, from Figs. 8b and 9b with different columns of Table 5.
 #
 # Every number stated on the page, apart from printed or digitised values, settings and the pair limit 0.94442 (held by
 # the check values), is registered below, and each has a row in the break table that moves it. The windows for
 # Table 2, its floor, Table 4, the drawn residuals, the detection rates, the simulation and the spacing were set in a separate planning calculation before this page was run; the
 # others are the page's.
+
+# %%
+_far, _ = study_far()
+B.update(_far)
+_, _stuck = study_far(**TEST_STARTS)
+B.update(c22_stuck_long=_stuck["long"], c22_stuck_short=_stuck["short"])
+B.update(study_no_fit())
+say("""
+**`ladder` away from the test case.** Two exact curves of three sites, one with $\\tau$ from 3e-6 to 8e-5 and one with 5e-3 to 6e-2, are fitted with the starts that `ladder` takes from each curve. Three
+sites then fit both with a sum of squares below 1e-12, and with two sites the result agrees with `one_site_fewer`, which starts elsewhere, to better than 1e-6. The starts matter: with those of the test case (`**TEST_STARTS`)
+three sites would stay at <<c22_stuck_long:.2f>> and <<c22_stuck_short:.3f>>, although both curves have exactly three. A Gaussian peak narrower than the curve of one site has no fit with positive masses, and `ladder` returns an infinite sum of
+squares for each of the <<c22_no_fit>> numbers of sites tried (two to four).
+""")
 
 # %%
 def V(rtol=0.01, **k):
@@ -1303,7 +1392,7 @@ SPEC = {
     "c7_four_ratio": V(), "c7_six_ratio": V(), "c7_coarse_margin": V(),
     "c7_seven_over_six": between(None, 1.0, None, "theory"),
     # R4
-    "c9_more": E0, "c9_total": E0, "c9_lm3": E0, "c9_gp3": E0, "c9_lm_over_gp3": between(1.0, None, "Table 3 has LM slower at three sites"), "c10_low": between(None, 1.0, "LM needs no more steps than GP, 2 to 5 sites"),
+    "c9_more": E0, "c9_time": E0, "c9_total": E0, "c9_lm3": E0, "c9_gp3": E0, "c9_lm_over_gp3": between(1.0, None, "Table 3 has LM slower at three sites"), "c10_low": between(None, 1.0, "LM needs no more steps than GP, 2 to 5 sites"),
     "c10_six": between(3.0, None, "LM needs over three times the steps of GP, six sites, both data sets"),
     "c11_gap": between(None, 1e-6, None, "tolerance"), "c11_ratio": between(10.0, None, "a clearly wrong optimum"), "c11_tau3": V(),
     "c12_gp": between(None, 1.001, "the lowest fit"), "c12_lm": between(10.0, None, "a clearly wrong optimum"),
@@ -1335,10 +1424,14 @@ SPEC = {
     "c20_free_mass": between(None, -1.0, "a mass that has no physical meaning"), "c20_free_ssr": between(0.9, 0.999, "lower than with six sites, by a few per cent only"),
     "c21_sites_8b": E0, "c21_sites_9b": E0, "c21_cert_8b": between(None, 1e-9, None, "tolerance"), "c21_cert_9b": between(None, 1e-9, None, "tolerance"),
     "c21_tau6_8b": V(), "c21_same_curve": V(0.05), "c13_pp_white": V(), "c13_pp_least": V(),
+    # the function for a reader's own curve
+    "c22_three": between(None, 1e-12, None, "tolerance"), "c22_two": between(None, 1e-6, None, "tolerance"),
+    "c22_stuck_long": V(), "c22_stuck_short": V(), "c22_no_fit": E0,
     "v_pp_averages": between(None, 0.005, "half a per cent of the averages of Fig. 6"), "v_start_closure": between(None, 1e-10, None, "identity"),
 }
 for name, (kind, options) in SPEC.items():
     getattr(claims, kind)(name, B[name], **{k: v for k, v in options.items() if v is not None})
+claims.says("13 %", "c13_power")  # the opening
 
 # %%
 def case_as_printed():
@@ -1430,6 +1523,10 @@ ROWS = {
     "Table 3 read at two sites instead of three": lambda: study_table3("2"),
     "least stop count taken with the F test at 50 % false alarms": lambda: dict(c16_least_stop=study_simulation(level=0.5)["c16_f_stop5"]),
     "free seven-site sum of squares over the four-site one": lambda: pick(study_pp_free(base=4), "c20_free_ssr"),
+    "ladder far from the test case, with the starts of the test case": lambda: study_far(**TEST_STARTS)[0],
+    "starts of the test case replaced by those of each curve": lambda: {
+        f"c22_stuck_{k}": v for k, v in study_far()[1].items()},
+    "Gaussian peak wider than the curve of one site": lambda: study_no_fit(0.5),
 }
 claims.define_rows(list(ROWS))
 CAUGHT = {}
@@ -1438,8 +1535,8 @@ for row, study in ROWS.items():
 
 # %%
 def shown(name, x):
-    """A broken value; one that a bound or a seeded count checks may differ between machines and is marked (here ...)."""
-    exact = SPEC[name][0] == "exact" or SPEC[name][0] == "value" and SPEC[name] is not SEEDS
+    """A broken value; one that a bound or a seeded count checks, or that is round-off, may differ between machines and is marked (here ...)."""
+    exact = SPEC[name][0] == "exact" or SPEC[name][0] == "value" and SPEC[name] is not SEEDS and abs(x) > 1e-20
     return f"{name}: {x:.3g}" if exact else f"{name}: (here {x:.3g})"
 
 
@@ -1453,7 +1550,7 @@ print(f"run time (here {time.time() - T_START:.0f} s)")
 # %% [markdown]
 # **What the page does not claim.** How many site types the polypropylene catalyst has, or how many heterogeneous catalysts have in general. That the
 # test data had five digits: five-digit data reproduce the floor, and that is all. That Table 1 describes a wrong catalyst: two printed masses differ from the ones the
-# paper computed with. Anything about computing times. An optimality certificate for fits with fewer sites than the convex optimum.
+# paper computed with. Computing times of its own: the paper's are quoted, not reproduced. An optimality certificate for fits with fewer sites than the convex optimum.
 
 # %% [markdown]
 # ## What pymrm adds
@@ -1464,14 +1561,17 @@ print(f"run time (here {time.time() - T_START:.0f} s)")
 # %% [markdown]
 # ## Reuse
 #
-# - **Your own distribution:** pass $w(\log r)$ and the chain lengths to `ladder(w, n_max, r)`. It returns the lowest positive fit found for each number of sites from several starts,
-#   set for this test case (its averages; added sites with $\tau$ from 5e-5 to 2.5e-2).
-#   Do not rely on two optimisers agreeing; use several starts.
-# - **Before counting sites**, estimate the error of your curve from repeated measurements. Take the best fit with one site fewer (`one_site_fewer`) and compute $d'$ = distance over error.
-#   Below about 3.3 the last site cannot be told reliably, whatever the method. For correlated errors use `correlated_distance`, with `step` and `spacing_pp` set to your point spacing.
+# - **Your own distribution:** $w(\log r)$ per decade of chain length and with unit area, and the chain lengths, go into `ladder(w, n_max, r)`. It takes its starts from the
+#   averages of your curve and the range of your chain lengths, and returns the lowest fit with positive masses that it finds for each number of sites. The starts can be set with `first` and `places`. An infinite sum of squares means
+#   that none of the starts reached a fit with positive masses: take a smaller `n_max`. If the area is not 1, a false extra site can appear.
+#   The result does not show whether a lower fit was missed, and with these starts that can happen. Compare with `convex_optimum(w, r, lo, hi)`, with `lo` = 1/max(r) and
+#   `hi` = the smaller of 4/min(r) and 0.5: when its certificate is zero, no positive sites in that range give a smaller sum of squares. A value of `ladder` far above it means too
+#   few sites or a missed fit: try more values in `first` and `places`. Do not rely on two optimisers agreeing.
+# - **Before counting sites**, estimate the error of your curve from repeated measurements. Take the best fit with one site fewer (`one_site_fewer(tau, m, r)`; without `r` it uses the grid of the test case) and compute $d'$ = the square root of the sum of squares it returns, over the error per point.
+#   Below about 3.3 no test finds the last site in 95 % of cases at 5 % false alarms. For correlated errors use `correlated_distance`, with `step` and `spacing_pp` set to your point spacing.
 # - **Check a fit** with `convex_optimum`: if its certificate is zero with $n$ sites, more positive sites with $\tau$ between `lo` and `hi` will not improve the sum of squares.
 # - **Limits.** The page takes Eq. 1 as exact for each site. Peak broadening, conditions that change during the polymerisation and transport limitation all broaden the curve of a
-#   single site, and the fit could then report extra sites.
+#   single site, and the fit could then report extra sites, so a $d'$ above 3.3 does not prove a site.
 # - **Related pages:** `J5.1` (moments of chain-length distributions in free-radical polymerisation), `J5.3` (kinetics with the gel effect), `J5.6` (emulsion polymerisation), `J4.4` (a fit of a
 #   kinetic model to data), `A2.4` (what the moments of a distribution can decide).
 #
@@ -1482,6 +1582,8 @@ print(f"run time (here {time.time() - T_START:.0f} s)")
 #
 # Cited by the paper and not consulted: Flory (1953) for the most probable distribution, Golub and Pereyra (1973) for the variable projection, Press et al. (1992) for the Marquardt routine, Bates and Watts (1988) for
 # conditionally linear parameters, Vickroy et al. (1993), who suggested the approach (p. 2257).
+#
+# Later work by the first author, not consulted: Soares, J. B. P. (2023). Polyolefin microstructural deconvolution methods: The good, the bad, and the ugly. *Can. J. Chem. Eng.* **101**(9), 4955-4978, doi 10.1002/cjce.24833.
 
 # %%
 # Claims: prints every registered number, writes agreement.json for CI, and

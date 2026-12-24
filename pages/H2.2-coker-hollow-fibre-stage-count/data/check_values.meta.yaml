@@ -1,0 +1,30 @@
+dataset_id: check-values
+title: "Independent check values for the page's functions (vapour pressures, stage model, plug-flow limit, Eq. 22, vacuum closed form, area and purge comparisons)"
+status: complete
+source:
+  authors: ["Coker, D. T.", "Freeman, B. D.", "Fleming, G. K."]
+  year: 1998
+  title: "Modeling multicomponent gas separation using hollow-fiber membrane contactors"
+  container: "AIChE Journal 44(6), 1289-1302"
+  doi: 10.1002/aic.690440607
+  access: >
+    The equations are those of Coker et al. (1998): Eqs. 1 to 8 (pp. 1291, 1292), Eqs. 21 and 22 (p. 1293), Tables 1
+    and 2 (p. 1294), the purge definition of p. 1295. Vapour pressures: Murphy and Koop (2005), Q. J. R. Meteorol.
+    Soc. 131, 1539-1565, doi 10.1256/qj.04.94, Eqs. 7 and 10; the ice_MK_C1 rows are read from their Table C1 (p. 1561)
+    and the ice_IAPWS row from Table 3 of IAPWS R14-08(2011). All other values are computed from these equations by a
+    second route, not read from the papers.
+  licence: "computed values and three table entries (no text, figure or page image reproduced)"
+acquisition:
+  method: computed by a second route, not by the page
+  resolution: "12 significant digits, or the digits given; each row's rtol is the agreement the page must reach"
+  operator: "Claude Opus 5.6 (assisted): the plan agent's script h22_check_values.py (numpy, scipy: stage march with Newton on the end state, DOP853 integration for plug flow; no pymrm, no page code), 2026-12-24; the area_ratio and purge_pct rows from the coordinator's and the plan checker's own codes (explicit stage recurrence with Richardson extrapolation)"
+  date: 2026-12-24
+  estimated_error: "none beyond floating point for the closed-form and stage rows; plug_* rows at rtol 3e-3 (about 0.02 K in the dew point) leave room for the page's 400-cell grid; area_ratio and purge_pct rows are rounded to the digits given"
+conditions: >
+  Air case of Tables 1 and 2, viscosity 2e-5 Pa s, active length 0.8 m; row names give water permeance (GPU), N2
+  percentage and purge percentage; vacuum rows at a feed of 2.4 m3(STP)/(m2 h) without bore pressure drop.
+notes: "52 rows; unchanged from the plan. area_air, psat_*, ice_* and eq22_* guard the transcription only."
+columns:
+  - {name: name, unit: "-", description: "quantity; units as in the row name (xw mole fraction, dew C, fa m3(STP)/(m2 h), psat Pa)"}
+  - {name: value, unit: "-", description: "value computed by the second route"}
+  - {name: rtol, unit: "-", description: "relative tolerance the page must meet"}

@@ -182,7 +182,8 @@ def say(text, **v):
 # - $\eta_S=\eta_R$, after the abstract; normal conditions 0 °C and 1 atm, $V_N$ = 22.414 m³/kmol (the paper prints
 #   "N.T.P.", p. 2301, without a temperature);
 # - $K_1$, $K_2$, heats and heat capacities from the NIST Shomate rows of page `D3.8`; ideal gas; no pressure drop;
-# - pellet: isothermal, no film (the paper calls the interphase effect "small", p. 2299), diffusivity
+# - pellet: isothermal, no film (the paper calls the difference of concentration by interphase diffusion "small", p. 2299;
+#   it does not say so of the film temperature difference), diffusivity
 #   $\Lambda\,(T/1000)^m$ with $m$ = 0.5 or 1.75, equal diffusivities or Knudsen ratios $D_j\propto M_j^{-1/2}$, no
 #   effect of pressure on D, and Λ from 20 to 500 1/h;
 # - for the variants in R4 only: conductivity of the pellet 0.3 W/(m K), heat film 500 W/(m² K), $\rho_p/\rho_a$ = 0.6, and
@@ -217,8 +218,9 @@ print(f"equivalent sphere R_p {1e3 * R_P:.2f} mm (inch assumed); Lam 20, 66, 500
 # - **From page `C2.1`:** the constants of Xu and Froment (1989). What that page found about these rows and what it
 #   means here: the constants have two reference temperatures (the CSV's pre-exponential factors already account for
 #   that); they hold for the partially deactivated reference catalyst, which enters here only through a free scale
-#   factor; there is no CO₂ term in the denominator; the printed digits of E alone give pre-exponential factors that
-#   differ from the tabulated ones by up to the percentage printed below, small against the comparison in R8.
+#   factor; there is no CO₂ term in the denominator; the pre-exponential factors recomputed from the printed values of
+#   Table 5 (the constant at its reference temperature, and E) differ from those tabulated in Table 6 by up to the
+#   percentage printed below, more than the rounding of E alone allows and small against the comparison in R8.
 # - **From page `D3.8`:** the NIST Shomate rows. That page notes small enthalpy steps where two temperature
 #   ranges meet (up to 13 J/mol); they are far below the heats of reaction.
 # - **Check values:** computed by an independent script, not by this page.
@@ -288,10 +290,10 @@ MESSAGE = (
     "**The abstract prints one narrow range of effectiveness factors, 0.05 to 0.065, without saying where along the bed it holds; one "
     "fitted value in it, 0.054, redraws the design curves at 2 bar (from 5,000 to 8,500 1/h). The paper designs with YY by \"calculating "
     "equations (1) - (6)\" (p. 2299). Its pellet equation, solved for an isothermal pellet without film and for diffusivities that rise as $T^{0.5}$ to $T^{1.75}$ (Λ 20 to 500 1/h), makes the factor fall "
-    "<<lo:.0f>> to <<hi:.0f>> fold along that design's bed; at one fitted diffusivity (Λ <<L0:.0f>> to <<L1:.0f>> 1/h) the intrinsic law gives the "
-    "apparent curve. The 11.9 % extra volume depends on the unprinted diffusivity: <<a:.0f>> to "
+    "<<lo:.0f>> to <<hi:.0f>> fold along that design's bed; at one fitted diffusivity (Λ <<L0:.0f>> to <<L1:.0f>> 1/h) the intrinsic law comes within "
+    "<<n1:.2f>> % CH₄ (rms) of the apparent curve. The 11.9 % extra volume depends on the unprinted diffusivity: <<a:.0f>> to "
     "+<<b:.0f>> % over that range of Λ, with the paper's sign where run 1 puts the diffusivity.**")
-say(MESSAGE, lo=B["c10_const_states_min"], hi=B["c10_const_states_max"], L0=B["c12_Lam_min"], L1=B["c12_Lam_max"], a=min(OD), b=max(OD))
+say(MESSAGE, lo=B["c10_const_states_min"], hi=B["c10_const_states_max"], L0=B["c12_Lam_min"], L1=B["c12_Lam_max"], n1=B["c12_max"], a=min(OD), b=max(OD))
 say("**Use Table 2 times 0.054 only to redraw that design.** How the authors computed their curves is not known to this page. The statement about run 1 assumes the same diffusivity at the 1.2 bar of that run and at the 2 bar of the "
     "design. Run 1 asks for Λ from <<l0:.0f>> to <<l1:,.0f>> 1/h, Fig. 11 for <<L0:.0f>> to <<L1:.0f>> 1/h: these two fits of one unprinted number do not agree, and the page names no cause (R6).",
     l0=B["run1_Lam_min"], l1=B["run1_Lam_max"], L0=B["c12_Lam_min"], L1=B["c12_Lam_max"])
@@ -514,7 +516,7 @@ say("**Which curve does the intrinsic law then give?** Closest approach over Λ 
     "| diffusivities | to the YY curve | at Λ | to the NN curve | at Λ |\n|---|---|---|---|---|\n"
     + "\n".join(f"| {t} | {B[f'pellet_{s}_best_rms_YY']:.3f} | {B[f'pellet_{s}_best_Lam_YY']:.1f} | {B[f'pellet_{s}_best_rms_NN']:.3f} | {B[f'pellet_{s}_best_Lam_NN']:.1f} |"
                 for s, t in (("equal_m0.5", "equal, $T^{0.5}$"), ("knudsen_m0.5", "Knudsen ratios, $T^{0.5}$"), ("equal_m1.75", "equal, $T^{1.75}$"))))
-say("With one fitted diffusivity (Λ <<l0:.0f>> to <<l1:.0f>> 1/h) the YY law in the pellet gives the curve of the *apparent* law, not its own. **What would give the YY curve?** A diffusivity with its own activation "
+say("With one fitted diffusivity (Λ <<l0:.0f>> to <<l1:.0f>> 1/h) the YY law in the pellet comes close to the curve of the *apparent* law, not to its own. **What would give the YY curve?** A diffusivity with its own activation "
     "energy $E_D$: the closest is $E_D$ = <<e:.1f>> kJ/mol at Λ = <<L:.0f>> 1/h (rms <<r:.3f>> %; a direct solve there gives <<rd:.3f>> %), close to $E_R$ = 106.87 kJ/mol. "
     "The factor has equal values at both ends of the bed (Λ = 43 1/h) for $E_D$ = <<q:.1f>> kJ/mol. For comparison, a diffusivity in $T^{1.75}$ has the slope of "
     "<<s:.0f>> kJ/mol at 1000 K. Gas diffusion in pores rises as $T^{0.5}$ (Knudsen) to $T^{1.75}$ (molecular); an activation energy near 100 kJ/mol is not a property of gas diffusion.",
@@ -843,7 +845,7 @@ print(f"run time (here {time.time() - T_START:.0f} s; " + ", ".join(f"{a} {b:.1f
 
 # %% [markdown]
 # **What the page does not claim.** How the authors computed their curves, or that they made an error: the drawn
-# curves coincide with a constant factor, and that is all the figures can show. That Table 2 is wrong as an apparent
+# curves at 2 bar, for 5,000 to 8,500 1/h, coincide with a constant factor, and that is all the figures can show. That Table 2 is wrong as an apparent
 # law, or that the true factor is 0.054. That any diffusivity here is the paper's. That the over-design is absent.
 # That Xu and Froment's law is the referee. Anything about the shift factor from Figs. 7 to 10. That Table 1 favours
 # a low activation energy. That the pellet result for run 1 holds with a film or a temperature gradient in the pellet.

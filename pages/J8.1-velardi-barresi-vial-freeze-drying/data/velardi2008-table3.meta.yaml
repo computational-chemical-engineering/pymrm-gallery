@@ -1,0 +1,33 @@
+dataset_id: velardi2008-table3
+title: "Table 3 of Velardi and Barresi (2008): drying time and maximum interface temperature in four cases"
+status: complete
+provenance_tier: {tier: 2, note: "Printed table; the numbers are model results of the paper."}
+source:
+  authors: ["Velardi, S. A.", "Barresi, A. A."]
+  year: 2008
+  title: "Development of simplified models for the freeze-drying process and investigation of the optimal operating conditions"
+  container: "Chemical Engineering Research and Design 86, 9-22"
+  doi: 10.1016/j.cherd.2007.10.007
+  access: "Subscription; PDF held outside the repository. No PDF and no page image is stored in this repository."
+  licence: "publisher copyright; numerical values only"
+acquisition:
+  method: table
+  table: "Table 3 (p. 16)"
+  tool: "read from a 300 ppi page image"
+  resolution: "0.1 h and 0.01 K; half units 0.05 h and 0.005 K"
+  estimated_error: "none (printed)"
+  completeness: "all rows"
+  operator: "planner (Claude Opus 5.6, assisted); every entry read again from the page image by the builder"
+  date: "2026-12-24"
+conditions: >
+  Total pressure 15 Pa, L = 8 mm, shelf from 230.75 to 268.15 K in 3 h (footnote of the table). The water vapour pressure
+  in the chamber is not printed.
+columns:
+  - {name: case, unit: "-", description: "case number"}
+  - {name: radiation, unit: "-", description: "radiation is modelled"}
+  - {name: sidewall, unit: "-", description: "vial sidewall is modelled"}
+  - {name: time_h, unit: h, description: "primary drying time"}
+  - {name: Tmax_K, unit: K, description: "max interface temperature"}
+redistribution_basis: >
+  Numerical values are facts, not protected by copyright (Feist, 1991); extraction for scientific research is
+  covered by Art. 15n Auteurswet (DSM Art. 3). No figure, table image or page image is reproduced.

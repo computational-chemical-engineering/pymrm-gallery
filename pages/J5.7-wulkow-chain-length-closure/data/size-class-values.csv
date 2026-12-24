@@ -1,0 +1,6 @@
+name,value,size_classes,route
+termination_Pn,744.92821,262144,planner
+termination_Pw,3387.8056,262144,planner
+transfer_peak_s,1721,131072,checker
+transfer_mass_above_10000,0.05775,131072,checker
+transfer_mass_above_20000,0.01118,131072,checker

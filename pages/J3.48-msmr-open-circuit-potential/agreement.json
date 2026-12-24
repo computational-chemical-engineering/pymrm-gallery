@@ -371,6 +371,13 @@
       "value": 1.0874584908482543,
       "rtol": 0.0001
     },
+    "slope_shift_below3": {
+      "kind": "exact",
+      "value": 11,
+      "margin": 0.002403266111573127,
+      "min_margin": 0.001,
+      "note": "of 12 steps, 0.145 to 0.205 V; margin of the nearest one to 3 %"
+    },
     "one_gap": {
       "kind": "bound",
       "value": 3.0643014470310703e-07,
@@ -771,6 +778,36 @@
       "value": 1.2919476332139013,
       "rtol": 0.001
     },
+    "slope_one_min": {
+      "kind": "value",
+      "value": 0.6700597703716364,
+      "rtol": 0.001
+    },
+    "slope_one_max": {
+      "kind": "value",
+      "value": 1.2912843646958658,
+      "rtol": 0.001
+    },
+    "slope_charge_min": {
+      "kind": "value",
+      "value": 0.9300450835507883,
+      "rtol": 0.001
+    },
+    "slope_charge_max": {
+      "kind": "value",
+      "value": 1.0689536980329133,
+      "rtol": 0.001
+    },
+    "slope_level_min": {
+      "kind": "value",
+      "value": 0.773210368158075,
+      "rtol": 0.001
+    },
+    "slope_level_max": {
+      "kind": "value",
+      "value": 1.2301676094744693,
+      "rtol": 0.001
+    },
     "best_e_q0.1": {
       "kind": "value",
       "value": 0.8,
@@ -820,6 +857,33 @@
     ],
     "shift_charge_max": [
       "1.29"
+    ],
+    "raw_span_min": [
+      "39"
+    ],
+    "raw_span_max": [
+      "57"
+    ],
+    "slope_one_min": [
+      "0.67"
+    ],
+    "slope_one_max": [
+      "1.29"
+    ],
+    "slope_shift_below3": [
+      "11"
+    ],
+    "slope_charge_min": [
+      "0.93"
+    ],
+    "slope_charge_max": [
+      "1.07"
+    ],
+    "slope_level_min": [
+      "0.77"
+    ],
+    "slope_level_max": [
+      "1.23"
     ]
   },
   "breaks": {
@@ -1192,6 +1256,27 @@
     ],
     "span_rounding": [
       "omega_1 of graphite ten times too large"
+    ],
+    "slope_shift_below3": [
+      "error of x(U) 2 mV instead of 1 mV (sensitivity)"
+    ],
+    "slope_one_min": [
+      "drawn model line of Fig. 3 taken for the measured curve"
+    ],
+    "slope_one_max": [
+      "drawn model line of Fig. 3 taken for the measured curve"
+    ],
+    "slope_charge_min": [
+      "drawn model line of Fig. 3 taken for the measured curve"
+    ],
+    "slope_charge_max": [
+      "drawn model line of Fig. 3 taken for the measured curve"
+    ],
+    "slope_level_min": [
+      "drawn model line of Fig. 3 taken for the measured curve"
+    ],
+    "slope_level_max": [
+      "drawn model line of Fig. 3 taken for the measured curve"
     ],
     "one_gap": [
       "cylinder divergence (nu = 1)",

@@ -144,7 +144,7 @@ exercise. It is the perfect "why this library exists" demonstration.
 | B1.7 | Mears criteria | *IEC Proc. Des. Dev.* 10 (1971) | External/internal gradient screening | — | T0 | P1 |
 | B1.8 | Wheeler pore model | *Adv. Catal.* 3 (1951) | Effective diffusivity from pore structure | S3 | T0 | P2 |
 | B1.9 | Wakao–Smith random pore | *Chem. Eng. Sci.* 17 (1962) | D_eff for bidisperse pore systems | S3 | T1 | P2 |
-| B1.10 | Feng–Stewart pore network | *IEC Fundam.* 12 (1973) | Multicomponent pore transport | S9 | T2 | P3 |
+| B1.10 | Feng–Stewart pore network | *IEC Fundam.* 12 (1973) | Permeability left open by pore radii fitted to diffusion | S9 | T2 | P3 |
 | B1.11 | Multicomponent pellet with MS/DGM | Ethanol dehydrogenation, SMR pellets | Coupled selectivity in pellets | S9+S3 | T1 | P2 |
 | B1.12 | Contour-averaged non-spherical pellet | Peters (this suite's `particle_model` project) | η for arbitrary pellet shape via 1D reduction | S13 | T3 | *deferred* |
 | B1.13 | Gheorghiu–Coppens optimal pore networks | *AIChE J* 50 (2004) | Large pores in a nanoporous pellet, yield against catalyst content | S6 | T2 | P2 |
@@ -242,7 +242,7 @@ problem would fill that gap in the meantime.
 | C2.22 | CO-insertion Fischer-Tropsch with full product distribution | Todic et al., *Industrial & Engineering Chemistry Research* 52 (2013) | Carbon-number distribution and olefin/paraffin ratio | T1 | P1 |
 | C2.23 | Methanol steam reforming on Cu/ZnO/Al2O3 (Peppley) | Peppley et al., *Applied Catalysis A: General* 179 (1999) | Methanol conversion and CO selectivity | T1 | P1 |
 | C2.24 | CO2 absorption kinetics in loaded concentrated MEA | Aboudheir et al., *Chemical Engineering Science* 58 (2003) | CO2 absorption flux in a laminar-jet absorber | T1 | P1 |
-| C2.25 | CO2 absorption into aqueous piperazine | Bishnoi & Rochelle, *Chemical Engineering Science* 55 (2000) | Absorption rate constant and CO2 solubility | T1 | P1 |
+| C2.25 | CO2 absorption into aqueous piperazine: a rate constant and the CO2 properties that belong to it | Bishnoi & Rochelle, *Chemical Engineering Science* 55 (2000); Derks et al., *Chemical Engineering Science* 61 (2006) | Absorption flux from two published rate constants, and the effect of reversibility at 40 °C | T1 | P1 |
 | C2.26 | Acid-catalysed cellulose to HMF and levulinic acid | Girisuta et al., *Green Chemistry* 8 (2006) | Glucose, HMF and levulinic acid yields versus time | T1 | P1 |
 | C2.27 | Polyolefin and polystyrene pyrolysis kinetics | Westerhout et al., *Industrial & Engineering Chemistry Research* 36 (1997) | Plastic mass loss and product lumps in pyrolysis | T1 | P1 |
 | C2.28 | Soybean-oil transesterification (Noureddini-Zhu) | Noureddini & Zhu, *Journal of the American Oil Chemists Society* 74 (1997) | Glyceride and methyl ester concentrations versus time | T1 | P1 |

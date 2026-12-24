@@ -1,0 +1,11 @@
+item,printed,page,meaning
+T_satA_2,105,2338,"text, second operating case: anode humidifier temperature, degC"
+T_satC_2,20,2338,"text, second operating case: cathode humidifier temperature, degC"
+nu_O_2,8.4,2338,"text, second operating case: cathode stoichiometry (raised from 6)"
+RelHum1_2,0.914,2338,"text, second operating case: relative humidity in the anode flow channel"
+RelHum4_2,0.930,2338,"text, second operating case: relative humidity in the cathode flow channel"
+x_liq3_2,0.0035,2338,"text, second operating case: liquid water fraction at interface 3"
+J_max,2,2338,"text: current density, A/cm2, for which nu_H is specified when the current is varied (flow rates held constant)"
+T_satA_fig6,105,2339,"Fig. 6: anode humidifier temperature, degC"
+J_low,0.1,2339,"text on Fig. 6: current density, A/cm2, of the initial flux ratio"
+beta_low,2.3,2339,"text on Fig. 6: H2O/H+ flux ratio beta of about 2.3 at 0.1 A/cm2"

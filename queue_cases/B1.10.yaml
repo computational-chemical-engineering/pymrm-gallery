@@ -1,29 +1,9 @@
 id: B1.10
 section: B
-title: Feng–Stewart pore network
 catalog_reference: IEC Fundam. 12 (1973)
 priority: P3
 tier: T2
-structures: S9
 status: unclaimed
-reference:
-  authors: ["Feng, C.", "Stewart, W. E."]
-  year: 1973
-  title: Practical Models for Isothermal Diffusion and Flow of Gases in Porous Solids
-  container: Industrial & Engineering Chemistry Fundamentals 12(2) 143-147 (1973)
-  doi: 10.1021/i160046a001
-  affiliation: Department of Chemical Engineering, University of Wisconsin, Madison, Wis.
-paper:
-  on_disk: Feng1973-isothermal-diffusion-porous-solids-IECFund12-143.pdf
-  open_access: null
-  checked: '2026-08-05'
-  identified_by: >
-    Read from the PDF's own first page: the title, the by-line "Chester Feng and
-    Warren E. Stewart* / Department of Chemical Engineering, University of
-    Wisconsin, Madison", the abstract tail and the opening text. Running head and
-    ACS download stamp (article-pdf/12/2/143/) give volume 12, issue 2, first
-    page 143 - matching the catalogue. 5 pp, complete.
-blocker: null
 text_layer:
   quality: >
     Fair. The flux equations extract with damage ("Nu = Nu<v) + Mi,® + Nt,w");
@@ -38,26 +18,26 @@ what_it_carries: >
   wide variety of solids", with the optimal lumped radii estimable from measured
   pore-size distributions.
   Passes the E1.1 test outright.
-validation_route: >
-  The paper says three simplified forms "are tested" against experiments on a
-  wide variety of solids, so a comparison exists; whether the comparison is
-  tabulated or plotted has NOT been checked off the renders. The structural
-  claim - that two lumped radii suffice - is testable without any of the
-  paper's data by solving the full distribution in pymrm and measuring the
-  two-radius approximation's error, which is the stronger page and needs no
-  maintainer.
-notes: >
-  P3/T2 - do not dispatch ahead of the T0/P1 work in this drop.
-  S9 (Maxwell-Stefan) and directly downstream of A4.3 (dusty gas, PUBLISHED),
-  which supplies the Mason-Evans equations this extends, and A4.4
-  (Knudsen/Bosanquet, PUBLISHED). Cross-links to B1.9 (Wakao-Smith random pore),
-  unblocked in the same drop, which solves the same bidisperse problem by a
-  different route - the two together are an obvious comparison page. Decide the
-  B1.9/B1.10/B1.13 scope split before dispatching more than one builder.
-  Note the Wisconsin lineage: C1.1's monograph (Hougen & Watson) is from the
-  same department.
-updated: '2026-08-05'
-doi_source: >
-  Read from the document 2026-08-05: the DOI stem i160046a001 is the filename and
-  appears in the ACS download stamp with volume 12, issue 2, page 143, agreeing
-  with the printed running head. The case previously had an empty reference block.
+title: "Feng and Stewart (1973): pore radii fitted to diffusion leave the permeability open"
+source_decision: 'DECIDED BY THE PLANNER 2026-12-23 FROM THE PAGE IMAGES (300 PPI). ORIGIN ON DISK, READ IN FULL (IEC FUNDAM. 12(2) 143-147,
+  PAGE = PDF + 142). EQS. 1-16 AND TABLES I-III (CONSTANTS AND MISFITS OF FOUR MODELS FOR 18 SOLIDS) PRINTED AS NUMBERS; NO FIGURE. NOT PRINTED:
+  FLUXES, TEMPERATURE, END COMPOSITIONS, PELLET LENGTHS, MU, D_IJ, PRESSURE GRADIENTS. GAS PROPERTIES FROM BIRD, STEWART, LIGHTFOOT 2002 (ON DISK).'
+structures: [S9]
+reference:
+  authors:
+  - Feng, C.
+  - Stewart, W. E.
+  year: 1973
+  title: 'Practical Models for Isothermal Diffusion and Flow of Gases in Porous Solids'
+  container: Industrial & Engineering Chemistry Fundamentals 12(2) 143-147
+  doi: 10.1021/i160046a001
+paper:
+  on_disk: /home/eajfpeters/papers/pymrm-gallery/Feng1973-isothermal-diffusion-porous-solids-IECFund12-143.pdf
+  open_access: null
+  checked: '2026-12-23'
+blocker: null
+validation_route: 'The three forms are compared with experiments in Tables II and III only, as standard errors and largest deviations; nothing is plotted and no
+  flux is printed. The page compares the permeabilities that the printed fits imply and the range that the diffusion fluxes allow.'
+notes: 'Zn-0103T: r1 of Eq. 16 (444 A at 67.6 %) lies below the printed r0.25 (676 A). Foster Solid 2: eps kappa 0.1775 and W1 + W2 0.180 exceed eps 0.16.
+  Corning: W1 + W2 0.888 exceeds eps 0.326. The F-test flags follow from a variance ratio (18/18); the nested test would flag Zn-0103T too (17/18).'
+updated: '2026-12-23'

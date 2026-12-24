@@ -105,7 +105,7 @@ CSD fronts are exactly where naive PBE discretisations smear.
 | J3.19 | Li-ion thermal runaway, oven test | Hatchard et al., *Journal of The Electrochemical Society* 148 (2001) | Cell temperature in oven tests | S1+S4 | T1 | P1 |
 | J3.20 | Concentrated LiPF6 electrolyte transport properties | Valoen & Reimers, *Journal of The Electrochemical Society* 152 (2005) | Conductivity, diffusivity and transference number | S4+S10 | T1 | P1 |
 | J3.21 | Vanadium flow battery capacity loss by crossover | Tang et al., *Journal of Power Sources* 196 (2011) | Capacity versus cycle number | S1 | T1 | P1 |
-| J3.22 | Planar CO2 electroreduction boundary layer | Gupta et al., *Journal of Applied Electrochemistry* 36 (2006) | Local pH and CO2 at the electrode | S3+S10 | T1 | P1 |
+| J3.22 | Planar CO2 electroreduction boundary layer | Gupta et al., *Journal of Applied Electrochemistry* 36 (2006) | Surface pH and CO2 against current density and in a current pulse | S3+S4 | T1 | P1 |
 | J3.23 | CO2 reduction gas-diffusion electrode (Burdyny-Smith) | Burdyny & Smith, *Energy & Environmental Science* 12 (2019) | Local pH and CO2 in the catalyst layer | S3+S10 | T2 | P1 |
 | J3.24 | Pseudo-2D sodium-ion cell (Chayambuka) | Chayambuka et al., *Electrochimica Acta* 404 (2022) | Discharge curves at several rates | S8+S10 | T3 | P1 |
 | J3.25 | Organic redox flow cell, 0-D cycling model | Modak & Kwabi, *Journal of The Electrochemical Society* 168 (2021) | Capacity retention under cycling | S1+S10 | T3 | P1 |
@@ -119,7 +119,7 @@ CSD fronts are exactly where naive PBE discretisations smear.
 | J3.33 | 1-D two-phase PEM electrolyser MEA | Garcia-Salaberri, *Journal of Power Sources* 521 (2022) | Saturation, membrane hydration and polarisation | S3+S7+S10 | T2 | P2 |
 | J3.34 | Alkaline electrolyser process model with gas impurity | Haug et al., *International Journal of Hydrogen Energy* 42 (2017) | H2 in O2 versus current density | S1+S7 | T2 | P2 |
 | J3.35 | Flow-through porous electrode mass transfer | Milshtein et al., *Journal of The Electrochemical Society* 164 (2017) | Limiting current and Sherwood correlation | S3+S4+S5 | T2 | P2 |
-| J3.36 | All-solid-state thin-film Li-ion battery | Danilov et al., *Journal of The Electrochemical Society* 158 (2011) | Discharge curves with solid-electrolyte migration | S3+S4+S10 | T2 | P2 |
+| J3.36 | All-solid-state thin-film Li-ion battery | Danilov et al., *Journal of The Electrochemical Society* 158 (2011) | Voltage loss of the solid electrolyte and its recombination constant | S4+S10 | T2 | P2 |
 | J3.37 | Lithium-sulfur cell, polysulfide model | Kumaresan et al., *Journal of The Electrochemical Society* 155 (2008) | Two-plateau discharge curve and shuttle | S1+S10+S8 | T2 | P2 |
 | J3.38 | Full-cell 1-D CO2 electrolyser with buffer layer | Delacourt et al., *Journal of The Electrochemical Society* 155 (2008) | Cell voltage breakdown and product currents | S7+S10+S3 | T2 | P2 |
 | J3.39 | Reverse electrodialysis stack with brines | Tedesco et al., *Chemical Engineering Research and Design* 93 (2015) | Power density versus flow and concentration | S2+S10 | T2 | P2 |
@@ -135,7 +135,7 @@ CSD fronts are exactly where naive PBE discretisations smear.
 | J3.49 | Silicon/graphite composite negative electrode DFN | Ai et al., *Journal of Power Sources* 527 (2022) | Voltage and per-material lithiation | S8+S10 | T3 | P2 |
 | J3.50 | Coupled degradation mechanisms in one cell model | O'Kane et al., *Physical Chemistry Chemical Physics* 24 (2022) | Capacity and resistance versus cycles | S8+S10+S1 | T2 | P3 |
 | J3.51 | 2-D flow-between capacitive deionization cell | Hemmatifar et al., *The Journal of Physical Chemistry C* 119 (2015) | Effluent concentration versus time | S6+S10+S4 | T2 | P3 |
-| J3.52 | Na-ion intercalation desalination cell | Smith & Dmello, *Journal of The Electrochemical Society* 163 (2016) | Effluent salt and energy per ion removed | S8+S10+S4 | T3 | P3 |
+| J3.52 | Na-ion intercalation desalination cell | Smith & Dmello, *Journal of The Electrochemical Society* 163 (2016) | Desalination energy and utilisation of Tables II and III | S4+S6+S7+S10 | T1 | P3 |
 | J3.53 | Double layer in CO2 electroreduction (GMPNP) | Bohra et al., *Energy & Environmental Science* 12 (2019) | Potential, cation and CO2 profiles near the cathode | S3+S10 | T3 | P3 |
 | J3.54 | Electrochemical pH-swing CO2 capture with quinones | Jin et al., *Energy & Environmental Science* 13 (2020) | Minimum work and capture per cycle | S1+S10 | T3 | P3 |
 
@@ -167,7 +167,7 @@ generality, and it reaches a large audience outside classical reaction engineeri
 | J4.16 | Aerobic granular sludge SBR | de Kreuk et al., *Biotechnology and Bioengineering* 97 (2007) | N and P removal versus O2 and granule size | S3+S4+S7 | T2 | P2 |
 | J4.17 | Compartment model of a large aerated fermenter | Vrábel et al., *Chemical Engineering Science* 55 (2000) | Substrate gradients and their effect on yield | S1+S7+S4 | T2 | P2 |
 | J4.18 | Syngas and CO2 gas fermentation in a bubble column | Benalcázar et al., *Biotechnology for Biofuels* 13 (2020) | Gas conversion and product titre | S4+S7+S10 | T3 | P2 |
-| J4.19 | Enzymatic PET hydrolysis kinetics | Arnling Bååth et al., *JACS Au* 2 (2022) | Initial rates versus enzyme and substrate loading | S1 | T3 | P2 |
+| J4.19 | What the half-saturation constant of a PET hydrolase counts | Arnling Bååth et al., *JACS Au* 2 (2022) | Half-saturation constant against binding sites, enzyme on the solid subtracted | S10 | T3 | P2 |
 
 **Note.** J4.7 is literally the Thiele problem (B1.1) with Michaelis–Menten
 kinetics. Cross-linking it makes the gallery's structure-code axis pay off
@@ -183,7 +183,7 @@ visibly: a bioengineer arriving at J4.7 discovers B1.1 and the whole `S3` family
 | J5.4 | Multigrain model | Floyd, Choi, Taylor & Ray (1986) | Ziegler–Natta particle growth | S8 | T1 | P2 |
 | J5.5 | Polymer particle growth / broken-grain | — | Fragmentation and diffusion limitation | S8+S12 | T2 | P3 |
 | J5.6 | Smith–Ewart emulsion polymerisation | (1948) | Particle number, rate | S1+S11 | T0 | P2 |
-| J5.7 | Full MWD via PBE / Galerkin | Wulkow | Chain length distribution | S11 | T2 | P3 |
+| J5.7 | Full MWD via PBE / Galerkin | Wulkow | Weight average hardly depends on the moment closure | S1+S11 | T2 | P3 |
 | J5.8 | Multi-site Ziegler–Natta deconvolution | Soares & Hamielec | MWD from site heterogeneity | none | T1 | P2 |
 
 ## J6 — Emerging / cross-cutting
@@ -228,7 +228,7 @@ Added 2026-12-13 from a literature survey of 2000 to 2026 (plus missed earlier c
 
 | ID | Model | Canonical reference | Predicts | S | T | P |
 |---|---|---|---|---|---|---|
-| J8.1 | Vial freeze-drying, primary drying (Velardi-Barresi) | Velardi & Barresi, *Chemical Engineering Research and Design* 86 (2008) | Sublimation front and product temperature | S12+S3 | T1 | P1 |
+| J8.1 | Vial freeze-drying, primary drying (Velardi-Barresi) | Velardi & Barresi, *Chemical Engineering Research and Design* 86 (2008) | Sublimation front and product temperature | S12+S4+S7 | T1 | P1 |
 | J8.2 | Continuous spin freeze-drying with infrared heating | Van Bockstal et al., *European Journal of Pharmaceutics and Biopharmaceutics* 114 (2017) | Drying time and front position | S12+S3+S13 | T3 | P2 |
 
 

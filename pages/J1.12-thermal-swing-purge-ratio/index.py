@@ -26,18 +26,21 @@
 #
 # **Catalog ID:** `J1.12` · **Structures:** `S4`, `S7` · **Tier:** T1
 #
-# **In the two-bed model printed in Ruthven's book (1984), heating the purge gas lowers the purge volume that just prevents
-# breakthrough in proportion to the adsorption affinity, $b(T_d)/b(T_a)$, at every bed length and cycle time.** This needs a
-# Langmuir isotherm with the same capacity at both temperatures, one linear rate constant, a clean countercurrent purge,
-# isothermal steps and negligible gas hold-up, and it leaves out the heat that the purge must bring. With the other
-# conditions kept, the mass balance makes the same ratio, times the fraction of the feed that is held back, a floor for the
-# purge under any rate law that drives the bed towards equilibrium. **The three hot-purge curves that the book draws from J. Chao's data go below this floor, by up to
-# 1.3 <!-- claim: c5_factor_a -->, 2.8 <!-- claim: c5_factor_b --> and 1.9 <!-- claim: c5_factor_c --> times (digitised from Fig. 11.8);
-# the first lies within the rounding of its labels.** The book's isothermal curves do not follow the printed equations either,
-# and the cause is not established.
+# Two beds take turns: one cleans the feed gas while a hot, clean purge gas, flowing the other way, removes what the
+# other has adsorbed. **In the model of this cycle printed in Ruthven's book (1984), a hotter bed needs less purge in
+# proportion to how strongly it still adsorbs: the smallest purge volume that keeps the product clean is multiplied by
+# $b(T_d)/b(T_a)$, the ratio of the adsorption affinities at the purge and feed temperatures, at every bed length and
+# cycle time.** The model keeps each bed at one temperature per step and leaves out the heat that the purge must
+# bring, which can set a larger purge (p. 357). The mass balance alone gives a floor: with a clean purge and the
+# book's Langmuir isotherm, with one capacity at both temperatures, the purge volume cannot fall below the same ratio
+# times the fraction of the feed that is held back, for any rate law that drives the bed towards equilibrium. The
+# three hot-purge curves in the book lie below this floor, by up to 1.3 <!-- claim: c5_factor_a -->, 2.8
+# <!-- claim: c5_factor_b --> and 1.9 <!-- claim: c5_factor_c --> times (digitised from Fig. 11.8; the first is within
+# the rounding of its labels), and the cause is not established.
 #
-# Two beds take turns: one cleans the feed while the purge gas, flowing the other way, cleans the other.
-# Volumes are each at their own temperature; $T_a$ is the adsorption and $T_d$ the purge temperature. Chao's thesis was not available.
+# The scaling also needs one linear rate constant and negligible gas hold-up. Volumes are each at the temperature of
+# their own step; $T_a$ is the temperature of the bed during adsorption and $T_d$ that during the purge. The curves
+# are drawn from J. Chao's data; his thesis was not available.
 
 # %%
 # Bootstrap: the pymrm this page was checked with, and the gallery files it was
@@ -623,11 +626,12 @@ _rows = ["| $\\lambda_a$ | $\\tau_c$ | Fig. 11.7 over model | Fig. 11.8 over mod
 for i_, k_ in enumerate(M.ISOTHERMAL):
     _rows.append(f"| {k_[0]} | {k_[1]:g} | " + " | ".join(f"{A[f'book{f}_{i_}_lo']:.2f} to {A[f'book{f}_{i_}_hi']:.2f}" for f in (7, 8)) + " |")
 display(Markdown("\n".join(_rows)))
+_ex = [tuple(k_[:2]) for k_ in M.ISOTHERMAL].index((0.2, 7.5))
 say("Drawn (digitised) over computed $v_d/v_a$ at the CHOSEN abscissae, criterion $\\phi=0.01$. The two figures plot one quantity, yet they differ from each other by up to <<g2:.0f>> %, and by <<g:.0f>> % at one more point, "
     "the steep start of the curve for $\\lambda_a=0.2$, $\\gamma=1$. "
     "At the printed conditions of Fig. 11.6 the model ends the feed step with $\\phi=$ <<p:.2f>> at the outlet and a loading of <<q:.2f>> at $x=$ <<x:.2f>>, where the drawn steady curve reads <<d:.2f>>. "
-    "So the printed equations do not redraw the isothermal curves either. Cause not established. The comparison above between thermal and isothermal curves uses the book's own curves on both sides, and the floor uses none of them.",
-    g=100 * A["gap_7_8"], g2=up(100 * A["gap_7_8_second"], 0), p=A["fig6_model_phi"], q=A["fig6_model_psi"], x=A["fig6_x"], d=A["fig6_psi"])
+    "So the printed equations do not redraw the isothermal curves either, with one exception: for $\\lambda_a=0.2$, $\\tau_c=7.5$ the curve of Fig. 11.7 is <<e0:.2f>> to <<e1:.2f>> times the computed one, but not that of Fig. 11.8. Cause not established. The comparison above between thermal and isothermal curves uses the book's own curves on both sides, and the floor uses none of them.",
+    g=100 * A["gap_7_8"], g2=up(100 * A["gap_7_8_second"], 0), p=A["fig6_model_phi"], q=A["fig6_model_psi"], x=A["fig6_x"], d=A["fig6_psi"], e0=A[f"book7_{_ex}_lo"], e1=A[f"book7_{_ex}_hi"])
 say("**The criterion.** None of six values of $\\phi$ from <<c0:g>> to <<c1:g>> repairs this. At $\\phi=0.2$ the drawn curves for $\\lambda_a=0.8$, $\\tau_c=7.5$ are <<a:.2f>> to <<b:.2f>> times the computed one, but at "
     "$\\xi_a=60$, $\\lambda_a=0.2$, $\\tau_c=15$ the drawn purge stays <<l:.1f>> to <<h:.1f>> times the computed one for all six. The floor verdict does not rest on the criterion: at $\\phi=0.2$ the mean leak in the "
     "model is at most <<k:.0f>> % at the four conditions tested ($\\tau_c=7.5$; $\\lambda_a=0.8$ with $\\xi_a$ 15 and 19, $\\lambda_a=0.2$ with $\\xi_a$ 30 and 70), while the lowest points of the three thermal-swing curves need "
@@ -806,7 +810,7 @@ say("No cycling is needed. Route 2, started from an empty bed, needs <<s>> cycle
 # %% [markdown]
 # ## Reuse
 #
-# - **Scale the purge with the affinity.** Take $b(T)$ from your own isotherm. If it has the form $q^*=f(b(T)\,c)$ with one capacity and the rate is a linear driving force with
+# - **Scale the purge with the affinity, inside the model** (clean purge, the whole bed at $T_d$ during the purge, heat not counted). Take $b(T)$ from your own isotherm. If it has the form $q^*=f(b(T)\,c)$ with one capacity and the rate is a linear driving force with
 #   one $k$, the purge ratio at $T_d$ is $b(T_d)/b(T_a)$ times the isothermal one at equal bed, feed and step times. Do not read it from the $\gamma<1$ curves of Figs. 11.7 and 11.8.
 #   Here $b$ is per unit concentration. For $b_p$ per unit partial pressure, $b(T_d)/b(T_a) = [b_p(T_d)/b_p(T_a)]\,T_d/T_a$; the purge ratio in moles at
 #   equal pressure then scales with $b_p(T_d)/b_p(T_a)$ alone.
@@ -816,15 +820,19 @@ say("No cycling is needed. Route 2, started from an empty bed, needs <<s>> cycle
 # %%
 say("- **Where the scaling stops:** a $q_s$ or $k$ that changes with temperature, film control and gas hold-up (R1), and heat, which the model leaves out. The purge must also heat the bed: at atmospheric pressure the cycle is "
     "\"commonly thermally limited\" and the smallest purge \"may then be determined by the heat balance\" (p. 357). In Fig. 11.12b (p. 355, adiabatic equilibrium theory, heat balance included) the purge for water on 4A sieve at 1 atm falls <<l:.0f>> to <<h:.0f>> times "
-    "from 100 to 300 °C (this page's eye reading at 10, 40 and 75 % relative humidity, error about 5 %). The purge must meet both demands. The bound stays for another rate law; for a $q_s$ that is lower at $T_d$ it is the lower one of R2.",
-    l=A["drier_lo"], h=A["drier_hi"])
-say("- **Purge taken from the product** (\"common practice\", p. 343) changes little at the condition of Fig. 11.6: with $\\phi=0.002$ in the purge, $R(\\gamma)/(B\\,R(1))$ is "
+    "from 100 to 300 °C (this page's eye reading at 10, 40 and 75 % relative humidity, error about 5 %), while the scaling alone would give <<s:.0f>> times in moles for a heat of adsorption of 50 kJ/mol (an example value, not from the book). "
+    "For complete regeneration of an adiabatic bed the book also prints an end to the gain: the purge volume falls with the purge temperature up to the reversal temperature $T_R$ and not beyond it "
+    "(p. 306; 122 °C for water on silica gel, 320 °C for water on 5A sieve, Table 11.3, p. 346). Desorption can also be the larger demand, commonly at elevated pressure: in a 4A pilot drier it took three to four times the purge "
+    "needed for heat transfer (p. 357). The purge must meet both demands. The bound stays for another rate law; for a $q_s$ that is lower at $T_d$ it is the lower one of R2.",
+    l=A["drier_lo"], h=A["drier_hi"], s=np.exp(50e3 / 8.314 * (1 / 373.15 - 1 / 573.15)))
+say("- **Purge taken from the product** (\"common practice\", p. 343) changes the scaling little at the condition of Fig. 11.6: with $\\phi=0.002$ in the purge, $R(\\gamma)/(B\\,R(1))$ is "
     "<<a:.3f>> ($\\gamma=0.8$) and <<b:.3f>> (0.5); with $\\phi=0.005$, <<c:.3f>> and <<d:.3f>>.",
     a=A["product_lo_0.8"], b=A["product_lo_0.5"], c=A["product_hi_0.8"], d=A["product_hi_0.5"])
 
 # %% [markdown]
 # - **The book's own warning** (p. 351): "because of the simplifications introduced into the theoretical model, such conclusions cannot be expected to be quantitatively accurate".
 # - **In code:** `Bed(xi, tauc, lam, gam).R()` gives the purge ratio by route 2; `PeriodicCycle(n, n, xi, tauc, lam, gam).solve()` by pymrm on one grid (extrapolate as above).
+#   For short beds, where the purge ratio rises steeply, use `Bed`: there the extrapolated pymrm value can be several per cent high, and coarse grids can give no solution.
 #   From your own $B$: $\gamma=B/(1-\lambda_a+\lambda_aB)$.
 # - **Related pages:** `J1.11` (pressure swing), `J1.9` (Langmuir fronts), `J1.5` (one breakthrough with a linear driving force), `J1.1` (the isotherm), `I1.7` (another cyclic steady state found by Newton).
 

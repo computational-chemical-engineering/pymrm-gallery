@@ -2,7 +2,7 @@
 # models.yaml is canonical; this file must not contradict it.
 id: J1.10
 slug: van-deemter-plate-height
-title: "The van Deemter equation: the three terms, the constants they were read off, and what the Gaussian costs"
+title: "The van Deemter equation: the derivation holds, the constants are uncertain"
 section: J
 status: published
 tier: T0
@@ -15,7 +15,7 @@ authors:
     orcid: null
 
 pymrm_min_version: "3.4.0"
-runtime_seconds: 145
+runtime_seconds: 174
 datasets:
   - vandeemter-1956-table1-feed-volume
   - vandeemter-1956-table2-simpson-wheaton
@@ -44,8 +44,9 @@ four_tables_not_two: >
   The paper prints FOUR tables, not two. Table 1 (p. 277) is the feed-volume
   experiment, Table 2 (p. 280) is Simpson & Wheaton's ion exclusion data
   restated, Table 3 (p. 281) is the plate heights the authors derive from
-  Table 2, and Table 4 (p. 286) is the gas-liquid plate-height measurement that
-  produces the van Deemter equation itself. All four are transcribed here. The
+  Table 2, and Table 4 (p. 286) is the gas-liquid plate heights to which
+  eqs. (54) and (55) are fitted; the paper says that they were obtained by
+  Keulemans (p. 273). All four are transcribed here. The
   two that carry the plate height are 3 and 4.
 
 data:
@@ -73,7 +74,7 @@ data:
 fit_or_test: >
   MIXED, AND LABELLED THROUGHOUT. Eqs. (54) and (55), the three-term formulae
   this case is named for, were FITTED BY THE AUTHORS to the Table 4 points they
-  are compared against, and the paper says so ("the values of the constants in
+  are compared against, and the paper calls those of (54) uncertain ("the values of the constants in
   (54) are highly uncertain, owing to the relatively small number of
   experimental data that were available"). Every residual against Table 4 on
   this page is therefore a goodness of fit, is called one, and is reported beside
@@ -82,7 +83,7 @@ fit_or_test: >
   eq. (49) reproduces the paper's own extraction, not an independent
   measurement. What IS a test: the symbolic chain (34) -> (38) -> (49) -> (52),
   the Laplace cumulants of eqs. (29)/(30), the pymrm PDE against eq. (38), the
-  film thickness d_f recomputed from three independent printed constant sets,
+  film thickness d_f recomputed from three printed constant sets of two columns,
   eq. (56)'s two ratios, the slope ratio of section 4, and Table 1's calc column.
 
 printed_defects_found:
@@ -108,10 +109,17 @@ printed_defects_found:
     consequence: >
       As printed, the width route to the plate number has a root for only 2
       <!-- claim: eq21_printed_solvable_rows --> of the nine conditions in
-      Table 2, so Table 3's second determination cannot be reproduced from it.
+      Table 2. The paper's own Fig. 4 (p. 276) follows the correct form, so its
+      results are not affected: this is one misprinted denominator.
       REPORTED, NOT REPAIRED: the printed form is quoted verbatim, shown to fail
       its own two limits, and the corrected form is used with every number that
       depends on it labelled as resting on a correction.
+  - id: eq31
+    severity: typographic
+    as_printed: '"z (-ut)^2 / 4Dt" in the first exponent of eq. (31), p. 279'
+    finding: >
+      Misplaced bracket for (z - ut)^2, which the integral in the same equation
+      has. Eq. (31) is not evaluated on this page.
   - id: eq49_subscript
     severity: typographic
     as_printed: '"75 (1 - F_1)^2" in the numerator of C, eq. (49), p. 282'
@@ -133,8 +141,8 @@ printed_defects_found:
       prints. THIS IS A ROUNDING, NOT AN ERROR: the sentence is an
       order-of-magnitude claim quoted to one significant figure with "about",
       and the conclusion it carries (both columns are far from that regime)
-      holds on either number. The one substantive printed defect on this page is
-      eq. (21) above.
+      holds on either number. The one printed defect in an equation that
+      would change a number on this page is eq. (21) above.
 
 velocity_convention: >
   The paper's List of Symbols (p. 288) defines u as the INTERSTITIAL velocity and
@@ -159,7 +167,7 @@ reference_origin_not_consulted:
     note: >
       NOT ON DISK, NOT READ. Table 2 is van Deemter et al.'s restatement of it and
       the page claims nothing about the original. The 1956 reference list prints
-      this entry with a damaged year field; no repair was attempted.
+      this entry as "54 50 45" (1954, volume 50, p. 45, without the "19").
   - authors: ["Lapidus, L.", "Amundson, N. R."]
     container: "J. Phys. Chem. 56 984 (1952)"
     role: "origin of the general solution eqs. (31)/(32) are quoted from"
@@ -190,7 +198,8 @@ validation:
     Eq. (38) computed a second, independent way: eqs. (29)/(30) integrated in time
     with pymrm, H read from the difference of the first two time moments at two
     interior stations, agreement 4.1e-5 <!-- claim: pymrm_H_vs_eq38_rel -->. The
-    two-station difference cancels every boundary effect: a Dirichlet inlet in
+    two-station difference cancels the inlet condition and the pulse shape; the
+    outlet must be far downstream of the second station. A Dirichlet inlet in
     place of the Danckwerts one moves H by below 1e-5 <!-- claim: pymrm_bc_insensitivity -->,
     and read from one station the same change is not cancelled.
   - >-
@@ -229,16 +238,19 @@ adds: >
   closed form; all four cumulants come from the Laplace expansion, and pymrm's
   role is the independent CHECK on them, not the source of any quoted number.
   The paper's two groups fall as 1/z while the skewness falls only as z^(-1/2),
-  so at the ion-exclusion column that produced Table 3 the groups are 2.4e-3
+  so for the 50-100 mesh packing at 0.091 mm/s, one of the nine conditions of
+  Table 3, the groups are 2.4e-3
   <!-- claim: group1_at_recovered_column --> and 3.4e-3
   <!-- claim: group2_at_recovered_column --> and the elution curve is still
-  skewed by 0.14 <!-- claim: skewness_at_recovered_column -->. Reaching a
+  skewed by 0.14 <!-- claim: skewness_at_recovered_column -->; over the nine
+  conditions the skewness runs from 0.11 <!-- claim: skewness_table3_min --> to
+  0.56 <!-- claim: skewness_table3_max -->. Reaching a
   skewness of 0.05 needs a column 8.2 <!-- claim: z_for_skewness_over_column -->
   times longer.
 
 agreement: >
   Against the paper's printed results: lambda = 2.99 <!-- claim: lambda_from_table3 -->
-  against 3, D_II = 1.34e-10 <!-- claim: DII_from_table3_m2s --> m2/s against
+  against 3, D_II = 1.35e-10 <!-- claim: DII_from_table3_m2s --> m2/s against
   1.3e-10 (3.7 % <!-- claim: DII_from_table3_rel_dev -->), film thicknesses 10.06
   <!-- claim: df_celite_n_butane_um -->, 10.57 <!-- claim: df_celite_iso_butane_um -->
   and 8.66 <!-- claim: df_sterchamol_um --> um against about 10, 10 and 9, and

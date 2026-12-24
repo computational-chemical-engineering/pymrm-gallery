@@ -15,7 +15,7 @@ source:
 
 provenance_tier:
   tier: 4
-  note: "A trajectory the authors calculated for unstated industrial conditions (p. 607), digitised by eye."
+  note: "A trajectory the authors calculated for a plausible set of industrial conditions that it does not print (p. 607), digitised by eye."
 
 acquisition:
   method: digitised
@@ -32,8 +32,8 @@ acquisition:
 
 conditions: >
   "In Figure 2 a trajectory calculated for a plausible set of industrial conditions is displayed, so that one
-  may observe the approximate region of the eta, T plane which is of industrial importance" (p. 607). The
-  conditions are not printed (ledger C2.3 X13). Orientation only: no claim and no design input rests on it
+  may observe the approximate region of the eta, T plane which is of industrial importance" (p. 607). Of the
+  conditions the paper prints only the inlet gas, an inert-free, stoichiometric mixture of hydrogen and nitrogen (p. 607); the rest is not printed (ledger C2.3 X13). Orientation only: no claim and no design input rests on it
   except the statement that a chosen inlet lies near its start.
 columns:
   - {name: point, unit: "-", description: "bed inlet or exit vertex"}

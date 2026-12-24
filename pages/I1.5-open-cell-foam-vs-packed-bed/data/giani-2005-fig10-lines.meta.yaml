@@ -1,0 +1,37 @@
+dataset_id: giani-2005-fig10-lines
+title: 'Fig. 10, the two solid lines (Eq. 10 as drawn by the authors), foams E and D'
+status: complete
+source:
+  authors:
+  - Giani, L.
+  - Groppi, G.
+  - Tronconi, E.
+  year: 2005
+  title: Mass-Transfer Characterization of Metallic Foams as Supports for Structured Catalysts
+  container: Industrial & Engineering Chemistry Research 44(14), 4993-5002
+  doi: 10.1021/ie0490886
+  access: Publisher PDF held outside the repository (~/papers/pymrm-gallery/), lawful access. No PDF and no page image is
+    stored in this repository.
+  licence: all rights reserved (facts extracted; no figure or page image is reproduced)
+acquisition:
+  method: digitised
+  figure: Fig. 10, journal page 4998
+  tool: poppler pdfimages + digitise_fig10.py (numpy, Pillow; the script is kept outside the repository)
+  resolution: 600 dpi; 47.77 px per 2 units of the abscissa, 1.150 px per 1/s
+  procedure: Embedded 600 dpi 1-bit image. Both axes from the printed ticks found in the image (largest residual 0.83 px).
+    The line value is the middle of the ink run in the pixel column of each abscissa; columns crossed by the arrows were left out.
+    An earlier reading of ten of these abscissas, made with another script, agrees within 1 1/s.
+  operator: Claude Opus 5.6 (assisted)
+  date: '2026-12-23'
+  estimated_error: 0.3 % in the abscissa, 2 1/s in the ordinate
+conditions: CALCULATED lines of the paper, not measurements; the dotted lines (Eq. 11) were not read
+columns:
+- name: sample
+  unit: '-'
+  description: foam sample, Table 1
+- name: Q_inlet_1e-5_m3_s
+  unit: '1e-5 m3/s'
+  description: flow rate at inlet conditions
+- name: km_SV_1_s
+  unit: '1/s'
+  description: mass-transfer coefficient times area per bed volume

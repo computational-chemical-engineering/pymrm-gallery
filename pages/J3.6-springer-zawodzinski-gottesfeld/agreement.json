@@ -5,7 +5,7 @@
     "pymrm": "3.4.1",
     "numpy": "2.5.4",
     "scipy": "1.18.1",
-    "openblas_coretype": "Haswell",
+    "openblas_coretype": "default",
     "threads": "1"
   },
   "metrics": {
@@ -157,6 +157,21 @@
     "r2_alpha_max_nuH2": {
       "kind": "value",
       "value": 0.36910684671878696,
+      "rtol": 1e-06
+    },
+    "r2_alpha_xw1_nuH2": {
+      "kind": "value",
+      "value": 0.25614079218345026,
+      "rtol": 1e-06
+    },
+    "r2_xliq_at3": {
+      "kind": "value",
+      "value": 0.0769,
+      "rtol": 1e-06
+    },
+    "r2_xliq_at4": {
+      "kind": "value",
+      "value": 0.0706,
       "rtol": 1e-06
     },
     "r7_vcell_xliq077": {
@@ -344,6 +359,21 @@
       "value": 0.3046981148235646,
       "rtol": 1e-06
     },
+    "r6_dry_extent_wet": {
+      "kind": "value",
+      "value": 0.015836448096420562,
+      "rtol": 1e-06
+    },
+    "r6_cf_wet": {
+      "kind": "value",
+      "value": 0.0015331300774872039,
+      "rtol": 1e-06
+    },
+    "r6_R_wet": {
+      "kind": "value",
+      "value": 0.2757334788846042,
+      "rtol": 1e-06
+    },
     "r4_star_ext_err": {
       "kind": "bound",
       "value": 2.619727033176541e-08,
@@ -383,9 +413,19 @@
       "value": 0.24084275055861928,
       "rtol": 1e-06
     },
+    "r4_cf_band_lo": {
+      "kind": "value",
+      "value": 0.0017619474661916316,
+      "rtol": 1e-06
+    },
     "r4_R_band_lo": {
       "kind": "value",
       "value": 0.27717773477981383,
+      "rtol": 1e-06
+    },
+    "r4_cf_band_hi": {
+      "kind": "value",
+      "value": 0.0016254404375128913,
       "rtol": 1e-06
     },
     "r4_R_band_hi": {
@@ -490,6 +530,121 @@
       "structural": true,
       "note": "a uniform lambda has zero gradient on every face, to the newton tolerance"
     },
+    "r8_xI_anode": {
+      "kind": "value",
+      "value": 0.39714485237624647,
+      "rtol": 1e-06
+    },
+    "r8_xI_cathode": {
+      "kind": "value",
+      "value": 0.007915899381514317,
+      "rtol": 1e-06
+    },
+    "r8_alpha_xw1": {
+      "kind": "value",
+      "value": 2.1369538266001693,
+      "rtol": 1e-06
+    },
+    "r8_alpha_xw4": {
+      "kind": "value",
+      "value": 2.1446091412035027,
+      "rtol": 1e-06
+    },
+    "r8_anode_drop": {
+      "kind": "value",
+      "value": 0.0005849906865234011,
+      "rtol": 1e-06
+    },
+    "r8_lambda2": {
+      "kind": "value",
+      "value": 10.387388913445871,
+      "rtol": 1e-06
+    },
+    "r8_lambda3": {
+      "kind": "value",
+      "value": 14.031450577663671,
+      "rtol": 1e-06
+    },
+    "r8_alpha_mem": {
+      "kind": "value",
+      "value": 2.1459513211130385,
+      "rtol": 1e-06
+    },
+    "r8_gap_xw1_pct": {
+      "kind": "value",
+      "value": 0.42104300059604416,
+      "rtol": 1e-06
+    },
+    "r8_gap_xw4_pct": {
+      "kind": "value",
+      "value": 0.06258389390165764,
+      "rtol": 1e-06
+    },
+    "r8_alpha_lo": {
+      "kind": "value",
+      "value": 2.1224979178040875,
+      "rtol": 1e-06
+    },
+    "r8_alpha_hi": {
+      "kind": "value",
+      "value": 2.1695750157922618,
+      "rtol": 1e-06
+    },
+    "r8_alpha_nodrop": {
+      "kind": "value",
+      "value": 2.183291973548477,
+      "rtol": 1e-06
+    },
+    "r8_cf_xw1": {
+      "kind": "value",
+      "value": 0.0017295499857799418,
+      "rtol": 1e-06
+    },
+    "r8_cf_xw4": {
+      "kind": "value",
+      "value": 0.0016994737873384982,
+      "rtol": 1e-06
+    },
+    "r7_full_beta_nu1": {
+      "kind": "value",
+      "value": 2.0914668023138803,
+      "rtol": 1e-06
+    },
+    "r7_full_R_dry_nu1": {
+      "kind": "value",
+      "value": 0.13113219176239113,
+      "rtol": 1e-06
+    },
+    "r7_full_R_stretched_nu1": {
+      "kind": "value",
+      "value": 0.15589962192892093,
+      "rtol": 1e-06
+    },
+    "r7_full_R_wet_nu1": {
+      "kind": "value",
+      "value": 0.1311234503963809,
+      "rtol": 1e-06
+    },
+    "r7_full_beta_nu4": {
+      "kind": "value",
+      "value": 2.303591945738166,
+      "rtol": 1e-06
+    },
+    "r7_full_R_dry_nu4": {
+      "kind": "value",
+      "value": 0.12862663588314927,
+      "rtol": 1e-06
+    },
+    "r7_full_R_stretched_nu4": {
+      "kind": "value",
+      "value": 0.15337403915470033,
+      "rtol": 1e-06
+    },
+    "r7_full_R_wet_nu4": {
+      "kind": "value",
+      "value": 0.12860871350692327,
+      "rtol": 1e-06
+    },
     "r2_n_round": {
       "kind": "exact",
       "value": 3,
@@ -510,6 +665,27 @@
       "margin": 0.0003034459997550143,
       "min_margin": 1e-06,
       "note": "R increasing along 11 alpha values in the band"
+    },
+    "r7_full_n_dry": {
+      "kind": "exact",
+      "value": 2,
+      "margin": 0.7253271766298521,
+      "min_margin": 0.1,
+      "note": "R at full hydration, dry coordinate, inside half a unit of the printed 0.13"
+    },
+    "r7_full_n_stretched": {
+      "kind": "exact",
+      "value": 0,
+      "margin": 3.674807830940064,
+      "min_margin": 0.1,
+      "note": "the same on the stretched path"
+    },
+    "r8_n_inside": {
+      "kind": "exact",
+      "value": 2,
+      "margin": 0.014455908796081829,
+      "min_margin": 0.001,
+      "note": "alpha from Eqs. 8 and 7 inside the rounding band of the membrane's alpha"
     }
   },
   "quoted": {},
@@ -627,6 +803,18 @@
     ],
     "r2_alpha_max_nuH2": [
       "printed nu_H 4 -> 3",
+      "printed x_I_w 0.1558 -> 0.1556"
+    ],
+    "r2_alpha_xw1_nuH2": [
+      "printed nu_H 4 -> 3",
+      "printed x_w1 0.1015 -> 0.1016",
+      "printed x_I_w 0.1558 -> 0.1556"
+    ],
+    "r2_xliq_at3": [
+      "printed x_I_w 0.1558 -> 0.1556"
+    ],
+    "r2_xliq_at4": [
+      "printed x_w4 0.2264 -> 0.2265",
       "printed x_I_w 0.1558 -> 0.1556"
     ],
     "r7_vcell_xliq077": [
@@ -793,6 +981,38 @@
       "printed eq22_c0 2.563 -> 2.573",
       "printed eq25_c1 0.005139 -> 0.005239"
     ],
+    "r6_dry_extent_wet": [
+      "thickness divided by the wet-to-dry ratio 1 + 14 s (1.1764)",
+      "printed x_w2 0.1013 -> 0.1014",
+      "printed alpha 0.4 -> 0.2",
+      "printed eq15_c0 -2.1794 -> -2.1784",
+      "printed eq16_c1 17.81 -> 17.91",
+      "printed eq18_ndrag_sat 2.5 -> 2.0",
+      "printed eq21_s 0.0126 -> 0.0136",
+      "printed eq22_c0 2.563 -> 2.573"
+    ],
+    "r6_cf_wet": [
+      "Arrhenius factor omitted in Eq. 22",
+      "thickness divided by the wet-to-dry ratio 1 + 14 s (1.1764)",
+      "printed x_w2 0.1013 -> 0.1014",
+      "printed alpha 0.4 -> 0.2",
+      "printed eq15_c0 -2.1794 -> -2.1784",
+      "printed eq16_c1 17.81 -> 17.91",
+      "printed eq18_ndrag_sat 2.5 -> 2.0",
+      "printed eq21_s 0.0126 -> 0.0136",
+      "printed eq22_c0 2.563 -> 2.573"
+    ],
+    "r6_R_wet": [
+      "thickness divided by the wet-to-dry ratio 1 + 14 s (1.1764)",
+      "printed x_w2 0.1013 -> 0.1014",
+      "printed alpha 0.4 -> 0.2",
+      "printed eq15_c0 -2.1794 -> -2.1784",
+      "printed eq16_c1 17.81 -> 17.91",
+      "printed eq18_ndrag_sat 2.5 -> 2.0",
+      "printed eq21_s 0.0126 -> 0.0136",
+      "printed eq22_c0 2.563 -> 2.573",
+      "printed eq25_c1 0.005139 -> 0.005239"
+    ],
     "r4_star_ext_err": [
       "face lambda from the left cell (one-sided)"
     ],
@@ -858,6 +1078,15 @@
       "printed eq22_c0 2.563 -> 2.573",
       "printed eq25_c1 0.005139 -> 0.005239"
     ],
+    "r4_cf_band_lo": [
+      "Arrhenius factor omitted in Eq. 22",
+      "thickness divided by the wet-to-dry ratio 1 + 14 s (1.1764)",
+      "printed x_w2 0.1013 -> 0.1014",
+      "printed eq15_c0 -2.1794 -> -2.1784",
+      "printed eq16_c1 17.81 -> 17.91",
+      "printed eq18_ndrag_sat 2.5 -> 2.0",
+      "printed eq22_c0 2.563 -> 2.573"
+    ],
     "r4_R_band_lo": [
       "Eq. 26 with the swollen factor (1 + s lambda)",
       "thickness divided by the wet-to-dry ratio 1 + 14 s (1.1764)",
@@ -867,6 +1096,15 @@
       "printed eq18_ndrag_sat 2.5 -> 2.0",
       "printed eq22_c0 2.563 -> 2.573",
       "printed eq25_c1 0.005139 -> 0.005239"
+    ],
+    "r4_cf_band_hi": [
+      "Arrhenius factor omitted in Eq. 22",
+      "thickness divided by the wet-to-dry ratio 1 + 14 s (1.1764)",
+      "printed x_w2 0.1013 -> 0.1014",
+      "printed eq15_c0 -2.1794 -> -2.1784",
+      "printed eq16_c1 17.81 -> 17.91",
+      "printed eq18_ndrag_sat 2.5 -> 2.0",
+      "printed eq22_c0 2.563 -> 2.573"
     ],
     "r4_R_band_hi": [
       "Eq. 26 with the swollen factor (1 + s lambda)",
@@ -970,6 +1208,234 @@
     "v2_N0_gap": [
       "face lambda from the left cell (one-sided)"
     ],
+    "r8_xI_anode": [
+      "printed eq15_c0 -2.1794 -> -2.1784"
+    ],
+    "r8_xI_cathode": [
+      "printed eq15_c0 -2.1794 -> -2.1784"
+    ],
+    "r8_alpha_xw1": [
+      "printed nu_H 4 -> 3",
+      "printed x_I_w 0.1558 -> 0.1556",
+      "printed eq15_c0 -2.1794 -> -2.1784",
+      "printed RelHum1_2 0.914 -> 0.904"
+    ],
+    "r8_alpha_xw4": [
+      "printed x_I_w 0.1558 -> 0.1556",
+      "printed eq15_c0 -2.1794 -> -2.1784",
+      "printed RelHum4_2 0.930 -> 0.920"
+    ],
+    "r8_anode_drop": [
+      "printed nu_H 4 -> 3",
+      "printed x_w1 0.1015 -> 0.1016",
+      "printed x_w2 0.1013 -> 0.1014",
+      "printed x_I_w 0.1558 -> 0.1556",
+      "printed alpha 0.4 -> 0.2",
+      "printed eq15_c0 -2.1794 -> -2.1784",
+      "printed RelHum1_2 0.914 -> 0.904"
+    ],
+    "r8_lambda2": [
+      "printed nu_H 4 -> 3",
+      "printed x_w1 0.1015 -> 0.1016",
+      "printed x_w2 0.1013 -> 0.1014",
+      "printed x_I_w 0.1558 -> 0.1556",
+      "printed alpha 0.4 -> 0.2",
+      "printed eq15_c0 -2.1794 -> -2.1784",
+      "printed eq16_c1 17.81 -> 17.91",
+      "printed RelHum1_2 0.914 -> 0.904"
+    ],
+    "r8_lambda3": [
+      "printed x_I_w 0.1558 -> 0.1556"
+    ],
+    "r8_alpha_mem": [
+      "printed nu_H 4 -> 3",
+      "printed x_w1 0.1015 -> 0.1016",
+      "printed x_w2 0.1013 -> 0.1014",
+      "printed x_I_w 0.1558 -> 0.1556",
+      "printed alpha 0.4 -> 0.2",
+      "printed eq15_c0 -2.1794 -> -2.1784",
+      "printed eq16_c1 17.81 -> 17.91",
+      "printed eq18_ndrag_sat 2.5 -> 2.0",
+      "printed eq22_c0 2.563 -> 2.573",
+      "printed RelHum1_2 0.914 -> 0.904"
+    ],
+    "r8_gap_xw1_pct": [
+      "face lambda from the left cell (one-sided)",
+      "bordered row alpha 1e-6 high",
+      "printed nu_H 4 -> 3",
+      "printed x_w1 0.1015 -> 0.1016",
+      "printed x_w2 0.1013 -> 0.1014",
+      "printed x_I_w 0.1558 -> 0.1556",
+      "printed alpha 0.4 -> 0.2",
+      "printed eq15_c0 -2.1794 -> -2.1784",
+      "printed eq16_c1 17.81 -> 17.91",
+      "printed eq18_ndrag_sat 2.5 -> 2.0",
+      "printed eq22_c0 2.563 -> 2.573",
+      "printed RelHum1_2 0.914 -> 0.904"
+    ],
+    "r8_gap_xw4_pct": [
+      "face lambda from the left cell (one-sided)",
+      "bordered row alpha 1e-6 high",
+      "printed nu_H 4 -> 3",
+      "printed x_w1 0.1015 -> 0.1016",
+      "printed x_w2 0.1013 -> 0.1014",
+      "printed x_I_w 0.1558 -> 0.1556",
+      "printed alpha 0.4 -> 0.2",
+      "printed eq15_c0 -2.1794 -> -2.1784",
+      "printed eq16_c1 17.81 -> 17.91",
+      "printed eq18_ndrag_sat 2.5 -> 2.0",
+      "printed eq22_c0 2.563 -> 2.573",
+      "printed RelHum1_2 0.914 -> 0.904",
+      "printed RelHum4_2 0.930 -> 0.920"
+    ],
+    "r8_alpha_lo": [
+      "face lambda from the left cell (one-sided)",
+      "printed nu_H 4 -> 3",
+      "printed x_w1 0.1015 -> 0.1016",
+      "printed x_w2 0.1013 -> 0.1014",
+      "printed x_I_w 0.1558 -> 0.1556",
+      "printed alpha 0.4 -> 0.2",
+      "printed eq15_c0 -2.1794 -> -2.1784",
+      "printed eq16_c1 17.81 -> 17.91",
+      "printed eq18_ndrag_sat 2.5 -> 2.0",
+      "printed eq22_c0 2.563 -> 2.573",
+      "printed RelHum1_2 0.914 -> 0.904"
+    ],
+    "r8_alpha_hi": [
+      "face lambda from the left cell (one-sided)",
+      "printed nu_H 4 -> 3",
+      "printed x_w1 0.1015 -> 0.1016",
+      "printed x_w2 0.1013 -> 0.1014",
+      "printed x_I_w 0.1558 -> 0.1556",
+      "printed alpha 0.4 -> 0.2",
+      "printed eq15_c0 -2.1794 -> -2.1784",
+      "printed eq16_c1 17.81 -> 17.91",
+      "printed eq18_ndrag_sat 2.5 -> 2.0",
+      "printed eq22_c0 2.563 -> 2.573",
+      "printed RelHum1_2 0.914 -> 0.904"
+    ],
+    "r8_alpha_nodrop": [
+      "face lambda from the left cell (one-sided)",
+      "printed x_w2 0.1013 -> 0.1014",
+      "printed x_I_w 0.1558 -> 0.1556",
+      "printed alpha 0.4 -> 0.2",
+      "printed eq15_c0 -2.1794 -> -2.1784",
+      "printed eq16_c1 17.81 -> 17.91",
+      "printed eq18_ndrag_sat 2.5 -> 2.0",
+      "printed eq22_c0 2.563 -> 2.573",
+      "printed RelHum1_2 0.914 -> 0.904"
+    ],
+    "r8_cf_xw1": [
+      "Arrhenius factor omitted in Eq. 22",
+      "thickness divided by the wet-to-dry ratio 1 + 14 s (1.1764)",
+      "face lambda from the left cell (one-sided)",
+      "printed nu_H 4 -> 3",
+      "printed x_w1 0.1015 -> 0.1016",
+      "printed x_w2 0.1013 -> 0.1014",
+      "printed x_I_w 0.1558 -> 0.1556",
+      "printed alpha 0.4 -> 0.2",
+      "printed eq15_c0 -2.1794 -> -2.1784",
+      "printed eq16_c1 17.81 -> 17.91",
+      "printed eq22_c0 2.563 -> 2.573",
+      "printed RelHum1_2 0.914 -> 0.904"
+    ],
+    "r8_cf_xw4": [
+      "Arrhenius factor omitted in Eq. 22",
+      "thickness divided by the wet-to-dry ratio 1 + 14 s (1.1764)",
+      "face lambda from the left cell (one-sided)",
+      "printed nu_H 4 -> 3",
+      "printed x_w1 0.1015 -> 0.1016",
+      "printed x_w2 0.1013 -> 0.1014",
+      "printed x_I_w 0.1558 -> 0.1556",
+      "printed alpha 0.4 -> 0.2",
+      "printed eq15_c0 -2.1794 -> -2.1784",
+      "printed eq16_c1 17.81 -> 17.91",
+      "printed eq22_c0 2.563 -> 2.573",
+      "printed RelHum1_2 0.914 -> 0.904",
+      "printed RelHum4_2 0.930 -> 0.920"
+    ],
+    "r7_full_beta_nu1": [
+      "face lambda from the left cell (one-sided)",
+      "printed x_w2 0.1013 -> 0.1014",
+      "printed alpha 0.4 -> 0.2",
+      "printed eq15_c0 -2.1794 -> -2.1784",
+      "printed eq16_c1 17.81 -> 17.91",
+      "printed eq18_ndrag_sat 2.5 -> 2.0",
+      "printed eq22_c0 2.563 -> 2.573"
+    ],
+    "r7_full_R_dry_nu1": [
+      "thickness divided by the wet-to-dry ratio 1 + 14 s (1.1764)",
+      "face lambda from the left cell (one-sided)",
+      "printed x_w2 0.1013 -> 0.1014",
+      "printed alpha 0.4 -> 0.2",
+      "printed eq15_c0 -2.1794 -> -2.1784",
+      "printed eq16_c1 17.81 -> 17.91",
+      "printed eq18_ndrag_sat 2.5 -> 2.0",
+      "printed eq22_c0 2.563 -> 2.573",
+      "printed eq25_c1 0.005139 -> 0.005239"
+    ],
+    "r7_full_R_stretched_nu1": [
+      "thickness divided by the wet-to-dry ratio 1 + 14 s (1.1764)",
+      "face lambda from the left cell (one-sided)",
+      "printed x_w2 0.1013 -> 0.1014",
+      "printed alpha 0.4 -> 0.2",
+      "printed eq15_c0 -2.1794 -> -2.1784",
+      "printed eq16_c1 17.81 -> 17.91",
+      "printed eq18_ndrag_sat 2.5 -> 2.0",
+      "printed eq21_s 0.0126 -> 0.0136",
+      "printed eq22_c0 2.563 -> 2.573",
+      "printed eq25_c1 0.005139 -> 0.005239"
+    ],
+    "r7_full_R_wet_nu1": [
+      "thickness divided by the wet-to-dry ratio 1 + 14 s (1.1764)",
+      "face lambda from the left cell (one-sided)",
+      "printed x_w2 0.1013 -> 0.1014",
+      "printed alpha 0.4 -> 0.2",
+      "printed eq15_c0 -2.1794 -> -2.1784",
+      "printed eq16_c1 17.81 -> 17.91",
+      "printed eq18_ndrag_sat 2.5 -> 2.0",
+      "printed eq21_s 0.0126 -> 0.0136",
+      "printed eq22_c0 2.563 -> 2.573",
+      "printed eq25_c1 0.005139 -> 0.005239"
+    ],
+    "r7_full_beta_nu4": [
+      "face lambda from the left cell (one-sided)",
+      "printed x_w2 0.1013 -> 0.1014",
+      "printed alpha 0.4 -> 0.2",
+      "printed eq15_c0 -2.1794 -> -2.1784",
+      "printed eq16_c1 17.81 -> 17.91",
+      "printed eq18_ndrag_sat 2.5 -> 2.0",
+      "printed eq22_c0 2.563 -> 2.573"
+    ],
+    "r7_full_R_dry_nu4": [
+      "thickness divided by the wet-to-dry ratio 1 + 14 s (1.1764)",
+      "printed x_w2 0.1013 -> 0.1014",
+      "printed alpha 0.4 -> 0.2",
+      "printed eq15_c0 -2.1794 -> -2.1784",
+      "printed eq16_c1 17.81 -> 17.91",
+      "printed eq18_ndrag_sat 2.5 -> 2.0",
+      "printed eq25_c1 0.005139 -> 0.005239"
+    ],
+    "r7_full_R_stretched_nu4": [
+      "thickness divided by the wet-to-dry ratio 1 + 14 s (1.1764)",
+      "printed x_w2 0.1013 -> 0.1014",
+      "printed alpha 0.4 -> 0.2",
+      "printed eq15_c0 -2.1794 -> -2.1784",
+      "printed eq16_c1 17.81 -> 17.91",
+      "printed eq18_ndrag_sat 2.5 -> 2.0",
+      "printed eq21_s 0.0126 -> 0.0136",
+      "printed eq25_c1 0.005139 -> 0.005239"
+    ],
+    "r7_full_R_wet_nu4": [
+      "thickness divided by the wet-to-dry ratio 1 + 14 s (1.1764)",
+      "printed x_w2 0.1013 -> 0.1014",
+      "printed alpha 0.4 -> 0.2",
+      "printed eq15_c0 -2.1794 -> -2.1784",
+      "printed eq16_c1 17.81 -> 17.91",
+      "printed eq18_ndrag_sat 2.5 -> 2.0",
+      "printed eq21_s 0.0126 -> 0.0136",
+      "printed eq25_c1 0.005139 -> 0.005239"
+    ],
     "r2_n_round": [
       "printed nu_H 4 -> 3",
       "printed alpha 0.4 -> 0.2"
@@ -981,11 +1447,27 @@
     ],
     "r4_band_monotone": [
       "alpha band scanned from high to low"
+    ],
+    "r7_full_n_dry": [
+      "thickness divided by the wet-to-dry ratio 1 + 14 s (1.1764)",
+      "printed R_full_hydration 0.13 -> 0.14"
+    ],
+    "r7_full_n_stretched": [
+      "thickness divided by the wet-to-dry ratio 1 + 14 s (1.1764)"
+    ],
+    "r8_n_inside": [
+      "printed nu_H 4 -> 3",
+      "printed x_w2 0.1013 -> 0.1014",
+      "printed alpha 0.4 -> 0.2",
+      "printed eq16_c1 17.81 -> 17.91",
+      "printed eq18_ndrag_sat 2.5 -> 2.0",
+      "printed RelHum1_2 0.914 -> 0.904",
+      "printed RelHum4_2 0.930 -> 0.920"
     ]
   },
   "rows": {
-    "defined": 35,
-    "recorded": 35
+    "defined": 37,
+    "recorded": 37
   },
   "rows_nan": {
     "r4_cf_star": [
@@ -998,6 +1480,15 @@
       "literal drag of Eqs. 23-24 (lambda/22 twice)"
     ],
     "r6_R_swollen_star": [
+      "literal drag of Eqs. 23-24 (lambda/22 twice)"
+    ],
+    "r6_dry_extent_wet": [
+      "literal drag of Eqs. 23-24 (lambda/22 twice)"
+    ],
+    "r6_cf_wet": [
+      "literal drag of Eqs. 23-24 (lambda/22 twice)"
+    ],
+    "r6_R_wet": [
       "literal drag of Eqs. 23-24 (lambda/22 twice)"
     ],
     "r4_rhodry_star": [
@@ -1015,10 +1506,73 @@
     "r6_bracket_pos": [
       "literal drag of Eqs. 23-24 (lambda/22 twice)"
     ],
+    "r4_cf_band_lo": [
+      "literal drag of Eqs. 23-24 (lambda/22 twice)"
+    ],
+    "r4_cf_band_hi": [
+      "literal drag of Eqs. 23-24 (lambda/22 twice)"
+    ],
+    "r8_alpha_mem": [
+      "literal drag of Eqs. 23-24 (lambda/22 twice)"
+    ],
+    "r8_gap_xw1_pct": [
+      "literal drag of Eqs. 23-24 (lambda/22 twice)"
+    ],
+    "r8_gap_xw4_pct": [
+      "literal drag of Eqs. 23-24 (lambda/22 twice)"
+    ],
+    "r8_alpha_lo": [
+      "literal drag of Eqs. 23-24 (lambda/22 twice)"
+    ],
+    "r8_alpha_hi": [
+      "literal drag of Eqs. 23-24 (lambda/22 twice)"
+    ],
+    "r8_alpha_nodrop": [
+      "literal drag of Eqs. 23-24 (lambda/22 twice)"
+    ],
+    "r8_cf_xw1": [
+      "literal drag of Eqs. 23-24 (lambda/22 twice)"
+    ],
+    "r8_cf_xw4": [
+      "literal drag of Eqs. 23-24 (lambda/22 twice)"
+    ],
+    "r7_full_beta_nu1": [
+      "literal drag of Eqs. 23-24 (lambda/22 twice)"
+    ],
+    "r7_full_R_dry_nu1": [
+      "literal drag of Eqs. 23-24 (lambda/22 twice)"
+    ],
+    "r7_full_R_stretched_nu1": [
+      "literal drag of Eqs. 23-24 (lambda/22 twice)"
+    ],
+    "r7_full_R_wet_nu1": [
+      "literal drag of Eqs. 23-24 (lambda/22 twice)"
+    ],
+    "r7_full_beta_nu4": [
+      "literal drag of Eqs. 23-24 (lambda/22 twice)"
+    ],
+    "r7_full_R_dry_nu4": [
+      "literal drag of Eqs. 23-24 (lambda/22 twice)"
+    ],
+    "r7_full_R_stretched_nu4": [
+      "literal drag of Eqs. 23-24 (lambda/22 twice)"
+    ],
+    "r7_full_R_wet_nu4": [
+      "literal drag of Eqs. 23-24 (lambda/22 twice)"
+    ],
     "r4_sens_n_below": [
       "literal drag of Eqs. 23-24 (lambda/22 twice)"
     ],
     "r4_band_monotone": [
+      "literal drag of Eqs. 23-24 (lambda/22 twice)"
+    ],
+    "r7_full_n_dry": [
+      "literal drag of Eqs. 23-24 (lambda/22 twice)"
+    ],
+    "r7_full_n_stretched": [
+      "literal drag of Eqs. 23-24 (lambda/22 twice)"
+    ],
+    "r8_n_inside": [
       "literal drag of Eqs. 23-24 (lambda/22 twice)"
     ]
   }

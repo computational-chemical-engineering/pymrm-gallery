@@ -19,18 +19,26 @@ acquisition:
   method: digitised
   date: 2026-12-21
   tool: "pdftoppm -r 300 render and the planner's scripts d10b.py with dg.py, cal2.py, tm.py, seek.py and blobs.py (kept in the build notes, gallery-sweep-notes/h12_data/digitise/, not in the repository)"
-  resolution: "300 ppi render; symbols about 18 px wide"
+  resolution: "300 ppi render, symbols about 18 px wide; second reading at 600 ppi"
   procedure: >
     Page rendered at 300 ppi with pdftoppm (vector figures, rasterised). Axes calibrated by an affine map fitted to
     the major ticks on all four frame sides (pixel = a + b value + s other pixel, which corrects page skew and
     shear; tick residuals at most 1 px), log axes in log10. Each symbol is located by normalised cross-correlation
-    (ncc) with a template cut from the figure's own legend, searched in a window of 7 px around a guess; the read is
-    the template's bounding-box centre (the legend symbol is cut the same way, so the offset cancels). Rule fixed
-    before any comparison: points with ncc below 0.4 are overlapped by curves or other symbols and are excluded from
-    every comparison on the page. Abscissae of the comparison are the nominal plotted temperatures (or pressures);
+    (ncc) with a template cut from the figure's own legend, searched in a window of 7 px (0.0099 in
+    theta2) around a guess, and the guess was the value of the rebuilt model under reading L; the read is
+    the template's bounding-box centre (the legend symbol is cut the same way, so the offset cancels). All
+    symbols were then read again at 600 ppi (2026-12-23): the legend template of each series over the full frame
+    height, in a column of +-6 K at the nominal temperature, with no model value, and checked by eye on enlarged
+    crops. That reading finds 34 symbols. For 30 of them it agrees with the first reading to 0.003, and the first
+    values are kept. For four (10 um at 473 K; 100 um at 420, 450 and 473 K; P1 = 1 atm) the symbol stands free
+    outside the first search window: these rows hold the second reading (ncc 0.72 to 0.78 at 600 ppi). The file holds
+    no row where no symbol of the series is visible. One symbol is covered: at 473 K the apex of the 10 atm symbol
+    sticks out behind the 1 um square at theta2 = 1, and it has no row. The symbols are opaque, so a
+    symbol of another series could also lie hidden behind the 1 um square at 373 K or the 100 um circle at 400 K. No
+    row of the file is excluded from the comparison. Abscissae of the comparison are the nominal plotted temperatures (or pressures);
     the digitised abscissa is kept as a column.
-  operator: "planner (Claude Opus 5.5, think agent), 2026-12-21; sidecar written by the builder (Claude Opus 5.5)"
-  estimated_error: "+-2 px = +-0.003 in theta2 for free-standing symbols; symbols on the top frame line (theta2 = 1) read up to 0.010 above 1, plus the unknown drawing accuracy of the original"
+  operator: "planner (Claude Opus 5.5, think agent), 2026-12-21; sidecar written by the builder (Claude Opus 5.5); second reading by Claude Opus 5.6"
+  estimated_error: "+-2 px = +-0.003 in theta2, plus the unknown drawing accuracy of the original"
 use: "C8: the rebuilt model under each reading of Eq. (31) against the plotted model points."
 columns:
 - {name: thickness_um, unit: "um", description: "membrane thickness"}
@@ -38,7 +46,7 @@ columns:
 - {name: T_nominal_K, unit: "K", description: "nominal temperature"}
 - {name: T_digitised_K, unit: "K", description: "temperature read"}
 - {name: theta2_digitised, unit: "-", description: "downstream coverage read"}
-- {name: ncc, unit: "-", description: "normalised cross-correlation peak of the symbol read; below 0.4 excluded"}
+- {name: ncc, unit: "-", description: "normalised cross-correlation peak of the symbol read"}
 redistribution_basis: >
   Numerical values are facts, not protected by copyright (Feist, 1991); extraction for scientific research is
   covered by Art. 15n Auteurswet (DSM Art. 3). No figure or page image is reproduced.

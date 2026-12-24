@@ -1,28 +1,49 @@
 id: I1.32
 section: I
-title: Immobilised two-enzyme packed microreactor
 catalog_reference: Abdul Halim et al., Journal of Biotechnology 168 (2013)
 priority: P3
 tier: T3
-structures: S4+S3
+# status stays unclaimed: claim it with gq.py, never by hand.
+title: 'Immobilised two-enzyme packed microreactor: one film cannot explain the apparent Km of both enzymes'
 status: unclaimed
+source_decision: 'Decided by the planner 2026-12-23 from the page images (300 ppi, figures 600 ppi).
+  Origin and only source, on disk and open access (CC BY, footnote p. 567): Abdul Halim, Szita and
+  Baganz, J. Biotechnol. 168 (2013) 567-575 [journal page = PDF page + 566]. Printed in full: the
+  Lilly-Hornby relation (p. 572, unnumbered), the reactor geometry (p. 569 Fig. 1 caption, p. 570
+  2.4.1), the flow and concentration ranges (p. 572), the reactor capacities C = 12.88 and 0.28
+  mM/min and the turnover numbers 32 and 0.058 /s (p. 573), the enzyme loadings (Fig. 6 and Fig. 9
+  captions), the coupled-run results (p. 574). Only as figures: Km(app) against flow rate (Fig. 8),
+  the conversions behind it (Figs. 6a, 6b), the Lilly-Hornby plots (Figs. 7a, 7b), the coupled run
+  (Fig. 9). Not printed: voidage, any diffusivity, bead porosity or tortuosity, any mass-transfer
+  coefficient, temperature beyond "room temperature", Km for HPA or MBA, the enzyme subunit masses, the error model of the Fig. 7 regressions.
+  Cited, not on disk, not needed because the relation is reprinted in full: Lilly, Hornby and Crook,
+  Biochem. J. 100 (1966) 718; Toda, Biotechnol. Bioeng. 17 (1975) 1729; Matosevic et al.,
+  J. Biotechnol. 155 (2011) 320 (origin_not_consulted). Textbook closures come from the gallery
+  pages A3.4 (Wakao-Funazkri), A2.5 (axial dispersion), B1.4 and B1.7 (criteria), not from the
+  paper. Structures S3 + S8 (the catalogue says S4+S3; nothing transient is solved).'
+structures: S3+S8
 reference:
   authors:
   - Abdul Halim, A.
   - Szita, N.
   - Baganz, F.
   year: 2013
-  title: Characterization and multi-step transketolase-omega-transaminase bioconversions
-    in an immobilized enzyme microreactor (IEMR) with packed tube
-  container: Journal of Biotechnology 168 567-575
+  title: Characterization and multi-step transketolase-omega-transaminase bioconversions in an
+    immobilized enzyme microreactor (IEMR) with packed tube
+  container: Journal of Biotechnology 168, 567-575
   doi: 10.1016/j.jbiotec.2013.09.001
 paper:
-  on_disk: AbdulHalim2013-characterization-multi-step-transketolase-transaminase-JBiotechnol168-567.pdf
+  on_disk: /home/eajfpeters/papers/pymrm-gallery/AbdulHalim2013-characterization-multi-step-transketolase-transaminase-JBiotechnol168-567.pdf
   open_access: true
-  checked: '2026-12-13'
-  identified_by: >
-    Title pages verified on 2026-12-13 (title, first author, journal); see docs/papers-inventory.yaml.
+  checked: '2026-12-23'
+  identified_by: 'Title page (PDF 1) and running heads verified 2026-12-23: title, three authors as
+    printed, journal, volume, pages 567-575, doi, and the CC BY footnote.'
 blocker: null
-notes: 'Catalogue extension 2026-12-13. Data availability judged from abstracts: confirm
-  the paper prints its equations and data before building.'
-updated: '2026-12-13'
+notes: 'Misprints and readings (evidence in i132_EQUATIONS.md): the Fig. 7 abscissa is -ln(1-f)
+  though labelled ln(1-f); C/Q is dimensionally a concentration only as C_vol V_tube/Q, which the
+  Fig. 6a intercepts confirm to 0.5-8.9 %; the printed specific activities 8.20 and 0.03
+  umol/min/mg are not used. The immobilised-enzyme mg/mL refers to 100 uL (p. 571: 0.1 mg/mL is
+  10 ug); with it C V reproduces the printed kcat to 5 % (TK) and 1 % (TAm), which confirms C on
+  the tube volume. "(2 cm x 5 cm)" (p. 570) means two tubes of 5 cm: that reading reproduces both
+  printed residence times (10 and 20 min at 1 uL/min), the other does not.'
+updated: '2026-12-23'

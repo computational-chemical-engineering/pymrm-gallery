@@ -1,8 +1,8 @@
 # Dyson and Simon (1968), Figure 2 (journal p. 607, PDF p. 3): vertices of the "PLAUSIBLE COLD SHOT TRAJECTORY"
 # (four bold adiabatic segments joined by dashed quench lines), read by eye on gridded 300 dpi crops
-# (5 F by 0.005 grid, tick-calibrated as in d32_fig2_noses.py). ORIENTATION ONLY: the paper prints none of the
-# trajectory's conditions (feed, inerts, inlet ammonia, quench temperature, bed sizes); the contours it is drawn
-# on are for a stoichiometric inert-free mixture. Reading error +-4 F, +-0.004 (bold strokes about 6 px wide,
+# (5 F by 0.005 grid, tick-calibrated as in d32_fig2_noses.py). ORIENTATION ONLY: the paper says (p. 607) that
+# "in both figures the inlet mixture to the reactor is considered to be an inert-free, stoichiometric mixture of
+# hydrogen and nitrogen", and prints no quench temperature or bed size. Reading error +-4 F, +-0.004 (bold strokes about 6 px wide,
 # stroke ends ill-defined). Temperature in deg F as printed.
 point,T_F,eta
 bed1_in,761,0.055

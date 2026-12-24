@@ -25,6 +25,13 @@ def test_flooded_state_against_collocation():
     assert abs(q["charge"]) < 1e-9 and abs(q["carbon"]) < 1e-9
 
 
+def test_electrolyte_argument():
+    """Twice the KHCO3 gives more CO current, and the default is 0.5 M."""
+    half, default, one = (M.GDE("flooded", n_cl=40, **c).sweep([-1.6])[-1.6]["JCO"]
+                          for c in (dict(c_salt=500.0), {}, dict(c_salt=1000.0)))
+    assert half == default and one > 1.2 * default
+
+
 def test_planar_maximum():
     """The planar CO current falls again with the reaction and rises to the end without it."""
     es = [-1.6, -1.7, -1.95]

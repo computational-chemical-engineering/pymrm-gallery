@@ -1,16 +1,26 @@
 id: J5.7
 section: J
-title: Full MWD via PBE / Galerkin
 catalog_reference: Wulkow
 priority: P3
 tier: T2
-structures: S11
 status: unclaimed
-reference: {}
+title: "Wulkow (1996): why the weight average hardly depends on the moment closure"
+source_decision: 'DECIDED BY THE PLANNER 2026-12-23 FROM THE PAGE IMAGES (300-400 PPI). ORIGIN ON DISK (PAGE = PDF + 392). THE
+  RADICAL EXAMPLE (EQ. 12, PP. 411-414) PRINTS ALL CONSTANTS AND CONDITIONS; TABLE 3 PRINTS P_N, P_W, D OF FIVE RUNS. WITH THE PRINTED
+  CONSTANTS TABLE 3 FOLLOWS FROM THE INITIATION RATE K_S I AND NOT FROM THE PRINTED K_S I M: INFERRED. CLOSING RELATION: HULBURT AND KATZ 1964, EQ. 3.14 (ON DISK). FIGS. 4-7 DIGITISED, NO VERDICT RESTS ON THEM.'
+structures: [S11, S1]
+reference:
+  authors:
+  - Wulkow, M.
+  year: 1996
+  title: 'The simulation of molecular weight distributions in polyreaction kinetics by discrete Galerkin methods'
+  container: Macromolecular Theory and Simulations 5, 393-416
+  doi: 10.1002/mats.1996.040050303
 paper:
   on_disk: /home/eajfpeters/papers/pymrm-gallery/Wulkow1996-MWD-discrete-Galerkin-MTS5-393.pdf
   open_access: null
-  checked: '2026-07-31'
+  checked: '2026-12-23'
 blocker: null
-notes: null
-updated: '2026-11-19'
+notes: 'Rate of initiation inferred (ledger M1). Table 3 labels the gel-effect run k_t(1 - X_M), the text prints exp(-X_M); the text form
+  gives the row (M4). The conversion curve of Fig. 4 contradicts its own P_n curve (M5); P_w ends at 2006 there, 2080 in Table 3 (M6).'
+updated: '2026-12-24'

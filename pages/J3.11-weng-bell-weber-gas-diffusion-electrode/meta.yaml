@@ -22,11 +22,11 @@ reference:
   doi: "10.1039/c8cp01319e"
   note: >
     Read from the page images (journal page = PDF page + 16972): Eqs. 1 to 35 (pp. 16975-16978), Table 1
-    (p. 16977), Figs. 4 to 6 and 9 to 11. The electronic supplement was not available. No PDF and no page
-    image is stored in the repository.
+    (p. 16977), Figs. 4 to 6 and 9 to 11. The electronic supplement was not read; items that the
+    article does not print may be in it. No PDF and no page image is stored in the repository.
 
 pymrm_min_version: "3.4.1"
-runtime_seconds: 160
+runtime_seconds: 164
 datasets:
   - fig4_polarisation.csv
   - fig4_planar.csv

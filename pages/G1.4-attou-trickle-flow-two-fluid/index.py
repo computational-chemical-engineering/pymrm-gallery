@@ -17,7 +17,7 @@
 # %% [markdown]
 # ---
 # title: "Attou, Boyer and Ferschneider: two-fluid trickle-flow pressure gradient and saturation"
-# description: "Rebuilds the two-fluid trickle-flow model of Attou, Boyer and Ferschneider (1999), printed complete with no adjustable constant, and tests its published model curves with borrowed properties. One inferred static saturation fits the saturation curves, the 6 MPa stagnant-gas water curve above the split is reproduced by the printed equation with the gas-liquid drag active (N2, CHOSEN), removing the drag and re-solving lowers the high-pressure gradient through the saturation it sets, and the axial gas expansion is solved as one monolithic pymrm system."
+# description: "Rebuilds the two-fluid trickle-flow model of Attou, Boyer and Ferschneider (1999), printed complete with no adjustable constant, and tests its published model curves with borrowed properties. One inferred static saturation fits the saturation curves, the 6 MPa stagnant-gas water curve above the split, but not the 0.3 MPa one, is reproduced by the printed equation with the gas-liquid drag active (N2, CHOSEN), removing the drag and re-solving lowers the high-pressure gradient through the saturation it sets, and the axial gas expansion is solved as one monolithic pymrm system."
 # categories: [sec:G, struct:S3, struct:S10, tier:T1, data:tier4]
 # date: 2026-12-21
 # ---
@@ -26,22 +26,17 @@
 #
 # **Catalog ID:** `G1.4` · **Structures:** `S3`, `S10` · **Tier:** T1
 #
-# Attou, Boyer and Ferschneider (1999), here A99, write separate momentum balances for the gas and the liquid
-# trickling through a packed bed and close them with three interaction forces of Ergun form: liquid-solid,
-# gas-solid through the liquid film, and gas-liquid drag on the film. The paper prints the whole model (Eqs 7-14)
-# with the constants 180 and 1.8 and no adjustable constant, but no fluid property, temperature or static
-# saturation, and its data come from papers that are not on disk. This page rebuilds the model and tests A99's
-# **model curves** of Figs 3, 4, 5 and 9, with the properties of Wammes and Westerterp (1991)
-# borrowed (CHOSEN), an ideal gas at 293.15 K and one static saturation that the page infers from Fig. 5. C14 also
-# compares the model with the digitised Fig. 4 markers.
-#
-# **The message.** With those borrowed inputs the printed model reproduces A99's high-pressure model curves; one
-# inferred static saturation fits all three Fig. 5 curves and agrees with the low-$Re_L$ mean estimates for the
-# stagnant-gas liquids under reading c, and it differs from Wammes and Westerterp's residual hold-up. Removing the gas-liquid drag, the term slit models set to zero, and re-solving
-# lowers the 6 MPa gradient by the range R5 prints; $f_{GL}$ acts through the saturation it sets. Fig. 3's 6 MPa water
-# curve above the split is reproduced by reading c within its reading error (N2, CHOSEN): Eq. 12a's $j_r^2$ taken as
-# printed, with the gas-liquid drag active at $j_G = 0$. The digitised curve ends below the computed fold. The axial gas expansion that A99 integrated but never shows is small at 6 MPa and a few per cent at
-# 0.3 MPa. The numbers are computed below; the page reproduces no data set.
+# Attou, Boyer and Ferschneider (1999), here A99, print a complete two-fluid model of trickle flow through a
+# packed bed without an adjustable constant, but not the fluid properties or the static liquid saturation behind
+# their figures. **With fluid properties borrowed from Wammes and Westerterp (1991) and no fitted number, the
+# printed equations give back two sets of curves that A99 draw: the pressure gradient of Fig. 4 (6 MPa) to 0.55 %
+# rms, and the total liquid saturation of Fig. 9 (0.3 to 5.1 MPa) to 0.011 for gas fluxes of at least 0.10
+# kg/m2 s.** For stagnant gas (Fig. 3, taken as nitrogen), with one static saturation inferred from Fig. 5, the
+# model gives the 6 MPa water curve within its reading error but not the 0.3 MPa curve; a water viscosity inside
+# the last printed digit of the borrowed table removes the agreement at 6 MPa. Without the
+# drag of the gas on the liquid film, which slit models set to zero, at the liquid velocities tested the
+# gradient at 6 MPa would be 16.5 to 42.9 % lower. All this compares with A99's model curves, not with
+# measurements.
 
 # %%
 # Bootstrap: the pymrm this page was checked with, and the gallery files it was
@@ -124,7 +119,7 @@ def up(x, d=4):
 # term grows with gas density.
 #
 # A99 compare the model with high-pressure data of Wammes et al., Larachi et al. and Al-Dahhan and Dudukovic, as A99
-# cite them; those papers are not on disk, and the page claims no agreement with their data. What the page
+# cite them; those papers were not consulted for this page, and the page claims no agreement with their data. What the page
 # can test is whether A99's printed model, with stated inputs, gives A99's own model curves; which reading of an
 # ambiguous step the curves follow; and how the gradient changes when a term is removed. The digitised markers serve
 # only as a scale for A99's own error statement (C14). The page also integrates the axial profile with
@@ -139,7 +134,7 @@ def up(x, d=4):
 # $z$ points down, along the flow; $\alpha$ is the gas fraction of the void volume, $\beta_{tot} = 1 - \alpha$ the
 # total liquid saturation and $\beta_{dyn} = 1 - \alpha - \beta_{stat}$ the dynamic one (p. 793). Superficial
 # velocities $j_G$, $j_L$. A99 neglect the capillary-pressure gradient (p. 790), so both phases use the same pressure gradient. The interaction
-# forces per unit void volume (pp. 791-793) are
+# forces per unit void volume (pp. 791-793), with the constants 180 and 1.8 that A99 take from McDonald et al. (1979), are
 #
 # $$f_{LS} = A_{LS}\mu_L j_L + B_{LS}\rho_L j_L^2,\quad A_{LS} = \frac{180(1-\varepsilon)^2}{(1-\alpha)^3\varepsilon^3 d_p^2},\quad B_{LS} = \frac{1.8(1-\varepsilon)}{(1-\alpha)^3\varepsilon^3 d_p}\qquad\text{(11c, d)}$$
 #
@@ -197,8 +192,9 @@ def up(x, d=4):
 # - **Static saturation** $\beta_{stat}$: A99 say it "has been determined experimentally by the authors" (p. 793)
 #   and print no value. The page infers it from Fig. 5 (R2) and passes that number on. A99's value is unreported.
 # - **Fig. 3 gas**: not named by A99; N2 at both pressures (CHOSEN for the claims); He is shown at 0.3 MPa.
-# - **Inertia terms** of Eq. 14 dropped (CHOSEN after R5's relaxation length; shape factors $\Gamma$ = 1 for that
-#   estimate only, A99 print none). Each figure point is read at the inlet (CHOSEN); the axial profile uses a bed of
+# - **Inertia terms** of Eq. 14 dropped (CHOSEN after R5's relaxation length, computed with the shape factors of A99's
+#   p. 790: $\Gamma_L$ = 4/3 for a laminar film and $\Gamma_G$ = 1 for a fully turbulent gas; A99 do not print whether
+#   their runs used them). Each figure point is read at the inlet (CHOSEN); the axial profile uses a bed of
 #   $H$ = 2.5 m (CHOSEN; W91c's bed is 2.70 m and A99 state none).
 # - **Windows and thresholds** of every verdict, fixed in the plan before the run (CHOSEN): listed with each claim.
 #   Fig. 9 is judged on $G_G \geq$ 0.10 kg/m² s (CHOSEN).
@@ -226,7 +222,7 @@ print(f"CHOSEN: T {M.T_REF} K, R {M.R_GAS} J/(mol K), g {M.G} m/s2, M_N2 {GASES[
 # checks the digitised Fig. 4 markers against a 40 % threshold, and Fig. 4's and Fig. 5's markers (DIGITISED) appear
 # once each, labelled, as a scale for A99's statement about the data of Wammes et al. (1990, 1991a-c): "the
 # relative errors are less than 40 and 15%, respectively, for the pressure gradient and liquid saturation" (p. 794).
-# The data behind that statement are not on disk, and no agreement with the Wammes, Larachi or Al-Dahhan data sets is
+# The data behind that statement were not consulted for this page, and no agreement with the Wammes, Larachi or Al-Dahhan data sets is
 # claimed. A99's Tables 3-6 summarise data whose individual points A99 do not tabulate. The page leaves those tables
 # unreproduced.
 #
@@ -293,7 +289,7 @@ STUDIES = {"fig4": lambda c: S.fig4(DATA, W91, c), "fig5": lambda c: S.fig5(DATA
            "fig9": lambda c: S.fig9(DATA, W91, c), "fgl": lambda c: S.fgl_share(W91, c),
            "inertia": lambda c: S.inertia(W91, c), "axial": lambda c: S.axial(W91, c),
            "ident": lambda c: S.identities(W91, c),
-           "inlet": lambda c: S.inlet_reading(DATA, W91, c)}
+           "inlet": lambda c: S.inlet_reading(DATA, W91, c), "smallgas": lambda c: S.small_gas(W91, c)}
 RES = {}
 
 
@@ -304,7 +300,7 @@ def run(sn, cfg, res):
     return STUDIES[sn](cfg)
 
 
-ORDER = ["fig4", "fig5", "fig9", "fig3", "fgl", "inertia", "axial", "inlet", "ident"]
+ORDER = ["fig4", "fig5", "fig9", "fig3", "fgl", "inertia", "axial", "inlet", "ident", "smallgas"]
 for sn in ORDER:
     _t1 = time.time()
     RES[sn] = run(sn, C0, RES)
@@ -330,7 +326,7 @@ say("**Headline (computed in R1-R6).** Fig. 4: <<c1:.2%>> rms over A99's three m
     "Dudukovic is claimed, and A99's Tables 3-6 are not reproduced. CHOSEN by the page: W91c Table 2 properties, the ideal gas at <<T:g>> K, a gas "
     "viscosity linear in pressure, the static saturation inferred from Fig. 5, N2 for Fig. 3, the mean of the two "
     "water models for the undivided water track of Fig. 3, the inlet-point reading, the inertia terms dropped "
-    "($\\Gamma$ = 1 in their estimate), $H$ = <<H:g>> m, the Fig. 9 window and every threshold.",
+    "($\\Gamma_L$ = 4/3 and $\\Gamma_G$ = 1 in their estimate), $H$ = <<H:g>> m, the Fig. 9 window and every threshold.",
     T=M.T_REF, H=S.H_BED,
     c1=R4["c1_rms"], bs=R5["beta_stat"], br=R5["beta_r_w91c"], c9=R9["c9_maxdev"], c5c=R3["c5_rms_c_6"],
     c5a=R3["c5_rms_a_6"], f1=R3["c8_Re_water_03"], f2=R3["c8_Re_water_6"], f3=R3["c8_Re_eg40_03"],
@@ -456,15 +452,24 @@ plt.show()
 # %%
 _lq = ("eg40_0.3MPa", "ethanol_0.1MPa", "water_pair")
 _c3 = DATA["fig3-curves"]
-say("At low $Re_L$ A99 draw two water lines, the 6 MPa line above the 0.3 MPa line. The digitised track runs "
-    "between them and does not separate them up to $Re_L$ = <<r1:.2f>>; from <<r2:.2f>> the two lines are digitised "
+FIG3_STOP = {"eg": round(float(_c3.loc[_c3["curve"] == "eg40_0.3MPa", "Re_L"].max()), 1),     # to 0.1
+             "ethanol": round(float(_c3.loc[_c3["curve"] == "ethanol_0.1MPa", "Re_L"].max()), 1)}
+FIG3_DRAWN = {"eg": 9.9, "ethanol": 23.1}    # hand read of the drawn curve ends, Fig. 3 at 300 ppi (about +-0.3)
+FIG3_RE_ERR = 0.8                            # percent, the Re_L reading error of the sidecar (+-2 px)
+say("At low $Re_L$ A99 draw two water lines, a continuous one above a broken one. Both legend keys are broken, so "
+    "the page takes the continuous line as 6 MPa (CHOSEN, the page's inference: readings b, c and d all put the 6 MPa "
+    "curve on top there; reading c also crosses the two lines where the drawn lines cross, which b and d do not). The digitised track runs between them and does not separate them up to $Re_L$ = <<r1:.2f>>; from <<r2:.2f>> the two lines are digitised "
     "separately. The page scores the undivided track against the mean of the two model curves (CHOSEN). Under "
     "reading c it implies $\\beta_{stat}$ = <<bm:.4f>> against that mean, <<b03:.4f>> against the 0.3 MPa model "
     "alone and <<b6:.4f>> against the 6 MPa model alone; C6 below is judged on the worst of these. The low-$Re_L$ "
-    "windows are <<lo>> to <<h1:g>> for the glycol and to <<h2:g>> for the others (fixed in the plan).",
+    "windows are <<lo>> to <<h1:g>> for the glycol and to <<h2:g>> for the others (fixed in the plan). The digitised "
+    "glycol and ethanol curves stop at $Re_L$ = <<s1:.1f>> and <<s2:.1f>>; A99 draw them on to <<d1:.1f>> and <<d2:.1f>> "
+    "(read on the 300 ppi page image, not digitised, and not used below). The reading error of $\\beta_{dyn}$ is about "
+    "±<<e:.4f>> and that of $Re_L$ about ±<<er:.1f>> %.",
     r1=_c3.loc[_c3["curve"] == "water_pair", "Re_L"].max(), r2=_c3.loc[_c3["curve"] == "water_6MPa_split", "Re_L"].min(),
     bm=R3["c6_bstat_c_water_pair"], b03=R3["c6_bstat_c_water_pair_03"], b6=R3["c6_bstat_c_water_pair_6"],
-    lo=S.RE_MIN, h1=S.RE_LOW["eg40_0.3MPa"], h2=S.RE_LOW["water_pair"])
+    lo=S.RE_MIN, h1=S.RE_LOW["eg40_0.3MPa"], h2=S.RE_LOW["water_pair"], e=DIGI_ERR["fig3"], er=FIG3_RE_ERR,
+    s1=FIG3_STOP["eg"], s2=FIG3_STOP["ethanol"], d1=FIG3_DRAWN["eg"], d2=FIG3_DRAWN["ethanol"])
 say("**Low $Re_L$, implied $\\beta_{stat}$** (curve reading error about ±<<e:.4f>>): under reading c, "
     + ", ".join(f"<<c{i}:.4f>> ({n})" for i, n in enumerate(_lq))
     + ", each within <<dev:.4f>> of the Fig. 5 value <<bs:.4f>>, the water track under either single model "
@@ -482,10 +487,14 @@ say("**The high-$Re_L$ split** (curve minus model $\\beta_{dyn}$, with the Fig. 
     "reading a at least 0.02) holds with margins <<m1:.4f>> and <<m2:.4f>>. With He at 6 MPa reading c scores "
     "<<he6:.4f>> and <<he6n>> of <<n6>> points lie beyond its fold. C5 holds with the chosen N2 inputs. "
     "**Fig. 3's 6 MPa water curve above the split is reproduced by reading c within its reading error (N2, CHOSEN; Eq. 12a's $j_r$ squared taken as "
-    "printed, $f_{GL}$ active at $j_G = 0$).** At 0.3 MPa the score depends on the "
-    "gas (N2 or He). A99 do not name the gas, and the page reports both scores.",
+    "printed, $f_{GL}$ active at $j_G = 0$); the 0.3 MPa curve above the split is not reproduced within its reading error, with N2 or with He.** At both pressures the score depends on the "
+    "gas (N2 or He) and on the borrowed viscosity: with <<mu:.2f>> mPa s in place of Table 2's 1.0 (inside its last printed "
+    "digit), reading c with N2 scores <<p6:.4f>> at 6 MPa and <<p03:.4f>> at 0.3 MPa, the static saturation unchanged. "
+    "A99 print neither the gas of Fig. 3 nor the viscosity. The He score is over the <<hok>> of <<n3>> points that have a "
+    "trickle root.",
     n6=R3["c5_n_6"], a6=R3["c5_rms_a_6"], b6=R3["c5_rms_b_6"], c6=R3["c5_rms_c_6"], d6n=R3["c5_nosol_d_6"],
     n3=R3["c5_n_03"], a3=R3["c5_rms_a_03"], b3=R3["c5_rms_b_03"], c3=R3["c5_rms_c_03"], d3=R3["c5_rms_d_03"],
+    mu=S.C0.mu_probe * 1e3, p6=R3["c5_rms_c_6_mu101"], p03=R3["c5_rms_c_03_mu101"], hok=R3["c5_n_03"] - R3["c5_nosol_c_03He"],
     he=R3["c5_rms_c_03He"], hen=R3["c5_nosol_c_03He"], he6=R3["c5_rms_c_6He"], he6n=R3["c5_nosol_c_6He"], m1=0.005 - R3["c5_rms_c_6"], m2=R3["c5_rms_a_6"] - 0.02)
 say("**Folds of reading c** (the trickle branch ends; `find_roots` on the minimum of $F$): water with N2 at "
     "$Re_f$ = <<w3:.4f>> (0.3 MPa, $\\beta_{tot}$ <<bw3:.4f>>) and <<w6:.4f>> (6 MPa, <<bw6:.4f>>), 40 % glycol "
@@ -539,10 +548,11 @@ say("**$f_{GL}$.** Removing $f_{GL}$ from the same closure lowers the 6 MPa grad
     n3=RF["c10_min_He_0.36"], x3=RF["c10_max_He_0.36"], mg=RF["c10_min"] - 0.10, fgl=CV["B_T0_fGL_Pa_m"],
     fi=CV["B_T0_fi_Pa_m"], fls=CV["B_T0_fLS_Pa_m"])
 assert all(RF[f"_c10_argmin_end_{g}_{j:g}"] for g, j in S.FIG4_CURVES)
-say("**Inertia.** Linearising Eq. 14 about the saturation root with $\\Gamma_G = \\Gamma_L$ = 1 (CHOSEN, with values unreported by A99) "
+say("**Inertia.** Linearising Eq. 14 about the saturation root with $\\Gamma_L$ = <<gl:.3f>> and $\\Gamma_G$ = <<gg:.0f>> (A99, p. 790: "
+    "a laminar liquid film and a fully turbulent gas; A99 do not print whether their runs used them) "
     "gives saturation relaxation lengths of <<lmin:.2f>> to <<lmax:.2f>> µm at $j_L$ = 0.0005, 0.005 and 0.013 m/s on the three "
     "Fig. 4 curves. The largest is <<r:.4f>> $d_p$ (C11: at most 0.01 $d_p$, margin <<mg:.4f>>). The page drops them.",
-    lmin=RI["c11_Lmin"] * 1e6, lmax=RI["c11_Lmax"] * 1e6, r=RI["c11_ratio"], mg=0.01 - RI["c11_ratio"])
+    gl=S.C0.gamma_L, gg=S.C0.gamma_G, lmin=RI["c11_Lmin"] * 1e6, lmax=RI["c11_Lmax"] * 1e6, r=RI["c11_ratio"], mg=0.01 - RI["c11_ratio"])
 _c14 = int(np.sum(np.abs(R4["_c14_rel"]) < 0.40))
 say("**Markers (DIGITISED; Wammes et al. 1991b data as A99 draw them, a scale only).** Against the <<n>> Fig. 4 "
     "markers the model's total gradient deviates by less than 40 % at <<k>> of <<n>> (smallest margin <<mg:.3f>>), "
@@ -664,7 +674,7 @@ VALUES = [k for k in BASE if k.startswith(("c1_mean_", "c3_mean_", "c3_sd_", "c6
 VALUES += ["c1_rms", "c1_absmean_max", "c2_rms", "c14_mean_abs", "c14_bias", "c14_se", "c14_max_abs", "c3_sd_max",
            "c3_spread", "beta_stat", "beta_r_w91c", "fig5m_mean_abs", "fig5m_max_abs", "c9_maxdev", "c9_rms",
            "c9_low21_maxdev", "c9_jG0_beta4", "rd_inlet_rms", "rd_bedmean_rms", "c6_dev_max", "c5_rms_a_6", "c5_rms_b_6", "c5_rms_c_6", "c5_rms_a_03",
-           "c5_rms_b_03", "c5_rms_c_03", "c5_rms_d_03", "c5_rms_c_03He", "c5_rms_c_6He", "c8_end_gap_6", "c8_end_gap_03",
+           "c5_rms_b_03", "c5_rms_c_03", "c5_rms_d_03", "c5_rms_c_03He", "c5_rms_c_6He", "c5_rms_c_6_mu101", "c5_rms_c_03_mu101", "c8_end_gap_6", "c8_end_gap_03",
            "c10_min", "c10_max", "c11_Lmin", "c11_Lmax", "c11_ratio", "c13_T0", "c13_LP", "c12_omin", "c12_omax"]
 VALUES = list(dict.fromkeys(VALUES))
 CH = "threshold fixed in the plan before the run (CHOSEN)"
@@ -706,6 +716,10 @@ def register(B):
                  note="Fig. 4 markers (DIGITISED) within 40 % of the model")
     claims.exact("c5_nosol_d_6", B["c5_nosol_d_6"], note="6 MPa split points without a trickle root under reading d")
     claims.exact("c5_nosol_c_03He", B["c5_nosol_c_03He"], note="0.3 MPa split points beyond the He fold, reading c")
+    claims.exact("c15_roots_min", B["c15_roots_min"], note="roots of the closure at Re_L 40 and 45, water and N2 at 0.3 and 6 MPa, "
+                 "j_G 1e-4 m/s: three, so the fold does not vanish with a small gas flow")
+    claims.bound("c15_flood_min", B["c15_flood_min"], min=0.95, basis="chosen",
+                 note="1 - alpha that solve_sweep returns at Re_L 55 past the fold, j_G 1e-4 m/s: the nearly flooded root; " + CH)
     claims.exact("c5_nosol_c_6He", B["c5_nosol_c_6He"], note="6 MPa split points beyond the He fold, reading c")
     for n_, mx_, b_, note_ in (("fig4_sweep_gap", 1e-10, "tolerance", "newton against brentq, Fig. 4 sweep"),
                                ("fig5_sweep_gap", 1e-10, "tolerance", "newton against brentq, Fig. 5 sweep"),
@@ -721,6 +735,9 @@ def register(B):
     for n_, x_ in (("c1_readerr_min", _e4.min()), ("c1_readerr_max", _e4.max())):
         claims.bound(n_, float(x_), min=0.0, basis="chosen", structural=True,
                      note="+-2 px reading error of the DIGITISED Fig. 4 curves over the curve value; data only")
+    for n_, x_ in (("c3_stop_eg", FIG3_STOP["eg"]), ("c3_stop_ethanol", FIG3_STOP["ethanol"]),
+                   ("c3_drawn_end_eg", FIG3_DRAWN["eg"]), ("c3_drawn_end_ethanol", FIG3_DRAWN["ethanol"])):
+        claims.exact(n_, x_, structural=True, note="Re_L where a Fig. 3 curve ends: digitised (data) or read by hand at 300 ppi")
     for n_ in ("fig4_n", "fig5_n", "c5_n_6", "c5_n_03", "c9_low21_n", "c14_n", "rd_inlet_n"):
         claims.exact(n_, B[n_], structural=True, note="number of digitised points used")
 
@@ -739,9 +756,9 @@ print(f"{len(claims.metrics)} claims registered")
 ALL = {"fgl", "eps_wammes", "mug_liquid", "T", "rho_fgl_1bar"}
 READS = {"fig4": ALL | {"fric_hydro_drop", "brentq_shift"}, "fig5": ALL | {"brentq_shift"},
          "fig9": {"fgl", "mug_liquid", "T", "rho_fgl_1bar", "brentq_shift", "eps_fig9"},
-         "fig3": ALL | {"reading_a_fgl", "eg_mu_water", "d_square"}, "fgl": ALL, "inertia": ALL | {"gamma"},
+         "fig3": ALL | {"reading_a_fgl", "eg_mu_water", "d_square", "mu_probe"}, "fgl": ALL, "inertia": ALL | {"gamma_L", "gamma_G"},
          "axial": ALL | {"fv_frozen", "fv_src_c", "fv_src_pow", "frozen_rho", "tele_offset", "radau_H"}, "inlet": ALL,
-         "ident": {"id_ergun_scale"}}
+         "ident": {"id_ergun_scale"}, "smallgas": ALL | {"probe_jG"}}
 ROWS = [  # (label, configuration)
     ("control: clean rerun", C0),
     ("f_GL removed everywhere (the same closure without gas-liquid drag)", replace(C0, fgl=False)),
@@ -752,7 +769,9 @@ ROWS = [  # (label, configuration)
     ("40 % ethylene glycol given the water viscosity", replace(C0, eg_mu_water=True)),
     ("reading d computed with j_r squared", replace(C0, d_square=True)),
     ("gas density at 1 bar inside f_GL", replace(C0, rho_fgl_1bar=True)),
-    ("inertia shape factors Gamma = 1e4", replace(C0, gamma=1e4)),
+    ("inertia shape factors Gamma = 1e4", replace(C0, gamma_L=1e4, gamma_G=1e4)),
+    ("water viscosity of the Fig. 3 probe 1.02 mPa s for 1.01", replace(C0, mu_probe=1.02e-3)),
+    ("gas flux 1e-3 m/s for 1e-4 in the small-gas-flow probe of the fold", replace(C0, probe_jG=1e-3)),
     ("pymrm axial route only: gas density frozen at the inlet", replace(C0, fv_frozen=True)),
     ("pymrm axial route only: source x (1 + 1/sqrt(n))", replace(C0, fv_src_c=1.0)),
     ("pymrm axial route only: source x (1 + 10/n^2)", replace(C0, fv_src_c=10.0, fv_src_pow=2.0)),
@@ -864,13 +883,29 @@ print(f"\nrun time (here {time.time() - T_START:.0f} s; " + ", ".join(f"{k} {v:.
 # ## Reuse
 #
 # - Another trickle bed: `model.Cond.make` takes the velocities, pressure, gas, liquid and bed; `model.solve_sweep`
-#   solves the bracketed sweep points together. Supply a measured static saturation where Fig. 5's inference does not apply.
+#   solves the bracketed sweep points together. The model gives the total saturation; a static saturation is needed only to
+#   compare with a dynamic one. The agreement on this page is with A99's curves, not with measurements: A99 report mean relative errors of
+#   27.5 % (pressure gradient) and 12.1 % (liquid saturation) over all their data (Table 6, p. 799), an underestimated
+#   pressure gradient at high pressure and gas velocity, and wall effects for $D/d_p$ below about 12 to 14 (p. 800). Their
+#   data cover particles of 1.14 to 3.2 mm (Table 2). The model assumes trickle flow over wetted particles and does not
+#   signal when a bed leaves it.
 # - The stagnant-gas case: decide the reading of Eq. 12a first (`model.READINGS`); under the printed $j_r^2$ the
 #   trickle branch ends at a fold (`model.fold`), so a sweep in $Re_L$ must stop below it.
+#   `fold` works at $j_G$ = 0 only. A very small gas flow does not remove the fold: at $j_G$ = 1e-4 m/s (water and nitrogen,
+#   0.3 and 6 MPa, this page's bed) the trickle branch still ends, and beyond its end `solve_sweep` returns a nearly flooded
+#   root without a warning (the cell below prints it), so look for a jump of `alpha` along the sweep. At 0.001 and 0.01 m/s
+#   there is one root at every $Re_L$ tried from 5 to 70. `fold` scans $Re_L$ from 1 to 300 by default: pass `Re_lo` and
+#   `Re_hi` for a fold outside that range.
 # - A DAE with algebraic closure rows along a bed: `model.AxialBed.fv_solve` is the pattern (layout $(n, 2)$,
 #   constant operator assembled once, `NumJac` on the pointwise part, unknowns scaled to order one).
 # - Related pages: G1.3 (Sáez and Carbonell, relative permeabilities, no interfacial drag), G1.7 (Wammes and
 #   Westerterp, the same fluid systems, correlations), G1.1, G1.5, G1.8.
+
+# %%
+_d = RES["smallgas"]["_detail"]
+print(f"j_G = {S.C0.probe_jG:g} m/s, water and N2, this page's bed, Re_L 40 and 45 (below the fold of j_G = 0):")
+for _p, _t in (("6", "6 MPa"), ("03", "0.3 MPa")):
+    print(f"  {_t:>8}: roots {_d['sg_roots_' + _p].tolist()}; Re_L 55, past the fold: 1 - alpha = {_d['sg_flood_' + _p]:.3f}")
 
 # %%
 # Claims: prints every registered number, writes agreement.json for CI, and

@@ -28,7 +28,7 @@ diffed between rungs. No single paper owns this hierarchy; Froment & Bischoff,
 | D1.5 | 2D pseudo-homogeneous with radial dispersion + wall heat transfer | S6 | T0 | **P1** |
 | D1.6 | 2D heterogeneous | S6+S8 | T1 | P2 |
 | D1.7 | Particle-resolved CFD (reference only, not reproduced) | — | T1 | P3 |
-| D1.8 | Radial voidage and velocity in narrow packed tubes | S3+S10 | T1 | P1 |
+| D1.8 | Flow near the wall of a packed tube (closed formula and Brinkman equation against measured profiles) | S3+S10 | T1 | P1 |
 | D1.9 | Winterberg-Tsotsas radial transport coefficients | S6+S3 | T1 | P2 |
 | D1.10 | Slender packed beds from resolved simulations | S6 | T2 | P2 |
 | D1.11 | Catalyst particle design for flexible CO2 methanation | S8+S4 | T3 | P2 |
@@ -230,7 +230,7 @@ Added 2026-12-13 from a literature survey of 2000 to 2026 (plus missed earlier c
 | ID | Model | Canonical reference | Predicts | S | T | P |
 |---|---|---|---|---|---|---|
 | H2.1 | Membrane processes for post-combustion CO2 capture | Merkel et al., *Journal of Membrane Science* 359 (2010) | CO2 purity, recovery and area with sweep | S2+S7+S10 | T1 | P1 |
-| H2.2 | Multicomponent hollow-fibre gas-separation module (Coker) | Coker et al., *AIChE Journal* 44 (1998) | Product compositions along the module | S2+S7+S10 | T1 | P1 |
+| H2.2 | Stage count and dew point in a hollow-fibre module (Coker) | Coker et al., *AIChE Journal* 44 (1998) | Recovery and dew point of dried air against purge | S7+S10 | T1 | P1 |
 | H2.3 | Gas permeation with real-gas and non-ideal effects | Scholz et al., *Industrial & Engineering Chemistry Research* 52 (2013) | Deviation from ideal module performance | S2+S7+S10 | T2 | P2 |
 | H2.4 | Fixed-carrier facilitated-transport membrane for CO2 | Hussain & Hagg, *Journal of Membrane Science* 359 (2010) | CO2 purity and area versus pressure ratio | S2+S7 | T3 | P3 |
 
@@ -245,13 +245,13 @@ Added 2026-12-13 from a literature survey of 2000 to 2026 (plus missed earlier c
 | I1.2 | Catalytic converter transient | Oh & Cavendish, *IEC Prod. Res. Dev.* 21 (1982) | Light-off, cold start | S4+S7 | T0 | **P1** |
 | I1.3 | Heck–Wei–Katzer monolith | *AIChE J* 22 (1976) | Monolith reactor performance | S6 | T0 | P1 |
 | I1.4 | Groppi–Tronconi heat transfer in honeycombs | *AIChE J* / *Chem. Eng. Sci.* (1996–2000) | Conductive monolith thermal behaviour | S6 | T1 | P2 |
-| I1.5 | Open-cell foam reactor | Boger & Heibel; Giani, Groppi & Tronconi (2005) | Δp, transfer in foams | S6 | T2 | P2 |
+| I1.5 | Open-cell foam against a bed of spheres | Giani, Groppi & Tronconi (2005) | Bed volume and frontal area at equal pressure drop, conversion and area per volume | S3 | T2 | P2 |
 | I1.6 | Microreactor / Graetz with reaction | Hessel, Löwe | Isothermality, short contact time | S6 | T1 | P1 |
 | I1.7 | Reverse-flow reactor | Matros & Bunimovich, *Catal. Rev.* 38 (1996) | Heat trapping, autothermal VOC oxidation | S4 | T1 | **P1** |
 | I1.8 | Chemical looping combustion reactor | Adánez et al., *PECS* 38 (2012); Lyngfelt | Fuel/air reactor coupling | S7+S12 | T1 | P2 |
 | I1.9 | Sorption-enhanced reforming | Hufton, Mayorga & Sircar, *AIChE J* 45 (1999) | Reaction + in-situ CO2 capture | S4+S12 | T1 | **P1** |
 | I1.10 | Simulated moving bed (reactive) | Broughton & Gerhold (1961); triangle theory (Mazzotti, Storti, Morbidelli) | Countercurrent separation/reaction | S5+S7 | T1 | P2 |
-| I1.11 | Electrified (Joule-heated) reforming | Wismann et al., *Science* 364 (2019) | Wall-heated compact reformer | S6 | T3 | P2 |
+| I1.11 | Electrified (Joule-heated) reforming | Wismann et al., *Science* 364 (2019) | Gas-diffusion part of the measured rise of the exit temperature with flow | S6+S10 | T1 | P2 |
 | I1.12 | Rotating packed bed / HiGee | Ramshaw; Joel et al., *International Journal of Greenhouse Gas Control* 21 (2014) | Intensified mass transfer | S3 | T2 | P3 |
 | I1.13 | Catalytic plate/heat-exchanger reactor | — | Coupled endo/exothermic | S6+S7 | T2 | P2 |
 | I1.14 | Open-cell foam pressure drop and mass transfer | Giani et al., *Industrial & Engineering Chemistry Research* 44 (2005) | Delta-p and gas-solid k_m in foams | S2+S3 | T1 | P1 |
@@ -270,9 +270,9 @@ Added 2026-12-13 from a literature survey of 2000 to 2026 (plus missed earlier c
 | I1.27 | Heat transfer in 3D-printed POCS | Busse et al., *Chemical Engineering and Processing - Process Intensification* 124 (2018) | Radial temperature profiles in a POCS-filled tube | S6 | T3 | P2 |
 | I1.28 | Microstructured reactor for fast exothermic liquid reactions | Renken et al., *Chemical Engineering and Processing: Process Intensification* 46 (2007) | Hot spot and runaway boundary at micro scale | S2+S4+S6 | T3 | P2 |
 | I1.29 | Sorption-enhanced DME synthesis | van Kampen et al., *Journal of CO2 Utilization* 37 (2020) | DME breakthrough and carbon selectivity | S4+S5+S7 | T3 | P2 |
-| I1.30 | Sorption-enhanced water-gas shift on hydrotalcite | Boon et al., *Chemical Engineering Science* 122 (2015) | CO conversion and H2 purity in a PSA cycle | S4+S5+S7 | T3 | P2 |
+| I1.30 | CO2 peak in the steam rinse of a sorption-enhanced water-gas shift column | Boon et al., *Chemical Engineering Science* 122 (2015) | Height of the CO2 peak ahead of the steam, split into steam uptake and displacement | S4+S5+S7 | T3 | P2 |
 | I1.31 | NOx storage-reduction catalyst (lean NOx trap) | Olsson et al., *Catalysis Today* 73 (2002) | NOx storage, slip and regeneration | S4+S7+S12 | T2 | P3 |
-| I1.32 | Immobilised two-enzyme packed microreactor | Abdul Halim et al., *Journal of Biotechnology* 168 (2013) | Cascade conversion versus residence time | S4+S3 | T3 | P3 |
+| I1.32 | Immobilised two-enzyme packed microreactor | Abdul Halim et al., *Journal of Biotechnology* 168 (2013) | Apparent Km against flow rate: one film cannot explain both enzymes | S3+S8 | T3 | P3 |
 
 ### I2: Electrified and alternatively heated reactors
 

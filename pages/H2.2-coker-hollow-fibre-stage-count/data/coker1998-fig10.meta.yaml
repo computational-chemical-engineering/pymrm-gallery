@@ -1,0 +1,58 @@
+dataset_id: coker1998-fig10
+title: 'Fig. 10 of Coker, Freeman and Fleming (1998): dew point of the residue against purge'
+status: complete
+provenance_tier:
+  tier: 4
+  note: DIGITISED figure reads, not data tables.
+source:
+  authors:
+  - Coker, D. T.
+  - Freeman, B. D.
+  - Fleming, G. K.
+  year: 1998
+  title: Modeling multicomponent gas separation using hollow-fiber membrane contactors
+  container: AIChE Journal 44(6), 1289-1302
+  doi: 10.1002/aic.690440607
+  access: Publisher PDF held outside the repository, lawful access. No PDF and no page image is stored in this repository.
+  licence: all rights reserved (facts extracted; no figure or page image is reproduced)
+acquisition:
+  method: digitised
+  resolution: '300 ppi; 1 px = 0.165 K'
+  figure: Fig. 10, journal page 1297
+  tool: poppler pdftoppm -r 300 + the planner's script digitise_coker.py (numpy, scipy), kept in the
+    build notes (gallery-sweep-notes/h22_data/), not in the repository
+  procedure: 300 ppi bilevel page scan. Frame lines located in pixels, axes linear between the frame lines. Each
+    symbol starts from a position read by eye and is refined by maximising the correlation with a drawn template
+    (ring, disc, square, open triangle; the centre is half the symbol height). No model value enters any read.
+  operator: planner (Claude Opus 5.6, assisted); sidecar brought to the repository schema by the builder
+  date: '2026-12-24'
+  estimated_error: +-0.35 K (2 px; 1 px = 0.165 K); the four values printed in the text (-41.6, -89.7, -15.0, -34.1)
+    are read back as -41.6, -89.4, -15.0, -33.9
+  completeness: '28 of 30 symbols; hidden by others: 1000 GPU, 82 %, 7.5 % purge and 350 GPU, 86 %, 2.5 % purge'
+conditions: Air separation at Table 1 conditions, SIMULATION results of the paper, not measurements. Pressure basis
+  and saturation formula of the dew point are not stated.
+columns:
+- name: water_permeance_gpu
+  unit: GPU
+  description: water permeance
+- name: n2_purity_pct
+  unit: '%'
+  description: N2 mole fraction of the residue (marker legend)
+- name: purge_pct
+  unit: '%'
+  description: purge as percent of the residue flow
+- name: dew_point_c
+  unit: deg C
+  description: dew point as plotted
+- name: marker
+  unit: '-'
+  description: marker shape
+- name: template_corr
+  unit: '-'
+  description: correlation of the image with the drawn template at the fitted position; low values are symbols touched
+    by a line or another symbol
+use: >
+  DIGITISED READING of simulated points: the dew points of 100 stages and of plug flow are scored against them. The four values printed in the text are taken from the text, not from this file.
+redistribution_basis: >
+  Numerical values are facts, not protected by copyright (Feist, 1991); extraction for scientific research is
+  covered by Art. 15n Auteurswet (DSM Art. 3). No figure, table image or page image is reproduced.

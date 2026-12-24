@@ -1,0 +1,32 @@
+dataset_id: giani-2005-fig9-sh-re
+title: 'Fig. 9, Sh/Sc^(1/3) against Re, all 32 points'
+status: complete
+source:
+  authors:
+  - Giani, L.
+  - Groppi, G.
+  - Tronconi, E.
+  year: 2005
+  title: Mass-Transfer Characterization of Metallic Foams as Supports for Structured Catalysts
+  container: Industrial & Engineering Chemistry Research 44(14), 4993-5002
+  doi: 10.1021/ie0490886
+  access: Publisher PDF held outside the repository (~/papers/pymrm-gallery/), lawful access. No PDF and no page image is
+    stored in this repository.
+  licence: all rights reserved (facts extracted; no figure or page image is reproduced)
+acquisition:
+  method: digitised
+  figure: Fig. 9, journal page 4998
+  tool: poppler pdfimages + digitise_giani.py (numpy, scipy.ndimage; the script is kept outside the repository)
+  resolution: 600 dpi
+  procedure: Embedded 600 dpi 1-bit image; axes from the printed ticks; symbol centre = centre of the bounding box. Read before any comparison with a model. The drawn line was removed by an opening with a 13 px square.
+  operator: Claude Opus 5.6 (assisted)
+  date: '2026-12-23'
+  estimated_error: 0.5 % in Re, 0.5 % in the ordinate (1 % for touching symbols)
+conditions: One symbol for all foams; the sample of a point is not marked
+columns:
+- name: Re
+  unit: '-'
+  description: rho dS u/mu
+- name: Sh_over_Sc13
+  unit: '-'
+  description: Sh/Sc^(1/3)

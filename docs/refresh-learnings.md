@@ -532,7 +532,7 @@ rows and lists any that pymrm already cites as `(gl N)` while they are still ope
 | 505 | 2026-12-22 | `E2.10` | An equal fitted factor is not an equal property when its correlation contains a variable that the comparison changes: E2.10's equal bubble factor hid bubbles half as large in the first cell, and most of the nitrogen gain with them. |
 | 506 | 2026-12-22 | `E2.10` | Remove a named cause in the page's own model, not only in a simple one: E2.10's loss was blamed on a by-product, then on the reaction order; switching off the oxygen consumption showed a shortage of oxygen. |
 | 507 | 2026-12-22 | `E2.10` | When a message is shortened its scope goes first: E2.10 lost "in the printed model" to a word limit and read as a statement about the reactor. Protect the scope words in the brief. |
-| 508 | 2026-12-22 | `J3.10` | Compare a drawn curve at its own end voltage and charge time, and print both: J3.10's start read backwards from curves ending at 0.60, 0.75 and 0.85 V is 4.3, 5.7 and 6.1 %, while a closed form that ignores the end voltage gave 4.8, 5.2 and 4.3 %. |
+| 508 | 2026-12-22 | `J3.10` | Compare a drawn curve at its own end voltage and charge time, and print both: J3.10's start read backwards from curves ending at 0.60, 0.70 and 0.85 V is 4.3, 5.7 and 6.1 %, while a closed form that ignores the end voltage gave 4.8, 5.6 and 4.3 %. |
 | 509 | 2026-12-22 | `J3.10` | "Mainly shifts the voltage" depends on where the discharge ends: down to 0.6 V kinetics move J3.10's discharge time by at most 17 % of the flow-rate step, down to 0.8 V, the source's typical minimum, by 94 %. |
 | 510 | 2026-12-22 | `J3.10` | Two starting compositions for two results hide a choice: look for one that serves all (J3.10: 1053 with 55.4 mol/m3 returns the printed 0.794 and the drawn times within 1.3 %). |
 | 511 | 2026-12-22 | `J3.10` | A miss at the threshold is refined before it is called a miss: J3.10's 1.57 % against a window of 1.5 % is 1.47 % on the finest grid. |
@@ -598,3 +598,48 @@ rows and lists any that pymrm already cites as `(gl N)` while they are still ope
 | 571 | 2026-12-23 | `B2.4` | An upper bound for one test is no bound for another question: a fit of the full family was rejected more often than the bound for the nearest single curve allowed. |
 | 572 | 2026-12-23 | `B2.5` | A model that prints only its two limiting cases should be solved in between before a mechanism is read from the result: the order of one limit came out with the other step holding 86 % of the resistance. |
 | 573 | 2026-12-23 | `B2.5` | "Measuring X would settle it" must be refitted with the remaining free parameter: known fresh sizes left a gap of 0.7 % between two size laws. |
+| 574 | 2026-12-24 | `J4.19` | A constant fitted to a dose series is compared with the number of sites before it is read as an affinity. |
+| 575 | 2026-12-24 | `J4.19` | A range in the opening must come from one kind of fit; mixing two fits gave an end that no table printed. |
+| 576 | 2026-12-24 | `I1.5` | A conversion of a correlation to another length needs both Re and Sh on it; converting one of them gives constants that are wrong in the other direction. |
+| 577 | 2026-12-24 | `I1.5` | "Equal area per volume" is a choice that carries a size comparison: give the sphere size at which the advantage in volume vanishes. |
+| 578 | 2026-12-24 | `B1.10` | A range that a measurement leaves open must respect every other number the source prints for the same sample (here the pore volume of Table I): 23 to 147 became 8.9 to 136. |
+| 579 | 2026-12-24 | `B1.10` | Follow the advice literally on a case where its assumption fails: "keep the pressures up to p*" left a factor of 2033. The faulty wording came from a review, so replacement texts of reviewers need the same test. |
+| 580 | 2026-12-24 | `B1.10` | A limit scaled with each case's own fitted value can carry the split that it tests. |
+| 581 | 2026-12-24 | `J3.36` | "Weakly fixed" depends on what is held: a constant that fits over a factor of two with all other constants free was fixed to about 10 % once the measured total lithium was held. Score a constant at the measured values of the others before calling it loose. |
+| 582 | 2026-12-24 | `I1.8` | Before a page calls a rule of its source unphysical, follow one particle (or one parcel) through the whole cycle: the restart rule that the page called "not physics" is exact while the front stays in the shell that the other reactor has just formed. Give two assumptions side by side, not one as the truth. |
+| 583 | 2026-12-24 | `H1.10` | When a source does not say where a rate is taken, score the average of the two obvious places too before writing that no reading fits: the averaged exchange rate came within 8 and 16 % with nothing fitted, and it gave the observed trend. |
+| 584 | 2026-12-24 | `H1.6` | A ratio carried from a plot keeps the unit of the plot: 0.155 as a ratio of weight fractions is 0.32 as a ratio of partial pressures. Print the unit beside every threshold that stands next to another one. |
+| 585 | 2026-12-24 | `I1.32` | A film fitted to one derived constant must be scored on the data behind it; from the conversion alone follows a bound, k >= -ln(1 - f)/tau. |
+| 586 | 2026-12-24 | `I1.32` | Welch degrees of freedom matter when one line carries almost all the variance (half width 120 against 78 mM). |
+| 587 | 2026-12-24 | `I1.32` | "At least 43.5 %" is false when the value is 43.475 %: a rounded number and "at least" do not go together. |
+| 588 | 2026-12-24 | `J5.7` | A front-matter description keeps old wording after a fix round: grep the old headline words in all five places. |
+| 589 | 2026-12-24 | `J5.7` | A closure can be irrelevant for one average and poor for another: test it by multiplying it by 0 and 10. |
+| 590 | 2026-12-24 | `A2.10` | An rms difference between two fields is at least the difference of their standard deviations: test every printed error against that floor first. |
+| 591 | 2026-12-24 | `A2.10` | "The error falls with every refinement" holds for the grids tried: run one finer grid before writing it (10,000 zones were worse than 2,500). |
+| 592 | 2026-12-24 | `A2.10` | Flows between well-mixed zones act like a dispersion of the speed times half the zone width: compare it with the physical dispersion before adding dispersion between zones. |
+| 593 | 2026-12-24 | `C2.25` | An rms of series means hides a cancellation over pressure (3.7 % by series, 14.7 % by run): always print the value by run. |
+| 594 | 2026-12-24 | `C2.25` | When a diffusivity is exchanged, exchange what rests on it too (k_L): a 20 % effect shrank to 7 %. |
+| 595 | 2026-12-24 | `C2.25` | A rate constant converted to other CO2 properties holds for one composition only: state it. |
+| 596 | 2026-12-24 | `D1.8` | Print the trivial baseline (uniform flow) beside any share, by the same integration rule as the measurement. |
+| 597 | 2026-12-24 | `D1.8` | Apply each reading error to every row of a comparison: a range for one model only makes that model look uncertain. |
+| 598 | 2026-12-24 | `D1.8` | An rms with a free shift: give the value without the shift too. |
+| 599 | 2026-12-24 | `F2.8` | "Counting only up to a size" and "no larger size may form" are different runs with different numbers: name the switch in the code before describing it. |
+| 600 | 2026-12-24 | `F2.8` | A misfit of the model may belong to one of its laws: run the rival law on the same output before writing that the model misses a trend. |
+| 601 | 2026-12-24 | `F2.8` | A new cell that reuses a loop name of the notebook breaks a cell far below: search the name first, and run the whole notebook after a text round that touches code. |
+| 602 | 2026-12-24 | `H2.2` | A grid check on a mole fraction says nothing about a dew point: for a trace component test the quantity that is reported, which follows the logarithm. |
+| 603 | 2026-12-24 | `H2.2` | A miss at a rounded label is tested over the rounding of that label before it is called a miss. |
+| 604 | 2026-12-24 | `I1.11` | Two people disagree on a number: first compare whether both runs reproduce the measured end state (713 against 777 C at the exit decided it). |
+| 605 | 2026-12-24 | `I1.11` | An evenly spread extra resistance does not test where it sits: put it where the source hints (share 0.26 to 0.16). |
+| 606 | 2026-12-24 | `I1.11` | A page that corrects one reading of the authors must also say where that reading holds (inside the full coat 25 of 41 K). |
+| 607 | 2026-12-24 | `I1.30` | Corners of all intervals at once lie outside the joint 99 % region: count them, but say that they are extreme cases, and draw at random before calling a result fragile. |
+| 608 | 2026-12-24 | `I1.30` | A title about "the peak" must say height or amount when the two give different orders. |
+| 609 | 2026-12-24 | `I1.30` | A reversal at a corner of nine intervals may need only four of them: find the smallest set before calling it an extreme case. |
+| 610 | 2026-12-24 | `J3.22` | A statement of trend ("matters most at small currents") can hold for one output (pH) and be wrong for another (CO2): name the output. |
+| 611 | 2026-12-24 | `J3.22` | Reuse advice is a claim: read it against the page's own sensitivity tables, also at the ends of the range. |
+| 612 | 2026-12-24 | `J3.22` | A check table made with the same reaction scheme as the page cannot show a missing reaction; the plan check found it from the kinetics of another source. |
+| 613 | 2026-12-24 | `J3.52` | A page that scores a model at one operating point also scores the drawn points it leaves out (3.1 % at 51 A/m2, 17 % at 77 A/m2). |
+| 614 | 2026-12-24 | `J3.52` | "However" against an author's statement: first look whether the paper prints the same number itself. |
+| 615 | 2026-12-24 | `J3.52` | Two inputs that change together (thickness and particle surface): run each alone before naming the reason (18 % each, 28 % together). |
+| 616 | 2026-12-24 | `J8.1` | A paper contradicts itself in two places: look for one set of inputs that reconciles both before calling one of them wrong, and state it as one possible reading. |
+| 617 | 2026-12-24 | `J8.1` | A rival explanation that contradicts a number drawn in the paper's own figure is weaker than the others: say so. |
+| 618 | 2026-12-24 | `J8.1` | "The paper prints no X": the same run may be named in a table elsewhere; search by the conditions, not by the figure. |

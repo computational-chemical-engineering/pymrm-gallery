@@ -1,6 +1,8 @@
 """Fast checks of model.py for page E2.9 (GALLERY_OFFLINE=1, PYTHONPATH=shared)."""
 
 import sys
+
+import pytest
 from pathlib import Path
 
 HERE = Path(__file__).resolve().parent
@@ -48,3 +50,10 @@ def test_stored_claim():
     """The stored headline deviation of eq 3.16 against the check table."""
     ref, _ = _check("S3_maxrel_gam")
     assert abs(load_claims(PAGE)["maxrel_gam"] / ref - 1.0) < 1e-6
+
+
+def test_closures_g0_needs_dg0():
+    """A different g0 without its derivative is refused: the derivative of eq 3.3 would stay in the energy flux."""
+    with pytest.raises(ValueError):
+        M.Closures(0.9, g0=M.g0_one)
+    assert M.Closures(0.9, g0=M.g0_one, dg0=M.dg0_one).dg0 is M.dg0_one

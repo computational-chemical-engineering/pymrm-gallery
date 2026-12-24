@@ -1,0 +1,39 @@
+dataset_id: giese1998-fig4-near-wall
+title: 'Fig. 4: measured velocities nearest the wall in a bed of deformed spheres'
+status: complete
+provenance_tier:
+  tier: 4
+  note: DIGITISED figure reads, not data tables.
+source:
+  authors:
+  - Giese, M.
+  - Rottschäfer, K.
+  - Vortmeyer, D.
+  year: 1998
+  title: Measured and modeled superficial flow profiles in packed beds with liquid flow
+  container: AIChE Journal 44(2), 484-490
+  doi: 10.1002/aic.690440225
+  access: Publisher PDF held outside the repository, lawful access. No PDF and no page image is stored in this repository.
+  licence: all rights reserved (facts extracted; no figure or page image is reproduced)
+acquisition:
+  method: digitised
+  resolution: 300 ppi; 1 px = 0.009 in distance
+  figure: Fig. 4a-d, journal page 487
+  tool: poppler pdftoppm (300 ppi); hole centres of the hollow markers found with scipy.ndimage
+  procedure: Marker centres found by machine, axes from the axis lines and the centres of the printed numbers. The two marker types are not told apart.
+  operator: fix round (Claude Sonnet 5.6, assisted)
+  date: '2026-12-24'
+  estimated_error: +-0.02 in distance, +-0.05 in velocity (read scatter, not the position error of the measurement)
+  completeness: markers with wall distance up to 0.65 d_p
+  second_look: 'The centres agree with a separate reading made for the page review within 0.01 in distance and 0.02 in the value.'
+conditions: MEASURED by laser Doppler velocimetry, D/d_p 9.3, liquid. The drawn curve of panel c leaves the velocity axis about 0.08 d_p from it.
+columns:
+- name: Re_p
+  unit: '-'
+  description: particle Reynolds number
+- name: wall_distance_over_dp
+  unit: '-'
+  description: distance from the wall
+- name: v_over_vbar
+  unit: '-'
+  description: velocity over mean velocity

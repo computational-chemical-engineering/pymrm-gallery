@@ -30,6 +30,8 @@ conditions: >
   path 0.238 m, interface (0.319, 0.528), top (0, 0), air stagnant, diffusivities 8.48, 13.72 and
   19.91 mm2/s, c_t = P/(R T) with R = 8.314462618 J/(mol K). Rows T_ are routes at T, EQ_ the
   equal-diffusivity limit, D_ the statistics on the digitised points. Units as named in each row.
+  The rows T_wilke_*, D_rms_wilke and D_paired_t_wilke take Wilke's rule at the interface composition; the
+  page's claims D_rms_wilke and D_paired_t_wilke are at the mean of the two end compositions.
 
 columns:
   - {name: name, unit: "-", description: "quantity; units as in the row name and the equations file"}

@@ -17,7 +17,7 @@
 # %% [markdown]
 # ---
 # title: "Rate-based sections of a ternary wetted-wall column (Krishnamurthy and Taylor 1985)"
-# description: "Maxwell-Stefan film fluxes by four routes on the one printed benzene-toluene-ethylbenzene section, and a column of rate-based sections read as a quadrature."
+# description: "Distillation of benzene, toluene and ethylbenzene in a wetted-wall column at total reflux: with the arithmetic mean diffusivity for all pairs, instead of one diffusivity per pair, the computed benzene fraction at the top of a 0.6 m segment is 0.0017 lower, where the segment raises it by 0.049."
 # categories: [sec:F, struct:S7, struct:S9, tier:T1, data:tier6]
 # date: 2026-12-21
 # ---
@@ -26,29 +26,17 @@
 #
 # **Catalog ID:** `F3.6` · **Structures:** `S7`, `S9` · **Tier:** T1
 #
-# Krishnamurthy and Taylor (1985) replaced the efficiency-modified equilibrium stage by a
-# nonequilibrium stage: each stage (or each section of a packed or wetted-wall column) carries
-# its own Maxwell-Stefan mass-transfer rates. They tested the model on wetted-wall and tray
-# columns, plotted the composition profiles and tabulated discrepancies in Table 2; the per-run
-# inputs needed to rerun their columns are not printed. Taylor and Krishna (1993), Example 8.8.1,
-# print the inputs for recomputing the film fluxes and the resulting fluxes at one location in
-# the Dribika and Sandall benzene-toluene-ethylbenzene wetted-wall column. This
-# page rebuilds the model on that one printed film and on a column segment built from it
-# (CHOSEN, listed below); it does not rerun Krishnamurthy and Taylor's comparison with experiment.
-#
-# **The printed section gives the same fluxes by four routes (the Krishna-Standart exact
-# solution, the linearized theory, the book's eigenvalue route and a pymrm finite-volume film),
-# well inside the "four significant figures" Krishnamurthy and Taylor quote. The component
-# coefficients at the printed point are unequal, and the first constructed section has unequal
-# point efficiencies (R3 prints the spreads); yet on the
-# column segment built from it, the equal-diffusivity model stays, over that segment, within
-# half of the average discrepancy between prediction and measurement that Krishnamurthy and Taylor
-# report for this system at the top sampling point (a scale, not a like-for-like test: theirs is
-# model against experiment over the whole column, this is model against model). Starting both
-# models at the column bottom increases the maximum gap over the segment ending at 90 cm; for the
-# R4 and R9 compositions it exceeds that scale. On the constructed segment the section rules act
-# as quadratures of its continuous model: both phases at the section mean gives second-order
-# convergence, the reading that uses the averaging of Part II's figures first-order convergence.** The numbers are in the Results.
+# Krishnamurthy and Taylor (1985) computed how benzene, toluene and ethylbenzene separate in a
+# distillation column, and found that one average diffusivity for all pairs of substances gives
+# essentially the same result as a separate diffusivity for each pair; this page puts a number on
+# that finding. **For these three similar molecules, whose pair diffusivities differ by at most
+# 22 %, taking the arithmetic mean for all pairs lowers the computed benzene fraction at the top of
+# a 0.6 m piece of the column at total reflux (no product drawn) by 0.0017, while the piece raises
+# that fraction by 0.049.** The piece is the page's own construction: it starts from one point of a
+# wetted-wall column printed by Taylor and Krishna (1993) and keeps the properties constant. The
+# result does not carry over to every mixture: in the same paper one average diffusivity does
+# clearly worse for acetone, methanol and water, and the authors warn that profiles at total reflux
+# are not the best way to test this.
 
 # %%
 # Bootstrap: the pymrm this page was checked with, and the gallery files it was
@@ -105,12 +93,14 @@ def show(text):
 # others, so one efficiency for all components is an assumption. Krishnamurthy and Taylor's
 # nonequilibrium stage model (Part I, AIChE J 31, 449-456) drops the efficiency: each stage has
 # vapour and liquid balances, Maxwell-Stefan film rates and an interface at equilibrium, all
-# solved together. Part II (AIChE J 31, 456-465) compares it with experiments in nine systems,
+# solved together. Part II (AIChE J 31, 456-465) compares it with experiments in eight systems
+# (nine rows in Table 2),
 # among them Dribika and Sandall's (1979) distillation of benzene (1), toluene (2) and
 # ethylbenzene (3) at total reflux in a 1 m wetted-wall column, simulated as ten sections
-# (p. 458). Part II prints the comparison as figures and as average discrepancies (Table 2), not
-# the measured profiles, the operating data per run, the diffusivities or the UNIQUAC
-# parameters.
+# (p. 458), where it reports "excellent agreement between measurement and prediction" (p. 460).
+# Part II plots the samples of all ten runs (Fig. 2) and the profiles of three of them (Fig. 3) and
+# tabulates average and maximum discrepancies (Table 2); it prints no table of the profiles, no
+# vapour flow per run, no diffusivities and no UNIQUAC parameters.
 #
 # The book prints a film calculation at one sample point. Taylor and Krishna (1993) Example 8.8.1 give the bulk
 # and interface vapour compositions at 300 mm, the vapour properties, the binary diffusivities,
@@ -180,14 +170,15 @@ def show(text):
 # that the half unit of each printed digit can be taken. The 14 inputs of Example 8.8.1 and the
 # three correlation constants form the parameter dictionary `p`.
 #
-# CHOSEN by the page (none of these is a source statement):
+# CHOSEN by the page, except where a source is named:
 #
 # - the segment from the printed point (300 mm) to the 90 cm station, 0.6 m, starting at the
 #   printed bulk composition;
 # - constant relative volatilities from the printed bubble point, $\alpha_{i3} =
-#   (y_{\delta,i}/y_{0,i})/(y_{\delta,3}/y_{0,3})$, zero liquid-phase resistance (TK p. 219: "a simple
-#   bubble point computation on yb gives the vapor composition at the interface"), and $x = y$ at
-#   a cross-section (total reflux);
+#   (y_{\delta,i}/y_{0,i})/(y_{\delta,3}/y_{0,3})$, held along the segment;
+# - no liquid-phase resistance (TK p. 219 takes the liquid film as well mixed; Part II p. 458 reports
+#   that the experimenters found it "quite negligible"), and $x = y$ at a cross-section, which TK
+#   p. 219 states for total reflux;
 # - binary coefficients evaluated once from the printed properties and held along the segment;
 # - $N_t = 0$ along the constructed segment, extending the assumption of Example 8.8.1;
 # - constant molar vapour flow $V = G\,(\pi d^2/4)\,c_t/\rho_t$, interfacial area $\pi d h$ per
@@ -227,8 +218,8 @@ print("Gilliland-Sherwood:", p["gs_a"], p["gs_re"], p["gs_sc"])
 #   the constructed column and give the R4 and R9 starting compositions of the equal-diffusivity
 #   scan; no other result rests on them.
 #   Part II (p. 458) says the samples were of the liquid phase and the figure's axis says only
-#   'Mole fraction'; the page sets them beside its vapour profile because it takes x = y at a
-#   cross-section (total reflux, CHOSEN).
+#   'Mole fraction'; the page sets them beside its vapour profile because at total reflux the
+#   liquid at a point has the composition of the vapour there (TK p. 219).
 # - `check_values.csv`: values from an independent script (numpy and scipy, no pymrm, no page
 #   code), asserted below before any result.
 #
@@ -322,7 +313,7 @@ show(f"With the book's diameter, {claims['c1_n_within_corners']} of {n_out} prin
      f"{', '.join(out20)}). The book's diameter is the baseline.")
 
 # %% [markdown]
-# ### R2. The section's fluxes by four routes, and the singular rate-factor matrix
+# ### R2. The fluxes at the printed point by four routes, and the singular rate-factor matrix
 #
 # Part II states that the methods of its categories 2 and 3 "yield results that are identical to
 # four significant figures" (p. 459). The page compares the Krishna-Standart exact solution (KS),
@@ -330,7 +321,10 @@ show(f"With the book's diameter, {claims['c1_n_within_corners']} of {n_out} prin
 # relative gap of 5e-5 as the reading of four figures (CHOSEN), and checks KS against solve_bvp on
 # the raw Maxwell-Stefan film and against the pymrm finite-volume film. The explicit methods of
 # Part II's category 3 (Krishna 1979; Taylor and Smith 1982, cited, not consulted) are not computed
-# here: the statement is tested for the two methods of category 2 and the book's route.
+# here: the statement is tested for the two methods of category 2 and the book's route. The
+# agreement is expected: Taylor and Krishna write that in their experience the approaches of Toor, Stewart and Prober and
+# of Krishna and Standart "almost always give virtually identical results" (p. 215), adding that Young and Stewart (1986) might disagree, and set the
+# linearized and the exact route on this very example as Exercises 8.45 and 8.46 (p. 493).
 
 # %%
 gap_routes = S.relgap_routes(N_KS, N_LIN, N_TSP, N_KS)
@@ -494,8 +488,10 @@ show(f"For reading B, the pymrm and scipy march top compositions agree within 1e
      f"{LM['L']['change10to20']:.1e} (L), against 0.1 x {TOP_AVG} = {0.1 * TOP_AVG:.1e}: on this "
      f"segment the A and B changes meet this CHOSEN threshold, with margins "
      f"{0.1 * TOP_AVG - LM['A']['change10to20']:.1e} and "
-     f"{0.1 * TOP_AVG - LM['B']['change10to20']:.1e}. Part II, p. 461, says \"ten sections seemed "
-     f"to be enough\", based on prediction accuracy. With the 0.0220 m diameter the B change is "
+     f"{0.1 * TOP_AVG - LM['B']['change10to20']:.1e}. Part II (p. 461) made the same change, from ten to "
+     f"20 sections in its 1 m column, and found \"no real improvement (or worsening) in the accuracy "
+     f"of the prediction\"; its measure was the agreement with the data, the measure here is the "
+     f"shift of the top composition. With the 0.0220 m diameter the B change is "
      f"{claims['c9_change_B_d0220']:.2e} against {LM['B']['change10to20']:.2e}. B being first order, "
      f"its ten-per-metre top lies {ERR_B:.1e} from the continuous column, {ERR_B / TOP_AVG:.2f} of "
      f"the Table 2 average.")
@@ -508,8 +504,8 @@ show(f"For reading B, the pymrm and scipy march top compositions agree within 1e
 # fractions that were well below the observed values." For benzene at the top of this
 # segment, reading L is lowest and reading A (the linear liquid average) is highest, above B. The page's column
 # differs from Krishnamurthy and Taylor's in its inputs: theirs had energy balances and UNIQUAC
-# K values that the papers do not print, this one constant volatilities and $N_t = 0$. The page
-# computes no cause for the difference and says nothing about Part II's statement.
+# K values that the papers do not print, this one constant volatilities and $N_t = 0$. For the
+# linear liquid average this is the opposite direction from Part II's statement; cause not established.
 
 # %%
 show(f"At ten sections per metre the benzene top under A lies {claims['c7_A_minus_B']:.1e} above B, "
@@ -524,7 +520,16 @@ show(f"At ten sections per metre the benzene top under A lies {claims['c7_A_minu
 # p. 459); the gap here is model against model on the CHOSEN segment, so the average serves as a
 # scale only. Part II (p. 463) says of this system that "interaction effects are of no
 # significance at all in the benzene-toluene-ethylbenzene and benzene-toluene-m-xylene systems;
-# all three of the models referred to above yield essentially the same results". On its own
+# all three of the models referred to above yield essentially the same results", and Taylor and
+# Krishna (p. 219) that interactions are limited here "due to the similar nature of all three
+# components". Part II gives the condition just before: interaction effects "are more important in
+# systems in which the binary pair diffusivities differ widely". It finds the largest effect for
+# acetone, methanol and water and for methanol, isopropanol and water: in run 1 of the first, on a
+# tray column, the top acetone fraction is 0.5215 with the single diffusivity, against 0.4613 with
+# the interactive model and 0.46 measured (p. 464). It also warns there that profiles at total
+# reflux are not "the best way to establish the significance of interaction effects", because the
+# equal-diffusivity model "may occasionally severely underpredict" the number of stages a separation
+# needs. On its own
 # segment, the page quantifies the equal-diffusivity gap from Maxwell-Stefan along the segment and
 # the linearized gap at the top. The verdict is also scanned over the starting compositions
 # of runs R4 and R9 (read at 30 cm, the properties held at the printed point), over the three
@@ -543,6 +548,9 @@ THR11 = 0.5 * TOP_AVG
 claims.bound("c11_eqD", G11["maxabs"], max=THR11, basis="chosen",
              note="largest |y_eqD - y_KS| over z and components; 0.5 x Part II Table 2 BTE top average")
 claims.value("c11_ratio_to_top_avg", G11["maxabs"] / TOP_AVG, rtol=1e-6)
+claims.value("c11_benzene_gap", G11["y1_top"], rtol=1e-6, note="benzene at the top, equal-D minus Maxwell-Stefan")
+claims.value("c11_benzene_rise", YTOP[0] - yb[0], rtol=1e-6, note="benzene, top minus start of the 0.6 m segment")
+claims.value("c11_pair_spread", S.pair_spread(p), rtol=1e-6, note="largest over smallest pair diffusivity, minus 1")
 SCAN = {}
 for name, kw in (("geometric", {"mean": "geometric"}), ("harmonic", {"mean": "harmonic"}),
                  ("d0220", {"d": D_KT}),
@@ -560,6 +568,15 @@ for tag, z0 in Z0_SCAN.items():
         claims.value(f"c11_eqD_{run}_from{tag}", G0[(run, tag)], rtol=1e-6,
                      note=f"C11 with both models started at z = {z0} m; reported, not bound")
 assert G0[("R1", "0")] < THR11 and min(G0[("R4", "0")], G0[("R9", "0")]) > THR11, G0
+# The same from the column bottom with another single diffusivity, above the arithmetic mean (CHOSEN).
+D_ALT = 2.15e-6
+G_ALT = {}
+for run in ("R1", "R4", "R9"):
+    ys = None if run == "R1" else S.run_start(READS, run)
+    G_ALT[run] = S.eqd_gap(p, D_ALT, ystart=ys, z0=0.0)["maxabs"]
+    claims.value(f"c11_eqD_{run}_from0_D215", G_ALT[run], rtol=1e-6,
+                 note="both models started at z = 0, single diffusivity 2.15e-6 m2/s; reported, not bound")
+assert max(G_ALT.values()) < THR11, G_ALT
 RATE = (G0[("R1", "0")] - G11["maxabs"]) / (M.Z0 - Z0_SCAN["0"])
 
 
@@ -607,7 +624,13 @@ show(f"KS and the linearized theory agree at the top within 5e-5 (here {C10:.1e}
      f"is {G0[('R1', '015')]:.2e}, {G0[('R4', '015')]:.2e} and {G0[('R9', '015')]:.2e}. The verdict "
      f"therefore holds on the {M.ZT - M.Z0:.1f} m segment. For both models started at the column bottom "
      f"with the endpoint at {100 * M.ZT:.0f} cm (CHOSEN), R1 stays within the threshold and R4 and R9 "
-     f"exceed it.")
+     f"exceed it. That verdict belongs to the arithmetic mean, {S.dbar(p):.4g} m2/s: with {D_ALT:.4g} m2/s "
+     f"the three gaps are {G_ALT['R1']:.4f}, {G_ALT['R4']:.4f} and {G_ALT['R9']:.4f}, all within the "
+     f"threshold, and Part II does not say which average it used.")
+show(f"For benzene at the top of the {M.ZT - M.Z0:.1f} m segment, the single diffusivity gives "
+     f"{claims['c11_benzene_gap']:+.4f} relative to Maxwell-Stefan, on a rise of "
+     f"{claims['c11_benzene_rise']:.4f} over the segment; the largest pair diffusivity is "
+     f"{100 * claims['c11_pair_spread']:.1f} % above the smallest.")
 
 # %% [markdown]
 # ### R5. Part II Fig. 3, run R1 (DIGITISED)
@@ -637,6 +660,12 @@ for r in ("A", "L"):
     G_RD[r] = S.fig3_gaps(LAD[r][0], yb, READS, "predicted")
     claims.bound(f"c12_pred_{r}", float(np.max(np.abs(G_RD[r]))), max=U_DIFF, basis="chosen",
                  note=f"reading {r}, the same rule")
+EQ_B6 = col_eq.sections_pymrm(6, "B")[0][-1]
+G_EQ = S.fig3_gaps(EQ_B6, yb, READS, "predicted")
+claims.bound("c12_pred_B_eqD", float(np.max(np.abs(G_EQ))), max=U_DIFF, basis="chosen",
+             note="reading B with the single diffusivity, the same rule")
+DIST_TOL = abs(p["y20"] - READS[("R1", "toluene", "measured", 30)][0])
+claims.value("c12_dist_R1_toluene", DIST_TOL, rtol=1e-6, note="|printed y20 - Fig. 3 read at 30 cm|, R1")
 B20_TOP = S.section_ladder(p20, "B", ns=(6,))[0][0]
 claims.bound("c12_pred_B_d0220", float(np.max(np.abs(S.fig3_gaps(B20_TOP, yb, READS, "predicted")))),
              max=U_DIFF, basis="chosen", note="reading B at d = 0.0220 m")
@@ -654,11 +683,14 @@ print(f"reading B: model minus measured {G_MEAS[0]:+.4f}, {G_MEAS[1]:+.4f}; "
       f"KT predicted minus measured {KT_PM[0]:+.4f}, {KT_PM[1]:+.4f}; read error of a difference {U_DIFF:.4f}")
 show(f"The printed benzene fraction lies {DIST['R1']:.4f} from the R1 read at 30 cm, against "
      f"{DIST['R4']:.4f} (R4) and {DIST['R9']:.4f} (R9): of these three reads, R4 is the "
-     f"next closest, at {DIST['R4'] / DIST['R1']:.0f} times R1's distance. Under reading B with ten sections per metre the "
+     f"next closest, at {DIST['R4'] / DIST['R1']:.0f} times R1's distance. The choice rests on benzene in three of the ten runs: the printed "
+     f"toluene fraction lies {DIST_TOL:.4f} from the R1 read (read error "
+     f"{READS[('R1', 'toluene', 'measured', 30)][1]:.4f}), and seven runs are not in Fig. 3. Under reading B with ten sections per metre the "
      f"model's 30-90 cm increments differ from Krishnamurthy and Taylor's predicted ones by "
      f"{G_PRED[0]:+.4f} (benzene) and {G_PRED[1]:+.4f} (toluene), {claims['c12_n_within_pred']} of 2 "
      f"within the read error {U_DIFF:.4f}; readings A ({G_RD['A'][0]:+.4f}, {G_RD['A'][1]:+.4f}) "
-     f"and L ({G_RD['L'][0]:+.4f}, {G_RD['L'][1]:+.4f}) also meet this read-error test. Against the digitised measured increments the model differs by "
+     f"and L ({G_RD['L'][0]:+.4f}, {G_RD['L'][1]:+.4f}) also meet this read-error test. So does the equal-diffusivity column under reading B "
+     f"({G_EQ[0]:+.4f}, {G_EQ[1]:+.4f}): under this reading the R1 increments of Fig. 3 cannot tell the two models apart. Against the digitised measured increments the model differs by "
      f"{G_MEAS[0]:+.4f} and {G_MEAS[1]:+.4f}, and Krishnamurthy and Taylor's own predicted curve "
      f"by {KT_PM[0]:+.4f} and {KT_PM[1]:+.4f}: {claims['c12_n_outside_meas']} of {OUT_MEAS.size} lie "
      f"outside the read error (the model by "
@@ -803,6 +835,9 @@ brk(R["swapks"], "c10_noxi_vs_lin", S.ks_vs_lin_top(p, ks_kw={"xi_on": False}, K
 brk(R["swapks"], "c11_flip_dbar", flip_dbar(K_ks=Ksw))
 g23 = S.eqd_gap(p, "D23")["maxabs"]
 brk(R["d23"], "c11_eqD", g23)
+brk(R["d23"], "c11_benzene_gap", S.eqd_gap(p, "D23")["y1_top"])
+brk(R["d23"], "c11_pair_spread", S.pair_spread(p, (p["D23"],) * 3))
+brk(R["eqks"], "c11_benzene_rise", col_eq.ode()(M.ZT)[0] - yb[0])
 brk(R["d23"], "c11_ratio_to_top_avg", g23 / TOP_AVG)
 brk(R["d23"], "c11_eqD_geometric", g23)
 brk(R["d23"], "c11_eqD_harmonic", g23)
@@ -811,7 +846,10 @@ for run in ("R4", "R9"):
     brk(R["d23"], f"c11_eqD_{run}", S.eqd_gap(p, "D23", ystart=S.run_start(READS, run))["maxabs"])
 for (run, tag), z0 in ((k, Z0_SCAN[k[1]]) for k in G0):
     ys = None if run == "R1" else S.run_start(READS, run)
-    brk(R["d23"], f"c11_eqD_{run}_from{tag}", S.eqd_gap(p, "D23", ystart=ys, z0=z0)["maxabs"])
+    g_d23 = S.eqd_gap(p, "D23", ystart=ys, z0=z0)["maxabs"]
+    brk(R["d23"], f"c11_eqD_{run}_from{tag}", g_d23)
+    if tag == "0":
+        brk(R["d23"], f"c11_eqD_{run}_from0_D215", g_d23)
 # R5
 top_pi = S.section_ladder(p, "B", ns=(6,), perim_factor=1 / np.pi)[0][0]
 gpi = S.fig3_gaps(top_pi, yb, READS, "predicted")
@@ -825,10 +863,13 @@ for r in ("A", "L"):
     brk(R["pisec"], f"c12_pred_{r}", float(np.max(np.abs(S.fig3_gaps(tr, yb, READS, "predicted")))))
 tr = S.section_ladder(p20, "B", ns=(6,), perim_factor=1 / np.pi)[0][0]
 brk(R["pisec"], "c12_pred_B_d0220", float(np.max(np.abs(S.fig3_gaps(tr, yb, READS, "predicted")))))
+tr = S.section_ladder(p, "B", ns=(6,), perim_factor=1 / np.pi, K=S.k_equal(p))[0][0]
+brk(R["pisec"], "c12_pred_B_eqD", float(np.max(np.abs(S.fig3_gaps(tr, yb, READS, "predicted")))))
 rs = S.fig3_reads(fig3_table, swap_components=True)
 ds = S.run_distances(rs, p["y10"])
 for run in ("R1", "R4", "R9"):
     brk(R["figswap"], f"c12_dist_{run}", ds[run])
+brk(R["figswap"], "c12_dist_R1_toluene", abs(p["y20"] - rs[("R1", "toluene", "measured", 30)][0]))
 kps = S.fig3_increments(rs, "predicted") - S.fig3_increments(rs, "measured")
 brk(R["figswap"], "c12_kt_pred_minus_meas_benzene", kps[0])
 brk(R["figswap"], "c12_kt_pred_minus_meas_toluene", kps[1])
@@ -855,7 +896,9 @@ print(f"{sum(c for *_, c in BROKEN)} of {len(BROKEN)} row-claim pairs caught; C1
 # the closed form and of the singular-$[\Phi]$ reading, with its order measured. The column of
 # sections is one `NumJac`/`newton` system over all sections, layout `(n, 2, 3)`; for reading B a
 # sequential scipy march agrees at the top for 6 and 96 sections, so the monolithic solve is a convenience here,
-# not a necessity. What the page itself adds is the reading of Krishnamurthy and Taylor's section
+# not a necessity. What the page itself adds is the size of the
+# equal-diffusivity gap on one segment (that the gap is insignificant for this mixture is Part II's
+# finding), the reading of Krishnamurthy and Taylor's section
 # rules as quadratures with measured orders, a numerical check of the book's singular-$[\Phi]$
 # statement with a second route for $[\Xi]$, and the side-by-side scores of the conflicting
 # printed readings (diameter, averaging rule).
@@ -863,14 +906,28 @@ print(f"{sum(c for *_, c in BROKEN)} of {len(BROKEN)} row-claim pairs caught; C1
 # %% [markdown]
 # ## Reuse
 #
-# - Another ternary vapour film: change the 14 inputs in `printed-numbers.csv` (or the dictionary
-#   `p`); `M.flux_ks` assumes $N_t = 0$. A nonzero-total-flux
-#   formulation requires the $N_t \bar y$ term and a closure for $N_t$.
-# - Another column: `M.Column` takes the binary coefficients, the volatilities and the start;
+# - Another ternary vapour film with $N_t = 0$: in a new cell below the last one, copy the
+#   dictionary, `q = dict(p, D12=..., ...)`, with your values for its 14 inputs, and call
+#   `S.point_fluxes(q)`; it returns the exact, the linearized and the book's fluxes (the last needs
+#   pair diffusivities that are not all equal) and the iteration count. Leave `printed-numbers.csv` as it is: the check table compares with its
+#   values and stops the notebook. For a film of known thickness $\ell$ pass $c_t D_{ik}/\ell$ as `K`
+#   to `M.flux_ks`, with `np.inf` on the diagonal. A nonzero total flux requires the $N_t \bar y$ term
+#   and a closure for $N_t$.
+# - One diffusivity or three for your mixture: `S.eqd_gap(q)["maxabs"]` is the largest gap for the
+#   arithmetic mean on the 0.6 m segment at total reflux, with volatilities from the bulk and interface
+#   compositions in `q`. It depends on the height: for another one compare `M.Column(q, zt=...)` with
+#   `M.Column(q, K=S.k_equal(q), zt=...)`. For a design a small gap is not enough: Part II (p. 464)
+#   prefers a comparison of product compositions or of numbers of stages.
+# - If a call stops with "fixed point did not converge", the default tolerance of 2e-15 is usually below
+#   round-off: pass `ks_kw={"tol": 1e-12}` to `M.Column` or `S.point_fluxes`, or `tol=1e-12` to `M.flux_ks`.
+# - Another column at total reflux: `M.Column(q, K=..., alpha=..., ystart=..., z0=..., zt=...)` takes the
+#   binary coefficients, the volatilities, the start and the heights of bottom and top; flow and
+#   perimeter follow from `G`, `d`, `rho` and `ct`. `sections_pymrm(n, "A")` and `ode()` both run to
+#   `zt`. A column that draws a product needs an operating line in place of $x = y$;
 #   with a liquid-phase resistance or non-constant volatility, the interface becomes unknowns and
 #   joins the per-section block (rows of Part I Eq. 4 and the equilibrium relations).
 # - Section rules: reading A is the midpoint rule; use it when the sections are a discretisation
-#   of a continuous contactor. On the constructed column, B and L give first-order convergence at the top.
+#   of a continuous contactor, not for a tray. On the constructed column, B and L give first-order convergence at the top.
 # - Related pages: `A4.8` (Stefan tube film, $N_3 = 0$), `A4.9` (Duncan and Toor, ternary
 #   diffusion in a two-bulb cell), `A4.2`, `F3.5`.
 
@@ -878,6 +935,10 @@ print(f"{sum(c for *_, c in BROKEN)} of {len(BROKEN)} row-claim pairs caught; C1
 TIMES["total"] = time.perf_counter() - T_START    # kept for the build log, not printed (kernel-dependent)
 
 # %%
+# The numbers of the opening, checked against their claims.
+claims.says("22 %", "c11_pair_spread")
+claims.says("0.0017", "c11_eqD")
+claims.says("0.049", "c11_benzene_rise")
 # Claims: prints every registered number, writes agreement.json for CI, and
 # raises when a claim fails its own check or has no break row.
 claims.report();   # the semicolon keeps the notebook from echoing the payload

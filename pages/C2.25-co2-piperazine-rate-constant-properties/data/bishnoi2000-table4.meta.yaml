@@ -1,0 +1,34 @@
+dataset_id: bishnoi2000-table4
+title: "CO2 absorption rates into aqueous piperazine at low loading, Bishnoi and Rochelle (2000), Table 4"
+status: complete
+source:
+  authors: ["Bishnoi, S.", "Rochelle, G. T."]
+  year: 2000
+  title: "Absorption of carbon dioxide into aqueous piperazine: reaction kinetics, mass transfer and solubility"
+  container: "Chemical Engineering Science 55, 5531-5543, Table 4 (p. 5540)"
+  doi: "10.1016/S0009-2509(00)00182-2"
+  access: "Institutional subscription (lawful access; journal page = PDF page + 5530). No PDF and no page image is stored in this repository."
+  licence: "all rights reserved (facts transcribed; tables not reproduced as images)"
+acquisition:
+  method: table
+  figure: "Table 4, journal page 5540"
+  resolution: "as printed; every digit of the table is kept"
+  operator: "Claude Opus 5.6 (assisted), typed from 300 dpi page images; compared by script with the plan agent's independent transcription: 23 runs, no difference"
+  date: 2026-12-24
+  estimated_error: "none in the transcription; the paper says that its gas-film correlation matches measurements within 10% (p. 5534)"
+conditions: >
+  Wetted-wall column, 0.2 and 0.6 kmol/m3 piperazine, 23 to 62 C, 45 to 60 psig, 5.2 to 5.5 standard litres per minute.
+notes: >
+  The column group is added here: A = 0.2 kmol/m3; B, C and D = 0.6 kmol/m3 near 23, 41 and 61 C, the four series of Fig. 12. Table 7 of the paper (p. 5541) has four more measured fluxes at loadings of 0.29 to 0.67; they are not used on the page and not stored here.
+columns:
+  - {name: group, unit: "-", description: "series, added here"}
+  - {name: PZ_kmol_m3, unit: "kmol/m3", description: "total piperazine"}
+  - {name: T_C, unit: "C", description: "temperature"}
+  - {name: P_out_Pa, unit: "Pa", description: "CO2 pressure in the outlet gas"}
+  - {name: flux_1e7_kmol_m2_s, unit: "1e-7 kmol/(m2 s)", description: "absorption flux"}
+  - {name: kg_1e9_kmol_m2_Pa_s, unit: "1e-9 kmol/(m2 Pa s)", description: "gas-film mass transfer coefficient"}
+  - {name: kl_1e5_m_s, unit: "1e-5 m/s", description: "liquid-film mass transfer coefficient"}
+  - {name: P_interface_Pa, unit: "Pa", description: "CO2 pressure at the interface"}
+  - {name: loading, unit: "mol/mol", description: "CO2 loading of the solution"}
+redistribution_basis: >
+  Numerical values are facts, not protected by copyright (Feist, 1991); the table is not reproduced as an image.

@@ -750,8 +750,8 @@ print(f"\nrun time (here {time.time() - T_START:.0f} s; " + ", ".join(f"{k} {v:.
 
 # %%
 say("**Within printed rounding, <<n1:d>> of 6 Table 1 averages agree, the crossover from eqs 14-15 agrees with eq 16 "
-    "and Fig. 3's locus, and the area-equivalent diameter agrees with 0.374 m. Table 2 is their only printed comparison "
-    "of the elutriation correlation with data. The row printed 65.5 µm needs a secant slope at least <<k4:.2f>> times the "
+    "and Fig. 3's locus, and the area-equivalent diameter agrees with 0.374 m. Table 2 is their only printed point-by-point "
+    "comparison of the elutriation correlation with data. The row printed 65.5 µm needs a secant slope at least <<k4:.2f>> times the "
     "branchwise cap (read as 45.5 µm it is within <<f455:.2f>> % of both printed entries, and the computed <<wl:.1f>> % "
     "fit window runs from about <<wlo:.1f>> to <<whi:.1f>> µm under the chosen closure). The 30 µm value at 1.22 m/s "
     "(14.0) exceeds the fixed-diameter bound using the paper's gas-property and particle-density limits (<<sup:.2f>>). "

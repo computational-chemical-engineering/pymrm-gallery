@@ -1,0 +1,29 @@
+dataset_id: bishnoi2000-table5
+title: "Second-order rate constants from the pseudo-first-order treatment, Bishnoi and Rochelle (2000), Table 5"
+status: complete
+source:
+  authors: ["Bishnoi, S.", "Rochelle, G. T."]
+  year: 2000
+  title: "Absorption of carbon dioxide into aqueous piperazine: reaction kinetics, mass transfer and solubility"
+  container: "Chemical Engineering Science 55, 5531-5543, Table 5 (p. 5540)"
+  doi: "10.1016/S0009-2509(00)00182-2"
+  access: "Institutional subscription (lawful access; journal page = PDF page + 5530). No PDF and no page image is stored in this repository."
+  licence: "all rights reserved (facts transcribed; tables not reproduced as images)"
+acquisition:
+  method: table
+  figure: "Table 5, journal page 5540"
+  resolution: "as printed; every digit of the table is kept"
+  operator: "Claude Opus 5.6 (assisted), typed from 300 dpi page images; compared by script with the plan agent's independent transcription: 4 rows, no difference"
+  date: 2026-12-24
+  estimated_error: "none in the transcription"
+conditions: >
+  Low loading, one constant per series of Table 4.
+notes: >
+  The head of the printed table gives the power of ten as 1e-5; the constant of 53,700 m3/(kmol s) in the abstract and in Eq. 23 needs 1e-4, which is used here. The temperatures of the first two rows are as printed; the runs of Table 4 average 24.2 C at 0.2 kmol/m3 and 23.2 C at 0.6 kmol/m3.
+columns:
+  - {name: group, unit: "-", description: "series as in bishnoi2000-table4.csv, added here"}
+  - {name: T_C, unit: "C", description: "temperature"}
+  - {name: PZ_kmol_m3, unit: "kmol/m3", description: "piperazine concentration"}
+  - {name: k2_1e4_m3_kmol_s, unit: "1e4 m3/(kmol s)", description: "second-order rate constant"}
+redistribution_basis: >
+  Numerical values are facts, not protected by copyright (Feist, 1991); the table is not reproduced as an image.

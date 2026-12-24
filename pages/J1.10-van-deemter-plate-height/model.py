@@ -10,7 +10,8 @@ exchanging with it at the rate ``alpha (c_I - K c_II)`` per unit volume,
 
 with a Danckwerts inlet ``u c_I - D dc_I/dz = u c_in(t)`` at ``z = 0`` and a
 zero gradient at ``z = L``. The plate height is read from the first two time
-moments at two interior stations, so every entrance and exit effect cancels.
+moments at two interior stations, which cancels the inlet condition and the pulse
+shape; the outlet must be far downstream of the second station.
 
 Contents
 --------
@@ -255,8 +256,9 @@ def cumulants(ts, y):
 def plate_height(Kc, zs):
     """Plate height from two stations: ``dz (k2(z2) - k2(z1)) / (m1(z2) - m1(z1))^2``.
 
-    Differences of the cumulants of a linear system cancel every entrance and
-    exit effect and the shape of the injected pulse.
+    Differences of the cumulants of a linear system cancel the inlet
+    condition and the shape of the injected pulse; the outlet must be far
+    downstream of the second station (at least about ``10 D/u``).
     """
     dz = zs[1] - zs[0]
     return dz * (Kc[1][2] - Kc[0][2]) / (Kc[1][1] - Kc[0][1]) ** 2

@@ -17,7 +17,7 @@
 # %% [markdown]
 # ---
 # title: "MSMR open-circuit potential (Verbrugge et al. 2017): what one diffusion coefficient looks like in a potential-step experiment"
-# description: "The open-circuit potential of an insertion electrode as a sum of galleries, rebuilt from the paper's parameter table, and potential steps on a sphere of Table I graphite with one constant lithium-vacancy coefficient: what an experimenter reads, and what returns the constant."
+# description: "The open-circuit potential of an insertion electrode as a sum of galleries, rebuilt from the paper's parameter table, and simulated potential steps on a sphere of Table I graphite: with one constant lithium-vacancy coefficient the diffusivity that is read still changes with the potential and the direction of the step, and dividing by a weighted mean of the thermodynamic factor returns the constant within 5 %, if the surface is at equilibrium and the equilibrium curve is known exactly."
 # categories: [sec:J, struct:S4, tier:T3, data:tier2]
 # date: 2026-12-23
 # ---
@@ -26,21 +26,24 @@
 #
 # **Catalog ID:** `J3.48` · **Structures:** `S4` · **Tier:** T3
 #
-# **Suppose lithium and vacancies in graphite exchange places with one constant diffusion coefficient $D_0$, driven by the gradient of the
-# chemical potential. With the open-circuit potential that Verbrugge and co-workers fitted to graphite, the diffusivity in Fick's law then
-# still varies by a factor of 71 between 0.05 and 0.25 V at room temperature. A simulated 10 mV potential step on a sphere, read with the
-# constant-diffusivity formula when half of its charge has passed, therefore gives a value that depends on the potential and, by up to a
-# factor of 2.85, on the direction of the step. Dividing the reading by a weighted mean, over the step, of that Fick diffusivity relative
-# to $D_0$ returns $D_0$ within 5 % at each such step computed here, but only with the surface at equilibrium and the occupancy known
-# exactly as a function of potential; an error of 1 mV in potential can already make it 30 %. Neither the variation nor the dependence on
-# direction is by itself evidence for a constant $D_0$, because a slow surface reaction gives both; a corrected value that stays the same
-# over all steps agrees with a constant $D_0$ but does not prove it.**
+# The diffusivity of lithium in graphite, the usual negative electrode of a lithium-ion battery, can be measured by changing the electrode
+# potential in small steps and timing the charge that follows each step. **Even when the diffusion coefficient $D_0$ that multiplies the
+# chemical driving force is constant, such a measurement on graphite reads a value that changes with the potential and with the direction of
+# the step.** In simulated 10 mV steps on a sphere between 0.05 and 0.25 V, with the equilibrium curve (potential against lithium content) that
+# Verbrugge et al. (2017) fitted to graphite and read when half of the charge has passed, the value varies 39- to 57-fold, and a step and its reverse differ by up to a factor
+# of 2.85. Dividing by a mean over the step of the thermodynamic factor, which is Fick's diffusivity over $D_0$ and follows from the curve,
+# returns $D_0$ within 5 % if the mean is weighted towards the end composition of the step, the surface is at equilibrium and the curve is known exactly; an error of 1 mV in
+# potential can already put it more than 30 % off. A slow surface reaction without any diffusion resistance gives the same two effects, so
+# they do not show that $D_0$ is constant.
 #
-# The open-circuit potential is Table I of the paper, $D_0$ is the constant lithium-vacancy coefficient of the flux law of Baker and
-# Verbrugge (2012), who already compared the resulting Fick diffusivity with measured ones of graphite; the finite steps and their
-# correction are this page's. The temperature is
-# 298 K and the stress is zero. The factor 71 is the printed curve rewritten, not a measurement. The weight of the mean is proportional to
-# the distance from the starting composition and was chosen on these simulations; on four staircases the corrected single steps lie
+# The open-circuit potential is Table I of the paper. $D_0$ is the constant lithium-vacancy coefficient of the flux law of Baker and
+# Verbrugge (2012), who concluded that all of the variation of the measured diffusivity of graphite, "over two orders of magnitude", can be accounted for by
+# including chemical potentials, with a coefficient that is approximately constant (p. A1348). A mean of the diffusivity weighted with a
+# power of the distance from the starting composition is given by Crank (1956, The Mathematics of Diffusion, section 11.7, p. 256), with
+# exponents of 2/3 and 0.85 for the initial rates of sorption and desorption. This page applies such a mean to potential steps on this
+# table, for a sphere read at half uptake, with exponent 1. The temperature is
+# 298 K and the stress is zero. The thermodynamic factor varies by a factor of 71 between 0.05 and 0.25 V; this is the printed curve
+# rewritten, not a measurement. The exponent was chosen on these simulations; on four staircases the corrected single steps lie
 # between 0.96 and 1.03 $D_0$. A reading from the long-time slope is not corrected this way. The surface reaction alone, with a rate
 # coefficient that does not depend on composition, gives a raw spread of 124 or more and a largest direction ratio of 2.38 or more on
 # each of the four staircases.
@@ -159,8 +162,8 @@ def say(text, **v):
 #   \left.\frac{\partial u}{\partial r}\right|_{0} = 0, \quad u(1,\tau) = u_{end}, \quad u(r,0) = u_{start}.$$
 #
 # This equation is not new. Baker and Verbrugge (2018, doi 10.1149/2.0771816jes) print it for spheres with a constant coefficient (Eq. 21,
-# p. A3954) and use it for slow voltammetry of a manganese oxide electrode. The MSMR example in the documentation of the battery
-# package PyBaMM (read 2026-12-23) solves it with the potential as the unknown.
+# p. A3954), rewrite it with the potential as the unknown (Eq. 24), and use it for slow voltammetry of a manganese oxide electrode. The MSMR example in the documentation of the battery
+# package PyBaMM (read 2026-12-23) also solves it in that form.
 #
 # **Reading a step.** $q$ is the fraction of the step's charge that has passed. A sphere with a constant diffusivity reaches $q$ at the Fourier number
 # $\theta(q)$ (Crank's series), so the experimenter reads $D_{app}/D_0 = \theta(q)/\tau(q)$. The page corrects one step with
@@ -465,10 +468,20 @@ for tag, a, b, n, lo, hi in B["windows"]:
     print(f"  {a:.4f} to {b:.4f} V  {n:3d} points  {lo:5.2f} to {hi:5.2f}   {_note[tag]}")
 for (v, s, e), lab in zip(B["peaks"], DATA["peaks"].label_mV):
     print(f"  peak near {lab:3d} mV: measured {e:5.1f}, Table I {s:6.2f} at {v:.5f} V, ratio {e / s:.2f}")
-say("The paper calls the comparison quantitative on $U(x)$ (p. E3248), and the page has no quarrel with that. $\\chi$ needs the derivative, which is a harder test. At equal $x$, $\\chi$ is inversely proportional to $-dx/dU$. The measured value is <<a:.2f>> to <<b:.2f>> times "
+say("The paper calls its comparison of $U(x)$ and $dx/dU$ quantitative, in the sense that model and data differ by less than the experiment-to-experiment variation and that the difference is hard to see in the plot of $U(x)$ (p. E3248). $\\chi$ needs the derivative itself, which is a harder test. At equal $x$, $\\chi$ is inversely proportional to $-dx/dU$. The measured value is <<a:.2f>> to <<b:.2f>> times "
     "Table I at the valley near 0.105 V, where $\\chi$ is largest, and <<c:.2f>> to <<d:.2f>> times at the three peaks. Between 0.145 and 0.205 V, where the paper leaves two small measured peaks out of the model (p. E3248), it is <<e:.2f>> to <<f:.2f>> times, and at 0.0675 to 0.075 V <<g:.1f>> to <<h:.1f>> times. "
     "The filter is part of these measured values: in Fig. 4 shorter filters move the valley near 0.105 V to a lower $-dx/dU$. The 5 % of this page is the error of the correction when the surface is at equilibrium and $x(U)$ is known exactly; it does not hold for a measured electrode described by Table I.",
     a=B["dxdU_valley_min"], b=B["dxdU_valley_max"], c=B["peak_ratio_min"], d=B["peak_ratio_max"], e=B["dxdU_shoulder_min"], f=B["dxdU_shoulder_max"], g=B["dxdU_low_min"], h=B["dxdU_low_max"])
+print("10 mV steps between 0.145 and 0.205 V; measured slope DIGITISED, linear between the points")
+print(" from    to, V   change of chi_mean     chi_mean, measured slope over Table I")
+print("                 under +-1 mV, %        as it is    times dx(Table I)/dx(measured)")
+for a_, b_, mv, o_, r_ in B["slope_steps"]:
+    print(f"{a_:6.3f} {b_:7.3f} {100 * mv:13.1f} {o_:19.2f} {r_:15.2f}")
+say("**An error in the slope is not found by a shift of the potential.** On these <<n:d>> steps (both directions) $\\langle\\chi\\rangle_w$ from the measured slope is <<a:.2f>> to <<b:.2f>> times that from Table I, although a shift of 1 mV changes <<m:d>> of them "
+    "by less than 3 %. The charge of the step repairs most of it: because $\\chi\\,dx = x(1-x)\\,|du|$ and $\\int w\\,dx = \\Delta x/2$, "
+    "$\\langle\\chi\\rangle_w = (2/\\Delta x)\\int x(1-x)\\,w\\,|du|$, so between fixed potentials the slope enters mainly through $1/\\Delta x$. Multiplied by $\\Delta x$ of the isotherm over the measured $\\Delta x$, the mean of Table I is "
+    "right to a factor of <<c:.2f>> to <<d:.2f>>. A slope does not give the occupancy itself, which is taken from Table I at 0.175 V; an occupancy that is 0.03 higher or lower makes this <<e:.2f>> to <<f:.2f>>.",
+    n=len(B["slope_steps"]), m=B["slope_shift_below3"], a=B["slope_one_min"], b=B["slope_one_max"], c=B["slope_charge_min"], d=B["slope_charge_max"], e=B["slope_level_min"], f=B["slope_level_max"])
 
 # %% [markdown]
 # ## Validation
@@ -527,6 +540,7 @@ SPEC += [
     ("dxdU_shoulder_min", "bound", dict(max=0.8, basis=CH, note="DIGITISED, 0.145 to 0.205 V, leaves 0.8 to 1.25 at the low side")),
     ("dxdU_shoulder_max", "bound", dict(min=1.25, basis=CH, note="the same at the high side")),
 ] + [(n, "value", V(1e-4)) for n in ("dxdU_valley_min", "dxdU_valley_max", "dxdU_low_min", "dxdU_low_max", "peak_ratio_min", "peak_ratio_max")] + [
+    ("slope_shift_below3", "exact", dict(margin=B["slope_shift_margin"], min_margin=0.001, note="of 12 steps, 0.145 to 0.205 V; margin of the nearest one to 3 %")),
     ("one_gap", "bound", dict(max=1e-4, basis=CH, note="D_app / (omega D0) - 1, one gallery, q 0.5 and 0.9, both directions, extrapolated")),
     ("order_min", "bound", dict(min=1.9, max=2.1, basis=CH, note="self-convergence, q 0.5 and 0.9, three steps on the main plateau")),
     ("order_max", "bound", dict(min=1.9, max=2.1, basis=CH, note="the same, largest")),
@@ -559,7 +573,8 @@ SPEC += [
     "average_q0.9_min", "average_q0.9_max", "component_one_min", "component_one_max", "gallery_one_min",
     "gallery_one_max", "component_raw_span", "gallery_raw_span", "component_mismatch_max", "rival_span_max", "rival_ratio_most", "rival_varies_most",
     "rival_one_varies_least", "rival_one_varies_most", "rivalk_span_min", "rivalk_span_max", "rivalk_ratio_least", "rivalk_ratio_most", "rivalk_varies_least",
-    "rivalk_varies_most", "shift_one_min", "shift_one_max", "shift_charge_min", "shift_charge_max")]
+    "rivalk_varies_most", "shift_one_min", "shift_one_max", "shift_charge_min", "shift_charge_max",
+    "slope_one_min", "slope_one_max", "slope_charge_min", "slope_charge_max", "slope_level_min", "slope_level_max")]
 SPEC += [(f"best_e_q{q}", "value", dict(rtol=1e-3, note="weak: its break row fails it only because every exponent is equal there"))
          for q in M.QS]
 for name, kind, opt in SPEC:
@@ -569,7 +584,9 @@ for name, kind, opt in SPEC:
         getattr(claims, kind)(name, float(B[name]), **opt)
 for lit, name in (("71", "chi_span"), ("2.85", "ratio_most"), ("0.96", "one_min"), ("1.03", "one_max"), ("124", "rival_span_min"),
                   ("2.38", "rival_ratio_least"), ("0.70", "shift_one_min"), ("1.33", "shift_one_max"), ("0.81", "shift_charge_min"),
-                  ("1.29", "shift_charge_max")):   # the opening paragraphs and Reuse
+                  ("1.29", "shift_charge_max"), ("39", "raw_span_min"), ("57", "raw_span_max"), ("0.67", "slope_one_min"), ("1.29", "slope_one_max"),
+                  ("11", "slope_shift_below3"), ("0.93", "slope_charge_min"), ("1.07", "slope_charge_max"),
+                  ("0.77", "slope_level_min"), ("1.23", "slope_level_max")):   # the opening paragraphs and Reuse
     claims.says(lit, name)
 assert B["one_inside"] == B["n_readings"], "'at every step' in the opening paragraph"
 
@@ -591,7 +608,7 @@ ROWS = [  # (label, configuration, studies rerun, claims recorded or None for al
     ("omega_3 of the spinel ten times too large", M.with_entry(C0, "lmo3", 2, 2, 10.0), ("isotherm", "printed"), None),
     ("omega_1 of NMC 1.09671, omega_1 of LFP 10 % high", _nx, ("isotherm", "printed", "figures"), None),
     ("omega_1 of LFP ten times too small", M.with_entry(C0, "lfp", 0, 2, 0.1), ("isotherm", "printed", "figures"), None),
-    ("drawn model line of Fig. 3 taken for the measured curve", replace(C0, fig3_curve="drawn_model_mdxdU_per_V"), ("figures",), None),
+    ("drawn model line of Fig. 3 taken for the measured curve", replace(C0, fig3_curve="drawn_model_mdxdU_per_V"), ("figures", "slope"), None),
     ("310 K instead of 298 K in the closed forms", replace(C0, T=310.0), ("isotherm", "printed", "figures"), None),
     ("cylinder divergence (nu = 1)", replace(C0, nu=1), ("ladder",), None),
     ("backward Euler", replace(C0, euler=True), ("ladder",), None),
@@ -605,7 +622,7 @@ ROWS = [  # (label, configuration, studies rerun, claims recorded or None for al
     ("solver on the component law, correction on Eq. 29 (offset 0)", replace(C0, solver_law="component", offsets=(0.0,)), ("stairs", "uptakes"), AV),
     ("surface reaction with a linear x(U)", replace(C0, rival="linear"), ("interface",), None),
     ("second rate coefficient x(1-x) instead of its square root (sensitivity)", replace(C0, rival_k=1.0), ("interface",), None),
-    ("error of x(U) 2 mV instead of 1 mV (sensitivity)", replace(C0, shift_mV=2.0), ("shift",), None),
+    ("error of x(U) 2 mV instead of 1 mV (sensitivity)", replace(C0, shift_mV=2.0), ("shift", "slope"), None),
     ("Gauss route only: surface over volume of a slab", replace(C0, rival_area=1.0), ("interface",), None),
 ]
 claims.define_rows([r[0] for r in ROWS])
@@ -645,21 +662,27 @@ print(f"run time (here {time.time() - T_START:.0f} s; " + ", ".join(f"{k} {v:.1f
 #
 # The nonlinear sphere: `construct_grad`, `construct_div` and `newton` solve all steps of a staircase as columns of one system, with the potential as the unknown and an exact sparse
 # Jacobian; `checks.check_jacobian`, `checks.observed_orders` and `checks.find_roots` do the checks. The isotherm, the factor $\chi$, the means and the surface-reaction case are numpy and
-# scipy. The check values show that scipy alone can solve the same problem; pymrm makes it short. The 2017 paper solves no diffusion problem; the flux law and $\chi$ are in Baker and Verbrugge (2012), the sphere in Baker and Verbrugge (2018). The finite potential steps and their correction are this page's and are in none of the three papers. Whether others have published them was not checked.
+# scipy. The check values show that scipy alone can solve the same problem; pymrm makes it short. The 2017 paper solves no diffusion problem; the flux law and $\chi$ are in Baker and Verbrugge (2012), the sphere in Baker and Verbrugge (2018). The weighted mean is of the type that Crank (1956, section 11.7, p. 256) gives for the initial rates of sorption and desorption; its use here, for potential steps on Table I graphite, a sphere and a reading at half uptake, is this page's.
 
 # %% [markdown]
 # ## Reuse
 #
 # - **Correct one step.** `chi_mean(iso, U_start, U_end, 1.0)` is the weighted mean for a reading at half uptake of a sphere; other shapes were not computed here. It needs $x(U)$ over the step, not a derivative. Use steps of 10 mV or less on a material with plateaus as
-#   flat as these (width $\omega RT/F$ about 2 mV), and smaller steps when they are flatter. The computed cases are 5, 10 and 20 mV and 288, 298 and 308 K; at 20 mV the error is larger than 5 %. The 5 % needs the surface at equilibrium and an exact $x(U)$.
+#   flat as these (width $\omega RT/F$ about 2 mV); flatter ones were not computed. The computed cases are 5, 10 and 20 mV and 288, 298 and 308 K; at 20 mV the error is larger than 5 %. The 5 % needs the surface at equilibrium and an exact $x(U)$.
 # - **Check the error of $x(U)$ first.** The 5 % is the error of the formula when $x(U)$ is exact. With Table I shifted by 1 mV either way
 #   along the potential axis (10 mV steps, offset 0, half uptake) the corrected value runs from 0.70 to 1.33 $D_0$; with $\Delta x$ from
-#   the unshifted curve, as a measured charge would give it, and the shifted table for the rest, from 0.81 to 1.29 $D_0$. The paper reports
-#   a reference electrode that is stable to 1 to 2 mV over a week (p. E3244). `chi_mean` takes $\Delta x$ from the isotherm.
-#   Compute `chi_mean` also with both potentials shifted by plus and minus your own error, and use only the steps where it changes by less
+#   the unshifted curve, as a measured charge would give it, and the shifted table for the rest, from 0.81 to 1.29 $D_0$. Other starting points of the steps can widen these ranges. The paper's
+#   lithium-aluminium reference wires hold their potential within 1 to 2 mV over a week, but different wires lie between 0.375 and 0.385 V
+#   (pp. E3243 and E3244). `chi_mean` takes $\Delta x$ from the isotherm.
+#   Compute `chi_mean` also with both potentials shifted by plus and minus your own error, and leave out the steps where it changes by more
 #   than the error you accept. An error below 1 mV is not safe either.
+# - **Compare the charge of each step with $\Delta x$ of the isotherm.** The shift finds an error in the potential, not one in the slope. On the
+#   twelve 10 mV steps between 0.145 and 0.205 V, `chi_mean` with the measured slope of Fig. 3 (DIGITISED) is 0.67 to 1.29 times that of
+#   Table I, although a shift of 1 mV changes 11 of them by less than 3 %. Multiply `chi_mean` by $\Delta x$ of the isotherm over the
+#   measured $\Delta x$: on these steps that leaves 0.93 to 1.07. It needs the right occupancy as well; one that is 0.03 off makes it 0.77 to 1.23.
 # - **Look at the corrected value over many steps.** A spread or a direction dependence alone does not show that $D_0$ is constant. If the
-#   corrected value varies, the surface may not be at equilibrium, the constant may belong to another law, or $x(U)$ may be wrong. If it
+#   corrected value varies, $D_0$ may itself depend on composition, the constant may belong to another law, the surface may not be at
+#   equilibrium, or $x(U)$ may be wrong; the correction does not say which. If it
 #   stays the same, that agrees with a constant $D_0$ in the law used for the correction; it does not prove it, because the page computes
 #   one mechanism besides diffusion, the surface reaction alone, with two rate coefficients.
 # - **Other settings:** `staircase(replace(C0, hi=..., lo=...), step=..., off=..., T=...)`. For the other materials of Table I only $\chi$ was computed here, not the steps.

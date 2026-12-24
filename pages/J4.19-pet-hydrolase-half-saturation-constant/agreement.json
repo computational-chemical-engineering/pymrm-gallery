@@ -1,0 +1,881 @@
+{
+  "page": "J4.19",
+  "format": 2,
+  "env": {
+    "pymrm": "3.4.1",
+    "numpy": "2.5.4",
+    "scipy": "1.18.1",
+    "openblas_coretype": "default",
+    "threads": "1"
+  },
+  "metrics": {
+    "c1_max_errors": {
+      "kind": "bound",
+      "value": 1.8014320675425022,
+      "max": 2.0,
+      "basis": "chosen",
+      "note": "threshold set with the planning value known"
+    },
+    "c2_errors": {
+      "kind": "bound",
+      "value": 3.623690373352794,
+      "min": 2.0,
+      "basis": "chosen",
+      "note": "threshold set with the planning value known"
+    },
+    "c3_K0_errors": {
+      "kind": "bound",
+      "value": 0.033162754902984114,
+      "max": 1.0,
+      "basis": "chosen",
+      "note": "threshold set with the planning value known"
+    },
+    "c3_vmax_gap": {
+      "kind": "bound",
+      "value": 0.034134706116278335,
+      "max": 0.08,
+      "basis": "chosen",
+      "note": "threshold set with the planning value known"
+    },
+    "c4_ratio": {
+      "kind": "bound",
+      "value": 4.675673339055069,
+      "min": 2.0,
+      "basis": "chosen",
+      "note": "threshold set with the planning value known"
+    },
+    "c4_min_ratio": {
+      "kind": "bound",
+      "value": 2.970271230030784,
+      "min": 2.0,
+      "basis": "chosen",
+      "note": "threshold set with the planning value known"
+    },
+    "c5_gap": {
+      "kind": "bound",
+      "value": 0.027598721827141737,
+      "max": 0.2,
+      "basis": "chosen",
+      "note": "threshold set with the planning value known"
+    },
+    "c6_ratio": {
+      "kind": "bound",
+      "value": 2.177947014558672,
+      "min": 1.5,
+      "basis": "chosen",
+      "note": "threshold set with the planning value known"
+    },
+    "c7_ratio": {
+      "kind": "bound",
+      "value": 0.93109280204582,
+      "max": 1.0,
+      "basis": "chosen",
+      "note": "threshold set with the planning value known; base rule only"
+    },
+    "c8_isotherm_rise": {
+      "kind": "bound",
+      "value": 1.4983860977846897,
+      "min": 1.3,
+      "basis": "chosen",
+      "note": "threshold set with the planning value known"
+    },
+    "c8_measured_rise": {
+      "kind": "bound",
+      "value": 0.9095479643068368,
+      "max": 1.0,
+      "basis": "chosen",
+      "note": "threshold set with the planning value known"
+    },
+    "c9_ratio": {
+      "kind": "bound",
+      "value": 4.1818181818181825,
+      "min": 2.0,
+      "basis": "chosen",
+      "note": "threshold set with the planning value known"
+    },
+    "c9_ratio_tight": {
+      "kind": "bound",
+      "value": 3.8961038961038965,
+      "min": 2.0,
+      "basis": "chosen",
+      "note": "threshold set with the planning value known"
+    },
+    "newton_gap": {
+      "kind": "bound",
+      "value": 1.9028890122249142e-16,
+      "max": 1e-09,
+      "basis": "tolerance"
+    },
+    "jac_error": {
+      "kind": "bound",
+      "value": 3.326885541692658e-09,
+      "max": 1e-06,
+      "basis": "tolerance"
+    },
+    "floor_effect": {
+      "kind": "bound",
+      "value": 1.3181136926387893e-06,
+      "max": 1e-05,
+      "basis": "tolerance"
+    },
+    "half_gap": {
+      "kind": "bound",
+      "value": 0.0,
+      "max": 1e-12,
+      "basis": "identity"
+    },
+    "cover_gap": {
+      "kind": "bound",
+      "value": 2.220446049250313e-16,
+      "max": 1e-12,
+      "basis": "identity"
+    },
+    "sites_nM": {
+      "kind": "value",
+      "value": 150.0,
+      "rtol": 0.001
+    },
+    "tight_nM": {
+      "kind": "value",
+      "value": 88.75485895343901,
+      "rtol": 0.001
+    },
+    "weak_nM": {
+      "kind": "value",
+      "value": 131.35535560029192,
+      "rtol": 0.001
+    },
+    "local_tight": {
+      "kind": "value",
+      "value": 1.3197143863021674,
+      "rtol": 0.001
+    },
+    "local_weak": {
+      "kind": "value",
+      "value": 3.6864086444606614,
+      "rtol": 0.001
+    },
+    "bound_share_low": {
+      "kind": "value",
+      "value": 0.8487721706005483,
+      "rtol": 0.001
+    },
+    "c3_K0_nM": {
+      "kind": "value",
+      "value": 76.50255867645524,
+      "rtol": 0.001
+    },
+    "share_left": {
+      "kind": "value",
+      "value": 0.2138729392507337,
+      "rtol": 0.001
+    },
+    "density": {
+      "kind": "value",
+      "value": 14.586019172592874,
+      "rtol": 0.001
+    },
+    "density_lo": {
+      "kind": "value",
+      "value": 13.286954268580942,
+      "rtol": 0.001
+    },
+    "density_hi": {
+      "kind": "value",
+      "value": 15.781538530197201,
+      "rtol": 0.001
+    },
+    "slope": {
+      "kind": "value",
+      "value": 1.1491609665650593,
+      "rtol": 0.001
+    },
+    "slope_lo": {
+      "kind": "value",
+      "value": 0.7248226261087458,
+      "rtol": 0.001
+    },
+    "slope_hi": {
+      "kind": "value",
+      "value": 1.6953421262168347,
+      "rtol": 0.001
+    },
+    "K20_nM": {
+      "kind": "value",
+      "value": 22.983219331301186,
+      "rtol": 0.001
+    },
+    "K60_nM": {
+      "kind": "value",
+      "value": 68.94965799390356,
+      "rtol": 0.001
+    },
+    "K20_lo": {
+      "kind": "value",
+      "value": 14.469095671195898,
+      "rtol": 0.001
+    },
+    "K20_hi": {
+      "kind": "value",
+      "value": 39.082816207836565,
+      "rtol": 0.001
+    },
+    "K60_lo": {
+      "kind": "value",
+      "value": 52.17229369626639,
+      "rtol": 0.001
+    },
+    "K60_hi": {
+      "kind": "value",
+      "value": 117.2484486235097,
+      "rtol": 0.001
+    },
+    "K0_upper_nM": {
+      "kind": "value",
+      "value": 2.3723627709808603,
+      "rtol": 0.001
+    },
+    "F_no_effect": {
+      "kind": "value",
+      "value": 48.295827596905596,
+      "rtol": 0.001
+    },
+    "F_isotherm": {
+      "kind": "value",
+      "value": 44.198301555920594,
+      "rtol": 0.001
+    },
+    "echo_K0": {
+      "kind": "value",
+      "value": 90.29349686111124,
+      "rtol": 0.001
+    },
+    "echo_slope": {
+      "kind": "value",
+      "value": 1.8768400970527899,
+      "rtol": 0.001
+    },
+    "tanh_ratio_all": {
+      "kind": "value",
+      "value": 1.0909877624946882,
+      "rtol": 0.001
+    },
+    "rising_ratio": {
+      "kind": "value",
+      "value": 7.986812859255194,
+      "rtol": 0.001
+    },
+    "more_sites_rising": {
+      "kind": "value",
+      "value": 1.0640269134941873,
+      "rtol": 0.001
+    },
+    "more_sites_all": {
+      "kind": "value",
+      "value": 1.9087138116450952,
+      "rtol": 0.001
+    },
+    "miss_isotherm": {
+      "kind": "value",
+      "value": 0.08135538569615625,
+      "rtol": 0.001
+    },
+    "miss_tight": {
+      "kind": "value",
+      "value": 0.04644786589284241,
+      "rtol": 0.001
+    },
+    "miss_hyperbola": {
+      "kind": "value",
+      "value": 0.06992134918268852,
+      "rtol": 0.001
+    },
+    "K_alone_nM": {
+      "kind": "value",
+      "value": 24.324920552397884,
+      "rtol": 0.001
+    },
+    "iso_density": {
+      "kind": "value",
+      "value": 15.14614002946301,
+      "rtol": 0.001
+    },
+    "iso_K_nM": {
+      "kind": "value",
+      "value": 21.768621126167982,
+      "rtol": 0.001
+    },
+    "per_enzyme_20": {
+      "kind": "value",
+      "value": 1.0192344833194413,
+      "rtol": 0.001
+    },
+    "per_enzyme_60": {
+      "kind": "value",
+      "value": 0.5499960357312754,
+      "rtol": 0.001
+    },
+    "density_both": {
+      "kind": "value",
+      "value": 13.247048500950068,
+      "rtol": 0.001
+    },
+    "conv_ratio": {
+      "kind": "value",
+      "value": 1.255647652961763,
+      "rtol": 0.001
+    },
+    "miss_min": {
+      "kind": "value",
+      "value": 0.2080338864898724,
+      "rtol": 0.001
+    },
+    "miss_max": {
+      "kind": "value",
+      "value": 0.2664040954917232,
+      "rtol": 0.001
+    },
+    "dose90": {
+      "kind": "value",
+      "value": 2.898,
+      "rtol": 0.001
+    },
+    "dose90_tight": {
+      "kind": "value",
+      "value": 2.7,
+      "rtol": 0.001
+    },
+    "limit_need": {
+      "kind": "value",
+      "value": 8.2691693697151,
+      "rtol": 0.001
+    },
+    "limit_dose_lo": {
+      "kind": "value",
+      "value": 6.890974474762583,
+      "rtol": 0.001
+    },
+    "limit_dose_hi": {
+      "kind": "value",
+      "value": 61.36493838794777,
+      "rtol": 0.001
+    },
+    "flip_density": {
+      "kind": "value",
+      "value": 16.79315537067148,
+      "rtol": 0.001
+    },
+    "flip_above": {
+      "kind": "value",
+      "value": 0.11954369137809873,
+      "rtol": 0.001
+    },
+    "half_sites_nM": {
+      "kind": "value",
+      "value": 75.0,
+      "rtol": 0.001
+    },
+    "lcc_sites_nM": {
+      "kind": "value",
+      "value": 400.0,
+      "rtol": 0.001
+    },
+    "lcc_tight_nM": {
+      "kind": "value",
+      "value": 431.5144726188277,
+      "rtol": 0.001
+    },
+    "lcc_errors": {
+      "kind": "value",
+      "value": 13.82057890475311,
+      "rtol": 0.001
+    },
+    "lcc_density": {
+      "kind": "value",
+      "value": 18.039241910028743,
+      "rtol": 0.001
+    },
+    "lcc_density16": {
+      "kind": "value",
+      "value": 18.30882870518291,
+      "rtol": 0.001
+    },
+    "lcc_ratio": {
+      "kind": "value",
+      "value": 2.6252050181069637,
+      "rtol": 0.001
+    },
+    "K20_both_nM": {
+      "kind": "value",
+      "value": 42.58437850087969,
+      "rtol": 0.001
+    },
+    "K60_both_nM": {
+      "kind": "value",
+      "value": 126.53965500661346,
+      "rtol": 0.001
+    },
+    "K20_both_25": {
+      "kind": "value",
+      "value": 37.75542631355388,
+      "rtol": 0.001
+    },
+    "K20_both_75": {
+      "kind": "value",
+      "value": 43.602643254732,
+      "rtol": 0.001
+    },
+    "c7_25": {
+      "kind": "value",
+      "value": 1.0272853557539743,
+      "rtol": 0.001
+    },
+    "c7_75": {
+      "kind": "value",
+      "value": 1.1450477783324025,
+      "rtol": 0.001
+    },
+    "c7_three": {
+      "kind": "value",
+      "value": 0.8820396032109976,
+      "rtol": 0.001
+    },
+    "share_left_scaled": {
+      "kind": "value",
+      "value": 0.3366695909415774,
+      "rtol": 0.001
+    },
+    "echo_K60": {
+      "kind": "value",
+      "value": 202.90390268427862,
+      "rtol": 0.001
+    },
+    "joint_F": {
+      "kind": "value",
+      "value": 0.5245312757297316,
+      "rtol": 0.001
+    },
+    "F_free": {
+      "kind": "value",
+      "value": 1.7009386631626333,
+      "rtol": 0.001
+    },
+    "free_K_low_max": {
+      "kind": "value",
+      "value": 4.08112698686723,
+      "rtol": 0.001
+    },
+    "F_without_low": {
+      "kind": "value",
+      "value": 7.736231315059929,
+      "rtol": 0.001
+    },
+    "noise_ratio_lo": {
+      "kind": "value",
+      "value": 4.222707144465854,
+      "rtol": 0.001
+    },
+    "noise_ratio_hi": {
+      "kind": "value",
+      "value": 5.062755282226286,
+      "rtol": 0.001
+    },
+    "noise_density_lo": {
+      "kind": "value",
+      "value": 14.439218501366138,
+      "rtol": 0.001
+    },
+    "noise_density_hi": {
+      "kind": "value",
+      "value": 14.752564789184289,
+      "rtol": 0.001
+    },
+    "noise_K20_lo": {
+      "kind": "value",
+      "value": 20.725537658827474,
+      "rtol": 0.001
+    },
+    "noise_K20_hi": {
+      "kind": "value",
+      "value": 24.64394075177337,
+      "rtol": 0.001
+    }
+  },
+  "quoted": {
+    "tight_nM": [
+      "89."
+    ],
+    "K20_lo": [
+      "14."
+    ],
+    "K20_hi": [
+      "39."
+    ],
+    "lcc_tight_nM": [
+      "431."
+    ],
+    "half_sites_nM": [
+      "75."
+    ]
+  },
+  "breaks": {
+    "sites_nM": [
+      "site density 25 nmol/g"
+    ],
+    "tight_nM": [
+      "site density 25 nmol/g",
+      "fits with relative weights",
+      "bound enzyme not subtracted"
+    ],
+    "weak_nM": [
+      "site density 25 nmol/g",
+      "dissociation constant of the isotherm set to 0",
+      "fits with relative weights",
+      "bound enzyme not subtracted"
+    ],
+    "c1_max_errors": [
+      "site density 25 nmol/g",
+      "fits with relative weights",
+      "bound enzyme not subtracted"
+    ],
+    "c2_errors": [
+      "dissociation constant of the isotherm set to 0"
+    ],
+    "local_tight": [
+      "site density 25 nmol/g",
+      "fits with relative weights",
+      "bound enzyme not subtracted"
+    ],
+    "local_weak": [
+      "site density 25 nmol/g",
+      "dissociation constant of the isotherm set to 0",
+      "fits with relative weights",
+      "bound enzyme not subtracted"
+    ],
+    "flip_density": [
+      "fits with relative weights",
+      "bound enzyme not subtracted"
+    ],
+    "flip_above": [
+      "site density 25 nmol/g",
+      "fits with relative weights",
+      "bound enzyme not subtracted"
+    ],
+    "half_sites_nM": [
+      "site density 25 nmol/g"
+    ],
+    "half_gap": [
+      "bound enzyme not subtracted"
+    ],
+    "bound_share_low": [
+      "site density 25 nmol/g",
+      "dissociation constant of the isotherm set to 0",
+      "bound enzyme not subtracted"
+    ],
+    "miss_isotherm": [
+      "site density 25 nmol/g",
+      "dissociation constant of the isotherm set to 0",
+      "doses of the inverse series halved"
+    ],
+    "miss_tight": [
+      "site density 25 nmol/g",
+      "doses of the inverse series halved"
+    ],
+    "miss_hyperbola": [
+      "fits with relative weights"
+    ],
+    "K_alone_nM": [
+      "fits with relative weights",
+      "doses of the inverse series halved"
+    ],
+    "iso_density": [
+      "fits with relative weights",
+      "isotherm refit with the points of negative free enzyme"
+    ],
+    "iso_K_nM": [
+      "fits with relative weights",
+      "isotherm refit with the points of negative free enzyme"
+    ],
+    "per_enzyme_20": [
+      "rate per enzyme compared at 0.25 instead of 0.125 uM"
+    ],
+    "per_enzyme_60": [
+      "rate per enzyme compared at 0.25 instead of 0.125 uM"
+    ],
+    "c4_ratio": [
+      "bound enzyme not subtracted"
+    ],
+    "share_left": [
+      "bound enzyme not subtracted",
+      "CTAB labels in reverse order",
+      "floor on K of 1 nM"
+    ],
+    "density": [
+      "bound enzyme not subtracted",
+      "doses of the inverse series halved",
+      "CTAB labels in reverse order"
+    ],
+    "c5_gap": [
+      "bound enzyme not subtracted",
+      "doses of the inverse series halved"
+    ],
+    "slope": [
+      "bound enzyme not subtracted",
+      "doses of the inverse series halved",
+      "CTAB labels in reverse order"
+    ],
+    "K20_nM": [
+      "bound enzyme not subtracted",
+      "doses of the inverse series halved",
+      "CTAB labels in reverse order"
+    ],
+    "K60_nM": [
+      "bound enzyme not subtracted",
+      "doses of the inverse series halved",
+      "CTAB labels in reverse order"
+    ],
+    "c6_ratio": [
+      "bound enzyme not subtracted",
+      "CTAB labels in reverse order"
+    ],
+    "c4_min_ratio": [
+      "bound enzyme not subtracted",
+      "CTAB labels in reverse order"
+    ],
+    "K20_lo": [
+      "bound enzyme not subtracted",
+      "doses of the inverse series halved",
+      "CTAB labels in reverse order",
+      "floor on K of 1 nM"
+    ],
+    "K20_hi": [
+      "bound enzyme not subtracted",
+      "doses of the inverse series halved",
+      "CTAB labels in reverse order",
+      "floor on K of 1 nM"
+    ],
+    "K60_lo": [
+      "bound enzyme not subtracted",
+      "doses of the inverse series halved",
+      "CTAB labels in reverse order",
+      "floor on K of 1 nM"
+    ],
+    "K60_hi": [
+      "bound enzyme not subtracted",
+      "doses of the inverse series halved",
+      "CTAB labels in reverse order",
+      "floor on K of 1 nM"
+    ],
+    "share_left_scaled": [
+      "bound enzyme not subtracted",
+      "CTAB labels in reverse order",
+      "floor on K of 1 nM"
+    ],
+    "F_no_effect": [
+      "bound enzyme not subtracted",
+      "CTAB labels in reverse order",
+      "floor on K of 1 nM"
+    ],
+    "F_isotherm": [
+      "dissociation constant of the isotherm set to 0",
+      "bound enzyme not subtracted",
+      "doses of the inverse series halved",
+      "CTAB labels in reverse order",
+      "floor on K of 1 nM"
+    ],
+    "floor_effect": [
+      "CTAB labels in reverse order",
+      "floor on K of 1 nM"
+    ],
+    "echo_K0": [
+      "bound enzyme not subtracted",
+      "doses of the inverse series halved",
+      "CTAB labels in reverse order",
+      "floor on K of 1 nM"
+    ],
+    "echo_slope": [
+      "bound enzyme not subtracted",
+      "doses of the inverse series halved",
+      "CTAB labels in reverse order",
+      "floor on K of 1 nM"
+    ],
+    "echo_K60": [
+      "bound enzyme not subtracted",
+      "doses of the inverse series halved",
+      "CTAB labels in reverse order",
+      "floor on K of 1 nM"
+    ],
+    "joint_F": [
+      "bound enzyme not subtracted",
+      "CTAB labels in reverse order",
+      "floor on K of 1 nM"
+    ],
+    "F_free": [
+      "dissociation constant of the isotherm set to 0",
+      "fits with relative weights",
+      "bound enzyme not subtracted",
+      "doses of the inverse series halved"
+    ],
+    "free_K_low_max": [
+      "fits with relative weights",
+      "bound enzyme not subtracted",
+      "doses of the inverse series halved"
+    ],
+    "F_without_low": [
+      "dissociation constant of the isotherm set to 0",
+      "fits with relative weights",
+      "bound enzyme not subtracted",
+      "doses of the inverse series halved"
+    ],
+    "c3_K0_nM": [
+      "fits with relative weights"
+    ],
+    "c3_K0_errors": [
+      "fits with relative weights"
+    ],
+    "c3_vmax_gap": [
+      "fits with relative weights"
+    ],
+    "tanh_ratio_all": [
+      "bound enzyme not subtracted"
+    ],
+    "rising_ratio": [
+      "bound enzyme not subtracted"
+    ],
+    "more_sites_rising": [
+      "bound enzyme not subtracted"
+    ],
+    "more_sites_all": [
+      "bound enzyme not subtracted"
+    ],
+    "c9_ratio": [
+      "PET load 10 instead of 200 g/L"
+    ],
+    "c9_ratio_tight": [
+      "PET load 10 instead of 200 g/L"
+    ],
+    "dose90": [
+      "PET load 10 instead of 200 g/L"
+    ],
+    "dose90_tight": [
+      "PET load 10 instead of 200 g/L"
+    ],
+    "cover_gap": [
+      "bound enzyme not subtracted"
+    ],
+    "limit_need": [
+      "bound enzyme not subtracted"
+    ],
+    "limit_dose_lo": [
+      "bound enzyme not subtracted"
+    ],
+    "limit_dose_hi": [
+      "bound enzyme not subtracted"
+    ],
+    "c8_isotherm_rise": [
+      "LCC predicted with the TfC isotherm"
+    ],
+    "c8_measured_rise": [
+      "LCC rise read from 0.125 to 0.75 uM"
+    ],
+    "miss_min": [
+      "LCC predicted with the TfC isotherm"
+    ],
+    "miss_max": [
+      "LCC predicted with the TfC isotherm"
+    ],
+    "lcc_tight_nM": [
+      "bound enzyme not subtracted",
+      "LCC predicted with the TfC isotherm"
+    ],
+    "lcc_errors": [
+      "bound enzyme not subtracted",
+      "LCC predicted with the TfC isotherm"
+    ],
+    "lcc_sites_nM": [
+      "LCC predicted with the TfC isotherm"
+    ],
+    "lcc_density": [
+      "bound enzyme not subtracted"
+    ],
+    "lcc_density16": [
+      "bound enzyme not subtracted"
+    ],
+    "lcc_ratio": [
+      "bound enzyme not subtracted"
+    ],
+    "noise_ratio_lo": [
+      "bound enzyme not subtracted"
+    ],
+    "noise_ratio_hi": [
+      "bound enzyme not subtracted"
+    ],
+    "noise_density_lo": [
+      "bound enzyme not subtracted"
+    ],
+    "noise_density_hi": [
+      "bound enzyme not subtracted"
+    ],
+    "noise_K20_lo": [
+      "bound enzyme not subtracted"
+    ],
+    "noise_K20_hi": [
+      "bound enzyme not subtracted"
+    ],
+    "K0_upper_nM": [
+      "doses of the inverse series halved"
+    ],
+    "density_lo": [
+      "doses of the inverse series halved"
+    ],
+    "density_hi": [
+      "doses of the inverse series halved"
+    ],
+    "slope_lo": [
+      "doses of the inverse series halved"
+    ],
+    "slope_hi": [
+      "doses of the inverse series halved"
+    ],
+    "c7_ratio": [
+      "conventional series with 0.2 uM enzyme"
+    ],
+    "density_both": [
+      "conventional series with 0.2 uM enzyme"
+    ],
+    "c7_25": [
+      "conventional series with 0.2 uM enzyme"
+    ],
+    "c7_75": [
+      "conventional series with 0.2 uM enzyme"
+    ],
+    "c7_three": [
+      "conventional series with 0.2 uM enzyme"
+    ],
+    "K20_both_nM": [
+      "conventional series with 0.2 uM enzyme"
+    ],
+    "K60_both_nM": [
+      "conventional series with 0.2 uM enzyme"
+    ],
+    "K20_both_25": [
+      "conventional series with 0.2 uM enzyme"
+    ],
+    "K20_both_75": [
+      "conventional series with 0.2 uM enzyme"
+    ],
+    "conv_ratio": [
+      "conventional series with 0.2 uM enzyme"
+    ],
+    "newton_gap": [
+      "binding constant 1 % high in the Newton route only"
+    ],
+    "jac_error": [
+      "Jacobian 1 % off"
+    ]
+  },
+  "rows": {
+    "defined": 15,
+    "recorded": 15
+  }
+}

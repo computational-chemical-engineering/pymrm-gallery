@@ -1,29 +1,34 @@
 id: J4.19
 section: J
-title: Enzymatic PET hydrolysis kinetics
 catalog_reference: Arnling Bååth et al., JACS Au 2 (2022)
 priority: P2
 tier: T3
-structures: S1
 status: unclaimed
+title: "Arnling Bååth et al. (2022): what the half-saturation constant of a PET hydrolase counts"
+source_decision: 'DECIDED BY THE PLANNER 2026-12-23 FROM THE PAGE IMAGES (300-400 PPI). ORIGIN ON DISK AS THE BIORXIV PREPRINT
+  10.1101/2022.03.30.486378 (PAGE = PDF PAGE). PRINTED: EQS 1-6, KD AND GAMMA-MAX OF BOTH ENZYMES, INV-KM 77 +- 15 NM (TFC), CONDITIONS.
+  ONLY AS FIGURES: RATES (FIG 2), VMAX (FIG 3, VECTOR), ISOTHERMS (FIG 5, VECTOR), VOLCANO (FIG 6), DIGITISED BY THE PLANNER.
+  READ AS PREPRINT, JOURNAL TEXT AND SI (TABLE S1, EQ S1; SI AND JOURNAL TEXT ON DISK SINCE 2026-12-23, 23:12).
+  NOT ON DISK: KARI 2017, ANDERSEN 2018. SECOND SOURCE TOURNIER 2020 (HAL COPY):
+  IT WAS READ AND IS NOT USED (OTHER ENZYME, LOAD, TEMPERATURE AND PET). STRUCTURE S10 AFTER THE PLAN CHECK.'
+structures: [S10]
 reference:
   authors:
   - Arnling Bååth, J.
   - Jensen, K.
   - Borch, K.
   - Westh, P.
+  - Kari, J.
   year: 2022
-  title: Sabatier Principle for Rationalizing Enzymatic Hydrolysis of a Synthetic
-    Polyester
+  title: Sabatier Principle for Rationalizing Enzymatic Hydrolysis of a Synthetic Polyester
   container: JACS Au 2 1223-1231
   doi: 10.1021/jacsau.2c00204
 paper:
   on_disk: [ArnlingBaath2022-sabatier-principle-rationalizing-enzymatic-hydrolysis-JACSAu2-1223-repository-copy.pdf, Tournier2020-engineered-pet-depolymerase-break-down-Nature580-216-repository-copy.pdf]
   open_access: true
-  checked: '2026-12-13'
-  identified_by: >
-    Title pages verified on 2026-12-13 (title, first author, journal); see docs/papers-inventory.yaml. 2 of 2 files are repository or preprint copies: check equations and data against the journal version when it arrives.
+  checked: '2026-12-23'
 blocker: null
-notes: 'Catalogue extension 2026-12-13. Data availability judged from abstracts: confirm
-  the paper prints its equations and data before building.'
-updated: '2026-12-13'
+notes: 'The case file omitted the fifth author, J. Kari (title page). The journal text (XML) and the supporting information were
+  read; the figures were read on the preprint. Text maxima (0.8, 1.6 1/s; 9, 40 nmol/g/s) are tops of
+  guide lines, the markers are 0.690, 1.460, 7.98, 37.3. The error 0.025 of Gamma-max (TfC) is not credible.'
+updated: '2026-12-23'
