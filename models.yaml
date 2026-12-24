@@ -10663,6 +10663,31 @@ models:
       doi: 10.1002/aic.14718
     data: {tier: 2, method: table, status: partial, note: "Table 5 printed; Figs. 5 to 8 digitised by the planner (tier 4), no headline rests on them"}
     related: [J6.1, J6.9, A2.3, H1.3, J6.8]
+  - id: J8.1
+    slug: velardi-barresi-vial-freeze-drying
+    title: "Velardi and Barresi (2008): vial freeze-drying, and the heat that an effective shelf coefficient leaves out"
+    description: >
+      Primary drying in a shielded vial: a sublimation front between a dried and a frozen layer, with heat conduction in
+      the glass wall beside them. The wall shortens primary drying by about
+      16 % <!-- claim: c2_cut_IIb_15 --> because the glass wall takes heat from the shelf too, through its bottom rim. The coefficient that the paper computes for
+      a model without a wall, from the temperature drop over the ice, leaves out the 12 % <!-- claim: c3_glass_share --> of the heat that
+      rises in the glass; on this page drying then takes 7 % <!-- claim: c5_time_2025_min --> to 9 % <!-- claim: c5_time_2025_max --> longer
+      than in the wall model with the same inputs, while the two curves in Fig. 7 of the paper end together. The absolute drying times of the paper are not
+      reproduced with its printed inputs.
+    section: J
+    status: planned
+    tier: T1
+    priority: P1
+    structures: [S12, S4, S7]
+    phases: [solid, gas]
+    reference:
+      authors: ["Velardi, S. A.", "Barresi, A. A."]
+      year: 2008
+      container: "Chemical Engineering Research and Design 86, 9-22"
+      doi: 10.1016/j.cherd.2007.10.007
+    pymrm_api: [construct_grad, construct_div, construct_convflux_upwind, BlockLayout, newton, checks.check_jacobian, checks.find_roots, checks.observed_orders]
+    data: {tier: 2, method: table, status: partial, note: "Tables 1 and 3 printed"}
+    related: [J3.18, B3.1, J3.31, A4.4, D3.13]
   - id: I1.9
     slug: sorption-enhanced-reforming
     title: "Hufton, Mayorga and Sircar (1999): the equilibrium limit of sorption-enhanced steam reforming"

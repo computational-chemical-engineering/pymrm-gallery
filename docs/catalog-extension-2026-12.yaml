@@ -8407,10 +8407,11 @@ cases:
   reproduce: '1-D moving sublimation front in a vial: heat transfer through the frozen layer with vial coefficient
     Kv, vapour flow through the dried cake with resistance Rp(L); product temperature and front position histories
     and the comparison of simplified versus detailed model in the paper.'
-  data: figures
+  data: table
   structures:
   - S12
-  - S3
+  - S4
+  - S7
   tier: T1
   priority: P1
   overlaps: none.

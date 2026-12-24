@@ -1,0 +1,21 @@
+symbol,value,unit
+p,26,Pa
+c1,1.5e-5,
+c2,0.6,
+kappa,6.75e-11,
+cp_g,1616.6,J kg-1 K-1
+cp_I_e,1679.3,J kg-1 K-1
+cp_II,1967.8,J kg-1 K-1
+k_I_e,5.192e-4 p(z) + 3.9806e-2,W m-1 K-1
+k_II,2.3,W m-1 K-1
+lambda_gl,1.0041,W m-1 K-1
+rho_I_e,252,kg m-3
+rho_I,63,kg m-3
+rho_II,917,kg m-3
+p(Ti),exp[-20.9470(273.156/T - 1) - 3.56654 ln(273.156/T) + 2.0189(1 - 273.156/T) - 5.0983],Pa
+dH_s,2687.4e-3,J kg-1
+dH_v,2840.3e-3,J kg-1
+L,7.15e-3,m
+R_gl_int,7.125e-3,m
+d,1e-3,m
+d_B,1e-3,m

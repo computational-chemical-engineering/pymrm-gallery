@@ -1,31 +1,31 @@
 id: J8.1
 section: J
-title: Vial freeze-drying, primary drying (Velardi-Barresi)
 catalog_reference: Velardi & Barresi, Chemical Engineering Research and Design 86
   (2008)
 priority: P1
 tier: T1
-structures: S12+S3
 status: needs-paper
+title: "Velardi and Barresi (2008): vial freeze-drying, and the heat that an effective shelf coefficient leaves out"
+source_decision: 'DECIDED BY THE PLANNER 2026-12-24 FROM THE PAGE IMAGES (300 PPI). ORIGIN ON DISK, READ IN FULL (CHERD 86, 9-22,
+  PAGE = PDF + 8). EQUATIONS, TABLE 1 (PARAMETERS) AND TABLE 3 (FOUR CASES) PRINTED. NOT PRINTED:
+  WATER PRESSURE IN THE CHAMBER, VAPOUR VISCOSITY, GLASS DENSITY AND HEAT CAPACITY, CONSTANTS OF EQ. 25, RADIATION INPUTS (LEDGER
+  X1-X12). TABLE 3 CASES 3 AND 4 AND PRESSURES OTHER THAN 15 PA ARE NOT COMPUTABLE.'
+structures: [S12, S4, S7]
 reference:
   authors:
   - Velardi, S. A.
   - Barresi, A. A.
   year: 2008
-  title: Development of simplified models for the freeze-drying process and investigation
-    of the optimal operating conditions
-  container: Chemical Engineering Research and Design 86 9-22
+  title: 'Development of simplified models for the freeze-drying process and investigation of the optimal operating conditions'
+  container: Chemical Engineering Research and Design 86, 9-22
   doi: 10.1016/j.cherd.2007.10.007
 paper:
-  on_disk: null
+  on_disk: '/home/eajfpeters/Zotero/data/storage/BKR5UM2Y/Velardi - 2008 - Development of simplified models for the freeze-drying process and investigation.pdf'
   open_access: false
-  checked: '2026-12-13'
-blocker:
-  kind: paper
-  question: ''
-  detail: 'PDF not on disk; requested from zotero on 2026-12-13 (TR09 browser route).
-    Details and all references: docs/catalog-extension-2026-12.yaml.'
-  artifacts: []
-notes: 'Catalogue extension 2026-12-13. Data availability judged from abstracts: confirm
-  the paper prints its equations and data before building.'
-updated: '2026-12-13'
+  checked: '2026-12-24'
+blocker: null
+notes: 'Misprints that matter: p(Ti) of Table 1 is in bar and its last bracket is (1 - T/273.156); the two latent heats need 10^3 and are
+  exchanged; exponent of alpha_II (Table 4) is +1/2; the constants of Eq. 66 do not satisfy the boundary conditions as printed. The
+  absolute times of Table 3 are not reproduced with the printed inputs (5 to 12 % short); the effect of the wall is. The case file was
+  stale: needs-paper, on_disk null, structures as a string.'
+updated: '2026-12-24'
