@@ -40,12 +40,12 @@
 # about 1 cm/s after 4 m. At the corners of the contact times, hold-ups and dissipation rates tried (R3) it lies at 1.25 to 2.46 cm/s
 # after 1 m and at 0.58 to 1.54 cm/s after 4 m, where 0.58 cm/s is the lower end of the search. At equilibrium the mean volume falls
 # from 0.58 to 3.5 cm/s by a factor of 4 to 5.4 over the cases tried, and at 0.58 cm/s the computed volume at 1.8 m is at most a
-# quarter of the equilibrium volume over the same cases. Counting only bubbles up to 0.16 cm³, as in the paper's bar charts (R5),
-# takes the fall down to 1.9 and that share up to 0.31.
+# quarter of the equilibrium volume over the same cases. When no bubble larger than 0.16 cm³ may form, the end of the paper's bar
+# charts (R5), the fall goes down to 1.9 and that share up to 0.31.
 
 # %% [markdown]
-# With the break-up law of Luo and Svendsen (1996) in place of the paper's, the hold-up of Eq. 11 and contact-time factors of 1 to 3,
-# both statements stay but are weaker: the equilibrium volume falls by a factor of 2.2 to 3.1 over the same gas rates, and the maximum
+# With the break-up law of Luo and Svendsen (1996) in place of the paper's, the hold-up of Eq. 11 and $c$ = 1 to 3 (the contact time of the
+# paper's Eq. 20 divided by $c$), both statements stay but are weaker: the equilibrium volume falls by a factor of 2.2 to 3.1 over the same gas rates, and the maximum
 # lies at 1.0 to 1.2 cm/s after 1 m. At 0.58 cm/s the computed volume at 1.8 m is 0.37 to 0.72 of the equilibrium volume, over the
 # contact times, hold-ups and dissipation rates tried and two limits for the smallest bubble counted.
 
@@ -225,7 +225,7 @@ PRINTED_RADIUS = {4.4: 0.24, 5.2: 0.23}                       # cm, mean radius 
 V_FIG2 = float((FIG2.V_cm3 * FIG2.fraction).sum() / FIG2.fraction.sum())
 V_FIG8 = float((FIG8.V_cm3 * FIG8.model).sum() / FIG8.model.sum())
 say("**The sizes the paper computes.** The bars of its Fig. 2 (3.5 cm/s) have a mean volume of <<v:.3f>> cm³, the volume of a sphere of radius <<r:.2f>> cm, and the model bars of its Fig. 8 (5.2 cm/s) "
-    "<<w:.3f>> cm³. So its computed equilibrium size falls between these two gas rates. The paper also prints mean radii of <<a:.2f>> and <<b:.2f>> cm at 4.4 and 5.2 cm/s, "
+    "<<w:.3f>> cm³. So its computed equilibrium size is smaller at 5.2 than at 3.5 cm/s. The paper also prints mean radii of <<a:.2f>> and <<b:.2f>> cm at 4.4 and 5.2 cm/s, "
     "which fall in the same way.",
     v=V_FIG2, r=(3 * V_FIG2 / (4 * np.pi)) ** (1 / 3), w=V_FIG8, a=PRINTED_RADIUS[4.4], b=PRINTED_RADIUS[5.2])
 assert V_FIG2 > V_FIG8 and (3 * V_FIG2 / (4 * np.pi)) ** (1 / 3) > PRINTED_RADIUS[4.4] > PRINTED_RADIUS[5.2]
@@ -338,17 +338,24 @@ say("**The laws.** Started from the measured sizes at the lower port, the comput
 # %%
 TRACER = M.tracer_only(0.58, PORTS.lower[0], float(FIG.coalescence_data.iloc[0]))
 SHARE_J29 = load_claims(J29)
-say("**What the laws miss.** The measured growth between the ports is <<g:.2f>> at the lowest gas rate and falls at <<n:d>> of the 7 steps. The computed growth has "
-    "an inner maximum for <<m:d>> of the 3 values of $c$ instead. So the model does not reproduce how the growth depends on the gas rate, and in the data the "
+SIX = PORTS.first(6)
+GROW_LUO = [M.port_curve(replace(FAST, breakup="luo", contact=c_), SIX) / np.array(SIX.lower) for c_ in SHOW]
+assert all((np.diff(g_) < 0).all() for g_ in GROW_LUO)
+EXPONENT = [np.polyfit(np.log(SIX.rates), np.log([M.balanced(u_, replace(FAST, contact=c_))[1] for u_ in SIX.rates]), 1)[0] for c_ in SHOW]
+say("**Growth between the ports.** The measured growth between the ports is <<g:.2f>> at the lowest gas rate and falls at <<n:d>> of the 7 steps. With the paper's laws and the hold-up of Eq. 11 "
+    "the computed growth has an inner maximum for <<m:d>> of the 3 values of $c$ instead. This depends on the hold-up and on the break-up law: with the break-up law of Luo and Svendsen (R6) the "
+    "computed growth falls at every step up to 3.5 cm/s for the same three values. In the data the "
     "upper curve rises up to 1.75 cm/s because the lower-port size rises more steeply than the growth falls. For the experiment the cause of the shift is not established here; what follows "
     "is about the laws.",
     g=MEAS["r1_growth_first"], n=MEAS["r1_growth_falls"], m=GROW["r1_growth_inner"])
+say("At equilibrium the paper's laws give the volume-to-surface mean diameter as the gas velocity to the power <<a:.2f>>, <<b:.2f>> and <<c:.2f>> for $c$ = 1, 2 and 3 (a fit from 0.58 to 3.5 cm/s), "
+    "steeper than the $-0.1$ that Akita and Yoshida found (Background).", a=EXPONENT[0], b=EXPONENT[1], c=EXPONENT[2])
 say("The paper's own coalescence measurement does not support the growth at the lowest gas rate either. With the rate plotted in Fig. 5 and no break-up, 0.0180 cm³ would grow to <<t:.4f>> cm³ "
     "over the metre between the ports, not to the 0.0401 cm³ of Fig. 6. Page `J2.9` found a gap of the same kind with break-up included (Fig. 5 minus Fig. 7): the plotted rates carry <<a:.2f>> and <<b:.2f>> of the growth at the two lowest rates.",
     t=TRACER, a=SHARE_J29["c19_ratio_058"], b=SHARE_J29["c19_ratio_087"])
 
 # %% [markdown]
-# ### R2. What moves the maximum: the length of the rise
+# ### R2. What moves the maximum in these laws: the length of the rise
 
 # %%
 PEAK = timed("maximum", M.study_maximum, FAST, PORTS)
@@ -377,7 +384,7 @@ say("Each doubling of the rise from 1 to 4 m lowers the gas rate of the maximum 
     "cm/s after 4 m. Each value comes from a scan of 24 gas rates with one turning point at most, then a bounded search. After 8 m the maximum "
     "lies at <<e:.2f>> cm/s or less, and for $c=1$ it has reached the lower end of the search: the curve then falls all the way, as at equilibrium, but at 0.58 cm/s it is still at <<s:.2f>> of the equilibrium volume.",
     r=outward(PEAK["ratio"], 2, "most"), a=PEAK["min_1m"], b=PEAK["max_1m"], c=PEAK["min_4m"], d=PEAK["max_4m"], e=outward(PEAK["max_8m"], 2, "most"), s=SHARE_8M)
-say("These ranges are for the hold-up of Eq. 11 and the dissipation rate of Eq. 6. Over the corners of the scan of R3 (contact time 1 and 3, hold-up 0.75 and 1.5 times, dissipation rate 0.85 and 1.193 times) the maximum lies at "
+say("These ranges are for the hold-up of Eq. 11 and the dissipation rate of Eq. 6. Over the corners of the scan of R3 ($c$ = 1 and 3, hold-up 0.75 and 1.5 times, dissipation rate 0.85 and 1.193 times) the maximum lies at "
     "<<a:.2f>> to <<b:.2f>> cm/s after 1 m and at <<c:.2f>> to <<d:.2f>> cm/s after 4 m, where <<c:.2f>> cm/s is the lower end of the search. The maximum is lower after 4 m than after 1 m in <<k:d>> of the <<n:d>> corners.",
     a=CORNER_MAX["c3_peak_min_1m"], b=CORNER_MAX["c3_peak_max_1m"], c=CORNER_MAX["c3_peak_min_4m"], d=CORNER_MAX["c3_peak_max_4m"],
     k=CORNER_MAX["lower_after_4m"], n=CORNER_MAX["corners"])
@@ -394,7 +401,7 @@ say("**Break-up.** With the break-up switched off, the maximum after 1 m lies at
     f=FREE["min_1m"], g=FREE2["min_1m"], h=FREE["max_1m"], p2=100 * (CAUSE[2.0, "plain"][1] - 1), p3=100 * (CAUSE[3.0, "plain"][1] - 1), s3=100 * (CAUSE[3.0, "one size"][1] - 1))
 
 # %% [markdown]
-# ### R3. How far the lowest gas rates are from equilibrium
+# ### R3. How far from equilibrium these laws put the lowest gas rates
 
 # %%
 FAR = timed("scan", M.study_distance, FAST, PORTS)
@@ -451,8 +458,8 @@ say("**The two highest gas rates.** The paper reads from Fig. 6 that the size is
     i=100 * (1 - PORTS.upper[6] / PORTS.upper[5]), z=outward(100 * STABLE_CASES["c5_gap_cases"], 0, "most"))
 
 # %% [markdown]
-# **Why the equilibrium size falls.** Without buoyant collisions both rates are $\epsilon^{1/3}$ times functions of $\epsilon^{2/3}d^{5/3}$ and
-# of the hold-up. Then $V_{eq}\,\epsilon^{6/5}$ depends on the hold-up alone. The largest stable bubble in Eq. 28 of the paper (p. 1490) scales in the
+# **Why the equilibrium size falls.** Without buoyant collisions both rates per bubble are $\epsilon^{1/3}d^{-2/3}$ times functions of
+# $\epsilon^{2/3}d^{5/3}$, and the coalescence rate is also proportional to the hold-up. Then $V_{eq}\,\epsilon^{6/5}$ depends on the hold-up alone. The largest stable bubble in Eq. 28 of the paper (p. 1490) scales in the
 # same way: its diameter goes as $\epsilon^{-0.4}$. Here a hold-up correction comes on top. Since $\epsilon$ is proportional to $U_g$, the size falls with gas rate unless it grows steeply with the hold-up.
 
 # %%
@@ -522,9 +529,12 @@ print("hold-up from U = 25 phi (1 - phi)^1.4, c = 1: smallest bubble counted (cm
 for r_ in SWAP_SWARM["rows"]:
     print(f"  {r_[0]:7.0e}  {r_[1]:6.3f}  {r_[2]:+.1f}  {r_[3]:.2f}")
 say("These runs use the hold-up of Eq. 11. With the hold-up from $U = 25\\phi(1-\\phi)^{1.4}$ and $c=1$ the equilibrium volume rises again, by <<a:.1f>> % with the smallest bubble counted at 1e-5 cm³ and "
-    "<<b:.1f>> % at 1e-3 cm³, from <<u1:.2f>> to <<u2:.3f>> cm/s, and with 1e-5 cm³ the largest upper-port volume is at <<m:.3f>> cm/s, the end of the range. The statements above are for the hold-up of Eq. 11.",
+    "<<b:.1f>> % at 1e-3 cm³, from <<u1:.2f>> to <<u2:.3f>> cm/s, and with 1e-5 cm³ the largest upper-port volume is at <<m:.3f>> cm/s, the end of the range. With this hold-up both statements stay at $c$ = 2 and 3, and with the paper's own break-up law at $c$ = 1, 2 and 3 (R5). "
+    "The numbers above are for the hold-up of Eq. 11.",
     a=SWAP_SWARM["rows"][0][2], b=SWAP_SWARM["rows"][1][2], u1=PORTS.rates[4], u2=PORTS.rates[5], m=SWAP_SWARM["rows"][0][1])
 assert SWAP_SWARM["rows"][0][1] == PORTS.rates[5] and min(r_[2] for r_ in SWAP_SWARM["rows"]) > 0
+for swarm_ in [replace(LUO, contact=c_, first=1e-5, holdup_law="swarm") for c_ in (2.0, 3.0)]:
+    assert M.prominence(M.port_curve(swarm_, SIX))[0] > 1 and M.largest_step(M.equilibrium_curve(swarm_, SIX.rates)) < 1
 
 # %% [markdown]
 # ### R7. Backmixing of the gas
@@ -744,7 +754,8 @@ claims.define_rows([label_ for label_, _ in ROWS])
 NAMES = [n_ for n_, _, _ in SPEC]
 BREAK = []
 for label_, study_ in ROWS:
-    got_ = timed("break table", study_)
+    with np.errstate(invalid="ignore"):           # with a defect in place scipy's BDF can try a step that overflows and rejects it
+        got_ = timed("break table", study_)
     for n_ in NAMES:
         if n_ in got_:
             BREAK.append((label_, n_, float(got_[n_]), claims.breaks(label_, n_, float(got_[n_]))))

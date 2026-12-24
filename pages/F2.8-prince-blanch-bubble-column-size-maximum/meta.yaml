@@ -70,7 +70,7 @@ adds: >
 agreement: >
   Computed and digitised sizes at the upper port share an inner maximum below 4 cm/s, over all the open inputs
   scanned. The level is not predicted: it moves with the gas hold-up, which was measured but is not printed, and with the
-  contact time, for which the paper gives an order of magnitude only. The growth between the ports falls with gas rate in the data and has an inner maximum in the model. The
+  contact time, for which the paper gives an order of magnitude only. The growth between the ports falls with gas rate in the data; with the paper's laws and the hold-up of Akita and Yoshida it has an inner maximum. The
   values are printed on the page and checked by CI.
 
 caveats: >

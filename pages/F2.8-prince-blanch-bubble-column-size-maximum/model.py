@@ -507,7 +507,7 @@ def dispersed_port(balance, w0, multiple, cells=60, domain=None, port=None):
     """Upper-port distribution with gas dispersion ``multiple`` times the liquid value (van Leer).
 
     ``domain`` is the height from the lower port to the liquid surface and ``port`` the height read, both in cm above
-    the lower port. They follow ``balance.cfg.depth``: the lower port stands 80 cm above the spargers and the upper
+    the lower port; ``multiple`` is zero or positive. They follow ``balance.cfg.depth``: the lower port stands 80 cm above the spargers and the upper
     port 20 cm below the surface (p. 1492), so a depth of 200 cm gives 120 and 100.
     Raises ``ValueError`` unless ``0 < port <= domain``, which a depth of 100 cm or less violates with the defaults.
     """
@@ -921,7 +921,7 @@ def study_swap_holdup(cfg, ports, law="swarm", contact=1.0, firsts=(1e-5, 1e-3))
         eq = equilibrium_curve(k, six.rates)
         _, i = prominence(port_curve(k, six))
         rows.append((first, six.rates[i], 100 * (eq[-1] / eq[-2] - 1), eq[0] / eq[-1]))
-    return {"rows": rows, "c9_rise_pct": max(r[2] for r in rows)}
+    return {"rows": rows}
 
 
 READINGS = (  # (name, changes of the configuration, start distribution, factor or value of the lower-port sizes)
