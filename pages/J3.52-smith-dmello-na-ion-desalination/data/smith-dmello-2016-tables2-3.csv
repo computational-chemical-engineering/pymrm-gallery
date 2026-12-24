@@ -1,0 +1,15 @@
+varied,value_as_printed,cell,energy_kWh_m3,utilisation_percent
+sigma_s_S_m,1000,NMO,1.23,80.0
+sigma_s_S_m,100,NMO,1.23,79.9
+sigma_s_S_m,10,NMO,1.26,79.3
+sigma_s_S_m,1,NMO,1.63,73.6
+sigma_s_S_m,1000,NTP,1.64,69.3
+sigma_s_S_m,100,NTP,1.65,69.3
+sigma_s_S_m,10,NTP,1.67,69.0
+sigma_s_S_m,1,NTP,1.9,62.7
+k_mol_m2_s,2.12e-10,NMO,1.18,81.1
+k_mol_m2_s,2.12e-11,NMO,1.23,79.9
+k_mol_m2_s,2.12e-12,NMO,1.76,70.8
+k_mol_m2_s,6.31e-14,NTP,1.5,71.0
+k_mol_m2_s,6.31e-13,NTP,1.65,69.3
+k_mol_m2_s,6.31e-12,NTP,3.11,0.001

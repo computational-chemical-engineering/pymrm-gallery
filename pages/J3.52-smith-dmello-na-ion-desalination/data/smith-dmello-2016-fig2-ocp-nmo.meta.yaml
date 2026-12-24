@@ -1,0 +1,36 @@
+dataset_id: smith-dmello-2016-fig2-ocp-nmo
+title: 'DIGITISED Fig. 2 of Smith and Dmello (2016): equilibrium potential of Na0.44MnO2'
+status: complete
+source:
+  authors:
+  - Smith, K. C.
+  - Dmello, R.
+  year: 2016
+  title: 'Na-Ion Desalination (NID) Enabled by Na-Blocking Membranes and Symmetric Na-Intercalation: Porous-Electrode
+    Modeling'
+  container: Journal of The Electrochemical Society 163(3), A530-A539
+  doi: 10.1149/2.0761603jes
+  access: Publisher PDF (open access) held outside the repository (~/papers/pymrm-gallery/). No PDF and no page image
+    is stored in this repository.
+  licence: CC BY-NC-ND 4.0 (facts extracted; no figure or page image is reproduced)
+acquisition:
+  method: digitised
+  figure: Fig. 2, journal page A531
+  tool: poppler pdftocairo -svg + path parsing (numpy)
+  procedure: The figure is vector graphics in the publisher PDF. Page converted to SVG; every vertex of the curve path
+    is one row. Axes calibrated on the major tick marks and their printed labels. The extraction script is kept outside
+    the repository.
+  operator: Claude Opus 5.6 (assisted)
+  date: '2026-12-23'
+  estimated_error: +-0.02 % in x_Na, +-0.2 mV (vertex rounding); the staircase of the curve itself is up to 5 mV
+  completeness: all 348 vertices, also outside 0 to 100 %
+  resolution: path coordinates in the PDF, 3 to 4 significant digits after calibration
+conditions: Drawn from experiments of others (Li et al. 2013, their Ref. 38), averaged over charge and discharge and
+  extrapolated by the authors. The drawn curve is a staircase with the resolution of the original data.
+columns:
+- name: x_Na_percent
+  unit: '%'
+  description: intercalated-Na fraction
+- name: phi_eq_V_vs_AgAgCl
+  unit: V
+  description: equilibrium potential against Ag/AgCl

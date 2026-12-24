@@ -1,0 +1,36 @@
+dataset_id: refined-runs
+title: "First discharge of both cells on a grid refined in all three directions, by the page's own model.py"
+status: complete
+source:
+  authors: ["Smith, K. C.", "Dmello, R."]
+  year: 2016
+  title: "Na-Ion Desalination (NID) Enabled by Na-Blocking Membranes and Symmetric Na-Intercalation: Porous-Electrode Modeling"
+  container: "Journal of The Electrochemical Society 163(3), A530-A539"
+  doi: 10.1149/2.0761603jes
+  access: "Computed from the paper's corrected equations with this page's model.py; not read from the paper."
+  licence: "computed values (no text, figure or page image reproduced)"
+acquisition:
+  method: computed offline with model.py of this page (pymrm 3.4.1)
+  resolution: "8 significant digits"
+  operator: "Claude Opus 5.6 (assisted): DesalinationCell(material, phi_eq, k_factor=k, nx=20, ny=64).cycle(dt_max=15, dV=0.003); the driver script is kept outside the repository"
+  date: 2026-12-24
+  estimated_error: "see the columns nx, ny, dt_max_s: 20 x 64 cells per electrode, steps up to 15 s, against 5 x 32 and 120 s on the page"
+conditions: "700 mol/m3 influent, 50 % water recovery, 51 A/m2, electrodes 1 mm thick and 20 mm long, first cycle."
+notes: "Not a second route: it measures the grid and time-step error of the page's runs. The page compares the reaction parts with the rows conv_*_reaction_part of check_values.csv."
+columns:
+  - {name: cell, unit: "-", description: "electrode material"}
+  - {name: k_factor, unit: "-", description: "factor on the rate constant"}
+  - {name: nx, unit: "-", description: "cells from collector to membrane, per electrode"}
+  - {name: ny, unit: "-", description: "cells along the flow"}
+  - {name: dt_max_s, unit: s, description: "largest time step"}
+  - {name: dV_V, unit: V, description: "voltage change per step aimed at"}
+  - {name: energy_kWh_m3, unit: kWh/m3, description: "energy of the first discharge per volume of desalinated water"}
+  - {name: stored, unit: kWh/m3, description: "part stored in the electrodes"}
+  - {name: reaction, unit: kWh/m3, description: "part lost in the reaction overpotential"}
+  - {name: ohmic, unit: kWh/m3, description: "part lost in ohmic drop"}
+  - {name: membrane, unit: kWh/m3, description: "part that crosses the membrane potential"}
+  - {name: concentration, unit: kWh/m3, description: "part from the salt gradients in the electrodes"}
+  - {name: removal, unit: "-", description: "salt removal of the discharge"}
+  - {name: time_h, unit: h, description: "length of the discharge"}
+  - {name: gather, unit: "-", description: "maximum over mean of the membrane current along the channel, time mean"}
+  - {name: steps, unit: "-", description: "time steps of the discharge"}

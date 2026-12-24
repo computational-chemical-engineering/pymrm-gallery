@@ -1,0 +1,606 @@
+{
+  "page": "J3.52",
+  "format": 2,
+  "env": {
+    "pymrm": "3.4.1",
+    "numpy": "2.5.4",
+    "scipy": "1.18.1",
+    "openblas_coretype": "Haswell",
+    "threads": "1"
+  },
+  "metrics": {
+    "E_NMO": {
+      "kind": "value",
+      "value": 1.1978245261574292,
+      "rtol": 0.01
+    },
+    "E_NTP": {
+      "kind": "value",
+      "value": 1.6280721530949667,
+      "rtol": 0.005
+    },
+    "E_NMO_k10": {
+      "kind": "value",
+      "value": 1.1438577667413596,
+      "rtol": 0.01
+    },
+    "E_NTP_k10": {
+      "kind": "value",
+      "value": 1.476318868359675,
+      "rtol": 0.01
+    },
+    "E_NMO_k1000": {
+      "kind": "value",
+      "value": 1.1380186534926,
+      "rtol": 0.01
+    },
+    "E_NTP_k1000": {
+      "kind": "value",
+      "value": 1.4642311498453926,
+      "rtol": 0.01
+    },
+    "reaction_NMO": {
+      "kind": "value",
+      "value": 0.07582165959039863,
+      "rtol": 0.02
+    },
+    "reaction_NTP": {
+      "kind": "value",
+      "value": 0.44000572468259,
+      "rtol": 0.02
+    },
+    "gap": {
+      "kind": "value",
+      "value": 0.4302476269375375,
+      "rtol": 0.02
+    },
+    "reaction_gap": {
+      "kind": "value",
+      "value": 0.36418406509219137,
+      "rtol": 0.02
+    },
+    "removal_NMO": {
+      "kind": "value",
+      "value": 0.6348470780846153,
+      "rtol": 0.005
+    },
+    "removal_NTP": {
+      "kind": "value",
+      "value": 0.653347648528749,
+      "rtol": 0.003
+    },
+    "split_closes": {
+      "kind": "bound",
+      "value": 1.1141088052113446e-13,
+      "max": 1e-08,
+      "basis": "identity",
+      "note": "V, all runs of the page grid"
+    },
+    "share_reaction": {
+      "kind": "bound",
+      "value": 0.8464522342271115,
+      "min": 0.7,
+      "basis": "chosen",
+      "note": "reaction part of the energy difference, first discharge, 51 A/m2"
+    },
+    "table3_left": {
+      "kind": "value",
+      "value": 0.7619047619047622,
+      "rtol": 1e-06
+    },
+    "table3_gap_k1": {
+      "kind": "value",
+      "value": 0.41999999999999993,
+      "rtol": 1e-06
+    },
+    "table3_gap_k10": {
+      "kind": "value",
+      "value": 0.32000000000000006,
+      "rtol": 1e-06
+    },
+    "table3_left_lo": {
+      "kind": "bound",
+      "value": 0.7209302325581407,
+      "min": 0.7,
+      "basis": "chosen",
+      "note": "printed energies, lowest of 16 rounding corners"
+    },
+    "table3_left_hi": {
+      "kind": "bound",
+      "value": 0.8048780487804872,
+      "max": 0.85,
+      "basis": "chosen",
+      "note": "printed energies, highest of 16 rounding corners"
+    },
+    "gap_left_k10": {
+      "kind": "value",
+      "value": 0.7727203610273056,
+      "rtol": 0.02
+    },
+    "gap_left_k1000": {
+      "kind": "bound",
+      "value": 0.7581970844900243,
+      "min": 0.65,
+      "max": 0.9,
+      "basis": "chosen",
+      "note": "page grid"
+    },
+    "returned_NTP": {
+      "kind": "bound",
+      "value": 0.6172814718366177,
+      "min": 0.5,
+      "basis": "chosen",
+      "note": "rise of the other losses over the reaction loss removed"
+    },
+    "saved_NTP": {
+      "kind": "value",
+      "value": 0.3723610718196114,
+      "rtol": 0.03
+    },
+    "saved_tilted": {
+      "kind": "bound",
+      "value": 0.8633744113533087,
+      "min": 0.5,
+      "basis": "chosen",
+      "note": "most of the reaction loss"
+    },
+    "gather_NTP": {
+      "kind": "bound",
+      "value": 1.4361488833601388,
+      "min": 1.3,
+      "basis": "chosen",
+      "note": "rise of max/mean membrane current, k x 1 to x 1000"
+    },
+    "gather_NMO": {
+      "kind": "bound",
+      "value": 1.0384568036762147,
+      "max": 1.2,
+      "basis": "chosen",
+      "note": "the same in NMO"
+    },
+    "gather_tilted": {
+      "kind": "bound",
+      "value": 1.0598253445262777,
+      "max": 1.2,
+      "basis": "chosen",
+      "note": "the same in NTP with the steeper plateau"
+    },
+    "gather_NTP_k1": {
+      "kind": "value",
+      "value": 2.12690667722391,
+      "rtol": 0.02
+    },
+    "gather_NTP_k1000": {
+      "kind": "value",
+      "value": 3.054554649506341,
+      "rtol": 0.02
+    },
+    "slope_NTP": {
+      "kind": "value",
+      "value": 0.03699900355502898,
+      "rtol": 0.01
+    },
+    "slope_tilted": {
+      "kind": "value",
+      "value": 0.29566769054400766,
+      "rtol": 0.01
+    },
+    "table3_worst": {
+      "kind": "bound",
+      "value": 0.030629011236135817,
+      "max": 0.06,
+      "basis": "chosen",
+      "note": "4 energies of Table III, NTP labels interchanged"
+    },
+    "util_gap_NTP": {
+      "kind": "bound",
+      "value": 1.682284854825511,
+      "max": 3.0,
+      "basis": "chosen",
+      "note": "percentage points, on the charge between the start states"
+    },
+    "pore_velocity_um_s": {
+      "kind": "bound",
+      "value": 55.522873160452114,
+      "min": 55.5,
+      "max": 56.5,
+      "basis": "chosen",
+      "note": "rounds to the printed 56"
+    },
+    "residence_time_s": {
+      "kind": "bound",
+      "value": 360.21190658133344,
+      "min": 359.0,
+      "max": 361.0,
+      "basis": "chosen",
+      "note": "printed 360"
+    },
+    "excess_63": {
+      "kind": "value",
+      "value": 1.7922255452442608,
+      "rtol": 1e-06
+    },
+    "excess_63_lo": {
+      "kind": "bound",
+      "value": 1.7496730352293772,
+      "min": 1.7,
+      "basis": "chosen",
+      "note": "lowest rounding corner"
+    },
+    "front_flat": {
+      "kind": "value",
+      "value": 2.2242525996141533,
+      "rtol": 1e-06
+    },
+    "front_gap": {
+      "kind": "bound",
+      "value": 0.0028799557867139614,
+      "max": 0.02,
+      "basis": "chosen",
+      "note": "closed form against the march, dU 0 and 20 mV"
+    },
+    "removal_gap": {
+      "kind": "bound",
+      "value": 1.6682377765550371,
+      "max": 2.0,
+      "basis": "chosen",
+      "note": "percentage points, 31 DIGITISED removals"
+    },
+    "reservoir_ratio": {
+      "kind": "value",
+      "value": 0.4999999999999986,
+      "rtol": 1e-06
+    },
+    "route_gap": {
+      "kind": "bound",
+      "value": 0.0006959441861063009,
+      "max": 0.015,
+      "basis": "chosen",
+      "note": "4 energies, code with the same scheme and grid"
+    },
+    "scheme_gap": {
+      "kind": "bound",
+      "value": 0.009119230124203126,
+      "max": 0.02,
+      "basis": "chosen",
+      "note": "4 energies, second-order code"
+    },
+    "grid_error_E": {
+      "kind": "bound",
+      "value": 0.001598072053979216,
+      "max": 0.02,
+      "basis": "chosen",
+      "note": "page grid against the refined runs"
+    },
+    "grid_error_reaction": {
+      "kind": "bound",
+      "value": 0.029748429199410342,
+      "max": 0.06,
+      "basis": "chosen",
+      "note": "page grid against the refined runs"
+    },
+    "refined_gap": {
+      "kind": "value",
+      "value": 0.4284266000000001,
+      "rtol": 0.001
+    },
+    "refined_reaction_gap": {
+      "kind": "value",
+      "value": 0.371201958,
+      "rtol": 0.001
+    },
+    "refined_share": {
+      "kind": "value",
+      "value": 0.8664306978138143,
+      "rtol": 0.001
+    },
+    "refined_left": {
+      "kind": "bound",
+      "value": 0.7753967657470379,
+      "min": 0.65,
+      "max": 0.9,
+      "basis": "chosen",
+      "note": "refined runs"
+    },
+    "refined_returned": {
+      "kind": "value",
+      "value": 0.6622867581196564,
+      "rtol": 0.001
+    },
+    "offline_min": {
+      "kind": "bound",
+      "value": 0.74,
+      "min": 0.65,
+      "basis": "chosen",
+      "note": "4 offline runs of the second code"
+    },
+    "offline_max": {
+      "kind": "bound",
+      "value": 0.81,
+      "max": 0.9,
+      "basis": "chosen",
+      "note": "4 offline runs of the second code"
+    },
+    "order_axial": {
+      "kind": "bound",
+      "value": 1.043335533121373,
+      "min": 0.8,
+      "max": 1.3,
+      "basis": "chosen",
+      "note": "upwind convection, self-convergence, 8-16-32 cells"
+    },
+    "newton_tolerance": {
+      "kind": "bound",
+      "value": 2.220446049250313e-16,
+      "max": 1e-06,
+      "basis": "tolerance",
+      "note": "kWh/m3, 3 x 4 cells, page setting against a step below 1e-9"
+    },
+    "jacobian": {
+      "kind": "bound",
+      "value": 6.45151861588022e-07,
+      "max": 0.0001,
+      "basis": "tolerance",
+      "note": "central differences"
+    },
+    "salt_balance": {
+      "kind": "bound",
+      "value": 8.881784197001252e-16,
+      "max": 1e-10,
+      "basis": "identity",
+      "note": "relative to the charge, all runs"
+    }
+  },
+  "quoted": {
+    "refined_reaction_gap": [
+      "0.37"
+    ],
+    "refined_gap": [
+      "0.43"
+    ],
+    "table3_gap_k10": [
+      "0.32"
+    ],
+    "table3_gap_k1": [
+      "0.42"
+    ],
+    "reaction_gap": [
+      "0.36"
+    ],
+    "gap": [
+      "0.43"
+    ]
+  },
+  "breaks": {
+    "E_NMO": [
+      "no salt flux at the membrane, NMO at k x 1",
+      "rate constants x 1000 in both base cells",
+      "energy summed with the voltage at the end of each step",
+      "NTP cell in the place of the NMO cell"
+    ],
+    "E_NTP": [
+      "plateau of NTP 8 times steeper in the NTP cell",
+      "rate constants x 1000 in both base cells",
+      "energy summed with the voltage at the end of each step",
+      "NTP cell in the place of the NMO cell"
+    ],
+    "E_NMO_k1000": [
+      "rate constants x 1000 in both base cells",
+      "energy summed with the voltage at the end of each step",
+      "NTP cell in the place of the NMO cell"
+    ],
+    "E_NTP_k1000": [
+      "plateau of NTP 8 times steeper in the NTP cell",
+      "rate constants x 1000 in both base cells",
+      "NTP cell in the place of the NMO cell"
+    ],
+    "reaction_NMO": [
+      "no salt flux at the membrane, NMO at k x 1",
+      "rate constants x 1000 in both base cells",
+      "NTP cell in the place of the NMO cell"
+    ],
+    "reaction_NTP": [
+      "plateau of NTP 8 times steeper in the NTP cell",
+      "rate constants x 1000 in both base cells",
+      "NTP cell in the place of the NMO cell"
+    ],
+    "gap": [
+      "no salt flux at the membrane, NMO at k x 1",
+      "plateau of NTP 8 times steeper in the NTP cell",
+      "rate constants x 1000 in both base cells",
+      "energy summed with the voltage at the end of each step",
+      "NTP cell in the place of the NMO cell"
+    ],
+    "reaction_gap": [
+      "plateau of NTP 8 times steeper in the NTP cell",
+      "rate constants x 1000 in both base cells",
+      "NTP cell in the place of the NMO cell"
+    ],
+    "share_reaction": [
+      "no salt flux at the membrane, NMO at k x 1",
+      "rate constants x 1000 in both base cells"
+    ],
+    "gap_left_k1000": [
+      "no salt flux at the membrane, NMO at k x 1",
+      "plateau of NTP 8 times steeper in the NTP cell",
+      "rate constants x 1000 in both base cells"
+    ],
+    "returned_NTP": [
+      "plateau of NTP 8 times steeper in the NTP cell",
+      "NTP cell in the place of the NMO cell"
+    ],
+    "saved_NTP": [
+      "plateau of NTP 8 times steeper in the NTP cell",
+      "rate constants x 1000 in both base cells",
+      "NTP cell in the place of the NMO cell"
+    ],
+    "gather_NTP": [
+      "plateau of NTP 8 times steeper in the NTP cell",
+      "rate constants x 1000 in both base cells",
+      "NTP cell in the place of the NMO cell"
+    ],
+    "gather_NMO": [
+      "no salt flux at the membrane, NMO at k x 1",
+      "NTP cell in the place of the NMO cell"
+    ],
+    "gather_NTP_k1": [
+      "plateau of NTP 8 times steeper in the NTP cell",
+      "rate constants x 1000 in both base cells",
+      "NTP cell in the place of the NMO cell"
+    ],
+    "gather_NTP_k1000": [
+      "plateau of NTP 8 times steeper in the NTP cell",
+      "rate constants x 1000 in both base cells",
+      "NTP cell in the place of the NMO cell"
+    ],
+    "removal_NMO": [
+      "no salt flux at the membrane, NMO at k x 1",
+      "NTP cell in the place of the NMO cell"
+    ],
+    "removal_NTP": [
+      "plateau of NTP 8 times steeper in the NTP cell",
+      "rate constants x 1000 in both base cells",
+      "NTP cell in the place of the NMO cell"
+    ],
+    "route_gap": [
+      "no salt flux at the membrane, NMO at k x 1",
+      "plateau of NTP 8 times steeper in the NTP cell",
+      "rate constants x 1000 in both base cells",
+      "energy summed with the voltage at the end of each step",
+      "NTP cell in the place of the NMO cell"
+    ],
+    "scheme_gap": [
+      "no salt flux at the membrane, NMO at k x 1",
+      "plateau of NTP 8 times steeper in the NTP cell",
+      "rate constants x 1000 in both base cells",
+      "energy summed with the voltage at the end of each step",
+      "NTP cell in the place of the NMO cell"
+    ],
+    "grid_error_E": [
+      "no salt flux at the membrane, NMO at k x 1",
+      "plateau of NTP 8 times steeper in the NTP cell",
+      "rate constants x 1000 in both base cells",
+      "energy summed with the voltage at the end of each step",
+      "NTP cell in the place of the NMO cell"
+    ],
+    "grid_error_reaction": [
+      "no salt flux at the membrane, NMO at k x 1",
+      "plateau of NTP 8 times steeper in the NTP cell",
+      "rate constants x 1000 in both base cells",
+      "NTP cell in the place of the NMO cell"
+    ],
+    "salt_balance": [
+      "no salt flux at the membrane, NMO at k x 1"
+    ],
+    "slope_NTP": [
+      "plateau of NTP 8 times steeper in the NTP cell"
+    ],
+    "refined_gap": [
+      "refined comparison with the rate constants x 1000 at k x 1",
+      "refined runs of the two cells interchanged"
+    ],
+    "refined_reaction_gap": [
+      "refined comparison with the rate constants x 1000 at k x 1",
+      "refined runs of the two cells interchanged"
+    ],
+    "refined_share": [
+      "refined comparison with the rate constants x 1000 at k x 1"
+    ],
+    "refined_left": [
+      "refined comparison with the rate constants x 1000 at k x 1"
+    ],
+    "refined_returned": [
+      "refined runs of the two cells interchanged"
+    ],
+    "table3_left": [
+      "energy of NTP taken from the row for 1 S/m in Table III",
+      "Table III with its rate constants as printed"
+    ],
+    "table3_left_lo": [
+      "energy of NTP taken from the row for 1 S/m in Table III"
+    ],
+    "table3_left_hi": [
+      "Table III with its rate constants as printed"
+    ],
+    "table3_gap_k1": [
+      "energy of NTP taken from the row for 1 S/m in Table III",
+      "the tenfold rate constant on both sides of Table III"
+    ],
+    "table3_gap_k10": [
+      "Table III with its rate constants as printed"
+    ],
+    "table3_worst": [
+      "energy of NTP taken from the row for 1 S/m in Table III",
+      "Table III with its rate constants as printed"
+    ],
+    "gap_left_k10": [
+      "k x 1 instead of k x 10"
+    ],
+    "E_NMO_k10": [
+      "k x 1 instead of k x 10"
+    ],
+    "E_NTP_k10": [
+      "k x 1 instead of k x 10"
+    ],
+    "saved_tilted": [
+      "plateau slope of the paper in the steeper case"
+    ],
+    "gather_tilted": [
+      "plateau slope of the paper in the steeper case"
+    ],
+    "slope_tilted": [
+      "plateau slope of the paper in the steeper case"
+    ],
+    "split_closes": [
+      "concentration term left out of the split"
+    ],
+    "util_gap_NTP": [
+      "utilisation on the printed 16.1 mAh/cm2"
+    ],
+    "pore_velocity_um_s": [
+      "pore velocity as porosity times superficial velocity (p. A534)"
+    ],
+    "residence_time_s": [
+      "pore velocity as porosity times superficial velocity (p. A534)"
+    ],
+    "excess_63": [
+      "minimum energy taken at 68 % removal"
+    ],
+    "excess_63_lo": [
+      "minimum energy taken at 68 % removal"
+    ],
+    "front_flat": [
+      "current spread evenly along the channel"
+    ],
+    "front_gap": [
+      "current spread evenly along the channel",
+      "front without the credit dU/2"
+    ],
+    "removal_gap": [
+      "removal without the factor for the water recovery",
+      "removal with the pores as rich as the outlet"
+    ],
+    "reservoir_ratio": [
+      "printed reservoir profile against half the source"
+    ],
+    "offline_min": [
+      "steeper plateau added to the offline set"
+    ],
+    "offline_max": [
+      "Table III as printed added to the offline set"
+    ],
+    "order_axial": [
+      "central instead of upwind convection"
+    ],
+    "newton_tolerance": [
+      "Newton stopped at a step of 0.3"
+    ],
+    "jacobian": [
+      "1 % error in one derivative of the Jacobian"
+    ]
+  },
+  "rows": {
+    "defined": 26,
+    "recorded": 26
+  }
+}
