@@ -1,0 +1,37 @@
+dataset_id: gupta2006-fig10-surface-co2
+title: 'Fig. 10 of Gupta et al. (2006): surface CO2 during current pulses'
+status: complete
+source:
+  authors:
+  - Gupta, N.
+  - Gattrell, M.
+  - MacDougall, B.
+  year: 2006
+  title: Calculation for the cathode surface concentrations in the electrochemical reduction of CO2 in KHCO3 solutions
+  container: Journal of Applied Electrochemistry 36(2), 161-172
+  doi: 10.1007/s10800-005-9058-y
+  access: PDF held outside the repository, lawful access. No PDF and no page image is stored in this repository.
+  licence: all rights reserved (facts extracted; no figure or page image is reproduced)
+acquisition:
+  method: digitised
+  resolution: "one value per 0.25 s, middle of the line (600 dpi)"
+  figure: Fig. 10, journal page 170
+  tool: poppler pdfimages + digitise_gupta.py (numpy, scipy.ndimage; kept with the maintainers' build notes)
+  procedure: 600 dpi one-bit image. Middle of the thick line in each pixel column, one value per 0.25 s; a value
+    window leaves out labels and dashed lines. No model value enters the script.
+  operator: Claude Opus 5.6 (assisted)
+  date: '2026-12-24'
+  estimated_error: +-0.0002 mol/L
+  completeness: 76 points on 0.25 to 19.75 s, the switching times left out
+conditions: MODEL results of the paper, not measurements. 0.1 M KHCO3, 0.01 cm, 50 A/m2 for 5 s, then 0 for 5 s,
+  repeated.
+columns:
+- name: t_s
+  unit: s
+  description: time
+- name: co2_M
+  unit: mol/L
+  description: calculated surface CO2
+redistribution_basis: >
+  Numerical values are facts, not protected by copyright; the points were extracted for scientific research. The
+  original figure image is not reproduced.

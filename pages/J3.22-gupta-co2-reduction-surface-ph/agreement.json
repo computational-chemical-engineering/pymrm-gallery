@@ -1,0 +1,378 @@
+{
+  "page": "J3.22",
+  "format": 2,
+  "env": {
+    "pymrm": "3.4.1",
+    "numpy": "2.5.4",
+    "scipy": "1.18.1",
+    "openblas_coretype": "Haswell",
+    "threads": "1"
+  },
+  "metrics": {
+    "oh_per_electron": {
+      "kind": "bound",
+      "value": 0.9500000000000001,
+      "min": 0.949999999999,
+      "max": 0.9500000000009999,
+      "basis": "identity",
+      "note": "electron count of Table 3 with hydrogen; zero gap by construction"
+    },
+    "base_co2": {
+      "kind": "value",
+      "value": 0.024657667874515385,
+      "rtol": 0.002,
+      "unit": "mol/L"
+    },
+    "base_pH": {
+      "kind": "value",
+      "value": 9.340548666237297,
+      "rtol": 0.0003
+    },
+    "equilibrium_co2": {
+      "kind": "value",
+      "value": 0.005185170352833937,
+      "rtol": 0.002,
+      "unit": "mol/L"
+    },
+    "equilibrium_pH": {
+      "kind": "value",
+      "value": 8.365949363630014,
+      "rtol": 0.0003
+    },
+    "none_co2": {
+      "kind": "value",
+      "value": 0.030171258645933605,
+      "rtol": 0.002,
+      "unit": "mol/L"
+    },
+    "none_pH": {
+      "kind": "value",
+      "value": 9.432533964701285,
+      "rtol": 0.0003
+    },
+    "water_co2": {
+      "kind": "value",
+      "value": 0.023037606407234262,
+      "rtol": 0.002,
+      "unit": "mol/L"
+    },
+    "water_pH": {
+      "kind": "value",
+      "value": 9.304711117623299,
+      "rtol": 0.0003
+    },
+    "crossover_pH": {
+      "kind": "value",
+      "value": 8.796319216250783,
+      "rtol": 1e-06
+    },
+    "colloc_gap_pH": {
+      "kind": "bound",
+      "value": 2.4272357295629376e-05,
+      "max": 0.001,
+      "basis": "chosen",
+      "note": "threshold of the page's plan, set with the planning value known"
+    },
+    "colloc_gap_co2": {
+      "kind": "bound",
+      "value": 3.063677645864793e-05,
+      "max": 0.005,
+      "basis": "chosen",
+      "note": "threshold of the page's plan, set with the planning value known"
+    },
+    "position": {
+      "kind": "bound",
+      "value": 0.2206664247216677,
+      "min": 0.21,
+      "max": 0.23,
+      "basis": "chosen",
+      "note": "threshold of the page's plan, set with the planning value known"
+    },
+    "limit_gap_equilibrium": {
+      "kind": "bound",
+      "value": 0.004052817143508136,
+      "max": 0.01,
+      "basis": "chosen",
+      "note": "threshold of the page's plan, set with the planning value known"
+    },
+    "limit_gap_none": {
+      "kind": "bound",
+      "value": 0.00033606501803618016,
+      "max": 0.01,
+      "basis": "chosen",
+      "note": "threshold of the page's plan, set with the planning value known"
+    },
+    "fig6a_gap": {
+      "kind": "bound",
+      "value": 0.03132756325221564,
+      "max": 0.04,
+      "basis": "chosen",
+      "note": "threshold of the page's plan, set with the planning value known"
+    },
+    "fig6a_as_printed": {
+      "kind": "value",
+      "value": 1.0498225506651693,
+      "rtol": 0.02
+    },
+    "fig6a_with_hydrogen": {
+      "kind": "value",
+      "value": 0.1952951333440005,
+      "rtol": 0.02
+    },
+    "fig6_fitted_corrected": {
+      "kind": "value",
+      "value": 0.014867443066169272,
+      "rtol": 0.05
+    },
+    "fig6_fitted_printed": {
+      "kind": "value",
+      "value": 0.19532701471305458,
+      "rtol": 0.05
+    },
+    "free_fit_ratio": {
+      "kind": "bound",
+      "value": 1.2626613116928898,
+      "min": 1.1,
+      "basis": "chosen",
+      "note": "threshold of the page's plan, set with the planning value known"
+    },
+    "pulse_gap_on": {
+      "kind": "bound",
+      "value": 0.01198308631357925,
+      "max": 0.02,
+      "basis": "chosen",
+      "note": "threshold of the page's plan, set with the planning value known"
+    },
+    "pulse_gap_rest": {
+      "kind": "bound",
+      "value": 0.0072498066222994595,
+      "max": 0.02,
+      "basis": "chosen",
+      "note": "threshold of the page's plan, set with the planning value known"
+    },
+    "pulse_gap_mean": {
+      "kind": "bound",
+      "value": 8.377277006185041e-05,
+      "max": 0.0002,
+      "basis": "chosen",
+      "note": "threshold of the page's plan, set with the planning value known"
+    },
+    "pulse_rest_pH": {
+      "kind": "value",
+      "value": 8.3172498066223,
+      "rtol": 0.0005
+    },
+    "water_rest_pH": {
+      "kind": "value",
+      "value": 6.898125553157134,
+      "rtol": 0.0005
+    },
+    "rest_drop_min": {
+      "kind": "bound",
+      "value": 0.9951681016963523,
+      "min": 0.5,
+      "basis": "chosen",
+      "note": "threshold of the page's plan, set with the planning value known"
+    },
+    "rest_drop_half_molar": {
+      "kind": "value",
+      "value": 0.31618773084941054,
+      "rtol": 0.02,
+      "note": "second route, 0.5 M KHCO3, otherwise the paper's pulse"
+    },
+    "route_gap": {
+      "kind": "bound",
+      "value": 6.139967210216923e-06,
+      "max": 0.01,
+      "basis": "chosen",
+      "note": "threshold of the page's plan, set with the planning value known"
+    },
+    "grid_order": {
+      "kind": "value",
+      "value": 2.3240010535553175,
+      "rtol": 0.02,
+      "note": "misses the planned window 1.8 to 2.2"
+    },
+    "newton_share": {
+      "kind": "bound",
+      "value": 1.0881953218264963e-05,
+      "max": 0.001,
+      "basis": "tolerance",
+      "note": "change of the pH from the Newton tolerance over the finest grid difference"
+    },
+    "time_order": {
+      "kind": "bound",
+      "value": 1.8956019003384013,
+      "min": 1.8,
+      "max": 2.2,
+      "basis": "theory",
+      "note": "backward Euler with step doubling and extrapolation"
+    }
+  },
+  "quoted": {
+    "base_co2": [
+      "0.0247"
+    ],
+    "equilibrium_co2": [
+      "0.0052"
+    ],
+    "none_co2": [
+      "0.0302"
+    ],
+    "water_co2": [
+      "0.0230"
+    ],
+    "crossover_pH": [
+      "8.8"
+    ],
+    "water_rest_pH": [
+      "6.9"
+    ],
+    "pulse_rest_pH": [
+      "8.3"
+    ]
+  },
+  "breaks": {
+    "oh_per_electron": [
+      "Eq. 16 as printed (no hydrogen), steady"
+    ],
+    "base_co2": [
+      "Eq. 16 as printed (no hydrogen), steady",
+      "Table 2 as printed, steady",
+      "reference viscosity 0.890, steady",
+      "k1f = 2230",
+      "k1f ten times higher"
+    ],
+    "base_pH": [
+      "Eq. 16 as printed (no hydrogen), steady",
+      "Table 2 as printed, steady",
+      "reference viscosity 0.890, steady",
+      "k1f = 2230",
+      "k1f ten times higher"
+    ],
+    "equilibrium_co2": [
+      "Eq. 16 as printed (no hydrogen), steady",
+      "Table 2 as printed, steady",
+      "reference viscosity 0.890, steady"
+    ],
+    "equilibrium_pH": [
+      "Eq. 16 as printed (no hydrogen), steady",
+      "Table 2 as printed, steady",
+      "reference viscosity 0.890, steady"
+    ],
+    "none_co2": [
+      "reference viscosity 0.890, steady"
+    ],
+    "none_pH": [
+      "Eq. 16 as printed (no hydrogen), steady",
+      "Table 2 as printed, steady",
+      "reference viscosity 0.890, steady"
+    ],
+    "water_co2": [
+      "Eq. 16 as printed (no hydrogen), steady",
+      "Table 2 as printed, steady",
+      "reference viscosity 0.890, steady",
+      "k1f = 2230",
+      "k1f ten times higher"
+    ],
+    "water_pH": [
+      "Eq. 16 as printed (no hydrogen), steady",
+      "Table 2 as printed, steady",
+      "reference viscosity 0.890, steady",
+      "k1f = 2230",
+      "k1f ten times higher"
+    ],
+    "crossover_pH": [
+      "k1f = 2230",
+      "k1f ten times higher"
+    ],
+    "colloc_gap_pH": [
+      "Eq. 16 as printed (no hydrogen), steady",
+      "Table 2 as printed, steady",
+      "reference viscosity 0.890, steady",
+      "k1f = 2230",
+      "k1f ten times higher"
+    ],
+    "colloc_gap_co2": [
+      "Eq. 16 as printed (no hydrogen), steady",
+      "Table 2 as printed, steady",
+      "reference viscosity 0.890, steady",
+      "k1f = 2230",
+      "k1f ten times higher"
+    ],
+    "position": [
+      "Table 2 as printed, steady",
+      "reference viscosity 0.890, steady",
+      "k1f = 2230",
+      "k1f ten times higher"
+    ],
+    "pulse_gap_on": [
+      "Eq. 16 as printed (no hydrogen), pulse",
+      "Table 2 as printed, pulse"
+    ],
+    "pulse_gap_rest": [
+      "Eq. 16 as printed (no hydrogen), pulse",
+      "Table 2 as printed, pulse"
+    ],
+    "pulse_gap_mean": [
+      "Eq. 16 as printed (no hydrogen), pulse",
+      "Table 2 as printed, pulse"
+    ],
+    "pulse_rest_pH": [
+      "Eq. 16 as printed (no hydrogen), pulse",
+      "Table 2 as printed, pulse"
+    ],
+    "fig6a_gap": [
+      "Eq. 16 as printed (no hydrogen), Fig. 6a",
+      "Table 2 as printed, Fig. 6a",
+      "reference viscosity 0.890, Fig. 6a"
+    ],
+    "fig6a_as_printed": [
+      "reference viscosity 0.890, corrections"
+    ],
+    "fig6a_with_hydrogen": [
+      "reference viscosity 0.890, corrections"
+    ],
+    "fig6_fitted_corrected": [
+      "reference viscosity 0.890, corrections"
+    ],
+    "fig6_fitted_printed": [
+      "reference viscosity 0.890, corrections"
+    ],
+    "limit_gap_equilibrium": [
+      "k1f x 100 instead of x 1e8, x 1e-2 instead of x 1e-7",
+      "limits compared with k2f = 1e8"
+    ],
+    "limit_gap_none": [
+      "limits compared with k2f = 1e8"
+    ],
+    "free_fit_ratio": [
+      "free fit to points computed with Table 2 as printed"
+    ],
+    "water_rest_pH": [
+      "kw = 0.0037, rest"
+    ],
+    "rest_drop_min": [
+      "kw = 0.0037, rest"
+    ],
+    "rest_drop_half_molar": [
+      "kw = 0.0037, rest in 0.5 M"
+    ],
+    "route_gap": [
+      "CO2 + H2O in the four-species route only"
+    ],
+    "grid_order": [
+      "uniform mesh"
+    ],
+    "newton_share": [
+      "Newton stopped after its first step"
+    ],
+    "time_order": [
+      "time steps without extrapolation"
+    ]
+  },
+  "rows": {
+    "defined": 20,
+    "recorded": 20
+  }
+}
