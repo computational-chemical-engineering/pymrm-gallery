@@ -27,8 +27,8 @@
 # **Catalog ID:** `A3.11` · **Structures:** `S6`, `S7` · **Tier:** T1
 #
 # A wall-heated packed bed is usually described with two numbers: an effective radial conductivity, written as a
-# radial Peclet number (large when the bed conducts badly), and an apparent wall heat transfer coefficient, written
-# as a wall Biot number (large when the wall resists little). Dixon and Cresswell derive both from a two-phase model, in which
+# radial Peclet number (at a given flow, large when the bed conducts badly), and an apparent wall heat transfer
+# coefficient, written as a wall Biot number (large when the wall resists little compared with the bed). Dixon and Cresswell derive both from a two-phase model, in which
 # fluid and solid each have a temperature, a conductivity and a wall coefficient. They solve the two-phase
 # bed and the one-phase bed with one radial collocation point and match the two solutions. This page solves the
 # two-phase bed in full and asks which effective parameters it has.
@@ -186,6 +186,8 @@ def say(text, **v):
 # The relations are for steady state: the authors' reply to Vortmeyer and Berninger (Cresswell and Dixon 1982, p. 511) says that
 # the case they considered "was that of *steady state* heat transfer in a packed tubular bed with heat exchange at the wall" and that the
 # optimal relations between the effective parameters and those of the two-phase model "are *quite* different" for the transient adiabatic bed.
+# The same reply says that Dixon (1980, a meeting paper, not consulted) "has provided a numerical comparison of the one-phase and
+# two-phase models and presented experimental data tending to confirm the validity of the parameter relations" (p. 513).
 #
 # **CHOSEN by the page** (the paper does not print them):
 #
@@ -217,8 +219,10 @@ print(f"width of the wall layer of the model, (N_F + N_S)^(-1/2) = {_wl:.3f} R =
 #   about 0.03 (at five symbols one end is hidden by a drawn curve); and the two drawn curves of Eq. 24.
 # - **Check values:** computed by an independent script, not by the page.
 #
-# The other measurements in the paper are in figures that this page does not digitise. Two bear on the formulas. Fig. 2 compares
-# Eq. 37, which rests on $Bi = Bi_f$, with measured Biot numbers (R7). Fig. 4 compares Eq. 24 with the metallic packings of Gunn and Khalid
+# The other measurements in the paper are in figures that this page does not digitise. Four bear on the formulas. Fig. 2 compares
+# Eq. 37, which rests on $Bi = Bi_f$, with measured Biot numbers (R7). Fig. 3 replots data of Fig. 2 as Nusselt numbers against
+# Eq. 39, which combines Eqs. 22 and 24 (p. 668). Fig. 6 compares the limit of Eq. 23 for large $d_t/d_p$ with axial Peclet
+# numbers (p. 670). Fig. 4 compares Eq. 24 with the metallic packings of Gunn and Khalid
 # ($d_t/d_p$ 13.6 to 14.9): the paper finds that the prediction "lies within the data", which "appear to have a greater slope" (p. 670).
 
 # %%
@@ -306,7 +310,7 @@ say("**Scope.** These factors are for case (1), $Re$ = 50 on the packing that th
     "deep bed, $Bi_s = \\infty$; Eq. 30 is used at all of them, also outside its printed range) the full bed has <<a:.2f>> to <<b:.2f>> times $Bi_f$ and <<c:.2f>> to <<d:.2f>> times Eq. 24. "
     "For case (1) the verdict also needs a solid that touches the wall well enough: far downstream the full bed is within 10 % of Eq. 22 below $Bi_s$ = <<e:.2f>> "
     "and within 10 % of Eq. 24 below <<f:.2f>> (down to $Bi_s = Bi_f$); at 10 $d_p$ the two values are <<e10:.2f>> and <<f10:.2f>>. The paper's own lower bound, Eq. 34, is <<g:.2f>>. "
-    "At the paper's case (2), $Re$ = 1, this does not hold in the same way: from $Bi_s$ = <<g:.2f>> to infinity the full bed's radial Peclet number changes by <<k:.2f>> and that of Eq. 24 by <<l:.2f>>, "
+    "At the paper's case (2), $Re$ = 1, this does not hold in the same way: from $Bi_s$ = <<g:.2f>> to infinity the full bed's radial Peclet number rises by <<k:.2f>> while that of Eq. 24 falls by <<l:.2f>>, "
     "while its Biot number changes by <<m:.2f>>. Most of the <<k:.2f>> comes from $Pe'_A$, which the fit takes from Eq. 23: with one value of $Pe'_A$ at both ends (<<n:.2f>>) the change is <<o:.3f>>.",
     a=B["cond_f_Bi_min"], b=B["cond_f_Bi_max"], c=B["cond_f_PeR_min"], d=B["cond_f_PeR_max"], e=B["flip_Bi"], f=B["flip_PeR"], g=M.C0.low_bis,
     e10=B["flip_Bi_10"], f10=B["flip_PeR_10"], k=B["case2_PeR"], l=B["case2_PeR24"], m=B["case2_Bi"], n=B["case2_PeA"], o=B["case2_PeR_one_PeA"])
@@ -842,8 +846,8 @@ print(f"run time (here {time.time() - T_START:.1f} s; " + ", ".join(f"{k} {v:.1f
 
 # %%
 say("- **Take Eqs. 22 to 24 as a set, for steady state, and not at low $Re$.** At the page's eight conditions ($Re$ 50 to 1000, infinite $Bi_s$) their decay rate is "
-    "<<a:.2f>> to <<b:.2f>> times that of the deep two-phase bed; at the paper's case (2) ($Re$ = 1) it is <<c:.2f>> times. Eq. 24 combined with the full bed's own Biot number "
-    "gives <<d:.2f>> to <<e:.2f>> times at the eight conditions. The two-phase model's own rate is `deep_parameters(g)[\"mu\"]`.",
+    "<<a:.2f>> to <<b:.2f>> times that of the deep two-phase bed; at the paper's case (2) ($Re$ = 1) it is <<c:.2f>> times (the paper itself says that \"Nothing definite can be said at present on the Bi vs. Re relationship at low values of Re (say Re < 40)\", p. 668). Eq. 24 combined with the full bed's own Biot number "
+    "gives <<d:.2f>> to <<e:.2f>> times at the eight conditions: further off than the set, except at $Re$ = 1000 and $k_{rs}/k_g$ = 8.3, where the two are equally far off (<<a:.2f>> and <<d:.2f>>). The two-phase model's own rate is `deep_parameters(g)[\"mu\"]`.",
     a=B["cond_set_min"], b=B["cond_set_max"], c=B["case2_set"], d=B["cond_mix_min"], e=B["cond_mix_max"])
 
 # %% [markdown]

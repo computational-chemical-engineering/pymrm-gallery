@@ -2722,7 +2722,7 @@ models:
       which of the two effective parameters takes up the contact between solid and wall when both models
       are solved without that approximation, sets both against the radial Peclet numbers the paper fitted to its measurements, and re-derives
       the reduction of Yagi and Wakao from the printed ratios and sets it against the printed least-squares Biot numbers.
-      At Re = 50 to 1000 the contact shows up in the apparent wall Biot number and hardly in the radial Peclet number; the
+      In the two-phase bed at Re = 50 to 1000 the contact shows up in the apparent wall Biot number and hardly in the radial Peclet number; the
       measured radial Peclet numbers lie with the formulas but, the solid/wall coefficient not being measured, do not show
       which parameter carries it.
     section: A
