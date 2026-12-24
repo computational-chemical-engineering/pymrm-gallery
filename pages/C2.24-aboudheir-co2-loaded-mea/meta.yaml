@@ -2,7 +2,7 @@
 # models.yaml is canonical; this file must not contradict it.
 id: C2.24
 slug: aboudheir-co2-loaded-mea
-title: "The termolecular rate law for CO2 in loaded MEA, tested on two solutions with equal free MEA (Aboudheir et al. 2003)"
+title: "The termolecular rate law for CO2 in loaded MEA, tested on two solutions with nearly equal free MEA (Aboudheir et al. 2003)"
 section: C
 status: planned
 tier: T1
@@ -77,7 +77,8 @@ adds: >
 agreement: >
   At about 2.1 mol/dm3 free MEA the measured rate constant per mole of free MEA is larger in the 3 mol/dm3 solution than in the
   5 mol/dm3 solution, at 303 to 333 K by more than positive constants in the law can give at equal density. The law predicts less
-  absorption than measured in all runs of the second data set. The values are printed on the page and checked by CI.
+  absorption than measured in all runs of the second data set. Between 3 and 5 mol/dm3 its error goes with the total MEA;
+  the cause is not established. The values are printed on the page and checked by CI.
 
 caveats: >
   Rate constants are read from figures (two independent readings); total MEA and loading of each marker are inferred; density,

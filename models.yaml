@@ -5132,12 +5132,13 @@ models:
 
   - id: C2.24
     slug: aboudheir-co2-loaded-mea
-    title: "The termolecular rate law for CO2 in loaded MEA, tested on two solutions with equal free MEA (Aboudheir et al. 2003)"
+    title: "The termolecular rate law for CO2 in loaded MEA, tested on two solutions with nearly equal free MEA (Aboudheir et al. 2003)"
     description: >
       The termolecular rate law that Aboudheir et al. fitted to laminar-jet absorption of CO2 in loaded, concentrated
       aqueous MEA, set against the two data sets of the same paper. At nearly equal free MEA of about
       2.1 mol/dm3 the measured apparent rate constant is larger in a 3 mol/dm3 solution with little CO2 than in a 5 mol/dm3
-      solution with more, at 303 to 333 K by more than positive constants in the law can give at equal density. A transient penetration model with the reversible reaction and the charge balance
+      solution with more, at 303 to 333 K by more than positive constants in the law can give at equal density.
+      Between 3 and 5 mol/dm3 the error of the law goes with the total MEA; the cause is not established. A transient penetration model with the reversible reaction and the charge balance
       shows how much depletion of MEA at the interface contributes. The page gives the size and sign of the error of the law per
       solution and what it does to a packing height.
     section: C

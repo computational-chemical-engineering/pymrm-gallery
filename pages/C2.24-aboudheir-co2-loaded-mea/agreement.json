@@ -803,8 +803,14 @@
     "one_total_of": [
       "20"
     ],
-    "one_load_most": [
-      "5%"
+    "one_load_step": [
+      "8%"
+    ],
+    "one_total_least": [
+      "2%"
+    ],
+    "one_total_most": [
+      "16%"
     ],
     "c14_low": [
       "15%"
