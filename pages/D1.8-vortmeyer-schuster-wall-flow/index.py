@@ -29,8 +29,8 @@
 # **Near the wall of a packed tube the packing is loose, and the gas or liquid runs faster there. For spheres in a tube
 # 9.3 sphere diameters wide, at Reynolds numbers of 4 to 532, the closed velocity formula of Vortmeyer and Schuster (1983) sends 1.5 to 1.9 times as
 # much flow through the outer half sphere diameter as Giese et al. (1998) measured inside the bed (20 to 25 % of the
-# total, integrated here from their figure, model shares by the same rule). Uniform flow gives 0.76 to 0.99 times the measured share, because the slow
-# ring behind the fast stream at the wall takes back about half or more of the stream's extra flow. Giese et al. found that the equation behind the formula
+# total, integrated here from their figure, model shares by the same rule). Uniform flow gives 0.76 to 0.99 times the measured share, because the fast
+# stream at the wall and the slow ring behind it largely cancel. Giese et al. found that the equation behind the formula
 # describes their profiles, stream and ring, when it is solved with the measured voidage and a viscosity raised to fit
 # them. So do not take the wall flow of such a bed from the closed formula: solve the equation, with a voidage measured
 # in your own bed and the viscosity that Giese et al. fitted for spheres.**
@@ -553,8 +553,8 @@ say("""**Closed formula.** At the marker points it gives <<a:.2f>> to <<b:.2f>> 
 not the main difference: <<p0:.2f>> to <<p1:.2f>> against highest markers of <<q0:.2f>> to <<q1:.2f>>. Its peak is wide: a smooth
 averaged voidage has no dense ring at $0.5\\,d_p$, and the velocity stays high there, while the markers fall below <<w:.1f>>.
 
-**Uniform flow** ($u=1$ everywhere) gives <<ua:.2f>> to <<ub:.2f>> times the measured share by the same rule: the slow ring behind the fast stream
-at the wall takes back about half or more of the stream's extra flow. The share therefore judges the closed formula but not the equation.
+**Uniform flow** ($u=1$ everywhere) gives <<ua:.2f>> to <<ub:.2f>> times the measured share by the same rule: the fast stream at the wall
+and the slow ring behind it largely cancel. The share therefore judges the closed formula but not the equation.
 The profile does: the rms difference of $u$ from the <<k0:d>> to <<k1:d>> markers next to the wall (to about $0.5\\,d_p$), each run moved by at most
 $0.04\\,d_p$ (the best move for each model), is <<ea:.2f>> to <<eb:.2f>> for the equation with the measured voidage and fitted viscosities,
 <<ec:.2f>> to <<ed:.2f>> for uniform flow and <<ee:.2f>> to <<ef:.2f>> for the closed formula. Without the move the equation gives <<eu:.2f>> at
@@ -565,7 +565,7 @@ measured share, close to the closed formula. Only the voidage changed to the mea
 <<f:.2f>> (this also lowers the mean voidage of the bed from <<mv:.2f>> to <<mb:.2f>>). Only the viscosity changed to the fitted one: <<g:.2f>> to <<h:.2f>>. With de Klerk's correlation, which needs only the voidage far from the
 wall (here <<dk:.3f>>, where its branches meet), and the fitted viscosities: <<i:.2f>> to <<j:.2f>>; with <<eo:.2f>> there: <<oa:.2f>> to <<ob:.2f>>.
 
-**The voidage curve alone is not enough at high Reynolds number.** With de Klerk's correlation (<<dk:.3f>> far from the wall) and the viscosity of the fluid the ratio at $Re_p$ 532 is <<kk:.2f>> by the same rule, no better than the <<ff:.2f>>
+**The voidage curve alone is not enough at high Reynolds number.** With de Klerk's correlation and the viscosity of the fluid the ratio at $Re_p$ 532 is <<kk:.2f>> by the same rule, above the <<ff:.2f>>
 of the closed formula. With the measured voidage it is <<bb:.2f>>.
 
 Vortmeyer and Schuster show the direction themselves: with an oscillating voidage, which they call "more realistic", their flow has a minimum
@@ -952,9 +952,9 @@ print(f"run time (here {time.time() - T_START:.0f} s)")
 # %%
 say("""In the bed of this page the route with `deklerk_continuous_eps_b()` (<<e0:.3f>>) gives <<a:.1f>> to <<b:.1f>> times the measured share;
 $\\varepsilon_b$ = <<e1:.2f>> instead lowers the ratios by <<c:.1f>> to <<d:.1f>>, to <<oa:.2f>> to <<ob:.2f>>, about those with the measured voidage (all to the markers, both by the marker rule).
-The measured voidage of this bed averages <<eb:.2f>> over whole waves (1.42 to 4.10 $d_p$): use the $\\varepsilon_b$ of your own bed. For $D/d_p$ 5 to 20 the closed formula gives <<g:.2f>> to <<h:.2f>> times the share of this route at $Re_p$ 100 to 532 and
+So use the $\\varepsilon_b$ of your own bed. For $D/d_p$ 5 to 20 the closed formula gives <<g:.2f>> to <<h:.2f>> times the share of this route at $Re_p$ 100 to 532 and
 <<p:.1f>> to <<q:.1f>> times at $Re_p$ 4 with $\\varepsilon_b$ = <<e0:.3f>>; with <<e1:.2f>> it gives <<r:.2f>> to <<t:.2f>> and <<u:.1f>> to <<v:.1f>> times (both exact integrals, Eq. 8 viscosity).""",
-    eb=float(np.mean(voidage(BASE.bed)(np.linspace(1.42, 4.10, 2001)))), e0=EPS_B, a=SH["deklerk_fitted_ratio_min"], b=SH["deklerk_fitted_ratio_max"], e1=BASE.eps_b_other,
+    e0=EPS_B, a=SH["deklerk_fitted_ratio_min"], b=SH["deklerk_fitted_ratio_max"], e1=BASE.eps_b_other,
     c=GA["deklerk_other_drop_min"], d=GA["deklerk_other_drop_max"], g=GA["gain_ratio_min"], h=GA["gain_ratio_max"], p=GA["gain_Re4_min"], q=GA["gain_Re4_max"],
     oa=GA["deklerk_other_ratio_min"], ob=GA["deklerk_other_ratio_max"], r=GA["gain_other_ratio_min"], t=GA["gain_other_ratio_max"],
     u=GA["gain_other_Re4_min"], v=GA["gain_other_Re4_max"])
