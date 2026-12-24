@@ -62,6 +62,6 @@ agreement: >
 
 caveats: >
   Dry gas with 15 % CO2, 25 C, 90 % purity and recovery, the basic four-step cycle, constant efficiencies. The two designs come from a
-  local search made offline. At the pump efficiency of the pilot plant the two
-  routes differ by less than 5 % in the page's model, and which one is cheaper depends on the designs compared. Drying the flue gas is not counted. The pilot-plant runs are not
+  local search made offline. Beside a compressor of 72 %, at the 30 % derived for the pumps of a pilot plant and if
+  the pump is equally efficient at both vacuum levels, the two routes differ by less than 5 % in the page's model, and which one is cheaper depends on the designs compared. Drying the flue gas is not counted. The pilot-plant runs are not
   simulated: the article draws pressures and outlet flows for run 1 (Fig. 7), but we found no feed rates as numbers in it.

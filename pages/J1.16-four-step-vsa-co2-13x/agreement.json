@@ -224,6 +224,12 @@
       "rtol": 0.02,
       "note": "turning ratio when the pump is a tenth better at 0.024 than at 0.017 bar"
     },
+    "better30": {
+      "kind": "value",
+      "value": 10.858892566390265,
+      "rtol": 0.02,
+      "note": "%, saving of compression with a pump of 0.30 at 0.017 bar and 0.33 at 0.024 bar"
+    },
     "mild_ratio": {
       "kind": "bound",
       "value": 0.5490682116831926,
@@ -479,6 +485,9 @@
     ],
     "turn_better": [
       "W with an adsorption pressure of 1 bar",
+      "sensitivity: pump 5 % instead of 10 % better at the milder vacuum"
+    ],
+    "better30": [
       "sensitivity: pump 5 % instead of 10 % better at the milder vacuum"
     ],
     "mild_ratio": [

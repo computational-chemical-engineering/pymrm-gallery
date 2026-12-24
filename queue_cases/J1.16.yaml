@@ -32,4 +32,10 @@ blocker: null
 notes: 'Second source: Krishnamurthy, S.; Rao, V. R.; Guntuka, S.; Sharratt, P.; Haghpanah, R.; Rajendran, A.; Amanullah, M.; Karimi, I. A.; Farooq, S.,
   AIChE Journal 60(5) 1830-1842 (2014), 10.1002/aic.14435. One number from Haghpanah, Nilam, Rajendran, Farooq, Karimi, AIChE Journal 59(12) 4735-4748
   (2013), 10.1002/aic.14192. Rajagopalan et al. (2016) was searched, not used. Structures corrected from S4+S5+S7+S10. The case file was stale (status needs-paper).'
+correction_search: >-
+  CORRECTION SEARCH 2026-12-24: Crossref has no update, erratum or relation for 10.1021/ie302658y, 10.1002/aic.14192 and 10.1002/aic.14435; one web
+  search for the first found none. Maring and Webley (10.1016/j.ijggc.2013.01.009) HAS a corrigendum, Int. J. Greenhouse Gas Control 29 (2014)
+  279-280, 10.1016/j.ijggc.2014.08.005: CORRIGENDUM_STATUS. SEPARATE CODE 2026-12-24 (own column of the reviewer, 30 cells, van Leer, LSODA, no
+  code of the page): works 112.0 and 1.28 kWh/t (V), 90.1 and 44.3 (W), turning ratio 0.508 (page 0.511), compression +7.1 % at 50 % and
+  -3.5 % at 30 % (page +7.0 and -3.6). It shares the page's reading of the paper (no tortuosity, no dispersion).
 updated: '2026-12-24'

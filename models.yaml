@@ -8816,8 +8816,8 @@ models:
       and Webley (2013) do not recommend it, each with one efficiency for compressor and vacuum pump. The page rebuilds the non-isothermal column of the first paper in
       pymrm, finds its cyclic steady state by Newton's method on the whole cycle, reproduces the printed optima closely, and gives the two machines
       their own efficiencies. The choice hangs on the ratio of the two: for dry gas with 15 % CO2 the cycle without compression needs less
-      energy while the vacuum pump is more than about half as efficient as the compressor. At the efficiency of the pumps of a pilot plant
-      the two routes differ by less than 5 % in the page's model, and which one is cheaper depends on the designs compared.
+      energy while the vacuum pump is more than about half as efficient as the compressor. Beside a compressor of 72 %, at the 30 % derived for the pumps of a pilot plant
+      and if the pump is equally efficient at both vacuum levels, the two routes differ by less than 5 % in the page's model, and which one is cheaper depends on the designs compared.
     section: J
     status: planned
     tier: T1
