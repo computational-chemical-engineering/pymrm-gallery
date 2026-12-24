@@ -1,0 +1,48 @@
+dataset_id: lopes2009-fig4-ch4-323-line
+title: Authors' dashed Virial fitting line for CH4 on AC5-KS at 323 K (not measurements), averaged in bins of 0.25
+  bar, 17 bins
+status: complete
+provenance_tier:
+  tier: 2
+  note: DIGITISED figure reads, not data tables; a line drawn by the authors, not measurements.
+source:
+  authors:
+  - Lopes, F. V. S.
+  - Grande, C. A.
+  - Ribeiro, A. M.
+  - Oliveira, E. L. G.
+  - Loureiro, J. M.
+  - Rodrigues, A. E.
+  year: 2009
+  title: Enhancing Capacity of Activated Carbons for Hydrogen Purification
+  container: Industrial & Engineering Chemistry Research 48, 3978-3990
+  doi: 10.1021/ie801132t
+  access: Publisher PDF held outside the repository, lawful access. No PDF and no page image is stored in this repository.
+  licence: all rights reserved (facts extracted; no figure or page image is reproduced)
+acquisition:
+  method: digitised
+  resolution: 300 ppi 1-bit bitmap embedded in the PDF
+  figure: Fig. 4b (p. 3984, PDF p. 7)
+  tool: poppler pdfimages and the planner's script j118_digitise.py (numpy, scipy), kept in the build notes, not
+    in the repository
+  procedure: 'Centre of the drawn dash in the columns at least 12 pixels from every symbol, searched within 7 pixels
+    of a PCHIP curve through the symbols read before; columns with another line in that band are left out. Axes:
+    straight line through the tick marks 1..n. 1 pixel = 0.0106 bar and 0.00586 mol/kg.'
+  operator: planner (Claude Opus 5.6, assisted); sidecar brought to the repository schema by the builder
+  date: '2026-12-24'
+  estimated_error: 'about half a pixel: 0.0029 mol/kg'
+  independence: read by a script that holds no isotherm, before any curve was compared; the planner had seen another
+    session's reading by eye and its calculated CO values
+  completeness: see procedure
+conditions: AC5-KS, pure gas, magnetic suspension microbalance
+columns:
+- name: pressure_bar
+  unit: bar
+  description: pressure
+- name: loading_mol_kg
+  unit: mol/kg
+  description: absolute amount adsorbed
+redistribution_basis: 'Numerical values are facts, not protected by copyright (Feist, 1991); extraction for scientific
+  research is covered by Art. 15n Auteurswet (DSM Art. 3). No figure, table image or page image is reproduced.
+
+  '
