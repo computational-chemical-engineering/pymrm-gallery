@@ -9158,6 +9158,34 @@ models:
       Akita and Yoshida (1973), page F1.1. The salt solutions of the paper are not modelled.
     related: [F1.1, J2.1, J2.4, J2.5, J2.6, J2.7, J2.8]
 
+  - id: J2.12
+    slug: gunawan-high-resolution-size-axis
+    title: "Gunawan, Fusman and Braatz (2004): high-resolution schemes on a crystal-size axis"
+    description: >
+      Crystal growth is convection on a size axis. The page rebuilds the paper's steady crystallizer test (its Table 9)
+      with the printed upwind, Lax-Wendroff and flux-limited schemes, traces the Lax-Wendroff error to one cell face, at
+      zero size, below which the paper sets a zero density, gives the number of extra crystals at steady state in
+      closed form, and compares with a pymrm balance in which nucleation is the inflow. It also measures the order of two
+      printed schemes for size-dependent growth and shows on a box seed where the limiter is needed. One size coordinate only.
+    section: J
+    status: planned
+    tier: T1
+    priority: P1
+    structures: [S11, S5]
+    phases: [liquid-solid]
+    reference:
+      authors: ["Gunawan, R.", "Fusman, I.", "Braatz, R. D."]
+      year: 2004
+      container: "AIChE Journal 50(11), 2738-2749"
+      doi: 10.1002/aic.10228
+    pymrm_api: [ConvFluxTVD, construct_div, newton, checks.observed_orders, checks.check_jacobian]
+    data: {tier: 2, method: table, status: complete, note: "Tables 5, 8 and 9 as printed; Figs. 3a, 7 and 15 digitised"}
+    note: >
+      Read on the page images (300 ppi). The cell count, and that the comparison uses densities at the cell centres, are not
+      printed; with them six neighbouring counts return all six errors within one unit of the last digit, and the round one is taken. Examples 2 and 3 lack
+      the initial solute concentration and are not rebuilt; Example 1 does not return.
+    related: [J1.9, J2.1, J2.4, J2.5]
+
   - id: J2.10
     slug: iveson-litster-growth-regime-map
     title: "Iveson and Litster's granule growth regime map, tested on the authors' own drum runs"

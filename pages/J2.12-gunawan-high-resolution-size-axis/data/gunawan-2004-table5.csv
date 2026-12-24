@@ -1,0 +1,4 @@
+method,dep_h01,dep_h1,indep_h01,indep_h1
+High res.,3.65e-6,7.68e-5,8.36e-6,1.72e-4
+Upwind,1.50e-4,8.40e-4,4.60e-4,1.43e-3
+Lax-Wendroff,5.56e-4,6.13e-4,2.89e-4,9.42e-4

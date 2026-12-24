@@ -1,0 +1,60 @@
+# Page metadata. Validated against models.yaml by scripts/check_metadata.py.
+# models.yaml is canonical; this file must not contradict it.
+id: J2.12
+slug: gunawan-high-resolution-size-axis
+title: "Gunawan, Fusman and Braatz (2004): high-resolution schemes on a crystal-size axis"
+section: J
+status: planned
+tier: T1
+priority: P1
+structures: [S11, S5]
+phases: [liquid-solid]
+
+authors:
+  - name: "PyMRM Gallery contributors"
+    orcid: null
+
+reference:
+  authors: ["Gunawan, R.", "Fusman, I.", "Braatz, R. D."]
+  year: 2004
+  title: "High resolution algorithms for multidimensional population balance equations"
+  container: "AIChE Journal 50(11), 2738-2749"
+  doi: "10.1002/aic.10228"
+  note: >
+    Read from the page images: Eqs. 3, 6, 8, 10 and 11 (p. 2740), the treatment of zero size and of the source
+    (p. 2741), Table 2 (p. 2743), Eq. 34 and Tables 4 and 5 (p. 2744), Fig. 7 (p. 2745), Eqs. 43 to 45 and
+    Tables 8 and 9 (p. 2747), Fig. 15 (p. 2748). No PDF and no page image is stored in the repository.
+
+pymrm_min_version: "3.4.1"
+runtime_seconds: 56
+datasets:
+  - gunawan-2004-table5.csv
+  - gunawan-2004-table8.csv
+  - gunawan-2004-table9.csv
+  - gunawan-2004-fig3a-exact.csv
+  - gunawan-2004-fig3a-lax-wendroff.csv
+  - gunawan-2004-fig7-exact.csv
+  - gunawan-2004-fig7-lw-h0.1.csv
+  - gunawan-2004-fig7-lw-h1.csv
+  - gunawan-2004-fig15-lax-wendroff.csv
+  - check_values.csv
+
+validation:
+  - "every row of the check table (numpy and scipy, not the page's code) agrees within its rtol before the first result; the rows of the printed schemes guard the transcription only"
+  - "the closed form for the extra crystals against a direct linear solve of the whole scheme, for two growth laws"
+  - "the steady pymrm balance against the exact distribution, closed-form recurrences and scipy"
+  - "the order of the two printed schemes against the exact solution by characteristics, for two growth laws"
+  - "each claim has a break row that moves it, except three identities that are labelled so"
+
+adds: >
+  An independent route: a steady number balance with nucleation as the inflow (ConvFluxTVD, construct_div, newton).
+  The rebuilt table, the swap at zero size and the closed form are numpy and scipy.
+
+agreement: >
+  All six entries of Table 9 return within one unit of the last printed digit, with the density at the cell centres
+  and a number of cells that is deduced, not printed. The values are printed on the page and checked by CI.
+
+caveats: >
+  The paper does not print the number of cells, what a cell value is in the comparison, or the time of the errors.
+  The finding holds for Example 4, a smooth distribution at a very small Courant number. Example 1 does not return,
+  and Examples 2, 3 and 5 are not rebuilt. Three comparisons rest on digitised curves.

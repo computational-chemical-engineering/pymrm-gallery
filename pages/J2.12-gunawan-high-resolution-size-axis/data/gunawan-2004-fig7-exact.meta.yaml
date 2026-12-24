@@ -1,0 +1,36 @@
+dataset_id: gunawan-2004-fig7-exact
+title: "Fig. 7, size-dependent panel, curve labelled exact"
+status: complete
+provenance_tier:
+  tier: 4
+  note: "DIGITISED figure read, not a data table."
+source:
+  authors: ["Gunawan, R.", "Fusman, I.", "Braatz, R. D."]
+  year: 2004
+  title: "High resolution algorithms for multidimensional population balance equations"
+  container: "AIChE Journal 50(11), 2738-2749"
+  doi: 10.1002/aic.10228
+  access: >
+    Publisher PDF held outside the repository, lawful access. No PDF and no page image is stored in this repository.
+  licence: all rights reserved (facts extracted; no figure or page image is reproduced)
+acquisition:
+  method: digitised
+  resolution: "900 ppi render of a 300 ppi native scan; one native pixel is 0.001 in density and 0.9 % in length"
+  figure: "Figure 7, top left panel, journal page 2745"
+  tool: >
+    poppler pdftoppm and the plan agent's script digitise_gunawan.py (numpy, scipy.ndimage), kept in the build notes
+    (gallery-p-notes/j212_data/), not in the repository
+  procedure: >
+    Connected dark regions of the panel; the largest is the solid curve, the others are dashes or dots, read at
+    their centres. Linear axis calibration on the frame and the decade ticks. No model value enters.
+  operator: "planner (Claude Opus 5.6, assisted); sidecar brought to the repository schema by the builder"
+  date: '2026-12-24'
+  estimated_error: "about one native pixel: 0.001 in density, 0.9 % in length"
+  completeness: "one point every 6 pixels of the solid curve"
+conditions: "Example 2, t = 1000 s. MODEL curves of the paper."
+columns:
+- {name: length_um, unit: um, description: "characteristic length (log axis)"}
+- {name: density, unit: "as drawn", description: "average number density; the axis prints no unit"}
+redistribution_basis: >
+  Numerical values are facts, not protected by copyright (Feist, 1991); extraction for scientific research is
+  covered by Art. 15n Auteurswet (DSM Art. 3). No figure, table image or page image is reproduced.
