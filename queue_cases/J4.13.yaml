@@ -1,31 +1,28 @@
 id: J4.13
 section: J
-title: One-stage partial nitritation-anammox biofilm
 catalog_reference: Hao et al., Biotechnology and Bioengineering 77 (2002)
 priority: P1
 tier: T1
-structures: S3+S7
 status: needs-paper
+title: "Hao, Heijnen and van Loosdrecht (2002): an anammox film, and the grid behind its best oxygen level"
+source_decision: 'DECIDED BY THE PLANNER 2026-12-24 FROM THE PAGE IMAGES (300 PPI). ORIGIN ON DISK, READ IN FULL (BIOTECHNOL. BIOENG. 77(3) 266-277, PAGE = PDF + 265).
+  ALL RATES, STOICHIOMETRY AND CONSTANTS PRINTED (TABLES AI-AIV, II); RESULTS AS FIGURES ONLY. NOT PRINTED: K_NO3, BOUNDARY LAYER, INITIAL FILM, FATE OF
+  DETACHED ORGANISMS, DIFFERENCE SCHEME. THE GRID IS PRINTED (TEN POINTS) AND CONFIRMED FROM THE KINKS OF FIG. 3 (8 CELLS AND 2 WALLS).'
+structures: [S4, S5, S7]
 reference:
   authors:
   - Hao, X.
   - Heijnen, J. J.
   - van Loosdrecht, M. C. M.
   year: 2002
-  title: Sensitivity analysis of a biofilm model describing a one-stage completely
-    autotrophic nitrogen removal (CANON) process
-  container: Biotechnology and Bioengineering 77 266-277
+  title: Sensitivity analysis of a biofilm model describing a one-stage completely autotrophic nitrogen removal (CANON) process
+  container: Biotechnology and Bioengineering 77(3), 266-277
   doi: 10.1002/bit.10105
 paper:
-  on_disk: null
+  on_disk: "/home/eajfpeters/Zotero/data/storage/TE8GGRTI/Hao - 2002 - Sensitivity analysis of a biofilm model describing a one-stage completely autotr.pdf"
   open_access: false
-  checked: '2026-12-13'
-blocker:
-  kind: paper
-  question: ''
-  detail: 'PDF not on disk; requested from zotero on 2026-12-13 (TR09 browser route).
-    Details and all references: docs/catalog-extension-2026-12.yaml.'
-  artifacts: []
-notes: 'Catalogue extension 2026-12-13. Data availability judged from abstracts: confirm
-  the paper prints its equations and data before building.'
-updated: '2026-12-13'
+  checked: '2026-12-24'
+blocker: null
+notes: 'Misprints: Table AI 1/1/14 is 1/1.14 (nitrogen closes); Table AII gives nitrite-oxidiser growth the oxygen constant of the ammonium oxidisers: neither formula
+  reproduces all figures, the optimum does not depend on it. K_NO2^AN 0.05 stands only in Table II. mu_AN 0.065 in the text, 0.072 in Table AIII (used).'
+updated: '2026-12-24'
