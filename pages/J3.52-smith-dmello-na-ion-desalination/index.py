@@ -17,7 +17,7 @@
 # %% [markdown]
 # ---
 # title: "Smith and Dmello (2016): a sodium-ion desalination cell, and what a faster reaction would save"
-# description: "The two-dimensional porous-electrode model of a desalination cell with two sodium intercalation electrodes, rebuilt from the paper and its corrections: where the cell voltage goes, and what a faster reaction would save."
+# description: "The two-dimensional porous-electrode model of a desalination cell with two sodium intercalation electrodes, rebuilt from the paper and its corrections: where the cell voltage goes, and why a faster reaction saves no more than the paper reports."
 # categories: [sec:J, struct:S4, struct:S6, struct:S7, struct:S10, tier:T1, data:tier6]
 # date: 2026-12-24
 # ---
@@ -26,19 +26,21 @@
 #
 # **Catalog ID:** `J3.52` · **Structures:** `S4`, `S6`, `S7`, `S10` · **Tier:** T1
 #
-# **Smith and Dmello (2016) model a cell that desalts water with two sodium-ion battery electrodes, and name the slow
-# reaction of NaTi2(PO4)3 as the cause of its high voltage loss. With electrodes 1 mm thick at 51 A/m2 and full energy
-# recovery, however, a reaction ten times faster saves only 0.15 kWh per m3 of desalinated water, 9 % of the energy (their
-# Table III). The potential of NaTi2(PO4)3 hardly changes with its sodium content, so a faster reaction narrows the zone
-# of current that moves from the inlet to the outlet, and more than half of the reaction loss removed returns as ohmic
-# drop and at the membrane. With electrodes 0.5 mm thick the same step saves 28 % in this model; there the reaction loss
-# is larger and the ohmic drop smaller.**
+# **Smith and Dmello (2016) model a cell that desalts water with two sodium-ion battery electrodes. They name the slow
+# reaction of NaTi2(PO4)3 as the cause of its high voltage loss, and report that a reaction ten times faster lowers that
+# cell's energy by 9 %, 0.15 kWh per m3 of desalinated water (1 mm electrodes, 51 A/m2, full energy recovery; Table III,
+# with two interchanged rate constants put right, as the text on p. A534 requires). This page computes why it is not more:
+# the potential of NaTi2(PO4)3 hardly changes with its sodium content, so a faster reaction narrows the zone of current
+# moving from inlet to outlet, and more than half of the reaction loss removed at 1 mm returns as ohmic drop and at the
+# membrane. With 0.5 mm electrodes at the same current this step saves 28 % in this model: half the particle surface makes
+# the reaction loss larger, and the ohmic drop is smaller.**
 #
 # The reason is computed below by changing the slope of the potential (and with it the cut-off voltage). Parts of this are
 # in print: the paper reports the moving zone in both cells with a membrane and that a tenfold faster reaction lowers the
 # energy by "4-9%" (both p. A534), and Smith (2017) explains the zone by the membrane potential. This page adds the split
-# of the voltage, the comparison of the two cells with fast reactions, the thinner electrode and the test of the slope. In
-# Table III the labels of the NTP rows are interchanged (see The data).
+# of the voltage, the comparison of the two cells with fast reactions, the faster reaction in a thinner NaTi2(PO4)3
+# electrode (the paper varies the thickness of the Na0.44MnO2 cell, Fig. 6), and the test of the slope. Table III lists
+# the rate constants of NaTi2(PO4)3 in reverse order; the text on p. A534 requires the other order (see The data).
 #
 # At 51 A/m2 and with full energy recovery the NaTi2(PO4)3 cell needs 0.43 kWh per m3 more than the Na0.44MnO2 cell, and
 # 0.37 of that drives the reaction (runs on a refined grid; the grid of this page gives 0.36 of 0.43). A second code with
@@ -116,7 +118,7 @@ def say(text, **v):
 # goes in; that of NTP is nearly constant over most of its range.
 #
 # The paper asks how well such a cell desalts and how much energy it needs. It finds that the NTP cell loses more voltage and writes that this is "due to the low reaction
-# rate-constant of NTP" (p. A534). This page asks the next question: what would a faster reaction save?
+# rate-constant of NTP" (p. A534). This page asks why a faster reaction saves no more than the paper reports (p. A534), and when it saves more.
 
 # %% [markdown]
 # ## The published model
@@ -360,8 +362,11 @@ I_NMO, I_NTP = (6.382, 12.762, 25.519, 76.563), (6.231, 24.926, 74.75)  # A/m2, 
 print("Fig. 5d, offline runs over drawn (DIGITISED) minus one")
 for c, currents in (("NMO", I_NMO), ("NTP", I_NTP)):
     print(f"  {c}: " + ", ".join(f"{i:.1f} A/m2 {fig5d_miss(c, i):+.1%}" for i in currents))
+POL = {c: float(long_run("fig5a", c, 1).get("polarisation_V")) for c in ("NMO", "NTP")}
+POL_DRAWN = {c: float(DATA["fig5"].query("quantity == 'pol' and cell == @c and 70 < i_A_m2 < 80").value.iloc[0]) for c in ("NMO", "NTP")}
+print(f"polarisation at about 77 A/m2: page {1e3 * POL['NTP']:.0f} mV (NTP), {1e3 * POL['NMO']:.0f} mV (NMO); Fig. 5a {POL_DRAWN['NTP']:.0f} and {POL_DRAWN['NMO']:.0f} mV")
 say("At other currents (Fig. 5d, DIGITISED; offline runs of `model.py`) the NTP cell is within <<t:.0%>>, but the NMO cell is <<lo:.0f>> to <<hi:.0%>> low at 6 to 26 A/m² and <<h:.0%>> low at 77 A/m². "
-    "There the order of the two cells reverses in the paper and not in the page's model. The cause is not established.",
+    "There the paper's NMO cell needs more energy than its NTP cell and the page's does not. In the paper's polarisation (Fig. 5a) NTP stays above NMO at that current, as in the page's model. The cause is not established.",
     t=max(abs(fig5d_miss("NTP", i)) for i in I_NTP), lo=min(-100 * fig5d_miss("NMO", i) for i in I_NMO[:3]),
     hi=max(-fig5d_miss("NMO", i) for i in I_NMO[:3]), h=-fig5d_miss("NMO", I_NMO[3]))
 UTIL_WINDOW = 100 * R["NTP", 1]["util"]
@@ -459,13 +464,30 @@ say("Two inputs that the paper does not print move the share at $k$ × 1000. Wit
 GATHER = {c: R[c, 1000]["gather"] / R[c, 1]["gather"] for c in CELLS}
 say("In NTP the fast reaction removes <<rem:.2f>> kWh/m³ of reaction loss and saves only <<sav:.2f>>. The ohmic, membrane and concentration parts grow by <<ret:.0%>> of what was removed "
     "(refined runs: <<retf:.0%>>). The membrane current shows why: its maximum over its mean along the channel, averaged over the discharge, rises from <<g1:.1f>> to <<g2:.1f>> in NTP and only from <<h1:.2f>> to <<h2:.2f>> in NMO "
-    "(refined runs for NTP: <<f1:.1f>> to <<f2:.1f>>).",
+    "(refined runs for NTP: <<f1:.1f>> to <<f2:.1f>>). With a tenfold faster reaction <<r10:.0%>> of the reaction loss removed returns.",
     rem=R["NTP", 1]["reaction"] - R["NTP", 1000]["reaction"], sav=R["NTP", 1]["E"] - R["NTP", 1000]["E"], ret=D_PAGE["returned_NTP"],
     retf=D_FINE["returned_NTP"], g1=R["NTP", 1]["gather"], g2=R["NTP", 1000]["gather"], h1=R["NMO", 1]["gather"], h2=R["NMO", 1000]["gather"],
-    f1=FINE["NTP", 1]["gather"], f2=FINE["NTP", 1000]["gather"])
+    f1=FINE["NTP", 1]["gather"], f2=FINE["NTP", 1000]["gather"], r10=M.returned(R["NTP", 1], R["NTP", 10]))
 say("With electrodes 0.5 mm thick, a tenfold faster reaction saves <<p:.0%>> of the NTP cell's energy (<<e1:.2f>> to <<e2:.2f>> kWh/m³). The reaction loss there is <<r:.2f>> kWh/m³ against <<r1:.2f>> at 1 mm, and the ohmic drop <<o:.2f>> against <<o1:.2f>>.",
     p=1 - THIN[10]["E"] / THIN[1]["E"], e1=THIN[1]["E"], e2=THIN[10]["E"], r=THIN[1]["reaction"], r1=R["NTP", 1]["reaction"],
     o=THIN[1]["ohmic"], o1=R["NTP", 1]["ohmic"])
+
+
+def surface_runs(w, k):
+    """One stored run of the study of electrode thickness and particle surface (``k`` acts as the surface)."""
+    if k in (1, 10):
+        return R["NTP", k] if w == CASE.w else long_run("thin", "NTP", k)
+    return long_run("surface", "NTP", k, w_m=w)
+
+
+def surface_saved(w, k):
+    """Share of the energy that a tenfold faster reaction saves, starting from ``k`` times the rate constant."""
+    return 1 - surface_runs(w, 10 * k)["E"] / surface_runs(w, k)["E"]
+
+
+say("With the thinner electrode <<t:.0%>> of the reaction loss removed returns. Its larger saving has two causes of about equal size. A 1 mm electrode with half the particle surface saves <<a:.0%>>, "
+    "and a 0.5 mm electrode with the particle surface of the 1 mm one saves <<b:.0%>>, against <<c:.0%>> with neither change and <<d:.0%>> with both. The potential is the same in all four, so it is not the reason for the <<d:.0%>>.",
+    t=M.returned(THIN[1], THIN[10]), a=surface_saved(1e-3, 0.5), b=surface_saved(5e-4, 2), c=surface_saved(1e-3, 1), d=surface_saved(5e-4, 1))
 
 fig, axes = plt.subplots(1, 3, figsize=(10.5, 3.5), sharey=True)
 y_c = (np.arange(32) + 0.5) / 32 * CASE.L * 1e3
@@ -664,10 +686,11 @@ def fine_claims(runs):
 
 
 def thin_claims(w=5e-4, k=10):
-    """Claims on the NTP cell with thinner electrodes: two runs, the second with ``k`` times the rate constant."""
+    """Claims on the NTP cell with electrodes ``w`` thick: two runs, the second with ``k`` times the rate constant."""
     options = {} if w == CASE.w else {"case": M.Case(w=w)}  # 1 mm: the runs of the page
     a, b = run("NTP", 1, **options), run("NTP", k, **options)
-    return {"thin_saved_pct": 1 - b["E"] / a["E"], "thin_reaction": a["reaction"], "thin_ohmic": a["ohmic"],
+    back = {} if k == 1 else {"thin_returned_NTP": M.returned(a, b)}  # with k = 1 nothing is removed
+    return {**back, "thin_saved_pct": 1 - b["E"] / a["E"], "thin_reaction": a["reaction"], "thin_ohmic": a["ohmic"],
             "thin_reaction_ratio": a["reaction"] / R["NTP", 1]["reaction"], "thin_ohmic_ratio": a["ohmic"] / R["NTP", 1]["ohmic"]}
 
 
@@ -715,6 +738,21 @@ def long_claims(ny=16, thin_k=100, quantity="E", cut_changed=False, kappa=("cons
             "grid_ny_NMO": mid / R["NMO", 1]["E"] - 1, "grid_rest_NMO": FINE["NMO", 1]["E"] / mid - 1}
 
 
+def surface_claims(surface=True):
+    """Claims on the two causes; ``surface`` False leaves the particle surface as it is in every run."""
+    half, double = (0.5, 2) if surface else (1, 1)
+    base, both = surface_saved(1e-3, 1), surface_saved(5e-4, 1)
+    a, b = surface_saved(1e-3, half), surface_saved(5e-4, double)
+    return {"surface_saved_half": a, "surface_saved_thin": b, "surface_reaction_half": surface_runs(1e-3, half)["reaction"],
+            "surface_cause_balance": (a - base) / (b - base)}
+
+
+def fig5a_claims(swap=False):
+    """NTP over NMO polarisation at about 77 A/m2, page model and drawn; ``swap`` interchanges the cells."""
+    low, high = ("NTP", "NMO") if swap else ("NMO", "NTP")
+    return {"fig5a_order_page": POL[high] / POL[low], "fig5a_order_drawn": POL_DRAWN[high] / POL_DRAWN[low]}
+
+
 def norec_claims(quantity="E0"):
     """Largest ratio of NTP to NMO energy at the currents of Fig. 5d drawn for both cells (nearest pairs)."""
     d = DATA["fig5"].query("quantity == @quantity")
@@ -723,7 +761,7 @@ def norec_claims(quantity="E0"):
     return {"norec_ratio_max": float(np.max(b[:n] / a[:n]))}
 
 
-B = {**thin_claims(), **tenfold_claims(), **conv_claims(), **long_claims(), **norec_claims(),
+B = {**thin_claims(), **surface_claims(), **fig5a_claims(), **tenfold_claims(), **conv_claims(), **long_claims(), **norec_claims(),
      **cell_claims({k: r for k, r in R.items() if k[0] != "NTP tilted"}), **table_claims(PRINTED), **front_claims(), **flow_claims(), **fine_claims(FINE),
      "split_closes": closing, "gap_left_k10": LEFT_10, "E_NMO_k10": R["NMO", 10]["E"], "E_NTP_k10": R["NTP", 10]["E"],
      "saved_tilted": SAVED["NTP tilted"], "gather_tilted": GATHER["NTP tilted"], "slope_NTP": SLOPE["NTP"], "slope_tilted": SLOPE["NTP tilted"],
@@ -776,7 +814,11 @@ SPEC = [  # (name, kind, options)
     ("thin_saved_pct", "value", V(0.02)), ("thin_reaction", "value", V(0.02)), ("thin_ohmic", "value", V(0.02)),
     ("thin_reaction_ratio", "bound", dict(min=1.3, basis=CH, note="reaction loss at 0.5 mm over that at 1 mm")),
     ("thin_ohmic_ratio", "bound", dict(max=0.6, basis=CH, note="ohmic loss at 0.5 mm over that at 1 mm")),
-    ("returned_NTP_k10", "bound", dict(min=0.5, basis=CH, note="more than half returns, k x 10")),
+    ("returned_NTP_k10", "value", V(0.02)), ("thin_returned_NTP", "value", V(0.02)),
+    ("surface_saved_half", "value", V(0.02)), ("surface_saved_thin", "value", V(0.02)), ("surface_reaction_half", "value", V(0.02)),
+    ("surface_cause_balance", "bound", dict(min=0.75, max=1.33, basis=CH, note="gain from half the surface over gain from half the thickness")),
+    ("fig5a_order_page", "bound", dict(min=1.0, basis=CH, note="NTP over NMO polarisation at about 77 A/m2, page model")),
+    ("fig5a_order_drawn", "bound", dict(min=1.0, basis=CH, note="the same as drawn in Fig. 5a")),
     ("gather_NTP_k10", "bound", dict(min=1.1, basis=CH, note="rise of max/mean membrane current, k x 1 to x 10")),
     ("conv_gap", "value", V(1e-6)), ("conv_reaction_gap", "value", V(1e-6)),
     ("refined_gather_k1", "value", V(1e-3)), ("refined_gather_k1000", "value", V(1e-3)), ("refined_saved_NTP", "value", V(1e-3)),
@@ -859,6 +901,8 @@ ROWS = [  # (label, function that returns the claims with the defect)
     ("cut-off changed together with the plateau (sensitivity)", lambda: long_claims(cut_changed=True)),
     ("page inputs in place of the changed inputs (sensitivity)", lambda: long_claims(kappa=("page",) * 3, salt=1.0)),
     ("energy with recovery in the place of without", lambda: norec_claims("E")),
+    ("particle surface unchanged in the surface runs (sensitivity)", lambda: surface_claims(surface=False)),
+    ("polarisation of the two cells interchanged", lambda: fig5a_claims(swap=True)),
 ]
 claims.define_rows([r_ for r_, _ in ROWS])
 BREAK = []
@@ -888,7 +932,7 @@ print(f"run time (here {time.time() - T_START:.0f} s, of which {t_runs:.0f} s fo
 # ## What pymrm adds
 #
 # pymrm supplies the transport operators, `BlockLayout`, which places the six groups of unknowns, and `newton` with the exact Jacobian; `checks` supplies the Jacobian and order tests. The split of the voltage, the closed forms and the march of R5 are NumPy and SciPy. The model is the paper's.
-# The page adds the split, the comparison of both cells with fast reactions, the test of the slope, and closed forms for the front and for the removal; none of these is in the two papers read for it.
+# The page adds the split, the comparison of both cells with fast reactions, the faster reaction in a thinner NTP electrode, the test of the slope, and closed forms for the front and for the removal; none of these is in the two papers read for it.
 
 # %% [markdown]
 # ## Reuse

@@ -24,7 +24,9 @@ conditions: "700 mol/m3 influent, 50 % water recovery, electrodes 20 mm long, fi
 notes: >
   Studies: thin (NTP, 0.5 mm electrodes), ny16 and ny64 (cells along the flow), fig5 (the other current densities of Fig. 5d,
   largest time step 120 s times 51 A/m2 over the current), cutoff (potential plateau and cut-off voltage changed one at a time),
-  inputs (the two inputs that the paper does not print). NTP with 0.5 mm electrodes at k_factor 1000 stops with "no
+  inputs (the two inputs that the paper does not print), surface (rate constant times 0.5 and 5 on 1 mm electrodes, times 2 and
+  20 on 0.5 mm electrodes; only the product a k enters the model, so k times 0.5 is half the particle surface), fig5a (the two
+  cells at about 77 A/m2, with the polarisation 0.5 (mean voltage on charge minus mean voltage on discharge) of p. A533). NTP with 0.5 mm electrodes at k_factor 1000 stops with "no
   convergence" at t = 5374 s and has no row.
 columns:
   - {name: study, unit: "-", description: "which study the run belongs to"}
@@ -46,3 +48,4 @@ columns:
   - {name: concentration, unit: kWh/m3, description: "part from the salt gradients in the electrodes"}
   - {name: removal, unit: "-", description: "salt removal of the discharge"}
   - {name: gather, unit: "-", description: "maximum over mean of the membrane current along the channel, time mean"}
+  - {name: polarisation_V, unit: V, description: "polarisation of the first cycle; filled for the study fig5a only"}

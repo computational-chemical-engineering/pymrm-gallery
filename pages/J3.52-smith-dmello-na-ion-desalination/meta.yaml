@@ -28,7 +28,7 @@ reference:
     230, 333 (2017), was read as a manuscript for the moving reaction zone. No PDF and no page image is stored in the repository.
 
 pymrm_min_version: "3.4.1"
-runtime_seconds: 156
+runtime_seconds: 153
 datasets:
   - smith-dmello-2016-fig2-ocp-nmo.csv
   - smith-dmello-2016-fig2-ocp-ntp.csv
@@ -51,12 +51,12 @@ validation:
 
 adds: >
   A split of the cell voltage that closes to round-off, the comparison of the two cells with fast reactions, runs with the
-  slope of the potential (and with it the cut-off voltage) changed, runs with thinner electrodes, a closed form for the cost
+  slope of the potential (and with it the cut-off voltage) changed, the faster reaction in a thinner NaTi2(PO4)3 electrode, a closed form for the cost
   of a single front and one for the salt removal.
   pymrm supplies the operators, BlockLayout, newton and the checks; the closed forms are NumPy and SciPy.
 
 agreement: >
-  Four energies of Tables II and III are met within 6 %, all low, with the rate constants of the NTP rows of Table III interchanged as
+  Four energies of Tables II and III are met within 3.1 % <!-- claim: table3_worst -->, all low, with the rate constants of the NTP rows of Table III interchanged as
   the paper's text requires; a coarser grid in the paper may explain the misses; this is not established. In Fig. 5d the NMO cell
   is met less well than the NTP cell, and at the highest current compared the order of the two cells differs from the paper's.
   The values are printed on the page and checked by CI.

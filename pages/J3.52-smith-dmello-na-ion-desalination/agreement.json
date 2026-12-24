@@ -395,11 +395,51 @@
       "note": "ohmic loss at 0.5 mm over that at 1 mm"
     },
     "returned_NTP_k10": {
-      "kind": "bound",
+      "kind": "value",
       "value": 0.5835641755655773,
-      "min": 0.5,
+      "rtol": 0.02
+    },
+    "thin_returned_NTP": {
+      "kind": "value",
+      "value": 0.2862713949406274,
+      "rtol": 0.02
+    },
+    "surface_saved_half": {
+      "kind": "value",
+      "value": 0.18323705801749568,
+      "rtol": 0.02
+    },
+    "surface_saved_thin": {
+      "kind": "value",
+      "value": 0.17597194591850973,
+      "rtol": 0.02
+    },
+    "surface_reaction_half": {
+      "kind": "value",
+      "value": 0.73111271,
+      "rtol": 0.02
+    },
+    "surface_cause_balance": {
+      "kind": "bound",
+      "value": 1.0877836866670478,
+      "min": 0.75,
+      "max": 1.33,
       "basis": "chosen",
-      "note": "more than half returns, k x 10"
+      "note": "gain from half the surface over gain from half the thickness"
+    },
+    "fig5a_order_page": {
+      "kind": "bound",
+      "value": 1.3930496448376626,
+      "min": 1.0,
+      "basis": "chosen",
+      "note": "NTP over NMO polarisation at about 77 A/m2, page model"
+    },
+    "fig5a_order_drawn": {
+      "kind": "bound",
+      "value": 1.2318575233022637,
+      "min": 1.0,
+      "basis": "chosen",
+      "note": "the same as drawn in Fig. 5a"
     },
     "gather_NTP_k10": {
       "kind": "bound",
@@ -829,6 +869,9 @@
     "thin_ohmic_ratio": [
       "1 mm electrodes in the thin runs (sensitivity)"
     ],
+    "thin_returned_NTP": [
+      "1 mm electrodes in the thin runs (sensitivity)"
+    ],
     "returned_NTP_k10": [
       "NMO in the place of NTP at k x 10 (sensitivity)"
     ],
@@ -895,10 +938,28 @@
     ],
     "norec_ratio_max": [
       "energy with recovery in the place of without"
+    ],
+    "surface_saved_half": [
+      "particle surface unchanged in the surface runs (sensitivity)"
+    ],
+    "surface_saved_thin": [
+      "particle surface unchanged in the surface runs (sensitivity)"
+    ],
+    "surface_reaction_half": [
+      "particle surface unchanged in the surface runs (sensitivity)"
+    ],
+    "surface_cause_balance": [
+      "particle surface unchanged in the surface runs (sensitivity)"
+    ],
+    "fig5a_order_page": [
+      "polarisation of the two cells interchanged"
+    ],
+    "fig5a_order_drawn": [
+      "polarisation of the two cells interchanged"
     ]
   },
   "rows": {
-    "defined": 38,
-    "recorded": 38
+    "defined": 40,
+    "recorded": 40
   }
 }
