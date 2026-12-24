@@ -17,7 +17,7 @@
 # %% [markdown]
 # ---
 # title: "The termolecular rate law for CO2 in loaded MEA, tested on two solutions with nearly equal free MEA (Aboudheir et al. 2003)"
-# description: "A rate law for CO2 absorption into amine solution that already carries CO2, set against the measurements it was fitted to: divided by the free amine, the measured constant in 3 mol/dm3 MEA with little CO2 is 1.26 to 1.46 times that in 5 mol/dm3 MEA with more CO2, where the law gives 1.07 to 1.15."
+# description: "A rate law for CO2 absorption into amine solution that already carries CO2, set against the measurements it was fitted to: at nearly equal free amine, the measured constant per mole of free amine in 3 mol/dm3 MEA with little CO2 is 1.26 to 1.46 times that in 5 mol/dm3 MEA with more CO2, where the law gives 1.07 to 1.15. The error goes with the total MEA; the cause is not established."
 # categories: [sec:C, struct:S4, struct:S10, tier:T1, data:tier2]
 # date: 2026-12-24
 # ---
@@ -26,14 +26,14 @@
 #
 # **Catalog ID:** `C2.24` · **Structures:** `S4`, `S10` · **Tier:** T1
 #
-# Carbon dioxide is washed out of flue gas with aqueous monoethanolamine (MEA), and absorber design needs the reaction rate
-# in solution that already holds CO2. Aboudheir et al. (2003) measured apparent rate constants (the rate per mole of dissolved
-# CO2) and fitted one law in which only the free MEA, the part not bound to CO2, and the water count. **Two of their solutions
+# Absorber design for washing CO2 out of flue gas with aqueous monoethanolamine (MEA) needs the reaction rate in solution that
+# already holds CO2. Aboudheir et al. (2003) measured apparent rate constants (the rate per mole of dissolved CO2) at 293 to 333
+# K and fitted one law in which only water and free MEA (neither bound to CO2 nor protonated) count. **Two of their solutions
 # have nearly the same free MEA, 3 mol/dm³ MEA with little CO2 and 5 mol/dm³ with more; divided by the free MEA, the measured
-# constant of the first is on average 1.39 times that of the second, where the law gives at most 1.15.** The law is up to
-# 26 % too low for the first and within 7 % for the second; the authors print mean deviations of up to 22 % per
-# temperature. The pair differs in total MEA and in CO2; a second set of runs at these two totals points to the total MEA,
-# and the cause is not established.
+# constant of the first is on average 1.39 times that of the second, where the law gives at most 1.15.** The law is up to 26 %
+# too low for the first and within 7 % for the second; the authors print mean deviations up to 22 % per temperature. The pair
+# differs in total MEA and in CO2; in a second set of runs at these totals the error goes with total MEA. The cause is not
+# established.
 #
 # The first solution has an inferred loading (mol CO2 per mol MEA) of about 0.14, the second of about 0.29; the paper prints neither the
 # loading nor the total MEA of a marker. Whatever positive values the two constants of the law take, it gives at most 1.27 for this pair
@@ -121,7 +121,7 @@ def say(text, **v):
 # reacts within a thin layer at the interface, and the flux goes as the square root of the rate constant. An
 # error of 20 % in the constant is an error of about 10 % in the flux.
 #
-# Aboudheir et al. let CO2 at atmospheric pressure absorb into a laminar jet for a few milliseconds. For each run they adjusted an
+# Aboudheir et al. let CO2 at atmospheric pressure absorb into a laminar jet for 5 to 20 ms. For each run they adjusted an
 # apparent rate constant $k_{app}$ until a numerical absorption model gave the measured enhancement factor (Eq. 40,
 # p. 5201). They split the constants into series A (total CO2 about 1.8 mol/dm³) and series B (about 0.6 mol/dm³), fitted a power law to each
 # (Table 3), and then fitted one law to all of them (Eqs. 41 to 43). From the fits they conclude that "all the observed
@@ -177,7 +177,7 @@ def say(text, **v):
 # | solubility of CO2 over that in water | 0.85 | 0.7 to 1.0 | as above |
 # | diffusivity of CO2 | N₂O analogy with the correlation of Ko et al. (2001), as reprinted by Jassim et al. (2007), Eqs. 17 to 20 | | the correlation the paper cites; contains no effect of loading |
 # | solubility in water | Jassim et al. (2007), Eq. 21 | | |
-# | contact time | 10 ms | 5 to 20 ms | the range on p. 5206; no value per run |
+# | contact time | 10 ms | 5 to 20 ms | the range on p. 5206; no value for the runs of Figs. 7, 8 and 14 |
 # | equilibrium constant of Eq. 44 | $K_2/K_8$ of Table 2 | | puts the bulk at equilibrium |
 # | reactions of CO2 with water and hydroxide | left out | | constants not printed |
 #
@@ -201,7 +201,7 @@ print(C0.inp)
 # reading, made without knowledge of the first or of any model, and keeps the first as a check. In Fig. 7 markers overlap; near
 # 2.15 mol/dm³ two crosses (323 K) lie under two triangles (313 K) and could not be separated with certainty.
 #
-# Neither the total MEA nor the loading of a marker is printed. Both are **inferred**: Fig. 14 is drawn in blocks of 3, 5, 7
+# Neither the total MEA nor the loading of a marker is printed. Both are **inferred**: in the PDF the markers of Fig. 14 are drawn in blocks of 3, 5, 7
 # and 9 mol/dm³ total MEA, the markers of Figs. 7 and 8 have the same free MEA, and Table 2 turns free into total.
 # Two checks of this follow.
 #
@@ -363,7 +363,7 @@ say("**Between 3 and 5 mol/dm³ the error of the law goes with the total MEA.** 
     "The markers of Figs. 7 and 8 scatter more and show the same: 5 over 3 mol/dm³ gives <<one78_total_10:.2f>>, <<one78_total_28:.2f>> and <<one78_total_48:.2f>> at loadings of about 0.1, 0.28 and 0.48 "
     "(above 1 in <<one78_total_n:d>> of <<one78_total_of:d>> comparisons), while a loading of about 0.28 instead of 0.1 gives <<one78_load_3:.2f>> at 3 and <<one78_load_5:.2f>> at 5 mol/dm³. "
     "The paper itself prints one deviation, 9.3 %, for 5 mol/dm³ at loadings of about 0.1 and 0.3 (p. 5207).\n\n"
-    "**What does not fit.** At about 0.48 the law is lower than at 0.1 at both 3 and 5 mol/dm³ in Fig. 14; the paper gives 14.5 % there and places its higher deviations in highly loaded solution and above 7 mol/dm³ free MEA (p. 5207). "
+    "**What does not fit.** At about 0.48 the ratio is lower than at 0.1 at both 3 and 5 mol/dm³ in Fig. 14; the paper gives 14.5 % there and places its higher deviations in highly loaded solution and above 7 mol/dm³ free MEA (p. 5207). "
     "At 7 and 9 mol/dm³ the pattern is not regular: the ratio does not go on rising with total MEA in solutions with little CO2 (<<_n7:.2f>> at 7 and <<_n9:.2f>> at 9 mol/dm³ in the first column). "
     "And at 7 mol/dm³ the loading does matter: about 0.28 instead of 0.1 raises it by a factor <<one78_load_7:.2f>> in Figs. 7 and 8 and <<one14_load_7:.2f>> in Fig. 14, at three temperatures.\n\n"
     "**The two data sets rank the solutions alike.** Over the <<rank_n:d>> solutions that they share, the rank correlation (Spearman) of the two ratios is <<rank_sets:.2f>>. Both come from one apparatus and one set of property correlations.\n\n"
@@ -371,7 +371,7 @@ say("**Between 3 and 5 mol/dm³ the error of the law goes with the total MEA.** 
     "(<<fit_left_293:.2f>> at 293 K). One more factor in loading brings the deviation to <<fit_aad_load:.1f>> %, one in total CO2 to <<fit_aad_co2:.1f>> %, one in total MEA to <<fit_aad_mea:.1f>> %, a term with hydroxyl to <<fit_aad_oh:.1f>> % "
     "(the authors' regression kept no such term, p. 5208). They do about equally well, so the data do not single out one of them.\n\n"
     "**Another laboratory.** Figs. 10 and 12 show nine constants of Hikita et al. (1979) at 298 K, four of them for loaded solution. Near 1 mol/dm³ free MEA the constant per mole of free MEA is <<hik_loaded:.0f>> dm³/(mol s) in the loaded "
-    "and <<hik_unloaded:.0f>> in the unloaded solution (constants of Fig. 12; <<hik_loaded_fig10:.0f>> and <<hik_unloaded_fig10:.0f>> with those of Fig. 10, whose axis is coarser): no effect of CO2 within the reading error of 2 to 3 %. "
+    "and <<hik_unloaded:.0f>> in the unloaded solution (constants of Fig. 12; <<hik_loaded_fig10:.0f>> and <<hik_unloaded_fig10:.0f>> with those of Fig. 10, whose axis is coarser): no difference within the reading error of 2 to 3 %. At the same free MEA a loaded solution also holds more MEA in total, so this pair too changes both. "
     "The paper prints a mean deviation of its law of 19.4 % for the unloaded and 25.6 % for the loaded solutions (p. 5205); the loaded ones include the two lowest free MEA concentrations, where the law is furthest below. "
     "The limits of this: one pair at one temperature, total MEA and loading of the loaded solution are not printed, and the authors call the solubilities behind these data incorrect (p. 5205).\n\n"
     "**The water content** is a reading. The printed deviations of Table 4 are nearer to the mass balance at 303 to 333 K and nearer to constant water at 293 K. With constant "
@@ -435,7 +435,7 @@ for q in B["_lines"]:
     print(f"  diffusivity ratio {q['ratio']}, solubility ratio {q['chi']}: slope {q['slope_err']:.3f}, level {q['level_err']:.3f}")
 say("**At equal contact time depletion does not explain the difference between the two solutions.** It lowers a constant read with the closed form to <<c9_bias_min:.2f>> to <<c9_bias_max:.2f>> of the true one, but by the "
     "same factor in both: 3 over 5 mol/dm³ gives <<c9_least:.3f>> to <<c9_most:.3f>> at equal contact time, over all inputs tried. Contact times of 5 ms in one and 20 ms in the other solution would change "
-    "that to <<c9_cross_min:.2f>> to <<c9_cross_max:.2f>>; the paper gives no contact time per run.\n\n"
+    "that to <<c9_cross_min:.2f>> to <<c9_cross_max:.2f>>; the paper gives no contact time for the runs of Figs. 7, 8 and 14.\n\n"
     "**The two data sets ask for about the same correction.** To reach the measured enhancement of Fig. 14, both constants must be raised <<c7_3M_min:.2f>> to <<c7_3M_max:.2f>> times for 3 mol/dm³ at 0.14 and "
     "<<c7_5M_min:.2f>> to <<c7_5M_max:.2f>> times for 5 mol/dm³ at 0.29, a quotient of <<c7_ratio_min:.2f>> to <<c7_ratio_max:.2f>>. That is <<c7_least:.2f>> to <<c7_most:.2f>> times what the law leaves over in "
     "Figs. 7 and 8 (<<c7_corner_least:.2f>> to <<c7_corner_most:.2f>> over the inputs tried). At equal but unknown contact times the quotient is <<c7_same_min:.2f>> to <<c7_same_max:.2f>>, at unequal ones "
@@ -474,10 +474,10 @@ say("- **3 mol/dm³ at a loading of 0.14: the height with the law is too large.*
     "<<use_5M_fig14_min:+.0%>> to <<use_5M_fig14_max:+.0%>> with the factors from Fig. 14.\n"
     "- **Other solutions.** For 5 mol/dm³ up to a loading of 0.3 the law is <<_l:.0f>> % below to <<_u:.0f>> % above the markers. At all three loadings of 3 mol/dm³ it is <<sol_3M_max:a0>> to <<sol_3M_min:a0>> % too low. For 7 and 9 mol/dm³ at a loading of 0.28 it is "
     "<<sol_rich_min:p0>> to <<sol_rich_max:p0>> % too high, and with those constants the height comes out up to <<sol_height_short:a0>> % too short. Fig. 14 ranks the solutions the same way (<<rank_top:d>> of the four highest ratios of Fig. 14 are among these), "
-    "but there the law stays below the measurement (ratio up to <<sol_rich_e_max:.2f>>). A design with 7 or 9 mol/dm³ and that much CO2 should be run with both.\n"
+    "but there the law stays below the measurement (ratio up to <<sol_rich_e_max:.2f>>). A design with 7 mol/dm³ and that much CO2 should be run with both; for 9 mol/dm³ the page has only the factor of Figs. 7 and 8.\n"
     "- **One column, 5 mol/dm³ at both ends** (313 K, 10 kPa, 0.2 s). With its own factors the flux rises by <<adv_low:p0>> % at a loading of 0.15 and by <<adv_high:p0>> % at 0.45. The factor of the 3 mol/dm³ solution would give "
     "<<adv_other:p0>> % at 0.15, so that part of the packing would come out <<adv_short:a0>> % shorter than with its own factor.",
-    _l=np.ceil(-100 * B["sol_5M_min"]), _u=np.ceil(100 * B["sol_5M_max"]))
+    _l=round(-100 * B["sol_5M_min"]), _u=round(100 * B["sol_5M_max"]))
 
 # %% [markdown]
 # ## Validation
@@ -660,11 +660,11 @@ for lit, name in (("1.39", "c4_mean"), ("1.15", "c4_law_max"), ("26 %", "law_3M_
 # ## Reuse
 #
 # - **Flux for your own condition:** `absorption_flux(T, M0, alpha, p_co2, tau, f)` in mol/(m² s), CO2 pressure at the interface in kPa. For a column take
-#   $\tau = 4D/(\pi k_L^2)$. It stops outside the measured range and when the solution would give off CO2.
+#   $\tau = 4D/(\pi k_L^2)$. It stops outside 293 to 333 K, 3 to 9 mol/dm³ and loadings of 0 to 0.5, and when the solution would give off CO2; pressure and contact time are not checked.
 # - **Bracket the rate instead of trusting one value.** Run each end of the column with three values of `f`: 1; the factor that Fig. 14 asks for
 #   at your own total MEA and loading, `table_factor(FACTORS, T, M0, alpha)`, linear between the runs of the table in Results 4 (3, 5 or 7 mol/dm³);
 #   and the factor of Figs. 7 and 8, $1/(1+d/100)$ with $d$ the column "law/marker - 1, %" of the first table in Results 4. The first two are not
-#   enough: at 7 mol/dm³ and a loading of 0.28 the law is above the markers of Figs. 7 and 8 and below the runs of Fig. 14 (last lines of the cell below). The lowest flux gives the largest height.
+#   enough (that column gives a range over the temperatures: take its upper end, and the larger of two rows when your loading lies between them): at 7 mol/dm³ and a loading of 0.28 the law is above the markers of Figs. 7 and 8 and below the runs of Fig. 14 (last lines of the cell below). The lowest flux gives the largest height.
 #   A column keeps its total MEA: do not carry a factor from 3 to 5 mol/dm³. Outside the table the function warns and returns nan, which `absorption_flux` refuses.
 #   The factors belong to the default inputs of the jet (contact time 10 ms), which the paper does not print.
 # - **Say what a published constant is.** Before a constant goes into a model with local concentrations, find out whether it was derived as uniform over the depth.
