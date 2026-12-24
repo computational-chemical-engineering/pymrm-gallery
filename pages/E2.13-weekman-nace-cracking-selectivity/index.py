@@ -238,7 +238,7 @@ say("**In the cracking model of Weekman and Nace (1970), moving, fluid and fixed
     "The paper's moving-bed conversions favour a catalyst that keeps some activity after 5 min, as with the power law; the paper also reports that "
     "exponential decay matched fixed-bed data of earlier work, not read for this page. "
     "The model assumes plug flow of the vapour and one loss of activity, with time alone, for both cracking steps in every bed. "
-    "The <<h_exp:.0%>> % needs a space velocity lower, and at the start a conversion higher, than any run plotted in the paper.")
+    "The <<h_exp:.0%>> % needs a space velocity lower than any run plotted in the paper, and both yields need, early in the run, conversions higher than any plotted there.")
 
 # %% [markdown]
 # ### R1. The equations as used
@@ -289,16 +289,16 @@ say("**Inside the paper's space velocities** (1.5 to 10 1/h, Fig. 6). At <<S:g>>
     S=C0.S_low)
 say("**The low yield of the exponential law uses the curve beyond the conversions plotted in the paper.** In the 10 min run at 50 wt% collected conversion the bed starts "
     "at <<start_eps:.0%>> wt% conversion and stays above <<e:.0%>> wt% for <<t_above:.1f>> min; <<e:.0%>> wt% is about the highest measured (Fig. 6, read from "
-    "the figure; the highest in Fig. 4 is <<eps_meas_max:.0%>> wt%). The paper says that its ref. 17, not read for this page, has data for \"conversions well beyond the maximum selectivity point\" (p. 403).", e=C0.eps_ref)
+    "the figure; the highest in Fig. 4 is <<eps_meas_max:.0%>> wt%). The power law does the same for a shorter time. The paper says that its ref. 17, not read for this page, has data for \"conversions well beyond the maximum selectivity point\" (p. 403).", e=C0.eps_ref)
 say("**The power law gives the same yield for every run length by construction.** It has no time scale: $t_c$ and $S$ enter only as $t_c^{-n}/S$. "
     "This rests on its infinite rate at zero age, which no point resolves: the shortest measured residence times are 0.93 min (Fig. 3) and 1.3 min (Fig. 4). "
     "The first minute can be replaced, below, and the 10 min result changes little.")
 say("**A small residual activity closes much of the gap.** The exponential law with an activity that falls to 1, 2 or 4 % instead of zero collects <<res1_half:.1%>>, <<res2_half:.1%>> "
     "and <<res4_half:.1%>> wt% at 50 wt% conversion in 10 min, against <<h_exp:.1%>>. The 2 % case raises the mean activity that a moving bed sees at 10 min by only "
     "<<m:.0%>> %.", m=B["res2_mean"] - 1)
-say("**Exchanging only the activity after <<s:g>> min** moves most of the gap (10 min run, 50 wt% conversion, ratios of the exponential fit, each case with its own $S$). "
+say("**Exchanging the activity after <<s:g>> min** moves the yield by several points (10 min run, 50 wt% conversion, ratios of the exponential fit, each case with its own $S$). "
     "The exponential law up to <<s:g>> min and the power law after it collect <<swap_exp_pow:.1%>> wt%, against <<h_exp:.1%>> for the exponential law throughout. "
-    "The power law up to <<s:g>> min and the exponential law after it collect <<swap_pow_exp:.1%>> wt%, against <<h_powr:.1%>> for the power law throughout.",
+    "The power law up to <<s:g>> min and the exponential law after it collect <<swap_pow_exp:.1%>> wt%, against <<h_powr:.1%>> for the power law throughout. In both exchanges the rate constant jumps at <<s:g>> min, up in the first and down in the second, and part of the effect comes from that jump.",
     s=60 * C0.swap_age)
 
 # %%
@@ -334,7 +334,7 @@ say("- With the exponential law the best yield falls from <<c4_1.25:.1%>> wt% fo
     "standard deviation for gasoline, at a run of <<loss15_min:.2f>> min. With the power law it is <<c5_pow:.1%>> wt%, or <<best_same_r_10:.1%>> wt% with the ratios of the exponential fit. "
     "The two printed fits cross at <<cross_min:.2f>> min.\n"
     "- **Several of these space velocities lie below the 1.5 to 10 1/h of the paper's runs:** for the exponential law those at 5 and 10 min, for the power law those from 2.5 min on.\n"
-    "- Table 4 gives a space velocity for the maximum gasoline yield. Its fixed-bed row combines Eq. 21 with the *instantaneous* conversion at the end of the run, which the paper does not point out. It does not give the best collected product: "
+    "- Table 4 gives a space velocity for the maximum gasoline yield. Its fixed-bed row combines Eq. 21 with the *instantaneous* conversion at the end of the run. Table 4 does not say so; the caption of Fig. 9, the chart of $y_2^*$, says \"Maximum instantaneous gasoline yield\". It does not give the best collected product: "
     "there the exponential law collects <<c8_fixed_5:.2f>> and <<c8_fixed_10:.2f>> of its best yield at 5 and 10 min.\n"
     "- The moving-bed row uses the mean activity over the run. Used for the collected product, each law with its own mean activity, it reaches between <<c8_moving_min:.3f>> and 1 of the best yield over the four run lengths. "
     "With the exponential formula in a bed that follows the power law it is between <<c8_other_min:.3f>> and <<c8_other_max:.3f>>.")
@@ -567,6 +567,7 @@ print(f"run time (here {time.time() - T_START:.1f} s; " + ", ".join(f"{k} {v:.1f
 # - **Another decay law:** `Decay(rate)` takes any $K(t)$ in 1/h with $t$ in hours; `collected(law, (r1, r2), S, tc)`, `at_conversion(law, (r1, r2), tc, eps)` and `best(law, (r1, r2), tc)` then give the collected product.
 #   You supply $K(t)$, the two ratios and the run length. For a law with a jump or a kink, pass its age in `kinks`.
 # - **Before you use a fitted decay law for a run,** look at the activity it leaves late in the run, not only at its fit to mean conversions. `activity_between` takes it from moving-bed runs at several residence times.
+#   Its rows are residence time in h, $S$ and conversion, for second-order cracking of gas oil; give the runs of one group exactly the same residence time, at least two per group.
 # - **Unequal decay:** `solve_beds(law, r, S, tc, n, "collected", law2)` with `law2` the law of gasoline cracking, scaled so that `law2` equals `law` at equal decay. Solve on two grids and extrapolate; the scheme is first order.
 # - **The space velocity of the largest collected yield** comes from `best`, which searches 0.01 to 100 1/h and raises an error when the optimum lies outside (the printed exponential law in a run of 60 min, for example). The moving-bed formula of Table 4 is only
 #   a first guess, tested for the cases shown in R4 alone.
