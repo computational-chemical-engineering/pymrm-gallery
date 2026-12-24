@@ -1963,3 +1963,7 @@
   metric: r5_long_Hext
   date: 2026-12-24
   reason: "the extinction of the bed of 3.5 s was read on one grid of 50 cells (2.83 s); it is now extrapolated from 50 and 100 cells (2.96 s); an independent solver has it between 2.91 and 2.95 s"
+- page: A1.7
+  metric: eq3_K0eff_geomean_se_pct
+  date: 2026-12-24
+  reason: "removed: SD divided by the square root of 21 is not an error of the centre of three powder series; the per-powder geometric means (eq3_K0eff_geomean_diakon, _fresh, _spent), the size exponents and eq3_K0eff_variance_explained_pct replace it"
