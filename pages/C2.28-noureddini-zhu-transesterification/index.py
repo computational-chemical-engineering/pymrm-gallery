@@ -26,14 +26,14 @@
 #
 # **Catalog ID:** `C2.28` · **Structures:** `S1` · **Tier:** T1
 #
-# Biodiesel is made from vegetable oil and methanol in three reversible steps; Noureddini and Zhu (1997) give rate
+# Biodiesel is made from vegetable oil and methanol in three reversible steps. Noureddini and Zhu (1997) give rate
 # constants at 50 °C (Table 2) and activation energies to carry them to other temperatures (Table 1). Table 1 prints the
-# two energies of the last step, monoglyceride to glycerol and back, without a minus sign, so both constants would rise with
-# temperature, while the text on p. 1462 and Figs. 6 and 7 report that they fall. **At 70 °C the time to 70 % ester yield
-# calculated from the two tables is 3.8 min with the energies as printed and 7.8 min with a minus sign on those two.** With
-# the other sets of constants tried, the factor of 2 between the two times becomes 1.5 to 2.2. To follow the paper's text,
-# put the minus sign on both energies. Treat the result as an estimate, also at 50 °C, where the sign plays no part:
-# Table 2 gives about 15 min there, slow start included, and the paper's Fig. 4 shows about 22.
+# two energies of the last step, monoglyceride to glycerol and back, without a minus sign, so both constants would rise
+# with temperature, while the text on p. 1462 and Figs. 6 and 7 report that they fall. **At 70 °C the time to 70 % ester
+# yield calculated from the two tables is 3.8 min with the energies as printed and 7.8 min with a minus sign on those
+# two.** To follow the paper's text, put the minus sign on both energies, and treat the times as estimates: Fig. 4 shows
+# about 7.1 min at 70 °C, and at 50 °C, where the sign plays no part, about 22 min where Table 2 gives 15, slow start
+# included.
 #
 # Conditions: energies for an impeller Reynolds number of 6200, 6 mol methanol per mol oil, pure oil at the start of the
 # kinetic region (the slow first minutes, when oil and methanol are still two liquids, are left out, as in the paper's own
@@ -103,8 +103,8 @@ def say(text, **v):
 #
 # Noureddini and Zhu measured conversions at 30 to 70 °C and three stirring speeds, fitted a second-order model to the
 # region after the slow start, and report the constants at 50 °C (Table 2), the activation energies (Table 1) and plots of
-# the constants against temperature (Figs. 6 and 7). Anyone who wants the model at another temperature combines the two
-# tables. This page asks whether Table 1 can be used for that as it is printed.
+# the constants against temperature (Figs. 6 and 7). To use the model at another temperature one can combine
+# the two tables, or read the constants from Fig. 6 or 7 at one of the five temperatures. This page asks whether Table 1 can be used as it is printed.
 #
 # **The paper reads the energies in two ways.** On p. 1460 they "ranged from about 6400 to 20,000 cal/mol", which the
 # authors call consistent with literature values, among them 8000 to 20,000 cal/mol of Freedman and coworkers. On p. 1461 they
@@ -127,10 +127,11 @@ def say(text, **v):
 # $$\frac{d[TG]}{dt} = -r_1,\quad \frac{d[DG]}{dt} = r_1 - r_2,\quad \frac{d[MG]}{dt} = r_2 - r_3,\quad \frac{d[GL]}{dt} = r_3,\quad
 # \frac{d[E]}{dt} = -\frac{d[A]}{dt} = r_1 + r_2 + r_3 .$$
 #
-# Eq. 3 is corrected here in three places. The printed $d[TG]/dt$ has $k_2[DG][A]$ where the equations for DG and E have
+# Eq. 3 is corrected here in four places. The printed $d[TG]/dt$ has $k_2[DG][A]$ where the equations for DG and E have
 # $k_2[DG][E]$; only the second conserves the glycerides (R2). The same line has $k_8[A][GL]^3$ where the equations for E and
 # GL have $k_8[GL][E]^3$; the page uses the second in the one result with the overall reaction (R2). The printed $d[A]/dt$
-# has two minus signs, which would make methanol a product.
+# has two minus signs, which would make methanol a product. The printed $d[E]/dt$ counts one ester per overall reaction where Eq. 2 has
+# three; this matters only in the result with the overall reaction.
 #
 # The temperature enters through $k(T) = A\,T^n e^{-E/RT}$ (Eq. 4), with $n = 0$ ("Arrhenius") or $n = 1$ ("Modified Arrhenius") in
 # Table 1. The table gives no prefactors, so the page takes $n = 0$ and fixes each constant at 50 °C with Table 2:
@@ -296,9 +297,10 @@ is positive in every row. The table alone does not require this: if the two colu
 positive differences. That reading is excluded by p. 1462 and by Figs. 6 and 7. The slopes of both constants are
 negative in both figures, and in size <<m4>> of the 4 lie within 2 % of the first column (<<m>> of 12 for all constants) and <<w4>> of 4
 within 2 % of the second. The exception is $k_5$ at $N_{Re}$ = 6200: the markers give <<s:.0f>> ± <<e:.0f>> cal/mol, the table 6421.
+This is the energy that sets the delay in R3; with the value from Fig. 7 the factor there is <<x5:.2f>> instead of <<x0:.2f>>.
 The factors in the text and in the figures differ: 2 and 10 on p. 1462, <<a6:.1f>> and <<b6:.1f>> between the markers of Fig. 6, <<a7:.1f>>
 and <<b7:.1f>> in Fig. 7. The fall is not steady: from 60 to 70 °C $k_5$ rises by <<r5:.0%>> in Fig. 7 and $k_6$ by <<r6:.0%>> in Fig. 6.""",
-    p=n_pos, n=n_neg, a=A["d"][:, 4:].max(), b=A["d"][:, :4].min(), m=n_match, m4=int((A["off_n0"][:, 4:] < 0.02).sum()), w4=int((A["off_n1"][:, 4:] < 0.02).sum()), s=A["slope"][0, 4], e=A["se"][0, 4],
+    x5=S["alternatives"]["ratio"]["T2_E5fig7"], x0=G["ratio"][70], p=n_pos, n=n_neg, a=A["d"][:, 4:].max(), b=A["d"][:, :4].min(), m=n_match, m4=int((A["off_n0"][:, 4:] < 0.02).sum()), w4=int((A["off_n1"][:, 4:] < 0.02).sum()), s=A["slope"][0, 4], e=A["se"][0, 4],
     a6=fall[6][4], b6=fall[6][5], a7=fall[7][4], b7=fall[7][5], r5=OWN[7, 70][4] / OWN[7, 60][4] - 1, r6=OWN[6, 70][5] / OWN[6, 60][5] - 1)
 say("""**Take the $n = 0$ columns.** The size of the difference misses the band in <<o>> of 12 cells. <<t>> of 12 lie in the band times
 ln 10, as if $\\ln T$ had been subtracted from $\\log_{10} k$ instead of $\\ln k$. That is a hypothesis; the cause is not established. For the time
@@ -672,23 +674,30 @@ print(f"run time (here {time.time() - T_START:.0f} s, of which {time.time() - T_
 # %% [markdown]
 # ## Reuse
 #
-# - **Another temperature or methanol ratio:** `time_to_yield(T, target, k50, E, signs, methanol, c0)`. You supply the initial oil concentration
-#   of your mixture (it changes with the methanol ratio), and you must name the signs: `MINUS` follows p. 1462, `PRINTED` follows Table 1. The
+# - **Another temperature or methanol ratio:** `time_to_yield(T, target, k50, E, signs, methanol, c0)`. Give `c0`, the initial oil
+#   concentration, yourself when you change the methanol ratio: the default of 0.82 mol/L belongs to 6:1 and is used without a warning. You must name the signs: `MINUS` follows p. 1462, `PRINTED` follows Table 1. The
 #   function stops with an error outside 30 to 70 °C and for a target above the equilibrium yield. The constants were measured at 6 mol methanol per mol oil
 #   only; another ratio is an extrapolation of the rate law.
 # - **Run both signs** and report the difference if your conclusion depends on a temperature other than 50 °C.
 # - **Take the $n = 0$ columns of Table 1** (R1).
+# - **At 30, 40, 50, 60 or 70 °C you need no energy:** pass the six constants of Fig. 7 for that temperature as `k50` with `E = np.zeros(6)`; the sign
+#   then plays no part.
 
 # %%
 dT = {T_: M.time_to_yield(T_, 0.7, k50, E62, M.MINUS) / M.time_to_yield(T_, 0.7, k50, E62, M.PRINTED) - 1 for T_ in (45.0, 55.0, 60.0)}
-say("""- **The minutes start after the slow first region.** Add the lag of your own mixer. They also inherit the misfit at 50 °C (R3, R4):
-Table 2 with the fitted lag reaches 70 % after <<a:.0f>> min, Fig. 4 after about <<b:.0f>>. The sign changes the time by <<c:.0%>> at 45 °C, <<d:.0%>> at
+say("""- **The minutes start after the slow first region.** Add the lag of your own mixer. The error of the tables changes direction with temperature.
+With the minus signs and the fitted lag they reach 70 % after <<p4:.0f>>, <<p5:.0f>>, <<p6:.1f>> and <<p7:.1f>> min at 40, 50, 60 and 70 °C, where Fig. 4 has
+about <<q4:.0f>>, <<q5:.0f>>, <<q6:.1f>> and <<q7:.1f>> min. At 30 °C they give <<p3:.0f>> min, but the run of Fig. 4 stands at <<y3:.0f>> % after 90 min. Do not carry the misfit at
+one temperature over to another. The sign changes the time by <<c:.0%>> at 45 °C, <<d:.0%>> at
 55 °C and <<e:.0%>> at 60 °C.
 - **Related pages:** `C2.26` (a batch network with humin side steps), `C1.5` (why a rate constant is best given at a reference temperature
 inside the data), `C2.19` and `C2.8` (other papers whose printed rate constants are tested against their own tables).""",
-    a=C["lagged", 50, "p"], b=C["fig4", 50], c=abs(dT[45.0]), d=abs(dT[55.0]), e=abs(dT[60.0]))
+    p3=L_[30, "m"], p4=L_[40, "m"], p5=L_[50, "m"], p6=L_[60, "m"], p7=L_[70, "m"], q4=C["fig4", 40], q5=C["fig4", 50], q6=C["fig4", 60], q7=C["fig4", 70],
+    y3=C["end4", 30][1], c=abs(dT[45.0]), d=abs(dT[55.0]), e=abs(dT[60.0]))
 
 # %%
+for T_ in (40, 50, 60, 70):
+    print(f"{T_} C, constants of Fig. 7, no energy: 70 % yield after {M.time_to_yield(float(T_), 0.7, OWN[7, T_], np.zeros(6), M.MINUS):.1f} min")
 for T_, m_, c_ in ((45.0, 6.0, 0.82), (65.0, 6.0, 0.82), (65.0, 9.0, 0.75)):
     a, b = (M.time_to_yield(T_, 0.7, k50, E62, s, methanol=m_, c0=c_) for s in (M.PRINTED, M.MINUS))
     print(f"{T_:.0f} C, methanol {m_:.0f}:1, {c_} mol/L oil: 70 % yield after {a:.2f} min (as printed), {b:.2f} min (minus signs)")
