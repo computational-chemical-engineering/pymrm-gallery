@@ -1,0 +1,5 @@
+curve,sweep_K_min,peak_degC,peak_W_g,err_degC,err_W_g
+LiCoO2,5,200.8,1.576,0.5,0.01
+LiCoO2,1,178.0,0.343,1.0,0.01
+more reactive (A x 10),5,170.4,1.79,0.7,0.03
+more reactive (A x 10),1,150.6,0.395,0.7,0.01

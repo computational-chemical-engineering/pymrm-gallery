@@ -1,0 +1,13 @@
+figure,curve,oven_label_degC,variant,maximum,peak_degC,peak_time_min,err_degC,err_min
+6,3.6 mm 160 degC,160,thin prismatic,highest,167.2,40.2,0.4,1.0
+6,3.6 mm 140 degC,140,thin prismatic,first,141.9,11.0,0.4,1.5
+6,15 mm 140 degC,140,thick prismatic,first,144.1,41.5,0.4,4
+7,175 degC,175,A3 divided by 5,highest,240.0,45.3,1.5,0.5
+7,165 degC,165,A3 divided by 5,first,173.5,27.5,0.5,3
+7,155 degC,155,A3 divided by 5,first,161.5,31.5,0.5,3
+7,145 degC,145,A3 divided by 5,first,149.5,37.0,0.5,4
+8,low area 150 degC,150,standard,highest,195.4,74.2,0.5,0.5
+8,low area 140 degC,140,standard,first,144.0,41.0,0.5,8
+8,low area 130 degC,130,standard,first,132.5,45.0,0.5,8
+8,high area 130 degC,130,high-area carbon,highest,166.4,18.7,0.5,0.6
+10,more reactive 140 degC,140,A3 times 10,highest,279.5,29.0,1.5,0.4
