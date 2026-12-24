@@ -62,7 +62,7 @@ adds: >
 
 agreement: >
   The recipe of the paper returns its drawn points within 0.0013 <!-- claim: s_dev_max --> in s; the ratio of computed to
-  drawn De is at most 1.024 <!-- claim: De_ratio_max -->. Most of the 25 runs fall in the right region, but the borders were drawn through most of them; the glycerol run with 60 um glass at 0.441 mL/mL does not. The values are printed on the page and checked by CI.
+  drawn De is at most 1.024 <!-- claim: De_ratio_max -->. Most of the 25 runs fall in the right region, but the borders come from a figure that shows most of them; the glycerol run with 60 um glass at 0.441 mL/mL does not. The values are printed on the page and checked by CI.
 
 caveats: >
   Yield stresses, sizes and map points are digitised. The yield stress of 60 um glass with glycerol was measured at 0.490 mL/mL,
