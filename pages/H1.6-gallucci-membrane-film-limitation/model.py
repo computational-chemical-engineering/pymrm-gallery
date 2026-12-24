@@ -23,6 +23,8 @@ share_elasticities, eps_q_bound
     Fig. 16: elasticities from the shares of the pressure drop, and the bound.
 eps_k_from_eta
     p. 57: an effectiveness factor read as a series film.
+two_curve_control, two_curve_vacuum_ratio, two_curve_threshold
+    Fig. 15: the 1x and 4x curves together (same film conductance, one permeate pressure).
 wall_factor, centre_depletion, cupmix_depletion, fit_profile
     Fig. 15: the radial profile normalised at the first cell.
 pi_of_f, pinch, module_number, area_elasticity, n_membrane_vacuum, a_film, recovery_at
@@ -46,7 +48,8 @@ from pymrm.checks import find_roots
 
 __all__ = ["wall_root", "local_flux", "film_share", "elasticities", "eps_q_vacuum", "theta_star",
            "theta_star_linear", "depletion_with_permeate", "lambda_star", "depletion_vacuum",
-           "share_elasticities", "eps_q_bound", "eps_k_from_eta",
+           "share_elasticities", "eps_q_bound", "eps_k_from_eta", "two_curve_control",
+           "two_curve_vacuum_ratio", "two_curve_threshold",
            "wall_factor", "centre_depletion", "cupmix_depletion", "fit_profile", "pi_of_f", "pinch",
            "module_number", "area_elasticity", "n_membrane_vacuum", "a_film", "recovery_at",
            "MembraneModule"]
@@ -209,6 +212,70 @@ def cupmix_depletion(D, k=2.0):
     return D * (1.0 - w) / (1.0 - D * w)
 
 
+def _two_curve(D1, D4, r, q, y1, m_other):
+    """Pressures of the two-curve problem and the linear equation for ``sqrt(p_p)`` at 1x.
+
+    Returns ``(p_b4, p_w4, num, den)``: bulk and wall H2 pressure at 4x (units of the 1x
+    centre value), and ``sqrt(p_p1) = num/den`` from the two flux equations.
+    """
+    if y1 is None:                  # the weight-fraction ratio is the partial-pressure ratio
+        w1 = 1.0
+
+        def press(w):
+            return w
+    else:                           # H2 mole fraction y1 at the 1x centre, rest of mean molar mass m_other
+        w1 = 2.0 * y1 / (2.0 * y1 + m_other * (1.0 - y1))
+
+        def press(w):
+            return w * m_other / (2.0 + w * (m_other - 2.0))
+    pb4, pw4 = press(r * w1), press(r * w1 * (1.0 - D4))
+    pw1 = press(w1 * (1.0 - D1))
+    c = r * D4 / D1                 # film: the wall flux is proportional to (centre value) x D
+    return pb4, pw4, 4.0 * math.sqrt(pw4) - c * math.sqrt(pw1), 4.0 * math.sqrt(q) - c
+
+
+def two_curve_control(D1, D4, r, q=1.0, y1=None, m_other=18.0):
+    """Membrane control ``eps_Q`` at four times the permeability, from the two curves of Fig. 15.
+
+    Same film conductance for both curves, Sieverts exponent 1/2, one permeate H2 pressure
+    ``p_p`` at 1x and ``q p_p`` at 4x. ``D1``, ``D4`` are the centre-to-wall depletions of the
+    1x and 4x curves, ``r`` the centre H2 value at 4x over that at 1x. The flux ratio
+    ``J4/J1 = 4 (sqrt(p_w4) - sqrt(q p_p))/(sqrt(p_w1) - sqrt(p_p))`` equals ``r D4/D1`` (film),
+    which is linear in ``sqrt(p_p)``. The other gases enter only through the conversion of
+    weight to mole fraction (``y1`` H2 mole fraction at the 1x centre, ``m_other`` mean molar
+    mass of the rest in g/mol); ``y1 = None`` takes the weight ratio as the pressure ratio.
+
+    Returns ``(p_p4/p_b4, eps_Q4)``; raises ``ValueError`` where no permeate pressure
+    ``p_p >= 0`` satisfies both flux equations (``r`` above ``two_curve_vacuum_ratio``).
+    """
+    pb4, pw4, num, den = _two_curve(D1, D4, r, q, y1, m_other)
+    if num < 0.0:
+        raise ValueError("no non-negative permeate pressure fits both curves at this ratio")
+    s = num / den
+    x, y = math.sqrt(pw4 / pb4), math.sqrt(q) * s / math.sqrt(pb4)
+    beta = (1.0 - x * x) / (x - y)
+    return y * y, 2.0 * x / (2.0 * x + beta)
+
+
+def _one_root(fun, lo, hi):
+    hit = find_roots(fun, lo, hi, n_scan=40, log=True)
+    if len(hit["roots"]) != 1:
+        raise ValueError(f"expected one root: {hit['message']}")
+    return hit["roots"][0]
+
+
+def two_curve_vacuum_ratio(D1, D4, q=1.0, y1=None, m_other=18.0):
+    """Largest centre ratio ``r`` the two curves allow: the root where ``p_p`` reaches zero."""
+    return _one_root(lambda r: _two_curve(D1, D4, r, q, y1, m_other)[2], 1e-6, 1e3)
+
+
+def two_curve_threshold(D1, D4, q=1.0, y1=None, m_other=18.0):
+    """Centre ratio ``r`` below which the film limits at 4x (``eps_Q`` = 1/2 at the root)."""
+    r_max = two_curve_vacuum_ratio(D1, D4, q, y1, m_other)
+    return _one_root(lambda r: two_curve_control(D1, D4, r, q, y1, m_other)[1] - 0.5,
+                     1e-6, r_max * (1.0 - 1e-9))
+
+
 def fit_profile(r, v, r0, k=2.0):
     """Least-squares ``D`` of ``1 - v = D (r^k - r0^k)/(1 - D r0^k)`` and the residuals.
 
@@ -222,7 +289,11 @@ def fit_profile(r, v, r0, k=2.0):
 
 # ---------------------------------------------------------------- module, second route
 def pi_of_f(f, phi):
-    """Bulk H2 ratio ``p_b/p_in`` at retained H2 fraction ``f`` (inert per H2 ``phi``)."""
+    """Bulk H2 ratio ``p_b/p_in`` at retained H2 fraction ``f`` (inert per H2 ``phi``).
+
+    The flow of the other gases is constant (``phi`` per feed H2): a reaction that changes it
+    is not covered.
+    """
     return f * (1.0 + phi) / (f + phi)
 
 

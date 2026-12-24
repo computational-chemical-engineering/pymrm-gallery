@@ -7385,10 +7385,11 @@ models:
     slug: gallucci-membrane-film-limitation
     title: "Gallucci et al. (2013): membrane or bed-to-wall film, which limits the hydrogen flux"
     description: >
-      A review says thin Pd membranes made the bed-to-wall film the limiting step. On the
-      scale of flux elasticity its Fig. 16 decides that with no unprinted number, its Fig. 15
-      cannot without a permeate pressure the review does not print, and a pymrm membrane
-      module shows where the film starts to set the membrane area.
+      A review says thin Pd membranes made the bed-to-wall film the limiting step of
+      packed-bed membrane reactors. On the scale of flux elasticity its Fig. 16 shows a
+      limiting gas film in a permeation cell with sweep gas, not in a catalyst bed; its Fig. 15,
+      from a packed-bed model, does not show one up to four times the permeability; and a
+      pymrm membrane module shows where the film starts to set the membrane area.
     section: H
     status: published
     page: pages/H1.6-gallucci-membrane-film-limitation/

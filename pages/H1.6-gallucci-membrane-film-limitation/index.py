@@ -22,17 +22,18 @@
 #
 # **Catalog ID:** `H1.6` · **Structures:** `S7` (retentate and permeate coupled by the membrane flux) · **Tier:** T1
 #
-# A Pd membrane in a packed or fluidized bed sees hydrogen through two resistances in series:
-# the bed-to-wall film that brings H2 from the catalyst bed to the wall, and the membrane
-# itself (Sieverts' law). Gallucci, Fernandez, Corengia and van Sint Annaland (2013) review
-# membranes and membrane reactors for hydrogen production. On pp. 54 to 57 they state, with
-# two reproduced figures and a few printed numbers, that thin membranes made the film the
-# limiting step. The review prints no model. This page puts those statements on one scale,
-# the **flux elasticity**: the fraction of a small relative change in the flux that a
-# relative change in the membrane permeance (or the film conductance) produces. It decides
-# each statement from the review's own numbers where they suffice, gives the deciding
-# number where they do not, and solves a membrane module with pymrm for the statement on
-# membrane area.
+# Gallucci, Fernandez, Corengia and van Sint Annaland (2013), in a review of membrane reactors
+# for hydrogen production, state that thin Pd membranes made the gas film between the catalyst
+# bed and the membrane wall the limiting step for the hydrogen flux (pp. 54 to 55), and
+# support it with two figures from other work. The review prints no model, so this page asks
+# of each figure by how much the flux changes when the permeance of the membrane changes by 1
+# %: the film limits when that is less than 0.5 %. **The film does limit the flux in the
+# review's Fig. 16, but that is a permeation cell with sweep gas; its Fig. 15, from a
+# packed-bed model, does not show a limiting film up to four times the permeability.** The
+# reading of Fig. 15 takes the same film conductance for every permeability, a permeate H2
+# pressure that is not lower at the higher permeability, and the plotted weight-fraction ratio
+# as a partial-pressure ratio. A membrane module solved with pymrm shows the conductance ratio
+# at which the film starts to set the membrane area.
 
 # %%
 # Bootstrap: the pymrm this page was checked with, and the gallery files it was
@@ -77,7 +78,8 @@ from model import (MembraneModule, a_film, area_elasticity, centre_depletion, cu
                    depletion_vacuum, elasticities, eps_k_from_eta, eps_q_bound, eps_q_vacuum,
                    film_share, fit_profile, lambda_star, local_flux, module_number,
                    n_membrane_vacuum, pinch, recovery_at, share_elasticities, theta_star,
-                   wall_factor, wall_root, depletion_with_permeate, theta_star_linear)
+                   wall_factor, wall_root, depletion_with_permeate, theta_star_linear,
+                   two_curve_control, two_curve_threshold, two_curve_vacuum_ratio)
 
 plt.rcParams.update({"figure.dpi": 110, "axes.grid": True, "grid.alpha": 0.3})
 claims = Claims(PAGE.split("-")[0])
@@ -128,8 +130,9 @@ def say(text, **v):
 #
 # For fluidized beds the review reports an effectiveness factor on the Sieverts flux (p. 57):
 # "The authors suggested that this effectiveness factor could possibly be due fine dust
-# generated in the bed or to other mass transfer resistances. [...] could in principle be
-# higher than 0.9 (as high as 0.98 according with Chen et al., 2007)." (S5)
+# generated in the bed or to other mass transfer resistances. They demonstrated that by using
+# ATR catalyst the effectiveness factor could be higher than the case of reforming catalyst and
+# could in principle be higher than 0.9 (as high as 0.98 according with Chen et al., 2007)." (S5)
 #
 # The statements are qualitative. "Limiting" needs a scale; the share of the pressure drop is
 # the one Fig. 16 draws, but for a Sieverts membrane it is not the share of control over the
@@ -163,6 +166,7 @@ def say(text, **v):
 # | E12 | $N(R^*) = \int_{1 - R^*}^1 df/j$ | `module_number` |
 # | E13 | limits: $\beta \to 0$ (membrane), $\beta \to \infty$ ($a_{film}$, closed form), pinch $R_{max} = 1 - \theta\phi/(1 + \phi - \theta)$ | `n_membrane_vacuum`, `a_film`, `pinch` |
 # | E14 | area elasticity $e_A = -d\ln a/d\ln\beta = \int(\varepsilon_Q/j)df / \int(1/j)df$ | `area_elasticity` |
+# | E16 | the 1x and 4x curves together: same film conductance, one permeate H2 pressure $p_p$ (not lower at 4x), centre ratio $r$ = centre H2 at 4x over 1x; film flux $\propto r D$ gives $\sqrt{p_p}$ linearly from $4(\sqrt{p_{w4}} - \sqrt{p_p})/(\sqrt{p_{w1}} - \sqrt{p_p}) = r D_4/D_1$, then $\varepsilon_Q$ of E6 at 4x | `two_curve_control`, `two_curve_vacuum_ratio`, `two_curve_threshold` |
 # | E15 | Fig. 15 profile $1 - D r^2$ normalised at the first marker $r_0 = 1/24$; wall over last-marker depletion $(1 - r_0^2)/(r_l^2 - r_0^2)$, $r_l = 23/24$; cup-mix depletion $d_{1D} = (D/2)/(1 - D/2)$ | `wall_factor`, `centre_depletion`, `cupmix_depletion` |
 #
 # "Limiting" on this page: the film limits when $\varepsilon_k > 1/2$, i.e. when a small relative
@@ -173,17 +177,25 @@ def say(text, **v):
 # ## Parameters and assumptions
 #
 # - **Test condition TC** (module): feed H2 fraction and pressure of the review's WGS test
-#   (p. 46), permeate pure H2 at 1 bar (**assumption**: the review prints no permeate
-#   pressure), $\beta = 1$, $N = 2$, target recovery $R^* = 0.8$. Isothermal, isobaric, plug
+#   (p. 46), permeate pure H2 at 1 bar (**assumption**: the review prints none for this
+#   test; for another Pd module it gives an H2 outlet pressure of 4 bar, p. 47), $\beta = 1$, $N = 2$, target recovery $R^* = 0.8$. Isothermal, isobaric, plug
 #   flow, no reaction.
 # - **Fig. 15**: the plotted ratio is a weight fraction; the page uses it as the
 #   partial-pressure ratio. With H2 depleted at the wall the mean molar mass rises there, so
-#   the weight-fraction depletion overstates the partial-pressure depletion; every
-#   bound and threshold of R2 is worded so that a smaller depletion only strengthens it. The
-#   permeate pressure, bulk pressure and permeability are not printed.
-# - **Fig. 16**: only the ratio of the film and membrane shares enters (E9). The categories
-#   are not defined in the review; the source is a permeation cell with sweep gas
-#   (Caravella et al., 2009, p. 623), so "bed-to-wall" is the review's label.
+#   the weight-fraction depletion overstates the partial-pressure depletion; the
+#   vacuum bounds and the permeate-to-bed thresholds of R2 are worded so that a smaller depletion
+#   only strengthens them; the two-curve ratios (E16) are not, and R2 gives them also for a
+#   hydrogen-rich gas (an assumed mole fraction and mean molar mass of the other gas). The
+#   permeate pressure, bulk pressure and permeability of Fig. 15 are not printed.
+# - **Fig. 16**: only the ratio of the film and membrane shares enters (E9). The review defines
+#   neither the categories nor the test. Caravella et al. (2009, p. 623), who use the data of
+#   Peters et al. (2008), describe the permeation tests (their Table 5): a 2.2 µm Pd-Ag membrane
+#   at 400 °C, H2 and N2 at 50:50, feed pressure 3 to 26 bar, permeate side at 1.01 bar, run
+#   counter-current with a sweep gas. "Bed-to-wall" is the review's label. They also convert
+#   Peters' relative pressure drops into the polarisation coefficient CPC of their Eq. (15), the
+#   fraction of the bulk Sieverts driving force lost in the film, and give its values as "a quite
+#   limited range (0.68-0.75 ca.)"; they add that the H2 depletion is of the same order as the
+#   difference between their model and the data.
 # - **Sieverts exponent** $n = 1/2$ (H1.1 owns $n$); $n = 1$ is shown as the sensitivity.
 
 # %%
@@ -284,6 +296,8 @@ class Cfg:
     v4_read: str = "outlet"      # V4: the read of the ladder ("inlet" only as a defect)
     ea_weight: str = "elasticity"  # E14 weight of the second route ("share" only as a defect)
     n_route2: float = 0.5        # membrane exponent of the second route in V5 (a defect when not 1/2)
+    y_rich: float = 0.69         # R2, H2-rich gas: H2 mole fraction at the 1x centre (assumption)
+    m_other: float = 18.0        # R2, H2-rich gas: mean molar mass of the other gas, g/mol (assumption)
 
 
 C0 = Cfg()
@@ -417,7 +431,19 @@ def part_f15(c, M):
     D1, D4 = M["r1_D_last_1x"], M["r1_D_last_4x"]
     M["r2_fd_control_1x_4x"] = math.log(D4 / D1) / math.log(4.0)
     M["r2_fd_control_u"] = math.hypot(sD("quadrupled") / D4, sD("experimental") / D1) / math.log(4.0)
-    M["r2_centre_ratio_half"] = 4.0 ** 0.5 / (D4 / D1)      # centre(4x)/centre(1x) for a control of 1/2
+    # the 1x and 4x curves together: same film conductance, one permeate pressure (E16)
+    d_1, d_4 = M["r1_D_last_1x"], M["r1_D_last_4x"]
+    M["r2_two_control_half"] = two_curve_control(d_1, d_4, 0.5)[1]
+    M["r2_two_ratio_vacuum"] = two_curve_vacuum_ratio(d_1, d_4)
+    M["r2_two_ratio_film_2D"] = two_curve_threshold(d_1, d_4)
+    M["r2_two_ratio_film_1D"] = two_curve_threshold(M["r1_d1D_1x"], M["r1_d1D_4x"])
+    M["r2_two_ratio_film_q4"] = two_curve_threshold(d_1, d_4, q=4.0)
+    M["r2_two_ratio_film_2u"] = max(      # both reads moved two read units, the four ways
+        two_curve_threshold(f15_chain(last["experimental"] + s1 * 2 * c.u15, c.k15)[0],
+                            f15_chain(last["quadrupled"] + s4 * 2 * c.u15, c.k15)[0])
+        for s1 in (-1, 1) for s4 in (-1, 1))
+    M["r2_two_rich_y1"], M["r2_two_rich_m"] = c.y_rich, c.m_other
+    M["r2_two_ratio_film_rich"] = two_curve_threshold(d_1, d_4, y1=c.y_rich, m_other=c.m_other)
 
 
 # ---------------------------------------------------------------- R3: Fig. 16
@@ -545,6 +571,8 @@ def part_t2(c, M):
         M[f"r5_sintef_ratio_{tag}"] = qs / (fac * pe * math.sqrt(p1))
         los.append(qs_lo / (fac * pe_hi * math.sqrt(p1)))
         M[f"r5_sintef_ratio_lo_{tag}"] = los[-1]
+    M["r5_wgs_deficit"] = (num(c.pn, "p46_Qs_pure_mantissa") * 10.0 ** num(c.pn, "p46_Qs_pure_exponent")
+                           / (num(c.pn, "p46_Qs_wgs_mantissa") * 10.0 ** num(c.pn, "p46_Qs_wgs_exponent")))
     M["_r5_sintef_los"] = np.array(los)
     M["r5_n_readings_inconsistent"] = int(np.sum(np.array(los) > 1.0))
 
@@ -684,7 +712,7 @@ say("Check values: <<n:d>> of <<t:d>> rows agree, each inside its own tolerance;
 # %% [markdown]
 # ## Results
 #
-# ### R1. Fig. 15 is a parabola
+# ### R1. Fig. 15 is consistent with a parabola
 #
 # Each curve is fitted with the one-parameter profile of E15 (normalised at the first
 # marker, which every curve passes at 1). The residuals are in units of the read uncertainty.
@@ -712,7 +740,7 @@ say("Of <<n>> points read (squares 2 to 12, triangles 5 to 12; the triangles' ma
     "<<k>> lie within one read uncertainty of their parabola; RMS residual <<rms:.2f>> u, largest "
     "<<mx:.2f>> u. Fitted centre-to-wall depletions $D$: <<a:.4f>> (1x), <<b:.4f>> (2x), <<c:.4f>> (4x); "
     "from the last marker alone (E15, factor <<wf:.6f>>): <<a2:.4f>>, <<b2:.4f>>, <<c2:.4f>>, within "
-    "<<g:.2f>> read units of the fit. The parabola licenses the lumped film of E3: the cup-mix (1-D) "
+    "<<g:.2f>> read units of the fit. Reads consistent with a parabola license the lumped film of E2: the cup-mix (1-D) "
     "wall depletions are <<e1:.4f>>, <<e2:.4f>>, <<e3:.4f>>.",
     n=M["_r1_n_read"], k=n_in, rms=M["r1_rms_u"], mx=M["r1_max_u"], a=M["r1_D_fit_1x"],
     b=M["r1_D_fit_2x"], c=M["r1_D_fit_4x"], wf=M["r1_wall_factor"], a2=M["r1_D_last_1x"],
@@ -730,14 +758,19 @@ say("Of <<n>> points read (squares 2 to 12, triangles 5 to 12; the triangles' ma
 # ($x^2 = 1 - D$) and the 1-D cup-mix mean ($x^2 = 1 - d_{1D}$).
 
 # %%
+def dash(M, key):
+    """A table entry from ``M``, or a dash where the study does not compute it."""
+    return f"{M[key]:.4f}" if key in M else "-"
+
+
 rows_ = ["| curve | ref. | vacuum $\\varepsilon_Q$ | $\\theta^*_b$ | $\\pm$ one read uncertainty | $\\theta^*_b$ at $n$ = 1 |",
          "|---|---|---|---|---|---|"]
 for cv in CURVES:
     for ref in ("2D", "1D"):
         rows_.append(f"| {cv} | {ref} | {M[f'r2_epsQ_vac_{ref}_{TAG[cv]}']:.4f} | "
                      f"{M[f'r2_theta_star_{ref}_{TAG[cv]}']:.4f} | "
-                     f"{M.get(f'r2_theta_star_u_{ref}_{TAG[cv]}', float('nan')):.4f} | "
-                     f"{M.get(f'r2_theta_star_n1_{ref}_{TAG[cv]}', float('nan')):.4f} |")
+                     f"{dash(M, f'r2_theta_star_u_{ref}_{TAG[cv]}')} | "
+                     f"{dash(M, f'r2_theta_star_n1_{ref}_{TAG[cv]}')} |")
 display(Markdown("\n".join(rows_)))
 say("Membrane control under vacuum is at least <<lo:.3f>> on every curve and reference, so the film "
     "of Fig. 15 limits only through the permeate. The film is not the limiting step at 1x unless the "
@@ -745,13 +778,14 @@ say("Membrane control under vacuum is at least <<lo:.3f>> on every curve and ref
     "<<t1b:.3f>> $\\pm$ <<u1b:.3f>> (cup-mix; <<n1b:.3f>> at $n$ = 1) of the bed's; \"could become a "
     "limiting step\" at 4x needs a ratio above <<t4a:.3f>> $\\pm$ <<u4a:.3f>> (centre; <<n4a:.3f>> at "
     "$n$ = 1) or <<t4b:.3f>> $\\pm$ <<u4b:.3f>> (cup-mix; <<n4b:.3f>> at $n$ = 1); each $\\pm$ is "
-    "one read uncertainty on the last marker, propagated. The review prints neither ratio, so Fig. 15 "
-    "alone cannot decide S1; these ratios are the thresholds for \"a limiting step\". Under vacuum "
+    "one read uncertainty on the last marker, propagated. The review prints neither ratio, so one curve "
+    "alone cannot decide S1; these ratios are the thresholds for \"a limiting step\", and the comparison "
+    "of the curves below narrows them. Under vacuum "
     "the film holds <<ek1:.3f>> of the control at 1x (centre): \"quite limited\" is a statement of "
     "that size, which the 1/2 threshold does not test. A film that is not limiting is not necessarily "
     "a small one: at a permeate ratio of <<tx:.1f>> the film holds <<exk:.3f>> of the control at 1x "
     "and the flux is <<exf:.3f>> of the flux without the film. A smaller partial-pressure depletion "
-    "than the weight-fraction read (A1) raises the thresholds.",
+    "than the weight-fraction read (see Parameters) raises the thresholds.",
     lo=min(M[f"r2_epsQ_vac_{r}_{t}"] for r in ("2D", "1D") for t in ("1x", "2x", "4x")),
     t1a=M["r2_theta_star_2D_1x"], t1b=M["r2_theta_star_1D_1x"], t4a=M["r2_theta_star_2D_4x"],
     t4b=M["r2_theta_star_1D_4x"], u1a=M["r2_theta_star_u_2D_1x"], u1b=M["r2_theta_star_u_1D_1x"],
@@ -766,14 +800,23 @@ say("Proportionality (E8, vacuum, fixed bulk): from the 1x curve the film would 
     "permeate pressure does not cause that: at fixed bulk it makes the predicted depletion shallower, "
     "<<p4t:.4f>> at the 1x deciding ratio (<<g4t:+.1f>> units from the read; 2x: <<g2t:+.1f>>). At a "
     "fixed centre value the wall flux scales as $D$, so the three curves give the control directly: "
-    "$\\ln(D_4/D_1)/\\ln 4$ = <<fd:.3f>> $\\pm$ <<sfd:.3f>>. A control below 1/2 would need the "
-    "centre H2 fraction at 4x to be <<cr:.3f>> of its 1x value or less; the normalised figure does not "
-    "print the centre values. For orientation, the seven Pd-based films at the top of Table 2 span a "
-    "factor <<sp:.1f>> in permeance.",
+    "$\\ln(D_4/D_1)/\\ln 4$ = <<fd:.3f>> $\\pm$ <<sfd:.3f>>. The normalised figure does not print the "
+    "centre values, but they leave little room (E16). Take the same film conductance for both curves, a "
+    "permeate H2 pressure that is not lower at 4x, and the weight-fraction ratio as the partial-pressure "
+    "ratio. Then the 1x and 4x curves together give a membrane control at 4x of <<c5:.2f>> if the centre "
+    "H2 at 4x is half its 1x value, and <<cv:.2f>> at the largest ratio they allow (<<rv:.2f>>, "
+    "vacuum). The film limits at 4x only if that ratio is below <<rf:.3f>> (<<rfc:.3f>> cup-mix). "
+    "With both reads moved two read units it is at most <<r2u:.3f>>; with a permeate pressure four "
+    "times higher at 4x it is <<rq:.3f>>; for a gas with <<yr:.0%>> H2 at the 1x centre and a mean "
+    "molar mass of <<mr:.0f>> g/mol for the rest (assumed) it is <<rr:.3f>>. For orientation, the "
+    "seven Pd-based films at the top of Table 2 span a factor <<sp:.1f>> in permeance.",
     la=M["r2_lambda_star_2D"], lb=M["r2_lambda_star_1D"], p4=M["r2_pred_2D_4x"], o4=M["r1_D_last_4x"],
     g4=M["r2_gap_units_2D_4x"], g2=M["r2_gap_units_2D_2x"], h2=M["r2_gap_units_1D_2x"],
     p4t=M["r2_pred_2D_4x_thstar"], g4t=M["r2_gap_units_2D_4x_thstar"], g2t=M["r2_gap_units_2D_2x_thstar"],
-    fd=M["r2_fd_control_1x_4x"], sfd=M["r2_fd_control_u"], cr=M["r2_centre_ratio_half"],
+    fd=M["r2_fd_control_1x_4x"], sfd=M["r2_fd_control_u"], c5=M["r2_two_control_half"],
+    cv=M["r2_epsQ_vac_2D_4x"], rv=M["r2_two_ratio_vacuum"], rf=M["r2_two_ratio_film_2D"],
+    rfc=M["r2_two_ratio_film_1D"], r2u=M["r2_two_ratio_film_2u"], rq=M["r2_two_ratio_film_q4"],
+    yr=M["r2_two_rich_y1"], mr=M["r2_two_rich_m"], rr=M["r2_two_ratio_film_rich"],
     h4=M["r2_gap_units_1D_4x"], sp=M["r5_pd_span"])
 
 # %% [markdown]
@@ -798,7 +841,8 @@ ax2 = ax.twinx()
 ax2.plot(xs, [M[f"r3_bound_{P}"] for P in PRESSURES], "ko-", label="bound on $\\varepsilon_Q$ ($n$ = 1/2)")
 ax2.plot(xs, [M[f"r3_bound_n1_{P}"] for P in PRESSURES], "k^--", mfc="none", label="bound, $n$ = 1")
 ax2.axhline(0.5, color="r", lw=1)
-ax2.set(ylim=(0, 1), ylabel="membrane control $\\varepsilon_Q$")
+ax.set_ylim(0, 1.05)
+ax2.set(ylim=(0, 1.05), ylabel="membrane control $\\varepsilon_Q$")
 ax.legend(fontsize=7, loc="lower left")
 ax2.legend(fontsize=7, loc="lower right")
 plt.title("Fig. 16 redrawn from the reads, with the bound of E9")
@@ -812,7 +856,7 @@ for P in PRESSURES:
 display(Markdown("\n".join(rows_)))
 say("Membrane control is at most <<bmax:.3f>> at every feed pressure. Pressures with the bound below 1/2: <<n:d>> of <<t:d>>, the closest "
     "<<mg:.1f>> propagated read uncertainties away. Membrane control below 1/2 does not by itself make "
-    "the film limiting. The film itself keeps at least <<ekm:.3f>> of the control when the permeate H2 "
+    "the film limiting. The film itself keeps at least <<ekm:.3f>> of the control, at fixed bulk composition, when the permeate H2 "
     "pressure is not negative ($s \\ge \\sigma/(\\sigma + m)$); without that limit the support could "
     "take the control. On the elasticity scale S2's \"the limiting factor\" holds for the device of "
     "Fig. 16 with no unprinted number. It is a permeation cell with "
@@ -876,7 +920,7 @@ say("The second half of S3 holds as a statement about the area: above $\\beta_{1
 # ### R5. Printed numbers: Table 2 and the SINTEF triple
 #
 # Table 2 prints thickness, permeance and permeability; permeance times thickness is the
-# permeability (units $10^{-8}$ times $\mu$m equals $10^{-13}$ times 10). Each row is
+# permeability ($10^{-8}$ times $\mu$m is $10^{-14}$, that is $10^{-13}$ divided by 10). Each row is
 # compared with the half units of every entry it combines, from the strings.
 
 # %%
@@ -900,6 +944,14 @@ say("SINTEF (Peters et al., 2011a): the text gives $Q_s$ = <<m>> $\\times 10^{<<
     pt=T2.loc[T2["institute"].str.startswith("SINTEF"), "permeance_1e-8"].iloc[0],
     rs=M["r5_sintef_ratio_secant"], rt=M["r5_sintef_ratio_tangent"], ls=M["r5_sintef_ratio_lo_secant"],
     lt=M["r5_sintef_ratio_lo_tangent"], k=M["r5_n_readings_inconsistent"])
+say("For the WGS feed of TC the review prints an H2 permeance of <<w>> $\\times 10^{<<ew:.0f>>}$ mol m$^{-2}$ "
+    "s$^{-1}$ Pa$^{-0.5}$ at <<t:.0f>> °C and <<p:.0f>> bar feed pressure (p. 46), against <<m>> $\\times "
+    "10^{<<e:.0f>>}$ in pure H2 at a pressure difference of <<dp:.0f>> bar: <<d:.0f>> times lower. The "
+    "passage does not split that difference into film, depletion and CO on the surface, so this page "
+    "gives no verdict from it.",
+    w=printed(PN, "p46_Qs_wgs_mantissa"), ew=num(PN, "p46_Qs_wgs_exponent"), t=num(PN, "p46_T_C"),
+    p=num(PN, "p46_wgs_P_bar"), m=printed(PN, "p46_Qs_pure_mantissa"), e=num(PN, "p46_Qs_pure_exponent"),
+    dp=num(PN, "p46_dp_pure_bar"), d=M["r5_wgs_deficit"])
 
 # %% [markdown]
 # ### R6. One scale
@@ -918,7 +970,7 @@ for cv in CURVES:
 for P in PRESSURES:
     rows_.append(f"| Fig. 16, {P} bar | at most {M[f'r3_bound_{P}']:.3f} | any interface, any support |")
 for t, item in (("lo", "p57_eta_low"), ("hi", "p57_eta_high")):
-    rows_.append(f"| p. 57, $\\eta$ = {printed(PN, item)} | {1 - M[f'r6_epsk_vac_{t}']:.3f} (vacuum) to "
+    rows_.append(f"| p. 57, $\\eta$ = {printed(PN, item)} (ATR catalyst) | {1 - M[f'r6_epsk_vac_{t}']:.3f} (vacuum) to "
                  f"{1 - M[f'r6_epsk_y1_{t}']:.3f} (permeate near bed) | as a series film |")
 display(Markdown("\n".join(rows_)))
 
@@ -926,15 +978,18 @@ display(Markdown("\n".join(rows_)))
 # ### The finding
 
 # %%
-say("**On the elasticity scale the review's own numbers support S2 and leave S1 open.** Fig. 16: membrane "
+say("**On the elasticity scale the review's Fig. 16 supports S2 for its own device, a permeation cell, "
+    "and its Fig. 15 does not show a limiting film up to four times the permeability.** Fig. 16: membrane "
     "control is bounded by <<b10:.3f>>, <<b15:.3f>>, <<b20:.3f>> and <<b26:.3f>> at 10, 15, 20 and 26 bar, below "
     "1/2 at <<n:d>> of <<t:d>> pressures with at least <<mg:.1f>> read uncertainties to spare, and the film "
-    "itself keeps at least <<ekm:.3f>> of the control: the film is \"the limiting factor\" there. Fig. 15: "
-    "the film is the limiting step only if the permeate-to-bed H2 ratio exceeds <<t1:.3f>> $\\pm$ <<u1:.3f>> "
-    "(1x) or <<t4:.3f>> $\\pm$ <<u4:.3f>> (4x) (centre reference, one read uncertainty; <<t1b:.3f>> and "
-    "<<t4b:.3f>> cup-mix); the review prints no permeate pressure. At a fixed centre value the three curves "
-    "give a control of <<fd:.3f>> $\\pm$ <<sfd:.3f>> between 1x and 4x, so S1 stays open only through the centre values the "
-    "normalised figure hides. Module (S3): the area stops responding mainly to the permeance once "
+    "itself keeps at least <<ekm:.3f>> of the control at fixed bulk composition: the film is \"the limiting "
+    "factor\" there. Fig. 15: the film is the limiting step only if the permeate-to-bed H2 ratio exceeds "
+    "<<t1:.3f>> $\\pm$ <<u1:.3f>> (1x) or <<t4:.3f>> $\\pm$ <<u4:.3f>> (4x) (centre reference, one read "
+    "uncertainty; <<t1b:.3f>> and <<t4b:.3f>> cup-mix); the review prints no permeate pressure for Fig. 15. "
+    "At a fixed centre value the three curves give a control of <<fd:.3f>> $\\pm$ <<sfd:.3f>> between 1x and "
+    "4x, and the film limits at 4x only if the centre H2 there has fallen below <<rf:.3f>> of its 1x value "
+    "(at most <<r2u:.3f>> with both reads moved two read units, <<rr:.3f>> for a hydrogen-rich gas), which "
+    "the normalised figure does not print. Module (S3): the area stops responding mainly to the permeance once "
     "$\\beta$ exceeds <<bh:.4f>> (grid error <<bhe:.1e>>) at TC. Table 2: <<c2:d>> of <<nr:d>> rows "
     "consistent at two significant figures (<<cs:d>> with every digit significant, <<c1:d>> at one figure).",
     b10=M["r3_bound_10"], b15=M["r3_bound_15"], b20=M["r3_bound_20"], b26=M["r3_bound_26"],
@@ -943,6 +998,7 @@ say("**On the elasticity scale the review's own numbers support S2 and leave S1 
     t4b=M["r2_theta_star_1D_4x"], bh=M["r4_beta_half_pymrm"], bhe=M["r4_beta_half_pymrm_est"],
     u1=M["r2_theta_star_u_2D_1x"], u4=M["r2_theta_star_u_2D_4x"], fd=M["r2_fd_control_1x_4x"],
     sfd=M["r2_fd_control_u"], ekm=min(M[f"r3_epsk_min_{P}"] for P in PRESSURES),
+    rf=M["r2_two_ratio_film_2D"], r2u=M["r2_two_ratio_film_2u"], rr=M["r2_two_ratio_film_rich"],
     c2=M["r5_n_consistent_two"], nr=M["_r5_n_rows"], cs=M["r5_n_consistent_strict"], c1=M["r5_n_consistent_one"])
 
 # %% [markdown]
@@ -1086,6 +1142,9 @@ DEFECTS = [
     t2_row("Pd–Ag/PSS", "permeance_1e-8", "3,000", ("t2",)),
     t2_row("ZIF-8/Al2O3", "permeability_1e-13", "60", ("t2",)),
     printed_row("p46_Qs_pure_mantissa", "4.74", ("t2",)),
+    printed_row("p46_Qs_wgs_mantissa", "3.3", ("t2",)),
+    ("other gas of the H2-rich case 18 -> 28 g/mol (assumption)", replace(C0, m_other=28.0), ("f15",)),
+    ("H2-rich case, mole fraction 0.69 -> 0.5 (assumption)", replace(C0, y_rich=0.5), ("f15",)),
     ("permeate 1 -> 2 bar (assumption)", replace(C0, p_perm=2.0), ("local", "sweep", "tcmod", "v")),
     ("beta at TC doubled", replace(C0, beta_tc=2.0), ("local", "tcmod", "v")),
     ("target recovery 0.8 -> 0.85", replace(C0, r_star=0.85), ("local", "sweep", "tcmod", "v")),
@@ -1158,16 +1217,25 @@ print(f"\n{len(by_row)} rows; {len(_caught)} of {len(claims.metrics)} claims are
 # %%
 say("Stated by the review and not tested here: that the SINTEF work confirms Tiemersma (p. 55, "
     "\"completely confirmed by the work carried out at SINTEF\"; one is a reactor model, the other a "
-    "permeation cell), and that fluidized beds reduce the bed-to-wall limitation (p. 55). Not claimed "
-    "here: whether Tiemersma's film was limiting.")
+    "permeation cell), and that fluidized beds reduce the bed-to-wall limitation (p. 55). Two more "
+    "statements bear on the question and are not tested: that desorption, not the gas film, limits "
+    "1 µm membranes at low temperature (p. 46: below 230 °C it \"completely dominates\" and below "
+    "450 °C it contributes, from DFT calculations of Ling and Sholl), and that the same membrane is "
+    "limited by polarisation in a tube but not in micro-channels (p. 59, Mejdell et al., 2009b). Not "
+    "claimed here: whether Tiemersma's film was limiting.")
 
 # %% [markdown]
 # ## Reuse
 #
-# - To decide whether a film limits a Sieverts membrane, compute $\varepsilon_Q$ of E6 (or its
-#   bound E9 from a split of the pressure drop), not the share of the drop.
-# - `MembraneModule` takes $\theta$, $\phi$, $\beta$; add a reaction source or axial
-#   dispersion through the same operators. For a sweep or counter-current permeate see H1.4.
+# - To decide whether a film limits a Sieverts membrane, compute $\varepsilon_k$ of E6, not the
+#   film's share of the drop. From a split of the pressure drop, E9 gives an upper bound of the
+#   membrane's control: below 1/2 the membrane does not limit, but with a support that takes much
+#   of the drop the support can, so compute `share_elasticities` as well.
+# - `MembraneModule` takes $\theta$, $\phi$, $\beta$ for a feed that contains H2, without reaction,
+#   with a pure-H2 permeate at one pressure. It assumes that the flow of the other gases is
+#   constant (`pi_of_f`): with a reaction that flow becomes an unknown of its own. Axial dispersion
+#   needs `construct_grad` acting on the mole fraction, not on $f$, which is a flow. For a
+#   reactor, and for a sweep or counter-current permeate, start from H1.4.
 # - Related pages: H1.1 (Sieverts exponent), H1.3 (concentration polarisation along a tube),
 #   H1.4 (membrane reactor, equilibrium shift), H1.7 (solution-diffusion), D1.1 (fixed-bed
 #   models).
