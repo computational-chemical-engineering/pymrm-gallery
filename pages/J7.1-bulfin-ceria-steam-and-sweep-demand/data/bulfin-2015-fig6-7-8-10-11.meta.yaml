@@ -1,0 +1,28 @@
+dataset_id: bulfin-2015-fig6-7-8-10-11
+title: 'Figs. 6, 7, 8, 10 and 11 of Bulfin et al. (2015): fuel efficiency, points of all curves'
+status: complete
+source:
+  authors: ["Bulfin, B.", "Call, F.", "Lange, M.", "Lübben, O.", "Sattler, C.", "Pitz-Paal, R.", "Shvets, I. V."]
+  year: 2015
+  title: Thermodynamics of CeO2 Thermochemical Fuel Production
+  container: Energy & Fuels 29, 1001-1009
+  doi: 10.1021/ef5019912
+  access: Publisher PDF held outside the repository, lawful access. No PDF and no page image is stored in this repository.
+  licence: all rights reserved (facts extracted; no figure or page image is reproduced)
+provenance_tier: {tier: 4, note: "COMPUTED curves of the paper, not measurements"}
+acquisition:
+  method: digitised
+  resolution: '1200 dpi bitmaps; half a pixel is 2e-5 (Figs. 6, 7) to 5e-5 (Figs. 8, 11) in the efficiency'
+  figure: Figs. 6 to 8 (p. 1005), 10 (p. 1006), 11 (p. 1007)
+  tool: 'poppler pdfimages + the scripts plancheck_j71/blind.py and blind2.py (numpy), kept in the build notes (gallery-p-notes), not in the repository'
+  procedure: >
+    Embedded 1200 dpi 1-bit bitmaps, axes from the frame lines and checked on the ticks; centre of the ink run in the pixel column. Read
+    before the efficiency was computed. Columns where a label touches a curve, or where curves merge, are left out.
+  operator: 'plan checker (Claude Opus 5.6, assisted); sidecar brought to the repository schema by the builder'
+  date: '2026-12-24'
+  estimated_error: half a pixel, 2e-5 (Figs. 6, 7) to 5e-5 (Figs. 8, 11); chords of 0.1 (Figs. 6, 11) or 0.2 (Fig. 10) decade between nodes
+columns:
+- {name: figure, unit: "-", description: figure number}
+- {name: curve, unit: "-", description: "reduction temperature in degrees C, or total pressure in bar (Fig. 8)"}
+- {name: x, unit: "see figure", description: "Figs. 6, 10, 11: -log10 of the final oxygen pressure in bar; Figs. 7, 8: temperature swing in K"}
+- {name: eta, unit: "-", description: solar-to-fuel efficiency}

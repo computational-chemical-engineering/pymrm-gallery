@@ -1,0 +1,26 @@
+dataset_id: bulfin-2015-fig9-pumps
+title: 'Fig. 9 of Bulfin et al. (2015): efficiency of commercially available vacuum pumps against pressure'
+status: complete
+source:
+  authors: ["Bulfin, B.", "Call, F.", "Lange, M.", "Lübben, O.", "Sattler, C.", "Pitz-Paal, R.", "Shvets, I. V."]
+  year: 2015
+  title: Thermodynamics of CeO2 Thermochemical Fuel Production
+  container: Energy & Fuels 29, 1001-1009
+  doi: 10.1021/ef5019912
+  access: Publisher PDF held outside the repository, lawful access. No PDF and no page image is stored in this repository.
+  licence: all rights reserved (facts extracted; no figure or page image is reproduced)
+provenance_tier: {tier: 4, note: "values the paper calculated from pump specifications (Busch); the calculation is not printed"}
+acquisition:
+  method: digitised
+  resolution: '1200 dpi bitmap; 648.4 px per decade of pressure, 552.75 px per decade of efficiency'
+  figure: Fig. 9 (journal page 1006), 13 crosses
+  tool: 'poppler pdfimages + the planner''s digitiser (numpy, scipy; record in j71_data/digitise_record.txt), kept in the build notes (gallery-p-notes), not in the repository'
+  procedure: >
+    Embedded 1200 dpi 1-bit bitmap. Isolated crosses: centre of the bounding box of the connected region. The five crosses that touch the
+    line: template match with an isolated cross. Axes from the ticks (648.4 px per decade of P, 552.75 px per decade of efficiency).
+  operator: 'planner (Claude Opus 5.6, assisted); sidecar brought to the repository schema by the builder'
+  date: '2026-12-24'
+  estimated_error: 0.005 decade (isolated crosses), 0.01 decade (five crosses at the line)
+columns:
+- {name: minus_log10_P, unit: "-", description: "-log10 of the pressure in bar"}
+- {name: log10_eta_elec_to_pump, unit: "-", description: log10 of the efficiency from electricity to pump work}

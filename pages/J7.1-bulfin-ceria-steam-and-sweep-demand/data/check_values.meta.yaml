@@ -1,0 +1,28 @@
+dataset_id: check-values
+title: "Independent check values for the page's functions (equilibria, steam and nitrogen demand, efficiencies, scores against the drawn curves, beds of stirred cells)"
+status: complete
+source:
+  authors: ["Bulfin, B.", "Call, F.", "Lange, M.", "Lübben, O.", "Sattler, C.", "Pitz-Paal, R.", "Shvets, I. V."]
+  year: 2015
+  title: Thermodynamics of CeO2 Thermochemical Fuel Production
+  container: Energy & Fuels 29, 1001-1009
+  doi: 10.1021/ef5019912
+  access: >
+    The equations are those of the paper (article Eqs. 5 to 23 and Table 1; Supporting Information Eqs. 2 to 27, Tables 1 and 2)
+    and Eq. 44 of Bulfin (2019), doi 10.1039/C8CP07077F. The values are computed from them, not read from the papers;
+    the score rows compare them with the digitised curves in this folder.
+  licence: "computed values (no text, figure or page image reproduced)"
+acquisition:
+  method: computed by a second route, not by the page
+  resolution: "12 significant digits; each row's rtol is the agreement the page must reach"
+  operator: "Claude Opus 5.6 (assisted): the plan agent's script j71_check_values.py (numpy and scipy: Gauss-Legendre and adaptive quadrature, bounded maximisation, Radau with an analytic Jacobian for the cells; no pymrm, no page code), 2026-12-24"
+  date: '2026-12-24'
+  estimated_error: "the rtol of each row is above the gap between two routes inside the script where it has two; rows with one route (vacancies, heat capacities, scores against curves, Eq. 44) guard the transcription only"
+conditions: >
+  1500 C, oxidation at 1000 C, final oxygen pressure 1e-3 bar, 95 % of the oxidation, unless the row name says otherwise;
+  x = -log10 of the final oxygen pressure in bar.
+notes: "315 rows; the script's output, unchanged. In row names, ct is the counter-current limit and batch is ceria of one composition at any time."
+columns:
+  - {name: name, unit: "-", description: "quantity; amounts in mol per mol CeO2, heats in J per mol CeO2"}
+  - {name: value, unit: "-", description: "value computed by the second route"}
+  - {name: rtol, unit: "-", description: "relative tolerance the page must meet"}
