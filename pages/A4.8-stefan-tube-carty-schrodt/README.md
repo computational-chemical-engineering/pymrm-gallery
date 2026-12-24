@@ -8,11 +8,12 @@ of the book's re-plot of that experiment can and cannot tell apart: the Maxwell-
 without the acetone-methanol friction, and cheaper routes built on effective diffusivities.
 **Under the page's separability rule the points reject the linear profiles and the separate binary Stefan
 profiles (rms 0.1093 <!-- claim: D_rms_linear --> and 0.0705 <!-- claim: D_rms_binary --> in mole fraction, against 0.0171 <!-- claim: D_rms_ms --> for Maxwell-Stefan with nothing fitted), but
-cannot separate Maxwell-Stefan from the friction-free, Example 8.6.1 and Wilke routes, so they do not decide
-whether the acetone-methanol interaction matters.**
+cannot separate Maxwell-Stefan from the friction-free route, the book's effective-diffusivity route
+(Example 8.6.1) or Wilke diffusivities. Whether the points show the acetone-methanol friction stays undecided,
+and that verdict rests on one station and on the weights.**
 
 - **Structures:** `S9` (implicit multicomponent flux)
-- **Reference:** the experiment (one of several in the paper) is Carty and Schrodt (1975), Ind. Eng. Chem. Fundam. 14, 276-278, cited and
+- **Reference:** the experiment (the book: "one of their experiments", p. 21) is Carty and Schrodt (1975), Ind. Eng. Chem. Fundam. 14, 276-278, cited and
   not read; the page uses Taylor and Krishna (1993), *Multicomponent Mass Transfer*, Wiley, Example 2.1.1,
   Example 8.6.1 and the exact-solution section between them (ISBN 0-471-57417-1)
 - **Data:** the points are the book's re-plot of the profiles, read from a scan: not the published measurements
@@ -31,7 +32,7 @@ page's rule. The vapour-vapour interaction remains undecided.
   its own Stefan flux (0.0705 <!-- claim: D_rms_binary -->, 4.72 <!-- claim: D_paired_t_binary -->).
   The points form three correlated series; with the series as the unit t is 1.88 <!-- claim: D_series_t_linear --> and
   1.83 <!-- claim: D_series_t_binary -->, and with the measuring station as the unit 5.07 <!-- claim: D_station_t_linear --> and
-  4.27 <!-- claim: D_station_t_binary -->. The verdict uses the point-paired t, the rms gap and the sign in every series. The rule was written in the build plan, with the planning numbers known; the two FAILS labels hold for any t threshold up to 4.72 <!-- claim: D_paired_t_binary --> and any gap factor up to 10.0 <!-- claim: D_gap_ratio_binary -->.
+  4.27 <!-- claim: D_station_t_binary -->. The stations lie on one smooth profile, so none of these t values is a significance level. The verdict uses the point-paired t, the rms gap and the sign in every series. The rule was written in the build plan, with the planning numbers known; the two FAILS labels hold for any t threshold up to 4.72 <!-- claim: D_paired_t_binary --> and any gap factor up to 10.0 <!-- claim: D_gap_ratio_binary -->.
 - Maxwell-Stefan without the acetone-methanol friction (0.0134 <!-- claim: D_rms_nofric -->, paired t
   -2.38 <!-- claim: D_paired_t_nofric -->), Example 8.6.1 (0.0188 <!-- claim: D_rms_eff -->) and Wilke
   diffusivities at the mean of the two end compositions (0.0170 <!-- claim: D_rms_wilke -->) cannot be separated from it by
@@ -61,8 +62,9 @@ written by the notebook.
 ## Corrections
 
 - 2026-12-24: the page's Wilke flux gaps, quoted in "The profile fit does not follow the flux error" and in the
-  finding, were those of Wilke diffusivities evaluated at the interface composition, which the page did not say.
-  At the arithmetic mean of the two end compositions, the averaged composition the book asks for (p. 205), the
+  finding, were those of Wilke diffusivities evaluated at the interface composition, which only a docstring of
+  `closed_form.py` said. The book assumes a constant effective diffusivity at a suitably averaged composition
+  (p. 205) without naming the average there; the page now takes the arithmetic mean of the two end compositions. There the
   Wilke flux gaps are less than half as large, and the Wilke profiles have rms 0.0170 <!-- claim: D_rms_wilke -->; the
   interface result stays in the notebook as an extra line.
 - 2026-12-24: the page's `route_set` returned friction-free and separate-binary routes for any top composition

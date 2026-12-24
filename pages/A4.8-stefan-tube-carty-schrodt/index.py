@@ -34,8 +34,9 @@
 # without the acetone-methanol friction, and cheaper routes built on effective diffusivities.
 # **Under the page's separability rule the points reject the linear profiles and the separate binary Stefan
 # profiles (rms 0.1093 and 0.0705 in mole fraction, against 0.0171 for Maxwell-Stefan with nothing fitted), but
-# cannot separate Maxwell-Stefan from the friction-free, Example 8.6.1 and Wilke routes, so they do not decide
-# whether the acetone-methanol interaction matters.**
+# cannot separate Maxwell-Stefan from the friction-free route, the book's effective-diffusivity route
+# (Example 8.6.1) or Wilke diffusivities. Whether the points show the acetone-methanol friction stays undecided,
+# and that verdict rests on one station and on the weights.**
 
 # %%
 # Bootstrap: the pymrm this page was checked with, and the gallery files it was
@@ -130,8 +131,8 @@ def say(text, **v):
 # points "quite good" (p. 22); Example 8.6.1 finds its effective-diffusivity profiles "in rather good
 # agreement" with the exact ones and with the experimental data of Carty and Schrodt, and its fluxes "in
 # excellent agreement" with the exact ones (p. 207). Does the model reproduce the points, and can the points tell
-# it from the cheaper routes? A4.9 is the page where the multicomponent interaction is decisive; here it
-# turns out not to be.
+# it from the cheaper routes? A4.9 is the page where the multicomponent interaction is decisive; here the
+# points leave it undecided.
 
 # %% [markdown]
 # ## The published model
@@ -1060,7 +1061,8 @@ say("**The printed points distinguish Maxwell-Stefan from the linear and separat
 # closed forms of `closed_form.py` and from the digitised points; the friction-free and equal-diffusivity variants
 # of the finite-volume model are one argument. The book draws two of the six routes on these points and finds both
 # good: Maxwell-Stefan (Figure 2.5, p. 22) and Example 8.6.1 (Figure 8.11, p. 207). It also says that other
-# effective-diffusivity formulas give fluxes that "are not as good" (p. 208). What the page adds is the other
+# effective-diffusivity formulas give fluxes that "are not as good" (p. 208), and it sets the Wilke route on this
+# tube as Exercise 8.30 (p. 492). What the page adds is the other
 # four routes on the points, one verdict rule for all, and the sensitivities that show which feature of the
 # profiles the points can see.
 
@@ -1083,8 +1085,9 @@ say("**The printed points distinguish Maxwell-Stefan from the linear and separat
 #   searches total fluxes up to 0.1 mol/(m2 s) only. With an interface air fraction of 0.05 or less, start
 #   `StefanTube.solve` from the friction-free profile through `x_init`.
 # - On this tube the profiles of the effective-diffusivity route of Example 8.6.1 are not separable from
-#   Maxwell-Stefan, and its flux gaps are those of the R3 table; use it where gaps of that size are acceptable.
-#   The page's numbers carry no more than this tube.
+#   Maxwell-Stefan, and its flux gaps are those of the R3 table. The gaps do not carry over to another tube (the
+#   book calls its good results here "somewhat fortuitous", p. 207): there, compare `eff_fluxes` with `ms_fluxes`
+#   first.
 # - For a constant-property Stefan tube with stagnant air and zero vapour fractions at the top, use
 #   $y_3 = y_{30}^{1-\eta}$ as a check on the air profile before interaction is discussed.
 # - Related pages: `A4.9` (Duncan-Toor: the interaction decisive), `A4.2` (Maxwell-Stefan against Fick), `A4.1`
@@ -1094,7 +1097,7 @@ say("**The printed points distinguish Maxwell-Stefan from the linear and separat
 #
 # Taylor, R. and Krishna, R. (1993). *Multicomponent Mass Transfer.* Wiley, New York, ISBN 0-471-57417-1. Read
 # for this page: Example 2.1.1 (pp. 21-23, Figure 2.5), Section 8.3 (pp. 162-167), Section 8.6 and Example 8.6.1
-# (pp. 204-208, Figure 8.11), Eqs 6.1.13-6.1.14 (p. 126), reference list (p. 556).
+# (pp. 204-208, Figure 8.11), Exercise 8.30 (p. 492), Eqs 6.1.13-6.1.14 (p. 126), reference list (p. 556).
 #
 # Carty, R. and Schrodt, J. T. (1975). *Concentration profiles in ternary gaseous diffusion.* Industrial &
 # Engineering Chemistry Fundamentals **14**, 276-278. Origin of the points; cited, not read.

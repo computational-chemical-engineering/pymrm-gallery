@@ -55,7 +55,7 @@ adds: >
   NumJac, a checked newton, observed_orders). On the tested grids, the vapour fluxes and midplane acetone mole fraction converge to their closed-form values at about second order. The book
   draws two of the six routes on these points and finds both good (Maxwell-Stefan, Figure 2.5, p. 22;
   Example 8.6.1, Figure 8.11, p. 207) and says other effective-diffusivity formulas give fluxes that "are not
-  as good" (p. 208). What the page adds is the other four routes on the points, one verdict rule for all, and
+  as good" (p. 208); it sets the Wilke route on this tube as Exercise 8.30 (p. 492). What the page adds is the other four routes on the points, one verdict rule for all, and
   the sensitivities that show which feature of the profiles the points can see.
 
 agreement: >
