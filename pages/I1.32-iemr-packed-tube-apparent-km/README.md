@@ -19,6 +19,11 @@ A tube of `500 um` by `5 cm` is packed with agarose beads that carry an enzyme. 
 - **Conflicts in the paper.** Fig. 7 labels -ln(1-f) as ln(1-f). One transaminase point: `0.330 mM` (Fig. 6b), `0.362 mM` (Fig. 7b).
 - **Limits.** Voidage and diffusivities are CHOSEN or scanned; the co-substrates are not in the model; points digitised; thresholds were set with the values known.
 
+## Corrections
+
+- 2026-12-24: said that a film "changes the constant of the second" enzyme by at most about `3 mM`. That bounds a rise only: behind the same film the methylbenzylamine in the feed, which the page's rate leaves out, would lower that constant at low flow.
+- 2026-12-24: said "Voidage, diffusivities and co-substrate constants are CHOSEN or scanned". The co-substrates are not in the model.
+
 ## Files
 
 `index.py` (the notebook source, paired with `index.ipynb`), `model.py` (the bed-and-bead model, the exact film integral, the fits, and the studies as functions of one configuration for the break table), `test_model.py`, `data/` (the digitised figures and the check values, each with a provenance sidecar).

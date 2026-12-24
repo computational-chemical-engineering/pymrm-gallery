@@ -21,6 +21,10 @@ The paper itself calls the constant "not a true binding constant". At `40` and `
 - **Another load.** At `200 g/L` the balance needs 2.70 <!-- claim: dose90_tight --> to 2.90 <!-- claim: dose90 --> µM of enzyme for `90 %` coverage, up to 4.18 <!-- claim: c9_ratio --> times nine half-saturation constants. The authors do not make this extrapolation.
 - **Limits.** The isotherm's own `22 nM` is higher than the rates allow in this law; the curve without surfactant alone allows up to 24.3 <!-- claim: K_alone_nM --> nM. For LCC, with its printed `40 nmol/g`, the balance with free sites returns 18.0 <!-- claim: lcc_density --> nmol/g (0 to `10 µM` surfactant), and the printed isotherm predicts rates that rise 1.50 <!-- claim: c8_isotherm_rise --> times between the doses `0.375` and `0.75 µM`, while the measured ones at `1` to `6 µM` fall. The thresholds of the claims were set with the planning values known.
 
+## Corrections
+
+- 2026-12-24: said "fixed number of sites" where the binding constant at `20 µM` of surfactant is given. The number of sites was fitted, one value for all surfactant levels; it was not held at the measured value.
+
 ## Files
 
 `index.py` (the notebook source, paired with `index.ipynb`), `model.py` (the balance, closed form and by `pymrm.newton`, the rate laws, the fits, and the studies as functions of one configuration for the break table), `test_model.py`, `data/` (the digitised figures, Table S1 for TfC and the check values, each with a provenance sidecar).

@@ -22,6 +22,10 @@ When growing polymer chains attack finished ones, the balance for the second mom
 - Table 3 labels the gel-effect run `1 - X_M`; its averages follow `exp(-X_M)` (p. 412); one balance prints `l` and `s` for `1`.
 - Fig. 4 reads `0.446` (DIGITISED) for the conversion at `20 000 s`, computed 0.370 <!-- claim: r1_fig4_X20_value -->; not explained, the end value agrees.
 
+## Corrections
+
+- 2026-12-24: said that the check of Hulburt and Katz (p. 564) "warns about the third moment only". It tests whether the gamma distribution behind the relation describes the chains, and its warning is right for the z-average and the longest chains (R3).
+
 ## Files
 
 `index.py` (the notebook source, paired with `index.ipynb`), `model.py` (moment equations, closures, gamma distribution, the graded-grid model with pymrm operators, and the studies as functions of one configuration for the break table), `test_model.py`, `data/` (Table 3, the digitised figures, the size-class values and the check values, each with a provenance sidecar).

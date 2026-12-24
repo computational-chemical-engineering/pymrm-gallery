@@ -19,6 +19,10 @@ The conversion is `99 %`; the frontal area is 2.7 <!-- claim: foams_front_min --
 - **Likely cause of Table 2's low line, not established.** With `Re` and `Sh` both on the length `1/SV`, the constants `0.91` and `0.61` become 1.79 <!-- claim: conv_low --> and 1.05 <!-- claim: conv_high --> on the sphere diameter at a void fraction of `0.37`, and the switch at `50` becomes 189 <!-- claim: conv_switch -->; Froment et al. print `1.66`, `0.983` and `190`, with the same exponents. Table 2's line times one constant fits the points as well.
 - **Eq. 10.** The line drawn as Eq. 10 in Fig. 10 lies 1.27 <!-- claim: n5_lo --> to 1.47 <!-- claim: n5_max --> times the points of Fig. 8 for the same foam and abscissa. Use it with velocity and properties at one temperature.
 
+## Corrections
+
+- 2026-12-24: said "Plug flow for Table 2 and the textbook lines is the page's choice". The paper itself uses its Table 2 line in plug flow (Eqs. 17 and 19); plug flow is the page's choice for the two textbook lines only.
+
 ## Files
 
 `index.py` (the notebook source, paired with `index.ipynb`), `model.py` (correlations, the equal-duty comparison, the dispersed bed in pymrm and in closed form, and the studies as functions of one configuration for the break table), `test_model.py`, `data/` (Table 1, five digitised figures and the check values, each with a provenance sidecar).
