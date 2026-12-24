@@ -1019,7 +1019,6 @@ cases:
   data: tables
   structures:
   - S3
-  - S10
   tier: T1
   priority: P1
   overlaps: 'F3.5 (MEA/DEA zwitterion), F3.1-F3.3 enhancement factors. New: the solvent the field now uses.'

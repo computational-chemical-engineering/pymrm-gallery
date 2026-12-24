@@ -107,11 +107,6 @@
       "basis": "chosen",
       "note": "%, Bishnoi set, worst series mean of 7"
     },
-    "c4_BR_low": {
-      "kind": "value",
-      "value": -8.219950208675764,
-      "rtol": 1e-06
-    },
     "c4_BR_high": {
       "kind": "value",
       "value": 5.3614111385257734,
@@ -232,11 +227,6 @@
       "value": 69.30252419490073,
       "rtol": 1e-06
     },
-    "c5_reuse_flux": {
-      "kind": "value",
-      "value": 1.3125428578611118,
-      "rtol": 1e-06
-    },
     "c5_reuse_gap": {
       "kind": "value",
       "value": 1.5227846456043581,
@@ -286,13 +276,6 @@
       "kind": "value",
       "value": 8.817824032512245,
       "rtol": 1e-06
-    },
-    "c5_ceiling_ratio": {
-      "kind": "bound",
-      "value": 2.1869257705049274,
-      "min": 2.0,
-      "basis": "chosen",
-      "note": "shortfall with water over with solution properties, the opening says more than twice"
     },
     "c5_ceiling_n": {
       "kind": "exact",
@@ -357,13 +340,6 @@
       "value": 14.671267866467891,
       "rtol": 1e-06
     },
-    "c5_run_lead_DKmix": {
-      "kind": "bound",
-      "value": 1.2605907286408797,
-      "min": 0.0,
-      "basis": "chosen",
-      "note": "second mix minus the worst of the other three, run by run, all runs"
-    },
     "c5_DKmix_out_low": {
       "kind": "value",
       "value": 15.136499736309306,
@@ -384,6 +360,51 @@
       "value": 8.11739451410497,
       "rtol": 1e-06
     },
+    "c5_ceiling_water_sqrtD": {
+      "kind": "value",
+      "value": 7.069209691989409,
+      "rtol": 1e-06
+    },
+    "c5_ceiling_water_DK_sqrtD": {
+      "kind": "value",
+      "value": 6.6785982012737,
+      "rtol": 1e-06
+    },
+    "c6_Pmax": {
+      "kind": "value",
+      "value": 60.7,
+      "rtol": 1e-06
+    },
+    "c6_Pmin_out": {
+      "kind": "value",
+      "value": 101.0,
+      "rtol": 1e-06
+    },
+    "c6_conv": {
+      "kind": "value",
+      "value": 13.442490937443852,
+      "rtol": 1e-06
+    },
+    "c6_out_BR_short": {
+      "kind": "value",
+      "value": 15.289777018027895,
+      "rtol": 1e-06
+    },
+    "c6_out_DK_short": {
+      "kind": "value",
+      "value": 6.928103790218798,
+      "rtol": 1e-06
+    },
+    "c6_all_BR": {
+      "kind": "value",
+      "value": 1.55706947401002,
+      "rtol": 1e-06
+    },
+    "c6_all_DK": {
+      "kind": "value",
+      "value": 6.970597870379769,
+      "rtol": 1e-06
+    },
     "c5_mix_kg_short": {
       "kind": "value",
       "value": 2.8664662901582316,
@@ -400,13 +421,6 @@
       "max": 0.1,
       "basis": "chosen",
       "note": "%, absorption_flux against the pymrm film, 0.8 M, 5 mbar"
-    },
-    "c6_min_matched": {
-      "kind": "bound",
-      "value": 10.606445514048923,
-      "min": 8.0,
-      "basis": "chosen",
-      "note": "%, 40 C, the smaller excess of the two matched sets"
     },
     "c6_BR": {
       "kind": "value",
@@ -532,11 +546,17 @@
     "c5_BRmix_short_low": [
       "10"
     ],
-    "c5_ceiling_water": [
-      "20"
-    ],
     "c5_ceiling_Pmax": [
       "36"
+    ],
+    "c6_Pmax": [
+      "61"
+    ],
+    "c6_BR": [
+      "11"
+    ],
+    "c6_DK": [
+      "14"
     ]
   },
   "breaks": {
@@ -551,10 +571,6 @@
       "equilibrium constant x 0.3"
     ],
     "c5_reuse_k2": [
-      "property sets exchanged, constant not converted"
-    ],
-    "c5_reuse_flux": [
-      "one mole of piperazine per mole of CO2 in Eq. 10",
       "property sets exchanged, constant not converted"
     ],
     "c5_reuse_gap": [
@@ -622,12 +638,6 @@
     "c4_max_dev": [
       "one mole of piperazine per mole of CO2 in Eq. 10",
       "property sets exchanged, constant not converted",
-      "D_PZ x 1.6"
-    ],
-    "c4_BR_low": [
-      "one mole of piperazine per mole of CO2 in Eq. 10",
-      "property sets exchanged, constant not converted",
-      "run rule E_inf > 1.5 E instead of the authors' 1.2 E",
       "D_PZ x 1.6"
     ],
     "c4_BR_high": [
@@ -778,10 +788,6 @@
       "run rule E_inf > 1.5 E instead of the authors' 1.2 E",
       "D_PZ x 1.6"
     ],
-    "c5_ceiling_ratio": [
-      "property sets exchanged, constant not converted",
-      "D_PZ x 1.6"
-    ],
     "c5_ceiling_n": [
       "one mole of piperazine per mole of CO2 in Eq. 10",
       "N2O properties not converted to CO2",
@@ -846,11 +852,6 @@
       "property sets exchanged, constant not converted",
       "D_PZ x 1.6"
     ],
-    "c5_run_lead_DKmix": [
-      "one mole of piperazine per mole of CO2 in Eq. 10",
-      "N2O properties not converted to CO2",
-      "property sets exchanged, constant not converted"
-    ],
     "c5_DKmix_out_low": [
       "property sets exchanged, constant not converted",
       "run rule E_inf > 1.5 E instead of the authors' 1.2 E",
@@ -874,6 +875,63 @@
       "run rule E_inf > 1.5 E instead of the authors' 1.2 E",
       "D_PZ x 1.6"
     ],
+    "c5_ceiling_water_sqrtD": [
+      "N2O properties not converted to CO2",
+      "property sets exchanged, constant not converted",
+      "run rule E_inf > 1.5 E instead of the authors' 1.2 E",
+      "D_PZ x 1.6",
+      "k_L of the water sets not scaled (exponent 0 instead of 0.5)"
+    ],
+    "c5_ceiling_water_DK_sqrtD": [
+      "N2O properties not converted to CO2",
+      "property sets exchanged, constant not converted",
+      "run rule E_inf > 1.5 E instead of the authors' 1.2 E",
+      "D_PZ x 1.6",
+      "k_L of the water sets not scaled (exponent 0 instead of 0.5)"
+    ],
+    "c6_Pmax": [
+      "one mole of piperazine per mole of CO2 in Eq. 10",
+      "40 C fluxes x 1.10",
+      "run rule E_inf > 1.5 E instead of the authors' 1.2 E"
+    ],
+    "c6_Pmin_out": [
+      "40 C fluxes x 1.10",
+      "run rule E_inf > 1.5 E instead of the authors' 1.2 E"
+    ],
+    "c6_conv": [
+      "one mole of piperazine per mole of CO2 in Eq. 10",
+      "N2O properties not converted to CO2",
+      "property sets exchanged, constant not converted",
+      "40 C fluxes x 1.10",
+      "run rule E_inf > 1.5 E instead of the authors' 1.2 E",
+      "D_PZ x 1.6"
+    ],
+    "c6_out_BR_short": [
+      "property sets exchanged, constant not converted",
+      "40 C fluxes x 1.10",
+      "run rule E_inf > 1.5 E instead of the authors' 1.2 E",
+      "D_PZ x 1.6"
+    ],
+    "c6_out_DK_short": [
+      "N2O properties not converted to CO2",
+      "property sets exchanged, constant not converted",
+      "40 C fluxes x 1.10",
+      "run rule E_inf > 1.5 E instead of the authors' 1.2 E",
+      "D_PZ x 1.6"
+    ],
+    "c6_all_BR": [
+      "one mole of piperazine per mole of CO2 in Eq. 10",
+      "property sets exchanged, constant not converted",
+      "40 C fluxes x 1.10",
+      "D_PZ x 1.6"
+    ],
+    "c6_all_DK": [
+      "one mole of piperazine per mole of CO2 in Eq. 10",
+      "N2O properties not converted to CO2",
+      "property sets exchanged, constant not converted",
+      "40 C fluxes x 1.10",
+      "D_PZ x 1.6"
+    ],
     "c5_mix_kg_short": [
       "one mole of piperazine per mole of CO2 in Eq. 10",
       "N2O properties not converted to CO2",
@@ -889,11 +947,6 @@
       "run rule E_inf > 1.5 E instead of the authors' 1.2 E",
       "D_PZ x 1.6",
       "gas-film coefficient moved by 20 % instead of 10 %"
-    ],
-    "c6_min_matched": [
-      "N2O properties not converted to CO2",
-      "property sets exchanged, constant not converted",
-      "40 C fluxes x 1.10"
     ],
     "c6_BR": [
       "one mole of piperazine per mole of CO2 in Eq. 10",
@@ -995,8 +1048,8 @@
     ]
   },
   "rows": {
-    "defined": 15,
-    "recorded": 15
+    "defined": 16,
+    "recorded": 16
   },
   "rows_nan": {
     "c5_ceiling_water": [
@@ -1011,9 +1064,6 @@
     "c5_ceiling_solution_BR": [
       "one mole of piperazine per mole of CO2 in Eq. 10"
     ],
-    "c5_ceiling_ratio": [
-      "one mole of piperazine per mole of CO2 in Eq. 10"
-    ],
     "c5_ceiling_Pmin": [
       "one mole of piperazine per mole of CO2 in Eq. 10"
     ],
@@ -1024,6 +1074,21 @@
       "one mole of piperazine per mole of CO2 in Eq. 10"
     ],
     "c5_conv_out": [
+      "one mole of piperazine per mole of CO2 in Eq. 10"
+    ],
+    "c5_ceiling_water_sqrtD": [
+      "one mole of piperazine per mole of CO2 in Eq. 10"
+    ],
+    "c5_ceiling_water_DK_sqrtD": [
+      "one mole of piperazine per mole of CO2 in Eq. 10"
+    ],
+    "c6_Pmin_out": [
+      "one mole of piperazine per mole of CO2 in Eq. 10"
+    ],
+    "c6_out_BR_short": [
+      "one mole of piperazine per mole of CO2 in Eq. 10"
+    ],
+    "c6_out_DK_short": [
       "one mole of piperazine per mole of CO2 in Eq. 10"
     ]
   }

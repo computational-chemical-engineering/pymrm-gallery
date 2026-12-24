@@ -48,6 +48,8 @@ class Config:
         Relative change of BR's gas-film coefficient in the test of their 10 % bound.
     rule : float
         Factor of DK's run rule, E_inf > rule x E.
+    kl_exp : float
+        Exponent of D_water/D in the k_L of the water sets, in the variant where k_L follows the CO2 diffusivity.
     """
 
     nu: float = 2.0
@@ -63,6 +65,7 @@ class Config:
     intercept: bool = True
     kg_move: float = 0.1
     rule: float = 1.2
+    kl_exp: float = 0.5
 
 
 BASE = Config()
@@ -518,7 +521,7 @@ def study_flux(data, cfg=BASE):
            "c5_rms_mix_dpz08": rms_log(low["DKk2_water"][:7]), "c5_rms_BR_dpz08": rms_log(low["BRown"][:7]),
            "c5_all_BR": rms_log(every["BRown"][:7]), "c5_all_DK": rms_log(every["DKown"][:7]),
            "c5_all_BRmix": rms_log(every["BRk2_DKprops"][:7]), "c5_all_DKmix": rms_log(every["DKk2_water"][:7]),
-           "c6_min_matched": min(F["BRown"][7], F["DKown"][7]), "_flux": F, "_rms": rms, "_kg": moved, "_series": series}
+           "_flux": F, "_rms": rms, "_kg": moved, "_series": series}
     for k, tag in (("BRown", "BR"), ("DKown", "DK"), ("BRk2_DKprops", "BRmix"), ("DKk2_water", "DKmix")):
         group = "c5" if "mix" in tag else "c4"
         out |= {f"{group}_{tag}_low": F[k][:7].min(), f"{group}_{tag}_high": F[k][:7].max(), f"c5_rms_{tag}": rms[k],
@@ -526,8 +529,26 @@ def study_flux(data, cfg=BASE):
     out |= {"c5_BRmix_short_low": -out.pop("c5_BRmix_high"), "c5_BRmix_short_high": -out.pop("c5_BRmix_low")}   # shortfalls
     out |= ceiling_and_run_values(series)
     kg_mix = kg_rows(series, data["bishnoi"], cfg.kg_move, water=False)[1.0 - cfg.kg_move]
+    out |= warm_values(series[WARM])
     out |= {"c5_mix_kg_short": -kg_mix[:7].max(),
             "c5_rms_BR_kg": rms_log(1.0 + moved[1.0 - cfg.kg_move][:7] / 100.0)}
+    return out
+
+
+def warm_values(s):
+    """The 40 C series: the runs the rule keeps, those it leaves out, and all runs, for the matched sets."""
+    mean = lambda a: geometric_mean(a) if a.size else np.nan   # noqa: E731
+    Dw, mw = s.properties(True)
+    D, m = s.properties(False)
+    k2 = convert_k2(k2_bishnoi(s.T), Dw, mw, D, m)
+    conv = absorption_flux(k2, D, m, s.kL, s.D_pz, s.P, s.T, s.c, s.cfg.nu) / s.J
+    out = {"c6_Pmax": s.P[s.used].max() / 100.0, "c6_Pmin_out": s.P[~s.used].min(initial=np.inf) / 100.0,
+           "c6_conv": 100.0 * (mean(conv[s.used]) - 1.0)}
+    for key, tag in (("BRown", "BR"), ("DKown", "DK")):
+        k2, water = SETS[key]
+        ratio = s.predicted(k2(s.T), water) / s.J
+        out[f"c6_out_{tag}_short"] = 100.0 * (1.0 - mean(ratio[~s.used]))
+        out[f"c6_all_{tag}"] = 100.0 * (mean(ratio) - 1.0)
     return out
 
 
@@ -550,7 +571,6 @@ def ceiling_and_run_values(series):
     tags = (("BRown", "BR"), ("DKown", "DK"), ("BRk2_DKprops", "BRmix"), ("DKk2_water", "DKmix"))
     out = {f"c5_run_{t}": rms_log(ratios[k][used]) for k, t in tags}
     out |= {f"c5_run_all_{t}": rms_log(ratios[k]) for k, t in tags}
-    out["c5_run_lead_DKmix"] = out["c5_run_all_DKmix"] - max(out[f"c5_run_all_{t}"] for t in ("BR", "DK", "BRmix"))
     mixed_outside = [100.0 * (1.0 - mean(r[~s.used])) for r, s in zip(run_ratios(seven)["DKk2_water"], seven.values())]
     conv = []
     for s in seven.values():
@@ -559,10 +579,18 @@ def ceiling_and_run_values(series):
         k2 = convert_k2(k2_bishnoi(s.T), Dw, mw, D, m)
         conv.append(absorption_flux(k2, D, m, s.kL, s.D_pz, s.P, s.T, s.c, s.cfg.nu) / s.J)
     inside = [abs(geometric_mean(r[s.used]) - 1.0) for r, s in zip(conv, seven.values())]
+    for key, tag in (("BRown", ""), ("DKk2_water", "_DK")):     # k_L of the water sets follows D_water/D
+        k2, water = SETS[key]
+        scaled = []
+        for s in seven.values():
+            Dw, mw = s.properties(water)
+            kL = s.kL * (Dw / s.properties(False)[0]) ** s.cfg.kl_exp
+            scaled.append(absorption_flux(k2(s.T), Dw, mw, kL, s.D_pz, s.P, s.T, s.c, s.cfg.nu) / s.J)
+        short[tag] = 100.0 * (1.0 - mean(np.concatenate(scaled)[~used]))
     return out | {
         "c5_ceiling_water": short["BRown"], "c5_ceiling_water_DK": short["DKk2_water"],
+        "c5_ceiling_water_sqrtD": short[""], "c5_ceiling_water_DK_sqrtD": short["_DK"],
         "c5_ceiling_solution": short["DKown"], "c5_ceiling_solution_BR": short["BRk2_DKprops"],
-        "c5_ceiling_ratio": min(short["BRown"], short["DKk2_water"]) / max(short["DKown"], short["BRk2_DKprops"]),
         "c5_ceiling_n": int((~used).sum()), "c5_n_cold": int(used.size),
         "c5_ceiling_Pmax": pressure[used].max(), "c5_ceiling_Pmin": pressure[~used].min(initial=np.inf),
         "c5_DKmix_out_low": min(mixed_outside), "c5_DKmix_out_high": max(mixed_outside),
@@ -630,7 +658,7 @@ def study_reuse(data, cfg=BASE, c=0.8, T_C=25):
     for conc in (0.6, 1.0, 1.5):
         Ds, ms = solution_at(data["table"], T_C, conc)[:2]
         converted[f"c5_reuse_k2_{round(10 * conc):02d}"] = (convert_k2(k2, Dw, mw, Ds, ms) if not cfg.exchange else k2) / 1e3
-    return converted | {"c5_reuse_k2": k2_new / 1e3, "c5_reuse_flux": 1e6 * new(500.0), "c5_reuse_gap": 100.0 * (new(500.0) / own(500.0) - 1.0),
+    return converted | {"c5_reuse_k2": k2_new / 1e3, "c5_reuse_gap": 100.0 * (new(500.0) / own(500.0) - 1.0),
             "c5_reuse_film_gap": 100.0 * abs(new(500.0) / film(k2_new, D, m, 500.0) - 1.0),
             "c5_reuse_gap_high": 100.0 * (new(46300.0) / own(46300.0) - 1.0), "c5_reuse_P5_mbar": top[0] / 100.0 if top else -1.0,
             "_n_roots": len(top), "_reuse": (T, c, D, m, Dw, mw, kL, D_pz, k2, k2_new, own(500.0), film(k2, Dw, mw, 500.0))}
