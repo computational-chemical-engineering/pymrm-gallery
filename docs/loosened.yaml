@@ -1971,3 +1971,139 @@
   metric: abb6_ratio
   date: 2026-12-24
   reason: "the sentence 'about twice that of the correlations' left the opening, which now carries the condition on the wall temperature; the value and its check stay in the Results"
+- page: A3.9
+  metric: c13_flip
+  date: 2026-12-24
+  reason: "the reading that took the load limits at the flow ratio of each marker is now the page's main reading, so the flip between the two readings is no longer a verdict"
+- page: A3.9
+  metric: c10_median_max
+  date: 2026-12-24
+  reason: "bound changed to a value claim: with the flooding point at the flow ratio of the loading point the median excess of Eq. 12 over Eq. 11 is 8.1 %, above the old bound of 0.067, and the page reports it"
+- page: A3.9
+  metric: c13_out
+  date: 2026-12-24
+  reason: "bound changed to a value claim: with the load limits at the flow ratio the smallest error at the three high loads is 1.1 %, so the verdict of more than 5 % at all three no longer holds"
+- page: A3.9
+  metric: c17_c15_dev
+  date: 2026-12-24
+  reason: "bound changed to a value claim: with the load limits at the flow ratio the pooled deviation of the fits differs more than the old bound, and the page reports the value"
+- page: A3.9
+  metric: c17_q_min
+  date: 2026-12-24
+  reason: "bound changed to a value claim: the best power of the bracket under the flow-ratio reading lies at 0.80, outside the old window"
+- page: A3.9
+  metric: c17_q_max
+  date: 2026-12-24
+  reason: "bound changed to a value claim: the best power of the bracket under the flow-ratio reading lies at 1.01, outside the old window"
+- page: A3.9
+  metric: c18_dev
+  date: 2026-12-24
+  reason: "bound changed to a value claim: the largest deviation of the 0.8-of-flooding comparison is 0.163 under the flow-ratio reading, above the old bound of 0.12"
+- page: A3.9
+  metric: c10_above_10
+  date: 2026-12-24
+  reason: "exact count changed from 8 to 45 because the flooding point is taken at the flow ratio of the loading point; the liquid-load count is printed beside it"
+- page: A3.9
+  metric: c10_largest
+  date: 2026-12-24
+  reason: "value changed because the loading and flooding velocities are now taken at the flow ratio of each operating point, as the paper writes them; the liquid-load value is printed beside it in the notebook"
+- page: A3.9
+  metric: c12_out
+  date: 2026-12-24
+  reason: "value changed because the loading and flooding velocities are now taken at the flow ratio of each operating point, as the paper writes them; the liquid-load value is printed beside it in the notebook"
+- page: A3.9
+  metric: c13_line
+  date: 2026-12-24
+  reason: "value changed because the loading and flooding velocities are now taken at the flow ratio of each operating point, as the paper writes them; the liquid-load value is printed beside it in the notebook"
+- page: A3.9
+  metric: c15_lump_min
+  date: 2026-12-24
+  reason: "value changed because the loading and flooding velocities are now taken at the flow ratio of each operating point, as the paper writes them; the liquid-load value is printed beside it in the notebook"
+- page: A3.9
+  metric: c15_moved_b
+  date: 2026-12-24
+  reason: "value changed because the loading and flooding velocities are now taken at the flow ratio of each operating point, as the paper writes them; the liquid-load value is printed beside it in the notebook"
+- page: A3.9
+  metric: c15_moved_c
+  date: 2026-12-24
+  reason: "value changed because the loading and flooding velocities are now taken at the flow ratio of each operating point, as the paper writes them; the liquid-load value is printed beside it in the notebook"
+- page: A3.9
+  metric: c15_peak_b
+  date: 2026-12-24
+  reason: "value changed because the loading and flooding velocities are now taken at the flow ratio of each operating point, as the paper writes them; the liquid-load value is printed beside it in the notebook"
+- page: A3.9
+  metric: c15_peak_c
+  date: 2026-12-24
+  reason: "value changed because the loading and flooding velocities are now taken at the flow ratio of each operating point, as the paper writes them; the liquid-load value is printed beside it in the notebook"
+- page: A3.9
+  metric: c15_rival_b
+  date: 2026-12-24
+  reason: "value changed because the loading and flooding velocities are now taken at the flow ratio of each operating point, as the paper writes them; the liquid-load value is printed beside it in the notebook"
+- page: A3.9
+  metric: c15_rival_c
+  date: 2026-12-24
+  reason: "value changed because the loading and flooding velocities are now taken at the flow ratio of each operating point, as the paper writes them; the liquid-load value is printed beside it in the notebook"
+- page: A3.9
+  metric: c15_window_b
+  date: 2026-12-24
+  reason: "value changed because the loading and flooding velocities are now taken at the flow ratio of each operating point, as the paper writes them; the liquid-load value is printed beside it in the notebook"
+- page: A3.9
+  metric: c15_window_c
+  date: 2026-12-24
+  reason: "value changed because the loading and flooding velocities are now taken at the flow ratio of each operating point, as the paper writes them; the liquid-load value is printed beside it in the notebook"
+- page: A3.9
+  metric: c15_window_moved_b
+  date: 2026-12-24
+  reason: "value changed because the loading and flooding velocities are now taken at the flow ratio of each operating point, as the paper writes them; the liquid-load value is printed beside it in the notebook"
+- page: A3.9
+  metric: c15_window_moved_c
+  date: 2026-12-24
+  reason: "value changed because the loading and flooding velocities are now taken at the flow ratio of each operating point, as the paper writes them; the liquid-load value is printed beside it in the notebook"
+- page: A3.9
+  metric: c15_window_own_b
+  date: 2026-12-24
+  reason: "value changed because the loading and flooding velocities are now taken at the flow ratio of each operating point, as the paper writes them; the liquid-load value is printed beside it in the notebook"
+- page: A3.9
+  metric: c15_window_own_c
+  date: 2026-12-24
+  reason: "value changed because the loading and flooding velocities are now taken at the flow ratio of each operating point, as the paper writes them; the liquid-load value is printed beside it in the notebook"
+- page: A3.9
+  metric: c15_window_rival_b
+  date: 2026-12-24
+  reason: "value changed because the loading and flooding velocities are now taken at the flow ratio of each operating point, as the paper writes them; the liquid-load value is printed beside it in the notebook"
+- page: A3.9
+  metric: c15_window_rival_c
+  date: 2026-12-24
+  reason: "value changed because the loading and flooding velocities are now taken at the flow ratio of each operating point, as the paper writes them; the liquid-load value is printed beside it in the notebook"
+- page: A3.9
+  metric: c17_rms_moved
+  date: 2026-12-24
+  reason: "value changed because the loading and flooding velocities are now taken at the flow ratio of each operating point, as the paper writes them; the liquid-load value is printed beside it in the notebook"
+- page: A3.9
+  metric: c17_rms_own
+  date: 2026-12-24
+  reason: "value changed because the loading and flooding velocities are now taken at the flow ratio of each operating point, as the paper writes them; the liquid-load value is printed beside it in the notebook"
+- page: A3.9
+  metric: c17_rms_printed
+  date: 2026-12-24
+  reason: "value changed because the loading and flooding velocities are now taken at the flow ratio of each operating point, as the paper writes them; the liquid-load value is printed beside it in the notebook"
+- page: A3.9
+  metric: c17_rms_rival
+  date: 2026-12-24
+  reason: "value changed because the loading and flooding velocities are now taken at the flow ratio of each operating point, as the paper writes them; the liquid-load value is printed beside it in the notebook"
+- page: A3.9
+  metric: c17_whole_moved
+  date: 2026-12-24
+  reason: "value changed because the loading and flooding velocities are now taken at the flow ratio of each operating point, as the paper writes them; the liquid-load value is printed beside it in the notebook"
+- page: A3.9
+  metric: c17_whole_own
+  date: 2026-12-24
+  reason: "value changed because the loading and flooding velocities are now taken at the flow ratio of each operating point, as the paper writes them; the liquid-load value is printed beside it in the notebook"
+- page: A3.9
+  metric: c17_whole_rival
+  date: 2026-12-24
+  reason: "value changed because the loading and flooding velocities are now taken at the flow ratio of each operating point, as the paper writes them; the liquid-load value is printed beside it in the notebook"
+- page: A3.9
+  metric: c13_in
+  date: 2026-12-24
+  reason: "claim and limit unchanged; with the load limits at the operating flow ratio the row '10000 for 13300 in the Froude factor of Eq. 29' stays below the limit of 0.03, and two other rows still fail the claim"
