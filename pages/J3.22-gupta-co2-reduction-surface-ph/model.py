@@ -70,6 +70,10 @@ class Case:
         Number of cells.
     h_wall : float
         Size of the cell at the electrode, m; 0 gives a uniform mesh.
+    co2_bulk : float
+        CO2 in the bulk, mol/L; the default is that of 101.3 kPa CO2 at 25 C (Table 4).
+    mu : float or None
+        Viscosity of the solution, mPa s; None takes Table 4 (KHCO3 up to 2 M).
     """
 
     khco3: float = 0.5
@@ -87,6 +91,8 @@ class Case:
     migration: bool = False
     n: int = 200
     h_wall: float = 5e-10
+    co2_bulk: float = CO2_BULK
+    mu: float | None = None
 
 
 def per_electron(mix=None, hydrogen=True):
@@ -97,11 +103,11 @@ def per_electron(mix=None, hydrogen=True):
     return co2, oh
 
 
-def bulk_state(khco3, k1b=K1B, k2=K2):
+def bulk_state(khco3, k1b=K1B, k2=K2, co2=CO2_BULK):
     """Bulk equilibrium (CO2, HCO3-, CO3(2-), OH-) in mol/m3 from K+ = HCO3- + 2 CO3(2-)."""
-    p = k1b * CO2_BULK
+    p = k1b * co2
     oh = 2 * khco3 / (p + np.sqrt(p * p + 8 * p * k2 * khco3))
-    return 1e3 * np.array([CO2_BULK, p * oh, k2 * p * oh * oh, oh])
+    return 1e3 * np.array([co2, p * oh, k2 * p * oh * oh, oh])
 
 
 def wall_fluxes(case):
@@ -112,7 +118,8 @@ def wall_fluxes(case):
 
 def diffusivities(case):
     """Diffusion coefficients at the viscosity of the solution (D mu / T constant, p. 164), m2/s."""
-    return np.asarray(case.diff) * case.mu_ref / np.interp(case.khco3, VISC_C, VISC_MU)
+    mu = np.interp(case.khco3, VISC_C, VISC_MU) if case.mu is None else case.mu
+    return np.asarray(case.diff) * case.mu_ref / mu
 
 
 def mesh_faces(delta, n, h_wall):
@@ -155,7 +162,7 @@ class Layer:
 
     def __init__(self, case, fluxes=None, x_f=None):
         self.case = case
-        self.bulk = bulk_state(case.khco3, case.k1b, case.k2)
+        self.bulk = bulk_state(case.khco3, case.k1b, case.k2, case.co2_bulk)
         self.fluxes = np.array(wall_fluxes(case) if fluxes is None else fluxes)
         self.x_f = mesh_faces(case.delta, case.n, case.h_wall) if x_f is None else x_f
         self.n = len(self.x_f) - 1
@@ -221,6 +228,17 @@ class Layer:
         """Right-hand sides at the electrode for a fraction `part` of the wall fluxes."""
         return part * np.array([-self.fluxes[0], 0.0, 0.0, self.fluxes[1]])
 
+    def net_inflow(self, u, part=1.0):
+        """Flux in at the bulk face minus flux out at the electrode, per species, mol/(m2 s); no migration."""
+        grad_u = (self.grad @ u.ravel() + self.grad_in @ np.ones(4)
+                  + self.grad_wall @ self.wall_vector(part)).reshape(-1, 4)
+        flux = -self.diff * grad_u * self.bulk
+        return flux[0] - flux[-1]
+
+    def inventory(self, u):
+        """Moles of each species in the layer, mol/m2."""
+        return np.diff(self.x_f) @ (u * self.bulk)
+
     def residual(self, u, part=1.0, dt=None, u_old=None):
         """Balance ``div(N) - r (+ du/dt) = 0`` per bulk value, with its exact Jacobian."""
         grad_u = (self.grad @ u.ravel() + self.grad_in @ np.ones(4)
@@ -275,7 +293,9 @@ def surface_state(case, **kw):
 
 
 def _doubled_step(layer, u, slope, part, step, tol, extrapolate):
-    """One backward Euler step, whole and in two halves; None when a solve fails or an ion turns negative."""
+    """One backward Euler step, whole and in two halves, with the moles that crossed the faces in it.
+
+    None when a solve fails or an ion turns negative."""
     guess = u + step * slope
     if np.any(guess[:, 1:] <= 0):
         guess = u
@@ -287,7 +307,12 @@ def _doubled_step(layer, u, slope, part, step, tol, extrapolate):
     if not ok:
         return None
     new = 2 * half - whole if extrapolate else half
-    return new if np.all(new[:, 1:] > 0) else None
+    if not np.all(new[:, 1:] > 0):
+        return None
+    inflow = step / 2 * (layer.net_inflow(mid, part) + layer.net_inflow(half, part))
+    if extrapolate:
+        inflow = 2 * inflow - step * layer.net_inflow(whole, part)
+    return new, inflow
 
 
 @lru_cache(maxsize=64)
@@ -302,17 +327,23 @@ def run_pulse(case, t_on=5.0, t_off=5.0, phases=2, dt0=1e-7, growth=1.2, dt_max=
     Returns
     -------
     dict
-        Kept in memory for the run, so a repeated case costs nothing: do not change it in place. ``t``, ``pH``, ``co2`` (mol/L), ``phase``, one entry per step and one just after each switch.
+        Kept in memory for the run, so a repeated case costs nothing: do not change it in place. ``t``, ``pH``, ``co2``,
+        ``co3``, ``oh`` (mol/L), ``phase``, one entry per step and one just after each switch. ``balance``: largest
+        difference over the steps between the change of the carbon and the alkalinity in the layer and what crossed
+        its faces, mol/m2.
     """
     layer = Layer(case)
     u, t, out = np.ones(layer.shape), 0.0, []
     slope = np.zeros(layer.shape)                              # of the last step, for the Newton guess
     end = 0.0
+    # carbon = CO2 + HCO3- + CO3(2-); alkalinity = HCO3- + 2 CO3(2-) + OH-
+    count = np.array([[1.0, 1.0, 1.0, 0.0], [0.0, 1.0, 2.0, 1.0]])
+    held, crossed, balance = count @ layer.inventory(u), np.zeros(2), np.zeros(2)
     for phase in range(phases):
         part = 1.0 if phase % 2 == 0 else 0.0
         end += t_on if phase % 2 == 0 else t_off
         s = layer.surface(u, part)
-        out.append((t, s["pH"], s["co2"], phase))
+        out.append((t, s["pH"], s["co2"], phase, s["co3"], s["oh"]))
         dt = dt0
         slope = 0 * slope
         while end - t > 1e-10:
@@ -320,19 +351,23 @@ def run_pulse(case, t_on=5.0, t_off=5.0, phases=2, dt0=1e-7, growth=1.2, dt_max=
             if 0 < end - t - step < 1e-3 * step:
                 step = end - t
             for _ in range(20):
-                new = _doubled_step(layer, u, slope, part, step, tol, extrapolate)
-                if new is not None:
+                taken = _doubled_step(layer, u, slope, part, step, tol, extrapolate)
+                if taken is not None:
                     break
                 step /= 2
             else:
                 raise RuntimeError(f"time step below {step:.1e} s at t = {t:.4g} s")
+            new, inflow = taken
             slope, u, t = (new - u) / step, new, t + step
+            crossed += count @ inflow
+            balance = np.maximum(balance, np.abs(count @ layer.inventory(u) - held - crossed))
             s = layer.surface(u, part)
-            out.append((t, s["pH"], s["co2"], phase))
+            out.append((t, s["pH"], s["co2"], phase, s["co3"], s["oh"]))
             dt = min(step * growth, dt_max)
         t = end
     a = np.array(out)
-    return {"t": a[:, 0], "pH": a[:, 1], "co2": a[:, 2], "phase": a[:, 3].astype(int)}
+    return {"t": a[:, 0], "pH": a[:, 1], "co2": a[:, 2], "phase": a[:, 3].astype(int), "co3": a[:, 4], "oh": a[:, 5],
+            "balance": balance}
 
 
 def pulse_end(p, phase):
@@ -360,7 +395,7 @@ def limits(case):
     Both take reaction (4) at equilibrium. ``"equilibrium"``: reaction (3b) at equilibrium as well.
     ``"none"``: CO2 does not react, so its profile is a straight line. Neither has migration.
     """
-    d, b, d_x = diffusivities(case), bulk_state(case.khco3, case.k1b, case.k2), case.delta
+    d, b, d_x = diffusivities(case), bulk_state(case.khco3, case.k1b, case.k2, case.co2_bulk), case.delta
     j_co2, j_oh = wall_fluxes(case)
     k1b, k2 = case.k1b / 1e3, case.k2 / 1e3
     alk = d[3] * b[3] + d[1] * b[1] + 2 * d[2] * b[2] + j_oh * d_x
@@ -389,14 +424,9 @@ def crossover_ph(k1f=K1F, kw=KW_WENG):
     return 14.0 + np.log10(kw / k1f)
 
 
-def rest_equilibrium_route(case, t_on=5.0, t_off=5.0, n=200):
-    """pH at the electrode at the end of the current and of the rest, by a route without pymrm.
-
-    Reaction (4) is at equilibrium. Unknowns: CO2, T = HCO3- + CO3(2-) and Q = OH- + HCO3- + 2 CO3(2-) in the
-    cells of a uniform mesh; method of lines with scipy's BDF. The wall value during the current comes from
-    the wall fluxes of T (zero) and Q over the last half cell.
-    """
-    d, b = diffusivities(case), bulk_state(case.khco3, case.k1b, case.k2)
+def _route(case, n):
+    """Integrator and wall pH of the route without pymrm, shared by `rest_equilibrium_route` and `rest_course`."""
+    d, b = diffusivities(case), bulk_state(case.khco3, case.k1b, case.k2, case.co2_bulk)
     k1b, k2 = case.k1b / 1e3, case.k2 / 1e3
     j_co2, j_oh = wall_fluxes(case)
     h = case.delta / n
@@ -426,12 +456,14 @@ def rest_equilibrium_route(case, t_on=5.0, t_off=5.0, n=200):
 
     band = diags_array([np.ones(n - abs(k)) for k in (-1, 0, 1)], offsets=(-1, 0, 1)).toarray()
     pattern = csc_array(np.kron(band, np.ones((3, 3))))
-    y, out = np.ones(3 * n), []
-    for on, time in ((1.0, t_on), (0.0, t_off)):
-        sol = solve_ivp(rhs, (0, time), y, method="BDF", rtol=1e-7, atol=1e-10, args=(on,), jac_sparsity=pattern)
+
+    def march(y, on, time, **kw):
+        sol = solve_ivp(rhs, (0, time), y, method="BDF", rtol=1e-7, atol=1e-10, args=(on,), jac_sparsity=pattern, **kw)
         if sol.status != 0:
             raise RuntimeError(sol.message)
-        y = sol.y[:, -1]
+        return sol
+
+    def wall_ph(y, on):
         _, tot, q = y.reshape(n, 3)[-1] * scale
         oh, hco3, co3 = split(tot, q)
         carbon = d[1] * hco3 + d[2] * co3
@@ -444,8 +476,47 @@ def rest_equilibrium_route(case, t_on=5.0, t_off=5.0, n=200):
         r = find_roots(wall, -6.0, 5.0, n_scan=60)["roots"]
         if len(r) != 1:
             raise RuntimeError("wall value of the second route not found")
-        out.append(float(ph_of(10.0**r[0])))
+        return float(ph_of(10.0**r[0]))
+
+    return march, wall_ph
+
+
+@lru_cache(maxsize=64)
+def rest_equilibrium_route(case, t_on=5.0, t_off=5.0, n=200):
+    """pH at the electrode at the end of the current and of the rest, by a route without pymrm.
+
+    Reaction (4) is at equilibrium. Unknowns: CO2, T = HCO3- + CO3(2-) and Q = OH- + HCO3- + 2 CO3(2-) in the
+    cells of a uniform mesh; method of lines with scipy's BDF. The wall value during the current comes from
+    the wall fluxes of T (zero) and Q over the last half cell.
+    """
+    march, wall_ph = _route(case, n)
+    y, out = np.ones(3 * n), []
+    for on, time in ((1.0, t_on), (0.0, t_off)):
+        y = march(y, on, time).y[:, -1]
+        out.append(wall_ph(y, on))
     return tuple(out)
+
+
+@lru_cache(maxsize=64)
+def rest_course(case, t_on=5.0, t_max=20.0, n=200):
+    """pH at the electrode as a function of the time since the current stopped, up to `t_max`.
+
+    The route of `rest_equilibrium_route`, with the dense output of the integrator during the rest.
+    """
+    march, wall_ph = _route(case, n)
+    y = march(np.ones(3 * n), 1.0, t_on).y[:, -1]
+    rest = march(y, 0.0, t_max, dense_output=True)
+    return lambda t: wall_ph(rest.sol(t), 0.0)
+
+
+def return_time(case, within=0.3, t_on=5.0, t_max=25.0):
+    """Time of rest after which the pH at the electrode is within `within` of that of the bulk, s."""
+    course = rest_course(case, t_on, t_max)
+    target = ph_of(bulk_state(case.khco3, case.k1b, case.k2, case.co2_bulk)[3]) + within
+    r = find_roots(lambda t: course(t) - target, 0.5, t_max, n_scan=25, xtol=1e-6)["roots"]
+    if len(r) != 1:
+        raise RuntimeError(f"{len(r)} return times")
+    return float(r[0])
 
 
 class Figures:
@@ -618,3 +689,42 @@ def study_corrections(base, figures):
     return {"fig6a_as_printed": worst(replace(printed, hydrogen=False), a), "fig6a_with_hydrogen": worst(printed, a),
             "fig6_fitted_corrected": worst(replace(base, k2f=k_both)),
             "fig6_fitted_printed": worst(replace(printed, k2f=k_printed)), "k2f_corrected": k_both, "k2f_printed": k_printed}
+
+
+def study_return(base, kw=KW_WENG, k1f=K1F, within=0.3):
+    """Rest after which the pH is within `within` of the bulk value, paper's scheme and with CO2 + H2O."""
+    case = replace(base, k1f=k1f)
+    return {"return_paper_s": return_time(replace(case, kw=0.0), within), "return_water_s": return_time(replace(case, kw=kw), within)}
+
+
+def study_fig8_water(base, figures, kw=KW_WENG, small=14.0):
+    """What CO2 + H2O takes off the steady pH at the potentials of Fig. 8, below and above `small` A/m2."""
+    s, w = figures.state8(replace(base, kw=0.0)), figures.state8(replace(base, kw=kw))
+    drop, low = s[:, 0] - w[:, 0], np.array([sum(r["mix"].values()) < small for r in figures.fig8])
+    return {"fig8_drop_small_min": float(drop[low].min()), "fig8_drop_small_max": float(drop[low].max()),
+            "fig8_drop_rest_max": float(drop[~low].max()), "n_small": int(low.sum()), "paper": s, "water": w}
+
+
+def study_between(base, figures, current_factor=1.0):
+    """How many states of Fig. 6 have the CO2 and the pH between the two limits of `limits`."""
+    co2, ph, negative = 0, 0, 0
+    for _, delta, khco3, current, _ in figures.fig6:
+        case = replace(base, delta=delta, khco3=khco3, current=current * current_factor)
+        s, lim = surface_state(case), limits(case)
+        e, n = lim["equilibrium"], lim["none"]
+        co2 += e["co2"] < s["co2"] < n["co2"]
+        negative += s["co2"] < 0
+        ph += min(e["pH"], n["pH"]) <= s["pH"] <= max(e["pH"], n["pH"])
+    return {"between_co2": co2, "between_pH": ph, "n_negative": negative}
+
+
+def study_fig6_other(base, figures, mu_water=0.890):
+    """Largest pH gaps on Fig. 6b (both corrections, and hydrogen alone) and on Fig. 6a with `mu_water` as reference."""
+    measured = np.array([r[4] for r in figures.fig6])
+    a = np.array([r[0] == "a" for r in figures.fig6])
+
+    def worst(case, panel):
+        return float(np.abs(figures.ph6(case) - measured)[panel].max())
+
+    return {"fig6b_gap": worst(base, ~a), "fig6b_with_hydrogen": worst(replace(base, diff=D_PRINTED), ~a),
+            "fig6a_water_viscosity": worst(replace(base, mu_ref=mu_water), a)}

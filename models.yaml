@@ -9178,13 +9178,15 @@ models:
 
   - id: J3.22
     slug: gupta-co2-reduction-surface-ph
-    title: "Gupta, Gattrell and MacDougall (2006): slow reactions of CO2 set the pH and the CO2 at a cathode in bicarbonate"
+    title: "Gupta, Gattrell and MacDougall (2006): the pH and the CO2 at a cathode in bicarbonate, with the slow reactions of CO2"
     description: >
       The boundary layer of a copper cathode that reduces CO2 in bicarbonate solution: diffusion of CO2, bicarbonate, carbonate
-      and hydroxide with finite-rate reactions, steady and pulsed. The surface state lies between two closed-form limits, all
-      reactions at equilibrium and no reaction of CO2. The reaction of CO2 with water, which the paper leaves out, changes the
-      steady state little and sets the computed pH in the rest phase of the paper's pulse. The drawn results of the paper follow when two printed
-      inputs are corrected.
+      and hydroxide with finite-rate reactions, steady and pulsed. The CO2 at the electrode lies between two closed-form limits,
+      all reactions at equilibrium and no reaction of CO2; the pH can lie above both. The reaction of CO2 with water, which the
+      paper leaves out, changes the CO2 at 0.5 M and 50 A/m2 little, lowers the steady pH at small currents, and brings the
+      computed pH back to the bulk value sooner after the current of the paper's pulse stops. Figs. 6a, 8 and 10 of the paper
+      follow when two printed inputs are corrected and the reference viscosity is chosen; Fig. 6b also needs another value of
+      the assumed rate constant of the carbonate reaction, or depends on the mesh.
     section: J
     status: planned
     tier: T1
@@ -9199,8 +9201,8 @@ models:
     pymrm_api: [construct_grad, construct_div, compute_boundary_values, newton, checks.check_jacobian, checks.observed_orders, checks.find_roots]
     data: {tier: 4, method: digitised, status: partial, note: "Figs. 6, 8 and 10 of the paper, digitised model curves"}
     note: >
-      Read in full from the page images (300 ppi). The reference viscosity of the diffusion coefficients, the mesh and the product
-      mix of Fig. 6 are not printed. The rate constant of CO2 with water is that of Weng et al. (2018).
+      Read in full from the page images (300 ppi). The reference viscosity of the diffusion coefficients and the mesh are not printed;
+      the caption of Fig. 6 names no product mix, p. 165 names Table 3 for the calculations at different current densities. The rate constant of CO2 with water is that of Weng et al. (2018).
     related: [J3.11, J3.1, F3.1, F3.5]
 
   - id: J3.31

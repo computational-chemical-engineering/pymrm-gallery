@@ -66,6 +66,65 @@
       "value": 8.796319216250783,
       "rtol": 1e-06
     },
+    "return_paper_s": {
+      "kind": "value",
+      "value": 10.514890179092314,
+      "rtol": 0.01,
+      "unit": "s",
+      "note": "second route, rest goes on beyond 5 s"
+    },
+    "return_water_s": {
+      "kind": "value",
+      "value": 3.974316690664637,
+      "rtol": 0.01,
+      "unit": "s",
+      "note": "second route, rest goes on beyond 5 s"
+    },
+    "fig8_drop_small_min": {
+      "kind": "value",
+      "value": 0.15851487875052683,
+      "rtol": 0.03
+    },
+    "fig8_drop_small_max": {
+      "kind": "value",
+      "value": 0.5996638001762884,
+      "rtol": 0.03
+    },
+    "fig8_drop_rest_max": {
+      "kind": "value",
+      "value": 0.06818261301655326,
+      "rtol": 0.05
+    },
+    "between_co2": {
+      "kind": "value",
+      "value": 26.0,
+      "rtol": 1e-09
+    },
+    "between_pH": {
+      "kind": "value",
+      "value": 13.0,
+      "rtol": 1e-09
+    },
+    "drawn_gap": {
+      "kind": "value",
+      "value": 0.04340050111173532,
+      "rtol": 0.05
+    },
+    "fig6b_gap": {
+      "kind": "value",
+      "value": 0.09150019650540386,
+      "rtol": 0.02
+    },
+    "fig6b_with_hydrogen": {
+      "kind": "value",
+      "value": 0.0477658953714446,
+      "rtol": 0.02
+    },
+    "fig6a_water_viscosity": {
+      "kind": "value",
+      "value": 0.3825675012736074,
+      "rtol": 0.02
+    },
     "colloc_gap_pH": {
       "kind": "bound",
       "value": 2.4272357295629376e-05,
@@ -131,7 +190,7 @@
     },
     "free_fit_ratio": {
       "kind": "bound",
-      "value": 1.2626613116928898,
+      "value": 1.2626613116932128,
       "min": 1.1,
       "basis": "chosen",
       "note": "threshold of the page's plan, set with the planning value known"
@@ -230,6 +289,15 @@
     ],
     "pulse_rest_pH": [
       "8.3"
+    ],
+    "return_water_s": [
+      "4.0"
+    ],
+    "return_paper_s": [
+      "10.5"
+    ],
+    "drawn_gap": [
+      "0.05"
     ]
   },
   "breaks": {
@@ -358,6 +426,42 @@
     "rest_drop_half_molar": [
       "kw = 0.0037, rest in 0.5 M"
     ],
+    "return_paper_s": [
+      "sensitivity: k1f = 2230 of Weng et al., return times"
+    ],
+    "return_water_s": [
+      "sensitivity: half the constant kw, return times",
+      "sensitivity: k1f = 2230 of Weng et al., return times"
+    ],
+    "fig8_drop_small_min": [
+      "kw = 0.0037, Fig. 8"
+    ],
+    "fig8_drop_small_max": [
+      "kw = 0.0037, Fig. 8"
+    ],
+    "fig8_drop_rest_max": [
+      "kw = 0.0037, Fig. 8"
+    ],
+    "between_co2": [
+      "half the current, Fig. 6 states"
+    ],
+    "between_pH": [
+      "reaction (4) fast (k2f = 1e13), Fig. 6 states",
+      "half the current, Fig. 6 states"
+    ],
+    "fig6b_gap": [
+      "Eq. 16 as printed, Fig. 6b"
+    ],
+    "fig6b_with_hydrogen": [
+      "Eq. 16 as printed, Fig. 6b"
+    ],
+    "fig6a_water_viscosity": [
+      "Eq. 16 as printed, Fig. 6b",
+      "sensitivity: reference viscosity 1.003 in the 0.890 run"
+    ],
+    "drawn_gap": [
+      "sensitivity: reference viscosity 0.890, drawn figures"
+    ],
     "route_gap": [
       "CO2 + H2O in the four-species route only"
     ],
@@ -372,7 +476,7 @@
     ]
   },
   "rows": {
-    "defined": 20,
-    "recorded": 20
+    "defined": 28,
+    "recorded": 28
   }
 }

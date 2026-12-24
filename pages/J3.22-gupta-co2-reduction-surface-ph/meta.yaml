@@ -2,7 +2,7 @@
 # models.yaml is canonical; this file must not contradict it.
 id: J3.22
 slug: gupta-co2-reduction-surface-ph
-title: "Gupta, Gattrell and MacDougall (2006): slow reactions of CO2 set the pH and the CO2 at a cathode in bicarbonate"
+title: "Gupta, Gattrell and MacDougall (2006): the pH and the CO2 at a cathode in bicarbonate, with the slow reactions of CO2"
 section: J
 status: planned
 tier: T1
@@ -40,7 +40,7 @@ origin_not_consulted:
     note: "Not on disk; its partial currents are read second hand from Fig. 8 of Gupta et al."
 
 pymrm_min_version: "3.4.1"
-runtime_seconds: 134
+runtime_seconds: 152
 datasets:
   - gupta2006-fig6-surface-ph.csv
   - gupta2006-fig8-polarisation.csv
@@ -60,7 +60,7 @@ adds: >
   Jacobian. The limits and the pH at which the two CO2 reactions are equally fast are closed form.
 
 agreement: >
-  With hydrogen counted in Eq. 16 and the coefficients of bicarbonate and carbonate interchanged, the model redraws Figs. 6a, 8 and 10 of the
+  With hydrogen counted in Eq. 16 and the coefficients of bicarbonate and carbonate interchanged, the model redraws, at the chosen reference viscosity, Figs. 6a, 8 and 10 of the
   paper (digitised model curves) and meets the printed pulse values. Fig. 6b also needs another value of the assumed rate constant of the carbonate reaction,
   or depends on the mesh, which is not printed. The values are printed on the page and checked by CI.
 

@@ -16,27 +16,34 @@
 
 # %% [markdown]
 # ---
-# title: "Gupta, Gattrell and MacDougall (2006): slow reactions of CO2 set the pH and the CO2 at a cathode in bicarbonate"
-# description: "The boundary layer of a copper cathode that reduces CO2 in bicarbonate solution, steady and with a pulsed current: the CO2 left at the electrode lies between two closed-form limits, and the reaction of CO2 with water, which the paper leaves out, sets the computed pH while the cathode rests in the paper's pulse."
+# title: "Gupta, Gattrell and MacDougall (2006): the pH and the CO2 at a cathode in bicarbonate, with the slow reactions of CO2"
+# description: "The boundary layer of a copper cathode that reduces CO2 in bicarbonate solution, steady and with a pulsed current: the CO2 left at the electrode lies between two closed-form limits, and the reaction of CO2 with water, which the paper leaves out, brings the computed pH back to the bulk value sooner after the current of the paper's pulse stops."
 # categories: [sec:J, struct:S3, struct:S4, tier:T1, data:tier4]
 # date: 2026-12-24
 # ---
 #
-# # Gupta, Gattrell and MacDougall (2006): slow reactions of CO2 set the pH and the CO2 at a cathode in bicarbonate
+# # Gupta, Gattrell and MacDougall (2006): the pH and the CO2 at a cathode in bicarbonate, with the slow reactions of CO2
 #
 # **Catalog ID:** `J3.22` · **Structures:** `S3`, `S4` · **Tier:** T1
 #
-# **Gupta, Gattrell and MacDougall (2006) computed the pH and the CO2 left at a copper cathode in bicarbonate solution
-# with one slow step, the reaction of CO2 with hydroxide, and left out its reaction with water. In 0.5 M KHCO3 at
-# 50 A/m² and a layer of 0.1 mm the slow step leaves 0.0247 M CO2 at the electrode, between 0.0052 M with all reactions
-# at equilibrium and 0.0302 M if CO2 did not react. The reaction with water, added with the rate constant of Weng et al.
-# (2018), changes this little (0.0230 M). But it is the faster of the two below pH 8.8, and in the paper's pulse it
-# sets the pH while the cathode rests: 5 s after the current stops, the computed pH is 6.9 instead of 8.3. No
-# measurement on this page tests that.**
+# **A cathode that reduces CO2 in bicarbonate solution makes hydroxide, which raises the pH at its surface and uses up
+# part of the CO2 there. Gupta, Gattrell and MacDougall (2006) computed both with one slow step, the reaction of CO2 with
+# hydroxide, and left out the reaction of CO2 with water. This page adds it with the rate constant of Weng et al. (2018);
+# it is then the faster of the two below pH 8.8. After the current of the paper's pulse stops (0.1 M KHCO3, a layer of
+# 0.1 mm, 5 s at 50 A/m2), the computed pH comes back to within 0.3 of the bulk value in 4.0 s instead of 10.5 s; at the
+# end of the paper's 5 s rest it is 6.9 instead of 8.3. In stronger solutions the reaction changes less, and no
+# measurement on this page tests these results.**
 #
-# The drawn results of the paper follow from its model when two printed inputs are corrected: Eq. 16 leaves out the
-# hydroxide made with hydrogen, and Table 2 lists the diffusion coefficients of bicarbonate and carbonate under each
-# other's heading (section C of the Results). All numbers above use both corrections.
+# These two return times assume that the rest goes on beyond the 5 s of the paper.
+#
+# In the steady state the CO2 at the electrode lies between two closed-form limits. In 0.5 M KHCO3 at 50 A/m² and a layer
+# of 0.1 mm the paper's scheme leaves 0.0247 M. It would be 0.0052 M with all reactions at equilibrium and 0.0302 M if
+# CO2 did not react. With the reaction with water it is 0.0230 M.
+#
+# Figs. 6a, 8 and 10 of the paper follow from its model within 0.05 pH when two printed inputs are corrected and the
+# reference viscosity is 1.003 mPa s (CHOSEN); Fig. 6b also needs another value of the assumed $k_{2f}$, or depends on the
+# mesh. The corrections: Eq. 16 leaves out the hydroxide made with hydrogen, and Table 2 lists the diffusion coefficients
+# of bicarbonate and carbonate under each other's heading (section C of the Results). All numbers above use both.
 
 # %%
 # Bootstrap: the pymrm this page was checked with, and the gallery files it was
@@ -132,9 +139,11 @@ def table(head, rows):
 #
 # The bracket is not printed in Eq. 16; it is what reaction (14), 2 H$_2$O + 2 e$^-$ = H$_2$ + 2 OH$^-$, makes.
 #
-# **What the paper leaves out, and why.** CO2 also reacts with water. The paper writes that "above a pH of 7.4, reaction
-# (3b) dominates and reactions (1) and (2) can be ignored in the pH calculations" (p. 163); (1) and (2) are the route
-# through H$_2$CO$_3$. This page adds that route with the same equilibrium:
+# **What the paper leaves out, and why.** CO2 also reacts with water, through H$_2$CO$_3$ (reactions 1 and 2). The paper
+# argues that H$_2$CO$_3$ "never constitutes more than 1% of the total CO2(aq) in solution, and so above a pH of 7.4,
+# reaction (3b) dominates and reactions (1) and (2) can be ignored in the pH calculations" (p. 163, citing its ref. [3]).
+# It prints no rate constant for that route.
+# This page adds that route with the same equilibrium:
 #
 # $$r_1 = (k_{1f}\,O + k_w)\left(C - \frac{B}{K_{1b}\,O}\right).$$
 #
@@ -158,10 +167,12 @@ def table(head, rows):
 # | $D$ of CO2, HCO$_3^-$, CO$_3^{2-}$, OH$^-$ | 1.91, 1.19, 0.923, 5.27 (1e-9 m²/s) | numbers of Table 2, p. 164; the middle two interchanged, see C |
 # | viscosity of the solution | 1.009 to 1.319 mPa s at 0.05 to 2 M | Table 4, linear in between; $D\mu/T$ constant (p. 164) |
 # | reference viscosity | 1.003 mPa s | CHOSEN: not printed; the line through the first two rows of Table 4 at 0 M |
-# | product mix | CH4 0.25, C2H4 0.20, CO 0.05, HCOO$^-$ 0.10, H2 0.40 | Table 3, p. 164; CHOSEN for all of Fig. 6, whose caption names no mix |
+# | product mix | CH4 0.25, C2H4 0.20, CO 0.05, HCOO$^-$ 0.10, H2 0.40 | Table 3, p. 164, named on p. 165 for the calculations at different current densities; CHOSEN for all of Fig. 6, whose caption names no mix |
 #
-# Weng et al. list an operating temperature of 293.15 K in the same table; Gupta et al. work at 25 °C. The temperature at which
-# $k_w$ holds has not been checked here, so section B also runs lower values.
+# For $k_w$ Weng et al. cite their ref. 38 (Schulz, Riebesell, Rost, Thoms and Zeebe, Mar. Chem. 100, 53-65, 2006; not
+# read here) and call the constants apparent rate constants (p. 16978). Their Table 1 lists an operating temperature of
+# 293.15 K; Gupta et al. work at 25 °C; `J3.11` uses 298.15 K, not the printed 293.15 K, to redraw the curves of Weng et al.
+# The temperature at which $k_w$ holds has not been checked here, so section B also runs lower values.
 #
 # Assumptions of the paper: film theory with one thickness, no migration, a constant product mix during a pulse, no
 # copper oxides. The potassium ion and the electric field do not appear in it. Formate leaves as an ion and takes 5 % of
@@ -184,10 +195,11 @@ print("bulk pH: " + ", ".join(f"{c:g} M {M.ph_of(M.bulk_state(c)[3]):.2f}" for c
 # the paper**, so section C compares one calculation with another. The partial currents in Fig. 8 are measurements of
 # Hori et al. (1989), read second hand; they are inputs here. The check values come from other codes than the page's (Validation).
 #
-# Used: Fig. 6 (28 surface symbols; the 14 bulk symbols are not used), Fig. 8 (14 potentials) and Fig. 10 (two pulses). Not used:
-# Figs. 2 to 5 and 9 (surfaces in three dimensions; their end value 9.3 is printed in the text), Fig. 7 (the
-# shares of formate and CO are not printed) and Fig. 11, which draws the pulse of p. 171 from about pH 6.8 to 9.2 and back to 8.4, where the
-# text prints 9.79 and 8.31.
+# Used: Fig. 6 (28 surface symbols; the 14 bulk symbols are not used), Fig. 8 (14 potentials) and Fig. 10 (two pulses).
+# Not used in the scores: Figs. 2 to 5 and 9 (surfaces in three dimensions). For the base case the text prints the end of
+# Fig. 2, pH 9.3, and Fig. 3 ends at about 0.0247 M CO2 (read by eye, to about 0.0002); section C compares. Also not used:
+# Fig. 7 (the shares of formate and CO are not printed) and Fig. 11, which draws the pulse of p. 171 from about pH 6.8 to
+# 9.2 and back to 8.4, where the text prints 9.79 and 8.31.
 
 # %%
 f6 = load_data("gupta2006-fig6-surface-ph.csv", page=PAGE)
@@ -296,7 +308,7 @@ TIMES["check values"] = time.time() - _t
 # - **all reactions at equilibrium:** $C = B/(K_{1b}O)$ and $A = K_2 B O$, one equation for $O$ at $x=\delta$;
 # - **CO2 does not react:** $C = C_b - J_C\delta/D_C$, with reaction (4) still at equilibrium.
 #
-# Both depend on $j$ and $\delta$ only through $j\delta$. The finite rate puts the electrode between them.
+# Both depend on $j$ and $\delta$ only through $j\delta$. The finite rate puts the CO2 between them, not always the pH (below).
 
 # %%
 _t = time.time()
@@ -358,14 +370,17 @@ model gives a negative surface CO2 at the two weakest solutions of Fig. 6a (<<n1
 """, ok=sum(kept), n=len(kept), dm=STATE[("migration", 0.5, 50)]["pH"] - STATE[(0.5, 50)]["pH"],
     dm2=STATE[("migration", 0.1, 150)]["pH"] - STATE[(0.1, 150)]["pH"], n1=STATE[(0.02, 150)]["co2"],
     n2=state((0.05, 150), khco3=0.05, current=150)["co2"])
+BETWEEN = M.study_between(FIT, FIGS)
+say("""Over the <<n>> states of Fig. 6 the CO2 lies between the two limits in <<c>> (in the other <<neg>> the computed CO2 is negative), and the pH in <<p>>.""",
+    n=len(SYMBOLS6), c=BETWEEN["between_co2"], neg=BETWEEN["n_negative"], p=BETWEEN["between_pH"])
 TIMES["A"] = time.time() - _t
 
 # %% [markdown]
-# ### B. The reaction with water: small in the steady state, decisive in the paper's rest
+# ### B. The reaction with water: steady state and rest
 #
 # The paper pulses the current: 50 A/m² for 5 s, none for 5 s, in 0.1 M KHCO3 with a layer of 0.1 mm (p. 171, Fig. 10). While
-# the current is off, the hydroxide left in the layer has to react with CO2 or diffuse away. In the paper's
-# scheme that reaction slows down in proportion to the hydroxide itself. The reaction with water does not.
+# the current is off, the carbonate left at the electrode diffuses away or turns back into bicarbonate with CO2. In the
+# paper's scheme the second path slows down in proportion to the hydroxide. The reaction with water does not.
 
 # %%
 _t = time.time()
@@ -380,7 +395,7 @@ ax[0].axhline(M.ph_of(M.bulk_state(0.1)[3]), color="k", ls=":", lw=0.8)
 ax[0].set(ylabel="pH at the electrode", ylim=(6.5, 10.2))
 ax[1].set(ylabel="CO2 at the electrode, mol/L", ylim=(0, 0.036))
 ax[1].legend(fontsize=8, loc="lower right")
-fig.suptitle("Current pulse: the reaction with water brings the pH close to the bulk value (dotted) within the rest", fontsize=10)
+fig.suptitle("Current pulse: the reaction with water brings the pH close to the bulk value (dotted) within the 5 s rest", fontsize=10)
 fig.tight_layout()
 plt.show()
 
@@ -388,43 +403,89 @@ plt.show()
 VARIANTS = [("$k_{1f}$ = 5.93e3 (paper)", None), ("$k_{1f}$ = 2.23e3 ($k_3$ of Weng et al.)", 2.23e3), ("$k_{1f}$ a factor 1.42 higher", 1.42 * M.K1F)]
 rows = [[lab, f"{M.crossover_ph(k or M.K1F):.2f}"] + [f"{x:.2f}" for x in REST["rest"][k or M.K1F]] for lab, k in VARIANTS]
 for lab, change in (("$D$ of Table 2 as printed", {"diff": M.D_PRINTED}), ("reference viscosity 0.890 mPa s", {"mu_ref": 0.890}),
-                    ("migration added", {"migration": True})):
+                    ("migration added (potassium at zero flux: exact in the steady state, an approximation here)", {"migration": True})):
     r_ = [M.pulse_end(M.run_pulse(replace(QUICK, kw=k, **change)), 1)[0] if "migration" in change
           else M.rest_equilibrium_route(replace(PULSE, kw=k, **change))[1] for k in (0.0, KW)]
     rows.append([lab, f"{M.crossover_ph():.2f}"] + [f"{x:.2f}" for x in r_])
-OTHER = [("paper's pulse", {}, 5.0), ("rest of 2 s", {}, 2.0), ("rest of 1 s", {}, 1.0), ("0.5 M KHCO3", {"khco3": 0.5}, 5.0), ("2 M KHCO3", {"khco3": 2.0}, 5.0),
-         ("150 A/m²", {"current": 150.0}, 5.0), ("layer of 0.01 mm", {"delta": 1e-5}, 5.0)]
-EFFECT = {lab: [M.rest_equilibrium_route(replace(PULSE, kw=k, **change), t_off=off)[1] for k in (0.0, KW)] for lab, change, off in OTHER}
 table(["one change", "pH of equal rates", "pH after 5 s of rest, paper's scheme", "with CO2 + H2O"], rows)
-display(Markdown("The same comparison for other pulses:"))
-table(["one change", "paper's scheme", "with CO2 + H2O", "difference"], [[lab, f"{a:.2f}", f"{b:.2f}", f"{a - b:.2f}"] for lab, (a, b) in EFFECT.items()])
-SLOWER = {k: M.rest_equilibrium_route(replace(PULSE, kw=k))[1] for k in (0.026, 0.010, 0.0037)}
+
+# %% [markdown]
+# **The difference is a matter of timing.** Both schemes go back to the bulk pH. The figure follows the pH at the electrode
+# through a rest that goes on, by the route with reaction (4) at equilibrium (Validation); the horizontal line is 0.3 above the
+# bulk pH.
+
+# %%
+COURSE = [M.rest_course(replace(PULSE, kw=k), t_max=25.0) for k in (0.0, KW)]
+RETURN = M.study_return(PULSE)
+_tr = np.linspace(0.05, 16.0, 120)
+fig, ax = plt.subplots(figsize=(6.5, 3.6))
+for f_, col, lab, key in zip(COURSE, ("C0", "C1"), ("paper's scheme", "with CO2 + H2O"), ("return_paper_s", "return_water_s")):
+    ax.plot(_tr, [f_(t) for t in _tr], color=col, label=lab)
+    ax.axvline(RETURN[key], color=col, ls="--", lw=0.8)
+ax.axhline(M.ph_of(M.bulk_state(0.1)[3]) + 0.3, color="k", ls=":", lw=0.8)
+ax.axvline(5.0, color="0.6", lw=0.8)
+ax.set(xlabel="time since the current stopped, s (grey: end of the paper's rest)", ylabel="pH at the electrode")
+ax.legend(fontsize=8)
+fig.suptitle("Rest after 5 s at 50 A/m², 0.1 M KHCO3: with water the pH is back sooner (dashed)", fontsize=10)
+fig.tight_layout()
+plt.show()
+
+# %%
+TIME_ROWS = [(t, COURSE[0](t), COURSE[1](t)) for t in (1, 2, 3, 4, 5, 7, 10, 15)]
+CUR_ROWS = [(j, *[M.rest_equilibrium_route(replace(PULSE, current=float(j), kw=k))[1] for k in (0.0, KW)]) for j in (5, 10, 20, 50, 75, 100, 150)]
+CONC_ROWS = [(c, *[M.rest_equilibrium_route(replace(PULSE, khco3=c, kw=k))[1] for k in (0.0, KW)]) for c in (0.02, 0.05, 0.1, 0.2, 0.5, 2.0)]
+display(Markdown("The paper's pulse, one input changed at a time: pH at the electrode, paper's scheme / with CO2 + H2O, and their difference."))
+for head, data in (("rest, s", TIME_ROWS), ("current, A/m² (rest 5 s)", CUR_ROWS), ("KHCO3, M (rest 5 s)", CONC_ROWS)):
+    table([head, "paper's scheme", "with CO2 + H2O", "difference"], [[f"{x:g}", f"{a:.2f}", f"{b:.2f}", f"{a - b:.2f}"] for x, a, b in data])
+THIN_REST = [M.rest_equilibrium_route(replace(PULSE, delta=1e-5, kw=k))[1] for k in (0.0, KW)]
+SLOWER = {k: M.rest_equilibrium_route(replace(PULSE, kw=k))[1] for k in (0.026, KW / 2, 0.010, 0.0037)}
 W01, S01 = STATE[("water", 0.1, 50)], STATE[(0.1, 50)]
 G8 = M.Figures(SYMBOLS6, SYMBOLS8)
-S8, S8W = G8.state8(FIT), G8.state8(replace(FIT, kw=KW))
+F8 = M.study_fig8_water(FIT, G8)
+S8, S8W = F8["paper"], F8["water"]
+_rec = PAPER["record"]
+_off = np.flatnonzero(_rec["phase"] == 0)[-1]
 say("""**Steady state.** With $k_w$ = 0.0371 1/s the CO2 at the electrode goes from <<c0:.4f>> to <<c1:.4f>> M in 0.5 M KHCO3 (pH <<p0:.2f>> to <<p1:.2f>>)
-and from <<c2:.4f>> to <<c3:.4f>> M in 0.1 M (pH <<p2:.2f>> to <<p3:.2f>>): the surface is at a pH where hydroxide is the faster route. At small currents it is not. At the first potential of Fig. 8
-(-0.815 V, <<j8:.1f>> A/m²) the drawn pH is <<d8:.2f>>, the paper's scheme gives <<s8:.2f>>, and with the water route it is <<w8:.2f>>.
+and from <<c2:.4f>> to <<c3:.4f>> M in 0.1 M (pH <<p2:.2f>> to <<p3:.2f>>): the surface is at a pH where hydroxide is the faster route. At small currents it is not. On the
+steady states of Fig. 8 the water route lowers the pH by <<lo:.2f>> to <<hi:.2f>> at the <<n>> potentials with less than 14 A/m² and by at most <<rest:.2f>> at the others. At the
+first (-0.815 V, <<j8:.1f>> A/m²) the drawn pH is <<d8:.2f>>, the paper's scheme gives <<s8:.2f>>, and with the water route it is <<w8:.2f>>.
 
 **Rest.** Five seconds after the current stops the paper's scheme gives pH <<r0:.2f>> (printed: 8.31) and the scheme with water <<r1:.2f>>; the bulk is at <<rb:.2f>>.
+At switch-off the paper's scheme holds <<co3:.0f>> mM carbonate at the electrode against <<oh:.2f>> mM hydroxide. The reaction with water converts $k_w C$, <<kc:.1f>> mM per
+second at the bulk CO2. The two schemes are back within 0.3 of the bulk pH after <<t0:.1f>> and <<t1:.1f>> s.
+With both constants of Weng et al. the rest ends at <<a1:.1f>> instead of <<a0:.1f>>.
 The two routes are equally fast at pH <<cross:.2f>>, which needs no model: it is $k_w/k_{1f}$. A crossover at pH 7.4 would need $k_w$ = <<k74:.1e>> 1/s, <<f74:.0f>> times
-less than the constant of Weng et al. A smaller constant still acts: 0.026 1/s gives the same rest pH (<<k26:.2f>>), 0.010 gives <<k10:.2f>>, and 0.0037, ten
-times less, gives <<k04:.2f>>.
+less than the constant of Weng et al. A smaller constant still acts: 0.026 1/s gives the same rest pH (<<k26:.2f>>), half the constant gives <<khalf:.2f>>, 0.010 gives <<k10:.2f>>, and
+0.0037, ten times less, gives <<k04:.2f>>.
 
-**The size depends on the case.** In the other pulses of the second table the water route lowers the pH at the end of the rest by <<emin:.2f>> to <<emax:.2f>>, not by the <<e0:.2f>> of the paper's pulse. It is
-smaller with a stronger buffer, a higher current or a shorter rest, and in a layer of 0.01 mm both schemes are back at the bulk pH after 5 s.
+**When the difference opens.** The CO2 that water can convert in a rest of length $t$, $k_w C_b t$, over the carbonate left at the electrode in the paper's scheme is
+<<g3:.1f>> after 3 s and <<g4:.1f>> after 4 s; the difference goes from <<d3:.2f>> to <<d4:.2f>>. The ratio gives the order of magnitude of the onset, not the size of the difference.
 
-**No measurement on this page decides between the two rest values.** The paper itself expects a larger swing in reality than its model gives, for another reason: copper oxides would consume hydroxide (p. 171).
+**The size depends on the case.** In the paper's pulse the difference at one time is largest at rests of about 4 to 7 s (<<d4:.2f>>, <<d5:.2f>> and <<d7:.2f>> at 4, 5 and 7 s) and is
+<<d15:.2f>> at 15 s. At the end of a 5 s rest it is smaller than the <<d5:.2f>> of the paper's pulse in the other cases of the current and concentration tables: at higher currents, where the fall only comes
+later, at lower currents and in weaker solutions, where the paper's scheme is closer to the bulk pH as well, and in stronger solutions, which leave less to change. In a layer of
+0.01 mm both schemes are at pH <<th0:.2f>> and <<th1:.2f>> after 5 s, the bulk value.
+
+The paper gives another reason why the swing "could be higher" in reality: "our model does not include the formation of copper oxides, which would consume local hydroxide
+ions" (p. 171). From the pulse it reports a mean CO2 at the electrode above the steady state (0.0263 against 0.0181 M) and a pH that varies over almost 1.5 units. With the
+water reaction the mean is <<mean:.4f>> M against <<steady:.4f>> M in the steady state with the water reaction, and from the end of the current to the end of the rest the pH
+falls by <<sw:.1f>> instead of <<sp:.1f>>. **No measurement on this page decides between the two rest values.**
 """, c0=HEAD["base_co2"], c1=HEAD["water_co2"], p0=HEAD["base_pH"], p1=HEAD["water_pH"], c2=S01["co2"], c3=W01["co2"], p2=S01["pH"], p3=W01["pH"],
+    lo=F8["fig8_drop_small_min"], hi=F8["fig8_drop_small_max"], n=F8["n_small"], rest=F8["fig8_drop_rest_max"],
     j8=sum(SYMBOLS8[0]["mix"].values()), d8=SYMBOLS8[0]["pH"], s8=S8[0, 0], w8=S8W[0, 0], r0=PAPER["pulse_rest_pH"], r1=REST["water_rest_pH"],
+    co3=1e3 * _rec["co3"][_off], oh=1e3 * _rec["oh"][_off], kc=1e3 * KW * PULSE.co2_bulk, t0=RETURN["return_paper_s"], t1=RETURN["return_water_s"],
+    a0=REST["rest"][2.23e3][0], a1=REST["rest"][2.23e3][1], khalf=SLOWER[KW / 2],
     rb=M.ph_of(M.bulk_state(0.1)[3]), cross=HEAD["crossover_pH"], k74=M.K1F * 10**-6.6, f74=KW / (M.K1F * 10**-6.6), k26=SLOWER[0.026], k10=SLOWER[0.010], k04=SLOWER[0.0037],
-    e0=EFFECT[OTHER[0][0]][0] - EFFECT[OTHER[0][0]][1], emin=abs(min(a - b for a, b in EFFECT.values())), emax=max(a - b for lab, (a, b) in EFFECT.items() if lab != OTHER[0][0]))
+    **{f"g{t}": KW * PULSE.co2_bulk * t / np.interp(5 + t, _rec["t"][_rec["phase"] == 1], _rec["co3"][_rec["phase"] == 1]) for t in (3, 4)},
+    **{f"d{t}": a - b for t, a, b in TIME_ROWS if t in (3, 4, 5, 7, 15)}, th0=THIN_REST[0], th1=THIN_REST[1],
+    mean=M.pulse_mean_co2(WATER, 4), steady=W01["co2"], sw=M.pulse_end(WATER, 0)[0] - M.pulse_end(WATER, 1)[0],
+    sp=PAPER["pulse_on_pH"] - PAPER["pulse_rest_pH"])
 TIMES["B"] = time.time() - _t
 
 # %% [markdown]
 # ### C. The drawn results and two printed inputs
 #
-# Neither point is an error in the paper's results: the drawn results follow from the corrected inputs.
+# Neither point is an error in the paper's results: Figs. 6a, 8 and 10 follow from the corrected inputs.
 #
 # 1. **Hydrogen.** The printed Eq. 16 leaves out a term that the paper's own calculation has. On p. 168 hydrogen evolution "results in a
 #    local pH shifting from the bulk value of 6.81 to close to pH 9".
@@ -472,6 +533,8 @@ for lab, make, start, bounds in RIVALS:
     x_, _, _ = FIGS.fit(make, start, bounds)
     r_, SCORE[lab] = score_row(lab, make(x_), f"fitted: {10 ** x_[0]:.1e}")
     rows.append(r_)
+DRAWN_GAP = max(SCORE[INPUTS[2][0], "1e8"][i] for i in (0, 2, 3))
+OTHER6 = M.study_fig6_other(BASE, FIGS)
 table(["inputs", "$k_{2f}$, 1/(M s)", "Fig. 6a", "Fig. 6b", "Fig. 8 pH", "Fig. 10 pH", "Fig. 8 CO2"], rows)
 FREE = M.study_free_fit(FIT, FIGS)
 FREE2 = M.study_free_fit(FIT, FIGS, start=(8.5, 0.923, 1.19, 1.0))
@@ -481,6 +544,11 @@ _b, _p = SCORE[INPUTS[2][0], "fit"], SCORE[INPUTS[1][0], "fit"]
 say("""With both corrections and nothing fitted the model is within <<a:.3f>> pH of all 14 symbols of Fig. 6a; as printed the largest gap is <<z:.2f>>. Fig. 6b (0.01 mm) is
 then missed by up to <<b1:.3f>>. That depends on $k_{2f}$ or on the paper's mesh, which is not printed; this is not decided here. One fitted $k_{2f}$ brings both panels within <<b6:.3f>> with the
 interchanged order. With the printed order the largest gap stays at <<p6:.3f>> or more for every one of 13 values of $k_{2f}$ from 1e7 to 1e10.
+The match holds for the CHOSEN reference viscosity: the paper gives the coefficients at 25 °C (p. 163), and with the viscosity of water at 25 °C, 0.890 mPa s, the largest
+gap on Fig. 6a is <<vw:.2f>>. With hydrogen counted and Table 2 as printed, Fig. 6b is missed by <<bh:.3f>>.
+
+**Fig. 3.** For the base case the page computes <<f3:.4f>> M CO2 at the electrode; with Eq. 16 as printed it computes <<f3h:.4f>> M and with Table 2 as printed <<f3d:.4f>> M
+(Fig. 3 ends at about 0.0247 M, read by eye).
 
 **Other constants free.** With Table 2 as printed and four other constants fitted, Figs. 6 and 8 come within <<r1:.3f>>, but Fig. 10, which was not
 fitted, is missed by <<r2:.2f>>. Without hydrogen and with three constants fitted, Fig. 8 is still missed by <<r3:.2f>>.
@@ -489,10 +557,11 @@ fitted, is missed by <<r2:.2f>>. Without hydrogen and with three constants fitte
 errors), from either order as the start (the ratio differs by less than 1e-3), and a reference viscosity <<mu:.3f>> times 1.003. Weng et al. have 1.185 and 0.923.
 
 The printed pulse values, 9.79 and 8.31 and a mean CO2 of 0.0263 M, compare with <<q1:.2f>>, <<q2:.2f>> and <<q3:.4f>> M. The paper gives no averaging interval; 0 to 20 s is CHOSEN (0 to 10 s
-gives <<q4:.4f>>). The steady 0.0181 M of p. 171 is the 0.1 M case of Fig. 7. The shares of formate and CO there are not printed, so that number tests nothing here.
+gives <<q4:.4f>>). The steady 0.0181 M of p. 171 is the 0.1 M case of Fig. 7. Fig. 7 does not print the shares of formate and CO, so it gives a range, not a test to three digits; that the water column of table A also has <<wt:.4f>> M is no evidence for the water route, because the mix differs.
 """, a=SCORE[INPUTS[2][0], "1e8"][0], z=SCORE["as printed", "1e8"][0], b1=SCORE[INPUTS[2][0], "1e8"][1], b6=np.ceil(1e3 * max(_b[:2])) / 1e3, p6=np.floor(1e3 * min(SCAN)) / 1e3,
     r1=np.ceil(1e3 * max(SCORE[RIVALS[0][0]][:3])) / 1e3, r2=SCORE[RIVALS[0][0]][3], r3=SCORE[RIVALS[1][0]][2], db=FREE["x"][1], eb=FREE["err"][1], da=FREE["x"][2], ea=FREE["err"][2],
-    mu=FREE["x"][3], q1=PAPER["pulse_on_pH"], q2=PAPER["pulse_rest_pH"], q3=PAPER["pulse_mean_co2"], q4=M.pulse_mean_co2(PAPER["record"], 2))
+    mu=FREE["x"][3], vw=OTHER6["fig6a_water_viscosity"], bh=OTHER6["fig6b_with_hydrogen"], f3=HEAD["base_co2"],
+    f3h=STATE[("no h2", 0.5, 50)]["co2"], f3d=STATE[("printed D", 0.5, 50)]["co2"], wt=STATE[("water", 0.1, 50)]["co2"], q1=PAPER["pulse_on_pH"], q2=PAPER["pulse_rest_pH"], q3=PAPER["pulse_mean_co2"], q4=M.pulse_mean_co2(PAPER["record"], 2))
 assert abs(FREE["free_fit_ratio"] - FREE2["free_fit_ratio"]) < 1e-3
 
 # %%
@@ -558,6 +627,10 @@ print(f"  extrapolated {GRID['grid_limit']:.6f}, collocation {_ref_thin:.6f}")
 print("  two more levels, n = 200 to 3200: self-convergence orders " + ", ".join(f"{o:.2f}" for o in _more["grid_orders"]))
 print(f"  a Newton tolerance of 1e-1 instead of 1e-9 moves the pH by less than 1e-3 of the finest grid difference (here {GRID['newton_share']:.0e})")
 print("time steps, whole schedule refined by 2, largest step 0.4 to 0.05 s: orders of the rest pH " + ", ".join(f"{o:.2f}" for o in TIMEO["time_orders"]) + f", estimated error at the finest {abs(TIMEO['time_error']):.0e} pH")
+_bal = PAPER["record"]["balance"]
+assert _bal.max() < 1e-12
+print(f"carbon and alkalinity balances over the pulse of 4 phases (identity of the time scheme): close to below 1e-12 mol/m2 (here {_bal[0]:.0e} and {_bal[1]:.0e}), "
+      f"against {BASE.current * 5 / M.FARADAY:.1e} mol/m2 of charge per cathodic phase")
 TIMES["validation"] = time.time() - _t
 
 # %%
@@ -567,7 +640,9 @@ the collocation value to <<g:.0e>>. A uniform mesh with 800 cells is still <<u:.
 
 # %% [markdown]
 # **Claims and the defects that move them.** The thresholds were set by the plan of this page when its planning values were known, so passing them shows that the page
-# reproduces those calculations, not that the thresholds were risky. The hydroxide per electron is an identity of the electron count.
+# reproduces those calculations, not that the thresholds were risky. The exception is the window of the time order, which the page set itself, knowing the order of the
+# first three levels; the levels and their orders are printed above. The hydroxide per electron is an identity of the electron count. The balances above are identities of
+# the time scheme.
 
 # %%
 CH = "chosen"
@@ -579,6 +654,12 @@ SPEC = [
     ("none_co2", "value", dict(rtol=2e-3, unit="mol/L")), ("none_pH", "value", dict(rtol=3e-4)),
     ("water_co2", "value", dict(rtol=2e-3, unit="mol/L")), ("water_pH", "value", dict(rtol=3e-4)),
     ("crossover_pH", "value", dict(rtol=1e-6)),
+    ("return_paper_s", "value", dict(rtol=0.01, unit="s", note="second route, rest goes on beyond 5 s")),
+    ("return_water_s", "value", dict(rtol=0.01, unit="s", note="second route, rest goes on beyond 5 s")),
+    ("fig8_drop_small_min", "value", dict(rtol=0.03)), ("fig8_drop_small_max", "value", dict(rtol=0.03)), ("fig8_drop_rest_max", "value", dict(rtol=0.05)),
+    ("between_co2", "value", dict(rtol=1e-9)), ("between_pH", "value", dict(rtol=1e-9)),
+    ("drawn_gap", "value", dict(rtol=0.05)), ("fig6b_gap", "value", dict(rtol=0.02)), ("fig6b_with_hydrogen", "value", dict(rtol=0.02)),
+    ("fig6a_water_viscosity", "value", dict(rtol=0.02)),
     ("colloc_gap_pH", "bound", dict(max=1e-3, basis=CH, note=PLAN)),
     ("colloc_gap_co2", "bound", dict(max=5e-3, basis=CH, note=PLAN)),
     ("position", "bound", dict(min=0.21, max=0.23, basis=CH, note=PLAN)),
@@ -598,11 +679,12 @@ SPEC = [
     ("newton_share", "bound", dict(max=1e-3, basis="tolerance", note="change of the pH from the Newton tolerance over the finest grid difference")),
     ("time_order", "bound", dict(min=1.8, max=2.2, basis="theory", note="backward Euler with step doubling and extrapolation")),
 ]
-RESULT = {**HEAD, **LIM, **M.study_fig6a(BASE, FIGS), **CORR, **FREE, **PAPER, **REST, **SECOND, **GRID, **TIMEO, **M.study_half_molar(PULSE)}
+RESULT = {**RETURN, **F8, **BETWEEN, **OTHER6, "drawn_gap": DRAWN_GAP, **HEAD, **LIM, **M.study_fig6a(BASE, FIGS), **CORR, **FREE, **PAPER, **REST, **SECOND, **GRID, **TIMEO, **M.study_half_molar(PULSE)}
 for name, kind, opt in SPEC:
     getattr(claims, kind)(name, float(RESULT[name]), **opt)
 for literal, name in (("0.0247", "base_co2"), ("0.0052", "equilibrium_co2"), ("0.0302", "none_co2"), ("0.0230", "water_co2"),
-                      ("8.8", "crossover_pH"), ("6.9", "water_rest_pH"), ("8.3", "pulse_rest_pH")):
+                      ("8.8", "crossover_pH"), ("6.9", "water_rest_pH"), ("8.3", "pulse_rest_pH"),
+                      ("4.0", "return_water_s"), ("10.5", "return_paper_s"), ("0.05", "drawn_gap")):
     claims.says(literal, name)
 
 # %%
@@ -624,6 +706,14 @@ ROWS = [  # (injected defect, study rerun with it)
     ("free fit to points computed with Table 2 as printed", lambda: M.study_free_fit(FIT, FIGS, made_with=replace(FIT, diff=M.D_PRINTED))),
     ("kw = 0.0037, rest", lambda: M.study_rest(QUICK, kw=0.0037, k1fs=(M.K1F,))),
     ("kw = 0.0037, rest in 0.5 M", lambda: M.study_half_molar(PULSE, kw=0.0037)),
+    ("sensitivity: half the constant kw, return times", lambda: M.study_return(PULSE, kw=KW / 2)),
+    ("sensitivity: k1f = 2230 of Weng et al., return times", lambda: M.study_return(PULSE, k1f=2.23e3)),
+    ("kw = 0.0037, Fig. 8", lambda: M.study_fig8_water(FIT, G8, kw=0.0037)),
+    ("reaction (4) fast (k2f = 1e13), Fig. 6 states", lambda: M.study_between(replace(FIT, k2f=1e13), FIGS)),
+    ("half the current, Fig. 6 states", lambda: M.study_between(FIT, FIGS, current_factor=0.5)),
+    ("Eq. 16 as printed, Fig. 6b", lambda: M.study_fig6_other(replace(BASE, hydrogen=False), FIGS)),
+    ("sensitivity: reference viscosity 1.003 in the 0.890 run", lambda: M.study_fig6_other(BASE, FIGS, mu_water=1.003)),
+    ("sensitivity: reference viscosity 0.890, drawn figures", lambda: {"drawn_gap": max(score(replace(FIT, mu_ref=0.890))[i] for i in (0, 2, 3))}),
     ("CO2 + H2O in the four-species route only", lambda: M.study_second_route(QUICK, kw_second=0.0)),
     ("uniform mesh", lambda: M.study_grid(THINBASE, h_finest=0)),
     ("Newton stopped after its first step", lambda: M.study_grid(THINBASE, tol_loose=1e6)),
@@ -656,7 +746,7 @@ print(f"run time (here {time.time() - T_START:.0f} s: " + ", ".join(f"{k} {v:.0f
 # is one more term in the rate. The physics is the paper's plus one published rate constant.
 #
 # Part of the message needs no model. The two limits are closed form, and the pH at which water takes over is a division, $k_w/k_{1f}$. The model is needed for where the electrode lies between
-# the limits and for how far the pH falls during a rest. That CO2 reacts slowly, that hydrogen evolution raises the pH, and that stirring, buffer and current matter is in the paper; that hydroxide is the
+# the limits and for how soon the pH falls during a rest. That CO2 reacts slowly, that hydrogen evolution raises the pH, and that stirring, buffer and current matter is in the paper; that hydroxide is the
 # faster route at high pH is textbook knowledge.
 
 # %% [markdown]
@@ -673,15 +763,26 @@ print(f"after 2 s on: pH {M.pulse_end(_p, 0)[0]:.2f}; after 3 s off: pH {M.pulse
       f"(second route {M.rest_equilibrium_route(MINE, 2.0, 3.0)[1]:.2f}; bulk {M.ph_of(M.bulk_state(1.0)[3]):.2f})")
 
 # %% [markdown]
+#
+# %%
+# The CO2 of the gas is an input: 10 % CO2 instead of 101.3 kPa, at 5 A/m² in 0.5 M KHCO3.
+_g = M.Case(current=5.0)
+for lab_, case_ in (("101.3 kPa CO2", _g), ("10 % CO2", replace(_g, co2_bulk=0.1 * M.CO2_BULK))):
+    q_ = M.surface_state(case_)
+    print(f"{lab_}: CO2 at the electrode {q_['co2']:.4f} M, pH {q_['pH']:.2f}")
+
+# %% [markdown]
 # **What you must supply:**
 #
 # - the thickness of the layer. It is a property of your stirring, not of the solution, and the result depends on it strongly;
-# - your product mix (`mix`, current efficiencies that include hydrogen);
-# - rate and equilibrium constants at your temperature; the defaults are for 25 °C, and $k_w$ is that of Weng et al. with its temperature unchecked;
-# - the viscosity of your solution if it is not KHCO3 up to 2 M (the table ends there).
+# - your product mix as pairs, with hydrogen: `mix=(("CO", 0.9), ("H2", 0.1))`;
+# - the CO2 in the bulk, `co2_bulk` in mol/L. The default is 0.0342 M (101.3 kPa CO2, 25 °C);
+# - rate and equilibrium constants at your temperature. The defaults are for 25 °C, `ph_of` takes 1e-14 for the ion product of water, and the temperature of $k_w$ is unchecked;
+# - the viscosity `mu` of your solution (mPa s) if it is not KHCO3 up to 2 M (the table ends there).
 #
-# **Keep the reaction with water** (`kw`) in the model: it costs one term. In the cases of this page it matters most in weak solutions, at small currents and in long rests, and hardly at all in a layer of 0.01 mm. Look at the sign of the surface CO2: a negative value means that the layer cannot
-# supply the current with that product mix. Migration (`migration=True`) matters for weak solutions at high current.
+# **Keep the reaction with water** (`kw`) in the model: it costs one term. In a steady state it matters most at small currents (Fig. 8). In a rest it changes when the pH falls to that of
+# the bulk, so the difference rises to a maximum during the rest and is small once both schemes are back: run your own pulse with and without `kw`. Stronger solutions leave less to change. Look at the
+# sign of the surface CO2: a negative value means that the layer cannot supply the current with that product mix. Migration (`migration=True`) matters for weak solutions at high current.
 #
 # **Related pages:** `J3.11` (the same kind of layer on silver, with both CO2 reactions, migration and electrode kinetics), `J3.1` (electrode kinetics alone), `F3.1` (the Hatta number), `F3.5` (reversible
 # reactions of CO2 with amines in a film).

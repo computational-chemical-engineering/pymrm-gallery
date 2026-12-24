@@ -26,7 +26,7 @@ acquisition:
     them for a verdict'
   completeness: 'all 42 symbols: 7 concentrations, bulk, 50 and 150 A/m2, two layer thicknesses'
 conditions: MODEL results of the paper, not measurements. 25 C, 101.3 kPa CO2. The product mix is not stated in
-  the caption; p. 165 names Table 3.
+  the caption; p. 165 names Table 3 for the calculations at different current densities.
 columns:
 - name: panel
   unit: '-'
