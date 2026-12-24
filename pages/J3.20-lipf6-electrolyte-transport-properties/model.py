@@ -518,6 +518,7 @@ class Config:
     criterion_star: bool = True
     x_early: float = 0.10
     fig6_fo_factor: float = 1.0
+    fit_shift: int = 0                      # independent values: temperature of the printed fit minus their own, K
     fig6_shift: float = 0.0                 # shift of the printed windows in x
     low_temps: tuple = (10, 20, 30, 40, 50)  # 0.1 M EC:DMC; the authors discard -10 C, and 0 C is left out (CHOSEN)
     forward: float = None                    # pulse (s) of the last forward run; None: that of T_I
@@ -702,7 +703,8 @@ def study_table(cfg, data):
     for lab, s, th, val, same in INDEPENDENT:
         if val is None:
             val = data["check"]["nyman_t_solvent_1M" if "solvent" in lab else "nyman_t_room_1M"]
-        tt = (th,) if th % 10 == 0 else (th - 5, th + 5)         # between set points: the mean of the two fits
+        at = th + cfg.fit_shift
+        tt = (at,) if at % 10 == 0 else (at - 5, at + 5)         # between set points: the mean of the two fits
         pr, co = (np.mean([z[ix[s, 1.0, h], 0] for h in tt]) for z in (rep, new))
         ind.append((lab, th, val, pr, co, same))
     near = [v for v in ind if 20 <= v[1] <= 25]
@@ -722,6 +724,7 @@ def study_table(cfg, data):
             "c21_shift_20_EMC": rep[ix["EMC", 1.0, 20], 0] - new[ix["EMC", 1.0, 20], 0],
             "c21_shift_20_DMC": rep[ix["DMC", 1.0, 20], 0] - new[ix["DMC", 1.0, 20], 0],
             "c22_printed_closer": sum(g > 0 for g in single.values()), "c22_margin": float(np.min(np.abs(gain))),
+            "c22_above_least": min(v[2] - v[3] for v in near), "c22_above_most": max(v[2] - v[3] for v in near),
             "c22_n": len(single), "c22_sources": len({source(v[0]) for v in near}),
             "c22_simulated": sum("simulation" in lab for lab in single), "dilute_linear": 1 - (1 - rep[nk:, 0]) / lin[nk:],
             "dilute_q": (lin[nk:], q[nk:]), "salt": k["salt"], "closure": float(np.max(np.abs(k["t_reported"] - rep[:, 0]))),
@@ -801,10 +804,13 @@ def study_fig6(cfg, data):
     closed = ((r[:, 6] - r[:, 5]) / (r[:, 4] - r[:, 5]))[warm]              # part of the gap that the measured D closes
     hot = s[s[:, 0] == 50][0]
     pick = hot[3:5] if cfg.fig6_measured else hot[1:3]
+    cool = s[s[:, 0] == 20][0]
+    pick20 = cool[3:5] if cfg.fig6_measured else cool[1:3]
     return {"c20_steeper": int(np.sum(np.all(r[:, 4:5] < r[:, 5:7], axis=1))), "c20_margin": float(np.min(np.abs(r[:, 4:5] - r[:, 5:7]))),
             "c20_measured_m10": r[r[:, 0] == -10, 4][0], "c20_model_m10": r[r[:, 0] == -10, 5][0],
             "c24_gap_least": float(closed.min()), "c24_gap_most": float(closed.max()),
             "c25_share_over_needed": float(pick[0] / pick[1]), "c25_rms": float(s[:, 5:7].max()),
+            "c25_share_20_over_needed": float(pick20[0] / pick20[1]),
             "c25_rms_free": float(s[:, 8].max()), "fig6": rows, "fig6_share": share, "fig6_ends": ends,
             "fig6_d_ratio": (float(r[warm, 8].min()), float(r[warm, 8].max()))}
 

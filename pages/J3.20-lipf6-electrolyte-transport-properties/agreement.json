@@ -362,6 +362,25 @@
       "basis": "chosen",
       "note": "the same, most"
     },
+    "c22_above_least": {
+      "kind": "value",
+      "value": 0.042049999999999976,
+      "rtol": 0.02,
+      "note": "the five values above the printed fit, least"
+    },
+    "c22_above_most": {
+      "kind": "value",
+      "value": 0.2499999999999999,
+      "rtol": 0.01,
+      "note": "the same, most"
+    },
+    "c25_share_20_over_needed": {
+      "kind": "bound",
+      "value": 9.015760850716275,
+      "min": 3.0,
+      "basis": "chosen",
+      "note": "as c25_share_over_needed, at 20 C"
+    },
     "c25_share_over_needed": {
       "kind": "bound",
       "value": 0.9951674772472221,
@@ -503,7 +522,14 @@
     ],
     "c22_printed_closer": [
       "late slope fitted from 0 to 15 % of the time",
-      "pulse length not taken out"
+      "pulse length not taken out",
+      "independent values compared with fits 10 \u00b0C warmer"
+    ],
+    "c22_above_least": [
+      "independent values compared with fits 10 \u00b0C warmer"
+    ],
+    "c22_above_most": [
+      "independent values compared with fits 10 \u00b0C warmer"
     ],
     "c10_t": [
       "closed form with D/tau^2, the length L tau",
@@ -624,6 +650,11 @@
     "c24_gap_most": [
       "measured diffusivity of Fig. 8e read 20 % too high"
     ],
+    "c25_share_20_over_needed": [
+      "finite cell of Fig. 6 with three times the Fo",
+      "measured diffusivity of Fig. 8e read 20 % too high",
+      "windows of Fig. 6 shifted by 0.05"
+    ],
     "c25_share_over_needed": [
       "measured diffusivity of Fig. 8e read 20 % too high",
       "sensitivity: Table II instead of Fig. 8e in the trace fit"
@@ -636,7 +667,7 @@
     ]
   },
   "rows": {
-    "defined": 24,
-    "recorded": 24
+    "defined": 25,
+    "recorded": 25
   }
 }
