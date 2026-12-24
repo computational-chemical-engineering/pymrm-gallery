@@ -5,7 +5,7 @@ First-order ammonia decomposition in an isothermal plug-flow reactor whose gas e
 - **Structures:** `S2` (steady plug flow, marched in space)
 - **References:** A. S. Chellappa, C. M. Fischer and W. J. Thomson, Appl. Catal. A: General 227, 231-240 (2002), doi `10.1016/s0926-860x(01)00941-3`. A. Di Carlo, L. Vecchione and Z. Del Prete, Int. J. Hydrogen Energy 39, 808-814 (2014), doi `10.1016/j.ijhydene.2013.10.110`. The plug-flow equation with a constant expansion factor is Eq. 21 of O. Levenspiel, Chemical Reaction Engineering, 3rd ed. (1999), p. 103.
 - **Data:** Table 3 of the 2002 paper as printed; its Figs. 1 to 4 and Figs. 2 to 5 of the 2014 paper, DIGITISED; independent check values. Each file has a provenance sidecar.
-- **Status:** planned in `models.yaml` (set to published at publication)
+- **Status:** published in `models.yaml`
 - **Runtime:** see `meta.yaml` `runtime_seconds`
 
 ## Finding

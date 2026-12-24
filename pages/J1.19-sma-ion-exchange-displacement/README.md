@@ -5,7 +5,7 @@ Brooks and Cramer (1992) describe protein ion exchange with the steric mass-acti
 - **Structures:** `S4` (transient), `S5` (convection-dominated), `S10` (implicit isotherm, one scalar equation per cell)
 - **Reference:** C. A. Brooks and S. M. Cramer, AIChE J. 38(12), 1969-1978 (1992), doi `10.1002/aic.690381212` (journal page = PDF page + 1968). Gadam et al. (1992), the origin of the parameters, and Jayaraman et al. (1992), the origin of the experiment, are cited by the paper, not consulted. Osberghaus et al. (2012), J. Chromatogr. A 1233, 54-65, is cited for a column model with this isotherm.
 - **Data:** Figs. 4 and 6, DIGITISED (tier 4), with the rotation of the scan removed; Fig. 4 is a simulation, Fig. 6 a measurement read second hand; check values. Each file has a provenance sidecar.
-- **Status:** planned in `models.yaml` (set to published at publication)
+- **Status:** published in `models.yaml`
 - **Runtime:** see `meta.yaml` `runtime_seconds`
 
 ## Finding

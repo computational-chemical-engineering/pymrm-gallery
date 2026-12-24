@@ -6,7 +6,7 @@ A review compares plasma reactors for CO2 splitting with a "thermal equilibrium 
 - **Reference:** R. Snoeckx and A. Bogaerts, Chem. Soc. Rev. 46, 5805-5863 (2017), doi `10.1039/c6cs00066e`
 - **Also read:** D. C. M. van den Bekerom et al., Plasma Sources Sci. Technol. 28, 055015 (2019), doi `10.1088/1361-6595/aaf519`, who made the argument for part-heated gas, with numbers at 100 mbar, for microwave plasmas; V. Vermeiren and A. Bogaerts, J. Phys. Chem. C 124, 18401-18415 (2020), doi `10.1021/acs.jpcc.0c04257`, read from the authors' manuscript; W. Wang et al., Chem. Eng. J. 330, 11-25 (2017), doi `10.1016/j.cej.2017.07.133`, and S. R. Sun et al., J. CO2 Util. 17, 220-234 (2017), both read from the authors' manuscripts; A. J. Wolf et al., Plasma Sources Sci. Technol. 29, 025005 (2020)
 - **Data:** thermodynamic coefficients (NASA TM-4513, NASA/TP-2002-211556, and the NIST-JANAF rows of page `D3.8`); Figs. 2, 22c and 24 of the review DIGITISED in part (tier 4); independent check values. Each file has a provenance sidecar.
-- **Status:** planned in `models.yaml` (set to published at publication)
+- **Status:** published in `models.yaml`
 - **Runtime:** see `meta.yaml` `runtime_seconds`
 
 ## Finding

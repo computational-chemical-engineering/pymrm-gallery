@@ -5222,7 +5222,8 @@ models:
       does to the rate constant and the catalyst mass; a second section puts the Temkin-Pyzhev law of Di Carlo,
       Vecchione and Del Prete (2014) in the same reactor.
     section: C
-    status: planned
+    status: published
+    page: pages/C2.30-ammonia-decomposition-plug-flow/
     page: pages/C2.30-ammonia-decomposition-plug-flow/
     tier: T1
     priority: P1
@@ -6526,7 +6527,8 @@ models:
       that keeps some activity, while Weekman (1969), who had already computed the value for exponential decay, fits that law to fixed-bed runs over another catalyst. The page does not
       settle what a real fixed bed collects. Eq. 17 is used with a misprint corrected.
     section: E
-    status: planned
+    status: published
+    page: pages/E2.13-weekman-nace-cracking-selectivity/
     tier: T0
     priority: P1
     structures: [S2]
@@ -8787,7 +8789,8 @@ models:
       same isotherm and no mass-transfer resistance develops the same train from a clean bed, and the measured train that
       the paper reprints is set against it.
     section: J
-    status: planned
+    status: published
+    page: pages/J1.19-sma-ion-exchange-displacement/
     tier: T1
     priority: P1
     structures: [S4, S5, S10]
@@ -9415,7 +9418,7 @@ models:
       Read in full from the page images (300 ppi). The proton diffusivity in the electrolyte, the units of the maps, the
       flow rate of Fig. 11 and the end voltage of a simulated discharge are not printed; the readings with competing values are scored. The 131 mV shift
       and the rate constant k1 are fits of the authors. Water transport, pressure, the proton balance and migration are left out.
-    related: [J3.1, J3.4, J3.6, J3.17, J3.52]
+    related: [J3.1, J3.4, J3.6, J3.17, J3.21, J3.52]
 
   - id: J3.11
     slug: weng-bell-weber-gas-diffusion-electrode
@@ -9548,7 +9551,7 @@ models:
         activation energies) for the Broussely et al. cells. Single, Latz and Horstmann (2018, ChemSusChem 11 1950,
         doi 10.1002/cssc.201800077) are cited from an arXiv copy for the mechanism question only.
     data: {tier: 2, method: table, status: complete}
-    related: [J3.5, J3.4, J3.17, B3.1, B3.2, J4.10]
+    related: [J3.5, J3.4, J3.17, B3.1, B3.2, J3.21, J4.10]
 
   - id: J3.21
     slug: tang-vanadium-crossover-capacity
@@ -9562,7 +9565,8 @@ models:
       loses vanadium at every state of charge. The page also gives the number of cycles between remixings. Water transfer,
       migration and convection are left out, and no measurement tests the levels.
     section: J
-    status: planned
+    status: published
+    page: pages/J3.21-tang-vanadium-crossover-capacity/
     tier: T1
     priority: P1
     structures: [S1]
@@ -10449,7 +10453,8 @@ models:
       reaction up to 10 g/kg give up to about 38 <!-- claim: c17_k10_hours_7 --> h. With no glucose at all the three sets
       give 0.1 <!-- claim: c16_held0_x10 -->, 0.9 <!-- claim: c16_held0_printed --> and 7 <!-- claim: c16_held0_div10 --> h.
     section: J
-    status: planned
+    status: published
+    page: pages/J4.15-kadam-cellulose-saccharification/
     tier: T1
     priority: P1
     structures: [S1, S10]
@@ -10915,7 +10920,8 @@ models:
       the hot core with the gas at equilibrium connects the two limits. The page does not decide whether a given
       reactor is in equilibrium.
     section: J
-    status: planned
+    status: published
+    page: pages/J6.10-snoeckx-bogaerts-plasma-co2-thermal-limit/
     tier: T2
     priority: P2
     structures: [S6, S10]

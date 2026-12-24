@@ -5,7 +5,7 @@ Tang, Bao and Skyllas-Kazacos (2011) put measured diffusion coefficients of the 
 - **Structures:** `S1` (balances of well-mixed tanks)
 - **Reference:** A. Tang, J. Bao and M. Skyllas-Kazacos, J. Power Sources 196, 10737-10747 (2011), doi `10.1016/j.jpowsour.2011.09.003`. Knehr et al. (2012), J. Electrochem. Soc. 159, A1446-A1459, doi `10.1149/2.017209jes`, and Neyhouse et al. (2022), J. Electrochem. Soc. 169, 090503, doi `10.1149/1945-7111/ac86aa`, were read for the quoted statements only.
 - **Data:** the paper's own simulated curves, DIGITISED from vector graphics (tier 6), no measurements; independent check values. Each file has a provenance sidecar.
-- **Status:** planned in `models.yaml` (set to published at publication)
+- **Status:** published in `models.yaml`
 - **Runtime:** see `meta.yaml` `runtime_seconds`
 
 ## Finding

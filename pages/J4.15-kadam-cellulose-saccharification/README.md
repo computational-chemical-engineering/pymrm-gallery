@@ -5,7 +5,7 @@ The page rebuilds a rate law for the enzymatic breakdown of cellulose to cellobi
 - **Structures:** `S1` (batch in time), `S10` (the adsorbed enzyme as an implicit algebraic balance)
 - **Reference:** K. L. Kadam, E. C. Rydholm and J. D. McMillan, Biotechnol. Prog. 20(3), 698-705 (2004), doi `10.1021/bp034316x` (journal page = PDF page + 697). Related work: F. Scott et al., Bioresour. Technol. 177, 255-265 (2015), doi `10.1016/j.biortech.2014.11.062` (pp. 256, 259, 260 and 263 read); G. Sin, A. S. Meyer and K. V. Gernaey, Comput. Chem. Eng. 34, 1385-1392 (2010), doi `10.1016/j.compchemeng.2010.02.012` (not read; its result as Scott et al., p. 256, report it).
 - **Data:** drawn curves and measured points of Figs. 4 to 7 and 9, and Fig. 8, DIGITISED (tier 4); independent check values. Each file has a provenance sidecar.
-- **Status:** planned in `models.yaml` (set to published at publication)
+- **Status:** published in `models.yaml`
 - **Runtime:** see `meta.yaml` `runtime_seconds`
 
 ## Finding

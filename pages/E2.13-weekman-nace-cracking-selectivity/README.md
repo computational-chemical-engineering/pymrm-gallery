@@ -5,7 +5,7 @@ Weekman and Nace (1970) describe catalytic cracking of gas oil to gasoline, and 
 - **Structures:** `S2` (steady plug flow)
 - **Reference:** V. W. Weekman, Jr. and D. M. Nace, AIChE J. 16(3), 397-404 (1970), doi `10.1002/aic.690160316` (journal page = PDF page + 396). Also read: V. W. Weekman, Jr., Ind. Eng. Chem. Process Des. Dev. 8(3), 385-391 (1969), doi `10.1021/i260031a015`, with its correction (9(4), 640, 1970). Weekman (1968), on conversion in fixed beds, was not read for this page.
 - **Data:** Figs. 2 to 5 (moving-bed points) and 7 and 10 (model curves), DIGITISED (tier 4); independent check values. Each file has a provenance sidecar.
-- **Status:** planned in `models.yaml` (set to published at publication)
+- **Status:** published in `models.yaml`
 - **Runtime:** see `meta.yaml` `runtime_seconds`
 
 ## Finding

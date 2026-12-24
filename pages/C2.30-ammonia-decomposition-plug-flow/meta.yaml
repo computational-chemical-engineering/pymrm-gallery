@@ -4,7 +4,7 @@ id: C2.30
 slug: ammonia-decomposition-plug-flow
 title: "Ammonia cracking in a plug-flow reactor: what the gas expansion does to a fitted rate constant"
 section: C
-status: planned
+status: published
 tier: T1
 priority: P1
 structures: [S2]

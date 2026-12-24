@@ -643,3 +643,30 @@ rows and lists any that pymrm already cites as `(gl N)` while they are still ope
 | 616 | 2026-12-24 | `J8.1` | A paper contradicts itself in two places: look for one set of inputs that reconciles both before calling one of them wrong, and state it as one possible reading. |
 | 617 | 2026-12-24 | `J8.1` | A rival explanation that contradicts a number drawn in the paper's own figure is weaker than the others: say so. |
 | 618 | 2026-12-24 | `J8.1` | "The paper prints no X": the same run may be named in a table elsewhere; search by the conditions, not by the figure. |
+| 619 | 2026-12-24 | `C2.30` | Fitting a missing pressure with a constant from the other equation returns the ratio of the two equations at any true pressure: test an estimate on synthetic data with known truth before it is printed. |
+| 620 | 2026-12-24 | `C2.30` | Advice on a pressure or a temperature is tried where it is likely to be used (5 and 10 bar), with the reverse reaction switched on: a scaling rule returned a finite reactor for a conversion above equilibrium. |
+| 621 | 2026-12-24 | `C2.30` | A robustness line that quotes the factor of another objective must quote its score too (rms of ln k 0.177 against 0.214). |
+| 622 | 2026-12-24 | `C2.30` | Before the condition of a point is inferred, run every printed condition: the unfavourable match was left out twice. |
+| 623 | 2026-12-24 | `C2.30` | Fit a rival rate order before saying that data tell two reactor equations apart. |
+| 624 | 2026-12-24 | `E2.13` | Test "only" at a second condition: the two decay laws differ "only in the long run" at 50 % conversion, not at 85 %. |
+| 625 | 2026-12-24 | `E2.13` | Exchanging the late part of a law puts a jump into it: say how much of the effect comes from the jump. |
+| 626 | 2026-12-24 | `E2.13` | "above any they measured" is a statement about all their papers; "above any run plotted in this paper" can be checked. |
+| 627 | 2026-12-24 | `E2.13` | check_claims.py does not see a tag when a unit stands between the number and the tag. |
+| 628 | 2026-12-24 | `E2.13` | When a paper refers to an earlier one "in more detail" for the very quantity the page computes, get that paper before the build: here it had half of the message. |
+| 629 | 2026-12-24 | `J1.19` | A corner scan run for one quantity must cover the headline built from it (salts move 1 mM, the excess from 97 to 114 %). |
+| 630 | 2026-12-24 | `J1.19` | Every unprinted input a page runs on must be a row of one of its own data files (V_0 1.208 used, 1.217 published). |
+| 631 | 2026-12-24 | `J1.19` | "Displaced proteins travel in more salt" was a law in the text and a case in the paper: name the condition. |
+| 632 | 2026-12-24 | `J1.19` | A test of advice needs both sides (too weakly and too strongly bound). |
+| 633 | 2026-12-24 | `J3.21` | A test on the sign of a quotient fails when the denominator changes sign too: test the numerator, and put a case without a solution among the check values (80.6 against 83.6 %). |
+| 634 | 2026-12-24 | `J3.21` | Score every half of the opening on the same random draws: "no level" held in 97 %, "first when remixed" in 47 %. |
+| 635 | 2026-12-24 | `J3.21` | A ranking at one chosen limit needs the value of the limit at which it flips. |
+| 636 | 2026-12-24 | `J3.21` | A rule for equal tanks that is generalised to unequal ones has a mirror image: exchange the two sides and see whether the formula exchanges too. |
+| 637 | 2026-12-24 | `J4.15` | A range over refits needs its selection rule in the sentence (10 to 21 h became 38 h with the next constant). |
+| 638 | 2026-12-24 | `J4.15` | A proposed experiment must be run on the refitted sets too (0.16 to 0.17 g/kg for three sets). |
+| 639 | 2026-12-24 | `J4.15` | A score over "the measured points" must name the points left out (55 C, 10 g/kg off). |
+| 640 | 2026-12-24 | `J4.15` | Two hours compared must each stand beside their own reference run. |
+| 641 | 2026-12-24 | `J4.15` | g/(mg h) equals kg/(g h): recompute a "unit conflict" before calling it one. |
+| 642 | 2026-12-24 | `J6.10` | Test "does not by itself show" and "needs something beyond" over the whole axis of the plot and against every number the page itself quotes (false above 70 % conversion, and contradicted by a 59 % that the page left unexplained). |
+| 643 | 2026-12-24 | `J6.10` | A source's number that contradicts the page's main number is solved before publication: switching one species off (O atoms) reproduced it to the printed digits. |
+| 644 | 2026-12-24 | `J6.10` | Quote the evidence on both sides: the page read a later paper by the same author that points the other way and took only the sentence that suited it. |
+| 645 | 2026-12-24 | `J6.10` | The tolerance of Newton is no round-off companion when convergence is quadratic (the change was exactly 0). |
