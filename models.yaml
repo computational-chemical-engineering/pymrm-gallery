@@ -9266,7 +9266,8 @@ models:
     description: >
       The oven test of an 18650 LiCoO2/graphite cell, rebuilt from the paper: radial conduction, three exothermic
       reactions of immobile reactants, and convection plus radiation at the surface. The page removes the
-      reactions one at a time, compares the cell with a uniform cell of the same contents, sets that difference beside
+      reactions one at a time, changes the cathode rate and the heat transfer by 10 %, compares the cell with a uniform
+      cell of the same contents, sets that difference beside
       the up to 3 K that the paper reports between its two models, and measures what the cathode constants printed by
       Kim et al. (2007) change.
     section: J

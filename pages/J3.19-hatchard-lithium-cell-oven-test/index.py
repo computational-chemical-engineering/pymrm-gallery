@@ -31,12 +31,12 @@
 # that a small cylindrical cell runs away from an oven temperature of about 150 °C, set off by the accelerating reaction
 # of its cathode (the positive electrode) with the electrolyte; this page recomputes that limit and measures what moves
 # it. **The limit is set mainly by the cathode reaction and by the heat loss at the surface: without the cathode
-# reaction the model cell never runs away in the ovens tried, and 10 % in the cathode rate or in the heat transfer
-# coefficient moves the limit by 1.3 to 1.5 K.** Of the two other reactions, that of the lithium stored in the graphite
-# counts (removing it raises the limit by 2.4 to 4.9 K, 10 % of its heat moves it by less than 0.5 K); the decomposition
-# of the film on the graphite hardly does (removing it moves the limit by less than 0.05 K: the printed amount is small
-# and its heat comes early). The limit belongs to this model, which leaves out later reactions and venting, and is no
-# safe temperature for a real cell.
+# reaction the model cell never runs away in ovens of 120 to 300 °C, and 10 % in the cathode rate or in the heat
+# transfer coefficient moves the limit by 1.3 to 1.5 K.** Of the two other reactions, that of the lithium stored in the
+# graphite counts (removing it raises the limit by 2.4 to 4.9 K, 10 % of its heat moves it by less than 0.5 K); the
+# decomposition of the film on the graphite hardly does (removing it moves the limit by less than 0.05 K: the printed
+# amount is small and its heat comes early). The limit belongs to this model, which leaves out later reactions and
+# venting, and is no safe temperature for a real cell.
 #
 # The ovens tried run from 120 to 300 °C, in steps of 20 K. Without the cathode reaction the cell gets at most 11 K hotter than the oven in each of them.
 #
@@ -204,7 +204,7 @@ print(f"oven at 150 degC: h = {CELL.h(150 + M.K0):.3f} W/(m2 K), Bi = h (V/A)/k 
 #
 # **All drawn points used here are the paper's own computed curves, not measurements** (tier 4 readings, digitised from the page scans; the sidecars
 # give the errors). They show which reading of the equations redraws the paper. Of the measured cells of Fig. 2 (bottom) only the outcomes (R7)
-# and our reading of the 150 °C curve (R2) are used: runaway in the 155 °C oven, none in the 150 °C oven up to the end of its record at about 100 min. Their curves are not compared: the safety vent opened and cooled the cells (p. A758), which the model
+# and our reading of the 150 °C curve (R2) are used: runaway in the 155 °C oven, none in the 150 °C oven up to the end of its record at about 100 min. Their curves are not scored: the safety vent opened and cooled the cells (p. A758), which the model
 # leaves out. Fig. 1 (a steel cylinder) is not used. The check values come from an independent script.
 
 # %%
@@ -354,7 +354,7 @@ _j12, _j02, _jp = JT[M.of_radius(1.2)], JT[M.Cell(eps=0.2)], JT[CELL]
 say(f"**Which definition?** Judged by the critical oven temperature of the uniform cell, the number of the {sum(len(o) for o in _cells.values())} outcomes (high-area carbon apart) that a definition gets wrong is "
     f"{JW[0]} for the steepest rise, {JW[1]} for an overshoot of 20 K, {JW[2]} for 30 K and {JW[3]} for 50 K. By the steepest rise three cells that the paper calls runaway (1.2 cm at 145 °C, emissivity 0.20 "
     f"at 140 °C, the printed cell at 150 °C) are still just below the limit, at {_j12[0]:.2f}, {_j02[0]:.2f} and {_jp[0]:.2f} °C. The page uses the steepest rise for its main numbers all the same: it needs no "
-    "chosen overshoot, and every difference on the page is taken under one definition, with the other three beside it.")
+    "chosen overshoot, and every difference on the page is taken under one definition, with the other three beside it in R4 where they exist.")
 TIMES["outcomes"] = time.time() - _t
 
 # %% [markdown]
@@ -429,6 +429,9 @@ LI155 = li_peaks(CELL)
 SEI_X = {f: M.critical(replace(CELL, H1=f * CELL.H1)) - TU[0] for f in (2, 3, 5)}
 A5 = _v["A3 divided by 5"]
 SEI_A5 = M.four(replace(A5, H1=0.0), 174.0) - M.four(A5, 174.0)
+HIGH_LOW = [M.critical(HIGH, d_, 105.0) for d_ in (20, 30)]
+HIGH_NEAR = [M.critical(HIGH, "steepest", n_) for n_ in (120.0, 130.0)]
+HIGH_EST = 100 * (1 - M.KB * (HIGH_NEAR[1] + M.K0)**2 / HIGH.E3 * np.log1p(HIGH.biot(HIGH_NEAR[1]) / 2) / M.shift(HIGH, "steepest", 138.0))
 _g = DT["heat transfer -10 %"], DT["heat transfer +10 %"]
 _hh = np.abs(np.concatenate(_g))
 _li, _kim = DT["intercalated lithium removed"], DT["cathode constants of Kim et al."]
@@ -480,10 +483,10 @@ say("The rows above the dashed line remove a reaction or replace an input, the r
     f"**SEI.** Its heat moves the critical temperature by at most {up(B['c13_sei_max'], 3)} K over the four definitions, and by at most {up(B['c13_a5'], 3)} K with the paper's less reactive "
     f"cathode ($A_3/5$). It is small and it comes early. Early: in a 150 °C oven 99 % of it is spent after {B['sei_spent']:.1f} min, while the cell is still colder than the oven, and the peak comes at {B['peak_time_150']:.1f} min. "
     f"So this heat only warms the cell sooner, and most of that lead is gone when the cathode reaction accelerates. Small: with 2, 3 and 5 times the SEI heat the critical temperature changes by {SEI_X[2]:.2f}, {SEI_X[3]:.2f} and {SEI_X[5]:.2f} K, and with the "
-    f"paper's high-area carbon (heat per gram × 5 and $x_f$ × 0.25/0.15, so 8.3 times the heat, released as early) it is {B['c13_high']:.1f} K lower. When the printed heat comes late instead "
+    f"paper's high-area carbon (heat per gram × 5 and $x_f$ × 0.25/0.15, so 8.3 times the heat, released as early) it is {B['c13_high']:.1f} K lower by the steepest rise (`nan` in the table: by 20 and 30 K the early film heat already lifts the cell that far, in ovens of {HIGH_LOW[0]:.1f} and {HIGH_LOW[1]:.1f} °C, far below the jump of the peak). When the printed heat comes late instead "
     f"(the SEI reaction 3 to 10000 times slower) the critical temperature is lowered by at most {B['c13_late']:.2f} K (steepest rise; at a factor of {LATE_AT}). "
     "So amount and timing both count, and the result holds for this amount of SEI released this early, not for the SEI in general. The paper calls its heat \"a small temperature boost\", \"enough to accelerate the reaction of the "
-    "intercalated lithium\" (p. A759); the page adds that the critical oven temperature hardly notices.\n\n"
+    "intercalated lithium\" (p. A759); the page adds that the critical oven temperature hardly notices. Kim et al. write of their own run that this heat \"was mostly used to heat the cell\" (p. 483).\n\n"
     f"**Intercalated lithium.** Without it the critical temperature is {B['c14_li_min']:.1f} to {B['c14_li_max']:.1f} K higher, depending on the definition; 10 % of its heat moves it by at most {B['li10_max']:.2f} K. "
     "The authors name this reaction as a cause beside the cathode: it \"provides enough heat to overshoot the oven temperature and start the reactions at the cathode\", and the two \"reacting at the same "
     "time are responsible for the extreme temperatures reached in thermal runaway\" (p. A759). "
@@ -590,7 +593,7 @@ fig.tight_layout()
 plt.show()
 print("oven, uniform cell later by (min), resolved surface peak higher by (K):", {k: (round(v[0], 2), round(v[1], 2)) for k, v in TIME_GAIN.items()})
 say("Kim et al. find that three-dimensional and lumped results \"generally matched\", with runaway several minutes earlier in the three-dimensional run of the 18650 cell and a few minutes later in that of "
-    "a 50 mm cell (p. 486). Their lumped model gives no runaway at 150 °C and runaway at 155 °C (p. 483). "
+    "a 50 mm cell (p. 486), both in a 155 °C oven. For the 18650 cell they give the same reason as above: with a profile the surface rejects less heat and the core reacts faster. Their lumped model gives no runaway at 150 °C and runaway at 155 °C (p. 483). "
     f"Our two cells differ by only {TIME_GAIN[155][0]:.2f} min at 155 °C and {TIME_GAIN[150][0]:.2f} min at 150 °C. Their cell has other contents and three dimensions; the cause is not established. "
     "They ascribe the small differences between their lumped curve and Hatchard's at 155 °C to \"the lumped versus one-dimensional treatment\" (p. 483). "
     f"In our cell the profile moves that peak by {TIME_GAIN[155][0]:.2f} min, and their cathode constants by {B['kim_delay_155']:.1f} min.")
@@ -1004,10 +1007,10 @@ say("## Reuse\n\n"
     f"Take $\\Lambda$ from two runs of the uniform cell (`h_sensitivity`). For the printed cell the error reaches 1 K at Bi = {B['k1_biot']:.2f}. The estimate was {100 * (B['reuse_low'] - 1):+.1f} % off for a cell of "
     f"emissivity 0.05 (Bi = {_r1[0]:.3f}) and {100 * (B['reuse_high'] - 1):+.0f} % for a less reactive cathode with a low conductivity (Bi = {_r2[0]:.2f}, {_r2[1]:.2f} K). It stops with an error above Bi = {M.BI_MAX}.\n"
     f"- **Without any run:** $k_BT_W^2/E$ of the cathode reaction in place of $\\Lambda$ gives {_kbt_shift:.3f} K for the printed cell against {S09[0]:.3f} K computed. Over the {LR[2]} cells of R6 and of the check above "
-    f"it is {100 * (1 - LR[1]):.0f} to {100 * (1 - LR[0]):.0f} % too low at small Bi.\n"
+    f"it is {100 * (1 - LR[1]):.0f} to {100 * (1 - LR[0]):.0f} % too low at small Bi, and {HIGH_EST:.0f} % too low for the high-area carbon: use the two runs there.\n"
     f"- **Another cell or chemistry:** change `Cell`, for example `Cell(eps=0.2)`. The electrode masses `mc` and `mp` are grams per cell and do not follow the size: scale them with the volume, or use `of_radius` for the radii of "
     f"Table II (it raises an error for another radius). With the masses of the 0.9 cm cell a cell of 1.05 cm gets a limit of {B['s4_unscaled']:.1f} °C instead of {B['s4_scaled']:.1f} °C, an error on the unsafe side. "
-    "A prismatic cell needs `W`, `L`, half its thickness as `R`, and its own density and masses (see `THIN` and `THICK` in `model.py`). `critical(cell, d, near)` looks for the steepest rise from the guess `near`. A much larger cell needs a longer "
+    f"A prismatic cell needs `W`, `L`, half its thickness as `R`, and its own density and masses (see `THIN` and `THICK` in `model.py`). Put in your own `hc` and `eps` too: the printed ones are for a labelled 18650 cell in still oven air (p. A760, Table I), and 10 % in $h$ moves the limit of the printed cell by {B['c17_h_min']:.1f} to {B['c17_h_max']:.1f} K. `critical(cell, d, near)` looks for the steepest rise near the guess `near`; start above the limit you expect. A cell with much film heat has a second, lower steep point: the high-area carbon gives {HIGH_NEAR[0]:.1f} °C from `near=120` and {HIGH_NEAR[1]:.1f} °C from `near=130`. A much larger cell needs a longer "
     "horizon `t_end`; a run that is still heating at the end stops with an error.\n"
     "- **Compare with one definition.** The four definitions differ by more than most effects on this page.\n"
     "- **Do not use these numbers for the safety of a real cell.** The model stops at the first cathode reaction.\n"

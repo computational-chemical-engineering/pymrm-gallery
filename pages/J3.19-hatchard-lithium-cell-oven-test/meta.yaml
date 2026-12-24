@@ -56,7 +56,8 @@ adds: >
 agreement: >
   With the printed constants the resolved cell meets the heights of eight computed curves of the paper (Figs. 2 to 4) with the oven at most 0.4 <!-- claim: c2_height_max --> K
   warmer. The maxima of Figs. 6 to 10 need up to 0.8 <!-- claim: c2_figs6to10_max --> K (reading error 0.4 <!-- claim: c2_figs6to10_err --> K), and four of the five curves of Fig. 5
-  need 1.4 <!-- claim: c3_mean --> K on average, as if their oven were warmer than its label. No comparison with measured curves is made.
+  need 1.4 <!-- claim: c3_mean --> K on average, as if their oven were warmer than its label. The measured curves are not scored; in the 150 degC oven
+  the measured cell peaked at about 166 degC, the paper's model cell at 195 degC.
 
 caveats: >
   A model of an oven test, not of cell safety: it leaves out the later cathode reactions and the electrolyte decomposition. The paper
