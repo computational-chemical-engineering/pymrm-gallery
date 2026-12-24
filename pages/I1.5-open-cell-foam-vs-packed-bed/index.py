@@ -153,7 +153,8 @@ def say(text, **v):
 #
 # - Conversion 99 % and $Sc = 0.75$ (CO in air; the paper prints no $Sc$). The foam Reynolds numbers are 10, 20, 30, 50 and 76, which spans the
 #   points plotted in Fig. 9.
-# - Plug flow for Table 2, FB and BSL, because their reduction model is not stated on the pages read. The sensitivity is given below.
+# - Plug flow for FB and BSL, because their reduction model is not stated on the pages read. The paper itself uses Table 2 in plug flow (Eqs. 17
+#   and 19). The sensitivity is given below.
 # - Air: Sutherland's viscosity, ideal-gas density at 1 atm, $D_{CO} = 2.00\times10^{-5}(T/298.15)^{1.75}$ m²/s. The volume ratios do not use these laws;
 #   they are used for Figs. 8 to 10 only.
 #
@@ -222,13 +223,13 @@ say("**Giani, Groppi and Tronconi (2005) conclude that a metal foam carries a fa
     "the same gas, flow, pressure drop, conversion and surface area per volume. With three standard mass-transfer correlations (two used in "
     "plug flow, one with the axial dispersion it was derived with) the bed needs <<a:.1f>> to <<b:.1f>> times the foam's volume and about "
     "three times its frontal area. The correlation in the paper's Table 2 gives <<e:.1f>> to <<f:.1f>> times the volume of these three, but "
-    "it lies below the measured points, so it probably overstates the foam's advantage. The ranges hold for the void fractions of the paper's"
+    "it lies below the points for beds of spheres collected by Wakao and Funazkri (1978), so it probably overstates the foam's advantage. The ranges hold for the void fractions of the paper's"
     " foams A to E and its Figure 14, a bed void fraction of 0.40, and foam Reynolds numbers (on the strut diameter) of 20 to 76, where the "
     "paper's pooled data cover both mass transfer and pressure drop.**",
     a=B["foams_V_min"], b=B["foams_V_max"], e=B["foams_ratio_min"], f=B["foams_ratio_max"])
 say("The conversion is 99 %; the frontal area is <<c:.1f>> to <<d:.1f>> times the foam's. Equal area per volume is the page's choice: at void"
     " fraction 0.95 it means spheres of <<eq:.0f>> strut diameters. With spheres of <<p:.1f>> to <<q:.1f>> strut diameters the two plug-flow "
-    "beds have the foam's volume, with <<u:.1f>> to <<w:.1f>> times its front.",
+    "beds have the foam's volume (void fraction 0.95, foam Re 20 to 76), with <<u:.1f>> to <<w:.1f>> times its front; with smaller spheres they are smaller than the foam.",
     c=B["foams_front_min"], d=B["foams_front_max"], eq=B["dp_equal_sv"], p=B["equal_dp_min"], q=B["equal_dp_max"], u=B["equal_front_min"],
     w=B["equal_front_max"])
 say("At foam Re 10 the foam's friction factor is extrapolated (Fig. 13 starts at a Re of about 20). At the void fraction 0.95 of Fig. 14 the bed "
@@ -294,7 +295,7 @@ for t in ("T2", "FB", "BSL", "WF_disp"):
 ax.axhline(1, color="0.4", lw=1)
 ax.text(11, 1.12, "equal volume", color="0.35", fontsize=9)
 ax.set(xscale="log", xlabel="foam Reynolds number (strut diameter)", ylabel="bed volume / foam volume", ylim=(0, 11.5),
-       title="Bed that replaces a foam at the same pressure drop, 99 % conversion")
+       title="Bed that replaces a foam: same pressure drop and area per volume, 99 % conversion")
 ax.set_xticks([10, 20, 30, 50, 76], ["10", "20", "30", "50", "76"])
 ax.minorticks_off()
 ax.legend(fontsize=9)

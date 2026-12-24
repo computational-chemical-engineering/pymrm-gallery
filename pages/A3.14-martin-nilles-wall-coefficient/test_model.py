@@ -34,3 +34,20 @@ def test_check_value_and_stored_claim():
     cv = load_data("check_values.csv", page=PAGE).set_index("name")
     assert abs(star / float(cv.loc["BID_star_9b", "value"]) - 1) < 1e-9
     assert abs(star / load_claims(PAGE)["c5_star"] - 1) < 1e-9
+
+
+def test_wall_temperature_error_two_routes():
+    """A wall temperature read once with one sensor's noise: closed form against the covariance matrix."""
+    points = M.panels(load_data("martin-nilles-1993-abb9-10-points.csv", page=PAGE, dtype={"panel": str}))
+    x = points["9b"][0]
+    cov = M.one_root(lambda BD: M.tw_ratio_cov(x, BD, 1.0) - 1, 0.1, 400.0)
+    assert abs(cov / M.tw_star(x, 1.0) - 1) < 1e-6
+    assert abs(M.tw_star(x, 0.0) / (2 / M.rms_h(x)) - 1) < 1e-12
+
+
+def test_alpha_w_error_without_solution():
+    """At constant flux a conductivity too low by more than the wall share allows has no solution."""
+    import pytest
+    with pytest.raises(ValueError):
+        M.alpha_w_error(40.0, -0.15)
+    assert M.alpha_w_error(32.9, -0.09) > 0

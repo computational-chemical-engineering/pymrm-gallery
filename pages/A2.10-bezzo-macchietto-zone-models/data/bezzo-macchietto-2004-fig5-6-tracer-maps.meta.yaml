@@ -1,0 +1,36 @@
+dataset_id: bezzo-macchietto-2004-fig5-6-tracer-maps
+title: "Figs. 5 and 6 of Bezzo and Macchietto (2004): mass fraction of species B at 200 s in two sections of the tank, CFD and Cases 1 to 3"
+status: complete
+provenance_tier: {tier: 4, note: "DIGITISED colour maps of model results, not measurements."}
+source:
+  authors: ["Bezzo, F.", "Macchietto, S."]
+  year: 2004
+  title: "A general methodology for hybrid multizonal/CFD models. Part II. Automatic zoning"
+  container: "Computers and Chemical Engineering 28, 513-525"
+  doi: 10.1016/j.compchemeng.2003.08.010
+  access: "Publisher PDF held outside the repository, lawful access. No PDF and no page image is stored in this repository."
+  licence: "all rights reserved (facts extracted; no figure or page image is reproduced)"
+acquisition:
+  method: digitised
+  figure: "Fig. 5 (p. 520) and Fig. 6 (p. 521), four panels each"
+  tool: "poppler pdfimages and the planner's script digitise_bezzo.py (numpy, Pillow), kept in the build notes, not in the repository"
+  procedure: >
+    Embedded 200 ppi JPEG images. Each pixel goes to the nearest of the 30 colours of the panel's own colour bar (median
+    of the band); a cell of 0.2 m takes the median of its pixels (about 6 x 6) and the midpoint of the band.
+  resolution: "30 bands of width 1/30; 50 x 50 cells per panel"
+  operator: "digitised by one reader, the planner (Claude Opus 5.6, assisted); a plan-check agent read the images again by hue only: rms between the two readings 0.008 to 0.014 per panel, same scores"
+  date: '2026-12-24'
+  estimated_error: "1/60 for a pixel in the right band; mean RGB distance to the chosen colour 5 to 7 of 255 (JPEG noise)"
+conditions: >
+  t = 200 s. Fig. 5 cuts the inlet (x-coordinate 9), Fig. 6 the outlet (x-coordinate 2); the coordinates are grid indices.
+  The zone panels have a dark rim one cell wide at the walls that the CFD panels do not have, so scores are given with 0 to 3
+  border cells dropped and the page uses 2. The CFD and case panels are compared in the same frame.
+columns:
+  - {name: figure, unit: "-", description: "fig5 or fig6"}
+  - {name: panel, unit: "-", description: "CFD, Case 1, Case 2 or Case 3"}
+  - {name: row_from_bottom, unit: "-", description: "1 to 50, height in cells of 0.2 m"}
+  - {name: column_from_left, unit: "-", description: "1 to 50, cells of 0.2 m as drawn"}
+  - {name: x_B, unit: "-", description: "mass fraction of B, midpoint of the colour band"}
+redistribution_basis: >
+  Numerical values are facts, not protected by copyright (Feist, 1991); extraction for scientific research is
+  covered by Art. 15n Auteurswet (DSM Art. 3). No figure, table image or page image is reproduced.

@@ -61,7 +61,7 @@ agreement: >
   void fraction 0.40, foam Re 20 to 76). The values are printed on the page and checked by CI.
 
 caveats: >
-  Plug flow for the paper's Table 2 and for two of the standard correlations is CHOSEN, because their reduction model is not stated on the pages
-  read. The measured points include the dispersion correction of Wakao and Funazkri, and their extraction on page A3.4 is provisional.
+  Plug flow for two of the standard correlations is CHOSEN, because their reduction model is not stated on the pages read; the paper itself
+  uses its Table 2 line in plug flow. The measured points include the dispersion correction of Wakao and Funazkri, and their extraction on page A3.4 is provisional.
   The ranges hold for foams A to E and the void fraction 0.95, spheres at 0.40, and foam Re 20 to 76; at foam Re 10 the friction factor is extrapolated.
   That Table 2's lines belong to a Reynolds number on the area per volume is likely, not established.

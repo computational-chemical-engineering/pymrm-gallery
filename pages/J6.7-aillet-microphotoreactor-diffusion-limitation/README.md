@@ -26,6 +26,8 @@ If the product does not absorb and the velocity is even, nothing is lost in this
 
 - 2026-12-23: listed the coupled march over depth and length for any product absorption among what the page adds. The paper solves that model too, with finite elements (p. 1289); only the way of solving it is different here.
 - 2026-12-23: the reuse advice said that `model.channel_report` "returns the loss and its parts" without its condition: they hold at the light dose that would give `95 %` (or the chosen `X`) if the depth were mixed, not at the reader's own residence time.
+- 2026-12-24: said for any lighting that a laminar profile with only the reactant absorbing takes up less light than a mixed channel. That holds with both walls lit; with one wall lit, high absorbance and slow diffusion it can take up slightly more.
+- 2026-12-24: said that at the `95 %` dose a diffusion time shorter than the residence time follows from the paper's first rule. For a transparent product above absorbance `14` it can be up to 5 % longer.
 
 ## Files
 

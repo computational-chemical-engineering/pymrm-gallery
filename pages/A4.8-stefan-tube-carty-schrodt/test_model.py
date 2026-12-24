@@ -40,3 +40,25 @@ def test_finite_volume_fluxes_match_exact_on_coarse_grid():
     nf = tube.flux(tube.solve())
     assert tube.flux_nonuniformity(tube.solve()) < 1e-10
     assert np.max(np.abs(nf[0] / n - 1.0)) < 5e-4
+
+
+def test_friction_free_and_binary_routes_refuse_a_nonzero_top():
+    """The closed forms of the friction-free and binary profiles assume zero vapour fractions at the top."""
+    import pytest
+    p = dict(PAR, yd=np.array([0.05, 0.20]))
+    for call in (lambda: cf.nofric_fluxes(p), lambda: cf.nofric_profile(0.5, p), lambda: cf.binary_profile(0.5, p),
+                 lambda: cf.route_set(p)):
+        with pytest.raises(ValueError, match="zero vapour fractions at the top"):
+            call()
+
+
+def test_wilke_route_at_the_mean_composition():
+    """Wilke diffusivities at the mean of the two end compositions, from an independent evaluation of Eq 6.1.14."""
+    rs = cf.route_set(PAR)
+    d = PAR["D"]
+    x = 0.5 * (np.array([PAR["y0"][0], PAR["y0"][1], 1.0 - PAR["y0"].sum()]) + np.array([0.0, 0.0, 1.0]))
+    dw = [(1 - x[i]) / (x[1 - i] / d[i, 1 - i] + x[2] / d[i, 2]) for i in range(2)]
+    assert np.allclose(rs["wilke"]["deff"], dw, rtol=1e-12)
+    n1, n2 = rs["wilke"]["N"]
+    assert abs(n1 / 1.4277e-3 - 1.0) < 1e-4 and abs(n2 / 2.5942e-3 - 1.0) < 1e-4
+    assert rs["wilke_interface"]["N"][0] < n1

@@ -1,0 +1,40 @@
+dataset_id: wismann-2019-fig3d-measured
+title: "Fig. 3D: measured catalyst exit temperature against methane conversion"
+status: complete
+source:
+  authors:
+  - Wismann, S. T.
+  - Engbæk, J. S.
+  - Vendelbo, S. B.
+  - Bendixen, F. B.
+  - Eriksen, W. L.
+  - Aasberg-Petersen, K.
+  - Frandsen, C.
+  - Chorkendorff, I.
+  - Mortensen, P. M.
+  year: 2019
+  title: 'Electrified methane reforming: A compact approach to greener industrial hydrogen production'
+  container: Science 364(6442), 756-759
+  doi: 10.1126/science.aaw8775
+  access: institutional subscription, TU Eindhoven (lawful access)
+  licence: all rights reserved (facts extracted; no figure or page image is reproduced)
+provenance_tier: {tier: 4, note: digitised from vector graphics}
+acquisition:
+  method: digitised
+  figure: Fig. 3D, journal page 757 (PDF page 2)
+  tool: poppler pdftocairo -svg and path parsing (numpy)
+  procedure: The figure is vector graphics in the publisher PDF. Marker centre = centre of the circle; half bars = half the distance between the caps. Axes calibrated on the drawn tick marks and their printed labels. Read
+    without any model of this page. The markers were compared by eye with the page image at 300 ppi.
+  operator: Claude Opus 5.6 (assisted; planning agent), scripts i111_vector_paths.py and i111_vector_read.py (kept in the working notes, not in the repository)
+  date: '2026-12-23'
+  estimated_error: '+-0.05 points, +-0.3 C (drawing); the bars are the paper''s; Science does not print their meaning, the first author''s thesis, p. 69, calls the vertical bars of the same measurements the standard deviation of the thermocouple'
+conditions: "MEASURED (tier 4). 1700, 1020 and 340 Nml/min; feed CH4/H2O/H2 30/60/10; 50 mbar above ambient."
+columns:
+- {name: flow_Nml_min, unit: 'Nml/min', description: 'feed flow'}
+- {name: X_percent, unit: '%', description: 'methane conversion'}
+- {name: T_exit_C, unit: 'C', description: 'catalyst exit temperature'}
+- {name: half_bar_X, unit: '%', description: 'half length of the horizontal error bar'}
+- {name: half_bar_T, unit: 'C', description: 'half length of the vertical error bar'}
+redistribution_basis: >
+  Numerical values are facts, not protected by copyright (Feist, 1991); extraction for scientific research is
+  covered by Art. 15n Auteurswet (DSM Art. 3). No figure, table image or page image is reproduced.

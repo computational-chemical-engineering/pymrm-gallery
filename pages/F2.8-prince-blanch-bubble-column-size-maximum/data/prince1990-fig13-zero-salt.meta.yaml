@@ -1,0 +1,25 @@
+dataset_id: prince1990-fig13-zero-salt
+title: "Fig. 13 of Prince and Blanch (1990): mean bubble volume without salt at 5.2 cm/s"
+status: partial
+source:
+  authors: ["Prince, M. J.", "Blanch, H. W."]
+  year: 1990
+  title: "Bubble coalescence and break-up in air-sparged bubble columns"
+  container: "AIChE Journal 36(10), 1485-1499"
+  doi: 10.1002/aic.690361004
+  access: "Publisher PDF held outside the repository, lawful access. No PDF and no page image is stored in this repository."
+  licence: "all rights reserved (facts extracted; no figure or page image is reproduced)"
+acquisition:
+  method: digitised
+  figure: "Fig. 13, journal page 1495 (PDF page 11), the marker on the volume axis (zero salt)"
+  tool: "poppler pdftoppm 600 ppi + digitise_fig13.py (numpy, pillow)"
+  procedure: "Straight line through the six labelled ticks of the volume axis; centre of the marker from its rows left of the axis line."
+  resolution: "1 px = 0.00004 cm3 at 600 ppi"
+  operator: "Claude Opus 5.6 (assisted), build agent; the script digitise_fig13.py is kept outside the repository"
+  date: 2026-12-24
+  estimated_error: "+-0.0003 cm3 (the ticks scatter by 0.0001 about the line; the plan check read 0.0469 on its own)"
+  completeness: "one of the markers; those with salt are not used on this page"
+conditions: "MEASUREMENT, superficial gas velocity 5.2 cm/s (p. 1494), no salt; the port is not stated."
+columns:
+  - {name: salt_mol_L, unit: mol/L, description: "salt concentration"}
+  - {name: V_cm3, unit: cm3, description: "average bubble volume"}

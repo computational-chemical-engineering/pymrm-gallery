@@ -1,0 +1,31 @@
+dataset_id: check-values
+title: "Independent check values for the page's functions (ice vapour pressure, wall solution, quasi-steady and transient drying)"
+status: complete
+source:
+  authors: ["Velardi, S. A.", "Barresi, A. A."]
+  year: 2008
+  title: "Development of simplified models for the freeze-drying process and investigation of the optimal operating conditions"
+  container: "Chemical Engineering Research and Design 86, 9-22"
+  doi: 10.1016/j.cherd.2007.10.007
+  access: >
+    The equations are those of Velardi and Barresi (2008): Eqs. 5, 14, 15, 19, 20, 23, 27, 29 to 31, 34 to 38 (pp. 12-14), 45 to 47
+    and 54 to 57 (pp. 18-19) and Tables 1 and 3 (pp. 15-16), with the repairs and choices listed on the page. The values are
+    computed from these equations by a second route, not read from the paper.
+  licence: "computed values (no text, figure or page image reproduced)"
+acquisition:
+  method: computed by a second route, not by the page
+  resolution: "12 significant digits; each row's rtol is the agreement the page must reach"
+  operator: "Claude Opus 5.6 (assisted): the plan agent's script j81_check_values.py (numpy and scipy: a 6 x 6 linear solve per front position, Radau for quasi-steady drying, Chebyshev collocation and BDF for the transient model; no pymrm, no page code), 2026-12-24"
+  date: "2026-12-24"
+  estimated_error: "none beyond floating point for the closed-form rows; 1e-7 relative or better for the drying times, 3e-6 for the transient times"
+conditions: >
+  Table 3, case 2: L 8 mm, Kv 17.68 W/m2/K, shelf 230.75 to 268.15 K in 3 h; vapour pressure in the chamber 9.75 Pa (rows
+  qs_TC, scan, tr) or 15 Pa (rows qs_pwc15). The transient rows run the front from 0.01 L to 0.99 L.
+notes: >
+  55 rows; the script's output, unchanged. The wall rows (U_front, Kv_) use the same analytic form as the page, a 6 x 6 system, so
+  they guard the transcription; the pymrm solution on a grid is the independent route for them. The transient rows share only the
+  equations and parameters with the page.
+columns:
+  - {name: name, unit: "-", description: "quantity; units as in the row name"}
+  - {name: value, unit: "-", description: "value computed by the second route"}
+  - {name: rtol, unit: "-", description: "relative tolerance the page must meet"}

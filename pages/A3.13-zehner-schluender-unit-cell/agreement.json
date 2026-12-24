@@ -435,6 +435,41 @@
       "value": 0.15492201001250205,
       "rtol": 0.01
     },
+    "c24_kg_airNaCl_low": {
+      "kind": "value",
+      "value": 0.025637695596241773,
+      "rtol": 0.01
+    },
+    "c24_kg_airNaCl_high": {
+      "kind": "value",
+      "value": 0.02670706362949081,
+      "rtol": 0.01
+    },
+    "c24_kg_airOther_low": {
+      "kind": "value",
+      "value": 0.020730939593199715,
+      "rtol": 0.01
+    },
+    "c24_kg_airOther_high": {
+      "kind": "value",
+      "value": 0.02263805696174343,
+      "rtol": 0.01
+    },
+    "c24_kg_Ar25_Ti6Al4V": {
+      "kind": "value",
+      "value": 0.014579907884013497,
+      "rtol": 0.01
+    },
+    "c24_kg_Ar25_IN718": {
+      "kind": "value",
+      "value": 0.016879496880266628,
+      "rtol": 0.01
+    },
+    "c24_kg_Ar25_SS304": {
+      "kind": "value",
+      "value": 0.01709172323615007,
+      "rtol": 0.01
+    },
     "c20_gap_low": {
       "kind": "value",
       "value": 0.1453635554301902,
@@ -443,6 +478,26 @@
     "c20_gap_high": {
       "kind": "value",
       "value": 0.48288913917120546,
+      "rtol": 0.01
+    },
+    "c23_rise_cell_N2": {
+      "kind": "value",
+      "value": 0.087866233356329,
+      "rtol": 0.01
+    },
+    "c23_rise_meas_N2": {
+      "kind": "value",
+      "value": 0.04199999999999998,
+      "rtol": 0.01
+    },
+    "c23_rise_cell_Ar": {
+      "kind": "value",
+      "value": 0.05577094753449316,
+      "rtol": 0.01
+    },
+    "c23_rise_meas_Ar": {
+      "kind": "value",
+      "value": 0.033,
       "rtol": 0.01
     },
     "c19_sphere_eq_k100": {
@@ -678,6 +733,27 @@
     "c21_kg_He_high": [
       "contact term dropped when the prediction is recomputed"
     ],
+    "c24_kg_airNaCl_low": [
+      "contact term dropped when the prediction is recomputed"
+    ],
+    "c24_kg_airNaCl_high": [
+      "contact term dropped when the prediction is recomputed"
+    ],
+    "c24_kg_airOther_low": [
+      "contact term dropped when the prediction is recomputed"
+    ],
+    "c24_kg_airOther_high": [
+      "contact term dropped when the prediction is recomputed"
+    ],
+    "c24_kg_Ar25_Ti6Al4V": [
+      "contact term dropped when the prediction is recomputed"
+    ],
+    "c24_kg_Ar25_IN718": [
+      "contact term dropped when the prediction is recomputed"
+    ],
+    "c24_kg_Ar25_SS304": [
+      "contact term dropped when the prediction is recomputed"
+    ],
     "c21_fitB_min": [
       "k_g* 40 % lower in the cell"
     ],
@@ -717,6 +793,20 @@
     ],
     "c20_gap_high": [
       "sensitivity: mean atomic mass as M_s"
+    ],
+    "c23_rise_cell_N2": [
+      "sensitivity: mean atomic mass as M_s",
+      "pressure rise taken to the second highest pressure"
+    ],
+    "c23_rise_meas_N2": [
+      "pressure rise taken to the second highest pressure"
+    ],
+    "c23_rise_cell_Ar": [
+      "sensitivity: mean atomic mass as M_s",
+      "pressure rise taken to the second highest pressure"
+    ],
+    "c23_rise_meas_Ar": [
+      "pressure rise taken to the second highest pressure"
     ],
     "c16_outside": [
       "0.278 read as 0.378"
@@ -776,7 +866,7 @@
     ]
   },
   "rows": {
-    "defined": 28,
-    "recorded": 28
+    "defined": 29,
+    "recorded": 29
   }
 }

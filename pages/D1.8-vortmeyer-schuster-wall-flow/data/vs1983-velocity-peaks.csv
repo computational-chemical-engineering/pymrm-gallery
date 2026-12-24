@@ -1,0 +1,5 @@
+figure,Re_p,D_over_dp,dp_mm,peak_distance_over_dp,peak_w_over_wbar,centre_w_over_wbar
+8,1,5,8,0.254,2.69,0.270
+8,10,5,8,0.246,2.36,0.378
+8,100,5,8,0.243,2.01,0.527
+16,100,10,4,0.227,2.49,0.691

@@ -614,3 +614,32 @@ rows and lists any that pymrm already cites as `(gl N)` while they are still ope
 | 587 | 2026-12-24 | `I1.32` | "At least 43.5 %" is false when the value is 43.475 %: a rounded number and "at least" do not go together. |
 | 588 | 2026-12-24 | `J5.7` | A front-matter description keeps old wording after a fix round: grep the old headline words in all five places. |
 | 589 | 2026-12-24 | `J5.7` | A closure can be irrelevant for one average and poor for another: test it by multiplying it by 0 and 10. |
+| 590 | 2026-12-24 | `A2.10` | An rms difference between two fields is at least the difference of their standard deviations: test every printed error against that floor first. |
+| 591 | 2026-12-24 | `A2.10` | "The error falls with every refinement" holds for the grids tried: run one finer grid before writing it (10,000 zones were worse than 2,500). |
+| 592 | 2026-12-24 | `A2.10` | Flows between well-mixed zones act like a dispersion of the speed times half the zone width: compare it with the physical dispersion before adding dispersion between zones. |
+| 593 | 2026-12-24 | `C2.25` | An rms of series means hides a cancellation over pressure (3.7 % by series, 14.7 % by run): always print the value by run. |
+| 594 | 2026-12-24 | `C2.25` | When a diffusivity is exchanged, exchange what rests on it too (k_L): a 20 % effect shrank to 7 %. |
+| 595 | 2026-12-24 | `C2.25` | A rate constant converted to other CO2 properties holds for one composition only: state it. |
+| 596 | 2026-12-24 | `D1.8` | Print the trivial baseline (uniform flow) beside any share, by the same integration rule as the measurement. |
+| 597 | 2026-12-24 | `D1.8` | Apply each reading error to every row of a comparison: a range for one model only makes that model look uncertain. |
+| 598 | 2026-12-24 | `D1.8` | An rms with a free shift: give the value without the shift too. |
+| 599 | 2026-12-24 | `F2.8` | "Counting only up to a size" and "no larger size may form" are different runs with different numbers: name the switch in the code before describing it. |
+| 600 | 2026-12-24 | `F2.8` | A misfit of the model may belong to one of its laws: run the rival law on the same output before writing that the model misses a trend. |
+| 601 | 2026-12-24 | `F2.8` | A new cell that reuses a loop name of the notebook breaks a cell far below: search the name first, and run the whole notebook after a text round that touches code. |
+| 602 | 2026-12-24 | `H2.2` | A grid check on a mole fraction says nothing about a dew point: for a trace component test the quantity that is reported, which follows the logarithm. |
+| 603 | 2026-12-24 | `H2.2` | A miss at a rounded label is tested over the rounding of that label before it is called a miss. |
+| 604 | 2026-12-24 | `I1.11` | Two people disagree on a number: first compare whether both runs reproduce the measured end state (713 against 777 C at the exit decided it). |
+| 605 | 2026-12-24 | `I1.11` | An evenly spread extra resistance does not test where it sits: put it where the source hints (share 0.26 to 0.16). |
+| 606 | 2026-12-24 | `I1.11` | A page that corrects one reading of the authors must also say where that reading holds (inside the full coat 25 of 41 K). |
+| 607 | 2026-12-24 | `I1.30` | Corners of all intervals at once lie outside the joint 99 % region: count them, but say that they are extreme cases, and draw at random before calling a result fragile. |
+| 608 | 2026-12-24 | `I1.30` | A title about "the peak" must say height or amount when the two give different orders. |
+| 609 | 2026-12-24 | `I1.30` | A reversal at a corner of nine intervals may need only four of them: find the smallest set before calling it an extreme case. |
+| 610 | 2026-12-24 | `J3.22` | A statement of trend ("matters most at small currents") can hold for one output (pH) and be wrong for another (CO2): name the output. |
+| 611 | 2026-12-24 | `J3.22` | Reuse advice is a claim: read it against the page's own sensitivity tables, also at the ends of the range. |
+| 612 | 2026-12-24 | `J3.22` | A check table made with the same reaction scheme as the page cannot show a missing reaction; the plan check found it from the kinetics of another source. |
+| 613 | 2026-12-24 | `J3.52` | A page that scores a model at one operating point also scores the drawn points it leaves out (3.1 % at 51 A/m2, 17 % at 77 A/m2). |
+| 614 | 2026-12-24 | `J3.52` | "However" against an author's statement: first look whether the paper prints the same number itself. |
+| 615 | 2026-12-24 | `J3.52` | Two inputs that change together (thickness and particle surface): run each alone before naming the reason (18 % each, 28 % together). |
+| 616 | 2026-12-24 | `J8.1` | A paper contradicts itself in two places: look for one set of inputs that reconciles both before calling one of them wrong, and state it as one possible reading. |
+| 617 | 2026-12-24 | `J8.1` | A rival explanation that contradicts a number drawn in the paper's own figure is weaker than the others: say so. |
+| 618 | 2026-12-24 | `J8.1` | "The paper prints no X": the same run may be named in a table elsewhere; search by the conditions, not by the figure. |

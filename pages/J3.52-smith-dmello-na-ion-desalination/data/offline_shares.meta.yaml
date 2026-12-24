@@ -1,0 +1,21 @@
+dataset_id: offline-shares
+title: "Share of the energy difference between the cells that stays at 1000 times the rate constants: four offline variants"
+status: complete
+source:
+  authors: ["Smith, K. C.", "Dmello, R."]
+  year: 2016
+  title: "Na-Ion Desalination (NID) Enabled by Na-Blocking Membranes and Symmetric Na-Intercalation: Porous-Electrode Modeling"
+  container: "Journal of The Electrochemical Society 163(3), A530-A539"
+  doi: 10.1149/2.0761603jes
+  access: "Computed from the paper's corrected equations by the plan checker's own code; not read from the paper."
+  licence: "computed values (no text, figure or page image reproduced)"
+acquisition:
+  method: computed offline by a second code, not run on the page
+  resolution: "two decimals"
+  operator: "Claude Opus 5.6 (assisted): the plan checker's code own2d.py (numpy and scipy, second-order upwind convection; no pymrm, no page code), kept outside the repository"
+  date: 2026-12-24
+  estimated_error: "about 0.01 from grid and time step"
+conditions: "As the page's base case except for the one change named in the row; the base case of this code gives 0.80."
+columns:
+  - {name: condition, unit: "-", description: "what differs from the base case"}
+  - {name: share_left, unit: "-", description: "energy difference NTP minus NMO at k x 1000 over that at k x 1"}

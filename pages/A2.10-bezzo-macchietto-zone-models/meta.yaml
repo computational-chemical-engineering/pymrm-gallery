@@ -1,0 +1,61 @@
+# Page metadata. Validated against models.yaml by scripts/check_metadata.py.
+# models.yaml is canonical; this file must not contradict it.
+id: A2.10
+slug: bezzo-macchietto-zone-models
+title: "Bezzo and Macchietto (2004): zone models from a flow field, their spread and the rate of a slow reaction"
+section: A
+status: published
+tier: T2
+priority: P3
+structures: [S1, S6]
+phases: [liquid]
+
+authors:
+  - name: "PyMRM Gallery contributors"
+    orcid: null
+
+reference:
+  authors: ["Bezzo, F.", "Macchietto, S."]
+  year: 2004
+  title: "A general methodology for hybrid multizonal/CFD models. Part II. Automatic zoning"
+  container: "Computers and Chemical Engineering 28, 513-525"
+  doi: 10.1016/j.compchemeng.2003.08.010
+  note: >
+    Read from the page images (journal page = PDF page + 512): zoning algorithm and Eqs. 2 and 3 (p. 515), the five
+    criteria (p. 517), geometry (p. 518), cases and Eqs. 5-9 (p. 519), Table 1 (p. 520), Figs. 5 and 6 (pp. 520, 521),
+    Table 2 (p. 522), Eq. 19 (p. 525). The floor of the error and the rate relation are elementary identities. No PDF and
+    no page image is stored in the repository.
+
+origin_not_consulted:
+  - authors: ["Bezzo, F.", "Macchietto, S.", "Pantelides, C. C."]
+    year: 2003
+    container: "Part I of the paper, as cited there"
+    note: "Not on disk; not needed for the tests of this page."
+
+pymrm_min_version: "3.4.1"
+runtime_seconds: 131
+datasets:
+  - bezzo-macchietto-2004-tables-1-2.csv
+  - bezzo-macchietto-2004-fig5-6-tracer-maps.csv
+  - check_values.csv
+
+validation:
+  - "every row of the check table (numpy and scipy, not the page's code) agrees within its rtol before the first result; the tracer moments come from finite elements, the zone models from an explicit network"
+  - "self-convergence orders of the tracer spread and third moment on three grids, with a round-off companion"
+  - "the summed upwind matrix against an explicit zone network, and one zone against the closed form for perfect mixing"
+  - "reaction by newton against operator splitting; check_jacobian of the reaction stage"
+  - "each claim has a break row that moves it"
+
+adds: >
+  The tests of the printed tables use NumPy only. pymrm solves the tracer and one reaction on a flow chosen by this page; it
+  does not compute the flow, and no number of that section belongs to the paper's tank.
+
+agreement: >
+  Seven of the nine printed errors of Table 1 are smaller than the difference of the printed standard deviations, although
+  the printed definition gives at least that much; the standard deviations of two digitised sections support the printed ones, all below them (within 0.030 <!-- claim: sec_sigma_dev -->, the largest deficit 26 <!-- claim: sec_low_case_max --> %). The cause is not
+  established. The values are printed on the page and checked by CI.
+
+caveats: >
+  Tables 1 and 2 are the paper's own model results, not measurements. Two of the tests use colour maps digitised by one reader
+  (Figs. 5 and 6). The velocity field, the diffusivity and the zone network are not printed; the flow on which pymrm solves the
+  tracer, its dispersion coefficient, the strain-rate property and the reaction are CHOSEN by the page.

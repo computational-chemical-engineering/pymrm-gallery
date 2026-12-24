@@ -4725,7 +4725,7 @@
   text_layer: >-
     not assessed beyond the identity check; verify numerics against the page image
   supports:
-    - {case: I1.5, role: "origin", status: needs-paper}
+    - {case: I1.5, role: "background", status: needs-paper}
   notes: >-
     Arrived in the 2026-11-01 drop; Zotero key boger2004monolithic, item 22AQAKUS.
 
@@ -5514,7 +5514,7 @@
   text_layer: >-
     born-digital; not assessed beyond the identity check, verify numerics against the page image
   supports:
-    - {case: J3.22, role: "origin", status: needs-paper}
+    - {case: J3.22, role: "origin", status: published}
   notes: >-
     Arrived 2026-12-13 via zotero; Zotero key gupta2006calculation, item DDNJGU6D.
 

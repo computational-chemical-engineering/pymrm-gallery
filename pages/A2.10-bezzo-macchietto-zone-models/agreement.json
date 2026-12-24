@@ -1,0 +1,2510 @@
+{
+  "page": "A2.10",
+  "format": 2,
+  "env": {
+    "pymrm": "3.4.1",
+    "numpy": "2.5.4",
+    "scipy": "1.18.1",
+    "openblas_coretype": "Haswell",
+    "threads": "1"
+  },
+  "metrics": {
+    "t1_count": {
+      "kind": "exact",
+      "value": 7,
+      "margin": 0.04976220329939485,
+      "min_margin": 0.02,
+      "note": "of 9 entries of Table 1 below the floor at every rounding corner; margin in L/error"
+    },
+    "sigma_only_count": {
+      "kind": "exact",
+      "value": 7,
+      "note": "of 9 entries smaller than the difference of the standard deviations alone"
+    },
+    "t1_weakest": {
+      "kind": "bound",
+      "value": 1.319084888917968,
+      "min": 1.1,
+      "basis": "chosen",
+      "note": "Case 3 at 100 s, least ratio over the corners"
+    },
+    "t2_count": {
+      "kind": "exact",
+      "value": 3,
+      "margin": 0.005473783440262281,
+      "min_margin": 0.001,
+      "note": "of 4 new columns of Table 2; Case 3' is decided by half a unit of the print"
+    },
+    "floor_percent_t100_case1": {
+      "kind": "bound",
+      "value": 37.52404559709945,
+      "min": 37.0,
+      "max": 38.0,
+      "basis": "chosen",
+      "note": "floor of the relative error, %"
+    },
+    "floor_percent_t100_case2": {
+      "kind": "bound",
+      "value": 51.19449812282467,
+      "min": 51.0,
+      "max": 52.0,
+      "basis": "chosen",
+      "note": "floor of the relative error, %"
+    },
+    "rate_band": {
+      "kind": "bound",
+      "value": 0.10857636416108107,
+      "max": 0.12,
+      "basis": "chosen",
+      "note": "points of %, half a printed unit in all four numbers"
+    },
+    "order_count": {
+      "kind": "exact",
+      "value": 6,
+      "note": "of 6: 2 > 1 > 3 in |difference of sigma| and |rate excess| at three times"
+    },
+    "eps_r_as_defined": {
+      "kind": "exact",
+      "value": 5,
+      "note": "of 9 printed relative errors that equal error over CFD mean within rounding"
+    },
+    "eps_r_own_t1": {
+      "kind": "exact",
+      "value": 3,
+      "note": "of 9 entries of Table 1: printed relative error over the zone model's own mean and not over the CFD mean"
+    },
+    "eps_r_own_t2": {
+      "kind": "exact",
+      "value": 4,
+      "note": "of 4 new columns of Table 2: over the zone model's own mean and not over the CFD mean"
+    },
+    "eps_r_neither": {
+      "kind": "exact",
+      "value": 1,
+      "note": "of 9 entries of Table 1: over neither mean"
+    },
+    "eps_2b_used": {
+      "kind": "value",
+      "value": 0.0335,
+      "rtol": 1e-09
+    },
+    "eps_2b_cfd": {
+      "kind": "value",
+      "value": 0.03292398,
+      "rtol": 0.0001
+    },
+    "eps_r_2b": {
+      "kind": "bound",
+      "value": 9.08597775969623,
+      "min": 9.085,
+      "max": 9.095,
+      "basis": "theory",
+      "note": "rounds to the printed 9.09 %"
+    },
+    "outlet_worst_200": {
+      "kind": "exact",
+      "value": 3,
+      "note": "case with the largest outlet deviation, 100 to 200 s"
+    },
+    "mean_closest": {
+      "kind": "exact",
+      "value": 2,
+      "note": "of 2 times (200, 300 s) at which Case 1 is closest in the mean"
+    },
+    "mixed_rounds": {
+      "kind": "exact",
+      "value": 3,
+      "note": "of 3 printed values of Eq. 9"
+    },
+    "common_outside": {
+      "kind": "exact",
+      "value": 5,
+      "note": "of 5 simple factors outside the common window"
+    },
+    "sec_sigma_dev": {
+      "kind": "bound",
+      "value": 0.02954291472385917,
+      "max": 0.04,
+      "basis": "chosen",
+      "note": "DIGITISED, border 2, eight panels against Table 1"
+    },
+    "sec_ratio_min": {
+      "kind": "bound",
+      "value": 3.3954633689541165,
+      "min": 3.0,
+      "basis": "chosen",
+      "note": "DIGITISED, least of 24 section scores over the printed error"
+    },
+    "sec_low_count": {
+      "kind": "exact",
+      "value": 8,
+      "note": "of 8 DIGITISED panels with a standard deviation below the print, border 2"
+    },
+    "sec_low_cfd_max": {
+      "kind": "value",
+      "value": 0.7347260800408484,
+      "rtol": 0.0001
+    },
+    "sec_low_case_max": {
+      "kind": "value",
+      "value": 25.53406631275641,
+      "rtol": 0.0001
+    },
+    "sec_dsigma_min": {
+      "kind": "value",
+      "value": 0.08800233875936252,
+      "rtol": 0.0001
+    },
+    "sec_dsigma_max": {
+      "kind": "value",
+      "value": 0.1356177484763747,
+      "rtol": 0.0001
+    },
+    "mabs_cell_2_min": {
+      "kind": "value",
+      "value": 0.7445532783707725,
+      "rtol": 0.0001
+    },
+    "mabs_cell_2_max": {
+      "kind": "value",
+      "value": 0.9838894659248872,
+      "rtol": 0.0001
+    },
+    "mabs_drawn_2_max": {
+      "kind": "value",
+      "value": 0.5666,
+      "rtol": 0.0001
+    },
+    "mabs_unreached": {
+      "kind": "exact",
+      "value": 3,
+      "note": "of 3 border choices (1 to 3 cells): cell needed in Case 2 above the largest difference drawn"
+    },
+    "two_layers_worst_3_b3": {
+      "kind": "value",
+      "value": 0.022378096499330178,
+      "rtol": 0.0001
+    },
+    "two_layers_worst_count_b3": {
+      "kind": "exact",
+      "value": 2,
+      "note": "of 3 cases, border 3: Case 3 falls just below the print"
+    },
+    "count_tracer_n50": {
+      "kind": "exact",
+      "value": 19
+    },
+    "disp_lowers_big_02": {
+      "kind": "exact",
+      "value": 6,
+      "margin": 0.023693959511909335,
+      "min_margin": 0.01,
+      "note": "of 6 (flow, time): dispersion between 0.2 m zones lowers the error, larger D"
+    },
+    "disp_raises_small_02_chosen": {
+      "kind": "exact",
+      "value": 3,
+      "margin": 0.023693959511909335,
+      "min_margin": 0.01,
+      "note": "of 3 times, chosen flow: raises, smaller D, 0.2 m zones"
+    },
+    "disp_raises_small_02_other": {
+      "kind": "exact",
+      "value": 2,
+      "margin": 0.023693959511909335,
+      "min_margin": 0.01,
+      "note": "of 3 times, second flow: raises, smaller D, 0.2 m zones"
+    },
+    "disp_raises_big_m1_chosen": {
+      "kind": "exact",
+      "value": 2,
+      "margin": 0.023693959511909335,
+      "min_margin": 0.01,
+      "note": "of 3 times, chosen flow: raises, larger D, 1 m zones"
+    },
+    "disp_raises_big_m1_other": {
+      "kind": "exact",
+      "value": 3,
+      "margin": 0.023693959511909335,
+      "min_margin": 0.01,
+      "note": "of 3 times, second flow: raises, larger D, 1 m zones"
+    },
+    "refine_rises_small": {
+      "kind": "exact",
+      "value": 3,
+      "margin": 0.8285424768480076,
+      "min_margin": 0.01,
+      "note": "of 3 times: 10 000 zones of 0.1 m without D are further from a field on 200 x 200 cells than 2500 zones, smaller D"
+    },
+    "crit_above": {
+      "kind": "exact",
+      "value": 6,
+      "note": "of 24 cases of the dispersion table, those with D above |u| times half the zone width"
+    },
+    "crit_above_lowered": {
+      "kind": "exact",
+      "value": 6,
+      "margin": 0.023693959511909335,
+      "min_margin": 0.01,
+      "note": "of those with D above |u| w/2: dispersion between the zones lowers the error"
+    },
+    "crit_below": {
+      "kind": "exact",
+      "value": 18,
+      "note": "of 24 cases of the dispersion table, those with D below |u| times half the zone width"
+    },
+    "crit_below_raised": {
+      "kind": "exact",
+      "value": 16,
+      "margin": 0.023693959511909335,
+      "min_margin": 0.01,
+      "note": "of those with D below |u| w/2: dispersion between the zones raises the error"
+    },
+    "refine_falls_small": {
+      "kind": "exact",
+      "value": 3,
+      "note": "of 3 times: error of Eq. 5 falls with each of 25, 100, 625, 2500 zones, smaller D"
+    },
+    "sec_order": {
+      "kind": "exact",
+      "value": 8,
+      "note": "of 8 DIGITISED scores with Case 3 < Case 1 < Case 2"
+    },
+    "two_layers_count": {
+      "kind": "exact",
+      "value": 3,
+      "note": "of 3 cases, DIGITISED, border 2, a section taken as one layer of ten"
+    },
+    "two_layers_worst_count": {
+      "kind": "exact",
+      "value": 3,
+      "note": "the same with the largest band error in the favourable direction"
+    },
+    "order_min": {
+      "kind": "bound",
+      "value": 2.0191957086954333,
+      "min": 1.95,
+      "max": 2.1,
+      "basis": "theory",
+      "note": "self-convergence, sigma and third moment at three times"
+    },
+    "order_max": {
+      "kind": "bound",
+      "value": 2.0422186133834876,
+      "min": 1.95,
+      "max": 2.1,
+      "basis": "theory",
+      "note": "the same, largest"
+    },
+    "order_ref_min": {
+      "kind": "value",
+      "value": 2.003811242576174,
+      "rtol": 0.002
+    },
+    "order_ref_max": {
+      "kind": "value",
+      "value": 2.010322722558845,
+      "rtol": 0.002
+    },
+    "limit_gap_mean": {
+      "kind": "bound",
+      "value": 1.0425950769388237e-08,
+      "max": 2e-06,
+      "basis": "chosen",
+      "note": "against finite elements"
+    },
+    "limit_gap_sigma": {
+      "kind": "bound",
+      "value": 1.4868874723128478e-07,
+      "max": 2e-06,
+      "basis": "chosen",
+      "note": "against finite elements"
+    },
+    "roundoff_share": {
+      "kind": "bound",
+      "value": 1.6696829897077328e-13,
+      "max": 1e-06,
+      "basis": "tolerance",
+      "note": "round-off companion of the orders"
+    },
+    "balance_gap": {
+      "kind": "bound",
+      "value": 2.0605739337042904e-15,
+      "max": 1e-11,
+      "basis": "identity",
+      "note": "tank balance of the tracer"
+    },
+    "network_gap": {
+      "kind": "bound",
+      "value": 1.1046163983507995e-12,
+      "max": 1e-09,
+      "basis": "tolerance",
+      "note": "summed matrix against explicit network"
+    },
+    "one_zone_gap": {
+      "kind": "bound",
+      "value": 2.220446049250313e-16,
+      "max": 1e-12,
+      "basis": "identity",
+      "note": "one zone against Eq. 9"
+    },
+    "split_gap": {
+      "kind": "bound",
+      "value": 5.898059818321144e-17,
+      "max": 1e-14,
+      "basis": "identity",
+      "note": "zone averages plus spread within zones"
+    },
+    "newton_gap": {
+      "kind": "bound",
+      "value": 2.7138881764976475e-05,
+      "max": 0.0001,
+      "basis": "chosen",
+      "note": "production, newton against splitting"
+    },
+    "production_grid": {
+      "kind": "bound",
+      "value": 0.0007750966442903184,
+      "max": 0.001,
+      "basis": "chosen",
+      "note": "production in the field, 100 against 50 cells per side"
+    },
+    "jacobian_error": {
+      "kind": "bound",
+      "value": 1.4659943670470564e-08,
+      "max": 1e-06,
+      "basis": "tolerance",
+      "note": "check_jacobian"
+    },
+    "fit_rms": {
+      "kind": "value",
+      "value": 0.01584798119234354,
+      "rtol": 0.0001
+    },
+    "count_tracer": {
+      "kind": "exact",
+      "value": 14
+    },
+    "count_strain": {
+      "kind": "exact",
+      "value": 93
+    },
+    "count_strain_max": {
+      "kind": "exact",
+      "value": 90
+    },
+    "share_worst": {
+      "kind": "bound",
+      "value": 0.3174084086873887,
+      "max": 0.5,
+      "basis": "chosen",
+      "note": "floor over rms, 10 x 10 blocks, three times"
+    },
+    "cells_without_100": {
+      "kind": "bound",
+      "value": 0.148907840507004,
+      "min": 0.12,
+      "basis": "chosen",
+      "note": "rms, one zone per cell without dispersion"
+    },
+    "cells_with_100": {
+      "kind": "bound",
+      "value": 0.016296049460475727,
+      "max": 0.025,
+      "basis": "chosen",
+      "note": "rms, one zone per cell with D"
+    },
+    "cells_worse": {
+      "kind": "exact",
+      "value": 3,
+      "margin": 1.0070629436648253,
+      "min_margin": 0.05,
+      "note": "of 3 times: 2500 zones without dispersion worse than 100 blocks"
+    },
+    "excess_fall": {
+      "kind": "bound",
+      "value": 11.667923739027628,
+      "min": 0.0,
+      "basis": "chosen",
+      "note": "one zone: excess positive at k tau 10 and larger at 0.1"
+    },
+    "reuse_rate_gap": {
+      "kind": "bound",
+      "value": 2.220446049250313e-14,
+      "max": 1e-09,
+      "basis": "identity",
+      "note": "slow rate from mean and sigma against the direct average, second flow"
+    },
+    "reuse_share_max": {
+      "kind": "bound",
+      "value": 0.44824790740132064,
+      "max": 1.0,
+      "basis": "theory",
+      "note": "the floor holds on the second flow"
+    },
+    "floor_t100_case1": {
+      "kind": "value",
+      "value": 0.08304071290638107,
+      "rtol": 1e-06
+    },
+    "floor_t100_case2": {
+      "kind": "value",
+      "value": 0.113293424345811,
+      "rtol": 1e-06
+    },
+    "floor_t100_case3": {
+      "kind": "value",
+      "value": 0.031170819687650196,
+      "rtol": 1e-06
+    },
+    "floor_t200_case1": {
+      "kind": "value",
+      "value": 0.08876513955376852,
+      "rtol": 1e-06
+    },
+    "floor_t200_case2": {
+      "kind": "value",
+      "value": 0.11818510904509079,
+      "rtol": 1e-06
+    },
+    "floor_t200_case3": {
+      "kind": "value",
+      "value": 0.021472074888095924,
+      "rtol": 1e-06
+    },
+    "floor_t300_case1": {
+      "kind": "value",
+      "value": 0.053453531221052175,
+      "rtol": 1e-06
+    },
+    "floor_t300_case2": {
+      "kind": "value",
+      "value": 0.0792258796101375,
+      "rtol": 1e-06
+    },
+    "floor_t300_case3": {
+      "kind": "value",
+      "value": 0.013103434664239754,
+      "rtol": 1e-06
+    },
+    "floor_t200_case2a": {
+      "kind": "value",
+      "value": 0.1183723362952679,
+      "rtol": 1e-06
+    },
+    "floor_t200_case2b": {
+      "kind": "value",
+      "value": 0.12257246836055803,
+      "rtol": 1e-06
+    },
+    "floor_t200_case3a": {
+      "kind": "value",
+      "value": 0.02246597427221887,
+      "rtol": 1e-06
+    },
+    "floor_t200_case3b": {
+      "kind": "value",
+      "value": 0.02779820138066487,
+      "rtol": 1e-06
+    },
+    "ratio_t100_case1": {
+      "kind": "value",
+      "value": 2.5012262923608755,
+      "rtol": 1e-06
+    },
+    "ratio_t100_case2": {
+      "kind": "value",
+      "value": 3.013122987920505,
+      "rtol": 1e-06
+    },
+    "ratio_t100_case3": {
+      "kind": "value",
+      "value": 1.3264178590489446,
+      "rtol": 1e-06
+    },
+    "ratio_t200_case1": {
+      "kind": "value",
+      "value": 2.8541845515681197,
+      "rtol": 1e-06
+    },
+    "ratio_t200_case2": {
+      "kind": "value",
+      "value": 3.6476885507744075,
+      "rtol": 1e-06
+    },
+    "ratio_t200_case3": {
+      "kind": "value",
+      "value": 0.9585747717899966,
+      "rtol": 1e-06
+    },
+    "ratio_t300_case1": {
+      "kind": "value",
+      "value": 2.6593796627389144,
+      "rtol": 1e-06
+    },
+    "ratio_t300_case2": {
+      "kind": "value",
+      "value": 3.3713140259632977,
+      "rtol": 1e-06
+    },
+    "ratio_t300_case3": {
+      "kind": "value",
+      "value": 0.7941475554084699,
+      "rtol": 1e-06
+    },
+    "ratio_t200_case2a": {
+      "kind": "value",
+      "value": 3.664778213475786,
+      "rtol": 1e-06
+    },
+    "ratio_t200_case2b": {
+      "kind": "value",
+      "value": 3.658879652553971,
+      "rtol": 1e-06
+    },
+    "ratio_t200_case3a": {
+      "kind": "value",
+      "value": 1.002945280009771,
+      "rtol": 1e-06
+    },
+    "ratio_t200_case3b": {
+      "kind": "value",
+      "value": 1.2192193588010907,
+      "rtol": 1e-06
+    },
+    "corner_t100_case1": {
+      "kind": "value",
+      "value": 2.49436653993051,
+      "rtol": 1e-06
+    },
+    "corner_t100_case2": {
+      "kind": "value",
+      "value": 3.006154377256599,
+      "rtol": 1e-06
+    },
+    "corner_t100_case3": {
+      "kind": "value",
+      "value": 1.319084888917968,
+      "rtol": 1e-06
+    },
+    "corner_t200_case1": {
+      "kind": "value",
+      "value": 2.8462739866044946,
+      "rtol": 1e-06
+    },
+    "corner_t200_case2": {
+      "kind": "value",
+      "value": 3.6386532709659805,
+      "rtol": 1e-06
+    },
+    "corner_t200_case3": {
+      "kind": "value",
+      "value": 0.9502377967006052,
+      "rtol": 1e-06
+    },
+    "corner_t300_case1": {
+      "kind": "value",
+      "value": 2.647362433162578,
+      "rtol": 1e-06
+    },
+    "corner_t300_case2": {
+      "kind": "value",
+      "value": 3.3593773428082425,
+      "rtol": 1e-06
+    },
+    "corner_t300_case3": {
+      "kind": "value",
+      "value": 0.7832643104821173,
+      "rtol": 1e-06
+    },
+    "corner_t200_case2a": {
+      "kind": "value",
+      "value": 3.655691399243966,
+      "rtol": 1e-06
+    },
+    "corner_t200_case2b": {
+      "kind": "value",
+      "value": 3.650293370661308,
+      "rtol": 1e-06
+    },
+    "corner_t200_case3a": {
+      "kind": "value",
+      "value": 0.9945262165597377,
+      "rtol": 1e-06
+    },
+    "corner_t200_case3b": {
+      "kind": "value",
+      "value": 1.2106016911698965,
+      "rtol": 1e-06
+    },
+    "rate_t100_case1": {
+      "kind": "value",
+      "value": 30.59573779820912,
+      "rtol": 1e-06
+    },
+    "rate_t100_case2": {
+      "kind": "value",
+      "value": 47.280373262246236,
+      "rtol": 1e-06
+    },
+    "rate_t100_case3": {
+      "kind": "value",
+      "value": 12.366552469728354,
+      "rtol": 1e-06
+    },
+    "rate_t200_case1": {
+      "kind": "value",
+      "value": 14.502990512165503,
+      "rtol": 1e-06
+    },
+    "rate_t200_case2": {
+      "kind": "value",
+      "value": 19.961528664843865,
+      "rtol": 1e-06
+    },
+    "rate_t200_case3": {
+      "kind": "value",
+      "value": 5.349898907054729,
+      "rtol": 1e-06
+    },
+    "rate_t300_case1": {
+      "kind": "value",
+      "value": 5.209737368076506,
+      "rtol": 1e-06
+    },
+    "rate_t300_case2": {
+      "kind": "value",
+      "value": 6.967457045880177,
+      "rtol": 1e-06
+    },
+    "rate_t300_case3": {
+      "kind": "value",
+      "value": -1.2558567478670124,
+      "rtol": 1e-06
+    },
+    "floor_percent_t300_case1": {
+      "kind": "value",
+      "value": 10.931192478742776,
+      "rtol": 1e-06
+    },
+    "floor_percent_t300_case2": {
+      "kind": "value",
+      "value": 16.201611372216256,
+      "rtol": 1e-06
+    },
+    "outlet_CFD_100": {
+      "kind": "value",
+      "value": 0.11480000000000001,
+      "rtol": 1e-06
+    },
+    "outlet_1_100": {
+      "kind": "value",
+      "value": 0.12519999999999998,
+      "rtol": 1e-06
+    },
+    "outlet_2_100": {
+      "kind": "value",
+      "value": 0.05800000000000016,
+      "rtol": 1e-06
+    },
+    "outlet_3_100": {
+      "kind": "value",
+      "value": 0.12319999999999998,
+      "rtol": 1e-06
+    },
+    "outlet_CFD_200": {
+      "kind": "value",
+      "value": 0.4363999999999999,
+      "rtol": 1e-06
+    },
+    "outlet_1_200": {
+      "kind": "value",
+      "value": 0.4396,
+      "rtol": 1e-06
+    },
+    "outlet_2_200": {
+      "kind": "value",
+      "value": 0.43879999999999986,
+      "rtol": 1e-06
+    },
+    "outlet_3_200": {
+      "kind": "value",
+      "value": 0.3788,
+      "rtol": 1e-06
+    },
+    "outlet_CFD_300": {
+      "kind": "value",
+      "value": 0.4928000000000001,
+      "rtol": 1e-06
+    },
+    "outlet_1_300": {
+      "kind": "value",
+      "value": 0.5,
+      "rtol": 1e-06
+    },
+    "outlet_2_300": {
+      "kind": "value",
+      "value": 0.5044000000000002,
+      "rtol": 1e-06
+    },
+    "outlet_3_300": {
+      "kind": "value",
+      "value": 0.5096,
+      "rtol": 1e-06
+    },
+    "outlet_dev_1_200": {
+      "kind": "value",
+      "value": 0.0032000000000000917,
+      "rtol": 1e-06
+    },
+    "outlet_dev_2_200": {
+      "kind": "value",
+      "value": 0.0023999999999999577,
+      "rtol": 1e-06
+    },
+    "outlet_dev_3_200": {
+      "kind": "value",
+      "value": 0.057599999999999874,
+      "rtol": 1e-06
+    },
+    "mean_dev_1_100": {
+      "kind": "value",
+      "value": 0.002599999999999991,
+      "rtol": 1e-06
+    },
+    "mean_dev_2_100": {
+      "kind": "value",
+      "value": 0.01419999999999999,
+      "rtol": 1e-06
+    },
+    "mean_dev_3_100": {
+      "kind": "value",
+      "value": 0.0020999999999999908,
+      "rtol": 1e-06
+    },
+    "mean_dev_1_200": {
+      "kind": "value",
+      "value": 0.003400000000000014,
+      "rtol": 1e-06
+    },
+    "mean_dev_2_200": {
+      "kind": "value",
+      "value": 0.013600000000000001,
+      "rtol": 1e-06
+    },
+    "mean_dev_3_200": {
+      "kind": "value",
+      "value": 0.012299999999999978,
+      "rtol": 1e-06
+    },
+    "mean_dev_1_300": {
+      "kind": "value",
+      "value": 0.005199999999999982,
+      "rtol": 1e-06
+    },
+    "mean_dev_2_300": {
+      "kind": "value",
+      "value": 0.010699999999999987,
+      "rtol": 1e-06
+    },
+    "mean_dev_3_300": {
+      "kind": "value",
+      "value": 0.008099999999999996,
+      "rtol": 1e-06
+    },
+    "sigma_factor_min": {
+      "kind": "value",
+      "value": 1.3234042553191496,
+      "rtol": 1e-06
+    },
+    "sigma_factor_max": {
+      "kind": "value",
+      "value": 3.6234567901234573,
+      "rtol": 1e-06
+    },
+    "common_low": {
+      "kind": "value",
+      "value": 3.664778213475786,
+      "rtol": 1e-06
+    },
+    "common_high": {
+      "kind": "value",
+      "value": 8.551455253105617,
+      "rtol": 1e-06
+    },
+    "other_time_case1": {
+      "kind": "value",
+      "value": 1.6100461211160293,
+      "rtol": 1e-06
+    },
+    "other_time_case2": {
+      "kind": "value",
+      "value": 2.1070712662270608,
+      "rtol": 1e-06
+    },
+    "smooth_needed": {
+      "kind": "value",
+      "value": 58.41487279843444,
+      "rtol": 1e-06
+    },
+    "smooth_5": {
+      "kind": "value",
+      "value": 96.06175652301765,
+      "rtol": 1e-06
+    },
+    "smooth_10": {
+      "kind": "value",
+      "value": 75.68918676314328,
+      "rtol": 1e-06
+    },
+    "hidden_min": {
+      "kind": "value",
+      "value": 35.759178052941145,
+      "rtol": 1e-06
+    },
+    "hidden_max": {
+      "kind": "value",
+      "value": 67.56603769143797,
+      "rtol": 1e-06
+    },
+    "mabs_least_max_t200_case2": {
+      "kind": "value",
+      "value": 0.4311024691358025,
+      "rtol": 1e-06
+    },
+    "mabs_cell_1": {
+      "kind": "value",
+      "value": 0.3572715086893264,
+      "rtol": 1e-06
+    },
+    "mabs_cell_2": {
+      "kind": "value",
+      "value": 0.8336871292735251,
+      "rtol": 1e-06
+    },
+    "sec_ratio_max": {
+      "kind": "value",
+      "value": 6.3786640533832175,
+      "rtol": 1e-06
+    },
+    "sec_factor_min": {
+      "kind": "value",
+      "value": 3.41777660920657,
+      "rtol": 1e-06
+    },
+    "sec_factor_max": {
+      "kind": "value",
+      "value": 5.134582440691538,
+      "rtol": 1e-06
+    },
+    "rate_mixed_100": {
+      "kind": "value",
+      "value": 57.86588727334592,
+      "rtol": 1e-06
+    },
+    "rate_mixed_200": {
+      "kind": "value",
+      "value": 26.115810630766646,
+      "rtol": 1e-06
+    },
+    "rate_mixed_300": {
+      "kind": "value",
+      "value": 8.311546390286374,
+      "rtol": 1e-06
+    },
+    "two_layers_1": {
+      "kind": "value",
+      "value": 0.057464787736491295,
+      "rtol": 1e-06
+    },
+    "two_layers_2": {
+      "kind": "value",
+      "value": 0.06465348431755244,
+      "rtol": 1e-06
+    },
+    "two_layers_3": {
+      "kind": "value",
+      "value": 0.033517380064676895,
+      "rtol": 1e-06
+    },
+    "two_layers_worst_1": {
+      "kind": "value",
+      "value": 0.047443403263256745,
+      "rtol": 1e-06
+    },
+    "two_layers_worst_2": {
+      "kind": "value",
+      "value": 0.05454118677802634,
+      "rtol": 1e-06
+    },
+    "two_layers_worst_3": {
+      "kind": "value",
+      "value": 0.02326912165080582,
+      "rtol": 1e-06
+    },
+    "ms_other_layers_1": {
+      "kind": "value",
+      "value": 0.1864061364681968,
+      "rtol": 1e-06
+    },
+    "ms_other_layers_2": {
+      "kind": "value",
+      "value": 0.18781615667189017,
+      "rtol": 1e-06
+    },
+    "ms_other_layers_3": {
+      "kind": "value",
+      "value": 0.16308197798040103,
+      "rtol": 1e-06
+    },
+    "zone_average_layers_1": {
+      "kind": "value",
+      "value": 0.031084580763949297,
+      "rtol": 1e-06
+    },
+    "zone_average_layers_2": {
+      "kind": "value",
+      "value": 0.04145583225414038,
+      "rtol": 1e-06
+    },
+    "zone_average_layers_3": {
+      "kind": "value",
+      "value": 0.02666112151339522,
+      "rtol": 1e-06
+    },
+    "sec_sigma_fig5_CFD": {
+      "kind": "value",
+      "value": 0.2028982198923965,
+      "rtol": 1e-06
+    },
+    "sec_sigma_fig5_1": {
+      "kind": "value",
+      "value": 0.08615708527614083,
+      "rtol": 1e-06
+    },
+    "sec_sigma_fig5_2": {
+      "kind": "value",
+      "value": 0.07354804266079609,
+      "rtol": 1e-06
+    },
+    "sec_sigma_fig5_3": {
+      "kind": "value",
+      "value": 0.18112890672452647,
+      "rtol": 1e-06
+    },
+    "sec_sigma_fig6_CFD": {
+      "kind": "value",
+      "value": 0.20356730264988177,
+      "rtol": 1e-06
+    },
+    "sec_sigma_fig6_1": {
+      "kind": "value",
+      "value": 0.11556496389051925,
+      "rtol": 1e-06
+    },
+    "sec_sigma_fig6_2": {
+      "kind": "value",
+      "value": 0.06794955417350707,
+      "rtol": 1e-06
+    },
+    "sec_sigma_fig6_3": {
+      "kind": "value",
+      "value": 0.1676549513231268,
+      "rtol": 1e-06
+    },
+    "sec_rms_fig5_1": {
+      "kind": "value",
+      "value": 0.1559808809960211,
+      "rtol": 1e-06
+    },
+    "sec_rms_fig5_2": {
+      "kind": "value",
+      "value": 0.16636047107840585,
+      "rtol": 1e-06
+    },
+    "sec_rms_fig5_3": {
+      "kind": "value",
+      "value": 0.08609123874944528,
+      "rtol": 1e-06
+    },
+    "sec_rms_fig6_1": {
+      "kind": "value",
+      "value": 0.12118018263526455,
+      "rtol": 1e-06
+    },
+    "sec_rms_fig6_2": {
+      "kind": "value",
+      "value": 0.1473454777578531,
+      "rtol": 1e-06
+    },
+    "sec_rms_fig6_3": {
+      "kind": "value",
+      "value": 0.07655819604622717,
+      "rtol": 1e-06
+    },
+    "order_mean_100": {
+      "kind": "value",
+      "value": 1.9866377472479764,
+      "rtol": 0.002
+    },
+    "order_mean_200": {
+      "kind": "value",
+      "value": 2.1341072050630476,
+      "rtol": 0.002
+    },
+    "order_mean_300": {
+      "kind": "value",
+      "value": 2.001754538141157,
+      "rtol": 0.002
+    },
+    "order_sigma_100": {
+      "kind": "value",
+      "value": 2.021334537144701,
+      "rtol": 0.002
+    },
+    "order_sigma_200": {
+      "kind": "value",
+      "value": 2.022172921627995,
+      "rtol": 0.002
+    },
+    "order_sigma_300": {
+      "kind": "value",
+      "value": 2.0191957086954333,
+      "rtol": 0.002
+    },
+    "order_third_100": {
+      "kind": "value",
+      "value": 2.0372567209641037,
+      "rtol": 0.002
+    },
+    "order_third_200": {
+      "kind": "value",
+      "value": 2.0422186133834876,
+      "rtol": 0.002
+    },
+    "order_third_300": {
+      "kind": "value",
+      "value": 2.0377711141581094,
+      "rtol": 0.002
+    },
+    "order_ref_mean_100": {
+      "kind": "value",
+      "value": 2.0034470772382202,
+      "rtol": 0.002
+    },
+    "order_ref_mean_200": {
+      "kind": "value",
+      "value": 2.0247458627228463,
+      "rtol": 0.002
+    },
+    "order_ref_mean_300": {
+      "kind": "value",
+      "value": 2.002483283659508,
+      "rtol": 0.002
+    },
+    "order_ref_sigma_100": {
+      "kind": "value",
+      "value": 2.0048923393681486,
+      "rtol": 0.002
+    },
+    "order_ref_sigma_200": {
+      "kind": "value",
+      "value": 2.0045570375159674,
+      "rtol": 0.002
+    },
+    "order_ref_sigma_300": {
+      "kind": "value",
+      "value": 2.003811242576174,
+      "rtol": 0.002
+    },
+    "order_ref_third_100": {
+      "kind": "value",
+      "value": 2.0082777665195346,
+      "rtol": 0.002
+    },
+    "order_ref_third_200": {
+      "kind": "value",
+      "value": 2.010322722558845,
+      "rtol": 0.002
+    },
+    "order_ref_third_300": {
+      "kind": "value",
+      "value": 2.009104360082755,
+      "rtol": 0.002
+    },
+    "rms_one_100": {
+      "kind": "value",
+      "value": 0.23955709546323126,
+      "rtol": 0.0001
+    },
+    "rate_one_100": {
+      "kind": "value",
+      "value": 37.70787178462618,
+      "rtol": 0.0001
+    },
+    "rms_one_200": {
+      "kind": "value",
+      "value": 0.18515178148293857,
+      "rtol": 0.0001
+    },
+    "rate_one_200": {
+      "kind": "value",
+      "value": 19.416004393602936,
+      "rtol": 0.0001
+    },
+    "rms_one_300": {
+      "kind": "value",
+      "value": 0.1681778303648247,
+      "rtol": 0.0001
+    },
+    "rate_one_300": {
+      "kind": "value",
+      "value": 11.583641464585615,
+      "rtol": 0.0001
+    },
+    "rms_blocks_100": {
+      "kind": "value",
+      "value": 0.0741919136004293,
+      "rtol": 0.0001
+    },
+    "share_blocks_100": {
+      "kind": "value",
+      "value": 0.2134574666177963,
+      "rtol": 0.0001
+    },
+    "rate_blocks_100": {
+      "kind": "value",
+      "value": -7.655764409820131,
+      "rtol": 0.0001
+    },
+    "rms_blocks_200": {
+      "kind": "value",
+      "value": 0.06519821755725617,
+      "rtol": 0.0001
+    },
+    "share_blocks_200": {
+      "kind": "value",
+      "value": 0.3174084086873887,
+      "rtol": 0.0001
+    },
+    "rate_blocks_200": {
+      "kind": "value",
+      "value": -4.1587975451073955,
+      "rtol": 0.0001
+    },
+    "rms_blocks_300": {
+      "kind": "value",
+      "value": 0.052116413134395606,
+      "rtol": 0.0001
+    },
+    "share_blocks_300": {
+      "kind": "value",
+      "value": 0.2375560349525209,
+      "rtol": 0.0001
+    },
+    "rate_blocks_300": {
+      "kind": "value",
+      "value": -1.875082268556838,
+      "rtol": 0.0001
+    },
+    "rms_tracer_100": {
+      "kind": "value",
+      "value": 0.07641799395063414,
+      "rtol": 0.0001
+    },
+    "share_tracer_100": {
+      "kind": "value",
+      "value": 0.2682541026436639,
+      "rtol": 0.0001
+    },
+    "rate_tracer_100": {
+      "kind": "value",
+      "value": -1.3230367801642329,
+      "rtol": 0.0001
+    },
+    "rms_tracer_200": {
+      "kind": "value",
+      "value": 0.06228489651145329,
+      "rtol": 0.0001
+    },
+    "share_tracer_200": {
+      "kind": "value",
+      "value": 0.4865513489500728,
+      "rtol": 0.0001
+    },
+    "rate_tracer_200": {
+      "kind": "value",
+      "value": -3.494691611377565,
+      "rtol": 0.0001
+    },
+    "rms_tracer_300": {
+      "kind": "value",
+      "value": 0.05484607808137095,
+      "rtol": 0.0001
+    },
+    "share_tracer_300": {
+      "kind": "value",
+      "value": 0.5459307483425455,
+      "rtol": 0.0001
+    },
+    "rate_tracer_300": {
+      "kind": "value",
+      "value": -1.4922017698213663,
+      "rtol": 0.0001
+    },
+    "rms_strain_100": {
+      "kind": "value",
+      "value": 0.2095881421064269,
+      "rtol": 0.0001
+    },
+    "share_strain_100": {
+      "kind": "value",
+      "value": 0.6079965530593975,
+      "rtol": 0.0001
+    },
+    "rate_strain_100": {
+      "kind": "value",
+      "value": 30.665536702853878,
+      "rtol": 0.0001
+    },
+    "rms_strain_200": {
+      "kind": "value",
+      "value": 0.16323644336695234,
+      "rtol": 0.0001
+    },
+    "share_strain_200": {
+      "kind": "value",
+      "value": 0.6305313279734737,
+      "rtol": 0.0001
+    },
+    "rate_strain_200": {
+      "kind": "value",
+      "value": 16.84247515294439,
+      "rtol": 0.0001
+    },
+    "rms_strain_300": {
+      "kind": "value",
+      "value": 0.15482035292959823,
+      "rtol": 0.0001
+    },
+    "share_strain_300": {
+      "kind": "value",
+      "value": 0.7214993561074626,
+      "rtol": 0.0001
+    },
+    "rate_strain_300": {
+      "kind": "value",
+      "value": 9.178362017331132,
+      "rtol": 0.0001
+    },
+    "rms_strain_max_100": {
+      "kind": "value",
+      "value": 0.19532137481497136,
+      "rtol": 0.0001
+    },
+    "share_strain_max_100": {
+      "kind": "value",
+      "value": 0.1891734819628623,
+      "rtol": 0.0001
+    },
+    "rate_strain_max_100": {
+      "kind": "value",
+      "value": 10.869452141301617,
+      "rtol": 0.0001
+    },
+    "rms_strain_max_200": {
+      "kind": "value",
+      "value": 0.1557499013476003,
+      "rtol": 0.0001
+    },
+    "share_strain_max_200": {
+      "kind": "value",
+      "value": 0.34307698741567516,
+      "rtol": 0.0001
+    },
+    "rate_strain_max_200": {
+      "kind": "value",
+      "value": 9.638802291634828,
+      "rtol": 0.0001
+    },
+    "rms_strain_max_300": {
+      "kind": "value",
+      "value": 0.15015445477898945,
+      "rtol": 0.0001
+    },
+    "share_strain_max_300": {
+      "kind": "value",
+      "value": 0.5640295495736968,
+      "rtol": 0.0001
+    },
+    "rate_strain_max_300": {
+      "kind": "value",
+      "value": 4.273204016914289,
+      "rtol": 0.0001
+    },
+    "cells_without_200": {
+      "kind": "value",
+      "value": 0.18060848687963157,
+      "rtol": 0.0001
+    },
+    "cells_without_300": {
+      "kind": "value",
+      "value": 0.20079444249675094,
+      "rtol": 0.0001
+    },
+    "cells_with_200": {
+      "kind": "value",
+      "value": 0.018624010097856705,
+      "rtol": 0.0001
+    },
+    "cells_with_300": {
+      "kind": "value",
+      "value": 0.021127091770807332,
+      "rtol": 0.0001
+    },
+    "scheme_dispersion": {
+      "kind": "value",
+      "value": 0.008544949104967723,
+      "rtol": 0.0001
+    },
+    "excess_one_slow": {
+      "kind": "value",
+      "value": 25.49024542643654,
+      "rtol": 0.001
+    },
+    "excess_one_fast": {
+      "kind": "value",
+      "value": 13.822321687408913,
+      "rtol": 0.001
+    },
+    "excess_blocks_slow": {
+      "kind": "value",
+      "value": -4.418373681517773,
+      "rtol": 0.001
+    },
+    "excess_blocks_fast": {
+      "kind": "value",
+      "value": -3.9478759050760037,
+      "rtol": 0.001
+    },
+    "reuse_share_min": {
+      "kind": "value",
+      "value": 0.35673793680457055,
+      "rtol": 0.0001
+    },
+    "reuse_rate_100": {
+      "kind": "value",
+      "value": 11.457559191705524,
+      "rtol": 0.0001
+    }
+  },
+  "quoted": {},
+  "breaks": {
+    "t1_count": [
+      "tables: variances in place of standard deviations",
+      "tables: errors four times the print",
+      "tables: errors a third of the print",
+      "tables: two printed decimals (half unit 5e-3)"
+    ],
+    "sigma_only_count": [
+      "tables: variances in place of standard deviations",
+      "tables: errors four times the print",
+      "tables: errors a third of the print"
+    ],
+    "t1_weakest": [
+      "tables: variances in place of standard deviations",
+      "tables: errors four times the print",
+      "tables: two printed decimals (half unit 5e-3)"
+    ],
+    "t2_count": [
+      "tables: variances in place of standard deviations",
+      "tables: errors four times the print",
+      "tables: errors a third of the print",
+      "tables: two printed decimals (half unit 5e-3)",
+      "tables: error of Case 2'' as printed, 0.335"
+    ],
+    "floor_percent_t100_case1": [
+      "tables: variances in place of standard deviations",
+      "tables: CFD mean 2 % high"
+    ],
+    "floor_percent_t100_case2": [
+      "tables: variances in place of standard deviations",
+      "tables: CFD mean 2 % high"
+    ],
+    "rate_band": [
+      "tables: two printed decimals (half unit 5e-3)"
+    ],
+    "order_count": [
+      "tables: rate without the variance"
+    ],
+    "eps_r_as_defined": [
+      "tables: errors four times the print",
+      "tables: errors a third of the print",
+      "tables: two printed decimals (half unit 5e-3)",
+      "tables: CFD mean 2 % high"
+    ],
+    "eps_r_own_t1": [
+      "tables: errors four times the print",
+      "tables: errors a third of the print",
+      "tables: two printed decimals (half unit 5e-3)",
+      "tables: CFD mean 2 % high"
+    ],
+    "eps_r_own_t2": [
+      "tables: errors four times the print",
+      "tables: errors a third of the print",
+      "tables: two printed decimals (half unit 5e-3)",
+      "tables: error of Case 2'' as printed, 0.335"
+    ],
+    "eps_r_neither": [
+      "tables: errors four times the print",
+      "tables: errors a third of the print",
+      "tables: two printed decimals (half unit 5e-3)",
+      "tables: CFD mean 2 % high"
+    ],
+    "eps_2b_used": [
+      "tables: error of Case 2'' as printed, 0.335"
+    ],
+    "eps_2b_cfd": [
+      "tables: CFD mean 2 % high"
+    ],
+    "eps_r_2b": [
+      "tables: error of Case 2'' as printed, 0.335"
+    ],
+    "outlet_worst_200": [
+      "tables: tank mean in place of the outlet"
+    ],
+    "mean_closest": [
+      "tables: CFD mean 2 % high"
+    ],
+    "mixed_rounds": [
+      "tables: residence time 440 s"
+    ],
+    "common_outside": [
+      "tables: errors a third of the print"
+    ],
+    "floor_t100_case1": [
+      "tables: variances in place of standard deviations",
+      "tables: CFD mean 2 % high"
+    ],
+    "floor_t100_case2": [
+      "tables: variances in place of standard deviations",
+      "tables: CFD mean 2 % high"
+    ],
+    "floor_t100_case3": [
+      "tables: variances in place of standard deviations",
+      "tables: CFD mean 2 % high"
+    ],
+    "floor_t200_case1": [
+      "tables: variances in place of standard deviations",
+      "tables: CFD mean 2 % high"
+    ],
+    "floor_t200_case2": [
+      "tables: variances in place of standard deviations",
+      "tables: CFD mean 2 % high"
+    ],
+    "floor_t200_case3": [
+      "tables: variances in place of standard deviations",
+      "tables: CFD mean 2 % high"
+    ],
+    "floor_t300_case1": [
+      "tables: variances in place of standard deviations",
+      "tables: CFD mean 2 % high"
+    ],
+    "floor_t300_case2": [
+      "tables: variances in place of standard deviations",
+      "tables: CFD mean 2 % high"
+    ],
+    "floor_t300_case3": [
+      "tables: variances in place of standard deviations",
+      "tables: CFD mean 2 % high"
+    ],
+    "floor_t200_case2a": [
+      "tables: variances in place of standard deviations",
+      "tables: CFD mean 2 % high"
+    ],
+    "floor_t200_case2b": [
+      "tables: variances in place of standard deviations",
+      "tables: CFD mean 2 % high"
+    ],
+    "floor_t200_case3a": [
+      "tables: variances in place of standard deviations",
+      "tables: CFD mean 2 % high"
+    ],
+    "floor_t200_case3b": [
+      "tables: variances in place of standard deviations",
+      "tables: CFD mean 2 % high"
+    ],
+    "ratio_t100_case1": [
+      "tables: variances in place of standard deviations",
+      "tables: errors four times the print",
+      "tables: errors a third of the print",
+      "tables: CFD mean 2 % high"
+    ],
+    "ratio_t100_case2": [
+      "tables: variances in place of standard deviations",
+      "tables: errors four times the print",
+      "tables: errors a third of the print",
+      "tables: CFD mean 2 % high"
+    ],
+    "ratio_t100_case3": [
+      "tables: variances in place of standard deviations",
+      "tables: errors four times the print",
+      "tables: errors a third of the print",
+      "tables: CFD mean 2 % high"
+    ],
+    "ratio_t200_case1": [
+      "tables: variances in place of standard deviations",
+      "tables: errors four times the print",
+      "tables: errors a third of the print",
+      "tables: CFD mean 2 % high"
+    ],
+    "ratio_t200_case2": [
+      "tables: variances in place of standard deviations",
+      "tables: errors four times the print",
+      "tables: errors a third of the print",
+      "tables: CFD mean 2 % high"
+    ],
+    "ratio_t200_case3": [
+      "tables: variances in place of standard deviations",
+      "tables: errors four times the print",
+      "tables: errors a third of the print",
+      "tables: CFD mean 2 % high"
+    ],
+    "ratio_t300_case1": [
+      "tables: variances in place of standard deviations",
+      "tables: errors four times the print",
+      "tables: errors a third of the print",
+      "tables: CFD mean 2 % high"
+    ],
+    "ratio_t300_case2": [
+      "tables: variances in place of standard deviations",
+      "tables: errors four times the print",
+      "tables: errors a third of the print",
+      "tables: CFD mean 2 % high"
+    ],
+    "ratio_t300_case3": [
+      "tables: variances in place of standard deviations",
+      "tables: errors four times the print",
+      "tables: errors a third of the print",
+      "tables: CFD mean 2 % high"
+    ],
+    "ratio_t200_case2a": [
+      "tables: variances in place of standard deviations",
+      "tables: errors four times the print",
+      "tables: errors a third of the print",
+      "tables: CFD mean 2 % high"
+    ],
+    "ratio_t200_case2b": [
+      "tables: variances in place of standard deviations",
+      "tables: errors four times the print",
+      "tables: errors a third of the print",
+      "tables: error of Case 2'' as printed, 0.335",
+      "tables: CFD mean 2 % high"
+    ],
+    "ratio_t200_case3a": [
+      "tables: variances in place of standard deviations",
+      "tables: errors four times the print",
+      "tables: errors a third of the print",
+      "tables: CFD mean 2 % high"
+    ],
+    "ratio_t200_case3b": [
+      "tables: variances in place of standard deviations",
+      "tables: errors four times the print",
+      "tables: errors a third of the print",
+      "tables: CFD mean 2 % high"
+    ],
+    "corner_t100_case1": [
+      "tables: variances in place of standard deviations",
+      "tables: errors four times the print",
+      "tables: errors a third of the print",
+      "tables: two printed decimals (half unit 5e-3)",
+      "tables: CFD mean 2 % high"
+    ],
+    "corner_t100_case2": [
+      "tables: variances in place of standard deviations",
+      "tables: errors four times the print",
+      "tables: errors a third of the print",
+      "tables: two printed decimals (half unit 5e-3)",
+      "tables: CFD mean 2 % high"
+    ],
+    "corner_t100_case3": [
+      "tables: variances in place of standard deviations",
+      "tables: errors four times the print",
+      "tables: errors a third of the print",
+      "tables: two printed decimals (half unit 5e-3)",
+      "tables: CFD mean 2 % high"
+    ],
+    "corner_t200_case1": [
+      "tables: variances in place of standard deviations",
+      "tables: errors four times the print",
+      "tables: errors a third of the print",
+      "tables: two printed decimals (half unit 5e-3)",
+      "tables: CFD mean 2 % high"
+    ],
+    "corner_t200_case2": [
+      "tables: variances in place of standard deviations",
+      "tables: errors four times the print",
+      "tables: errors a third of the print",
+      "tables: two printed decimals (half unit 5e-3)",
+      "tables: CFD mean 2 % high"
+    ],
+    "corner_t200_case3": [
+      "tables: variances in place of standard deviations",
+      "tables: errors four times the print",
+      "tables: errors a third of the print",
+      "tables: two printed decimals (half unit 5e-3)",
+      "tables: CFD mean 2 % high"
+    ],
+    "corner_t300_case1": [
+      "tables: variances in place of standard deviations",
+      "tables: errors four times the print",
+      "tables: errors a third of the print",
+      "tables: two printed decimals (half unit 5e-3)",
+      "tables: CFD mean 2 % high"
+    ],
+    "corner_t300_case2": [
+      "tables: variances in place of standard deviations",
+      "tables: errors four times the print",
+      "tables: errors a third of the print",
+      "tables: two printed decimals (half unit 5e-3)",
+      "tables: CFD mean 2 % high"
+    ],
+    "corner_t300_case3": [
+      "tables: variances in place of standard deviations",
+      "tables: errors four times the print",
+      "tables: errors a third of the print",
+      "tables: two printed decimals (half unit 5e-3)",
+      "tables: CFD mean 2 % high"
+    ],
+    "corner_t200_case2a": [
+      "tables: variances in place of standard deviations",
+      "tables: errors four times the print",
+      "tables: errors a third of the print",
+      "tables: two printed decimals (half unit 5e-3)",
+      "tables: CFD mean 2 % high"
+    ],
+    "corner_t200_case2b": [
+      "tables: variances in place of standard deviations",
+      "tables: errors four times the print",
+      "tables: errors a third of the print",
+      "tables: two printed decimals (half unit 5e-3)",
+      "tables: error of Case 2'' as printed, 0.335",
+      "tables: CFD mean 2 % high"
+    ],
+    "corner_t200_case3a": [
+      "tables: variances in place of standard deviations",
+      "tables: errors four times the print",
+      "tables: errors a third of the print",
+      "tables: two printed decimals (half unit 5e-3)",
+      "tables: CFD mean 2 % high"
+    ],
+    "corner_t200_case3b": [
+      "tables: variances in place of standard deviations",
+      "tables: errors four times the print",
+      "tables: errors a third of the print",
+      "tables: two printed decimals (half unit 5e-3)",
+      "tables: CFD mean 2 % high"
+    ],
+    "rate_t100_case1": [
+      "tables: rate without the variance",
+      "tables: CFD mean 2 % high"
+    ],
+    "rate_t100_case2": [
+      "tables: rate without the variance",
+      "tables: CFD mean 2 % high"
+    ],
+    "rate_t100_case3": [
+      "tables: rate without the variance",
+      "tables: CFD mean 2 % high"
+    ],
+    "rate_t200_case1": [
+      "tables: rate without the variance",
+      "tables: CFD mean 2 % high"
+    ],
+    "rate_t200_case2": [
+      "tables: rate without the variance",
+      "tables: CFD mean 2 % high"
+    ],
+    "rate_t200_case3": [
+      "tables: rate without the variance",
+      "tables: CFD mean 2 % high"
+    ],
+    "rate_t300_case1": [
+      "tables: rate without the variance",
+      "tables: CFD mean 2 % high"
+    ],
+    "rate_t300_case2": [
+      "tables: rate without the variance",
+      "tables: CFD mean 2 % high"
+    ],
+    "rate_t300_case3": [
+      "tables: rate without the variance",
+      "tables: CFD mean 2 % high"
+    ],
+    "floor_percent_t300_case1": [
+      "tables: variances in place of standard deviations",
+      "tables: CFD mean 2 % high"
+    ],
+    "floor_percent_t300_case2": [
+      "tables: variances in place of standard deviations",
+      "tables: CFD mean 2 % high"
+    ],
+    "outlet_CFD_100": [
+      "tables: residence time 440 s",
+      "tables: CFD mean 2 % high"
+    ],
+    "outlet_1_100": [
+      "tables: residence time 440 s"
+    ],
+    "outlet_2_100": [
+      "tables: residence time 440 s"
+    ],
+    "outlet_3_100": [
+      "tables: residence time 440 s"
+    ],
+    "outlet_CFD_200": [
+      "tables: residence time 440 s",
+      "tables: CFD mean 2 % high"
+    ],
+    "outlet_1_200": [
+      "tables: residence time 440 s"
+    ],
+    "outlet_2_200": [
+      "tables: residence time 440 s"
+    ],
+    "outlet_3_200": [
+      "tables: residence time 440 s"
+    ],
+    "outlet_CFD_300": [
+      "tables: residence time 440 s",
+      "tables: CFD mean 2 % high"
+    ],
+    "outlet_1_300": [
+      "tables: residence time 440 s"
+    ],
+    "outlet_2_300": [
+      "tables: residence time 440 s"
+    ],
+    "outlet_3_300": [
+      "tables: residence time 440 s"
+    ],
+    "outlet_dev_1_200": [
+      "tables: residence time 440 s",
+      "tables: tank mean in place of the outlet",
+      "tables: CFD mean 2 % high"
+    ],
+    "outlet_dev_2_200": [
+      "tables: residence time 440 s",
+      "tables: tank mean in place of the outlet",
+      "tables: CFD mean 2 % high"
+    ],
+    "outlet_dev_3_200": [
+      "tables: residence time 440 s",
+      "tables: tank mean in place of the outlet",
+      "tables: CFD mean 2 % high"
+    ],
+    "mean_dev_1_100": [
+      "tables: CFD mean 2 % high"
+    ],
+    "mean_dev_2_100": [
+      "tables: CFD mean 2 % high"
+    ],
+    "mean_dev_3_100": [
+      "tables: CFD mean 2 % high"
+    ],
+    "mean_dev_1_200": [
+      "tables: CFD mean 2 % high"
+    ],
+    "mean_dev_2_200": [
+      "tables: CFD mean 2 % high"
+    ],
+    "mean_dev_3_200": [
+      "tables: CFD mean 2 % high"
+    ],
+    "mean_dev_1_300": [
+      "tables: CFD mean 2 % high"
+    ],
+    "mean_dev_2_300": [
+      "tables: CFD mean 2 % high"
+    ],
+    "mean_dev_3_300": [
+      "tables: CFD mean 2 % high"
+    ],
+    "sigma_factor_min": [
+      "tables: variances in place of standard deviations",
+      "tables: errors four times the print",
+      "tables: errors a third of the print"
+    ],
+    "sigma_factor_max": [
+      "tables: variances in place of standard deviations",
+      "tables: errors four times the print",
+      "tables: errors a third of the print"
+    ],
+    "common_low": [
+      "tables: variances in place of standard deviations",
+      "tables: errors four times the print",
+      "tables: errors a third of the print",
+      "tables: CFD mean 2 % high"
+    ],
+    "common_high": [
+      "tables: variances in place of standard deviations",
+      "tables: errors four times the print",
+      "tables: errors a third of the print",
+      "tables: error of Case 2'' as printed, 0.335",
+      "tables: CFD mean 2 % high"
+    ],
+    "other_time_case1": [
+      "tables: variances in place of standard deviations",
+      "tables: errors four times the print",
+      "tables: errors a third of the print",
+      "tables: CFD mean 2 % high"
+    ],
+    "other_time_case2": [
+      "tables: variances in place of standard deviations",
+      "tables: errors four times the print",
+      "tables: errors a third of the print",
+      "tables: CFD mean 2 % high"
+    ],
+    "hidden_min": [
+      "tables: errors four times the print",
+      "tables: errors a third of the print",
+      "tables: CFD mean 2 % high"
+    ],
+    "hidden_max": [
+      "tables: errors four times the print",
+      "tables: errors a third of the print",
+      "tables: CFD mean 2 % high"
+    ],
+    "mabs_least_max_t200_case2": [
+      "tables: variances in place of standard deviations",
+      "tables: errors four times the print",
+      "tables: errors a third of the print",
+      "tables: CFD mean 2 % high"
+    ],
+    "rate_mixed_100": [
+      "tables: rate without the variance",
+      "tables: CFD mean 2 % high"
+    ],
+    "rate_mixed_200": [
+      "tables: rate without the variance",
+      "tables: CFD mean 2 % high"
+    ],
+    "rate_mixed_300": [
+      "tables: rate without the variance",
+      "tables: CFD mean 2 % high"
+    ],
+    "sec_sigma_dev": [
+      "sections: colour scale read as 0 to 0.5"
+    ],
+    "sec_ratio_min": [
+      "tables: errors four times the print",
+      "sections: colour scale read as 0 to 0.5",
+      "sections: each case against itself blurred to 1 m",
+      "sections: mean absolute difference for the rms"
+    ],
+    "sec_low_count": [
+      "sections: no border cells dropped"
+    ],
+    "sec_low_cfd_max": [
+      "sections: colour scale read as 0 to 0.5",
+      "sections: no border cells dropped"
+    ],
+    "sec_low_case_max": [
+      "sections: colour scale read as 0 to 0.5",
+      "sections: no border cells dropped"
+    ],
+    "sec_dsigma_min": [
+      "sections: colour scale read as 0 to 0.5",
+      "sections: no border cells dropped"
+    ],
+    "sec_dsigma_max": [
+      "sections: colour scale read as 0 to 0.5",
+      "sections: no border cells dropped"
+    ],
+    "mabs_cell_2_min": [
+      "tables: errors four times the print",
+      "tables: CFD mean 2 % high",
+      "sections: colour scale read as 0 to 0.5"
+    ],
+    "mabs_cell_2_max": [
+      "tables: errors four times the print",
+      "tables: CFD mean 2 % high",
+      "sections: colour scale read as 0 to 0.5"
+    ],
+    "mabs_drawn_2_max": [
+      "sections: colour scale read as 0 to 0.5"
+    ],
+    "mabs_unreached": [
+      "tables: errors four times the print"
+    ],
+    "two_layers_worst_3_b3": [
+      "sections: colour scale read as 0 to 0.5"
+    ],
+    "two_layers_worst_count_b3": [
+      "tables: errors four times the print",
+      "sections: colour scale read as 0 to 0.5"
+    ],
+    "sec_order": [
+      "sections: each case against itself blurred to 1 m"
+    ],
+    "two_layers_count": [
+      "tables: errors four times the print",
+      "sections: colour scale read as 0 to 0.5"
+    ],
+    "two_layers_worst_count": [
+      "tables: errors four times the print",
+      "sections: colour scale read as 0 to 0.5",
+      "sections: mean absolute difference for the rms"
+    ],
+    "smooth_needed": [
+      "tables: errors four times the print"
+    ],
+    "smooth_5": [
+      "sections: each case against itself blurred to 1 m"
+    ],
+    "smooth_10": [
+      "sections: each case against itself blurred to 1 m"
+    ],
+    "mabs_cell_1": [
+      "tables: errors four times the print",
+      "tables: CFD mean 2 % high",
+      "sections: colour scale read as 0 to 0.5",
+      "sections: no border cells dropped"
+    ],
+    "mabs_cell_2": [
+      "tables: errors four times the print",
+      "tables: CFD mean 2 % high",
+      "sections: colour scale read as 0 to 0.5",
+      "sections: no border cells dropped"
+    ],
+    "sec_ratio_max": [
+      "tables: errors four times the print",
+      "sections: colour scale read as 0 to 0.5",
+      "sections: each case against itself blurred to 1 m",
+      "sections: mean absolute difference for the rms"
+    ],
+    "sec_factor_min": [
+      "tables: errors four times the print",
+      "sections: colour scale read as 0 to 0.5",
+      "sections: no border cells dropped"
+    ],
+    "sec_factor_max": [
+      "tables: errors four times the print",
+      "sections: colour scale read as 0 to 0.5",
+      "sections: no border cells dropped"
+    ],
+    "two_layers_1": [
+      "sections: colour scale read as 0 to 0.5",
+      "sections: mean absolute difference for the rms",
+      "sections: no border cells dropped"
+    ],
+    "two_layers_2": [
+      "sections: colour scale read as 0 to 0.5",
+      "sections: mean absolute difference for the rms",
+      "sections: no border cells dropped"
+    ],
+    "two_layers_3": [
+      "sections: colour scale read as 0 to 0.5",
+      "sections: mean absolute difference for the rms",
+      "sections: no border cells dropped"
+    ],
+    "two_layers_worst_1": [
+      "sections: colour scale read as 0 to 0.5",
+      "sections: mean absolute difference for the rms",
+      "sections: no border cells dropped"
+    ],
+    "two_layers_worst_2": [
+      "sections: colour scale read as 0 to 0.5",
+      "sections: mean absolute difference for the rms",
+      "sections: no border cells dropped"
+    ],
+    "two_layers_worst_3": [
+      "sections: colour scale read as 0 to 0.5",
+      "sections: mean absolute difference for the rms",
+      "sections: no border cells dropped"
+    ],
+    "ms_other_layers_1": [
+      "tables: errors four times the print",
+      "sections: colour scale read as 0 to 0.5",
+      "sections: no border cells dropped"
+    ],
+    "ms_other_layers_2": [
+      "tables: errors four times the print",
+      "sections: colour scale read as 0 to 0.5",
+      "sections: no border cells dropped"
+    ],
+    "ms_other_layers_3": [
+      "tables: errors four times the print",
+      "sections: colour scale read as 0 to 0.5",
+      "sections: no border cells dropped"
+    ],
+    "zone_average_layers_1": [
+      "sections: colour scale read as 0 to 0.5",
+      "sections: no border cells dropped"
+    ],
+    "zone_average_layers_2": [
+      "sections: colour scale read as 0 to 0.5",
+      "sections: no border cells dropped"
+    ],
+    "zone_average_layers_3": [
+      "sections: colour scale read as 0 to 0.5",
+      "sections: no border cells dropped"
+    ],
+    "sec_sigma_fig5_CFD": [
+      "sections: colour scale read as 0 to 0.5",
+      "sections: no border cells dropped"
+    ],
+    "sec_sigma_fig5_1": [
+      "sections: colour scale read as 0 to 0.5",
+      "sections: no border cells dropped"
+    ],
+    "sec_sigma_fig5_2": [
+      "sections: colour scale read as 0 to 0.5",
+      "sections: no border cells dropped"
+    ],
+    "sec_sigma_fig5_3": [
+      "sections: colour scale read as 0 to 0.5",
+      "sections: no border cells dropped"
+    ],
+    "sec_sigma_fig6_CFD": [
+      "sections: colour scale read as 0 to 0.5",
+      "sections: no border cells dropped"
+    ],
+    "sec_sigma_fig6_1": [
+      "sections: colour scale read as 0 to 0.5",
+      "sections: no border cells dropped"
+    ],
+    "sec_sigma_fig6_2": [
+      "sections: colour scale read as 0 to 0.5",
+      "sections: no border cells dropped"
+    ],
+    "sec_sigma_fig6_3": [
+      "sections: colour scale read as 0 to 0.5",
+      "sections: no border cells dropped"
+    ],
+    "sec_rms_fig5_1": [
+      "sections: colour scale read as 0 to 0.5",
+      "sections: no border cells dropped"
+    ],
+    "sec_rms_fig5_2": [
+      "sections: colour scale read as 0 to 0.5",
+      "sections: no border cells dropped"
+    ],
+    "sec_rms_fig5_3": [
+      "sections: colour scale read as 0 to 0.5",
+      "sections: no border cells dropped"
+    ],
+    "sec_rms_fig6_1": [
+      "sections: colour scale read as 0 to 0.5",
+      "sections: no border cells dropped"
+    ],
+    "sec_rms_fig6_2": [
+      "sections: colour scale read as 0 to 0.5",
+      "sections: no border cells dropped"
+    ],
+    "sec_rms_fig6_3": [
+      "sections: colour scale read as 0 to 0.5",
+      "sections: no border cells dropped"
+    ],
+    "reuse_rate_gap": [
+      "tables: rate without the variance"
+    ],
+    "reuse_share_max": [
+      "floor on the second flow: sum in place of the difference of sigma"
+    ],
+    "reuse_share_min": [
+      "second flow: circulation not reversed",
+      "floor on the second flow: sum in place of the difference of sigma"
+    ],
+    "reuse_rate_100": [
+      "second flow: circulation not reversed"
+    ],
+    "order_min": [
+      "field: first-order upwind"
+    ],
+    "order_max": [
+      "field: first-order upwind"
+    ],
+    "order_ref_min": [
+      "field: first-order upwind",
+      "field: dispersion 10 % high"
+    ],
+    "order_ref_max": [
+      "field: first-order upwind",
+      "field: dispersion 10 % high"
+    ],
+    "limit_gap_mean": [
+      "field: first-order upwind",
+      "field: dispersion 10 % high"
+    ],
+    "limit_gap_sigma": [
+      "field: first-order upwind",
+      "field: dispersion 10 % high"
+    ],
+    "fit_rms": [
+      "field: first-order upwind",
+      "field: dispersion 10 % high"
+    ],
+    "order_mean_100": [
+      "field: first-order upwind"
+    ],
+    "order_mean_200": [
+      "field: first-order upwind",
+      "field: dispersion 10 % high"
+    ],
+    "order_mean_300": [
+      "field: first-order upwind",
+      "field: dispersion 10 % high"
+    ],
+    "order_sigma_100": [
+      "field: first-order upwind"
+    ],
+    "order_sigma_200": [
+      "field: first-order upwind"
+    ],
+    "order_sigma_300": [
+      "field: first-order upwind"
+    ],
+    "order_third_100": [
+      "field: first-order upwind"
+    ],
+    "order_third_200": [
+      "field: first-order upwind"
+    ],
+    "order_third_300": [
+      "field: first-order upwind"
+    ],
+    "order_ref_mean_100": [
+      "field: first-order upwind",
+      "field: dispersion 10 % high"
+    ],
+    "order_ref_mean_200": [
+      "field: first-order upwind",
+      "field: dispersion 10 % high"
+    ],
+    "order_ref_mean_300": [
+      "field: first-order upwind",
+      "field: dispersion 10 % high"
+    ],
+    "order_ref_sigma_100": [
+      "field: first-order upwind",
+      "field: dispersion 10 % high"
+    ],
+    "order_ref_sigma_200": [
+      "field: first-order upwind",
+      "field: dispersion 10 % high"
+    ],
+    "order_ref_sigma_300": [
+      "field: first-order upwind",
+      "field: dispersion 10 % high"
+    ],
+    "order_ref_third_100": [
+      "field: first-order upwind",
+      "field: dispersion 10 % high"
+    ],
+    "order_ref_third_200": [
+      "field: first-order upwind",
+      "field: dispersion 10 % high"
+    ],
+    "order_ref_third_300": [
+      "field: first-order upwind",
+      "field: dispersion 10 % high"
+    ],
+    "roundoff_share": [
+      "companion only: dispersion 0.1 % high"
+    ],
+    "balance_gap": [
+      "companion only: dispersion 0.1 % high",
+      "balance only: outlet read one cell upstream"
+    ],
+    "count_tracer_n50": [
+      "field: circulation strength 2.0",
+      "zoning: tolerances half as large again"
+    ],
+    "disp_lowers_big_02": [
+      "2500 zones: dispersion in the model without it",
+      "zones: no dispersion in the models that should have it"
+    ],
+    "disp_raises_small_02_chosen": [
+      "field: circulation strength 2.0",
+      "2500 zones: dispersion in the model without it",
+      "zones: no dispersion in the models that should have it",
+      "sensitivity, not a defect: small dispersion 0.02 in place of 0.004"
+    ],
+    "disp_raises_small_02_other": [
+      "2500 zones: dispersion in the model without it",
+      "zones: no dispersion in the models that should have it",
+      "sensitivity, not a defect: small dispersion 0.02 in place of 0.004",
+      "second flow: circulation not reversed"
+    ],
+    "disp_raises_big_m1_chosen": [
+      "field: circulation strength 2.0",
+      "2500 zones: dispersion in the model without it",
+      "zones: no dispersion in the models that should have it"
+    ],
+    "disp_raises_big_m1_other": [
+      "2500 zones: dispersion in the model without it",
+      "zones: no dispersion in the models that should have it",
+      "second flow: circulation not reversed"
+    ],
+    "refine_rises_small": [
+      "2500 zones: dispersion in the model without it"
+    ],
+    "crit_above": [
+      "sensitivity, not a defect: small dispersion 0.02 in place of 0.004"
+    ],
+    "crit_above_lowered": [
+      "2500 zones: dispersion in the model without it",
+      "zones: no dispersion in the models that should have it",
+      "sensitivity, not a defect: small dispersion 0.02 in place of 0.004"
+    ],
+    "crit_below": [
+      "sensitivity, not a defect: small dispersion 0.02 in place of 0.004"
+    ],
+    "crit_below_raised": [
+      "field: circulation strength 2.0",
+      "2500 zones: dispersion in the model without it",
+      "zones: no dispersion in the models that should have it",
+      "sensitivity, not a defect: small dispersion 0.02 in place of 0.004"
+    ],
+    "refine_falls_small": [
+      "sensitivity, not a defect: small dispersion 0.02 in place of 0.004"
+    ],
+    "split_gap": [
+      "zone averages: zones not weighted by volume"
+    ],
+    "count_tracer": [
+      "field: circulation strength 2.0",
+      "zoning: tolerances half as large again"
+    ],
+    "count_strain": [
+      "zoning: strain tolerance 0.5 1/s2"
+    ],
+    "count_strain_max": [
+      "zoning: strain tolerance 0.5 1/s2"
+    ],
+    "share_worst": [
+      "floor: one zone in place of the 100 blocks"
+    ],
+    "cells_without_100": [
+      "2500 zones: dispersion in the model without it"
+    ],
+    "cells_with_100": [
+      "2500 zones: half the dispersion between zones"
+    ],
+    "cells_worse": [
+      "2500 zones: dispersion in the model without it"
+    ],
+    "rms_one_100": [
+      "field: circulation strength 2.0"
+    ],
+    "rate_one_100": [
+      "field: circulation strength 2.0"
+    ],
+    "rms_one_200": [
+      "field: circulation strength 2.0"
+    ],
+    "rate_one_200": [
+      "field: circulation strength 2.0"
+    ],
+    "rms_one_300": [
+      "field: circulation strength 2.0"
+    ],
+    "rate_one_300": [
+      "field: circulation strength 2.0"
+    ],
+    "rms_blocks_100": [
+      "field: circulation strength 2.0"
+    ],
+    "share_blocks_100": [
+      "field: circulation strength 2.0"
+    ],
+    "rate_blocks_100": [
+      "field: circulation strength 2.0"
+    ],
+    "rms_blocks_200": [
+      "field: circulation strength 2.0"
+    ],
+    "share_blocks_200": [
+      "field: circulation strength 2.0"
+    ],
+    "rate_blocks_200": [
+      "field: circulation strength 2.0"
+    ],
+    "rms_blocks_300": [
+      "field: circulation strength 2.0"
+    ],
+    "share_blocks_300": [
+      "field: circulation strength 2.0"
+    ],
+    "rate_blocks_300": [
+      "field: circulation strength 2.0"
+    ],
+    "rms_tracer_100": [
+      "field: circulation strength 2.0",
+      "zoning: tolerances half as large again"
+    ],
+    "share_tracer_100": [
+      "field: circulation strength 2.0",
+      "zoning: tolerances half as large again"
+    ],
+    "rate_tracer_100": [
+      "field: circulation strength 2.0",
+      "zoning: tolerances half as large again"
+    ],
+    "rms_tracer_200": [
+      "field: circulation strength 2.0",
+      "zoning: tolerances half as large again"
+    ],
+    "share_tracer_200": [
+      "field: circulation strength 2.0",
+      "zoning: tolerances half as large again"
+    ],
+    "rate_tracer_200": [
+      "field: circulation strength 2.0",
+      "zoning: tolerances half as large again"
+    ],
+    "rms_tracer_300": [
+      "field: circulation strength 2.0",
+      "zoning: tolerances half as large again"
+    ],
+    "share_tracer_300": [
+      "field: circulation strength 2.0",
+      "zoning: tolerances half as large again"
+    ],
+    "rate_tracer_300": [
+      "field: circulation strength 2.0",
+      "zoning: tolerances half as large again"
+    ],
+    "rms_strain_100": [
+      "field: circulation strength 2.0",
+      "zoning: strain tolerance 0.5 1/s2"
+    ],
+    "share_strain_100": [
+      "field: circulation strength 2.0",
+      "zoning: strain tolerance 0.5 1/s2"
+    ],
+    "rate_strain_100": [
+      "field: circulation strength 2.0",
+      "zoning: strain tolerance 0.5 1/s2"
+    ],
+    "rms_strain_200": [
+      "field: circulation strength 2.0",
+      "zoning: strain tolerance 0.5 1/s2"
+    ],
+    "share_strain_200": [
+      "field: circulation strength 2.0",
+      "zoning: strain tolerance 0.5 1/s2"
+    ],
+    "rate_strain_200": [
+      "field: circulation strength 2.0",
+      "zoning: strain tolerance 0.5 1/s2"
+    ],
+    "rms_strain_300": [
+      "field: circulation strength 2.0",
+      "zoning: strain tolerance 0.5 1/s2"
+    ],
+    "share_strain_300": [
+      "field: circulation strength 2.0",
+      "zoning: strain tolerance 0.5 1/s2"
+    ],
+    "rate_strain_300": [
+      "field: circulation strength 2.0",
+      "zoning: strain tolerance 0.5 1/s2"
+    ],
+    "rms_strain_max_100": [
+      "field: circulation strength 2.0",
+      "zoning: strain tolerance 0.5 1/s2"
+    ],
+    "share_strain_max_100": [
+      "field: circulation strength 2.0",
+      "zoning: strain tolerance 0.5 1/s2"
+    ],
+    "rate_strain_max_100": [
+      "field: circulation strength 2.0",
+      "zoning: strain tolerance 0.5 1/s2"
+    ],
+    "rms_strain_max_200": [
+      "field: circulation strength 2.0",
+      "zoning: strain tolerance 0.5 1/s2"
+    ],
+    "share_strain_max_200": [
+      "field: circulation strength 2.0",
+      "zoning: strain tolerance 0.5 1/s2"
+    ],
+    "rate_strain_max_200": [
+      "field: circulation strength 2.0",
+      "zoning: strain tolerance 0.5 1/s2"
+    ],
+    "rms_strain_max_300": [
+      "field: circulation strength 2.0",
+      "zoning: strain tolerance 0.5 1/s2"
+    ],
+    "share_strain_max_300": [
+      "field: circulation strength 2.0",
+      "zoning: strain tolerance 0.5 1/s2"
+    ],
+    "rate_strain_max_300": [
+      "field: circulation strength 2.0",
+      "zoning: strain tolerance 0.5 1/s2"
+    ],
+    "cells_without_200": [
+      "field: circulation strength 2.0",
+      "2500 zones: dispersion in the model without it"
+    ],
+    "cells_without_300": [
+      "field: circulation strength 2.0",
+      "2500 zones: dispersion in the model without it"
+    ],
+    "cells_with_200": [
+      "field: circulation strength 2.0",
+      "2500 zones: half the dispersion between zones"
+    ],
+    "cells_with_300": [
+      "field: circulation strength 2.0",
+      "2500 zones: half the dispersion between zones"
+    ],
+    "scheme_dispersion": [
+      "field: circulation strength 2.0"
+    ],
+    "network_gap": [
+      "summed matrix only: net flows between zones"
+    ],
+    "one_zone_gap": [
+      "Eq. 9 only: tank volume 1 % high"
+    ],
+    "newton_gap": [
+      "reaction: rate constant 1 % high in the newton route only"
+    ],
+    "production_grid": [
+      "reaction: rate constant 1 % high on the finer grid only"
+    ],
+    "excess_fall": [
+      "reaction: 100 blocks in place of the one zone",
+      "reaction: slow rate constant halved in the zone models only"
+    ],
+    "excess_one_slow": [
+      "reaction: rate constant doubled in the zone models only",
+      "reaction: 100 blocks in place of the one zone",
+      "reaction: slow rate constant halved in the zone models only"
+    ],
+    "excess_one_fast": [
+      "reaction: rate constant doubled in the zone models only",
+      "reaction: 100 blocks in place of the one zone"
+    ],
+    "excess_blocks_slow": [
+      "reaction: rate constant doubled in the zone models only",
+      "reaction: slow rate constant halved in the zone models only"
+    ],
+    "excess_blocks_fast": [
+      "reaction: rate constant doubled in the zone models only"
+    ],
+    "jacobian_error": [
+      "reaction: derivative of the rate 1 % high in the Jacobian"
+    ]
+  },
+  "rows": {
+    "defined": 36,
+    "recorded": 36
+  }
+}

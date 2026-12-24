@@ -262,8 +262,16 @@ def eff_shoot(deff, p, nt_guess=(1.8e-3, 3.3e-3), rtol=1e-12):
 
 
 # ---------------------------------------------------------------- friction-free, binary, linear (E8, E12, E13)
+def _require_zero_top(p):
+    """The friction-free and binary closed forms assume zero vapour fractions at the top."""
+    if np.any(np.asarray(p["yd"]) != 0.0):
+        raise ValueError("this route assumes zero vapour fractions at the top of the tube; for another top "
+                         "composition use ms_fluxes(p, inv12=0.0, form='e6') with ms_profile_aug")
+
+
 def nofric_fluxes(p):
     """E8: with ``1/D_12 = 0``, ``N_i = (c_t D_i3 / l) y_i0 ln(1/y30) / (1 - y30)`` (top air fraction 1)."""
+    _require_zero_top(p)
     y30 = 1.0 - p["y0"].sum()
     return np.array([c_total(p) * p["D"][i, 2] / p["L"] * p["y0"][i] * np.log(1.0 / y30) / (1.0 - y30)
                      for i in range(2)])
@@ -271,6 +279,7 @@ def nofric_fluxes(p):
 
 def nofric_profile(eta, p):
     """E8: ``y_i = y_i0 (1 - y3(eta)) / (1 - y30)``, ``y3 = y30^(1 - eta)``: the ratio y1/y2 stays y10/y20."""
+    _require_zero_top(p)
     y30 = 1.0 - p["y0"].sum()
     y3 = y30 ** (1.0 - eta)
     return np.array([p["y0"][0] * (1 - y3) / (1 - y30), p["y0"][1] * (1 - y3) / (1 - y30), y3])
@@ -278,6 +287,7 @@ def nofric_profile(eta, p):
 
 def nofric_dprofile(eta, p):
     """``dy/d eta`` of E8."""
+    _require_zero_top(p)
     y30 = 1.0 - p["y0"].sum()
     g = np.log(1.0 / y30) * y30 ** (1.0 - eta)
     return np.array([-p["y0"][0] * g / (1 - y30), -p["y0"][1] * g / (1 - y30), g])
@@ -285,6 +295,7 @@ def nofric_dprofile(eta, p):
 
 def binary_profile(eta, p):
     """E13: each vapour with only its own Stefan flux, ``1 - y_i = (1 - y_i0)^(1 - eta)`` (top y_i = 0)."""
+    _require_zero_top(p)
     y = [1.0 - (1.0 - p["y0"][i]) ** (1.0 - eta) for i in range(2)]
     return np.array([y[0], y[1], 1.0 - y[0] - y[1]])
 
@@ -296,13 +307,17 @@ def binary_fluxes(p):
 
 
 def linear_profile(eta, p):
-    """E12: constant effective diffusivity and no convective term, Eq 8.6.11: linear profiles."""
+    """E12: constant diffusivity and no convective term: linear profiles (the profiles of Eq 8.6.11)."""
     y = [p["y0"][i] + (p["yd"][i] - p["y0"][i]) * eta for i in range(2)]
     return np.array([y[0], y[1], 1.0 - y[0] - y[1]])
 
 
 def linear_fluxes(p):
-    """Eq 8.6.11 with ``D_i,eff = D_i3``: ``N_i = c_t D_i3 (y_i0 - y_i,top) / l``."""
+    """Linear route, constant ``D_i3`` and no convective term: ``N_i = c_t D_i3 (y_i0 - y_i,top) / l``.
+
+    The profiles are those of Eq 8.6.11; its ``D_i,eff`` is defined by the molar flux (Eq 6.1.2) and contains
+    the convection, so these fluxes are not those of Eq 8.6.11.
+    """
     return np.array([c_total(p) * p["D"][i, 2] / p["L"] * (p["y0"][i] - p["yd"][i]) for i in range(2)])
 
 
@@ -399,6 +414,17 @@ def series_t(r_route, r_ref, k):
     return float(m.mean() / (m.std(ddof=1) / np.sqrt(len(m))))
 
 
+def station_t(r_route, r_ref, station):
+    """t of the mean ``r_route^2 - r_ref^2`` with the measuring station as the unit.
+
+    The points of one station share a position, so their squared-residual differences are averaged per
+    station first; the degrees of freedom are the number of stations minus one.
+    """
+    dd = r_route ** 2 - r_ref ** 2
+    m = np.array([dd[station == s].mean() for s in np.unique(station)])
+    return float(m.mean() / (m.std(ddof=1) / np.sqrt(len(m))))
+
+
 def paired_t(r_route, r_ref):
     """Paired t of ``r_route^2 - r_ref^2`` at point level (the points are not independent: see the page)."""
     dd = r_route ** 2 - r_ref ** 2
@@ -488,13 +514,17 @@ def half_units(x, printed):
 ROUTE_NAMES = ("ms", "nofric", "eff", "wilke", "binary", "linear")
 
 
-def route_set(p, eff_bootstrap="interface"):
-    """The six routes of the page at the parameters ``p``.
+def route_set(p, eff_bootstrap="interface", wilke_at="mean"):
+    """The six routes of the page at the parameters ``p``, plus ``wilke_interface``.
 
     ``ms`` Maxwell-Stefan (E5); ``nofric`` Maxwell-Stefan without acetone-methanol friction (E8);
     ``eff`` Example 8.6.1 (dilute effective diffusivities D_i3, E9, E10); ``wilke`` the same route
-    with Wilke diffusivities at the interface composition (E11); ``binary`` each vapour with only
-    its own Stefan flux (E13); ``linear`` no convection in the profile (E12).
+    with Wilke diffusivities (Eq 6.1.14, derived for one species moving through stagnant ones) evaluated at
+    ``wilke_at``: ``"mean"``, the arithmetic mean of the interface and top compositions (the "suitably
+    averaged composition" of p. 205), or ``"interface"`` (E11); ``wilke_interface`` is always the
+    interface evaluation; ``binary`` each vapour with only its own Stefan flux (E13); ``linear`` no
+    convection in the profile (E12). ``nofric`` and ``binary`` assume zero vapour fractions at the top and
+    raise ``ValueError`` otherwise.
 
     Returns
     -------
@@ -505,8 +535,16 @@ def route_set(p, eff_bootstrap="interface"):
     deff = np.array([p["D"][0, 2], p["D"][1, 2]])
     n_eff, nt_eff = eff_fluxes(deff, p, eff_bootstrap)
     x_int = np.array([p["y0"][0], p["y0"][1], 1.0 - p["y0"].sum()])
-    dw = wilke_deff(x_int, p)
-    n_w, nt_w = eff_fluxes(dw, p, eff_bootstrap)
+    x_top = np.array([p["yd"][0], p["yd"][1], 1.0 - p["yd"].sum()])
+    if wilke_at not in ("mean", "interface"):
+        raise ValueError(f"wilke_at must be 'mean' or 'interface', not {wilke_at!r}")
+    dwi = wilke_deff(x_int, p)
+    n_wi, nt_wi = eff_fluxes(dwi, p, eff_bootstrap)
+    if wilke_at == "interface":
+        dw, n_w, nt_w = dwi, n_wi, nt_wi
+    else:
+        dw = wilke_deff(0.5 * (x_int + x_top), p)
+        n_w, nt_w = eff_fluxes(dw, p, eff_bootstrap)
     lin = lambda e: linear_profile(e, p)
     dlin = lambda e: np.array([p["yd"][0] - p["y0"][0], p["yd"][1] - p["y0"][1],
                                -(p["yd"] - p["y0"]).sum()])
@@ -523,6 +561,8 @@ def route_set(p, eff_bootstrap="interface"):
                  N=n_eff, nt=nt_eff, deff=deff),
         wilke=dict(profile=lambda e: eff_profile(nt_w, dw, e, p), dprofile=lambda e: eff_dprofile(nt_w, dw, e, p),
                    N=n_w, nt=nt_w, deff=dw),
+        wilke_interface=dict(profile=lambda e: eff_profile(nt_wi, dwi, e, p),
+                             dprofile=lambda e: eff_dprofile(nt_wi, dwi, e, p), N=n_wi, nt=nt_wi, deff=dwi),
         binary=dict(profile=lambda e: binary_profile(e, p), dprofile=dbin, N=binary_fluxes(p)),
         linear=dict(profile=lin, dprofile=dlin, N=linear_fluxes(p)),
     )

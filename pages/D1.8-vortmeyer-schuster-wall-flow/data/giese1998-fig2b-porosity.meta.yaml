@@ -1,0 +1,36 @@
+dataset_id: giese1998-fig2b-porosity
+title: 'Fig. 2b: drawn porosity curve of the bed of deformed spheres'
+status: complete
+provenance_tier:
+  tier: 4
+  note: DIGITISED figure reads, not data tables.
+source:
+  authors:
+  - Giese, M.
+  - Rottschäfer, K.
+  - Vortmeyer, D.
+  year: 1998
+  title: Measured and modeled superficial flow profiles in packed beds with liquid flow
+  container: AIChE Journal 44(2), 484-490
+  doi: 10.1002/aic.690440225
+  access: Publisher PDF held outside the repository, lawful access. No PDF and no page image is stored in this repository.
+  licence: all rights reserved (facts extracted; no figure or page image is reproduced)
+acquisition:
+  method: digitised
+  resolution: 300 ppi; 1 px = 0.009 in distance
+  figure: Fig. 2b, journal page 486
+  tool: poppler pdftoppm (300 ppi); centre of the drawn line per pixel column
+  procedure: Points along the drawn line; where a marker covers the line it was read by eye.
+  operator: fix round (Claude Sonnet 5.6, assisted)
+  date: '2026-12-24'
+  estimated_error: +-0.02 in porosity, +-0.02 in distance
+  completeness: the drawn line from the wall to 4.4 d_p
+  second_look: 'Read once; the value at the wall (0.79) and at 0.05 d_p were checked by eye on an enlarged image.'
+conditions: The line drawn by the authors through their measured points.
+columns:
+- name: wall_distance_over_dp
+  unit: '-'
+  description: distance from the wall
+- name: porosity
+  unit: '-'
+  description: porosity

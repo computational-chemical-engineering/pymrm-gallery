@@ -1,0 +1,58 @@
+dataset_id: gupta2006-fig8-polarisation
+title: 'Fig. 8 of Gupta et al. (2006): partial currents of Hori et al. (1989) and calculated surface state'
+status: complete
+source:
+  authors:
+  - Gupta, N.
+  - Gattrell, M.
+  - MacDougall, B.
+  year: 2006
+  title: Calculation for the cathode surface concentrations in the electrochemical reduction of CO2 in KHCO3 solutions
+  container: Journal of Applied Electrochemistry 36(2), 161-172
+  doi: 10.1007/s10800-005-9058-y
+  access: PDF held outside the repository, lawful access. No PDF and no page image is stored in this repository.
+  licence: all rights reserved (facts extracted; no figure or page image is reproduced)
+acquisition:
+  method: digitised
+  resolution: "read by eye on a three-fold enlargement of a 150 dpi image"
+  figure: Fig. 8, journal page 169
+  tool: read by eye on a three-fold enlargement; pixel rows stored in digitise_gupta.py (kept with the maintainers' build notes)
+  procedure: 150 dpi grey JPEG with logarithmic axes. Symbol centres read by eye before the model was run at these
+    conditions.
+  operator: Claude Opus 5.6 (assisted)
+  date: '2026-12-24'
+  estimated_error: 3 % in the currents; 0.01 pH; 1 % in CO2; 3 mV
+  completeness: all 14 potentials; 0 where no symbol is drawn
+conditions: Partial currents are MEASUREMENTS of Hori et al. (1989), read second hand; surface pH and CO2 are MODEL
+  results. 0.1 M KHCO3, CO2 bubbled.
+columns:
+- name: E_V_SHE
+  unit: V
+  description: potential against SHE
+- name: j_total_A_m2
+  unit: A/m2
+  description: total current density
+- name: j_h2_A_m2
+  unit: A/m2
+  description: partial current of hydrogen
+- name: j_hcoo_A_m2
+  unit: A/m2
+  description: partial current of formate
+- name: j_co_A_m2
+  unit: A/m2
+  description: partial current of CO
+- name: j_c2h4_A_m2
+  unit: A/m2
+  description: partial current of ethylene
+- name: j_ch4_A_m2
+  unit: A/m2
+  description: partial current of methane
+- name: surface_pH
+  unit: '-'
+  description: calculated surface pH
+- name: co2_M
+  unit: mol/L
+  description: calculated surface CO2
+redistribution_basis: >
+  Numerical values are facts, not protected by copyright; the points were extracted for scientific research. The
+  original figure image is not reproduced.

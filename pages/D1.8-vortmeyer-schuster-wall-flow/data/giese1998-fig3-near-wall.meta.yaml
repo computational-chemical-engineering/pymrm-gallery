@@ -1,0 +1,45 @@
+dataset_id: giese1998-fig3-near-wall
+title: 'Fig. 3: measured velocities nearest the wall in a bed of spheres'
+status: complete
+provenance_tier:
+  tier: 4
+  note: DIGITISED figure reads, not data tables.
+source:
+  authors:
+  - Giese, M.
+  - Rottschäfer, K.
+  - Vortmeyer, D.
+  year: 1998
+  title: Measured and modeled superficial flow profiles in packed beds with liquid flow
+  container: AIChE Journal 44(2), 484-490
+  doi: 10.1002/aic.690440225
+  access: Publisher PDF held outside the repository, lawful access. No PDF and no page image is stored in this repository.
+  licence: all rights reserved (facts extracted; no figure or page image is reproduced)
+acquisition:
+  method: digitised
+  resolution: 300 ppi; 1 px = 0.009 in distance and 0.009 in velocity
+  figure: Fig. 3a-d, journal page 487
+  tool: poppler pdftoppm (300 ppi) + the planner's script digitise_d18.py, kept in the build notes (d18_data/),
+    not in the repository
+  procedure: Marker centres read by eye on enlarged page images. Axes from the printed ticks.
+  operator: planner (Claude Opus 5.6, assisted); sidecar brought to the repository schema by the builder
+  date: '2026-12-24'
+  estimated_error: +-0.03 to 0.04 in distance (between Fig. 3d and Figs. 7a to 7c the same markers differ by -0.03 to +0.03), +-0.05
+    in velocity
+  completeness: markers with wall distance below about 0.5 d_p; two cross sections
+  second_look: 'The builder read six of the points again from the page image: they agree within 0.02 in distance
+    and 0.03 in the value.'
+conditions: MEASURED by laser Doppler velocimetry, 1 mm mesh (0.12 d_p), D/d_p 9.3, liquid.
+columns:
+- name: Re_p
+  unit: '-'
+  description: particle Reynolds number
+- name: section
+  unit: '-'
+  description: 'o or s: the two marker types (cross sections)'
+- name: wall_distance_over_dp
+  unit: '-'
+  description: distance from the wall
+- name: v_over_vbar
+  unit: '-'
+  description: velocity over mean velocity

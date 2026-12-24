@@ -108,6 +108,9 @@ class Config:
         Exponent of the free parabola a + b r^power.
     sigma_scale : float
         Factor on the printed standard deviations in the shifted sums.
+    sw : float
+        Standard error of the wall temperature in units of the noise of one sensor, in the
+        rule with an uncertain wall temperature.
     """
 
     n: int = 80
@@ -141,6 +144,7 @@ class Config:
     sum_window: float = 0.10
     power: float = 2.0
     sigma_scale: float = 1.0
+    sw: float = 1.0
 
 
 C0 = Config()
@@ -333,6 +337,35 @@ def h_of(x):
 def rms_h(x):
     """Root mean square of h over the sensors."""
     return float(np.sqrt(np.mean(h_of(x) ** 2)))
+
+
+def ss_h(x):
+    """S = sum of (h - mean h)^2 over the sensors."""
+    h = h_of(x)
+    return float(((h - h.mean()) ** 2).sum())
+
+
+def tw_star(x, sw=1.0):
+    """BI_D at which sigma(aw) = sigma(Lr) of a straight line when Tw is known to sw noise units.
+
+    The wall temperature error enters every ordinate Tw - T alike, so it adds to the variance of
+    the intercept alone: sigma(aw)/sigma(Lr) = sqrt(rms(h)^2 + S sw^2) BI_D/2.
+    """
+    return 2 / np.sqrt(rms_h(x) ** 2 + ss_h(x) * sw**2)
+
+
+def tw_ratio_cov(x, BD, sw=1.0):
+    """sigma(aw)/sigma(Lr) of the line from its covariance matrix, with a common error of Tw.
+
+    Slope 1 and intercept 2/BD (units of q R/Lr); the noise of one sensor is 1 and the error of
+    Tw is a shift of all ordinates with standard error sw: the covariance matrix of the
+    straight-line fit under the noise covariance I + sw^2 (all ones).
+    """
+    h = h_of(x)
+    A = np.c_[h, np.ones_like(h)]
+    G = np.linalg.inv(A.T @ A)
+    V = G @ A.T @ (np.eye(len(h)) + sw**2 * np.ones((len(h), len(h)))) @ A @ G
+    return float(np.sqrt(V[1, 1] / V[0, 0]) * BD / 2)
 
 
 def sensor_radii(x, cfg=C0):
@@ -587,7 +620,9 @@ def study_crossing(cfg, data):
     cr = [crossing(x, G, cfg) for G in cfg.gz_cross]
     b = BOX["10a"]
     flip = crossing(sensor_radii(data["panels"]["10a"][0], cfg), b["GZ"], cfg)
+    tw_cov = one_root(lambda BD: tw_ratio_cov(x, BD, cfg.sw) - 1, 0.1, 400.0)
     return dict(c4_flip_10a=flip, c5_star=2 / rms_h(x), c5_star_share=8 / (8 + 2 / rms_h(x)),
+                c5_star_tw=tw_star(x, cfg.sw), c5_star_tw_cov=tw_cov, c5_S=ss_h(x),
                 **{f"c5_cross_{t}": c for t, c in zip("ab", cr)},
                 **{f"c5_dev_{t}": c / star - 1 for t, c in zip("ab", cr)})
 
@@ -667,7 +702,11 @@ def alpha_w_error(Dd, e, cfg=C0, wall="flux"):
     B0 = bi_d0(Dd, cfg.b1)
     if wall == "flux":
         alpha = 1 / (1 / B0 + 1 / cfg.nu_q)
-        return 1 / (1 / alpha - 1 / (cfg.nu_q * (1 + e))) / B0 - 1
+        gap = 1 / alpha - 1 / (cfg.nu_q * (1 + e))
+        if gap <= 0:
+            raise ValueError(f"no wall coefficient fits: a conductivity error of {e:+.3f} at D/d = {Dd:g} "
+                             "is larger than the wall share of the resistance allows")
+        return 1 / gap / B0 - 1
     need = nu_developed_T(B0) / (1 + e)
     return one_root(lambda B: nu_developed_T(B) - need, 1e-3, 1e5) / B0 - 1
 
