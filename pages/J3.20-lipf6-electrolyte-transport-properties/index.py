@@ -17,7 +17,7 @@
 # %% [markdown]
 # ---
 # title: "LiPF6 electrolyte transport properties: how the pulse length shifts the reported transference number"
-# description: "Landesfeind and Gasteiger (2019) get the transference number of LiPF6 electrolytes from a 15 min pulse in a lithium cell. A pymrm model of that cell gives the size of the finite-length effect that the same group described in 2017. A second effect that works the other way leaves the net error open."
+# description: "Landesfeind and Gasteiger (2019) get the transference number of LiPF6 electrolytes from a 15 min pulse in a lithium cell. A pymrm model of that cell gives the size of the finite-length effect that the same group described in 2017. A possible second effect that works the other way leaves the net error open."
 # categories: [sec:J, struct:S4, tier:T1, data:tier2]
 # date: 2026-12-24
 # ---
@@ -33,11 +33,12 @@
 # long a pulse makes $t_+$ come out too high, and the 2019 paper checked its pulse by a length comparison and by the
 # shape of the voltage curve. **In a model of the 2019 cell at 50 °C and 1 M, with the published diffusivity, an
 # electrolyte with $t_+$ = 0.33 passes both checks and is still reported as 0.52 (solvent EC:DMC); at 20 °C this shift
-# is 0.05.** The measured voltages that the paper prints (2 M, EC:EMC) fall faster than the model gives, and a second
-# effect that would explain it lowers the reported $t_+$: in a fit it is about as large as the shift at 50 °C and much
-# larger at 20 °C, where five values from other sources (20 to 25 °C) lie 0.04 to 0.25 above the printed ones. So the
-# printed $t_+$ may be too high or too low, also at 20 °C: vary it in a cell model by about 0.2 either way and keep the
-# product of the thermodynamic factor TDF and $1-t_+$ as printed.
+# is 0.05.** The measured voltages that the paper prints (2 M, EC:EMC) fall faster than the model gives, and a possible
+# second effect that would explain it lowers the reported $t_+$: in a fit it is about as large as the shift at 50 °C and
+# much larger at 20 °C, where five values from other sources (20 to 25 °C) lie 0.04 to 0.25 above the fits of Table III.
+# So the printed $t_+$ may be too high or too low: run a cell model with $t_+$ as printed, lower by the computed shift
+# (at 1 M about 0.2 at 50 °C but only 0.05 at 20 °C) and higher by 0.2 (a chosen step), each time with the product of
+# the thermodynamic factor TDF and $1-t_+$ as printed.
 #
 # *Terms.* The thermodynamic factor, $\mathrm{TDF}=1+d\ln f_\pm/d\ln c$, measures how far the salt is from ideal. The cell is a
 # coin cell with two lithium foils and a porous separator of 500 µm; 4.8 is the tortuosity $\tau$ of that separator.
@@ -298,7 +299,7 @@ say("**Both checks in the model.** At 1 M and 50 °C in EC:DMC the diffusion len
     "And the simulated voltage of the electrolyte that R3 finds, $t_+$ = <<t:.2f>>, has the s-shape: its slope against $1-\\tau^*$ rises to <<r:.2f>> times the slope at <<x0:.2f>>, at $1-\\tau^*$ = <<x:.2f>>, "
     "and then falls to <<z:.0f>> % of the steepest one. For the simulated 3000 s pulse, where part II finds no s-shape (p. A2724), the linear cell gives <<w:.2f>>. "
     "Part II had a second test for its simulated traces, no \"pronounced linear behavior\" against $\\sqrt{t-T_I}$ (p. A2724); it did not use it on measured ones, because the lithium surface disturbs them, and called the s-shape \"the best identifier\" (p. A2727). "
-    "The papers judge the shape by eye; the slope ratio is the measure of this page.",
+    "The papers judge the shape by eye; the slope ratio is the measure of this page. The measured 50 °C trace of Fig. 6, where the paper calls the step clearly visible, has a ratio of about 1.4 at 0.36 by the same measure (our reading of the digitised points).",
     l=1e6 * np.sqrt(900 * float(M.d_lg("DMC", 1.0, M.CELL_T[50]))), t=B["c7_t_DMC"], r=_sh[0], x0=C0.x_early, x=_sh[1], z=100 * _sh[2], w=_s[3])
 
 # %% [markdown]
@@ -374,12 +375,13 @@ print("length out: with the pulse length taken out. Lehnert et al.: constants fi
 print("2019 values between set points: mean of the two neighbouring fits (CHOSEN)")
 _i = [ix["DMC", 1.0, t] for t in (20, 30)]
 assert B["c22_printed_closer"] == B["c22_n"]
-say("**Between 20 and 25 °C the printed value is closer to each of the <<s>> sources compared (<<m>> values, <<z>> of them simulated).** All <<m>> lie above the printed one, by <<al:.2f>> to <<am:.2f>>. Nyman's one measurement stands in the table in two frames of reference and counts once. The same holds for the thermodynamic factor: "
+_emc20 = max(v[2] for v in B["independent"] if "EMC" in v[0] and v[1] == 20)
+say("**Between 20 and 25 °C the printed value is closer to each of the <<s>> sources compared (<<m>> values, <<z>> of them simulated).** All <<m>> lie above the fits of Table III, by <<al:.2f>> to <<am:.2f>>. For 1 M in EC:EMC at 20 °C the text of the paper also gives 0.16 (measured) and 0.22 (its other fit, p. A3092); against these the largest distance is <<am1:.2f>> and <<am2:.2f>>. Two NMR sets that the paper quotes on the same page are not in this list: Feng et al. at room temperature in another mixture, about 0.25 to 0.3, at the level of the printed EC:DMC values, and Krachkovskiy et al. at 30 °C, about 0.31 to 0.34, below them. The paper itself calls the agreement with Nyman good within experimental error and its values slightly below that of Farkhondeh. Nyman's one measurement stands in the table in two frames of reference and counts once. The same holds for the thermodynamic factor: "
     "Farkhondeh et al. give 2.3 at 25 °C for EC:DMC (quoted on p. A3092), the printed fits <<a:.2f>>, with the pulse length taken out <<b:.2f>>. "
     "Taking the pulse length out is thus no improvement against any of the independent values at these temperatures. That fits a second effect that lowers the reported $t_+$ (below). At 35 °C the NMR value lies closer to the value with the pulse length taken out; NMR gives "
     "self-diffusion coefficients, not the same quantity. None of the values listed here was obtained at 50 °C, where the effect is largest. "
     "The 2019 paper itself finds \"no consistency in the literature\" on how $t_+$ depends on concentration and temperature (p. A3093).",
-    al=B["c22_above_least"], am=B["c22_above_most"], s=B["c22_sources"], m=B["c22_n"], z=B["c22_simulated"], a=rep[_i, 1].mean(), b=new[_i, 1].mean())
+    am1=_emc20 - 0.16, am2=_emc20 - 0.22, al=B["c22_above_least"], am=B["c22_above_most"], s=B["c22_sources"], m=B["c22_n"], z=B["c22_simulated"], a=rep[_i, 1].mean(), b=new[_i, 1].mean())
 _rows = B["fig6"]
 _share = B["fig6_share"]
 print("Fig. 6, 2 M EC:EMC: slope over intercept in the printed windows (semi-infinite: -1), finite cell with D of Table II and of Fig. 8e")
@@ -598,7 +600,8 @@ print(f"run time (here {time.time() - T_START:.0f} s)")
 # - **Before you evaluate a pulse**, call `pulse_bias(D, tau, L, T_I, window)`. It returns Fo and the factor $q$: a recipe with $t_+=1-b/a$ reports $1-t_+$ as $q$ times its input. You supply the diffusivity of the free
 #   electrolyte in m²/s (your late decay gives $D^*=D_\pm/\tau$: multiply it by $\tau$, or pass $D^*$ with `tau=1`), the tortuosity, the distance between the electrodes in m, the pulse in s and your window. A diffusivity in cm²/s or a length in mm raises an error. A pulse below 20 s raises an error, which catches a time in minutes only up to 20 min.
 # - **For your own electrolyte and cell**, build `Electrolyte(D, t, tdf, T)` from functions of the concentration in mol/L and `Cell(L, eps, tau, area)`, and call `correct([Pulse(el, cell, c0, current, T_I, window)])`. It returns the $t_+$ and TDF that the cell
-#   model needs for the recipe to report yours. Use it instead of `pulse_bias` when the electrode concentrations change much: the closed form is for small signals (second line below, and the 0.1 M cells above).
+#   model needs for the recipe to report yours. Use it instead of `pulse_bias` when the electrode concentrations change much: the closed form is for small signals (second line below, and the 0.1 M cells above). At 0.1 M and 0 °C the
+#   cathode runs out of salt in the model, and `correct` stops with a Newton error.
 # - **A shorter pulse** is the cleaner way, within limits: the voltage falls roughly with the square root of the pulse time, part II warns about the signal-to-noise ratio (p. A2727), and with a very short pulse the fit of the late decay, which starts at
 #   15 % of the time to 0.3 mV, gives a wrong $D^*$ (third line below, "D error"). The window moves with the pulse (R3): for a 2 min pulse it lies within seconds of the interrupt, so sample faster than the 3 s of 2019
 #   and check for the short-time deviations that the paper ascribes to the lithium surface film. Run your own pulse through `PulseBatch` and `evaluate` first.
