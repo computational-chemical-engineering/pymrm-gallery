@@ -46,11 +46,11 @@ adds: >
   1.94 <!-- claim: eq6_constant_dev_pct --> % and 1.59 <!-- claim: eq8_constant_dev_pct --> % above. No powder in Table 1 falls in either gap, both
   gaps computed, so no verdict moves. The recomputation is what licenses that
   statement, and it shows how both constants follow from mu and K_MB. Section 5.1
-  of the paper warns that K_MB itself changes with the gas, by an amount it could
+  of the paper warns that K_MB itself rises with the gas density, by an amount it could
   not give.
 
   The A/B criterion sorted against a measurement, row by row, AND SCORED
-  HONESTLY. Geldart's own test is his Figure 3, where eq. (6) is drawn through his powders and those of other authors, each marked by the behaviour reported; he concludes that it "does represent a realistic boundary between groups A and B for ambient conditions". This page does not use that figure. It scores the one table with measured velocities, row by row.
+  HONESTLY. Geldart's own test is his Figure 3, where eq. (6) is drawn through his powders and those of other authors, each marked by the behaviour reported; he concludes that it "does represent a realistic boundary between groups A and B for ambient conditions", and adds that "further data are required in selected areas". This page does not use that figure. It scores the one table with measured velocities, row by row.
   Doing it arithmetically across all 21 <!-- claim: AB_rows_compared --> fractions with a measured U_0 gives 20 <!-- claim: AB_rows_agreeing -->
   agreements, but 19 <!-- claim: AB_rows_null_baseline --> of those rows are measured group A, so a null model that
   predicts group A for everything already scores 19 <!-- claim: AB_rows_null_baseline --> and the criterion is
@@ -73,10 +73,11 @@ adds: >
   Inverting eq. (3) row by row shows the constant it would need spans a factor
   6.4 <!-- claim: eq3_K0eff_spread_factor --> across Geldart's own powders. The geometric mean 0.998 <!-- claim: eq3_K0eff_geomean --> is a balance
   between three powder series, 1.03 <!-- claim: eq3_K0eff_geomean_diakon --> for Diakon, 1.43 <!-- claim: eq3_K0eff_geomean_fresh --> for fresh and 0.63 <!-- claim: eq3_K0eff_geomean_spent --> for spent catalyst, and within each
-  powder the ratio falls with size, so it gives no error bar for a new powder.
-  That is the number a reader needs before carrying the boundary to a new powder.
+  powder the ratio falls with size on average, so it gives no error bar for a new powder.
+  The factor 6.4 <!-- claim: eq3_K0eff_spread_factor --> is the number a reader needs before carrying the boundary to a new powder.
   A1.6 tests Wen and Yu's correlation on the same measured velocities: on the
-  Diakon fractions its mean absolute deviation is larger than that of eq. (3).
+  Diakon fractions its mean absolute deviation is larger than that of eq. (3);
+  it is no clear gain: worse on Diakon, better on the spent catalyst and equal over all 21 <!-- claim: AB_rows_compared --> rows.
 
   The B/D boundary re-read as a cloud condition, with the one solve pymrm
   contributes. Eq. (7) is the statement that a 25 cm bubble rises more slowly
@@ -118,7 +119,7 @@ caveats: >
   so, and the sizes and densities are far from the B/D line. So the A/B boundary
   is the ONLY boundary on this page tested against data. The paper's own evidence for
   the other two is the set of powders of other authors on its Figure 3, which this
-  page does not use; of the spouted powders Geldart says that, except for one of
+  page does not use (the C/A band was drawn to separate them, so they do not test it); of the spouted powders Geldart says that, except for one of
   350 um, they "fall near or to the right of the line" of equation (8). The C/A boundary is not
   reproduced at all, because Geldart prints no expression for it: on his Fig. 3 it
   is a shaded band PQ "drawn so as to separate empirically open and half-closed

@@ -714,12 +714,12 @@ models:
       own prose sides with the criterion.
       The correlation underneath it, Davies and Richardson's minimum
       fluidization velocity, is the sloppy half: the constant each measured row
-      implies spans a factor 6.4 <!-- claim: eq3_K0eff_spread_factor -->; it falls with size within each powder and its mean differs per
+      implies spans a factor 6.4 <!-- claim: eq3_K0eff_spread_factor -->; it falls with size on average within each powder and its mean differs per
       powder (1.03 <!-- claim: eq3_K0eff_geomean_diakon -->, 1.43 <!-- claim: eq3_K0eff_geomean_fresh --> and 0.63 <!-- claim: eq3_K0eff_geomean_spent --> times 8e-4). And the B/D boundary is the Davidson
       cloud-existence condition written in other symbols: Geldart's 1/sqrt(2)
       against Davies-Taylor's 0.711, 0.55 <!-- claim: eq8_davies_taylor_vs_geldart_pct --> % apart, less than the 1.59 <!-- claim: eq8_constant_dev_pct --> % between the recomputed
-      and the printed constant, which makes the diagram, where eq. (3) holds, a contour map
-      of the smallest bubble a powder can wrap a cloud around.
+      and the printed constant, which makes the diagram, with eq. (3) for U_0, a contour map
+      of the smallest bubble a powder can wrap a cloud around. Eq. (3) is outside its range at that line: with Wen and Yu's U_0 a 25 cm bubble in a 700 um sand, group D, still has a cloud.
     section: A
     status: published          # staged; integrator flips to published on merge
     page: pages/A1.7-geldart-classification/

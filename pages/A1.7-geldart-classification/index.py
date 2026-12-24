@@ -17,7 +17,7 @@
 # %% [markdown]
 # ---
 # title: "Geldart's powder groups: the boundaries, and what his own table says about them"
-# description: "Geldart's 1973 classification is not a differential equation: it is two inequalities and a map. This page recomputes both boundary constants from the expressions he printed, tests the A/B boundary row by row against the size fractions he measured, measures what the minimum-fluidization correlation underneath it is worth against those same measurements, and shows that the B/D boundary is the Davidson cloud-existence condition written in other symbols."
+# description: "Geldart's 1973 classification is not a differential equation: it is two inequalities and a map. This page recomputes both boundary constants from the expressions he printed, tests the A/B boundary row by row against the size fractions he measured, measures what the minimum-fluidization correlation underneath it is worth against those same measurements, and shows that the B/D boundary, with the laminar minimum-fluidization velocity it is built on, is the Davidson cloud-existence condition written in other symbols."
 # categories: [sec:A, struct:S3, tier:T0, data:tier2, phase:gas-solid]
 # date: 2026-08-02
 # ---
@@ -29,7 +29,7 @@
 # Geldart's powder groups come from two boundaries on a map of particle size
 # against density difference: group A (the bed expands smoothly before it bubbles)
 # turns into B (it bubbles as soon as it fluidises) at $(\rho_s-\rho_f)\,d' = 225$,
-# and B turns into D (coarse and dense, the bed spouts) at
+# and B turns into D (large or very dense particles, which can be made to spout) at
 # $(\rho_s-\rho_f)\,d'^2 = 10^6$, with $\rho$ in g cm$^{-3}$ and $d'$ the mean
 # particle size in µm. **The one table of measured velocities in the paper, Table 1,
 # can test only the A/B boundary, and only weakly: the criterion sorts 20 of its 21
@@ -37,14 +37,11 @@
 # group A scores 19 of 21, and on the 3 fractions where the two can differ the
 # criterion is right on 2.** Geldart's own test of the A/B boundary is his
 # Figure 3, which this page does not use; it scores Table 1 row by row instead.
-# The boundary rests on two formulas of the paper: the constant in that for the
-# minimum fluidisation velocity would have to differ by a factor 6.4
-# between the fractions, and the constant in that for the start of bubbling holds for
-# air at ambient conditions only, so do not change the viscosity alone to apply the
-# boundary to another gas. The B/D boundary
-# is the condition for a 25 cm bubble to carry no cloud, up to the coefficient of
-# the bubble rise velocity, which the page shows with the solve of
-# [`E1.2`](../E1.2-davidson-bubble/).
+# The A/B boundary rests on two formulas: one for the minimum fluidisation velocity,
+# whose constant would have to differ by a factor 6.4
+# between these fractions to fit each of them, and one for the start of bubbling, whose constant is given for
+# air at ambient conditions, so do not apply the boundary to another gas by changing the viscosity alone.
+# The B/D boundary marks where a 25 cm bubble loses its cloud (the gas that circulates with it), but only with the laminar formula for the minimum fluidisation velocity, which is outside its range for coarse sand: with Wen and Yu's formula a 25 cm bubble in a 700 µm sand, group D, still has a cloud.
 #
 # **What this page does not do:** it does not reproduce the C/A boundary. Geldart
 # prints no expression for it (on his Figure 3 it is a shaded band drawn by hand
@@ -339,7 +336,7 @@ N_ROWS, N_CMP = len(t1), int(has_U0.sum())
 N_CATALYST = int((~t1["rho_s_exact"]).sum())
 
 say(r"""**Table 1, journal page 288: "Experimental results on Group A powders".**
-@@n_rows@@ narrow size fractions of three powders (Diakon, a plastic moulding powder
+@@n_rows@@ rows: the fresh catalyst as received and narrow size fractions of three powders (Diakon, a plastic moulding powder
 with spherical particles, fresh cracking catalyst and spent cracking catalyst),
 sieved from wide distributions, each sized by a microscope count of at least 650
 particles, and fluidised as 200 g charges in a 5 cm glass column with a filter
@@ -369,9 +366,7 @@ the numbers rather than after:
 - **Every powder in the table is group A or borderline A/B.** The table's own
   title says so, the densities span @@rho_lo@@ to @@rho_hi@@ g cm$^{-3}$, and the
   sizes @@d_lo@@ to @@d_hi@@ µm. The measured velocities cannot test the C/A
-  boundary, although the finest fraction (25 µm at about 1 g cm$^{-3}$) lies in
-  the band that marks it on his Figure 3, near its upper edge (the band runs from
-  about 22 to 26 µm at that density, a reading by eye on a 600 ppi render), and no
+  boundary, although the finest fraction (25 µm at about 1 g cm$^{-3}$) lies at the edge of the band that marks it on his Figure 3 (by eye on a 600 ppi render the band runs from about 22 to 26 µm at that density, and he draws this fraction as group A at about 27 µm), and no
   fraction comes near the B/D boundary. The A/B test below is the only boundary
   the data can reach.
 - **Two of the three densities are printed as approximate** ($\rho_s \simeq 1$
@@ -714,6 +709,7 @@ def k0_claims(df, p=P, exponent=2.0, dens=None):
             "eq3_K0eff_diakon_gt100_worst_pct": worst,
             "eq3_K0eff_catalyst_rows_beyond_band": int((np.abs(cat - 1) * 100 > worst).sum()),
             "eq3_K0eff_geomean": float(np.exp(np.log(ka).mean())),
+            "eq3_mad_all_pct": float(100 * np.abs(1 / ka - 1).mean()),
             **powder_trend_claims(df, ka, exponent)}, k
 
 
@@ -1076,7 +1072,7 @@ discriminating rows, against @@n_g@@ of @@n_cmp@@ for the null model.""",
 
 # %%
 # How sharp is the boundary crossing?  Which rows sit closest to it, on either
-# side, and does Geldart's rounding of the constant move any of them?
+# side, and does the difference between the two constants move any of them?
 claims.value("AB_last_A_row_inside_pct", BR["AB_last_A_row_inside_pct"], rtol=1e-6)
 claims.value("AB_last_A_row_ratio", BR["AB_last_A_row_ratio"], rtol=1e-6)
 claims.value("AB_last_A_row_rounding_pct", BR["AB_last_A_row_rounding_pct"], rtol=1e-6,
@@ -1107,8 +1103,8 @@ it is measured group A ($U_{MB}/U_0 = @@ratio@@$). Half a unit in the last print
 digit of its $\rho_s$ and $d'$ moves its product by **@@round_pct@@ %**, more than that
 margin: at the upper rounding edge it is group B (product @@up_prod@@) and the
 criterion agrees on @@n_up@@ of the @@n_cmp@@ comparable rows. **@@n6@@** of the @@n_rows@@ rows
-fall in the gap between the printed 225 and the recomputed @@C6@@, so Geldart's
-@@d6@@ % rounding changes no verdict anywhere in his own table (the nearest row
+fall in the gap between the printed 225 and the recomputed @@C6@@, so the
+@@d6@@ % between them changes no verdict anywhere in his own table (the nearest row
 is @@gap_margin@@ % from an edge of either gap).
 
 The same for equation (8), which is checked here rather than assumed: the largest
@@ -1180,11 +1176,11 @@ that from it.
 **The centre, and why the misfit is not noise.** The geometric mean of the @@n@@
 ratios is **@@gm@@**, but these are three powder series and not @@n@@ independent
 rows. The geometric mean is @@g_dk@@ for Diakon, @@g_fr@@ for fresh catalyst and
-@@g_sp@@ for spent catalyst, and within each powder the ratio falls with size: the
+@@g_sp@@ for spent catalyst, and within each powder the ratio falls with size on average: the
 measured $U_0$ rises as about $d^{@@e_dk@@}$, $d^{@@e_fr@@}$ and $d^{@@e_sp@@}$, not
 $d^2$. One offset per powder and one common slope take up @@r2@@ % of the variance
 of $\ln K_0^{\rm eff}$. The mean near 1 is a balance between powders and sizes and
-gives no error bar for a new powder. The cause is not established here. So equation (3) is good to roughly
+gives no error bar for a new powder. The cause is not established here. Equation (3) is good to roughly
 ±@@worst@@ % on a clean series of near-spherical particles above 100 µm, and much
 worse below that and on the two powders whose density Geldart prints as
 approximate.""",
@@ -1327,7 +1323,7 @@ verified.""",
 # in group B (journal page 286). What he does not write down is the comparison of
 # his coefficient with Davies–Taylor's 0.711, and the reading of the printed line
 # as the pole of E1.2's cloud formula. Read that way, which is a
-# re-reading and not a new result, **where equation (3) holds, the Geldart diagram is
+# re-reading and not a new result, **with equation (3) for $U_0$, the Geldart diagram is
 # also a map of the smallest bubble that can carry a cloud**,
 #
 # $$d_b^{*} = \frac{1}{g}\left(\frac{u_f}{0.711}\right)^2
@@ -1393,11 +1389,13 @@ DSTAR_700 = {name: (BED["sand_700um"]["U0"] if name == "eq3" else CLOUD["cloud_U
              / (P["c_ubr"] * P["eps_0"]) for name in ("eq3", "wenyu")}
 DSTAR_700 = {k: v ** 2 / P["g"] for k, v in DSTAR_700.items()}          # cm
 say(r"""**Equation (3) is outside its range for the two coarse sands.** Geldart warns that
-using it on the right-hand side of equation (7) "is not strictly justified since the flow
-regime is transitional, not laminar" (journal page 290). With Wen and Yu's $U_0$
+using it on the right-hand side of equation (7) "is not strictly justified for these large
+particles since the flow regime is transitional, not laminar" (journal page 290). He keeps it on purpose:
+"the arbitrary (though reasonable) choice of $d_B$ and the nature of the other assumptions do not
+warrant the adoption of a more complicated (though more accurate) equation for $U_0$". With Wen and Yu's $U_0$
 (@@w6@@ and @@w7@@ cm/s for 600 and 700 µm, against @@e6@@ and @@e7@@ cm/s from
 equation (3)) and the same voidage, the clouds are $R_c/R = @@c6@@$ and @@c7@@ in the
-two sands, and the cloud disappears near @@vw@@ µm instead of @@v3@@ µm. The smallest
+two sands, and the cloud disappears near @@vw@@ µm instead of @@v3@@ µm. Not all of this is the flow regime: in the laminar limit Wen and Yu's constant is $6.1\times10^{-4}$ instead of $8\times10^{-4}$, so their $U_0$ is about a quarter lower for fine sand too. The smallest
 bubble that carries a cloud in the 700 µm sand is @@d3@@ cm with equation (3) and
 @@dw@@ cm with Wen and Yu's $U_0$. Wen and Yu's correlation is `A1.6`'s subject; its
 constants are used here as printed on journal page 610 of that paper, and Ergun's
@@ -1995,9 +1993,10 @@ say(r"""1. **Nothing here tests the C/A boundary.** Geldart prints no expression
    is a transcription check, not evidence about the physics.
 7. **The pymrm cloud number is not evidence about Geldart.** It is E1.2's
    operator reproducing E1.2's closed form to @@gap@@; the deviation is
-   discretisation error. What carries content is the *qualitative* result (a cloud
-   on one side of the line, no dividing streamline on the other) and the @@dt@@ %
-   coefficient comparison, which is arithmetic on printed constants.
+   discretisation error. What carries content is the @@dt@@ %
+   coefficient comparison, which is arithmetic on printed constants. That there is a cloud
+   on one side of the line and none on the other follows from using equation (3) for $U_0$;
+   with Wen and Yu's $U_0$ the 700 µm sand on the D side has a cloud too (section 5).
 8. **Equation (2)'s scatter is a fit residual, not a test.** It is reported above
    and labelled every time it appears.""",
     d_hi=t1.d_sv_um.max(), rho_hi=t1.rho_s.max(), onset=f"{GAPS['BD_eq8_onset_um_at_rho_s_1p5']:.0f}",
@@ -2034,13 +2033,13 @@ $(\rho_s-\rho_f)(d')^2$ in the table is @@max8@@, a factor @@fac8@@ below both. 
 gaps are computed above rather than assumed, so the differences change no verdict
 there, but the recomputation is what licenses that statement, and it shows how both
 constants follow from $\mu$ and $K_{MB}$. Section 5.1 of the paper warns that $K_{MB}$
-itself changes with the gas, by an amount it could not give.
+itself rises with the gas density, by an amount it could not give.
 
 **The A/B criterion sorted against a measurement, row by row, and scored
 honestly.** Geldart's own test is his Figure 3, where equation (6) is drawn through his
 powders and those of other authors, each marked by the behaviour reported; he concludes
 that it "does represent a realistic boundary between groups A and B for ambient
-conditions". This page does not use that figure. It scores the one table with measured
+conditions", and adds that "further data are required in selected areas". This page does not use that figure. It scores the one table with measured
 velocities, row by row. Doing it arithmetically across all @@n_cmp@@ fractions that carry a measured $U_0$
 gives @@a_all@@ agreements, but that figure is close to free: @@n_null@@ of the
 @@n_cmp@@ rows are measured group A, so a null model that predicts group A for
@@ -2070,10 +2069,11 @@ of @@spread@@ across Geldart's own powders, from @@lo@@ to @@hi@@ times the prin
 $8\times10^{-4}$, about a geometric mean of @@gm@@ that hides a different offset for each powder
 (@@g_dk@@, @@g_fr@@ and @@g_sp@@) and a fall with size inside each. It
 holds to about ±@@worst@@ % on Diakon above 100 µm and is worse on most of the
-catalyst fractions. That is the number a reader needs before carrying the boundary
+catalyst fractions. The factor @@spread@@ is the number a reader needs before carrying the boundary
 to a new powder. [`A1.6`](../A1.6-wen-yu-minimum-fluidisation/) tests Wen and Yu's
 correlation on the same measured velocities: on the Diakon fractions its mean absolute
 deviation is @@wy_mad@@ %, against @@dr_mad@@ % for equation (3) (A1.6's numbers).
+Over all 21 rows the two are equal, @@wy_all@@ % against @@dr_all@@ %, because equation (3) is far too high on the spent catalyst.
 
 **The B/D boundary re-read as a cloud condition, with the one solve that pymrm
 contributes.** Equation (7) is the statement that a 25 cm bubble rises more slowly
@@ -2084,7 +2084,7 @@ $1/\sqrt2$ and Davies–Taylor's 0.711 differ by @@dt@@ %, less than the @@d8@@ 
 between the recomputed and the printed constant, so the two are the same boundary.
 The *physics* of that equivalence is standard and is written in words in both
 documents; what is added here is the comparison of Geldart's coefficient with
-Davies–Taylor's, and the re-reading it licenses: where equation (3) holds, the classification diagram as **a contour map of
+Davies–Taylor's, and the re-reading it licenses: with equation (3) for $U_0$, which is outside its range at the B/D line, the classification diagram is **a contour map of
 the smallest bubble a powder can wrap a cloud around**, with group D as the region where 25 cm is not
 enough. This is the one place a solver earns its keep, because the picture of the
 same bubble on either side of the line comes from a computed flow field (E1.2's
@@ -2095,7 +2095,7 @@ operator or closed form changes, these cloud numbers move.
 **Honest accounting of the reverse direction.** Nothing on this page improves
 Geldart's classification, and nothing on it validates the C/A or B/D boundary
 against data. The paper's own evidence for those two is the set of powders of other
-authors on its Figure 3, which this page does not use; of the spouted powders Geldart
+authors on its Figure 3, which this page does not use (the C/A band was drawn to separate them, so they do not test it); of the spouted powders Geldart
 says that, except for one of 350 µm, they "fall near or to the right of the line" of
 equation (8).""",
     C6=f"{C6:.1f}", C8=f"{C8:.4g}", d6=f"{d6:.1f}", d8=f"{d8:.1f}", max8=f"{GAPS['BD_max_prod8_in_table1']:.3g}",
@@ -2109,7 +2109,7 @@ equation (8).""",
     hi=f"{K0['eq3_K0eff_ratio_max']:.2f}", gm=f"{K0['eq3_K0eff_geomean']:.3f}",
     g_dk=f"{K0['eq3_K0eff_geomean_diakon']:.2f}", g_fr=f"{K0['eq3_K0eff_geomean_fresh']:.2f}",
     g_sp=f"{K0['eq3_K0eff_geomean_spent']:.2f}", wy_mad=f"{A16['wenyu_mad_diakon_pct']:.0f}",
-    dr_mad=f"{A16['davies_richardson_mad_diakon_pct']:.0f}", worst=f"{K0['eq3_K0eff_diakon_gt100_worst_pct']:.0f}",
+    dr_mad=f"{A16['davies_richardson_mad_diakon_pct']:.0f}", wy_all=f"{A16['wenyu_mad_all_pct']:.0f}", dr_all=f"{K0['eq3_mad_all_pct']:.0f}", worst=f"{K0['eq3_K0eff_diakon_gt100_worst_pct']:.0f}",
     dt=f"{dt_pct:.2f}")
 
 # %% [markdown]
@@ -2145,8 +2145,8 @@ def U_MB(d_um):                             # eq. (2)
 
 
 # Smallest bubble diameter (cm) that carries a Davidson cloud.
-# Uses the laminar eq. (3), which is outside its range for coarse sand: the result is
-# several times too large for a 700 um sand (section 5 prints it with Wen and Yu's U_0).
+# Uses eq. (3) for U_0.  With Wen and Yu's U_0 the result is about 1.7 times smaller for fine
+# sand and 2.7 times smaller for a 700 um sand, where eq. (3) is also outside its laminar range (section 5).
 def min_cloud_bubble(d_um, rho_s, eps_0=0.4):
     return (U_0(d_um, rho_s) / (0.711 * eps_0))**2 / g
 
@@ -2162,9 +2162,10 @@ assert min_cloud_bubble(*BEDS["sand_600um"]) < P["d_B"] < min_cloud_bubble(*BEDS
 # the printed 225 and $10^6$. $K_{MB}=100$ s$^{-1}$ is Geldart's value for air at
 # ambient conditions, so do not change $\mu$ alone: section 5.1 says that pressure
 # raises $K_{MB}$ and that its change at high temperature is unknown. For another
-# gas, pressure or temperature supply a $K_{MB}$ measured there;
-# [`E2.3`](../E2.3-grace-regime-map/) gives Grace's dimensionless form of the
-# boundaries. `d_um` is the surface/volume mean size. Substitute the printed constants if you want Geldart's diagram exactly; no row of
+# gas, pressure or temperature supply a $K_{MB}$ measured there; it enters the A/B line only.
+# [`E2.3`](../E2.3-grace-regime-map/) gives Grace's dimensionless boundaries. They are not
+# Geldart's lines rewritten: Grace has two B/D criteria that differ by more than a factor 2 for
+# sand in air, with equation (8) between them, and found no data on the influence of the gas on B/D. `d_um` is the surface/volume mean size. Substitute the printed constants if you want Geldart's diagram exactly; no row of
 # Table 1 falls in either gap, so on his own table the two give identical answers
 # (the assertion above compares the recomputed-constant groups with the printed
 # criterion row by row).
@@ -2178,8 +2179,8 @@ assert min_cloud_bubble(*BEDS["sand_600um"]) < P["d_B"] < min_cloud_bubble(*BEDS
 #   Presumes a bubble phase with a cloud, i.e. presumes the powder is on the
 #   cloud-bearing side of the line this page draws.
 # - [`A1.6`](../A1.6-wen-yu-minimum-fluidisation/): Wen and Yu's correlation, tested
-#   there on the same measured velocities, where on the Diakon fractions its mean
-#   absolute deviation is larger than that of equation (3).
+#   there on the same measured velocities, where it is no clear gain over equation (3):
+#   worse on Diakon, better on the spent catalyst and equal over all 21 rows.
 # - [`A1.1`](../A1.1-ergun-pressure-drop/): the Ergun equation, the pressure-drop
 #   relation whose laminar limit equation (3) is a special case of.
 # - [`E2.3`](../E2.3-grace-regime-map/): Grace's regime map, with Geldart's boundaries

@@ -285,6 +285,12 @@
       "rtol": 1e-06,
       "note": "arithmetic on the printed columns"
     },
+    "eq3_mad_all_pct": {
+      "kind": "value",
+      "value": 34.37792745861435,
+      "rtol": 1e-06,
+      "note": "arithmetic on the printed columns"
+    },
     "eq3_K0eff_geomean_diakon": {
       "kind": "value",
       "value": 1.0299552665390328,
@@ -998,6 +1004,16 @@
       "d_sv_um column: um -> cm"
     ],
     "eq3_K0eff_geomean": [
+      "exponent: 2 -> 1",
+      "exponent: 2 -> 3",
+      "dens: rho_s - rho_f -> rho_s",
+      "mu: 0.00018 -> 0.0018",
+      "C3: 0.0008 -> 0.008",
+      "g: 981 -> 9.81",
+      "U_0 column: measured -> the U_MB column",
+      "d_sv_um column: um -> cm"
+    ],
+    "eq3_mad_all_pct": [
       "exponent: 2 -> 1",
       "exponent: 2 -> 3",
       "dens: rho_s - rho_f -> rho_s",

@@ -3,7 +3,7 @@
 Geldart's powder groups come from two boundaries on a map of particle size
 against density difference: group A (the bed expands smoothly before it bubbles)
 turns into B (it bubbles as soon as it fluidises) at `(rho_s - rho_f) d' = 225`,
-and B turns into D (coarse and dense, the bed spouts) at
+and B turns into D (large or very dense particles, which can be made to spout) at
 `(rho_s - rho_f) d'^2 = 1e6`, with `rho` in g/cm3 and `d'` the mean
 particle size in µm. **The one table of measured velocities in the paper, Table 1,
 can test only the A/B boundary, and only weakly: the criterion sorts 20 <!-- claim: AB_rows_agreeing --> of its 21 <!-- claim: AB_rows_compared -->
@@ -11,13 +11,11 @@ fractions as the measured velocities do, but a model that calls every powder
 group A scores 19 <!-- claim: AB_rows_null_baseline --> of 21 <!-- claim: AB_rows_compared -->, and on the 3 <!-- claim: AB_discriminating_rows --> fractions where the two can differ the
 criterion is right on 2 <!-- claim: AB_discriminating_rows_agreeing -->.** Geldart's own test of the A/B boundary is his
 Figure 3, which this page does not use; it scores Table 1 row by row instead.
-The boundary rests on two formulas of the paper: the constant in that for the
-minimum fluidisation velocity would have to differ by a factor 6.4 <!-- claim: eq3_K0eff_spread_factor -->
-between the fractions, and the constant in that for the start of bubbling holds for
-air at ambient conditions only, so do not change the viscosity alone to apply the
-boundary to another gas. The B/D boundary
-is the condition for a 25 cm bubble to carry no cloud, up to the coefficient of
-the bubble rise velocity, which the page shows with the solve of `E1.2`.
+The A/B boundary rests on two formulas: one for the minimum fluidisation velocity,
+whose constant would have to differ by a factor 6.4 <!-- claim: eq3_K0eff_spread_factor -->
+between these fractions to fit each of them, and one for the start of bubbling, whose constant is given for
+air at ambient conditions, so do not apply the boundary to another gas by changing the viscosity alone.
+The B/D boundary marks where a 25 cm bubble loses its cloud (the gas that circulates with it), but only with the laminar formula for the minimum fluidisation velocity, which is outside its range for coarse sand: with Wen and Yu's formula a 25 cm bubble in a 700 µm sand, group D, still has a cloud.
 
 - **Structures:** `S3` (the single pymrm solve, E1.2's model copied unchanged; the
   classification itself has no PDE in it)
@@ -107,7 +105,7 @@ states the method for `U_0` and `U_MB` only and says nothing about those two.
 - **No test of the B/D boundary against Table 1.** Table 1 stops at its largest fraction and its
   densest powder; at that powder's density equation (8) does not begin until 817 <!-- claim: BD_eq8_onset_um_at_rho_s_1p5 --> µm.
   The paper's own evidence for the C/A and B/D boundaries is the set of powders of other
-  authors on its Figure 3, which this page does not use; of the spouted powders Geldart says that,
+  authors on its Figure 3, which this page does not use (the C/A band was drawn to separate them, so they do not test it); of the spouted powders Geldart says that,
   except for one of 350 µm, they "fall near or to the right of the line" of equation (8).
 - **No claim that pymrm improves the classification.** It does not. The one solve
   on the page answers a question the classification raises and does not answer
@@ -131,6 +129,7 @@ states the method for `U_0` and `U_MB` only and says nothing about those two.
 - 2026-12-24: said that "the row-to-row scatter, not the constant, is the problem", with a standard error of the geometric mean. The 21 <!-- claim: AB_rows_compared --> ratios are three powder series: the geometric mean is 1.03 <!-- claim: eq3_K0eff_geomean_diakon --> for Diakon, 1.43 <!-- claim: eq3_K0eff_geomean_fresh --> for fresh and 0.63 <!-- claim: eq3_K0eff_geomean_spent --> for spent catalyst, and within each powder the ratio falls with size, so SD divided by the square root of the number of rows is not an error of the centre.
 - 2026-12-24: said that `A1.8` is "the fluidisation regime map, the next case downstream of this one". A1.8 is a comparison of two closures of gas-solid drag; the regime map with Geldart's boundaries is E2.3.
 - 2026-12-24: said that "Both are Geldart rounding his own arithmetic down to a memorable number". The paper does not say why the printed constants are lower than the recomputed ones; with g = 1000 instead of 981, eq. (5) gives exactly 225 <!-- claim: eq6_constant_g1000 --> and eq. (7) gives 1.006e6 <!-- claim: eq8_constant_g1000 -->.
+- 2026-12-24: said that "the B/D one is the Davidson cloud-existence condition in other symbols", without a condition. It holds with the laminar equation (3) for the minimum fluidisation velocity, which is outside its range at that line; with Wen and Yu's formula a 25 cm bubble in a 700 µm sand, group D, still has a cloud.
 - 2026-12-24: called Wen and Yu's correlation "the obvious replacement for equation (3)", "not built here". It is tested on the same measured velocities on `A1.6`, where on the Diakon fractions its mean absolute deviation is larger than that of eq. (3).
 - 2026-12-24: said that "paper flags both as arbitrary-but-reasonable" of eps_0 and d_B. The paper calls the choice of d_B arbitrary though reasonable; of eps_0 it gives only a value for large-particle systems. It also called Table 1 the content of "one seven-page paper"; the paper is eight pages, the last with references only.
 
