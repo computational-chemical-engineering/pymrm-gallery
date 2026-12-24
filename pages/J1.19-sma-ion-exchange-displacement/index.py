@@ -17,7 +17,7 @@
 # %% [markdown]
 # ---
 # title: "Steric mass-action ion exchange: the salt that each displaced protein sees"
-# description: "Brooks and Cramer (1992) give the steric mass-action isotherm for protein ion exchange and a closed form for the developed displacement train, with the salt that the displacer sets free. The page recomputes the train, shows what that salt is worth, reaches the train with a transient column model and sets the measured train that the paper reprints against it."
+# description: "Brooks and Cramer (1992) give the steric mass-action isotherm for protein ion exchange and a closed form for the developed displacement train, with the salt that the displacer sets free. The page recomputes the train, shows what taking the carrier salt instead would cost, develops the same train with a transient column without mass-transfer resistance and sets the measured train that the paper reprints against it."
 # categories: [sec:J, struct:S4, struct:S5, struct:S10, tier:T1, data:tier4]
 # date: 2026-12-24
 # ---
@@ -94,8 +94,9 @@ def say(text, **v):
 # it, so the proteins do not see the salt of the carrier. The paper states both the effect and the warning:
 # "neglecting the altered salt *microenvironment* in the isotachic zones would produce erroneous results" (p. 1976).
 #
-# The paper treats the developed train only. It "gives no insight into the transient behavior of these systems", and a model
-# for that "will be the subject of a future article" (p. 1977).
+# The paper treats the developed train only. It "gives no insight into the transient behavior of these systems", and "a model
+# incorporating the effects of mass transfer ... will be the subject of a future article" (p. 1977). The column of this page
+# has no mass transfer and no dispersion, so it is not that model.
 
 # %% [markdown]
 # ## The published model
@@ -140,14 +141,16 @@ def say(text, **v):
 # %% [markdown]
 # ## Parameters and assumptions
 #
-# **Printed** (Figs. 4 and 6 captions, p. 1976): all isotherm parameters, attributed there to Gadam et al. (1992), the bed
-# capacity, the carrier, displacer and feed concentrations, the feed volume and the column size.
+# **Printed:** the isotherm parameters of the three solutes and the bed capacity in the caption of Fig. 4, attributed there
+# to Gadam et al. (1992); the carrier, displacer and feed concentrations, the feed volume and the column size in the caption
+# of Fig. 6, which is the experiment (both p. 1976). The text gives 75 mM as the carrier of the simulation too (p. 1976).
+# That Fig. 4 was simulated for the column of Fig. 6 is an assumption here.
 #
 # **Not printed:** the feed, dead volume and phase ratio behind Fig. 4 (searched: text, captions, notation, both
 # appendices). The closed form for the zones needs neither $V_0$ nor $\beta$; the column needs both. The page takes
-# $V_0 = 1.208$ mL, a reading of the first salt rise of Fig. 4 (the page's data file reads 1.217 mL; the reading error is
-# 0.01 mL), and $\beta = (V_{col}-V_0)/V_0$ with the printed column size. So the column has one input that is not
-# printed; it is varied from 1.19 to 1.29 mL below.
+# $V_0 = 1.217$ mL, the first salt rise of Fig. 4 in `data/brooks-cramer-1992-fig4.csv` (reading error 0.01 mL), and
+# $\beta = (V_{col}-V_0)/V_0$ with the printed column size. That this rise sits at $V_0$ is the paper's own reading of its
+# Fig. 3 (p. 1974). So the column has one input that is not printed; it is varied from 1.19 to 1.29 mL below.
 #
 # **CHOSEN:** first-order upwind and explicit Euler at a Courant number of 0.5, grids of 100, 200 and 400 cells, and the
 # thresholds in the claims. The thresholds were set with planning values known.
@@ -218,13 +221,15 @@ print(f"largest number of iterations of the per-cell solve: {B['iterations']} (i
 # ### The message
 
 # %%
-say("**Proteins that a displacer pushes along an ion-exchange column travel in salt that the displacer itself has set free. "
-    "Brooks and Cramer (1992) give this salt in closed form. At the parameters of their Fig. 4 and a carrier of 75 mM it is "
-    "<<a:.0f>> mM around alpha-chymotrypsinogen and <<b:.0f>> mM around cytochrome-c, as they print. Leaving the salt at 75 mM "
-    "would put the plateau concentrations of the two proteins <<x:.0f>> % and <<y:.0f>> % too high. A transient column model with "
-    "the same isotherm, which the paper leaves for later work, reaches the closed-form train from a clean bed.**\n\n"
-    "The effect and the warning are the paper's (p. 1976); the two percentages and the transient are this page's.",
-    a=B["c1_salt_chy"], b=B["c1_salt_cyt"], x=B["c3_excess_chy"], y=B["c3_excess_cyt"])
+say("**In displacement chromatography a strongly bound displacer drives the feed proteins out of an ion-exchange column "
+    "as a row of adjacent pure zones, and each displacer molecule that binds sets salt free, so the proteins travel in more "
+    "salt than the carrier holds. Brooks and Cramer (1992) give that salt, and the concentration of each zone, in closed form. "
+    "At their Fig. 4 parameters, with a <<s:g>> mM carrier and <<d:g>> mM displacer, the salt is <<a:.0f>> mM around "
+    "alpha-chymotrypsinogen and <<b:.0f>> mM around cytochrome-c, as they print. Taking the zone concentrations at the salt "
+    "of the carrier instead, as if no salt were set free, puts them <<x:.0f>> % and <<y:.0f>> % too high. A transient column "
+    "model with the same isotherm and no mass-transfer resistance develops the same train from a clean bed.**\n\n"
+    "The effect and the warning are the paper's (p. 1976); the two percentages and the transient for this case are this page's.",
+    a=B["c1_salt_chy"], b=B["c1_salt_cyt"], x=B["c3_excess_chy"], y=B["c3_excess_cyt"], s=C0.C10, d=C0.Cd)
 
 # %% [markdown]
 # ### R1. The developed train
@@ -234,7 +239,7 @@ say("| zone | salt, mM | printed (p. 1976) | plateau, mM | width at the Fig. 6 f
     "| alpha-chymotrypsinogen | <<a:.3f>> | 120 | <<c:.4f>> | <<e:.4f>> |\n"
     "| cytochrome-c | <<b:.3f>> | 116 | <<d:.4f>> | <<f:.4f>> |\n\n"
     "The operating line has the slope $\\delta$ = <<g:.4f>>. Both salts round to the printed integers. For the first this is close: "
-    "it lies <<m:.3f>> mM above the edge at 119.5. Moving every isotherm parameter by half a unit of its last printed digit "
+    "it lies <<m:.3f>> mM above the edge at 119.5. Moving every isotherm parameter and the bed capacity by half a unit of its last printed digit "
     "gives <<l1:.1f>> to <<h1:.1f>> mM and <<l2:.1f>> to <<h2:.1f>> mM, so the printed digits fix these salts to about a unit, not better.\n\n"
     "The paper also lists that \"The concentration of the displaced proteins exceeds the concentration of the displacer\" (p. 1976). "
     "At these plateaus that holds for cytochrome-c; alpha-chymotrypsinogen is at <<c:.3f>> mM against <<cd:.2f>> mM of displacer.",
@@ -269,6 +274,10 @@ plt.show()
 say("With the salt left at 75 mM the crossings (dots) move to <<a:.3f>> and <<b:.3f>> mM, <<x:.1f>> % and <<y:.1f>> % above the "
     "plateaus of R1. Both lie beyond 1.4 mM, the end of the concentration axis of Fig. 5a (dotted line), so the paper's figure "
     "does not show them.", a=FZ[0], b=FZ[1], x=B["c3_excess_chy"], y=B["c3_excess_cyt"])
+say("Moving the printed isotherm parameters and the bed capacity by half a unit of their last printed digit, as in R1, the "
+    "excesses run from <<a:.0f>> to <<b:.0f>> % for alpha-chymotrypsinogen and from <<c:.0f>> to <<d:.0f>> % for cytochrome-c. "
+    "This is the effect of rounding only, not of the measuring error of the parameters.",
+    a=B["c3_low_chy"], b=B["c3_high_chy"], c=B["c3_low_cyt"], d=B["c3_high_cyt"])
 
 # %% [markdown]
 # ### R3. The simulated train of Fig. 4 and its feed
@@ -284,18 +293,19 @@ say("| level | read, mM | closed form, mM | gap / reading error |\n|---|---|---|
     n=len(B["fig4_model"]), t=B["c4_inside"], w=B["c4_worst"])
 say("The zone widths do depend on the feed, and the caption of Fig. 4 does not give one. With the feed of Fig. 6 (0.74 and 0.88 mM) Eq. 42 gives "
     "<<a:.3f>> and <<b:.3f>> mL; the figure shows <<c:.3f>> and <<d:.3f>> mL (± <<e:.3f>> mL). Solved for the feed at 0.9 mL, the two "
-    "widths give **<<f:.2f>> and <<g:.2f>> mM**. The salt level between the feed front and the displacer salt front is a third, "
+    "widths give **<<f:.2f>> and <<g:.2f>> mM** (± <<m:.2f>> and ± <<n:.2f>> mM from the reading error of the widths). The salt level between the feed front and the displacer salt front is a third, "
     "weak reading: that feed gives <<h:.2f>> mM, the feed of Fig. 6 <<i:.2f>> mM, and the figure reads <<j:.2f>> ± <<k:.2f>> mM. The "
-    "three readings are consistent with one feed of about 0.48 and 0.85 mM; the paper does not print the feed of this simulation. "
+    "three readings are consistent with one feed of about <<f:.2f>> and <<g:.2f>> mM; the paper does not print the feed of this simulation. "
     "The widths fix the fed amounts only; the volume of 0.9 mL is supported by the distance between the two salt rises, <<l:.2f>> mL.",
     a=CF["width"][0], b=CF["width"][1], c=B["c4_width_chy"], d=B["c4_width_cyt"], e=B["fig4_ew"], f=B["c4_feed_chy"],
-    g=B["c4_feed_cyt"], h=B["c4_level_onefeed"], i=B["c4_level_fig6"], j=T4.value["salt_feed"], k=T4.error["salt_feed"],
+    g=B["c4_feed_cyt"], m=B["c4_feed_err_chy"],
+    n=B["c4_feed_err_cyt"], h=B["c4_level_onefeed"], i=B["c4_level_fig6"], j=T4.value["salt_feed"], k=T4.error["salt_feed"],
     l=T4.value["V_salt_displacer"] - T4.value["V_salt_feed"])
 say("**Position of the train.** With the printed column size and the dead volume above, Eq. 19 lets the displacer appear at "
-    "<<a:.2f>> mL. In Fig. 4 it appears at <<b:.2f>> mL, <<c:.2f>> mL sooner. Fig. 4 by itself corresponds to a phase ratio of "
-    "<<d:.3f>> instead of <<e:.3f>>. The cause is not established. The levels and widths above do not contain the phase ratio; the column is also run with "
+    "<<a:.2f>> mL. In Fig. 4 it appears at <<b:.2f>> mL, <<c:.2f>> mL sooner. At the same dead volume Fig. 4 by itself "
+    "corresponds to a phase ratio of <<d:.3f>> instead of <<e:.3f>>. The cause is not established. The levels and widths above do not contain the phase ratio; the column is also run with "
     "the value from Fig. 4 (R5).",
-    a=B["c4_front"], b=T4.value["V_cyt_displacer"], c=B["c4_front_gap"], d=B["c4_beta"], e=C0.phase_ratio)
+    a=B["c4_front"], b=T4.value["V_cyt_displacer"], c=B["c4_front_gap"], d=B["c4_beta"], e=B["c4_beta_col"])
 
 # %% [markdown]
 # ### R4. The measured train of Fig. 6
@@ -313,7 +323,7 @@ say("The paper calls the experiment \"in excellent agreement with the prediction
     "no measurement error. The means leave out the fractions starting at 3.9 and 4.5 mL, which hold two solutes in comparable amounts.",
     a=-B["c5_salt_cyt"], b=B["c5_salt_behind"], c=-B["c5_C_chy"], d=B["c5_C_cyt"], e=-B["c5_C_displacer"], g=q6["C_displacer"]["lo"], h=q6["C_displacer"]["hi"])
 say("**Amounts.** The bars add up to <<a:.0f>> % of the alpha-chymotrypsinogen and <<b:.0f>> % of the cytochrome-c in the printed feed. "
-    "Spread over 0.9 mL, these amounts are <<c:.3f>> and <<d:.3f>> mM, close to the <<e:.3f>> and <<f:.3f>> mM that the widths of Fig. 4 "
+    "Spread over 0.9 mL, these amounts are <<c:.2f>> and <<d:.2f>> mM, close to the <<e:.2f>> and <<f:.2f>> mM that the widths of Fig. 4 "
     "give (R3). Whether the authors used the eluted amounts in the simulation is not stated. The bar marked \"Impurity\" is left out.",
     a=B["c5_recovered_chy"], b=B["c5_recovered_cyt"], c=B["c5_feed_chy"], d=B["c5_feed_cyt"], e=B["c4_feed_chy"], f=B["c4_feed_cyt"])
 
@@ -390,14 +400,16 @@ say("| cells | plateau gap, alpha-chymotrypsinogen | plateau gap, cytochrome-c |
     + "\n".join(f"| {n} | {B['gaps'][n][0]:.1e} | {B['gaps'][n][1]:.1e} | {B['salt_gaps'][n][0]:.1e} | {B['salt_gaps'][n][1]:.1e} |" for n in C0.grids)
     + "\n\nThe table gives the relative gap between the middle of each zone at the outlet and the closed form. The planned window was "
     "$10^{-5}$ on the finest grid. Both salts and the alpha-chymotrypsinogen plateau meet it; **the cytochrome-c plateau misses it** "
-    "(<<a:.1e>>), and its gap does not fall between 200 and 400 cells. With a fifth of the time step on 200 cells the larger of the two plateau gaps "
-    "is <<b:.1e>>, so the miss comes from the time step. No order of convergence is claimed.",
-    a=B["c6_gap_cyt"], b=B["c6_gap_small_step"])
-say("**What converges and what does not.** The middle of each zone at the outlet is within $10^{-4}$ of the closed form on all three grids. The heights at the edges of the zones "
-    "and of the transient peaks do not settle on these grids. At the rear edge of its zone, next to the displacer front, cytochrome-c stands <<t:.0f>> % above its plateau at <<n:d>> cells; refining "
-    "from <<m:d>> cells makes this peak <<w:.1f>> times narrower but not lower. Inside the bed alpha-chymotrypsinogen passes through a peak: at 0.3 of the length its largest "
+    "(<<a:.1e>>), and its gap does not fall between 200 and 400 cells. At 200 cells, a fifth of the time step brings the larger of the two plateau gaps "
+    "from <<c:.1e>> to <<b:.1e>>; the grid of <<n:d>> cells was not run with the smaller step. No order of convergence is claimed.",
+    a=B["c6_gap_cyt"], b=B["c6_gap_small_step"], c=max(B["gaps"][200]), n=C0.grids[-1])
+say("**What converges and what does not.** The middle of each zone at the outlet is within $10^{-4}$ of the closed form on 200 and 400 cells; "
+    "on <<m:d>> cells the alpha-chymotrypsinogen plateau is <<q:.1e>> away from it. The heights at the edges of the zones "
+    "and of the transient peaks do not settle on these grids. At the rear edge of its zone, next to the displacer front, cytochrome-c stands <<t:.0f>> % above its plateau at <<n:d>> cells and "
+    "<<u:.0f>> % at <<m:d>> cells; refining makes this peak <<w:.1f>> times narrower and changes its height by <<h:.1f>> %. Inside the bed alpha-chymotrypsinogen passes through a peak: at 0.3 of the length its largest "
     "value is at least <<p:.1f>> times its plateau on each grid, and it still grows by a factor <<g:.2f>> from the coarsest to the finest grid, so no height is given.",
-    t=100 * (B["c6_edge_top"] - 1), n=C0.grids[-1], m=C0.grids[0], w=B["c6_edge_width_ratio"], p=np.floor(10 * B["c6_peak_min"]) / 10, g=B["c6_peak_rise"])
+    t=100 * (B["c6_edge_top"] - 1), u=100 * (B["c6_edge_top_coarse"] - 1), q=B["c6_gap_coarse"],
+    h=100 * abs(B["c6_edge_top"] / B["c6_edge_top_coarse"] - 1), n=C0.grids[-1], m=C0.grids[0], w=B["c6_edge_width_ratio"], p=np.floor(10 * B["c6_peak_min"]) / 10, g=B["c6_peak_rise"])
 say("**Other inputs** (<<n:d>> cells):\n\n| run | phase ratio | plateau gaps | highest value in the first zone / plateau |\n|---|---|---|---|\n"
     + "\n".join(f"| {r['label']} | {r['beta']:.3f} | {r['gaps'][0]:.1e}, {r['gaps'][1]:.1e} | {r['top']:.4f} |" for r in B["sweep"])
     + "\n\nIn all <<k:d>> runs the middle of both zones is within <<w:.1e>> of the closed form. At a dead volume of 1.29 mL and at the phase ratio "
@@ -434,10 +446,12 @@ SPEC = [
     ("c1_low_chy", "value", V(1e-6)), ("c1_high_chy", "value", V(1e-6)), ("c1_low_cyt", "value", V(1e-6)), ("c1_high_cyt", "value", V(1e-6)),
     ("c2_route_gap", "bound", dict(max=1e-11, basis="tolerance", note="Eqs. 30, 40, 41 against newton on Eqs. 10, 11, 31, 39")),
     ("c3_excess_chy", "value", V(1e-8)), ("c3_excess_cyt", "value", V(1e-8)),
+    ("c3_low_chy", "value", V(1e-6)), ("c3_high_chy", "value", V(1e-6)), ("c3_low_cyt", "value", V(1e-6)), ("c3_high_cyt", "value", V(1e-6)),
     ("c3_first_crossing", "bound", dict(min=1.4, basis=CH, note="mM; end of the concentration axis of Fig. 5a")),
     ("c4_inside", "exact", dict(margin=B["c4_margin"], min_margin=0.05, note="of 8 DIGITISED levels of Fig. 4 within the reading error")),
     ("c4_worst", "value", V(1e-6)),
     ("c4_width_chy", "value", V(1e-6)), ("c4_width_cyt", "value", V(1e-6)), ("c4_feed_chy", "value", V(1e-6)), ("c4_feed_cyt", "value", V(1e-6)),
+    ("c4_feed_err_chy", "value", V(1e-6)), ("c4_feed_err_cyt", "value", V(1e-6)), ("c4_beta_col", "value", V(1e-6)),
     ("c4_level_onefeed", "value", V(1e-6)), ("c4_level_fig6", "value", V(1e-6)),
     ("c4_level_gap_onefeed", "bound", dict(max=1.0, basis=CH, note="reading errors, feed derived from the widths")),
     ("c4_level_gap_fig6", "bound", dict(min=2.0, basis=CH, note="reading errors, feed of Fig. 6")),
@@ -448,14 +462,15 @@ SPEC = [
     ("c5_C_cyt", "value", V(1e-6)), ("c5_C_displacer", "value", V(1e-6)),
     ("c5_feed_chy", "value", V(1e-6)), ("c5_feed_cyt", "value", V(1e-6)), ("c5_recovered_chy", "value", V(1e-6)), ("c5_recovered_cyt", "value", V(1e-6)),
     ("c6_gap_chy", "bound", dict(max=1e-5, basis=CH, note="plateau, planned window")),
-    ("c6_gap_all", "bound", dict(max=1e-4, basis=CH, note="both plateaus, all three grids")),
+    ("c6_gap_fine", "bound", dict(max=1e-4, basis=CH, note="both plateaus, 200 and 400 cells")),
+    ("c6_gap_coarse", "value", V(0.05)),
     ("c6_salt_gap_chy", "bound", dict(max=1e-5, basis=CH, note="salt, planned window")),
     ("c6_salt_gap_cyt", "bound", dict(max=1e-5, basis=CH, note="salt, planned window")),
     ("c6_gap_cyt", "value", V(0.05)),
     ("c6_plateaus_inside", "exact", dict(margin=B["c6_plateau_margin"], min_margin=0.1, note="of 2 plateaus inside the planned window 1e-5")),
-    ("c6_falls", "exact", dict(note="1: both plateau gaps smaller on the finest than on the coarsest grid")),
+    ("c6_falls", "exact", dict(note="number of plateaus with a smaller gap on the finest than on the coarsest grid")),
     ("c6_gap_small_step", "bound", dict(max=1e-5, basis=CH, note="200 cells, a fifth of the time step, larger of both plateaus")),
-    ("c6_edge_top", "value", V(0.02)),
+    ("c6_edge_top", "value", V(0.02)), ("c6_edge_top_coarse", "value", V(1e-3)),
     ("c6_edge_width_ratio", "bound", dict(min=2.0, basis=CH, note="width above 1.01 plateau, 100 over 400 cells")),
     ("c6_peak_min", "bound", dict(min=2.0, basis=CH, note="peak over plateau at 0.3 of the length, smallest over the grids")),
     ("c6_peak_rise", "bound", dict(min=1.1, basis=CH, note="the same, finest over coarsest grid")),

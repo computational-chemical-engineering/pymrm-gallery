@@ -62,7 +62,8 @@ adds: >
 
 agreement: >
   The closed form gives the two printed salts and the levels of the simulated train in Fig. 4 within the reading
-  error. The zone widths of Fig. 4 correspond to another feed than the one printed for Fig. 6. Against the measured train of Fig. 6
+  error. A transient column model with the same isotherm and no mass-transfer resistance develops the same train
+  from a clean bed. The zone widths of Fig. 4 correspond to another feed than the one printed for Fig. 6. Against the measured train of Fig. 6
   the salt ahead of the train and around the first protein agrees; the other levels differ by the amounts printed on the page.
 
 caveats: >

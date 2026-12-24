@@ -8545,11 +8545,12 @@ models:
     title: "Steric mass-action ion exchange: the salt that each displaced protein sees"
     description: >
       Brooks and Cramer (1992) give ion exchange of proteins a steric mass-action isotherm and a closed form for the
-      developed displacement train, with the salt that the displacer sets free. At their own parameters the salt around
+      developed displacement train, with the salt that the displacer sets free. At their Fig. 4 parameters the salt around
       the two proteins is 120 <!-- claim: c1_salt_chy_round --> and 116 <!-- claim: c1_salt_cyt_round --> mM, as printed, and
-      not the `75 mM` of the carrier; leaving it there would put the two plateaus 105.3 <!-- claim: c3_excess_chy --> % and
-      42.6 <!-- claim: c3_excess_cyt --> % too high. A transient column model with the same implicit isotherm reaches
-      the closed form from a clean bed, and the measured train that the paper reprints is set against it.
+      not the `75 mM` of the carrier; taking the zone concentrations at the carrier salt instead puts them
+      105 <!-- claim: c3_excess_chy --> % and 43 <!-- claim: c3_excess_cyt --> % too high. A transient column model with the
+      same isotherm and no mass-transfer resistance develops the same train from a clean bed, and the measured train that
+      the paper reprints is set against it.
     section: J
     status: planned
     tier: T1

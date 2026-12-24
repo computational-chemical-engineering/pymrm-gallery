@@ -31,7 +31,7 @@ class Config:
     feed: tuple = (0.74, 0.88)                # protein feed, mM, Fig. 6 caption
     Vf: float = 0.9                           # feed volume, mL, Fig. 6 caption
     Vcol: float = np.pi / 4 * 0.5**2 * 10.0   # 100 x 5 mm ID, mL, Fig. 6 caption
-    V0: float = 1.208                         # dead volume, mL, DIGITISED from Fig. 4
+    V0: float = 1.217                         # dead volume, mL, DIGITISED from Fig. 4 (V_salt_feed)
     beta: float | None = None                 # phase ratio; None: (Vcol - V0)/V0
     cfl: float = 0.5                          # CHOSEN
     grids: tuple = (100, 200, 400)            # cells
@@ -332,15 +332,20 @@ def read_train(res, cf):
 # --- studies (called by the page and, with one changed input, by the break table) ----------------
 
 def salt_range(cfg):
-    """Smallest and largest zone salts over the rounding corners of the ten printed isotherm parameters.
+    """Zone salts and frozen-salt excesses over the rounding corners of the printed parameters.
 
-    Every parameter of the Fig. 4 caption is moved by half a unit of its last printed digit; the carrier
-    and the displacer feed are kept.
+    Every isotherm parameter and the bed capacity of the Fig. 4 caption are moved by half a unit of the
+    last printed digit; the carrier and the displacer feed are kept.
+
+    Returns
+    -------
+    list
+        Per protein ``((salt_min, salt_max), (excess_min, excess_max))``, salts in mM, excesses in %.
     """
     half = dict(nu=(0.05, 0.05, 0.5), sigma=(0.05, 0.05, 0.5), K=(5e-6, 5e-5, 5e41))
     out = []
     for i in (0, 1):
-        vals = []
+        vals, excess = [], []
         for k in range(2**7):
             s = [1 if k >> j & 1 else -1 for j in range(7)]
             c = cfg
@@ -349,15 +354,19 @@ def salt_range(cfg):
                 v[i] += s[m] * half[f][i]
                 v[2] += s[m + 3] * half[f][2]
                 c = replace(c, **{f: tuple(v)})
-            vals.append(closed_form(replace(c, Lam=cfg.Lam + 0.5 * s[6]))["salt"][i])
-        out.append((min(vals), max(vals)))
+            c = replace(c, Lam=cfg.Lam + 0.5 * s[6])
+            cf = closed_form(c)
+            vals.append(cf["salt"][i])
+            excess.append(100 * (frozen_salt(c, cf["delta"])[i] / cf["C"][i] - 1))
+        out.append(((min(vals), max(vals)), (min(excess), max(excess))))
     return out
 
 
 def study_range(cfg, data=None):
-    """Zone salts over the rounding of the printed parameters."""
-    (a, b), (c, d) = salt_range(cfg)
-    return dict(c1_low_chy=a, c1_high_chy=b, c1_low_cyt=c, c1_high_cyt=d)
+    """Zone salts and frozen-salt excesses over the rounding of the printed parameters."""
+    ((a, b), (e, f)), ((c, d), (g, h)) = salt_range(cfg)
+    return dict(c1_low_chy=a, c1_high_chy=b, c1_low_cyt=c, c1_high_cyt=d,
+                c3_low_chy=e, c3_high_chy=f, c3_low_cyt=g, c3_high_cyt=h)
 
 
 def study_closed(cfg, data=None):
@@ -395,7 +404,8 @@ def study_fig4(cfg, data):
     return dict(fig4_model=model, fig4_score=score, c4_inside=sum(s <= 1 for s in score.values()),
                 c4_worst=max(score.values()), c4_margin=min(abs(1 - s) for s in score.values()), c4_width_chy=w[0], c4_width_cyt=w[1],
                 c4_width_gap_chy=(cf["width"][0] - w[0]) / ew, c4_width_gap_cyt=(cf["width"][1] - w[1]) / ew,
-                c4_feed_chy=feed[0], c4_feed_cyt=feed[1], c4_level_onefeed=level, c4_level_fig6=cf["salt_feed"],
+                c4_feed_chy=feed[0], c4_feed_cyt=feed[1], c4_feed_err_chy=ew * cf["C"][0] / cfg.Vf,
+                c4_feed_err_cyt=ew * cf["C"][1] / cfg.Vf, c4_beta_col=cfg.phase_ratio, c4_level_onefeed=level, c4_level_fig6=cf["salt_feed"],
                 c4_level_gap_onefeed=abs(level - v["salt_feed"]) / e["salt_feed"],
                 c4_level_gap_fig6=abs(cf["salt_feed"] - v["salt_feed"]) / e["salt_feed"],
                 c4_front=front, c4_front_gap=front - v["V_cyt_displacer"], c4_beta=beta4, fig4_ew=ew)
@@ -426,7 +436,7 @@ def study_fig6(cfg, data):
 
 
 STATIONS = (1.5, 2.5, 3.5)     # mL, profiles kept for the figure, CHOSEN
-SWEEP = (1.19, 1.217, 1.25, 1.29)   # mL, dead volumes tried beside the baseline, CHOSEN
+SWEEP = (1.19, 1.208, 1.25, 1.29)   # mL, dead volumes tried beside the baseline, CHOSEN
 
 
 def study_column(cfg, data=None):
@@ -443,10 +453,12 @@ def study_column(cfg, data=None):
     peak = [r["peak"][int(0.3 * n), 1] / cf["C"][0] for n, r in runs.items()]
     inside = [g / 1e-5 for g in gap[f]]
     return dict(c6_plateaus_inside=sum(q <= 1 for q in inside), c6_plateau_margin=min(abs(q - 1) for q in inside),
-                c6_falls=int(all(gap[f][i] < gap[g0][i] for i in (0, 1))),
-                c6_edge_top=trains[f]["cyt"]["top"], c6_edge_width_ratio=trains[g0]["cyt"]["over"] / trains[f]["cyt"]["over"],
+                c6_falls=sum(int(gap[f][i] < gap[g0][i]) for i in (0, 1)),
+                c6_edge_top=trains[f]["cyt"]["top"], c6_edge_top_coarse=trains[g0]["cyt"]["top"],
+                c6_edge_width_ratio=trains[g0]["cyt"]["over"] / trains[f]["cyt"]["over"],
                 c6_peak_min=min(peak), c6_peak_rise=peak[-1] / peak[0], peaks=peak, runs=runs, trains=trains, gaps=gap, salt_gaps=sgap, iterations=its,
-                c6_gap_all=max(max(g) for g in gap.values()), c6_gap_chy=gap[f][0], c6_gap_cyt=gap[f][1], c6_salt_gap_chy=sgap[f][0], c6_salt_gap_cyt=sgap[f][1],
+                c6_gap_fine=max(max(g) for n, g in gap.items() if n >= 200), c6_gap_coarse=max(gap[g0]),
+                c6_gap_chy=gap[f][0], c6_gap_cyt=gap[f][1], c6_salt_gap_chy=sgap[f][0], c6_salt_gap_cyt=sgap[f][1],
                 c6_width_gap=max(abs(trains[n][k]["width"] / cf["width"][i] - 1)
                                  for n in cfg.grids for i, k in enumerate(NAMES)),
                 c6_balance=max(np.abs(r["balance"]).max() for r in runs.values()))
@@ -463,7 +475,8 @@ def study_sweep(cfg, data):
     """The outlet for other dead volumes, for the phase ratio read from Fig. 4 and for the feed derived from it."""
     q = study_fig4(cfg, data)
     v0 = data["fig4"].set_index("name").loc["V_salt_feed", "value"]
-    cases = [(f"dead volume {v:g} mL", replace(cfg, V0=v)) for v in SWEEP]
+    cases = [(f"dead volume {v:g} mL" + (" (other reading of the rise)" if v == 1.208 else ""), replace(cfg, V0=v))
+             for v in SWEEP]
     cases += [("phase ratio from Fig. 4", replace(cfg, V0=v0, beta=q["c4_beta"])),
               ("feed derived from Fig. 4", replace(cfg, feed=(q["c4_feed_chy"], q["c4_feed_cyt"])))]
     rows, n = [], cfg.grids[-1]
