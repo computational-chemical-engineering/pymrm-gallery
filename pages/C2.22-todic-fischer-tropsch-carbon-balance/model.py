@@ -470,6 +470,7 @@ def study_share(printed, cfg):
     rows = [c["id"].index(FIG6[k]) for k in FIG6]
     a6, a6low = ch.alpha[rows, 2:15], low.alpha[rows, 2:15]      # C3 to C15 at the three conditions of Fig. 6
     return {"share": s, "share_low": sl, "chain": ch,
+            "share_fig6_493": s[next(i for i in rows if c["T"][i] == 493)],
             "share_fig6_min": s[rows].min(), "share_fig6_max": s[rows].max(),
             "alpha_fig6_min": a6.min(), "alpha_fig6_max": a6.max(),
             "alpha_fig6_low_min": a6low.min(), "alpha_fig6_low_max": a6low.max(),

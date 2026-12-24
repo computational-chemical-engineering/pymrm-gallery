@@ -17,7 +17,7 @@
 # %% [markdown]
 # ---
 # title: "Todic et al. (2013): a Fischer-Tropsch product distribution whose carbon balance needs the products above C15"
-# description: "A Fischer-Tropsch rate model resolved by carbon number, on a cobalt-rhenium catalyst. With its printed constants, at the 24 conditions of the experiments, most of the carbon lies in products above C15, which the printed sums for CO and H2 consumption leave out; the sum over all chains is no safe replacement either: it is 0.49 to 3.2 times the measured consumption with one reading of the site balance and 0.76 to 11 times with the other, and the paper prints no upper limit for that balance."
+# description: "A Fischer-Tropsch rate model resolved by carbon number, on a cobalt-rhenium catalyst. With its printed constants, at the 24 conditions of the experiments, most of the carbon lies in products above C15, which the printed sums for CO and H2 consumption leave out; the sum over all chains is no safe replacement either: it is 0.49 to 3.2 times the measured consumption with one reading of the site balance and 0.76 to 11 times with the other, and the paper gives no value for the upper limit of that balance."
 # categories: [sec:C, struct:S11, tier:T1, data:tier3]
 # date: 2026-12-24
 # ---
@@ -30,12 +30,12 @@
 # rate model for a cobalt-rhenium catalyst to the products with one to fifteen carbon atoms (C1 to C15), and, as the
 # paper says, its sums for the CO and H₂ consumption leave the heavier products out. **With the printed constants,
 # 62 to 96 % of the carbon in the model's products lies above C15 at the 24 conditions of the experiments, so these sums
-# miss most of the CO that the model consumes at the same temperature and pressures.** That heavy part is an extrapolation,
-# and at 493 and 503 K it is larger than the measurements leave room for: at the three conditions whose product rates the
-# paper draws, the model puts 66 to 79 % of the carbon above C15, while the measurements, read from the figure, leave at most
-# about 52 to 64 % (at 478 K the difference is within the error of the carbon balance). Use the model for the
-# distribution of C1 to C15, take the CO consumption from a measurement or from a rate fitted to it on the same catalyst and
-# used inside the conditions of that fit, and count the difference as heavier products and by-products.
+# miss most of the CO that the model consumes at the same temperature and pressures.** That part is an extrapolation,
+# larger than the measurements leave room for at two of the three conditions whose product rates the paper draws: the model
+# puts 75 % (493 K) and 79 % (503 K) of the carbon above C15, the measurements, read from the figure, at most about 64 % and
+# 52 % (at 478 K the difference is within the error of the carbon balance). Use the model for the distribution of C1 to C15,
+# take the CO consumption from a measurement or a rate fitted to it on the same catalyst, inside the conditions
+# of that fit, and count the difference as heavier products, by-products and error.
 
 # %%
 # Bootstrap: the pymrm this page was checked with, and the gallery files it was
@@ -135,7 +135,7 @@ def down(x, digits):
 #   $$[S]=1\Big/\Big\{1+\sqrt{K_7P_{H_2}}+\sqrt{K_7P_{H_2}}\Big(1+\frac1{K_4}+\frac1{K_3K_4P_{H_2}}
 #   +\frac{P_{H_2O}}{K_2K_3K_4P_{H_2}^2}\Big)\sum_{i=1}^{n}x_i\Big\},\qquad x_i=\alpha_1\alpha_2\cdots\alpha_i .$$
 #   The upper limit of the sum is printed as $n$ and given no value, in the paper or in its Supporting Information. The
-#   only statement on the chain length in the model is "Species used in our modeling are C1−C15 n-paraffins and C2−C15
+#   nearest statement is "Species used in our modeling are C1−C15 n-paraffins and C2−C15
 #   1-olefins" (p. 673).
 # - **Rates** (Eqs. 17 to 20): paraffin $k_5P_{H_2}\sqrt{K_7P_{H_2}}\,[S]\,x_n$, 1-olefin
 #   $k_{6,0}e^{cn}\sqrt{K_7P_{H_2}}\,[S]\,x_n$, with $k_{5M}$ for methane and $k_{6E}$ for ethylene.
@@ -309,12 +309,13 @@ for lab, s in _sets:
 print(f"every printed digit of the constants and pressures moved by half a unit: {D0['share_corner_min']:.3f} to {D0['share_corner_max']:.3f}")
 say("With the printed constants the share is <<a:.3f>> to <<b:.3f>>: up to <<c:.2f>> at the feed ratio 2.1, at least <<d:.2f>> at 1.4. "
     "Rounding cannot bring it down to a half (lowest <<e:.3f>>). **The constants can.** The share depends on them: its lowest value falls from <<ml:.0f>> to <<fl:.0f>> % "
-    "when $k_1$ is lowered to follow the slope of the paper's own curves, and to <<rl:.0f>> % when the constants are refitted to the measured rates of Fig. 6. With $k_1$ lowered to follow the slope of "
-    "the drawn curves the range is <<f:.3f>> to <<g:.3f>>, above a half at <<h:d>> of 24. A refit of the six constants behind the growth "
+    "when $k_1$ is lowered to follow the slope of the paper's own curves, and to <<rl:.0f>> % when the constants are refitted to the measured rates of Fig. 6. With the lowered $k_1$ "
+    "the range is <<f:.3f>> to <<g:.3f>>, above a half at <<h:d>> of 24. A refit of the six constants behind the growth "
     "probability to the measured points of Fig. 6 (45 total rates, and the olefin/paraffin ratios of C2 to C11; three conditions, all at feed 2.1) describes "
     "those rates with a mean deviation of <<q0:.2f>> (site limit 15) and <<q:.2f>> (all), against <<w:.2f>> for the printed constants with the site limit 15, "
-    "and gives <<r:.2f>> to <<t:.2f>>. The share is a property of the printed constants, not something that the measured C1 to C15 rates fix. "
-    "The refit serves only to show this: it uses 3 of the 24 conditions, and Table S4 was fitted to all of them.",
+    "and gives <<r:.2f>> to <<t:.2f>>. So the measured C1 to C15 rates of these three conditions do not fix the share. "
+    "Whether the rates of all 24 conditions, to which Table S4 was fitted, would fix it was not tested: the paper does not print them all. "
+    "Its t test finds all constants significant (lowest t 12.3, footnote of Table S4).",
     a=D0["share_min"], b=D0["share_max"], c=D0["share_feed21_max"], d=D0["share_feed14_min"], e=down(D0["share_corner_min"], 3),
     f=D0["share_low_min"], g=D0["share_low_max"], h=D0["share_low_over_half"], q0=_rf[15]["dev"], q=_rf[ALL]["dev"], w=D0["dev_s4"],
     r=D0["refit_share_min"], t=D0["refit_share_max"], ml=100 * D0["share_min"], fl=100 * D0["share_low_min"], rl=100 * D0["refit_share_min"])
@@ -459,7 +460,7 @@ say("**Table S4 against Figs. 6 and 7.** The olefin/paraffin ratios for C3 to C1
     "At 478 K the table gives a growth probability of <<a3:.3f>> at C3 and <<a15:.3f>> at C15 (at least <<ac:.4f>> with every printed digit of the constants and pressures moved by "
     "half a unit), where Fig. 7a is labelled \"0.8 - 0.93\". "
     "Over the three conditions of Fig. 6 the table gives <<ga:.3f>> to <<gb:.3f>> from C3 to C15, and <<gc:.3f>> to <<gd:.3f>> with $k_1$ times <<kl:.3f>>; "
-    "the text says \"from 0.8 to 0.95\" (p. 676). "
+    "the text says \"from 0.8 to 0.95\" (p. 676), lower at both ends than the table gives. Which constants belong to that range is not stated, so nothing more follows from it. "
     "The level depends on the site limit that is not printed. With 15 the table describes the *measured* rates as well as the drawn curves do "
     "(mean deviation <<d15:.2f>> and <<dd:.2f>>; better at 478 and 503 K, worse at 493 K); with all chains it does not (<<da:.2f>>). "
     "No site limit from 3 upward brings the table closer to the *drawn* curves than a largest factor of <<bw:.2f>>. "
@@ -646,7 +647,7 @@ SPEC = [  # (name, study, kind, options)
     ("route_share_gap", "routes", "bound", dict(max=1e-11, basis="identity", note="share above C15, 3000 cells against the closed tail")),
     ("events_gap", "routes", "bound", dict(max=1e-10, basis="identity", note="one CO per start or growth step")),
     ("tail_dev", "routes", "bound", dict(max=0.01, basis=CH, note="closed tail formula at N = 15")),
-    ("share_fig6_min", "share", "value", V()), ("share_fig6_max", "share", "value", V()),
+    ("share_fig6_min", "share", "value", V()), ("share_fig6_493", "share", "value", V()), ("share_fig6_max", "share", "value", V()),
     ("alpha_fig6_min", "share", "value", V()), ("alpha_fig6_max", "share", "value", V()),
     ("ceiling_min", "figures", "value", V()), ("ceiling_max", "figures", "value", V()),
     ("ceiling_excess_min", "figures", "value", V()), ("ceiling_excess_closure_min", "figures", "value", V()),
@@ -744,6 +745,7 @@ say(r"""1. **Products C1 to C15.** Use the model for how the carbon is distribut
    pressures are in MPa, and the code checks neither the range nor the unit. `rates` has no default for the site limit. To close the carbon, take the CO consumption from item 2 and the C1 to C15 rates with site limit 15, and count the rest as one lump
    (heavier hydrocarbons, oxygenates, CO₂ and the error of both rates). With the measured consumption that lump is <<l1:.2f>> to <<l2:.2f>> of the converted CO at the 24 conditions
    (with the water of this page); the C1 to C15 carbon itself was compared with measurements only at the three conditions of Fig. 6, all at feed ratio 2.1 (<<c1:.2f>> to <<c2:.2f>> times, R4).
+   Fig. 5a draws lumped rates for all 24 conditions; it was not used here because its markers are not named.
 2. **CO consumption, conversion and heat.** Do not take them from Eqs. 31 and 32. Take a measured consumption or a rate fitted to it on your own catalyst, inside the conditions of the fit
    (R5 shows what happens outside). The heat follows from the consumption with about <<h1:.0f>> to <<h2:.0f>> kJ per mol of CO (R3). The form matters: with the feed ratio 1.4 left out, the power law of R5 gives <<p1:.2f>> to <<p2:.2f>> of the measured rate and the form of
    [`C2.7`](../C2.7-yates-satterfield-fischer-tropsch/) refitted <<y1:.2f>> to <<y2:.2f>>; over all five groups left out in R5 it gives <<ya:.2f>> to <<yb:.2f>> (the power law <<pa:.2f>> to <<pb:.2f>>),
@@ -776,7 +778,7 @@ say(r"""1. **Products C1 to C15.** Use the model for how the carbon is distribut
 
 # %%
 # Numbers stated in the opening, each checked against its claim.
-for lit_, name_ in (("62 %", "share_min"), ("96 %", "share_max"), ("66 %", "share_fig6_min"), ("79 %", "share_fig6_max"),
+for lit_, name_ in (("62 %", "share_min"), ("96 %", "share_max"), ("75 %", "share_fig6_493"), ("79 %", "share_fig6_max"),
                     ("52 %", "ceiling_min"), ("64 %", "ceiling_max")):
     claims.says(lit_, name_)
 

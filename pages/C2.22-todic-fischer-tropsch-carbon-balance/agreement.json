@@ -289,6 +289,11 @@
       "value": 0.6558680646918833,
       "rtol": 1e-06
     },
+    "share_fig6_493": {
+      "kind": "value",
+      "value": 0.7511706736461817,
+      "rtol": 1e-06
+    },
     "share_fig6_max": {
       "kind": "value",
       "value": 0.7933827549173168,
@@ -429,8 +434,8 @@
     "share_max": [
       "96 %"
     ],
-    "share_fig6_min": [
-      "66 %"
+    "share_fig6_493": [
+      "75 %"
     ],
     "share_fig6_max": [
       "79 %"
@@ -565,6 +570,12 @@
       "litre at 24.055 L/mol"
     ],
     "share_fig6_min": [
+      "exponential removed, olefin constant of C3 kept",
+      "k1 x 0.786 taken for the printed constant",
+      "sums to C55 in place of C15",
+      "olefin rate with the factor P_H2 of Eq. 10"
+    ],
+    "share_fig6_493": [
       "exponential removed, olefin constant of C3 kept",
       "k1 x 0.786 taken for the printed constant",
       "sums to C55 in place of C15",
