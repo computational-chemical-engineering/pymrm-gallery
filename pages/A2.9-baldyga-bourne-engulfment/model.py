@@ -316,16 +316,25 @@ def _five_part(env, Da, k, cb_end):
 
 
 # codehealth: allow params -- each is one physical input of the printed model or a numerical setting
-def semibatch_finite_k1(a, F, Dab, sigma, k1_factor=1.0, cb_end=1e-9):
-    """(X_S, S_T) with the four printed rate constants, k1 times ``k1_factor``."""
+def semibatch_finite_k1(a, F, Dab, sigma, k1_factor=1.0, cb_end=1e-9, rates=None, zone_ratio=False):
+    """(X_S, S_T) with the four printed rate constants, k1 times ``k1_factor``.
+
+    ``rates`` = (k1p, k1o, k2p), each over k2o, replaces the printed constants; ``Dab``
+    is then Da-bar on k2o. One pair A + B -> R, R + B -> S is ``rates=(k1/k2, 0, 0)``.
+    The part ends at C_B = ``cb_end``; the last zones can then exceed the reactor contents.
+    ``zone_ratio`` True returns the largest zone volume over the reactor contents as a third value.
+    """
     env = np.array([F, 0.0, 0.0, 0.0, 0.0])
-    k = (K1P / K2O * k1_factor, K1O / K2O * k1_factor, K2P / K2O)
+    k = (K1P / K2O * k1_factor, K1O / K2O * k1_factor, K2P / K2O) if rates is None else tuple(rates)
+    worst = 0.0
     for j in range(1, sigma + 1):
         y, v = _five_part(env, Dab * (1 + a), k, cb_end)
         tot = a * sigma + j
+        worst = max(worst, v / tot)
         env = (env * (tot - v) + v * y) / tot
     _, _, R, T, S = env
-    return 2 * S / (R + T + 2 * S), T / (R + T)
+    out = 2 * S / (R + T + 2 * S), T / (R + T)
+    return out + (worst,) if zone_ratio else out
 
 
 # codehealth: allow params -- each is one physical input of the printed model or a numerical setting
@@ -377,6 +386,8 @@ class Config:
     z0_factor: float = 1.0            # factor on Z0 in the batch reactor of II Table 2
     tau_E: float = 1000.0
     z0_short: float = 0.0148
+    plug_parts: int = 20              # parts of the plug flow zone march that is scored against plug_ref
+    plug_ref: int = 400               # reference number of parts of that gap
     a_high: float = 50.0
     loss_power: int = 1
     k1_factor: float = 1.0
@@ -663,8 +674,12 @@ def plug_zone(a, Z0):
 def study_plug(c):
     """R7: the plug flow zone of II Table 3 at a = 17.5."""
     n, supply, T = plug_zone(17.5, c.z0_short)
+    xs = lambda sigma: selectivity(feed_march(17.5, 0.06, 0.2927, sigma, Z0=c.z0_short)[-1])[0]
+    x20 = xs(20)
+    gap = xs(c.plug_ref) - xs(c.plug_parts)
+    tank = tank_steady(17.5, 0.06, 0.2927 / 18.5)[0]
     return {"c17_ratio": T / plug_zone(17.5, 0.0)[2], "c17_short": n, "c17_supply": supply,
-            "c17_T": T,
+            "c17_T": T, "c17_gap400": gap, "c17_vs_tank": x20 / tank,
             "c17_margin": float(np.abs((1 - c.z0_short) / c.z0_short * feed_march(
                 17.5, 0.06, 0.2927, 20, Z0=c.z0_short)[:-1, 0] - 1).min())}
 

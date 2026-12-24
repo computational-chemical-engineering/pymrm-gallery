@@ -17,7 +17,7 @@
 # %% [markdown]
 # ---
 # title: "Baldyga and Bourne (1989): micromixing-limited selectivity from engulfment alone"
-# description: "The engulfment model of micromixing rebuilt from its two papers and scored on every printed product distribution that can be recomputed: the error of a finite number of feed parts, the steady stirred tank that does not depend on it, and the ranking of three reactors."
+# description: "The engulfment model of micromixing rebuilt from its two papers and scored on every printed product distribution that can be recomputed: the error of a finite number of feed parts, the steady stirred tank that does not depend on it, and the ranking of three reactors for a slowly fed semi-batch reactor."
 # categories: [sec:A, struct:S1, tier:T1, data:tier6]
 # date: 2026-12-22
 # ---
@@ -26,12 +26,14 @@
 #
 # **Catalog ID:** `A2.9` · **Structures:** `S1` · **Tier:** T1
 #
-# Two solutions are mixed in a turbulent liquid and react while they mix. Baldyga and Bourne reduce their
-# partial differential model of this process to ordinary differential equations: a zone of fresh feed grows by
-# engulfing its surroundings, at a rate that follows from the dissipation rate and the viscosity. The product
-# distribution of two competing reactions then follows from that rate and one rate constant. This page rebuilds the model from the
-# two papers, recomputes their printed results, studies the number of feed parts $\sigma$, and tests the papers'
-# statements on reactor type, added product and volume ratio.
+# Two solutions that react while they mix can give more by-product than well-mixed solutions would, because the fresh
+# feed reacts before it is spread. Baldyga and Bourne (1989) describe this with one zone of fresh feed that grows by
+# engulfing its surroundings, at a rate that follows from the dissipation rate and the viscosity. **Rebuilt from
+# their two papers, the model returns 126 of the 130 printed results that can be recomputed to within one unit of the
+# last digit. Dividing the feed into 20 parts, as they do, costs up to 0.0045 in the by-product selectivity $X_S$ for
+# a slow feed at the two volume ratios tested, about their own analytical error, but 0.017 in a case with a plug flow
+# feed zone. Their order of reactors (most by-product in the stirred tank, then in the batch reactor, then in the
+# slowly fed semi-batch reactor) holds at all 133 conditions scanned.**
 
 # %%
 # Bootstrap: the pymrm this page was checked with, and the gallery files it was
@@ -145,7 +147,7 @@ def say(text, **v):
 # for a plug flow zone in a semi-batch process (eq. 42); R added to solution A (eq. 43); and two parallel reactions A + B → P
 # (instantaneous) and A + C → Q (eqs. 44 to 67), with yield $X_Q$.
 #
-# **What the page derives (we did not find it stated in the two papers), checked below.**
+# **What the page derives (we did not find items 1, 2 and 4 stated in the two papers, and the tank balance of item 3 follows from II eqs. 27 to 30), checked below.**
 #
 # 1. *$U$ as the independent variable.* $U$ falls during the whole part, so $\ln v$ ($v = e^T$), $Z$ and the S formed per unit of B
 #    fed, $s$, are integrated from $U = 1$ to $U = 0$. No stop rule is needed.
@@ -156,8 +158,8 @@ def say(text, **v):
 #    $m = \frac12[1 + \mathrm{Da}B \pm ((1+\mathrm{Da}B)^2 - 4A\,\mathrm{Da})^{1/2}]$. The part ends at the first zero of $p'$ below $x = 1$.
 # 3. *Many parts.* With $\theta$ the fraction of B fed, the limit $\sigma\to\infty$ is one more differential equation,
 #    $d[(a+\theta)\langle C\rangle]/d\theta$ = what one part adds per unit of B. Eq. 29 is a first-order march of it in the
-#    feed, with step $1/\sigma$ (it has the form of a forward Euler step). For the steady stirred tank the balance is
-#    $(a+v)\langle C\rangle = v\,C_T + a\,C_{feed}$, without $\sigma$.
+#    feed, with step $1/\sigma$ (it has the form of a forward Euler step). For the steady stirred tank II eqs. 27 to 30, with equal values before and after a part, give
+#    $(a+v)\langle C\rangle = v\,C_T + a\,C_{feed}$, without $\sigma$. Part II names iteration as the other method for this reactor (p. 95, its ref. 4) and does not print this balance.
 # 4. *Slow second reaction.* For $\mathrm{Da}\to0$ one part gives $s/\mathrm{Da} = g_0(A) = (1+2A)\ln(1+1/A) - 2$, and
 #    $X_S/\overline{\mathrm{Da}}$ tends to $2(1+a)n\int_0^1 g_0\!\left(\frac{n-t}{a+t}\right)\frac{dt}{a+t}$ (semi-batch) and
 #    $2n\,g_0\!\left(\frac{n-1}{a+1}\right)$ (tank).
@@ -173,8 +175,8 @@ def say(text, **v):
 # **Not printed.** The velocity $u(x,t)$ and the layer conditions of the EDD equation (I eq. 1), and all equilibrium constants of the
 # pH model (I eqs. 43 to 45). So the condition on the Schmidt number and Tables 1 and 3 to 7 of Part I cannot be recomputed.
 #
-# **Steps with more than one reading**, scored in R3: the $\overline{\mathrm{Da}}$ behind the $X_{SS}$ values, $F$ at $a = 50$ in II Table 2,
-# the $R_0$ to subtract in II eq. 43, and the end of a part in II Table 3.
+# **Steps with more than one reading**, scored in R3: the $\overline{\mathrm{Da}}$ behind the $X_{SS}$ values, $F$ at $a = 50$ in II Table 2 (printed as 0.105 in its footnote and as $n = 1.05$ on p. 96),
+# and the $R_0$ to subtract in II eq. 43. The end of a part is printed (B goes to zero, II p. 97); R3 also scores the numerical cut-off used for it.
 #
 # **CHOSEN by the page:** with self-engulfment a part ends at $U = 10^{-9}$, because the exchange and $U$ can vanish together; with finite
 # $k_1$ it ends at $C_B = 10^{-9}$; the grid of conditions for the ranking in R6 ($n$ from 1.01 to 5, $a$ from 5 to 200, $\overline{\mathrm{Da}}$ from
@@ -188,7 +190,7 @@ def say(text, **v):
 # ## The data
 #
 # The "data" are **model results printed by the authors**, not measurements. "No specific comparison is made here between
-# models and experiments" (I p. 91). Part II says the same and adds "Experimental results agree with the trends calculated from the model" (p. 101). The first file has every printed result of the E model that can be
+# models and experiments" (I p. 91). Part II says the same (p. 101); of the two parallel reactions it adds that "Experimental results agree with the trends calculated from the model". The first file has every printed result of the E model that can be
 # recomputed, as printed strings, because the score counts units of the last digit. The second has the EDD and E values of
 # I Table 4, which the page quotes and does not compute. The check values come from a separate script, not from the page.
 
@@ -237,12 +239,14 @@ assert B["c1_within_unit"] == 126 and B["c6_gap"] < 1e-7 and B["c9_gap"] < 1e-7,
 # ### The message
 
 # %%
-say("**With the reaction constants the papers print, and four steps they leave open read as in R3, the engulfment model reproduces <<k:d>> of the <<n:d>> printed results that can be recomputed to within one unit of the "
-    "last digit, and <<r:d>> of them round to the print. The authors say that 20 feed parts are too few for three figures but acceptable for experimental accuracy, and show it for $a = 50$. "
-    "The page extends that to the limit of many parts: the error is first order in $1/\\sigma$, and at $\\sigma = 20$ it reaches <<e50:.4f>> at $a = 50$ and <<e10:.4f>> at $a = 10$ ($n = 1.05$), "
-    "beside their analytical error of about 0.004. In a stirred tank at steady state $\\sigma$ drops out. Their "
-    "ranking of reactors, printed for one stoichiometric ratio, holds at <<m:d>> of the <<mm:d>> conditions scanned.**",
-    k=B["c1_within_unit"], n=len(TAB), r=B["c1_rounded"], e10=B["c10_error_a10"], e50=B["c10_error_a50"],
+say("**With the reaction constants the papers print, and the readings of R3 where a step can be read in more than one way, the engulfment model (a feed zone that grows by engulfing its surroundings; "
+    "$X_S$ is the share of the feed that ends as the secondary product S) reproduces <<k:d>> of the <<n:d>> printed results that can be recomputed to within one unit of the "
+    "last digit, and <<r:d>> of them round to the print. The authors say that 20 feed parts are too few for three figures but acceptable for experimental accuracy, and show it for $a = 50$; "
+    "for a slowly fed semi-batch reactor without self-engulfment the page extends that to the limit of many parts: the error is first order in $1/\\sigma$, and at $\\sigma = 20$ it reaches <<e50:.4f>> at $a = 50$ and <<e10:.4f>> at $a = 10$ ($n = 1.05$), "
+    "beside their analytical error of about 0.004, while with a plug flow feed zone (Part II, Table 3) it is up to <<g4:.3f>> against 400 parts. In a stirred tank at steady state $\\sigma$ drops out. Their "
+    "ranking of reactors (stirred tank above batch above semi-batch), printed for one stoichiometric ratio, holds at <<m:d>> of the <<mm:d>> conditions scanned when the semi-batch reactor is fed slowly; "
+    "with the plug flow feed zone the semi-batch reactor can form more $X_S$ than the tank.**",
+    k=B["c1_within_unit"], n=len(TAB), r=B["c1_rounded"], e10=B["c10_error_a10"], e50=B["c10_error_a50"], g4=B["c17_gap400"],
     m=B["c14_both"], mm=len(M.SCAN))
 say("Three limits of that statement. The 0.004 is the authors' analytical error of a measured $X_S$, given as \"about\", not a numerical tolerance. The reference matters: against 100 parts, the number the authors name, "
     "the error at $a = 10$ is <<g:.4f>> (R4). And the authors give $\\sigma$ a physical meaning, the feed time "
@@ -404,8 +408,9 @@ say("**How large.** With 20 parts $X_S$ is too low by up to <<e10:.6f>> at $a = 
     "The sentence \"for experimental accuracy σ = 20 is acceptable\" follows \"Table 2 shows the effect of σ\", the table for $a = 50$, which itself prints <<x20>> for 20 parts and <<x1000>> for 1000: a difference of <<t2:.4f>> "
     "at $\\overline{\\mathrm{Da}}$ = 0.1358. At $a = 10$ Part I makes no such statement. The page gives no verdict against their \"about\" 0.004 at $a = 10$: against the limit "
     "of many parts the error there is <<e10:.4f>>, and against 100 parts, the number the authors name, it is <<g:.4f>> ($X_S$ with 100 parts minus $X_S$ with 20, at the same $\\overline{\\mathrm{Da}}$). "
-    "Both are of the size of the authors' error.",
-    e10=B["c10_error_a10"], e50=B["c10_error_a50"], d10=B["c10_da_a10"], d50=B["c10_da_a50"], g=B["c10_gap100_a10"],
+    "Both are of the size of the authors' error. These errors hold for a slow feed without self-engulfment. In II Table 3, also computed with 20 parts, $X_S$ lies below its value with 400 parts by <<g4:.4f>> "
+    "at $a = 17.5$ and $Z_0 = 0.0148$, four times the authors' 0.004 (R7).",
+    g4=B["c17_gap400"], e10=B["c10_error_a10"], e50=B["c10_error_a50"], d10=B["c10_da_a10"], d50=B["c10_da_a50"], g=B["c10_gap100_a10"],
     x20=_t2["20"], x1000=_t2["1000"], t2=float(_t2["1000"]) - float(_t2["20"]))
 say("**Three figures.** At $a = 50$ and $\\overline{\\mathrm{Da}}$ = 0.1358 the error is <<x:.2e>> with 100 parts and <<y:.2e>> with 200. Read as $5\\times10^{-4}$ (CHOSEN), \"should exceed 10²\" is right. "
     "At $\\overline{\\mathrm{Da}}$ = 0.01358 the error with 100 parts is <<z:.2e>>, already below $5\\times10^{-4}$.",
@@ -535,8 +540,10 @@ assert M.plug_zone(20, 0.0120)[0] == 0 and _w20[1] > _w20[0], "no part short of 
 say("The paper explains the rise of $X_S$ by \"too little A flowing into the reaction zone (especially towards the end of the run\" (II p. 98). The numbers agree for the steep rises, which come where parts run short of A (the table above). At $a = 20$ no part is short up to $Z_0$ = 0.0120, and $X_S$ still rises from <<w0:.4f>> to <<w1:.4f>>: "
     "self-engulfment raises $X_S$ also with A in excess. At $a = 17.5$ and $Z_0 = 0.0148$, <<k:d>> of the 20 parts meet less A than they bring B; the last "
     "part meets <<s:.2f>> mol of A per mol of B. Its B can go only into S once A is gone: 99 % of it (CHOSEN) is used after $T$ = <<t:.0f>>, <<r:.0f>> times as long as without self-engulfment. "
-    "\"Fresh solution B reacts completely in the plug flow reactor\" (II p. 97) therefore asks for a long reactor in these cases.",
-    k=B["c17_short"], s=B["c17_supply"], t=B["c17_T"], r=B["c17_ratio"], w0=_w20[0], w1=_w20[1])
+    "\"Fresh solution B reacts completely in the plug flow reactor\" (II p. 97) therefore asks for a long reactor in these cases. "
+    "At that $a$ and $Z_0$ the $X_S$ of the semi-batch reactor with the plug flow zone is <<v:.2f>> times that of the steady tank at the same $a$, $F$ and $\\overline{\\mathrm{Da}}$, "
+    "and II p. 98 says that $X_S$ \"can rise rapidly above the value corresponding to true semi-batch operation with slow feeding\": the ranking of R6 is for the slowly fed reactor.",
+    v=B["c17_vs_tank"], k=B["c17_short"], s=B["c17_supply"], t=B["c17_T"], r=B["c17_ratio"], w0=_w20[0], w1=_w20[1])
 
 # %% [markdown]
 # ### R8. Added R, and two parallel reactions
@@ -545,7 +552,7 @@ say("The paper explains the rise of $X_S$ by \"too little A flowing into the rea
 _e = [M.selectivity(M.feed_march(10, 0.105, 1e-6 * 11, 100, R0=R)[-1], R0=R * 0.105 * 10 / 11)[0] for R in (0.0, 1.0, 5.0)]
 _p4 = TAB[(TAB.source == "II Table 4") & (TAB.a == "10") & (TAB.Da_bar == "0.001")].set_index("R0_A0").value.astype(float)
 say("**Added R (II Table 4).** For $\\mathrm{Da}\\to0$ adding $R_0$ mol of R per mol of A multiplies $X_S$ by $1 + R_0/A_0$: at $\\overline{\\mathrm{Da}} = 10^{-6}$, $a = 10$ and 100 parts the factors for 1 and 5 mol are <<a:.4f>> and <<b:.4f>>. "
-    "At $10^{-3}$ the printed entries give <<c:.2f>> and <<d:.2f>>.", a=_e[1] / _e[0], b=_e[2] / _e[0], c=_p4["1"] / _p4["0"], d=_p4["5"] / _p4["0"])
+    "At $10^{-3}$ the printed entries give <<c:.2f>> and <<d:.2f>>. The authors say that adding R lifts $X_S$ \"to the level where it can be reasonably measured\" (II p. 99); the page computes the factor and does not test that level.", a=_e[1] / _e[0], b=_e[2] / _e[0], c=_p4["1"] / _p4["0"], d=_p4["5"] / _p4["0"])
 _t5 = TAB[TAB.source == "II Table 5"]
 fig, ax = plt.subplots(figsize=(6.2, 3.8))
 for a, c in ((10, "C0"), (50, "C1")):
@@ -560,7 +567,7 @@ fig.tight_layout()
 plt.show()
 say("**Volume ratio.** \"The effect of a is rather weak\" (II p. 100) is said beside a fivefold rise of $c_{A0}$ (from $a = 10$ to 50 at constant $aF$): \"Because of the mixing limitation of the reaction rate, whose extent depends on "
     "Da-bar, the Q-forming reaction is accelerated by less than a factor of 5.\" From $a = 10$ to 50 at the same $\\overline{\\mathrm{Da}}$ the yield $X_Q$ rises by a factor of <<r:.4f>> at $\\overline{\\mathrm{Da}}$ = 0.005 "
-    "(the limit for Da to 0 is <<l:.4f>>), far below 5, so the effect of $a$ on the yield is weak against that factor (the authors' factor is for the reaction rate, which the page does not compute). The factor falls to 1.1 at "
+    "(the limit for Da to 0 is <<l:.4f>>), far below 5, so the effect of $a$ on the yield is weak against that factor (the authors' factor is for the reaction rate, which the page does not compute). The authors also say that a higher volume ratio raises $X_S$ (II p. 99, \"a further way of increasing $X_S$\"); the page treats $X_Q$ only. The factor falls to 1.1 at "
     "$\\overline{\\mathrm{Da}}$ = <<d:.3f>> (one crossing between 0.03 and 10), and the largest ratio from 0.5 up is <<h:.3f>>. The mark of 1.5 in the claim is the page's, not the paper's.\n\n"
     "**Segregated limit.** $0.5 - X_Q$ at $a = 10$ is <<g1:.5f>>, <<g2:.5f>> and <<g3:.5f>> at $\\overline{\\mathrm{Da}}$ = $10^2$, $10^3$ and $10^4$. The local exponent over the last decade is <<e:.4f>>: the approach goes as $\\mathrm{Da}^{-1/2}$.",
     r=B["c18_ratio"], l=B["c18_limit"], h=max(M.yield_q(50, float(D)) / M.yield_q(10, float(D)) for D in _t5.Da_bar if float(D) >= 0.5), d=B["c18_da"], g1=B["q_gaps"][0], g2=B["q_gaps"][1], g3=B["q_gaps"][2], e=B["c19_slope"])
@@ -575,10 +582,15 @@ _rows = "\n".join(f"| ({l}) a = {a}, Da-bar = {D:g} | {i[0]:.5f} | {f[0]:.5f} | 
 say("Part II assumes that $k_{1p} + k_{1o}$ is so high that \"A and B will not coexist\" (p. 93). With its own four rate constants and five species the assumption can be tested (problem 1, 20 parts):\n\n"
     "| case | $X_S$, instantaneous | $X_S$, printed constants | shift |\n|---|---|---|---|\n" + _rows + "\n\n"
     "The shift is <<a:.5f>> to <<b:.5f>>: below the analytical error of 0.004, but it changes the third decimal that Part II prints. The CHOSEN end of a part, $C_B = 10^{-9}$, does not matter: $10^{-7}$ gives the same $X_S$ to better than $10^{-5}$ (here <<c:.0e>>).\n\n"
-    "Part I made the same test in its pH model: $X_S$ is <<t1>>, <<t2>> and <<t3>> at $k_1/k_2$ = 4000, 8000 and infinity (I Table 7, read from the page image), a decrease it calls \"not measurable\" (p. 90). "
+    "In case (a) the last zone of a part reaches <<z1:.2f>> times the reactor contents at that end, so I eq. 29 has a negative weight there; $X_S$ does not depend on it (the $10^{-7}$ end above). "
+    "The same happens, much more, for one pair A + B → R, R + B → S with $k_1/k_2$ = 200 ($a = 10$, $F = 0.105$, $\\overline{\\mathrm{Da}}$ = 0.1, 20 parts): the largest zone is <<z2:.1f>> times the contents (Reuse).\n\n"
+    "Part I made the same test in its pH model: $X_S$ is <<t1>>, <<t2>> and <<t3>> at $k_1/k_2$ = 4000, 8000 and infinity (I Table 7, read from the page image, the row $\\overline{\\mathrm{Da}}$ = 0.01358; the row 0.1358 gives 0.2653, 0.2645 and 0.2635, the same shift), a decrease it calls \"not measurable\" (p. 90). "
     "Here $(k_{1p} + k_{1o})/k_{2o}$ is <<q:.0f>> and the shift has the same sign and size.",
     a=B["c20_min"], b=B["c20_max"], c=max(abs(p - q[0]) for p, q in zip(_f7, B["finite"])),
-    t1="0.0419", t2="0.0412", t3="0.0401", q=(M.K1P + M.K1O) / M.K2O)
+    t1="0.0419", t2="0.0412", t3="0.0401", q=(M.K1P + M.K1O) / M.K2O,
+    z1=M.semibatch_finite_k1(10, 0.105, 0.026, 20, zone_ratio=True)[2],
+    z2=M.semibatch_finite_k1(10, 0.105, 0.1, 20, rates=(200.0, 0.0, 0.0), zone_ratio=True)[2])
+assert M.semibatch_finite_k1(10, 0.105, 0.026, 20, rates=(M.K1P / M.K2O, M.K1O / M.K2O, M.K2P / M.K2O)) == M.semibatch_finite_k1(10, 0.105, 0.026, 20)
 assert min(B["finite_shift"]) > 0, "finite k1 raises X_S, as the decrease with k1 in I Table 7"
 assert max(abs(p - q[0]) for p, q in zip(_f7, B["finite"])) < 1e-5
 
@@ -667,6 +679,10 @@ SPEC = [  # (name, kind, options)
     ("c16_value", "value", V(1e-5)),
     ("c17_ratio", "bound", dict(min=10.0, basis=CH, note="time for 99 % of B, Z0 = 0.0148 over 0, a = 17.5")),
     ("c17_value", "value", V(1e-3)),
+    ("c17_gap400", "bound", dict(min=0.01, basis=CH, note="X_S with 400 parts minus 20, plug flow zone, a = 17.5, Z0 = 0.0148")),
+    ("c17_gap400_value", "value", V(1e-3)),
+    ("c17_vs_tank", "bound", dict(min=1.0, basis=CH, note="X_S of the semi-batch reactor with the plug flow zone over the steady tank, same a, F, Da-bar")),
+    ("c17_vs_tank_value", "value", V(1e-3)),
     ("c17_short", "exact", dict(margin=B["c17_margin"], min_margin=0.003, note="of 20 parts, less A than B; margin in A/B")),
     ("c18_ratio", "bound", dict(min=1.5, basis=CH, note="X_Q at a = 50 over a = 10, Da-bar 0.005")),
     ("c18_value", "value", V(1e-5)),
@@ -678,7 +694,7 @@ SPEC = [  # (name, kind, options)
     ("c20_max_value", "value", V(1e-3)),
 ]
 COPY = {"c2_slip_value": "c2_slip", "c10_value_a10": "c10_error_a10", "c10_value_a50": "c10_error_a50", "c15_value": "c15_factor",
-        "c16_value": "c16_fraction", "c17_value": "c17_ratio", "c18_value": "c18_ratio", "c20_max_value": "c20_max"}
+        "c16_value": "c16_fraction", "c17_value": "c17_ratio", "c17_gap400_value": "c17_gap400", "c17_vs_tank_value": "c17_vs_tank", "c18_value": "c18_ratio", "c20_max_value": "c20_max"}
 
 
 def derive(R):
@@ -692,6 +708,8 @@ for name, kind, opt in SPEC:
         claims.exact(name, int(D0[name]), **opt)
     else:
         getattr(claims, kind)(name, float(D0[name]), **opt)
+for lit_, name_ in (("126", "c1_within_unit"), ("130", "c1_total"), ("0.0045", "c10_value_a10"), ("0.017", "c17_gap400_value"), ("133", "c14_both")):
+    assert claims.says(lit_, name_), name_            # the numbers of the opening
 
 # %%
 C0 = M.C0
@@ -720,6 +738,7 @@ ROWS = [  # (label, configuration, studies rerun)
     ("scan: tank zones fed with fresh A", replace(C0, tank_backmixed=False), ("ranking",)),
     ("batch with a tenth of Z0", replace(C0, z0_factor=0.1), ("self",)),
     ("plug flow zone with Z0 = 0.0074", replace(C0, z0_short=0.0074), ("plug",)),
+    ("plug flow zone: 100 parts instead of 20 against 400", replace(C0, plug_parts=100), ("plug",)),
     ("a = 20 instead of 50 for X_Q", replace(C0, a_high=20.0), ("parallel",)),
     ("loss of C second order in A", replace(C0, loss_power=2), ("parallel",)),
     ("k1 a tenth of the printed value", replace(C0, k1_factor=0.1), ("finite",)),
@@ -765,11 +784,11 @@ print(f"run time (here {time.time() - T_START:.1f} s; " + ", ".join(f"{k} {v:.1f
 # %% [markdown]
 # ## Reuse
 #
-# - **Use the sigma-free limit** (`limit(a, F, Da_bar)`) for a slow feed. Use a finite $\sigma$ (`semibatch`) when $\sigma$ is the ratio of the feed time to the bulk mixing time.
+# - **Use the sigma-free limit** (`limit(a, F, Da_bar)`) for a slow feed. A finite $\sigma$ (`semibatch`) can stand for the feed time over the bulk mixing time (I eq. 30), but not for a fast feed: it leaves out self-engulfment, so few parts give a lower $X_S$, while all B at once gives a higher one (`batch`). Part II calls one part without self-engulfment "physically unrealistic" (p. 96).
 # - **A steady stirred tank needs no march:** `tank_steady` for two reactions, `tank_steady_newton` for four.
 # - **From a stirred vessel to Da:** $E = 0.05776(\varepsilon/\nu)^{1/2}$ with the dissipation rate at the feed point, then $\overline{\mathrm{Da}} = k_2c_{B0}/[E(1+a)]$.
-# - **Other fast-slow pairs:** two parallel reactions are in `yield_q`; a first reaction that is not instantaneous needs the actual concentrations (`semibatch_finite_k1`).
-# - **Stay inside the papers' conditions:** Sc ≪ 4000 and $F$ ≪ 1, with A in excess of the B fed. The page does not test them.
+# - **Other fast-slow pairs:** `limit`, `semibatch`, `batch` and `tank_steady` take any pair A + B → R (instantaneous), R + B → S with second-order rates. `yield_q` holds only for $c_{B0} = c_{C0}$ and one mole of A fed per mole of B and of C (II eqs. 63 and 64). `semibatch_finite_k1` computes the four couplings of the papers; for one pair with your own rate constants call it with `rates=(k1/k2, 0, 0)` and $\overline{\mathrm{Da}}$ on $k_2$. Check `zone_ratio=True`: a value above 1 means that a zone is larger than the reactor contents and I eq. 29 has a negative weight; R9 shows it for $k_1/k_2$ = 200.
+# - **Stay inside the papers' conditions:** Sc ≪ 4000, $F$ ≪ 1, A not short of the B fed, B fed slowly against bulk mixing and against the vortex lifetime (I p. 87, II p. 96), and for the tank a residence time above $1000/E$ (II p. 97). The page does not test the first two.
 # - **Related pages:** `A2.8` (bounds on conversion for one premixed feed), `A2.4` (tanks in series) and `A2.1` (axial dispersion and its boundary conditions).
 
 # %%
