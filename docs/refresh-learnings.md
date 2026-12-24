@@ -670,3 +670,7 @@ rows and lists any that pymrm already cites as `(gl N)` while they are still ope
 | 643 | 2026-12-24 | `J6.10` | A source's number that contradicts the page's main number is solved before publication: switching one species off (O atoms) reproduced it to the printed digits. |
 | 644 | 2026-12-24 | `J6.10` | Quote the evidence on both sides: the page read a later paper by the same author that points the other way and took only the sentence that suited it. |
 | 645 | 2026-12-24 | `J6.10` | The tolerance of Newton is no round-off companion when convergence is quadratic (the change was exactly 0). |
+| 646 | 2026-12-24 | `C2.28` | A misfit measured at one condition is not a correction factor for another: against the measured curves the times were too short at 40 and 50 °C and too long at 60 and 70 °C. Print the misfit at every condition before a warning about it is written. |
+| 647 | 2026-12-24 | `C2.28` | A comparison "in size" must say so everywhere it is repeated, above all on a page about a sign. |
+| 648 | 2026-12-24 | `C2.28` | When a count has an exception (11 of 12 match), look at whether the exception is the one input that carries the result (the factor fell from 2.04 to 1.65). |
+| 649 | 2026-12-24 | `C2.28` | Name every condition that the paper held constant next to the headline, not only the one that the page varies (catalyst loading, 0.20 wt%). |

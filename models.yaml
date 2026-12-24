@@ -5222,7 +5222,8 @@ models:
       text on p. 1462 and Figs. 6 and 7 of the same paper show both constants falling with temperature. The page computes what
       the sign does to the time to 70 % ester yield between 30 and 70 C.
     section: C
-    status: planned
+    status: published
+    page: pages/C2.28-noureddini-zhu-transesterification/
     tier: T1
     priority: P1
     structures: [S1]

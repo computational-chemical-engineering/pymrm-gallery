@@ -5,7 +5,7 @@ A batch model of biodiesel from soybean oil and methanol with the rate constants
 - **Structures:** `S1` (batch in time)
 - **Reference:** H. Noureddini and D. Zhu, J. Am. Oil Chem. Soc. 74(11), 1457-1463 (1997), doi `10.1007/s11746-997-0254-2` (journal page = PDF page + 1456).
 - **Data:** PRINTED: Tables 1 and 2 and the factors on p. 1462. DIGITISED: Figs. 3 to 7 and three markers of Fig. 2. Independent check values. Each file has a provenance sidecar.
-- **Status:** planned in `models.yaml` (set to published at publication)
+- **Status:** published in `models.yaml`
 - **Runtime:** see `meta.yaml` `runtime_seconds`
 
 ## Finding
