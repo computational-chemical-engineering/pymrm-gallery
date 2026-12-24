@@ -6466,6 +6466,38 @@ models:
       are not dimensionless; every reading is scored. The thesis cited for the kinetics (Deshmukh, Twente, 2004) was not consulted.
     related: [E2.1, E2.2, E1.1, E1.4, E2.4, H1.5, C1.3]
 
+  - id: E2.13
+    slug: weekman-nace-cracking-selectivity
+    title: "Weekman and Nace (1970): the gasoline a fixed bed collects depends on the activity left late in the run"
+    description: >
+      In the cracking model of Weekman and Nace (1970), moving, fluid and fixed beds give the same gasoline yield at equal
+      conversion of gas oil, in a fixed bed at each instant; what a fixed bed collects over a run depends also on how much
+      activity the catalyst keeps late in the run. At 50 wt% collected conversion a run of 10 min gives
+      26.3 % <!-- claim: h_exp --> gasoline with the exponential decay law and 35.9 % <!-- claim: h_powr --> with the power law, at equal
+      rate ratios, where the common curve gives 37.8 % <!-- claim: curve_exp -->; the digitised moving-bed conversions favour a law
+      that keeps some activity, while the paper reports that exponential decay matched earlier fixed-bed data. The page does not
+      settle what a real fixed bed collects. Eq. 17 is used with a misprint corrected.
+    section: E
+    status: planned
+    tier: T0
+    priority: P1
+    structures: [S2]
+    phases: [gas-solid]
+    predicts:
+      - conversion and gasoline yield of moving, fluid and fixed beds with exponential or power-law catalyst decay
+      - the largest gasoline yield, instantaneous and averaged over a fixed-bed run, and its space velocity
+    pymrm_api: [construct_convflux_upwind, construct_div, NumJac, newton, checks.observed_orders, checks.find_roots]
+    reference:
+      authors: ["Weekman, V. W., Jr.", "Nace, D. M."]
+      year: 1970
+      container: "AIChE Journal 16(3), 397-404"
+      doi: 10.1002/aic.690160316
+    data: {tier: 4, method: digitised, status: partial, note: "Figs. 2, 3, 4, 5, 7 and 10 digitised; constants are printed"}
+    note: >
+      Equations and constants read from the page images. The papers it cites for fixed beds (Weekman 1968, 1969) were not
+      consulted. The ten-lump scheme and the riser-regenerator model of the catalogue entry are not part of this page.
+    related: [B2.3, B2.2, C2.14, C2.8, E2.7, E2.1]
+
   # ---------------------------------------------------------------- section F
   - id: F1.1
     slug: akita-yoshida-bubble-column
