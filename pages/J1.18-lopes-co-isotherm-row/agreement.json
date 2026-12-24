@@ -206,6 +206,11 @@
       "value": 1.4989061972937603,
       "rtol": 0.0001
     },
+    "pmax_CH4_303": {
+      "kind": "value",
+      "value": 18.86243053925757,
+      "rtol": 0.0001
+    },
     "pmax_CH4_323": {
       "kind": "value",
       "value": 11.401637460024862,
@@ -969,6 +974,9 @@
       "the CO row with A1 reversed judged in place of the printed one",
       "S = 0.7003e6 m2/kg, the area of the original carbon (2009, Table 1)",
       "B term left out"
+    ],
+    "pmax_CH4_303": [
+      "S = 0.7003e6 m2/kg, the area of the original carbon (2009, Table 1)"
     ],
     "pmax_323": [
       "the CO row with A1 reversed judged in place of the printed one",
