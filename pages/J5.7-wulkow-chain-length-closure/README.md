@@ -5,7 +5,7 @@ Wulkow (1996) solves a radical polymerisation with transfer to polymer for the f
 - **Structures:** `S11` (population balance in the chain length), `S1` (moment equations in time)
 - **Reference:** M. Wulkow, Macromol. Theory Simul. 5, 393-416 (1996), doi `10.1002/mats.1996.040050303` (journal page = PDF page + 392). H. M. Hulburt and S. Katz, Chem. Eng. Sci. 19(8), 555-574 (1964), doi `10.1016/0009-2509(64)85047-8`, Eqs. 3.14 and 3.15 (pp. 563, 564). Ray (1972), p. 50, credits Beasley, and Bamford and Tompa, with moments for this kind of branching; those papers were not read.
 - **Data:** Table 3 as printed; Fig. 4 and the peak heights of Figs. 5 to 7, DIGITISED model curves of the paper; averages from direct solves of every size class; independent check values. Each file has a provenance sidecar.
-- **Status:** planned in `models.yaml` (set to published at publication)
+- **Status:** published in `models.yaml`
 - **Runtime:** see `meta.yaml` `runtime_seconds`
 
 ## Finding

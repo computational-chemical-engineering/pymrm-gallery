@@ -5,7 +5,7 @@ A tube of `500 um` by `5 cm` is packed with agarose beads that carry an enzyme. 
 - **Structures:** `S3`, `S8` (convection along the bed, a resolved bead in every axial cell)
 - **Reference:** A. Abdul Halim, N. Szita and F. Baganz, Journal of Biotechnology 168, 567-575 (2013), doi `10.1016/j.jbiotec.2013.09.001` (journal page = PDF page + 566). Lilly, Hornby and Crook (1966) and Toda (1975) are cited by the paper, not consulted.
 - **Data:** Figs. 6, 7 and 8, DIGITISED (tier 4), and independent check values. Each file has a provenance sidecar.
-- **Status:** planned in `models.yaml` (set to published at publication)
+- **Status:** published in `models.yaml`
 - **Runtime:** see `meta.yaml` `runtime_seconds`
 
 ## Finding

@@ -609,3 +609,8 @@ rows and lists any that pymrm already cites as `(gl N)` while they are still ope
 | 582 | 2026-12-24 | `I1.8` | Before a page calls a rule of its source unphysical, follow one particle (or one parcel) through the whole cycle: the restart rule that the page called "not physics" is exact while the front stays in the shell that the other reactor has just formed. Give two assumptions side by side, not one as the truth. |
 | 583 | 2026-12-24 | `H1.10` | When a source does not say where a rate is taken, score the average of the two obvious places too before writing that no reading fits: the averaged exchange rate came within 8 and 16 % with nothing fitted, and it gave the observed trend. |
 | 584 | 2026-12-24 | `H1.6` | A ratio carried from a plot keeps the unit of the plot: 0.155 as a ratio of weight fractions is 0.32 as a ratio of partial pressures. Print the unit beside every threshold that stands next to another one. |
+| 585 | 2026-12-24 | `I1.32` | A film fitted to one derived constant must be scored on the data behind it; from the conversion alone follows a bound, k >= -ln(1 - f)/tau. |
+| 586 | 2026-12-24 | `I1.32` | Welch degrees of freedom matter when one line carries almost all the variance (half width 120 against 78 mM). |
+| 587 | 2026-12-24 | `I1.32` | "At least 43.5 %" is false when the value is 43.475 %: a rounded number and "at least" do not go together. |
+| 588 | 2026-12-24 | `J5.7` | A front-matter description keeps old wording after a fix round: grep the old headline words in all five places. |
+| 589 | 2026-12-24 | `J5.7` | A closure can be irrelevant for one average and poor for another: test it by multiplying it by 0 and 10. |

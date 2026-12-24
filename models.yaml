@@ -10368,7 +10368,8 @@ models:
       branching, an attack that rises faster than the chain length) and what the relation misses (the longest chains), and
       compares the printed rate of initiation with the printed averages.
     section: J
-    status: planned
+    status: published
+    page: pages/J5.7-wulkow-chain-length-closure/
     tier: T2
     priority: P3
     structures: [S11, S1]
@@ -10638,7 +10639,8 @@ models:
       enzyme. The page also fits all 40 digitised conversions with other descriptions that have one Michaelis constant per enzyme. The cause of
       the trend is not established.
     section: I
-    status: planned
+    status: published
+    page: pages/I1.32-iemr-packed-tube-apparent-km/
     tier: T3
     priority: P3
     structures: [S3, S8]
