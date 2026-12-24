@@ -1,0 +1,39 @@
+row,kind,pine,straw
+CELL,feed,41.7,37.3
+HCELL,feed,13.9,23.0
+LIG,feed,32.6,18.9
+TANN,feed,6.0,9.9
+TGL,feed,0.0,0.0
+ACQUA,feed,5.2,9.0
+ASH,feed,0.7,1.9
+CO,product,6.4,5.6
+CO2,product,6.2,7.1
+H2,product,0.0,0.0
+C2H4,product,0.8,0.4
+CH4,product,0.5,0.3
+H2O,product,11.5,14.5
+CH2O,product,2.3,2.9
+CH3OH,product,2.9,2.8
+CH3CHO,product,0.8,0.6
+HCOOH,product,0.3,0.3
+C2H5OH,product,0.2,0.5
+ACROL,product,0.3,0.2
+GLYOX,product,0.8,0.7
+HAA,product,3.0,2.8
+ACAC,product,0.8,2.4
+ALD3,product,1.7,1.6
+C3H6O2,product,1.8,1.5
+FURF,product,0.9,0.7
+XYLAN,product,4.7,3.7
+PHENOL,product,1.9,2.7
+HMFU,product,3.2,2.8
+LVG,product,22.0,19.7
+ANISOLE,product,1.0,0.6
+COUMARYL,product,0.7,0.3
+FE2MACR,product,4.3,2.7
+HMWL,product,0.6,0.4
+RESIDUE_WITH_ASH,solid,20.3,21.7
+CHAR_WITHOUT_ASH,solid,19.6,19.8
+CHAR_C,percent of CHAR,77.1,70.9
+CHAR_H,percent of CHAR,4.1,4.7
+CHAR_O,percent of CHAR,18.9,24.3

@@ -1,0 +1,40 @@
+dataset_id: ranzi2017-fig10-calc-tg
+title: 'Fig. 10 of Note I: flat dashes of six calculated lignin lines, 20 K/min'
+status: complete
+provenance_tier:
+  tier: 4
+  note: DIGITISED figure reads, not data tables.
+source:
+  authors:
+  - Ranzi, E.
+  - Debiagi, P. E. A.
+  - Frassoldati, A.
+  year: 2017
+  title: 'Mathematical Modeling of Fast Biomass Pyrolysis and Bio-Oil Formation. Note I: Kinetic Mechanism of Biomass
+    Pyrolysis'
+  container: ACS Sustainable Chemistry & Engineering 5(4), 2867-2881
+  doi: 10.1021/acssuschemeng.6b03096
+  access: Article PDF held outside the repository, lawful access. No PDF and no page image is stored in this repository.
+  licence: all rights reserved (facts extracted; no figure, table layout or page image is reproduced)
+acquisition:
+  method: digitised
+  resolution: 400 ppi
+  figure: Fig. 10, p. 2874
+  tool: numpy and Pillow; the planner's script digitise_fig10.py, kept in the build notes, not in the repository
+  procedure: Centre of every flat dash above 420 C; steep dashes and triangles (measurements) are left out by shape.
+  operator: planner (Claude Opus 5.6, assisted); sidecar brought to the repository schema by the builder
+  estimated_error: about 0.003 (a dash is 4 to 5 pixels high, the frame 499 to 525 pixels)
+  date: '2026-12-24'
+conditions: MODEL lines of the paper, not measurements. The plot frame is taken as the axis range.
+columns:
+- name: panel
+  unit: '-'
+  description: panel, see ranzi2017-si-lignins.csv
+- name: T_C
+  unit: C
+  description: temperature
+- name: TG
+  unit: mass fraction
+  description: drawn residue
+redistribution_basis: Numerical values are facts, not protected by copyright (Feist, 1991); extraction for scientific
+  research is covered by Art. 15n Auteurswet (DSM Art. 3). No figure, page image or table layout is reproduced.

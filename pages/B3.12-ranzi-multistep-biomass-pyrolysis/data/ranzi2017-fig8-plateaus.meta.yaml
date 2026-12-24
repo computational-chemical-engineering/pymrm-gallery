@@ -1,0 +1,40 @@
+dataset_id: ranzi2017-fig8-plateaus
+title: 'Fig. 8 of Note I: plateaus of seven calculated hemicellulose lines'
+status: complete
+provenance_tier:
+  tier: 4
+  note: DIGITISED figure reads, not data tables.
+source:
+  authors:
+  - Ranzi, E.
+  - Debiagi, P. E. A.
+  - Frassoldati, A.
+  year: 2017
+  title: 'Mathematical Modeling of Fast Biomass Pyrolysis and Bio-Oil Formation. Note I: Kinetic Mechanism of Biomass
+    Pyrolysis'
+  container: ACS Sustainable Chemistry & Engineering 5(4), 2867-2881
+  doi: 10.1021/acssuschemeng.6b03096
+  access: Article PDF held outside the repository, lawful access. No PDF and no page image is stored in this repository.
+  licence: all rights reserved (facts extracted; no figure, table layout or page image is reproduced)
+acquisition:
+  method: digitised
+  resolution: 600 ppi
+  figure: Fig. 8, p. 2873
+  tool: numpy and Pillow; the planner's script digitise_fig8.py, kept in the build notes, not in the repository
+  procedure: Median height of the line between 560 and 640 C.
+  operator: planner (Claude Opus 5.6, assisted); sidecar brought to the repository schema by the builder
+  estimated_error: about 0.002
+  date: '2026-12-24'
+conditions: MODEL lines of the paper, not measurements. The plot frame is taken as the axis range.
+columns:
+- name: beta_K_min
+  unit: K/min
+  description: heating rate
+- name: sample
+  unit: '-'
+  description: xylan (solid line) or glucomannan (dashed line)
+- name: TG_560_640C
+  unit: mass fraction
+  description: drawn residue
+redistribution_basis: Numerical values are facts, not protected by copyright (Feist, 1991); extraction for scientific
+  research is covered by Art. 15n Auteurswet (DSM Art. 3). No figure, page image or table layout is reproduced.

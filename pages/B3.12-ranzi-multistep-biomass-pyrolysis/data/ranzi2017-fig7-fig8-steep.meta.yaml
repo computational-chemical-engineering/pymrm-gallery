@@ -1,0 +1,48 @@
+dataset_id: ranzi2017-fig7-fig8-steep
+title: 'Figs. 7 and 8 of Note I: temperatures at which calculated lines cross chosen residue fractions'
+status: complete
+provenance_tier:
+  tier: 4
+  note: DIGITISED figure reads, not data tables.
+source:
+  authors:
+  - Ranzi, E.
+  - Debiagi, P. E. A.
+  - Frassoldati, A.
+  year: 2017
+  title: 'Mathematical Modeling of Fast Biomass Pyrolysis and Bio-Oil Formation. Note I: Kinetic Mechanism of Biomass
+    Pyrolysis'
+  container: ACS Sustainable Chemistry & Engineering 5(4), 2867-2881
+  doi: 10.1021/acssuschemeng.6b03096
+  access: Article PDF held outside the repository, lawful access. No PDF and no page image is stored in this repository.
+  licence: all rights reserved (facts extracted; no figure, table layout or page image is reproduced)
+acquisition:
+  method: digitised
+  resolution: 600 ppi (embedded pictures); 1 px = 0.40 to 0.43 C (Fig. 7), 0.67 to 0.69 C (Fig. 8)
+  figure: Fig. 7, p. 2872, and Fig. 8, p. 2873
+  tool: numpy and Pillow; script b312_build_digitise_steep.py, kept in the build notes, not in the repository
+  procedure: 'Dark runs of the picture row at each residue fraction; the run of the line picked by eye on the picture,
+    no model value used; value = grey-weighted centre. Rows where a symbol or another line touches the line are
+    left out. Fig. 8: solid lines (xylan) only.'
+  operator: builder (Claude Opus 5.6, assisted)
+  estimated_error: about 2 C (the line is 7 to 11 pixels wide along the row)
+  date: '2026-12-24'
+conditions: MODEL lines of the paper, not measurements. The plot frame is taken as the axis range.
+columns:
+- name: figure
+  unit: '-'
+  description: 7 or 8
+- name: sample
+  unit: '-'
+  description: cellulose or xylan
+- name: beta_K_min
+  unit: K/min
+  description: heating rate
+- name: TG
+  unit: mass fraction
+  description: drawn residue
+- name: T_C
+  unit: C
+  description: temperature of the crossing
+redistribution_basis: Numerical values are facts, not protected by copyright (Feist, 1991); extraction for scientific
+  research is covered by Art. 15n Auteurswet (DSM Art. 3). No figure, page image or table layout is reproduced.

@@ -1,0 +1,50 @@
+dataset_id: added-products
+title: Products added on this page to the five open reactions of the 2017 table
+status: complete
+provenance_tier:
+  tier: 3
+  note: Supplementary material, transcribed.
+source:
+  authors:
+  - Ranzi, E.
+  - Debiagi, P. E. A.
+  - Frassoldati, A.
+  year: 2017
+  title: 'Mathematical Modeling of Fast Biomass Pyrolysis and Bio-Oil Formation. Note I: Kinetic Mechanism of Biomass
+    Pyrolysis'
+  container: ACS Sustainable Chemistry & Engineering 5(4), 2867-2881
+  doi: 10.1021/acssuschemeng.6b03096
+  access: Article PDF held outside the repository, lawful access. No PDF and no page image is stored in this repository.
+  licence: all rights reserved (facts extracted; no figure, table layout or page image is reproduced)
+  terms_from: the 2014 and 2015 schemes (group-2014-2015-rows.csv), the 2018 scheme (debiagi2018-as-reprinted-ornl.csv)
+    and element balances
+acquisition:
+  method: supplementary
+  operator: plan agent and builder (Claude Opus 5.6, assisted)
+  estimated_error: not applicable
+  date: '2026-12-24'
+columns:
+- name: reaction
+  unit: '-'
+  description: number in Table 1 of Note I
+- name: species
+  unit: '-'
+  description: added product
+- name: coefficient
+  unit: mol/mol reactant
+  description: added to the printed list; the negative one reduces a printed coefficient
+- name: evidence_class
+  unit: '-'
+  description: 'a: only carbon is missing and the coefficient is printed elsewhere; b1: printed elsewhere and tested
+    on this page; b2: printed elsewhere, not tested on this page; c: choice of this page'
+- name: printed_in
+  unit: '-'
+  description: scheme of the same group that prints this product for this reaction
+- name: tested_by
+  unit: '-'
+  description: printed number or drawn line that tests it
+- name: status_2017
+  unit: '-'
+  description: status in the 2017 article; the sentences of the page are written from this column
+redistribution_basis: Numerical values are facts, not protected by copyright (Feist, 1991); extraction for scientific
+  research is covered by Art. 15n Auteurswet (DSM Art. 3). No figure, page image or table layout is reproduced.

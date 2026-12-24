@@ -1,0 +1,15 @@
+quantity,value,unit
+CELL,28.98,wt % of the feed
+GMSW,22.02,wt % of the feed
+LIGC,0.58,wt % of the feed
+LIGH,8.79,wt % of the feed
+LIGO,27.16,wt % of the feed
+TANN,1.6,wt % of the feed
+TGL,10.88,wt % of the feed
+T,773.15,K
+t,20,s
+gas,15,"wt %, printed as approximately"
+liquid,57,"wt %, printed as approximately"
+solid,13,"wt %, printed as approximately"
+trapped,14,"wt %, printed as approximately"
+total_solids,27,"wt %, printed"
