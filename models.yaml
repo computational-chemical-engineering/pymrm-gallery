@@ -9962,12 +9962,14 @@ models:
     description: >
       The NREL rate law for the enzymatic breakdown of cellulose to cellobiose and glucose, with adsorbed enzyme and
       inhibition by three sugars, rebuilt from the printed equations and constants. All time courses start with far more
-      glucose than the printed glucose inhibition constants of the two cellulose reactions, so they fix at most products
-      of rate and inhibition constants: a tenfold exchange between the two moves the calculated glucose by less than
-      0.2 <!-- claim: c5_change_div10 --> g/kg. With glucose held at 1 g/kg the law reaches 75 % conversion in
+      glucose than the printed glucose inhibition constants of the two cellulose reactions, so within a factor of ten they show
+      little more than products of rate and inhibition constants: a tenfold exchange between the two moves the calculated
+      glucose by less than 0.2 <!-- claim: c5_change_div10 --> g/kg. With glucose held at 1 g/kg, a case that the paper does
+      not calculate and its runs do not cover, these three sets reach 75 % conversion in
       14 <!-- claim: c16_held1_x10 --> to 17 <!-- claim: c16_held1_div10 --> h instead of about
-      148 <!-- claim: c16_batch_printed --> h, whichever set is used; with no glucose at all the three sets give
-      0.1 <!-- claim: c16_held0_x10 -->, 0.9 <!-- claim: c16_held0_printed --> and 7 <!-- claim: c16_held0_div10 --> h.
+      148 <!-- claim: c16_batch_printed --> h; refits to the measured points with the glucose constant of the first
+      reaction up to 10 g/kg give up to about 38 <!-- claim: c17_k10_hours_7 --> h. With no glucose at all the three sets
+      give 0.1 <!-- claim: c16_held0_x10 -->, 0.9 <!-- claim: c16_held0_printed --> and 7 <!-- claim: c16_held0_div10 --> h.
     section: J
     status: planned
     tier: T1

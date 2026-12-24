@@ -17,7 +17,7 @@
 # %% [markdown]
 # ---
 # title: "Kadam, Rydholm and McMillan (2004): what saccharification runs say about sugar inhibition"
-# description: "A rate law for the enzymatic breakdown of cellulose, rebuilt from the paper: a tenfold exchange between rate and inhibition constants hardly moves its time courses, nor the calculated gain from holding glucose at 1 g/kg, but it moves the calculated gain at lower glucose."
+# description: "A rate law for the enzymatic breakdown of cellulose, rebuilt from the paper: a tenfold exchange between rate and inhibition constants hardly moves its time courses, nor the calculated gain from holding glucose at 1 g/kg (below the glucose of every run; the paper does not calculate this case), but it moves the calculated gain at lower glucose."
 # categories: [sec:J, struct:S1, struct:S10, tier:T1, data:tier4]
 # date: 2026-12-24
 # ---
@@ -57,7 +57,7 @@ setup(PAGE, PYMRM, GALLERY_REF);  # the semicolon stops the cell echoing the pat
 
 # %%
 # Imports. pymrm (in model.py): NumJac, newton, checks.observed_orders, checks.find_roots; here
-# checks.check_jacobian. numpy and scipy: the interpolants, the second route and the refits.
+# checks.check_jacobian and checks.find_roots. numpy and scipy: the interpolants, the second route and the refits.
 import contextlib
 import io
 import re
@@ -67,7 +67,7 @@ import numpy as np
 import matplotlib.pyplot as plt
 from IPython.display import Markdown, display
 from pymrm import NumJac
-from pymrm.checks import check_jacobian
+from pymrm.checks import check_jacobian, find_roots
 from gallery_utils import Claims, assert_check_values, load_data, load_meta, cite_data
 import model as M
 
@@ -88,15 +88,19 @@ def say(text, **v):
 #
 # Glucose from cellulose is the feed of a fermentation. The enzymes are inhibited by the sugars they make, so a batch
 # slows down as it proceeds, and removing glucose (for example by fermenting it in the same vessel) should help. How much
-# it helps is a question about the rate at low sugar. Kadam et al. want the model for "*in silico* optimization of the
-# hydrolysis portion of a bioethanol process" (p. 704), and Scott et al. (2015, p. 256) write that it "has been used in a
+# it helps is a question about the rate at low sugar. Kadam et al. validated the model on batch runs, among them runs with
+# up to 50 g/kg added glucose, write that inhibition by the three sugars "is well captured by the model" (p. 702) and that
+# it "has the potential to be used for *in silico* optimization of the hydrolysis portion of a bioethanol process"
+# (p. 704); they make no forecast for glucose removal. Scott et al. (2015, p. 256) write that it "has been used in a
 # number of biofuel production processes flowsheets evaluation". This page asks which predictions of glucose removal the
 # paper's own runs support.
 #
 # **What was known.** Sin, Meyer and Gernaey (2010) analysed the identifiability of this model; of their paper only the
 # abstract was seen. Scott et al. (2015, p. 256) report its result as 6 of 26 parameters identifiable from the original data. Scott et al.
 # refit the law to other corn stover runs and write that, for correlated parameters, "one can calculate sets of parameter
-# values showing the same fit to the experimental values" (p. 259). So that constants of this model are correlated is
+# values showing the same fit to the experimental values" (p. 259). For their extended model on their data they write that
+# "large variation in the value of K1IG only produces small changes in J" (p. 263), $J$ being their objective function.
+# So that constants of this model are correlated is
 # their result. This page adds one such exchange written out, its size on the runs of Kadam et al., and which
 # predictions of glucose removal it moves.
 
@@ -160,9 +164,11 @@ def say(text, **v):
 #   50 and 90 % are in the sensitivity table), the washed-solids cases, and every threshold in the claims.
 #
 # The thresholds were set with planning values known, so passing them is no surprise; the margins are printed.
+# The windows of the refit claims (`c17_refit_*`, `c17_k10_*`, `c11_washed_refit_*`) were set after the page's own
+# values had been seen; they guard against change and test nothing.
 #
-# **Units.** Table 1 gives $k_{1r}$ and $k_{2r}$ in g/(mg h), the Notation (p. 704) in kg/(g h), a factor 1000 apart; only kg/(g h) gives
-# $r$ in g/(kg h). $K_{ad}$ is called a dissociation constant with unit g/g, but Eq. 2 uses it as an association constant in kg/g.
+# **Units.** Table 1 gives $k_{1r}$ and $k_{2r}$ in g/(mg h), which equals the kg/(g h) of the Notation (p. 704) and gives
+# $r$ in g/(kg h). The Notation prints that unit for $k_{3r}$ too, but Eq. 5 needs the 1/h of Table 1. $K_{ad}$ is called a dissociation constant with unit g/g, but Eq. 2 uses it as an association constant in kg/g.
 
 # %%
 print("Table 1 as used:", {k: v for k, v in M.P0.items()})
@@ -182,7 +188,7 @@ print(f"enzymes (CHOSEN): E1T {M.E1T}, E2T {M.E2T} g/kg")
 # - **Fig. 8**: shares of the three sugar terms and the normalised rate $r_1$, calculated by the authors.
 #
 # *Not read:* the 55 °C curve, the 50 and 55 °C points, the cellobiose points of Fig. 4, and markers of the first
-# hours that lie on each other. *Not scored:* Figs. 2 and 3, the initial-rate experiments (R7). The check
+# hours that lie on each other. The paper reports that the model "falters after 24 h for 55 °C" (p. 703). *Not scored:* Figs. 2 and 3, the initial-rate experiments (R7). The check
 # values come from other scripts than the page's.
 
 # %%
@@ -199,7 +205,10 @@ print(len(CURVES), "reads of drawn curves,", len(POINTS), "measured points")
 # Five unknowns per run and no space: the state has shape `(n_cases, 5)`. The balances of $S$, $G_2$ and $G$ advance by the trapezoidal
 # rule; the two adsorption balances (Eq. 2 in Eq. 9) are algebraic rows of the same system. `NumJac((n_cases, 5))` couples
 # the five unknowns of a case and nothing between cases, so all cases, each with its own constants and time grid, go into one `newton` call per
-# step. The grid is uniform in $\log(1+t/a)$. Every reported number is extrapolated from 400 and 800 steps unless stated. Hours
+# step. The grid is uniform in $\log(1+t/a)$. Hours, largest changes and check values are extrapolated from 400 and 800
+# steps unless stated here, the sensitivity table from 200 and 400. The hours of the refits come from one march of 400
+# steps, R6 and Fig. 8 from one of 800. The scores against the figures and the refits use the explicit Runge-Kutta
+# solver `rk4` of `model.py`, not pymrm. Hours
 # to a conversion are roots (`checks.find_roots`) on the Hermite interpolant of the march, and the largest change between
 # two sets is taken over all stationary points of their difference.
 #
@@ -236,21 +245,30 @@ RANGE = M.refit_range(FITS)
 SQ = M.exchange(s0=M.CELLULOSE, T=1000.0, levels=(0.0, 1.0), **M.RS2)
 SQ_RMS = ALL.rms(M.CELLULOSE, **M.RS2)
 RMS = {t: ALL.rms(p=M.scale(s)) for t, s in M.SETS.items()}
-say("**Kadam, Rydholm and McMillan (2004) fitted a rate law in which sugars slow the enzymes that turn cellulose into sugar. "
-    "The glucose inhibition constants of its two cellulose reactions are 0.1 and 0.04 g/kg, while every time course they draw starts above 4 g/kg of glucose, so "
-    "these runs fix at most products of a rate constant and an inhibition constant: make all inhibition constants of these two "
-    "reactions ten times larger and their rate constants ten times smaller, or the reverse, and the calculated glucose of "
-    "the eight runs moves by less than 0.2 g/kg. The gain from holding glucose at 1 g/kg hardly depends on this exchange: "
-    "the law then reaches 75 % conversion in <<a:.0f>> to <<b:.0f>> h instead of <<c:.0f>> to <<d:.0f>> h. What the exchange "
-    "leaves open is the gain below that level: with no glucose at all the three sets give <<e:.1f>>, <<f:.1f>> and <<g:.0f>> h.**",
-    a=H1["x10"], b=H1["div10"], c=HB["x10"], d=HB["div10"], e=H0["x10"], f=H0["printed"], g=H0["div10"])
-say("**Condition.** This uses the printed form of the law outside its data: 1 g/kg is below every glucose level in the time courses. "
-    "The hours are less certain than the exchange suggests: the <<a:.0f>> h of the printed set becomes about <<lo:.0f>> to <<hi:.0f>> h when the other "
-    "constants are refitted to the measured points, and <<sq:.0f>> h with $R_S$ squared, a rival law that fits those points better "
-    "(R4). The batch with glucose held at 1 g/kg is <<g1:.1f>> to <<g2:.1f>> times faster in the three sets, "
-    "about <<g3:.0f>> to <<g4:.0f>> times in those refits and <<g5:.0f>> times with $R_S$ squared.",
-    a=H1["printed"], lo=RANGE["hours"][0], hi=RANGE["hours"][1], sq=SQ["held"][1.0]["printed"], g1=min(G1), g2=max(G1),
-    g3=RANGE["gain"][0], g4=RANGE["gain"][1], g5=M.gains(SQ)[1])
+HELD0_RATIO = H0["div10"] / H0["x10"]
+K10 = {r["free"]: r for r in FITS if r["K"] == 10.0}
+say("**Enzymes that turn cellulose into sugar are slowed by the sugar they make, and Kadam, Rydholm and McMillan (2004) fitted "
+    "a rate law with this effect to their runs. Every time course in their paper starts above 4 g/kg of glucose, where the "
+    "fitted law is already strongly slowed, so the runs do not fix how fast the enzymes are at low sugar: make the inhibition "
+    "constants of the two cellulose reactions ten times larger and their rate constants ten times smaller, or the reverse, and "
+    "the calculated glucose moves by less than 0.2 g/kg. This page then uses the law for glucose removal, which the paper does "
+    "not calculate and its runs do not cover. With glucose held at 1 g/kg all three sets of constants reach 75 % conversion "
+    "about ten times sooner than the standard run without removal. With no glucose at all their times differ by a factor of "
+    "almost seventy, so these runs do not support a forecast of what is gained there.**")
+say("**Condition.** The paper does not calculate glucose removal, and 1 g/kg is below every glucose level in its time courses, "
+    "so these hours come from the printed law used outside its data. The three sets give <<x:.0f>> to <<y:.0f>> h, against about "
+    "<<b:.0f>> h without removal. They are less certain than the exchange suggests: with the other constants refitted to the "
+    "measured points the hours are about <<lo:.0f>> to <<hi:.0f>> for $K_{1IG}$ from 0.01 to 3 g/kg, and <<t1:.0f>> or <<t2:.0f>> h "
+    "with $K_{1IG}$ = 10 g/kg (11 or 7 constants free), where the fit is a little worse (rms <<e1:.2f>> or <<e2:.2f>> against "
+    "<<e3:.2f>> to <<e4:.2f>> g/kg up to 3 g/kg; R4), and <<sq:.0f>> h with $R_S$ squared, a rival law that fits those points "
+    "better than the printed law when 60 g/kg cellulose is taken at the first sample (R4). The batch with glucose held at 1 g/kg "
+    "is <<g1:.1f>> to <<g2:.1f>> times faster in the three sets, about <<g3:.0f>> to <<g4:.0f>> times in the refits up to 3 g/kg, "
+    "<<u1:.0f>> or <<u2:.1f>> times at 10 g/kg (11 or 7 free) and <<g5:.0f>> times with $R_S$ squared.",
+    x=min(H1[t] for t in ("x10", "printed", "div10")), y=max(H1[t] for t in ("x10", "printed", "div10")), b=HB["printed"],
+    lo=RANGE["hours"][0], hi=RANGE["hours"][1], t1=K10[11]["held"][1.0], t2=K10[7]["held"][1.0], e1=K10[11]["rms"],
+    e2=K10[7]["rms"], e3=RANGE["rms"][0], e4=RANGE["rms"][1], sq=SQ["held"][1.0]["printed"], g1=min(G1), g2=max(G1),
+    g3=RANGE["gain"][0], g4=RANGE["gain"][1], u1=K10[11]["batch"] / K10[11]["held"][1.0],
+    u2=K10[7]["batch"] / K10[7]["held"][1.0], g5=M.gains(SQ)[1])
 
 # %% [markdown]
 # ### R1. The model redraws most of the paper's curves (DIGITISED)
@@ -282,11 +300,17 @@ axs[1, 3].axis("off")
 fig.suptitle("Glucose (thick) and cellobiose (thin); the printed set and k/10 lie almost on each other")
 fig.tight_layout()
 plt.show()
+S54, S55 = 54.0, 55.0  # g/kg at the first sample, tried instead of the rule (CHOSEN)
+ALT = {r: M.Points(CURVES, [r]).rms(v) for r, v in (("glucose30", S54), ("T50", S55), ("glucose50", S54))}
 say("Fitting the two enzyme amounts to the 18 reads of Fig. 4 gives $E_{1T}$ = <<e1:.3f>> and $E_{2T}$ = <<e2:.4f>> g/kg. With the rounded values, the "
     "rms difference to the drawn curves in g/kg is:\n\n| curve | rms |\n|---|---|\n" + "\n".join(f"| {FIG[r]} | {SC[r]:.2f} |" for r in FIG)
     + "\n\nFig. 4 was used for the two amounts; the others are predictions. **Not reproduced:** the 30 g/kg glucose curve and the 50 °C "
-    "curve. The drawn 50 °C curve lies closer to what Eq. 10 gives at 55 °C (rms <<t:.2f>>), and the paper draws its 50 and 55 °C "
-    "curves almost on top of each other; the cause is not established.", e1=FIT["E1"], e2=FIT["E2"], t=T50_AS_55)
+    "curve. Both depend on the cellulose at the first sample, which the paper does not print: with <<s1:.0f>> instead of <<r1:.1f>> g/kg "
+    "(30 g/kg run) and <<s2:.0f>> instead of <<r2:.1f>> g/kg (50 °C run) the rms falls to <<a:.2f>> and <<b:.2f>>. The first change makes "
+    "the 50 g/kg curve worse (rms <<c:.2f>> instead of <<d:.2f>>), so this does not show which start the authors used. The paper also draws "
+    "its 50 and 55 °C curves almost on top of each other, which Eq. 10 does not give; the cause of that is not established.",
+    e1=FIT["E1"], e2=FIT["E2"], s1=S54, r1=M.s0_rule("glucose30"), s2=S55, r2=M.s0_rule("T50"), a=ALT["glucose30"], b=ALT["T50"],
+    c=ALT["glucose50"], d=SC["glucose50"])
 
 # %% [markdown]
 # ### R2. The two results printed as numbers
@@ -303,15 +327,16 @@ say("The paper prints 24-h hydrolysis efficiencies of \"53% vs 46%\" at 0 and 50
 # %%
 TERMS = M.sugar_terms()
 TERM_MIN = min(min(v) for v in TERMS.values())
-START_MIN = min(v[0] for v in M.RUNS.values())
+FIG6_0H = 4.6  # g/kg glucose: the lowest marker at 0 h of Fig. 6, DIGITISED on this page
+START_MIN = min(FIG6_0H, min(v[0] for v in M.RUNS.values()))
 print("sum of the sugar terms at the first sample")
 for r, (a, b) in TERMS.items():
     print(f"  {r:13s} r1 {a:7.1f}   r2 {b:7.1f}")
-say("The smallest of the 16 sums is <<m:.1f>> (40 °C run, $r_2$; its first marker is read as 5.25 g/kg glucose). The lowest first sample of all runs has "
-    "<<g:.1f>> g/kg glucose. With $K_{1IG2}$ = 6.1 and $K_{1IG}$ = 12.4 g/kg, the values the paper quotes from Oh et al. (p. 702), the sum for "
-    "$r_1$ in the standard run would be <<o:.2f>> instead of <<p:.0f>>. The paper notes that such differences between models make "
-    "\"direct comparisons of different models difficult\" (p. 702).",
-    m=TERM_MIN, g=START_MIN, o=M.sugar_terms(M.OH)["standard"][0], p=TERMS["standard"][0])
+say("The smallest of the 16 sums is <<m:.1f>> (40 °C run, $r_2$; its first marker is read as 5.25 g/kg glucose). The lowest first marker is at about "
+    "<<g:.1f>> g/kg glucose (Fig. 6, 0 h); the page starts that run at <<s:.1f>>, the next marker. With $K_{1IG2}$ = 6.1 and $K_{1IG}$ = 12.4 g/kg, the values the paper quotes from Oh et al. (p. 702), the sum for "
+    "$r_1$ in the standard run would be <<o:.2f>> instead of <<p:.0f>>. The paper gives reasons: Oh et al. have no direct reaction to glucose, their lower inhibition of $r_1$ \"may be "
+    "balanced by the higher inhibition they observed\" for $r_3$, and enzymes, loadings and temperatures differ (p. 702).",
+    m=TERM_MIN, g=START_MIN, s=M.RUNS["xylose40"][0], o=M.sugar_terms(M.OH)["standard"][0], p=TERMS["standard"][0])
 
 # %% [markdown]
 # ### R4. What the runs say about the exchange
@@ -329,7 +354,8 @@ for r in FITS:
 _r7 = {r["K"]: r["rms"] for r in FITS if r["free"] == 7}
 _r11 = {r["K"]: r["rms"] for r in FITS if r["free"] == 11}
 say("**How far up can the constants go?** With both glucose constants raised together and seven others refitted, the rms goes from <<a:.2f>> "
-    "($K_{1IG}$ = 0.1) and <<b:.2f>> (1) to <<c:.2f>> (10) and <<d:.2f>> g/kg (100). So the points speak against 100, and against 10 only mildly. With $K_{1IG}$ alone held and "
+    "($K_{1IG}$ = 0.1) and <<b:.2f>> (1) to <<c:.2f>> (10) and <<d:.2f>> g/kg (100). So the points speak against 100, and against 10 only mildly. So within a factor of ten the runs show little more than "
+    "products of a rate constant and an inhibition constant; k/100 and $K_{1IG}$ = 100 g/kg are visibly worse. With $K_{1IG}$ alone held and "
     "eleven others free the scores at 10 and 100 are <<e:.2f>> and <<f:.2f>>. The refitted constants themselves are not quoted: several are not determined. Each refit stops after at most 30 "
     "iterations in a flat valley, so the hours it implies are rounded in the text. The paper's own regression used the standard shake-flask runs (p. 701), not all these points.",
     a=_r7[0.1], b=_r7[1.0], c=_r7[10.0], d=_r7[100.0], e=_r11[10.0], f=_r11[100.0])
@@ -360,7 +386,8 @@ say("At 1 g/kg the exchange moves the hours by a factor <<a:.2f>> (k x10) or <<b
     "<<e:.2f>> or <<f:.1f>>. This holds for the exchange up to a factor ten. At k/100 the gain at 1 g/kg is <<h:.1f>> instead of "
     "<<i:.1f>>.", a=R1[0], b=R1[1], c=M.ratios(X, 0.1)[0], d=M.ratios(X, 0.1)[1], e=R0[0], f=R0[1],
     h=M.gains(X, sets=("div100",))[0], i=G1[1])
-SENS = M.sensitivity()
+SENS_BOTH = M.sensitivity()
+SENS = SENS_BOTH["div10"]
 HOLD = sum(M.holds(v) for v in SENS.values())
 print("sensitivity: largest change of glucose (k x10, k/10); hours over printed at no glucose and at 1 g/kg (k x10, k/10); smallest gain at 1 g/kg")
 for n, v in SENS.items():
@@ -371,8 +398,11 @@ for c in (0.5, 0.9):
     CONV[c] = [h[t, k] / h["printed", k] for k in (0.0, 1.0) for t in ("x10", "div10")]
     print(f"  {'criterion ' + format(c, '.0%') + ' instead of 75 %':48s}   -   | {CONV[c][0]:.3f} {CONV[c][1]:.2f} | {CONV[c][2]:.3f} {CONV[c][3]:.3f} |")
 GAIN50 = [M.hours_to(X, t, "standard", 0.5) / M.hours_to(X, t, 1.0, 0.5) for t in ("x10", "printed", "div10")]
-say("All verdicts hold in <<n:d>> of <<m:d>> variants of the choices above. At 50 % conversion the gain at 1 g/kg is smaller, <<a:.1f>> to <<b:.1f>>; at 90 % the batch lies far beyond the runs.",
-    n=HOLD, m=len(SENS), a=min(GAIN50), b=max(GAIN50))
+F8 = find_roots(lambda c: M.hours_to(X, "div10", "standard", c) / M.hours_to(X, "div10", 1.0, c) - 8, 0.6, 0.75)["roots"][0]
+say("All verdicts hold in <<n:d>> of <<m:d>> cases: the run as used and <<k:d>> variants of the starts, the enzyme amounts and "
+    "$K_{ad}$; the refits and $R_S$ squared are not among them. At 50 % conversion the gain at 1 g/kg is smaller, <<a:.1f>> to "
+    "<<b:.1f>>: the verdict of more than 8 times needs a conversion above <<f:.0%>>. At 90 % the batch lies far beyond the runs.",
+    n=HOLD, m=len(SENS), k=len(SENS) - 1, a=min(GAIN50), b=max(GAIN50), f=F8)
 
 # %% [markdown]
 # ### R6. What slows the standard run
@@ -396,20 +426,37 @@ def third(a, b):
 
 
 W5, W2, W60 = W[5.0, 1.0], W[2.0, 4.0], W[60.0, 4.0]
+AGREE = [r for r in FITS if (r["K"], r["free"]) in ((0.1, 7), (1.0, 11), (3.0, 11))]
+
+
+def washed_refit(rows):
+    """Glucose made (g/kg) in 1 h by washed solids at 5 g/kg, one value per refit."""
+    return [float(M.march([M.washed_case(5.0, p=r["p"])], 400).at(0, 1.0)[2]) for r in rows]
+
+
+W_REFIT = washed_refit(AGREE)
 WC = M.washed(carried=1.0)
 DESIGNS = (("5 g/kg, 1 h", W5), ("2 g/kg, 4 h", W2), ("60 g/kg, 4 h", W60))
 NEED = {n: third(v["glucose"]["printed"], v["glucose"]["div10"]) for n, v in DESIGNS}
+_two = POINTS[(POINTS["run"] == "standard") & (POINTS["quantity"] == "glucose")].groupby("time_h")["value_g_per_kg"]
+_gap = (_two.max() - _two.min())[_two.count() == 2]
+EARLY, LATE = _gap[_gap.index <= 48], _gap[_gap.index >= 96]
 say("| washed solids, no sugar | glucose made: k x10 | printed | k/10 | conversion, printed over k/10 | error needed (g/kg) | as part of the glucose |\n|---|---|---|---|---|---|---|\n"
     + "\n".join(f"| {n} | " + " | ".join(f"{v['glucose'][t]:.3f}" for t in ("x10", "printed", "div10"))
                 + f" | {v['conversion']['printed'] / v['conversion']['div10']:.2f} | {NEED[n]:.3f} | {NEED[n] / v['glucose']['printed']:.1%} |"
                 for n, v in DESIGNS))
 say("**A proposal, not a designed experiment.** The error needed is a third of the difference between the printed set and k/10. At 60 g/kg the solids make so much sugar that the sets differ by "
     "only <<r:.0%>> of the glucose. At 5 g/kg for 1 h they differ by <<q:.0%>>, and an error of about <<a:.2f>> g/kg is enough; "
-    "at 2 g/kg for 4 h it must be about <<b:.2f>> g/kg. The test finds rate constants that are too high, hardly any that are too low: k x10 would need <<c:.3f>> g/kg at 5 g/kg. It needs sugar-free solids and enzyme: if the "
-    "first-sample sugar comes along, diluted, the conversion ratio falls from <<e:.2f>> to <<f:.2f>>. The paper states no measurement error; the two vessels of Fig. 4 differ by about 2 g/kg.",
+    "at 2 g/kg for 4 h it must be about <<b:.2f>> g/kg. The test finds rate constants that are too high, hardly any that are too low: k x10 would need <<c:.3f>> g/kg at 5 g/kg. It separates members of the exchange, not the constants in general: the refits with "
+    "$K_{1IG}$ = 0.1 (7 free), 1 and 3 g/kg (11 free), which fit the points about equally well (rms <<m1:.2f>> to <<m2:.2f>> g/kg), "
+    "all give <<w1:.2f>> to <<w2:.2f>> g/kg here. It needs sugar-free solids and enzyme: if the "
+    "first-sample sugar comes along, diluted, the conversion ratio falls from <<e:.2f>> to <<f:.2f>>. The paper states no measurement error; the two vessels of Fig. 4 differ by <<v1:.1f>> to <<v2:.1f>> g/kg up to 48 h and by <<v3:.1f>> to <<v4:.1f>> g/kg from 96 h.",
     r=1 - 1 / (W60["glucose"]["printed"] / W60["glucose"]["div10"]), q=1 - W5["glucose"]["div10"] / W5["glucose"]["printed"],
     a=NEED["5 g/kg, 1 h"], b=NEED["2 g/kg, 4 h"], c=third(W5["glucose"]["x10"], W5["glucose"]["printed"]),
+    m1=min(r["rms"] for r in AGREE), m2=max(r["rms"] for r in AGREE), w1=min(W_REFIT), w2=max(W_REFIT),
+    v1=min(EARLY), v2=max(EARLY), v3=min(LATE), v4=max(LATE),
     e=W5["conversion"]["printed"] / W5["conversion"]["div10"], f=WC[5.0, 1.0]["conversion"]["printed"] / WC[5.0, 1.0]["conversion"]["div10"])
+# ASSAY: Fig. 2 in the model
 ASSAY = {s: M.residue_assay(s) for s in (60.0, 20.0, 6.0)}
 CLOSEST = {s: sorted(v, key=lambda t: abs(v[t] - 0.5)) for s, v in ASSAY.items()}
 CLOSE_MARGIN = min(abs(ASSAY[s][c[1]] - 0.5) - abs(ASSAY[s][c[0]] - 0.5) for s, c in CLOSEST.items())
@@ -424,9 +471,10 @@ say("**Fig. 2** (washed residue, 4 h) has low sugar, but its solids level is not
     "decides nothing. **Fig. 3** gives <<f:.2f>> at 45 °C from its printed line, in a unit that is not printed; if that is g/(kg h), washed solids at 60 g/kg over the first hour give "
     "<<a:.2f>>, <<b:.2f>> and <<c:.2f>> for the three sets, so it cannot separate them either.", f=FIG3, a=_h["x10"], b=_h["printed"], c=_h["div10"])
 say("**The first sample.** From washed solids the model needs <<t:.1f>> h to make the 6.5 g/kg glucose of the \"0 h\" sample, so that sugar is not explained by the rule for $S(0)$. "
+    "The paper's solids were washed with water (p. 701), and its first samples still hold <<g:.1f>> g/kg glucose or more. "
     "**Fig. 8.** Eq. 3 gives <<r:.3f>> of the starting rate $r_1$ at 168 h where the paper draws <<d:.3f>>: the drawn rate line is not reproduced, cause not established. The drawn shares are not "
     "compared with the model, because their cellobiose share rises from 96 to 168 h, while the drawn cellobiose curves of Figs. 4, 6 and 7 fall.",
-    t=_t0["printed"], r=R8[-1], d=FIG8.r1_normalised.iloc[-1])
+    t=_t0["printed"], g=START_MIN, r=R8[-1], d=FIG8.r1_normalised.iloc[-1])
 
 # %% [markdown]
 # ## Validation
@@ -449,7 +497,7 @@ say("- **Order in time, two definitions** (window 1.9 to 2.1 for each): against 
     a=ORD["exact"][0], b=ORD["exact"][1], c=ORD["self"], g=GAP, h=CLOSED, d=DRIFT, p=M.Y1 * M.Y3)
 _same = {"S0_standard", "E1B_first_sample", "E2F_first_sample", "factor_product", "Ea_from_slope"}
 _plain = [n for n in CHECK if n in _same or n.startswith(("kT_", "sugar_terms"))]
-print(f"check table: {len(_plain)} of {len(CHECK)} rows are plain arithmetic and guard the transcription only; the others come from Radau and LSODA codes")
+print(f"check table: {len(_plain)} of {len(CHECK)} rows are plain arithmetic and guard the transcription only; the others come from other integrators: Radau and LSODA, and for the {sum(n.startswith('t75_') for n in _tab.name)} rows `t75_*` a Runge-Kutta 5(4) and LSODA")
 
 # %% [markdown]
 # ### Claims and break table
@@ -507,6 +555,22 @@ SPEC = {  # name: (value, kind, options)
     "c17_refit_hours_max": (RANGE["hours"][1], "bound", dict(min=20, max=22, basis=CH, note="flat valley: the digits depend on the stop of the refit")),
     "c17_refit_gain_min": (RANGE["gain"][0], "bound", dict(min=9.5, max=10.5, basis=CH, note="flat valley: the digits depend on the stop of the refit")),
     "c17_refit_gain_max": (RANGE["gain"][1], "bound", dict(min=20, max=21.5, basis=CH, note="flat valley: the digits depend on the stop of the refit")),
+    "c17_refit_rms_min": (RANGE["rms"][0], "bound", dict(min=1.37, max=1.39, basis=CH, note="g/kg, refits with K_1IG up to 3 g/kg")),
+    "c17_refit_rms_max": (RANGE["rms"][1], "bound", dict(min=1.41, max=1.44, basis=CH, note="g/kg, refits with K_1IG up to 3 g/kg")),
+    "c17_k10_hours_11": (K10[11]["held"][1.0], "bound", dict(min=16.2, max=17.3, basis=CH, note="K_1IG = 10, 11 free, flat valley")),
+    "c17_k10_hours_7": (K10[7]["held"][1.0], "bound", dict(min=36.5, max=38.5, basis=CH, note="K_1IG = 10, 7 free, flat valley")),
+    "c17_k10_gain_11": (K10[11]["batch"] / K10[11]["held"][1.0], "bound", dict(min=11.5, max=12.3, basis=CH, note="K_1IG = 10, 11 free")),
+    "c17_k10_gain_7": (K10[7]["batch"] / K10[7]["held"][1.0], "bound", dict(min=5.3, max=5.65, basis=CH, note="K_1IG = 10, 7 free")),
+    "c17_k10_rms_11": (K10[11]["rms"], "bound", dict(min=1.43, max=1.46, basis=CH, note="g/kg, K_1IG = 10, 11 free")),
+    "c17_k10_rms_7": (K10[7]["rms"], "bound", dict(min=1.50, max=1.52, basis=CH, note="g/kg, K_1IG = 10, 7 free")),
+    "c11_washed_refit_min": (min(W_REFIT), "bound", dict(min=0.15, max=0.19, basis=CH, note="g/kg glucose, 5 g/kg washed, 1 h, three refits")),
+    "c11_washed_refit_max": (max(W_REFIT), "bound", dict(min=0.15, max=0.19, basis=CH, note="g/kg glucose, 5 g/kg washed, 1 h, three refits")),
+    "c15_gain50_min": (min(GAIN50), "value", dict(rtol=1e-3)),
+    "c15_gain50_max": (max(GAIN50), "value", dict(rtol=1e-3)),
+    "c16_held0_ratio": (HELD0_RATIO, "value", dict(rtol=1e-3)),
+    "c18_glucose30_s54_rms": (ALT["glucose30"], "value", dict(rtol=1e-3)),
+    "c18_T50_s55_rms": (ALT["T50"], "value", dict(rtol=1e-3)),
+    "c18_glucose50_s54_rms": (ALT["glucose50"], "value", dict(rtol=1e-3)),
     "c17_rs2_hours": (SQ["held"][1.0]["printed"], "value", dict(rtol=1e-3)),
     "c17_rs2_gain": (M.gains(SQ)[1], "value", dict(rtol=1e-3)),
     "c17_rs2_rms": (SQ_RMS, "value", dict(rtol=1e-3)),
@@ -559,13 +623,38 @@ def row_backward_euler():
 def row_squared():
     b, h1, h0 = SQ["batch"], SQ["held"][1.0], SQ["held"][0.0]
     out = {f"c16_{n}_{t}": h[t] for n, h in (("batch", b), ("held1", h1), ("held0", h0)) for t in ("x10", "printed", "div10")}
-    return {**out, "c15_gain_max": max(M.gains(SQ))}
+    g50 = [M.hours_to(SQ, t, "standard", 0.5) / M.hours_to(SQ, t, 1.0, 0.5) for t in ("x10", "printed", "div10")]
+    return {**out, "c15_gain_max": max(M.gains(SQ)), "c15_gain50_max": max(g50),
+            "c16_held0_ratio": h0["div10"] / h0["x10"]}
 
 
 def row_refit_03():
     r = M.refit_range(FITS, 0.3)
     return {"c17_refit_hours_min": r["hours"][0], "c17_refit_hours_max": r["hours"][1],
             "c17_refit_gain_min": r["gain"][0], "c17_refit_gain_max": r["gain"][1]}
+
+
+def row_k3_for_k10():
+    out = {}
+    for r in (r for r in FITS if r["K"] == 3.0):
+        h = r["held"][1.0]
+        out.update({f"c17_k10_hours_{r['free']}": h, f"c17_k10_gain_{r['free']}": r["batch"] / h,
+                    f"c17_k10_rms_{r['free']}": r["rms"]})
+    return out
+
+
+def row_rms_at_10():
+    r = [K10[11]["rms"], K10[7]["rms"]]
+    return {"c17_refit_rms_min": min(r), "c17_refit_rms_max": max(r)}
+
+
+def row_washed_k10():
+    w = washed_refit([K10[7]])
+    return {"c11_washed_refit_min": min(w), "c11_washed_refit_max": max(w)}
+
+
+def row_s0_rule():
+    return {f"c18_{r}_s{v}_rms": M.Points(CURVES, [r]).rms() for r, v in (("glucose30", 54), ("T50", 55), ("glucose50", 54))}
 
 
 def closest_at(levels):
@@ -575,8 +664,7 @@ def closest_at(levels):
 
 def lowest_start(factor):
     """Lowest glucose of the first samples when the xylose run is read on an axis with ``factor``."""
-    r = {**M.RUNS, "xylose40": (factor * M.RUNS["xylose40"][0], *M.RUNS["xylose40"][1:])}
-    return min(v[0] for v in r.values())
+    return min(factor * FIG6_0H, min(v[0] for n, v in M.RUNS.items() if n != "xylose40"))
 
 
 ROWS = {
@@ -589,6 +677,11 @@ ROWS = {
     "rate constants changed alone": row_k_alone,
     "inhibition constants changed alone": row_K_alone,
     "glucose held at 0 instead of 1 g/kg": lambda: {"c7_ratio_x10": R0[0], "c7_ratio_div10": R0[1]},
+    "glucose held at 0.1 instead of 1 g/kg": lambda: {"c7_ratio_div10": M.ratios(X, 0.1)[1]},
+    "sensitivity: refits at K_1IG = 3 g/kg in place of 10": row_k3_for_k10,
+    "sensitivity: refits at K_1IG = 10 g/kg in place of up to 3": row_rms_at_10,
+    "sensitivity: washed test with the K_1IG = 10, 7 free refit": row_washed_k10,
+    "sensitivity: the page's rule for S(0) in place of 54 and 55 g/kg": row_s0_rule,
     "refit with K_1IG at 100 instead of 1 g/kg": lambda: {"c9_refit_gap": _r7[100.0] - _r7[0.1]},
     "all cellulase bound": lambda: {"c10_max_share": max(v[1].max() for (_, h), v in M.shares(all_bound=True).items() if h == 168.0),
                                     "c18_fig8_end": M.fig8_rate(FIG8.iloc[0, 1:4], FIG8.time_h, all_bound=True)[-1]},
@@ -602,11 +695,13 @@ ROWS = {
     "K_1ad 0.41 in the closed form only": lambda: {"c13_closed_gap": M.closed_form_gap(X["m"].coarse, len(M.RUNS), 0.41)},
     "factor 1.000 on r3": lambda: {"c14_mass_drift": M.mass_drift(1.0)},
     "k/100 among the three sets": lambda: {"c15_gain_min": min(M.gains(X, sets=("x10", "printed", "div100"))),
+                                           "c15_gain50_min": min(M.hours_to(X, t, "standard", 0.5) / M.hours_to(X, t, 1.0, 0.5)
+                                                                 for t in ("x10", "printed", "div100")),
                                            "c20_wash_hours": _t0["div100"]},
     "R_S squared, 60 g/kg at the first sample": row_squared,
     "R_S as printed in place of its square": lambda: {"c17_rs2_hours": H1["printed"], "c17_rs2_gain": G1[1], "c17_rs2_rms": RMS["printed"]},
     "refits with glucose held at 0.3 g/kg": row_refit_03,
-    "k/100 in place of k/10 in the variants": lambda: {"c19_variants_hold": sum(M.holds(v) for v in M.sensitivity(div=0.01).values())},
+    "k/100 in place of k/10 in the variants": lambda: {"c19_variants_hold": sum(M.holds(v) for v in SENS_BOTH["div100"].values())},
 }
 claims.define_rows(list(ROWS))
 print(f"{'defect or competing reading':56s} claim: value on the page -> value in the row")
@@ -615,7 +710,7 @@ for label, run in ROWS.items():
         caught = claims.breaks(label, name, broken)
         v = claims[name]
         small = isinstance(v, float) and abs(v) < 1e-7
-        digits = ".2g" if name.startswith("c17_refit") else ".4g"
+        digits = ".2g" if name.startswith(("c17_refit", "c17_k10")) else ".4g"
         shown = v if isinstance(v, (str, int)) else ("(below its bound)" if small else format(v, digits))
         print(f"{label:56s} {name}: {shown} -> {broken if isinstance(broken, (str, int)) else format(broken, digits)}"
               f"{'' if caught else '   NOT CAUGHT'}")
@@ -625,7 +720,7 @@ for label, run in ROWS.items():
 #
 # Little in numerics: five unknowns and no space, so a SciPy integrator would do, and the second route here is one. pymrm supplies
 # `NumJac` and `newton` for a march in which the adsorption balances stay implicit rows and many cases run at once, `checks.check_jacobian`,
-# `checks.observed_orders` and `checks.find_roots`. The page extends the paper with the exchange written out, its size on the paper's runs, and
+# `checks.observed_orders` and `checks.find_roots`. The scores and the refits do not use it. The page extends the paper with the exchange written out, its size on the paper's runs, and
 # the case with glucose held at a level. That constants of this model are correlated was already in Sin et al. (2010, abstract) and Scott et al. (2015).
 
 # %% [markdown]
@@ -633,11 +728,15 @@ for label, run in ROWS.items():
 #
 # - **Another enzyme or substrate:** give `Case` your own `p` (all 16 constants of `P0`), `E1` and `E2` (the split of the protein), `S0`,
 #   `C0`, `G0` and `X`, and call `march([case])`. The split and the first sample are the inputs that this paper does not print; measure them. `T` must exceed the
-#   time you ask for, or `time_of` stops with an error.
+#   time you ask for, or `time_of` and `at` stop with an error.
 # - **Another held level:** `held_case(level)`, or `Case(..., held=True)` with `G0` as the level.
 # - **Before you use fitted inhibition constants to forecast glucose removal,** run the exchange: solve with `p` and with `scale(s, p)`,
 #   and compare both your own runs and the forecast. If your runs do not move and the forecast does, the runs do not support it.
-# - **To pin the constants down from below,** measure at low solids and low sugar (R7).
+#   If neither moves, the forecast still depends on the form of the law and on the other constants (R4).
+# - **To test a forecast at low glucose,** measure the rate at low solids and low sugar (R7). That measures the speed
+#   itself; it does not by itself fix the constants. Measure the bound enzyme at the same solids as well: Scott et al.
+#   (p. 260) found that the adsorption law with these constants does not fit the adsorbed enzyme they measured, with
+#   another enzyme preparation.
 # - **Not covered:** other solids or enzyme loadings, binding to lignin, loss of enzyme activity.
 # - **Related pages:** `J4.6` (steady rates that cannot split a Michaelis constant), `J4.2` (substrate inhibition in batch and chemostat), `J4.3` and `J4.4`
 #   (refits of printed fermentation tables).

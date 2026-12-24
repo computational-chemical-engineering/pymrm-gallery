@@ -10,6 +10,8 @@ adsorption balance in closed form and an explicit integrator. Both routes share
 
 from dataclasses import dataclass, field, replace
 
+from functools import partial
+
 import numpy as np
 import scipy.sparse as sp
 from scipy.integrate import solve_ivp
@@ -181,7 +183,12 @@ class March:
         return self._spline[i, j]
 
     def at(self, i, time):
-        """S, G2, G of case ``i`` at ``time``; array times give one row per time."""
+        """S, G2, G of case ``i`` at ``time``; array times give one row per time.
+
+        Raises ``ValueError`` for a time beyond the end of the march.
+        """
+        if np.max(time) > self.t[-1, i] * (1 + 1e-9):
+            raise ValueError(f"time beyond the end of the march, {self.t[-1, i]:.4g} h")
         return np.stack([self.spline(i, j)(time) for j in range(3)], axis=-1)
 
     def time_of(self, i, conversion):
@@ -513,20 +520,30 @@ def variants():
     }
 
 
-def sensitivity(div=0.1, N=200):
-    """Change, ratios and gain for every entry of :func:`variants`; ``div`` is the lower s."""
+def sensitivity(N=200):
+    """Change, ratios and gain for every entry of :func:`variants`, from one march.
+
+    The result is keyed by the lower set, ``"div10"`` or ``"div100"``, then by variant.
+    """
     cases, ats = [], {}
     for name, v in variants().items():
         v = dict(v)
         base = v.pop("base", P0)
-        more, at = plan(lambda s: scale(div if s == 0.1 else s, base), levels=(0.0, 1.0), T=500.0, **v)
+        more, at = plan(partial(scale, p=base), levels=(0.0, 1.0), T=500.0, **v)
         ats[name] = {k: i + len(cases) for k, i in at.items()}
         cases += more
-    m, out = Extrapolated(cases, N), {}
-    for name, at in ats.items():
-        x = read_plan(m, at)
-        out[name] = dict(change=max(x["change"]["x10"], x["change"]["div10"]), at0=ratios(x, 0.0),
-                         at1=ratios(x, 1.0), gain=min(gains(x)), gain_printed=gains(x)[1])
+    m = Extrapolated(cases, N)
+    plans = {name: read_plan(m, at) for name, at in ats.items()}
+    out = {}
+    for low in ("div10", "div100"):
+        out[low] = {}
+        for name, x in plans.items():
+            sets = ("x10", "printed", low)
+            h0, h1 = x["held"][0.0], x["held"][1.0]
+            out[low][name] = dict(change=max(x["change"]["x10"], x["change"][low]),
+                                  at0=tuple(h0[t] / h0["printed"] for t in ("x10", low)),
+                                  at1=tuple(h1[t] / h1["printed"] for t in ("x10", low)),
+                                  gain=min(gains(x, sets=sets)), gain_printed=gains(x)[1])
     return out
 
 

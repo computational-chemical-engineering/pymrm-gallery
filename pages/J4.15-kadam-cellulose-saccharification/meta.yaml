@@ -30,7 +30,7 @@ reference_secondary:
   year: 2015
   container: "Bioresource Technology 177, 255-265"
   doi: "10.1016/j.biortech.2014.11.062"
-  note: "Read from the page images: pp. 256 and 259 only. Cited for the use of the model in flowsheets, for its report on Sin et al. and for the correlated parameters."
+  note: "Read from the page images: pp. 256, 259, 260 and 263 only. Cited for the use of the model in flowsheets, for its report on Sin et al., for the correlated parameters and for the fit of the adsorption law."
 
 origin_not_consulted:
   - authors: ["Sin, G.", "Meyer, A. S.", "Gernaey, K. V."]
@@ -45,7 +45,7 @@ origin_not_consulted:
     note: "Not on disk; two inhibition constants are taken as Kadam et al. quote them (p. 702)."
 
 pymrm_min_version: "3.4.1"
-runtime_seconds: 105
+runtime_seconds: 100
 datasets:
   - kadam-2004-drawn-curves.csv
   - kadam-2004-measured-points.csv
@@ -65,8 +65,8 @@ adds: >
 
 agreement: >
   The printed law redraws the calculated curves of Figs. 4, 6, 7 and the 40 C curve of Fig. 9 closely and gives the
-  printed 24-h efficiencies within a point. The 30 g/kg glucose curve, the 50 C curve and the rate line of Fig. 8 are not
-  reproduced. The values are printed on the page and checked by CI.
+  printed 24-h efficiencies within a point. The 30 g/kg glucose curve and the 50 C curve are met with another cellulose at the first sample than the page's
+  rule gives, and not with the rule; the rate line of Fig. 8 is not reproduced. The values are printed on the page and checked by CI.
 
 caveats: >
   The split of the protein over the two enzymes and the sugars of the first sample are not printed: the first is fitted to

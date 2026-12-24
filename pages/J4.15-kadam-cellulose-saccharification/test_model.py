@@ -49,6 +49,13 @@ def test_time_of_stops_beyond_the_grid():
         m.time_of(0, 0.75)
 
 
+def test_reading_beyond_the_march_stops():
+    """A state asked for after the end of the march raises instead of extrapolating."""
+    m = M.march([M.run_case("standard", T=20.0)], 50)
+    with pytest.raises(ValueError, match="beyond the end"):
+        m.at(0, 168.0)
+
+
 def test_stored_claim():
     """A stored claim: hours to 75 % conversion with glucose held at 1 g/kg."""
     hours = M.Extrapolated([M.held_case(1.0)], 100)(lambda m: m.time_of(0, 0.75))
