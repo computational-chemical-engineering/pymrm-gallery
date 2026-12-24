@@ -26,7 +26,7 @@ acquisition:
   operator: planner (Claude Opus 5.6, assisted); sidecar brought to the repository schema by the builder
   date: 2026-12-22
   estimated_error: "about 1 % in F_s per marker; the markers of a pair lie up to 17 % apart in F_s"
-  completeness: "the 11 series that cross 1025 Pa/m between two visible markers; no series of Fig. 8 or Fig. 10 does"
+  completeness: "the 11 series that cross 1025 Pa/m between two visible markers; no series of Fig. 8 does; Gempak 2A at 1.63 bar (Fig. 10) and Flexipac 1 at 0.007 m/s (Fig. 7) do, but the marker below is partly covered and was not read"
 conditions: >
   Air/water at atmospheric pressure, or cyclohexane/n-heptane at total reflux (U_LS = total reflux). MEASURED.
 columns:
