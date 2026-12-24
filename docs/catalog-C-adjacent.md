@@ -119,7 +119,7 @@ CSD fronts are exactly where naive PBE discretisations smear.
 | J3.33 | 1-D two-phase PEM electrolyser MEA | Garcia-Salaberri, *Journal of Power Sources* 521 (2022) | Saturation, membrane hydration and polarisation | S3+S7+S10 | T2 | P2 |
 | J3.34 | Alkaline electrolyser process model with gas impurity | Haug et al., *International Journal of Hydrogen Energy* 42 (2017) | H2 in O2 versus current density | S1+S7 | T2 | P2 |
 | J3.35 | Flow-through porous electrode mass transfer | Milshtein et al., *Journal of The Electrochemical Society* 164 (2017) | Limiting current and Sherwood correlation | S3+S4+S5 | T2 | P2 |
-| J3.36 | All-solid-state thin-film Li-ion battery | Danilov et al., *Journal of The Electrochemical Society* 158 (2011) | Discharge curves with solid-electrolyte migration | S3+S4+S10 | T2 | P2 |
+| J3.36 | All-solid-state thin-film Li-ion battery | Danilov et al., *Journal of The Electrochemical Society* 158 (2011) | Voltage loss of the solid electrolyte and its recombination constant | S4+S10 | T2 | P2 |
 | J3.37 | Lithium-sulfur cell, polysulfide model | Kumaresan et al., *Journal of The Electrochemical Society* 155 (2008) | Two-plateau discharge curve and shuttle | S1+S10+S8 | T2 | P2 |
 | J3.38 | Full-cell 1-D CO2 electrolyser with buffer layer | Delacourt et al., *Journal of The Electrochemical Society* 155 (2008) | Cell voltage breakdown and product currents | S7+S10+S3 | T2 | P2 |
 | J3.39 | Reverse electrodialysis stack with brines | Tedesco et al., *Chemical Engineering Research and Design* 93 (2015) | Power density versus flow and concentration | S2+S10 | T2 | P2 |

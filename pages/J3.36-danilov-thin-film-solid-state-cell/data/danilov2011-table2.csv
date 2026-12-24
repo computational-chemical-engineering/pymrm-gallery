@@ -1,0 +1,13 @@
+symbol,value,unit,origin,description
+L,1500,nm,design,thickness of the electrolyte
+M,320,nm,design,thickness of the electrode
+A,1,cm2,design,geometrical surface area
+a0,6.01e4,mol/m3,NDP analysis,total activity of Li atoms in the Li3PO4 matrix
+kr,0.90e-8,m3/(mol s),model optimisation,Li+ recombination rate constant (as printed; again as 0.9e-8 on p. A221)
+delta,0.18,-,model optimisation,fraction of free Li+ ions in equilibrium
+D_Li_plus,0.90e-15,m2/s,model optimisation,diffusion coefficient of Li+ in the electrolyte
+D_n_minus,5.10e-15,m2/s,model optimisation,diffusion coefficient of n- in the electrolyte
+a_max,2.33e4,mol/m3,design and capacity,maximal activity of Li in the positive electrode
+D_Li,1.76e-15,m2/s,model optimisation,diffusion coefficient of Li in the positive electrode
+alpha,0.6,-,model optimisation,charge transfer coefficient of the positive electrode
+k1s,5.1e-6,m^2.8 mol^-0.6 s^-1,model optimisation,standard rate constant (as printed; the digits fit the order of Fig. 8 when the activities of Eq. 8 are in kmol/m3)

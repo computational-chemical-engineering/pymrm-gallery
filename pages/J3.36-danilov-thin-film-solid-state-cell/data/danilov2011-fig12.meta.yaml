@@ -1,0 +1,41 @@
+dataset_id: danilov2011-fig12
+title: 'Fig. 12 of Danilov et al. (2011): simulated concentration profiles in the battery stack at 51.2 C'
+status: complete
+source:
+  authors:
+  - Danilov, D.
+  - Niessen, R. A. H.
+  - Notten, P. H. L.
+  year: 2011
+  title: Modeling All-Solid-State Li-Ion Batteries
+  container: Journal of The Electrochemical Society 158(3), A215-A222
+  doi: 10.1149/1.3521414
+  access: Publisher PDF held outside the repository, lawful access. No PDF and no page image is
+    stored in this repository.
+  licence: all rights reserved (facts extracted; no figure or page image is reproduced)
+acquisition:
+  method: digitised
+  resolution: vertices of the vector path
+  figure: Fig. 12, journal page A222
+  tool: poppler pdftocairo -svg + digitise_danilov.py (numpy)
+  procedure: The figure is vector graphics. The curves were read from the drawn vector paths before any model was
+    run; every vertex of the drawn path is kept. Axes from a least-squares line through the printed tick marks. The
+    script digitise_danilov.py stays with the page's private build notes and is not in this repository.
+  operator: Claude Opus 5.6 (assisted)
+  date: '2026-12-22'
+  estimated_error: '+-0.03 kmol/m3, +-0.003 um'
+  completeness: 'all vertices; ordinate from the ticks 5 to 20, because the tick labelled 0 is drawn at 0.18'
+conditions: '51.2 C discharge, 25 C, at 0, 20 and 50 s (times from the text of p. A221). MODEL curves of the paper, not measurements'
+columns:
+- name: layer
+  unit: '-'
+  description: 'electrolyte (Li+ activity) or electrode (Li activity in LiCoO2)'
+- name: time_s
+  unit: 's'
+  description: 'time after the start of the discharge'
+- name: y_um
+  unit: 'um'
+  description: 'distance from the negative electrode; electrolyte 0 to 1.5, electrode 1.5 to 1.82'
+- name: a_kmol_m3
+  unit: 'kmol/m3'
+  description: 'activity'
