@@ -541,21 +541,6 @@
       "basis": "chosen",
       "note": "the same, countercurrent"
     },
-    "c14_x4": {
-      "kind": "bound",
-      "value": 0.9600105263978306,
-      "max": 1.0,
-      "basis": "chosen",
-      "note": "batch in the drawn form over the yardstick of R4, 1e-4 bar"
-    },
-    "c14_cross": {
-      "kind": "bound",
-      "value": 4.131991418871816,
-      "min": 4.0,
-      "max": 4.3,
-      "basis": "chosen",
-      "note": "-log10 of the pressure at which the ratio is 1"
-    },
     "eq8_gap": {
       "kind": "bound",
       "value": 3.0060421888356004e-06,
@@ -749,12 +734,6 @@
       "printed form replaced by the drawn one",
       "oxidation to 80 % instead of 95 %",
       "batch replaced by one continuous stirred stage"
-    ],
-    "c14_x4": [
-      "drawn form replaced by the printed one"
-    ],
-    "c14_cross": [
-      "pressure exponent 0.25 for 0.217 in A Eq. 5"
     ],
     "r_exact_most": [
       "pressure exponent 0.25 for 0.217 in A Eq. 5",

@@ -27,19 +27,20 @@
 # **Catalog ID:** `J7.1` · **Structures:** `S4`, `S5`, `S10` · **Tier:** T1
 #
 # A two-step ceria cycle makes hydrogen from steam with high-temperature heat: hot ceria (cerium oxide) gives off oxygen
-# to nitrogen or a vacuum pump until a final oxygen pressure is reached, and cooler ceria takes oxygen from steam.
-# Bulfin et al. (2015) calculate its efficiency from equilibrium alone, for a batch of one composition at any time; the
-# steam demand follows from the equilibrium ratio of hydrogen to steam, $\exp(-G/RT)$, with the free energy G at the
-# oxidation temperature.
+# to nitrogen or a vacuum pump until a final oxygen pressure is reached, and ceria that is colder by the temperature
+# swing takes oxygen from steam, here 95 % of what pure steam can give it ("95 % of the oxidation").
+# Bulfin et al. (2015) calculate its efficiency from equilibrium alone, for a batch that has one composition at any
+# time.
+# Its steam demand follows from the equilibrium ratio of hydrogen to steam, $\exp(-G/RT)$: G is the free energy of the
+# reaction at the oxidation temperature, R the gas constant and T an absolute temperature.
 # **Their efficiency curves follow from their equations if RT in the whole exponent of the hydrogen equilibrium is taken
 # at the reduction temperature; taken at the oxidation temperature, as the equation is printed, the same batch needs 2.8
-# to 8.5 times as much steam (1500 °C, temperature swing 500 °C, 95 % of the oxidation, final oxygen pressure 1e-5 to
-# 0.1 bar).**
-# The swing is the difference between the two temperatures; "95 % of the oxidation" means 95 % of the oxygen that the
-# ceria can take from pure steam.
-# With the equation as printed and the paper's costs and heat recovery, the best cycle stops the oxidation earlier, or
-# has a larger swing, than the paper finds (reduction at 1400 to 1600 °C); under the conditions above, steam that passes
-# without mixing would save more than two thirds of the steam.
+# to 8.5 times as much steam (reduction at 1500 °C, temperature swing 500 °C, 95 % of the oxidation, final oxygen
+# pressure 1e-5 to 0.1 bar).**
+# With the equation as printed and the paper's costs and heat recovery, the best cycle stops the oxidation earlier at
+# the same swing, or has a larger swing at the same end of the oxidation, than the paper finds (reduction at 1400 to
+# 1600 °C); under the conditions of the bold sentence, steam that passes without mixing would save more than two thirds
+# of the steam.
 #
 # *Words.* Of 16 ways to put the two temperatures into the exponent, scored on the steam and CO$_2$ curves, this is the one that the curves follow (R3); why they follow it is not established. The other printed constants and signs that are
 # used in another form are listed under The published model.
@@ -138,8 +139,8 @@ def say(text, **v):
 # | heat of the steam | $n_{H_2O}(1-\varepsilon_{gas})(\int C_p dT + L)$ | A Eq. 16 | `heats` |
 # | efficiency | $\eta_{plant}\,\alpha\Delta\delta_{eq}HHV/\sum Q$, with recovery of ceria heat in A Fig. 11 | A Eqs. 17, 18, 21 to 23 | `efficiency` |
 #
-# **Two facts about the hydrogen equilibrium in print (S p. 9).** Eq. 21 has $RT$ without a subscript under
-# $\Delta G_{ws}(T_{ox})$. Eq. 22, "re-arranged" from it, has $RT_{ox}$. Both have $P_{O_2}(\delta, T_{ox})$. Written as one free energy over $RT$, the
+# **Two facts about the hydrogen equilibrium in print (S p. 9).** Eq. 21 writes $RT$ without a subscript under
+# $\Delta G_{ws}(T_{ox})$; Eq. 22, which the text derives from it, writes $RT_{ox}$. Both have $P_{O_2}(\delta, T_{ox})$. Written as one free energy over $RT$, the
 # exponent of Eq. 22 is
 #
 # $$-\frac{\Delta G_{ws}(T_{ox}) + \frac12 R T_{ox}\ln P_{O_2}(\delta,T_{ox})}{R\,T}, \qquad T = T_{ox}\ \text{as printed.}$$
@@ -405,14 +406,14 @@ say("With this form, and nothing fitted, the efficiency curves follow as well:\n
 # ### R4. The two forms near complete oxidation, and a yardstick for the steam
 
 # %%
-say("At $\\delta_{ox}$ the ceria is by definition in equilibrium with pure steam. The net hydrogen fraction there is <<a:.2e>> in the drawn form (swing 500 °C) and <<b:.1e>> in the printed form; "
+say("Near complete oxidation the two forms differ most. At $\\delta_{ox}$ the net hydrogen fraction is <<a:.2e>> in the drawn form (swing 500 °C) and <<b:.1e>> in the printed form; "
     "the latter is $2x_{O_2}^2$, the remainder of an approximation in S Eq. 23.\n\n"
     "This decides the approach to complete oxidation. With the printed equation and the exact oxygen balance, a batch at $10^{-3}$ bar needs <<s2:.1f>>, <<s3:.1f>> and <<s4:.1f>> mol of steam at 99, 99.9 and 99.99 % of the oxidation: <<g:.2f>> mol more for every factor "
     "$e$ by which the rest shrinks, without bound. The drawn form reaches complete oxidation with <<c:.2f>> mol, <<q:.1f>> times its steam at 95 %. In both forms the last 5 % is expensive, as the paper notes: complete oxidation \"will require excessive amounts of oxidizer\" (p. 1003).\n\n"
     "**A yardstick for the steam.** For ceria that starts uniform at its reduction equilibrium, and gas from which no hydrogen or oxygen is separated, the printed equation sets a least amount of steam for any contact at 1000 °C and one pressure of 1 bar (proof below). "
-    "The batch in the drawn form takes <<r1:.2f>> times this amount at 0.1 bar, <<r3:.2f>> at $10^{-3}$, <<r4:.2f>> at $10^{-4}$ and <<r5:.2f>> at $10^{-5}$ bar (1500 °C, 95 % of the oxidation); the two are equal at $10^{-<<x:.2f>>}$ bar.",
+    "With the printed equation the batch takes <<r1:.2f>> to <<r2:.2f>> times this amount (1500 °C, swing 500 °C, 95 % of the oxidation, 0.1 to $10^{-5}$ bar; R8).",
     a=B["c5_drawn"], b=B["c5_printed"], s2=B["steam_alpha0.99"], s3=B["steam_alpha0.999"], s4=B["steam_alpha0.9999"], g=B["steam_per_e"],
-    c=B["steam_drawn_complete"], q=B["steam_drawn_complete"] / M.demands(cyc, 3.0)["drawn"], r1=B["c14_x1"], r3=B["c14_x3"], r4=B["c14_x4"], r5=B["c14_x5"], x=B["c14_cross"])
+    c=B["steam_drawn_complete"], q=B["steam_drawn_complete"] / M.demands(cyc, 3.0)["drawn"], r1=B["c10_steam_least"], r2=B["c10_steam_most"])
 
 # %% [markdown]
 # *The proof in short.* Let $u$ be the oxygen that a portion of gas has given to ceria, per mole of steam fed, and $Y(\delta)$ its value in equilibrium with ceria of composition $\delta$; $Y$ rises with $\delta$. Take any
@@ -458,15 +459,19 @@ say("The factor between the two forms falls steadily, at each of the <<k>> steps
 # ### R6. What to do with a batch
 
 # %%
+_jo = [M.maximise(lambda s: cyc.best_alpha(M.T15, s, h)[0], 560.0, 720.0, n=5, vectorised=False, xatol=1.0)[1] for h in ("sweep", "pump")]
+_jo = [(s, cyc.best_alpha(M.T15, s, h)[1]) for s, h in zip(_jo, ("sweep", "pump"))]          # swing and end of the oxidation, both free
+_to = [cyc.best_pressure(M.T15, B["advice_swing"][1500, h], h, alpha=B["advice_alpha"][1500, h])[0] for h in ("sweep", "pump")]
 adv = "\n".join(f"| {t} °C | {h} | {100 * B['advice_alpha'][t, h]:.0f} % | {B['advice_swing'][t, h]:.0f} °C |" for t in (1400, 1500, 1600) for h in ("sweep", "pump"))
 say("The paper sets the end of the oxidation at 95 % \"as this was approximately the optimal value\" and says that stopping sooner \"only reduced the yield without increasing the efficiency\"; it starts from a swing of 500 °C, \"close to the optimal value\" (p. 1005), and finds the best swing of the "
     "nitrogen cycle at \"around 500\" °C (the curves of A Fig. 7 peak at about 500, 550 and 600 °C for 1400, 1500 and 1600 °C). In the drawn form the best swings at 1500 °C are <<d1:.0f>> °C (sweep) and <<d2:.0f>> °C (pump), the best ends of the oxidation <<a1:.0f>> and <<a2:.0f>> %. With the printed equation:\n\n"
     "| reduction | oxygen removal | best end of the oxidation at a swing of 500 °C | best swing at 95 % |\n|---|---|---|---|\n" + adv
     + "\n\nAt 1500 °C stopping earlier gains <<g1:.2f>> (sweep) and <<g2:.2f>> (pump) percentage points over 95 %, at less hydrogen per cycle. The larger swing gains a little more, and with both free the best values are <<b1:.2f>> and <<b2:.2f>> %, "
-    "hardly above it. Both save steam: stopping earlier leaves out the most diluted hydrogen, and colder ceria is in equilibrium with a gas that is richer in hydrogen. That stopping before equilibrium lowers the gas demand strongly is also found by Brendelberger et al. (2015, pp. 1017, 1018) for the nitrogen of the reduction. "
+    "hardly above it, with the oxidation ended at <<j1:.0f>> and <<j2:.0f>> % and swings of <<j3:.0f>> °C (sweep) and <<j4:.0f>> °C (pump). The two columns are alternatives: used together they give <<j5:.1f>> and <<j6:.1f>> %, less than the larger swing alone. Both save steam: stopping earlier leaves out the most diluted hydrogen, and colder ceria is in equilibrium with a gas that is richer in hydrogen. That stopping before equilibrium lowers the gas demand strongly is also found by Brendelberger et al. (2015, pp. 1017, 1018) for the nitrogen of the reduction. "
     "With the ceria equilibrium of Bulfin (2019), Eq. 44, the changes have the same direction: best ends of <<q1:.0f>> and <<q2:.0f>> %, best swings of <<q3:.0f>> and <<q4:.0f>> °C (sweep and pump, printed equation, 1500 °C).\n\n"
     "**Pump or sweep.** The paper concludes that pumps, \"with some improvements\", beat the sweep gas (p. 1006). At its prices this stands with either form and with unmixed gas: over 1400, 1500 and 1600 °C, three cases and two choices of the swing, the best efficiency with a pump is at least "
     "<<p:.2f>> times that with nitrogen in all <<m>> pairs.",
+    j1=100 * _jo[0][1], j2=100 * _jo[1][1], j3=_jo[0][0], j4=_jo[1][0], j5=100 * _to[0], j6=100 * _to[1],
     a1=100 * CV["alpha_1500_sweep_drawn_dT500_best"], a2=100 * CV["alpha_1500_pump_drawn_dT500_best"],
     q1=100 * B["eq44_sweep"][0], q2=100 * B["eq44_pump"][0], q3=B["eq44_sweep"][1], q4=B["eq44_pump"][1],
     d1=B["swing_sweep_drawn"], d2=B["swing_pump_drawn"], g1=B["c8_gain_sweep"], g2=B["c8_gain_pump"], b1=100 * CV["eta_1500_sweep_printed_best_dT_and_alpha"],
@@ -515,7 +520,7 @@ say("| cells | nitrogen, mol/mol ceria | times less than the batch | steam, mol/
 # %%
 fl = lambda k: f"{min(B[k]):.2f} to {max(B[k]):.2f}"   # noqa: E731
 say("At 1500 °C, a swing of 500 °C and 95 % of the oxidation, plug flow needs <<a:.2f>> to <<b:.2f>> times less steam (final oxygen pressure 0.1 to $10^{-5}$ bar) and <<c:.2f>> to <<d:.2f>> times less nitrogen ($10^{-2}$ to $10^{-5}$ bar; <<c1:.2f>> at 0.1 bar) than the batch. "
-    "With the best swing the efficiencies become <<e:.2f>> % (sweep, both gases unmixed) and <<f:.2f>> % (pump, steam unmixed). No scheme that does not separate the gas needs less, under the conditions of R4: one temperature, one pressure, a uniform start, each gas portion in internal equilibrium.\n\n"
+    "With the best swing the efficiencies become <<e:.2f>> % (sweep, both gases unmixed) and <<f:.2f>> % (pump, steam unmixed). Under the conditions of R4 no scheme needs less steam; the same proof with $X(\\delta) - X_{in}$ for $Y(\\delta)$ holds for the nitrogen at 1500 °C.\n\n"
     "**What would make the unmixed sweep as cheap as the pump.** At equal state it takes at least <<g:.1f>> times the heat of the pump line of the paper (least value over 0.1 < x < 5, three temperatures).\n\n"
     "| change | sweep heat over pump heat, least value at 1400 to 1600 °C |\n|---|---|\n"
     "| none | " + f"{min(B['heat_ratio'].values()):.2f} to {max(B['heat_ratio'].values()):.2f}" + " |\n"
@@ -612,8 +617,6 @@ SPEC = [  # (name, kind, options)
     ("c13_cocurrent", "bound", dict(max=0.02, basis=CH, note="Fig. 9 of Bulfin (2019), DIGITISED")),
     ("c13_counter", "bound", dict(max=0.02, basis=CH, note="the same, countercurrent")),
 ] + [
-    ("c14_x4", "bound", dict(max=1.0, basis=CH, note="batch in the drawn form over the yardstick of R4, 1e-4 bar")),
-    ("c14_cross", "bound", dict(min=4.0, max=4.3, basis=CH, note="-log10 of the pressure at which the ratio is 1")),
     ("eq8_gap", "bound", dict(max=1e-4, basis="theory", note="nitrogen limit against Eq. 8 of Brendelberger et al.")),
 ] + [(f"r_{k}_{e}", "value", V(1e-4)) for k in ("exact", "eq44", "s400", "sbest", "a80", "a90", "a98", "t1400", "t1600") for e in ("most", "least")]
 
@@ -678,7 +681,7 @@ print(f"run time (here {time.time() - T_START:.0f} s; " + ", ".join(f"{k} {v:.1f
 
 # %% [markdown]
 # **What the page does not claim.** Why the drawn curves follow this form of the exponent. Reactor sizes, rates of oxygen exchange or isothermal cycles. That a vacuum pump is cheaper in practice: the pump line is the paper's, and leakage and pressure drop are absent.
-# That a pump and a sweep together bring nothing: this was not calculated here. Anything new about counter-current flow, about stopping early or about a best swing as ideas.
+# The paper finds that a sweep gas beside the pump "only reduced the efficiency" (p. 1006); this was not calculated here. Anything new about counter-current flow, about stopping early or about a best swing as ideas.
 
 # %% [markdown]
 # ## What pymrm adds
@@ -693,7 +696,7 @@ print(f"run time (here {time.time() - T_START:.0f} s; " + ", ".join(f"{k} {v:.1f
 # ## Reuse
 #
 # - **Another oxygen carrier.** Give its own equilibrium to `sweep_batch` and `sweep_limit` (oxygen per mole of sweep gas as a function of $\delta$) and to `steam_batch` and `steam_limit` (net fuel per mole of oxidiser). The functions raise when the end state is out of reach or
-#   the states are swapped; between the two states the functions must be positive, which is not checked. `test_model.py` runs them on two carriers with a closed form; for an oxygen pressure that goes as $\delta^{-m}$ (small pressures, oxygen-free sweep gas, start without vacancies) the batch needs $(1 + 1/m)^m$ times the counter-current amount.
+#   the states are swapped; between the two states the functions must be positive, which is not checked. `test_model.py` runs them on two carriers with a closed form; for an oxygen pressure that goes as $\delta^{-m}$ (small pressures, oxygen-free sweep gas, start at a very small number of vacancies, 1e-9 in the test; 0 raises) the batch needs $(1 + 1/m)^m$ times the counter-current amount.
 # - **Test the end state of your own model.** At the state that is in equilibrium with the fresh gas, the net product is zero; evaluate it there before the integral of the demand.
 # - **Choose the end of the oxidation and the swing with your own steam heat.** `Cycle.best_alpha` and `Cycle.best_swing` search final oxygen pressures from 0.1 to $10^{-5}$ bar. The values in R6 hold for 75 % recovery of the gas heat; with 95 % the best end of the oxidation at 1500 °C moves closer to 95 % and the best swing becomes smaller (the paper reports the same shift of the swing, from around 500 to 400 °C, p. 1005).
 # - **How much mixing can be allowed.** `TwoSteps(cycle, T_rd, T_ox, x).run(step, N, steps)` gives the demand of $N$ cells and the bed at that moment, with both temperatures in kelvin, `x` = $-\log_{10}$ of the final
