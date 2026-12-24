@@ -10481,7 +10481,7 @@ models:
     related: [C2.1, I1.2, I1.3, D2.6]
   - id: I1.30
     slug: steam-rinse-co2-peak
-    title: "The steam rinse of a sorption-enhanced shift column: steam uptake adds more to the CO2 peak than displacement does"
+    title: "The steam rinse of a sorption-enhanced shift column: in the model, steam uptake raises the CO2 peak more than displacement does"
     description: >
       Boon, Cobden, van Dijk and van Sint Annaland's 2015 column model for sorption-enhanced water-gas shift on
       potassium-promoted hydrotalcite, for the steam-rinse step of their Case 1. In the rinse a CO2 peak runs ahead of the

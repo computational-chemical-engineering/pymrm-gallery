@@ -4,7 +4,7 @@ catalog_reference: Boon et al., Chemical Engineering Science 122 (2015)
 priority: P2
 tier: T3
 blocker: null
-title: 'The steam rinse of a sorption-enhanced shift column: steam uptake sets the height of the CO2 peak'
+title: 'The steam rinse of a sorption-enhanced shift column: in the model, steam uptake raises the CO2 peak more than displacement does'
 status: unclaimed
 source_decision: 'Decided 2026-12-23 from page images (300 ppi). Boon et al., CES 122 (2015) 219-231 (PDF page = page - 217): Eqs. 4-6 (p. 221),
   Tables 1-4 (pp. 222-223), Figs. 2, 5, 9 as vector curves. Boon et al., Chem Eng J 248 (2014) 406-414 (PDF page = page - 404): the same isotherm with 90 %

@@ -16,23 +16,21 @@
 
 # %% [markdown]
 # ---
-# title: "The steam rinse of a sorption-enhanced shift column: steam uptake adds more to the CO2 peak than displacement does"
+# title: "The steam rinse of a sorption-enhanced shift column: in the model, steam uptake raises the CO2 peak more than displacement does"
 # description: "During the steam rinse of a pressure-swing column for CO2 capture a CO2 peak runs ahead of the steam. In the column model of Boon et al. (2015) with the page's isotherm constants the uptake of steam adds more to its height than steam lowering the CO2 loading does; the amount of CO2 in the peak does not separate the two."
 # categories: [sec:I, struct:S4, struct:S5, struct:S7, tier:T3, data:tier6, phase:gas-solid]
 # date: 2026-12-24
 # ---
 #
-# # The steam rinse of a sorption-enhanced shift column: steam uptake adds more to the CO2 peak than displacement does
+# # The steam rinse of a sorption-enhanced shift column: in the model, steam uptake raises the CO2 peak more than displacement does
 #
 # **Catalog ID:** `I1.30` · **Structures:** `S4` (transient column), `S5` (sharp fronts), `S7` (gas and sorbent coupled) · **Tier:** T3
 #
-# **Before a pressure-swing column gives up its captured CO2, a rinse with steam pushes the remaining syngas out, and a peak of CO2 runs ahead of the steam.
-# Boon et al. (2015) put this peak down to the roll-up effect, in which a stronger adsorbate, here steam, displaces a weaker one, here CO2.
-# In their model (Case 1, 24 bar, 400 °C) the uptake of the steam itself adds more to the height of the peak, because gas that loses steam is left richer in CO2.
-# In a column with an axial dispersion fitted to the paper's curves, the peak keeps 74 % <!-- claim: height_uptake_70 --> of its height when steam is taken up but does not lower
-# the CO2 loading, and 41 % <!-- claim: height_displacement_70 --> when it lowers the loading but is not taken up; the two overlap, and they do not hold for the amount of CO2 in the peak;
-# with the constants at the ends of their 90 % intervals the order can reverse (59 % <!-- claim: corner_height_uptake --> against 69 % <!-- claim: corner_height_displacement --> in the worst combination).
-# A column model of this rinse with the central constants that leaves out the uptake of steam misses more than half of the height.**
+# **Before a pressure-swing column gives up its captured CO2, a steam rinse displaces part of the syngas and a CO2 peak runs ahead of the steam.
+# Boon et al. (2015) put this peak down to the roll-up effect: steam, the stronger adsorbate, displaces CO2.
+# In their model (Case 1, 24 bar, 400 °C) the uptake of steam raises the peak more than displacement does, because gas that loses steam is left richer in CO2.
+# Without that uptake a column model keeps 41 % <!-- claim: height_displacement_70 --> of the height; without the displacement it keeps 74 % <!-- claim: height_uptake_70 --> (axial dispersion fitted to their curves; the two shares overlap).
+# The order does not hold for the amount of CO2 in the peak, and it can reverse when several isotherm constants lie at the ends of their 90 % intervals together; all of this is a model result, not a measurement.**
 #
 # "Displacement" is steam lowering the CO2 loading, the cause that the paper names. Both causes are real. In the dispersed column their shares add up to
 # more than 100 %, probably because the rinse is too short for a flat zone behind the front, so that each cause still acts on a front that the other has changed; without dispersion they add up to nearly 100 %.
@@ -41,6 +39,9 @@
 # 81 % <!-- claim: share_uptake --> of that rise and displacement alone 20 % <!-- claim: share_displacement --> (69 % <!-- claim: uptake_interval_min --> to
 # 99.3 % <!-- claim: uptake_interval_max --> and 3 % <!-- claim: displacement_interval_min --> to 32 % <!-- claim: displacement_interval_max --> over the 90 % intervals of the isotherm constants).
 # Case 1 does not reach this level: the peak drawn in Fig. 5d is 0.287 <!-- claim: drawn_peak -->.
+#
+# **Where the order reverses.** At one corner of the 90 % intervals uptake alone gives 59 % <!-- claim: corner_height_uptake --> of the height and displacement alone
+# 69 % <!-- claim: corner_height_displacement --> (R3).
 
 # %%
 # Bootstrap: the pymrm this page was checked with, and the gallery files it was
@@ -75,6 +76,7 @@ from dataclasses import replace
 
 import numpy as np
 import matplotlib.pyplot as plt
+from scipy.stats import chi2, norm
 from IPython.display import Markdown, display
 from gallery_utils import Claims, assert_check_values, load_data, load_meta, cite_data
 import model as M
@@ -190,11 +192,11 @@ for n_, a_, b_, c_ in zip(M.NAMES, M.PRINTED, M.INTERVAL, M.PAGE):
 # that agrees with the zero rise found here for that case, and the figure is not scored. Fig. 5g-l, Figs. 8 and 10
 # to 13 and Table 5 belong to later steps or to the whole cycle. Of Fig. 9 the depressurisation and purge symbols are not used. The measured loadings in Figs. 2 to 6 of the 2014 paper are not used; their scatter is what the 90 % intervals express.
 #
-# Figs. 7 and 8 of that 2014 paper are not used either, and they limit what the split says about the real sorbent. In a measured counter-current steam rinse (Fig. 8a, p. 413)
+# Figs. 7 and 8 of that 2014 paper are not used either. In a measured counter-current steam rinse (Fig. 8a, p. 413)
 # about 1.2 mol of dry gas had left the column at the end of the rinse, where the authors' model gives about 0.2 mol (both read from the figure). For the slower desorption of CO2
 # in their model they name a difference in the amount of CO2 adsorbed and pressure dynamics of the test unit as possible reasons. In Fig. 7 (p. 412), breakthrough runs, steam frees
 # traces of CO2 that the model curves do not show, which they take as an indication of interaction between high-pressure steam and small amounts of adsorbed CO2. Eqs. 4 and 5 have
-# no such interaction on the surface sites. The shares on this page are those of the model.
+# no such interaction on the surface sites. No figure of the two papers shows a measured CO2 profile of a rinse, so the shares on this page are those of the model; the misfit in Fig. 8 does not test them.
 
 # %%
 DATA = {"fig2": load_data("boon-2015-fig2-isotherm.csv", page=PAGE), "fig5": load_data("boon-2015-fig5-adsorption-rinse.csv", page=PAGE),
@@ -409,10 +411,12 @@ say("**At each of the three dispersions uptake alone gives the higher peak**: <<
     d1=100 * LOW(min(B[f"height_displacement_{t_}"] for t_ in (23, 70, 87))), d2=100 * HIGH(max(B[f"height_displacement_{t_}"] for t_ in (23, 70, 87))), o=LOW(B["c8_order"]),
     s1=B["height_uptake_23"] + B["height_displacement_23"], s2=B["height_uptake_70"] + B["height_displacement_70"], s3=B["height_uptake_87"] + B["height_displacement_87"], s0=B["share_sum"],
     a=100 * B["height_uptake_70"], b=100 * (1 - B["height_displacement_70"]))
+P_CORNER = chi2.sf(9 * norm.ppf(0.95) ** 2, 9)  # each constant at 1.645 standard deviations, the end of a 90 % interval
+assert P_CORNER < 0.01
 say("**This order holds for the page's isotherm constants, not over all of their 90 % intervals.** At the corner with $q^s$, $m_{CO_2}$ and $K_{H_2O}$ low and the other six constants high, uptake alone gives <<cu:.0f>> % of the height and displacement alone <<cd:.0f>> %, "
-    "at 7e-4 m²/s. Of the <<n:.0f>> corners, each computed in the column, <<r:.0f>> reverse the order, this one by the most. The closed form keeps the order at all of them. A corner combines nine separate intervals (Table 4 prints no correlations), so it is an extreme case. "
-    "The count comes from a table computed offline with the page's column (`data/corner_table.csv`); the page runs the worst corner itself.",
-    cu=100 * B["corner_height_uptake"], cd=100 * B["corner_height_displacement"], n=len(DATA["corners"]), r=B["corners_reversed"])
+    "at 7e-4 m²/s. Of the <<n:.0f>> corners, each computed in the column, <<r:.0f>> reverse the order, this one by the most. The closed form keeps the order at all of them. A corner puts all nine constants at an end of their intervals at once. With independent normal errors the probability of lying farther out than a corner is <<pc:.4f>>, so it lies outside the joint 99 % region and is an extreme case; Table 4 prints no correlations. "
+    "The count comes from a table computed offline with the page's column (`data/corner_table.csv`); the page runs the worst corner itself. Any row can be repeated with `M.study_corner_column(replace(C0, corner_signs=(...)))`, nine signs in the order of `M.NAMES` (+1 for a `+` in the table, -1 for a `-`); rows with 50 cells per metre also need `cells_per_m=50, extrapolate=False`.",
+    cu=100 * B["corner_height_uptake"], cd=100 * B["corner_height_displacement"], n=len(DATA["corners"]), r=B["corners_reversed"], pc=P_CORNER)
 say("**The amount of extra CO2 does not separate the causes.** At 7e-4 m²/s uptake alone gives <<a:.1f>> % of it and displacement alone <<b:.1f>> %. Without steam uptake the hump is lower but wider: no flow is lost to the sorbent, so the hydrogen front moves about twice as fast. The statement of this page is about the height.",
     a=100 * B["extra_uptake_70"], b=100 * B["extra_displacement_70"])
 
@@ -559,12 +563,12 @@ print(f"run time (here {time.time() - T_START:.1f} s; " + ", ".join(f"{k} {v:.1f
 # ## Reuse
 
 # %%
-say("- **The level that a long rinse approaches, for another sorbent, pressure or feed:** `front_gas(loads, (y1, y2), p)` takes any function `loads(p1, p2)` that returns two loadings (pressures in MPa). The conditions are those stated under "
+say("- **The level that a long rinse approaches, for another sorbent, pressure or feed:** `front_gas(loads, (y1, y2), p)` takes any function `loads(p1, p2)` that returns two loadings (pressures in MPa), first the gas of the peak, second the rinse gas; `y1` and `y2` are their fractions ahead. In the other order the function can return the fraction of the rinse gas instead, without an error. The conditions are those stated under "
     "\"The published model\": two adsorbed gases of which one is the pure rinse gas, other gases that are not adsorbed, constant pressure and temperature, no reaction, local equilibrium, no dispersion, and enough rinse gas for a zone of constant "
     "composition behind the front. It is not an estimate of the peak of a short rinse: Case 1 does not meet the last condition, and there the closed form gives <<r:.2f>> times the rise of the column at 7e-4 m²/s. The function stops with an error unless it finds "
-    "exactly one root below 0.95; with this isotherm that happens at <<p:.0f>> bar when the gas ahead has <<a:.0f>> % CO2 and <<b:.0f>> % steam or less.\n"
+    "exactly one root below 0.95 (with less than 5 % rinse gas ahead the level itself can lie above 0.95); with this isotherm that happens at <<p:.0f>> bar when the gas ahead has <<a:.0f>> % CO2 and <<b:.0f>> % steam or less.\n"
     "- **To see which cause matters for your isotherm**, compute the variants: `Isotherm(..., variant=...)`, or the same switches in your own function.\n"
-    "- **With dispersion and a finite rate** use `RinseColumn(cfg, loads, length, cells, D_z)`. Extrapolate in the time step, or take small steps: backward Euler is first order.\n"
+    "- **With dispersion and a finite rate** use `RinseColumn(cfg, loads, length, cells, D_z)`. Put your pressure, temperature, bed and particle data in `Config`, and set the rinse flow yourself with `column.u_in` (superficial velocity at the inlet, m/s); otherwise it follows from the feed and steam-to-carbon values in `Config`, by default those of Case 1. Extrapolate in the time step, or take small steps: backward Euler is first order.\n"
     "- **Related pages:** `I1.9` (the equilibrium of sorption-enhanced reforming, without a column), `J1.11` (a pressure-swing cycle), `J1.12` (the purge of a thermal-swing adsorber), `J1.9` (fronts of several adsorbed components at constant velocity), "
     "`J1.5` (the linear driving force).", r=B["rise_ratio"], p=10 * C0.p, a=100 * C0.roots_plateau[0], b=100 * C0.roots_plateau[1])
 

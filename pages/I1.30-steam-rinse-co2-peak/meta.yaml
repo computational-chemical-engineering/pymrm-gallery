@@ -2,7 +2,7 @@
 # models.yaml is canonical; this file must not contradict it.
 id: I1.30
 slug: steam-rinse-co2-peak
-title: "The steam rinse of a sorption-enhanced shift column: steam uptake adds more to the CO2 peak than displacement does"
+title: "The steam rinse of a sorption-enhanced shift column: in the model, steam uptake raises the CO2 peak more than displacement does"
 section: I
 status: planned
 tier: T3
