@@ -30,13 +30,13 @@
 # gives half of the highest rate, the half-saturation constant, is the sum of two parts: the enzyme that fills half of the
 # binding sites, and the enzyme that must stay free in the water to keep them half filled. Only the second part, the binding
 # constant, measures how tightly the enzyme binds, so the dose tells the affinity only when the sites are few compared with
-# that constant. For the enzyme TfC on PET powder without surfactant they are not: the sites that Arnling Bååth et al. measured
-# by adsorption, with infinitely tight binding, already give 89 nM, where they print 77 ± 15 nM. Once the enzyme on the
-# solid is subtracted from the dose, the rates still agree with their conclusion that a surfactant weakens the binding of TfC,
-# but the binding constant at 20 µM of surfactant comes out at 14 to 39 nM (same series of experiments, fixed number of sites),
-# where their half-saturation constant is 138 ± 27 nM. For their second enzyme, LCC, the same calculation fails: its measured
-# sites, with infinitely tight binding, would already give 431 nM, where they print 86 ± 25 nM, and the cause is not
-# established.**
+# that constant. For the enzyme TfC on PET powder without surfactant they are not: the sites that Arnling Bååth et al.
+# measured by adsorption, with infinitely tight binding, already give 89 nM, where they print 77 ± 15 nM. Once the enzyme on
+# the solid is subtracted from the dose, the rates still agree with their conclusion that a surfactant weakens the binding
+# of TfC, but the binding constant at 20 µM of surfactant comes out at 14 to 39 nM (same series of experiments, one fitted
+# number of sites for all surfactant levels), where their half-saturation constant is 138 ± 27 nM. For their second enzyme,
+# LCC, the same calculation fails: the sites from the fit of its isotherm, with infinitely tight binding, would already give
+# 431 nM, where they print 86 ± 25 nM, and the cause is not established.**
 #
 # The paper itself calls the constant "not a true binding constant". At 40 and 60 µM of surfactant their law is the closer one.
 #
@@ -574,7 +574,8 @@ say(r"""- **Before you read a half-saturation constant as an affinity, compare i
 - **If the constant is smaller than that, keep the bound enzyme in the balance.** `bound(dose, sites, k)` in `model.py` gives it. The law
   `"site, K = s c"` of this page sets the binding constant to zero without surfactant; that suits TfC here and gives wrong sites for an enzyme that binds
   less tightly. For your own curves, given as (surfactant, dose, rate) with doses in µM, pass the law with its own constant, `fit(K0_LAW, curves)`
-  (`fit("site, one K", curves)` for one curve). It returns the sites, the binding constant without surfactant and its rise. The highest dose must exceed
+  (`fit("site, one K", curves)` for one curve). It returns the sites, the binding constant without surfactant and its rise (`p`), with rough standard errors (`se`). Look at these: a few
+  per cent of error in the rates leaves the binding constant uncertain, and the sites cannot be found when they are few compared with it. The highest dose must exceed
   the sites, and the starts in `K0_LAW` must be near your values. Compare the constant with what tight binding returns at your own doses,
   `returned_constant(density, 0.0, load, doses)`: when they are close, as for TfC, expect an upper limit of the binding constant, not a value; when the
   constant is far below, as for LCC, this balance with that density does not describe the rates, and the constant does not tell why.
