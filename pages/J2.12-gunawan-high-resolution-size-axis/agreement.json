@@ -1,0 +1,917 @@
+{
+  "page": "J2.12",
+  "format": 2,
+  "env": {
+    "pymrm": "3.4.1",
+    "numpy": "2.5.4",
+    "scipy": "1.18.1",
+    "openblas_coretype": "Haswell",
+    "threads": "1"
+  },
+  "metrics": {
+    "courant": {
+      "kind": "value",
+      "value": 0.00168,
+      "rtol": 1e-09
+    },
+    "c1_count_after": {
+      "kind": "exact",
+      "value": 6,
+      "margin": 0.7242717811108719,
+      "min_margin": 0.02,
+      "note": "of 6 entries within one unit, decay after the step; margin in units"
+    },
+    "c1_count_old": {
+      "kind": "exact",
+      "value": 6,
+      "margin": 0.8204481815985787,
+      "min_margin": 0.02,
+      "note": "the same, decay from the old density"
+    },
+    "c1_n_values": {
+      "kind": "exact",
+      "value": 6,
+      "note": "numbers of cells that return all six entries, both readings"
+    },
+    "c1_n_low": {
+      "kind": "exact",
+      "value": 1997,
+      "note": "smallest of them"
+    },
+    "c1_n_high": {
+      "kind": "exact",
+      "value": 2002,
+      "note": "largest of them"
+    },
+    "c1_hr_indep": {
+      "kind": "value",
+      "value": 3.966788154806564e-12,
+      "rtol": 0.001
+    },
+    "c1_up_indep": {
+      "kind": "value",
+      "value": 2.125781399693703e-11,
+      "rtol": 0.001
+    },
+    "c1_lw_indep": {
+      "kind": "value",
+      "value": 9.215211518469368e-10,
+      "rtol": 0.001
+    },
+    "c1_hr_dep": {
+      "kind": "value",
+      "value": 4.1422427178111085e-12,
+      "rtol": 0.001
+    },
+    "c1_up_dep": {
+      "kind": "value",
+      "value": 2.173687292538016e-11,
+      "rtol": 0.001
+    },
+    "c1_lw_dep": {
+      "kind": "value",
+      "value": 9.187779535742269e-10,
+      "rtol": 0.001
+    },
+    "t9_factor_indep": {
+      "kind": "bound",
+      "value": 232.30914177514825,
+      "min": 200.0,
+      "basis": "chosen",
+      "note": "Lax-Wendroff over high-resolution, rebuilt"
+    },
+    "t9_factor_dep": {
+      "kind": "bound",
+      "value": 221.80688486060956,
+      "min": 200.0,
+      "basis": "chosen",
+      "note": "the same, size-dependent growth"
+    },
+    "c2_closed_indep": {
+      "kind": "value",
+      "value": 3.71654677841304e-13,
+      "rtol": 0.001
+    },
+    "c2_closed_dep": {
+      "kind": "value",
+      "value": 4.101363736132884e-13,
+      "rtol": 0.001
+    },
+    "c2b_open_indep": {
+      "kind": "value",
+      "value": 8.741447257398057e-10,
+      "rtol": 0.001
+    },
+    "c2b_open_dep": {
+      "kind": "value",
+      "value": 8.695099072927675e-10,
+      "rtol": 0.001
+    },
+    "c2b_hr_indep": {
+      "kind": "bound",
+      "value": 220.36587073111102,
+      "min": 100.0,
+      "basis": "chosen",
+      "note": "open over closed face"
+    },
+    "c2b_hr_dep": {
+      "kind": "bound",
+      "value": 209.91283382646486,
+      "min": 100.0,
+      "basis": "chosen",
+      "note": "open over closed face"
+    },
+    "c2b_lw_indep": {
+      "kind": "bound",
+      "value": 2479.509089457566,
+      "min": 100.0,
+      "basis": "chosen",
+      "note": "open over closed face"
+    },
+    "c2b_lw_dep": {
+      "kind": "bound",
+      "value": 2240.176713613139,
+      "min": 100.0,
+      "basis": "chosen",
+      "note": "open over closed face"
+    },
+    "c2b_least": {
+      "kind": "bound",
+      "value": 201.2671637310922,
+      "min": 100.0,
+      "basis": "chosen",
+      "note": "the smallest over five readings, two schemes, two laws"
+    },
+    "c2_ratio_indep": {
+      "kind": "bound",
+      "value": 10.673316902257252,
+      "min": 5.0,
+      "basis": "chosen",
+      "note": "high-resolution over closed Lax-Wendroff"
+    },
+    "c2_ratio_dep": {
+      "kind": "bound",
+      "value": 10.099671680709717,
+      "min": 5.0,
+      "basis": "chosen",
+      "note": "high-resolution over closed Lax-Wendroff"
+    },
+    "c2_ratio_least": {
+      "kind": "bound",
+      "value": 7.82920592956838,
+      "min": 5.0,
+      "basis": "chosen",
+      "note": "high-resolution over closed Lax-Wendroff"
+    },
+    "c2_second_indep": {
+      "kind": "bound",
+      "value": 0.9908506641653961,
+      "min": 0.9,
+      "max": 1.1,
+      "basis": "chosen",
+      "note": "phi = 1 on the second face too; rule set after a trial run"
+    },
+    "c2_second_dep": {
+      "kind": "bound",
+      "value": 0.9798190766060512,
+      "min": 0.9,
+      "max": 1.1,
+      "basis": "chosen",
+      "note": "phi = 1 on the second face too; rule set after a trial run"
+    },
+    "c3_rising": {
+      "kind": "exact",
+      "value": 8,
+      "note": "rises of the steady ratio at 8 halvings, two growth laws"
+    },
+    "c3_gap_indep": {
+      "kind": "bound",
+      "value": 5.507900121060061e-05,
+      "max": 0.001,
+      "basis": "chosen",
+      "note": "extrapolated ratio against 2/(1 + nu)"
+    },
+    "c3_gap_dep": {
+      "kind": "bound",
+      "value": 6.082629723769273e-05,
+      "max": 0.001,
+      "basis": "chosen",
+      "note": "the same"
+    },
+    "c3_ratio_h001": {
+      "kind": "value",
+      "value": 1.939082736070809,
+      "rtol": 1e-06
+    },
+    "c4_gap": {
+      "kind": "bound",
+      "value": 0.0005114121853635467,
+      "max": 0.001,
+      "basis": "chosen",
+      "note": "Courant numbers 0.1, 0.5, 0.9, both laws"
+    },
+    "c4_small_step": {
+      "kind": "value",
+      "value": 1.9994030622601247,
+      "rtol": 1e-06
+    },
+    "c5_lw_number": {
+      "kind": "bound",
+      "value": 1.9189204305823087,
+      "min": 1.8,
+      "basis": "chosen",
+      "note": "both growth laws"
+    },
+    "c5_lw_third": {
+      "kind": "bound",
+      "value": 1.4845978831909337,
+      "min": 1.4,
+      "basis": "chosen",
+      "note": "both growth laws"
+    },
+    "c5_hr_gap": {
+      "kind": "bound",
+      "value": 0.0009680519550521183,
+      "max": 0.002,
+      "basis": "chosen",
+      "note": "number and third moment, both laws"
+    },
+    "c5_lw_number_indep": {
+      "kind": "value",
+      "value": 1.921657200653736,
+      "rtol": 0.0001
+    },
+    "c6_order_low": {
+      "kind": "bound",
+      "value": 1.9650663474253631,
+      "min": 1.9,
+      "basis": "theory",
+      "note": "against the exact solution, both laws"
+    },
+    "c6_order_high": {
+      "kind": "bound",
+      "value": 1.9914180924681857,
+      "min": 1.9,
+      "max": 2.1,
+      "basis": "theory",
+      "note": "the same"
+    },
+    "c6_self_low": {
+      "kind": "value",
+      "value": 1.9628500078580893,
+      "rtol": 0.001
+    },
+    "c6_self_high": {
+      "kind": "value",
+      "value": 1.985068966345566,
+      "rtol": 0.001
+    },
+    "c6_gain": {
+      "kind": "bound",
+      "value": 13.790505380660262,
+      "min": 10.0,
+      "basis": "chosen",
+      "note": "high-resolution entry over the pymrm error"
+    },
+    "c6_error_indep": {
+      "kind": "value",
+      "value": 2.728358343420657e-13,
+      "rtol": 0.001
+    },
+    "c6_error_dep": {
+      "kind": "value",
+      "value": 3.003691745496267e-13,
+      "rtol": 0.001
+    },
+    "c7_gap": {
+      "kind": "bound",
+      "value": 0.005543991286271921,
+      "max": 0.02,
+      "basis": "chosen",
+      "note": "pymrm with zero density and nuclei in cell 1 against the march"
+    },
+    "c8_ratio_indep": {
+      "kind": "bound",
+      "value": 1.5009776769038776,
+      "min": 0.5,
+      "max": 2.0,
+      "basis": "chosen",
+      "note": "central over van Leer"
+    },
+    "c8_ratio_dep": {
+      "kind": "bound",
+      "value": 1.4850599610894901,
+      "min": 0.5,
+      "max": 2.0,
+      "basis": "chosen",
+      "note": "the same"
+    },
+    "c9_gap": {
+      "kind": "bound",
+      "value": 2.1609380951304047e-12,
+      "max": 0.0001,
+      "basis": "chosen",
+      "note": "pymrm against closed forms and scipy"
+    },
+    "c10_eq10_low": {
+      "kind": "bound",
+      "value": 0.9966378900167379,
+      "min": 0.95,
+      "max": 1.05,
+      "basis": "theory",
+      "note": "Eq. 10, first moment, two laws, cell means"
+    },
+    "c10_eq10_high": {
+      "kind": "bound",
+      "value": 1.0061307997543696,
+      "min": 0.95,
+      "max": 1.05,
+      "basis": "theory",
+      "note": "the same"
+    },
+    "c10_eq11_low": {
+      "kind": "bound",
+      "value": 1.9973847223487091,
+      "min": 1.95,
+      "max": 2.05,
+      "basis": "theory",
+      "note": "Eq. 11, first moment, two laws, cell means"
+    },
+    "c10_eq11_high": {
+      "kind": "bound",
+      "value": 2.0042662500149007,
+      "min": 1.95,
+      "max": 2.05,
+      "basis": "theory",
+      "note": "the same"
+    },
+    "c10_eq11_nh": {
+      "kind": "bound",
+      "value": 1.0004158985814808,
+      "min": 0.95,
+      "max": 1.05,
+      "basis": "theory",
+      "note": "Eq. 11 with the density at n h, last pair"
+    },
+    "c10_l1_n200": {
+      "kind": "bound",
+      "value": 0.7401627925730849,
+      "max": 1.0,
+      "basis": "chosen",
+      "note": "L1 error of Eq. 10 over Eq. 11 at 200 cells"
+    },
+    "c10_l1_late": {
+      "kind": "value",
+      "value": 2.1065121671239613,
+      "rtol": 0.001
+    },
+    "c11_low": {
+      "kind": "bound",
+      "value": 0.995710497596475,
+      "min": 0.99,
+      "max": 1.01,
+      "basis": "chosen",
+      "note": "error over k G'/2 prediction"
+    },
+    "c11_high": {
+      "kind": "bound",
+      "value": 0.99946427136693,
+      "min": 0.99,
+      "max": 1.01,
+      "basis": "chosen",
+      "note": "the same"
+    },
+    "c12_eq10": {
+      "kind": "bound",
+      "value": 1.057695209850794,
+      "max": 1.3,
+      "basis": "chosen",
+      "note": "van Leer, L1, last pair, Courant 0.9"
+    },
+    "c12_repaired": {
+      "kind": "bound",
+      "value": 2.1293366205009407,
+      "min": 1.8,
+      "basis": "chosen",
+      "note": "the same with the missing term"
+    },
+    "c13_change": {
+      "kind": "bound",
+      "value": 7.096146652263435e-05,
+      "max": 0.001,
+      "basis": "chosen",
+      "note": "effect of the missing term on Table 9"
+    },
+    "c14_lw_min": {
+      "kind": "bound",
+      "value": -0.2145823713607336,
+      "max": -0.1,
+      "basis": "chosen",
+      "note": "lowest density, both Courant numbers"
+    },
+    "c14_hr_min": {
+      "kind": "bound",
+      "value": 0.0,
+      "min": -1e-12,
+      "basis": "theory",
+      "note": "all 8 runs"
+    },
+    "c14_wins": {
+      "kind": "exact",
+      "value": 8,
+      "note": "of 8 runs with the smaller L1 error for the high-resolution scheme"
+    },
+    "c15_l1": {
+      "kind": "bound",
+      "value": 0.07981017606970534,
+      "min": 0.05,
+      "basis": "chosen",
+      "note": "share of the crystals"
+    },
+    "c15_third": {
+      "kind": "bound",
+      "value": 0.0006472775380196807,
+      "max": 0.001,
+      "basis": "chosen",
+      "note": "third moment"
+    },
+    "c16_count": {
+      "kind": "exact",
+      "value": 6,
+      "margin": 0.13082892768148202,
+      "min_margin": 0.02,
+      "note": "of 6 dashes, DIGITISED Fig. 7; margin in the ratio"
+    },
+    "c16_margin": {
+      "kind": "value",
+      "value": 0.13082892768148202,
+      "rtol": 0.001
+    },
+    "c17_share": {
+      "kind": "bound",
+      "value": 0.6711203515985109,
+      "min": 0.6,
+      "basis": "chosen",
+      "note": "DIGITISED Fig. 3a, dashes only; rule reset after the plan check"
+    },
+    "c17_tail": {
+      "kind": "value",
+      "value": 0.7199340207050898,
+      "rtol": 0.001
+    },
+    "c17_all": {
+      "kind": "value",
+      "value": 0.8134058720310737,
+      "rtol": 0.001
+    },
+    "c18_max": {
+      "kind": "bound",
+      "value": -0.01264367816091827,
+      "max": 0.0,
+      "basis": "theory",
+      "note": "Eq. 34 as printed"
+    },
+    "c18_low": {
+      "kind": "bound",
+      "value": -0.17908895265423297,
+      "max": -0.1,
+      "basis": "chosen",
+      "note": "rounding corners"
+    },
+    "c18_high": {
+      "kind": "bound",
+      "value": 0.15449640287770094,
+      "min": 0.1,
+      "basis": "chosen",
+      "note": "rounding corners"
+    },
+    "t5_lw": {
+      "kind": "value",
+      "value": 1.102517985611511,
+      "rtol": 1e-06
+    },
+    "t5_up": {
+      "kind": "value",
+      "value": 5.6000000000000005,
+      "rtol": 1e-06
+    },
+    "t5_hr": {
+      "kind": "value",
+      "value": 21.041095890410958,
+      "rtol": 1e-06
+    },
+    "t5_lw_indep": {
+      "kind": "value",
+      "value": 3.2595155709342563,
+      "rtol": 1e-06
+    },
+    "ex1_eq10": {
+      "kind": "value",
+      "value": 0.11016850427513702,
+      "rtol": 0.001
+    },
+    "ex1_eq11": {
+      "kind": "value",
+      "value": 14.656974714645358,
+      "rtol": 0.001
+    },
+    "ru_open_low": {
+      "kind": "bound",
+      "value": 1.4513067575215326,
+      "min": 1.1,
+      "basis": "chosen",
+      "note": "Lax-Wendroff, face open: crystals over expected, 6 cases with nucleation"
+    },
+    "ru_open_high": {
+      "kind": "value",
+      "value": 1.8939446103477413,
+      "rtol": 0.001
+    },
+    "ru_balance_gap": {
+      "kind": "bound",
+      "value": 0.0005444009674797634,
+      "max": 0.001,
+      "basis": "chosen",
+      "note": "closed face or limiter, 8 cases, 3 schemes"
+    },
+    "ru_batch": {
+      "kind": "value",
+      "value": 0.018259173858180322,
+      "rtol": 0.001
+    },
+    "ru_away": {
+      "kind": "bound",
+      "value": 2.220446049250313e-16,
+      "max": 1e-12,
+      "basis": "tolerance",
+      "note": "seed at 40 um, face open"
+    },
+    "ru_gain_min": {
+      "kind": "bound",
+      "value": 1.0718203658208452,
+      "min": 1.02,
+      "basis": "chosen",
+      "note": "high-resolution error, zero points over inflow value, 6 cases"
+    },
+    "ru_gain_max": {
+      "kind": "value",
+      "value": 6.406743699122418,
+      "rtol": 0.001
+    },
+    "ru_blind_ratio": {
+      "kind": "value",
+      "value": 34.271877228188806,
+      "rtol": 0.001
+    },
+    "ru_pymrm": {
+      "kind": "bound",
+      "value": 0.0007935569145092484,
+      "max": 0.001,
+      "basis": "chosen",
+      "note": "relative L1 against Eq. 45, three other problems"
+    },
+    "id_pymrm_number": {
+      "kind": "bound",
+      "value": 1.8709922500192988e-11,
+      "max": 1e-08,
+      "basis": "identity",
+      "structural": true,
+      "note": "closes by construction"
+    },
+    "id_box_number": {
+      "kind": "bound",
+      "value": 5.592123986097874e-14,
+      "max": 1e-11,
+      "basis": "identity",
+      "structural": true,
+      "note": "flux form"
+    },
+    "id_exact_shift": {
+      "kind": "bound",
+      "value": 3.885780586188048e-16,
+      "max": 1e-12,
+      "basis": "identity",
+      "structural": true,
+      "note": "Courant number 1"
+    }
+  },
+  "quoted": {
+    "t9_factor_indep": [
+      "over 200"
+    ],
+    "c1_lw_indep": [
+      "9.2e-10"
+    ],
+    "c2_closed_indep": [
+      "3.7e-13"
+    ],
+    "c1_hr_indep": [
+      "4.0e-12"
+    ],
+    "c2b_open_indep": [
+      "8.7e-10"
+    ],
+    "courant": [
+      "0.0017"
+    ],
+    "c1_n_low": [
+      "1997"
+    ],
+    "c1_n_high": [
+      "2002"
+    ]
+  },
+  "breaks": {
+    "courant": [
+      "time step 0.02 s"
+    ],
+    "c1_count_after": [
+      "minmod in place of the van Leer limiter",
+      "reading: cell means (Eq. 3)"
+    ],
+    "c1_count_old": [
+      "minmod in place of the van Leer limiter",
+      "reading: cell means (Eq. 3)"
+    ],
+    "c1_n_values": [
+      "minmod in place of the van Leer limiter",
+      "reading: cell means (Eq. 3)",
+      "two units of the last digit allowed instead of one"
+    ],
+    "c1_n_low": [
+      "two units of the last digit allowed instead of one"
+    ],
+    "c1_n_high": [
+      "two units of the last digit allowed instead of one"
+    ],
+    "c1_hr_indep": [
+      "reading: density at n h"
+    ],
+    "c1_up_indep": [
+      "reading: density at n h"
+    ],
+    "c1_lw_indep": [
+      "reading: density at n h"
+    ],
+    "c1_hr_dep": [
+      "reading: density at n h"
+    ],
+    "c1_up_dep": [
+      "reading: density at n h"
+    ],
+    "c1_lw_dep": [
+      "reading: density at n h"
+    ],
+    "c2_closed_indep": [
+      "reading: density at n h"
+    ],
+    "c2_closed_dep": [
+      "reading: density at n h"
+    ],
+    "c2b_open_indep": [
+      "reading: density at n h"
+    ],
+    "c2b_open_dep": [
+      "reading: density at n h"
+    ],
+    "c2_ratio_indep": [
+      "face at zero size left open where it should be closed"
+    ],
+    "c2_ratio_dep": [
+      "face at zero size left open where it should be closed"
+    ],
+    "c2_ratio_least": [
+      "face at zero size left open where it should be closed"
+    ],
+    "c2_second_indep": [
+      "second face left to the limiter"
+    ],
+    "c2_second_dep": [
+      "second face left to the limiter"
+    ],
+    "c2b_hr_indep": [
+      "face opened by 1 % only (phi_0 = 0.01)"
+    ],
+    "c2b_lw_indep": [
+      "face opened by 1 % only (phi_0 = 0.01)"
+    ],
+    "c2b_hr_dep": [
+      "face opened by 1 % only (phi_0 = 0.01)"
+    ],
+    "c2b_lw_dep": [
+      "face opened by 1 % only (phi_0 = 0.01)"
+    ],
+    "c2b_least": [
+      "face opened by 1 % only (phi_0 = 0.01)"
+    ],
+    "t9_factor_indep": [
+      "Lax-Wendroff with the face closed in Table 9"
+    ],
+    "t9_factor_dep": [
+      "Lax-Wendroff with the face closed in Table 9"
+    ],
+    "c3_rising": [
+      "steady state with the face closed"
+    ],
+    "c3_gap_indep": [
+      "steady state with the face closed",
+      "steady state with the face half open (phi_0 = 0.5)"
+    ],
+    "c3_gap_dep": [
+      "steady state with the face closed",
+      "steady state with the face half open (phi_0 = 0.5)"
+    ],
+    "c3_ratio_h001": [
+      "steady state with the face closed",
+      "steady state with the face half open (phi_0 = 0.5)"
+    ],
+    "c4_gap": [
+      "steady state with the face closed",
+      "steady state with the face half open (phi_0 = 0.5)"
+    ],
+    "c4_small_step": [
+      "steady state with the face closed",
+      "steady state with the face half open (phi_0 = 0.5)"
+    ],
+    "c5_lw_number": [
+      "moments: Lax-Wendroff face closed, high-resolution face open"
+    ],
+    "c5_lw_third": [
+      "moments: Lax-Wendroff face closed, high-resolution face open"
+    ],
+    "c5_lw_number_indep": [
+      "moments: Lax-Wendroff face closed, high-resolution face open"
+    ],
+    "c5_hr_gap": [
+      "moments: Lax-Wendroff face closed, high-resolution face open"
+    ],
+    "c6_order_low": [
+      "pymrm: upwind in place of van Leer and of central",
+      "pymrm: zero density at the face, nuclei in the first cell"
+    ],
+    "c6_order_high": [
+      "pymrm: upwind in place of van Leer and of central"
+    ],
+    "c6_gain": [
+      "pymrm: upwind in place of van Leer and of central",
+      "pymrm: zero density at the face, nuclei in the first cell"
+    ],
+    "c6_error_indep": [
+      "pymrm: upwind in place of van Leer and of central",
+      "pymrm: zero density at the face, nuclei in the first cell"
+    ],
+    "c6_error_dep": [
+      "pymrm: upwind in place of van Leer and of central",
+      "pymrm: zero density at the face, nuclei in the first cell"
+    ],
+    "c8_ratio_indep": [
+      "pymrm: upwind in place of van Leer and of central"
+    ],
+    "c8_ratio_dep": [
+      "pymrm: upwind in place of van Leer and of central"
+    ],
+    "c6_self_low": [
+      "pymrm: upwind in place of van Leer and of central"
+    ],
+    "c6_self_high": [
+      "pymrm: upwind in place of van Leer and of central"
+    ],
+    "c7_gap": [
+      "pymrm: nucleation as inflow in the comparison with the march"
+    ],
+    "c9_gap": [
+      "pymrm: half the inflow"
+    ],
+    "c10_eq10_low": [
+      "Eq. 10 with the missing term added"
+    ],
+    "c10_eq10_high": [
+      "Eq. 10 with the missing term added"
+    ],
+    "c10_eq11_low": [
+      "order study with the density at n h"
+    ],
+    "c10_eq11_high": [
+      "order study with the density at n h"
+    ],
+    "c11_low": [
+      "Eq. 10 with the missing term added",
+      "order study with the density at n h",
+      "prediction k G' without its factor 1/2"
+    ],
+    "c11_high": [
+      "Eq. 10 with the missing term added",
+      "order study with the density at n h",
+      "prediction k G' without its factor 1/2"
+    ],
+    "c10_l1_n200": [
+      "L1 errors of Eqs. 10 and 11 compared at 400 cells"
+    ],
+    "c10_eq11_nh": [
+      "order study: cell means where the density at n h is meant"
+    ],
+    "c10_l1_late": [
+      "late L1 order at a largest Courant number of 0.9"
+    ],
+    "c12_eq10": [
+      "van Leer: missing term added to Eq. 10, wrong sign in the repair"
+    ],
+    "c12_repaired": [
+      "van Leer: missing term added to Eq. 10, wrong sign in the repair"
+    ],
+    "c13_change": [
+      "missing term 1000 times too large in Table 9"
+    ],
+    "c14_lw_min": [
+      "box seed: limiter in the Lax-Wendroff route"
+    ],
+    "c14_hr_min": [
+      "box seed: no limiter in the high-resolution route"
+    ],
+    "c14_wins": [
+      "box seed: limiter in the Lax-Wendroff route",
+      "box seed: no limiter in the high-resolution route",
+      "box seed: upwind in place of high-resolution"
+    ],
+    "c15_l1": [
+      "box seed: Courant number 1 for the moment test"
+    ],
+    "c15_third": [
+      "box seed: upwind in place of high-resolution"
+    ],
+    "c16_count": [
+      "Fig. 7: the h = 1 um curve in place of h = 0.1 um"
+    ],
+    "c16_margin": [
+      "Fig. 7: the h = 1 um curve in place of h = 0.1 um"
+    ],
+    "c17_share": [
+      "Fig. 3a: half the excess"
+    ],
+    "c17_tail": [
+      "Fig. 3a: half the excess"
+    ],
+    "c17_all": [
+      "Fig. 3a: half the excess"
+    ],
+    "t5_lw": [
+      "Table 5: the size-independent columns, and upwind for Lax-Wendroff"
+    ],
+    "t5_up": [
+      "Table 5: the size-independent columns, and upwind for Lax-Wendroff"
+    ],
+    "t5_hr": [
+      "Table 5: the size-independent columns, and upwind for Lax-Wendroff"
+    ],
+    "t5_lw_indep": [
+      "Table 5: the size-independent columns, and upwind for Lax-Wendroff"
+    ],
+    "c18_max": [
+      "Eq. 34 with 13.25 for 13.3"
+    ],
+    "c18_low": [
+      "Eq. 34 without rounding"
+    ],
+    "c18_high": [
+      "Eq. 34 without rounding"
+    ],
+    "ex1_eq10": [
+      "Example 1 with a start density 2 % higher (fitted)"
+    ],
+    "ex1_eq11": [
+      "Example 1 with a start density 2 % higher (fitted)"
+    ],
+    "ru_balance_gap": [
+      "advice not followed: face open, zero point for the limiter"
+    ],
+    "ru_gain_min": [
+      "advice not followed: face open, zero point for the limiter"
+    ],
+    "ru_gain_max": [
+      "advice not followed: face open, zero point for the limiter"
+    ],
+    "ru_blind_ratio": [
+      "advice not followed: face open, zero point for the limiter",
+      "other crystallizers: upwind in pymrm, minmod in place of upwind"
+    ],
+    "ru_open_low": [
+      "advice cases with the face closed, exponential seed for the one at 40 um"
+    ],
+    "ru_open_high": [
+      "advice cases with the face closed, exponential seed for the one at 40 um"
+    ],
+    "ru_batch": [
+      "advice cases with the face closed, exponential seed for the one at 40 um"
+    ],
+    "ru_away": [
+      "exponential seed in place of the seed at 40 um"
+    ],
+    "ru_pymrm": [
+      "other crystallizers: upwind in pymrm, minmod in place of upwind"
+    ]
+  },
+  "rows": {
+    "defined": 38,
+    "recorded": 38
+  }
+}
