@@ -1,0 +1,713 @@
+{
+  "page": "J4.15",
+  "format": 2,
+  "env": {
+    "pymrm": "3.4.1",
+    "numpy": "2.5.4",
+    "scipy": "1.18.1",
+    "openblas_coretype": "default",
+    "threads": "1"
+  },
+  "metrics": {
+    "c1_fig4_rms": {
+      "kind": "bound",
+      "value": 0.09600392544007459,
+      "max": 0.15,
+      "basis": "chosen",
+      "note": "DIGITISED Fig. 4, 18 reads, two amounts fitted"
+    },
+    "c1_E1T": {
+      "kind": "bound",
+      "value": 1.7716300196127048,
+      "min": 1.765,
+      "max": 1.775,
+      "basis": "chosen",
+      "note": "rounds to the 1.77 used"
+    },
+    "c1_E2T": {
+      "kind": "bound",
+      "value": 0.0665165165545943,
+      "min": 0.0655,
+      "max": 0.0675,
+      "basis": "chosen",
+      "note": "within 0.001 of the 0.0665 used"
+    },
+    "c2_fig6_rms": {
+      "kind": "bound",
+      "value": 0.17128075347493676,
+      "max": 0.35,
+      "basis": "chosen",
+      "note": "DIGITISED, predicted"
+    },
+    "c2_fig7_rms": {
+      "kind": "bound",
+      "value": 0.2489770587360497,
+      "max": 0.35,
+      "basis": "chosen",
+      "note": "DIGITISED, predicted"
+    },
+    "c2_T40_rms": {
+      "kind": "bound",
+      "value": 0.1778565145730578,
+      "max": 0.35,
+      "basis": "chosen",
+      "note": "DIGITISED, predicted"
+    },
+    "c3_eff_0": {
+      "kind": "bound",
+      "value": 53.490154536804795,
+      "min": 52.0,
+      "max": 54.0,
+      "basis": "chosen",
+      "note": "printed 53 %, p. 702"
+    },
+    "c3_eff_50": {
+      "kind": "bound",
+      "value": 45.16872763471087,
+      "min": 45.0,
+      "max": 47.0,
+      "basis": "chosen",
+      "note": "printed 46 %, p. 702"
+    },
+    "c4_min_terms": {
+      "kind": "bound",
+      "value": 131.26287878787878,
+      "min": 100.0,
+      "basis": "chosen",
+      "note": "smallest of 16 sums"
+    },
+    "c4_min_start": {
+      "kind": "bound",
+      "value": 4.6,
+      "min": 4.0,
+      "basis": "chosen",
+      "note": "DIGITISED first markers, g/kg"
+    },
+    "c5_change_x10": {
+      "kind": "bound",
+      "value": 0.014101683597528697,
+      "max": 0.2,
+      "basis": "chosen",
+      "note": "g/kg glucose, eight runs"
+    },
+    "c5_change_div10": {
+      "kind": "bound",
+      "value": 0.13914985437796623,
+      "max": 0.2,
+      "basis": "chosen",
+      "note": "g/kg glucose, eight runs"
+    },
+    "c6_ratio_x10": {
+      "kind": "bound",
+      "value": 0.11410286777515034,
+      "max": 0.2,
+      "basis": "chosen",
+      "note": "no glucose, hours to 75 % over printed"
+    },
+    "c6_ratio_div10": {
+      "kind": "bound",
+      "value": 7.701336606804635,
+      "min": 4.0,
+      "basis": "chosen",
+      "note": "no glucose, hours to 75 % over printed"
+    },
+    "c7_ratio_x10": {
+      "kind": "bound",
+      "value": 0.9779668683222129,
+      "min": 0.75,
+      "max": 1.35,
+      "basis": "chosen",
+      "note": "1 g/kg held"
+    },
+    "c7_ratio_div10": {
+      "kind": "bound",
+      "value": 1.2013331521805568,
+      "min": 0.75,
+      "max": 1.35,
+      "basis": "chosen",
+      "note": "1 g/kg held"
+    },
+    "c8_change_div100": {
+      "kind": "bound",
+      "value": 1.3915759660702036,
+      "max": 2.0,
+      "basis": "chosen",
+      "note": "g/kg glucose, eight runs"
+    },
+    "c8_ratio_div100": {
+      "kind": "bound",
+      "value": 34.383182024811916,
+      "min": 20.0,
+      "basis": "chosen",
+      "note": "no glucose"
+    },
+    "c9_points_gap": {
+      "kind": "bound",
+      "value": 0.0006498569188755354,
+      "max": 0.02,
+      "basis": "chosen",
+      "note": "g/kg rms, 108 DIGITISED points"
+    },
+    "c9_refit_gap": {
+      "kind": "bound",
+      "value": 0.007233206495890876,
+      "max": 0.02,
+      "basis": "chosen",
+      "note": "g/kg rms, seven refitted, K_1IG 1 against 0.1"
+    },
+    "c9_points_rms": {
+      "kind": "value",
+      "value": 1.6844787540693964,
+      "rtol": 0.001
+    },
+    "c10_max_share": {
+      "kind": "bound",
+      "value": 0.28546594016586657,
+      "max": 0.3333333333333333,
+      "basis": "chosen",
+      "note": "168 h, printed, k/10, k/100"
+    },
+    "c11_ratio_2": {
+      "kind": "bound",
+      "value": 2.928350402785037,
+      "min": 2.0,
+      "basis": "chosen",
+      "note": "2 g/kg washed, 4 h"
+    },
+    "c11_ratio_5": {
+      "kind": "bound",
+      "value": 2.073839252554095,
+      "min": 2.0,
+      "basis": "chosen",
+      "note": "5 g/kg washed, 1 h"
+    },
+    "c11_ratio_60": {
+      "kind": "bound",
+      "value": 1.019790820249662,
+      "max": 1.05,
+      "basis": "chosen",
+      "note": "60 g/kg washed, 4 h"
+    },
+    "c11_fig2_closest": {
+      "kind": "exact",
+      "value": "k/100, printed, k x10",
+      "margin": 0.015596630839531112,
+      "min_margin": 0.005,
+      "note": "set closest to the line of Fig. 2 at 60, 20, 6 g/kg"
+    },
+    "c12_order_self": {
+      "kind": "bound",
+      "value": 2.000162657447343,
+      "min": 1.9,
+      "max": 2.1,
+      "basis": "theory",
+      "note": "three grids alone"
+    },
+    "c12_order_exact_min": {
+      "kind": "bound",
+      "value": 2.000032516140466,
+      "min": 1.9,
+      "max": 2.1,
+      "basis": "theory",
+      "note": "against the second route"
+    },
+    "c12_order_exact_max": {
+      "kind": "bound",
+      "value": 2.000130123954472,
+      "min": 1.9,
+      "max": 2.1,
+      "basis": "theory",
+      "note": "against the second route"
+    },
+    "c12_limit_gap": {
+      "kind": "bound",
+      "value": 4.773866413287919e-09,
+      "max": 2e-05,
+      "basis": "tolerance",
+      "note": "eight runs, 168 h"
+    },
+    "c13_closed_gap": {
+      "kind": "bound",
+      "value": 4.440892098500626e-16,
+      "max": 1e-08,
+      "basis": "tolerance"
+    },
+    "c14_mass_drift": {
+      "kind": "bound",
+      "value": 0.0004555814818327786,
+      "min": 0.0001,
+      "max": 0.001,
+      "basis": "identity",
+      "note": "printed rounding of 1.056, 1.111, 1.053"
+    },
+    "c15_gain_min": {
+      "kind": "bound",
+      "value": 8.8020059467892,
+      "min": 8.0,
+      "basis": "chosen",
+      "note": "batch over 1 g/kg held, smallest of three sets"
+    },
+    "c15_gain_max": {
+      "kind": "value",
+      "value": 10.663739578586355,
+      "rtol": 0.001
+    },
+    "c16_batch_x10": {
+      "kind": "value",
+      "value": 147.6126184260145,
+      "rtol": 0.001
+    },
+    "c16_batch_printed": {
+      "kind": "value",
+      "value": 147.79945209856206,
+      "rtol": 0.001
+    },
+    "c16_batch_div10": {
+      "kind": "value",
+      "value": 149.67005949093567,
+      "rtol": 0.001
+    },
+    "c16_held1_x10": {
+      "kind": "value",
+      "value": 13.842481555197812,
+      "rtol": 0.001
+    },
+    "c16_held1_printed": {
+      "kind": "value",
+      "value": 14.154346127232094,
+      "rtol": 0.001
+    },
+    "c16_held1_div10": {
+      "kind": "value",
+      "value": 17.004085250082387,
+      "rtol": 0.001
+    },
+    "c16_held0_x10": {
+      "kind": "value",
+      "value": 0.10740131745193444,
+      "rtol": 0.001
+    },
+    "c16_held0_printed": {
+      "kind": "value",
+      "value": 0.9412674680848347,
+      "rtol": 0.001
+    },
+    "c16_held0_div10": {
+      "kind": "value",
+      "value": 7.249017608756052,
+      "rtol": 0.001
+    },
+    "c17_refit_hours_min": {
+      "kind": "bound",
+      "value": 9.828449712560754,
+      "min": 9.0,
+      "max": 10.5,
+      "basis": "chosen",
+      "note": "flat valley: the digits depend on the stop of the refit"
+    },
+    "c17_refit_hours_max": {
+      "kind": "bound",
+      "value": 20.859301190461736,
+      "min": 20.0,
+      "max": 22.0,
+      "basis": "chosen",
+      "note": "flat valley: the digits depend on the stop of the refit"
+    },
+    "c17_refit_gain_min": {
+      "kind": "bound",
+      "value": 9.888596294996127,
+      "min": 9.5,
+      "max": 10.5,
+      "basis": "chosen",
+      "note": "flat valley: the digits depend on the stop of the refit"
+    },
+    "c17_refit_gain_max": {
+      "kind": "bound",
+      "value": 20.63956631348581,
+      "min": 20.0,
+      "max": 21.5,
+      "basis": "chosen",
+      "note": "flat valley: the digits depend on the stop of the refit"
+    },
+    "c17_refit_rms_min": {
+      "kind": "bound",
+      "value": 1.3811619510958417,
+      "min": 1.37,
+      "max": 1.39,
+      "basis": "chosen",
+      "note": "g/kg, refits with K_1IG up to 3 g/kg"
+    },
+    "c17_refit_rms_max": {
+      "kind": "bound",
+      "value": 1.4245383901024058,
+      "min": 1.41,
+      "max": 1.44,
+      "basis": "chosen",
+      "note": "g/kg, refits with K_1IG up to 3 g/kg"
+    },
+    "c17_k10_hours_11": {
+      "kind": "bound",
+      "value": 16.758528253432868,
+      "min": 16.2,
+      "max": 17.3,
+      "basis": "chosen",
+      "note": "K_1IG = 10, 11 free, flat valley"
+    },
+    "c17_k10_hours_7": {
+      "kind": "bound",
+      "value": 37.51269442794654,
+      "min": 36.5,
+      "max": 38.5,
+      "basis": "chosen",
+      "note": "K_1IG = 10, 7 free, flat valley"
+    },
+    "c17_k10_gain_11": {
+      "kind": "bound",
+      "value": 11.90011893226511,
+      "min": 11.5,
+      "max": 12.3,
+      "basis": "chosen",
+      "note": "K_1IG = 10, 11 free"
+    },
+    "c17_k10_gain_7": {
+      "kind": "bound",
+      "value": 5.4698774483583055,
+      "min": 5.3,
+      "max": 5.65,
+      "basis": "chosen",
+      "note": "K_1IG = 10, 7 free"
+    },
+    "c17_k10_rms_11": {
+      "kind": "bound",
+      "value": 1.4440597174105096,
+      "min": 1.43,
+      "max": 1.46,
+      "basis": "chosen",
+      "note": "g/kg, K_1IG = 10, 11 free"
+    },
+    "c17_k10_rms_7": {
+      "kind": "bound",
+      "value": 1.5093405194599807,
+      "min": 1.5,
+      "max": 1.52,
+      "basis": "chosen",
+      "note": "g/kg, K_1IG = 10, 7 free"
+    },
+    "c11_washed_refit_min": {
+      "kind": "bound",
+      "value": 0.1637382861166913,
+      "min": 0.15,
+      "max": 0.19,
+      "basis": "chosen",
+      "note": "g/kg glucose, 5 g/kg washed, 1 h, three refits"
+    },
+    "c11_washed_refit_max": {
+      "kind": "bound",
+      "value": 0.1709008868657437,
+      "min": 0.15,
+      "max": 0.19,
+      "basis": "chosen",
+      "note": "g/kg glucose, 5 g/kg washed, 1 h, three refits"
+    },
+    "c15_gain50_min": {
+      "kind": "value",
+      "value": 5.83610559304814,
+      "rtol": 0.001
+    },
+    "c15_gain50_max": {
+      "kind": "value",
+      "value": 7.331260707444563,
+      "rtol": 0.001
+    },
+    "c16_held0_ratio": {
+      "kind": "value",
+      "value": 67.49468051916794,
+      "rtol": 0.001
+    },
+    "c18_glucose30_s54_rms": {
+      "kind": "value",
+      "value": 0.2510458003991602,
+      "rtol": 0.001
+    },
+    "c18_T50_s55_rms": {
+      "kind": "value",
+      "value": 0.477756004667574,
+      "rtol": 0.001
+    },
+    "c18_glucose50_s54_rms": {
+      "kind": "value",
+      "value": 1.5808534537416858,
+      "rtol": 0.001
+    },
+    "c17_rs2_hours": {
+      "kind": "value",
+      "value": 27.42280186663332,
+      "rtol": 0.001
+    },
+    "c17_rs2_gain": {
+      "kind": "value",
+      "value": 14.059127278887443,
+      "rtol": 0.001
+    },
+    "c17_rs2_rms": {
+      "kind": "value",
+      "value": 1.2091697579087461,
+      "rtol": 0.001
+    },
+    "c18_glucose30_rms": {
+      "kind": "value",
+      "value": 1.764535586676897,
+      "rtol": 0.001
+    },
+    "c18_T50_rms": {
+      "kind": "value",
+      "value": 1.5392327798496506,
+      "rtol": 0.001
+    },
+    "c18_T50_as_55_rms": {
+      "kind": "value",
+      "value": 0.45522541387714555,
+      "rtol": 0.001
+    },
+    "c18_fig8_end": {
+      "kind": "value",
+      "value": 0.016210289098434458,
+      "rtol": 0.001
+    },
+    "c19_variants_hold": {
+      "kind": "exact",
+      "value": 9,
+      "note": "of 9 variants"
+    },
+    "c20_wash_hours": {
+      "kind": "value",
+      "value": 1.1922525818170921,
+      "rtol": 0.001
+    }
+  },
+  "quoted": {},
+  "breaks": {
+    "c1_fig4_rms": [
+      "cellulose at the first sample 60 g/kg"
+    ],
+    "c1_E1T": [
+      "cellulose at the first sample 60 g/kg"
+    ],
+    "c1_E2T": [
+      "cellulose at the first sample 60 g/kg"
+    ],
+    "c2_fig6_rms": [
+      "R_S left out (enzymes refitted to Fig. 4)"
+    ],
+    "c2_fig7_rms": [
+      "R_S left out (enzymes refitted to Fig. 4)"
+    ],
+    "c2_T40_rms": [
+      "R_S left out (enzymes refitted to Fig. 4)"
+    ],
+    "c18_glucose30_rms": [
+      "R_S left out (enzymes refitted to Fig. 4)"
+    ],
+    "c18_T50_rms": [
+      "R_S left out (enzymes refitted to Fig. 4)"
+    ],
+    "c18_T50_as_55_rms": [
+      "R_S left out (enzymes refitted to Fig. 4)"
+    ],
+    "c3_eff_50": [
+      "xylose terms left out",
+      "sugar of the first sample not counted"
+    ],
+    "c3_eff_0": [
+      "sugar of the first sample not counted"
+    ],
+    "c4_min_terms": [
+      "K_1IG2 and K_1IG of Oh et al."
+    ],
+    "c4_min_start": [
+      "first marker of Fig. 6 read on the cellobiose axis"
+    ],
+    "c5_change_x10": [
+      "rate constants changed alone"
+    ],
+    "c5_change_div10": [
+      "rate constants changed alone"
+    ],
+    "c8_change_div100": [
+      "rate constants changed alone"
+    ],
+    "c6_ratio_x10": [
+      "inhibition constants changed alone"
+    ],
+    "c6_ratio_div10": [
+      "inhibition constants changed alone"
+    ],
+    "c8_ratio_div100": [
+      "inhibition constants changed alone"
+    ],
+    "c9_points_gap": [
+      "inhibition constants changed alone"
+    ],
+    "c9_points_rms": [
+      "inhibition constants changed alone"
+    ],
+    "c7_ratio_x10": [
+      "glucose held at 0 instead of 1 g/kg"
+    ],
+    "c7_ratio_div10": [
+      "glucose held at 0 instead of 1 g/kg",
+      "glucose held at 0.1 instead of 1 g/kg"
+    ],
+    "c17_k10_hours_7": [
+      "sensitivity: refits at K_1IG = 3 g/kg in place of 10"
+    ],
+    "c17_k10_gain_7": [
+      "sensitivity: refits at K_1IG = 3 g/kg in place of 10"
+    ],
+    "c17_k10_rms_7": [
+      "sensitivity: refits at K_1IG = 3 g/kg in place of 10"
+    ],
+    "c17_k10_hours_11": [
+      "sensitivity: refits at K_1IG = 3 g/kg in place of 10"
+    ],
+    "c17_k10_gain_11": [
+      "sensitivity: refits at K_1IG = 3 g/kg in place of 10"
+    ],
+    "c17_k10_rms_11": [
+      "sensitivity: refits at K_1IG = 3 g/kg in place of 10"
+    ],
+    "c17_refit_rms_min": [
+      "sensitivity: refits at K_1IG = 10 g/kg in place of up to 3"
+    ],
+    "c17_refit_rms_max": [
+      "sensitivity: refits at K_1IG = 10 g/kg in place of up to 3"
+    ],
+    "c11_washed_refit_min": [
+      "sensitivity: washed test with the K_1IG = 10, 7 free refit"
+    ],
+    "c11_washed_refit_max": [
+      "sensitivity: washed test with the K_1IG = 10, 7 free refit"
+    ],
+    "c18_glucose30_s54_rms": [
+      "sensitivity: the page's rule for S(0) in place of 54 and 55 g/kg"
+    ],
+    "c18_T50_s55_rms": [
+      "sensitivity: the page's rule for S(0) in place of 54 and 55 g/kg"
+    ],
+    "c18_glucose50_s54_rms": [
+      "sensitivity: the page's rule for S(0) in place of 54 and 55 g/kg"
+    ],
+    "c9_refit_gap": [
+      "refit with K_1IG at 100 instead of 1 g/kg"
+    ],
+    "c10_max_share": [
+      "all cellulase bound"
+    ],
+    "c18_fig8_end": [
+      "all cellulase bound"
+    ],
+    "c11_ratio_2": [
+      "sugar of the first sample carried into the washed runs"
+    ],
+    "c11_ratio_5": [
+      "sugar of the first sample carried into the washed runs"
+    ],
+    "c11_ratio_60": [
+      "washed solids 5 instead of 60 g/kg, 1 h"
+    ],
+    "c11_fig2_closest": [
+      "Fig. 2 assay at 60 g/kg solids only"
+    ],
+    "c12_order_self": [
+      "backward Euler in time"
+    ],
+    "c12_order_exact_min": [
+      "backward Euler in time"
+    ],
+    "c12_order_exact_max": [
+      "backward Euler in time"
+    ],
+    "c12_limit_gap": [
+      "factor 1.111 on r3 in the march only"
+    ],
+    "c13_closed_gap": [
+      "K_1ad 0.41 in the closed form only"
+    ],
+    "c14_mass_drift": [
+      "factor 1.000 on r3"
+    ],
+    "c15_gain_min": [
+      "k/100 among the three sets"
+    ],
+    "c15_gain50_min": [
+      "k/100 among the three sets"
+    ],
+    "c20_wash_hours": [
+      "k/100 among the three sets"
+    ],
+    "c16_batch_x10": [
+      "R_S squared, 60 g/kg at the first sample"
+    ],
+    "c16_batch_printed": [
+      "R_S squared, 60 g/kg at the first sample"
+    ],
+    "c16_batch_div10": [
+      "R_S squared, 60 g/kg at the first sample"
+    ],
+    "c16_held1_x10": [
+      "R_S squared, 60 g/kg at the first sample"
+    ],
+    "c16_held1_printed": [
+      "R_S squared, 60 g/kg at the first sample"
+    ],
+    "c16_held1_div10": [
+      "R_S squared, 60 g/kg at the first sample"
+    ],
+    "c16_held0_x10": [
+      "R_S squared, 60 g/kg at the first sample"
+    ],
+    "c16_held0_printed": [
+      "R_S squared, 60 g/kg at the first sample"
+    ],
+    "c16_held0_div10": [
+      "R_S squared, 60 g/kg at the first sample"
+    ],
+    "c15_gain_max": [
+      "R_S squared, 60 g/kg at the first sample"
+    ],
+    "c15_gain50_max": [
+      "R_S squared, 60 g/kg at the first sample"
+    ],
+    "c16_held0_ratio": [
+      "R_S squared, 60 g/kg at the first sample"
+    ],
+    "c17_rs2_hours": [
+      "R_S as printed in place of its square"
+    ],
+    "c17_rs2_gain": [
+      "R_S as printed in place of its square"
+    ],
+    "c17_rs2_rms": [
+      "R_S as printed in place of its square"
+    ],
+    "c17_refit_hours_min": [
+      "refits with glucose held at 0.3 g/kg"
+    ],
+    "c17_refit_hours_max": [
+      "refits with glucose held at 0.3 g/kg"
+    ],
+    "c17_refit_gain_min": [
+      "refits with glucose held at 0.3 g/kg"
+    ],
+    "c17_refit_gain_max": [
+      "refits with glucose held at 0.3 g/kg"
+    ],
+    "c19_variants_hold": [
+      "k/100 in place of k/10 in the variants"
+    ]
+  },
+  "rows": {
+    "defined": 28,
+    "recorded": 28
+  }
+}

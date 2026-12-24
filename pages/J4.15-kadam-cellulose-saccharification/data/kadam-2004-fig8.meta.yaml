@@ -1,0 +1,29 @@
+dataset_id: kadam-2004-fig8
+title: "Shares of the inhibition of r1 and normalised r1, Fig. 8 of Kadam et al. (2004)"
+status: complete
+tier: 4
+source:
+  authors: ["Kadam, K. L.", "Rydholm, E. C.", "McMillan, J. D."]
+  year: 2004
+  title: "Development and Validation of a Kinetic Model for Enzymatic Saccharification of Lignocellulosic Biomass"
+  container: "Biotechnology Progress 20(3), 698-705"
+  doi: 10.1021/bp034316x
+  access: >
+    Fig. 8, p. 703 (30 g/kg added xylose): calculated by the authors.
+  licence: "numeric values read from the figures; no figure reproduced"
+acquisition:
+  method: digitised
+  resolution: "native one-bit figure images, 600 ppi, 2000 px wide"
+  operator: "Claude Opus 5.6 (assisted), scripts digitise_trace.py, digitise_segments.py and digitise_markers.py (not in the repository), scripted reads on the pixel image; no model value was used to place or choose a read"
+  date: 2026-12-24
+  estimated_error: "0.4 percentage point, 0.004 in the normalised rate"
+conditions: >
+  10 % w/w dilute-acid pretreated corn stover solids (about 60 % cellulose), 45 mg protein/g cellulose, 45 C unless the run
+  name gives a temperature; run names give the added sugar in g/kg (glucose30, glucose50, xylose40, cellobiose30).
+notes: "Marker centroids. Each row of shares sums to 100 within 0.1. At 24 h the markers overlap and were split by eye."
+columns:
+  - {name: time_h, unit: h, description: "time elapsed"}
+  - {name: glucose_share_pct, unit: "%", description: "share of G/K_1IG in the sum of the three sugar terms"}
+  - {name: cellobiose_share_pct, unit: "%", description: "share of G2/K_1IG2"}
+  - {name: xylose_share_pct, unit: "%", description: "share of X/K_1IX"}
+  - {name: r1_normalised, unit: "-", description: "rate of cellulose to cellobiose over its value at time zero"}
