@@ -17,7 +17,7 @@
 # %% [markdown]
 # ---
 # title: "Ranzi, Debiagi and Frassoldati (2017): a biomass pyrolysis scheme with its missing products filled in"
-# description: "Five of the 29 rows in the printed reaction table of a 2017 scheme for heated wood and straw do not balance. Completed with terms from other versions of the scheme and two choices of this page, it returns the article's calculated residues of cellulose, hemicellulose and lignin, but not its levoglucosan yield. For new work take a version that is printed complete."
+# description: "Five of the 29 rows in the printed reaction table of a 2017 scheme for heated wood and straw do not balance. Completed with terms from other versions of the scheme and two choices of this page, it returns the article's calculated residues of cellulose, hemicellulose and lignin, but fewer than half of the product yields in its Table 2; levoglucosan is among those that differ. For new work take a version that is printed complete."
 # categories: [sec:B, struct:S1, tier:T1, data:tier2]
 # date: 2026-12-24
 # ---
@@ -85,9 +85,9 @@ assert all(r.status_2017.startswith(STATUS) for r in ADDED.itertuples() if r.coe
 say("**Do not type Table 1 of Ranzi, Debiagi and Frassoldati (2017), a reaction scheme for wood and straw heated without air, into a reactor model as printed: "
     "five of its 29 rows end in a bare plus sign and do not balance.** For pine heated at 80 K/min to 700 °C the printed rows lose 4.6 of 100 kg without a warning, "
     "while the calculated yields in the article's Table 2 add up to more than 99 kg: the loss is in the printed rows, not in the authors' yields. "
-    "This page completes the rows with terms that the same group printed in other versions of the scheme and two small choices of its own; the residues "
-    "that the article calculates for cellulose, hemicellulose and lignin return to within 0.006 of the initial mass, where its curves are flat. "
-    "The levoglucosan (the main sugar in the vapour) of Table 2 does not return with the constants of Table 1, so do not test a program on it; "
+    "This page completes the rows with terms that the same group printed in other versions of the scheme and two small choices of its own; the completed scheme gives "
+    "the residues that the article calculates for cellulose, hemicellulose and lignin to within 0.006 of the initial mass, where its curves are flat or fall slowly. "
+    "It gives only 23 of the 52 product yields of Table 2 to the printed digit, and levoglucosan (the main sugar in the vapour) is not among them, so do not test a program on that table; "
     "no yield is compared with a measurement here. For new work take a version printed complete, such as the 2018 scheme reprinted in Table 9 of the report "
     "ORNL/TM-2021/2335, check that carbon, hydrogen and oxygen balance in every reaction, compare a reprint with its original, and name the version with every yield.")
 
@@ -303,7 +303,7 @@ print(f"{'ending of reaction 2':36s} {'residue pine':>12s} {'straw':>8s} {'cells
 for k, v in D["table"].items():
     print(f"{k:36s} {v['pine']:12.3f} {v['straw']:8.3f} {v['cells']:14d}/52 {v['H2']:8.3f} {v['CH4']:9.3f} {v['fig7'][0]:19.4f}")
 say(f"All six endings close the balance. As long as the hydrogen stays trapped (the first three), the residue changes by less than 0.01 kg (here {D['end_trapped_max']:.4f} kg). Table 2 prints 0.0 for free H2 and 0.5 for methane of pine, "
-    "which the last three endings miss in at least one column. The weight curves of Fig. 7 cannot choose: they see only the mass that is left, and with the constants of Table 1 they lie nearest to the last ending. "
+    "which the last three endings miss in at least one column. Fig. 7 alone does not settle it: it sees only the mass that is left, and with the constants of Table 1 its lines lie nearest to the last ending. "
     f"The residue that the printed table misses for pine lies between {D['end_gap_lo']:.2f} and {D['end_gap_hi']:.2f} kg over the six.")
 
 # %% [markdown]
@@ -372,7 +372,7 @@ names = {"fig7": "Fig. 7, cellulose, 6 plateaus", "fig8": "Fig. 8, hemicellulose
 print(f"{'largest gap, fraction of the initial mass':42s} {'completed':>10s} {'as printed':>11s}")
 for k, n in names.items():
     print(f"{n:42s} {D[k + '_max']:10.4f} {D[k + '_printed_max']:11.4f}")
-say(f"On the flat parts of Figs. 7, 8 and 10 the completed scheme stays within 0.006 (largest gap {D['lines_max']:.4f}); the reading error is 0.002 to 0.003. Those parts are 430 to 498 °C in Fig. 7, 560 to 640 °C in Fig. 8 and the flat dashes between 434 and 946 °C in Fig. 10. "
+say(f"On the flat or slowly falling parts of Figs. 7, 8 and 10 the completed scheme stays within 0.006 (largest gap {D['lines_max']:.4f}); the reading error is 0.002 to 0.003. Those parts are 430 to 498 °C in Fig. 7, 560 to 640 °C in Fig. 8 and the parts of Fig. 10 that are flat or fall slowly, between 434 and 946 °C. "
     f"The falling parts of Figs. 7 and 8 were read at {len(DRAWN['steep'])} points, and the 1000 K/min line of Fig. 7 only there, because it is flat only over its last 10 °C; there the completed scheme is within {np.ceil(D['steep_max'] * 10) / 10:.1f} °C, less than the reading error. With the table as printed the largest gap there is {D['steep_printed_max']:.0f} °C, in the last fall of the hemicellulose lines above 700 °C. "
     f"For the two biomasses of Fig. 12 (540 to 740 °C) the largest gaps are {D['fig12_pine_max']:.4f} and {D['fig12_straw_max']:.4f}.")
 say("The thresholds of 0.006 and 0.01 were CHOSEN with the planning values at hand. Figs. 7 and 10 were not used to choose any added term. Fig. 8 was scored for two readings of reaction 9 before the 2014 and 2015 prints were at hand; "
@@ -612,19 +612,19 @@ for label, s in (("2017, as printed", SCHEMES["2017"]), ("2017, completed", TABL
 
 # %%
 say("- **A closed balance is only the first check.** It finds a missing or a single wrong coefficient, but not a wrong rate constant, not two products with the same formula that are exchanged (acetic acid and hydroxyacetaldehyde), and it says nothing about the yields. This page scores no scheme on a measured product yield. The yields are primary ones: the gas-phase reactions of the companion article are not included.\n"
-    f"- **If you need the 2017 scheme**, for example to compare with work that used it, take the completed table (`TABLES.scheme(M.Reading())`) and say that five rows were completed as on this page. Test your program on the residues of Figs. 7, 8 and 10, not on the levoglucosan of Table 2, for which Table 1 gives {D['lvg_pine']:.1f} kg for the pine here.\n"
+    f"- **If you need the 2017 scheme**, for example to compare with work that used it, take the completed table (`TABLES.scheme(M.Reading())`) and say that five rows were completed as on this page. Test your program on the residues of Figs. 7, 8 and 10, not on Table 2: only {D['cells_completed']} of its 52 product yields return, and for the levoglucosan of the pine Table 1 gives {D['lvg_pine']:.1f} kg here, not 22.0.\n"
     f"- **For new work** take a scheme that is printed complete, and name its version. The 2018 scheme is one; it is read here from a reprint, so compare it with the original article (Debiagi et al. 2018) before you publish with it. At the conditions of Table 2 it gives {D['lvg18_pine']:.1f} kg of levoglucosan for the pine, where the completed 2017 table gives {D['lvg_pine']:.1f}.\n"
     "- **Do not test a typed 2018 scheme on the batch run of the ORNL report** (pp. 30 to 32: 27 wt % total solids at 773.15 K after 20 s). "
     f"With the feed `Residues` of its Table 15, its Table 9 as printed gives {D['ornl_solids']:.1f} wt % here; with a hundred times the printed prefactor of reaction 17 it gives {D['ornl_solids_100']:.1f} wt %. This is a comparison; the cause is not established. "
     "Table 9 prints 8.3 × 10⁻² $T$, as the 2015 and 2017 schemes do for this reaction (16 in 2017): keep that value, and look at it first when you compare Table 9 with the 2018 article. "
-    "The report goes on with faster release rates for the trapped gases, because the total solids then come closer to its measured char yield (p. 32); check them against your own char data.\n"
+    "The report goes on with faster release rates for the trapped gases, because the total solids then come closer to the char yield of about 15 wt % that it quotes from the NREL reactor (pp. 31 and 32); check them against your own char data.\n"
     "- **The authors' current scheme** is public: https://github.com/CRECKMODELING/Kinetic-Mechanisms, `Solid-Phase/Biomass/Solid_only/BIO.solid`, commit 90645ac7cccb8601ee3771465a142f29642966e0 (27 February 2025). It is not evaluated on this page.\n"
     "- **Another biomass, heating rate or scheme:** `M.Case(reading, feed, beta, TE)` with the feed as ((species, mass), ...), `beta` in K/min and `TE` in K, not °C (a wrong unit gives no error); then `lab.need([case])` and `lab.final(case)`. `Reading` replaces rate constants, coefficients or added terms. The march was compared with LSODA from 0.1 to 100 000 K/min for both schemes with another feed that also holds triglycerides. A feed name that no reaction consumes stops with an error.\n"
     "- **Related pages:** `B3.9` (competing paths in wood pyrolysis), `B3.7` (two competing rates, fitted to weight loss), `C1.5` (reporting rate constants).")
 
 # %%
 # Numbers written as text in this page, README.md, meta.yaml and models.yaml, each checked against its claim.
-SAYS = {"closed_completed": ["29"], "lost_pine": ["4.6"], "table2_total_min": ["more than 99"], "lines_max": ["below 0.006"], "fig14_rms": ["0.011"], "fig14_rms_R2": ["0.001"], "R2_change_max": ["less than 0.01"]}
+SAYS = {"closed_completed": ["29"], "cells_completed": ["23"], "lost_pine": ["4.6"], "table2_total_min": ["more than 99"], "lines_max": ["below 0.006"], "fig14_rms": ["0.011"], "fig14_rms_R2": ["0.001"], "R2_change_max": ["less than 0.01"]}
 for name, literals in SAYS.items():
     for literal in literals:
         claims.says(literal, name)

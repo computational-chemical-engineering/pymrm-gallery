@@ -4316,9 +4316,9 @@ models:
       curves of the article that prints it. Do not run Table 1 as printed: five reactions end in a bare plus sign and do not
       balance. This page completes them with terms that the group's schemes of 2014, 2015 and 2018 print, and with two choices of
       its own: trapped hydrogen added to reaction 2, and the printed trapped CO2 of reaction 9 lowered. Table 1 of 2017 prints
-      none of the added terms. The calculated residues of cellulose, hemicelluloses and six lignins then return. The levoglucosan
-      of the article's Table 2 does not return with the constants of Table 1; it does with two rate constants of the 2015 scheme,
-      which does not show how the table was made. No yield is compared with a measurement. For new work take a version that is
+      none of the added terms. The calculated residues of cellulose, hemicelluloses and six lignins then return, but
+      only 23 of the 52 product yields of the article's Table 2. Its levoglucosan does not return with the constants of Table 1; it does
+      with two rate constants of the 2015 scheme, which does not show how the table was made. No yield is compared with a measurement. For new work take a version that is
       printed complete, such as the 2018 scheme as reprinted by ORNL, and check the element balance of every reaction.
     section: B
     status: planned
