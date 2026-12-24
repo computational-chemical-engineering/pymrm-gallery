@@ -752,6 +752,7 @@ class Studies:
                "step": [step.best_core(t, top) if t else (1.0, float(gas.best().eta)) for t in taus],
                "bowl": [bowl.best_core(t, top) for t in taus],
                "same_bowl": [100 * bowl.read(t, self.core_ratio(cfg))[0] for t in taus]}
+        out["bowl_X"] = [100 * bowl.read(t, core[0])[1] for t, core in zip(taus, out["bowl"])]
         out.update(s_best_001=100 * out["step"][2][1], s_best_01=100 * out["step"][4][1],
                    s_best_X_01=100 * step.read(0.1, out["step"][4][0])[1],
                    s_bowl_0=100 * out["bowl"][0][1], s_bowl_01=100 * out["bowl"][4][1], s_keep_01=out["keep_eta"][4])
@@ -791,13 +792,14 @@ class Studies:
         best = Gas(self.nasa, cfg.quench_bar, cfg.atoms).best()
         gap = max(abs(100 * float(bare.X) - 100 * VERMEIREN["X"]), abs(100 * float(bare.eta) - 100 * VERMEIREN["eta"]))
         return {"v_T": float(q.T), "v_X": 100 * float(q.X), "v_eta": 100 * float(q.eta),
-                "v_X_bare": 100 * float(bare.X), "v_eta_bare": 100 * float(bare.eta), "v_gap_bare": gap,
+                "v_T_bare": float(bare.T), "v_X_bare": 100 * float(bare.X), "v_eta_bare": 100 * float(bare.eta), "v_gap_bare": gap,
                 "v_best_eta": 100 * float(best.eta), "v_best_eV": float(best.H) / EV}
 
     def variable(self, cfg):
         """Core at the ceiling with a diffusivity that rises as a power of the temperature."""
-        eta = 100 * self.limit_run(replace(cfg, core="best"), cfg.expo)[0]
-        return {"s_expo_001": float(eta[TAUS.index(0.01)]), "s_expo_01": float(eta[TAUS.index(0.1)]), "expo_eta": eta}
+        run = self.limit_run(replace(cfg, core="best"), cfg.expo)
+        eta = 100 * run[0]
+        return {"expo_X": 100 * run[1], "s_expo_001": float(eta[TAUS.index(0.01)]), "s_expo_01": float(eta[TAUS.index(0.1)]), "expo_eta": eta}
 
     def crossings(self, cfg):
         """Pressures (atm) at which the ceiling falls to 45 % and the super-ideal value to the target."""
