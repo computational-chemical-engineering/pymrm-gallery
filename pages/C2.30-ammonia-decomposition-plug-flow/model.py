@@ -126,7 +126,8 @@ def equation_factor(conversion, y_feed=1.0):
     """Factor between the two equations at one conversion (pure or diluted ammonia feed).
 
     It is the catalyst mass with the expansion over the mass without it at equal rate constant, and
-    also the rate constant with the expansion over the one without it, both from one run at that conversion.
+    also (rate constant with the expansion, per bar) * pressure * ``y_feed`` over the rate constant without it,
+    both from one run at that conversion.
     """
     x = _checked(conversion, 0.0, 1.0, "conversion")
     if np.any(x == 0):
@@ -394,6 +395,9 @@ def study_figures(cfg, data):
     out["iso_temkin"] = rms(fit_isotherms(hot, tabulated("temkin", cfg.beta_plain, cfg.eps)))
     out["iso_temkin_ratio"] = out["iso_temkin"] / out["iso_exp"]
     out["n_hot"] = int(hot[0].size)
+    top = int(np.argmax(hot[2]))                            # the point near 99 % that sets the spread with expansion
+    lower = (hot[0], hot[1], np.where(np.arange(hot[2].size) == top, hot[2] - 0.003, hot[2]))
+    out["spread_exp"], out["spread_exp_lower"] = arrhenius_spread(hot, cfg.eps), arrhenius_spread(lower, cfg.eps)
     out["pressure_room"] = (cfg.p_range[1] / cfg.p_range[0]) / arrhenius_spread(hot, cfg.eps_plain)
     per_t = isotherm_scores(runs, cfg)
     out["iso_each"] = per_t

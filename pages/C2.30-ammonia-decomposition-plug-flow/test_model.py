@@ -42,6 +42,14 @@ def test_bed_against_quadrature():
     assert abs((1 - f[-1, 0]) / ref - 1) < 0.01
 
 
+@pytest.mark.parametrize("pressure, y_feed", [(2.0, 1.0), (5.0, 1.0), (3.0, 0.3)])
+def test_moving_a_constant(pressure, y_feed):
+    """The Reuse recipe returns the true constant from one run at another pressure and feed."""
+    k, x = 0.8, 0.75
+    plain = -np.log(1 - x) / M.catalyst(k, x, pressure, y_feed)
+    assert plain * M.equation_factor(x, y_feed) / (pressure * y_feed) == pytest.approx(k, rel=1e-12)
+
+
 def test_stored_claim():
     """The factor between the equations at 80 % conversion."""
     assert abs(float(M.equation_factor(0.8)) / load_claims(PAGE)["mass_mixed_80"] - 1) < 1e-9

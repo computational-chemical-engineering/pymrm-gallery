@@ -5162,8 +5162,8 @@ models:
     note: >
       Read from the page images. The pressure of each run (2002) and the unit of the partial pressures (2014) are not printed.
       The 2014 paper prints the pre-exponential factor
-      as 1.5e-9 mol m-3 s-1 in four places; read as 1.5e9 kmol m-3 s-1 with pressures in Pa it gives 0.878 <!-- claim: x_pa_10 --> at 400 C and 10 bar,
-      where the model point of its Fig. 5 stands at 86.7 % (DIGITISED); the condition of the second model point off equilibrium is not
+      as 1.5e-9 mol m-3 s-1 in four places; read as 1.5e9 kmol m-3 s-1 with pressures in Pa it gives 87.8 % at 400 C, 10 bar and
+      2400 1/h, where the model point of its Fig. 5 stands at 86.7 % (DIGITISED); the condition of the second model point off equilibrium is not
       printed, and the three supplier points cannot be tested.
     related: [C2.3, C2.19, C2.26, J4.6]
 

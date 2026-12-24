@@ -17,7 +17,7 @@
 # %% [markdown]
 # ---
 # title: "Ammonia cracking in a plug-flow reactor: what the gas expansion does to a fitted rate constant"
-# description: "First-order ammonia decomposition in an isothermal plug-flow reactor whose gas expands. For a first-order rate at an assumed 1 bar, counting the expansion makes the rate constant fitted to 16 printed conversions above 80 % 1.6 times larger while the fit stays equally good, so a printed constant belongs to its own reactor equation. A second section puts the Temkin-Pyzhev law of Di Carlo, Vecchione and Del Prete (2014) in the same reactor."
+# description: "First-order ammonia decomposition in an isothermal plug-flow reactor whose gas expands. For a first-order rate at an assumed 1 bar, counting the expansion makes the rate constant fitted to 16 printed conversions above 80 % 1.6 times larger while the fit to the conversions stays equally good, so a printed constant belongs to its own reactor equation. A second section puts the Temkin-Pyzhev law of Di Carlo, Vecchione and Del Prete (2014) in the same reactor."
 # categories: [sec:C, struct:S2, tier:T1, data:tier2]
 # date: 2026-12-24
 # ---
@@ -28,12 +28,12 @@
 #
 # One mole of ammonia gives two moles of gas when it is cracked, so the products dilute the ammonia along the reactor more than
 # the common plug-flow formula $1 - X = \exp(-k\,W/F)$ assumes ($X$ conversion, $k$ rate constant, $W/F$ catalyst mass per ammonia
-# fed). **For a rate proportional to the ammonia pressure, and at an assumed pressure of 1 bar, counting this expansion makes the
-# rate constant fitted to the conversions above 80 % of Chellappa, Fischer and Thomson (2002) 1.6 times larger, while the fit
+# fed). **For a rate proportional to the ammonia pressure, at an assumed 1 bar, counting this expansion makes the rate constant
+# fitted to the conversions above 80 % of Chellappa, Fischer and Thomson (2002) 1.6 times larger, while the fit to the conversions
 # stays equally good.** So a good fit at high conversion does not show which reactor equation a constant belongs to: find that out
-# before you size a reactor with it. Put the larger constant in the common formula, and a reactor meant for 99.5 % conversion gets
-# 1.8 times too little catalyst and would reach about 96 %. Keep to the pressure of the measurements as well, or correct for it:
-# the rate rises with the pressure, the common formula contains none, and the paper prints only the range, 0.96 to 2.0 bar.
+# before you size a reactor with it. At 1 bar, the larger constant in the common formula gives a reactor meant for 99.5 %
+# conversion 1.8 times too little catalyst, and it would reach about 96 %. Keep to the pressure of the measurements as well, or
+# correct for it: the rate rises with the pressure, the common formula contains none, and the paper prints only the range, 0.96 to 2.0 bar.
 
 # %%
 # Bootstrap: the pymrm this page was checked with, and the gallery files it was
@@ -241,7 +241,8 @@ say(f"Eq. 14 with the constants of Eqs. 15 and 16 returns {B['entries_matched']}
     f"entry is missed by {B['expansion_min_miss']:.3f}. So the table was calculated with the plain equation, as the text of the paper says. The paper does not discuss the change in the number of moles in Eq. 14. "
     "Its rates for Eq. 13 were set against partial pressures (p. 234), whose printed ranges do not fit without the expansion if both describe the same points (R3).")
 say(f"Against the measured conversions, the printed column for Eq. 16 is more than 5 % off in {int(np.sum(_dev > 0.05))} of 16 runs, where the text (p. 239) says \"all but one data point within 5%\". "
-    f"If 5 % is read as 0.05 in the conversion, {int(np.sum(np.abs(T3.X_c - T3.X) > 0.05))} of 16 are more than 0.05 off, {B['off_abs']} of them by more than {0.05 + C0.band:.3f}.")
+    f"If 5 % is read as 0.05 in the conversion, {int(np.sum(np.abs(T3.X_c - T3.X).round(3) > 0.05))} of 16 are more than 0.05 off and {int(np.sum(np.abs(T3.X_c - T3.X).round(3) == 0.05))} is off by exactly 0.050.")
+assert int(np.sum(np.abs(T3.X_c - T3.X).round(3) > 0.05)) == B["off_abs"]
 
 say("**Eq. 13 in both equations.** Eq. 13 is a rate per bar of ammonia, set against partial pressures that follow from the measured gas composition (p. 234); if they were calculated from the mole fractions, it goes with the expansion, and Eq. 14 leaves the expansion out. "
     f"At 650 °C, 1 bar and 99.5 % conversion Eq. 13 asks for {B['eq13_mass_exp']:.2f} g h/mol with the expansion and {B['eq13_mass_plain']:.2f} g h/mol in Eq. 14.")
@@ -286,7 +287,8 @@ plt.show()
 
 # %% [markdown]
 # *Left: the 16 runs of Table 3 with both fitted equations. Right: the same two curves, not refitted, and the DIGITISED points of Figs. 3 and 4 at 560 to 660 °C. Each W/F is multiplied by
-# $k(T)/k(620\,°C)$ of the fit with expansion, so that all temperatures share one axis; the plain fit has nearly the same activation energy.*
+# $k(T)/k(620\,°C)$ of the fit with expansion, so that all temperatures share one axis; the plain fit has nearly the same activation energy. This does not prove the expansion:
+# the pressure of each run is not known, and another rate law in the plain equation fits these points as well (R4).*
 
 # %%
 low = hot & (fig_runs[2] < 0.8)
@@ -304,7 +306,8 @@ for x in conv:
 say("**Catalyst mass W/F in g h/mol at 620 °C and the pressure of the runs (not printed, taken as 1 bar)**\n\n" + "\n".join(rows))
 say(f"The first two columns pair each constant with its own equation: from 80 to 99.5 % conversion and 540 to 690 °C they differ by a factor between {B['mass_own_min']:.2f} and {B['mass_own_max']:.2f}. "
     f"The next two mix them: the mass is wrong by a factor {B['mass_mixed_80']:.2f} at 80 % and {B['mass_mixed_995']:.2f} at 99.5 %, too large with the plain constant in the expansion equation and too small the "
-    "other way round, compared with the same constant in its own equation. For constants fitted at one common pressure this factor follows from the two equations alone, at any pressure, and does not depend on the data.")
+    "other way round, compared with the same constant in its own equation. At 1 bar this factor follows from the two equations alone and does not depend on the data. With runs and reactor at another pressure P (in bar) it is divided by P, "
+    f"because one constant is per bar and the other contains the pressure: at 99.5 % it is {B['mass_mixed_995'] / C0.p_example:.2f} at {C0.p_example:g} bar, and above about {B['mass_mixed_995']:.1f} bar the error changes direction.")
 _tp = tp_law.needed(0.995) / tp16["k620"]
 say(f"The last column is a third law fitted to the same 16 runs (irreversible Temkin-Pyzhev, β = 0.27, with expansion, rms {tp16['rms']:.3f}). At 99.5 % the two first-order fits ask for {-np.log(0.005) / plain['k620'] / _tp:.1f} and {M.group(0.995) / full['k620'] / _tp:.1f} times its catalyst: "
     "near complete conversion the choice of the rate law matters too. The paper itself warns that conversions above 0.99 need the reverse reaction (p. 239), which none of these columns contains.")
@@ -353,6 +356,7 @@ say(f"**The condition matters.** The plain equation with a rate of order {C0.ord
     "So the figures decide between the two reactor equations only after the rate law is fixed. The comparison needs a first-order rate and one pressure common to all points. "
     f"With a pressure of its own for each run, inside the printed range, the plain equation with one Arrhenius constant meets all {B['n_hot']} points from 560 to 660 °C: the constants of its runs can be put on one Arrhenius line within a factor "
     f"{(C0.p_range[1] / C0.p_range[0]) / B['pressure_room']:.2f}, and the printed range allows {C0.p_range[1] / C0.p_range[0]:.2f}. So from 560 °C up a falling pressure could imitate all of the difference, and without the pressures these figures do not decide. "
+    f"The equation with expansion needs a factor {B['spread_exp']:.2f} in the same test, because of one point near 99 %, and {B['spread_exp_lower']:.2f} if that point is read 0.003 lower: this test favours neither. "
     f"With one constant of its own for each temperature the expansion fits better at {B['iso_exp_better']} of the {len(B['iso_each'])} temperatures; at 660 °C the plain equation does ({B['iso_each'][660.0][0]:.3f} against {B['iso_each'][660.0][1]:.3f}).")
 
 # %%
@@ -547,10 +551,12 @@ print(f"run time (here {time.time() - T_START:.1f} s)")
 # ## Reuse
 #
 # - **Before you use a printed first-order constant, find the reactor equation it was fitted with,** and size with that same equation at the pressure of those runs. If the paper gives $1 - X = \exp(-k\,W/F)$ for a pure ammonia feed, $k$ contains that pressure: for another pressure multiply the catalyst mass of a first-order rate by (pressure of the runs)/(your pressure), with either equation. The 2002 paper prints only the range 0.96 to 2.0 bar, so for its constants this correction is uncertain by about a factor of two.
-# - **To move a constant to the equation with expansion,** refit the runs. `equation_factor(X)` gives the factor for a constant from one run at conversion $X$; a fit over many runs gives one value in between.
+# - **To move a constant to the equation with expansion,** refit the runs. For one run at conversion $X$, pressure $P$ in bar and ammonia fraction `y_feed`, the constant per bar is the plain constant times
+#   `equation_factor(X, y_feed) / (P * y_feed)`. Without the division a run at 2 bar gives twice the constant and half the catalyst. A fit over many runs gives one value in between.
 # - **Size with expansion:** `conversion(k, w_f, pressure, y_feed)` and `catalyst(k, conversion, pressure, y_feed)`, with $k$ per bar of ammonia. `y_feed` is the ammonia fraction of a feed diluted with inert gas; the
 #   functions raise for a conversion of 1 and for negative inputs. They have no reverse reaction: keep the result below the equilibrium conversion, `TemkinPyzhev(t_c, pressure).x_eq` for pure ammonia.
 # - **When you measure a cracker,** write down the pressure of every run and include low conversions. High conversions alone gave two constants a factor 1.6 apart here, at an assumed 1 bar.
+#   Repeat some runs at a second pressure: at one pressure another reaction order can hide the expansion.
 # - **Another rate law or an added term:** give `Bed` a `rate(p_nh3, p_n2, p_h2)` and a starting profile, and check the order again; a rate that is infinite at the inlet needs the refined faces.
 #
 # **Related pages:** `C2.3` (ammonia synthesis: a Temkin-type rate law and its equilibrium constant), `C2.19` (another published rate law put back into a plug-flow reactor), `C2.26` (a network in batch, plug flow and stirred
