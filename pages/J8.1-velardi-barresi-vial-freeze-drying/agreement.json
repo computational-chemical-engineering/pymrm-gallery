@@ -1,0 +1,514 @@
+{
+  "page": "J8.1",
+  "format": 2,
+  "env": {
+    "pymrm": "3.4.1",
+    "numpy": "2.5.4",
+    "scipy": "1.18.1",
+    "openblas_coretype": "default",
+    "threads": "1"
+  },
+  "metrics": {
+    "c1_latent_gap": {
+      "kind": "bound",
+      "value": 0.0004646071109615235,
+      "max": 0.001,
+      "basis": "chosen",
+      "note": "CHOSEN after planning runs, values known"
+    },
+    "c2_cut_IIb_975": {
+      "kind": "bound",
+      "value": 0.15889189679685622,
+      "min": 0.15384615384615363,
+      "max": 0.17040358744394624,
+      "basis": "chosen",
+      "note": "interval that the rounding of Table 3 allows"
+    },
+    "c2_cut_IIb_15": {
+      "kind": "bound",
+      "value": 0.16141850917864364,
+      "min": 0.15384615384615363,
+      "max": 0.17040358744394624,
+      "basis": "chosen",
+      "note": "interval that the rounding of Table 3 allows"
+    },
+    "c2_cut_tr": {
+      "kind": "bound",
+      "value": 0.15529181044854412,
+      "min": 0.15384615384615363,
+      "max": 0.17040358744394624,
+      "basis": "chosen",
+      "note": "interval that the rounding of Table 3 allows"
+    },
+    "c2_cut_II_975": {
+      "kind": "value",
+      "value": 0.15119005739148428,
+      "rtol": 0.02
+    },
+    "c2_cut_II_15": {
+      "kind": "value",
+      "value": 0.15371841970397782,
+      "rtol": 0.02
+    },
+    "c2_cut_printed_radiation": {
+      "kind": "value",
+      "value": 0.07792207792207795,
+      "rtol": 0.02
+    },
+    "c3_Kv_eq57": {
+      "kind": "value",
+      "value": 20.084113406460062,
+      "rtol": 0.01,
+      "unit": "W/m2/K"
+    },
+    "c3_glass_share": {
+      "kind": "value",
+      "value": 0.11793721810425717,
+      "rtol": 0.05
+    },
+    "c3_Kv_eq57_time_mean": {
+      "kind": "value",
+      "value": 19.898840289148072,
+      "rtol": 0.005,
+      "unit": "W/m2/K"
+    },
+    "c4_estimate_gap_lg4": {
+      "kind": "value",
+      "value": 0.22368728628074075,
+      "rtol": 0.05
+    },
+    "c5_both_min": {
+      "kind": "bound",
+      "value": 0.07548616062895919,
+      "min": 0.05,
+      "basis": "chosen",
+      "note": "CHOSEN after planning runs, values known"
+    },
+    "c5_both_max": {
+      "kind": "value",
+      "value": 0.09374350445010449,
+      "rtol": 0.05
+    },
+    "c6_Kwl_min": {
+      "kind": "value",
+      "value": 22.166169251249805,
+      "rtol": 0.005,
+      "unit": "W/m2/K"
+    },
+    "c6_Kwl_max": {
+      "kind": "value",
+      "value": 22.5153676453243,
+      "rtol": 0.005,
+      "unit": "W/m2/K"
+    },
+    "c6_time_wl_min": {
+      "kind": "value",
+      "value": 0.009951966383271449,
+      "rtol": 0.05
+    },
+    "c6_time_wl_max": {
+      "kind": "value",
+      "value": 0.02034605989017746,
+      "rtol": 0.05
+    },
+    "c8_area_upper": {
+      "kind": "bound",
+      "value": 0.9954779676578539,
+      "max": 1.0,
+      "basis": "chosen",
+      "note": "the paper's vial"
+    },
+    "c11_fig6_ratio_max": {
+      "kind": "bound",
+      "value": 0.9414658632786981,
+      "max": 0.97,
+      "basis": "chosen",
+      "note": "CHOSEN after planning runs, values known"
+    },
+    "c12_fig7_gap_min": {
+      "kind": "value",
+      "value": 0.8987039491760243,
+      "rtol": 0.05,
+      "unit": "K"
+    },
+    "c12_fig7_gap_max": {
+      "kind": "value",
+      "value": 1.1064167960324482,
+      "rtol": 0.05,
+      "unit": "K"
+    },
+    "c13_shelf": {
+      "kind": "value",
+      "value": 264.9332888984641,
+      "rtol": 0.003,
+      "unit": "K"
+    },
+    "c13_pressure": {
+      "kind": "value",
+      "value": 12.483807598437668,
+      "rtol": 0.05,
+      "unit": "Pa"
+    },
+    "c13_case2_time": {
+      "kind": "value",
+      "value": 9.308929610226555,
+      "rtol": 0.02,
+      "unit": "h"
+    },
+    "c13_case2_Tmax": {
+      "kind": "bound",
+      "value": 0.020799571649661175,
+      "max": 0.1,
+      "basis": "chosen",
+      "unit": "K",
+      "note": "CHOSEN after planning runs, values known"
+    },
+    "c13_I_time": {
+      "kind": "value",
+      "value": 9.263538014320678,
+      "rtol": 0.02,
+      "unit": "h"
+    },
+    "c13_equal_min": {
+      "kind": "value",
+      "value": 0.07512300011836048,
+      "rtol": 0.05
+    },
+    "c13_equal_max": {
+      "kind": "value",
+      "value": 0.08687640903766591,
+      "rtol": 0.05
+    },
+    "c9_short_min": {
+      "kind": "value",
+      "value": 0.046993072767771094,
+      "rtol": 0.05
+    },
+    "c9_short_max": {
+      "kind": "value",
+      "value": 0.11474242090694997,
+      "rtol": 0.05
+    },
+    "c3_heat_balance": {
+      "kind": "bound",
+      "value": 6.661338147750939e-16,
+      "max": 1e-10,
+      "basis": "identity",
+      "structural": true,
+      "note": "all shelf heat reaches the front in the steady model"
+    },
+    "c4_product": {
+      "kind": "value",
+      "value": 20.325501612407564,
+      "rtol": 0.01,
+      "unit": "W/m2/K"
+    },
+    "c5_time_2025_min": {
+      "kind": "bound",
+      "value": 0.07318644900075322,
+      "min": 0.05,
+      "basis": "chosen",
+      "note": "CHOSEN after planning runs, values known"
+    },
+    "c5_time_2025_max": {
+      "kind": "value",
+      "value": 0.08506369902943378,
+      "rtol": 0.05
+    },
+    "c6_time_heat": {
+      "kind": "bound",
+      "value": 0.006634190143125052,
+      "max": 0.01,
+      "basis": "chosen",
+      "note": "CHOSEN after planning runs, values known"
+    },
+    "c6_Kv_heat": {
+      "kind": "value",
+      "value": 22.76948287433121,
+      "rtol": 0.01,
+      "unit": "W/m2/K"
+    },
+    "c7_Tmax_heat_min": {
+      "kind": "bound",
+      "value": 0.3209806624341809,
+      "min": 0.2,
+      "basis": "chosen",
+      "unit": "K",
+      "note": "CHOSEN after planning runs, values known"
+    },
+    "c7_Tmax_heat_max": {
+      "kind": "bound",
+      "value": 0.6961548863759219,
+      "max": 0.8,
+      "basis": "chosen",
+      "unit": "K",
+      "note": "CHOSEN after planning runs, values known"
+    },
+    "c8_area_one": {
+      "kind": "bound",
+      "value": 0.01659592129926002,
+      "max": 0.02,
+      "basis": "chosen",
+      "note": "CHOSEN after planning runs, values known"
+    },
+    "c8_corners_outside": {
+      "kind": "exact",
+      "value": 10,
+      "margin": 0.11004238897740405,
+      "min_margin": 0.01
+    },
+    "c8_corner_min": {
+      "kind": "value",
+      "value": 0.883844876141904,
+      "rtol": 0.01
+    },
+    "c8_corner_max": {
+      "kind": "value",
+      "value": 1.0673515178007826,
+      "rtol": 0.01
+    },
+    "c9_repairs": {
+      "kind": "exact",
+      "value": 4,
+      "margin": 0.23789102726296113,
+      "min_margin": 0.02
+    },
+    "c10_heat_capacity": {
+      "kind": "bound",
+      "value": 0.009754981217708902,
+      "min": 0.005,
+      "max": 0.015,
+      "basis": "chosen",
+      "note": "CHOSEN after planning runs, values known"
+    },
+    "c10_order_time": {
+      "kind": "bound",
+      "value": 2.061758826873793,
+      "min": 1.8,
+      "max": 2.4,
+      "basis": "theory",
+      "note": "the order farthest from the middle of the window"
+    },
+    "c10_order_noise": {
+      "kind": "bound",
+      "value": 1.0545458586651262e-06,
+      "max": 0.001,
+      "basis": "tolerance",
+      "note": "effect of the Newton tolerance over the finest difference"
+    },
+    "c10_limit_gap": {
+      "kind": "bound",
+      "value": 1.9801863615498405e-07,
+      "max": 0.0001,
+      "basis": "chosen",
+      "unit": "h",
+      "note": "CHOSEN after planning runs, values known"
+    },
+    "c10_steady_gap": {
+      "kind": "bound",
+      "value": 5.159592975090277e-09,
+      "max": 1e-05,
+      "basis": "tolerance",
+      "note": "two grids, extrapolated"
+    }
+  },
+  "quoted": {
+    "c3_glass_share": [
+      "12 %"
+    ],
+    "c5_time_2025_min": [
+      "7 %"
+    ],
+    "c5_time_2025_max": [
+      "9 %"
+    ],
+    "c6_Kv_heat": [
+      "22.8"
+    ],
+    "c9_short_min": [
+      "5 %"
+    ],
+    "c9_short_max": [
+      "12 %"
+    ],
+    "c12_fig7_gap_max": [
+      "1"
+    ],
+    "c13_shelf": [
+      "264.9"
+    ],
+    "c13_pressure": [
+      "12.5"
+    ],
+    "c13_case2_time": [
+      "9.3"
+    ],
+    "c13_equal_min": [
+      "7.5 %"
+    ],
+    "c13_equal_max": [
+      "8.7 %"
+    ],
+    "c6_time_heat": [
+      "at most 1 %"
+    ]
+  },
+  "breaks": {
+    "c1_latent_gap": [
+      "vapour pressure with the last bracket as printed"
+    ],
+    "c2_cut_printed_radiation": [
+      "cases 1 and 2 of Table 3 taken for cases 3 and 4"
+    ],
+    "c2_cut_II_975": [
+      "shelf coefficient of the ring x 0.9",
+      "no shelf heat into the ring"
+    ],
+    "c2_cut_IIb_975": [
+      "shelf coefficient of the ring x 0.9",
+      "no shelf heat into the ring"
+    ],
+    "c2_cut_II_15": [
+      "shelf coefficient of the ring x 0.9",
+      "no shelf heat into the ring"
+    ],
+    "c2_cut_IIb_15": [
+      "shelf coefficient of the ring x 0.9",
+      "no shelf heat into the ring"
+    ],
+    "c2_cut_tr": [
+      "shelf coefficient of the ring x 0.9",
+      "no shelf heat into the ring"
+    ],
+    "c3_Kv_eq57": [
+      "no shelf heat into the ring",
+      "glass conductivity x 4"
+    ],
+    "c3_glass_share": [
+      "no shelf heat into the ring",
+      "glass conductivity x 4"
+    ],
+    "c6_Kv_heat": [
+      "no shelf heat into the ring"
+    ],
+    "c4_product": [
+      "glass conductivity 0.25 W/m/K"
+    ],
+    "c5_time_2025_min": [
+      "total-heat coefficient in place of 20.25"
+    ],
+    "c5_time_2025_max": [
+      "total-heat coefficient in place of 20.25"
+    ],
+    "c6_time_heat": [
+      "area rule in place of the total-heat coefficient",
+      "20.25 in place of the total-heat coefficient",
+      "coefficient 24 W/m2/K in place of the total-heat coefficient"
+    ],
+    "c7_Tmax_heat_min": [
+      "20.25 in place of the total-heat coefficient"
+    ],
+    "c7_Tmax_heat_max": [
+      "coefficient 24 W/m2/K in place of the total-heat coefficient"
+    ],
+    "c8_area_one": [
+      "radius ratio not squared in the area rule"
+    ],
+    "c8_corners_outside": [
+      "radius ratio not squared in the area rule"
+    ],
+    "c8_corner_min": [
+      "radius ratio not squared in the area rule"
+    ],
+    "c8_corner_max": [
+      "radius ratio not squared in the area rule"
+    ],
+    "c9_short_min": [
+      "shelf coefficient 10 % lower"
+    ],
+    "c9_short_max": [
+      "shelf coefficient 10 % lower"
+    ],
+    "c6_Kwl_min": [
+      "front temperature in place of the bottom temperature, weight loss"
+    ],
+    "c6_Kwl_max": [
+      "front temperature in place of the bottom temperature, weight loss"
+    ],
+    "c6_time_wl_min": [
+      "front temperature in place of the bottom temperature, weight loss"
+    ],
+    "c6_time_wl_max": [
+      "front temperature in place of the bottom temperature, weight loss"
+    ],
+    "c3_Kv_eq57_time_mean": [
+      "glass conductivity x 4, Eq. 57 on the transient run"
+    ],
+    "c4_estimate_gap_lg4": [
+      "radius ratio not squared in the estimate of 20.25"
+    ],
+    "c5_both_min": [
+      "total-heat coefficient in place of Eq. 57, single changes"
+    ],
+    "c5_both_max": [
+      "total-heat coefficient in place of Eq. 57, single changes"
+    ],
+    "c8_area_upper": [
+      "sensitivity: glass x 4, fill 20 mm, Kv 60, radius 5 mm, wall 2 mm"
+    ],
+    "c11_fig6_ratio_max": [
+      "sensitivity: shelf coefficient 15 % lower in the Fig. 6 runs"
+    ],
+    "c12_fig7_gap_min": [
+      "total-heat coefficient in place of 20.25 in the Fig. 7 gap"
+    ],
+    "c12_fig7_gap_max": [
+      "total-heat coefficient in place of 20.25 in the Fig. 7 gap"
+    ],
+    "c13_shelf": [
+      "maximum temperature of case 1 taken 1 K higher"
+    ],
+    "c13_pressure": [
+      "maximum temperature of case 1 taken 1 K higher"
+    ],
+    "c13_case2_time": [
+      "printed shelf temperature in the wall model at the fitted pressure"
+    ],
+    "c13_case2_Tmax": [
+      "maximum temperature of case 1 taken 1 K higher",
+      "printed shelf temperature in the wall model at the fitted pressure"
+    ],
+    "c13_I_time": [
+      "maximum temperature of case 1 taken 1 K higher",
+      "total-heat coefficient in place of 20.25 in model I of Fig. 7"
+    ],
+    "c13_equal_min": [
+      "total-heat coefficient in place of 20.25 at the fitted inputs"
+    ],
+    "c13_equal_max": [
+      "total-heat coefficient in place of 20.25 at the fitted inputs"
+    ],
+    "c9_repairs": [
+      "no shelf heat into the ring, in the test of single changes"
+    ],
+    "c10_heat_capacity": [
+      "heat capacities x 0.1"
+    ],
+    "c10_order_time": [
+      "backward Euler in place of BDF2"
+    ],
+    "c10_limit_gap": [
+      "dried-layer heat left out of the front balance"
+    ],
+    "c10_steady_gap": [
+      "dried-layer heat left out of the front balance"
+    ],
+    "c10_order_noise": [
+      "Newton stops early"
+    ]
+  },
+  "rows": {
+    "defined": 28,
+    "recorded": 28
+  }
+}

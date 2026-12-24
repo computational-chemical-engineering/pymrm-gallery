@@ -171,13 +171,13 @@ models:
     slug: stefan-tube-carty-schrodt
     title: "Stefan tube / Arnold diffusion"
     description: >
-      Taylor and Krishna plot composition points from the ternary Stefan tube of
+      Taylor and Krishna plot composition points from one ternary Stefan-tube experiment of
       Carty and Schrodt (acetone, methanol, air). Under the page's rule, those points
       distinguish Maxwell-Stefan from the linear and separate binary Stefan profiles.
       The vapour-vapour interaction is undecided under the page's rule and turns on one station. Routes without the common total flux fail;
       Maxwell-Stefan, Maxwell-Stefan without the acetone-methanol friction, the
-      effective-diffusivity route of the book's Example 8.6.1 and constant Wilke
-      diffusivities cannot be separated by the points although their fluxes differ.
+      effective-diffusivity route of the book's Example 8.6.1 and Wilke
+      diffusivities at the mean of the two end compositions cannot be separated by the points although their fluxes differ.
     section: A
     status: published
     page: pages/A4.8-stefan-tube-carty-schrodt/
@@ -704,7 +704,7 @@ models:
       The four letters everyone quotes come from two inequalities, and both are
       quantitative predictions that can be checked. Recomputed from the
       expressions Geldart derives them from, they are 229.4 <!-- claim: eq6_constant_recomputed --> and 1.016e6 <!-- claim: eq8_constant_recomputed --> against
-      the printed 225 and 1e6: his own roundings, and harmless. The A/B
+      the printed 225 and 1e6: a little higher, and harmless. The A/B
       criterion sorts 20 <!-- claim: AB_rows_agreeing --> of the 21 <!-- claim: AB_rows_compared --> fractions of his own measured Table 1 the same
       way their measured U_MB/U_0 does, the two routes sharing no input column,
       but a null model that calls every powder group A already scores 19 <!-- claim: AB_rows_null_baseline -->, so
@@ -714,12 +714,12 @@ models:
       own prose sides with the criterion.
       The correlation underneath it, Davies and Richardson's minimum
       fluidization velocity, is the sloppy half: the constant each measured row
-      implies spans a factor 6.4 <!-- claim: eq3_K0eff_spread_factor --> with a geometric mean of 0.998 <!-- claim: eq3_K0eff_geomean --> (standard
-      error 9.6 <!-- claim: eq3_K0eff_geomean_se_pct --> %). And the B/D boundary turns out to be the Davidson
+      implies spans a factor 6.4 <!-- claim: eq3_K0eff_spread_factor -->; it falls with size on average within each powder and its mean differs per
+      powder (1.03 <!-- claim: eq3_K0eff_geomean_diakon -->, 1.43 <!-- claim: eq3_K0eff_geomean_fresh --> and 0.63 <!-- claim: eq3_K0eff_geomean_spent --> times 8e-4). And the B/D boundary is the Davidson
       cloud-existence condition written in other symbols: Geldart's 1/sqrt(2)
-      against Davies-Taylor's 0.711, 0.55 <!-- claim: eq8_davies_taylor_vs_geldart_pct --> % apart, less than the rounding he applied
-      to his own answer, which makes the whole diagram a contour map of the
-      smallest bubble a powder can wrap a cloud around.
+      against Davies-Taylor's 0.711, 0.55 <!-- claim: eq8_davies_taylor_vs_geldart_pct --> % apart, less than the 1.59 <!-- claim: eq8_constant_dev_pct --> % between the recomputed
+      and the printed constant, which makes the diagram, with eq. (3) for U_0, a contour map
+      of the smallest bubble a powder can wrap a cloud around. Eq. (3) is outside its range at that line: with Wen and Yu's U_0 a 25 cm bubble in a 700 um sand, group D, still has a cloud.
     section: A
     status: published          # staged; integrator flips to published on merge
     page: pages/A1.7-geldart-classification/
@@ -758,7 +758,7 @@ models:
       tier: 2
       method: table
       status: complete
-    related: [A1.6, A1.1, A1.8, E1.1, E1.2, E2.1]
+    related: [A1.6, A1.1, E2.3, E1.1, E1.2, E2.1]
 
   - id: A1.8
     slug: gas-solid-drag-closures
@@ -1137,6 +1137,7 @@ models:
       - A2.6
       - A2.8
       - D1.2
+      - A2.10
     note: >
       ONE FITTED NUMBER, and the page is built around what it is worth. E14.4 fits N
       from exactly two numbers - the difference of two means and the difference of two
@@ -1564,6 +1565,7 @@ models:
       - A2.5
       - A2.6
       - A2.9
+      - A2.10
     note: >
       Nothing is fitted anywhere on this page. The model takes one dimensionless
       group, K = kc0*tau, straight from Zwietering's own column heading, and the number
@@ -1656,14 +1658,14 @@ models:
     description: >
       The engulfment (E) model of micromixing for two unmixed feeds, rebuilt from its two papers for
       semi-batch, stirred-tank and plug-flow reactors, and scored against every printed product
-      distribution that can be recomputed. With the reaction constants the papers print, and four steps
-      they leave open read as in R3, the engulfment model reproduces 126 of the 130 printed results that
+      distribution that can be recomputed. With the reaction constants the papers print, and the readings
+      of R3 where a step can be read in more than one way, the engulfment model reproduces 126 of the 130 printed results that
       can be recomputed to within one unit of the last digit, and 107 of them round to the print. The
       authors say that 20 feed parts are too few for three
       figures but acceptable for experimental accuracy; the page adds the order and the limit to their table. The number of
       feed parts is the step of a first-order march in the feed, with a limit that is one more
       differential equation, while the steady state of the stirred tank does not depend on it. The page
-      also tests the printed ranking of the reactors over a wide range of conditions, the effect of
+      also tests the printed ranking of the reactors over a wide range of conditions (with the semi-batch reactor fed slowly), the effect of
       self-engulfment, and the assumption of an instantaneous first reaction.
     section: A
     status: published
@@ -1685,6 +1687,38 @@ models:
       doi 10.1016/0300-9467(89)85003-8. The engulfment-deformation-diffusion model that the E model
       simplifies is not printed in full, so its condition on the Schmidt number is quoted, not tested.
     related: [A2.1, A2.4, A2.8]
+
+  - id: A2.10
+    slug: bezzo-macchietto-zone-models
+    title: "Bezzo and Macchietto (2004): zone models from a flow field, their spread and the rate of a slow reaction"
+    description: >
+      Zone (compartment) models replace a computed flow field by well-mixed zones with the flows between them. The page
+      tests the printed results of Bezzo and Macchietto's mixing example against their own definitions: seven of the nine
+      errors in Table 1 are smaller than the difference of the printed standard deviations. The same columns give
+      what the lost spread does to the rate of a slow second-order reaction. On a two-dimensional flow chosen by the page,
+      pymrm solves the tracer, and the same checks are run on zone models of a known field: the difference of the standard
+      deviations is a floor of the error and not its size, and on that flow, with its dispersion coefficient, one zone
+      per cell without dispersion between the zones is further from the field than one hundred square blocks. Dispersion
+      between the zones is tested on two flows and two coefficients: it is not a general remedy.
+    section: A
+    status: published
+    page: pages/A2.10-bezzo-macchietto-zone-models/
+    tier: T2
+    priority: P3
+    structures: [S1, S6]
+    phases: [liquid]
+    reference:
+      authors: ["Bezzo, F.", "Macchietto, S."]
+      year: 2004
+      title: "A general methodology for hybrid multizonal/CFD models. Part II. Automatic zoning"
+      container: "Computers and Chemical Engineering 28, 513-525"
+      doi: 10.1016/j.compchemeng.2003.08.010
+    pymrm_api: [construct_convflux_upwind, construct_grad, construct_div, construct_coefficient_matrix, newton, checks.observed_orders, checks.check_jacobian]
+    data: {tier: 2, method: table, status: partial, note: "Tables 1 and 2 (the paper's own model results); two sections of the tracer field digitised from Figs. 5 and 6; the velocity field and the zone network are not printed"}
+    note: >
+      Read in full from the page images (300 ppi). The flow on which pymrm solves the tracer is the page's own choice,
+      not the paper's CFD solution. Part I of the paper (Bezzo, Macchietto and Pantelides) was not consulted.
+    related: [A2.1, A2.4, A2.8, A2.9]
 
   - id: A2.3
     slug: taylor-aris-dispersion
@@ -1834,10 +1868,8 @@ models:
       geometry. The origin (Trans. AIChE 31, 1935) is pre-DOI and was NOT consulted;
       the model is read from Bird, Stewart & Lightfoot section 18.5, which derives
       it, names the penetration model and attributes it to Higbie in the same
-      paragraph (one sentence and a footnote, which is the whole of what the book
-      says about the 1935 paper and, together with what Froment prints about it where
-      his cross-check is described, the whole of what this page attributes to it),
-      with Froment, De Wilde & Bischoff section 6.4 as an independent cross-check on
+      paragraph (the page says of the 1935 paper only what BSL and Froment print
+      about it), with Froment, De Wilde & Bischoff section 6.4 as an independent cross-check on
       the constant. Both of BSL's worked problems reproduce: 18A.4 to +0.188 % of the
       printed 0.273 g-mol/hr by closed form AND to +0.187 % by a pymrm march of
       Eq. 18.5-11 that touches no error function, the two agreeing to 4.6e-4 %, the
@@ -1857,25 +1889,34 @@ models:
       enhancement factors side by side, where the surface renewal column rounds
       correctly everywhere, the film column is high by one unit in the last printed
       place at two of six gamma, and THE PENETRATION COLUMN DISAGREES WITH THE CLOSED
-      FORM PRINTED AT ITS OWN HEAD AT ALL SIX, two of its cells being impossible on
-      the printed digits alone (0.94, below the 1 that an enhancement factor cannot
-      go under and below the 1.00 the other two columns of that row carry; and
-      10.39, above the same row's surface-renewal 10.05). That closed form is itself
+      FORM PRINTED AT ITS OWN HEAD AT ALL SIX, one of its cells being impossible as
+      printed (0.94, below the 1 that an enhancement factor cannot go under) and a
+      second (10.39 at gamma = 10) lying above the same row's surface-renewal 10.05,
+      while the closed forms put penetration between film and renewal at every
+      gamma. That closed form is itself
       re-derived from Froment's own Eq. 6.4.2-4 by quadrature to below 1e-12, which
       is what makes the table wrong rather than the reading. What pymrm adds is the
       equation BSL sets up and then declines to solve, the full Eq. 18.5-7, whose
       analytic solution it attributes to Pigford's 1941 thesis without printing it,
-      and what falls out is that BSL's two reasons for replacing it are not one
-      argument but two of very unequal weight: at Lambda = D L/(v_max delta^2) = 0.1,
-      where the front has crossed 0.63 of the film, the parabolic velocity profile
-      costs 1.92 % and the finite film 4.0e-6, a factor 4810, the wall effect taken
-      from an exact eigenfunction series that the books do not contain and confirmed
-      by the solver refined to 4800 cells. The penetration formula is within 1 % of
-      the full equation for Lambda below 0.0564, i.e. a penetration depth below
-      0.475 delta, root-found with pymrm.checks.find_roots. The page's negative
-      result is stated plainly: the sqrt(D) exponent is STILL not tested, because one
-      (k_L, D) pair cannot resolve an exponent, and the search behind that claim is
-      described rather than asserted.
+      and what falls out is a number for each of BSL's two reasons for replacing it,
+      in one order of switching: at Lambda = D L/(v_max delta^2) = 0.1, where the
+      front has crossed 0.63 of the film, the finite film costs 4.0e-6 if the liquid
+      moves at v_max everywhere (from the exact finite-slab series, BSL Eq. 12.1-31,
+      integrated over the film, and confirmed by the solver refined to 4800 cells),
+      while the parabolic velocity profile, with the wall in place, costs 1.92 %; the
+      factor 4810 is that ratio, not the effect of the wall on the real film. The
+      total uptake of Eq. 18.5-18 is within 1 % of the full equation for Lambda below
+      0.0564, i.e. a penetration depth sqrt(4 D t_exp) at the outlet below 0.475 delta, root-found
+      with pymrm.checks.find_roots; the local flux of Eq. 18.5-17 reaches 1 %
+      already at Lambda = 0.0194. For the column of Problem 18A.4, BSL Eq. 2.2-22
+      with the viscosity of water at 20 C (the column is at 16 C, so the film is somewhat
+      thicker and the correction smaller) gives a smooth-film estimate of 0.23 mm,
+      Lambda about 0.011 and a lowering of W_A by about 0.19 % (at the Reynolds number of
+      such a film BSL reports rippling). The page does not
+      test the sqrt(D) exponent, because one (k_L, D) pair cannot resolve an
+      exponent; BSL (p. 708) states that it was confirmed experimentally in several
+      gas-liquid systems, and Calderbank and Moo-Young (A3.6) report it for bubbles
+      above 2.5 mm.
     section: A
     status: published
     page: pages/A3.2-higbie-penetration/
@@ -1890,7 +1931,7 @@ models:
       - the concentration profile in a falling film at short contact time, BSL Eq. 18.5-16
       - the total gas absorbed by a wetted-wall column, BSL Eq. 18.5-18
       - the surface-averaged absorption rate of a circulating bubble, BSL Eqs. 18.5-19 and 18.5-20
-      - when the short-contact-time approximation replaces the full falling-film equation, and which half of the approximation costs what
+      - when the short-contact-time approximation replaces the full falling-film equation, and what each of BSL's two reasons for it costs, in one order of switching
       - the enhancement factor for a pseudo-first-order reaction under a uniform surface age, Froment Eq. 6.4.2-8
       - the high-net-flux correction theta_x under the penetration model, BSL Eq. 22.8-41
     pymrm_api:
@@ -1936,19 +1977,20 @@ models:
         part of the body.
     origin_not_consulted: >
       Trans. AIChE 31, 365-389 (1935) is pre-DOI and unreachable; it was not
-      consulted, it has no DOI of its own and none is recorded here. Nothing on the
-      page is attributed to the 1935 paper beyond what BSL prints about it, one
-      sentence ("This approach for studying gas absorption was apparently first
-      proposed by Higbie") and footnote 5, the citation plus a biographical note that
-      also credits him with having "provided the basis for the 'penetration model' of
-      mass transfer", and, where the Froment cross-check is being described, what
-      Froment prints about it: his "Higbie's uniform age tbar" above Eq. 6.4.1-10 and
-      his opening of section 6.4, which calls "Higbie's [1935] so-called 'penetration
-      theory'" the special case in which every surface element is exposed for the same
-      length of time.
-      BSL does not say what Higbie's own argument was or which geometries he treated,
-      so neither does the page: the falling film is BSL's section 18.5 and the rising
-      bubble is BSL's Example 18.5-1, and both are named as BSL's wherever the
+      consulted, it has no DOI of its own and none is recorded here. BSL cites it for the
+      approach ("This approach for studying gas absorption was apparently first
+      proposed by Higbie", p. 560, with footnote 5, the citation plus a biographical
+      note that also credits him with having "provided the basis for the 'penetration
+      model' of mass transfer"), for the bubble estimate with t_exp = D/v_t (p. 561,
+      note 5), for the Sherwood range of a clean spherical bubble (Eq. 22.3-46, p. 687)
+      and for "hypothetical surface residence times" (p. 640). The page says of the
+      paper only what BSL prints and, where the Froment cross-check is being
+      described, what Froment prints about it: his "Higbie's uniform age tbar" above
+      Eq. 6.4.1-10 and his opening of section 6.4, which calls "Higbie's [1935]
+      so-called 'penetration theory'" the special case in which every surface element
+      is exposed for the same length of time. The falling film is BSL's section 18.5
+      and the rising bubble is BSL's Example 18.5-1, and both are named as BSL's
+      wherever the
       exposure time L/v_max or D/v_t appears. The page says so in prose as well as in
       metadata. Two further sources are cited by
       the books and were NOT consulted: R. L. Pigford, PhD thesis, University of
@@ -1982,6 +2024,7 @@ models:
       - F3.5
       - A2.1
       - A3.4
+      - A3.6
     note: >
       CANONICAL-SOURCE (monograph) CASE, built under the textbook-canonical-sources
       standing decision. The origin was NOT consulted and the page never pretends
@@ -1991,15 +2034,15 @@ models:
       PRINTED DEFECTS: Problem 18A.7(a) naming Eq. 18.5-20 while printing
       Eq. 18.5-19's answer, a factor sqrt(3); and Froment's Table 6.4.2.1
       penetration column disagreeing with the formula printed at its own head at all
-      six gamma, two cells impossible on the printed digits alone, both reported
-      and neither repaired. THE ONE COMPARISON WITH A MEASUREMENT rests on a single
+      six gamma, one cell impossible as printed and a second above the renewal cell of
+      its row, both reported and neither repaired. THE ONE COMPARISON WITH A MEASUREMENT rests on a single
       quoted coefficient with no error bar, over a bubble at the top of the 0.3-0.5
       cm range BSL says the equation was "approximately confirmed" for; the 12 %
-      shortfall is real and parameter-free but it is one point, and the page does
-      not upgrade "approximately confirmed" to a validation. THE sqrt(D) EXPONENT IS
-      NOT TESTED and the page states that at length with the search behind it: one
-      (k_L, D) pair cannot resolve an exponent, so the question stands exactly where
-      A3.3 left it. The density of water (1.000 g/cm3) is an assumed input, flagged,
+      shortfall is parameter-free but it is one point, tests the contact-time rule,
+      the shape and the measurement together (BSL calls D/v_t a rough approximation)
+      and has no established cause; the page does not upgrade "approximately
+      confirmed" to a validation. THE sqrt(D) EXPONENT IS NOT TESTED on this page:
+      one (k_L, D) pair cannot resolve an exponent (see BSL p. 708 and A3.6). The density of water (1.000 g/cm3) is an assumed input, flagged,
       re-evaluated on the page to show that a three-figure printed answer cannot
       resolve it: the +0.188 % residual on 18A.4 is a hair OUTSIDE three-figure
       rounding (0.273513 rounds to 0.274, not the printed 0.273), and either
@@ -2682,6 +2725,9 @@ models:
       which of the two effective parameters takes up the contact between solid and wall when both models
       are solved without that approximation, sets both against the radial Peclet numbers the paper fitted to its measurements, and re-derives
       the reduction of Yagi and Wakao from the printed ratios and sets it against the printed least-squares Biot numbers.
+      In the two-phase bed at Re = 50 to 1000 the contact shows up in the apparent wall Biot number and hardly in the radial Peclet number; the
+      measured radial Peclet numbers lie with the formulas but, the solid/wall coefficient not being measured, do not show
+      which parameter carries it.
     section: A
     status: published
     page: pages/A3.11-dixon-cresswell-effective-parameters/
@@ -2814,7 +2860,7 @@ models:
     pymrm_api: [construct_grad, construct_div, checks.observed_orders, checks.find_roots]
     data: {tier: 2, method: table, status: partial, note: "Tables 1, 2 and 3 of Mou et al. (2025), typed from the page images; measurements of five earlier papers"}
     note: >
-      Origin not on disk. The gas conductivity is not printed and is recovered from the printed
+      Origin not on disk. The gas conductivity is plotted but not tabulated, and is recovered from the printed
       predictions. Contact fraction and gas correction are those of Mou et al.
     related: [A3.12, A3.15, D1.1]
 
@@ -2825,8 +2871,8 @@ models:
       The two-parameter standard model of a packed tube (radial conductivity and wall coefficient)
       against the fits Martin and Nilles print inside their figures: their sums of squares and
       standard deviations are recomputed from the digitised profiles, in a developed profile with a known
-      constant wall flux the wall coefficient follows from the intercept and the conductivity from the slope
-      of one straight line, and that sets when each of them is the less certain one. Also the wall share of the total resistance.
+      constant wall flux and a known wall temperature the wall coefficient follows from the intercept and the
+      conductivity from the slope of one straight line, and that sets when each of them is the less certain one. Also the wall share of the total resistance.
     section: A
     status: published
     page: pages/A3.14-martin-nilles-wall-coefficient/
@@ -5084,6 +5130,31 @@ models:
       pymrm marches the plug-flow reactor. No pellet data (see B1.11).
     related: [C1.1, C2.1, C2.5, C2.9, C2.10]
 
+  - id: C2.25
+    slug: co2-piperazine-rate-constant-properties
+    title: "CO2 absorption into aqueous piperazine: a rate constant and the CO2 properties that belong to it"
+    description: >
+      The printed absorption rates of Derks et al. (2006, stirred cell) for CO2 in aqueous piperazine, calculated with
+      DeCoursey's enhancement factor from two published rate constants, theirs and that of Bishnoi and Rochelle (2000,
+      wetted wall), each with its own CO2 diffusivity and solubility and with those of the other paper. A film is also
+      solved with the reversible 2:1 reaction, to see how much of the deviation at 40 C reversibility explains.
+    section: C
+    status: published
+    page: pages/C2.25-co2-piperazine-rate-constant-properties/
+    tier: T1
+    priority: P1
+    structures: [S3]
+    phases: [gas-liquid]
+    predicts: [reaction rate constant, enhancement factor, absorption flux, film concentration profiles]
+    pymrm_api: [construct_grad, construct_div, construct_coefficient_matrix, newton, compute_boundary_values, checks.check_jacobian, checks.find_roots]
+    reference:
+      authors: ["Bishnoi, S.", "Rochelle, G. T."]
+      year: 2000
+      container: "Chemical Engineering Science 55, 5531-5543"
+      doi: 10.1016/S0009-2509(00)00182-2
+    data: {tier: 2, method: table, status: complete, note: "Bishnoi and Rochelle Table 4 (23 runs); Derks et al. 2006 (10.1016/j.ces.2006.07.009) Tables 3 to 9 (158 runs), read from a repository copy"}
+    related: [F3.1, F3.2, F3.3, F3.5, F3.6, A3.2]
+
   - id: C2.26
     slug: girisuta-cellulose-levulinic-acid
     title: "Acid-catalysed cellulose to HMF and levulinic acid (Girisuta et al.): batch yields, and the residence time behind the stirred tank's 76 mol %"
@@ -5317,6 +5388,30 @@ models:
       p. 572, and measures what the literal reading costs. Froment (1967)'s own
       o-xylene 1-D/2-D comparison is owned by C2.10 and is reconciled, not re-run.
     related: [D1.1, D1.4, D2.2, C2.10, A2.6, A3.12]
+
+  - id: D1.8
+    slug: vortmeyer-schuster-wall-flow
+    title: "Flow near the wall of a packed tube: closed velocity formula, Brinkman equation and measured voidage (Vortmeyer and Schuster 1983)"
+    description: >
+      The extended Brinkman equation for the radial velocity profile in a packed tube, with the pressure gradient as an
+      unknown, compared with the closed formula of Vortmeyer and Schuster and with the profiles that Giese et al. (1998)
+      measured inside a bed of spheres 9.3 particle diameters wide: how much of the flow passes within half a particle
+      diameter of the wall, and how close each profile lies to the measured one, by voidage curve and viscosity.
+    section: D
+    status: published
+    page: pages/D1.8-vortmeyer-schuster-wall-flow/
+    tier: T1
+    priority: P1
+    structures: [S3, S10]
+    phases: [gas-solid, liquid-solid]
+    pymrm_api: [construct_grad, construct_div, newton, checks.find_roots, checks.observed_orders]
+    reference:
+      authors: ["Vortmeyer, D.", "Schuster, J."]
+      year: 1983
+      container: "Chemical Engineering Science 38(10), 1691-1699"
+      doi: 10.1016/0009-2509(83)85026-X
+    data: {tier: 4, method: digitised}
+    related: [A1.1, A3.14, D1.1, D1.5]
 
   - id: D2.1
     slug: barkelew-runaway-diagram
@@ -5552,7 +5647,7 @@ models:
       simulation (Figs. 3, 5, 6 and 7, digitised, and the zero of a rate read on Fig. 4). Kinetics loaded from C2.1, Shomate rows from C2.5,
       Fuller volumes from A4.5. T1 is the catalogue's model rank, not a data claim.
     page: pages/D3.1-xu-froment-reformer-tube/
-    related: [C2.1, D1.1, B1.1, C2.10, D3.5, A4.1, A4.5, C2.5, C2.2]
+    related: [C2.1, D1.1, B1.1, C2.10, D3.5, A4.1, A4.5, C2.5, C2.2, I1.11]
 
   - id: D3.2
     slug: dyson-simon-ammonia-converter
@@ -6743,6 +6838,39 @@ models:
     data: {tier: 6, method: analytical, status: complete}
     related: [A3.7, F3.1, F3.2, F3.3, A2.4, F2.3]
 
+  - id: F2.8
+    slug: prince-blanch-bubble-column-size-maximum
+    title: "Prince and Blanch (1990): higher up their bubble column the largest bubbles came at a lower gas rate"
+    description: >
+      A bubble column as a population balance in height and bubble size, with the coalescence and
+      break-up laws of Prince and Blanch. In their measurements the largest bubbles come at a lower
+      gas rate at the upper of two heights, and their laws, carried up from the lower one, shift the
+      maximum the same way. At equilibrium these laws give no maximum: the size falls with gas rate
+      from 0.58 to 3.5 cm/s, with the hold-up of Akita and Yoshida and the contact times, hold-ups and
+      dissipation rates tried. The authors state that only the two highest gas rates were at
+      equilibrium. The sizes themselves are not predicted, because they move with the gas hold-up,
+      which is not printed, and with a contact time known only to an order of magnitude.
+    section: F
+    status: published
+    page: pages/F2.8-prince-blanch-bubble-column-size-maximum/
+    tier: T1
+    priority: P2
+    structures: [S2, S3, S11]
+    phases: [gas-liquid]
+    predicts: [mean bubble volume against gas rate and height, height to coalescence-breakup equilibrium, interfacial area]
+    reference:
+      authors: ["Prince, M. J.", "Blanch, H. W."]
+      year: 1990
+      container: "AIChE Journal 36(10), 1485-1499"
+      doi: 10.1002/aic.690361004
+    pymrm_api: [construct_div, construct_grad, construct_convflux_upwind, ConvFluxTVD, newton, checks.check_jacobian, checks.observed_orders]
+    data: {tier: 4, method: digitised, status: partial, note: "Fig. 6 (mean bubble volume at two ports, eight gas rates) and Fig. 5, digitised on page J2.9"}
+    note: >
+      Read in full from the page images (300 ppi). Gas hold-up, water properties and the distribution at the ports are not
+      printed; the contact time is (Eq. 20), with a length that the paper calls arbitrary; the hold-up is taken from Akita and Yoshida (1973), page F1.1. The second
+      break-up kernel is that of Luo and Svendsen (1996), doi 10.1002/aic.690420505, page J2.8.
+    related: [J2.9, J2.8, J2.4, J2.7, J2.1, F2.1, F1.1]
+
   - id: F3.5
     slug: co2-amine-absorption
     title: "CO2 absorption into amine-promoted carbonate solutions"
@@ -6775,7 +6903,7 @@ models:
     pymrm_api: [construct_grad, construct_div, NumJac, newton, find_roots, observed_orders]
     data: {tier: 6, method: table, status: complete}
     page: pages/F3.5-co2-amine-absorption/
-    related: [F3.1, F3.2, A4.9, J4.8]
+    related: [F3.1, F3.2, A4.9, J4.8, C2.25]
 
   - id: F3.1
     slug: hatta-regimes
@@ -6911,7 +7039,7 @@ models:
         (1970) for a maximum error below 3 per cent. No CSV is borrowed from another
         page; F3.1's agreement.json is loaded.
     data: {tier: 6, method: analytical, status: complete}
-    related: [F3.1, F3.3, F3.5, B1.1, A3.2]
+    related: [F3.1, F3.3, F3.5, B1.1, A3.2, C2.25]
 
   - id: F3.3
     slug: decoursey-danckwerts-enhancement
@@ -6943,7 +7071,7 @@ models:
                 compute_boundary_values, NumJac, newton, checks.find_roots, checks.observed_orders]
     data: {tier: 6, method: table, status: complete}
     page: pages/F3.3-decoursey-danckwerts-enhancement/
-    related: [A3.3, F3.1, F3.2, F3.5]
+    related: [A3.3, F3.1, F3.2, F3.5, C2.25]
 
   - id: F3.6
     slug: krishnamurthy-taylor-wetted-wall-sections
@@ -7702,7 +7830,7 @@ models:
     description: >
       Measured conversions and recoveries of an ammonia-cracking membrane reactor, turned into the hydrogen
       pressure of the leaving gas and compared with the recovery at which that pressure meets the permeate.
-      At 450 C and the lowest feed flow, doubling the feed pressure gained more than any better membrane or
+      At 450 C, the lowest feed flow and 1 bar behind the membrane, doubling the feed pressure gained more than any better membrane or
       catalyst could have added at the lower pressure. At 5 bar and twice the feed flow little or nothing of
       this advantage is left in the page's own packed-bed models, fitted to ten runs with several
       rate and permeation laws; the paper has no reactor model.
@@ -7726,6 +7854,33 @@ models:
       pressure, so there is no
       second domain (no S7).
     related: [H1.1, H1.3, H1.4, H1.6, C2.3]
+
+  - id: H2.2
+    slug: coker-hollow-fibre-stage-count
+    title: "Coker, Freeman and Fleming (1998): stage count and dew point in a hollow-fibre module"
+    description: >
+      Counter-current separation of humid air in a hollow-fibre module with a permeate purge, computed as mixed
+      stages as in the paper and in the plug-flow limit. For the drying runs the paper's rule gives 100 stages. That
+      is fine enough for the nitrogen purity and too coarse for the dew point: at a water permeance of 1,000 GPU, 100
+      stages ask for 8 to 9 % more membrane area than plug flow to reach -40 C (over ice, at the residue pressure).
+      The rule limits the change of mole fraction per stage, not of its logarithm, and for a trace component
+      such as water the dew point follows the logarithm. All results are
+      simulations, in the paper and here.
+    section: H
+    status: published
+    page: pages/H2.2-coker-hollow-fibre-stage-count/
+    tier: T1
+    priority: P1
+    structures: [S7, S10]
+    phases: [gas]
+    reference:
+      authors: ["Coker, D. T.", "Freeman, B. D.", "Fleming, G. K."]
+      year: 1998
+      container: "AIChE Journal 44, 1289-1302"
+      doi: 10.1002/aic.690440607
+    pymrm_api: [construct_convflux_upwind, construct_div, ConvFluxTVD, newton, construct_coefficient_matrix, checks.find_roots]
+    data: {tier: 2, method: table, status: complete}
+    related: [H1.4, H1.5, H1.7, H1.8]
 
   - id: I1.2
     slug: catalytic-converter-lightoff
@@ -7805,7 +7960,7 @@ models:
       container: "AIChE Journal 22(3) 477-484"
       doi: 10.1002/aic.690220310
     data: {tier: 6, method: table, status: complete}
-    related: [I1.2, A3.15, C2.1, D2.2, J6.8]
+    related: [I1.2, A3.15, C2.1, D2.2, J6.8, I1.11]
 
   - id: I1.4
     slug: groppi-tronconi-honeycomb-conductivity
@@ -9135,7 +9290,7 @@ models:
       Read in full from the page images (300 ppi). The proton diffusivity in the electrolyte, the units of the maps, the
       flow rate of Fig. 11 and the end voltage of a simulated discharge are not printed; the readings with competing values are scored. The 131 mV shift
       and the rate constant k1 are fits of the authors. Water transport, pressure, the proton balance and migration are left out.
-    related: [J3.1, J3.4, J3.6, J3.17]
+    related: [J3.1, J3.4, J3.6, J3.17, J3.52]
 
   - id: J3.11
     slug: weng-bell-weber-gas-diffusion-electrode
@@ -9260,6 +9415,36 @@ models:
     data: {tier: 2, method: table, status: complete}
     related: [J3.5, J3.4, J3.17, B3.1, B3.2, J4.10]
 
+  - id: J3.22
+    slug: gupta-co2-reduction-surface-ph
+    title: "Gupta, Gattrell and MacDougall (2006): the pH and the CO2 at a cathode in bicarbonate, with the slow reactions of CO2"
+    description: >
+      The boundary layer of a copper cathode that reduces CO2 in bicarbonate solution: diffusion of CO2, bicarbonate, carbonate
+      and hydroxide with finite-rate reactions, steady and pulsed. The CO2 at the electrode lies between two closed-form limits,
+      all reactions at equilibrium and no reaction of CO2; the pH can lie above both. The reaction of CO2 with water, which the
+      paper leaves out, changes the CO2 at 0.5 M and 50 A/m2 little, lowers the steady pH at small currents, and brings the
+      computed pH back to the bulk value sooner after the current of the paper's pulse stops. Figs. 6a, 8 and 10 of the paper
+      follow when two printed inputs are corrected and the reference viscosity is chosen; Fig. 6b also needs another value of
+      the assumed rate constant of the carbonate reaction, or depends on the mesh.
+    section: J
+    status: published
+    page: pages/J3.22-gupta-co2-reduction-surface-ph/
+    tier: T1
+    priority: P1
+    structures: [S3, S4]
+    phases: [liquid-solid]
+    reference:
+      authors: ["Gupta, N.", "Gattrell, M.", "MacDougall, B."]
+      year: 2006
+      container: "Journal of Applied Electrochemistry 36(2), 161-172"
+      doi: 10.1007/s10800-005-9058-y
+    pymrm_api: [construct_grad, construct_div, compute_boundary_values, newton, checks.check_jacobian, checks.observed_orders, checks.find_roots]
+    data: {tier: 4, method: digitised, status: partial, note: "Figs. 6, 8 and 10 of the paper, digitised model curves"}
+    note: >
+      Read in full from the page images (300 ppi). The reference viscosity of the diffusion coefficients and the mesh are not printed;
+      the caption of Fig. 6 names no product mix, p. 165 names Table 3 for the calculations at different current densities. The rate constant of CO2 with water is that of Weng et al. (2018).
+    related: [J3.11, J3.1, F3.1, F3.5]
+
   - id: J3.36
     slug: danilov-thin-film-solid-state-cell
     title: "Danilov et al. (2011): a thin-film solid-state Li-ion cell and its recombination constant"
@@ -9361,7 +9546,41 @@ models:
       Read in full in the journal article. The figures are model curves, and the paper has no measurements. Curve
       times are not printed and are fitted, one per curve. The group in the rule is that of Bazant, Thornton and
       Ajdari (2004).
-    related: [J3.4, J3.5, J3.1]
+    related: [J3.4, J3.5, J3.1, J3.52]
+
+  - id: J3.52
+    slug: smith-dmello-na-ion-desalination
+    title: "Smith and Dmello (2016): a sodium-ion desalination cell, and what a faster reaction would save"
+    description: >
+      The two-dimensional porous-electrode model of a desalination cell with two identical sodium intercalation electrodes, flow
+      along both and a membrane that blocks sodium, rebuilt from the paper and its published corrections. The cell with
+      NaTi2(PO4)3 loses more voltage than the one with Na0.44MnO2, mostly in the reaction at 51 A/m2 and full energy
+      recovery, as the paper says. A tenfold faster reaction saves 9 % <!-- claim: table3_saved_NTP_pct --> of its energy with
+      1 mm electrodes, as the paper reports, and 28 % <!-- claim: thin_saved_pct --> with 0.5 mm in this model. With 1 mm at 51 A/m2
+      more than half of the reaction loss removed returns as ohmic drop and membrane potential, because the potential of NaTi2(PO4)3 is nearly flat
+      and a faster reaction narrows the moving zone of current.
+    section: J
+    status: published
+    page: pages/J3.52-smith-dmello-na-ion-desalination/
+    tier: T1
+    priority: P3
+    structures: [S4, S6, S7, S10]
+    phases: [liquid-solid]
+    reference:
+      authors: ["Smith, K. C.", "Dmello, R."]
+      year: 2016
+      container: "Journal of The Electrochemical Society 163(3), A530-A539"
+      doi: 10.1149/2.0761603jes
+    predicts:
+      - effluent salinity, cell voltage and energy per volume of water over a charge and a discharge
+      - where the cell voltage goes (reaction, ohmic drop, membrane)
+      - what is left of the energy difference between two electrode materials when the reaction is fast
+    pymrm_api: [construct_grad, construct_div, construct_convflux_upwind, construct_coefficient_matrix, BlockLayout, newton]
+    data: {tier: 6, method: digitised, status: partial, note: "Tables II and III as printed; model curves of Figs. 2, 5, 7 and 8 read from the vector graphics"}
+    note: >
+      Read in full from the page images (300 ppi), with the authors' Comment (doi 10.1149/2.0601610jes). The equilibrium
+      potentials are printed only as curves; the conductivity against concentration, the grid and the time step are not printed.
+    related: [J3.10, J3.32, J3.4, J3.31]
 
   - id: J3.27
     slug: zhu-sofc-anode-elementary-chemistry
@@ -10543,6 +10762,32 @@ models:
       doi: 10.1002/aic.14718
     data: {tier: 2, method: table, status: partial, note: "Table 5 printed; Figs. 5 to 8 digitised by the planner (tier 4), no headline rests on them"}
     related: [J6.1, J6.9, A2.3, H1.3, J6.8]
+  - id: J8.1
+    slug: velardi-barresi-vial-freeze-drying
+    title: "Velardi and Barresi (2008): vial freeze-drying, and the heat that an effective shelf coefficient leaves out"
+    description: >
+      Primary drying in a shielded vial: a sublimation front between a dried and a frozen layer, with heat conduction in
+      the glass wall beside them. The wall shortens primary drying by about
+      16 % <!-- claim: c2_cut_IIb_15 --> because the glass wall takes heat from the shelf too, through its bottom rim. The coefficient that the paper computes for
+      a model without a wall, from the temperature drop over the ice, leaves out the 12 % <!-- claim: c3_glass_share --> of the heat that
+      rises in the glass; on this page drying then takes 7 % <!-- claim: c5_time_2025_min --> to 9 % <!-- claim: c5_time_2025_max --> longer
+      than in the wall model with the same inputs, while the two curves in Fig. 7 of the paper end together. The absolute drying times of the paper are not
+      reproduced with its printed inputs.
+    section: J
+    status: published
+    page: pages/J8.1-velardi-barresi-vial-freeze-drying/
+    tier: T1
+    priority: P1
+    structures: [S12, S4, S7]
+    phases: [solid, gas]
+    reference:
+      authors: ["Velardi, S. A.", "Barresi, A. A."]
+      year: 2008
+      container: "Chemical Engineering Research and Design 86, 9-22"
+      doi: 10.1016/j.cherd.2007.10.007
+    pymrm_api: [construct_grad, construct_div, construct_convflux_upwind, BlockLayout, newton, checks.check_jacobian, checks.find_roots, checks.observed_orders]
+    data: {tier: 2, method: table, status: partial, note: "Tables 1 and 3 printed"}
+    related: [J3.18, B3.1, J3.31, A4.4, D3.13]
   - id: I1.9
     slug: sorption-enhanced-reforming
     title: "Hufton, Mayorga and Sircar (1999): the equilibrium limit of sorption-enhanced steam reforming"
@@ -10574,6 +10819,41 @@ models:
     data: {tier: 6, method: table, status: complete}
     page: pages/I1.9-sorption-enhanced-reforming/
     related: [C2.1, I1.2, I1.3, D2.6]
+  - id: I1.30
+    slug: steam-rinse-co2-peak
+    title: "The steam rinse of a sorption-enhanced shift column: in the model, steam uptake raises the CO2 peak more than displacement does"
+    description: >
+      Boon, Cobden, van Dijk and van Sint Annaland's 2015 column model for sorption-enhanced water-gas shift on
+      potassium-promoted hydrotalcite, for the steam-rinse step of their Case 1. In the rinse a CO2 peak runs ahead of the
+      steam. Equilibrium theory and a pymrm column with variable flow separate two causes: the uptake of steam, which leaves
+      the gas richer in CO2, and the lower CO2 loading in the presence of steam. With the page's isotherm constants the first adds more to the height of the
+      peak; the amount of CO2 in the peak does not tell them apart. The cycle itself is not simulated.
+    section: I
+    status: published
+    page: pages/I1.30-steam-rinse-co2-peak/
+    tier: T3
+    priority: P2
+    structures: [S4, S5, S7]
+    phases: [gas-solid]
+    predicts:
+      - the CO2 fraction behind the hydrogen front of the steam rinse, in closed form and from the column model
+      - the share of the height of the CO2 peak that remains when steam no longer lowers the CO2 loading, and when no steam is taken up
+      - CO2 fraction and loadings along the bed during the rinse, against the paper's drawn profiles
+      - how the height of the peak and the two shares depend on axial dispersion
+    pymrm_api: [ConvFluxTVD, construct_div, construct_grad, NumJac, BlockLayout, newton, check_jacobian, find_roots]
+    reference:
+      authors: ["Boon, J.", "Cobden, P. D.", "van Dijk, H. A. J.", "van Sint Annaland, M."]
+      year: 2015
+      container: "Chemical Engineering Science 122, 219-231"
+      doi: 10.1016/j.ces.2014.09.034
+    reference_read_from:
+      authors: ["Boon, J.", "Cobden, P. D.", "van Dijk, H. A. J.", "Hoogland, C.", "van Selow, E. R.", "van Sint Annaland, M."]
+      year: 2014
+      container: "Chemical Engineering Journal 248, 406-414"
+      doi: 10.1016/j.cej.2014.03.056
+      note: "Isotherm constants with 90 % intervals (Table 4) and the reference pressure and molar volume (Eqs. 7-8), which the 2015 paper does not print."
+    data: {tier: 6, method: digitised}
+    related: [I1.9, J1.11, J1.12, J1.9, J1.5]
   - id: I1.10
     slug: simulated-moving-bed-port-switching
     title: "Simulated against true moving bed: the cost of port switching, counted in tanks"
@@ -10626,6 +10906,38 @@ models:
       common shift and compares three layouts. Mixed tanks stand for plates and are CHOSEN.
     related: [J1.13, J1.9, J1.11, I1.7, J1.10, A2.4]
 
+  - id: I1.11
+    slug: electrified-reformer-gas-diffusion-share
+    title: "Electrically heated reformer tube: how much of the exit temperature rise is gas diffusion?"
+    description: >
+      Wismann and co-workers' laboratory reformer, a thin metal tube heated by its own electrical resistance and coated inside with
+      a nickel catalyst. For the same conversion the exit must be hotter at higher flow, in which the authors see the limit set by
+      diffusion in the gas. A two-dimensional laminar model without any catalyst kinetics, with the gas at the wall at equilibrium,
+      gives the part of that rise that diffusion in the gas accounts for: about a quarter at 72 % conversion, less if the coat is
+      weak near the exit. Much of the rest seems to arise behind the full coat, where the temperature is measured. Near the end of the full
+      coat, calculated for one run, gas diffusion seems to be the larger part of the distance to equilibrium.
+    section: I
+    status: published
+    page: pages/I1.11-electrified-reformer-gas-diffusion-share/
+    tier: T1
+    priority: P2
+    structures: [S6, S10]
+    phases: [gas-solid]
+    predicts:
+      - the gas-side part of the temperature gap to equilibrium of a wall-heated reformer tube
+      - centreline and mixing-cup conversion along the tube
+    pymrm_api: [construct_grad, construct_div, BlockLayout, NumJac, newton, checks.observed_orders, checks.find_roots]
+    reference:
+      authors: ["Wismann, S. T.", "Engbæk, J. S.", "Vendelbo, S. B.", "Bendixen, F. B.", "Eriksen, W. L.", "Aasberg-Petersen, K.", "Frandsen, C.", "Chorkendorff, I.", "Mortensen, P. M."]
+      year: 2019
+      container: "Science 364(6442), 756-759"
+      doi: 10.1126/science.aaw8775
+    data: {tier: 4, method: digitised, status: complete, note: "Fig. 3 read from its vector paths; markers are measured, lines are the authors' model"}
+    note: >
+      Read in full from the page images (300 ppi). The supplement (kinetics, heat flux, figs. S1 to S12) was not
+      consulted; the first author's thesis (DTU, 2019), which shows the same measurements, was. The page needs no rate constant. Gas properties and the wall-equilibrium model are the page's own choice.
+    related: [D3.1, I1.3, B1.1, A4.5, D3.8, J3.27]
+
   - id: I1.32
     slug: iemr-packed-tube-apparent-km
     title: "Abdul Halim, Szita and Baganz (2013): one film cannot explain the apparent Km of two immobilised enzymes"
@@ -10633,7 +10945,7 @@ models:
       A packed-tube immobilised enzyme microreactor whose apparent Michaelis constants fall with the flow rate, by 47.9 <!-- claim: printed_GA --> mM for a
       transketolase and by 93.9 <!-- claim: printed_ERY --> mM for a transaminase from the lowest to the highest flow rate (read from Fig. 8 of the paper).
       The paper suggests a liquid film around the beads and asks for further investigation. A film that lets through what the first enzyme
-      converts changes the constant of the second by at most about 3 <!-- claim: same_ERY_bound --> mM in the same kind of bed, so one such film
+      converts raises the constant of the second by at most about 3 <!-- claim: same_ERY_bound --> mM in the same kind of bed, so one such film
       cannot explain both falls. The size of the changes is uncertain, as each constant is
       fitted to only four points. With a textbook film coefficient a bed-and-bead model gives 0.2 <!-- claim: film_GA_change --> mM for the first
       enzyme. The page also fits all 40 digitised conversions with other descriptions that have one Michaelis constant per enzyme. The cause of
@@ -10659,8 +10971,8 @@ models:
     note: >
       Read in full from the page images (300 ppi). The Fig. 7 abscissa is -ln(1-f)
       though labelled ln(1-f), and C/Q is a concentration as C times the tube volume over Q.
-      Voidage, diffusivities, bead porosity and the Michaelis constants of the co-substrates are not
-      printed and are chosen or scanned. The immobilised-enzyme mg/mL refers to the 100 uL loaded (p. 570; 0.1 mg/mL is given as 10 ug, p. 571).
+      Voidage and diffusivities are not printed and are chosen or scanned. Bead porosity and the Michaelis
+      constants of the co-substrates are not printed and are not in the model. The immobilised-enzyme mg/mL refers to the 100 uL loaded (p. 570; 0.1 mg/mL is given as 10 ug, p. 571).
     related: [J4.6, A3.4, B1.4, D1.4]
 
   - id: H1.3

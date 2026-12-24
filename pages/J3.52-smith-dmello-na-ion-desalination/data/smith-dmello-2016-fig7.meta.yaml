@@ -1,0 +1,46 @@
+dataset_id: smith-dmello-2016-fig7
+title: 'DIGITISED Fig. 7 of Smith and Dmello (2016): polarisation, removal, utilisation and energy against influent concentration'
+status: complete
+source:
+  authors:
+  - Smith, K. C.
+  - Dmello, R.
+  year: 2016
+  title: 'Na-Ion Desalination (NID) Enabled by Na-Blocking Membranes and Symmetric Na-Intercalation: Porous-Electrode
+    Modeling'
+  container: Journal of The Electrochemical Society 163(3), A530-A539
+  doi: 10.1149/2.0761603jes
+  access: Publisher PDF (open access) held outside the repository (~/papers/pymrm-gallery/). No PDF and no page image
+    is stored in this repository.
+  licence: CC BY-NC-ND 4.0 (facts extracted; no figure or page image is reproduced)
+acquisition:
+  method: digitised
+  figure: Fig. 7, journal page A537
+  tool: poppler pdftocairo -svg + path parsing (numpy)
+  procedure: The figure is vector graphics in the publisher PDF. Page converted to SVG; path coordinates read as numbers,
+    no pixels involved. Axes calibrated on the major tick marks of each panel and their printed labels (logarithmic for
+    energies). Marker value = centre of the bounding box of the marker path. The extraction script is kept outside the
+    repository.
+  operator: Claude Opus 5.6 (assisted)
+  date: '2026-12-23'
+  estimated_error: +-0.1 mV, +-0.05 %, +-0.3 % of an energy
+  completeness: all markers of the drawn series
+  resolution: path coordinates in the PDF, 3 to 4 significant digits after calibration
+conditions: MODEL curves of the paper, not measurements. First cycle, membrane cell, 20 mm long, 40 % porosity, 50 vol%
+  active material. NMO, 50 % recovery; current in proportion to the influent concentration.
+columns:
+- name: quantity
+  unit: '-'
+  description: plotted quantity, see value
+- name: thickness
+  unit: mm
+  description: electrode thickness
+- name: c_in_mol_L
+  unit: mol/L
+  description: influent salt concentration
+- name: value
+  unit: see quantity
+  description: 'pol: cell polarisation, mV; s: degree of desalination, %; removal: degree of desalination, %; util: utilisation,
+    %; utilisation: utilisation, %; E: desalination energy with lossless recovery, kWh/m3; energy: desalination energy,
+    kWh/m3; E0: desalination energy without recovery, kWh/m3; energy_no_recovery: desalination energy without recovery,
+    kWh/m3; velocity_ratio: superficial velocity ratio u_s,a/u_s,d'

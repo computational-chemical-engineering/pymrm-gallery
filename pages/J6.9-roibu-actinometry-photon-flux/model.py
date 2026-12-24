@@ -624,7 +624,7 @@ def noise_cost(cfg, fits, A, times, err=1e-3):
         Percent; root of the summed squares of the flux changes from ``err`` at one outlet at a time
         (random, independent errors of the outlets).
     syst : float
-        Percent; flux change from ``err`` at the inlet, which all samples share (systematic).
+        Percent; flux change from ``err`` in the inlet sample alone, which enters every difference c(0) - c(t).
     x_first, x_last : float
         Conversion at the first and the last residence time.
     """

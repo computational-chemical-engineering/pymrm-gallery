@@ -36,13 +36,13 @@ acquisition:
 
 conditions:
   why_this_table_matters_here: >
-    It is the ONLY place in either book on disk where all three pictures - film,
-    penetration and surface renewal - are tabulated against one another. The
+    It tabulates all three pictures - film, penetration and surface
+    renewal - against one another. The
     gallery's A3.1 (Whitman) and A3.3 (Danckwerts) both state that the three-way
     comparison is open and decline it; this table is what makes it available.
   attribution_chain: >
     Froment prints the table with the footnote "After Beek [1968]". BEEK 1968 IS
-    NOT ON DISK AND WAS NOT CONSULTED. The values are recorded exactly as Froment
+    NOT AMONG THE SOURCES READ AND WAS NOT CONSULTED. The values are recorded exactly as Froment
     prints them and every statement about them on the page is a statement about
     Froment's printing, not about Beek's original.
   what_gamma_is: >
@@ -53,15 +53,14 @@ conditions:
     A in the liquid cannot reduce the absorption rate below the physical one.
   printing_defect_found: >
     THE PENETRATION COLUMN DISAGREES WITH THE CLOSED FORM PRINTED AT ITS OWN
-    HEAD AT EVERY ONE OF THE SIX gamma, and two of the six cells are impossible
-    on the table's own evidence. At gamma = 0.01 the printed value is 0.94,
-    which is below 1 - it would mean a reaction that SUPPRESSES absorption - and
-    the other two columns of the same row both read 1.00. At gamma = 10 the
-    printed value is 10.39, above the surface-renewal column's 10.05 in the same
-    row, while Froment's own text says the three "differ only by a few percent"
-    and the penetration value lies between the film and surface-renewal values
-    at both limits. Neither conclusion needs any computation: they follow from
-    the printed digits of the other two columns. The page also computes all
+    HEAD AT EVERY ONE OF THE SIX gamma. One cell is impossible as printed: at
+    gamma = 0.01 the value is 0.94, and an enhancement factor cannot be below 1
+    (the other two columns of the row read 1.00). A second is out of order: at
+    gamma = 10 the value is 10.39, above the surface-renewal column's 10.05,
+    while the closed forms put penetration between film and surface renewal at
+    every gamma (10.04 here). On the printed digits alone the second is not
+    impossible: it is 3.4 % above 10.05, inside the "few percent" of Froment's
+    text (p. 353). The page also computes all
     eighteen cells and reports the deviations, and it repairs nothing.
     The FILM column is separately high by one unit in the last printed place at
     gamma = 0.3 (1.04 for gamma/tanh gamma = 1.0298) and at gamma = 3 (3.02 for

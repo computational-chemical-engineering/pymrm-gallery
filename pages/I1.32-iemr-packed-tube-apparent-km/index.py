@@ -229,13 +229,14 @@ say(f"**Abdul Halim, Szita and Baganz (2013) ran two enzymes, one at a time, on 
     f"the fitted Michaelis constant (the substrate concentration at half the maximum rate) of each falls when the flow is raised "
     f"from 2 to 30 µL/min: by about {B['printed_GA']:.0f} and {B['printed_ERY']:.0f} mM, read from their Fig. 8. They suggest a "
     f"liquid film around the beads, which a faster flow makes thinner, and call for further investigation. This page computes "
-    f"that a film that lets through what the first enzyme converts changes the constant of the second, whose printed capacity "
+    f"that a film that lets through what the first enzyme converts raises the constant of the second, whose printed capacity "
     f"(maximum rate per tube volume) is {B['capacity_ratio']:.0f} times lower, by at most about {B['same_ERY_bound']:.0f} mM in "
     f"the same kind of bed. The slower reaction draws too little substrate through the film to lower the concentration behind it by much, "
     f"so one such film cannot explain both falls. Their size is uncertain, as each constant is fitted to only four points, "
     f"and their cause is not established.**")
 say(f"**Where it holds.** The statement on one film for both enzymes assumes the same beads, tube and flow rates for both "
-    f"enzymes, both enzymes over the same part of the tube, a film coefficient for the second substrate of at least "
+    f"enzymes, both enzymes over the same part of the tube, one substrate in each rate (behind the same film the 10 mM "
+    f"methylbenzylamine could lower the second constant at low flow, against the trend of Fig. 8), a film coefficient for the second substrate of at least "
     f"{min(C0.film_ratios):.1f} times that of the first, and no film resistance at all at 30 µL/min, which favours the film most. "
     f"It needs no Sherwood number and no kinetics of the first enzyme. The statement for the first enzyme alone does depend on "
     f"a Sherwood number: a film gives it the change of Fig. 8 when Sh at 2 µL/min is as low as {B['sh_needed_GA'][0]:.3f} "
@@ -546,9 +547,9 @@ print(f"run time (here {time.time() - T_START:.0f} s; " + ", ".join(f"{k} {v:.1f
 #
 # - **Before reading a flow-dependent $K_{m(app)}$ as a film, compute the change that the same film gives another reaction in the
 #   same bed.** Find the film coefficient from the first reaction with `one_root` and `film_km_app` (or `BedAndBead` when the bead interior
-#   counts; for your own feeds pass `feeds=` to `film_km_app`, which then does not read the series name). Take the capacity and the constant
-#   fitted at the highest flow rate, where the film counts least; the film coefficient then comes out too high if a film is still felt there, but
-#   the change it predicts for the second reaction stays close. Then apply the film to the second. If the second reaction shows a much larger change, one film is not the common cause.
+#   counts; for your own feeds pass `feeds=` to `film_km_app`, which then does not read the series name). Take the constant and the capacity
+#   (the intercept of `lilly_hornby` divided by `residence_time`) from the line at the highest flow rate, where the film counts least; the film coefficient then comes out too high if a film is still felt there, but
+#   the change it predicts for the second reaction stays close. Then apply the film to the second. If the second reaction shows a much larger change, also beyond the uncertainty of its fits, one film is not the common cause.
 # - **Plot product against residence time, look whether it goes through zero, and measure a blank.** Do this at low conversion: at higher
 #   conversion the curve bends and a straight line through the first points misses zero without any offset. If the blank is the same in every sample,
 #   subtract it before the fit.

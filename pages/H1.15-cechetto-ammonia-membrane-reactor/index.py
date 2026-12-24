@@ -31,15 +31,16 @@
 #
 # **Hydrogen stops passing a palladium membrane when its pressure in the gas has fallen to the pressure behind it,
 # so for a feed of pure ammonia, without sweep and with only hydrogen behind the membrane, the feed pressure and the pressure behind the membrane alone set a
-# highest possible recovery. At 450 °C
-# and the lowest feed flow tested, doubling the feed pressure recovered more hydrogen than any better membrane or
-# catalyst could have: from 3 to 6 bar, with 1 bar behind the membrane, the measured recovery rose by 13.8 points,
+# highest possible recovery. At 450 °C, the lowest feed flow tested and 1 bar behind the membrane,
+# doubling the feed pressure recovered more hydrogen than any better membrane or
+# catalyst could have: from 3 to 6 bar the measured recovery rose by 13.8 points,
 # while at 3 bar it was only 4.7 points below that limit. This is arithmetic on the printed measurements; the paper
 # has no reactor model. At 5 bar and twice the feed flow little or nothing of this advantage is left: in this
 # page's fitted reactor models twice the feed pressure then gains about as much as twice the membrane and catalyst.**
 #
-# The other measured doubling, 2 to 4 bar, gained 36.8 points where 16.9 were open. At 2 to 6 bar and 0.5 L_N/min
-# the gas leaves with 1.07 to 1.19 bar of hydrogen. At 400 °C and 4 bar the reactor ends 37.3 points below its limit,
+# The other doubling measured with 1 bar behind the membrane, 2 to 4 bar, gained 36.8 points where 16.9 were open. A third, 1 to 2 bar
+# under vacuum (Fig. 7), gained only a few points; it cannot be set against its limit, because the permeate pressure is not printed.
+# In the 450 °C runs of Table 3 (2 to 6 bar, 0.5 L_N/min) the gas leaves with 1.07 to 1.19 bar of hydrogen. At 400 °C and 4 bar the reactor ends 37.3 points below its limit,
 # and no doubling of the pressure was measured there.
 
 # %%
@@ -116,7 +117,7 @@ def clock(name, t0):
 # side. Nitrogen stays behind and dilutes what is left, so the hydrogen pressure falls along the bed. Where it meets
 # the permeate pressure, permeation stops: the recovery has a ceiling that no membrane and no catalyst can pass.
 #
-# The paper reports experiments: conversion, recovery and purity at 400 to 450 °C, 2 to 6 bar (1 to 4 bar under vacuum) and 0.5 to
+# The paper reports experiments: conversion, recovery and purity at 400 to 450 °C, 2 to 6 bar (down to 1 bar under vacuum) and 0.5 to
 # 1.0 L_N/min, with the permeate at atmospheric pressure or under vacuum. It explains its trends itself, and this page
 # puts numbers on that explanation; it does not correct it. The paper says that recovery rises with pressure "As the
 # driving force for hydrogen separation is higher" (p. 5), that vacuum raises that driving force (pp. 4, 6, 8), that a
@@ -584,7 +585,8 @@ say("Doubling the feed pressure instead of halving the permeate pressure is wort
     "These are margins at the printed recoveries. With the recovery at 1.0 L_N/min <<s1:.1f>> or <<s2:.1f>> points higher, the largest margin of half the permeate pressure over twice the reactor "
     "becomes <<h1:.1f>> or <<h2:.1f>> points, above the CHOSEN 1 point. The closures with a positive margin then number <<m1:d>> and <<m2:d>> of <<n:d>>. "
     "Twice the feed pressure is more sensitive: with the recovery <<s1:.1f>> or <<s2:.1f>> points higher it gains <<a0:+.2f>> to <<a1:+.2f>> or <<b0:+.2f>> to <<b1:+.2f>> points more than twice the reactor, "
-    "positive in all <<n:d>> closures; with the recovery as much lower it gains less in all <<n:d>>. **At 1.0 L_N/min the repeatability of the runs, not the choice of closure, decides between these two.**",
+    "positive in all <<n:d>> closures; with the recovery as much lower it gains less in all <<n:d>>. **At 1.0 L_N/min the runs do not settle which of these two gains more: at the printed recovery that depends on the closure (twice the feed pressure is ahead in <<k0:d>> of <<n:d>>), and a recovery <<s1:.1f>> points higher or lower gives all <<n:d>> the same sign.**",
+    k0=sum(v > 0 for v in PRESS10),
     a0=min(PHIGH[M.SHIFTS[0]]), a1=max(PHIGH[M.SHIFTS[0]]), b0=min(PHIGH[M.SHIFTS[1]]), b1=max(PHIGH[M.SHIFTS[1]]),
     p0=min(PRESS10), p1=max(PRESS10), p2=min(PRESS06), p3=max(PRESS06), s1=M.SHIFTS[0], s2=M.SHIFTS[1], h1=max(HIGH[M.SHIFTS[0]]), h2=max(HIGH[M.SHIFTS[1]]),
     m1=sum(v > 0 for v in HIGH[M.SHIFTS[0]]), m2=sum(v > 0 for v in HIGH[M.SHIFTS[1]]), n=len(DESCRIBE))

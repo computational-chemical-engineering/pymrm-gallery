@@ -128,12 +128,32 @@
     },
     "wilke_N1_gap": {
       "kind": "value",
-      "value": -0.4083257999609371,
+      "value": -0.19928422671092405,
       "rtol": 1e-06
     },
     "wilke_N2_gap": {
       "kind": "value",
+      "value": -0.17065004476425116,
+      "rtol": 1e-06
+    },
+    "wilke_if_N1_gap": {
+      "kind": "value",
+      "value": -0.4083257999609371,
+      "rtol": 1e-06
+    },
+    "wilke_if_N2_gap": {
+      "kind": "value",
       "value": -0.4198015910254611,
+      "rtol": 1e-06
+    },
+    "D_rms_wilke_if": {
+      "kind": "value",
+      "value": 0.014151742397373738,
+      "rtol": 1e-06
+    },
+    "D_paired_t_wilke_if": {
+      "kind": "value",
+      "value": -2.8157095020925027,
       "rtol": 1e-06
     },
     "D_n_data": {
@@ -231,7 +251,7 @@
     },
     "D_rms_wilke": {
       "kind": "value",
-      "value": 0.014151742397373738,
+      "value": 0.01699757475983266,
       "rtol": 1e-06
     },
     "D_rms_binary": {
@@ -256,7 +276,7 @@
     },
     "D_paired_t_wilke": {
       "kind": "value",
-      "value": -2.8157095020925027,
+      "value": -0.30071275041653306,
       "rtol": 1e-06
     },
     "D_paired_t_binary": {
@@ -304,17 +324,17 @@
     },
     "mean_dr2_wilke_acetone": {
       "kind": "value",
-      "value": -0.00016267074328243925,
+      "value": 7.64155884626032e-07,
       "rtol": 1e-06
     },
     "mean_dr2_wilke_methanol": {
       "kind": "value",
-      "value": -0.00011284700105537147,
+      "value": -7.072327846172317e-05,
       "rtol": 1e-06
     },
     "mean_dr2_wilke_air": {
       "kind": "value",
-      "value": 8.612354509912918e-06,
+      "value": 6.42797452373298e-05,
       "rtol": 1e-06
     },
     "mean_dr2_binary_acetone": {
@@ -359,7 +379,7 @@
     },
     "dd_wilke": {
       "kind": "value",
-      "value": 0.00018612666588665658,
+      "value": 0.0014114009130351338,
       "rtol": 1e-06
     },
     "verdict_pattern": {
@@ -383,6 +403,24 @@
       "kind": "value",
       "value": 1.829386407326865,
       "rtol": 1e-06
+    },
+    "D_station_t_linear": {
+      "kind": "value",
+      "value": 5.066710106028117,
+      "rtol": 1e-06
+    },
+    "D_station_t_binary": {
+      "kind": "value",
+      "value": 4.2748160234774435,
+      "rtol": 1e-06
+    },
+    "D_count_farther_linear": {
+      "kind": "exact",
+      "value": 19
+    },
+    "D_count_farther_binary": {
+      "kind": "exact",
+      "value": 17
     },
     "n_fail": {
       "kind": "exact",
@@ -777,7 +815,7 @@
       "0.0188"
     ],
     "D_rms_wilke": [
-      "0.0142"
+      "0.0170"
     ],
     "D_ratio_t_friction": [
       "1.72"
@@ -811,6 +849,18 @@
     ],
     "D_series_t_binary": [
       "1.83"
+    ],
+    "D_station_t_linear": [
+      "5.07"
+    ],
+    "D_station_t_binary": [
+      "4.27"
+    ],
+    "D_count_farther_linear": [
+      "19"
+    ],
+    "D_count_farther_binary": [
+      "17"
     ],
     "D_count_within_2u_ms": [
       "5"
@@ -954,6 +1004,38 @@
       "interface composition swapped (acetone and methanol)",
       "Example 8.6.1 bootstrap at the top composition",
       "D12 divided by 3"
+    ],
+    "wilke_if_N1_gap": [
+      "D13 and D23 swapped",
+      "interface composition swapped (acetone and methanol)",
+      "Example 8.6.1 bootstrap at the top composition",
+      "D12 divided by 3"
+    ],
+    "wilke_if_N2_gap": [
+      "D13 and D23 swapped",
+      "interface composition swapped (acetone and methanol)",
+      "Example 8.6.1 bootstrap at the top composition",
+      "D12 divided by 3"
+    ],
+    "D_rms_wilke_if": [
+      "D13 and D23 swapped",
+      "interface composition swapped (acetone and methanol)",
+      "z measured from the tube top",
+      "air triangles read at the bounding-box centre (+0.0086)",
+      "Example 8.6.1 bootstrap at the top composition",
+      "D12 divided by 3",
+      "missing air marker of station 1 filled by closure",
+      "stations without an air marker dropped"
+    ],
+    "D_paired_t_wilke_if": [
+      "D13 and D23 swapped",
+      "interface composition swapped (acetone and methanol)",
+      "z measured from the tube top",
+      "air triangles read at the bounding-box centre (+0.0086)",
+      "Example 8.6.1 bootstrap at the top composition",
+      "D12 divided by 3",
+      "missing air marker of station 1 filled by closure",
+      "stations without an air marker dropped"
     ],
     "D_n_data": [
       "missing air marker of station 1 filled by closure",
@@ -1287,6 +1369,35 @@
       "D12 divided by 3",
       "missing air marker of station 1 filled by closure",
       "stations without an air marker dropped"
+    ],
+    "D_station_t_linear": [
+      "D13 and D23 swapped",
+      "interface composition swapped (acetone and methanol)",
+      "z measured from the tube top",
+      "air triangles read at the bounding-box centre (+0.0086)",
+      "D12 divided by 3",
+      "missing air marker of station 1 filled by closure",
+      "stations without an air marker dropped"
+    ],
+    "D_station_t_binary": [
+      "D13 and D23 swapped",
+      "interface composition swapped (acetone and methanol)",
+      "z measured from the tube top",
+      "air triangles read at the bounding-box centre (+0.0086)",
+      "D12 divided by 3",
+      "missing air marker of station 1 filled by closure",
+      "stations without an air marker dropped"
+    ],
+    "D_count_farther_linear": [
+      "interface composition swapped (acetone and methanol)",
+      "z measured from the tube top",
+      "missing air marker of station 1 filled by closure",
+      "stations without an air marker dropped"
+    ],
+    "D_count_farther_binary": [
+      "D13 and D23 swapped",
+      "interface composition swapped (acetone and methanol)",
+      "z measured from the tube top"
     ],
     "n_fail": [
       "interface composition swapped (acetone and methanol)",

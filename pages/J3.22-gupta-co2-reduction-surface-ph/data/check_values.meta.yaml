@@ -1,0 +1,30 @@
+dataset_id: check-values
+title: "Independent check values for the page's functions (electron count, bulk states, surface states, the two limits, migration, the pulse, and CO2 + H2O)"
+status: complete
+source:
+  authors: ["Gupta, N.", "Gattrell, M.", "MacDougall, B."]
+  year: 2006
+  title: "Calculation for the cathode surface concentrations in the electrochemical reduction of CO2 in KHCO3 solutions"
+  container: "Journal of Applied Electrochemistry 36(2), 161-172"
+  doi: 10.1007/s10800-005-9058-y
+  access: >
+    The equations are Eqs. 6-9 and 15-24 of the paper with its Tables 1-4 (pp. 163-164), with hydrogen counted in Eq. 16 and the coefficients of
+    HCO3- and CO3(2-) interchanged unless a row name says otherwise. The rate constant of CO2 + H2O is that of Weng et al.
+    (2018), Table 1. The values are computed from these equations by other routes, not read from the papers.
+  licence: "computed values (no text, figure or page image reproduced)"
+acquisition:
+  method: computed by a second route, not by the page
+  resolution: "up to 12 significant digits; rows with CO2 + H2O or another k1f in the pulse have 3 or 4 decimals; each row's rtol is the agreement the page must reach"
+  operator: >
+    Claude Opus 5.6 (assisted): the plan agent's script j322_check_values.py (numpy and scipy: solve_bvp collocation, algebra for the limits, finite volumes with BDF for
+    the pulse) and, for the rows with "water" and the pulse rows with another k1f, the plan check's own code (finite volumes, backward Euler with step doubling). No pymrm, no page code. 2026-12-24
+  date: 2026-12-24
+  estimated_error: "pH rows within the page's own mesh error of 3e-5 at the base case; the rows with 3 or 4 decimals are rounded and carry their code's time-step error, inside the rtol"
+conditions: >
+  0.5 M KHCO3, 50 A/m2, a layer of 0.1 mm, Table 3, reference viscosity 1.003 mPa s, k2f = 1e8 1/(M s), unless the
+  row name says otherwise; the pulse has 0.1 M, 50 and 0 A/m2, 5 s and 5 s; kw = 0.0371 1/s in the rows with "water".
+notes: "60 rows; the output of the scripts, unchanged."
+columns:
+  - {name: name, unit: "-", description: "quantity; concentration, current density and layer thickness are in the row name; CO2 in mol/L"}
+  - {name: value, unit: "-", description: "value computed by the second route"}
+  - {name: rtol, unit: "-", description: "relative tolerance the page must meet"}

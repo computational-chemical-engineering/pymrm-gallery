@@ -286,6 +286,30 @@
       "value": 54.13068377462956,
       "rtol": 0.001
     },
+    "c17_gap400": {
+      "kind": "bound",
+      "value": 0.01706532460076257,
+      "min": 0.01,
+      "basis": "chosen",
+      "note": "X_S with 400 parts minus 20, plug flow zone, a = 17.5, Z0 = 0.0148"
+    },
+    "c17_gap400_value": {
+      "kind": "value",
+      "value": 0.01706532460076257,
+      "rtol": 0.001
+    },
+    "c17_vs_tank": {
+      "kind": "bound",
+      "value": 1.524266877443145,
+      "min": 1.0,
+      "basis": "chosen",
+      "note": "X_S of the semi-batch reactor with the plug flow zone over the steady tank, same a, F, Da-bar"
+    },
+    "c17_vs_tank_value": {
+      "kind": "value",
+      "value": 1.524266877443145,
+      "rtol": 0.001
+    },
     "c17_short": {
       "kind": "exact",
       "value": 4,
@@ -345,7 +369,23 @@
       "rtol": 0.001
     }
   },
-  "quoted": {},
+  "quoted": {
+    "c1_within_unit": [
+      "126"
+    ],
+    "c1_total": [
+      "130"
+    ],
+    "c10_value_a10": [
+      "0.0045"
+    ],
+    "c17_gap400_value": [
+      "0.017"
+    ],
+    "c14_both": [
+      "133"
+    ]
+  },
   "breaks": {
     "c0_rate": [
       "vortex lifetime 10 instead of 12"
@@ -482,6 +522,19 @@
     "c17_value": [
       "plug flow zone with Z0 = 0.0074"
     ],
+    "c17_gap400": [
+      "plug flow zone: 100 parts instead of 20 against 400"
+    ],
+    "c17_gap400_value": [
+      "plug flow zone with Z0 = 0.0074",
+      "plug flow zone: 100 parts instead of 20 against 400"
+    ],
+    "c17_vs_tank": [
+      "plug flow zone with Z0 = 0.0074"
+    ],
+    "c17_vs_tank_value": [
+      "plug flow zone with Z0 = 0.0074"
+    ],
     "c17_short": [
       "plug flow zone with Z0 = 0.0074"
     ],
@@ -514,7 +567,7 @@
     ]
   },
   "rows": {
-    "defined": 28,
-    "recorded": 28
+    "defined": 29,
+    "recorded": 29
   }
 }

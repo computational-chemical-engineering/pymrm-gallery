@@ -1,0 +1,67 @@
+# Page metadata. Validated against models.yaml by scripts/check_metadata.py.
+# models.yaml is canonical; this file must not contradict it.
+id: J3.52
+slug: smith-dmello-na-ion-desalination
+title: "Smith and Dmello (2016): a sodium-ion desalination cell, and what a faster reaction would save"
+section: J
+status: published
+tier: T1
+priority: P3
+structures: [S4, S6, S7, S10]
+phases: [liquid-solid]
+
+authors:
+  - name: "PyMRM Gallery contributors"
+    orcid: null
+
+reference:
+  authors: ["Smith, K. C.", "Dmello, R."]
+  year: 2016
+  title: "Na-Ion Desalination (NID) Enabled by Na-Blocking Membranes and Symmetric Na-Intercalation: Porous-Electrode Modeling"
+  container: "Journal of The Electrochemical Society 163(3), A530-A539"
+  doi: "10.1149/2.0761603jes"
+  note: >
+    Read from the page images: Eqs. 1-3 (p. A531), Eqs. 4-6, boundary conditions and rate constants (p. A532), geometry,
+    scheme and the reservoir validation (p. A533), the runs and the text on kinetics (p. A534), Tables II and III (p. A535),
+    Figs. 2, 5, 7 and 8. The authors' Comment, doi 10.1149/2.0601610jes, corrects the sign in the membrane relation, two
+    factors of porosity and the pore velocity; the page uses the corrected relations. K. C. Smith, Electrochimica Acta
+    230, 333 (2017), was read as a manuscript for the moving reaction zone. No PDF and no page image is stored in the repository.
+
+pymrm_min_version: "3.4.1"
+runtime_seconds: 153
+datasets:
+  - smith-dmello-2016-fig2-ocp-nmo.csv
+  - smith-dmello-2016-fig2-ocp-ntp.csv
+  - smith-dmello-2016-fig5.csv
+  - smith-dmello-2016-fig7.csv
+  - smith-dmello-2016-fig8.csv
+  - smith-dmello-2016-tables2-3.csv
+  - offline_shares.csv
+  - refined_runs.csv
+  - offline_runs.csv
+  - check_values.csv
+
+validation:
+  - "every row of the check table (other codes, no pymrm) is met within its rtol before the first result; the two reaction parts are met by runs refined in all three directions, stored in refined_runs.csv, and the error of the page's grid is printed beside them"
+  - "the parts of the cell voltage add up to the voltage, and the salt balance closes, both to round-off"
+  - "a closed form for the salt removal against 31 removals drawn in the paper"
+  - "the closed form for a flat potential against a marched front"
+  - "observed order along the channel, Newton tolerance and Jacobian"
+  - "each claim has a break row that moves it"
+
+adds: >
+  A split of the cell voltage that closes to round-off, the comparison of the two cells with fast reactions, runs with the
+  slope of the potential (and with it the cut-off voltage) changed, the faster reaction in a thinner NaTi2(PO4)3 electrode, a closed form for the cost
+  of a single front and one for the salt removal.
+  pymrm supplies the operators, BlockLayout, newton and the checks; the closed forms are NumPy and SciPy.
+
+agreement: >
+  Four energies of Tables II and III are met within 3.1 % <!-- claim: table3_worst -->, all low, with the rate constants of the NTP rows of Table III interchanged as
+  the paper's text requires; a coarser grid in the paper may explain the misses; this is not established. In Fig. 5d the NMO cell
+  is met less well than the NTP cell, and at the highest current compared the order of the two cells differs from the paper's.
+  The values are printed on the page and checked by CI.
+
+caveats: >
+  All data are model results of the paper, not measurements. The equilibrium potentials are digitised, and the conductivity against
+  concentration and the salt flux at the membrane are not printed and are CHOSEN. 51 A/m2, full energy recovery, one salinity and water recovery, first cycle;
+  the page's grid gives the reaction loss about 2 to 3 % low against refined runs.

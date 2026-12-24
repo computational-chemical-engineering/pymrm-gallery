@@ -1,0 +1,30 @@
+dataset_id: check-values
+title: "Independent check values for the page's functions (inputs, kernels, sizes at the upper port and at equilibrium, approach, dispersion)"
+status: complete
+source:
+  authors: ["Prince, M. J.", "Blanch, H. W."]
+  year: 1990
+  title: "Bubble coalescence and break-up in air-sparged bubble columns"
+  container: "AIChE Journal 36(10), 1485-1499"
+  doi: 10.1002/aic.690361004
+  access: >
+    The kernels are those of the paper: Eqs. 6 to 20 (pp. 1486-1488), Eqs. 25 to 32 (pp. 1489 and 1490), Eq. A5
+    (p. 1499). The hold-up is Eq. 11 of Akita and Yoshida (1973), the second break-up law Eqs. 27 and 28 of Luo and
+    Svendsen (1996), the dispersion Eq. 1 of Deckwer et al. (1974). The balance in height is the page's own. The values
+    are computed from these equations by a second route, not read from the paper.
+  licence: "computed values (no text, figure or page image reproduced)"
+acquisition:
+  method: computed by a second route, not by the page
+  resolution: "12 significant digits; each row's rtol is the agreement the page must reach"
+  operator: "Claude Opus 5.6 (assisted): the plan agent's script f28_check_values.py (numpy and scipy: kernels in SI units, eddy integral in the wave number, collocation of the size distribution at Gauss points in v^(1/3) without classes, BDF or Chebyshev points in height; no pymrm, no page code), 2026-12-24"
+  date: 2026-12-24
+  estimated_error: "none beyond floating point for the closed forms and quadratures; balance rows from two panel sets that agree to a tenth of the rtol"
+conditions: >
+  Water at 25 C (72.0 dyn/cm, 0.997 g/cm3, 0.00893 cm2/s, CHOSEN), 1 atm above 2 m of water, column diameter 27 cm;
+  lower-port volumes of Fig. 6 (digitised on page J2.9), exponential distribution there; c = 1, 2, 3 is the factor on the
+  ratio of drainage to contact time; T = 1.746 cm/s and c = 2.
+notes: "162 rows; the script's output, unchanged. The readings of the kernels, the hold-up law, the single rise velocity and the exponential start are shared with the page, so the table does not test them."
+columns:
+  - {name: name, unit: "-", description: "quantity; units as in the row name; gas velocity in cm/s in the name"}
+  - {name: value, unit: "-", description: "value computed by the second route"}
+  - {name: rtol, unit: "-", description: "relative tolerance the page must meet"}

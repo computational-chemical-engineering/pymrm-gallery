@@ -1,0 +1,30 @@
+dataset_id: check-values
+title: "Independent check values for the page's functions (properties, reductions, flux ratios and the reactive film)"
+status: complete
+source:
+  authors: ["Bishnoi, S.", "Rochelle, G. T."]
+  year: 2000
+  title: "Absorption of carbon dioxide into aqueous piperazine: reaction kinetics, mass transfer and solubility"
+  container: "Chemical Engineering Science 55, 5531-5543, Table 4 and Eqs. 4, 5 and 23"
+  doi: "10.1016/S0009-2509(00)00182-2"
+  access: "Institutional subscription (lawful access; journal page = PDF page + 5530). No PDF and no page image is stored in this repository."
+  licence: "all rights reserved (facts transcribed; tables not reproduced as images)"
+secondary_source: "Derks et al. (2006), doi 10.1016/j.ces.2006.07.009, Tables 2 to 9 and Eqs. 7 to 13 and B.6 (repository copy); Jassim et al. (2007), doi 10.1021/ie051104r, Eqs. 17 to 22"
+acquisition:
+  method: computed by a second route, not by the page
+  resolution: "12 significant digits or fewer; each row's rtol is the agreement the page must reach"
+  operator: "Claude Opus 5.6 (assisted): the plan agent's script c225_check_values.py and the plan checker's script pc5_rows.py (numpy and scipy; film by collocation of the one-equation form with solve_bvp; no pymrm, no page code), 2026-12-24"
+  date: 2026-12-24
+  estimated_error: "none beyond floating point for the algebraic rows; film rows at rtol 1e-6 to 1e-5; F40rev and REV rows come from the one-line film formula and carry its difference from the full film"
+conditions: >
+  Test condition 298.15 K, 0.6 kmol/m3 piperazine, Hatta number 373, unloaded, at 550 Pa (T_ rows) and 46300 Pa (HP_ rows);
+  the eight series of Derks et al. for the other rows.
+notes: >
+  73 rows, unchanged. K_k2dc: constants from the DeCoursey formula, m3/(mol s). F_set_series: predicted over measured flux,
+  exponential of the mean logarithm. D_n: runs with E_inf > 1.2 E. D_hogfactor: approximate reversible route over the
+  irreversible constant. The rows other than the film rows follow the same algebra as the page: they guard its transcription and
+  coding, not its method.
+columns:
+  - {name: name, unit: "-", description: "quantity"}
+  - {name: value, unit: "-", description: "value computed by the second route; SI units, concentrations in kmol/m3, k2 in m3/(mol s)"}
+  - {name: rtol, unit: "-", description: "relative tolerance the page must meet"}

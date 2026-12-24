@@ -61,5 +61,6 @@ agreement: >
   evenly, does not give the changes read from Fig. 8. The values are printed on the page and checked by CI.
 
 caveats: >
-  Voidage, diffusivities, bead porosity and the constants of the co-substrates are not printed: they are CHOSEN or scanned. The fits
+  Voidage and diffusivities are not printed: they are CHOSEN or scanned. Bead porosity and the constants of the co-substrates are
+  not printed either and are not in the model. The fits
   rest on digitised points without error bars. The cause of the flow dependence is not established.

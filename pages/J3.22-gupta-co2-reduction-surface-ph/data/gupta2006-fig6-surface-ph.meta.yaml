@@ -1,0 +1,48 @@
+dataset_id: gupta2006-fig6-surface-ph
+title: 'Fig. 6 of Gupta et al. (2006): surface pH against KHCO3 concentration'
+status: complete
+source:
+  authors:
+  - Gupta, N.
+  - Gattrell, M.
+  - MacDougall, B.
+  year: 2006
+  title: Calculation for the cathode surface concentrations in the electrochemical reduction of CO2 in KHCO3 solutions
+  container: Journal of Applied Electrochemistry 36(2), 161-172
+  doi: 10.1007/s10800-005-9058-y
+  access: PDF held outside the repository, lawful access. No PDF and no page image is stored in this repository.
+  licence: all rights reserved (facts extracted; no figure or page image is reproduced)
+acquisition:
+  method: digitised
+  resolution: "0.004 pH per pixel (600 dpi)"
+  figure: Fig. 6a and 6b, journal page 167
+  tool: poppler pdfimages + digitise_gupta.py (numpy, scipy.ndimage; kept with the maintainers' build notes)
+  procedure: 600 dpi one-bit image. Axes from the printed grid lines (pH 6 to 12, 0 to 2 M). Symbol centre = centre
+    of mass after an opening with a 13 px square that removes the lines. No model value enters the script.
+  operator: Claude Opus 5.6 (assisted)
+  date: '2026-12-24'
+  estimated_error: '+-0.01 pH for the symmetric symbols (50 and 150 A/m2; 1 px = 0.004). The bulk symbols are triangles,
+    whose centre of mass lies low: they read 0.02 to 0.04 below the pH recomputed from the constants; do not use
+    them for a verdict'
+  completeness: 'all 42 symbols: 7 concentrations, bulk, 50 and 150 A/m2, two layer thicknesses'
+conditions: MODEL results of the paper, not measurements. 25 C, 101.3 kPa CO2. The product mix is not stated in
+  the caption; p. 165 names Table 3 for the calculations at different current densities.
+columns:
+- name: panel
+  unit: '-'
+  description: a (0.01 cm) or b (0.001 cm)
+- name: delta_cm
+  unit: cm
+  description: boundary layer thickness
+- name: c_khco3_M
+  unit: mol/L
+  description: KHCO3 concentration
+- name: current_A_m2_or_bulk
+  unit: A/m2
+  description: current density, or the word bulk
+- name: pH
+  unit: '-'
+  description: pH at the electrode, or of the bulk
+redistribution_basis: >
+  Numerical values are facts, not protected by copyright; the points were extracted for scientific research. The
+  original figure image is not reproduced.

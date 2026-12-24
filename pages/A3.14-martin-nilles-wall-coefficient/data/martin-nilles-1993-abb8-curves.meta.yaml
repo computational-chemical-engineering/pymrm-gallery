@@ -20,8 +20,7 @@ acquisition:
   method: digitised
   resolution: '600 ppi render of the 300 ppi page scan'
   figure: Abb. 8, journal page 1471
-  tool: read by eye on the render by the planner; the notes are kept with the build (gallery-p-notes/a314_data/), not
-    in the repository
+  tool: read by eye on the render; no script, the digitised table is the record
   procedure: Points read on the drawn line pieces; axis lines at Pe = 1, 10, 100, 1000, 10000 and share 0, 0.5, 1.
   spot_check: >
     The builder read one point of each curve again by eye on a 600 ppi render shown at 0.6 of its size (D/d 3 at

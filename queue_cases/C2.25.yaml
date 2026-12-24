@@ -1,30 +1,27 @@
 id: C2.25
 section: C
-title: CO2 absorption into aqueous piperazine
 catalog_reference: Bishnoi & Rochelle, Chemical Engineering Science 55 (2000)
 priority: P1
 tier: T1
-structures: S3+S10
 status: needs-paper
+title: 'CO2 absorption into aqueous piperazine: a rate constant and the CO2 properties that belong to it'
+source_decision: 'DECIDED BY THE PLANNER 2026-12-24 FROM THE PAGE IMAGES (300 PPI). ORIGIN ON DISK (CES 55, 5531-5543, PAGE = PDF + 5530).
+  SECOND SOURCE DERKS ET AL. 2006 (CES 61, 6837-6854, REPOSITORY COPY, PAGE = PDF + 6835). THIRD, FOR THE N2O-CO2 CORRELATIONS ONLY, JASSIM ET AL.
+  2007 (IECR 46, 2823-2833). ALL RUNS ARE PRINTED AS TABLES (23 AND 158). THREE LEDGERS. NOTHING WAITS FOR A PAPER.'
+structures: [S3]
 reference:
   authors:
   - Bishnoi, S.
   - Rochelle, G. T.
   year: 2000
-  title: 'Absorption of carbon dioxide into aqueous piperazine: reaction kinetics,
-    mass transfer and solubility'
-  container: Chemical Engineering Science 55 5531-5543
-  doi: 10.1016/s0009-2509(00)00182-2
+  title: 'Absorption of carbon dioxide into aqueous piperazine: reaction kinetics, mass transfer and solubility'
+  container: Chemical Engineering Science 55, 5531-5543
+  doi: 10.1016/S0009-2509(00)00182-2
 paper:
-  on_disk: null
-  open_access: false
-  checked: '2026-12-13'
-blocker:
-  kind: paper
-  question: ''
-  detail: 'PDF not on disk; requested from zotero on 2026-12-13 (TR09 browser route).
-    Details and all references: docs/catalog-extension-2026-12.yaml.'
-  artifacts: []
-notes: 'Catalogue extension 2026-12-13. Data availability judged from abstracts: confirm
-  the paper prints its equations and data before building.'
-updated: '2026-12-13'
+  on_disk: '/home/eajfpeters/Zotero/data/storage/VKEL3VKR/Bishnoi - 2000 - Absorption of carbon dioxide into aqueous piperazine reaction kinetics, mass tra.pdf'
+  open_access: null
+  checked: '2026-12-24'
+blocker: null
+notes: 'The catalogue extension calls the reaction second order in piperazine and base-catalysed: both papers find first order in CO2 and in PZ.
+  Second source: Derks2006 repository copy (10.1016/j.ces.2006.07.009). The case file was stale (needs-paper, structures as a string).'
+updated: '2026-12-24'

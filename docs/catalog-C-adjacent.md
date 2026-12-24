@@ -105,7 +105,7 @@ CSD fronts are exactly where naive PBE discretisations smear.
 | J3.19 | Li-ion thermal runaway, oven test | Hatchard et al., *Journal of The Electrochemical Society* 148 (2001) | Cell temperature in oven tests | S1+S4 | T1 | P1 |
 | J3.20 | Concentrated LiPF6 electrolyte transport properties | Valoen & Reimers, *Journal of The Electrochemical Society* 152 (2005) | Conductivity, diffusivity and transference number | S4+S10 | T1 | P1 |
 | J3.21 | Vanadium flow battery capacity loss by crossover | Tang et al., *Journal of Power Sources* 196 (2011) | Capacity versus cycle number | S1 | T1 | P1 |
-| J3.22 | Planar CO2 electroreduction boundary layer | Gupta et al., *Journal of Applied Electrochemistry* 36 (2006) | Local pH and CO2 at the electrode | S3+S10 | T1 | P1 |
+| J3.22 | Planar CO2 electroreduction boundary layer | Gupta et al., *Journal of Applied Electrochemistry* 36 (2006) | Surface pH and CO2 against current density and in a current pulse | S3+S4 | T1 | P1 |
 | J3.23 | CO2 reduction gas-diffusion electrode (Burdyny-Smith) | Burdyny & Smith, *Energy & Environmental Science* 12 (2019) | Local pH and CO2 in the catalyst layer | S3+S10 | T2 | P1 |
 | J3.24 | Pseudo-2D sodium-ion cell (Chayambuka) | Chayambuka et al., *Electrochimica Acta* 404 (2022) | Discharge curves at several rates | S8+S10 | T3 | P1 |
 | J3.25 | Organic redox flow cell, 0-D cycling model | Modak & Kwabi, *Journal of The Electrochemical Society* 168 (2021) | Capacity retention under cycling | S1+S10 | T3 | P1 |
@@ -135,7 +135,7 @@ CSD fronts are exactly where naive PBE discretisations smear.
 | J3.49 | Silicon/graphite composite negative electrode DFN | Ai et al., *Journal of Power Sources* 527 (2022) | Voltage and per-material lithiation | S8+S10 | T3 | P2 |
 | J3.50 | Coupled degradation mechanisms in one cell model | O'Kane et al., *Physical Chemistry Chemical Physics* 24 (2022) | Capacity and resistance versus cycles | S8+S10+S1 | T2 | P3 |
 | J3.51 | 2-D flow-between capacitive deionization cell | Hemmatifar et al., *The Journal of Physical Chemistry C* 119 (2015) | Effluent concentration versus time | S6+S10+S4 | T2 | P3 |
-| J3.52 | Na-ion intercalation desalination cell | Smith & Dmello, *Journal of The Electrochemical Society* 163 (2016) | Effluent salt and energy per ion removed | S8+S10+S4 | T3 | P3 |
+| J3.52 | Na-ion intercalation desalination cell | Smith & Dmello, *Journal of The Electrochemical Society* 163 (2016) | Desalination energy and utilisation of Tables II and III | S4+S6+S7+S10 | T1 | P3 |
 | J3.53 | Double layer in CO2 electroreduction (GMPNP) | Bohra et al., *Energy & Environmental Science* 12 (2019) | Potential, cation and CO2 profiles near the cathode | S3+S10 | T3 | P3 |
 | J3.54 | Electrochemical pH-swing CO2 capture with quinones | Jin et al., *Energy & Environmental Science* 13 (2020) | Minimum work and capture per cycle | S1+S10 | T3 | P3 |
 
@@ -228,7 +228,7 @@ Added 2026-12-13 from a literature survey of 2000 to 2026 (plus missed earlier c
 
 | ID | Model | Canonical reference | Predicts | S | T | P |
 |---|---|---|---|---|---|---|
-| J8.1 | Vial freeze-drying, primary drying (Velardi-Barresi) | Velardi & Barresi, *Chemical Engineering Research and Design* 86 (2008) | Sublimation front and product temperature | S12+S3 | T1 | P1 |
+| J8.1 | Vial freeze-drying, primary drying (Velardi-Barresi) | Velardi & Barresi, *Chemical Engineering Research and Design* 86 (2008) | Sublimation front and product temperature | S12+S4+S7 | T1 | P1 |
 | J8.2 | Continuous spin freeze-drying with infrared heating | Van Bockstal et al., *European Journal of Pharmaceutics and Biopharmaceutics* 114 (2017) | Drying time and front position | S12+S3+S13 | T3 | P2 |
 
 
