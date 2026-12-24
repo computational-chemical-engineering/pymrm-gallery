@@ -105,7 +105,7 @@ CSD fronts are exactly where naive PBE discretisations smear.
 | J3.19 | Li-ion thermal runaway, oven test | Hatchard et al., *Journal of The Electrochemical Society* 148 (2001) | Cell temperature in oven tests | S1+S4 | T1 | P1 |
 | J3.20 | Concentrated LiPF6 electrolyte transport properties | Valoen & Reimers, *Journal of The Electrochemical Society* 152 (2005) | Conductivity, diffusivity and transference number | S4+S10 | T1 | P1 |
 | J3.21 | Vanadium flow battery capacity loss by crossover | Tang et al., *Journal of Power Sources* 196 (2011) | Capacity versus cycle number | S1 | T1 | P1 |
-| J3.22 | Planar CO2 electroreduction boundary layer | Gupta et al., *Journal of Applied Electrochemistry* 36 (2006) | Local pH and CO2 at the electrode | S3+S10 | T1 | P1 |
+| J3.22 | Planar CO2 electroreduction boundary layer | Gupta et al., *Journal of Applied Electrochemistry* 36 (2006) | Surface pH and CO2 against current density and in a current pulse | S3+S4 | T1 | P1 |
 | J3.23 | CO2 reduction gas-diffusion electrode (Burdyny-Smith) | Burdyny & Smith, *Energy & Environmental Science* 12 (2019) | Local pH and CO2 in the catalyst layer | S3+S10 | T2 | P1 |
 | J3.24 | Pseudo-2D sodium-ion cell (Chayambuka) | Chayambuka et al., *Electrochimica Acta* 404 (2022) | Discharge curves at several rates | S8+S10 | T3 | P1 |
 | J3.25 | Organic redox flow cell, 0-D cycling model | Modak & Kwabi, *Journal of The Electrochemical Society* 168 (2021) | Capacity retention under cycling | S1+S10 | T3 | P1 |

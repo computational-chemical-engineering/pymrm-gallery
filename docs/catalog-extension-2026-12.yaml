@@ -5750,20 +5750,20 @@ cases:
 - id: J3.22
   kind: new
   model: Planar CO2 electroreduction boundary layer
-  name: 'Planar CO2 electroreduction in bicarbonate: boundary-layer speciation and buffer capacity (Gupta, Gattrell
-    & MacDougall 2006; Hashiba et al. 2018)'
+  name: 'Planar CO2 electroreduction in bicarbonate: boundary-layer pH and CO2, steady and pulsed (Gupta, Gattrell &
+    MacDougall 2006)'
   technology: Aqueous CO2 electrolysis, catalyst screening in H-cells
   basis: authority
   evidence: 'Gupta et al. 655 citations: the reference 1-D Nernst-layer model with the CO2/HCO3-/CO3--/OH- equilibria
     used to interpret every H-cell measurement; Hashiba et al. (177) adds the effect of buffer capacity with measured
     data.'
-  reproduce: 1-D steady diffusion-reaction in the Nernst layer with finite-rate bicarbonate equilibria and a flux
-    boundary condition from the current density; surface pH and CO2 concentration vs current density (Gupta figures),
-    and partial current density vs buffer concentration (Hashiba data).
+  reproduce: 1-D diffusion-reaction in the Nernst layer, steady and with a pulsed current, with finite-rate reactions
+    of CO2, bicarbonate, carbonate and hydroxide and a flux boundary condition from the current density; surface pH
+    and CO2 against current density and in the pulse (Gupta figures).
   data: figures
   structures:
   - S3
-  - S10
+  - S4
   tier: T1
   priority: P1
   overlaps: J3.11 includes this boundary layer inside a GDE model. This case is the planar-electrode reference and
@@ -6942,9 +6942,9 @@ cases:
   - S10
   tier: T3
   priority: P2
-  overlaps: J3.22 (steady version), J3.11.
+  overlaps: J3.22 (steady, and a galvanostatic pulse), J3.11.
   pre2000: false
-  note: 'Pairs with J3.22: the same page code with a time loop.'
+  note: Pairs with J3.22, which already has the time loop.
   search_cluster: ECHEM
   references:
   - role: primary
