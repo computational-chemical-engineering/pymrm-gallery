@@ -68,5 +68,5 @@ agreement: >
 
 caveats: >
   The electrolyte comparisons are with digitised model curves of the paper, not with measurements, and neither
-  recombination constant is validated here. The current per C-rate, the initial lithium content and a time offset of
-  0.74 s are choices of the page. The interface kinetics and the cell voltage are not modelled.
+  recombination constant is validated here. The initial lithium content is read from Fig. 12, and a time offset of
+  0.74 s is a choice of the page. The interface kinetics and the cell voltage are not modelled.

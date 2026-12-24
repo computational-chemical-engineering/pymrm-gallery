@@ -37,10 +37,11 @@
 #
 # How well the curves fix the constant depends on the total lithium. At the measured 60.1 kmol/m3, with both
 # diffusivities, the mobile fraction and a time offset refitted, 0.90e-6 meets Fig. 11 to 0.1 mV rms, 0.8e-6 and
-# 1.0e-6 to 0.4 and 0.3 mV, and 0.5e-6 misses it by 1.5 mV. With the total free as well, 0.5e-6 to 1.1e-6 all
-# reach about 0.3 mV, but with totals from 17 to more than 1000 kmol/m3. What the curves fix is the rate at which
-# a small departure from equilibrium dies out, about 2.2e-2 1/s; the printed constant allows at most 3.6e-4 1/s,
-# because the total cannot be below the 17.2 kmol/m3 of mobile lithium that Fig. 12 draws. The curves are model
+# 1.0e-6 to 0.4 and 0.3 mV, and 0.5e-6 misses it by 1.5 mV. With the total free as well, but not
+# below the 17.2 kmol/m3 of mobile lithium that Fig. 12 draws at the lithium wall after 50 s, 0.5e-6 to 1.1e-6 all
+# reach about 0.3 mV, with totals from 17 to more than 1000 kmol/m3. What the curves fix is the rate at which a
+# small departure from equilibrium dies out, about 2.2e-2 1/s; the printed constant allows at most 3.6e-4 1/s with
+# such a total and the 10.8 kmol/m3 of mobile lithium that Fig. 12 draws before the discharge. The curves are model
 # curves of the paper (digitised), not measurements.
 
 # %%
@@ -159,11 +160,13 @@ def say(text):
 # **Assumptions of the paper:** one dimension, activities equal to concentrations, constant diffusivities,
 # electroneutrality, 25 C, no loss at the lithium metal.
 #
+# **Read from the paper's figures:** 1 C is 0.1 A/m2. The measured points of Fig. 5 (p. A219) stand at 16, 32, 64 and
+# 128 uA/cm2, and their charges at 3.0 V are those of the 1.6, 3.2, 6.4 and 12.8 C curves of Fig. 3. The lithium
+# content of the electrode in Fig. 12 rises between 20 and 50 s at a rate that is 5.11 A/m2. At 5.0 A/m2 the gap on
+# Fig. 11 without the time offset is 1.15 mV, outside the 1 mV rule.
+#
 # **CHOSEN by this page:**
 #
-# - 1 C is 0.1 A/m2. The paper gives 10 uAh and 1 cm2, but prints no current for a C-rate; the lithium content
-#   of the electrode in Fig. 12 rises between 20 and 50 s at a rate that is 5.11 A/m2. At 5.0 A/m2 the gap on
-#   Fig. 11 without the time offset is 1.15 mV, outside the 1 mV rule.
 # - The lithium content of the electrode at the start is read from Fig. 12; it is not printed there. Kazemi et al.
 #   print 11650 mol/m3 for this cell (x = 0.50), which gives 50.9 s for a full electrode surface in place of 50.6 s.
 # - One time offset of 0.74 s between the drawn 51.2 C curves of Figs. 11 and 12 and the model. Every verdict on
@@ -309,7 +312,7 @@ print(f"{'not used in any fit: Fig. 8a, 3.2 C loss at 1100 s, gap, mV':<68}{'':>
 print(f"\n{'loss of the electrolyte at 51.2 C, no offset, mV':<68}{'0.90e-6':>10}{'0.90e-8':>10}")
 for t_, k_ in ((50, "c10_loss_50s"), (M.T_OFF, "c10_loss_end")):
     print(f"  after {t_:5.2f} s{'':<52}{B[k_ + '_figure']:>10.2f}{B[k_ + '_printed']:>10.2f}")
-say(f"""**The drawn curves follow from Table II with 0.90e-6, not with the printed value.** Without any fitted number
+say(f"""**The drawn curves follow from Table II with 0.90e-6, not with the printed value.** Without a time offset or a refit
 the gap on Fig. 11 is {SF['rms11_no_offset']:.2f} mV rms against {SP['rms11_no_offset']:.1f} mV. The printed value also misses the rest
 period and the 3.2 C line, which no fit on this page uses.
 
