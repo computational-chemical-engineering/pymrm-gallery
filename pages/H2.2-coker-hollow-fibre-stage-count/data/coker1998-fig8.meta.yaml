@@ -1,0 +1,56 @@
+dataset_id: coker1998-fig8
+title: 'Fig. 8 of Coker, Freeman and Fleming (1998): residue recovery R''/F at fixed N2 purity, 5 and 10 bar'
+status: complete
+provenance_tier:
+  tier: 4
+  note: DIGITISED figure reads, not data tables.
+source:
+  authors:
+  - Coker, D. T.
+  - Freeman, B. D.
+  - Fleming, G. K.
+  year: 1998
+  title: Modeling multicomponent gas separation using hollow-fiber membrane contactors
+  container: AIChE Journal 44(6), 1289-1302
+  doi: 10.1002/aic.690440607
+  access: Publisher PDF held outside the repository, lawful access. No PDF and no page image is stored in this repository.
+  licence: all rights reserved (facts extracted; no figure or page image is reproduced)
+acquisition:
+  method: digitised
+  resolution: '300 ppi; 1 px = 0.069 percentage points'
+  figure: Fig. 8, journal page 1296
+  tool: poppler pdftoppm -r 300 + the planner's script digitise_coker.py (numpy, scipy), kept in the
+    build notes (gallery-sweep-notes/h22_data/), not in the repository
+  procedure: 300 ppi bilevel page scan. Frame lines located in pixels, axes linear between the frame lines. Each
+    symbol starts from a position read by eye and is refined by maximising the correlation with a drawn template
+    (ring, disc, square, open triangle; the centre is half the symbol height). No model value enters any read.
+  operator: planner (Claude Opus 5.6, assisted); sidecar brought to the repository schema by the builder
+  date: '2026-12-24'
+  estimated_error: +-0.14 percentage points (2 px; 1 px = 0.069)
+  completeness: all 32 symbols; the 99 % row at 10 bar lies on the 98 % row at 5 bar (template_corr about 0.5)
+conditions: Air separation, SIMULATION results of the paper, not measurements.
+columns:
+- name: feed_pressure_bar
+  unit: bar
+  description: feed pressure
+- name: n2_purity_pct
+  unit: '%'
+  description: N2 mole fraction of the residue (curve label)
+- name: purge_pct
+  unit: '%'
+  description: purge as percent of the residue flow
+- name: recovery_pct
+  unit: '%'
+  description: R'/F
+- name: marker
+  unit: '-'
+  description: marker shape
+- name: template_corr
+  unit: '-'
+  description: correlation of the image with the drawn template at the fitted position; low values are symbols touched
+    by a line or another symbol
+use: >
+  DIGITISED READING of simulated points: the 10 bar rows are compared with the page's recovery on the rule's stages and on 100 stages; the 5 bar rows are scored and decide nothing.
+redistribution_basis: >
+  Numerical values are facts, not protected by copyright (Feist, 1991); extraction for scientific research is
+  covered by Art. 15n Auteurswet (DSM Art. 3). No figure, table image or page image is reproduced.

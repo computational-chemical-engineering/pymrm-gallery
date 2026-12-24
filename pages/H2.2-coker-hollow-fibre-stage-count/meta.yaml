@@ -1,0 +1,70 @@
+# Page metadata. Validated against models.yaml by scripts/check_metadata.py.
+# models.yaml is canonical; this file must not contradict it.
+id: H2.2
+slug: coker-hollow-fibre-stage-count
+title: "Coker, Freeman and Fleming (1998): stage count and dew point in a hollow-fibre module"
+section: H
+status: planned
+tier: T1
+priority: P1
+structures: [S7, S10]
+phases: [gas]
+
+authors:
+  - name: "PyMRM Gallery contributors"
+    orcid: null
+
+reference:
+  authors: ["Coker, D. T.", "Freeman, B. D.", "Fleming, G. K."]
+  year: 1998
+  title: "Modeling multicomponent gas separation using hollow-fiber membrane contactors"
+  container: "AIChE Journal 44, 1289-1302"
+  doi: 10.1002/aic.690440607
+  note: >
+    Read from the page images (journal page = PDF page + 1288): assumptions (p. 1290), Eqs. 6 to 8 (p. 1292),
+    Eqs. 21 and 22 (p. 1293), Tables 1 and 2 (p. 1294), purge and recovery (p. 1295), Figs. 6 and 8 (p. 1296),
+    Fig. 10 and the four dew points (p. 1297), the example viscosity (p. 1302). No PDF and no page image is stored in
+    the repository.
+
+further_references:
+  - authors: ["Murphy, D. M.", "Koop, T."]
+    year: 2005
+    container: "Quarterly Journal of the Royal Meteorological Society 131, 1539-1565"
+    doi: 10.1256/qj.04.94
+    note: "Vapour pressure of ice (Eq. 7) and liquid water (Eq. 10); read."
+  - authors: ["IAPWS"]
+    year: 2011
+    container: "Revised Release on the Pressure along the Melting and Sublimation Curves of Ordinary Water Substance, R14-08(2011)"
+    note: "Eq. 6, the check on the ice formula; read."
+
+pymrm_min_version: "3.4.1"
+runtime_seconds: 127
+datasets:
+  - coker1998-fig6.csv
+  - coker1998-fig8.csv
+  - coker1998-fig10.csv
+  - check_values.csv
+
+validation:
+  - "every row of the check table (numpy and scipy, not the page's code) agrees within its rtol before the first claim"
+  - "the plug-flow limit by van Leer fluxes against an integration with a root search, four cases"
+  - "first order of the stages in ln x_w; second order of van Leer fluxes against a closed form at zero permeate pressure"
+  - "recoveries against the digitised symbols of Figs. 6 and 8"
+  - "each claim has a break row that moves it"
+
+adds: >
+  The upwind operator of pymrm on N cells is the paper's stage model, the same equations; ConvFluxTVD in its place gives a
+  second-order scheme for plug flow on the same cells. An ordinary boundary value solver finds the plug-flow limit too.
+  The page adds the size of the effect of the stage number on dew point, purge and membrane area.
+
+agreement: >
+  The recoveries of Fig. 6 are followed with 100 stages and those of Fig. 8 at 10 bar with the stages of the paper's rule;
+  the two figures point to different stage numbers, and the paper prints none. The four printed dew points are nearer to
+  100 stages than to plug flow at exactly 86 % N2; within the rounding of that label this holds for the two at 1,000 GPU
+  only. At a water permeance of 1,000 GPU, 100 stages ask for 8 to 9 % more membrane area than plug flow to reach -40 C
+  (over ice, at the residue pressure). The values are printed on the page and checked by CI.
+
+caveats: >
+  All results are simulations, in the paper and here. The paper prints no stage number for any figure and no dew-point formula,
+  phase or pressure. The page chooses ice below 0 C at the residue pressure and a viscosity of 2e-5 Pa s. At exactly 86 % N2
+  one printed dew point is missed by several kelvins on 100 stages; the rounding of that label can cover it, but the cause is not established. Plug flow is an assumption, not a measured module.

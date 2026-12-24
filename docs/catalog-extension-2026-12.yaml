@@ -2814,7 +2814,6 @@ cases:
     the multicomponent product composition figures (e.g. H2 recovery from refinery gas, air separation).
   data: figures
   structures:
-  - S2
   - S7
   - S10
   tier: T1

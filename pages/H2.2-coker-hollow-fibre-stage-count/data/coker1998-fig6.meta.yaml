@@ -1,0 +1,57 @@
+dataset_id: coker1998-fig6
+title: 'Fig. 6 of Coker, Freeman and Fleming (1998): residue recovery at fixed N2 purity against purge'
+status: complete
+provenance_tier:
+  tier: 4
+  note: DIGITISED figure reads, not data tables.
+source:
+  authors:
+  - Coker, D. T.
+  - Freeman, B. D.
+  - Fleming, G. K.
+  year: 1998
+  title: Modeling multicomponent gas separation using hollow-fiber membrane contactors
+  container: AIChE Journal 44(6), 1289-1302
+  doi: 10.1002/aic.690440607
+  access: Publisher PDF held outside the repository, lawful access. No PDF and no page image is stored in this repository.
+  licence: all rights reserved (facts extracted; no figure or page image is reproduced)
+acquisition:
+  method: digitised
+  resolution: '300 ppi; 1 px = 0.00055 in the recovery'
+  figure: Fig. 6, journal page 1296
+  tool: poppler pdftoppm -r 300 + the planner's script digitise_coker.py (numpy, scipy), kept in the
+    build notes (gallery-sweep-notes/h22_data/), not in the repository
+  procedure: 300 ppi bilevel page scan. Frame lines located in pixels, axes linear between the frame lines. Each
+    symbol starts from a position read by eye and is refined by maximising the correlation with a drawn template
+    (ring, disc, square, open triangle; the centre is half the symbol height). No model value enters any read.
+  operator: planner (Claude Opus 5.6, assisted); sidecar brought to the repository schema by the builder
+  date: '2026-12-24'
+  estimated_error: +-0.0011 (2 px; 1 px = 0.00055)
+  completeness: all 36 symbols (20 of R'/F, 16 of R''/F; one symbol serves both curves at no purge)
+conditions: Air separation, SIMULATION results of the paper, not measurements. Feed pressure not stated in the figure;
+  Table 1 lists 10 bara.
+columns:
+- name: n2_purity_pct
+  unit: '%'
+  description: N2 mole fraction of the residue (curve label)
+- name: purge_pct
+  unit: '%'
+  description: purge as percent of the residue flow
+- name: quantity
+  unit: '-'
+  description: R1 = R'/F (after the purge is removed), R2 = R''/F (at the module exit)
+- name: recovery
+  unit: '-'
+  description: recovery as plotted, fraction of the feed flow
+- name: marker
+  unit: '-'
+  description: marker shape
+- name: template_corr
+  unit: '-'
+  description: correlation of the image with the drawn template at the fitted position; low values are symbols touched
+    by a line or another symbol
+use: >
+  DIGITISED READING of simulated points: R'/F (quantity R1) is compared with the page's recovery on 100 stages and on the rule's stages. The R''/F rows (R2) are not used.
+redistribution_basis: >
+  Numerical values are facts, not protected by copyright (Feist, 1991); extraction for scientific research is
+  covered by Art. 15n Auteurswet (DSM Art. 3). No figure, table image or page image is reproduced.

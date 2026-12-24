@@ -230,7 +230,7 @@ Added 2026-12-13 from a literature survey of 2000 to 2026 (plus missed earlier c
 | ID | Model | Canonical reference | Predicts | S | T | P |
 |---|---|---|---|---|---|---|
 | H2.1 | Membrane processes for post-combustion CO2 capture | Merkel et al., *Journal of Membrane Science* 359 (2010) | CO2 purity, recovery and area with sweep | S2+S7+S10 | T1 | P1 |
-| H2.2 | Multicomponent hollow-fibre gas-separation module (Coker) | Coker et al., *AIChE Journal* 44 (1998) | Product compositions along the module | S2+S7+S10 | T1 | P1 |
+| H2.2 | Stage count and dew point in a hollow-fibre module (Coker) | Coker et al., *AIChE Journal* 44 (1998) | Recovery and dew point of dried air against purge | S7+S10 | T1 | P1 |
 | H2.3 | Gas permeation with real-gas and non-ideal effects | Scholz et al., *Industrial & Engineering Chemistry Research* 52 (2013) | Deviation from ideal module performance | S2+S7+S10 | T2 | P2 |
 | H2.4 | Fixed-carrier facilitated-transport membrane for CO2 | Hussain & Hagg, *Journal of Membrane Science* 359 (2010) | CO2 purity and area versus pressure ratio | S2+S7 | T3 | P3 |
 
