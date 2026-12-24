@@ -1,0 +1,46 @@
+dataset_id: hao-2002-fig3-kinks
+title: 'Fig. 3c and 3d: O2 at the two outermost cell centres of the drawn profile'
+status: complete
+provenance_tier:
+  tier: 6
+  note: 'DIGITISED points of a calculated curve: results of the authors'' program, not measurements.'
+source:
+  authors:
+  - Hao, X.
+  - Heijnen, J. J.
+  - van Loosdrecht, M. C. M.
+  year: 2002
+  title: Sensitivity analysis of a biofilm model describing a one-stage completely autotrophic nitrogen removal (CANON)
+    process
+  container: Biotechnology and Bioengineering 77(3), 266-277
+  doi: 10.1002/bit.10105
+  access: Publisher PDF held outside the repository, lawful access. No PDF and no page image is stored in this repository.
+  licence: all rights reserved (facts extracted; no figure or page image is reproduced)
+acquisition:
+  method: digitised
+  resolution: about 300 ppi (1-bit image embedded in the PDF), enlarged
+  figure: Fig. 3c and 3d (p. 270)
+  tool: poppler pdfimages, enlarged crop
+  procedure: Read by eye at the two kinks nearest to the surface, at the centres of the outer two of eight equal cells
+    (15/16 and 13/16 of 700 um). The values at 656.25 um were read twice, by the plan checker and by the builder, with
+    the same result.
+  operator: Claude Opus 5.6 (assisted)
+  date: '2026-12-24'
+  estimated_error: 0.005 (c) and 0.02 (d) g/m3
+conditions: Model output of the authors, DO 0.6 (c) and 2.0 (d) g/m3, 0.7 mm.
+columns:
+- name: panel
+  unit: '-'
+  description: panel of Fig. 3
+- name: DO_g_m3
+  unit: g O2/m3
+  description: oxygen in the liquid
+- name: z_um
+  unit: um
+  description: distance from the substratum
+- name: O2_g_m3
+  unit: g O2/m3
+  description: oxygen read at the kink
+use: The surface flux of oxygen under four rules (R2).
+redistribution_basis: Numerical values are facts, not protected by copyright (Feist, 1991); extraction for scientific
+  research is covered by Art. 15n Auteurswet (DSM Art. 3). No figure, table image or page image is reproduced.

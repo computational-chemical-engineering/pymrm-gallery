@@ -10571,6 +10571,31 @@ models:
       Read in full from the page images. Every equation, constant and initial value is printed. The difference
       formula of the original program is not; the readings of it differ in the last digits of the printed table.
     related: [J4.8, J4.1, J4.3, J3.18]
+  - id: J4.13
+    slug: hao-canon-biofilm
+    title: "Hao, Heijnen and van Loosdrecht (2002): an anammox film, and the grid behind its best oxygen level"
+    description: >
+      A biofilm in which ammonium oxidisers, nitrite oxidisers and anammox organisms share the depth, coupled to a stirred
+      bulk liquid, rebuilt from the printed rates and constants. On the ten grid points of the paper the model returns the
+      paper's best dissolved oxygen level and its rise with film thickness. On a resolved grid the level is lower and, with the
+      printed constants or this page's fit of three of them, rises by at most about a fifth from 0.7 to 1.5 mm at the paper's
+      standard load (1.23 g N/(m2 d)) and density; on the coarse grid oxygen crosses half a cell before it is used.
+    section: J
+    status: planned
+    tier: T1
+    priority: P1
+    structures: [S4, S5, S7]
+    phases: [liquid-solid]
+    predicts: [nitrogen removal, best dissolved oxygen level, species fractions over depth, effluent ammonium nitrite and nitrate]
+    reference:
+      authors: ["Hao, X.", "Heijnen, J. J.", "van Loosdrecht, M. C. M."]
+      year: 2002
+      container: "Biotechnology and Bioengineering 77(3), 266-277"
+      doi: 10.1002/bit.10105
+    pymrm_api: [construct_grad, construct_div, construct_convflux_upwind, BlockLayout, newton, checks.check_jacobian, checks.observed_orders]
+    data: {tier: 6, method: digitised, status: complete, note: "results of the paper's program read from its figures, not measurements"}
+    related: [J4.10, J4.8, J4.1, B1.4]
+
   - id: J4.15
     slug: kadam-cellulose-saccharification
     title: "Kadam, Rydholm and McMillan (2004): what saccharification runs say about sugar inhibition"

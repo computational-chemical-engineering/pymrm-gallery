@@ -1,0 +1,1233 @@
+{
+  "page": "J4.13",
+  "format": 2,
+  "env": {
+    "pymrm": "3.4.1",
+    "numpy": "2.5.4",
+    "scipy": "1.18.1",
+    "openblas_coretype": "default",
+    "threads": "1"
+  },
+  "metrics": {
+    "kink_ratio": {
+      "kind": "bound",
+      "value": 3.721160585092295,
+      "min": 3.0,
+      "basis": "chosen",
+      "note": "DIGITISED; misfit of the best other grid over that of 8 cells"
+    },
+    "closure": {
+      "kind": "bound",
+      "value": 1.734723475976807e-18,
+      "max": 1e-12,
+      "basis": "identity",
+      "note": "C1, rows of Table AI as read"
+    },
+    "cell8_gap": {
+      "kind": "bound",
+      "value": 1.1308605755488976e-05,
+      "max": 0.0005,
+      "basis": "chosen",
+      "note": "planned window, set with the values known"
+    },
+    "gap_N2": {
+      "kind": "bound",
+      "value": 0.0004183075109400747,
+      "max": 0.001,
+      "basis": "chosen",
+      "note": "planned window, set with the values known"
+    },
+    "gap_NH4": {
+      "kind": "bound",
+      "value": 0.004575447532599641,
+      "max": 0.01,
+      "basis": "chosen",
+      "note": "planned window, set with the values known"
+    },
+    "gap_JO2": {
+      "kind": "bound",
+      "value": 0.0005166683823178975,
+      "max": 0.002,
+      "basis": "chosen",
+      "note": "planned window, set with the values known"
+    },
+    "order_gap": {
+      "kind": "bound",
+      "value": 0.0806979398885117,
+      "max": 0.15,
+      "basis": "theory",
+      "note": "all orders in 0.8 to 1.1, as a distance from 0.95; planned window"
+    },
+    "order_floor": {
+      "kind": "bound",
+      "value": 727475419.9891852,
+      "min": 1000.0,
+      "basis": "tolerance",
+      "note": "error on 200 cells over the effect of the Newton tolerance"
+    },
+    "step_gap": {
+      "kind": "bound",
+      "value": 1.7951801017015837e-07,
+      "max": 1e-05,
+      "basis": "tolerance",
+      "note": "largest step 20 d instead of 40 d"
+    },
+    "jacobian": {
+      "kind": "bound",
+      "value": 5.230742684005367e-10,
+      "max": 1e-06,
+      "basis": "tolerance",
+      "note": "exact Jacobian against central differences"
+    },
+    "balance": {
+      "kind": "bound",
+      "value": 4.907311890178789e-10,
+      "max": 0.0001,
+      "basis": "tolerance",
+      "note": "reactor not quite steady at 2,000 d"
+    },
+    "eq1_gap": {
+      "kind": "bound",
+      "value": 1.7763568394002505e-15,
+      "max": 1e-09,
+      "basis": "identity",
+      "note": "Eq. 1 on the 8 cells"
+    },
+    "fig6_gap_printed": {
+      "kind": "bound",
+      "value": 0.054132530623761,
+      "max": 0.1,
+      "basis": "chosen",
+      "note": "planned window, set with the values known"
+    },
+    "fig6_gap_refitted": {
+      "kind": "bound",
+      "value": 0.07353484890731554,
+      "max": 0.1,
+      "basis": "chosen",
+      "note": "planned window, set with the values known"
+    },
+    "design8_DO_printed": {
+      "kind": "bound",
+      "value": 1.2823401801485914,
+      "min": 1.2,
+      "max": 1.4,
+      "basis": "chosen",
+      "note": "planned window, set with the values known"
+    },
+    "design8_N_printed": {
+      "kind": "bound",
+      "value": 82.11594792282293,
+      "min": 81.0,
+      "max": 83.0,
+      "basis": "chosen",
+      "note": "planned window, set with the values known"
+    },
+    "design8_NH4_printed": {
+      "kind": "bound",
+      "value": 93.64203044972584,
+      "min": 93.0,
+      "max": 95.0,
+      "basis": "chosen",
+      "note": "planned window, set with the values known"
+    },
+    "ratio8_printed": {
+      "kind": "bound",
+      "value": 2.035086028148095,
+      "min": 1.9,
+      "max": 2.2,
+      "basis": "chosen",
+      "note": "planned window, set with the values known"
+    },
+    "ratio8_refitted": {
+      "kind": "bound",
+      "value": 1.9305159411817692,
+      "min": 1.9,
+      "max": 2.2,
+      "basis": "chosen",
+      "note": "planned window, set with the values known"
+    },
+    "read_min": {
+      "kind": "bound",
+      "value": 0.939745902908587,
+      "min": 0.9,
+      "max": 1.3,
+      "basis": "chosen",
+      "note": "planned window, set with the values known"
+    },
+    "read_max": {
+      "kind": "bound",
+      "value": 1.216064457591384,
+      "min": 0.9,
+      "max": 1.3,
+      "basis": "chosen",
+      "note": "planned window, set with the values known"
+    },
+    "ratio200_printed": {
+      "kind": "value",
+      "value": 0.9975741672872657,
+      "rtol": 0.01
+    },
+    "ratio200_refitted": {
+      "kind": "value",
+      "value": 1.1989409913065598,
+      "rtol": 0.01
+    },
+    "rise_printed": {
+      "kind": "bound",
+      "value": 0.0019106422981201125,
+      "max": 0.2,
+      "basis": "chosen",
+      "note": "planned window, set with the values known"
+    },
+    "rise_refitted": {
+      "kind": "bound",
+      "value": 0.10838113909631769,
+      "max": 0.2,
+      "basis": "chosen",
+      "note": "planned window, set with the values known"
+    },
+    "split_rise_printed": {
+      "kind": "value",
+      "value": 0.075,
+      "rtol": 0.03
+    },
+    "split_rise_refitted": {
+      "kind": "value",
+      "value": -0.086,
+      "rtol": 0.03
+    },
+    "oc_min": {
+      "kind": "bound",
+      "value": 0.08161894808611322,
+      "min": 0.07,
+      "max": 0.12,
+      "basis": "chosen",
+      "note": "planned window, set with the values known"
+    },
+    "oc_max": {
+      "kind": "bound",
+      "value": 0.10884094301243148,
+      "min": 0.07,
+      "max": 0.12,
+      "basis": "chosen",
+      "note": "planned window, set with the values known"
+    },
+    "oc_min_refitted": {
+      "kind": "value",
+      "value": 0.078,
+      "rtol": 0.01
+    },
+    "oc_max_refitted": {
+      "kind": "value",
+      "value": 0.131,
+      "rtol": 0.01
+    },
+    "opt_gap": {
+      "kind": "bound",
+      "value": 0.009631487859901311,
+      "max": 0.02,
+      "basis": "chosen",
+      "note": "planned window, set with the values known"
+    },
+    "tops": {
+      "kind": "exact",
+      "value": 4,
+      "margin": 0.1,
+      "min_margin": 0.001,
+      "note": "of 4 tabulated optima, tested at 5 % less and more DO on 100 cells"
+    },
+    "row_again": {
+      "kind": "bound",
+      "value": 2.728452654920943e-07,
+      "max": 1e-05,
+      "basis": "tolerance",
+      "note": "one row of film-cases.csv computed again"
+    },
+    "load_ratio_printed": {
+      "kind": "bound",
+      "value": 2.571169082442704,
+      "min": 2.3,
+      "max": 2.9,
+      "basis": "chosen",
+      "note": "planned window, set with the values known"
+    },
+    "load_ratio_refitted": {
+      "kind": "bound",
+      "value": 2.7836125398832445,
+      "min": 2.3,
+      "max": 2.9,
+      "basis": "chosen",
+      "note": "planned window, set with the values known"
+    },
+    "load_rise_printed": {
+      "kind": "value",
+      "value": 0.488,
+      "rtol": 0.01
+    },
+    "load_rise_refitted": {
+      "kind": "value",
+      "value": 0.346,
+      "rtol": 0.01
+    },
+    "layer44_printed": {
+      "kind": "bound",
+      "value": 1.0170208271378038,
+      "max": 1.1,
+      "basis": "chosen",
+      "note": "planned window, set with the values known"
+    },
+    "layer44_refitted": {
+      "kind": "value",
+      "value": 1.152130102277006,
+      "rtol": 0.01
+    },
+    "per_run_gap": {
+      "kind": "value",
+      "value": 0.024761750000000138,
+      "rtol": 0.05
+    },
+    "long_spread": {
+      "kind": "bound",
+      "value": 0.021000000000000796,
+      "max": 0.05,
+      "basis": "chosen",
+      "note": "planned window, set with the values known"
+    },
+    "fig2_printed": {
+      "kind": "bound",
+      "value": 3.07503593182079,
+      "max": 4.0,
+      "basis": "chosen",
+      "note": "planned window, set with the values known"
+    },
+    "fig2_refitted": {
+      "kind": "value",
+      "value": 1.8418842048166872,
+      "rtol": 0.01
+    },
+    "flux_excess": {
+      "kind": "bound",
+      "value": -0.04975350294940151,
+      "max": 0.0,
+      "basis": "chosen",
+      "note": "planned window, set with the values known"
+    },
+    "flux_short": {
+      "kind": "bound",
+      "value": 0.07368727872501157,
+      "max": 0.15,
+      "basis": "chosen",
+      "note": "planned window, set with the values known"
+    },
+    "o2_at_surface": {
+      "kind": "value",
+      "value": 0.5988333333333324,
+      "rtol": 0.005
+    },
+    "layer_max_um": {
+      "kind": "value",
+      "value": 2.26537216828479,
+      "rtol": 0.01
+    },
+    "layer28_drop": {
+      "kind": "value",
+      "value": 0.2472,
+      "rtol": 0.01
+    },
+    "rem_share_printed": {
+      "kind": "bound",
+      "value": 0.23195440226204278,
+      "max": 0.35,
+      "basis": "chosen",
+      "note": "planned window, set with the values known"
+    },
+    "rem_share_refitted": {
+      "kind": "bound",
+      "value": 0.19588986413917925,
+      "max": 0.35,
+      "basis": "chosen",
+      "note": "planned window, set with the values known"
+    },
+    "rem_07_06": {
+      "kind": "value",
+      "value": 54.763450000000006,
+      "rtol": 0.01
+    },
+    "xan3a_refitted": {
+      "kind": "bound",
+      "value": 95.14532574763183,
+      "max": 300.0,
+      "basis": "chosen",
+      "note": "planned window, set with the values known"
+    },
+    "fig8_gap_refitted": {
+      "kind": "bound",
+      "value": 0.06377059921640238,
+      "max": 0.07,
+      "basis": "chosen",
+      "note": "planned window, set with the values known"
+    },
+    "fig8_gap_printed": {
+      "kind": "value",
+      "value": 0.1731311489786913,
+      "rtol": 0.01
+    },
+    "fig8_N_gap_printed": {
+      "kind": "value",
+      "value": 12.29290749016333,
+      "rtol": 0.01
+    },
+    "fig8_N_gap_refitted": {
+      "kind": "value",
+      "value": 1.8240241598778368,
+      "rtol": 0.01
+    },
+    "xan3a_printed": {
+      "kind": "value",
+      "value": 2335.847399929245,
+      "rtol": 0.01
+    },
+    "xan3b_refitted": {
+      "kind": "value",
+      "value": 2167.7280522208016,
+      "rtol": 0.01
+    },
+    "mean_printed": {
+      "kind": "value",
+      "value": 7.537215134086341,
+      "rtol": 0.01
+    },
+    "mean_refitted": {
+      "kind": "value",
+      "value": 1.6063855446085005,
+      "rtol": 0.01
+    },
+    "fig4f_printed": {
+      "kind": "value",
+      "value": 27.60995519001679,
+      "rtol": 0.01
+    },
+    "grid_best_NH": {
+      "kind": "value",
+      "value": 7.18066,
+      "rtol": 0.01
+    },
+    "grid_best_NO": {
+      "kind": "value",
+      "value": 1.6053,
+      "rtol": 0.01
+    },
+    "points_07": {
+      "kind": "value",
+      "value": 0.1965201,
+      "rtol": 0.01
+    },
+    "points_15": {
+      "kind": "value",
+      "value": 0.1296844,
+      "rtol": 0.01
+    },
+    "nodes_ratio": {
+      "kind": "value",
+      "value": 2.2001195805160103,
+      "rtol": 0.01
+    },
+    "cosine_ratio": {
+      "kind": "value",
+      "value": 1.2651222632766084,
+      "rtol": 0.01
+    },
+    "nodes_07": {
+      "kind": "value",
+      "value": 0.9325934,
+      "rtol": 0.01
+    },
+    "nodes_15": {
+      "kind": "value",
+      "value": 2.051817,
+      "rtol": 0.01
+    },
+    "cosine_07": {
+      "kind": "value",
+      "value": 0.4183881,
+      "rtol": 0.01
+    },
+    "cosine_15": {
+      "kind": "value",
+      "value": 0.5293121,
+      "rtol": 0.01
+    },
+    "settle_printed": {
+      "kind": "bound",
+      "value": 0.001650700000000005,
+      "max": 0.003,
+      "basis": "chosen",
+      "note": "optima between 100 and 200 cells, set with the values known"
+    },
+    "flat_span": {
+      "kind": "bound",
+      "value": 0.6786124999999856,
+      "max": 1.0,
+      "basis": "chosen",
+      "note": "N removal over 0.355 to 0.385 g/m3, set with the values known"
+    },
+    "resolved_min": {
+      "kind": "bound",
+      "value": 0.3160314,
+      "min": 0.3,
+      "basis": "chosen",
+      "note": "range stated in the opening"
+    },
+    "resolved_max": {
+      "kind": "bound",
+      "value": 0.3865889,
+      "max": 0.4,
+      "basis": "chosen",
+      "note": "range stated in the opening"
+    },
+    "rem_best_07": {
+      "kind": "value",
+      "value": 84.1401375,
+      "rtol": 0.01
+    },
+    "rem_best_15": {
+      "kind": "value",
+      "value": 83.93710000000002,
+      "rtol": 0.01
+    },
+    "also_max": {
+      "kind": "bound",
+      "value": 1.579469377075213,
+      "max": 1.9,
+      "basis": "chosen",
+      "note": "below the ratio 2.0 of Fig. 6 with its reading error"
+    },
+    "design200_DO_refitted": {
+      "kind": "value",
+      "value": 0.4792785,
+      "rtol": 0.01
+    },
+    "design200_N_refitted": {
+      "kind": "value",
+      "value": 73.3301875,
+      "rtol": 0.01
+    },
+    "half_used_um": {
+      "kind": "value",
+      "value": 16.728982262382576,
+      "rtol": 0.01
+    },
+    "design_07": {
+      "kind": "value",
+      "value": 0.4826434,
+      "rtol": 0.01
+    },
+    "design_15": {
+      "kind": "value",
+      "value": 0.5901179,
+      "rtol": 0.01
+    },
+    "high_07": {
+      "kind": "value",
+      "value": 0.6580717,
+      "rtol": 0.01
+    },
+    "high_15": {
+      "kind": "value",
+      "value": 1.170895,
+      "rtol": 0.01
+    },
+    "high_ratio": {
+      "kind": "value",
+      "value": 1.7792818016638612,
+      "rtol": 0.01
+    },
+    "high_15_refitted": {
+      "kind": "value",
+      "value": 1.452522,
+      "rtol": 0.01
+    },
+    "high_ratio_refitted": {
+      "kind": "value",
+      "value": 2.48793178665396,
+      "rtol": 0.01
+    },
+    "high_N_07": {
+      "kind": "value",
+      "value": 30.9980375,
+      "rtol": 0.01
+    },
+    "high_N_15": {
+      "kind": "value",
+      "value": 46.4707,
+      "rtol": 0.01
+    },
+    "high_share": {
+      "kind": "value",
+      "value": 0.15708585220592186,
+      "rtol": 0.01
+    },
+    "density_half": {
+      "kind": "value",
+      "value": 1.4669048882758025,
+      "rtol": 0.01
+    },
+    "density_half_N2": {
+      "kind": "value",
+      "value": 48.4388,
+      "rtol": 0.01
+    },
+    "draws": {
+      "kind": "exact",
+      "value": 12,
+      "note": "random draws with an interior optimum at both thicknesses"
+    },
+    "draw_max": {
+      "kind": "bound",
+      "value": 1.5521055329344478,
+      "max": 1.9,
+      "basis": "chosen",
+      "note": "below the ratio 2.0 of Fig. 6 with its reading error"
+    },
+    "draw_N2_of_max": {
+      "kind": "value",
+      "value": 45.93406,
+      "rtol": 0.01
+    },
+    "not_steady": {
+      "kind": "value",
+      "value": 0.002371162754892131,
+      "rtol": 0.05
+    },
+    "heavy8": {
+      "kind": "bound",
+      "value": 0.09431819387445817,
+      "min": 0.05,
+      "max": 0.15,
+      "basis": "chosen",
+      "note": "set with the value known"
+    },
+    "heavy_resolved": {
+      "kind": "value",
+      "value": -0.1892960999973503,
+      "rtol": 0.03
+    },
+    "layer28_score_printed": {
+      "kind": "value",
+      "value": 9.9789,
+      "rtol": 0.01
+    },
+    "layer28_score_refitted": {
+      "kind": "value",
+      "value": 7.17118,
+      "rtol": 0.01
+    },
+    "do8_0.35_printed": {
+      "kind": "value",
+      "value": 0.287,
+      "rtol": 0.005
+    },
+    "do8_0.7_printed": {
+      "kind": "value",
+      "value": 0.593,
+      "rtol": 0.005
+    },
+    "do8_1.0_printed": {
+      "kind": "value",
+      "value": 0.843,
+      "rtol": 0.005
+    },
+    "do8_1.5_printed": {
+      "kind": "value",
+      "value": 1.208,
+      "rtol": 0.005
+    },
+    "do200_0.7_printed": {
+      "kind": "value",
+      "value": 0.3865889,
+      "rtol": 0.01
+    },
+    "do200_1.5_printed": {
+      "kind": "value",
+      "value": 0.3856511,
+      "rtol": 0.01
+    },
+    "do100_0.35_printed": {
+      "kind": "value",
+      "value": 0.2440681,
+      "rtol": 0.01
+    },
+    "do100_0.7_printed": {
+      "kind": "value",
+      "value": 0.3849382,
+      "rtol": 0.01
+    },
+    "rem_12_printed": {
+      "kind": "value",
+      "value": 19.4983625,
+      "rtol": 0.01
+    },
+    "rem_038_printed": {
+      "kind": "value",
+      "value": 84.03750000000001,
+      "rtol": 0.01
+    },
+    "design_DO_printed": {
+      "kind": "value",
+      "value": 0.5728509,
+      "rtol": 0.01
+    },
+    "design_N_printed": {
+      "kind": "value",
+      "value": 76.76859999999999,
+      "rtol": 0.01
+    },
+    "design13_N_printed": {
+      "kind": "value",
+      "value": 30.0279625,
+      "rtol": 0.01
+    },
+    "design_layer60_printed": {
+      "kind": "value",
+      "value": 1.307276,
+      "rtol": 0.01
+    },
+    "do8_0.35_refitted": {
+      "kind": "value",
+      "value": 0.281,
+      "rtol": 0.005
+    },
+    "do8_0.7_refitted": {
+      "kind": "value",
+      "value": 0.638,
+      "rtol": 0.005
+    },
+    "do8_1.0_refitted": {
+      "kind": "value",
+      "value": 0.859,
+      "rtol": 0.005
+    },
+    "do8_1.5_refitted": {
+      "kind": "value",
+      "value": 1.232,
+      "rtol": 0.005
+    },
+    "do200_0.7_refitted": {
+      "kind": "value",
+      "value": 0.3160314,
+      "rtol": 0.01
+    },
+    "do200_1.5_refitted": {
+      "kind": "value",
+      "value": 0.378903,
+      "rtol": 0.01
+    },
+    "do100_0.35_refitted": {
+      "kind": "value",
+      "value": 0.2275468,
+      "rtol": 0.01
+    },
+    "do100_0.7_refitted": {
+      "kind": "value",
+      "value": 0.3150595,
+      "rtol": 0.01
+    },
+    "rem_12_refitted": {
+      "kind": "value",
+      "value": 16.7707875,
+      "rtol": 0.01
+    },
+    "rem_038_refitted": {
+      "kind": "value",
+      "value": 85.6136375,
+      "rtol": 0.01
+    },
+    "design_DO_refitted": {
+      "kind": "value",
+      "value": 0.4868381,
+      "rtol": 0.01
+    },
+    "design_N_refitted": {
+      "kind": "value",
+      "value": 74.10142499999999,
+      "rtol": 0.01
+    },
+    "design13_N_refitted": {
+      "kind": "value",
+      "value": 33.331575,
+      "rtol": 0.01
+    },
+    "design_layer60_refitted": {
+      "kind": "value",
+      "value": 1.257876,
+      "rtol": 0.01
+    }
+  },
+  "quoted": {
+    "resolved_min": [
+      "0.3"
+    ],
+    "resolved_max": [
+      "0.4"
+    ]
+  },
+  "breaks": {
+    "closure": [
+      "nitrate of anammox growth 1/14 instead of 1/1.14"
+    ],
+    "cell8_gap": [
+      "porosity left out of the diffusion, finite volumes only"
+    ],
+    "order_gap": [
+      "porosity left out of the diffusion, finite volumes only",
+      "thinnest cell fixed at 20 um"
+    ],
+    "gap_N2": [
+      "porosity left out of the diffusion, finite volumes only"
+    ],
+    "gap_NH4": [
+      "porosity left out of the diffusion, finite volumes only"
+    ],
+    "gap_JO2": [
+      "porosity left out of the diffusion, finite volumes only"
+    ],
+    "order_floor": [
+      "time steps up to 1000 d; 5 d instead of 2,000 d"
+    ],
+    "step_gap": [
+      "time steps up to 1000 d; 5 d instead of 2,000 d"
+    ],
+    "balance": [
+      "time steps up to 1000 d; 5 d instead of 2,000 d"
+    ],
+    "jacobian": [
+      "Jacobian of another K_O2_AN (0.1)"
+    ],
+    "do8_0.7_printed": [
+      "ten equal cells instead of eight",
+      "resolved film where the paper's grid is compared",
+      "the two sets of constants exchanged"
+    ],
+    "do8_1.5_printed": [
+      "ten equal cells instead of eight",
+      "resolved film where the paper's grid is compared",
+      "the two sets of constants exchanged"
+    ],
+    "do8_0.7_refitted": [
+      "ten equal cells instead of eight",
+      "resolved film where the paper's grid is compared",
+      "the two sets of constants exchanged"
+    ],
+    "do8_1.5_refitted": [
+      "ten equal cells instead of eight",
+      "resolved film where the paper's grid is compared",
+      "the two sets of constants exchanged"
+    ],
+    "fig6_gap_printed": [
+      "ten equal cells instead of eight",
+      "resolved film where the paper's grid is compared"
+    ],
+    "fig6_gap_refitted": [
+      "ten equal cells instead of eight",
+      "resolved film where the paper's grid is compared"
+    ],
+    "eq1_gap": [
+      "ten equal cells instead of eight"
+    ],
+    "points_07": [
+      "ten equal cells instead of eight"
+    ],
+    "points_15": [
+      "ten equal cells instead of eight"
+    ],
+    "do8_0.35_printed": [
+      "resolved film where the paper's grid is compared",
+      "the two sets of constants exchanged"
+    ],
+    "do8_1.0_printed": [
+      "resolved film where the paper's grid is compared",
+      "the two sets of constants exchanged"
+    ],
+    "ratio8_printed": [
+      "resolved film where the paper's grid is compared",
+      "only the outermost cell divided, as the paper's grid"
+    ],
+    "mean_printed": [
+      "resolved film where the paper's grid is compared",
+      "the two sets of constants exchanged"
+    ],
+    "fig2_printed": [
+      "resolved film where the paper's grid is compared"
+    ],
+    "fig8_gap_printed": [
+      "resolved film where the paper's grid is compared",
+      "the two sets of constants exchanged"
+    ],
+    "xan3a_printed": [
+      "resolved film where the paper's grid is compared",
+      "the two sets of constants exchanged"
+    ],
+    "fig8_N_gap_printed": [
+      "resolved film where the paper's grid is compared",
+      "the two sets of constants exchanged"
+    ],
+    "do8_0.35_refitted": [
+      "resolved film where the paper's grid is compared",
+      "the two sets of constants exchanged"
+    ],
+    "do8_1.0_refitted": [
+      "resolved film where the paper's grid is compared",
+      "the two sets of constants exchanged"
+    ],
+    "ratio8_refitted": [
+      "resolved film where the paper's grid is compared",
+      "only the outermost cell divided, as the paper's grid"
+    ],
+    "mean_refitted": [
+      "resolved film where the paper's grid is compared",
+      "the two sets of constants exchanged",
+      "b_NO 0.06 in the refitted set"
+    ],
+    "fig2_refitted": [
+      "resolved film where the paper's grid is compared",
+      "the two sets of constants exchanged"
+    ],
+    "fig8_gap_refitted": [
+      "resolved film where the paper's grid is compared",
+      "the two sets of constants exchanged"
+    ],
+    "xan3a_refitted": [
+      "resolved film where the paper's grid is compared",
+      "the two sets of constants exchanged"
+    ],
+    "xan3b_refitted": [
+      "resolved film where the paper's grid is compared",
+      "the two sets of constants exchanged",
+      "b_NO 0.06 in the refitted set"
+    ],
+    "fig8_N_gap_refitted": [
+      "resolved film where the paper's grid is compared",
+      "the two sets of constants exchanged"
+    ],
+    "design8_DO_printed": [
+      "resolved film where the paper's grid is compared"
+    ],
+    "design8_N_printed": [
+      "resolved film where the paper's grid is compared",
+      "the two sets of constants exchanged"
+    ],
+    "fig4f_printed": [
+      "resolved film where the paper's grid is compared",
+      "the two sets of constants exchanged"
+    ],
+    "design8_NH4_printed": [
+      "resolved film where the paper's grid is compared"
+    ],
+    "do200_0.7_printed": [
+      "the paper's grid where the film is resolved",
+      "the two sets of constants exchanged"
+    ],
+    "do200_1.5_printed": [
+      "the paper's grid where the film is resolved",
+      "the two sets of constants exchanged"
+    ],
+    "do100_0.35_printed": [
+      "the paper's grid where the film is resolved",
+      "the two sets of constants exchanged"
+    ],
+    "do100_0.7_printed": [
+      "the paper's grid where the film is resolved",
+      "the two sets of constants exchanged"
+    ],
+    "ratio200_printed": [
+      "the paper's grid where the film is resolved",
+      "the two sets of constants exchanged"
+    ],
+    "rise_printed": [
+      "the paper's grid where the film is resolved"
+    ],
+    "split_rise_printed": [
+      "the paper's grid where the film is resolved",
+      "the two sets of constants exchanged"
+    ],
+    "load_ratio_printed": [
+      "the paper's grid where the film is resolved"
+    ],
+    "load_rise_printed": [
+      "the paper's grid where the film is resolved",
+      "the two sets of constants exchanged"
+    ],
+    "rem_12_printed": [
+      "the paper's grid where the film is resolved",
+      "the two sets of constants exchanged"
+    ],
+    "rem_038_printed": [
+      "the paper's grid where the film is resolved",
+      "the two sets of constants exchanged"
+    ],
+    "rem_share_printed": [
+      "the paper's grid where the film is resolved"
+    ],
+    "design_DO_printed": [
+      "the paper's grid where the film is resolved",
+      "the two sets of constants exchanged"
+    ],
+    "design_N_printed": [
+      "the paper's grid where the film is resolved",
+      "the two sets of constants exchanged"
+    ],
+    "design13_N_printed": [
+      "the paper's grid where the film is resolved",
+      "the two sets of constants exchanged"
+    ],
+    "layer44_printed": [
+      "the paper's grid where the film is resolved",
+      "the two sets of constants exchanged",
+      "liquid layer growing with the film"
+    ],
+    "design_layer60_printed": [
+      "the paper's grid where the film is resolved",
+      "the two sets of constants exchanged"
+    ],
+    "do200_0.7_refitted": [
+      "the paper's grid where the film is resolved",
+      "the two sets of constants exchanged"
+    ],
+    "do200_1.5_refitted": [
+      "the paper's grid where the film is resolved",
+      "the two sets of constants exchanged"
+    ],
+    "do100_0.35_refitted": [
+      "the paper's grid where the film is resolved",
+      "the two sets of constants exchanged"
+    ],
+    "do100_0.7_refitted": [
+      "the paper's grid where the film is resolved",
+      "the two sets of constants exchanged"
+    ],
+    "ratio200_refitted": [
+      "the paper's grid where the film is resolved",
+      "the two sets of constants exchanged"
+    ],
+    "rise_refitted": [
+      "the paper's grid where the film is resolved"
+    ],
+    "split_rise_refitted": [
+      "the paper's grid where the film is resolved",
+      "the two sets of constants exchanged"
+    ],
+    "load_ratio_refitted": [
+      "the paper's grid where the film is resolved"
+    ],
+    "load_rise_refitted": [
+      "the paper's grid where the film is resolved",
+      "the two sets of constants exchanged"
+    ],
+    "rem_12_refitted": [
+      "the paper's grid where the film is resolved",
+      "the two sets of constants exchanged"
+    ],
+    "rem_038_refitted": [
+      "the paper's grid where the film is resolved",
+      "the two sets of constants exchanged"
+    ],
+    "rem_share_refitted": [
+      "the paper's grid where the film is resolved"
+    ],
+    "design_DO_refitted": [
+      "the paper's grid where the film is resolved",
+      "the two sets of constants exchanged"
+    ],
+    "design_N_refitted": [
+      "the paper's grid where the film is resolved",
+      "the two sets of constants exchanged"
+    ],
+    "design13_N_refitted": [
+      "the paper's grid where the film is resolved",
+      "the two sets of constants exchanged"
+    ],
+    "layer44_refitted": [
+      "the paper's grid where the film is resolved",
+      "the two sets of constants exchanged"
+    ],
+    "design_layer60_refitted": [
+      "the paper's grid where the film is resolved",
+      "the two sets of constants exchanged"
+    ],
+    "design_07": [
+      "the paper's grid where the film is resolved"
+    ],
+    "design_15": [
+      "the paper's grid where the film is resolved"
+    ],
+    "high_07": [
+      "the paper's grid where the film is resolved"
+    ],
+    "high_15": [
+      "the paper's grid where the film is resolved"
+    ],
+    "high_15_refitted": [
+      "the paper's grid where the film is resolved"
+    ],
+    "high_ratio": [
+      "the paper's grid where the film is resolved"
+    ],
+    "high_ratio_refitted": [
+      "the paper's grid where the film is resolved"
+    ],
+    "high_N_07": [
+      "the paper's grid where the film is resolved"
+    ],
+    "high_N_15": [
+      "the paper's grid where the film is resolved"
+    ],
+    "high_share": [
+      "the paper's grid where the film is resolved"
+    ],
+    "settle_printed": [
+      "the paper's grid where the film is resolved"
+    ],
+    "resolved_min": [
+      "sensitivity: the 0.35 mm films counted among the films of the opening"
+    ],
+    "resolved_max": [
+      "the paper's grid where the film is resolved"
+    ],
+    "rem_best_07": [
+      "the paper's grid where the film is resolved"
+    ],
+    "rem_best_15": [
+      "the paper's grid where the film is resolved"
+    ],
+    "also_max": [
+      "the paper's grid where the film is resolved"
+    ],
+    "design200_DO_refitted": [
+      "the paper's grid where the film is resolved"
+    ],
+    "design200_N_refitted": [
+      "the paper's grid where the film is resolved"
+    ],
+    "flat_span": [
+      "the paper's grid where the film is resolved"
+    ],
+    "read_min": [
+      "the paper's grid where the film is resolved"
+    ],
+    "read_max": [
+      "the paper's grid where the film is resolved"
+    ],
+    "rem_07_06": [
+      "the paper's grid where the film is resolved"
+    ],
+    "opt_gap": [
+      "the paper's grid where the film is resolved"
+    ],
+    "draw_max": [
+      "the paper's grid where the film is resolved"
+    ],
+    "draw_N2_of_max": [
+      "the paper's grid where the film is resolved"
+    ],
+    "oc_min": [
+      "K_O2_AN 0.1 instead of 0.01"
+    ],
+    "oc_max": [
+      "K_O2_AN 0.1 instead of 0.01"
+    ],
+    "oc_min_refitted": [
+      "K_O2_AN 0.1 instead of 0.01"
+    ],
+    "oc_max_refitted": [
+      "K_O2_AN 0.1 instead of 0.01"
+    ],
+    "layer28_score_printed": [
+      "the two sets of constants exchanged",
+      "the four layers left out"
+    ],
+    "layer28_score_refitted": [
+      "the two sets of constants exchanged",
+      "the four layers left out"
+    ],
+    "grid_best_NH": [
+      "K_O2_NH and K_O2_NO exchanged in the grid of the fit"
+    ],
+    "grid_best_NO": [
+      "K_O2_NH and K_O2_NO exchanged in the grid of the fit"
+    ],
+    "flux_excess": [
+      "three-point rule for the flux of Fig. 3"
+    ],
+    "flux_short": [
+      "whole-cell rule for the flux of Fig. 3"
+    ],
+    "o2_at_surface": [
+      "Fig. 3d read in place of Fig. 3c"
+    ],
+    "layer_max_um": [
+      "Fig. 3d read in place of Fig. 3c"
+    ],
+    "layer28_drop": [
+      "Fig. 3d read in place of Fig. 3c"
+    ],
+    "kink_ratio": [
+      "points of the grid moved by 20 um"
+    ],
+    "per_run_gap": [
+      "the four layers left out"
+    ],
+    "long_spread": [
+      "the 0.7 mm film counted among the deep ones"
+    ],
+    "half_used_um": [
+      "depth of 90 % of the oxygen use instead of half"
+    ],
+    "density_half": [
+      "density doubled instead of halved"
+    ],
+    "density_half_N2": [
+      "density doubled instead of halved"
+    ],
+    "heavy8": [
+      "density halved where the page doubles it"
+    ],
+    "heavy_resolved": [
+      "density halved where the page doubles it"
+    ],
+    "not_steady": [
+      "500 d instead of 2,000 d"
+    ],
+    "draws": [
+      "sensitivity: the draws scanned from 0.12 instead of 0.05 g/m3"
+    ],
+    "nodes_07": [
+      "sensitivity: surface point of the ten points reacting"
+    ],
+    "nodes_15": [
+      "sensitivity: surface point of the ten points reacting"
+    ],
+    "nodes_ratio": [
+      "sensitivity: surface point of the ten points reacting"
+    ],
+    "cosine_07": [
+      "sensitivity: eight equal cells instead of cosine-spaced"
+    ],
+    "cosine_15": [
+      "sensitivity: eight equal cells instead of cosine-spaced"
+    ],
+    "cosine_ratio": [
+      "sensitivity: eight equal cells instead of cosine-spaced"
+    ],
+    "tops": [
+      "one tabulated optimum moved by 20 %"
+    ],
+    "row_again": [
+      "K_NO3 = 5 in the row computed again"
+    ]
+  },
+  "rows": {
+    "defined": 30,
+    "recorded": 30
+  }
+}

@@ -1,0 +1,57 @@
+dataset_id: hao-2002-do-scans
+title: 'Figs. 2, 4a to 4f and 7: effluent nitrogen against dissolved oxygen (computed curves of the paper)'
+status: complete
+provenance_tier:
+  tier: 6
+  note: 'DIGITISED points of calculated curves: results of the authors'' program, not measurements.'
+source:
+  authors:
+  - Hao, X.
+  - Heijnen, J. J.
+  - van Loosdrecht, M. C. M.
+  year: 2002
+  title: Sensitivity analysis of a biofilm model describing a one-stage completely autotrophic nitrogen removal (CANON)
+    process
+  container: Biotechnology and Bioengineering 77(3), 266-277
+  doi: 10.1002/bit.10105
+  access: Publisher PDF held outside the repository, lawful access. No PDF and no page image is stored in this repository.
+  licence: all rights reserved (facts extracted; no figure or page image is reproduced)
+acquisition:
+  method: digitised
+  resolution: about 300 ppi (1-bit image embedded in the PDF)
+  figure: Fig. 2 (p. 269), Fig. 4 (p. 272), Fig. 7 (p. 274)
+  tool: poppler pdfimages + the planner's script digitise_hao.py (numpy), kept in the build notes (gallery-p-notes/j413_data/),
+    not in the repository
+  procedure: 'Embedded 300 ppi 1-bit image; axes from the printed frame; a read is the centre of the run of ink in the
+    pixel column of the abscissa. The curve of each run was assigned by eye from the line style. No model value enters.
+    Reads are left out where curves merge. '
+  operator: Claude Opus 5.6 (assisted)
+  date: '2026-12-24'
+  estimated_error: 0.5 g N/m3 on flat curves; up to 1.5 g N/m3 on the steep ammonium and nitrate curves (0.01 g/m3 in
+    DO)
+conditions: Model output of the authors (AQUASIM), not measurements. 0.7 mm, 50 m3/d, 80 g N/m3, except the constant
+  changed in each panel (Table II) and the density of Fig. 7.
+note: The curves are smoothed lines through simulated points whose DO values are not printed.
+columns:
+- name: figure
+  unit: '-'
+  description: figure or panel
+- name: DO_g_m3
+  unit: g O2/m3
+  description: bulk dissolved oxygen
+- name: NH4_gN_m3
+  unit: g N/m3
+  description: ammonium
+- name: NO2_gN_m3
+  unit: g N/m3
+  description: nitrite
+- name: NO3_gN_m3
+  unit: g N/m3
+  description: nitrate
+- name: N2_gN_m3
+  unit: g N/m3
+  description: dinitrogen
+use: Scores of the rebuilt program (R1) and the effluent of the oxygen balance (R2). Results of the authors' program,
+  never a test against nature.
+redistribution_basis: Numerical values are facts, not protected by copyright (Feist, 1991); extraction for scientific
+  research is covered by Art. 15n Auteurswet (DSM Art. 3). No figure, table image or page image is reproduced.

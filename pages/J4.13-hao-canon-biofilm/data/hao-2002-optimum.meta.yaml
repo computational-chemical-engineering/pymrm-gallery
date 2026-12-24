@@ -1,0 +1,61 @@
+dataset_id: hao-2002-optimum
+title: 'Figs. 6 and 8: DO of the largest nitrogen removal, and the removals there'
+status: complete
+provenance_tier:
+  tier: 6
+  note: 'DIGITISED points of calculated curves: results of the authors'' program, not measurements.'
+source:
+  authors:
+  - Hao, X.
+  - Heijnen, J. J.
+  - van Loosdrecht, M. C. M.
+  year: 2002
+  title: Sensitivity analysis of a biofilm model describing a one-stage completely autotrophic nitrogen removal (CANON)
+    process
+  container: Biotechnology and Bioengineering 77(3), 266-277
+  doi: 10.1002/bit.10105
+  access: Publisher PDF held outside the repository, lawful access. No PDF and no page image is stored in this repository.
+  licence: all rights reserved (facts extracted; no figure or page image is reproduced)
+acquisition:
+  method: digitised
+  resolution: about 300 ppi (1-bit image embedded in the PDF)
+  figure: Fig. 6 (p. 273), Fig. 8 (p. 274)
+  tool: poppler pdfimages + the planner's script digitise_hao.py (numpy), kept in the build notes (gallery-p-notes/j413_data/),
+    not in the repository
+  procedure: Embedded 300 ppi 1-bit image; axes from the printed frame; a read is the centre of the run of ink in the
+    pixel column of the abscissa. The curve of each run was assigned by eye from the line style. No model value enters.
+    Reads are left out where curves merge. Read at the thicknesses and loads that the text names; the ends of the curves
+    were read 0.005 to 0.04 units inside the end.
+  operator: Claude Opus 5.6 (assisted)
+  date: '2026-12-24'
+  estimated_error: '0.01 g/m3 in DO as a read, 0.5 % in removal. The two DO values at 1.0 and 1.5 mm were read again
+    by the plan checker at the end of the line (0.80 and 1.20). All optima of Fig. 6 are multiples of 0.1, so as an optimum
+    each is taken as +-0.05 g/m3.
+
+    '
+conditions: Model output of the authors. Fig. 6 at 50 m3/d, Fig. 8 at 0.7 mm.
+columns:
+- name: figure
+  unit: '-'
+  description: figure
+- name: thickness_mm
+  unit: mm
+  description: film thickness
+- name: flow_m3_d
+  unit: m3/d
+  description: influent flow rate (p. 274)
+- name: load_gN_m2_d
+  unit: g N/m2 d
+  description: printed ammonium surface load
+- name: DO_opt_g_m3
+  unit: g O2/m3
+  description: DO of the maximum
+- name: N_removal_pct
+  unit: '%'
+  description: total nitrogen removal
+- name: NH4_removal_pct
+  unit: '%'
+  description: ammonium removal
+use: The best oxygen levels that the rebuilt program is compared with (R3 to R5).
+redistribution_basis: Numerical values are facts, not protected by copyright (Feist, 1991); extraction for scientific
+  research is covered by Art. 15n Auteurswet (DSM Art. 3). No figure, table image or page image is reproduced.
