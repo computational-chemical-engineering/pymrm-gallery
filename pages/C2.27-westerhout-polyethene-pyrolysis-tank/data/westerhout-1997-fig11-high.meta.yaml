@@ -1,0 +1,52 @@
+dataset_id: westerhout-1997-fig11-high
+title: Fig. 11 of Westerhout et al. (1997), curve k2 = 0, from 70 to 93 % conversion - calculated conversion rate against
+  conversion
+status: complete
+source:
+  authors:
+  - Westerhout, R. W. J.
+  - Waanders, J.
+  - Kuipers, J. A. M.
+  - van Swaaij, W. P. M.
+  year: 1997
+  title: Kinetics of the Low-Temperature Pyrolysis of Polyethene, Polypropene, and Polystyrene Modeling, Experimental Determination,
+    and Comparison with Literature Models and Data
+  container: Industrial & Engineering Chemistry Research 36(6), 1955-1964
+  doi: 10.1021/ie960501m
+  access: Publisher PDF held outside the repository (Zotero library), lawful access. No PDF and no page image is stored in
+    this repository.
+  licence: all rights reserved (facts extracted; no figure or page image is reproduced)
+acquisition:
+  method: digitised
+  resolution: 600 dpi render; column reading_error_1_s
+  figure: Fig. 11 (p. 1962), curve k2 = 0 (thin solid line, lowest of the four)
+  tool: pdftoppm + a numpy script (run lengths of dark pixels along the columns at the conversions listed), kept in the build
+    notes (gallery-p-notes/c227_data/), not in the repository
+  procedure: 600 dpi grey render; ticks of the axes located as pixel rows and columns; at each conversion the median over
+    7 pixel columns of the middle of the lowest dark run, which is the thin solid line k2 = 0 (the dashed and thick curves
+    lie above it); the curve ends near 94 % conversion
+  operator: Claude Opus 5.6 (assisted)
+  date: '2026-12-24'
+  estimated_error: 'column reading_error_1_s: 3 pixels in rate and 2 pixels in conversion at the steep end, 4 to 5 % of the
+    rate at 90 and 93 %'
+  completeness: five points above 60 %; the 8 points up to 60 % are in westerhout-1997-fig6-9-10-11
+conditions: Drawn MODEL curve of the paper (its random chain dissociation model with k2 = 0), not a measurement. 430 C, Table
+  6. Above 80 % conversion the four drawn curves merge and the lowest edge of the dark band is read.
+columns:
+- name: curve
+  unit: '-'
+  description: figure and curve
+- name: conversion
+  unit: '-'
+  description: mass fraction evaporated
+- name: rate_1_s
+  unit: 1/s
+  description: conversion rate
+- name: reading_error_1_s
+  unit: 1/s
+  description: estimated error of reading
+use: 'DIGITISED READING of a model curve: scores Eq. (B) above 60 % conversion (R1).'
+redistribution_basis: 'Numerical values are facts, not protected by copyright (Feist, 1991); extraction for scientific research
+  is covered by Art. 15n Auteurswet (DSM Art. 3). No figure, table image or page image is reproduced.
+
+  '

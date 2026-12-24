@@ -3,6 +3,7 @@
 import sys
 from pathlib import Path
 
+import numpy as np
 import pytest
 
 HERE = Path(__file__).resolve().parent
@@ -50,3 +51,14 @@ def test_stored_claim():
     data = M.Data(lambda name: load_data(name, page=PAGE))
     size = M.tank_size(0.95, M.bond_constant(data, "HDPE", 703.0)) / 60
     assert abs(size / load_claims(PAGE)["r2_melt_min"] - 1) < 1e-9
+
+
+def test_tank_from_batch():
+    """The age average of a sampled batch curve gives the balance's holdup; a curve without melt 1 at time 0 raises."""
+    data = M.Data(lambda name: load_data(name, page=PAGE))
+    c = 28.0 * M.bond_constant(data, "HDPE", 703.0) * 60.0
+    t = np.arange(0.0, 60.0 + 1e-9, 5.0)
+    size = M.tank_from_batch(t, np.round(M.melt_batch(c * t), 3), 0.95)
+    assert abs(size / (M.theta_tank(0.95) / c) - 1) < 2e-3
+    with pytest.raises(ValueError):
+        M.tank_from_batch(t, M.melt_batch(c * t) * 0.9, 0.95)

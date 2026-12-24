@@ -10,9 +10,11 @@ feed rate ``F``.
 from dataclasses import dataclass
 
 import numpy as np
+import pandas as pd
 import scipy.sparse as sp
 from numpy.polynomial import Polynomial
-from scipy.integrate import quad
+from scipy.integrate import quad, simpson
+from scipy.interpolate import PchipInterpolator
 
 from pymrm import NumJac, newton
 from pymrm.checks import check_jacobian, find_roots, observed_orders
@@ -49,6 +51,8 @@ class Config:
     stop_early: float = 1e-10        # steady-state criterion of the holdup march
     holdup_change: float = 0.10      # relative change of the holdup
     cross_from: str = "first"        # table used for the crossings of two samples
+    sample_min: float = 5.0          # spacing in minutes of the sampled batch curve (13 points up to 60 min)
+    cut: float = 0.77                # conversion at which the sampled batch curve stops in the cut run
     direct_shift: int = 0            # error in L given to the direct formula only
 
 
@@ -178,6 +182,47 @@ def tank_size(X, k, L=29, Nn=np.inf):
     return theta_tank(X, L, Nn) / ((L - 1.0) * k)
 
 
+def tank_from_batch(t, melt, X):
+    """Melt holdup ``M/F`` of a steady stirred tank for conversion ``X``, from a sampled batch curve alone.
+
+    The balance (A) is linear in the chains, so the melt of the tank is the melt of the batch averaged over
+    exponential ages: for a residence time ``tau`` of the melt that leaves, ``M/F`` is the integral of
+    ``melt(t) exp(-t/tau)`` over ``t`` and the conversion is ``1 - M/F / tau``. The root in ``tau`` is searched
+    on a bracket; the curve between the samples is a monotone cubic (PCHIP) and beyond the last sample a first-order
+    decay through the last two samples. No chain length and no rate constant enter.
+
+    Parameters
+    ----------
+    t : array_like
+        Sample times, increasing, ``t[0] = 0``, in any unit of time.
+    melt : array_like
+        Mass fraction of the charge still in the melt at those times, ``melt[0] = 1``, falling, positive.
+    X : float
+        Conversion asked for, between 0 and 1.
+
+    Returns
+    -------
+    float
+        Melt holdup in the unit of ``t`` (time of feed).
+
+    Raises
+    ------
+    ValueError
+        If the curve does not start at time 0 with melt 1, does not fall, or ``X`` is not between 0 and 1.
+    """
+    t, melt = np.asarray(t, dtype=float), np.asarray(melt, dtype=float)
+    if (t[0], melt[0]) != (0.0, 1.0) or np.diff(t).min() <= 0.0 or np.diff(melt).max() >= 0.0 or melt[-1] <= 0.0:
+        raise ValueError("a batch curve from time 0 and melt 1, with rising time and falling positive melt, is needed")
+    _fraction(X)
+    f = PchipInterpolator(t, melt)
+    kt = np.log(melt[-2] / melt[-1]) / (t[-1] - t[-2])
+    s = np.linspace(0.0, t[-1], 20001)
+
+    def hold(tau):
+        return simpson(f(s) * np.exp(-s / tau), x=s) + melt[-1] * np.exp(-t[-1] / tau) / (kt + 1.0 / tau)
+    return hold(one_root(lambda tau: hold(tau) / tau - (1.0 - X), 1e-3 * t[-1], 1e5 * t[-1]))
+
+
 # ---------------------------------------------------------------- side groups (PP, PS)
 class SideGroupLaw:
     """Conversion of an infinite chain with ``side`` carbon atoms on every second backbone atom.
@@ -226,6 +271,20 @@ def harmon_time(X0, X1, fit, T, q=0.99):
     z = lambda X: np.log1p(-q * (1.0 - X))    # noqa: E731
     f = lambda s: np.exp(s * (1.0 - m)) / q * ((1.0 - np.exp(s)) / q) ** (-n)    # noqa: E731
     return quad(f, z(X0), z(X1), epsabs=0.0, epsrel=1e-12, limit=400)[0] / arrhenius(A, E, T)
+
+
+def harmon_rate(X, fit, T, q=0.99):
+    """Conversion rate (1/s) per charge of the extended Prout-Tompkins law at conversion ``X``; a function of ``X`` alone."""
+    A, E, m, n = fit
+    z = np.log1p(-q * (1.0 - X))
+    return arrhenius(A, E, T) * (1.0 - q * (1.0 - X)) / q / (np.exp(z * (1.0 - m)) / q * ((1.0 - np.exp(z)) / q) ** (-n))
+
+
+def harmon_curve(fit, T, q=0.99, n=100):
+    """Batch curve (time in s, melt fraction) of the extended Prout-Tompkins law, on a grid that is geometric in the melt."""
+    melt = np.geomspace(1.0, 1e-4, n)
+    X = 1.0 - melt
+    return np.r_[0.0, np.cumsum([harmon_time(a, b, fit, T, q) for a, b in zip(X[:-1], X[1:])])], melt
 
 
 # ---------------------------------------------------------------- balance over chain lengths with pymrm
@@ -288,23 +347,19 @@ class ChainBalance:
 
     def march(self, steps, y_end=4.0, at=(), scheme="sdirk2"):
         """Batch from the feed to ``y_end`` in equal steps; returns the melt at the times ``at`` and the last state."""
-        h, g = y_end / steps, 1.0 - 1.0 / np.sqrt(2.0)
-        if scheme == "euler":
-            g = 1.0
+        h = y_end / steps
+        g = 1.0 if scheme == "euler" else 1.0 - 1.0 / np.sqrt(2.0)
         A = self.dn - h * g * self.Jn - self.Js        # sum of three patterns, one LU per solve
+
+        def stage(z, w):
+            return self.dn @ (z - w) - h * g * (self.Jn @ z) - self.Js @ z, A
         u, out = self._consistent(self.feed[:, 0]), {}
         for s in range(1, steps + 1):
-            def stage(z, w):
-                return self.dn @ (z - w) - h * g * (self.Jn @ z) - self.Js @ z, A
             z = self._solve(lambda q, w=u: stage(q, w), u)
-            if scheme == "euler":
-                u = z
-            else:
-                w = u + h * (1.0 - g) * (self.Jn @ z)
-                u = self._solve(lambda q, w=w: stage(q, w), z)
-            for y in at:
-                if abs(s * h - y) < 1e-9:
-                    out[y] = self.melt(u)
+            if scheme != "euler":
+                z = self._solve(lambda q, w=u + h * (1.0 - g) * (self.Jn @ z): stage(q, w), z)
+            u = z
+            out.update({y: self.melt(u) for y in at if abs(s * h - y) < 1e-9})
         return out, u
 
     def tank(self, Y):
@@ -349,7 +404,7 @@ class ChainBalance:
             y, u = y + h, new
             X = self.L * theta / self.N * u[1]
             if X > 1.0 + 1e-12:
-                raise ValueError("more melt evaporates than is fed: this holdup cannot be kept")
+                raise ValueError("more melt evaporates than is fed at this moment: the march at constant holdup stops here")
             hist.append((y, X))
             if change < tol:
                 break
@@ -377,7 +432,7 @@ class Data:
         h = load("harmon-2021-tables-1-2.csv")
         self.harmon = {(int(r.table), r.fit): (r.A_1_s, r.Ea_kJ_mol, r.m, r.n) for _, r in h.iterrows()}
         self.fig1 = load("westerhout-1997-fig1.csv")
-        self.figs = load("westerhout-1997-fig6-9-10-11.csv")
+        self.figs = pd.concat([load("westerhout-1997-fig6-9-10-11.csv"), load("westerhout-1997-fig11-high.csv")], ignore_index=True)
 
     def curve(self, name):
         """Conversion, rate and reading error of one digitised curve."""
@@ -386,6 +441,10 @@ class Data:
 
 
 SIDE = {"HDPE": 0, "LDPE1": 0, "LDPE2": 0, "PP1": 1, "PP2": 1, "PS": 6}
+START_OTHER = 0.2                   # conversion of the batch melt that starts the tanks of the first-order law and of the balance in the march
+FIG11_ASKED = (0.90, 0.93)         # conversions of Fig. 11 at which the drawn curve is compared with Eq. (B)
+TARGETS = (0.5, 0.8, 0.9, 0.95, 0.99)   # conversions asked for in the table of R2
+HARMON_WORST = (2, "extended Kissinger")   # an analysis of the ramped runs of Budrugeac only (Harmon et al., p. 6768)
 HARMON3 = {"T1opt": (1, "n optimized"), "T1con": (1, "n constrained"), "T2mopt": (2, "m optimized")}
 SPREAD_T = (673.0, 703.0, 723.0)
 
@@ -442,23 +501,48 @@ def study_tank_routes(cfg):
     return {"r1_tank_gap": np.max(np.abs(gaps)), "r2_limit_gap": abs(lim)}
 
 
+def drawn_batch_curve(L, nodes, factors, n=1500):
+    """Batch curve ``(y, melt)`` of Eq. (B) with its rate multiplied by ``factor(X)``, interpolated between ``nodes``.
+
+    The time stretches by ``1 / factor`` at each conversion: ``dy_drawn = dy / factor(X(y))``. The factor is held at its last
+    value beyond the last node.
+    """
+    y = np.linspace(0.0, y_batch(0.9999, L), n)
+    melt = melt_batch(y, L)
+    inv = 1.0 / np.interp(1.0 - melt, nodes, factors)
+    return np.r_[0.0, np.cumsum(0.5 * (inv[1:] + inv[:-1]) * np.diff(y))], melt
+
+
+def drawn_over_model(data, cfg):
+    """R1: Eq. (B) against the curve k2 = 0 of Fig. 11 above 60 % conversion, and what the drawn curve does to two sizes."""
+    L = cfg.fig_L
+    X, r, e = data.curve("fig11_k2_0_HDPE_high")
+    k = bond_constant(data, "HDPE", cfg.T)
+    gap = np.array([rate_batch(y_batch(x, L), L) * (L - 1.0) * k for x in X]) / r - 1.0
+    nodes, factors = np.r_[0.6, X], np.r_[1.0, 1.0 / (1.0 + gap)]
+    i90, i93 = (int(np.argmin(np.abs(X - x))) for x in FIG11_ASKED)
+    y, melt = drawn_batch_curve(L, nodes, factors)
+    return {"r1_fig11_hi_gap_90": gap[i90], "r1_fig11_hi_gap_93": gap[i93],
+            "r1_fig11_move_rate_90": 1.0 / factors[1 + i90] - 1.0, "r1_fig11_move_rate_93": 1.0 / factors[1 + i93] - 1.0,
+            "r1_fig11_move_tank_90": tank_from_batch(y, melt, 0.9) / theta_tank(0.9, L) - 1.0,
+            "_fig11_hi": (X, gap, e / r)}
+
+
 def study_figs(cfg, data):
-    """R1: the evaporation rule scored on the model curves drawn in Figs. 9, 10 and 11, and the misprinted equation."""
+    """R1: the evaporation rule scored on the model curves drawn in Figs. 9 and 11, and the misprinted equation."""
     k = bond_constant(data, "HDPE", cfg.T)
 
     def gaps(name, L):
         X, r, _ = data.curve(name)
         return np.array([rate_batch(y_batch(x, L), L) * (L - 1.0) * k for x in X]) / r - 1.0
     g, o = gaps("fig11_k2_0_HDPE", cfg.fig_L), gaps("fig11_k2_0_HDPE", cfg.fig_L_other)
-    pp = SideGroupLaw(1 if cfg.side_groups else 0)
-    X, r, _ = data.curve("fig10_500_PP")
-    g10 = np.array([pp.rate_at(x) for x in X]) * bond_constant(data, "PP1", cfg.T) / r - 1.0
     top, bot = gaps("fig9_band_top", cfg.fig_L), gaps("fig9_band_bottom", cfg.fig_L)
     N, L = 20000, 29
-    return {"r1_fig11_L29": np.max(np.abs(g)), "r1_fig11_L28": np.min(np.abs(o)), "r1_fig10_max": np.max(np.abs(g10)),
+    hi = drawn_over_model(data, cfg)
+    return {**hi, "r1_fig11_L29": np.max(np.abs(g)), "r1_fig11_L28": np.min(np.abs(o)),
             "r1_fig9_max": np.max(np.abs(top)), "r1_fig9_min": np.min(np.abs(bot)),
             "r1_harmon_eq1_x0": 1.0 if cfg.harmon_one else (N - L) * (L - 1.0) / N,
-            "_fig11": (g, o), "_fig10": g10, "_fig9": (top, bot)}
+            "_fig11": (g, o), "_fig9": (top, bot)}
 
 
 def study_design(cfg, data):
@@ -488,12 +572,12 @@ def study_design(cfg, data):
 
 def study_targets(cfg):
     """R2: the two rules at other conversions asked for, long chains."""
-    X = np.array([0.5, 0.8, 0.9, 0.95, 0.99])
+    X = np.array(TARGETS)
     D = [tank_design(x, cfg.L, cfg.feed_rel * cfg.L, cfg.window, cfg.held) for x in X]
     grid = np.linspace(0.02, 0.998, 200)
     gap = [abs((x + np.sqrt(x)) / theta_tank(x, cfg.L) - 1.0) for x in grid]
     direct = [abs(theta_direct(x, L + cfg.direct_shift) / theta_tank(x, L) - 1.0) for x in (0.05, 0.5, 0.95, 0.999) for L in (2, 10, 29, 400)]
-    return {"r2_conv_rate_99": D[4]["conv_rate"], "r2_conv_first_99": D[4]["conv_first"], "r2_conv_rate_80": D[1]["conv_rate"],
+    return {"r2_conv_rate_90": D[2]["conv_rate"], "r2_conv_first_90": D[2]["conv_first"], "r2_conv_rate_99": D[4]["conv_rate"], "r2_conv_first_99": D[4]["conv_first"], "r2_conv_rate_80": D[1]["conv_rate"],
             "r2_conv_first_80": D[1]["conv_first"], "r2_sqrt_gap": max(gap), "r2_direct_gap": max(direct),
             "_targets": list(zip(X, D))}
 
@@ -505,7 +589,7 @@ def study_holdup(cfg):
     rows, runs = [], {}
     y95 = y_batch(cfg.target, cfg.L, cfg.N)
     _, melt95 = chain.march(100, y95)
-    _, melt20 = chain.march(100, y_batch(0.2, cfg.L, cfg.N))
+    _, melt20 = chain.march(100, y_batch(START_OTHER, cfg.L, cfg.N))
     for name in ("theta_rate", "theta_first", "theta"):
         exact = conversion_at_holdup(d[name], cfg.L, cfg.N)
         starts = {"feed": None, "batch melt": melt95 if name == "theta_rate" else melt20}
@@ -523,6 +607,30 @@ def study_holdup(cfg):
             "_rows": rows, "_runs": runs, "_melts": (chain, melt95, u_tank)}
 
 
+def study_age(cfg, data):
+    """R2: the tank from a sampled batch curve by averaging over exponential ages, and from a curve with a constant first 10 %."""
+    L, Nn = cfg.L, cfg.feed_rel * cfg.L
+    c = (L - 1.0) * bond_constant(data, "HDPE", cfg.T) * 60.0           # 1/min: y = c t
+    exact = theta_tank(cfg.target, L, Nn) / c
+    t = np.arange(0.0, 60.0 + 1e-9, cfg.sample_min)
+    melt = np.round(melt_batch(c * t, L, Nn), 3)
+    last = int(np.max(np.nonzero(melt >= 1.0 - cfg.cut)[0]))
+    size, cut = tank_from_batch(t, melt, cfg.target), tank_from_batch(t[:last + 1], melt[:last + 1], cfg.target)
+    # the model has no constant stretch at the start; the early rule keeps the rate that Eq. (B) has at 10 %
+    y = np.linspace(0.0, y_batch(0.9999, L, Nn), 1500)
+    m = melt_batch(y, L, Nn)
+    y10 = y_batch(0.1, L, Nn)
+    r10 = rate_batch(y10, L, Nn)
+    late = y >= y10
+    y_early = np.r_[np.linspace(0.0, 0.1 / r10, 20)[:-1], y[late] - y10 + 0.1 / r10]
+    m_early = np.r_[1.0 - r10 * np.linspace(0.0, 0.1 / r10, 20)[:-1], m[late]]
+    dense = tank_from_batch(y, m, cfg.target) / c / exact - 1.0
+    assert abs(dense) < 1e-3, f"the dense batch curve gives the balance only within {dense}"
+    return {"r2_age_min": size, "r2_age_gap": abs(size / exact - 1.0), "r2_age_cut_min": cut,
+            "r2_age_cut_gap": abs(cut / exact - 1.0), "r2_early_min": tank_from_batch(y_early, m_early, cfg.target) / c,
+            "_age": (t, melt, last, exact, dense)}
+
+
 def table_constants(data, T):
     """Constants of Table 4 (first order) and Table 5 (bond), 1/s, per polymer."""
     return ({p: arrhenius(*data.first[p], T) for p in SIDE}, {p: arrhenius(*data.bond[p], T) for p in SIDE})
@@ -537,7 +645,7 @@ def study_tables(cfg, data):
     ratio = {p: printed[p] / pred[SIDE[p]] for p in SIDE}
     x1, r1, _ = data.curve("fig6_first_order_line")
     _, r2, _ = data.curve("fig6_RCD_maximum")
-    return {"r5_ratio_min": min(ratio.values()), "r5_ratio_max": max(ratio.values()),
+    return {"r5_printed_HDPE": printed["HDPE"], "r5_ratio_min": min(ratio.values()), "r5_ratio_max": max(ratio.values()),
             "r5_fig6": (r1[0] / (1.0 - x1[0])) / (r2[0] / (1.0 - 1.0 / cfg.L) ** (cfg.L - 1)),
             "_ratio": ratio, "_printed": printed, "_pred": pred}
 
@@ -578,29 +686,30 @@ def study_times(cfg, data):
 
 
 def study_harmon(cfg, data):
-    """R6: the fits of Harmon et al. as bond constants, and the tank they ask for."""
+    """R6: the fits of Harmon et al. as bond constants, the tank they ask for with two ways of matching, and their batch curves averaged over ages."""
     k4, k5 = (k["HDPE"] for k in table_constants(data, cfg.T))
     c = (cfg.L - 1.0) * k5 * 60
     k_batch = slope(*cfg.window, cfg.L) * c / 60
-    th, lim = theta_tank(cfg.target, cfg.L), theta_limit(cfg.L)
+    th, lim, X = theta_tank(cfg.target, cfg.L), theta_limit(cfg.L), cfg.target
     t_own = SideGroupLaw(0).kt(0.95) / k5
 
     def convert(s):
         return conversion_at_holdup(s * th, cfg.L) if s * th < lim else 1.0
-    H = {}
-    for key, (A, E, m, n) in data.harmon.items():
-        fit = (A, E, n, m) if cfg.swap_mn else (A, E, m, n)
+
+    def one(fit):
         k79 = np.log((1 - cfg.window[0]) / (1 - cfg.window[1])) / harmon_time(*cfg.window, fit, cfg.T)
         tt = harmon_time(0.0, 0.95, fit, cfg.T)
-        s = k79 / k_batch                       # factor on the bond constant that matches the window
-        H[key] = dict(k79=k79, t95=tt, over_T4=k79 / k4, size=th / s, size_t=th * tt / t_own, conv=convert(s))
-    three, seven = [H[v] for v in HARMON3.values()], list(H.values())
+        s, s_t = k79 / k_batch, t_own / tt                   # factors on the bond constant: window match, time to 95 % match
+        avg = tank_from_batch(*harmon_curve(fit, cfg.T), X)
+        return dict(k79=k79, t95=tt, over_T4=k79 / k4, size=th / s, size_t=th / s_t, conv=convert(s), conv_t=convert(s_t),
+                    age_over_rule=avg / (X * (1.0 - X) / harmon_rate(X, fit, cfg.T)))
+    H = {key: one((A, E, n, m) if cfg.swap_mn else (A, E, m, n)) for key, (A, E, m, n) in data.harmon.items()}
     res = {"_H": H, "r6_conv_T4": convert(k4 / k_batch), "r6_size_T4": th * k_batch / k4 / c}
-    for tag, rows, q, f in (("t95", three, "t95", 1 / 60), ("size", three, "size", 1 / c), ("conv", three, "conv", 1.0), ("size_t", three, "size_t", 1 / c),
-                            ("size7", seven, "size", 1 / c), ("conv7", seven, "conv", 1.0)):
-        v = [f * h[q] for h in rows]
+    for tag, q, f in (("size7", "size", 1 / c), ("conv7", "conv", 1.0), ("size7_t", "size_t", 1 / c), ("conv7_t", "conv_t", 1.0),
+                      ("conv6", "conv", 1.0), ("age_harmon", "age_over_rule", 1.0)):
+        v = [f * h[q] for key, h in H.items() if not (tag == "conv6" and key == HARMON_WORST)]
         res[f"r6_{tag}_lo"], res[f"r6_{tag}_hi"] = min(v), max(v)
-    res.update({"r6_harmon_" + tag: H[v]["over_T4"] for tag, v in HARMON3.items()})
+    res["r6_size7_t_ratio"] = max(h["size_t"] for h in H.values()) / th
     return res
 
 
@@ -643,10 +752,10 @@ def study_reuse(cfg, data):
     return {"reuse_gap": max(abs(r[-1] - r[0]) for r in rows), "_reuse": rows}
 
 
-STUDIES = {"march": study_march, "routes": study_tank_routes, "figs": study_figs, "design": study_design,
+STUDIES = {"march": study_march, "age": study_age, "routes": study_tank_routes, "figs": study_figs, "design": study_design,
            "targets": study_targets, "holdup": study_holdup, "constants": study_constants, "table1": study_table1,
            "reuse": study_reuse}
-NEEDS_DATA = {"figs", "design", "constants", "table1", "reuse"}
+NEEDS_DATA = {"figs", "design", "constants", "table1", "reuse", "age"}
 
 
 def run(cfg, data, parts):

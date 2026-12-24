@@ -5299,12 +5299,12 @@ models:
 
   - id: C2.27
     slug: westerhout-polyethene-pyrolysis-tank
-    title: "Westerhout et al. (1997): polyethene pyrolysis, and why a batch curve does not size a stirred tank"
+    title: "Westerhout et al. (1997): polyethene pyrolysis, and why the batch rate does not size a stirred tank"
     description: >
       Random chain breaking with evaporation of short fragments, the model Westerhout et al. fitted to polyethene, solved as a
       balance over chain lengths in a batch and in a stirred tank. At 430 °C and 95 % conversion the tank must hold 21 minutes
       of feed as melt; the batch rate or a first-order law matched at 70 to 90 % asks for 35 to 40 % less, and a tank of that
-      size converts about half. The page also gives the closed form as two first-order steps and compares the published
+      size converts about half. The batch curve averaged over the ages in the tank gives the right size. The page also gives the closed form as two first-order steps and compares the published
       first-order constants at 430 °C.
     section: C
     status: planned
@@ -5332,8 +5332,8 @@ models:
       - citation: "Madorsky (1952); Urzendowski and Guenther (1971); the other literature sets of Tables 1 to 3"
         note: "Used as printed by Westerhout et al. (Tables 1 to 3)."
       - citation: "Simha and Wall (1952)"
-        note: "Origin of the closed form, read in Harmon et al. (2021)."
-    data: {tier: 2, method: table, status: complete, note: "Tables 1 to 5 as printed; points of Figs. 1, 6, 9, 10 and 11 digitised as evidence"}
+        note: "Origin of the closed form as credited by Harmon et al. (2021); the page writes it as two exponentials."
+    data: {tier: 2, method: table, status: complete, note: "Tables 1 to 5 as printed; points of Figs. 1, 9 and 11 digitised as evidence"}
     related: [A2.8, C1.5, B3.9, C2.19, C2.28, J5.7]
 
   - id: C2.28

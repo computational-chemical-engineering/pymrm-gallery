@@ -61,7 +61,7 @@
       "value": 0.006889039779006234,
       "max": 0.01,
       "basis": "chosen",
-      "note": "DIGITISED Fig. 11, k2 = 0, 8 points"
+      "note": "DIGITISED Fig. 11, k2 = 0, 8 points, 15 to 60 % conversion"
     },
     "r1_fig11_L28": {
       "kind": "bound",
@@ -69,11 +69,6 @@
       "min": 0.01,
       "basis": "chosen",
       "note": "smallest gap with L = 28, same points"
-    },
-    "r1_fig10_max": {
-      "kind": "value",
-      "value": 0.09778581560192245,
-      "rtol": 1e-05
     },
     "r1_fig9_min": {
       "kind": "value",
@@ -84,6 +79,21 @@
       "kind": "value",
       "value": 0.061737574420531294,
       "rtol": 1e-05
+    },
+    "r1_fig11_hi_gap_90": {
+      "kind": "value",
+      "value": -0.06799297489585832,
+      "rtol": 1e-05
+    },
+    "r1_fig11_hi_gap_93": {
+      "kind": "value",
+      "value": -0.07642688677451126,
+      "rtol": 1e-05
+    },
+    "r1_fig11_move_tank_90": {
+      "kind": "value",
+      "value": -0.005916946182177862,
+      "rtol": 0.0001
     },
     "r1_harmon_eq1_x0": {
       "kind": "value",
@@ -223,6 +233,38 @@
       "value": 57.74015803830861,
       "rtol": 1e-06
     },
+    "r2_conv_rate_90": {
+      "kind": "value",
+      "value": 0.45625013498299105,
+      "rtol": 1e-06
+    },
+    "r2_conv_first_90": {
+      "kind": "value",
+      "value": 0.48914426051972415,
+      "rtol": 1e-06
+    },
+    "r2_age_min": {
+      "kind": "value",
+      "value": 20.845030496560952,
+      "rtol": 1e-06
+    },
+    "r2_age_gap": {
+      "kind": "bound",
+      "value": 0.0006535517055028528,
+      "max": 0.002,
+      "basis": "chosen",
+      "note": "age average of 13 samples, melt rounded to three decimals, against the balance"
+    },
+    "r2_age_cut_min": {
+      "kind": "value",
+      "value": 21.10765759847039,
+      "rtol": 1e-06
+    },
+    "r2_early_min": {
+      "kind": "value",
+      "value": 18.60300601804189,
+      "rtol": 1e-06
+    },
     "r2_conv_rate_80": {
       "kind": "value",
       "value": 0.4196167390223863,
@@ -305,120 +347,24 @@
       "basis": "chosen",
       "note": "share of batch melt above 100 atoms at 95 %"
     },
-    "r2_pairs_below": {
-      "kind": "exact",
-      "value": 9,
-      "margin": 0.017586484614221187,
-      "min_margin": 0.001,
-      "note": "of 9 printed pairs, Table 4 over Table 5"
-    },
-    "r2_pairs_min": {
+    "r5_printed_HDPE": {
       "kind": "value",
-      "value": 0.6888138103200206,
+      "value": 15.806771872066026,
       "rtol": 1e-06
-    },
-    "r2_pairs_max": {
-      "kind": "bound",
-      "value": 0.9824135153857788,
-      "max": 1.0,
-      "basis": "chosen",
-      "note": "largest of the 9 printed pairs; rounding can lift it above 1"
-    },
-    "r2_pairs_corner": {
-      "kind": "exact",
-      "value": 4,
-      "margin": 0.0006521852492520352,
-      "min_margin": 0.0001,
-      "note": "of 9, below 1 at the least favourable rounding"
-    },
-    "r5_ratio_min": {
-      "kind": "bound",
-      "value": 0.6419986652133409,
-      "min": 0.6,
-      "max": 0.9,
-      "basis": "chosen",
-      "note": "printed over predicted k1/k, 703 K"
-    },
-    "r5_ratio_max": {
-      "kind": "bound",
-      "value": 0.8417149307869553,
-      "min": 0.6,
-      "max": 0.9,
-      "basis": "chosen",
-      "note": "printed over predicted k1/k, 703 K"
-    },
-    "r5_fig6": {
-      "kind": "value",
-      "value": 0.789206686595314,
-      "rtol": 1e-06
-    },
-    "r6_harmon_T1opt": {
-      "kind": "bound",
-      "value": 1.0991457447863786,
-      "min": 0.8,
-      "max": 1.25,
-      "basis": "chosen",
-      "note": "constant 70 to 90 % over Table 4, HDPE"
-    },
-    "r6_harmon_T1con": {
-      "kind": "bound",
-      "value": 0.984290883487877,
-      "min": 0.8,
-      "max": 1.25,
-      "basis": "chosen",
-      "note": "constant 70 to 90 % over Table 4, HDPE"
-    },
-    "r6_harmon_T2mopt": {
-      "kind": "bound",
-      "value": 0.9064073765921388,
-      "min": 0.8,
-      "max": 1.25,
-      "basis": "chosen",
-      "note": "constant 70 to 90 % over Table 4, HDPE"
     },
     "r6_first_HDPE": {
       "kind": "value",
       "value": 58.44307549399335,
       "rtol": 1e-06
     },
-    "r6_t95_lo": {
+    "r6_size_T4": {
       "kind": "value",
-      "value": 68.89736401777384,
+      "value": 28.434017472836793,
       "rtol": 1e-06
     },
-    "r6_t95_hi": {
+    "r6_conv_T4": {
       "kind": "value",
-      "value": 77.85583249576374,
-      "rtol": 1e-06
-    },
-    "r6_size_lo": {
-      "kind": "value",
-      "value": 25.869196699081076,
-      "rtol": 1e-06
-    },
-    "r6_size_hi": {
-      "kind": "value",
-      "value": 31.370019934901087,
-      "rtol": 1e-06
-    },
-    "r6_size_t_lo": {
-      "kind": "value",
-      "value": 27.950410423160438,
-      "rtol": 1e-06
-    },
-    "r6_size_t_hi": {
-      "kind": "value",
-      "value": 31.584698531166538,
-      "rtol": 1e-06
-    },
-    "r6_conv_lo": {
-      "kind": "value",
-      "value": 0.5419602601758967,
-      "rtol": 1e-06
-    },
-    "r6_conv_hi": {
-      "kind": "value",
-      "value": 0.7082953013872744,
+      "value": 0.6216543169824524,
       "rtol": 1e-06
     },
     "r6_size7_lo": {
@@ -441,55 +387,53 @@
       "value": 0.9298280199797111,
       "rtol": 1e-06
     },
-    "r6_size_T4": {
+    "r6_size7_t_lo": {
       "kind": "value",
-      "value": 28.434017472836793,
+      "value": 21.112669629148563,
       "rtol": 1e-06
     },
-    "r6_conv_T4": {
+    "r6_size7_t_hi": {
       "kind": "value",
-      "value": 0.6216543169824524,
+      "value": 40.372425579569935,
       "rtol": 1e-06
     },
-    "r6_LDPE_lo": {
+    "r6_conv7_t_lo": {
       "kind": "value",
-      "value": 40.35478109722733,
+      "value": 0.3781855918937298,
       "rtol": 1e-06
     },
-    "r6_LDPE_hi": {
+    "r6_conv7_t_hi": {
       "kind": "value",
-      "value": 43.89980305759276,
+      "value": 0.9330810557766219,
       "rtol": 1e-06
     },
-    "r6_PP_lo": {
+    "r6_conv6_lo": {
       "kind": "value",
-      "value": 20.24998805511671,
+      "value": 0.5419602601758967,
       "rtol": 1e-06
     },
-    "r6_PP_hi": {
+    "r6_conv6_hi": {
       "kind": "value",
-      "value": 21.14944151511565,
+      "value": 0.9298280199797111,
       "rtol": 1e-06
     },
-    "r6_cross_LDPE": {
+    "r6_age_harmon_lo": {
       "kind": "value",
-      "value": 694.4559861812199,
+      "value": 1.2068999353122838,
       "rtol": 1e-06
     },
-    "r6_cross_PP": {
+    "r6_age_harmon_hi": {
       "kind": "value",
-      "value": 702.7233058673471,
+      "value": 2.783643315344892,
       "rtol": 1e-06
     },
-    "r6_ratio500_LDPE": {
-      "kind": "value",
-      "value": 2.021713026081457,
-      "rtol": 1e-06
-    },
-    "r6_ratio500_PP": {
-      "kind": "value",
-      "value": 2.3902928725414965,
-      "rtol": 1e-06
+    "r6_size7_t_ratio": {
+      "kind": "bound",
+      "value": 1.9380547825932812,
+      "min": 1.75,
+      "max": 2.25,
+      "basis": "chosen",
+      "note": "largest of the seven fits matched on the time to 95 %, over the melt of R2"
     },
     "r3_spread_673": {
       "kind": "value",
@@ -620,163 +564,23 @@
     "r1_fig11_L28": [
       "the rejected reading of Fig. 11 replaced by L = 29"
     ],
-    "r1_fig10_max": [
-      "side groups of PP and PS not counted"
-    ],
     "r1_fig9_min": [
       "pieces of 28 atoms do not evaporate (L = 28 for 29)"
     ],
     "r1_fig9_max": [
       "pieces of 28 atoms do not evaporate (L = 28 for 29)"
     ],
+    "r1_fig11_hi_gap_90": [
+      "pieces of 28 atoms do not evaporate (L = 28 for 29)"
+    ],
+    "r1_fig11_hi_gap_93": [
+      "pieces of 28 atoms do not evaporate (L = 28 for 29)"
+    ],
+    "r1_fig11_move_tank_90": [
+      "pieces of 28 atoms do not evaporate (L = 28 for 29)"
+    ],
     "r1_harmon_eq1_x0": [
       "Harmon Eq. 1 with 1 + x"
-    ],
-    "r2_pairs_below": [
-      "printed pairs compared in a batch"
-    ],
-    "r2_pairs_min": [
-      "L = 28 in the design",
-      "printed pairs compared in a batch"
-    ],
-    "r2_pairs_max": [
-      "printed pairs compared in a batch"
-    ],
-    "r2_pairs_corner": [
-      "L = 28 in the design",
-      "printed pairs compared in a batch"
-    ],
-    "r5_ratio_min": [
-      "side groups of PP and PS not counted"
-    ],
-    "r5_ratio_max": [
-      "Tables 4 and 5 compared at 673 K"
-    ],
-    "r5_fig6": [
-      "L = 28 in the design"
-    ],
-    "r6_harmon_T1opt": [
-      "exponents m and n of Harmon Eq. 6 swapped"
-    ],
-    "r6_harmon_T1con": [
-      "exponents m and n of Harmon Eq. 6 swapped"
-    ],
-    "r6_harmon_T2mopt": [
-      "Tables 4 and 5 compared at 673 K",
-      "exponents m and n of Harmon Eq. 6 swapped"
-    ],
-    "r6_first_HDPE": [
-      "703.15 K instead of 703 K",
-      "Tables 4 and 5 compared at 673 K"
-    ],
-    "r6_t95_lo": [
-      "703.15 K instead of 703 K",
-      "Tables 4 and 5 compared at 673 K",
-      "exponents m and n of Harmon Eq. 6 swapped"
-    ],
-    "r6_t95_hi": [
-      "703.15 K instead of 703 K",
-      "Tables 4 and 5 compared at 673 K",
-      "exponents m and n of Harmon Eq. 6 swapped"
-    ],
-    "r6_size_lo": [
-      "703.15 K instead of 703 K",
-      "L = 28 in the design",
-      "Tables 4 and 5 compared at 673 K",
-      "exponents m and n of Harmon Eq. 6 swapped"
-    ],
-    "r6_size_hi": [
-      "703.15 K instead of 703 K",
-      "L = 28 in the design",
-      "Tables 4 and 5 compared at 673 K",
-      "exponents m and n of Harmon Eq. 6 swapped"
-    ],
-    "r6_size_t_lo": [
-      "703.15 K instead of 703 K",
-      "L = 28 in the design",
-      "Tables 4 and 5 compared at 673 K",
-      "exponents m and n of Harmon Eq. 6 swapped"
-    ],
-    "r6_size_t_hi": [
-      "703.15 K instead of 703 K",
-      "L = 28 in the design",
-      "Tables 4 and 5 compared at 673 K",
-      "exponents m and n of Harmon Eq. 6 swapped"
-    ],
-    "r6_conv_lo": [
-      "703.15 K instead of 703 K",
-      "L = 28 in the design",
-      "Tables 4 and 5 compared at 673 K",
-      "exponents m and n of Harmon Eq. 6 swapped"
-    ],
-    "r6_conv_hi": [
-      "703.15 K instead of 703 K",
-      "L = 28 in the design",
-      "Tables 4 and 5 compared at 673 K",
-      "exponents m and n of Harmon Eq. 6 swapped"
-    ],
-    "r6_size7_lo": [
-      "703.15 K instead of 703 K",
-      "L = 28 in the design",
-      "Tables 4 and 5 compared at 673 K",
-      "exponents m and n of Harmon Eq. 6 swapped"
-    ],
-    "r6_size7_hi": [
-      "703.15 K instead of 703 K",
-      "L = 28 in the design",
-      "Tables 4 and 5 compared at 673 K",
-      "exponents m and n of Harmon Eq. 6 swapped"
-    ],
-    "r6_conv7_lo": [
-      "703.15 K instead of 703 K",
-      "L = 28 in the design",
-      "Tables 4 and 5 compared at 673 K",
-      "exponents m and n of Harmon Eq. 6 swapped"
-    ],
-    "r6_conv7_hi": [
-      "703.15 K instead of 703 K",
-      "L = 28 in the design",
-      "Tables 4 and 5 compared at 673 K",
-      "exponents m and n of Harmon Eq. 6 swapped"
-    ],
-    "r6_size_T4": [
-      "703.15 K instead of 703 K",
-      "L = 28 in the design",
-      "Tables 4 and 5 compared at 673 K"
-    ],
-    "r6_conv_T4": [
-      "703.15 K instead of 703 K",
-      "L = 28 in the design",
-      "Tables 4 and 5 compared at 673 K"
-    ],
-    "r6_LDPE_lo": [
-      "703.15 K instead of 703 K",
-      "Tables 4 and 5 compared at 673 K"
-    ],
-    "r6_LDPE_hi": [
-      "703.15 K instead of 703 K",
-      "Tables 4 and 5 compared at 673 K"
-    ],
-    "r6_PP_lo": [
-      "side groups of PP and PS not counted",
-      "703.15 K instead of 703 K",
-      "Tables 4 and 5 compared at 673 K"
-    ],
-    "r6_PP_hi": [
-      "703.15 K instead of 703 K",
-      "Tables 4 and 5 compared at 673 K"
-    ],
-    "r6_cross_LDPE": [
-      "crossings and 500 \u00b0C ratios from Table 5"
-    ],
-    "r6_cross_PP": [
-      "crossings and 500 \u00b0C ratios from Table 5"
-    ],
-    "r6_ratio500_LDPE": [
-      "crossings and 500 \u00b0C ratios from Table 5"
-    ],
-    "r6_ratio500_PP": [
-      "crossings and 500 \u00b0C ratios from Table 5"
     ],
     "r2_batch_min": [
       "703.15 K instead of 703 K",
@@ -920,6 +724,125 @@
       "feed chains of 2 L atoms",
       "80 % conversion asked instead of 95 %"
     ],
+    "r5_printed_HDPE": [
+      "703.15 K instead of 703 K",
+      "Tables 4 and 5 compared at 673 K"
+    ],
+    "r6_first_HDPE": [
+      "703.15 K instead of 703 K",
+      "Tables 4 and 5 compared at 673 K"
+    ],
+    "r6_size_T4": [
+      "703.15 K instead of 703 K",
+      "L = 28 in the design",
+      "Tables 4 and 5 compared at 673 K"
+    ],
+    "r6_conv_T4": [
+      "703.15 K instead of 703 K",
+      "L = 28 in the design",
+      "Tables 4 and 5 compared at 673 K"
+    ],
+    "r6_size7_lo": [
+      "703.15 K instead of 703 K",
+      "L = 28 in the design",
+      "Tables 4 and 5 compared at 673 K",
+      "exponents m and n of Harmon Eq. 6 swapped"
+    ],
+    "r6_size7_hi": [
+      "703.15 K instead of 703 K",
+      "L = 28 in the design",
+      "Tables 4 and 5 compared at 673 K",
+      "exponents m and n of Harmon Eq. 6 swapped"
+    ],
+    "r6_conv7_lo": [
+      "703.15 K instead of 703 K",
+      "L = 28 in the design",
+      "Tables 4 and 5 compared at 673 K",
+      "exponents m and n of Harmon Eq. 6 swapped"
+    ],
+    "r6_conv7_hi": [
+      "703.15 K instead of 703 K",
+      "L = 28 in the design",
+      "Tables 4 and 5 compared at 673 K",
+      "exponents m and n of Harmon Eq. 6 swapped"
+    ],
+    "r6_size7_t_lo": [
+      "703.15 K instead of 703 K",
+      "L = 28 in the design",
+      "Tables 4 and 5 compared at 673 K",
+      "exponents m and n of Harmon Eq. 6 swapped"
+    ],
+    "r6_size7_t_hi": [
+      "703.15 K instead of 703 K",
+      "L = 28 in the design",
+      "Tables 4 and 5 compared at 673 K",
+      "exponents m and n of Harmon Eq. 6 swapped"
+    ],
+    "r6_conv7_t_lo": [
+      "703.15 K instead of 703 K",
+      "L = 28 in the design",
+      "Tables 4 and 5 compared at 673 K",
+      "exponents m and n of Harmon Eq. 6 swapped"
+    ],
+    "r6_conv7_t_hi": [
+      "703.15 K instead of 703 K",
+      "Tables 4 and 5 compared at 673 K",
+      "exponents m and n of Harmon Eq. 6 swapped"
+    ],
+    "r6_conv6_lo": [
+      "703.15 K instead of 703 K",
+      "L = 28 in the design",
+      "Tables 4 and 5 compared at 673 K",
+      "exponents m and n of Harmon Eq. 6 swapped"
+    ],
+    "r6_conv6_hi": [
+      "703.15 K instead of 703 K",
+      "L = 28 in the design",
+      "Tables 4 and 5 compared at 673 K",
+      "exponents m and n of Harmon Eq. 6 swapped"
+    ],
+    "r6_age_harmon_lo": [
+      "exponents m and n of Harmon Eq. 6 swapped"
+    ],
+    "r6_age_harmon_hi": [
+      "exponents m and n of Harmon Eq. 6 swapped"
+    ],
+    "r6_size7_t_ratio": [
+      "Tables 4 and 5 compared at 673 K",
+      "exponents m and n of Harmon Eq. 6 swapped"
+    ],
+    "r2_conv_rate_90": [
+      "L = 28 in the design",
+      "feed chains of L atoms (first-order kinetics)",
+      "undersized tank keeps the melt residence time, not the melt"
+    ],
+    "r2_conv_first_90": [
+      "L = 28 in the design",
+      "first-order law fitted from 0 to 95 %",
+      "feed chains of L atoms (first-order kinetics)",
+      "undersized tank keeps the melt residence time, not the melt"
+    ],
+    "r2_age_min": [
+      "L = 28 in the design",
+      "feed chains of L atoms (first-order kinetics)",
+      "80 % conversion asked instead of 95 %",
+      "batch curve sampled every 30 min instead of 5"
+    ],
+    "r2_age_gap": [
+      "batch curve sampled every 30 min instead of 5"
+    ],
+    "r2_age_cut_min": [
+      "L = 28 in the design",
+      "feed chains of L atoms (first-order kinetics)",
+      "80 % conversion asked instead of 95 %",
+      "batch curve sampled every 30 min instead of 5",
+      "sampled batch curve stops at 40 % conversion instead of 77 %"
+    ],
+    "r2_early_min": [
+      "L = 28 in the design",
+      "feed chains of L atoms (first-order kinetics)",
+      "80 % conversion asked instead of 95 %"
+    ],
     "r2_conv_rate_80": [
       "L = 28 in the design",
       "feed chains of L atoms (first-order kinetics)",
@@ -977,7 +900,7 @@
     ]
   },
   "rows": {
-    "defined": 25,
-    "recorded": 25
+    "defined": 24,
+    "recorded": 24
   }
 }
