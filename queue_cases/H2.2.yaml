@@ -1,11 +1,17 @@
 id: H2.2
 section: H
-title: Multicomponent hollow-fibre gas-separation module (Coker)
 catalog_reference: Coker et al., AIChE Journal 44 (1998)
 priority: P1
 tier: T1
-structures: S2+S7+S10
 status: needs-paper
+title: "Coker, Freeman and Fleming (1998): stage count and dew point in a hollow-fibre module"
+source_decision: 'DECIDED BY THE PLANNER 2026-12-24 FROM THE PAGE IMAGES (300 PPI). ORIGIN, ON DISK: AICHE J. 44(6) (1998)
+  1289-1302 [PAGE = PDF + 1288]. PRINTED IN FULL: THE STAGE BALANCES (EQS 1-17), BORE PRESSURE (EQ. 21), THE STAGE RULE (EQ. 22,
+  DELTA X 0.005, ROUNDED UP TO 100S), TABLES 1-4 (MODULE, FEEDS, PERMEANCES), FOUR DEW POINTS (P. 1297), 94.6 % (FIG. 12). ONLY AS
+  FIGURES: 4-6, 8-13. ALL RESULTS ARE SIMULATIONS, NO MEASUREMENT. SATURATION PRESSURE FROM MURPHY AND KOOP 2005, EQS 7 AND 10, WITH IAPWS R14-08 AS THE CHECK (BOTH ON DISK). NOT PRINTED: N OF ANY FIGURE, DEW-POINT FORMULA AND ITS PHASE AND
+  PRESSURE, PURE VISCOSITIES, FEED FLOWS OF FIGS 6, 8, 10. CITED, NOT CONSULTED: BAKER AND WIJMANS 1994, WANG ET AL. 1992,
+  KOWALI ET AL. 1992, LIPSCOMB 1996, PAN 1986. STRUCTURES S7, S10 (S2 DROPPED: COUNTER-CURRENT IS A TWO-POINT PROBLEM).'
+structures: [S7, S10]
 reference:
   authors:
   - Coker, D. T.
@@ -16,15 +22,12 @@ reference:
   container: AIChE Journal 44 1289-1302
   doi: 10.1002/aic.690440607
 paper:
-  on_disk: null
+  on_disk: /home/eajfpeters/Zotero/data/storage/JQPTR89N/Coker - 1998 - Modeling multicomponent gas separation using hollow-fiber membrane contactors.pdf
   open_access: false
-  checked: '2026-12-13'
-blocker:
-  kind: paper
-  question: ''
-  detail: 'PDF not on disk; requested from zotero on 2026-12-13 (TR09 browser route).
-    Details and all references: docs/catalog-extension-2026-12.yaml.'
-  artifacts: []
-notes: 'Catalogue extension 2026-12-13. Data availability judged from abstracts: confirm
-  the paper prints its equations and data before building.'
-updated: '2026-12-13'
+  checked: '2026-12-24'
+blocker: null
+notes: 'The PDF is in the Zotero storage, not in papers/pymrm-gallery. Slips: dz = L/N_f for L/N (p. 1293); 100 GPU as 3.346e-10
+  (p. 1302); "ethylene" in the caption of Fig. 12 for methane; 34.7 bar for 34.5. Fig. 6 draws R"/F as R(1+s), its definition gives
+  R/(1-s). The printed 8.7 atm bore pressure (p. 1296) is not reproduced (9.0 or 8.8). The ternary case is left out: its gases are not
+  named, so its viscosity is undefined.'
+updated: '2026-12-24'
