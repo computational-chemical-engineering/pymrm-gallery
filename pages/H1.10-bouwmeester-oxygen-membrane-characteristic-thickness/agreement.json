@@ -203,6 +203,43 @@
       "value": 145.43811107441581,
       "rtol": 0.05
     },
+    "Lhalf_over_Lc_E": {
+      "kind": "value",
+      "value": 3.537157937358799,
+      "rtol": 0.05
+    },
+    "Lhalf_E_650_cm": {
+      "kind": "value",
+      "value": 0.14721914218987753,
+      "rtol": 0.05,
+      "unit": "cm"
+    },
+    "Lhalf_E_800_cm": {
+      "kind": "value",
+      "value": 0.07518608707121582,
+      "rtol": 0.05,
+      "unit": "cm"
+    },
+    "E_below_meas_650": {
+      "kind": "value",
+      "value": 7.988036131326548,
+      "rtol": 0.05,
+      "unit": "%",
+      "note": "reading E at P'' = 10 Pa, 100 (1 - L_1/2 / measured thickness) at 650 C"
+    },
+    "E_below_meas_800": {
+      "kind": "value",
+      "value": 16.459903254204633,
+      "rtol": 0.05,
+      "unit": "%",
+      "note": "as E_below_meas_650, at 800 C"
+    },
+    "factor_E_below": {
+      "kind": "value",
+      "value": 1.026895172581388,
+      "rtol": 0.05,
+      "note": "reading E over P'' 5-20 Pa: lower end of the measured window over the largest E thickness"
+    },
     "Lhalf_A_650_cm": {
       "kind": "value",
       "value": 1.7471390569263057,
@@ -229,6 +266,12 @@
       "kind": "value",
       "value": 316.2277660168377,
       "rtol": 0.05
+    },
+    "spread_A_over_B": {
+      "kind": "value",
+      "value": 21.9180800558173,
+      "rtol": 0.05,
+      "note": "the step the paper leaves open, gas or solid side of each face: reading A over reading B"
     },
     "spread_identity": {
       "kind": "bound",
@@ -317,7 +360,31 @@
     },
     "bracket": {
       "kind": "exact",
-      "value": "A650:above B650:inside C650:below D650:above meas650:inside A800:above B800:inside C800:below D800:above meas800:inside"
+      "value": "A650:above B650:inside C650:below D650:above E650:inside meas650:inside A800:above B800:inside C800:below D800:above E800:inside meas800:inside"
+    },
+    "order_A_thick": {
+      "kind": "value",
+      "value": 0.2501388848015284,
+      "rtol": 0.05,
+      "note": "order of J in P', reading A, L = 1000 L_c"
+    },
+    "order_A_thin": {
+      "kind": "value",
+      "value": 0.015572169614826563,
+      "rtol": 0.05,
+      "note": "as order_A_thick, L = 1 L_c"
+    },
+    "order_E_thick": {
+      "kind": "value",
+      "value": 0.25074925915330704,
+      "rtol": 0.05,
+      "note": "order of J in P', reading E, L = 1000 L_c"
+    },
+    "order_E_thin": {
+      "kind": "value",
+      "value": 0.5198209280588066,
+      "rtol": 0.05,
+      "note": "as order_E_thick, L = 1 L_c"
     },
     "bound_650": {
       "kind": "value",
@@ -446,6 +513,13 @@
       "max": 1e-07,
       "basis": "tolerance",
       "note": "solve_bvp tol 1e-10, bc_tol 1e-13"
+    },
+    "fvE_richardson": {
+      "kind": "bound",
+      "value": 4.955875709811153e-10,
+      "max": 2e-09,
+      "basis": "theory",
+      "note": "reading E, 650 C, L = 0.16 cm: Richardson (320, 640) of J from pymrm against the closed form, relative"
     }
   },
   "quoted": {},
@@ -624,6 +698,13 @@
       "BE25 j0 exponent 1/2 (Eq. 10's) for 5/8, every reading",
       "permeate at 5e4 Pa for 10 Pa"
     ],
+    "spread_A_over_B": [
+      "BE25 j0 exponent 1/2 (Eq. 10's) for 5/8, every reading",
+      "BE25 sigma_el exponent 1/2 for 1/4",
+      "permeate at 5e4 Pa for 10 Pa",
+      "reading B with m = 1",
+      "reading A with m = a"
+    ],
     "spread_identity": [],
     "T_identity": [],
     "meas_ratio_650": [
@@ -784,6 +865,59 @@
     "bvp_gap": [
       "solve_bvp route only: j0 doubled in both boundary rows"
     ],
+    "Lhalf_over_Lc_E": [
+      "Eq. (6) with 16 F^2 for 8 F^2",
+      "BE25 j0 exponent 1/2 (Eq. 10's) for 5/8, every reading",
+      "BE25 sigma_el exponent 1/2 for 1/4",
+      "permeate at 5e4 Pa for 10 Pa"
+    ],
+    "Lhalf_E_650_cm": [
+      "temperature in degC in RT",
+      "BE25 j0 exponent 1/2 (Eq. 10's) for 5/8, every reading",
+      "BE25 sigma_el exponent 1/2 for 1/4",
+      "permeate at 5e4 Pa for 10 Pa"
+    ],
+    "Lhalf_E_800_cm": [
+      "temperature in degC in RT",
+      "BE25 j0 exponent 1/2 (Eq. 10's) for 5/8, every reading",
+      "BE25 sigma_el exponent 1/2 for 1/4",
+      "permeate at 5e4 Pa for 10 Pa"
+    ],
+    "E_below_meas_650": [
+      "temperature in degC in RT",
+      "BE25 j0 exponent 1/2 (Eq. 10's) for 5/8, every reading",
+      "BE25 sigma_el exponent 1/2 for 1/4",
+      "permeate at 5e4 Pa for 10 Pa"
+    ],
+    "E_below_meas_800": [
+      "temperature in degC in RT",
+      "BE25 j0 exponent 1/2 (Eq. 10's) for 5/8, every reading",
+      "BE25 sigma_el exponent 1/2 for 1/4",
+      "permeate at 5e4 Pa for 10 Pa"
+    ],
+    "factor_E_below": [
+      "temperature in degC in RT",
+      "BE25 j0 exponent 1/2 (Eq. 10's) for 5/8, every reading",
+      "BE25 sigma_el exponent 1/2 for 1/4",
+      "measured thickness against L_c of the other temperature"
+    ],
+    "order_A_thick": [
+      "BE25 sigma_el exponent 1/2 for 1/4"
+    ],
+    "order_A_thin": [
+      "Eq. (6) with 16 F^2 for 8 F^2",
+      "BE25 j0 exponent 1/2 (Eq. 10's) for 5/8, every reading",
+      "BE25 sigma_el exponent 1/2 for 1/4",
+      "reading A with m = a"
+    ],
+    "order_E_thick": [
+      "BE25 sigma_el exponent 1/2 for 1/4"
+    ],
+    "order_E_thin": [
+      "Eq. (6) with 16 F^2 for 8 F^2",
+      "BE25 j0 exponent 1/2 (Eq. 10's) for 5/8, every reading",
+      "BE25 sigma_el exponent 1/2 for 1/4"
+    ],
     "small_Delta10": [
       "BE25 j0 exponent 1/2 (Eq. 10's) for 5/8, every reading",
       "BE25 sigma_el exponent 1/2 for 1/4"
@@ -791,6 +925,10 @@
     "small_P2_over_P1": [
       "BE25 j0 exponent 1/2 (Eq. 10's) for 5/8, every reading",
       "BE25 sigma_el exponent 1/2 for 1/4"
+    ],
+    "fvE_richardson": [
+      "pymrm route only: face sigma of the left cell",
+      "pymrm route only: sigma doubled"
     ]
   },
   "rows": {
