@@ -1,0 +1,4 @@
+position_m,time_s,peak_temperature_K,reading_error_K
+0.059,177,354.0,1.0
+0.151,405,348.0,1.0
+0.239,633,345.0,1.0

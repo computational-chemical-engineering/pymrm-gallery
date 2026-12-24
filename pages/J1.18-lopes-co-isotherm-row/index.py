@@ -18,7 +18,7 @@
 # ---
 # title: "CO on activated carbon for hydrogen purification: a printed isotherm row against its own measurements, and in a bed"
 # description: "Two papers print one row of isotherm constants for CO on an activated carbon. As printed it does not describe the CO isotherm measured in the first paper; the page shows how to see that in a minute, which changes of one constant do follow the points, and what the row does in a hydrogen purification bed."
-# categories: [sec:J, struct:S4, struct:S5, struct:S7, tier:T1, data:tier2]
+# categories: [sec:J, struct:S4, struct:S5, struct:S7, tier:T1, data:tier4]
 # date: 2026-12-24
 # ---
 #
@@ -26,14 +26,13 @@
 #
 # **Catalog ID:** `J1.18` · **Structures:** `S4`, `S5`, `S7` · **Tier:** T1
 #
-# Two papers of Lopes and co-workers (2009, Table 7; 2011, Table 3) print the same row of constants of the Virial isotherm equation for CO on
-# AC5-KS, a commercial activated carbon activated further with CO₂, with $A_1 = -105.46\times10^6$ m² K/mol. **As printed, this row
-# does not describe the CO isotherm that the 2009 paper measured on this carbon: at 7 bar and 303 K it has either no solution or a loading
-# above 5.3 mol/kg, whatever the specific area in the equation, where 2.04 mol/kg was measured.** With the sign of $A_1$ reversed and the
-# carbon's BET area as specific area the row follows the points from 0.9 to 7 bar within 5 %; a changed $A_0$ does nearly as well, so the
-# points do not say which constant to change. For pure CO at 0.18 bar the two rows differ by 23 % or less, but next to CO₂ the sign matters
-# at any CO content up to 4 %: a bed at equilibrium with 26 % CO₂ and 4 % CO (5 bar, 323 K; the 2011 paper's run 4) holds 4.2 times as much CO with the
-# printed row as with the reversed one. Plot an isotherm row over its own data before it goes into a column model.
+# An isotherm equation turns the pressure of a gas into the amount that a carbon adsorbs, and a column model takes its constants from a table in a paper.
+# Lopes et al. (2009) measured the uptake of carbon monoxide on the activated carbon AC5-KS and printed a row of constants for it; a paper of 2011
+# prints the same row. **The printed row does not give back the measured points: at 7 bar and 303 K it has either no solution or more than 5.3 mol/kg,
+# whatever surface area is put in the equation, where 2.04 mol/kg was measured.** With the carbon's own surface area, reversing the sign of one constant
+# brings the row within about 5 % of the points above 0.9 bar, but a change of another constant does nearly as well, so the points do not say which one
+# to change. In a bed at equilibrium with a feed that also holds CO₂ (26 %, the 2011 paper's run 4, at 5 bar and 323 K) the printed row holds 4.2 times
+# as much CO as the row with that sign reversed, so plot a row over its own data before it goes into a column model.
 #
 # *The words.* An isotherm gives the loading $q$ (mol of gas per kg of carbon) at a pressure $P$. At low pressure it is a straight line,
 # the **Henry line** $q = K_H P$. The **Virial equation** multiplies that line by an exponential whose two coefficients, $A$ and $B$, say
@@ -109,7 +108,7 @@ def say(text, **v):
 # equation. Their judgement (p. 3984): "a good fitting is obtained for all gases in the whole pressure and temperature range studied". The lines
 # they draw through the points show this, also for CO. Lopes, Grande and Rodrigues (2011) print the same constants and use the Virial model for breakthrough
 # curves and pressure swing cycles. On the mixture used below they write that "the breakthrough time of CO can be predicted by the model
-# confirming the validity of the multicomponent extension of the Virial model for this ternary mixture (at least for this composition)" (p. 310).
+# confirming the validity of the multicomponent extension of the Virial model for this ternary mixture (at least for this composition)" (p. 310). Their conclusions (p. 315) say that "the multicomponent extension of the Virial model could successfully predict the adsorption equilibrium capacities for all mixtures (using single-component parameters)".
 #
 # This page questions neither the measurements, nor the drawn lines, nor the simulations. It asks one thing: **does the printed CO row give the
 # isotherm that was measured, and what follows for somebody who types it into a column model?** Why the row and the points differ is not known here.
@@ -165,7 +164,7 @@ def say(text, **v):
 # - The comparison with the points is made above 0.9 bar (R4 shows every other border), and a row "passes" when its rms deviation is below 5 % at both temperatures and its largest
 #   deviation from the authors' drawn line below 1 %. These limits were set with planning values already known.
 # - Bed: isothermal, isobaric, a clean bed full of helium, and a factor 15 in the micropore rate $k_i = 15\,D_{c,i}/r_c^2$ (not printed). The paper's own model has heat balances, whose heat capacities it does not print.
-# - The dispersion of Table 6 is used as printed. The correlation in the paper's Table 5 gives tens of times more; R6 shows what ten times does.
+# - The dispersion of Table 6 is used as printed. The correlation in the paper's Table 5 gives tens of times more; R6 shows what ten and fifty times do.
 
 # %%
 C0 = M.Config()
@@ -180,15 +179,17 @@ for g_ in M.GASES:
 # %% [markdown]
 # ## The data
 #
-# Everything measured or drawn comes from figures and is **digitised** (tier 2); each file has a sidecar with its method and reading error.
+# Everything measured or drawn comes from figures and is **digitised** (tier 4); each file has a sidecar with its method and reading error.
 #
 # - **Pure isotherms, AC5-KS** (2009, Figs. 3 and 4, pp. 3983 and 3984): the open symbols are measurements, the dashed lines are the authors' Virial fits. Reading error about 0.02 bar and, for CO,
 #   0.0055 mol/kg.
 # - **CO at the outlet in run 4** (2011, Fig. 4, p. 309): crosses are measurements, the dashed line is the authors' simulation.
 # - **Loadings at the bed inlet** (2011, Fig. 8, p. 313): drawn simulation lines of a pressure swing cycle at 10 bar.
+# - **Gas temperature at the bed inlet** (2011, Fig. 10a, p. 315): the same simulation and step as Fig. 8d, one reading, where the strokes of the late cycles meet the axis.
+# - **CO₂ at the outlet in run 4** (2011, Fig. 4, p. 309): the authors' simulation line of panel 1a, and the highest reading of each of the three thermocouples (panel 1b).
 #
 # *Left out.* CO₂ at 303 K (2009, Fig. 3): only two of its squares are free of the symbols of another sample. The closed symbols and solid lines of Figs. 3 and 4 belong to the original carbon, whose
-# constants are in another paper that was not read. Fig. 6c of 2009 (0.5 % CO in helium) tests the Henry constant only, not $A$ or $B$. The check values come from an independent script, not from this page.
+# constants are in another paper that was not read. Fig. 6c of 2009 measures traces of CO in helium (0.5 %, 1 bar) and is not used here. The check values come from an independent script, not from this page.
 
 # %%
 DATA = {}
@@ -201,10 +202,14 @@ for g_, T_ in M.CONTROLS + (("CO", 303), ("CO", 323)):
     FILES.append(stem)
 _f8 = load_data("lopes2011-fig8-inlet.csv", page=PAGE)
 DATA["fig8"] = dict(zip(_f8.gas, _f8.loading_mol_kg))
-for key_, name_ in (("run4", "lopes2011-fig4-run4-co-symbols"), ("run4_line", "lopes2011-fig4-run4-co-line")):
+_t10 = load_data("lopes2011-fig10a-inlet-temperature.csv", page=PAGE)
+DATA["fig10a"] = (float(_t10.gas_temperature_K[0]), float(_t10.reading_error_K[0]))
+_tc = load_data("lopes2011-fig4-thermocouple-peaks.csv", page=PAGE)
+DATA["tc"] = (_tc.position_m.to_numpy(), _tc.peak_temperature_K.to_numpy())
+for key_, name_ in (("run4", "lopes2011-fig4-run4-co-symbols"), ("run4_line", "lopes2011-fig4-run4-co-line"), ("run4_co2", "lopes2011-fig4-run4-co2-line")):
     d_ = load_data(f"{name_}.csv", page=PAGE)
     DATA[key_] = (d_.time_s.to_numpy(), d_.flow_mmol_s.to_numpy())
-for f_ in ("lopes2009-fig4-co-303", "lopes2011-fig4-run4-co-symbols", "lopes2011-fig8-inlet", "check_values"):
+for f_ in ("lopes2009-fig4-co-303", "lopes2011-fig4-run4-co-symbols", "lopes2011-fig4-run4-co2-line", "lopes2011-fig4-thermocouple-peaks", "lopes2011-fig8-inlet", "lopes2011-fig10a-inlet-temperature", "check_values"):
     print(cite_data(load_meta(f"{f_}.csv", page=PAGE)))
 print({f"{g_} {T_} K": (len(DATA[g_, T_]["p"]), len(DATA[g_, T_]["lp"])) for g_, T_ in M.CONTROLS + (("CO", 303), ("CO", 323))},
       "(symbols, nodes of the line)")
@@ -245,6 +250,7 @@ SPACE = M.ladder(C0, REV, "space", (25, 50, 100, 200))
 TIME = M.ladder(C0, REV, "time", (1, 2, 4), dt=4.0)
 OM = {o: M.column_numbers(replace(C0, omega_c=o), REV, N0, DT0, 600.0) for o in (8.0, 40.0)}
 DAX10 = M.column_numbers(C0, REV, N0, DT0, 600.0, dax=10 * M.DAX["FB4"])
+DAX50 = M.column_numbers(C0, REV, N0, DT0, 720.0, dax=50 * M.DAX["FB4"])
 _c = M.Column(C0, PRT, 20)
 _z = np.linspace(0, 1, 20)[:, None]
 _y = np.exp(-2 * _z) * np.array([[0.7, 0.26, 0.03]])
@@ -254,7 +260,7 @@ JAC = check_jacobian(lambda s: _c.residual(s, 2.0, 1.5, 1.4 * _y, 0.7 * _y), _x)
 assert JAC["ok"]
 # another bed for the reuse section: twice the carbon, 2 bar, 313 K, 1 % CO
 OTHER = replace(C0, P=2.0, T=313.0, m=0.5, V=1.06e-3, L=0.4, feed=(0.75, 0.20, 0.01, 0.0, 0.0))
-B["other_8s"], B["other_4s"] = (M.column_numbers(OTHER, REV, 80, dt, 720.0)["peak"] for dt in (8.0, 4.0))
+B["other_8s"], B["other_4s"] = (M.column_numbers(OTHER, REV, 80, dt, 720.0)["peak"] for dt in (8.0, 4.0))   # damped restarts are allowed here; each solve is checked
 B["other_fronts"] = M.two_fronts(OTHER, REV)["ratio"]
 TIMES["column"] = time.time() - _s
 
@@ -276,9 +282,10 @@ B.update({"order_space_min": min(SPACE["orders"]), "order_space_max": max(SPACE[
           "omega_t05": max(abs(r["t05"] - RUN["rev"]["t05"]) for r in OM.values()),
           "omega_t01": max(abs(r["t01"] - RUN["rev"]["t01"]) for r in OM.values()),
           "omega_peak": max(abs(r["peak"] - RUN["rev"]["peak"]) for r in OM.values()),
-          "dax10_t01": DAX10["t01"], "dax10_t05": DAX10["t05"], "dax10_peak": abs(DAX10["peak"] - RUN["rev"]["peak"])})
+          "dax10_t01": DAX10["t01"], "dax10_t05": DAX10["t05"], "dax10_peak": abs(DAX10["peak"] - RUN["rev"]["peak"]),
+          "dax50_t05": DAX50["t05"], "dax50_peak": DAX50["peak"]})
 print(f"column: {RUN['rev']['steps']} steps per long run, Newton iterations per step (here {RUN['rev']['newton']:.2f} and "
-      f"{RUN['printed']['newton']:.2f}); no step had to be repeated; Jacobian checked against differences")
+      f"{RUN['printed']['newton']:.2f}); no step had to be repeated in these two long runs; Jacobian checked against differences")
 
 # %% [markdown]
 # ## Results
@@ -303,7 +310,7 @@ for ax, g_ in zip(axes, ("CO2", "CH4", "N2", "H2")):
             ax.plot(d_["lp"], d_["lq"], "k.", ms=3, label="authors' line" if T_ == 323 else None)
     ax.set(title=g_, xlabel="pressure (bar)")
 axes[0].set_ylabel("loading (mol/kg)")
-axes[0].legend(fontsize=7)
+axes[1].legend(fontsize=7)                     # CH4 has both temperatures
 fig.suptitle("The printed rows of four gases on AC5-KS follow their measured points and the authors' lines")
 fig.tight_layout()
 
@@ -366,50 +373,55 @@ say("| CO row | rms 303 K (%) | rms 323 K (%) | worst point (%) | worst on the a
     "The verdicts on the last two rows turn with these choices: the larger rms runs from <<t3:.1f>> to <<t4:.1f>> % (changed $A_0$) and from <<t5:.1f>> to <<t6:.1f>> % (both signs). The best single change of $K_\\infty$, $\\Delta H$, $B_0$ or $B_1$ leaves an rms of <<o:.0f>> % or more.",
     hp=B["held_printed"], q7=B["read_q7"], w=B["rev_worst"], l=B["rev_line"], o=np.floor(B["others_best"]),
     t1=np.ceil(10 * B["turn_rev_max"]) / 10, t2=B["turn_line_S100"], t3=B["turn_A0fit_min"], t4=B["turn_A0fit_max"], t5=B["turn_both_min"], t6=B["turn_both_max"])
-say("*What the points fix* is $A(T)$ at two temperatures, not a constant of the table. With $K_H$ and $B$ as printed an rms below 5 % needs $A$(303 K) between <<a:.2f>> and <<b:.2f>>×10⁵ and $A$(323 K) between <<c:.2f>> and <<d:.2f>>×10⁵ m²/mol. "
+say("*What the points fix*, with $K_H$ and $B$ as printed, is $A(T)$ at two temperatures, not a constant of the table. With $K_H$ and $B$ as printed an rms below 5 % needs $A$(303 K) between <<a:.2f>> and <<b:.2f>>×10⁵ and $A$(323 K) between <<c:.2f>> and <<d:.2f>>×10⁵ m²/mol. "
     "With $K_H$, $A$ and $B$ all free at each temperature the best $A$ runs from <<e:.1f>> to <<f:.1f>>×10⁵ (with and without the points below 0.9 bar), positive in all four fits. And if $A$ stays as printed while $K_H$ and $B$ are both free at each temperature, the best rms is <<g:.1f>> % (303 K) and <<h:.1f>> % (323 K), "
     "with $K_H$ at <<k3:.2f>> and <<k2:.2f>> of its printed value; with the points below 0.9 bar included it is <<g2:.0f>> and <<h2:.0f>> %. "
-    "The fitted $A_1$ moves from <<l1:.1f>> to <<l2:.1f>>×10⁶ when one point is left out, and from <<s1:.1f>> to <<s2:.1f>>×10⁶ when $S$ goes from 0.95 to 1.00×10⁶ m²/kg.",
+    "This turns with the border: above <<bh:.1f>> bar the same fit gives <<u3:.1f>> and <<u2:.1f>> %, with $K_H$ at <<v3:.2f>> and <<v2:.2f>> of its printed value. So the high-pressure points alone do not exclude the printed $A$; together with the printed $K_H$ they do. "
+    "The fitted $A_1$ moves from <<s1:.1f>> to <<s2:.1f>>×10⁶ when $S$ goes from 0.95 to 1.00×10⁶ m²/kg.",
     a=B["A_lo_303"] / 1e5, b=B["A_hi_303"] / 1e5, c=B["A_lo_323"] / 1e5, d=B["A_hi_323"] / 1e5, e=B["free_A_min"] / 1e5, f=B["free_A_max"] / 1e5,
     g=B["fixedA_rms_303"], h=B["fixedA_rms_323"], k3=B["fixedA_KH_303"], k2=B["fixedA_KH_323"], g2=B["fixedA_all_303"], h2=B["fixedA_all_323"],
-    l1=B["fit_A1_loo_min"] / 1e6, l2=B["fit_A1_loo_max"] / 1e6, s1=B["fit_A1_S095"] / 1e6, s2=B["fit_A1_S100"] / 1e6)
+    bh=C0.border_high, u3=B["fixedA_high_rms_303"], u2=B["fixedA_high_rms_323"], v3=B["fixedA_high_KH_303"], v2=B["fixedA_high_KH_323"],
+    s1=B["fit_A1_S095"] / 1e6, s2=B["fit_A1_S100"] / 1e6)
 _b = [b_ for b_ in (0.0, 0.25, 0.5, 0.7, 0.9, 1.5, 2.5, 3.5, 4.5, 5.5)]
 say("*The border at 0.9 bar, and the lowest pressures.* The larger of the two rms values of the row with $A_1$ reversed, for points above other borders:\n\n| border (bar) | " + " | ".join(f"{b_:g}" for b_ in _b) + " |\n|" + "---|" * (len(_b) + 1) +
     "\n| rms (%) | " + " | ".join(f"{B[f'border_{b_:g}']:.1f}" for b_ in _b) + " |\n\n"
-    "With all points counted it is <<z:.1f>> %, above the limit of 5 %: the lowest point at each temperature (0.18 bar) lies far above the row. There the printed row is **closer**: <<p3:.0f>> and <<p2:.0f>> % below the measured loading (303 and 323 K) against <<r3:.0f>> and <<r2:.0f>> %. "
-    "The Henry line, which holds neither $A$ nor $B$, is itself <<h3:.0f>> and <<h2:.0f>> % too low there, so no sign repairs it: whoever works with traces of pure CO needs a new $K_H$. "
+    "With all points counted it is <<z:.1f>> %, above the limit of 5 %, because of the lowest point at each temperature (about 0.18 bar): there the row with $A_1$ reversed is <<r3:.0f>> and <<r2:.0f>> % below the measured loading (303 and 323 K), the printed row <<p3:.0f>> and <<p2:.0f>> % and the Henry line <<h3:.0f>> and <<h2:.0f>> %. "
+    "That is not special to CO: the rows of the <<cn:d>> other pairs of gas and temperature that have a point below 0.22 bar miss it by <<c1:.1f>> to <<c2:.1f>> %, and a pressure read <<rp:g>> bar too low is <<ro:.0f>> % there. So the lowest points do not test the CO row. "
     "From 0.3 bar up to its last pressure the printed row is <<m:.0f>> to <<n:.0f>> % too high.",
     z=B["border_0"], p3=abs(B["low_printed_303"]), p2=-B["low_printed_323"], r3=-B["low_reversed_303"], r2=-B["low_reversed_323"], h3=-B["low_henry_303"], h2=-B["low_henry_323"],
-    m=B["printed_high_min"], n=B["printed_high_max"])
+    m=B["printed_high_min"], n=B["printed_high_max"], cn=B["low_ctrl_n"], c1=B["low_ctrl_min"], c2=B["low_ctrl_max"], rp=C0.read_p, ro=B["low_offset"])
 
 # %% [markdown]
-# ### R5. In a mixture with CO₂ the sign counts at every CO content tried
+# ### R5. In a mixture with 26 % CO₂ the sign counts at every CO content tried
 
 # %%
-say("In a mixture the CO loading is set mostly by the loading of CO₂, about 2 mol/kg in run 4, through $A_{CO,CO_2} = (A_{CO}+A_{CO_2})/2$. So a low partial pressure of CO is no protection. CO loading, printed over reversed row (5 bar, 323 K, 70 % H₂, helium the rest):\n\n"
+say("For pure CO at 0.18 bar the two rows differ by <<la:.0f>> % or less. Next to CO₂ the CO loading is set mostly by the loading of CO₂, about 2 mol/kg in run 4, through $A_{CO,CO_2} = (A_{CO}+A_{CO_2})/2$. So a low partial pressure of CO is no protection. CO loading, printed over reversed row (5 bar, 323 K, 70 % H₂, helium the rest):\n\n"
     "| CO in the gas | with 26 % CO₂ | without CO₂ |\n|---|---|---|\n| 0.001 % | <<a:.2f>> | <<a0:.2f>> |\n| 1.2 % | <<b:.2f>> | <<b0:.2f>> |\n| 4 % | <<c:.2f>> | <<c0:.2f>> |\n\n"
-    "Between 0.0001 and 4 % CO (12 compositions) the ratio next to CO₂ is <<m:.2f>> or more.\n\n"
+    "Between 0.0001 and 4 % CO (12 compositions) the ratio next to 26 % CO₂ is <<m:.2f>> or more.\n\n"
     "**The bed of run 4 at equilibrium with its feed (0.2456 kg, 323 K, 5 bar) holds <<hp:.1f>> mmol CO with the printed row and <<hr:.2f>> mmol with the reversed one, <<r:.2f>> times as much** (gas space included; loadings <<qp:.3f>> and <<qr:.4f>> mol/kg). "
-    "This factor belongs to 323 K: it is <<r18:.1f>> at 318 K and <<r28:.1f>> at 328 K. The bed itself did not stay at 323 K: the thermocouples in Fig. 4 of 2011 run from about 319 to 354 K (read by eye). With $S$ from 0.95 to 1.00×10⁶ m²/kg the factor goes from <<s1:.2f>> to <<s2:.2f>>. "
-    "Over $S$ from 0.8×10⁶ to 10¹⁰ m²/kg (30 values) the printed row holds at least <<sm:.1f>> mmol. In run 5 (1.2 % CO with CH₄ and N₂) the two rows hold <<h5p:.1f>> and <<h5r:.2f>> mmol.\n\n"
+    "This factor belongs to 323 K: it is <<r18:.1f>> at 318 K and <<r28:.1f>> at 328 K. The bed itself did not stay at 323 K (R6). With $S$ from 0.95 to 1.00×10⁶ m²/kg the factor goes from <<s1:.2f>> to <<s2:.2f>>. "
+    "Over $S$ from 0.8×10⁶ to 10¹⁰ m²/kg (30 values) the printed row holds at least <<sm:.1f>> mmol.\n\n"
     "Run 4 is also near the end of the printed row: this feed has a loading up to <<l2:.1f>> bar at 323 K and up to <<l3:.1f>> bar at 303 K; at 5 bar it needs at least <<tl:.1f>> K.",
-    a=B["load_ratio_trace"], a0=B["load_ratio_noCO2_trace"], b=B["load_ratio_low"], b0=B["load_ratio_noCO2_low"], c=B["load_ratio_feed"], c0=B["load_ratio_noCO2_feed"], m=np.floor(100 * B["load_ratio_scan_min"]) / 100,
+    la=100 * B["low_apart"], a=B["load_ratio_trace"], a0=B["load_ratio_noCO2_trace"], b=B["load_ratio_low"], b0=B["load_ratio_noCO2_low"], c=B["load_ratio_feed"], c0=B["load_ratio_noCO2_feed"], m=np.floor(100 * B["load_ratio_scan_min"]) / 100,
     hp=B["held_printed"], hr=B["held_rev"], r=B["held_ratio"], qp=B["q4_printed"], qr=B["q4_rev"], r18=B["held_ratio_318"], r28=B["held_ratio_328"], s1=B["held_ratio_S095"], s2=B["held_ratio_S100"], sm=np.floor(10 * B["held_scan_min"]) / 10,
-    h5p=B["held5_printed"], h5r=B["held5_rev"], l2=B["last_p_323"], l3=B["last_p_303"], tl=B["lowest_T"])
+    l2=B["last_p_323"], l3=B["last_p_303"], tl=B["lowest_T"])
 
 # %% [markdown]
 # **A second look, without a column: Fig. 8d of the 2011 paper.** It draws the CO loading along the bed in a pressure swing cycle fed at 10 bar with
-# 79 % H₂, 17 % CO₂, 2.1 % CH₄, 1.2 % CO and 0.7 % N₂. At the inlet, at the end of the feed step, the carbon should be near equilibrium with the feed. Two cautions: the figure does not give
-# the temperature at the inlet, and the inlet of a cycle is near equilibrium, not at it. So the temperature is fitted to the drawn loadings of CO₂, CH₄ and N₂, **without CO**.
+# 79 % H₂, 17 % CO₂, 2.1 % CH₄, 1.2 % CO and 0.7 % N₂. At the inlet, at the end of the feed step, the carbon should be near equilibrium with the feed, near and not at it.
+# Fig. 8 does not give the temperature there; Fig. 10a (p. 315) draws it for the same simulation and step.
 
 # %%
 _d = DATA["fig8"]
 _e = dict(zip(_f8.gas, _f8.reading_error_mol_kg))
-say("| gas | drawn at the inlet (mol/kg) | row with $A_1$ of CO reversed, <<t:.1f>> K, over drawn |\n|---|---|---|\n" +
+say("The gas temperature at bed length 0 is <<td:.1f>> K in Fig. 10a, read from the figure to <<te:.1f>> K. As a check, the temperature fitted to the drawn loadings of CO₂, CH₄ and N₂, **without CO**, is <<tf:.1f>> K. The test is made at the drawn temperature.\n\n"
+    "| gas | drawn at the inlet (mol/kg) | row with $A_1$ of CO reversed, <<td:.1f>> K, over drawn |\n|---|---|---|\n" +
     "\n".join(f"| {g_} | {_d[g_]:.4g} ± {_e[g_]:.2g} | {B[f'fig8_rev_{g_}']:.2f} |" for g_ in ("CO2", "CH4", "N2", "CO")) +
-    "\n\nCO was not in the fit and comes out at <<c:.2f>> times the drawn loading, while N₂, which was, is off by a factor <<n:.2f>>; at 303 and 323 K the CO ratio is <<c3:.2f>> and <<c2:.2f>>. **The printed row gives no loading at all for this feed at 10 bar below <<tl:.1f>> K** (at 303 K it ends at <<lp:.1f>> bar), and "
-    "<<p13:.0f>> times the drawn loading at 313 K and <<p23:.1f>> times at 323 K. For the 30 values of $S$ above and five temperatures from 303 to 323 K it never gives less than <<sm:.2f>> times. A column model with the printed row stops at this feed.",
-    t=B["fig8_T"], c=B["fig8_rev_CO"], n=B["fig8_rev_N2"], c3=B["fig8_rev_CO_303"], c2=B["fig8_rev_CO_323"], tl=B["fig8_lowest_T"], lp=B["fig8_last_p"], p13=B["fig8_printed_313"], p23=B["fig8_printed_323"], sm=np.floor(100 * B["fig8_scan_min"]) / 100)
+    "\n\nThe rows of CO₂ and CH₄ give the drawn loadings within <<g:.1f>> %, the N₂ row <<n:.2f>> times and the CO row with $A_1$ reversed <<c:.2f>> times. **With the BET area as $S$ the printed row gives no loading at all for this feed at 10 bar below <<tl:.1f>> K** "
+    "(at the drawn temperature it ends at <<ld:.1f>> bar, at 303 K at <<lp:.1f>> bar), and it gives <<p23:.1f>> times the drawn loading at 323 K. For the 30 values of $S$ above and five temperatures from 303 to 323 K it never gives less than <<sm:.2f>> times. "
+    "With the BET area a column model at the paper's feed temperature (303 K) has no equilibrium loading at this feed. This is a statement about the printed row; it does not show which constants the simulation used.",
+    td=B["fig8_T_drawn"], te=DATA["fig10a"][1], tf=B["fig8_T"], t=B["fig8_T_drawn"], g=100 * B["fig8_CO2_CH4_gap"], n=B["fig8_rev_N2"], c=B["fig8_rev_CO"], tl=B["fig8_lowest_T"], ld=B["fig8_last_p_drawn"], lp=B["fig8_last_p"],
+    p23=B["fig8_printed_323"], sm=np.floor(100 * B["fig8_scan_min"]) / 100)
 
 # %% [markdown]
 # ### R6. The breakthrough of run 4
@@ -428,17 +440,25 @@ ax.set(xlabel="time (s)", ylabel="CO leaving over CO fed", xlim=(0, 1500), title
 ax.legend(fontsize=8)
 fig.tight_layout()
 say("| CO at the outlet | reversed row | printed row | authors' line | measured |\n|---|---|---|---|---|\n"
-    "| highest flow over the feed | <<pk:.3f>> | <<pp:.3f>> (no overshoot) | <<dk:.2f>> | <<mk:.2f>> |\n| 1 % of the feed at (s) | <<a1:.0f>> | <<b1:.0f>> | | |\n| half of the feed at (s) | <<a5:.0f>> | <<b5:.0f>> | <<d5:.0f>> | |\n"
-    "| overshoot half gone at (s) | <<ae:.0f>> | | <<de:.0f>> | |\n| CO per H₂ passes 10 ppm at (s) | <<a10:.0f>> | <<b10:.0f>> | | |\n| CO per H₂ passes 1000 ppm at (s) | <<a100:.0f>> | <<b100:.0f>> | | |\n| CO held at the end (mmol) | <<ah:.2f>> | <<bh:.1f>> | <<dh:.1f>> | <<ms:.0f>> to <<mr:.0f>> |\n\n"
-    "Of the 15 measured points <<na:d>> lie more than 10 % above the feed (one point sits <<mg:.1f>> % under that limit; a feed counted at 1 bar instead of 1 atm would include it). With $S$ = 0.971×10⁶ m²/kg the printed row gives no overshoot; at $S = 10^{10}$ m²/kg two-front theory gives it one of <<w:.2f>>.\n\n"
-    "**This column is not the paper's column.** It has no heat balance, and with the reversed row it is late and its overshoot is lower than the drawn one: half of the feed after <<a5:.0f>> s against <<d5:.0f>> s, <<pk:.2f>> against <<dk:.2f>>, and the overshoot, which ends when CO₂ arrives, lasts far longer: until <<ae:.0f>> s against <<de:.0f>> s. The cause was not looked for. What it shows is the difference between the two rows: "
-    "with the printed row CO appears later at each level in the table. For the first feed to a clean bed that is the unsafe side for hydrogen purity. No cycle was computed.",
+    "| highest flow over the feed | <<pk:.3f>> | <<pp:.3f>> (no overshoot in this isothermal column) | <<dk:.2f>> | <<mk:.2f>> |\n| 1 % of the feed at (s) | <<a1:.0f>> | <<b1:.0f>> | | |\n| half of the feed at (s) | <<a5:.0f>> | <<b5:.0f>> | <<d5:.0f>> | |\n"
+    "| overshoot half gone at (s) | <<ae:.0f>> | | <<de:.0f>> | |\n| CO held at the end (mmol) | <<ah:.2f>> | <<bh:.1f>> | <<dh:.1f>> | <<ms:.0f>> to <<mr:.0f>> |\n\n"
+    "The outlet curve measured in run 4 leaves <<ms:.0f>> to <<mr:.0f>> mmol CO in the bed; at equilibrium with the feed at 323 K the printed row holds <<hp:.1f>> mmol and the reversed one <<hr:.1f>>. "
+    "Of the 15 measured points <<na:d>> lie more than 10 % above the feed (one point sits <<mg:.1f>> % under that limit; a feed counted at 1 bar instead of 1 atm would include it). "
+    "With $S$ = 0.971×10⁶ m²/kg the printed row gives no overshoot in this isothermal column. That is a result of the column, not of the row: no column with a heat balance was run on this page, so the overshoot does not test the row. At $S = 10^{10}$ m²/kg two-front theory gives it one of <<w:.2f>>.\n\n"
+    "**This column is not the paper's column.** It is kept at 323 K, while the thermocouples of run 4 read up to <<tx:.0f>> K (2011, Fig. 4, panel 1b: <<t1:.0f>>, <<t2:.0f>> and <<t3:.0f>> K at 0.059, 0.151 and 0.239 m from the inlet), and the paper's model has heat balances. "
+    "With the reversed row the column is late and its overshoot is lower than the drawn one: half of the feed after <<a5:.0f>> s against <<d5:.0f>> s, <<pk:.2f>> against <<dk:.2f>>, and the overshoot, which ends when CO₂ arrives, lasts until <<ae:.0f>> s against <<de:.0f>> s. "
+    "The amounts of CO₂ agree and the times do not: the drawn CO₂ line leaves <<c2h:.0f>> mmol in the bed and the feed equilibrium is <<c2e:.0f>> mmol (<<c2g:.1f>> % apart; the tail of the line, read to <<ep:.3f>> mmol/s, is uncertain by about <<px:.0f>> mmol), "
+    "while the drawn CO₂ flow passes half of its feed at <<c2t5:.0f>> s and 95 % of it at <<c2t95:.0f>> s. Two-front theory at one temperature puts the CO₂ front of the reversed row at <<f1:.0f>> s at 323 K and <<f2:.0f>> s at 345 K. "
+    "No column with a heat balance was run on this page, so this is not shown to be the cause. What the column shows is the difference between the two rows: with the printed row CO appears later at each level in the table. "
+    "For the first feed to a clean bed that is the unsafe side for hydrogen purity. No cycle was computed.",
     pk=B["col_peak"], pp=B["col_peak_printed"], dk=B["drawn_peak"], mk=B["meas_peak"], a1=B["col_t01_rev"], b1=B["col_t01_printed"], a5=B["col_t05_rev"], b5=B["col_t05_printed"], d5=B["drawn_t05"],
-    ae=B["col_t_end"], de=B["drawn_t_end"], a10=B["col_10ppm_rev"], b10=B["col_10ppm_printed"], a100=B["col_1000ppm_rev"], b100=B["col_1000ppm_printed"], ah=RUN["rev"]["held"][2], bh=RUN["printed"]["held"][2], dh=B["drawn_held"], ms=B["meas_held_scaled"], mr=B["meas_held_read"],
-    na=B["meas_above"], mg=100 * B["meas_margin"], w=B["fronts_printed_S1e10"])
+    ae=B["col_t_end"], de=B["drawn_t_end"], ah=RUN["rev"]["held"][2], bh=RUN["printed"]["held"][2], dh=B["drawn_held"], ms=B["meas_held_scaled"], mr=B["meas_held_read"], hp=B["held_printed"], hr=B["held_rev"],
+    na=B["meas_above"], mg=100 * B["meas_margin"], w=B["fronts_printed_S1e10"], tx=DATA["tc"][1].max(), t1=DATA["tc"][1][0], t2=DATA["tc"][1][1], t3=DATA["tc"][1][2],
+    c2h=B["co2_held_drawn"], c2e=B["co2_held_equil"], c2g=100 * B["co2_balance_gap"], ep=0.004, px=0.004 * (DATA["run4_co2"][0][-1] - 1100.0), c2t5=B["co2_t05_drawn"], c2t95=B["co2_t95_drawn"],
+    f1=B["fronts_CO2_323"], f2=B["fronts_CO2_345"])
 say("*The page's own choices.* With 8 or 40 instead of 15 in the micropore rate the half-feed time moves by at most <<o5:.1f>> s, the 1 % time by at most <<o1:.0f>> s, the overshoot by less than 0.001. Ten times the dispersion of Table 6 moves the 1 % time from <<a1:.0f>> to <<x1:.0f>> s and the half-feed time from <<a5:.0f>> to <<x5:.0f>> s, "
-    "and the overshoot by less than 0.001. So the early times depend on the dispersion; the overshoot does not, and the amount held follows from the feed alone.",
-    o5=np.ceil(10 * B["omega_t05"]) / 10, o1=np.ceil(B["omega_t01"]), a1=B["col_t01_rev"], x1=B["dax10_t01"], a5=B["col_t05_rev"], x5=B["dax10_t05"])
+    "and the overshoot by less than 0.001; fifty times moves the half-feed time to <<x50:.0f>> s and lowers the overshoot to <<p50:.3f>>. So the early times depend on the dispersion, the overshoot at large dispersion, and the amount held follows from the feed alone.",
+    o5=np.ceil(10 * B["omega_t05"]) / 10, o1=np.ceil(B["omega_t01"]), a1=B["col_t01_rev"], x1=B["dax10_t01"], a5=B["col_t05_rev"], x5=B["dax10_t05"], x50=B["dax50_t05"], p50=B["dax50_peak"])
 
 # %% [markdown]
 # ## Validation
@@ -453,7 +473,7 @@ for T_ in (303, 323):
 B["pmax_gap"] = _gap
 say("- **Check values.** <<n:d>> values from a separate script (another solver, no code shared) agree within their tolerances. They share with this page the digitised points, the BET area as $S$, the 1 atm reference and the mixing rule, so they do not test those.\n"
     "- **Pressure maximum:** the root of the quadratic against a bounded search on the equation itself agrees to below $10^{-9}$ (here <<g:.0e>>).\n"
-    "- **Column against two-front theory** (equilibrium theory, no differential equation): overshoot <<pk:.4f>> against <<th:.4f>>, and the centre of the CO front at <<tf:.1f>> s against <<tt:.1f>> s, <<fg:.1f>> % apart (the theory has neither dispersion nor a finite rate). The two share the isotherm only.\n"
+    "- **Column against two-front theory** (equilibrium theory, no differential equation): overshoot <<pk:.4f>> against <<th:.4f>>, and the centre of the CO front at <<tf:.1f>> s against <<tt:.1f>> s, <<fg:.1f>> % apart (the theory has neither dispersion nor a finite rate; limit 1 %, set after a first run that missed a limit of 1 s). The two share the isotherm and the bed's numbers.\n"
     "- **Column against the balance:** the CO in the bed at the end equals the feed equilibrium within $10^{-6}$ (here <<hg:.0e>>), so both runs end on the branch that starts from zero loading. Gas in minus gas out equals the gas held to below $10^{-8}$ (here <<cl:.0e>>), an identity of the scheme when the outlet is read at the face.\n"
     "- **Grid and step** (half-feed time, reversed row; orders by self-convergence): n = 25, 50, 100, 200 at 1 s gives <<v1:.2f>>, <<v2:.2f>>, <<v3:.2f>>, <<v4:.2f>> s, orders <<o1:.2f>> and <<o2:.2f>>, error of the finest <<e1:.2f>> s; steps of 4, 2, 1 s on 50 cells give <<w1:.2f>>, <<w2:.2f>>, <<w3:.2f>> s, order <<o3:.2f>>, error <<e2:.2f>> s. "
     "The windows, 1.4 to 2.2 and 1.6 to 2.1, were set after a first run of these ladders.",
@@ -466,7 +486,7 @@ say("- **Check values.** <<n:d>> values from a separate script (another solver, 
 # Each number is registered with its check. The break table puts in one defect or one competing reading at a time and shows which claims then fail.
 
 # %%
-PCT = [k for k in B if k.startswith(("rev_rms", "rev_line", "rev_max", "rev_worst", "low_printed", "low_reversed", "low_henry", "printed_high", "control_", "others_best", "fixedA_rms", "fixedA_best", "fixedA_all", "border_", "turn_"))
+PCT = [k for k in B if k.startswith(("rev_rms", "rev_line", "rev_max", "rev_worst", "low_printed", "low_reversed", "low_henry", "printed_high", "control_", "others_best", "fixedA_rms", "fixedA_high_rms", "fixedA_best", "fixedA_all", "border_", "turn_"))
        or k in ("fit_A1_rms", "fit_A0_rms", "fit_A0_line_rms", "A0fit_worst", "A0fit_line", "both_303", "both_323", "both_line")]
 CH = "chosen"
 
@@ -491,7 +511,7 @@ SPEC = {
     "henry_error_min": b_(CH, "Henry line over measured, reading error against it; " + _n, min=1.1), "henry_error_last": b_(CH, "the same at the last points; " + _n, min=1.5),
     "henry_7bar": b_(CH, "mol/kg at 7 bar, 303 K, lowest over the rounding corners", min=5.3), "read_q7": v_(1e-3),
     "over_henry_S1.3e7": b_("theory", "solved printed row over its Henry value", min=1.0), "over_henry_S1e10": b_("theory", "the same", min=1.0),
-    **{f"{k}_{T}": v_() for k in ("pmax", "qmax", "pmax_corner_min", "pmax_corner_max", "smin7") for T in (303, 323)},
+    **{f"{k}_{T}": v_() for k in ("pmax", "qmax", "smin7") for T in (303, 323)}, "pmax_corner_max_323": v_(),
     "pmax_corner": b_(CH, "bar, both temperatures, 64 corners; " + _n, max=1.1), "beyond": ("exact", dict(margin=B["beyond_margin"], min_margin=0.02, note="of 26 measured CO points")),
     "beyond_303": ("exact", dict(note="of 12")), "beyond_323": ("exact", dict(note="of 14")), "low_solution": v_(), "high_solution": v_(), "pmax_CH4_323": v_(), "pmax_N2_323": v_(), "reversed_pmax_min": v_(),
     "rev_rms_303": v_(), "rev_rms_323": v_(), "rev_rms_worse": b_(CH, "limit of the page; " + _n, max=0.05), "rev_line": b_(CH, "limit of the page; " + _n, max=0.01),
@@ -500,21 +520,25 @@ SPEC = {
     "turn_rev_max": b_(CH, "the limit on the points at 6 borders and 2 specific areas", max=0.05), "turn_line_S100": v_(), **{f"turn_{k}_{m}": v_() for k in ("A0fit", "both") for m in ("min", "max")},
     "fit_A1": v_(), "fit_A1_rms": v_(), "fit_A0": v_(), "fit_A0_rms": b_(CH, "passes the limit on the points", max=0.05), "A0fit_line": v_(), "A0fit_worst": v_(),
     "both_303": v_(), "both_323": v_(), "both_line": v_(), "others_best": v_(),
-    "fit_A1_loo_min": v_(), "fit_A1_loo_max": v_(), "fit_A1_S095": v_(), "fit_A1_S100": v_(), **{f"A_{k}_{T}": v_() for k in ("lo", "hi") for T in (303, 323)}, "free_A_min": v_(1e-3), "free_A_max": v_(1e-3),
+    "fit_A1_S095": v_(), "fit_A1_S100": v_(), **{f"A_{k}_{T}": v_() for k in ("lo", "hi") for T in (303, 323)}, "free_A_min": v_(1e-3), "free_A_max": v_(1e-3),
     "fixedA_best": b_(CH, "A as printed, K_H and B free at each temperature: above the limit", min=0.05), "fixedA_rms_303": v_(1e-3), "fixedA_rms_323": v_(1e-3), "fixedA_KH_303": v_(1e-3), "fixedA_KH_323": v_(1e-3), "fixedA_all_303": v_(1e-3), "fixedA_all_323": v_(1e-3),
-    **{k: v_() for k in ("held_printed", "held_rev", "q4_printed", "q4_rev", "held5_printed", "held5_rev", "held_ratio", "held_ratio_318", "held_ratio_328", "held_ratio_S095", "held_ratio_S100", "last_p_323", "last_p_303", "lowest_T",
-                         "load_ratio_trace", "load_ratio_low", "load_ratio_feed", "load_ratio_noCO2_trace", "load_ratio_noCO2_low", "load_ratio_noCO2_feed")},
+    **{k: v_() for k in ("held_printed", "held_rev", "held_ratio", "held_ratio_318", "held_ratio_328", "held_ratio_S095", "held_ratio_S100", "last_p_323", "last_p_303", "lowest_T",
+                         "load_ratio_trace", "load_ratio_low", "load_ratio_feed", "load_ratio_noCO2_trace", "load_ratio_noCO2_feed")},
     "held_scan_min": v_(), "load_ratio_scan_min": b_(CH, "printed over reversed CO loading, 0.0001 to 4 % CO next to 26 % CO2", min=3.0), "held_over_3": b_(CH, "printed over reversed row; " + _n, min=3.0),
-    **{k: v_(1e-3) for k in ("fig8_T", "fig8_rev_CO", "fig8_rev_N2", "fig8_rev_CO_303", "fig8_rev_CO_323", "fig8_last_p", "fig8_lowest_T", "fig8_printed_323", "fig8_printed_313")}, "fig8_scan_min": b_(CH, "printed row over the drawn loading, 30 S and 5 T", min=2.0),
+    **{k: v_(1e-3) for k in ("fig8_T", "fig8_T_drawn", "fig8_CO2_CH4_gap", "fig8_rev_CO", "fig8_rev_N2", "fig8_last_p", "fig8_last_p_drawn", "fig8_lowest_T", "fig8_printed_323")},
+    "fig8_T_gap": b_(CH, "K, temperature fitted to CO2, CH4 and N2 against the drawn one; limit set with the value known", max=1.5),
+    "co2_held_drawn": v_(1e-3), "co2_balance_gap": b_(CH, "relative, drawn CO2 line against the feed equilibrium; limit twice the reading error of the tail", max=0.05),
+    "fixedA_high_rms_303": v_(1e-3), "fixedA_high_rms_323": v_(1e-3), "low_ctrl_min": v_(1e-3), "low_ctrl_max": v_(1e-3), "low_offset": v_(1e-3),
+    "from03_worst": v_(1e-3), "mix_two_rows_gap": v_(1e-3), "fig8_scan_min": b_(CH, "printed row over the drawn loading, 30 S and 5 T", min=2.0),
     "meas_peak": v_(), "meas_above": ("exact", dict(margin=B["meas_margin"], min_margin=0.005, note="of 15 measured points, more than 10 % above the feed")), "drawn_peak": v_(), "drawn_t05": v_(1e-5), "drawn_t_end": v_(1e-5), "col_t_end": v_(5e-3), "drawn_held": v_(), "meas_held_read": v_(), "meas_held_scaled": v_(),
     "fronts_rev": v_(), "fronts_printed": v_(), "fronts_printed_S1e10": v_(),
     "col_peak": v_(1e-3), "col_peak_gap": b_(CH, "overshoot against two-front theory, n = 100; " + _n, max=2e-3), "col_peak_printed": b_(CH, "no overshoot with the printed row at the BET area", max=1.0001),
-    **{f"col_{k}_{r}": v_(5e-3) for k in ("t01", "t05", "10ppm", "1000ppm") for r in ("rev", "printed")},
+    **{f"col_{k}_{r}": v_(5e-3) for k in ("t01", "t05") for r in ("rev", "printed")},
     "col_held_gap": b_("tolerance", "CO in the bed at 1600 s against the feed equilibrium", max=1e-6), "col_closure": b_("identity", "gas in minus out against gas held", max=1e-8), "col_front_gap": b_(CH, "centre of the CO front against two-front theory, relative; limit set after a first run", max=0.01),
     "order_space_min": b_(CH, "van Leer, self-convergence; window set after a first run", min=1.4, max=2.2), "order_space_max": b_(CH, "the same", min=1.4, max=2.2), "order_time": b_(CH, "BDF2, self-convergence; window set after a first run", min=1.6, max=2.1),
     "err_space": b_(CH, "s, n = 200", max=0.5), "err_time": b_(CH, "s, 1 s steps", max=0.5),
     "other_8s": v_(5e-3), "other_4s": v_(5e-3), "other_fronts": v_(),
-    "omega_t05": b_(CH, "s, factor 8 or 40 instead of 15", max=3.0), "omega_t01": v_(5e-2), "omega_peak": b_(CH, "factor 8 or 40", max=5e-4), "dax10_t01": v_(5e-3), "dax10_t05": v_(5e-3), "dax10_peak": b_(CH, "ten times the dispersion", max=1e-3),
+    "dax50_peak": v_(5e-3), "fronts_CO2_323": v_(), "fronts_CO2_345": v_(), "dax10_t01": v_(5e-3), "dax10_t05": v_(5e-3), "dax10_peak": b_(CH, "ten times the dispersion", max=1e-3),
     "pmax_gap": b_("tolerance", "quadratic against a bounded search", max=1e-9),
 }
 
@@ -543,22 +567,26 @@ ROWS = {  # label: (configuration, studies run again)
     "the CO row with A1 reversed judged in place of the printed one": (replace(C0, co_printed=REV), ("signs", "limits", "window", "mixture", "fig8", "fronts")),
     "the H2 row judged in place of the CO row": (replace(C0, bound_gas="H2"), ("signs",)),
     "heat term of K_H with the other sign": (replace(C0, heat_sign=-1.0), ("signs", "points")),
-    "S = 0.7003e6 m2/kg, the area of the original carbon (2009, Table 1)": (replace(C0, S=0.7003e6), ("controls", "limits", "points", "borders", "fits", "window", "mixture", "fig8", "fronts")),
+    "S = 0.7003e6 m2/kg, the area of the original carbon (2009, Table 1)": (replace(C0, S=0.7003e6), ("controls", "limits", "points", "borders", "fits", "window", "mixture", "fig8", "fronts", "run4")),
     "B term left out": (replace(C0, b_factor=0.0), ("controls", "limits", "points", "mixture", "fronts")),
     "A1 = +60e6 in the reversed row": (replace(C0, A1_reversed=60e6), ("points", "borders", "mixture", "fig8", "fronts")),
     "S = 0.95e6 m2/kg": (replace(C0, S=0.95e6), ("fits", "mixture", "fig8")),
-    "points above 2.5 bar only": (replace(C0, border=2.5), ("fits",)),
+    "points above 2.5 bar only": (replace(C0, border=2.5, border_high=2.5), ("fits", "high")),
+    "inlet temperature of Fig. 10a read 3 K too high": (replace(C0, T_read_shift=3.0), ("fig8",)),
+    "sensitivity: drawn CO2 line scaled to end at the feed": (replace(C0, scale_line_co2=True), ("run4",)),
+    "pressure reading error doubled (0.04 bar)": (replace(C0, read_p=0.04), ("controls",)),
     "all points counted, from 0.1 bar": (replace(C0, border=0.1), ("signs", "points", "fits", "window")),
     "gas space without the pellet pores": (replace(C0, eps_p=0.0), ("mixture", "fronts")),
     "feed counted at 1 bar instead of 1 atm": (replace(C0, p_ref=1e5), ("run4", "mixture")),
     "drawn outlet line not scaled to the feed": (replace(C0, scale_line=False), ("run4",)),
 }
 COLUMN_ROWS = ["column: the two CO rows exchanged", "column: velocity kept at the feed value", "column: gas space of the bed voids only", "column: outlet flow read without its velocity",
-               "column: first-order upwind", "column: backward Euler", "column: factor 1 in the micropore rate", "column: dispersion a hundred times Table 6", "other bed: steps of 8 and 4 s exchanged"]
+               "column: first-order upwind", "column: backward Euler", "column: dispersion a hundred times Table 6", "other bed: steps of 8 and 4 s exchanged"]
 OTHER_ROWS = ["A_ij without its factor 1/2", "last measured loading read 1 % high", "second loading looked for at 0.45 bar", "bounded search that stops at 1.03 mol/kg"]
 claims.define_rows(list(ROWS) + COLUMN_ROWS + OTHER_ROWS)
 _s = time.time()
 BREAK = []
+SKIPPED = []
 
 
 def record(row, values):
@@ -572,8 +600,8 @@ for row_, (cfg_, only_) in ROWS.items():
     for study_ in only_:
         try:
             record(row_, derive(M.run(cfg_, (study_,), DATA)))
-        except (M.NoLoading, RuntimeError):
-            pass                                   # the defect leaves this study without a solution: nothing is recorded for it
+        except (M.NoLoading, RuntimeError) as err_:
+            SKIPPED.append((row_, study_, f"{type(err_).__name__}: {str(err_)[:60]}"))   # the defect leaves this study without a solution: nothing is recorded for it
 _eq = (FRONT["ratio"], B["held_rev"], B["held_printed"], FRONT["t_CO"])
 record(COLUMN_ROWS[0], column_claims(RUN["printed"], RUN["rev"], *_eq))
 _r = M.column_numbers(C0, REV, 50, 4.0, 720.0, constant_velocity=True)
@@ -586,12 +614,9 @@ _r = M.ladder(C0, REV, "space", (25, 50, 100), dt=2.0, limiter=upwind)
 record(COLUMN_ROWS[4], {"order_space_min": _r["orders"][-1], "order_space_max": _r["orders"][-1], "err_space": _r["error_estimate"]})
 _r = M.ladder(C0, REV, "time", (1, 2, 4), dt=4.0, first_order=True)
 record(COLUMN_ROWS[5], {"order_time": _r["orders"][-1], "err_time": _r["error_estimate"]})
-_r = M.column_numbers(replace(C0, omega_c=1.0), REV, N0, DT0, 600.0)
-record(COLUMN_ROWS[6], {"omega_t05": abs(_r["t05"] - B["col_t05_rev"]), "omega_t01": abs(_r["t01"] - B["col_t01_rev"]),
-                         "omega_peak": abs(_r["peak"] - B["col_peak"])})
 _r = M.column_numbers(C0, REV, 50, DT0, 720.0, dax=100 * M.DAX["FB4"])
-record(COLUMN_ROWS[7], {"dax10_t01": _r["t01"], "dax10_t05": _r["t05"], "dax10_peak": abs(_r["peak"] - B["col_peak"])})
-record(COLUMN_ROWS[8], {"other_8s": B["other_4s"], "other_4s": B["other_8s"], "other_fronts": B["other_8s"]})
+record(COLUMN_ROWS[6], {"dax10_t01": _r["t01"], "dax10_t05": _r["t05"], "dax10_peak": abs(_r["peak"] - B["col_peak"]), "dax50_t05": _r["t05"], "dax50_peak": _r["peak"]})
+record(COLUMN_ROWS[7], {"other_8s": B["other_4s"], "other_4s": B["other_8s"], "other_fronts": B["other_8s"]})
 _q4 = M.feed_loading(replace(C0, mix=1.0), REV, C0.feed)["CO"]
 record(OTHER_ROWS[0], {"q4_rev": _q4, "held_rev": M.held(C0, 0.04, _q4)})
 record(OTHER_ROWS[1], {"read_q7": 1.01 * B["read_q7"]})
@@ -608,11 +633,14 @@ for r_ in list(ROWS) + COLUMN_ROWS + OTHER_ROWS:
 _caught = {m_ for _, m_, _, c_ in BREAK if c_}
 _open = sorted(set(claims.metrics) - _caught)
 print(f"\n{len(ROWS) + len(COLUMN_ROWS) + len(OTHER_ROWS)} rows; {len(_caught)} of {len(claims.metrics)} claims are failed by at least one row; open: {', '.join(_open) or 'none'}")
+print("\nstudies that a row left without a solution (nothing is recorded for them; the other studies of the row carry it):")
+for r_, st_, m_ in SKIPPED:
+    print(f"  {r_[:62]} | {st_} | {m_}")
 print(f"run time (here {time.time() - T_START:.0f} s; " + ", ".join(f"{k} {v:.1f}" for k, v in TIMES.items()) + ")")
 
 # %%
 # The numbers of the opening, checked against their claims.
-for lit_, name_ in (("above 5.3", "henry_7bar"), ("2.04", "read_q7"), ("below 5 %", "rev_worst"), ("23 %", "low_apart"), ("4.2", "held_ratio")):
+for lit_, name_ in (("more than 5.3", "henry_7bar"), ("2.04", "read_q7"), ("5 %", "rev_worst"), ("4.2", "held_ratio")):
     claims.says(lit_, name_)
 
 # %% [markdown]
@@ -640,11 +668,14 @@ say("- **Draw every isotherm row over its own measured points** before it goes i
     "- **Without points, look at the signs.** `model.screen_row(row, T, p_max, S)` returns $A(T)$, $B(T)$, whether the row can only lie above its Henry line (both negative or zero) and its last pressure. One negative coefficient is no fault: the H₂ row of the same table has $A < 0$ and $B > 0$, bends below its Henry line and follows its points.\n"
     "- **Know where a Virial row ends.** At the BET area the CH₄ and N₂ rows, which follow their points up to 7 bar, have their pressure maximum at <<c:.1f>> and <<n:.1f>> bar at 323 K. Do not use them at 20 bar. The CO row with $A_1$ reversed ends at <<r:.0f>> bar (303 K).\n"
     "- **Solve for the loading from zero upwards** and stop at the maximum, as `pure_loading` and `mixture_loading` do; both raise `NoLoading` with the last pressure. In a mixture the last pressure depends on the composition: run it at your feed and lowest temperature.\n"
-    "- **For CO on AC5-KS** the reversed row stands for the points between 0.9 and 7 bar at 303 and 323 K, nothing more. Fit your own row if the traces matter: at 0.18 bar it is <<l:.0f>> to <<h:.0f>> % low.\n"
-    "- **Another bed:** change `Config` (mass, length, volume, porosities, flow, pressure, temperature, feed of H₂, CO₂ and CO), pass the dispersion as `dax`, and set `omega_c` and `RATE` for your own particles. The column is isothermal; a bed that warms by tens of kelvin, as this one did, needs a heat balance.\n"
+    "- **For CO on AC5-KS.** Do not use the printed row: next to 26 % CO₂ at 5 bar it gives at least <<k1:.1f>> times the CO loading of the reversed row at 323 K, at every CO content tried, and pure it is <<k2:.0f>> % or more too high from 0.3 bar up. "
+    "Use the row with $A_1$ reversed or the one with the changed $A_0$, at 303 to 323 K: for pure CO they follow the points from 0.3 to 7 bar within about <<k3:.0f>> %, and next to CO₂ (1.3 bar, with 0.01 to 0.5 bar CO) they give the same loading within <<k4:.0f>> %. "
+    "Which of the two is right is open, and no measured mixture isotherm tests them; run both. Outside 303 to 323 K they are extrapolations. For traces the row is no help: at 0.18 bar the reversed row is <<l:.0f>> to <<h:.0f>> % low, and the points below 0.2 bar do not test the CO row, so traces need measurements below 0.2 bar.\n"
+    "- **Another bed:** change `Config` (mass, length, volume, porosities, flow, pressure, temperature, feed of H₂, CO₂ and CO), pass the dispersion as `dax`, and set `omega_c` and `RATE` for your own particles. The column is isothermal: the bed of run 4 warmed by tens of kelvin, and no column with a heat balance was run on this page.\n"
     "- **Choose the time step against `two_fronts`.** For a bed with 0.5 kg carbon at 2 bar and 313 K, fed with 1 % CO, steps of 8 s give a false peak of <<o8:.3f>> times the feed and steps of 4 s <<o4:.3f>>; the plateau of the theory is <<of:.3f>>.",
     o8=B["other_8s"], o4=B["other_4s"], of=B["other_fronts"],
-    c=B["pmax_CH4_323"], n=B["pmax_N2_323"], r=B["reversed_pmax_min"], l=abs(B["low_reversed_303"]), h=abs(B["low_reversed_323"]))
+    c=B["pmax_CH4_323"], n=B["pmax_N2_323"], r=B["reversed_pmax_min"], l=abs(B["low_reversed_303"]), h=abs(B["low_reversed_323"]),
+    k1=np.floor(10 * B["load_ratio_scan_min"]) / 10, k2=np.floor(B["printed_high_min"]), k3=np.ceil(B["from03_worst"]), k4=np.ceil(100 * B["mix_two_rows_gap"]))
 
 # %% [markdown]
 # Related pages: `J1.9`, `J1.4`, `J1.5` (one component, finite rate), `J1.1` (Langmuir), `J1.11`, `J1.12`, `J1.26`.

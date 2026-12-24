@@ -84,6 +84,10 @@ class Config:
     feed: tuple = FEEDS[4]        # fractions of H2, CO2, CO (all three positive), CH4, N2 (both zero in the column)
     omega_c: float = 15.0         # LDF factor, not printed: CHOSEN
     scale_line: bool = True       # the drawn outlet line of run 4 is scaled to end at the feed
+    scale_line_co2: bool = False  # the drawn CO2 line of run 4 as read from the axis; True scales it to end at the feed
+    border_high: float = 1.5      # bar; second border of the fit with A as printed (CHOSEN)
+    read_p: float = 0.02          # bar; reading error of the pressures of Fig. 4 (sidecar)
+    T_read_shift: float = 0.0     # K; defect: the drawn inlet temperature of Fig. 10a read too high
 
     @property
     def co_reversed(self):
@@ -485,7 +489,7 @@ class Column:
             hy, hq = w1 * y + w2 * y_old, w1 * q + w2 * q_old
             sol = newton(self.residual, x, args=(dt, a0, hy, hq), tol=1e-9, maxfev=30)
             if not sol.success:
-                # the limiter can make plain Newton cycle: damp it, then accept a stall below 1e-7 in the unknowns
+                # the limiter can make plain Newton cycle: damp it, then accept a stall: stagnation is accepted within 100 tolerances, so 1e-5 in the unknowns
                 restarts += 1
                 for opt in ({"tol": 1e-9}, {"tol": 1e-7, "stagnation": True}):
                     sol = newton(self.residual, x, args=(dt, a0, hy, hq), maxfev=60, damping="monotone", **opt)
@@ -603,6 +607,15 @@ def study_controls(cfg, data):
     B["S_off"] = max(abs(s / cfg.S - 1) for s in S)
     B["control_line"], B["control_rms_min"], B["control_rms_max"] = max(line), min(sym), max(sym)
     B["co2_7bar_303"] = float(pure_loading(7.0, *coefficients(TABLE_2009["CO2"], 303, cfg), cfg.S))
+    miss = []                                           # the rows of the other gases at their lowest point, when it is below 0.22 bar
+    for g, T in CONTROLS:
+        d = data[g, T]
+        i = int(np.argmin(d["p"]))
+        if d["p"][i] < 0.22:
+            miss.append(abs(float(pure_loading(d["p"][i], *coefficients(TABLE_2009[g], T, cfg), cfg.S)) / d["q"][i] - 1))
+    B["low_ctrl_n"], B["low_ctrl_min"], B["low_ctrl_max"] = len(miss), 100 * min(miss), 100 * max(miss)
+    B["low_ctrl_k"], B["low_ctrl_margin"] = int(sum(m > 0.10 for m in miss)), min(abs(m - 0.10) for m in miss)
+    B["low_offset"] = 100 * cfg.read_p / float(data["CO", 303]["p"].min())
     return B
 
 
@@ -658,6 +671,16 @@ def study_borders(cfg, data):
     return B
 
 
+def study_high(cfg, data):
+    """The fit with A as printed and K_H, B free, on the points above the second border."""
+    B, c = {}, replace(cfg, border=cfg.border_high)
+    for T in (303, 323):
+        KH, A, _ = coefficients(cfg.co_printed, T, cfg)
+        f = free_fit(T, data["CO", T], c, fixed_A=A)
+        B[f"fixedA_high_rms_{T}"], B[f"fixedA_high_KH_{T}"] = f[3], f[0] / KH
+    return B
+
+
 def study_fits(cfg, data):
     """Which changes of the CO row bring it to the points."""
     B = {}
@@ -665,7 +688,7 @@ def study_fits(cfg, data):
     B["fit_A0"], B["fit_A0_rms"] = one_constant_fit(2, 4e5, 12e5, data, cfg)
     B["fit_A1_line"], B["fit_A1_line_rms"] = one_constant_fit(3, 60e6, 160e6, data, cfg, line=True)
     B["fit_A0_line"], B["fit_A0_line_rms"] = one_constant_fit(2, 4e5, 12e5, data, cfg, line=True)
-    n = len(pooled(cfg.co_reversed, data, cfg))
+    n = len(pooled(cfg.co_reversed, data, cfg))                          # leave-one-out: a row of the independent check table
     loo = [one_constant_fit(3, 0.85 * B["fit_A1"], 1.18 * B["fit_A1"], data, cfg, drop=i, n=15)[0] for i in range(n)]
     B["fit_A1_loo_min"], B["fit_A1_loo_max"] = min(loo), max(loo)
     B["fit_A1_S095"] = one_constant_fit(3, 60e6, 160e6, data, cfg, S=0.95e6)[0]
@@ -681,6 +704,17 @@ def study_fits(cfg, data):
         B[f"{name}_303"], B[f"{name}_323"], B[f"{name}_line"], B[f"{name}_held"] = *r, held(cfg, 0.04, q)
         B[f"{name}_worst"] = 100 * np.abs(pooled(row, data, cfg)).max()
         B[f"{name}_q7"] = float(pure_loading(7.0, *coefficients(row, 303, cfg), cfg.S))
+    # the two rows that follow the points, from 0.3 bar up and next to CO2
+    rows = variants(cfg, B["fit_A1"], B["fit_A0"])
+    c3 = replace(cfg, border=0.3)
+    B["from03_worst"] = 100 * max(np.abs(pooled(rows[k], data, c3)).max() for k in ("rev", "A0fit"))
+    gap = []
+    for T in (303, 323):
+        for yc in np.geomspace(0.002, 0.1, 8):                       # 0.01 to 0.5 bar CO next to 1.3 bar CO2 at 5 bar
+            y = (1 - 0.26 - yc, 0.26, yc, 0, 0)
+            a, b = (feed_loading(cfg, rows[k], y, T)["CO"] for k in ("rev", "A0fit"))
+            gap.append(abs(a / b - 1))
+    B["mix_two_rows_gap"] = max(gap)
     return B
 
 
@@ -753,33 +787,35 @@ def study_mixture(cfg, data):
 
 
 def study_fig8(cfg, data):
-    """Loadings drawn at the inlet in Fig. 8 of 2011 (10 bar, feed of Table 8) against equilibrium with the feed."""
+    """Loadings drawn at the inlet in Fig. 8 of 2011 (10 bar, feed of Table 8) against equilibrium with the feed.
+
+    The temperature is the one drawn in Fig. 10a for the same simulation and step; the temperature fitted to the
+    loadings of CO2, CH4 and N2 (CO left out) is the check on it.
+    """
     B, drawn = {}, data["fig8"]
     fit = ("CO2", "CH4", "N2")
+    T_d = float(data["fig10a"][0]) + cfg.T_read_shift
 
     def score(T):
         q = feed_loading(cfg, cfg.co_reversed, FEED_PSA, T, 10.0)
         return sum((q[g] / drawn[g] - 1) ** 2 for g in fit)
 
-    grid = np.linspace(303, 323, 11)
+    grid = np.linspace(290, 323, 34)
     j = int(np.argmin([score(T) for T in grid]))
-    r = minimize_scalar(score, bounds=(grid[max(j - 1, 0)], grid[min(j + 1, 10)]), method="bounded",
+    r = minimize_scalar(score, bounds=(grid[max(j - 1, 0)], grid[min(j + 1, len(grid) - 1)]), method="bounded",
                         options={"xatol": 1e-6})
-    B["fig8_T"] = float(r.x)
-    q = feed_loading(cfg, cfg.co_reversed, FEED_PSA, B["fig8_T"], 10.0)
+    B["fig8_T"], B["fig8_T_drawn"] = float(r.x), T_d
+    B["fig8_T_gap"] = abs(B["fig8_T"] - T_d)
+    q = feed_loading(cfg, cfg.co_reversed, FEED_PSA, T_d, 10.0)
     for g in GASES:
         B[f"fig8_rev_{g}"] = q[g] / drawn[g] if g != "H2" else q[g]
-    others = [B[f"fig8_rev_{g}"] for g in fit]
-    B["fig8_fit_worst"] = max(abs(v - 1) for v in others)
-    for T in (303, 323):
-        a = feed_loading(cfg, cfg.co_reversed, FEED_PSA, T, 10.0)["CO"] / drawn["CO"]
-        B[f"fig8_rev_CO_{T}"] = a
+    B["fig8_CO2_CH4_gap"] = max(abs(B["fig8_rev_CO2"] - 1), abs(B["fig8_rev_CH4"] - 1))
     B["fig8_last_p"] = last_pressure(cfg, cfg.co_printed, FEED_PSA, 303)
+    B["fig8_last_p_drawn"] = last_pressure(cfg, cfg.co_printed, FEED_PSA, T_d)
     r = find_roots(lambda T: last_pressure(cfg, cfg.co_printed, FEED_PSA, T) - 10.0, 303, 323, n_scan=5, xtol=1e-6)["roots"]
     B["fig8_lowest_T"] = r[0] if len(r) == 1 else np.nan
-    for T in (313, 323):
-        if last_pressure(cfg, cfg.co_printed, FEED_PSA, T) > 10.0:
-            B[f"fig8_printed_{T}"] = feed_loading(cfg, cfg.co_printed, FEED_PSA, T, 10.0)["CO"] / drawn["CO"]
+    if last_pressure(cfg, cfg.co_printed, FEED_PSA, 323) > 10.0:
+        B["fig8_printed_323"] = feed_loading(cfg, cfg.co_printed, FEED_PSA, 323, 10.0)["CO"] / drawn["CO"]
     low = []
     for s in S_SCAN:
         for T in (303, 308, 313, 318, 323):
@@ -811,6 +847,13 @@ def study_run4(cfg, data):
 
     B["drawn_held"] = left(ln_t, ln)
     B["meas_held_read"], B["meas_held_scaled"] = left(t, f / feed), left(t, f / f[t > 700].mean())
+    tc, fc = data["run4_co2"]                                              # drawn CO2 line, mmol/s
+    feed2 = 1e3 * cfg.feed_flow * FEEDS[4][1]
+    fc = fc * (feed2 / fc[-1] if cfg.scale_line_co2 else 1.0)
+    B["co2_held_drawn"] = float(feed2 * tc[-1] - np.trapezoid(fc, tc))
+    B["co2_held_equil"] = held(cfg, FEEDS[4][1], feed_loading(cfg, cfg.co_reversed, FEEDS[4])["CO2"])
+    B["co2_balance_gap"] = abs(B["co2_held_drawn"] / B["co2_held_equil"] - 1)
+    B["co2_t05_drawn"], B["co2_t95_drawn"] = (first_crossing(tc, fc / feed2, v) for v in (0.5, 0.95))
     B["front_width"] = float(np.interp(0.5, ln[:j + 1], ln_t[:j + 1]) - np.interp(0.05, ln[:j + 1], ln_t[:j + 1]))
     return B
 
@@ -818,12 +861,14 @@ def study_run4(cfg, data):
 def study_fronts(cfg, data):
     """Two-front theory of run 4."""
     return {"fronts_rev": two_fronts(cfg, cfg.co_reversed)["ratio"], "fronts_printed": two_fronts(cfg, cfg.co_printed)["ratio"],
-            "fronts_printed_S1e10": two_fronts(cfg, cfg.co_printed, 1e10)["ratio"]}
+            "fronts_printed_S1e10": two_fronts(cfg, cfg.co_printed, 1e10)["ratio"],
+            "fronts_CO2_323": two_fronts(cfg, cfg.co_reversed)["t_CO2"],
+            "fronts_CO2_345": two_fronts(replace(cfg, T=345.0), cfg.co_reversed)["t_CO2"]}
 
 
 STUDIES = {"signs": study_signs, "limits": study_limits, "controls": study_controls, "points": study_points,
            "borders": study_borders,
-           "fits": study_fits, "window": study_window, "mixture": study_mixture, "fig8": study_fig8,
+           "fits": study_fits, "high": study_high, "window": study_window, "mixture": study_mixture, "fig8": study_fig8,
            "run4": study_run4, "fronts": study_fronts}
 
 

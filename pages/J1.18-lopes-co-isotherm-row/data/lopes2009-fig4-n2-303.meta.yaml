@@ -2,7 +2,7 @@ dataset_id: lopes2009-fig4-n2-303
 title: Measured amount adsorbed of pure N2 on AC5-KS at 303 K, open squares, 12 symbols
 status: complete
 provenance_tier:
-  tier: 2
+  tier: 4
   note: DIGITISED figure reads, not data tables; measured symbols.
 source:
   authors:

@@ -2,7 +2,7 @@ dataset_id: lopes2009-fig4-h2-323
 title: Measured amount adsorbed of pure H2 on AC5-KS at 323 K, open diamonds, 10 symbols
 status: complete
 provenance_tier:
-  tier: 2
+  tier: 4
   note: DIGITISED figure reads, not data tables; measured symbols.
 source:
   authors:

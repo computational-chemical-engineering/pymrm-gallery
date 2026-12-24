@@ -1,0 +1,42 @@
+dataset_id: lopes2011-fig4-run4-co2-line
+title: Drawn SIMULATION line (not the symbols), outlet molar flow rate of CO2 in run 4 (H2 0.70, CO2 0.26, CO 0.04), 1e-3 mol/s
+status: complete
+provenance_tier:
+  tier: 4
+  note: DIGITISED figure reads, not data tables; a line drawn by the authors, not measurements.
+source:
+  authors:
+  - Lopes, F. V. S.
+  - Grande, C. A.
+  - Rodrigues, A. E.
+  year: 2011
+  title: 'Activated carbon for hydrogen purification by pressure swing adsorption: Multicomponent breakthrough curves
+    and PSA performance'
+  container: Chemical Engineering Science 66, 303-317
+  doi: 10.1016/j.ces.2010.10.034
+  access: Publisher PDF held outside the repository, lawful access. No PDF and no page image is stored in this repository.
+  licence: all rights reserved (facts extracted; no figure or page image is reproduced)
+acquisition:
+  method: digitised
+  resolution: 200 ppi JPEG embedded in the PDF
+  figure: Fig. 4 (p. 309, PDF p. 7), panel 1a (tail) and panel 1a zoomed (front)
+  tool: poppler pdfimages and a pixel trace with nodes set by eye on an enlargement (numpy, scipy), kept in the
+    build notes, not in the repository
+  procedure: 'Axis frame and ticks located by pixel search (linear axes); line traced from dark pixels per column, nodes set by eye on a 4x to 6x enlargement where symbols cover the line. Front from the zoomed panel (0 to 1500 s), tail from the full panel (0 to 6000 s).'
+  operator: plan agent (Claude Opus 5.6, assisted), read on the page image
+  date: '2026-12-24'
+  estimated_error: 'about 1 pixel: 13 s and 0.004e-3 mol/s in the 0 to 6000 s panel; 3.5 s and 0.0004e-3 mol/s in the 0 to 1500 s panel. A second reading of the same line by another operator, from the full panel only, gives 527 mmol CO2 held where this one gives 513 (neither scaled to the feed).'
+  independence: traced on 2026-12-24 before the isotherm was compared with the inventories
+  completeness: see procedure
+conditions: 'Run 4 of the 2011 paper: H2 0.70, CO2 0.26, CO 0.04; 323 K, 5 bar, 5e-5 m3/s measured at 298 K'
+columns:
+- name: time_s
+  unit: s
+  description: time
+- name: flow_mmol_s
+  unit: mmol/s
+  description: CO2 flow at the outlet
+redistribution_basis: 'Numerical values are facts, not protected by copyright (Feist, 1991); extraction for scientific
+  research is covered by Art. 15n Auteurswet (DSM Art. 3). No figure, table image or page image is reproduced.
+
+  '

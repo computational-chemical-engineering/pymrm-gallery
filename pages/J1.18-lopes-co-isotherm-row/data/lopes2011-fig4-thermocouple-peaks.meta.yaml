@@ -1,0 +1,48 @@
+dataset_id: lopes2011-fig4-thermocouple-peaks
+title: Highest temperature read by the three thermocouples in run 4 (Fig. 4, panel 1b of Lopes et al., 2011)
+status: complete
+provenance_tier:
+  tier: 4
+  note: DIGITISED reads of symbols, measurements of the authors.
+source:
+  authors:
+  - Lopes, F. V. S.
+  - Grande, C. A.
+  - Rodrigues, A. E.
+  year: 2011
+  title: 'Activated carbon for hydrogen purification by pressure swing adsorption: Multicomponent breakthrough curves
+    and PSA performance'
+  container: Chemical Engineering Science 66, 303-317
+  doi: 10.1016/j.ces.2010.10.034
+  access: Publisher PDF held outside the repository, lawful access. No PDF and no page image is stored in this repository.
+  licence: all rights reserved (facts extracted; no figure or page image is reproduced)
+acquisition:
+  method: digitised
+  resolution: 600 ppi rendering; 1 px is 0.03 K
+  figure: Fig. 4 (p. 309, PDF p. 7), panel 1b, symbols at 0.059, 0.151 and 0.239 m from the feed inlet
+  tool: poppler pdfimages and a pixel trace with nodes set by eye on an enlargement (numpy, scipy), kept in the
+    build notes, not in the repository
+  procedure: Axis ticks (4 K) located by pixel search; for each colour of symbols the centre of the highest symbol (top edge plus half the symbol height).
+  operator: builder (Claude Sonnet 5.5, assisted), read on the page image
+  date: '2026-12-24'
+  estimated_error: about 1 K (symbol size and scatter of the readings)
+  independence: "not blind; the operator knew the reviewers' readings of the same figure and the temperature that the page fits"
+  completeness: see procedure
+conditions: 'Run 4 of the 2011 paper, 323 K, 5 bar; bottom, middle and top thermocouple'
+columns:
+- name: position_m
+  unit: m
+  description: distance from the feed inlet
+- name: time_s
+  unit: s
+  description: time of the highest reading
+- name: peak_temperature_K
+  unit: K
+  description: highest temperature read
+- name: reading_error_K
+  unit: K
+  description: estimated reading error
+redistribution_basis: 'Numerical values are facts, not protected by copyright (Feist, 1991); extraction for scientific
+  research is covered by Art. 15n Auteurswet (DSM Art. 3). No figure, table image or page image is reproduced.
+
+  '
