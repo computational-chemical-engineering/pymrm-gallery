@@ -290,7 +290,10 @@ class Cycle:
 
     # -- heat and efficiency (A Eqs. 8 to 23, S Eq. 27)
     def pump_heat(self, T, rd, line=pump_line):
-        """Heat behind the pump work of one reduction, each portion pumped at its own equilibrium pressure."""
+        """Heat behind the pump work of one reduction, each portion pumped at its own equilibrium pressure.
+
+        The integral starts at the composition at 1 bar, also when the oxidation ends above it (small swings).
+        """
         return gauss(lambda d: -0.5 * R * 343.15 * self.lnp(d, T) / line(self.p(d, T)),
                      np.linspace(self.delta(T, 1.0), rd, 41))
 
@@ -459,7 +462,11 @@ class TwoSteps:
         return Bed(cells, self.flux(step), feed, sign, self.c.cfg.gamma)
 
     def run(self, step, cells, steps, start=None):
-        """(demand, state at the demand) of one step with ``cells`` cells and ``steps`` time steps."""
+        """(demand, state at the demand) of one step with ``cells`` cells and ``steps`` time steps.
+
+        Compare two numbers of steps: at a large swing and a low final pressure, few steps are inaccurate
+        or make the function raise (`study_steps`).
+        """
         c, b = self.c, self.bed(step, cells)
         if step == "N2":                                       # oxygen ratio is infinite at 1 bar exactly
             s0, target, span = c.delta(self.Trd, 1 - 1e-7), self.rd, np.log(1e10)
@@ -570,10 +577,9 @@ def study_forms(c, data):
     pts = si_points(c, data)
     table = {f: score_form(c, f, pts) for f in itertools.product((0, 1), repeat=4)}
     worst = {f: max(d.values()) for f, (d, n) in table.items() if n == 0}
-    rows95 = [k for k in table[AS_DRAWN][0] if k[1] == SI_CURVES[0][0]]
     drawn = c.cfg.drawn
     out = {"c3_next_best": min(v for f, v in worst.items() if f != AS_DRAWN),
-           "c3_drawn_95": max(table[drawn][0][k] for k in rows95), "forms": table, "worst": worst, "n_forms": len(pts),
+           "forms": table, "worst": worst, "n_forms": len(pts),
            "n_95": sum(q[2] == SI_CURVES[0][0] for q in pts), "c3_within": sum(v <= 0.003 for v in worst.values()),
            "c3_margin": min(abs(v / 0.003 - 1) for v in worst.values()),
            "c3_printed_95_steam": table[c.cfg.printed][0].get(("S3", SI_CURVES[0][0]), 0.0),
@@ -590,10 +596,11 @@ def study_figures(c, data):
     for how in ("drawn", "printed"):
         e = [c.efficiency(float(q.curve[3:]) + C2K, 500.0, q.x, "sweep", steam=how, gas="CO2") / q.y - 1
              for q in si[(si.figure == "S5") & (si.x > 0.02)].itertuples()]
-        out[f"c4_s5_{how}"], out["n_s5"] = max(map(abs, e)), len(e)
+        out[f"c4_s5_{how}"], out["n_s5"], out[f"bias_s5_{how}"] = max(map(abs, e)), len(e), float(np.mean(e))
         e = np.array([figure_value(c, str(q.figure), q.curve, q.x, how) / q.eta - 1 for q in art.itertuples()])
         for fig in FIG_SETUP:
             out[f"c4_fig{fig}_{how}"] = float(np.sqrt(np.mean(e[art.figure.astype(str) == fig] ** 2)))
+        out[f"bias_{how}"] = [float(np.mean(e[art.figure.astype(str) == fig])) for fig in FIG_SETUP]
         out[f"c4_worst_{how}"] = float(abs(e).max())
         out[f"c4_rms_least_{how}"] = min(out[f"c4_fig{f}_{how}"] for f in FIG_SETUP)
         out[f"c4_rms_most_{how}"] = max(out[f"c4_fig{f}_{how}"] for f in FIG_SETUP)
@@ -673,12 +680,11 @@ def study_pump(c, data):
             ratio.append(c.best_pressure(t + C2K, 500.0, "pump", **kw)[0] / c.best_pressure(t + C2K, 500.0, "sweep", **kw)[0])
             ratio.append(c.best_swing(t + C2K, "pump", **kw)[0] / c.best_swing(t + C2K, "sweep", **kw)[0])
     least = {t: least_heat_ratio(c, t + C2K) for t in (1400, 1500, 1600)}
-    return {"c9_peak_ratio": min(ratio), "c9_pairs": sum(r >= 1.3 for r in ratio), "n_pairs": len(ratio),
-            "c9_pair_margin": min(abs(r / 1.3 - 1) for r in ratio), "c9_heat_ratio": min(least.values()), "heat_ratio": least}
+    return {"c9_peak_ratio": min(ratio), "n_pairs": len(ratio), "c9_heat_ratio": min(least.values()), "heat_ratio": least}
 
 
-def least_heat_ratio(c, T, line=pump_line, turns=3):
-    """Least ratio of the heat of a counter-current sweep to that of the pump, over 0.1 <= x <= 5.
+def least_heat_ratio(c, T, line=pump_line, turns=3, at=False):
+    """Least ratio of the heat of a counter-current sweep to that of the pump, over 0.1 <= x <= 5; with ``at``, its x.
 
     A pump line through points has kinks: allow more ``turns`` there (the scan has 50 values).
     """
@@ -686,7 +692,8 @@ def least_heat_ratio(c, T, line=pump_line, turns=3):
         rd = c.delta(T, 10.0**-x)
         lo = c.delta(T, 1.0)
         return -c.nitrogen(T, lo * (1 + 1e-15), rd, "limit") * c.nitrogen_heat(T) / c.pump_heat(T, rd, line)
-    return -maximise(f, 0.1, 5.0, n=50, turns=turns, vectorised=False, xatol=1e-9)[0]
+    top, x = maximise(f, 0.1, 5.0, n=50, turns=turns, vectorised=False, xatol=1e-9)
+    return x if at else -top
 
 
 def study_bed(c, data):
@@ -754,7 +761,7 @@ def study_2019(c, data):
 
 
 def study_least(c, data):
-    """Steam behind the drawn curves over the least amount of any contact at one temperature and pressure."""
+    """Steam of the batch in the drawn form over the counter-current amount of the printed equation."""
     f = lambda x: (lambda q: q["drawn"] / q["limit"])(demands(c, x))        # noqa: E731
     out = {f"c14_x{x}": f(x) for x in (1, 2, 3, 4, 5)}
     roots = checks.find_roots(lambda x: f(x) - 1, 1.0, 5.0, n_scan=41)["roots"]
@@ -782,26 +789,67 @@ def study_flips(c, data):
 
 
 def study_advice(c, data):
-    """Best end of the oxidation at a swing of 500 C and best swing at 95 %, printed equation, 1400 to 1600 C."""
-    out = {"advice_alpha": {}, "advice_swing": {}}
+    """Best end of the oxidation at a swing of 500 C and best swing at 95 %, printed equation, 1400 to 1600 C.
+
+    ``best_saved``: steam that plug flow saves against the batch at each of these best cycles.
+    """
+    out, saved = {"advice_alpha": {}, "advice_swing": {}}, []
     for t in (1400, 1500, 1600):
         for how in ("sweep", "pump"):
-            out["advice_alpha"][t, how] = c.best_alpha(t + C2K, 500.0, how)[1]
-            out["advice_swing"][t, how] = c.best_swing(t + C2K, how)[1]
-    return out | {"advice_alpha_most": max(out["advice_alpha"].values()), "advice_swing_least": min(out["advice_swing"].values())}
+            T = t + C2K
+            alpha, swing = c.best_alpha(T, 500.0, how)[1], c.best_swing(T, how)[1]
+            out["advice_alpha"][t, how], out["advice_swing"][t, how] = alpha, swing
+            for a, s in ((alpha, 500.0), (c.cfg.alpha, swing)):
+                q = demands(c, c.best_pressure(T, s, how, alpha=a)[1], a, T, T - s)
+                saved.append(1 - q["limit"] / q["printed"])
+    return out | {"best_saved_least": min(saved), "best_saved_most": max(saved),
+                  "advice_alpha_most": max(out["advice_alpha"].values()), "advice_swing_least": min(out["advice_swing"].values())}
 
 
 def study_readings(c, data):
     """Steam factor, printed over drawn, at x = 1 (most) and 5 (least) under other readings and conditions."""
-    cases = {"exact": ({"exact_balance": True}, None, 1500), "eq44": ({"law": "eq44"}, None, 1500), "a80": ({}, 0.8, 1500),
-             "a90": ({}, 0.9, 1500), "a98": ({}, 0.98, 1500), "t1400": ({}, None, 1400), "t1600": ({}, None, 1600)}
-    out = {}
-    for name, (kw, alpha, t) in cases.items():
+    best = round(Cycle().best_swing(T15, "sweep")[1])          # best swing with nitrogen, printed equation
+    cases = {"exact": ({"exact_balance": True}, None, 1500, 500), "eq44": ({"law": "eq44"}, None, 1500, 500),
+             "a80": ({}, 0.8, 1500, 500), "a90": ({}, 0.9, 1500, 500), "a98": ({}, 0.98, 1500, 500),
+             "s400": ({}, None, 1500, 400), "sbest": ({}, None, 1500, best),
+             "t1400": ({}, None, 1400, 500), "t1600": ({}, None, 1600, 500)}
+    out = {"swing_sbest": best}
+    for name, (kw, alpha, t, swing) in cases.items():
         k = Cycle(replace(c.cfg, **kw))
-        q = [demands(k, x, alpha, t + C2K, t - 500 + C2K) for x in (1.0, 5.0)]
+        q = [demands(k, x, alpha, t + C2K, t - swing + C2K) for x in (1.0, 5.0)]
         out[f"r_{name}_most"], out[f"r_{name}_least"] = (s["printed"] / s["drawn"] for s in q)
         out[f"saved_{name}"] = min(1 - s["limit"] / s["printed"] for s in q)
     return out
+
+
+def study_text(c, data):
+    """Values for statements in the text of the paper, and three changes of input (nothing here is a claim)."""
+    rec, other = Cycle(replace(c.cfg, eps_gas=0.95)), Cycle(replace(c.cfg, law="eq44"))
+    free = Cycle(replace(c.cfg, n2_price=0.0))
+    wet, out = study_figures(Cycle(replace(c.cfg, latent=44e3)), data), {}
+    for how in ("drawn", "printed"):
+        out[f"eps95_{how}"] = rec.best_swing(T15, "sweep", steam=how)
+        out[f"rec60_{how}"] = maximise(
+            lambda s: c.efficiency(T15, s, 5.0, "pump", steam=how, recovery=0.6, line=lambda p: 0.4 * p**0.27),
+            380.0, 850.0, n=20, vectorised=False, xatol=0.05)
+        out[f"rms44_{how}"] = wet[f"c4_rms_least_{how}"], wet[f"c4_rms_most_{how}"]
+    for how in ("sweep", "pump"):
+        out[f"eq44_{how}"] = other.best_alpha(T15, 500.0, how)[1], other.best_swing(T15, how)[1]
+    out["free_sweep"] = free.best_pressure(T15, 500.0, "sweep", **CASES["limit"])[0]
+    out["heating_n2"] = free.nitrogen_heat(T15)
+    out["free_p"] = [10 ** -least_heat_ratio(free, t + C2K, at=True) for t in (1400, 1500, 1600)]
+    return out
+
+
+def study_steps(c, data):
+    """Steam step at 1500 C, a swing of 640 C and 1e-5 bar: demand over the limit against the number of steps."""
+    b, out = TwoSteps(c, T15, T15 - 640.0, 5), {}
+    for cells, steps in ((10, 100), (10, 400), (40, 200), (40, 400)):
+        try:
+            out[cells, steps] = b.run("steam", cells, steps)[0] / b.limit("steam")
+        except RuntimeError:
+            out[cells, steps] = None
+    return {"steps": out}
 
 
 def isothermal_co(c, gas):
@@ -837,7 +885,7 @@ def study_eq8(c, data):
 STUDIES = {"yields": study_yields, "si12": study_si12, "forms": study_forms, "figures": study_figures,
            "zero": study_zero, "factor": study_factor, "efficiency": study_efficiency, "alpha": study_alpha,
            "pump": study_pump, "bed": study_bed, "uneven": study_uneven, "2019": study_2019, "least": study_least,
-           "heat": study_heat, "eq8": study_eq8, "flips": study_flips, "advice": study_advice, "readings": study_readings}
+           "heat": study_heat, "eq8": study_eq8, "flips": study_flips, "advice": study_advice, "readings": study_readings, "text": study_text, "steps": study_steps}
 
 
 def run(cfg, names, data):

@@ -21,8 +21,8 @@ reference:
   container: "Energy & Fuels 29(2), 1001-1009"
   doi: "10.1021/ef5019912"
   note: >
-    Read from the page images (journal page = PDF page + 1000), Supporting Information (12 pages) included. The curves are
-    recovered when RT in the whole exponent of Supporting Information Eq. 22 is taken at the reduction temperature; the equation
+    Read from the page images (journal page = PDF page + 1000), Supporting Information (12 pages) included. The curves
+    follow if RT in the whole exponent of Supporting Information Eq. 22 is taken at the reduction temperature; the equation
     is printed with the oxidation temperature. No PDF and no page image is stored in the repository.
 
 also_read:
@@ -50,7 +50,7 @@ origin_not_consulted:
     note: "Not read; credited by Bulfin (2019) for counter-current reduction and oxidation of ceria."
 
 pymrm_min_version: "3.4.1"
-runtime_seconds: 105
+runtime_seconds: 110
 datasets:
   - bulfin-2015-si-curves.csv
   - bulfin-2015-fig6-7-8-10-11.csv
@@ -71,11 +71,12 @@ adds: >
   and SciPy.
 
 agreement: >
-  With RT in the whole exponent of the hydrogen equilibrium at the reduction temperature the drawn steam, CO2 and efficiency
-  curves are redrawn without a fitted constant; as the equation is printed they are not. The values are printed on the page and
+  The drawn steam, CO2 and efficiency curves follow without a fitted constant if RT in the whole exponent of the hydrogen
+  equilibrium is taken at the reduction temperature; as the equation is printed they do not. The values are printed on the page and
   checked by CI.
 
 caveats: >
-  An equilibrium limit without rates, pressure drop, leakage or heat recovery between hot and cold ceria. The data are calculated curves of the
-  papers, not measurements. Why the curves have the reduction temperature in the exponent is not established. Heating value, heat of evaporation and
+  An equilibrium limit without rates, pressure drop, leakage or heat recovery between hot and cold ceria
+  (article Fig. 11 returns part of the heat of the ceria and of the oxidation, to pump and steam only). The data are calculated curves of the
+  papers, not measurements. Why the curves follow this form is not established. Heating value, heat of evaporation and
   ambient temperature are not printed and are CHOSEN.

@@ -52,13 +52,6 @@
       "basis": "chosen",
       "note": "log10, 538 points of S Figs. 3 and 4, VECTOR"
     },
-    "c3_drawn_95": {
-      "kind": "bound",
-      "value": 0.0006642794150215625,
-      "max": 0.003,
-      "basis": "chosen",
-      "note": "the same, the two curves at 95 % of the oxidation"
-    },
     "c3_next_best": {
       "kind": "bound",
       "value": 0.7767274495282857,
@@ -115,6 +108,16 @@
       "basis": "chosen",
       "note": "relative rms, A Fig. 11, DIGITISED"
     },
+    "c4_rms_least_drawn": {
+      "kind": "value",
+      "value": 0.008099048002396735,
+      "rtol": 0.001
+    },
+    "c4_rms_most_drawn": {
+      "kind": "value",
+      "value": 0.014903742365456073,
+      "rtol": 0.001
+    },
     "c4_rms_least_printed": {
       "kind": "value",
       "value": 0.3591161424195536,
@@ -142,7 +145,7 @@
       "value": 1.5981216152402382e-10,
       "max": 1e-09,
       "basis": "theory",
-      "note": "2 x_O2^2, remainder of S Eq. 23"
+      "note": "identity: 2 x_O2^2, remainder of S Eq. 23"
     },
     "steam_per_e": {
       "kind": "value",
@@ -312,19 +315,19 @@
       "basis": "chosen",
       "note": "best swing, smallest of the same 6; the paper: about 500 C"
     },
+    "best_saved_least": {
+      "kind": "bound",
+      "value": 0.6726925393719405,
+      "min": 0.6666666666666666,
+      "basis": "chosen",
+      "note": "steam saved by plug flow at the 12 best cycles of R6, least"
+    },
     "c9_peak_ratio": {
       "kind": "bound",
       "value": 1.3652264824402198,
       "min": 1.3,
       "basis": "chosen",
       "note": "pump over sweep, least of 18 pairs"
-    },
-    "c9_pairs": {
-      "kind": "exact",
-      "value": 18,
-      "margin": 0.050174217261707454,
-      "min_margin": 0.01,
-      "note": "of 18 pairs above 1.3"
     },
     "c9_heat_ratio": {
       "kind": "bound",
@@ -538,33 +541,12 @@
       "basis": "chosen",
       "note": "the same, countercurrent"
     },
-    "c14_x1": {
-      "kind": "bound",
-      "value": 0.4235785509781229,
-      "max": 1.0,
-      "basis": "theory",
-      "note": "drawn steam over the least of any contact, conditions in R4"
-    },
-    "c14_x2": {
-      "kind": "bound",
-      "value": 0.546471859676222,
-      "max": 1.0,
-      "basis": "theory",
-      "note": "drawn steam over the least of any contact, conditions in R4"
-    },
-    "c14_x3": {
-      "kind": "bound",
-      "value": 0.7160400320750314,
-      "max": 1.0,
-      "basis": "theory",
-      "note": "drawn steam over the least of any contact, conditions in R4"
-    },
     "c14_x4": {
       "kind": "bound",
       "value": 0.9600105263978306,
       "max": 1.0,
-      "basis": "theory",
-      "note": "drawn steam over the least of any contact, conditions in R4"
+      "basis": "chosen",
+      "note": "batch in the drawn form over the yardstick of R4, 1e-4 bar"
     },
     "c14_cross": {
       "kind": "bound",
@@ -599,6 +581,26 @@
     "r_eq44_least": {
       "kind": "value",
       "value": 3.4390634565699814,
+      "rtol": 0.0001
+    },
+    "r_s400_most": {
+      "kind": "value",
+      "value": 7.0982969651512455,
+      "rtol": 0.0001
+    },
+    "r_s400_least": {
+      "kind": "value",
+      "value": 3.0995201194419826,
+      "rtol": 0.0001
+    },
+    "r_sbest_most": {
+      "kind": "value",
+      "value": 6.581024323200588,
+      "rtol": 0.0001
+    },
+    "r_sbest_least": {
+      "kind": "value",
+      "value": 1.1768632641113754,
       "rtol": 0.0001
     },
     "r_a80_most": {
@@ -658,6 +660,12 @@
     ],
     "c6_most": [
       "8.5"
+    ],
+    "c4_rms_least_drawn": [
+      "0.8 %"
+    ],
+    "c4_rms_most_drawn": [
+      "1.5 %"
     ]
   },
   "breaks": {
@@ -703,6 +711,15 @@
     "saved_least": [
       "oxidation to 80 % instead of 95 %"
     ],
+    "advice_alpha_most": [
+      "printed form replaced by the drawn one"
+    ],
+    "advice_swing_least": [
+      "printed form replaced by the drawn one"
+    ],
+    "best_saved_least": [
+      "pressure exponent 0.25 for 0.217 in A Eq. 5"
+    ],
     "flip_price": [
       "pressure exponent 0.25 for 0.217 in A Eq. 5"
     ],
@@ -733,15 +750,6 @@
       "oxidation to 80 % instead of 95 %",
       "batch replaced by one continuous stirred stage"
     ],
-    "c14_x1": [
-      "drawn form replaced by the printed one"
-    ],
-    "c14_x2": [
-      "drawn form replaced by the printed one"
-    ],
-    "c14_x3": [
-      "drawn form replaced by the printed one"
-    ],
     "c14_x4": [
       "drawn form replaced by the printed one"
     ],
@@ -760,6 +768,22 @@
       "printed form replaced by the drawn one"
     ],
     "r_eq44_least": [
+      "printed form replaced by the drawn one"
+    ],
+    "r_s400_most": [
+      "pressure exponent 0.25 for 0.217 in A Eq. 5",
+      "printed form replaced by the drawn one"
+    ],
+    "r_s400_least": [
+      "pressure exponent 0.25 for 0.217 in A Eq. 5",
+      "printed form replaced by the drawn one"
+    ],
+    "r_sbest_most": [
+      "pressure exponent 0.25 for 0.217 in A Eq. 5",
+      "printed form replaced by the drawn one"
+    ],
+    "r_sbest_least": [
+      "pressure exponent 0.25 for 0.217 in A Eq. 5",
       "printed form replaced by the drawn one"
     ],
     "r_a80_most": [
@@ -813,11 +837,6 @@
       "heat capacities left out of ln K",
       "RT_rd under the free energy only"
     ],
-    "c3_drawn_95": [
-      "heat capacities left out of ln K",
-      "drawn form replaced by the printed one",
-      "RT_rd under the free energy only"
-    ],
     "c3_next_best": [
       "forms scored on swings up to 30 C only"
     ],
@@ -840,6 +859,12 @@
       "drawn form replaced by the printed one"
     ],
     "c4_fig11_drawn": [
+      "drawn form replaced by the printed one"
+    ],
+    "c4_rms_least_drawn": [
+      "drawn form replaced by the printed one"
+    ],
+    "c4_rms_most_drawn": [
       "drawn form replaced by the printed one"
     ],
     "c4_rms_least_printed": [
@@ -878,12 +903,6 @@
       "printed form replaced by the drawn one"
     ],
     "c8_gain_pump": [
-      "printed form replaced by the drawn one"
-    ],
-    "advice_alpha_most": [
-      "printed form replaced by the drawn one"
-    ],
-    "advice_swing_least": [
       "printed form replaced by the drawn one"
     ],
     "c7_sweep_drawn_500": [
@@ -929,10 +948,6 @@
       "heat of the steam left out"
     ],
     "c9_peak_ratio": [
-      "nitrogen free but heated",
-      "nitrogen free and not heated"
-    ],
-    "c9_pairs": [
       "nitrogen free but heated",
       "nitrogen free and not heated"
     ],

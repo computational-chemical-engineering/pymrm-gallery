@@ -37,6 +37,8 @@ blocker:
   question: 'How is the page published: as worded, after a letter to the corresponding author, or neutral?'
   detail: 'Blocks PUBLICATION only, not the build. The page says that drawn curves of a named paper do not follow from its printed equation.'
   artifacts: []
-notes: 'Title page, running heads and doi checked on the PDF; issue 2 in Crossref. Case file error: "Luebben" is Lübben. Cited, not read: Brendelberger et al., Solar Energy 122 (2015)
-  1011-1022, doi 10.1016/j.solener.2015.10.036; Li et al., Energy & Fuels 32 (2018) 10838-10847, doi 10.1021/acs.energyfuels.8b02081, and 10848-10863, doi 10.1021/acs.energyfuels.8b02082.'
+notes: 'Title page, running heads and doi checked on the PDF; issue 2 in Crossref. Case file error: "Luebben" is Lübben. Read in full 24 Dec 2026: Brendelberger et al., Solar Energy 122 (2015) 1011, doi 10.1016/j.solener.2015.10.036. Cited, not read: Li et al., Energy & Fuels 32 (2018) 10838-10847, doi 10.1021/acs.energyfuels.8b02081, and 10848-10863, doi 10.1021/acs.energyfuels.8b02082.'
 updated: '2026-12-24'
+correction_search: >-
+  CORRECTION SEARCH 2026-12-24: Crossref has no update, erratum or relation for doi 10.1021/ef5019912; two web searches found no erratum or
+  comment on it. The follow-up of 2024 (Lidor and Bulfin) has been read. Published by decision card gallery-j71-publish (neutral wording).

@@ -58,6 +58,14 @@ def test_one_cell_is_the_batch():
     assert abs(n / c.oxidiser(M.T15, M.T10, b.end, b.rd) - 1) < 5e-5
 
 
+def test_few_time_steps_raise():
+    """1500 C, a swing of 640 C, 1e-5 bar, 40 cells: 200 steps raise, 400 steps give the demand."""
+    b = M.TwoSteps(M.Cycle(), M.T15, M.T15 - 640.0, 5)
+    with pytest.raises(RuntimeError, match="newton stopped"):
+        b.run("steam", 40, 200)
+    assert 1.0 < b.run("steam", 40, 400)[0] / b.limit("steam") < 1.01
+
+
 def test_stored_claim():
     """A stored claim: steam of the printed over the drawn form at 0.1 bar."""
     q = M.demands(M.Cycle(), 1.0)
