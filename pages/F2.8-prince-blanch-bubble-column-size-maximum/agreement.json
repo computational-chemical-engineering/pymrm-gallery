@@ -1,0 +1,1272 @@
+{
+  "page": "F2.8",
+  "format": 2,
+  "env": {
+    "pymrm": "3.4.1",
+    "numpy": "2.5.4",
+    "scipy": "1.18.1",
+    "openblas_coretype": "Haswell",
+    "threads": "1"
+  },
+  "metrics": {
+    "r0_phi_0.58": {
+      "kind": "value",
+      "value": 0.018558410719517728,
+      "rtol": 1e-06
+    },
+    "r0_phi_3.493": {
+      "kind": "value",
+      "value": 0.08458959161302267,
+      "rtol": 1e-06
+    },
+    "r0_rise_0.58": {
+      "kind": "value",
+      "value": 31.252676145916887,
+      "rtol": 1e-06
+    },
+    "r0_rise_3.493": {
+      "kind": "value",
+      "value": 41.293496438422906,
+      "rtol": 1e-06
+    },
+    "r0_time_0.58": {
+      "kind": "value",
+      "value": 3.1997259861237466,
+      "rtol": 1e-06
+    },
+    "r0_time_3.493": {
+      "kind": "value",
+      "value": 2.4216888523625153,
+      "rtol": 1e-06
+    },
+    "c1_step": {
+      "kind": "bound",
+      "value": 0.792165097053219,
+      "max": 0.85,
+      "basis": "chosen",
+      "note": "largest ratio of successive equilibrium volumes, 6 rates, 5 values of c"
+    },
+    "c1_ratio": {
+      "kind": "bound",
+      "value": 0.2304505086123384,
+      "max": 0.25,
+      "basis": "chosen",
+      "note": "equilibrium volume at 3.493 over 0.58 cm/s"
+    },
+    "c1_fine_step": {
+      "kind": "bound",
+      "value": 0.9387668419940978,
+      "max": 0.99,
+      "basis": "chosen",
+      "note": "the same ratio on 24 rates; 1 is no fall"
+    },
+    "c2_prominence": {
+      "kind": "bound",
+      "value": 1.2518893703509772,
+      "min": 1.1,
+      "basis": "chosen",
+      "note": "upper port, largest value over the larger end, 0.58 to 3.493 cm/s"
+    },
+    "c2_at_1746": {
+      "kind": "exact",
+      "value": 5,
+      "note": "of 5 values of c, largest at 1.746 among the DIGITISED rates"
+    },
+    "c2b_lower": {
+      "kind": "bound",
+      "value": 1.209054818819157,
+      "min": 1.1,
+      "basis": "chosen",
+      "note": "V(3.493)/V(1.746), lower port, DIGITISED"
+    },
+    "c2b_upper": {
+      "kind": "bound",
+      "value": 0.8270052294321278,
+      "max": 0.9,
+      "basis": "chosen",
+      "note": "V(3.493)/V(1.746), upper port, DIGITISED"
+    },
+    "c2b_lower_worst": {
+      "kind": "bound",
+      "value": 1.1905519725270122,
+      "min": 1.1,
+      "basis": "chosen",
+      "note": "the same at the unfavourable end of the reading error"
+    },
+    "c2b_upper_worst": {
+      "kind": "bound",
+      "value": 0.8371537549992594,
+      "max": 0.9,
+      "basis": "chosen",
+      "note": "the same at the unfavourable end of the reading error"
+    },
+    "c2b_rate_lower": {
+      "kind": "value",
+      "value": 3.493,
+      "rtol": 1e-06,
+      "note": "largest of 8 DIGITISED points"
+    },
+    "c2b_rate_upper": {
+      "kind": "value",
+      "value": 1.746,
+      "rtol": 1e-06,
+      "note": "largest of 8 DIGITISED points"
+    },
+    "r1_growth_first": {
+      "kind": "value",
+      "value": 2.2199988914140016,
+      "rtol": 0.001
+    },
+    "r1_over_131": {
+      "kind": "value",
+      "value": 1.0671435027804523,
+      "rtol": 0.001
+    },
+    "r1_over_262": {
+      "kind": "value",
+      "value": 1.0896468699839486,
+      "rtol": 0.001
+    },
+    "r1_fig13": {
+      "kind": "value",
+      "value": 1.1410636951973139,
+      "rtol": 0.001
+    },
+    "r1_tracer": {
+      "kind": "value",
+      "value": 0.021417471830489844,
+      "rtol": 0.001
+    },
+    "r1_fig8": {
+      "kind": "value",
+      "value": 0.046690506793587994,
+      "rtol": 0.001
+    },
+    "r8_constants": {
+      "kind": "value",
+      "value": 1.54280426415851,
+      "rtol": 0.001
+    },
+    "r8_power_law": {
+      "kind": "value",
+      "value": 1.22076159427516,
+      "rtol": 0.001
+    },
+    "r8_power_law_eight": {
+      "kind": "value",
+      "value": 1.2884882794094266,
+      "rtol": 0.001
+    },
+    "r1_growth_falls": {
+      "kind": "exact",
+      "value": 7,
+      "note": "of 7 steps, DIGITISED"
+    },
+    "r1_growth_inner": {
+      "kind": "exact",
+      "value": 3,
+      "note": "of 3 values of c"
+    },
+    "c3_lost": {
+      "kind": "exact",
+      "value": 0,
+      "note": "of 60 cases without an inner maximum"
+    },
+    "c3_at_1310": {
+      "kind": "exact",
+      "value": 10,
+      "note": "of 60 cases"
+    },
+    "c3_at_1746": {
+      "kind": "exact",
+      "value": 43,
+      "note": "of 60 cases"
+    },
+    "c3_at_2620": {
+      "kind": "exact",
+      "value": 7,
+      "note": "of 60 cases"
+    },
+    "c3_prominence": {
+      "kind": "bound",
+      "value": 1.0814125258104135,
+      "min": 1.05,
+      "basis": "chosen",
+      "note": "60 cases"
+    },
+    "c3_step": {
+      "kind": "bound",
+      "value": 0.7970638535124502,
+      "max": 0.85,
+      "basis": "chosen",
+      "note": "60 cases"
+    },
+    "c3_fall_min": {
+      "kind": "value",
+      "value": 4.176415068930409,
+      "rtol": 0.001
+    },
+    "c3_fall_max": {
+      "kind": "value",
+      "value": 5.3407109158168815,
+      "rtol": 0.001
+    },
+    "c4_ratio": {
+      "kind": "bound",
+      "value": 0.8096183406541074,
+      "max": 0.9,
+      "basis": "chosen",
+      "note": "gas rate of the maximum, 2 m over 1 m and 4 m over 2 m"
+    },
+    "c4_min_1m": {
+      "kind": "bound",
+      "value": 1.8909606037456161,
+      "min": 1.31,
+      "max": 2.62,
+      "basis": "chosen",
+      "note": "cm/s, c = 1 to 3"
+    },
+    "c4_max_1m": {
+      "kind": "bound",
+      "value": 1.9053884608363578,
+      "min": 1.31,
+      "max": 2.62,
+      "basis": "chosen",
+      "note": "cm/s, c = 1 to 3"
+    },
+    "c4_min_0.5m": {
+      "kind": "value",
+      "value": 2.3175852811093702,
+      "rtol": 0.002
+    },
+    "c4_max_0.5m": {
+      "kind": "value",
+      "value": 2.4827558340951845,
+      "rtol": 0.002
+    },
+    "c4_min_2m": {
+      "kind": "value",
+      "value": 1.3451453717315704,
+      "rtol": 0.002
+    },
+    "c4_max_2m": {
+      "kind": "value",
+      "value": 1.5426374439638157,
+      "rtol": 0.002
+    },
+    "c4_min_4m": {
+      "kind": "value",
+      "value": 0.9093931541630331,
+      "rtol": 0.002
+    },
+    "c4_max_4m": {
+      "kind": "value",
+      "value": 1.168729781176692,
+      "rtol": 0.002
+    },
+    "c4_max_8m": {
+      "kind": "value",
+      "value": 0.8171909162880456,
+      "rtol": 0.002
+    },
+    "r2_free_c3": {
+      "kind": "value",
+      "value": 3.370152167139408,
+      "rtol": 0.002
+    },
+    "r2_free_c2": {
+      "kind": "value",
+      "value": 3.643619562549652,
+      "rtol": 0.002
+    },
+    "c5_gap": {
+      "kind": "bound",
+      "value": 0.023934800146846902,
+      "max": 0.05,
+      "basis": "chosen",
+      "note": "upper port against equilibrium at 4.366 and 5.24 cm/s, with shear"
+    },
+    "c5_gap_no_shear": {
+      "kind": "value",
+      "value": 0.07432377383352562,
+      "rtol": 0.001
+    },
+    "c5_growth_c1_44": {
+      "kind": "value",
+      "value": 2.4429256875516003,
+      "rtol": 0.001
+    },
+    "c5_growth_c1_52": {
+      "kind": "value",
+      "value": 2.2116658493890307,
+      "rtol": 0.001
+    },
+    "c5_growth_c24_44": {
+      "kind": "value",
+      "value": 1.0763226051738237,
+      "rtol": 0.001
+    },
+    "c5_growth_c24_52": {
+      "kind": "value",
+      "value": 0.9501118963011462,
+      "rtol": 0.001
+    },
+    "c5_step_c1": {
+      "kind": "value",
+      "value": 0.2753699251007624,
+      "rtol": 0.001
+    },
+    "c5_step_c3": {
+      "kind": "value",
+      "value": -0.032715125689623314,
+      "rtol": 0.001
+    },
+    "c6_rise_min": {
+      "kind": "bound",
+      "value": 1.8085029626593963,
+      "min": 1.3,
+      "basis": "chosen",
+      "note": "m, 120 cases; 1.3 m is above the liquid over the lower port"
+    },
+    "c7_prince_share_max": {
+      "kind": "bound",
+      "value": 0.24760127072136984,
+      "max": 0.26,
+      "basis": "chosen",
+      "note": "upper-port over equilibrium volume at 0.58 cm/s, 60 cases"
+    },
+    "c7_prince_share_min": {
+      "kind": "value",
+      "value": 0.07705037442468304,
+      "rtol": 0.001
+    },
+    "c7_prince_area_min": {
+      "kind": "value",
+      "value": 0.4427745068593489,
+      "rtol": 0.001
+    },
+    "c7_prince_area_max": {
+      "kind": "value",
+      "value": 0.6784346864481553,
+      "rtol": 0.001
+    },
+    "c7_prince_rise_min": {
+      "kind": "value",
+      "value": 4.149446435537959,
+      "rtol": 0.001
+    },
+    "c7_prince_rise_max": {
+      "kind": "value",
+      "value": 39.02508084555421,
+      "rtol": 0.001
+    },
+    "c7_luo_share_min": {
+      "kind": "value",
+      "value": 0.3979073356619813,
+      "rtol": 0.001
+    },
+    "c7_luo_share_max": {
+      "kind": "value",
+      "value": 0.7187482557699753,
+      "rtol": 0.001
+    },
+    "c7_luo_area_min": {
+      "kind": "value",
+      "value": 0.6400297584331576,
+      "rtol": 0.001
+    },
+    "c7_luo_area_max": {
+      "kind": "value",
+      "value": 0.8523292301729027,
+      "rtol": 0.001
+    },
+    "c7_luo_rise_min": {
+      "kind": "value",
+      "value": 1.8085029626593963,
+      "rtol": 0.001
+    },
+    "c7_luo_rise_max": {
+      "kind": "value",
+      "value": 7.817695287030209,
+      "rtol": 0.001
+    },
+    "c8_c1": {
+      "kind": "bound",
+      "value": 1.934888161927008,
+      "min": 1.8,
+      "basis": "chosen",
+      "note": "largest factor at c = 1, six DIGITISED points"
+    },
+    "c8_alone_over_constant": {
+      "kind": "bound",
+      "value": 1.0543586453940044,
+      "min": 1.0,
+      "basis": "chosen",
+      "note": "best c alone is worse than one constant size"
+    },
+    "c8_constant_over_pair": {
+      "kind": "bound",
+      "value": 1.0424908566714797,
+      "min": 1.0,
+      "basis": "chosen",
+      "note": "c and hold-up together are better than one constant size"
+    },
+    "c8_best_c": {
+      "kind": "value",
+      "value": 1.9397255441619576,
+      "rtol": 0.001
+    },
+    "c8_alone": {
+      "kind": "value",
+      "value": 1.2277602995746826,
+      "rtol": 0.001
+    },
+    "c8_constant": {
+      "kind": "value",
+      "value": 1.1644617369413988,
+      "rtol": 0.001
+    },
+    "c8_pair": {
+      "kind": "value",
+      "value": 1.116999472455187,
+      "rtol": 0.001
+    },
+    "c8_pair_eight": {
+      "kind": "value",
+      "value": 1.1189372761391754,
+      "rtol": 0.001
+    },
+    "c9_lost": {
+      "kind": "exact",
+      "value": 0,
+      "note": "of 6 runs without an inner maximum"
+    },
+    "c9_prominence": {
+      "kind": "bound",
+      "value": 1.115677214094767,
+      "min": 1.1,
+      "basis": "chosen",
+      "note": "Luo and Svendsen, 6 runs"
+    },
+    "c9_step": {
+      "kind": "bound",
+      "value": 0.8804416315520895,
+      "max": 0.9,
+      "basis": "chosen",
+      "note": "Luo and Svendsen, 6 runs"
+    },
+    "c9_area_min": {
+      "kind": "bound",
+      "value": 0.711190925829489,
+      "min": 0.6896551724137931,
+      "max": 0.8,
+      "basis": "chosen",
+      "note": "area at the equilibrium size over that at the port"
+    },
+    "c9_area_max": {
+      "kind": "bound",
+      "value": 0.7631338538277885,
+      "min": 0.6896551724137931,
+      "max": 0.8,
+      "basis": "chosen",
+      "note": "area at the equilibrium size over that at the port"
+    },
+    "c9_fall_min": {
+      "kind": "value",
+      "value": 2.2127092011212905,
+      "rtol": 0.002
+    },
+    "c9_fall_max": {
+      "kind": "value",
+      "value": 3.0931276931256333,
+      "rtol": 0.002
+    },
+    "c9_min_1m": {
+      "kind": "value",
+      "value": 0.9827145371315238,
+      "rtol": 0.002
+    },
+    "c9_max_1m": {
+      "kind": "value",
+      "value": 1.1956197227293883,
+      "rtol": 0.002
+    },
+    "c9_min_2m": {
+      "kind": "value",
+      "value": 0.7359412023741092,
+      "rtol": 0.002
+    },
+    "c9_max_2m": {
+      "kind": "value",
+      "value": 0.8378976177938323,
+      "rtol": 0.002
+    },
+    "c9_max_4m": {
+      "kind": "value",
+      "value": 0.58,
+      "rtol": 0.002
+    },
+    "c10_drop_1": {
+      "kind": "bound",
+      "value": 0.04585397390741652,
+      "max": 0.1,
+      "basis": "chosen",
+      "note": "gas dispersion 1 x the liquid value"
+    },
+    "c10_drop_2": {
+      "kind": "bound",
+      "value": 0.08799359560484987,
+      "max": 0.1,
+      "basis": "chosen",
+      "note": "gas dispersion 2 x the liquid value"
+    },
+    "c10_rate_1": {
+      "kind": "value",
+      "value": 1.746,
+      "rtol": 1e-06
+    },
+    "c10_rate_2": {
+      "kind": "value",
+      "value": 1.746,
+      "rtol": 1e-06
+    },
+    "c10_rate_5": {
+      "kind": "value",
+      "value": 2.62,
+      "rtol": 1e-06
+    },
+    "c10_prominence_10": {
+      "kind": "bound",
+      "value": 1.0713606079071116,
+      "min": 1.02,
+      "basis": "chosen",
+      "note": "gas dispersion 10 x the liquid value"
+    },
+    "c11_order_min": {
+      "kind": "bound",
+      "value": 0.9682712231101106,
+      "min": 0.9,
+      "max": 1.1,
+      "basis": "theory",
+      "note": "first order in height"
+    },
+    "c11_order_max": {
+      "kind": "bound",
+      "value": 0.9839612881838957,
+      "min": 0.9,
+      "max": 1.1,
+      "basis": "theory",
+      "note": "first order in height"
+    },
+    "c11_against_min": {
+      "kind": "bound",
+      "value": 0.9789145738349454,
+      "min": 0.9,
+      "max": 1.1,
+      "basis": "theory",
+      "note": "first order in height"
+    },
+    "c11_against_max": {
+      "kind": "bound",
+      "value": 0.9946287213575986,
+      "min": 0.9,
+      "max": 1.1,
+      "basis": "theory",
+      "note": "first order in height"
+    },
+    "c11_gap": {
+      "kind": "bound",
+      "value": 3.990923920371703e-05,
+      "max": 0.0003,
+      "basis": "chosen",
+      "note": "extrapolated upwind against BDF"
+    },
+    "c11_curve_gap": {
+      "kind": "bound",
+      "value": 8.109660036070832e-05,
+      "max": 0.0003,
+      "basis": "chosen",
+      "note": "the same on the 24 points of the figure"
+    },
+    "c12_order_min": {
+      "kind": "bound",
+      "value": 1.9186269015443516,
+      "min": 1.8,
+      "max": 2.1,
+      "basis": "theory",
+      "note": "second order in the pivot ratio"
+    },
+    "c12_order_max": {
+      "kind": "bound",
+      "value": 1.9699925648938337,
+      "min": 1.8,
+      "max": 2.1,
+      "basis": "theory",
+      "note": "second order in the pivot ratio"
+    },
+    "c12_against_min": {
+      "kind": "bound",
+      "value": 1.9357132553097378,
+      "min": 1.8,
+      "max": 2.1,
+      "basis": "theory",
+      "note": "second order in the pivot ratio"
+    },
+    "c12_against_max": {
+      "kind": "bound",
+      "value": 2.0308213572093283,
+      "min": 1.8,
+      "max": 2.1,
+      "basis": "theory",
+      "note": "second order in the pivot ratio"
+    },
+    "c12_gap": {
+      "kind": "bound",
+      "value": 9.968371974755641e-06,
+      "max": 0.0001,
+      "basis": "chosen",
+      "note": "extrapolated pivots against the collocation"
+    },
+    "c13_volume": {
+      "kind": "bound",
+      "value": 2.220446049250313e-16,
+      "max": 1e-12,
+      "basis": "identity",
+      "note": "gas volume, upper over lower port, minus 1"
+    },
+    "c14_jacobian": {
+      "kind": "bound",
+      "value": 3.3316890904753027e-10,
+      "max": 1e-05,
+      "basis": "tolerance",
+      "note": "central differences"
+    },
+    "r3_group_gap": {
+      "kind": "bound",
+      "value": 4.765651972382656e-05,
+      "max": 0.001,
+      "basis": "theory",
+      "note": "scaling exact in the size, broken by the fixed pivots"
+    },
+    "r3_exponent_min": {
+      "kind": "value",
+      "value": 0.29755530998636043,
+      "rtol": 0.002
+    },
+    "r3_exponent_max": {
+      "kind": "value",
+      "value": 0.4958114965040702,
+      "rtol": 0.002
+    },
+    "r3_needed_min": {
+      "kind": "value",
+      "value": 1.2907648223049035,
+      "rtol": 0.002
+    },
+    "r3_needed_max": {
+      "kind": "value",
+      "value": 1.6435497302876036,
+      "rtol": 0.002
+    },
+    "r5_lost": {
+      "kind": "exact",
+      "value": 0,
+      "note": "of 63 runs that lose a statement"
+    },
+    "r5_prominence": {
+      "kind": "value",
+      "value": 1.0443063949385814,
+      "rtol": 0.001
+    },
+    "r5_step": {
+      "kind": "bound",
+      "value": 0.9369865952678482,
+      "max": 0.99,
+      "basis": "chosen",
+      "note": "1 is no fall"
+    },
+    "r5_fall_min": {
+      "kind": "value",
+      "value": 1.8875214935349105,
+      "rtol": 0.001,
+      "note": "the readings of R5, six rates"
+    },
+    "r5_share_max": {
+      "kind": "value",
+      "value": 0.31219069554151074,
+      "rtol": 0.001,
+      "note": "the readings of R5, six rates"
+    },
+    "c3_peak_min_1m": {
+      "kind": "value",
+      "value": 1.250219204056421,
+      "rtol": 0.002,
+      "note": "8 corners of the scan of R3, c = 2 not varied"
+    },
+    "c3_peak_max_1m": {
+      "kind": "value",
+      "value": 2.4631954111621246,
+      "rtol": 0.002,
+      "note": "8 corners of the scan of R3, c = 2 not varied"
+    },
+    "c3_peak_min_4m": {
+      "kind": "value",
+      "value": 0.58,
+      "rtol": 0.002,
+      "note": "8 corners of the scan of R3, c = 2 not varied"
+    },
+    "c3_peak_max_4m": {
+      "kind": "value",
+      "value": 1.5417388481851737,
+      "rtol": 0.002,
+      "note": "8 corners of the scan of R3, c = 2 not varied"
+    },
+    "c7_luo_share_lo": {
+      "kind": "value",
+      "value": 0.37012560136436784,
+      "rtol": 0.001,
+      "note": "two limits for the smallest bubble counted, corners of the scan of R3"
+    },
+    "c7_luo_share_hi": {
+      "kind": "value",
+      "value": 0.7187482557699753,
+      "rtol": 0.001,
+      "note": "two limits for the smallest bubble counted, corners of the scan of R3"
+    },
+    "r8_prince": {
+      "kind": "bound",
+      "value": 1.1809831823570716,
+      "max": 1.25,
+      "basis": "chosen",
+      "note": "12 DIGITISED points, stored constants"
+    },
+    "r8_margin": {
+      "kind": "bound",
+      "value": 1.0336824541723757,
+      "min": 1.0,
+      "basis": "chosen",
+      "note": "factor of the power law over that of the laws, six rates"
+    },
+    "r8_prince_eight": {
+      "kind": "value",
+      "value": 1.3001722477175877,
+      "rtol": 0.001
+    },
+    "r8_luo": {
+      "kind": "value",
+      "value": 1.1156724008139995,
+      "rtol": 0.001
+    },
+    "r8_luo_eight": {
+      "kind": "value",
+      "value": 1.701540168391435,
+      "rtol": 0.001
+    },
+    "r8_prince_rate_80": {
+      "kind": "value",
+      "value": 2.62,
+      "rtol": 0.001
+    },
+    "r8_prince_rate_180": {
+      "kind": "value",
+      "value": 1.746,
+      "rtol": 0.001
+    },
+    "reuse_rise_c1": {
+      "kind": "value",
+      "value": 1.6879387786740196,
+      "rtol": 0.001
+    },
+    "reuse_rise_c2": {
+      "kind": "value",
+      "value": 2.3890835091733336,
+      "rtol": 0.001
+    },
+    "reuse_rise_c3": {
+      "kind": "value",
+      "value": 3.3587825819925725,
+      "rtol": 0.001
+    }
+  },
+  "quoted": {
+    "c2b_rate_lower": [
+      "3.5"
+    ],
+    "c2b_rate_upper": [
+      "1.75"
+    ],
+    "c4_min_1m": [
+      "1.9"
+    ],
+    "c4_max_1m": [
+      "1.9"
+    ],
+    "c4_min_4m": [
+      "1"
+    ],
+    "c4_max_4m": [
+      "1"
+    ],
+    "c3_fall_max": [
+      "5.4"
+    ],
+    "c7_prince_share_max": [
+      "0.25"
+    ],
+    "c9_fall_min": [
+      "2.2"
+    ],
+    "c9_fall_max": [
+      "3.1"
+    ],
+    "c7_luo_share_lo": [
+      "0.37"
+    ],
+    "c7_luo_share_hi": [
+      "0.72"
+    ],
+    "c9_min_1m": [
+      "1.0"
+    ],
+    "c9_max_1m": [
+      "1.2"
+    ],
+    "c3_peak_min_1m": [
+      "1.25"
+    ],
+    "c3_peak_max_1m": [
+      "2.46"
+    ],
+    "c3_peak_min_4m": [
+      "0.58"
+    ],
+    "c3_peak_max_4m": [
+      "1.54"
+    ],
+    "r5_fall_min": [
+      "1.9"
+    ],
+    "r5_share_max": [
+      "0.31"
+    ]
+  },
+  "breaks": {
+    "c1_step": [
+      "dissipation rate frozen at its value for 3.493 cm/s",
+      "break-up switched off"
+    ],
+    "c1_ratio": [
+      "dissipation rate frozen at its value for 3.493 cm/s",
+      "break-up switched off"
+    ],
+    "c1_fine_step": [
+      "dissipation rate frozen at its value for 3.493 cm/s"
+    ],
+    "c2_prominence": [
+      "dissipation rate frozen at its value for 3.493 cm/s",
+      "break-up switched off"
+    ],
+    "c2_at_1746": [
+      "dissipation rate frozen at its value for 3.493 cm/s",
+      "break-up switched off"
+    ],
+    "r1_growth_inner": [
+      "dissipation rate frozen at its value for 3.493 cm/s"
+    ],
+    "c3_lost": [
+      "dissipation rate frozen at its value for 3.493 cm/s"
+    ],
+    "c3_at_1310": [
+      "dissipation rate frozen at its value for 3.493 cm/s"
+    ],
+    "c3_at_1746": [
+      "dissipation rate frozen at its value for 3.493 cm/s"
+    ],
+    "c3_at_2620": [
+      "dissipation rate frozen at its value for 3.493 cm/s"
+    ],
+    "c3_prominence": [
+      "dissipation rate frozen at its value for 3.493 cm/s"
+    ],
+    "c3_step": [
+      "dissipation rate frozen at its value for 3.493 cm/s"
+    ],
+    "c3_fall_min": [
+      "dissipation rate frozen at its value for 3.493 cm/s"
+    ],
+    "c3_fall_max": [
+      "dissipation rate frozen at its value for 3.493 cm/s"
+    ],
+    "c9_lost": [
+      "dissipation rate frozen at its value for 3.493 cm/s"
+    ],
+    "c9_prominence": [
+      "dissipation rate frozen at its value for 3.493 cm/s"
+    ],
+    "c9_step": [
+      "dissipation rate frozen at its value for 3.493 cm/s"
+    ],
+    "c9_area_min": [
+      "dissipation rate frozen at its value for 3.493 cm/s"
+    ],
+    "c9_area_max": [
+      "dissipation rate frozen at its value for 3.493 cm/s"
+    ],
+    "c9_fall_min": [
+      "dissipation rate frozen at its value for 3.493 cm/s"
+    ],
+    "c9_fall_max": [
+      "dissipation rate frozen at its value for 3.493 cm/s"
+    ],
+    "r5_lost": [
+      "dissipation rate frozen at its value for 3.493 cm/s"
+    ],
+    "r5_prominence": [
+      "dissipation rate frozen at its value for 3.493 cm/s"
+    ],
+    "r5_step": [
+      "dissipation rate frozen at its value for 3.493 cm/s"
+    ],
+    "r5_fall_min": [
+      "dissipation rate frozen at its value for 3.493 cm/s"
+    ],
+    "r5_share_max": [
+      "dissipation rate frozen at its value for 3.493 cm/s"
+    ],
+    "c4_ratio": [
+      "break-up switched off"
+    ],
+    "c4_min_1m": [
+      "break-up switched off"
+    ],
+    "c4_max_1m": [
+      "break-up switched off"
+    ],
+    "c4_min_0.5m": [
+      "break-up switched off"
+    ],
+    "c4_max_0.5m": [
+      "break-up switched off"
+    ],
+    "c4_min_2m": [
+      "break-up switched off"
+    ],
+    "c4_max_2m": [
+      "break-up switched off"
+    ],
+    "c4_min_4m": [
+      "break-up switched off"
+    ],
+    "c4_max_4m": [
+      "break-up switched off"
+    ],
+    "c4_max_8m": [
+      "break-up switched off"
+    ],
+    "c9_min_1m": [
+      "break-up switched off"
+    ],
+    "c9_max_1m": [
+      "break-up switched off"
+    ],
+    "c9_min_2m": [
+      "break-up switched off"
+    ],
+    "c9_max_2m": [
+      "break-up switched off"
+    ],
+    "c9_max_4m": [
+      "break-up switched off"
+    ],
+    "c3_peak_min_1m": [
+      "break-up switched off"
+    ],
+    "c3_peak_max_1m": [
+      "break-up switched off"
+    ],
+    "c3_peak_min_4m": [
+      "break-up switched off"
+    ],
+    "c3_peak_max_4m": [
+      "break-up switched off"
+    ],
+    "r8_prince": [
+      "break-up switched off"
+    ],
+    "r8_margin": [
+      "break-up switched off"
+    ],
+    "r8_prince_eight": [
+      "break-up switched off"
+    ],
+    "r8_luo": [
+      "break-up switched off"
+    ],
+    "r8_luo_eight": [
+      "break-up switched off"
+    ],
+    "r8_prince_rate_80": [
+      "break-up switched off"
+    ],
+    "r8_prince_rate_180": [
+      "break-up switched off"
+    ],
+    "r2_free_c3": [
+      "break-up left on in the test without break-up"
+    ],
+    "r2_free_c2": [
+      "break-up left on in the test without break-up"
+    ],
+    "c2b_lower": [
+      "the two ports of Fig. 6 exchanged"
+    ],
+    "c2b_upper": [
+      "the two ports of Fig. 6 exchanged"
+    ],
+    "c2b_lower_worst": [
+      "the two ports of Fig. 6 exchanged"
+    ],
+    "c2b_upper_worst": [
+      "the two ports of Fig. 6 exchanged"
+    ],
+    "c2b_rate_lower": [
+      "the two ports of Fig. 6 exchanged"
+    ],
+    "c2b_rate_upper": [
+      "the two ports of Fig. 6 exchanged"
+    ],
+    "r1_growth_first": [
+      "the two ports of Fig. 6 exchanged",
+      "Fig. 6 read 0.003 cm\u00b3 too high"
+    ],
+    "r1_over_131": [
+      "the two ports of Fig. 6 exchanged",
+      "Fig. 6 read 0.003 cm\u00b3 too high"
+    ],
+    "r1_over_262": [
+      "the two ports of Fig. 6 exchanged",
+      "Fig. 6 read 0.003 cm\u00b3 too high"
+    ],
+    "r1_fig13": [
+      "Fig. 6 read 0.003 cm\u00b3 too high"
+    ],
+    "r8_constants": [
+      "Fig. 6 read 0.003 cm\u00b3 too high"
+    ],
+    "r8_power_law": [
+      "Fig. 6 read 0.003 cm\u00b3 too high"
+    ],
+    "r8_power_law_eight": [
+      "Fig. 6 read 0.003 cm\u00b3 too high"
+    ],
+    "r1_growth_falls": [
+      "the two ports of Fig. 6 exchanged"
+    ],
+    "c6_rise_min": [
+      "both rates ten times higher"
+    ],
+    "c7_prince_share_max": [
+      "both rates ten times higher"
+    ],
+    "c7_prince_share_min": [
+      "both rates ten times higher"
+    ],
+    "c7_prince_area_min": [
+      "both rates ten times higher"
+    ],
+    "c7_prince_area_max": [
+      "both rates ten times higher"
+    ],
+    "c7_prince_rise_min": [
+      "both rates ten times higher"
+    ],
+    "c7_prince_rise_max": [
+      "both rates ten times higher"
+    ],
+    "c7_luo_share_min": [
+      "both rates ten times higher"
+    ],
+    "c7_luo_share_max": [
+      "both rates ten times higher"
+    ],
+    "c7_luo_area_min": [
+      "both rates ten times higher"
+    ],
+    "c7_luo_area_max": [
+      "both rates ten times higher"
+    ],
+    "c7_luo_rise_min": [
+      "both rates ten times higher"
+    ],
+    "c7_luo_rise_max": [
+      "both rates ten times higher"
+    ],
+    "c7_luo_share_lo": [
+      "both rates ten times higher"
+    ],
+    "c7_luo_share_hi": [
+      "both rates ten times higher"
+    ],
+    "c5_gap": [
+      "both rates ten times lower"
+    ],
+    "c5_gap_no_shear": [
+      "both rates ten times lower"
+    ],
+    "c5_growth_c1_44": [
+      "both rates ten times lower"
+    ],
+    "c5_growth_c1_52": [
+      "both rates ten times lower"
+    ],
+    "c5_growth_c24_44": [
+      "both rates ten times lower"
+    ],
+    "c5_growth_c24_52": [
+      "both rates ten times lower"
+    ],
+    "c5_step_c1": [
+      "both rates ten times lower"
+    ],
+    "c5_step_c3": [
+      "both rates ten times lower"
+    ],
+    "c8_c1": [
+      "the fit is fed the computed curve for c = 2"
+    ],
+    "c8_alone_over_constant": [
+      "the fit is fed the computed curve for c = 2"
+    ],
+    "c8_constant_over_pair": [
+      "the fitted hold-up factor left out"
+    ],
+    "c8_best_c": [
+      "the fit is fed the computed curve for c = 2"
+    ],
+    "c8_alone": [
+      "the fit is fed the computed curve for c = 2"
+    ],
+    "c8_constant": [
+      "the fit is fed the computed curve for c = 2"
+    ],
+    "c8_pair": [
+      "the fit is fed the computed curve for c = 2",
+      "the fitted hold-up factor left out"
+    ],
+    "c8_pair_eight": [
+      "the fit is fed the computed curve for c = 2",
+      "the fitted hold-up factor left out"
+    ],
+    "r3_group_gap": [
+      "exponent 2/3 of the dissipation rate in Eq. 8"
+    ],
+    "r3_exponent_min": [
+      "exponent 2/3 of the dissipation rate in Eq. 8",
+      "hold-up 1.5 times Eq. 11"
+    ],
+    "r3_exponent_max": [
+      "exponent 2/3 of the dissipation rate in Eq. 8",
+      "hold-up 1.5 times Eq. 11"
+    ],
+    "r3_needed_min": [
+      "hold-up 1.5 times Eq. 11"
+    ],
+    "r3_needed_max": [
+      "hold-up 1.5 times Eq. 11"
+    ],
+    "r0_phi_0.58": [
+      "hold-up 1.5 times Eq. 11"
+    ],
+    "r0_phi_3.493": [
+      "hold-up 1.5 times Eq. 11"
+    ],
+    "r0_rise_0.58": [
+      "hold-up 1.5 times Eq. 11"
+    ],
+    "r0_rise_3.493": [
+      "hold-up 1.5 times Eq. 11"
+    ],
+    "r0_time_0.58": [
+      "hold-up 1.5 times Eq. 11"
+    ],
+    "r0_time_3.493": [
+      "hold-up 1.5 times Eq. 11"
+    ],
+    "c10_drop_1": [
+      "column diameter in millimetres in Deckwer's Eq. 1"
+    ],
+    "c10_drop_2": [
+      "column diameter in millimetres in Deckwer's Eq. 1"
+    ],
+    "c10_rate_1": [
+      "column diameter in millimetres in Deckwer's Eq. 1"
+    ],
+    "c10_rate_2": [
+      "column diameter in millimetres in Deckwer's Eq. 1"
+    ],
+    "c10_rate_5": [
+      "column diameter in millimetres in Deckwer's Eq. 1"
+    ],
+    "c10_prominence_10": [
+      "column diameter in millimetres in Deckwer's Eq. 1"
+    ],
+    "c11_order_min": [
+      "van Leer in place of upwind (39 pivots)"
+    ],
+    "c11_order_max": [
+      "van Leer in place of upwind (39 pivots)"
+    ],
+    "c11_against_min": [
+      "van Leer in place of upwind (39 pivots)"
+    ],
+    "c11_against_max": [
+      "van Leer in place of upwind (39 pivots)"
+    ],
+    "c11_gap": [
+      "the BDF march read 1 cm below the port"
+    ],
+    "c11_curve_gap": [
+      "the BDF march read 1 cm below the port"
+    ],
+    "c12_order_min": [
+      "break-up rate taken at the upper edge of each size cell"
+    ],
+    "c12_order_max": [
+      "break-up rate taken at the upper edge of each size cell"
+    ],
+    "c12_against_min": [
+      "break-up rate taken at the upper edge of each size cell"
+    ],
+    "c12_against_max": [
+      "break-up rate taken at the upper edge of each size cell"
+    ],
+    "c12_gap": [
+      "break-up rate taken at the upper edge of each size cell"
+    ],
+    "c13_volume": [
+      "one thousandth of each merged volume lost"
+    ],
+    "c14_jacobian": [
+      "Jacobian 1 % too small"
+    ],
+    "r1_fig8": [
+      "Fig. 8 compared with a gamma distribution of order 3"
+    ],
+    "r1_tracer": [
+      "drawn curve of Fig. 5 in place of its data"
+    ],
+    "reuse_rise_c1": [
+      "the other column given the depth of this one"
+    ],
+    "reuse_rise_c2": [
+      "the other column given the depth of this one"
+    ],
+    "reuse_rise_c3": [
+      "the other column given the depth of this one"
+    ]
+  },
+  "rows": {
+    "defined": 20,
+    "recorded": 20
+  }
+}
