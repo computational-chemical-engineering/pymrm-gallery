@@ -49,7 +49,7 @@ reference_read_from:
     year: 2008
     container: "Chemical Engineering Research and Design 86, 473-487"
     doi: "10.1016/j.cherd.2007.12.008"
-    note: "Appendix A (p. 485): two activation energies of the 1996 law changed. Klier et al. (1982), the data behind the change, was not consulted."
+    note: "Appendix A (pp. 484 to 486): two activation energies of the 1996 law changed; Figs. A1 and A2. Klier et al. (1982), the data behind the change, was not consulted."
   - authors: ["Bisotti, F.", "Fedeli, M.", "Prifti, K.", "Galeazzi, A.", "Dell'Angelo, A.", "Manenti, F."]
     year: 2022
     container: "Industrial & Engineering Chemistry Research 61(5), 2206-2226"
@@ -59,7 +59,7 @@ reference_read_from:
     year: 2023
     container: "Catalysts 13(10), 1349"
     doi: "10.3390/catal13101349"
-    note: "The comparison of fitted laws (Table 9, p. 22)."
+    note: "The comparison of fitted laws (Table 9, p. 22) and twenty runs on another catalyst (Table A1, p. 29)."
 
 pymrm_min_version: "3.4.1"
 runtime_seconds: 105
@@ -70,6 +70,8 @@ datasets:
   - seidel-2018-fig2-phi.csv
   - graaf-1988-fig4-feed6.csv
   - nist-webbook-critical-constants.csv
+  - mbatha-2023-table-a1.csv
+  - mignard-2008-figs-a1-a2.csv
   - check_values.csv
 
 validation:
@@ -84,10 +86,11 @@ adds: >
   integrator gives the same numbers and is used for the fits.
 
 agreement: >
-  The Seidel law with its corrigendum comes close to a law fitted to these runs in the share of the converted CO2 that becomes methanol; the
-  other six printed laws are further off, two of them mainly below about 495 K. The values are printed on the page and checked by CI.
+  The Seidel law with its corrigendum comes close to a law fitted to these runs in the share of the converted CO2 that becomes methanol,
+  also below 503 K where its own data end; the other six printed laws are further off, two of them mainly at 220 °C and below. The values are printed on the page and checked by CI.
 
 caveats: >
   One commercial catalyst, two laboratories that differ among themselves, CO2 and hydrogen feeds only. Law and catalyst cannot be separated.
-  Ideal gas in the base case; the constants of Henkel (2011) and Graaf et al. (1990) are second hand. The adjusted constants of Mignard and
-  Pritchard (2008) are read with the prefactors of 1996, which their appendix does not mention.
+  Ideal gas in the base case; the constants of Henkel (2011) and Graaf et al. (1990) are second hand. On other catalysts the order of the laws
+  differs (Graaf's mixed reactor, runs of Mbatha et al.). The set with the energies of Mignard and Pritchard (2008) and the prefactors of 1996 is a
+  reading of this page: it does not redraw their Fig. A2.

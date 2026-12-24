@@ -62,3 +62,32 @@ def test_reuse():
     assert np.allclose(M.calibrate(M.LAWS["graaf1988"], r, made), (1.3, 4.0), rtol=1e-3)
     with pytest.raises(ValueError, match="two runs"):
         M.calibrate(M.LAWS["graaf1988"], r.take([0]), made[:1])
+
+
+def test_reuse_limits():
+    """predict tells about CO in the feed and refuses a share outside 0 to 1; calibrate warns about odd factors and equilibrium."""
+    kw = dict(p=50, h2=75, flow_mol_s=5e-5, catalyst_kg=1e-3)
+    with pytest.warns(UserWarning, match="the feed has CO"):
+        M.predict("bussche", T=483.0, co2=24.5, co=0.5, **kw)
+    with pytest.raises(ValueError, match="share S"):
+        M.predict("seidel", T=510.0, co2=22, co=3, quiet=True, **kw)
+    with pytest.warns(UserWarning, match="temperature outside 451"):
+        M.predict("seidel_refit", T=440.0, co2=1, **{**kw, "h2": 3})
+    with pytest.warns(UserWarning, match="outside 0.05 to 20"):
+        M.calibrate(M.LAWS["bussche"], RUNS.take([0, 3]), MEAS[[0, 3]])          # runs 141 and 144
+    with pytest.warns(UserWarning, match="times that of equilibrium"):
+        M.calibrate(M.LAWS["bussche"], RUNS.take([24, 27]), MEAS[[24, 27]])      # runs 165 and 168
+
+
+def test_at_conversion():
+    """The tube found for a conversion has that conversion."""
+    r = RUNS.take([18, 60])
+    n = M.at_conversion(M.LAWS["seidel"], r, [0.05, 0.10])
+    assert np.allclose(M.xs(n, r.feed)[:, 0], [0.05, 0.10], rtol=1e-6)
+
+
+def test_second_start():
+    """A fit that runs away from the printed constants is found from the second start."""
+    pair, law = [[71, 74]], M.LAWS["henkel_berty"]          # runs 212 and 215
+    assert np.isnan(M.calibrate_groups(law, RUNS, MEAS, pair, again=None)).all()
+    assert np.allclose(M.calibrate_groups(law, RUNS, MEAS, pair)[0], (0.157, 0.137), rtol=0.01)

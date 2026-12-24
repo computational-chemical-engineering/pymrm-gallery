@@ -26,6 +26,11 @@ paper:
   open_access: true
   checked: '2026-12-24'
 blocker: null
-notes: 'Wanted: Mignard and Pritchard 2008 (readjusted Bussche constants), Bisotti 2022, Mbatha 2023 (later comparisons). Henkel 2011 and Graaf 1990 are read from Nestler
-  and were not consulted. Misprints: Nestler K1,B 3.45338 for 3453.38 (Table 7) and Eq. A.19; Seidel 2018 site factors and energies (corrected 2020); Slotboom captions of Figs. 9, 10 exchange the two groups.'
+notes: 'Mignard and Pritchard 2008 (two energies of the 1996 law changed), Bisotti 2022 and Mbatha 2023 (later comparisons) are on disk and read. Henkel 2011 and
+  Graaf 1990 are read from Nestler and were not consulted. Klier 1982, Park 2014, Nestler 2021 and Kobl 2016 were not read. Table A1 of Mbatha 2023 (another catalyst)
+  points the other way on the CO; its flows do not scale with its conversions. Misprints: Nestler K1,B 3.45338 for 3453.38 (Table 7) and Eq. A.19; Seidel 2018 site
+  factors and energies (corrected 2020); Slotboom captions of Figs. 9, 10 exchange the two groups; SI Table B.2 prints the shift energy twice with different values.'
+correction_search: 'Crossref by doi on 24 December 2026 (update-to, updated-by, relation, filter=updates): none for 10.1006/jcat.1996.0156, 10.1016/j.cej.2020.124881,
+  10.1016/j.cej.2020.124181, 10.1016/0009-2509(88)85127-3 and 10.1016/j.cherd.2007.12.008. Control: 10.1016/j.ces.2017.09.043 (Seidel 2018) returns its
+  corrigendum, 10.1016/j.ces.2020.115724. Not found in Crossref is no proof of absence.'
 updated: '2026-12-24'

@@ -106,6 +106,12 @@ class Law:
         """The same law with some constants replaced."""
         return replace(self, c={**self.c, **c})
 
+    def at(self, T):
+        """The same law with its Arrhenius constants evaluated at `T`, for many calls at one temperature."""
+        if self.form is form_seidel:
+            return self
+        return self.edited(**{n: _arr(v, T) for n, v in self.c.items() if isinstance(v, tuple)})
+
     def outside(self, T, p, feed):
         """Reasons why a condition lies outside the data behind the constants (list of strings)."""
         out = []
@@ -125,6 +131,9 @@ class Law:
 
 
 def _arr(c, T):
+    """Arrhenius constant a exp(e/RT) from the pair (a, e); an array is a constant that was evaluated before."""
+    if isinstance(c, np.ndarray):
+        return c
     a, e = c
     return a * np.exp(e / (R * T))
 
@@ -220,20 +229,23 @@ SEIDEL_2018 = replace(LAWS["seidel"].edited(dG=1134.8 - 769.3, offset=0.0, shift
                       key="seidel_2018print", label="Seidel, print of 2018")
 SEIDEL_SI = replace(LAWS["seidel"].edited(dG=1134.8 - 769.3), key="seidel_SI",
                     label="Seidel, sites of 2020, energies of 2018 (SI Table B.4)")
+_POOL = dict(T_range=(451.0, 533.15), p_range=(20, 60), catalyst="Johnson Matthey CP-488 and BASF S3-86", fitted_here=True)
 REFITTED = {
-    "bussche_refit": replace(LAWS["bussche"], key="bussche_refit", label="Bussche form, refitted (SI Table B.3)", fitted_here=True,
+    "bussche_refit": replace(LAWS["bussche"], key="bussche_refit", label="Bussche form, refitted (SI Table B.3)", source="SI Table B.3", **_POOL,
                              c=dict(k5=(0.1749, 44450.0), k1=(1.446e12, -122600.0), K_wh=3322.0, K_h=(0.7089, 8526.0), K_w=(1.587e-7, 93410.0))),
-    "seidel_refit": replace(LAWS["seidel"], key="seidel_refit", label="Seidel form, refitted (SI Table B.4)", fitted_here=True,
+    "seidel_refit": replace(LAWS["seidel"], key="seidel_refit", label="Seidel form, refitted (SI Table B.4)", source="SI Table B.4", **_POOL,
                             c=dict(k1=(-6.746, 35.50), k2=(-4.613, 22.26), k3=(-5.277, 37.02), K_h=0.6433, K_w=0.7283, K_wh=50.99,
                                    K_co=0.2075, K_co2=0.0, dG=85.34, offset=0.1, shift_site="phi/(1-phi)")),
-    "graaf_refit": replace(LAWS["graaf1988"], key="graaf_refit", label="Graaf form, refitted (SI Table B.2, b of the shift)", fitted_here=True,
+    "graaf_refit": replace(LAWS["graaf1988"], key="graaf_refit", label="Graaf form, refitted (SI Table B.2, b of the shift)", source="SI Table B.2", **_POOL,
                            c=dict(unit=_BAR, k1=(604.5, -52130.0), k2=(3.590e10, -14380.0 * R), k3=(5.970e12, -122000.0),
                                   K1=(2.916e-7, 3694.0), K2=(3.493e-8, 66310.0), K3=(1.438e-9, 106200.0))),
 }
-#: The 1996 constants with two energies changed by Mignard and Pritchard (2008), Appendix A; prefactors as in 1996
+#: The 1996 constants with the two energies of Mignard and Pritchard (2008), Appendix A, and the prefactors of 1996: a reading of
+#: this page. It does not redraw their Fig. A2, so it is not a law that they are known to have used.
 ADJUSTED = replace(LAWS["bussche"].edited(k5=(1.07, 40000.0), k1=(1.22e10, -98084.0)), key="bussche_adjusted",
-                   label="Vanden Bussche 1996, adjusted by Mignard 2008", catalyst="ICI 51-2; adjusted to data of Klier et al. (1982)",
-                   source="Mignard and Pritchard (2008), Appendix A (p. 485)", p_range=(15, 75))
+                   label="Vanden Bussche 1996, energies of Mignard and Pritchard 2008, prefactors of 1996 (a reading of this page)",
+                   catalyst="ICI 51-2; energies changed to match data of Klier et al. (1982)",
+                   source="energies: Mignard and Pritchard (2008), Appendix A (p. 485)", p_range=(15, 75))
 #: Graaf form refitted by Bisotti et al.; the data behind it were not read
 BISOTTI = replace(LAWS["graaf1988"], key="bisotti", label="Graaf form, refitted by Bisotti et al. (2022, Table 7)", catalyst="not read",
                   source="Bisotti et al. (2022), Table 7 (p. H)", T_range=None, p_range=None,
@@ -327,16 +339,39 @@ def tubes_lsoda(law, runs, *, crit=None, keq=keq_graaf, factors=(1.0, 1.0), rtol
     `factors` is a pair, or an array (n_runs, 2). The unknowns are the extents of the three reactions.
     """
     fac = np.broadcast_to(np.asarray(factors, float), (len(runs), 2)).T
+    fixed, constants = law.at(runs.T), keq(runs.T)
 
     def rhs(_, x):
         n = runs.feed + x.reshape(-1, 3) @ NU
         f = np.moveaxis(_fugacity(n, runs.T, runs.p, crit), -1, 0)
-        return (runs.wf[:, None] * law.rates(f, runs.T, keq, fac)).ravel()
+        return (runs.wf[:, None] * fixed.rates(f, runs.T, lambda _: constants, fac)).ravel()
 
     s = solve_ivp(rhs, (0, 1), np.zeros(3 * len(runs)), method="LSODA", rtol=rtol, atol=atol, lband=2, uband=2)
     if s.status != 0:
         raise RuntimeError(f"{law.key}: {s.message}")
     return runs.feed + s.y[:, -1].reshape(-1, 3) @ NU
+
+
+def at_conversion(law, runs, X, *, tol=1e-9, maxiter=60, **kw):
+    """Exit moles (n_runs, 6) of tubes that are just long enough to reach the conversions `X` of CO2; `runs.wf` is not used.
+
+    Secant steps on ln X against ln(W/F0), all runs together. Raises where a conversion is not reached.
+    """
+    goal = np.log(np.asarray(X, float))
+
+    def trial(q):
+        n = tubes_lsoda(law, replace(runs, wf=np.exp(q)), **kw)
+        return n, np.log(np.maximum(xs(n, runs.feed)[:, 0], 1e-12)) - goal
+
+    a, b = np.zeros(len(runs)), np.full(len(runs), 0.5)  # ln of 1 and 1.6 kg s/mol
+    ga, (n, gb) = trial(a)[1], trial(b)
+    for _ in range(maxiter):
+        if np.abs(gb).max() < tol:
+            return n
+        step = np.where(gb == ga, 0.0, -gb * (b - a) / np.where(gb == ga, 1.0, gb - ga))
+        a, ga, b = b, gb, b + np.clip(step, -1.5, 1.5)
+        n, gb = trial(b)
+    raise RuntimeError(f"{law.key}: a conversion was not reached")
 
 
 class TubeBank:
@@ -461,11 +496,12 @@ def predict(law, T, p, co2, h2, flow_mol_s, catalyst_kg, co=0.0, n2=0.0, factors
     factors : pair of float
         Factors on the methanol rate and on the shift rate, for example from `calibrate`.
     quiet : bool
-        Suppress the warning for a condition outside the range of the data behind the law.
+        Suppress the warning for a condition outside the range of the data behind the law, or with CO in the feed.
 
     Returns
     -------
-    dict with arrays ``X``, ``S``, ``Y`` (fractions) and ``outside`` (list of reasons).
+    dict with arrays ``X``, ``S``, ``Y`` (fractions) and ``outside`` (list of reasons). S counts only the CO formed (the CO of
+    the feed is subtracted); a ValueError is raised where the CO of the feed reacts to methanol, so that S is not a share.
     """
     law = law if isinstance(law, Law) else {**LAWS, **REFITTED}[law]
     T, p, F, m = np.atleast_1d(T), np.atleast_1d(p), np.atleast_1d(flow_mol_s), np.atleast_1d(catalyst_kg)
@@ -474,19 +510,24 @@ def predict(law, T, p, co2, h2, flow_mol_s, catalyst_kg, co=0.0, n2=0.0, factors
     if min(p.min(), F.min(), m.min()) <= 0:
         raise ValueError("pressure, flow and catalyst mass must be positive")
     feed = make_feed(co2, co, h2, n2)
+    with_co = feed[:, CO] > 0.01 * (feed[:, CO] + feed[:, CO2])
     size = max(map(len, (T, p, F, m, feed)))
     runs = Runs(*(np.broadcast_to(v, (size,)).astype(float) for v in (T, p)), np.broadcast_to(feed, (size, 6)),
                 np.broadcast_to(m / F, (size,)).astype(float))
     out = law.outside(runs.T, runs.p, runs.feed)
+    if with_co.any():
+        out.append("the feed has CO, which none of the 94 runs of this page had")
     if out and not quiet:
         warnings.warn(f"{law.label}: " + "; ".join(out), stacklevel=2)
     q = xs(tubes_lsoda(law, runs, factors=factors), runs.feed)
     if np.any(q[:, 0] <= 0):
         raise ValueError("the feed forms CO2 at this condition: X and S are defined for a feed that consumes CO2")
+    if np.any((q[:, 1] < -1e-9) | (q[:, 1] > 1 + 1e-9)):
+        raise ValueError("the share S leaves 0 to 1: it is not defined when CO of the feed reacts too")
     return dict(X=q[:, 0], S=q[:, 1], Y=q[:, 0] * q[:, 1], outside=out)
 
 
-def calibrate_groups(law, runs, meas, groups, one=False, start=(0.0, 0.0), rtol=1e-7, limit=6.0, maxiter=80):
+def calibrate_groups(law, runs, meas, groups, one=False, start=(0.0, 0.0), again=(-2.0, -2.0), rtol=1e-7, limit=6.0, maxiter=80):
     """Factors on the methanol and the shift rate for several groups of runs, each group fitted on its own.
 
     Least squares on the two yields (points), Levenberg-Marquardt in the logarithm of the factors. All trial tubes of
@@ -498,60 +539,80 @@ def calibrate_groups(law, runs, meas, groups, one=False, start=(0.0, 0.0), rtol=
         The runs of each fit.
     one : bool
         One factor for both reactions instead of two.
+    start, again : pair of float
+        Logarithms of the factors at the start, and for a second attempt where the first one runs away (None: no second
+        attempt). At large factors the tubes are at equilibrium and hold no slope, so a fit can run away from the
+        printed constants although lower factors fit.
 
     Returns
     -------
     ndarray, shape (n_groups, 2)
-        The factors; nan where a factor runs to the limit exp(+-6) or the fit keeps drifting, that is where the runs do
-        not determine it.
+        The factors; nan where a factor runs to the limit exp(+-6) or the fit keeps drifting in both attempts, that is where
+        the runs do not determine it. There can be more than one minimum; this is the one reached from the start.
     """
     idx = np.concatenate([np.asarray(g) for g in groups])
     own = np.repeat(np.arange(len(groups)), [len(g) for g in groups])
-    sub, target = runs.take(np.tile(idx, 3)), 100 * yields(meas[idx])
+    target = 100 * yields(meas[idx])
     dirs = np.array([[1.0, 1.0], [0.0, 0.0]]) if one else np.eye(2)
     h = 1e-3
 
-    def evaluate(q):
-        trial = np.concatenate([q[own], q[own] + h * dirs[0], q[own] + h * dirs[1]])
-        y = 100 * yields(xs(tubes_lsoda(law, sub, factors=np.exp(trial), rtol=rtol), sub.feed)).reshape(3, len(idx), 2)
-        res, jac = y[0] - target, np.stack([y[1] - y[0], y[2] - y[0]], -1) / h
-        cost = np.bincount(own, (res**2).sum(1), len(groups))
+    def evaluate(q, live):
+        """Cost, J'J and J'r of the groups in `live` (zero for the others, whose tubes are not solved)."""
+        k = np.flatnonzero(live[own])
+        g, sub = own[k], runs.take(np.tile(idx[k], 3))
+        trial = np.concatenate([q[g], q[g] + h * dirs[0], q[g] + h * dirs[1]])
+        y = 100 * yields(xs(tubes_lsoda(law, sub, factors=np.exp(trial), rtol=rtol), sub.feed)).reshape(3, len(k), 2)
+        res, jac = y[0] - target[k], np.stack([y[1] - y[0], y[2] - y[0]], -1) / h
+        cost = np.bincount(g, (res**2).sum(1), len(groups))
         jtj, jtr = np.zeros((len(groups), 2, 2)), np.zeros((len(groups), 2))
-        np.add.at(jtj, own, np.einsum("rya,ryb->rab", jac, jac))
-        np.add.at(jtr, own, np.einsum("rya,ry->ra", jac, res))
+        np.add.at(jtj, g, np.einsum("rya,ryb->rab", jac, jac))
+        np.add.at(jtr, g, np.einsum("rya,ry->ra", jac, res))
         return cost, jtj, jtr
 
     q, lam = np.tile(np.asarray(start, float), (len(groups), 1)), np.full(len(groups), 1e-2)
-    cost, jtj, jtr = evaluate(q)
     done = np.zeros(len(groups), bool)
+    cost, jtj, jtr = evaluate(q, ~done)
     for _ in range(maxiter):
         damp = lam[:, None, None] * (np.eye(2) * np.einsum("gaa->ga", jtj)[:, None, :] + 1e-9 * np.eye(2)) + 1e-12 * np.eye(2)
         step = np.clip(-np.linalg.solve(jtj + damp, jtr[..., None])[..., 0], -1.0, 1.0) @ dirs
         step[done] = 0.0
         new = np.clip(q + step, -limit, limit)
-        c2, j2, r2 = evaluate(new)
+        c2, j2, r2 = evaluate(new, ~done)
         ok = (c2 <= cost) & ~done
         actual = new - q
         model = -2 * (actual * jtr).sum(1) - np.einsum("ga,gab,gb->g", actual, jtj, actual)
         gain = (cost - c2) / np.maximum(model, 1e-30)
-        settled = np.where(ok, cost - c2 <= 1e-9 * cost + 1e-12, lam > 1e6)
+        settled = np.where(ok, cost - c2 <= 1e-9 * cost + 1e-12, (np.abs(actual).max(1) < 1e-5) | (lam > 1e6))  # a refused step this small is noise
         q[ok], cost[ok], jtj[ok], jtr[ok] = new[ok], c2[ok], j2[ok], r2[ok]
         lam = np.where(ok & (gain > 0.75), np.maximum(lam / 5, 1e-9), np.where(ok & (gain > 0.25), lam, lam * 4))
         done |= settled | (np.abs(q) >= limit).any(1)
         if done.all():
             break
-    return np.where(((np.abs(q) > limit - 0.1).any(1) | ~done)[:, None], np.nan, np.exp(q))
+    lost = (np.abs(q) > limit - 0.1).any(1) | ~done
+    out = np.where(lost[:, None], np.nan, np.exp(q))
+    if again is not None and lost.any():
+        out[lost] = calibrate_groups(law, runs, meas, [groups[i] for i in np.flatnonzero(lost)], one, again, None, rtol, limit, maxiter)
+    return out
 
 
-def calibrate(law, runs, meas, one=False, **kw):
+def calibrate(law, runs, meas, one=False, window=(0.05, 20.0), near=0.9, **kw):
     """Factors on the methanol and the shift rate from the measured (X, S) of `runs`, for `predict(factors=...)`.
 
     At least two runs are needed for two factors, and at least one of them well below equilibrium: a run at
-    equilibrium holds no rate. Raises when the runs do not determine the factors.
+    equilibrium holds no rate. Raises when the runs do not determine the factors. Warns when a measured conversion exceeds
+    `near` times that of `equilibrium`, and when a factor leaves `window`: keep a third run to test the factors.
     """
     if len(runs) < (1 if one else 2):
         raise ValueError("two factors need at least two runs")
-    q = calibrate_groups(law, runs, np.asarray(meas), [np.arange(len(runs))], one=one, **kw)[0]
+    meas = np.asarray(meas)
+    part = [meas[i, 0] / xs(equilibrium(runs.T[i], runs.p[i], runs.feed[i]), runs.feed[i])[0] for i in range(len(runs))]
+    if max(part) > near:
+        warnings.warn(f"{law.label}: a measured conversion is {max(part):.2f} times that of equilibrium; such a run holds "
+                      "little about the rates", stacklevel=2)
+    q = calibrate_groups(law, runs, meas, [np.arange(len(runs))], one=one, **kw)[0]
     if np.isnan(q).any():
         raise ValueError(f"{law.label}: these runs do not determine the factors")
+    if q.min() < window[0] or q.max() > window[1]:
+        warnings.warn(f"{law.label}: a factor lies outside {window[0]:g} to {window[1]:g} ({q[0]:.3g}, {q[1]:.3g}); "
+                      "test it on a third run", stacklevel=2)
     return q
