@@ -1,0 +1,34 @@
+dataset_id: noureddini-zhu-1997-table2
+title: Table 2 of Noureddini and Zhu (1997) - average rate constants at 50 C
+status: complete
+source:
+  authors:
+  - Noureddini, H.
+  - Zhu, D.
+  year: 1997
+  title: Kinetics of transesterification of soybean oil
+  container: Journal of the American Oil Chemists' Society 74(11), 1457-1463
+  doi: 10.1007/s11746-997-0254-2
+  access: Publisher PDF held outside the repository (Zotero library), lawful access. No PDF and no page image is stored
+    in this repository.
+  licence: all rights reserved (facts extracted; no figure or page image is reproduced)
+acquisition:
+  method: transcribed
+  figure: Table 2, journal page 1462
+  tool: pdftoppm (page image, 300 ppi or more), read by eye
+  procedure: All 14 entries read on the page image; the two dashes are left empty.
+  resolution: printed digits
+  operator: Claude Opus 5.6 (assisted)
+  date: '2026-12-24'
+  estimated_error: half a unit of the last printed digit
+conditions: Titled 50 C and N_Re = 6200. No unit is printed; the page scores three time units on Fig. 5.
+columns:
+- name: constant
+  unit: '-'
+  description: rate constant of Eq. 2
+- name: without_shunt
+  unit: L/(mol min)
+  description: constants without the overall reaction (unit inferred)
+- name: with_shunt
+  unit: L/(mol min); k7 and k8 L3/(mol3 min)
+  description: constants with the overall reaction (unit inferred)

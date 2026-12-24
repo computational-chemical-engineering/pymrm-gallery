@@ -1,0 +1,33 @@
+dataset_id: noureddini-zhu-1997-fig5-start
+title: Fig. 5 of Noureddini and Zhu (1997) - composition at the first sample (2 min)
+status: complete
+source:
+  authors:
+  - Noureddini, H.
+  - Zhu, D.
+  year: 1997
+  title: Kinetics of transesterification of soybean oil
+  container: Journal of the American Oil Chemists' Society 74(11), 1457-1463
+  doi: 10.1007/s11746-997-0254-2
+  access: Publisher PDF held outside the repository (Zotero library), lawful access. No PDF and no page image is stored
+    in this repository.
+  licence: all rights reserved (facts extracted; no figure or page image is reproduced)
+acquisition:
+  method: digitised
+  figure: Fig. 5, journal page 1461
+  tool: pdftoppm (page image, 300 ppi or more), read by eye
+  procedure: Centres of the five markers at the first sample time, read by eye by the planning agent and read again on a
+    600 ppi crop by the page builder (TG 0.731, DG 0.059, E 0.137, GL 0.02; the MG marker lies on the axis).
+  resolution: about 440 px per mol/L at 600 ppi
+  operator: Claude Opus 5.6 (assisted)
+  date: '2026-12-24'
+  estimated_error: +-0.005 mol/L
+conditions: Measured, 50 C, N_Re = 6200. The drawn model curves start here. Methanol is not plotted; the page takes 6 times
+  the glyceride sum minus the ester.
+columns:
+- name: species
+  unit: '-'
+  description: TG, DG, MG, GL and methyl esters E
+- name: mol_L
+  unit: mol/L
+  description: concentration at 2 min

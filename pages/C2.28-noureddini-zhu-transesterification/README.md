@@ -1,0 +1,24 @@
+# C2.28: Noureddini and Zhu (1997): soybean-oil transesterification, and the sign of two activation energies
+
+A batch model of biodiesel from soybean oil and methanol with the rate constants and activation energies printed by Noureddini and Zhu (1997): what the sign of two of the energies does to the calculated times.
+
+- **Structures:** `S1` (batch in time)
+- **Reference:** H. Noureddini and D. Zhu, J. Am. Oil Chem. Soc. 74(11), 1457-1463 (1997), doi `10.1007/s11746-997-0254-2` (journal page = PDF page + 1456).
+- **Data:** PRINTED: Tables 1 and 2 and the factors on p. 1462. DIGITISED: Figs. 3 to 7 and three markers of Fig. 2. Independent check values. Each file has a provenance sidecar.
+- **Status:** planned in `models.yaml` (set to published at publication)
+- **Runtime:** see `meta.yaml` `runtime_seconds`
+
+## Finding
+
+Biodiesel is made from vegetable oil and methanol in three reversible steps. Noureddini and Zhu (1997) give rate constants at `50 °C` (Table 2) and activation energies to carry them to other temperatures (Table 1). Table 1 prints the two energies of the last step, monoglyceride to glycerol and back, without a minus sign, so both constants would rise with temperature, while the text on p. 1462 and Figs. 6 and 7 report that they fall. **At `70 °C` the time to `70 %` ester yield calculated from the two tables is 3.8 <!-- claim: r3_t70_70_printed --> min with the energies as printed and 7.8 <!-- claim: r3_t70_70_minus --> min with a minus sign on those two.** To follow p. 1462 and Figs. 6 and 7, put the minus sign on both energies, and treat the times as estimates: Fig. 4 shows about 7.1 <!-- claim: r3_fig4_t70_70 --> min at `70 °C`, and at `50 °C`, where the sign plays no part, about 22 <!-- claim: r3_fig4_t70_50 --> min where Table 2 gives 15 <!-- claim: r2_t70_50_lag -->, slow start included.
+
+- **Conditions.** The constants belong to 6 mol methanol per mol oil and `0.20 wt%` sodium hydroxide on oil; the paper varied neither. The calculation starts from 0.82 mol/L oil and, except in the 15 min, leaves out the slow first minutes, when oil and methanol are still two liquids.
+- **How good the times are.** Against Fig. 4 the times with the minus signs are too short at `40` and `50 °C` and too long at `70 °C`. At `30 °C` the calculation gives 58 <!-- claim: r3_t70_30_minus --> min, but the measured yield is still `65 %` after `90 min`. At `50 °C` and twice the stirring speed, Fig. 2 reaches `70 %` after about 15 <!-- claim: r3_fig2_t70 --> min.
+- **A route without energies.** Fig. 7 plots the constants at five temperatures; those for `70 °C` give 6.7 <!-- claim: r3_own_t70_fig7 --> min.
+- **Size of the effect.** The factor between the two times is 2.0 <!-- claim: r3_ratio_70 -->. Eleven other combinations of constants and energies give 1.46 <!-- claim: r3_alt_ratio_min --> to 1.85 <!-- claim: r3_alt_ratio_next -->; two altered versions of Table 2 give up to 2.23 <!-- claim: r3_alt_ratio_max -->.
+- **Column of Table 1.** Take the columns headed Arrhenius. Apart from the sign they match the slopes of Figs. 6 and 7 within `2 %` in 11 <!-- claim: r1_slopes_match_n0 --> of 12 cells.
+- **Not settled.** The discussion on p. 1461 reads the two energies as positive. The measured conversions do not decide the sign: with Table 2 the printed signs fit Fig. 4 slightly better at 3 <!-- claim: r3_fig4_printed_better --> of 4 temperatures.
+
+## Files
+
+`index.py` (the notebook source, paired with `index.ipynb`), `model.py` (the march, the equilibrium root, `time_to_yield` for reuse, and the studies as functions of one configuration), `test_model.py`, `data/`.
