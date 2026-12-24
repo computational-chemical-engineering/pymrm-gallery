@@ -1,0 +1,26 @@
+# C2.27: Westerhout et al. (1997): polyethene pyrolysis, and why a batch curve does not size a stirred tank
+
+Westerhout et al. (1997) measured how fast molten plastics lose mass at 400 to 450 °C and fitted a model in which every bond of a chain breaks at random and short pieces evaporate. The page solves that model as a balance over chain lengths, in a batch and in a continuously fed stirred tank (the page's own case), and tests two short-cut ways to size the tank from the batch curve.
+
+- **Structures:** `S1`, `S11` (batch or single stirred tank; population balance in the chain length)
+- **Reference:** R. W. J. Westerhout, J. Waanders, J. A. M. Kuipers and W. P. M. van Swaaij, Ind. Eng. Chem. Res. 36(6), 1955-1964 (1997), doi `10.1021/ie960501m` (journal page = PDF page + 1954). Second source: R. E. Harmon, G. SriBala, L. J. Broadbelt and A. K. Burnham, Energy & Fuels 35, 6765-6775 (2021), doi `10.1021/acs.energyfuels.1c00342`. Simha and Wall (1952) and the literature sets of Table 1 are cited through these papers, not consulted.
+- **Data:** Tables 1, 4, 5 and 6 as printed (tier 2); points of the model curves of Figs. 6, 9, 10 and 11 and three markers of Fig. 1, DIGITISED; independent check values. Each file has a provenance sidecar.
+- **Status:** planned in `models.yaml` (set to published at publication)
+- **Runtime:** see `meta.yaml` `runtime_seconds`
+
+## Finding
+
+**On the chain-breaking model that Westerhout et al. (1997) fitted to polyethene, a stirred tank sized from the batch curve converts about half of the feed where `95 %` was asked.** In this model the bonds of long carbon chains break at random, pieces of up to `28` carbon atoms evaporate at once and nothing solid remains; with the constants for high-density polyethene at `430 °C` a well-mixed tank must then hold 21 <!-- claim: r2_melt_min --> minutes of feed as melt to convert `95 %`. Conversion divided by the batch rate per amount of melt, taken at `95 %`, gives 12.5 <!-- claim: r2_rate_min --> minutes, and a tank with that much melt converts 47 % <!-- claim: r2_conv_rate -->; the first-order law that fits the batch at high conversion leads to 53 % <!-- claim: r2_conv_first -->. The reason is that conversion does not fix the melt: at equal conversion a tank holds more long, freshly fed chains than a batch, so the chain lengths have to be balanced. No measured tank tests this, and the constants matter as much: with other published fits for this polymer the correctly sized tank also misses `95 %`, in the worst case by as much.
+
+- **Size means melt holdup over feed.** The batch takes 51.3 <!-- claim: r2_batch_min --> min. The melt that leaves the tank has stayed 6.94 <!-- claim: r2_tau_h --> h, but it is only one twentieth of the feed. The batch-rate rule is 40.2 % <!-- claim: r2_short_rate --> short, the first-order law (fitted from `70` to `90 %`, 13.6 <!-- claim: r2_first_min --> min) 34.8 % <!-- claim: r2_short_first -->.
+- **Little room at the end.** No melt leaves any more at 21.65 <!-- claim: r2_limit_min --> min. With `10 %` less melt than the right amount the tank converts 82.4 % <!-- claim: r2_holdup_low -->.
+- **Why.** At `95 %` the number-average chain in the batch melt has 34.5 <!-- claim: r2_length_batch --> carbon atoms, in the tank melt 57.7 <!-- claim: r2_length_tank -->; the rate per amount of melt is inversely proportional to it.
+- **The constants.** Seven other fits for HDPE printed by Harmon et al., matched over the same window, ask for 21.2 <!-- claim: r6_size7_lo --> to 35.5 <!-- claim: r6_size7_hi --> min; the tank of the finding converts 45.5 % <!-- claim: r6_conv7_lo --> to 93.0 % <!-- claim: r6_conv7_hi --> with them, and 62.2 % <!-- claim: r6_conv_T4 --> with the paper's own first-order constant (Table 4).
+- **Tables 4 and 5.** The first-order constants are 0.64 <!-- claim: r5_ratio_min --> to 0.84 <!-- claim: r5_ratio_max --> of what the bond constants imply at `703 K`; the cause is not established.
+- **First-order sets of Table 1.** At `430 °C` the twelve first-order sets of Table 1, all drawn in Fig. 1, differ by a factor of 940 <!-- claim: r3_spread_two_digits -->, or 210 <!-- claim: r3_unflagged_two_digits --> without the two sources flagged in the table. The text takes its value from Fig. 1 and, with one of these two sources left out, gives a factor of `10`. The reason for the difference is not established.
+- **Misprints.** Harmon et al., Eq. 1 (p. 6766) lacks "1 + x" in the bracket: at time zero it gives 27.96 <!-- claim: r1_harmon_eq1_x0 --> where it must give `1` (chains of `20 000` atoms). Westerhout et al.: Table 1 (p. 1957) prints LDPE1 as "LPDE1"; the rate axis of Fig. 10 (p. 1962) is labelled "(-)", those of Figs. 9 and 11 "(1/s)".
+- **Limits.** Mixed melt, one bond type, instant evaporation, an evaporating length printed for `430 °C` only. The model was fitted from `10` to `90 %` conversion, so `95 %` extrapolates it. The paper sizes no reactor; both design rules are the page's own.
+
+## Files
+
+`index.py` (the notebook source, paired with `index.ipynb`), `model.py` (closed forms, the chain-length balance with `pymrm.NumJac` and `pymrm.newton`, and the studies as functions of one configuration for the break table), `test_model.py`, `data/` (the printed tables, the digitised points and the check values, each with a provenance sidecar).

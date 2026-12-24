@@ -1,0 +1,30 @@
+dataset_id: check-values
+title: "Independent check values for the page's functions (chain breaking in a batch and in a stirred tank, shortages, conversions at fixed melt holdup, Tables 1, 4 and 5 at 703 K, times to 95 %)"
+status: complete
+source:
+  authors: ["Westerhout, R. W. J.", "Waanders, J.", "Kuipers, J. A. M.", "van Swaaij, W. P. M."]
+  year: 1997
+  title: "Kinetics of the Low-Temperature Pyrolysis of Polyethene, Polypropene, and Polystyrene Modeling, Experimental Determination, and Comparison with Literature Models and Data"
+  container: "Industrial & Engineering Chemistry Research 36(6), 1955-1964"
+  doi: 10.1021/ie960501m
+  access: >
+    The model is Eq. 3 (p. 1959) with the constants of Tables 1, 4, 5 and 6 (pp. 1957, 1960, 1962), and Eqs. 1 to 3
+    and 6 with Tables 1 and 2 of Harmon et al. (2021), Energy & Fuels 35, 6765-6775, doi 10.1021/acs.energyfuels.1c00342.
+    The stirred tank and the two design rules are the page's own, not the paper's. The values are computed from
+    these equations by a second script, not read from the papers.
+  licence: "computed values (no text, figure or page image reproduced)"
+acquisition:
+  method: computed by a second script, not by the page
+  resolution: "12 significant digits; each row's rtol is the agreement the page must reach"
+  operator: "Claude (assisted): the coordinator's script c227_check_values.py with the plan agent's c227_check_values_v1.py (numpy and scipy: closed forms asserted against the explicit sum over chain lengths, a DOP853 solve of the chain balance, back-substitution of the steady tank and quadrature over exit ages; brentq, minimize_scalar and quad; no pymrm, no page code), 2026-12-24"
+  date: 2026-12-24
+  estimated_error: "none beyond floating point; rows at rtol 1e-6 and 1e-5 are limits for L = 1e7 or places of extremes"
+conditions: >
+  HDPE at 703 K (430 C) with L = 29 and long chains unless the row name says otherwise; tanks at 95 % conversion.
+  The rows conv_fixed_tau_* are conversions at a fixed melt residence time, which the page uses only as a defect of
+  the break table.
+notes: "144 rows; the script's output, unchanged."
+columns:
+  - {name: name, unit: "-", description: "quantity; units as in the row name and the equations"}
+  - {name: value, unit: "-", description: "value computed by the second script"}
+  - {name: rtol, unit: "-", description: "relative tolerance the page must meet"}

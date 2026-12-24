@@ -1,0 +1,28 @@
+polymer,set,T_range_C,conversion_range,k0,Eact_kJ_mol,footnotes
+PE,Klose (1972) TGA,385-520,10-70,1.1e18,275,bd
+PE,Klose (1972) TGA 1-10 C/min,385-520,10-70,1.2e9,159,bd
+PE,Madorsky (1952) below 20 %,385-405,<20,4e13,200,e
+PE,Madorsky (1952) above 20 %,385-405,>20,8e19,284,e
+PE,Sawaguchi et al. (1990),,,9.9e12,225,bd
+PE,Urzendowski and Guenther (1971) HDPE vacuum,400-485,15-95,1.3e21,304,a
+PE,Urzendowski and Guenther (1971) HDPE nitrogen,410-485,15-95,7.1e21,320,d
+PE,Urzendowski and Guenther (1971) LDPE vacuum,375-480,5-95,3.1e20,290,a
+PE,Urzendowski and Guenther (1971) LDPE nitrogen,380-485,5-95,5.8e21,303,d
+PE,this study HDPE,400-450,70-90,1.9e13,220,
+PE,this study LDPE1,400-450,70-90,1.0e15,241,
+PE,this study LDPE2,400-450,70-90,9.8e11,201,
+PP,Kiang et al. (1980) iPP,388-438,,3.3e13,213,
+PP,Kiang et al. (1980) aPP,388-438,,1.4e15,234,
+PP,Murata and Makino (1975),370-410,,4e18,251,c
+PP,Sawaguchi et al. (1981) aPP,,,1.2e10,173.9,b
+PP,Sawaguchi et al. (1981) iPP,,,2.0e10,171.8,b
+PP,Straus and Wall (1961),,,10^14.4,247,e
+PP,this study PP1,400-440,70-90,3.2e15,244,
+PP,this study PP2,400-440,70-90,2.2e11,188,
+PS,Fuoss et al. (1964),394,,5.0e24,323,d
+PS,Kuroki et al. (1982),310-390,,1.8e11,152,b
+PS,Madorsky (1953),335-355,,9.0e15,244,a
+PS,Mehmet and Roche (1976),200-700,,10^14.5-10^15,219-229,ai
+PS,Risby et al. (1982) Mw 100.000 g/mol,200-600,,3.6e13,176,
+PS,Risby et al. (1982) Mw 390.000 g/mol,200-600,,6.1e12,165,
+PS,this study,365-400,70-90,3.3e13,204,

@@ -1,0 +1,983 @@
+{
+  "page": "C2.27",
+  "format": 2,
+  "env": {
+    "pymrm": "3.4.1",
+    "numpy": "2.5.4",
+    "scipy": "1.18.1",
+    "openblas_coretype": "Haswell",
+    "threads": "1"
+  },
+  "metrics": {
+    "r1_route_gap": {
+      "kind": "bound",
+      "value": 6.987734384011901e-06,
+      "max": 2e-05,
+      "basis": "chosen",
+      "note": "pymrm march, 400 steps, against Eq. (B); window set before the run"
+    },
+    "r1_order_min": {
+      "kind": "bound",
+      "value": 1.9448417874647905,
+      "min": 1.9,
+      "max": 2.1,
+      "basis": "theory",
+      "note": "second-order SDIRK, against Eq. (B)"
+    },
+    "r1_order_max": {
+      "kind": "bound",
+      "value": 2.005701843513799,
+      "min": 1.9,
+      "max": 2.1,
+      "basis": "theory",
+      "note": "second-order SDIRK, against Eq. (B)"
+    },
+    "r1_self_min": {
+      "kind": "value",
+      "value": 2.0032522892710047,
+      "rtol": 0.001
+    },
+    "r1_self_max": {
+      "kind": "value",
+      "value": 2.0066707653025535,
+      "rtol": 0.001
+    },
+    "r1_limit_gap": {
+      "kind": "bound",
+      "value": 4.673324949244773e-09,
+      "max": 1e-07,
+      "basis": "tolerance",
+      "note": "Richardson value against Eq. (B)"
+    },
+    "r1_tank_gap": {
+      "kind": "bound",
+      "value": 1.7763568394002505e-15,
+      "max": 1e-10,
+      "basis": "tolerance",
+      "note": "steady pymrm tank against Eq. (C), two feeds"
+    },
+    "r1_fig11_L29": {
+      "kind": "bound",
+      "value": 0.006889039779006234,
+      "max": 0.01,
+      "basis": "chosen",
+      "note": "DIGITISED Fig. 11, k2 = 0, 8 points"
+    },
+    "r1_fig11_L28": {
+      "kind": "bound",
+      "value": 0.02845652081680128,
+      "min": 0.01,
+      "basis": "chosen",
+      "note": "smallest gap with L = 28, same points"
+    },
+    "r1_fig10_max": {
+      "kind": "value",
+      "value": 0.09778581560192245,
+      "rtol": 1e-05
+    },
+    "r1_fig9_min": {
+      "kind": "value",
+      "value": 0.008901358402138015,
+      "rtol": 1e-05
+    },
+    "r1_fig9_max": {
+      "kind": "value",
+      "value": 0.061737574420531294,
+      "rtol": 1e-05
+    },
+    "r1_harmon_eq1_x0": {
+      "kind": "value",
+      "value": 27.9594,
+      "rtol": 1e-06
+    },
+    "r2_batch_min": {
+      "kind": "value",
+      "value": 51.34914427244245,
+      "rtol": 1e-06
+    },
+    "r2_melt_min": {
+      "kind": "value",
+      "value": 20.831416089047917,
+      "rtol": 1e-06
+    },
+    "r2_rate_min": {
+      "kind": "value",
+      "value": 12.453806058856772,
+      "rtol": 1e-06
+    },
+    "r2_first_min": {
+      "kind": "value",
+      "value": 13.577950994153502,
+      "rtol": 1e-06
+    },
+    "r2_limit_min": {
+      "kind": "value",
+      "value": 21.6467188142024,
+      "rtol": 1e-06
+    },
+    "r2_tau_h": {
+      "kind": "value",
+      "value": 6.943805363015965,
+      "rtol": 1e-06
+    },
+    "r2_tau_rate_h": {
+      "kind": "value",
+      "value": 4.1512686862855865,
+      "rtol": 1e-06
+    },
+    "r2_tau_first_h": {
+      "kind": "value",
+      "value": 4.525983664717829,
+      "rtol": 1e-06
+    },
+    "r2_conv_rate": {
+      "kind": "value",
+      "value": 0.46718683641415715,
+      "rtol": 1e-06
+    },
+    "r2_conv_first": {
+      "kind": "value",
+      "value": 0.5279532071622314,
+      "rtol": 1e-06
+    },
+    "r2_short_rate": {
+      "kind": "value",
+      "value": 0.40216229153022676,
+      "rtol": 1e-06
+    },
+    "r2_short_first": {
+      "kind": "value",
+      "value": 0.34819836845887364,
+      "rtol": 1e-06
+    },
+    "r2_short_rate_lo": {
+      "kind": "bound",
+      "value": 0.3323929037385217,
+      "min": 0.25,
+      "max": 0.45,
+      "basis": "chosen",
+      "note": "batch rate, L = 2 to 400"
+    },
+    "r2_short_rate_hi": {
+      "kind": "bound",
+      "value": 0.4023624814425638,
+      "min": 0.25,
+      "max": 0.45,
+      "basis": "chosen",
+      "note": "batch rate, L = 2 to 400"
+    },
+    "r2_short_first_lo": {
+      "kind": "bound",
+      "value": 0.3054367675169909,
+      "min": 0.25,
+      "max": 0.45,
+      "basis": "chosen",
+      "note": "first-order law, L = 2 to 400"
+    },
+    "r2_short_first_hi": {
+      "kind": "bound",
+      "value": 0.34831163117942265,
+      "min": 0.25,
+      "max": 0.45,
+      "basis": "chosen",
+      "note": "first-order law, L = 2 to 400"
+    },
+    "r2_conv_rate_hi": {
+      "kind": "bound",
+      "value": 0.5560536274769847,
+      "max": 0.65,
+      "basis": "chosen",
+      "note": "conversion at the batch-rate holdup, largest over L = 2 to 400"
+    },
+    "r2_conv_first_hi": {
+      "kind": "bound",
+      "value": 0.5867351379895464,
+      "max": 0.65,
+      "basis": "chosen",
+      "note": "conversion at the first-order holdup, largest over L = 2 to 400"
+    },
+    "r2_conv_lo": {
+      "kind": "value",
+      "value": 0.4669347002914812,
+      "rtol": 1e-06
+    },
+    "r2_limit_ratio": {
+      "kind": "bound",
+      "value": 1.0405999320736825,
+      "max": 1.1,
+      "basis": "chosen",
+      "note": "holdup of full conversion over that of 95 %, L = 2 to 400"
+    },
+    "r2_holdup_low": {
+      "kind": "value",
+      "value": 0.8243126405141641,
+      "rtol": 1e-06
+    },
+    "r2_length_batch": {
+      "kind": "value",
+      "value": 34.519243768304975,
+      "rtol": 1e-06
+    },
+    "r2_length_tank": {
+      "kind": "value",
+      "value": 57.74015803830861,
+      "rtol": 1e-06
+    },
+    "r2_conv_rate_80": {
+      "kind": "value",
+      "value": 0.4196167390223863,
+      "rtol": 1e-06
+    },
+    "r2_conv_first_80": {
+      "kind": "value",
+      "value": 0.4134679711697742,
+      "rtol": 1e-06
+    },
+    "r2_conv_rate_99": {
+      "kind": "value",
+      "value": 0.4608964424316023,
+      "rtol": 1e-06
+    },
+    "r2_conv_first_99": {
+      "kind": "value",
+      "value": 0.5594274357784972,
+      "rtol": 1e-06
+    },
+    "r2_sqrt_gap": {
+      "kind": "value",
+      "value": 0.017678335300546966,
+      "rtol": 1e-05
+    },
+    "r2_direct_gap": {
+      "kind": "bound",
+      "value": 6.661338147750939e-15,
+      "max": 1e-10,
+      "basis": "tolerance",
+      "note": "quadratic against root search"
+    },
+    "r2_limit_gap": {
+      "kind": "bound",
+      "value": 4.218847493575595e-15,
+      "max": 1e-10,
+      "basis": "tolerance",
+      "note": "pymrm balance without overflow against the limit"
+    },
+    "r2_march_gap": {
+      "kind": "bound",
+      "value": 2.5983659668327164e-12,
+      "max": 1e-09,
+      "basis": "tolerance",
+      "note": "fixed-holdup march against Eq. (C), 2000 atoms, 6 runs"
+    },
+    "r2_march_change": {
+      "kind": "bound",
+      "value": 8.244500346548458e-11,
+      "max": 1e-10,
+      "basis": "tolerance",
+      "note": "steady-state criterion"
+    },
+    "r2_march_melt": {
+      "kind": "bound",
+      "value": 9.43689570931383e-15,
+      "max": 1e-10,
+      "basis": "identity",
+      "note": "melt held over melt asked, minus 1"
+    },
+    "r2_start_rate": {
+      "kind": "value",
+      "value": 0.9500492657879107,
+      "rtol": 1e-05
+    },
+    "r2_finite_gap": {
+      "kind": "value",
+      "value": 0.009324948038766712,
+      "rtol": 1e-05
+    },
+    "r2_long_tank": {
+      "kind": "value",
+      "value": 0.2846572764385706,
+      "rtol": 1e-05
+    },
+    "r2_long_batch": {
+      "kind": "bound",
+      "value": 1.88500909492973e-05,
+      "max": 0.0001,
+      "basis": "chosen",
+      "note": "share of batch melt above 100 atoms at 95 %"
+    },
+    "r2_pairs_below": {
+      "kind": "exact",
+      "value": 9,
+      "margin": 0.017586484614221187,
+      "min_margin": 0.001,
+      "note": "of 9 printed pairs, Table 4 over Table 5"
+    },
+    "r2_pairs_min": {
+      "kind": "value",
+      "value": 0.6888138103200206,
+      "rtol": 1e-06
+    },
+    "r2_pairs_max": {
+      "kind": "bound",
+      "value": 0.9824135153857788,
+      "max": 1.0,
+      "basis": "chosen",
+      "note": "largest of the 9 printed pairs; rounding can lift it above 1"
+    },
+    "r2_pairs_corner": {
+      "kind": "exact",
+      "value": 4,
+      "margin": 0.0006521852492520352,
+      "min_margin": 0.0001,
+      "note": "of 9, below 1 at the least favourable rounding"
+    },
+    "r5_ratio_min": {
+      "kind": "bound",
+      "value": 0.6419986652133409,
+      "min": 0.6,
+      "max": 0.9,
+      "basis": "chosen",
+      "note": "printed over predicted k1/k, 703 K"
+    },
+    "r5_ratio_max": {
+      "kind": "bound",
+      "value": 0.8417149307869553,
+      "min": 0.6,
+      "max": 0.9,
+      "basis": "chosen",
+      "note": "printed over predicted k1/k, 703 K"
+    },
+    "r5_fig6": {
+      "kind": "value",
+      "value": 0.789206686595314,
+      "rtol": 1e-06
+    },
+    "r6_harmon_T1opt": {
+      "kind": "bound",
+      "value": 1.0991457447863786,
+      "min": 0.8,
+      "max": 1.25,
+      "basis": "chosen",
+      "note": "constant 70 to 90 % over Table 4, HDPE"
+    },
+    "r6_harmon_T1con": {
+      "kind": "bound",
+      "value": 0.984290883487877,
+      "min": 0.8,
+      "max": 1.25,
+      "basis": "chosen",
+      "note": "constant 70 to 90 % over Table 4, HDPE"
+    },
+    "r6_harmon_T2mopt": {
+      "kind": "bound",
+      "value": 0.9064073765921388,
+      "min": 0.8,
+      "max": 1.25,
+      "basis": "chosen",
+      "note": "constant 70 to 90 % over Table 4, HDPE"
+    },
+    "r6_first_HDPE": {
+      "kind": "value",
+      "value": 58.44307549399335,
+      "rtol": 1e-06
+    },
+    "r6_t95_lo": {
+      "kind": "value",
+      "value": 68.89736401777384,
+      "rtol": 1e-06
+    },
+    "r6_t95_hi": {
+      "kind": "value",
+      "value": 77.85583249576374,
+      "rtol": 1e-06
+    },
+    "r6_size_lo": {
+      "kind": "value",
+      "value": 25.869196699081076,
+      "rtol": 1e-06
+    },
+    "r6_size_hi": {
+      "kind": "value",
+      "value": 31.370019934901087,
+      "rtol": 1e-06
+    },
+    "r6_size_t_lo": {
+      "kind": "value",
+      "value": 27.950410423160438,
+      "rtol": 1e-06
+    },
+    "r6_size_t_hi": {
+      "kind": "value",
+      "value": 31.584698531166538,
+      "rtol": 1e-06
+    },
+    "r6_conv_lo": {
+      "kind": "value",
+      "value": 0.5419602601758967,
+      "rtol": 1e-06
+    },
+    "r6_conv_hi": {
+      "kind": "value",
+      "value": 0.7082953013872744,
+      "rtol": 1e-06
+    },
+    "r6_size7_lo": {
+      "kind": "value",
+      "value": 21.16772042562423,
+      "rtol": 1e-06
+    },
+    "r6_size7_hi": {
+      "kind": "value",
+      "value": 35.479022627987824,
+      "rtol": 1e-06
+    },
+    "r6_conv7_lo": {
+      "kind": "value",
+      "value": 0.4553364618865616,
+      "rtol": 1e-06
+    },
+    "r6_conv7_hi": {
+      "kind": "value",
+      "value": 0.9298280199797111,
+      "rtol": 1e-06
+    },
+    "r6_size_T4": {
+      "kind": "value",
+      "value": 28.434017472836793,
+      "rtol": 1e-06
+    },
+    "r6_conv_T4": {
+      "kind": "value",
+      "value": 0.6216543169824524,
+      "rtol": 1e-06
+    },
+    "r6_LDPE_lo": {
+      "kind": "value",
+      "value": 40.35478109722733,
+      "rtol": 1e-06
+    },
+    "r6_LDPE_hi": {
+      "kind": "value",
+      "value": 43.89980305759276,
+      "rtol": 1e-06
+    },
+    "r6_PP_lo": {
+      "kind": "value",
+      "value": 20.24998805511671,
+      "rtol": 1e-06
+    },
+    "r6_PP_hi": {
+      "kind": "value",
+      "value": 21.14944151511565,
+      "rtol": 1e-06
+    },
+    "r6_cross_LDPE": {
+      "kind": "value",
+      "value": 694.4559861812199,
+      "rtol": 1e-06
+    },
+    "r6_cross_PP": {
+      "kind": "value",
+      "value": 702.7233058673471,
+      "rtol": 1e-06
+    },
+    "r6_ratio500_LDPE": {
+      "kind": "value",
+      "value": 2.021713026081457,
+      "rtol": 1e-06
+    },
+    "r6_ratio500_PP": {
+      "kind": "value",
+      "value": 2.3902928725414965,
+      "rtol": 1e-06
+    },
+    "r3_spread_673": {
+      "kind": "value",
+      "value": 517.170449315217,
+      "rtol": 1e-06
+    },
+    "r3_spread_703": {
+      "kind": "value",
+      "value": 937.5413255406405,
+      "rtol": 1e-06
+    },
+    "r3_spread_723": {
+      "kind": "value",
+      "value": 1356.1786510735255,
+      "rtol": 1e-06
+    },
+    "r3_spread_unflagged": {
+      "kind": "value",
+      "value": 207.65683003370754,
+      "rtol": 1e-06
+    },
+    "r3_spread_two_digits": {
+      "kind": "exact",
+      "value": 940,
+      "margin": 2.541325540640514,
+      "min_margin": 1.0,
+      "note": "r3_spread_703 to two digits; margin to the next rounding"
+    },
+    "r3_unflagged_two_digits": {
+      "kind": "exact",
+      "value": 210,
+      "margin": 2.6568300337075357,
+      "min_margin": 1.0,
+      "note": "r3_spread_unflagged to two digits; margin to the next rounding"
+    },
+    "r3_fig1_gap": {
+      "kind": "bound",
+      "value": 0.029774783169012276,
+      "max": 0.1,
+      "basis": "chosen",
+      "note": "DIGITISED Fig. 1, 3 markers, ln k; reading error 0.1"
+    },
+    "reuse_gap": {
+      "kind": "bound",
+      "value": 3.3306690738754696e-16,
+      "max": 1e-10,
+      "basis": "tolerance",
+      "note": "tank_size run on 5 other cases against the pymrm balance"
+    }
+  },
+  "quoted": {
+    "r2_melt_min": [
+      "21"
+    ],
+    "r2_short_rate": [
+      "40 %"
+    ],
+    "r2_short_first": [
+      "35 %"
+    ],
+    "r3_spread_two_digits": [
+      "940"
+    ],
+    "r3_unflagged_two_digits": [
+      "210"
+    ]
+  },
+  "breaks": {
+    "r1_route_gap": [
+      "1.99 instead of 2 pieces per break (chain-length balance only)",
+      "backward Euler instead of SDIRK"
+    ],
+    "r1_tank_gap": [
+      "1.99 instead of 2 pieces per break (chain-length balance only)",
+      "weight average of the feed instead of number average"
+    ],
+    "r2_limit_gap": [
+      "1.99 instead of 2 pieces per break (chain-length balance only)"
+    ],
+    "r2_march_gap": [
+      "1.99 instead of 2 pieces per break (chain-length balance only)",
+      "march stopped at a change of 0.1"
+    ],
+    "r2_march_change": [
+      "march stopped at a change of 0.1"
+    ],
+    "r2_march_melt": [
+      "1.99 instead of 2 pieces per break (chain-length balance only)"
+    ],
+    "r2_start_rate": [
+      "feed of 1000 atoms in the march",
+      "batch melt taken at 80 % conversion"
+    ],
+    "r2_finite_gap": [
+      "feed of 1000 atoms in the march",
+      "batch melt taken at 80 % conversion"
+    ],
+    "r2_long_tank": [
+      "1.99 instead of 2 pieces per break (chain-length balance only)",
+      "march stopped at a change of 0.1",
+      "feed of 1000 atoms in the march",
+      "batch melt taken at 80 % conversion"
+    ],
+    "r2_long_batch": [
+      "batch melt taken at 80 % conversion"
+    ],
+    "reuse_gap": [
+      "1.99 instead of 2 pieces per break (chain-length balance only)"
+    ],
+    "r1_order_min": [
+      "backward Euler instead of SDIRK"
+    ],
+    "r1_order_max": [
+      "backward Euler instead of SDIRK"
+    ],
+    "r1_self_min": [
+      "backward Euler instead of SDIRK"
+    ],
+    "r1_self_max": [
+      "backward Euler instead of SDIRK"
+    ],
+    "r1_limit_gap": [
+      "backward Euler instead of SDIRK"
+    ],
+    "r1_fig11_L29": [
+      "pieces of 28 atoms do not evaporate (L = 28 for 29)"
+    ],
+    "r1_fig11_L28": [
+      "the rejected reading of Fig. 11 replaced by L = 29"
+    ],
+    "r1_fig10_max": [
+      "side groups of PP and PS not counted"
+    ],
+    "r1_fig9_min": [
+      "pieces of 28 atoms do not evaporate (L = 28 for 29)"
+    ],
+    "r1_fig9_max": [
+      "pieces of 28 atoms do not evaporate (L = 28 for 29)"
+    ],
+    "r1_harmon_eq1_x0": [
+      "Harmon Eq. 1 with 1 + x"
+    ],
+    "r2_pairs_below": [
+      "printed pairs compared in a batch"
+    ],
+    "r2_pairs_min": [
+      "L = 28 in the design",
+      "printed pairs compared in a batch"
+    ],
+    "r2_pairs_max": [
+      "printed pairs compared in a batch"
+    ],
+    "r2_pairs_corner": [
+      "L = 28 in the design",
+      "printed pairs compared in a batch"
+    ],
+    "r5_ratio_min": [
+      "side groups of PP and PS not counted"
+    ],
+    "r5_ratio_max": [
+      "Tables 4 and 5 compared at 673 K"
+    ],
+    "r5_fig6": [
+      "L = 28 in the design"
+    ],
+    "r6_harmon_T1opt": [
+      "exponents m and n of Harmon Eq. 6 swapped"
+    ],
+    "r6_harmon_T1con": [
+      "exponents m and n of Harmon Eq. 6 swapped"
+    ],
+    "r6_harmon_T2mopt": [
+      "Tables 4 and 5 compared at 673 K",
+      "exponents m and n of Harmon Eq. 6 swapped"
+    ],
+    "r6_first_HDPE": [
+      "703.15 K instead of 703 K",
+      "Tables 4 and 5 compared at 673 K"
+    ],
+    "r6_t95_lo": [
+      "703.15 K instead of 703 K",
+      "Tables 4 and 5 compared at 673 K",
+      "exponents m and n of Harmon Eq. 6 swapped"
+    ],
+    "r6_t95_hi": [
+      "703.15 K instead of 703 K",
+      "Tables 4 and 5 compared at 673 K",
+      "exponents m and n of Harmon Eq. 6 swapped"
+    ],
+    "r6_size_lo": [
+      "703.15 K instead of 703 K",
+      "L = 28 in the design",
+      "Tables 4 and 5 compared at 673 K",
+      "exponents m and n of Harmon Eq. 6 swapped"
+    ],
+    "r6_size_hi": [
+      "703.15 K instead of 703 K",
+      "L = 28 in the design",
+      "Tables 4 and 5 compared at 673 K",
+      "exponents m and n of Harmon Eq. 6 swapped"
+    ],
+    "r6_size_t_lo": [
+      "703.15 K instead of 703 K",
+      "L = 28 in the design",
+      "Tables 4 and 5 compared at 673 K",
+      "exponents m and n of Harmon Eq. 6 swapped"
+    ],
+    "r6_size_t_hi": [
+      "703.15 K instead of 703 K",
+      "L = 28 in the design",
+      "Tables 4 and 5 compared at 673 K",
+      "exponents m and n of Harmon Eq. 6 swapped"
+    ],
+    "r6_conv_lo": [
+      "703.15 K instead of 703 K",
+      "L = 28 in the design",
+      "Tables 4 and 5 compared at 673 K",
+      "exponents m and n of Harmon Eq. 6 swapped"
+    ],
+    "r6_conv_hi": [
+      "703.15 K instead of 703 K",
+      "L = 28 in the design",
+      "Tables 4 and 5 compared at 673 K",
+      "exponents m and n of Harmon Eq. 6 swapped"
+    ],
+    "r6_size7_lo": [
+      "703.15 K instead of 703 K",
+      "L = 28 in the design",
+      "Tables 4 and 5 compared at 673 K",
+      "exponents m and n of Harmon Eq. 6 swapped"
+    ],
+    "r6_size7_hi": [
+      "703.15 K instead of 703 K",
+      "L = 28 in the design",
+      "Tables 4 and 5 compared at 673 K",
+      "exponents m and n of Harmon Eq. 6 swapped"
+    ],
+    "r6_conv7_lo": [
+      "703.15 K instead of 703 K",
+      "L = 28 in the design",
+      "Tables 4 and 5 compared at 673 K",
+      "exponents m and n of Harmon Eq. 6 swapped"
+    ],
+    "r6_conv7_hi": [
+      "703.15 K instead of 703 K",
+      "L = 28 in the design",
+      "Tables 4 and 5 compared at 673 K",
+      "exponents m and n of Harmon Eq. 6 swapped"
+    ],
+    "r6_size_T4": [
+      "703.15 K instead of 703 K",
+      "L = 28 in the design",
+      "Tables 4 and 5 compared at 673 K"
+    ],
+    "r6_conv_T4": [
+      "703.15 K instead of 703 K",
+      "L = 28 in the design",
+      "Tables 4 and 5 compared at 673 K"
+    ],
+    "r6_LDPE_lo": [
+      "703.15 K instead of 703 K",
+      "Tables 4 and 5 compared at 673 K"
+    ],
+    "r6_LDPE_hi": [
+      "703.15 K instead of 703 K",
+      "Tables 4 and 5 compared at 673 K"
+    ],
+    "r6_PP_lo": [
+      "side groups of PP and PS not counted",
+      "703.15 K instead of 703 K",
+      "Tables 4 and 5 compared at 673 K"
+    ],
+    "r6_PP_hi": [
+      "703.15 K instead of 703 K",
+      "Tables 4 and 5 compared at 673 K"
+    ],
+    "r6_cross_LDPE": [
+      "crossings and 500 \u00b0C ratios from Table 5"
+    ],
+    "r6_cross_PP": [
+      "crossings and 500 \u00b0C ratios from Table 5"
+    ],
+    "r6_ratio500_LDPE": [
+      "crossings and 500 \u00b0C ratios from Table 5"
+    ],
+    "r6_ratio500_PP": [
+      "crossings and 500 \u00b0C ratios from Table 5"
+    ],
+    "r2_batch_min": [
+      "703.15 K instead of 703 K",
+      "L = 28 in the design",
+      "feed chains of L atoms (first-order kinetics)",
+      "feed chains of 2 L atoms",
+      "80 % conversion asked instead of 95 %"
+    ],
+    "r2_melt_min": [
+      "703.15 K instead of 703 K",
+      "L = 28 in the design",
+      "feed chains of L atoms (first-order kinetics)",
+      "feed chains of 2 L atoms",
+      "80 % conversion asked instead of 95 %"
+    ],
+    "r2_rate_min": [
+      "703.15 K instead of 703 K",
+      "L = 28 in the design",
+      "feed chains of L atoms (first-order kinetics)",
+      "feed chains of 2 L atoms",
+      "80 % conversion asked instead of 95 %"
+    ],
+    "r2_first_min": [
+      "703.15 K instead of 703 K",
+      "L = 28 in the design",
+      "first-order law fitted from 0 to 95 %",
+      "feed chains of L atoms (first-order kinetics)",
+      "feed chains of 2 L atoms",
+      "80 % conversion asked instead of 95 %"
+    ],
+    "r2_limit_min": [
+      "703.15 K instead of 703 K",
+      "L = 28 in the design",
+      "feed chains of L atoms (first-order kinetics)",
+      "feed chains of 2 L atoms"
+    ],
+    "r2_tau_h": [
+      "703.15 K instead of 703 K",
+      "L = 28 in the design",
+      "feed chains of L atoms (first-order kinetics)",
+      "feed chains of 2 L atoms",
+      "80 % conversion asked instead of 95 %"
+    ],
+    "r2_tau_rate_h": [
+      "703.15 K instead of 703 K",
+      "L = 28 in the design",
+      "feed chains of L atoms (first-order kinetics)",
+      "feed chains of 2 L atoms",
+      "80 % conversion asked instead of 95 %"
+    ],
+    "r2_tau_first_h": [
+      "703.15 K instead of 703 K",
+      "L = 28 in the design",
+      "first-order law fitted from 0 to 95 %",
+      "feed chains of L atoms (first-order kinetics)",
+      "feed chains of 2 L atoms",
+      "80 % conversion asked instead of 95 %"
+    ],
+    "r2_conv_rate": [
+      "L = 28 in the design",
+      "feed chains of L atoms (first-order kinetics)",
+      "feed chains of 2 L atoms",
+      "undersized tank keeps the melt residence time, not the melt",
+      "80 % conversion asked instead of 95 %"
+    ],
+    "r2_conv_first": [
+      "L = 28 in the design",
+      "first-order law fitted from 0 to 95 %",
+      "feed chains of L atoms (first-order kinetics)",
+      "feed chains of 2 L atoms",
+      "undersized tank keeps the melt residence time, not the melt",
+      "80 % conversion asked instead of 95 %"
+    ],
+    "r2_short_rate": [
+      "L = 28 in the design",
+      "feed chains of L atoms (first-order kinetics)",
+      "feed chains of 2 L atoms",
+      "80 % conversion asked instead of 95 %"
+    ],
+    "r2_short_first": [
+      "L = 28 in the design",
+      "first-order law fitted from 0 to 95 %",
+      "feed chains of L atoms (first-order kinetics)",
+      "feed chains of 2 L atoms",
+      "80 % conversion asked instead of 95 %"
+    ],
+    "r2_short_rate_lo": [
+      "feed chains of L atoms (first-order kinetics)",
+      "feed chains of 2 L atoms"
+    ],
+    "r2_short_rate_hi": [
+      "feed chains of L atoms (first-order kinetics)",
+      "feed chains of 2 L atoms"
+    ],
+    "r2_short_first_lo": [
+      "first-order law fitted from 0 to 95 %",
+      "feed chains of L atoms (first-order kinetics)",
+      "feed chains of 2 L atoms"
+    ],
+    "r2_short_first_hi": [
+      "first-order law fitted from 0 to 95 %",
+      "feed chains of L atoms (first-order kinetics)",
+      "feed chains of 2 L atoms"
+    ],
+    "r2_conv_rate_hi": [
+      "feed chains of L atoms (first-order kinetics)",
+      "feed chains of 2 L atoms",
+      "undersized tank keeps the melt residence time, not the melt"
+    ],
+    "r2_conv_first_hi": [
+      "first-order law fitted from 0 to 95 %",
+      "feed chains of L atoms (first-order kinetics)",
+      "feed chains of 2 L atoms",
+      "undersized tank keeps the melt residence time, not the melt"
+    ],
+    "r2_conv_lo": [
+      "feed chains of L atoms (first-order kinetics)",
+      "feed chains of 2 L atoms",
+      "undersized tank keeps the melt residence time, not the melt",
+      "80 % conversion asked instead of 95 %"
+    ],
+    "r2_limit_ratio": [
+      "80 % conversion asked instead of 95 %"
+    ],
+    "r2_holdup_low": [
+      "L = 28 in the design",
+      "feed chains of L atoms (first-order kinetics)",
+      "feed chains of 2 L atoms",
+      "80 % conversion asked instead of 95 %",
+      "holdup 5 % low instead of 10 %"
+    ],
+    "r2_length_batch": [
+      "L = 28 in the design",
+      "feed chains of L atoms (first-order kinetics)",
+      "feed chains of 2 L atoms",
+      "80 % conversion asked instead of 95 %"
+    ],
+    "r2_length_tank": [
+      "L = 28 in the design",
+      "feed chains of L atoms (first-order kinetics)",
+      "feed chains of 2 L atoms",
+      "80 % conversion asked instead of 95 %"
+    ],
+    "r2_conv_rate_80": [
+      "L = 28 in the design",
+      "feed chains of L atoms (first-order kinetics)",
+      "undersized tank keeps the melt residence time, not the melt"
+    ],
+    "r2_conv_first_80": [
+      "L = 28 in the design",
+      "first-order law fitted from 0 to 95 %",
+      "feed chains of L atoms (first-order kinetics)",
+      "undersized tank keeps the melt residence time, not the melt"
+    ],
+    "r2_conv_rate_99": [
+      "L = 28 in the design",
+      "feed chains of L atoms (first-order kinetics)",
+      "undersized tank keeps the melt residence time, not the melt"
+    ],
+    "r2_conv_first_99": [
+      "L = 28 in the design",
+      "first-order law fitted from 0 to 95 %",
+      "feed chains of L atoms (first-order kinetics)",
+      "undersized tank keeps the melt residence time, not the melt"
+    ],
+    "r2_sqrt_gap": [
+      "L = 28 in the design"
+    ],
+    "r2_direct_gap": [
+      "direct formula with L + 1"
+    ],
+    "r3_spread_673": [
+      "Table 1 without the LDPE set in nitrogen",
+      "activation energies of Table 1 2 % high"
+    ],
+    "r3_spread_703": [
+      "Table 1 without the LDPE set in nitrogen",
+      "activation energies of Table 1 2 % high"
+    ],
+    "r3_spread_723": [
+      "Table 1 without the LDPE set in nitrogen",
+      "activation energies of Table 1 2 % high"
+    ],
+    "r3_spread_unflagged": [
+      "Table 1 without the LDPE set in nitrogen",
+      "activation energies of Table 1 2 % high"
+    ],
+    "r3_spread_two_digits": [
+      "Table 1 without the LDPE set in nitrogen",
+      "activation energies of Table 1 2 % high"
+    ],
+    "r3_unflagged_two_digits": [
+      "Table 1 without the LDPE set in nitrogen",
+      "activation energies of Table 1 2 % high"
+    ],
+    "r3_fig1_gap": [
+      "activation energies of Table 1 2 % high"
+    ]
+  },
+  "rows": {
+    "defined": 25,
+    "recorded": 25
+  }
+}

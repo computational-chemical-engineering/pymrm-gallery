@@ -1,0 +1,47 @@
+dataset_id: westerhout-1997-fig6-9-10-11
+title: Figs. 6, 9, 10 and 11 of Westerhout et al. (1997) - calculated conversion rate against conversion
+status: complete
+source:
+  authors:
+  - Westerhout, R. W. J.
+  - Waanders, J.
+  - Kuipers, J. A. M.
+  - van Swaaij, W. P. M.
+  year: 1997
+  title: Kinetics of the Low-Temperature Pyrolysis of Polyethene, Polypropene, and Polystyrene Modeling, Experimental
+    Determination, and Comparison with Literature Models and Data
+  container: Industrial & Engineering Chemistry Research 36(6), 1955-1964
+  doi: 10.1021/ie960501m
+  access: Publisher PDF held outside the repository (Zotero library), lawful access. No PDF and no page image is
+    stored in this repository.
+  licence: all rights reserved (facts extracted; no figure or page image is reproduced)
+acquisition:
+  method: digitised
+  resolution: '600 dpi render; column reading_error_1_s'
+  figure: Figs. 6 (p. 1960), 9, 10 and 11 (p. 1962)
+  tool: pdftoppm + the planner's script make_csv.py (numpy), kept in the build notes (gallery-p-notes/c227_data/), not in the repository
+  procedure: 600 dpi grey render; axis ticks located as pixel rows; middle of the drawn line over 7 pixel columns;
+    Fig. 6 by eye.
+  operator: Claude Opus 5.6 (assisted)
+  date: '2026-12-24'
+  estimated_error: column reading_error_1_s
+  completeness: selected points only
+conditions: 'Drawn MODEL curves of the paper (its random chain dissociation model and its first-order line), not
+  measurements. Fig. 6: 440 C, one run. Figs. 9 to 11: 430 C, Table 6. Merged curves of Fig. 9 are read as a band.'
+columns:
+- name: curve
+  unit: '-'
+  description: figure and curve
+- name: conversion
+  unit: '-'
+  description: mass fraction evaporated
+- name: rate_1_s
+  unit: 1/s
+  description: conversion rate
+- name: reading_error_1_s
+  unit: 1/s
+  description: estimated error of reading
+use: 'DIGITISED READING of model curves: scores the evaporation rule (R1) and the link between Tables 4 and 5 (R5).'
+redistribution_basis: >
+  Numerical values are facts, not protected by copyright (Feist, 1991); extraction for scientific research is
+  covered by Art. 15n Auteurswet (DSM Art. 3). No figure, table image or page image is reproduced.

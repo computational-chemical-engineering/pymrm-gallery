@@ -1,0 +1,54 @@
+dataset_id: westerhout-1997-tables-1-2-3
+title: Tables 1, 2 and 3 of Westerhout et al. (1997) - first-order sets with a frequency factor
+status: complete
+source:
+  authors:
+  - Westerhout, R. W. J.
+  - Waanders, J.
+  - Kuipers, J. A. M.
+  - van Swaaij, W. P. M.
+  year: 1997
+  title: Kinetics of the Low-Temperature Pyrolysis of Polyethene, Polypropene, and Polystyrene Modeling, Experimental
+    Determination, and Comparison with Literature Models and Data
+  container: Industrial & Engineering Chemistry Research 36(6), 1955-1964
+  doi: 10.1021/ie960501m
+  access: Publisher PDF held outside the repository (Zotero library), lawful access. No PDF and no page image is
+    stored in this repository.
+  licence: all rights reserved (facts extracted)
+acquisition:
+  method: table
+  resolution: every printed digit
+  table: Tables 1, 2 (p. 1957) and 3 (p. 1958)
+  tool: read from a 300 ppi page image
+  operator: Claude Opus 5.6 (assisted)
+  date: '2026-12-24'
+  estimated_error: none beyond the printed digits
+  completeness: order 1 and a printed k0 only; the 37 other rows of the tables (no k0, or another order) are left
+    out. The page uses the rows for PE
+conditions: Literature values as listed by the authors; the original papers were not consulted. Table 1 a vacuum,
+  b possible mass and heat transfer limitations, d nitrogen; the letters mean other things in Tables 2 and 3.
+columns:
+- name: polymer
+  unit: '-'
+  description: table
+- name: set
+  unit: '-'
+  description: authors and sample as printed
+- name: T_range_C
+  unit: degC
+  description: temperature range
+- name: conversion_range
+  unit: wt %
+  description: conversion range
+- name: k0
+  unit: 1/s
+  description: preexponential constant k0 as printed; unit from Symbols, p. 1963
+- name: Eact_kJ_mol
+  unit: kJ/mol
+  description: activation energy
+- name: footnotes
+  unit: '-'
+  description: footnote letters of the table
+redistribution_basis: >
+  Numerical values are facts, not protected by copyright (Feist, 1991); extraction for scientific research is
+  covered by Art. 15n Auteurswet (DSM Art. 3). No figure, table image or page image is reproduced.

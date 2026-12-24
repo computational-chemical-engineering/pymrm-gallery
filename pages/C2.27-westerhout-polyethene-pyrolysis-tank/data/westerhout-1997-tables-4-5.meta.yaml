@@ -1,0 +1,58 @@
+dataset_id: westerhout-1997-tables-4-5
+title: Tables 4 and 5 of Westerhout et al. (1997) - constants fitted by the authors
+status: complete
+source:
+  authors:
+  - Westerhout, R. W. J.
+  - Waanders, J.
+  - Kuipers, J. A. M.
+  - van Swaaij, W. P. M.
+  year: 1997
+  title: Kinetics of the Low-Temperature Pyrolysis of Polyethene, Polypropene, and Polystyrene Modeling, Experimental
+    Determination, and Comparison with Literature Models and Data
+  container: Industrial & Engineering Chemistry Research 36(6), 1955-1964
+  doi: 10.1021/ie960501m
+  access: Publisher PDF held outside the repository (Zotero library), lawful access. No PDF and no page image is
+    stored in this repository.
+  licence: all rights reserved (facts extracted)
+acquisition:
+  method: table
+  resolution: every printed digit
+  table: Tables 4 and 5 (p. 1960)
+  tool: read from a 300 ppi page image
+  operator: Claude Opus 5.6 (assisted)
+  date: '2026-12-24'
+  estimated_error: none beyond the printed digits
+  completeness: both tables complete
+conditions: Isothermal TGA in nitrogen, sample below 3 mg.
+columns:
+- name: polymer
+  unit: '-'
+  description: sample
+- name: k0_1_s_first
+  unit: 1/s
+  description: frequency factor, first-order law, 70-90 % conversion
+- name: Eact_kJ_mol_first
+  unit: kJ/mol
+  description: activation energy, first-order law, 70-90 % conversion
+- name: k703_1e-3_1_s_first
+  unit: 1e-3 1/s
+  description: constant at 703 K, first-order law, 70-90 % conversion
+- name: r2_first
+  unit: '-'
+  description: r2, first-order law, 70-90 % conversion
+- name: k0_1_s_rcd
+  unit: 1/s
+  description: frequency factor, bond breaking, random chain dissociation model, 10-90 % conversion
+- name: Eact_kJ_mol_rcd
+  unit: kJ/mol
+  description: activation energy, bond breaking, random chain dissociation model, 10-90 % conversion
+- name: k703_1e-4_1_s_rcd
+  unit: 1e-4 1/s
+  description: constant at 703 K, bond breaking, random chain dissociation model, 10-90 % conversion
+- name: r2_rcd
+  unit: '-'
+  description: r2, bond breaking, random chain dissociation model, 10-90 % conversion
+redistribution_basis: >
+  Numerical values are facts, not protected by copyright (Feist, 1991); extraction for scientific research is
+  covered by Art. 15n Auteurswet (DSM Art. 3). No figure, table image or page image is reproduced.

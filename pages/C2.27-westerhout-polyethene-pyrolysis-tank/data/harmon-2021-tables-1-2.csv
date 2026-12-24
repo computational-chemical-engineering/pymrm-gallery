@@ -1,0 +1,8 @@
+table,fit,A_1_s,Ea_kJ_mol,m,n
+1,extended Kissinger,1.965e15,246.4,0.64,0.94
+1,n constrained,1.886e15,246.3,0.562,1.00
+1,n optimized,1.715e15,247.0,0.464,0.824
+2,extended Kissinger,3.92e14,239.7,0.51,0.87
+2,m optimized,1.877e15,247.2,0.186,1.00
+2,n optimized,9.78e14,246.0,0.000,0.557
+2,"m,n optimized",1.600e15,249.1,-0.034,0.518
