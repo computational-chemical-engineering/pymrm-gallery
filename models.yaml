@@ -10538,7 +10538,7 @@ models:
       A packed-tube immobilised enzyme microreactor whose apparent Michaelis constants fall with the flow rate, by 47.9 <!-- claim: printed_GA --> mM for a
       transketolase and by 93.9 <!-- claim: printed_ERY --> mM for a transaminase from the lowest to the highest flow rate (read from Fig. 8 of the paper).
       The paper suggests a liquid film around the beads and asks for further investigation. A film that lets through what the first enzyme
-      converts changes the constant of the second by at most about 3 <!-- claim: same_ERY_bound --> mM in the same kind of bed, so one such film
+      converts raises the constant of the second by at most about 3 <!-- claim: same_ERY_bound --> mM in the same kind of bed, so one such film
       cannot explain both falls. The size of the changes is uncertain, as each constant is
       fitted to only four points. With a textbook film coefficient a bed-and-bead model gives 0.2 <!-- claim: film_GA_change --> mM for the first
       enzyme. The page also fits all 40 digitised conversions with other descriptions that have one Michaelis constant per enzyme. The cause of
@@ -10563,8 +10563,8 @@ models:
     note: >
       Read in full from the page images (300 ppi). The Fig. 7 abscissa is -ln(1-f)
       though labelled ln(1-f), and C/Q is a concentration as C times the tube volume over Q.
-      Voidage, diffusivities, bead porosity and the Michaelis constants of the co-substrates are not
-      printed and are chosen or scanned. The immobilised-enzyme mg/mL refers to the 100 uL loaded (p. 570; 0.1 mg/mL is given as 10 ug, p. 571).
+      Voidage and diffusivities are not printed and are chosen or scanned. Bead porosity and the Michaelis
+      constants of the co-substrates are not printed and are not in the model. The immobilised-enzyme mg/mL refers to the 100 uL loaded (p. 570; 0.1 mg/mL is given as 10 ug, p. 571).
     related: [J4.6, A3.4, B1.4, D1.4]
 
   - id: H1.3
