@@ -829,9 +829,11 @@ def study_text(c, data):
     wet, out = study_figures(Cycle(replace(c.cfg, latent=44e3)), data), {}
     for how in ("drawn", "printed"):
         out[f"eps95_{how}"] = rec.best_swing(T15, "sweep", steam=how)
-        out[f"rec60_{how}"] = maximise(
-            lambda s: c.efficiency(T15, s, 5.0, "pump", steam=how, recovery=0.6, line=lambda p: 0.4 * p**0.27),
-            380.0, 850.0, n=20, vectorised=False, xatol=0.05)
+        out[f"pump75_{how}"] = c.best_swing(T15, "pump", steam=how)[0]
+        out[f"pump11_{how}"] = c.best_swing(T15, "pump", steam=how, recovery=0.6)[0]
+        out[f"pump16_{how}"] = maximise(lambda x: maximise(
+            lambda s: c.efficiency(T15, s, x, "pump", steam=how, recovery=0.6, line=lambda p: 0.4 * p**0.27),
+            380.0, 850.0, n=12, vectorised=False, xatol=1.0)[0], 4.5, 6.0, n=10, vectorised=False, xatol=0.01)[0]
         out[f"rms44_{how}"] = wet[f"c4_rms_least_{how}"], wet[f"c4_rms_most_{how}"]
     for how in ("sweep", "pump"):
         out[f"eq44_{how}"] = other.best_alpha(T15, 500.0, how)[1], other.best_swing(T15, how)[1]

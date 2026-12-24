@@ -40,7 +40,7 @@ also_read:
     year: 2024
     container: "Solar Compass 11, 100077"
     doi: "10.1016/j.solcom.2024.100077"
-    note: "Cited for the way its Eqs. 16 and 21 are written."
+    note: "Section 3 carries a uniform batch on to a reactor with heat losses."
 
 origin_not_consulted:
   - authors: ["Li, S.", "et al."]
