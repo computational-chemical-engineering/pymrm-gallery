@@ -1,0 +1,42 @@
+dataset_id: aboudheir-2003-fig15
+title: 'Fig. 15 of Aboudheir et al. (2003): absorption rate against contact time at three loadings'
+status: complete
+source:
+  authors:
+  - Aboudheir, A.
+  - Tontiwachwuthikul, P.
+  - Chakma, A.
+  - Idem, R.
+  year: 2003
+  title: Kinetics of the reactive absorption of carbon dioxide in high CO2-loaded, concentrated aqueous monoethanolamine
+    solutions
+  container: Chemical Engineering Science 58, 5195-5210
+  doi: 10.1016/j.ces.2003.08.014
+  access: Publisher PDF held outside the repository, lawful access. No PDF and no page image is stored in this repository.
+  licence: all rights reserved (facts extracted; no figure or page image is reproduced)
+acquisition:
+  method: digitised
+  figure: Fig. 15, journal page 5207
+  tool: poppler pdftocairo -svg and script make_csv.py (numpy)
+  procedure: Vector figure. Centre of each marker outline and vertices of the drawn lines; axes from the frame and
+    ticks. No model value was used.
+  resolution: drawing step 1.8 % in the rate and in the time
+  estimated_error: one drawing step
+  completeness: 15 measured points and the three drawn model lines. Mean deviation of the lines 9.7 and 14.5 % against
+    the printed 9.3 and 14.5 %.
+  operator: Claude Opus 5.6 (assisted)
+  date: '2026-12-24'
+conditions: 5 mol/dm3 MEA, 303 K.
+columns:
+- name: kind
+  unit: '-'
+  description: measured, or model_line (the authors' own model)
+- name: loading_mol_mol
+  unit: mol/mol
+  description: CO2 loading, printed in the legend
+- name: contact_time_s
+  unit: s
+  description: contact time
+- name: absorption_rate_mol_cm2_s
+  unit: mol/(cm2 s)
+  description: absorption rate per area

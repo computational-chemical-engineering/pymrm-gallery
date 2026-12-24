@@ -1,0 +1,96 @@
+# Page metadata. Validated against models.yaml by scripts/check_metadata.py.
+# models.yaml is canonical; this file must not contradict it.
+id: C2.21
+slug: printed-rate-laws-co2-methanol-tube
+title: "Which printed rate law predicts a measured methanol tube fed with CO2 and hydrogen? (Slotboom et al., 2020)"
+section: C
+status: published
+tier: T1
+priority: P1
+structures: [S2]
+phases: [gas-solid]
+
+authors:
+  - name: "PyMRM Gallery contributors"
+    orcid: null
+
+reference:
+  authors: ["Slotboom, Y.", "Bos, M. J.", "Pieper, J.", "Vrieswijk, V.", "Likozar, B.", "Kersten, S. R. A.", "Brilman, D. W. F."]
+  year: 2020
+  title: "Critical assessment of steady-state kinetic models for the synthesis of methanol over an industrial Cu/ZnO/Al2O3 catalyst"
+  container: "Chemical Engineering Journal 389, 124181"
+  doi: "10.1016/j.cej.2020.124181"
+  note: >
+    Read from the page images: the tube and its data (pp. 2, 7, 8), Eqs. 42, 53 and 54, Table 5 (p. 10), Table 9 (p. 14); Supporting Information
+    Tables B.2 to B.4 and E.10. No PDF and no page image is stored in the repository.
+
+reference_read_from:
+  - authors: ["Seidel, C.", "Jörke, A.", "Vollbrecht, B.", "Seidel-Morgenstern, A.", "Kienle, A."]
+    year: 2018
+    container: "Chemical Engineering Science 175, 130-138; corrigendum 223 (2020) 115724"
+    doi: "10.1016/j.ces.2017.09.043"
+    note: "Table 5 (p. 136), Fig. 2 (p. 135), range of the data (p. 134); the corrigendum (doi 10.1016/j.ces.2020.115724) for the site factors, energies and a second set of equilibrium constants."
+  - authors: ["Vanden Bussche, K. M.", "Froment, G. F."]
+    year: 1996
+    container: "Journal of Catalysis 161, 1-10"
+    doi: "10.1006/jcat.1996.0156"
+    note: "Eq. 3 and Table 2 (p. 6); equilibrium constants and range of the data (p. 5)."
+  - authors: ["Graaf, G. H.", "Stamhuis, E. J.", "Beenackers, A. A. C. M."]
+    year: 1988
+    container: "Chemical Engineering Science 43(12), 3185-3195"
+    doi: "10.1016/0009-2509(88)85127-3"
+    note: "Eqs. 43 to 51 and Fig. 4 (p. 3192), Table 5 (p. 3190)."
+  - authors: ["Nestler, F.", "Schütze, A. R.", "Ouda, M.", "Hadrich, M. J.", "Schaadt, A.", "Bajohr, S.", "Kolb, T."]
+    year: 2020
+    container: "Chemical Engineering Journal 394, 124881"
+    doi: "10.1016/j.cej.2020.124881"
+    note: "Its own law (Table 4), and the constants of Henkel (2011, Table 2) and Graaf et al. (1990, Table 6), which were not consulted; Fig. 1 for the ranges of the data."
+  - authors: ["Mignard, D.", "Pritchard, C."]
+    year: 2008
+    container: "Chemical Engineering Research and Design 86, 473-487"
+    doi: "10.1016/j.cherd.2007.12.008"
+    note: "Appendix A (pp. 484 to 486): two activation energies of the 1996 law changed; Figs. A1 and A2. Klier et al. (1982), the data behind the change, was not consulted."
+  - authors: ["Bisotti, F.", "Fedeli, M.", "Prifti, K.", "Galeazzi, A.", "Dell'Angelo, A.", "Manenti, F."]
+    year: 2022
+    container: "Industrial & Engineering Chemistry Research 61(5), 2206-2226"
+    doi: "10.1021/acs.iecr.1c04476"
+    note: "Constants of a refitted Graaf law (Table 7) and the comparison with industrial cases."
+  - authors: ["Mbatha, S.", "Thomas, S.", "Parkhomenko, K.", "Roger, A.-C.", "Louis, B.", "Cui, X.", "Everson, R.", "Langmi, H.", "Musyoka, N.", "Ren, J."]
+    year: 2023
+    container: "Catalysts 13(10), 1349"
+    doi: "10.3390/catal13101349"
+    note: "The comparison of fitted laws (Table 9, p. 22) and twenty runs on another catalyst (Table A1, p. 29)."
+
+pymrm_min_version: "3.4.1"
+runtime_seconds: 105
+datasets:
+  - slotboom-2020-si-table-e10.csv
+  - slotboom-2020-figs9-10-parity.csv
+  - slotboom-2020-fig5-graaf-refit.csv
+  - seidel-2018-fig2-phi.csv
+  - graaf-1988-fig4-feed6.csv
+  - nist-webbook-critical-constants.csv
+  - mbatha-2023-table-a1.csv
+  - mignard-2008-figs-a1-a2.csv
+  - check_values.csv
+
+validation:
+  - "every row of the check table (another program and transcription: Radau, LSODA, least_squares, fsolve) agrees within its rtol before the first result"
+  - "the tubes with the authors' own law against the exit compositions that the authors calculated"
+  - "the extrapolated pymrm solution of 94 tubes against LSODA, for eight laws"
+  - "the closed form of the methanol share at zero conversion, and a very long tube against the equilibrium equations"
+  - "each claim has a break row that moves it"
+
+adds: >
+  A test, not a method: pymrm solves the 94 tubes of a law as one system (construct_convflux_upwind, construct_div, NumJac, newton); an ODE
+  integrator gives the same numbers and is used for the fits.
+
+agreement: >
+  The Seidel law with its corrigendum comes close to a law fitted to these runs in the share of the converted CO2 that becomes methanol,
+  also below 503 K where its own data end; the other six printed laws are further off, two of them mainly at 220 °C and below. The values are printed on the page and checked by CI.
+
+caveats: >
+  One commercial catalyst, two laboratories that differ among themselves, CO2 and hydrogen feeds only. Law and catalyst cannot be separated.
+  Ideal gas in the base case; the constants of Henkel (2011) and Graaf et al. (1990) are second hand. In two small sets of runs on
+  other catalysts the order was different (Graaf's mixed reactor, runs of Mbatha et al.). The set with the energies of Mignard and Pritchard (2008) and the prefactors of 1996 is a
+  reading of this page: it does not redraw their Fig. A2.

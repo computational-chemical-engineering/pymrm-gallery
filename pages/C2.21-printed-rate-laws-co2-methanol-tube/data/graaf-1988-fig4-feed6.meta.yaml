@@ -1,0 +1,52 @@
+dataset_id: graaf-1988-fig4-feed6
+title: 'Fig. 4 of Graaf et al. (1988): methanol and water rates for feed 6 (CO2 in hydrogen)'
+provenance_tier:
+  tier: 4
+  note: DIGITISED from a scan.
+source:
+  authors:
+  - Graaf, G. H.
+  - Stamhuis, E. J.
+  - Beenackers, A. A. C. M.
+  year: 1988
+  title: Kinetics of low-pressure methanol synthesis
+  container: Chemical Engineering Science 43(12), 3185-3195
+  doi: 10.1016/0009-2509(88)85127-3
+  access: Publisher PDF and Supporting Information held outside the repository, lawful access. No PDF and no page
+    image is stored in this repository.
+  licence: facts extracted; no figure or page image is reproduced
+acquisition:
+  method: digitised
+  resolution: 300 ppi scan
+  figure: Fig. 4, p. 3192; conditions of feed 6 in Table 5, p. 3190
+  tool: the planner's script, kept in the build notes (c221_data/), not in the repository
+  procedure: 'Centre of the bounding box of each marker (triangles: centroid), axes calibrated on the ticks with
+    a correction for the skew of the frame. Four markers that touch a line were read by eye ("eye").'
+  operator: planner (Claude Opus 5.6, assisted); sidecar by the builder
+  date: '2026-12-24'
+  estimated_error: 0.01e-3 mol/(s kg) in a rate, 1 to 4 points in the ratio of the rates
+conditions: 483.5 K; 11.5 % CO2, 88.5 % H2; flow at 25 °C and 1.013 bar; mixed (basket) reactor; catalyst MK-101
+  of another activity than in feeds 1 to 5.
+notes: The authors did not use this feed to estimate the constants (p. 3191).
+columns:
+- name: p_bar
+  unit: bar
+  description: pressure
+- name: flow_1e-3_m3_per_s_kg
+  unit: 1e-3 m3/(s kg)
+  description: feed flow per catalyst mass
+- name: r_CH3OH_1e-3_mol_per_s_kg
+  unit: 1e-3 mol/(s kg)
+  description: methanol rate
+- name: r_H2O_1e-3_mol_per_s_kg
+  unit: 1e-3 mol/(s kg)
+  description: water rate
+- name: read_CH3OH
+  unit: '-'
+  description: box or eye
+- name: read_H2O
+  unit: '-'
+  description: box or eye
+status: complete
+redistribution_basis: Numerical values are facts, not protected by copyright (Feist, 1991); extraction for scientific
+  research is covered by Art. 15n Auteurswet (DSM Art. 3). No figure, table image or page image is reproduced.

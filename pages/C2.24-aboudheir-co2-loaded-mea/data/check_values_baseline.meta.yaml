@@ -1,0 +1,39 @@
+dataset_id: check-values-baseline
+title: Independent check values at the page's own inputs
+status: complete
+source:
+  authors:
+  - Aboudheir, A.
+  - Tontiwachwuthikul, P.
+  - Chakma, A.
+  - Idem, R.
+  year: 2003
+  title: Kinetics of the reactive absorption of carbon dioxide in high CO2-loaded, concentrated aqueous monoethanolamine
+    solutions
+  container: Chemical Engineering Science 58, 5195-5210
+  doi: 10.1016/j.ces.2003.08.014
+  access: The equations are those of the paper (Eqs. 15 to 44, Tables 2 to 4) with property correlations from Jassim
+    et al. (2007). The values are computed from them by a second route, not read from the paper.
+  licence: computed values (no text, figure or page image reproduced)
+acquisition:
+  method: computed by a second route, not by the page
+  resolution: 12 significant digits; each row's rtol is the agreement the page must reach
+  operator: 'Claude Opus 5.6 (assisted): script c224_check_values_m5.py on the solver of the plan checker (cell-centred
+    finite volumes with LSODA, own speciation; numpy and scipy, no pymrm, no page code)'
+  date: '2026-12-24'
+  estimated_error: about 1e-6 for the flux rows (n = 160 and 320, extrapolated); the two means over Fig. 14 are
+    on one grid of 100 cells; their rtol is 1e-2 because the page compares them on its coarse grid of 60 cells and 20 steps, which
+    lies about 0.4 % lower
+conditions: contact time 0.01 s, diffusivity ratio 1, solubility ratio 0.85, density 1.05 kg/dm3; free MEA 2.15
+  mol/dm3 for the base_bias rows.
+notes: 54 rows. The markers_ rows repeat the page's arithmetic on the markers with another speciation code.
+columns:
+- name: name
+  unit: '-'
+  description: quantity; units as in the row name and the equations (mol/dm3, m, s, K, kPa)
+- name: value
+  unit: '-'
+  description: value computed by the second route
+- name: rtol
+  unit: '-'
+  description: relative tolerance the page must meet

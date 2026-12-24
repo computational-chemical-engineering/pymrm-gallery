@@ -1,0 +1,4 @@
+method,size_indep,size_dep
+High res.,3.97e-12,4.15e-12
+Upwind,2.13e-11,2.18e-11
+Lax-Wendroff,9.22e-10,9.19e-10

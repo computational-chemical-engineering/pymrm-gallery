@@ -1,0 +1,41 @@
+dataset_id: aboudheir-2003-fig14
+title: 'Fig. 14 of Aboudheir et al. (2003): predicted over measured enhancement factor, second set of runs'
+status: complete
+source:
+  authors:
+  - Aboudheir, A.
+  - Tontiwachwuthikul, P.
+  - Chakma, A.
+  - Idem, R.
+  year: 2003
+  title: Kinetics of the reactive absorption of carbon dioxide in high CO2-loaded, concentrated aqueous monoethanolamine
+    solutions
+  container: Chemical Engineering Science 58, 5195-5210
+  doi: 10.1016/j.ces.2003.08.014
+  access: Publisher PDF held outside the repository, lawful access. No PDF and no page image is stored in this repository.
+  licence: all rights reserved (facts extracted; no figure or page image is reproduced)
+acquisition:
+  method: digitised
+  figure: Fig. 14, journal page 5206
+  tool: poppler pdftocairo -svg and script make_csv.py (numpy)
+  procedure: Vector figure. Centre of each marker outline; axes from the frame and ticks. No model value was used.
+  resolution: drawing step 0.003 in the ratio and 0.025 mol/dm3 in free MEA
+  estimated_error: 0.003 in the ratio, 0.025 mol/dm3 in free MEA
+  completeness: 59 markers. Mean of 1 - ratio 15.96 % and largest 33.53 % against the printed 15.9 % and 33.5 %.
+  operator: Claude Opus 5.6 (assisted)
+  date: '2026-12-24'
+conditions: 293 to 333 K, total MEA 3 to 9 mol/dm3, loading about 0.007 to 0.49, contact time about 0.005 to 0.02
+  s; contact time, total MEA and loading are not printed per point. Rows keep the drawing order.
+columns:
+- name: T_K
+  unit: K
+  description: temperature
+- name: total_MEA_mol_dm3_inferred
+  unit: mol/dm3
+  description: INFERRED from the drawing order (blocks of 3, 5, 7 and 9 mol/dm3 with rising loading)
+- name: free_MEA_mol_dm3
+  unit: mol/dm3
+  description: free MEA
+- name: E_pred_over_E_exp
+  unit: '-'
+  description: predicted (by the authors) over measured enhancement factor

@@ -1,0 +1,82 @@
+dataset_id: slotboom-2020-figs9-10-parity
+title: 'Figs. 9 and 10 of Slotboom et al. (2020): measured and calculated exit mole fractions of 234 runs'
+provenance_tier:
+  tier: 4
+  note: DIGITISED from vector graphics.
+source:
+  authors:
+  - Slotboom, Y.
+  - Bos, M. J.
+  - Pieper, J.
+  - Vrieswijk, V.
+  - Likozar, B.
+  - Kersten, S. R. A.
+  - Brilman, D. W. F.
+  year: 2020
+  title: Critical assessment of steady-state kinetic models for the synthesis of methanol over an industrial Cu/ZnO/Al2O3
+    catalyst
+  container: Chemical Engineering Journal 389, 124181
+  doi: 10.1016/j.cej.2020.124181
+  access: Publisher PDF and Supporting Information held outside the repository, lawful access. No PDF and no page
+    image is stored in this repository.
+  licence: facts extracted; no figure or page image is reproduced
+acquisition:
+  method: digitised
+  resolution: coordinates of the drawn paths; the six fractions of a marker sum to 1 within 5e-5
+  figure: Figs. 9 (p. 13) and 10 (p. 14)
+  tool: poppler pdftocairo and the planner's scripts, kept in the build notes (c221_data/), not in the repository
+  procedure: Every marker in drawing order (140 circles, 82 triangles, 12 squares), calibrated on the drawn tick
+    marks. The circles are the runs of Seidel et al. (2018); triangles and squares follow the order of runs 141
+    to 234 of Table E.10.
+  operator: planner (Claude Opus 5.6, assisted); sidecar by the builder
+  date: '2026-12-24'
+  estimated_error: 1e-4 in a mole fraction
+conditions: y_model is the six-parameter law of the paper.
+notes: The captions exchange the names of the two groups of new runs (triangles are the Ljubljana runs, the squares
+  the Twente runs and run 223).
+columns:
+- name: marker
+  unit: '-'
+  description: circle, triangle or square
+- name: order
+  unit: '-'
+  description: drawing order within the marker
+- name: y_exp_CO2
+  unit: '-'
+  description: measured exit mole fraction
+- name: y_exp_CO
+  unit: '-'
+  description: measured exit mole fraction
+- name: y_exp_H2
+  unit: '-'
+  description: measured exit mole fraction
+- name: y_exp_CH3OH
+  unit: '-'
+  description: measured exit mole fraction
+- name: y_exp_H2O
+  unit: '-'
+  description: measured exit mole fraction
+- name: y_exp_N2
+  unit: '-'
+  description: measured exit mole fraction
+- name: y_model_CO2
+  unit: '-'
+  description: exit mole fraction calculated by the authors
+- name: y_model_CO
+  unit: '-'
+  description: exit mole fraction calculated by the authors
+- name: y_model_H2
+  unit: '-'
+  description: exit mole fraction calculated by the authors
+- name: y_model_CH3OH
+  unit: '-'
+  description: exit mole fraction calculated by the authors
+- name: y_model_H2O
+  unit: '-'
+  description: exit mole fraction calculated by the authors
+- name: y_model_N2
+  unit: '-'
+  description: exit mole fraction calculated by the authors
+status: complete
+redistribution_basis: Numerical values are facts, not protected by copyright (Feist, 1991); extraction for scientific
+  research is covered by Art. 15n Auteurswet (DSM Art. 3). No figure, table image or page image is reproduced.

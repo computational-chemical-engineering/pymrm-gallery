@@ -1,0 +1,40 @@
+dataset_id: aboudheir-2003-fig8-first-reading
+title: Fig. 8 of Aboudheir et al. (2003), first reading, used as a check
+status: complete
+source:
+  authors:
+  - Aboudheir, A.
+  - Tontiwachwuthikul, P.
+  - Chakma, A.
+  - Idem, R.
+  year: 2003
+  title: Kinetics of the reactive absorption of carbon dioxide in high CO2-loaded, concentrated aqueous monoethanolamine
+    solutions
+  container: Chemical Engineering Science 58, 5195-5210
+  doi: 10.1016/j.ces.2003.08.014
+  access: Publisher PDF held outside the repository, lawful access. No PDF and no page image is stored in this repository.
+  licence: all rights reserved (facts extracted; no figure or page image is reproduced)
+acquisition:
+  method: digitised
+  figure: Fig. 8, journal page 5203
+  tool: poppler pdftocairo -svg and script make_csv.py (numpy)
+  procedure: Vector figure. Centre of each marker outline; axes from the frame and ticks. No model value was used.
+  resolution: drawing step 2.5 % in kapp, 1.4 % in free MEA
+  estimated_error: half a drawing step
+  completeness: 15 markers of series A, 12 of series B; coincident markers count once per drawing command
+  operator: Claude Opus 5.6 (assisted)
+  date: '2026-12-24'
+conditions: 333 K.
+columns:
+- name: series
+  unit: '-'
+  description: A (more CO2) or B (less CO2)
+- name: free_MEA_mol_dm3
+  unit: mol/dm3
+  description: free MEA
+- name: kapp_1_s
+  unit: 1/s
+  description: apparent first-order rate constant
+- name: total_MEA_mol_dm3_inferred
+  unit: mol/dm3
+  description: INFERRED total MEA, not printed per point

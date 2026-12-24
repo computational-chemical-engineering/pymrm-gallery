@@ -5212,6 +5212,74 @@
   notes: >-
     Arrived 2026-12-13 via zotero; Zotero key nestler2020kinetic, item K9Y9MEUR.
 
+- file: Slotboom2020-critical-assessment-steady-state-kinetic-models-methanol-ChemEngJ389-124181-SI.pdf
+  old_names: []
+  kind: paper
+  identity: >-
+    Slotboom et al., Supporting Information of Chemical Engineering Journal 389, 124181 (2020)
+  doi: "10.1016/j.cej.2020.124181"
+  verified_by: >-
+    title page read (title and authors), 2026-12-24
+  native_ppi: null
+  pages: 18
+  text_layer: >-
+    born-digital
+  supports:
+    - {case: C2.21, role: "supporting information of the origin: the measured tube runs, Table E.10", status: needs-paper}
+  notes: >-
+    Arrived 2026-12-24 via zotero.
+
+- file: Bisotti2022-impact-kinetic-models-methanol-synthesis-reactor-predictions-IECR61-2206.pdf
+  old_names: []
+  kind: paper
+  identity: >-
+    Bisotti, F., et al., "Impact of Kinetic Models on Methanol Synthesis Reactor Predictions", Ind. Eng. Chem. Res. 61, 2206 (2022)
+  doi: "10.1021/acs.iecr.1c04476"
+  verified_by: >-
+    title page read, 2026-12-24
+  native_ppi: null
+  pages: 21
+  text_layer: >-
+    born-digital
+  supports:
+    - {case: C2.21, role: "second print of the rate constants, for comparison", status: needs-paper}
+  notes: >-
+    Arrived 2026-12-24 via zotero.
+
+- file: Mbatha2023-development-improved-kinetic-model-CO2-hydrogenation-methanol-Catalysts13-1349.pdf
+  old_names: []
+  kind: paper
+  identity: >-
+    Mbatha, S., et al., "Development of an Improved Kinetic Model for CO2 Hydrogenation to Methanol", Catalysts 13, 1349 (2023)
+  doi: "10.3390/catal13101349"
+  verified_by: >-
+    title page read, 2026-12-24
+  native_ppi: null
+  pages: 31
+  text_layer: >-
+    born-digital
+  supports:
+    - {case: C2.21, role: "further rate law and data for CO2 feeds", status: needs-paper}
+  notes: >-
+    Arrived 2026-12-24 via zotero.
+
+- file: Mignard2008-electrolytic-hydrogen-variable-renewable-energies-biomass-to-fuels-ChERD86-473.pdf
+  old_names: []
+  kind: paper
+  identity: >-
+    Mignard, D. & Pritchard, C., Chem. Eng. Res. Des. 86, 473-487 (2008)
+  doi: "10.1016/j.cherd.2007.12.008"
+  verified_by: >-
+    title page read, 2026-12-24
+  native_ppi: null
+  pages: 15
+  text_layer: >-
+    born-digital
+  supports:
+    - {case: C2.21, role: "second set of constants for the Vanden Bussche and Froment law", status: needs-paper}
+  notes: >-
+    Arrived 2026-12-24 via zotero.
+
 - file: Derks2006-kinetics-absorption-carbon-dioxide-aqueous-CES61-6837-repository-copy.pdf
   old_names: []
   kind: paper

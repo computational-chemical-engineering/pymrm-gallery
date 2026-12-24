@@ -1,0 +1,51 @@
+dataset_id: mbatha-2023-table-a1
+title: 'Table A1 of Mbatha et al. (2023): twenty tube runs on another commercial catalyst'
+provenance_tier:
+  tier: 2
+  note: Printed table, transcribed from the page image.
+source:
+  authors:
+  - Mbatha, S.
+  - Thomas, S.
+  - Parkhomenko, K.
+  - Roger, A.-C.
+  - Louis, B.
+  - Cui, X.
+  - Everson, R.
+  - Langmi, H.
+  - Musyoka, N.
+  - Ren, J.
+  year: 2023
+  title: Development of an improved kinetic model for CO2 hydrogenation to methanol
+  container: Catalysts 13(10), 1349
+  doi: 10.3390/catal13101349
+  access: Open access. No PDF and no page image is stored in this repository.
+  licence: facts extracted; no figure or page image is reproduced
+acquisition:
+  method: transcribed
+  resolution: 250 ppi page image
+  table: Table A1, p. 29
+  procedure: All 20 rows and 12 columns transcribed from the page image and compared with the text layer; no difference.
+  operator: Claude Opus 5.6 (assisted)
+  date: '2026-12-24'
+  estimated_error: none in the transcription; conversions are printed to 0.1 %, exit flows to two digits
+conditions: Cu/ZnO/Al2O3/MgO catalyst from Alfa Aesar, 210 to 260 °C, 40 to 77 bar.
+notes: >
+  The partial pressures add up to the total pressure within 0.1 bar. Row 9 prints a ratio H2/CO2 of 3.8, its partial pressures give 3.0.
+  The printed exit flows of CO and methanol do not scale with the printed conversions (page, section R7), so the table is used for a
+  comparison and not for a score.
+columns:
+- {name: experiment, unit: '-', description: number of the run}
+- {name: GHSV0_per_h, unit: 1/h, description: gas hourly space velocity at 0 °C and 1 atm}
+- {name: p_bar, unit: bar, description: pressure}
+- {name: T_C, unit: degC, description: temperature}
+- {name: H2_bar, unit: bar, description: partial pressure at the inlet}
+- {name: CO2_bar, unit: bar, description: partial pressure at the inlet}
+- {name: CO_bar, unit: bar, description: partial pressure at the inlet}
+- {name: Ar_bar, unit: bar, description: partial pressure at the inlet}
+- {name: X_CO2_percent, unit: '%', description: conversion of CO2}
+- {name: H2_CO2_ratio, unit: '-', description: printed ratio of H2 to CO2 in the feed}
+- {name: CO_out_mol_per_h_g, unit: mol/(h g), description: CO at the outlet per gram of catalyst}
+- {name: CH3OH_out_mol_per_h_g, unit: mol/(h g), description: methanol at the outlet per gram of catalyst}
+status: complete
+redistribution_basis: Numerical values are facts, not protected by copyright (Feist, 1991); the paper is open access. No figure, table image or page image is reproduced.

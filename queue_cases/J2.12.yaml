@@ -1,11 +1,14 @@
 id: J2.12
 section: J
-title: High-resolution FV algorithms for multidimensional PBEs
 catalog_reference: Gunawan et al., AIChE Journal 50 (2004)
 priority: P1
 tier: T1
-structures: S11+S5
 status: needs-paper
+title: "Gunawan, Fusman and Braatz (2004): high-resolution schemes on a crystal-size axis"
+source_decision: 'DECIDED BY THE PLANNER 2026-12-24 FROM THE PAGE IMAGES (300 PPI). ORIGIN ON DISK (AICHE J 50(11) 2738-2749, PAGE = PDF + 2737).
+  EXAMPLE 4 (EQS. 10, 43-45, TABLES 8 AND 9) IS PRINTED IN FULL BUT FOR THE CELL COUNT: THE SIX ERRORS AGREE WITH N = 1997 TO 2002, AND 2000 IS TAKEN. EXAMPLES 2 AND 3 CANNOT BE
+  REBUILT: C(0) NOT PRINTED, SEED OF EQS. 34 AND 42 NEGATIVE AS PRINTED. EXAMPLE 1 DOES NOT COME BACK. LEVEQUE 2002 NOT ON DISK, NOT NEEDED.'
+structures: [S11, S5]
 reference:
   authors:
   - Gunawan, R.
@@ -13,18 +16,17 @@ reference:
   - Braatz, R. D.
   year: 2004
   title: High resolution algorithms for multidimensional population balance equations
-  container: AIChE Journal 50 2738-2749
+  container: AIChE Journal 50(11) 2738-2749
   doi: 10.1002/aic.10228
 paper:
-  on_disk: null
+  on_disk: "/home/eajfpeters/Zotero/data/storage/CTUSMT76/Gunawan - 2004 - High resolution algorithms for multidimensional population balance equations.pdf"
   open_access: false
-  checked: '2026-12-13'
-blocker:
-  kind: paper
-  question: ''
-  detail: 'PDF not on disk; requested from zotero on 2026-12-13 (TR09 browser route).
-    Details and all references: docs/catalog-extension-2026-12.yaml.'
-  artifacts: []
-notes: 'Catalogue extension 2026-12-13. Data availability judged from abstracts: confirm
-  the paper prints its equations and data before building.'
-updated: '2026-12-13'
+  checked: '2026-12-24'
+blocker: null
+notes: 'QUESTIONS A PUBLISHED RESULT: rule of card gallery-critical-pages. Table 9 returns to one unit in the last digit. Its Lax-Wendroff row comes from
+  one face, at zero size, with the zero density of the fictitious points. With cell means Eq. 10 is first order for size-dependent growth, Eq. 11 second
+  when grid and time step are refined together (pp. 2740 and 2741, with reference to LeVeque (2002), call Eq. 10 second order). 2-D is not rebuilt.'
+correction_search: '2026-12-24: Crossref for doi 10.1002/aic.10228 has no update, erratum or relation; one web search found none. The page of the publisher
+  was not opened.'
+updated: '2026-12-24'
+separate_code: 'SEPARATE CODE 2026-12-24 (plan check, written from the page images, no code of the page or the planner): all six entries of Table 9 rebuilt.'

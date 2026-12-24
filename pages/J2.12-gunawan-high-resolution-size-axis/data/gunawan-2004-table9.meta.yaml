@@ -1,0 +1,32 @@
+dataset_id: gunawan-2004-table9
+title: "Table 9: average absolute error of Example 4"
+status: complete
+provenance_tier:
+  tier: 2
+  note: "Printed table, copied by hand."
+source:
+  authors: ["Gunawan, R.", "Fusman, I.", "Braatz, R. D."]
+  year: 2004
+  title: "High resolution algorithms for multidimensional population balance equations"
+  container: "AIChE Journal 50(11), 2738-2749"
+  doi: 10.1002/aic.10228
+  access: >
+    Publisher PDF held outside the repository, lawful access. No PDF and no page image is stored in this repository.
+  licence: all rights reserved (facts extracted; no figure or page image is reproduced)
+acquisition:
+  method: transcribed from the printed table
+  resolution: "as printed"
+  figure: "Table 9, journal page 2747"
+  tool: "300 ppi page image (poppler pdftoppm), read by eye"
+  operator: "Claude Opus 5.6 (assisted)"
+  date: '2026-12-24'
+  estimated_error: "none beyond the rounding of the printed digits"
+  completeness: "all 6 entries; the unit follows from Eq. 45 and Table 8, the table prints none"
+conditions: "Example 4, parameters of Table 8; the time and the number of cells of the average are not printed"
+columns:
+- {name: method, unit: "-", description: "as printed"}
+- {name: size_indep, unit: "um^-3 um^-1", description: "average absolute error, size-independent growth"}
+- {name: size_dep, unit: "um^-3 um^-1", description: "average absolute error, size-dependent growth (z = 0.3, gamma = 1)"}
+redistribution_basis: >
+  Numerical values are facts, not protected by copyright (Feist, 1991); extraction for scientific research is
+  covered by Art. 15n Auteurswet (DSM Art. 3). No figure, table image or page image is reproduced.

@@ -1,0 +1,86 @@
+# Page metadata. Validated against models.yaml by scripts/check_metadata.py.
+# models.yaml is canonical; this file must not contradict it.
+id: C2.24
+slug: aboudheir-co2-loaded-mea
+title: "The termolecular rate law for CO2 in loaded MEA, tested on two solutions with nearly equal free MEA (Aboudheir et al. 2003)"
+section: C
+status: published
+tier: T1
+priority: P1
+structures: [S4, S10]
+phases: [gas-liquid]
+
+authors:
+  - name: "PyMRM Gallery contributors"
+    orcid: null
+
+reference:
+  authors: ["Aboudheir, A.", "Tontiwachwuthikul, P.", "Chakma, A.", "Idem, R."]
+  year: 2003
+  title: "Kinetics of the reactive absorption of carbon dioxide in high CO2-loaded, concentrated aqueous monoethanolamine solutions"
+  container: "Chemical Engineering Science 58, 5195-5210"
+  doi: 10.1016/j.ces.2003.08.014
+  note: >
+    Journal page = PDF page + 5194. Read from the page images: Table 2 and Eqs. 15-22 (p. 5199), Figs. 7 and 8 (p. 5203),
+    Table 3 (p. 5204), Tables 4 and 5, Eqs. 43 and 44, Fig. 10 (p. 5205), Figs. 12 and 14 (p. 5206), Fig. 15 (p. 5207), the conclusions
+    (p. 5208). No PDF and no page image is stored in the repository.
+
+reference_read_from:
+  authors: ["Jassim, M. S.", "Rochelle, G.", "Eimer, D.", "Ramshaw, C."]
+  year: 2007
+  container: "Industrial & Engineering Chemistry Research 46, 2823-2833"
+  note: "Reprints, as its Eqs. 17-21, the correlations for the diffusivity of CO2 and N2O (Ko et al. 2001) and the solubility of CO2 in water. Used for these properties only."
+
+origin_not_consulted:
+  - authors: ["Aboudheir, A."]
+    year: 2002
+    container: "thesis, Appendix F, as cited by Aboudheir et al. (2003)"
+    note: "Not on disk; holds the runs in tabular form."
+  - authors: ["Aboudheir, A.", "Tontiwachwuthikul, P.", "Chakma, A.", "Idem, R."]
+    year: 2003
+    container: "Canadian Journal of Chemical Engineering 81, 604-612, as cited by Aboudheir et al. (2003)"
+    note: "Holds the details of the numerical absorption model."
+  - authors: ["Hikita, H."]
+    year: 1979
+    container: "as cited by Aboudheir et al. (2003)"
+    note: "Not on disk; its constants at 298 K are read from Figs. 10 and 12 of Aboudheir et al. (2003)."
+  - authors: ["Weiland, R. H."]
+    year: 1998
+    container: "as cited by Aboudheir et al. (2003)"
+    note: "Not on disk; the density correlation that the paper used."
+
+pymrm_min_version: "3.4.1"
+runtime_seconds: 125
+datasets:
+  - aboudheir-2003-fig7.csv
+  - aboudheir-2003-fig7-first-reading.csv
+  - aboudheir-2003-fig8.csv
+  - aboudheir-2003-fig8-first-reading.csv
+  - aboudheir-2003-fig10-12-hikita.csv
+  - aboudheir-2003-fig14.csv
+  - aboudheir-2003-fig15.csv
+  - check_values.csv
+  - check_values_baseline.csv
+
+validation:
+  - "every row of two check tables (numpy and scipy, not the page's code) agrees within its rtol before the first claim"
+  - "the pymrm flux with a uniform rate constant against the closed form of Danckwerts"
+  - "the reversible model against a thin-layer route without a differential equation in space"
+  - "observed orders in space and in time by self-convergence, and the CO2 balance"
+  - "each claim has a break row that moves it"
+
+adds: >
+  The transient penetration model with the reversible reaction and the charge balance in one Newton system: the level that
+  depletion of MEA at the interface causes, the conversion of enhancement ratios into rate ratios, and the column estimates.
+  The ratio at nearly equal free MEA, its limit and the comparison of total MEA with loading are arithmetic and need no pymrm.
+
+agreement: >
+  At about 2.1 mol/dm3 free MEA the measured rate constant per mole of free MEA is larger in the 3 mol/dm3 solution than in the
+  5 mol/dm3 solution, at 303 to 333 K by more than positive constants in the law can give at equal density. The law predicts less
+  absorption than measured in all runs of the second data set. Between 3 and 5 mol/dm3 its error goes with the total MEA;
+  the cause is not established. The values are printed on the page and checked by CI.
+
+caveats: >
+  Rate constants are read from figures (two independent readings); total MEA and loading of each marker are inferred; density,
+  solubility, ion diffusivities and contact times are not printed and are chosen, with ranges. The two solutions differ in total MEA
+  as well as in loading. The cause of the difference is not established.

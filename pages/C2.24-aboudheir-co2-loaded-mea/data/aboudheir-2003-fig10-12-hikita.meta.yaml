@@ -1,0 +1,47 @@
+dataset_id: aboudheir-2003-fig10-12-hikita
+title: 'Figs. 10 and 12 of Aboudheir et al. (2003): apparent rate constants of Hikita et al. (1979) at 298 K, loaded and unloaded'
+status: complete
+source:
+  authors:
+  - Aboudheir, A.
+  - Tontiwachwuthikul, P.
+  - Chakma, A.
+  - Idem, R.
+  year: 2003
+  title: Kinetics of the reactive absorption of carbon dioxide in high CO2-loaded, concentrated aqueous monoethanolamine
+    solutions
+  container: Chemical Engineering Science 58, 5195-5210
+  doi: 10.1016/j.ces.2003.08.014
+  access: Publisher PDF held outside the repository, lawful access. The paper of Hikita et al. (1979) was not consulted.
+    No PDF and no page image is stored in this repository.
+  licence: all rights reserved (facts extracted; no figure or page image is reproduced)
+acquisition:
+  method: digitised
+  figure: Fig. 10 (square markers), journal page 5205; Fig. 12, journal page 5206
+  tool: poppler pdftocairo -svg
+  procedure: Vector figures. Centre of each marker outline from the PDF drawing commands; axes by least squares through
+    the drawn major ticks. Fig. 10 gives MEA and the measured constant, Fig. 12 the measured and the predicted constant and
+    whether the solution is loaded. The nine markers of the two figures are matched in the order of the measured constant. No
+    model value was used.
+  resolution: one drawing step is 1.8 % in MEA and 3 % in the constant of Fig. 10, and 40 1/s in Fig. 12
+  estimated_error: one drawing step; below 100 1/s the constants of Fig. 12 are worthless
+  completeness: all nine markers. The measured constants of the two figures agree within 3 % except the lowest.
+  operator: Claude Opus 5.6 (assisted)
+  date: '2026-12-24'
+conditions: 298 K. Total MEA and loading are not printed. The axis of Fig. 10 says [MEA]; p. 5206 calls this range free MEA.
+columns:
+- name: loaded
+  unit: '-'
+  description: 1 for the symbol "loaded MEA solution" of Fig. 12, 0 for "unloaded MEA solution"
+- name: free_MEA_mol_dm3
+  unit: mol/dm3
+  description: abscissa of Fig. 10
+- name: kapp_fig10_1_s
+  unit: 1/s
+  description: measured apparent rate constant, Fig. 10
+- name: kapp_fig12_1_s
+  unit: 1/s
+  description: measured apparent rate constant, Fig. 12
+- name: kapp_predicted_fig12_1_s
+  unit: 1/s
+  description: constant predicted by the authors' law, Fig. 12

@@ -1,0 +1,37 @@
+dataset_id: gunawan-2004-fig15-lax-wendroff
+title: "Fig. 15, lower panel, Lax-Wendroff and the steady state below 0.4 um"
+status: complete
+provenance_tier:
+  tier: 4
+  note: "DIGITISED figure read, not a data table."
+source:
+  authors: ["Gunawan, R.", "Fusman, I.", "Braatz, R. D."]
+  year: 2004
+  title: "High resolution algorithms for multidimensional population balance equations"
+  container: "AIChE Journal 50(11), 2738-2749"
+  doi: 10.1002/aic.10228
+  access: >
+    Publisher PDF held outside the repository, lawful access. No PDF and no page image is stored in this repository.
+  licence: all rights reserved (facts extracted; no figure or page image is reproduced)
+acquisition:
+  method: digitised
+  resolution: "300 ppi render of the page; one pixel is 0.0038 um in length and a factor 1.038 in density"
+  figure: "Figure 15, lower panel, journal page 2748"
+  tool: "poppler pdftoppm and a column scan in numpy"
+  procedure: >
+    Dark pixel runs in every fourth pixel column up to 0.4 um, read at their centres weighted by darkness. Only
+    columns that cut both lines are kept. Linear calibration on the frame: 0 and 3 um, 1e-5 and 1e-15. No model value enters.
+  operator: "Claude Opus 5.6 (assisted)"
+  date: '2026-12-24'
+  estimated_error: "about half a pixel for each line, 2 % in density; about one pixel, 4 %, in the ratio of the two"
+  completeness: "the dashes of the upper line that a column cuts in full; the gaps between dashes give no value"
+conditions: >
+  Example 5, the steady crystallizer of Example 4 with a spike added at the start. Below 0.4 um the
+  lines for 500 and 1000 s are not told apart. MODEL curves of the paper.
+columns:
+- {name: length_um, unit: um, description: "crystal size"}
+- {name: density_solid, unit: "as drawn", description: "the solid line, which the legend names HR; below 0.4 um it is the steady state"}
+- {name: density_lax_wendroff, unit: "as drawn", description: "the dashed line above it, which the legend names LW"}
+redistribution_basis: >
+  Numerical values are facts, not protected by copyright (Feist, 1991); extraction for scientific research is
+  covered by Art. 15n Auteurswet (DSM Art. 3). No figure, table image or page image is reproduced.
