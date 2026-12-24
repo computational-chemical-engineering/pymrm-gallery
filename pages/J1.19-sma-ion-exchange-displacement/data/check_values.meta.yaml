@@ -19,7 +19,8 @@ acquisition:
   estimated_error: "none beyond floating point for the closed-form rows"
 conditions: >
   Lambda = 567 mM, carrier 75 mM, displacer 0.75 mM, feed 0.9 mL with 0.74 and 0.88 mM, parameters of the Fig. 4
-  caption; column rows at a dead volume of 1.208 mL and 200 cells.
+  caption. The two middle_of_zone rows are closed-form values, which contain no dead volume; the last row is the
+  phase ratio at the other reading of the first salt rise, 1.208 mL.
 notes: >
   30 rows; the file is unchanged. The routeB_relgap rows are round-off of the script's second route: they
   bound the size only. The middle_of_zone rows hold the closed-form values that the column must meet. The last five
