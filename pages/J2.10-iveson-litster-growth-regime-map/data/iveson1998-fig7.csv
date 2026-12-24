@@ -1,0 +1,17 @@
+size_um,liquid,binder_mL_per_mL,s_max,De,De_bar_low,De_bar_high,regime_drawn
+31,water,0.417,0.7192,0.05352,,,steady
+31,water,0.441,0.7607,0.04892,,,steady
+31,water,0.466,0.8040,0.04158,,,steady
+31,water,0.515,0.8883,0.05040,0.04260,0.05772,rapid
+19,water,0.441,0.7135,0.01708,0.01543,0.01874,nucleation
+19,water,0.466,0.7538,0.02623,0.02318,0.02894,steady
+19,water,0.490,0.7927,0.02450,0.02053,0.02805,rapid
+19,glycerol,0.417,0.6759,0.00828,0.00494,0.01147,nucleation
+19,glycerol,0.441,0.7133,0.00570,0.00405,0.00721,induction
+31,glycerol,0.417,0.7191,0.00492,0.00288,0.00675,nucleation
+31,glycerol,0.441,0.7606,0.00532,0.00312,0.00742,nucleation
+31,glycerol,0.449,0.7744,0.00452,0.00225,0.00673,induction
+?,glycerol,,0.7831,0.00377,0.00187,0.00566,rapid
+?,glycerol,,0.7831,0.00260,0.00129,0.00391,rapid
+31,glycerol,0.466,0.8037,0.00290,0.00144,0.00434,rapid
+60,water,0.490,0.8236,0.09862,,,rapid

@@ -1,0 +1,42 @@
+dataset_id: iveson1998-fig8
+title: 'Fig. 8: literature drum data on the map with the theoretical tensile strength (Iveson and Litster 1998)'
+status: complete
+source:
+  authors:
+  - Iveson, S. M.
+  - Litster, J. D.
+  year: 1998
+  title: Growth regime map for liquid-bound granules
+  container: AIChE Journal 44(7), 1510-1518
+  doi: 10.1002/aic.690440705
+  access: Publisher PDF held outside the repository (~/papers/pymrm-gallery/), lawful access. No PDF and no page image is
+    stored in this repository.
+  licence: all rights reserved (facts extracted; no figure or page image is reproduced)
+acquisition:
+  method: digitised
+  figure: Fig. 8, journal page 1517
+  tool: poppler pdfimages + digitise_iveson.py (numpy)
+  procedure: Native 300 ppi 1-bit scan; axes from straight lines fitted to the frame sides (skew removed), checked against
+    the printed ticks. Centres of the marks on the native scan; the abscissas fall on multiples of 0.01 and are given so.
+    Data of Newitt and Conway-Jones (1958), Capes and Danckwerts (1965) and Linkson et al. (1973) as plotted by Iveson and
+    Litster; the figure does not say which mark is whose.
+  resolution: 300 ppi (native 1-bit scan); 1 px as given under estimated_error
+  operator: Claude Opus 5.6 (assisted)
+  date: '2026-12-24'
+  estimated_error: +-0.003 in s_max, +-1.5 % in the ordinate; overlapping marks +-4 %
+  completeness: 52 marks resolved; more may hide in the cluster at s 1.03 to 1.06 (column overlapping = 1).
+columns:
+- name: s_max
+  unit: '-'
+  description: wet-tapped saturation
+- name: rhoU2_over_sigma_t
+  unit: '-'
+  description: rho_g U^2 / sigma_t with the tensile strength of Rumpf (1962)
+- name: regime_drawn
+  unit: '-'
+  description: crumb, nucleation, slow, steady or rapid
+- name: overlapping
+  unit: '-'
+  description: 1 where the mark was read in an overlap
+redistribution_basis: Numerical values are facts, not protected by copyright (Feist, 1991); extraction for scientific research
+  is covered by Art. 15n Auteurswet (DSM Art. 3). The original figure image is NOT reproduced.

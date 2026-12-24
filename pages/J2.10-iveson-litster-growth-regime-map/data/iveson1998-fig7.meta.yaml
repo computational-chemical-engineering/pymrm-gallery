@@ -1,0 +1,55 @@
+dataset_id: iveson1998-fig7
+title: 'Fig. 7: the 16 drum formulations on the regime map (Iveson and Litster 1998)'
+status: complete
+source:
+  authors:
+  - Iveson, S. M.
+  - Litster, J. D.
+  year: 1998
+  title: Growth regime map for liquid-bound granules
+  container: AIChE Journal 44(7), 1510-1518
+  doi: 10.1002/aic.690440705
+  access: Publisher PDF held outside the repository (~/papers/pymrm-gallery/), lawful access. No PDF and no page image is
+    stored in this repository.
+  licence: all rights reserved (facts extracted; no figure or page image is reproduced)
+acquisition:
+  method: digitised
+  figure: Fig. 7, journal page 1517
+  tool: poppler pdfimages + digitise_iveson.py (numpy)
+  procedure: 'Native 300 ppi 1-bit scan; axes from straight lines fitted to the frame sides (skew removed), checked against
+    the printed ticks. Abscissa from the vertical error bar or the symbol centre, ordinate from the centroid rows of the
+    horizontal error bar. The identity of a point (size, liquid, binder content) is NOT printed: it is inferred by matching
+    s_max to Tables 1 and 2 and Fig. 6; two points at s = 0.7831 fit both 31 um 0.454 and 60 um 0.466 with glycerol and
+    carry a question mark.'
+  resolution: 300 ppi (native 1-bit scan); 1 px as given under estimated_error
+  operator: Claude Opus 5.6 (assisted)
+  date: '2026-12-24'
+  estimated_error: +-0.0005 in s_max, +-1 % in De (1 px = 0.9 %); the point at De 0.099 lies on the frame, +-3 %
+  completeness: 'All 16 points. Empty bar columns: caps hidden by the symbol.'
+columns:
+- name: size_um
+  unit: um
+  description: surface mean size x32 of the ballotini (Table 1); ? where the figure does not decide
+- name: liquid
+  unit: '-'
+  description: water or glycerol
+- name: binder_mL_per_mL
+  unit: mL/mL
+  description: binder content, mL liquid per mL solid
+- name: s_max
+  unit: '-'
+  description: wet-tapped saturation as drawn
+- name: De
+  unit: '-'
+  description: deformation number as drawn
+- name: De_bar_low
+  unit: '-'
+  description: lower end of the drawn bar
+- name: De_bar_high
+  unit: '-'
+  description: upper end of the drawn bar
+- name: regime_drawn
+  unit: '-'
+  description: regime of the drawn symbol
+redistribution_basis: Numerical values are facts, not protected by copyright (Feist, 1991); extraction for scientific research
+  is covered by Art. 15n Auteurswet (DSM Art. 3). The original figure image is NOT reproduced.

@@ -1,18 +1,33 @@
+status: unclaimed
 id: J2.10
 section: J
-title: Granulation / Iveson–Litster regime map
-catalog_reference: Powder Technol. (1998)
-priority: P3
+title: "Iveson and Litster's granule growth regime map, tested on the authors' own drum runs"
+catalog_reference: AIChE J 44 (1998)
+priority: P2
 tier: T2
-structures: S11
-status: unclaimed
+source_decision: 'DECIDED BY THE PLANNER 2026-12-24 FROM THE PAGE IMAGES (300 PPI). ORIGIN ON DISK, READ IN FULL (AICHE J 44(7)
+  1510-1518, PAGE = PDF + 1509). PRINTED: EQS 1-6, TABLES 1-3, DRUM, SPEED, BORDERS. ONLY DRAWN: YIELD STRESS (FIG. 5), GROWTH
+  CURVES (FIG. 6), MAP POINTS (FIGS. 7, 8), ALL DIGITISED BY THE PLANNER. NOT PRINTED: THE RUNS NOT SHOWN
+  IN FIG. 7, INPUTS OF FIG. 8. ALSO READ: IVESON ET AL. 2001 (UNIT OF OMEGA, NEW COORDINATES), IVESON AND LITSTER 1998A (YIELD
+  STRESS OF 60 UM). CITED, NOT ON DISK: IVESON AND LITSTER 1998B, IVESON 1997 (THESIS), NEWITT AND CONWAY-JONES 1958,
+  CAPES AND DANCKWERTS 1965, LINKSON ET AL. 1973, HAWKYARD 1969, RUMPF 1962. NO POPULATION BALANCE: S11 REMOVED.'
+structures: []
 reference:
+  authors:
+  - Iveson, S. M.
+  - Litster, J. D.
+  year: 1998
+  title: 'Growth regime map for liquid-bound granules'
+  container: AIChE Journal 44(7) 1510-1518
   doi: 10.1002/aic.690440705
 paper:
   on_disk: /home/eajfpeters/papers/pymrm-gallery/Iveson1998-growth-regime-map-liquid-bound-granules-AIChEJ44-1510.pdf
   open_access: null
-  checked: '2026-07-31'
+  checked: '2026-12-24'
 blocker: null
-notes: null
-updated: '2026-11-19'
-doi_source: crossref-auto
+notes: 'The catalogue named Powder Technol. (1998); the map is in AIChE Journal (DOI on the document stamp). De = rho U^2/Y, without a factor 2; the
+  2001 paper uses rho U^2/(2Y) with half the velocity, a factor 8. Also read, both on disk in the same folder: Iveson and Litster, Powder Technol. 99
+  (1998) 234-242 (yield stresses, Fig. 10 has 60 um with glycerol) and Iveson et al., Powder Technol. 117 (2001) 83-97 (revised map). Finding: one
+  glycerol run with 60 um glass grows from the start, three with 31 um glass and nearly the same liquid content stay small for 3000 revolutions, although the
+  map puts all four in its induction region; the place of the 60 um run is an estimate and the cause is not established.'
+updated: '2026-12-24'

@@ -1,0 +1,36 @@
+dataset_id: iveson1998a-fig10
+title: "Fig. 10: dynamic yield stress against particle size (Iveson and Litster 1998, Powder Technology)"
+status: complete
+source:
+  authors: ["Iveson, S. M.", "Litster, J. D."]
+  year: 1998
+  title: "Liquid-bound granule impact deformation and coefficient of restitution"
+  container: "Powder Technology 99, 234-242"
+  access: "Publisher PDF held outside the repository, lawful access. No PDF and no page image is stored in this repository."
+  licence: "all rights reserved (facts extracted; no figure or page image is reproduced)"
+acquisition:
+  method: "digitised"
+  figure: "Fig. 10, journal page 241"
+  tool: "poppler pdfimages + digitise_il98a_fig10.py (numpy, scipy.ndimage)"
+  resolution: "400 ppi (native 1-bit scan); 1 px = 0.7 % in Y"
+  procedure: >
+    Axes from straight lines fitted to the frame (skew removed). Y is the middle of the two caps of the error bar where both are seen (the bars are symmetric in Y), else the centre of the symbol.
+  operator: "Claude Opus 5.6 (assisted)"
+  date: "2026-12-24"
+  estimated_error: >
+    +-1.5 % in Y; +-4 % for overlapping symbols (31 um with water). The upper cap of 60 um glycerol touches the frame at 1000 kPa.
+  completeness: >
+    All 11 symbols. Empty bar columns: the cap lies in the frame line or under another symbol. The two fitted lines are not digitised.
+  comparison: >
+    Against Fig. 5 of the map paper: five of the six common symbols agree within 3.2 %; 19 um with water at 0.490 is drawn 17 % higher here (75.1 against 64.3 kPa), and the error bars differ.
+columns:
+  - {name: size_um, unit: "um", description: "surface mean size x32 of the ballotini"}
+  - {name: liquid, unit: "-", description: "water or glycerol"}
+  - {name: binder_mL_per_mL, unit: "mL/mL", description: "binder content"}
+  - {name: Y_kPa, unit: "kPa", description: "dynamic yield stress"}
+  - {name: Y_bar_low, unit: "kPa", description: "lower end of the bar"}
+  - {name: Y_bar_high, unit: "kPa", description: "upper end of the bar"}
+  - {name: overlapping, unit: "-", description: "1 where the symbol overlaps another"}
+redistribution_basis: >
+  Numerical values are facts, not protected by copyright (Feist, 1991); extraction for scientific research is
+  covered by Art. 15n Auteurswet (DSM Art. 3). The original figure image is NOT reproduced.

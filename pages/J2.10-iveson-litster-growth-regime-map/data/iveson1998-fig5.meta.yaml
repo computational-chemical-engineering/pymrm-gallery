@@ -1,0 +1,52 @@
+dataset_id: iveson1998-fig5
+title: 'Fig. 5: dynamic yield stress of pellets of 41 % porosity against binder content (Iveson and Litster 1998)'
+status: complete
+source:
+  authors:
+  - Iveson, S. M.
+  - Litster, J. D.
+  year: 1998
+  title: Growth regime map for liquid-bound granules
+  container: AIChE Journal 44(7), 1510-1518
+  doi: 10.1002/aic.690440705
+  access: Publisher PDF held outside the repository (~/papers/pymrm-gallery/), lawful access. No PDF and no page image is
+    stored in this repository.
+  licence: all rights reserved (facts extracted; no figure or page image is reproduced)
+acquisition:
+  method: digitised
+  figure: Fig. 5, journal page 1515
+  tool: poppler pdfimages + digitise_iveson.py (numpy)
+  procedure: Native 300 ppi 1-bit scan; axes from straight lines fitted to the frame sides (skew removed), checked against
+    the printed ticks. Symbol centres and error-bar caps on the native scan; the figure is credited there to Iveson and
+    Litster (1998a). Rows 'drawn curve' are read on the curve at a binder content of Fig. 6.
+  resolution: 300 ppi (native 1-bit scan); 1 px as given under estimated_error
+  operator: Claude Opus 5.6 (assisted)
+  date: '2026-12-24'
+  estimated_error: +-1.5 % in Y (1 px = 1.0 %), +-0.001 in binder content; the 31 um water symbol at 0.441 lies under two
+    NDBS symbols (+-5 %)
+  completeness: 31 um with water and glycerol, 19 um with water; the NDBS (surfactant) series are left out, no drum run
+    used them. Lower caps hidden under a symbol are empty.
+columns:
+- name: size_um
+  unit: um
+  description: surface mean size x32 of the ballotini (Table 1); ? where the figure does not decide
+- name: liquid
+  unit: '-'
+  description: water or glycerol
+- name: kind
+  unit: '-'
+  description: symbol or drawn curve
+- name: binder_mL_per_mL
+  unit: mL/mL
+  description: binder content, mL liquid per mL solid
+- name: Y_kPa
+  unit: kPa
+  description: dynamic yield stress
+- name: Y_bar_low
+  unit: kPa
+  description: lower end of the drawn error bar
+- name: Y_bar_high
+  unit: kPa
+  description: upper end of the drawn error bar
+redistribution_basis: Numerical values are facts, not protected by copyright (Feist, 1991); extraction for scientific research
+  is covered by Art. 15n Auteurswet (DSM Art. 3). The original figure image is NOT reproduced.

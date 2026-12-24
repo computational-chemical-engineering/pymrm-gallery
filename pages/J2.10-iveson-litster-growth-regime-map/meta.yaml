@@ -1,0 +1,71 @@
+# Page metadata. Validated against models.yaml by scripts/check_metadata.py.
+# models.yaml is canonical; this file must not contradict it.
+id: J2.10
+slug: iveson-litster-growth-regime-map
+title: "Iveson and Litster's granule growth regime map, tested on the authors' own drum runs"
+section: J
+status: planned
+tier: T2
+priority: P2
+structures: []
+phases: [gas-liquid-solid]
+
+authors:
+  - name: "PyMRM Gallery contributors"
+    orcid: null
+
+reference:
+  authors: ["Iveson, S. M.", "Litster, J. D."]
+  year: 1998
+  title: "Growth regime map for liquid-bound granules"
+  container: "AIChE Journal 44(7), 1510-1518"
+  doi: "10.1002/aic.690440705"
+  note: >
+    Read in full from the page images: Eqs. 4 to 6 (p. 1512), Tables 1 and 2 (p. 1514), the recipe for the coordinates and
+    Fig. 5 (p. 1515), Fig. 6, Table 3 and the borders (p. 1516), Figs. 7 and 8 (p. 1517). No PDF and no page image is stored in the repository.
+
+also_cited:
+  - authors: ["Iveson, S. M.", "Litster, J. D."]
+    year: 1998
+    title: "Liquid-bound granule impact deformation and coefficient of restitution"
+    container: "Powder Technology 99, 234-242"
+    note: "The yield stresses: section 3.2, conclusions and Fig. 10 read from the page images."
+  - authors: ["Iveson, S. M.", "Wauters, P. A. L.", "Forrest, S.", "Litster, J. D.", "Meesters, G. M. H.", "Scarlett, B."]
+    year: 2001
+    title: "Growth regime map for liquid-bound granules: further development and experimental validation"
+    container: "Powder Technology 117, 83-97"
+    doi: "10.1016/S0032-5910(01)00317-5"
+    note: "The revised map: every quoted passage, Tables 1, 3 and Fig. 13 read from the page images."
+
+pymrm_min_version: "3.4.1"
+runtime_seconds: 6
+datasets:
+  - iveson1998-fig5.csv
+  - iveson1998-fig6.csv
+  - iveson1998-fig7.csv
+  - iveson1998-fig8.csv
+  - iveson1998a-fig10.csv
+  - iveson2001-fig13.csv
+  - check_values.csv
+
+validation:
+  - "every row of the check table (numpy and scipy, not the page's code) agrees within its rtol before the first result; counts on digitised points guard the transcription only"
+  - "saturation of the 16 points of Fig. 7 and De of the seven with a measured yield stress, against the drawing"
+  - "the 2001 definition against the four glass points of the 2001 figure, which are runs of 1998 with the same yield stresses: a test of the factor 2 and of the velocity, not an independent one"
+  - "Eq. 5 by find_roots against the Lambert W closed form"
+  - "each claim has a break row that fails it"
+
+adds: >
+  The map is two algebraic groups. pymrm supplies checks.find_roots for one equation (scipy would do as well); no operator
+  is used and no balance is solved. The page places the 60 um glycerol run of the paper on its map, counts all 25 runs and
+  uses the conversion of the authors between the coordinates of 1998 and 2001.
+
+agreement: >
+  The recipe of the paper returns its drawn points within 0.0013 <!-- claim: s_dev_max --> in s; the ratio of computed to
+  drawn De is at most 1.024 <!-- claim: De_ratio_max -->. Most of the 25 runs fall in the right region, but the borders come from a figure that shows most of them; the glycerol run with 60 um glass at 0.441 mL/mL does not. The values are printed on the page and checked by CI.
+
+caveats: >
+  Yield stresses, sizes and map points are digitised. The yield stress of 60 um glass with glycerol was measured at 0.490 mL/mL,
+  not at 0.441, and the porosity of the granules is an assumption of the paper that matters near a border. The contrast rests
+  on one run of 60 um glass, in one drum at one speed; no cause is established. The saturation borders of 2001 can be applied
+  only to the four glass runs that Fig. 13 of 2001 shows with measured porosities; those porosities are in a paper not read here.
