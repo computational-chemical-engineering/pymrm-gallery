@@ -47,3 +47,12 @@ def test_stored_claim():
     """A stored claim: the gap of the scaling at equal hold-up."""
     stored = load_claims(PAGE)
     assert abs(M.study_scaling(M.FAST)["r3_exponent_max"] / stored["r3_exponent_max"] - 1) < 1e-6
+
+
+def test_dispersed_port_follows_depth():
+    """The defaults of ``dispersed_port`` follow ``Config.depth``: 120 and 100 cm at 200 cm, 320 and 300 cm at 400 cm."""
+    tall = replace(M.FAST, depth=400.0)
+    s = M.balance_at(1.746, tall)
+    w0 = s.start(0.0355)
+    assert abs(s.mean(M.dispersed_port(s, w0, 1.0, cells=20)) / s.mean(M.dispersed_port(s, w0, 1.0, 20, 320.0, 300.0)) - 1) < 1e-12
+    assert s.mean(M.dispersed_port(s, w0, 1.0, cells=20)) != s.mean(M.dispersed_port(s, w0, 1.0, 20, 120.0, 100.0))

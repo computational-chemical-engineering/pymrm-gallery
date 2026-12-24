@@ -24,6 +24,7 @@ from scipy.sparse import csc_array
 from scipy.special import gamma, gammaincc
 
 GRAVITY = 981.0                        # cm/s2
+LOWER_PORT = 80.0                      # height of the lower sampling port above the spargers, cm (p. 1492)
 D30 = (6 / np.pi) ** (1 / 3)           # diameter of a sphere of volume 1
 
 
@@ -55,6 +56,7 @@ class Config:
     collision_exponent: float = 1 / 3  # exponent of the dissipation rate in Eq. 8
     buoyancy: bool = True
     dissipation_at: float = 0.0        # freeze Eq. 6 at this gas velocity
+    efficiency_at: float = 0.0         # evaluate Eq. 6 inside the efficiency (Eq. 16) at this gas velocity
     volume_lost: float = 0.0           # share of each coalesced volume that disappears
     breakup_edge: bool = False         # break-up rate taken at the upper edge of each size cell
     dispersion_unit: float = 1.0       # factor on the diameter in Deckwer's Eq. 1 (10: millimetres)
@@ -147,6 +149,7 @@ def efficiency(v1, v2, eps, cfg=BASE):
     length = dict(equivalent=r_eq, mean=(r1 + r2) / 2, larger=np.maximum(r1, r2),
                   smaller=np.minimum(r1, r2))[cfg.contact_length]
     drainage = np.sqrt(r_eq ** 3 * cfg.rho / (16 * cfg.sigma)) * np.log(1e-4 / 1e-8)
+    eps = dissipation(cfg.efficiency_at, cfg) if cfg.efficiency_at else eps
     return np.exp(-cfg.contact * drainage * eps ** (1 / 3) / length ** (2 / 3))
 
 
@@ -500,8 +503,15 @@ def richardson_column(balance, w0, cells=(50, 100), height=100.0):
 
 
 # codehealth: allow params -- the discrete problem and the place that is read
-def dispersed_port(balance, w0, multiple, cells=60, domain=120.0, port=100.0):
-    """Upper-port distribution with gas dispersion ``multiple`` times the liquid value (van Leer)."""
+def dispersed_port(balance, w0, multiple, cells=60, domain=None, port=None):
+    """Upper-port distribution with gas dispersion ``multiple`` times the liquid value (van Leer).
+
+    ``domain`` is the height from the lower port to the liquid surface and ``port`` the height read, both in cm above
+    the lower port. They follow ``balance.cfg.depth``: the lower port stands 80 cm above the spargers and the upper
+    port 20 cm below the surface (p. 1492), so a depth of 200 cm gives 120 and 100.
+    """
+    domain = balance.cfg.depth - LOWER_PORT if domain is None else domain
+    port = balance.cfg.depth - LOWER_PORT - 20.0 if port is None else port
     spread = multiple * liquid_dispersion(balance.u_gas, balance.cfg)
     guess = column(balance, w0, cells, domain, max(spread, 0.0)).w
     return column(balance, w0, cells, domain, spread, "vanleer", guess).at(port)
@@ -630,6 +640,7 @@ CONTACTS = (1.0, 2.0, 3.0)
 FIVE = (1.0, 1.5, 2.0, 2.5, 3.0)
 CASES = tuple((c, p, e) for c in FIVE for p in (0.75, 1.0, 1.25, 1.5) for e in (0.85, 1.0, 1.193))
 CORNERS = tuple((c, p, e) for c in (1.0, 3.0) for p in (0.75, 1.5) for e in (0.85, 1.193))
+EXTREME_CORNERS = ((1.0, 0.75, 0.85), (1.0, 1.5, 1.193), (3.0, 0.75, 0.85))   # the corners that hold the extremes of the maxima after 1 and 4 m
 
 
 def vary(cfg, case):
@@ -694,7 +705,7 @@ def study_slope(cfg, contacts=CONTACTS, points=24):
 
 
 def study_scan(cfg, ports, cases=CASES):
-    """C3: both statements over the inputs that the paper does not print."""
+    """C3: both statements over the inputs that the paper leaves open."""
     six, rows = ports.first(6), []
     for case in cases:
         k = vary(cfg, case)
@@ -710,7 +721,7 @@ def study_scan(cfg, ports, cases=CASES):
 
 
 def study_distance(cfg, ports, cases=CASES, laws=("prince", "luo")):
-    """C6 and C7: how far the lowest gas velocity is from equilibrium, over the unprinted inputs."""
+    """C6 and C7: how far the lowest gas velocity is from equilibrium, over the inputs that the paper leaves open."""
     u, v0, out = ports.rates[0], ports.lower[0], {}
     for law in laws:
         rows = []
@@ -766,6 +777,57 @@ def study_maximum(cfg, ports, contacts=CONTACTS, heights=HEIGHTS):
         out[f"min_{h / 100:g}m"], out[f"max_{h / 100:g}m"] = min(at), max(at)
     ratios = [table[c, 2 * h] / table[c, h] for c in contacts for h in (100.0, 200.0) if (c, 2 * h) in table]
     return {**out, "ratio": max(ratios)} if ratios else out
+
+
+def study_corner_maxima(cfg, ports, cases=CORNERS, heights=(100.0, 400.0)):
+    """R3: range of the gas velocity of the largest mean volume after 1 and 4 m over ``cases`` (the corners of the scan)."""
+    at = np.array([maxima_over_rise(vary(cfg, case), ports, heights) for case in cases])
+    out = {f"c3_peak_{name}_{h / 100:g}m": float(f(at[:, i])) for i, h in enumerate(heights)
+           for name, f in (("min", np.min), ("max", np.max))}
+    return {**out, "lower_after_4m": int((at[:, -1] < at[:, 0]).sum()), "corners": len(at)}
+
+
+def study_luo_limits(cfg, ports, firsts=(1e-5, 1e-3), cases=CORNERS):
+    """R6: range of the upper-port over the equilibrium volume at 0.58 cm/s with the break-up of Luo and Svendsen,
+    for each smallest bubble counted in ``firsts`` (cm3), over ``cases``."""
+    per = {f: study_distance(replace(cfg, first=f), ports, cases, laws=("luo",)) for f in firsts}
+    lows, highs = [q["c7_luo_share_min"] for q in per.values()], [q["c7_luo_share_max"] for q in per.values()]
+    return {"c7_luo_share_lo": min(lows), "c7_luo_share_hi": max(highs), "lows": lows, "highs": highs}
+
+
+def study_stable_cases(cfg, ports, cases=CORNERS):
+    """R4: largest distance of the upper-port volume from equilibrium at 4.366 and 5.24 cm/s (with shear) over ``cases``."""
+    top3 = Ports(ports.rates[5:], ports.lower[5:], ports.upper[5:])
+    gaps = []
+    for case in cases:
+        k = vary(cfg, case)
+        gaps.append(np.abs(port_curve(k, top3)[1:] / equilibrium_curve(k, top3.rates[1:]) - 1).max())
+    return {"c5_gap_cases": max(gaps)}
+
+
+def study_free_causes(cfg, ports, contacts=(2.0, 3.0), efficiency_at=(1.746, 3.493), start=0.030, rise=100.0, points=24):
+    """R2: the weak maximum that stays without break-up, and whether it stays when a cause is removed.
+
+    For each ``contact``: the gas velocity of the largest mean volume after ``rise`` cm and that volume over the volume at
+    the upper end of the search, without break-up; the same with the dissipation rate in the efficiency held at each gas
+    velocity of ``efficiency_at``; and with all gas rates started from the volume ``start`` (cm3). An end of the search
+    (3.9 cm/s) means that the maximum has gone.
+    """
+    lower = PchipInterpolator(ports.rates, ports.lower)
+    flat = PchipInterpolator(ports.rates, [start] * len(ports.rates))
+
+    def peak(k, source):
+        def volume(u):
+            return risen(float(u), float(source(u)), (rise,), k)[0][0]
+        u = rate_of_maximum(volume, points=points)
+        return u, volume(u) / volume(3.9)
+    out = {}
+    for c in contacts:
+        k = replace(cfg, contact=c, breakup_factor=0.0)
+        out[c, "plain"] = peak(k, lower)
+        out.update({(c, f"efficiency {a}"): peak(replace(k, efficiency_at=a), lower) for a in efficiency_at})
+        out[c, "one size"] = peak(k, flat)
+    return out
 
 
 def study_stable(cfg, ports, contacts=(1.0, 2.0, 2.4, 3.0)):
@@ -887,7 +949,11 @@ VARIANTS = (("rise by size", "rise velocity of Eq. 10 for each size"),
 
 # codehealth: allow params -- the study and the subsets the break table runs
 def study_readings(cfg, ports, contacts=CONTACTS, readings=READINGS, variants=VARIANTS):
-    """R5: the two statements under other readings of the steps the paper leaves open."""
+    """R5: the two statements under other readings of the steps the paper leaves open.
+
+    Each row is (reading, c, rate of the largest value, prominence, largest step of the equilibrium curve, fall of the
+    equilibrium volume from 0.58 to 3.493 cm/s, upper-port volume over equilibrium volume at 0.58 cm/s).
+    """
     six, rows = ports.first(6), []
     jobs = [(r[0], lambda k, r=r: reading_curves(k, six, r)) for r in readings]
     jobs += [(text, lambda k, v=v: variant_curves(k, six, v)) for v, text in variants]
@@ -895,10 +961,11 @@ def study_readings(cfg, ports, contacts=CONTACTS, readings=READINGS, variants=VA
         for c in contacts:
             port, eq = curves(replace(cfg, contact=c))
             p, i = prominence(port)
-            rows.append((name, c, six.rates[i], p, largest_step(eq)))
+            rows.append((name, c, six.rates[i], p, largest_step(eq), eq[0] / eq[-1], port[0] / eq[0]))
     ok = [six.rates[0] < r[2] < six.rates[-1] and r[4] < 1 for r in rows]
     return {"rows": rows, "r5_lost": len(rows) - sum(ok), "r5_total": len(rows),
-            "r5_prominence": min(r[3] for r in rows), "r5_step": max(r[4] for r in rows)}
+            "r5_prominence": min(r[3] for r in rows), "r5_step": max(r[4] for r in rows),
+            "r5_fall_min": min(r[5] for r in rows), "r5_fall_max": max(r[5] for r in rows), "r5_share_max": max(r[6] for r in rows)}
 
 
 def study_scaling(cfg, rates=(0.58, 3.493), phi=0.05, contacts=CONTACTS):

@@ -685,6 +685,54 @@
       "basis": "chosen",
       "note": "1 is no fall"
     },
+    "r5_fall_min": {
+      "kind": "value",
+      "value": 1.8875214935349105,
+      "rtol": 0.001,
+      "note": "the readings of R5, six rates"
+    },
+    "r5_share_max": {
+      "kind": "value",
+      "value": 0.31219069554151074,
+      "rtol": 0.001,
+      "note": "the readings of R5, six rates"
+    },
+    "c3_peak_min_1m": {
+      "kind": "value",
+      "value": 1.250219204056421,
+      "rtol": 0.002,
+      "note": "8 corners of the scan of R3, c = 2 not varied"
+    },
+    "c3_peak_max_1m": {
+      "kind": "value",
+      "value": 2.4631954111621246,
+      "rtol": 0.002,
+      "note": "8 corners of the scan of R3, c = 2 not varied"
+    },
+    "c3_peak_min_4m": {
+      "kind": "value",
+      "value": 0.58,
+      "rtol": 0.002,
+      "note": "8 corners of the scan of R3, c = 2 not varied"
+    },
+    "c3_peak_max_4m": {
+      "kind": "value",
+      "value": 1.5417388481851737,
+      "rtol": 0.002,
+      "note": "8 corners of the scan of R3, c = 2 not varied"
+    },
+    "c7_luo_share_lo": {
+      "kind": "value",
+      "value": 0.37012560136436784,
+      "rtol": 0.001,
+      "note": "two limits for the smallest bubble counted, corners of the scan of R3"
+    },
+    "c7_luo_share_hi": {
+      "kind": "value",
+      "value": 0.7187482557699753,
+      "rtol": 0.001,
+      "note": "two limits for the smallest bubble counted, corners of the scan of R3"
+    },
     "r8_prince": {
       "kind": "bound",
       "value": 1.1809831823570716,
@@ -771,10 +819,10 @@
     "c9_fall_max": [
       "3.1"
     ],
-    "c7_luo_share_min": [
-      "0.40"
+    "c7_luo_share_lo": [
+      "0.37"
     ],
-    "c7_luo_share_max": [
+    "c7_luo_share_hi": [
       "0.72"
     ],
     "c9_min_1m": [
@@ -782,6 +830,24 @@
     ],
     "c9_max_1m": [
       "1.2"
+    ],
+    "c3_peak_min_1m": [
+      "1.25"
+    ],
+    "c3_peak_max_1m": [
+      "2.46"
+    ],
+    "c3_peak_min_4m": [
+      "0.58"
+    ],
+    "c3_peak_max_4m": [
+      "1.54"
+    ],
+    "r5_fall_min": [
+      "1.9"
+    ],
+    "r5_share_max": [
+      "0.31"
     ]
   },
   "breaks": {
@@ -861,6 +927,12 @@
     "r5_step": [
       "dissipation rate frozen at its value for 3.493 cm/s"
     ],
+    "r5_fall_min": [
+      "dissipation rate frozen at its value for 3.493 cm/s"
+    ],
+    "r5_share_max": [
+      "dissipation rate frozen at its value for 3.493 cm/s"
+    ],
     "c4_ratio": [
       "break-up switched off"
     ],
@@ -904,6 +976,18 @@
       "break-up switched off"
     ],
     "c9_max_4m": [
+      "break-up switched off"
+    ],
+    "c3_peak_min_1m": [
+      "break-up switched off"
+    ],
+    "c3_peak_max_1m": [
+      "break-up switched off"
+    ],
+    "c3_peak_min_4m": [
+      "break-up switched off"
+    ],
+    "c3_peak_max_4m": [
       "break-up switched off"
     ],
     "r8_prince": [
@@ -1015,6 +1099,12 @@
       "both rates ten times higher"
     ],
     "c7_luo_rise_max": [
+      "both rates ten times higher"
+    ],
+    "c7_luo_share_lo": [
+      "both rates ten times higher"
+    ],
+    "c7_luo_share_hi": [
       "both rates ten times higher"
     ],
     "c5_gap": [

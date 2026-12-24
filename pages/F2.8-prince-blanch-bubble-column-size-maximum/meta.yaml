@@ -2,7 +2,7 @@
 # models.yaml is canonical; this file must not contradict it.
 id: F2.8
 slug: prince-blanch-bubble-column-size-maximum
-title: "Prince and Blanch (1990): in a bubble column the gas rate of the largest bubbles falls with height"
+title: "Prince and Blanch (1990): higher up their bubble column the largest bubbles came at a lower gas rate"
 section: F
 status: planned
 tier: T1
@@ -23,7 +23,8 @@ reference:
   note: >
     Read from the page images (journal page = PDF page + 1484): Eqs. 1 to 6 (p. 1486), Eqs. 7 to 13 (p. 1487), Eqs. 14 to 21
     (p. 1488), Eqs. 22, 25 and 26 (p. 1489), Eqs. 29 to 33 (p. 1490), the equilibrium calculation (pp. 1491 and 1494),
-    the column (p. 1492), Fig. 6 and its text (p. 1493), Fig. 13 (p. 1495), Eq. A5 (p. 1499). No PDF and no page
+    the column (p. 1492), Fig. 6 and its text (p. 1493), Fig. 13 (p. 1495), Eq. A5 (p. 1499); Eq. 20 and the contact time (pp. 1488, 1489),
+    Fig. 2 (p. 1491) and the mean radii of p. 1494, shear (p. 1487). No PDF and no page
     image is stored in the repository.
 
 other_sources_read:
@@ -36,7 +37,7 @@ other_sources_read:
     year: 1974
     container: "Industrial & Engineering Chemistry Process Design and Development 13(1), 84-91"
     doi: "10.1021/i260049a016"
-    note: "Background: one sentence of p. 86 is quoted; water at 20 C from Table II."
+    note: "Background: one sentence of p. 86 is quoted and the exponents of p. 87 are cited; surface tension and density of water at 20 C from Table II."
   - authors: ["Luo, H.", "Svendsen, H. F."]
     year: 1996
     container: "AIChE Journal 42(5), 1225-1233"
@@ -49,7 +50,7 @@ other_sources_read:
     note: "Eq. 1 (p. 2180), a dispersion coefficient of the liquid, used as a scale for the gas; page F2.1."
 
 pymrm_min_version: "3.4.1"
-runtime_seconds: 121
+runtime_seconds: 150
 datasets:
   - prince1990-fig13-zero-salt.csv
   - check_values.csv
@@ -67,9 +68,9 @@ adds: >
   coalescence and break-up terms are NumPy.
 
 agreement: >
-  Computed and digitised sizes at the upper port share an inner maximum below 4 cm/s, over all the unprinted inputs
-  scanned. The level is not predicted: it moves with the gas hold-up and the contact time, which the paper does not
-  print. The growth between the ports falls with gas rate in the data and has an inner maximum in the model. The
+  Computed and digitised sizes at the upper port share an inner maximum below 4 cm/s, over all the open inputs
+  scanned. The level is not predicted: it moves with the gas hold-up, which was measured but is not printed, and with the
+  contact time, for which the paper gives an order of magnitude only. The growth between the ports falls with gas rate in the data and has an inner maximum in the model. The
   values are printed on the page and checked by CI.
 
 caveats: >
