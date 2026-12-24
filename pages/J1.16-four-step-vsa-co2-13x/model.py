@@ -114,7 +114,8 @@ class Design:
         return self.t_press, self.t_ads, self.t_bd, self.t_evac
 
 
-# The two designs of the page (CHOSEN, from an offline search inside the bounds of Table 5) and the printed base case.
+# The two designs of the page (CHOSEN, from an offline search; step times, blowdown pressure and feed velocity inside the bounds of
+# Table 5, evacuation pressure below them) and the printed base case.
 VACUUM = Design(100.0, 30.0, 200.0, P_I=0.241, P_L=0.0173, P_H=1.0, v_feed=0.72)
 COMPRESSED = Design(100.0, 30.0, 200.0, P_I=0.38, P_L=0.0243, P_H=1.47, v_feed=0.60)
 BASE_CASE = Design(30.0, 30.0, 40.0, P_I=0.2, P_L=0.1, P_H=1.0, v_feed=1.0, t_press=15.0)
@@ -410,14 +411,20 @@ def energy(works, eta_v, eta_c=0.72):
     return works["W_v"] / eta_v + works["W_c"] / eta_c
 
 
-def penalty(vacuum, compressed, eta_v, eta_c=0.72):
-    """Extra energy of the compressed route over the vacuum-only route, % (negative: compression costs less)."""
-    return 100 * (energy(compressed, eta_v, eta_c) / energy(vacuum, eta_v, eta_c) - 1)
+def penalty(vacuum, compressed, eta_v, eta_c=0.72, better=1.0):
+    """Extra energy of the compressed route over the vacuum-only route, % (negative: compression costs less).
+
+    The pump has the efficiency `eta_v` in the vacuum-only route and `better * eta_v` in the compressed one.
+    """
+    return 100 * (energy(compressed, better * eta_v, eta_c) / energy(vacuum, eta_v, eta_c) - 1)
 
 
-def turning_ratio(vacuum, compressed):
-    """Ratio eta_v/eta_c at which both routes cost the same: vacuum work saved over compression work added."""
-    return (vacuum["W_v"] - compressed["W_v"]) / (compressed["W_c"] - vacuum["W_c"])
+def turning_ratio(vacuum, compressed, better=1.0):
+    """Ratio eta_v/eta_c at which both routes cost the same: vacuum work saved over compression work added.
+
+    `eta_v` belongs to the vacuum-only route; the pump is `better` times as efficient in the compressed one.
+    """
+    return (vacuum["W_v"] - compressed["W_v"] / better) / (compressed["W_c"] - vacuum["W_c"])
 
 
 def turning_eta(vacuum, compressed, eta_c=0.72):
@@ -456,7 +463,7 @@ def compare_routes(eta_v, eta_c=0.72, ratio=COMPRESSED.P_H, tie=5.0):
         flue gas reaches the machine. Above 1.47 when ducts, cooler and dryer take it below 1 bar; the vacuum-only
         route then needs a blower too, and its work is added.
     tie : float
-        Difference in % below which the model does not decide (CHOSEN: its rms distance to the printed energies).
+        Difference in % below which the function gives no preference (CHOSEN).
 
     Returns
     -------
@@ -531,9 +538,8 @@ def best_constant(measured):
 
 # -- the runs of the page --------------------------------------------------------------------------------------------
 
-VARIANTS = {   # reading: change of the parameters (all at the fixed designs, 41 steps per cycle)
+VARIANTS = {   # reading: change of the parameters (all at the fixed designs)
     "page": {},
-    "pressure rate 0.3 1/s": {"lam": 0.3},
     "pressure rate 0.1 1/s": {"lam": 0.1},
     "heat of adsorption dU": {"heat_RT": 0.0},
     "N2 capacity +10 %": {"qsbn": 1.1 * Params.qsbn},
@@ -542,6 +548,7 @@ VARIANTS = {   # reading: change of the parameters (all at the fixed designs, 41
     "D_p = D_m/3, as 1/P": {"D_exponent": 1.0, "tortuosity": 3.0},
     "isothermal": {"isothermal": True},
 }
+TWO_LEVELS = ("D_p = D_m/3, as 1/P", "isothermal")     # ends of the range: solved on 41 and 82 steps and extrapolated
 TAU = Params(tortuosity=3.0)
 MIXED = Params(dispersion=True)
 AS_PRINTED = replace(BASE_CASE, t_ads=15.0)
@@ -584,13 +591,14 @@ def solve_base():
 
 
 def solve_variants(v, w):
-    """Fields of both designs under every reading of `VARIANTS`, on 41 steps per cycle."""
+    """Fields of both designs under every reading of `VARIANTS`, on 41 steps per cycle; those of `TWO_LEVELS` extrapolated."""
     out = {"page": (v["runs"][0], w["runs"][0])}
     for name, change in VARIANTS.items():
         if change:
             par = Params(**change)
             starts = (None, None) if par.isothermal else (v["state"], w["state"])
-            out[name] = tuple(solve_point(d, par, levels=(1,), state=s)["fields"] for d, s in zip((VACUUM, COMPRESSED), starts))
+            levels = (1, 2) if name in TWO_LEVELS else (1,)
+            out[name] = tuple(solve_point(d, par, levels=levels, state=s)["fields"] for d, s in zip((VACUUM, COMPRESSED), starts))
     return out
 
 
@@ -656,6 +664,18 @@ def printed_scores(totals, vacuum_parts, eta_c=0.72, err=0.0):
     v, w = (printed_works(t, p + s * err) for t, p, s in zip(totals, vacuum_parts, (-1, 1)))
     return {"p_gap72": penalty(v, w, 0.72, eta_c), "p_gap50": penalty(v, w, 0.50, eta_c),
             "p_gap30": penalty(v, w, 0.30, eta_c), "p_turn": turning_ratio(v, w)}
+
+
+def mild_scores(optima, vacuum_reading="page"):
+    """The compressed designs of the offline search (reading of the page) against its best vacuum-only design, by pressure."""
+    def works(row):
+        return {"W_v": 0.72 * row.E_vacuum_at_072, "W_c": 0.72 * row.E_compression_at_072}
+
+    alone = optima[(optima.reading == vacuum_reading) & (optima.P_H_bar == 1)]
+    base = works(alone.loc[alone.E_total_at_eta_v.idxmin()])
+    rows = optima[(optima.reading == "page") & (optima.P_H_bar > 1)].sort_values("P_H_bar")
+    return [{"P_H": r.P_H_bar, "eta_v": r.eta_v, "gap50": penalty(base, works(r), 0.50), "gap30": penalty(base, works(r), 0.30),
+             "turn_ratio": turning_ratio(base, works(r)), "E30": energy(works(r), 0.30)} for r in rows.itertuples()]
 
 
 def pilot_scores(table, extra, eta=0.30):

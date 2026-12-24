@@ -8815,9 +8815,9 @@ models:
       Haghpanah et al. (2013) and Maring and Webley (2013) advise against compressing dry flue gas before a vacuum swing cycle
       on zeolite 13X, each with one efficiency for compressor and vacuum pump. The page rebuilds the non-isothermal column of the first paper in
       pymrm, finds its cyclic steady state by Newton's method on the whole cycle, reproduces the printed optima closely, and gives the two machines
-      their own efficiencies. The choice hangs on the ratio of the two: the cycle without compression needs less energy while the
-      vacuum pump is more than about half as efficient as the compressor. At the efficiency measured in a pilot plant the two routes
-      cost the same within the error of the model.
+      their own efficiencies. The choice hangs on the ratio of the two: for dry gas with 15 % CO2 the cycle without compression needs less
+      energy while the vacuum pump is more than about half as efficient as the compressor. At the efficiency of the pumps of a pilot plant
+      the two routes differ by less than 5 %, and which one is cheaper depends on the designs compared.
     section: J
     status: planned
     tier: T1

@@ -14,8 +14,10 @@ acquisition:
   resolution: purity and recovery within 0.03 of the bound of 90 %
   tool: planner scripts j116_opt.py and j116_vsa.py (numpy, scipy, numba; complete printed model, 30 cells, LSODA),
     kept in the build notes
-  procedure: successive linear programs on all free operating values inside the bounds of Table 5 of Haghpanah et
-    al. (2013), purity and recovery at least 90 %; a local search, so the optimum is not proven global
+  procedure: successive linear programs on all free operating values. Bounds of the search - adsorption 20 to 100 s,
+    blowdown 30 to 200 s, evacuation 30 to 200 s, adsorption pressure 1 to 10 bar, feed velocity 0.1 to 2 m/s, as in Table 5 of
+    Haghpanah et al. (2013); blowdown pressure 0.02 to 3 bar and evacuation pressure 0.004 to 0.5 bar, with lower limits below those
+    of Table 5 (0.05 bar for VSA and 0.13 bar for PVSA). Purity and recovery at least 90 %; a local search, so the optimum is not proven global
   operator: planner (Claude Opus 5.6, assisted)
   date: '2026-12-24'
   estimated_error: +-0.3 kWh/t from the stop of the search

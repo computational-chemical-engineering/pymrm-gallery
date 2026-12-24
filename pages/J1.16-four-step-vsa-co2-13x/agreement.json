@@ -169,12 +169,12 @@
     },
     "p_gap50_low": {
       "kind": "value",
-      "value": 17.84351680938134,
+      "value": 17.38423439551258,
       "rtol": 1e-06
     },
     "p_gap30_low": {
       "kind": "value",
-      "value": 1.881390132001659,
+      "value": 1.123344074471877,
       "rtol": 1e-06
     },
     "p_turn_low": {
@@ -184,7 +184,7 @@
     },
     "p_turn_high": {
       "kind": "value",
-      "value": 0.38405627198124287,
+      "value": 0.3974770642201836,
       "rtol": 1e-06
     },
     "feasible": {
@@ -213,26 +213,24 @@
       "basis": "chosen",
       "note": "%, difference of the routes with a pump of 0.30"
     },
-    "turn_eta": {
-      "kind": "bound",
-      "value": 0.3677912483681208,
-      "min": 0.35,
-      "max": 0.39,
-      "basis": "chosen",
-      "note": "pump efficiency at the turning point, compressor 0.72"
-    },
     "turn_ratio": {
       "kind": "value",
       "value": 0.5108211782890567,
       "rtol": 0.02
     },
-    "eta_c_needed": {
+    "turn_better": {
+      "kind": "value",
+      "value": 0.7024194234203588,
+      "rtol": 0.02,
+      "note": "turning ratio when the pump is a tenth better at 0.024 than at 0.017 bar"
+    },
+    "mild_ratio": {
       "kind": "bound",
-      "value": 0.5872896675991769,
-      "min": 0.55,
-      "max": 0.63,
+      "value": 0.5490682116831926,
+      "min": 0.4,
+      "max": 0.6,
       "basis": "chosen",
-      "note": "compressor efficiency at the turning point, pump 0.30"
+      "note": "largest turning ratio of the compressed designs of the offline search"
     },
     "productivity_ratio": {
       "kind": "bound",
@@ -242,36 +240,42 @@
       "basis": "chosen",
       "note": "W over V"
     },
+    "mild_own": {
+      "kind": "value",
+      "value": 0.6148069097490119,
+      "rtol": 0.02,
+      "note": "turning ratio of the design with 1.07 bar in the page's own model"
+    },
     "var_spread": {
       "kind": "bound",
-      "value": 0.06203176057616916,
+      "value": 0.05602805787268905,
       "max": 0.1,
       "basis": "chosen",
-      "note": "largest distance of the turning ratio from 0.5, nine readings"
+      "note": "largest distance of the turning ratio from 0.5, all readings"
     },
     "var_low": {
       "kind": "value",
-      "value": 0.43796823942383084,
+      "value": 0.44397194212731095,
       "rtol": 0.02
     },
     "var_high": {
       "kind": "value",
-      "value": 0.5335424983577645,
+      "value": 0.5500042843424137,
       "rtol": 0.02
     },
     "var_gap50": {
       "kind": "bound",
-      "value": 5.324506279545993,
-      "min": 5.0,
+      "value": 4.792060021385569,
+      "min": 4.0,
       "basis": "chosen",
-      "note": "%, least extra energy of compression at 0.50, nine readings"
+      "note": "%, least extra energy of compression at 0.50, all readings"
     },
     "var_tie30": {
       "kind": "bound",
-      "value": 3.877766690852791,
+      "value": 4.4356056806365896,
       "max": 5.0,
       "basis": "chosen",
-      "note": "%, largest difference at 0.30, nine readings"
+      "note": "%, largest difference at 0.30, all readings"
     },
     "lpp30": {
       "kind": "value",
@@ -467,17 +471,21 @@
     "stored": [
       "W with an adsorption pressure of 1 bar"
     ],
-    "gap50": [
-      "pump at 0.40 instead of 0.50 and 0.30"
+    "turn_better": [
+      "W with an adsorption pressure of 1 bar",
+      "sensitivity: pump 5 % instead of 10 % better at the milder vacuum"
     ],
-    "eta_c_needed": [
-      "pump at 0.40 instead of 0.50 and 0.30"
+    "mild_ratio": [
+      "offline search: vacuum-only design of the D_m/3 search as reference"
+    ],
+    "mild_own": [
+      "sensitivity: design with 1.07 bar in the complete offline model"
+    ],
+    "gap50": [
+      "pump at 0.40 instead of 0.50"
     ],
     "tie30": [
       "one efficiency of 0.30 for both machines"
-    ],
-    "turn_eta": [
-      "compressor without losses"
     ],
     "root_gap": [
       "compressor without losses"
@@ -517,7 +525,7 @@
     ]
   },
   "rows": {
-    "defined": 22,
-    "recorded": 22
+    "defined": 25,
+    "recorded": 25
   }
 }

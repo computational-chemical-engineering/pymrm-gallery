@@ -31,7 +31,7 @@ reference:
     no page image is stored in the repository.
 
 pymrm_min_version: "3.4.1"
-runtime_seconds: 110
+runtime_seconds: 120
 datasets:
   - haghpanah2013-table6.csv
   - haghpanah2013-fig13.csv
@@ -62,6 +62,6 @@ agreement: >
 
 caveats: >
   Dry gas with 15 % CO2, 25 C, 90 % purity and recovery, the basic four-step cycle, constant efficiencies. The two designs come from a
-  local search made offline. At the pump efficiency measured in the pilot plant the difference between the
-  routes is within the error of the model. The pilot-plant runs are not simulated, because their feed rate and
+  local search made offline. At the pump efficiency of the pilot plant the two
+  routes differ by less than 5 %, and which one is cheaper depends on the designs compared. Drying the flue gas is not counted. The pilot-plant runs are not simulated, because their feed rate and
   pressure histories are not printed.
