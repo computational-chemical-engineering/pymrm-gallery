@@ -1931,3 +1931,7 @@
   metric: r2_centre_ratio_half
   date: 2026-12-24
   reason: "0.507 was the centre ratio at which the wall flux has doubled, not the condition for a limiting film; replaced by r2_two_ratio_film_2D (centre ratio below which the film limits at 4x, from the two curves with one film conductance and one permeate pressure), with r2_two_control_half, r2_two_ratio_vacuum, r2_two_ratio_film_1D, r2_two_ratio_film_2u, r2_two_ratio_film_q4 and r2_two_ratio_film_rich"
+- page: H1.10
+  metric: bracket
+  date: 2026-12-24
+  reason: "value extended, not weakened: the labels now also carry the averaged-rate reading E (E650:inside, E800:inside); the labels of A to D, B, C and the measurement are unchanged"
