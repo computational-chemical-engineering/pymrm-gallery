@@ -51,6 +51,8 @@ class Config:
     common_limit : the ``r_limit`` of the studies with one pore limit for all samples (CHOSEN).
     p_plate : pressure of the plate (atm) that replaces the one of ``at``; None keeps ``at``.
     band15 : factor on the Eq. 15 deviations in the difference that two printed fits are allowed.
+    kappa_wide : factor kappa in the largest weight of the pores wider than the 97.7 % radius (1: straight pores
+        along the flux).
     """
 
     T: float = 298.15
@@ -77,6 +79,7 @@ class Config:
     common_limit: float = 12000.0
     p_plate: float = None
     band15: float = 1.0
+    kappa_wide: float = 1.0
 
 
 C0 = Config()
@@ -99,6 +102,7 @@ class Sample:
     corners: dict = field(default_factory=dict, hash=False)   # key of FITS: half units (dW, dr)
     beta14: float = np.nan                  # printed permeability of the Eq. 14 fit, nan when none is printed
     dev13: tuple = (0.0, 0.0)               # largest deviations of Eq. 13 (min, max)
+    void: float = np.nan                    # printed void fraction eps of the solid
 
     @property
     def r_wide(self):
@@ -133,7 +137,8 @@ def samples(table1, table3):
             (float(m.p_lo_atm), float(m.p_hi_atm)), int(m.N), float(m.s15),
             (float(m.dev15_min_pct) / 100, float(m.dev15_max_pct) / 100), m.s15_Ftest_flag == "1",
             {k: (arr(w, _half_unit), arr(r, _half_unit)) for k, (w, r, _) in cols.items()}, num(t.eq14_beta),
-            (float(m.dev13_min_pct) / 100, float(m.dev13_max_pct) / 100))
+            (float(m.dev13_min_pct) / 100, float(m.dev13_max_pct) / 100),
+            float(t.eps_inf))
     if len(out) != 18 or set(out) != set(t3):
         raise ValueError("Tables I and III do not hold the same 18 samples")
     return out
@@ -209,12 +214,13 @@ def implied_beta(fit, cfg=C0):
 
 
 # ---- range of the permeability that the diffusion fluxes allow --------------------------------------------------------
-def beta_range(gas, reference, pressures, window, r_min, r_max, n_r=800):
+def beta_range(gas, reference, pressures, window, r_min, r_max, n_r=800, volume=None):
     """Smallest and largest permeability of all pore distributions that keep the flux in a window.
 
     Linear programme: weights ``W_j >= 0`` on a logarithmic grid of radii, with
     ``1 + low <= sum W_j g(r_j, p)/N_reference(p) <= 1 + high`` at every pressure. Each column is divided by its
-    largest entry, because the fluxes and the costs span many decades.
+    largest entry, because the fluxes and the costs span many decades. ``volume`` is ``(radius, weight)``: the
+    pores wider than ``radius`` then hold at most ``weight`` in total.
     """
     r = np.geomspace(r_min, r_max, n_r)
     G = gas.unit_flux(r[None, :], pressures[:, None]) / gas.flux(reference, pressures)[:, None]
@@ -222,6 +228,9 @@ def beta_range(gas, reference, pressures, window, r_min, r_max, n_r=800):
     cost = r**2 / 8 * A2 * ATM / scale
     A = np.vstack([G / scale, -G / scale])
     b = np.r_[np.full(len(pressures), 1 + window[1]), np.full(len(pressures), -(1 + window[0]))]
+    if volume is not None:
+        A = np.vstack([A, (r > volume[0]) / scale / volume[1]])
+        b = np.r_[b, 1.0]
     out = []
     for sign in (1, -1):
         o = linprog(sign * cost / cost.max(), A_ub=A, b_ub=b, method="highs")
@@ -239,7 +248,7 @@ def low_pressure(s, cfg):
 _RANGES = {}   # results of the linear programmes, keyed on everything they read
 
 
-def sample_range(s, cfg=C0, gas=None):
+def sample_range(s, cfg=C0, gas=None, volume=None):
     """:func:`beta_range` of one sample under a configuration (each distinct programme is solved once)."""
     gas = gas or Gas(cfg)
     window = {"own": s.dev, "s": (-s.s, s.s)}[cfg.window] if isinstance(cfg.window, str) else cfg.window
@@ -248,9 +257,9 @@ def sample_range(s, cfg=C0, gas=None):
     r_max = cfg.r_limit if cfg.r_limit is not None else cfg.r_factor * (s.r_max if cfg.r_basis == "all" else s.r_wide)
     W, r = s.fits[cfg.reference]
     c = gas.cfg
-    key = (W.tobytes(), r.tobytes(), p.tobytes(), tuple(window), r_min, r_max, cfg.n_r, c.T, c.pair, c.knudsen, c.graham, c.ends)
+    key = (W.tobytes(), r.tobytes(), p.tobytes(), tuple(window), r_min, r_max, cfg.n_r, c.T, c.pair, c.knudsen, c.graham, c.ends, volume)
     if key not in _RANGES:
-        _RANGES[key] = beta_range(gas, (W, r), p, window, r_min, r_max, cfg.n_r)
+        _RANGES[key] = beta_range(gas, (W, r), p, window, r_min, r_max, cfg.n_r, volume)
     return _RANGES[key]
 
 
@@ -551,6 +560,34 @@ def study_common(S, cfg=C0):
                 common_high_max=max(high), n_common_wide=len(wide), n_common_low_wide=len(low_wide))
 
 
+BEYOND = 0.023   # share of the pore volume wider than the second radius of Eq. 16 (1 - 0.977)
+
+
+def volume_limit(s, cfg=C0):
+    """``(radius, weight)``: the 97.7 % radius of Table I and the largest weight that the pores above it can hold."""
+    return float(s.fits["pct"][1][1]), float(cfg.kappa_wide * BEYOND * s.void)
+
+
+def over_volume(s, cfg=C0):
+    """Weight of the printed two-radius fit above the 97.7 % radius over the largest weight of :func:`volume_limit`."""
+    radius, weight = volume_limit(s, cfg)
+    W, r = s.fits["two"]
+    return float(W[r > radius].sum() / weight)
+
+
+def study_volume(S, cfg=C0):
+    """The ranges with one largest pore, when the pores above the 97.7 % radius also fit in the printed pore volume.
+
+    Cunningham's Solid 1 is left out: its 97.7 % radius is larger than ``cfg.common_limit``.
+    """
+    gas, span = Gas(cfg), []
+    for n, s in S.items():
+        if n != CUNNINGHAM:
+            lo, hi = sample_range(s, replace(cfg, r_limit=cfg.common_limit), gas, volume_limit(s, cfg))
+            span.append(hi / lo)
+    return dict(volume_min=min(span), volume_max=max(span))
+
+
 def study_common_split(S, cfg=C0):
     """The split of R2 for every flux window and one pore limit for all samples."""
     t = {(w, lim): study_range(S, replace(cfg, window=v, r_limit=lim, n_r=400)) for w, v in WINDOWS.items() for lim in LIMITS}
@@ -559,6 +596,8 @@ def study_common_split(S, cfg=C0):
 
 #: a solid of three pore sizes (weights, radii in Angstrom) on which the reuse advice is tried
 SYNTHETIC = (np.array([0.1, 0.02, 0.003]), np.array([100.0, 1000.0, 8000.0]))
+#: a little weight at a radius (Angstrom) that the limit of the advice misses
+MISSED = (2e-4, 4e4)
 
 
 def study_advice(S, cfg=C0):
@@ -574,7 +613,15 @@ def study_advice(S, cfg=C0):
     true = implied_beta(SYNTHETIC, cfg)
     q = 0.1 * gas.p_star(cfg.common_limit)
     v = [sample_range(s, replace(cfg, r_limit=cfg.common_limit, p_low=((n, q),)), gas) for n, s in S.items()]
-    return dict(synth_span=hi / lo, synth_low=lo / true, synth_high=hi / true, scan01_common_max=max(b / a for a, b in v))
+    # the same runs stopped at p* of the widest pore
+    narrow = [sample_range(replace(s, p=(q, 10 * q)), replace(cfg, r_limit=cfg.common_limit, p_low=()), gas) for s in S.values()]
+    # the synthetic solid with a little pore wider than the assumed limit
+    wide = (np.r_[W, MISSED[0]], np.r_[r, MISSED[1]])
+    a, z = beta_range(gas, wide, np.geomspace(0.1 * p, p, cfg.n_p), cfg.window, 5.0, r.max(), cfg.n_r)
+    missed = implied_beta(wide, cfg)
+    return dict(synth_span=hi / lo, synth_low=lo / true, synth_high=hi / true, scan01_common_max=max(b / a for a, b in v),
+                narrow_max=max(b / a for a, b in narrow), missed_low=a / missed, missed_high=z / missed,
+                p_tenth=q, p_widest=10 * q)
 
 
 def scan_p_star(S, cfg=C0, f=1.0):
@@ -683,6 +730,7 @@ def run(S, cfg=C0, names=(), p_low=None, widen=1.0, f=1e-3):
         v.update(study_scan(S, cfg), other01_max=max(q), scan1_r2_max=scan_p_star(S, replace(cfg, r_basis="two"), 1.0).max())
     if "common" in names:
         v.update(study_common(S, cfg))
+        v.update(study_volume(S, cfg))
         t = study_common_split(S, cfg)
         v.update(n_common_fail=sum(a >= b for a, b in t.values()))
     if "advice" in names:

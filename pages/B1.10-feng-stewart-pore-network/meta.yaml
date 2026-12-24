@@ -62,7 +62,7 @@ origin_not_consulted:
     note: "Not on disk; the flux model that the paper extends."
 
 pymrm_min_version: "3.4.1"
-runtime_seconds: 56
+runtime_seconds: 61
 datasets:
   - feng-stewart-1973-table1.csv
   - feng-stewart-1973-table2.csv
@@ -85,7 +85,7 @@ agreement: >
   one and the single radius does not. No flux is printed in the paper, so no flux is compared with a measurement.
 
 caveats: >
-  The paper prints no temperature, no gas compositions at the faces and no gas properties: each is CHOSEN and scanned. The upper end of
+  The paper prints no temperature, no gas compositions at the faces and no gas properties: each is CHOSEN; the temperature and the face compositions are scanned. The upper end of
   every permeability range depends on the largest pore allowed. The fits disagree least where the lowest pressure is at or below that at
   which the widest fitted pore has equal Knudsen and molecular diffusivity; how far the fluxes fix the permeability depends on the widest
   pore that the solid can hold. The split of the ranges belongs to a pore limit scaled with each sample's own radii: with one limit for all

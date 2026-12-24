@@ -224,6 +224,41 @@
       "value": 5.127731198759841,
       "rtol": 0.002
     },
+    "volume_min": {
+      "kind": "value",
+      "value": 8.872415147427422,
+      "rtol": 0.002
+    },
+    "volume_max": {
+      "kind": "value",
+      "value": 136.20279007451987,
+      "rtol": 0.002
+    },
+    "narrow_max": {
+      "kind": "value",
+      "value": 2032.6035210188113,
+      "rtol": 0.002
+    },
+    "missed_low": {
+      "kind": "value",
+      "value": 0.3970041020137407,
+      "rtol": 0.002
+    },
+    "missed_high": {
+      "kind": "value",
+      "value": 0.6927431166655423,
+      "rtol": 0.002
+    },
+    "p_tenth": {
+      "kind": "value",
+      "value": 0.00696020676438702,
+      "rtol": 0.002
+    },
+    "p_widest": {
+      "kind": "value",
+      "value": 0.0696020676438702,
+      "rtol": 0.002
+    },
     "n_common_wide": {
       "kind": "exact",
       "value": 17
@@ -572,23 +607,41 @@
     }
   },
   "quoted": {
+    "n_common_wide": [
+      "17"
+    ],
     "common_wide_min": [
       "23"
     ],
     "common_low_max": [
       "147"
     ],
-    "n_common_wide": [
-      "17"
+    "volume_min": [
+      "8.9"
+    ],
+    "volume_max": [
+      "136"
     ],
     "common_cun": [
       "1.3"
     ],
-    "span_high_min": [
-      "10"
+    "span_min": [
+      "1.9"
     ],
-    "n_ten": [
-      "14"
+    "pstar_r": [
+      "8e2"
+    ],
+    "p_tenth": [
+      "0.007"
+    ],
+    "p_widest": [
+      "0.07"
+    ],
+    "scan01_common_max": [
+      "5.1"
+    ],
+    "narrow_max": [
+      "2033"
     ],
     "ratio_high_min": [
       "6.5"
@@ -608,44 +661,20 @@
     "n_low": [
       "4"
     ],
+    "n_ftest_high": [
+      "10"
+    ],
     "n_common_low_wide": [
       "3"
     ],
     "common_low_wide_min": [
       "56"
     ],
-    "pstar_r": [
-      "8e2"
-    ],
-    "n_ftest_high": [
-      "10"
-    ],
-    "n_noflag_high": [
-      "4"
-    ],
-    "ratio_noflag_min": [
-      "7.0"
-    ],
-    "ratio_noflag_max": [
-      "52"
-    ],
     "beta_har_two": [
       "0.84"
     ],
     "beta_har_one": [
       "0.05"
-    ],
-    "scan1_max": [
-      "15.4"
-    ],
-    "scan01_max": [
-      "3.0"
-    ],
-    "n_common_fail": [
-      "20"
-    ],
-    "n_window_fail": [
-      "2"
     ]
   },
   "breaks": {
@@ -921,6 +950,14 @@
     "n_common_low_wide": [
       "sensitivity: dividing value of p_low/p* 0.1 instead of 1.1"
     ],
+    "volume_min": [
+      "sensitivity: flux window +-5 % instead of +-2 %",
+      "sensitivity: one pore limit of 20 000 A instead of 12 000 A"
+    ],
+    "volume_max": [
+      "sensitivity: flux window +-5 % instead of +-2 %",
+      "sensitivity: one pore limit of 20 000 A instead of 12 000 A"
+    ],
     "n_common_fail": [
       "sensitivity: dividing value of p_low/p* 0.1 instead of 1.1"
     ],
@@ -989,6 +1026,22 @@
     ],
     "scan01_common_max": [
       "sensitivity: flux window +-5 % instead of +-2 %",
+      "sensitivity: one pore limit of 20 000 A instead of 12 000 A"
+    ],
+    "narrow_max": [
+      "sensitivity: flux window +-5 % instead of +-2 %",
+      "sensitivity: one pore limit of 20 000 A instead of 12 000 A"
+    ],
+    "missed_low": [
+      "sensitivity: flux window +-5 % instead of +-2 %"
+    ],
+    "missed_high": [
+      "sensitivity: flux window +-5 % instead of +-2 %"
+    ],
+    "p_tenth": [
+      "sensitivity: one pore limit of 20 000 A instead of 12 000 A"
+    ],
+    "p_widest": [
       "sensitivity: one pore limit of 20 000 A instead of 12 000 A"
     ],
     "cun_0.1": [
