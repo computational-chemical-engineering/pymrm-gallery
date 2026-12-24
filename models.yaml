@@ -9269,7 +9269,6 @@ models:
     section: J
     status: published
     page: pages/J3.36-danilov-thin-film-solid-state-cell/
-    page: null
     tier: T2
     priority: P2
     structures: [S4, S10]
@@ -9965,6 +9964,7 @@ models:
       - C1.1
       - B2.3
       - C1.2
+      - J4.19
     note: >
       The seven Exercise 9.15 points are the same points the fit is reported
       against, so that agreement is a goodness of fit; the one empirical claim is
