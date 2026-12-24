@@ -5,7 +5,7 @@ Westerhout et al. (1997) measured how fast molten polyethene and polypropene (`4
 - **Structures:** `S1`, `S11` (batch or single stirred tank; population balance in the chain length)
 - **Reference:** R. W. J. Westerhout, J. Waanders, J. A. M. Kuipers and W. P. M. van Swaaij, Ind. Eng. Chem. Res. 36(6), 1955-1964 (1997), doi `10.1021/ie960501m` (journal page = PDF page + 1954). Second source: R. E. Harmon, G. SriBala, L. J. Broadbelt and A. K. Burnham, Energy & Fuels 35, 6765-6775 (2021), doi `10.1021/acs.energyfuels.1c00342`. Simha and Wall (1952) and the literature sets of Table 1 are cited through these papers, not consulted.
 - **Data:** Tables 1, 4, 5 and 6 as printed (tier 2); points of the model curves of Figs. 9 and 11 and three markers of Fig. 1, DIGITISED (the data file also holds points of Figs. 6 and 10 that the page does not use); independent check values. Each file has a provenance sidecar.
-- **Status:** planned in `models.yaml` (set to published at publication)
+- **Status:** published in `models.yaml`
 - **Runtime:** see `meta.yaml` `runtime_seconds`
 
 ## Finding
