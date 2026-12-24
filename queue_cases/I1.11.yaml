@@ -2,7 +2,7 @@ id: I1.11
 section: I
 priority: P2
 status: unclaimed
-title: "Electrically heated reformer tube: how much of the exit temperature is gas diffusion?"
+title: "Electrically heated reformer tube: how much of the exit temperature rise is gas diffusion?"
 catalog_reference: Wismann et al., Science 364 (2019)
 source_decision: 'DECIDED BY THE PLANNER 2026-12-23 FROM THE PAGE IMAGES (300 PPI). ORIGIN ON DISK, READ IN FULL (SCIENCE 364(6442) 756-759, PAGE = PDF + 755).
   PRINTED: TUBE, COAT, LENGTHS, FEED, PRESSURE, FLOWS; FIG 3 READ FROM ITS VECTOR PATHS. NOT PRINTED: KINETICS, DE, POWER, HEAT FLUX, CARBON CRITERION
