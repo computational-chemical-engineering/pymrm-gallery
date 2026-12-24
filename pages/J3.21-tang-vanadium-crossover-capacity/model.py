@@ -292,18 +292,31 @@ def closed_level(k, c0=2.0, rule="limiting"):
     Returns
     -------
     dict
-        ``negative`` (the negative tank empties), ``fraction`` (capacity over c0 F V; not positive means no level),
-        ``n_neg`` (level of the negative-tank total, mol/L), ``rate`` (1/(S/V s), relaxation).
+        ``negative`` (the tank that loses vanadium is the negative one), ``fraction`` (capacity over c0 F V),
+        ``has_level`` (True when a level above zero exists), ``n_neg`` (level of the negative-tank total, mol/L),
+        ``rate`` (1/(S/V s), relaxation).
+
+    Notes
+    -----
+    Call :func:`level` only where ``has_level`` is True. With the tank that loses chosen by ``k2 + k3 > k4 + k5``
+    (negative tank) or its mirror, the denominator of ``fraction`` exceeds the numerator by ``k2 + k3 - k4 - k5``
+    (``k4 + k5 - k2 - k3``), which is positive. So a positive numerator gives ``0 < fraction < 1`` and a
+    non-positive one gives ``fraction <= 0`` or, when the denominator is negative too, ``fraction > 1`` with a
+    relaxation rate that is negative: the total runs away from the fraction instead of towards it. The two rules
+    "numerator > 0" and "0 < fraction < 1" are therefore the same rule, and ``has_level`` is the first. For
+    ``rule="half"`` the fraction is 1 - |2 n / c0 - 2|, and a level exists where it is positive.
     """
     k2, k3, k4, k5 = (np.asarray(x, float) for x in k)
     neg = k2 + k3 > k4 + k5
     if rule == "half":
         n = 2 * c0 * (k4 + k5) / (k2 + k3 + k4 + k5)
-        return {"negative": neg, "fraction": 1 - np.abs(2 * n / c0 - 2), "n_neg": n, "rate": 0.5 * (k2 + k3 + k4 + k5)}
+        frac = 1 - np.abs(2 * n / c0 - 2)
+        return {"negative": neg, "fraction": frac, "has_level": frac > 0, "n_neg": n, "rate": 0.5 * (k2 + k3 + k4 + k5)}
     rate = np.where(neg, k3 + 2 * k4 - k5, k4 + 2 * k3 - k2)
-    x = np.where(neg, 3 * k4 - k2, 3 * k3 - k5) / rate
+    numerator = np.where(neg, 3 * k4 - k2, 3 * k3 - k5)
+    x = numerator / rate
     n = np.where(neg, 0.5 * c0 * (1 + x), 0.5 * c0 * (3 - x))
-    return {"negative": neg, "fraction": x, "n_neg": n, "rate": rate}
+    return {"negative": neg, "fraction": x, "has_level": numerator > 0, "n_neg": n, "rate": rate}
 
 
 def closed_total(cell, hours, rule="limiting"):
@@ -364,6 +377,7 @@ OPERATING = (("60A", {"current": 60.0}), ("360A", {"current": 360.0}),
 LEVELLED = ("CMV", "N115")
 KNEHR = tuple(d * 1e-12 / 203e-6 * 10 for d in (3.125, 5.93, 5.0, 1.17))  # Knehr et al. (2012), Table V, m2/s over 203 um, in dm/s
 COUNTEREXAMPLE = (3.5e-7, 10e-7, 1e-7, 12e-7)  # CHOSEN, dm/s
+NO_LEVEL_SETS = ((3.5e-7, 10e-7, 1e-7, 12.2e-7), (10e-8, 1e-8, 1e-8, 4e-8))  # CHOSEN, dm/s: a positive fraction, and no level
 
 
 @dataclass(frozen=True)
@@ -393,6 +407,10 @@ class Config:
     defect_one_route: tuple = ()  # fields of Cell changed in the time-stepping route only
     companion_m: int = 32
     knehr_thickness: float = 1.0
+    level_rule: str = "numerator"  # "numerator" (has_level) or "fraction" (the fraction is positive)
+    no_level_size: float = 1.0  # factor on the coefficients of NO_LEVEL_SETS
+    no_level_k2: float = 1.0  # factor on k2 of NO_LEVEL_SETS
+    low_current: float = 60.0  # A, 20 mA/cm2 on 30 dm2: the remixing counts and the sealed cell of Fig. 1b of the paper
 
     # codehealth: allow params -- the membrane, one factor and any fields of Cell to change
     def cell(self, membrane, size=1.0, **changes):
@@ -544,6 +562,19 @@ def study_rule(cfg, data=None):
             "counter_level": 100 * level(near, cfg.m)["q"] / q[0], "counter_level_n": level(near, cfg.m)["n_neg"]}
 
 
+def study_nolevel(cfg, data=None):
+    """Two sets of coefficients with a positive fraction and no level: ``closed_level`` against a march of 3000 cycles."""
+    out, miscalled, kept_end = {}, 0, []
+    for j, k in enumerate(NO_LEVEL_SETS):
+        k = tuple(x * cfg.no_level_size * (cfg.no_level_k2 if i == 0 else 1.0) for i, x in enumerate(k))
+        lev = closed_level(k)
+        y = kept(exact_march(replace(cfg.base, k=k), 3000)["q"][:, 0])[-1]  # % of cycle 1 at the end of the march
+        kept_end.append(y)
+        miscalled += int(bool(has_level(cfg, lev)) != (y > 1.0))
+        out[f"nolevel_fraction_{j + 1}"] = float(lev["fraction"])
+    return out | {"nolevel_miscalled": miscalled, "nolevel_kept": max(kept_end)}
+
+
 def study_ranks(cfg, data=None):
     """Order of the three membranes in time, and what the first ten cycles suggest."""
     q = {mem: cfg.run(cfg.cell(mem), 200)["q"] for mem in MEMBRANES}
@@ -573,20 +604,30 @@ def draw(cfg, s):
             for mem in MEMBRANES}
 
 
+def has_level(cfg, lev):
+    """Where a level exists, by the rule of the configuration: ``has_level`` of :func:`closed_level`, or a positive fraction."""
+    return lev["has_level"] if cfg.level_rule == "numerator" else lev["fraction"] > 0
+
+
 def study_errors(cfg, data=None):
     """What relative errors of 10 and 20 % in every coefficient do to the levels and to cycle 200."""
     out = {}
     for s in (10, 20):
         k = draw(cfg, s / 100)
         lev = {m: closed_level(k[m], rule=cfg.rule) for m in k}
-        frac = {m: np.maximum(lev[m]["fraction"], 0) for m in k}
-        out[f"err{s}_no_level"] = 100 * np.mean(frac["AMV"] == 0)
+        has = {m: has_level(cfg, lev[m]) for m in k}
+        frac = {m: np.where(has[m], lev[m]["fraction"], 0.0) for m in k}
+        out[f"err{s}_no_level"] = 100 * np.mean(~has["AMV"])
         out[f"err{s}_lowest"] = 100 * np.mean((frac["AMV"] <= frac["CMV"]) & (frac["AMV"] <= frac["N115"]))
         for m in LEVELLED:
             out[f"err{s}_other_tank_{m}"] = 100 * np.mean(lev[m]["negative"] != (m == "CMV"))
+        stay = {}
         for m in k:
             q = exact_march(cfg.cell(m), 200, k=k[m])["q"]
             out[f"err{s}_p5_{m}"], out[f"err{s}_p95_{m}"] = np.percentile(100 * q[-1] / q[0], (5, 95))
+            below = 100 * q / q[0] < 95
+            stay[m] = np.where(below.any(0), below.argmax(0), len(q))  # cycles at or above 95 % before the first drop below
+        out[f"err{s}_amv_first_95"] = 100 * np.mean((stay["AMV"] > stay["CMV"]) & (stay["AMV"] > stay["N115"]))  # ties do not count
     return out
 
 
@@ -597,17 +638,20 @@ def study_knehr(cfg, data=None):
 
 
 def study_remix(cfg, data=None):
-    """Cycle at which the kept fraction passes 95 and 90 %, with the smallest distance of a whole cycle to the limit
-    and the smallest ratio of that distance to the error of the march at that cycle (exact route)."""
+    """Cycle at which the kept fraction passes 95 and 90 %, and at the lower current (``low_current``) 95 %, with the
+    smallest distance of a whole cycle to the limit and the smallest ratio of that distance to the error of the
+    march at that cycle (exact route)."""
     out, margin, safety = {}, [], []
-    for mem in MEMBRANES:
-        y = kept(cfg.run(cfg.cell(mem), 200)["q"])
-        error = np.abs(y - kept(exact_march(cfg.cell(mem), 200)["q"][:, 0]))
-        for lim in (95, 90):
-            x = crossing(y, lim)
-            out[f"remix_{lim}_{mem}"] = x
-            margin.append(np.abs(y - lim).min())
-            safety.append((np.abs(y - lim)[1:] / error[1:]).min())  # cycle 1 is 100 % in both routes
+    for tag, changes, limit_list in (("", {}, (95, 90)), ("low_", {"current": cfg.low_current}, (95,))):
+        for mem in MEMBRANES:
+            cell = cfg.cell(mem, **changes)
+            y = kept(cfg.run(cell, 200)["q"])
+            exact = kept(exact_march(cell, 200)["q"][:, 0])
+            error = np.abs(y - exact)
+            for lim in limit_list:
+                out[f"remix_{tag}{lim}_{mem}"] = crossing(y, lim)
+                margin.append(np.abs(exact - lim).min())
+                safety.append((np.abs(y - lim)[1:] / error[1:]).min())  # cycle 1 is 100 % in both routes
     return out | {"remix_margin": min(margin), "remix_safety": min(safety)}
 
 
@@ -631,7 +675,34 @@ def study_start(cfg, data=None):
         mean = exact_march(cell, 200, start=np.array([start_state(a) for a in grid]).T)["q"].mean(0)
         best = int(mean.argmax())  # the best of the 21 shares tried, not an optimum
         out |= {f"best_share_{mem}": float(grid[best]), f"best_mean_{mem}": mean[best]}
-    return out
+    return out | _amv_unequal(cfg)
+
+
+def _amv_unequal(cfg):
+    """AMV from unequal tanks: the level from the lowest start of the scan, and the start at which the level vanishes.
+
+    The start share is ``a`` mol/L in the negative and 4 - a in the positive tank. The factor of the balance is
+    (a + 2 (4 - a)) / a, so the level vanishes at a = 8 / (1 + k2/k4); two levels just inside that share are
+    extrapolated linearly to zero capacity as a check.
+    """
+    amv = cfg.cell("AMV")
+    flip = 8 / (1 + amv.k[0] / amv.k[2])
+    shares = (0.98 * flip, 0.99 * flip)
+    q = [level(replace(amv, start=start_state(a)), cfg.m)["q"] for a in shares]
+    root = shares[1] + q[1] * (shares[1] - shares[0]) / (q[0] - q[1])
+    low = replace(amv, start=start_state(1.5))
+    first = cfg.run(low, 1)["q"][0]
+    return {"amv_start_flip": flip, "amv_start_flip_gap": abs(root - flip),
+            "amv_start15_level_Ah": level(low, cfg.m)["q"], "amv_start15_level_pct": 100 * level(low, cfg.m)["q"] / first}
+
+
+def study_sealed(cfg, data=None):
+    """Nafion 115 at 20 mA/cm2: the capacity of cycle 40 over that of cycle 3, the span of the paper's Fig. 1b, and
+    the same at a tenth of the tank volume."""
+    cell = cfg.cell("N115", current=cfg.low_current)
+    q = cfg.run(cell, 40)["q"]
+    small = cfg.run(replace(cell, volume=0.1 * cell.volume), 40)["q"]
+    return {"sealed_kept": 100 * q[39] / q[2], "sealed_volume_gap": abs((small[39] / small[2]) / (q[39] / q[2]) - 1)}
 
 
 def study_gassing(cfg, data=None):
@@ -666,8 +737,8 @@ def study_companion(cfg, data=None):
 
 
 STUDIES = {f.__name__[6:]: f for f in (
-    study_figures, study_levels, study_size, study_operating, study_corners, study_amv, study_rule, study_ranks,
-    study_errors, study_knehr, study_remix, study_start, study_gassing, study_steps, study_companion)}
+    study_figures, study_levels, study_size, study_operating, study_corners, study_amv, study_rule, study_nolevel, study_ranks,
+    study_errors, study_knehr, study_remix, study_start, study_sealed, study_gassing, study_steps, study_companion)}
 
 
 def run(cfg, names, data):

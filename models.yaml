@@ -9198,12 +9198,13 @@ models:
     slug: tang-vanadium-crossover-capacity
     title: "Tang, Bao and Skyllas-Kazacos (2011): where vanadium crossover leaves the capacity of a flow battery"
     description: >
-      The mixed-tank model of Tang, Bao and Skyllas-Kazacos for a vanadium flow battery whose four vanadium ions cross the
+      The leak model of Tang, Bao and Skyllas-Kazacos for a vanadium flow battery whose four vanadium ions cross the
       membrane and react, cycled between two voltage limits. The page meets the seven end capacities that the paper prints and
-      follows the model past the paper's 200 cycles, without side reactions: the capacity settles for Selemion CMV
-      and for Nafion 115, while the loss of Selemion AMV, with the smallest coefficients, does not stop. A vanadium
-      balance derived on the page gives the reason: with AMV the negative tank loses vanadium at every state of charge. The page
-      also gives the number of cycles between remixings. Water transfer, migration and convection are left out, and no measured data are compared.
+      follows the model from equal tanks past the paper's 200 cycles, without side reactions: the membrane that leaks least,
+      Selemion AMV, fades slowest at first and ends worst, its capacity running down towards zero, while Selemion CMV
+      and Nafion 115 settle at a level. A vanadium balance derived on the page gives the reason: with AMV the negative tank
+      loses vanadium at every state of charge. The page also gives the number of cycles between remixings. Water transfer,
+      migration and convection are left out, and no measured data are compared.
     section: J
     status: planned
     tier: T1

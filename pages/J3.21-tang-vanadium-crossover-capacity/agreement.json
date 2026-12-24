@@ -310,6 +310,50 @@
       "basis": "tolerance",
       "note": "Ah, Newton tolerance 1e-10 against 1e-12, 32 steps"
     },
+    "fig1b_gap": {
+      "kind": "bound",
+      "value": 25.649810033324222,
+      "min": 20.0,
+      "basis": "chosen",
+      "note": "points, model minus the reading of Fig. 1b; each reading within 0.5 mAh, about 1 point of the ratio"
+    },
+    "amv_start_flip_gap": {
+      "kind": "bound",
+      "value": 4.373715830396918e-06,
+      "max": 0.001,
+      "basis": "chosen",
+      "note": "mol/L, level extrapolated to zero from two starts just inside the share, against 8/(1 + k2/k4)"
+    },
+    "sealed_volume_gap": {
+      "kind": "bound",
+      "value": 3.552713678800501e-15,
+      "max": 1e-09,
+      "basis": "identity",
+      "structural": true,
+      "note": "relative, kept fraction at a tenth of the tank volume"
+    },
+    "nolevel_miscalled": {
+      "kind": "exact",
+      "value": 0,
+      "note": "of the two sets with a positive fraction and no level, those called differently by closed_level and by a march of 3000 cycles"
+    },
+    "nolevel_kept": {
+      "kind": "bound",
+      "value": 0.021034217176145086,
+      "max": 1.0,
+      "basis": "chosen",
+      "note": "% of cycle 1 at cycle 3000, larger of the two sets"
+    },
+    "nolevel_fraction_1": {
+      "kind": "value",
+      "value": 2.4999999999999973,
+      "rtol": 1e-09
+    },
+    "nolevel_fraction_2": {
+      "kind": "value",
+      "value": 7.000000000000001,
+      "rtol": 1e-09
+    },
     "err10_lowest": {
       "kind": "bound",
       "value": 100.0,
@@ -563,9 +607,15 @@
       "rtol": 0.0,
       "atol": 0.4
     },
+    "err10_amv_first_95": {
+      "kind": "value",
+      "value": 46.5,
+      "rtol": 0.0,
+      "atol": 5.5
+    },
     "err20_no_level": {
       "kind": "value",
-      "value": 80.60000000000001,
+      "value": 83.6,
       "rtol": 0.0,
       "atol": 5.0
     },
@@ -617,11 +667,32 @@
       "rtol": 0.0,
       "atol": 0.4
     },
+    "err20_amv_first_95": {
+      "kind": "value",
+      "value": 56.00000000000001,
+      "rtol": 0.0,
+      "atol": 5.5
+    },
     "err20_lowest": {
       "kind": "value",
-      "value": 92.30000000000001,
+      "value": 95.3,
       "rtol": 0.0,
       "atol": 2.5
+    },
+    "amv_start_flip": {
+      "kind": "value",
+      "value": 1.6396396396396398,
+      "rtol": 0.0001
+    },
+    "amv_start15_level_Ah": {
+      "kind": "value",
+      "value": 11.55713129088765,
+      "rtol": 0.0001
+    },
+    "amv_start15_level_pct": {
+      "kind": "value",
+      "value": 29.96289427879012,
+      "rtol": 0.0001
     },
     "knehr_kept": {
       "kind": "value",
@@ -632,6 +703,38 @@
       "kind": "value",
       "value": 1.8042661157996585,
       "rtol": 0.0001
+    },
+    "sealed_kept": {
+      "kind": "value",
+      "value": 88.87203225554644,
+      "rtol": 0.0001
+    },
+    "remix_low_95_CMV": {
+      "kind": "value",
+      "value": 6.764810885100236,
+      "rtol": 0.005
+    },
+    "remix_low_95_AMV": {
+      "kind": "value",
+      "value": 15.295701638729973,
+      "rtol": 0.005
+    },
+    "remix_low_95_N115": {
+      "kind": "value",
+      "value": 8.8039546414454,
+      "rtol": 0.005
+    },
+    "last_low_95_CMV": {
+      "kind": "exact",
+      "value": 6
+    },
+    "last_low_95_AMV": {
+      "kind": "exact",
+      "value": 15
+    },
+    "last_low_95_N115": {
+      "kind": "exact",
+      "value": 8
     },
     "remix_95_CMV": {
       "kind": "value",
@@ -817,12 +920,6 @@
     "level_N115": [
       "89"
     ],
-    "amv_kept_1000": [
-      "37"
-    ],
-    "amv_zero_h": [
-      "664"
-    ],
     "last_95_AMV": [
       "66"
     ],
@@ -832,14 +929,23 @@
     "last_95_CMV": [
       "29"
     ],
-    "err10_no_level": [
-      "97"
+    "last_90_N115": [
+      "143"
     ],
-    "err10_p5_CMV": [
-      "64"
+    "last_90_AMV": [
+      "113"
     ],
-    "err10_p95_CMV": [
-      "99"
+    "last_90_CMV": [
+      "66"
+    ],
+    "last_low_95_AMV": [
+      "15"
+    ],
+    "last_low_95_N115": [
+      "8"
+    ],
+    "last_low_95_CMV": [
+      "6"
     ]
   },
   "breaks": {
@@ -975,6 +1081,9 @@
     "c11_wide": [
       "limits 1.9/0.9 V in place of 2.2/0.6 V"
     ],
+    "amv_start_flip_gap": [
+      "reaction (7) makes one V3+"
+    ],
     "level_CMV_60A": [
       "no resistance term (Eq. 12 as printed)",
       "k4 of CMV 2.05e-7"
@@ -1049,39 +1158,62 @@
       "no resistance term (Eq. 12 as printed)",
       "limits 1.9/0.9 V in place of 1.7/1.1 V"
     ],
+    "amv_start_flip": [
+      "k4 of AMV x 1.4"
+    ],
+    "amv_start15_level_Ah": [
+      "no resistance term (Eq. 12 as printed)",
+      "reaction (7) makes one V3+",
+      "k4 of AMV x 1.4",
+      "all coefficients x 2"
+    ],
+    "amv_start15_level_pct": [
+      "no resistance term (Eq. 12 as printed)",
+      "reaction (7) makes one V3+",
+      "k4 of AMV x 1.4",
+      "all coefficients x 2"
+    ],
     "equal_first_CMV": [
       "no resistance term (Eq. 12 as printed)",
+      "reaction (7) makes one V3+",
       "all coefficients x 2"
     ],
     "equal_last_CMV": [
       "no resistance term (Eq. 12 as printed)",
+      "reaction (7) makes one V3+",
       "all coefficients x 2"
     ],
     "equal_mean_CMV": [
       "no resistance term (Eq. 12 as printed)",
+      "reaction (7) makes one V3+",
       "all coefficients x 2"
     ],
     "equal_level_CMV": [
       "no resistance term (Eq. 12 as printed)",
+      "reaction (7) makes one V3+",
       "all coefficients x 2"
     ],
     "shift_first_CMV": [
       "no resistance term (Eq. 12 as printed)",
+      "reaction (7) makes one V3+",
       "all coefficients x 2",
       "unequal starts 0.05 mol/L nearer to equal"
     ],
     "shift_last_CMV": [
       "no resistance term (Eq. 12 as printed)",
+      "reaction (7) makes one V3+",
       "all coefficients x 2",
       "unequal starts 0.05 mol/L nearer to equal"
     ],
     "shift_mean_CMV": [
       "no resistance term (Eq. 12 as printed)",
+      "reaction (7) makes one V3+",
       "all coefficients x 2",
       "unequal starts 0.05 mol/L nearer to equal"
     ],
     "shift_level_CMV": [
       "no resistance term (Eq. 12 as printed)",
+      "reaction (7) makes one V3+",
       "all coefficients x 2",
       "unequal starts 0.05 mol/L nearer to equal"
     ],
@@ -1091,41 +1223,54 @@
     ],
     "equal_last_AMV": [
       "no resistance term (Eq. 12 as printed)",
+      "reaction (7) makes one V3+",
+      "k4 of AMV x 1.4",
       "all coefficients x 2"
     ],
     "equal_mean_AMV": [
       "no resistance term (Eq. 12 as printed)",
+      "reaction (7) makes one V3+",
+      "k4 of AMV x 1.4",
       "all coefficients x 2"
     ],
     "shift_first_AMV": [
       "no resistance term (Eq. 12 as printed)",
+      "k4 of AMV x 1.4",
       "all coefficients x 2",
       "unequal starts 0.05 mol/L nearer to equal"
     ],
     "shift_last_AMV": [
       "no resistance term (Eq. 12 as printed)",
+      "reaction (7) makes one V3+",
+      "k4 of AMV x 1.4",
       "all coefficients x 2",
       "unequal starts 0.05 mol/L nearer to equal"
     ],
     "shift_mean_AMV": [
       "no resistance term (Eq. 12 as printed)",
+      "reaction (7) makes one V3+",
+      "k4 of AMV x 1.4",
       "all coefficients x 2",
       "unequal starts 0.05 mol/L nearer to equal"
     ],
     "equal_first_N115": [
       "no resistance term (Eq. 12 as printed)",
+      "reaction (7) makes one V3+",
       "all coefficients x 2"
     ],
     "equal_last_N115": [
       "no resistance term (Eq. 12 as printed)",
+      "reaction (7) makes one V3+",
       "all coefficients x 2"
     ],
     "equal_mean_N115": [
       "no resistance term (Eq. 12 as printed)",
+      "reaction (7) makes one V3+",
       "all coefficients x 2"
     ],
     "equal_level_N115": [
       "no resistance term (Eq. 12 as printed)",
+      "reaction (7) makes one V3+",
       "all coefficients x 2"
     ],
     "shift_first_N115": [
@@ -1135,27 +1280,33 @@
     ],
     "shift_last_N115": [
       "no resistance term (Eq. 12 as printed)",
+      "reaction (7) makes one V3+",
       "all coefficients x 2",
       "unequal starts 0.05 mol/L nearer to equal"
     ],
     "shift_mean_N115": [
       "no resistance term (Eq. 12 as printed)",
+      "reaction (7) makes one V3+",
       "all coefficients x 2",
       "unequal starts 0.05 mol/L nearer to equal"
     ],
     "shift_level_N115": [
       "no resistance term (Eq. 12 as printed)",
+      "reaction (7) makes one V3+",
       "all coefficients x 2",
       "unequal starts 0.05 mol/L nearer to equal"
     ],
     "best_share_CMV": [
       "no resistance term (Eq. 12 as printed)",
+      "reaction (7) makes one V3+",
       "all coefficients x 2"
     ],
     "best_share_AMV": [
+      "k4 of AMV x 1.4",
       "all coefficients x 2"
     ],
     "best_share_N115": [
+      "reaction (7) makes one V3+",
       "all coefficients x 2"
     ],
     "c5_gap_CMV": [
@@ -1207,6 +1358,17 @@
     ],
     "half_loss_N115": [
       "k3 of Nafion 115 x 1.05"
+    ],
+    "fig1b_gap": [
+      "reaction (3) as V2+ + V5+ -> 2 V4+",
+      "reaction (7) makes one V3+"
+    ],
+    "sealed_volume_gap": [],
+    "sealed_kept": [
+      "reaction (3) as V2+ + V5+ -> 2 V4+",
+      "reaction (7) makes one V3+",
+      "one step per half cycle",
+      "all coefficients x 2"
     ],
     "c8_closed_gap": [
       "rival balance: every ion at half of its tank"
@@ -1294,6 +1456,25 @@
       "one step per half cycle",
       "all coefficients x 2"
     ],
+    "remix_low_95_CMV": [
+      "all coefficients x 2"
+    ],
+    "remix_low_95_AMV": [
+      "all coefficients x 2"
+    ],
+    "remix_low_95_N115": [
+      "one step per half cycle",
+      "all coefficients x 2"
+    ],
+    "last_low_95_CMV": [
+      "all coefficients x 2"
+    ],
+    "last_low_95_AMV": [
+      "all coefficients x 2"
+    ],
+    "last_low_95_N115": [
+      "all coefficients x 2"
+    ],
     "remix_95_CMV": [
       "all coefficients x 2"
     ],
@@ -1355,6 +1536,19 @@
     "c13_companion": [
       "companion with 31 steps"
     ],
+    "nolevel_miscalled": [
+      "level taken as a positive fraction",
+      "sensitivity: all coefficients of the two no-level sets x 0.2"
+    ],
+    "nolevel_kept": [
+      "sensitivity: all coefficients of the two no-level sets x 0.2"
+    ],
+    "nolevel_fraction_1": [
+      "sensitivity: k2 of the two no-level sets x 1.2"
+    ],
+    "nolevel_fraction_2": [
+      "sensitivity: k2 of the two no-level sets x 1.2"
+    ],
     "err10_lowest": [
       "errors twice as large"
     ],
@@ -1390,6 +1584,10 @@
       "errors ten times smaller"
     ],
     "err10_p95_N115": [
+      "errors twice as large",
+      "errors ten times smaller"
+    ],
+    "err10_amv_first_95": [
       "errors twice as large",
       "errors ten times smaller"
     ],
@@ -1429,7 +1627,12 @@
       "errors twice as large",
       "errors ten times smaller"
     ],
+    "err20_amv_first_95": [
+      "errors twice as large",
+      "errors ten times smaller"
+    ],
     "err20_lowest": [
+      "level taken as a positive fraction",
       "errors twice as large",
       "errors ten times smaller"
     ],
@@ -1441,8 +1644,8 @@
     ]
   },
   "rows": {
-    "defined": 32,
-    "recorded": 32
+    "defined": 35,
+    "recorded": 35
   },
   "rows_nan": {
     "amv_zero_h": [

@@ -38,7 +38,7 @@ also_consulted:
     note: "Read for the statements quoted from PDF pages 10 and 11 only, not in full."
 
 pymrm_min_version: "3.4.1"
-runtime_seconds: 127
+runtime_seconds: 166
 datasets:
   - tang-2011-capacity-curves.csv
   - tang-2011-tank-totals.csv
@@ -55,7 +55,9 @@ adds: >
   Little: the model is four ordinary differential equations and needs no spatial operator. pymrm supplies newton with
   bounds, BlockLayout, checks.check_jacobian, checks.observed_orders and checks.find_roots. One Newton solve of a closed
   cycle gives the level without a long march. The level, the condition for it, the course of AMV after cycle 200, the
-  effect of errors in the coefficients and the remixing intervals are the page's own.
+  effect of errors in the coefficients and the remixing intervals are the page's own. The paper already says that AMV
+  declines more slowly at first and ends lower at cycle 200, and that relative values of the coefficients matter
+  (pp. 10741, 10742, 10745).
 
 agreement: >
   The seven end capacities printed in the paper are met within half a unit of their last digit with the printed
