@@ -90,6 +90,16 @@
       "value": 1.3888408149126115,
       "rtol": 0.02
     },
+    "rule_deficit_min": {
+      "kind": "value",
+      "value": 0.018627961845853358,
+      "rtol": 0.02
+    },
+    "rule_deficit_max": {
+      "kind": "value",
+      "value": 0.0833308122243912,
+      "rtol": 0.02
+    },
     "n3_needed_V_min": {
       "kind": "bound",
       "value": 13.231816401013832,
@@ -334,6 +344,16 @@
       "value": 1.4083957272775558,
       "rtol": 0.02
     },
+    "rms_rival_min": {
+      "kind": "value",
+      "value": 0.49879907149052066,
+      "rtol": 0.02
+    },
+    "rms_rival_max": {
+      "kind": "value",
+      "value": 0.7483951324940363,
+      "rtol": 0.02
+    },
     "uniform_ratio_min": {
       "kind": "value",
       "value": 0.7599828830942407,
@@ -342,6 +362,16 @@
     "uniform_ratio_max": {
       "kind": "value",
       "value": 0.9893264093776403,
+      "rtol": 0.02
+    },
+    "rival_u_half_min": {
+      "kind": "value",
+      "value": 0.9562915262383339,
+      "rtol": 0.02
+    },
+    "rival_u_half_max": {
+      "kind": "value",
+      "value": 0.972848947405894,
       "rtol": 0.02
     },
     "rms_equation_unmoved_max": {
@@ -414,6 +444,26 @@
       "value": 1.0467352202401268,
       "rtol": 0.02
     },
+    "fig4_uniform_min": {
+      "kind": "value",
+      "value": 0.5118848981459159,
+      "rtol": 0.02
+    },
+    "fig4_uniform_max": {
+      "kind": "value",
+      "value": 0.784535705465005,
+      "rtol": 0.02
+    },
+    "deklerk_other_ratio_min": {
+      "kind": "value",
+      "value": 0.9833563357701842,
+      "rtol": 0.02
+    },
+    "deklerk_other_ratio_max": {
+      "kind": "value",
+      "value": 1.2028859426859095,
+      "rtol": 0.02
+    },
     "deklerk_other_drop_min": {
       "kind": "value",
       "value": 0.18539359708514724,
@@ -454,6 +504,16 @@
       "value": 0.4036931723764443,
       "rtol": 0.02
     },
+    "deklerk_eps_b": {
+      "kind": "value",
+      "value": 0.3609344626816464,
+      "rtol": 0.02
+    },
+    "deklerk_eps_b_other": {
+      "kind": "value",
+      "value": 0.4,
+      "rtol": 0.02
+    },
     "gain_ratio_min": {
       "kind": "value",
       "value": 1.0462252425527983,
@@ -472,6 +532,26 @@
     "gain_Re4_max": {
       "kind": "value",
       "value": 1.7021962563644935,
+      "rtol": 0.02
+    },
+    "gain_other_ratio_min": {
+      "kind": "value",
+      "value": 1.1603021391468296,
+      "rtol": 0.02
+    },
+    "gain_other_ratio_max": {
+      "kind": "value",
+      "value": 1.4800379384187776,
+      "rtol": 0.02
+    },
+    "gain_other_Re4_min": {
+      "kind": "value",
+      "value": 1.5378914894880311,
+      "rtol": 0.02
+    },
+    "gain_other_Re4_max": {
+      "kind": "value",
+      "value": 2.302480517253773,
       "rtol": 0.02
     },
     "check_values_worst": {
@@ -548,18 +628,28 @@
     ],
     "deklerk_fluid_ratio_max": [
       "marker rule without the no-slip point",
+      "de Klerk's eps_b 0.40 instead of the value where the branches meet",
       "inertial constant 2.5 instead of 1.75"
     ],
     "deklerk_fitted_ratio_min": [
+      "de Klerk's eps_b 0.40 instead of the value where the branches meet",
       "ten times the fitted viscosities",
       "viscosity of the fluid instead of the fitted ones"
     ],
     "deklerk_fitted_ratio_max": [
       "marker rule without the no-slip point",
+      "de Klerk's eps_b 0.40 instead of the value where the branches meet",
       "ten times the fitted viscosities",
       "viscosity of the fluid instead of the fitted ones",
       "fitted viscosity 5 instead of 13 at Re_p 532",
       "inertial constant 2.5 instead of 1.75"
+    ],
+    "rule_deficit_min": [
+      "marker rule without the no-slip point"
+    ],
+    "rule_deficit_max": [
+      "marker rule without the no-slip point",
+      "measured voidage replaced by V's averaged one"
     ],
     "section_spread": [
       "marker rule without the no-slip point"
@@ -616,6 +706,19 @@
       "closed formula: coefficient n halved",
       "profile comparison in a tube 4 d_p wide instead of 9.3"
     ],
+    "rms_rival_min": [
+      "measured voidage replaced by V's averaged one",
+      "ten times the fitted viscosities",
+      "marker offset 0.08 instead of 0.04 (sensitivity)",
+      "exponential with V's decay instead of the steep one (sensitivity)",
+      "inertial constant 2.5 instead of 1.75"
+    ],
+    "rms_rival_max": [
+      "measured voidage replaced by V's averaged one",
+      "ten times the fitted viscosities",
+      "profile comparison in a tube 4 d_p wide instead of 9.3",
+      "exponential with V's decay instead of the steep one (sensitivity)"
+    ],
     "uniform_ratio_min": [
       "uniform flow 30 % too slow",
       "profile comparison in a tube 4 d_p wide instead of 9.3"
@@ -623,6 +726,18 @@
     "uniform_ratio_max": [
       "uniform flow 30 % too slow",
       "profile comparison in a tube 4 d_p wide instead of 9.3"
+    ],
+    "rival_u_half_min": [
+      "measured voidage replaced by V's averaged one",
+      "ten times the fitted viscosities",
+      "profile comparison in a tube 4 d_p wide instead of 9.3",
+      "exponential with V's decay instead of the steep one (sensitivity)"
+    ],
+    "rival_u_half_max": [
+      "measured voidage replaced by V's averaged one",
+      "ten times the fitted viscosities",
+      "profile comparison in a tube 4 d_p wide instead of 9.3",
+      "exponential with V's decay instead of the steep one (sensitivity)"
     ],
     "rms_equation_unmoved_max": [
       "measured voidage replaced by V's averaged one",
@@ -687,11 +802,29 @@
       "ten times the fitted viscosities of Fig. 4",
       "Fig. 2b replaced by V's averaged voidage"
     ],
+    "fig4_uniform_min": [
+      "marker rule without the no-slip point",
+      "uniform flow 30 % too slow"
+    ],
+    "fig4_uniform_max": [
+      "marker rule without the no-slip point",
+      "uniform flow 30 % too slow"
+    ],
+    "deklerk_other_ratio_min": [
+      "ten times the fitted viscosities",
+      "eps_b of de Klerk 0.45 instead of 0.40 (sensitivity)"
+    ],
+    "deklerk_other_ratio_max": [
+      "ten times the fitted viscosities",
+      "eps_b of de Klerk 0.45 instead of 0.40 (sensitivity)"
+    ],
     "deklerk_other_drop_min": [
+      "de Klerk's eps_b 0.40 instead of the value where the branches meet",
       "ten times the fitted viscosities",
       "eps_b of de Klerk 0.45 instead of 0.40 (sensitivity)"
     ],
     "deklerk_other_drop_max": [
+      "de Klerk's eps_b 0.40 instead of the value where the branches meet",
       "ten times the fitted viscosities",
       "eps_b of de Klerk 0.45 instead of 0.40 (sensitivity)"
     ],
@@ -719,23 +852,55 @@
       "measured voidage replaced by V's averaged one",
       "voidage curves exchanged"
     ],
+    "deklerk_eps_b": [
+      "de Klerk's eps_b 0.40 instead of the value where the branches meet"
+    ],
+    "deklerk_eps_b_other": [
+      "eps_b of de Klerk 0.45 instead of 0.40 (sensitivity)"
+    ],
     "gain_ratio_min": [
       "closed formula: coefficient n 20 % low",
       "closed formula: coefficient n halved",
+      "de Klerk's eps_b 0.40 instead of the value where the branches meet",
       "Eq. 8 with b of the deformed spheres, 2.0e-3 (sensitivity)"
     ],
     "gain_ratio_max": [
       "closed formula: coefficient n 20 % low",
       "closed formula: coefficient n halved",
+      "de Klerk's eps_b 0.40 instead of the value where the branches meet",
       "Eq. 8 with b of the deformed spheres, 2.0e-3 (sensitivity)"
     ],
     "gain_Re4_min": [
       "closed formula: coefficient n 20 % low",
-      "closed formula: coefficient n halved"
+      "closed formula: coefficient n halved",
+      "de Klerk's eps_b 0.40 instead of the value where the branches meet"
     ],
     "gain_Re4_max": [
       "closed formula: coefficient n 20 % low",
-      "closed formula: coefficient n halved"
+      "closed formula: coefficient n halved",
+      "de Klerk's eps_b 0.40 instead of the value where the branches meet"
+    ],
+    "gain_other_ratio_min": [
+      "closed formula: coefficient n 20 % low",
+      "closed formula: coefficient n halved",
+      "eps_b of de Klerk 0.45 instead of 0.40 (sensitivity)",
+      "Eq. 8 with b of the deformed spheres, 2.0e-3 (sensitivity)"
+    ],
+    "gain_other_ratio_max": [
+      "closed formula: coefficient n 20 % low",
+      "closed formula: coefficient n halved",
+      "eps_b of de Klerk 0.45 instead of 0.40 (sensitivity)",
+      "Eq. 8 with b of the deformed spheres, 2.0e-3 (sensitivity)"
+    ],
+    "gain_other_Re4_min": [
+      "closed formula: coefficient n 20 % low",
+      "closed formula: coefficient n halved",
+      "eps_b of de Klerk 0.45 instead of 0.40 (sensitivity)"
+    ],
+    "gain_other_Re4_max": [
+      "closed formula: coefficient n 20 % low",
+      "closed formula: coefficient n halved",
+      "eps_b of de Klerk 0.45 instead of 0.40 (sensitivity)"
     ],
     "fig7c_ratio_min": [
       "measured voidage replaced by V's averaged one",
@@ -874,7 +1039,7 @@
     ]
   },
   "rows": {
-    "defined": 32,
-    "recorded": 32
+    "defined": 33,
+    "recorded": 33
   }
 }

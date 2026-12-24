@@ -17,7 +17,7 @@
 # %% [markdown]
 # ---
 # title: "Flow near the wall of a packed tube: closed velocity formula, Brinkman equation and measured voidage (Vortmeyer and Schuster 1983)"
-# description: "How much of the flow in a narrow packed tube passes within half a particle diameter of the wall: the closed formula of Vortmeyer and Schuster gives 1.5 to 1.9 times the share measured in a bed of spheres 9.3 particle diameters wide, uniform flow gives 0.76 to 0.99 times the measured share, and their equation with the measured voidage and fitted viscosities follows the measured profile."
+# description: "How much of the flow in a narrow packed tube passes within half a particle diameter of the wall: the closed formula of Vortmeyer and Schuster gives 1.5 to 1.9 times the share measured in a bed of spheres 9.3 particle diameters wide, uniform flow gives 0.76 to 0.99 times the measured share (measured and model shares integrated in the same way), and their equation with the measured voidage and fitted viscosities follows the measured profile."
 # categories: [sec:D, struct:S3, struct:S10, tier:T1, data:tier4]
 # date: 2026-12-24
 # ---
@@ -27,9 +27,9 @@
 # **Catalog ID:** `D1.8` · **Structures:** `S3`, `S10` · **Tier:** T1
 #
 # **Near the wall of a packed tube the packing is loose, and the gas or liquid runs faster there. For spheres in a tube
-# 9.3 sphere diameters wide, the closed velocity formula of Vortmeyer and Schuster (1983) sends 1.5 to 1.9 times as
+# 9.3 sphere diameters wide, at Reynolds numbers of 4 to 532, the closed velocity formula of Vortmeyer and Schuster (1983) sends 1.5 to 1.9 times as
 # much flow through the outer half sphere diameter as Giese et al. (1998) measured inside the bed (20 to 25 % of the
-# total, integrated here from their figure). Uniform flow gives 0.76 to 0.99 times the measured share, because the fast
+# total, integrated here from their figure, model shares by the same rule). Uniform flow gives 0.76 to 0.99 times the measured share, because the fast
 # stream at the wall and the slow ring behind it largely cancel. Giese et al. found that the equation behind the formula
 # describes their profiles, stream and ring, when it is solved with the measured voidage and a viscosity raised to fit
 # them. So do not take the wall flow of such a bed from the closed formula: solve the equation, with a voidage measured
@@ -95,7 +95,7 @@ def say(text, **v):
 #
 # Spheres cannot pack against a flat wall as they pack against each other. The voidage is 1 at the wall, falls to a
 # minimum about half a particle diameter away and then oscillates. A fluid takes the easy way, so part of the
-# flow slips along the wall. Vortmeyer and Schuster name tubes of 4 to 10 particle diameters as those of chemical reactors (p. 1694);
+# flow runs along the wall. Vortmeyer and Schuster name tubes of 4 to 10 particle diameters as those of chemical reactors (p. 1694);
 # there the outer half particle diameter is a fifth to nearly half of the cross-section.
 #
 # Vortmeyer and Schuster (1983) computed such profiles from the Brinkman equation extended with the Ergun drag
@@ -209,7 +209,8 @@ FIG2A_MARKERS = np.array([np.append(0.0, _m[0]), np.append(1.0, _m[1])])   # the
 # **Share of the flow from the markers.** One CHOSEN rule for all four runs: take both cross-sections together,
 # average points closer than $0.012\,d_p$, set negative distances to 0, add the no-slip point (0, 0) in place of a marker at zero distance, join
 # the points by straight lines, and integrate $u\,(R-r)$ from the wall to $0.5\,d_p$ (constant beyond the last point). A model is
-# sampled at the same points and integrated in the same way, so a ratio compares like with like. Giese et al. report that the flow rates
+# sampled at the same points and integrated in the same way, so a ratio compares like with like. The shares printed for the models in the table of the Results are exact
+# integrals, so they do not divide to the ratios. Giese et al. report that the flow rates
 # obtained by integrating their profiles were a few per cent, 2 to 5, below the metered ones (p. 485).
 
 # %% [markdown]
@@ -345,6 +346,18 @@ print(f"largest number of newton steps in the fitted cases: {NIT}")
 # ### Share of the flow within half a particle diameter of the wall
 
 # %%
+def bed_mean_exponential(c):
+    """Exponential voidage with decay ``rival_k``, wall voidage 0.8 and the bed mean of Fig. 2a."""
+    f = flow(c.bed, c.d_ratio, 800)
+    w = float(f.volume @ np.exp(-c.rival_k * f.z))
+    return ("exponential", (f.mean_voidage() - 0.8 * w) / (1 - w), 0.8, c.rival_k)
+
+
+def flat(c):
+    """Uniform flow as a velocity function."""
+    return lambda z: c.uniform_u * np.ones_like(z)
+
+
 def shares(c):
     """The table of the page: exact shares and ratios to the markers, and their extremes."""
     t = {"markers": [], "formula": [], "formula_ratio": [], "formula_peak": []}
@@ -369,16 +382,16 @@ def shares(c):
                       ("bed_ratio", "bed_fluid_ratio"), ("bed_fit_ratio", "n2_bed_fitted_ratio"),
                       ("K_ratio", "deklerk_fluid_ratio"), ("K_fit_ratio", "deklerk_fitted_ratio")):
         d[name + "_min"], d[name + "_max"] = min(t[key]), max(t[key])
+    area = 1 - ((c.d_ratio / 2 - 0.5) / (c.d_ratio / 2))**2    # exact share of uniform flow
+    over = [q * s / e for key in ("formula", "V", "bed", "bed_fit", "K", "K_fit")
+            for q, s, e in zip(t[key + "_ratio"], t["markers"], t[key])]      # marker rule over exact integral
+    over += [from_markers(r, c, flat(c)) / (c.uniform_u * area) for r, _ in c.fitted]
+    d["rule_deficit_min"], d["rule_deficit_max"] = 1 - max(over), 1 - min(over)
     d["hold_77_532"] = max(t["bed_fit_z"][1:]) / min(t["bed_fit_z"][1:])
     return d, t
 
 
 SH, TAB = shares(BASE)
-
-
-def flat(c):
-    """Uniform flow as a velocity function."""
-    return lambda z: c.uniform_u * np.ones_like(z)
 
 
 def reading(c):
@@ -407,10 +420,14 @@ def profiles(c):
     err = {"equation": [], "uniform": [], "formula": []}
     area = 1 - ((c.d_ratio / 2 - 0.5) / (c.d_ratio / 2))**2
     t = {"uniform_ratio": [], "uniform": [], "unmoved": []}
+    rival, half = bed_mean_exponential(c), []
+    err["rival"] = []
     for re_, m in c.fitted:
         z, v, _ = MARKERS[re_]
         model = {"equation": solve(c.bed, re_, m, 800, c.d_ratio, c.phys).u, "uniform": flat(c),
-                 "formula": M.ClosedFormula(re_, c.d_ratio, c.n_factor).u}
+                 "formula": M.ClosedFormula(re_, c.d_ratio, c.n_factor).u,
+                 "rival": solve(rival, re_, m, 800, c.d_ratio, c.phys).u}
+        half.append(float(model["rival"](np.array([0.5]))[0]))
         for name, u in model.items():
             err[name].append(min(float(np.sqrt(np.mean((u(np.maximum(z + k, 0)) - v)**2)))
                                  for k in np.linspace(-c.marker_offset, c.marker_offset, 81)))
@@ -423,6 +440,7 @@ def profiles(c):
     for name, e in err.items():
         d[f"rms_{name}_min"], d[f"rms_{name}_max"] = min(e), max(e)
     d["uniform_ratio_min"], d["uniform_ratio_max"] = min(t["uniform_ratio"]), max(t["uniform_ratio"])
+    d["rival_u_half_min"], d["rival_u_half_max"] = min(half), max(half)
     d["rms_equation_unmoved_max"] = max(x[0] for x in t["unmoved"])
     d["rms_equation_532_moved"] = min(t["unmoved"][-1][1:])          # moved by 0.01 d_p
     return d, t
@@ -430,9 +448,10 @@ def profiles(c):
 
 def figure4(c):
     """The deformed spheres of Fig. 4 by the same marker rule."""
-    d = {}
+    d, uni = {}, []
     for re_, m in c.fig4:
         data = MARKERS4[re_]
+        uni.append(from_markers(re_, c, flat(c), data=data) / from_markers(re_, c, data=data))
         u = M.ClosedFormula(re_, c.d_ratio, c.n_factor).u
         for suffix, move in (("", 0.0), ("_shifted", -c.axis_offset)):
             if suffix and re_ != 185:
@@ -441,6 +460,7 @@ def figure4(c):
             d[f"fig4_share_Re{re_}{suffix}"] = meas
             d[f"fig4_formula_Re{re_}{suffix}"] = from_markers(re_, c, u, move, data=data) / meas
             d[f"fig4_eq_Re{re_}{suffix}"] = ratio(c.bed4, re_, m, c, move, data)
+    d["fig4_uniform_min"], d["fig4_uniform_max"] = min(uni), max(uni)
     return d
 
 
@@ -458,16 +478,19 @@ def gain(c):
     d["bed_markers_moved_min"], d["bed_markers_moved_max"] = min(moved), max(moved)
     d["mean_voidage_V"] = float(flow(c.v_curve, c.d_ratio, 800, c.phys).mean_voidage())
     d["mean_voidage_bed"] = float(flow(c.bed, c.d_ratio, 800, c.phys).mean_voidage())
-    out = []
-    for dd in (5.0, 7.5, 9.3, 12.0, 15.0, 20.0):
-        for re_ in (100, 200, 300, 400, 532):
-            m = c.eq8[0] * np.exp(c.eq8[1] * re_)
-            route = float(exact(c.klerk, re_, m, c, dd)[0])
-            out.append(M.ClosedFormula(re_, dd, c.n_factor).share() / route)
-    d["gain_ratio_min"], d["gain_ratio_max"] = min(out), max(out)
-    low = [M.ClosedFormula(4, dd, c.n_factor).share()
-           / float(exact(c.klerk, 4, c.eq8[0] * np.exp(c.eq8[1] * 4), c, dd)[0]) for dd in (5.0, 7.5, 9.3, 12.0, 15.0, 20.0)]
-    d["gain_Re4_min"], d["gain_Re4_max"] = min(low), max(low)
+    d["deklerk_eps_b"], d["deklerk_eps_b_other"] = c.klerk[1], c.eps_b_other
+
+    def over_route(curve, re_, dd):
+        """Exact share of the closed formula over that of the equation with de Klerk's curve and Eq. 8."""
+        m = c.eq8[0] * np.exp(c.eq8[1] * re_)
+        return M.ClosedFormula(re_, dd, c.n_factor).share() / float(exact(curve, re_, m, c, dd)[0])
+
+    for tag, curve in (("", c.klerk), ("_other", ("deklerk", c.eps_b_other))):
+        tubes = (5.0, 7.5, 9.3, 12.0, 15.0, 20.0)
+        out = [over_route(curve, re_, dd) for dd in tubes for re_ in (100, 200, 300, 400, 532)]
+        low = [over_route(curve, 4, dd) for dd in tubes]
+        d[f"gain{tag}_ratio_min"], d[f"gain{tag}_ratio_max"] = min(out), max(out)
+        d[f"gain{tag}_Re4_min"], d[f"gain{tag}_Re4_max"] = min(low), max(low)
     return d
 
 
@@ -475,10 +498,10 @@ RD = reading(BASE)
 PR, PT = profiles(BASE)
 F4 = figure4(BASE)
 GA = gain(BASE)
-head = ("| share within $d_p/2$ (ratio to the markers) | " + " | ".join(f"$Re_p$ {r}" for r in RES)
-        + " | ratio with the reading errors |")
+head = ("| share within $d_p/2$, models by exact integral (in brackets: ratio to the markers, both by the marker rule) | "
+        + " | ".join(f"$Re_p$ {r}" for r in RES) + " | marker-rule ratio with the reading errors |")
 lines = [head, "|---|" + "---|" * (len(RES) + 1),
-         "| **measured, markers of Fig. 3** | " + " | ".join(f"**{s:.3f}**" for s in TAB["markers"]) + " | |",
+         "| **measured, markers of Fig. 3, by the marker rule** | " + " | ".join(f"**{s:.3f}**" for s in TAB["markers"]) + " | |",
          f"| uniform flow | " + " | ".join(f"{PR['share_uniform']:.3f} ({q:.2f})" for q in PT["uniform_ratio"])
          + f" | {RD['reading_uniform_min']:.2f} to {RD['reading_uniform_max']:.2f} |"]
 for label, key in (("closed formula", "formula"), ("equation, V's averaged voidage, viscosity of the fluid", "V"),
@@ -495,6 +518,8 @@ for label, key in (("closed formula", "formula"), ("equation, V's averaged voida
     lines.append(f"| {label} | " + " | ".join(f"{s:.3f} ({q:.2f})" for s, q in zip(TAB[key], TAB[key + "_ratio"]))
                  + " | " + f"{span[0]:.2f} to {span[1]:.2f}" + " |")
 display(Markdown("\n".join(lines)))
+say("""For the curves of the table the marker rule gives <<a:.0%>> to <<b:.0%>> less than the exact integral.""",
+    a=SH["rule_deficit_min"], b=SH["rule_deficit_max"])
 # %%
 fig, ax = plt.subplots(1, 3, figsize=(12.5, 4.0))
 zz = np.linspace(0, 2.0, 801)
@@ -535,12 +560,12 @@ $0.04\\,d_p$ (the best move for each model), is <<ea:.2f>> to <<eb:.2f>> for the
 <<ec:.2f>> to <<ed:.2f>> for uniform flow and <<ee:.2f>> to <<ef:.2f>> for the closed formula. Without the move the equation gives <<eu:.2f>> at
 $Re_p$ 532, worse than uniform flow there (<<uu:.2f>>), because a marker sits at zero distance; a move of $0.01\\,d_p$ reverses this (<<em:.2f>>).
 
-**Equation, one change at a time.** V's averaged voidage with the viscosity of the fluid gives <<c:.2f>> to <<d:.2f>> times the
+**Equation, one change at a time.** All ratios here are to the measured share, both by the marker rule. V's averaged voidage with the viscosity of the fluid gives <<c:.2f>> to <<d:.2f>> times the
 measured share, close to the closed formula. Only the voidage changed to the measured one: <<e:.2f>> to
-<<f:.2f>> (this also lowers the mean voidage of the bed from <<mv:.2f>> to <<mb:.2f>>). Only the viscosity changed to the fitted one: <<g:.2f>> to <<h:.2f>>. With de Klerk's correlation, which needs no measurement of
-the bed, and the fitted viscosities: <<i:.2f>> to <<j:.2f>>.
+<<f:.2f>> (this also lowers the mean voidage of the bed from <<mv:.2f>> to <<mb:.2f>>). Only the viscosity changed to the fitted one: <<g:.2f>> to <<h:.2f>>. With de Klerk's correlation, which needs only the voidage far from the
+wall (here <<dk:.3f>>, where its branches meet), and the fitted viscosities: <<i:.2f>> to <<j:.2f>>; with <<eo:.2f>> there: <<oa:.2f>> to <<ob:.2f>>.
 
-**The voidage curve alone is not enough at high Reynolds number.** With de Klerk's correlation and the viscosity of the fluid the ratio at $Re_p$ 532 is <<kk:.2f>>, above the <<ff:.2f>>
+**The voidage curve alone is not enough at high Reynolds number.** With de Klerk's correlation and the viscosity of the fluid the ratio at $Re_p$ 532 is <<kk:.2f>> by the same rule, above the <<ff:.2f>>
 of the closed formula. With the measured voidage it is <<bb:.2f>>.
 
 Vortmeyer and Schuster show the direction themselves: with an oscillating voidage, which they call "more realistic", their flow has a minimum
@@ -556,12 +581,13 @@ inside the bed, p. 1691); in Figs. 2 and 12 the calculated curve is the higher o
     k0=min(len(MARKERS[r][0]) for r in RES), k1=max(len(MARKERS[r][0]) for r in RES), eu=PR["rms_equation_unmoved_max"],
     uu=PT["uniform"][-1], em=PR["rms_equation_532_moved"], ea=PR["rms_equation_min"], eb=PR["rms_equation_max"],
     ec=PR["rms_uniform_min"], ed=PR["rms_uniform_max"], ee=PR["rms_formula_min"], ef=PR["rms_formula_max"],
-    mv=GA["mean_voidage_V"], mb=GA["mean_voidage_bed"])
+    mv=GA["mean_voidage_V"], mb=GA["mean_voidage_bed"], eo=GA["deklerk_eps_b_other"],
+    oa=GA["deklerk_other_ratio_min"], ob=GA["deklerk_other_ratio_max"], dk=GA["deklerk_eps_b"])
 
 # %% [markdown]
 # ### Can a viscosity repair the averaged voidage?
 #
-# The viscosity that makes the equation give exactly the measured share, for both voidage curves:
+# The viscosity that makes the equation give exactly the measured share, both by the marker rule, for both voidage curves:
 
 # %%
 def needed(c, n=400):
@@ -599,13 +625,6 @@ to <<s:.2f>>. With the measured voidage at most <<c:.1f>> times the fitted visco
 # ### How far the comparison can be trusted
 
 # %%
-def bed_mean_exponential(c):
-    """Exponential voidage with decay ``rival_k``, wall voidage 0.8 and the bed mean of Fig. 2a."""
-    f = flow(c.bed, c.d_ratio, 800)
-    w = float(f.volume @ np.exp(-c.rival_k * f.z))
-    return ("exponential", (f.mean_voidage() - 0.8 * w) / (1 - w), 0.8, c.rival_k)
-
-
 def trust(c):
     """Sensitivity of the ratios to the readings, a rival voidage and another drag law."""
     d, t = {}, {}
@@ -642,27 +661,32 @@ say("""- **The markers.** The two cross-sections, integrated apart, differ from 
 - **Which points of Fig. 2a.** With the markers of Fig. 2a alone (voidage 1 at the wall, no point from the drawn line) the equation with
   the fitted viscosities gives <<mm:.2f>> to <<mn:.2f>> times the measured share, and <<ma:.2f>> to <<mb:.2f>> when these markers are moved by their
   reading error of $0.02\\,d_p$. The first minimum is <<e_line:.2f>> on the drawn line and <<e_mark:.2f>> at the lowest marker.
-- **The constant C.** V's averaged voidage with $C=0.309$, the lowest value from their drawn curves (below), gives ratios of <<k0:.2f>> to <<k1:.2f>> with the viscosity
+- **The constant C.** V's averaged voidage with $C=0.309$, the lowest value from their drawn curves (below), gives ratios to the measured share of <<k0:.2f>> to <<k1:.2f>> with the viscosity
   of the fluid. Their text has the voidage reach 1 at the wall (p. 1693), which needs $C=0.552$; the ratios are then <<k2:.2f>> to <<k3:.2f>>.
 - **The fitted viscosities** come from the same profiles. The agreement shows what the equation can describe, not what it predicts.
 - **One bed of spheres, one tube ratio, up to $0.5\\,d_p$.** Giese et al. also measured deformed spheres in the same tube (Fig. 4, p. 487). By the same
   marker rule the closed formula gives <<v6:.2f>>, <<v64:.2f>>, <<v185:.2f>> and <<v430:.2f>> times the measured share there at $Re_p$ 6, 64, 185 and 430: too much in
   three runs of four. With their voidage (Fig. 2b, drawn line) and fitted viscosities the equation gives <<w6:.2f>>, <<w64:.2f>>, <<w185:.2f>> and <<w430:.2f>>. The drawn
   curve of the run at 185 (Fig. 4c) starts about <<off:.2f>> $d_p$ away from the axis; with that taken off, the two ratios there are <<vs:.2f>> and <<ws:.2f>>.
-  The measured shares there are <<sa:.2f>> to <<sb:.2f>>, against <<su:.2f>> for uniform flow: that the stream and the ring largely cancel holds for
-  the bed of spheres only.
+  The measured shares there are <<sa:.2f>> to <<sb:.2f>>; uniform flow gives <<ya:.2f>> to <<yb:.2f>> times them by the same rule,
+  against <<ua:.2f>> to <<ub:.2f>> in the bed of spheres.
 - **The share does not single out the oscillating voidage.** An exponential six times as steep as V's averaged voidage (decay 12 instead of 2, wall
-  voidage 0.8, the mean voidage of the bed kept) gives ratios of <<r0:.2f>>, <<r1:.2f>>, <<r2:.2f>> and <<r3:.2f>> with the fitted viscosities. What fails is V's averaged voidage, not every smooth curve.
-- **The share does not fix the viscosity.** At $Re_p$ 532 a wall voidage of 0.8 with the viscosity of the fluid gives a share of <<l0:.3f>>; a wall voidage of 1 with 13 times
+  voidage 0.8, the mean voidage of the bed kept) gives ratios to the measured share of <<r0:.2f>>, <<r1:.2f>>, <<r2:.2f>> and <<r3:.2f>> with the fitted viscosities. By the share, what fails is V's averaged voidage, not every smooth curve;
+  but this smooth curve has no deep slow ring at $0.5\\,d_p$ (its velocity there is <<h0:.2f>> to <<h1:.2f>> times the mean, while the markers beyond $0.45\\,d_p$
+  lie below <<w:.1f>>), and its profile is not close: the rms difference, taken as above, is <<q0:.2f>> to <<q1:.2f>>, against <<ea:.2f>> to <<eb:.2f>> with the measured voidage.
+- **The share does not fix the viscosity.** At $Re_p$ 532 a wall voidage of 0.8 with the viscosity of the fluid gives a share of <<l0:.3f>> (exact integral); a wall voidage of 1 with 13 times
   that viscosity gives <<l1:.3f>>. Giese et al. found the same trade: the voidage "in the immediate vicinity of the wall has a strong influence on" the
   effective viscosity, with best fits at 4, 8 and 13 for wall voidages of 0.8, 0.9 and 1 (p. 488).
-- **Drag law.** With the law of Molerus (Giese et al., Eq. 3), which they call valid up to a voidage of 0.7 (p. 488), and the same viscosities the ratios are
+- **Drag law.** With the law of Molerus (Giese et al., Eq. 3), which they call valid up to a voidage of 0.7 (p. 488), and the same viscosities the ratios to the measured share, by the same rule, are
   <<m0:.2f>>, <<m1:.2f>>, <<m2:.2f>> and <<m3:.2f>>.""",
     a=TR["section_spread"], b=TR["formula_offset_min"], c=TR["formula_offset_max"], ba=RD["reading_uniform_min"], bc=RD["reading_uniform_max"],
     f=RD["reading_bed_fit_min"], g=RD["reading_bed_fit_max"], mm=GA["bed_markers_ratio_min"], mn=GA["bed_markers_ratio_max"], ma=GA["bed_markers_moved_min"], mb=GA["bed_markers_moved_max"],
+    h0=PR["rival_u_half_min"], h1=PR["rival_u_half_max"], q0=PR["rms_rival_min"], q1=PR["rms_rival_max"],
+    ea=PR["rms_equation_min"], eb=PR["rms_equation_max"], w=np.ceil(10 * max(MARKERS[r][1][MARKERS[r][0] > 0.45].max() for r in RES)) / 10,
     e_line=FIG2A[1][FIG2A[0] < 0.75].min(), e_mark=FIG2A_MARKERS[1][FIG2A_MARKERS[0] < 0.75].min(), off=BASE.axis_offset,
     **{f"v{r}": F4[f"fig4_formula_Re{r}"] for r, _ in FITTED4}, **{f"w{r}": F4[f"fig4_eq_Re{r}"] for r, _ in FITTED4},
-    sa=F4["fig4_share_Re430"], sb=F4["fig4_share_Re185"], su=PR["share_uniform"], vs=F4["fig4_formula_Re185_shifted"], ws=F4["fig4_eq_Re185_shifted"], j0=TAB["markers"][-1], j1=_jump,
+    sa=F4["fig4_share_Re430"], sb=F4["fig4_share_Re185"], ya=F4["fig4_uniform_min"], yb=F4["fig4_uniform_max"],
+    ua=PR["uniform_ratio_min"], ub=PR["uniform_ratio_max"], vs=F4["fig4_formula_Re185_shifted"], ws=F4["fig4_eq_Re185_shifted"], j0=TAB["markers"][-1], j1=_jump,
     k0=min(_low), k1=max(_low), k2=min(_one), k3=max(_one),
     l0=TT["low"][0], l1=TT["low"][1],
     **{f"r{i}": x for i, x in enumerate(TT["rival"])}, **{f"m{i}": x for i, x in enumerate(TT["molerus"])})
@@ -807,8 +831,7 @@ STUDIES = {"reading": reading, "profiles": lambda c: profiles(c)[0], "fig4": fig
            "figure7": lambda c: figure7(c)[0], "identities": identities, "check": check_worst}
 VALUES = {**SH, **NE, **TR, **MX, **VA, **F7, **ID, **RD, **PR, **F4, **GA, **check_worst(BASE)}
 for _name in ("hold_77_532", "deklerk_fluid_ratio_min", "molerus_ratio_max", "bed_error_min", "bed_error_max",
-              "fig4_share_Re6", "fig4_share_Re64", "fig4_share_Re185_shifted",
-              "deklerk_other_ratio_min", "deklerk_other_ratio_max"):
+              "fig4_share_Re6", "fig4_share_Re64", "fig4_share_Re185_shifted"):
     del VALUES[_name]                                   # nothing on the page states them
 CHOSEN = {"basis": "chosen", "note": "threshold set with the planning values known"}
 BOUNDS = {
@@ -839,6 +862,8 @@ ROWS = [
     ("closed formula: coefficient n 20 % low", replace(BASE, n_factor=0.8), ("shares", "trust", "profiles", "fig4", "gain")),
     ("closed formula: coefficient n halved", replace(BASE, n_factor=0.5), ("shares", "profiles", "fig4", "gain")),
     ("marker rule without the no-slip point", replace(BASE, wall_point=False), ("shares", "trust", "fig4")),
+    ("de Klerk's eps_b 0.40 instead of the value where the branches meet", replace(BASE, klerk=("deklerk", 0.40)),
+     ("shares", "gain")),
     ("measured voidage replaced by V's averaged one", replace(BASE, bed=("averaged", 0.33)),
      ("shares", "figure7", "reading", "gain", "profiles")),
     ("voidage curves exchanged", replace(BASE, bed=BASE.v_curve, v_curve=BASE.bed), ("needed", "gain")),
@@ -847,7 +872,7 @@ ROWS = [
     ("ten times the fitted viscosities of Fig. 4", replace(BASE, fig4=tuple((r, 10 * m) for r, m in FITTED4)), ("fig4",)),
     ("Fig. 2b replaced by V's averaged voidage", replace(BASE, bed4=("averaged", 0.33)), ("fig4",)),
     ("axis offset of Fig. 4c 0.16 instead of 0.08" + SENS, replace(BASE, axis_offset=0.16), ("fig4",)),
-    ("uniform flow 30 % too slow", replace(BASE, uniform_u=0.7), ("profiles", "reading")),
+    ("uniform flow 30 % too slow", replace(BASE, uniform_u=0.7), ("profiles", "reading", "fig4")),
     ("profile comparison in a tube 4 d_p wide instead of 9.3", replace(BASE, d_ratio=4.0), ("profiles",)),
     ("markers-only table replaced by the markers and line", replace(BASE, markers_bed=BASE.bed), ("gain",)),
     ("eps_b of de Klerk 0.45 instead of 0.40" + SENS, replace(BASE, eps_b_other=0.45), ("gain",)),
@@ -860,7 +885,7 @@ ROWS = [
     ("needed viscosities in a tube 4 d_p wide instead of 9.3", replace(BASE, d_ratio=4.0), ("needed",)),
     ("marker offset 0.08 instead of 0.04" + SENS, replace(BASE, marker_offset=0.08), ("trust", "reading", "profiles")),
     ("reading error of the voidage 0.06 instead of 0.03" + SENS, replace(BASE, bed_error=0.06), ("trust", "reading")),
-    ("exponential with V's decay instead of the steep one" + SENS, replace(BASE, rival_k=2.0), ("trust",)),
+    ("exponential with V's decay instead of the steep one" + SENS, replace(BASE, rival_k=2.0), ("trust", "profiles")),
     ("wall voidage 0.6 instead of 0.8" + SENS, replace(BASE, low_wall=0.6), ("trust",)),
     ("distances of Fig. 8 divided by 9 mm instead of 8 mm", replace(BASE, drawn_dp=9.0), ("maximum",)),
     ("C fitted with decay 3 instead of 2" + SENS, replace(BASE, fit_decay=3.0), ("maximum",)),
@@ -926,10 +951,13 @@ print(f"run time (here {time.time() - T_START:.0f} s)")
 
 # %%
 say("""In the bed of this page the route with `deklerk_continuous_eps_b()` (<<e0:.3f>>) gives <<a:.1f>> to <<b:.1f>> times the measured share;
-$\\varepsilon_b$ = <<e1:.2f>> instead lowers the ratios by <<c:.1f>> to <<d:.1f>>. Without a measured voidage the two routes differ less: for $D/d_p$ 5 to 20 the closed formula gives
-<<g:.2f>> to <<h:.2f>> times the share of this route at $Re_p$ 100 to 532, and <<p:.1f>> to <<q:.1f>> times at $Re_p$ 4 (de Klerk's curve, Eq. 8 viscosity).""",
+$\\varepsilon_b$ = <<e1:.2f>> instead lowers the ratios by <<c:.1f>> to <<d:.1f>>, to <<oa:.2f>> to <<ob:.2f>>, about those with the measured voidage (all to the markers, both by the marker rule).
+So use the $\\varepsilon_b$ of your own bed. For $D/d_p$ 5 to 20 the closed formula gives <<g:.2f>> to <<h:.2f>> times the share of this route at $Re_p$ 100 to 532 and
+<<p:.1f>> to <<q:.1f>> times at $Re_p$ 4 with $\\varepsilon_b$ = <<e0:.3f>>; with <<e1:.2f>> it gives <<r:.2f>> to <<t:.2f>> and <<u:.1f>> to <<v:.1f>> times (both exact integrals, Eq. 8 viscosity).""",
     e0=EPS_B, a=SH["deklerk_fitted_ratio_min"], b=SH["deklerk_fitted_ratio_max"], e1=BASE.eps_b_other,
-    c=GA["deklerk_other_drop_min"], d=GA["deklerk_other_drop_max"], g=GA["gain_ratio_min"], h=GA["gain_ratio_max"], p=GA["gain_Re4_min"], q=GA["gain_Re4_max"])
+    c=GA["deklerk_other_drop_min"], d=GA["deklerk_other_drop_max"], g=GA["gain_ratio_min"], h=GA["gain_ratio_max"], p=GA["gain_Re4_min"], q=GA["gain_Re4_max"],
+    oa=GA["deklerk_other_ratio_min"], ob=GA["deklerk_other_ratio_max"], r=GA["gain_other_ratio_min"], t=GA["gain_other_ratio_max"],
+    u=GA["gain_other_Re4_min"], v=GA["gain_other_Re4_max"])
 
 # %%
 # Example: a tube of 6 particle diameters, de Klerk's voidage, no data to compare with
@@ -937,7 +965,7 @@ for re_ in (50, 300):
     tube = M.WallFlow(6.0, M.deklerk(EPS_B))
     m_ = 2.0 * np.exp(3.5e-3 * re_)
     print(f"D/d_p 6, Re_p {re_:>3}: share within d_p/2 {tube.solve(re_).share():.3f} (m 1), "
-          f"{tube.solve(re_, m_).share():.3f} (m {m_:.1f}), closed formula {M.ClosedFormula(re_, 6.0).share():.3f}")
+          f"{tube.solve(re_, m_).share():.3f} (m {m_:.1f}), closed formula {M.ClosedFormula(re_, 6.0).share():.3f} (exact integrals)")
 
 # %%
 # Claims: prints every registered number, writes agreement.json for CI, and
