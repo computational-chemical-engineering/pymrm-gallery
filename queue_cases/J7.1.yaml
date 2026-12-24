@@ -1,17 +1,22 @@
 id: J7.1
 section: J
-title: Ceria nonstoichiometry and two-step splitting cycle
 catalog_reference: Bulfin et al., Energy & Fuels 29 (2015)
 priority: P1
 tier: T1
-structures: S1+S2+S10
 status: needs-paper
+title: 'Bulfin et al. (2015): how much steam and sweep gas a ceria cycle needs'
+source_decision: 'DECIDED 2026-12-24 FROM PAGE IMAGES (300 PPI), SECOND PLAN AFTER AN INDEPENDENT PLAN CHECK. ENERGY & FUELS 29 (2015) 1001-1009 [PAGE = PDF
+  + 1000] WITH ITS SUPPORTING INFORMATION (12 PAGES, ON DISK). PRINTED IN FULL: ARTICLE EQS 1-25, TABLE 1; SI EQS 1-27, TABLES 1-2 (TWO EXPONENTS OF CP CEO2 REPAIRED).
+  ALL CURVES OF SI FIGS 1-5 (VECTOR PATHS) AND ARTICLE FIGS 6-8, 10, 11 (DIGITISED) FOLLOW FROM THE PRINTED EQUATIONS IF THE WHOLE EXPONENT OF SI EQ. 22 HAS RT AT THE REDUCTION
+  TEMPERATURE; IT IS PRINTED WITH T_OX. ALSO READ: BULFIN 2019 (COUNTER-CURRENT LIMIT), LIDOR AND BULFIN 2024 (NO CORRECTION). NOT READ: BRENDELBERGER 2015, LI 2018, BULFIN 2013, PANLENER
+  1975. CLAIM A OF THE DERIVATION WAITS FOR A DERIVATION CHECKER. STRUCTURES S4, S5, S10 (CATALOGUE: S1+S2+S10).'
+structures: [S4, S5, S10]
 reference:
   authors:
   - Bulfin, B.
   - Call, F.
   - Lange, M.
-  - Luebben, O.
+  - Lübben, O.
   - Sattler, C.
   - Pitz-Paal, R.
   - Shvets, I. V.
@@ -20,15 +25,18 @@ reference:
   container: Energy & Fuels 29 1001-1009
   doi: 10.1021/ef5019912
 paper:
-  on_disk: null
-  open_access: false
-  checked: '2026-12-13'
+  on_disk: /home/eajfpeters/Zotero/data/storage/B9H8UYJF/Bulfin - 2015 - Thermodynamics of CeO2 Thermochemical Fuel Production.pdf
+  supporting_information: /home/eajfpeters/papers/pymrm-gallery/Bulfin2015-thermodynamics-CeO2-thermochemical-fuel-production-EnergyFuels29-1001-SI.pdf
+  also_read:
+  - /home/eajfpeters/papers/pymrm-gallery/Bulfin2019-thermodynamic-limits-countercurrent-reactor-systems-PCCP21-2186.pdf
+  - /home/eajfpeters/papers/pymrm-gallery/Lidor2024-critical-perspective-two-step-thermochemical-fuel-production-cycles-SolarCompass11-100077.pdf
+  open_access: null
+  checked: '2026-12-24'
 blocker:
-  kind: paper
-  question: ''
-  detail: 'PDF not on disk; requested from zotero on 2026-12-13 (TR09 browser route).
-    Details and all references: docs/catalog-extension-2026-12.yaml.'
+  kind: policy
+  question: 'How is the page published: as worded, after a letter to the corresponding author, or neutral?'
+  detail: 'Blocks PUBLICATION only, not the build. The page says that drawn curves of a named paper do not follow from its printed equation.'
   artifacts: []
-notes: 'Catalogue extension 2026-12-13. Data availability judged from abstracts: confirm
-  the paper prints its equations and data before building.'
-updated: '2026-12-13'
+notes: 'Title page, running heads and doi checked on the PDF; issue 2 in Crossref. Case file error: "Luebben" is Lübben. Cited, not read: Brendelberger et al., Solar Energy 122 (2015)
+  1011-1022, doi 10.1016/j.solener.2015.10.036; Li et al., Energy & Fuels 32 (2018) 10838-10847, doi 10.1021/acs.energyfuels.8b02081, and 10848-10863, doi 10.1021/acs.energyfuels.8b02082.'
+updated: '2026-12-24'
