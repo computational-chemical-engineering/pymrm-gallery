@@ -275,7 +275,7 @@ say("| time | case | printed error | difference of σ | floor L | L / error | le
     "<<t1_count:d>> of 9 entries (all of Cases 1 and 2, and Case 3 at 100 s), by factors of <<sigma_factor_min:.2f>> to <<sigma_factor_max:.2f>>. So these errors "
     "and these standard deviations cannot both be the quantities defined there. Rounding does not explain it: at the least favourable corner the weakest of the seven, Case 3 at "
     "100 s, still has a ratio of <<t1_weakest:.3f>>. Case 3 at 200 and 300 s is above its floor.\n\n"
-    "In Table 2 (small zones merged; no time is printed, its CFD, Case 2 and Case 3 columns are those of Table 1 at 200 s) <<t2_count:d>> of the 4 new columns are below their floor at every corner. The "
+    "In Table 2 (small zones merged; no time is printed, its CFD, Case 2 and Case 3 columns are those of Table 1 at 200 s, except the third moment of Case 3, 0.60e-2 there and 9.68e-3 here; this page does not use the third moment) <<t2_count:d>> of the 4 new columns are below their floor at every corner. The "
     "exception is Case 3', which reaches its floor only within rounding (<<ratio_t200_case3a:.3f>>, least <<corner_t200_case3a:.3f>>).\n\n"
     "As relative errors the floors at 100 s are <<floor_percent_t100_case1:.1f>> % (Case 1) and <<floor_percent_t100_case2:.1f>> % (Case 2), against the printed 15.00 and "
     "16.99 %; at 300 s they are <<floor_percent_t300_case1:.1f>> and <<floor_percent_t300_case2:.1f>> %, against 4.15 and 4.70 %.\n\n"
@@ -352,7 +352,7 @@ say("Excess of the mean rate of a slow A + B over that in the CFD field, from th
 _o = "\n".join(f"| {t - 100} to {t} s | " + " | ".join(f"{B[f'outlet_{c}_{t}']:.3f}" for c in ("CFD",) + M.T1_CASES) + " |" for t in (100, 200, 300))
 _m = "\n".join(f"| {t} s | " + " | ".join(f"{B[f'mean_dev_{c}_{t}']:.4f}" for c in M.T1_CASES) + " |" for t in (100, 200, 300))
 say("**In the mean the order is another.** Distance of the tank mean from the CFD mean:\n\n| time | Case 1 | Case 2 | Case 3 |\n|---|---|---|---|\n" + _m + "\n\n"
-    "The tank balance at constant flow gives the mean outlet fraction from two tank means, $1 - (\\bar x_2 - \\bar x_1)\\,\\tau/(t_2 - t_1)$ with τ = 400 s, if both programs conserve the tracer:\n\n"
+    "The paper notes the high mean of Case 2 (p. 521). The tank balance at constant flow gives the mean outlet fraction from two tank means, $1 - (\\bar x_2 - \\bar x_1)\\,\\tau/(t_2 - t_1)$ with τ = 400 s, if both programs conserve the tracer:\n\n"
     "| interval | CFD | Case 1 | Case 2 | Case 3 |\n|---|---|---|---|---|\n" + _o + "\n\n"
     "In the spread the paper's ranking stands; in the tank mean at 200 and 300 s Case 1 is closest, and the outlet of Case 3 is <<outlet_dev_3_200:.3f>> too low between 100 and 200 s "
     "(Case 1 is off by <<outlet_dev_1_200:.4f>>, Case 2 by <<outlet_dev_2_200:.4f>>; rounding allows 0.0004 on each outlet value).")
@@ -452,7 +452,7 @@ print(f"check_jacobian of the reaction stage: below 1e-6 (here {B['jacobian_erro
 # %% [markdown]
 # ### Claims and break table
 #
-# Each number above is registered with its check. The break table injects one defect or one competing reading at a time and shows which claims fail.
+# Each number above is registered with its check, except the single errors of the dispersion table and of the refinement; there the counts are. The break table injects one defect or one competing reading at a time and shows which claims fail.
 
 # %%
 CH = "chosen"
@@ -613,7 +613,7 @@ print(f"run time (here {time.time() - T_START:.1f} s; " + ", ".join(f"{k} {v:.1f
 # %% [markdown]
 # **What the page does not claim.** That the paper's zone models are wrong, or why the printed errors are small. That the printed standard deviations are checked beyond the two drawn sections at 200 s; at 100 s, the time of the message, nothing is drawn.
 # That the chosen flow is the paper's, or that any number computed on it holds for the paper's tank. That more zones are worse in general. That one way of drawing zones is better than another on the chosen flow.
-# A rate excess once the reactants are used up. That dispersion between zones is a general remedy: for zones so wide that $|u|$ times half their width exceeds the dispersion coefficient, it mostly raised the error.
+# A rate excess once the reactants are used up. That dispersion between zones is a general remedy: for zones so wide that $|u|$ times half their width is more than twice the dispersion coefficient, it mostly raised the error.
 
 # %% [markdown]
 # ## What pymrm adds
@@ -634,15 +634,18 @@ say("Each piece of advice was run on a second flow, the chosen one with the circ
     "gives the floor, with `half` for rounded input. Take both means and standard deviations over the same cells, weighted by volume, not over the list of zones. On the second flow the floor is <<reuse_share_min:.2f>> to <<reuse_share_max:.2f>> of the error.\n"
     "2. **For a slow reaction between two unmixed feeds compare $\\bar x(1-\\bar x) - \\sigma^2$ of both fields** (`slow_rate`). On the second flow it gives the rate excess of the direct average, "
     "<<reuse_rate_100:+.1f>> % at 100 s, to round-off.\n"
-    "3. **Do not use the standard deviation alone.** The floor can be a small part of the error, on both flows.\n"
+    "3. **Do not use the standard deviation alone.** The floor can be a small part of the error, on both flows. The paper says the same: a single parameter is \"certainly not sufficient\" (p. 518).\n"
     "4. **Test dispersion between the zones; do not add it by rule.** The flows between well-mixed zones already spread the tracer like a dispersion of about $|u|$ times the zone width over 2. "
     "On both flows adding $D$ = <<d:.3f>> m²/s lowered the error of 0.2 m zones, where that product is <<scheme_dispersion:.3f>> m²/s on average. On the chosen flow it raised the error of 1 m zones at 200 and 300 s "
     "(at 300 s from <<zd_chosen_big_m1_without_300:.3f>> to <<zd_chosen_big_m1_with_300:.3f>>), on the second flow at all three times, and with $D$ = <<small:.3f>> m²/s it raised the error of 0.2 m zones at all three times "
-    "on the chosen flow and at two of three on the second (table above). In the table above it lowered the error in <<crit_above_lowered:d>> of <<crit_above:d>> cases with $D$ above $|u|$ times half the zone width and raised it in "
-    "<<crit_below_raised:d>> of <<crit_below:d>> with $D$ below.\n\n"
-    "**Your own flow:** replace `stream` in `model.py` by your stream function (same 10 m section, inflow through the left wall and outflow through the right one; tried with the outlet at mid-height; a flow that enters through the outlet port raises `ValueError`, and the fractions must stay between 0 and 1); `delta_zones` takes any properties on a square grid and `zone_matrix` sums the matrix over the zones.\n\n"
+    "on the chosen flow and at two of three on the second (table above). In the table above it lowered the error in <<crit_above_lowered:d>> of <<crit_above:d>> cases with $D$ at <<r_hi:.1f>> times that product, and raised it in "
+    "<<crit_below_raised:d>> of <<crit_below:d>> with $D$ at most <<r_lo:.2f>> times it. The table has nothing in between. For zones of 0.1 m, with $D$ at <<r_fine:.2f>> times the product, "
+    "it lowered the error at 100 s from <<fine_10000_without_100:.3f>> to <<fine_10000_with_100:.3f>>, so on the chosen flow the change lies below 1. "
+    "Here $|u|$ is the mean size of a velocity component (<<u_c:.3f>> m/s), not the mean speed.\n\n"
+    "**Your own flow:** replace `stream` in `model.py` by your stream function and restart the kernel, because results are cached (same 10 m section, inflow through the left wall and outflow through the right one; tried with the outlet at mid-height; a flow that enters through the outlet port raises `ValueError`, and the fractions must stay between 0 and 1); `delta_zones` takes any properties on a square grid and `zone_matrix` sums the matrix over the zones, for a map of 50 x 50 cells.\n\n"
     "**Related pages:** `A2.4` (a chain of tanks, the one-dimensional zone model), `A2.8` (bounds on mixing for a known residence time distribution), `A2.1` (inlet and outlet conditions of a vessel), `A2.9` (micromixing).",
-    c=C0.other_strength, d=C0.dispersion, small=C0.small_dispersion)
+    c=C0.other_strength, d=C0.dispersion, small=C0.small_dispersion, r_hi=C0.dispersion / B["scheme_dispersion"], r_lo=C0.small_dispersion / B["scheme_dispersion"],
+    r_fine=2 * C0.small_dispersion / B["scheme_dispersion"], u_c=2 * B["scheme_dispersion"] / (M.LENGTH / M.M))
 
 # %%
 # Claims: prints every registered number, writes agreement.json for CI, and
