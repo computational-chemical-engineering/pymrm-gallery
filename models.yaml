@@ -10539,7 +10539,8 @@ models:
       transketolase and by 93.9 <!-- claim: printed_ERY --> mM for a transaminase from the lowest to the highest flow rate (read from Fig. 8 of the paper).
       The paper suggests a liquid film around the beads and asks for further investigation. A film that lets through what the first enzyme
       converts changes the constant of the second by at most about 3 <!-- claim: same_ERY_bound --> mM in the same kind of bed, so one such film
-      cannot explain both changes. With a textbook film coefficient a bed-and-bead model gives 0.2 <!-- claim: film_GA_change --> mM for the first
+      cannot explain both falls. The size of the changes is uncertain, as each constant is
+      fitted to only four points. With a textbook film coefficient a bed-and-bead model gives 0.2 <!-- claim: film_GA_change --> mM for the first
       enzyme. The page also fits all 40 digitised conversions with other descriptions that have one Michaelis constant per enzyme. The cause of
       the trend is not established.
     section: I

@@ -21,7 +21,7 @@
       "value": 0.02119642732554894,
       "max": 0.03,
       "basis": "chosen",
-      "note": "mM, as stated in the message"
+      "note": "mM, as stated for the textbook film"
     },
     "same_ERY_max": {
       "kind": "bound",
@@ -274,11 +274,6 @@
       "value": 0.0028068262671032155,
       "rtol": 0.0001
     },
-    "same_ERY_bound_inlet": {
-      "kind": "value",
-      "value": 3.0044971677850967,
-      "rtol": 0.0001
-    },
     "film_capacity_returned": {
       "kind": "value",
       "value": 18.66942589170149,
@@ -379,11 +374,6 @@
       "value": 158.68509553142235,
       "rtol": 0.001
     },
-    "capacity_spread_GA": {
-      "kind": "value",
-      "value": 1.172258152324972,
-      "rtol": 0.001
-    },
     "capacity_spread_ERY": {
       "kind": "value",
       "value": 2.066897235673324,
@@ -432,6 +422,21 @@
     "ERY_film_aicc": {
       "kind": "value",
       "value": -43.3843181190055,
+      "rtol": 0.001
+    },
+    "ERY_bound_film_rms": {
+      "kind": "value",
+      "value": 0.4347508737185448,
+      "rtol": 0.001
+    },
+    "GA_capacity_perflow_rms": {
+      "kind": "value",
+      "value": 0.05473500384174942,
+      "rtol": 0.001
+    },
+    "ERY_capacity_perflow_rms": {
+      "kind": "value",
+      "value": 0.08300972825992034,
       "rtol": 0.001
     },
     "GA_perflow_rms": {
@@ -652,10 +657,6 @@
     "bound_film": [
       "triangles read at the middle of the bounding box"
     ],
-    "same_ERY_bound_inlet": [
-      "ERY tube given the GA capacity",
-      "triangles read at the middle of the bounding box"
-    ],
     "film_capacity_returned": [
       "GA capacity 14 instead of 12.88 mM/min",
       "sensitivity: change of Fig. 8 taken from 5 instead of 2 uL/min"
@@ -730,9 +731,6 @@
     "half_width_ERY_max": [
       "competing reading: all ERY and GA points from Fig. 6 where visible"
     ],
-    "capacity_spread_GA": [
-      "triangles read at the middle of the bounding box"
-    ],
     "capacity_spread_ERY": [
       "competing reading: all ERY and GA points from Fig. 6 where visible"
     ],
@@ -764,6 +762,16 @@
       "points replaced by those of the fitted film law"
     ],
     "ERY_film_aicc": [
+      "triangles read at the middle of the bounding box",
+      "points replaced by those of the fitted film law"
+    ],
+    "ERY_bound_film_rms": [
+      "triangles read at the middle of the bounding box"
+    ],
+    "GA_capacity_perflow_rms": [
+      "triangles read at the middle of the bounding box"
+    ],
+    "ERY_capacity_perflow_rms": [
       "triangles read at the middle of the bounding box",
       "points replaced by those of the fitted film law"
     ],

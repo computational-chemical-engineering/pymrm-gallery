@@ -323,7 +323,6 @@ class Config:
     exact_capacity_factor: float = 1.0      # defect of the exact route only
     protein_ga: float = 0.05                # mg/mL of immobilised enzyme, Fig. 6 caption
     protein_ery: float = 0.4                # mg/mL, the same
-    inlet_share: float = 0.05               # CHOSEN: part of the tube that holds both enzymes in the inlet case
     mba_feed: float = 10.0                  # mM methylbenzylamine, p. 572
     companion: float = 1e-12                # relative change of Km in the round-off companion
 
@@ -390,7 +389,7 @@ def study_scan(cfg, data):
 
 
 def study_same_film(cfg, data):
-    """R2: the film that gives GA its printed constants, applied to ERY; no film resistance at 30 uL/min."""
+    """R2: the film that gives GA the constants of Fig. 8, applied to ERY; no film resistance at 30 uL/min."""
     fig8 = data["fig8"]
     ga = make_model(cfg, make_bed(cfg, "GA", km=fig8["GA"][-1]), "GA")
     ery = make_model(cfg, make_bed(cfg, "ERY", km=fig8["ERY"][-1]), "ERY")
@@ -466,14 +465,8 @@ def study_bound(cfg, data):
         for diff_bead in cfg.scan_diff_bead:
             e = make_model(cfg, make_bed(cfg, "ERY", km=km, capacity=capacity, dp=dp, diff_bead=diff_bead), "ERY")
             changes.append(e.km_app(2.0, ratio * film) - e.km_app(30.0, np.inf))
-    # both enzymes evenly over the first part of the tube: that part has the capacity divided by the share and
-    # the time multiplied by it, and the bound on its film coefficient follows from the same conversion
-    share = cfg.inlet_share
-    inlet_film = -np.log1p(-conversion) / (60 * tau * share)
-    p = product(FEEDS["ERY"], tau * share, capacity / share, km, 60 * ratio * inlet_film)
     return {"bound_conversion": conversion, "bound_film": film, "bound_capacity": capacity,
-            "same_ERY_bound": max(changes), "same_ERY_bound_inlet": lilly_hornby(FEEDS["ERY"], p)[0] - km,
-            "same_ERY_bound_nobead": film_km_app("ERY", capacity, km, ratio * film, 2.0) - km}
+            "same_ERY_bound": max(changes)}
 
 
 SH_CASES = {"GA": ((1e-4, 1e-9), (1.65e-4, 1e-9), (1.65e-4, 3e-10)),
@@ -566,6 +559,7 @@ MODELS = {
     "film": (lambda p, a, t, q: product(a, t, p[1], p[0], p[2] * q**p[3]),
              [(20, 13, 0.3, 0.4), (40, 13, 1.3, 1.0), (8, 20, 0.2, 0.5)],
              [(40, 0.28, 0.007, 0.4), (80, 0.28, 0.028, 1.0), (16, 0.4, 0.005, 0.5), (13, 0.27, 4e-4, 0.8)]),
+    "capacity_perflow": (lambda p, a, t, q: product(a, t, p[1:, None], p[0]), [(50,) + (13,) * 5], [(85,) + (0.28,) * 5]),
     "offset": (lambda p, a, t, q: p[2] + product(a, t, p[1], p[0]), [(300, 50, 0.7), (40, 13, 0.3)],
                [(120, 0.17, 0.06), (80, 0.28, 0.02)]),
     "time": (lambda p, a, t, q: product(a, t + p[2], p[1], p[0]), [(50, 10, 0.3), (120, 13, 0.1)],
@@ -621,7 +615,7 @@ def fit_model(cfg, data, series, name, **kw):
 
 
 def study_fits(cfg, data):
-    """R3: the 20 points of each series described in eight ways."""
+    """R3: the 20 points of each series described in nine ways."""
     out = {"fits": {}}
     for s in SERIES:
         for name in MODELS:
@@ -642,6 +636,14 @@ def study_fits(cfg, data):
         out[f"{s}_offset_step_min"] = -np.diff(kapp).max()
         out[f"{s}_aicc_difference"] = out[f"{s}_offset_aicc"] - out[f"{s}_perflow_aicc"]
     out["ERY_film_over_offset"] = out["ERY_film_rms"] / out["ERY_offset_rms"]
+    # ERY with one Km and one C behind the film of the bound (R2) at 2 to 10 uL/min and no film above: of all film
+    # coefficients at or above the bound at each flow rate these miss the points least
+    conversion = (points(cfg, data, "GA")[0] / FEEDS["GA"]).max()
+    film = np.where(FLOWS <= 10, -min(cfg.film_ratios) * np.log1p(-conversion) / residence_time(2.0), np.inf)[:, None]
+    log_p, time = np.log(points(cfg, data, "ERY")), residence_time(FLOWS)[:, None]
+    r = least_squares(lambda z: (np.log(product(FEEDS["ERY"], time, np.exp(z[1]), np.exp(z[0]), film)) - log_p).ravel(),
+                      np.log([80.0, 0.28]), xtol=1e-12, ftol=1e-12, gtol=1e-12)
+    out["ERY_bound_film_rms"] = np.sqrt(2 * r.cost / log_p.size)
     return out
 
 

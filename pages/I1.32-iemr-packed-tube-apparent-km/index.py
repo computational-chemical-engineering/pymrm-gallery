@@ -17,7 +17,7 @@
 # %% [markdown]
 # ---
 # title: "Abdul Halim, Szita and Baganz (2013): one film cannot explain the apparent Km of two immobilised enzymes"
-# description: "The apparent Michaelis constants of two immobilised enzymes in a packed tube fall with the flow rate. A bed-and-bead model shows that one liquid film around the beads cannot give both changes."
+# description: "The apparent Michaelis constants of two immobilised enzymes in a packed tube fall with the flow rate. A bed-and-bead model shows that one liquid film around the beads cannot give both falls."
 # categories: [sec:I, struct:S3, struct:S8, tier:T3, data:tier4]
 # date: 2026-12-24
 # ---
@@ -231,8 +231,9 @@ say(f"**Abdul Halim, Szita and Baganz (2013) ran two enzymes, one at a time, on 
     f"liquid film around the beads, which a faster flow makes thinner, and call for further investigation. This page computes "
     f"that a film that lets through what the first enzyme converts changes the constant of the second, whose printed capacity "
     f"(maximum rate per tube volume) is {B['capacity_ratio']:.0f} times lower, by at most about {B['same_ERY_bound']:.0f} mM in "
-    f"the same kind of bed. The slower reaction draws too little substrate through the film to lower the concentration behind it, "
-    f"so one such film cannot explain both changes. What causes them is not established.**")
+    f"the same kind of bed. The slower reaction draws too little substrate through the film to lower the concentration behind it by much, "
+    f"so one such film cannot explain both falls. Their size is uncertain, as each constant is fitted to only four points, "
+    f"and their cause is not established.**")
 say(f"**Where it holds.** The statement on one film for both enzymes assumes the same beads, tube and flow rates for both "
     f"enzymes, both enzymes over the same part of the tube, a film coefficient for the second substrate of at least "
     f"{min(C0.film_ratios):.1f} times that of the first, and no film resistance at all at 30 µL/min, which favours the film most. "
@@ -242,9 +243,9 @@ say(f"**Where it holds.** The statement on one film for both enzymes assumes the
     f"the correlation gives {BED.sherwood(2.0):.2f} for the base bead. The second enzyme would need {B['sh_needed_ERY_min']:.4f} "
     f"to {B['sh_needed_ERY_max']:.4f}. These Sherwood numbers hold for an enzyme spread evenly along the tube: if it sat only "
     f"near the inlet, the same film would act on a faster local reaction and change the first constant more. The bound on the "
-    f"second does not depend on this, as long as both occupy the same part of the tube, evenly over it: with both in the first "
-    f"{100 * C0.inlet_share:.0f} % of the length the exact integral without a bead gives {B['same_ERY_bound_inlet']:.2f} mM, "
-    f"and {B['same_ERY_bound_nobead']:.2f} mM with the enzyme along the whole tube.")
+    f"second does not depend on this, as long as both occupy the same part of the tube, evenly over it: without the bead the outlet "
+    f"depends on capacity and film coefficient only through $C\\tau$ and $k_f a\\,\\tau$ of the active part, and the conversion fixes "
+    f"the lower limit of $k_f a\\,\\tau$, so a shorter part changes neither.")
 
 # %% [markdown]
 # ### R1. Film and bead with a textbook coefficient
@@ -297,9 +298,10 @@ say(f"**A bound needs no kinetics.** The liquid loses $k_f a\\,(C_b - c_s) \\le 
     f"the largest capacity of the five ERY lines ({B['bound_capacity']:.2f} mM/min), the 30 µL/min constant of Fig. 8 as the constant "
     f"without a film and the worst bead size and bead diffusivity of the scan, the ERY change is at most {B['same_ERY_bound']:.2f} mM.")
 say(f"Another reading does not rescue one film. The transaminase tube held {B['protein_ratio']:.0f} times more protein (0.4 against "
-    f"0.05 mg/mL, Fig. 6): a film that many times thicker, with a coefficient that many times lower than at the ratio "
-    f"{C0.film_ratios[1]:.3f}, changes the ERY constant by "
-    f"{B['same_ERY_thick']:.1f} mM.")
+    f"0.05 mg/mL, Fig. 6). A film that many times thicker than the one that gives GA its constant (ratio {C0.film_ratios[1]:.3f}) changes "
+    f"the ERY constant by {B['same_ERY_thick']:.1f} mM, and one that many times thicker than the film of the bound (exact integral "
+    f"without a bead) by {M.film_km_app('ERY', B['bound_capacity'], DATA['fig8']['ERY'][-1], min(C0.film_ratios) * B['bound_film'] / B['protein_ratio'], 2.0) - DATA['fig8']['ERY'][-1]:.0f} mM, "
+    f"against {B['printed_ERY']:.0f} mM in Fig. 8.")
 say("| bed | GA, Sh needed | GA change at Sh = 0.1, mM | at 0.01 | ERY, Sh needed | ERY change at Sh = 0.1, mM | at 0.01 |\n|---|---|---|---|---|---|---|\n"
     + "".join(f"| {n} | {B['sh_needed_GA'][i]:.3f} | {B['sh_change_GA_0.1'][i]:.1f} | {B['sh_change_GA_0.01'][i]:.0f} | {B['sh_needed_ERY'][i]:.5f} | "
               f"{B['sh_change_ERY_0.1'][i]:.2f} | {B['sh_change_ERY_0.01'][i]:.1f} |\n"
@@ -347,11 +349,14 @@ say(f"The repeated fit returns Fig. 8 to within {100 * B['refit_dev_GA']:.1f} % 
     f"the half widths run from {B['half_width_GA_min']:.0f} to {B['half_width_GA_max']:.0f} mM for GA and from {B['half_width_ERY_min']:.0f} to {B['half_width_ERY_max']:.0f} mM for ERY. "
     f"The paper calls $C$ nearly constant (p. 573); for ERY the capacity from the lines is {B['capacity_spread_ERY']:.1f} times larger at 30 than at "
     f"2 µL/min, where it rises at every step in flow; for GA that ratio is {B['capacity_end_ratio_GA']:.2f}, with no trend.")
-say(f"From the two end lines alone (2 and 30 µL/min) the fall of the constant is {B['fall_GA']:.0f} ± {B['fall_GA_half']:.0f} mM for GA, not resolved, "
-    f"and {B['fall_ERY']:.0f} ± {B['fall_ERY_half']:.0f} mM for ERY, not resolved either (95 %, each line with its own residual variance, "
-    f"Welch degrees of freedom). The 20 points of a series do not allow "
-    f"one Km with one C in plug flow: that misses them by {100 * B['GA_one_rms']:.1f} % (GA) and {100 * B['ERY_one_rms']:.1f} % (ERY), "
-    f"rms of the logarithm of the product.")
+say(f"From the two end lines alone (2 and 30 µL/min) the fall of the constant is {B['fall_GA']:.0f} ± {B['fall_GA_half']:.0f} mM for GA and "
+    f"{B['fall_ERY']:.0f} ± {B['fall_ERY_half']:.0f} mM for ERY (95 %, each line with its own residual variance, Welch degrees of freedom): four points per "
+    f"line do not resolve either. The 20 points of a series together do exclude one Km with one C in plug flow: that misses them by "
+    f"{100 * B['GA_one_rms']:.1f} % (GA) and {100 * B['ERY_one_rms']:.1f} % (ERY), rms of the logarithm of the product, against {100 * B['GA_perflow_rms']:.1f} and "
+    f"{100 * B['ERY_perflow_rms']:.1f} % with a Km per flow rate. They do not settle whether the constant, the capacity or both change: one Km with a capacity per flow rate misses them by "
+    f"{100 * B['GA_capacity_perflow_rms']:.1f} and {100 * B['ERY_capacity_perflow_rms']:.1f} %, about as little.")
+say(f"**The verdict on one film does not rest on the size of the falls.** With one Km, one C and any film coefficient at or above the bound of R2 at each "
+    f"flow rate, the best fit still misses the 20 ERY points by {100 * B['ERY_bound_film_rms']:.1f} %.")
 say(f"The product does not go to zero with the residence time. At 300 mM ERY at most {100 * B['conversion_300']:.2f} % of the ERY and "
     f"{100 * B['conversion_mba']:.1f} % of the methylbenzylamine is converted, so with a constant capacity the rate would be nearly the same at every flow rate; the mean rate $P/\\tau$ rises "
     f"{B['mean_rate_ratio']:.2f} times from 2 to 30 µL/min. The offset line in the figure is fitted to all 20 ERY points; at 300 mM and 2 µL/min it lies "
@@ -359,7 +364,8 @@ say(f"The product does not go to zero with the residence time. At 300 mM ERY at 
 
 # %%
 LABEL = {"one": "one Km, one C", "perflow": "one Km per flow rate, one C (the paper's reading)", "perflow_capacity": "Km and C per flow rate",
-         "film": "one Km, one C, film coefficient $aQ^n$", "offset": "one Km, one C, constant product offset",
+         "film": "one Km, one C, film coefficient $aQ^n$", "capacity_perflow": "one Km, C per flow rate",
+         "offset": "one Km, one C, constant product offset",
          "time": "one Km, one C, constant extra time", "capacity_flow": "one Km, C proportional to $Q^m$", "bypass": "one Km, one C, bypass"}
 say("| description | constants | GA rms, % | GA AICc | ERY rms, % | ERY AICc |\n|---|---|---|---|---|---|\n"
     + "".join(f"| {LABEL[n]} | {B['fits']['GA', n]['constants'].size} | " + " | ".join(
@@ -375,7 +381,7 @@ say(f"Three descriptions with a Michaelis constant that does not depend on flow 
     f"{B['offset_km_GA']:.0f} and {B['offset_km_ERY']:.0f} mM, above every value of Fig. 8. The description fits; that does not make it likely. "
     f"The film law misses the ERY points by "
     f"{100 * B['ERY_film_rms']:.0f} %, {B['ERY_film_over_offset']:.1f} times the offset. **None of these is a cause**: they show what the points can and cannot tell apart. "
-    f"With all points taken from Fig. 6 the difference between offset and paper is {B['GA_fig6_aicc_difference']:.1f} (GA) and {B['ERY_fig6_aicc_difference']:.1f} (ERY, the three markers that Fig. 6b does not show taken from Fig. 7b); "
+    f"With all points taken from Fig. 6 the difference between offset and paper is {B['GA_fig6_aicc_difference']:.1f} (GA) and {B['ERY_fig6_aicc_difference']:.1f} (ERY, the three hidden or half-covered markers of Fig. 6b taken from Fig. 7b); "
     f"from Fig. 7 it is {B['GA_fig7_aicc_difference']:.1f} and {B['ERY_fig7_aicc_difference']:.1f}.")
 say("The paper's fit, applied to the offset description, which has one Km, returns a constant that falls with flow by itself:\n\n| flow, µL/min | "
     + " | ".join(f"{q:.0f}" for q in M.FLOWS) + " |\n|---|---|---|---|---|---|\n"
@@ -421,7 +427,7 @@ say(f"**Digitised points.** Each point of Fig. 7 has two coordinates, and $P/(1-
 CH = "chosen"
 SPEC = [  # (name, kind, options)
     ("scan_GA_change_max", "bound", dict(max=5.0, basis=CH, note="mM, a tenth of the 47.9 read from Fig. 8")),
-    ("scan_ERY_change_max", "bound", dict(max=0.03, basis=CH, note="mM, as stated in the message")),
+    ("scan_ERY_change_max", "bound", dict(max=0.03, basis=CH, note="mM, as stated for the textbook film")),
     ("same_ERY_max", "bound", dict(max=5.0, basis=CH, note="mM, largest over the three film ratios")),
     ("same_ERY_ratio", "bound", dict(min=100.0, basis=CH, note="ERY change of Fig. 8 over the largest computed one")),
     ("same_ERY_bound", "bound", dict(max=5.0, basis=CH, note="mM, no kinetics of the first enzyme; DIGITISED conversion")),
@@ -451,13 +457,14 @@ SPEC = [  # (name, kind, options)
 VALUES = {  # plain values: relative tolerance, names
     1e-4: ["printed_GA", "printed_ERY", "capacity_ratio", "film_GA_change", "scan_GA_max_value", "scan_ERY_max_value",
            "same_film_needed", "same_ERY_same", "same_ERY_scaled", "same_ERY_half", "same_ERY_ga_capacity", "same_ERY_thick",
-           "bound_conversion", "bound_film", "same_ERY_bound_inlet", "film_capacity_returned", "matched_ERY_same",
+           "bound_conversion", "bound_film", "film_capacity_returned", "matched_ERY_same",
            "matched_ERY_scaled", "matched_ERY_half", "sh_needed_GA_min", "sh_needed_GA_max", "sh_needed_ERY_min",
            "sh_needed_ERY_max", "sh_change_ERY_max", "bypass_GA", "treated_ERY", "bypass_ERY_change", "change_extrapolated",
            "conversion_300", "conversion_mba", "mean_rate_ratio"],
-    1e-3: ["refit_dev_GA", "refit_dev_ERY", "half_width_GA_max", "half_width_ERY_max", "capacity_spread_GA",
+    1e-3: ["refit_dev_GA", "refit_dev_ERY", "half_width_GA_max", "half_width_ERY_max", 
            "capacity_spread_ERY", "capacity_end_ratio_GA", "fall_GA", "fall_GA_half", "fall_ERY", "fall_ERY_half",
-           "GA_one_rms", "ERY_one_rms", "ERY_film_rms", "ERY_film_aicc"]
+           "GA_one_rms", "ERY_one_rms", "ERY_film_rms", "ERY_film_aicc",
+           "ERY_bound_film_rms", "GA_capacity_perflow_rms", "ERY_capacity_perflow_rms"]
           + [f"{s}_{n}_{q}" for s in M.SERIES for n in ("perflow", "offset") for q in ("rms", "aicc")]
           + [f"{s}_{q}" for s in M.SERIES for q in ("offset", "offset_rms_km100", "offset_rms_km1000", "aicc_difference")]
           + [f"offset_{q}" for q in ("km_GA", "km_ERY", "share_GA_min", "share_GA_max", "share_ERY_min", "share_ERY_max")]
@@ -539,7 +546,9 @@ print(f"run time (here {time.time() - T_START:.0f} s; " + ", ".join(f"{k} {v:.1f
 #
 # - **Before reading a flow-dependent $K_{m(app)}$ as a film, compute the change that the same film gives another reaction in the
 #   same bed.** Find the film coefficient from the first reaction with `one_root` and `film_km_app` (or `BedAndBead` when the bead interior
-#   counts; for your own feeds pass `feeds=` to `film_km_app`, which then does not read the series name), then apply it to the second. If the second reaction shows a much larger change, one film is not the common cause.
+#   counts; for your own feeds pass `feeds=` to `film_km_app`, which then does not read the series name). Take the capacity and the constant
+#   fitted at the highest flow rate, where the film counts least; the film coefficient then comes out too high if a film is still felt there, but
+#   the change it predicts for the second reaction stays close. Then apply the film to the second. If the second reaction shows a much larger change, one film is not the common cause.
 # - **Plot product against residence time, look whether it goes through zero, and measure a blank.** Do this at low conversion: at higher
 #   conversion the curve bends and a straight line through the first points misses zero without any offset. If the blank is the same in every sample,
 #   subtract it before the fit.

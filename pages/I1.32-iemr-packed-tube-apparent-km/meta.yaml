@@ -36,7 +36,7 @@ origin_not_consulted:
     note: "Not read; cited by the paper for film diffusion or channelling."
 
 pymrm_min_version: "3.4.1"
-runtime_seconds: 60
+runtime_seconds: 59
 datasets:
   - abdulhalim2013-ga-points.csv
   - abdulhalim2013-ery-points.csv
