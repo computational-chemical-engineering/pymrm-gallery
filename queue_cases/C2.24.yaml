@@ -29,3 +29,6 @@ blocker: null
 notes: 'The old note asked whether equations and data are printed: equations yes, jet data no. Misprints: Eq. 44 plus sign before the reverse term; Eq. 24 against Eqs 25 and 29 sign of r;
   Eq. 20 [CO=]; Table 5 cites Eqs (6.4) and (6.5) for (42) and (43). QUESTIONS A PUBLISHED RESULT: rule of card gallery-critical-pages.'
 updated: '2026-12-24'
+correction_search: >-
+  CORRECTION SEARCH 2026-12-24: Crossref has no update, erratum or relation for doi 10.1016/j.ces.2003.08.014 (record and updates filter); one
+  web search found none. The publisher page was not checked.

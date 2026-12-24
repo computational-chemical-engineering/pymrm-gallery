@@ -1,0 +1,53 @@
+dataset_id: aboudheir-2003-fig7
+title: 'Fig. 7 of Aboudheir et al. (2003): apparent rate constant against free MEA, 293 to 333 K'
+status: complete
+source:
+  authors:
+  - Aboudheir, A.
+  - Tontiwachwuthikul, P.
+  - Chakma, A.
+  - Idem, R.
+  year: 2003
+  title: Kinetics of the reactive absorption of carbon dioxide in high CO2-loaded, concentrated aqueous monoethanolamine
+    solutions
+  container: Chemical Engineering Science 58, 5195-5210
+  doi: 10.1016/j.ces.2003.08.014
+  access: Publisher PDF held outside the repository, lawful access. No PDF and no page image is stored in this repository.
+  licence: all rights reserved (facts extracted; no figure or page image is reproduced)
+acquisition:
+  method: digitised
+  figure: Fig. 7, journal page 5203
+  tool: native bitmap of the PDF; legend symbols matched as templates (numpy)
+  procedure: Bitmap figure. Marker centres by template fit of the five legend symbols, axes from all ticks. Read
+    without knowledge of any earlier reading or of a model.
+  resolution: one pixel is 0.3 % in free MEA and 0.6 % in kapp; calibration residual 1.2 pixels rms
+  estimated_error: 2 pixels for a clean marker, 4 for a stacked one, plus calibration; per row in the file
+  completeness: 75 markers, a lower bound where symbols of one kind are stacked. At 333 K it misses the lowest marker
+    of the loaded solution near 2.15 mol/dm3 that Fig. 8 shows.
+  operator: Claude Opus 5.6 (assisted)
+  date: '2026-12-24'
+conditions: Laminar jet, CO2 at atmospheric pressure. Series, total MEA and loading are not printed per marker.
+notes: 'The page uses 293 to 323 K from this file and 333 K from Fig. 8. Two crosses at 323 K near 2.17 mol/dm3
+  are flagged uncertain: triangles of 313 K may explain the same ink.'
+columns:
+- name: T_K
+  unit: K
+  description: temperature
+- name: free_MEA_mol_dm3
+  unit: mol/dm3
+  description: free MEA
+- name: kapp_1_s
+  unit: 1/s
+  description: apparent first-order rate constant
+- name: err_free_MEA
+  unit: mol/dm3
+  description: reading error, absolute
+- name: err_kapp
+  unit: 1/s
+  description: reading error, absolute
+- name: uncertain
+  unit: '-'
+  description: 1 when the marker could not be separated with certainty from another symbol
+- name: note
+  unit: '-'
+  description: overlap and fit remarks of the reader

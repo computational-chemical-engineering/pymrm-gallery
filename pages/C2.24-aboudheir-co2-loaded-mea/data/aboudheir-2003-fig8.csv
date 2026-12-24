@@ -1,0 +1,28 @@
+T_K,free_MEA_mol_dm3,kapp_1_s,err_free_MEA,err_kapp,uncertain,note
+333,0.3305,5232,0.0023,48,0,"partial overlap with neighbour in same column (vector, centres exact)"
+333,0.3305,4854,0.0023,45,0,"partial overlap with neighbour in same column (vector, centres exact)"
+333,0.3305,4741,0.0023,44,0,identical-coordinates:drawn 2 times in PDF (one marker or duplicate points)
+333,0.3305,4741,0.0023,44,0,identical-coordinates:drawn 2 times in PDF (one marker or duplicate points)
+333,0.3305,4621,0.0023,43,0,"partial overlap with neighbour in same column (vector, centres exact)"
+333,0.5597,8154,0.0039,75,0,identical-coordinates:drawn 2 times in PDF (one marker or duplicate points)
+333,0.5597,8154,0.0039,75,0,identical-coordinates:drawn 2 times in PDF (one marker or duplicate points)
+333,0.5597,7948,0.0039,73,0,"partial overlap with neighbour in same column (vector, centres exact)"
+333,2.1696,60004,0.0150,553,0,"partial overlap with neighbour in same column (vector, centres exact)"
+333,2.1696,58592,0.0150,540,0,"partial overlap with neighbour in same column (vector, centres exact)"
+333,2.1696,53093,0.0150,489,0,
+333,3.1004,91330,0.0214,841,0,"partial overlap with neighbour in same column (vector, centres exact)"
+333,3.1004,86931,0.0214,801,0,"partial overlap with neighbour in same column (vector, centres exact)"
+333,3.1004,84732,0.0214,780,0,"partial overlap with neighbour in same column (vector, centres exact)"
+333,3.8946,105888,0.0269,975,0,
+333,1.4358,45794,0.0099,422,0,"partial overlap with neighbour in same column (vector, centres exact)"
+333,1.4358,44631,0.0099,411,0,"partial overlap with neighbour in same column (vector, centres exact)"
+333,1.4358,43588,0.0099,401,0,"partial overlap with neighbour in same column (vector, centres exact)"
+333,2.1401,86931,0.0148,801,0,"partial overlap with neighbour in same column (vector, centres exact)"
+333,2.1401,82745,0.0148,762,0,"partial overlap with neighbour in same column (vector, centres exact)"
+333,2.1401,76774,0.0148,707,0,"partial overlap with neighbour in same column (vector, centres exact)"
+333,4.0625,182114,0.0281,1677,0,"partial overlap with neighbour in same column (vector, centres exact)"
+333,4.0625,168972,0.0281,1556,0,"partial overlap with neighbour in same column (vector, centres exact)"
+333,4.0625,165023,0.0281,1520,0,"partial overlap with neighbour in same column (vector, centres exact)"
+333,5.4833,313267,0.0379,2885,0,"partial overlap with neighbour in same column (vector, centres exact)"
+333,5.4833,298180,0.0379,2746,0,"partial overlap with neighbour in same column (vector, centres exact)"
+333,5.4833,276662,0.0379,2548,0,"partial overlap with neighbour in same column (vector, centres exact)"
