@@ -52,16 +52,18 @@ validation:
 
 adds: >
   Nothing the closed form lacks: pymrm contributes the finite-volume tube (construct_grad, construct_div,
-  NumJac, a checked newton, observed_orders). On the tested grids, the vapour fluxes and midplane acetone mole fraction converge to their closed-form values at about second order. What
-  the page adds to the book is the comparison of six routes on the points, with the sensitivities that
-  show which feature of the profiles the points can see.
+  NumJac, a checked newton, observed_orders). On the tested grids, the vapour fluxes and midplane acetone mole fraction converge to their closed-form values at about second order. The book
+  draws two of the six routes on these points and finds both good (Maxwell-Stefan, Figure 2.5, p. 22;
+  Example 8.6.1, Figure 8.11, p. 207) and says other effective-diffusivity formulas give fluxes that "are not
+  as good" (p. 208). What the page adds is the other four routes on the points, one verdict rule for all, and
+  the sensitivities that show which feature of the profiles the points can see.
 
 agreement: >
   Maxwell-Stefan with the printed diffusivities misses the 20 <!-- claim: D_n_data --> points by rms
   0.0171 <!-- claim: D_rms_ms -->, with 1 <!-- claim: D_count_within_u_ms --> point inside its reading
   error and 5 <!-- claim: D_count_within_2u_ms --> inside twice it. Maxwell-Stefan without the acetone-methanol friction (0.0134 <!-- claim: D_rms_nofric -->), the
-  effective-diffusivity route of Example 8.6.1 (0.0188 <!-- claim: D_rms_eff -->) and constant Wilke
-  diffusivities (0.0142 <!-- claim: D_rms_wilke -->) cannot be separated from it by these points.
+  effective-diffusivity route of Example 8.6.1 (0.0188 <!-- claim: D_rms_eff -->) and Wilke
+  diffusivities at the mean of the two end compositions (0.0170 <!-- claim: D_rms_wilke -->) cannot be separated from it by these points.
 
 caveats: >
   The points are the book's re-plot of the experiment, read from a scan; the error of the re-plot against
