@@ -1,0 +1,67 @@
+# Page metadata. Validated against models.yaml by scripts/check_metadata.py.
+# models.yaml is canonical; this file must not contradict it.
+id: J1.16
+slug: four-step-vsa-co2-13x
+title: "Four-step VSA for CO2 on zeolite 13X: the vacuum pump decides whether to compress the feed"
+section: J
+status: planned
+tier: T1
+priority: P1
+structures: [S4, S5, S7]
+phases: [gas-solid]
+
+authors:
+  - name: "PyMRM Gallery contributors"
+    orcid: null
+
+reference:
+  authors: ["Haghpanah, R.", "Majumder, A.", "Nilam, R.", "Rajendran, A.", "Farooq, S.", "Karimi, I. A.", "Amanullah, M."]
+  year: 2013
+  title: "Multiobjective Optimization of a Four-Step Adsorption Process for Postcombustion CO2 Capture Via Finite Volume Simulation"
+  container: "Industrial & Engineering Chemistry Research 52(11), 4249-4265"
+  doi: "10.1021/ie302658y"
+  note: >
+    Read from the page images (journal page = PDF page + 4248): the model (Eqs. 37-42, 57-61, 66-71 and
+    A.1-A.9), Tables 2 to 6, the printed base case (p. 4257), Figs. 8 and 13, the advice on compression
+    (abstract p. 4249, pp. 4261-4262). Second sources, read from the page images: Krishnamurthy et al. (2014), AIChE Journal
+    60(5), 1830-1842, doi 10.1002/aic.14435 (pilot plant, Table 2 p. 1833, Figs. 13 and 14 p. 1840, efficiencies p. 1841);
+    Maring and Webley (2013), International Journal of Greenhouse Gas Control 15, 16-31,
+    doi 10.1016/j.ijggc.2013.01.009 (one efficiency of 75 %, p. 19; the same advice, pp. 26, 27 and 29); one number from
+    Haghpanah et al. (2013), AIChE Journal 59(12), 4735-4748, doi 10.1002/aic.14192 (p. 4746). No PDF and
+    no page image is stored in the repository.
+
+pymrm_min_version: "3.4.1"
+runtime_seconds: 110
+datasets:
+  - haghpanah2013-table6.csv
+  - haghpanah2013-fig13.csv
+  - haghpanah2013-fig8.csv
+  - krishnamurthy2014-table2.csv
+  - krishnamurthy2014-fig14.csv
+  - printed-values.csv
+  - j116-optima.csv
+  - j116-offline-runs.csv
+  - j116-table6-stored.csv
+  - check_values.csv
+
+validation:
+  - "every row of the check table agrees within its rtol before the first claim; the cyclic steady states in it come from a solver that shares no code with the page, the other rows guard the transcription"
+  - "the printed purity and recovery of the base case, and seven printed optima (three of them from stored runs)"
+  - "order in the time step from three levels, 30 against 60 cells, two starts of the cycle"
+  - "each claim has a break row that moves it"
+
+adds: >
+  pymrm solves the column with its adsorption-driven flow as one implicit system and gives the derivative of a
+  whole cycle, so the periodic state follows from Newton's method. The turning ratio of the two efficiencies is
+  arithmetic on four works. We did not find it in the five papers searched.
+
+agreement: >
+  The model meets the printed base case within the windows set for it when the adsorption time is 30 s and the pore
+  diffusivity is not divided by the tortuosity; with the printed 15 s and tortuosity it does not. The energies of the
+  printed optima come out close to print, with an excess at low pressure. The values are printed on the page and checked by CI.
+
+caveats: >
+  Dry gas with 15 % CO2, 25 C, 90 % purity and recovery, the basic four-step cycle, constant efficiencies. The two designs come from a
+  local search made offline. At the pump efficiency measured in the pilot plant the difference between the
+  routes is within the error of the model. The pilot-plant runs are not simulated, because their feed rate and
+  pressure histories are not printed.

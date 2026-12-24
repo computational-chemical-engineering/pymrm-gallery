@@ -1,0 +1,60 @@
+dataset_id: haghpanah2013-table6
+title: 'Table 6 of Haghpanah et al. (2013): operating conditions of minimum energy at seven evacuation pressures'
+status: complete
+provenance_tier:
+  tier: 2
+  note: printed table
+source:
+  authors:
+  - Haghpanah, R.
+  - Majumder, A.
+  - Nilam, R.
+  - Rajendran, A.
+  - Farooq, S.
+  - Karimi, I. A.
+  - Amanullah, M.
+  year: 2013
+  title: Multiobjective Optimization of a Four-Step Adsorption Process for Postcombustion CO2 Capture Via Finite
+    Volume Simulation
+  container: Industrial & Engineering Chemistry Research 52(11), 4249-4265
+  doi: 10.1021/ie302658y
+  access: Publisher PDF held outside the repository (~/papers/pymrm-gallery/), lawful access. No PDF and no page
+    image is stored in this repository.
+  licence: all rights reserved (facts extracted; no figure or page image is reproduced)
+acquisition:
+  method: table transcription
+  resolution: every digit as printed
+  figure: Table 6, journal page 4261 (PDF page 13)
+  procedure: typed from the 300 ppi page image
+  operator: planner (Claude Opus 5.6, assisted); sidecar brought to the repository schema by the builder
+  date: '2026-12-24'
+  estimated_error: rounding of the printed digits
+conditions: Four-step cycle on zeolite 13X, dry 15 % CO2 in N2 at 25 degC; minimum energy with purity and recovery
+  of at least 90 %, one efficiency of 72 %, pressurisation 20 s.
+columns:
+- name: P_L_bar
+  unit: bar
+  description: evacuation pressure
+- name: t_ads_s
+  unit: s
+  description: adsorption time
+- name: t_bd_s
+  unit: s
+  description: blowdown time
+- name: t_evac_s
+  unit: s
+  description: evacuation time
+- name: P_I_bar
+  unit: bar
+  description: blowdown pressure
+- name: P_H_bar
+  unit: bar
+  description: adsorption pressure
+- name: v_feed_m_s
+  unit: m/s
+  description: interstitial feed velocity
+- name: E_total_kWh_t
+  unit: kWh/t
+  description: minimum total energy per t of CO2 captured
+redistribution_basis: Numerical values are facts, not protected by copyright (Feist, 1991); extraction for scientific
+  research is covered by Art. 15n Auteurswet (DSM Art. 3). No figure, table image or page image is reproduced.

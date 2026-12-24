@@ -8808,6 +8808,35 @@ models:
     data: {tier: 2, method: table}
     related: [J1.9, J1.11, J1.10, A2.4, J1.1, I1.10, J1.12, J1.26]
 
+  - id: J1.16
+    slug: four-step-vsa-co2-13x
+    title: "Four-step VSA for CO2 on zeolite 13X: the vacuum pump decides whether to compress the feed"
+    description: >
+      Haghpanah et al. (2013) and Maring and Webley (2013) advise against compressing dry flue gas before a vacuum swing cycle
+      on zeolite 13X, each with one efficiency for compressor and vacuum pump. The page rebuilds the non-isothermal column of the first paper in
+      pymrm, finds its cyclic steady state by Newton's method on the whole cycle, reproduces the printed optima closely, and gives the two machines
+      their own efficiencies. The choice hangs on the ratio of the two: the cycle without compression needs less energy while the
+      vacuum pump is more than about half as efficient as the compressor. At the efficiency measured in a pilot plant the two routes
+      cost the same within the error of the model.
+    section: J
+    status: planned
+    tier: T1
+    priority: P1
+    structures: [S4, S5, S7]
+    phases: [gas-solid]
+    predicts:
+      - purity, recovery, productivity and energy of the four-step cycle at seven printed optima and in one printed base case
+      - the ratio of vacuum pump to compressor efficiency at which mild feed compression and a deeper vacuum cost the same energy
+      - the pump efficiency behind the energies measured in eight pilot-plant runs, with an upper bound that needs no column model
+    pymrm_api: [ConvFluxTVD, construct_grad, construct_div, construct_boundary_value_matrices, NumJac, checks.find_roots, checks.observed_orders]
+    reference:
+      authors: ["Haghpanah, R.", "Majumder, A.", "Nilam, R.", "Rajendran, A.", "Farooq, S.", "Karimi, I. A.", "Amanullah, M."]
+      year: 2013
+      container: "Industrial & Engineering Chemistry Research 52(11), 4249-4265"
+      doi: 10.1021/ie302658y
+    data: {tier: 2, method: table, note: "Tables 2 to 4 and 6 of the 2013 paper; Table 2 of the pilot plant paper (Krishnamurthy et al., AIChE Journal 60(5), 1830-1842, 2014, 10.1002/aic.14435); digitised points for comparison only"}
+    related: [J1.11, J1.26, J1.12, J1.5, I1.30, D3.10]
+
   - id: J1.19
     slug: sma-ion-exchange-displacement
     title: "Steric mass-action ion exchange: the salt that each displaced protein sees"

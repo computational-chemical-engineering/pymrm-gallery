@@ -1,0 +1,35 @@
+dataset_id: j116-offline-runs
+title: Offline runs, of an independent column code and of the model of the page
+status: complete
+source:
+  authors:
+  - PyMRM Gallery contributors
+  year: 2026
+  title: Independent runs of the complete printed model
+  container: computed for this page, not data from a paper
+  access: open
+  licence: computed values
+acquisition:
+  method: computed offline
+  resolution: as given
+  tool: the plan checker's scripts pc_model.py, pc_run1.py, pc_run3.py and pc_kkt.py (numpy, scipy; the paper's
+    WENO scheme, 30 cells, LSODA, up to 500 plain cycles), kept in the build notes
+  operator: plan checker (Claude, assisted)
+  date: '2026-12-24'
+  estimated_error: cyclic change below 1e-5; one grid
+conditions: Base case of Table 4 of Haghpanah et al. (2013) under several readings, and first-order optimality of
+  the vacuum-only design. The rows feed12, feed20 and warm were run by the builder with model.py of this page (30
+  cells, 41 and 82 steps, extrapolated), not with the independent code.
+columns:
+- name: name
+  unit: '-'
+  description: quantity
+- name: value
+  unit: see unit
+  description: value
+- name: unit
+  unit: '-'
+  description: unit
+- name: what
+  unit: '-'
+  description: reading or definition

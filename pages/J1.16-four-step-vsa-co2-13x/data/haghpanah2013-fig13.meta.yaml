@@ -1,0 +1,51 @@
+dataset_id: haghpanah2013-fig13
+title: 'Fig. 13 of Haghpanah et al. (2013): share of the vacuum pumps in the minimum energy'
+status: complete
+provenance_tier:
+  tier: 4
+  note: DIGITISED
+source:
+  authors:
+  - Haghpanah, R.
+  - Majumder, A.
+  - Nilam, R.
+  - Rajendran, A.
+  - Farooq, S.
+  - Karimi, I. A.
+  - Amanullah, M.
+  year: 2013
+  title: Multiobjective Optimization of a Four-Step Adsorption Process for Postcombustion CO2 Capture Via Finite
+    Volume Simulation
+  container: Industrial & Engineering Chemistry Research 52(11), 4249-4265
+  doi: 10.1021/ie302658y
+  access: Publisher PDF held outside the repository (~/papers/pymrm-gallery/), lawful access. No PDF and no page
+    image is stored in this repository.
+  licence: all rights reserved (facts extracted; no figure or page image is reproduced)
+acquisition:
+  method: digitised
+  resolution: 300 ppi; 1 px = 2.258 kWh/t
+  figure: Fig. 13, journal page 4262 (PDF page 14); totals from Table 6, page 4261
+  tool: numpy and scipy.ndimage on the page image, by the planner; the image and the reading stay in the build notes
+  procedure: 'DIGITISED: centres of the green circles (blowdown and evacuation); the ordinate is calibrated on four
+    blue squares against the printed totals of Table 6 (residuals below 0.23 kWh/t). The share of pressurisation
+    and adsorption is the printed total minus the reading. At 0.02 bar the circle is half covered by the square;
+    the red triangle there gives a second reading, 1.9 kWh/t (printed-values.csv).'
+  operator: planner (Claude Opus 5.6, assisted); sidecar brought to the repository schema by the builder
+  date: '2026-12-24'
+  estimated_error: +-1 px = +-2.3 kWh/t on either share
+conditions: The seven optima of Table 6, efficiency 72 % for every machine.
+columns:
+- name: P_L_bar
+  unit: bar
+  description: evacuation pressure
+- name: total_printed_kWh_t
+  unit: kWh/t
+  description: total, Table 6
+- name: bd_evac_read_kWh_t
+  unit: kWh/t
+  description: blowdown and evacuation, read
+- name: press_ads_by_difference_kWh_t
+  unit: kWh/t
+  description: total minus the reading
+redistribution_basis: Numerical values are facts, not protected by copyright (Feist, 1991); extraction for scientific
+  research is covered by Art. 15n Auteurswet (DSM Art. 3). No figure, table image or page image is reproduced.
