@@ -12,9 +12,9 @@ The contact time is not fitted: it is `L/v_max` for a wetted wall and the bubble
 diameter over its rise velocity for a rising bubble, and for the one measured bubble
 coefficient on this page (Hammerton and Garner, quoted by BSL) the formula deviates
 from it by -12.0 % <!-- claim: higbie_kL_vs_hg_measured_rel -->. The page does not test the
-square-root dependence, because that needs coefficients at several diffusivities,
-and it reads the model from Bird, Stewart and Lightfoot and from Froment, not from
-Higbie's 1935 paper.
+square-root dependence, which needs coefficients at several diffusivities and which
+Bird, Stewart and Lightfoot (p. 708) report as confirmed by experiment; it reads the
+model from their book and from Froment, not from Higbie's 1935 paper.
 
 ## Where the model comes from
 
