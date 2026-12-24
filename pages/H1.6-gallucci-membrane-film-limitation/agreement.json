@@ -249,6 +249,11 @@
       "value": 2.830859271715732,
       "rtol": 1e-06
     },
+    "r2_vac_control_mean_1x_4x": {
+      "kind": "value",
+      "value": 0.9099722410672273,
+      "rtol": 1e-06
+    },
     "r2_ex_epsk_2D_1x": {
       "kind": "value",
       "value": 0.39319594937207175,
@@ -312,6 +317,11 @@
     "r2_two_ratio_film_rich": {
       "kind": "value",
       "value": 0.15492967868232077,
+      "rtol": 1e-06
+    },
+    "r2_two_ratio_film_rich_p": {
+      "kind": "value",
+      "value": 0.32163759557798843,
       "rtol": 1e-06
     },
     "r3_c_10": {
@@ -1041,6 +1051,10 @@
       "Fig. 15 experimental marker 12 read 0.9264 -> 0.9",
       "Fig. 15 read uncertainty doubled"
     ],
+    "r2_vac_control_mean_1x_4x": [
+      "Fig. 15 profile exponent 2 -> 1 (E15)",
+      "Fig. 15 experimental marker 12 read 0.9264 -> 0.9"
+    ],
     "r2_ex_epsk_2D_1x": [
       "Fig. 15 profile exponent 2 -> 1 (E15)",
       "Fig. 15 experimental marker 12 read 0.9264 -> 0.9"
@@ -1091,6 +1105,11 @@
       "other gas of the H2-rich case 18 -> 28 g/mol (assumption)"
     ],
     "r2_two_ratio_film_rich": [
+      "Fig. 15 profile exponent 2 -> 1 (E15)",
+      "other gas of the H2-rich case 18 -> 28 g/mol (assumption)",
+      "H2-rich case, mole fraction 0.69 -> 0.5 (assumption)"
+    ],
+    "r2_two_ratio_film_rich_p": [
       "Fig. 15 profile exponent 2 -> 1 (E15)",
       "other gas of the H2-rich case 18 -> 28 g/mol (assumption)",
       "H2-rich case, mole fraction 0.69 -> 0.5 (assumption)"

@@ -23,7 +23,7 @@ share_elasticities, eps_q_bound
     Fig. 16: elasticities from the shares of the pressure drop, and the bound.
 eps_k_from_eta
     p. 57: an effectiveness factor read as a series film.
-two_curve_control, two_curve_vacuum_ratio, two_curve_threshold
+two_curve_control, two_curve_vacuum_ratio, two_curve_threshold, two_curve_threshold_p
     Fig. 15: the 1x and 4x curves together (same film conductance, one permeate pressure).
 wall_factor, centre_depletion, cupmix_depletion, fit_profile
     Fig. 15: the radial profile normalised at the first cell.
@@ -49,7 +49,7 @@ from pymrm.checks import find_roots
 __all__ = ["wall_root", "local_flux", "film_share", "elasticities", "eps_q_vacuum", "theta_star",
            "theta_star_linear", "depletion_with_permeate", "lambda_star", "depletion_vacuum",
            "share_elasticities", "eps_q_bound", "eps_k_from_eta", "two_curve_control",
-           "two_curve_vacuum_ratio", "two_curve_threshold",
+           "two_curve_vacuum_ratio", "two_curve_threshold", "two_curve_threshold_p",
            "wall_factor", "centre_depletion", "cupmix_depletion", "fit_profile", "pi_of_f", "pinch",
            "module_number", "area_elasticity", "n_membrane_vacuum", "a_film", "recovery_at",
            "MembraneModule"]
@@ -270,10 +270,29 @@ def two_curve_vacuum_ratio(D1, D4, q=1.0, y1=None, m_other=18.0):
 
 
 def two_curve_threshold(D1, D4, q=1.0, y1=None, m_other=18.0):
-    """Centre ratio ``r`` below which the film limits at 4x (``eps_Q`` = 1/2 at the root)."""
+    """Centre ratio ``r`` below which the film limits at 4x (``eps_Q`` = 1/2 at the root).
+
+    ``r`` is a ratio of the plotted weight fractions of H2 (4x over 1x at the centre). With
+    ``y1`` given it differs from the ratio of H2 partial pressures, which is
+    ``two_curve_threshold_p``.
+    """
     r_max = two_curve_vacuum_ratio(D1, D4, q, y1, m_other)
     return _one_root(lambda r: two_curve_control(D1, D4, r, q, y1, m_other)[1] - 0.5,
                      1e-6, r_max * (1.0 - 1e-9))
+
+
+# codehealth: allow params -- the arguments of two_curve_threshold, which it calls
+def two_curve_threshold_p(D1, D4, q=1.0, y1=None, m_other=18.0):
+    """Ratio of the centre H2 partial pressures (4x over 1x) at ``two_curve_threshold``.
+
+    The weight-fraction ratio ``r`` of ``two_curve_threshold`` becomes a pressure ratio through
+    the conversion of ``y1`` and ``m_other``; with ``y1 = None`` the two ratios are equal.
+    """
+    r = two_curve_threshold(D1, D4, q, y1, m_other)
+    if y1 is None:
+        return r
+    w1 = 2.0 * y1 / (2.0 * y1 + m_other * (1.0 - y1))
+    return r * (2.0 + w1 * (m_other - 2.0)) / (2.0 + r * w1 * (m_other - 2.0))
 
 
 def fit_profile(r, v, r0, k=2.0):
