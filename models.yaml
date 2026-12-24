@@ -7824,7 +7824,7 @@ models:
     description: >
       Measured conversions and recoveries of an ammonia-cracking membrane reactor, turned into the hydrogen
       pressure of the leaving gas and compared with the recovery at which that pressure meets the permeate.
-      At 450 C and the lowest feed flow, doubling the feed pressure gained more than any better membrane or
+      At 450 C, the lowest feed flow and 1 bar behind the membrane, doubling the feed pressure gained more than any better membrane or
       catalyst could have added at the lower pressure. At 5 bar and twice the feed flow little or nothing of
       this advantage is left in the page's own packed-bed models, fitted to ten runs with several
       rate and permeation laws; the paper has no reactor model.
