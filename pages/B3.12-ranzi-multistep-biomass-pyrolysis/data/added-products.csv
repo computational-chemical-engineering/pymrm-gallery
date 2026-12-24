@@ -1,9 +1,9 @@
 reaction,species,coefficient,evidence_class,printed_in,tested_by,status_2017
-2,CHAR,0.61,b2,2014; 2015,not tested on this page,not printed in 2017
-2,G_H2,0.2,c,none,choice of this page,not printed in 2017
-9,CHAR,1.0,b1,2014; 2015,Fig. 8,not printed in 2017
-9,G_CO2,-0.1,c,none,choice of this page,not printed in 2017
-10,CHAR,5.735,a,2014; 2015,Fig. 10,not printed in 2017
-14,HMWL,0.025,b1,2018,Table 2,not printed in 2017
-14,ACROL,0.1,b1,2018,Table 2,not printed in 2017
-17,CHAR,4.5,a,2018,Fig. 10,not printed in 2017
+2,CHAR,0.61,b2,2014; 2015 (0.66 in 2018),Fig. 7 (not confirmed),not printed in Table 1 of 2017
+2,G_H2,0.2,c,none (0.05 in 2014 and 2015; 0.1 in 2018),choice of this page,not printed in Table 1 of 2017
+9,CHAR,1.0,b1,2014; 2015,Fig. 8,not printed in Table 1 of 2017
+9,G_CO2,-0.1,c,none,choice of this page,printed coefficient 0.4 lowered to 0.3
+10,CHAR,5.735,a,2014; 2015,Fig. 10,not printed in Table 1 of 2017
+14,HMWL,0.025,b1,2018,Table 2,not printed in Table 1 of 2017; the product stands in Table 2
+14,ACROL,0.1,b1,2018,Table 2,not printed in Table 1 of 2017; the product stands in Table 2
+17,CHAR,4.5,a,2018,Fig. 10,not printed in Table 1 of 2017

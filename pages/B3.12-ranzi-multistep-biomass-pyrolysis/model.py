@@ -131,7 +131,7 @@ def print_balance(scheme, formulas, tol=1e-9, only_open=False):
 class Reading:
     """One way to read a scheme.
 
-    ``added=None`` completes the 2017 table with the added products of the page, ``()`` takes it as printed.
+    ``added=None`` completes the 2017 table with the added terms of the page, ``()`` takes it as printed.
     ``rates`` = ((reaction, A, n, E), ...) replaces rate constants; ``edits`` = ((reaction, species, coefficient), ...)
     replaces a printed coefficient. ``R`` in cal/(mol K), ``T0`` in K, ``hold`` in s at the end temperature.
     """
@@ -156,14 +156,14 @@ class Case:
 
 
 class Tables:
-    """The typed tables: schemes, formulas, phases and the added products."""
+    """The typed tables: schemes, formulas, phases and the added terms."""
 
     def __init__(self, schemes, formulas, phase, added):
         self.schemes, self.formulas, self.phase, self.added = schemes, formulas, phase, tuple(added)
         self.mass = {s: molar_mass(f) for s, f in formulas.items()}
 
     def scheme(self, reading):
-        """The scheme of a reading, with edits, rates and added products applied."""
+        """The scheme of a reading, with edits, rates and added terms applied."""
         out = dict(self.schemes[reading.scheme])
         for number, species, coefficient in reading.edits:
             if species not in out[number].products:
@@ -444,6 +444,8 @@ class Page:
         self.k15, self.row2_2015 = rates2015, products2015
         self.k23 = tuple(rates2015[k] for k in (2, 3))
         self.feeds = {
+            # p. 2876 of Note I prints this composition for the same pine
+            "pine_p2876": (("CELL", 41.9), ("GMSW", 14.0), ("LIGO", 26.2), ("LIGC", 6.6), ("TANN", 5.2), ("ACQUA", 5.2)),
             "pine": (("CELL", 41.7), ("GMSW", 13.9), ("LIGO", 0.8 * 32.6), ("LIGC", 0.2 * 32.6), ("TANN", 6.0), ("ACQUA", 5.2)),
             "straw": (("CELL", 37.3), ("XYHW", 23.0), ("LIGO", 16.4), ("LIGC", 2.5), ("TANN", 9.9), ("ACQUA", 9.0)),
             "grass": (("CELL", 37.3), ("XYGR", 23.0), ("LIGO", 16.4), ("LIGC", 2.5), ("TANN", 9.9), ("ACQUA", 9.0)),
@@ -452,7 +454,7 @@ class Page:
 
     # -- readings
     def without(self, *numbers):
-        """The added products without those of the given reactions."""
+        """The added terms without those of the given reactions."""
         return tuple(a for a in self.t.added if a[0] not in numbers)
 
     def row2_of_2015(self):
@@ -507,26 +509,29 @@ class Page:
         return {(s, i): yields[i].get(s, 0.0) - v[i] for s, v in self.products.items() for i in (0, 1)}
 
     # -- studies (generators: yield cases, return numbers)
-    def loss(self, base, partial=()):
-        """What the open rows cost at the conditions of Table 2: base table against the same with `partial` added products."""
+    def loss(self, base, partial=(), pine="pine"):
+        """What the open rows cost at the conditions of Table 2: base table against the same with `partial` added terms."""
         less = replace(base, added=partial)
-        cases = {(r, b): self.biomass(q, b) for r, q in (("full", base), ("less", less)) for b in ("pine", "straw")}
+        feeds = {"pine": pine, "straw": "straw"}
+        cases = {(r, b): self.biomass(q, feeds[b]) for r, q in (("full", base), ("less", less)) for b in ("pine", "straw")}
         yield list(cases.values())
         out = {}
         for b in ("pine", "straw"):
-            feed = sum(v for _, v in self.feeds[b])
+            feed = sum(v for _, v in self.feeds[feeds[b]])
             out[f"feed_{b}"] = feed
             out[f"total_{b}"] = sum(self.lab.final(cases["less", b]).values())
             out[f"lost_{b}"] = feed - out[f"total_{b}"]
             out[f"residue_{b}"] = self.lab.residue(cases["full", b])
             out[f"residue_printed_{b}"] = self.lab.residue(cases["less", b])
             out[f"gap_{b}"] = out[f"residue_{b}"] - out[f"residue_printed_{b}"]
+            out[f"elements_{b}"] = self.lab.residue_elements(cases["full", b])
+            out[f"elements_printed_{b}"] = self.lab.residue_elements(cases["less", b])
             out[f"closure_{b}"] = abs(feed - sum(self.lab.final(cases["full", b]).values()))
         out["min_loss"] = min(out[f"{q}_{b}"] for q in ("lost", "gap") for b in ("pine", "straw"))
         return out
 
     def endings(self, base, table):
-        """Residue, cells of Table 2 and Fig. 7 for other endings, {name: added products of one reaction}."""
+        """Residue, cells of Table 2 and Fig. 7 for other endings, {name: added terms of one reaction}."""
         rs = {k: replace(base, added=self.without(add[0][0]) + add) for k, add in table.items()}
         yield [self.biomass(r, b) for r in rs.values() for b in ("pine", "straw")] + [c for r in rs.values() for c in self.line_cases(r, "7")]
         out = {}
@@ -567,9 +572,9 @@ class Page:
         A = np.array([self.line_gap(r, fig)[0] - y0 for r in r1]).T
         return [np.linalg.lstsq(A, d + s - y0, rcond=None)[0] for s in shifts]
 
-    def table2(self, reading, straw="straw", others=None):
+    def table2(self, reading, straw="straw", others=None, pine="pine"):
         """Yields of both biomasses, their cells against Table 2 and the residues; `others` is the reading of the straw."""
-        cases = [self.biomass(reading, "pine"), self.biomass(others or reading, straw)]
+        cases = [self.biomass(reading, pine), self.biomass(others or reading, straw)]
         yield cases
         y = [self.lab.final(c) for c in cases]
         c = self.cells(y)
@@ -581,7 +586,7 @@ class Page:
         """Levoglucosan and HMFU of pine and straw per reading in `sets` ({name: rates}) and the cells that return.
 
         Both products form from cellulose only in the 2017 table, so one cellulose run scales to both columns. A cell
-        returns when it is within the half units of the yield and of the cellulose content.
+        returns when it lies within HALF of the print, the rule of the whole table.
         """
         cs = {k: Case(replace(base, rates=base.rates + tuple(r)), self.feeds["cellulose"], 80.0, TE_TABLE2) for k, r in sets.items()}
         yield list(cs.values())
@@ -589,7 +594,7 @@ class Page:
         for k, c in cs.items():
             y = self.lab.final(c)
             v = {(s, i): y[s] * self.feeds[b][0][1] for s in ("LVG", "HMFU") for i, b in enumerate(("pine", "straw"))}
-            room = {q: HALF * (1 + y[q[0]]) - abs(v[q] - self.products[q[0]][q[1]]) for q in v}
+            room = {q: HALF - abs(v[q] - self.products[q[0]][q[1]]) for q in v}
             out[k] = {"v": v, "inside": sum(r >= 0 for r in room.values()), "margin": min(abs(r) for r in room.values())}
         return out
 
@@ -622,8 +627,11 @@ class Page:
             raise RuntimeError(f"{len(root)} extremes in the refined window")
         return {"beta": float(10**root[0]), "max": float(p(root[0])), "ends": (float(y[0]), float(y[-1]))}
 
-    def window_k3(self, base, nodes=17):
-        """Factors on k3/k2 that return each of the four cells (levoglucosan, HMFU; pine, straw): (low, high) of all."""
+    def window_k3(self, base, nodes=17, feed_half=0.0):
+        """Factors on k3/k2 that return each of the four cells (levoglucosan, HMFU; pine, straw): (low, high) of all.
+
+        `feed_half` widens the window by an uncertainty of the cellulose content (the check table uses its half unit).
+        """
         g = 1.85 + 1.15 * np.polynomial.chebyshev.chebpts2(nodes)
         A3 = self.t.schemes["2017"][3]
         cs = [Case(replace(base, rates=base.rates + ((3, A3.A * q, A3.n, A3.E),)), self.feeds["cellulose"], 80.0, TE_TABLE2) for q in g]
@@ -634,7 +642,7 @@ class Page:
             for i, b in enumerate(("pine", "straw")):
                 v, c = self.products[s][i], self.feeds[b][0][1]
                 r = []
-                for want in ((v - HALF) / (c + HALF), (v + HALF) / (c - HALF)):
+                for want in ((v - HALF) / (c + feed_half), (v + HALF) / (c - feed_half)):
                     found = find_roots(lambda q: p(q) - want, 0.7, 3.0)["roots"]
                     if len(found) != 1:
                         raise RuntimeError("window of k3/k2 not found")
@@ -699,7 +707,7 @@ def check_rows(page, ornl_feed, ornl_T, ornl_t):
     subs["loss"] = P.loss(B)
     for k, r in sets.items():
         subs["fig", k] = P.lines(r, [f for f in ("7", "8", "10", "12pine", "12straw") if (f[:2] if f[0] == "1" else f) in touch.get(k, ("7", "8", "10", "12"))])
-    subs["window"] = P.window_k3(B)
+    subs["window"] = P.window_k3(B, feed_half=HALF)
     subs["f2"], subs["f2k"] = P.fit("7", [2], B), P.fit("7", [2], replace(B, rates=P.k23))
     subs["f9"], subs["f10"], subs["f10R"] = P.fit("8", [9], B), P.fit("10", [10, 17], B, (0.0, -0.003, 0.003)), P.fit("10", [10, 17], replace(B, R=2.0))
     subs["change"] = P.curve_change(B, P.k23)
@@ -796,17 +804,51 @@ def study_balance(P, rows1415, edits17=(), edits18=(), edit15=None, added=None):
            "closed_residual_max": max([v for k, v in size.items() if k not in (2, 9, 10, 14, 17)] + [max(abs(b[a]) for a in "CHO") for b in later.values()]),
            "r9_oxygen_excess": -printed[9]["O"]}
     out.update({f"missing_pct_r{k}": printed[k]["mass_pct"] for k in (2, 9, 10, 14, 17)})
+    own = {s: v for s, v in P.t.scheme(Reading(added=(), edits=edits17))[2].products.items() if v}
+    out.update(row2_terms=len(own), row2_differ=sum(v != rows1415[2015, 2].products.get(s, 0.0) for s, v in own.items()),
+               row2_differ_2014=sum(v != rows1415[2014, 2].products.get(s, 0.0) for s, v in own.items()))
     return out
 
 
-def study_loss(P, char, base=Reading(), partial=()):
-    """What the open rows cost at the conditions of Table 2; `char` = printed CHAR of pine and straw."""
+def study_totals(rows):
+    """Sum of the three group totals that Table 2 prints: `rows` = ((pine, straw), ...)."""
+    yield []
+    pine, straw = (float(sum(r[i] for r in rows)) for i in (0, 1))
+    return {"table2_total_pine": pine, "table2_total_straw": straw, "table2_total_min": min(pine, straw)}
+
+
+def study_loss(P, char, elements, base=Reading(), partial=()):
+    """What the open rows cost at the conditions of Table 2.
+
+    `char` = printed CHAR of pine and straw, `elements` = {C, H, O: its printed content in %, (pine, straw)}.
+    """
     r = yield from P.loss(base, partial)
     out = {f"{q}_{b}": r[f"{q}_{b}"] for q in ("lost", "gap", "residue", "residue_printed") for b in ("pine", "straw")}
     out.update(loss_min=r["min_loss"], closure_max=max(r["closure_pine"], r["closure_straw"]))
     for i, b in enumerate(("pine", "straw")):
         out[f"char_diff_{b}"], out[f"char_diff_printed_{b}"] = r[f"residue_{b}"] - char[i], r[f"residue_printed_{b}"] - char[i]
+        out.update({f"{n}_{a}_{b}": r[f"{q}_{b}"][a] for n, q in (("comp", "elements"), ("comp_printed", "elements_printed")) for a in "CHO"})
+    # how much closer the completed scheme comes to each printed element content, in % of the residue
+    out["closer"] = {(a, b): abs(out[f"comp_printed_{a}_{b}"] - elements[a][i]) - abs(out[f"comp_{a}_{b}"] - elements[a][i])
+                     for a in "CHO" for i, b in enumerate(("pine", "straw"))}
+    # a printed content can be off by HALF, so a smaller advantage than 2 HALF does not decide
+    out["comp_closer"] = sum(v > 2 * HALF for v in out["closer"].values())
+    out["comp_closer_margin"] = min(abs(v - 2 * HALF) for v in out["closer"].values())
     return out
+
+
+def study_gas_constant(P, base=Reading(), R=2.0):
+    """The loss and the missing residue of pine with another gas constant, and their largest change."""
+    a = yield from P.loss(base)
+    b = yield from P.loss(replace(base, R=R))
+    return {"R2_lost_pine": b["lost_pine"], "R2_gap_pine": b["gap_pine"], "R2_change_max": max(abs(b[k] - a[k]) for k in ("lost_pine", "gap_pine"))}
+
+
+def study_feed(P, base=Reading(), feed="pine_p2876"):
+    """The pine composition of p. 2876 in place of that of Table 2."""
+    r = yield from P.loss(base, pine=feed)
+    y = yield from P.table2(replace(base, rates=base.rates + P.k23), pine=feed)
+    return {"lost_p2876": r["lost_pine"], "lvg_k23_p2876": y["y"][0]["LVG"], "phenol_p2876": y["y"][0]["PHENOL"]}
 
 
 def study_endings(P, base=Reading(), trapped=TRAPPED):
@@ -832,13 +874,24 @@ def study_lines(P, base=Reading(), printed=None):
     return out
 
 
-def study_fit(P, base=Reading()):
-    """CHAR coefficients that the drawn lines ask for."""
+def error_needed(printed, mid, lo, error=0.003):
+    """Smallest reading error at which every printed coefficient lies inside its range (the range is linear in the error)."""
+    return max(abs(p - m) / (abs(m - low) / error) for p, m, low in zip(printed, mid, lo))
+
+
+def study_fit(P, base=Reading(), R=2.0):
+    """CHAR coefficients that the drawn lines ask for; those of reactions 10 and 17 also with a second gas constant `R`."""
+    two = yield from P.fit("7", [2], base, (0.0, -0.003, 0.003))
+    two_k23 = yield from P.fit("7", [2], replace(base, rates=base.rates + P.k23), (0.0, -0.003, 0.003))
+    mid2, lo2 = yield from P.fit("10", [10, 17], replace(base, R=R), (0.0, -0.003))
     mid, lo, hi = yield from P.fit("10", [10, 17], base, (0.0, -0.003, 0.003))
     nine, = yield from P.fit("8", [9], base)
     return {"fit_r10": mid[0], "fit_r10_lo": lo[0], "fit_r10_hi": hi[0], "fit_r10_margin": min(5.735 - lo[0], hi[0] - 5.735),
             "fit_r17": mid[1], "fit_r17_lo": lo[1], "fit_r17_hi": hi[1], "fit_r17_margin": min(4.5 - lo[1], hi[1] - 4.5),
-            "fit_r9": nine[0], "fit_r9_dev": abs(nine[0] - 1.0)}
+            "fit_r9": nine[0], "fit_r9_dev": abs(nine[0] - 1.0),
+            "fit_error_needed": error_needed((5.735, 4.5), mid, lo), "fit_error_needed_R2": error_needed((5.735, 4.5), mid2, lo2),
+            "fit_r10_R2": mid2[0], "fit_r17_R2": mid2[1],
+            **{f"fit_r2{t}{e}": x[0] for t, f in (("", two), ("_k23", two_k23)) for e, x in zip(("", "_lo", "_hi"), f)}}
 
 
 def study_products(P, base=Reading(), k23=None):
@@ -859,13 +912,14 @@ def study_products(P, base=Reading(), k23=None):
     return out
 
 
-def study_branch(P, base=Reading(), k23=None, k15=None):
-    """Levoglucosan and HMFU against Table 2, with the constants of Table 1 and with those of 2015."""
+def study_branch(P, base=Reading(), k23=None, k15=None, R=2.0):
+    """Levoglucosan and HMFU against Table 2, with the constants of Table 1 and with those of 2015 (also with a second gas constant `R`)."""
     from itertools import combinations
     k15 = k15 or P.k15
     sets = {q: tuple(k15[k] for k in q) for n in range(5) for q in combinations((1, 2, 3, 4), n)}
     sets["k23"] = P.k23 if k23 is None else k23
     r = yield from P.branch(base, sets)
+    r2 = yield from P.branch(replace(base, R=R), {"k23": sets["k23"]})
     lo, hi = yield from P.window_k3(base)
     own = [ash_factor(P.ash[b]) for b in ("pine", "straw")]
     h = yield from P.table2(replace(base, rates=base.rates + ash_rates(P.t, own[0])), others=replace(base, rates=base.rates + ash_rates(P.t, own[1])))
@@ -875,7 +929,8 @@ def study_branch(P, base=Reading(), k23=None, k15=None):
     out = {"lvg_pine": v0["LVG", 0], "lvg_straw": v0["LVG", 1], "hmfu_pine": v0["HMFU", 0], "hmfu_straw": v0["HMFU", 1], "branch_inside_t1": r[()]["inside"], "branch_margin_t1": r[()]["margin"],
            "lvg_k23_pine": v["LVG", 0], "lvg_k23_straw": v["LVG", 1], "hmfu_k23_pine": v["HMFU", 0], "hmfu_k23_straw": v["HMFU", 1], "branch_inside_k23": r["k23"]["inside"], "branch_margin_k23": r["k23"]["margin"],
            "subsets_returning": len(full), "subset_margin": min(r[q]["margin"] for q in sets if q != "k23"), "k3k2_lo": lo, "k3k2_hi": hi, "k3k2_2015": k15[3][1] / s[3].A * s[2].A / k15[2][1],
-           "lvg_ash_pine": h["y"][0]["LVG"], "lvg_ash_straw": h["y"][1]["LVG"], "lvg_k1234_pine": r[(1, 2, 3, 4)]["v"]["LVG", 0]}
+           "lvg_ash_pine": h["y"][0]["LVG"], "lvg_ash_straw": h["y"][1]["LVG"], "lvg_k1234_pine": r[(1, 2, 3, 4)]["v"]["LVG", 0],
+           "lvg_k23_R2_pine": r2["k23"]["v"]["LVG", 0], "lvg_k23_R2_straw": r2["k23"]["v"]["LVG", 1], "branch_inside_k23_R2": r2["k23"]["inside"], "branch_margin_k23_R2": r2["k23"]["margin"]}
     out["subsets"] = {q: r[q] for q in sets if q != "k23"}
     out["full"] = full
     return out
@@ -890,23 +945,16 @@ def study_single(P, base=Reading()):
     yield list(cs.values())
     v = {k: P.lab.final(c)["LVG"] for k, c in cs.items()}
     scan = yield from P.rate_scan(base)
-    both = yield from P.rate_scan(alone["ash factor 0"])
     v["best heating rate, 0.1 to 1000 K/min"] = 41.7 * scan["max"]
-    return {"single_max": max(v.values()), "rate_max_per_cellulose": scan["max"], "rate_of_max": scan["beta"], "both_max_per_cellulose": both["max"], "values": v}
+    return {"single_max": max(v.values()), "rate_max_per_cellulose": scan["max"], "values": v}
 
 
-def study_later(P, rates=(), edits=(), early=Reading()):
-    """The 2018 scheme at the conditions of Table 2, and both schemes in a hot batch (773.15 K, 20 s)."""
-    late = Reading("2018", rates=tuple(rates), edits=tuple(edits))
+def study_later(P, rates=()):
+    """Levoglucosan of the 2018 scheme at the conditions of Table 2."""
+    late = Reading("2018", rates=tuple(rates))
     a = yield from P.table2(late)
     g = yield from P.table2(late, straw="grass")
-    full = yield from P.loss(early)
-    hot = {k: isothermal_batch(P.t, r, dict(P.feeds["pine"]), 773.15, 20.0) for k, r in (("2017", early), ("2018", late))}
-    res = {k: sum(v for s, v in y.items() if P.t.is_residue(s)) for k, y in hot.items()}
-    c = a["cells"]
-    return {"lvg18_pine": a["y"][0]["LVG"], "lvg18_straw": a["y"][1]["LVG"], "lvg18_grass": g["y"][1]["LVG"], "lvg18_distance": min(abs(c["LVG", i]) for i in (0, 1)),
-            "cells_18": a["inside"], "residue18_pine": a["residue"][0], "residue18_less": full["residue_pine"] - a["residue"][0],
-            "hot_residue17": res["2017"], "hot_residue18": res["2018"], "hot_residue_more": res["2018"] - res["2017"], "margin": a["margin"]}
+    return {"lvg18_pine": a["y"][0]["LVG"], "lvg18_straw": a["y"][1]["LVG"], "lvg18_grass": g["y"][1]["LVG"]}
 
 
 def study_weight(P, rates=None):
@@ -938,16 +986,12 @@ def study_routes(P, rows, texts, march=Reading()):
     return {"route_gap": gap, "own": own}
 
 
-def study_ornl(P, feed, T, t, totals, factor=1.0, big=100.0):
-    """The batch run of the ORNL report with its Table 9, and with the prefactor of reaction 17 times `big`."""
+def study_ornl(P, feed, T, t, factor=1.0, big=100.0):
+    """Total solids of the batch run of the ORNL report with its Table 9, and with the prefactor of reaction 17 times `big`."""
     yield []
     r = P.t.schemes["2018"][17]
-    a, b = ({**isothermal_batch(P.t, Reading("2018", rates=((17, r.A * x, r.n, r.E),)), feed, T, t)} for x in (factor, factor * big))
-    ga, gb = group_totals(P.t, a), group_totals(P.t, b)
-    f = 100 * b["CH2O"] / sum(b.values())
-    moved = {**gb, "gas": gb["gas"] - f, "liquid": gb["liquid"] + f}
-    return {"ornl_solids": ga["solid"] + ga["trapped"], "ornl_solids_100": gb["solid"] + gb["trapped"], "ornl_gap_100": max(abs(moved[k] - totals[k]) for k in totals),
-            "ornl_gap_100_table10": max(abs(gb[k] - totals[k]) for k in totals)}
+    ga, gb = (group_totals(P.t, isothermal_batch(P.t, Reading("2018", rates=((17, r.A * x, r.n, r.E),)), feed, T, t)) for x in (factor, factor * big))
+    return {"ornl_solids": ga["solid"] + ga["trapped"], "ornl_solids_100": gb["solid"] + gb["trapped"]}
 
 
 def study_fig14(P, rates=None, R=(R_CAL, 2.0)):

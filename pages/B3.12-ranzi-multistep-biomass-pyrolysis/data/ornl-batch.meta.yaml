@@ -19,7 +19,7 @@ source:
     Pyrolysis 134, 326-335; that article was not read
 acquisition:
   method: table
-  table: Table 15, p. 26 (Residues, Cycle 1, estimated), and text of p. 31
+  table: Table 15, p. 26 (Residues, Cycle 1, estimated), and text of p. 30
   operator: plan agent (Claude Opus 5.6, assisted), checked row by row on the page image by the builder
   estimated_error: none beyond transcription; element balances test the table
   date: '2026-12-24'

@@ -18,7 +18,7 @@ PINE = (("CELL", 41.7), ("GMSW", 13.9), ("LIGO", 0.8 * 32.6), ("LIGC", 0.2 * 32.
 
 @pytest.fixture(scope="module")
 def tables():
-    """The typed schemes with their formulas and the added products."""
+    """The typed schemes with their formulas and the added terms."""
     sp = load_data("species.csv", page=PAGE)
     schemes = {k: M.scheme_from_table(load_data(f, page=PAGE))
                for k, f in (("2017", "ranzi2017-table1.csv"), ("2018", "debiagi2018-as-reprinted-ornl.csv"))}
@@ -56,3 +56,19 @@ def test_wrong_feed_stops(tables):
     """The grass hemicellulose is not in the 2017 table: the case stops instead of leaving it as residue."""
     with pytest.raises(ValueError, match="XYGR"):
         M.RampMarch(tables, [M.Case(M.Reading(), (("XYGR", 1.0),), 80.0, M.TE_TABLE2)])
+
+
+def test_heating_rate_range_against_lsoda(tables):
+    """The march against LSODA in moles at 0.1 and 100 000 K/min, both schemes as printed, with triglycerides in the feed."""
+    sp = load_data("species.csv", page=PAGE)
+    texts = dict(zip(sp.species, sp.formula))
+    feed = (("CELL", 35.0), ("GMSW", 15.0), ("LIGO", 15.0), ("LIGC", 8.0), ("LIGH", 7.0), ("TANN", 5.0), ("TGL", 10.0), ("ACQUA", 5.0))
+    cases = {(s, b): M.Case(M.Reading(s, added=()), feed, b, M.TE_TABLE2) for s in ("2017", "2018") for b in (0.1, 1e5)}
+    lab = M.Lab(tables)
+    lab.need(cases.values())
+    for (s, b), case in cases.items():
+        table = load_data({"2017": "ranzi2017-table1.csv", "2018": "debiagi2018-as-reprinted-ornl.csv"}[s], page=PAGE)
+        rows = [(r.reactant, r.products, float(r.A), float(r.n), float(r.E_cal_mol)) for r in table.itertuples()]
+        lsoda = M.molar_route(rows, texts, dict(feed), b, M.TE_TABLE2)
+        march = lab.final(case)
+        assert max(abs(march.get(q, 0.0) - v) for q, v in lsoda.items()) < 1e-6

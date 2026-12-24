@@ -36,8 +36,8 @@ reference_terms:
     note: "Prints the same char terms and the two rate constants of active cellulose used in the comparison."
   - authors: ["Wiggins, G. M.", "Parks II, J. E."]
     year: 2022
-    container: "ORNL/TM-2021/2335, Oak Ridge National Laboratory, Tables 9, 10 and 15 and pp. 31-32"
-    note: "Reprints the 2018 scheme, which prints the products added to reaction 14 and the char of reaction 17."
+    container: "ORNL/TM-2021/2335, Oak Ridge National Laboratory, Tables 9, 10 and 15 and pp. 30-32"
+    note: "Reprints the 2018 scheme, which prints the terms added to reaction 14 and the char of reaction 17."
 
 origin_not_consulted:
   - authors: ["Debiagi, P.", "et al."]
@@ -46,7 +46,7 @@ origin_not_consulted:
     note: "Not read; its scheme is taken from the ORNL reprint."
 
 pymrm_min_version: "3.4.1"
-runtime_seconds: 60
+runtime_seconds: 57
 datasets:
   - ranzi2017-table1.csv
   - added-products.csv
@@ -54,6 +54,7 @@ datasets:
   - group-2014-2015-rows.csv
   - species.csv
   - ranzi2017-table2.csv
+  - ranzi2017-table2-totals.csv
   - ranzi2017-si-lignins.csv
   - ornl-batch.csv
   - ranzi2017-fig7-plateaus.csv
@@ -77,10 +78,13 @@ adds: >
   printed table, the completed rows with the evidence for each, and their comparison with the article's own numbers.
 
 agreement: >
-  With the added products (not printed in 2017) the scheme returns the article's calculated residues of cellulose, two hemicelluloses
-  and six lignins on the flat parts of the drawn lines, and the lignin and tannin products of Table 2. The levoglucosan and
-  hydroxymethylfurfural of Table 2 do not return with the rate constants of Table 1; they do with two constants of the 2015
-  scheme. The residue of Table 2 does not return exactly. The values are printed on the page and checked by CI.
+  Table 1 as printed does not balance in five rows and loses mass without a warning, while the calculated yields of Table 2 add up to
+  nearly the whole feed. Completed with terms that the same group printed in other versions of the scheme (not printed in Table 1 of 2017)
+  and with two choices of this page, the scheme returns the article's calculated residues of cellulose, two hemicelluloses and six lignins
+  on the flat parts of the drawn lines, and the lignin and tannin products of Table 2. The char added to reaction 2 is not confirmed by
+  Fig. 7. The levoglucosan and hydroxymethylfurfural of Table 2 do not return with the rate constants of Table 1; they do with two
+  constants of the 2015 scheme, which does not show how the table was made. The residue of Table 2 and its composition do not return
+  exactly. No yield is compared with a measurement. The values are printed on the page and checked by CI.
 
 caveats: >
   The trapped hydrogen added to reaction 2 and the smaller trapped CO2 of reaction 9 are choices of this page; other endings

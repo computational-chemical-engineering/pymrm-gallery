@@ -1,5 +1,5 @@
 dataset_id: added-products
-title: Products added on this page to the five open reactions of the 2017 table
+title: Terms added on this page to the five open reactions of the 2017 table, and one lowered coefficient
 status: complete
 provenance_tier:
   tier: 3
@@ -29,22 +29,22 @@ columns:
   description: number in Table 1 of Note I
 - name: species
   unit: '-'
-  description: added product
+  description: product whose coefficient is added or lowered
 - name: coefficient
   unit: mol/mol reactant
   description: added to the printed list; the negative one reduces a printed coefficient
 - name: evidence_class
   unit: '-'
-  description: 'a: only carbon is missing and the coefficient is printed elsewhere; b1: printed elsewhere and tested
-    on this page; b2: printed elsewhere, not tested on this page; c: choice of this page'
+  description: 'a: only carbon is missing and the coefficient is printed elsewhere; b1: printed elsewhere, tested
+    on this page and supported; b2: printed elsewhere, not confirmed by the line that tests it; c: choice of this page'
 - name: printed_in
   unit: '-'
-  description: scheme of the same group that prints this product for this reaction
+  description: scheme of the same group that prints this term for this reaction; other coefficients in brackets
 - name: tested_by
   unit: '-'
   description: printed number or drawn line that tests it
 - name: status_2017
   unit: '-'
-  description: status in the 2017 article; the sentences of the page are written from this column
+  description: status in Table 1 of the 2017 article; the table of the page is written from this column
 redistribution_basis: Numerical values are facts, not protected by copyright (Feist, 1991); extraction for scientific
   research is covered by Art. 15n Auteurswet (DSM Art. 3). No figure, page image or table layout is reproduced.
