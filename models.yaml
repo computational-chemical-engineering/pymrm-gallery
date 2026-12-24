@@ -10539,8 +10539,8 @@ models:
       a nickel catalyst. For the same conversion the exit must be hotter at higher flow, in which the authors see the limit set by
       diffusion in the gas. A two-dimensional laminar model without any catalyst kinetics, with the gas at the wall at equilibrium,
       gives the part of that rise that diffusion in the gas accounts for: about a quarter at 72 % conversion, less if the coat is
-      weak near the exit. Much of the rest seems to arise behind the full coat, where the temperature is measured. Within the full coat, in one run, it is the larger part of the
-      distance to equilibrium.
+      weak near the exit. Much of the rest seems to arise behind the full coat, where the temperature is measured. Near the end of the full
+      coat, calculated for one run, gas diffusion seems to be the larger part of the distance to equilibrium.
     section: I
     status: planned
     tier: T1

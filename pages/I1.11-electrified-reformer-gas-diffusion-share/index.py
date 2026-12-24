@@ -17,7 +17,7 @@
 # %% [markdown]
 # ---
 # title: "Electrically heated reformer tube: how much of the exit temperature rise is gas diffusion?"
-# description: "For the same methane conversion the exit of Wismann and co-workers' electrically heated reformer must be hotter at higher flow. A laminar tube model without catalyst kinetics gives the part of that rise that diffusion in the gas accounts for: about a quarter at 72 % conversion, less if the coat is weak near the exit; within the full coat, in one run, the larger part of the gap."
+# description: "For the same methane conversion the exit of Wismann and co-workers' electrically heated reformer must be hotter at higher flow. A laminar tube model without catalyst kinetics gives the part of that rise that diffusion in the gas accounts for: about a quarter at 72 % conversion, less if the coat is weak near the exit; near the end of the full coat, calculated for one run, the larger part of the distance to equilibrium."
 # categories: [sec:I, struct:S6, struct:S10, tier:T1, data:tier4, phase:gas-solid]
 # date: 2026-12-24
 # ---
@@ -28,18 +28,18 @@
 #
 # **In the electrically heated reformer tube of Wismann et al. (2019), the exit has to be hotter at higher flow for the same
 # methane conversion: at 72 %, 73 °C hotter at 1700 than at 340 Nml/min (read from their Fig. 3D). The authors see the limit
-# set by diffusion in the gas in this rise. For a coat that keeps the gas at the wall at equilibrium, diffusion in the laminar
-# gas gives an estimated 19 °C of it, a quarter, or a fifth to a half with the other choices tried; if the coat is weak near
-# the exit, like the thin residual layer there, it gives less, 12 °C in the case computed here. Within the full coat gas
-# diffusion seems to be the larger part of the distance to equilibrium (calculated for one run, at 1700 Nml/min), but much of
-# the rise seems to come from behind the coat, where the exit temperature is measured. So before you read a hotter exit as gas
-# diffusion, calculate the gas part and ask how much catalyst is left at the thermocouple.**
+# set by diffusion in the gas in this rise. For a coat that keeps the gas at the wall at equilibrium, diffusion in the
+# laminar gas gives an estimated 19 °C of it, a quarter, or a fifth to a half with the other choices tried; if the coat is
+# weak near the exit, like the thin residual layer there, it gives less, 12 °C in the case computed here. Near the end of
+# the full coat gas diffusion seems to be the larger part of the distance to equilibrium (calculated for one run, at 1700
+# Nml/min), but much of the rise seems to come from behind the coat, where the exit temperature is measured. So before you
+# read a hotter exit as gas diffusion, calculate the gas part and ask how much catalyst is left at the thermocouple.**
 #
-# In their Fig. 3A run (1700 Nml/min, 85 %) the exit is 71 K hotter than the end of the full coat, while the drawn equilibrium
-# temperature (their model, gas on the axis) rises 24 K: about half of the 101 K gap arises behind the full coat. The thesis
-# (Fig. 6.1, read by eye) shows a jump there of about 50 K at 1020 Nml/min and 76 %, and 7 K at 340 and 58 %. It calls the
-# reaction there kinetically limited (p. 67); the cause is not established. Inside the coat, at 36 cm, the model gives the gas
-# part as about 25 of 41 K in this run, with the conversion from a heat balance.
+# In their Fig. 3A run (1700 Nml/min, 85 %) the exit is 71 K hotter than the end of the full coat, while the drawn
+# equilibrium temperature (their model, read here as gas on the axis) rises 24 K: about half of the 101 K gap arises behind
+# the full coat. The thesis (Fig. 6.1, read by eye) shows a jump there of about 50 K at 1020 Nml/min and 76 %, and 7 K at
+# 340 and 58 %. It calls the reaction there kinetically limited (p. 67); the cause is not established. Inside the coat, at
+# 36 cm, the model gives the gas part as about 25 of 41 K in this run, with the conversion from a heat balance.
 #
 # The gas part is an estimate, not a bound: 21 to 34 % of the rise for diffusivities 20 % higher or lower, taken at the end of
 # the full coat.
@@ -117,7 +117,7 @@ def say(text, **v):
 #
 # $$\mathrm{CH_4 + H_2O \rightleftharpoons CO + 3H_2},\qquad \mathrm{CO + H_2O \rightleftharpoons CO_2 + H_2}.$$
 #
-# Its results come from experiments and from a computational fluid dynamics model that is described in the supplement. The four
+# Its results come from experiments and from a computational fluid dynamics model; for materials and methods the paper refers to its supplement. The four
 # pages of the paper give no rate equation, no diffusivity, no power and no heat flux as a number.
 #
 # **What the authors say about the flow.** In the paper and in the first author's thesis, on the same measurements:
@@ -134,7 +134,7 @@ def say(text, **v):
 # the exponential part indicate kinetic limitation" (caption of Fig. 6.2, p. 69), and, for industrial conditions, "external
 # mass transfer is limiting for the majority of the reactor length, as predicted based on Figure 6.2" (p. 86). The calculated
 # share of the rise does not follow the caption: it grows with conversion. The sentence of p. 86 is about the length of the
-# reactor, and within the full coat this page finds gas diffusion the larger part too (below).
+# reactor, and at the one position that this page looks at, near the end of the full coat, gas diffusion is the larger part too (below).
 # The thesis appends a follow-up paper that prints a description of a model of this reactor (pp. 120, 137 to 139), and it
 # prints a calculated heat flux (Fig. 6.4, p. 71); this page does not use them.
 #
@@ -392,12 +392,12 @@ assert all(p[2] > p[5] for p in B["points"])
 
 # %%
 say("In the run of Fig. 3A (1700 Nml/min, 85.0 %) the exit temperature of Fig. 3D is within <<a:.1f>> K of the thermocouple at 43 cm and <<b:.0f>> K above the one at 39 cm, the end of the full coat. "
-    "The equilibrium temperature drawn from the authors' model (gas on the axis) rises by <<e:.0f>> K over these 4 cm. So about half of the measured gap of <<g:.0f>> K arises behind the full coat. "
+    "The equilibrium temperature drawn from the authors' model (read here as gas on the axis) rises by <<e:.0f>> K over these 4 cm. So about half of the measured gap of <<g:.0f>> K arises behind the full coat. "
     "The thesis (Fig. 6.1, read by eye) shows a jump there of about 50 K at 1020 Nml/min and 76 %, and 7 K at 340 and 58 %. "
     "It calls the reaction there kinetically limited (p. 67). Diffusion inside the coat, which the paper names too, would also be in the rest.",
     a=B["pos_43"] + 0.05, b=B["pos_39"], e=B["eq_rise_4cm"], g=B["gap_meas_85"])
-say("Within the full coat the authors' reading holds up in this run: at 36 cm the gas part is about <<gas:.0f>> of <<gap:.0f>> K, a share of <<s:.2f>> (<<hi:.2f>> to <<lo:.2f>> for diffusivities 20 % higher or lower). "
-    "This is a model result for one run at one flow. The conversion there is not measured; it follows from the heat balance of the model, with the resistance behind the coat fitted to the exit temperature.",
+say("At 36 cm, near the end of the full coat, the authors' reading holds up in this run: the gas part is about <<gas:.0f>> of <<gap:.0f>> K, a share of <<s:.2f>> (<<hi:.2f>> to <<lo:.2f>> for diffusivities 20 % higher or lower). "
+    "This is a model result for one position in one run. The conversion there is not measured; it follows from the heat balance of the model, with the resistance behind the coat fitted to the exit temperature.",
     gas=B["coat_gas"], gap=B["coat_gap"], s=B["coat_share"], hi=B["coat_share_high_d"], lo=B["coat_share_low_d"])
 
 # %% [markdown]
@@ -572,7 +572,7 @@ print(f"run time (here {time.time() - T_START:.0f} s, of which {T_BASE:.0f} s be
 # %% [markdown]
 # ## What pymrm adds
 #
-# For conversions below about 76 %, in this tube with 5 cm of bare heated wall, the film estimate gives nearly the same answer without pymrm. What pymrm adds is the tube itself: developing profiles, a
+# From 61 to 76 % conversion, in this tube with 5 cm of bare heated wall, the film estimate gives nearly the same answer without pymrm. What pymrm adds is the tube itself: developing profiles, a
 # wall flux that falls along the coat, and the gas on the axis, without which the conversion line of Fig. 3A cannot be read. It supplies the radial operators, the block layout of cells, wall
 # and wall extents, the Newton solver that handles the algebraic equilibrium at the wall, and the checks of orders and roots. The authors' model includes the coat, its kinetics and the electric
 # heating; this one leaves them out on purpose.
@@ -582,7 +582,7 @@ print(f"run time (here {time.time() - T_START:.0f} s, of which {T_BASE:.0f} s be
 
 # %%
 say("- **Before you read a rise of the exit temperature with flow as gas diffusion, compute the gas part.** In this tube, with 5 cm of bare heated wall, `film_gap(gas, tube, flow, x)` is within "
-    "<<w:.0f>> % below 76 % conversion. It leaves out the bare length: with 10 cm it is <<a:.0f>> % too high. It can also be too low: on the 10 mm tube at 5 bar above it is <<b:.0f>> % too low. "
+    "<<w:.0f>> % from 61 to 76 % conversion, the range scanned; at lower conversion it becomes too low. It leaves out the bare length: with 10 cm it is <<a:.0f>> % too high. It can also be too low: on the 10 mm tube at 5 bar above it is <<b:.0f>> % too low. "
     "For another tube run the model; in this tube at 85 % the film is <<c:.0f>> % too high.\n"
     "- **A coat that ends before the thermocouple.** The film and the tube model give the gas part for a coat that is active up to where the temperature is read. If the catalyst ends or thins out "
     "before it, the gas part there is smaller, and the comparison should be made with a wall temperature measured on the full coat.",
