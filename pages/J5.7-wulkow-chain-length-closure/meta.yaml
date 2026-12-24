@@ -1,0 +1,73 @@
+# Page metadata. Validated against models.yaml by scripts/check_metadata.py.
+# models.yaml is canonical; this file must not contradict it.
+id: J5.7
+slug: wulkow-chain-length-closure
+title: "Wulkow (1996): why the weight average hardly depends on the moment closure"
+section: J
+status: planned
+tier: T2
+priority: P3
+structures: [S11, S1]
+phases: [liquid]
+
+authors:
+  - name: "PyMRM Gallery contributors"
+    orcid: null
+
+reference:
+  authors: ["Wulkow, M."]
+  year: 1996
+  title: "The simulation of molecular weight distributions in polyreaction kinetics by discrete Galerkin methods"
+  container: "Macromolecular Theory and Simulations 5, 393-416"
+  doi: "10.1002/mats.1996.040050303"
+  note: >
+    Read from the page images (journal page = PDF page + 392): Table 1 (p. 397), Eq. 12 and the tolerance (p. 411), the balances,
+    constants and Fig. 4 (p. 412), Table 3 and Figs. 5 and 6 (p. 413), the closing relation and Fig. 7 (p. 414). No PDF and no
+    page image is stored in the repository.
+
+reference_secondary:
+  authors: ["Hulburt, H. M.", "Katz, S."]
+  year: 1964
+  title: "Some problems in particle technology. A statistical mechanical formulation"
+  container: "Chemical Engineering Science 19(8), 555-574"
+  doi: "10.1016/0009-2509(64)85047-8"
+  note: "Eqs. 3.14 (p. 563) and 3.15 (p. 564) and the check they offer, read from the page images."
+
+origin_not_consulted:
+  - authors: ["Beasley, J. K."]
+    container: "as cited by Ray (1972), J. Macromol. Sci. Rev. Macromol. Chem. C8, 1-56, p. 50"
+    note: "Not read; Ray credits it with moments for branching by transfer to polymer."
+  - authors: ["Bamford, C. H.", "Tompa, H."]
+    container: "as cited by Ray (1972), p. 50"
+    note: "Not read; the same credit."
+
+pymrm_min_version: "3.4.1"
+runtime_seconds: 147
+datasets:
+  - wulkow-1996-table3.csv
+  - wulkow-1996-fig4.csv
+  - wulkow-1996-fig5-7-peaks.csv
+  - size-class-values.csv
+  - check_values.csv
+
+validation:
+  - "every row of the check table agrees within its rtol before the first result; the rows from a direct solve of all size classes are independent of the page's routes (same balances), the moment rows guard the transcription"
+  - "distributions (no moment equation) against moments (no grid), extrapolated in the grid"
+  - "termination run against a direct solve of all size classes"
+  - "self-convergence orders in the grid and in time, with a round-off companion"
+  - "each claim has a break row that moves it"
+
+adds: >
+  Nothing to the headline, which rests on moment equations solved with SciPy. pymrm gives the full chain-length
+  distributions: propagation as upwind convection plus a gradient term on a graded grid, solved with newton
+  together with initiator and monomer.
+
+agreement: >
+  With the rate of initiation ks I (inferred; the paper prints ks I M) and every printed constant, eight of the ten averages of
+  Table 3 are met within 2.5 %; the weight averages of the termination and the transfer run are missed by about 4 %, cause not
+  established. The closing relation gives the weight average of the page's equations almost exactly.
+
+caveats: >
+  The insensitivity holds for an attack proportional to the chain length, a constant termination coefficient and kl well
+  below the value at which, with the growing chains' share dropped, the second moment diverges. The rate of initiation is inferred. Figs. 4 to 7 are digitised model
+  curves and carry no verdict. There are no measurements.

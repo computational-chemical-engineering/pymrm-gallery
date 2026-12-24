@@ -10356,6 +10356,31 @@ models:
     pymrm_api: [construct_convflux_upwind, construct_div, newton, checks.find_roots, checks.observed_orders]
     data: {tier: 0, method: table, status: complete}
     related: [J5.3, J5.1, J5.2, J2.1, J2.2, J2.6, J5.4, J5.8]
+  - id: J5.7
+    slug: wulkow-chain-length-closure
+    title: "Wulkow (1996): why the weight average hardly depends on the moment closure"
+    description: >
+      Wulkow's radical polymerisation with transfer to polymer, rebuilt from Eq. 12 and Table 3 as moment equations and as full
+      chain-length distributions on a graded grid. He finds that the closing relation of Hulburt and Katz works in this case.
+      For the weight average it does, and so does the same relation multiplied by 0, 2 or 10: transfer to polymer changes no
+      chain length, so the third moment cancels from the balance over all chains and returns only through the growing chains,
+      which hold little of the second moment. The page shows where that ends (strong
+      branching, an attack that rises faster than the chain length) and what the relation misses (the longest chains), and
+      compares the printed rate of initiation with the printed averages.
+    section: J
+    status: planned
+    tier: T2
+    priority: P3
+    structures: [S11, S1]
+    phases: [liquid]
+    reference:
+      authors: ["Wulkow, M."]
+      year: 1996
+      container: "Macromolecular Theory and Simulations 5, 393-416"
+      doi: 10.1002/mats.1996.040050303
+    pymrm_api: [construct_convflux_upwind, construct_grad, construct_div, newton, checks.find_roots, checks.check_jacobian]
+    data: {tier: 2, method: table, status: partial, note: "Table 3 as printed; curves of Fig. 4 and peaks of Figs. 5 to 7 digitised and labelled"}
+    related: [J2.1, J5.1, J5.3, J5.6, J5.8, J2.4, J2.5]
   - id: J5.8
     slug: soares-hamielec-site-deconvolution
     title: "Soares and Hamielec (1995): how many site types a chain-length distribution can show"

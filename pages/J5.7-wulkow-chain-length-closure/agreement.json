@@ -1,0 +1,1012 @@
+{
+  "page": "J5.7",
+  "format": 2,
+  "env": {
+    "pymrm": "3.4.1",
+    "numpy": "2.5.4",
+    "scipy": "1.18.1",
+    "openblas_coretype": "default",
+    "threads": "1"
+  },
+  "metrics": {
+    "r1_met_ksI": {
+      "kind": "exact",
+      "value": 8,
+      "margin": 0.00900366706913023,
+      "min_margin": 0.001,
+      "note": "of 10 averages within 2.5 %, rate ks I"
+    },
+    "r1_met_printed": {
+      "kind": "exact",
+      "value": 0,
+      "margin": 0.2289706775016586,
+      "min_margin": 0.001,
+      "note": "of 10, rate ks I M"
+    },
+    "r1_largest_ksI": {
+      "kind": "value",
+      "value": 0.04252137277528656,
+      "rtol": 0.01
+    },
+    "r1_largest_printed": {
+      "kind": "value",
+      "value": 2.308332970218735,
+      "rtol": 0.01
+    },
+    "r1_X_ksI": {
+      "kind": "value",
+      "value": 0.518690994171716,
+      "rtol": 0.0001
+    },
+    "r1_X_printed": {
+      "kind": "value",
+      "value": 0.21858083627426506,
+      "rtol": 0.0001
+    },
+    "r1_transfer_dev": {
+      "kind": "value",
+      "value": 0.03808515417043945,
+      "rtol": 0.01
+    },
+    "r1_termination_dev": {
+      "kind": "value",
+      "value": -0.04252137277528656,
+      "rtol": 0.01
+    },
+    "r1_printed_gap": {
+      "kind": "value",
+      "value": 0.034728984096072724,
+      "rtol": 0.001
+    },
+    "r1_table_transfer_Pw": {
+      "kind": "value",
+      "value": 3188.0,
+      "rtol": 0.001
+    },
+    "r1_table_closing_Pw": {
+      "kind": "value",
+      "value": 3081.0,
+      "rtol": 0.001
+    },
+    "r1_print_resolution": {
+      "kind": "value",
+      "value": 0.0003245699448231094,
+      "rtol": 0.01
+    },
+    "r1_kskp_met": {
+      "kind": "exact",
+      "value": 8,
+      "margin": 0.0017089193483154283,
+      "min_margin": 0.0001,
+      "note": "of 10 averages within 2.5 %, ks and kp refitted"
+    },
+    "r1_kskf_met": {
+      "kind": "exact",
+      "value": 8,
+      "margin": 0.008922002597969138,
+      "min_margin": 0.0001,
+      "note": "of 10, ks and kf refitted"
+    },
+    "r1_rate_ksI": {
+      "kind": "value",
+      "value": 0.006864111309113463,
+      "rtol": 0.01
+    },
+    "r1_rate_printed": {
+      "kind": "value",
+      "value": 2.1972923910163678,
+      "rtol": 0.01
+    },
+    "r1_rate_one": {
+      "kind": "value",
+      "value": 0.12024272607150654,
+      "rtol": 0.01
+    },
+    "r1_rate_ks_kt": {
+      "kind": "value",
+      "value": 0.018231775440356812,
+      "rtol": 0.01
+    },
+    "r1_rate_ks_kf_averages": {
+      "kind": "value",
+      "value": 0.016077997402030864,
+      "rtol": 0.01
+    },
+    "r1_fig4_X20": {
+      "kind": "value",
+      "value": 0.20292706615813372,
+      "rtol": 0.01
+    },
+    "r1_fig4_X20_value": {
+      "kind": "value",
+      "value": 0.37042977295634527,
+      "rtol": 0.001
+    },
+    "r1_fig4_Pw": {
+      "kind": "value",
+      "value": 0.017735401932313266,
+      "rtol": 0.01
+    },
+    "r2_Pw_free": {
+      "kind": "value",
+      "value": 3071.0390059933115,
+      "rtol": 1e-05
+    },
+    "r2_Pw_relation": {
+      "kind": "value",
+      "value": 3071.0867758894906,
+      "rtol": 1e-05
+    },
+    "r2_shift_x0": {
+      "kind": "bound",
+      "value": 6.572695345963275e-05,
+      "max": 0.0001,
+      "basis": "chosen",
+      "note": "change of P_w with the third moment set to zero"
+    },
+    "r2_shift_x0.5": {
+      "kind": "value",
+      "value": 4.06392404956879e-05,
+      "rtol": 0.02
+    },
+    "r2_shift_x1": {
+      "kind": "value",
+      "value": 1.5554962371266967e-05,
+      "rtol": 0.02
+    },
+    "r2_shift_x1_bound": {
+      "kind": "bound",
+      "value": 1.5554962371266967e-05,
+      "max": 0.0001,
+      "basis": "chosen",
+      "note": "change of P_w by the closing relation"
+    },
+    "r2_shift_x2": {
+      "kind": "value",
+      "value": -3.460386646880753e-05,
+      "rtol": 0.02
+    },
+    "r2_shift_x10": {
+      "kind": "value",
+      "value": -0.00043540773265138277,
+      "rtol": 0.02
+    },
+    "r2_shift_x100": {
+      "kind": "value",
+      "value": -0.0048882763024163944,
+      "rtol": 0.02
+    },
+    "r2_max_shift_0_to_10": {
+      "kind": "bound",
+      "value": 0.00043540773265138277,
+      "max": 0.0005,
+      "basis": "chosen",
+      "note": "largest change of P_w, relation times 0, 0.5, 1, 2, 10"
+    },
+    "r2_own_x2": {
+      "kind": "value",
+      "value": -0.0005987770375773804,
+      "rtol": 0.02
+    },
+    "r2_own_x10": {
+      "kind": "value",
+      "value": -0.9141158982769065,
+      "rtol": 0.02
+    },
+    "r2_rel10_supplied_lo": {
+      "kind": "value",
+      "value": 6.116680668792742,
+      "rtol": 0.02
+    },
+    "r2_rel10_supplied_hi": {
+      "kind": "value",
+      "value": 9.99408238777319,
+      "rtol": 0.02
+    },
+    "r2_own10_supplied_1e4": {
+      "kind": "value",
+      "value": 40298.57148729881,
+      "rtol": 0.02
+    },
+    "r2_own10_share_max": {
+      "kind": "value",
+      "value": 5.346812700871654,
+      "rtol": 0.02
+    },
+    "r2_square_blowup_11": {
+      "kind": "value",
+      "value": 43813.124113902755,
+      "rtol": 0.01
+    },
+    "r2_square_blowup_20": {
+      "kind": "value",
+      "value": 11308.702468014495,
+      "rtol": 0.01
+    },
+    "r2_zero_over_error_lo": {
+      "kind": "value",
+      "value": 0.29118183050819346,
+      "rtol": 0.02
+    },
+    "r2_zero_over_error_hi": {
+      "kind": "value",
+      "value": 3.225465281808922,
+      "rtol": 0.02
+    },
+    "r2_share_10s": {
+      "kind": "value",
+      "value": 0.013954461125742135,
+      "rtol": 0.01
+    },
+    "r2_share_1000s": {
+      "kind": "value",
+      "value": 0.00015820936925262387,
+      "rtol": 0.01
+    },
+    "r2_share_10000s": {
+      "kind": "value",
+      "value": 4.5496990575077476e-05,
+      "rtol": 0.01
+    },
+    "r2_share_30000s": {
+      "kind": "value",
+      "value": 3.983406784969049e-05,
+      "rtol": 0.01
+    },
+    "r2_share_end": {
+      "kind": "value",
+      "value": 1.8514070617427467e-07,
+      "rtol": 0.01
+    },
+    "r2_Pz_true": {
+      "kind": "value",
+      "value": 8802.340366309738,
+      "rtol": 0.0001
+    },
+    "r2_Pz_relation": {
+      "kind": "value",
+      "value": 5393.215099942603,
+      "rtol": 0.0001
+    },
+    "r2_Pz_own": {
+      "kind": "value",
+      "value": 6358.822808022066,
+      "rtol": 0.0001
+    },
+    "r2_relation_below_true": {
+      "kind": "value",
+      "value": 0.3872975963773557,
+      "rtol": 0.001
+    },
+    "r2_relation_below_own": {
+      "kind": "value",
+      "value": 0.1518532183128749,
+      "rtol": 0.001
+    },
+    "r2_sets_x0_max": {
+      "kind": "bound",
+      "value": 0.00011525081920371605,
+      "max": 0.0002,
+      "basis": "chosen",
+      "note": "third moment zero, eight rate sets"
+    },
+    "r2_sets_x1_max": {
+      "kind": "bound",
+      "value": 3.4296313937698386e-05,
+      "max": 0.0001,
+      "basis": "chosen",
+      "note": "the relation, eight rate sets"
+    },
+    "r2_sets_Pz_min": {
+      "kind": "value",
+      "value": 0.5182137775799942,
+      "rtol": 0.01
+    },
+    "r2_sets_Pz_max": {
+      "kind": "value",
+      "value": 0.6918978045404685,
+      "rtol": 0.01
+    },
+    "r2_kl0.9_x0": {
+      "kind": "value",
+      "value": 0.0005572669836295674,
+      "rtol": 0.02
+    },
+    "r2_kl1_x0": {
+      "kind": "value",
+      "value": 0.0010255569316968138,
+      "rtol": 0.02
+    },
+    "r2_kl1.2_x0": {
+      "kind": "value",
+      "value": 0.005790450738302866,
+      "rtol": 0.02
+    },
+    "r2_kl1.3_x0": {
+      "kind": "value",
+      "value": 0.04161232362733114,
+      "rtol": 0.02
+    },
+    "r2_kl0.9_x1": {
+      "kind": "value",
+      "value": 0.00023626267842336013,
+      "rtol": 0.02
+    },
+    "r2_kl1_x1": {
+      "kind": "value",
+      "value": 0.0004950358165507485,
+      "rtol": 0.02
+    },
+    "r2_kl1.2_x1": {
+      "kind": "value",
+      "value": 0.0037089354158259535,
+      "rtol": 0.02
+    },
+    "r2_kl1.3_x1": {
+      "kind": "value",
+      "value": 0.03222808952551093,
+      "rtol": 0.02
+    },
+    "r2_kl_divergence": {
+      "kind": "value",
+      "value": 1.3447715073062987,
+      "rtol": 0.0001
+    },
+    "r2_kl1_T3": {
+      "kind": "value",
+      "value": 1.1265324176834568e-06,
+      "rtol": 0.05
+    },
+    "r2_square_x0": {
+      "kind": "value",
+      "value": 1133.9852695018367,
+      "rtol": 0.001
+    },
+    "r2_square_x0.5": {
+      "kind": "value",
+      "value": 1688.2347553579677,
+      "rtol": 0.001
+    },
+    "r2_square_x1": {
+      "kind": "value",
+      "value": 9188.271762088463,
+      "rtol": 0.001
+    },
+    "r2_direct_gap": {
+      "kind": "bound",
+      "value": 8.688483961150073e-05,
+      "max": 0.001,
+      "basis": "chosen",
+      "note": "P_w, moments against the direct solve of all size classes"
+    },
+    "r3_above_1e4": {
+      "kind": "value",
+      "value": 0.057752579189627395,
+      "rtol": 0.001
+    },
+    "r3_above_2e4": {
+      "kind": "value",
+      "value": 0.011163009648731256,
+      "rtol": 0.002
+    },
+    "r3_gamma_above_1e4": {
+      "kind": "value",
+      "value": 0.025736471043830908,
+      "rtol": 0.0001
+    },
+    "r3_gamma_above_2e4": {
+      "kind": "value",
+      "value": 0.0004212004528388146,
+      "rtol": 0.001
+    },
+    "r3_peak": {
+      "kind": "value",
+      "value": 1.7512504995491809,
+      "rtol": 0.002
+    },
+    "r3_peak_s": {
+      "kind": "value",
+      "value": 1718.0735996333633,
+      "rtol": 0.01
+    },
+    "r3_gamma_peak": {
+      "kind": "value",
+      "value": 2.236743701160508,
+      "rtol": 0.0001
+    },
+    "r3_gamma_peak_s": {
+      "kind": "value",
+      "value": 3071.039005993312,
+      "rtol": 0.0001
+    },
+    "r3_gamma_shape": {
+      "kind": "value",
+      "value": 0.3225376701330646,
+      "rtol": 0.0001
+    },
+    "r3_gamma_scale": {
+      "kind": "value",
+      "value": 2322.080554185141,
+      "rtol": 0.0001
+    },
+    "r3_relation_on_gamma": {
+      "kind": "bound",
+      "value": 4.440892098500626e-16,
+      "max": 1e-10,
+      "basis": "identity",
+      "note": "relation against the third moment of its own gamma distribution"
+    },
+    "r3_tail_gap": {
+      "kind": "bound",
+      "value": 4.466129224911519e-05,
+      "max": 0.001,
+      "basis": "chosen",
+      "note": "mass above 10 000 units against the direct solve"
+    },
+    "r3_figure_gap": {
+      "kind": "value",
+      "value": 0.040534280934591216,
+      "rtol": 0.05
+    },
+    "v_order_min": {
+      "kind": "bound",
+      "value": 1.8670502488898382,
+      "min": 1.7,
+      "max": 2.2,
+      "basis": "theory",
+      "note": "self-convergence of P_w, three runs, lowest"
+    },
+    "v_order_max": {
+      "kind": "bound",
+      "value": 1.9526674497842653,
+      "min": 1.7,
+      "max": 2.2,
+      "basis": "theory",
+      "note": "self-convergence of P_w, three runs, highest"
+    },
+    "v_order_roundoff": {
+      "kind": "bound",
+      "value": 7394.050336431792,
+      "min": 1000.0,
+      "basis": "chosen",
+      "note": "finest difference over the effect of the Newton tolerance"
+    },
+    "v_limit_basic": {
+      "kind": "bound",
+      "value": 0.00022783825799155277,
+      "max": 0.001,
+      "basis": "chosen",
+      "note": "extrapolated P_w against the moments"
+    },
+    "v_limit_transfer": {
+      "kind": "bound",
+      "value": 9.949392650621114e-05,
+      "max": 0.001,
+      "basis": "chosen",
+      "note": "extrapolated P_w against the moments"
+    },
+    "v_limit_termination": {
+      "kind": "bound",
+      "value": 7.66226424053773e-05,
+      "max": 0.001,
+      "basis": "chosen",
+      "note": "extrapolated P_w against the direct solve"
+    },
+    "v_units": {
+      "kind": "value",
+      "value": 0.0006147252696429018,
+      "rtol": 0.01
+    },
+    "v_step_order": {
+      "kind": "bound",
+      "value": 2.0005668978242968,
+      "min": 1.7,
+      "max": 2.2,
+      "basis": "theory",
+      "note": "order in time of P_w, 50, 100, 200 steps"
+    },
+    "v_step_change": {
+      "kind": "bound",
+      "value": 0.00017346662825645787,
+      "max": 0.0005,
+      "basis": "chosen",
+      "note": "P_w, 100 against 200 steps"
+    },
+    "v_operator": {
+      "kind": "bound",
+      "value": 0.0,
+      "max": 1e-12,
+      "basis": "identity",
+      "note": "operator on cells of one length against P_s - P_(s-1)"
+    },
+    "v_jacobian": {
+      "kind": "bound",
+      "value": 1.0266315162008917e-09,
+      "max": 1e-06,
+      "basis": "tolerance",
+      "note": "exact Jacobian against central differences"
+    },
+    "v_last_cell": {
+      "kind": "bound",
+      "value": 2.0540448915882128e-13,
+      "max": 1e-09,
+      "basis": "chosen",
+      "note": "share of the polymer mass in the last cell"
+    },
+    "v_scatter": {
+      "kind": "value",
+      "value": 0.0007429679992279558,
+      "rtol": 0.05
+    },
+    "v_three_point": {
+      "kind": "value",
+      "value": 0.01953282110435106,
+      "rtol": 0.05
+    },
+    "reuse_max_gap": {
+      "kind": "bound",
+      "value": 0.0011325248028815071,
+      "max": 0.002,
+      "basis": "chosen",
+      "note": "three equations against the full moments, kl 0.5 to 1"
+    },
+    "reuse_gap_kl1.2": {
+      "kind": "value",
+      "value": 0.005987594132346841,
+      "rtol": 0.01
+    },
+    "reuse_other_Pw": {
+      "kind": "value",
+      "value": 2322.7833698063837,
+      "rtol": 0.0001
+    },
+    "reuse_grid_gap": {
+      "kind": "bound",
+      "value": 0.0012919095976642314,
+      "max": 0.002,
+      "basis": "chosen",
+      "note": "three equations against the distribution, kl = 0.8, combination share 0.3"
+    }
+  },
+  "quoted": {
+    "r1_table_closing_Pw": [
+      "3081"
+    ],
+    "r1_table_transfer_Pw": [
+      "3188"
+    ],
+    "r2_max_shift_0_to_10": [
+      "less than 0.05 %"
+    ],
+    "r2_relation_below_true": [
+      "39 %"
+    ],
+    "r2_kl_divergence": [
+      "1.345"
+    ],
+    "r2_rel10_supplied_lo": [
+      "6"
+    ],
+    "r2_rel10_supplied_hi": [
+      "10"
+    ],
+    "r1_printed_gap": [
+      "3.5 %"
+    ],
+    "r2_shift_x1": [
+      "0.002 %"
+    ],
+    "r2_zero_over_error_lo": [
+      "0.3"
+    ],
+    "r2_zero_over_error_hi": [
+      "3.2"
+    ]
+  },
+  "breaks": {
+    "r1_met_ksI": [
+      "gel effect as labelled in Table 3, 1 - X",
+      "printed rate ks I M put in place of ks I"
+    ],
+    "r1_met_printed": [
+      "ks I put in place of the printed rate"
+    ],
+    "r1_largest_ksI": [
+      "gel effect as labelled in Table 3, 1 - X",
+      "ks I put in place of the printed rate",
+      "printed rate ks I M put in place of ks I"
+    ],
+    "r1_largest_printed": [
+      "ks I put in place of the printed rate"
+    ],
+    "r1_X_ksI": [
+      "printed rate ks I M put in place of ks I"
+    ],
+    "r1_X_printed": [
+      "ks I put in place of the printed rate"
+    ],
+    "r1_transfer_dev": [
+      "printed rate ks I M put in place of ks I"
+    ],
+    "r1_termination_dev": [
+      "gel effect as labelled in Table 3, 1 - X",
+      "ks I put in place of the printed rate",
+      "printed rate ks I M put in place of ks I"
+    ],
+    "r1_printed_gap": [
+      "gap of the last two rows read from P_n"
+    ],
+    "r1_table_transfer_Pw": [
+      "gap of the last two rows read from P_n"
+    ],
+    "r1_table_closing_Pw": [
+      "gap of the last two rows read from P_n"
+    ],
+    "r1_print_resolution": [
+      "gap of the last two rows read from P_n"
+    ],
+    "r1_kskp_met": [
+      "kt 10 % higher in every rate set"
+    ],
+    "r1_kskf_met": [
+      "kt 10 % higher in every rate set"
+    ],
+    "r1_rate_ksI": [
+      "kt 10 % higher in every rate set"
+    ],
+    "r1_rate_printed": [
+      "kt 10 % higher in every rate set"
+    ],
+    "r1_rate_one": [
+      "kt 10 % higher in every rate set"
+    ],
+    "r1_rate_ks_kt": [
+      "kt 10 % higher in every rate set"
+    ],
+    "r1_rate_ks_kf_averages": [
+      "kt 10 % higher in every rate set"
+    ],
+    "r1_fig4_X20": [
+      "kt 10 % higher in every rate set"
+    ],
+    "r1_fig4_X20_value": [
+      "kt 10 % higher in every rate set"
+    ],
+    "r1_fig4_Pw": [
+      "kt 10 % higher in every rate set"
+    ],
+    "r2_sets_x0_max": [
+      "finished chains lose 0.2 % more squared length than growing ones gain"
+    ],
+    "r2_sets_x1_max": [
+      "finished chains lose 0.2 % more squared length than growing ones gain"
+    ],
+    "r2_sets_Pz_min": [
+      "kt 10 % higher in every rate set",
+      "finished chains lose 0.2 % more squared length than growing ones gain"
+    ],
+    "r2_sets_Pz_max": [
+      "kt 10 % higher in every rate set"
+    ],
+    "r2_Pw_free": [
+      "finished chains lose 0.2 % more squared length than growing ones gain",
+      "combination term of the second moment halved",
+      "kt 10 % higher in the moments"
+    ],
+    "r2_Pw_relation": [
+      "finished chains lose 0.2 % more squared length than growing ones gain",
+      "combination term of the second moment halved",
+      "factor 2 of the closing relation dropped",
+      "kt 10 % higher in the moments"
+    ],
+    "r2_shift_x0": [
+      "finished chains lose 0.2 % more squared length than growing ones gain"
+    ],
+    "r2_shift_x0.5": [
+      "finished chains lose 0.2 % more squared length than growing ones gain",
+      "combination term of the second moment halved",
+      "factor 2 of the closing relation dropped",
+      "kt 10 % higher in the moments"
+    ],
+    "r2_shift_x1": [
+      "finished chains lose 0.2 % more squared length than growing ones gain",
+      "combination term of the second moment halved",
+      "factor 2 of the closing relation dropped",
+      "kt 10 % higher in the moments"
+    ],
+    "r2_shift_x1_bound": [
+      "finished chains lose 0.2 % more squared length than growing ones gain"
+    ],
+    "r2_shift_x2": [
+      "finished chains lose 0.2 % more squared length than growing ones gain",
+      "combination term of the second moment halved",
+      "factor 2 of the closing relation dropped",
+      "kt 10 % higher in the moments"
+    ],
+    "r2_shift_x10": [
+      "finished chains lose 0.2 % more squared length than growing ones gain",
+      "combination term of the second moment halved",
+      "factor 2 of the closing relation dropped",
+      "kt 10 % higher in the moments"
+    ],
+    "r2_shift_x100": [
+      "finished chains lose 0.2 % more squared length than growing ones gain",
+      "combination term of the second moment halved",
+      "factor 2 of the closing relation dropped",
+      "kt 10 % higher in the moments"
+    ],
+    "r2_max_shift_0_to_10": [
+      "finished chains lose 0.2 % more squared length than growing ones gain"
+    ],
+    "r2_own_x2": [
+      "finished chains lose 0.2 % more squared length than growing ones gain",
+      "combination term of the second moment halved",
+      "kt 10 % higher in the moments"
+    ],
+    "r2_own_x10": [
+      "finished chains lose 0.2 % more squared length than growing ones gain",
+      "combination term of the second moment halved",
+      "kt 10 % higher in the moments"
+    ],
+    "r2_rel10_supplied_lo": [
+      "finished chains lose 0.2 % more squared length than growing ones gain",
+      "combination term of the second moment halved",
+      "factor 2 of the closing relation dropped",
+      "kt 10 % higher in the moments"
+    ],
+    "r2_rel10_supplied_hi": [
+      "combination term of the second moment halved",
+      "factor 2 of the closing relation dropped"
+    ],
+    "r2_own10_supplied_1e4": [
+      "finished chains lose 0.2 % more squared length than growing ones gain",
+      "combination term of the second moment halved",
+      "kt 10 % higher in the moments"
+    ],
+    "r2_own10_share_max": [
+      "finished chains lose 0.2 % more squared length than growing ones gain",
+      "combination term of the second moment halved",
+      "kt 10 % higher in the moments"
+    ],
+    "r2_square_blowup_11": [
+      "combination share 0.6 in the moments",
+      "attack proportional to the length in the test of the squared length"
+    ],
+    "r2_square_blowup_20": [
+      "combination share 0.6 in the moments",
+      "attack proportional to the length in the test of the squared length"
+    ],
+    "r2_zero_over_error_lo": [
+      "finished chains lose 0.2 % more squared length than growing ones gain",
+      "combination share 0.6 in the moments"
+    ],
+    "r2_zero_over_error_hi": [
+      "finished chains lose 0.2 % more squared length than growing ones gain",
+      "combination term of the second moment halved",
+      "combination share 0.6 in the moments"
+    ],
+    "r2_share_10s": [
+      "combination term of the second moment halved",
+      "kt 10 % higher in the moments"
+    ],
+    "r2_share_1000s": [
+      "combination term of the second moment halved",
+      "kt 10 % higher in the moments"
+    ],
+    "r2_share_10000s": [
+      "combination term of the second moment halved",
+      "kt 10 % higher in the moments"
+    ],
+    "r2_share_30000s": [
+      "combination term of the second moment halved",
+      "kt 10 % higher in the moments"
+    ],
+    "r2_share_end": [
+      "combination term of the second moment halved",
+      "kt 10 % higher in the moments"
+    ],
+    "r2_Pz_true": [
+      "finished chains lose 0.2 % more squared length than growing ones gain",
+      "combination term of the second moment halved",
+      "kt 10 % higher in the moments"
+    ],
+    "r2_Pz_relation": [
+      "finished chains lose 0.2 % more squared length than growing ones gain",
+      "combination term of the second moment halved",
+      "factor 2 of the closing relation dropped",
+      "kt 10 % higher in the moments"
+    ],
+    "r2_Pz_own": [
+      "finished chains lose 0.2 % more squared length than growing ones gain",
+      "combination term of the second moment halved",
+      "factor 2 of the closing relation dropped",
+      "kt 10 % higher in the moments"
+    ],
+    "r2_relation_below_true": [
+      "finished chains lose 0.2 % more squared length than growing ones gain",
+      "combination term of the second moment halved",
+      "factor 2 of the closing relation dropped",
+      "kt 10 % higher in the moments"
+    ],
+    "r2_relation_below_own": [
+      "finished chains lose 0.2 % more squared length than growing ones gain",
+      "combination term of the second moment halved",
+      "factor 2 of the closing relation dropped",
+      "kt 10 % higher in the moments"
+    ],
+    "r2_kl0.9_x0": [
+      "finished chains lose 0.2 % more squared length than growing ones gain",
+      "combination term of the second moment halved",
+      "combination share 0.6 in the moments"
+    ],
+    "r2_kl1_x0": [
+      "finished chains lose 0.2 % more squared length than growing ones gain",
+      "combination term of the second moment halved",
+      "combination share 0.6 in the moments"
+    ],
+    "r2_kl1.2_x0": [
+      "finished chains lose 0.2 % more squared length than growing ones gain",
+      "combination term of the second moment halved",
+      "combination share 0.6 in the moments"
+    ],
+    "r2_kl1.3_x0": [
+      "finished chains lose 0.2 % more squared length than growing ones gain",
+      "combination term of the second moment halved",
+      "combination share 0.6 in the moments"
+    ],
+    "r2_kl0.9_x1": [
+      "finished chains lose 0.2 % more squared length than growing ones gain",
+      "combination term of the second moment halved",
+      "combination share 0.6 in the moments"
+    ],
+    "r2_kl1_x1": [
+      "finished chains lose 0.2 % more squared length than growing ones gain",
+      "combination term of the second moment halved",
+      "combination share 0.6 in the moments"
+    ],
+    "r2_kl1.2_x1": [
+      "finished chains lose 0.2 % more squared length than growing ones gain",
+      "combination term of the second moment halved",
+      "combination share 0.6 in the moments"
+    ],
+    "r2_kl1.3_x1": [
+      "finished chains lose 0.2 % more squared length than growing ones gain",
+      "combination term of the second moment halved",
+      "combination share 0.6 in the moments"
+    ],
+    "r2_kl_divergence": [
+      "combination share 0.6 in the moments"
+    ],
+    "r2_kl1_T3": [
+      "finished chains lose 0.2 % more squared length than growing ones gain",
+      "combination term of the second moment halved",
+      "combination share 0.6 in the moments"
+    ],
+    "r2_square_x0": [
+      "combination share 0.6 in the moments",
+      "attack proportional to the length in the test of the squared length"
+    ],
+    "r2_square_x0.5": [
+      "combination share 0.6 in the moments",
+      "attack proportional to the length in the test of the squared length"
+    ],
+    "r2_square_x1": [
+      "combination share 0.6 in the moments",
+      "attack proportional to the length in the test of the squared length"
+    ],
+    "r2_direct_gap": [
+      "finished chains lose 0.2 % more squared length than growing ones gain",
+      "combination term of the second moment halved",
+      "kt 10 % higher in the moments"
+    ],
+    "r3_above_1e4": [
+      "combination share 0.6 in the grid route only",
+      "no transfer to polymer in R3"
+    ],
+    "r3_above_2e4": [
+      "combination share 0.6 in the grid route only",
+      "no transfer to polymer in R3"
+    ],
+    "r3_gamma_above_1e4": [
+      "no transfer to polymer in R3"
+    ],
+    "r3_gamma_above_2e4": [
+      "no transfer to polymer in R3"
+    ],
+    "r3_peak": [
+      "combination share 0.6 in the grid route only",
+      "no transfer to polymer in R3"
+    ],
+    "r3_peak_s": [
+      "combination share 0.6 in the grid route only",
+      "no transfer to polymer in R3"
+    ],
+    "r3_gamma_peak": [
+      "no transfer to polymer in R3"
+    ],
+    "r3_gamma_peak_s": [
+      "no transfer to polymer in R3"
+    ],
+    "r3_gamma_shape": [
+      "no transfer to polymer in R3"
+    ],
+    "r3_gamma_scale": [
+      "no transfer to polymer in R3"
+    ],
+    "r3_relation_on_gamma": [
+      "factor 2 of the closing relation dropped",
+      "computed distribution fed to the relation instead of its gamma distribution"
+    ],
+    "r3_tail_gap": [
+      "combination share 0.6 in the grid route only",
+      "no transfer to polymer in R3"
+    ],
+    "v_order_min": [
+      "plain upwind face value"
+    ],
+    "v_order_max": [
+      "plain upwind face value"
+    ],
+    "v_order_roundoff": [
+      "companion with 50 time steps instead of a looser tolerance"
+    ],
+    "v_limit_basic": [
+      "combination share 0.6 in the grid route only",
+      "plain upwind face value"
+    ],
+    "v_limit_transfer": [
+      "combination share 0.6 in the grid route only",
+      "plain upwind face value"
+    ],
+    "v_limit_termination": [
+      "combination share 0.6 in the grid route only",
+      "alpha = 0.38 in the grid route only",
+      "plain upwind face value"
+    ],
+    "v_units": [
+      "plain upwind face value"
+    ],
+    "v_step_order": [
+      "backward Euler in time"
+    ],
+    "v_step_change": [
+      "backward Euler in time"
+    ],
+    "v_operator": [
+      "face value at the half-integer (continuous chain length)"
+    ],
+    "v_jacobian": [
+      "Jacobian without transfer to polymer"
+    ],
+    "v_last_cell": [
+      "grid cut at 20 000 units"
+    ],
+    "r3_figure_gap": [
+      "no transfer to polymer in R3"
+    ],
+    "v_scatter": [
+      "no transfer to polymer in R3",
+      "peak from the local fit where three cells are meant; scatter on q = 1.1"
+    ],
+    "v_three_point": [
+      "no transfer to polymer in R3",
+      "peak from the local fit where three cells are meant; scatter on q = 1.1"
+    ],
+    "reuse_max_gap": [
+      "kl 10 % higher in the three equations only"
+    ],
+    "reuse_gap_kl1.2": [
+      "kl 10 % higher in the three equations only"
+    ],
+    "reuse_other_Pw": [
+      "kl 10 % higher in the three equations only"
+    ],
+    "reuse_grid_gap": [
+      "kl 10 % higher in the three equations only"
+    ]
+  },
+  "rows": {
+    "defined": 23,
+    "recorded": 23
+  }
+}

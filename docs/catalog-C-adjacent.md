@@ -183,7 +183,7 @@ visibly: a bioengineer arriving at J4.7 discovers B1.1 and the whole `S3` family
 | J5.4 | Multigrain model | Floyd, Choi, Taylor & Ray (1986) | Ziegler–Natta particle growth | S8 | T1 | P2 |
 | J5.5 | Polymer particle growth / broken-grain | — | Fragmentation and diffusion limitation | S8+S12 | T2 | P3 |
 | J5.6 | Smith–Ewart emulsion polymerisation | (1948) | Particle number, rate | S1+S11 | T0 | P2 |
-| J5.7 | Full MWD via PBE / Galerkin | Wulkow | Chain length distribution | S11 | T2 | P3 |
+| J5.7 | Full MWD via PBE / Galerkin | Wulkow | Weight average hardly depends on the moment closure | S1+S11 | T2 | P3 |
 | J5.8 | Multi-site Ziegler–Natta deconvolution | Soares & Hamielec | MWD from site heterogeneity | none | T1 | P2 |
 
 ## J6 — Emerging / cross-cutting
