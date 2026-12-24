@@ -97,6 +97,10 @@ class Config:
         Column of cells from which the outlet is read in the tank balance.
     other_strength : float
         Circulation strength of the second flow (reuse check).
+    small_dispersion : float
+        The smaller CHOSEN dispersion coefficient (m2/s) of the study of dispersion between zones.
+    excess_zone : {'one', 'blocks'}
+        Zoning of the "one zone" row of the reaction table.
     """
 
     spread: str = "std"
@@ -132,6 +136,8 @@ class Config:
     companion: float = 0.0
     outlet_column: int = -1
     other_strength: float = -2.4
+    small_dispersion: float = 0.004
+    excess_zone: str = "one"
 
 
 C0 = Config()
@@ -186,6 +192,56 @@ def read_tables(frame, cfg=C0):
 
 def _tag(t, c):
     return f"t{t}_case{c}".replace("''", "b").replace("'", "a")
+
+
+def _other_times(T, D, spread):
+    """Floor of the error from the standard deviation of another printed time."""
+    for c in ("1", "2"):
+        D[f"other_time_case{c}"] = min(
+            error_floor(T[u, c]["mean"], spread(T[u, c]["sigma"]), T[u, "CFD"]["mean"],
+                        spread(T[u, "CFD"]["sigma"])) / T[t, c]["eps"]
+            for t in (100, 200, 300) for u in (100, 200, 300))
+
+
+def _fits(v, mean, h):
+    """Does the printed error over ``mean`` round to the printed relative error (half unit ``h``)?"""
+    lo, hi = 100 * (v["eps"] - h) / (mean + h), 100 * (v["eps"] + h) / (mean - h)
+    return lo <= v["eps_r"] + 0.005 and hi >= v["eps_r"] - 0.005
+
+
+def _relative_errors(T, D, cfg, main, new):
+    """Which mean the printed relative errors are over: the CFD mean, the zone model's own, or neither."""
+    h, own, neither, cfd = cfg.half, 0, 0, 0
+    for t, c in main:
+        v, m = T[t, c], T[t, "CFD"]["mean"]
+        cfd += _fits(v, m, h)
+        own += _fits(v, v["mean"], h) and not _fits(v, m, h)
+        neither += not (_fits(v, m, h) or _fits(v, v["mean"], h))
+    D["eps_r_as_defined"], D["eps_r_own_t1"], D["eps_r_neither"] = int(cfd), int(own), int(neither)
+    D["eps_r_own_t2"] = sum(_fits(T[k], T[k]["mean"], h) and not _fits(T[k], T[k[0], "CFD"]["mean"], h)
+                            for k in new)
+    D["eps_r_2b"] = 100 * cfg.eps_2b / T[200, "2''"]["mean"]
+    D["eps_2b_used"] = cfg.eps_2b
+    D["eps_2b_cfd"] = T[200, "2''"]["eps_r"] / 100 * T[200, "CFD"]["mean"]
+
+
+def _outlets(T, D, cfg):
+    """Tank mean and outlet from the balance of the tank at constant flow."""
+    dev = {}
+    for c in ("CFD", "1", "2", "3"):
+        x = [0.0] + [T[t, c]["mean"] for t in (100, 200, 300)]
+        for i, t in enumerate((100, 200, 300)):
+            y = 1 - (x[i + 1] - x[i]) * cfg.tau_outlet / 100
+            D[f"outlet_{c}_{t}"] = y
+            q = x[i + 1] if cfg.outlet_as_mean else y
+            dev[c, t] = q if c == "CFD" else abs(q - dev["CFD", t])
+            if c != "CFD":
+                D[f"outlet_dev_{c}_{t}"] = dev[c, t]
+                D[f"mean_dev_{c}_{t}"] = abs(x[i + 1] - T[t, "CFD"]["mean"])
+    D["outlet_worst_200"] = int(max(T1_CASES, key=lambda c: dev[c, 200]))
+    D["outlet_worst_dev"] = max(dev[c, 200] for c in T1_CASES)
+    D["mean_closest"] = sum(min(T1_CASES, key=lambda c: D[f"mean_dev_{c}_{t}"]) == "1"   # noqa: B023
+                            for t in (200, 300))
 
 
 def tables(cfg, data):
@@ -247,36 +303,9 @@ def tables(cfg, data):
         dr = [abs(D[f"rate_{_tag(t, c)}"]) for c in ("2", "1", "3")]
         n += int(ds[0] > ds[1] > ds[2]) + int(dr[0] > dr[1] > dr[2])
     D["order_count"] = n
-    # eps against sigma of another printed time
-    for c in ("1", "2"):
-        D[f"other_time_case{c}"] = min(
-            error_floor(T[u, c]["mean"], spread(T[u, c]["sigma"]), T[u, "CFD"]["mean"],
-                        spread(T[u, "CFD"]["sigma"])) / T[t, c]["eps"]
-            for t in (100, 200, 300) for u in (100, 200, 300))
-    # relative error: does it round to eps over the CFD mean, as defined?
-    ok = 0
-    for t, c in main:
-        v, m = T[t, c], T[t, "CFD"]["mean"]
-        lo, hi = 100 * (v["eps"] - h) / (m + h), 100 * (v["eps"] + h) / (m - h)
-        ok += int(lo <= v["eps_r"] + 0.005 and hi >= v["eps_r"] - 0.005)
-    D["eps_r_as_defined"] = ok
-    D["eps_r_2b"] = 100 * cfg.eps_2b / T[200, "2''"]["mean"]
-    # tank mean and outlet (balance of the tank at constant flow)
-    dev = {}
-    for c in ("CFD", "1", "2", "3"):
-        x = [0.0] + [T[t, c]["mean"] for t in (100, 200, 300)]
-        for i, t in enumerate((100, 200, 300)):
-            y = 1 - (x[i + 1] - x[i]) * cfg.tau_outlet / 100
-            D[f"outlet_{c}_{t}"] = y
-            q = x[i + 1] if cfg.outlet_as_mean else y
-            dev[c, t] = q if c == "CFD" else abs(q - dev["CFD", t])
-            if c != "CFD":
-                D[f"outlet_dev_{c}_{t}"] = dev[c, t]
-                D[f"mean_dev_{c}_{t}"] = abs(x[i + 1] - T[t, "CFD"]["mean"])
-    D["outlet_worst_200"] = int(max(T1_CASES, key=lambda c: dev[c, 200]))
-    D["outlet_worst_dev"] = max(dev[c, 200] for c in T1_CASES)
-    D["mean_closest"] = sum(min(T1_CASES, key=lambda c: D[f"mean_dev_{c}_{t}"]) == "1"   # noqa: B023
-                            for t in (200, 300))
+    _other_times(T, D, spread)
+    _relative_errors(T, D, cfg, main, new)
+    _outlets(T, D, cfg)
     for t in (100, 200, 300):
         pm = 1 - np.exp(-t / TAU)
         D[f"mixed_{t}"] = pm
@@ -368,6 +397,46 @@ def sections(cfg, data):
             / F[f, "CFD"].std() for f in ("fig5", "fig6"))
     f = T[200, "CFD"]
     D["smooth_needed"] = 100 * (T[200, "2"]["sigma"] + T[200, "2"]["eps"]) / f["sigma"]
+    D.update(_section_extras(F, T, cfg.border))
+    return D
+
+
+def _layer_terms(F, T, c, b):
+    """Case ``c`` with ``b`` border cells dropped: mean-absolute-difference cell, worst two layers, largest |d|."""
+    s = slice(b, M - b)
+    w = ((M - 2 * b) / M)**2
+    eps = T[200, c]["eps"]
+    low = error_floor(T[200, c]["mean"], T[200, c]["sigma"], T[200, "CFD"]["mean"],
+                      T[200, "CFD"]["sigma"])
+    d = [F[f, f"Case {c}"][s, s] - F[f, "CFD"][s, s] for f in ("fig5", "fig6")]
+    square = w * sum(rms(x)**2 for x in d)
+    mabs = w * sum(np.mean(abs(x)) for x in d)
+    worst = float(np.sqrt(w * sum(rms(np.maximum(abs(x) - 1 / 30, 0))**2 for x in d) / 10))
+    return float((10 * low**2 - square) / (10 * eps - mabs)), worst, float(max(abs(x).max() for x in d))
+
+
+def _section_extras(F, T, border):
+    """Deficit of the standard deviations of the panels, and the readings with 1 to 3 border cells."""
+    D, s = {}, slice(border, M - border)
+    low = {}
+    for p in ("CFD",) + PANELS:
+        c = p.split()[-1]
+        for fig in ("fig5", "fig6"):
+            low[p, fig] = 100 * (1 - F[fig, p][s, s].std() / T[200, c]["sigma"])
+    D["sec_low_count"] = sum(v > 0 for v in low.values())
+    D["sec_low_cfd_max"] = max(v for (p, _), v in low.items() if p == "CFD")
+    D["sec_low_case_max"] = max(v for (p, _), v in low.items() if p != "CFD")
+    gap = [F[fig, "CFD"][s, s].std() - F[fig, f"Case {c}"][s, s].std()
+           for fig in ("fig5", "fig6") for c in ("1", "2")]
+    D["sec_dsigma_min"], D["sec_dsigma_max"] = min(gap), max(gap)
+    terms = {b: _layer_terms(F, T, "2", b) for b in (1, 2, 3)}
+    D["mabs_cell_2_min"] = min(v[0] for v in terms.values())
+    D["mabs_cell_2_max"] = max(v[0] for v in terms.values())
+    D["mabs_drawn_2_max"] = max(v[2] for v in terms.values())
+    D["mabs_unreached"] = sum(v[0] > v[2] for v in terms.values())
+    worst = {b: [_layer_terms(F, T, c, b)[1] for c in T1_CASES] for b in (2, 3)}
+    D["two_layers_worst_3_b3"] = worst[3][2]
+    D["two_layers_worst_count_b3"] = sum(w > T[200, c]["eps"] for w, c in zip(worst[3], T1_CASES))
     return D
 
 
@@ -647,9 +716,34 @@ def zone_matrix(zone, strength, net_flows=False):
     return G / size[:, None], f / size
 
 
-def solve_zones(zone, strength, times=TIMES, net_flows=False):
+def zone_exchange(zone, dispersion):
+    """Dispersion ``D`` between neighbouring zones as a matrix of rates (1/s).
+
+    The exchange of two zones is ``D L / d``: ``L`` the length of their common boundary and
+    ``d`` the distance between their centroids (m2/s per metre of depth), divided by the
+    area of the receiving zone.
+    """
+    n, dx = M, LENGTH / M
+    z, size = zone.reshape(n, n), np.bincount(zone)
+    c = (np.arange(n) + 0.5) * dx
+    cx = np.bincount(zone, np.repeat(c, n)) / size
+    cy = np.bincount(zone, np.tile(c, n)) / size
+    L = np.zeros((len(size), len(size)))
+    for a, b in ((z[:-1], z[1:]), (z[:, :-1], z[:, 1:])):
+        m = a != b
+        np.add.at(L, (a[m], b[m]), dx)
+        np.add.at(L, (b[m], a[m]), dx)
+    i, j = np.nonzero(L)
+    W = np.zeros_like(L)
+    W[i, j] = dispersion * L[i, j] / np.hypot(cx[i] - cx[j], cy[i] - cy[j])
+    return (W - np.diag(W.sum(0))) / (size[:, None] * dx**2)
+
+
+def solve_zones(zone, strength, times=TIMES, net_flows=False, dispersion=0.0):
     """Zone compositions at ``times``, exact in time (matrix exponential)."""
     A, b = zone_matrix(zone, strength, net_flows)
+    if dispersion > 0:
+        A = A + zone_exchange(zone, dispersion)
     n = len(b)
     aug = np.zeros((n + 1, n + 1))
     aug[:n, :n], aug[:n, n] = A, b
@@ -679,8 +773,13 @@ def explicit_network(k, strength):
     return W, feed, out
 
 
-def score(xz, xc, zone, weights=True, floor_sum=False):
-    """Error of a zone model on the cells: rms, floor, zone-average part, spread in the zones, rate."""
+def score(xz, xc, zone, weights=True, floor_sum=False, rate_sigma=True):
+    """Error of a zone model on the cells: rms, floor, zone-average part, spread in the zones, rate.
+
+    ``rate`` is the direct average of ``x (1 - x)``; ``rate_moments`` is the same ratio from
+    the means and standard deviations, with the standard deviation set to 0 on both sides when
+    ``rate_sigma`` is False (a defect).
+    """
     h = xz[zone]
     size = np.bincount(zone)
     avg = np.bincount(zone, xc) / size
@@ -690,8 +789,8 @@ def score(xz, xc, zone, weights=True, floor_sum=False):
     g = lambda x: np.mean(x * (1 - x))   # noqa: E731
     return dict(rms=e, floor=f, share=f / e, between=float(np.sqrt(part)),
                 within=rms(xc - avg[zone]), rate=100 * (g(h) / g(xc) - 1),
-                rate_moments=100 * (slow_rate(h.mean(), h.std())
-                                    / slow_rate(xc.mean(), xc.std()) - 1),
+                rate_moments=100 * (slow_rate(h.mean(), h.std() * rate_sigma)
+                                    / slow_rate(xc.mean(), xc.std() * rate_sigma) - 1),
                 split_gap=abs(e**2 - part - np.mean((xc - avg[zone])**2)))
 
 
@@ -724,6 +823,10 @@ def zones(cfg, data):
             for q in ("rms", "share", "rate"):
                 D[f"{q}_{name}_{t:.0f}"] = s[q]
     D["split_gap"] = max(split)
+    P50 = np.array([to_cells(field(50, cfg.strength, cfg.dispersion, cfg.antidiffusion,
+                                    ZONING_TIMES[:2] + (300.,) + ZONING_TIMES[2:])[t], 50)
+                    .reshape(M, M) for t in ZONING_TIMES])
+    D["count_tracer_n50"] = int(delta_zones(P50, ZONING_TOL * cfg.tol_factor, cfg.start).max() + 1)
     lead = "blocks" if cfg.floor_zones == "blocks" else "one"
     D["share_worst"] = max(D[f"share_{lead}_{t:.0f}"] for t in TIMES)
     D.update(refined(cfg, x, "", D))
@@ -753,15 +856,61 @@ def reuse(cfg, data):
     x, D = {t: to_cells(F[t], 100) for t in TIMES}, {}
     z = blocks(10)
     sol = solve_zones(z, c.strength)
-    s = {t: score(sol[t], x[t], z, floor_sum=cfg.floor_sum) for t in TIMES}
+    s = {t: score(sol[t], x[t], z, floor_sum=cfg.floor_sum, rate_sigma=cfg.rate_sigma)
+         for t in TIMES}
     D["reuse_share_max"] = max(v["share"] for v in s.values())
     D["reuse_share_min"] = min(v["share"] for v in s.values())
-    D["reuse_rate_gap"] = max(abs(v["rate"] - (v["rate_moments"] if cfg.rate_sigma else 0))
-                              for v in s.values())
+    D["reuse_rate_gap"] = max(abs(v["rate"] - v["rate_moments"]) for v in s.values())
     D["reuse_rate_100"] = s[100.]["rate"]
     D.update(refined(c, x, "_reuse", D))
     D["reuse_gain"] = min(D[f"cells_without_reuse_{t:.0f}"] / D[f"cells_with_reuse_{t:.0f}"]
                           for t in TIMES)
+    return D
+
+
+def dispersion(cfg, data):
+    """Dispersion between zones on two flows and two coefficients, and the refinement of zones.
+
+    The field and the zone models share the dispersion coefficient ``D`` (the zone model
+    "with" has ``D`` between its zones, the model "without" is Eq. 5).  Zones of 1 m are the
+    100 blocks, zones of 0.2 m are one per cell.
+    """
+    D, small = {}, cfg.small_dispersion
+    for flow, s in (("chosen", cfg.strength), ("other", cfg.other_strength)):
+        for dk, d in (("big", cfg.dispersion), ("small", small)):
+            F = field(100, s, d, cfg.antidiffusion)
+            x = {t: to_cells(F[t], 100) for t in TIMES}
+            z = blocks(10)
+            for name, f in (("without", cfg.cells_dispersion), ("with", cfg.cells_exchange)):
+                sol = solve_zones(z, s, dispersion=f * d)
+                A, b = tracer_operator(M, s, f * d, False)
+                y = march(A, b, 1.0, TIMES)
+                for t in TIMES:
+                    D[f"zd_{flow}_{dk}_m1_{name}_{t:.0f}"] = rms(sol[t][z] - x[t])
+                    D[f"zd_{flow}_{dk}_m02_{name}_{t:.0f}"] = rms(y[t] - x[t])
+            if flow == "chosen":
+                for k in (5, 10, 25):
+                    zk = blocks(k)
+                    sol = solve_zones(zk, s)
+                    for t in TIMES:
+                        D[f"refine_{dk}_{k * k}_{t:.0f}"] = rms(sol[t][zk] - x[t])
+                for t in TIMES:       # one zone per cell: the march above, Eq. 5 without dispersion
+                    D[f"refine_{dk}_2500_{t:.0f}"] = D[f"zd_chosen_{dk}_m02_without_{t:.0f}"]
+    pairs = [(f, t) for f in ("chosen", "other") for t in TIMES]
+    cmp = lambda dk, zs, op: [op(D[f"zd_{f}_{dk}_{zs}_with_{t:.0f}"],   # noqa: E731
+                                 D[f"zd_{f}_{dk}_{zs}_without_{t:.0f}"]) for f, t in pairs]
+    D["disp_lowers_big_02"] = sum(cmp("big", "m02", lambda a, b: a < b))
+    D["disp_raises_small_02_chosen"] = sum(cmp("small", "m02", lambda a, b: a > b)[:3])
+    D["disp_raises_small_02_other"] = sum(cmp("small", "m02", lambda a, b: a > b)[3:])
+    D["disp_raises_big_m1_chosen"] = sum(cmp("big", "m1", lambda a, b: a > b)[:3])
+    D["disp_raises_big_m1_other"] = sum(cmp("big", "m1", lambda a, b: a > b)[3:])
+    D["disp_margin"] = min(abs(r) for r in (cmp("big", "m02", lambda a, b: a / b - 1)
+                                            + cmp("small", "m02", lambda a, b: a / b - 1)
+                                            + cmp("big", "m1", lambda a, b: a / b - 1)))
+    for dk in ("big", "small"):
+        D[f"refine_falls_{dk}"] = sum(
+            all(D[f"refine_{dk}_{a}_{t:.0f}"] > D[f"refine_{dk}_{b}_{t:.0f}"]
+                for a, b in ((25, 100), (100, 625), (625, 2500))) for t in TIMES)
     return D
 
 
@@ -872,7 +1021,8 @@ def reaction(cfg, data):
         full = field_production(cfg.strength, cfg.dispersion, cfg.antidiffusion, k)
         D[f"production_{name}"] = full
         f = cfg.k_zone * (cfg.k_slow_zone if name == "slow" else 1.0)
-        for zname, z in (("one", blocks(1)), ("blocks", blocks(10))):
+        one = blocks(1) if cfg.excess_zone == "one" else blocks(10)
+        for zname, z in (("one", one), ("blocks", blocks(10))):
             D[f"excess_{zname}_{name}"] = 100 * (zone_production(z, cfg.strength, k * f)[0]
                                                  / full - 1)
     D["excess_fall"] = min(D["excess_one_slow"] - D["excess_one_fast"], D["excess_one_fast"])
@@ -909,7 +1059,8 @@ def jacobian(cfg, data):
 
 
 STUDIES = {"tables": tables, "sections": sections, "ladder": ladder, "companion": companion,
-           "zones": zones, "network": network, "reuse": reuse, "reaction": reaction,
+           "zones": zones, "dispersion": dispersion, "network": network, "reuse": reuse,
+           "reaction": reaction,
            "jacobian": jacobian}
 
 

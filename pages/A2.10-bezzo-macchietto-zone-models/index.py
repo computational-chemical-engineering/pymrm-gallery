@@ -16,13 +16,13 @@
 
 # %% [markdown]
 # ---
-# title: "Bezzo and Macchietto (2004): zone models from a flow field, and the error they are judged by"
+# title: "Bezzo and Macchietto (2004): zone models from a flow field, their spread and their printed errors"
 # description: "Seven of the nine errors printed for three zone models of a stirred flow are smaller than the difference of the printed standard deviations, although the printed definition always gives at least that much; the page also works out what the lost spread does to a slow reaction."
 # categories: [sec:A, struct:S1, struct:S6, tier:T2, data:tier2]
 # date: 2026-12-24
 # ---
 #
-# # Bezzo and Macchietto (2004): zone models from a flow field, and the error they are judged by
+# # Bezzo and Macchietto (2004): zone models from a flow field, their spread and their printed errors
 #
 # **Catalog ID:** `A2.10` · **Structures:** `S1`, `S6` · **Tier:** T2
 
@@ -99,9 +99,11 @@ def say(text, **v):
 # - **Case 3:** zones from the tracer field itself at 100, 200, 400 and 600 s (103 zones, p. 519).
 #
 # The paper concludes that Case 3 has "the best accuracy" (p. 521), that Cases 1 and 2 "result in too high a
-# degree of mixing" and that their mixing simulation is "definitely incorrect" (p. 522). The page puts numbers on
-# that, tests the printed error against its own definition, and works out what the lost spread means for a
-# reaction.
+# degree of mixing" and that their mixing simulation is "definitely incorrect" (p. 522). It adds that they are
+# "capable of reproducing the general shape of the distribution" (p. 522), and that for other processes the
+# distribution of a property such as the dissipation rate may matter more than the mixing phenomena (p. 518). The
+# page puts numbers on the conclusion, tests the printed error against its own definition, and works out what the
+# lost spread means for a reaction.
 
 # %% [markdown]
 # ## The published model
@@ -156,7 +158,7 @@ def say(text, **v):
 # u = \partial\psi/\partial y,\ v = -\partial\psi/\partial x,\quad s(y) = y - \tfrac{\sin 2\pi y}{2\pi}\ (y<1),\ 1\ (y \ge 1)$$
 #
 # ($y$ in m), $Q = 0.25$ m2/s, $C = 2.4$ and $D = 0.02$ m2/s. $C$ and $D$ are rounded from a two-parameter fit to the printed mean and standard
-# deviation of the CFD column. The strain rate squared stands in for the dissipation rate, with a tolerance of 0.1 1/s2 that gives about as many
+# deviation of the CFD column (the misfit is printed below the check table). The strain rate squared stands in for the dissipation rate, with a tolerance of 0.1 1/s2 that gives about as many
 # zones as the paper has. The reaction A + B → P with rate $k x_A x_B$ is chosen too.
 #
 # **Thresholds.** The windows and thresholds of the claims were set before the page was built, but with the values of a planning run known.
@@ -176,8 +178,8 @@ print(f"zoning: printed tolerances {M.ZONING_TOL.tolist()} on the tracer at {[in
 #   reading by colour hue gave the same scores.
 # - **Check values** computed by an independent script, not by the page.
 #
-# **Left out:** the third moment (for Case 3 at 200 s the two tables print different values, 0.60 x 10⁻² and 9.68 x 10⁻³), the
-# computing times, and the zone map of Fig. 1. Table 2 prints the error of Case 2'' as 0.335; its printed relative error of 9.09 % needs 0.0335, which is used here.
+# **Left out:** the third moment, the computing times, and the zone map of Fig. 1. Table 2 prints the error of Case 2'' as 0.335; the page
+# uses 0.0335, which its printed relative error of 9.09 % gives over the zone model's own mean (numbers below the table of floors).
 
 # %%
 DATA = {"tables": load_data("bezzo-macchietto-2004-tables-1-2.csv", page=PAGE, dtype=str),
@@ -200,7 +202,7 @@ T = M.read_tables(DATA["tables"])
 # - `construct_convflux_upwind` gives the flows, `construct_grad` with `construct_coefficient_matrix` the dispersion, `construct_div` the balance. A face
 #   coefficient $D - |v|\Delta x/2$ on interior faces turns the upwind flux into the central one.
 # - The upwind matrix without dispersion, summed over the cells of each zone, **is** the zone model of Eqs. 5 to 7.
-# - Time: a two-stage L-stable Runge-Kutta scheme with one factorisation. Zone models are solved exactly in time by a matrix exponential.
+# - Time: a two-stage L-stable Runge-Kutta scheme with one factorisation. Zone models are solved exactly in time by a matrix exponential, except one zone per cell (Runge-Kutta, 1 s).
 # - The reaction product is one extra field; its implicit stages go to `newton` with the exact Jacobian.
 #
 # Every row of the check table must agree within its tolerance before the Results section.
@@ -217,6 +219,7 @@ with contextlib.redirect_stdout(io.StringIO()):
 TIMES["check values"] = time.time() - _s
 print(f"{len(CHECK)} of {len(_cv)} check values reproduced, each within its rtol (here worst |deviation|/rtol "
       f"{max(abs(CHECK[n]) / r for n, r in zip(_cv.name, _cv.rtol)):.2f})")
+print(f"fit of C and D to the printed mean and standard deviation of the CFD column: rms misfit {B['fit_rms']:.3f}")
 assert B["t1_count"] == 7 and B["limit_gap_sigma"] < 2e-6 and B["count_tracer"] == 14, "stop rule"
 
 # %% [markdown]
@@ -230,14 +233,14 @@ assert B["t1_count"] == 7 and B["limit_gap_sigma"] < 2e-6 and B["count_tracer"] 
 # ### The message
 
 # %%
-say("A zone model replaces a computed flow field by well-mixed zones, here about a hundred, and Bezzo and Macchietto (2004) judge three such "
-    "models by their root-mean-square difference from the field. **Seven of the nine differences they print are smaller than the difference "
-    "between the two printed standard deviations, by factors of <<sigma_factor_min:.1f>> to <<sigma_factor_max:.1f>>, although the printed definition always "
-    "gives at least that much.** The cause is not established, and their conclusion on the spread stands: zones drawn from the tracer keep it best. "
-    "The spread matters for reactions: by the printed means and standard deviations, a slow reaction between old and new fluid is "
-    "<<rate_t100_case1:.0f>> and <<rate_t100_case2:.0f>> % faster than in the computed field after 100 s (<<rate_t300_case1:.0f>> and <<rate_t300_case2:.0f>> % "
-    "after 300 s) with zones drawn from the dissipation rate, and <<rate_t100_case3:.0f>> % with zones drawn from the tracer. So compare the standard "
-    "deviations as well as the error before you use a zone model for a reaction.")
+say("A zone model replaces a computed flow field by well-mixed zones, so it can mix the fluid more than the field does. Bezzo and Macchietto (2004) compare "
+    "zone models of about a hundred zones with the field by the mean, the spread (standard deviation, third moment), the rms error and colour maps, and find zones "
+    "drawn from the tracer best, which the printed standard deviations bear out. **By the printed means and standard deviations, the rate at 100 s of a slow reaction between "
+    "old and new fluid, proportional to the product of their fractions, is <<rate_t100_case1:.0f>> and <<rate_t100_case2:.0f>> % higher than in the field for the two sets of zones "
+    "drawn from the dissipation rate, and <<rate_t100_case3:.0f>> % higher for zones drawn from the tracer.** The printed rms errors do not fit these standard deviations: "
+    "<<t1_count_word>> of the nine are smaller than the difference of the two standard deviations, which the printed formula does not allow, and the cause is not established. "
+    "So compare the standard deviations beside the error, as the paper does, and for such a reaction compare m(1 - m) - s² in both (m the mean tracer fraction, "
+    "s its standard deviation).", t1_count_word=["zero", "one", "two", "three", "four", "five", "six", "seven", "eight", "nine"][B["t1_count"]])
 
 # %% [markdown]
 # ### The printed error and the printed standard deviations
@@ -272,14 +275,17 @@ say("| time | case | printed error | difference of σ | floor L | L / error | le
     "<<t1_count:d>> of 9 entries (all of Cases 1 and 2, and Case 3 at 100 s), by factors of <<sigma_factor_min:.2f>> to <<sigma_factor_max:.2f>>. So these errors "
     "and these standard deviations cannot both be the quantities defined there. Rounding does not explain it: at the least favourable corner the weakest of the seven, Case 3 at "
     "100 s, still has a ratio of <<t1_weakest:.3f>>. Case 3 at 200 and 300 s is above its floor.\n\n"
-    "In Table 2 (small zones merged, compared at 200 s) <<t2_count:d>> of the 4 new columns are below their floor at every corner. The "
+    "In Table 2 (small zones merged; no time is printed, its CFD, Case 2 and Case 3 columns are those of Table 1 at 200 s) <<t2_count:d>> of the 4 new columns are below their floor at every corner. The "
     "exception is Case 3', which reaches its floor only within rounding (<<ratio_t200_case3a:.3f>>, least <<corner_t200_case3a:.3f>>).\n\n"
     "As relative errors the floors at 100 s are <<floor_percent_t100_case1:.1f>> % (Case 1) and <<floor_percent_t100_case2:.1f>> % (Case 2), against the printed 15.00 and "
     "16.99 %; at 300 s they are <<floor_percent_t300_case1:.1f>> and <<floor_percent_t300_case2:.1f>> %, against 4.15 and 4.70 %.\n\n"
-    "A smaller point: the paper defines the relative error over the CFD mean. Within rounding, <<eps_r_as_defined:d>> of the 9 printed relative errors follow that definition.")
+    "Relative error: defined over the CFD mean on p. 517, over the \"average mass fraction\" on p. 518. Within rounding <<eps_r_as_defined:d>> of the nine entries of Table 1 are over the CFD mean; "
+    "Case 3 at 200 s and Cases 1 and 2 at 300 s (<<eps_r_own_t1:d>>) and the <<eps_r_own_t2:d>> new columns of Table 2 are over the zone model's own mean; <<eps_r_neither:d>> "
+    "(Case 3 at 300 s, <<e3:.2f>> %) is neither. Table 2 prints the error of Case 2'' as 0.335; its printed relative error of 9.09 % gives <<eps_2b_used:.4f>> over the zone model's own mean "
+    "<<m2b:.4f>> (<<eps_2b_cfd:.4f>> over the CFD mean), and the page uses <<eps_2b_used:.4f>>.", e3=T[300, "3"]["eps_r"], m2b=T[200, "2''"]["mean"])
 
 # %% [markdown]
-# ### The two drawn sections agree with the standard deviations
+# ### The two drawn sections support the standard deviations, not the errors
 
 # %%
 fig, ax = plt.subplots(1, 2, figsize=(9.6, 3.7))
@@ -296,13 +302,16 @@ ax[1].set(xticks=(1, 2, 3), xticklabels=["Case 1", "Case 2", "Case 3"], ylabel="
 ax[0].legend(fontsize=8)
 plt.tight_layout()
 plt.show()
-say("With <<b:d>> border cells dropped, the standard deviations of the eight digitised panels lie within <<dev:.3f>> of Table 1. The rms differences between the case and "
+say("With <<b:d>> border cells dropped, the standard deviations of the eight digitised panels support the printed ones: within <<dev:.3f>>, all eight below the print, by at most "
+    "<<sec_low_cfd_max:.0f>> % for the CFD panels and <<sec_low_case_max:.0f>> % for the zone models. The difference of the standard deviations between the CFD panel and the panel of "
+    "Case 1 or 2 is <<sec_dsigma_min:.3f>> to <<sec_dsigma_max:.3f>> (Table 1: <<tab_d1:.3f>> and <<tab_d2:.3f>>). The rms differences between the case and "
     "CFD panels are <<sec_factor_min:.1f>> to <<sec_factor_max:.1f>> times the printed errors (<<sec_ratio_min:.1f>> to <<sec_ratio_max:.1f>> times with 0 to 3 border cells dropped). "
     "Take each section as one of the ten layers of cells, and suppose no difference at all in the other eight: the whole-tank error would "
     "already be <<two_layers_1:.3f>>, <<two_layers_2:.3f>> and <<two_layers_3:.3f>> for Cases 1, 2 and 3, against the printed 0.0311, 0.0324 and 0.0224. If every cell is allowed the largest "
-    "reading error in the favourable direction, all three still exceed the print (<<two_layers_worst_1:.4f>>, <<two_layers_worst_2:.4f>> and <<two_layers_worst_3:.4f>>), "
-    "Case 3 by little. The order of the cases in the sections, Case 3 best and Case 2 worst, is that of the printed errors in <<sec_order:d>> of 8 scores.",
-    b=C0.border, dev=np.ceil(B["sec_sigma_dev"] * 1000) / 1000)
+    "reading error in the favourable direction, Cases 1 and 2 still exceed the print (<<two_layers_worst_1:.4f>> and <<two_layers_worst_2:.4f>>). Case 3 does with 2 border cells dropped "
+    "(<<two_layers_worst_3:.4f>>) and not with 3 (<<two_layers_worst_3_b3:.4f>>, just below the print), so it is not decided. The order of the cases in the sections, Case 3 best and Case 2 worst, is that of the printed errors in <<sec_order:d>> of 8 scores.",
+    b=C0.border, dev=np.ceil(B["sec_sigma_dev"] * 1000) / 1000,
+    tab_d1=abs(T[200, "CFD"]["sigma"] - T[200, "1"]["sigma"]), tab_d2=abs(T[200, "CFD"]["sigma"] - T[200, "2"]["sigma"]))
 
 # %% [markdown]
 # ### Which readings of the error remain
@@ -311,16 +320,19 @@ say("With <<b:d>> border cells dropped, the standard deviations of the eight dig
 say("| reading of the printed error | Tables 1 and 2 | the two sections (DIGITISED) | state |\n|---|---|---|---|\n"
     "| as defined, rms over the cells | below the floor in <<t1_count:d>> of 9 and <<t2_count:d>> of 4 entries | two layers alone exceed it | excluded |\n"
     "| rms at another of the three printed times | Cases 1 and 2: floor at least <<other_time_case1:.2f>> and <<other_time_case2:.2f>> times the error | | excluded for Cases 1 and 2 |\n"
-    "| fields smoothed over blocks of cells before the comparison | Case 2 at 200 s needs the CFD standard deviation down to <<smooth_needed:.0f>> % | blocks of 1 m keep at least <<smooth_5:.0f>> %, "
+    "| fields smoothed over blocks of cells in the plane of the section before the comparison | Case 2 at 200 s needs the CFD standard deviation down to <<smooth_needed:.0f>> % | blocks of 1 m keep at least <<smooth_5:.0f>> %, "
     "blocks of 2 m at least <<smooth_10:.0f>> % | excluded up to 2 m |\n"
     "| a simple count left in or out: √25000 cells, √200 m³, √10 layers, √100 zones, 1/√(cell volume) | a common factor must lie between <<common_low:.2f>> and <<common_high:.2f>>; <<common_outside:d>> of these 5 do not | | excluded |\n"
     "| one common factor of <<common_low:.1f>> to <<common_high:.1f>> left out | fits all 13 entries | <<sec_factor_min:.1f>> to <<sec_factor_max:.1f>> | open |\n"
     "| mean square, square root forgotten | fits all 13 entries | the eight layers not drawn then need an rms of <<ms_other_layers_1:.2f>>, <<ms_other_layers_2:.2f>>, <<ms_other_layers_3:.2f>>; "
     "drawn are at most <<sec_rms_fig5_1:.2f>>, <<sec_rms_fig5_2:.2f>>, <<sec_rms_fig5_3:.2f>> | open, strained for Case 3 |\n"
-    "| mean absolute difference | some cell must differ by at least <<mabs_least_max_t200_case2:.2f>> (Case 2, 200 s) | with the sections: by at least <<mabs_cell_2:.2f>> in Case 2 and <<mabs_cell_1:.2f>> in Case 1 | nearly excluded for Case 2 |\n"
+    "| mean absolute difference (p. 518 calls the error \"an absolute measure of the average difference in a cell\") | some cell must differ by at least <<mabs_least_max_t200_case2:.2f>> (Case 2, 200 s) | with the sections: "
+    "by at least <<mabs_cell_2_min:.2f>> to <<mabs_cell_2_max:.2f>> in Case 2 with 1 to 3 border cells dropped (largest drawn: <<mabs_drawn_2_max:.2f>>), and by at least <<mabs_cell_1:.2f>> in Case 1 | unlikely for Case 2 |\n"
     "| rms of the zone averages only | fits all 13 entries; the zones of Cases 1 and 2 then hide <<hidden_min:.0f>> to <<hidden_max:.0f>> % of the CFD variance in Table 1 | areas of equal value in the two sections "
     "alone give <<zone_average_layers_1:.3f>>, <<zone_average_layers_2:.3f>>, <<zone_average_layers_3:.3f>> | open only if the layers not drawn compensate |\n\n"
-    "Three readings stay open: a common factor, a forgotten square root, and an error of zone averages. The drawn sections fit neither of the last two well. "
+    "Of the readings tried, three stay open: a common factor, a forgotten square root, and an error of zone averages. The drawn sections fit neither of the last two well. "
+    "A fourth, the mean absolute difference, is how p. 518 describes the error in words. Tables 1 and 2 allow it; with the two drawn sections it needs a cell of Case 2 that differs by at least "
+    "<<mabs_cell_2_min:.2f>> to <<mabs_cell_2_max:.2f>>, against <<mabs_drawn_2_max:.2f>> at most in the drawn sections, so it is unlikely. "
     "**The cause is not established**, and the set of readings tried here is not complete.")
 
 # %% [markdown]
@@ -330,9 +342,9 @@ say("| reading of the printed error | Tables 1 and 2 | the two sections (DIGITIS
 _r = lambda q, f: "\n".join(f"| {t} s | " + " | ".join(format(B[q.format(c=c, t=t)], f) for c in M.T1_CASES) + " |" for t in (100, 200, 300))   # noqa: E731
 say("Excess of the mean rate of a slow A + B over that in the CFD field, from the printed means and standard deviations (%):\n\n"
     "| time | Case 1 | Case 2 | Case 3 |\n|---|---|---|---|\n" + _r("rate_t{t}_case{c}", "+.1f") + "\n\n"
-    "Rounding moves these by less than <<rb:.2f>> points. Cases 1 and 2 mix old and new fluid too early, so they react too fast. This is the paper's own finding of "
+    "Rounding moves these by less than <<rb:.2f>> points. Cases 1 and 2 mix old and new fluid too much, so they react too fast. This is the paper's own finding of "
     "\"too high a degree of mixing\" (p. 522), put in numbers; the paper calls the standard deviation \"a helpful index to understand the species segregation in the vessel\" "
-    "(pp. 517-518), and it reports no reaction for the test example. Case 2 is furthest, Case 1 second and Case 3 closest, in the difference of the standard deviations and in the size of the rate "
+    "(pp. 517-518), and it reports no reaction for the test example; the zone balance with reactions is its Eq. 10 (p. 523). Case 2 is furthest, Case 1 second and Case 3 closest, in the difference of the standard deviations and in the size of the rate "
     "excess, at each of the three times (<<order_count:d>> of 6 comparisons). A perfectly mixed tank would give <<rate_mixed_100:+.0f>>, <<rate_mixed_200:+.0f>> and <<rate_mixed_300:+.0f>> %.",
     rb=np.ceil(B["rate_band"] * 100) / 100)
 
@@ -375,22 +387,39 @@ plt.show()
 NAMES = {"one": "one zone", "blocks": "10 x 10 square blocks", "tracer": "zoning algorithm on the tracer, printed tolerances",
          "strain": "zoning algorithm on the strain rate", "strain_max": "the same, started at the maximum"}
 _z = "\n".join(f"| {lab} | {B['count_' + k]} | " + " | ".join(
-    f"{B[f'rms_{k}_{t}']:.3f} / {B[f'share_{k}_{t}']:.2f} / {B[f'rate_{k}_{t}']:+.1f}" for t in (100, 200, 300)) + " |" for k, lab in NAMES.items())
+    f"{B[f'rms_{k}_{t}']:.3f} / {B[f'share_{k}_{t}']:.2f} / {B[f'rate_{k}_{t}']:+.0f}" for t in (100, 200, 300)) + " |" for k, lab in NAMES.items())
 _c = "\n".join(f"| one zone per cell, {lab} | 2500 | " + " | ".join(f"{B[f'cells_{k}_{t}']:.3f}" for t in (100, 200, 300)) + " |"
                for k, lab in (("without", "Eq. 5 as printed (no dispersion)"), ("with", "with $D$ between the zones")))
-say("rms error / floor over rms error / excess of the slow rate (%), against the field on 0.2 m cells:\n\n| zones | number | 100 s | 200 s | 300 s |\n|---|---|---|---|---|\n" + _z + "\n" + _c + "\n\n"
+say("rms error / floor over rms error / excess of the slow rate (%, whole per cent), against the field on 0.2 m cells:\n\n| zones | number | 100 s | 200 s | 300 s |\n|---|---|---|---|---|\n" + _z + "\n" + _c + "\n\n"
     "- **The floor holds, but it is not the error.** For the 100 square blocks it is at most <<sw:.2f>> of the error, for a single zone it is all of it. "
     "A small difference of the standard deviations alone does not show that a zone model is good.\n"
-    "- **On this flow, refining the zones without dispersion between them does not lead to the field.** With one zone per cell, Eq. 5 is a first-order upwind scheme without the dispersion $D$. Its error is "
+    "- **With the page's dispersion coefficient, refining the zones without dispersion between them does not lead to the field.** With one zone per cell, Eq. 5 is a first-order upwind scheme without the dispersion $D$. Its error is "
     "larger than that of the 100 blocks at <<cells_worse:d>> of 3 times. Adding $D$ between the same zones lowers the error to <<cells_with_100:.3f>>, <<cells_with_200:.3f>> and <<cells_with_300:.3f>>, so here the "
-    "missing dispersion is the cause. This was computed for a $D$ (<<d:.3f>> m²/s) larger than the numerical dispersion of the cells, $|u|\\Delta x/2$ = <<scheme_dispersion:.3f>> m²/s on average; for a smaller $D$ it was not tried. "
-    "It cannot be judged for the paper's tank, whose diffusivity is not printed. There, more zones always gave a better simulation, \"although improvements after 150 zones were nearly insignificant\" (p. 522).\n"
-    "- The printed tolerances give <<count_tracer:d>> zones on this flow, against 103 in the paper's three-dimensional field. The numbers of zones differ between the rows, so the table does not rank the ways of drawing zones.",
-    sw=np.ceil(B["share_worst"] * 100) / 100, d=C0.dispersion)
+    "missing dispersion is the cause. This was computed for a $D$ (<<d:.3f>> m²/s) larger than the average numerical dispersion of the cells, $|u|\\Delta x/2$ = <<scheme_dispersion:.3f>> m²/s. "
+    "**For a smaller dispersion coefficient, $D$ = <<small:.3f>> m²/s of the field, the picture changes**: the error of Eq. 5 falls with every refinement at <<refine_falls_small:d>> of 3 times "
+    "(<<refine_small_25_100:.3f>>, <<refine_small_100_100:.3f>>, <<refine_small_625_100:.3f>> and <<refine_small_2500_100:.3f>> for 25, 100, 625 and 2500 zones at 100 s), and the table below shows that dispersion between the zones then raises the error. "
+    "It cannot be judged for the paper's tank, whose diffusivity is not printed. There, more zones always gave a better simulation, \"although improvements after 150 zones were nearly insignificant\" (p. 522). "
+    "The paper also warns there that zone models may have \"a upper bound to the precision which can be obtained\", and advises to verify the effect of the zone discretisation.\n"
+    "- The printed tolerances give <<count_tracer:d>> zones on this flow with 100 cells per side, against 103 in the paper's three-dimensional field; on 50 cells per side they give <<count_tracer_n50:d>>. "
+    "The numbers of zones differ between the rows, so the table does not rank the ways of drawing zones.",
+    sw=np.ceil(B["share_worst"] * 100) / 100, d=C0.dispersion, small=C0.small_dispersion)
+
+# %%
+_d = []
+for _flow, _fl in (("chosen", "chosen flow"), ("other", "second flow")):
+    for _dk, _dv in (("big", C0.dispersion), ("small", C0.small_dispersion)):
+        for _zs, _zl in (("m1", "100 zones of 1 m"), ("m02", "2500 zones of 0.2 m")):
+            _d.append(f"| {_fl} | {_dv:.3f} | {_zl} | " + " | ".join(
+                f"{B[f'zd_{_flow}_{_dk}_{_zs}_without_{t}']:.3f} / {B[f'zd_{_flow}_{_dk}_{_zs}_with_{t}']:.3f}" for t in (100, 200, 300)) + " |")
+say("**Dispersion between the zones, on two flows and two dispersion coefficients.** rms error against the field with the same $D$, without / with $D$ between the zones:\n\n"
+    "| flow | $D$ (m²/s) | zones | 100 s | 200 s | 300 s |\n|---|---|---|---|---|---|\n" + "\n".join(_d) + "\n\n"
+    "Dispersion between 0.2 m zones lowers the error on both flows for the larger $D$ (<<disp_lowers_big_02:d>> of 6 cases of flow and time) and raises it for the smaller one: at all "
+    "<<disp_raises_small_02_chosen:d>> times on the chosen flow and at <<disp_raises_small_02_other:d>> of 3 on the second. For 1 m zones, with the larger $D$, it raises the error at "
+    "<<disp_raises_big_m1_chosen:d>> of 3 times on the chosen flow and at <<disp_raises_big_m1_other:d>> of 3 on the second.")
 
 # %%
 say("**When is a reaction slow?** Production of A + B → P per tank volume up to 300 s, zone model against field (%):\n\n| zones | $k\\tau$ = 0.1 | $k\\tau$ = 10 |\n|---|---|---|\n"
-    "| one zone | <<excess_one_slow:+.1f>> | <<excess_one_fast:+.1f>> |\n| 10 x 10 square blocks | <<excess_blocks_slow:+.1f>> | <<excess_blocks_fast:+.1f>> |\n\n"
+    "| one zone | <<excess_one_slow:+.0f>> | <<excess_one_fast:+.0f>> |\n| 10 x 10 square blocks | <<excess_blocks_slow:+.0f>> | <<excess_blocks_fast:+.0f>> |\n\n"
     "For one zone the excess is smaller at the faster reaction. The rate statements above from the mean and the standard deviation are for conversion that is still small.")
 
 # %% [markdown]
@@ -433,6 +462,10 @@ SPEC = [
     ("rate_band", "bound", dict(max=0.12, basis=CH, note="points of %, half a printed unit in all four numbers")),
     ("order_count", "exact", dict(note="of 6: 2 > 1 > 3 in |difference of sigma| and |rate excess| at three times")),
     ("eps_r_as_defined", "exact", dict(note="of 9 printed relative errors that equal error over CFD mean within rounding")),
+    ("eps_r_own_t1", "exact", dict(note="of 9 entries of Table 1: printed relative error over the zone model's own mean and not over the CFD mean")),
+    ("eps_r_own_t2", "exact", dict(note="of 4 new columns of Table 2: over the zone model's own mean and not over the CFD mean")),
+    ("eps_r_neither", "exact", dict(note="of 9 entries of Table 1: over neither mean")),
+    ("eps_2b_used", "value", V(1e-9)), ("eps_2b_cfd", "value", V(1e-4)),
     ("eps_r_2b", "bound", dict(min=9.085, max=9.095, basis="theory", note="rounds to the printed 9.09 %")),
     ("outlet_worst_200", "exact", dict(note="case with the largest outlet deviation, 100 to 200 s")),
     ("mean_closest", "exact", dict(note="of 2 times (200, 300 s) at which Case 1 is closest in the mean")),
@@ -440,6 +473,20 @@ SPEC = [
     ("common_outside", "exact", dict(note="of 5 simple factors outside the common window")),
     ("sec_sigma_dev", "bound", dict(max=0.04, basis=CH, note="DIGITISED, border 2, eight panels against Table 1")),
     ("sec_ratio_min", "bound", dict(min=3.0, basis=CH, note="DIGITISED, least of 24 section scores over the printed error")),
+    ("sec_low_count", "exact", dict(note="of 8 DIGITISED panels with a standard deviation below the print, border 2")),
+    ("sec_low_cfd_max", "value", V(1e-4)), ("sec_low_case_max", "value", V(1e-4)),
+    ("sec_dsigma_min", "value", V(1e-4)), ("sec_dsigma_max", "value", V(1e-4)),
+    ("mabs_cell_2_min", "value", V(1e-4)), ("mabs_cell_2_max", "value", V(1e-4)), ("mabs_drawn_2_max", "value", V(1e-4)),
+    ("mabs_unreached", "exact", dict(note="of 3 border choices (1 to 3 cells): cell needed in Case 2 above the largest difference drawn")),
+    ("two_layers_worst_3_b3", "value", V(1e-4)),
+    ("two_layers_worst_count_b3", "exact", dict(note="of 3 cases, border 3: Case 3 falls just below the print")),
+    ("count_tracer_n50", "exact", {}),
+    ("disp_lowers_big_02", "exact", dict(margin=B["disp_margin"], min_margin=0.01, note="of 6 (flow, time): dispersion between 0.2 m zones lowers the error, larger D")),
+    ("disp_raises_small_02_chosen", "exact", dict(margin=B["disp_margin"], min_margin=0.01, note="of 3 times, chosen flow: raises, smaller D, 0.2 m zones")),
+    ("disp_raises_small_02_other", "exact", dict(margin=B["disp_margin"], min_margin=0.01, note="of 3 times, second flow: raises, smaller D, 0.2 m zones")),
+    ("disp_raises_big_m1_chosen", "exact", dict(margin=B["disp_margin"], min_margin=0.01, note="of 3 times, chosen flow: raises, larger D, 1 m zones")),
+    ("disp_raises_big_m1_other", "exact", dict(margin=B["disp_margin"], min_margin=0.01, note="of 3 times, second flow: raises, larger D, 1 m zones")),
+    ("refine_falls_small", "exact", dict(note="of 3 times: error of Eq. 5 falls with each of 25, 100, 625, 2500 zones, smaller D")),
     ("sec_order", "exact", dict(note="of 8 DIGITISED scores with Case 3 < Case 1 < Case 2")),
     ("two_layers_count", "exact", dict(note="of 3 cases, DIGITISED, border 2, a section taken as one layer of ten")),
     ("two_layers_worst_count", "exact", dict(note="the same with the largest band error in the favourable direction")),
@@ -465,12 +512,11 @@ SPEC = [
     ("excess_fall", "bound", dict(min=0.0, basis=CH, note="one zone: excess positive at k tau 10 and larger at 0.1")),
     ("reuse_rate_gap", "bound", dict(max=1e-9, basis="identity", note="slow rate from mean and sigma against the direct average, second flow")),
     ("reuse_share_max", "bound", dict(max=1.0, basis="theory", note="the floor holds on the second flow")),
-    ("reuse_gain", "bound", dict(min=2.0, basis=CH, note="error without over with dispersion, second flow, least of three times")),
 ]
 TAGS = [M._tag(t, c) for t in (100, 200, 300) for c in M.T1_CASES]
 NEW = [M._tag(200, c) for c in M.T2_NEW]
 SPEC += [(f"{q}_{g}", "value", V()) for q in ("floor", "ratio", "corner") for g in TAGS + NEW]
-SPEC += [(f"{q}_{g}", "value", V()) for q in ("sigma_ratio", "rate") for g in TAGS]
+SPEC += [(f"rate_{g}", "value", V()) for g in TAGS]
 SPEC += [(f"floor_percent_{g}", "value", V()) for g in ("t300_case1", "t300_case2")]
 SPEC += [(f"outlet_{c}_{t}", "value", V()) for t in (100, 200, 300) for c in ("CFD",) + M.T1_CASES]
 SPEC += [(f"outlet_dev_{c}_200", "value", V()) for c in M.T1_CASES]
@@ -487,7 +533,6 @@ SPEC += [(f"{q}_{k}_{t}", "value", V(1e-4)) for k in NAMES for t in (100, 200, 3
 SPEC += [(f"cells_{k}_{t}", "value", V(1e-4)) for k in ("without", "with") for t in (200, 300)] + [("scheme_dispersion", "value", V(1e-4))]
 SPEC += [(f"excess_{z}_{k}", "value", V(1e-3)) for z in ("one", "blocks") for k in ("slow", "fast")]
 SPEC += [("reuse_share_min", "value", V(1e-4)), ("reuse_rate_100", "value", V(1e-4))]
-SPEC += [(f"cells_{k}_reuse_{t}", "value", V(1e-4)) for k in ("without", "with") for t in (100, 200, 300)]
 for name, kind, opt in SPEC:
     if kind == "exact":
         claims.exact(name, int(B[name]), **opt)
@@ -513,21 +558,24 @@ ROWS = [  # (label, configuration, studies run again)
     ("field: dispersion 10 % high", replace(C0, dispersion=0.022), ("ladder",)),
     ("companion only: dispersion 0.1 % high", replace(C0, companion=1e-3), ("companion",)),
     ("balance only: outlet read one cell upstream", replace(C0, outlet_column=-2), ("companion",)),
-    ("field: circulation strength 2.0", replace(C0, strength=2.0), ("zones",)),
+    ("field: circulation strength 2.0", replace(C0, strength=2.0), ("zones", "dispersion")),
     ("zoning: tolerances half as large again", replace(C0, tol_factor=1.5), ("zones",)),
     ("zoning: strain tolerance 0.5 1/s2", replace(C0, strain_tol=0.5), ("zones",)),
     ("zone averages: zones not weighted by volume", replace(C0, split_weights=False), ("zones",)),
     ("floor: one zone in place of the 100 blocks", replace(C0, floor_zones="one"), ("zones",)),
     ("2500 zones: half the dispersion between zones", replace(C0, cells_exchange=0.5), ("zones", "reuse")),
     ("2500 zones: dispersion in the model without it", replace(C0, cells_dispersion=1.0), ("zones", "reuse")),
+    ("zones: no dispersion in the models that should have it", replace(C0, cells_exchange=0.0), ("dispersion",)),
+    (f"sensitivity, not a defect: small dispersion {C0.dispersion:g} in place of {C0.small_dispersion:g}", replace(C0, small_dispersion=C0.dispersion), ("dispersion",)),
     ("summed matrix only: net flows between zones", replace(C0, net_flows=True), ("network",)),
     ("Eq. 9 only: tank volume 1 % high", replace(C0, volume_factor=1.01), ("network",)),
     ("reaction: rate constant doubled in the zone models only", replace(C0, k_zone=2.0), ("reaction",)),
+    ("reaction: 100 blocks in place of the one zone", replace(C0, excess_zone="blocks"), ("reaction",)),
     ("reaction: slow rate constant halved in the zone models only", replace(C0, k_slow_zone=0.5), ("reaction",)),
     ("reaction: rate constant 1 % high in the newton route only", replace(C0, k_newton=1.01), ("reaction",)),
     ("reaction: rate constant 1 % high on the finer grid only", replace(C0, k_fine=1.01), ("reaction",)),
     ("reaction: derivative of the rate 1 % high in the Jacobian", replace(C0, jac_rate=1.01), ("jacobian",)),
-    ("second flow: circulation not reversed", replace(C0, other_strength=2.4), ("reuse",)),
+    ("second flow: circulation not reversed", replace(C0, other_strength=2.4), ("reuse", "dispersion")),
     ("floor on the second flow: sum in place of the difference of sigma", replace(C0, floor_sum=True), ("reuse",)),
 ]
 claims.define_rows([r_ for r_, _, _ in ROWS])
@@ -541,7 +589,7 @@ for row, cfg, only in ROWS:
 TIMES["break table"] = time.time() - _s
 
 # %%
-FIRST = ("t1_count", "t1_weakest", "t2_count", "order_count", "outlet_worst_200", "sec_ratio_min", "sec_sigma_dev", "two_layers_count", "order_min", "limit_gap_sigma", "share_worst", "cells_with_100", "cells_worse",
+FIRST = ("disp_raises_small_02_chosen", "refine_falls_small", "eps_r_own_t1", "t1_count", "t1_weakest", "t2_count", "order_count", "outlet_worst_200", "sec_ratio_min", "sec_sigma_dev", "two_layers_count", "order_min", "limit_gap_sigma", "share_worst", "cells_with_100", "cells_worse",
          "excess_fall")
 print(f"{'injected defect or competing reading':<62} {'failed':>6}  examples (claim: value with the defect)")
 for r_, _, _ in ROWS:
@@ -555,7 +603,7 @@ print(f"run time (here {time.time() - T_START:.1f} s; " + ", ".join(f"{k} {v:.1f
 # %% [markdown]
 # **What the page does not claim.** That the paper's zone models are wrong, or why the printed errors are small. That the printed standard deviations are checked beyond the two drawn sections.
 # That the chosen flow is the paper's, or that any number computed on it holds for the paper's tank. That more zones are worse in general. That one way of drawing zones is better than another on the chosen flow.
-# A rate excess once the reactants are used up.
+# A rate excess once the reactants are used up. That dispersion between zones is a general remedy: with a small dispersion coefficient it raises the error.
 
 # %% [markdown]
 # ## What pymrm adds
@@ -574,14 +622,16 @@ print(f"run time (here {time.time() - T_START:.1f} s; " + ", ".join(f"{k} {v:.1f
 say("Each piece of advice was run on a second flow, the chosen one with the circulation reversed ($C$ = <<c:.1f>>), with 10 x 10 blocks.\n\n"
     "1. **Print the standard deviation of both fields beside the error**, and check that the error is at least their difference: `error_floor(mean_h, sigma_h, mean_c, sigma_c, half=...)` "
     "gives the floor, with `half` for rounded input. On the second flow the floor is <<reuse_share_min:.2f>> to <<reuse_share_max:.2f>> of the error.\n"
-    "2. **For a reaction between two unmixed feeds compare $\\bar x(1-\\bar x) - \\sigma^2$ of both fields** (`slow_rate`). On the second flow it gives the rate excess of the direct average, "
+    "2. **For a slow reaction between two unmixed feeds compare $\\bar x(1-\\bar x) - \\sigma^2$ of both fields** (`slow_rate`). On the second flow it gives the rate excess of the direct average, "
     "<<reuse_rate_100:+.1f>> % at 100 s, to round-off.\n"
     "3. **Do not use the standard deviation alone.** The floor can be a small part of the error, on both flows.\n"
-    "4. **When you refine the zones, add the dispersion between them.** With one zone per cell the rms error on the second flow falls from <<cells_without_reuse_100:.3f>>, <<cells_without_reuse_200:.3f>>, <<cells_without_reuse_300:.3f>> to "
-    "<<cells_with_reuse_100:.3f>>, <<cells_with_reuse_200:.3f>>, <<cells_with_reuse_300:.3f>> at 100, 200 and 300 s. This was run only with a dispersion coefficient larger than the numerical dispersion of the cells.\n\n"
+    "4. **Test dispersion between the zones; do not add it by rule.** The flows between well-mixed zones already spread the tracer like a dispersion of about $|u|$ times the zone width over 2. "
+    "On both flows adding $D$ = <<d:.3f>> m²/s lowered the error of 0.2 m zones, where that product is <<scheme_dispersion:.3f>> m²/s on average. On the chosen flow it raised the error of 1 m zones at 200 and 300 s "
+    "(at 300 s from <<zd_chosen_big_m1_without_300:.3f>> to <<zd_chosen_big_m1_with_300:.3f>>), on the second flow at all three times, and with $D$ = <<small:.3f>> m²/s it raised the error of 0.2 m zones at all three times "
+    "on the chosen flow and at two of three on the second (table above).\n\n"
     "**Your own flow:** replace `stream` in `model.py` by your stream function (same 10 m section, inflow through the left wall and outflow through the right one; tried with the outlet at mid-height); `delta_zones` takes any properties on a square grid and `zone_matrix` sums the matrix over the zones.\n\n"
     "**Related pages:** `A2.4` (a chain of tanks, the one-dimensional zone model), `A2.8` (bounds on mixing for a known residence time distribution), `A2.1` (inlet and outlet conditions of a vessel), `A2.9` (micromixing).",
-    c=C0.other_strength)
+    c=C0.other_strength, d=C0.dispersion, small=C0.small_dispersion)
 
 # %%
 # Claims: prints every registered number, writes agreement.json for CI, and

@@ -68,6 +68,31 @@
       "value": 5,
       "note": "of 9 printed relative errors that equal error over CFD mean within rounding"
     },
+    "eps_r_own_t1": {
+      "kind": "exact",
+      "value": 3,
+      "note": "of 9 entries of Table 1: printed relative error over the zone model's own mean and not over the CFD mean"
+    },
+    "eps_r_own_t2": {
+      "kind": "exact",
+      "value": 4,
+      "note": "of 4 new columns of Table 2: over the zone model's own mean and not over the CFD mean"
+    },
+    "eps_r_neither": {
+      "kind": "exact",
+      "value": 1,
+      "note": "of 9 entries of Table 1: over neither mean"
+    },
+    "eps_2b_used": {
+      "kind": "value",
+      "value": 0.0335,
+      "rtol": 1e-09
+    },
+    "eps_2b_cfd": {
+      "kind": "value",
+      "value": 0.03292398,
+      "rtol": 0.0001
+    },
     "eps_r_2b": {
       "kind": "bound",
       "value": 9.08597775969623,
@@ -109,6 +134,105 @@
       "min": 3.0,
       "basis": "chosen",
       "note": "DIGITISED, least of 24 section scores over the printed error"
+    },
+    "sec_low_count": {
+      "kind": "exact",
+      "value": 8,
+      "note": "of 8 DIGITISED panels with a standard deviation below the print, border 2"
+    },
+    "sec_low_cfd_max": {
+      "kind": "value",
+      "value": 0.7347260800408484,
+      "rtol": 0.0001
+    },
+    "sec_low_case_max": {
+      "kind": "value",
+      "value": 25.53406631275641,
+      "rtol": 0.0001
+    },
+    "sec_dsigma_min": {
+      "kind": "value",
+      "value": 0.08800233875936252,
+      "rtol": 0.0001
+    },
+    "sec_dsigma_max": {
+      "kind": "value",
+      "value": 0.1356177484763747,
+      "rtol": 0.0001
+    },
+    "mabs_cell_2_min": {
+      "kind": "value",
+      "value": 0.7445532783707725,
+      "rtol": 0.0001
+    },
+    "mabs_cell_2_max": {
+      "kind": "value",
+      "value": 0.9838894659248872,
+      "rtol": 0.0001
+    },
+    "mabs_drawn_2_max": {
+      "kind": "value",
+      "value": 0.5666,
+      "rtol": 0.0001
+    },
+    "mabs_unreached": {
+      "kind": "exact",
+      "value": 3,
+      "note": "of 3 border choices (1 to 3 cells): cell needed in Case 2 above the largest difference drawn"
+    },
+    "two_layers_worst_3_b3": {
+      "kind": "value",
+      "value": 0.022378096499330178,
+      "rtol": 0.0001
+    },
+    "two_layers_worst_count_b3": {
+      "kind": "exact",
+      "value": 2,
+      "note": "of 3 cases, border 3: Case 3 falls just below the print"
+    },
+    "count_tracer_n50": {
+      "kind": "exact",
+      "value": 19
+    },
+    "disp_lowers_big_02": {
+      "kind": "exact",
+      "value": 6,
+      "margin": 0.023693959511909335,
+      "min_margin": 0.01,
+      "note": "of 6 (flow, time): dispersion between 0.2 m zones lowers the error, larger D"
+    },
+    "disp_raises_small_02_chosen": {
+      "kind": "exact",
+      "value": 3,
+      "margin": 0.023693959511909335,
+      "min_margin": 0.01,
+      "note": "of 3 times, chosen flow: raises, smaller D, 0.2 m zones"
+    },
+    "disp_raises_small_02_other": {
+      "kind": "exact",
+      "value": 2,
+      "margin": 0.023693959511909335,
+      "min_margin": 0.01,
+      "note": "of 3 times, second flow: raises, smaller D, 0.2 m zones"
+    },
+    "disp_raises_big_m1_chosen": {
+      "kind": "exact",
+      "value": 2,
+      "margin": 0.023693959511909335,
+      "min_margin": 0.01,
+      "note": "of 3 times, chosen flow: raises, larger D, 1 m zones"
+    },
+    "disp_raises_big_m1_other": {
+      "kind": "exact",
+      "value": 3,
+      "margin": 0.023693959511909335,
+      "min_margin": 0.01,
+      "note": "of 3 times, second flow: raises, larger D, 1 m zones"
+    },
+    "refine_falls_small": {
+      "kind": "exact",
+      "value": 3,
+      "note": "of 3 times: error of Eq. 5 falls with each of 25, 100, 625, 2500 zones, smaller D"
     },
     "sec_order": {
       "kind": "exact",
@@ -286,13 +410,6 @@
       "max": 1.0,
       "basis": "theory",
       "note": "the floor holds on the second flow"
-    },
-    "reuse_gain": {
-      "kind": "bound",
-      "value": 5.502637899215121,
-      "min": 2.0,
-      "basis": "chosen",
-      "note": "error without over with dispersion, second flow, least of three times"
     },
     "floor_t100_case1": {
       "kind": "value",
@@ -487,51 +604,6 @@
     "corner_t200_case3b": {
       "kind": "value",
       "value": 1.2106016911698965,
-      "rtol": 1e-06
-    },
-    "sigma_ratio_t100_case1": {
-      "kind": "value",
-      "value": 2.5000000000000004,
-      "rtol": 1e-06
-    },
-    "sigma_ratio_t100_case2": {
-      "kind": "value",
-      "value": 2.9893617021276593,
-      "rtol": 1e-06
-    },
-    "sigma_ratio_t100_case3": {
-      "kind": "value",
-      "value": 1.3234042553191496,
-      "rtol": 1e-06
-    },
-    "sigma_ratio_t200_case1": {
-      "kind": "value",
-      "value": 2.852090032154341,
-      "rtol": 1e-06
-    },
-    "sigma_ratio_t200_case2": {
-      "kind": "value",
-      "value": 3.6234567901234573,
-      "rtol": 1e-06
-    },
-    "sigma_ratio_t200_case3": {
-      "kind": "value",
-      "value": 0.7857142857142859,
-      "rtol": 1e-06
-    },
-    "sigma_ratio_t300_case1": {
-      "kind": "value",
-      "value": 2.646766169154229,
-      "rtol": 1e-06
-    },
-    "sigma_ratio_t300_case2": {
-      "kind": "value",
-      "value": 3.3404255319148937,
-      "rtol": 1e-06
-    },
-    "sigma_ratio_t300_case3": {
-      "kind": "value",
-      "value": 0.6242424242424244,
       "rtol": 1e-06
     },
     "rate_t100_case1": {
@@ -1293,36 +1365,6 @@
       "kind": "value",
       "value": 11.457559191705524,
       "rtol": 0.0001
-    },
-    "cells_without_reuse_100": {
-      "kind": "value",
-      "value": 0.1181744837659722,
-      "rtol": 0.0001
-    },
-    "cells_without_reuse_200": {
-      "kind": "value",
-      "value": 0.15273414808890087,
-      "rtol": 0.0001
-    },
-    "cells_without_reuse_300": {
-      "kind": "value",
-      "value": 0.1765209782559854,
-      "rtol": 0.0001
-    },
-    "cells_with_reuse_100": {
-      "kind": "value",
-      "value": 0.02147596951324532,
-      "rtol": 0.0001
-    },
-    "cells_with_reuse_200": {
-      "kind": "value",
-      "value": 0.026133841831821956,
-      "rtol": 0.0001
-    },
-    "cells_with_reuse_300": {
-      "kind": "value",
-      "value": 0.02655345351227047,
-      "rtol": 0.0001
     }
   },
   "quoted": {},
@@ -1368,6 +1410,30 @@
       "tables: errors four times the print",
       "tables: errors a third of the print",
       "tables: two printed decimals (half unit 5e-3)",
+      "tables: CFD mean 2 % high"
+    ],
+    "eps_r_own_t1": [
+      "tables: errors four times the print",
+      "tables: errors a third of the print",
+      "tables: two printed decimals (half unit 5e-3)",
+      "tables: CFD mean 2 % high"
+    ],
+    "eps_r_own_t2": [
+      "tables: errors four times the print",
+      "tables: errors a third of the print",
+      "tables: two printed decimals (half unit 5e-3)",
+      "tables: error of Case 2'' as printed, 0.335"
+    ],
+    "eps_r_neither": [
+      "tables: errors four times the print",
+      "tables: errors a third of the print",
+      "tables: two printed decimals (half unit 5e-3)",
+      "tables: CFD mean 2 % high"
+    ],
+    "eps_2b_used": [
+      "tables: error of Case 2'' as printed, 0.335"
+    ],
+    "eps_2b_cfd": [
       "tables: CFD mean 2 % high"
     ],
     "eps_r_2b": [
@@ -1608,51 +1674,6 @@
       "tables: two printed decimals (half unit 5e-3)",
       "tables: CFD mean 2 % high"
     ],
-    "sigma_ratio_t100_case1": [
-      "tables: variances in place of standard deviations",
-      "tables: errors four times the print",
-      "tables: errors a third of the print"
-    ],
-    "sigma_ratio_t100_case2": [
-      "tables: variances in place of standard deviations",
-      "tables: errors four times the print",
-      "tables: errors a third of the print"
-    ],
-    "sigma_ratio_t100_case3": [
-      "tables: variances in place of standard deviations",
-      "tables: errors four times the print",
-      "tables: errors a third of the print"
-    ],
-    "sigma_ratio_t200_case1": [
-      "tables: variances in place of standard deviations",
-      "tables: errors four times the print",
-      "tables: errors a third of the print"
-    ],
-    "sigma_ratio_t200_case2": [
-      "tables: variances in place of standard deviations",
-      "tables: errors four times the print",
-      "tables: errors a third of the print"
-    ],
-    "sigma_ratio_t200_case3": [
-      "tables: variances in place of standard deviations",
-      "tables: errors four times the print",
-      "tables: errors a third of the print"
-    ],
-    "sigma_ratio_t300_case1": [
-      "tables: variances in place of standard deviations",
-      "tables: errors four times the print",
-      "tables: errors a third of the print"
-    ],
-    "sigma_ratio_t300_case2": [
-      "tables: variances in place of standard deviations",
-      "tables: errors four times the print",
-      "tables: errors a third of the print"
-    ],
-    "sigma_ratio_t300_case3": [
-      "tables: variances in place of standard deviations",
-      "tables: errors four times the print",
-      "tables: errors a third of the print"
-    ],
     "rate_t100_case1": [
       "tables: rate without the variance",
       "tables: CFD mean 2 % high"
@@ -1850,6 +1871,48 @@
       "sections: each case against itself blurred to 1 m",
       "sections: mean absolute difference for the rms"
     ],
+    "sec_low_count": [
+      "sections: no border cells dropped"
+    ],
+    "sec_low_cfd_max": [
+      "sections: colour scale read as 0 to 0.5",
+      "sections: no border cells dropped"
+    ],
+    "sec_low_case_max": [
+      "sections: colour scale read as 0 to 0.5",
+      "sections: no border cells dropped"
+    ],
+    "sec_dsigma_min": [
+      "sections: colour scale read as 0 to 0.5",
+      "sections: no border cells dropped"
+    ],
+    "sec_dsigma_max": [
+      "sections: colour scale read as 0 to 0.5",
+      "sections: no border cells dropped"
+    ],
+    "mabs_cell_2_min": [
+      "tables: errors four times the print",
+      "tables: CFD mean 2 % high",
+      "sections: colour scale read as 0 to 0.5"
+    ],
+    "mabs_cell_2_max": [
+      "tables: errors four times the print",
+      "tables: CFD mean 2 % high",
+      "sections: colour scale read as 0 to 0.5"
+    ],
+    "mabs_drawn_2_max": [
+      "sections: colour scale read as 0 to 0.5"
+    ],
+    "mabs_unreached": [
+      "tables: errors four times the print"
+    ],
+    "two_layers_worst_3_b3": [
+      "sections: colour scale read as 0 to 0.5"
+    ],
+    "two_layers_worst_count_b3": [
+      "tables: errors four times the print",
+      "sections: colour scale read as 0 to 0.5"
+    ],
     "sec_order": [
       "sections: each case against itself blurred to 1 m"
     ],
@@ -2018,38 +2081,11 @@
     "reuse_share_max": [
       "floor on the second flow: sum in place of the difference of sigma"
     ],
-    "reuse_gain": [
-      "2500 zones: dispersion in the model without it"
-    ],
     "reuse_share_min": [
       "second flow: circulation not reversed",
       "floor on the second flow: sum in place of the difference of sigma"
     ],
     "reuse_rate_100": [
-      "second flow: circulation not reversed"
-    ],
-    "cells_without_reuse_100": [
-      "2500 zones: dispersion in the model without it",
-      "second flow: circulation not reversed"
-    ],
-    "cells_without_reuse_200": [
-      "2500 zones: dispersion in the model without it",
-      "second flow: circulation not reversed"
-    ],
-    "cells_without_reuse_300": [
-      "2500 zones: dispersion in the model without it",
-      "second flow: circulation not reversed"
-    ],
-    "cells_with_reuse_100": [
-      "2500 zones: half the dispersion between zones",
-      "second flow: circulation not reversed"
-    ],
-    "cells_with_reuse_200": [
-      "2500 zones: half the dispersion between zones",
-      "second flow: circulation not reversed"
-    ],
-    "cells_with_reuse_300": [
-      "2500 zones: half the dispersion between zones",
       "second flow: circulation not reversed"
     ],
     "order_min": [
@@ -2149,6 +2185,34 @@
     "balance_gap": [
       "companion only: dispersion 0.1 % high",
       "balance only: outlet read one cell upstream"
+    ],
+    "count_tracer_n50": [
+      "field: circulation strength 2.0",
+      "zoning: tolerances half as large again"
+    ],
+    "disp_lowers_big_02": [
+      "zones: no dispersion in the models that should have it"
+    ],
+    "disp_raises_small_02_chosen": [
+      "field: circulation strength 2.0",
+      "zones: no dispersion in the models that should have it",
+      "sensitivity, not a defect: small dispersion 0.02 in place of 0.004"
+    ],
+    "disp_raises_small_02_other": [
+      "zones: no dispersion in the models that should have it",
+      "sensitivity, not a defect: small dispersion 0.02 in place of 0.004",
+      "second flow: circulation not reversed"
+    ],
+    "disp_raises_big_m1_chosen": [
+      "field: circulation strength 2.0",
+      "zones: no dispersion in the models that should have it"
+    ],
+    "disp_raises_big_m1_other": [
+      "zones: no dispersion in the models that should have it",
+      "second flow: circulation not reversed"
+    ],
+    "refine_falls_small": [
+      "sensitivity, not a defect: small dispersion 0.02 in place of 0.004"
     ],
     "split_gap": [
       "zone averages: zones not weighted by volume"
@@ -2360,14 +2424,17 @@
       "reaction: rate constant 1 % high on the finer grid only"
     ],
     "excess_fall": [
+      "reaction: 100 blocks in place of the one zone",
       "reaction: slow rate constant halved in the zone models only"
     ],
     "excess_one_slow": [
       "reaction: rate constant doubled in the zone models only",
+      "reaction: 100 blocks in place of the one zone",
       "reaction: slow rate constant halved in the zone models only"
     ],
     "excess_one_fast": [
-      "reaction: rate constant doubled in the zone models only"
+      "reaction: rate constant doubled in the zone models only",
+      "reaction: 100 blocks in place of the one zone"
     ],
     "excess_blocks_slow": [
       "reaction: rate constant doubled in the zone models only",
@@ -2381,7 +2448,7 @@
     ]
   },
   "rows": {
-    "defined": 33,
-    "recorded": 33
+    "defined": 36,
+    "recorded": 36
   }
 }

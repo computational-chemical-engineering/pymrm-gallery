@@ -1688,15 +1688,16 @@ models:
 
   - id: A2.10
     slug: bezzo-macchietto-zone-models
-    title: "Bezzo and Macchietto (2004): zone models from a flow field, and the error they are judged by"
+    title: "Bezzo and Macchietto (2004): zone models from a flow field, their spread and their printed errors"
     description: >
       Zone (compartment) models replace a computed flow field by well-mixed zones with the flows between them. The page
       tests the printed results of Bezzo and Macchietto's mixing example against their own definitions: seven of the nine
       errors in Table 1 are smaller than the difference of the printed standard deviations. The same columns give
       what the lost spread does to the rate of a slow second-order reaction. On a two-dimensional flow chosen by the page,
       pymrm solves the tracer, and the same checks are run on zone models of a known field: the difference of the standard
-      deviations is a floor of the error and not its size, and a zone model without dispersion between its zones does not
-      tend to the field when the zones are refined.
+      deviations is a floor of the error and not its size, and on that flow, with its dispersion coefficient, one zone
+      per cell without dispersion between the zones is further from the field than one hundred square blocks. Dispersion
+      between the zones is tested on two flows and two coefficients: it is not a general remedy.
     section: A
     status: planned
     tier: T2

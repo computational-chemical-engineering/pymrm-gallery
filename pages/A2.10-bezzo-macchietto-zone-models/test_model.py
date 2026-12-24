@@ -53,3 +53,13 @@ def test_tracer_on_a_coarse_grid():
     f = M.field(50, M.C0.strength, M.C0.dispersion, True)
     assert abs(f[100.0].mean() - _check("X_mean_t100")[0]) < 1e-4
     assert abs(f[100.0].std() - _check("X_std_t100")[0]) < 1e-3
+
+
+def test_zone_exchange_conserves_and_is_symmetric():
+    """Dispersion between zones moves tracer, loses none, and is symmetric in the zone areas."""
+    z = M.blocks(5)
+    E = M.zone_exchange(z, M.C0.dispersion)
+    area = np.bincount(z) * (M.LENGTH / M.M)**2
+    assert abs(area @ E).max() < 1e-12
+    W = E * area[:, None]
+    assert abs(W - W.T).max() < 1e-12 and E[0, 1] > 0

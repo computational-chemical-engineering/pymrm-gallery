@@ -21,7 +21,7 @@ conditions: >
   Step of species B in the feed of a 10 m x 2 m x 10 m tank, 500 kg/s, 1000 kg/m3. Table 2 prints no time; its CFD,
   Case 2 and Case 3 columns equal those of Table 1 at 200 s (except the third moment of Case 3), so 200 s is entered.
 notes: >
-  eps of Case 2'' is entered as printed (0.335); the printed eps_r of 9.09 % needs 0.0335. The third moment of Case 3 at
+  eps of Case 2'' is entered as printed (0.335); the printed eps_r of 9.09 % gives 0.0335 over the zone model's own mean (0.0329 over the CFD mean), which is used. The third moment of Case 3 at
   200 s is 0.60e-2 in Table 1 and 9.68e-3 in Table 2; the page uses neither. Empty cells are printed as a dash or not printed.
 columns:
   - {name: table, unit: "-", description: "table number"}

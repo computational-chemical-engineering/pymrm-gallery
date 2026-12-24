@@ -2,7 +2,7 @@
 # models.yaml is canonical; this file must not contradict it.
 id: A2.10
 slug: bezzo-macchietto-zone-models
-title: "Bezzo and Macchietto (2004): zone models from a flow field, and the error they are judged by"
+title: "Bezzo and Macchietto (2004): zone models from a flow field, their spread and their printed errors"
 section: A
 status: planned
 tier: T2
@@ -33,7 +33,7 @@ origin_not_consulted:
     note: "Not on disk; not needed for the tests of this page."
 
 pymrm_min_version: "3.4.1"
-runtime_seconds: 72
+runtime_seconds: 87
 datasets:
   - bezzo-macchietto-2004-tables-1-2.csv
   - bezzo-macchietto-2004-fig5-6-tracer-maps.csv
@@ -52,7 +52,7 @@ adds: >
 
 agreement: >
   Seven of the nine printed errors of Table 1 are smaller than the difference of the printed standard deviations, although
-  the printed definition gives at least that much; two digitised sections agree with the standard deviations. The cause is not
+  the printed definition gives at least that much; the standard deviations of two digitised sections support the printed ones, all below them (within 0.030 <!-- claim: sec_sigma_dev -->, the largest deficit 26 <!-- claim: sec_low_case_max --> %). The cause is not
   established. The values are printed on the page and checked by CI.
 
 caveats: >

@@ -42,7 +42,7 @@ scope_warning: >
   it should not be dispatched ahead of the P1/P2 cases this batch unblocked.
 
 validation_route: printed tables (Tables 1 and 2), but see scope_warning
-title: "Bezzo and Macchietto (2004): zone models from a flow field, and the error they are judged by"
+title: "Bezzo and Macchietto (2004): zone models from a flow field, their spread and their printed errors"
 structures: [S1, S6]
 source_decision: 'DECIDED BY THE PLANNER 2026-12-24 FROM THE PAGE IMAGES (300 PPI). ORIGIN ON DISK, READ IN FULL (COMPUT. CHEM. ENG. 28, 513-525,
   PAGE = PDF + 512). PRINTED: DEFINITIONS OF MEAN, SIGMA, EPS (P. 517), DELTA ALGORITHM (P. 515), ZONE EQUATIONS 5-7 (P. 519), TABLES 1 AND 2. NOT PRINTED:
