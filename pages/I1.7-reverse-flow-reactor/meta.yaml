@@ -22,20 +22,21 @@ reference:
   doi: "10.1080/01614949608006453"
   note: >
     Read from the page images (journal pages 1 to 2, 10 to 27, 48 to 49, 58 to 60; journal page = PDF page minus one): the
-    models, the relaxed steady state, the estimates and the Fig. 6 caption. Fig. 5 prints switched-bed profiles with only bed length and cycle duration specified. No PDF and no
-    page image is stored in the repository.
+    models, the relaxed steady state, the estimates and the Fig. 6 caption; journal pages 28 to 47 from the text layer, with the page
+    images of Fig. 12 (p. 36) and Table 2 (p. 46). The review's switched-bed results (Fig. 5, Fig. 12, Table 2) are for sulphur dioxide
+    oxidation; this page does not compare with them. No PDF and no page image is stored in the repository.
 
 origin_not_consulted:
   - authors: ["Boreskov, G. K.", "Bunimovich, G. A.", "Matros, Yu. Sh.", "Kiselev, O. V.", "Zolotarski, I. A."]
     container: "Doklady Akademii Nauk SSSR 268, 646 (1983) (ref. 71 of the review)"
-    note: "Not on disk, not read; the relaxed model and eq. 22 are used as the review prints them, corrected."
+    note: "Not on disk, not read; the relaxed model and eq. 22 are used as the review prints them, corrected. The review credits eq. 36 and the irreversible estimate behind eq. 31 to it, with Matros."
   - authors: ["Matros, Yu. Sh."]
     container: "Catalytic Processes under Unsteady State Conditions, Elsevier, Amsterdam, 1989 (ref. 20 of the review)"
     note: "Not on disk, not read; eqs. 31 and 36 and m = 2 are used as the review prints them."
 
 pymrm_min_version: "3.4.0"
 modules: [closed_form.py, studies.py]
-runtime_seconds: 650
+runtime_seconds: 760
 datasets:
   - matros-1996-fig6-caption.csv
   - matros-1996-fig6.csv
@@ -53,9 +54,9 @@ adds: >
   the half-cycle limits and the orders. The relaxed theory, its estimates and Fig. 6 are the review's.
 
 agreement: >
-  The review's relaxed theory is reproduced after two sign corrections and one exponent correction: the relaxed states, eq. 22 and the extinction fold agree with an independent closed-form route. The relaxed-state comparisons have a largest relative gap of
-  6.9e-09 <!-- claim: v1_gap_max_rel -->. With the printed caption and the chosen inlet temperature and space time, the computed curves differ from Fig. 6. 22 <!-- claim: r2_overlay_T_within --> of 66 <!-- claim: r2_overlay_T_total --> digitised temperatures lie within the reading error of the computed curves.
+  The review's relaxed theory is reproduced after one sign correction (eq. 17, carried into eq. 19) and one exponent correction: the relaxed states, eq. 22 and the extinction fold agree with an independent closed-form route. The relaxed-state comparisons have a largest relative gap of
+  6.9e-09 <!-- claim: v1_gap_max_rel -->. The printed caption does not give Fig. 6, whatever the inlet temperature and bed length: 22 <!-- claim: r2_overlay_T_within --> of 66 <!-- claim: r2_overlay_T_total --> digitised temperatures lie within the reading error of the computed curves, the slopes of the figure need a conduction group of at most 0.11 <!-- claim: k2_lam_bound_s --> s (printed: 0.166 <!-- claim: k2_lam_printed_s --> s), and the flat top of curve 3 at 511.8 <!-- claim: k2_flat_T_C --> C has a conversion of 92.8 <!-- claim: k2_flat_x_fig_pct --> % where the printed constants have an equilibrium of 78 <!-- claim: k2_xeq_flat_pct --> %.
 
 caveats: >
-  The inlet temperature and bed of Fig. 6 are not printed (chosen). The rules are tested at one short bed and one inlet temperature, both chosen by the page; the p. 24 rule is stated for long beds at low inlet temperature. On a bed of 3.5 <!-- claim: r5_long_p24_H --> s, long by the review's p. 20 measure, the n = 50 grid (not extrapolated) gives H_x = 2.41 <!-- claim: r5_long_Hx --> s, more than half of the rule's upper end, so INSIDE P24 is False <!-- claim: r5_long_inside_p24 --> there; that bed still goes out inside the rule's range, at 2.83 <!-- claim: r5_long_Hext --> s on the same grid. The production time step misses the page's own
+  The inlet temperature and bed of Fig. 6 are not printed (chosen). The rules are tested at one short bed and one inlet temperature, both chosen by the page; the p. 24 rule is stated for long beds at low inlet temperature. On a bed of 3.5 <!-- claim: r5_long_p24_H --> s, long by the review's p. 20 measure (n = 50, not extrapolated), the rise of the maximum temperature over the relaxed value passes the band (3.95 <!-- claim: r5_band_K --> K) at H = 0.75 <!-- claim: r5_long_rise_band_H --> s and is largest, 8.4 <!-- claim: r5_long_rise_max_K --> K, near H = 1.34 <!-- claim: r5_long_rise_max_H --> s; it is lower than the relaxed value by the band at 2.41 <!-- claim: r5_long_Hx --> s, and the bed goes out at 2.83 <!-- claim: r5_long_Hext --> s. At 200 <!-- claim: chosen_feed_C --> C a 5 <!-- claim: k1_bed_s --> s bed is still lit at the rule's upper end (multiplier 0.43 <!-- claim: k1_multiplier -->, grids of 50, 100 and 200 cells, extrapolated). The production time step misses the page's own
   rule for its time error (1.7 <!-- claim: v3_production_gap_K --> K at the largest half-cycle checked). The extrapolation of H_ext increases the number of steps with the grid, so it removes the leading time and grid error together, but its order test is missed: 1 <!-- claim: v7_Hext_orders_inside --> of 2 <!-- claim: v7_Hext_orders_total --> observed orders lies inside the window fixed before the run, so H_ext is an estimate without an error bound from its ladder. H_x, from a two-level ladder dominated by time error, is a Richardson value with the n = 50 to 100 difference (0.051 <!-- claim: r5_Hx_err --> s) as an error indicator.
