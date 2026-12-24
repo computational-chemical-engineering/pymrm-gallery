@@ -284,6 +284,103 @@
       "basis": "chosen",
       "note": "closed tail formula at N = 15"
     },
+    "share_fig6_min": {
+      "kind": "value",
+      "value": 0.6558680646918833,
+      "rtol": 1e-06
+    },
+    "share_fig6_max": {
+      "kind": "value",
+      "value": 0.7933827549173168,
+      "rtol": 1e-06
+    },
+    "alpha_fig6_min": {
+      "kind": "value",
+      "value": 0.865251379983841,
+      "rtol": 1e-06
+    },
+    "alpha_fig6_max": {
+      "kind": "value",
+      "value": 0.9580072662552089,
+      "rtol": 1e-06
+    },
+    "ceiling_min": {
+      "kind": "value",
+      "value": 0.5183635130434783,
+      "rtol": 1e-06
+    },
+    "ceiling_max": {
+      "kind": "value",
+      "value": 0.6366629100344061,
+      "rtol": 1e-06
+    },
+    "ceiling_excess_min": {
+      "kind": "value",
+      "value": 0.11450776361177561,
+      "rtol": 1e-06
+    },
+    "ceiling_excess_closure_min": {
+      "kind": "value",
+      "value": 0.08506391515427214,
+      "rtol": 1e-06
+    },
+    "lump_min": {
+      "kind": "value",
+      "value": 0.20770379251333848,
+      "rtol": 1e-06
+    },
+    "lump_max": {
+      "kind": "value",
+      "value": 0.7468404112447876,
+      "rtol": 1e-06
+    },
+    "dry_full_min_all": {
+      "kind": "value",
+      "value": 0.6368473505867044,
+      "rtol": 1e-06
+    },
+    "dry_full_max_all": {
+      "kind": "value",
+      "value": 3.552357953866947,
+      "rtol": 1e-06
+    },
+    "dry_full_min_15": {
+      "kind": "value",
+      "value": 1.0678984050020437,
+      "rtol": 1e-06
+    },
+    "dry_full_max_15": {
+      "kind": "value",
+      "value": 15.347100468583179,
+      "rtol": 1e-06
+    },
+    "fig5b_any_min": {
+      "kind": "bound",
+      "value": 1.14831243805087,
+      "min": 1.0,
+      "basis": "chosen",
+      "note": "DIGITISED; every pairing that the reading error allows, Table S4, four readings"
+    },
+    "c27_min": {
+      "kind": "value",
+      "value": 0.03682013336895123,
+      "rtol": 1e-06
+    },
+    "c27_max": {
+      "kind": "value",
+      "value": 0.10961215358144455,
+      "rtol": 1e-06
+    },
+    "ys_min": {
+      "kind": "value",
+      "value": 0.7686625596288675,
+      "rtol": 0.001
+    },
+    "ys_max": {
+      "kind": "value",
+      "value": 1.1073309848845974,
+      "rtol": 0.001
+    },
     "law_min": {
       "kind": "value",
       "value": 0.7857754629341214,
@@ -312,36 +409,17 @@
     "share_max": [
       "96 %"
     ],
-    "share_low_min": [
-      "49 %"
+    "share_fig6_min": [
+      "66 %"
     ],
-    "share_low_max": [
-      "93 %"
+    "share_fig6_max": [
+      "79 %"
     ],
-    "full_min_all": [
-      "0.48"
+    "ceiling_min": [
+      "52 %"
     ],
-    "full_max_all": [
-      "3.2"
-    ],
-    "full_max_15": [
-      "11"
-    ],
-    "measured_share_min": [
-      "0.36"
-    ],
-    "measured_share_max": [
-      "0.49",
-      "0.48"
-    ],
-    "fig5b_ratio_min": [
-      "at least 1.5"
-    ],
-    "tank_ratio_max": [
-      "at most 0.7"
-    ],
-    "tank_heat_max": [
-      "at most 0.7"
+    "ceiling_max": [
+      "64 %"
     ]
   },
   "breaks": {
@@ -466,6 +544,48 @@
     "axis_gap": [
       "litre at 24.055 L/mol"
     ],
+    "share_fig6_min": [
+      "exponential removed, olefin constant of C3 kept",
+      "k1 x 0.786 taken for the printed constant",
+      "sums to C55 in place of C15",
+      "olefin rate with the factor P_H2 of Eq. 10"
+    ],
+    "share_fig6_max": [
+      "exponential removed, olefin constant of C3 kept",
+      "k1 x 0.786 taken for the printed constant",
+      "sums to C55 in place of C15",
+      "olefin rate with the factor P_H2 of Eq. 10"
+    ],
+    "alpha_fig6_min": [
+      "k1 x 0.786 taken for the printed constant",
+      "olefin rate with the factor P_H2 of Eq. 10"
+    ],
+    "alpha_fig6_max": [
+      "exponential removed, olefin constant of C3 kept",
+      "k1 x 0.786 taken for the printed constant",
+      "olefin rate with the factor P_H2 of Eq. 10"
+    ],
+    "ceiling_min": [
+      "litre at 24.055 L/mol"
+    ],
+    "ceiling_max": [
+      "litre at 24.055 L/mol"
+    ],
+    "ceiling_excess_min": [
+      "exponential removed, olefin constant of C3 kept",
+      "k1 x 0.786 taken for the printed constant",
+      "sums to C55 in place of C15",
+      "olefin rate with the factor P_H2 of Eq. 10",
+      "litre at 24.055 L/mol"
+    ],
+    "ceiling_excess_closure_min": [
+      "exponential removed, olefin constant of C3 kept",
+      "k1 x 0.786 taken for the printed constant",
+      "sums to C55 in place of C15",
+      "olefin rate with the factor P_H2 of Eq. 10",
+      "litre at 24.055 L/mol",
+      "sensitivity: closure of 15 % in place of 5 %"
+    ],
     "inside_short_max": [
       "sums over all chains in place of C15"
     ],
@@ -508,6 +628,34 @@
     "best_worst_factor": [
       "k1 x 0.786 taken for the printed constant"
     ],
+    "lump_min": [
+      "k1 x 0.786 taken for the printed constant",
+      "sums over all chains in place of C15",
+      "no water in the gas",
+      "litre at 24.055 L/mol"
+    ],
+    "lump_max": [
+      "k1 x 0.786 taken for the printed constant",
+      "sums over all chains in place of C15",
+      "no water in the gas",
+      "litre at 24.055 L/mol"
+    ],
+    "dry_full_min_all": [
+      "k1 x 0.786 taken for the printed constant",
+      "litre at 24.055 L/mol"
+    ],
+    "dry_full_max_all": [
+      "k1 x 0.786 taken for the printed constant",
+      "litre at 24.055 L/mol"
+    ],
+    "dry_full_min_15": [
+      "k1 x 0.786 taken for the printed constant",
+      "litre at 24.055 L/mol"
+    ],
+    "dry_full_max_15": [
+      "k1 x 0.786 taken for the printed constant",
+      "litre at 24.055 L/mol"
+    ],
     "tank_ratio_max": [
       "sums over all chains in place of C15",
       "sums to C55 in place of C15"
@@ -542,6 +690,21 @@
     "fig5b_inside_H2": [
       "parity lines at 20 % instead of 30 %"
     ],
+    "fig5b_any_min": [
+      "sums over all chains in place of C15"
+    ],
+    "c27_min": [
+      "litre at 24.055 L/mol"
+    ],
+    "c27_max": [
+      "litre at 24.055 L/mol"
+    ],
+    "ys_min": [
+      "refit of the form of C2.7 without the CO inhibition term"
+    ],
+    "ys_max": [
+      "refit of the form of C2.7 without the CO inhibition term"
+    ],
     "route_gap": [
       "pymrm route only: loss one carbon number off"
     ],
@@ -568,7 +731,7 @@
     ]
   },
   "rows": {
-    "defined": 19,
-    "recorded": 19
+    "defined": 21,
+    "recorded": 21
   }
 }

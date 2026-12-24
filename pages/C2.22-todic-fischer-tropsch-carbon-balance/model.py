@@ -11,6 +11,7 @@ runs over all chains: a recursion to :data:`NMAX` carbon atoms and a closed geom
 
 from __future__ import annotations
 
+import itertools
 from dataclasses import dataclass, replace
 
 import numpy as np
@@ -52,6 +53,8 @@ class Config:
     law_terms: tuple = ("T", "pco", "ph2")
     usage: float = 2.13            # mol H2 per mol CO converted (tank balance)
     gas_product: float = 0.17      # mol hydrocarbon gas per mol CO converted (tank balance)
+    closure: float = 0.05          # converted CO too low by this fraction of the CO fed (ceiling with closure)
+    ys_inhibition: bool = True     # CO inhibition term in the refit of the form of C2.7
 
 
 # --------------------------------------------------------------------------- the model
@@ -265,8 +268,8 @@ def outlet(cond, i, X, cfg):
     return P * (1 - X) / t, P * (h - cfg.usage * X) / t, cfg.water * P * X / t
 
 
-def tank_conversion(kin, cond, i, limit, site_limit, cfg):
-    """CO conversion of a stirred tank whose CO consumption is the sum up to ``limit``."""
+def tank_roots(kin, cond, i, limit, site_limit, cfg):
+    """Roots of the tank balance for condition ``i`` (the CO consumption is the sum up to ``limit``), and the scan result."""
     T, scale = cond["T"][i], cfg.litre * (1 + cond["h"][i]) / cond["W"][i]
 
     def balance(X):
@@ -274,7 +277,12 @@ def tank_conversion(kin, cond, i, limit, site_limit, cfg):
         return float(kin.rates(T, pc, ph, pw, site_limit=site_limit).co(limit)[0] * scale - X)
 
     top = min(1.0, cond["h"][i] / cfg.usage) * (1 - 1e-9)     # CO or H2 used up
-    found = find_roots(balance, 1e-4, top, n_scan=24, xtol=1e-14)
+    return find_roots(balance, 1e-4, top, n_scan=24, xtol=1e-14)
+
+
+def tank_conversion(kin, cond, i, limit, site_limit, cfg):
+    """CO conversion of a stirred tank whose CO consumption is the sum up to ``limit``; one root or an error."""
+    found = tank_roots(kin, cond, i, limit, site_limit, cfg)
     if len(found["roots"]) != 1 or found["failed"]:
         raise RuntimeError(f"tank {cond['id'][i]}: {found}")
     return found["roots"][0]
@@ -418,6 +426,23 @@ def match_fig5b(printed, cfg, calc, window=7e-4):
     return np.log(p[b, 0] / calc[a])
 
 
+def pairing_min(printed, cfg, calc, window=7e-4):
+    """Smallest ratio drawn/calculated over every pairing of the 24 markers with the 24 conditions that the window allows.
+
+    For each allowed pair the pair is forced and the rest must still pair up completely.
+    """
+    p, ex = fig5b(printed, "second"), converted(printed["cond"], cfg)
+    near = np.abs(p[:, 1][None] - ex[:, None]) < window
+    ratio = p[:, 0][None] / calc[:, None]
+    best = np.inf
+    for i, j in zip(*np.nonzero(near)):
+        rest = np.delete(np.delete(near, i, axis=0), j, axis=1)
+        a, b = linear_sum_assignment(np.where(rest, 0.0, 1.0))
+        if rest[a, b].all():
+            best = min(best, ratio[i, j])
+    return float(best)
+
+
 def axis_gap(printed, cfg):
     """Largest distance between the 24 converted CO rates and the experimental axis of Fig. 5b."""
     y, e = fig5b(printed, "second")[:, 1], converted(printed["cond"], cfg)
@@ -442,7 +467,12 @@ def study_share(printed, cfg):
     corners = [corner_chain(printed, cfg, k) for k in (-1, 1)]
     i478 = c["id"].index("478_253")
     rich = c["h"] < 2
+    rows = [c["id"].index(FIG6[k]) for k in FIG6]
+    a6, a6low = ch.alpha[rows, 2:15], low.alpha[rows, 2:15]      # C3 to C15 at the three conditions of Fig. 6
     return {"share": s, "share_low": sl, "chain": ch,
+            "share_fig6_min": s[rows].min(), "share_fig6_max": s[rows].max(),
+            "alpha_fig6_min": a6.min(), "alpha_fig6_max": a6.max(),
+            "alpha_fig6_low_min": a6low.min(), "alpha_fig6_low_max": a6low.max(),
             "share_min": s.min(), "share_max": s.max(),
             "share_corner_min": min(k.share_above(lim).min() for k in corners),
             "share_corner_max": max(k.share_above(lim).max() for k in corners),
@@ -500,9 +530,13 @@ def study_absolute(printed, cfg):
         tag = "all" if site == ALL else "15"
         out |= {f"full_min_{tag}": a["full"].min(), f"full_max_{tag}": a["full"].max(),
                 f"short_min_{tag}": a["short"].min(), f"short_max_{tag}": a["short"].max(),
-                f"full14_min_{tag}": a["full"][group].min()}
+                f"full14_min_{tag}": a["full"][group].min(), f"full14_max_{tag}": a["full"][group].max(),
+                f"dry_full_min_{tag}": out["readings"][site, "dry"]["full"].min(),
+                f"dry_full_max_{tag}": out["readings"][site, "dry"]["full"].max()}
     out["inside_short_max"] = max(v["inside_short"] for v in out["readings"].values())
     out["full14_min"] = min(out["full14_min_all"], out["full14_min_15"])
+    rest = 1 - out["readings"][15, "wet"]["short"]      # converted CO not in the sum to C15, site limit 15
+    out["lump_min"], out["lump_max"] = rest.min(), rest.max()
     return out
 
 
@@ -563,7 +597,15 @@ def study_figures(printed, cfg):
     k = list(out["cases"].values())
     dev = np.mean([v["dev_drawn"] for v in k])
     fig_dev = np.mean([np.abs(1 - _rates_of(kin, c, v["row"], cfg.fig_site).product[0] / v["measured"]).mean() for v in k])
+    X = np.array([c["X"][v["row"]] for v in k])
+    ms = np.array([v["measured_share"] for v in k])
+    share = kin.chain(c["T"], c["pco"], c["ph2"]).share_above(cfg.sum_limit)[[v["row"] for v in k]]
+    ceiling, ceiling_c = 1 - ms, 1 - ms / (1 + cfg.closure / X)     # all the rest above C15; converted CO low by closure x fed CO
+    hot = np.array([name != "478K" for name in out["cases"]])
     return out | {
+        "ceiling": ceiling, "ceiling_closure": ceiling_c, "model_share_fig6": share,
+        "ceiling_min": ceiling.min(), "ceiling_max": ceiling.max(),
+        "ceiling_excess_min": (share - ceiling)[hot].min(), "ceiling_excess_closure_min": (share - ceiling_c)[hot].min(),
         "fig5b_ratio_min": min(v["ratio"][rd].min() for v in k for rd in ("first", "second")),
         "measured_share_min": min(v["measured_share"] for v in k), "measured_share_max": max(v["measured_share"] for v in k),
         "tail_data_min": min(v["tail_share"] for v in k), "tail_data_max": max(v["tail_share"] for v in k),
@@ -604,13 +646,15 @@ def study_site_limit(printed, cfg, limits=(*range(3, NMAX + 1), ALL)):
 
 def study_fig5b(printed, cfg):
     """Fig. 5b against both sums of Table S4 for the four readings (site limit, water)."""
-    out = {"fig5b": {}}
+    out = {"fig5b": {}, "fig5b_any": {}}
     for site in (ALL, 15):
         for water in (1.0, 0.0):
             r = at_conditions(printed, cfg, site, water=water)
+            out["fig5b_any"][site, water] = pairing_min(printed, cfg, r.co(cfg.sum_limit))
             out["fig5b"][site, water] = (np.exp(match_fig5b(printed, cfg, r.co(cfg.sum_limit))),
                                          np.exp(match_fig5b(printed, cfg, r.co(ALL))))
     out["fig5b_short_min"] = min(v[0].min() for v in out["fig5b"].values())
+    out["fig5b_any_min"] = min(out["fig5b_any"].values())
     for sp in ("CO", "H2"):
         p = fig5b(printed, "second", sp)
         out[f"fig5b_inside_{sp}"], out[f"fig5b_margin_{sp}"] = inside_lines(p[:, 0], p[:, 1], cfg.line)
@@ -637,6 +681,67 @@ def study_law(printed, cfg):
     groups |= {f"H2/CO {h}": without(c["h"] == h) for h in (1.4, 2.1)}
     return {"law_coef": coef, "law_ratio": ratio, "law_groups": groups, "law_min": ratio.min(), "law_max": ratio.max(),
             "law_group_min": min(v.min() for v in groups.values()), "law_group_max": max(v.max() for v in groups.values())}
+
+
+def tank_unsolved(printed, cfg, site=15, water=0.0):
+    """Stirred tank with the full sum, no water: conditions without a root, and short over full elsewhere.
+
+    One entry per factor on k1 (printed, lowered); ``none`` counts the conditions where the balance has no root
+    (the sum uses up a reactant), ``ratio`` is the conversion with the short sum over that with the full sum
+    where both exist.
+    """
+    c, cw = printed["cond"], replace(cfg, water=water)
+    out = {}
+    for fac in (cfg.k1_factor, cfg.k1_factor * cfg.k1_low):
+        kin, none, ratio = kinetics(printed, cfg, fac), [], []
+        for i in range(len(c["T"])):
+            roots = tank_roots(kin, c, i, ALL, site, cw)["roots"]
+            if len(roots) == 0:
+                none.append(c["id"][i])
+            else:
+                ratio.append(tank_conversion(kin, c, i, cfg.sum_limit, site, cw) / tank_conversion(kin, c, i, ALL, site, cw))
+        out[fac] = dict(none=none, ratio=np.array(ratio))
+    return out
+
+
+# Constants of the lumped rate -R(H2+CO) = a P_H2 P_CO / (1 + b P_CO)^2 of page C2.7 (Yates and Satterfield 1991,
+# another cobalt catalyst): a in mmol/(min g MPa^2), b in 1/MPa, at 220 and 240 C; ln a and ln b linear in 1/T.
+YS = dict(T1=493.15, T2=513.15, a1=53.11, a2=75.76, b1=22.26, b2=11.61)
+
+
+def study_substitute(printed, cfg):
+    """Two stand-ins for a measured CO consumption, against the converted CO at the 24 conditions.
+
+    The constants of C2.7 as published, and the form of that rate refitted to the Todic conditions with feed ratio 1.4
+    left out and used there. ``ys_spread`` is the spread of the predicted ratio among fits from different starts
+    that end within 1e-6 of the best sum of squares.
+    """
+    c = printed["cond"]
+    e = converted(c, cfg)
+    x = 1 / YS["T1"] - 1 / c["T"]
+    d = 1 / YS["T1"] - 1 / YS["T2"]
+    a, b = (YS[k + "1"] * np.exp(np.log(YS[k + "2"] / YS[k + "1"]) / d * x) for k in ("a", "b"))
+    co = a * c["pco"] * c["ph2"] / (1 + b * c["pco"]) ** 2 * 60 / 1000 / (1 + cfg.usage)     # mol CO/(g h)
+    r27 = co / e
+    t493 = c["T"] == 493.0
+    u, lny = 1e3 * (1 / 493.0 - 1 / c["T"]), np.log(e)
+
+    def form(p, m):
+        s = p[0] + p[1] * u[m] + np.log(c["pco"][m] * c["ph2"][m])
+        return s - 2 * np.log1p(np.exp(p[2] + p[3] * u[m]) * c["pco"][m]) if cfg.ys_inhibition else s
+
+    rich = c["h"] < 2
+    fits = []
+    for s0 in itertools.product((-3.0, 0.0, 3.0), (0.0, 10.0, 20.0), (-1.0, 1.0, 2.5), (-5.0, 0.0, 5.0)):
+        f = least_squares(lambda p: np.r_[form(p, ~rich) - lny[~rich], 1e-3 * p[3]], s0, max_nfev=400)
+        fits.append((f.cost, np.exp(form(f.x, rich) - lny[rich])))
+    best = min(f[0] for f in fits)
+    near = np.array([q for cost, q in fits if cost < best + 1e-6])
+    ratio = near[np.argmin([cost for cost, q in fits if cost < best + 1e-6])]
+    return {"c27_ratio": r27, "c27_min": r27.min(), "c27_max": r27.max(),
+            "c27_493_min": r27[t493].min(), "c27_493_max": r27[t493].max(),
+            "ys_ratio": ratio, "ys_min": ratio.min(), "ys_max": ratio.max(), "ys_starts": len(near), "ys_total": len(fits),
+            "ys_spread": max(np.ptp(near.min(axis=1)), np.ptp(near.max(axis=1)))}
 
 
 REFIT = ("k1", "k5", "k5M", "k6", "k6E", "dE")
@@ -680,7 +785,7 @@ def study_refit(printed, cfg):
 
 STUDIES = {"share": study_share, "routes": study_routes, "absolute": study_absolute, "tank": study_tank,
            "figures": study_figures, "site": study_site_limit, "fig5b": study_fig5b, "refit": study_refit,
-           "law": study_law}
+           "law": study_law, "substitute": study_substitute}
 
 
 def run(printed, cfg, names=tuple(STUDIES)):
