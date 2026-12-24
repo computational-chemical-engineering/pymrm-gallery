@@ -1,0 +1,32 @@
+dataset_id: check-values
+title: "Independent check values for the page's functions (end capacities, levels, course of AMV, flip of the condition, remixing, gassing)"
+status: complete
+source:
+  authors:
+  - Tang, A.
+  - Bao, J.
+  - Skyllas-Kazacos, M.
+  year: 2011
+  title: Dynamic modelling of the effects of ion diffusion and side reactions on the capacity loss for vanadium redox flow battery
+  container: Journal of Power Sources 196, 10737-10747
+  doi: 10.1016/j.jpowsour.2011.09.003
+  access: >
+    The equations are those of the paper (Eqs. 10 and 12, p. 10740; efficiency factor, p. 10743). The closed forms are the page's
+    own. The values are computed by other programs, not read from the paper.
+  licence: "computed values (no text, figure or page image reproduced)"
+acquisition:
+  method: computed by a second route, not by the page
+  resolution: "12 significant digits, the last 11 rows 2 to 4; each row's rtol is the agreement the page must reach"
+  operator: "Claude Opus 5.6 (assisted). First 140 rows: the plan agent's script j321_check_values.py (numpy and scipy: matrix exponential and brentq; no pymrm, no page code). Last 11 rows, from CMV_last_cycle_at_95pct on: the plan checker's scripts run2.py and quick.py and the coordinator's mk_check.py (own codes: Taylor series; matrix exponential with bisection)."
+  date: 2026-12-24
+  estimated_error: "none beyond floating point for the first 140 rows; the rtol of the march rows (5e-5) covers the page's 8 steps per half cycle"
+conditions: >
+  Table 1, 180 A, 30 dm2, 1 L, 2 ohm cm2, 298.15 K, 1.4 V, 1.7/1.1 V, start 0.01/1.99/1.99/0.01 mol/L, with the
+  variations in the row names. *_last_cycle_at_ is the last cycle whose kept fraction is at or above the limit;
+  counterexample_x10 has k2 to k5 = 3.5, 10, 1, 12e-7 dm/s, fullswing 1.7/1.1 V, narrow 1.54/1.26 V; CMV_start_1.8_2.2
+  has 1.8 mol/L vanadium in the negative and 2.2 in the positive tank.
+notes: "151 rows, unchanged. Rows named closed, halfcharge, tau, relax, law and time_to_zero repeat formulas of the page and guard the transcription only."
+columns:
+  - {name: name, unit: "-", description: "quantity; units as in the row name"}
+  - {name: value, unit: "-", description: "value computed by the second route"}
+  - {name: rtol, unit: "-", description: "relative tolerance the page must meet"}
