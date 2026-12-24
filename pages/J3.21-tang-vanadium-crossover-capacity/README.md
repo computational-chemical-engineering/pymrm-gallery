@@ -10,21 +10,19 @@ Tang, Bao and Skyllas-Kazacos (2011) put measured diffusion coefficients of the 
 
 ## Finding
 
-A vanadium flow battery loses capacity when vanadium ions leak through its membrane (crossover) and pile up in one of the two tanks.
-**In the leak model of Tang, Bao and Skyllas-Kazacos (2011), run from equal tanks at 60 mA/cm² and `1.7/1.1 V` but past its `200` cycles, the membrane that leaks least, Selemion AMV, fades slowest at first and ends worst: its capacity runs down towards zero, while the two leakier membranes settle, near 85 <!-- claim: level_CMV --> % of the first cycle for Selemion CMV and near 89 <!-- claim: level_N115 --> % for Nafion 115.**
-The paper already shows the slow start of AMV, its lowest capacity at cycle `200` and the role of the relative leak coefficients (pp. 10741, 10742); where each cell ends is worked out here.
-With the coefficient ratios of AMV the negative tank loses vanadium at every state of charge, at any current and voltage limits, so the loss goes on until capacity is zero.
-The model has diffusion only and one set of measured coefficients; in a real cell the current and the water also carry vanadium and can turn the direction of the loss, so this is no advice on choosing a membrane.
+A vanadium flow battery loses capacity when vanadium ions leak through its membrane (crossover) and pile up in one tank.
+**In the leak model of Tang, Bao and Skyllas-Kazacos (2011), run from equal tanks at 60 mA/cm² between `1.7 V` (charged) and `1.1 V` (discharged) but past its `200` cycles, the membrane that leaks least, Selemion AMV, fades slowest at first and ends worst: its capacity runs down towards zero, while the two leakier membranes settle, near 85 <!-- claim: level_CMV --> % of the first cycle for Selemion CMV and near 89 <!-- claim: level_N115 --> % for Nafion 115.**
+The paper shows the slow start of AMV, its lowest capacity at cycle `200` and the role of the relative leak coefficients, says the other two reach or approach a steady state (pp. 10741 to 10743) and expects one for AMV later (p. 10742); the levels, and that AMV has none above zero, are worked out here.
+From equal tanks, the coefficient ratios of AMV make the negative tank lose vanadium at every state of charge, current and voltage limit, so the loss goes on until the capacity is zero.
+The model has diffusion only and one set of measured coefficients; in a real cell the current and the water also carry vanadium and can reverse its direction, so this is no advice on choosing membranes.
 
-**Course of AMV.** It keeps 37 <!-- claim: amv_kept_1000 --> % after `1000` cycles. A balance puts the end at about 664 <!-- claim: amv_zero_h --> h of cycling.
+**Course of AMV.** Its fraction of cycle 1 is highest until about cycle 104 <!-- claim: cross_N115 --> and lowest from about 150 <!-- claim: cross_CMV -->. It keeps 37 <!-- claim: amv_kept_1000 --> % after `1000` cycles and, by a balance, nothing after about 664 <!-- claim: amv_zero_h --> h.
 
-**When a loss stops.** For equal tanks and a current that can complete the charge, a loss from the negative tank stops above zero if `k2 < 3 k4`, and one from the positive tank if `k5 < 3 k3` (`k2` to `k5` belong to V²⁺ to V⁵⁺). The reverse is certain only for nearly full charge and discharge. Unequal volumes are not covered.
+**When a loss stops.** For equal tanks and a current that can complete the charge, a loss from the negative tank stops above zero if `k2 < 3 k4`, and one from the positive tank if `k5 < 3 k3` (`k2` to `k5` belong to V²⁺ to V⁵⁺). Otherwise zero is certain only for nearly full charge and discharge, but for AMV at any limits.
 
-**How firm.** With random errors of `10 %` in each coefficient AMV has no level in 97 <!-- claim: err10_no_level --> % of the draws, but CMV then keeps between 64 <!-- claim: err10_p5_CMV --> and 99 <!-- claim: err10_p95_CMV --> % at cycle `200` (5th to 95th percentile). No measurement supports the levels.
+**How firm.** With `10 %` random errors in each coefficient AMV has no level in 97 <!-- claim: err10_no_level --> % of draws, but CMV keeps 64 <!-- claim: err10_p5_CMV --> to 99 <!-- claim: err10_p95_CMV --> % at cycle `200` (5th to 95th percentile). No measurement supports the levels.
 
-**Remixing** means a return to the start state, its cost not counted. The capacity stays at or above `95 %` up to cycle 66 <!-- claim: last_95_AMV --> for AMV, 42 <!-- claim: last_95_N115 --> for Nafion 115 and 29 <!-- claim: last_95_CMV --> for CMV. Do not choose a membrane by this order: it changes with the limit and with errors in the coefficients.
-
-**Check.** With the misprints of Eqs. 10 to 12 and of the units repaired, the model meets all 7 <!-- claim: c1_hits --> printed end capacities.
+**Remixing** (a return to the start state, cost ignored): under the conditions above capacity stays at or above `95 %` up to cycle 66 <!-- claim: last_95_AMV --> for AMV, 42 <!-- claim: last_95_N115 --> for Nafion 115 and 29 <!-- claim: last_95_CMV --> for CMV. No ranking: at `90 %` Nafion 115 comes first, at 20 mA/cm² AMV reaches cycle 15 <!-- claim: last_low_95_AMV -->, and coefficient errors change the order.
 
 ## Files
 

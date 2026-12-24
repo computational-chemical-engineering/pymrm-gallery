@@ -26,14 +26,15 @@
 #
 # **Catalog ID:** `J3.21` · **Structures:** `S1` · **Tier:** T1
 #
-# A vanadium flow battery loses capacity when vanadium ions leak through its membrane (crossover) and pile up in one of the two tanks.
-# **In the leak model of Tang, Bao and Skyllas-Kazacos (2011), run from equal tanks at 60 mA/cm² and 1.7/1.1 V but past its 200 cycles, the membrane that leaks
-# least, Selemion AMV, fades slowest at first and ends worst: its capacity runs down towards zero, while the two leakier membranes settle, near 85 % of the first
-# cycle for Selemion CMV and near 89 % for Nafion 115.**
-# The paper already shows the slow start of AMV, its lowest capacity at cycle 200 and the role of the relative leak coefficients (pp. 10741, 10742); where each cell ends is worked out here.
-# With the coefficient ratios of AMV the negative tank loses vanadium at every state of charge, at any current and voltage limits, so the loss goes on until the capacity is zero.
-# The model has diffusion only and one set of measured coefficients; in a real cell the current and the water also carry vanadium and can turn the direction of the loss, so this
-# is no advice on choosing a membrane.
+# A vanadium flow battery loses capacity when vanadium ions leak through its membrane (crossover) and pile up in one tank.
+# **In the leak model of Tang, Bao and Skyllas-Kazacos (2011), run from equal tanks at 60 mA/cm² between 1.7 V (charged) and 1.1 V (discharged) but past its 200
+# cycles, the membrane that leaks least, Selemion AMV, fades slowest at first and ends worst: its capacity runs down towards zero, while the two leakier membranes
+# settle, near 85 % of the first cycle for Selemion CMV and near 89 % for Nafion 115.**
+# The paper shows the slow start of AMV, its lowest capacity at cycle 200 and the role of the relative leak coefficients, says the other two reach or approach a steady state
+# (pp. 10741 to 10743) and expects one for AMV later (p. 10742); the levels, and that AMV has none above zero, are worked out here.
+# From equal tanks, the coefficient ratios of AMV make the negative tank lose vanadium at every state of charge, current and voltage limit, so the loss goes on until the capacity is zero.
+# The model has diffusion only and one set of measured coefficients; in a real cell the current and the water also carry vanadium and can reverse its direction, so this is no
+# advice on choosing membranes.
 #
 # **Remixing** is here a return to the start state; the charge that separates the electrolyte again is not counted. At 60 mA/cm² and 1.7/1.1 V the model stays at
 # or above 95 % up to cycle 66 for AMV, 42 for Nafion 115 and 29 for CMV. Do not choose a membrane by this order: at 90 % Nafion 115 comes first (143, against 113 for AMV
@@ -274,9 +275,9 @@ plt.show()
 # Nearly full charge and discharge has $\theta = 1/2$. Then $N$ relaxes to $N^*$ with the time constant $V/[S(k_3+2k_4-k_5)]$. If the positive tank is the one that loses, exchange $k_2$ with $k_5$ and $k_3$ with $k_4$.
 #
 # **The condition.** As $Q \to 0$ the cell holds only V²⁺ at $c_0/2$ and V⁴⁺ at $3c_0/2$, and the gain is $(3k_4-k_2)c_0/2$ for every $\theta$. So
-# **if $k_2 < 3k_4$ and $k_5 < 3k_3$, the loss stops above zero whichever tank loses, under any voltage limits.** The first is enough when the negative tank loses, the second
+# **if $k_2 < 3k_4$ and $k_5 < 3k_3$, the loss stops above zero whichever tank loses, under any voltage limits that the cell can reach at its current.** The first is enough when the negative tank loses, the second
 # when the positive one does. The reverse, no level when $k_2 > 3k_4$ with the negative tank losing, needs nearly full charge and discharge. The 3 belongs to equal tanks: with $a$ mol/L in
-# the negative and $b$ in the positive tank at the start it is $(a+2b)/a$. Unequal volumes are not covered.
+# the negative and $b$ in the positive tank at the start, the conditions are $k_2 < k_4(a+2b)/a$ and $k_5 < k_3(b+2a)/b$. Unequal volumes are not covered.
 
 # %%
 rows = []
@@ -602,8 +603,9 @@ print(f"run time (here {time.time() - T_START:.0f} s; " + ", ".join(f"{k} {v:.1f
 # Little, and no spatial operator: four concentrations in time are an ordinary initial value problem, and SciPy solves it as well. pymrm supplies
 # `newton` with bounds and an exact Jacobian, `BlockLayout` for concentrations and unknown times in one vector, and the checks `check_jacobian`, `observed_orders` and
 # `find_roots`. The one practical gain is the level from a single Newton solve of a closed cycle in place of a march of hundreds of cycles. The page adds to the paper the
-# level, the condition for it, the course of AMV after cycle 200, the effect of errors in the coefficients and the remixing intervals. The paper already says that AMV declines more slowly than CMV at first and ends lower at cycle 200, that the model can tell when to remix,
-# and that relative values of the coefficients matter (pp. 10741, 10742, 10745).
+# level, the condition for it, the course of AMV after cycle 200, the effect of errors in the coefficients and the remixing intervals. The paper already says that CMV and Nafion 115 reach or
+# approach a steady state within 200 cycles, that AMV declines more slowly than CMV at first and ends lower at cycle 200, that the model can tell when to remix,
+# and that relative values of the coefficients matter (pp. 10741 to 10743, 10745).
 
 # %% [markdown]
 # ## Reuse
