@@ -15,7 +15,7 @@ from itertools import product
 import numpy as np
 from pymrm import NumJac, newton
 from pymrm.checks import find_roots
-from scipy.interpolate import CubicHermiteSpline
+from scipy.interpolate import CubicHermiteSpline, PchipInterpolator
 from scipy.sparse import eye_array
 from scipy.stats import linregress
 
@@ -68,13 +68,12 @@ class Config:
     swap_first: bool = False        # the two columns of k1 at 6200 exchanged
     swap_last_step: bool = False    # the two columns of the last step exchanged
     k1_n1: float = 0.0              # another second-column entry for k1 at 6200
-    fold_T_high: float = 70.0
     log_base: float = 10.0
     reverse_T: bool = False
     # other studies
     half_unit: float = 0.0005
     fig5_from_oil: bool = False     # Fig. 5 started from pure oil at the first sample
-    fig5_set_k4: float = 1.0
+    read_shift: float = 0.0         # points of conversion added to the readings of Figs. 2, 4 and 5
     use_lag: bool = True
     k7_scale: float = 1.0
 
@@ -281,7 +280,7 @@ def table1(cfg, data):
     L = np.log(10.0)
     f = data["folds"]
     ln_f = np.log(f.factor.to_numpy(float)) * np.where(f.direction == "increase", 1.0, -1.0)
-    fold_E = cfg.R * ln_f / (1 / (30 + K0) - 1 / (cfg.fold_T_high + K0))
+    fold_E = cfg.R * ln_f / (1 / (30 + K0) - 1 / (70 + K0))
     slope, se = np.empty((2, 6)), np.empty((2, 6))
     m = data["fig67"]
     for a, n in enumerate((6200, 12400)):
@@ -326,8 +325,21 @@ def sign_study(cfg, data):
     t = dict(zip(cases, times(sols, cfg.target, cfg.c0)))
     y = {c: equilibrium(k[c], cfg.methanol)[0] for c in cases}
     # a second target at 30 C, close to the equilibrium yield, needs a longer batch than 90 min
-    late = times(ladder(cfg, [k[30, "p"], k[30, "m"]], end=200.0 * cfg.c0), 0.74, cfg.c0)
-    return dict(cases=cases, at=at, k=k, sols=sols, t=t, y=y, late=late, ratio={T: t[T, "m"] / t[T, "p"] for T in (30, 40, 60, 70)})
+    slow = ladder(cfg, [k[30, "p"], k[30, "m"]], end=200.0 * cfg.c0)
+    late = times(slow, 0.74, cfg.c0)
+    # the target at which the two times to it at 30 C are equal
+    top = min(0.745, min(y[30, "p"], y[30, "m"]) - 0.005)
+    out = []
+    for z in slow:
+        a, b, end = z.ester(0), z.ester(1), z.theta[-1]
+        r = find_roots(lambda Y: crossing(b, end, Y) - crossing(a, end, Y), 0.3, top, n_scan=30, xtol=1e-10)["roots"]
+        out.append(r[0] if len(r) == 1 else np.nan)
+    # Table 1, second column: k = A T exp(-E/RT) through the same constants at the anchor
+    F62 = data["table1"][data["table1"].N_Re == 6200].E_n1_cal_mol.to_numpy(float)
+    kn = [constants(70, q["k50"], F62, s, cfg) * (70 + K0) / (cfg.anchor + K0) for s in (PRINTED, np.array(cfg.minus))]
+    t_n1 = times(ladder(cfg, kn), cfg.target, cfg.c0)
+    return dict(cases=cases, at=at, k=k, sols=sols, t=t, y=y, late=late, order_change=float(extrapolate(out)), t_n1=t_n1,
+                ratio={T: t[T, "m"] / t[T, "p"] for T in (30, 40, 60, 70)})
 
 
 def target_scan(cfg, study, targets):
@@ -422,7 +434,8 @@ def conversions(cfg, data):
     """RMS (points) of the model on Figs. 3 and 4 for both readings, each run shifted by one lag.
 
     The lag runs from 0 to the time of the first sample (0.01 min steps, 0.02 for Fig. 3); the smallest
-    RMS counts. The constants are Table 2 with the energies for N_Re = 6200.
+    RMS counts. The constants are Table 2 with the energies for N_Re = 6200. Also the times to the
+    target yield: of the markers of Figs. 4 and 2 (linear between markers) and of the model with the lag.
     """
     q = inputs(cfg, data)
     out = {}
@@ -432,7 +445,7 @@ def conversions(cfg, data):
     for i, (fig, T) in enumerate(runs):
         d = data[f"fig{fig}"]
         d = d[d.T_C == T]
-        t, y = d.t_min.to_numpy(float), d.conversion_percent.to_numpy(float)
+        t, y = d.t_min.to_numpy(float), d.conversion_percent.to_numpy(float) + (cfg.read_shift if fig == 4 else 0.0)
         dl = 0.01 if fig == 4 else 0.02
         lags = np.arange(0.0, t[0] + dl / 2, dl) if cfg.use_lag else np.zeros(1)
         for j, tag in enumerate("pm"):
@@ -441,6 +454,16 @@ def conversions(cfg, data):
             e = np.sqrt(((v - y) ** 2).mean(axis=1))
             b = int(np.argmin(e))
             out[fig, T, tag] = dict(rms=float(e[b]), lag=float(lags[b]), last=float(v[b, -1] - y[-1]))
+        if fig == 4:
+            out["fig4", T] = float(np.interp(100 * cfg.target, y, t)) if y[-1] >= 100 * cfg.target else np.nan
+            out["end4", T] = (float(t[-1]), float(y[-1]))
+    model_t = times(sols, cfg.target, cfg.c0)
+    for i, (fig, T) in enumerate(runs):
+        if fig == 4:
+            for j, tag in enumerate("pm"):
+                out["lagged", T, tag] = float(model_t[2 * i + j]) + out[fig, T, tag]["lag"]
+    d = data["fig2"]
+    out["fig2"] = float(np.interp(100 * cfg.target, d.conversion_percent.to_numpy(float) + cfg.read_shift, d.t_min.to_numpy(float)))
     return out
 
 
@@ -453,7 +476,6 @@ def fig5(cfg, data):
     G = float(s[["TG", "DG", "MG", "GL"]].sum())
     k, k3, kf = q["k50"], q["k50"].copy(), FIG5_SET.copy()
     k3[2] = 0.136
-    kf[3] *= cfg.fig5_set_k4
     sets = [("Table 2, per minute", k, 1.0), ("Table 2, per second", 60 * k, 1.0), ("Table 2, per hour", k / 60, 1.0),
             ("Fig. 6 at 50 C", q["own"][6, 50], 1.0), ("Fig. 7 at 50 C", q["own"][7, 50], 1.0),
             ("Table 2, methanol 5.4", k, 0.9), ("Table 2, k3 = 0.136", k3, 1.0), ("Fig. 5 set", kf, 1.0)]
@@ -468,7 +490,15 @@ def fig5(cfg, data):
         M = extrapolate([z.state(j)(t)[:, [4, 3, 0, 1, 2]] for z in sols])
         rms[name] = float(np.sqrt(((M - C) ** 2).mean()))
         ester[name] = float(M[-1, 0])
-    return dict(rms=rms, ester=ester, drawn=float(C[-1, 0]), drawn_yield=float(C[-1, 0] / 3 / C[-1, 1:].sum()), sols=sols, names=[a[0] for a in sets])
+    # time to the target yield on the clock of Fig. 5: Table 2 from the first sample, and the drawn curves
+    j = 0
+    t_model = 2.0 + float(extrapolate([crossing(z.ester(j), 88.0, cfg.target * G) for z in sols]))
+    y_drawn = C[:, 0] / 3 / C[:, 1:].sum(1) + cfg.read_shift / 100
+    td = d.t_min.to_numpy(float)
+    drawn_curve = PchipInterpolator(td, y_drawn)          # the digitised points are sparse here
+    roots = find_roots(lambda x: float(drawn_curve(x)) - cfg.target, td[0], td[-1], n_scan=60)["roots"]
+    t_drawn = float(roots[0]) if len(roots) == 1 else np.nan
+    return dict(t70_model=t_model, t70_drawn=t_drawn, rms=rms, ester=ester, drawn=float(C[-1, 0]), drawn_yield=float(C[-1, 0] / 3 / C[-1, 1:].sum()), sols=sols, names=[a[0] for a in sets])
 
 
 def shunt(cfg, data):

@@ -22,16 +22,17 @@ reference:
   doi: "10.1007/s11746-997-0254-2"
   note: >
     Read from the page images (journal page = PDF page + 1456): Eqs. 2 to 4 and Table 1 (p. 1459), the
-    discussion of the energies (pp. 1460 and 1461), Figs. 3 to 5 (p. 1461), Table 2, the factors between
+    discussion of the energies (pp. 1460 and 1461), Fig. 2 (p. 1460), Figs. 3 to 5 (p. 1461), Table 2, the factors between
     30 and 70 C and Figs. 6 and 7 (p. 1462). Table 2 prints no unit; L/(mol min) follows from Fig. 5.
     No PDF and no page image is stored in the repository.
 
 pymrm_min_version: "3.4.1"
-runtime_seconds: 80
+runtime_seconds: 90
 datasets:
   - noureddini-zhu-1997-table1.csv
   - noureddini-zhu-1997-table2.csv
   - noureddini-zhu-1997-folds.csv
+  - noureddini-zhu-1997-fig2.csv
   - noureddini-zhu-1997-fig3.csv
   - noureddini-zhu-1997-fig4.csv
   - noureddini-zhu-1997-fig5-drawn-curves.csv

@@ -1,0 +1,39 @@
+dataset_id: noureddini-zhu-1997-fig2
+title: Fig. 2 of Noureddini and Zhu (1997) - conversion to methyl esters at 50 degC, three markers at N_Re = 12,400
+status: complete
+source:
+  authors:
+  - Noureddini, H.
+  - Zhu, D.
+  year: 1997
+  title: Kinetics of transesterification of soybean oil
+  container: Journal of the American Oil Chemists' Society 74(11), 1457-1463
+  doi: 10.1007/s11746-997-0254-2
+  access: Publisher PDF held outside the repository (Zotero library), lawful access. No PDF and no page image is stored
+    in this repository.
+  licence: all rights reserved (facts extracted; no figure or page image is reproduced)
+acquisition:
+  method: digitised
+  figure: Fig. 2, journal page 1460
+  tool: poppler pdfimages; marker centres from the outlines of the squares (numpy)
+  procedure: Native 1200 ppi 1-bit bitmap. Axes from the tick marks; each marker centre is the middle of the two pairs
+    of edges of its square.
+  operator: Claude Sonnet 5.6 (assisted)
+  date: '2026-12-24'
+  estimated_error: +-0.5 points of conversion
+  completeness: only the three markers around 70 % of the run at N_Re = 12,400
+  resolution: marker centres read to 0.1 points (native bitmap 1200 ppi)
+conditions: Measured. 50 degC, N_Re = 12,400 (600 rpm), methanol to oil 6 to 1, as in the caption and text. Time as plotted.
+columns:
+- name: N_Re
+  unit: '-'
+  description: impeller Reynolds number
+- name: T_C
+  unit: degC
+  description: temperature
+- name: t_min
+  unit: min
+  description: time
+- name: conversion_percent
+  unit: '%'
+  description: methyl esters in conversion, as plotted

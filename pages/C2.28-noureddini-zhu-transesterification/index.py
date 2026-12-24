@@ -27,18 +27,20 @@
 # **Catalog ID:** `C2.28` · **Structures:** `S1` · **Tier:** T1
 #
 # Biodiesel is made from vegetable oil and methanol in three reversible steps; Noureddini and Zhu (1997) give rate
-# constants at 50 °C and activation energies for all six reactions. Table 1 of the paper prints the two energies of the
-# last step, monoglyceride to glycerol and back, without a minus sign, but p. 1462 and Figs. 6 and 7 show both constants
-# falling as the temperature rises, which in $k = A\,e^{-E/RT}$ needs one. **With the 50 °C constants of Table 2 and
-# 6 mol methanol per mol oil, the calculated time to 70 % ester yield at 70 °C is 3.8 min with the energies as printed
-# and 7.8 min with a minus sign on those two.** The factor between the two times depends on the target (1.5 at 50 %
-# yield, 2.2 at 80 %), and at 30 °C the times to 70 % are close and in the reverse order (65 against 58 min). Whoever takes the constants from
-# Table 1 should check the sign against p. 1462 and use them near 50 °C, the temperature of Table 2.
+# constants at 50 °C (Table 2) and activation energies to carry them to other temperatures (Table 1). Table 1 prints the
+# two energies of the last step, monoglyceride to glycerol and back, without a minus sign, so both constants would rise with
+# temperature, while the text on p. 1462 and Figs. 6 and 7 report that they fall. **At 70 °C the time to 70 % ester yield
+# calculated from the two tables is 3.8 min with the energies as printed and 7.8 min with a minus sign on those two.** With
+# the other sets of constants tried, the factor of 2 between the two times becomes 1.5 to 2.2. To follow the paper's text,
+# put the minus sign on both energies. Treat the result as an estimate, also at 50 °C, where the sign plays no part:
+# Table 2 gives about 15 min there, slow start included, and the paper's Fig. 4 shows about 22.
 #
-# Conditions: energies for an impeller Reynolds number of 6200, pure oil at the start of the kinetic region (the slow
-# first minutes, when oil and methanol are still two liquids, are left out, as in the paper's own fit), 0.82 mol/L oil. The
-# times are calculated from the printed constants; they are not measured times. At 50 °C the sign changes nothing, by
-# construction. The minus sign is what the paper's text and figures need, not a property of the reaction.
+# Conditions: energies for an impeller Reynolds number of 6200, 6 mol methanol per mol oil, pure oil at the start of the
+# kinetic region (the slow first minutes, when oil and methanol are still two liquids, are left out, as in the paper's own
+# fit), 0.82 mol/L oil. The 22 min is the run at the stirring speed of Table 2; at twice that speed Fig. 2 reaches 70 %
+# after about 15 min. The times are calculated from the printed constants, not measured. At 50 °C the sign changes nothing,
+# by construction. The minus sign is what the paper's text and figures need; it says nothing about the barrier of the
+# elementary step.
 
 # %%
 # Bootstrap: the pymrm this page was checked with, and the gallery files it was
@@ -109,7 +111,8 @@ def say(text, **v):
 # conclude from the lower forward energy of the last step "a more favorable reverse reaction at higher temperatures", an effect that they
 # take to be offset by higher concentrations of MG. Both passages take the numbers as positive. On p. 1462 the text says that Fig. 6 "shows an apparent decrease in the reaction rate constants"
 # of the last step with temperature: the forward constant "is reduced by only a factor of 2", the reverse one "by a
-# factor of 10", which "means a more favorable forward reaction". Figs. 6 and 7 show the same decrease.
+# factor of 10", which "means a more favorable forward reaction". In Figs. 6 and 7 both constants are lower at 70 °C than at
+# 30 °C (R1).
 
 # %% [markdown]
 # ## The published model
@@ -124,9 +127,10 @@ def say(text, **v):
 # $$\frac{d[TG]}{dt} = -r_1,\quad \frac{d[DG]}{dt} = r_1 - r_2,\quad \frac{d[MG]}{dt} = r_2 - r_3,\quad \frac{d[GL]}{dt} = r_3,\quad
 # \frac{d[E]}{dt} = -\frac{d[A]}{dt} = r_1 + r_2 + r_3 .$$
 #
-# Eq. 3 is corrected here in two places. The printed $d[TG]/dt$ has $k_2[DG][A]$ where the equations for DG and E have
-# $k_2[DG][E]$; only the second conserves the glycerides (R2). The printed $d[A]/dt$ has two minus signs, which would
-# make methanol a product.
+# Eq. 3 is corrected here in three places. The printed $d[TG]/dt$ has $k_2[DG][A]$ where the equations for DG and E have
+# $k_2[DG][E]$; only the second conserves the glycerides (R2). The same line has $k_8[A][GL]^3$ where the equations for E and
+# GL have $k_8[GL][E]^3$; the page uses the second in the one result with the overall reaction (R2). The printed $d[A]/dt$
+# has two minus signs, which would make methanol a product.
 #
 # The temperature enters through $k(T) = A\,T^n e^{-E/RT}$ (Eq. 4), with $n = 0$ ("Arrhenius") or $n = 1$ ("Modified Arrhenius") in
 # Table 1. The table gives no prefactors, so the page takes $n = 0$ and fixes each constant at 50 °C with Table 2:
@@ -175,12 +179,12 @@ print(B)
 # ## The data
 #
 # Tables 1 and 2 and the factors in the text of p. 1462 are transcribed from the page images. The figures are digitised:
-# measured conversions (Figs. 3 and 4), the curves the authors drew through Fig. 5 with the composition of its first sample,
-# and the 60 average rate constants of Figs. 6 and 7. Not used: Figs. 1 and 2 (50 °C only, except $c_0$ from Fig. 1), the runs of Fig. 3 at 30 to 50 °C,
-# and the ranges drawn as vertical bars in Figs. 6 and 7.
+# measured conversions (Figs. 3 and 4, and three markers of Fig. 2), the curves the authors drew through Fig. 5 with the
+# composition of its first sample, and the 60 average rate constants of Figs. 6 and 7. Not used: Fig. 1 except $c_0$, the rest
+# of Fig. 2, the runs of Fig. 3 at 30 to 50 °C, and the ranges drawn as vertical bars in Figs. 6 and 7.
 
 # %%
-FILES = dict(table1="table1", table2="table2", folds="folds", fig3="fig3", fig4="fig4", fig5="fig5-drawn-curves",
+FILES = dict(table1="table1", table2="table2", folds="folds", fig2="fig2", fig3="fig3", fig4="fig4", fig5="fig5-drawn-curves",
              fig5_start="fig5-start", fig67="fig6-fig7")
 DATA = {k: load_data(f"noureddini-zhu-1997-{v}.csv", page=PAGE) for k, v in FILES.items()}
 print(cite_data(load_meta("noureddini-zhu-1997-table1.csv", page=PAGE)))
@@ -196,7 +200,7 @@ print(DATA["table1"].to_string(index=False))
 # The state has shape `(n_case, 6)` with the species on the last axis, so `NumJac` couples the six species of one batch and
 # never two batches, and one march runs many sets of constants at once. Each time step is a second-order backward
 # difference (BDF2, first step backward Euler) on a grid that is stretched towards the end of the batch, solved with
-# `newton`. Times come from `find_roots` on the cubic Hermite interpolant of the ester. Every value is the limit of
+# `newton`. Times come from `find_roots` on the cubic Hermite interpolant of the ester. Every time and every yield of the march is the limit of
 # 400 and 800 steps, assuming second order; Validation tests that order with a third level of 1600.
 #
 # The equilibrium yield needs no march. With $\rho = [A]/[E]$ the glycerides stand as $1 : K_1\rho : K_1K_2\rho^2 : K_1K_2K_3\rho^3$,
@@ -280,6 +284,8 @@ plt.show()
 
 # %%
 D_ = abs(A["d"])
+OWN = M.inputs(B, DATA)["own"]
+fall = {f: OWN[f, 30] / OWN[f, 70] for f in (6, 7)}
 n_neg, n_pos = int((A["d"][:, 4:] < 0).sum()), int((A["d"][:, :4] > 0).sum())
 n_out = int(((D_ < A["lo"]) | (D_ > A["hi"])).sum())
 n_in10 = int(((D_ > A["lo10"]) & (D_ < A["hi10"])).sum())
@@ -289,16 +295,23 @@ step (largest of the four <<a:.0f>>, smallest of the eight <<b:.0f>> cal/mol). W
 is positive in every row. The table alone does not require this: if the two columns of the last step were exchanged, plus signs would also give
 positive differences. That reading is excluded by p. 1462 and by Figs. 6 and 7. The slopes of both constants are
 negative in both figures, and in size <<m4>> of the 4 lie within 2 % of the first column (<<m>> of 12 for all constants) and <<w4>> of 4
-within 2 % of the second. The exception is $k_5$ at $N_{Re}$ = 6200: the markers give <<s:.0f>> ± <<e:.0f>> cal/mol, the table 6421.""",
-    p=n_pos, n=n_neg, a=A["d"][:, 4:].max(), b=A["d"][:, :4].min(), m=n_match, m4=int((A["off_n0"][:, 4:] < 0.02).sum()), w4=int((A["off_n1"][:, 4:] < 0.02).sum()), s=A["slope"][0, 4], e=A["se"][0, 4])
-say("""**Do not use the $n = 1$ columns.** The size of the difference misses the band in <<o>> of 12 cells. <<t>> of 12 lie in the band times
-ln 10, as if $\\ln T$ had been subtracted from $\\log_{10} k$ instead of $\\ln k$. That is a hypothesis; the cause is not established.""", o=n_out, t=n_in10)
+within 2 % of the second. The exception is $k_5$ at $N_{Re}$ = 6200: the markers give <<s:.0f>> ± <<e:.0f>> cal/mol, the table 6421.
+The factors in the text and in the figures differ: 2 and 10 on p. 1462, <<a6:.1f>> and <<b6:.1f>> between the markers of Fig. 6, <<a7:.1f>>
+and <<b7:.1f>> in Fig. 7. The fall is not steady: from 60 to 70 °C $k_5$ rises by <<r5:.0%>> in Fig. 7 and $k_6$ by <<r6:.0%>> in Fig. 6.""",
+    p=n_pos, n=n_neg, a=A["d"][:, 4:].max(), b=A["d"][:, :4].min(), m=n_match, m4=int((A["off_n0"][:, 4:] < 0.02).sum()), w4=int((A["off_n1"][:, 4:] < 0.02).sum()), s=A["slope"][0, 4], e=A["se"][0, 4],
+    a6=fall[6][4], b6=fall[6][5], a7=fall[7][4], b7=fall[7][5], r5=OWN[7, 70][4] / OWN[7, 60][4] - 1, r6=OWN[6, 70][5] / OWN[6, 60][5] - 1)
+say("""**Take the $n = 0$ columns.** The size of the difference misses the band in <<o>> of 12 cells. <<t>> of 12 lie in the band times
+ln 10, as if $\\ln T$ had been subtracted from $\\log_{10} k$ instead of $\\ln k$. That is a hypothesis; the cause is not established. For the time
+the choice matters little: with the $n = 1$ energies ($k = AT\\,e^{-E/RT}$, the same constants at 50 °C) the time to 70 % at 70 °C is
+<<a:.2f>> min as printed and <<b:.2f>> min with the minus signs, against <<c:.2f>> and <<d:.2f>> min.""",
+    o=n_out, t=n_in10, a=G["t_n1"][0], b=G["t_n1"][1], c=G["t"][70, "p"], d=G["t"][70, "m"])
 
 # %% [markdown]
 # **What the minus sign means.** A negative energy here is the slope of fitted constants. It does not show that the
 # elementary step has a negative barrier. The paper calls the fall "an apparent decrease", remarks just before
-# that rates "almost always increase with temperature for elementary irreversible reactions" (p. 1462), and for the cause refers
-# back to its discussion of the energies, which is the one on p. 1461 that takes them as positive. It also warns that the solution of a nonlinear fit "may be nonunique", and reports ranges (p. 1459). Why Table 1 has no sign is not
+# that rates "almost always increase with temperature for elementary irreversible reactions" (p. 1462), and says that
+# this "was discussed earlier in terms of the energy of activation"; that discussion, on p. 1461, takes the energies as
+# positive. It also warns that the solution of a nonlinear fit "may be nonunique", and reports ranges (p. 1459). Why Table 1 has no sign is not
 # established either: it may simply list sizes.
 
 # %% [markdown]
@@ -314,8 +327,8 @@ print("RMS on the drawn curves of Fig. 5 (mol/L) for the three time units:",
       ", ".join(f"{u} {F5['rms'][f'Table 2, per {u}']:.3f}" for u in ("minute", "second", "hour")))
 say("""The equilibrium yield is <<y:.1%>> and 70 % is reached after <<t:.1f>> min. With $d[TG]/dt$ as printed in Eq. 3, the glycerides would add up to
 <<l:.2f>> times their initial amount after 90 min; with $k_2[DG][E]$ the sum stays 1 (Validation). Of three time units, the minute redraws Fig. 5 best.
-With the overall reaction and its column of Table 2 the yield changes by at most <<d:.1f>> points in 90 min, in line with the paper's
-conclusion that it is not needed.""", y=G["y"][50, "p"], t=G["t"][50, "p"], l=S["literal"], d=100 * S["shunt"]["dy"])
+With the overall reaction (three esters each, as in Eq. 2; the printed d[E]/dt lacks the factor 3) and its column of Table 2 the
+yield changes by at most <<d:.2f>> points in 90 min, in line with the paper's conclusion that it is not needed.""", y=G["y"][50, "p"], t=G["t"][50, "p"], l=S["literal"], d=100 * S["shunt"]["dy"])
 
 # %% [markdown]
 # ### R3. What the sign does
@@ -374,9 +387,18 @@ say("""At 70 °C the time to 70 % yield is <<a:.2f>> min with the energies as pr
 as long. After 5 min the yield is <<g:.1f>> points lower with the minus signs; the two curves cross at <<x:.0f>> min, and at equilibrium the
 minus signs give more ester (<<ym:.1%>> against <<yp:.1%>>). At 30 °C the order of the times to 70 % is
 reversed: <<c:.1f>> min as printed, <<d:.1f>> min with the minus signs. For 74 % at 30 °C it is not: <<e:.0f>> against <<f:.0f>> min, because the equilibrium yield with the minus
-signs is only <<y:.1%>> there.""",
+signs is only <<y:.1%>> there. The order changes at a target of <<oc:.0%>>.""",
     a=G["t"][70, "p"], b=G["t"][70, "m"], r=G["ratio"][70], g=-100 * S["equal"]["gap5"], x=S["equal"]["cross"], ym=G["y"][70, "m"],
-    yp=G["y"][70, "p"], c=G["t"][30, "p"], d=G["t"][30, "m"], e=G["late"][0], f=G["late"][1], y=G["y"][30, "m"])
+    yp=G["y"][70, "p"], c=G["t"][30, "p"], d=G["t"][30, "m"], e=G["late"][0], f=G["late"][1], y=G["y"][30, "m"], oc=G["order_change"])
+L_ = {(T_, g): C["lagged", T_, g] for T_ in (30, 40, 50, 60, 70) for g in "pm"}
+assert all(L_[T_, g] < C["fig4", T_] for T_ in (40, 50) for g in "pm") and all(L_[30, g] < C["end4", 30][0] for g in "pm") and C["end4", 30][1] < 70
+say("""Fig. 4 ($N_{Re}$ = 6200, time from the start of the stirrer) reaches 70 % after about <<a:.0f>>, <<b:.0f>>, <<c:.1f>> and <<d:.1f>> min at 40,
+50, 60 and 70 °C, and stands at <<e:.0f>> % after <<f:.0f>> min at 30 °C. With the fitted lag (R3, below) the calculation gives <<g:.0f>>, <<h:.0f>>, <<i:.1f>>
+and <<j:.1f>> min as printed and <<k:.0f>>, <<l:.0f>>, <<m:.1f>> and <<n:.1f>> min with the minus signs, and <<o:.0f>> and <<p:.0f>> min at 30 °C. With either
+sign the tables are too fast at 30, 40 and 50 °C.""",
+    a=C["fig4", 40], b=C["fig4", 50], c=C["fig4", 60], d=C["fig4", 70], e=C["end4", 30][1], f=C["end4", 30][0],
+    g=L_[40, "p"], h=L_[50, "p"], i=L_[60, "p"], j=L_[70, "p"], k=L_[40, "m"], l=L_[50, "m"], m=L_[60, "m"], n=L_[70, "m"],
+    o=L_[30, "p"], p=L_[30, "m"])
 say("""**Which sign does it.** With a minus on $E_5$ only, the time at 70 °C is <<a:.2f>> min; with a minus on $E_6$ only it is <<b:.2f>> min. The delay comes from $E_5$, the
 forward constant. On the equilibrium yield the two pull in opposite directions (<<c:.1%>> and <<d:.1%>>).""",
     a=G["t"][70, "only5"], b=G["t"][70, "only6"], c=G["y"][70, "only5"], d=G["y"][70, "only6"])
@@ -393,10 +415,13 @@ for n in Q["names"]:
     print(f"{n:24s} {Q['ratio'][n]:10.3f} {100 * Q['dy'][n]:16.2f}")
 r12, d12 = [Q["ratio"][n] for n in Q["names"][:12]], [Q["dy"][n] for n in Q["names"][:12]]
 r_all = list(Q["ratio"].values())
-say("""The factor lies between <<a:.2f>> and <<b:.2f>> for these sets, and between <<c:.3f>> and <<d:.3f>> at the corners of Table 2. The verdict rule asked for a
+others = sorted(r12)
+assert others[-1] == Q["ratio"]["T2_E6200"] and others[0] == min(r_all)
+say("""<<t:.1f>> (Table 2 with the energies for 6200) is the largest factor of the twelve sets; the others give <<a:.2f>> to <<n:.2f>>. Two single
+changes that nearly redraw Fig. 5 give up to <<b:.2f>>. At the corners of Table 2 the factor lies between <<c:.3f>> and <<d:.3f>>. The verdict rule asked for a
 factor above 1.4 and a gain in equilibrium yield above 3 points in every case: the smallest values are <<a:.2f>> and <<e:.1f>> points. The margin in
 the factor is small: a threshold of 1.5 would fail. The energies also carry the regression errors of R1, which are not propagated here.""",
-    a=min(r_all), b=max(r_all), c=K["ratio"].min(), d=K["ratio"].max(), e=100 * min(min(d12), K["dy"].min()))
+    t=others[-1], a=min(r_all), n=others[-2], b=max(r_all), c=K["ratio"].min(), d=K["ratio"].max(), e=100 * min(min(d12), K["dy"].min()))
 
 # %% [markdown]
 # **Against the paper's own constants at each temperature.** The markers of Figs. 6 and 7 are rate constants at 30 to 70 °C, so
@@ -405,11 +430,13 @@ the factor is small: a threshold of 1.5 would fail. The energies also carry the 
 # %%
 R_ = O["rms"]
 say("""At 70 °C they give <<a:.1f>> min (Fig. 7) and <<b:.1f>> min (Fig. 6) to 70 % yield, nearer to the <<m:.1f>> min of the minus signs than to the <<p:.1f>> min of the printed
-energies. For the equilibrium yield at 70 °C it is the other way round: <<y7:.1%>> and <<y6:.1%>>, nearer to the <<yp:.1%>> of the printed signs than to <<ym:.1%>>. Over 30,
+energies. At 40 °C it is the other way round: <<a4:.1f>> and <<b4:.1f>> min, nearer to the <<p4:.1f>> min of the printed signs than to <<m4:.1f>> min.
+The level at 50 °C differs too (<<a5:.1f>> and <<b5:.1f>> min against <<p5:.1f>> min), so this is not a test of the sign alone. For the equilibrium yield at 70 °C it is the other way round: <<y7:.1%>> and <<y6:.1%>>, nearer to the <<yp:.1%>> of the printed signs than to <<ym:.1%>>. Over 30,
 40, 60 and 70 °C together the minus signs are nearer: RMS <<r7m:.1f>> against <<r7p:.1f>> points for Fig. 7, and <<r6m:.1f>> against <<r6p:.1f>> points for Fig. 6 (with the
 energies for 12,400). So <<m:.1f>> min is not "the right value" either; it is what Tables 1 and 2 give once the sign follows p. 1462.""",
     a=O["t"][7, 70], b=O["t"][6, 70], m=G["t"][70, "m"], p=G["t"][70, "p"], y7=O["y"][7, 70], y6=O["y"][6, 70], yp=G["y"][70, "p"], ym=G["y"][70, "m"],
-    r7m=100 * R_[7, "m"], r7p=100 * R_[7, "p"], r6m=100 * R_[6, "m"], r6p=100 * R_[6, "p"])
+    r7m=100 * R_[7, "m"], r7p=100 * R_[7, "p"], r6m=100 * R_[6, "m"], r6p=100 * R_[6, "p"],
+    a4=O["t"][7, 40], b4=O["t"][6, 40], p4=G["t"][40, "p"], m4=G["t"][40, "m"], a5=O["t"][7, 50], b5=O["t"][6, 50], p5=G["t"][50, "p"])
 
 # %% [markdown]
 # **Against the measured conversions.** Each run is compared after a shift by one lag for the slow start (between 0 and the time of the first
@@ -430,8 +457,10 @@ The case for the minus sign rests on p. 1462 and on the constants in Figs. 6 and
 # %% [markdown]
 # ### R4. Table 2 does not redraw Fig. 5
 #
-# The paper says that Table 2 holds the constants of the fit shown in Fig. 5 (p. 1461). The curves there are model curves, so the
-# corrected Eq. 3 with Table 2 should redraw them. The calculation starts from the composition of the first sample.
+# The paper says that Table 2 holds the constants of the fit shown in Fig. 5 (p. 1461); the title of the table calls them
+# average constants, and p. 1459 says that the fits gave ranges. If Table 2 is the set behind the drawn curves, the corrected
+# Eq. 3 with Table 2 redraws them. Averages need not redraw one fitted curve; this is a possible reason for a gap, not tested
+# here. The calculation starts from the composition of the first sample.
 
 # %%
 fig, ax = plt.subplots(figsize=(8.4, 4))
@@ -453,12 +482,19 @@ for n in F5["names"]:
 
 # %%
 gap_c = 100 * (K["y50"].min() - F5["drawn_yield"])
+# methanol per mol oil from the charge: 44.3 g of 0.907 wt% NaOH in methanol (32.04 g/mol), 200 g oil
+methanol_ratio = [44.3 * (1 - 0.00907) / 32.04 / (200.0 / mw) for mw in (870.0, 885.0)]
 say("""Table 2 misses the drawn curves by <<a:.3f>> mol/L (RMS), against a reading error of 0.004. The drawn yield at 88 min is <<y:.1%>>; that is <<g:.1f>> points
 below the lowest equilibrium yield at the rounding corners of Table 2. The equations can draw the curves: another set of six constants does so
 to <<s:.4f>> mol/L. One changed number is nearly enough, and two different ones do equally well: 5.4 instead of 6 mol
-methanol per mol oil (<<m:.4f>>) or $k_3$ = 0.136 instead of 0.215 (<<k:.4f>>). The cause is not established. The factor of R3 survives both changes (<<r1:.2f>> and <<r2:.2f>>).""",
+methanol per mol oil (<<m:.4f>>) or $k_3$ = 0.136 instead of 0.215 (<<k:.4f>>). The masses on p. 1458 (200 g oil, 44.3 g methanol
+solution) give <<w0:.1f>> to <<w1:.1f>> mol per mol for an oil of 870 to 885 g/mol, which speaks against the first. The cause is not established. The factor of R3 survives both changes (<<r1:.2f>> and <<r2:.2f>>).""",
     a=F5["rms"]["Table 2, per minute"], y=F5["drawn_yield"], g=gap_c, s=F5["rms"]["Fig. 5 set"], m=F5["rms"]["Table 2, methanol 5.4"],
-    k=F5["rms"]["Table 2, k3 = 0.136"], r1=Q["ratio"]["meoh5.4"], r2=Q["ratio"]["k3_0.136"])
+    k=F5["rms"]["Table 2, k3 = 0.136"], r1=Q["ratio"]["meoh5.4"], r2=Q["ratio"]["k3_0.136"], w0=methanol_ratio[0], w1=methanol_ratio[1])
+OWN50 = M.inputs(B, DATA)["own"][7, 50]
+say("""On the same clock Table 2 reaches 70 % yield at <<t:.1f>> min and the drawn curve at about <<d:.0f>> min. The markers of Fig. 7, also
+averages for 50 °C and $N_{Re}$ = 6200, differ from Table 2: $k_3$ <<a:.3f>> against <<b:.3f>>, $k_5$ <<c:.3f>> against <<e:.3f>>.""",
+    t=F5["t70_model"], d=F5["t70_drawn"], a=OWN50[2], b=M.inputs(B, DATA)["k50"][2], c=OWN50[4], e=M.inputs(B, DATA)["k50"][4])
 
 # %% [markdown]
 # ## Validation
@@ -504,28 +540,29 @@ def derive(S):
         D["r1_last_step_match_n1"] = (int((a["off_n1"][:, 4:] < 0.02).sum()), abs(a["off_n1"][:, 4:] - 0.02).min())
     if "signs" in S:
         g = S["signs"]
-        D.update(r2_yeq_50=g["y"][50, "p"], r2_t70_50=g["t"][50, "p"], r3_t70_70_printed=g["t"][70, "p"], r3_t70_70_minus=g["t"][70, "m"],
+        D.update(r2_t70_50=g["t"][50, "p"], r3_t70_70_printed=g["t"][70, "p"], r3_t70_70_minus=g["t"][70, "m"],
                  r3_ratio_70=g["ratio"][70], r3_t70_30_printed=g["t"][30, "p"], r3_t70_30_minus=g["t"][30, "m"],
-                 r3_yeq_70_printed=g["y"][70, "p"], r3_yeq_70_minus=g["y"][70, "m"], r3_t70_only_E5=g["t"][70, "only5"], r3_t70_only_E6=g["t"][70, "only6"],
-                 r3_ratio_target50=S["scan"]["ratio"][1], r3_ratio_target80=S["scan"]["ratio"][4], r3_ratio_30_target74=g["late"][1] / g["late"][0], r3_yeq_30_minus=g["y"][30, "m"], r3_gap_5min=100 * S["equal"]["gap5"], r3_cross_min=S["equal"]["cross"])
+                 r3_yeq_70_printed=g["y"][70, "p"], r3_yeq_70_minus=g["y"][70, "m"], r3_t70_only_E5=g["t"][70, "only5"], r3_order_change_30=100 * g["order_change"],
+                 r3_ratio_target50=S["scan"]["ratio"][1], r3_ratio_target80=S["scan"]["ratio"][4], r3_ratio_30_target74=g["late"][1] / g["late"][0], r3_gap_5min=100 * S["equal"]["gap5"], r3_cross_min=S["equal"]["cross"])
     if "alternatives" in S:
         q = S["alternatives"]
         r, d = np.array(list(q["ratio"].values())), 100 * np.array([q["dy"][n] for n in q["names"][:12]])
-        D.update(r3_alt_ratio_min=r.min(), r3_alt_ratio_max=r.max(), r3_alt_dyeq_min=d.min())
+        D.update(r3_alt_ratio_min=r.min(), r3_alt_ratio_next=np.sort(r[:12])[-2], r3_alt_ratio_max=r.max())
         D["r3_verdict_size"] = (int((r[:12] > 1.4).all() and (d > 3).all()), min(abs(r[:12] / 1.4 - 1).min(), abs(d / 3 - 1).min()))
     if "corners" in S:
         c = S["corners"]
         D.update(r3_corner_ratio_min=c["ratio"].min(), r3_corner_ratio_max=c["ratio"].max(), r4_drawn_yield_gap=100 * (c["y50"].min() - F5["drawn_yield"]))
     if "own" in S:
         o = S["own"]
-        D.update(r3_own_t70_fig7=o["t"][7, 70], r3_own_t70_fig6=o["t"][6, 70], r3_own_rms_fig7_printed=100 * o["rms"][7, "p"], r3_own_rms_fig7_minus=100 * o["rms"][7, "m"],
+        D.update(r3_own_t70_fig7=o["t"][7, 70], r3_own_rms_fig7_printed=100 * o["rms"][7, "p"], r3_own_rms_fig7_minus=100 * o["rms"][7, "m"],
                  r3_own_rms_fig6_printed=100 * o["rms"][6, "p"], r3_own_rms_fig6_minus=100 * o["rms"][6, "m"])
     if "conversions" in S:
         c = S["conversions"]
         e = np.array([c[4, t, "m"]["rms"] - c[4, t, "p"]["rms"] for t in (30, 40, 60, 70)])
-        D.update(r3_fig4_rms_70_printed=c[4, 70, "p"]["rms"], r3_fig4_rms_70_minus=c[4, 70, "m"]["rms"])
+        D.update(r3_fig4_t70_50=c["fig4", 50], r3_fig4_t70_70=c["fig4", 70], r2_t70_50_lag=c["lagged", 50, "p"], r3_fig2_t70=c["fig2"])
         D["r3_fig4_printed_better"] = (int((e > 0).sum()), abs(e).min())
     if "fig5" in S:
+        D.update(r4_t70_table2=S["fig5"]["t70_model"], r4_t70_drawn=S["fig5"]["t70_drawn"])
         f = S["fig5"]["rms"]
         D.update(r4_rms_table2=f["Table 2, per minute"], r4_rms_set=f["Fig. 5 set"], r4_rms_methanol=f["Table 2, methanol 5.4"], r4_rms_k3=f["Table 2, k3 = 0.136"])
     if "shunt" in S:
@@ -540,7 +577,8 @@ def derive(S):
 
 MARGIN = dict(r1_last_step_negative=1, r1_other_steps_positive=1, r1_outside_band=1, r1_inside_ln10_band=1, r1_slopes_negative=2, r1_slopes_match_n0=0.002,
               r1_last_step_match_n1=0.05, r3_verdict_size=0.01, r3_fig4_printed_better=0.1)
-RTOL = dict(r4_rms_set=0.05, r4_rms_methanol=0.02, r4_rms_k3=0.02, r2_shunt_max_points=0.01)          # all other values 2e-3
+RTOL = dict(r4_rms_set=0.05, r4_rms_methanol=0.02, r4_rms_k3=0.02, r2_shunt_max_points=0.01,
+            r3_fig4_t70_50=0.02, r3_fig4_t70_70=0.02, r3_fig2_t70=0.02, r4_t70_drawn=0.02)          # all other values 2e-3
 BOUND = dict(v_order_min=dict(min=1.9, basis="theory"), v_order_max=dict(max=2.1, basis="theory"), v_limit_gap=dict(max=1e-6, basis="tolerance"),
              v_equilibrium_gap=dict(max=1e-9, basis="tolerance"), v_balance=dict(max=1e-11, basis="identity"))
 for name, x in derive(S).items():
@@ -580,6 +618,7 @@ ROWS = [  # (label, configuration, studies rerun)
     ("order test at a target yield of 5 %", replace(B, target=0.05), ("validation",)),
     ("k4 larger by 1 % in the march only", replace(B, march_k4=1.01), ("validation",)),
     ("K2 inverted in the equilibrium root only", replace(B, root_invert_k2=True), ("validation",)),
+    ("Figs. 2, 4 and 5 read 1 point too high", replace(B, read_shift=1.0), ("conversions", "fig5")),
     ("d[TG]/dt as printed in Eq. 3", replace(B, literal=True), ("validation",)),
 ]
 claims.define_rows([r for r, _, _ in ROWS])
@@ -638,10 +677,16 @@ print(f"run time (here {time.time() - T_START:.0f} s, of which {time.time() - T_
 #   function stops with an error outside 30 to 70 °C and for a target above the equilibrium yield. The constants were measured at 6 mol methanol per mol oil
 #   only; another ratio is an extrapolation of the rate law.
 # - **Run both signs** and report the difference if your conclusion depends on a temperature other than 50 °C.
-# - **Do not use the $n = 1$ columns of Table 1** (R1).
-# - **The minutes start after the slow first region.** Add the lag of your own mixer. They also inherit the misfit of R4.
-# - **Related pages:** `C2.26` (a batch network with humin side steps), `C1.5` (why a rate constant is best given at a reference temperature inside the
-#   data), `C2.19` and `C2.8` (other papers whose printed rate constants are tested against their own tables).
+# - **Take the $n = 0$ columns of Table 1** (R1).
+
+# %%
+dT = {T_: M.time_to_yield(T_, 0.7, k50, E62, M.MINUS) / M.time_to_yield(T_, 0.7, k50, E62, M.PRINTED) - 1 for T_ in (45.0, 55.0, 60.0)}
+say("""- **The minutes start after the slow first region.** Add the lag of your own mixer. They also inherit the misfit at 50 °C (R3, R4):
+Table 2 with the fitted lag reaches 70 % after <<a:.0f>> min, Fig. 4 after about <<b:.0f>>. The sign changes the time by <<c:.0%>> at 45 °C, <<d:.0%>> at
+55 °C and <<e:.0%>> at 60 °C.
+- **Related pages:** `C2.26` (a batch network with humin side steps), `C1.5` (why a rate constant is best given at a reference temperature
+inside the data), `C2.19` and `C2.8` (other papers whose printed rate constants are tested against their own tables).""",
+    a=C["lagged", 50, "p"], b=C["fig4", 50], c=abs(dT[45.0]), d=abs(dT[55.0]), e=abs(dT[60.0]))
 
 # %%
 for T_, m_, c_ in ((45.0, 6.0, 0.82), (65.0, 6.0, 0.82), (65.0, 9.0, 0.75)):

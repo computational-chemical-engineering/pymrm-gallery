@@ -51,11 +51,6 @@
       "margin": 0.09829965207009807,
       "min_margin": 0.05
     },
-    "r2_yeq_50": {
-      "kind": "value",
-      "value": 0.8383848906419605,
-      "rtol": 0.002
-    },
     "r2_t70_50": {
       "kind": "value",
       "value": 13.312561393561083,
@@ -101,9 +96,9 @@
       "value": 9.063229061027526,
       "rtol": 0.002
     },
-    "r3_t70_only_E6": {
+    "r3_order_change_30": {
       "kind": "value",
-      "value": 3.6899876801617633,
+      "value": 72.8668115154264,
       "rtol": 0.002
     },
     "r3_ratio_target50": {
@@ -121,11 +116,6 @@
       "value": 1.1434475680474905,
       "rtol": 0.002
     },
-    "r3_yeq_30_minus": {
-      "kind": "value",
-      "value": 0.7484269197377902,
-      "rtol": 0.002
-    },
     "r3_gap_5min": {
       "kind": "value",
       "value": -12.500364224092253,
@@ -141,14 +131,14 @@
       "value": 1.461317633562785,
       "rtol": 0.002
     },
+    "r3_alt_ratio_next": {
+      "kind": "value",
+      "value": 1.8513626188010084,
+      "rtol": 0.002
+    },
     "r3_alt_ratio_max": {
       "kind": "value",
       "value": 2.232518746896241,
-      "rtol": 0.002
-    },
-    "r3_alt_dyeq_min": {
-      "kind": "value",
-      "value": 3.539614491545573,
       "rtol": 0.002
     },
     "r3_verdict_size": {
@@ -177,11 +167,6 @@
       "value": 6.69862955962595,
       "rtol": 0.002
     },
-    "r3_own_t70_fig6": {
-      "kind": "value",
-      "value": 6.668718814619691,
-      "rtol": 0.002
-    },
     "r3_own_rms_fig7_printed": {
       "kind": "value",
       "value": 6.213273012532325,
@@ -202,21 +187,41 @@
       "value": 3.702618839220631,
       "rtol": 0.002
     },
-    "r3_fig4_rms_70_printed": {
+    "r3_fig4_t70_50": {
       "kind": "value",
-      "value": 4.642261597793257,
+      "value": 22.222222222222218,
+      "rtol": 0.02
+    },
+    "r3_fig4_t70_70": {
+      "kind": "value",
+      "value": 7.0588235294117645,
+      "rtol": 0.02
+    },
+    "r2_t70_50_lag": {
+      "kind": "value",
+      "value": 15.052561393561083,
       "rtol": 0.002
     },
-    "r3_fig4_rms_70_minus": {
+    "r3_fig2_t70": {
       "kind": "value",
-      "value": 3.011454235965255,
-      "rtol": 0.002
+      "value": 14.705882352941178,
+      "rtol": 0.02
     },
     "r3_fig4_printed_better": {
       "kind": "exact",
       "value": 3,
       "margin": 0.37151872573746303,
       "min_margin": 0.1
+    },
+    "r4_t70_table2": {
+      "kind": "value",
+      "value": 14.834314683232044,
+      "rtol": 0.002
+    },
+    "r4_t70_drawn": {
+      "kind": "value",
+      "value": 19.741941805951118,
+      "rtol": 0.02
     },
     "r4_rms_table2": {
       "kind": "value",
@@ -310,10 +315,6 @@
       "natural instead of base-10 logarithms in Figs. 6 and 7",
       "initial oil concentration 1.0 instead of 0.82 mol/L"
     ],
-    "r3_own_t70_fig6": [
-      "natural instead of base-10 logarithms in Figs. 6 and 7",
-      "initial oil concentration 1.0 instead of 0.82 mol/L"
-    ],
     "r3_own_rms_fig7_printed": [
       "natural instead of base-10 logarithms in Figs. 6 and 7",
       "k6 = 0.008 instead of 0.007"
@@ -331,11 +332,6 @@
       "natural instead of base-10 logarithms in Figs. 6 and 7",
       "k6 = 0.008 instead of 0.007",
       "minus sign on E5 only"
-    ],
-    "r2_yeq_50": [
-      "k6 = 0.008 instead of 0.007",
-      "anchor at 25 C instead of 50 C",
-      "methanol 9 instead of 6 mol per mol oil"
     ],
     "r2_t70_50": [
       "k6 = 0.008 instead of 0.007",
@@ -394,10 +390,8 @@
       "initial oil concentration 1.0 instead of 0.82 mol/L",
       "methanol 9 instead of 6 mol per mol oil"
     ],
-    "r3_t70_only_E6": [
-      "anchor at 25 C instead of 50 C",
-      "initial oil concentration 1.0 instead of 0.82 mol/L",
-      "methanol 9 instead of 6 mol per mol oil"
+    "r3_order_change_30": [
+      "k6 = 0.008 instead of 0.007"
     ],
     "r3_ratio_target50": [
       "anchor at 25 C instead of 50 C",
@@ -414,13 +408,6 @@
     "r3_ratio_30_target74": [
       "anchor at 25 C instead of 50 C",
       "minus sign on E5 only",
-      "methanol 9 instead of 6 mol per mol oil"
-    ],
-    "r3_yeq_30_minus": [
-      "k6 = 0.008 instead of 0.007",
-      "anchor at 25 C instead of 50 C",
-      "minus sign on E5 only",
-      "minus sign on E6 only",
       "methanol 9 instead of 6 mol per mol oil"
     ],
     "r3_gap_5min": [
@@ -440,6 +427,14 @@
     "r2_literal_glycerides": [
       "k6 = 0.008 instead of 0.007",
       "k2 smaller by 10 %"
+    ],
+    "r4_t70_table2": [
+      "k2 smaller by 10 %",
+      "methanol 9 instead of 6 mol per mol oil",
+      "Fig. 5 started from pure oil at the first sample"
+    ],
+    "r4_t70_drawn": [
+      "Figs. 2, 4 and 5 read 1 point too high"
     ],
     "r4_rms_table2": [
       "k2 smaller by 10 %",
@@ -464,11 +459,11 @@
       "minus sign on E5 only",
       "minus sign on E6 only"
     ],
-    "r3_alt_ratio_max": [
+    "r3_alt_ratio_next": [
       "minus sign on E5 only",
       "minus sign on E6 only"
     ],
-    "r3_alt_dyeq_min": [
+    "r3_alt_ratio_max": [
       "minus sign on E5 only",
       "minus sign on E6 only"
     ],
@@ -476,12 +471,18 @@
       "minus sign on E5 only",
       "minus sign on E6 only"
     ],
-    "r3_fig4_rms_70_printed": [
-      "no lag for the slow start"
+    "r3_fig4_t70_50": [
+      "Figs. 2, 4 and 5 read 1 point too high"
     ],
-    "r3_fig4_rms_70_minus": [
-      "minus sign on E6 only",
-      "no lag for the slow start"
+    "r3_fig4_t70_70": [
+      "Figs. 2, 4 and 5 read 1 point too high"
+    ],
+    "r2_t70_50_lag": [
+      "no lag for the slow start",
+      "Figs. 2, 4 and 5 read 1 point too high"
+    ],
+    "r3_fig2_t70": [
+      "Figs. 2, 4 and 5 read 1 point too high"
     ],
     "r3_fig4_printed_better": [
       "minus sign on E6 only",
@@ -526,8 +527,8 @@
     ]
   },
   "rows": {
-    "defined": 23,
-    "recorded": 23
+    "defined": 24,
+    "recorded": 24
   },
   "rows_nan": {
     "r3_ratio_30_target74": [
@@ -536,6 +537,12 @@
     ],
     "r3_t70_only_E5": [
       "anchor at 25 C instead of 50 C"
+    ],
+    "r3_order_change_30": [
+      "anchor at 25 C instead of 50 C",
+      "methanol 9 instead of 6 mol per mol oil",
+      "minus sign on E5 only",
+      "minus sign on E6 only"
     ],
     "r3_ratio_target80": [
       "minus sign on E5 only"
