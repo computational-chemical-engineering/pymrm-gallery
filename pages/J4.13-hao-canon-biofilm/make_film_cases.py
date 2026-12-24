@@ -48,19 +48,22 @@ def cases():
         R += [row("load", s, 0.7, Q=Q) for Q in (25.0, 100.0, 200.0)]
         R += [row("design", s, 1.0, Q=81.0, layer=d, hi=2.4 if d else 1.3) for d in (0.0, 47.0, 60.0, 80.0)]
         R += [row("design", s, 1.0, Q=81.0, DO=1.3)]
+        R += [row("design", s, 1.0, Q=81.0, n=200)] if s == "refitted" else []
+        R += [row("thickness", s, L, n=50) for L in (0.7, 1.5)]
         R += [row("layer", s, L, layer=d, hi=2.4) for d in (20.0, 44.0, 80.0) for L in (0.7, 1.5)]
         R += [row("time", s, L, T=20000.0) for L in (0.7, 1.5)]
         R += [row("curve", s, L, DO=q) for L in (0.7, 1.5)
               for q in (0.2, 0.25, 0.3, 0.34, 0.36, 0.38, 0.4, 0.42, 0.45, 0.5, 0.6, 0.7, 0.8, 1.0, 1.19, 1.2, 1.5)]
         R += [row("start", s, L, change=f"start={k}") for k in M.STARTS for L in (0.7, 1.5)]
         R += [row("density", s, L, change=f"rho={v}") for v in (25000.0, 100000.0) for L in (0.7, 1.5)]
+    R += [row("flat top", "refitted", 1.5, n=200, DO=q) for q in (0.355, 0.365, 0.375, 0.385)]
     R += [row("long time", "printed", L, T=202000.0, DO=0.36) for L in (0.7, 0.85, 1.0, 1.5)]
     for c in ("bulk=False", "growth_NO=K_O2_NO", "flux_factor=1.0", "K_NO3=0.05", "K_NO3=5.0", "mu_AN=0.065", "b_AN=0.008"):
         R += [row("reading", "printed", L, change=c) for L in (0.7, 1.5)]
     R += [row("layer per run", "printed", L, layer=d, hi=2.4) for L, d in ((0.35, 10.0), (0.7, 28.0), (1.0, 50.0), (1.5, 105.0))]
     R += [row("layer grows with film", "printed", L, layer=round(L * 1e3 / 16 / 0.75, 1), hi=2.4) for L in (0.7, 1.5)]
     for text, d in draws():
-        R += [row("random draw", "printed", L, change=text, n=50, layer=d, hi=3.2) for L in (0.7, 1.5)]
+        R += [dict(row("random draw", "printed", L, change=text, n=50, layer=d, hi=3.2), lo=0.05) for L in (0.7, 1.5)]
     return R
 
 
@@ -105,8 +108,10 @@ def collocation():
 
 def schemes():
     """Other ways to use about ten points: the optimum on each."""
-    return [dict(row("scheme", s, L, grid=g, n=n), lo=0.06 if g == "points" else 0.12, hi=1.6)
-            for s in ("printed", "refitted") for g, n in (("three-point", 8), ("points", 10), ("equal", 10)) for L in (0.7, 1.5)]
+    R = [dict(row("scheme", s, L, grid=g, n=n), lo=0.06 if g == "points" else 0.12, hi=1.6)
+         for s in ("printed", "refitted") for g, n in (("three-point", 8), ("points", 10), ("equal", 10)) for L in (0.7, 1.5)]
+    return R + [dict(row("scheme", s, L, grid=g, n=n), hi=3.6)
+                for s in ("printed", "refitted") for g, n in (("nodes", 10), ("cosine", 8)) for L in (0.7, 1.5)]
 
 
 def finished(kind, keys):

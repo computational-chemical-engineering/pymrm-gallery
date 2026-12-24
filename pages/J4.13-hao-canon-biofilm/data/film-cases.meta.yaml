@@ -23,7 +23,8 @@ acquisition:
   figure: none
   tool: make_film_cases.py with model.py (pymrm 3.4.1)
   procedure: 'kind optimum: nine log-spaced oxygen levels with one interior maximum of N2, then a bounded search (step
-    1e-3 g/m3); on more than 50 thin cells the search starts within 15 % of the 50-cell optimum. kind point: the given
+    1e-3 g/m3); the random draws are scanned from 0.05 g/m3. On more than 50 thin cells: 13 equidistant levels within 15 % of the 50-cell optimum on the same cells, then the bounded search
+    between the neighbours of the best one, and the better of the two is taken. kind point: the given
     level. Empty results: the scan shows no single interior maximum. Rows collocation: scipy solve_bvp, no cells.'
   operator: Claude Opus 5.6 (assisted)
   date: '2026-12-24'
@@ -45,7 +46,7 @@ columns:
 - name: grid
   unit: '-'
   description: 'thin: geometric cells, thinnest at the surface; equal; split: outermost of 8 cells divided; three-point;
-    points; collocation'
+    points; nodes (surface point not reacting); cosine; collocation'
 - name: n
   unit: '-'
   description: cells (of the divided one for split)

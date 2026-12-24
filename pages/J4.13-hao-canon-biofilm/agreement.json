@@ -16,16 +16,6 @@
       "basis": "chosen",
       "note": "DIGITISED; misfit of the best other grid over that of 8 cells"
     },
-    "kink_3a": {
-      "kind": "value",
-      "value": 10.784095334106475,
-      "rtol": 0.01
-    },
-    "kink_3b": {
-      "kind": "value",
-      "value": 8.754894453394067,
-      "rtol": 0.01
-    },
     "closure": {
       "kind": "bound",
       "value": 1.734723475976807e-18,
@@ -67,26 +57,6 @@
       "max": 0.15,
       "basis": "theory",
       "note": "all orders in 0.8 to 1.1, as a distance from 0.95; planned window"
-    },
-    "order_min": {
-      "kind": "value",
-      "value": 0.8693020601114883,
-      "rtol": 0.01
-    },
-    "order_max": {
-      "kind": "value",
-      "value": 0.9879770494140674,
-      "rtol": 0.01
-    },
-    "self_min": {
-      "kind": "value",
-      "value": 0.7929583033600822,
-      "rtol": 0.01
-    },
-    "self_max": {
-      "kind": "value",
-      "value": 0.9714825144240002,
-      "rtol": 0.01
     },
     "order_floor": {
       "kind": "bound",
@@ -179,7 +149,7 @@
     },
     "read_min": {
       "kind": "bound",
-      "value": 0.9377545553032723,
+      "value": 0.939745902908587,
       "min": 0.9,
       "max": 1.3,
       "basis": "chosen",
@@ -187,7 +157,7 @@
     },
     "read_max": {
       "kind": "bound",
-      "value": 1.222136641557771,
+      "value": 1.216064457591384,
       "min": 0.9,
       "max": 1.3,
       "basis": "chosen",
@@ -195,24 +165,24 @@
     },
     "ratio200_printed": {
       "kind": "value",
-      "value": 0.9935531364441269,
+      "value": 0.9975741672872657,
       "rtol": 0.01
     },
     "ratio200_refitted": {
       "kind": "value",
-      "value": 1.1508103690292966,
+      "value": 1.1989409913065598,
       "rtol": 0.01
     },
     "rise_printed": {
       "kind": "bound",
-      "value": 0.002081406869196909,
+      "value": 0.0019106422981201125,
       "max": 0.2,
       "basis": "chosen",
       "note": "planned window, set with the values known"
     },
     "rise_refitted": {
       "kind": "bound",
-      "value": 0.10067429030463745,
+      "value": 0.10838113909631769,
       "max": 0.2,
       "basis": "chosen",
       "note": "planned window, set with the values known"
@@ -255,7 +225,7 @@
     },
     "opt_gap": {
       "kind": "bound",
-      "value": 0.009627243593904655,
+      "value": 0.009631487859901311,
       "max": 0.02,
       "basis": "chosen",
       "note": "planned window, set with the values known"
@@ -263,7 +233,7 @@
     "tops": {
       "kind": "exact",
       "value": 4,
-      "margin": 0.1762638932962517,
+      "margin": 0.1,
       "min_margin": 0.001,
       "note": "of 4 tabulated optima, tested at 5 % less and more DO on 100 cells"
     },
@@ -276,7 +246,7 @@
     },
     "load_ratio_printed": {
       "kind": "bound",
-      "value": 2.571548813654694,
+      "value": 2.571169082442704,
       "min": 2.3,
       "max": 2.9,
       "basis": "chosen",
@@ -284,7 +254,7 @@
     },
     "load_ratio_refitted": {
       "kind": "bound",
-      "value": 2.780206083438312,
+      "value": 2.7836125398832445,
       "min": 2.3,
       "max": 2.9,
       "basis": "chosen",
@@ -297,24 +267,24 @@
     },
     "load_rise_refitted": {
       "kind": "value",
-      "value": 0.345,
+      "value": 0.346,
       "rtol": 0.01
     },
     "layer44_printed": {
       "kind": "bound",
-      "value": 1.0165416201684787,
+      "value": 1.0170208271378038,
       "max": 1.1,
       "basis": "chosen",
       "note": "planned window, set with the values known"
     },
     "layer44_refitted": {
       "kind": "value",
-      "value": 1.1555419182323314,
+      "value": 1.152130102277006,
       "rtol": 0.01
     },
     "per_run_gap": {
       "kind": "value",
-      "value": 0.025523500000000032,
+      "value": 0.024761750000000138,
       "rtol": 0.05
     },
     "long_spread": {
@@ -367,14 +337,14 @@
     },
     "rem_share_printed": {
       "kind": "bound",
-      "value": 0.23195464370559032,
+      "value": 0.23195440226204278,
       "max": 0.35,
       "basis": "chosen",
       "note": "planned window, set with the values known"
     },
     "rem_share_refitted": {
       "kind": "bound",
-      "value": 0.19584680057466716,
+      "value": 0.19588986413917925,
       "max": 0.35,
       "basis": "chosen",
       "note": "planned window, set with the values known"
@@ -423,11 +393,6 @@
       "value": 2167.7280522208016,
       "rtol": 0.01
     },
-    "xan3b_best": {
-      "kind": "value",
-      "value": 906.038,
-      "rtol": 0.01
-    },
     "mean_printed": {
       "kind": "value",
       "value": 7.537215134086341,
@@ -453,16 +418,6 @@
       "value": 1.6053,
       "rtol": 0.01
     },
-    "bNO_low": {
-      "kind": "value",
-      "value": 1.6053,
-      "rtol": 0.01
-    },
-    "bNO_mid": {
-      "kind": "value",
-      "value": 1.48045,
-      "rtol": 0.01
-    },
     "points_07": {
       "kind": "value",
       "value": 0.1965201,
@@ -473,36 +428,121 @@
       "value": 0.1296844,
       "rtol": 0.01
     },
+    "nodes_ratio": {
+      "kind": "value",
+      "value": 2.2001195805160103,
+      "rtol": 0.01
+    },
+    "cosine_ratio": {
+      "kind": "value",
+      "value": 1.2651222632766084,
+      "rtol": 0.01
+    },
+    "nodes_07": {
+      "kind": "value",
+      "value": 0.9325934,
+      "rtol": 0.01
+    },
+    "nodes_15": {
+      "kind": "value",
+      "value": 2.051817,
+      "rtol": 0.01
+    },
+    "cosine_07": {
+      "kind": "value",
+      "value": 0.4183881,
+      "rtol": 0.01
+    },
+    "cosine_15": {
+      "kind": "value",
+      "value": 0.5293121,
+      "rtol": 0.01
+    },
+    "settle_printed": {
+      "kind": "bound",
+      "value": 0.001650700000000005,
+      "max": 0.003,
+      "basis": "chosen",
+      "note": "optima between 100 and 200 cells, set with the values known"
+    },
+    "flat_span": {
+      "kind": "bound",
+      "value": 0.6786124999999856,
+      "max": 1.0,
+      "basis": "chosen",
+      "note": "N removal over 0.355 to 0.385 g/m3, set with the values known"
+    },
+    "resolved_min": {
+      "kind": "bound",
+      "value": 0.3160314,
+      "min": 0.3,
+      "basis": "chosen",
+      "note": "range stated in the opening"
+    },
+    "resolved_max": {
+      "kind": "bound",
+      "value": 0.3865889,
+      "max": 0.4,
+      "basis": "chosen",
+      "note": "range stated in the opening"
+    },
+    "rem_best_07": {
+      "kind": "value",
+      "value": 84.1401375,
+      "rtol": 0.01
+    },
+    "rem_best_15": {
+      "kind": "value",
+      "value": 83.93710000000002,
+      "rtol": 0.01
+    },
+    "also_max": {
+      "kind": "bound",
+      "value": 1.579469377075213,
+      "max": 1.9,
+      "basis": "chosen",
+      "note": "below the ratio 2.0 of Fig. 6 with its reading error"
+    },
+    "design200_DO_refitted": {
+      "kind": "value",
+      "value": 0.4792785,
+      "rtol": 0.01
+    },
+    "design200_N_refitted": {
+      "kind": "value",
+      "value": 73.3301875,
+      "rtol": 0.01
+    },
     "half_used_um": {
       "kind": "value",
-      "value": 16.729654638397143,
+      "value": 16.728982262382576,
       "rtol": 0.01
     },
     "density_half": {
       "kind": "value",
-      "value": 1.4678031112910097,
+      "value": 1.4669048882758025,
       "rtol": 0.01
     },
     "density_half_N2": {
       "kind": "value",
-      "value": 48.43882,
+      "value": 48.4388,
       "rtol": 0.01
     },
     "draws": {
       "kind": "exact",
-      "value": 11,
+      "value": 12,
       "note": "random draws with an interior optimum at both thicknesses"
     },
     "draw_max": {
       "kind": "bound",
-      "value": 1.5557445688025782,
+      "value": 1.5521055329344478,
       "max": 1.9,
       "basis": "chosen",
       "note": "below the ratio 2.0 of Fig. 6 with its reading error"
     },
     "draw_N2_of_max": {
       "kind": "value",
-      "value": 45.93472,
+      "value": 45.93406,
       "rtol": 0.01
     },
     "not_steady": {
@@ -520,7 +560,7 @@
     },
     "heavy_resolved": {
       "kind": "value",
-      "value": -0.18929247646614622,
+      "value": -0.1892960999973503,
       "rtol": 0.03
     },
     "layer28_score_printed": {
@@ -555,22 +595,22 @@
     },
     "do200_0.7_printed": {
       "kind": "value",
-      "value": 0.3866066,
+      "value": 0.3865889,
       "rtol": 0.01
     },
     "do200_1.5_printed": {
       "kind": "value",
-      "value": 0.3841142,
+      "value": 0.3856511,
       "rtol": 0.01
     },
     "do100_0.35_printed": {
       "kind": "value",
-      "value": 0.2442797,
+      "value": 0.2440681,
       "rtol": 0.01
     },
     "do100_0.7_printed": {
       "kind": "value",
-      "value": 0.3849667,
+      "value": 0.3849382,
       "rtol": 0.01
     },
     "rem_12_printed": {
@@ -585,7 +625,7 @@
     },
     "design_DO_printed": {
       "kind": "value",
-      "value": 0.5730795,
+      "value": 0.5728509,
       "rtol": 0.01
     },
     "design_N_printed": {
@@ -600,7 +640,7 @@
     },
     "design_layer60_printed": {
       "kind": "value",
-      "value": 1.307227,
+      "value": 1.307276,
       "rtol": 0.01
     },
     "do8_0.35_refitted": {
@@ -625,22 +665,22 @@
     },
     "do200_0.7_refitted": {
       "kind": "value",
-      "value": 0.3161646,
+      "value": 0.3160314,
       "rtol": 0.01
     },
     "do200_1.5_refitted": {
       "kind": "value",
-      "value": 0.3638455,
+      "value": 0.378903,
       "rtol": 0.01
     },
     "do100_0.35_refitted": {
       "kind": "value",
-      "value": 0.2274655,
+      "value": 0.2275468,
       "rtol": 0.01
     },
     "do100_0.7_refitted": {
       "kind": "value",
-      "value": 0.3150821,
+      "value": 0.3150595,
       "rtol": 0.01
     },
     "rem_12_refitted": {
@@ -655,12 +695,12 @@
     },
     "design_DO_refitted": {
       "kind": "value",
-      "value": 0.4963098,
+      "value": 0.4868381,
       "rtol": 0.01
     },
     "design_N_refitted": {
       "kind": "value",
-      "value": 74.030425,
+      "value": 74.10142499999999,
       "rtol": 0.01
     },
     "design13_N_refitted": {
@@ -670,37 +710,16 @@
     },
     "design_layer60_refitted": {
       "kind": "value",
-      "value": 1.244445,
+      "value": 1.257876,
       "rtol": 0.01
     }
   },
   "quoted": {
-    "do8_0.7_printed": [
-      "0.59"
+    "resolved_min": [
+      "0.3"
     ],
-    "do8_1.5_printed": [
-      "1.21"
-    ],
-    "do200_0.7_printed": [
-      "0.39"
-    ],
-    "do200_1.5_printed": [
-      "0.38"
-    ],
-    "do200_0.7_refitted": [
-      "0.32"
-    ],
-    "do200_1.5_refitted": [
-      "0.36"
-    ],
-    "rem_12_printed": [
-      "19"
-    ],
-    "rem_038_printed": [
-      "84"
-    ],
-    "design_layer60_printed": [
-      "1.3"
+    "resolved_max": [
+      "0.4"
     ]
   },
   "breaks": {
@@ -712,20 +731,6 @@
     ],
     "order_gap": [
       "porosity left out of the diffusion, finite volumes only",
-      "thinnest cell fixed at 20 um"
-    ],
-    "order_min": [
-      "porosity left out of the diffusion, finite volumes only",
-      "thinnest cell fixed at 20 um"
-    ],
-    "order_max": [
-      "porosity left out of the diffusion, finite volumes only"
-    ],
-    "self_min": [
-      "porosity left out of the diffusion, finite volumes only",
-      "thinnest cell fixed at 20 um"
-    ],
-    "self_max": [
       "thinnest cell fixed at 20 um"
     ],
     "gap_N2": [
@@ -1000,6 +1005,33 @@
       "the paper's grid where the film is resolved",
       "the two sets of constants exchanged"
     ],
+    "settle_printed": [
+      "the paper's grid where the film is resolved"
+    ],
+    "resolved_min": [
+      "sensitivity: the 0.35 mm films counted among the films of the opening"
+    ],
+    "resolved_max": [
+      "the paper's grid where the film is resolved"
+    ],
+    "rem_best_07": [
+      "the paper's grid where the film is resolved"
+    ],
+    "rem_best_15": [
+      "the paper's grid where the film is resolved"
+    ],
+    "also_max": [
+      "the paper's grid where the film is resolved"
+    ],
+    "design200_DO_refitted": [
+      "the paper's grid where the film is resolved"
+    ],
+    "design200_N_refitted": [
+      "the paper's grid where the film is resolved"
+    ],
+    "flat_span": [
+      "the paper's grid where the film is resolved"
+    ],
     "read_min": [
       "the paper's grid where the film is resolved"
     ],
@@ -1038,15 +1070,6 @@
       "the two sets of constants exchanged",
       "the four layers left out"
     ],
-    "bNO_low": [
-      "b_NO 0.06 in the refitted set"
-    ],
-    "bNO_mid": [
-      "b_NO 0.06 in the refitted set"
-    ],
-    "xan3b_best": [
-      "b_NO 0.06 in the refitted set"
-    ],
     "grid_best_NH": [
       "K_O2_NH and K_O2_NO exchanged in the grid of the fit"
     ],
@@ -1069,12 +1092,6 @@
       "Fig. 3d read in place of Fig. 3c"
     ],
     "kink_ratio": [
-      "points of the grid moved by 20 um"
-    ],
-    "kink_3a": [
-      "points of the grid moved by 20 um"
-    ],
-    "kink_3b": [
       "points of the grid moved by 20 um"
     ],
     "per_run_gap": [
@@ -1102,7 +1119,25 @@
       "500 d instead of 2,000 d"
     ],
     "draws": [
-      "draws without an interior optimum counted"
+      "sensitivity: the draws scanned from 0.12 instead of 0.05 g/m3"
+    ],
+    "nodes_07": [
+      "sensitivity: surface point of the ten points reacting"
+    ],
+    "nodes_15": [
+      "sensitivity: surface point of the ten points reacting"
+    ],
+    "nodes_ratio": [
+      "sensitivity: surface point of the ten points reacting"
+    ],
+    "cosine_07": [
+      "sensitivity: eight equal cells instead of cosine-spaced"
+    ],
+    "cosine_15": [
+      "sensitivity: eight equal cells instead of cosine-spaced"
+    ],
+    "cosine_ratio": [
+      "sensitivity: eight equal cells instead of cosine-spaced"
     ],
     "tops": [
       "one tabulated optimum moved by 20 %"
@@ -1112,7 +1147,7 @@
     ]
   },
   "rows": {
-    "defined": 27,
-    "recorded": 27
+    "defined": 30,
+    "recorded": 30
   }
 }

@@ -143,7 +143,10 @@ def faces(L, grid):
 
 def film(p, grid):
     """Film on a named grid. ``("three-point", n)``: equal cells with the second-order surface flux.
-    ``("points", n)``: ``n`` equidistant points that all react, the last one ON the surface."""
+    ``("points", n)``: ``n`` equidistant points that all react, the last one ON the surface.
+    ``("nodes", n)``: ``n`` equidistant points from wall to surface; the surface point carries the value of the
+    liquid and does not react, so there are ``n - 1`` boxes. ``("cosine", n)``: ``n`` cells with cosine-spaced
+    faces, narrow at both walls."""
     if grid[0] == "three-point":
         return Film(p, equal_faces(p.L, grid[1]), surface="three-point")
     if grid[0] == "points":
@@ -151,6 +154,13 @@ def film(p, grid):
         x_f = np.concatenate(([0.0], (z[1:] + z[:-1]) / 2, [p.L]))
         z[0], z[-1] = 1e-6 * p.L, (1 - 1e-6) * p.L  # half boxes at the walls with their point (almost) on the wall
         return Film(p, x_f, x_c=z)
+    if grid[0] == "nodes":
+        z = np.linspace(0, p.L, grid[1])[:-1]
+        x_f = np.concatenate(([0.0], (z[1:] + z[:-1]) / 2, [p.L]))
+        z[0] = 1e-6 * p.L
+        return Film(p, x_f, x_c=z)
+    if grid[0] == "cosine":
+        return Film(p, p.L * (1 - np.cos(np.linspace(0, np.pi, grid[1] + 1))) / 2)
     return Film(p, faces(p.L, grid))
 
 
@@ -418,14 +428,25 @@ def optimum(p, grid, lo=0.12, hi=1.3, m=9, xatol=1e-3, T=2000.0):
 
 
 def fine_optimum(p, n=100, lo=0.12, hi=1.3, T=2000.0):
-    """Optimum on ``n`` thin cells: the scan of :func:`optimum` on 50 cells, then the bounded search on ``n``
-    within 15 % of it; the result must lie inside that range."""
+    """Optimum on ``n`` thin cells.
+
+    :func:`optimum` on 50 cells, then 13 equidistant levels within 15 % of it on ``n`` cells, then a bounded
+    search between the neighbours of the best level. N2 on ``n`` cells has ripples, so the level returned is the
+    better of the search result and the best scanned level. The best scanned level must not be an end of the range.
+    """
     c = optimum(p, ("thin", 50), lo, hi, T=T)["DO"]
-    grid, a, b = ("thin", n), 0.85 * c, 1.15 * c
-    r = minimize_scalar(lambda q: -scan(p, grid, [q], T)[0]["N2"], bounds=(a, b), method="bounded", options=dict(xatol=1e-3))
-    if not r.success or not a + 2e-3 < r.x < b - 2e-3:
-        raise ValueError(f"no interior maximum on {n} cells: {r.x}")
-    return dict(solve(replace(p, DO=float(r.x)), grid, T)[1], DO=float(r.x))
+    grid = ("thin", n)
+    x = np.linspace(0.85 * c, 1.15 * c, 13)
+    v = np.array([o["N2"] for o in scan(p, grid, x, T)])
+    k = int(np.argmax(v))
+    if not 0 < k < len(x) - 1:
+        raise ValueError(f"no interior maximum on {n} cells: {np.round(x, 3)} {np.round(v, 3)}")
+    r = minimize_scalar(lambda q: -scan(p, grid, [q], T)[0]["N2"], bounds=(x[k - 1], x[k + 1]),
+                        method="bounded", options=dict(xatol=1e-3))
+    if not r.success:
+        raise RuntimeError(r.message)
+    q = float(r.x if -r.fun > v[k] else x[k])
+    return dict(solve(replace(p, DO=q), grid, T)[1], DO=q)
 
 
 # ---------------------------------------------------------------- the steady film without cells

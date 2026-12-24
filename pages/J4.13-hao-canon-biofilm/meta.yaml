@@ -26,7 +26,7 @@ reference:
     choice. No PDF and no page image is stored in the repository.
 
 pymrm_min_version: "3.4.1"
-runtime_seconds: 195
+runtime_seconds: 160
 datasets:
   - hao-2002-parameters.csv
   - hao-2002-do-scans.csv
@@ -46,13 +46,14 @@ validation:
 
 adds: >
   Diffusion, reaction, displacement of the organisms and the balance of the liquid in one Newton system with an exact Jacobian, on any list of cell faces, so the
-  coarse and the resolved film are the same model. The judge of the grid is a scipy collocation route, not pymrm. The refit of three constants is this page's.
+  coarse and the resolved film are the same model. The judge is a scipy collocation route for films up to 0.85 mm; at 1.5 mm, where that route has no solution, it is
+  refinement of the grid and the check rows of another finite-volume program. The refit of three constants is this page's.
 
 agreement: >
-  On the paper's ten points the model returns the best oxygen level of Fig. 6 within a tenth at the four thicknesses. On a resolved film the level is lower and rises by at
-  most about a fifth from 0.7 to 1.5 mm. These are calculations compared with calculations. The values are printed on the page and checked by CI.
+  On the paper's ten points the model returns the best oxygen level of Fig. 6 within a tenth at the four thicknesses. On a resolved film the level is lower and, with the printed
+  constants or this page's fit of three of them, rises by at most about a fifth from 0.7 to 1.5 mm at the paper's load and density. These are calculations compared with calculations. The values are printed on the page and checked by CI.
 
 caveats: >
-  K_NO3, the liquid layer, the transport equations and the fate of detached organisms are not printed and are CHOSEN. The refitted set is a fit of three constants, not a
+  The value of K_NO3, the thickness of the liquid layer, the transport equations and the fate of detached organisms are not printed and are CHOSEN. The refitted set is a fit of three constants, not a
   statement about the authors' program: Table AIII prints other values and the anammox curve of Fig. 3b is still missed. The digitised points are results of the paper's
   program, not measurements. A liquid layer on a real film costs oxygen as well. The table of resolved films is computed beforehand by make_film_cases.py.

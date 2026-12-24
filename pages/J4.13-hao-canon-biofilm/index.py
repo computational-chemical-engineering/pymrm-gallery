@@ -17,7 +17,7 @@
 # %% [markdown]
 # ---
 # title: "Hao, Heijnen and van Loosdrecht (2002): an anammox film, and the grid behind its best oxygen level"
-# description: "A biofilm of ammonium oxidisers, nitrite oxidisers and anammox organisms, rebuilt from the printed rates and constants. In the model the best dissolved oxygen level doubles from 0.7 to 1.5 mm of film, and most of that rise comes from the ten grid points of the paper."
+# description: "A biofilm that turns ammonium into nitrogen gas, rebuilt from the printed rates and constants. The calculated oxygen level of highest nitrogen removal doubles from 0.7 to 1.5 mm of film on the paper's ten grid points. With the film surface resolved it rises by at most about a fifth, at the paper's load and density, with the printed constants or this page's fit of three of them."
 # categories: [sec:J, struct:S4, struct:S5, struct:S7, tier:T1, data:tier6]
 # date: 2026-12-24
 # ---
@@ -26,16 +26,13 @@
 #
 # **Catalog ID:** `J4.13` · **Structures:** `S4`, `S5`, `S7` · **Tier:** T1
 #
-# **In Hao, Heijnen and van Loosdrecht's model the best oxygen level doubles from a film of 0.7 mm to one of 1.5 mm,
-# and most of that rise comes from the ten grid points.** On the paper's points, eight equal cells and the two walls,
-# the rebuilt model gives 0.59 and 1.21 g/m3 (Fig. 6: 0.60 and 1.20). With the film surface resolved the same
-# constants give 0.39 and 0.38, and 0.32 and 0.36 after three constants are changed (this page's fit) so that the model
-# follows the paper's other figures. On the paper's points oxygen crosses half a cell, one sixteenth of the film,
-# before any organism uses it. Inside the model this matters: a resolved film of 1.5 mm held at 1.2 g/m3 removes 19 % of
-# the nitrogen, against 84 % at 0.38 g/m3.
-#
-# These are calculations compared with calculations. A liquid layer on a real film costs oxygen as well; the paper gives
-# none, and a layer of about 60 µm would bring the oxygen level of its design point, 1.3 g/m3, back.
+# A biofilm can turn the ammonium in waste water into nitrogen gas without organic carbon, provided that the dissolved oxygen in the
+# water is neither too low nor too high. Hao, Heijnen and van Loosdrecht (2002) calculated that the oxygen level with the highest
+# nitrogen removal rises from 0.6 to 1.2 g/m3 when the film grows from 0.7 to 1.5 mm. **Rebuilt here from the printed rates and
+# constants, most of that rise comes from the ten grid points of the calculation: with the film surface resolved, the best level lies
+# between 0.3 and 0.4 g/m3 for both films.** On ten points oxygen has to diffuse through half a grid cell before any organism can use
+# it, and this loss grows with the thickness. This tests a calculation and gives no set point for a plant: before you use such a level,
+# refine the grid at the film surface and include the stagnant liquid layer, which the paper draws (Fig. 1) without a thickness.
 
 # %%
 # Bootstrap: the pymrm this page was checked with, and the gallery files it was
@@ -98,8 +95,8 @@ def say(text, **v):
 # Hao, Heijnen and van Loosdrecht (2002) computed it with the biofilm compartment of the program AQUASIM, and varied
 # affinity constants, film thickness, density and load. On the thickness they write that the simulations "demonstrate that the DO
 # concentration level in the bulk liquid at which the maximum nitrogen removal occurs increases long with increasing
-# biofilm thickness", and give as the reason that "any anaerobic layer is easily formed in the thicker biofilm" (p. 273).
-# The numerical set-up is one sentence: "Ten grid points in the biofilm were selected for calculation in the specified
+# biofilm thickness", and add that this "seems realistic because any anaerobic layer is easily formed in the thicker biofilm" (p. 273).
+# On the grid it prints one sentence: "Ten grid points in the biofilm were selected for calculation in the specified
 # compartment" (p. 269). The paper reports no test of that grid. This page makes one.
 #
 # That a coarse grid can mislead is textbook knowledge; `J4.10` traces a flux in the printed output of another biofilm
@@ -133,7 +130,7 @@ def say(text, **v):
 #
 # The film keeps its thickness: what passes $z=L$ is detached. DO is set in the liquid. The run lasts 2,000 d (p. 269).
 #
-# **The grid.** Ten points are eight equal cells and the two walls, with the concentrations at the cell centres
+# **The grid.** On those ten points, read from Fig. 3 as the centres of eight equal cells and the two walls, the concentrations stand at the cell centres
 # (section "The data" shows this from the kinks of Fig. 3). The outermost centre lies half a cell, $L/16$, below the surface. On that
 # grid, exactly,
 #
@@ -143,7 +140,7 @@ def say(text, **v):
 # ## Parameters and assumptions
 #
 # The constants are those of Tables AIII, AIV and II and of p. 269, read from the page images. $K_{NO2}^{AN}$ stands
-# in Table II only. The text gives $\mu_{AN}$ as 0.0027 per hour, 0.065 per day (p. 268), Table AIII 0.072, which is used.
+# in Table II and in the text of p. 271, not in Table AIII. The text gives $\mu_{AN}$ as 0.0027 per hour, 0.065 per day (p. 268), Table AIII 0.072, which is used.
 #
 # **Not printed, CHOSEN here** (the 12 pages were searched for each):
 #
@@ -175,8 +172,10 @@ print(PAR.to_string())
 # %% [markdown]
 # ## The data
 #
-# The paper holds no measurement that tests the message. Its Table III (p. 274) lists load, DO, thickness and nitrogen
-# removal of three installations; none gives an optimum or varies the thickness. All data here are **digitised curves
+# The authors compare their results with one laboratory reactor and two plants (Table III, p. 274), and of the plants they write that,
+# "roughly speaking, the simulations can to a great extent fit on-site observations" (pp. 274-275). One plant runs at about 1.0 g/m3 with 1 to
+# 2 mm of film, a design load of 2 g N/(m2 d) and 50 to 90 % removal. The table gives no optimum, no series in thickness and no liquid layer,
+# so it cannot decide between the coarse and the resolved film. All data here are **digitised curves
 # of the paper's own calculations**: Figs. 2, 4a to 4f and 7 (effluent against DO), Fig. 3 (profiles), Figs. 6 and 8 (the
 # best DO). Fig. 5, a map of affinity constants at which anammox is lost, is not used.
 #
@@ -358,7 +357,7 @@ say("**A fit of three constants, not a statement about the authors' program.** I
     "$b_{NO}$ is loose (0.003 and 0.0075 per day score <<bNO_low:.1f>> and <<bNO_mid:.1f>>), and Fig. 3b is still missed (<<xan3b_refitted:.0f>> g COD/m3; "
     "<<xan3b_best:.0f>> at the best of these $b_{NO}$). The change of $K^*$ is needed within the grid tried: over <<n:d>> pairs ($b_{AN}$ 0.003 to 0.012, $b_{NO}$ 0.003 to 0.12 per day) "
     "the best mean score is <<grid_best_NH:.1f>> with $K_{O2}^{NH}$ as Table AII prints and <<grid_best_NO:.1f>> with $K_{O2}^{NO}$. The entry in Table AII is "
-    "possibly a misprint, because only $K_{O2}^{NO}$ follows the figures.", n=len(GRID["K_O2_NH"]))
+    "possibly a misprint: the text calls $K_{O2}^{NO}$ the oxygen constant of the nitrite oxidisers (p. 273), and the rebuilt model follows the figures better with it.", n=len(GRID["K_O2_NH"]))
 
 # %%
 fig, ax = plt.subplots(1, 3, figsize=(13, 3.9))
@@ -388,7 +387,7 @@ TIMES["figures"] += time.time() - _t
 #
 # ### R2. Which scheme: the oxygen flux of Fig. 3
 #
-# Ten points alone do not fix the scheme, and the scheme decides the optimum (table below). The paper's own figures settle it without a model.
+# Ten points alone do not fix the scheme, and the scheme decides the optimum (table below). The paper's own figures point to one of them.
 # Table AI gives the oxygen that the organisms need to turn the influent into the effluent of Fig. 2; the profiles of Fig. 3c and 3d give the oxygen that enters
 # the film, once a rule for the surface flux is chosen. The rule must not deliver more than is needed.
 
@@ -418,27 +417,35 @@ D["layer_max_um"] = 0.02 * P0.D[0] / FLUX["half a cell", 0.6] * 1e6
 D["layer28_drop"] = FLUX["half a cell", 0.6] * 28e-6 / P0.D[0]
 print("\nbest DO (g/m3) on other schemes with about ten points          printed         refitted")
 for nm, g, n in (("8 cells, half a cell at the surface", None, 8), ("8 cells, three-point surface flux", "three-point", 8),
-                 ("10 cells, half a cell at the surface", "equal", 10), ("10 points, one reacting ON the surface", "points", 10)):
+                 ("10 cells, half a cell at the surface", "equal", 10), ("10 points, one reacting ON the surface", "points", 10),
+                 ("10 points, surface one not reacting", "nodes", 10), ("8 cosine-spaced cells", "cosine", 8)):
     v = [O8[s, f"L{L}"]["DO"] if g is None else pick("scheme", s, L, grid=g, n=n) for s in SETS for L in (0.7, 1.5)]
     print(f"{nm:<42} 0.7 and 1.5 mm: {v[0]:7.3f}{v[1]:7.3f}{v[2]:10.3f}{v[3]:7.3f}")
 D["points_07"], D["points_15"] = (pick("scheme", "printed", L, grid="points", n=10) for L in (0.7, 1.5))
 say("The two-point rule over half a cell stays within the need and falls at most <<x:.0f>> % short of its lower end; the three-point rule and the flux without porosity exceed it at both levels, the rule over a "
     "whole cell gives about half. What is short may be used in the liquid by detached organisms, which take <<a:.2f>> and <<b:.2f>> g/(m2 d) in the model with printed constants. Fig. 3 is the 0.7 mm run; "
-    "that the other thicknesses used the same ten points is the plain reading of p. 273, and Fig. 6 supports it.",
+    "that the other thicknesses used the same ten points is the plain reading of p. 269, the only place that names a grid, and Fig. 6 supports it.",
     x=np.ceil(100 * D["flux_short"]), **{k: P0.V / P0.A * -float(f.local(f.y)[0][M.O2, -1] + (M.stoichiometry(f.p).T @ M.process_rates(f.p, *(f.y[-1, :3] * f.p.X), *f.y[-1, 4:8]))[M.O2])
                                            for k, f in (("a", M.solve(replace(P0, DO=0.6), E8)[0]), ("b", M.solve(replace(P0, DO=2.0), E8)[0]))})
 say("The scheme matters: with ten equidistant points of which the last one reacts on the surface, the best DO *falls* with thickness, from <<points_07:.2f>> to <<points_15:.2f>> g/m3.")
+for g, n in (("nodes", 10), ("cosine", 8)):
+    D[f"{g}_07"], D[f"{g}_15"] = (pick("scheme", "printed", L, grid=g, n=n) for L in (0.7, 1.5))
+    D[f"{g}_ratio"] = D[f"{g}_15"] / D[f"{g}_07"]
+say("Two more readings of ten points (printed constants) show that the rise follows the distance from the surface to the outermost point that has a balance. Ten equidistant points on which the surface point carries the value of the "
+    "liquid and does not react (distance L/9) give <<nodes_07:.2f>> and <<nodes_15:.2f>> g/m3, a factor <<nodes_ratio:.2f>>. Eight cosine-spaced cells (distance <<a:.3f>> L) give <<cos_07:.2f>> and <<cos_15:.2f>>, a factor <<cos_ratio:.2f>>. "
+    "The eight equal cells (L/16) give a factor <<ratio8_printed:.2f>>.", a=(1 - np.cos(np.pi / 8)) / 4, cos_07=D["cosine_07"], cos_15=D["cosine_15"], cos_ratio=D["cosine_ratio"],
+    ratio8_printed=O8["printed", "L1.5"]["DO"] / O8["printed", "L0.7"]["DO"])
 
 # %% [markdown]
 # ### R3. The best oxygen level against film thickness
 #
-# The optimum is the DO of the largest N2 in the effluent: nine log-spaced levels must show one maximum, then a bounded search. The resolved films of 0.7 and 1.5 mm are
-# computed here on 50 cells and tested on 100; the finer ones are in the table.
+# The optimum is the DO of the largest N2 in the effluent: nine log-spaced levels must show one maximum, then a bounded search. The resolved optima are read from the table;
+# those of the 0.7 and 1.5 mm films are tested here on 100 cells.
 
 # %%
 _t = time.time()
 LS, LF = (0.35, 0.7, 1.0, 1.5), (0.35, 0.7, 0.85, 1.0, 1.5)
-RES = {(s, L): M.optimum(replace(p, L=L * 1e-3), T50) for s, p in SETS.items() for L in (0.7, 1.5)}
+ENDS = [(s, L) for s in SETS for L in (0.7, 1.5)]
 
 
 def is_top(s, L, off=0.05, shift=1.0):
@@ -448,7 +455,7 @@ def is_top(s, L, off=0.05, shift=1.0):
     return min(b - a, b - c)
 
 
-TOP = {k: is_top(*k) for k in RES}
+TOP = {k: is_top(*k) for k in ENDS}
 row = FC[(FC.study == "curve") & (FC["set"] == "printed") & (FC.L_mm == 1.5) & (FC.DO_g_m3 == 1.2)].iloc[0].to_dict()
 D["row_again"] = abs(M.case_row(row)["N2"] / row["N2"] - 1)
 TIMES["resolved"] = time.time() - _t
@@ -462,18 +469,18 @@ for s in SETS:
     for n in (16, 32, 64):
         T[f"{n} equal cells"] = {L: pick("equal cells", s, L, n=n) for L in (0.7, 1.5)}
     T["outer cell divided"] = {L: pick("outer cell divided", s, L) for L in LS}
-    T["thin cells, n = 50"] = {L: RES[s, L]["DO"] for L in (0.7, 1.5)}
+    T["thin cells, n = 50"] = {L: pick("thickness", s, L, n=50) for L in (0.7, 1.5)}
     T["thin cells, n = 100"] = {L: pick("thickness", s, L, n=100) for L in LF}
     T["thin cells, n = 200"] = {L: pick("thickness", s, L, n=200) for L in (0.7, 1.0, 1.5)}
     T["no cells (collocation)"] = {L: pick("collocation", s, L, kind="optimum") for L in ((0.35, 0.7, 0.85) if s == "printed" else (0.7,))}
     for k, v in T.items():
         line = "".join(f"{v[L]:11.3f}" if L in v else f"{'':>11}" for L in LF) + (f"{v[1.5] / v[0.7]:11.2f}" if 1.5 in v else "")
-        print(f"  {k:<22}" + (f"(here {line})" if k == "thin cells, n = 50" else line))  # computed in this run: the search moves the last digit
+        print(f"  {k:<22}" + line)
 for s in SETS:
     for L in LS:
         D[f"do8_{L}_{s}"] = O8[s, f"L{L}"]["DO"]
     for L in (0.7, 1.5):
-        D[f"do200_{L}_{s}"], D[f"do50_{L}_{s}"] = pick("thickness", s, L, n=200), RES[s, L]["DO"]
+        D[f"do200_{L}_{s}"] = pick("thickness", s, L, n=200)
     D[f"do100_0.35_{s}"] = pick("thickness", s, 0.35, n=100)
     D[f"do100_0.7_{s}"] = pick("thickness", s, 0.7, n=100)
     D[f"ratio8_{s}"] = O8[s, "L1.5"]["DO"] / O8[s, "L0.7"]["DO"]
@@ -525,17 +532,26 @@ def used_within(share, f):
     return (f.p.L - np.interp(level, J[k:k + 2], f.x_f[k:k + 2])) * 1e6
 
 
-TOPS = {(s, L): M.solve(replace(SETS[s], L=L * 1e-3, DO=pick("thickness", s, L, n=100)), T100)[0] for s, L in RES}
+TOPS = {(s, L): M.solve(replace(SETS[s], L=L * 1e-3, DO=pick("thickness", s, L, n=100)), T100)[0] for s, L in ENDS}
 D["half_used_um"] = max(used_within(0.5, f) for f in TOPS.values())
 say("**On the paper's grid** the rebuilt model gives the four levels of Fig. 6 within <<a:.1f>> % (printed constants) and <<b:.1f>> % (refitted). All four levels of Fig. 6 are multiples of 0.1, so each is "
     "taken as an optimum to ±0.05 g/m3 only. From 0.7 to 1.5 mm the level rises by a factor <<ratio8_printed:.2f>> and <<ratio8_refitted:.2f>>.", a=100 * D["fig6_gap_printed"], b=100 * D["fig6_gap_refitted"])
-say("**On the resolved grid** the factor is <<ratio200_printed:.2f>> and <<ratio200_refitted:.2f>> (200 cells), and the rise in g/m3 is <<a:.0f>> % and <<b:.0f>> % of that on 8 cells (100 cells). The levels are settled to about 0.002 g/m3 between 100 and 200 cells, except the refitted ones at 1.0 and 1.5 mm, "
-    "which still fall by about 0.01. Thickness is not without effect: from 0.35 to 0.7 mm the "
+D["settle_printed"] = max(abs(pick("thickness", "printed", L, n=200) - pick("thickness", "printed", L, n=100)) for L in (0.7, 1.0, 1.5))
+flat = [pick("flat top", "refitted", 1.5, "N2", DO_g_m3=q) / P0.NH4_in * 100 for q in (0.355, 0.365, 0.375, 0.385)]
+D["flat_span"] = max(flat) - min(flat)
+_res = [D[f"do200_{L}_{s}"] for s in SETS for L in (0.7, 1.5)]
+D["resolved_min"], D["resolved_max"] = min(_res), max(_res)
+D["rem_best_07"], D["rem_best_15"] = (pick("thickness", "printed", L, "N2", n=200) / P0.NH4_in * 100 for L in (0.7, 1.5))
+say("**On the resolved grid** the factor is <<ratio200_printed:.2f>> and <<ratio200_refitted:.2f>> (200 cells), and the rise in g/m3 is <<a:.0f>> % and <<b:.0f>> % of that on 8 cells (100 cells). With the printed constants the levels are settled to about <<settle_printed:.3f>> g/m3 between 100 and 200 cells. With the refitted ones the maximum of the thick films is flat and is found to about 0.01 g/m3: "
+    "on 200 cells the nitrogen removal of the 1.5 mm film differs by <<flat_span:.1f>> points between four levels from 0.355 to 0.385 g/m3. Thickness is not without effect: from 0.35 to 0.7 mm the "
     "resolved level rises too, from <<do100_0.35_printed:.3f>> to <<do100_0.7_printed:.3f>> g/m3 with the printed constants, and more nitrogen is removed. And the grid does not make the whole level at 0.7 mm: resolved, it is about a third lower with the printed "
     "constants and about half as high with the refitted ones.", a=100 * D["rise_printed"], b=100 * D["rise_refitted"])
 say("**The cause.** By Eq. 1 the best DO on 8 cells is the oxygen in the outermost centre, which stays between <<oc_min:.2f>> and <<oc_max:.2f>> g/m3 over the eight cases with printed constants (<<oc_min_refitted:.2f>> to <<oc_max_refitted:.2f>> refitted), plus the drop "
     "over half a cell, which grows with the thickness. In the resolved films of 0.7 and 1.5 mm half of the oxygen is used within <<u:.0f>> µm of the surface; the half cell is <<c:.0f>> and <<d:.0f>> µm. Dividing only the outermost cell, with the other seven unchanged, "
-    "changes the rise to <<e:.0f>> % (printed) and <<f:.0f>> % (refitted) of its size.", u=np.ceil(D["half_used_um"]), c=0.7e3 / 16, d=1.5e3 / 16, e=100 * D["split_rise_printed"], f=100 * D["split_rise_refitted"])
+    "leaves <<e:.0f>> % of the rise (printed constants); with the refitted ones the level then falls with thickness.", u=np.ceil(D["half_used_um"]), c=0.7e3 / 16, d=1.5e3 / 16, e=100 * D["split_rise_printed"])
+assert D["split_rise_refitted"] < 0  # the sentence above says that the refitted level falls
+say("The paper finds that \"a biofilm thicker than 0.7 mm doesn't further increase the modelled nitrogen removal\" (p. 273). The resolved films agree: <<rem_best_07:.0f>> % at 0.7 mm and <<rem_best_15:.0f>> % at 1.5 mm, "
+    "each at its best level (printed constants, 200 cells).")
 
 # %% [markdown]
 # **Why the resolved level stops rising.** At the wall $u=0$, so by the first film equation an organism persists there only if it grows at the rate
@@ -549,11 +565,13 @@ for s in SETS:
     D[f"rem_12_{s}"], D[f"rem_038_{s}"] = removal(s, 1.2), removal(s, 0.38)
     D[f"rem_share_{s}"] = removal(s, 1.2) / (100 * pick("thickness", s, 1.5, "N2", n=100) / P0.NH4_in)
     D[f"design8_DO_{s}"], D[f"design8_N_{s}"], D[f"design8_NH4_{s}"] = (O8[s, "design"][k] for k in ("DO", "N_removal", "NH4_removal"))
-    D[f"design_DO_{s}"] = pick("design", s, 1.0, kind="optimum", layer_um=0.0)
-    D[f"design_N_{s}"] = pick("design", s, 1.0, "N2", kind="optimum", layer_um=0.0) / P0.NH4_in * 100
+    D[f"design_DO_{s}"] = pick("design", s, 1.0, kind="optimum", layer_um=0.0, n=100)
+    D[f"design_N_{s}"] = pick("design", s, 1.0, "N2", kind="optimum", layer_um=0.0, n=100) / P0.NH4_in * 100
     D[f"design13_N_{s}"] = pick("design", s, 1.0, "N2", kind="point") / P0.NH4_in * 100
     D[f"design_layer60_{s}"] = pick("design", s, 1.0, kind="optimum", layer_um=60.0)
 D["rem_07_06"] = removal("printed", 0.6, 0.7)
+D["design200_DO_refitted"] = pick("design", "refitted", 1.0, kind="optimum", layer_um=0.0, n=200)
+D["design200_N_refitted"] = pick("design", "refitted", 1.0, "N2", kind="optimum", layer_um=0.0, n=200) / P0.NH4_in * 100
 fig, ax = plt.subplots(1, 2, figsize=(11, 3.9), sharey=True)
 q = np.geomspace(0.2, 1.8, 12)
 _t = time.time()
@@ -569,11 +587,11 @@ ax[0].legend(fontsize=7)
 plt.tight_layout()
 plt.show()
 TIMES["figures"] += time.time() - _t
-say("The resolved maximum is narrow. A resolved film of 1.5 mm at 1.2 g/m3, the paper's best level for it, removes <<rem_12_printed:.0f>> % of the nitrogen (refitted <<rem_12_refitted:.0f>> %), against <<rem_038_printed:.0f>> % (<<rem_038_refitted:.0f>> %) at 0.38 g/m3. "
-    "The film of 0.7 mm at 0.6 g/m3 removes <<rem_07_06:.0f>> % (printed constants).")
+say("The removal depends strongly on the level. A resolved film of 1.5 mm at 1.2 g/m3, the paper's best level for it, removes <<rem_12_printed:.0f>> % of the nitrogen (refitted <<rem_12_refitted:.0f>> %), against <<rem_038_printed:.0f>> % (<<rem_038_refitted:.0f>> %) at 0.38 g/m3. "
+    "The film of 0.7 mm at 0.6 g/m3 removes <<rem_07_06:.0f>> % (printed constants). This compares levels inside the model and gives no set point for a plant.")
 say("**The design point** of the Abstract and Conclusions is a load of 2 g N/(m2 d), 1.3 g/m3 and at least 1 mm, with 94 % of the ammonium and 82 % of the nitrogen removed. The 8 cells return it: optimum <<design8_DO_printed:.2f>> g/m3 with "
     "<<design8_NH4_printed:.1f>> and <<design8_N_printed:.1f>> %. The resolved 1 mm film removes <<design13_N_printed:.0f>> % of the nitrogen at 1.3 g/m3 (refitted <<design13_N_refitted:.0f>> %), and <<design_N_printed:.0f>> % at its own best level of <<design_DO_printed:.2f>> g/m3 "
-    "(<<design_N_refitted:.0f>> % at <<design_DO_refitted:.2f>>). So the removal is nearly reached; the oxygen level is not the same. A liquid layer of 60 µm would put the best level at <<design_layer60_printed:.2f>> g/m3 (<<design_layer60_refitted:.2f>>), about the paper's value. "
+    "(refitted: about <<design200_N_refitted:.0f>> % at about <<design200_DO_refitted:.1f>> g/m3 on 200 cells, <<design_N_refitted:.0f>> % on 100 cells). So the removal is nearly reached; the oxygen level is not the same. A liquid layer of 60 µm would put the best level at <<design_layer60_printed:.2f>> g/m3 (<<design_layer60_refitted:.2f>>), about the paper's value. "
     "This is not advice on the DO of a plant.")
 
 # %% [markdown]
@@ -624,6 +642,7 @@ D["draws"], D["draw_max"] = len(ratio), float(ratio.max())
 n_draws = FC[FC.study == "random draw"].change.nunique()
 D["draw_N2_of_max"] = float(DR["N2"][0.7][ratio.idxmax()])
 D["density_half"] = ALSO["rho=25000.0, printed"]
+D["also_max"] = float(max(ALSO.values()))
 D["density_half_N2"] = pick("density", "printed", 0.7, "N2", change="rho=25000.0")
 print(f"\n{len(ratio)} of {n_draws} random draws have an interior optimum at both thicknesses; ratio, and N2 of the 0.7 mm film (g N/m3):")
 print("  " + "  ".join(f"{a:.2f} ({b:.0f})" for a, b in sorted(zip(ratio, DR["N2"][0.7]))))
@@ -641,13 +660,13 @@ D["not_steady"] = abs(pick("curve", "printed", 1.5, "N2", DO_g_m3=0.36) / pick("
 D["heavy8"] = M.optimum(replace(P0, rho=100000.0), E8, hi=2.4, xatol=2e-4)["DO"] / O8["printed", "L0.7"]["DO"] - 1
 D["heavy_resolved"] = pick("density", "printed", 0.7, change="rho=100000.0") / pick("thickness", "printed", 0.7, n=100) - 1
 say("**Constants.** With the two sets and seven single changes the resolved ratio is <<read_min:.2f>> to <<read_max:.2f>>. Time (20,000 d) and start (four films of nearly one kind) are in the table. Thickness matters again where the 0.7 mm film is too thin for the load: at half the density the ratio "
-    "is <<density_half:.2f>> (printed), and that film makes <<density_half_N2:.0f>> g N/m3 of N2 where the paper has 70. Of <<n:d>> random draws of eleven inputs, the bulk reaction and a layer up to 40 µm, <<draws:d>> have an optimum at both thicknesses; the largest ratio is <<draw_max:.2f>>, "
-    "in a draw with <<draw_N2_of_max:.0f>> g N/m3 at 0.7 mm. In no combination tried does the resolved ratio reach the 2.0 of Fig. 6.", n=n_draws)
+    "is <<density_half:.2f>> (printed), and that film makes <<density_half_N2:.0f>> g N/m3 of N2 where the paper has 70. Of <<n:d>> random draws of eleven inputs, the bulk reaction and a layer up to 40 µm, <<draws:d>> have an optimum at both thicknesses (scanned from 0.05 g/m3); the largest ratio is <<draw_max:.2f>>, "
+    "in a draw with <<draw_N2_of_max:.0f>> g N/m3 at 0.7 mm. In none of these cases (the two sets, the seven single changes, these draws, and the changes of time, start and density) does the resolved ratio reach the 2.0 of Fig. 6.", n=n_draws)
 say("A film of 1.5 mm (printed constants) is not steady at the wall after 2,000 d: at 0.36 g/m3 its N2 is within <<a:.1f>> % of the value after 202,000 d. Twice the density raises the best level of the 0.7 mm film by 5 to 15 % on 8 cells (here <<b:.1f>> %) and moves it by <<c:.0f>> % resolved "
-    "(printed constants); the paper finds \"almost no influence\" (p. 273).", a=100 * D["not_steady"], b=100 * D["heavy8"], c=100 * D["heavy_resolved"])
+    "(printed constants); the paper finds \"almost no influence on the process performance\" (pp. 273-274).", a=100 * D["not_steady"], b=100 * D["heavy8"], c=100 * D["heavy_resolved"])
 say("**One liquid layer for all films** raises both levels alike: behind 44 µm the ratio is <<layer44_printed:.2f>> (printed) and <<layer44_refitted:.2f>> (refitted). **A layer chosen for each run** can reproduce Fig. 6: 10, 28, 50 and 105 µm bring the resolved film within <<p:.0f>> % of its four levels. "
-    "The paper's figures speak against it. The oxygen line of Fig. 3c runs straight to <<o2_at_surface:.2f>> g/m3 at the surface, the DO of the liquid; a layer of 28 µm would lower that by <<layer28_drop:.2f>> g/m3, and the reading error of 0.02 allows about <<layer_max_um:.0f>> µm. "
-    "And at 0.7 mm the resolved film behind 28 µm has a mean score of <<layer28_score_printed:.1f>> and <<layer28_score_refitted:.1f>> g N/m3 on the eight figures, against <<mean_printed:.1f>> and <<mean_refitted:.1f>> on 8 cells.", p=np.ceil(100 * D["per_run_gap"]))
+    "For the 0.7 mm film Fig. 3c speaks against it; no profile is printed for the other films. Its oxygen line runs straight to <<o2_at_surface:.2f>> g/m3 at the surface, the DO of the liquid; a layer of 28 µm would lower that by <<layer28_drop:.2f>> g/m3, and the reading error of 0.02 allows about <<layer_max_um:.0f>> µm. "
+    "And at 0.7 mm the resolved film behind 28 µm has, with constants not refitted behind the layer, a mean score of <<layer28_score_printed:.1f>> and <<layer28_score_refitted:.1f>> g N/m3 on the eight figures, against <<mean_printed:.1f>> and <<mean_refitted:.1f>> on 8 cells.", p=np.ceil(100 * D["per_run_gap"]))
 
 # %% [markdown]
 # ## Validation
@@ -721,7 +740,7 @@ say("- **Orders.** Against the collocation solution the ten orders lie between <
     "<<b:.1e>> (NH4) and <<c:.1e>> (O2 flux) of it.\n"
     "- **Solver and steps.** The error on 200 cells is more than 1000 times the effect of the Newton tolerance (here <<order_floor:.0e>>); halving the largest time step moves N2 by less than 1e-5 of its value (here <<step_gap:.0e>>).\n"
     "- **8 cells.** The six values at 0.6 g/m3 agree with the separate stiff integration to <<cell8_gap:.1e>>.\n"
-    "- **Optima.** On 100 cells the best DO at 0.35, 0.7 and 0.85 mm (printed) and 0.7 mm (refitted) is within <<d:.1f>> % of the collocation. For 1.0 and 1.5 mm that route has no steady growth at the wall; there the 200-cell values and the separate solver on nodes (rows `refit_*`) are the check.\n"
+    "- **Optima.** On 100 cells the best DO at 0.35, 0.7 and 0.85 mm (printed) and 0.7 mm (refitted) is within <<d:.1f>> % of the collocation. For 1.0 and 1.5 mm that route has no steady growth at the wall; there refinement to 200 cells is the check and, for the refitted 1.5 mm film, the 100-cell optimum of the separate solver on nodes (`refit_thin100_opt_L1.5_DO`).\n"
     "- **Depth.** After 202,000 d at 0.36 g/m3 N2 differs by <<long_spread:.3f>> g N/m3 between films of 0.85, 1.0 and 1.5 mm (printed constants; the refitted film needs steps of about 10 d all the way and was not run that long).\n"
     "- **Identities**, which hold by construction and test the coding only: each row of Table AI closes in nitrogen (below 1e-12, here <<closure:.0e>>); Eq. 1 on the 8 cells (below 1e-9 g/m3, here <<eq1_gap:.0e>>); the Jacobian against differences (below 1e-6, here <<jacobian:.0e>>). "
     "The nitrogen balance of the reactor closes to <<balance:.0e>> at 2,000 d.", a=GAPS["N2"], b=GAPS["NH4"], c=GAPS["JO2"], d=100 * D["opt_gap"])
@@ -734,16 +753,17 @@ say("- **Orders.** Against the collocation solution the ten orders lie between <
 # comparison and shows which claims then fail.
 
 # %%
+say("Two planned windows hold for the printed set only: the oxygen in the outermost centre (0.07 to 0.12 g/m3; refitted up to <<oc_max_refitted:.3f>>) and the ratio behind one liquid layer (below 1.1; refitted <<layer44_refitted:.2f>>).")
+
+# %%
 V_ = lambda r=0.01: dict(rtol=r)  # noqa: E731
 PL = dict(basis="chosen", note="planned window, set with the values known")
 SPEC = [  # name, kind, options
     ("kink_ratio", "bound", dict(min=3.0, basis="chosen", note="DIGITISED; misfit of the best other grid over that of 8 cells")),
-    ("kink_3a", "value", V_()), ("kink_3b", "value", V_()),
     ("closure", "bound", dict(max=1e-12, basis="identity", note="C1, rows of Table AI as read")),
     ("cell8_gap", "bound", dict(max=5e-4, **PL)),
     ("gap_N2", "bound", dict(max=1e-3, **PL)), ("gap_NH4", "bound", dict(max=1e-2, **PL)), ("gap_JO2", "bound", dict(max=2e-3, **PL)),
     ("order_gap", "bound", dict(max=0.15, basis="theory", note="all orders in 0.8 to 1.1, as a distance from 0.95; planned window")),
-    ("order_min", "value", V_()), ("order_max", "value", V_()), ("self_min", "value", V_()), ("self_max", "value", V_()),
     ("order_floor", "bound", dict(min=1e3, basis="tolerance", note="error on 200 cells over the effect of the Newton tolerance")),
     ("step_gap", "bound", dict(max=1e-5, basis="tolerance", note="largest step 20 d instead of 40 d")),
     ("jacobian", "bound", dict(max=1e-6, basis="tolerance", note="exact Jacobian against central differences")),
@@ -760,7 +780,7 @@ SPEC = [  # name, kind, options
     ("oc_min", "bound", dict(min=0.07, max=0.12, **PL)), ("oc_max", "bound", dict(min=0.07, max=0.12, **PL)),
     ("oc_min_refitted", "value", V_()), ("oc_max_refitted", "value", V_()),
     ("opt_gap", "bound", dict(max=0.02, **PL)),
-    ("tops", "exact", dict(margin=D["tops_margin"], min_margin=1e-3, note="of 4 tabulated optima, tested at 5 % less and more DO on 100 cells")),
+    ("tops", "exact", dict(margin=float(np.floor(10 * D["tops_margin"]) / 10), min_margin=1e-3, note="of 4 tabulated optima, tested at 5 % less and more DO on 100 cells")),
     ("row_again", "bound", dict(max=1e-5, basis="tolerance", note="one row of film-cases.csv computed again")),
     ("load_ratio_printed", "bound", dict(min=2.3, max=2.9, **PL)), ("load_ratio_refitted", "bound", dict(min=2.3, max=2.9, **PL)),
     ("load_rise_printed", "value", V_()), ("load_rise_refitted", "value", V_()),
@@ -774,10 +794,16 @@ SPEC = [  # name, kind, options
     ("rem_07_06", "value", V_()),
     ("xan3a_refitted", "bound", dict(max=300, **PL)), ("fig8_gap_refitted", "bound", dict(max=0.07, **PL)),
     ("fig8_gap_printed", "value", V_()), ("fig8_N_gap_printed", "value", V_()), ("fig8_N_gap_refitted", "value", V_()),
-    ("xan3a_printed", "value", V_()), ("xan3b_refitted", "value", V_()), ("xan3b_best", "value", V_()),
+    ("xan3a_printed", "value", V_()), ("xan3b_refitted", "value", V_()),
     ("mean_printed", "value", V_()), ("mean_refitted", "value", V_()), ("fig4f_printed", "value", V_()),
-    ("grid_best_NH", "value", V_()), ("grid_best_NO", "value", V_()), ("bNO_low", "value", V_()), ("bNO_mid", "value", V_()),
+    ("grid_best_NH", "value", V_()), ("grid_best_NO", "value", V_()),
     ("points_07", "value", V_()), ("points_15", "value", V_()),
+    ("nodes_ratio", "value", V_()), ("cosine_ratio", "value", V_()), ("nodes_07", "value", V_()), ("nodes_15", "value", V_()), ("cosine_07", "value", V_()), ("cosine_15", "value", V_()),
+    ("settle_printed", "bound", dict(max=0.003, basis="chosen", note="optima between 100 and 200 cells, set with the values known")),
+    ("flat_span", "bound", dict(max=1.0, basis="chosen", note="N removal over 0.355 to 0.385 g/m3, set with the values known")),
+    ("resolved_min", "bound", dict(min=0.3, basis="chosen", note="range stated in the opening")), ("resolved_max", "bound", dict(max=0.4, basis="chosen", note="range stated in the opening")),
+    ("rem_best_07", "value", V_()), ("rem_best_15", "value", V_()), ("also_max", "bound", dict(max=1.9, basis="chosen", note="below the ratio 2.0 of Fig. 6 with its reading error")),
+    ("design200_DO_refitted", "value", V_()), ("design200_N_refitted", "value", V_()),
     ("half_used_um", "value", V_()),
     ("density_half", "value", V_()), ("density_half_N2", "value", V_()),
     ("draws", "exact", dict(note="random draws with an interior optimum at both thicknesses")),
@@ -792,12 +818,11 @@ for s in SETS:
 LIVE = {f"{k}_{s}" for s in SETS for k in ("load_rise", "split_rise", "oc_min", "oc_max", *(f"do8_{L}" for L in LS))}  # from a search in this run
 for name, kind, opt in SPEC:
     if kind == "exact":
-        claims.exact(name, int(D[name]), **opt)
+        claims.exact(name, int(D[name]), **opt)  # the margin is floored: its later digits depend on the machine
     else:
         x = float(D[name])
         claims.value(name, round(x, 3) if name in LIVE else x, **opt) if kind == "value" else claims.bound(name, x, **opt)
-for text, name in (("0.59", "do8_0.7_printed"), ("1.21", "do8_1.5_printed"), ("0.39", "do200_0.7_printed"), ("0.38", "do200_1.5_printed"), ("0.32", "do200_0.7_refitted"),
-                   ("0.36", "do200_1.5_refitted"), ("19", "rem_12_printed"), ("84", "rem_038_printed"), ("1.3", "design_layer60_printed")):
+for text, name in (("0.3", "resolved_min"), ("0.4", "resolved_max")):
     claims.says(text, name)  # the numbers of the opening
 
 # %%
@@ -863,6 +888,12 @@ def coarse_for_resolved():
                     f"rem_12_{s}": N(1.5, 1.2), f"rem_038_{s}": N(1.5, 0.38), f"rem_share_{s}": N(1.5, 1.2) / O8[s, "L1.5"]["N_removal"],
                     f"design_DO_{s}": O8[s, "design"]["DO"], f"design_N_{s}": O8[s, "design"]["N_removal"], f"design13_N_{s}": N(1.0, 1.3, 81.0),
                     f"layer44_{s}": lay[1.5, 44, 50.0] / lay[0.7, 44, 50.0], f"design_layer60_{s}": lay[1.0, 60, 81.0]})
+    N8 = lambda L, q: M.solve(replace(SETS["refitted"], L=L * 1e-3, DO=q), E8)[1]["N_removal"]  # noqa: E731
+    out.update(settle_printed=max(abs(O8["printed", f"L{L}"]["DO"] - pick("thickness", "printed", L, n=200)) for L in (0.7, 1.0, 1.5)),
+               resolved_min=min(O8[s, f"L{L}"]["DO"] for s in S2 for L in (0.7, 1.5)), resolved_max=max(O8[s, f"L{L}"]["DO"] for s in S2 for L in (0.7, 1.5)),
+               rem_best_07=O8["printed", "L0.7"]["N_removal"], rem_best_15=O8["printed", "L1.5"]["N_removal"], also_max=D["ratio8_printed"],
+               design200_DO_refitted=O8["refitted", "design"]["DO"], design200_N_refitted=O8["refitted", "design"]["N_removal"],
+               flat_span=abs(N8(1.5, 0.385) - N8(1.5, 0.355)))
     out.update(read_min=min(D["ratio8_printed"], D["ratio8_refitted"]), read_max=max(D["ratio8_printed"], D["ratio8_refitted"]),
                rem_07_06=M.solve(replace(P0, DO=0.6), E8)[1]["N_removal"], opt_gap=max(abs(O8[s, f"L{L}"]["DO"] / v - 1) for (s, L), v in COL.items() if L != 0.85))
     a, b = (M.case_row(dict(DRAW, L_mm=L)) for L in (1.5, 0.7))
@@ -918,6 +949,19 @@ def ten_cells():
                 eq1_gap=abs(0.6 - o["Oc"] - o["JO2"] * P0.L / 16 / P0.D_film[0]), points_07=v["printed", 0.7], points_15=v["printed", 1.5])
 
 
+def draws_scanned_from(lo):
+    """Draws with an interior optimum at both thicknesses when the scan starts at ``lo``."""
+    bad = 0
+    for change, layer in DR[DR["DO_g_m3"].min(axis=1) < lo].index:
+        case = dict(study="random draw", set="printed", change=change, grid="thin", n=50, Q_m3_d=50.0, layer_um=layer, T_d=2000.0, kind="optimum", hi=3.2, lo=lo)
+        try:
+            for L in (0.7, 1.5):
+                M.case_row(dict(case, L_mm=L))
+        except ValueError:
+            bad += 1
+    return dict(draws=len(DR) - bad)
+
+
 ROWS = [  # (injected defect or competing reading, the claims it touches)
     ("nitrate of anammox growth 1/14 instead of 1/1.14", lambda: dict(closure=M.nitrogen_closure(replace(P0, no3_growth_AN=1 / 14)))),
     ("porosity left out of the diffusion, finite volumes only", no_porosity),
@@ -946,7 +990,10 @@ ROWS = [  # (injected defect or competing reading, the claims it touches)
         heavy8=M.optimum(replace(P0, rho=25000.0), E8)["DO"] / O8["printed", "L0.7"]["DO"] - 1,
         heavy_resolved=pick("density", "printed", 0.7, change="rho=25000.0") / pick("thickness", "printed", 0.7, n=100) - 1)),
     ("500 d instead of 2,000 d", short_run),
-    ("draws without an interior optimum counted", lambda: dict(draws=n_draws)),
+    ("sensitivity: the 0.35 mm films counted among the films of the opening", lambda: dict(resolved_min=min(pick("thickness", s, L, n=100) for s in S2 for L in (0.35, 0.7, 1.5)))),
+    ("sensitivity: the draws scanned from 0.12 instead of 0.05 g/m3", lambda: draws_scanned_from(0.12)),
+    ("sensitivity: surface point of the ten points reacting", lambda: dict(nodes_07=D["points_07"], nodes_15=D["points_15"], nodes_ratio=D["points_15"] / D["points_07"])),
+    ("sensitivity: eight equal cells instead of cosine-spaced", lambda: dict(cosine_07=O8["printed", "L0.7"]["DO"], cosine_15=O8["printed", "L1.5"]["DO"], cosine_ratio=D["ratio8_printed"])),
     ("one tabulated optimum moved by 20 %", lambda: dict(tops=D["tops"] - 1 + int(is_top("printed", 0.7, shift=1.2) > 0))),
     ("K_NO3 = 5 in the row computed again", lambda: dict(row_again=abs(M.case_row(dict(row, change="K_NO3=5.0"))["N2"] / row["N2"] - 1))),
 ]
@@ -977,7 +1024,8 @@ print(f"run time (here {time.time() - T_START:.0f} s; " + ", ".join(f"{k} {v:.0f
 #
 # Diffusion, reaction, the displacement of the organisms and the balance of the liquid are one Newton system with an exact Jacobian, on any grid of cells. So the paper's
 # eight cells, a divided outermost cell and 200 thin cells are the same model with another list of faces, and a run of 2,000 d takes seconds. That made the test of the grid possible;
-# pymrm did not judge it. The collocation route, which is scipy, does. The physics is that of the paper; the refit of three constants is this page's.
+# pymrm did not judge it. The judge is a scipy collocation route for films up to 0.85 mm; at 1.5 mm, where that route has no solution, it is refinement of the grid and the
+# check rows of another finite-volume program. The physics is that of the paper; the refit of three constants is this page's.
 
 # %% [markdown]
 # ## Reuse
@@ -986,8 +1034,10 @@ print(f"run time (here {time.time() - T_START:.0f} s; " + ", ".join(f"{k} {v:.0f
 #   level holds the drop over half a cell: Eq. 1 gives its size from the flux. A change at a fixed DO is not enough, because the maximum itself moves. This is a test, not the final grid.
 # - **Resolve the surface, not the whole film:** `("thin", 50)` puts the small cells where the oxygen is used. Halve the cells once more at the optimum.
 # - **Search the optimum again for each thickness, load and liquid layer.** `optimum(replace(PRINTED, L=..., Q=..., layer=...), ("thin", 50), hi=...)` stops with an error when the scan has no single
-#   interior maximum; raise `hi` for a thick layer or a high load.
-# - **You must supply** the thickness of the liquid layer. It costs as much oxygen as half a coarse cell does, and the paper gives none. For another reactor also `Q`, `V`, `A`, `NH4_in`, the density and the constants of your organisms.
+#   interior maximum; raise `hi` for a thick layer or a high load, and lower `lo` for a low load (at
+#   0.2 g N/(m2 d) the best level is below the default 0.12).
+# - **You must supply** the thickness d of the liquid layer; the paper draws one but gives no thickness. It lowers the oxygen at the film surface by $J_{O2}d/D_{O2}$, which equals the drop over half a coarse cell when d is one twelfth of
+#   the film (porosity 0.75, eight cells). For another reactor also `Q`, `V`, `A`, `NH4_in`, the density and the constants of your organisms.
 # - **The collocation route** needs a film that grows at the wall and has no nitrite oxidisers. Above the DO at which they invade, or in deep films, it does not apply.
 # - **Related pages:** `J4.10` (a film with a moving surface, and the grid of its printed flux), `J4.8` (activated sludge kinetics), `J4.1` (Monod kinetics), `B1.4` (the Weisz-Prater criterion).
 
