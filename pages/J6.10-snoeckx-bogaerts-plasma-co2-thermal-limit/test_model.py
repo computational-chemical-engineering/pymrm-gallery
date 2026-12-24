@@ -62,6 +62,13 @@ def test_spreading_against_series(thermo):
     assert abs(eta[1] / route.read(0.1, 0.9)[0] - 1) < 3e-3
 
 
+def test_share_is_a_fraction(thermo):
+    """A share in per cent and an odd number of rings are refused."""
+    for share, n in ((20, 50), (1.0, 50), (0.2, 51)):
+        with pytest.raises(ValueError, match="fraction"):
+            M.HotCore(M.Gas(thermo), share, n)
+
+
 def test_stored_claim(thermo):
     """A stored claim: temperature of the hot share in the opening's example."""
     assert abs(float(M.Gas(thermo).at_x(0.5).T) / load_claims(PAGE)["c6_T"] - 1) < 1e-6

@@ -339,6 +339,8 @@ class HotCore:
 
     # codehealth: allow params -- physical inputs of one model and the arguments of its break rows
     def __init__(self, gas, share, n, ratio=1.0, expo=0.0, *, diffusivity=1.0, nu=1, euler=False, tol=1e-10):
+        if not 0 < share < 1 or n % 2:
+            raise ValueError("share is a fraction between 0 and 1, and n is even")
         self.gas, self.share, self.expo, self.euler, self.tol = gas, share, expo, euler, tol
         self.diffusivity = diffusivity
         self.H_ref, self.T_ref = float(gas.best().H), float(gas.best().T)
