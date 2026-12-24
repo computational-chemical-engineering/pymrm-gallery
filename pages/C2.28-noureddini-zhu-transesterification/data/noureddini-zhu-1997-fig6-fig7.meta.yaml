@@ -1,0 +1,44 @@
+dataset_id: noureddini-zhu-1997-fig6-fig7
+title: Figs. 6 and 7 of Noureddini and Zhu (1997) - log10 of the six rate constants against temperature
+status: complete
+source:
+  authors:
+  - Noureddini, H.
+  - Zhu, D.
+  year: 1997
+  title: Kinetics of transesterification of soybean oil
+  container: Journal of the American Oil Chemists' Society 74(11), 1457-1463
+  doi: 10.1007/s11746-997-0254-2
+  access: Publisher PDF held outside the repository (Zotero library), lawful access. No PDF and no page image is stored
+    in this repository.
+  licence: all rights reserved (facts extracted; no figure or page image is reproduced)
+acquisition:
+  method: digitised
+  figure: Figs. 6 and 7, journal page 1462
+  tool: poppler pdfimages; the CSV is written by the planning script c228_data/make_csv.py (numpy), kept outside the repository
+  procedure: Native 1500 ppi 1-bit bitmap. Axis from the five printed ticks of log K (linear fit). Marker centre read by
+    eye and checked on an enlarged crop of each of the 60 markers.
+  operator: Claude Opus 5.6 (assisted)
+  date: '2026-12-24'
+  estimated_error: +-0.01 in log10 k (4 px at 563 or 571 px per decade, plus a skew of the frame of about 3 px)
+  completeness: all 60 average values; the vertical range bars were not read. In Fig. 7 the k6 marker at 40 C is hidden
+    under the k1 marker (both polylines meet there), so k6 = k1 at that point.
+  resolution: 563 to 571 px per decade (native bitmap 1500 ppi)
+conditions: Methanol to oil 6 to 1, 0.2 wt% NaOH. N_Re = 12400 (Fig. 6) and 6200 (Fig. 7). The axis is labelled Log (K)
+  without a base or unit; base 10 follows from the fold factors printed on p. 1462.
+columns:
+- name: figure
+  unit: '-'
+  description: figure number
+- name: N_Re
+  unit: '-'
+  description: impeller Reynolds number at the start
+- name: constant
+  unit: '-'
+  description: k1 to k6 of Eq. 2
+- name: T_C
+  unit: degC
+  description: temperature
+- name: log10_k
+  unit: '-'
+  description: log10 of the constant in L/(mol min)

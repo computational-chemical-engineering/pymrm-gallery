@@ -1,0 +1,62 @@
+# Page metadata. Validated against models.yaml by scripts/check_metadata.py.
+# models.yaml is canonical; this file must not contradict it.
+id: C2.28
+slug: noureddini-zhu-transesterification
+title: "Noureddini and Zhu (1997): soybean-oil transesterification, and the sign of two activation energies"
+section: C
+status: planned
+tier: T1
+priority: P1
+structures: [S1]
+phases: [liquid]
+
+authors:
+  - name: "PyMRM Gallery contributors"
+    orcid: null
+
+reference:
+  authors: ["Noureddini, H.", "Zhu, D."]
+  year: 1997
+  title: "Kinetics of transesterification of soybean oil"
+  container: "Journal of the American Oil Chemists' Society 74(11), 1457-1463"
+  doi: "10.1007/s11746-997-0254-2"
+  note: >
+    Read from the page images (journal page = PDF page + 1456): Eqs. 2 to 4 and Table 1 (p. 1459), the
+    discussion of the energies (pp. 1460 and 1461), Figs. 3 to 5 (p. 1461), Table 2, the factors between
+    30 and 70 C and Figs. 6 and 7 (p. 1462). Table 2 prints no unit; L/(mol min) follows from Fig. 5.
+    No PDF and no page image is stored in the repository.
+
+pymrm_min_version: "3.4.1"
+runtime_seconds: 80
+datasets:
+  - noureddini-zhu-1997-table1.csv
+  - noureddini-zhu-1997-table2.csv
+  - noureddini-zhu-1997-folds.csv
+  - noureddini-zhu-1997-fig3.csv
+  - noureddini-zhu-1997-fig4.csv
+  - noureddini-zhu-1997-fig5-drawn-curves.csv
+  - noureddini-zhu-1997-fig5-start.csv
+  - noureddini-zhu-1997-fig6-fig7.csv
+  - check_values.csv
+
+validation:
+  - "every row of the check table (scipy integrators, not the page's code) agrees within its rtol before the first result; the rows of Table 1 are arithmetic and guard the transcription only"
+  - "the order of the time march from three levels, and its limit against the check values"
+  - "the equilibrium yield by an algebraic root against a long march"
+  - "the glyceride sum and ester plus methanol, conserved by construction"
+  - "each claim has a break row that moves it"
+
+adds: >
+  Little: a batch of six ordinary differential equations that solve_ivp solves as well. pymrm supplies one
+  implicit march for many sets of constants at once (NumJac, newton) and the root and order checks.
+
+agreement: >
+  Table 1 prints the two activation energies of the last step without a minus sign, while the text on p. 1462 and
+  Figs. 6 and 7 of the same paper show both constants falling with temperature. The page computes the time to 70 % ester yield
+  and the equilibrium yield with both signs between 30 and 70 C. Table 2 does not redraw the model curves of
+  Fig. 5; the cause is not established. The values are printed on the page and checked by CI.
+
+caveats: >
+  The times are calculated from the printed constants, not measured, and start after the slow first region. The unit of the
+  constants, the initial concentration, the 70 % target and the anchor at 50 C are CHOSEN. The figures are
+  digitised. The conversions alone do not settle the sign. One methanol ratio, 30 to 70 C.

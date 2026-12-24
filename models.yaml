@@ -5201,6 +5201,37 @@ models:
           Not on disk, not read. Origin of the glucose constants; the page takes its glucose kinetic parameters from Table 2 of the 2007 paper as printed.
     data: {tier: 2, method: table, status: complete}
     related: [B3.9, C1.5, C2.11, C2.7, C2.8, C2.13]
+
+  - id: C2.28
+    slug: noureddini-zhu-transesterification
+    title: "Noureddini and Zhu (1997): soybean-oil transesterification, and the sign of two activation energies"
+    description: >
+      The three reversible steps from triglyceride to glycerol and methyl esters, with the rate constants and activation
+      energies of Noureddini and Zhu. Table 1 prints the two energies of the last step without a minus sign, while the
+      text on p. 1462 and Figs. 6 and 7 of the same paper show both constants falling with temperature. The page computes what
+      the sign does to the time to 70 % ester yield between 30 and 70 C.
+    section: C
+    status: planned
+    tier: T1
+    priority: P1
+    structures: [S1]
+    phases: [liquid]
+    predicts:
+      - ester yield and glyceride composition against time in an isothermal batch at 6 mol methanol per mol oil
+      - equilibrium ester yield from three ratios of rate constants, 30 to 70 C
+      - time to 70 % ester yield at 30 to 70 C with either sign of the last step's activation energies
+    pymrm_api: [NumJac, newton, checks.find_roots, checks.observed_orders]
+    reference:
+      authors: ["Noureddini, H.", "Zhu, D."]
+      year: 1997
+      container: "Journal of the American Oil Chemists' Society 74(11), 1457-1463"
+      doi: 10.1007/s11746-997-0254-2
+      note: >
+        Read in full from the page images. Tables 1 and 2 are printed; time courses and the rate constants
+        at the other temperatures are figures only. The unit of the rate constants is not printed.
+    data: {tier: 2, method: table, status: complete}
+    related: [C2.26, C1.5, C2.19, C2.8]
+
   - id: D1.1
     slug: froment-fixed-bed-ladder
     title: "Five fixed-bed models on one reactor: how much each transport step shifts the feed limit"
