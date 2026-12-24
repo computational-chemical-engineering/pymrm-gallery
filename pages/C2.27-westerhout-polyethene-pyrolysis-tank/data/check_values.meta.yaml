@@ -16,12 +16,12 @@ source:
 acquisition:
   method: computed by a second script, not by the page
   resolution: "12 significant digits; each row's rtol is the agreement the page must reach"
-  operator: "Claude (assisted): the coordinator's script c227_check_values.py with the plan agent's c227_check_values_v1.py (numpy and scipy: closed forms asserted against the explicit sum over chain lengths, a DOP853 solve of the chain balance, back-substitution of the steady tank and quadrature over exit ages; brentq, minimize_scalar and quad; no pymrm, no page code), 2026-12-24"
+  operator: "Claude (assisted): the coordinator's script c227_check_values.py with the plan agent's c227_check_values_v1.py (numpy and scipy: closed forms asserted against the explicit sum over chain lengths, a DOP853 solve of the chain balance, back-substitution of the steady tank and quadrature of the batch curve weighted with the washout of the tank; brentq, minimize_scalar and quad; no pymrm, no page code), 2026-12-24"
   date: 2026-12-24
   estimated_error: "none beyond floating point; rows at rtol 1e-6 and 1e-5 are limits for L = 1e7 or places of extremes"
 conditions: >
   HDPE at 703 K (430 C) with L = 29 and long chains unless the row name says otherwise; tanks at 95 % conversion.
-  The rows conv_fixed_tau_* are conversions at a fixed melt residence time, which the page uses only as a defect of
+  The rows conv_fixed_tau_* are conversions at a fixed melt turnover time, which the page uses only as a defect of
   the break table.
 notes: "144 rows; the script's output, unchanged."
 columns:

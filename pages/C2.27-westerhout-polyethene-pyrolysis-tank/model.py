@@ -3,7 +3,7 @@
 A chain of ``i`` carbon atoms has ``i - 1`` bonds and every bond breaks with the same rate constant ``k``
 (Westerhout et al. 1997, Eq. 3, one bond type). A piece shorter than ``L`` atoms evaporates at once
 (``L = L_c + 1``). Dimensionless groups: ``y = (L - 1) k t`` for a batch, ``Y = (L - 1) k tau`` with ``tau`` the
-residence time of the melt that leaves a tank, and ``theta = (L - 1) k M / F`` for the melt holdup ``M`` per
+melt turnover time (melt held over melt outflow) of a tank, and ``theta = (L - 1) k M / F`` for the melt holdup ``M`` per
 feed rate ``F``.
 """
 
@@ -54,9 +54,12 @@ class Config:
     sample_min: float = 5.0          # spacing in minutes of the sampled batch curve (13 points up to 60 min)
     cut: float = 0.77                # conversion at which the sampled batch curve stops in the cut run
     direct_shift: int = 0            # error in L given to the direct formula only
+    round: int = 3                   # decimals of the melt fraction in the sampled batch curve
+    power_order: float = 2.0         # order in the melt left of the power law of conversion alone (R6)
 
 
 C0 = Config()
+STOPS = (0.60, 0.75, 0.90)   # conversions at which the batch curve is stopped (R2)
 
 
 # ---------------------------------------------------------------- helpers
@@ -114,7 +117,7 @@ def y_batch(X, L=29, Nn=np.inf):
 
 
 def Y_tank(X, L=29, Nn=np.inf):
-    """Melt residence time ``Y`` of a tank with conversion ``X``."""
+    """Melt turnover time ``Y`` of a tank with conversion ``X``."""
     _fraction(X)
     start_share(L, Nn)
     return one_root(lambda Y: melt_tank(Y, L, Nn) - (1.0 - X), 1e-7, 1e7)
@@ -160,7 +163,7 @@ def tank_design(X, L=29, Nn=np.inf, window=(0.7, 0.9), held="melt"):
     """Holdups for conversion ``X`` by the balance and by two short-cut rules, and what tanks of those holdups convert.
 
     ``rate`` divides ``X`` by the batch rate per melt left at ``X``; ``first`` uses the first-order law that fits
-    the batch over ``window``. With ``held="tau"`` the undersized tanks keep the melt residence time instead of
+    the batch over ``window``. With ``held="tau"`` the undersized tanks keep the melt turnover time instead of
     the melt (the defect of the break table).
     """
     y, Y = y_batch(X, L, Nn), Y_tank(X, L, Nn)
@@ -182,14 +185,38 @@ def tank_size(X, k, L=29, Nn=np.inf):
     return theta_tank(X, L, Nn) / ((L - 1.0) * k)
 
 
+def _weighted_area(t, melt):
+    """Functions ``hold(tau)`` and ``age(tau)`` of a sampled batch curve.
+
+    ``hold`` is the integral of ``melt(t) exp(-t / tau)``, ``age`` the mean of ``t`` under that weight. Between the
+    samples the curve is a monotone cubic (PCHIP), beyond the last sample a first-order decay through the last two.
+    """
+    t, melt = np.asarray(t, dtype=float), np.asarray(melt, dtype=float)
+    if (t[0], melt[0]) != (0.0, 1.0) or np.diff(t).min() <= 0.0 or np.diff(melt).max() >= 0.0 or melt[-1] <= 0.0:
+        raise ValueError("a batch curve from time 0 and melt 1, with rising time and falling positive melt, is needed")
+    f = PchipInterpolator(t, melt)
+    kt = np.log(melt[-2] / melt[-1]) / (t[-1] - t[-2])
+    s = np.linspace(0.0, t[-1], 20001)
+
+    def hold(tau):
+        return simpson(f(s) * np.exp(-s / tau), x=s) + melt[-1] * np.exp(-t[-1] / tau) / (kt + 1.0 / tau)
+
+    def age(tau):
+        a = kt + 1.0 / tau
+        tail = melt[-1] * np.exp(-t[-1] / tau) * (t[-1] / a + 1.0 / a**2)
+        return (simpson(s * f(s) * np.exp(-s / tau), x=s) + tail) / hold(tau)
+    return hold, age
+
+
 def tank_from_batch(t, melt, X):
     """Melt holdup ``M/F`` of a steady stirred tank for conversion ``X``, from a sampled batch curve alone.
 
-    The balance (A) is linear in the chains, so the melt of the tank is the melt of the batch averaged over
-    exponential ages: for a residence time ``tau`` of the melt that leaves, ``M/F`` is the integral of
-    ``melt(t) exp(-t/tau)`` over ``t`` and the conversion is ``1 - M/F / tau``. The root in ``tau`` is searched
-    on a bracket; the curve between the samples is a monotone cubic (PCHIP) and beyond the last sample a first-order
-    decay through the last two samples. No chain length and no rate constant enter.
+    The balance (A) is linear in the chains, so the holdup is the area under the batch curve of melt left against
+    time, each time weighted with ``exp(-t / tau)``, the share of the feed that the melt outflow has not yet carried
+    away: ``M/F`` is the integral of ``melt(t) exp(-t / tau)`` over ``t`` and the conversion is ``1 - M/F / tau``,
+    with ``tau`` the melt turnover time (melt held over melt outflow). The root in ``tau`` is searched on a bracket;
+    the curve between the samples is a monotone cubic (PCHIP) and beyond the last sample a first-order decay
+    through the last two samples. No chain length and no rate constant enter.
 
     Parameters
     ----------
@@ -210,17 +237,26 @@ def tank_from_batch(t, melt, X):
     ValueError
         If the curve does not start at time 0 with melt 1, does not fall, or ``X`` is not between 0 and 1.
     """
-    t, melt = np.asarray(t, dtype=float), np.asarray(melt, dtype=float)
-    if (t[0], melt[0]) != (0.0, 1.0) or np.diff(t).min() <= 0.0 or np.diff(melt).max() >= 0.0 or melt[-1] <= 0.0:
-        raise ValueError("a batch curve from time 0 and melt 1, with rising time and falling positive melt, is needed")
+    hold, _ = _weighted_area(t, melt)
     _fraction(X)
-    f = PchipInterpolator(t, melt)
-    kt = np.log(melt[-2] / melt[-1]) / (t[-1] - t[-2])
-    s = np.linspace(0.0, t[-1], 20001)
-
-    def hold(tau):
-        return simpson(f(s) * np.exp(-s / tau), x=s) + melt[-1] * np.exp(-t[-1] / tau) / (kt + 1.0 / tau)
+    t = np.asarray(t, dtype=float)
     return hold(one_root(lambda tau: hold(tau) / tau - (1.0 - X), 1e-3 * t[-1], 1e5 * t[-1]))
+
+
+def batch_curve_averages(t, melt, X, tau_wrong=None):
+    """Turnover time, mean age of the melt that leaves, and the conversion that a wrong turnover time gives.
+
+    For the tank of ``tank_from_batch(t, melt, X)``: ``tau`` is its melt turnover time ``M/W``, ``age`` the mean age of
+    the melt that leaves it (the mean of ``t`` under the weight ``melt(t) exp(-t / tau)``), and ``X_wrong`` the
+    conversion ``1 - hold(tau_wrong) / tau_wrong`` that the same weighted area returns when the time given to the weight
+    is ``tau_wrong`` (by default the mean stay ``M/F`` of the feed in the melt) instead of the turnover time.
+    """
+    hold, age = _weighted_area(t, melt)
+    _fraction(X)
+    t = np.asarray(t, dtype=float)
+    tau = one_root(lambda q: hold(q) / q - (1.0 - X), 1e-3 * t[-1], 1e5 * t[-1])
+    wrong = hold(tau) if tau_wrong is None else tau_wrong
+    return {"tau": tau, "age": age(tau), "X_wrong": 1.0 - hold(wrong) / wrong}
 
 
 # ---------------------------------------------------------------- side groups (PP, PS)
@@ -363,7 +399,7 @@ class ChainBalance:
         return out, u
 
     def tank(self, Y):
-        """Steady tank at melt residence time ``Y``: ``0 = feed - n + Y breaking``. One linear solve."""
+        """Steady tank at melt turnover time ``Y``: ``0 = feed - n + Y breaking``. One linear solve."""
         f = self.dn @ self.feed.ravel()
         A = -self.dn + Y * self.Jn + self.Js
         return self._solve(lambda q: (f + A @ q, A), self._consistent(self.feed[:, 0]))
@@ -608,14 +644,20 @@ def study_holdup(cfg):
 
 
 def study_age(cfg, data):
-    """R2: the tank from a sampled batch curve by averaging over exponential ages, and from a curve with a constant first 10 %."""
+    """R2: the tank from a sampled batch curve by its area weighted with ``exp(-t / tau)``, from curves that stop early, and from a curve with a constant first 10 %."""
     L, Nn = cfg.L, cfg.feed_rel * cfg.L
     c = (L - 1.0) * bond_constant(data, "HDPE", cfg.T) * 60.0           # 1/min: y = c t
     exact = theta_tank(cfg.target, L, Nn) / c
     t = np.arange(0.0, 60.0 + 1e-9, cfg.sample_min)
-    melt = np.round(melt_batch(c * t, L, Nn), 3)
+    melt = np.round(melt_batch(c * t, L, Nn), cfg.round)
     last = int(np.max(np.nonzero(melt >= 1.0 - cfg.cut)[0]))
     size, cut = tank_from_batch(t, melt, cfg.target), tank_from_batch(t[:last + 1], melt[:last + 1], cfg.target)
+    # the mean stay M/F of the feed in the melt, used as the time of the weight, instead of the turnover time
+    avg = batch_curve_averages(t, melt, cfg.target, tau_wrong=exact)
+    stop = []
+    for x_stop in STOPS:
+        y_s = np.linspace(0.0, y_batch(x_stop, L, Nn), 1500)
+        stop.append(tank_from_batch(y_s, melt_batch(y_s, L, Nn), cfg.target) / c)
     # the model has no constant stretch at the start; the early rule keeps the rate that Eq. (B) has at 10 %
     y = np.linspace(0.0, y_batch(0.9999, L, Nn), 1500)
     m = melt_batch(y, L, Nn)
@@ -628,6 +670,8 @@ def study_age(cfg, data):
     assert abs(dense) < 1e-3, f"the dense batch curve gives the balance only within {dense}"
     return {"r2_age_min": size, "r2_age_gap": abs(size / exact - 1.0), "r2_age_cut_min": cut,
             "r2_age_cut_gap": abs(cut / exact - 1.0), "r2_early_min": tank_from_batch(y_early, m_early, cfg.target) / c,
+            "r2_melt_age_min": avg["age"], "r2_conv_mean_stay": avg["X_wrong"],
+            **{f"r2_stop_{round(100 * x_stop)}_min": v for x_stop, v in zip(STOPS, stop)},
             "_age": (t, melt, last, exact, dense)}
 
 
@@ -686,7 +730,7 @@ def study_times(cfg, data):
 
 
 def study_harmon(cfg, data):
-    """R6: the fits of Harmon et al. as bond constants, the tank they ask for with two ways of matching, and their batch curves averaged over ages."""
+    """R6: the fits of Harmon et al. as bond constants, the tank they ask for with two ways of matching, as printed (a rate of conversion alone), and the weighted area under their batch curves."""
     k4, k5 = (k["HDPE"] for k in table_constants(data, cfg.T))
     c = (cfg.L - 1.0) * k5 * 60
     k_batch = slope(*cfg.window, cfg.L) * c / 60
@@ -701,8 +745,9 @@ def study_harmon(cfg, data):
         tt = harmon_time(0.0, 0.95, fit, cfg.T)
         s, s_t = k79 / k_batch, t_own / tt                   # factors on the bond constant: window match, time to 95 % match
         avg = tank_from_batch(*harmon_curve(fit, cfg.T), X)
+        rule = X * (1.0 - X) / harmon_rate(X, fit, cfg.T)         # batch-rate rule, exact for a rate of conversion alone
         return dict(k79=k79, t95=tt, over_T4=k79 / k4, size=th / s, size_t=th / s_t, conv=convert(s), conv_t=convert(s_t),
-                    age_over_rule=avg / (X * (1.0 - X) / harmon_rate(X, fit, cfg.T)))
+                    age_over_rule=avg / rule, as_printed=rule)
     H = {key: one((A, E, n, m) if cfg.swap_mn else (A, E, m, n)) for key, (A, E, m, n) in data.harmon.items()}
     res = {"_H": H, "r6_conv_T4": convert(k4 / k_batch), "r6_size_T4": th * k_batch / k4 / c}
     for tag, q, f in (("size7", "size", 1 / c), ("conv7", "conv", 1.0), ("size7_t", "size_t", 1 / c), ("conv7_t", "conv_t", 1.0),
@@ -710,6 +755,11 @@ def study_harmon(cfg, data):
         v = [f * h[q] for key, h in H.items() if not (tag == "conv6" and key == HARMON_WORST)]
         res[f"r6_{tag}_lo"], res[f"r6_{tag}_hi"] = min(v), max(v)
     res["r6_size7_t_ratio"] = max(h["size_t"] for h in H.values()) / th
+    # the fits taken as printed: a rate of conversion alone, for which the batch-rate rule is exact (minutes of feed)
+    res["r6_own_lo"], res["r6_own_hi"] = (f(h["as_printed"] / 60 for h in H.values()) for f in (min, max))
+    # a power law of conversion alone, order ``power_order`` in the melt left (unit rate constant): the weighted area over the rule
+    n_p, t_p = cfg.power_order, np.linspace(0.0, 400.0, 6001)
+    res["r6_age_power"] = tank_from_batch(t_p, (1.0 + (n_p - 1.0) * t_p) ** (-1.0 / (n_p - 1.0)), X) / (X * (1.0 - X) / (1.0 - X) ** n_p)
     return res
 
 
@@ -741,7 +791,7 @@ REUSE_CASES = (   # conversion, L, feed (chain length: mass fraction), bond cons
 
 
 def study_reuse(cfg, data):
-    """Reuse: ``tank_size`` on other cases; the pymrm balance at the melt residence time it implies must give ``X``."""
+    """Reuse: ``tank_size`` on other cases; the pymrm balance at the melt turnover time it implies must give ``X``."""
     rows = []
     for X, L, feed, p, T in REUSE_CASES:
         k, Nn = bond_constant(data, p, T), 1.0 / sum(w / i for i, w in feed.items())

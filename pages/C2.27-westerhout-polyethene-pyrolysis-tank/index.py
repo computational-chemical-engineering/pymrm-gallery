@@ -17,7 +17,7 @@
 # %% [markdown]
 # ---
 # title: "Westerhout et al. (1997): polyethene pyrolysis, and why the batch rate does not size a stirred tank"
-# description: "Random chain breaking with evaporation of short fragments, the model Westerhout et al. fitted to polyethene, solved as a balance over chain lengths in a batch and in a stirred tank. At 430 °C and 95 % conversion the tank must hold 21 minutes of feed as melt; the batch rate or a first-order law matched at 70 to 90 % asks for 35 to 40 % less, and a tank of that size converts about half. The batch curve averaged over the ages in the tank gives the right size."
+# description: "Random chain breaking with evaporation of short fragments, the model Westerhout et al. fitted to polyethene, solved as a balance over chain lengths in a batch and in a stirred tank. At 430 °C and 95 % conversion the tank must hold 21 minutes of feed as melt; the batch rate or a first-order law matched at 70 to 90 % asks for 35 to 40 % less, and a tank of that size converts about half. On this model the area under the batch curve of melt left, each time weighted with the washout of the tank, gives the right size."
 # categories: [sec:C, struct:S1, struct:S11, tier:T1, data:tier2]
 # date: 2026-12-24
 # ---
@@ -135,8 +135,10 @@ def say(text, **v):
 # Harmon's Eq. 1 with "$1 + x$" (R1); the older literature was not searched.
 #
 # **Stirred tank (the page's own case).** Feed $F$ (mass per time) enters a well-mixed melt of mass $M$; melt leaves at $W$ and vapour
-# leaves at once. With $\tau = M/W$ and $Y = (L-1)k\tau$ the steady balance is linear in the chains, so its solution is the average of (B)
-# over exponentially distributed ages; for long chains
+# leaves at once. With the melt turnover time $\tau = M/W$ (melt held over melt outflow) and $Y = (L-1)k\tau$ the steady balance is linear in the chains,
+# so its solution is the area under the batch curve (B) of melt left against time, each time weighted with $e^{-t/\tau}$, the share of the feed that the
+# melt outflow has not yet carried away. A tracer that does not evaporate would stay $\tau$ on average; the melt itself is much younger (R2 gives its mean age),
+# because old melt has evaporated. For long chains
 #
 # $$1-\xi = \frac{L}{1+Y} - \frac{L-1}{1+YL/(L-1)}. \tag{C}$$
 #
@@ -145,7 +147,7 @@ def say(text, **v):
 # | quantity | meaning | symbol |
 # |---|---|---|
 # | batch time | time a charge needs to reach the conversion | $t$ |
-# | residence time of the melt that leaves | melt in the tank over melt outflow | $\tau = M/W$ |
+# | melt turnover time | melt in the tank over melt outflow; the mean stay of a tracer that does not evaporate, not the age of the melt that leaves | $\tau = M/W$ |
 # | **melt holdup in minutes of feed** (the *size* on this page) | melt in the tank over feed | $M/F = (1-\xi)\,\tau$ |
 #
 # At 95 % conversion only one twentieth of the feed leaves as melt, so $\tau$ is twenty times $M/F$.
@@ -186,8 +188,8 @@ print(f"conversion asked for {C0.target:.0%}; first-order law fitted to the batc
 # The numbers behind the main message are printed: Tables 5 and 6. Tables 1 and 4, and Tables 1 and 2 of Harmon et al. (2021), serve R3, R5
 # and R6. The conversion curves exist only as figures. Points of Figs. 9 and 11 were digitised from the **drawn
 # model curves** of the paper, and three markers from Fig. 1; none of them is a measurement. The file of Figs. 6, 9, 10 and 11 also holds points
-# of Figs. 6 and 10 that this page does not use. The measured curve of Fig. 6 is a line that merges with the drawn model curve and the first-order line
-# above 60 % conversion; it was not digitised. The check values were computed by a separate script, not by the page.
+# of Figs. 6 and 10 that this page does not use. The paper draws one measured curve (Fig. 6, 440 °C). In the upper part of the conversion range it lies above
+# the drawn model curve and close to the first-order line, and the curves meet near the end of the range; the measured curve was not digitised and this page does not use it. The check values were computed by a separate script, not by the page.
 
 # %%
 for f in ["westerhout-1997-tables-1-2-3.csv", "westerhout-1997-tables-4-5.csv", "harmon-2021-tables-1-2.csv",
@@ -207,7 +209,7 @@ for f in ["westerhout-1997-tables-1-2-3.csv", "westerhout-1997-tables-4-5.csv", 
 #   **fixed melt holdup**. In that tank the overflow is what the vapour leaves, $W = F -$ evaporation, and evaporation depends on the
 #   chains, so the balance is nonlinear; its Jacobian is exact and is compared with central differences below.
 # - **`checks.observed_orders`**, **`checks.check_jacobian`** and **`checks.find_roots`** for the time steps, that Jacobian and every inversion.
-# - **`tank_from_batch`** (plain numpy and scipy): the tank from a sampled batch curve alone, by averaging over exponential ages (R2, Reuse).
+# - **`tank_from_batch`** (plain numpy and scipy): the tank from a sampled batch curve alone, as the area under it weighted with $e^{-t/\tau}$ (R2, Reuse).
 #
 # There is no grid error: chain length is a whole number. Every row of the check table must agree before the Results.
 
@@ -232,9 +234,10 @@ say("**On the chain-breaking model that Westerhout et al. (1997) fitted to polye
     "converts about half of the feed.** In this model the bonds of long carbon chains break at random places, and pieces that are short enough evaporate at once. "
     "With its constants for high-density polyethene at 430 °C a well-mixed tank must hold <<m:.0f>> minutes of feed as melt; the batch rate at 95 % gives <<r:.0f>> minutes, "
     "and a first-order law fitted to the batch at high conversion gives <<f:.0f>>. Fresh long chains keep entering the tank and give little vapour when they break, so its melt "
-    "loses mass more slowly than batch melt of the same conversion; because the chains break independently, the whole batch curve averaged over the residence times in the tank "
-    "does give the right size, without any chain constants. The share that is missing does not depend on the rate constant but the minutes do: other published fits for this "
-    "polymer ask for up to about twice as much melt, and no measured tank was compared.",
+    "loses mass more slowly than batch melt of the same conversion; because the chains break independently, the whole batch curve does give the right size: it is the area under the "
+    "curve of melt left against time, with later times counted less because the melt outflow has by then carried part of the feed away, and it needs no chain constants. "
+    "The share that is missing does not depend on the rate constant but the minutes do: with a bond constant matched to other published fits for high-density polyethene the model "
+    "asks for up to about twice as much melt, and no measured tank was compared.",
     m=B["r2_melt_min"], r=B["r2_rate_min"], f=B["r2_first_min"])
 
 # %% [markdown]
@@ -263,15 +266,15 @@ say("**The balance and the closed form agree.** The pymrm march over 1972 chain 
     "with $L$ = 28 it misses each of them by <<o:.1%>> or more. The closed form lies <<lo:.1%>> to <<hi:.1%>> below the band of Fig. 9, "
     "which the paper draws for four starting weights including the same standard case; the range covers both edges. The paper averages several random runs (p. 1959); why the two figures differ is not established. "
     "With $L$ = 28 instead of 29 the tank of R2 is <<s:.1%>> larger; the shortages below hardly change.\n\n"
-    "**Above 60 % conversion Eq. (B) lies below the drawn curve.** At <<nh:d>> further digitised points between <<h0:.0%>> and <<h1:.0%>> (reading error about <<eh:.0%>> of the rate) the gap of Eq. (B) "
-    "to the drawn curve is <<g90:.1%>> at <<x90:.0%>> conversion and <<g93:.1%>> at <<x93:.0%>>, the last point before the drawn curve ends; the cause is not established. "
+    "**Near the end of the range Eq. (B) lies below the drawn curve.** At <<nh:d>> further digitised points between <<h0:.0%>> and <<h1:.0%>> (reading error up to <<eh:.0%>> of the rate) the gap of Eq. (B) "
+    "to the drawn curve is negative from <<xn:.0%>> conversion on, <<g90:.1%>> at <<x90:.0%>> and <<g93:.1%>> at <<x93:.0%>>, the last point before the drawn curve ends; the cause is not established. "
     "If the drawn curve is taken instead (continued above <<x93:.0%>> with its last ratio to Eq. (B)), the size of a tank asked to convert <<x90:.0%>> by the batch rate moves by the same <<g90:+.1%>> "
-    "(its size is inversely proportional to the rate), and the size by the age average of R2 by <<mt:+.1%>>.\n\n"
+    "(its size is inversely proportional to the rate), and the size by the weighted area of R2 by <<mt:+.1%>>.\n\n"
     "**A slip in the reprint.** At time zero the equation as printed by Harmon et al. (Eq. 1, p. 6766) gives a melt fraction of <<h:.1f>> for chains of 20 000 atoms; with \"$1 + x$\" in the "
     "bracket it gives 1 and equals Eq. (B).",
     g=B["r1_route_gap"], a=B["r1_order_min"], b=B["r1_order_max"], f=B["r1_fig11_L29"], o=B["r1_fig11_L28"], n=len(_g), s=M.tank_size(0.95, K, 28) / M.tank_size(0.95, K, 29) - 1, lo=B["r1_fig9_min"],
     hi=B["r1_fig9_max"], h=B["r1_harmon_eq1_x0"], c0=_X11.min(), c1=_X11.max(), nh=len(_Xh), h0=_Xh.min(), h1=_Xh.max(), eh=float(np.max(_er)),
-    g90=B["r1_fig11_hi_gap_90"], g93=B["r1_fig11_hi_gap_93"], x90=M.FIG11_ASKED[0], x93=M.FIG11_ASKED[1], mt=B["r1_fig11_move_tank_90"])
+    g90=B["r1_fig11_hi_gap_90"], g93=B["r1_fig11_hi_gap_93"], xn=float(_Xh[_gh < 0].min()), x90=M.FIG11_ASKED[0], x93=M.FIG11_ASKED[1], mt=B["r1_fig11_move_tank_90"])
 
 # %% [markdown]
 # ### R2. The stirred tank
@@ -280,17 +283,19 @@ say("**The balance and the closed form agree.** The pymrm march over 1972 chain 
 
 # %%
 say("- **Batch rate.** Read the batch rate at <<x:.0%>> conversion, per amount of melt left, and divide the conversion by it. This is the usual design "
-    "equation of a mixed tank and is exact when the rate depends on conversion alone. Per amount charged the same division gives <<tr:.2f>> h. That is the residence time $\\tau$ of the melt "
-    "that leaves, not $M/F$; built as $M/F$ it would be <<q:.0f>> times the melt that the balance asks for.\n"
+    "equation of a mixed tank and is exact when the rate depends on conversion alone. Per amount charged the same division gives <<tr:.2f>> h. That is the melt turnover time $\\tau = M/W$, "
+    "not $M/F$; built as $M/F$ it would be <<q:.0f>> times the melt that the balance asks for.\n"
     "- **First-order law.** Fit $k_1$ to the batch between <<w0:.0%>> and <<w1:.0%>>, where the paper fits it, and use $M/F = \\xi/k_1$.\n"
-    "- **Age average, exact on this model.** (A) is linear in the chains, so the melt in the tank is the melt of the batch averaged over exponential ages: "
-    "with $m(t) = 1-\\xi_{batch}(t)$ the melt fraction left in the batch, $M/F = \\int_0^\\infty m(t)\\,e^{-t/\\tau}\\,dt$ and $\\xi_{tank} = 1 - (M/F)/\\tau$. "
-    "It needs the batch curve only, no chain length and no rate constant. The area under $m(t)$ is the holdup at which no melt leaves.",
-    x=C0.target, w0=C0.window[0], w1=C0.window[1], tr=B["r2_tau_rate_h"], q=60 * B["r2_tau_rate_h"] / B["r2_melt_min"])
+    "- **Weighted area, exact on this model.** With $m(t) = 1-\\xi_{batch}(t)$ the melt fraction left in the batch, $M/F = \\int_0^\\infty m(t)\\,e^{-t/\\tau}\\,dt$ and "
+    "$\\xi_{tank} = 1 - (M/F)/\\tau$: the area under the curve of melt left against time, each time weighted with $e^{-t/\\tau}$, the share of the feed that the melt outflow "
+    "has not yet carried away; $\\tau$ is the melt turnover time. It is exact because (A) is linear in the chains. It needs the batch curve only, no chain length and no rate constant. "
+    "The area under $m(t)$ without the weight is the holdup at which no melt leaves. A tracer that does not evaporate would stay $\\tau$ = <<tt:.2f>> h on average at <<x:.0%>> conversion; "
+    "the melt that leaves the tank is much younger, <<ag:.1f>> min on average (from the sampled curve below), because old melt has evaporated.",
+    x=C0.target, w0=C0.window[0], w1=C0.window[1], tr=B["r2_tau_rate_h"], q=60 * B["r2_tau_rate_h"] / B["r2_melt_min"], tt=B["r2_tau_h"], ag=B["r2_melt_age_min"])
 
 # %%
 _d = B["_D"][29]
-say("| HDPE, 430 °C, long chains, $L$ = 29 | melt holdup $M/F$, min of feed | too small by | a tank with that holdup converts | residence time of the melt that leaves, at 95 %, h |\n"
+say("| HDPE, 430 °C, long chains, $L$ = 29 | melt holdup $M/F$, min of feed | too small by | a tank with that holdup converts | melt turnover time $M/W$ at 95 %, h |\n"
     "|---|---|---|---|---|\n"
     "| balance over chain lengths | <<m:.1f>> | | 95 % | <<t:.2f>> |\n"
     "| batch rate at 95 % | <<r:.1f>> | <<sr:.0%>> | <<xr:.1%>> | <<tr:.2f>> |\n"
@@ -325,16 +330,16 @@ plt.show()
 
 # %%
 _t, _melt, _last, _exact, _dense = B["_age"]
-print("batch curve sampled for the age average: time, min / melt fraction rounded to three decimals")
+print("batch curve sampled for the weighted area: time, min / melt fraction rounded to three decimals")
 print("  ".join(f"{a:.0f}" for a in _t))
 print("  ".join(f"{a:.3f}" for a in _melt))
-say("**The age average from a sampled batch curve.** `tank_from_batch` takes the <<n:d>> samples above (every <<dt:.0f>> min to <<tm:.0f>> min) and returns <<a:.2f>> min of feed for <<x:.0%>> conversion, "
+say("**The weighted area of a sampled batch curve.** `tank_from_batch` takes the <<n:d>> samples above (every <<dt:.0f>> min to <<tm:.0f>> min) and returns <<a:.2f>> min of feed for <<x:.0%>> conversion, "
     "against <<m:.2f>> from the balance (<<g:.2%>> apart, with no chain length and no constant; the dense curve of Eq. (B) gives it within <<dd:.0e>>). "
     "The same curve stopped at <<xc:.0%>> conversion, its tail continued as a first-order decay through the last two samples, gives <<c:.1f>> min. "
     "The area under the melt curve, <<lim:.1f>> min, is the holdup at which no melt leaves.\n\n"
     "**Where the extrapolation matters.** The model was fitted from 10 to 90 % conversion. Asked for <<x90:.0%>>, the tanks of the two rules convert <<a90:.1%>> and <<b90:.1%>>, "
     "so the message does not need the extrapolation to <<x:.0%>>. The start matters more: the paper reports that experimental curves without a maximum \"showed a constant reaction rate at low conversions\" (p. 1961). "
-    "If the rate stays at the value that Eq. (B) has at 10 % conversion over the first 10 %, the age average for <<x:.0%>> falls from <<m:.1f>> to <<e:.1f>> min.",
+    "If the rate stays at the value that Eq. (B) has at 10 % conversion over the first 10 %, the weighted area for <<x:.0%>> falls from <<m:.1f>> to <<e:.1f>> min.",
     n=len(_t), dt=_t[1], tm=_t[-1], a=B["r2_age_min"], x=C0.target, m=B["r2_melt_min"], g=B["r2_age_gap"], dd=abs(_dense), xc=1 - _melt[_last], c=B["r2_age_cut_min"],
     lim=B["r2_limit_min"], x90=M.TARGETS[2], a90=B["r2_conv_rate_90"], b90=B["r2_conv_first_90"], e=B["r2_early_min"])
 
@@ -364,7 +369,8 @@ say("**Why one point of the batch curve misleads.** On this model the melt loses
     "At 95 % conversion the batch melt is down to <<nb:.1f>> atoms on average, the tank melt to <<nt:.1f>>, because feed keeps arriving. The ratio of the two "
     "lengths is the ratio of the two holdups. Chains longer than 100 atoms make up <<lt:.0%>> of the tank melt and less than 0.01 % of the batch melt (feed of 2000 atoms). "
     "Harmon et al. (p. 6766) already read the deviation from a first-order curve as \"a measure of the change in reactivity of the remaining material\"; "
-    "a tank has a different remaining material. The whole curve does not mislead: averaged over the exponential ages of the melt in the tank it gives Eq. (C).",
+    "a tank has a different remaining material. The same page says of $f(\\alpha)$ (their Eq. 3) that its shape against $\\alpha$ is \"approximately independent of $L$\". "
+    "The whole curve does not mislead: weighted with $e^{-t/\\tau}$ and integrated over time it gives Eq. (C).",
     nb=B["r2_length_batch"], nt=B["r2_length_tank"], lt=B["r2_long_tank"])
 
 # %%
@@ -409,19 +415,24 @@ say("| fit for HDPE, 430 °C | batch, min to 95 % | first-order constant <<w0:.0
     "| Table 5, chain breaking (R2) | <<b:.1f>> | <<t5:.2f>> | <<m:.1f>> | 95 % | <<m:.1f>> | 95 % |\n"
     "| Table 4, first-order law | <<f:.1f>> | 1 | <<s4:.1f>> | <<x4:.0%>> | | |\n" + _rows,
     m=B["r2_melt_min"], b=B["r2_batch_min"], t5=1 / B["_ratio"]["HDPE"], f=B["r6_first_HDPE"], s4=B["r6_size_T4"], x4=B["r6_conv_T4"], w0=C0.window[0], w1=C0.window[1])
-assert min(B["r6_size7_lo"], B["r6_size7_t_lo"]) > B["r2_melt_min"], "the statement that every fit asks for a larger tank no longer holds"
+assert min(B["r6_size7_lo"], B["r6_size7_t_lo"]) > B["r2_melt_min"], "the statement that the model with the constant of every fit asks for a larger tank no longer holds"
+assert B["r6_own_hi"] < B["r2_melt_min"], "taken as printed, a fit no longer asks for less than R2"
 assert min(_H, key=lambda k: _H[k]["conv"]) == M.HARMON_WORST
 say("**The correctly sized tank is only as good as its constant.** The seven fits are for other samples of HDPE, and nothing says that one of them holds for the polymer in the tank. "
-    "Matched on the window, they ask for <<c:.1f>> to <<d:.1f>> min of feed, and the <<m:.0f>> min tank of R2 converts <<a:.1%>> to <<b:.1%>> instead of 95 %, and <<x4:.0%>> with the paper's own "
-    "first-order constant (Table 4). Matched on the time to 95 % instead, they ask for <<ct:.1f>> to <<dt:.1f>> min and the tank converts <<at:.1%>> to <<bt:.1%>>: the choice of the matching "
+    "With the bond constant of each fit matched on the window, the model asks for <<c:.1f>> to <<d:.1f>> min of feed, and the <<m:.0f>> min tank of R2 converts <<a:.1%>> to <<b:.1%>> instead of 95 %, and <<x4:.0%>> with the paper's own "
+    "first-order constant (Table 4). Matched on the time to 95 % instead, it asks for <<ct:.1f>> to <<dt:.1f>> min and the tank converts <<at:.1%>> to <<bt:.1%>>: the choice of the matching "
     "moves both ranges. The lowest conversion of the window match, <<a:.1%>>, belongs to the extended Kissinger fit of Table 2, an analysis of ramped runs only; the other six give <<a6:.0%>> to <<b6:.0%>>. "
     "Harmon et al. find that optimising either $m$ or $n$ gives \"equally good fits\" (p. 6768); these two fits of Table 2 make the tank of R2 convert <<xm:.0%>> and <<xn:.0%>> with the window match. "
     "They also infer a variation of 2.3 times in time between polyethene samples (p. 6768). So the chain balance removes an error of the method, "
-    "of <<sf:.0%>> to <<sr:.0%>> in size for these two rules, and leaves the constants, which can weigh as much. The two add up here: both rules are too small, and every fit asks for a larger tank "
-    "than R2, up to <<ratio:.1f>> times as much when matched on the time to 95 %.",
+    "of <<sf:.0%>> to <<sr:.0%>> in size for these two rules, and leaves the constants, which can weigh as much. The two add up here: both rules are too small, and with the constant of any of the seven fits the model "
+    "asks for a larger tank than R2, up to <<ratio:.1f>> times as much when matched on the time to 95 %.\n\n"
+    "**The same fits, taken as printed.** Their own law is a rate that depends on conversion alone, and for such a rate the batch-rate rule is exact for a mixed tank. With it the seven fits ask for "
+    "<<olo:.1f>> to <<ohi:.1f>> min of feed at <<x:.0%>> conversion, all less than the <<m:.1f>> min of R2. There is no contradiction: the larger tank belongs to the chain model with its constant set to "
+    "reproduce the batch of a fit, the smaller one to the fit's own law, and one batch curve cannot say which of the two describes the melt.",
     m=B["r2_melt_min"], a=B["r6_conv7_lo"], b=B["r6_conv7_hi"], x4=B["r6_conv_T4"], c=B["r6_size7_lo"], d=B["r6_size7_hi"], sf=B["r2_short_first"], sr=B["r2_short_rate"],
     ct=B["r6_size7_t_lo"], dt=B["r6_size7_t_hi"], at=B["r6_conv7_t_lo"], bt=B["r6_conv7_t_hi"], a6=B["r6_conv6_lo"], b6=B["r6_conv6_hi"],
-    xm=_H[2, "m optimized"]["conv"], xn=_H[2, "n optimized"]["conv"], ratio=B["r6_size7_t_ratio"])
+    xm=_H[2, "m optimized"]["conv"], xn=_H[2, "n optimized"]["conv"], ratio=B["r6_size7_t_ratio"],
+    olo=B["r6_own_lo"], ohi=B["r6_own_hi"], x=C0.target)
 
 # %% [markdown]
 # ### R3. The first-order sets of Table 1
@@ -446,7 +457,7 @@ say("The passage reads (p. 1956): \"It is evident from Figure 1 that the reporte
 #
 # Three routes give the tank: the closed form, one steady pymrm solve, and the pymrm march at fixed holdup (R2). The batch has the closed form and the
 # pymrm march. The check table was computed by another script, from the same closed forms, which that script tests against sums over chain lengths, an
-# integration in time and an average over exit ages.
+# integration in time and the integral of the batch curve weighted with the washout of the tank.
 
 # %%
 print("batch, 2000 atoms: relative gap of the melt to Eq. (B) at y = 1, 2, 4")
@@ -500,8 +511,10 @@ SPEC = [  # (name, kind, options)
     ("r2_limit_ratio", "bound", dict(max=1.10, basis=CH, note="holdup of full conversion over that of 95 %, L = 2 to 400")),
     ("r2_holdup_low", "value", V()), ("r2_length_batch", "value", V()), ("r2_length_tank", "value", V()),
     ("r2_conv_rate_90", "value", V()), ("r2_conv_first_90", "value", V()),
-    ("r2_age_min", "value", V()), ("r2_age_gap", "bound", dict(max=2e-3, basis=CH, note="age average of 13 samples, melt rounded to three decimals, against the balance")),
+    ("r2_age_min", "value", V()), ("r2_age_gap", "bound", dict(max=2e-3, basis=CH, note="weighted area under 13 samples of the batch curve, melt rounded to three decimals, against the balance")),
     ("r2_age_cut_min", "value", V()), ("r2_early_min", "value", V()),
+    ("r2_melt_age_min", "value", V()), ("r2_conv_mean_stay", "value", V()),
+    ("r2_stop_60_min", "value", V()), ("r2_stop_75_min", "value", V()), ("r2_stop_90_min", "value", V()),
     ("r2_conv_rate_80", "value", V()), ("r2_conv_first_80", "value", V()), ("r2_conv_rate_99", "value", V()), ("r2_conv_first_99", "value", V()),
     ("r2_sqrt_gap", "value", V(1e-5)),
     ("r2_direct_gap", "bound", dict(max=1e-10, basis="tolerance", note="quadratic against root search")),
@@ -514,7 +527,7 @@ SPEC = [  # (name, kind, options)
     ("r5_printed_HDPE", "value", V()),
     ("r6_first_HDPE", "value", V()), ("r6_size_T4", "value", V()), ("r6_conv_T4", "value", V()),
     *[(n, "value", V()) for n in ("r6_size7_lo", "r6_size7_hi", "r6_conv7_lo", "r6_conv7_hi", "r6_size7_t_lo", "r6_size7_t_hi", "r6_conv7_t_lo", "r6_conv7_t_hi",
-                                  "r6_conv6_lo", "r6_conv6_hi", "r6_age_harmon_lo", "r6_age_harmon_hi")],
+                                  "r6_conv6_lo", "r6_conv6_hi", "r6_age_harmon_lo", "r6_age_harmon_hi", "r6_own_lo", "r6_own_hi", "r6_age_power")],
     ("r6_size7_t_ratio", "bound", dict(min=1.75, max=2.25, basis=CH, note="largest of the seven fits matched on the time to 95 %, over the melt of R2")),
     ("r3_spread_673", "value", V()), ("r3_spread_703", "value", V()), ("r3_spread_723", "value", V()), ("r3_spread_unflagged", "value", V()),
     ("r3_spread_two_digits", "exact", dict(margin=5 - abs(B["r3_spread_703"] - 940), min_margin=1.0, note="r3_spread_703 to two digits; margin to the next rounding")),
@@ -529,6 +542,12 @@ for name, kind, opt in SPEC:
         getattr(claims, kind)(name, float(B[name]), **opt)
 
 # %%
+def _end(cfg):
+    """Conversion of the last sample of the sampled batch curve that the cut run keeps."""
+    _, melt, last = M.run(cfg, D, ("age",))["_age"][:3]
+    return 1.0 - melt[last]
+
+
 ROWS = [  # (label, configuration, studies rerun)
     ("1.99 instead of 2 pieces per break (chain-length balance only)", replace(C0, daughters=1.99, ladder=(400,)), ("march", "routes", "holdup", "reuse")),
     ("backward Euler instead of SDIRK", replace(C0, scheme="euler"), ("march",)),
@@ -536,15 +555,17 @@ ROWS = [  # (label, configuration, studies rerun)
     ("pieces of 28 atoms do not evaporate (L = 28 for 29)", replace(C0, fig_L=28), ("figs",)),
     ("the rejected reading of Fig. 11 replaced by L = 29", replace(C0, fig_L_other=29), ("figs",)),
     ("Harmon Eq. 1 with 1 + x", replace(C0, harmon_one=True), ("figs",)),
-    ("703.15 K instead of 703 K", replace(C0, T=703.15), ("design", "constants")),
-    ("L = 28 in the design", replace(C0, L=28), ("design", "targets", "constants", "age")),
+    ("703.15 K instead of 703 K", replace(C0, T=703.15), ("design", "constants", "age")),
+    ("L = 28 instead of 29 in the design (sensitivity)", replace(C0, L=28), ("design", "targets", "constants", "age")),
     ("first-order law fitted from 0 to 95 %", replace(C0, window=(0.0, 0.95)), ("design", "targets")),
     ("feed chains of L atoms (first-order kinetics)", replace(C0, feed_rel=1.0), ("design", "targets", "age")),
     ("feed chains of 2 L atoms", replace(C0, feed_rel=2.0), ("design",)),
-    ("undersized tank keeps the melt residence time, not the melt", replace(C0, held="tau"), ("design", "targets")),
-    ("80 % conversion asked instead of 95 %", replace(C0, target=0.80), ("design", "age")),
+    ("undersized tank keeps the melt turnover time, not the melt", replace(C0, held="tau"), ("design", "targets")),
+    ("80 % conversion asked instead of 95 % (sensitivity)", replace(C0, target=0.80), ("design", "age")),
     ("batch curve sampled every 30 min instead of 5", replace(C0, sample_min=30.0), ("age",)),
-    ("sampled batch curve stops at 40 % conversion instead of 77 %", replace(C0, cut=0.40), ("age",)),
+    (f"last sample of the cut batch curve at {_end(replace(C0, cut=0.40)):.0%} conversion instead of {_end(C0):.0%}", replace(C0, cut=0.40), ("age",)),
+    ("melt of the sampled batch curve rounded to two decimals instead of three", replace(C0, round=2), ("age",)),
+    ("power law of order 1.5 instead of 2 in the melt left (sensitivity)", replace(C0, power_order=1.5), ("constants",)),
     ("holdup 5 % low instead of 10 %", replace(C0, holdup_change=0.05), ("design",)),
     ("direct formula with L + 1", replace(C0, direct_shift=1), ("targets",)),
     ("march stopped at a change of 0.1", replace(C0, stop_early=0.1), ("holdup",)),
@@ -576,9 +597,9 @@ print(f"run time (here {time.time() - T_START:.1f} s; " + ", ".join(f"{k} {v:.1f
 
 # %%
 _row = {(r_, m_): x_ for r_, m_, x_, _ in BREAK}
-_first, _tau = "feed chains of L atoms (first-order kinetics)", "undersized tank keeps the melt residence time, not the melt"
+_first, _tau = "feed chains of L atoms (first-order kinetics)", "undersized tank keeps the melt turnover time, not the melt"
 say("**Two rows worth reading.** With feed chains of $L$ atoms both rules size the tank correctly: the shortages become 0 (here <<a:.0e>> and <<b:.0e>>). "
-    "And if the undersized tanks are given the residence time of the leaving melt instead of the melt itself, they seem to convert <<c:.1%>> and <<d:.1%>>: "
+    "And if the undersized tanks are given the turnover time $M/W$ instead of the melt itself, they seem to convert <<c:.1%>> and <<d:.1%>>: "
     "the shortfall looks harmless when the wrong quantity is held fixed.",
     a=_row[_first, "r2_short_rate"], b=_row[_first, "r2_short_first"], c=_row[_tau, "r2_conv_rate"], d=_row[_tau, "r2_conv_first"])
 
@@ -592,7 +613,7 @@ say("**Two rows worth reading.** With feed chains of $L$ atoms both rules size t
 #
 # A second and a third route, not the result itself. `NumJac` and `newton` solve the balance over 1972 chain lengths in a batch, in a steady tank and in a tank with fixed
 # melt holdup; the last one shows without the closed form that the undersized tanks end at about half. `checks` measures the order in time, checks the Jacobian and finds the roots.
-# The sizes themselves need only Eqs. (B) and (C). The paper has no stirred tank; that case, the use of the number average of the feed in the closed form, the age average of a batch curve and the comparison of the design rules are worked out on
+# The sizes themselves need only Eqs. (B) and (C). The paper has no stirred tank; that case, the use of the number average of the feed in the closed form, the weighted area under a batch curve and the comparison of the design rules are worked out on
 # this page. The closed form itself is the equation that Harmon et al. credit to Simha and Wall, written as two exponentials. The principle is not new: `A2.8` states for a first-order reaction that the state of
 # mixing does not matter, because the rate is linear, and treats rates for which it does matter. The balance (A) is of the first kind in the chains, though not in the total mass.
 
@@ -615,12 +636,16 @@ for call, text in ((lambda: M.conversion_at_holdup(2.2), "holdup above the limit
         print(f"{text}: ValueError: {err}")
 
 # %%
-say("- **With a batch curve and no chain constants, average the curve instead of reading one point.** Let $m(t)$ be the melt fraction left in the batch. For a residence time $\\tau$ of the leaving melt the tank "
-    "holds $M/F=\\int_0^\\infty m(t)\\,e^{-t/\\tau}\\,dt$ and converts $1-(M/F)/\\tau$; raise $\\tau$ until that is the conversion asked (`tank_from_batch(t, melt, X)`). The area under $m(t)$ is the holdup at which no melt leaves. "
+say("- **With a batch curve and no chain constants, take the weighted area under it instead of reading one point.** Let $m(t)$ be the melt fraction left in the batch. For a melt turnover time $\\tau$ the tank "
+    "holds $M/F=\\int_0^\\infty m(t)\\,e^{-t/\\tau}\\,dt$ and converts $1-(M/F)/\\tau$; raise $\\tau$ until that is the conversion asked (`tank_from_batch(t, melt, X)`). The area under $m(t)$ without the weight is the holdup at which no melt leaves. "
     "This is exact when the chains break independently, as in (A), and for a first-order law. The <<n:d>> sampled points of the batch curve of R2, rounded to three decimals, give <<a:.2f>> min for <<x:.0%>>, against <<m:.2f>> from the balance. "
-    "It is not for a rate that depends on conversion alone: there the batch-rate rule is exact for a mixed tank, and for the seven laws of Harmon et al. at <<T:.0f>> K the average asks for <<lo:.1f>> to <<hi:.1f>> times as much melt as that rule. "
-    "One batch curve cannot tell the two cases apart. It was tried on this model only, not on chains with side groups or two kinds of bonds.\n"
-    "- **Size on the melt holdup, not on the residence time of the melt that leaves.** `tank_size(X, k, L, Nn)` gives the holdup in seconds of feed for a bond constant `k` in 1/s; "
+    "**Follow the batch to <<s75:.0%>> conversion or more:** the curve of R2 stopped at <<s60:.0%>>, <<s75:.0%>> and <<s90:.0%>> conversion gives <<v60:.1f>>, <<v75:.1f>> and <<v90:.1f>> min, against <<m:.1f>> from the balance (dense curve of Eq. (B), 1500 points).\n"
+    "- **Weight with the melt turnover time, not with the mean stay of the feed.** The weight $e^{-t/\\tau}$ needs $\\tau = M/W$ (here <<tt:.2f>> h), not the mean stay $M/F$ of the feed in the melt (<<m:.1f>> min), "
+    "the time usually quoted for a mixed tank: with that time as $\\tau$ the same curve gives a tank that converts <<cs:.0%>> instead of <<x:.0%>>.\n"
+    "- **Not for a rate that depends on conversion alone,** such as an $n$-th order or autocatalytic law in the melt left: there the batch-rate rule is exact for a mixed tank. "
+    "For the seven laws of Harmon et al. at <<T:.0f>> K the weighted area asks for <<lo:.1f>> to <<hi:.1f>> times as much melt as that rule; for a power law of order <<po:.0f>> in the melt left it asks for "
+    "<<pr:.2f>> times as much at <<x:.0%>> conversion, a tank that is too small. One batch curve cannot tell the two cases apart. It was tried on this model only, not on chains with side groups or two kinds of bonds.\n"
+    "- **Size on the melt holdup, not on the melt turnover time.** `tank_size(X, k, L, Nn)` gives the holdup in seconds of feed for a bond constant `k` in 1/s; "
     "`conversion_at_holdup(theta, L, Nn)` gives the conversion of an existing tank, with $\\theta = (L-1)k\\,M/F$. Both stop with an error on the inputs listed above. "
     "For a mixture of chain lengths `Nn` is the number average, not the weight average.\n"
     "- **Leave room for the constant.** Run your tank with the slowest constant that you cannot exclude (R6), at your own temperature. On this model extra melt costs no conversion: the level falls until all feed evaporates. This is not a design rule: a real melt leaves residue, which nothing removes when no melt flows out, "
@@ -630,9 +655,11 @@ say("- **With a batch curve and no chain constants, average the curve instead of
     "- **The tank functions count no side groups and one kind of bond.**\n"
     "- **Do not use Table 5 in a first-order law** (R5).\n"
     "- **Related pages:** `A2.8` treats a mixed reactor for a power-law rate of one component, where the state of mixing matters; here the balance is linear in the chains, so it does not, and what differs from the batch is the "
-    "chain lengths in the melt, which the age average accounts for. `J5.7` solves the balance over chain lengths for growth, this page for breaking. `B3.9` (competing paths in wood pyrolysis), `C1.5` (reporting $k_0$ and $E$), "
+    "chain lengths in the melt, which the weighted area accounts for. `J5.7` solves the balance over chain lengths for growth, this page for breaking. `B3.9` (competing paths in wood pyrolysis), `C1.5` (reporting $k_0$ and $E$), "
     "`C2.19` and `C2.28` (other printed rate constants tested against their own papers).",
     n=len(B["_age"][0]), a=B["r2_age_min"], x=C0.target, m=B["r2_melt_min"], T=C0.T, lo=B["r6_age_harmon_lo"], hi=B["r6_age_harmon_hi"],
+    s60=M.STOPS[0], s75=M.STOPS[1], s90=M.STOPS[2], v60=B["r2_stop_60_min"], v75=B["r2_stop_75_min"], v90=B["r2_stop_90_min"],
+    tt=B["r2_tau_h"], cs=B["r2_conv_mean_stay"], po=C0.power_order, pr=B["r6_age_power"],
     **{n_: M.tank_size(0.95, K, L) / 60 for n_, L in (("a1", 25), ("b1", 29), ("c1", 33))})
 
 # %% [markdown]

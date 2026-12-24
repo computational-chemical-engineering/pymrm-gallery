@@ -253,7 +253,7 @@
       "value": 0.0006535517055028528,
       "max": 0.002,
       "basis": "chosen",
-      "note": "age average of 13 samples, melt rounded to three decimals, against the balance"
+      "note": "weighted area under 13 samples of the batch curve, melt rounded to three decimals, against the balance"
     },
     "r2_age_cut_min": {
       "kind": "value",
@@ -263,6 +263,31 @@
     "r2_early_min": {
       "kind": "value",
       "value": 18.60300601804189,
+      "rtol": 1e-06
+    },
+    "r2_melt_age_min": {
+      "kind": "value",
+      "value": 15.83955318383531,
+      "rtol": 1e-06
+    },
+    "r2_conv_mean_stay": {
+      "kind": "value",
+      "value": 0.4337032410983406,
+      "rtol": 1e-06
+    },
+    "r2_stop_60_min": {
+      "kind": "value",
+      "value": 21.472165030795317,
+      "rtol": 1e-06
+    },
+    "r2_stop_75_min": {
+      "kind": "value",
+      "value": 21.073614205903453,
+      "rtol": 1e-06
+    },
+    "r2_stop_90_min": {
+      "kind": "value",
+      "value": 20.880570686637476,
       "rtol": 1e-06
     },
     "r2_conv_rate_80": {
@@ -427,6 +452,21 @@
       "value": 2.783643315344892,
       "rtol": 1e-06
     },
+    "r6_own_lo": {
+      "kind": "value",
+      "value": 7.533925477464331,
+      "rtol": 1e-06
+    },
+    "r6_own_hi": {
+      "kind": "value",
+      "value": 19.881274414107494,
+      "rtol": 1e-06
+    },
+    "r6_age_power": {
+      "kind": "value",
+      "value": 0.20115712495954158,
+      "rtol": 1e-06
+    },
     "r6_size7_t_ratio": {
       "kind": "bound",
       "value": 1.9380547825932812,
@@ -584,88 +624,88 @@
     ],
     "r2_batch_min": [
       "703.15 K instead of 703 K",
-      "L = 28 in the design",
+      "L = 28 instead of 29 in the design (sensitivity)",
       "feed chains of L atoms (first-order kinetics)",
       "feed chains of 2 L atoms",
-      "80 % conversion asked instead of 95 %"
+      "80 % conversion asked instead of 95 % (sensitivity)"
     ],
     "r2_melt_min": [
       "703.15 K instead of 703 K",
-      "L = 28 in the design",
+      "L = 28 instead of 29 in the design (sensitivity)",
       "feed chains of L atoms (first-order kinetics)",
       "feed chains of 2 L atoms",
-      "80 % conversion asked instead of 95 %"
+      "80 % conversion asked instead of 95 % (sensitivity)"
     ],
     "r2_rate_min": [
       "703.15 K instead of 703 K",
-      "L = 28 in the design",
+      "L = 28 instead of 29 in the design (sensitivity)",
       "feed chains of L atoms (first-order kinetics)",
       "feed chains of 2 L atoms",
-      "80 % conversion asked instead of 95 %"
+      "80 % conversion asked instead of 95 % (sensitivity)"
     ],
     "r2_first_min": [
       "703.15 K instead of 703 K",
-      "L = 28 in the design",
+      "L = 28 instead of 29 in the design (sensitivity)",
       "first-order law fitted from 0 to 95 %",
       "feed chains of L atoms (first-order kinetics)",
       "feed chains of 2 L atoms",
-      "80 % conversion asked instead of 95 %"
+      "80 % conversion asked instead of 95 % (sensitivity)"
     ],
     "r2_limit_min": [
       "703.15 K instead of 703 K",
-      "L = 28 in the design",
+      "L = 28 instead of 29 in the design (sensitivity)",
       "feed chains of L atoms (first-order kinetics)",
       "feed chains of 2 L atoms"
     ],
     "r2_tau_h": [
       "703.15 K instead of 703 K",
-      "L = 28 in the design",
+      "L = 28 instead of 29 in the design (sensitivity)",
       "feed chains of L atoms (first-order kinetics)",
       "feed chains of 2 L atoms",
-      "80 % conversion asked instead of 95 %"
+      "80 % conversion asked instead of 95 % (sensitivity)"
     ],
     "r2_tau_rate_h": [
       "703.15 K instead of 703 K",
-      "L = 28 in the design",
+      "L = 28 instead of 29 in the design (sensitivity)",
       "feed chains of L atoms (first-order kinetics)",
       "feed chains of 2 L atoms",
-      "80 % conversion asked instead of 95 %"
+      "80 % conversion asked instead of 95 % (sensitivity)"
     ],
     "r2_tau_first_h": [
       "703.15 K instead of 703 K",
-      "L = 28 in the design",
+      "L = 28 instead of 29 in the design (sensitivity)",
       "first-order law fitted from 0 to 95 %",
       "feed chains of L atoms (first-order kinetics)",
       "feed chains of 2 L atoms",
-      "80 % conversion asked instead of 95 %"
+      "80 % conversion asked instead of 95 % (sensitivity)"
     ],
     "r2_conv_rate": [
-      "L = 28 in the design",
+      "L = 28 instead of 29 in the design (sensitivity)",
       "feed chains of L atoms (first-order kinetics)",
       "feed chains of 2 L atoms",
-      "undersized tank keeps the melt residence time, not the melt",
-      "80 % conversion asked instead of 95 %"
+      "undersized tank keeps the melt turnover time, not the melt",
+      "80 % conversion asked instead of 95 % (sensitivity)"
     ],
     "r2_conv_first": [
-      "L = 28 in the design",
+      "L = 28 instead of 29 in the design (sensitivity)",
       "first-order law fitted from 0 to 95 %",
       "feed chains of L atoms (first-order kinetics)",
       "feed chains of 2 L atoms",
-      "undersized tank keeps the melt residence time, not the melt",
-      "80 % conversion asked instead of 95 %"
+      "undersized tank keeps the melt turnover time, not the melt",
+      "80 % conversion asked instead of 95 % (sensitivity)"
     ],
     "r2_short_rate": [
-      "L = 28 in the design",
+      "L = 28 instead of 29 in the design (sensitivity)",
       "feed chains of L atoms (first-order kinetics)",
       "feed chains of 2 L atoms",
-      "80 % conversion asked instead of 95 %"
+      "80 % conversion asked instead of 95 % (sensitivity)"
     ],
     "r2_short_first": [
-      "L = 28 in the design",
+      "L = 28 instead of 29 in the design (sensitivity)",
       "first-order law fitted from 0 to 95 %",
       "feed chains of L atoms (first-order kinetics)",
       "feed chains of 2 L atoms",
-      "80 % conversion asked instead of 95 %"
+      "80 % conversion asked instead of 95 % (sensitivity)"
     ],
     "r2_short_rate_lo": [
       "feed chains of L atoms (first-order kinetics)",
@@ -688,41 +728,102 @@
     "r2_conv_rate_hi": [
       "feed chains of L atoms (first-order kinetics)",
       "feed chains of 2 L atoms",
-      "undersized tank keeps the melt residence time, not the melt"
+      "undersized tank keeps the melt turnover time, not the melt"
     ],
     "r2_conv_first_hi": [
       "first-order law fitted from 0 to 95 %",
       "feed chains of L atoms (first-order kinetics)",
       "feed chains of 2 L atoms",
-      "undersized tank keeps the melt residence time, not the melt"
+      "undersized tank keeps the melt turnover time, not the melt"
     ],
     "r2_conv_lo": [
       "feed chains of L atoms (first-order kinetics)",
       "feed chains of 2 L atoms",
-      "undersized tank keeps the melt residence time, not the melt",
-      "80 % conversion asked instead of 95 %"
+      "undersized tank keeps the melt turnover time, not the melt",
+      "80 % conversion asked instead of 95 % (sensitivity)"
     ],
     "r2_limit_ratio": [
-      "80 % conversion asked instead of 95 %"
+      "80 % conversion asked instead of 95 % (sensitivity)"
     ],
     "r2_holdup_low": [
-      "L = 28 in the design",
+      "L = 28 instead of 29 in the design (sensitivity)",
       "feed chains of L atoms (first-order kinetics)",
       "feed chains of 2 L atoms",
-      "80 % conversion asked instead of 95 %",
+      "80 % conversion asked instead of 95 % (sensitivity)",
       "holdup 5 % low instead of 10 %"
     ],
     "r2_length_batch": [
-      "L = 28 in the design",
+      "L = 28 instead of 29 in the design (sensitivity)",
       "feed chains of L atoms (first-order kinetics)",
       "feed chains of 2 L atoms",
-      "80 % conversion asked instead of 95 %"
+      "80 % conversion asked instead of 95 % (sensitivity)"
     ],
     "r2_length_tank": [
-      "L = 28 in the design",
+      "L = 28 instead of 29 in the design (sensitivity)",
       "feed chains of L atoms (first-order kinetics)",
       "feed chains of 2 L atoms",
-      "80 % conversion asked instead of 95 %"
+      "80 % conversion asked instead of 95 % (sensitivity)"
+    ],
+    "r2_age_min": [
+      "703.15 K instead of 703 K",
+      "L = 28 instead of 29 in the design (sensitivity)",
+      "feed chains of L atoms (first-order kinetics)",
+      "80 % conversion asked instead of 95 % (sensitivity)",
+      "batch curve sampled every 30 min instead of 5",
+      "melt of the sampled batch curve rounded to two decimals instead of three"
+    ],
+    "r2_age_gap": [
+      "batch curve sampled every 30 min instead of 5",
+      "melt of the sampled batch curve rounded to two decimals instead of three"
+    ],
+    "r2_age_cut_min": [
+      "703.15 K instead of 703 K",
+      "L = 28 instead of 29 in the design (sensitivity)",
+      "feed chains of L atoms (first-order kinetics)",
+      "80 % conversion asked instead of 95 % (sensitivity)",
+      "batch curve sampled every 30 min instead of 5",
+      "last sample of the cut batch curve at 24% conversion instead of 76%",
+      "melt of the sampled batch curve rounded to two decimals instead of three"
+    ],
+    "r2_early_min": [
+      "703.15 K instead of 703 K",
+      "L = 28 instead of 29 in the design (sensitivity)",
+      "feed chains of L atoms (first-order kinetics)",
+      "80 % conversion asked instead of 95 % (sensitivity)"
+    ],
+    "r2_melt_age_min": [
+      "703.15 K instead of 703 K",
+      "L = 28 instead of 29 in the design (sensitivity)",
+      "feed chains of L atoms (first-order kinetics)",
+      "80 % conversion asked instead of 95 % (sensitivity)",
+      "batch curve sampled every 30 min instead of 5",
+      "melt of the sampled batch curve rounded to two decimals instead of three"
+    ],
+    "r2_conv_mean_stay": [
+      "703.15 K instead of 703 K",
+      "L = 28 instead of 29 in the design (sensitivity)",
+      "feed chains of L atoms (first-order kinetics)",
+      "80 % conversion asked instead of 95 % (sensitivity)",
+      "batch curve sampled every 30 min instead of 5",
+      "melt of the sampled batch curve rounded to two decimals instead of three"
+    ],
+    "r2_stop_60_min": [
+      "703.15 K instead of 703 K",
+      "L = 28 instead of 29 in the design (sensitivity)",
+      "feed chains of L atoms (first-order kinetics)",
+      "80 % conversion asked instead of 95 % (sensitivity)"
+    ],
+    "r2_stop_75_min": [
+      "703.15 K instead of 703 K",
+      "L = 28 instead of 29 in the design (sensitivity)",
+      "feed chains of L atoms (first-order kinetics)",
+      "80 % conversion asked instead of 95 % (sensitivity)"
+    ],
+    "r2_stop_90_min": [
+      "703.15 K instead of 703 K",
+      "L = 28 instead of 29 in the design (sensitivity)",
+      "feed chains of L atoms (first-order kinetics)",
+      "80 % conversion asked instead of 95 % (sensitivity)"
     ],
     "r5_printed_HDPE": [
       "703.15 K instead of 703 K",
@@ -734,53 +835,53 @@
     ],
     "r6_size_T4": [
       "703.15 K instead of 703 K",
-      "L = 28 in the design",
+      "L = 28 instead of 29 in the design (sensitivity)",
       "Tables 4 and 5 compared at 673 K"
     ],
     "r6_conv_T4": [
       "703.15 K instead of 703 K",
-      "L = 28 in the design",
+      "L = 28 instead of 29 in the design (sensitivity)",
       "Tables 4 and 5 compared at 673 K"
     ],
     "r6_size7_lo": [
       "703.15 K instead of 703 K",
-      "L = 28 in the design",
+      "L = 28 instead of 29 in the design (sensitivity)",
       "Tables 4 and 5 compared at 673 K",
       "exponents m and n of Harmon Eq. 6 swapped"
     ],
     "r6_size7_hi": [
       "703.15 K instead of 703 K",
-      "L = 28 in the design",
+      "L = 28 instead of 29 in the design (sensitivity)",
       "Tables 4 and 5 compared at 673 K",
       "exponents m and n of Harmon Eq. 6 swapped"
     ],
     "r6_conv7_lo": [
       "703.15 K instead of 703 K",
-      "L = 28 in the design",
+      "L = 28 instead of 29 in the design (sensitivity)",
       "Tables 4 and 5 compared at 673 K",
       "exponents m and n of Harmon Eq. 6 swapped"
     ],
     "r6_conv7_hi": [
       "703.15 K instead of 703 K",
-      "L = 28 in the design",
+      "L = 28 instead of 29 in the design (sensitivity)",
       "Tables 4 and 5 compared at 673 K",
       "exponents m and n of Harmon Eq. 6 swapped"
     ],
     "r6_size7_t_lo": [
       "703.15 K instead of 703 K",
-      "L = 28 in the design",
+      "L = 28 instead of 29 in the design (sensitivity)",
       "Tables 4 and 5 compared at 673 K",
       "exponents m and n of Harmon Eq. 6 swapped"
     ],
     "r6_size7_t_hi": [
       "703.15 K instead of 703 K",
-      "L = 28 in the design",
+      "L = 28 instead of 29 in the design (sensitivity)",
       "Tables 4 and 5 compared at 673 K",
       "exponents m and n of Harmon Eq. 6 swapped"
     ],
     "r6_conv7_t_lo": [
       "703.15 K instead of 703 K",
-      "L = 28 in the design",
+      "L = 28 instead of 29 in the design (sensitivity)",
       "Tables 4 and 5 compared at 673 K",
       "exponents m and n of Harmon Eq. 6 swapped"
     ],
@@ -791,13 +892,13 @@
     ],
     "r6_conv6_lo": [
       "703.15 K instead of 703 K",
-      "L = 28 in the design",
+      "L = 28 instead of 29 in the design (sensitivity)",
       "Tables 4 and 5 compared at 673 K",
       "exponents m and n of Harmon Eq. 6 swapped"
     ],
     "r6_conv6_hi": [
       "703.15 K instead of 703 K",
-      "L = 28 in the design",
+      "L = 28 instead of 29 in the design (sensitivity)",
       "Tables 4 and 5 compared at 673 K",
       "exponents m and n of Harmon Eq. 6 swapped"
     ],
@@ -807,66 +908,58 @@
     "r6_age_harmon_hi": [
       "exponents m and n of Harmon Eq. 6 swapped"
     ],
+    "r6_own_lo": [
+      "703.15 K instead of 703 K",
+      "Tables 4 and 5 compared at 673 K",
+      "exponents m and n of Harmon Eq. 6 swapped"
+    ],
+    "r6_own_hi": [
+      "703.15 K instead of 703 K",
+      "Tables 4 and 5 compared at 673 K",
+      "exponents m and n of Harmon Eq. 6 swapped"
+    ],
+    "r6_age_power": [
+      "power law of order 1.5 instead of 2 in the melt left (sensitivity)"
+    ],
     "r6_size7_t_ratio": [
       "Tables 4 and 5 compared at 673 K",
       "exponents m and n of Harmon Eq. 6 swapped"
     ],
     "r2_conv_rate_90": [
-      "L = 28 in the design",
+      "L = 28 instead of 29 in the design (sensitivity)",
       "feed chains of L atoms (first-order kinetics)",
-      "undersized tank keeps the melt residence time, not the melt"
+      "undersized tank keeps the melt turnover time, not the melt"
     ],
     "r2_conv_first_90": [
-      "L = 28 in the design",
+      "L = 28 instead of 29 in the design (sensitivity)",
       "first-order law fitted from 0 to 95 %",
       "feed chains of L atoms (first-order kinetics)",
-      "undersized tank keeps the melt residence time, not the melt"
-    ],
-    "r2_age_min": [
-      "L = 28 in the design",
-      "feed chains of L atoms (first-order kinetics)",
-      "80 % conversion asked instead of 95 %",
-      "batch curve sampled every 30 min instead of 5"
-    ],
-    "r2_age_gap": [
-      "batch curve sampled every 30 min instead of 5"
-    ],
-    "r2_age_cut_min": [
-      "L = 28 in the design",
-      "feed chains of L atoms (first-order kinetics)",
-      "80 % conversion asked instead of 95 %",
-      "batch curve sampled every 30 min instead of 5",
-      "sampled batch curve stops at 40 % conversion instead of 77 %"
-    ],
-    "r2_early_min": [
-      "L = 28 in the design",
-      "feed chains of L atoms (first-order kinetics)",
-      "80 % conversion asked instead of 95 %"
+      "undersized tank keeps the melt turnover time, not the melt"
     ],
     "r2_conv_rate_80": [
-      "L = 28 in the design",
+      "L = 28 instead of 29 in the design (sensitivity)",
       "feed chains of L atoms (first-order kinetics)",
-      "undersized tank keeps the melt residence time, not the melt"
+      "undersized tank keeps the melt turnover time, not the melt"
     ],
     "r2_conv_first_80": [
-      "L = 28 in the design",
+      "L = 28 instead of 29 in the design (sensitivity)",
       "first-order law fitted from 0 to 95 %",
       "feed chains of L atoms (first-order kinetics)",
-      "undersized tank keeps the melt residence time, not the melt"
+      "undersized tank keeps the melt turnover time, not the melt"
     ],
     "r2_conv_rate_99": [
-      "L = 28 in the design",
+      "L = 28 instead of 29 in the design (sensitivity)",
       "feed chains of L atoms (first-order kinetics)",
-      "undersized tank keeps the melt residence time, not the melt"
+      "undersized tank keeps the melt turnover time, not the melt"
     ],
     "r2_conv_first_99": [
-      "L = 28 in the design",
+      "L = 28 instead of 29 in the design (sensitivity)",
       "first-order law fitted from 0 to 95 %",
       "feed chains of L atoms (first-order kinetics)",
-      "undersized tank keeps the melt residence time, not the melt"
+      "undersized tank keeps the melt turnover time, not the melt"
     ],
     "r2_sqrt_gap": [
-      "L = 28 in the design"
+      "L = 28 instead of 29 in the design (sensitivity)"
     ],
     "r2_direct_gap": [
       "direct formula with L + 1"
@@ -900,7 +993,7 @@
     ]
   },
   "rows": {
-    "defined": 24,
-    "recorded": 24
+    "defined": 26,
+    "recorded": 26
   }
 }

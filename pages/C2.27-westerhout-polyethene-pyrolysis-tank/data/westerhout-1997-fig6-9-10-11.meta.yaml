@@ -41,7 +41,7 @@ columns:
 - name: reading_error_1_s
   unit: 1/s
   description: estimated error of reading
-use: 'DIGITISED READING of model curves: scores the evaporation rule (R1) and the link between Tables 4 and 5 (R5).'
+use: 'DIGITISED READING of model curves: scores the evaporation rule (R1). The points of Fig. 6 are not used.'
 redistribution_basis: >
   Numerical values are facts, not protected by copyright (Feist, 1991); extraction for scientific research is
   covered by Art. 15n Auteurswet (DSM Art. 3). No figure, table image or page image is reproduced.

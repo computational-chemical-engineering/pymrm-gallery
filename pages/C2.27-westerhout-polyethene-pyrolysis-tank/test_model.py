@@ -54,7 +54,7 @@ def test_stored_claim():
 
 
 def test_tank_from_batch():
-    """The age average of a sampled batch curve gives the balance's holdup; a curve without melt 1 at time 0 raises."""
+    """The weighted area under a sampled batch curve gives the balance's holdup; a curve without melt 1 at time 0 raises."""
     data = M.Data(lambda name: load_data(name, page=PAGE))
     c = 28.0 * M.bond_constant(data, "HDPE", 703.0) * 60.0
     t = np.arange(0.0, 60.0 + 1e-9, 5.0)
