@@ -27,3 +27,7 @@ blocker: null
 notes: 'Catalogue reference was Valoen and Reimers 2005 (now under also:). Misprints: Nyman Table 3 sign of 0.74678 c (Fig. 9 has
   plus); Valoen Eq. 14 ln for log10; Valoen T_o not given. Planning side result for J3.17: see the plan, last section.'
 updated: '2026-12-24'
+correction_search: >-
+  CORRECTION SEARCH 2026-12-24: Crossref has no update, erratum or relation for doi 10.1149/2.0571912jes; three web searches found none. The
+  errata of this group belong to other papers (10.1149/2.1171811jes to part I of 2017; the one named on p. A3080 to the older ferrocene
+  method, which the 2019 paper gave up).
