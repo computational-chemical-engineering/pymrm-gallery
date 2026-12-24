@@ -25,7 +25,7 @@ import time
 from dataclasses import dataclass, field
 
 import numpy as np
-from scipy.integrate import quad
+from scipy.integrate import quad, solve_ivp
 from scipy.linalg import expm
 from scipy.optimize import brentq, minimize_scalar
 from scipy.sparse import block_array, csc_array, eye_array
@@ -130,13 +130,20 @@ def circulation(table, fuel, d, M_O, o_factor, riser, R_O, ref="NiO/Ni"):
 
 # Standard atomic weights (IUPAC 2021, abridged to five digits), for R_O of Eq. 7 from formulas.
 ATOMIC_WEIGHT = {"O": 15.999, "Ni": 58.693, "Cu": 63.546, "Mn": 54.938, "Fe": 55.845, "Co": 58.933,
-                 "Al": 26.982}
+                 "Al": 26.982, "Ca": 40.078, "S": 32.06, "Ti": 47.867}
 # Fully oxidised formula of each couple and the O atoms it releases (balanced reduction).
 REDOX = {"NiO/Ni": ({"Ni": 1, "O": 1}, 1), "CuO/Cu": ({"Cu": 1, "O": 1}, 1),
          "Mn3O4/MnO": ({"Mn": 3, "O": 4}, 1), "Fe2O3/Fe3O4": ({"Fe": 6, "O": 9}, 1),  # 3 Fe2O3 -> 2 Fe3O4 + O
          "Co3O4/CoO": ({"Co": 3, "O": 4}, 1), "CuAl2O4/Cu·Al2O3": ({"Cu": 1, "Al": 2, "O": 4}, 1),
          "CuAlO2/Cu·Al2O3": ({"Cu": 2, "Al": 2, "O": 4}, 1),  # 2 CuAlO2 -> 2 Cu + Al2O3 + O
-         "Fe2O3·Al2O3/FeAl2O4": ({"Fe": 2, "Al": 4, "O": 9}, 1)}  # balanced as Fe2O3·2Al2O3/2 FeAl2O4
+         "Fe2O3·Al2O3/FeAl2O4": ({"Fe": 2, "Al": 4, "O": 9}, 1),  # balanced as Fe2O3·2Al2O3/2 FeAl2O4
+         "CaSO4/CaS": ({"Ca": 1, "S": 1, "O": 4}, 4), "Co3O4/Co": ({"Co": 3, "O": 4}, 4),
+         "CoO/Co": ({"Co": 1, "O": 1}, 1), "CuO/Cu2O": ({"Cu": 2, "O": 2}, 1),  # 2 CuO -> Cu2O + O
+         "Cu2O/Cu": ({"Cu": 2, "O": 1}, 1), "CuAl2O4/CuAlO2": ({"Cu": 2, "Al": 4, "O": 8}, 1),  # 2 CuAl2O4 -> 2 CuAlO2 + Al2O3 + O
+         "Fe2O3/FeO": ({"Fe": 2, "O": 3}, 1),
+         "Fe2TiO5/FeTiO3": ({"Fe": 2, "Ti": 2, "O": 7}, 1),  # balanced as Fe2TiO5·TiO2/2 FeTiO3
+         "Mn2O3/MnO": ({"Mn": 2, "O": 3}, 1), "Mn2O3/Mn3O4": ({"Mn": 6, "O": 9}, 1),  # 3 Mn2O3 -> 2 Mn3O4 + O
+         "NiAl2O4/Ni·Al2O3": ({"Ni": 1, "Al": 2, "O": 4}, 1)}
 
 
 def r_o(couple, o_factor=1.0):
@@ -556,7 +563,7 @@ def visit_matrix(r, n, kappa, weights="exact"):
 
 
 # codehealth: allow params -- the law, the grid, the two residence times, the weights and the closure law
-def transfer_loop(r, n, kappa_F, kappa_A, weights="exact", closure_law=2):
+def transfer_loop(r, n, kappa_F, kappa_A, weights="exact", closure_law=None):
     """Stationary loop of two perfectly mixed reactors under the per-visit rule, by the transfer operator.
 
     Parameters
@@ -569,8 +576,8 @@ def transfer_loop(r, n, kappa_F, kappa_A, weights="exact", closure_law=2):
         t_F/tau_red and t_A/tau_ox.
     weights : str
         As for :func:`visit_matrix`.
-    closure_law : int
-        Table 12 row used for the mean-inlet closure of the FR.
+    closure_law : int or None
+        Table 12 row used for the mean-inlet closure of the FR; None takes the row ``r`` of the loop.
 
     Returns
     -------
@@ -592,7 +599,7 @@ def transfer_loop(r, n, kappa_F, kappa_A, weights="exact", closure_law=2):
     xinF, xinA = float(x @ q), float(x @ p)
     dX = xinF - xinA
     Phi = dX / kappa_F
-    return dict(dX=dX, xinF=xinF, xinA=xinA, Phi=Phi, ratio=closure_phi(closure_law, 1.0 - xinF, dX) / Phi,
+    return dict(dX=dX, xinF=xinF, xinA=xinA, Phi=Phi, ratio=closure_phi(r if closure_law is None else closure_law, 1.0 - xinF, dX) / Phi,
                 mass_gap=abs(float(p.sum()) - 1.0))
 
 
@@ -602,7 +609,8 @@ def mc_loop(r, kappa, chains, steps, burn, batches, seed, kappa_A_factor=1.0):
 
     Each visit draws T ~ Exp(kappa tau) and moves x by D = F(T/tau) (per-visit rule), truncated at 0 or 1.
     Per-particle time averages after ``burn`` visits; batch means over ``batches`` groups of particles give
-    the value and its standard error. Returns ``{name: (mean, standard error)}`` for dX, xinF, Phi, ratio.
+    the value and its standard error. Returns ``{name: (mean, standard error)}`` for dX, xinF, Phi, ratio;
+    ``ratio`` compares the FR with the closure of the same row ``r``.
     """
     if r not in (1, 2):
         raise ValueError(f"Table 12 row {r}: only rows 1 and 2 are implemented")
@@ -630,7 +638,118 @@ def mc_loop(r, kappa, chains, steps, burn, batches, seed, kappa_A_factor=1.0):
         vals["dX"].append(dX)
         vals["xinF"].append(xF)
         vals["Phi"].append(dX / kappa)
-        vals["ratio"].append(closure_phi(2, 1.0 - xF, dX) / (dX / kappa))
+        vals["ratio"].append(closure_phi(r, 1.0 - xF, dX) / (dX / kappa))
+    return {k: (float(np.mean(v)), float(np.std(v, ddof=1) / math.sqrt(batches))) for k, v in vals.items()}
+
+# codehealth: allow params -- the two rate functions and the two residence times of the loop
+def loop_quadrature(rate_F, rate_A, mu_F, mu_A):
+    """Exact loop for any rates that depend on the oxidation degree x only, by quadrature.
+
+    The FR moves x down at the speed ``v_F = mu_F rate_F(x, 1 - x)``, the AR up at ``v_A = mu_A rate_A(x,
+    1 - x)``. Adding the two balances of :class:`LoopPBE` gives one flux ``u = v_F g = v_A h`` at every x,
+    so ``du/dx = u (1/v_F - 1/v_A)``; the atoms are ``P0 = u(0)`` and ``P1 = u(1)``, and the normalisation
+    ``int g dx + P0 = 1`` fixes ``u(0)``. The integrals are taken in ``x = s^6/(s^6 + c^6)``, ``s = sin p``,
+    ``c = cos p``, which removes endpoint singularities such as ``x^(-2/3)``.
+
+    Parameters
+    ----------
+    rate_F, rate_A : callable
+        ``rate(x, y)`` with ``y = 1 - x`` passed separately because it is exact near x = 1; positive on
+        (0, 1), possibly zero at an end.
+    mu_F, mu_A : float
+        Mean residence over the full-conversion time in the FR and the AR.
+
+    Returns
+    -------
+    dict
+        P0, P1, xinF, xinA and dX = xinF - xinA.
+    """
+    def rhs(p, z):
+        s, c = math.sin(p), math.cos(p)
+        a, b = s ** 6, c ** 6
+        x, y = a / (a + b), b / (a + b)
+        dx = 6.0 * s * c * (s ** 4 * b + a * c ** 4) / (a + b) ** 2
+        iF, iA = 1.0 / (mu_F * rate_F(x, y)), 1.0 / (mu_A * rate_A(x, y))
+        u = math.exp(z[0])
+        return [(iF - iA) * dx, u * iF * dx, x * u * iF * dx, u * iA * dx, x * u * iA * dx]
+
+    eps = 1e-6
+    sol = solve_ivp(rhs, (eps, 0.5 * math.pi - eps), np.zeros(5), method="DOP853", rtol=1e-12, atol=1e-14)
+    lnu1, G, GX, H, HX = sol.y[:, -1]
+    u0 = 1.0 / (1.0 + G)
+    P0, P1 = u0, u0 * math.exp(lnu1)
+    xinA, xinF = u0 * GX, u0 * HX + P1
+    return dict(P0=P0, P1=P1, xinF=xinF, xinA=xinA, dX=xinF - xinA)
+
+
+def scm_continuing_loop(dX, kA_factor=1.0, rule="continuation"):
+    """Symmetric shrinking-core loop whose particles continue on their own conversion curve, against the
+    mean-inlet closures of the review.
+
+    The rates are ``3 x^(2/3)`` (FR) and ``3 (1 - x)^(2/3)`` (AR) over the full-conversion time, so
+    ``x^(1/3)`` falls linearly in the FR. ``kappa`` is the mean residence over that time in both reactors
+    (the AR's times ``kA_factor``, a break-table defect). Three inventory factors at the loop's own
+    Delta X_s (an inventory is proportional to kappa at fixed Delta X_s): ``f_dist`` loop over the mean-inlet
+    closure of the same continuing core, ``f_rule`` that closure over Table 12 row 2 (the review's per-visit
+    rule), ``f_total`` their product.
+
+    Parameters
+    ----------
+    dX : float
+        Delta X_s of the loop.
+    kA_factor : float
+        AR residence time over the FR's (1).
+    rule : {"continuation", "per_visit"}
+        Rule of the closure of the continuing core (see :func:`eq66_phi`); ``per_visit`` is a defect.
+
+    Returns
+    -------
+    dict
+        kappa, xinF, kappa_closure, kappa_row2, f_dist, f_rule, f_total.
+    """
+    r_F = lambda x, y: 3.0 * x ** (2.0 / 3.0)
+    r_A = lambda x, y: 3.0 * y ** (2.0 / 3.0)
+    res = find_roots(lambda k: loop_quadrature(r_F, r_A, k, kA_factor * k)["dX"] - dX, 0.05, 5.0, n_scan=8,
+                     log=True, xtol=1e-12)
+    if len(res["roots"]) != 1:
+        raise ValueError(f"{len(res['roots'])} roots for kappa at dX {dX}")
+    k = res["roots"][0]
+    xinF = loop_quadrature(r_F, r_A, k, kA_factor * k)["xinF"]
+    X = 1.0 - xinF
+    kc = find_roots(lambda q: eq66_phi(2, X, q, rule)[1] - dX, 1e-3, 20.0, n_scan=16, log=True,
+                    xtol=1e-12)["roots"]
+    if len(kc) != 1:
+        raise ValueError(f"{len(kc)} roots for the closure kappa at dX {dX}")
+    k2 = dX / closure_phi(2, X, dX)
+    return dict(kappa=k, xinF=xinF, kappa_closure=kc[0], kappa_row2=k2, f_dist=k / kc[0], f_rule=kc[0] / k2,
+                f_total=k / k2)
+
+
+# codehealth: allow params -- kappa, the five Monte Carlo settings and the break-row factor
+def mc_continuing_scm(kappa, chains, steps, burn, batches, seed, kA_factor=1.0):
+    """Monte Carlo of the symmetric shrinking-core loop with particles that continue on their own curve.
+
+    ``x^(1/3)`` in the FR and ``(1 - x)^(1/3)`` in the AR fall at the rate 1/tau until zero, a visit lasting
+    ``T ~ Exp(kappa tau)`` (the AR's ``kappa kA_factor``). Returns ``{name: (mean, standard error)}`` for dX and
+    xinF from batch means.
+    """
+    rng = np.random.default_rng(seed)
+    x = np.ones(chains)
+    sF = np.zeros(chains)
+    sA = np.zeros(chains)
+    for k in range(steps):
+        xa = np.maximum(np.cbrt(x) - rng.exponential(kappa, chains), 0.0) ** 3
+        w = np.maximum(np.cbrt(1.0 - xa) - rng.exponential(kappa * kA_factor, chains), 0.0)
+        x_new = 1.0 - w ** 3
+        if k >= burn:
+            sF += x
+            sA += xa
+        x = x_new
+    mF, mA = sF / (steps - burn), sA / (steps - burn)
+    vals = {"dX": [], "xinF": []}
+    for idx in np.array_split(np.arange(chains), batches):
+        vals["dX"].append(mF[idx].mean() - mA[idx].mean())
+        vals["xinF"].append(mF[idx].mean())
     return {k: (float(np.mean(v)), float(np.std(v, ddof=1) / math.sqrt(batches))) for k, v in vals.items()}
 
 
@@ -649,7 +768,10 @@ MC_KAPPAS = (("0.08", 0.08), ("0.2", 0.2), ("0.3", 0.3), ("0.5", 0.5), ("0.7", 0
 SPLIT_Q = (0.7, 0.85, 1.0, 1.2, 1.4)  # CHOSEN kappa_A/kappa_F of the shrinking-core split scan
 RO_PRINTED = {"NiO/Ni": "R_O_NiO", "CuO/Cu": "R_O_CuO", "Mn3O4/MnO": "R_O_Mn3O4", "Fe2O3/Fe3O4": "R_O_Fe2O3",
               "Co3O4/CoO": "R_O_Co3O4", "CuAl2O4/Cu·Al2O3": "R_O_CuAl2O4", "CuAlO2/Cu·Al2O3": "R_O_CuAlO2",
-              "Fe2O3·Al2O3/FeAl2O4": "R_O_Fe2O3Al2O3"}
+              "Fe2O3·Al2O3/FeAl2O4": "R_O_Fe2O3Al2O3", "CaSO4/CaS": "R_O_CaSO4", "Co3O4/Co": "R_O_Co3O4Co",
+              "CoO/Co": "R_O_CoO", "CuO/Cu2O": "R_O_CuOCu2O", "Cu2O/Cu": "R_O_Cu2O",
+              "CuAl2O4/CuAlO2": "R_O_CuAl2O4CuAlO2", "Fe2O3/FeO": "R_O_Fe2O3FeO", "Fe2TiO5/FeTiO3": "R_O_Fe2TiO5",
+              "Mn2O3/MnO": "R_O_Mn2O3", "Mn2O3/Mn3O4": "R_O_Mn2O3Mn3O4", "NiAl2O4/Ni·Al2O3": "R_O_NiAl2O4"}
 
 
 @dataclass(frozen=True)
@@ -673,6 +795,9 @@ class Config:
     op_kA_factor: float = 1.0  # kappa_A = factor kappa in the transfer operator only
     op_weights: str = "exact"  # cell weights of the transfer operator
     mc_kA_factor: float = 1.0  # kappa_A = factor kappa in the Monte Carlo only
+    cq_kA_factor: float = 1.0  # kappa_A = factor kappa in the continuing-core quadrature only
+    cq_rule: str = "continuation"  # rule of the continuing core's closure (per_visit is a defect)
+    cq_mc: tuple = (4000, 1500, 200, 40, 20261224)  # chains, visits, burn-in, batches, seed (CHOSEN)
     fv_levels: tuple = (800, 1600, 3200)
     sym_levels: tuple = (50, 200, 800, 3200)
     op_levels: tuple = (400, 800, 1600)
@@ -702,16 +827,18 @@ def _flow_overlaps(pr, fuel, c, B):
 
 def _study_ro(pr, M_O, R_O, B):
     """Fig. 4 R_O against the formulas (M6), and Table 11's 14 wt% CuO row (M5)."""
-    n_high, m_ro = 0, []
+    n_high, n_round, m_ro = 0, 0, []
     for couple, name in RO_PRINTED.items():
         comp = r_o(couple, M_O / pr["M_O"][0])
         p, half = pr[name]
         unit = 2 * half
         n_high += round((p - round(comp / unit) * unit) / unit) == 1
+        n_round += round((p - round(comp / unit) * unit) / unit) == 0
         m_ro.append((0.5 - abs(comp / unit - round(comp / unit))) / 0.5)
         B[f"ro_{name}"] = comp
-    B.update(m6_n_high=n_high, m6_margin=min(m_ro), m6_n=len(RO_PRINTED),
-             m5_roc=pr["table11_x_CuO"][0] / 100 * R_O["CuO"] * 100)
+    B.update(m6_n_high=n_high, m6_n_round=n_round, m6_margin=min(m_ro), m6_n=len(RO_PRINTED),
+             m5_roc=pr["table11_x_CuO"][0] / 100 * R_O["CuO"] * 100,
+             m5_roc_NiO=60.0 * r_o("NiO/Ni", M_O / pr["M_O"][0]))  # 60 wt% NiO, Table 11 p. 260
 
 
 def _record_fuel(fuel, c, B, CV):
@@ -1163,6 +1290,27 @@ def study_mc(cfg, data, B, CV):
 STUDIES = {"circ": study_circulation, "t12": study_table12, "fig21": study_fig21, "closure": study_closure,
            "fig24": study_fig24, "fv": study_fv, "sym": study_sym, "split": study_split,
            "op": study_operator, "op_split": study_op_split, "mc": study_mc}
+
+
+def study_continuing(cfg, data, B, CV):
+    """Shrinking core that continues on its own curve: the three inventory factors, the quadrature against the
+    constant-rate exact loop and against a Monte Carlo of the same loop (K1)."""
+    for dX in DXS:
+        tag = f"{dX:.1f}".replace(".", "p")
+        r = scm_continuing_loop(dX, cfg.cq_kA_factor, cfg.cq_rule)
+        for name, f in (("dist", "f_dist"), ("rule", "f_rule"), ("tot", "f_total")):
+            B[f"cq_{name}_pct_{tag}"] = 100 * (r[f] - 1)
+        if dX == DXS[-1]:
+            mc = mc_continuing_scm(r["kappa"], *cfg.cq_mc)
+            B["cq_mc_gap"] = abs(mc["dX"][0] - dX) / dX
+            B["cq_mc_se"] = mc["dX"][1] / dX
+    mF, mA = ASYM[0]
+    one = lambda x, y: 1.0
+    q = loop_quadrature(one, one, mF, mA * cfg.cq_kA_factor)
+    B["cq_const_gap"] = abs(q["dX"] / loop_exact(mF, mA)["dX"] - 1.0)
+
+
+STUDIES["cont"] = study_continuing
 
 
 def run(cfg, data, only=None, times=None):

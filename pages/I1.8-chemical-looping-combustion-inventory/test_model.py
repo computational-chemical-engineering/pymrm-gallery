@@ -46,3 +46,13 @@ def test_transfer_operator_and_stored_claim():
     assert abs(t["ratio"] / ref - 1.0) <= rtol
     ref, _ = _check("loop1_sym_dX0.4_inventory_ratio")
     assert abs(load_claims(PAGE)["c14_ratio_0p4"] / ref - 1.0) < 1e-9
+
+
+def test_loop_quadrature():
+    """Quadrature loop: equals the exact constant-rate loop; closure ratio of row 1 follows the loop's own row."""
+    one = lambda x, y: 1.0
+    q = M.loop_quadrature(one, one, 0.5, 0.2)
+    assert abs(q["dX"] / M.loop_exact(0.5, 0.2)["dX"] - 1.0) < 1e-9
+    t = M.transfer_loop(1, 200, 0.3, 0.3)
+    inv = M.inventory_ratios(0.3, 0.3, t["xinF"], t["xinF"] - t["dX"], t["dX"], law=1)
+    assert abs(t["ratio"] / inv["ratio_FR"] - 1.0) < 1e-12
