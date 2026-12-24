@@ -33,11 +33,10 @@
 # resolved, the cell conducts 44.5 % more (porosity 0.40, conductivity ratio 100), and with point contact and the
 # uniform gas conductivity recovered from the printed predictions it lies 21 to 79 % above all 39 measurements,
 # which the formula with the contact term of Mou et al. follows to 6.3 % (mean absolute error). So that agreement
-# does not show the assumed heat paths: a sphere of the same porosity in the cell exceeds the formula by 9.8 %
-# only (ratio 100), so part of the excess depends on the shape of the body, and the page does not establish
-# what accounts for the rest.** It tests one candidate, the rarefied gas in the narrow gap beside the contact,
-# which with the accommodation coefficients of Mou et al. is too strong and rises too fast with pressure;
-# radiation is not included.
+# does not show that the heat takes the paths the formula assumes; the page does not establish what brings the
+# measured beds down to the formula.** It tests one candidate, the rarefied gas in the narrow gap beside the
+# contact, on the six rows of LaNi4.7Al0.3: with the accommodation coefficients of Mou et al. it takes the cell
+# below the measurements and makes it rise too fast with pressure; radiation is not included.
 
 # %%
 # Bootstrap: the pymrm this page was checked with, and the gallery files it was
@@ -114,7 +113,8 @@ def say(text, **v):
 # parameters" (p. 9). K also reports that the formula underpredicts data above a conductivity ratio of
 # $10^3$, and that Hsu et al. put this down to the assumption of point contacts (p. 7); it names 2000 as the
 # limit on pp. 1 and 3 and "as high as 1200" as satisfactory on p. 9. K compares the formula as well with
-# particles in silicone and in epoxy resin (its Figs. 3 and 4), where there is no gas. This page has not
+# particles in silicone and in epoxy resin (its Figs. 3, 4a, 4b and 4d), where there is no gas, and calls the
+# agreement good, excellent or satisfactory (p. 8); its Fig. 4c is quartz sand in air. This page has not
 # digitised those points. It puts numbers on the one-dimensional assumption.
 
 # %% [markdown]
@@ -217,8 +217,9 @@ print(f"B exact {B:.6f}, B fitted {M.shape_fit(EPS):.6f}, outer radius {(1 - EPS
 # Hahne and Kallweit (M's Ref. 46) in nitrogen, argon and helium at 0.11 to 2.62 MPa. Table 3 holds 22 rows
 # from four other papers (M's Refs. 15, 23, 25 and 55) in air and argon at atmospheric pressure. Each row
 # has the measured conductivity, the predictions of three to five models and their printed relative errors.
-# The measurements that Mou et al. made themselves, on the powders of Table 1, are in its figures only
-# (Figs. 4 to 10 and 12). This page has not digitised them and does not use them.
+# The measurements that Mou et al. made themselves, on the powders of Table 1, are in its figures
+# (Figs. 4 to 10 and 12), with three values for LaNi5 at 0.3 MPa in the text (p. 8). This page has not digitised
+# the figures and does not use these measurements.
 #
 # Two printed cells disagree with their own row. In Table 3, SS 304 at 400 °C, the prediction 0.278 has a
 # printed error of 5 %, which fits 0.378. In the LaNi5 row at porosity 0.669 the Yagi-Kunii error is printed as
@@ -664,7 +665,7 @@ say("""**In short, at porosity 0.40 unless said otherwise.**
    follows the same rows with a mean absolute error of <<m:.1%>>.
 4. **So this agreement is no evidence that the heat takes the paths the formula assumes, and the page does
    not establish what makes up the rest of the difference.** A sphere of the same porosity in the cell
-   removes part of the excess (R2).
+   exceeds the formula by 9.8 % only (ratio 100), so part of the excess depends on the shape of the body (R2).
    With a local
    gap in the gas correction, a jump length of <<j1:.2%>> of the particle diameter would bring the cell down
    to the formula at a ratio of 1000, and <<j2:.2%>> at 100. For the six rows of LaNi4.7Al0.3 every input is
@@ -889,7 +890,8 @@ display(rise)
 say("""On the data of Ref. 46 in Table 2 the formula has <<a:.3f>> to <<b:.3f>> of the measured rise
 (five series; <<c:.3f>> at the most favourable rounding of the printed digits). The statement is about these
 series. It does not hold for the authors' own powders in helium: in M's graphical abstract (p. 1) the line of the
-corrected formula follows the measured points from 0.3 to 4.0 MPa.""", a=D["c14_rise_min"], b=D["c14_rise_max"], c=D["c14_worst_corner"])
+corrected formula follows the measured points from 0.3 to 4.0 MPa. In nitrogen and argon the line there rises less
+than the points, by eye to about 0.6 to 0.8 of the measured rise.""", a=D["c14_rise_min"], b=D["c14_rise_max"], c=D["c14_worst_corner"])
 say("""M prints no uncertainty for these measurements. In helium a measured rise smaller by <<a:.3f>> W/m/K
 (<<b:.1%>> of the reading) would bring the fraction to one third.""", a=D["c22_he_shift"], b=D["c22_he_share"])
 
@@ -903,11 +905,12 @@ READINGS = {"formula weight": M_LANI, "mean atomic mass": M_LANI / 6, "no correc
 overlaps = {name: M.pair_overlaps(t2, mass) for name, mass in READINGS.items()}
 print(pd.DataFrame(overlaps).map(lambda x: "one k_g" if x >= 0 else "no").to_string())
 M_LA5 = 138.905 + 5 * 58.693                                   # g/mol, formula weight of LaNi5
-FIG11_ALPHA = {"He": 0.018, "N2": 0.114, "Ar": 0.155}          # M Fig. 11 (p. 13), one curve per gas
+FIG11_ALPHA = {"He": 0.018, "N2": 0.114, "Ar": 0.155}          # M Fig. 11 (p. 13), the lowest of four curves per gas
 alpha_formula = {g: M.accommodation(M.GAS_MASS[g], M_LA5) for g in FIG11_ALPHA}
 alpha_atomic = {g: M.accommodation(M.GAS_MASS[g], M_LA5 / 6) for g in FIG11_ALPHA}
 assert all(abs(alpha_formula[g] - a) < 6e-4 for g, a in FIG11_ALPHA.items())
-say("""The text does not say what $M_s$ is for an alloy (M, p. 14, refers to its supplement). Fig. 11 (p. 13) labels curves with
+say("""The text does not say what $M_s$ is for an alloy (M, p. 14, refers to its supplement). Fig. 11 (p. 13) has four curves per gas,
+labelled by $\\alpha_c$ and not by powder. The lowest one, which belongs to the smallest particles and so to LaNi5 (Table 1), has
 $\\alpha_c$ = <<a:.3f>>, <<b:.3f>> and <<c:.3f>> in helium, nitrogen and argon, and Eq. 4 gives <<d:.3f>>, <<e:.3f>> and
 <<f:.3f>> with the formula weight of LaNi5 (<<m:.1f>> g/mol), against <<g:.3f>>, <<h:.3f>> and <<i:.3f>> with the mean
 atomic mass. So the formula weight of LaNi5 reproduces the printed values and the mean atomic mass does not. Table 2 allows a second test, with LaNi4.7Al0.3.""",
@@ -1007,7 +1010,7 @@ second route both show it.""",
 # %% [markdown]
 # ### Claims
 #
-# Each number above is registered with its check. The names `c1` to `c22` are labels, not the order of the page; `c18` is
+# Each number above is registered with its check. The names `c1` to `c24` are labels, not the order of the page; `c18` is
 # the face-conductivity comparison. The note of a chosen threshold says when it was
 # fixed.
 
@@ -1061,7 +1064,7 @@ for name, x in D.items():
         claims.exact(name, int(x), **exacts[name])
 print(f"{len(claims.metrics)} claims; margins of the counts: " + ", ".join(f"{k} {v['margin']:.1e}" for k, v in exacts.items() if v))
 print("thresholds chosen after the first run: " + ", ".join(n for n, v in bounds.items() if v.get("note") == AFTER))
-# numbers typed in the description, the opening and Reuse
+# numbers typed in the description, the opening, the Results and Reuse
 for literal, name in (("44.5 %", "c7_excess_k100"), ("21 %", "c10_excess_min"), ("79 %", "c10_excess_max"),
                       ("39", "c10_rows_above"), ("6.3 %", "c9_mape_all"), ("7.5 %", "c9_mape_default"), ("9.8 %", "c19_sphere_eq_k100")):
     claims.says(literal, name)
