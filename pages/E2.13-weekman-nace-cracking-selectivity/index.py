@@ -28,7 +28,7 @@
 #
 # Weekman and Nace crack gas oil to gasoline, and gasoline on to gas and coke, over a catalyst that loses its
 # activity within minutes. They give the yields of moving, fluid and fixed beds for two decay laws. Weekman (1969)
-# had already calculated and measured the gasoline that a fixed bed collects over a whole run, with exponential decay. This page
+# had already calculated, with exponential decay, the gasoline that a fixed bed collects over a whole run, and compared it with fixed-bed measurements. This page
 # rebuilds the model, computes the collected gasoline for both decay laws, and compares the laws on the points of the 1970 paper's figures (digitised).
 
 # %%
@@ -102,9 +102,9 @@ def say(text, **v):
 # screening tests "are allowed to accumulate over the course of reaction" (p. 399). For the time-averaged *gasoline yield* of a fixed bed it refers to an earlier paper (p. 399), Weekman (1969).
 #
 # That paper (*Ind. Eng. Chem. Process Des. Dev.* 8, 385) defines the collected yield as the time mean (Eq. 7b) and computes it for exponential decay, with the
-# same four constants. It shows that the collected yield falls below the common curve as the run becomes longer (Fig. 3) or the decay faster (Fig. 6), and
-# compares the model with fixed-bed runs of 5 to 40 min over another catalyst, with four constants fitted to those runs (Fig. 7). It says that "other functional forms" of the
-# decay "are also adequate" (p. 386) and computes no collected yield for them.
+# same four constants. It shows that the collected yield falls below the common curve as the run becomes longer (Fig. 3) or the decay faster (Fig. 6, with other rate ratios), and
+# compares the model with fixed-bed runs of 5 to 40 min over another catalyst, with four constants fitted to those runs (Fig. 7). Citing Weekman and Nace, then in press, it says that
+# "other functional forms" of the decay "are also adequate" (p. 386); it computes no collected yield for them.
 #
 # So the question here is: does the gasoline that a fixed bed collects depend on which of the two decay laws is used, and what do the
 # points in the figures of the 1970 paper say about the choice?
@@ -135,7 +135,8 @@ def say(text, **v):
 # $$y_2 = r_1 r_2\, e^{-r_2/y_1}\left[\frac{e^{r_2}}{r_2} - \frac{y_1}{r_2}e^{r_2/y_1} - \mathrm{Ei}(r_2)
 #   + \mathrm{Ei}\!\left(\frac{r_2}{y_1}\right)\right].$$
 #
-# The paper prints $y_1/r_1$ in the second term (p. 399). Only $y_1/r_2$ gives $y_2 = 0$ at $y_1 = 1$ (R1).
+# The paper prints $y_1/r_1$ in the second term (p. 399). Only $y_1/r_2$ gives $y_2 = 0$ at $y_1 = 1$ (R1);
+# Weekman's published correction (1970) of the same equation in the 1969 paper has this factor.
 # The maximum follows from Eq. 21, $r_2 y_2^* = r_1(1-\epsilon^*)^2$.
 #
 # **Collected product of a fixed bed.** At constant feed rate the product collected over a run is the time mean,
@@ -242,7 +243,7 @@ say("**In the cracking model of Weekman and Nace (1970), moving, fluid and fixed
     "The moving-bed conversions of the 1970 paper favour a catalyst that keeps some activity after 5 min, as with the power law; the 1969 paper fits exponential decay, with other constants, "
     "to fixed-bed runs over another catalyst. "
     "The model assumes plug flow of the vapour and one loss of activity, with time alone, for both cracking steps in every bed. "
-    "The <<h_exp:.0%>> % needs a space velocity lower than any run plotted in the paper, and both yields need, early in the run, conversions higher than any plotted there.")
+    "The <<h_exp:.0%>> % needs a space velocity lower than any run plotted in the 1970 paper, and both yields need, early in the run, conversions higher than any plotted there.")
 
 # %% [markdown]
 # ### R1. The equations as used
@@ -334,7 +335,7 @@ rows = "\n".join(f"| {m:g} | {100 * B[f'best_exp_{m:g}'][2]:.1f} | {B[f'best_exp
                  f"{100 * B[f'best_pow_{m:g}'][2]:.1f} | {B[f'best_pow_{m:g}'][0]:.2f} | {100 * B[f'best_pow_{m:g}'][1]:.0f} | {100 * B[f'at_table4_{m:g}'][1]:.1f} |" for m in M.RUNS)
 say("| run, min | exponential, wt% | at $S$, 1/h | conversion, wt% | power law (equal by construction), wt% | at $S$, 1/h | conversion, wt% | exponential, at the fixed-bed $S^*$ of Table 4, wt% |\n"
     "|---|---|---|---|---|---|---|---|\n" + rows)
-say("- With the exponential law the best yield falls from <<c4_1.25:.1%>> wt% for a run of 1.25 min to <<c4_10:.1%>> wt% for 10 min. The loss against the curve's maximum passes 1.5 wt%, the paper's "
+say("- With the exponential law the best yield falls from <<c4_1.25:.1%>> wt% for a run of 1.25 min to <<c4_10:.1%>> wt% for 10 min; Weekman (1969, Fig. 3) already shows this fall for runs of 2.5 to 20 min. The loss against the curve's maximum passes 1.5 wt%, the paper's "
     "standard deviation for gasoline, at a run of <<loss15_min:.2f>> min. With the power law it is <<c5_pow:.1%>> wt%, or <<best_same_r_10:.1%>> wt% with the ratios of the exponential fit. "
     "The two printed fits cross at <<cross_min:.2f>> min.\n"
     "- **Several of these space velocities lie below the 1.5 to 10 1/h of the paper's runs:** for the exponential law those at 5 and 10 min, for the power law those from 2.5 min on.\n"
