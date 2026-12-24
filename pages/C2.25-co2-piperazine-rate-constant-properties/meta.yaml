@@ -72,8 +72,8 @@ agreement: >
   The values are printed on the page and checked by CI.
 
 caveats: >
-  Only the Bishnoi and Rochelle set is a prediction. The gas-film bound of that paper is as large as the gaps between the sets,
-  and the second mixed set is not separated with a piperazine diffusivity 20 % lower. Near the ceiling (55 mbar and more), with the
+  Only the Bishnoi and Rochelle set is a prediction. The gas-film bound of that paper is comparable with the gaps between the sets
+  at 0.6 and 1.0 M (at 1.5 M it is less than half of them), and the second mixed set is not separated with a piperazine diffusivity 20 % lower. Near the ceiling (55 mbar and more), with the
   printed k_L kept, the water properties give fluxes about 20 % too low with either constant; with k_L scaled as the square
   root of the diffusivity this difference nearly disappears. The cause of the deviation at
   40 C is not established.
