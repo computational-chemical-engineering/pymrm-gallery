@@ -158,8 +158,10 @@ def say(text, **v):
 # $\frac{d}{ds}\int u\,C\,dy=-(1-e^{-Am})$ with $m=\int C\,dy$, at any $Da_{II}$. With $u=1$ the integral on the
 # left is $m$ itself, so $m$ follows the equation of the mixed channel whatever the diffusion. It needs parallel plates,
 # light normal to them, a constant quantum yield, no flux at the walls, and a velocity that is even over the depth.
-# With the laminar profile $m<1-X$, because the slow liquid is converted further and counts more in $m$ than in the
-# flux: less light is absorbed. For $A\,m\gg1$ the bracket is 1 and this loss disappears.
+# With the laminar profile and both walls lit $m<1-X$, because the slow liquid is converted further and counts more in
+# $m$ than in the flux: less light is absorbed. For $A\,m\gg1$ the bracket is 1 and this loss disappears. With one wall
+# lit the slow liquid at the dark wall keeps its reactant; at high absorbance and slow diffusion more light can then be
+# absorbed than in the mixed channel, and the conversion is slightly higher.
 
 # %% [markdown]
 # ## Parameters and assumptions
@@ -510,7 +512,9 @@ TIMES["b = 1"] = time.time() - _s
 # ### R6. The paper's rule for the maximum light
 #
 # The paper advises $Da_{II}\le1$ (pp. 1289, 1296 and 1297) and draws it as a design diagram (Fig. 10).
-# P. 1289 also asks for a diffusion time shorter than the residence time; at the 95 % dose that follows from the first.
+# P. 1289 also asks for a diffusion time shorter than the residence time; that follows from the first where the 95 % dose is
+# above 1, as in the example. For a transparent product above absorbance 14 this dose is 0.95 to 1, and at $Da_{II}=1$ the
+# diffusion time is up to 1.05 residence times.
 
 # %%
 _s = time.time()
