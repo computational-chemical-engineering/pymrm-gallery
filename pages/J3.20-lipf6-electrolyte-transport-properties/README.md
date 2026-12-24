@@ -5,7 +5,7 @@ Landesfeind and Gasteiger (2019) get the transference number and the thermodynam
 - **Structures:** `S4` (diffusion in one domain, transient)
 - **Reference:** J. Landesfeind and H. A. Gasteiger, J. Electrochem. Soc. 166(14), A3079-A3097 (2019), doi `10.1149/2.0571912jes` (journal page = PDF page + 3077). Also read: A. Ehrl et al., J. Electrochem. Soc. 164(4), A826-A836 and 164(12), A2716-A2731 (2017); A. Nyman et al., Electrochim. Acta 53, 6356-6365 (2008); L. O. Valøen and J. N. Reimers, J. Electrochem. Soc. 152(5), A882-A891 (2005); two preprints of Lehnert et al., arXiv `2401.09173` (2024) and `2512.13225` (2025). Hafezi and Newman (2000), Farkhondeh et al. and Krachkovskiy et al. are quoted through these papers, not consulted.
 - **Data:** Fig. 6 and points of Figs. 8d and 8e of the 2019 paper (measured) and Fig. 7 of Ehrl et al., part II (simulated), DIGITISED; independent check values. Each file has a provenance sidecar.
-- **Status:** planned in `models.yaml` (set to published at publication)
+- **Status:** published in `models.yaml`
 - **Runtime:** see `meta.yaml` `runtime_seconds`
 
 ## Finding

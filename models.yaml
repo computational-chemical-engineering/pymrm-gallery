@@ -8999,7 +8999,7 @@ models:
       doi: 10.1016/0009-2509(96)88489-2
     pymrm_api: [checks.check_jacobian, checks.observed_orders, checks.find_roots]
     data: {tier: 6, method: digitised, status: complete}
-    related: [B2.5, J2.1, J2.6, J2.7]
+    related: [B2.5, J2.1, J2.6, J2.7, J2.10]
 
   - id: J2.5
     slug: mcgraw-quadrature-method-of-moments
@@ -9067,7 +9067,7 @@ models:
       container: "Zeitschrift fuer physikalische Chemie 92, 129-168"
       doi: 10.1515/zpch-1918-9209   # Crossref dates the issue 1918; vol. 92 is dated 1917
     data: {tier: 6, method: table, status: complete}
-    related: [B2.5, J2.2]
+    related: [B2.5, J2.2, J2.10]
 
   - id: J2.7
     slug: coulaloglou-tavlarides-drop-size
@@ -9169,7 +9169,8 @@ models:
       a higher glycerol content, with wide error bars) and the cause is not established. The page also converts between
       the coordinates of 1998 and 2001. A data page: pymrm contributes only a root finder.
     section: J
-    status: planned
+    status: published
+    page: pages/J2.10-iveson-litster-growth-regime-map/
     tier: T2
     priority: P2
     structures: []
@@ -9218,7 +9219,7 @@ models:
       it reaches a large audience outside classical reaction engineering.
       Figure 2 contains no measurements - every curve is the authors' own
       simulation - so this is a reference-solution page, not an experimental one.
-    related: [J3.3, J3.5, D1.4, J1.5, J3.10, J3.11, J3.48, J3.32]
+    related: [J3.3, J3.5, D1.4, J1.5, J3.10, J3.11, J3.48, J3.32, J3.20]
 
   - id: J3.1
     slug: butler-volmer-tafel
@@ -9567,7 +9568,7 @@ models:
       Chen et al. credit the model to Newman and his collaborators: Newman and Tiedemann (1975), Doyle, Fuller and
       Newman (1993) and Fuller, Doyle and Newman (1994), their refs. 16, 8 and 9, not consulted.
     data: {tier: 2, method: table, status: complete}
-    related: [J3.4, J3.5, J3.1, D1.4, J1.7, J3.10, J3.48]
+    related: [J3.4, J3.5, J3.1, D1.4, J1.7, J3.10, J3.48, J3.19, J3.20]
 
   - id: J3.18
     slug: sei-growth-capacity-fade
@@ -9653,7 +9654,8 @@ models:
       error is open. The page also converts the diffusivity of Nyman et al. (2008) to Fick's law and quotes the criterion for semi-infinite diffusion given by
       Valoen and Reimers (2005).
     section: J
-    status: planned
+    status: published
+    page: pages/J3.20-lipf6-electrolyte-transport-properties/
     tier: T1
     priority: P1
     structures: [S4]
@@ -9717,7 +9719,8 @@ models:
       the up to 3 K that the paper reports between its two models, and measures what the cathode constants printed by
       Kim et al. (2007) change.
     section: J
-    status: planned
+    status: published
+    page: pages/J3.19-hatchard-lithium-cell-oven-test/
     tier: T1
     priority: P1
     structures: [S4, S1]
@@ -10570,7 +10573,7 @@ models:
     note: >
       Read in full from the page images. Every equation, constant and initial value is printed. The difference
       formula of the original program is not; the readings of it differ in the last digits of the printed table.
-    related: [J4.8, J4.1, J4.3, J3.18]
+    related: [J4.8, J4.1, J4.3, J3.18, J4.13]
   - id: J4.13
     slug: hao-canon-biofilm
     title: "Hao, Heijnen and van Loosdrecht (2002): an anammox film, and the grid behind its best oxygen level"
@@ -10581,7 +10584,8 @@ models:
       printed constants or this page's fit of three of them, rises by at most about a fifth from 0.7 to 1.5 mm at the paper's
       standard load (1.23 g N/(m2 d)) and density; on the coarse grid oxygen crosses half a cell before it is used.
     section: J
-    status: planned
+    status: published
+    page: pages/J4.13-hao-canon-biofilm/
     tier: T1
     priority: P1
     structures: [S4, S5, S7]
@@ -11171,7 +11175,8 @@ models:
       95 % of the oxidation, final oxygen pressure 1e-5 to 0.1 bar), and the best cycle stops the oxidation earlier or has a
       larger temperature swing than the paper finds. A transient bed shows how much of both gases is saved when they cross the ceria without mixing.
     section: J
-    status: planned
+    status: published
+    page: pages/J7.1-bulfin-ceria-steam-and-sweep-demand/
     tier: T1
     priority: P1
     structures: [S4, S5, S10]

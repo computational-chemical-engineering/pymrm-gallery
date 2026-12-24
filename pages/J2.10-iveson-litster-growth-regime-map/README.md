@@ -5,7 +5,7 @@ Wet powder tumbled in a drum forms granules, and Iveson and Litster (1998) sort 
 - **Structures:** none (two algebraic groups, no balance equation)
 - **Reference:** S. M. Iveson and J. D. Litster, AIChE J. 44(7), 1510-1518 (1998), doi `10.1002/aic.690440705`. Also read and cited: S. M. Iveson and J. D. Litster, Powder Technol. 99, 234-242 (1998), the yield stresses; S. M. Iveson, P. A. L. Wauters, S. Forrest, J. D. Litster, G. M. H. Meesters and B. Scarlett, Powder Technol. 117, 83-97 (2001), doi `10.1016/S0032-5910(01)00317-5`, the revised map.
 - **Data:** Figs. 5 to 8 of the first paper, Fig. 10 of the second and Fig. 13 of the third, DIGITISED (tier 4); independent check values. Each file has a provenance sidecar.
-- **Status:** planned in `models.yaml` (set to published at publication)
+- **Status:** published in `models.yaml`
 - **Runtime:** see `meta.yaml` `runtime_seconds`
 
 ## Finding

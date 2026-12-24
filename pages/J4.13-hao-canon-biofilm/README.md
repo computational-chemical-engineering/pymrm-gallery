@@ -5,7 +5,7 @@ Hao, Heijnen and van Loosdrecht (2002) compute a biofilm of ammonium oxidisers, 
 - **Structures:** `S4` (transient profile over the depth), `S5` (the organisms move with the film), `S7` (film and liquid coupled)
 - **Reference:** X. Hao, J. J. Heijnen and M. C. M. van Loosdrecht, Biotechnol. Bioeng. 77(3), 266-277 (2002), doi `10.1002/bit.10105` (journal page = PDF page + 265).
 - **Data:** digitised curves of the paper's own calculations (Figs. 2, 3, 4, 6, 7, 8), its printed constants, and three computed tables. No measurements. Each file has a provenance sidecar.
-- **Status:** planned in `models.yaml`
+- **Status:** published in `models.yaml`
 - **Runtime:** see `meta.yaml` `runtime_seconds`
 
 ## Finding

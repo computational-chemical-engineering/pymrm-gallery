@@ -9,7 +9,7 @@ With the equation as printed and the paper's costs and heat recovery, the best c
 - **Structures:** `S4` (a bed in time and place), `S5` (upwind convection, a spreading front), `S10` (the gas is an algebraic function of the ceria)
 - **Reference:** B. Bulfin, F. Call, M. Lange, O. Lübben, C. Sattler, R. Pitz-Paal and I. V. Shvets, Energy & Fuels 29(2), 1001-1009 (2015), doi `10.1021/ef5019912`, with its Supporting Information (12 pages). Also read: S. Brendelberger, M. Roeb, M. Lange and C. Sattler, Solar Energy 122, 1011-1022 (2015), doi `10.1016/j.solener.2015.10.036`; B. Bulfin, Phys. Chem. Chem. Phys. 21, 2186-2195 (2019), doi `10.1039/C8CP07077F`; A. Lidor and B. Bulfin, Solar Compass 11, 100077 (2024), doi `10.1016/j.solcom.2024.100077`. Li et al. (2018), doi `10.1021/acs.energyfuels.8b02081`, is cited, not read.
 - **Data:** calculated curves of the papers, no measurements: Supporting Information Figs. 1 to 5 from the vector paths, article Figs. 6 to 11 and Fig. 9 of the 2019 paper DIGITISED (tier 4); independent check values. Each file has a provenance sidecar.
-- **Status:** planned in `models.yaml` (set to published at publication)
+- **Status:** published in `models.yaml`
 - **Runtime:** see `meta.yaml` `runtime_seconds`
 
 ## Finding

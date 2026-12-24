@@ -5,7 +5,7 @@ The oven test of an 18650 lithium-ion cell (a cylinder of 18 mm by 65 mm), rebui
 - **Structures:** `S4` (transient conduction with immobile reactants), `S1` (the uniform cell)
 - **Reference:** T. D. Hatchard, D. D. MacNeil, A. Basu and J. R. Dahn, J. Electrochem. Soc. 148(7), A755-A761 (2001), doi `10.1149/1.1377592`. Second document, for its cathode constants: G.-H. Kim, A. Pesaran and R. Spotnitz, J. Power Sources 170, 476-489 (2007), doi `10.1016/j.jpowsour.2007.04.018`.
 - **Data:** highest points of the paper's own computed curves in Figs. 2 to 10, DIGITISED (tier 4); one measured curve read by eye; independent check values. Each file has a provenance sidecar.
-- **Status:** planned in `models.yaml` (set to published at publication)
+- **Status:** published in `models.yaml`
 - **Runtime:** see `meta.yaml` `runtime_seconds`
 
 ## Finding
