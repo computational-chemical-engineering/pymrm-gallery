@@ -4937,7 +4937,8 @@ models:
       of four figures within 2 <!-- claim: f345_root --> points of yield; its number put under the root of Eq. 8 does not. The result holds with one published set of
       equilibrium constants, and the measured points do not decide between the readings. The page also gives the gain from the second catalyst against the CO2, hydrogen and helium in the feed.
     section: C
-    status: planned
+    status: published
+    page: pages/C2.18-ng-dimethyl-ether-two-catalysts/
     tier: T1
     priority: P1
     structures: [S1]
@@ -5100,7 +5101,7 @@ models:
       Graaf et al. (1986), not consulted; the page uses the forms quoted by
       Vanden Bussche and Froment (1996), page C2.5. D3.3 imports GraafKinetics.
     page: pages/C2.4-graaf-methanol-synthesis/
-    related: [C1.1, C2.1, C2.5, D3.1, D3.3, C2.21]
+    related: [C1.1, C2.1, C2.5, D3.1, D3.3, C2.21, C2.18]
 
   - id: C2.5
     slug: vandenbussche-froment-methanol-co2-route
@@ -5138,7 +5139,7 @@ models:
       Heats and heat capacities are not printed; the page reads them from the
       NIST WebBook and tests the alternatives.
     page: pages/C2.5-vandenbussche-froment-methanol-co2-route/
-    related: [C2.1, C2.10, C1.1, C2.19, C2.4, D3.3, C2.21]
+    related: [C2.1, C2.10, C1.1, C2.19, C2.4, D3.3, C2.21, C2.18]
 
   - id: C2.19
     slug: franckaerts-froment-ethanol-dehydrogenation
@@ -5227,7 +5228,7 @@ models:
     note: >
       Read from the page images. Nestler et al. (2020), Chemical Engineering Journal 394, 124881, prints the constants of Graaf (1990) and Henkel (2011), which were
       not consulted. The Seidel law is used as corrected in Chemical Engineering Science 223, 115724 (2020).
-    related: [C2.4, C2.5, C2.19, D3.3]
+    related: [C2.4, C2.5, C2.19, D3.3, C2.18]
 
   - id: C2.22
     slug: todic-fischer-tropsch-carbon-balance
@@ -5956,7 +5957,7 @@ models:
       on the rate law: 0.0031 <!-- claim: r5_g90_Delta --> with the 1990 constants of Graaf's group, 0.00075 <!-- claim: r5_vbf_Delta --> with the rate law of page C2.5. VB's MBAR, RFR and STAR results
       are quoted, not computed.
     page: pages/D3.3-methanol-quasi-isothermal-tube/
-    related: [C2.4, D3.5, D3.7, D3.1, C2.5, I1.7, C2.21]
+    related: [C2.4, D3.5, D3.7, D3.1, C2.5, I1.7, C2.21, C2.18]
 
   - id: D3.5
     slug: ethylene-oxide-multitubular-runaway

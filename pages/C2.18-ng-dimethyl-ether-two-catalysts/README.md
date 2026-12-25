@@ -5,7 +5,7 @@ The rate law of Ng, Chadwick and Toseland for methanol and dimethyl ether over a
 - **Structures:** `S1` (perfectly mixed reactor, solved by implicit steps to rest)
 - **Reference:** K. L. Ng, D. Chadwick and B. A. Toseland, Chem. Eng. Sci. 54, 3587-3592 (1999), doi `10.1016/S0009-2509(98)00514-4`, read in full. K. M. Vanden Bussche and G. F. Froment, J. Catal. 161, 1-10 (1996), doi `10.1006/jcat.1996.0156`, pp. 5 to 7 read. G. Bercic and J. Levec, Ind. Eng. Chem. Res. 31, 1035-1040 (1992), doi `10.1021/ie00004a010`, and 32, 2478-2484 (1993), doi `10.1021/ie00023a006`, with its correction of 2023, read for the dehydration law and its units. Graaf et al. (1986), Twigg (1989) and Stull et al. (1969) are cited by these and were not consulted.
 - **Data:** Figs. 1 to 5, DIGITISED (tier 4): simulated lines and measured points, kept apart; NASA polynomials; two tables of check values from a second route. Each file has a provenance sidecar.
-- **Status:** planned in `models.yaml` (set to published at publication)
+- **Status:** published in `models.yaml`
 - **Runtime:** see `meta.yaml` `runtime_seconds`
 
 ## Finding

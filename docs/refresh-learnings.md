@@ -739,3 +739,10 @@ rows and lists any that pymrm already cites as `(gl N)` while they are still ope
 | 712 | 2026-12-24 | `C2.27` | A rule that is exact for one class of rates is run on the other class before it becomes advice: the weighted area asked for 1.2 to 2.8 times the right melt with rates that depend on conversion alone, and for 0.20 times with order two. |
 | 713 | 2026-12-24 | `C2.27` | A constant derived from a published fit needs both ways of matching before a range is quoted: matched over a window 21.2 to 35.5 min, by the time to 95 % 21.1 to 40.4 min. |
 | 714 | 2026-12-24 | `C2.27` | A method called the page's own is looked up on the sibling pages first: the weighted area is Zwietering's formula for complete segregation, printed on A2.8. |
+| 715 | 2026-12-25 | `C2.18` | A symbol on the plot frame (x at an axis limit) is easy to miss: count the symbols on the image against the rows of the file (17 against 16). |
+| 716 | 2026-12-25 | `C2.18` | A verdict "separates only below x" found on one line of one figure was written as if it held for all figures: score all lines together, with one parameter set, before "only" is written (1.9 points on one line, 2.8 on all). |
+| 717 | 2026-12-25 | `C2.18` | A fitted number must never be called "the paper's": the paper printed no mass, and the mass that its space velocity suggests gave a gain of 3.7 points where the fitted one gave 14.3. |
+| 718 | 2026-12-25 | `C2.18` | A function that takes a fitted number per flow must say at which flow: following the advice "use a run at a higher flow" literally gave 35 % for 57.5 %. |
+| 719 | 2026-12-25 | `C2.18` | "No measured run meets the rule" was tested on one figure; the page's own data file held a run of another figure that does. |
+| 720 | 2026-12-25 | `C2.18` | Print a least-squares misfit also as the smallest largest miss: a criterion on the largest miss judged with a least-squares parameter is unfair to the losing reading (6.9 against 3.3). |
+| 721 | 2026-12-25 | `C2.18` | Constants that differ per feed in one sparse system make refits fast: warm starts took a joint fit from 57 to 4 s. |
