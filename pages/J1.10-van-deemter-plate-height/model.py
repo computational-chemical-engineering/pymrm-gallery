@@ -396,7 +396,7 @@ def dii_from_slope(S, F_I, F_II, K, D_I=None, visc=75.0):
 
 
 def single_station_error(kappa, entrance, z, inlet="danckwerts"):
-    """Relative error of the plate height read from ONE station at ``z``, in closed form.
+    """Relative error of the plate height read from ONE station at ``z``, in closed form (outlet far downstream).
 
     The transfer function of eqs. (29)/(30) from the inlet value to ``c_I(z, s)`` is
     ``exp(-lam(s) z)`` for a Dirichlet inlet and ``2 / (1 + q(s)) exp(-lam(s) z)``

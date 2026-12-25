@@ -774,9 +774,11 @@ EQ56_DEV = float(abs(dev(R56["Celite,     d_f from eq (53)"], P["ratio56_celite"
 # 1.4 ± 0.4 (one standard error, the errors of the two gases taken as independent).
 # These are unweighted fits, and the source is not consistent on two of the n-butane
 # points: at 3.4 and 3.5 mm s⁻¹ Table 4 and Fig. 11 have 2.7 mm, and Fig. 12 (p. 284)
-# has about 3.4 and 3.5 mm (a reading from the figure). This page uses Table 4. The cell
-# below repeats the free fits with Fig. 12's two values: the gap between the free eddy
-# terms rests on these two points, and the fits do not tell which values are right,
+# has about 3.4 and 3.5 mm (a reading from the figure). These are the same
+# numbers as the two velocities, so a plotting slip is possible; the cause is not
+# established. This page uses Table 4. The cell below repeats the free fits with Fig. 12's
+# two values: the gap between the free eddy terms depends on which of the two sets is
+# right, and the fits do not tell,
 # because both describe the n-butane rows equally well.
 
 # %%
@@ -1221,7 +1223,7 @@ for mesh, uu, rh, rw, dh_ in ROUND:
     print(f"      {mesh:>8}{uu:>7.3f}   +-{rh:5.1%}   +-{rw:5.1%}    deviation {dh_:5.1%}")
 print(f"   The rounding allows the height route a smaller range than the width route in "
       f"{ROUND_H_FINER} of the {len(ROUND)} rows; the largest deviation of the height route is "
-      f"{ROUND_DEV_RATIO:.1f} times its own rounding range.")
+      f"{ROUND_DEV_RATIO:.1f} times its own rounding half-range.")
 print("\n   The 50-100 / 0.091 row is the worst of the nine for the height route, and it is the one")
 print("   condition carrying a five-point feed-volume sweep: the paper fitted n to")
 print("   the WHOLE sweep in Fig. 8, not to the A = 5 ml pair the table above uses.")
@@ -2395,7 +2397,7 @@ SAYS = {
     "lambda_from_table3_se": ["0.4"],
     "DII_from_table3_se_rel": ["7 %"],
     "table3_fit_error_correlation": ["-0.75"],
-    "table1_dS0_window_wide_lo_ml": ["164.2"],
+    "table1_dS0_window_wide_lo_ml": ["164.1"],
     "table1_dS0_window_wide_hi_ml": ["169.5"],
     "table3_rounding_favours_height_rows": ["7"],
     "table3_height_dev_over_rounding_max": ["4.3"],
@@ -2458,7 +2460,7 @@ claims.report();   # the semicolon keeps the notebook from echoing the payload
 #   paper's checks compare the two gases on Celite and do not need the film thickness:
 #   the slope ratio, which the paper's fit passes (1.6 against 1.448), and an equal
 #   eddy term for both gases, which it fails (0.3 against 0.8 mm). Free fits have
-#   errors too large to decide either, and the gap between their eddy terms rests on
+#   errors too large to decide either, and the gap between their eddy terms changes with
 #   two n-butane points that Table 4 and Fig. 12 give differently (section 4).
 # * **Nothing about the transfer coefficients, eqs. (44) and (50).** They are used as
 #   printed, with the factors $\pi^2$ for a sphere and $\pi^2/4$ for a film. For the
