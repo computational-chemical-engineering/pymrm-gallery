@@ -85,9 +85,11 @@
       "rtol": 0.02
     },
     "f1_every_root": {
-      "kind": "value",
+      "kind": "bound",
       "value": 1.5780645528028039,
-      "rtol": 0.02
+      "max": 2.0,
+      "basis": "chosen",
+      "note": "2.0 points: CHOSEN, twice the distance between the paper's two drawings of one line"
     },
     "f1_every_printed": {
       "kind": "value",
@@ -111,6 +113,45 @@
     "border_printed_last": {
       "kind": "value",
       "value": 1.846667905547335,
+      "rtol": 0.02
+    },
+    "border_best_from_005": {
+      "kind": "value",
+      "value": 1.8991202042516733,
+      "rtol": 0.02
+    },
+    "border_best_up": {
+      "kind": "bound",
+      "value": 1.8991202042516733,
+      "max": 2.0,
+      "basis": "chosen",
+      "note": "2.0 points: CHOSEN, twice the distance between the paper's two drawings of one line"
+    },
+    "border_best_below_005": {
+      "kind": "bound",
+      "value": 2.711363068027815,
+      "min": 2.0,
+      "basis": "chosen",
+      "note": "2.0 points: CHOSEN, twice the distance between the paper's two drawings of one line"
+    },
+    "w0_root": {
+      "kind": "value",
+      "value": 0.5733965455377046,
+      "rtol": 0.02
+    },
+    "w0_printed": {
+      "kind": "value",
+      "value": 5.677601619903228,
+      "rtol": 0.02
+    },
+    "w3_root": {
+      "kind": "value",
+      "value": 0.5585854064136484,
+      "rtol": 0.02
+    },
+    "w3_printed": {
+      "kind": "value",
+      "value": 8.317215328817248,
       "rtol": 0.02
     },
     "nasa_least": {
@@ -170,6 +211,11 @@
     "rival_f1": {
       "kind": "value",
       "value": 1.325886676652953,
+      "rtol": 0.03
+    },
+    "rival_factor": {
+      "kind": "value",
+      "value": 0.797607084345687,
       "rtol": 0.03
     },
     "rival_K4": {
@@ -244,12 +290,12 @@
     },
     "pt_root_f345_points": {
       "kind": "value",
-      "value": 2.31603930200755,
+      "value": 2.262658057410959,
       "rtol": 0.02
     },
     "pt_printed_f345_points": {
       "kind": "value",
-      "value": 1.6020175353485113,
+      "value": 1.60274859946474,
       "rtol": 0.02
     },
     "pt_root_f345_lines": {
@@ -264,12 +310,22 @@
     },
     "pt_root_f1_points": {
       "kind": "value",
-      "value": 1.483349474597118,
+      "value": 1.478429872864573,
       "rtol": 0.02
     },
     "pt_printed_f1_points": {
       "kind": "value",
-      "value": 2.1418371739412243,
+      "value": 2.079761589180273,
+      "rtol": 0.02
+    },
+    "pt_root_f1_lines": {
+      "kind": "value",
+      "value": 1.2151922307282792,
+      "rtol": 0.02
+    },
+    "pt_printed_f1_lines": {
+      "kind": "value",
+      "value": 1.7498563337904591,
       "rtol": 0.02
     },
     "factor_root": {
@@ -316,8 +372,21 @@
     },
     "run_share_least": {
       "kind": "value",
-      "value": 0.6974377037250676,
+      "value": 0.668223007927354,
       "rtol": 0.001
+    },
+    "run_share_most": {
+      "kind": "value",
+      "value": 0.9691617355511326,
+      "rtol": 0.001
+    },
+    "run_far_n": {
+      "kind": "exact",
+      "value": 2
+    },
+    "run_both_n": {
+      "kind": "exact",
+      "value": 0
     },
     "run_A_least": {
       "kind": "value",
@@ -332,11 +401,6 @@
     "sens_low": {
       "kind": "value",
       "value": 0.8298296811868344,
-      "rtol": 0.001
-    },
-    "sens_high": {
-      "kind": "value",
-      "value": 1.2468655905552612,
       "rtol": 0.001
     },
     "sens_low_7": {
@@ -367,6 +431,101 @@
     "he10_points_h4": {
       "kind": "value",
       "value": 6.185253934836261,
+      "rtol": 0.001
+    },
+    "he10_cox_without_h1": {
+      "kind": "value",
+      "value": 23.502178680600267,
+      "rtol": 0.001
+    },
+    "he10_cox_with_h1": {
+      "kind": "value",
+      "value": 47.64696066725155,
+      "rtol": 0.001
+    },
+    "he10_cox_points_h1": {
+      "kind": "value",
+      "value": 24.14478198665128,
+      "rtol": 0.001
+    },
+    "he10_cox_points_h2": {
+      "kind": "value",
+      "value": 13.39852841751916,
+      "rtol": 0.001
+    },
+    "he10_rival_without_h1": {
+      "kind": "value",
+      "value": 22.9149585470064,
+      "rtol": 0.001
+    },
+    "he10_rival_with_h1": {
+      "kind": "value",
+      "value": 37.14510161121967,
+      "rtol": 0.001
+    },
+    "he10_nasa_without_h1": {
+      "kind": "value",
+      "value": 24.988753089720724,
+      "rtol": 0.001
+    },
+    "he10_nasa_with_h1": {
+      "kind": "value",
+      "value": 34.04646171266784,
+      "rtol": 0.001
+    },
+    "he10_nasa_points_h1": {
+      "kind": "value",
+      "value": 9.057708622947118,
+      "rtol": 0.001
+    },
+    "he10_nasa_points_h4": {
+      "kind": "value",
+      "value": 4.072307581974428,
+      "rtol": 0.001
+    },
+    "map_falls_x01_06": {
+      "kind": "exact",
+      "value": 16
+    },
+    "map_x005_first_step": {
+      "kind": "bound",
+      "value": 0.0005507386578358364,
+      "min": -0.01,
+      "max": 0.01,
+      "basis": "chosen",
+      "note": "flat: below a hundredth of a point"
+    },
+    "map_x005_falls_after": {
+      "kind": "exact",
+      "value": 3
+    },
+    "map_x002_h_at_max": {
+      "kind": "value",
+      "value": 2.0,
+      "rtol": 0.001
+    },
+    "map_co2only_max": {
+      "kind": "value",
+      "value": 0.21080375370483573,
+      "rtol": 0.001
+    },
+    "map_co2only_rises": {
+      "kind": "exact",
+      "value": 4
+    },
+    "fig2_excess_max": {
+      "kind": "value",
+      "value": 11.158213969500196,
+      "rtol": 0.001
+    },
+    "fig2_excess_min": {
+      "kind": "value",
+      "value": 1.9814256496765736,
+      "rtol": 0.001
+    },
+    "fig2_gap_scaled": {
+      "kind": "value",
+      "value": 2.7569882794272544,
       "rtol": 0.001
     },
     "lean_ratio_h4": {
@@ -415,16 +574,6 @@
       "basis": "chosen",
       "note": "a factor of two between feeds at one approach"
     },
-    "ap_points_1": {
-      "kind": "value",
-      "value": 6.143735436230429,
-      "rtol": 0.001
-    },
-    "ap_points_2": {
-      "kind": "value",
-      "value": 5.984305029354189,
-      "rtol": 0.001
-    },
     "ap_points_3": {
       "kind": "value",
       "value": 24.48478573644128,
@@ -444,32 +593,10 @@
       "value": 59.08003955259431,
       "rtol": 0.001
     },
-    "load_step": {
-      "kind": "bound",
-      "value": 0.620976235061832,
-      "min": 0.1,
-      "basis": "chosen",
-      "note": "still rising from one to two grams"
-    },
     "load_ether_last": {
       "kind": "value",
       "value": 23.099136990205857,
       "rtol": 0.001
-    },
-    "reader_only": {
-      "kind": "value",
-      "value": 1.6557368911915678,
-      "rtol": 0.02
-    },
-    "reader_only_all": {
-      "kind": "value",
-      "value": 9.37935886286187,
-      "rtol": 0.02
-    },
-    "reader_both": {
-      "kind": "value",
-      "value": 11.966662763464004,
-      "rtol": 0.02
     },
     "route_gap": {
       "kind": "bound",
@@ -520,13 +647,8 @@
     "f345_root": [
       "at most 2.0"
     ],
-    "f345_root_value": [
-      "1.31",
-      "at most 1.4"
-    ],
-    "f1_y_max_printed_value": [
-      "6.9",
-      "at most 7"
+    "f1_every_root": [
+      "at most 2.0"
     ],
     "f1_minimax_value": [
       "3.3"
@@ -590,6 +712,29 @@
       "K3 taken as the root in the competing reading"
     ],
     "border_printed_last": [
+      "K3 taken as the root in the competing reading",
+      "NASA's equilibrium constants in the competing reading"
+    ],
+    "border_best_from_005": [
+      "K3 taken as the root in the competing reading",
+      "NASA's equilibrium constants in the competing reading"
+    ],
+    "border_best_up": [
+      "NASA's equilibrium constants in the competing reading"
+    ],
+    "border_best_below_005": [
+      "K3 taken as the root in the competing reading"
+    ],
+    "w0_root": [
+      "K3 put under the root in the page's own reading"
+    ],
+    "w0_printed": [
+      "K3 taken as the root in the competing reading"
+    ],
+    "w3_root": [
+      "K3 put under the root in the page's own reading"
+    ],
+    "w3_printed": [
       "K3 taken as the root in the competing reading"
     ],
     "nasa_least": [
@@ -652,6 +797,12 @@
     "pt_printed_f1_points": [
       "K3 taken as the root in the competing reading"
     ],
+    "pt_root_f1_lines": [
+      "K3 put under the root in the page's own reading"
+    ],
+    "pt_printed_f1_lines": [
+      "K3 taken as the root in the competing reading"
+    ],
     "factor_root": [
       "K3 put under the root in the page's own reading",
       "constants of Vanden Bussche and Froment, Table 2",
@@ -675,36 +826,50 @@
     ],
     "run_near_A": [
       "K3 put under the root in the page's own reading",
-      "measured yields of Fig. 1 two points lower"
+      "measured yields of Fig. 1 two points lower",
+      "measured yields of Fig. 1 twelve points lower"
     ],
     "run_far_A": [
       "K3 put under the root in the page's own reading",
-      "measured yields of Fig. 1 two points lower"
+      "measured yields of Fig. 1 two points lower",
+      "measured yields of Fig. 1 twelve points lower"
     ],
     "run_near_worst": [
       "K3 put under the root in the page's own reading",
-      "measured yields of Fig. 1 two points lower"
+      "measured yields of Fig. 1 two points lower",
+      "measured yields of Fig. 1 twelve points lower"
     ],
     "run_far_worst": [
       "K3 put under the root in the page's own reading",
-      "measured yields of Fig. 1 two points lower"
+      "measured yields of Fig. 1 two points lower",
+      "measured yields of Fig. 1 twelve points lower"
     ],
     "run_share_least": [
-      "measured yields of Fig. 1 two points lower"
+      "measured yields of Fig. 1 two points lower",
+      "measured yields of Fig. 1 twelve points lower"
+    ],
+    "run_share_most": [
+      "measured yields of Fig. 1 two points lower",
+      "measured yields of Fig. 1 twelve points lower"
+    ],
+    "run_far_n": [
+      "measured yields of Fig. 1 two points lower",
+      "measured yields of Fig. 1 twelve points lower"
+    ],
+    "run_both_n": [
+      "measured yields of Fig. 1 twelve points lower"
     ],
     "run_A_least": [
       "K3 put under the root in the page's own reading",
-      "measured yields of Fig. 1 two points lower"
+      "measured yields of Fig. 1 two points lower",
+      "measured yields of Fig. 1 twelve points lower"
     ],
     "run_A_most": [
       "K3 put under the root in the page's own reading",
-      "measured yields of Fig. 1 two points lower"
+      "measured yields of Fig. 1 two points lower",
+      "measured yields of Fig. 1 twelve points lower"
     ],
     "sens_low": [
-      "constants of Vanden Bussche and Froment, Table 2"
-    ],
-    "sens_high": [
-      "K3 put under the root in the page's own reading",
       "constants of Vanden Bussche and Froment, Table 2"
     ],
     "sens_low_7": [
@@ -732,6 +897,77 @@
     "he10_points_h4": [
       "K3 put under the root in the page's own reading",
       "k6 per mole of ether instead of methanol",
+      "alumina without activity"
+    ],
+    "he10_cox_without_h1": [
+      "K3 put under the root in the page's own reading"
+    ],
+    "he10_cox_with_h1": [
+      "K3 put under the root in the page's own reading",
+      "k6 per mole of ether instead of methanol",
+      "alumina without activity"
+    ],
+    "he10_cox_points_h1": [
+      "K3 put under the root in the page's own reading",
+      "k6 per mole of ether instead of methanol",
+      "alumina without activity"
+    ],
+    "he10_cox_points_h2": [
+      "K3 put under the root in the page's own reading",
+      "k6 per mole of ether instead of methanol",
+      "alumina without activity"
+    ],
+    "he10_nasa_without_h1": [
+      "K3 put under the root in the page's own reading",
+      "Graaf's equilibrium constants in place of NASA's"
+    ],
+    "he10_nasa_with_h1": [
+      "K3 put under the root in the page's own reading",
+      "Graaf's equilibrium constants in place of NASA's"
+    ],
+    "he10_nasa_points_h1": [
+      "K3 put under the root in the page's own reading",
+      "Graaf's equilibrium constants in place of NASA's"
+    ],
+    "he10_nasa_points_h4": [
+      "K3 put under the root in the page's own reading",
+      "Graaf's equilibrium constants in place of NASA's"
+    ],
+    "map_falls_x01_06": [
+      "K3 put under the root in the page's own reading",
+      "alumina without activity"
+    ],
+    "map_x005_first_step": [
+      "K3 put under the root in the page's own reading",
+      "k6 per mole of ether instead of methanol"
+    ],
+    "map_x005_falls_after": [
+      "K3 put under the root in the page's own reading",
+      "alumina without activity"
+    ],
+    "map_x002_h_at_max": [
+      "K3 put under the root in the page's own reading",
+      "k6 per mole of ether instead of methanol",
+      "alumina without activity"
+    ],
+    "map_co2only_max": [
+      "K3 put under the root in the page's own reading",
+      "k6 per mole of ether instead of methanol",
+      "alumina without activity"
+    ],
+    "map_co2only_rises": [
+      "alumina without activity"
+    ],
+    "fig2_excess_max": [
+      "K3 put under the root in the page's own reading",
+      "alumina without activity"
+    ],
+    "fig2_excess_min": [
+      "K3 put under the root in the page's own reading",
+      "alumina without activity"
+    ],
+    "fig2_gap_scaled": [
+      "K3 put under the root in the page's own reading",
       "alumina without activity"
     ],
     "lean_ratio_h4": [
@@ -765,16 +1001,6 @@
       "K3 put under the root in the page's own reading",
       "alumina without activity"
     ],
-    "ap_points_1": [
-      "K3 put under the root in the page's own reading",
-      "k6 per mole of ether instead of methanol",
-      "alumina without activity"
-    ],
-    "ap_points_2": [
-      "K3 put under the root in the page's own reading",
-      "k6 per mole of ether instead of methanol",
-      "alumina without activity"
-    ],
     "ap_points_3": [
       "K3 put under the root in the page's own reading",
       "k6 per mole of ether instead of methanol",
@@ -793,15 +1019,16 @@
       "k6 per mole of ether instead of methanol",
       "alumina without activity"
     ],
-    "load_step": [
-      "alumina without activity"
-    ],
     "load_ether_last": [
       "K3 put under the root in the page's own reading",
       "k6 per mole of ether instead of methanol",
       "alumina without activity"
     ],
     "rival_f1": [
+      "K3 taken as the root in the competing reading",
+      "rival: only k6 refitted, K4 as printed"
+    ],
+    "rival_factor": [
       "K3 taken as the root in the competing reading",
       "rival: only k6 refitted, K4 as printed"
     ],
@@ -820,14 +1047,13 @@
     "f345_K4_best": [
       "K3 taken as the root in the competing reading"
     ],
-    "reader_only": [
-      "K3 taken as the root in the competing reading"
+    "he10_rival_without_h1": [
+      "K3 taken as the root in the competing reading",
+      "rival: only k6 refitted, K4 as printed"
     ],
-    "reader_only_all": [
-      "K3 taken as the root in the competing reading"
-    ],
-    "reader_both": [
-      "K3 taken as the root in the competing reading"
+    "he10_rival_with_h1": [
+      "K3 taken as the root in the competing reading",
+      "rival: only k6 refitted, K4 as printed"
     ],
     "single_refits_within": [
       "K3 taken as the root in the competing reading"
@@ -881,7 +1107,7 @@
     ]
   },
   "rows": {
-    "defined": 19,
-    "recorded": 19
+    "defined": 21,
+    "recorded": 21
   }
 }

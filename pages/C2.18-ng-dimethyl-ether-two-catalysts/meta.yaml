@@ -46,7 +46,7 @@ origin_not_consulted:
     note: "Not read; cited in Table 1 for the equilibrium constants."
 
 pymrm_min_version: "3.4.1"
-runtime_seconds: 105
+runtime_seconds: 125
 datasets:
   - ng-1999-figs1-5.csv
   - nasa9-dme-equilibria.csv
@@ -64,12 +64,14 @@ adds: >
   equilibrium and the Jacobian. No transport operator, no grid, no tube.
 
 agreement: >
-  With K3 of Table 1 read as the root of the hydrogen constant and one fitted mass, the law returns the digitised simulated lines
-  of Figs. 1, 3, 4 and 5 within the page's CHOSEN threshold for feeds with more than one percent of the carbon oxides as CO2.
-  The measured points do not favour that reading in Figs. 3 to 5. The values are printed on the page and checked by CI.
+  With K3 of Table 1 read as the square root of the hydrogen adsorption constant and one fitted mass, the law returns the digitised
+  simulated lines of Figs. 1, 3, 4 and 5 within 2 <!-- claim: f345_root --> points of yield, the page's CHOSEN threshold; K3 put under
+  the root of Eq. 8 does not, even with the best mass. The measured points do not decide between the readings. The values are
+  printed on the page and checked by CI.
 
 caveats: >
   The verdict rests on digitised lines (the authors' simulations) and on one published pair of equilibrium constants; with NASA's
-  pair neither reading returns them. The paper prints no units of its constants, no equilibrium constants, no catalyst mass and no
+  pair neither reading returns them, and the lines separate the readings only where CO2 is scarce. The paper prints no units of its constants, no equilibrium constants, no catalyst mass and no
   basis of the space velocity; the page's choices are labelled. The fitted mass is several times what the space velocity suggests,
-  cause not established. Bercic and Levec (1992) was not read.
+  cause not established. Bercic and Levec (1992) was not read. The second table of check values is a second route, not an independent
+  transcription.

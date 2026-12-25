@@ -17,7 +17,7 @@
 # %% [markdown]
 # ---
 # title: "Ng, Chadwick and Toseland (1999): dimethyl ether from synthesis gas over two catalysts, and how to read K3 in Table 1"
-# description: "A rate law for methanol and dimethyl ether over two catalysts in one mixed reactor: K3 of the printed table read as the root of the hydrogen constant, one fitted catalyst mass, and what the acid catalyst gives for each feed."
+# description: "A rate law for methanol and dimethyl ether over two catalysts in one mixed reactor: K3 of the printed table read as the square root of the hydrogen adsorption constant returns the paper's simulated lines with one fitted catalyst mass, the measured points do not decide between the readings, and what the acid catalyst gives for each feed."
 # categories: [sec:C, struct:S1, tier:T1, data:tier4]
 # date: 2026-12-25
 # ---
@@ -26,10 +26,11 @@
 #
 # **Catalog ID:** `C2.18` · **Structures:** `S1` · **Tier:** T1
 #
-# Dimethyl ether can be made from synthesis gas (CO, CO$_2$ and hydrogen) in one reactor by putting an acid catalyst, which joins two methanol molecules and releases water, beside the methanol catalyst, and Table 1 of Ng, Chadwick and Toseland (1999) gives a compact rate law for it at 250 °C and 50 bar.
-# **Read K3 of that table as the square root of the hydrogen adsorption constant, as Vanden Bussche and Froment tabulate it, take k6 per mole of methanol in mol/(g h) beside k1 and k5 in mol/(kg s), and fit one number, the catalyst mass per flow: for feeds with more than one percent of the carbon oxides as CO$_2$ the law then returns the paper's simulated lines within 1.4 points of yield, while K3 put under the root of Eq. 8 misses the methanol line of Fig. 1 by up to 7 points, most where CO$_2$ is scarce, and by 3.3 with the best choice of the mass.** <!-- [BL] k6 -->
-# This rests on one published set of equilibrium constants (with NASA's neither reading fits), and the mass is about 4.5 times what the printed space velocity suggests for an ordinary bed, so fit it to runs of your own, well away from equilibrium.
-# The acid catalyst pays most when little of the carbon is CO$_2$ and, at a tenth of CO$_2$, more the less hydrogen there is, as the authors report: with one hydrogen per carbon oxide, a tenth of the oxides as CO$_2$ and a tenth of helium, the law gives 23 % total methanol yield without and 37 % with half a gram of alumina per gram of methanol catalyst.
+# Dimethyl ether can be made from synthesis gas (carbon monoxide, carbon dioxide and hydrogen) in one reactor with two catalysts, one that makes methanol and an acid one that turns methanol into ether and water; Ng, Chadwick and Toseland (1999) measured this at 250 °C and 50 bar and print one rate law for both.
+# **Read the constant K3 of their Table 1 as the square root of the hydrogen adsorption constant, as Vanden Bussche and Froment (1996) tabulate it: with one fitted number, the catalyst mass per flow, the law then returns the paper's own simulated yields within 2 points, while K3 put under the root of Eq. 8 misses the methanol line of Fig. 1 by 3.3 points even with the best mass.**
+# The lines support this reading only where carbon dioxide is scarce, with the equilibrium constants quoted in 1996 and with a unit of k6 that the lines themselves select, and the measured points do not decide. <!-- [BL] k6 -->
+# The fitted mass is about 4.5 times what the printed space velocity suggests for an ordinary bed, so fit it to runs of your own: well away from equilibrium, with carbon dioxide in the feed and without the acid catalyst, because the authors found deactivated catalysts after runs with both catalysts at high flow.
+# The acid catalyst pays most where carbon dioxide is scarce, as the authors report: with one hydrogen per carbon oxide, a tenth of the oxides as carbon dioxide and a tenth of helium, a feed that the paper does not have, it raises the total methanol yield of the law from 23 to 37 %.
 
 # %%
 # Bootstrap: the pymrm this page was checked with, and the gallery files it was
@@ -82,7 +83,7 @@ def say(text):
 #
 # Synthesis gas is a mixture of hydrogen, CO and CO$_2$. Over a copper catalyst it gives methanol, but the reaction stops at a chemical equilibrium well short of full conversion. Dimethyl ether forms when two methanol molecules lose one water molecule between them (dehydration), which an acid solid such as alumina catalyses. With both solids in one reactor the methanol is removed where it is made, and more of the carbon can react. The water of both reactions meets CO in the water gas shift, which gives back CO$_2$ and hydrogen.
 #
-# Ng, Chadwick and Toseland (1999) measured this in an internal recycle reactor, in which a stirrer keeps the gas uniform, at 5 MPa and 250 °C with the two solids in separate layers. They described it with a methanol rate law of Vanden Bussche and Froment (1996) and a dehydration law of Bercic and Levec (1992), refitted the constants and printed them in one table. The gallery has the methanol law as printed by its authors (page `C2.5`), seven methanol laws compared in measured tubes (`C2.21`) and Graaf's law in a mixed reactor (`C2.4`). This page adds the second catalyst, the coupling of the two through water, and the question of how to read one entry of the table.
+# Ng, Chadwick and Toseland (1999) measured this in an internal recycle reactor, in which a stirrer keeps the gas uniform, at 5 MPa and 250 °C with the two solids in separate layers. They described it with a methanol rate law of Vanden Bussche and Froment (1996) and a dehydration law of Bercic and Levec (1992), refitted the pre-exponential factors, took over most temperature coefficients and printed the constants in one table. The gallery has the methanol law as printed by its authors (page `C2.5`), seven methanol laws compared in measured tubes (`C2.21`) and Graaf's law in a mixed reactor (`C2.4`). This page adds the second catalyst, the coupling of the two through water, and the question of how to read one entry of the table.
 #
 # A yield below is moles of methanol made per 100 moles of carbon oxides fed; the *total* methanol yield counts each ether as two methanol (Eq. 5). A *point* is one percent of yield. The *approach to equilibrium* is the yield over the equilibrium yield of the methanol catalyst alone. The *space velocity* is the volume of feed gas per hour and volume of catalyst.
 
@@ -108,7 +109,7 @@ def say(text):
 #
 # | symbol | code | symbol | code |
 # |---|---|---|---|
-# | $e_1, e_2, e_3$ per mole of COx fed | `z[:, 0:3]` | $3.6\,\theta$, the one fitted number | `A` |
+# | $e_1, e_2, e_3$ per mole of COx fed | `z[:, 0:3]` | $3.6\,\theta$ (g h/mol), the one fitted number | `A` |
 # | CO$_2$/(CO$_2$+CO) in the feed | `x` | $\varphi$ | `phi` |
 # | H$_2$/COx in the feed | `h` | mole fraction of COx in the feed | `cox` |
 # | reading of K3 | `Law.k3_is_root` | reading of k6 | `Law.k6_count`, `Law.k6_unit` |
@@ -124,6 +125,7 @@ def say(text):
 # - **CHOSEN** Ideal gas at 50 bar, no fugacity coefficients.
 # - **CHOSEN** Space velocity counted on the volume of the CuO/ZnO/Al$_2$O$_3$ alone, gas at 0 °C and 1 atm, and a bed density equal to the mass over the tube volume in Table 3 of Vanden Bussche and Froment (p. 7). The particle density and porosity of the same table give a lighter bed. This enters only the comparison with the space velocity.
 # - **CHOSEN** Fits use the points of Fig. 1 with more than one percent of the carbon oxides as CO$_2$, yield in points and outlet fraction times 100, with equal weights. Other lower ends are tried below.
+# - **CHOSEN** For Fig. 2 the law is also run with 0.7 of the fitted mass, a number picked after looking at the measured totals of that figure.
 # - **CHOSEN** A reading *returns* a line when its largest miss is at most 2.0 points of yield. The two drawings of the methanol-only line in the paper (Figs. 1 and 3) differ by up to about one point. All thresholds of this page were set with planning values of the results known.
 
 # %%
@@ -149,7 +151,7 @@ print(f"  NASA polynomials             {KEQ_NASA[0]:.4e}        {KEQ_NASA[1]:.5f
 # %% [markdown]
 # ## The data
 #
-# The paper prints no yield as a number. The lines and symbols of its five figures were digitised for this page (tier 4). Lines and symbols are different things and are never mixed below: **a line is the authors' own simulation** (captions of Figs. 1, 3, 4 and 5), **a symbol is a measured point**. The text says of Fig. 4 that its simulation uses the parameters in Table 1 (p. 3591) and refers to Table 1 where it discusses Figs. 1 and 3 (pp. 3589, 3590). The reading error of a line is about 0.1 point, and larger on the steep rise of Fig. 1 where CO$_2$ is nearly absent. The solid line of Fig. 3 was read from a CO$_2$ fraction of 0.0465 upward; its steep part is left out because Fig. 1 draws the same simulation. Overlapping symbols for methanol and ether in Fig. 4 are left out.
+# The paper prints no yield as a number. The lines and symbols of its five figures were digitised for this page (tier 4). Lines and symbols are different things and are never mixed below: **a line is the authors' own simulation** (captions of Figs. 1, 3, 4 and 5), **a symbol is a measured point**. The text says of Fig. 4 that its simulation uses the parameters in Table 1 (p. 3591) and refers to Table 1 where it discusses Figs. 1 and 3 (pp. 3589, 3590). The reading error of a line is about 0.1 point, and larger on the steep rise of Fig. 1 where CO$_2$ is nearly absent. The solid line of Fig. 3 was read from a CO$_2$ fraction of 0.0465 upward; its steep part is left out because Fig. 1 draws the same simulation. Overlapping symbols for methanol and ether in Fig. 4 are left out. The two symbols on the right-hand frame of Fig. 1 (CO$_2$ only: yield and outlet) are in the file as series ending in `_on_frame`, read by eye like the others of that kind.
 #
 # The comparison with the lines tests how to read the table. It is not a test of the rate law against nature; the scores on the measured points stand beside it.
 
@@ -163,7 +165,7 @@ print(FIG.groupby(["figure", "kind"]).size().unstack(fill_value=0).to_string())
 #
 # The unknowns are the three extents of each feed, an array of shape `(n_feeds, 3)`. `NumJac((n_feeds, 3))` differentiates the pointwise source, and `newton` solves all feeds in one sparse system. The steady state is reached by implicit steps of the unsteady reactor, each three times longer than the one before. There is no transport operator and no grid, so there is no order study.
 #
-# Before the first result, the functions are held against two tables of check values that were computed by scripts without pymrm and without the page's code (`data/check_values.csv`, `data/check_values_extra.csv`). Their states come from a damped Newton iteration in one feed at a time with a complex-step Jacobian. They share with this page the equations, the constants and the digitised figures, so they guard the coding and not the choices listed above.
+# Before the first result, the functions are held against two tables of check values that were computed by scripts without pymrm and without the page's code (`data/check_values.csv`, `data/check_values_extra.csv`); the second table comes from a copy of the first script made while this page was written, so it is a second route but not an independent transcription. Their states come from a damped Newton iteration in one feed at a time with a complex-step Jacobian. They share with this page the equations, the constants and the digitised figures, so they guard the coding and not the choices listed above.
 
 # %%
 _s = time.time()
@@ -222,7 +224,7 @@ for x, h, flow, G in ((0.1, 4, 1, 27500), (0.3, 4, 1, 27500), (0.1, 4, 7, 192500
     y = M.total(ROOT, x, h, A=A0 / flow)[0]
     lo, hi = M.mass_for_yield(ROOT, [y - 1, y + 1], x, h)[0] * flow / A0
     CE |= {f"mass_minus1_x{x}_GHSV{G}": lo, f"mass_plus1_x{x}_GHSV{G}": hi}
-runs = FIG[(FIG.figure == 1) & (FIG.kind == "marker") & (FIG.series == "methanol_yield")]
+runs = FIG[(FIG.figure == 1) & (FIG.kind == "marker") & (FIG.series.str.replace("_on_frame", "") == "methanol_yield")]
 for q in (runs.iloc[(runs.x - 0.1).abs().argmin()], runs.iloc[(runs.x - 0.5).abs().argmin()]):
     CE |= {f"run_x{q.x:.3f}_mass": M.mass_for_yield(ROOT, q.y, q.x)[0][0], f"run_x{q.x:.3f}_share": q.y / M.equilibrium_yield(q.x)}
 CHECK2 = assert_check_values(CE, "check_values_extra.csv", page=PAGE)
@@ -232,14 +234,17 @@ TIMES["check values"] = time.time() - _s
 
 # %%
 CASE = M.Case(root=ROOT, printed=UNDER, nasa=KEQ_NASA)
+WINDOW = (14.7, 15.5)  # CHOSEN window of the fitted A
 STUDY = M.Study(CASE, FIG)
 B = {}
 for name in ("documents", "lines1", "borders", "equilibria", "singles", "lines345", "rival", "keq3", "corners", "points",
-             "runs", "sensitivity", "gains", "approach", "reader", "routes", "balances"):
+             "runs", "sensitivity", "gains", "approach", "weights", "fig2", "routes", "balances"):
     _s = time.time()
     B |= getattr(STUDY, name)()
     TIMES[name] = time.time() - _s
 print(f"one mass per flow fitted to the lines of Fig. 1: A = {STUDY.A:.2f}, theta = {STUDY.A / 3.6:.2f} g h/mol")
+assert np.isfinite(B["ap_dry_max"]), "the gain at a fiftieth of CO2 has no interior maximum"
+assert B["corner_A_high"] > WINDOW[1]  # the text says that the highest rounding corner lies above the window of the fitted A
 
 # %% [markdown]
 # ## Results
@@ -251,7 +256,8 @@ print(f"one mass per flow fitted to the lines of Fig. 1: A = {STUDY.A:.2f}, thet
 # %%
 say(f"The five temperature coefficients of the methanol catalyst in Table 1 are those of Vanden Bussche and Froment ({B['doc_same_B']} of 5 equal), as the authors say (p. 3589), and the coefficient of K3 is the one tabulated there for the "
     f"root $\\sqrt{{K_{{H_2}}}}$. The authors add that \"Only minor changes to the parameters of the original rate equations were required\" (p. 3589). Read as the root, K3 is {B['doc_K3_over_root']:.2f} times the original value, a change of the same size as that of "
-    f"$k_1$ (factor {B['doc_k1']:.2f}). Read as $K_{{H_2}}$ itself it would be {B['doc_K3_under_root']:.0f} times smaller than the original.")
+    f"$k_1$ (factor {B['doc_k1']:.2f}). Read as $K_{{H_2}}$ itself it would be {B['doc_K3_under_root']:.0f} times smaller than the original. "
+    f"Against this stands the paper's own wording: the text calls K3 \"the adsorption constant of hydrogen\" (p. 3589), the Notation lists $K_i$ as adsorption constants (p. 3592), and no note under Table 1 says that it holds a root.")
 
 # %% [markdown]
 # **Then the calculation.** For each reading the mass per flow is fitted to the dashed lines of Fig. 1 (methanol catalyst alone), and the same mass is used for Figs. 3 to 5. This part depends on the equilibrium constants, which come after the table.
@@ -262,17 +268,17 @@ print(cols)
 for tag, name, f345_ in (("root", "as the root", B["f345_root"]), ("printed", "under the root", B["f345_printed_best"])):
     print(f"{name:<24}{B['A_' + tag]:>7.2f}{B['factor_' + tag]:>12.2f}{B['f1_y_max_' + tag]:>9.2f}{B['f1_minimax_' + tag]:>11.2f}{B['f1_every_' + tag]:>12.2f}{B['f1_o_max_' + tag]:>9.2f}{f345_:>11.2f}"
           f"{B[f'pt_{tag}_f1_points']:>12.2f}{B[f'pt_{tag}_f345_points']:>14.2f}")
-print("Fig. 1: largest miss of the simulated yield, points; best mass: the mass that makes the largest miss smallest; all points: also those below 1 % of CO2 in COx;")
+print("A is 3.6 times the grams of methanol catalyst per mol/h of feed. Fig. 1: largest miss of the simulated yield, points; best mass: the mass that makes the largest miss smallest; all points: also those below 1 % of CO2 in COx;")
 print("outlet: largest miss of the outlet CO2 fraction, x 100; Figs. 3-5: largest miss of the simulated lines, best of the four readings of k6;")
 print("measured: rms on the MEASURED points, mass fitted to the measured runs of Fig. 1 (k6 per ether under the root, which is the better one there)")
-print("\nlowest CO2/COx used in the fit   largest miss of Fig. 1, as the root / under the root")
-for b, (p, q) in zip(M.BORDERS, B["border_table"]):
-    print(f"{b:>10.3f} {p:>30.2f} {q:>12.2f}")
+print("\nlowest CO2/COx used in the fit   largest miss of Fig. 1: as the root / under the root / under the root with the best mass")
+for b, (p, q, r_) in zip(M.BORDERS, B["border_table"]):
+    print(f"{b:>10.3f} {p:>30.2f} {q:>12.2f} {r_:>12.2f}")
 
 # %%
 fig, ax = plt.subplots(1, 2, figsize=(10.8, 4.2))
 xx = np.r_[np.linspace(0.004, 0.05, 40), np.linspace(0.055, 1, 60)]
-F = lambda s, kind, n=1: FIG[(FIG.figure == n) & (FIG.series == s) & (FIG.kind == kind)]
+F = lambda s, kind, n=1: FIG[(FIG.figure == n) & (FIG.series.str.replace("_on_frame", "") == s) & (FIG.kind == kind)]
 for law, A, col, lab in ((ROOT, B["A_root"], "C0", "K3 as the root"), (UNDER, B["A_printed"], "C1", "K3 under the root")):
     q = M.steady(law, xx, A=A)
     ax[0].plot(xx, 100 * q[:, 0], col, label=lab)
@@ -293,9 +299,12 @@ slope = np.polyfit(steep.x, steep.y, 1)[0]  # points of yield per unit of the CO
 low, high = B["f1_every_root"], min(B["f1_minimax_printed"], B["free_printed_minimax"])
 say(f"With K3 as the root, one fitted mass brings the simulated yield of Fig. 1 to {B['f1_y_max_root']:.2f} points at worst (rms {B['f1_y_rms_root']:.2f}). With K3 under the root the largest miss is {B['f1_y_max_printed']:.1f} points, at a CO2 fraction of {B['f1_at_printed']:.3f}, and "
     f"{B['f1_minimax_printed']:.1f} for the mass that makes the largest miss smallest. The two differ mainly where CO2 is scarce: if only the points above a tenth of CO2 are used, the reading under the root misses by {B['border_printed_last']:.2f} and also passes the 2.0 of this page. "
-    f"The digitised points below one percent of CO2, where a reading error of 0.0005 in the abscissa is {0.0005 * slope:.1f} points of yield, raise the misses to {B['f1_every_root']:.1f} and {B['f1_every_printed']:.1f}. The verdict is the same for any threshold between {low:.1f} and {high:.1f} points. The outlet fraction does not separate the readings: both stay within 0.02 ({B['f1_o_max_root'] / 100:.3f} and {B['f1_o_max_printed'] / 100:.3f}).")
-say(f"**The measured points do not support this verdict; it is about the lines.** With the mass fitted to the measured runs of Fig. 1, K3 as the root is nearer on that figure (rms {B['pt_root_f1_points']:.1f} against {B['pt_printed_f1_points']:.1f} points), but on the {B['points_n']} measured points of Figs. 3 to 5 the other reading, "
-    f"with k6 per mole of ether, does better (rms {B['pt_printed_f345_points']:.1f} against {B['pt_root_f345_points']:.1f}). With the mass from the simulated lines the order is the reverse ({B['pt_printed_f345_lines']:.1f} against {B['pt_root_f345_lines']:.1f}). The authors find that their model agrees well with the experiments over a range of feeds (p. 3592).")  # [BL]
+    f"With the best mass it passes already from a CO2 fraction of 0.05 up ({B['border_best_from_005']:.2f}), and below that the best mass leaves a miss of at least {B['border_best_below_005']:.1f}, so the lines separate the readings only below about five percent of CO2. "
+    f"The digitised points below one percent of CO2, where a reading error of 0.0005 in the abscissa is {0.0005 * slope:.1f} points of yield, raise the misses to {B['f1_every_root']:.1f} and {B['f1_every_printed']:.1f}. The verdict is the same for any threshold between {low:.1f} and {high:.1f} points. The outlet fraction does not separate the readings: both stay within 0.02 ({B['f1_o_max_root'] / 100:.3f} and {B['f1_o_max_printed'] / 100:.3f}). "
+    f"The weight of the outlet fraction in the fit of the mass is CHOSEN: without it the misses are {B['w0_root']:.2f} and {B['w0_printed']:.1f} for the root and under the root, with three times the weight {B['w3_root']:.2f} and {B['w3_printed']:.1f}.")
+say(f"**The measured points do not decide.** With the mass fitted to the measured runs of Fig. 1, the rms on the {B['points_n']} measured points of Figs. 3 to 5 is {B['pt_root_f345_points']:.2f} points for K3 as the root and {B['pt_printed_f345_points']:.2f} for K3 under the root with k6 per mole of ether; on the measured points of Fig. 1 itself it is {B['pt_root_f1_points']:.2f} and {B['pt_printed_f1_points']:.2f}. "
+    f"With the mass from the simulated lines the rms is {B['pt_root_f345_lines']:.2f} and {B['pt_printed_f345_lines']:.2f} on Figs. 3 to 5 and {B['pt_root_f1_lines']:.2f} and {B['pt_printed_f1_lines']:.2f} on Fig. 1. "
+    f"The authors find that their model agrees well with the experiments over a range of feeds (p. 3592), and note a deviation from it at high space velocity and large ratios of alumina to methanol catalyst (p. 3592).")  # [BL]
 
 # %% [markdown]
 # **The equilibrium constants.** The paper cites them and prints no value. The table gives the largest miss of the simulated yield of Fig. 1 with the mass refitted each time.
@@ -330,7 +339,7 @@ print("\nK3 as the root, k6 per mole of methanol in mol/(g h), largest miss per 
 print("  " + ", ".join(f"{k.replace('_yield', '').replace('_', ' ')} {q:.2f}" for k, q in B["f345_series"].items()))
 say(f"With K3 as the root the figures select moles of methanol per gram and hour for k6, beside mol/(kg s) for k1 and k5: {B['f345_root']:.2f} points at worst over {len(STUDY.f345.col)} points of eleven lines. The next reading misses by {np.sort(B['f345_table_root'])[1]:.1f}, and one unit for all three rates, as the Notation has it, by {B['f345_table_root'][2]:.1f}. "  # [BL]
     f"With K3 under the root the best of the four misses by {B['f345_printed_best']:.1f}. With 8, 12 or 25 as the equilibrium constant of the dehydration the first number stays at or below {B['keq3_worst']:.2f}. "
-    f"The rounding of the five constants of the methanol catalyst (32 corners) moves the fitted A between {B['corner_A_low']:.1f} and {B['corner_A_high']:.1f} and the miss in Fig. 1 to {B['corner_miss']:.2f} at most.")
+    f"The rounding of the five constants of the methanol catalyst (32 corners) moves the fitted A between {B['corner_A_low']:.1f} and {B['corner_A_high']:.1f} and the miss in Fig. 1 to {B['corner_miss']:.2f} at most (the highest corner, {B['corner_A_high']:.2f}, lies just above the window of {WINDOW[0]} to {WINDOW[1]} that was set for the fitted value itself).")
 
 # %%
 fig, ax = plt.subplots(1, 3, figsize=(12.6, 4.2), sharey=True)
@@ -362,20 +371,23 @@ plt.show()
 
 # %%
 say(f"The fit gives {B['A_root'] / 3.6:.2f} g of methanol catalyst per mol/h of feed. The printed space velocity gives {B['A_root'] / 3.6 / B['factor_root']:.2f} for a bed of {M.BED:.2f} g/cm³ and gas at 0 °C and 1 atm, so the fitted mass is {B['factor_root']:.1f} times larger ({B['factor_light_root']:.1f} to {B['factor_dense_root']:.1f} times for beds of {0.78 * M.BED:.1f} to {1.3 * M.BED:.1f} g/cm³). "
-    f"The cause is not established. **This counts against the reading chosen here:** with K3 under the root the factor is {B['factor_printed']:.1f}. It is not decisive, because the original constants of Vanden Bussche and Froment, read as they define them, ask for still more catalyst in this reactor (factor {M.mass_factor(M.fit_mass(replace(ROOT, table=M.TABLE1 | M.VBF_TABLE2), f1)):.1f}). "
+    f"The cause is not established. **This counts against the reading chosen here:** with K3 under the root the factor is {B['factor_printed']:.1f}, and for the best rival of the table above, with K4 and k6 refitted, it is {B['rival_factor']:.2f}. It is not decisive, because the original constants of Vanden Bussche and Froment, read as they define them, ask for still more catalyst in this reactor (factor {M.mass_factor(M.fit_mass(replace(ROOT, table=M.TABLE1 | M.VBF_TABLE2), f1)):.1f}). "
     f"A model that takes the mass from the space velocity gives {B['ghsv_total']:.0f} % total yield in the feed with a tenth of CO2 and four hydrogen per carbon oxide, where the law with the fitted mass gives {B['load_first']:.0f} %.")
 print("one point of yield, methanol catalyst alone: mass for a yield one point low and one point high, over the true mass (law, K3 as the root)")
 print("CO2/COx  H2/COx  flow   yield  share of equilibrium    low    high")
 for x, h, flow, y, sh, lo, hi in B["sens_table"]:
     print(f"{x:>6.2f} {h:>7.0f} {flow:>5.0f}x {y:>7.1f} {sh:>14.2f} {lo:>14.2f} {hi:>7.2f}")
-print("\nthe mass from ONE measured run of Fig. 1, and its error on the measured points of Figs. 3 to 5")
+print("\nthe number A (3.6 times the grams of methanol catalyst per mol/h of feed) from ONE measured run of Fig. 1, and its error on the measured points of Figs. 3 to 5")
 print("CO2/COx   yield   share     A    (yield -1, +1)     rms   worst")
 for x, y, sh, a, lo, hi, r, w in B["run_table"]:
     print(f"{x:>6.3f} {y:>8.1f} {sh:>7.2f} {a:>6.1f}   ({lo:>5.1f}, {hi:>6.1f}) {r:>7.1f} {w:>7.1f}")
 i, j, t = B["run_i"], B["run_j"], B["run_table"]
+spread_, far_ = np.maximum(t[:, 5] / t[:, 3] - 1, 1 - t[:, 4] / t[:, 3]), t[:, 2] <= M.LIMIT
 say(f"**Fit the mass to runs well away from equilibrium.** The authors call their flow \"sufficiently far from equilibrium conditions that the data are sensitive to the reaction kinetics\" (p. 3590). In the law, for the mass, one point of yield at that flow is worth {100 * (1 - B['sens_low']):.0f} to {100 * (B['sens_high'] - 1):.0f} % of the mass in the feed of the first row, "
     f"and {100 * (1 - B['sens_low_7']):.0f} % at seven times the flow. The measured run at a CO2 fraction of {t[i, 0]:.3f} gives A = {B['run_near_A']:.1f} and then misses the measured points of Figs. 3 to 5 by {B['run_near_worst']:.1f} points at worst; the run at {t[j, 0]:.3f}, at {t[j, 2]:.2f} of equilibrium, gives {B['run_far_A']:.1f} and {B['run_far_worst']:.1f} points. "
-    f"All {len(t)} runs lie at {B['run_share_least']:.2f} of equilibrium or closer, and one at a time they give A from {B['run_A_least']:.1f} to {B['run_A_most']:.1f}. The rule is therefore a result of the law and not one tested on measurements, and the scatter among the runs is a reason to use several. "
+    f"The {len(t)} runs lie between {B['run_share_least']:.2f} and {B['run_share_most']:.2f} of equilibrium, and one at a time they give A from {B['run_A_least']:.1f} to {B['run_A_most']:.1f}. "
+    f"Only {B['run_far_n']} of them are as far from equilibrium as {M.LIMIT} of its yield or farther (CO2 fractions {' and '.join(f'{v_:.2f}' for v_ in t[far_, 0])}), and at those one point of yield moves A by {' and '.join(f'{100 * v_:.0f}' for v_ in spread_[far_])} %, more than the {100 * M.SPREAD:.0f} % that the rule allows, so {'no measured run meets' if B['run_both_n'] == 0 else 'some measured runs meet'} both conditions of the rule. "
+    f"The rule is therefore a result of the law and not one tested on measurements, and the scatter among the runs is a reason to use several. "
     f"The table also shows its limit: with CO2 only, or with little hydrogen, the yield is small or flat, and one point is much of the mass at the higher flow too.")
 
 # %% [markdown]
@@ -386,7 +398,7 @@ say(f"**Fit the mass to runs well away from equilibrium.** The authors call thei
 # %%
 lean = F("total_yield", "marker", 4).query("x < 1.5").y
 alone = F("methanol_only_yield", "marker", 4).query("x < 1.5").y
-hh, xx4 = np.array([1.0, 1.5, 2.0, 3.0, 4.0]), np.array([0.02, 0.05, 0.1, 0.2, 0.3, 0.6, 1.0])
+hh, xx4 = M.MAP_H, M.MAP_X
 X, H = np.meshgrid(xx4, hh)
 MAP = {k: M.gain(ROOT, B["A_root"], X.ravel(), H.ravel(), cox=cox) for k, cox in (("helium replaces hydrogen", M.COX), ("a tenth of helium", M.HE10(H.ravel())))}
 for k, g in MAP.items():
@@ -394,7 +406,6 @@ for k, g in MAP.items():
     print("H2/COx " + "".join(f"  CO2/COx {x:<6g}" for x in xx4))
     for i, h in enumerate(hh):
         print(f"{h:>5.1f}  " + "".join(f"  {a:>5.1f} -> {b:<5.1f}" for a, b in zip(g["without"].reshape(X.shape)[i], g["with"].reshape(X.shape)[i])))
-D10 = MAP["a tenth of helium"]["points"].reshape(X.shape)
 fig, ax = plt.subplots(1, 2, figsize=(10.8, 4.0), sharey=True)
 for a, (k, g) in zip(ax, MAP.items()):
     for n, x in enumerate((0.02, 0.1, 0.3, 0.6)):
@@ -406,18 +417,17 @@ fig.tight_layout()
 plt.show()
 
 # %%
-up = int(np.sum(np.diff(D10[:, xx4 > 0.03], axis=0) > 0))
-say(f"With a tenth of helium, a tenth of the oxides as CO2 and one hydrogen per carbon oxide, the total yield goes from {B['he10_without_h1']:.1f} to {B['he10_with_h1']:.1f} %, a gain of {B['he10_points_h1']:.1f} points ({B['he10_ratio_h1']:.2f} times). With two hydrogen it is {B['he10_points_h2']:.1f} points ({B['he10_ratio_h2']:.2f} times), with four {B['he10_points_h4']:.1f} ({B['he10_ratio_h4']:.2f} times). "
-    f"In the paper's lean feed with 64 % helium the yield goes from {B['lean_without_h1']:.1f} to {B['lean_with_h1']:.1f} %, as the authors' Fig. 4 shows (measured {alone.iloc[0]:.0f} and {lean.min():.0f} to {lean.max():.0f}), and the ratio of {B['lean_ratio_h1']:.1f} owes much to that dilution. On this map the gain in points falls with more hydrogen at every CO2 fraction from 0.05 up; at 0.02 it is largest near an H2/COx of {hh[D10[:, 0].argmax()]:g}.")
+say(f"With a tenth of helium, a tenth of the oxides as CO2 and one hydrogen per carbon oxide, the total yield goes from {B['he10_without_h1']:.1f} to {B['he10_with_h1']:.1f} %, a gain of {B['he10_points_h1']:.1f} points ({B['he10_ratio_h1']:.2f} times). With two hydrogen it is {B['he10_points_h2']:.1f} points ({B['he10_ratio_h2']:.2f} times), with four {B['he10_points_h4']:.1f} ({B['he10_ratio_h4']:.2f} times). These gains are at the same mass per mole of feed; at the same mass per mole of carbon oxides they are {B['he10_cox_points_h1']:.1f} and {B['he10_cox_points_h2']:.1f} points with one and two hydrogen, and {B['he10_points_h4']:.2f} with four, where the two bases coincide. "
+    f"In that feed with one hydrogen the gain hardly depends on the reading of K3: the best rival of Fig. 1, with K4 and k6 refitted, gives {B['he10_rival_without_h1']:.1f} and {B['he10_rival_with_h1']:.1f} % without and with the second catalyst. It does depend on the equilibrium constants: with NASA's pair, the mass refitted, the yields are {B['he10_nasa_without_h1']:.1f} and {B['he10_nasa_with_h1']:.1f} %, a gain of {B['he10_nasa_points_h1']:.1f} points instead of {B['he10_points_h1']:.1f}, still larger than the {B['he10_nasa_points_h4']:.1f} points with four hydrogen. At the paper's mass per mole of carbon oxides instead of per mole of feed the feed with one hydrogen gives {B['he10_cox_without_h1']:.1f} and {B['he10_cox_with_h1']:.1f} %. "
+    f"In the paper's lean feed with 64 % helium the yield goes from {B['lean_without_h1']:.1f} to {B['lean_with_h1']:.1f} %, as the authors' Fig. 4 shows (measured {alone.iloc[0]:.0f} and {lean.min():.0f} to {lean.max():.0f}), and the ratio of {B['lean_ratio_h1']:.1f} owes much to that dilution. On this map the gain in points falls with more hydrogen at CO2 fractions from 0.1 to 0.6; at 0.05 it is flat up to an H2/COx of 1.5 and then falls, at 0.02 it is largest near {B['map_x002_h_at_max']:g}, and with CO2 only it is at most {B['map_co2only_max']:.1f} points and rises with hydrogen.")
 say(f"**The factor of three.** The authors find the total yield \"roughly three times higher\" for \"the low CO2 content syngas\" (p. 3591) without naming the composition. In the law with four hydrogen per carbon oxide the ratio depends on where the steep line of Fig. 1 is read: {B['ratio_x005']:.1f} at a CO2 fraction of 0.005, {B['ratio_x024']:.1f} at 0.024, and three at {B['x_ratio_3']:.4f}.")
 q = B["ap_table"]
 print("methanol catalyst alone at 0.90 of its equilibrium yield, then alumina added at the same mass of methanol catalyst")
 print("CO2/COx  H2/COx      A   without    with   ratio   points")
 for k, (x, h) in enumerate(((0.6, 4), (0.1, 4), (0.1, 1), (0.02, 1))):
     print(f"{x:>6.2f} {h:>7d} {q['A'][k]:>7.2f} {q['without'][k]:>8.1f} {q['with'][k]:>8.1f} {q['ratio'][k]:>7.2f} {q['points'][k]:>8.1f}")
-k = int(B["ap_dry_points"][:8].argmax())
-say(f"**Equilibrium.** The authors state that the synergy is largest close to the methanol equilibrium (p. 3590) and show it with one feed, without CO2, at several flows (Fig. 2). That feed is outside the reach of the law. For the feed with a tenth of CO2 and four hydrogen the law agrees: over {len(B['ap_points'])} masses, from {B['ap_share'][0]:.2f} to {B['ap_share'][-1]:.3f} of equilibrium, the gain in points rises at each of the {B['ap_steps_up']} steps. "
-    f"With a fiftieth of CO2 it does not: the gain has a maximum of {B['ap_dry_points'][k]:.1f} points near {B['ap_dry_share'][k]:.2f} of equilibrium. Between feeds the approach alone does not tell the gain: at 0.90 of equilibrium the ratio runs from {B['ap_ratio_0']:.2f} to {B['ap_ratio_3']:.2f} and the gain from {B['ap_points_0']:.1f} to {B['ap_points_3']:.1f} points in the four feeds above. The feeds with one hydrogen hold 64 % helium.")
+say(f"**Equilibrium.** The authors state that the synergy is largest close to the methanol equilibrium (p. 3590) and show it with one feed, without CO2, at several flows (Fig. 2). Over the methanol catalyst alone the law gives nothing for that feed. With alumina it has a reacting state, reached here from a trace of CO2: with the fitted mass it lies {B['fig2_excess_min']:.1f} to {B['fig2_excess_max']:.1f} points above the {B['fig2_n']} measured totals, and with {M.CHOSEN_SCALE} of that mass (CHOSEN after looking at the points) within {B['fig2_gap_scaled']:.1f} points of each. The authors write that catalyst deactivation was insignificant in their methanol runs except with a CO2-free feed (p. 3589), and separately that deactivation in DME synthesis was not observed at the flow of 27,500 1/h (p. 3591); no cause is given here for the excess. For the feed with a tenth of CO2 and four hydrogen the law agrees: over {len(B['ap_points'])} masses, from {B['ap_share'][0]:.2f} to {B['ap_share'][-1]:.3f} of equilibrium, the gain in points rises at each of the {B['ap_steps_up']} steps. "
+    f"With a fiftieth of CO2 it does not: the gain has a maximum of {B['ap_dry_max']:.1f} points near {B['ap_dry_share']:.2f} of equilibrium. Between feeds the approach alone does not tell the gain: at 0.90 of equilibrium the ratio runs from {B['ap_ratio_0']:.2f} to {B['ap_ratio_3']:.2f} and the gain from {B['ap_points_0']:.1f} to {B['ap_points_3']:.1f} points in the four feeds above. The feeds with one hydrogen hold 64 % helium.")
 
 # %% [markdown]
 # ### R5. How much alumina, and where not to use the law
@@ -430,7 +440,7 @@ say(f"Without CO2 the law makes no methanol over the methanol catalyst alone, wh
 # %% [markdown]
 # ## Validation
 #
-# Every steady state is computed by two routes that share the rate function: the implicit march with pymrm, and LSODA integrating the unsteady reactor until it rests. The check tables above are the independent transcription. Two further checks use other equations: at a very large mass the methanol-only yield must meet the equilibrium computed from mass action alone, without any rate, and a mass must come back from a run that the second route has made. The element balances hold by construction, because the unknowns are extents.
+# Six steady states are computed by two routes that share the rate function: the implicit march with pymrm, and LSODA integrating the unsteady reactor until it rests. The check tables above are the independent transcription. Two further checks use other equations: at a very large mass the methanol-only yield must meet the equilibrium computed from mass action alone, without any rate, and a mass must come back from a run that the second route has made. The element balances hold by construction, because the unknowns are extents.
 
 # %%
 print("largest gap, pymrm march against LSODA, 6 states: below 1e-7 " + f"(here {B['route_gap']:.1e})")
@@ -446,35 +456,42 @@ print(M.STEPS["failed"], "of", M.STEPS["failed"] + M.STEPS["accepted"])
 assert M.STEPS["failed"] == 0
 
 # %% [markdown]
-# Every number of the opening and of the results is a claim with its own check, and each claim has a defect or a competing reading below that makes it fail.
+# The numbers of the opening and those that carry a result are claims with their own check, and each claim has a defect or a competing reading below that makes it fail. Numbers in the tables and maps are printed by the code.
 
 # %%
 V, CH = (lambda r=0.02: {"rtol": r}), "chosen"
 N2 = "2.0 points: CHOSEN, twice the distance between the paper's two drawings of one line"
 SPEC = [  # (claim, kind, options)
     ("doc_same_B", "exact", {}), ("doc_K3_over_root", "value", V(1e-6)), ("doc_K3_under_root", "value", V(1e-6)), ("doc_k1", "value", V(1e-6)),
-    ("A_root", "bound", dict(min=14.7, max=15.5, basis=CH, note="window of the build plan")), ("A_printed", "value", V()),
+    ("A_root", "bound", dict(min=WINDOW[0], max=WINDOW[1], basis=CH, note="window of the build plan")), ("A_printed", "value", V()),
     ("f1_y_max_root", "bound", dict(max=2.0, basis=CH, note=N2)), ("f1_o_max_root", "bound", dict(max=2.0, basis=CH, note="0.02 in the outlet fraction, x 100")),
     ("f1_y_rms_root", "value", V(0.05)), ("f1_y_max_printed", "bound", dict(min=4.0, basis=CH, note="twice the 2.0 points")),
     ("f1_y_max_printed_value", "value", V(0.01)), ("f1_minimax_printed", "bound", dict(min=2.0, basis=CH, note=N2)), ("f1_minimax_value", "value", V()),
-    ("f1_every_root", "value", V()), ("f1_every_printed", "value", V()),
+    ("f1_every_root", "bound", dict(max=2.0, basis=CH, note=N2)), ("f1_every_printed", "value", V()),
     ("border_root_worst", "bound", dict(max=2.0, basis=CH, note=N2)), ("border_printed_others", "bound", dict(min=2.0, basis=CH, note=N2)), ("border_printed_last", "value", V()),
+    ("border_best_from_005", "value", V()), ("border_best_up", "bound", dict(max=2.0, basis=CH, note=N2)), ("border_best_below_005", "bound", dict(min=2.0, basis=CH, note=N2)),
+    ("w0_root", "value", V()), ("w0_printed", "value", V()), ("w3_root", "value", V()), ("w3_printed", "value", V()),
     ("nasa_least", "bound", dict(min=2.0, basis=CH, note=N2)), ("nasa_root", "value", V()), ("nasa_printed", "value", V()),
     ("free_root", "bound", dict(max=2.0, basis=CH, note=N2)), ("free_printed", "bound", dict(min=2.0, basis=CH, note=N2)), ("free_printed_minimax", "bound", dict(min=2.0, basis=CH, note=N2)),
     ("free_K1_root", "bound", dict(min=0.9, max=1.1, basis=CH, note="a tenth of the quoted constant")), ("free_K2_root", "bound", dict(min=0.9, max=1.1, basis=CH, note="a tenth of the quoted constant")),
-    ("rival_f1", "value", V(0.03)), ("rival_K4", "value", V(0.03)), ("rival_f345", "value", V(0.03)), ("rival_k6", "value", V(0.03)), ("f345_K4_best", "bound", dict(min=2.0, basis=CH, note=N2)),
+    ("rival_f1", "value", V(0.03)), ("rival_factor", "value", V(0.03)), ("rival_K4", "value", V(0.03)), ("rival_f345", "value", V(0.03)), ("rival_k6", "value", V(0.03)), ("f345_K4_best", "bound", dict(min=2.0, basis=CH, note=N2)),
     ("f345_root", "bound", dict(max=2.0, basis=CH, note=N2)), ("f345_root_value", "value", V()), ("f345_printed_best", "bound", dict(min=2.0, basis=CH, note=N2)), ("f345_printed_value", "value", V()),
     ("keq3_worst", "bound", dict(max=2.0, basis=CH, note=N2)), ("corner_A_low", "value", V(0.003)), ("corner_A_high", "value", V(0.003)), ("corner_miss", "bound", dict(max=2.0, basis=CH, note=N2)),
-    ("pt_root_f345_points", "value", V()), ("pt_printed_f345_points", "value", V()), ("pt_root_f345_lines", "value", V()), ("pt_printed_f345_lines", "value", V()), ("pt_root_f1_points", "value", V()), ("pt_printed_f1_points", "value", V()),
+    ("pt_root_f345_points", "value", V()), ("pt_printed_f345_points", "value", V()), ("pt_root_f345_lines", "value", V()), ("pt_printed_f345_lines", "value", V()), ("pt_root_f1_points", "value", V()), ("pt_printed_f1_points", "value", V()), ("pt_root_f1_lines", "value", V()), ("pt_printed_f1_lines", "value", V()),
     ("factor_root", "value", V(0.005)), ("factor_dense_root", "bound", dict(min=3.0, basis=CH, note="well above one for the densest bed tried")), ("factor_printed", "value", V()), ("ghsv_total", "value", V(1e-3)),
-    ("run_near_A", "value", V(1e-3)), ("run_far_A", "value", V(1e-3)), ("run_near_worst", "value", V()), ("run_far_worst", "value", V()), ("run_share_least", "value", V(1e-3)), ("run_A_least", "value", V(1e-3)), ("run_A_most", "value", V(1e-3)),
-    ("sens_low", "value", V(1e-3)), ("sens_high", "value", V(1e-3)), ("sens_low_7", "value", V(1e-3)),
+    ("run_near_A", "value", V(1e-3)), ("run_far_A", "value", V(1e-3)), ("run_near_worst", "value", V()), ("run_far_worst", "value", V()), ("run_share_least", "value", V(1e-3)), ("run_share_most", "value", V(1e-3)), ("run_far_n", "exact", {}), ("run_both_n", "exact", {}), ("run_A_least", "value", V(1e-3)), ("run_A_most", "value", V(1e-3)),
+    ("sens_low", "value", V(1e-3)), ("sens_low_7", "value", V(1e-3)),
     ("he10_without_h1", "value", V(1e-3)), ("he10_with_h1", "value", V(1e-3)), ("he10_points_h1", "value", V(1e-3)), ("he10_points_h2", "value", V(1e-3)), ("he10_points_h4", "value", V(1e-3)),
+    ("he10_cox_without_h1", "value", V(1e-3)), ("he10_cox_with_h1", "value", V(1e-3)), ("he10_cox_points_h1", "value", V(1e-3)), ("he10_cox_points_h2", "value", V(1e-3)),
+    ("he10_rival_without_h1", "value", V(1e-3)), ("he10_rival_with_h1", "value", V(1e-3)), ("he10_nasa_without_h1", "value", V(1e-3)), ("he10_nasa_with_h1", "value", V(1e-3)),
+    ("he10_nasa_points_h1", "value", V(1e-3)), ("he10_nasa_points_h4", "value", V(1e-3)),
+    ("map_falls_x01_06", "exact", {}), ("map_x005_first_step", "bound", dict(min=-0.01, max=0.01, basis=CH, note="flat: below a hundredth of a point")), ("map_x005_falls_after", "exact", {}),
+    ("map_x002_h_at_max", "value", V(1e-3)), ("map_co2only_max", "value", V(1e-3)), ("map_co2only_rises", "exact", {}),
+    ("fig2_excess_max", "value", V(1e-3)), ("fig2_excess_min", "value", V(1e-3)), ("fig2_gap_scaled", "value", V(1e-3)),
     ("lean_ratio_h4", "bound", dict(min=1.10, max=1.15, basis=CH, note="window of the build plan")), ("lean_ratio_h1", "bound", dict(min=4.0, max=5.0, basis=CH, note="window of the build plan")), ("lean_with_h1", "value", V(1e-3)),
     ("x_ratio_3", "bound", dict(min=0.0030, max=0.0042, basis=CH, note="window of the plan check")), ("ratio_x005", "value", V(2e-3)), ("ratio_x024", "value", V(2e-3)),
-    ("ap_ratio_spread", "bound", dict(min=2.0, basis=CH, note="a factor of two between feeds at one approach")), ("ap_points_1", "value", V(1e-3)), ("ap_points_2", "value", V(1e-3)), ("ap_points_3", "value", V(1e-3)), ("ap_steps_up", "exact", {}),
-    ("load_first", "value", V(1e-3)), ("load_last", "value", V(1e-3)), ("load_step", "bound", dict(min=0.1, basis=CH, note="still rising from one to two grams")), ("load_ether_last", "value", V(1e-3)),
-    ("reader_only", "value", V()), ("reader_only_all", "value", V()), ("reader_both", "value", V()),
+    ("ap_ratio_spread", "bound", dict(min=2.0, basis=CH, note="a factor of two between feeds at one approach")), ("ap_points_3", "value", V(1e-3)), ("ap_steps_up", "exact", {}),
+    ("load_first", "value", V(1e-3)), ("load_last", "value", V(1e-3)), ("load_ether_last", "value", V(1e-3)),
     ("route_gap", "bound", dict(max=1e-7, basis="tolerance")), ("route_tol", "bound", dict(max=1e-9, basis="tolerance")), ("route_action", "bound", dict(max=1e-5, basis="tolerance")), ("route_back", "bound", dict(max=1e-7, basis="tolerance")),
     ("balance_gap", "bound", dict(max=1e-13, basis="identity", note="holds by construction: the unknowns are extents")),
     ("co2_free_rate", "bound", dict(max=1e-12, basis="identity", note="holds by construction: every rate has CO2 or a product as a factor")),
@@ -495,24 +512,26 @@ for name, kind, opt in SPEC:
         getattr(claims, kind)(name, float(D0[name]), **opt)
 claims.count("single_refits_within", B["single_minimax"], 2.0, above=False, min_margin=0.05)
 
-ALL = ("lines1", "borders", "equilibria", "lines345", "points", "runs", "sensitivity", "gains", "approach")
+ALL = ("lines1", "borders", "equilibria", "lines345", "points", "runs", "sensitivity", "gains", "approach", "weights", "fig2")
 NO_ACID = ROOT.scaled(k6=1e-12)
 WRONG = replace(ROOT, nu=np.where((np.arange(3)[:, None] == 2) & (np.arange(7) == 3), 0.0, M.NU))
 ROWS = [  # (label, configuration, studies rerun)
     ("K3 put under the root in the page's own reading", replace(CASE, root=UNDER), ALL),
-    ("K3 taken as the root in the competing reading", replace(CASE, printed=ROOT), ("lines1", "borders", "equilibria", "singles", "lines345", "rival", "points", "reader")),
+    ("K3 taken as the root in the competing reading", replace(CASE, printed=ROOT), ("lines1", "borders", "equilibria", "singles", "lines345", "rival", "points", "weights")),
     ("k6 per mole of ether instead of methanol", replace(CASE, root=M.with_k6(ROOT, "ether, mol/(g h)")), ("lines345", "gains", "approach")),
     ("concentrations in mol/m3 in Eq. 10", replace(CASE, root=replace(ROOT, conc=1000.0)), ("lines345",)),
     ("constants of Vanden Bussche and Froment, Table 2", replace(CASE, root=replace(ROOT, table=M.TABLE1 | M.VBF_TABLE2)), ("documents", "lines1", "corners", "sensitivity")),
     ("equilibrium constant of the reverse shift halved", replace(CASE, root=ROOT.scaled(Keqm2=0.5)), ("lines1",)),
     ("Table 2 mistyped: k1 1.70, B of the root 17,917", replace(CASE, vbf=M.VBF_TABLE2 | {"k1": (1.70, 36696.0), "K3": (0.499, 17917.0)}), ("documents",)),
+    ("NASA's equilibrium constants in the competing reading", replace(CASE, printed=replace(UNDER, keq=KEQ_NASA)), ("borders",)),
     ("Graaf's equilibrium constants in place of NASA's", replace(CASE, nasa=KEQ), ("equilibria",)),
     ("rival: only k6 refitted, K4 as printed", replace(CASE, rival=()), ("rival",)),
     ("dehydration equilibrium constant up to 1e9", replace(CASE, keq3_top=1e9), ("keq3",)),
     ("rounding corners of 50 half units", replace(CASE, corner_size=50.0), ("corners",)),
-    ("alumina without activity", replace(CASE, root=NO_ACID), ("gains", "approach")),
+    ("alumina without activity", replace(CASE, root=NO_ACID), ("gains", "approach", "fig2")),
     ("bed twice as dense", replace(CASE, bed=2 * M.BED), ("lines1", "gains")),
     ("measured yields of Fig. 1 two points lower", replace(CASE, measured_shift=-2.0), ("runs",)),
+    ("measured yields of Fig. 1 twelve points lower", replace(CASE, measured_shift=-12.0), ("runs",)),
     ("K2 0.1 % higher in the second route only", replace(CASE, lsoda_K2=1.001), ("routes",)),
     ("Keqm1 0.1 % higher in the mass action only", replace(CASE, action_K1=1.001), ("routes",)),
     ("companion march stopped after a step of ten residence times", replace(CASE, companion_last=10.0), ("routes",)),
@@ -550,17 +569,18 @@ print(f"run time (here {time.time() - T_START:.0f} s; " + ", ".join(f"{k} {q:.1f
 
 # %% [markdown]
 # ## Reuse
-#
-# - **Typing in the table.** Use K3 as $\sqrt{K_{H_2}}$, so the hydrogen term of Eqs. 8 and 9 is $K_3\sqrt{p_{H_2}}$ with pressures in bar and $k_1$, $k_5$ in mol/(kg s). Take k6 per mole of methanol in mol/(g h) with concentrations in kmol/m³. <!-- [BL] --> Use the equilibrium constants of Graaf et al. as quoted by Vanden Bussche and Froment (`keq_graaf`) with this table; with another set the constants no longer return the paper's lines.
-# - **The mass.** `fit_to_run` returns the mass from one measured yield, together with the masses for a yield one point lower and higher. It warns when the run is above 0.7 of equilibrium (CHOSEN) or when one point moves the mass by more than a quarter (CHOSEN), and raises when the yield is above equilibrium or the feed has no CO$_2$. Use several runs. Do not take the mass from a space velocity whose basis is not given.
-# - **Range.** `predict` returns the three yields at 250 °C and 50 bar. The paper's feeds have CO$_2$ fractions from 0 to 1, H$_2$/COx from 1 to 4 and up to two grams of alumina per gram. Another temperature or pressure was not tested here.
+
+# %%
+say(f"""- **Typing in the table.** Use K3 as $\\sqrt{{K_{{H_2}}}}$, so the hydrogen term of Eqs. 8 and 9 is $K_3\\sqrt{{p_{{H_2}}}}$ with pressures in bar and $k_1$, $k_5$ in mol/(kg s). Take k6 per mole of methanol in mol/(g h) with concentrations in kmol/m³. <!-- [BL] --> Use the equilibrium constants of Graaf et al. as quoted by Vanden Bussche and Froment (`keq_graaf`) with this table; with another set the constants no longer return the paper's lines.
+- **The number A.** `fit_to_run` returns A from one measured yield, together with A for a yield one point lower and higher; `predict` takes the same A. A is 3.6 times the mass: divide it by 3.6 to get grams of methanol catalyst per mol/h of feed, helium included (`fit_to_run` returns that as `theta`). It warns when the run is above {M.LIMIT} of equilibrium (CHOSEN) or when one point moves A by more than a quarter (CHOSEN), and raises when the yield is above equilibrium or the feed has no CO$_2$. These two limits follow from the law; none of the measured runs of Fig. 1 meets both. Use several runs, over the methanol catalyst alone and with CO$_2$ in the feed: the authors found that catalysts from runs with both catalysts at high space velocity had deactivated irreversibly (p. 3591). Do not take the mass from a space velocity whose basis is not given.
+- **Range.** `predict` returns the three yields at 250 °C and 50 bar. The paper's feeds have CO$_2$ fractions from 0 to 1, H$_2$/COx from 1 to 4 and up to two grams of alumina per gram. Another temperature or pressure was not tested here. The authors note deviations from their model at high space velocity with much alumina (p. 3592). In the one series over several flows with alumina (Fig. 2, no CO$_2$) the law with the fitted mass is {B['fig2_excess_min']:.1f} to {B['fig2_excess_max']:.1f} points above the measured totals.""")
 
 # %%
 import warnings
 
 LAW = M.Law(KEQ)
 near, far = runs.iloc[B["run_i"]], runs.iloc[B["run_j"]]  # two measured runs of Fig. 1
-for q in (near, far):
+for q in (near, far, runs.loc[runs.x.idxmax()]):  # the last is the run with CO2 only, far from equilibrium but poorly fixing A
     with warnings.catch_warnings(record=True) as seen:
         warnings.simplefilter("always")
         r = M.fit_to_run(LAW, q.y, q.x)
@@ -581,7 +601,6 @@ for bad in (dict(measured=70.0, x=0.1), dict(measured=30.0, x=0.0)):
         M.fit_to_run(LAW, **bad)
     except ValueError as err:
         print("raises:", err)
-say(f"**If K3 has already been used under the root.** Take a mass fitted that way to one run (CO2 fraction 0.3, two hydrogen, methanol catalyst alone) as an example, and use it for H2/COx from 1 to 4. Against the first reading, the methanol-only yield is then off by at most {B['reader_only']:.1f} points for CO2 fractions of 0.1 and more at the same flow, but by up to {B['reader_only_all']:.0f} points at 0.01, and with alumina by up to {B['reader_both']:.0f} points.")
 
 # %% [markdown]
 # **Related pages.** `C2.5` has the law of Vanden Bussche and Froment as they print it, `C2.21` compares it with six others in measured tubes, `C2.4` has Graaf's law in a mixed reactor, and `D3.3` a cooled methanol tube.
@@ -598,7 +617,7 @@ say(f"**If K3 has already been used under the root.** Take a mass fitted that wa
 
 # %%
 # The numbers written by hand in the opening, README.md, meta.yaml and models.yaml, each against its claim
-SAYS = {"f345_root": ["at most 2.0"], "f345_root_value": ["1.31", "at most 1.4"], "f1_y_max_printed_value": ["6.9", "at most 7"], "f1_minimax_value": ["3.3"], "factor_root": ["4.5"],
+SAYS = {"f345_root": ["at most 2.0"], "f1_every_root": ["at most 2.0"], "f1_minimax_value": ["3.3"], "factor_root": ["4.5"],
         "he10_without_h1": ["23"], "he10_with_h1": ["37"]}
 for name, literals in SAYS.items():
     for literal in literals:

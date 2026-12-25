@@ -26,6 +26,8 @@ COX = 0.18  # mole fraction of CO + CO2 in the feeds of the paper
 GHSV = 27500.0  # 1/h, printed
 V_STP = 22.414  # L/mol, gas at 0 degrees C and 1 atm (CHOSEN)
 BED = 34.8 / (np.pi / 4 * 1.6**2 * 15.0)  # g/cm3, Vanden Bussche and Froment, Table 3: mass over tube volume
+CHOSEN_SCALE = 0.7  # CHOSEN after looking at Fig. 2: the share of the fitted mass with which the law stays near the measured totals
+LIMIT, SPREAD = 0.7, 0.25  # CHOSEN: share of equilibrium and relative change of A per point of yield, above which a run fixes A badly
 
 SPECIES = ("CO2", "CO", "H2", "H2O", "CH3OH", "DME", "He")
 NU = np.array([[-1, 0, -3, 1, 1, 0, 0],  # CO2 + 3 H2 = CH3OH + H2O
@@ -304,10 +306,17 @@ class Fig1:
     """Points of Fig. 1 (methanol catalyst alone) and the misses of a law; yields in points, outlet fraction x 100."""
 
     def __init__(self, data, kind="line", border=0.01, every=1):
-        pick = lambda s: data[(data.figure == 1) & (data.series == s) & (data.kind == kind) & (data.x > border)]
+        series = data.series.str.replace("_on_frame", "")  # symbols on the frame of the figure
+        pick = lambda s: data[(data.figure == 1) & (series == s) & (data.kind == kind) & (data.x > border)]
         y, r = pick("methanol_yield")[::every], pick("outlet_co2_fraction")[::every]
         self.x = np.r_[y.x, r.x]
         self.ny, self.value = len(y), np.r_[y.y, 100 * r.y]
+        self.weight = np.ones(self.x.size)  # multiplies the misses in a fit of the mass; ``weigh_outlet`` changes it
+
+    def weigh_outlet(self, weight):
+        """Weigh the squared misses of the outlet fraction by ``weight`` against those of the yield in fits of the mass."""
+        self.weight[self.ny:] = np.sqrt(weight)
+        return self
 
     def misses(self, law, A, start=None):
         """Model minus figure for one law, and the states."""
@@ -329,7 +338,7 @@ def rms(v):
 
 
 def fit_mass(law, fig, lo=1.0, hi=60.0):
-    """Mass per flow A by least squares on the yield (points) and the outlet fraction (x 100), equal weights.
+    """Mass per flow A by least squares on the yield (points) and the outlet fraction (x 100), weighted by ``fig.weight`` (equal by default); ``fig.weight`` multiplies the misses.
 
     A scan of ``lo`` to ``hi`` on every fourth point must show one minimum inside; a bounded search on all
     points follows.
@@ -338,7 +347,7 @@ def fit_mass(law, fig, lo=1.0, hi=60.0):
     sub = np.arange(0, fig.x.size, 4 if fig.x.size > 60 else 1)
     a, x = np.repeat(masses, sub.size), np.tile(fig.x[sub], masses.size)
     z = steady(law, x, A=a)
-    m = 100 * np.where(np.tile(sub, masses.size) < fig.ny, z[:, 0], outlet_fraction(z, x)) - np.tile(fig.value[sub], masses.size)
+    m = (100 * np.where(np.tile(sub, masses.size) < fig.ny, z[:, 0], outlet_fraction(z, x)) - np.tile(fig.value[sub], masses.size)) * np.tile(fig.weight[sub], masses.size)
     cost = np.square(m).reshape(masses.size, -1).sum(1)
     d = np.sign(np.diff(cost))
     if np.sum(d[1:] != d[:-1]) != 1 or d[0] > 0:
@@ -348,7 +357,7 @@ def fit_mass(law, fig, lo=1.0, hi=60.0):
 
     def f(la):
         r, keep["z"] = fig.misses(law, np.exp(la), keep["z"])
-        return r @ r
+        return (r * fig.weight) @ (r * fig.weight)
     s = minimize_scalar(f, bounds=np.log(masses[[i - 1, i + 1]]), method="bounded", options={"xatol": 1e-7})
     return float(np.exp(s.x))
 
@@ -474,13 +483,15 @@ def mass_for_yield(law, y, x, h=4.0, phi=0.0, cox=COX):  # codehealth: allow par
     return out, top
 
 
-def fit_to_run(law, measured, x, h=4.0, phi=0.0, cox=COX, limit=0.7, spread=0.25):  # codehealth: allow params -- one run
-    """Mass per flow A from one measured total yield (%), and how well that run fixes it.
+def fit_to_run(law, measured, x, h=4.0, phi=0.0, cox=COX, limit=LIMIT, spread=SPREAD):  # codehealth: allow params -- one run
+    """The number A from one measured total yield (%), and how well that run fixes it.
 
-    Returns the mass, the share of the equilibrium yield, and the masses that a yield one point lower and one
-    point higher would give (``inf`` when that yield is at or above equilibrium). Warns when the yield is above
-    ``limit`` of the equilibrium yield or when one point moves the mass by more than ``spread``. Raises when the
-    yield is not between zero and equilibrium, or when the feed has no CO2.
+    A is 3.6 times the mass of methanol catalyst per molar flow of feed, in g h/mol (``theta``, in g per mol/h, is
+    A / 3.6), the number that ``predict`` and ``steady`` take. Returns A, ``theta``, the share of the equilibrium
+    yield, and the values of A that a yield one point lower and one point higher would give (``inf`` when that
+    yield is at or above equilibrium). Warns when the yield is above ``limit`` of the equilibrium yield or when
+    one point moves A by more than ``spread``; the advice in the warning is to run at a higher flow only in the
+    first case. Raises when the yield is not between zero and equilibrium, or when the feed has no CO2.
     """
     if not 0 < x <= 1:
         raise ValueError("the law has no path to methanol without CO2 in the feed: x must be in (0, 1]")
@@ -489,13 +500,14 @@ def fit_to_run(law, measured, x, h=4.0, phi=0.0, cox=COX, limit=0.7, spread=0.25
         raise ValueError(f"the yield must lie between 0 and the equilibrium yield of {top[0]:.1f} %")
     share = measured / top[0]
     if share > limit or max(high / mass - 1, 1 - low / mass) > spread:
-        warnings.warn(f"the yield is {share:.2f} of equilibrium and one point of yield changes the mass from "
-                      f"{low:.3g} to {high:.3g}: use a run at a higher flow", stacklevel=2)
-    return {"A": mass, "share": share, "low": low, "high": high}
+        advice = "use a run at a higher flow" if share > limit else "use a feed with a larger yield, or several runs"
+        warnings.warn(f"the yield is {share:.2f} of equilibrium and one point of yield changes A from "
+                      f"{low:.3g} to {high:.3g}: {advice}", stacklevel=2)
+    return {"A": mass, "theta": mass / 3.6, "share": share, "low": low, "high": high}
 
 
 def predict(law, A, x, h=4.0, phi=0.5, cox=COX):  # codehealth: allow params -- operating point
-    """Total methanol, methanol and ether yield (%) at 250 degrees C and 50 bar for a mass per flow A."""
+    """Total methanol, methanol and ether yield (%) at 250 degrees C and 50 bar for A, 3.6 times the mass per flow (g h/mol)."""
     if np.min(x) <= 0:
         raise ValueError("the law has no path to methanol without CO2 in the feed")
     return yields(steady(law, x, h, phi, A, cox))
@@ -503,6 +515,7 @@ def predict(law, A, x, h=4.0, phi=0.5, cox=COX):  # codehealth: allow params -- 
 
 # ---- the studies of the page, each a function of one configuration ----------
 
+MAP_H, MAP_X = np.array([1.0, 1.5, 2.0, 3.0, 4.0]), np.array([0.02, 0.05, 0.1, 0.2, 0.3, 0.6, 1.0])  # grid of the gain map
 HE10 = lambda h: 0.9 / (1 + np.asarray(h, float))  # COx of a feed with a tenth of helium
 BORDERS = (0.0, 0.005, 0.01, 0.02, 0.05, 0.1)
 SINGLES = ("K2", "K4", "k5", "Keqm1", "Keqm2")
@@ -559,20 +572,37 @@ class Study:
 
     def borders(self):
         """Fig. 1 again with other lower ends of the CO2 fraction, the mass refitted for each."""
-        rows = []
+        rows, best = [], []
         for b in BORDERS:
             f = Fig1(self.data, border=b)
             rows.append([f.score(law, fit_mass(law, f))["y_max"] for law in (self.c.root, self.c.printed)])
-        v = np.array(rows)
-        return {"border_table": v, "border_root_worst": v[:, 0].max(), "border_printed_last": v[-1, 1],
-                "border_printed_others": v[:-1, 1].min()}
+            fit = FreeFit(self.c.printed, f, [])
+            fit.least_squares(fit_mass(self.c.printed, f))
+            best.append(fit.minimax()["y_max"])  # the mass that makes the largest miss smallest
+        v, best = np.array(rows), np.array(best)
+        return {"border_table": np.c_[v, best], "border_root_worst": v[:, 0].max(), "border_printed_last": v[-1, 1],
+                "border_printed_others": v[:-1, 1].min(), "border_best_from_005": best[BORDERS.index(0.05)], "border_best_up": best[[b >= 0.05 for b in BORDERS]].max(),
+                "border_best_below_005": best[[b < 0.05 for b in BORDERS]].min()}
+
+    def weights(self):
+        """Fig. 1 again with the outlet fraction left out of the fit of the mass, and with three times its weight."""
+        out = {}
+        for tag, w in (("w0", 0.0), ("w3", 3.0)):
+            f = Fig1(self.data, border=self.c.border).weigh_outlet(w)
+            out |= {f"{tag}_{t}": f.score(law, fit_mass(law, f))["y_max"] for t, law in (("root", self.c.root), ("printed", self.c.printed))}
+        return out
 
     def equilibria(self):
         """Fig. 1 with the NASA equilibrium constants, and with both constants free."""
         out = {}
         for tag, law in (("root", self.c.root), ("printed", self.c.printed)):
             other = replace(law, keq=self.c.nasa)
-            out[f"nasa_{tag}"] = self.fig1.score(other, fit_mass(other, self.fig1))["y_max"]
+            A_nasa = fit_mass(other, self.fig1)
+            out[f"nasa_{tag}"] = self.fig1.score(other, A_nasa)["y_max"]
+            if tag == "root":  # the gain of the second catalyst with the other equilibrium constants, mass refitted
+                g = gain(other, A_nasa, 0.1, [1.0, 4.0], cox=HE10([1.0, 4.0]))
+                out |= {"he10_nasa_without_h1": g["without"][0], "he10_nasa_with_h1": g["with"][0],
+                        "he10_nasa_points_h1": g["points"][0], "he10_nasa_points_h4": g["points"][1]}
             f = FreeFit(law, self.fig1, ["Keqm1", "Keqm2"])
             q = f.least_squares(fit_mass(law, self.fig1))
             out |= {f"free_{tag}": q["y_max"], f"free_{tag}_minimax": f.minimax()["y_max"],
@@ -610,7 +640,9 @@ class Study:
                                 bounds=(0, 3), method="bounded", options={"xatol": 1e-4})
             out |= {f"rival_f345{tag}": s.fun, f"rival_f1{tag}": r["y_max"], f"rival_k6{tag}": float(np.exp(s.x)),
                     f"rival_K4{tag}": r["factors"].get("K4", 1.0), f"rival_A{tag}": r["A"]}
-        return out | {"f345_table_K4": k4, "f345_K4_best": k4.min()}
+        g = gain(m["law"].scaled(k6=out["rival_k6"]), m["A"], 0.1, [1.0], cox=HE10([1.0]))
+        return out | {"f345_table_K4": k4, "f345_K4_best": k4.min(), "rival_factor": mass_factor(m["A"], self.c.bed),
+                      "he10_rival_without_h1": g["without"][0], "he10_rival_with_h1": g["with"][0]}
 
     def keq3(self):
         """Figs. 3 to 5 with other equilibrium constants of the dehydration."""
@@ -643,7 +675,7 @@ class Study:
 
     def runs(self):
         """The mass from each measured run of Fig. 1 alone, and what it then predicts for Figs. 3 to 5."""
-        d = self.data[(self.data.figure == 1) & (self.data.kind == "marker") & (self.data.series == "methanol_yield")]
+        d = self.data[(self.data.figure == 1) & (self.data.kind == "marker") & (self.data.series.str.replace("_on_frame", "") == "methanol_yield")]
         x, y, m345 = d.x.to_numpy(), d.y.to_numpy() + self.c.measured_shift, Figs345(self.data, "marker")
         n = x.size
         A, top = mass_for_yield(self.c.root, np.r_[y, y - 1, y + 1], np.tile(x, 3))
@@ -651,7 +683,10 @@ class Study:
         err = np.array([(rms(v), np.abs(v).max()) for v in (m345.misses(self.c.root, a) for a in A[0])])
         t = np.c_[x, y, y / top[:n], A.T, err]
         i, j = np.abs(x - 0.1).argmin(), np.abs(x - 0.5).argmin()
-        return {"run_table": t, "run_share_least": t[:, 2].min(), "run_A_least": A[0].min(), "run_A_most": A[0].max(),
+        far = t[:, 2] <= LIMIT
+        # one point of yield moves A by at most SPREAD, either way
+        well = (t[:, 3] > 0) & (t[:, 5] <= (1 + SPREAD) * t[:, 3]) & (t[:, 4] >= (1 - SPREAD) * t[:, 3])
+        return {"run_far_n": int(far.sum()), "run_both_n": int((far & well).sum()), "run_share_most": t[:, 2].max(), "run_table": t, "run_share_least": t[:, 2].min(), "run_A_least": A[0].min(), "run_A_most": A[0].max(),
                 "run_i": i, "run_j": j, "run_near_A": A[0, i], "run_far_A": A[0, j], "run_near_worst": err[i, 1], "run_far_worst": err[j, 1]}
 
     def sensitivity(self):
@@ -674,6 +709,15 @@ class Study:
         load = predict(law, A, 0.1, phi=np.array([0.5, 1.0, 2.0]))
         ghsv = total(law, 0.1, phi=0.5, A=3.6 * self.c.bed * 1000 / GHSV * V_STP)[0]
         out = {f"he10_{k}_h{h}": he[k][i] for i, h in enumerate((1, 2, 4)) for k in ("without", "with", "points", "ratio")}
+        cox = HE10([1.0, 2.0, 4.0])  # the same mass per mole of carbon oxides as in the paper's feeds, not per mole of feed
+        per = gain(law, A * cox / COX, 0.1, [1.0, 2.0, 4.0], cox=cox)
+        out |= {f"he10_cox_{k}_h{h}": per[k][i] for i, h in enumerate((1, 2, 4)) for k in ("without", "with", "points")}
+        X, H = np.meshgrid(MAP_X, MAP_H)
+        D = gain(law, A, X.ravel(), H.ravel(), cox=HE10(H.ravel()))["points"].reshape(X.shape)
+        d, col = np.diff(D, axis=0), lambda v: int(np.flatnonzero(MAP_X == v)[0])
+        out |= {"map_falls_x01_06": int(np.sum(d[:, col(0.1): col(0.6) + 1] < -1e-3)), "map_x005_first_step": d[0, col(0.05)],
+                "map_x005_falls_after": int(np.sum(d[1:, col(0.05)] < -1e-3)), "map_x002_h_at_max": MAP_H[D[:, col(0.02)].argmax()],
+                "map_co2only_max": D[:, col(1.0)].max(), "map_co2only_rises": int(np.sum(d[:, col(1.0)] > 1e-3))}
         out |= {f"lean_{k}_h{h}": lean[k][i] for i, h in enumerate((1, 4)) for k in ("without", "with", "ratio")}
         return out | {"ratio_x005": low[0], "ratio_x024": low[1], "x_ratio_3": three, "load_first": load[0, 0], "load_last": load[2, 0],
                       "load_step": load[2, 0] - load[1, 0], "load_ether_first": load[0, 2], "load_ether_last": load[2, 2], "ghsv_total": ghsv}
@@ -682,18 +726,25 @@ class Study:
         """Gain against the approach of the methanol catalyst to its equilibrium: between feeds, and within one feed."""
         q = gain_at_approach(self.c.root, [0.6, 0.1, 0.1, 0.02], [4, 4, 1, 1])
         m = np.geomspace(1, 2000, 16)
-        one, dry = gain(self.c.root, m, 0.1), gain(self.c.root, m, 0.02)
+        one = gain(self.c.root, m, 0.1)
+        scan = np.linspace(0, np.log(2000.0), 120)  # a scan of the whole range, then a bounded search around its maximum
+        top = int(gain(self.c.root, np.exp(scan), 0.02)["points"].argmax())
+        if 0 < top < scan.size - 1:
+            s = minimize_scalar(lambda la: -gain(self.c.root, np.exp(la), 0.02)["points"][0], bounds=scan[[top - 1, top + 1]], method="bounded", options={"xatol": 1e-8})
+            peak, top_gain = gain(self.c.root, np.exp(s.x), 0.02), -s.fun
+        else:  # the maximum lies at or beyond an end of the range: no interior maximum to report
+            peak, top_gain = {"without": np.array([np.nan])}, np.nan
         out = {"ap_table": q, "ap_ratio_spread": q["ratio"].max() / q["ratio"].min(), "ap_points": one["points"], "ap_share": one["without"] / q["equilibrium"][1],
-               "ap_steps_up": int(np.sum(np.diff(one["points"]) > 1e-3)), "ap_dry_points": dry["points"], "ap_dry_share": dry["without"] / equilibrium_yield(0.02, keq=self.c.root.keq)}
+               "ap_steps_up": int(np.sum(np.diff(one["points"]) > 1e-3)), "ap_dry_max": top_gain, "ap_dry_share": peak["without"][0] / equilibrium_yield(0.02, keq=self.c.root.keq)}
         return out | {f"ap_{k}_{i}": q[k][i] for i in range(4) for k in ("ratio", "points")}
 
-    def reader(self):
-        """Mass fitted with the competing reading to one run of the first reading, then used for other feeds."""
-        x, h = (v.ravel() for v in np.meshgrid([0.01, 0.02, 0.05, 0.1, 0.2, 0.3, 0.5, 0.7, 1.0], [1.0, 2.0, 3.0, 4.0]))
-        run = total(self.c.root, 0.3, 2.0, A=self.A)
-        A = mass_for_yield(self.c.printed, run, 0.3, 2.0)[0][0]
-        d = {p: np.abs(total(self.c.printed, x, h, p, A) - total(self.c.root, x, h, p, self.A)) for p in (0.0, 0.5)}
-        return {"reader_only": d[0.0][x > 0.09].max(), "reader_only_all": d[0.0].max(), "reader_both": d[0.5].max()}
+    def fig2(self):
+        """Fig. 2 (no CO2, both catalysts, several flows): the law above the measured totals, with the fitted mass and with 0.7 of it."""
+        d = self.data[(self.data.figure == 2) & (self.data.series == "combined_total_yield")]
+        mass = self.A * GHSV / d.x.to_numpy()
+        free = lambda scale: 100 * steady_co2_free(self.c.root, A=scale * mass)[:, 0] - d.y.to_numpy()
+        e, e7 = free(1.0), free(CHOSEN_SCALE)
+        return {"fig2_n": len(d), "fig2_excess_max": e.max(), "fig2_excess_min": e.min(), "fig2_gap_scaled": np.abs(e7).max()}
 
     def routes(self):
         """The states of the page by a second integrator, by a tighter tolerance and by mass action."""

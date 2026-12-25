@@ -4933,8 +4933,8 @@ models:
       The rate law of Ng, Chadwick and Toseland for methanol and dimethyl ether from synthesis gas over a methanol catalyst and
       gamma-alumina in a perfectly mixed reactor at 250 degrees C and 50 bar. K3 of Table 1 has the temperature constant that Vanden Bussche and
       Froment print for the root of the hydrogen adsorption constant. Read so, one fitted catalyst mass per flow returns the paper's simulated lines
-      of four figures within 1.4 points of yield for feeds with more than one percent of the carbon oxides as CO2; its number put under the root of Eq. 8 does not. The result holds with one published set of
-      equilibrium constants. The page also gives the gain from the second catalyst against the CO2, hydrogen and helium in the feed.
+      of four figures within 2 <!-- claim: f345_root --> points of yield; its number put under the root of Eq. 8 does not. The result holds with one published set of
+      equilibrium constants, and the measured points do not decide between the readings. The page also gives the gain from the second catalyst against the CO2, hydrogen and helium in the feed.
     section: C
     status: planned
     tier: T1
@@ -4942,7 +4942,7 @@ models:
     structures: [S1]
     phases: [gas-solid]
     predicts: [methanol yield, dimethyl ether yield, outlet composition, approach to equilibrium]
-    pymrm_api: [newton, NumJac]
+    pymrm_api: [newton, NumJac, find_roots]
     reference:
       authors: ["Ng, K. L.", "Chadwick, D.", "Toseland, B. A."]
       year: 1999

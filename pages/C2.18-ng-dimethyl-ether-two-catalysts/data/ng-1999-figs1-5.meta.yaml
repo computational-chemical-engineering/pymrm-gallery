@@ -21,7 +21,7 @@ acquisition:
     of a coarse polyline that was typed from the picture. Solid lines: the mean row of the ink in every 20th column. Symbols:
     the centre of the bounding box, read before any model was run; merged symbols, and those of series named *_on_frame and
     of Figs. 4 and 5, by eye on a view 2000 px wide.
-  operator: "Claude Opus 5.6 (assisted; plan agent), to be reviewed by the gallery maintainers"
+  operator: "Claude Opus 5.6 (assisted; plan agent), to be reviewed by the gallery maintainers; the two symbols on the right-hand frame of Fig. 1 (CO2 only) were read by eye on a 600 dpi crop by a second Claude Opus 5.6 session and checked on the image by a third"
   date: 2026-12-25
   estimated_error: >
     Lines: 0.1 points of yield, 0.0005 in the abscissa; on the steep rise of the methanol line below a CO2 fraction of 0.03 an
@@ -29,7 +29,7 @@ acquisition:
     simulation twice (Fig. 1 dashed, Fig. 3 solid): the two lines differ by up to about 1 point.
   completeness: >
     The solid line of Fig. 3 (series methanol_only_yield) was read from x = 0.0465 upward; its steep part down to about x = 0.005 is
-    not in the file. Fig. 1 draws the same simulation and is read from x = 0.0045.
+    not in the file. Fig. 1 draws the same simulation and is read from x = 0.0045. Fig. 1 has 17 measured runs; the one on the right-hand frame (x = 1, CO2 only) is in the file as the series methanol_yield_on_frame (11.55) and outlet_co2_fraction_on_frame (0.885), error 0.2 points and 0.003.
 columns:
   - {name: figure, unit: "-", description: "figure number"}
   - {name: series, unit: "-", description: "what the line or symbol shows; ether yield is moles of ether per mole of COx fed"}

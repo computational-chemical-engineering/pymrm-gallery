@@ -1076,3 +1076,5 @@ figure,series,kind,x,y
 5,total_yield_higher_space_velocity_times_1.62,marker,0.4954,58.34
 5,total_yield_higher_space_velocity_times_1.62,marker,1,56.85
 5,total_yield_higher_space_velocity_times_1.62,marker,2,51.06
+1,methanol_yield_on_frame,marker,1,11.55
+1,outlet_co2_fraction_on_frame,marker,1,0.885
