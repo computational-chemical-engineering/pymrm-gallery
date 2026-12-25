@@ -139,6 +139,17 @@ class Cascade:
         c = splu(jac).solve(-self.g_const)
         return c[-1], c
 
+    def exit_face(self, c):
+        """Concentration on the exit face for the tank concentrations ``c``.
+
+        The face value is reconstructed from the boundary condition of the
+        model (``compute_boundary_values``, pitfalls P8). Under ``"outflow"``
+        it is the last tank's value; under ``"zerograd"`` it is not.
+        """
+        c_face = compute_boundary_values(np.asarray(c).reshape(self.shape),
+                                         self.z_f, self.z_c, self.bc)[2]
+        return float(np.asarray(c_face).ravel()[0])
+
     def reaction(self, c, k, order):
         """Consumption rate ``k C**order`` per tank (negative concentrations clipped)."""
         return k * np.maximum(c, 0.0) ** order
@@ -151,7 +162,7 @@ class Cascade:
         k : float
             Rate constant.
         order : float, optional
-            Reaction order.
+            Reaction order, above zero.
         c_guess : float, optional
             Uniform initial guess; default the feed concentration.
 
@@ -163,6 +174,14 @@ class Cascade:
             Concentration in every tank, shape ``(N,)``.
         sol : pymrm newton result
             The solver result (``nit``, ``success``).
+
+        Raises
+        ------
+        RuntimeError
+            If Newton does not converge, which can happen for an order below
+            one at high conversion, or if it converges to a negative
+            concentration, which an overridden ``reaction`` can cause when it
+            does not set negative concentrations to zero.
         """
         numjac = NumJac(self.shape)      # (N, 1): last axis is the field, block-diagonal
 
@@ -173,8 +192,12 @@ class Cascade:
             return g, self.jac_const + jac_rxn
 
         guess = np.full(self.shape, self.c_in if c_guess is None else c_guess)
-        sol = newton(residual, guess, tol=1e-14)
+        sol = newton(residual, guess, tol=1e-14 * (abs(self.c_in) or 1.0))
+        if not sol.success:
+            raise RuntimeError(f"Newton did not converge for order {order}.")
         c = np.asarray(sol.x).ravel()
+        if c.min() < -1e-12 * abs(self.c_in):
+            raise RuntimeError("Newton converged to a negative concentration.")
         return c[-1], c, sol
 
     # ---- transient ------------------------------------------------------
