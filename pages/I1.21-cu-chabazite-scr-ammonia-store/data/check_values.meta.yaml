@@ -1,0 +1,29 @@
+dataset_id: check-values
+title: "Independent check values for the page's functions (flow, geometry, equilibrium, steady states of the paper's run, and the split of the store on the ramp)"
+status: complete
+source:
+  authors: ["Olsson, L.", "Wijayanti, K.", "Leistner, K.", "Kumar, A.", "Joshi, S. Y.", "Kamasamudram, K.", "Currier, N. W.", "Yezerets, A."]
+  year: 2015
+  title: "A multi-site kinetic model for NH3-SCR over Cu/SSZ-13"
+  container: "Applied Catalysis B: Environmental 174-175, 212-224"
+  doi: 10.1016/j.apcatb.2015.02.037
+  access: >
+    The equations and constants are those of the paper: Eqs. 1-6 (pp. 214-215), Tables 1 and 2 (p. 215), site
+    densities (p. 219); film coefficient from Olsson et al. (2008), p. 206. The ramp with the dosing stopped is the
+    page's own problem. The values are computed from these equations by a second route, not read from the paper.
+  licence: "computed values (no text, figure or page image reproduced)"
+acquisition:
+  method: computed by a second route, not by the page
+  resolution: "12 significant digits; each row's rtol is the agreement the page must reach"
+  operator: "Claude Opus 5.6 (assisted): the plan agent's script i121_check_values.py (numpy and scipy: cells solved one after another with an exact Jacobian, a box scheme of second order in z, SDIRK2 in time cross-checked against scipy's BDF; no pymrm, no page code), 2026-12-25"
+  date: 2026-12-25
+  estimated_error: "none beyond floating point for the closed forms; the ramp rows moved by less than 0.4 % when the cells were halved, the layers raised to five or the time step halved"
+conditions: >
+  Rows up20_*: steady states with 400 ppm NH3 and 400 ppm NO on 20 upwind cells and five layers, the same scheme
+  as the page (they guard the transcription only). Rows used_*, slip_*, store_*, X_*, peak_* and dose_for_*: filled at
+  200 C with 400 ppm NO, dosing stopped, heated evenly to 400 C, 40 box cells and three layers.
+notes: "55 rows; the script's output, unchanged."
+columns:
+  - {name: name, unit: "-", description: "quantity; units as in the row name; amounts of ammonia in mol/(m3 monolith)"}
+  - {name: value, unit: "-", description: "value computed by the second route"}
+  - {name: rtol, unit: "-", description: "relative tolerance the page must meet"}

@@ -11732,6 +11732,37 @@ models:
       constants of the co-substrates are not printed and are not in the model. The immobilised-enzyme mg/mL refers to the 100 uL loaded (p. 570; 0.1 mg/mL is given as 10 ug, p. 571).
     related: [J4.6, A3.4, B1.4, D1.4]
 
+  - id: I1.21
+    slug: cu-chabazite-scr-ammonia-store
+    title: "Olsson et al. (2015): how much of the ammonia stored on an SCR catalyst removes NO when the catalyst heats up"
+    description: >
+      The three-site kinetic model of Olsson et al. for NH3-SCR on a Cu-chabazite monolith, rebuilt from the printed rates and constants with a film and a
+      resolved washcoat, returns the drawn lines of the paper. The page then stops the ammonia dosing and heats the catalyst: in the model the amount of stored
+      ammonia that goes to NO hardly depends on how much was stored once the store is above a ceiling, because more ammonia leaves faster and the time for the
+      NO to use it stays the same; most of the rest leaves as ammonia. A map gives the ceiling against the heating rate and the NO level, and the NO
+      conversion at the start that goes with a store. The constants were fitted by the authors; no run with the dosing stopped is printed.
+    section: I
+    status: planned
+    tier: T1
+    priority: P2
+    structures: [S4, S7, S8]
+    phases: [gas-solid]
+    reference:
+      authors: ["Olsson, L.", "Wijayanti, K.", "Leistner, K.", "Kumar, A.", "Joshi, S. Y.", "Kamasamudram, K.", "Currier, N. W.", "Yezerets, A."]
+      year: 2015
+      container: "Applied Catalysis B: Environmental 174-175, 212-224"
+      doi: 10.1016/j.apcatb.2015.02.037
+    predicts:
+      - NH3, NO and N2O leaving a Cu-chabazite SCR monolith at steady state and during temperature steps
+      - stored ammonia that reduces NO, and ammonia that leaves, on a heating ramp after the dosing stops
+      - largest store that keeps the ammonia peak of a ramp below a limit
+    pymrm_api: [construct_convflux_upwind, construct_grad_int, construct_div, NumJac, newton, checks.check_jacobian, checks.observed_orders, checks.find_roots]
+    data: {tier: 4, method: digitised, status: complete}
+    note: >
+      Read in full from the page images (300 ppi). Channel diameter, washcoat density and film coefficient are not printed: the first two are chosen, the Sherwood number is
+      that of the group's 2008 paper. The flow is counted at 0 C, which comes closer to the drawn lines of Fig. 11 than 25 C.
+    related: [I1.2, I1.3, I1.9, D3.11]
+
   - id: H1.3
     slug: pd-membrane-concentration-polarisation
     title: "Caravella, Barbieri and Drioli (2009): concentration polarisation in Pd membranes, and what a film coefficient misses along a laminar tube"

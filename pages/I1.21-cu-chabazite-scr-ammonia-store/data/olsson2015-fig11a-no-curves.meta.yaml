@@ -1,0 +1,36 @@
+dataset_id: olsson2015-fig11a-no-curves
+title: "Fig. 11a of Olsson et al. (2015): NO leaving during the SCR run"
+status: complete
+provenance_tier:
+  tier: 4
+  note: DIGITISED figure reads, not data tables.
+source:
+  authors: ["Olsson, L.", "Wijayanti, K.", "Leistner, K.", "Kumar, A.", "Joshi, S. Y.", "Kamasamudram, K.", "Currier, N. W.", "Yezerets, A."]
+  year: 2015
+  title: "A multi-site kinetic model for NH3-SCR over Cu/SSZ-13"
+  container: "Applied Catalysis B: Environmental 174-175, 212-224"
+  doi: 10.1016/j.apcatb.2015.02.037
+  access: Publisher PDF held outside the repository, lawful access. No PDF and no page image is stored in this repository.
+  licence: all rights reserved (facts extracted; no figure or page image is reproduced)
+acquisition:
+  method: digitised
+  resolution: "300 ppi; 1 px = 1.56 ppm and 0.38 min"
+  figure: "Fig. 11a, journal page 222 (PDF page 11); the legend prints NH3 Exp. for the measured line, caption and curve say NO"
+  tool: "poppler pdfimages + the planner's script digitise.py (numpy, Pillow), kept in the build notes (gallery-p-notes/i121_data/), not in the repository"
+  procedure: >
+    Embedded 300 ppi image; colour classes per pixel column, legend masked, axes from the centroids of the major tick marks. Value = mean row of the class in the column.
+  operator: planner (Claude Opus 5.6, assisted); sidecar brought to the repository schema by the builder
+  date: 2026-12-25
+  estimated_error: "+-2 ppm, +-0.4 min"
+  completeness: "0 to 412 min; pixels hidden by the axis or the other line are absent"
+conditions: >
+  400 ppm NH3, 400 ppm NO, 8 % O2, 5 % H2O (p. 214), stepwise heating from 100 to 600 C. measured = line of the authors' measurement; drawn = line of the authors' simulation.
+columns:
+  - {name: curve, unit: "-", description: "measured or drawn"}
+  - {name: time_min, unit: "min", description: "time"}
+  - {name: value_ppm, unit: "ppm", description: "mean row of the line in the pixel column"}
+  - {name: top_ppm, unit: "ppm", description: "top edge of the line in the pixel column"}
+use: "Score of the transient run (R7)."
+redistribution_basis: >
+  Numerical values are facts, not protected by copyright (Feist, 1991); extraction for scientific research is
+  covered by Art. 15n Auteurswet (DSM Art. 3). No figure, table image or page image is reproduced.

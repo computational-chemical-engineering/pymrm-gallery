@@ -1,0 +1,35 @@
+dataset_id: olsson2015-fig8b-plateaus
+title: "Fig. 8b of Olsson et al. (2015): NH3 leaving during ammonia oxidation"
+status: complete
+provenance_tier:
+  tier: 4
+  note: DIGITISED figure reads, not data tables.
+source:
+  authors: ["Olsson, L.", "Wijayanti, K.", "Leistner, K.", "Kumar, A.", "Joshi, S. Y.", "Kamasamudram, K.", "Currier, N. W.", "Yezerets, A."]
+  year: 2015
+  title: "A multi-site kinetic model for NH3-SCR over Cu/SSZ-13"
+  container: "Applied Catalysis B: Environmental 174-175, 212-224"
+  doi: 10.1016/j.apcatb.2015.02.037
+  access: Publisher PDF held outside the repository, lawful access. No PDF and no page image is stored in this repository.
+  licence: all rights reserved (facts extracted; no figure or page image is reproduced)
+acquisition:
+  method: digitised
+  resolution: "300 ppi; 1 px = 3.6 ppm"
+  figure: "Fig. 8b, journal page 220 (PDF page 9)"
+  tool: "poppler pdfimages + the planner's script digitise.py (numpy, Pillow), kept in the build notes (gallery-p-notes/i121_data/), not in the repository"
+  procedure: >
+    Embedded 300 ppi image; colour classes per pixel column, legend masked, axes from the centroids of the major tick marks. Value = mean row of the class in the column. Medians at the end of each step. Temperature of the first step read from the figure (154 to 158 C), the others taken equal to those of Fig. 11.
+  operator: planner (Claude Opus 5.6, assisted); sidecar brought to the repository schema by the builder
+  date: 2026-12-25
+  estimated_error: "+-4 ppm"
+  completeness: "8 steps"
+conditions: >
+  400 ppm NH3, 8 % O2, 5 % H2O (p. 214), no NO. measured = line of the authors' measurement; drawn = line of the authors' simulation.
+columns:
+  - {name: T_C, unit: "degC", description: "catalyst temperature"}
+  - {name: NH3_measured_ppm, unit: "ppm", description: "NH3 leaving, measured line"}
+  - {name: NH3_drawn_ppm, unit: "ppm", description: "NH3 leaving, drawn line"}
+use: "Scores the page's steady states without NO (R1) and the refitted constants (R7)."
+redistribution_basis: >
+  Numerical values are facts, not protected by copyright (Feist, 1991); extraction for scientific research is
+  covered by Art. 15n Auteurswet (DSM Art. 3). No figure, table image or page image is reproduced.
