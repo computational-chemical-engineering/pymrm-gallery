@@ -25,8 +25,9 @@
 #   film around the particle (11.8, S7), intraparticle profiles (11.9, S8), and a
 #   radial coordinate with a wall coefficient (11.7, S6). The film changes the
 #   threshold by -4.7 %, the radial coordinate by -8.8 % and axial dispersion by
-#   +0.17 %; film and particle together raise it by 95 %, with the effective diffusivity
-#   that Problem 11.5 of the book prints.
+#   +0.17 %. With the effective diffusivity of Problem 11.5, and the printed rate
+#   constant taken as the rate without diffusion limits, film and particle together
+#   raise it by 95 %.
 # categories: [sec:D, struct:S2, struct:S4, struct:S6, struct:S7, struct:S8, tier:T0, data:tier6, phase:gas-solid]
 # date: 2026-08-17
 # ---
@@ -993,14 +994,29 @@ def film_shift_voidage(eps=None, n_z=FILM_EPS_N_Z):
                     / p0_critical(Ladder(rx, rung=1, n_z=n_z)) - 1.0)
 
 
+
+
+def particle_shift_voidage(eps=None, n_z=N_Z, n_r=N_R):
+    """Rung 4 against rung 1 in %, at bed voidage ``eps`` (default Problem 11.4's), on
+    the grid of the Ladder; the voidage enters the film area and the bulk density
+    rho_b / (1 - eps) of the Thiele modulus."""
+    eps = bk("voidage_problem_11_4") if eps is None else eps
+    rx = replace(RX, eps=eps)
+    return 100.0 * (p0_critical(Ladder(rx, rung=4, n_z=n_z, n_r=n_r), hi=HI[4])
+                    / p0_critical(Ladder(rx, rung=1, n_z=n_z), hi=HI[1]) - 1.0)
+
+
 FILM_SHIFT_EPS_P114 = film_shift_voidage()
 FILM_SHIFT_EPS_EQ = film_shift_voidage(EPS)
-print(f"\nBED VOIDAGE. The film shift above is for eps = {EPS:.4f}, from eq. (11.5.1-16),"
+RUNG4_SHIFT_EPS_P114 = particle_shift_voidage()
+print(f"\nBED VOIDAGE. The two particle shifts above are for eps = {EPS:.4f}, from eq. (11.5.1-16),"
       f" a correlation for spheres.\nProblem 11.4 (book p. 627) prints eps ="
       f" {bk('voidage_problem_11_4')} for this tube; with it the film area is"
       f" {6.0*(1.0-bk('voidage_problem_11_4'))/D_P:.0f} instead of {A_V:.0f} m2/m3 and the film shift is"
       f" {FILM_SHIFT_EPS_P114:+.2f} %\n(on 600 cells, against {FILM_SHIFT_EPS_EQ:+.2f} % at eps ="
-      f" {EPS:.4f} on the same grid).")
+      f" {EPS:.4f} on the same grid). Film and particle together (rung 4 against rung 1, on the"
+      f"\ngrid of the Ladder) shift the threshold by {RUNG4_SHIFT_EPS_P114:+.2f} % at eps ="
+      f" {bk('voidage_problem_11_4')}, against {SHIFT[4]:+.2f} % at eps = {EPS:.4f}.")
 
 
 
@@ -1505,7 +1521,7 @@ print(f"Every dimensionless and kelvin row transcribes unchanged and every ATM r
       f"\n\nBUT LOOK AT THE `VWF_example` COLUMN. These seven rows are looked up in"
       f" whichever of the\n1970 paper's worked examples happens to carry each quantity, and"
       f" they come from\n{N_EXAMPLES} of them, at two different tube radii. A ratio of"
-      f" 1.000000 says the number was\ncopied correctly; it says nothing about whether the"
+      f" 1.000000 says the number matches its source; it says nothing about whether the"
       f" rows belong to the SAME case.\nQ is the one where they do not, and the next block is"
       f" what this check misses.")
 
@@ -1526,7 +1542,7 @@ print(f"Row 1 checks. Row 2 does not: dT(1+Q)^2 = {DT*(1+Q)**2:.1f} C, and the"
       f" ({DT*(1+Q+Q**2):.1f} C). Row 3 then prints\n"
       f"{bk('vwf_dTad_mean_625')} C, which is the arithmetic mean of the two printed"
       f" numbers ({_mean_of_printed:.1f} C) and\nwhich no formula in the table produces."
-      f" One slip, propagating once.\nNote that dT(1+Q+Q^2) IS identically the mean of"
+      f" The disagreement enters once and propagates.\nNote that dT(1+Q+Q^2) IS identically the mean of"
       f" dT(1+Q^2) and dT(1+Q)^2 - the\nidentity holds for every Q - so the 'Mean' row's"
       f" formula is right and only its\nnumber is wrong. Table 11.5.3.A-1, at 635 K, is"
       f" internally consistent throughout:")
@@ -1592,8 +1608,8 @@ print(f"\nWHY. The same Example 11.5.3.A asks, two paragraphs later, what radius
       f"\nD2.2's CSV of the 1970 original carries the same answer as its Example 4:"
       f" R = {float(_r4.value.iloc[0])} m,\n\"{str(_r4.conditions.iloc[0])}\"."
       f" So Q = {Q} IS a printed value of this example - it is the Q of the"
-      f"\nCRITICAL radius {bk('vwf_R_critical_625')} m, transplanted onto the"
-      f" {R_T} m case that Table 11.5.3.A-2\ntabulates."
+      f"\nCRITICAL radius {bk('vwf_R_critical_625')} m, and the table states the"
+      f" {R_T} m case."
       f"\nThat printed C formula is itself the proof, because C = 2U/(c_p R_t) - with the"
       f"\nVOLUMETRIC c_p, D2.2's finding - is"
       f"\ninversely proportional to R_t at a fixed T_M, so Q scales as R_t^(-1/2):"
@@ -1608,9 +1624,9 @@ print(f"\nWHY. The same Example 11.5.3.A asks, two paragraphs later, what radius
       f" table was computed\nwith {Q}. The p0 column is Van Welsenaere & Froment's own,"
       f" converted;"
       f"\nthe dT_ad column beside it was recomputed with a Q from a different radius."
-      f"\nThis is LARGER than the Upper/Mean slip above, and it is invisible to the"
+      f"\nThis is LARGER than the Upper/Mean disagreement above, and it is invisible to the"
       f"\ntranscription table: every one of those rows transcribes at ratio 1.000000,"
-      f"\nbecause the number was copied correctly - from the wrong case. Reported, not"
+      f"\nbecause the printed Q agrees with the critical radius, not with the tabulated one. Reported, not"
       f"\nrepaired: nothing on this page uses Q.")
 
 # ---- AND THE SAME TEST ON TABLE A-1, WHICH THE CROSS-COLUMN CHECK CANNOT SEE ----
@@ -1640,13 +1656,13 @@ print(f"The route is Van Welsenaere & Froment's own, and it is checked against t
       f"\n\nBOTH TABLES' Q BELONG TO R_t = {bk('vwf_R_critical_625')} m."
       f" Table A-1's printed Q = {Q1} implies\nR_t ="
       f" {R_A1_IMPLIED:.6f} m, the same radius as A-2's {Q}, and A-1 states the same"
-      f" {R_T} m\nas A-2 does. So the transplant is in BOTH tables, and the reason only"
+      f" {R_T} m\nas A-2 does. So the same Q is in BOTH tables, and the reason only"
       f" A-2's columns\ndisagree is that A-1's two columns are not independent of each"
       f" other: they agree to\n{100*T1_CROSS_WORST:.1f} %, which is what a column"
       f" back-calculated from the other looks like, while\nA-2's p0 column is Van"
       f" Welsenaere & Froment's own - the transcription table above\nshows those three"
       f" entries at ratio {ATM} exactly - and its dT_ad column is not."
-      f"\nA CROSS-COLUMN TEST CAN ONLY SEE A TRANSPLANT THAT MOVED ONE COLUMN. That is a"
+      f"\nA CROSS-COLUMN TEST CAN ONLY SEE A DEFECT THAT MOVED ONE COLUMN. That is a"
       f"\nlimit of the test: A-1's pass does not confine the defect to A-2.")
 
 
@@ -1801,6 +1817,7 @@ c3 = solve_robust(lad3, bk("y_A0_1173"))
 DT_FILM_1182 = float(np.max(c3[:, 3] - c3[:, 1]))
 DP_FILM_1182 = float(np.max(c3[:, 0] - c3[:, 2]))
 RISE_GAS_1182 = float(np.max(c3[:, 1])) - lad3.T_r              # K above the feed
+FIG_RISE_GAS_1182, FIG_RISE_SOLID_1182 = 15.8, 16.6   # K, hand read of Fig. 11.8.2-1 at 600 ppi, +-0.3 K
 RISE_SOLID_1182 = float(np.max(c3[:, 3])) - lad3.T_r
 Z_RISE_1182 = float(lad3.z_c[int(np.argmax(c3[:, 1]))])
 print(f"\nAt the book's own startup conditions - T_0 = T_r ="
@@ -1815,8 +1832,9 @@ print(f"\nAt the book's own startup conditions - T_0 = T_r ="
       f" agrees\nwith this pair of numbers."
       f"\n\nTWO OF THE THREE INPUTS ARE NOT SECTION 11.8.2'S. It prints"
       f" T_0 = T_r = {bk('startup_T0_1182','as_printed')} C and no inlet composition;\nits"
-      f" Fig. 11.8.2-1 (read by eye, to about 0.5 K) shows a steady rise of about 16 K in the gas"
-      f" and 17 K in the solid,\nagainst {RISE_GAS_1182:.1f} and {RISE_SOLID_1182:.1f} K here at"
+      f" Fig. 11.8.2-1 (read at 600 ppi, to about 0.3 K) shows a steady rise of about"
+      f" {FIG_RISE_GAS_1182:.1f} K in the gas"
+      f" and {FIG_RISE_SOLID_1182:.1f} K in the solid,\nagainst {RISE_GAS_1182:.1f} and {RISE_SOLID_1182:.1f} K here at"
       f" z = {Z_RISE_1182:.2f} m. The inlet composition is borrowed from\nsection 11.7.3 and"
       f" k_g, h_f come from A3.4's correlation, which the chapter does not\nprint. So this"
       f" reproduces 'of the order of 1 C' with two"
@@ -2003,7 +2021,7 @@ R4 = pd.DataFrame([dict(D_e=d, vs_rung1_pct=100.0 * (q / BASE600 - 1.0),
                    for d in DE_TABLE
                    for q in [p0_critical(Ladder(RX, rung=4, n_z=600, D_e=d), hi=0.09)]])
 show(R4.style.set_uuid("d11de").hide(axis="index").format(
-    {"D_e": "{:.0e}", "vs_rung1_pct": "{:+.2f}", "vs_rung3_pct": "{:+.2f}"}))
+    {"D_e": "{:.3g}", "vs_rung1_pct": "{:+.2f}", "vs_rung3_pct": "{:+.2f}"}))
 print("Resolving the particle raises rung 3's threshold at every one of these"
       "\ndiffusivities. Whether the result lies above or below plug flow depends on D_e.")
 
@@ -2515,8 +2533,9 @@ def h_voidage(d_t=None):
 
 
 def h_film_eps(eps=None):
-    """the film shift at the voidage of Problem 11.4, or at ``eps``"""
-    return dict(film_shift_voidage_problem_pct=film_shift_voidage(eps))
+    """the film shift and the rung-4 shift at the voidage of Problem 11.4, or at ``eps``"""
+    return dict(film_shift_voidage_problem_pct=film_shift_voidage(eps),
+                shift_rung4_voidage_problem_pct=particle_shift_voidage(eps))
 
 
 def h_film_dt(film_scale=None, n_r_pellet=None):
@@ -2654,6 +2673,7 @@ _ASSERTED = (("ex1151a_worst_dev", EX1151A_WORST),
                 ("crossover_D_e_factor", DE_STAR / D_E_BOOK),
                 ("eps_eq_11_5_1_16", EPS),
                 ("film_shift_voidage_problem_pct", FILM_SHIFT_EPS_P114),
+                ("shift_rung4_voidage_problem_pct", RUNG4_SHIFT_EPS_P114),
                 ("shift_rung5_fine_pct", SHIFT[5]),
                 ("shift_rung5_matched_wall_pct", RAD.shift_own_U.iloc[0]),
                 ("shift_rung5_R10mm_pct", RAD.shift_book_U.iloc[1]),
@@ -2867,7 +2887,7 @@ def brk_De():
 
 
 def brk_film_eps():
-    """the film shift at the voidage of eq. (11.5.1-16), not Problem 11.4's."""
+    """the film and rung-4 shifts at the voidage of eq. (11.5.1-16), not Problem 11.4's."""
     return h_film_eps(EPS)
 
 
@@ -2989,7 +3009,7 @@ BREAK_FNS = [
     (f"Pe_ma = Pe_ha = {bk('pe_axial_low') / 2.0} (2x the chapter's lower limit)", brk_pe_axial),
     ("film coefficients halved", brk_film_scale),
     (f"D_e raised to {DE_HIGH:.0e} m2/s", brk_De),
-    (f"film shift at eps = {EPS:.4f} of eq. (11.5.1-16), not Problem 11.4's",
+    (f"film and rung-4 shifts at eps = {EPS:.4f} of eq. (11.5.1-16), not Problem 11.4's",
      brk_film_eps),
     (f"eq. (11.5.1-16) at d_t = {2.0 * R_T} m, not the printed {D_T_PRINTED} m",
      brk_voidage_dt),
@@ -3563,6 +3583,13 @@ for k_, lits in SAYS.items():
 #   validates and set beside the chapter's yardsticks, one of which cannot be evaluated
 #   as printed.
 
+# %%
+EXPLOSION_LIMIT_ATM = 0.01 * RX.p_t          # 1 mole-% of the total pressure (p. 511)
+print(f"The five thresholds of the Ladder table run from {LADDER.p0_star.min():.4f} to"
+      f" {LADDER.p0_star.max():.4f} atm;\nthe limit of section 11.5.2 (p. 511), 1 mole-% at"
+      f" {RX.p_t:g} atm total pressure, is {EXPLOSION_LIMIT_ATM:.4f} atm.")
+assert (LADDER.p0_star > EXPLOSION_LIMIT_ATM).all()
+
 # %% [markdown]
 # ## Reuse
 #
@@ -3657,12 +3684,12 @@ for k_, lits in SAYS.items():
 # * **A row-by-row transcription check, on its own.** Every row of Table 11.5.3.A-2
 #   transcribes from the 1970 paper at a ratio of exactly 1.000000, and the table is
 #   still internally inconsistent by about a third, because one of those rows was
-#   copied correctly *from a different worked example at a different tube radius*.
+#   the printed $Q$ agrees with a different tube radius than the one the table states.
 #   What caught it was a CROSS-COLUMN test the table imposes on itself -
 #   $\Delta T_{ad} = (B/A)p_0$ with the example's own printed $A$ and $B$. If a table
 #   has two columns computed from one quantity, check them against each other, not
 #   only against the source. **And then check what the cross-column test cannot
-#   see**: Table 11.5.3.A-1 *passes* it while carrying the same transplanted $Q$,
+#   see**: Table 11.5.3.A-1 *passes* it while carrying the same $Q$,
 #   because both of its columns descend from that $Q$. A consistency test between two
 #   numbers can only catch a defect that moved one of them.
 # * **The shifts, as advice about a real o-xylene reactor.** The base case is section
@@ -3680,8 +3707,16 @@ for k_, lits in SAYS.items():
 # * Whether rung 4 is needed on the real catalyst. The page uses the $D_e$ of Problem
 #   11.5, with the printed rate constant taken as the rate without diffusion limits; the
 #   book does not say how that $D_e$ was obtained, and section 11.9.1 sends the reader to
-#   two documents that are not on disk. The size of the correction at that value and its
+#   two documents that are not on disk. If the printed rate constant already contains
+#   diffusion limits, rung 4 counts them twice and the shift is too large; the book does not
+#   say which it is. For another catalyst, a thin layer of V$_2$O$_5$/TiO$_2$ on alumina,
+#   the book states that "there are no diffusion limitations neither at the fluid-solid
+#   interface nor inside the thin catalytic layer" (p. 581). The catalyst here is
+#   V$_2$O$_5$ on promoted silica gel (p. 511). The size of the correction at that value and its
 #   crossover are computed; whether they hold for the real catalyst is not.
+# * Whether the thresholds are operable. Section 11.5.2 says the hydrocarbon concentration
+#   "is kept below 1 mole-%, in order to stay under the explosion limit" (p. 511). The cell
+#   above prints the five thresholds against that limit; all five lie above it.
 # * Whether $\lambda_{ea}$ makes rung 2 matter. The chapter says "little information
 #   is available" and never defines $\mathrm{Pe}_{ha}$; the page sweeps the two Péclet
 #   numbers together, so the crossover it root-finds is a crossover in *both* at once

@@ -290,6 +290,11 @@
       "value": 95.29960159035862,
       "rtol": 0.05
     },
+    "shift_rung4_voidage_problem_pct": {
+      "kind": "value",
+      "value": 83.25527105143695,
+      "rtol": 0.05
+    },
     "shift_rung4_vs_rung3_pct": {
       "kind": "value",
       "value": 105.02657934733475,
@@ -613,7 +618,10 @@
       "film coefficients halved"
     ],
     "film_shift_voidage_problem_pct": [
-      "film shift at eps = 0.4956 of eq. (11.5.1-16), not Problem 11.4's"
+      "film and rung-4 shifts at eps = 0.4956 of eq. (11.5.1-16), not Problem 11.4's"
+    ],
+    "shift_rung4_voidage_problem_pct": [
+      "film and rung-4 shifts at eps = 0.4956 of eq. (11.5.1-16), not Problem 11.4's"
     ],
     "eps_eq_11_5_1_16": [
       "eq. (11.5.1-16) at d_t = 0.025 m, not the printed 0.0254 m"

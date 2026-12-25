@@ -109,6 +109,9 @@ printed_defects_recorded_and_not_repaired:
   - "`curve_list_text` names a curve 5 that `curve_list_caption` does not carry, and skips curve 3."
   - "`E1_over_R_1173` 13,588 against `rate_E_over_R` 13,636 for the same reaction on the same catalyst."
 
+row_notes:
+  - "`De_problem_11_5` (5 x 10-4 m2/h) and `lam_s_problem_11_5` come from the required-data list of Problem 11.5 (p. 627). The same list prints E = 1113,044 kJ/kmol, against 112,976 from the 13,588 K of section 11.7.3. The list prints no rate constant and no origin of D_e."
+
 negative_claims_and_how_they_were_checked:
   - claim: "The chapter prints no effective axial thermal conductivity and no axial heat Peclet number for its own design case."
     checked: >

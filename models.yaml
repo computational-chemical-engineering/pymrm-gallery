@@ -5500,12 +5500,12 @@ models:
       passes at 0.00924 atm and fails at the threshold, where the film lowers the critical
       inlet pressure by 4.7 %. The book gives no measurement for this reactor, so all comparisons are
       with computed numbers. Fifteen printed defects reported and none repaired. The largest is that the two
-      columns of Table 11.5.3.A-2 disagree by up to 37 %, because its Q = 3.4675 is the
-      value belonging to the critical radius 0.0175 m that the same example computes two
-      paragraphs later, transplanted onto the 0.0125 m case tabulated; the book's own
+      columns of Table 11.5.3.A-2 disagree by up to 37 %: its printed Q = 3.4675 agrees
+      with the critical radius 0.0175 m that the same example computes two paragraphs later,
+      not with the 0.0125 m the table states; the book's own
       printed C = Q^2 A exp(-E/RT + b) makes Q proportional to R_t^(-1/2) and closes the
-      argument, and a row-by-row transcription check cannot see it because every row was
-      copied correctly - from the wrong case. Next largest is the unit slip above, of
+      argument, and a row-by-row transcription check cannot see it because every row
+      matches its source. Next largest is the unit conversion above, of
       which the atm-to-bar conversion of Example 11.5.3.A is the visible half: the
       back-integrated critical pressure is left in atm and labelled bar, and converting
       it consistently makes the "excellent agreement" the book claims better than the

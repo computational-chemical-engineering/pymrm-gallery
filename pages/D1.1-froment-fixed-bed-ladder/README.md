@@ -16,10 +16,11 @@ correlation, because the book prints none for this reactor.
 
 The tube radius is 12.5 mm and the axial Péclet number 1.5. In the two-dimensional model the
 temperature compared with 415 °C is the radial mean, and its wall coefficient is tied to
-that of the plug-flow model by the book's Eq. (11.7.4-1). The film shift is for the bed
-voidage of 0.496 <!-- claim: eps_eq_11_5_1_16 -->, from the book's Eq. (11.5.1-16). With the
-0.38 that Problem 11.4 prints for this tube it is
--3.9 <!-- claim: film_shift_voidage_problem_pct --> %.
+that of the plug-flow model by the book's Eq. (11.7.4-1). Both particle steps depend on the
+bed voidage. The shifts above are for 0.496 <!-- claim: eps_eq_11_5_1_16 -->, from the book's
+Eq. (11.5.1-16). With the 0.38 that Problem 11.4 prints for this tube, the film shift is
+-3.9 <!-- claim: film_shift_voidage_problem_pct --> %, and film and particle together raise the
+threshold by 83 <!-- claim: shift_rung4_voidage_problem_pct --> %.
 
 > *"If the partial pressure of the hydrocarbon were 0.018 bar, an increase of 0.0002 bar
 > would raise the hot spot temperature beyond permissible limits."*, section 11.5.2,
@@ -178,8 +179,8 @@ Rung 2's Péclet number Pe_a is "between 1 and 2" and its λ_ea is *"little info
 with Pe_ha used in two printed criteria and defined nowhere in the 902-page book. Rung 3 is sent
 to Chapter 3's charts, and section 11.9.1 sends rung 4 to Satterfield [1970] and to Weisz &
 Hicks [1962]. Rung 5's λ_er and α_w are both printed. Problem 11.5 (p. 627) prints the
-effective diffusivity and the conductivity of the solid. Only the film coefficients and the
-axial conductivity are not printed for this reactor.
+effective diffusivity and the conductivity of the solid. The film coefficients and the
+axial conductivity are not printed for this reactor, nor are the gas diffusivity and viscosity of the film correlation.
 
 So the page also asks: *at which value of its own coefficient does each rung shift the
 threshold by 1 %?* Each
@@ -230,12 +231,12 @@ its ordinate.
 the page.* ΔT_ad = (B/A)p₀ with the example's **own** printed A = 6150 and B = 257 × 10⁶
 requires 565.4 / 825.7 / 695.8 K where the table prints 411.5 / 521.1 / 466.3. Inverting
 each row for the Q it needs gives 4.1102–4.1117 against the printed **Q = 3.4675**, which
-is the Q of the *critical radius 0.0175 m* the same example computes two paragraphs
-later, transplanted onto the 0.0125 m case tabulated. The book's own printed
+agrees with the *critical radius 0.0175 m* the same example computes two paragraphs
+later, not with the 0.0125 m the table states. The book's own printed
 C = Q²A·exp(−E/RT + b), with C = 2U/(c_p R_t), makes Q ∝ R_t^(−1/2) and closes the loop.
 **A row-by-row transcription check cannot see this**: every row transcribes at ratio
-1.000000, because the number was copied correctly from the wrong case, which is why the
-page runs the cross-column test the table imposes on itself.
+1.000000, because the printed Q agrees with the critical radius, not with the tabulated one;
+this is why the page runs the cross-column test the table imposes on itself.
 
 *And the cross-column test cannot see all of it either.* Table 11.5.3.A-1 passes that
 test at 1.8 %, which does not mean the defect is *confined* to A-2: inverting each table's own printed Q for the radius it implies (by the
@@ -386,7 +387,14 @@ range into a number**; the two are printed side by side.
   and none is invented.
 - **Rung 4 depends strongly on D_e.** The value used is that of Problem 11.5; the book does
   not say how it was obtained, and the printed rate constant is taken as the rate without
-  diffusion limits.
+  diffusion limits. If the printed rate constant already contains diffusion limits, rung 4
+  counts them twice and the shift is too large; the book does not say which it is. For another
+  catalyst, a thin layer of V2O5/TiO2 on alumina, the book states that "there are no diffusion
+  limitations neither at the fluid-solid interface nor inside the thin catalytic layer" (p. 581).
+  The catalyst here is V2O5 on promoted silica gel (p. 511).
+- Section 11.5.2 says the hydrocarbon concentration "is kept below 1 mole-%, in order to stay
+  under the explosion limit" (p. 511). All five thresholds of the ladder table lie above
+  that; the notebook's limits cell prints the comparison.
 - Rung 2's magnitude (+0.1665 % extrapolated) depends on λ_ea, of which the chapter says
   "little information is available"; Pe_ma and Pe_ha are varied together, so the crossover
   at Pe_a* = 0.2488 ± 0.0002 is a crossover in *both* and not in λ_ea alone. Its accuracy
@@ -455,11 +463,11 @@ range into a number**; the two are printed side by side.
   show.
 - **Check a two-column table against itself.** Every row of Table 11.5.3.A-2 transcribes
   from its 1970 source at ratio 1.000000 and the table is still internally wrong by a
-  third, because one row was copied correctly *from a different case*. The cross-column
+  third, because the printed Q agrees with a different radius than the one the table states. The cross-column
   identity ΔT_ad = (B/A)p₀ is what found it.
 - **Do not retype a constant from a textbook restatement of a paper.** Most of this page's
   design-case defects were found by loading `D2.2`'s and `C2.10`'s CSVs and printing them
-  beside the book's, including the unit slip and the transplanted Q.
+  beside the book's, including the unit conversion and the Q of Table 11.5.3.A-2.
 - **State which unit system a reproduction is in, and convert the rate constant with the
   pressures.** The sensitivity sentence holds in atm, and in bar with the printed total
   pressure of 1 bar and a converted rate constant; bar pressures in the unconverted rate
@@ -512,7 +520,7 @@ GALLERY_OFFLINE=1 PYTHONPATH=shared python -m pytest pages/D1.1-froment-fixed-be
 - 2026-12-23: the intraparticle correction was given as 4.5 times the film's (+21.43 %, and
   +15.67 % from plug flow) without its assumed D_e = 10⁻⁶ m²/s. At 10⁻⁵ m²/s it is +2.3 %,
   and -2.6 % from plug flow; also the ordering of the rungs does not transfer. The
-  diffusivity is the one printed in Problem 11.5; see the 2026-12-25 entry.
+  page now uses the 5 × 10⁻⁴ m²/h printed in Problem 11.5; see the 2026-12-25 entry.
 - 2026-12-23: Mears' criterion was said to pass while the film still moved the threshold by
   4.7 %. The pass was at another feed than the threshold, and in the book's form with the
   bulk density. In Mears' form it fails at the threshold.
@@ -538,16 +546,18 @@ GALLERY_OFFLINE=1 PYTHONPATH=shared python -m pytest pages/D1.1-froment-fixed-be
   threshold of plug flow by 95 <!-- claim: shift_rung4_pct --> %.
 - 2026-12-25: the page said "the chapter reports no experiment". The book compares
   simulations with measurements for other reactors (for example Figs. 11.5.6-6 to 11.5.6-8,
-  p. 555); it gives no measurement for this reactor.
+  pp. 555-557); it gives no measurement for this reactor.
 - 2026-12-25: the page said "Sixteen printed defects, reported and none repaired". One of
   them, the reference from section 11.5.2 to section 11.7.5, is right: section 11.7.5
-  contains the more detailed kinetics of this reaction. The count is fifteen.
+  uses a more detailed kinetic model of this reaction (p. 581). The count is fifteen.
 - 2026-12-25: the README said "for a different reaction, replace its `_source`". The
   routes `ode_reference` and `p0_critical_ode` integrate the first-order rate of `rx` unless
   the same rate is passed to them as `rate(p, T)`.
 - 2026-12-25: the film shift was given for "adding a film around the catalyst particles to
   the plug-flow model" without its bed voidage. It is for the 0.496 of Eq. (11.5.1-16); with
   the 0.38 of Problem 11.4 it is -3.9 <!-- claim: film_shift_voidage_problem_pct --> %.
+  The same holds for the rung-4 shift: film and particle together then give
+  83 <!-- claim: shift_rung4_voidage_problem_pct --> %, not 95 <!-- claim: shift_rung4_pct --> %.
 - 2026-12-25: the README said the audit shows "the heat of reaction and all three of Table
   11.5.3.A-2's inlet limits multiplied by 1.01325 (the three table limits to five digits".
   The heat of reaction is converted from kcal to kJ, and the three table limits agree to
@@ -558,8 +568,8 @@ GALLERY_OFFLINE=1 PYTHONPATH=shared python -m pytest pages/D1.1-froment-fixed-be
 - 2026-12-25: the README said "The Prater number here is four orders below" the fold of
   `B1.1`. It is far below it; the notebook prints both.
 - 2026-12-25: the notebook said section 11.8.2 prints a temperature and "nothing else quantitative for"
-  this case. Its Fig. 11.8.2-1 shows a steady rise of about 16 K in the gas and 17 K in the
-  solid; the notebook prints its own values beside them.
+  this case. Its Fig. 11.8.2-1 shows a steady rise in the gas and a slightly larger one in the
+  solid; the notebook prints its own values beside a reading of the figure.
 - 2026-12-25: the README said "Written in the units the book writes them in, (11.8.1-3) is
   in atm/h". The book writes (11.8.1-3) with concentrations (p. 585); in this page's
   variables it is in atm/h.

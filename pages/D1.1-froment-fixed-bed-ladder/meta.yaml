@@ -55,7 +55,7 @@ origin_not_consulted:
     year: 1970
     role: >
       Where section 11.9.1 sends the reader for D_e and lambda_e. Not on disk. The
-      page uses the D_e that Problem 11.5 prints and brackets it by a root-find.
+      page uses the D_e that Problem 11.5 prints and also locates the D_e at which the particle step falls to 1 %.
   - authors: ["Wakao, N.", "Funazkri, T."]
     year: 1978
     role: >
@@ -134,7 +134,7 @@ what_the_page_reproduces_and_what_it_cannot:
     - "Section 11.5.2's parametric-sensitivity sentence, as a root-found threshold against the chapter's own 415 C operating ceiling - the threshold, 0.018005 atm, lies between the 0.018 the book calls safe and the 0.0182 it does not (units: see below)."
     - "The printed U = 0.096 kJ/(m2 s K) from eq. (11.7.4-1) and section 11.7.3's alpha_w and lambda_er, to both of the digits it prints. Reported as a consistency check, which does not exclude a radius of 0.0127 m, and NOT as evidence that the book derived it that way: VWF's own U = 82.7 kcal/(m2 h K) = 0.09618 rounds to the same two figures."
     - "Group B = 257e6 of Example 11.5.3.A from the chapter's own (-dH), rho_b, p_B0 and volumetric c_p."
-    - "Section 11.8.2's 'of the order of 1 C' gas-to-solid temperature difference, at its own printed startup temperature (362 C) but with an inlet composition and film coefficients it does not print - the 0.00924 of section 11.7.3 and A3.4's correlation - and beside the steady rises of about 16 K in the gas and 17 K in the solid that its Fig. 11.8.2-1 shows. Two imported inputs, stated on the page."
+    - "Section 11.8.2's 'of the order of 1 C' gas-to-solid temperature difference, at its own printed startup temperature (362 C) but with an inlet composition and film coefficients it does not print - the 0.00924 of section 11.7.3 and A3.4's correlation - and beside the steady rises in the gas and in the solid that its Fig. 11.8.2-1 shows. Two imported inputs, stated on the page."
     - "Section 11.9.1's claim that the particle is practically isothermal and that the film carries the temperature resistance."
     - "Eq. (11.9.1-11) against a spherical pymrm pellet solve and against B1.1's exact table."
   out_of_scope:
@@ -183,8 +183,8 @@ printed_defects_reported_not_repaired:   # fifteen, none repaired anywhere
     C = Q^2 A exp(-E/RT + b) - and C = 2U/(c_p R_t), so Q scales as R_t^(-1/2) and
     the 0.0125 m case tabulated needs 4.11. Four routes agree on that. This is
     LARGER than any other defect on the list and it is invisible to a row-by-row
-    transcription check, because the number was copied correctly - from the wrong
-    case. AND IT IS IN BOTH TABLES: inverting each table's own printed Q for the
+    transcription check, because the printed Q agrees with the critical radius, not
+    with the tabulated one. AND IT IS IN BOTH TABLES: inverting each table's own printed Q for the
     radius it implies, by the same route (validated against Van Welsenaere &
     Froment's printed Q at two radii and against their printed C = 29206.4 1/h,
     which returns R = 0.017533 m on its own), puts Table 11.5.3.A-1's Q = 2.9203 at
@@ -547,7 +547,7 @@ honesty:
     with the crossover root-found and the gap stated as a gap.
   caveats:
     - "Tier 6. The book gives no measurement for this reactor."
-    - "Rung 4 depends strongly on D_e. The value used is that of Problem 11.5; the book does not say how it was obtained, and the printed rate constant is taken as the rate without diffusion limits. D_e is also varied: its crossover and a table of values are on the page."
+    - "Rung 4 depends strongly on D_e. The value used is that of Problem 11.5; the book does not say how it was obtained, and the printed rate constant is taken as the rate without diffusion limits; if it already contains them, rung 4 counts them twice and the shift is too large. For another catalyst, a thin layer of V2O5/TiO2 on alumina, the book states that there are no diffusion limitations (p. 581); the catalyst here is V2O5 on promoted silica gel (p. 511). D_e is also varied: its crossover and a table of values are on the page."
     - "The rung-2 magnitude (+0.1665 % extrapolated; agreement.json's coarse-grid value is +0.1657 %) depends on lambda_ea, of which the chapter says 'little information is available'; Pe_ma and Pe_ha are varied together."
     - "The film coefficients come from A3.4's correlation, not from the chapter, and the root-found crossover is at 4.93x the correlated coefficients - so that rung's size depends on which correlation is chosen. (4.08x against the Richardson-extrapolated rung-1 baseline; the table uses the same-grid baseline in every row and prints both readings.)"
     - "Rung 2's 1 % point is a ROOT: Pe_a* = 0.2488 +/- 0.0002, factor 4.02, located between two validated sweep points and itself carrying the control's certificate (414.98 C below, 415.02 C above). The +/- is the grid, measured same-grid on 600/900/1200 cells, not the refinement tolerance. The value is 0.24883179."
