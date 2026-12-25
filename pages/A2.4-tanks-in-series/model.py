@@ -139,6 +139,17 @@ class Cascade:
         c = splu(jac).solve(-self.g_const)
         return c[-1], c
 
+    def exit_face(self, c):
+        """Concentration on the exit face for the tank concentrations ``c``.
+
+        The face value is reconstructed from the boundary condition of the
+        model (``compute_boundary_values``, pitfalls P8). Under ``"outflow"``
+        it is the last tank's value; under ``"zerograd"`` it is not.
+        """
+        c_face = compute_boundary_values(np.asarray(c).reshape(self.shape),
+                                         self.z_f, self.z_c, self.bc)[2]
+        return float(np.asarray(c_face).ravel()[0])
+
     def reaction(self, c, k, order):
         """Consumption rate ``k C**order`` per tank (negative concentrations clipped)."""
         return k * np.maximum(c, 0.0) ** order
@@ -163,6 +174,12 @@ class Cascade:
             Concentration in every tank, shape ``(N,)``.
         sol : pymrm newton result
             The solver result (``nit``, ``success``).
+
+        Raises
+        ------
+        RuntimeError
+            If Newton does not converge, which can happen for an order below
+            one at high conversion.
         """
         numjac = NumJac(self.shape)      # (N, 1): last axis is the field, block-diagonal
 
@@ -174,6 +191,8 @@ class Cascade:
 
         guess = np.full(self.shape, self.c_in if c_guess is None else c_guess)
         sol = newton(residual, guess, tol=1e-14)
+        if not sol.success:
+            raise RuntimeError(f"Newton did not converge for order {order}.")
         c = np.asarray(sol.x).ravel()
         return c[-1], c, sol
 

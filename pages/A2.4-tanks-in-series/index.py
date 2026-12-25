@@ -210,7 +210,7 @@ claims = Claims(PAGE.split("-")[0])
 # the whole of E14.4's fit, and the headline in section 8 is a statement about it.
 # Eqs. 6a–c and 7a–c on p. 325, which superpose passes through a **closed
 # recirculation** loop, are printed but are not exercised anywhere here; nor is
-# Fig. 14.8's graphical construction for arbitrary kinetics (p. 328).
+# Fig. 14.8's graphical construction for arbitrary kinetics (p. 329).
 #
 # ### The $F$ curve: his Eq. 8
 #
@@ -261,7 +261,7 @@ claims = Claims(PAGE.split("-")[0])
 #
 # The book sets that denominator as $(N-1)!\,\bar t_N$, with $N$ **lowered** as a
 # subscript. Only $\bar t^{\,N}$ makes the expression dimensionless and normalised,
-# and the book prints the raised form itself two pages later in E14.4, so the
+# and the book prints the raised form itself five pages later in E14.4 (p. 334), so the
 # subscript is a typesetting slip. It is reported below, not silently repaired.
 
 # %% [markdown]
@@ -270,8 +270,8 @@ claims = Claims(PAGE.split("-")[0])
 # There is **one parameter**, $N$, and it is an integer count of equal tanks. Two
 # groups set everything else: $k\bar t$ for a first-order reaction and
 # $kC_0\bar t$ for a second-order one. Nothing on this page is calibrated to
-# anything: every $N$ is either an integer chosen to sweep, or the value the book
-# itself computes from its own printed moments.
+# anything: every $N$ is an integer chosen to sweep, the value the book itself
+# computes, or, in section 5, the non-integer value that matches two moments.
 #
 # Assumptions the model makes, in the order they bite:
 #
@@ -310,8 +310,8 @@ claims = Claims(PAGE.split("-")[0])
 # Fig. 14.3, (c) two approximate ratios on that same figure, and (d) the threshold
 # and the coefficient of Fig. 14.7's dispersion-conversion annotation. Two further
 # rows come from **Chapter 13, book p. 303**: Fig. 13.12's printed
-# $\sigma^2_\theta = 2(\mathbf{D}/uL)$ and the printed validity limit
-# $\mathbf{D}/uL < 0.01$ of Fig. 13.11, because Fig. 14.7's annotation names that
+# $\sigma^2_\theta = 2(\mathbf{D}/uL)$ and the limit
+# $\mathbf{D}/uL < 0.01$ printed in the heading of the section with Fig. 13.11, because Fig. 14.7's annotation names that
 # figure and those are the two numbers that settle whether its ratio is the right
 # way up. All of them are in the CSV below, transcribed from 600 dpi renders: the
 # scan's *native* resolution, checked with `pdfimages -list`, so anything higher
@@ -323,10 +323,11 @@ claims = Claims(PAGE.split("-")[0])
 # `pdftotext` returns Eq. 3 as `7. = (-&) NN e-tNli` and Eq. 4 as `%+, = tM+ t,`.
 # Not one numeric cell below came off the text layer.
 #
-# Five of the printed items are **defective as printed**. They are carried in the
-# CSV exactly as they appear, with the defect named in the `printed_as` and `note`
-# columns, and each is proved from the book's own arithmetic in the *Printed
-# defects* section rather than quietly corrected.
+# Five of the printed items are **defective as printed**. Four of the five are in the
+# CSV as printed, with the defect named in the `printed_as` and `note` columns. The
+# volume ratio of section 14.2 and Eq. 11 are formulas and are quoted in the text
+# only. Each is proved from the book's own arithmetic in the *Printed defects*
+# section rather than quietly corrected.
 #
 # **No other gallery page's dataset is loaded here**, so no cross-page
 # reconciliation applies. The one sibling page whose findings bear on this one is
@@ -535,8 +536,8 @@ print("sanity: eq9(4, 2) =", eq9(4, 2.0),
 #
 # E14.2's answer is obtained by **root-finding** the printed ratio
 # $14/10.5 = \sqrt{L/(L-119)}$ rather than by evaluating a rearrangement, and
-# checked against the closed form $L = 119/(1-(10.5/14)^2)$: two routes that share
-# no algebra.
+# checked against the closed form $L = 119/(1-(10.5/14)^2)$: a check on the
+# root-finder, since both use the printed ratio.
 
 # %%
 # ---- E14.1: the winery -------------------------------------------------
@@ -889,8 +890,8 @@ responsible for.
 The convolution route $E_2\\star E_2$ lands on the same curve to
 **{RTD_CONV_DEV:.1e}** &mdash; and it does so on 2000 panels and on
 {20} panels alike ({RTD_CONV_DEV_COARSE:.1e}), which is the tell. For *equal*
-tank sizes the integrand is a cubic in $s$ times a constant, Simpson integrates
-cubics exactly, and this number is therefore a **structural identity**, not an
+tank sizes the integrand is a polynomial of degree two in $s$ times a constant, Simpson
+integrates up to cubics exactly, and this number is therefore a **structural identity**, not an
 independent measurement: it checks the transcription of Eq. 3 and the plumbing
 of `convolve_E`, and it bounds nothing about the quadrature error on the
 *unequal* chains that the next two sections actually integrate. It is labelled
@@ -965,8 +966,8 @@ display(Markdown(f"""
 **Equal tanks.** $E_2\\star E_3$ against $E_5$ with the same $\\bar t_i$:
 **{EQ4_EQUAL:.2e}** s⁻¹. This is an identity and is labelled as one; it cannot
 fail and it is not evidence for anything physical. It does not protect the
-quadrature either: for equal tank sizes the integrand is a cubic and Simpson is
-exact on cubics, which is why the same number comes back on 20 panels. The
+quadrature either: for equal tank sizes the integrand is a polynomial of degree at most three in $s$ and
+Simpson is exact on cubics, which is why the same number comes back on 20 panels. The
 quadrature is instead pinned by refining it directly, on the *unequal* integrand
 where it is not exact.
 
@@ -1079,22 +1080,23 @@ microfluid, and it is the macrofluid that converts further (conversion
 makes with bounds; here it is the two specific states Levenspiel prints.
 
 **The printed asymptote.** $C_{{A,N}}/C_{{Ap}} = 1 + (k\\bar t)^2/(2N)$ for the same
-volume: the relative error of that expression falls at observed order
-**{ASYM_ORDER:.2f}** in $N$ and is {ASYM_DEV_N320:.2e} at $N = {ASYM_NS[-1]}$, so the
-printed formula is the correct first term. Its printed companion for the same
+volume: at $k\\bar t = 1$ the relative error of its correction term
+$(k\\bar t)^2/(2N)$ falls at observed order **{ASYM_ORDER:.2f}** in $N$ and is
+{ASYM_DEV_N320:.2e} at $N = {ASYM_NS[-1]}$, so the printed formula is the correct first
+term. Its printed companion for the same
 final conversion is *not*; see the next section.
 """))
 
 # %% [markdown]
 # ### 7. Printed defects
 #
-# Six items are wrong or ambiguous as printed: five defects and one typesetting
+# Six of the printed items used on this page are wrong or ambiguous: five defects and one typesetting
 # ambiguity. Each is established from the book's own numbers, and none is repaired
-# in the transcription: the CSV carries the glyphs as they appear and this section
-# says what they should be.
+# in the transcription: four of the five defects are in the CSV as printed, and this
+# section says what they should be.
 #
-# The first of them is the most consequential, because it is a **modelling rule**
-# and not a unit or a tick label: a reader who applies it gets a different reactor.
+# The first of them is the most consequential: it sends a reader to the wrong end of
+# the flow regime.
 
 # %%
 # (0) Fig. 14.7's dispersion-conversion rule, inverted.  Everything here is
@@ -1199,7 +1201,7 @@ prefactor denominator is set as $(N-1)!\\,\\bar t_N$ with $N$ lowered. With
 $\\bar t^{{\\,N}}$ the kernel integrates to {NORM_SUPER:.10f}; with the printed
 $\\bar t_N = \\bar t$ it integrates to {DEFECT_EQ11_NORM_SUB:.4g} at $N = {_N11}$,
 $\\bar t = {_tb11:g}$ s &mdash; not dimensionless, let alone normalised. The book itself
-prints the raised form two pages later in E14.4
+prints the raised form five pages later in E14.4 (p. 334)
 ($\\mathbf{{E}} = t^{{N-1}}/\\bar t^{{\\,N}}\\cdot N^N/(N-1)!\\cdot e^{{-tN/\\bar t}}$), which
 settles the reading. A typesetting slip, not a modelling one.
 
@@ -1232,9 +1234,9 @@ carries the glyphs.
 # ### 8. What two moments do not fix: the headline
 #
 # E14.4 uses exactly two numbers, $\Delta\bar t$ and $\Delta(\sigma^2)$, and
-# returns "4 tanks". The method assumes the vessel is $N$ **equal** tanks; with two
-# moments there is no way to check that assumption, because a chain of unequal
-# tanks has the same two moments as some equal chain by construction.
+# returns "4 tanks". The method assumes the vessel is $N$ **equal** tanks. Here
+# $(\Delta\bar t)^2/\Delta(\sigma^2)$ is a whole number, so the two moments give no sign
+# that the assumption is wrong. Chains of unequal tanks can have the same two moments.
 #
 # Here is a specific alternative. A five-stage chain with residence times
 # $9, 9, 9, 9, 24$ s has
@@ -1276,6 +1278,27 @@ def chain(ts, tbar_total):
     return Cascade(len(ts), tbar=tbar_total, c_in=1.0, faces=faces)
 
 
+def conv_gap_max(ts, ts_ref=T_EQ):
+    """Largest relative gap in first-order conversion between two chains over all k tbar.
+
+    Closed form per chain, prod (1 + k t_i)^-1. A scan over k tbar = 0.05 to 200 locates
+    the maximum, which a bounded maximisation then refines. Raises when the maximum sits
+    on an end of the scan.
+    """
+    def gap(kt):
+        a = np.prod(1.0 + kt * ts_ref / ts_ref.sum()) ** -1
+        b = np.prod(1.0 + kt * ts / ts.sum()) ** -1
+        return abs(b - a) / (1.0 - a)
+    scan = np.geomspace(0.05, 200.0, 400)
+    g = np.array([gap(x) for x in scan])
+    i = int(np.argmax(g))
+    if i in (0, len(scan) - 1):
+        raise RuntimeError("the maximum conversion gap lies on an end of the scanned k tbar range")
+    res = minimize_scalar(lambda x: -gap(x), bounds=(scan[i - 1], scan[i + 1]), method="bounded",
+                          options={"xatol": 1e-10})
+    return float(-res.fun), float(res.x)
+
+
 rows = []
 for kt in [0.5, 1.0, 2.0, 5.0, 10.0, 20.0, 50.0]:
     k = kt / DTB
@@ -1293,8 +1316,8 @@ AMBIG_KT_HEADLINE = 10.0                      # the k tbar at which the page quo
 _hl = AMB.loc[AMB.ktbar == AMBIG_KT_HEADLINE].iloc[0]
 AMBIG_FIRST_MAX = float(_hl.conc_gap)         # the 5-stage chain AT k tbar = 10
 AMBIG_FIRST_MAX_SWEPT = float(AMB.conc_gap.max())      # ... and at the last value, 50
-AMBIG_CONV_MAX = float(AMB.conv_gap.max())    # the same thing in CONVERSION
-AMBIG_CONV_KT = float(AMB.loc[AMB.conv_gap.idxmax(), "ktbar"])
+AMBIG_CONV_MAX, AMBIG_CONV_KT = conv_gap_max(T_UN)   # the same thing in CONVERSION, over all k tbar
+assert AMBIG_CONV_MAX >= float(AMB.conv_gap.max()) - 1e-12
 AMBIG_CONV_HL = float(_hl.conv_gap)
 AMBIG_SECOND_MAX = float(AMB.loc[AMB.ktbar == AMBIG_KT_HEADLINE, "second_gap"].iloc[0])
 AMBIG_FIRST_KT2 = float(AMB.loc[AMB.ktbar == 2.0, "conc_gap"].iloc[0])
@@ -1349,9 +1372,8 @@ matters as well: at $kC_0\\bar t = {AMBIG_KT_HEADLINE:g}$ the gap is
 differently" would be wrong. At $k\\bar t = {AMBIG_KT_HEADLINE:g}$ the two chains
 convert {_hl.eq_conv * 100:.3f} % and {_hl.un_conv * 100:.3f} % &mdash;
 {abs(_hl.un_conv - _hl.eq_conv) * 100:.2f} percentage points apart, or
-{AMBIG_CONV_HL * 100:.2f} % relative &mdash; and over the whole sweep the relative gap in
-conversion never exceeds **{AMBIG_CONV_MAX * 100:.2f} %**, at
-$k\\bar t = {AMBIG_CONV_KT:g}$. The two statements are consistent: at high
+{AMBIG_CONV_HL * 100:.2f} % relative &mdash; and for this chain the relative gap in
+conversion is largest near $k\\bar t = {AMBIG_CONV_KT:.1f}$, where it is **{AMBIG_CONV_MAX * 100:.2f} %**. The two statements are consistent: at high
 $k\\bar t$ both chains convert almost everything, so a large relative difference in
 what is *left* is a small difference in what is *converted*. Which of the two
 matters is the reader's question, not the page's &mdash; for a purification duty,
@@ -1714,8 +1736,8 @@ At $\\mathrm{{Pe}} = 2N$ the two models' first-order exit concentrations differ 
 $k\\bar t = {DISP_ROW_WORST.ktbar:g}$ ({DISP_MAX_CONV_DIFF * 100:.1f} % in conversion).
 Part of this largest gap comes from the matching rule: with the Péclet number that
 gives equal closed-vessel variance ({PE_EQVAR_WORST:.3f}) it is
-{DISP_EQVAR_WORST * 100:.1f} %. At fixed $k\\bar t$ the gap falls as
-$N^{{-{DISP_DIFF_ORDER_IN_N:.2f}}}$. Turned around: the Péclet number that exactly
+{DISP_EQVAR_WORST * 100:.1f} %. At $k\\bar t = 1$ the gap falls as
+$N^{{-{DISP_DIFF_ORDER_IN_N:.2f}}}$ over $N = 2$ to 64. Turned around: the Péclet number that exactly
 reproduces $N$ tanks is {PE_RATIO_N64:.4f} of $2N$ at $N = 64$, $k\\bar t = 0.5$, but
 only {PE_RATIO_N4_KT5:.4f} of it at $N = 4$, $k\\bar t = 5$.
 
@@ -1734,8 +1756,8 @@ the {_Nd}-tank outlet concentration (conversion {DEFECT_FIG147_PRINTED_CONV * 10
 instead of {DEFECT_FIG147_TANKS_CONV * 100:.1f} %), against
 {DEFECT_FIG147_DERIVED_RELDEV * 100:.3f} % for the de-inverted form. The de-inversion is not an opinion: the annotation's own
 threshold $N > {N_SYM:g}$ maps through it to
-$\\mathbf{{D}}/uL < {DEFECT_FIG147_THRESHOLD_DUL:g}$, which matches the printed
-validity limit of Fig. 13.11 itself to {DEFECT_FIG147_THRESHOLD_DEV:.0e}; and
+$\\mathbf{{D}}/uL < {DEFECT_FIG147_THRESHOLD_DUL:g}$, which matches the limit
+printed in the heading of the section with Fig. 13.11 to {DEFECT_FIG147_THRESHOLD_DEV:.0e} (the figure itself marks its 0.0128 curve with an arrow: 'Upper limit of D/uL for "small deviation from plug flow" assumption to apply'); and
 Ch. 13's own printed $\\sigma^2_\\theta = 2(\\mathbf{{D}}/uL)$ with Ch. 14's
 $\\sigma^2_\\theta = 1/N$ gives the coefficient {HALF:g} to
 {DEFECT_FIG147_FROM_CH13:.0e}, on the *other* ratio.
@@ -1786,15 +1808,28 @@ term and not only in the general case.
 # %%
 # The outflow-boundary-condition penalty, across N: the one modelling error a
 # reader of this page is most likely to reproduce.
+def exit_face_error(N, outlet="zerograd"):
+    """Signed relative error of the exit-face value under `outlet`, against the stirred tank."""
+    good, _ = Cascade(N, tbar=1.0, c_in=1.0).first_order(2.0)
+    casc = Cascade(N, tbar=1.0, c_in=1.0, outlet=outlet)
+    return (casc.exit_face(casc.first_order(2.0)[1]) - good) / good
+
+
 rows = []
 for N in [2, 4, 10, 40, 160]:
     good, _ = Cascade(N, tbar=1.0, c_in=1.0).first_order(2.0)
     bad, _ = Cascade(N, tbar=1.0, c_in=1.0, outlet="zerograd").first_order(2.0)
-    rows.append(dict(N=N, model=good, zero_gradient=bad, rel_err=abs(bad - good) / good))
+    rows.append(dict(N=N, model=good, zero_gradient=bad, rel_err=abs(bad - good) / good,
+                     face_err=exit_face_error(N)))
 OUTFLOW = pd.DataFrame(rows)
+assert (OUTFLOW.face_err < 0).all(), "the exit-face value is too low"
+assert all(Cascade(N, tbar=1.0, c_in=1.0, outlet="zerograd").first_order(2.0)[0]
+           > Cascade(N, tbar=1.0, c_in=1.0).first_order(2.0)[0] for N in OUTFLOW.N), "the last cell is too high"
 OUTFLOW_N2 = float(OUTFLOW.loc[OUTFLOW.N == 2, "rel_err"].iloc[0])
 OUTFLOW_N4 = float(OUTFLOW.loc[OUTFLOW.N == 4, "rel_err"].iloc[0])
 OUTFLOW_ORDER = float(-np.polyfit(np.log(OUTFLOW.N), np.log(OUTFLOW.rel_err), 1)[0])
+OUTFACE_N2 = float(abs(OUTFLOW.loc[OUTFLOW.N == 2, "face_err"].iloc[0]))
+OUTFACE_N4 = float(abs(OUTFLOW.loc[OUTFLOW.N == 4, "face_err"].iloc[0]))
 
 _win = DISP[(DISP.N >= 16) & (DISP.ktbar <= 2.0)]
 DISP_WINDOW_MAX = float(_win.rel_diff.max())
@@ -1803,11 +1838,13 @@ EMAX_SWEEP_RELERR = abs(E144_EMAX_SAMPLED - E144_EMAX) / E144_EMAX
 display(OUTFLOW.round(8))
 display(Markdown(f"""
 **The outflow condition, quantified** (first order, $k\\bar t = 2$, outlet
-concentration). Using the zero-gradient outflow instead
-of the stirred-tank one costs **{OUTFLOW_N2 * 100:.1f} %** at $N=2$ and
-**{OUTFLOW_N4 * 100:.1f} %** at $N=4$, decaying as $N^{{-{OUTFLOW_ORDER:.2f}}}$ over
-$N = 2$ to 160 &mdash; close enough to first order to pass for an ordinary
-discretisation error, which is what makes it easy to dismiss. It is not one:
+concentration). With the zero-gradient outflow instead
+of the stirred-tank one, the concentration in the last tank is **{OUTFLOW_N2 * 100:.1f} %** too
+high at $N=2$ and **{OUTFLOW_N4 * 100:.1f} %** too high at $N=4$, and this error decays as
+$N^{{-{OUTFLOW_ORDER:.2f}}}$ over $N = 2$ to 160 &mdash; close enough to first order to pass
+for an ordinary discretisation error, which is what makes it easy to dismiss. The value on
+the exit face, which is what leaves that model, is **{OUTFACE_N2 * 100:.1f} %** and
+**{OUTFACE_N4 * 100:.1f} %** too low at $N=2$ and $N=4$. It is not a discretisation error:
 $N$ is the model, so this error does not go away by refining anything.
 
 **The sweep-versus-root-find margin.** A 1001-point sweep of E14.4's own curve
@@ -1903,7 +1940,7 @@ bound("eq8_one_tank_branch_dev", F_ONE_TANK_DEV, max=1e-14, basis="identity",
       note="the one-term series is 1 - exp(-theta) in the same arithmetic")
 # --- Eq. 4, additivity --------------------------------------------------------
 bound("eq4_equal_convolution_dev", EQ4_EQUAL, max=1e-14, basis="identity", structural=True,
-      note="Gamma * Gamma at equal scale is Gamma, and Simpson is exact on the cubic integrand")
+      note="Gamma * Gamma at equal scale is Gamma, and Simpson is exact on a polynomial integrand of degree three or less")
 value("eq4_mean_add_reldev", EQ4_MEAN_DEV, note="set by the 800 s quadrature window")
 value("eq4_var_add_reldev", EQ4_VAR_DEV, note="set by the 800 s quadrature window")
 value("eq4_unequal_shape_gap", EQ4_UNEQUAL_GAP)
@@ -1961,6 +1998,7 @@ bound("ambiguity_var_dev", AMBIG_VAR_DEV, max=1e-12, basis="identity",
 value("ambiguity_first_order_max_gap", AMBIG_FIRST_MAX)
 value("ambiguity_conc_gap_kt50", float(AMB.conc_gap.iloc[-1]))
 value("ambiguity_conversion_max_gap", AMBIG_CONV_MAX)
+value("ambiguity_conversion_max_kt", AMBIG_CONV_KT)
 value("ambiguity_second_order_max_gap", AMBIG_SECOND_MAX)
 value("ambiguity_rtd_peak_gap", AMBIG_RTD_GAP)
 bound("ambiguity_pymrm_vs_product_dev", AMBIG_PYMRM_DEV, max=1e-14, basis="identity",
@@ -2002,6 +2040,8 @@ value("disp_reldiff_window_max", DISP_WINDOW_MAX)
 value("disp_Pe_var_offset_N64", PE_VAR_OFFSET_N64)
 value("outflow_bc_relerr_N4", OUTFLOW_N4)
 value("outflow_bc_relerr_N2", OUTFLOW_N2)
+value("outflow_face_relerr_N2", OUTFACE_N2)
+value("outflow_face_relerr_N4", OUTFACE_N4)
 value("outflow_bc_decay_order_in_N", OUTFLOW_ORDER)
 value("sweep_vs_rootfind_relerr", EMAX_SWEEP_RELERR)
 print(f"{len(claims.metrics)} claims: "
@@ -2212,6 +2252,10 @@ _ns_bad = {N: abs(_no_sink(N) - Cascade(N, tbar=1.0, c_in=1.0).first_order(2.0)[
            / Cascade(N, tbar=1.0, c_in=1.0).first_order(2.0)[0] for N in OUTFLOW.N}
 brk("outflow: face suppressed but the sink forgotten, N = 2", "outflow_bc_relerr_N2", _ns_bad[2])
 brk("outflow: face suppressed but the sink forgotten, N = 4", "outflow_bc_relerr_N4", _ns_bad[4])
+brk("outflow: the library outflow condition instead of zero gradient, exit face, N = 2",
+    "outflow_face_relerr_N2", abs(exit_face_error(2, outlet="outflow")))
+brk("outflow: the library outflow condition instead of zero gradient, exit face, N = 4",
+    "outflow_face_relerr_N4", abs(exit_face_error(4, outlet="outflow")))
 brk("outflow: face suppressed but the sink forgotten (decay order)",
     "outflow_bc_decay_order_in_N",
     float(-np.polyfit(np.log(OUTFLOW.N), np.log([_ns_bad[N] for N in OUTFLOW.N]), 1)[0]))
@@ -2281,7 +2325,9 @@ brk("ambiguity: alternative chain sized by COUNT (5 equal tanks)",
 brk("ambiguity: alternative chain sized by COUNT, at k tbar = 50", "ambiguity_conc_gap_kt50",
     float(_amb_bad.conc_gap.iloc[-1]))
 brk("ambiguity: alternative chain sized by COUNT, conversion", "ambiguity_conversion_max_gap",
-    float(_amb_bad.conv_gap.max()))
+    conv_gap_max(_T5)[0])
+brk("ambiguity: alternative chain sized by COUNT, k tbar of the conversion maximum",
+    "ambiguity_conversion_max_kt", conv_gap_max(_T5)[1])
 brk("ambiguity: alternative chain sized by COUNT, variance", "ambiguity_var_dev",
     abs((_T5 ** 2).sum() - (T_EQ ** 2).sum()))
 _a2 = chain(T_EQ, DTB).order_n(_k10, order=2.0)[0]
@@ -2469,7 +2515,7 @@ $10^{{-12}}$. Those are the two numbers to quote.
 # is a statement about what it leaves undetermined.
 #
 # The printed relations **not** exercised anywhere are Fig. 14.8's graphical
-# construction for arbitrary kinetics (p. 328), which is a drawing rather than a
+# construction for arbitrary kinetics (p. 329), which is a drawing rather than a
 # formula, and the closed-recirculation superpositions **Eqs. 6a–c and 7a–c**
 # (p. 325). Both are named in *The published model*, and neither is claimed as
 # tested. (Eqs. 6–7 are recirculation results; Eq. 5 is not.)
@@ -2534,7 +2580,8 @@ typesetting ambiguity in Eq. 11's denominator, settled by the book's own E14.4.
 **4. A caution about outflow boundaries.** The usual PDE
 outflow, zero-gradient, reconstructs the exit face to second order: right for a
 discretised PDE, wrong for a model whose cell count is a physical parameter, and
-wrong by **{OUTFLOW_N4 * 100:.1f} %** at $N=4$ (first order, $k\\bar t = 2$) while decaying like
+wrong: at $N=4$ (first order, $k\\bar t = 2$) the last tank is **{OUTFLOW_N4 * 100:.1f} %** too high
+and the exit face, which is what leaves that model, **{OUTFACE_N4 * 100:.1f} %** too low. The error of the last tank decays like
 $N^{{-{OUTFLOW_ORDER:.2f}}}$, which is close enough to what ordinary discretisation
 error looks like to be dismissed as one. pymrm provides `{{"outflow": True}}`
 (pitfall P6), which `Cascade` uses. The page also builds the same boundary by hand
@@ -2546,13 +2593,16 @@ entry (below $10^{{-14}}$, here {OUTFLOW_VS_SINK:.1e}).
 # %% [markdown]
 # ## Reuse
 #
-# **When to reach for this page.** Any staged process where a chain of well-mixed
-# compartments is the model rather than a discretisation: multistage extractors and
-# absorbers, a bank of crystallisers, an anaerobic digester train, compartment
-# models in pharmacokinetics, or the "$N$ tanks" that a measured tracer curve is
-# routinely collapsed to. `Cascade` in this page's `model.py` takes any `faces`,
-# so unequal stages cost nothing extra, and `order_n` takes any pointwise rate;
-# `dispersion_exit` is the closed dispersion vessel with TVD convection.
+# **When to reach for this page.** Any once-through process where a chain of
+# well-mixed compartments is the model rather than a discretisation: stirred reactors
+# in series, a bank of crystallisers, an anaerobic digester train, or the "$N$ tanks"
+# that a measured tracer curve is routinely collapsed to. `Cascade` holds one species
+# in one stream. Countercurrent extractors and absorbers, and compartments that
+# exchange in both directions, need extra coupling terms. `Cascade` in this page's
+# `model.py` takes any `faces`, so unequal stages cost nothing extra. `order_n`
+# solves a power-law rate $kC^n$; for another rate override `Cascade.reaction`. The
+# method raises when Newton fails, which can happen for orders below one at high
+# conversion. `dispersion_exit` is the closed dispersion vessel with TVD convection.
 #
 # **What to carry over.**
 #
@@ -2588,8 +2638,10 @@ entry (below $10^{{-14}}$, here {OUTFLOW_VS_SINK:.1e}).
 #   outlet curve scaled to unit area. When the input is spread out, as in E14.4, the
 #   outlet curve is not $E$: scale both curves to unit area and divide
 #   $\int C_\text{out}e^{-kt}\,dt$ by $\int C_\text{in}e^{-kt}\,dt$, on the same clock.
-#   Remove the baseline and sample from the first tracer on: at high conversion the
-#   earliest tracer decides the result.
+#   Remove the baseline and sample from the first tracer on. At high conversion a very
+#   small part of the tracer, the earliest, decides the result. Move the point where the
+#   curves start a little: if the result changes much, the curves do not fix the outlet
+#   concentration either.
 # - **Say whether a gap is in concentration or in conversion.** At $k\bar t = 5$ and
 #   above they differ by more than an order of magnitude here, and
 #   quoting the larger one under the other one's name is the easiest overstatement
@@ -2605,7 +2657,7 @@ entry (below $10^{{-14}}$, here {OUTFLOW_VS_SINK:.1e}).
 # - **Independence is assumed, not tested.** Levenspiel's own footnote says laminar
 #   flow often fails it. Nothing on this page can detect a vessel whose fluid
 #   carries memory from stage to stage, and the additivity check would pass anyway.
-# - **The equal-tank assumption is untestable from an RTD's first two moments**:
+# - **Two moments that give a whole number $N$, as here, cannot test the equal-tank assumption**:
 #   that is the headline, and it cuts both ways: this page cannot say that
 #   Levenspiel's vessel *is* four equal tanks either, only that four equal tanks
 #   and the five-stage chain are indistinguishable by his method.
@@ -2622,9 +2674,9 @@ entry (below $10^{{-14}}$, here {OUTFLOW_VS_SINK:.1e}).
 #   as the root-found `Pe_eff` column, so the three rules agree to $O(1/N)$
 #   relatively and not exactly. Nothing here establishes that either model
 #   describes a real vessel.
-# - **Four of the five printed defects are typographic; the fifth is not.**
-#   Fig. 14.7's inverted rule is a modelling statement, and a reader who applies it
-#   gets a different reactor. All five are argued from the book's own numbers, and
+# - **Three of the five printed defects are a unit or an axis label. The other two are
+#   formulas**: Fig. 14.7's inverted rule and the volume ratio of section 14.2. A reader
+#   who applies either gets a different reactor. All five are argued from the book's own numbers, and
 #   the page adjusts nothing: it re-derives every affected result from the correct
 #   form and reports the printed one beside it.
 

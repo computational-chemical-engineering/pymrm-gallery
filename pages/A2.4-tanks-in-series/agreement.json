@@ -5,7 +5,7 @@
     "pymrm": "3.4.1",
     "numpy": "2.5.4",
     "scipy": "1.18.1",
-    "openblas_coretype": "default",
+    "openblas_coretype": "Haswell",
     "threads": "1"
   },
   "metrics": {
@@ -207,7 +207,7 @@
       "max": 1e-14,
       "basis": "identity",
       "structural": true,
-      "note": "Gamma * Gamma at equal scale is Gamma, and Simpson is exact on the cubic integrand"
+      "note": "Gamma * Gamma at equal scale is Gamma, and Simpson is exact on a polynomial integrand of degree three or less"
     },
     "eq4_mean_add_reldev": {
       "kind": "value",
@@ -414,7 +414,12 @@
     },
     "ambiguity_conversion_max_gap": {
       "kind": "value",
-      "value": 0.0037576792452321695,
+      "value": 0.004252102499032712,
+      "rtol": 0.05
+    },
+    "ambiguity_conversion_max_kt": {
+      "kind": "value",
+      "value": 3.1054105220253363,
       "rtol": 0.05
     },
     "ambiguity_second_order_max_gap": {
@@ -571,6 +576,16 @@
       "value": 0.05882352941176472,
       "rtol": 0.05
     },
+    "outflow_face_relerr_N2": {
+      "kind": "value",
+      "value": 0.0588235294117645,
+      "rtol": 0.05
+    },
+    "outflow_face_relerr_N4": {
+      "kind": "value",
+      "value": 0.0192307692307691,
+      "rtol": 0.05
+    },
     "outflow_bc_decay_order_in_N": {
       "kind": "value",
       "value": 0.8665618806790774,
@@ -725,6 +740,12 @@
     "outflow_bc_relerr_N4": [
       "outflow: face suppressed but the sink forgotten, N = 4"
     ],
+    "outflow_face_relerr_N2": [
+      "outflow: the library outflow condition instead of zero gradient, exit face, N = 2"
+    ],
+    "outflow_face_relerr_N4": [
+      "outflow: the library outflow condition instead of zero gradient, exit face, N = 4"
+    ],
     "outflow_bc_decay_order_in_N": [
       "outflow: face suppressed but the sink forgotten (decay order)"
     ],
@@ -781,6 +802,9 @@
     ],
     "ambiguity_conversion_max_gap": [
       "ambiguity: alternative chain sized by COUNT, conversion"
+    ],
+    "ambiguity_conversion_max_kt": [
+      "ambiguity: alternative chain sized by COUNT, k tbar of the conversion maximum"
     ],
     "ambiguity_var_dev": [
       "ambiguity: alternative chain sized by COUNT, variance"

@@ -1112,7 +1112,8 @@ models:
       container: "John Wiley & Sons, ISBN 0-471-25424-X"
       doi: null
       note: >
-        The text actually read, and the source of every equation and every number on
+        The text actually read. Except for the relation N close to Pe/2 + 1/2 (Froment,
+        De Wilde and Bischoff 2011), it is the source of every equation and every number on
         the page: Eq. 3 (the RTD in four forms, book p. 323), Eq. 4 (independence and
         additivity, p. 324), Eq. 8 (the F curve, p. 327), Eqs. 9-11 (conversion,
         pp. 328-329), the seven annotations of Fig. 14.3 (p. 324), and worked examples
@@ -1152,7 +1153,7 @@ models:
       last and 0.05 % with it first). Stated carefully,
       because each of these is a way of overstating it: that is a CONCENTRATION gap,
       not a conversion gap (the two chains convert 99.334 % and 99.488 %, and the
-      relative conversion gap never exceeds 0.38 % anywhere); it is monotone in k tbar
+      relative conversion gap of this chain is largest near k tbar = 3.1, where it is 0.43 %); it is monotone in k tbar
       (1.53 % at 2, 69.7 % at 50), so it is not a maximum; and it is one chain, hence a LOWER BOUND. The first-order limit over every chain of ideal stirred tanks matching both moments is closed form - the Lagrange condition has at most two
       roots, so every extremal chain has at most two distinct tank sizes, and the lowest outlet C/C0 = exp(-k(T - sqrt(S)))/(1 + k sqrt(S)) is proved rather
       than searched - and lies 83.1 % below the four tanks at k tbar = 10, i.e. a factor of 5.9, approached by one 30 s tank
@@ -1177,7 +1178,7 @@ models:
       opening claim quantitative: at Pe = 2N the two models' first-order outlet
       concentrations differ by at most 0.71 % for N >= 16 and k tbar <= 2, and by 44.4 %
       at N = 2, k tbar = 5 (4.0 % in conversion; 25.6 % in outlet concentration at equal
-      closed-vessel variance), the gap falling as N^-1.79. Root-finding the Peclet number that
+      closed-vessel variance), the gap falling as N^-1.79 at k tbar = 1 over N = 2 to 64. Root-finding the Peclet number that
       actually reproduces N tanks gives 0.9895 of 2N at N = 64, k tbar = 0.5 and
       0.6213 of it at N = 4, k tbar = 5; matching the closed-vessel variance instead
       leaves an O(1) offset (2N - Pe = 1.008 at N = 64), so the three matching rules
@@ -1191,8 +1192,8 @@ models:
       sigma^2_theta = 2(D/uL) (Fig. 13.12, p. 303) with Ch. 14's sigma^2_theta = 1/N
       gives N = 1/2 (uL/D), matching the printed coefficient on the RECIPROCAL ratio
       to 0; and under the corrected form the annotation's own threshold N > 50 is
-      exactly D/uL < 0.01, the printed validity limit of the very figure it points
-      at, to 0. Read as printed it sends a reader at N = 64 to Pe = 0.0078 instead of
+      exactly D/uL < 0.01, the limit printed in the heading of the section with the figure it points
+      at, to 0 (the figure itself marks its 0.0128 curve as the upper limit). Read as printed it sends a reader at N = 64 to Pe = 0.0078 instead of
       128 - 138 % too high in outlet concentration (conversion 66.7 instead of 86.0 %) at
       k tbar = 2, against 0.053 % for the corrected ratio. Pe = 2N is the chapter's own
       rule, corrected. The relation itself is known: equal variances give
@@ -1217,14 +1218,15 @@ models:
       the same class as (3), value right. A SIXTH item is typesetting rather than
       substance: Eq. 11's denominator is set as (N-1)! tbar_N with a lowered N where
       tbar^N is required for the kernel to normalise, and the book prints the raised
-      form itself two pages later in E14.4.
+      form itself five pages later in E14.4 (p. 334).
 
       THE OUTFLOW BOUNDARY. Use {"outflow": True} for a chain of tanks. A perfectly
       mixed tank discharges its own contents. The zero-gradient condition reconstructs
       the exit face as (9 C_N - C_N-1)/8, which is right for a discretised PDE and wrong
-      here: at first order and k tbar = 2 it costs 5.9 % of the outlet concentration at
-      N = 2 and 3.8 % at N = 4, and it decays as N^-0.87, like an ordinary discretisation
-      error. The page also builds the stirred exit by hand (b=1, d=0 on the exit face and
+      here: at first order and k tbar = 2 the concentration in the last tank is 5.9 % too
+      high at N = 2 and 3.8 % at N = 4, and this error decays as N^-0.87, like an ordinary
+      discretisation error. The value on the exit face, which is what leaves that model,
+      is 5.9 % and 1.9 % too low. The page also builds the stirred exit by hand (b=1, d=0 on the exit face and
       a construct_coefficient_matrix sink on the last tank) and shows that it is the same
       operator.
 
@@ -1234,7 +1236,7 @@ models:
       and a reversed velocity, drive the exit to exactly 0, so they are labelled
       COLLAPSE and are not counted as resolving power. Gamma * Gamma additivity for
       equal tanks closes to 6.9e-18 at BOTH stage counts used, and both are labelled
-      structural: the integrand is a cubic and Simpson is exact on cubics, so the same
+      structural: the integrand is a polynomial of degree at most three and Simpson is exact on cubics, so the same
       number returns on 20 panels as on 2000 - it is not an independent route to the
       RTD and is not cited as one (the real second route is the Crank-Nicolson march
       against Eq. 3, 3.7e-08). The companion is the unequal-block case, where the

@@ -4,7 +4,7 @@
 # Transcribed from 600 dpi renders (native resolution) of PDF pages 318-354
 # = book pages 302-338.  The text layer of this scan destroys equations and
 # subscripts, so every cell below was read on a cropped image at digit scale.
-# `printed_as` reproduces the glyphs exactly, including five defects that are
+# `printed_as` reproduces the glyphs exactly, including four of the five defects that are
 # reported and NOT repaired (see the page).
 item,quantity,value,units,book_page,located_in,printed_as,note
 E14.1,L_1,32,m,329,text,32 m,original pipeline length
@@ -33,4 +33,4 @@ Fig14.3,stirling_error_bound,0.02,-,324,fig 14.3,"error < 2% for N > 5","bound o
 Fig14.7,N_symmetric_threshold,50,tanks,327,"fig 14.7, annotation inside the axes box","When N > 50 the curve becomes symmetrical in which case use fig. 13-11","the N above which the chapter sends the reader to the dispersion model"
 Fig14.7,dispersion_rule_half,0.5,-,327,"fig 14.7, annotation inside the axes box","with N = 1/2 (D/uL)","PRINTED DEFECT: the ratio is inverted; the book's own Ch. 13 gives N = 1/2 (uL/D)"
 Fig13.12,sigma2_theta_over_DuL,2,-,303,fig 13.12,"From sigma_theta^2 = 2(D/uL) we find","Ch. 13's small-deviation variance, the relation Fig. 14.7's annotation must be consistent with"
-Fig13.11,DuL_small_deviation_limit,0.01,-,303,"section heading above fig. 13.11","Small Deviation from Plug Flow, D/uL < 0.01","the validity limit of the figure Fig. 14.7's annotation points at"
+Fig13.11,DuL_small_deviation_limit,0.01,-,303,"section heading above fig. 13.11","Small Deviation from Plug Flow, D/uL < 0.01","the limit printed in the heading of the section with the figure Fig. 14.7's annotation points at; the figure itself marks its 0.0128 curve as the upper limit"

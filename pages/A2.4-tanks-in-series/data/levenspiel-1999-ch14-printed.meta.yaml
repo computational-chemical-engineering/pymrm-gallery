@@ -1,5 +1,5 @@
 dataset_id: levenspiel-1999-ch14-printed
-title: "Every number Chapter 14 prints: worked examples E14.1, E14.2, E14.4, the Fig. 14.3 and Fig. 14.7 annotations, and the two Chapter 13 values Fig. 14.7 points at"
+title: "Numbers used from Chapter 14: worked examples E14.1, E14.2, E14.4, the Fig. 14.3 and Fig. 14.7 annotations, and the two Chapter 13 values Fig. 14.7 points at"
 status: complete
 
 source:
@@ -20,7 +20,7 @@ source:
 
 acquisition:
   method: table
-  figure: "text and worked examples on book pp. 321-334, plus the printed annotations of Figs. 14.3, 14.7 and E14.4a/b, and - because Fig. 14.7's annotation sends the reader there by name - two printed values from Chapter 13 on book p. 303 (Fig. 13.12's small-deviation variance and the validity limit of Fig. 13.11)"
+  figure: "text and worked examples on book pp. 321-334, plus the printed annotations of Figs. 14.3, 14.7 and E14.4a/b, and - because Fig. 14.7's annotation sends the reader there by name - two printed values from Chapter 13 on book p. 303 (Fig. 13.12's small-deviation variance and the limit in the heading of the section with Fig. 13.11)"
   tool: "poppler pdftoppm at 600 dpi (native), then cropped and re-read at digit scale"
   procedure: >
     Read off page images, never from the text layer. The scan is JBIG2 bilevel at
@@ -40,7 +40,7 @@ acquisition:
   estimated_error: >
     None beyond the book's own rounding. E14.4's prefactor is printed to five
     significant figures (3.2922e-6) and its exponent to three (0.0667); every
-    other value is an exact small integer or a one-decimal number.
+    other value is printed with at most three decimals.
 
 validation:
   internal_consistency: >
@@ -74,7 +74,7 @@ validation:
     sigma_theta^2 = 1/N, and the two together give N = 1/2 (uL/D), i.e.
     D/uL = 1/(2N). Two further internal checks agree: under the correct form the
     annotation's own threshold N > 50 maps exactly onto D/uL < 0.01, which is the
-    printed validity limit of the very figure it points at; and Fig. 13.11 is
+    limit printed in the heading of the section with the figure it points at (the figure itself marks its 0.0128 curve with an arrow: 'Upper limit of D/uL for "small deviation from plug flow" assumption to apply'); and Fig. 13.11 is
     parameterised by D/uL between 0.00005 and 0.0128, whereas the printed form
     would send a reader at N > 50 to D/uL > 100. This is the most consequential
     of the five, because it is a modelling rule and not a unit or a tick label.
@@ -112,7 +112,7 @@ validation:
     (book p. 329) sets the macrofluid prefactor denominator as
     (N-1)! * tbar_N, with N lowered as a subscript, where dimensional
     consistency and unit normalisation require (N-1)! * tbar^N. The book itself
-    prints the superscript form two pages later in E14.4, E = t^(N-1)/tbar^N *
+    prints the superscript form five pages later in E14.4 (p. 334), E = t^(N-1)/tbar^N *
     N^N/(N-1)! * e^(-tN/tbar), which settles it.
 
   cross_checks: >
@@ -126,7 +126,7 @@ validation:
     known_defects (0).
 
 columns:
-  item: "worked example or figure the value belongs to (E14.1, E14.2, E14.4, Fig14.3)"
+  item: "worked example or figure the value belongs to (E14.1, E14.2, E14.4, Fig14.3, Fig14.7, Fig13.12, Fig13.11)"
   quantity: "machine-readable name of the quantity"
   value: "the number as printed, parsed as a float"
   units: "units as the book uses them, corrected where the book's printed unit is a slip (see known_defects)"
