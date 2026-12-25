@@ -113,7 +113,7 @@ def v_eqB(x, c, n, vm=1.0):
 
 
 def d2_numerator(x, c):
-    """Sign-carrying numerator of d2(v/v_m)/dx2 for eq. (26).
+    """Numerator of d2(v/v_m)/dx2 for eq. (26), with the opposite sign; only its zero is used.
 
     Parameters
     ----------
@@ -135,7 +135,7 @@ def x_inflection(c):
 
     The cubic of :func:`d2_numerator` is increasing in x for c > 1 and equals
     ``2 - c`` at x = 0, so eq. (26) has exactly one inflection for c > 2 and
-    none below (it is concave everywhere, with no knee to read a point B off).
+    none for c <= 2 (there it is convex everywhere, with no knee to read a point B off).
 
     Parameters
     ----------
@@ -225,8 +225,10 @@ def _eqB_curvature(c, n):
 def inflection_ratio_B(c, n):
     """``v/v_m`` of eq. (B) at its first inflection point, from concave to convex.
 
-    With a finite number of layers the isotherm turns concave again near
+    For c > 2 and a finite number of layers the isotherm turns concave again near
     saturation, so the second derivative has either two zeros in (0, 1) or none.
+    For c <= 2 the only zero is a change from convex to concave; do not use this
+    function there.
 
     Parameters
     ----------

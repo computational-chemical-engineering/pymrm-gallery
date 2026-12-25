@@ -1,0 +1,11 @@
+# Readings of drawn lines in Fig. 2 of Brunauer, Emmett & Teller (1938), journal page 314. NOT printed values.
+# Fig. 2 plots p/(v(p0-p)) against p/p0 for one sample of 0.606 g. The line is y = intercept + slope * (p/p0),
+# y in units of 10^-scale_power per cc of the sample. Scale A is x 10^3, scale B is x 10^2 (printed on the figure).
+# Read by Claude from a 300 ppi render of the page: a search for the straight line that follows the drawn line,
+# for curves 1, 2, 5 and 7 (curves 3, 4 and 6 are left out: the search locked on a neighbouring line).
+# The errors are those of the butane reading; they are blank where no error was estimated.
+gas,temperature_C,curve_fig2,sample_g,scale_power,intercept,intercept_err,slope,slope_err,first_point_p_over_p0,first_point_cc_per_g
+CO2,-78,1,0.606,3,0.563,,15.90,,,
+A,-183,2,0.606,3,0.492,,13.33,,,
+CO,-183,5,0.606,3,0.060,,13.43,,,
+C4H10,0,7,0.606,2,0.80,0.02,2.80,0.05,0.18,27.7

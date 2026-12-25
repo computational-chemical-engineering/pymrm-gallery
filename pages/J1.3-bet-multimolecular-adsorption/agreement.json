@@ -5,7 +5,7 @@
     "pymrm": "3.4.1",
     "numpy": "2.5.4",
     "scipy": "1.18.1",
-    "openblas_coretype": "default",
+    "openblas_coretype": "Haswell",
     "threads": "1"
   },
   "metrics": {
@@ -364,6 +364,21 @@
       "value": 1.1637347922025079,
       "rtol": 1e-06
     },
+    "single_point_c_threshold_n6": {
+      "kind": "value",
+      "value": 42.749999999999886,
+      "rtol": 1e-06
+    },
+    "single_point_c_threshold_n5": {
+      "kind": "value",
+      "value": 52.66539923954368,
+      "rtol": 1e-06
+    },
+    "eqB_n4_inflection_at_c100": {
+      "kind": "value",
+      "value": 1.2089065917548651,
+      "rtol": 1e-06
+    },
     "x_760_from_fig4": {
       "kind": "value",
       "value": 0.2767570716147518,
@@ -447,6 +462,76 @@
     "t5_liquid_maxdev_with_butane_pct": {
       "kind": "value",
       "value": 31.169240466435554,
+      "rtol": 1e-06
+    },
+    "butane_fig2_intercept": {
+      "kind": "value",
+      "value": 0.008,
+      "rtol": 1e-06
+    },
+    "butane_fig2_slope": {
+      "kind": "value",
+      "value": 0.027999999999999997,
+      "rtol": 1e-06
+    },
+    "butane_line_vm": {
+      "kind": "value",
+      "value": 45.83791712504585,
+      "rtol": 1e-06
+    },
+    "butane_line_c": {
+      "kind": "value",
+      "value": 4.5,
+      "rtol": 1e-06
+    },
+    "t3_vm_maxdev_line_pct": {
+      "kind": "value",
+      "value": 57.47524245065267,
+      "rtol": 1e-06
+    },
+    "t3_liquid_maxdev_line_pct": {
+      "kind": "value",
+      "value": 19.154166470876753,
+      "rtol": 1e-06
+    },
+    "t3_solid_maxdev_line_pct": {
+      "kind": "value",
+      "value": 12.882350503757213,
+      "rtol": 1e-06
+    },
+    "butane_pointB_over_vm_line": {
+      "kind": "value",
+      "value": 0.6130295999999998,
+      "rtol": 1e-06
+    },
+    "sigma_tuned_charcoal_7_line_pct": {
+      "kind": "value",
+      "value": 15.976792707051946,
+      "rtol": 1e-06
+    },
+    "butane_printed_vm": {
+      "kind": "value",
+      "value": 58.2,
+      "rtol": 1e-06
+    },
+    "butane_printed_E_cal": {
+      "kind": "value",
+      "value": 1930.0,
+      "rtol": 1e-06
+    },
+    "butane_printed_c": {
+      "kind": "value",
+      "value": 35.004728897074344,
+      "rtol": 1e-06
+    },
+    "butane_tenfold_vm": {
+      "kind": "value",
+      "value": 57.2973964063073,
+      "rtol": 1e-06
+    },
+    "butane_tenfold_E_cal": {
+      "kind": "value",
+      "value": 1945.2184788320153,
       "rtol": 1e-06
     },
     "t4_ln_prefactor": {
@@ -624,10 +709,34 @@
       "value": 3,
       "note": "Table I rows with point B above v_m, printed cells"
     },
+    "printed_claims_rows": {
+      "kind": "exact",
+      "value": 91,
+      "note": "scalars in data/bet-1938-printed-claims.csv"
+    },
+    "printed_claims_read": {
+      "kind": "exact",
+      "value": 59,
+      "structural": true,
+      "note": "keys of that table the notebook has read when the claims are registered; a count of this notebook's own reads, which no argument of a call can move"
+    },
     "t3_rows_below_threshold": {
       "kind": "exact",
       "value": 4,
       "note": "Table III isotherms with c below the threshold 38"
+    },
+    "fig2_other_gases_max_dev_pct": {
+      "kind": "bound",
+      "value": 1.2472423010184475,
+      "max": 1.5,
+      "basis": "chosen",
+      "note": "the lines of Fig. 2 for CO2, argon and CO, read by the same method as the butane line, return the v_m of Table III; 1.5 % is the reading error of a line of this length"
+    },
+    "ladder_mistyped_B_worst_pct": {
+      "kind": "value",
+      "value": 73.0453602669312,
+      "rtol": 1e-06,
+      "note": "worst gap of the ladder against eq. (B) with the (n+1) of the numerator typed as n"
     }
   },
   "quoted": {
@@ -664,6 +773,9 @@
     ],
     "ladder_truncation_spread_bradley": [
       "4.48"
+    ],
+    "ladder_mistyped_B_worst_pct": [
+      "73"
     ],
     "ladder_vs_eqB_max_reldev": [
       "below 1e-12"
@@ -866,6 +978,15 @@
     "ceiling_eqB_n5": [
       "1.194"
     ],
+    "single_point_c_threshold_n6": [
+      "43"
+    ],
+    "single_point_c_threshold_n5": [
+      "53"
+    ],
+    "eqB_n4_inflection_at_c100": [
+      "1.21"
+    ],
     "ceiling_eqB_n6": [
       "1.164"
     ],
@@ -922,6 +1043,51 @@
     ],
     "t4_E1_minus_EL_fit_se_cal": [
       "79"
+    ],
+    "butane_fig2_intercept": [
+      "0.80e-2"
+    ],
+    "butane_fig2_slope": [
+      "2.80e-2"
+    ],
+    "butane_line_vm": [
+      "46"
+    ],
+    "butane_line_c": [
+      "4.5"
+    ],
+    "butane_printed_vm": [
+      "58.2"
+    ],
+    "butane_printed_E_cal": [
+      "1930"
+    ],
+    "butane_printed_c": [
+      "35"
+    ],
+    "butane_tenfold_vm": [
+      "57"
+    ],
+    "butane_tenfold_E_cal": [
+      "1945"
+    ],
+    "fig2_other_gases_max_dev_pct": [
+      "below 1.5"
+    ],
+    "t3_vm_maxdev_line_pct": [
+      "57.5"
+    ],
+    "t3_liquid_maxdev_line_pct": [
+      "19"
+    ],
+    "t3_solid_maxdev_line_pct": [
+      "13"
+    ],
+    "butane_pointB_over_vm_line": [
+      "0.61"
+    ],
+    "sigma_tuned_charcoal_7_line_pct": [
+      "16.0"
     ],
     "t1_rows_B_above_vm": [
       "3"
@@ -1041,6 +1207,9 @@
       "eq. (B) numerator (n+1) mistyped as n",
       "eq. (28) denominator (p0 - p) mistyped as (p0 + p)"
     ],
+    "ladder_mistyped_B_worst_pct": [
+      "eq. (B) numerator (n+1) mistyped as n, ladder run at c 1 % high"
+    ],
     "bet_inflection_ceiling": [
       "eq. (26) denominator (1-x+cx) -> (1+x+cx)",
       "ceiling read at c = 25 instead of maximised over c",
@@ -1065,6 +1234,18 @@
     ],
     "single_point_worst_760_pct": [
       "Fig. 4 curve 1 read 10 cc high at 700 mm"
+    ],
+    "single_point_c_threshold_n6": [
+      "single-point pressure for the n-layer threshold taken as 0.28, not 1/3"
+    ],
+    "single_point_c_threshold_n5": [
+      "single-point pressure for the n-layer threshold taken as 0.28, not 1/3"
+    ],
+    "eqB_n4_inflection_at_c100": [
+      "inflection of eq. (B) taken at n = 5, not 4"
+    ],
+    "printed_claims_rows": [
+      "printed-scalar table with its first row dropped"
     ],
     "t1_rows_breaching_760": [
       "pressure of 760 mm taken as p/p0 = 0.1"
@@ -1256,6 +1437,65 @@
       "Table III argon liquid surface 464 -> 646",
       "Table III butane v_m 58.2 -> 85.2 (transposition)"
     ],
+    "butane_line_vm": [
+      "butane taken from the printed row of Table III, not from the line of Fig. 2",
+      "Fig. 2 butane intercept 0.80 read as 0.88",
+      "Fig. 2 butane slope 2.80 read as 3.10"
+    ],
+    "butane_line_c": [
+      "butane taken from the printed row of Table III, not from the line of Fig. 2",
+      "Fig. 2 butane intercept 0.80 read as 0.88",
+      "Fig. 2 butane slope 2.80 read as 3.10"
+    ],
+    "t3_vm_maxdev_line_pct": [
+      "butane taken from the printed row of Table III, not from the line of Fig. 2",
+      "Fig. 2 butane intercept 0.80 read as 0.88",
+      "Fig. 2 butane slope 2.80 read as 3.10"
+    ],
+    "t3_liquid_maxdev_line_pct": [
+      "butane taken from the printed row of Table III, not from the line of Fig. 2",
+      "Fig. 2 butane intercept 0.80 read as 0.88",
+      "Fig. 2 butane slope 2.80 read as 3.10"
+    ],
+    "t3_solid_maxdev_line_pct": [
+      "butane taken from the printed row of Table III, not from the line of Fig. 2",
+      "Fig. 2 butane intercept 0.80 read as 0.88",
+      "Fig. 2 butane slope 2.80 read as 3.10"
+    ],
+    "butane_pointB_over_vm_line": [
+      "butane taken from the printed row of Table III, not from the line of Fig. 2",
+      "Fig. 2 butane intercept 0.80 read as 0.88",
+      "Fig. 2 butane slope 2.80 read as 3.10"
+    ],
+    "sigma_tuned_charcoal_7_line_pct": [
+      "butane taken from the printed row of Table III, not from the line of Fig. 2",
+      "Fig. 2 butane intercept 0.80 read as 0.88",
+      "Fig. 2 butane slope 2.80 read as 3.10"
+    ],
+    "butane_fig2_intercept": [
+      "Fig. 2 butane intercept 0.80 read as 0.88"
+    ],
+    "butane_fig2_slope": [
+      "Fig. 2 butane slope 2.80 read as 3.10"
+    ],
+    "butane_tenfold_vm": [
+      "Fig. 2 butane intercept taken 5 times smaller, not 10"
+    ],
+    "butane_tenfold_E_cal": [
+      "Fig. 2 butane intercept taken 5 times smaller, not 10"
+    ],
+    "butane_printed_E_cal": [
+      "Table III butane E1-EL 1930 -> 1390 (transposition), line check"
+    ],
+    "butane_printed_c": [
+      "Table III butane E1-EL 1930 -> 1390 (transposition), line check"
+    ],
+    "butane_printed_vm": [
+      "Table III butane v_m 58.2 -> 85.2 (transposition), line check"
+    ],
+    "fig2_other_gases_max_dev_pct": [
+      "Fig. 2 carbon dioxide slope 15.90 read as 17.5"
+    ],
     "t3_vm_maxdev_pct": [
       "Table III butane v_m 58.2 -> 85.2 (transposition)"
     ],
@@ -1327,7 +1567,7 @@
     ]
   },
   "rows": {
-    "defined": 76,
-    "recorded": 76
+    "defined": 87,
+    "recorded": 87
   }
 }

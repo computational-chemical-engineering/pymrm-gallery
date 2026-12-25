@@ -1,5 +1,5 @@
 dataset_id: bet-1938-printed-claims
-title: "Brunauer, Emmett & Teller (1938) - every number stated in prose, in a footnote or in a figure's typeset constant block that this page checks"
+title: "Brunauer, Emmett & Teller (1938) - 91 scalars from prose, footnotes and the typeset constant blocks of figures; the page reads 59 of them"
 status: complete
 
 source:
@@ -30,7 +30,8 @@ conditions: >
   and the +5 % / -7 % errors of the n = 6 branch of eq. (B) at x = 0.58 and 0.72.
 
   (4) TYPESET CONSTANT BLOCKS INSIDE FIGURE FRAMES, Figs. 3, 4 and 6. NO CURVE
-  IS DIGITISED ANYWHERE ON THIS PAGE AND NO FIGURE IS REPRODUCED. These entries
+  IS DIGITISED ANYWHERE ON THIS PAGE AND NO FIGURE IS REPRODUCED (four straight lines of Fig. 2 are
+  read, in the separate file bet-1938-fig2-butane-line.csv). These entries
   are hand-lettered lines of text sitting inside the plot frame ("Constants.
   v_m = 133.0 cc, c = 156.7, n = 5, 6, 7 (solid curves), n = infinity (dotted
   curve)"), read as characters off a crop of the block. They are used because

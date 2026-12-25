@@ -5,8 +5,8 @@
 # not used for any digit.
 # v_m and point_B are per GRAM of adsorbent: "The constants v_m in the table are
 # given for one gram of the adsorbent rather than for the entire sample."
-# Six rows carry a leading-decimal typography (".56", ".14", ".05", ".09", ".12",
-# ".10", ".55") in the printing; written here as 0.56 etc.
+# Four rows (eight cells) carry a leading-decimal typography in v_m and point B (".56" and ".55",
+# ".14" and ".12", ".05" and ".05", ".09" and ".10") in the printing; written here as 0.56 etc.
 # curve_fig1 is blank where the substance has no curve in Fig. 1.
 row,substance,curve_fig1,v_m_cc_per_g,point_B_cc_per_g,E1_minus_EL_cal_per_mol
 1,Unpromoted Fe catalyst 973I,,0.13,0.12,794
