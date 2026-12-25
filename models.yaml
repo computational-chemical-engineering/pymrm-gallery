@@ -5487,8 +5487,9 @@ models:
       book's stated operating range. Plug flow puts this threshold at 0.0180 atm. Axial
       dispersion moves it by +0.17 % and a radial coordinate by -8.8 % (radial mean
       temperature; -10.5 % with the axis at 415 C). The film lowers the threshold by 4.7 %
-      and the particle profiles raise it again, by 21 % at an assumed effective diffusivity
-      of 1e-6 m2/s and by 2 % at 1e-5 m2/s; the chapter prints none. Rung 1's wall
+      and the particle profiles raise it again: with the diffusivity of Problem 11.5, and the
+      printed rate constant taken as the rate without diffusion limits, the threshold is 95 %
+      above plug flow. Rung 1's wall
       coefficient follows from rung 5's two radial parameters through eq. (11.7.4-1); the
       tube radius is the 0.0125 m of the 1970 paper, not half the printed 2.54 cm. Every
       pressure the page reports is in ATM, a stated reading: section 11.5.2 labels its
@@ -5502,14 +5503,14 @@ models:
       for equal feed and wall temperatures, with no cross-reference in either direction.
       Mears' interphase criterion, with the rate per particle volume as he defines it,
       passes at 0.00924 atm and fails at the threshold, where the film lowers the critical
-      inlet pressure by 4.7 %. The chapter reports no experiment, so all comparisons are
-      with computed numbers. Sixteen printed defects reported and none repaired. The largest is that the two
-      columns of Table 11.5.3.A-2 disagree by up to 37 %, because its Q = 3.4675 is the
-      value belonging to the critical radius 0.0175 m that the same example computes two
-      paragraphs later, transplanted onto the 0.0125 m case tabulated; the book's own
+      inlet pressure by 4.7 %. The book gives no measurement for this reactor, so all comparisons are
+      with computed numbers. Fifteen printed defects reported and none repaired. The largest is that the two
+      columns of Table 11.5.3.A-2 disagree by up to 37 %: its printed Q = 3.4675 agrees
+      with the critical radius 0.0175 m that the same example computes two paragraphs later,
+      not with the 0.0125 m the table states; the book's own
       printed C = Q^2 A exp(-E/RT + b) makes Q proportional to R_t^(-1/2) and closes the
-      argument, and a row-by-row transcription check cannot see it because every row was
-      copied correctly - from the wrong case. Next largest is the unit slip above, of
+      argument, and a row-by-row transcription check cannot see it because every row
+      matches its source. Next largest is the unit conversion above, of
       which the atm-to-bar conversion of Example 11.5.3.A is the visible half: the
       back-integrated critical pressure is left in atm and labelled bar, and converting
       it consistently makes the "excellent agreement" the book claims better than the
@@ -5548,10 +5549,10 @@ models:
       equation and every number was read from a 300-450 ppi render of its own pages,
       because this file's Symbol-font operators extract as invisible Private-Use-Area
       glyphs and an extracted equation looks complete with no operators at all. Tier 6:
-      Chapter 11 reports no experiment, so every comparison is with a number the book
-      computed itself or a sentence it asserts. Cite what is on disk - this is the
+      the book gives no measurement for this reactor, so every comparison is with a number
+      the book computed itself or a sentence it asserts. Cite what is on disk - this is the
       THIRD edition and De Wilde is a full author, not the "Froment & Bischoff" of the
-      catalogue citation. Loads and reconciles five published pages rather than
+      catalogue citation. Loads and reconciles published pages rather than
       restating them: D2.2 (Van Welsenaere & Froment's printed originals, which is how
       the atm/bar audit was done), C2.10 (Froment 1967's constants and its two runaway
       limits, against the book's restatement), B1.1 (exact effectiveness factor),
@@ -5631,10 +5632,8 @@ models:
       reduction (11.9.1-9) to (11.9.1-11), validates eq. (11.9.1-11) against a
       spherical pymrm pellet solve of (11.9.1-3) and against B1.1's exact table, and
       tests the chapter's own claim that the particle is practically isothermal while
-      the film carries the temperature resistance. The magnitude of this rung is NOT
-      decidable from the chapter, which prints no effective diffusivity for the
-      catalyst and sends the reader to two documents that are not on disk; D1.1
-      root-finds the crossover instead and says so.
+      the film carries the temperature resistance. The diffusivity is that of Problem 11.5
+      (p. 627); D1.1 also root-finds the crossover.
     related: [D1.1, D1.3, D1.5, B1.1, B1.4, J3.4]
 
   - id: D1.5
