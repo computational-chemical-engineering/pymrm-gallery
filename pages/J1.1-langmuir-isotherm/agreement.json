@@ -5,7 +5,7 @@
     "pymrm": "3.4.1",
     "numpy": "2.5.4",
     "scipy": "1.18.1",
-    "openblas_coretype": "default",
+    "openblas_coretype": "Haswell",
     "threads": "1"
   },
   "metrics": {
@@ -14,6 +14,16 @@
       "value": 0.1359174389141682,
       "rtol": 0.05,
       "unit": "%"
+    },
+    "blank_tables_higher": {
+      "kind": "exact",
+      "value": 10,
+      "note": "tables with a blank series on which the blank bulb ran to a higher pressure than bulb A"
+    },
+    "blank_tables": {
+      "kind": "exact",
+      "value": 10,
+      "note": "tables of the isotherm CSV that have a blank-bulb series"
     },
     "n_obs_mismatches": {
       "kind": "exact",
@@ -225,6 +235,16 @@
       "kind": "exact",
       "value": 11,
       "note": "cells reproduced exactly by rounding eq. (38) at the cell's printed granularity"
+    },
+    "sigma_round_factor_reproduces": {
+      "kind": "exact",
+      "value": 19,
+      "note": "cells reproduced exactly by rounding eq. (38), scaled by one common factor chosen to give the most agreement, at the cell's printed granularity"
+    },
+    "sigma_n_two_figures": {
+      "kind": "exact",
+      "value": 15,
+      "note": "cells printed to two significant figures or fewer"
     },
     "order_breaks_recomputed_beta": {
       "kind": "exact",
@@ -456,6 +476,41 @@
       "kind": "value",
       "value": 25.641025641025635,
       "rtol": 0.005
+    },
+    "slope_top_two_points": {
+      "kind": "value",
+      "value": 0.19343346837058065,
+      "rtol": 0.05
+    },
+    "p0_solid_co2_atm": {
+      "kind": "value",
+      "value": 0.016404499818062163,
+      "rtol": 0.05
+    },
+    "p0_liquid_over_solid": {
+      "kind": "value",
+      "value": 6.882568118630334,
+      "rtol": 0.05
+    },
+    "x_max_solid": {
+      "kind": "value",
+      "value": 0.010347817950808923,
+      "rtol": 0.05
+    },
+    "share_above_first_solid_pct": {
+      "kind": "value",
+      "value": 1.0347817950808635,
+      "rtol": 0.05
+    },
+    "departure_max_solid_pct": {
+      "kind": "value",
+      "value": 1.1125857802428696,
+      "rtol": 0.05
+    },
+    "scatter_over_sep_min_solid": {
+      "kind": "value",
+      "value": 1.768196790594217,
+      "rtol": 0.05
     }
   },
   "quoted": {
@@ -509,6 +564,9 @@
     "sigma_max_abs_rel_pct": [
       "3.77"
     ],
+    "slope_top_two_points": [
+      "0.19"
+    ],
     "slope_at_3bars": [
       "0.6812"
     ],
@@ -531,7 +589,7 @@
       "1.063"
     ],
     "qF_column_max_dev_pct": [
-      "1.33"
+      "1.32"
     ],
     "p0_N2_90K_atm": [
       "3.775"
@@ -593,6 +651,18 @@
     "x_max_155K_permanent_gases": [
       "1.2e-6"
     ],
+    "p0_solid_co2_atm": [
+      "0.016"
+    ],
+    "p0_liquid_over_solid": [
+      "6.9"
+    ],
+    "scatter_over_sep_min_solid": [
+      "1.8"
+    ],
+    "departure_max_solid_pct": [
+      "1.1"
+    ],
     "share_above_first_max_pct": [
       "0.15"
     ],
@@ -622,6 +692,12 @@
     ],
     "sigma_round_reproduces": [
       "11"
+    ],
+    "sigma_round_factor_reproduces": [
+      "19"
+    ],
+    "sigma_n_two_figures": [
+      "15"
     ]
   },
   "breaks": {
@@ -710,6 +786,16 @@
     "t7_null_kp": [
       "Table VII top row q_obs 33.0 -> 30.0"
     ],
+    "slope_top_two_points": [
+      "Table VII top row q_obs 33.0 -> 30.0"
+    ],
+    "blank_tables": [
+      "blank series of Table II dropped from the CSV"
+    ],
+    "blank_tables_higher": [
+      "blank series of Table II dropped from the CSV",
+      "blank-bulb pressures of Table XIV lowered by a tenth"
+    ],
     "n_obs_mismatches": [
       "one Bulb A row dropped from Table VIII"
     ],
@@ -759,6 +845,12 @@
     "sigma_round_reproduces": [
       "eq. (38) coefficient 5 % low",
       "sigma reproduction tested by cutting instead of rounding"
+    ],
+    "sigma_round_factor_reproduces": [
+      "sigma reproduction by rounding with no common factor"
+    ],
+    "sigma_n_two_figures": [
+      "cells counted as printed to three significant figures or fewer"
     ],
     "t22_single_max_pct": [
       "Table XXI sigma_liq inverted"
@@ -853,12 +945,42 @@
     "p0_shrink_factor_for_parity": [
       "p0 margin computed on the 90 K entries only"
     ],
+    "p0_solid_co2_atm": [
+      "Antoine constant B of solid CO2 1301.679 -> 1031.679 (digits transposed)",
+      "Antoine constant C of solid CO2 -3.494 -> +3.494 (sign)",
+      "CO2 at 155 K held as a liquid: Table XXI's p0 in place of the solid's"
+    ],
+    "p0_liquid_over_solid": [
+      "Antoine constant B of solid CO2 1301.679 -> 1031.679 (digits transposed)",
+      "Antoine constant C of solid CO2 -3.494 -> +3.494 (sign)",
+      "CO2 at 155 K held as a liquid: Table XXI's p0 in place of the solid's"
+    ],
+    "x_max_solid": [
+      "Antoine constant B of solid CO2 1301.679 -> 1031.679 (digits transposed)",
+      "Antoine constant C of solid CO2 -3.494 -> +3.494 (sign)",
+      "CO2 at 155 K held as a liquid: Table XXI's p0 in place of the solid's"
+    ],
+    "share_above_first_solid_pct": [
+      "Antoine constant B of solid CO2 1301.679 -> 1031.679 (digits transposed)",
+      "Antoine constant C of solid CO2 -3.494 -> +3.494 (sign)",
+      "CO2 at 155 K held as a liquid: Table XXI's p0 in place of the solid's"
+    ],
+    "departure_max_solid_pct": [
+      "Antoine constant B of solid CO2 1301.679 -> 1031.679 (digits transposed)",
+      "Antoine constant C of solid CO2 -3.494 -> +3.494 (sign)",
+      "CO2 at 155 K held as a liquid: Table XXI's p0 in place of the solid's"
+    ],
+    "scatter_over_sep_min_solid": [
+      "Antoine constant B of solid CO2 1301.679 -> 1031.679 (digits transposed)",
+      "Antoine constant C of solid CO2 -3.494 -> +3.494 (sign)",
+      "CO2 at 155 K held as a liquid: Table XXI's p0 in place of the solid's"
+    ],
     "fit_two_route_max_rel": [
       "newton tol and backward_tol loosened to 1e-3 on one fit"
     ]
   },
   "rows": {
-    "defined": 60,
-    "recorded": 60
+    "defined": 67,
+    "recorded": 67
   }
 }

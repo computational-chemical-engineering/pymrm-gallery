@@ -13,8 +13,8 @@
 # b_prime    the same b converted to cu. mm. per SQUARE METRE of adsorbent (b/s).
 # sigma_s    the "relative life" in seconds, eq. (38) sigma = 22860 a sqrt(MT).
 # N0         elementary spaces per sq. cm., eq. (37) N0 = 25.2e15 b/s, in units of 1e15.
-# beta       N0 divided by the number of molecules in a close-packed monomolecular
-#            layer computed from the LIQUID density (0.66, 0.63, 0.66, 0.77, 0.77,
+# beta       N0 divided by the number of molecules in a layer of cubes with the volume
+#            per molecule of the LIQUID (0.66, 0.63, 0.66, 0.77, 0.77,
 #            0.61 x 1e15 for N2, CH4, CO, Ar, O2, CO2). External, non-adsorption input.
 # model      eq31  = q = abp/(1+ap), the single-site Langmuir isotherm;
 #            eq33  = q = b1 + a2 b2 p/(1+a2 p), Tables XIII and XVI (a1 not determinable);
@@ -22,9 +22,10 @@
 # term       for the two-term rows, which term of eq. (19)/(33) this row is.
 #
 # a_header    a as printed in the isotherm table's OWN header (Tables II-XVII).
-# a_summary   a as restated in the summary tables XVIII-XX. Three rows disagree in
-#             the last figure (O2/mica 0.0805 vs 0.080; Ar/glass 0.0511 vs 0.051;
-#             CH4/glass 0.0638 vs 0.064). Both are carried; neither is repaired.
+# a_summary   a as restated in the summary tables XVIII-XX. Four rows disagree in
+#             the last figure (O2/mica 0.0805 vs 0.080; CH4/mica, second term, 0.0181 vs
+#             0.018; Ar/glass 0.0511 vs 0.051; CH4/glass 0.0638 vs 0.064). Both are
+#             carried; neither is repaired.
 #
 # blank cells are printed as "...." in the source (not determinable), NOT as zero.
 table,gas,adsorbent,T_K,model,term,n_obs,a_header,a_summary,b_cu_mm,b_prime_cu_mm_per_m2,sigma_s,N0_e15,beta

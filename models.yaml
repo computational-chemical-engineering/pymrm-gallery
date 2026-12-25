@@ -8429,7 +8429,10 @@ models:
       <!-- claim: share_above_first_max_pct --> % of the molecules above the first layer, and
       in the most sensitive isotherm the RMS scatter of the data is
       12.2 <!-- claim: scatter_over_sep_min --> times the largest separation of the two curves, so
-      the isotherm cannot choose between them.
+      the isotherm cannot choose between them. For carbon dioxide at 155 K the stable phase
+      is the solid; with the second layer held as in the solid the scatter is only about
+      1.8 <!-- claim: scatter_over_sep_min_solid --> times the largest separation, so the
+      margin is small.
       Langmuir does not use it for that; he argues from the amounts, which stay below one
       monomolecular layer: the largest fitted saturation amount is 0.857
       <!-- claim: beta_max --> of a layer of cubes with the volume per molecule of the liquid.
@@ -8449,11 +8452,11 @@ models:
     predicts:
       - the Langmuir adsorption isotherm, eqs. (9) and (31), and its linearisation (32)
       - a two-site isotherm, eq. (19), and the already-saturated-site form, eq. (33)
-      - dissociative adsorption with a square-root pressure dependence, eq. (28)
+      - dissociative adsorption with a square-root pressure dependence when only a small part of the surface is covered, eq. (28)
       - the multilayer isotherm of Case VI, eqs. (26), (29) and (30) - which IS the BET equation
       - the rate of approach to adsorption equilibrium, eqs. (14)-(16)
       - elementary spaces per sq. cm. and the fraction of a monolayer covered, eqs. (37) and beta
-      - the "relative life" of an adsorbed molecule from the isotherm constant a, eq. (38)
+      - the "relative life" sigma from the isotherm constant a, eq. (38), the time in seconds in which one gram molecule evaporates from one sq. cm.
       - the saturation pressure of the liquefied gas, recovered from eq. (39) and Table XXI
     pymrm_api:
       - newton
@@ -8497,8 +8500,9 @@ models:
       1.40 <!-- claim: t4_b_printed_dev_pct --> % from the two-point solution; Table
       XX's beta for methane on glass, which breaks the paper's own ordering claim; and
       the pair "(100 bars) ... 0.20", where 0.20 corresponds to
-      25.64 <!-- claim: p_for_slope_020 --> bars under the paper's own a. Filed
-      separately, as a truncation convention and not an error: the sigma column runs
+      25.64 <!-- claim: p_for_slope_020 --> Langmuir bars (a dyne per sq. cm.) under eq. (31) with the paper's own a, while the
+      points give 0.19 <!-- claim: slope_top_two_points --> between the two highest pressures of Table VII. Filed
+      separately, cause not established: the sigma column runs
       low, worst 3.77 <!-- claim: sigma_max_abs_rel_pct --> %. The PDF text layer
       renders eq. (37)'s coefficient a factor ten too large, which would reverse the
       paper's conclusion; it is carried as a break row.

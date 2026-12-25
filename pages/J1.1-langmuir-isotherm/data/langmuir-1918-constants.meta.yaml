@@ -44,7 +44,7 @@ acquisition:
   date: 2026-08-07
   estimated_error: >
     None beyond the printed precision: a to two or three significant figures, b to
-    three, b' to three or four, sigma rounded (in fact truncated) to two or three,
+    three, b' to three or four, sigma to two or three,
     N0 to two or three decimals of 1e15, beta to two decimals.
 
 columns:
@@ -56,10 +56,10 @@ columns:
   - {name: term, unit: "-", description: "which term of the two-term forms this row is; blank for single-term rows"}
   - {name: n_obs, unit: "-", description: "the printed 'Number of obs.' column, checkable against the isotherm CSV"}
   - {name: a_header, unit: "1/bar", description: "a as printed in the isotherm table's OWN header"}
-  - {name: a_summary, unit: "1/bar", description: "a as restated in Tables XVIII-XX; three rows differ in the last figure and both are carried"}
+  - {name: a_summary, unit: "1/bar", description: "a as restated in Tables XVIII-XX; four rows differ in the last figure (VI, IX second term, XIV, XVI) and both are carried"}
   - {name: b_cu_mm, unit: "mm3 at 20 degC and 760 mm", description: "saturation amount for the bulb"}
   - {name: b_prime_cu_mm_per_m2, unit: "mm3 per m2", description: "b converted to unit adsorbent area, i.e. b/s"}
-  - {name: sigma_s, unit: s, description: "the 'relative life' of an adsorbed molecule, eq. (38)"}
+  - {name: sigma_s, unit: s, description: "the 'relative life' sigma, eq. (38): seconds in which one gram molecule evaporates from one sq. cm."}
   - {name: N0_e15, unit: "1e15 molecules per cm2", description: "elementary spaces per sq. cm., eq. (37)"}
   - {name: beta, unit: "-", description: "N0 divided by the number in a layer of cubes with the volume per molecule of the liquid"}
 

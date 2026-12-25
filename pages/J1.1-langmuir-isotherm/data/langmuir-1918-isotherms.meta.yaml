@@ -45,11 +45,13 @@ acquisition:
     THE TEXT LAYER WAS NOT USED FOR ANY DIGIT - it mangled half the b column of
     Table X and it renders eq. (37)'s exponent as 16 where the page prints 15.
 
-    ONE AMBIGUOUS GLYPH WAS SETTLED BY ARITHMETIC, NOT BY PIXEL SHAPE, as AGENTS.md
-    requires: Table VI's third pressure could be read 4.63 or 4.65. Eq. (31) at that
-    table's own a = 0.0805 and b = 20.0 gives q_cal = 5.430 for 4.63 and 5.447 for
-    4.65, and the printed q_cal is 5.45; the constraint holds under the full rounding
-    envelope of a and b, so 4.65 it is, and the shape argument agrees.
+    ONE DIGIT IS READ ON THE IMAGE AND CHECKED BY ARITHMETIC: Table VI's third pressure
+    could be read 4.63 or 4.65, and the digit is a 5 on the image. Eq. (31) at that
+    table's own printed a = 0.0805 and b = 20.0 gives q_cal = 5.430 for 4.63 and 5.447
+    for 4.65, and the printed q_cal is 5.45, so with the printed constants only 4.65
+    agrees. If a and b are allowed to vary within the rounding of their printed digits,
+    4.63 gives up to 5.446, which also rounds to 5.45; the arithmetic then does not
+    decide, and the reading rests on the image.
 
     COMPLETENESS IS CHECKED, NOT ASSUMED: Tables XVIII-XX print a "Number of obs."
     column for every isotherm, and the page asserts it against the number of Bulb A
@@ -81,5 +83,6 @@ caveat: >
   points. The page reproduces them only as a transcription check and prints a
   zero-parameter and a one-parameter null baseline beside every agreement it does
   quote. The printed q_F column departs from an exact 8.4 p^0.417 by up to 1.32 %,
-  because it was read off the drawn log-log line rather than computed; both are
+  although the column is headed with that formula (journal page 1383); the cause is
+  not established. Both are
   carried and the page's discrimination uses neither, refitting both models.

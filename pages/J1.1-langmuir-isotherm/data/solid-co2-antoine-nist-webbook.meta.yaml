@@ -1,0 +1,36 @@
+dataset_id: solid-co2-antoine-nist-webbook
+title: "Antoine constants for the vapour pressure of solid carbon dioxide (NIST Chemistry WebBook)"
+status: complete
+
+source:
+  authors: ["NIST Chemistry WebBook, carbon dioxide (CAS 124-38-9)"]
+  year: 2026
+  container: "NIST Chemistry WebBook, SRD 69, entry for carbon dioxide, Antoine equation parameters"
+  url: "https://webbook.nist.gov/cgi/cbook.cgi?ID=C124389&Units=SI&Mask=4"
+  access: "public web page, read on 25 December 2026"
+  licence: "NIST data, numerical facts; no page image reproduced"
+
+conditions: >
+  The WebBook lists the constants for the equation log10(P) = A - B/(T + C), with P in
+  bar and T in K, valid from 154.26 K to 195.89 K, and cites Giauque and Egan (1937).
+  Giauque and Egan's article was not read for this page; the constants are taken from
+  the WebBook alone. The page uses them at 155 K, inside the stated range, for the
+  vapour pressure of solid carbon dioxide, the stable phase of carbon dioxide at that
+  temperature.
+
+acquisition:
+  method: table
+  figure: "WebBook table of Antoine equation parameters, carbon dioxide"
+  tool: "read by the page maintainers from the WebBook page"
+  operator: "Claude (assisted)"
+  date: 2026-12-25
+  estimated_error: "None beyond the printed digits of the constants."
+
+columns:
+  - {name: constant, unit: "-", description: "A, B, C of the Antoine equation, and the lower and upper end of its range"}
+  - {name: value, unit: "-", description: "value of the constant; A is dimensionless, B and C and the range in K"}
+  - {name: unit, unit: "-", description: "unit of the value"}
+
+caveat: >
+  The pressure is in modern bar (1e5 Pa). Langmuir's bar is one dyne per sq. cm. (0.1 Pa),
+  so the page multiplies by 1e6 before it compares with his pressures.
