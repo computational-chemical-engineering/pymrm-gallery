@@ -34,12 +34,15 @@ acquisition:
     is stored exactly as printed so that the notebook can recompute it from u_p
     and Table 1's diameter and compare. It must not be used as an input.
 
-    That recomputation is also what pins the one uncertain cell: bead 4 at
-    G = 103 has a smudged last digit on u_p, 0.36 or 0.38. The printed derived
+    That recomputation also pins two uncertain cells: bead 3 at G = 272, whose
+    last digit of u_p is struck out (55.0 requires 1.47), and bead 4 at
+    G = 103, which has a smudged last digit on u_p, 0.36 or 0.38. The printed derived
     value 20.2 requires 0.380 (0.38/sqrt(0.00418/12) = 20.36, within the 0.7 %
     the other bead-4 rows show; 0.36 would give 19.29, 4.5 % off in the wrong
     direction and inconsistent with every other row of that bead). The flag
     records that the digit was decided by arithmetic, not by pixel shape.
+    The two rows then do not test the 0.79 % agreement of the recomputation;
+    without them the worst row is still 0.78 %.
 
     A PRINTED DEFECT IS RECORDED HERE AND NOT REPAIRED. Recomputing the derived
     column from Table 1's diameters reproduces bead sizes 3 and 4 to better than

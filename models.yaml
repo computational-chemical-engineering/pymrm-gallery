@@ -6355,7 +6355,7 @@ models:
       not measure u_e for this apparatus.
 
       What the page finds. The paper postulates a critical velocity u_e and keeps it
-      apart from u_mf; equation (3) puts u_mf in its place. The printed ratios put u_e at
+      apart from u_mf; equations (1) to (3) are written with u_mf in its place. The printed ratios put u_e at
       1.23 u_mf on average, so the visible bubble flow factor is Y = 0.765 at
       u_f = 2 u_mf, if the dense phase keeps the constant flow u_e. The straight lines of
       Figure 3 are consistent with that and do not show it. E2.1's
@@ -6380,8 +6380,8 @@ models:
       dPke/L column lies on the authors' fitted lines to 0.001 in dPke/dPmf; Table 2's
       legible cells scatter about them by a median 5.25 % over ten runs.
 
-      The pymrm content is the one transport problem in the paper: the authors say
-      the gas expands as the pressure changes through the bed, and do not compute it. The
+      The pymrm content is a transport problem that the paper names and does not
+      compute: the gas expands as the pressure changes through the bed. The
       excess velocity u_f - u_mf varies by 25.8 % (200 F) or 20.5 % (70 F) across the
       deep bed of bead 3's lowest run (1.66 and 1.96 u_mf), and there is a band of superficial velocities exactly
       as wide as the bed's pressure ratio in which the top bubbles and the bottom

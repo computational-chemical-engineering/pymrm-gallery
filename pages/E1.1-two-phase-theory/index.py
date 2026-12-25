@@ -34,9 +34,9 @@
 # theory of 1952 says that a bed stays one phase up to a critical velocity $u_e$ and that
 # all gas beyond it passes as bubbles; equation (3) puts $u_{mf}$ in the place of $u_e$,
 # while the four estimates put $u_e$ 15 to 45 % above $u_{mf}$. On the same assumption the
-# excess falls to under 3 % at $10u_{mf}$, but the paper reports no measured bubble flow,
+# excess at $10u_{mf}$ is under 3 % for the mean ratio and 5 % for the lowest one, but the paper reports no measured bubble flow,
 # so nothing here tests that assumption. The estimates are extrapolated from pressure
-# drops of Lewis, Gilliland and Bauer on four particle sizes; the authors' own beads do
+# drops of Lewis, Gilliland and Bauer on four particle sizes of 155 to 569 µm; the authors' own beads do
 # not reach low enough velocities, as the paper says.
 #
 # Many bubbling-bed models, `E2.1` among them, start from one line:
@@ -247,8 +247,9 @@ def brk(row, metric, broken):
 #    *"filtered air, delivered to the system at about 200 °F. and one per cent
 #    relative humidity"*. Gas viscosity enters only through the conversion from
 #    the printed mass velocities $G$ to velocity ratios $u_f/u_{mf}$, and that
-#    ratio turns out to depend on $\mu$ **alone** (below). Every velocity ratio on
-#    this page is therefore given with its 70 °F counterpart as a sensitivity.
+#    ratio turns out to depend on $\mu$ **alone** (below). The ratios $u_f/u_{mf}$ of
+#    the lowest runs and the results of section 6 are therefore also given at 70 °F.
+#    Section 7 uses 200 °F only; its largest ratio, 11.8, would be 10.5 at 70 °F.
 # 2. **The five printed Reynolds numbers belong to bead sizes 5, 4, 3, 2, 1.** The
 #    paper prints them as a bare ascending list with no labels. Ascending $Re$ with
 #    ascending $D_p$ is the only sensible reading, and the bead numbering runs
@@ -656,10 +657,14 @@ def table3_check(dp_in=None, up=None):
 
 
 def table3_metrics(**kw):
-    """(worst deviation on beads 3 and 4, bead-2 offset, bead-2 spread)."""
+    """(worst deviation on beads 3 and 4, bead-2 offset, bead-2 spread, worst
+    deviation on beads 3 and 4 without the two rows whose u_p last digit was set
+    by the printed column)."""
     t, s = table3_check(**kw)
     b2 = s[s.bead == 2].iloc[0]
-    return float(t[t.bead_no != 2].rel_dev.abs().max()), float(b2.mean_dev), float(b2.spread)
+    pinned = ((t.bead_no == 4) & (t.G_lb_hr_ft2 == 103)) | ((t.bead_no == 3) & (t.G_lb_hr_ft2 == 272))
+    return (float(t[t.bead_no != 2].rel_dev.abs().max()), float(b2.mean_dev), float(b2.spread),
+            float(t[(t.bead_no != 2) & ~pinned].rel_dev.abs().max()))
 
 
 t3c, summ = table3_check()
@@ -668,7 +673,7 @@ print(t3c[["bead_no", "G_lb_hr_ft2", "up_ft_s", "up_over_sqrt_dp_printed_ft05_s"
       .to_string(index=False, float_format=lambda v: f"{v:10.5f}"))
 print("\n" + summ.to_string(index=False, float_format=lambda v: f"{v:10.5f}"))
 
-T3_WORST_34, T3_B2_OFFSET, T3_B2_SPREAD = table3_metrics()
+T3_WORST_34, T3_B2_OFFSET, T3_B2_SPREAD, T3_WORST_34_NOPIN = table3_metrics()
 T3_B2_DP_RATIO = float(summ[summ.bead == 2].dp_implied.iloc[0] / summ[summ.bead == 2].dp_printed.iloc[0])
 print(f"\nbeads 3 and 4 : worst deviation {T3_WORST_34:.3%}  "
       f"({int((t3c.bead_no != 2).sum())} rows)")
@@ -697,16 +702,15 @@ print(f"bead 2 is {T3_B2_OFFSET / T3_B4_OFFSET:.1f}x worse than bead 4 in the of
       f"needs {(T3_B2_DP_RATIO - 1) / (T3_B4_DP / (dp_ft[4] * 12) - 1):.1f}x the "
       f"diameter error to explain it")
 
-# The worst beads-3-and-4 row is itself the one cell of Table 3 that was pinned
-# by the column under test (bead 4, G = 103: u_p last digit smudged). Report the
-# metric without it so nothing turns on that repair.
-_keep = ~((t3c.bead_no == 4) & (t3c.G_lb_hr_ft2 == 103))
-T3_WORST_34_NOPIN = float(t3c[(t3c.bead_no != 2) & _keep].rel_dev.abs().max())
-print(f"\nthe worst beads-3/4 row is bead 4 at G = 103, whose u_p last digit was pinned "
-      f"BY the printed derived value;\n  dropping it gives {T3_WORST_34_NOPIN:.3%} against "
-      f"{T3_WORST_34:.3%}, so nothing in this result turns on that repair")
+# Two cells of Table 3 were pinned by the column under test (bead 4 at G = 103,
+# u_p last digit smudged; bead 3 at G = 272, u_p last digit struck out). Those two
+# rows do not test the agreement. Report the metric without them.
+print(f"\nbead 4 at G = 103 and bead 3 at G = 272 have a u_p last digit set by the printed "
+      f"derived value, so those two rows do not test the agreement;\n  without them the worst "
+      f"beads-3/4 row is {T3_WORST_34_NOPIN:.3%} against {T3_WORST_34:.3%} with them")
 
 claims.value("table3_worst_dev_beads34", T3_WORST_34)
+claims.value("table3_worst_dev_beads34_free", T3_WORST_34_NOPIN)
 claims.value("table3_bead2_offset", abs(T3_B2_OFFSET))
 claims.value("table3_bead2_spread", T3_B2_SPREAD)
 claims.value("table3_bead4_offset", T3_B4_OFFSET)
@@ -718,6 +722,9 @@ brk(f"Table 3 bead 2 D_p set to the implied {_dp2} in", "table3_bead2_offset",
 for _f in (0.98, 1.02):
     brk(f"Table 3 bead 4 D_p {dp_ft[4] * 12} -> {dp_ft[4] * 12 * _f:.5f} in ({_f - 1:+.0%})",
         "table3_worst_dev_beads34", table3_metrics(dp_in={4: dp_ft[4] * 12 * _f})[0])
+for _f in (0.98, 1.02):
+    brk(f"Table 3 bead 4 D_p {dp_ft[4] * 12} -> {dp_ft[4] * 12 * _f:.5f} in ({_f - 1:+.0%}), pinned rows left out",
+        "table3_worst_dev_beads34_free", table3_metrics(dp_in={4: dp_ft[4] * 12 * _f})[3])
 _up = float(t3[(t3.bead_no == 2) & (t3.G_lb_hr_ft2 == 270)].up_ft_s.iloc[0])
 brk(f"Table 3 u_p of bead 2 at G = 270 read {_up + 0.02:.2f} for {_up}", "table3_bead2_spread",
     table3_metrics(up={(2, 270): _up + 0.02})[2])
@@ -731,7 +738,9 @@ brk(f"Table 3 bead 4 D_p set to the implied {T3_B4_DP:.5f} in", "table3_bead4_of
 
 # %% [markdown]
 # **A printed defect, reported and not repaired.** Beads 3 and 4 recompute to
-# within 0.79 % across nine rows. Bead size 2's four rows are *all* off by the
+# within 0.79 % across nine rows. Two of those nine rows have a last digit of $u_p$
+# that was set by the printed column, so they do not test the 0.79 %; the worst
+# row without them is printed above. Bead size 2's four rows are *all* off by the
 # same amount, and the peak-to-peak spread about that offset is forty-five times
 # smaller than the offset itself. Reading noise cannot do that. A single wrong
 # constant can: Table 3's $u_p/D_p^{0.5}$ column for bead size 2 was evaluated with
@@ -770,9 +779,11 @@ brk(f"Table 3 bead 4 D_p set to the implied {T3_B4_DP:.5f} in", "table3_bead4_of
 #
 # - **p. 225, in words:** *"There are several independent sources of evidence which
 #   indicate that the velocity associated with the continuous phase is proportional
-#   to the square root of the particle diameter."*, that is $u_e \sim D_p^{0.5}$,
-#   and it is the paper's own summary of the argument that produces its equations
-#   (13) and (14) from the constant-Reynolds-number postulate and eq. (12).
+#   to the square root of the particle diameter."*, that is $u_e \sim D_p^{0.5}$
+#   if this velocity is $u_e$. The sentence follows the argument of equations (12)
+#   to (14). As evidence the paper then names equation (1), rearranged to the
+#   velocity of the discontinuous phase, and the wall particle velocities of
+#   Figure 5.
 #
 #   **A note on the symbol, because this page cites the paper closely.**
 #   Equation (13) itself is printed as $u_t \sim D_p^{0.5}$, not $u_e$: eq. (12) on
@@ -821,7 +832,20 @@ print(f"  => u_mf ~ D_p^{UMF_EXP_2PT:.4f}   (end points only, no fit)")
 print("the p. 225 sentence + 'no dependence on D_p' requires u_mf ~ D_p^0.5")
 print(f"gap = {UMF_EXP_GAP:.4f} +/- {UMF_EXP_SE:.4f}  ({UMF_EXP_GAP / UMF_EXP_SE:.1f} standard errors)")
 print(f"worst point off the power law: factor {UMF_RESID_FACTOR:.3f}")
-print(f"\nfor reference, the textbook limits: viscous u_mf ~ D_p^2, inertial u_mf ~ D_p^1")
+
+
+def ergun_umf_exponent(Ar, eps=0.42, a_visc=150.0, b_iner=1.75):
+    """Local exponent d ln u_mf / d ln D_p of the Ergun equation at a fixed void
+    fraction: a (1-eps)/eps^3 Re + 1.75/eps^3 Re^2 = Ar, Re ~ D_p u, Ar ~ D_p^3."""
+    a, b = a_visc * (1 - eps) / eps ** 3, b_iner / eps ** 3
+    Re = (-a + np.sqrt(a * a + 4 * b * Ar)) / (2 * b)
+    return float(3 * (a + b * Re) / (a + 2 * b * Re) - 1)
+
+
+ERGUN_VISCOUS = ergun_umf_exponent(1e-6)
+ERGUN_INERTIAL = ergun_umf_exponent(1e20)
+print(f"\nthe limits of the Ergun equation at one void fraction (0.42), computed: "
+      f"viscous u_mf ~ D_p^{ERGUN_VISCOUS:.4f}, inertial u_mf ~ D_p^{ERGUN_INERTIAL:.4f}")
 
 # The intercepts are Lewis, Gilliland and Bauer's, 0.0061 to 0.0224 in. Is the
 # contradiction better or worse over THAT size range? Local (two-point) exponents:
@@ -836,9 +860,15 @@ for i in range(len(order) - 1):
     print(f"  beads {order[i]}->{order[i + 1]} ({dp_um[i]:.0f}->{dp_um[i + 1]:.0f} um): "
           f"u_mf ~ D_p^{loc:.4f}{over}")
 print(f"the local exponent is nowhere near 0.5, but it is not uniform either: it runs from "
-      f"{min(LOCAL):.2f} to {max(LOCAL):.2f}\nacross the bead range, which is what a bed crossing "
-      f"out of the viscous regime does. The gap is an order-of-magnitude statement, not a local one.")
+      f"{min(LOCAL):.2f} to {max(LOCAL):.2f}\nacross the bead range, so the five numbers do not "
+      f"follow one power law.")
 
+claims.value("ergun_exponent_viscous", ERGUN_VISCOUS, rtol=1e-6)
+claims.value("ergun_exponent_inertial", ERGUN_INERTIAL, rtol=1e-6)
+brk("Ergun exponents read at Ar = 1e3 instead of at the limits", "ergun_exponent_viscous",
+    ergun_umf_exponent(1e3))
+brk("Ergun exponents read at Ar = 1e3 instead of at the limits", "ergun_exponent_inertial",
+    ergun_umf_exponent(1e3))
 claims.value("umf_exponent", UMF_EXPONENT)
 claims.value("umf_exponent_gap", UMF_EXP_GAP)
 claims.value("umf_exponent_gap_in_se", UMF_EXP_GAP / UMF_EXP_SE)
@@ -848,6 +878,14 @@ claims.value("local_exponent_beads4to3", LOCAL[1])
 claims.value("local_exponent_beads3to2", LOCAL[2])
 claims.value("local_exponent_beads2to1", LOCAL[3])
 claims.value("dp_range_ratio", dp_um[-1] / dp_um[0])
+LGB_RATIO = lgb_hi / lgb_lo
+claims.value("lgb_size_min_um", lgb_lo, rtol=0.01, unit="um")
+claims.value("lgb_size_max_um", lgb_hi, rtol=0.01, unit="um")
+brk("LGB size range read 0.0122 to 0.0224 in. instead of 0.0061 to 0.0224", "lgb_size_min_um", 2 * lgb_lo)
+brk("LGB size range read 0.0061 to 0.0112 in. instead of 0.0061 to 0.0224", "lgb_size_max_um", lgb_hi / 2)
+claims.value("lgb_range_ratio", LGB_RATIO, rtol=0.01)
+brk("LGB size range read 0.0122 to 0.0224 in. instead of 0.0061 to 0.0224", "lgb_range_ratio",
+    lgb_hi / (2 * lgb_lo))
 brk(f"smallest bead ({dp_um[0]:.0f} um) dropped from the bead range", "dp_range_ratio",
     dp_um[-1] / dp_um[1])
 for _lab, _kw in [("Re_mf list assigned to beads 1..5 instead of 5..1", dict(res=re_mf[::-1])),
@@ -870,13 +908,15 @@ brk(f"Re_mf of bead 3 read {_rb[2]:.1f} for {re_mf[2]} (decimal slip)", "local_e
     float(np.diff(np.log(_rb))[1] / np.diff(_x)[1] - 1))
 
 # %% [markdown]
-# $u_{mf} \propto D_p^{1.51}$ is exactly where a real bed with $Re_{mf}$ crossing
-# from 0.014 to 12.2 should sit, between the viscous $D_p^{2}$ and the inertial
-# $D_p^{1}$ limits, which is why the single power law leaves a residual as large as
-# a factor 1.39. What it is *not* is $D_p^{0.5}$. The p. 225 sentence, the claim
-# that $u_{mf}/u_e$ is independent of particle size, and the five printed Reynolds
-# numbers cannot all be true if the velocity of the p. 225 sentence is $u_e$: the
-# exponent gap is one full unit.
+# $u_{mf} \propto D_p^{1.51}$ lies between the two limits of the Ergun equation at one
+# void fraction, $D_p^{2}$ for viscous and $D_p^{0.5}$ for inertial flow (computed
+# above). These beds are far from the inertial limit: the largest $Re_{mf}$ of the
+# five printed values is below the value of about 40 at which the paper puts the
+# transition to turbulent flow (p. 221). The single power law leaves a residual as
+# large as a factor 1.39; its cause is not established here. The exponent is *not*
+# 0.5. The p. 225 sentence, the claim that $u_{mf}/u_e$ is independent of particle
+# size, and the five printed Reynolds numbers cannot all be true if the velocity of
+# the p. 225 sentence is $u_e$: the exponent gap is one full unit.
 #
 # **Does it get better over the size range the intercepts actually come from?** No,
 # and it is worth checking rather than assuming. Lewis, Gilliland and Bauer's four
@@ -887,8 +927,7 @@ brk(f"Re_mf of bead 3 read {_rb[2]:.1f} for {re_mf[2]} (decimal slip)", "local_e
 # which is the caveat below rather than a sharpening of the claim.
 #
 # The standard error above is on the regression slope alone. The single power law
-# is itself a poor description, the worst point is off it by a factor 1.39, which
-# is exactly what a bed whose $Re_{mf}$ crosses from 0.014 to 12.2 should do, so
+# is itself a poor description, the worst point is off it by a factor 1.39, so
 # read the gap as an order-of-magnitude statement about the exponent rather than a
 # formal hypothesis test. The two-point estimate, which uses no fit at all, gives
 # the same answer.
@@ -897,9 +936,12 @@ brk(f"Re_mf of bead 3 read {_rb[2]:.1f} for {re_mf[2]} (decimal slip)", "local_e
 # of particle sizes *"needs further verification"* (p. 225), and the $D_p^{0.5}$ of
 # equation (13) rests on that extension. If $u_e \sim D_p^{0.5}$ is right, then
 # $u_{mf}/u_e$ must change by a factor $(848/55)^{1.0} = 15$ across their own bead
-# range, which does not fit the four printed ratios, 0.85, 0.69, 0.83, 0.87, spanning
-# a factor 1.26. **This page takes the ratios, because they rest on measured pressure
-# drops and the $D_p^{0.5}$ rests on an assumed constant Reynolds number.** They are
+# range, and by about 3.7 across Lewis, Gilliland and Bauer's sizes if the same
+# exponent holds there. The four printed ratios for those sizes, 0.85, 0.69, 0.83,
+# 0.87, span a factor 1.26. **This page takes the ratios, because they rest on
+# measured pressure drops. Equation (13) rests on an assumed constant Reynolds
+# number, and the other evidence that the paper names for $D_p^{0.5}$ is about the
+# bubbles and the particles at the wall.** They are
 # not direct measurements of $u_e$: each is an extrapolated intercept over a calculated
 # $u_{mf}$.
 #
@@ -991,6 +1033,9 @@ brk(_r1, "ue_excess_max", 1 / _ones.min() - 1)
 _rv = r_vals.copy(); _rv[1] = 0.89
 brk(f"printed ratio {r_vals[1]} read {_rv[1]}", "printed_ratio_spread", _rv.max() / _rv.min())
 claims.value("Y_at_10umf_excess", 1 / Y10 - 1)
+claims.value("Y_at_10umf_excess_lowest_ratio", 1 / Y(10.0, R_MIN) - 1)
+brk("u_mf/u_e forced to 1.0 (equation (3) as printed)", "Y_at_10umf_excess_lowest_ratio",
+    1 / Y(10.0, 1.0) - 1)
 brk("u_mf/u_e forced to 1.0 (equation (3) as printed)", "Y_at_2umf", Y(2.0, 1.0))
 brk("u_mf/u_e forced to 1.0 (equation (3) as printed)", "Y_at_10umf_excess", 1 / Y(10.0, 1.0) - 1)
 
@@ -1228,9 +1273,9 @@ up = t3.up_ft_s.to_numpy()
 dpv = np.array([dp_ft[b] for b in t3.bead_no])
 
 
-def ln_scatter(n, y=y5):
+def ln_scatter(n, y=y5, dpvec=dpv):
     """Residual standard deviation of ln(dPke/L) against ln(u_p / D_p^n)."""
-    xx = np.log(up) - n * np.log(dpv)
+    xx = np.log(up) - n * np.log(dpvec)
     s, c = np.polyfit(xx, np.log(y), 1)
     return float(np.std(np.log(y) - (s * xx + c), ddof=2))
 
@@ -1272,6 +1317,24 @@ print(f"worst point off that line     : factor "
       f"{np.exp(np.abs(np.log(y5) - (slope5 * (np.log(up) - 0.5 * np.log(dpv)) + icpt5)).max()):.3f}")
 
 claims.value("fig5_null_gain", FIG5_NULL_GAIN)
+
+
+def null_gain_shift_bead2(factor):
+    """Relative change of fig5_null_gain when bead 2's diameter is ``factor`` times
+    its Table 1 value (the metric compares n = 0.5 with n = 0 and fits no power)."""
+    dpx = dpv * np.where(t3.bead_no.to_numpy() == 2, factor, 1.0)
+    return float(ln_scatter(0.0) / ln_scatter(0.5, dpvec=dpx) / FIG5_NULL_GAIN - 1.0)
+
+
+_f_b2 = 0.0160 / 0.0148
+SHIFT_B2_FOUND, SHIFT_B2_30 = null_gain_shift_bead2(_f_b2), null_gain_shift_bead2(1.3)
+print(f"fig5_null_gain moves by {SHIFT_B2_FOUND:+.1%} when bead 2's diameter is {_f_b2 - 1:.1%} too "
+      f"large (the defect found above) and by {SHIFT_B2_30:+.1%} when it is 30 % too large; "
+      f"its tolerance is {claims.metrics['fig5_null_gain']['rtol']:.0%}")
+claims.value("fig5_null_gain_shift_b2_found", SHIFT_B2_FOUND, rtol=0.02)
+claims.value("fig5_null_gain_shift_b2_30", SHIFT_B2_30, rtol=0.02)
+brk("bead 2 diameter left at its Table 1 value", "fig5_null_gain_shift_b2_found", null_gain_shift_bead2(1.0))
+brk("bead 2 diameter left at its Table 1 value", "fig5_null_gain_shift_b2_30", null_gain_shift_bead2(1.0))
 claims.value("fig5_n_best", N_BEST)
 claims.value("fig5_half_cost", FIG5_HALF_COST)
 claims.value("fig5_n_interval_lo", FIG5_N_LO)
@@ -1302,8 +1365,9 @@ brk(_lab5, "fig5_n_interval_width", _f5[3] - _f5[2])
 # of freedom, the exponent is mostly being asked to line up three groups, not to
 # resolve a physical scaling. *"The square root of the particle diameter correlates
 # the data"* is supported. *Why* it should be the square root is not tested by
-# Figure 5, and it is worth noting that the same three-point degeneracy is why the
-# collapse metric could not have caught the bead-2 defect found above.
+# Figure 5. The collapse metric `fig5_null_gain` compares $n = 0.5$ with $n = 0$ and
+# fits no power. A bead-2 diameter that is 8 % too large, the defect found above, moves
+# it by 3 %, inside its 5 % tolerance. A diameter 30 % too large moves it by 9 %.
 #
 # ### 5b. Two checks on Table 3's $\Delta P_{ke}/L$ column
 #
@@ -1406,8 +1470,8 @@ brk(f"Table 3 dPke/L of bead {int(_bw[0])} at G = {_bw[1]:.0f} raised 30 %",
 # Now the pymrm solve. The reference case is bead size 3 at its lowest bubbling
 # run, $\Delta P_{mf} = 40.7$ in. H₂O, $L_{mf} = 24.6$ in., $G = 66.0$
 # lb/(hr)(ft²), because that is a *deep* bed at the lowest of these velocities
-# that clears the mean threshold at both air temperatures, and equation (1) is still
-# inside its range there. The bed is given $u_e = u_{mf}/0.81$, the mean printed ratio; for this bead that
+# that clears the mean threshold at both air temperatures, and the bubble fraction of
+# the model is still well below 1 there (0.19 at the surface). The bed is given $u_e = u_{mf}/0.81$, the mean printed ratio; for this bead that
 # is an assumption (section 4).
 
 # %%
@@ -1477,6 +1541,11 @@ d_incompressible = a_exp * (u_top - u_e_meas)
 LF_INCOMPRESSIBLE = eq1_single_uf()
 EQ1_OVERPREDICTION = float(LF_INCOMPRESSIBLE / LF_OVER_LMF - 1.0)
 P_MEAN = 0.5 * (PATM + P_BOT)
+DELTA_SURFACE = float(bed.delta(PATM))
+print(f"bubble fraction at the bed surface (largest in the bed): {DELTA_SURFACE:.3f}")
+claims.value("delta_surface_ref", DELTA_SURFACE)
+brk("u_e = u_mf/0.5 instead of u_mf/0.81", "delta_surface_ref",
+    float(reference_bed(r=0.5)[0].delta(PATM)))
 
 
 def eq1_deviation(P, x=None, a=a_exp):
@@ -1509,8 +1578,10 @@ print(f"     pymrm vs closed form     : {abs(Lf_pymrm - Lf_exact) / Lf_exact:.3e
 print(f"distributor face pressure from compute_boundary_values minus P_top + w L_mf: "
       f"below 1e-9 of the bed pressure drop (here {FACE_GAP:.1e})")
 print(f"\nL_f/L_mf compressible  = {LF_OVER_LMF:.5f}")
-print(f"L_f/L_mf from eq. (1) with u_f read at the bed surface = {LF_INCOMPRESSIBLE:.5f} "
-      f"({EQ1_OVERPREDICTION:+.2%})")
+print(f"L_f/L_mf from eq. (1) with u_e in the place of u_mf and u_f read at the bed surface "
+      f"= {LF_INCOMPRESSIBLE:.5f} ({EQ1_OVERPREDICTION:+.2%})")
+EQ1_AS_PRINTED = eq1_single_uf(r=1.0)
+print(f"L_f/L_mf from eq. (1) as printed, with u_mf and u_f at the surface = {EQ1_AS_PRINTED:.5f}")
 print(f"  with u_f at the mean bed pressure {EQ1_AT_MEAN:+.2%}, at the distributor "
       f"{EQ1_AT_DISTRIBUTOR:+.2%}")
 print("  error with u_f at the surface, by u_f/u_mf: "
@@ -1529,7 +1600,10 @@ print(f"\nexpansion ratio L_f/L_mf = {LF_OVER_LMF:.5f}: had Table 3's L meant L_
       f"measured mean deviation is {cross.dev.mean():+.2%}. So L there is L_mf.")
 
 claims.value("Lf_over_Lmf", LF_OVER_LMF)
-claims.value("eq1_overprediction", EQ1_OVERPREDICTION)
+claims.value("eq1_overprediction", EQ1_OVERPREDICTION, note="eq. (1) with u_e in the place of u_mf")
+claims.value("eq1_as_printed_Lf_over_Lmf", EQ1_AS_PRINTED, note="eq. (1) with u_mf, u_f at the surface")
+brk("eq. (1) coefficient 0.065 -> 0.078 (+20 %)", "eq1_as_printed_Lf_over_Lmf",
+    eq1_single_uf(a=a_exp * 1.2, r=1.0))
 claims.value("eq1_mean_pressure_worst", EQ1_MEAN_WORST,
              note="u_f read at the mean bed pressure, u_f/u_mf = 1.4 to 2.0")
 claims.value("eq1_distributor_error", EQ1_AT_DISTRIBUTOR, note="u_f read at the distributor")
@@ -1655,7 +1729,7 @@ ax[1].invert_yaxis(); ax[1].set_xlabel(r"$u/u_{mf}$, -"); ax[1].set_title("super
 ax[1].legend(fontsize=7)
 ax[2].plot(sol["delta"], s_ref, "C0")
 ax[2].axvline(d_incompressible, color="C3", ls="--",
-              label="eq. (1), $u_f$ at the surface")
+              label="eq. (1) with $u_e$, $u_f$ at the surface")
 ax[2].invert_yaxis(); ax[2].set_xlabel(r"bubble fraction $\delta$, -")
 ax[2].set_title("expansion"); ax[2].legend(fontsize=7)
 plt.show()
@@ -1671,16 +1745,18 @@ plt.show()
 #    $u_e-u_{mf}$ that the mean intercept gives, so the expansion of the gas is smaller
 #    than the intercept effect but not negligible beside it. A test of equation (3)
 #    has to say where $u_f$ is evaluated.
-# 2. Equation (1) with $u_f$ read at the bed surface over-predicts the expansion, by
-#    4.2 % at the reference run; with $u_f$ at the mean bed pressure it is within about
+# 2. Equation (1) with $u_e$ in the place of $u_{mf}$, and $u_f$ read at the bed surface,
+#    over-predicts the expansion of this model by 4.2 % at the reference run; with $u_f$ at the mean bed pressure it is within about
 #    0.2 % from 1.4 to $2u_{mf}$, and with $u_f$ at the distributor it is 3.8 % low. The
 #    paper does not say where it reads $u_f$. The error of the surface reading grows
 #    with velocity (printed above), because the change of $u_f$ across the bed is
-#    proportional to $u_f$ and $L_f/L_{mf} = 1/(1-\delta)$ amplifies it.
+#    proportional to $u_f$ and $L_f/L_{mf} = 1/(1-\delta)$ amplifies it. The
+#    coefficient 0.065 belongs to $u_f-u_{mf}$; using it with $u_f-u_e$ is an
+#    assumption. As printed, equation (1) gives $L_f/L_{mf} = 1.42$ for this run.
 # 3. There is a band of superficial velocities, exactly as wide as the bed's own
 #    pressure ratio, in which the top of the bed bubbles and the bottom does not.
-#    That band sits astride the bubbling threshold, which is where the Figure-3
-#    intercepts are extrapolated to. The model has no $\Delta P_{ke}$, so it does not
+#    With $u_f$ read at the surface the band starts at $u_e$, the threshold that the
+#    Figure-3 intercepts are extrapolated to, and ends 10 % above it. The model has no $\Delta P_{ke}$, so it does not
 #    give the curvature of Figure 3 itself, for which the paper names two causes:
 #    particle rotation due to the wall, and gas expansion.
 #
@@ -1688,20 +1764,20 @@ plt.show()
 #
 # One more internal check, and it is the sharpest limit on the paper's own logic.
 # Equation (1) is linear in $(u_f - u_{mf})$, so $\delta = 1$, a bed of pure
-# bubbles, at a finite velocity. That velocity is $D_p^{0.5}/0.065$, which is
-# *also* the bubble velocity equation (4) deduces. The two are the same number
-# because $u_b = (u_f-u_{mf})/\delta$.
+# bubbles, at a finite velocity. There the excess velocity $u_f - u_{mf}$ is
+# $D_p^{0.5}/0.065$, which is *also* the bubble velocity equation (4) deduces. The
+# two are the same number because $u_b = (u_f-u_{mf})/\delta$.
 
 # %%
-def eq4_limits(coeff=PRINTED["eq1_coefficient"]):
+def eq4_limits(coeff=PRINTED["eq1_coefficient"], T=T_PAPER):
     """Per bead: eq. (4)'s bubble velocity, the velocity at which eq. (1) gives
-    delta = 1, and how far Table 2's fastest run goes past it."""
+    delta = 1, and how far Table 2's fastest run goes past it, for air at ``T``."""
     rows = []
     for b in sorted(t1.bead_no):
         dpb = float(t1[t1.bead_no == b].dp_micron.iloc[0]) * 1e-6
         ub_ft = np.sqrt(dpb / FT) / coeff                               # ft/s, eq. (4)
-        umf_b = PRINTED[f"Re_mf_bead{b}"] * mu_air(T_PAPER) / (dpb * rho_air(T_PAPER))
-        x_hi = excess_ratio(t2[t2.bead_no == b].G_lb_hr_ft2.max(), b, T_PAPER)
+        umf_b = PRINTED[f"Re_mf_bead{b}"] * mu_air(T) / (dpb * rho_air(T))
+        x_hi = excess_ratio(t2[t2.bead_no == b].G_lb_hr_ft2.max(), b, T)
         rows.append(dict(bead=int(b), u_b_eq4_ft_s=ub_ft, u_mf_ft_s=umf_b / FT,
                          u_at_delta_1_over_umf=1 + ub_ft * FT / umf_b,
                          max_run_u_over_umf=x_hi, overshoot=x_hi / (1 + ub_ft * FT / umf_b)))
@@ -1729,19 +1805,26 @@ UP_OVER_UB = float(cmp.ratio.max())
 print(f"\nparticles at the wall move up to {UP_OVER_UB:.2f}x faster than the bubbles that "
       f"are supposed to be dragging them")
 claims.value("eq1_overshoot", EQ1_OVERSHOOT)
+claims.value("eq1_overshoot_min", float(lim.overshoot.min()))
+EQ1_OVERSHOOT_70F = float(eq4_limits(T=T_ROOM).overshoot.max())
+print(f"the same largest ratio with air at 70 F: {EQ1_OVERSHOOT_70F:.1f}")
+claims.value("eq1_overshoot_70F", EQ1_OVERSHOOT_70F)
 claims.value("up_over_ub_eq4", UP_OVER_UB,
              note="exactly linear in eq. (1)'s coefficient, so its break row only rescales it")
 _c12 = PRINTED["eq1_coefficient"] * 1.2
 _lab = f"eq. (1) coefficient {PRINTED['eq1_coefficient']} -> {_c12:.3f} (+20 %)"
 brk(_lab, "eq1_overshoot", float(eq4_limits(_c12).overshoot.max()))
+brk(_lab, "eq1_overshoot_min", float(eq4_limits(_c12).overshoot.min()))
+brk(_lab, "eq1_overshoot_70F", float(eq4_limits(_c12, T=T_ROOM).overshoot.max()))
 brk(_lab, "up_over_ub_eq4", float(wall_vs_bubble(_c12).ratio.max()))
 
 # %% [markdown]
 # Equation (4) is the paper's cleanest-looking result, a bubble velocity that
 # depends on nothing but particle size. It is obtained by dividing an expansion
-# correlation by equation (3), and the expansion correlation is linear, so it is
-# only meaningful while $\delta \ll 1$. Table 2's own runs go an order of magnitude
-# past the point where it predicts $\delta = 1$. And the paper's own Fastax
+# correlation by equation (3), and the expansion correlation is linear, so it
+# must fail before $\delta$ reaches 1. The
+# paper gives no range for it. The fastest runs of Table 2 lie 2.3 to 11.8 times above
+# the velocity at which it predicts $\delta = 1$. And the paper's own Fastax
 # measurements have particles at the wall moving several times faster than the
 # bubbles equation (4) gives, which the authors touch on and never quantify. Their
 # sentence, quoted exactly, is about the *number of collisions*, not the bubble
@@ -1954,10 +2037,10 @@ print(f"u_mf/u_e forced to 1 moves   excess_velocity_spread {EXCESS_SPREAD:.5f} 
 #
 # **What the Table 3 claims cannot see.**
 #
-# - `fig5_null_gain` cannot detect a wrong particle diameter common to a whole
-#   bead size, because a per-bead constant is absorbed by the fitted power of
-#   $D_p$. That is the same degeneracy that makes the exponent unidentifiable, and
-#   it is why the bead-2 defect is found by the recomputation, not by the collapse.
+# - `fig5_null_gain` does not flag the bead-2 defect. An 8 % error in one diameter
+#   moves it by 3 %, and the metric stays inside its 5 % tolerance. A larger error,
+#   for example 30 % for bead 2, moves it by 9 % and out of the tolerance. The bead-2
+#   defect is found by the recomputation, not by the collapse.
 # - `fig5_null_gain` also cannot detect a transcription error in the
 #   $\Delta P_{ke}/L$ column itself: section 5b measures the drift from a $+30$ %
 #   error in each single cell, and most of them sit inside the claim's own 5 %
@@ -1993,8 +2076,8 @@ PROSE = [("15 %", "ue_excess_min"), ("45 %", "ue_excess_max"),
          ("1.4", "local_exponent_beads4to3"), ("18 %", "excess_at_2umf_lowest_ue"),
          ("82 %", "excess_at_2umf_highest_ue"),
          ("0.8", "local_exponent_beads2to1"), ("15", "dp_range_ratio"),
-         ("1.26", "printed_ratio_spread"), ("0.47", "fig5_n_interval_lo"),
-         ("0.77", "fig5_n_interval_hi"), ("3 %", "fig5_half_cost"),
+         ("1.26", "printed_ratio_spread"), ("3.7", "lgb_range_ratio"), ("10.5", "eq1_overshoot_70F"), ("155", "lgb_size_min_um"), ("569", "lgb_size_max_um"), ("5 %", "Y_at_10umf_excess_lowest_ratio"), ("1.42", "eq1_as_printed_Lf_over_Lmf"), ("0.19", "delta_surface_ref"), ("11.8", "eq1_overshoot"), ("2.3", "eq1_overshoot_min"), ("0.47", "fig5_n_interval_lo"),
+         ("0.77", "fig5_n_interval_hi"), ("3 %", "fig5_half_cost"), ("3 %", "fig5_null_gain_shift_b2_found"), ("9 %", "fig5_null_gain_shift_b2_30"),
          ("31 %", "postulate_excess_at_2umf"), ("under 3 %", "Y_at_10umf_excess"),
          ("5.4 %", "bead3_pin_13p8_dev"), ("0.35 %", "bead3_others_worst_dev"),
          ("10 %", "partial_bubbling_window_width"), ("20.5 %", "excess_velocity_spread_70F"),
@@ -2039,10 +2122,12 @@ claims.report();   # the semicolon keeps the notebook from echoing the payload
 # four particle sizes and on a constant dense-phase flow, which nothing here tests.
 #
 # **A range of validity for equation (4).** The bubble velocity
-# $D_p^{0.5}/0.065$ looks like the paper's cleanest result and is quoted as such.
+# $D_p^{0.5}/0.065$ looks like the paper's cleanest result.
 # It is an expansion correlation divided by equation (3), the correlation is
-# linear in $(u_f-u_{mf})$, and it reaches $\delta = 1$ at exactly that velocity.
-# Table 2's own runs go an order of magnitude past it.
+# linear in $(u_f-u_{mf})$, and it reaches $\delta = 1$ when the excess velocity
+# $u_f-u_{mf}$ equals that bubble velocity.
+# The fastest runs of Table 2 lie 2.3 to 11.8 times above the velocity at which it
+# predicts $\delta = 1$.
 #
 # The pymrm machinery earns its place on the gas expansion only, and not as the only
 # route: the equation separates, so the closed form gives these numbers and agrees
@@ -2059,7 +2144,7 @@ claims.report();   # the semicolon keeps the notebook from echoing the payload
 # bubbling-bed models start from, the number to carry from this page is $Y$. At
 # $u_0 = 2u_{mf}$ equation (3) assigns 31 % more gas to the bubbles than the mean
 # printed ratio allows (18 % to 82 % for the single ratios), if the dense phase keeps the constant flow $u_e$. On the same
-# assumption the error is under 3 % at $10u_{mf}$, but nothing on this page tests that
+# assumption the error at $10u_{mf}$ is under 3 % for the mean ratio and 5 % for the lowest one, but nothing on this page tests that
 # assumption, so do not take equation (3) as accurate at high velocity on this evidence.
 # Two things follow:
 #
@@ -2070,6 +2155,14 @@ claims.report();   # the semicolon keeps the notebook from echoing the payload
 # - a bubble size *fitted* through this split absorbs the error. `E2.1`'s
 #   bubble diameter is a fitted effective diameter, and its page says so. Do not
 #   read a $Y$-corrected $d_b$ as a physical bubble.
+#
+# The ratios are for particles of 155 to 569 µm. The paper bases its work on particles
+# *"within a limited range of sizes"* and limits *"all statements and conclusions"* to
+# these conditions (p. 220). Geldart (1973, p. 286) says that in group B powders, which
+# contain most materials of mean size 40 to 500 µm and density 1.4 to 4 g/cm³, bubbles start
+# to form *"at or only slightly above minimum fluidization velocity"*. Where bubbling
+# starts closer to $u_{mf}$ than these ratios say, $Y$ is closer to 1. Use a measured
+# start of bubbling for your own particles if you have one.
 #
 # **If you are extracting numbers from a 1950s scan**, the transferable method here
 # is the arithmetic pin. Four digits of Table 2 were decided not by looking harder
@@ -2110,8 +2203,9 @@ claims.report();   # the semicolon keeps the notebook from echoing the payload
 #   (section 4) stands beside Toomey's reply.
 # - **It cannot tell whether the dense-phase flow stays constant.** The paper reports no
 #   measured bubble flow, and the straight lines fit a fixed share as well (section 4).
-# - **It cannot test the paper's heat-transfer or energy-dissipation argument.**
+# - **It cannot test the paper's energy-dissipation argument.**
 #   Equations (5) to (10) end in $\Delta P_{ke}$, which this page does not model.
+#   The paper leaves its heat-transfer data to a later paper (p. 220).
 # - **Tier 2, not 6.** Unlike `E2.1`, this page works with numbers from an experimental
 #   paper: tables and intercepts read off a microfilm scan. Some of the columns are
 #   probably calculated or fitted (sections 1 and 4), and no independent dataset was

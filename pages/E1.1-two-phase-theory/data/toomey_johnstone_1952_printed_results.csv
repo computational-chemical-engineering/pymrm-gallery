@@ -6,7 +6,7 @@
 # labels: "the Reynolds number for the fixed beds of the glass beads used in
 # this work were 0.014, 0.095, 0.55, 2.88, and 12.2" (journal page 221). The
 # assignment to bead sizes 5,4,3,2,1 (smallest first) is an INFERENCE from the
-# ordering and is flagged as such; nothing else in the paper labels them.
+# ordering and is flagged as such; the u_mf points in Figure 3 confirm it for bead sizes 2, 3 and 4.
 symbol,value,units,where_printed,description,flags
 Re_mf_bead5,0.014,-,"p. 221 col. 1","Reynolds number D_p u_mf rho_g / mu_g of the fixed bed at incipient fluidisation",bead_assignment_inferred_from_ascending_order
 Re_mf_bead4,0.095,-,"p. 221 col. 1","Reynolds number of the fixed bed at incipient fluidisation",bead_assignment_inferred_from_ascending_order

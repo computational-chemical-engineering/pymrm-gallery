@@ -13,9 +13,9 @@
 # size; the sidecar names the four cells that identity decided.
 # flags: semicolon-separated tokens; empty means a clean read.
 bead_no,dp_in,G_lb_hr_ft2,dPmf_inH2O,Lmf_in,dPke_over_dPmf,flags
-1,0.0334,929,44.3,25.0,0.160,
+1,0.0334,919,44.3,25.0,0.160,
 1,0.0334,716,44.3,25.0,,ratio_last_two_digits_blotted_0.06x
-1,0.0334,466,44.3,25.0,0.077,
+1,0.0334,486,44.3,25.0,0.077,G_middle_digit_smudged
 2,0.0148,1542,23.9,14.0,,ratio_last_digit_blotted_0.09x
 2,0.0148,1198,23.9,14.0,,ratio_last_digit_blotted_0.15x
 2,0.0148,968,23.9,14.0,,ratio_last_two_digits_blotted_0.1xx

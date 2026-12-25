@@ -36,8 +36,8 @@ acquisition:
 
     HOW THE AMBIGUOUS DIGITS WERE DECIDED - by arithmetic, not by glyph shape.
     dP_mf/L_mf must be the same for every run on one bead size, because it is the
-    weight of the solids per unit bed volume and the inventory was not changed
-    within a size. Across the 41 runs that ratio is constant to 0.5 %, and it
+    weight of the solids per unit bed volume. The bed depth changes within a size
+    (9.4 to 24.8 in. for bead 3) and drops out of the ratio. Across the 41 runs that ratio is constant to 0.5 %, and it
     decides four cells that the render leaves open:
 
       bead 3, G = 988   : L_mf is 13.0, not 13.8 (13.8 would put the ratio 5.4 %
@@ -65,6 +65,10 @@ acquisition:
       ratio_last_digit_blotted_0.09x       the leading digits are readable, the
                                            last is not; the cell is still empty
       ratio_..._smudged                    read, but with reduced confidence
+      G_middle_digit_smudged               the mass velocity is read with reduced
+                                           confidence: bead 1 at G = 486 has a
+                                           middle digit without an ascender, and
+                                           466 is the alternative reading
 
     A PARTIAL RECOVERY EXISTS AND IS NOT WRITTEN INTO THIS FILE. Table 3 prints
     dP_ke/L for thirteen runs, and dividing by dP_mf/L_mf gives the same ratio,
