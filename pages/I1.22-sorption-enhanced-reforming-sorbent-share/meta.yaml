@@ -64,7 +64,7 @@ agreement: >
   coefficient of 10 W/(m2 K) and an activity from the printed catalyst masses and factor it comes back with an rms distance of 4.0 <!-- claim: fig5_rms_U10_without --> K
   without and 4.9 <!-- claim: fig5_rms_U10_with --> K with uptake. Both sets are carried through every result. The one measured run gives a range that
   the calculated shares with the larger activity lie inside and those with the smaller activity lie below; a larger clock difference between its two runs than the chosen one would reach them, so it does not settle the activity.
-  Most of the measured curves of Figs. 6 to 9 give a larger share than the model for the same feed, and the page does not settle why. The values are printed on the page and
+  The measured runs of Figs. 6 to 9 scatter around the model: for the same feed 11 <!-- claim: n12_above_clear --> of 17 <!-- claim: n12_runs --> give a clearly larger share and 4 <!-- claim: n12_below_clear --> a clearly smaller one, and the page does not settle why. The values are printed on the page and
   checked by CI.
 
 caveats: >

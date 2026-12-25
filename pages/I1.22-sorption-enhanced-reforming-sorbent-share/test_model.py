@@ -1,6 +1,7 @@
 """Fast checks of model.py for page I1.22 (GALLERY_OFFLINE=1, PYTHONPATH=shared)."""
 
 import sys
+import warnings
 from pathlib import Path
 
 import numpy as np
@@ -72,3 +73,19 @@ def test_wrong_use_is_refused(kin):
         M.bed_share(kin, 7.2, -1.0, T=723.15, **kw)
     with pytest.warns(UserWarning, match="isotherms"):
         M.share_limit(873.15)
+
+
+def test_units_outside_the_paper_warn(kin):
+    """A pressure in bar and a feed in mol/min warn; the base case does not."""
+    kw = dict(ratio=6.0, T=723.15, U0=None, k=0.2, n=(15, 30), t_end=600.0)
+    with pytest.warns(UserWarning, match="pressure"):
+        try:
+            M.bed_share(kin, 7.2, 14.8, F_CH4=M.F_BASE, P=4.457, **kw)
+        except ValueError:                  # the bed may not be full at this pressure; the warning comes first
+            pass
+    with pytest.warns(UserWarning, match="methane feed"):
+        M._check_feed_window(445.7, 60 * M.F_BASE)
+    with warnings.catch_warnings():
+        warnings.simplefilter("error", UserWarning)
+        M._check_feed_window(445.7, M.F_BASE)
+        assert M.bed_share(kin, 7.2, 14.8, F_CH4=M.F_BASE, P=445.7, **kw)["share"] > 0

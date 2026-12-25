@@ -478,6 +478,20 @@ def _check_temperature(T):
                       "companion paper's isotherms", stacklevel=3)
 
 
+WINDOW_MARGIN = 0.1                    # the pressures and feeds of the paper's runs, widened by this fraction, make the window of ``bed_share``
+
+
+def _check_feed_window(P, F):
+    """Warn for a pressure (kPa) or a methane feed (mol/s) outside the runs of the paper (``CONDITIONS``), widened by :data:`WINDOW_MARGIN`."""
+    runs = [Case(**kw) for kw in CONDITIONS.values()]
+    for what, value, unit, key in (("pressure", P, "kPa", "P"), ("methane feed", F, "mol/s", "F")):
+        values = [getattr(c, key) for c in runs]
+        lo, hi = (1 - WINDOW_MARGIN) * min(values), (1 + WINDOW_MARGIN) * max(values)
+        if not lo <= value <= hi:
+            warnings.warn(f"the {what} {value:g} {unit} is outside {lo:.3g} to {hi:.3g} {unit}, the range of the paper's runs; check the units",
+                          stacklevel=3)
+
+
 # codehealth: allow params -- physical state of the feed
 def share_limit(T=723.15, ratio=6.0, P=445.7, b=2.36e-4, n=3000):
     """Share of the CO2 held that stands for extra methane when reaction and uptake are infinitely fast.
@@ -542,6 +556,10 @@ def bed_share(kin, catalyst_g, sorbent_g, F_CH4, ratio, T, P, U0, k, t_end=600.0
         Linear driving force constant, 1/s.
     t_end : float
         End time, s.
+    m, b : float
+        Capacity (mol/kg) and affinity (1/Pa) of the isotherm.
+    activity : float
+        Factor on all rates: 1 for the reference catalyst of Xu and Froment, 2.246 for their fresh one.
 
     Returns
     -------
@@ -557,13 +575,16 @@ def bed_share(kin, catalyst_g, sorbent_g, F_CH4, ratio, T, P, U0, k, t_end=600.0
     Warns
     -----
     UserWarning
-        For a temperature outside 673 to 753 K, where the isotherm was not measured.
+        For a temperature outside 673 to 753 K, where the isotherm was not measured, and for a pressure or a methane feed
+        outside the range of the paper's runs (308 to 721.5 kPa, space times 5.37 to 17.89 g h/mol on 7.2 g of catalyst,
+        both widened by 10 %), which is what a pressure in bar or a feed in mol/min gives.
     """
     if min(catalyst_g, sorbent_g, F_CH4, ratio, T, P, k, m, b, activity) <= 0 or (U0 is not None and U0 < 0):
         raise ValueError("masses, feed, ratio, temperature, pressure and rate constants must be positive")
     if ratio < 2:
         raise ValueError("less than two H2O per CH4: complete conversion to CO2 is not possible")
     _check_temperature(T)
+    _check_feed_window(P, F_CH4)
     c = Case(ratio=ratio, T=T, P=P, F=F_CH4, rho_cat=catalyst_g / VOLUME / 1e3, rho_sorb=sorbent_g / VOLUME / 1e3,
              U0=U0, k=k, m=m, b=b, activity=activity)
     try:
@@ -722,18 +743,27 @@ _KEYS = {"Xss": "X_steady", "X60s_with": "X60", "t_half_s": "t_half", "extra_mmo
          "H2_per_extra_CH4": "H2_per_extra", "share_stop_5pct": "share5", "load_fraction_stop_5pct": "load5"}
 
 
-def fig69_curves(fig69, sorbent_g=14.8):
+READING_ERROR = 2.0          # points of enhancement, the sidecar of Figs. 6 to 9
+READING_ERROR_FIG8 = 4.0     # points of enhancement, Fig. 8
+T_CAPTION = 5.0              # K, the caption of Fig. 6 gives 455 +-5 C: curves that differ by less in T are one run
+
+
+def fig69_curves(fig69, sorbent_g=14.8, reading=0.0):
     """The curves of Figs. 6 to 9 that have a printed steady conversion: extra methane to 5 min and its share.
 
     The share is the extra methane over the isotherm load of ``sorbent_g`` (g) at the printed steady conversion.
     Each entry carries ``case``: the keyword arguments of the :class:`Case` for the same feed (activity and wall
-    coefficient are the caller's).
+    coefficient are the caller's). ``reading`` moves every enhancement point after t = 0 by that many reading
+    errors of the sidecar (:data:`READING_ERROR`, :data:`READING_ERROR_FIG8` for Fig. 8): -1 lowers them, +1 raises them.
     """
     out = []
     for (fig, level), g in fig69[fig69.X_ss_caption_pct.notna()].groupby(["figure", "level"]):
         x = float(g.X_ss_caption_pct.iloc[0]) / 100
         feed = feed_of(level if fig == 6 else TAU) * 6e4
-        low = area_to(g.t_min.to_numpy(), g.E_pct.to_numpy() / 100 * x, 5.0) * feed
+        t = g.t_min.to_numpy()
+        err = READING_ERROR_FIG8 if int(fig) == 8 else READING_ERROR
+        e = g.E_pct.to_numpy() + np.where(t > 0, reading * err, 0.0)
+        low = area_to(t, e / 100 * x, 5.0) * feed
         case = {6: dict(ratio=3.0, T=728.15, F=feed_of(level)), 7: dict(ratio=level, T=728.15, F=feed_of(TAU)),
                 8: dict(ratio=3.0, T=level + 273.15, F=feed_of(TAU)),
                 9: dict(ratio=3.0, T=730.65, F=feed_of(TAU), P=level)}[int(fig)]
@@ -741,6 +771,38 @@ def fig69_curves(fig69, sorbent_g=14.8):
                     "extra_low": low, "case": case,
                     "share_low": low / (sorbent_g * langmuir_load(x, level if fig == 7 else 3.0, level if fig == 9 else 445.72))})
     return out
+
+
+def run_ids(curves, t_tol=T_CAPTION):
+    """Run of each curve: curves with the same feed, steam ratio and pressure, and temperatures within ``t_tol`` K, are one run."""
+    def key(q):
+        c = q["case"]
+        return np.array([c["F"], c["ratio"], c.get("P", Case.P)]), c["T"]
+    ids = []
+    for i, q in enumerate(curves):
+        a, t = key(q)
+        same = [ids[j] for j in range(i) if np.allclose(key(curves[j])[0], a, rtol=1e-3) and abs(key(curves[j])[1] - t) <= t_tol]
+        ids.append(same[0] if same else max(ids, default=-1) + 1)
+    return ids
+
+
+def runs_against_model(fig69, calc, sorbent_g=14.8):
+    """Measured share against the calculated share, run by run, with the reading error of the sidecar.
+
+    ``calc`` is the calculated share of each curve of :func:`fig69_curves` (same order). A run is clearly above
+    when its share, made again with every enhancement point lowered by the reading error, is above the calculated share
+    in every figure where the run is drawn; clearly below when, with the points raised, it is below in every figure.
+    Returns the run ids and, per run, the smallest gap of the lowered share above the calculated share
+    (``above``) and the smallest gap of the calculated share above the raised share (``below``).
+    """
+    ids = run_ids(fig69_curves(fig69, sorbent_g))
+    calc = np.asarray(calc, dtype=float)
+    lo = np.array([q["share_low"] for q in fig69_curves(fig69, sorbent_g, reading=-1.0)])
+    hi = np.array([q["share_low"] for q in fig69_curves(fig69, sorbent_g, reading=+1.0)])
+    runs = sorted(set(ids))
+    above = np.array([np.min((lo - calc)[[i == r for i in ids]]) for r in runs])
+    below = np.array([np.min((calc - hi)[[i == r for i in ids]]) for r in runs])
+    return runs, above, below
 
 
 # codehealth: allow params -- all sources of the check table

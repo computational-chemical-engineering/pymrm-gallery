@@ -22,6 +22,6 @@ paper:
   open_access: false
   checked: '2026-12-25'
 blocker: null
-notes: 'Companion: Ding and Alpay (2000), CES 55, 3461-3474, doi 10.1016/s0009-2509(99)00596-5 (isotherm, LDF, heat transfer). Table 2 gives 3.87 g catalyst where the
+notes: 'CRITICAL PAGE (constants as printed do not give the calculated temperatures of Fig. 5): two fresh text checks with own solvers done 2026-12-25; Crossref shows no correction for either Ding and Alpay paper (looked 2026-12-25). Companion: Ding and Alpay (2000), CES 55, 3461-3474, doi 10.1016/s0009-2509(99)00596-5 (isotherm, LDF, heat transfer). Table 2 gives 3.87 g catalyst where the
   text says 7.2 g. Fig. 9 caption 445.5 C, text and Table 1 457.5 C.'
 updated: '2026-12-25'

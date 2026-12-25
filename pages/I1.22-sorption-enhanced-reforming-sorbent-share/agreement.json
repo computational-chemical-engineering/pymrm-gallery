@@ -110,6 +110,18 @@
       "basis": "chosen",
       "note": "relative change of the share, sorbent x 2, twelve runs"
     },
+    "n3_slow_min": {
+      "kind": "value",
+      "value": 0.07662085277643982,
+      "rtol": 0.05,
+      "note": "relative change of the share, sorbent x 2, k = 0.01 1/s, four input sets, 30 cells"
+    },
+    "n3_slow_max": {
+      "kind": "value",
+      "value": 0.198572698586702,
+      "rtol": 0.05,
+      "note": "the same runs"
+    },
     "n3_hydrogen_ratio_min": {
       "kind": "bound",
       "value": 1.9533479900341228,
@@ -299,18 +311,25 @@
       "rtol": 0.01,
       "note": "DIGITISED, Figs. 6 to 9"
     },
-    "n12_curves": {
+    "n12_runs": {
       "kind": "exact",
-      "value": 19,
+      "value": 17,
       "structural": true,
-      "note": "curves of Figs. 6 to 9 with a steady conversion printed in the caption"
+      "note": "runs of Figs. 6 to 9 with a steady conversion printed in the caption; curves with the same feed, steam ratio and pressure and temperatures within 5 K are one run"
     },
-    "n12_above": {
+    "n12_above_clear": {
       "kind": "exact",
-      "value": 15,
-      "margin": 0.002911583764199255,
-      "min_margin": 0.002,
-      "note": "measured share above the calculated share of the same feed, printed wall coefficient, activity 4.17, 30 cells"
+      "value": 11,
+      "margin": 0.013238121554341009,
+      "min_margin": 0.005,
+      "note": "runs whose measured share, with every enhancement point lowered by the reading error, lies above the calculated share in every figure where it is drawn; wall coefficient of Eqs. 10 and 11, activity 4.17, 30 and 60 cells"
+    },
+    "n12_below_clear": {
+      "kind": "exact",
+      "value": 4,
+      "margin": 0.02649246527798238,
+      "min_margin": 0.005,
+      "note": "runs whose measured share, with every enhancement point raised by the reading error, lies below the calculated share in every figure where it is drawn"
     },
     "n13_unequal_min": {
       "kind": "value",
@@ -576,13 +595,22 @@
     "n9_long_max": [
       "wall exchange not doubled with the doubled sorbent"
     ],
+    "n3_slow_min": [
+      "uptake constant 0.2 1/s in the slow-uptake runs"
+    ],
+    "n3_slow_max": [
+      "uptake constant 0.2 1/s in the slow-uptake runs"
+    ],
     "n12_meas_min": [
       "sensitivity: sorbent mass 17.0 g of Table 2 in the measured shares of Figs. 6 to 9"
     ],
     "n12_meas_max": [
       "sensitivity: sorbent mass 17.0 g of Table 2 in the measured shares of Figs. 6 to 9"
     ],
-    "n12_above": [
+    "n12_above_clear": [
+      "sensitivity: sorbent mass 17.0 g of Table 2 in the measured shares of Figs. 6 to 9"
+    ],
+    "n12_below_clear": [
       "sensitivity: sorbent mass 17.0 g of Table 2 in the measured shares of Figs. 6 to 9"
     ],
     "n13_unequal_min": [
@@ -605,7 +633,7 @@
     ]
   },
   "rows": {
-    "defined": 23,
-    "recorded": 23
+    "defined": 24,
+    "recorded": 24
   }
 }

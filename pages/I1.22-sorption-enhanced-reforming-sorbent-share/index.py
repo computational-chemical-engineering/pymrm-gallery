@@ -99,7 +99,7 @@ say("Steam reforming makes hydrogen from methane, CH4 + 2 H2O = CO2 + 4 H2, but 
 # space time (catalyst mass per methane fed) helps "overcoming kinetic limitation to reaction" (p. 3938), and that, to reach the same yield at a lower temperature than a
 # reactor without sorbent, catalyst and sorbent must be selected "such that the kinetics of reaction and the capacity of the adsorbent are in accord" (p. 3936). In words it also argues that at a low
 # space time "the reaction kinetics dictate a low production rate of CO2" and the advantages of in situ separation "will not be realised" (p. 3935), and that at high temperature "further enhancement of
-# conversion is difficult due to the relatively low adsorption affinity" (p. 3936). The catalyst result and the limit of this page give an account in moles of these two arguments. It refers to Sheikh, Kershenbaum and
+# conversion is difficult due to the relatively low adsorption affinity" (p. 3936). The catalyst result gives an account in moles of the first argument. The limit bears on the second in part: at 450 °C a larger affinity raises it, at 600 °C the conversion without sorbent sets it. It refers to Sheikh, Kershenbaum and
 # Alpay (1998), "Analytical basis for separation enhanced reaction in continuous flow processes", Chem. Eng. Sci. 53(16), 2933-2939, doi `10.1016/s0009-2509(98)00113-4`, for "analytical criteria for favourable
 # catalyst and adsorbent combinations"; that paper was not consulted for this page. We searched the whole text of the paper for moles of CO2 held or of extra methane per filling and for a variation of the amount of sorbent, and found
 # neither.
@@ -128,10 +128,10 @@ say("Steam reforming makes hydrogen from methane, CH4 + 2 H2O = CO2 + 4 H2, but 
 #
 # **Conflicts in the print, and how they are read.** (a) Eq. 8 has a plus sign before the reaction term; the notation (p. 3938) lists $H_{R}$ as "reaction heat" without a sign convention. With the heats as printed in Eqs. 1 to 3
 # (endothermic positive) the term would heat the bed, so it is read as heat released, which is what Fig. 5 shows. (b) Page 3932 prints
-# $r_{H_2} = 3(R_I+R_{III})+(R_{II}+R_{III})$, which equals $3R_I+R_{II}+4R_{III}$; the stoichiometry of Eqs. 1 to 3 gives $3R_I+4R_{II}+R_{III}$, used here. The printed form is right in the numbering of Xu and Froment, who
+# $r_{H_2} = 3(R_I+R_{III})+(R_{II}+R_{III})$, which equals $3R_I+R_{II}+4R_{III}$; the stoichiometry of Eqs. 1 to 3 gives $3R_I+4R_{II}+R_{III}$, used here. The printed form matches the numbering of Xu and Froment, who
 # number the shift second; the paper's $k_2$ and $k_3$ are $k_3$ and $k_2$ of Xu and Froment. (c) Eq. 8 prints the flow term as $\partial(\rho_g u C_{pg}T)/\partial z$, with $C_{pg}$ in J/(mol K) and $\rho_g$ in mol/m³ (pp. 3938 and 3939);
-# for a constant $C_{pg}$ that adds $C_{pg}T$ to the heat balance for every mole of gas that the reaction makes. The page uses $C_{pg}N\,\partial T/\partial z$ (`printed_flow=False`); the effect of the printed form on the share is computed in the section "The published curves".
-# (d) The tube is 12.4 mm wide in the text (p. 3931) and 12.7 mm in Table 2, used here; the sorbent is 14.8 g in the text and 17.0 g from Table 2 (609.3 kg/m³), the catalyst 7.2 g and 3.87 g (next section).
+# for a constant $C_{pg}$ that takes $C_{pg}T$ out of the heat balance for every mole of gas that the reaction makes. The page uses $C_{pg}N\,\partial T/\partial z$ (`printed_flow=False`), the form that the companion paper prints (its Eq. 3, p. 3464); the effect of the printed form on the share is computed in the section "The published curves".
+# (d) The tube is 12.4 mm wide in the text (p. 3931) and 12.7 mm in Table 2, used here; the sorbent is 14.8 g in the text and 17.0 g from Table 2 (609.3 kg/m³), the catalyst 7.2 g and 3.87 g (next section). (e) Fig. 9 gives 445.5 °C in its caption and 457.5 °C in the text and in Table 1; the page uses 457.5 °C.
 #
 # **The account (this page).** With $F$ the methane feed, $X$ and $X_0$ the conversion with and without uptake:
 #
@@ -164,10 +164,11 @@ say("Steam reforming makes hydrogen from methane, CH4 + 2 H2O = CO2 + 4 H2, but 
 HEATS = M.reaction_heats(700.0)
 say("**CHOSEN by the page, because the paper prints no value:** the uptake constant $k$ = 0.2 1/s (its companion paper gives 0.1 for particles of 0.5 mm; scaled with the inverse square of the diameter), varied from 0.1 to 1; "
     "$D_z = 10^{-4}$ m²/s (the paper names the correlation of Edwards and Richardson (1968) and prints no value, p. 3932); wall, feed and start temperature equal to the printed temperature (the paper takes the measured wall "
-    "temperature at the middle point of the reactor as its characteristic temperature, p. 3932, and prints no value for the simulations); equal heat capacity of the beds with and without uptake (tested below); "
-    "reaction heats at 298 K as printed, although at 700 K they are <<a:.0f>>, <<b:.0f>> and <<c:.0f>> kJ/mol from the NIST heat capacities; the equilibrium constants, from the correlations of page `C2.1`; ml(STP) at 0 °C and 1 atm; "
-    "700 K in the radiation terms of the bed conductivity; the isotherm of 673 K at 723 K; end times of 600 s, or 1200 s when beds with twice the sorbent are compared. The effect of the main ones is printed below. "
-    "\"Twice the catalyst\" means twice the rates at the same heat capacity.", a=HEATS[0] / 1e3, b=HEATS[1] / 1e3, c=HEATS[2] / 1e3)
+    "temperature at the middle point of the reactor as its characteristic temperature, p. 3932, and does not say which temperature its simulations use); equal heat capacity of the beds with and without uptake (tested below); "
+    "the equilibrium constants, from the correlations of page `C2.1`; ml(STP) at 0 °C and 1 atm; "
+    "700 K in the radiation terms of the bed conductivity; end times of 600 s, or 1200 s when beds with twice the sorbent are compared. The effect of the main ones is printed below. "
+    "\"Twice the catalyst\" means twice the rates at the same heat capacity. "
+    "**Taken as printed:** the isotherm constants of Table 2, which the companion gives for 673 K, and the reaction heats at 298 K (at 700 K they are <<a:.0f>>, <<b:.0f>> and <<c:.0f>> kJ/mol from the NIST heat capacities).", a=HEATS[0] / 1e3, b=HEATS[1] / 1e3, c=HEATS[2] / 1e3)
 
 # %% [markdown]
 # **Assumptions of the paper:** no radial gradients, no resistance inside the catalyst, only CO2 is taken up.
@@ -256,10 +257,14 @@ for s, c in SETS.items():
     GRID[s, 0.2, "plus"] = replace(c, rho_sorb=SWAP["rho_sorb"])
 _c, _f = (M.run_accounts(list(GRID.values()), KIN, n, 1200.0) for n in (30, 60))
 RES = dict(zip(GRID, M.extrapolated(_c, _f)))
-# The 19 measured curves of Figs. 6 to 9: share from the table of enhancements, and the calculated share for the same feed (30 cells)
+# The measured curves of Figs. 6 to 9: share from the table of enhancements, and the calculated share for the same feed (30 and 60 cells, extrapolated).
+# One run is drawn in three of the figures: the curves are grouped into runs by their case (feed, steam ratio, pressure, temperature within the caption's 5 K).
 CURVES = M.fig69_curves(D69)
-CALC69 = [r["share"] for r in M.run_accounts([M.Case(activity=ACT, **q["case"]) for q in CURVES], KIN, 30, 1800.0)]
+_cc = [M.Case(activity=ACT, **q["case"]) for q in CURVES]
+CALC69 = [r["share"] for r in M.extrapolated(M.run_accounts(_cc, KIN, 30, 1800.0), M.run_accounts(_cc, KIN, 60, 1800.0))]
 MEAS69 = np.array([q["share_low"] for q in CURVES])
+RUNS, GAP_ABOVE, GAP_BELOW = M.runs_against_model(D69, CALC69)
+N_ABOVE, N_BELOW = int(np.sum(GAP_ABOVE > 0)), int(np.sum(GAP_BELOW > 0))
 # The CHOSEN inputs and the comparison bed, for the four input sets (30 cells)
 _SOLIDS_TEXT = 4 * 7.2 / M.VOLUME / 1e3                 # silicon carbide, about 1 : 3 by mass with the 7.2 g of catalyst (p. 3931)
 _ref = {"CHOSEN values (equal heat capacity of the two beds)": {}, "reaction heats at 700 K (NIST)": dict(dH=HEATS), "wall, feed and start at 735 K": dict(T=735.0),
@@ -294,25 +299,26 @@ assert max(map(abs, D_SORB.values())) <= 0.04 and all(1.95 < v < 2.07 for v in H
 # ### The message
 
 # %%
-say("**In sorption-enhanced reforming a solid, the sorbent, takes up CO2 so that more methane turns into hydrogen, but most of the CO2 that it takes up would have been made without it too. In a model of the bed of "
-    "Ding and Alpay (2000) at 450 °C with six steam per methane, filled once from clean sorbent, <<a:d>> to <<b:d>> % of the CO2 taken up stands for extra methane, counted against a bed of the same heat capacity without uptake; "
-    "the range covers the catalyst activity, the wall heat transfer and the uptake rate, which the paper does not settle. Twice the catalyst raises this share by at least <<c:d>> % of its value; twice the sorbent beside the same "
-    "catalyst in the same tube changes it by less than 4 %, and sorbent put in place of catalyst lowers it. An infinitely fast catalyst at constant temperature reaches <<d:.0f>> %, mainly because part of the methane reacts without sorbent too.**",
-    a=int(np.floor(100 * min(SHARE.values()))), b=int(np.ceil(100 * max(SHARE.values()))), c=int(np.floor(100 * min(D_CAT.values()))), d=100 * LIMIT)
-ABOVE69 = int(np.sum(MEAS69 > np.array(CALC69)))
-say("Most of the paper's measured curves give a larger share than this model for the same feed (<<n:d>> of <<m:d>> curves of Figs. 6 to 9, against the model with the printed wall coefficient and the larger of the two activities), and the page does not settle why.",
-    n=ABOVE69, m=len(CURVES))
-say("In practice: **per CO2 that must be regenerated, catalyst counts**. More sorbent lengthens the cycle; put in place of catalyst it lowers the share by <<a:.0f>> to <<b:.0f>> % (10 % more sorbent by weight, the same solids), and in a longer tube "
+assert len(RUNS) < len(CURVES) and N_ABOVE > len(RUNS) / 2
+say("In sorption-enhanced reforming a solid, the sorbent, takes up CO2 so that more methane turns into hydrogen. **In a model of the bed of Ding and Alpay (2000) at 450 °C with six steam per methane, "
+    "<<a:d>> to <<b:d>> % of the CO2 taken up in one filling of clean sorbent stands for extra methane; the rest would have been made without the sorbent too.** "
+    "The range covers the catalyst activity, the wall heat transfer and the uptake rate, which the paper does not settle, and the comparison is with a bed of the same heat capacity without uptake. "
+    "Twice the catalyst raises this share by at least <<c:d>> % of its value, twice the sorbent in the same tube changes it by less than 4 %, and sorbent put in place of catalyst lowers it. "
+    "With infinitely fast reaction and uptake at constant temperature the share would be <<d:.0f>> %. The paper's measured runs scatter around this model: for the same feed <<n:d>> of <<m:d>> give a clearly larger share and <<nb:d>> a clearly smaller one; the page does not settle why.",
+    a=int(np.floor(100 * min(SHARE.values()))), b=int(np.ceil(100 * max(SHARE.values()))), c=int(np.floor(100 * min(D_CAT.values()))), d=100 * LIMIT,
+    n=N_ABOVE, m=len(RUNS), nb=N_BELOW)
+say("Clearly means by more than the reading error of Figs. 6 to 9. The model of this comparison has the wall coefficient of Eqs. 10 and 11 and the larger of the two activities.")
+say("In practice: **per CO2 that must be regenerated, catalyst counts**. More sorbent lengthens the cycle; put in place of catalyst it lowers the share by <<a:.0f>> to <<b:.0f>> % (10 % more sorbent by weight in place of <<w:.0f>> % of the catalyst, the same solids), and in a longer tube "
     "that holds the same catalyst and twice the sorbent it raises the share by <<c:.0f>> to <<d:.0f>> %, because the wall area grows too ($k$ = 0.2 1/s, the four input sets). The range is for a comparison bed of equal heat capacity: with the solids "
     "that Table 2 prints for the bed without sorbent (catalyst only) or with the silicon carbide of the experiment, the difference of the two beds would be <<u1:.2f>> to <<u2:.2f>> (table below), because beds of unequal heat cool at unequal speed. "
-    "The range does not span the rate law, the equilibrium constants or the reaction heats at 700 K (lowest share <<h:.0f>> %). One extra methane costs <<lo:.1f>> to <<hi:.1f>> CO2 to regenerate. The CO2 caught from the base conversion still purifies the hydrogen.",
+    "The range does not span the rate law, the equilibrium constants or the reaction heats at 700 K (lowest share <<h:.3f>>, against <<h0:.3f>> with the printed heats). One extra methane costs <<lo:.1f>> to <<hi:.1f>> CO2 to regenerate. The CO2 caught from the base conversion still purifies the hydrogen.",
     a=-100 * max(D_ADD["swap"].values()), b=-100 * min(D_ADD["swap"].values()), c=100 * min(D_ADD["long"].values()), d=100 * max(D_ADD["long"].values()),
-    u1=min(UNEQUAL), u2=max(UNEQUAL), h=100 * min(HEATS_SHARE), lo=1 / max(SHARE.values()), hi=1 / min(SHARE.values()))
+    u1=min(UNEQUAL), u2=max(UNEQUAL), h=min(HEATS_SHARE), h0=min(_rows[0]), w=100 * (M.RHO_CAT - SWAP["rho_cat"]) / M.RHO_CAT, lo=1 / max(SHARE.values()), hi=1 / min(SHARE.values()))
 _e = [100 * abs(RES[(*sk, "base")]["rule5"] / RES[(*sk, "base")]["share5"] - 1) for sk in KEYS]
 say("**A rule for reading enhancement curves.** While no CO or CO2 leaves the bed, the share is $E/(1+E)$, with $E$ the ratio of the two conversions, each integrated from the start to the same time, minus 1 (not the paper's $E(t)$ at one moment). This is carbon "
     "bookkeeping for clean sorbent at the start, little carbon in the pore gas and one clock for both beds. At the time when 5 % of the steady CO2 flow slips through, it is <<a:.1f>> to <<b:.1f>> % (relative) below the calculated share in the twelve runs below. "
-    "It needs conversions that count only methane that has reacted. The paper's curves do not: they start above the equilibrium conversion (<<x:.0f>> % without sorbent at the first sample, against <<q:.0f>> %). On Fig. 3 up to <<t:.2f>> min, "
-    "with the CO2 of the bed with sorbent at <<f:.0f>> % of its end level, the rule gives <<r:.2f>> where the account from the same figure gives <<c:.2f>>, so do not use it on them.",
+    "It needs conversions that count only methane that has reacted. Whether the paper's curves do is not known: the first sample without sorbent reads <<x:.0f>> %, the equilibrium conversion is <<q:.0f>> %, and the definition of the conversion is not printed. On Fig. 3 up to <<t:.2f>> min, "
+    "with the CO2 of the bed with sorbent at <<f:.0f>> % of its end level, the rule gives <<r:.2f>> where the account from Figs. 2 and 3 gives <<c:.2f>>, so do not use it on curves like these.",
     a=min(_e), b=max(_e), x=RUN.x0[1], q=100 * M.equilibrium(BASE.T, 6.0, 445.7)[0], t=RUN.t0[3], r=RUN.share_at(RUN.t0[3], rule=True), c=RUN.share_at(RUN.t0[3]),
     f=100 * float(np.interp(RUN.t0[3], *RUN.co2_with) / RUN.co2_with[1][-3:].mean()))
 
@@ -366,6 +372,15 @@ for (u, a), k in KEYS:
 SLOW = [replace(BASE, k=0.01), replace(BASE, k=0.01).more(sorbent=2)]
 R_SLOW = M.run_accounts(SLOW, KIN, 30, 3000.0)
 SLOW_CHANGE = R_SLOW[1]["share"] / R_SLOW[0]["share"] - 1
+
+
+def sorbent_change_at(k, t_end):
+    """Relative change of the share when the sorbent is doubled, for the four input sets at uptake constant ``k`` (30 cells)."""
+    runs = M.run_accounts([replace(c, k=k) for c in SETS.values()] + [replace(c, k=k).more(sorbent=2) for c in SETS.values()], KIN, 30, t_end)
+    return [runs[len(SETS) + i]["share"] / runs[i]["share"] - 1 for i in range(len(SETS))]
+
+
+SLOW4 = sorbent_change_at(0.01, 3000.0)
 _s5, _c5 = ([change(*sk, w, "share5") for sk in KEYS] for w in ("sorbent", "catalyst"))
 say("Shares run from <<a:.3f>> to <<b:.3f>>. Twice the sorbent changes them by <<c:.1f>> to <<d:+.1f>> %, twice the catalyst by <<e:+.1f>> to <<f:+.1f>> %; the extra hydrogen doubles (factor <<g:.2f>> to <<h:.2f>>) with the sorbent.",
     a=min(SHARE.values()), b=max(SHARE.values()), c=100 * min(D_SORB.values()), d=100 * max(D_SORB.values()), e=100 * min(D_CAT.values()), f=100 * max(D_CAT.values()),
@@ -375,8 +390,8 @@ say("**A second end point.** A real cycle stops when CO2 starts to slip. Stopped
     a=min(SHARE5.values()), b=max(SHARE5.values()), c=100 * min(RES[(*sk, 'base')]['load5'] for sk in KEYS), d=100 * max(RES[(*sk, 'base')]['load5'] for sk in KEYS),
     e=100 * min(_s5), f=100 * max(_s5), g=100 * min(_c5), h=100 * max(_c5))
 _s05 = [change(s, 0.05, "sorbent") for s in SETS]
-say("**Where the argument fails.** It needs fast uptake. At $k$ = 0.05 1/s twice the sorbent changes the share by up to <<a:+.1f>> %; at $k$ = 0.01 1/s (the value of the companion paper for the original pellets) by <<b:+.1f>> % with the printed constants (<<c:.3f>> to <<d:.3f>>, 30 cells).",
-    a=100 * max(_s05), b=100 * SLOW_CHANGE, c=R_SLOW[0]["share"], d=R_SLOW[1]["share"])
+say("**Where the argument fails.** It needs fast uptake. At $k$ = 0.05 1/s twice the sorbent changes the share by up to <<a:+.1f>> %; at $k$ = 0.01 1/s (the companion paper fits 0.006 to 0.02 1/s for the original pellets) by <<b:+.1f>> to <<c:+.1f>> % over the four input sets (30 cells).",
+    a=100 * max(_s05), b=100 * min(SLOW4), c=100 * max(SLOW4))
 _far = [(n, w) for n in M.CONDITIONS if n not in ("", "s3") for w in ("base", "sorbent", "catalyst")]
 _mult = {"base": {}, "sorbent": dict(sorbent=2), "catalyst": dict(catalyst=2)}
 _r = dict(zip(_far, M.run_accounts([M.Case(activity=ACT, **M.CONDITIONS[n]).more(**_mult[w]) for n, w in _far], KIN, 30, 1800.0)))
@@ -385,10 +400,10 @@ assert min(q["loaded"] for q in _r.values()) > 0.999 and max(map(abs, FAR["sorbe
 _q5 = [_r[n, "base"]["share"] for n in M.CONDITIONS if n not in ("", "s3")]
 _q = {s: [COND[n]["share"] for n in COND if n.startswith(s) and "act" not in n] for s in ("printed", "lines")}
 say("**The paper's other feeds.** Over seven of its conditions (2 to 6 steam per methane, 308 to 721.5 kPa, space time 5.37 to 17.89 g h/mol) the share runs from <<a:.2f>> to <<b:.2f>> with the printed constants and from <<c:.2f>> to <<d:.2f>> with "
-    "$U_0$ = 10 W/(m² K) and activity 4 ($k$ = 0.2 1/s), and from <<e:.2f>> to <<f:.2f>> with the printed wall coefficient and activity <<g:.2f>> (five of the feeds, 30 cells). "
+    "$U_0$ = 10 W/(m² K) and activity 4 ($k$ = 0.2 1/s), and from <<e:.2f>> to <<f:.2f>> with the wall coefficient of Eqs. 10 and 11 and activity <<g:.2f>> (five of the feeds, 30 cells). "
     "It rises with pressure and space time and falls with steam (at the levels computed), as the paper states for the enhancement (p. 3929).",
     a=min(_q["printed"]), b=max(_q["printed"]), c=min(_q["lines"]), d=max(_q["lines"]), e=min(_q5), f=max(_q5), g=ACT)
-say("In the input set where a second portion of catalyst helps least (printed wall coefficient, activity <<a:.2f>>), at the lowest steam ratio and at both ends of the pressures and space times, twice the sorbent changes the share by <<b:+.1f>> to <<c:+.1f>> % and twice the catalyst by "
+say("In the input set where a second portion of catalyst helps least (wall coefficient of Eqs. 10 and 11, activity <<a:.2f>>), at the lowest steam ratio and at both ends of the pressures and space times, twice the sorbent changes the share by <<b:+.1f>> to <<c:+.1f>> % and twice the catalyst by "
     "<<d:+.1f>> to <<e:+.1f>> % (30 cells). So the ranking holds there too, but the gain from catalyst can be smaller than in the opening, which is for six steam per methane.",
     a=ACT, b=100 * min(FAR["sorbent"]), c=100 * max(FAR["sorbent"]), d=100 * min(FAR["catalyst"]), e=100 * max(FAR["catalyst"]))
 # Two observations of the paper that the model does not carry: particle size (Fig. 10) and the temperature of the highest enhancement (Fig. 8)
@@ -398,11 +413,13 @@ DX_SMALL = 100 * float(np.max(np.abs(_pk[1]["a"]["X"] - _pk[0]["a"]["X"])))
 TEMPS = (428.0, 436.0, 445.5, 452.0, 467.5)
 _pt = M.run_accounts([M.Case(activity=ACT, ratio=3.0, T=t + 273.15, F=M.feed_of(M.TAU)) for t in TEMPS], KIN, 30, 600.0, keep=True)
 PEAK = [100 * float(np.max((r["a"]["X"] / r["b"]["X"] - 1)[r["t"] > 30.0])) for r in _pt]
+PEAK0 = [100 * float(np.max((r["a"]["X"] / r["b"]["X"] - 1)[r["t"] > 0.0])) for r in _pt]          # without the limit of 30 s
 _f8 = D69[D69.figure == 8].groupby("level").E_pct.max()
 say("Two observations of the paper are not in this model. For Fig. 10 the paper writes that the conversion with particles of 0.11 to 0.25 mm \"can be up to 20% higher\" than with 0.25 to 0.5 mm in the transient (p. 3937) and attributes it to mass transfer resistances inside "
     "the adsorbent particles; here a <<r:.1f>> times larger uptake constant (the inverse square of the particle diameter, Table 2) changes the conversion by at most <<d:.1f>> points. In Fig. 8 the enhancement is highest at <<t8:.1f>> °C; "
-    "here the peak enhancement rises with temperature from <<p1:.0f>> % at <<t1:.0f>> °C to <<p2:.0f>> % at <<t2:.1f>> °C, with the printed wall coefficient and activity <<a:.2f>>.",
-    r=K_SMALL / 0.2, d=DX_SMALL, t8=float(_f8.idxmax()), p1=PEAK[0], t1=TEMPS[0], p2=PEAK[-1], t2=TEMPS[-1], a=ACT)
+    "here the peak enhancement after the first 30 s rises with temperature from <<p1:.0f>> % at <<t1:.0f>> °C to <<p2:.0f>> % at <<t2:.1f>> °C, with the wall coefficient of Eqs. 10 and 11 and activity <<a:.2f>> "
+    "(without that limit of 30 s it is <<q1:.0f>> to <<q2:.0f>> %).",
+    r=K_SMALL / 0.2, d=DX_SMALL, t8=float(_f8.idxmax()), p1=PEAK[0], t1=TEMPS[0], p2=PEAK[-1], t2=TEMPS[-1], a=ACT, q1=min(PEAK0), q2=max(PEAK0))
 for _s in ("printed", "lines"):
     _v = [COND[f"{_s}_{n}"]["share"] for n in ("p308", "s3", "p721", "tau5p37", "tau17p89", "s2")]
     assert _v[0] < _v[1] < _v[2] and _v[3] < _v[1] < _v[4] and _v[5] > _v[1] > COND[_s]["share"]
@@ -413,7 +430,7 @@ print(f"  {'':<66}" + "".join(f"{u:>6d}, {a:<4.2f}" for u, a in SETS))
 for n, v in REF_SHARE.items():
     print(f"  {n:<66}" + "".join(f"{x:12.3f}" for x in v))
 say("The last two rows matter. The paper's bed without sorbent held silicon carbide, about three times the catalyst mass (p. 3931), and Table 2 prints for the bed without sorbent ($\\rho_{b(ad)}$ = 0) the catalyst alone, <<c:.0f>> kg/m³, against "
-    "<<e:.0f>> kg/m³ of solids with sorbent. Beds that differ in stored heat differ in conversion while they cool, so the difference of two such beds is not only an effect of the uptake: the shares run from <<a:.2f>> to <<b:.2f>>, "
+    "<<e:.0f>> kg/m³ of solids with sorbent. Neither Table 2 nor the notation gives the total density of Eq. 8. Beds that differ in stored heat differ in conversion while they cool, so the difference of two such beds is not only an effect of the uptake: the shares run from <<a:.2f>> to <<b:.2f>>, "
     "against <<a0:.2f>> to <<b0:.2f>> for equal beds. The page compares beds of equal heat capacity; the section \"The published curves\" shows that the authors' own calculated Fig. 5 for the bed without uptake goes with equal beds. "
     "With the reaction heats at 700 K the lowest share is <<h:.3f>>.",
     c=M.RHO_CAT, e=M.RHO_CAT + M.RHO_SORB, a=min(UNEQUAL), b=max(UNEQUAL), a0=min(_rows[0]), b0=max(_rows[0]), h=min(HEATS_SHARE))
@@ -499,20 +516,33 @@ def _clock_shift(target):
 
 
 SHIFT_NEEDED = (_clock_shift(max(_a1)), _clock_shift(min(_a1)))
+_d = RUN.x1 - RUN.x0 - RUN.offset                                    # difference of the two conversions at the sample times, as in extra_pointwise
+_d[0] = 0.0
+BEFORE2 = M.area_to(RUN.t0, _d, RUN.t0[2]) / M.area_to(RUN.t0, _d, 9.2)
+assert BEFORE2 > 0.5
 TAU_GAS = M.EPS_T * M.VOLUME / (BASE.F * (1 + BASE.ratio) * M.R * BASE.T / (BASE.P * 1e3))
-say("The one run with both curves (Figs. 2 and 3) gives a share between about 0.2 and 0.5 (<<lo:.2f>> to <<hi:.2f>> in the table). The range is wide because the paper's conversion appears to count methane that has not yet reached the detector "
-    "(the paper calls the residence time negligible, typically below 0.2 s, p. 3931; its flow and bed give <<tg:.1f>> s): a difference of 7 s between the clocks of the two runs moves the share by "
-    "<<d:.2f>>, and the paper plots the same samples at times that differ by <<a:.0f>> to <<b:.0f>> s between its two figures. The shifts of 7 s and 10 s are CHOSEN. "
+say("The one run with both curves (Figs. 2 and 3) gives a share between about 0.2 and 0.5 (<<lo:.2f>> to <<hi:.2f>> in the table). The range is wide because <<pre:.0f>> % of the extra methane lies before the second sample, so the clocks matter: a difference of 7 s between the clocks of the two runs moves the share by "
+    "<<d:.2f>>, and the paper plots the same samples at times that differ by <<a:.0f>> to <<b:.0f>> s between its two figures. The paper calls the residence time of methane negligible, typically less than 0.2 s (p. 3931); "
+    "in this page's model it is <<tg:.1f>> s (total voidage <<ev:.2f>>, the feed at <<tf:.0f>> °C and <<pf:.1f>> kPa). The shifts of 7 s and 10 s are CHOSEN. "
     "The calculated shares with activity <<ac:.2f>> (<<l4:.2f>> to <<h4:.2f>>) lie inside this range, those with activity 1 (<<l1:.2f>> to <<h1:.2f>>) below it. This does not settle the activity: a clock difference of <<s1:.1f>> to <<s2:.1f>> s "
     "between the runs instead of 10 s would reach them, and the paper's bed without sorbent held silicon carbide, which the calculation does not copy.",
-    lo=min(MEAS.values()), hi=max(MEAS.values()), d=MEAS["meas_as_plotted"] - MEAS["meas_shift_7s"], a=min(map(min, _shift)), b=max(map(max, _shift)), tg=TAU_GAS,
+    lo=min(MEAS.values()), hi=max(MEAS.values()), pre=100 * BEFORE2, d=MEAS["meas_as_plotted"] - MEAS["meas_shift_7s"], a=min(map(min, _shift)), b=max(map(max, _shift)), tg=TAU_GAS, ev=M.EPS_T, tf=BASE.T - 273.15, pf=BASE.P,
     ac=ACT, l4=min(_a417), h4=max(_a417), l1=min(_a1), h1=max(_a1), s1=SHIFT_NEEDED[0], s2=SHIFT_NEEDED[1])
-say("**The other measured curves.** Figs. 6 to 9 have no CO2 curve. Enhancement times the printed steady conversion, over the load of the isotherm on 14.8 g, gives a share of <<lo:.2f>> to <<hi:.2f>> for <<m:d>> curves. <<n:d>> of the <<m:d>> lie above "
-    "the calculated share for the same feed, even with the printed wall coefficient and activity <<a:.2f>> (30 cells). The doubt about the clocks applies here too; why these shares are higher is not established.",
-    lo=MEAS69.min(), hi=MEAS69.max(), m=len(CURVES), n=ABOVE69, a=ACT)
+ENDS = {}
+for _fig, _key, (_a, _b), (_x, _m, _c) in ((7, "ratio", "12", ("r", "m", "c")), (9, "P", "34", ("p", "m", "c"))):
+    _i = sorted((i for i, q in enumerate(CURVES) if q["figure"] == _fig), key=lambda i: CURVES[i]["case"][_key])
+    for _n, _s, _j in ((_a, "1", _i[0]), (_b, "2", _i[-1])):
+        ENDS |= {_x + _s: float(CURVES[_j]["case"][_key]), _m + _n: float(MEAS69[_j]), _c + _n: float(CALC69[_j])}
+say("**The other measured curves.** Figs. 6 to 9 have no CO2 curve. Enhancement times the printed steady conversion, over the load of the isotherm on 14.8 g, gives a share of <<lo:.2f>> to <<hi:.2f>> for <<m:d>> curves. "
+    "The enhancement is integrated over the first 5 min, with the conversion without sorbent taken as steady from the start and the whole bed as loaded at the outlet CO2 pressure. One run (<<ts:.1f>> g h/mol, ratio 3, 445.72 kPa) is drawn in three of the figures, "
+    "so the <<m:d>> curves are <<r:d>> runs. A run counts as above when its measured share, made again with every enhancement point lowered by the reading error of the sidecar (<<e1:.0f>> points, <<e8:.0f>> in Fig. 8), still lies above the "
+    "calculated share in every figure where it is drawn, and as below in the same way with the points raised. In <<n:d>> of the <<r:d>> runs the measured share is larger than the calculated one by more than the reading error "
+    "and in <<nb:d>> it is smaller by more, against the model with the wall coefficient of Eqs. 10 and 11 and activity <<a:.2f>> (30 and 60 cells, extrapolated). The measured shares also change more with the feed: from the lowest to the highest steam ratio of Fig. 7 (<<r1:.0f>> to <<r2:.0f>>) they go from <<m1:.2f>> to <<m2:.2f>>, the calculated ones from <<c1:.2f>> to <<c2:.2f>>; "
+    "from the lowest to the highest pressure of Fig. 9 (<<p1:.0f>> to <<p2:.0f>> kPa) from <<m3:.2f>> to <<m4:.2f>>, the calculated ones from <<c3:.2f>> to <<c4:.2f>>. The doubt about the clocks applies here too; why the shares differ is not established.",
+    lo=MEAS69.min(), hi=MEAS69.max(), m=len(CURVES), r=len(RUNS), n=N_ABOVE, nb=N_BELOW, a=ACT, ts=M.TAU, e1=M.READING_ERROR, e8=M.READING_ERROR_FIG8, **ENDS)
 say("How the numbers are made: extra = $F\\int(X-X_0)dt$ over the points of Fig. 3, less their mean difference over the last three points; the CO2 that the bed without sorbent lets out in the meantime = $X_0F$ (printed $X_0$ = 23.98 %) times the difference of the mean delays of the two CO2 curves. The definition of "
-    "the conversion is not printed; that the first sample without sorbent reads <<x:.0f>> %, above the equilibrium of <<q:.0f>> %, fits methane still on its way being counted. The figures do not close either: the mean dry fractions after 3.3 min add up to <<s1:.2f>> and <<s2:.2f>>, and the mean steady CO2 and CH4 "
-    "give a conversion of <<x1:.0f>> and <<x2:.0f>> % by reaction (II).", x=RUN.x0[1], q=100 * M.equilibrium(BASE.T, 6.0, 445.7)[0], s1=_sum[0], s2=_sum[1], x1=100 * _x2[0], x2=100 * _x2[1])
+    "the conversion is not printed; the first sample without sorbent reads <<x:.0f>> %, above the equilibrium of <<q:.0f>> %. As digitised (reading error 0.01 per fraction), the mean dry fractions after 3.3 min add up to <<s1:.2f>> and <<s2:.2f>>, and the mean steady CO2 and CH4 "
+    "give a conversion of <<x1:.0f>> and <<x2:.0f>> % by reaction (II), where the caption of Fig. 4 prints <<x0:.2f>> %.", x=RUN.x0[1], q=100 * M.equilibrium(BASE.T, 6.0, 445.7)[0], s1=_sum[0], s2=_sum[1], x1=100 * _x2[0], x2=100 * _x2[1], x0=100 * RUN.X0)
 
 # %% [markdown]
 # ### The published curves (Figs. 4 and 5, DIGITISED)
@@ -595,7 +625,7 @@ FLOW = [r["share"] for r in M.run_accounts([replace(c, printed_flow=True) for c 
 print("share with the flow term of the page and as printed in Eq. 8, k = 0.2 1/s, 30 cells: input set (U0, activity), page, Eq. 8 as printed")
 for (u, a), x, y in zip(SETS, REF_SHARE["CHOSEN values (equal heat capacity of the two beds)"], FLOW):
     print(f"  {u:4d}, {a:4.2f}   {x:.3f}   {y:.3f}")
-say("**Eq. 8 as printed.** For a constant $C_{pg}$ the printed flow term $\\partial(\\rho_g u C_{pg}T)/\\partial z$ adds $C_{pg}T$ = <<c:.0f>> kJ for every mole of gas that the reaction makes to the heat balance; the page has $C_{pg}N\\,\\partial T/\\partial z$. "
+say("**Eq. 8 as printed.** For a constant $C_{pg}$ the printed flow term $\\partial(\\rho_g u C_{pg}T)/\\partial z$ takes $C_{pg}T$ = <<c:.0f>> kJ out of the heat balance for every mole of gas that the reaction makes; the page has $C_{pg}N\\,\\partial T/\\partial z$. "
     "With the printed form the shares of the four input sets are <<a:.2f>> to <<b:.2f>> (pairs above), where the page gives <<a0:.2f>> to <<b0:.2f>>.",
     c=M.C_PG * BASE.T / 1e3, a=min(FLOW), b=max(FLOW), a0=min(REF_SHARE["CHOSEN values (equal heat capacity of the two beds)"]), b0=max(REF_SHARE["CHOSEN values (equal heat capacity of the two beds)"]))
 
@@ -649,6 +679,8 @@ for sk in KEYS:
 claims.value("n2_share5_min", min(SHARE5.values()), rtol=0.02, note="stopped at 5 % slip")
 claims.value("n2_share5_max", max(SHARE5.values()), rtol=0.02, note="stopped at 5 % slip")
 claims.bound("n3_sorbent_change", max(map(abs, D_SORB.values())), max=0.04, **CHOSEN, note="relative change of the share, sorbent x 2, twelve runs")
+claims.value("n3_slow_min", min(SLOW4), rtol=0.05, note="relative change of the share, sorbent x 2, k = 0.01 1/s, four input sets, 30 cells")
+claims.value("n3_slow_max", max(SLOW4), rtol=0.05, note="the same runs")
 claims.bound("n3_hydrogen_ratio_min", min(H2_RATIO.values()), min=1.9, **CHOSEN, note="extra hydrogen, sorbent x 2")
 claims.bound("n3_hydrogen_ratio_max", max(H2_RATIO.values()), max=2.1, **CHOSEN, note="extra hydrogen, sorbent x 2")
 claims.bound("n4_catalyst_change", min(D_CAT.values()), min=0.13, **CHOSEN, note="relative change of the share, catalyst x 2, twelve runs")
@@ -675,8 +707,9 @@ claims.value("n11_missing_iso", 100 * (LIMIT_CAP - LIMIT), rtol=0.03, unit="poin
 claims.bound("n11_limit_large_b", abs(LIMIT_B1000 / LIMIT_CAP - 1), max=0.01, basis="theory", note="share_limit with 1000 times the affinity against one minus the equilibrium conversion")
 claims.value("n12_meas_min", MEAS69.min(), rtol=0.01, note="DIGITISED, Figs. 6 to 9")
 claims.value("n12_meas_max", MEAS69.max(), rtol=0.01, note="DIGITISED, Figs. 6 to 9")
-claims.exact("n12_curves", len(CURVES), structural=True, note="curves of Figs. 6 to 9 with a steady conversion printed in the caption")
-claims.count("n12_above", MEAS69 - np.array(CALC69), 0.0, min_margin=0.002, relative=False, note="measured share above the calculated share of the same feed, printed wall coefficient, activity 4.17, 30 cells")
+claims.exact("n12_runs", len(RUNS), structural=True, note="runs of Figs. 6 to 9 with a steady conversion printed in the caption; curves with the same feed, steam ratio and pressure and temperatures within 5 K are one run")
+claims.count("n12_above_clear", GAP_ABOVE, 0.0, min_margin=0.005, relative=False, note="runs whose measured share, with every enhancement point lowered by the reading error, lies above the calculated share in every figure where it is drawn; wall coefficient of Eqs. 10 and 11, activity 4.17, 30 and 60 cells")
+claims.count("n12_below_clear", GAP_BELOW, 0.0, min_margin=0.005, relative=False, note="runs whose measured share, with every enhancement point raised by the reading error, lies below the calculated share in every figure where it is drawn")
 claims.value("n13_unequal_min", min(UNEQUAL), rtol=0.02, note="bare bed with the solids of the text or of Table 2, four input sets, 30 cells")
 claims.value("n13_unequal_max", max(UNEQUAL), rtol=0.02, note="the same runs")
 claims.value("n13_heats_min", min(HEATS_SHARE), rtol=0.02, note="reaction heats at 700 K, four input sets, 30 cells")
@@ -698,7 +731,7 @@ ROWS = ["wall term times 1 - sqrt(dz/L)", "activity 0.5", "activity 200, k 20 1/
         "activity 10 instead of 1000 in the bed", "heat balance over the page's profile with printed constants", "wall coefficient 10 in the printed set, activity 1",
         "wall coefficient of Eqs. 10 and 11 in the redrawn set", "steady conversion 0.20 instead of 0.2398",
         "paper's E(t) at the moment of 5 % slip instead of the integrals", "equilibrium conversion at 500 C instead of 450 C", "sorbent added without taking catalyst out",
-        "wall exchange not doubled with the doubled sorbent", "sensitivity: sorbent mass 17.0 g of Table 2 in the measured shares of Figs. 6 to 9",
+        "wall exchange not doubled with the doubled sorbent", "uptake constant 0.2 1/s in the slow-uptake runs", "sensitivity: sorbent mass 17.0 g of Table 2 in the measured shares of Figs. 6 to 9",
         "sensitivity: equal heat capacity of the two beds in the unequal rows", "sensitivity: reaction heats at 298 K instead of 700 K",
         "sensitivity: bare bed with the solids of the text in the Fig. 5 comparison", "sensitivity: equal beds in the Fig. 5 comparison"]
 claims.define_rows(ROWS)
@@ -766,10 +799,16 @@ _r = next(_n)
 claims.breaks(_r, "n9_long_min", min(D_SORB[s, 0.2] for s in SETS))
 claims.breaks(_r, "n9_long_max", max(D_SORB[s, 0.2] for s in SETS))
 _r = next(_n)
+_fast4 = sorbent_change_at(0.2, 3000.0)
+claims.breaks(_r, "n3_slow_min", min(_fast4))
+claims.breaks(_r, "n3_slow_max", max(_fast4))
+_r = next(_n)
 _m17 = np.array([q["share_low"] for q in M.fig69_curves(D69, sorbent_g=1e3 * M.RHO_SORB * M.VOLUME)])
 claims.breaks(_r, "n12_meas_min", _m17.min())
 claims.breaks(_r, "n12_meas_max", _m17.max())
-claims.breaks(_r, "n12_above", int(np.sum(_m17 > np.array(CALC69))))
+_, _ga, _gb = M.runs_against_model(D69, CALC69, sorbent_g=1e3 * M.RHO_SORB * M.VOLUME)
+claims.breaks(_r, "n12_above_clear", int(np.sum(_ga > 0)))
+claims.breaks(_r, "n12_below_clear", int(np.sum(_gb > 0)))
 _r = next(_n)
 claims.breaks(_r, "n13_unequal_min", min(_rows[0]))
 claims.breaks(_r, "n13_unequal_max", max(_rows[0]))
@@ -798,7 +837,7 @@ for r, name, x in (("activity 0.5", "n2_share_min", COND["printed_act0p5"]["shar
 # ## Reuse
 #
 # - **Your own bed:** `bed_share(kin, catalyst_g, sorbent_g, F_CH4, ratio, T, P, U0, k, t_end)` returns the extra methane and the CO2 held (mmol) and the share for one filling in the paper's tube. It stops with an error when the bed is not full at `t_end`, for fewer than two steam per
-#   methane and for masses or rates that are not positive, and warns outside 673 to 753 K, where the companion paper measured the isotherm. "Not full" means that the outlet CO2 is below 99 % of the bed without uptake or that more than 0.5 % of the final
+#   methane and for masses or rates that are not positive, and warns outside 673 to 753 K, where the companion paper measured the isotherm, and for a pressure or a methane feed outside the range of the paper's runs (a pressure in bar or a feed in mol/min lands there). Units: `F_CH4` in mol/s, `T` in K, `P` in kPa, `U0` in W/(m² K) (`None` for Eqs. 10 and 11), `k` in 1/s, `t_end` in s, `m` in mol/kg, `b` in 1/Pa. `activity` is 1 for the reference catalyst of Xu and Froment and 2.246 for their fresh one. "Not full" means that the outlet CO2 is below 99 % of the bed without uptake or that more than 0.5 % of the final
 #   load is taken up in the last tenth of the time. Twice the sorbent needs twice the end time. The function does not check that the solids fit: the paper's 7.2 g of catalyst and 14.8 g of sorbent fill the tube.
 # - **The limit:** `share_limit(T, ratio, P, b)`. It assumes one temperature and one pressure; a real bed cools. It stops with an error for fewer than two steam per methane.
 # - **Another sorbent:** pass its `m` and `b`. A larger affinity `b` raises the limit up to one minus the equilibrium conversion without sorbent (printed in the section on the limit for the base feed; at 600 °C it raises nothing), a larger `m` does not; this page did not look at how hard such a sorbent is to clean.
