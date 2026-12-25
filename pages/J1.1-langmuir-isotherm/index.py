@@ -822,8 +822,9 @@ print(f"  (b) cutting the computed value at each cell's OWN printed granularity 
       f"chosen to give the most agreement: over {len(factor_scan)} factors from "
       f"{factor_scan[0]:.3f} to {factor_scan[-1]:.3f} none reproduces more.")
 print(f"  {int(RES['sigma_n_below'])} of {int(RES['sigma_cells'])} below is not a coin toss "
-      f"(one-sided probability {n_below_p:.1e} for a fair coin), but the paper does not say how "
-      f"the column was obtained.")
+      f"(one-sided probability {n_below_p:.1e} for a fair coin), but why the "
+      f"printed values are low is not established. The paper calculates the column from a with eq. (38) "
+      f"(journal page 1390).")
 
 # %% [markdown]
 # ### 6.4 Table XXII, and the mean the paper does not name
@@ -1041,8 +1042,9 @@ qF_formula = q_freundlich(p7, 8.4, 0.417)
 keep("qF_column_max_dev_pct",
      float((np.abs(qF_formula - d7.q_F_cu_mm.values) / d7.q_F_cu_mm.values).max() * 100))
 print(f"The printed q_F column departs from an exact 8.4 p^0.417 by up to "
-      f"{RES['qF_column_max_dev_pct']:.2f} %. The paper does not say how the column was "
-      f"obtained. Both are carried; the contest below uses neither.")
+      f"{RES['qF_column_max_dev_pct']:.2f} %. The column is headed "
+      f"'Freundlich's formula. q_F = 8.4 p^0.417' (journal page 1383); the cause of the departure is "
+      f"not established. Both are carried; the contest below uses neither.")
 
 def discrimination(iso_a, langmuir="fit", freundlich="fit", fit=FIT, log=None):
     """Best Langmuir against best Freundlich, with the two nulls, on every table
@@ -1175,7 +1177,7 @@ print("Freundlich's residuals are not merely larger, they SWEEP: positive at bot
 # free. Eq. (16) is printed and is not free. Eq. (10), $\tau = N_0\sigma_1/N$, and
 # eq. (7), $\sigma_1 = \alpha/\nu_1$, are printed and are not free. The only free
 # thing left is the numerator inside eq. (15)'s logarithm, and putting $\theta_1$
-# there, a one-character change (a prime printed for the subscript 1), makes the integration
+# there, a change of one character, makes the integration
 # correct, makes $t(0) = 0$, and returns eq. (16) exactly.
 #
 # The cell below does not argue: it **integrates eq. (14)** with `newton` and
@@ -1510,7 +1512,7 @@ print("\nCONCLUSION: eqs. (29) and (30) of Langmuir 1918, with the paper's own s
 # and not saturation pressures. **The conclusion does not depend on them.** The
 # headline maximum comes from carbon dioxide, whose recovered $p_0$ is the
 # *smallest* in the set, and dropping every 155 K row outright only *lowers* the
-# maximum relative pressure and *raises* the scatter-to-separation ratio. Carbon dioxide at 155 K is treated separately at the end of this section, because its stable phase is the solid.
+# maximum relative pressure and *raises* the scatter-to-separation ratio. Carbon dioxide at 155 K is treated separately at the end of this section, because its stable phase is the solid. Methane at 90 K is only 0.7 K below its triple point; so close to it the vapour pressures of solid and liquid are nearly equal, and its entries are not changed.
 #
 # **Molecules above the first layer.** With $\sigma_3=\dots=\sigma_2$ the occupancies
 # of eqs. (22) and (23) are $\theta_k=\theta_1x^{k-1}$, so the share of the adsorbed
@@ -1969,17 +1971,13 @@ print(f"Table VII's own highest pressure      : {RES['t7_p_max']:.1f} bars, wher
       f"{RES['slope_at_t7_pmax']:.4f}")
 print(f"\nREPORTED, NOT REPAIRED. Pin what is NOT free: a = {a7} is printed and reproduces the "
       f"whole q_cal column (section 6.1), and 1/(1+ap) is eq. (31) differentiated. Given those, "
-      f"the two exponents {s_lo} and {s_hi} correspond to {RES['p_for_slope_0684']:.2f} and "
+      f"the two exponents {s_lo} and {s_hi:.2f} correspond to {RES['p_for_slope_0684']:.2f} and "
       f"{RES['p_for_slope_020']:.1f} Langmuir bars, and {RES['p_for_slope_020']:.1f} is NOT the "
-      f"{p_hi:g} bars printed beside {s_hi}. Two readings are possible and the page adopts neither: "
-      f"either the pressure is wrong for the sentence's own table (whose range stops at "
-      f"{RES['t7_p_max']:.1f} bars), or '{p_hi:g} bars' is the study's nominal ceiling: the summary on "
-      f"journal page 1402 says the work used 'pressures of 100 bars ... or less', carried into a "
-      f"sentence that is otherwise about Table VII. The exponent {s_lo} belongs to Table VII either "
-      f"way.")
+      f"{p_hi:g} bars printed beside {s_hi:.2f}. The highest pressure of Table VII is "
+      f"{RES['t7_p_max']:.1f} bars. The cause of the difference is not established.")
 print(f"\nThe points themselves give {RES['slope_top_two_points']:.2f} between the two highest "
-      f"pressures of Table VII, {p_top2[0]:g} and {p_top2[1]:g} bars. So the exponent fits the data; "
-      f"the pressure does not.")
+      f"pressures of Table VII, {p_top2[0]:g} and {p_top2[1]:g} bars. The printed {s_hi:.2f} "
+      f"is close to that. Table VII has no point at {p_hi:g} bars.")
 
 # %% [markdown]
 # ## 7. Validation
@@ -2508,7 +2506,7 @@ SAYS = {
     "slope_top_two_points": ["0.19"], "slope_at_3bars": ["0.6812"], "p_for_slope_020": ["25.64"], "slope_100_factor": ["3.32"],
     "x_1pct_rootfind": ["0.0098993"], "p_1pct_over_p_max": ["1114"],
     "x_1pct_sampling_error_pct": ["6.26"], "t7_graphical_penalty": ["1.063"],
-    "qF_column_max_dev_pct": ["1.33"], "p0_N2_90K_atm": ["3.775"],
+    "qF_column_max_dev_pct": ["1.32"], "p0_N2_90K_atm": ["3.775"],
     "eq14_vs_eq15corrected_max_abs": ["1.78e-3"], "eq14_time_order": ["0.987"], "t_half_march_order": ["1.005"],
     "t_half_march_vs_eq16_rel": ["1.875e-3"], "s_worst_dev_pct": ["1.391"],
     "mono_n_rel_pct": ["0.451"], "t22_single_max_pct": ["2.27"],
@@ -2606,9 +2604,10 @@ claims.report();   # the semicolon keeps the notebook from echoing the payload
 # data as a sign of Case I (journal page 1384) and does not set it against Case VI. That
 # there is less gas than one monomolecular layer he concludes from the amounts (journal
 # page 1391), and reads the low values of $\beta$ as adsorption in the manner of his
-# Case II or Case III. The largest difference between the two equations over his
-# isotherms is **0.160 %**, and in the most sensitive isotherm the scatter is **12.2 times**
-# their largest separation.
+# Case II or Case III. With the second layer held as in the liquid, the largest difference
+# between the two equations over his isotherms is **0.160 %**, and in the most sensitive
+# isotherm the scatter is **12.2 times** their largest separation (1.1 % and 1.8 times with
+# carbon dioxide at 155 K held as a solid).
 #
 # **What the refit of eq. (29) says.** Fitting eq. (29) to Table VII with $p_0$ taken
 # from Table XXI returns the Case I constants: $c$ equals $a p_0$ and $v_m$ equals $b$
@@ -2636,16 +2635,18 @@ claims.report();   # the semicolon keeps the notebook from echoing the payload
 #   count does not hold for chemisorbed atoms.
 # - **The discrimination protocol.** Refit *both* rivals, count the parameters,
 #   print a zero-parameter and a one-parameter null beside the ratio, and plot the
-#   residuals. A power law forced through a saturating curve leaves residuals that
-#   are positive at both ends and negative in the middle (§6.6, right-hand panel).
+#   residuals. A power law forced through a saturating curve leaves residuals
+#   (calculated minus observed) that are positive at both ends and negative in the middle (§6.6, right-hand panel).
 # - **The relative-pressure check, which is the transferable lesson.** Before
 #   claiming that data support a monolayer model over a multilayer one, compute
 #   $p/p_0$ and evaluate how far apart the two models actually are there. If
 #   $p/p_0$ is small and the second layer is held as in the liquid, both describe a
 #   single layer and differ by about one to two times $p/p_0$; when the scatter of the data
 #   is larger than that, the fit cannot choose. On this
-#   paper the largest difference is 0.160 %, and in the most sensitive isotherm the scatter is
-#   12.2 times the separation.
+#   paper, with the second layer held as in the liquid, the largest difference is 0.160 %
+#   and in the most sensitive isotherm the scatter is 12.2 times the separation. With
+#   carbon dioxide at 155 K held as a solid these are 1.1 % and 1.8. For a gas below its
+#   triple point, do the check with the vapour pressure of the solid as well.
 #
 # ### What you must not take from here
 #

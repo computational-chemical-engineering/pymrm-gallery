@@ -205,7 +205,7 @@ lands close to the scatter/separation ratio itself: it is **not**
 independent information, it is that ratio restated in the units a sceptic of
 Table XXI would use, and the page says so.
 
-Solid carbon dioxide at 155 K has a vapour pressure of about 0.016 <!-- claim: p0_solid_co2_atm --> atm, 6.9 <!-- claim: p0_liquid_over_solid --> times lower than the value from Table XXI. With the second layer held as in the solid the ratio is 1.8 <!-- claim: scatter_over_sep_min_solid --> and the largest difference between the two equations is 1.1 <!-- claim: departure_max_solid_pct --> %. The data still cannot choose, but the margin is small. The vapour pressure is from the Antoine constants of the NIST Chemistry WebBook, which cites Giauque and Egan (1937); that article was not read.
+Solid carbon dioxide at 155 K has a vapour pressure of about 0.016 <!-- claim: p0_solid_co2_atm --> atm, 6.9 <!-- claim: p0_liquid_over_solid --> times lower than the value from Table XXI. With the second layer held as in the solid the ratio is 1.8 <!-- claim: scatter_over_sep_min_solid --> and the largest difference between the two equations is 1.1 <!-- claim: departure_max_solid_pct --> %. The data still cannot choose, but the margin is small. The vapour pressure is from the Antoine constants of the NIST Chemistry WebBook, which cites Giauque and Egan (1937); that article was not read. Methane at 90 K is only 0.7 K below its triple point; so close to it the vapour pressures of solid and liquid are nearly equal, and its entries are not changed.
 
 The ratio of the two isotherms is strictly increasing in $x$ (proved: the
 derivative's numerator is $c(c-1)x^2+2(c-1)x+2>0$), so the maximum over a table
@@ -223,8 +223,8 @@ which is exactly what Langmuir says he does two lines below, and the logarithm
 is $\ln 1 = 0$, so it gives $t_{1/2}=0$ and *not* eq. (16). It also gives
 $t=-\infty$ at $\theta'=0$, where the integration starts. Pinning what is not
 free (eq. 14 is an ODE; eqs. 7, 10 and 16 are printed), the only free thing left
-is the numerator inside the logarithm, and putting $\theta_1$ there (a prime printed
-for the subscript 1) makes $t(0)=0$ and returns eq. (16) exactly. The page does not
+is the numerator inside the logarithm, and putting $\theta_1$ there
+makes $t(0)=0$ and returns eq. (16) exactly. The page does not
 argue this: it **marches eq. (14)** with a `newton`-solved implicit step and
 compares against both branches, then root-finds the half-coverage time **on the
 marched trajectory**: a discretisation gap from eq. (16) of 1.875e-3 <!-- claim: t_half_march_vs_eq16_rel -->
@@ -259,7 +259,7 @@ and $N_0$ in all three sets and under the recomputed $\beta$ in all three, but
 $d\ln q/d\ln p = 1/(1+ap)$ exactly; with Table VII's own $a$ = `0.156` the printed
 `0.684` at 3 bars is reproduced (0.6812 <!-- claim: slope_at_3bars -->), but `0.20` corresponds to **25.64 <!-- claim: p_for_slope_020 --> bars**,
 not to the printed 100, where the printed value is 3.32 <!-- claim: slope_100_factor --> times what the
-same curve gives. The points themselves give 0.19 <!-- claim: slope_top_two_points --> between the two highest pressures of Table VII. So the exponent fits the data; the pressure does not. Two readings are printed and neither adopted.
+same curve gives. The points themselves give 0.19 <!-- claim: slope_top_two_points --> between the two highest pressures of Table VII. The printed `0.20` is close to that. Table VII has no point at 100 bars. The cause of the difference is not established.
 
 ## And, kept separate from those, one pattern whose cause is not established
 
@@ -314,6 +314,7 @@ upper layers there; $p_0$ is an input from Table XXI.
 - 2026-12-25. The page said that the three worst values of $\sigma$ "are exactly the rows he prints to one or two significant figures" and that "He discarded figures; he did not miscompute them." Fifteen <!-- claim: sigma_n_two_figures --> of the 21 cells are printed to two significant figures or fewer, and the three worst rows are three of them. The cause is not established: cutting reproduces 15 <!-- claim: sigma_trunc_reproduces --> cells, rounding 11 <!-- claim: sigma_round_reproduces -->, and rounding after one common factor 19 <!-- claim: sigma_round_factor_reproduces -->.
 - 2026-12-25. The page said that the blank bulb "ran higher than $A$ on six tables". It ran to a higher pressure than bulb $A$ in all ten <!-- claim: blank_tables_higher --> tables that have a blank series.
 - 2026-12-25. The page said of Case VI and the BET equation "and this is the whole of the difference". Brunauer, Emmett and Teller also relate $c$ to the heat of adsorption (journal page 313, note 16) and give an equation for a limited number of layers.
+- 2026-12-25. The page said that the $q_F$ column of Table VII was read off the drawn line and not computed from the formula. The column is headed with the formula, from which it departs by up to 1.32 %; the cause is not established.
 - 2026-12-25. The page said that from journal page 1393 on "it is irreversible chemisorption on platinum with no isotherm in it at all". Only oxygen is called irreversible (journal page 1399); platinum cooled by liquid air adsorbs carbon monoxide in much the same way as glass does (journal page 1400); and Table XXV, on platinum, is used here. The sidecar of that table also quoted journal page 1399 for a sentence that is on journal page 1402.
 
 ## Caveats worth reading before reusing anything
