@@ -1,0 +1,38 @@
+dataset_id: tiemersma-2006-fig7-weight-fractions
+title: 'Fig. 7 of Tiemersma et al. (2006): mixing-cup weight fractions, isothermal base case'
+status: complete
+source:
+  authors:
+  - Tiemersma, T. P.
+  - Patil, C. S.
+  - van Sint Annaland, M.
+  - Kuipers, J. A. M.
+  year: 2006
+  title: Modelling of packed bed membrane reactors for autothermal production of ultrapure hydrogen
+  container: Chemical Engineering Science 61, 1602-1616
+  doi: 10.1016/j.ces.2005.10.004
+  access: Publisher PDF held outside the repository, lawful access. No PDF and no page image is stored in this repository.
+  licence: all rights reserved (facts extracted; no figure or page image is reproduced)
+acquisition:
+  method: digitised
+  figure: Fig. 7, journal page 1610 (PDF page 9)
+  tool: poppler pdftocairo -svg and digitise_tiemersma.py (numpy)
+  resolution: vector graphics, no pixels; coordinates to 0.001 pt
+  procedure: The figure is vector graphics; the nodes of the drawn curves are read from the path data and scaled with a
+    straight line through the printed axis ticks. No model value used.
+    The script is kept outside the repository.
+  operator: Claude Opus 5.6 (assisted)
+  date: '2026-12-25'
+  estimated_error: '0.0002 in weight fraction and 0.001 in z/L'
+  completeness: 'all six curves, every node'
+conditions: 'Table 7 base case, isothermal at 600 C, 200 x 12 cells. MODEL curves of the paper, not measurements.'
+columns:
+- name: curve
+  unit: '-'
+  description: reactor (PB or PBMR) and species
+- name: z_over_L
+  unit: '-'
+  description: axial position over the length 0.6 m
+- name: weight_fraction
+  unit: '-'
+  description: mixing-cup weight fraction

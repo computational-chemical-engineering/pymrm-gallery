@@ -1,0 +1,931 @@
+{
+  "page": "H1.11",
+  "format": 2,
+  "env": {
+    "pymrm": "3.4.1",
+    "numpy": "2.5.4",
+    "scipy": "1.18.1",
+    "openblas_coretype": "Haswell",
+    "threads": "1"
+  },
+  "metrics": {
+    "c1_fig7_rms_bed": {
+      "kind": "bound",
+      "value": 0.001060739207494111,
+      "max": 0.002,
+      "basis": "chosen",
+      "note": "planning value known when set"
+    },
+    "c1_fig7_rms_mem": {
+      "kind": "bound",
+      "value": 0.0007081445302503492,
+      "max": 0.002,
+      "basis": "chosen",
+      "note": "planning value known when set"
+    },
+    "c2_sep_iso": {
+      "kind": "bound",
+      "value": 0.9525990201402283,
+      "min": 0.945,
+      "max": 0.955,
+      "basis": "chosen",
+      "note": "planning value known when set"
+    },
+    "c3_level_gap": {
+      "kind": "bound",
+      "value": 1.8092816844728077e-07,
+      "max": 0.01,
+      "basis": "tolerance",
+      "note": "tolerance"
+    },
+    "c4_length_max": {
+      "kind": "bound",
+      "value": 5.504210615208859,
+      "max": 6.0,
+      "basis": "chosen",
+      "note": "planning value known when set"
+    },
+    "c5_loss_max": {
+      "kind": "bound",
+      "value": 0.31795560981979776,
+      "max": 0.35,
+      "basis": "chosen",
+      "note": "planning value known when set"
+    },
+    "c6_P700": {
+      "kind": "bound",
+      "value": 3.3036764797767693,
+      "min": 3.2,
+      "max": 3.4,
+      "basis": "chosen",
+      "note": "planning value known when set"
+    },
+    "c7_dip": {
+      "kind": "bound",
+      "value": 1.5369295021724838,
+      "max": 3.0,
+      "basis": "chosen",
+      "note": "planning value known when set"
+    },
+    "c8a_T_3": {
+      "kind": "bound",
+      "value": 2.58818018058952,
+      "max": 5.0,
+      "basis": "chosen",
+      "note": "planning value known when set"
+    },
+    "c8a_T_10": {
+      "kind": "bound",
+      "value": 2.5303227593103763,
+      "max": 5.0,
+      "basis": "chosen",
+      "note": "planning value known when set"
+    },
+    "c8a_X_3": {
+      "kind": "bound",
+      "value": 0.0030858784552276423,
+      "max": 0.015,
+      "basis": "chosen",
+      "note": "planning value known when set"
+    },
+    "c8a_X_10": {
+      "kind": "bound",
+      "value": 0.010757204586803733,
+      "max": 0.015,
+      "basis": "chosen",
+      "note": "planning value known when set"
+    },
+    "c8b_max_bed": {
+      "kind": "bound",
+      "value": 3.5685133335143746,
+      "max": 5.0,
+      "basis": "chosen",
+      "note": "planning value known when set"
+    },
+    "c8b_max_mem": {
+      "kind": "bound",
+      "value": 2.8755408127410647,
+      "max": 5.0,
+      "basis": "chosen",
+      "note": "planning value known when set"
+    },
+    "c9_order_length": {
+      "kind": "bound",
+      "value": 1.9831901463669355,
+      "min": 1.8,
+      "max": 2.2,
+      "basis": "theory",
+      "note": "theory"
+    },
+    "c9_order_removed": {
+      "kind": "bound",
+      "value": 1.9986907281998414,
+      "min": 1.8,
+      "max": 2.2,
+      "basis": "theory",
+      "note": "theory"
+    },
+    "c9_order_T": {
+      "kind": "bound",
+      "value": 2.0002082743365643,
+      "min": 1.8,
+      "max": 2.2,
+      "basis": "theory",
+      "note": "theory"
+    },
+    "c9_order_exact": {
+      "kind": "bound",
+      "value": 1.999958209862728,
+      "min": 1.8,
+      "max": 2.2,
+      "basis": "theory",
+      "note": "theory"
+    },
+    "c9_route_gap": {
+      "kind": "bound",
+      "value": 4.981225210087814e-09,
+      "max": 0.0001,
+      "basis": "tolerance",
+      "note": "tolerance"
+    },
+    "c9_over_roundoff": {
+      "kind": "bound",
+      "value": 189322547.47457626,
+      "min": 1000.0,
+      "basis": "theory",
+      "note": "theory"
+    },
+    "c10_elements": {
+      "kind": "bound",
+      "value": 2.220446049250313e-16,
+      "max": 1e-09,
+      "basis": "identity",
+      "structural": true,
+      "note": "identity"
+    },
+    "c10_heat": {
+      "kind": "bound",
+      "value": 3.04979952182037e-16,
+      "max": 1e-09,
+      "basis": "identity",
+      "note": "identity"
+    },
+    "c11_hotter": {
+      "kind": "bound",
+      "value": -2.8026655266575062,
+      "max": 0.0,
+      "basis": "chosen",
+      "note": "planning value known when set"
+    },
+    "later_plug_gap": {
+      "kind": "bound",
+      "value": 0.5458901917739922,
+      "max": 1.0,
+      "basis": "chosen",
+      "note": "planning value known when set"
+    },
+    "advice_gap": {
+      "kind": "bound",
+      "value": 7.958078640513122e-12,
+      "max": 0.01,
+      "basis": "tolerance",
+      "note": "tolerance"
+    },
+    "jacobian_error": {
+      "kind": "bound",
+      "value": 0.0004158485712362829,
+      "max": 0.001,
+      "basis": "tolerance",
+      "note": "tolerance"
+    },
+    "level_inlet": {
+      "kind": "value",
+      "value": 922.9010069457117,
+      "rtol": 0.001
+    },
+    "level_outlet": {
+      "kind": "value",
+      "value": 915.8088186062429,
+      "rtol": 0.001
+    },
+    "level_3bar": {
+      "kind": "value",
+      "value": 968.1870731514019,
+      "rtol": 0.001
+    },
+    "level_10bar": {
+      "kind": "value",
+      "value": 1033.856394159005,
+      "rtol": 0.001
+    },
+    "level_less_o2": {
+      "kind": "value",
+      "value": 881.0519673801892,
+      "rtol": 0.001
+    },
+    "level_more_steam": {
+      "kind": "value",
+      "value": 895.3976622017242,
+      "rtol": 0.001
+    },
+    "level_colder_feed": {
+      "kind": "value",
+      "value": 903.9737188883697,
+      "rtol": 0.001
+    },
+    "level_third": {
+      "kind": "value",
+      "value": 789.8601565625854,
+      "rtol": 0.001
+    },
+    "level_tenth": {
+      "kind": "value",
+      "value": 720.2993114689045,
+      "rtol": 0.001
+    },
+    "level_inlet_C": {
+      "kind": "value",
+      "value": 649.7510069457118,
+      "rtol": 0.001
+    },
+    "level_outlet_C": {
+      "kind": "value",
+      "value": 642.6588186062429,
+      "rtol": 0.001
+    },
+    "level_new_feed": {
+      "kind": "value",
+      "value": 905.6220248517819,
+      "rtol": 0.001
+    },
+    "level_warn_o2": {
+      "kind": "value",
+      "value": 987.1097743451664,
+      "rtol": 0.001
+    },
+    "level_warn_cold": {
+      "kind": "value",
+      "value": 872.4707841026956,
+      "rtol": 0.001
+    },
+    "level_warn_carbon": {
+      "kind": "value",
+      "value": 934.9168452430024,
+      "rtol": 0.001
+    },
+    "cold300_unlit": {
+      "kind": "value",
+      "value": 591.0711891990933,
+      "rtol": 0.001
+    },
+    "cold300_lit": {
+      "kind": "value",
+      "value": 865.0615692307958,
+      "rtol": 0.001
+    },
+    "held_exit_200": {
+      "kind": "value",
+      "value": 906.1550995086761,
+      "rtol": 0.001
+    },
+    "held_exit_400": {
+      "kind": "value",
+      "value": 897.2673424440347,
+      "rtol": 0.001
+    },
+    "mem_T_exit": {
+      "kind": "value",
+      "value": 821.6393501129004,
+      "rtol": 0.001
+    },
+    "fig9_gap_bed_min": {
+      "kind": "value",
+      "value": 18.77256451720598,
+      "rtol": 0.01
+    },
+    "fig9_gap_bed_max": {
+      "kind": "value",
+      "value": 22.14729538908159,
+      "rtol": 0.01
+    },
+    "fig9_gap_mem_end": {
+      "kind": "value",
+      "value": 52.51156594228701,
+      "rtol": 0.01
+    },
+    "held_X": {
+      "kind": "value",
+      "value": 0.9589402577809191,
+      "rtol": 0.01
+    },
+    "held_exit_800": {
+      "kind": "value",
+      "value": 886.0239524599384,
+      "rtol": 0.01
+    },
+    "P700_cold_lo": {
+      "kind": "value",
+      "value": 4.7864534692814305,
+      "rtol": 0.01
+    },
+    "P700_cold_hi": {
+      "kind": "value",
+      "value": 5.074775518067486,
+      "rtol": 0.01
+    },
+    "o2_700C_10bar": {
+      "kind": "value",
+      "value": 0.2783093091040577,
+      "rtol": 0.01
+    },
+    "removed_base": {
+      "kind": "value",
+      "value": 3.017022852755712,
+      "rtol": 0.01
+    },
+    "removed_less_o2": {
+      "kind": "value",
+      "value": 2.5931424585278373,
+      "rtol": 0.01
+    },
+    "removed_more_steam": {
+      "kind": "value",
+      "value": 3.1893784898832314,
+      "rtol": 0.01
+    },
+    "removed_colder": {
+      "kind": "value",
+      "value": 2.8590344238495438,
+      "rtol": 0.01
+    },
+    "mem_X": {
+      "kind": "value",
+      "value": 0.9952515066252172,
+      "rtol": 0.01
+    },
+    "below_600C": {
+      "kind": "value",
+      "value": 282.2916341610716,
+      "rtol": 0.01
+    },
+    "length_min": {
+      "kind": "value",
+      "value": 3.461322308224778,
+      "rtol": 0.01
+    },
+    "length_base": {
+      "kind": "value",
+      "value": 3.900950579254661,
+      "rtol": 0.01
+    },
+    "length_1000": {
+      "kind": "value",
+      "value": 2.7825627335860097,
+      "rtol": 0.01
+    },
+    "length_950": {
+      "kind": "value",
+      "value": 5.538547527025703,
+      "rtol": 0.01
+    },
+    "length_930": {
+      "kind": "value",
+      "value": 8.753396929759917,
+      "rtol": 0.01
+    },
+    "length_925": {
+      "kind": "value",
+      "value": 10.883860114195615,
+      "rtol": 0.01
+    },
+    "length_reform_half": {
+      "kind": "value",
+      "value": 6.721711905785255,
+      "rtol": 0.01
+    },
+    "length_reform_double": {
+      "kind": "value",
+      "value": 2.2909965310743066,
+      "rtol": 0.01
+    },
+    "length_3bar": {
+      "kind": "value",
+      "value": 4.292631261917212,
+      "rtol": 0.01
+    },
+    "length_flow2": {
+      "kind": "value",
+      "value": 6.309559750668935,
+      "rtol": 0.01
+    },
+    "length_flow5": {
+      "kind": "value",
+      "value": 13.223772342075065,
+      "rtol": 0.01
+    },
+    "length_flow10": {
+      "kind": "value",
+      "value": 24.685223020141276,
+      "rtol": 0.01
+    },
+    "cold_lit_mm": {
+      "kind": "value",
+      "value": 2.8814914026969656,
+      "rtol": 0.01
+    },
+    "cold_plug_peak_mm": {
+      "kind": "value",
+      "value": 13.588071133088476,
+      "rtol": 0.01
+    },
+    "loss_6mm": {
+      "kind": "value",
+      "value": 0.3089975554526392,
+      "rtol": 0.01
+    },
+    "loss_10mm": {
+      "kind": "value",
+      "value": 0.5566373287484216,
+      "rtol": 0.01
+    },
+    "loss_50mm": {
+      "kind": "value",
+      "value": 3.4611780261217584,
+      "rtol": 0.01
+    },
+    "loss_100mm": {
+      "kind": "value",
+      "value": 7.933873940735381,
+      "rtol": 0.01
+    },
+    "extra_6mm": {
+      "kind": "value",
+      "value": 4.757104303281275,
+      "rtol": 0.01
+    },
+    "extra_10mm": {
+      "kind": "value",
+      "value": 8.485558931230912,
+      "rtol": 0.01
+    },
+    "extra_50mm": {
+      "kind": "value",
+      "value": 47.836595460240055,
+      "rtol": 0.01
+    },
+    "extra_100mm": {
+      "kind": "value",
+      "value": 97.80210480362142,
+      "rtol": 0.01
+    },
+    "loss_base": {
+      "kind": "value",
+      "value": 0.3089975554526392,
+      "rtol": 0.01
+    },
+    "loss_min": {
+      "kind": "value",
+      "value": 0.2853216267644121,
+      "rtol": 0.01
+    },
+    "inset_mm": {
+      "kind": "value",
+      "value": 3.3978658536585375,
+      "rtol": 0.01
+    },
+    "staged_less_3": {
+      "kind": "value",
+      "value": 12.75480997345385,
+      "rtol": 0.01
+    },
+    "staged_less_10": {
+      "kind": "value",
+      "value": 22.28451902442955,
+      "rtol": 0.01
+    },
+    "staged_less_iso_10": {
+      "kind": "value",
+      "value": 21.185460160424118,
+      "rtol": 0.01
+    },
+    "flip_o2": {
+      "kind": "value",
+      "value": 0.40298265893202495,
+      "rtol": 0.01
+    },
+    "held_cells_spread": {
+      "kind": "value",
+      "value": 20.131147048737716,
+      "rtol": 0.01
+    },
+    "over_ratio_end": {
+      "kind": "value",
+      "value": 62.61411990928252,
+      "rtol": 0.01
+    },
+    "fig13_iso_rms": {
+      "kind": "value",
+      "value": 0.006096096003593222,
+      "rtol": 0.05
+    },
+    "fig10_rms_PB": {
+      "kind": "value",
+      "value": 0.04937188222403141,
+      "rtol": 0.05
+    },
+    "fig10_rms_PBMR": {
+      "kind": "value",
+      "value": 0.02881849288119207,
+      "rtol": 0.05
+    },
+    "fig10_held_PB": {
+      "kind": "value",
+      "value": 0.013022867273922076,
+      "rtol": 0.05
+    },
+    "fig10_held_PBMR": {
+      "kind": "value",
+      "value": 0.003933976119259249,
+      "rtol": 0.05
+    },
+    "staged_cold_T_3": {
+      "kind": "value",
+      "value": 9.095201658813673,
+      "rtol": 0.05
+    },
+    "staged_held_T_3": {
+      "kind": "value",
+      "value": 7.134526447899249,
+      "rtol": 0.05
+    },
+    "dip_at": {
+      "kind": "value",
+      "value": 21.324264172259824,
+      "rtol": 0.05
+    },
+    "removed_3bar": {
+      "kind": "value",
+      "value": 3.2419973897912957,
+      "rtol": 0.0001
+    },
+    "length_runs": {
+      "kind": "exact",
+      "value": 36
+    }
+  },
+  "quoted": {
+    "c4_length_max": [
+      "at most 6"
+    ],
+    "loss_base": [
+      "0.3"
+    ],
+    "level_inlet_C": [
+      "650"
+    ],
+    "c6_P700": [
+      "3.3"
+    ],
+    "fig9_gap_bed_min": [
+      "19"
+    ],
+    "fig9_gap_bed_max": [
+      "22"
+    ]
+  },
+  "breaks": {
+    "c1_fig7_rms_bed": [
+      "outlet pressure over the whole tube, isothermal",
+      "steam exponent 0.596 for 1.596 in the reforming rate"
+    ],
+    "c1_fig7_rms_mem": [
+      "steam exponent 0.596 for 1.596 in the reforming rate",
+      "flux exponent 0.5 for 0.72"
+    ],
+    "c2_sep_iso": [
+      "outlet pressure over the whole tube, isothermal",
+      "steam exponent 0.596 for 1.596 in the reforming rate",
+      "flux exponent 0.5 for 0.72"
+    ],
+    "fig13_iso_rms": [
+      "outlet pressure over the whole tube, isothermal",
+      "steam exponent 0.596 for 1.596 in the reforming rate",
+      "flux exponent 0.5 for 0.72"
+    ],
+    "fig9_gap_bed_min": [
+      "temperature form of the heat balance, Fig. 9"
+    ],
+    "fig9_gap_bed_max": [
+      "temperature form of the heat balance, Fig. 9"
+    ],
+    "fig9_gap_mem_end": [
+      "temperature form of the heat balance, Fig. 9"
+    ],
+    "c8b_max_bed": [
+      "feed flux instead of the held feed state, Fig. 9"
+    ],
+    "c8b_max_mem": [
+      "feed flux instead of the held feed state, Fig. 9"
+    ],
+    "held_X": [
+      "feed flux instead of the held feed state, Fig. 9"
+    ],
+    "held_exit_200": [
+      "feed flux instead of the held feed state, cell size"
+    ],
+    "held_exit_400": [
+      "feed flux instead of the held feed state, cell size"
+    ],
+    "held_exit_800": [
+      "feed flux instead of the held feed state, cell size"
+    ],
+    "held_cells_spread": [
+      "feed flux instead of the held feed state, cell size"
+    ],
+    "fig10_rms_PB": [
+      "a fifth more steam, Fig. 10"
+    ],
+    "fig10_rms_PBMR": [
+      "a fifth more steam, Fig. 10"
+    ],
+    "fig10_held_PB": [
+      "feed flux instead of the held feed state, Fig. 10"
+    ],
+    "fig10_held_PBMR": [
+      "feed flux instead of the held feed state, Fig. 10"
+    ],
+    "c8a_T_3": [
+      "other feed (O2/CH4 0.35), staged"
+    ],
+    "c8a_X_3": [
+      "other feed (O2/CH4 0.35), staged"
+    ],
+    "c8a_T_10": [
+      "other feed (O2/CH4 0.35), staged"
+    ],
+    "c8a_X_10": [
+      "other feed (O2/CH4 0.35), staged"
+    ],
+    "staged_less_3": [
+      "other feed (O2/CH4 0.35), staged"
+    ],
+    "staged_less_10": [
+      "other feed (O2/CH4 0.35), staged"
+    ],
+    "staged_less_iso_10": [
+      "other feed (O2/CH4 0.35), staged"
+    ],
+    "staged_cold_T_3": [
+      "later oxygen at 600 K instead of 298 K"
+    ],
+    "staged_held_T_3": [
+      "feed flux instead of the held feed state, three stages"
+    ],
+    "c4_length_max": [
+      "reforming rate halved in every run of the scan"
+    ],
+    "length_min": [
+      "reforming rate halved in every run of the scan"
+    ],
+    "length_runs": [
+      "a run less in the scan"
+    ],
+    "length_base": [
+      "flow 20 % higher, bare lengths"
+    ],
+    "length_1000": [
+      "flow 20 % higher, bare lengths"
+    ],
+    "length_950": [
+      "flow 20 % higher, bare lengths"
+    ],
+    "length_930": [
+      "flow 20 % higher, bare lengths"
+    ],
+    "length_925": [
+      "flow 20 % higher, bare lengths"
+    ],
+    "length_reform_half": [
+      "flow 20 % higher, bare lengths"
+    ],
+    "length_reform_double": [
+      "flow 20 % higher, bare lengths"
+    ],
+    "length_3bar": [
+      "flow 20 % higher, bare lengths"
+    ],
+    "length_flow2": [
+      "flow 20 % higher, bare lengths"
+    ],
+    "length_flow5": [
+      "flow 20 % higher, bare lengths"
+    ],
+    "length_flow10": [
+      "flow 20 % higher, bare lengths"
+    ],
+    "inset_mm": [
+      "inset read at 677 C"
+    ],
+    "c5_loss_max": [
+      "10 mm bare instead of 6 mm"
+    ],
+    "loss_base": [
+      "10 mm bare instead of 6 mm"
+    ],
+    "loss_min": [
+      "10 mm bare instead of 6 mm"
+    ],
+    "loss_6mm": [
+      "every bare inlet a fifth longer"
+    ],
+    "extra_6mm": [
+      "every bare inlet a fifth longer"
+    ],
+    "loss_10mm": [
+      "every bare inlet a fifth longer"
+    ],
+    "extra_10mm": [
+      "every bare inlet a fifth longer"
+    ],
+    "loss_50mm": [
+      "every bare inlet a fifth longer"
+    ],
+    "extra_50mm": [
+      "every bare inlet a fifth longer"
+    ],
+    "loss_100mm": [
+      "every bare inlet a fifth longer"
+    ],
+    "extra_100mm": [
+      "every bare inlet a fifth longer"
+    ],
+    "cold_lit_mm": [
+      "flow doubled, cold feed",
+      "temperature form of the heat balance, cold feed"
+    ],
+    "cold_plug_peak_mm": [
+      "flow doubled, cold feed"
+    ],
+    "cold300_lit": [
+      "temperature form of the heat balance, cold feed"
+    ],
+    "cold300_unlit": [
+      "flow doubled, cold feed"
+    ],
+    "level_new_feed": [
+      "reaction enthalpies frozen at 298 K",
+      "shift left out of the level"
+    ],
+    "level_warn_o2": [
+      "reaction enthalpies frozen at 298 K",
+      "shift left out of the level"
+    ],
+    "level_warn_cold": [
+      "reaction enthalpies frozen at 298 K",
+      "shift left out of the level"
+    ],
+    "level_warn_carbon": [
+      "reaction enthalpies frozen at 298 K",
+      "shift left out of the level"
+    ],
+    "level_inlet": [
+      "reaction enthalpies frozen at 298 K",
+      "shift left out of the level"
+    ],
+    "level_outlet": [
+      "reaction enthalpies frozen at 298 K",
+      "shift left out of the level"
+    ],
+    "level_3bar": [
+      "reaction enthalpies frozen at 298 K",
+      "shift left out of the level"
+    ],
+    "level_10bar": [
+      "reaction enthalpies frozen at 298 K",
+      "shift left out of the level"
+    ],
+    "c6_P700": [
+      "reaction enthalpies frozen at 298 K",
+      "shift left out of the level"
+    ],
+    "P700_cold_lo": [
+      "reaction enthalpies frozen at 298 K",
+      "shift left out of the level"
+    ],
+    "P700_cold_hi": [
+      "reaction enthalpies frozen at 298 K",
+      "shift left out of the level"
+    ],
+    "level_less_o2": [
+      "reaction enthalpies frozen at 298 K",
+      "shift left out of the level"
+    ],
+    "level_more_steam": [
+      "reaction enthalpies frozen at 298 K",
+      "shift left out of the level"
+    ],
+    "level_colder_feed": [
+      "reaction enthalpies frozen at 298 K",
+      "shift left out of the level"
+    ],
+    "level_third": [
+      "reaction enthalpies frozen at 298 K"
+    ],
+    "level_tenth": [
+      "reaction enthalpies frozen at 298 K",
+      "shift left out of the level"
+    ],
+    "o2_700C_10bar": [
+      "reaction enthalpies frozen at 298 K",
+      "shift left out of the level"
+    ],
+    "level_inlet_C": [
+      "reaction enthalpies frozen at 298 K",
+      "shift left out of the level"
+    ],
+    "level_outlet_C": [
+      "reaction enthalpies frozen at 298 K",
+      "shift left out of the level"
+    ],
+    "c3_level_gap": [
+      "temperature form of the heat balance, bed end",
+      "shift ten times slower, bed end"
+    ],
+    "c7_dip": [
+      "shift ten times slower, dip"
+    ],
+    "dip_at": [
+      "shift ten times slower, dip"
+    ],
+    "c11_hotter": [
+      "O2/CH4 0.42 at 1.1 bar"
+    ],
+    "over_ratio_end": [
+      "O2/CH4 0.43 instead of 0.42"
+    ],
+    "flip_o2": [
+      "sign change sought at 3 bar"
+    ],
+    "removed_base": [
+      "flow 20 % higher, membrane bed"
+    ],
+    "removed_less_o2": [
+      "flow 20 % higher, membrane bed"
+    ],
+    "removed_more_steam": [
+      "flow 20 % higher, membrane bed"
+    ],
+    "removed_colder": [
+      "flow 20 % higher, membrane bed"
+    ],
+    "mem_X": [
+      "flow 20 % higher, membrane bed"
+    ],
+    "mem_T_exit": [
+      "flow 20 % higher, membrane bed"
+    ],
+    "below_600C": [
+      "flow 20 % higher, membrane bed"
+    ],
+    "removed_3bar": [
+      "flow 20 % higher, membrane bed"
+    ],
+    "advice_gap": [
+      "temperature form of the heat balance, new feeds"
+    ],
+    "c9_order_length": [
+      "first-order (upwind) faces, ladders"
+    ],
+    "c9_order_removed": [
+      "first-order (upwind) faces, ladders"
+    ],
+    "c9_order_T": [
+      "first-order (upwind) faces, ladders"
+    ],
+    "c9_over_roundoff": [
+      "a value that does not depend on the grid"
+    ],
+    "c9_route_gap": [
+      "dispersion halved in the finite volumes only",
+      "first-order (upwind) faces, 30 mm"
+    ],
+    "c9_order_exact": [
+      "dispersion halved in the finite volumes only",
+      "first-order (upwind) faces, 30 mm"
+    ],
+    "later_plug_gap": [
+      "later oxygen at 298 K in the plug-flow route only"
+    ],
+    "c10_elements": [],
+    "c10_heat": [
+      "permeate leaves without its enthalpy"
+    ],
+    "jacobian_error": [
+      "O2 and H2 not scaled"
+    ]
+  },
+  "rows": {
+    "defined": 36,
+    "recorded": 36
+  }
+}
