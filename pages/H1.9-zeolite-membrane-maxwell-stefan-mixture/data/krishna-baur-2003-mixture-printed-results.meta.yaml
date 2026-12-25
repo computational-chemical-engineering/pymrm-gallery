@@ -183,9 +183,9 @@ caveat: >
 
   Two printed defects were found on the mixture side and neither is repaired
   silently: eq. (37) is printed as "L_ij = L_ij" in the sentence stating that
-  the Onsager reciprocal relations require [L] to be symmetric, where it must be
-  L_ij = L_ji (nothing on the page uses eq. 37 - the Onsager matrix is never
-  formed); and the caption of Fig. 21 prints "Theta_1,sat = 22 and
+  the Onsager reciprocal relations require [L] to be symmetric, where L_ij = L_ji
+  is meant (the solves do not use eq. (37); with Theta_sat written separately, as
+  in eq. (36), the matrix that reciprocity makes symmetric is Theta_i,sat L_ij); and the caption of Fig. 21 prints "Theta_1,sat = 22 and
   Theta_1,sat = 13" where the second subscript must be 2. The second is NOT a
   repair by inference, because the running text of Section 3.4 supplies the same
   pair correctly; it is recorded in the parameter file's row note. Both readings
