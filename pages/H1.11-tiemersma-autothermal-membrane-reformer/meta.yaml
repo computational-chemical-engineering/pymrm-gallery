@@ -23,7 +23,7 @@ reference:
   note: >
     Read from the page images (journal page = PDF page + 1601): Tables 1 and 2 (pp. 1604, 1605), Tables 3 to 5
     (p. 1606), Table 7 (p. 1608), Figs. 7, 9, 10, 12 and 13 (pp. 1610 to 1612). The rate laws are cited there from Trimm
-    and Lam (1980) and Numaguchi and Kikuchi (1988), the membrane from Roy (1998). No PDF and no page image is stored in
+    and Lam (1980; combustion, corrected for nickel by De Smet et al., 2001; p. 1605) and Numaguchi and Kikuchi (1988), the membrane from Roy (1998). No PDF and no page image is stored in
     the repository.
 
 further_references:
@@ -44,7 +44,7 @@ further_references:
     note: "Enthalpies, entropies and equilibrium constants."
 
 pymrm_min_version: "3.4.1"
-runtime_seconds: 128
+runtime_seconds: 139
 datasets:
   - tiemersma-2006-fig7-weight-fractions.csv
   - tiemersma-2006-fig9-temperature.csv

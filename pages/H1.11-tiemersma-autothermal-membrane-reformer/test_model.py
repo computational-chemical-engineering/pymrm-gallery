@@ -40,10 +40,33 @@ def test_bed(thermo):
     assert abs(b.removed / ref - 1) < 1e-3
 
 
-def test_report_warns(thermo):
-    """The reuse function warns for much oxygen and for a cold feed, and not for the paper's feed."""
-    assert not M.level_report(thermo, lambda T: 0.0, 1.013)["warnings"]
-    assert len(M.level_report(thermo, lambda T: 0.0, 1.1, o2=0.45, T_in=623.15)["warnings"]) == 2
+def _report(thermo, cracking=lambda T: 0.0, **k):
+    return M.level_report(thermo, cracking, **{"P": 1.1, **k})["warnings"]
+
+
+def test_no_warning_for_the_printed_feed(thermo):
+    """The printed feed brings no warning."""
+    assert not _report(thermo)
+
+
+def test_heat_warning(thermo):
+    """More oxygen, or more steam at O2/CH4 0.40, warns that the bed can end hotter than the level; the printed feed does not."""
+    assert any("brings" in w for w in _report(thermo, o2=0.45, h2o=1.55))
+    assert any("brings" in w for w in _report(thermo, o2=0.40, h2o=3.0))
+    assert not any("brings" in w for w in _report(thermo, o2=0.30, h2o=1.7))
+    assert M.complete_reforming_state(0.1, 0.5) is None  # h2o + 2 o2 < 1: no such state, no heat warning
+
+
+def test_cold_feed_warning(thermo):
+    """A feed colder than 400 C warns that the bed may not light; the feed at 600 C does not."""
+    assert any("colder" in w for w in _report(thermo, T_in=623.15))
+    assert not any("colder" in w for w in _report(thermo, T_in=873.15))
+
+
+def test_carbon_warning(thermo):
+    """Carbon warns when the graphite activity at the level is above 1, and not below."""
+    assert any("carbon" in w for w in _report(thermo, cracking=lambda T: 1e9))
+    assert not any("carbon" in w for w in _report(thermo))
 
 
 def test_stored_claim(thermo):

@@ -16,7 +16,8 @@ from scipy.integrate import solve_bvp, solve_ivp
 from scipy.interpolate import CubicSpline
 from scipy.optimize import brentq
 
-R = 8.314462618  # J/(mol K); the paper prints 8.314
+KELVIN = 273.15
+R = 8.314462618  # J/(mol K)
 SPECIES = ("CH4", "O2", "H2O", "CO", "H2", "CO2")
 CH4, O2, H2O, CO, H2, CO2 = range(6)
 M = np.array([16.043, 31.998, 18.015, 28.010, 2.016, 44.010]) * 1e-3  # kg/mol
@@ -186,8 +187,42 @@ def carbon_activity(cracking, n, T, P):
     return float(cracking(T) * p[CH4] / p[H2] ** 2)
 
 
+HEAT_MARGIN = 20.0  # K, CHOSEN: the warning compares the feed with the end state 20 K below the level, so that it errs on the side of warning
+
+
+def complete_reforming_state(o2, h2o):
+    """Moles per mole of methane when all methane has reacted and all hydrogen is taken out, or ``None`` if it cannot.
+
+    With ``W = h2o + 2 o2`` the oxygen atoms allow ``CO2 = min(1, W - 1)``, the rest of the carbon is CO and
+    ``H2O = max(W - 2, 0)``; the hydrogen balance gives ``H2 = 2 + h2o - H2O``, the hydrogen that left through the
+    membrane. For ``W < 1`` the methane cannot react completely and there is no such state.
+    """
+    W = h2o + 2 * o2
+    if W < 1:
+        return None
+    end = np.zeros(6)
+    end[CO2] = min(1.0, W - 1.0)
+    end[CO] = 1.0 - end[CO2]
+    end[H2O] = max(W - 2.0, 0.0)
+    end[H2] = 2.0 + h2o - end[H2O]
+    return end
+
+
+def feed_brings_heat(thermo, T, o2, h2o, T_in):
+    """True when the feed brings more enthalpy than the end state of complete reforming holds at ``T - HEAT_MARGIN`` K.
+
+    ``T`` is the level of the feed. Not tested for ``h2o + 2 o2 < 1``, where no such end state exists.
+    """
+    end = complete_reforming_state(o2, h2o)
+    return end is not None and bool(feed_moles(o2, h2o) @ thermo.h(T_in) > end @ thermo.h(T - HEAT_MARGIN))
+
+
 def level_report(thermo, cracking, P, o2=O2_CH4, h2o=H2O_CH4, T_in=T_FEED):
     """The level of a feed with the warnings that go with it.
+
+    The heat warning compares the enthalpy of the feed with that of the end state in which all methane has reacted and
+    all hydrogen is taken out (:func:`complete_reforming_state`) at the level minus ``HEAT_MARGIN``. It errs on the
+    side of warning, and it is silent for ``h2o + 2 o2 < 1``, where the methane cannot react completely.
 
     Parameters
     ----------
@@ -210,13 +245,24 @@ def level_report(thermo, cracking, P, o2=O2_CH4, h2o=H2O_CH4, T_in=T_FEED):
     T = level(thermo, P, n0, T_in)
     a = carbon_activity(cracking, equilibrium(thermo, T, P, n0), T, P)
     w = []
-    if o2 > 0.40:
-        w.append("O2/CH4 above 0.40: with a membrane the bed can end hotter than the level")
+    if feed_brings_heat(thermo, T, o2, h2o, T_in):
+        w.append("the feed brings nearly as much heat as complete reforming takes up, or more: with a membrane the bed "
+                 "can end hotter than the level")
     if T_in < 673.15:
         w.append("feed colder than 400 C: the bed may not light, and then it does not reach the level")
     if a > 1:
         w.append("carbon can form at the level: the gas is then not the one computed here")
     return dict(T=T, carbon=a, warnings=w)
+
+
+def heat_warning_onset(thermo, P, T_in=T_FEED):
+    """O2/CH4 at which the heat warning starts for a feed with H2O/CH4 = 2 - O2/CH4, at ``P`` bar and ``T_in`` K."""
+    def gap(o):
+        n0 = feed_moles(o, 2 - o)
+        T = level(thermo, P, n0, T_in)
+        end = complete_reforming_state(o, 2 - o)
+        return end @ thermo.h(T - HEAT_MARGIN) - n0 @ thermo.h(T_in)
+    return one_root(gap, 0.2, 0.6, 1e-10, 8)
 
 
 # ---------------------------------------------------------------------------------------------- the bed
@@ -250,6 +296,7 @@ class Case:
     dispersion: float = 1.0  # factor on D_z and lambda_z
     steam_exponent: float = 1.596
     flux_exponent: float = 0.72
+    permeance: float = 1.0  # factor on the permeance of Table 4
     permeate_heat: bool = True
     small: float = 1e-4  # scale of the O2 and H2 weight fractions
 
@@ -342,7 +389,7 @@ class Bed:
         g = (H - T[:, None] * S) @ NU.T / rt[:, None]
         p = self.p[:, None] * x * m[:, None]
         r = rates(p, T, (np.exp(-g[:, 1]), np.exp(-g[:, 2])), (c.comb, c.reform, c.shift), c.steam_exponent)
-        J = hydrogen_flux(p[:, H2], T, c.flux_exponent) * self.on * 4 / D_T  # mol/(m3 s)
+        J = c.permeance * hydrogen_flux(p[:, H2], T, c.flux_exponent) * self.on * 4 / D_T  # mol/(m3 s)
         cpm = (x * cp).sum(1)
         face = interp_cntr_to_stagg(np.column_stack([s[:, :7], self.p * 1e5 * m / rt, cpm]), self.z_f, self.z)
         D, lam = self._mix(face[1:-1, 6], G[1:-1], face[1:-1, 8], face[1:-1, 7], self.p_f[1:-1])
@@ -383,7 +430,7 @@ class Bed:
             full[-1, 6] = (F[-1] / M) @ H[-1]
             if c.permeate_heat:
                 src[:, 6] = -J * H[:, H2]
-        else:  # Table 2: temperature form, with the sign that heats on combustion
+        else:  # temperature form of the heat balance; combustion heats
             T_f = np.concatenate([[c.T_in], f["up"][:, 6], [T[-1]]])
             full[1:-1, 6] = f["q"]
             full[0, 6] = f["q_in"]
@@ -507,7 +554,7 @@ def plug_flow(thermo, case, z, supply=None, method="LSODA", rtol=1e-9, dense=Fal
         H, _, cp = thermo(T)
         r = rates(p, T, thermo.equilibrium_constants(T), sc, c.steam_exponent)
         dn = cat * (r @ NU)
-        J = hydrogen_flux(p[H2], T, c.flux_exponent) * np.pi * D_T if c.membrane and zz >= c.bare else 0.0
+        J = c.permeance * hydrogen_flux(p[H2], T, c.flux_exponent) * np.pi * D_T if c.membrane and zz >= c.bare else 0.0
         dn[H2] -= J
         dT = 0.0 if c.isothermal else -cat * (r @ (NU @ H)) / (n @ cp)
         return np.concatenate([dn / F, [dT, J / F]])
@@ -741,12 +788,75 @@ class Lab:
         return dict(T=rms(eT), X=rms(eX), T_max=np.abs(eT).max(), X_max=np.abs(eX).max(), run=q)
 
     def staged_scores(self, **k):
-        """C8a: both staged runs with the flux inlet."""
+        """C8a: both staged runs with the flux inlet, the hottest bed temperature (C) from ``BEHIND`` behind the last injection.
+
+        ``staged_last_1`` is the bed with all oxygen at the inlet. ``staged_peak_3_j`` is the highest temperature of the
+        three-stage tube behind injection ``j`` (2 or 3), and ``staged_rise_s_j`` that temperature minus the temperature
+        entering stage ``j``, in K.
+        """
         out = {}
         for s in (3, 10):
             q = self.fig12(s, **k)
             out[f"c8a_T_{s}"], out[f"c8a_X_{s}"] = q["T"], q["X"]
-            out[f"staged_removed_{s}"] = q["run"]["removed"]
+            run = q["run"]
+            out[f"staged_removed_{s}"] = run["removed"]
+            z, T, L = run["z"], run["T"], L_T / s
+            out[f"staged_last_{s}"] = float(T[z >= (s - 1) * L + BEHIND].max()) - KELVIN
+            for j in (2, 3):
+                part = (z >= (j - 1) * L) & (z < j * L)
+                entering = T[z < (j - 1) * L][-1]
+                out[f"staged_peak_{s}_{j}"] = float(T[part].max()) - KELVIN
+                out[f"staged_rise_{s}_{j}"] = float(T[part].max() - entering)
+        out["staged_rise_3_min"] = min(out["staged_rise_3_2"], out["staged_rise_3_3"])
+        out["staged_rise_10_max"] = max(out["staged_rise_10_2"], out["staged_rise_10_3"])
+        b = self.bed(**k)
+        out["staged_last_1"] = float(b.T[b.z >= BEHIND].max()) - KELVIN
+        return out
+
+    def staged_cold(self, T_ox=298.15, **k):
+        """Hydrogen delivered by the staged tubes, % less than with all oxygen at the inlet, later oxygen entering at ``T_ox`` K."""
+        ad = self.bed(**k).removed
+        out = {}
+        for s in (3, 10):
+            out[f"staged_less_{s}_cold"] = 100 * (1 - staged(self.th, s, T_ox=T_ox, **k)["removed"] / ad)
+            self.solves += s
+        return out
+
+    def feeds_hotter(self, P=1.1, **k):
+        """End of the bed above its level (K) at ``P`` bar with a membrane from 6 mm on, for two feeds beyond the printed one.
+
+        ``end_above_hot``: the printed feed entering at 700 C. ``end_above_steam3``: O2/CH4 0.40 with H2O/CH4 3 at 600 C.
+        The pressure is reached in steps from 1.1 bar.
+        """
+        out = {}
+        for name, c in (("hot", dict(T_in=973.15)), ("steam3", dict(o2=0.40, h2o=3.0))):
+            start = None
+            for p in [q for q in (1.1, 1.6, 2.1, 2.7) if q < P] + [P]:
+                start = self.bed(start, p_out=p, dp=0.0, bare=0.006, **c, **k)
+            n0 = feed_moles(c.get("o2", O2_CH4), c.get("h2o", H2O_CH4))
+            out[f"end_above_{name}"] = start.T_exit - level(self.th, P, n0, c.get("T_in", T_FEED))
+        return out
+
+    def perm_loss(self, half=0.5, double=2.0, bare=0.006, **k):
+        """Hydrogen lost (%) by ``bare`` m without membrane when the permeance is ``half`` or ``double`` times the printed one."""
+        out = {}
+        for name, f in (("half", half), ("double", double)):
+            r0 = self.bed(permeance=f, **k).removed
+            out[f"loss_{name}_perm"] = 100 * (1 - self.bed(bare=bare, permeance=f, **k).removed / r0)
+        out["sep_double_perm"] = self.bed(permeance=double, **k).sep
+        return out
+
+    def inset_gap(self, **k):
+        """Largest height (K) of the bare run with the feed state held at z = 0 above the inset of Fig. 9, at its nodes behind z = 0."""
+        b = self.bed(membrane=False, **{**HELD, **k})
+        z, T = self.data["fig9"]["PB_inset"]
+        i = z > 0
+        return dict(held_inset_above=float((b.at(b.T, z[i] * L_T) - T[i]).max()))
+
+    def lam_flux(self, lam0=HELD["lam0"], **k):
+        """The page's bed (feed flux at the inlet) with the conductivity ``lam0`` against Fig. 9, and its bare length (mm)."""
+        out = {f"{n}_lam": v for n, v in self.fig9_flux(lam0=lam0, **k).items()}
+        out["length_lam"] = 1e3 * self.bed(membrane=False, lam0=lam0, **k).bare_length()
         return out
 
     def staged_held(self, stages=3, inlet="held", **k):
@@ -772,7 +882,7 @@ class Lab:
             return 1e3 * self.bed(membrane=False, **{**k, **c}).bare_length(T)
         out = dict(length_base=z(), length_1000=z(1000.0), length_950=z(950.0), length_930=z(930.0), length_925=z(925.0),
                    length_reform_half=z(reform=0.5 * k.get("reform", 1.0)), length_reform_double=z(reform=2.0 * k.get("reform", 1.0)),
-                   length_3bar=z(p_out=3.0 * k.get("p_out", P_OUT) / P_OUT, dp=0.0))
+                   length_3bar=z(p_out=3.0 * k.get("p_out", P_OUT) / P_OUT, dp=0.0), length_interstitial=z(interstitial=True))
         for f in (2.0, 5.0, 10.0):
             start = self.bed(membrane=False, **{**k, "flow": k.get("flow", 1.0) * f / 2 if f == 2 else k.get("flow", 1.0) * {5.0: 2.0, 10.0: 5.0}[f]})
             out[f"length_flow{f:g}"] = 1e3 * self.bed(start, membrane=False, **{**k, "flow": k.get("flow", 1.0) * f}).bare_length()
@@ -816,10 +926,11 @@ class Lab:
         T1 = float(np.interp(0.1, z, T))
         losses = [h0 - equilibrium(th, a, P, n0) @ th.h(a) for a, P in ((T1, P_OUT + 0.9 * P_DROP), (T[-1], P_OUT))]
         P_cold = [one_root(lambda P: lv(P, loss=q) - T_LIMIT, 1.5, 12.0, 1e-9, 8) for q in losses]
+        drops = [lv(P_OUT + P_DROP) - lv(P_OUT + P_DROP, loss=q) for q in losses]
         steps = dict(level_new_feed=lv(10.0, 0.25, 3.0, T_in=823.15), level_warn_o2=lv(1.1, 0.45, 1.55),
                      level_warn_cold=lv(P_OUT, T_in=623.15), level_warn_carbon=lv(5.0, 0.20, 0.8))
         return dict(**steps, level_inlet=lv(P_OUT + P_DROP), level_outlet=lv(P_OUT), level_3bar=lv(3.0), level_10bar=lv(10.0),
-                    c6_P700=P700, P700_cold_lo=min(P_cold), P700_cold_hi=max(P_cold),
+                    c6_P700=P700, P700_cold_lo=min(P_cold), P700_cold_hi=max(P_cold), drop_lo=min(drops), drop_hi=max(drops),
                     level_less_o2=lv(P_OUT + P_DROP, 0.30), level_more_steam=lv(P_OUT + P_DROP, h2o=3.0),
                     level_colder_feed=lv(P_OUT + P_DROP, T_in=T_FEED - 100),
                     level_third=lv(P_OUT + P_DROP, O2_CH4 / 3), level_tenth=lv(P_OUT + P_DROP, O2_CH4 / 10),

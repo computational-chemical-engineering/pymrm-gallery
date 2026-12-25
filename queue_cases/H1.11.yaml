@@ -25,6 +25,6 @@ paper:
   on_disk: /home/eajfpeters/papers/pymrm-gallery/Tiemersma2006-modelling-packed-bed-membrane-reactors-autothermal-ultrapure-hydrogen-CES61-1602.pdf
   open_access: null
   checked: '2026-12-25'
-notes: 'Replaces the review chapter (Arratibel et al. 2015), which prints no complete case. Misprints without effect: sign of S_h, unit of k3, Pe_x without d_p.'
+notes: 'Replaces the review chapter (Arratibel et al. 2015), which prints no complete case. Conventions without effect on a result: sign of S_h, unit of k3, Pe_x without d_p.'
 updated: '2026-12-25'
 doi_source: printed on p. 1602

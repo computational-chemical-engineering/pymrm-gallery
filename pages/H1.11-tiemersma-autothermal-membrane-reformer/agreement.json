@@ -177,6 +177,13 @@
       "basis": "chosen",
       "note": "planning value known when set"
     },
+    "loss_double_perm": {
+      "kind": "bound",
+      "value": 0.00012524615609077472,
+      "max": 0.01,
+      "basis": "chosen",
+      "note": "planning value known when set"
+    },
     "later_plug_gap": {
       "kind": "bound",
       "value": 0.5458901917739922,
@@ -197,16 +204,6 @@
       "max": 0.001,
       "basis": "tolerance",
       "note": "tolerance"
-    },
-    "level_inlet": {
-      "kind": "value",
-      "value": 922.9010069457117,
-      "rtol": 0.001
-    },
-    "level_outlet": {
-      "kind": "value",
-      "value": 915.8088186062429,
-      "rtol": 0.001
     },
     "level_3bar": {
       "kind": "value",
@@ -246,16 +243,6 @@
     "level_inlet_C": {
       "kind": "value",
       "value": 649.7510069457118,
-      "rtol": 0.001
-    },
-    "level_outlet_C": {
-      "kind": "value",
-      "value": 642.6588186062429,
-      "rtol": 0.001
-    },
-    "level_new_feed": {
-      "kind": "value",
-      "value": 905.6220248517819,
       "rtol": 0.001
     },
     "level_warn_o2": {
@@ -438,11 +425,6 @@
       "value": 13.588071133088476,
       "rtol": 0.01
     },
-    "loss_6mm": {
-      "kind": "value",
-      "value": 0.3089975554526392,
-      "rtol": 0.01
-    },
     "loss_10mm": {
       "kind": "value",
       "value": 0.5566373287484216,
@@ -513,15 +495,70 @@
       "value": 0.40298265893202495,
       "rtol": 0.01
     },
-    "held_cells_spread": {
-      "kind": "value",
-      "value": 20.131147048737716,
-      "rtol": 0.01
-    },
     "over_ratio_end": {
       "kind": "value",
       "value": 62.61411990928252,
       "rtol": 0.01
+    },
+    "end_above_hot": {
+      "kind": "value",
+      "value": 17.31240182735985,
+      "rtol": 0.01
+    },
+    "end_above_steam3": {
+      "kind": "value",
+      "value": 15.9110659640113,
+      "rtol": 0.01
+    },
+    "staged_less_3_cold": {
+      "kind": "value",
+      "value": 14.07026595608899,
+      "rtol": 0.01
+    },
+    "staged_less_10_cold": {
+      "kind": "value",
+      "value": 24.430638399482273,
+      "rtol": 0.01
+    },
+    "loss_half_perm": {
+      "kind": "value",
+      "value": 0.701008583270335,
+      "rtol": 0.01
+    },
+    "staged_rise_3_min": {
+      "kind": "value",
+      "value": 147.51688066692054,
+      "rtol": 0.01
+    },
+    "staged_rise_10_max": {
+      "kind": "value",
+      "value": 24.46774874643961,
+      "rtol": 0.01
+    },
+    "staged_last_3": {
+      "kind": "value",
+      "value": 616.3401970978051,
+      "rtol": 0.005
+    },
+    "staged_last_10": {
+      "kind": "value",
+      "value": 607.2940851683755,
+      "rtol": 0.005
+    },
+    "staged_last_1": {
+      "kind": "value",
+      "value": 645.3149674768998,
+      "rtol": 0.005
+    },
+    "staged_peak_3_2": {
+      "kind": "value",
+      "value": 622.0460444423169,
+      "rtol": 0.005
+    },
+    "staged_peak_3_3": {
+      "kind": "value",
+      "value": 697.693076137038,
+      "rtol": 0.005
     },
     "fig13_iso_rms": {
       "kind": "value",
@@ -558,19 +595,10 @@
       "value": 7.134526447899249,
       "rtol": 0.05
     },
-    "dip_at": {
-      "kind": "value",
-      "value": 21.324264172259824,
-      "rtol": 0.05
-    },
     "removed_3bar": {
       "kind": "value",
       "value": 3.2419973897912957,
       "rtol": 0.0001
-    },
-    "length_runs": {
-      "kind": "exact",
-      "value": 36
     }
   },
   "quoted": {
@@ -585,6 +613,9 @@
     ],
     "c6_P700": [
       "3.3"
+    ],
+    "loss_double_perm": [
+      "at most 0.01"
     ],
     "fig9_gap_bed_min": [
       "19"
@@ -639,14 +670,11 @@
     "held_exit_800": [
       "feed flux instead of the held feed state, cell size"
     ],
-    "held_cells_spread": [
-      "feed flux instead of the held feed state, cell size"
-    ],
     "fig10_rms_PB": [
-      "a fifth more steam, Fig. 10"
+      "a fifth less steam, Fig. 10"
     ],
     "fig10_rms_PBMR": [
-      "a fifth more steam, Fig. 10"
+      "a fifth less steam, Fig. 10"
     ],
     "fig10_held_PB": [
       "feed flux instead of the held feed state, Fig. 10"
@@ -660,10 +688,31 @@
     "c8a_X_3": [
       "other feed (O2/CH4 0.35), staged"
     ],
+    "staged_last_3": [
+      "other feed (O2/CH4 0.35), staged"
+    ],
+    "staged_peak_3_2": [
+      "other feed (O2/CH4 0.35), staged"
+    ],
+    "staged_peak_3_3": [
+      "other feed (O2/CH4 0.35), staged"
+    ],
     "c8a_T_10": [
       "other feed (O2/CH4 0.35), staged"
     ],
     "c8a_X_10": [
+      "other feed (O2/CH4 0.35), staged"
+    ],
+    "staged_last_10": [
+      "other feed (O2/CH4 0.35), staged"
+    ],
+    "staged_rise_3_min": [
+      "other feed (O2/CH4 0.35), staged"
+    ],
+    "staged_rise_10_max": [
+      "other feed (O2/CH4 0.35), staged"
+    ],
+    "staged_last_1": [
       "other feed (O2/CH4 0.35), staged"
     ],
     "staged_less_3": [
@@ -678,6 +727,24 @@
     "staged_cold_T_3": [
       "later oxygen at 600 K instead of 298 K"
     ],
+    "staged_less_3_cold": [
+      "later oxygen at 600 K instead of 298 K, hydrogen delivered (sensitivity)"
+    ],
+    "staged_less_10_cold": [
+      "later oxygen at 600 K instead of 298 K, hydrogen delivered (sensitivity)"
+    ],
+    "end_above_hot": [
+      "1.1 bar replaced by 2.1 bar, feeds beyond the level"
+    ],
+    "end_above_steam3": [
+      "1.1 bar replaced by 2.1 bar, feeds beyond the level"
+    ],
+    "loss_half_perm": [
+      "half the permeance replaced by a quarter"
+    ],
+    "loss_double_perm": [
+      "twice the permeance replaced by the printed permeance"
+    ],
     "staged_held_T_3": [
       "feed flux instead of the held feed state, three stages"
     ],
@@ -686,9 +753,6 @@
     ],
     "length_min": [
       "reforming rate halved in every run of the scan"
-    ],
-    "length_runs": [
-      "a run less in the scan"
     ],
     "length_base": [
       "flow 20 % higher, bare lengths"
@@ -735,9 +799,6 @@
     "loss_min": [
       "10 mm bare instead of 6 mm"
     ],
-    "loss_6mm": [
-      "every bare inlet a fifth longer"
-    ],
     "extra_6mm": [
       "every bare inlet a fifth longer"
     ],
@@ -772,10 +833,6 @@
     "cold300_unlit": [
       "flow doubled, cold feed"
     ],
-    "level_new_feed": [
-      "reaction enthalpies frozen at 298 K",
-      "shift left out of the level"
-    ],
     "level_warn_o2": [
       "reaction enthalpies frozen at 298 K",
       "shift left out of the level"
@@ -785,14 +842,6 @@
       "shift left out of the level"
     ],
     "level_warn_carbon": [
-      "reaction enthalpies frozen at 298 K",
-      "shift left out of the level"
-    ],
-    "level_inlet": [
-      "reaction enthalpies frozen at 298 K",
-      "shift left out of the level"
-    ],
-    "level_outlet": [
       "reaction enthalpies frozen at 298 K",
       "shift left out of the level"
     ],
@@ -843,18 +892,11 @@
       "reaction enthalpies frozen at 298 K",
       "shift left out of the level"
     ],
-    "level_outlet_C": [
-      "reaction enthalpies frozen at 298 K",
-      "shift left out of the level"
-    ],
     "c3_level_gap": [
       "temperature form of the heat balance, bed end",
       "shift ten times slower, bed end"
     ],
     "c7_dip": [
-      "shift ten times slower, dip"
-    ],
-    "dip_at": [
       "shift ten times slower, dip"
     ],
     "c11_hotter": [
@@ -925,7 +967,7 @@
     ]
   },
   "rows": {
-    "defined": 36,
-    "recorded": 36
+    "defined": 39,
+    "recorded": 39
   }
 }
