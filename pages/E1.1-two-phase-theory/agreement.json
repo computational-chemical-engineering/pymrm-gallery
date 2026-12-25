@@ -5,7 +5,7 @@
     "pymrm": "3.4.1",
     "numpy": "2.5.4",
     "scipy": "1.18.1",
-    "openblas_coretype": "default",
+    "openblas_coretype": "Haswell",
     "threads": "1"
   },
   "metrics": {
@@ -60,6 +60,11 @@
       "value": 0.007940066906888976,
       "rtol": 0.05
     },
+    "table3_worst_dev_beads34_free": {
+      "kind": "value",
+      "value": 0.007773767605304016,
+      "rtol": 0.05
+    },
     "table3_bead2_offset": {
       "kind": "value",
       "value": 0.03962699159868849,
@@ -81,6 +86,16 @@
       "rtol": 0.01,
       "unit": "in",
       "note": "mean over the four bead-2 rows"
+    },
+    "ergun_exponent_viscous": {
+      "kind": "value",
+      "value": 1.9999999999486113,
+      "rtol": 1e-06
+    },
+    "ergun_exponent_inertial": {
+      "kind": "value",
+      "value": 0.5000000181212252,
+      "rtol": 1e-06
     },
     "umf_exponent": {
       "kind": "value",
@@ -127,6 +142,23 @@
       "value": 15.418181818181818,
       "rtol": 0.05
     },
+    "lgb_size_min_um": {
+      "kind": "value",
+      "value": 154.94,
+      "rtol": 0.01,
+      "unit": "um"
+    },
+    "lgb_size_max_um": {
+      "kind": "value",
+      "value": 568.9599999999999,
+      "rtol": 0.01,
+      "unit": "um"
+    },
+    "lgb_range_ratio": {
+      "kind": "value",
+      "value": 3.6721311475409832,
+      "rtol": 0.01
+    },
     "Y_at_2umf": {
       "kind": "value",
       "value": 0.7654320987654322,
@@ -165,6 +197,11 @@
     "Y_at_10umf_excess": {
       "kind": "value",
       "value": 0.026760563380281654,
+      "rtol": 0.05
+    },
+    "Y_at_10umf_excess_lowest_ratio": {
+      "kind": "value",
+      "value": 0.05254237288135588,
       "rtol": 0.05
     },
     "own_bead2_ratio_with_table3_run": {
@@ -223,6 +260,16 @@
       "value": 1.5503924257776829,
       "rtol": 0.05
     },
+    "fig5_null_gain_shift_b2_found": {
+      "kind": "value",
+      "value": 0.031006150224265117,
+      "rtol": 0.02
+    },
+    "fig5_null_gain_shift_b2_30": {
+      "kind": "value",
+      "value": 0.09054564953657285,
+      "rtol": 0.02
+    },
     "fig5_n_best": {
       "kind": "value",
       "value": 0.6172543397297804,
@@ -258,6 +305,11 @@
       "value": 0.2453606932234943,
       "rtol": 0.05
     },
+    "delta_surface_ref": {
+      "kind": "value",
+      "value": 0.1900518542263484,
+      "rtol": 0.05
+    },
     "Lf_over_Lmf": {
       "kind": "value",
       "value": 1.184531906633474,
@@ -266,7 +318,14 @@
     "eq1_overprediction": {
       "kind": "value",
       "value": 0.0423078799390848,
-      "rtol": 0.05
+      "rtol": 0.05,
+      "note": "eq. (1) with u_e in the place of u_mf"
+    },
+    "eq1_as_printed_Lf_over_Lmf": {
+      "kind": "value",
+      "value": 1.4172794051805309,
+      "rtol": 0.05,
+      "note": "eq. (1) with u_mf, u_f at the surface"
     },
     "eq1_mean_pressure_worst": {
       "kind": "value",
@@ -372,6 +431,16 @@
       "value": 11.784476519864729,
       "rtol": 0.05
     },
+    "eq1_overshoot_min": {
+      "kind": "value",
+      "value": 2.279364990668191,
+      "rtol": 0.05
+    },
+    "eq1_overshoot_70F": {
+      "kind": "value",
+      "value": 10.493588119848177,
+      "rtol": 0.05
+    },
     "up_over_ub_eq4": {
       "kind": "value",
       "value": 4.55262650635685,
@@ -463,6 +532,33 @@
     "printed_ratio_spread": [
       "1.26"
     ],
+    "lgb_range_ratio": [
+      "3.7"
+    ],
+    "eq1_overshoot_70F": [
+      "10.5"
+    ],
+    "lgb_size_min_um": [
+      "155"
+    ],
+    "lgb_size_max_um": [
+      "569"
+    ],
+    "Y_at_10umf_excess_lowest_ratio": [
+      "5 %"
+    ],
+    "eq1_as_printed_Lf_over_Lmf": [
+      "1.42"
+    ],
+    "delta_surface_ref": [
+      "0.19"
+    ],
+    "eq1_overshoot": [
+      "11.8"
+    ],
+    "eq1_overshoot_min": [
+      "2.3"
+    ],
     "fig5_n_interval_lo": [
       "0.47"
     ],
@@ -471,6 +567,12 @@
     ],
     "fig5_half_cost": [
       "3 %"
+    ],
+    "fig5_null_gain_shift_b2_found": [
+      "3 %"
+    ],
+    "fig5_null_gain_shift_b2_30": [
+      "9 %"
     ],
     "postulate_excess_at_2umf": [
       "31 %"
@@ -560,6 +662,10 @@
       "Table 3 bead 4 D_p 0.00418 -> 0.00410 in (-2%)",
       "Table 3 bead 4 D_p 0.00418 -> 0.00426 in (+2%)"
     ],
+    "table3_worst_dev_beads34_free": [
+      "Table 3 bead 4 D_p 0.00418 -> 0.00410 in (-2%), pinned rows left out",
+      "Table 3 bead 4 D_p 0.00418 -> 0.00426 in (+2%), pinned rows left out"
+    ],
     "table3_bead2_spread": [
       "Table 3 u_p of bead 2 at G = 270 read 1.40 for 1.38"
     ],
@@ -568,6 +674,21 @@
     ],
     "table3_bead4_offset": [
       "Table 3 bead 4 D_p set to the implied 0.00424 in"
+    ],
+    "ergun_exponent_viscous": [
+      "Ergun exponents read at Ar = 1e3 instead of at the limits"
+    ],
+    "ergun_exponent_inertial": [
+      "Ergun exponents read at Ar = 1e3 instead of at the limits"
+    ],
+    "lgb_size_min_um": [
+      "LGB size range read 0.0122 to 0.0224 in. instead of 0.0061 to 0.0224"
+    ],
+    "lgb_size_max_um": [
+      "LGB size range read 0.0061 to 0.0112 in. instead of 0.0061 to 0.0224"
+    ],
+    "lgb_range_ratio": [
+      "LGB size range read 0.0122 to 0.0224 in. instead of 0.0061 to 0.0224"
     ],
     "dp_range_ratio": [
       "smallest bead (55 um) dropped from the bead range"
@@ -618,6 +739,9 @@
     "printed_ratio_spread": [
       "printed ratio 0.69 read 0.89"
     ],
+    "Y_at_10umf_excess_lowest_ratio": [
+      "u_mf/u_e forced to 1.0 (equation (3) as printed)"
+    ],
     "Y_at_2umf": [
       "u_mf/u_e forced to 1.0 (equation (3) as printed)"
     ],
@@ -651,6 +775,12 @@
     "lowest_robust_bead": [
       "u_mf/u_e forced to 1.0 (equation (3) as printed)"
     ],
+    "fig5_null_gain_shift_b2_found": [
+      "bead 2 diameter left at its Table 1 value"
+    ],
+    "fig5_null_gain_shift_b2_30": [
+      "bead 2 diameter left at its Table 1 value"
+    ],
     "fig5_null_gain": [
       "Figure 5 exponent moved 0.5 -> 1.5"
     ],
@@ -675,6 +805,12 @@
     ],
     "dPke_cross_check_worst": [
       "Table 3 dPke/L of bead 2 at G = 270 raised 30 %"
+    ],
+    "delta_surface_ref": [
+      "u_e = u_mf/0.5 instead of u_mf/0.81"
+    ],
+    "eq1_as_printed_Lf_over_Lmf": [
+      "eq. (1) coefficient 0.065 -> 0.078 (+20 %)"
     ],
     "eq1_mean_pressure_worst": [
       "u_f read at the bed surface instead of the mean pressure"
@@ -711,6 +847,12 @@
       "branch table on n = 50"
     ],
     "eq1_overshoot": [
+      "eq. (1) coefficient 0.065 -> 0.078 (+20 %)"
+    ],
+    "eq1_overshoot_min": [
+      "eq. (1) coefficient 0.065 -> 0.078 (+20 %)"
+    ],
+    "eq1_overshoot_70F": [
       "eq. (1) coefficient 0.065 -> 0.078 (+20 %)"
     ],
     "up_over_ub_eq4": [

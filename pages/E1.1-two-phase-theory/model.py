@@ -2,9 +2,9 @@
 
 Toomey and Johnstone (1952) note that the gas must expand as the pressure falls
 through the bed and do not compute the effect. ``CompressibleBed`` solves for the
-pressure profile and the expanded bed height with their own equation (1)
-expansion law and the bed weight of their Table 2, by a pymrm finite-volume Newton
-solve, and gives two validation routes: the closed form (the equation
+pressure profile and the expanded bed height with their equation (1) expansion
+law, ``u_e`` in the place of ``u_mf``, and the bed weight of their Table 2, by a
+pymrm finite-volume Newton solve, and gives two validation routes: the closed form (the equation
 separates) and an adaptive Runge-Kutta integration with a terminal event.
 """
 
