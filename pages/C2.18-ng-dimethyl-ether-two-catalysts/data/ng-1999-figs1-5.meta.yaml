@@ -1,0 +1,44 @@
+dataset_id: ng-1999-figs1-5
+title: "Simulated lines and measured symbols of Figs. 1 to 5 of Ng, Chadwick and Toseland (1999)"
+status: complete
+source:
+  authors: ["Ng, K. L.", "Chadwick, D.", "Toseland, B. A."]
+  year: 1999
+  container: "Chemical Engineering Science 54, 3587-3592"
+  doi: 10.1016/S0009-2509(98)00514-4
+  figures: ["Fig. 1, p. 3589", "Figs. 2 and 3, p. 3590", "Fig. 4, p. 3591", "Fig. 5, p. 3592"]
+  access: "PDF on disk; the embedded one-bit scans (1000 ppi) were read, not reproduced"
+  licence: "numerical readings used as facts with citation"
+provenance_tier:
+  tier: 4
+  note: "Digitised. kind = line is the authors' own simulation (captions of Figs. 1, 3, 4, 5); kind = marker is a measured symbol."
+acquisition:
+  method: digitised
+  tool: "the planner's script c218_digitise.py (numpy, scipy.ndimage) on the images written by pdfimages -png; kept in the build notes, not in the repository"
+  resolution: "embedded scans of 1000 ppi, read at full size"
+  procedure: >
+    Axes from the centre of the frame lines. Dashed lines: the centroid of each dash (connected component) within 14 to 22 px
+    of a coarse polyline that was typed from the picture. Solid lines: the mean row of the ink in every 20th column. Symbols:
+    the centre of the bounding box, read before any model was run; merged symbols, and those of series named *_on_frame and
+    of Figs. 4 and 5, by eye on a view 2000 px wide.
+  operator: "Claude Opus 5.6 (assisted; plan agent), to be reviewed by the gallery maintainers"
+  date: 2026-12-25
+  estimated_error: >
+    Lines: 0.1 points of yield, 0.0005 in the abscissa; on the steep rise of the methanol line below a CO2 fraction of 0.03 an
+    abscissa error of 0.0005 is 0.4 points. Symbols: 0.2 points, by eye 0.4 points. The paper draws the methanol-only
+    simulation twice (Fig. 1 dashed, Fig. 3 solid): the two lines differ by up to about 1 point.
+  completeness: >
+    The solid line of Fig. 3 (series methanol_only_yield) was read from x = 0.0465 upward; its steep part down to about x = 0.005 is
+    not in the file. Fig. 1 draws the same simulation and is read from x = 0.0045.
+columns:
+  - {name: figure, unit: "-", description: "figure number"}
+  - {name: series, unit: "-", description: "what the line or symbol shows; ether yield is moles of ether per mole of COx fed"}
+  - {name: kind, unit: "-", description: "line (simulation) or marker (measured)"}
+  - {name: x, unit: "see description", description: "Figs. 1, 3: CO2/(CO2+CO) in the feed; Fig. 2: GHSV in 1/h; Fig. 4: H2/COx in the feed; Fig. 5: g alumina per g CuO/ZnO/Al2O3"}
+  - {name: y, unit: "% (outlet_co2_fraction: -)", description: "yield on COx fed, or CO2/(CO2+CO) in the outlet"}
+notes: >
+  Fig. 2: the caption calls neither line a simulation, so only its symbols are here. Fig. 4 DME and methanol symbols overlap and
+  were left out. The solid triangles of Fig. 5 are as plotted (multiplied by 1.62 by the authors).
+redistribution_basis: >
+  Numerical values are facts, not protected by copyright; extraction for scientific research is covered by Art. 15n
+  Auteurswet (DSM Art. 3). No figure or page image is reproduced.
