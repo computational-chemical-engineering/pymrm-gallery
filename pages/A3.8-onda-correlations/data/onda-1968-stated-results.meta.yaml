@@ -19,8 +19,8 @@ acquisition:
   tool: "poppler pdftoppm -r 300 (the scan's NATIVE ppi), each sentence cropped and re-read"
   procedure: >
     Each value is a numeral printed in running text or in a figure caption. The
-    `statement` column quotes the sentence it was read from, so the reading can
-    be checked without re-deriving it. Nothing here is a position measured on a
+    `statement` column gives the sentence it was read from, shortened in some
+    rows, so the reading can be checked without re-deriving it. Nothing here is a position measured on a
     plot: the three L values are printed in the captions and legends of Figs. 4
     and 6 as text ("L = 7800 kg/m2 hr", "L = 8000 kg/m2 hr", "L = 5000 kg/m2
     hr"), not read off an axis.
@@ -45,7 +45,7 @@ columns:
   - {name: value, unit: "-", description: "the printed number"}
   - {name: unit, unit: "-", description: "unit as printed, or '-' when dimensionless"}
   - {name: page, unit: "-", description: "journal page number carrying the statement"}
-  - {name: statement, unit: "-", description: "the printed sentence the value was read from"}
+  - {name: statement, unit: "-", description: "the printed sentence the value was read from, shortened in some rows"}
 
 redistribution_basis: >
   Numerical values are facts and are not protected by copyright (Feist

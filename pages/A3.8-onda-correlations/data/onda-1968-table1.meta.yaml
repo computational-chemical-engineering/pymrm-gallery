@@ -51,8 +51,8 @@ acquisition:
       row 4  Sphere        1/2-in   CH3OH   20 C   0.0735  0.76
       row 5  Sphere        1-in     CH3OH   20 C   0.0389  0.83
       row 6  Rod           14 mm    CCl4    25 C   0.093   0.70
-    Note row 6's alpha is printed to three significant figures (0.093) where
-    rows 2-5 carry three decimals; that is as printed and is not padded here.
+    Note row 6's alpha is printed with three decimals (0.093), as row 1 is
+    (0.120); rows 2-5 carry four; that is as printed and is not padded here.
   operator: "Claude Opus 5 (assisted)"
   date: 2026-08-05
   estimated_error: >

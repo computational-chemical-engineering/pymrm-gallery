@@ -320,6 +320,9 @@ class Absorber:
 def column_closed_form(Z, KGa, m, G_M, L_M, y_in, x_in):
     """Exact solution of the same BVP, by hand. It shares no operator with :class:`Absorber`.
 
+    Not for m G_M = L_M, where lam = 0; there
+    y_out = m x_in + (y_in - m x_in)/(1 + KGa Z/G_M).
+
     D = y - m x obeys dD/dz = -lambda D with lambda = KGa (1/G_M - m/L_M), so the
     whole profile is one exponential and the two-point problem closes analytically.
 
@@ -333,6 +336,9 @@ def column_closed_form(Z, KGa, m, G_M, L_M, y_in, x_in):
     tuple of float
         Gas mole fraction at ``z = Z`` and liquid mole fraction at ``z = 0``.
     """
+    if abs(m * G_M - L_M) < 1e-9 * abs(L_M):
+        raise ValueError("column_closed_form: m G_M = L_M makes lam = 0 and the exponential "
+                         "form singular; use y_out = m x_in + (y_in - m x_in)/(1 + KGa Z/G_M)")
     lam = KGa * (1.0 / G_M - m / L_M)
     E = np.exp(-lam * Z)
     beta = (m * KGa / L_M) / lam

@@ -2547,8 +2547,8 @@ models:
       Combining eqs. (1) and (2) forces the local slope of k_L a against L under a
       ceiling of 0.8 <!-- claim: window_hi --> for any packing and liquid, a bound with
       no prefactor in it, and 2 <!-- claim: table1_n_above_ceiling --> of the six
-      exponents in Onda's own Table 1, both spheres, sit above it. All fourteen
-      constants go into a pymrm counter-current absorber, linear with upwind faces and
+      exponents in Onda's own Table 1, both spheres, sit above it. The thirteen
+      constants of the upper branch go into a pymrm counter-current absorber, linear with upwind faces and
       solved by newton on the exact van Leer Jacobian, and their elasticities are
       computed two ways, those of the three prefactors also through the column.
       Eq. (1)'s `0.75` is exactly inert wherever the packing and the liquid share a surface tension, and eq. (3)'s `1/3` doubled is worth
@@ -2659,7 +2659,8 @@ models:
       of eq. (3) are exercised, on the constant and on the packed height.
 
       a = a_w is assumed by the article and not tested here. The illustrative absorber's
-      fluid properties are standard-table air and water and are NOT Onda's; the only
+      fluid properties are standard-table air and water and are NOT Onda's; the two
+      diffusivities and m = 1 stand for a soluble solute that is not named; the only
       geometry taken from the paper is a_t D_p = 6(1-eps) = 3.4 for spheres, page 58.
       The pymrm-versus-closed-form column check is a discretisation check ONLY and is
       labelled as one. The page does NOT compare Onda with Billet-Schultes (A3.9) or

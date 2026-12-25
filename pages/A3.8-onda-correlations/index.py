@@ -17,7 +17,7 @@
 # %% [markdown]
 # ---
 # title: "The Onda correlations, and which of their fourteen constants a column design can feel"
-# description: "Three coupled correlations, for wetted area, liquid-side and gas-side coefficients, put into a pymrm counter-current absorber to see how far each printed constant moves the packed height. At the design point, a soluble solute, the gas-side Reynolds exponent counts most, and the gas-side Schmidt exponent counts only when the Schmidt number differs from 1. Eq. (4) of the paper is recovered from eq. (3) to 0.45 %. The exponents of eqs. (1) and (2) cap the predicted slope of k_L a against L at 0.800, and two of the six measured slopes in Onda's Table 1 lie above it."
+# description: "Three coupled correlations, for wetted area, liquid-side and gas-side coefficients, put into a pymrm counter-current absorber to see how far each printed constant moves the packed height. At the design point, a soluble solute, 1 % more on the gas-side Reynolds exponent moves the height most, and the gas-side Schmidt exponent counts only when the Schmidt number differs from 1. Eq. (4) of the paper is recovered from eq. (3) to 0.45 %. The exponents of eqs. (1) and (2) cap the predicted slope of k_L a against L at 0.800, and two of the six measured slopes in Onda's Table 1 lie above it."
 # categories: [sec:A, struct:S3, tier:T1, data:tier3, phase:gas-liquid]
 # date: 2026-08-05
 # ---
@@ -29,10 +29,10 @@
 # Onda, Takeuchi and Okumoto (1968) give the wetted area and the liquid-side and
 # gas-side mass transfer coefficients of a packed column in three correlations.
 # **In the page's absorber (air and water on 1-in spheres, a soluble solute with
-# three quarters of the resistance in the gas), the exponent of the gas-side Reynolds
-# number counts most of the printed constants: 0.707 in place of 0.7 shortens the
-# column by 2.8 %.** With a solute five times less soluble the exponent of the
-# liquid-side Schmidt number counts most. Doubling the exponent of the gas-side
+# three quarters of the resistance in the gas), and with each printed constant made
+# 1 % larger, the exponent of the gas-side Reynolds number moves the height most:
+# 0.707 in place of 0.7 shortens the column by 2.8 %.** With a solute five times
+# less soluble the exponent of the liquid-side Schmidt number does. Doubling the exponent of the gas-side
 # Schmidt number moves the height by only 0.73 % here, because that number is near 1
 # for this gas. Whatever the prefactors, the exponents also cap the slope of
 # $\ln(k_L a)$ against $\ln L$ at 0.8, and two of the six slopes in the authors'
@@ -83,9 +83,10 @@
 # designer cannot measure: how much of the packing surface is actually wet, how
 # fast the liquid film renews, and how fast the gas boundary layer transports. Most
 # correlations of the day reported the *product* $k_L a$ or $k_G a$, coefficient
-# times area, because that is what an experiment gives. Onda's move, which he had
-# been developing since 1959, was to correlate the **area separately**, then divide
-# every published $k_L a$ and $k_G a$ by it to expose the bare coefficients. The
+# times area, because that is what an experiment gives. Onda's route was to correlate the **area separately** and to divide
+# $k_L a$ and $k_G a$ data, from this work and from the literature, by it. Page 57
+# says that the exponent of $Re_L$ in eq. (2) "coincides with that derived on the
+# wetted area basis by Krevelen-Hoftijzer and Fujita-Hayakawa". The
 # introduction says it: *"Assuming that the wetted surface
 # on packing pieces is identical with the gas-liquid interface, Onda et al.
 # presented the empirical equations of the gas and liquid-side mass transfer
@@ -102,12 +103,9 @@
 # **Neighbouring pages.** `A3.1` (Whitman) is the two-film theory whose $k_G$ and
 # $k_L$ these correlations supply; `F3.1` (Hatta) and `F3.5` cover what happens when
 # reaction enhances the liquid film. `A3.6` (Calderbank & Moo-Young) and `A3.7`
-# (van 't Riet) are the stirred-tank analogues and are being built separately,
-# neither is compared here. `A3.9` (Billet–Schultes) and `A3.10`
-# (Rocha–Bravo–Fair) are the two later packed-column correlations that would make
-# the natural three-way comparison with Onda; **that comparison belongs to
-# whichever of those two is built second**, not here, because it needs their
-# sources on disk and this page has only Onda's.
+# (van 't Riet) are the stirred-tank analogues. `A3.9` (Billet–Schultes) and `A3.10`
+# (Rocha–Bravo–Fair) are later packed-column correlations. None of the four is
+# compared with Onda here.
 
 # %% [markdown]
 # ## The published model
@@ -229,11 +227,14 @@
 # properties, and Onda publishes none. Air and water at 25 °C are used, from
 # standard property tables, at gas and liquid loadings inside the ranges the paper
 # itself prints for its vaporization runs ($L$ = 5000–8000 kg/(m² hr), Figs. 4
-# and 6). **No metric derived from that column is a claim about the paper.** The
+# and 6). The two diffusivities, $D_L = 1.92\times10^{-9}$ and
+# $D_G = 1.60\times10^{-5}$ m²/s, and $m = 1$ stand for a soluble solute that is
+# not named; they are page choices. **No metric derived from that column is a claim about the paper.** The
 # column exists to make the constants live simultaneously and to measure
 # which of them a design calculation can feel; its elasticities are properties of
-# the correlation set, and the two that matter, $f_G$ and the wetting function
-# $\varphi$, are reported so the numbers can be re-scaled to any other case.
+# the correlation set at this operating point. For the three prefactors $f_G$ and
+# the wetting function $\varphi$ are enough to re-scale them; an exponent also
+# needs the logarithm of its own group at the new point.
 #
 # **The modelling assumptions carried into the column.**
 #
@@ -252,8 +253,8 @@
 #   what happens when $m$ varies down a column; that is not attempted here and the
 #   page says so.
 # - $a = a_w$, Onda's assumption, untested here.
-# - Isothermal, no reaction, plug flow in both phases, no axial dispersion. Axial
-#   dispersion in a packed absorber is `A2.6`'s subject, not this page's.
+# - Isothermal, no reaction, plug flow in both phases, no axial dispersion. `A2.6` has the
+#   axial dispersion of a single fluid in a packed bed.
 
 # %%
 # Bootstrap: the pymrm this page was checked with, and the gallery files it was
@@ -485,7 +486,9 @@ set_printed_constants(C_aw=C_AW, e_sigma=E_SIG, e_Re_L=E_RE_L, e_Fr_L=E_FR_L, e_
 # loadings inside the ranges Onda prints for his own vaporization runs. **The
 # fluid properties are standard-table values and are not Onda's**; the geometry
 # *is* his, because $a_t D_p = 6(1-\varepsilon) = 3.4$ for spheres is printed on
-# page 58 and is the only packing geometry this article supplies.
+# page 58 and is the only packing geometry this article supplies. The two
+# diffusivities and $m = 1$ stand for a soluble solute that is not named; they are
+# page choices.
 
 # %%
 ATDP_SPHERES = stated("atDp_spheres")             # 3.4, printed on page 58
@@ -535,10 +538,9 @@ AW_FRACTION_REF = float(AW_REF / A_T)
 # Nomenclature defines $j_D$ only as *"mass transfer factor defined by Eq. (4)"*,
 # circularly, and it never prints the underlying definition. So the **standard
 # Chilton–Colburn form is assumed here**, and the agreement below is what confirms
-# the assumption rather than the other way round: any other convention would shift
-# the prefactor by a fixed factor and could not land within half a percent. Using a
-# *molar* velocity in place of the mass velocity, for instance, would move it by a
-# molecular weight, a factor of about 29 for air, not 1.004.
+# the assumption. The molar form $j_D = (k_G P/G_M)\,Sc_G^{2/3}$ is the same
+# quantity and gives the same number. A gas velocity in the voids instead of the
+# superficial one would multiply the prefactor by the voidage $\varepsilon$ of the bed.
 #
 # Two further conventions, both from the paper's own Nomenclature. $D_p'$ in
 # eqs. (4) and (5) is the *"diameter of sphere possessing the same surface area as
@@ -750,11 +752,12 @@ print(f"   worst |deviation| {EQ45_MAX_DEV_PCT:.2f} % (at a range end), "
 print(f"\nNULL BASELINE - what a constant j_D would achieve over the same range:")
 print(f"   j_D itself falls by a factor {EQ45_ONDA_SPAN:.2f} (Onda) and "
       f"{EQ45_SHUL_SPAN:.2f} (Shulman) across those two decades,")
-print(f"   so a single constant fitted to the mid-range is off by roughly a factor")
-print(f"   {np.sqrt(EQ45_ONDA_SPAN):.2f} at each end - about {100*(np.sqrt(EQ45_ONDA_SPAN)-1):.0f} %,")
-print(f"   against the {EQ45_MAX_DEV_PCT:.1f} % the two correlations differ by. That is what")
-print(f'   "fairly good" is worth: better than a constant by a factor '
-      f'{100*(np.sqrt(EQ45_ONDA_SPAN)-1)/EQ45_MAX_DEV_PCT:.1f}.')
+# a constant set at the geometric middle of the range, X = sqrt(XLO * XHI), on eq. (4)
+CONST_JD_LOW_PCT = float(100.0 * (1.0 - 1.0 / np.sqrt(EQ45_ONDA_SPAN)))    # too low at XLO
+CONST_JD_HIGH_PCT = float(100.0 * (np.sqrt(EQ45_ONDA_SPAN) - 1.0))         # too high at XHI
+print(f"   so a single constant set at the middle of the range is {CONST_JD_LOW_PCT:.0f} % too low")
+print(f"   at X = {XLO:.0f} and {CONST_JD_HIGH_PCT:.0f} % too high at X = {XHI:.0f}, against "
+      f"{EQ45_DEV_LO_PCT:+.0f} % and {EQ45_DEV_HI_PCT:+.0f} % between the two correlations.")
 print(f"\nA comparison with a correlation of data from another experiment,")
 print("but note it is correlation against correlation, not correlation against")
 print("measurement: Shulman's own scatter about eq. (5) is not printed here.")
@@ -1160,8 +1163,8 @@ print("check Sc_G of your solute.")
 # as well. At fixed $Z$ the quantity differentiated is $\ln y_{out}$ rather than
 # $\ln Z$, and the two are related by the same $\mathrm{d}\ln y_{out}/\mathrm{d}\ln
 # K_Ga$ for every parameter, so dividing one by the other recovers the elasticity
-# of $Z$ with no further algebra, and the agreement is limited only by the column's
-# own discretisation error.
+# of $Z$ with no further algebra. The agreement is limited by the step of the
+# central difference, 1e-3, and not by the grid.
 
 # %%
 def dlogy_dlogp_column(name, h=1e-3, n=400):
@@ -1193,9 +1196,8 @@ ELASTICITY_COLUMN_ROUTE = float(elc["|column - analytic|"].max())
 print(f"d ln(y_out)/d ln(K_G a) on the column = {DLOGY_DLOGK:.6f}")
 print(f"worst disagreement between the analytic chain rule and the column route: "
       f"{ELASTICITY_COLUMN_ROUTE:.2e}")
-print("That floor is the column's own discretisation error at n = 400, not an")
-print("error in either derivation - the closed-form route agrees to "
-      f"{ELASTICITY_TWO_ROUTES:.1e}.")
+print("That floor comes from the step of the central difference, 1e-3: the closed")
+print("form with the same step gives the same gap.")
 
 # %% [markdown]
 # **One constant is exactly inert when $\sigma_c = \sigma$.** The semi-elasticity of $Z$ to the exponent 0.75 is proportional to
@@ -1295,7 +1297,7 @@ ax.set_xlabel("m, slope of the equilibrium line")
 ax.set_ylabel(r"$f_G$ = gas-side share of $1/K_Ga$")
 ax.set_ylim(0, 1)
 ax.set_title("Which of Onda's three equations a design calculation can feel\n"
-             r"$f_G\to1$: only eq. (3) matters.  $f_G\to0$: only eqs. (1) and (2) matter.")
+             r"$f_G\to1$: eqs. (1) and (3) matter.  $f_G\to0$: eqs. (1) and (2) matter.")
 fig.tight_layout(); plt.show()
 
 # %% [markdown]
@@ -1346,7 +1348,7 @@ print("reason the branch is reported as a height, not as a coefficient ratio.")
 for q in ("err_eq1_pct", "err_kL_pct", "err_vaporization_pct", "err_height_pct",
           "sigma_min_water_dyn_cm"):
     print(f"   {q:<26} = {stated(q):8.1f}   {SR.loc[q, 'unit']:<8} (page {int(SR.loc[q,'page'])})")
-    print(f"      \"{SR.loc[q, 'statement']}\"")
+    print(f"      {SR.loc[q, 'statement']}")
 NORMAN = stated("norman_exponent_printed")
 print("\nThe height band is for the distillation columns of Fig. 8; the paper compares no")
 print("absorber height.")
@@ -1377,7 +1379,8 @@ print(f"{NORMAN} is {100 * (1 - NORMAN / E_RE_LW):.1f} % below 2/3.")
 #
 # The elasticity table is a two-route check as well: the analytic chain rule
 # against central differences on $Z$, and against the same differences pushed
-# through the column solve. It fails if either the derivation or `OndaSet` is wrong.
+# through the column solve. It fails if the chain rule or the differencing is wrong. It does not test
+# `OndaSet`: both routes call it, so a wrong coefficient there moves both.
 #
 # ### V4: what the column check is, and what it is not
 #
@@ -1651,8 +1654,8 @@ print(f"{len(claims.metrics)} claims registered")
 # parameter: the eq. (4) reduction, the eq. (4)/(5) comparison, the window and
 # Table 1, the column design (heights, shares, elasticities through both routes),
 # the branch, the column numerics and the pinch. A study that cannot be evaluated
-# under a defect (a crossing that disappears) records `nan` for its claims, which
-# fails them. Each study run with no defect must return the registered values;
+# under a defect (a crossing that disappears) records `nan` for its claims. That
+# does not count as a catch: another row has to fail those claims. Each study run with no defect must return the registered values;
 # the cell checks that before it runs a row.
 
 # %%
@@ -1890,9 +1893,10 @@ print(f"\nclaims no row fails: {missing if missing else 'none'}")
 #    no error bars, where the paired comparisons above separate neither the ceiling
 #    from the no-coupling null nor a fitted constant from the ceiling.
 # 6. **The illustrative operating point.** Air, water, 25 °C and $\sigma_c/\sigma$
-#    = 0.85 are page choices. Every elasticity is reported alongside the two
-#    numbers ($f_G$ and $\varphi$) that carry the operating-point dependence, so a
-#    reader can re-scale rather than re-run; but no break row can test a choice.
+#    = 0.85 are page choices. The elasticities of the three prefactors can be
+#    re-scaled with the two printed numbers $f_G$ and $\varphi$. Those of the
+#    exponents also need the logarithm of their group at the new point, so re-run
+#    them. No break row can test a choice.
 
 # %% [markdown]
 # ## What pymrm adds
@@ -1942,7 +1946,9 @@ the signature.
    The text gives two limits, "smaller than 15 mm" for both (page 58) and "smaller
    than 1/2"" for saddles (page 61). For 1/2-in spheres the paper suggests 2.00 for
    vaporization (page 60), while its absorption points lie on the 5.23 line (Fig. 3).
-   For vaporization the paper keeps 5.23 for these rings and saddles (Fig. 7).
+   For vaporization the paper keeps 5.23 (Fig. 7). That figure holds 15-mm rings and
+   1/2-in saddles but no smaller ring, and its 1/2-in saddle points lie roughly 25 to
+   50 % below the line (read from the figure).
    At the illustrative duty the branch is worth a factor
    **`branch_Z_factor`** on packed height, less than the factor `branch_factor` on the constant itself because the liquid film
    does not move with it. On a gas-film-controlled duty the two coincide.
@@ -1969,7 +1975,10 @@ occured"*; the paper compares no absorber height. Those bands are the authors' o
 assessments, on their own and other authors' data; and they do not hold for
 every packing. In Fig. 7 nearly all points of 1.5-in Raschig rings lie above the +30 %
 line and those of 1/2-in spheres below the -30 % line, and many points of Figs. 1, 2
-and 3 lie outside their bands as well.
+and 3 lie outside their bands as well. In Fig. 8 the benzene–toluene columns on
+15-mm rings do not keep the height band either, although they are shorter than 1 m:
+about half of the points of the 54-cm column give about 29 to 33 cm, and two of the
+five points of the 4-cm column give nearly 8 cm (read from the figure).
 
 **And the finding a reuser most needs.** The exponent set caps
 $\mathrm{d}\ln(k_L a)/\mathrm{d}\ln L$ at **`window_hi`**, whatever the packing
@@ -1978,15 +1987,19 @@ spheres, one in CCl₄ and one in methanol, have measured exponents above that c
 $k_L a$ rising faster than $L^{0.8}$, the correlation cannot follow it and no
 adjustment of 1.45 or 0.0051 will make it.
 
-**What is not here, and who should own it.** A three-way comparison with
-Billet–Schultes (`A3.9`) and Rocha–Bravo–Fair (`A3.10`) is the obvious next step
-and needs their sources; it belongs on whichever of those two is built second.
+**What is not here.** This page makes no comparison with Billet–Schultes (`A3.9`)
+or Rocha–Bravo–Fair (`A3.10`).
 The stirred-tank correlations `A3.6` and `A3.7` are a different geometry and a
 different $a$, and nothing here transfers to them. Reaction enhancement of the
 liquid film is `F3.1`'s subject: $k_L$ from eq. (2) is the *physical* coefficient
-that Hatta's enhancement factor multiplies, and using it unenhanced in a reacting
-system is the standard way to be wrong by an order of magnitude."""
-for _tok, _val in (("`branch_Z_factor`", f"{BRANCH_Z_FACTOR:.2f}"),
+that Hatta's enhancement factor multiplies, and using it unenhanced for a fast
+reaction can be wrong by an order of magnitude: the first-order enhancement factor
+is `enh_fast` at a Hatta number of `ha_fast`, and `enh_slow` at `ha_slow`."""
+HA_FAST, HA_SLOW = 10.0, 0.3     # Hatta numbers of a fast and of a slow first-order reaction
+ENH = lambda ha: ha / np.tanh(ha)    # first-order enhancement factor E = Ha / tanh(Ha)
+for _tok, _val in (("`enh_fast`", f"{ENH(HA_FAST):.0f}"), ("`enh_slow`", f"{ENH(HA_SLOW):.2f}"),
+                   ("`ha_fast`", f"{HA_FAST:g}"), ("`ha_slow`", f"{HA_SLOW:g}"),
+("`branch_Z_factor`", f"{BRANCH_Z_FACTOR:.2f}"),
                    ("`branch_factor`", f"{BRANCH_FACTOR:.2f}"),
                    ("`window_hi`", f"{WINDOW_HI:.3f}")):
     assert _tok in _md, _tok

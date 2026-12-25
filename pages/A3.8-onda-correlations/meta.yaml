@@ -48,9 +48,9 @@ agreement: >
 caveats:
   - "Table 1 is compared through its exponents only, six rows with no error bars. The paper draws eq. (2) through the water data of Fig. 1 and eq. (3) through the absorption data of Fig. 3, and then compares them with organic-solvent data (Fig. 2, Table 1 included), vaporization data (Fig. 7) and distillation heights (Fig. 8); it does not say that those data were used in the fit. Those figures are not digitised here."
   - "a = a_w is assumed by the article and not tested here. The companion article that starts on page 62 announces a test with pseudo-first-order absorption data; only its first page was read."
-  - "The illustrative absorber is a page choice: air and water at 25 C from standard tables, sigma_c/sigma = 0.85, m = 1, G = 2000 kg/(m2 hr) and the 95 % duty. The geometry a_t D_p = 6(1-eps) = 3.4 for spheres is Onda's (page 58) and the only one the article supplies. Every elasticity is printed with f_G and phi, which carry the operating-point dependence."
+  - "The illustrative absorber is a page choice: air and water at 25 C from standard tables (the two diffusivities and m = 1 stand for a soluble solute that is not named), sigma_c/sigma = 0.85, m = 1, G = 2000 kg/(m2 hr) and the 95 % duty. The geometry a_t D_p = 6(1-eps) = 3.4 for spheres is Onda's (page 58) and the only one the article supplies. Elasticities are printed with f_G and phi; those two re-scale the prefactors, an exponent also needs the logarithm of its group."
   - "The L range of Table 1's runs is not printed, so no n is computed for an individual row; the comparison uses only the window, which needs no property data."
-  - "The four error bands (+-20 %, +-20 %, +-30 %, +-30 %) are the authors' own assessments, on their own and other authors' data; the height band is for distillation columns. They are quoted as claims."
+  - "The four error bands (+-20 %, +-20 %, +-30 %, +-30 %) are the authors' own assessments, on their own and other authors' data; the height band is for distillation columns, and in Fig. 8 the benzene-toluene columns on 15-mm rings do not keep it (read from the figure). They are quoted as claims."
   - "No three-way comparison with Billet-Schultes (A3.9) or Rocha-Bravo-Fair (A3.10)."
 
 reference:

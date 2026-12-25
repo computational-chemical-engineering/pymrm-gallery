@@ -8,10 +8,10 @@ Japan** **1**(1) 56-62 (1968),
 Onda, Takeuchi and Okumoto (1968) give the wetted area and the liquid-side and
 gas-side mass transfer coefficients of a packed column in three correlations.
 **In the page's absorber (air and water on 1-in spheres, a soluble solute with
-three quarters of the resistance in the gas), the exponent of the gas-side Reynolds
-number counts most of the printed constants: 0.707 in place of 0.7 shortens the
-column by 2.8 % <!-- claim: largest_1pct_reldev -->.** With a solute five times less soluble the exponent of the
-liquid-side Schmidt number counts most. Doubling the exponent of the gas-side
+three quarters of the resistance in the gas), and with each printed constant made
+1 % larger, the exponent of the gas-side Reynolds number moves the height most:
+0.707 in place of 0.7 shortens the column by 2.8 % <!-- claim: largest_1pct_reldev -->.** With a solute five times less soluble the exponent of the
+liquid-side Schmidt number does. Doubling the exponent of the gas-side
 Schmidt number moves the height by only 0.73 % <!-- claim: e_ScG_doubled_reldev --> here, because that number is near 1
 for this gas. Whatever the prefactors, the exponents also cap the slope of
 $\ln(k_L a)$ against $\ln L$ at 0.8 <!-- claim: window_hi -->, and two of the six slopes in the authors'
@@ -106,7 +106,7 @@ identity and the exponent window are `sympy` and `numpy` and owe pymrm nothing.
   page was read here.
 - **No comparison with A3.9 (Billet-Schultes) or A3.10 (Rocha-Bravo-Fair).**
 - **The illustrative absorber is not Onda's.** Air and water at 25 °C are
-  standard-table properties; `sigma_c/sigma = 0.85`, `m = 1` and the `95 %` duty are
+  standard-table properties; the two diffusivities and `m = 1` stand for a soluble solute that is not named; `sigma_c/sigma = 0.85` and the `95 %` duty are
   page choices. The geometry, `a_t D_p = 6(1-eps) = 3.4` for spheres (page 58), is
   the only one the article supplies.
 
@@ -147,6 +147,26 @@ identity and the exponent window are `sympy` and `numpy` and owe pymrm nothing.
   vaporization only), that no refit moves the cap 0.8 (refitting the exponents does), that
   nothing in the article separates the area from the coefficient (eq. (1) gives the area
   alone), and that ref. 18 holds the critical surface tensions (it was not read).
+- 2026-12-25: the figure title said "only eq. (3) matters" for a gas-film-controlled
+  duty. Eq. (1) gives the area that multiplies `k_G`, so eqs. (1) and (3) matter
+  there; eq. (2) is the one that drops out.
+- 2026-12-25: said the two numbers `f_G` and `phi` "can be re-scaled to any other
+  case". That holds for the elasticities of the three prefactors. An elasticity of an
+  exponent also holds the logarithm of its own group, which changes with the loadings,
+  the packing and the fluids.
+- 2026-12-25: said the agreement of the column route is limited by "the column's own
+  discretisation error at n = 400". The gap is the same with other cell counts and with
+  the closed form in place of the column; it comes from the step of the central
+  difference.
+- 2026-12-25: said the elasticity check "fails if either the derivation or `OndaSet` is
+  wrong". It does not test `OndaSet`: both routes call it, so a wrong coefficient there
+  moves both.
+- 2026-12-25: said a molar velocity "would move it by a molecular weight, a factor of
+  about 29 for air". The usual molar form of `j_D` is the same quantity and gives the
+  same number; a factor of that size comes only from mixing kg and kg-mole.
+- 2026-12-25: said an exponent "counts most of the printed constants" without a scale.
+  The ranking holds when each printed constant is made one percent larger. Per unit of
+  exponent the page's own table ranks the Froude exponent first.
 
 ## Rebuilding
 
