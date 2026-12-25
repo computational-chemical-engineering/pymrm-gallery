@@ -5,7 +5,7 @@
     "pymrm": "3.4.1",
     "numpy": "2.5.4",
     "scipy": "1.18.1",
-    "openblas_coretype": "default",
+    "openblas_coretype": "Haswell",
     "threads": "1"
   },
   "metrics": {
@@ -86,6 +86,18 @@
       "value": 0.9654022716104591,
       "rtol": 1e-06
     },
+    "extension_paper_ve_fed_min_change": {
+      "kind": "value",
+      "value": 0.10014472942596298,
+      "rtol": 1e-06,
+      "note": "exact eigenmode route"
+    },
+    "extension_paper_ve_fed_max_change": {
+      "kind": "value",
+      "value": 0.2162378976045254,
+      "rtol": 1e-06,
+      "note": "exact eigenmode route"
+    },
     "extension_min_change": {
       "kind": "value",
       "value": 0.07200158149609037,
@@ -148,11 +160,40 @@
       "value": -0.019982791389561272,
       "rtol": 1e-06
     },
+    "rest_change_Km05": {
+      "kind": "value",
+      "value": 0.06259779369586393,
+      "rtol": 0.0001,
+      "note": "Richardson from 800 and 1600 cells"
+    },
+    "rest_change_Km8": {
+      "kind": "value",
+      "value": 0.10491260966689997,
+      "rtol": 0.0001,
+      "note": "Richardson from 800 and 1600 cells"
+    },
+    "eq54_all_gas_in_bubbles_change_Km05": {
+      "kind": "value",
+      "value": 0.07500026686636163,
+      "rtol": 1e-06
+    },
     "distributed_passes_limit_Km": {
       "kind": "value",
       "value": 194.760917986803,
       "rtol": 1e-06,
       "note": "exact eigenmode route, overall balance, gamma_b = 0"
+    },
+    "distributed_bubble_passes_limit_Km": {
+      "kind": "value",
+      "value": 594.8540505158684,
+      "rtol": 1e-06,
+      "note": "exact eigenmode route, overall balance, gamma_b = 0, bubble gas alone"
+    },
+    "feed_dilution_Cin_large_Km": {
+      "kind": "value",
+      "value": 0.8505445292107717,
+      "rtol": 0.0001,
+      "note": "exact eigenmode route at K_m = 1e5"
     },
     "exact_route_condition": {
       "kind": "bound",
@@ -286,6 +327,17 @@
       "value": 1.9370932507856338,
       "rtol": 1e-06
     },
+    "gamma_b_inlet_change_Km8": {
+      "kind": "value",
+      "value": 0.006300271581333922,
+      "rtol": 0.0001
+    },
+    "gamma_b_inlet_change_max": {
+      "kind": "value",
+      "value": 0.009855921033443918,
+      "rtol": 0.0001,
+      "note": "bounded maximisation refined from a log scan"
+    },
     "cloud_wake_claim_worst": {
       "kind": "value",
       "value": 0.12113836710809722,
@@ -325,23 +377,11 @@
     "distributed_passes_limit_Km": [
       "195"
     ],
-    "extension_db50_change_Km1": [
-      "5.6 %"
-    ],
-    "extension_db50_change_Km8": [
-      "-2.0 %"
+    "distributed_bubble_passes_limit_Km": [
+      "595"
     ],
     "gamma_e_zero_u0": [
       "56"
-    ],
-    "equivalent_db_Km2": [
-      "4.20"
-    ],
-    "equivalent_db_max": [
-      "5.00"
-    ],
-    "equivalent_db_min": [
-      "3.85"
     ],
     "appendixC_max_dev": [
       "0.46 %"
@@ -350,25 +390,11 @@
       "0.57 %"
     ],
     "ceiling_conversion_db50": [
-      "94.53 %"
+      "94.53 %",
+      "94.5 %"
     ],
     "ceiling_conversion_db70": [
       "81.40 %"
-    ],
-    "cloud_wake_change_Km05": [
-      "-2.7 %"
-    ],
-    "extension_min_change": [
-      "7.2 %"
-    ],
-    "extension_max_change": [
-      "14.6 %"
-    ],
-    "extension_paper_ve_min_change": [
-      "0.25 %"
-    ],
-    "extension_paper_ve_max_change": [
-      "10.8 %"
     ]
   },
   "breaks": {
@@ -438,6 +464,21 @@
       "c_kce 6.78 -> 8.76 (coef)"
     ],
     "distributed_passes_limit_Km": [
+      "c_kbc_visc 4.5 -> 3.5 (coef)",
+      "c_kbc_diff 5.85 -> 5.58 (coef)",
+      "c_kce 6.78 -> 8.76 (coef)"
+    ],
+    "distributed_bubble_passes_limit_Km": [
+      "c_kbc_visc 4.5 -> 3.5 (coef)",
+      "c_kbc_diff 5.85 -> 5.58 (coef)",
+      "c_kce 6.78 -> 8.76 (coef)"
+    ],
+    "gamma_b_inlet_change_Km8": [
+      "c_kbc_visc 4.5 -> 3.5 (coef)",
+      "c_kbc_diff 5.85 -> 5.58 (coef)",
+      "c_kce 6.78 -> 8.76 (coef)"
+    ],
+    "gamma_b_inlet_change_max": [
       "c_kbc_visc 4.5 -> 3.5 (coef)",
       "c_kbc_diff 5.85 -> 5.58 (coef)",
       "c_kce 6.78 -> 8.76 (coef)"
@@ -533,6 +574,39 @@
       "c_kbc_diff 5.85 -> 5.58 (coef)",
       "c_kce 6.78 -> 8.76 (coef)"
     ],
+    "rest_change_Km05": [
+      "c_kbc_visc 4.5 -> 3.5 (coef)",
+      "c_kbc_diff 5.85 -> 5.58 (coef)",
+      "c_kce 6.78 -> 8.76 (coef)",
+      "c_ubr 0.711 -> 0.171 (coef)",
+      "K_bc x 1.1 in the cloud row only, emulsion at rest (kbc_asym)"
+    ],
+    "rest_change_Km8": [
+      "c_kbc_visc 4.5 -> 3.5 (coef)",
+      "c_kbc_diff 5.85 -> 5.58 (coef)",
+      "c_kce 6.78 -> 8.76 (coef)",
+      "c_ubr 0.711 -> 0.171 (coef)",
+      "K_bc x 1.1 in the cloud row only, emulsion at rest (kbc_asym)"
+    ],
+    "eq54_all_gas_in_bubbles_change_Km05": [
+      "c_kbc_visc 4.5 -> 3.5 (coef)",
+      "c_kbc_diff 5.85 -> 5.58 (coef)",
+      "c_kce 6.78 -> 8.76 (coef)",
+      "c_ubr 0.711 -> 0.171 (coef)",
+      "bubble stream u_0 - u_mf instead of u_0 in equation 54 (stream)"
+    ],
+    "extension_paper_ve_fed_min_change": [
+      "c_kbc_visc 4.5 -> 3.5 (coef)",
+      "c_kbc_diff 5.85 -> 5.58 (coef)",
+      "c_kce 6.78 -> 8.76 (coef)",
+      "unconverted fraction divided by the exit flow instead of the feed (flow)"
+    ],
+    "extension_paper_ve_fed_max_change": [
+      "c_kbc_visc 4.5 -> 3.5 (coef)",
+      "c_kbc_diff 5.85 -> 5.58 (coef)",
+      "c_kce 6.78 -> 8.76 (coef)",
+      "unconverted fraction divided by the exit flow instead of the feed (flow)"
+    ],
     "equivalent_db_min": [
       "c_kbc_visc 4.5 -> 3.5 (coef)",
       "c_kbc_diff 5.85 -> 5.58 (coef)",
@@ -573,6 +647,9 @@
     ],
     "extension_richardson_vs_exact": [
       "K_bc x 1.1 in the cloud row only (kbc_asym)"
+    ],
+    "feed_dilution_Cin_large_Km": [
+      "K_m = 10 instead of 1e5 for the feed dilution (Km)"
     ],
     "frozen_vs_backward_euler": [
       "zero-gradient outlets, exit read from the last cells (outlet)"
@@ -626,6 +703,12 @@
       "c_ubr 0.711 -> 0.171 (coef)"
     ],
     "extension_paper_exact_change_Km8": [
+      "c_ubr 0.711 -> 0.171 (coef)"
+    ],
+    "extension_paper_ve_fed_min_change": [
+      "c_ubr 0.711 -> 0.171 (coef)"
+    ],
+    "extension_paper_ve_fed_max_change": [
       "c_ubr 0.711 -> 0.171 (coef)"
     ],
     "equivalent_db_min": [

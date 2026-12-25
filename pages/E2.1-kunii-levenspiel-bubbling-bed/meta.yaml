@@ -71,13 +71,15 @@ adds: >
   ceiling_conversion_db37 --> conversion, 94.53 % <!-- claim:
   ceiling_conversion_db50 --> at d_b = 5 cm and 81.40 % <!-- claim:
   ceiling_conversion_db70 --> at 7 cm, and at fixed bubble size it does not depend
-  on u_0. With gamma_b > 0 there is no limit; the bed passes 99.13 % at K_m = 372
+  on u_0. The bubble size grows with the velocity (p. 489), so u_0 moves the limit
+  through d_b; in figure 9 the 5.0 cm curve lies near most of the faster runs. With
+  gamma_b > 0 there is no limit; the bed passes 99.13 % at K_m = 372
   <!-- claim: limit_passed_Km_gb001 --> for gamma_b = 0.001 and at 109 <!-- claim:
   limit_passed_Km_gb01 --> for 0.01, the ends of the paper's range. With gamma_b = 0
   every bed crosses backmix flow somewhere, since its limit is finite, but for d_b = 3
   and 2 cm only at K_m = 634.6 <!-- claim: backmix_crossing_db30 --> and 4.4e5 <!--
-  claim: backmix_crossing_db20 -->: eq. 54 at its limit, two to five orders of
-  magnitude beyond the K_m = 8 of figure 9 and outside any physical range.
+  claim: backmix_crossing_db20 -->: eq. 54 close to its limit, far beyond the K_m = 8
+  of figure 9 and beyond the K_m axes of the paper's figures 7, 8 and 9.
 
   The convection the paper neglects. Eqs. 48b and 48c freeze the cloud and the
   emulsion; the paper takes the emulsion downflow as comparatively small (eq. 47c).
@@ -91,14 +93,26 @@ adds: >
   matches it at d_b = 4.20 <!-- claim: equivalent_db_Km2 --> cm for K_m = 2, but
   needs 5.00 <!-- claim: equivalent_db_max --> cm at K_m = 0.5 and 3.85 <!--
   claim: equivalent_db_min --> cm at K_m = 8, so one fitted bubble size absorbs the
-  extension at one rate constant only. These numbers come from the exact eigenmode
+  extension at one rate constant only. The recycled emulsion gas is not what raises
+  the fraction: with the emulsion at rest, no recycle, and the flows adding up to u_0,
+  the rise is 6.3 % <!-- claim: rest_change_Km05 --> at K_m = 0.5 and 10.5 % <!--
+  claim: rest_change_Km8 --> at 8. At K_m = 0.5 its size is close to that of eq. 54
+  with all of u_0 in the bubble stream, which lies 7.5 % <!--
+  claim: eq54_all_gas_in_bubbles_change_Km05 --> higher. With the emulsion velocity
+  of eqs. 5 and 7 the fraction of the fed reactant that leaves unconverted lies
+  10.0 % <!-- claim: extension_paper_ve_fed_min_change --> to 21.6 % <!--
+  claim: extension_paper_ve_fed_max_change --> higher than eq. 54, because the three
+  flows add up to more than u_0. These numbers come from the exact eigenmode
   solution; the pymrm finite-volume solve reproduces them at first order and is the
   part that carries over to rate laws with no closed form.
 
   Two claims the paper makes in passing, tested. gamma_b between 0 and 0.01 is said
-  to change the outlet concentration by under 1 %; true to K_m = 1.94 <!-- claim:
-  gamma_b_claim_Km_limit -->, and 4.7 % <!-- claim: gamma_b_claim_worst --> at K_m
-  = 8, the right-hand edge of figure 9. The cloud-wake contribution to the exit gas
+  to change the outlet concentration by under 1 %. As a relative change of the outlet
+  concentration that holds to K_m = 1.94 <!-- claim: gamma_b_claim_Km_limit -->, and
+  the change is 4.7 % <!-- claim: gamma_b_claim_worst --> at K_m = 8, the right-hand
+  edge of figure 9. As a percentage of the inlet concentration it holds at every K_m
+  scanned: 0.63 % <!-- claim: gamma_b_inlet_change_Km8 --> at K_m = 8 and at most
+  0.99 % <!-- claim: gamma_b_inlet_change_max -->. The cloud-wake contribution to the exit gas
   is said to change the fraction unconverted by 10 % at most; true to K_m = 4.9
   <!-- claim: cloud_wake_claim_Km_limit -->, and 12.1 % <!-- claim:
   cloud_wake_claim_worst --> at K_m = 8.
@@ -115,11 +129,14 @@ agreement: >
   distributed model's numbers are checked against its exact eigenmode solution.
 
 caveats: >
-  No experimental comparison. The paper's data is figures 3, 5, 7, 8 and 9, all
-  scatter plots; on figure 9, the sharpest of them, the markers at low K_m overlap
-  into a solid mass in which centres cannot be located, so the extraction is staged
+  No experimental comparison. The paper compares the model with measurements in
+  figures 3, 5, 7, 8 and 9, and figure 4 shows measured heat-transfer data. On
+  figure 9 the markers at low K_m overlap and their centres cannot be located; the
+  markers at higher K_m stand apart. The paper finds that its curves fit figure 9
+  "extremely well" (p. 489); this page does not test that. The extraction is staged
   for maintainer review and is not on this page. Every number here is the authors'
-  own arithmetic, reproduced, or a consequence of their equations.
+  own arithmetic, reproduced, or a consequence of their equations; the distributed
+  model also uses the page's own emulsion closure and end conditions.
 
   d_b is fitted, not predicted. The paper is explicit that relating its "effective
   bubble size" to observed bubbles is unfinished business, so d_b = 3.7 cm should

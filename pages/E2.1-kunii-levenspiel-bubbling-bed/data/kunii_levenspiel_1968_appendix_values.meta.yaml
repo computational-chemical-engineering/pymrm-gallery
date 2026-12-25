@@ -39,7 +39,7 @@ acquisition:
 
     Every value was read off a 600 dpi render of the printed page, not from the
     PDF text layer. The text layer of this scan is good by 1968 standards
-    (12.4k characters per page) but it mangles the displayed equations: equations
+    (about 4.5k characters per page) but it mangles the displayed equations: equations
     49, 50 and 56 come out as fragments. Nothing here was transcribed mechanically.
 
     The appendices contain three printed slips:
