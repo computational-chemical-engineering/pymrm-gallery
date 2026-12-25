@@ -8732,13 +8732,13 @@ models:
 
   - id: J1.8
     slug: grm-labelled-protein-breakthrough
-    title: "Von Lieres and Andersson (2010): how early a labelled protein leaves the column depends on the column"
+    title: "How early a labelled protein leaves an ion-exchange column depends on the column (model of von Lieres and Andersson, 2010)"
     description: >
       The general rate model of an ion-exchange column (axial flow and dispersion, film, diffusion in the bead,
       steric mass-action isotherm) for native lysozyme with one labelled molecule per hundred, with the printed
       parameters of von Lieres and Andersson. The label binds less and breaks through earlier. The page compares the
-      printed column with the ideal one, where the label leaves almost together with the native protein, and shows
-      that the area above the curve keeps the binding. It checks the model against the outlet curves of the
+      printed column with the ideal one, where so little label leaves almost together with the native protein, and shows
+      that the ratio of the areas above the two curves is the same in both. It checks the model against the outlet curves of the
       paper's Fig. 3. A calculation for a hypothetical column, no measurement.
     section: J
     status: planned

@@ -41,6 +41,10 @@ class Config:
     q_basis_solid: bool = True      # False: a deliberate mistake, q taken per bead volume
     film_to_bulk: float = 1.0       # not 1: a deliberate mistake in the film flux of the bulk
 
+    def __post_init__(self):
+        if min(self.feed) <= 0:
+            raise ValueError(f"both proteins need a positive feed concentration (feed = {tuple(self.feed)})")
+
     @property
     def tau(self):
         """Residence time of the liquid between the beads, s."""
@@ -127,7 +131,8 @@ def equilibrium(cfg):
     c = feed_state(cfg)
     x = float(free_sites(c, cfg))
     q = sorbed(c, cfg)
-    clean = np.array([cfg.keq[i] * (cfg.capacity / cfg.salt) ** cfg.nu[i] for i in range(2)])
+    trace = np.array([cfg.salt, 1e-12 * cfg.feed[0], 1e-12 * cfg.feed[1]])    # empty bed: slopes from the isotherm itself
+    clean = sorbed(trace, cfg) / trace[1:]
     w = content(c, cfg)
     return dict(free=x, r=x / cfg.salt, K=q / c[1:], q=q, K_clean=clean, S=q[0] / c[1] / (q[1] / c[2]),
                 content=w, stoich=cfg.tau * (1 + cfg.phase * w[1:] / c[1:]),
@@ -210,6 +215,23 @@ def ideal_column(cfg):
                 jump_residual=max(abs(label_gap(roots[0])), abs((feed[0] - s2) * kn - (wf[0] - wb[0])) / wf[0]))
 
 
+def slopes(cfg, c):
+    """Eigenvalues of dw/dc (central differences of :func:`content`) at the concentrations ``c``, ascending.
+
+    A wave of slope ``s`` leaves the column after ``tau (1 + s / beta_c)``. A front, with the slope of its own jump, is a sharp
+    jump when that slope lies between the largest eigenvalue behind it and the largest ahead of it.
+    """
+    c = np.asarray(c, float)
+    jac = np.zeros((3, 3))
+    for j in range(3):
+        h = 1e-6 * max(c[j], 1e-6)
+        hi, lo = c.copy(), c.copy()
+        hi[j] += h
+        lo[j] = c[j] - h if c[j] > 0 else 0.0
+        jac[:, j] = (content(hi, cfg) - content(lo, cfg)) / (hi[j] - lo[j])
+    return np.sort(np.linalg.eigvals(jac).real)
+
+
 def linear_moments(cfg, film=True):
     """Mean (s) and variance (s2) of the outlet step response of each protein at trace level.
 
@@ -246,10 +268,13 @@ class Column:
         Axial cells and shells of equal thickness.
     scheme : {'vanleer', 'upwind'}
         Convective face values.
+    outflow : bool
+        True: the outlet face takes the concentration of the last cell (extrapolated) instead of
+        the zero slope of Eq. 11; only for the van Leer scheme.
     """
 
-    def __init__(self, cfg, n_z=80, n_r=50, scheme="vanleer"):
-        self.cfg, self.n_z, self.n_r, self.scheme = cfg, n_z, n_r, scheme
+    def __init__(self, cfg, n_z=80, n_r=50, scheme="vanleer", outflow=False):
+        self.cfg, self.n_z, self.n_r, self.scheme, self.outflow = cfg, n_z, n_r, scheme, outflow
         self.ref = feed_state(cfg)
         self.sb, self.sp = (n_z, 3), (n_z, n_r, 3)
         self.nb = 3 * n_z
@@ -267,7 +292,7 @@ class Column:
         grad_z, _ = construct_grad(self.sb, z_f, bc=(slope0, slope0), axis=0)
         self.div_z = construct_div(self.sb, z_f, nu=0, axis=0)     # nu = 0: flat cells
         if self.scheme == "vanleer":
-            self.tvd = ConvFluxTVD(self.sb, z_f, bc=(inlet, slope0), tvd_limiter=vanleer, axis=0,
+            self.tvd = ConvFluxTVD(self.sb, z_f, bc=(inlet, {"outflow": True} if self.outflow else slope0), tvd_limiter=vanleer, axis=0,
                                    shapes_d=((1, 3), None))
         else:
             self.up, self.up_in, _ = construct_convflux_upwind(self.sb, z_f, bc=(inlet, slope0), v=cfg.u,
@@ -454,13 +479,43 @@ def breakthrough(cfg, n_z=40, n_r=20, plan=None, scheme="vanleer"):
     Without a ``plan`` the step is 1/75 of the native stoichiometric time of ``cfg`` and the feed
     lasts 10 of these times (longer steps after 2.7). ``readings["end_gap"]`` is the largest distance of the two proteins
     from their feed at the end, over the feed: the areas mean something only when it is small.
+
+    Warns
+    -----
+    UserWarning
+        With the default plan, when the outlet is still more than 1e-3 from the feed at the end, or
+        when the label reaches half its feed within 20 steps: the step or the feed is then too coarse
+        or too short for the column, and the readings are wrong without any other sign.
     """
+    default_plan = plan is None
     if plan is None:
         ts = equilibrium(cfg)["stoich"][0]
         plan = ((ts / 75, 2.7 * ts), (ts / 10, 10 * ts))
     col = Column(cfg, n_z, n_r, scheme)
     state, t, out = col.march(col.start(), plan)
-    return readings(t, out), t, out, col, state
+    r = readings(t, out)
+    if default_plan and (r["end_gap"] > 1e-3 or r["t50_label"] < 20 * plan[0][0]):
+        warnings.warn("the default step or feed is too coarse or too short for this column: give a plan",
+                      UserWarning, stacklevel=2)
+    return r, t, out, col, state
+
+
+def profile_at(cfg, time, n_z=80, n_r=50, dt=25.0):
+    """The concentrations between the beads at ``time`` (feed on), over the feed.
+
+    Returns
+    -------
+    dict
+        ``label_max``: largest label concentration over the cells; ``native_half``: axial position
+        (over the length, linear between cell centres) where the native protein has half its feed.
+    """
+    steps = max(1, int(round(time / dt)))
+    col = Column(cfg, n_z, n_r)
+    state, _, _ = col.march(col.start(), ((time / steps, time),))
+    y = state["y"][:col.nb].reshape(col.sb)
+    z, native = (np.arange(n_z) + 0.5) / n_z, y[:, 1]
+    k = int(np.argmax(native < 0.5))
+    return dict(label_max=float(y[:, 2].max()), native_half=float(np.interp(0.5, [native[k], native[k - 1]], [z[k], z[k - 1]])))
 
 
 def step_moments(t, c):
@@ -535,16 +590,16 @@ def linear_ladder(cfg, scheme="vanleer", film=True, closed_cfg=None, levels=((20
                 exact_orders=np.log2(e[:-1] / e[1:]))
 
 
-def axial_ladder(cfg, scheme="vanleer", cells=(20, 40, 80), n_r=12, dt=25.0):
+def axial_ladder(cfg, scheme="vanleer", cells=(20, 40, 80), n_r=12, dt=25.0, outflow=False):
     """Self-convergence of the native bulk profile in dz over the feed period, Table 1.
 
     The difference of two levels is taken after averaging pairs of fine cells; mean and maximum
     are over all cells of the coarse level and all time steps, over the feed. ``order_late`` is the
-    order of the mean after the first 500 s.
+    order of the mean after the first 500 s. ``outflow`` is passed to :class:`Column`.
     """
     prof = []
     for n in cells:
-        col = Column(cfg, n, n_r, scheme)
+        col = Column(cfg, n, n_r, scheme, outflow)
         state, rows = col.start(), []
         for k in range(int(round(5000.0 / dt))):
             state, _, _ = col.march(state, ((dt, (k + 1) * dt),))

@@ -12,6 +12,7 @@ sys.path.insert(0, str(HERE))
 sys.path.insert(0, str(HERE.parents[1] / "shared"))
 
 from gallery_utils import load_claims, load_data  # noqa: E402
+from pymrm import NumJac  # noqa: E402
 from pymrm.checks import check_jacobian  # noqa: E402
 import model as M  # noqa: E402
 
@@ -50,9 +51,8 @@ def test_jacobian_and_bead_elimination():
     def fun(x):
         g, blocks = col.residual(x, *args)
         return g, col.full_jacobian(blocks)
-    # NumJac differences the content with a fixed step of 1e-6, which leaves some 1e-4 where the
-    # isotherm bends strongly (proteins far below their feed).
-    assert check_jacobian(fun, y)["max_rel_error"] < 2e-3
+    col.numjac = NumJac(col.sp, eps_jac=1e-8)  # the default step 1e-6 leaves 7e-4 here
+    assert check_jacobian(fun, y)["max_rel_error"] < 1e-4
     g, blocks = col.residual(y, *args)
     x = col.solve_linear(blocks, g)
     assert np.max(np.abs(col.full_jacobian(blocks) @ x - g)) < 1e-8 * np.max(np.abs(g))
@@ -65,3 +65,35 @@ def test_coarse_column():
     small = M.breakthrough(M.TABLE1.resistances(4), 20, 8, ((100.0, 3000.0),))[0]
     long = M.breakthrough(replace(M.TABLE1, length=4 * M.TABLE1.length), 20, 8, ((400.0, 12000.0),))[0]
     assert abs(long["t50_ratio"] / small["t50_ratio"] - 1) < 1e-6
+
+
+def test_default_plan_warns_when_too_coarse():
+    """A column of an eighth of the length is too fast for the default step and feed: the readings are wrong, so it warns."""
+    with pytest.warns(UserWarning, match="give a plan"):
+        M.breakthrough(M.TABLE1.resistances(1 / 8), 20, 8)
+
+
+def test_feed_without_label_names_the_feed():
+    with pytest.raises(ValueError, match="feed"):
+        replace(M.TABLE1, feed=(0.143, 0.0))
+
+
+def test_other_isotherm_is_seen_by_ideal_column(monkeypatch):
+    """A Langmuir isotherm in `sorbed` and `content`: the label binds the empty bed less than the native protein at its feed, so the ideal column must warn."""
+    b = 0.4286 / (sum(M.TABLE1.feed))
+    slopes = np.array([200.0, 80.0])
+
+    def sorbed(c, cfg, iterations=60):
+        c = np.asarray(c, float)
+        return slopes * c[..., 1:] / (1 + b * (c[..., 1] + c[..., 2]))[..., None]
+
+    def content(c, cfg):
+        q = sorbed(c, cfg)
+        q0 = cfg.capacity - cfg.nu[0] * q[..., 0] - cfg.nu[1] * q[..., 1]
+        return cfg.eps_p * c + (1 - cfg.eps_p) * np.stack([q0, q[..., 0], q[..., 1]], axis=-1)
+    monkeypatch.setattr(M, "sorbed", sorbed)
+    monkeypatch.setattr(M, "content", content)
+    e = M.equilibrium(M.TABLE1)
+    assert e["K_clean"][1] < e["K"][0]
+    with pytest.warns(UserWarning, match="ahead by itself"):
+        M.ideal_column(M.TABLE1)

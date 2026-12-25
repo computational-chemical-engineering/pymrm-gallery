@@ -2,7 +2,7 @@
 # models.yaml is canonical; this file must not contradict it.
 id: J1.8
 slug: grm-labelled-protein-breakthrough
-title: "Von Lieres and Andersson (2010): how early a labelled protein leaves the column depends on the column"
+title: "How early a labelled protein leaves an ion-exchange column depends on the column (model of von Lieres and Andersson, 2010)"
 section: J
 status: planned
 tier: T1
@@ -33,7 +33,7 @@ origin_not_consulted:
     note: "Not on disk; the origin of the bead and isotherm parameters, used as the 2010 paper prints them."
 
 pymrm_min_version: "3.4.1"
-runtime_seconds: 194
+runtime_seconds: 279
 datasets:
   - vonlieres2010-fig3d-load.csv
   - vonlieres2010-fig3d-wash.csv
@@ -55,9 +55,9 @@ adds: >
 
 agreement: >
   The printed equations with Table 1 give the digitised outlet edges of Fig. 3(d) and (g) within their reading error, during the feed
-  and the washing. These are calculated curves of the paper, not measurements. The values are printed on the page and checked by CI.
+  and the washing, once the zero offset of each panel is subtracted. These are calculated curves of the paper, not measurements. The values are printed on the page and checked by CI.
 
 caveats: >
   A calculation for a column whose length, porosity, flow rate, dispersion and film coefficient the paper calls hypothetical. The unit
-  of the film coefficient is not printed; metres per second fits Fig. 3, and Fig. 3 does not fix the value within a factor of two. Binding is at equilibrium.
+  of the film coefficient is not printed; metres per second fits Fig. 3, which does not fix the value. Binding is at equilibrium.
   The label with native binding and another diffusivity is the page's own case. All windows were set with planning values known.

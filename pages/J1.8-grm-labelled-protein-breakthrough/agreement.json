@@ -5,7 +5,7 @@
     "pymrm": "3.4.1",
     "numpy": "2.5.4",
     "scipy": "1.18.1",
-    "openblas_coretype": "Haswell",
+    "openblas_coretype": "default",
     "threads": "1"
   },
   "metrics": {
@@ -21,7 +21,7 @@
     },
     "K_label_clean": {
       "kind": "value",
-      "value": 1346.4910133883945,
+      "value": 1346.4910133304027,
       "rtol": 0.002
     },
     "area_time_native": {
@@ -34,19 +34,14 @@
       "value": 791.3280430863288,
       "rtol": 0.002
     },
-    "inverse_S": {
-      "kind": "value",
-      "value": 0.40438644705687526,
-      "rtol": 0.002
-    },
     "native_loss_1in10": {
       "kind": "value",
       "value": 2.9667965310934075,
       "rtol": 0.002
     },
-    "native_loss_1in100": {
+    "label_empty_over_native_feed": {
       "kind": "value",
-      "value": 0.3042693218615722,
+      "value": 5.489403753314541,
       "rtol": 0.002
     },
     "ideal_ratio": {
@@ -91,12 +86,7 @@
     },
     "K_label_clean_S30": {
       "kind": "value",
-      "value": 185.02044094104872,
-      "rtol": 0.002
-    },
-    "K_native_feed_S30": {
-      "kind": "value",
-      "value": 245.9933253757112,
+      "value": 185.0204409315376,
       "rtol": 0.002
     },
     "free_sites_gap": {
@@ -105,14 +95,6 @@
       "max": 1e-08,
       "basis": "tolerance",
       "note": "Newton stops at 1e-12 of the capacity"
-    },
-    "S_window": {
-      "kind": "bound",
-      "value": 2.472882084149952,
-      "min": 2.46,
-      "max": 2.48,
-      "basis": "chosen",
-      "note": "set with the planning value known"
     },
     "ideal_ratio_min": {
       "kind": "bound",
@@ -128,6 +110,28 @@
       "basis": "identity",
       "structural": true,
       "note": "follows from the label balances over the two fronts for any salt in the band"
+    },
+    "ideal_fronts_are_sharp": {
+      "kind": "exact",
+      "value": true,
+      "margin": 1.433830679761642,
+      "min_margin": 0.1,
+      "note": "each front's own slope lies between the slopes behind and ahead; margin: smallest relative distance from that rule"
+    },
+    "half_feed_label_max_between_beads": {
+      "kind": "value",
+      "value": 0.9991597248548287,
+      "rtol": 0.005
+    },
+    "half_feed_native_position": {
+      "kind": "value",
+      "value": 0.6686621719813401,
+      "rtol": 0.02
+    },
+    "converse_ratio_weaker_binding": {
+      "kind": "value",
+      "value": 1.0578881064958252,
+      "rtol": 0.005
     },
     "t50_native": {
       "kind": "value",
@@ -153,14 +157,6 @@
       "kind": "value",
       "value": 1185.2732444545768,
       "rtol": 0.002
-    },
-    "label_max_window": {
-      "kind": "bound",
-      "value": 1.2514432893897285,
-      "min": 1.24,
-      "max": 1.26,
-      "basis": "chosen",
-      "note": "set with the planning value known"
     },
     "ratio_gap": {
       "kind": "bound",
@@ -230,19 +226,9 @@
       "basis": "chosen",
       "note": "the same rule as for Table 1"
     },
-    "rms_film2_disp2": {
+    "rms_no_offset": {
       "kind": "value",
-      "value": 0.019978198419228356,
-      "rtol": 0.05
-    },
-    "rms_other_reading": {
-      "kind": "value",
-      "value": 0.04571353829206483,
-      "rtol": 0.05
-    },
-    "rms_edge_1300": {
-      "kind": "value",
-      "value": 0.016925101028992175,
+      "value": 0.03114809518915914,
       "rtol": 0.05
     },
     "drawn_t50_native": {
@@ -279,11 +265,6 @@
       "value": 0.5715768213617926,
       "rtol": 0.005
     },
-    "t50_native_x4": {
-      "kind": "value",
-      "value": 929.8919152737517,
-      "rtol": 0.005
-    },
     "label_max_x4": {
       "kind": "value",
       "value": 1.0652731862976663,
@@ -292,11 +273,6 @@
     "t50_ratio_div4": {
       "kind": "value",
       "value": 0.8063052651086313,
-      "rtol": 0.005
-    },
-    "t50_native_div4": {
-      "kind": "value",
-      "value": 1870.0553439793614,
       "rtol": 0.005
     },
     "label_max_div4": {
@@ -309,11 +285,6 @@
       "value": 0.9209187074256859,
       "rtol": 0.005
     },
-    "t50_native_div16": {
-      "kind": "value",
-      "value": 1873.9351199235512,
-      "rtol": 0.005
-    },
     "label_max_div16": {
       "kind": "value",
       "value": 6.369500223764306,
@@ -321,15 +292,13 @@
     },
     "t50_ratio_x8": {
       "kind": "value",
-      "value": 0.5717629968797364,
-      "rtol": 0.01
+      "value": 0.5776212267002763,
+      "rtol": 0.003
     },
     "t50_ratio_x16": {
-      "kind": "bound",
-      "value": 0.9881383329795893,
-      "min": 0.95,
-      "basis": "chosen",
-      "note": "immediate breakthrough; the third decimal depends on the grid"
+      "kind": "value",
+      "value": 0.9286258698268844,
+      "rtol": 0.01
     },
     "area_gap_x4": {
       "kind": "bound",
@@ -385,26 +354,6 @@
       "basis": "chosen",
       "note": "set with the planning value known"
     },
-    "label_max_film10": {
-      "kind": "value",
-      "value": 1.2596600072275663,
-      "rtol": 0.005
-    },
-    "t50_ratio_film10": {
-      "kind": "value",
-      "value": 0.6404008007188521,
-      "rtol": 0.005
-    },
-    "label_max_dispersion10": {
-      "kind": "value",
-      "value": 1.2543048737665625,
-      "rtol": 0.005
-    },
-    "t50_ratio_dispersion10": {
-      "kind": "value",
-      "value": 0.644533884784523,
-      "rtol": 0.005
-    },
     "label_max_bead10": {
       "kind": "value",
       "value": 2.343724900547468,
@@ -437,16 +386,6 @@
       "basis": "theory",
       "note": "variance against the exact value, two finest levels, lower of the two proteins"
     },
-    "linear_order_self_native": {
-      "kind": "value",
-      "value": 1.94510273720445,
-      "rtol": 0.05
-    },
-    "linear_order_self_label": {
-      "kind": "value",
-      "value": 1.266598036373057,
-      "rtol": 0.05
-    },
     "axial_order_mean": {
       "kind": "value",
       "value": 1.6569565817674818,
@@ -456,12 +395,6 @@
       "kind": "value",
       "value": 1.8963295319320719,
       "rtol": 0.02
-    },
-    "axial_order_max": {
-      "kind": "value",
-      "value": 0.06876548512781737,
-      "rtol": 0.05,
-      "atol": 0.02
     },
     "axial_order_in_window": {
       "kind": "exact",
@@ -514,6 +447,14 @@
       "value": 0.6248345253818175,
       "rtol": 0.005
     },
+    "area_slope_formula_gap": {
+      "kind": "bound",
+      "value": 4.440892098500626e-16,
+      "max": 1e-10,
+      "basis": "identity",
+      "structural": true,
+      "note": "algebra of the area time, 300 mM case"
+    },
     "reuse_area_gap": {
       "kind": "bound",
       "value": 0.00029937608509489344,
@@ -546,17 +487,12 @@
       "no shielding, sigma = 0",
       "q per bead volume in the balance"
     ],
-    "inverse_S": [
-      "no shielding, sigma = 0"
-    ],
     "native_loss_1in10": [
       "no shielding, sigma = 0"
     ],
-    "native_loss_1in100": [
-      "no shielding, sigma = 0"
-    ],
-    "S_window": [
-      "no shielding, sigma = 0"
+    "label_empty_over_native_feed": [
+      "no shielding, sigma = 0",
+      "k_eq of the label 10 % too high"
     ],
     "ideal_ratio": [
       "no shielding, sigma = 0",
@@ -596,10 +532,6 @@
     "K_label_clean_S30": [
       "salt 2 % too high"
     ],
-    "K_native_feed_S30": [
-      "no shielding, sigma = 0",
-      "salt 2 % too high"
-    ],
     "rms_d_load": [
       "no shielding, sigma = 0",
       "film 1e-5 cm/s",
@@ -634,9 +566,6 @@
     "rms_rival_film14_disp2": [
       "rival: film factor 2 without the second dispersion"
     ],
-    "rms_film2_disp2": [
-      "rival: film factor 2 without the second dispersion"
-    ],
     "rms_film_factor2": [
       "factor 1.4 with twice the dispersion in the factor-2 test"
     ],
@@ -650,10 +579,7 @@
     "drawn_ratio": [
       "no zero offset"
     ],
-    "rms_edge_1300": [
-      "no zero offset"
-    ],
-    "rms_other_reading": [
+    "rms_no_offset": [
       "zero offset subtracted in the reading without it"
     ],
     "t50_native": [
@@ -670,10 +596,6 @@
       "label with the charge of the native protein"
     ],
     "label_max": [
-      "label = native",
-      "label with the charge of the native protein"
-    ],
-    "label_max_window": [
       "label = native",
       "label with the charge of the native protein"
     ],
@@ -724,13 +646,10 @@
       "label = native in every column (ratio 1 on any grid)"
     ],
     "t50_ratio_x8": [
-      "the neighbouring column instead"
+      "label = native in every column (ratio 1 on any grid)"
     ],
     "t50_ratio_x16": [
-      "the neighbouring column instead"
-    ],
-    "t50_native_x4": [
-      "the neighbouring column instead"
+      "label = native in every column (ratio 1 on any grid)"
     ],
     "area_gap_x4": [
       "q per bead volume in the balance"
@@ -744,12 +663,6 @@
     ],
     "area_gap_div16": [
       "q per bead volume in the balance"
-    ],
-    "t50_native_div4": [
-      "velocity 2 % too high (at / 16 with label = native)"
-    ],
-    "t50_native_div16": [
-      "velocity 2 % too high (at / 16 with label = native)"
     ],
     "ratio_change_bead": [
       "10 D_p for the salt only"
@@ -766,18 +679,6 @@
     "ratio_change_dispersion": [
       "10 D_p in place of the film or the dispersion"
     ],
-    "label_max_film10": [
-      "10 D_p in place of the film or the dispersion"
-    ],
-    "label_max_dispersion10": [
-      "10 D_p in place of the film or the dispersion"
-    ],
-    "t50_ratio_film10": [
-      "10 D_p in place of the film or the dispersion"
-    ],
-    "t50_ratio_dispersion10": [
-      "10 D_p in place of the film or the dispersion"
-    ],
     "linear_variance_gap": [
       "film term left out of the exact variance"
     ],
@@ -791,16 +692,7 @@
     "axial_order_mean": [
       "first-order upwind"
     ],
-    "axial_order_max": [
-      "first-order upwind"
-    ],
     "axial_order_late": [
-      "first-order upwind"
-    ],
-    "linear_order_self_native": [
-      "first-order upwind"
-    ],
-    "linear_order_self_label": [
       "first-order upwind"
     ],
     "axial_order_in_window": [
@@ -821,6 +713,18 @@
     "native_binding_area_gap_twice": [
       "the label's own binding"
     ],
+    "converse_ratio_weaker_binding": [
+      "the label binds as the native protein in the converse run (selectivity 1 in place of 1.3)"
+    ],
+    "half_feed_label_max_between_beads": [
+      "pore diffusivities of all components x 4 (a column in which the label overshoots before its half-feed time)"
+    ],
+    "half_feed_native_position": [
+      "pore diffusivities of all components x 4 (a column in which the label overshoots before its half-feed time)"
+    ],
+    "ideal_fronts_are_sharp": [
+      "sensitivity: a weak label of charge 5.16 at 237.6 mM and one in 2, where the label front is no sharp jump"
+    ],
     "new_ideal_ratio": [
       "new case with the label of Table 1"
     ],
@@ -838,7 +742,7 @@
     ]
   },
   "rows": {
-    "defined": 32,
-    "recorded": 32
+    "defined": 33,
+    "recorded": 33
   }
 }

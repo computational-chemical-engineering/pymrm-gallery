@@ -23,7 +23,7 @@ conditions: >
   every pore diffusion resistance multiplied by 4 or divided by 4 and 16. ideal_ratio_familyA_S30: label with the native charge and an equilibrium
   constant 30 times smaller. half_Dp: label with the native binding and half the pore diffusivity. wash: 2000 s after the
   feed stops at 5000 s.
-notes: "56 rows; the scripts' output, unchanged. The plan checker's rows are the last 23."
+notes: "56 rows; the scripts' output, unchanged except for one row (named at the end). The plan checker's rows are the last 23. Row t50_ratio_native_binding_half_Dp: one row recomputed by a third program (the reviewer's own column solver, central faces, shells of equal volume, scipy BDF)."
 columns:
   - {name: name, unit: "-", description: "quantity; units as in the row name"}
   - {name: value, unit: "-", description: "value computed by the second route"}
