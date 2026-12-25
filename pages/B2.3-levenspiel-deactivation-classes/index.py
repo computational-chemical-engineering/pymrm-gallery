@@ -150,7 +150,8 @@
 # two whose exact degeneracy is narrowest, and the single-run measurement that
 # separates series from the other classes in it is the slope of the activity along
 # the bed, the counterpart of the coke slope in `B2.2`, which shows which of two
-# coking reactions has the larger rate coefficient when both act.
+# coking reactions has the larger rate coefficient when both act, if coke slows both
+# equally or not at all.
 #
 # **What the paper contains, and what it does not.** It contains 32 numbered
 # equations, six figures and no measurements. There is **no table anywhere in

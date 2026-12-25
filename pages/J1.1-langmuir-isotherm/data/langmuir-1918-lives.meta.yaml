@@ -42,12 +42,12 @@ acquisition:
   operator: "Claude Opus 5 (assisted)"
   date: 2026-08-07
   estimated_error: >
-    None beyond the printed precision. Table XXI carries two significant figures,
-    Table XXII two.
+    None beyond the printed precision. Table XXI carries two or three significant
+    figures, Table XXII two.
 
 columns:
   - {name: gas, unit: "-", description: "adsorbate"}
-  - {name: sigma_liq_90K_s, unit: s, description: "Table XXI, relative life in the surface of the liquefied gas at 90 K; blank for CO2, which was not measured there"}
+  - {name: sigma_liq_90K_s, unit: s, description: "Table XXI, the 'relative life' sigma of the liquefied gas at 90 K (seconds in which one gram molecule evaporates from one sq. cm.); blank for CO2, which was not measured there"}
   - {name: sigma_liq_155K_s, unit: s, description: "Table XXI, the same at 155 K"}
   - {name: ratio_mica_90K, unit: "-", description: "Table XXII, adsorbed sigma over liquefied sigma, mica at 90 K"}
   - {name: ratio_mica_155K, unit: "-", description: "Table XXII, mica at 155 K"}

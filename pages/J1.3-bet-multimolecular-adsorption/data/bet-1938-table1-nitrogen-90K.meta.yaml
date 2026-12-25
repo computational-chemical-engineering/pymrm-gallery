@@ -19,15 +19,15 @@ conditions: >
   from an isotherm: v_m and c from the slope and intercept of their own eq. (A)
   plot over 0.05 < p/p0 < 0.35, point B read by eye off the isotherm, and
   E1 - EL obtained from c through footnote 16's 2.303 R T log c. The underlying
-  isotherms exist in this paper only as curves in Figs. 1-4 and were deliberately
-  NOT digitised - see the page's Validation section for the routes taken instead.
+  isotherms are given in this paper only in figures, as curves with the measured points marked (Figs. 1-4),
+  and were deliberately NOT digitised - see the page's Validation section for the routes taken instead.
   c itself is NOT printed for any row of this table; where the page needs it, it
-  is reconstructed from E1 - EL and labelled as a reconstruction with a measured
-  factor-2 uncertainty (see the sidecar of bet-1938-printed-claims.csv).
+  is reconstructed from E1 - EL through footnote 16, which returns the authors' fitted c to 0.28 %, the
+  rounding of the printed column.
 
-  The paper gives no sample mass for the eight substances without a curve in
-  Fig. 1, which matters for row 3: Figs. 3 and 4 print constants for catalyst 954
-  on a 50.4 g sample that do not reconcile with this row's per-gram value. The
+  Table I gives no sample masses. Fig. 1 gives them for its six substances, and
+  Figs. 3 and 4 give 50.4 g for a sample of catalyst 954, which matters for row 3:
+  the constants printed there do not reconcile with this row's per-gram value. The
   page reports that and does not repair it.
 
 acquisition:
@@ -41,8 +41,8 @@ acquisition:
     THE TEXT LAYER WAS NOT USED FOR ANY DIGIT.
 
     Two traps in this table, both handled at crop scale and neither repaired.
-    (1) Seven cells are printed with a bare leading decimal point (".56", ".14",
-    ".05", ".09", ".12", ".10", ".55") in a column whose other entries carry a
+    (1) Eight cells are printed with a bare leading decimal point (".56", ".14",
+    ".05", ".09" in v_m and ".55", ".12", ".05", ".10" in point B) in columns whose other entries carry a
     leading zero; they are written as 0.56 etc. here. (2) Read at page scale the
     Fig. 1 legend appears to name "catalyst 358" where the table has 958; at
     300 ppi crop scale the legend reads 958 and the two agree.
@@ -50,7 +50,7 @@ acquisition:
   date: 2026-08-07
   estimated_error: >
     None beyond the printed precision. v_m and point B carry two or three
-    significant figures - eight of the twelve rows carry only two, so a ratio
+    significant figures - seven of the twelve rows carry two or fewer, so a ratio
     formed from them (e.g. 0.14/0.12) is quantised at several per cent, which the
     page states where it uses those ratios. E1 - EL is printed as a bare integer
     in cal./mole.

@@ -17,7 +17,7 @@
 # %% [markdown]
 # ---
 # title: "Langmuir 1918: the monolayer isotherm, and a multilayer equation that coincides with it at his pressures"
-# description: "At the pressures of Langmuir's 1918 isotherms, his monolayer equation and his own multilayer equation coincide, because with the second layer held as in the liquid both describe a single layer. The multilayer equation then puts at most about 0.15 % of the molecules above the first layer, and in the most sensitive isotherm the RMS scatter of the data is 12.2 times the largest separation of the two curves, so the isotherm cannot choose between them. Langmuir does not use it for that; he argues from the amounts, which stay below one monomolecular layer: the largest fitted saturation amount is 0.857 of a layer of cubes with the volume per molecule of the liquid. The data do separate his isotherm from Freundlich's power law: with two refitted constants each, Freundlich's RMS error is 3.82 times Langmuir's for nitrogen on mica at 90 K (Table VII), and it is the larger one on 13 of the 14 isotherms with at least four points."
+# description: "At the pressures of Langmuir's 1918 isotherms, his monolayer equation and his own multilayer equation coincide, because with the second layer held as in the liquid both describe a single layer. The multilayer equation then puts at most about 0.15 % of the molecules above the first layer, and in the most sensitive isotherm the RMS scatter of the data is 12.2 times the largest separation of the two curves, so the isotherm cannot choose between them. For carbon dioxide at 155 K the stable phase is the solid; with the second layer held as in the solid the scatter is only about 1.8 times the largest separation, so the margin is small. Langmuir does not use it for that; he argues from the amounts, which stay below one monomolecular layer: the largest fitted saturation amount is 0.857 of a layer of cubes with the volume per molecule of the liquid. The data do separate his isotherm from Freundlich's power law: with two refitted constants each, Freundlich's RMS error is 3.82 times Langmuir's for nitrogen on mica at 90 K (Table VII), and it is the larger one on 13 of the 14 isotherms with at least four points."
 # categories: [sec:J, struct:S1, tier:T0, data:tier5, phase:gas-solid]
 # date: 2026-08-07
 # ---
@@ -31,7 +31,9 @@
 # liquid both describe a single layer.** The multilayer equation then puts at most
 # about 0.15 % of the molecules above the first layer, and in the most sensitive isotherm the RMS
 # scatter of the data is 12.2 times the largest separation of the two curves, so the isotherm
-# cannot choose between them. Langmuir does not use it for that; he argues from the
+# cannot choose between them. For carbon dioxide at 155 K the stable phase is the
+# solid; with the second layer held as in the solid the scatter is only about 1.8 times
+# the largest separation, so the margin is small. Langmuir does not use it for that; he argues from the
 # amounts, which stay below one monomolecular layer: the largest fitted saturation
 # amount is 0.857 of a layer of cubes with the volume per molecule of the liquid.
 # The data do separate his isotherm from Freundlich's power law: with two refitted
@@ -81,8 +83,8 @@
 #
 # Four printed defects are reported and none repaired. The sharpest is eq. (15),
 # whose logarithm contradicts eq. (16) two lines below it. A fifth pattern, the
-# $\sigma$ column running systematically low, is reported *separately*, because
-# §6.3 identifies it as a truncation convention rather than an error.
+# $\sigma$ column running systematically low, is reported *separately*, because its
+# cause is not established (§6.3).
 #
 # **Source.** Langmuir, I. (1918). *The Adsorption of Gases on Plane Surfaces of
 # Glass, Mica and Platinum*. J. Am. Chem. Soc. **40**(9), 1361–1403,
@@ -111,12 +113,12 @@
 #
 # Forty-three journal pages, twenty-five tables. Most of it is an experimental
 # campaign: outgassing bulbs, thermal-effusion corrections, and, from journal page
-# 1393 on, irreversible chemisorption on platinum, which has no isotherm in it at
-# all. The isotherm is a small part.
+# 1393 on, adsorption on platinum, mostly chemisorption, with no isotherm table. The
+# isotherm is a small part.
 #
 # **Scope decision, taken before transcription.** This page is about **the isotherm
 # and the constants derived from it**: the theory of journal pages 1368–1376
-# (Cases I–VI, eqs. 1–33) and Tables II–XI, XIII–XXII, which are the mica and glass
+# (Cases I–VI, eqs. 1–30), eqs. (31)–(39) and Tables II–XI, XIII–XXII, which are the mica and glass
 # isotherms and everything Langmuir computes from them. Table XXV is carried for
 # one reason only, it exercises eq. (37) on a *third* adsorbent, and Tables I,
 # XII, XXIII and XXIV (outgassing inventories and the platinum oxygen/carbon
@@ -144,7 +146,7 @@
 # | II | several kinds of site, fractions $\beta_1,\beta_2,\dots$ | eq. (19), a sum of Langmuir terms |
 # | III | a continuum of site types (amorphous solid) | eq. (21), an integral |
 # | IV | $n$ molecules per site | eq. (26), a ratio of two polynomials |
-# | V | dissociative adsorption, two sites per molecule | eq. (28), $\eta \propto \sqrt{p}$ |
+# | V | dissociative adsorption, two sites per molecule | eq. (28), $\eta \propto \sqrt{p}$ when only a small part of the surface is covered |
 # | VI | **films more than one molecule thick** | eqs. (26), (29), (30) |
 #
 # Case VI is the multilayer equation of the opening. Langmuir writes: *"The problem
@@ -201,6 +203,10 @@
 # \qquad
 # \eta_\infty = \frac{\tau}{\sigma_1} = \frac{N_0}{N};
 # \tag{10, 11, 13}$$
+#
+# $\sigma$ is the time in seconds in which one gram molecule evaporates from one
+# sq. cm. (journal page 1392). It is not the life of a molecule: that is
+# $\tau = N_0\sigma/N$, which is much shorter.
 #
 # $$\frac{N_0}{N}\frac{d\theta'}{dt} \;=\; \alpha\mu - (\nu_1+\alpha\mu)\theta',
 # \tag{14}$$
@@ -295,6 +301,7 @@ setup(PAGE, PYMRM, GALLERY_REF);  # the semicolon stops the cell echoing the pat
 # Imports. sympy ships with Colab; nothing else beyond pymrm is needed.
 import warnings
 from decimal import Decimal
+import math
 
 import matplotlib.pyplot as plt
 import numpy as np
@@ -341,7 +348,7 @@ def keep(k, v):
 # | glass surface $s$ | 1966 sq. cm. | journal p. 1386 |
 # | platinum surface $s$ | 312 sq. cm. | journal p. 1393 |
 #
-# Those seven numeric constants are not independent: $43.75\times10^{-6}$ must be
+# Those six constants are not independent: $43.75\times10^{-6}$ must be
 # $1/\sqrt{2\pi R}$, $22860$ must be its reciprocal, $4.16\times10^{-8}$ must be
 # $p_0V/RT$ at 20 °C and 760 mm, and $25.2\times10^{15}$ must be $N$ times that.
 # **None of the four is free**, and checking them is the cheapest possible test
@@ -407,8 +414,9 @@ print(f"\n100 bars = {RES['hundred_bars_in_mmHg']:.4f} mm Hg, printed as "
 # %% [markdown]
 # ## 4. The data
 #
-# Five CSVs, all transcribed from this paper alone. **No other page's dataset is
-# loaded**, so none of the cross-page reconciliation obligations apply. **No curve
+# Five CSVs are transcribed from this paper alone, and a sixth holds the three
+# constants of an Antoine equation for solid carbon dioxide from the NIST Chemistry
+# WebBook (§6.9). **No other page's dataset is loaded**, so none of the cross-page reconciliation obligations apply. **No curve
 # is digitised and no figure is used for anything**, the paper's only figure with
 # content is Fig. 1, a schematic checkerboard of surface atoms with no numbers on
 # it. **No page image is committed anywhere.**
@@ -417,9 +425,10 @@ print(f"\n100 bars = {RES['hundred_bars_in_mmHg']:.4f} mm Hg, printed as "
 # |---|---|
 # | `langmuir-1918-isotherms.csv` | every $(p, q_\mathrm{obs}, q_\mathrm{cal})$ of Tables II–XI and XIII–XVII, both bulbs |
 # | `langmuir-1918-constants.csv` | the fitted $a$, $b$ per table joined to the derived columns of Tables XVIII–XX |
-# | `langmuir-1918-lives.csv` | Table XXI (liquefied-gas lives) and Table XXII (the ratios) |
+# | `langmuir-1918-lives.csv` | Table XXI (liquefied-gas $\sigma$) and Table XXII (the ratios) |
 # | `langmuir-1918-platinum-N0.csv` | Table XXV, carried only to exercise eq. (37) on a third adsorbent |
 # | `langmuir-1918-printed-claims.csv` | the 36 scalars that live in prose, equations or table headers |
+# | `solid-co2-antoine-nist-webbook.csv` | Antoine constants for the vapour pressure of solid CO₂, 154.26 to 195.89 K, from the WebBook, which cites Giauque and Egan (1937); that article was not read |
 #
 # **Tier 5, not 6, and the distinction matters here.** The $q_\mathrm{obs}$ column
 # *is* a measurement, pressures read on a McLeod gauge and gas volumes obtained by
@@ -456,6 +465,7 @@ con = load_data("langmuir-1918-constants.csv", page=PAGE)
 liv = load_data("langmuir-1918-lives.csv", page=PAGE).set_index("gas")
 ptn = load_data("langmuir-1918-platinum-N0.csv", page=PAGE)
 clm = load_data("langmuir-1918-printed-claims.csv", page=PAGE).set_index("key")
+san = load_data("solid-co2-antoine-nist-webbook.csv", page=PAGE).set_index("constant").value
 
 A = iso[iso.bulb == "A"].copy()          # the adsorbent bulb
 B = iso[iso.bulb == "Aprime"].copy()     # the blank
@@ -488,11 +498,12 @@ print(f"largest negative blank reading in the GLASS series {RES['blank_largest_n
 # **Said plainly: there is no transport on this page.** No grid, no time step, no
 # boundary condition, no divergence operator. Eqs. (9), (26), (29), (31) and (33)
 # are closed forms in one variable, and most of this notebook would run with pymrm
-# uninstalled, exactly as on `A1.6`, `A1.1` and `J1.3`. Manufacturing a mesh here
-# would be dishonest.
+# uninstalled. Manufacturing a mesh here would be dishonest. Only eq. (14) is
+# marched in time.
 #
-# `newton` and `NumJac` earn three narrow places, and each is chosen because a
-# cheaper route would have been *wrong*, not merely slower.
+# pymrm is used in three places. What matters in each is which computation is done.
+# For the fits the page checks the solver, with a Brent root-find on the same
+# objective (item 1). In the other two places a scalar solver would do.
 #
 # 1. **A route to the fitted constants that shares no algebra with the paper's.**
 #    Langmuir got $a$ and $b$ by drawing a line on the $p/q$-versus-$p$ plot, which
@@ -688,10 +699,10 @@ print("Squared weight of a residual in q on the p/q plot of Table VII, smallest 
 # %% [markdown]
 # ### 6.3 The identity web: $a$ and $b$ to $b'$, $N_0$, $\sigma$ and $\beta$
 #
-# Tables XVIII–XX are five columns deep and every column after the second is
-# computed from the one before it by a printed equation. Chained together they give
-# about a hundred independent arithmetic constraints on the transcription, and they
-# also locate the defects, because a defect breaks the chain at exactly one link.
+# Tables XVIII–XX list $a$ and four columns computed from the constants: $b' = b/s$,
+# $\sigma$ from $a$ (eq. 38), $N_0$ from $b'$ (eq. 37) and $\beta$ from $N_0$.
+# Together they give 90 checks of the transcription, and they also locate the
+# defects, because a defect breaks the chain at exactly one link.
 #
 # The first link is the sharpest. $b' = b/s$, so **every row implies the adsorbent
 # area independently**, and the paper prints that area.
@@ -757,12 +768,14 @@ def sigma_reproduces(rule, k38=K38):
     return int((cut(sigma_computed(k38) / gran) * gran == sg.sigma_s.values).sum())
 
 
+keep("identity_checks", len(c) + len(sg) + len(n0) + len(betdf))
 keep("sigma_max_abs_rel_pct", srel.abs().max()); keep("sigma_mean_rel_pct", srel.mean())
 keep("sigma_n_below", sigma_n_below()); keep("sigma_cells", len(sg))
 
+n0_worst = n0.loc[(n0.N0_e15 / n0.N0_from_eq37 - 1).abs().idxmax()]
 print(f"eq. (37): N0 reproduced on {int(RES['N0_cells'])} rows to "
-      f"{RES['N0_max_rel_pct']:.3f} % (that worst row is O2 at 155 K, where N0 is printed "
-      f"to two decimals only).")
+      f"{RES['N0_max_rel_pct']:.3f} % (that worst row is {n0_worst.gas} at {int(n0_worst.T_K)} K, "
+      f"where N0 = {n0_worst.N0_e15:g} is printed to two significant figures only).")
 print(f"beta = N0 / monolayer: EXACT on {int(RES['beta_n_exact'])} of "
       f"{int(RES['beta_cells'])} rows. The exception is printed below.")
 print(betdf.loc[bd >= 5e-3, ["table", "gas", "adsorbent", "N0_e15", "beta", "beta_from_N0"]]
@@ -774,23 +787,44 @@ print(f"\neq. (38): sigma reproduced on {int(RES['sigma_cells'])} rows, worst "
 print(sg[["table", "gas", "T_K", "a_summary", "sigma_s", "sigma_from_eq38"]]
       .assign(rel_pct=srel.values).to_string(index=False, float_format=lambda v: f"{v:.6g}"))
 
-# --- WHAT THAT IS AND IS NOT. It is a REPORTING CONVENTION, not an arithmetic error,
-# and this page files it separately from the four genuine defects for that reason.
+# --- WHAT THAT IS AND IS NOT. The cause of the low column is not established, and this
+# page files it separately from the four defects for that reason.
 keep("sigma_trunc_reproduces", sigma_reproduces("trunc"))
 keep("sigma_round_reproduces", sigma_reproduces("round"))
+SIGMA_COMMON_FACTOR = 0.9965    # chosen to give the most agreement: the scan below finds no better
+keep("sigma_round_factor_reproduces", sigma_reproduces("round", SIGMA_COMMON_FACTOR * K38))
+factor_scan = np.linspace(0.990, 1.000, 1001)
+scan_counts = np.array([sigma_reproduces("round", f_ * K38) for f_ in factor_scan])
+if scan_counts.max() != RES["sigma_round_factor_reproduces"]:
+    raise ValueError(f"a common factor in the scan reproduces {scan_counts.max()} cells, more "
+                     f"than {SIGMA_COMMON_FACTOR}")
+
+
+def sigma_n_few_figures(max_figs=2):
+    """Cells printed to ``max_figs`` significant figures or fewer (trailing zeros not counted)."""
+    return int(sum(len(Decimal(str(v)).normalize().as_tuple().digits) <= max_figs
+                   for v in sg.sigma_s))
+
+
+keep("sigma_n_two_figures", sigma_n_few_figures())
 worst3 = sg.assign(rel_pct=srel.values).nsmallest(3, "rel_pct")
-print(f"\nWHY THIS IS FILED AS A REPORTING CONVENTION AND NOT AS AN ERROR AGAINST LANGMUIR:")
-print(f"  (a) the three worst rows are exactly the rows printed to ONE or TWO significant "
-      f"figures: " + ", ".join(f"Table {r.table} {r.gas} {int(r.T_K)} K, printed "
-                                 f"{r.sigma_s:.0f} ({r.rel_pct:+.2f} %)"
-                                 for r in worst3.itertuples()) + ";")
-print(f"  (b) truncating the computed value at each cell's OWN printed granularity reproduces "
-      f"{int(RES['sigma_trunc_reproduces'])} of {int(RES['sigma_cells'])} cells against "
-      f"{int(RES['sigma_round_reproduces'])} for rounding, so the convention is discarding "
-      f"figures rather than mis-computing them.")
-print(f"  The numeric statement stands: {int(RES['sigma_n_below'])} of "
-      f"{int(RES['sigma_cells'])} below is not a coin toss, but it belongs beside "
-      f"'he truncated', not beside Table IV's b or Table XX's beta, which are wrong.")
+n_below_p = sum(math.comb(len(sg), j_) for j_ in range(int(RES["sigma_n_below"]), len(sg) + 1)) \
+    / 2.0 ** len(sg)
+print("\nTHE LOW SIGMA COLUMN: ITS CAUSE IS NOT ESTABLISHED, AND IT IS FILED APART FROM THE FOUR DEFECTS.")
+print(f"  (a) the three worst rows are three of the {int(RES['sigma_n_two_figures'])} cells printed to "
+      f"two significant figures or fewer: " + ", ".join(
+          f"Table {r.table} {r.gas} {int(r.T_K)} K, printed {r.sigma_s:.0f} ({r.rel_pct:+.2f} %)"
+          for r in worst3.itertuples()) + ";")
+print(f"  (b) cutting the computed value at each cell's OWN printed granularity reproduces "
+      f"{int(RES['sigma_trunc_reproduces'])} of {int(RES['sigma_cells'])} cells, rounding it "
+      f"{int(RES['sigma_round_reproduces'])}, and rounding it after one common factor of "
+      f"{SIGMA_COMMON_FACTOR} on eq. (38) {int(RES['sigma_round_factor_reproduces'])}. The factor was "
+      f"chosen to give the most agreement: over {len(factor_scan)} factors from "
+      f"{factor_scan[0]:.3f} to {factor_scan[-1]:.3f} none reproduces more.")
+print(f"  {int(RES['sigma_n_below'])} of {int(RES['sigma_cells'])} below is not a coin toss "
+      f"(one-sided probability {n_below_p:.1e} for a fair coin), but why the "
+      f"printed values are low is not established. The paper calculates the column from a with eq. (38) "
+      f"(journal page 1390).")
 
 # %% [markdown]
 # ### 6.4 Table XXII, and the mean the paper does not name
@@ -865,7 +899,7 @@ print(f"and the platinum area itself: 2 x 15.3 x 10.2 = {RES['pt_foil_area']:.2f
 # is *by how much*, and the answer is not comfortable.
 #
 # $\beta$ is an average over the whole area. Langmuir reads the low and variable
-# values as adsorption on part of the surface only (journal page 1391), so $\beta$
+# values as adsorption on part of the surface only (journal page 1391), in the manner of his Case II or Case III, so $\beta$
 # below one shows that there is less gas than one full layer, not that every patch is
 # one molecule thick. And $b$ is the fitted asymptote of eq. (31), not a measured
 # amount; the cell prints how far it lies above the largest measured one in the
@@ -1008,8 +1042,9 @@ qF_formula = q_freundlich(p7, 8.4, 0.417)
 keep("qF_column_max_dev_pct",
      float((np.abs(qF_formula - d7.q_F_cu_mm.values) / d7.q_F_cu_mm.values).max() * 100))
 print(f"The printed q_F column departs from an exact 8.4 p^0.417 by up to "
-      f"{RES['qF_column_max_dev_pct']:.2f} %: it was read off the drawn log-log line, "
-      f"not computed from the formula. Both are carried; the contest below uses neither.")
+      f"{RES['qF_column_max_dev_pct']:.2f} %. The column is headed "
+      f"'Freundlich's formula. q_F = 8.4 p^0.417' (journal page 1383); the cause of the departure is "
+      f"not established. Both are carried; the contest below uses neither.")
 
 def discrimination(iso_a, langmuir="fit", freundlich="fit", fit=FIT, log=None):
     """Best Langmuir against best Freundlich, with the two nulls, on every table
@@ -1142,7 +1177,7 @@ print("Freundlich's residuals are not merely larger, they SWEEP: positive at bot
 # free. Eq. (16) is printed and is not free. Eq. (10), $\tau = N_0\sigma_1/N$, and
 # eq. (7), $\sigma_1 = \alpha/\nu_1$, are printed and are not free. The only free
 # thing left is the numerator inside eq. (15)'s logarithm, and putting $\theta_1$
-# there, a one-character change, the loss of a subscript, makes the integration
+# there, a change of one character, makes the integration
 # correct, makes $t(0) = 0$, and returns eq. (16) exactly.
 #
 # The cell below does not argue: it **integrates eq. (14)** with `newton` and
@@ -1330,7 +1365,7 @@ print("Eq. (16) is right. "
 #
 # 1. eq. (26) really does follow from eqs. (22)–(25);
 # 2. eq. (30)'s $a$, $b$ **and** $c$ really are the coefficients of eq. (29), three
-#    printed expressions, none of which the paper derives;
+#    printed expressions, of which the paper gives only the first step;
 # 3. both of the paper's collapse claims about eq. (30);
 # 4. the BET identity itself;
 # 5. **and the same ladder summed to infinity, in closed form, with no truncation
@@ -1445,32 +1480,31 @@ print(f"\nnumerical ladder (4000 layers, summed term by term) against the closed
       f"below {SERIES_MAX:.0e} relative at x={xt}, c={ct} (here "
       f"{RES['caseVI_series_vs_closed_form']:.1e}), which is summation round-off; the same "
       f"ladder truncated at {nf} layers at x={xf} gives "
-      f"{RES['caseVI_ladder_20layer_rel']:.3e}, which is the truncation error and moves when "
-      f"eq. (30) is broken.")
+      f"{RES['caseVI_ladder_20layer_rel']:.3e}, which is the truncation error.")
 print("\nCONCLUSION: eqs. (29) and (30) of Langmuir 1918, with the paper's own stated "
-      "assumption about the upper layers, ARE the BET isotherm. What Langmuir does NOT do, "
-      "and this is the whole of the difference, is identify sigma_2 mu with p/p0 as a working "
-      "variable, introduce c as a fitted constant, linearise, extract v_m, or fit eq. (29) to "
-      "any of his own data. He writes it down, remarks that it goes to infinity at saturation, "
-      "and moves on.")
+      "assumption about the upper layers, ARE the BET isotherm. Langmuir does not identify "
+      "sigma_2 mu with p/p0 as a working variable, does not linearise eq. (29) and does not "
+      "fit it. Brunauer, Emmett and Teller do, and they add the link of c to the heat of "
+      "adsorption (journal page 313, note 16) and an equation for a limited number of layers. "
+      "Langmuir writes eq. (29) down, remarks that it goes to infinity at saturation, and moves on.")
 
 # %% [markdown]
 # ### 6.9 The isotherm cannot tell Case I from Case VI at these pressures
 #
-# Langmuir takes Case I because he has "plane crystal surfaces" and gases "far below
+# Langmuir tries Case I because he has "plane crystal surfaces" and gases "far below
 # saturation" (journal pages 1383-1384), and he states beforehand that at pressures much below saturation the surface
 # tends to become covered with a single layer (page 1374). This section computes how
 # far below saturation he was, how much of the film Case VI then puts above the first
 # layer, and how far the two equations are apart.
 #
 # Eq. (39) makes that computable from the paper alone: $\sigma\mu = 1$ at
-# saturation, so Table XXI's liquefied-gas lives invert through eq. (3) to
+# saturation, so Table XXI's liquefied-gas values of $\sigma$ invert through eq. (3) to
 # saturation pressures,
 #
 # $$p_0 \;=\; \frac{\sqrt{MT}}{43.75\times10^{-6}\;\sigma_\mathrm{liq}}.$$
 #
 # This $\sigma_2$ is an input, not a finding: the second and higher layers are held
-# as in the liquid, with the life of Table XXI. Langmuir implies the same: with $\sigma_3=\dots=\sigma_2$
+# as in the liquid, with the $\sigma$ of Table XXI. Langmuir implies the same: with $\sigma_3=\dots=\sigma_2$
 # eq. (29) becomes infinite at $\sigma_2\mu=1$, and he says that this happens when
 # saturation is reached (journal page 1375). He does not print the vapour
 # pressures he used. At 155 K nitrogen, carbon monoxide, argon and oxygen are above
@@ -1478,7 +1512,7 @@ print("\nCONCLUSION: eqs. (29) and (30) of Langmuir 1918, with the paper's own s
 # and not saturation pressures. **The conclusion does not depend on them.** The
 # headline maximum comes from carbon dioxide, whose recovered $p_0$ is the
 # *smallest* in the set, and dropping every 155 K row outright only *lowers* the
-# maximum relative pressure and *raises* the scatter-to-separation ratio.
+# maximum relative pressure and *raises* the scatter-to-separation ratio. Carbon dioxide at 155 K is treated separately at the end of this section, because its stable phase is the solid. Methane at 90 K is only 0.7 K below its triple point; so close to it the vapour pressures of solid and liquid are nearly equal, and its entries are not changed.
 #
 # **Molecules above the first layer.** With $\sigma_3=\dots=\sigma_2$ the occupancies
 # of eqs. (22) and (23) are $\theta_k=\theta_1x^{k-1}$, so the share of the adsorbed
@@ -1513,7 +1547,7 @@ print("\nCONCLUSION: eqs. (29) and (30) of Langmuir 1918, with the paper's own s
 # isotherm, so it can only be built where the paper prints a single $a$, that is
 # the 18 eq. (31) entries of Bulb A, and it excludes Tables XIII and XVI (the
 # eq. 33 tables) and the blank bulb $A'$, which ran to *higher* pressures than
-# $A$ on six tables. The relative pressure $p/p_0$ needs no fit and no bulb, only
+# $A$ in all ten tables that have a blank series. The relative pressure $p/p_0$ needs no fit and no bulb, only
 # a pressure and Table XXI, so the cell computes it over **every pressure in the
 # isotherm tables** (II to XI and XIII to XVII), both bulbs, and the maximum is
 # reported from that wider set. The two are printed side by side below so the difference is
@@ -1549,7 +1583,7 @@ keep("rp_entries", len(rp))
 # ---- and now every pressure of the isotherm tables ---------------------------
 # The table above needs an eq. (31) fit, so it covers 18 of the 20 gas/table entries
 # and Bulb A only: Tables XIII and XVI are the eq. (33) tables and have no single a,
-# and the blank bulb A' ran to HIGHER pressures than A on six tables. p/p0 needs
+# and the blank bulb A' ran to HIGHER pressures than A on every table that has one. p/p0 needs
 # neither a fit nor a bulb, only a pressure and Table XXI, so it is computed over
 # EVERY pressure in the isotherm tables, both bulbs, and reported from that set.
 allx = []
@@ -1566,6 +1600,18 @@ keep("x_max_anywhere", xall.x_max.max())
 keep("x_max_eq31_bulbA_only", rp.x_max.max())
 keep("x_max_eq33_tables", float(xall[xall.table.isin(["XIII", "XVI"])].x_max.max()))
 keep("x_max_blank_bulb", float(xall[xall.bulb == "Aprime"].x_max.max()))
+
+
+def blank_runs_higher(frame=iso):
+    """(tables with a blank series, of those the tables on which the blank bulb ran to a
+    higher pressure than bulb A), counted from the isotherm rows."""
+    pmax = frame.groupby(["table", "gas", "bulb"]).p_bars.max().unstack().dropna(subset=["Aprime"])
+    higher = (pmax.Aprime > pmax.A).groupby("table").all()
+    return int(len(higher)), int(higher.sum())
+
+
+keep("blank_tables", blank_runs_higher()[0])
+keep("blank_tables_higher", blank_runs_higher()[1])
 top = xall.loc[xall.x_max.idxmax()]
 print(f"\nEVERY PRESSURE IN THE ISOTHERM TABLES, both bulbs and both isotherm forms: "
       f"{int(RES['x_entries_all'])} table/gas/bulb entries covering "
@@ -1574,7 +1620,8 @@ print(xall.sort_values("x_max", ascending=False).head(6)
         .to_string(index=False, float_format=lambda v: f"{v:.5g}"))
 print(f"  the eq. (33) tables (XIII, XVI), which the separation table above cannot host: "
       f"max p/p0 = {RES['x_max_eq33_tables']:.4g}")
-print(f"  the blank bulb A', which ran HIGHER than A on six tables:  "
+print(f"  the blank bulb A', which ran HIGHER than A on {int(RES['blank_tables_higher'])} of the "
+      f"{int(RES['blank_tables'])} tables that have a blank series:  "
       f"max p/p0 = {RES['x_max_blank_bulb']:.4g}")
 print(f"  the separation table's own 18 eq.(31) Bulb-A entries:      "
       f"max p/p0 = {RES['x_max_eq31_bulbA_only']:.4g}")
@@ -1657,7 +1704,7 @@ print(f"\nSENSITIVITY, because the 155 K entries of Table XXI are the least secu
       + " atm, are extrapolated vapour pressures and not saturation pressures:")
 print(f"  the headline maximum p/p0 = {RES['x_max_anywhere']:.4g} comes from Table XI, carbon "
       f"dioxide at 155 K, whose recovered p0 is the SMALLEST in the set ({rp[rp.table=='XI'].p0_atm.iloc[0]:.4g} atm) "
-      f"and whose Table XXI life (16.5 s) is the largest.")
+      f"and whose Table XXI value of sigma (16.5 s) is the largest.")
 print(f"  DISCARDING EVERY 155 K ROW ENTIRELY: max p/p0 falls to {RES['x_max_90K_only']:.4g}, "
       f"the largest departure to {RES['departure_max_90K_only']:.4g} % and the smallest "
       f"scatter-to-separation ratio RISES to {RES['scatter_over_sep_min_90K_only']:.1f}. "
@@ -1693,9 +1740,7 @@ print(f"  the tightest entry is Table {tight_rp.table}, {tight_rp.gas} at "
 for ff in (1.0, 0.1, 1.0 / RES["p0_shrink_factor_for_parity"], 0.01):
     print(f"    p0 x {ff:9.6f}  ->  scatter/separation = "
           f"{SOS(ff, _gr, _k, tight_rp.p0_bars):9.4f}")
-print(f"  A two-significant-figure life in Table XXI cannot be wrong by a factor "
-      f"{RES['p0_shrink_factor_for_parity']:.0f}, so the conclusion is not close to the edge in "
-      f"either direction.")
+print("  The same question follows with the vapour pressure of solid carbon dioxide.")
 print(f"  BE CLEAR ABOUT WHAT THIS NUMBER IS. At x this small the separation is very nearly "
       f"proportional to 1/p0, so the factor comes out within "
       f"{abs(RES['p0_shrink_factor_for_parity'] / tight_rp.scatter_over_separation - 1) * 100:.1f} % "
@@ -1703,6 +1748,78 @@ print(f"  BE CLEAR ABOUT WHAT THIS NUMBER IS. At x this small the separation is 
       f"same ratio restated in the units a sceptic of Table XXI would use. Its value is that it "
       f"is ROOT-FOUND on the exact expression rather than assumed proportional.")
 
+# --- carbon dioxide at 155 K: the stable phase is the solid -------------------------------
+# Table XXI gives a liquid's sigma, and the page held the second layer as in the liquid.
+# Below its triple point carbon dioxide has no stable liquid. The vapour pressure of the
+# solid comes from the Antoine constants of the NIST WebBook (the data folder); the
+# article behind them, Giauque and Egan (1937), was not read.
+
+
+def solid_p0_langmuir_bars(T, antoine=san):
+    """Vapour pressure of solid CO2 at ``T`` K in Langmuir's bars (dyn per sq. cm.).
+
+    From log10(p/bar) = A - B/(T + C); one modern bar is 1e6 of Langmuir's. Raises
+    outside the range of the constants."""
+    if not antoine["T_min_K"] <= T <= antoine["T_max_K"]:
+        raise ValueError(f"{T} K lies outside the range of the Antoine constants")
+    return 10.0 ** (antoine["A"] - antoine["B"] / (T + antoine["C"])) * 1e6
+
+
+def is_co2_155(gas, T):
+    return gas == "CO2" and T == 155
+
+
+P0_CO2_LIQUID = float(xall[(xall.gas == "CO2") & (xall["T_K"] == 155)].p0_bars.iloc[0])
+
+
+def solid_co2_study(p0_solid=None, antoine=san):
+    """Section 6.9 with the carbon dioxide entries at 155 K held as a solid.
+
+    ``p0_solid`` (Langmuir bars) replaces the vapour pressure of the solid; None takes
+    it from the Antoine constants ``antoine``. Every other entry keeps Table XXI's p0."""
+    p0s = solid_p0_langmuir_bars(155.0, antoine) if p0_solid is None else p0_solid
+    dep_, sos_ = [], []
+    for r_ in rp.itertuples():
+        p0_ = p0s if is_co2_155(r_.gas, r_.T_K) else r_.p0_bars
+        gr_ = A[(A.table == r_.table) & (A.gas == r_.gas)]
+        k_ = con[(con.table == r_.table) & (con.gas == r_.gas) & (con.model == "eq31")].iloc[0]
+        p_, q_ = gr_.p_bars.values, gr_.q_obs_cu_mm.values
+        qfit_ = q_eq31(p_, k_.a_header, k_.b_cu_mm)
+        d_ = departure(p_ / p0_, k_.a_header * p0_)
+        dep_.append(float(d_.max()) * 100)
+        sos_.append(rms(q_ - qfit_) / float(np.abs(d_ * qfit_).max()))
+    x_ = [px / (p0s if is_co2_155(g_, T_) else p0v) for px, g_, T_, p0v in
+          zip(xall.p_max_bars, xall.gas, xall["T_K"], xall.p0_bars)]
+    return {"p0_solid_co2_atm": p0s / ATM, "p0_liquid_over_solid": P0_CO2_LIQUID / p0s,
+            "x_max_solid": max(x_), "share_above_first_solid_pct":
+            max(share_above_first(v, LAYERS) for v in x_) * 100,
+            "departure_max_solid_pct": max(dep_), "scatter_over_sep_min_solid": min(sos_),
+            "scatter_over_sep_by_table": sos_}
+
+
+SOLID = solid_co2_study()
+for k_ in ("p0_solid_co2_atm", "p0_liquid_over_solid", "x_max_solid",
+           "share_above_first_solid_pct", "departure_max_solid_pct",
+           "scatter_over_sep_min_solid"):
+    keep(k_, SOLID[k_])
+sos_co2 = {f"{t_} {g_}": v_ for t_, g_, T_, v_ in
+           zip(rp.table, rp.gas, rp.T_K, SOLID["scatter_over_sep_by_table"]) if is_co2_155(g_, T_)}
+print(f"\nCARBON DIOXIDE AT 155 K AS A SOLID. Antoine constants of the WebBook, "
+      f"{san['T_min_K']:g} to {san['T_max_K']:g} K: the vapour pressure of the solid is "
+      f"{RES['p0_solid_co2_atm']:.4f} atm, against {P0_CO2_LIQUID / ATM:.4f} atm recovered from "
+      f"Table XXI, a factor {RES['p0_liquid_over_solid']:.1f} lower.")
+print(f"  largest p/p0 in the isotherm tables: {RES['x_max_solid']:.3g} (Table XXI: "
+      f"{RES['x_max_anywhere']:.3g}); largest share above the first layer: "
+      f"{RES['share_above_first_solid_pct']:.2f} % (Table XXI: {RES['share_above_first_max_pct']:.2f} %);")
+print(f"  largest difference between the two equations: {RES['departure_max_solid_pct']:.2f} % "
+      f"(Table XXI: {RES['departure_max_pct']:.3f} %); smallest scatter over separation: "
+      f"{RES['scatter_over_sep_min_solid']:.2f} (Table XXI: {RES['scatter_over_sep_min']:.1f}); "
+      f"on the carbon dioxide entries " + ", ".join(f"{k_}: {v_:.2f}" for k_, v_ in sos_co2.items()) + ".")
+print(f"Solid carbon dioxide at 155 K has a vapour pressure of about {RES['p0_solid_co2_atm']:.3f} "
+      f"atm, {RES['p0_liquid_over_solid']:.1f} times lower than the value from Table XXI. With the "
+      f"second layer held as in the solid the ratio is {RES['scatter_over_sep_min_solid']:.1f} and the "
+      f"largest difference between the two equations is {RES['departure_max_solid_pct']:.1f} %. The data still "
+      f"cannot choose, but the margin is small.")
 
 # %% [markdown]
 # **The same comparison with refitted constants.** Everything above compares the two
@@ -1800,7 +1917,9 @@ ax.legend(fontsize=8, frameon=False, loc="upper left")
 fig.tight_layout(); plt.show()
 print("The filled circles are the highest pressure each table reached. The separation is "
       "strictly increasing in p/p0 (proved above), so those circles ARE the maxima, not "
-      "sampled ones.")
+      "sampled ones. The figure holds the second layer as in the liquid; for carbon dioxide "
+      f"at 155 K as a solid the highest p/p0 is {RES['x_max_solid']:.2g}, and the largest "
+      f"difference {RES['departure_max_solid_pct']:.1f} %.")
 
 # %% [markdown]
 # ### 6.10 The log-log slope claim
@@ -1831,6 +1950,17 @@ keep("p_for_slope_0684", unique_root(lambda p: slope(p) - s_lo, 1e-3, 500.0, log
 keep("p_for_slope_020", unique_root(lambda p: slope(p) - s_hi, 1e-3, 500.0, log=True))
 keep("t7_p_max", A[A.table == "VII"].p_bars.max())
 keep("slope_at_t7_pmax", slope(RES["t7_p_max"]))
+
+
+def top_slope(p, q):
+    """Log-log slope between the two highest pressures of a series (the points, not eq. 31)."""
+    order = np.argsort(p)
+    (p1, p2), (q1, q2) = p[order][-2:], q[order][-2:]
+    return float(np.log(q2 / q1) / np.log(p2 / p1))
+
+
+keep("slope_top_two_points", top_slope(p7, q7))
+p_top2 = np.sort(p7)[-2:]
 print(f"at the printed 3 bars      : 1/(1+ap) = {RES['slope_at_3bars']:.4f}, printed {s_lo} "
       f"({RES['slope_at_3bars_rel_pct']:+.2f} %)  <- reproduced")
 print(f"at the printed 100 bars    : 1/(1+ap) = {RES['slope_at_100bars']:.4f}, printed {s_hi} "
@@ -1839,14 +1969,15 @@ print(f"the pressure that gives exactly 0.684 : {RES['p_for_slope_0684']:.3f} ba
 print(f"the pressure that gives exactly 0.20  : {RES['p_for_slope_020']:.3f} bars")
 print(f"Table VII's own highest pressure      : {RES['t7_p_max']:.1f} bars, where the slope is "
       f"{RES['slope_at_t7_pmax']:.4f}")
-print("\nREPORTED, NOT REPAIRED. Pin what is NOT free: a = 0.156 is printed and reproduces the "
-      "whole q_cal column (section 6.1), and 1/(1+ap) is eq. (31) differentiated. Given those, "
-      "the two exponents 0.684 and 0.20 correspond to 2.96 and 25.6 bars, and 25.6 is NOT the "
-      "100 bars printed beside 0.20. Two readings are possible and the page adopts neither: "
-      "either the pressure is wrong for the sentence's own table (whose range stops at 34.0 "
-      "bars), or '100 bars' is the study's nominal ceiling: the summary on journal page 1402 "
-      "says the work used 'pressures of 100 bars ... or less', carried into a sentence that is "
-      "otherwise about Table VII. The exponent 0.684 belongs to Table VII either way.")
+print(f"\nREPORTED, NOT REPAIRED. Pin what is NOT free: a = {a7} is printed and reproduces the "
+      f"whole q_cal column (section 6.1), and 1/(1+ap) is eq. (31) differentiated. Given those, "
+      f"the two exponents {s_lo} and {s_hi:.2f} correspond to {RES['p_for_slope_0684']:.2f} and "
+      f"{RES['p_for_slope_020']:.1f} Langmuir bars, and {RES['p_for_slope_020']:.1f} is NOT the "
+      f"{p_hi:g} bars printed beside {s_hi:.2f}. The highest pressure of Table VII is "
+      f"{RES['t7_p_max']:.1f} bars. The cause of the difference is not established.")
+print(f"\nThe points themselves give {RES['slope_top_two_points']:.2f} between the two highest "
+      f"pressures of Table VII, {p_top2[0]:g} and {p_top2[1]:g} bars. The printed {s_hi:.2f} "
+      f"is close to that. Table VII has no point at {p_hi:g} bars.")
 
 # %% [markdown]
 # ## 7. Validation
@@ -1894,6 +2025,10 @@ def value(k, **kw):
 
 # transcription and the printed identity web
 value("chain_max_rel_pct", unit="%")
+claims.exact("blank_tables_higher", int(RES["blank_tables_higher"]),
+             note="tables with a blank series on which the blank bulb ran to a higher pressure than bulb A")
+claims.exact("blank_tables", int(RES["blank_tables"]),
+             note="tables of the isotherm CSV that have a blank-bulb series")
 claims.exact("n_obs_mismatches", int(RES["n_obs_mismatches"]),
              note="tables whose printed 'Number of obs.' differs from the rows transcribed")
 value("qcal_max_abs_cu_mm", unit="cu.mm")
@@ -1961,6 +2096,11 @@ claims.exact("sigma_trunc_reproduces", int(RES["sigma_trunc_reproduces"]),
              note="cells reproduced exactly by cutting eq. (38) at the cell's printed granularity")
 claims.exact("sigma_round_reproduces", int(RES["sigma_round_reproduces"]),
              note="cells reproduced exactly by rounding eq. (38) at the cell's printed granularity")
+claims.exact("sigma_round_factor_reproduces", int(RES["sigma_round_factor_reproduces"]),
+             note="cells reproduced exactly by rounding eq. (38), scaled by one common factor "
+                  "chosen to give the most agreement, at the cell's printed granularity")
+claims.exact("sigma_n_two_figures", int(RES["sigma_n_two_figures"]),
+             note="cells printed to two significant figures or fewer")
 claims.exact("order_breaks_recomputed_beta", int(RES["order_breaks_recomputed_beta"]),
              note="sets in which the order by recomputed beta differs from the order by b'")
 # the symbolic family: zero by construction
@@ -2007,7 +2147,11 @@ for k in ("x_1pct_sampling_error_pct", "p_1pct_over_p_max", "x_max_90K_only",
           "departure_max_90K_only", "scatter_over_sep_min_90K_only",
           "x_max_155K_permanent_gases", "t7_BET_free_over_L", "p0_shrink_factor_for_parity",
           # the log-log slope claim
-          "slope_at_3bars", "slope_100_factor", "p_for_slope_020"):
+          "slope_at_3bars", "slope_100_factor", "p_for_slope_020", "slope_top_two_points",
+          # carbon dioxide at 155 K held as a solid
+          "p0_solid_co2_atm", "p0_liquid_over_solid", "x_max_solid",
+          "share_above_first_solid_pct", "departure_max_solid_pct",
+          "scatter_over_sep_min_solid"):
     value(k)
 print(f"{len(claims.metrics)} claims registered")
 
@@ -2113,6 +2257,9 @@ def one_fit_gap(**kw):
 TEXT = 25.2e16                                   # the text layer's eq. (37) coefficient
 q7b = q7.copy(); q7b[0] = 30.0                   # Table VII top row 33.0 -> 30.0
 bad_mono = dict(MONO); bad_mono["CH4"], bad_mono["CO2"] = MONO["CO2"], MONO["CH4"]
+SOLID_KEYS = ("p0_solid_co2_atm", "p0_liquid_over_solid", "x_max_solid",
+              "share_above_first_solid_pct", "departure_max_solid_pct",
+              "scatter_over_sep_min_solid")
 x_1pct = lambda cpar: unique_root(lambda z: departure(z, cpar) - 0.01, 1e-12, 0.5, log=True,
                                   xtol=1e-17)
 ROWS = [
@@ -2181,7 +2328,15 @@ ROWS = [
     ("Table IV b 58.3 -> 57.5", {
         "t4_b_printed_dev_pct": lambda: (57.5 / RES["t4_b_exact"] - 1) * 100}),
     ("Table VII top row q_obs 33.0 -> 30.0", {
-        k_: (lambda k_=k_: t7_contest(q7b)[k_]) for k_ in ("t7_F_over_L", "t7_null_mean", "t7_null_kp")}),
+        **{k_: (lambda k_=k_: t7_contest(q7b)[k_]) for k_ in ("t7_F_over_L", "t7_null_mean", "t7_null_kp")},
+        "slope_top_two_points": lambda: top_slope(p7, q7b)}),
+    ("blank series of Table II dropped from the CSV", {
+        k_: (lambda k_=k_: dict(zip(("blank_tables", "blank_tables_higher"),
+                                    blank_runs_higher(iso[~((iso.table == "II") & (iso.bulb == "Aprime"))])))[k_])
+        for k_ in ("blank_tables", "blank_tables_higher")}),
+    ("blank-bulb pressures of Table XIV lowered by a tenth", {
+        "blank_tables_higher": lambda: blank_runs_higher(iso.assign(p_bars=iso.p_bars.where(
+            ~((iso.table == "XIV") & (iso.bulb == "Aprime")), iso.p_bars * 0.9)))[1]}),
     ("one Bulb A row dropped from Table VIII", {
         "n_obs_mismatches": lambda: int(
             (lambda ch_: (ch_.printed_n_obs != ch_.transcribed).sum())(pd.concat(
@@ -2228,6 +2383,10 @@ ROWS = [
         "sigma_n_below": lambda: sigma_n_below(0.95 * K38),
         "sigma_trunc_reproduces": lambda: sigma_reproduces("trunc", 0.95 * K38),
         "sigma_round_reproduces": lambda: sigma_reproduces("round", 0.95 * K38)}),
+    ("sigma reproduction by rounding with no common factor", {
+        "sigma_round_factor_reproduces": lambda: sigma_reproduces("round")}),
+    ("cells counted as printed to three significant figures or fewer", {
+        "sigma_n_two_figures": lambda: sigma_n_few_figures(3)}),
     ("sigma reproduction tested by rounding instead of cutting", {
         "sigma_trunc_reproduces": lambda: sigma_reproduces("round")}),
     ("sigma reproduction tested by cutting instead of rounding", {
@@ -2294,6 +2453,14 @@ ROWS = [
         "two_point_b_outside_rounding": lambda: len(b_outside_rounding(half=0.0)[0])}),
     ("p0 margin computed on the 90 K entries only", {
         "p0_shrink_factor_for_parity": p0_margin_90K}),
+    ("Antoine constant B of solid CO2 1301.679 -> 1031.679 (digits transposed)", {
+        k_: (lambda k_=k_: solid_co2_study(antoine=san.where(san.index != "B", 1031.679))[k_])
+        for k_ in SOLID_KEYS}),
+    ("Antoine constant C of solid CO2 -3.494 -> +3.494 (sign)", {
+        k_: (lambda k_=k_: solid_co2_study(antoine=san.where(san.index != "C", 3.494))[k_])
+        for k_ in SOLID_KEYS}),
+    ("CO2 at 155 K held as a liquid: Table XXI's p0 in place of the solid's", {
+        k_: (lambda k_=k_: solid_co2_study(p0_solid=P0_CO2_LIQUID)[k_]) for k_ in SOLID_KEYS}),
     ("newton tol and backward_tol loosened to 1e-3 on one fit", {
         "fit_two_route_max_rel": lambda: one_fit_gap(newton_tol=1e-3, backward_tol=1e-3)}),
 ]
@@ -2336,10 +2503,10 @@ SAYS = {
     "scatter_over_sep_t7": ["1104"], "qcal_max_abs_cu_mm": ["0.434"],
     "t4_b_printed_dev_pct": ["1.40"], "t4_two_route_b_rel_pct": ["0.011"],
     "chain_max_rel_pct": ["0.136"], "sigma_max_abs_rel_pct": ["3.77"],
-    "slope_at_3bars": ["0.6812"], "p_for_slope_020": ["25.64"], "slope_100_factor": ["3.32"],
+    "slope_top_two_points": ["0.19"], "slope_at_3bars": ["0.6812"], "p_for_slope_020": ["25.64"], "slope_100_factor": ["3.32"],
     "x_1pct_rootfind": ["0.0098993"], "p_1pct_over_p_max": ["1114"],
     "x_1pct_sampling_error_pct": ["6.26"], "t7_graphical_penalty": ["1.063"],
-    "qF_column_max_dev_pct": ["1.33"], "p0_N2_90K_atm": ["3.775"],
+    "qF_column_max_dev_pct": ["1.32"], "p0_N2_90K_atm": ["3.775"],
     "eq14_vs_eq15corrected_max_abs": ["1.78e-3"], "eq14_time_order": ["0.987"], "t_half_march_order": ["1.005"],
     "t_half_march_vs_eq16_rel": ["1.875e-3"], "s_worst_dev_pct": ["1.391"],
     "mono_n_rel_pct": ["0.451"], "t22_single_max_pct": ["2.27"],
@@ -2350,10 +2517,13 @@ SAYS = {
     "t7_null_mean": ["19.4"], "t7_null_kp": ["26.8"], "x_max_90K_only": ["7.7e-4"],
     "departure_max_90K_only": ["0.082"], "scatter_over_sep_min_90K_only": ["31.1"],
     "x_max_155K_permanent_gases": ["1.2e-6"],
+    "p0_solid_co2_atm": ["0.016"], "p0_liquid_over_solid": ["6.9"],
+    "scatter_over_sep_min_solid": ["1.8"], "departure_max_solid_pct": ["1.1"],
     "share_above_first_max_pct": ["0.15"], "beta_max_close_packed": ["0.935"],
     "headroom_close_packed_pct": ["6.9"], "close_packed_count_drop_pct": ["8.4"],
     "beta_n_above_one_textlayer": ["17"], "disc_n_langmuir_wins": ["13"], "beta_n_exact": ["22"],
     "sigma_n_below": ["18"], "sigma_trunc_reproduces": ["15"], "sigma_round_reproduces": ["11"],
+    "sigma_round_factor_reproduces": ["19"], "sigma_n_two_figures": ["15"],
 }
 for _k, _lits in SAYS.items():
     for _lit in _lits:
@@ -2378,6 +2548,7 @@ audit = [
     ("implied mica area", 5747.4, "mica_s_implied_median", 1e-4),
     ("second b-prime outlier", 0.659, "s_second_worst_dev_pct", 1e-2),
     ("printed-claims rows", 36, "printed_claims_rows", 0),
+    ("identity checks of the transcription", 90, "identity_checks", 0),
 ]
 for name, quoted, key, tol in audit:
     close(name, quoted, key, tol)
@@ -2389,11 +2560,12 @@ claims.report();   # the semicolon keeps the notebook from echoing the payload
 # ## 8. What pymrm adds
 #
 # **To Langmuir's isotherm, nothing.** Eqs. (9), (26), (29), (31) and (33) are
-# closed forms in one variable. There is no grid on this page, no time step in
-# space, no boundary condition and no transport, and most of the notebook would run
-# with pymrm uninstalled, the same honest answer `A1.6`, `A1.1` and `J1.3` give.
-# `newton` and `NumJac` do three specific jobs, and each was chosen because the
-# cheap alternative is *wrong*, not slow.
+# closed forms in one variable. The isotherms have no grid, no boundary condition
+# and no transport; only eq. (14) is marched in time. Most of the notebook would
+# run with pymrm uninstalled. pymrm is used in three places, and what matters in
+# each is which computation is done. For the fits the page checks the solver: a
+# Brent root-find on the same objective gives the same constants. In the other two
+# places a scalar solver would do.
 #
 # **(1) A fit that shares no algebra with the paper's fit.** Langmuir drew a line
 # through $p/q$ against $p$. That is linear least squares on a transformed
@@ -2431,9 +2603,11 @@ claims.report();   # the semicolon keeps the notebook from echoing the payload
 # the molecules above the first. Langmuir reads the agreement of eq. (31) with his
 # data as a sign of Case I (journal page 1384) and does not set it against Case VI. That
 # there is less gas than one monomolecular layer he concludes from the amounts (journal
-# page 1391). The largest difference between the two equations over his
-# isotherms is **0.160 %**, and in the most sensitive isotherm the scatter is **12.2 times**
-# their largest separation.
+# page 1391), and reads the low values of $\beta$ as adsorption in the manner of his
+# Case II or Case III. With the second layer held as in the liquid, the largest difference
+# between the two equations over his isotherms is **0.160 %**, and in the most sensitive
+# isotherm the scatter is **12.2 times** their largest separation (1.1 % and 1.8 times with
+# carbon dioxide at 155 K held as a solid).
 #
 # **What the refit of eq. (29) says.** Fitting eq. (29) to Table VII with $p_0$ taken
 # from Table XXI returns the Case I constants: $c$ equals $a p_0$ and $v_m$ equals $b$
@@ -2447,7 +2621,8 @@ claims.report();   # the semicolon keeps the notebook from echoing the payload
 # ### What you can take from here
 #
 # - **The isotherm itself**, in either parameterisation: $q = abp/(1+ap)$ with
-#   $a$ in reciprocal bars, or $\theta = Kp/(1+Kp)$. This
+#   $a$ per Langmuir bar (1 dyn per sq. cm., 0.1 Pa, not $10^5$ Pa), or
+#   $\theta = Kp/(1+Kp)$. This
 #   page has no transport. `J1.9` has the column with Langmuir mixtures at local
 #   equilibrium, `J1.7` breakthrough with a linear isotherm, and `J1.5` the
 #   linear-driving-force constant for uptake by one particle.
@@ -2459,23 +2634,24 @@ claims.report();   # the semicolon keeps the notebook from echoing the payload
 #   $\beta > 1$, check the surface area, the isotherm and the count: a liquid-density
 #   count does not hold for chemisorbed atoms.
 # - **The discrimination protocol.** Refit *both* rivals, count the parameters,
-#   print a zero-parameter and a one-parameter null beside the ratio, and check
-#   whether the residuals *sweep*. A power law forced through a saturating curve
-#   leaves a signature you can see (§6.6's right-hand panel) long before the RMS
-#   tells you.
+#   print a zero-parameter and a one-parameter null beside the ratio, and plot the
+#   residuals. A power law forced through a saturating curve leaves residuals
+#   (calculated minus observed) that are positive at both ends and negative in the middle (§6.6, right-hand panel).
 # - **The relative-pressure check, which is the transferable lesson.** Before
 #   claiming that data support a monolayer model over a multilayer one, compute
 #   $p/p_0$ and evaluate how far apart the two models actually are there. If
 #   $p/p_0$ is small and the second layer is held as in the liquid, both describe a
 #   single layer and differ by about one to two times $p/p_0$; when the scatter of the data
 #   is larger than that, the fit cannot choose. On this
-#   paper the largest difference is 0.160 %, and in the most sensitive isotherm the scatter is
-#   12.2 times the separation.
+#   paper, with the second layer held as in the liquid, the largest difference is 0.160 %
+#   and in the most sensitive isotherm the scatter is 12.2 times the separation. With
+#   carbon dioxide at 155 K held as a solid these are 1.1 % and 1.8. For a gas below its
+#   triple point, do the check with the vapour pressure of the solid as well.
 #
 # ### What you must not take from here
 #
 # - **The $q_\mathrm{cal}$ agreement is a fit.** It is stated as one in the
-#   notebook, in `meta.yaml`, in `models_entry.yaml`, in `README.md` and on the
+#   notebook, in `meta.yaml`, in `models.yaml`, in `README.md` and on the
 #   case yaml. It is never reported as an agreement metric. If you see it quoted as
 #   evidence for the Langmuir model, that is this page being misread.
 # - **Tier 5, and only one column of it is measurement.** $q_\mathrm{obs}$ is
@@ -2489,17 +2665,15 @@ claims.report();   # the semicolon keeps the notebook from echoing the payload
 #   logarithm; §6.2/§6.3 Table IV's $b = 58.3$; §6.3/§6.5 Table XX's $\beta = 0.36$
 #   for methane on glass; §6.10 the pair "(100 bars) … 0.20". Where a correction is
 #   stated it is labelled an inference.
-# - **And, kept separate from them, one reporting convention.** The $\sigma$ column
-#   of Tables XVIII–XX runs low against eq. (38): 18 of 21 printed values lie below
-#   the computed one, worst 3.77 %. That is a real and non-random pattern, but it
-#   is **not an error against Langmuir**, and §6.3 shows why, the three worst rows
-#   are exactly the rows he prints to one or two significant figures, and truncating
-#   at each cell's own printed granularity reproduces more cells than rounding does.
-#   He discarded figures; he did not miscompute them. Filing it as a fifth defect
-#   would overstate it.
-# - **Nothing here is about platinum.** Journal pages 1393–1401 are irreversible
-#   chemisorption with no isotherm, and Tables XXIII and XXIV were deliberately not
-#   transcribed.
+# - **And, kept separate from them, one pattern whose cause is not established.**
+#   The $\sigma$ column of Tables XVIII–XX runs low against eq. (38): 18 of 21 printed
+#   values lie below the computed one, worst 3.77 %. That is a real and non-random
+#   pattern. §6.3 counts how well three ways of cutting or rounding reproduce the
+#   cells; none of them is shown to be what was done, so the page does not name a
+#   cause and does not file the pattern as a fifth defect.
+# - **Nothing here is an isotherm on platinum.** Journal pages 1393–1401 are adsorption
+#   on platinum, mostly chemisorption, with no isotherm table. Only Table XXV is used,
+#   to check eq. (37); Tables XXIII and XXIV were deliberately not transcribed.
 #
 # ### Origins cited but not consulted
 #
@@ -2538,8 +2712,7 @@ claims.report();   # the semicolon keeps the notebook from echoing the payload
 # bibliography, and 1953 − 1908 = 45 exactly. The 1918 paper on disk contains no
 # flow, no convection and no boundary condition of any kind: the words "convection"
 # and "flow" do not occur in its forty-three pages, "diffusion" occurs three times
-# and never in a transport equation, and every apparatus in it is a sealed static
-# bulb. The claim bears on `A2.1`/`A2.2` and cannot be settled from this file;
+# and never in a transport equation, and the amounts are measured on gas at rest. The claim bears on `A2.1`/`A2.2` and cannot be settled from this file;
 # settling it needs JACS **30**(11) 1742, which is not on disk. Recorded on the
 # case yaml as an acquisition target. **`A2.1` and `A2.2` were not touched.**
 #

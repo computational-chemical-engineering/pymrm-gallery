@@ -755,3 +755,13 @@ rows and lists any that pymrm already cites as `(gl N)` while they are still ope
 | 728 | 2026-12-25 | `A2.4` | "Never exceeds" was read off seven tabulated points; the maximum lay between two of them. Take a maximum over the range, not over the table. |
 | 729 | 2026-12-25 | `A2.4` | A new `raise` on Newton's `success` flag stopped right answers: the absolute tolerance 1e-14 lies below round-off at concentrations of 1000. Scale the tolerance with the feed before a failure flag becomes an error. |
 | 730 | 2026-12-25 | `A2.4` | The error of a wrong outlet condition was given for the last cell; the stream that leaves is the face value, with the other sign. Say of which value an error holds. |
+| 731 | 2026-12-25 | `J1.3` | A table row was used as the input of a headline without a look at the figure of the same data. Where a paper prints both, compare them before the headline. |
+| 732 | 2026-12-25 | `J1.3` | "The test has power there" was written because two numbers became different; the direction was against the page. State which side wins, not that they differ. |
+| 733 | 2026-12-25 | `J1.3` | A correction may bring a new error: one of eight new README corrections was untrue (butane "fitted on its points"). Check corrections against the page's own findings. |
+| 734 | 2026-12-25 | `J1.1` | "The paper does not say how the column was obtained" was written in a fix round to replace a guess, and it was false twice (p. 1390, heading of Table VII). A sentence about what a source does not say needs the same look at the page image as a quotation. |
+| 735 | 2026-12-25 | `J1.1` | A vapour pressure taken from the source was a liquid's where the stable phase is the solid: a factor 6.9 in p0 and in the margin. Check the triple point before p/p0 is used. |
+| 736 | 2026-12-25 | `B2.2` | "Resolves at two sigma" was said of the expected slope; a measured slope passes the same limit in only 62 % of the experiments. State the share of experiments, not the expected value over sigma. |
+| 737 | 2026-12-25 | `B2.2` | A rule read from a first-order model needs all its conditions in the sentence that a reader copies: here the third (little reactant used by coking) stood only in the derivation. |
+| 738 | 2026-12-25 | `A3.8` | "Which constant counts most" needs its scale (per 1 %, per unit, per uncertainty) in the same sentence: the ranking changes with it. |
+| 739 | 2026-12-25 | `A3.8` | "This check does not test X" is a claim too: try a broken X before writing it (here a wrong group in OndaSet is caught, a wrong constant is not). |
+| 740 | 2026-12-25 | `A3.8` | "The columns on 15-mm rings" were three, one of them outside the condition of the band: name the column when a sentence is about some of a series. |

@@ -1,0 +1,54 @@
+dataset_id: bet-1938-fig2-butane-line
+title: "Brunauer, Emmett & Teller (1938) Fig. 2 - readings of the drawn lines of butane, carbon dioxide, argon and carbon monoxide on silica gel"
+status: complete
+
+source:
+  authors: ["Brunauer, S.", "Emmett, P. H.", "Teller, E."]
+  year: 1938
+  container: "Journal of the American Chemical Society 60(2) 309-319 (February 1938)"
+  doi: "10.1021/ja01269a023"
+  access: "institutional subscription, TU Eindhoven (lawful access)"
+  licence: "all rights reserved (numerical facts extracted; no figure or page image reproduced)"
+
+conditions: >
+  Journal page 314, Fig. 2, the BET plot p/(v(p0-p)) against p/p0 of the seven isotherms of
+  Table III, one silica gel sample of 0.606 g. The left scale A is printed "x 10^3" and the right
+  scale B "x 10^2"; butane (curve 7) is read on scale B, the other gases on scale A.
+  THESE ARE READINGS OF DRAWN LINES, NOT PRINTED VALUES. They are ours, made by Claude.
+
+acquisition:
+  method: figure_reading
+  figure: "Fig. 2, journal page 314"
+  tool: "poppler pdftoppm -r 300 (the scan's native resolution); a script that fits a straight line to the dark pixels between the two axes"
+  procedure: >
+    The gridlines of the figure were located in the render and used to convert pixels to scale units.
+    A line search over the intercept and the end value, scored by the dark pixels along the line,
+    gave the intercept and the slope of each line. For butane a second reader, also Claude, read the
+    line of curve 7 by eye on the same render, at the intercept and at p/p0 = 0.718, with a script of
+    its own: it gave v_m = 46.0 cc/g and c = 4.5, against 45.8 and 4.5 from the line search.
+    The first point of curve 7 was read by eye (p/p0 = 0.18).
+  operator: "Claude (two readers)"
+  date: 2026-12-25
+  estimated_error: >
+    Butane: intercept +-0.02 and slope +-0.05 (scale B units, a spread over the readings and the
+    line search), which moves v_m by about 1 cc/g. First point: about 0.5 cc/g. The lines of the other three
+    gases carry no estimated error in the table; they check the v_m of the method against Table III. The error of
+    an intercept on scale A is about 0.01, so the c of these lines, carbon monoxide above all, is not used. The line
+    of carbon monoxide was read a second time from the dark pixels near the axis; that reading is in the table.
+
+columns:
+  - {name: gas, unit: "-", description: "the adsorbate"}
+  - {name: temperature_C, unit: "degC", description: "temperature of the isotherm"}
+  - {name: curve_fig2, unit: "-", description: "curve number in Fig. 2 (as in Table III)"}
+  - {name: sample_g, unit: "g", description: "mass of the sample printed in Fig. 2"}
+  - {name: scale_power, unit: "-", description: "the scale reads y x 10^-scale_power: 3 for scale A, 2 for scale B"}
+  - {name: intercept, unit: "10^-scale_power per cm3", description: "value of the drawn line at p/p0 = 0"}
+  - {name: intercept_err, unit: "10^-scale_power per cm3", description: "estimated reading error of the intercept, blank where not estimated"}
+  - {name: slope, unit: "10^-scale_power per cm3", description: "change of the drawn line per unit of p/p0"}
+  - {name: slope_err, unit: "10^-scale_power per cm3", description: "estimated reading error of the slope, blank where not estimated"}
+  - {name: first_point_p_over_p0, unit: "-", description: "p/p0 of the first marked point of the isotherm, butane only"}
+  - {name: first_point_cc_per_g, unit: "cm3 (STP) per g", description: "volume adsorbed at that point, per gram, butane only"}
+
+caveat: >
+  TIER 6 - readings of a drawn line. The page uses them to ask whether the butane row of Table III
+  describes the butane points of Fig. 2, and reports the answer with the reading error.
