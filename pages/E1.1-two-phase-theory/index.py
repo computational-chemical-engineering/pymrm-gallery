@@ -248,7 +248,7 @@ def brk(row, metric, broken):
 #    relative humidity"*. Gas viscosity enters only through the conversion from
 #    the printed mass velocities $G$ to velocity ratios $u_f/u_{mf}$, and that
 #    ratio turns out to depend on $\mu$ **alone** (below). The ratios $u_f/u_{mf}$ of
-#    the lowest runs and the results of section 6 are therefore also given at 70 °F.
+#    the lowest runs and the main results of section 6 are therefore also given at 70 °F.
 #    Section 7 uses 200 °F only; its largest ratio, 11.8, would be 10.5 at 70 °F.
 # 2. **The five printed Reynolds numbers belong to bead sizes 5, 4, 3, 2, 1.** The
 #    paper prints them as a bare ascending list with no labels. Ascending $Re$ with
@@ -626,7 +626,7 @@ brk(f"L_mf of bead 3 at G = {_o.G_lb_hr_ft2:.0f} read {_o.Lmf_in * 1.1:.1f} for 
 # whose printed void fraction has an illegible middle digit; the identity returns
 # it, and bead 3 is therefore excluded from the numbers above.
 #
-# ### 2. Table 3's derived column, recomputed, and a printed constant that is wrong
+# ### 2. Table 3's derived column, recomputed, and the diameter that it implies
 #
 # Table 3 prints particle velocities $u_p$ from 16-mm Fastax film **and** the
 # derived column $u_p/D_p^{0.5}$, the abscissa of the paper's Figure 5. The
@@ -742,19 +742,16 @@ brk(f"Table 3 bead 4 D_p set to the implied {T3_B4_DP:.5f} in", "table3_bead4_of
 # that was set by the printed column, so they do not test the 0.79 %; the worst
 # row without them is printed above. Bead size 2's four rows are *all* off by the
 # same amount, and the peak-to-peak spread about that offset is forty-five times
-# smaller than the offset itself. Reading noise cannot do that. A single wrong
-# constant can: Table 3's $u_p/D_p^{0.5}$ column for bead size 2 was evaluated with
-# $D_p = 0.0160$ in. where Table 1 prints 0.0148 in.
+# smaller than the offset itself. Reading noise cannot do that. One changed constant
+# can: $D_p = 0.0160$ in. gives Table 3's $u_p/D_p^{0.5}$ column for bead size 2, where
+# Table 1 prints 0.0148 in.
 #
 # **The direction.** The recomputation is *high* by the offset printed above, which
-# is to say the **printed** column is *low*. That is the direction the explanation
-# requires, a larger $D_p$ in the divisor makes the printed value smaller, and it
-# is worth saying explicitly, because it is easy to state backwards and the sign is
-# what identifies the defect as a wrong diameter rather than a wrong velocity.
+# is to say the **printed** column is *low*. A larger $D_p$ in the divisor makes
+# the printed value smaller.
 #
-# **Why the error is in Table 3 and not in Table 1.** Table 1 is internally
-# consistent: its inch and micron columns agree to 0.71 %, above. That alone cannot
-# exclude both Table-1 columns being wrong together, but Table 2 and the label on the
+# **Which diameter the paper supports.** Table 1 is internally
+# consistent: its inch and micron columns agree to 0.71 %, above. Table 2 and the label on the
 # authors' own curve in Figure 3 also print 0.0148 in. Repeated printings are not
 # independent measurements, but only Table 3's arithmetic disagrees with them. Nothing
 # is corrected here, the CSV stores what is printed.
@@ -910,9 +907,9 @@ brk(f"Re_mf of bead 3 read {_rb[2]:.1f} for {re_mf[2]} (decimal slip)", "local_e
 # %% [markdown]
 # $u_{mf} \propto D_p^{1.51}$ lies between the two limits of the Ergun equation at one
 # void fraction, $D_p^{2}$ for viscous and $D_p^{0.5}$ for inertial flow (computed
-# above). These beds are far from the inertial limit: the largest $Re_{mf}$ of the
-# five printed values is below the value of about 40 at which the paper puts the
-# transition to turbulent flow (p. 221). The single power law leaves a residual as
+# above). The largest of the five printed $Re_{mf}$, 12.2, is below the value of about 40
+# that the paper quotes from Chilton and Colburn for the transition from viscous to
+# turbulent flow (p. 221). The single power law leaves a residual as
 # large as a factor 1.39; its cause is not established here. The exponent is *not*
 # 0.5. The p. 225 sentence, the claim that $u_{mf}/u_e$ is independent of particle
 # size, and the five printed Reynolds numbers cannot all be true if the velocity of
@@ -941,7 +938,7 @@ brk(f"Re_mf of bead 3 read {_rb[2]:.1f} for {re_mf[2]} (decimal slip)", "local_e
 # 0.87, span a factor 1.26. **This page takes the ratios, because they rest on
 # measured pressure drops. Equation (13) rests on an assumed constant Reynolds
 # number, and the other evidence that the paper names for $D_p^{0.5}$ is about the
-# bubbles and the particles at the wall.** They are
+# bubbles and the particles at the wall.** The ratios are
 # not direct measurements of $u_e$: each is an extrapolated intercept over a calculated
 # $u_{mf}$.
 #
@@ -1321,7 +1318,7 @@ claims.value("fig5_null_gain", FIG5_NULL_GAIN)
 
 def null_gain_shift_bead2(factor):
     """Relative change of fig5_null_gain when bead 2's diameter is ``factor`` times
-    its Table 1 value (the metric compares n = 0.5 with n = 0 and fits no power)."""
+    its Table 1 value (the metric compares n = 0.5 with n = 0 and does not fit the power)."""
     dpx = dpv * np.where(t3.bead_no.to_numpy() == 2, factor, 1.0)
     return float(ln_scatter(0.0) / ln_scatter(0.5, dpvec=dpx) / FIG5_NULL_GAIN - 1.0)
 
@@ -1366,7 +1363,7 @@ brk(_lab5, "fig5_n_interval_width", _f5[3] - _f5[2])
 # resolve a physical scaling. *"The square root of the particle diameter correlates
 # the data"* is supported. *Why* it should be the square root is not tested by
 # Figure 5. The collapse metric `fig5_null_gain` compares $n = 0.5$ with $n = 0$ and
-# fits no power. A bead-2 diameter that is 8 % too large, the defect found above, moves
+# does not fit the power of $D_p$. A bead-2 diameter that is 8 % too large, the defect found above, moves
 # it by 3 %, inside its 5 % tolerance. A diameter 30 % too large moves it by 9 %.
 #
 # ### 5b. Two checks on Table 3's $\Delta P_{ke}/L$ column
@@ -1580,14 +1577,14 @@ print(f"distributor face pressure from compute_boundary_values minus P_top + w L
 print(f"\nL_f/L_mf compressible  = {LF_OVER_LMF:.5f}")
 print(f"L_f/L_mf from eq. (1) with u_e in the place of u_mf and u_f read at the bed surface "
       f"= {LF_INCOMPRESSIBLE:.5f} ({EQ1_OVERPREDICTION:+.2%})")
-EQ1_AS_PRINTED = eq1_single_uf(r=1.0)
-print(f"L_f/L_mf from eq. (1) as printed, with u_mf and u_f at the surface = {EQ1_AS_PRINTED:.5f}")
 print(f"  with u_f at the mean bed pressure {EQ1_AT_MEAN:+.2%}, at the distributor "
       f"{EQ1_AT_DISTRIBUTOR:+.2%}")
 print("  error with u_f at the surface, by u_f/u_mf: "
       + ", ".join(f"{x}: {eq1_deviation(PATM, x):+.1%}" for x in X_EQ1))
 print(f"  worst error with u_f at the mean bed pressure, u_f/u_mf = {X_EQ1[0]} to {X_EQ1[-1]}: "
       f"{EQ1_MEAN_WORST:.2%}")
+EQ1_AS_PRINTED = eq1_single_uf(r=1.0)
+print(f"L_f/L_mf from eq. (1) as printed, with u_mf and u_f at the surface = {EQ1_AS_PRINTED:.5f}")
 print(f"\ndelta at the surface face     = {d_top:.5f}")
 print(f"delta at the distributor face = {d_bot:.5f}   ratio {d_top / d_bot:.4f}")
 print(f"(u_f - u_mf) surface {u_top - u_mf:.6f}  distributor {u_bot - u_mf:.6f}  "
@@ -1746,13 +1743,14 @@ plt.show()
 #    than the intercept effect but not negligible beside it. A test of equation (3)
 #    has to say where $u_f$ is evaluated.
 # 2. Equation (1) with $u_e$ in the place of $u_{mf}$, and $u_f$ read at the bed surface,
-#    over-predicts the expansion of this model by 4.2 % at the reference run; with $u_f$ at the mean bed pressure it is within about
-#    0.2 % from 1.4 to $2u_{mf}$, and with $u_f$ at the distributor it is 3.8 % low. The
+#    gives an expanded bed height $L_f$ that is 4.2 % above that of this model at the
+#    reference run; with $u_f$ at the mean bed pressure it is within about 0.2 % from 1.4 to $2u_{mf}$, and with $u_f$ at the distributor it is 3.8 % low. The
 #    paper does not say where it reads $u_f$. The error of the surface reading grows
 #    with velocity (printed above), because the change of $u_f$ across the bed is
 #    proportional to $u_f$ and $L_f/L_{mf} = 1/(1-\delta)$ amplifies it. The
 #    coefficient 0.065 belongs to $u_f-u_{mf}$; using it with $u_f-u_e$ is an
-#    assumption. As printed, equation (1) gives $L_f/L_{mf} = 1.42$ for this run.
+#    assumption. As printed, with $u_f$ read at the bed surface, equation (1) gives
+#    $L_f/L_{mf} = 1.42$ for this run.
 # 3. There is a band of superficial velocities, exactly as wide as the bed's own
 #    pressure ratio, in which the top of the bed bubbles and the bottom does not.
 #    With $u_f$ read at the surface the band starts at $u_e$, the threshold that the
@@ -1796,7 +1794,7 @@ def wall_vs_bubble(coeff=PRINTED["eq1_coefficient"]):
 lim = eq4_limits()
 print(lim.to_string(index=False, float_format=lambda v: f"{v:14.4f}"))
 EQ1_OVERSHOOT = float(lim.overshoot.max())
-print(f"\nTable 2 pushes eq. (1) up to {EQ1_OVERSHOOT:.1f}x past the velocity at which it "
+print(f"\nthe runs of Table 2 go up to {EQ1_OVERSHOOT:.1f} times the velocity at which eq. (1) "
       f"predicts a bed of pure bubbles")
 cmp = wall_vs_bubble()
 print("\nmeasured wall particle velocity against the bubble velocity eq. (4) deduces:")
@@ -1823,7 +1821,7 @@ brk(_lab, "up_over_ub_eq4", float(wall_vs_bubble(_c12).ratio.max()))
 # depends on nothing but particle size. It is obtained by dividing an expansion
 # correlation by equation (3), and the expansion correlation is linear, so it
 # must fail before $\delta$ reaches 1. The
-# paper gives no range for it. The fastest runs of Table 2 lie 2.3 to 11.8 times above
+# paper gives no velocity range for it. The fastest runs of Table 2 are at 2.3 to 11.8 times
 # the velocity at which it predicts $\delta = 1$. And the paper's own Fastax
 # measurements have particles at the wall moving several times faster than the
 # bubbles equation (4) gives, which the authors touch on and never quantify. Their
@@ -2126,7 +2124,7 @@ claims.report();   # the semicolon keeps the notebook from echoing the payload
 # It is an expansion correlation divided by equation (3), the correlation is
 # linear in $(u_f-u_{mf})$, and it reaches $\delta = 1$ when the excess velocity
 # $u_f-u_{mf}$ equals that bubble velocity.
-# The fastest runs of Table 2 lie 2.3 to 11.8 times above the velocity at which it
+# The fastest runs of Table 2 are at 2.3 to 11.8 times the velocity at which it
 # predicts $\delta = 1$.
 #
 # The pymrm machinery earns its place on the gas expansion only, and not as the only
@@ -2156,7 +2154,8 @@ claims.report();   # the semicolon keeps the notebook from echoing the payload
 #   bubble diameter is a fitted effective diameter, and its page says so. Do not
 #   read a $Y$-corrected $d_b$ as a physical bubble.
 #
-# The ratios are for particles of 155 to 569 µm. The paper bases its work on particles
+# The ratios are for particles of 155 to 569 µm. The paper left out the smallest particles
+# of both investigations (p. 224), so the ratios say nothing about finer powders. It bases its work on particles
 # *"within a limited range of sizes"* and limits *"all statements and conclusions"* to
 # these conditions (p. 220). Geldart (1973, p. 286) says that in group B powders, which
 # contain most materials of mean size 40 to 500 µm and density 1.4 to 4 g/cm³, bubbles start

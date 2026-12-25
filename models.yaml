@@ -6355,7 +6355,7 @@ models:
       not measure u_e for this apparatus.
 
       What the page finds. The paper postulates a critical velocity u_e and keeps it
-      apart from u_mf; equations (1) to (3) are written with u_mf in its place. The printed ratios put u_e at
+      apart from u_mf; equations (1) to (3) are written with u_mf, and equation (3) puts it in the place of u_e. The printed ratios put u_e at
       1.23 u_mf on average, so the visible bubble flow factor is Y = 0.765 at
       u_f = 2 u_mf, if the dense phase keeps the constant flow u_e. The straight lines of
       Figure 3 are consistent with that and do not show it. E2.1's
@@ -6367,8 +6367,8 @@ models:
       Four further results. Tables 1 and 2 agree on the bed weight to 0.49 % over 25
       runs, within the rounding of the printed digits; Table 2's column is probably the
       calculated weight, so this checks the tables and not the physics. Table 3's own
-      derived column u_p/D_p^0.5 was evaluated with a wrong particle diameter for
-      bead size 2, the printed column is LOW by 3.81 %, uniform across all four
+      derived column u_p/D_p^0.5 does not follow from the printed particle diameter for
+      bead size 2: the printed column is LOW by 3.81 %, uniform across all four
       rows to 0.089 %, against a diameter that Tables 1 and 2 and Figure 3's
       own curve label print as 0.0148 in.; bead 4 carries the same signature six
       times weaker and is reported as such. Reported, not repaired. The paper's

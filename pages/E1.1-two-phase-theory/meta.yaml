@@ -61,8 +61,8 @@ adds: >
   bead 3's lowest run (1.66 u_mf at 200 F, 1.96 u_mf at 70 F) the excess velocity u_f - u_mf varies by 25.8 % between distributor and
   surface at the paper's stated 200 F and by 20.5 % at 70 F; u_f itself changes by 64 %
   or 76 % of the difference u_e - u_mf at the mean ratio. Equation (1) with u_e in the
-  place of u_mf, and u_f read at the bed surface, over-predicts the expansion of this
-  model by 4.2 % at the reference run; read at
+  place of u_mf, and u_f read at the bed surface, gives an expanded bed
+  height L_f that is 4.2 % above that of this model at the reference run; read at
   the mean bed pressure it is within about 0.2 %. And there is a band of superficial
   velocities exactly as wide as the bed's pressure ratio, 1.235 to 1.358 times u_mf, in
   which the top of the bed bubbles and the bottom does not. The model has no dP_ke, so
@@ -77,8 +77,8 @@ adds: >
   A range of validity for equation (4). The bubble velocity D_p^0.5/0.065 is the
   paper's cleanest-looking result. It is an expansion correlation divided by
   equation (3); the correlation is linear in (u_f-u_mf) and reaches delta = 1 when
-  u_f-u_mf equals that bubble velocity. The fastest runs of Table 2 lie 2.3 to 11.8
-  times above the velocity at which it predicts delta = 1, and the paper's own
+  u_f-u_mf equals that bubble velocity. The fastest runs of Table 2 are at 2.3 to 11.8
+  times the velocity at which it predicts delta = 1, and the paper's own
   Fastax films have particles at the wall moving 4.6x faster than the bubbles
   equation (4) gives.
 
@@ -148,7 +148,7 @@ caveats: >
   is worth.
 
   Air temperature is assumed to be the 200 F the paper states for the delivered
-  air. Every ratio u_f/u_mf depends on gas viscosity alone. The two that the
+  air. Every ratio u_f/u_mf depends on gas viscosity alone. The two results that the
   compressibility and postulate sections rest on are given at 70 F as well: the excess-velocity spread is 25.85 % at 200 F and 20.52 % at 70 F, and Y at
   bead 3's lowest run is 0.646 at 200 F and 0.756 at 70 F if the mean ratio of Lewis,
   Gilliland and Bauer's particles is assumed for it (the authors' own line for bead 3

@@ -35,7 +35,7 @@ acquisition:
     and Table 1's diameter and compare. It must not be used as an input.
 
     That recomputation also pins two uncertain cells: bead 3 at G = 272, whose
-    last digit of u_p is struck out (55.0 requires 1.47), and bead 4 at
+    last digit of u_p is struck out (55.0 gives 1.473; 1.48 would be 0.5 % off), and bead 4 at
     G = 103, which has a smudged last digit on u_p, 0.36 or 0.38. The printed derived
     value 20.2 requires 0.380 (0.38/sqrt(0.00418/12) = 20.36, within the 0.7 %
     the other bead-4 rows show; 0.36 would give 19.29, 4.5 % off in the wrong
@@ -49,11 +49,11 @@ acquisition:
     0.8 % over nine rows, but all four bead-size-2 rows are off by the same
     +3.963 % - which is to say the PRINTED column is LOW by 3.812 %, the direction
     a too-large D_p in the divisor requires - with a peak-to-peak spread about
-    that offset of 0.089 %, 45x smaller than the offset. That is a single wrong
-    constant, not reading noise: the column was evaluated with D_p about 0.0160
-    in. where Table 1 (inch and micron columns), Table 2 and the label on the
+    that offset of 0.089 %, 45x smaller than the offset. One changed
+    constant does that, reading noise does not: D_p of about 0.0160 in. gives the
+    column, where Table 1 (inch and micron columns), Table 2 and the label on the
     authors' own curve in Figure 3 print 0.0148 in.
-    So the error is in Table 3's arithmetic, not in the particle size. The file
+    So the column does not follow from the paper's own diameter. The file
     stores what is printed.
 
     BEAD 4 CARRIES THE SAME SIGNATURE, WEAKER. Its five rows are offset +0.690 %

@@ -138,16 +138,16 @@ Table 2 and recovered bead 3's illegible void fraction (0.41929 → printed 0.42
 Bead 3 is therefore **excluded** from the test above; using it there would be
 circular.
 
-**2. A printed constant that is wrong.** Table 3's derived column `u_p/D_p^0.5`
-recomputes to within 0.79 % <!-- claim: table3_worst_dev_beads34 --> for bead sizes 3 and 4 across nine rows. Two of those rows have a last digit of `u_p` that was set by the printed column, so they do not test the 0.79 %; the worst row without them is 0.78 %<!-- claim: table3_worst_dev_beads34_free -->. Bead size
+**2. A printed column that does not follow from the printed diameter.** Table 3's derived column `u_p/D_p^0.5`
+recomputes to within 0.79 % <!-- claim: table3_worst_dev_beads34 --> for bead sizes 3 and 4 across nine rows. Two of those rows have a last digit of `u_p` that was set by the printed column, so they do not test the 0.79 %; the worst row without them is 0.78 % <!-- claim: table3_worst_dev_beads34_free -->. Bead size
 2's four rows are *all* off by the same **+3.96 %**, which is to say the
 **printed** column is **low** by 3.81 %, the direction a too-large `D_p` in the
 divisor requires, with a peak-to-peak spread about that offset of 0.089 %,
-forty-five times smaller than the offset. Reading noise cannot do that; a single
-wrong constant can. The column was evaluated with `D_p ≈ 0.0160 in.` where
+forty-five times smaller than the offset. Reading noise cannot do that; one
+changed constant can. `D_p ≈ 0.0160 in.` gives the column, where
 Table 1 (inch and micron columns), Table 2 and the label on the authors' own curve in
-Figure 3 all print 0.0148 in. or its equivalent. So the error is in Table 3's
-arithmetic, not in the particle size. **Reported, not repaired.**
+Figure 3 all print 0.0148 in. or its equivalent. So Table 3's column does not follow
+from the paper's own diameter. **Reported, not repaired.**
 
 Bead 4 carries the same signature six times weaker, offset +0.690 %, spread
 0.180 %, implied `D_p` = 0.00424 in. against a printed 0.00418 in., and the page
@@ -197,13 +197,13 @@ on its physical range (`pymrm.checks.find_roots`). It gives:
   that the mean intercept gives, so the expansion of the gas is smaller than the
   intercept effect but not negligible beside it;
 * equation (1) with `u_e` in the place of `u_mf`, and `u_f` read at the bed surface,
-  over-predicts the expansion of this model by
+  gives an expanded bed height `L_f` that is above that of this model by
   4.2 % <!-- claim: eq1_overprediction -->; with `u_f` at the mean bed pressure it is
   within about 0.2 % <!-- claim: eq1_mean_pressure_worst --> from 1.4 to 2 `u_mf`, and at
   the distributor it is 3.8 % low;
 * a band of `u_f/u_mf` from 1.235 <!-- claim: window_lower_switch --> to 1.358
   <!-- claim: window_upper_switch -->, exactly as wide as the bed's pressure
-  ratio, in which the top bubbles and the bottom does not. It starts at `u_e`, the
+  ratio, in which the top bubbles and the bottom does not. With `u_f` read at the bed surface it starts at `u_e`, the
   threshold that the Figure-3 intercepts are extrapolated to.
 
 The model has no `ΔP_ke`, so it does not give the curvature of Figure 3 itself, for
@@ -262,7 +262,8 @@ of refitting equation (11).
 - 2026-12-23: said that the paper treats a constant dense-phase flow and its value `u_mf`
   as one statement, and credited their separation to this page. The
   paper postulates a critical velocity `u_e` (p. 222) and defines it apart from `u_mf`
-  (p. 226); equations (1) to (3) are written with `u_mf` in its place.
+  (p. 226); equations (1) to (3) are written with `u_mf`, and equation (3)
+  puts it in the place of `u_e`.
 - 2026-12-23: said that the authors' own beads give `u_mf/u_e` = 2.05, 0.93, 0.47 and so
   cannot fix even the sign of the effect. Those fits have three or four points; the
   authors' own lines for these beads give 1.02, 0.99, 1.01, appear to be drawn through the
@@ -299,12 +300,12 @@ of refitting equation (11).
   gives way. It asks for further verification of the constant Reynolds number over a range
   of particle sizes (p. 225), and the contradiction needs the reading that the
   velocity of the p. 225 sentence is `u_e`.
-- 2026-12-25: said that "inertial u_mf ~ D_p^1" and that the fitted exponent is "exactly where a real bed with $Re_{mf}$ crossing" from the viscous to the inertial limit should sit. At one void fraction the Ergun equation gives `u_mf ~ D_p^2` <!-- claim: ergun_exponent_viscous --> for viscous and `u_mf ~ D_p^0.5` <!-- claim: ergun_exponent_inertial --> for inertial flow (computed in the notebook). The five printed Reynolds numbers are below the value of about 40 at which the paper puts the transition to turbulent flow (p. 221). The cause of the residual of the single power law is not established.
+- 2026-12-25: said that "inertial u_mf ~ D_p^1" and that the fitted exponent is "exactly where a real bed with $Re_{mf}$ crossing" from the viscous to the inertial limit should sit. At one void fraction the Ergun equation gives `u_mf ~ D_p^2` <!-- claim: ergun_exponent_viscous --> for viscous and `u_mf ~ D_p^0.5` <!-- claim: ergun_exponent_inertial --> for inertial flow (computed in the notebook). The five printed Reynolds numbers are below the value of about 40 that the paper quotes from Chilton and Colburn for the transition to turbulent flow (p. 221). The cause of the residual of the single power law is not established.
 - 2026-12-25: called the p. 225 sentence on the square root of the particle diameter "the paper's own summary of the argument that produces its equations", and said that "the $D_p^{0.5}$ rests on an assumed constant Reynolds number". The sentence follows the argument of equations (12) to (14). As evidence the paper then names equation (1), rearranged to the velocity of the discontinuous phase, and the wall particle velocities of Figure 5.
 - 2026-12-25: said that equation (1) reaches pure bubbles at a velocity: "That velocity is $D_p^{0.5}/0.065$". That is the excess velocity `u_f - u_mf` at which equation (1) gives `δ = 1`; `u_f` there is `u_mf` plus that excess.
-- 2026-12-25: said that "a per-bead constant is absorbed by the fitted power" and that the collapse metric "could not have caught the bead-2 defect found above". `fig5_null_gain` compares an exponent of 0.5 with 0 and fits no power. A bead-2 diameter that is 8 % too large moves it by 3 % <!-- claim: fig5_null_gain_shift_b2_found -->, inside its tolerance, and one that is 30 % too large moves it by 9 % <!-- claim: fig5_null_gain_shift_b2_30 -->.
-- 2026-12-25: said that "only equation (3) puts `u_mf` in its place". Equations (1) to (3), pp. 222 to 223, are written with `u_mf`.
+- 2026-12-25: said that "a per-bead constant is absorbed by the fitted power" and that the collapse metric "could not have caught the bead-2 defect found above". `fig5_null_gain` compares an exponent of 0.5 with 0 and does not fit the power. A bead-2 diameter that is 8 % too large moves it by 3 % <!-- claim: fig5_null_gain_shift_b2_found -->, inside its tolerance, and one that is 30 % too large moves it by 9 % <!-- claim: fig5_null_gain_shift_b2_30 -->.
+- 2026-12-25: said that "only equation (3) puts `u_mf` in its place". Equations (1) to (3), p. 223, are written with `u_mf`.
 - 2026-12-25: said that the page cannot test "heat-transfer or energy-dissipation argument". The paper leaves its heat-transfer data to a later paper (p. 220); the page cannot test its energy-dissipation argument.
 - 2026-12-25: said, in the Table 2 data sidecar, that the inventory was not changed within a bead size. The bed depth changes within a size, and the ratio `ΔP_mf/L_mf` is the weight of the solids per unit bed volume, so the depth drops out.
-- 2026-12-25: stored the first and third mass velocities of bead 1 in Table 2 as "929" and "466" without a flag. At 1000 ppi the middle character of the first is the 1 of the row below it, and the third has a smudged middle digit; the file now holds the corrected first value and the likelier reading of the third, flagged `G_middle_digit_smudged`. The runs that use them, and the claims computed from them, are recomputed.
-- 2026-12-25: said that "equation (1) with `u_f` read at the bed surface over-predicts the expansion". The page puts `u_e` in the place of `u_mf`, where the paper's equation (1) has `u_mf`. With `u_e` in its place the over-prediction of this model is 4.2 % <!-- claim: eq1_overprediction -->, and equation (1) as printed gives `L_f/L_mf` = 1.42 <!-- claim: eq1_as_printed_Lf_over_Lmf --> for this run.
+- 2026-12-25: stored the first and third mass velocities of bead 1 in Table 2 as "929" and "466" without a flag. At 1000 ppi the middle character of the first has the shape of the 1 in 716, the row below it, and the third has a smudged middle digit; the file now holds the corrected first value and the likelier reading of the third, flagged `G_middle_digit_smudged`. The runs that use them, and the claims computed from them, are recomputed.
+- 2026-12-25: said that "equation (1) with `u_f` read at the bed surface over-predicts the expansion". The page puts `u_e` in the place of `u_mf`, where the paper's equation (1) has `u_mf`. With `u_e` in its place `L_f` comes out 4.2 % <!-- claim: eq1_overprediction --> above that of this model, and equation (1) as printed, with `u_f` read at the bed surface, gives `L_f/L_mf` = 1.42 <!-- claim: eq1_as_printed_Lf_over_Lmf --> for this run.
