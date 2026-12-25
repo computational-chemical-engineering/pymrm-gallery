@@ -159,7 +159,7 @@ def level(thermo, P, n0=None, T_in=T_FEED, constants=None, shift=True, loss=0.0,
     loss : float, optional
         Heat taken from the feed, J per mole of methane.
     frozen : bool, optional
-        Defect for the break table: reaction enthalpies at 298.15 K and the heat capacity of the feed gas.
+        Change for the break table: reaction enthalpies at 298.15 K and the heat capacity of the feed gas.
     """
     n0 = feed_moles() if n0 is None else np.asarray(n0, float)
     h_in = n0 @ thermo.h(T_in) - loss
@@ -187,7 +187,8 @@ def carbon_activity(cracking, n, T, P):
     return float(cracking(T) * p[CH4] / p[H2] ** 2)
 
 
-HEAT_MARGIN = 20.0  # K, CHOSEN: the warning compares the feed with the end state 20 K below the level, so that it errs on the side of warning
+LOSS_DROP = 20.0  # K, CHOSEN: heat lost to the surroundings, as the lowering of the level near 1 bar
+HEAT_MARGIN = 20.0  # K, CHOSEN: the warning compares the feed with the end state 20 K below the level
 
 
 def complete_reforming_state(o2, h2o):
@@ -221,8 +222,8 @@ def level_report(thermo, cracking, P, o2=O2_CH4, h2o=H2O_CH4, T_in=T_FEED):
     """The level of a feed with the warnings that go with it.
 
     The heat warning compares the enthalpy of the feed with that of the end state in which all methane has reacted and
-    all hydrogen is taken out (:func:`complete_reforming_state`) at the level minus ``HEAT_MARGIN``. It errs on the
-    side of warning, and it is silent for ``h2o + 2 o2 < 1``, where the methane cannot react completely.
+    all hydrogen is taken out (:func:`complete_reforming_state`) at the level minus ``HEAT_MARGIN``. It is silent for
+    ``h2o + 2 o2 < 1``, where the methane cannot react completely.
 
     Parameters
     ----------
@@ -687,7 +688,7 @@ def rms(e):
 
 
 class Lab:
-    """All studies of the page as functions of keyword changes, so that a break row is the same call with a defect.
+    """All studies of the page as functions of keyword changes, so that a break row is the same call with a change.
 
     Solved beds are kept by their :class:`Case` during one run of the page.
 
@@ -826,9 +827,14 @@ class Lab:
         """End of the bed above its level (K) at ``P`` bar with a membrane from 6 mm on, for two feeds beyond the printed one.
 
         ``end_above_hot``: the printed feed entering at 700 C. ``end_above_steam3``: O2/CH4 0.40 with H2O/CH4 3 at 600 C.
-        The pressure is reached in steps from 1.1 bar.
+        ``steam_lowers``: by how much H2O/CH4 3 instead of the printed 1.621 lowers the hottest temperature from ``BEHIND``
+        on, for the printed O2/CH4 and 600 C. The pressure is reached in steps from 1.1 bar.
         """
-        out = {}
+        def hottest(**c):
+            b = self.bed(p_out=P, dp=0.0, bare=0.006, **c, **k)
+            return b.T[b.z >= BEHIND].max()
+
+        out = dict(steam_lowers=float(hottest() - hottest(h2o=3.0)))
         for name, c in (("hot", dict(T_in=973.15)), ("steam3", dict(o2=0.40, h2o=3.0))):
             start = None
             for p in [q for q in (1.1, 1.6, 2.1, 2.7) if q < P] + [P]:
@@ -894,7 +900,7 @@ class Lab:
         for c in ({}, dict(lam0=0.1), dict(comb=0.63, reform=0.9), dict(reform=0.5), dict(reform=2.0), ALL_CHANGES):
             r0 = self.bed(**{**c, **k}).removed
             out.append(100 * (1 - self.bed(bare=bare, **{**c, **k}).removed / r0))
-        return dict(c5_loss_max=max(out), loss_base=out[0], loss_min=min(out))
+        return dict(c5_loss_max=max(out), loss_base=out[0], loss_min=min(out), loss_runs=len(out))
 
     def losses(self, bares=(0.006, 0.01, 0.05, 0.1), longer=1.0, **k):
         """Loss (%) and extra tube (mm) at the same pressure gradient; ``longer`` stretches every bare inlet (break table)."""
@@ -921,16 +927,12 @@ class Lab:
         def lv(P, o2=O2_CH4, h2o=H2O_CH4, **c):
             return level(th, P, feed_moles(o2 * k.get("oxygen", 1.0), h2o), **{**{a: b for a, b in k.items() if a != "oxygen"}, **c})
         P700 = one_root(lambda P: lv(P) - T_LIMIT, 1.5, 12.0, 1e-10, 8)
-        z, T = self.data["fig9"]["PB"]
-        n0, h0 = feed_moles(), feed_moles() @ th.h(T_FEED)
-        T1 = float(np.interp(0.1, z, T))
-        losses = [h0 - equilibrium(th, a, P, n0) @ th.h(a) for a, P in ((T1, P_OUT + 0.9 * P_DROP), (T[-1], P_OUT))]
-        P_cold = [one_root(lambda P: lv(P, loss=q) - T_LIMIT, 1.5, 12.0, 1e-9, 8) for q in losses]
-        drops = [lv(P_OUT + P_DROP) - lv(P_OUT + P_DROP, loss=q) for q in losses]
+        q20 = one_root(lambda q: lv(P_OUT + P_DROP) - lv(P_OUT + P_DROP, loss=q) - LOSS_DROP, 1e2, 3e5, 1e-8, 24)
+        P_loss = one_root(lambda P: lv(P, loss=q20) - T_LIMIT, 1.5, 12.0, 1e-9, 8)
         steps = dict(level_new_feed=lv(10.0, 0.25, 3.0, T_in=823.15), level_warn_o2=lv(1.1, 0.45, 1.55),
                      level_warn_cold=lv(P_OUT, T_in=623.15), level_warn_carbon=lv(5.0, 0.20, 0.8))
         return dict(**steps, level_inlet=lv(P_OUT + P_DROP), level_outlet=lv(P_OUT), level_3bar=lv(3.0), level_10bar=lv(10.0),
-                    c6_P700=P700, P700_cold_lo=min(P_cold), P700_cold_hi=max(P_cold), drop_lo=min(drops), drop_hi=max(drops),
+                    c6_P700=P700, P700_loss=P_loss,
                     level_less_o2=lv(P_OUT + P_DROP, 0.30), level_more_steam=lv(P_OUT + P_DROP, h2o=3.0),
                     level_colder_feed=lv(P_OUT + P_DROP, T_in=T_FEED - 100),
                     level_third=lv(P_OUT + P_DROP, O2_CH4 / 3), level_tenth=lv(P_OUT + P_DROP, O2_CH4 / 10),
@@ -1049,6 +1051,38 @@ class Lab:
             out.append((L, b.T_exit))
         out = np.array(out)
         return dict(advice_gap=float(np.abs(out[:, 0] - out[:, 1]).max()))
+
+    def warning_miss(self, P=10.0, o2=0.402, h2o=1.3, T_in=1023.15, **k):
+        """End of the bed with a membrane from 6 mm on above its level (K), and the number of warnings of ``level_report``.
+
+        The default feed (10 bar, O2/CH4 0.402, H2O/CH4 1.3, 750 C) is one at which the heat test gives no warning.
+        """
+        b = self.bed(p_out=P, dp=0.0, bare=0.006, o2=o2, h2o=h2o, T_in=T_in, **k)
+        L = level(self.th, P, feed_moles(o2, h2o), T_in)
+        n = len(level_report(self.th, self.cracking, P, o2, h2o, T_in)["warnings"])
+        return dict(miss_excess=float(b.T_exit - L), miss_warnings=n)
+
+    def carbon_along(self, o2=0.30, h2o=H2O_CH4, **k):
+        """Largest activity of graphite (CH4 = C + 2 H2) along the membrane bed from ``BEHIND`` on, the place where it first
+        exceeds 1 (mm, nan if never), the activity at the level of the feed and the number of warnings of ``level_report``.
+        ``carbon_front_mm``: where the activity for the printed feed falls below 1 behind the inlet.
+
+        The default feed has less oxygen than the printed one, at the printed pressures. ``carbon_printed`` is the largest
+        activity for the printed feed. The feed has no hydrogen, so the activity is large in the first millimetres; they are left out of the largest values.
+        """
+        def along(o):
+            b = self.bed(o2=o, h2o=h2o, **k)
+            n, i = b.w / M, b.z >= BEHIND
+            act = np.array([carbon_activity(self.cracking, n[j], b.T[j], b.p[j]) for j in range(len(b.z))])
+            return b, i, act
+
+        b, i, act = along(o2)
+        above, act = b.z[i & (act > 1)], act[i]
+        printed, behind, act_printed = along(O2_CH4)
+        lv = level_report(self.th, self.cracking, b.p[0], o2, h2o)
+        return dict(carbon_max=float(act.max()), carbon_from_mm=float(1e3 * above.min()) if above.size else float("nan"),
+                    carbon_level=lv["carbon"], carbon_warnings=len(lv["warnings"]), carbon_printed=float(act_printed[behind].max()),
+                    carbon_front_mm=float(1e3 * printed.z[np.argmax(act_printed < 1)]))
 
     def cold_feed(self, T_in=673.15, **k):
         """Bare length of a lit bed with a cold feed, and the place of the hottest point in plug flow, mm."""

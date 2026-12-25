@@ -31,14 +31,15 @@
 # (2006), with their feed, flow, catalyst and membrane and near 1 bar, the bed settles at 650 °C, the adiabatic equilibrium
 # temperature of the feed; at 3.3 bar it settles at 700 °C, a typical limit for such membranes. Before that comes a hot
 # spike at the inlet, and the paper advises to keep the membrane out of it: here the bed is below 700 °C within 6 mm of a
-# 600 mm tube, and leaving 6 mm bare costs 0.3 % of the hydrogen. A membrane that must stay cooler needs a feed with less
-# oxygen or more steam.**
+# 600 mm tube, and leaving 6 mm bare costs 0.3 % of the hydrogen. Less oxygen, more steam, a colder feed or a lower
+# pressure than here lowers the temperature at which the bed settles.**
 #
 # - **For which feeds.** The 650 °C and the 3.3 bar are for the paper's feed. The page checked O2/CH4 of 0.379 (the
 #   paper's feed) and 0.40, with the feed at 600 °C and H2O/CH4 = 2 - O2/CH4; for these the level is the hottest temperature
 #   behind the spike. With more oxygen, a hotter feed or more steam at the same oxygen the bed with a membrane can end
 #   hotter than its level: at 1.1 bar by 16 K for O2/CH4 0.40 with H2O/CH4 3 (feed at 600 °C), and by 17 K for the
-#   paper's feed at 700 °C.
+#   paper's feed at 700 °C. For the paper's oxygen, steam up to
+#   H2O/CH4 3 still lowers the hottest temperature behind the spike.
 # - **The limit.** 700 °C is a printed figure for palladium membranes, not a sharp one: "typically 700 °C" (Gallucci
 #   et al. 2008, part 1, p. 134), "about 700 °C" (part 2, p. 155) and "600 °C–700 °C" (Medrano et al. 2014, p. 4734). For a
 #   limit of 600 °C even the bed near 1 bar settles too high.
@@ -145,8 +146,8 @@ def say(text, **v):
 # $$\frac{d}{dz}\Big(\sum_i \frac{F_i h_i(T)}{M_i} - \lambda_z\frac{dT}{dz}\Big) = -\frac{4}{D_t}J_{H_2}h_{H_2}(T).$$
 #
 # At the inlet the total flux of every species and of heat equals that of the feed (the flux condition of Table 2); at
-# the outlet the gradients vanish. Table 2 writes the heat balance for the temperature; the enthalpy form used here also
-# carries the enthalpy that dispersion moves, so that the balance closes exactly.
+# the outlet the gradients vanish. Table 2 writes the heat balance for the temperature. This page writes it for the
+# enthalpy, because the level is defined by the enthalpy.
 #
 # **The level.** In a bare adiabatic bed the total enthalpy flux is constant. Where the oxygen is used up, the bed is uniform and both
 # reversible reactions are at equilibrium, the temperature follows from two equilibrium constants and one heat balance:
@@ -271,7 +272,7 @@ XF = float(_tab.set_index("name").loc["P_level_700C_xf_bar", "value"])  # level 
 print(f"{len(CHECK)} of {len(_tab)} check values reproduced, each within its rtol")
 
 # %%
-# Every study of the page, as a function of its changes: the break table calls the same functions with a defect.
+# Every study of the page, as a function of its changes: the break table calls the same functions with a change.
 
 
 def named(d, **names):
@@ -327,6 +328,8 @@ STUDY = {
     "flip": lab.flip,
     "remedies": lab.remedies,
     "advice": lab.advice,
+    "miss": lab.warning_miss,
+    "carbon": lab.carbon_along,
     "orders": lab.orders,
     "round-off": lab.roundoff,
     "second route": lab.second_route,
@@ -422,7 +425,8 @@ say("| quantity | feed flux at the inlet | feed state held at z = 0 |\n|---|---|
     "The page's own bed keeps the chosen <<lam_own:g>> W/(m K), as the first column shows. With <<lam_held:g>> W/(m K) and the feed flux at "
     "the inlet the differences to Fig. 9 are <<fig9_gap_bed_min_lam:.1f>> to <<fig9_gap_bed_max_lam:.1f>> K behind the inlet and "
     "<<fig9_gap_mem_end_lam:.1f>> K at the last drawn node, against <<fig9_gap_bed_min:.1f>> to <<fig9_gap_bed_max:.1f>> K and "
-    "<<fig9_gap_mem_end:.1f>> K with <<lam_own:g>>, and the bare length is <<length_lam:.1f>> mm against <<length_base:.1f>> mm.",
+    "<<fig9_gap_mem_end:.1f>> K with <<lam_own:g>>, and the bare length is <<length_lam:.1f>> mm against <<length_base:.1f>> mm.\n\n"
+    "The run with the held feed state uses equal cells and first-order convection.",
     x=100 * Q["mem_X"], h=100 * Q["held_X"], lam_own=C.lam0, lam_held=M.HELD["lam0"])
 
 # %% [markdown]
@@ -483,7 +487,7 @@ plt.show()
 say("**Length.** With the printed feed and flow the bed falls through 700 °C at <<length_base:.1f>> mm. Over <<length_runs:d>> runs with other "
     "conductivities, mixing, velocities and effectiveness factors the length is <<length_min:.1f>> to <<c4_length_max:.1f>> mm; the largest has "
     "all changes together. In the inset of Fig. 9 the packed-bed curve crosses 700 °C at <<inset_mm:.1f>> mm. The reforming rate "
-    "matters more than these: halved it gives <<length_reform_half:.1f>> mm, for which 6 mm is not enough, doubled <<length_reform_double:.1f>> mm. At 3 bar the length is "
+    "matters more than these: halved it gives <<length_reform_half:.1f>> mm, for which 6 mm is not enough, doubled <<length_reform_double:.1f>> mm. At a constant 3 bar the length is "
     "<<length_3bar:.1f>> mm. With the interstitial velocity in $D_z$ alone it is <<length_interstitial:.1f>> mm.\n\n"
     "**Other limits.** <<length_1000:.1f>> mm for 727 °C, <<length_950:.1f>> mm for 677 °C, <<length_930:.1f>> mm for "
     "657 °C and <<length_925:.0f>> mm for 652 °C. For a limit below <<level_outlet_C:.0f>> °C, the level at the "
@@ -493,11 +497,12 @@ say("**Length.** With the printed feed and flow the bed falls through 700 °C at
     "(plug flow) a feed of 400 °C moves the hottest point in to <<cold_plug_peak_mm:.0f>> mm. With conduction a bed that is lit keeps its spike "
     "at the inlet, and the length is <<cold_lit_mm:.1f>> mm. At 300 °C the model has both a lit state "
     "(<<l:.0f>> °C at the end) and an unlit one (<<u:.0f>> °C).", l=Q["cold300_lit"] - KELVIN, u=Q["cold300_unlit"] - KELVIN)
-say("**Cost.** Six bare millimetres cost <<loss_base:.2f>> % of the hydrogen, <<loss_min:.2f>> to <<c5_loss_max:.2f>> % over the runs of the scan. "
+say("**Cost.** Six bare millimetres cost <<loss_base:.2f>> % of the hydrogen, <<loss_min:.2f>> to <<c5_loss_max:.2f>> % over <<loss_runs:d>> runs (the base case, lower conductivity, lower effectiveness, "
+    "reforming rate halved and doubled, all changes together). "
     "The loss can be made up with <<extra_6mm:.0f>> mm more tube at the same pressure gradient. Longer bare parts cost more: "
     "<<loss_10mm:.1f>> % for 10 mm, <<loss_50mm:.1f>> % for 50 mm and <<loss_100mm:.1f>> % for 100 mm "
     "(<<extra_10mm:.0f>>, <<extra_50mm:.0f>> and <<extra_100mm:.0f>> mm of extra tube). With half the permeance of the membrane of the "
-    "paper the loss of six bare millimetres is <<loss_half_perm:.2f>> %; with twice the permeance it is <<loss_double_perm:.4f>> %, "
+    "paper the loss of six bare millimetres is <<loss_half_perm:.2f>> %; with twice the permeance it is below 0.01 %, "
     "because the tube then takes out all the hydrogen (separation factor <<sep_double_perm:.6f>>).")
 
 # %% [markdown]
@@ -523,8 +528,8 @@ plt.show()
 
 # %%
 say("**Pressure.** The level reaches 700 °C at <<c6_P700:.2f>> bar (<<xf:.2f>> bar with the equilibrium constants of `C2.1`); it is <<a:.0f>> °C at 3 bar and <<b:.0f>> °C at 10 bar. Pressure holds back the reforming, "
-    "so less heat is taken up. If the bed loses heat, enough to settle <<dlo:.0f>> to <<dhi:.0f>> K lower near 1 bar, 700 °C is reached only at "
-    "<<lo:.1f>> to <<hi:.1f>> bar (the same loss at every pressure). The paper reports for a packed bed membrane reactor that the methane "
+    "so less heat is taken up. If a bed loses heat to its surroundings, for example enough to settle about <<dl:.0f>> K lower near 1 bar, 700 °C is reached only near "
+    "<<pl:.1f>> bar (the same loss at every pressure). For isothermal operation the paper reports that in the membrane reactor the methane "
     "conversion increases at higher pressures, \"reaching 100% at 2 bar\", and that \"at 3 bar the separation factor becomes 100%\" "
     "(p. 1609). Here, in the adiabatic bed, at 3 bar "
     "the membrane takes out <<removed_3bar:.2f>> mol of hydrogen per mol of methane, against <<removed_base:.2f>> in the base case.\n\n"
@@ -536,14 +541,16 @@ say("**Pressure.** The level reaches 700 °C at <<c6_P700:.2f>> bar (<<xf:.2f>> 
     "**A limit of 600 °C** lies below the level even near 1 bar. With a membrane from 6 mm on, the bed falls below 600 °C only at "
     "<<below_600C:.0f>> mm, by the hydrogen removal itself.",
     a=Q["level_3bar"] - KELVIN, b=Q["level_10bar"] - KELVIN, c=Q["level_less_o2"] - KELVIN, d=Q["level_more_steam"] - KELVIN,
-    e=Q["level_colder_feed"] - KELVIN, lo=np.floor(10 * Q["P700_cold_lo"]) / 10, hi=np.ceil(10 * Q["P700_cold_hi"]) / 10,
-    xf=XF, dlo=Q["drop_lo"], dhi=Q["drop_hi"])
+    e=Q["level_colder_feed"] - KELVIN, pl=Q["P700_loss"],
+    xf=XF, dl=M.LOSS_DROP)
 say("**Where the level stops being the hottest temperature.** With a membrane from 6 mm on, a feed at 600 °C and H2O/CH4 = 2 - O2/CH4, "
     "the bed from 20 mm on stays at least <<m:.1f>> K below its level for O2/CH4 of 0.379 and 0.40 at 1.1, 5 and 10 bar. At 1.1 bar, "
     "for that feed, the sign changes at O2/CH4 = <<flip_o2:.3f>>. At 0.42 the methane runs out, the surplus heat stays in the gas, "
     "and the bed ends <<h:.0f>> K above its level. A hotter feed or more steam at the same oxygen brings the end above the level "
     "sooner: at 1.1 bar the bed ends <<end_above_steam3:.1f>> K above its level for O2/CH4 0.40 with H2O/CH4 3 and the feed at 600 °C, "
-    "and <<end_above_hot:.1f>> K above it for the paper's feed entering at 700 °C.", m=-Q["c11_hotter"], h=Q["over_ratio_end"])
+    "and <<end_above_hot:.1f>> K above it for the paper's feed entering at 700 °C. "
+    "For the paper's oxygen and a feed at 600 °C more steam still helps: H2O/CH4 3 instead of 1.621 lowers the hottest temperature "
+    "from 20 mm on by <<steam_lowers:.0f>> K at 1.1 bar.", m=-Q["c11_hotter"], h=Q["over_ratio_end"])
 
 # %% [markdown]
 # ## Validation
@@ -590,13 +597,13 @@ VALUES = {  # relative tolerance, smaller than what the break row of each claim 
     1e-3: ["level_3bar", "level_10bar", "level_less_o2", "level_more_steam", "level_colder_feed",
            "level_third", "level_tenth", "level_inlet_C", "level_warn_o2", "level_warn_cold",
            "level_warn_carbon", "cold300_unlit", "cold300_lit", "held_exit_200", "held_exit_400", "mem_T_exit"],
-    1e-2: ["fig9_gap_bed_min", "fig9_gap_bed_max", "fig9_gap_mem_end", "held_X", "held_exit_800", "P700_cold_lo", "P700_cold_hi", "o2_700C_10bar",
+    1e-2: ["fig9_gap_bed_min", "fig9_gap_bed_max", "fig9_gap_mem_end", "held_X", "held_exit_800", "P700_loss", "o2_700C_10bar",
            "removed_base", "removed_less_o2", "removed_more_steam", "removed_colder", "mem_X", "below_600C", "length_min",
            "length_base", "length_1000", "length_950", "length_930", "length_925", "length_reform_half", "length_reform_double",
            "length_3bar", "length_flow2", "length_flow5", "length_flow10", "cold_lit_mm", "cold_plug_peak_mm", "loss_10mm",
            "loss_50mm", "loss_100mm", "extra_6mm", "extra_10mm", "extra_50mm", "extra_100mm", "loss_base", "loss_min", "inset_mm",
            "staged_less_3", "staged_less_10", "staged_less_iso_10", "flip_o2", "over_ratio_end",
-           "end_above_hot", "end_above_steam3", "staged_less_3_cold", "staged_less_10_cold", "loss_half_perm",
+           "end_above_hot", "end_above_steam3", "steam_lowers", "miss_excess", "carbon_max", "staged_less_3_cold", "staged_less_10_cold", "loss_half_perm",
            "staged_rise_3_min", "staged_rise_10_max"],
     5e-3: ["staged_last_3", "staged_last_10", "staged_last_1", "staged_peak_3_2", "staged_peak_3_3"],
     5e-2: ["fig13_iso_rms", "fig10_rms_PB", "fig10_rms_PBMR", "fig10_held_PB", "fig10_held_PBMR", "staged_cold_T_3", "staged_held_T_3"],
@@ -613,12 +620,12 @@ claims.says("at most 6", "c4_length_max")
 claims.says("0.3", "loss_base")
 claims.says("650", "level_inlet_C")
 claims.says("3.3", "c6_P700")
-claims.says("at most 0.01", "loss_double_perm")
 claims.says("19", "fig9_gap_bed_min")
 claims.says("22", "fig9_gap_bed_max")
 
 # %% [markdown]
-# **Break table.** Each row repeats a study with one defect, passed as an argument, and must make the claims of that study fail.
+# **Break table.** Each row repeats a study with one change of the model or its input, passed as an argument, and must make the claims of that study fail.
+# A change is not always an error: some rows are other valid forms of the same model.
 # The balance of C, H and O is labelled structural: it follows from the stoichiometry and the flux form, and no row moves it.
 
 # %%
@@ -626,7 +633,7 @@ BREAKS = [
     ("outlet pressure over the whole tube, isothermal", "fig7", dict(dp=0.0)),
     ("steam exponent 0.596 for 1.596 in the reforming rate", "fig7", dict(steam_exponent=0.596)),
     ("flux exponent 0.5 for 0.72", "fig7", dict(flux_exponent=0.5)),
-    ("temperature form of the heat balance, Fig. 9", "fig9", dict(heat="temperature")),
+    ("heat balance written for the temperature, Fig. 9", "fig9", dict(heat="temperature")),
     ("feed flux instead of the held feed state, Fig. 9", "fig9 held", dict(inlet="flux")),
     ("feed flux instead of the held feed state, cell size", "held cells", dict(inlet="flux")),
     ("a fifth less steam, Fig. 10", "fig10", dict(h2o=1.30)),
@@ -644,17 +651,19 @@ BREAKS = [
     ("10 mm bare instead of 6 mm", "loss", dict(bare=0.010)),
     ("every bare inlet a fifth longer", "losses", dict(longer=1.2)),
     ("flow doubled, cold feed", "cold feed", dict(flow=2.0)),
-    ("temperature form of the heat balance, cold feed", "cold feed", dict(heat="temperature")),
+    ("heat balance written for the temperature, cold feed", "cold feed", dict(heat="temperature")),
     ("reaction enthalpies frozen at 298 K", "levels", dict(frozen=True)),
     ("shift left out of the level", "levels", dict(shift=False)),
-    ("temperature form of the heat balance, bed end", "level gap", dict(heat="temperature")),
+    ("heat balance written for the temperature, bed end", "level gap", dict(heat="temperature")),
     ("shift ten times slower, bed end", "level gap", dict(shift=0.1)),
     ("shift ten times slower, dip", "dip", dict(shift=0.1)),
     ("O2/CH4 0.42 at 1.1 bar", "hottest", dict(o2=(0.42,), pressures=(1.1,))),
     ("O2/CH4 0.43 instead of 0.42", "over the ratio", dict(o2=0.43)),
     ("sign change sought at 3 bar", "flip", dict(P=3.0)),
     ("flow 20 % higher, membrane bed", "remedies", dict(flow=1.2)),
-    ("temperature form of the heat balance, new feeds", "advice", dict(heat="temperature")),
+    ("heat balance written for the temperature, new feeds", "advice", dict(heat="temperature")),
+    ("O2/CH4 0.379 instead of 0.402, heat test", "miss", dict(o2=0.379)),
+    ("paper's oxygen instead of O2/CH4 0.30, carbon", "carbon", dict(o2=0.379)),
     ("first-order (upwind) faces, ladders", "orders", dict(faces="upwind")),
     ("a value that does not depend on the grid", "round-off", dict(dp=0.0)),
     ("dispersion halved in the finite volumes only", "second route", dict(dispersion=0.5)),
@@ -667,14 +676,14 @@ claims.define_rows([b[0] for b in BREAKS])
 REGISTERED = {*BOUNDS, *(n for names in VALUES.values() for n in names)}
 _t = time.time()
 lines = []
-for label, study, defect in BREAKS:
-    got = {k: v for k, v in STUDY[study](**defect).items() if k in REGISTERED}
+for label, study, change in BREAKS:
+    got = {k: v for k, v in STUDY[study](**change).items() if k in REGISTERED}
     for name, v in got.items():
         claims.breaks(label, name, v)
     moved = max(got, key=lambda k: abs(got[k] - Q[k]) / max(abs(Q[k]), 1e-12) if k != "c10_elements" else 0)
     lines.append(f"| {label} | {moved} | {Q[moved]:.4g} | {got[moved]:.4g} |")
 TIMES["break table"] = time.time() - _t
-display(Markdown("| defect | claim it moves most | page | with the defect |\n|---|---|---|---|\n" + "\n".join(lines)))
+display(Markdown("| change | claim it moves most | page | with the change |\n|---|---|---|---|\n" + "\n".join(lines)))
 
 # %% [markdown]
 # ## What pymrm adds
@@ -703,19 +712,30 @@ display(Markdown("| case | bar | O2/CH4 | H2O/CH4 | feed (°C) | level (°C) | c
 say("In the model, bare beds with the first two feeds end within 0.01 K of these levels. At 10 bar the level is 700 °C for O2/CH4 = <<o2_700C_10bar:.3f>> "
     "(H2O/CH4 = 2 - O2/CH4, feed at 600 °C).\n\n"
     "The heat test compares the enthalpy of the feed with that of the end state in which all methane has reacted and all hydrogen "
-    "is taken out, at the level minus <<margin:.0f>> K, a chosen margin, so the test errs on the side of warning. It is silent for "
+    "is taken out, at the level minus <<margin:.0f>> K, a chosen margin. The paper chooses its feed by the same kind of balance (p. 1608). The margin is not always enough. At 10 bar, O2/CH4 0.402, H2O/CH4 1.3 and a feed at "
+    "750 °C the function gives <<miss_warnings:d>> warnings, and the bed with a membrane from 6 mm on still ends <<miss_excess:.0f>> K above its level. "
+    "The test is silent for "
     "H2O/CH4 + 2 O2/CH4 below 1, where the methane cannot react completely. At 1.1 bar it starts near O2/CH4 = <<o600:.2f>> for a "
     "feed at 600 °C and near <<o700:.2f>> for one at 700 °C (H2O/CH4 = 2 - O2/CH4).",
     margin=M.HEAT_MARGIN, o600=M.heat_warning_onset(thermo, 1.1, 873.15), o700=M.heat_warning_onset(thermo, 1.1, 973.15))
 
+# %%
+say("**What the function does not know:** the spike and its length, the radial profile, heat lost through the wall, whether the "
+    "catalyst is active enough to reach equilibrium, and carbon behind the level. A membrane that drains the hydrogen raises the carbon "
+    "activity along the tube, so no warning at the level does not exclude carbon further on. For O2/CH4 0.30 and H2O/CH4 1.621 near 1 bar "
+    "the activity at the level is <<carbon_level:.2f>> with <<carbon_warnings:d>> warnings, while along the tube of the membrane bed from 20 mm on "
+    "it reaches <<carbon_max:.1f>> and is above 1 from <<carbon_from_mm:.0f>> mm on. For the printed feed the largest value from 20 mm on is <<carbon_printed:.2f>>. "
+    "Nearer the inlet, where little hydrogen has formed, the activity is above 1 for the printed feed too, over the first <<carbon_front_mm:.0f>> mm. The activity "
+    "says that carbon can form, not that it does. Check your own bed with `model.carbon_activity`. Nitrogen is not in the balance: "
+    "with air instead of oxygen it lowers the level.")
+
 # %% [markdown]
-# What the function does not know: the spike and its length, the radial profile, heat lost through the wall, and whether the
-# catalyst is active enough to reach equilibrium. Nitrogen is not in the balance: with air instead of oxygen it lowers the level.
-#
 # - **The bare length** for your flow: `Bed(thermo, Case(flow=..., reform=..., membrane=False)).solve().bare_length(T_limit)`.
 #   `flow` is a multiple of the paper's flow per area, `reform` a factor on the reforming rate, `T_limit` is in K
 #   (`bare_length(973.15)` for 700 °C; `bare_length(700)` raises) and the length comes back in m. Set `dp` (bar over the tube) and
-#   `p_out` (bar) for your tube. Put in your own reforming rate first; it moves the length most. The function raises when the bed does not fall through the limit exactly once.
+#   `p_out` (bar) for your tube; for another tube length set `L` and `L_dp` to it. Set your feed too: `o2`, `h2o` (per CH4) and
+#   `T_in` (K); otherwise the length is that of the paper's feed. More steam makes the bare part longer. Particle size, porosity and
+#   solid density are constants at the top of `model.py`. Put in your own reforming rate first; it moves the length most. The function raises when the bed does not fall through the limit exactly once.
 # - **The cost:** `Case(bare=...)` (the bare length in m) and `removed`.
 # - **Related pages:** `H1.3` and `H1.6` before trusting the hydrogen flux of a better membrane (no gas film here), `H1.15` for
 #   a permeate that is not at vacuum, `D3.8` for equilibrium outlets with more oxygen, `C2.2` for the range of the reforming

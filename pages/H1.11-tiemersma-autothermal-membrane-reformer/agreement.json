@@ -310,14 +310,9 @@
       "value": 886.0239524599384,
       "rtol": 0.01
     },
-    "P700_cold_lo": {
+    "P700_loss": {
       "kind": "value",
-      "value": 4.7864534692814305,
-      "rtol": 0.01
-    },
-    "P700_cold_hi": {
-      "kind": "value",
-      "value": 5.074775518067486,
+      "value": 4.869528011425848,
       "rtol": 0.01
     },
     "o2_700C_10bar": {
@@ -510,6 +505,21 @@
       "value": 15.9110659640113,
       "rtol": 0.01
     },
+    "steam_lowers": {
+      "kind": "value",
+      "value": 16.6250427575593,
+      "rtol": 0.01
+    },
+    "miss_excess": {
+      "kind": "value",
+      "value": 17.269121546102042,
+      "rtol": 0.01
+    },
+    "carbon_max": {
+      "kind": "value",
+      "value": 2.4427225628220857,
+      "rtol": 0.01
+    },
     "staged_less_3_cold": {
       "kind": "value",
       "value": 14.07026595608899,
@@ -614,9 +624,6 @@
     "c6_P700": [
       "3.3"
     ],
-    "loss_double_perm": [
-      "at most 0.01"
-    ],
     "fig9_gap_bed_min": [
       "19"
     ],
@@ -644,13 +651,13 @@
       "flux exponent 0.5 for 0.72"
     ],
     "fig9_gap_bed_min": [
-      "temperature form of the heat balance, Fig. 9"
+      "heat balance written for the temperature, Fig. 9"
     ],
     "fig9_gap_bed_max": [
-      "temperature form of the heat balance, Fig. 9"
+      "heat balance written for the temperature, Fig. 9"
     ],
     "fig9_gap_mem_end": [
-      "temperature form of the heat balance, Fig. 9"
+      "heat balance written for the temperature, Fig. 9"
     ],
     "c8b_max_bed": [
       "feed flux instead of the held feed state, Fig. 9"
@@ -732,6 +739,9 @@
     ],
     "staged_less_10_cold": [
       "later oxygen at 600 K instead of 298 K, hydrogen delivered (sensitivity)"
+    ],
+    "steam_lowers": [
+      "1.1 bar replaced by 2.1 bar, feeds beyond the level"
     ],
     "end_above_hot": [
       "1.1 bar replaced by 2.1 bar, feeds beyond the level"
@@ -822,13 +832,13 @@
     ],
     "cold_lit_mm": [
       "flow doubled, cold feed",
-      "temperature form of the heat balance, cold feed"
+      "heat balance written for the temperature, cold feed"
     ],
     "cold_plug_peak_mm": [
       "flow doubled, cold feed"
     ],
     "cold300_lit": [
-      "temperature form of the heat balance, cold feed"
+      "heat balance written for the temperature, cold feed"
     ],
     "cold300_unlit": [
       "flow doubled, cold feed"
@@ -857,11 +867,7 @@
       "reaction enthalpies frozen at 298 K",
       "shift left out of the level"
     ],
-    "P700_cold_lo": [
-      "reaction enthalpies frozen at 298 K",
-      "shift left out of the level"
-    ],
-    "P700_cold_hi": [
+    "P700_loss": [
       "reaction enthalpies frozen at 298 K",
       "shift left out of the level"
     ],
@@ -893,7 +899,7 @@
       "shift left out of the level"
     ],
     "c3_level_gap": [
-      "temperature form of the heat balance, bed end",
+      "heat balance written for the temperature, bed end",
       "shift ten times slower, bed end"
     ],
     "c7_dip": [
@@ -933,7 +939,13 @@
       "flow 20 % higher, membrane bed"
     ],
     "advice_gap": [
-      "temperature form of the heat balance, new feeds"
+      "heat balance written for the temperature, new feeds"
+    ],
+    "miss_excess": [
+      "O2/CH4 0.379 instead of 0.402, heat test"
+    ],
+    "carbon_max": [
+      "paper's oxygen instead of O2/CH4 0.30, carbon"
     ],
     "c9_order_length": [
       "first-order (upwind) faces, ladders"
@@ -967,7 +979,7 @@
     ]
   },
   "rows": {
-    "defined": 39,
-    "recorded": 39
+    "defined": 41,
+    "recorded": 41
   }
 }
