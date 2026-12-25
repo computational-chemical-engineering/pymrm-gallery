@@ -1,0 +1,370 @@
+{
+  "page": "I1.22",
+  "format": 2,
+  "env": {
+    "pymrm": "3.4.1",
+    "numpy": "2.5.4",
+    "scipy": "1.18.1",
+    "openblas_coretype": "Haswell",
+    "threads": "1"
+  },
+  "metrics": {
+    "n1_order_extra": {
+      "kind": "bound",
+      "value": 0.9871268825584455,
+      "min": 0.9,
+      "max": 1.1,
+      "basis": "theory",
+      "note": "extra methane, 30, 60, 120 cells; first-order upwind"
+    },
+    "n2_share_min": {
+      "kind": "bound",
+      "value": 0.13503733436822113,
+      "min": 0.12,
+      "basis": "chosen",
+      "note": "base feed, four input sets, k 0.1 to 1 1/s"
+    },
+    "n2_share_max": {
+      "kind": "bound",
+      "value": 0.33073352577448073,
+      "max": 0.35,
+      "basis": "chosen",
+      "note": "the same runs"
+    },
+    "n2_share_U102_a1_k0p1": {
+      "kind": "value",
+      "value": 0.1744655244421087,
+      "rtol": 0.02
+    },
+    "n2_share_U102_a1_k0p2": {
+      "kind": "value",
+      "value": 0.17667996958811694,
+      "rtol": 0.02
+    },
+    "n2_share_U102_a1_k1": {
+      "kind": "value",
+      "value": 0.177951778863932,
+      "rtol": 0.02
+    },
+    "n2_share_U102_a4p17_k0p1": {
+      "kind": "value",
+      "value": 0.3144790902131747,
+      "rtol": 0.02
+    },
+    "n2_share_U102_a4p17_k0p2": {
+      "kind": "value",
+      "value": 0.32417543071088417,
+      "rtol": 0.02
+    },
+    "n2_share_U102_a4p17_k1": {
+      "kind": "value",
+      "value": 0.33073352577448073,
+      "rtol": 0.02
+    },
+    "n2_share_U10_a1_k0p1": {
+      "kind": "value",
+      "value": 0.13503733436822113,
+      "rtol": 0.02
+    },
+    "n2_share_U10_a1_k0p2": {
+      "kind": "value",
+      "value": 0.13608779803061832,
+      "rtol": 0.02
+    },
+    "n2_share_U10_a1_k1": {
+      "kind": "value",
+      "value": 0.13681062503073046,
+      "rtol": 0.02
+    },
+    "n2_share_U10_a4p17_k0p1": {
+      "kind": "value",
+      "value": 0.2339548602510207,
+      "rtol": 0.02
+    },
+    "n2_share_U10_a4p17_k0p2": {
+      "kind": "value",
+      "value": 0.2386654472601768,
+      "rtol": 0.02
+    },
+    "n2_share_U10_a4p17_k1": {
+      "kind": "value",
+      "value": 0.24181943381485996,
+      "rtol": 0.02
+    },
+    "n2_share5_min": {
+      "kind": "value",
+      "value": 0.18877929300839544,
+      "rtol": 0.02,
+      "note": "stopped at 5 % slip"
+    },
+    "n2_share5_max": {
+      "kind": "value",
+      "value": 0.39387451158831904,
+      "rtol": 0.02,
+      "note": "stopped at 5 % slip"
+    },
+    "n3_sorbent_change": {
+      "kind": "bound",
+      "value": 0.02873059675557088,
+      "max": 0.04,
+      "basis": "chosen",
+      "note": "relative change of the share, sorbent x 2, twelve runs"
+    },
+    "n3_hydrogen_ratio_min": {
+      "kind": "bound",
+      "value": 1.9533479900351696,
+      "min": 1.9,
+      "basis": "chosen",
+      "note": "extra hydrogen, sorbent x 2"
+    },
+    "n3_hydrogen_ratio_max": {
+      "kind": "bound",
+      "value": 2.0564857977478406,
+      "max": 2.1,
+      "basis": "chosen",
+      "note": "extra hydrogen, sorbent x 2"
+    },
+    "n4_catalyst_change": {
+      "kind": "bound",
+      "value": 0.1360726600914064,
+      "min": 0.1,
+      "basis": "chosen",
+      "note": "relative change of the share, catalyst x 2, twelve runs"
+    },
+    "n4_far_catalyst_change": {
+      "kind": "bound",
+      "value": 0.06327602557074252,
+      "min": 0.05,
+      "basis": "chosen",
+      "note": "activity 4.17, five other feeds, 30 cells"
+    },
+    "n5_limit": {
+      "kind": "value",
+      "value": 0.5595523456771412,
+      "rtol": 0.001
+    },
+    "n5_limit_feeds_min": {
+      "kind": "value",
+      "value": 0.5517474957550078,
+      "rtol": 0.001
+    },
+    "n5_limit_feeds_max": {
+      "kind": "value",
+      "value": 0.6086093693890572,
+      "rtol": 0.001
+    },
+    "n5_limit_600C": {
+      "kind": "value",
+      "value": 0.2842382049585851,
+      "rtol": 0.001,
+      "note": "same isotherm, outside its range"
+    },
+    "n5_bed_against_limit": {
+      "kind": "bound",
+      "value": 0.011498544279989531,
+      "max": 0.03,
+      "basis": "chosen",
+      "note": "activity 1000, k 20 1/s, isothermal, 60 and 120 cells"
+    },
+    "n6_rule_gap": {
+      "kind": "bound",
+      "value": 0.023341687087315988,
+      "max": 0.08,
+      "basis": "chosen",
+      "note": "E/(1+E) over the share at 5 % slip, four input sets"
+    },
+    "n7_wall_max": {
+      "kind": "bound",
+      "value": 15.11769562665305,
+      "max": 20.0,
+      "basis": "chosen",
+      "note": "W/(m2 K), heat balance over DIGITISED Fig. 5, X 0.204 to 0.2398"
+    },
+    "n7_wall_min": {
+      "kind": "value",
+      "value": 7.756631334572636,
+      "rtol": 0.01
+    },
+    "fig5_rms_printed_without": {
+      "kind": "value",
+      "value": 35.86751729416217,
+      "rtol": 0.05,
+      "unit": "K"
+    },
+    "fig5_rms_U10_without": {
+      "kind": "bound",
+      "value": 4.044674442191996,
+      "max": 5.0,
+      "basis": "chosen",
+      "note": "K, DIGITISED model lines of Fig. 5"
+    },
+    "fig5_rms_printed_with": {
+      "kind": "value",
+      "value": 29.243303597965905,
+      "rtol": 0.05,
+      "unit": "K"
+    },
+    "fig5_rms_U10_with": {
+      "kind": "bound",
+      "value": 4.889869073214061,
+      "max": 5.0,
+      "basis": "chosen",
+      "note": "K, DIGITISED model lines of Fig. 5"
+    },
+    "meas_as_plotted": {
+      "kind": "value",
+      "value": 0.33385354847657966,
+      "rtol": 0.001,
+      "note": "score of a reading, DIGITISED"
+    },
+    "meas_shift_7s": {
+      "kind": "value",
+      "value": 0.23949604198522664,
+      "rtol": 0.001,
+      "note": "score of a reading, DIGITISED"
+    },
+    "meas_shift_10s": {
+      "kind": "value",
+      "value": 0.19034533440891088,
+      "rtol": 0.001,
+      "note": "score of a reading, DIGITISED"
+    },
+    "meas_fig2_times": {
+      "kind": "value",
+      "value": 0.42098298096356707,
+      "rtol": 0.001,
+      "note": "score of a reading, DIGITISED"
+    },
+    "meas_fig2_all": {
+      "kind": "value",
+      "value": 0.5112524010777697,
+      "rtol": 0.001,
+      "note": "score of a reading, DIGITISED"
+    }
+  },
+  "quoted": {},
+  "breaks": {
+    "n1_order_extra": [
+      "wall term times 1 - sqrt(dz/L)"
+    ],
+    "n2_share_min": [
+      "activity 0.5"
+    ],
+    "n2_share_max": [
+      "activity 200, k 20 1/s, isothermal"
+    ],
+    "n2_share_U102_a1_k0p1": [
+      "catalyst doubled in every run"
+    ],
+    "n2_share_U102_a1_k0p2": [
+      "catalyst doubled in every run"
+    ],
+    "n2_share_U102_a1_k1": [
+      "catalyst doubled in every run"
+    ],
+    "n2_share_U102_a4p17_k0p1": [
+      "catalyst doubled in every run"
+    ],
+    "n2_share_U102_a4p17_k0p2": [
+      "catalyst doubled in every run"
+    ],
+    "n2_share_U102_a4p17_k1": [
+      "catalyst doubled in every run"
+    ],
+    "n2_share_U10_a1_k0p1": [
+      "catalyst doubled in every run"
+    ],
+    "n2_share_U10_a1_k0p2": [
+      "catalyst doubled in every run"
+    ],
+    "n2_share_U10_a1_k1": [
+      "catalyst doubled in every run"
+    ],
+    "n2_share_U10_a4p17_k0p1": [
+      "catalyst doubled in every run"
+    ],
+    "n2_share_U10_a4p17_k0p2": [
+      "catalyst doubled in every run"
+    ],
+    "n2_share_U10_a4p17_k1": [
+      "catalyst doubled in every run"
+    ],
+    "n2_share5_min": [
+      "catalyst doubled in every run"
+    ],
+    "n2_share5_max": [
+      "catalyst doubled in every run"
+    ],
+    "n3_sorbent_change": [
+      "uptake constant 0.01 1/s",
+      "catalyst doubled where the sorbent should be"
+    ],
+    "n3_hydrogen_ratio_max": [
+      "uptake constant 0.01 1/s"
+    ],
+    "n6_rule_gap": [
+      "uptake constant 0.01 1/s"
+    ],
+    "n3_hydrogen_ratio_min": [
+      "catalyst doubled where the sorbent should be"
+    ],
+    "n4_catalyst_change": [
+      "activity 200 to 400, k 20 1/s, isothermal"
+    ],
+    "n4_far_catalyst_change": [
+      "activity 200 to 400, k 20 1/s, isothermal"
+    ],
+    "n5_limit": [
+      "affinity b x 10"
+    ],
+    "n5_limit_feeds_min": [
+      "affinity b x 10"
+    ],
+    "n5_limit_feeds_max": [
+      "affinity b x 10"
+    ],
+    "n5_limit_600C": [
+      "500 C instead of 600 C"
+    ],
+    "n5_bed_against_limit": [
+      "activity 10 instead of 1000 in the bed"
+    ],
+    "n7_wall_max": [
+      "heat balance over the page's profile with printed constants"
+    ],
+    "n7_wall_min": [
+      "heat balance over the page's profile with printed constants"
+    ],
+    "fig5_rms_printed_without": [
+      "wall coefficient 10 in the printed set, activity 1"
+    ],
+    "fig5_rms_U10_without": [
+      "wall coefficient of Eqs. 10 and 11 in the redrawn set"
+    ],
+    "fig5_rms_printed_with": [
+      "wall coefficient 10 in the printed set, activity 1"
+    ],
+    "fig5_rms_U10_with": [
+      "wall coefficient of Eqs. 10 and 11 in the redrawn set"
+    ],
+    "meas_as_plotted": [
+      "steady conversion 0.20 instead of 0.2398"
+    ],
+    "meas_shift_7s": [
+      "steady conversion 0.20 instead of 0.2398"
+    ],
+    "meas_shift_10s": [
+      "steady conversion 0.20 instead of 0.2398"
+    ],
+    "meas_fig2_times": [
+      "steady conversion 0.20 instead of 0.2398"
+    ],
+    "meas_fig2_all": [
+      "steady conversion 0.20 instead of 0.2398"
+    ]
+  },
+  "rows": {
+    "defined": 14,
+    "recorded": 14
+  }
+}

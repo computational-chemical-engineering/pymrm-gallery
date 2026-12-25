@@ -11657,6 +11657,37 @@ models:
       consulted; the first author's thesis (DTU, 2019), which shows the same measurements, was. The page needs no rate constant. Gas properties and the wall-equilibrium model are the page's own choice.
     related: [D3.1, I1.3, B1.1, A4.5, D3.8, J3.27]
 
+  - id: I1.22
+    slug: sorption-enhanced-reforming-sorbent-share
+    title: "Ding and Alpay (2000): more catalyst, not more sorbent, for more hydrogen per CO2 held"
+    description: >
+      Steam reforming of methane in a fixed bed of catalyst mixed with a CO2 sorbent that fills up. The sorbent also takes up the CO2 that the
+      reformer would have made without it, so only a share of the CO2 held stands for extra methane converted. A dynamic model of the bed
+      gives that share for the paper's constants and for the inputs that the paper leaves open, and shows that more sorbent stretches the cycle and more catalyst
+      raises the share. A limit for an infinitely fast catalyst follows from the isotherm and the reaction equilibrium.
+    section: I
+    status: planned
+    tier: T1
+    priority: P2
+    structures: [S4, S7, S10]
+    phases: [gas-solid]
+    predicts:
+      - moles of extra methane and of CO2 taken up per filling of the sorbent, against steam ratio, pressure, space time and catalyst activity
+      - conversion, temperature and sorbent load along the bed during the transient
+      - the limit of the share at local equilibrium
+    pymrm_api: [construct_convflux_upwind, construct_grad, construct_div, NumJac, newton, checks.check_jacobian, checks.observed_orders, checks.find_roots]
+    reference:
+      authors: ["Ding, Y.", "Alpay, E."]
+      year: 2000
+      container: "Chemical Engineering Science 55, 3929-3940"
+      doi: 10.1016/s0009-2509(99)00597-7
+    data: {tier: 4, method: digitised, status: partial, note: "Figs. 2 to 9 digitised; steady conversions printed in the captions"}
+    note: >
+      Read from the page images (300 ppi) with its companion on the sorbent (Chemical Engineering Science 55, 3461-3474,
+      doi 10.1016/s0009-2509(99)00596-5). Wall coefficient, uptake constant, wall and feed temperature of the simulations and the definition of conversion are
+      not printed; the page carries four sets of inputs. Kinetics from Xu and Froment (page C2.1).
+    related: [I1.9, C2.1, D3.1, H1.3, H1.6, J1.5, I1.30, I1.8]
+
   - id: I1.32
     slug: iemr-packed-tube-apparent-km
     title: "Abdul Halim, Szita and Baganz (2013): one film cannot explain the apparent Km of two immobilised enzymes"
