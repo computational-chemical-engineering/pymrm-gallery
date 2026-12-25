@@ -91,6 +91,9 @@ def test_changing_nucleation_rate_and_zero_growth():
     assert np.array_equal(M.march(cr, f0, 0.5, 0.5, 300.0), M.march(cr, f0, 0.5, 0.5, 300.0, nucleation=lambda s: 2.0))
     with pytest.raises(ValueError, match="G0 > 0"):
         M.Crystallizer(G0=0.0)
+    for h, k in ((-0.5, 0.5), (0.5, 0.0)):
+        with pytest.raises(ValueError, match="h > 0"):
+            M.march(cr, f0, h, k, 300.0)
 
 
 def test_stored_claim():

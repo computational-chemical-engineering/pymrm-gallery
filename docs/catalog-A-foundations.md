@@ -239,7 +239,7 @@ problem would fill that gap in the meantime.
 | C2.19 | Ethanol dehydrogenation | Franckaerts & Froment, *Chem. Eng. Sci.* 19 (1964) 807 | Printed Arrhenius lines tested against their own tables; 29 conversions recalculated in a plug-flow reactor | T2 | P1 |
 | C2.20 | Claus process | — | Industrial sulfur recovery | T2 | P3 |
 | C2.21 | Methanol synthesis kinetic models compared on one data set | Slotboom et al., *Chemical Engineering Journal* 389 (2020) | Outlet methanol and CO2 conversion per kinetic model | T1 | P1 |
-| C2.22 | CO-insertion Fischer-Tropsch with full product distribution | Todic et al., *Industrial & Engineering Chemistry Research* 52 (2013) | Carbon-number distribution and olefin/paraffin ratio | T1 | P1 |
+| C2.22 | Carbide-mechanism Fischer-Tropsch with full product distribution | Todic et al., *Industrial & Engineering Chemistry Research* 52 (2013) | Carbon-number distribution and olefin/paraffin ratio | T1 | P1 |
 | C2.23 | Methanol steam reforming on Cu/ZnO/Al2O3 (Peppley) | Peppley et al., *Applied Catalysis A: General* 179 (1999) | Methanol conversion and CO selectivity | T1 | P1 |
 | C2.24 | CO2 absorption kinetics in loaded concentrated MEA | Aboudheir et al., *Chemical Engineering Science* 58 (2003) | CO2 absorption flux in a laminar-jet absorber | T1 | P1 |
 | C2.25 | CO2 absorption into aqueous piperazine: a rate constant and the CO2 properties that belong to it | Bishnoi & Rochelle, *Chemical Engineering Science* 55 (2000); Derks et al., *Chemical Engineering Science* 61 (2006) | Absorption flux from two published rate constants, and the effect of reversibility at 40 °C | T1 | P1 |
