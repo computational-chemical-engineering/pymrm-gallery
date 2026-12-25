@@ -2163,3 +2163,11 @@
   metric: shift_rung4_high_De_vs_rung3_pct
   date: 2026-12-25
   reason: "claim and value unchanged; the high diffusivity is now the fixed 1e-5 m2/s, not ten times the diffusivity of rung 4, so raising the latter to 1e-5 m2/s no longer moves it; the row with eq. (11.9.1-11) switched off still fails the claim"
+- page: G1.1
+  metric: zg_face_vs_outflow_rel_nfine
+  date: 2026-12-26
+  reason: "a relative difference of 8e-9 between two solves: its fifth digit differs between BLAS kernels, so it is now a bound (at most 1e-8) instead of a value; fewer break rows fail it, the solve on 50 and 100 cells still does"
+- page: G1.1
+  metric: zg_lastcell_extrapolated_vs_quadrature_rel
+  date: 2026-12-26
+  reason: "a relative difference of 7e-10 after extrapolation: its fifth digit differs between BLAS kernels, so it is now a bound (at most 1e-9) instead of a value; fewer break rows fail it, the solve on 50 and 100 cells still does"

@@ -257,10 +257,15 @@ class Column:
         Temperature, degF.
     mu_l : float
         Liquid viscosity, cP.
+    upflow : bool
+        Flow against gravity, ``z`` along the flow: the static head then opposes
+        the flow. The sign is set here only and used by ``dPdz`` and
+        ``recipe_outlet``. Not tested against data.
     """
 
-    def __init__(self, m, Gl, Gg, TF, mu_l):
+    def __init__(self, m, Gl, Gg, TF, mu_l, upflow=False):
         self.m, self.Gl, self.Gg, self.TF, self.mu_l = m, Gl, Gg, TF, mu_l
+        self.head_sign = -1.0 if upflow else 1.0
         self.Rel = m.reynolds(Gl, mu_l) if Gl > 0 else 0.0
         self.mua = float(m.mu_air(TF))
         self.Reg = m.reynolds(Gg, self.mua) if Gg > 0 else 0.0
@@ -287,10 +292,15 @@ class Column:
         rm = m.rho_w * Rl + m.rho_air(P, self.TF) * (1 - Rl)
         return dlg, rm, chi, Rl
 
+    def head(self, rm):
+        """Static head per unit length, psi/ft: ``rho_m/144``, zero for horizontal
+        flow, negative for upflow."""
+        return self.head_sign * rm / 144.0 if self.m.gravity else 0.0
+
     def dPdz(self, P):
-        """Eq. (5) with Eq. (20) as a differential equation, ``z`` measured downward."""
+        """Eq. (5) with Eq. (20) as a differential equation, ``z`` along the flow."""
         dlg, rm, _, _ = self.state(P)
-        return (rm / 144.0 if self.m.gravity else 0.0) - dlg
+        return self.head(rm) - dlg
 
 
 def quad_outlet(col, p_in, length):
@@ -333,14 +343,14 @@ def recipe_outlet(col, p_in, length, n_sections=1, rule="arithmetic", itmax=300,
     RecipeNotConverged
         When the fixed-point iteration of a section does not converge.
     """
-    P, dz, grav = p_in, length / n_sections, col.m.gravity
+    P, dz = p_in, length / n_sections
     for _ in range(n_sections):
         Pb = P
         for _ in range(itmax):
             if not Pb > 0:
                 raise RecipeNotConverged("the section average fell to zero pressure")
             dlg, rm, _, _ = col.state(Pb)
-            Pn = P + ((rm / 144.0 if grav else 0.0) - dlg) * dz
+            Pn = P + (col.head(rm) - dlg) * dz
             if rule == "arithmetic":
                 nb = 0.5 * (P + Pn)
             elif rule == "geometric":
@@ -354,7 +364,7 @@ def recipe_outlet(col, p_in, length, n_sections=1, rule="arithmetic", itmax=300,
         else:
             raise RecipeNotConverged(f"section average did not converge in {itmax} iterations")
         dlg, rm, _, _ = col.state(Pb)
-        P = P + ((rm / 144.0 if grav else 0.0) - dlg) * dz
+        P = P + (col.head(rm) - dlg) * dz
     return float(P)
 
 

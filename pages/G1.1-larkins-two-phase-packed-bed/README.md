@@ -38,8 +38,10 @@ of its eight runs, not on run 5.
 It prints a **worked example**. Table 3 (book p. 234) is eight runs of measured
 two-phase data on ⅜-in. Raschig rings; Table 4 (book p. 235) is the authors'
 own arithmetic on the identically numbered rows. Every constant that turns one
-into the other is printed somewhere in the nine pages, so the chain can be
-redone cell by cell.
+into the other is printed in the nine pages, except the atmospheric pressure and
+the air viscosity at the run temperatures. The page takes the standard atmosphere for the
+first and recovers the second from Table 4, so the chain can be redone cell by
+cell.
 
 ## What the page establishes
 
@@ -52,7 +54,7 @@ redone cell by cell.
 | **run 5 does not close** | **-5.99 <!-- claim: run5_delta_lg_rel_error_pct --> %**, an inconsistency between the paper's two tables |
 | air viscosity recovered, linear in T | 0.0259 <!-- claim: mu_air_linear_fit_max_resid_pct --> % worst residual over seven rows |
 | that line extrapolated to Table 2's own 80 °F | 0.819 <!-- claim: mu_air_at_80F_vs_table2_pct --> % from the printed 0.0192 cP (0.672 <!-- claim: mu_air_at_80F_offset_corrected_vs_table2_pct --> % once the offset measured on the liquid rows is divided out) |
-| average-pressure claim, one phase, horizontal | exact: proved, and at round-off on the page (below 1e-11 <!-- claim: gas_horizontal_arith_mean_max_rel_error -->) |
+| average-pressure claim, one phase, horizontal (run 160's air, up to 2 ft from 90 psig) | exact: proved, and at round-off on the page (below 1e-11 <!-- claim: gas_horizontal_arith_mean_max_rel_error -->) |
 | the same with the geometric mean of the same terminals | 1.12e-05 <!-- claim: gas_horizontal_geom_mean_max_rel_error --> |
 | one-section recipe over a 4 ft bed from 90 psig, two phases | 0.332 % <!-- claim: two_phase_recipe_rel_error_4ft --> on the pressure drop |
 | bed length at which it reaches 1 %, **root-found**, each two-phase run started at its own average pressure in Table 3, read here as the pressure in the middle of the column (the taps are in its central portion, book p. 234; Table 3 prints no inlet pressure) | 3.1 <!-- claim: one_section_1pct_own_pressure_run63_ft --> ft (run 63), 3.4 <!-- claim: one_section_1pct_own_pressure_run28_ft --> (28), 5.0 <!-- claim: one_section_1pct_own_pressure_run57_ft --> (57), 5.1 <!-- claim: one_section_1pct_own_pressure_run90_ft --> (90), 6.0 <!-- claim: one_section_1pct_own_pressure_run23_ft --> (23), 24 <!-- claim: one_section_1pct_own_pressure_run86_ft --> (86); the last 4 <!-- claim: own_pressure_beds_ending_below_atmosphere --> end at less than atmospheric pressure: 13.8 <!-- claim: own_pressure_bed_outlet_psia_run57 --> psia (57), 8.0 <!-- claim: own_pressure_bed_outlet_psia_run90 --> (90), 12.2 <!-- claim: own_pressure_bed_outlet_psia_run23 --> (23), 6.3 <!-- claim: own_pressure_bed_outlet_psia_run86 --> (86) |
@@ -94,7 +96,7 @@ run 5's 2.469 sits 0.081 <!-- claim: run5_vs_ergun_pct --> % from Ergun's δ_l,
 statistic as the first (with no gas, |δ_lg/δ_l − 1| *is* the parameter minus
 one), and against a 13 % scatter alone a 0.081 % residual is the more probable
 of the two; it is evidence only under the hypothesis that Table 4's cell was
-back-computed from Eq. (17). **The page does not choose.**
+back-computed from Eq. (17). For single-phase runs the paper prints tighter scales than the two-phase scatter (book pp. 234 and 236), and a liquid rate within the rotameter accuracy gives a δ_l near the measured cell, as the notebook prints. **The page does not choose.**
 
 ## A second printed discrepancy: Eq. (23) is printed twice
 
@@ -104,7 +106,7 @@ is worth 7.15 <!-- claim: eq23_fig7_constant_worth_pct --> % in R_l. Against the
 six Table 4 rows inside the declared range the Figure 7 reading is better in
 r.m.s. (18.33 <!-- claim: eq23_fig7_rms_dev_pct --> % against
 19.55 <!-- claim: eq23_rms_dev_pct --> %) and worse on the paper's own "within
-20 %" count. The drawn curves decide the constant term as far as they can be read: the paper says
+20 %" count. The drawn curves favour −0.744 but do not settle it: the paper says
 they were constructed from these equations, and at χ = 1 the liquid-saturation
 curves of Figures 3, 5 and 7 pass through log₁₀ R_l =
 -0.745 <!-- claim: eq23_drawn_curve_log_at_chi1 --> in the mean. Over χ = 1 and 10 they lie
@@ -112,7 +114,9 @@ curves of Figures 3, 5 and 7 pass through log₁₀ R_l =
 0.035 <!-- claim: eq23_drawn_minus_typeset_rms_decade --> from the typeset one, with a reading
 error of about one hundredth of a decade; at χ = 0.1 they lie
 0.058 <!-- claim: eq23_drawn_minus_fig7_at_chi01_decade --> decade above the Figure 7
-form, and further above the typeset one. The column is computed with the typeset
+form, and further above the typeset one. The packed-bed curve of Figure 9 agrees
+with them. The curve of Figure 4, marked as defined by Eqs. (22) and (23), does
+not: at χ = 1 it passes below both forms. The column is computed with the typeset
 constant; with the other one the 1 % length from 90 psig becomes
 5.606 <!-- claim: one_section_1pct_length_fig7_run63_ft --> ft for run 63 and
 451 <!-- claim: one_section_1pct_length_fig7_run86_ft --> ft for run 86. Both readings put the ceiling below a
@@ -197,3 +201,18 @@ GALLERY_OFFLINE=1 PYTHONPATH=shared python -m pytest -q pages/G1.1-larkins-two-p
 - 2026-12-23: stated that "the page adopts neither" constant of Eq. (23) and that the
   paper's printed data cannot settle it. The column uses the typeset one, and the
   curves drawn in Figures 3, 5 and 7 favour the one inside Figure 7.
+- 2026-12-26: said of upflow "change the sign of the $\rho_m$ term in `Column.dPdz`". The
+  recipe functions carry their own sign of the static head, so with that change alone the
+  recipe error and the threshold length compare two different columns. The sign is one
+  keyword of `Column` (`upflow=True`), used by `dPdz` and by `recipe_outlet`; it is untested
+  against data.
+- 2026-12-26: said that "`G1.7` (Wammes) is the high-pressure alternative and `G1.8` the partial-wetting one" for a hold-up closure instead of Eq. (23). The hold-up of `G1.7` depends on the pressure gradient and the gas density, which `Larkins.f23` does not receive, and `G1.8` has no liquid hold-up closure. A correlation of χ alone replaces `f23`; another one changes `Column.state`.
+- 2026-12-26: said that the paper "states two consistency checks the data must satisfy", attributed to the data of Figure 7 and not to Eq. (23). The paper says that the correlation of liquid saturation must also conform to consistency checks, and finds both met by the data of Figure 7. Eq. (23) meets the limit R_l → 0 and not R_l → 1.
+- 2026-12-26: said "Every constant that turns one into the other is printed somewhere in the nine pages". The atmospheric pressure and the air viscosity at the run temperatures are not; the page takes the first and recovers the second from the air Reynolds column of Table 4, which therefore cannot test it.
+- 2026-12-26: said that the authors "measured both, over eight fluid systems and four packings". Eight systems and four packings are those of the pressure-drop summary; no liquid saturation was obtained for the hydrocarbon systems (book p. 237), and the paper shows saturation data by packing for the two 3/8-in. packings only.
+- 2026-12-26: said that the constants file carries both constants of Eq. (23) because the page adopts neither. The page's column uses the typeset constant of Eq. (23).
+- 2026-12-26: said "None of the four is on disk". Ergun (1952) is on disk and is read on `A1.1`; the other three were not consulted. Ergun takes the velocity in his equation at the average pressure (his p. 94), so the one-phase average-pressure rule is older than the paper.
+- 2026-12-26: said that the number of sections "follows from one number". Second-order convergence holds for beds well short of the length at which the pressure runs out; close to it the error falls more slowly.
+- 2026-12-26: said "The drawn curves decide the constant term as far as they can be read". The curves of Figures 3, 5, 7 and 9 favour −0.744 but do not settle it, and the curve of Figure 4 passes below both forms at χ = 1.
+- 2026-12-26: said that the recovered air viscosities were evidence about air. They come from the authors' arithmetic and show what the authors used.
+- 2026-12-26: said "Figures 2-9 are correlation plots whose curves are the printed equations". The broken curves of Figure 9 are Lockhart and Martinelli's for open pipes.
