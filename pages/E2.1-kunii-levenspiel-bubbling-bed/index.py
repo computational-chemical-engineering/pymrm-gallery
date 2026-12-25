@@ -17,7 +17,7 @@
 # %% [markdown]
 # ---
 # title: "The bubbling bed, and the conversion limit set by bubble-to-cloud exchange"
-# description: "Kunii and Levenspiel's 1968 model of a fluidized bed reduces to one algebraic expression, and the numbers of their three worked appendices are reproduced. Without catalyst inside the bubbles the expression has a conversion limit, 99.1 % for their ozone bed; with 1 % solids in the bubbles, the upper end of their range, that value is passed at a rate group of about 109."
+# description: "Kunii and Levenspiel's 1968 model of a fluidized bed reduces to one algebraic expression, and the numbers of their three worked appendices are reproduced. Without catalyst inside the bubbles the expression has a conversion limit, for their ozone bed 99.1 % with 3.7 cm bubbles and 94.5 % with 5.0 cm; with 1 % solids in the bubbles, the upper end of their range, the 99.1 % is passed at a rate group of about 109."
 # categories: [sec:E, struct:S7, tier:T0, data:tier6, phase:gas-solid]
 # date: 2026-07-30
 # ---
@@ -32,10 +32,10 @@
 # the effective bubble diameter. **If the bubbles hold no catalyst, the model gives
 # a first-order reaction a conversion limit that is set by the bed and its gas
 # exchange and not by the catalyst: 99.1 % for the ozone bed of their worked
-# example, with 3.7 cm bubbles, and 94.5 % with 5.0 cm, the size of the curve that
-# lies near most of their faster runs.** With solids in the bubbles there is no such
-# limit: at the ends of the paper's range for the volume of solids per volume of
-# bubble, that value is passed when the rate group (rate constant times solids
+# example, with 3.7 cm bubbles, and 94.5 % with 5.0 cm, the size whose curve in the
+# paper lies near most of the faster runs of Kobayashi and Arai.** With solids in the
+# bubbles there is no such limit: at the ends of the paper's range for the volume of
+# solids per volume of bubble, the limit of the 3.7 cm bubbles is passed when the rate group (rate constant times solids
 # volume over gas flow) reaches 372 and 109, far beyond the 8 at which the paper's
 # figure for this bed ends. This page reproduces the numbers of the worked examples,
 # evaluates the paper's fast-reaction limit for that bed, and then puts back the gas
@@ -245,14 +245,14 @@ def brk(row, metric, broken):
 # differently (p. 486). $(\mathrm{Sh})_{\text{over-all}}$ takes the bubble gas for the
 # driving force, $\mathrm{Nu}_{\text{apparent}}$ the mean gas in the bed, and
 # equation 35 gives $\mathrm{Nu}_{\text{over-all}} = \delta\,\mathrm{Nu}_{\text{apparent}}$.
-# Equation 38 also follows from "replacing $u_b$ by $u_0/\delta$", which the paper
-# calls reasonable for high $u_0/u_{mf}$; it changes the coefficient by a factor
-# $u_0/(u_0-u_{mf})$. The local coefficients in equations 27 and 38 come from the
-# single-sphere correlation, equation 1,
-# $\mathrm{Sh}^* = 2 + 0.6\,\mathrm{Sc}^{1/3}\mathrm{Re}^{1/2}$. For the solids in the
-# bubbles, $(\mathrm{Sh}^*)_t$, it is evaluated at the terminal velocity of the
-# particle; for the solids in the emulsion, $(\mathrm{Sh}^*)_{mf}$, at the slip
-# velocity of minimum fluidization (p. 483).
+# Equation 38 also uses "replacing $u_b$ by $u_0/\delta$", which the paper
+# calls reasonable for high $u_0/u_{mf}$; it multiplies the coefficient by
+# $(u_0-u_{mf})/u_0$. The local coefficients come from the single-sphere correlation,
+# equation 1, $\mathrm{Sh}^* = 2 + 0.6\,\mathrm{Sc}^{1/3}\mathrm{Re}^{1/2}$. Equations 27
+# and 38 contain that of the solids in the bubbles, $(\mathrm{Sh}^*)_t$, at the terminal
+# velocity of the particle. Equation 26 also contains that of the solids in the emulsion,
+# $(\mathrm{Sh}^*)_{mf}$, at the slip velocity of minimum fluidization,
+# $u_{mf}/\varepsilon_{mf}$ (pp. 482 to 483).
 
 # %% [markdown]
 # ## Parameters and assumptions
@@ -271,12 +271,11 @@ def brk(row, metric, broken):
 # **Three printed slips in the appendices.** Appendix C prints
 # $u_0 = (6.6+9.9+13.2+20)/5 = 13.2$, four terms over five. The value 13.2 is used
 # everywhere downstream and is confirmed by the paper's own
-# $u_b = 13.2-2.1+42.8 = 53.9$, so nothing is in doubt; a term was dropped in
-# typesetting; the legend of figure 9 lists a fifth velocity, 16.5 cm/s,
+# $u_b = 13.2-2.1+42.8 = 53.9$, so the value is not in doubt; the printed sum has one
+# term less than its divisor. The legend of figure 9 lists a fifth velocity, 16.5 cm/s,
 # and prints 12.3 where its own $u_0/u_{mf}$ = 6.28 needs 13.2. Appendix C
 # also prints $K_r = 1.32\,\mathcal{K}_m/[(1-0.45)(34)] = 0.706\,\mathcal{K}_m$; the
-# result needs 13.2, the value of $u_0$, so the decimal point is misplaced in the
-# numerator. Appendix B prints $(1-\varepsilon_f)(u_0+5.8) = 8.70$ where its own
+# result needs 13.2, the value of $u_0$, where the numerator has 1.32. Appendix B prints $(1-\varepsilon_f)(u_0+5.8) = 8.70$ where its own
 # stated $\varepsilon_{mf} = 0.50$ gives a different number. The dataset holds
 # the printed results (13.2, 0.706 and 8.70), and the Validation section shows what
 # the 8.70 implies.
@@ -601,7 +600,7 @@ print(f"d_b = 7 cm: the unconverted fraction at the limit falls from {100 * (1 -
 # 3.7 cm is the lowest of the three and the points measured at 6.6 cm/s lie mostly
 # near it; the curve for 5.0 cm is the highest and most of the points measured at
 # 12.3 to 20 cm/s lie near it. Appendix C combines 3.7 cm with 13.2 cm/s, the mean
-# of all runs. With the 5.0 cm of the faster runs the limit is 94.53 %. So $u_0$
+# of the five velocities. With the 5.0 cm of the faster runs the limit is 94.53 %. So $u_0$
 # moves the limit through $d_b$.
 #
 # ### The distributed model: what the frozen cloud and emulsion leave out
@@ -721,15 +720,19 @@ def eq54_stream_change(km, h=None, stream=None):
     return np.exp(-Kf_closed(km, h) * (h["u0"] - h["umf"]) / stream) / np.exp(-Kf_closed(km, h)) - 1
 
 
-rest_05, rest_8 = rest_change(0.5), rest_change(8.0)
-stream_05 = eq54_stream_change(0.5)
+rest_05, rest_4, rest_8 = (rest_change(km) for km in (0.5, 4.0, 8.0))
+stream_05, stream_8 = eq54_stream_change(0.5), eq54_stream_change(8.0)
+V_CW = hC["delta"] * hC["fc"] * hC["emf"] * hC["ub"]   # superficial velocity of cloud and wake with the recycle
 claims.value("rest_change_Km05", rest_05, rtol=1e-4, note="Richardson from 800 and 1600 cells")
+claims.value("rest_change_Km4", rest_4, rtol=1e-4, note="Richardson from 800 and 1600 cells")
 claims.value("rest_change_Km8", rest_8, rtol=1e-4, note="Richardson from 800 and 1600 cells")
 claims.value("eq54_all_gas_in_bubbles_change_Km05", stream_05, rtol=1e-6)
+claims.value("eq54_all_gas_in_bubbles_change_Km8", stream_8, rtol=1e-6)
 print(f"emulsion at rest, no recycle, bubble gas {hC['u0'] - hC['umf']:.1f} cm/s and cloud and wake "
-      f"{hC['umf']:.1f} cm/s: the change of 1 - X is {100 * rest_05:.1f} % at K_m = 0.5 and "
-      f"{100 * rest_8:.1f} % at 8, against {100 * ch_b[0]:.1f} % and {100 * ch_b[IK8]:.1f} % with the recycle")
-print(f"equation 54 with {hC['u0']:.1f} cm/s in the bubble stream: {100 * stream_05:.1f} % at K_m = 0.5")
+      f"{hC['umf']:.1f} cm/s: the change of 1 - X is {100 * rest_05:.1f}, {100 * rest_4:.1f} and "
+      f"{100 * rest_8:.1f} % at K_m = 0.5, 4 and 8, against {100 * ch_b[0]:.1f}, {100 * ch_b[IK4]:.1f} and "
+      f"{100 * ch_b[IK8]:.1f} % with the recycle")
+print(f"equation 54 with {hC['u0']:.1f} cm/s in the bubble stream: {100 * stream_05:.1f} % at K_m = 0.5, {100 * stream_8:.1f} % at 8")
 
 
 def distributed_passes_limit_Km(h, gas="exit"):
@@ -1260,8 +1263,10 @@ for key, val in INJECT:
         else:
             brk(row, "extension_paper_exact_change_Km8", chg[IK8])
     brk(row, "rest_change_Km05", rest_change(0.5, h))
+    brk(row, "rest_change_Km4", rest_change(4.0, h))
     brk(row, "rest_change_Km8", rest_change(8.0, h))
     brk(row, "eq54_all_gas_in_bubbles_change_Km05", eq54_stream_change(0.5, h))
+    brk(row, "eq54_all_gas_in_bubbles_change_Km8", eq54_stream_change(8.0, h))
     try:
         fed = [fed_change(km, h, "paper") for km in KM_LIST]
     except ValueError:                   # the flow pattern itself changed: caught above
@@ -1296,10 +1301,12 @@ for _nm, _f in (("extension_paper_ve_fed_min_change", min), ("extension_paper_ve
     brk(row, _nm, _f(fed_change(km, hC, "paper", flow="exit") for km in KM_LIST))
 row = "bubble stream u_0 - u_mf instead of u_0 in equation 54 (stream)"
 brk(row, "eq54_all_gas_in_bubbles_change_Km05", eq54_stream_change(0.5, stream=hC["u0"] - hC["umf"]))
+brk(row, "eq54_all_gas_in_bubbles_change_Km8", eq54_stream_change(8.0, stream=hC["u0"] - hC["umf"]))
 brk("K_m = 10 instead of 1e5 for the feed dilution (Km)", "feed_dilution_Cin_large_Km",
     feed_dilution(hC, Km=10.0))
 row = "K_bc x 1.1 in the cloud row only, emulsion at rest (kbc_asym)"
 brk(row, "rest_change_Km05", rest_change(0.5, kbc_asym=1.1))
+brk(row, "rest_change_Km4", rest_change(4.0, kbc_asym=1.1))
 brk(row, "rest_change_Km8", rest_change(8.0, kbc_asym=1.1))
 row = "zero-gradient outlets, exit read from the last cells (outlet)"
 brk(row, "mass_balance_dev", worst_balance(ns=(200, N_REP), outlet="zero_gradient"))
@@ -1400,20 +1407,22 @@ display(Markdown(
     f"with $d_b$ = 5.0 cm at the same $u_0$ the change is "
     f"{100 * extension_change_db50(1.0):+.1f} % at $\\mathcal{{K}}_m$ = 1 and "
     f"{100 * extension_change_db50(8.0):+.1f} % at 8.\n\n"
-    f"For the {hC['db']:.1f} cm bubbles the recycled emulsion gas is not what raises the "
-    f"fraction. With the emulsion at rest, no recycle, {hC['u0'] - hC['umf']:.1f} cm/s in "
-    f"the bubbles and {hC['umf']:.1f} cm/s through cloud and wake, the rise at "
-    f"$\\mathcal{{K}}_m = 0.5$ is {100 * rest_05:.1f} % instead of {100 * ch_b[0]:.1f} %, "
-    f"and at 8 it is {100 * rest_8:.1f} % instead of {100 * ch_b[IK8]:.1f} %. At "
+    f"For the {hC['db']:.1f} cm bubbles the fraction also rises without recycled emulsion "
+    f"gas. With the emulsion at rest, no recycle, {hC['u0'] - hC['umf']:.1f} cm/s in "
+    f"the bubbles and {hC['umf']:.1f} instead of {V_CW:.1f} cm/s through cloud and wake, the "
+    f"rise is {100 * rest_05:.1f} % at $\\mathcal{{K}}_m$ = 0.5, {100 * rest_4:.1f} % at 4 and "
+    f"{100 * rest_8:.1f} % at 8, against {100 * ch_b[0]:.1f}, {100 * ch_b[IK4]:.1f} and "
+    f"{100 * ch_b[IK8]:.1f} %. At "
     f"$\\mathcal{{K}}_m = 0.5$ the size of the rise is close to that of a change in "
     f"equation 54: it gives all the catalyst to the bubble gas, "
     f"{hC['u0'] - hC['umf']:.1f} of the {hC['u0']:.1f} cm/s, and with {hC['u0']:.1f} cm/s "
-    f"in the bubble stream it lies {100 * stream_05:.1f} % higher. The cloud-wake gas in the "
+    f"in the bubble stream it lies {100 * stream_05:.1f} % higher (at 8 that change is "
+    f"{100 * stream_8:.1f} %, far more than the rise). The cloud-wake gas in the "
     f"exit stream works the other way: at $\\mathcal{{K}}_m = 0.5$ it alone changes the "
     f"unconverted fraction by {100 * cw_05:.1f} % (claim 2 of section 8).\n\n"
     f"With the emulsion velocity of equations 5 and 7 the three flows add up to "
-    f"{100 * flows_excess:.1f} % more than $u_0$, so the exit concentration is not the "
-    f"unconverted fraction. The exit concentration lies {100 * ch_p.min():.2f} % to "
+    f"{100 * flows_excess:.1f} % more than $u_0$, and the extra gas carries no reactant, so the exit "
+    f"concentration is not the unconverted fraction. The exit concentration lies {100 * ch_p.min():.2f} % to "
     f"{100 * ch_p.max():.1f} % above equation 54. The fraction of the fed reactant that "
     f"leaves unconverted lies {100 * fed_p.min():.1f} % to {100 * fed_p.max():.1f} % above it.\n\n"
     f"The change is not a correction to the paper. It is the size of the assumption, set "
@@ -1425,7 +1434,8 @@ display(Markdown(
 
 # %% [markdown]
 # **What the pymrm solve adds to those numbers.** They are linear ODEs, and the
-# eigenmode solution gives them exactly; the reported values are the exact ones.
+# eigenmode solution gives them exactly. The reported values are the exact ones, except
+# the runs with the emulsion at rest, which are extrapolated from 800 and 1600 cells.
 # The finite-volume model reproduces them at first order with the error measured
 # (Validation, check 7), it closes the reactant balance to round-off, and it is the
 # part that carries over to a rate law that is not first order, where no eigenmodes
@@ -1457,7 +1467,9 @@ display(Markdown(
 # $B_d = 6\mathfrak{D}(\mathrm{Sh}^*)_{mf}/(y\varphi_s d_p^2)$ (equation 26b) for $K_r$,
 # and $\gamma_b B_d (\mathrm{Sh}^*)_t/(\mathrm{Sh}^*)_{mf}$ for the bubble term.
 # $(\mathrm{Sh}^*)_t$ is equation 1 at the terminal velocity and $(\mathrm{Sh}^*)_{mf}$
-# equation 1 at the slip velocity of minimum fluidization. For heat
+# equation 1 at the slip velocity of minimum fluidization, $u_{mf}/\varepsilon_{mf}$. The
+# appendix A bed has a negative `ge` above about 13 to 15 cm/s ($\alpha$ = 0.47 to 0.25);
+# use equation 27 there. For heat
 # transfer $H_{bc}/(\rho_g C_{pg})$ takes the place of $K_{bc}$ (equations 11 and 37);
 # `hydrodynamics` returns it as `Kbc` when `D` is the thermal diffusivity
 # $k_g/(\rho_g C_{pg})$.

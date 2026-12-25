@@ -93,17 +93,19 @@ adds: >
   matches it at d_b = 4.20 <!-- claim: equivalent_db_Km2 --> cm for K_m = 2, but
   needs 5.00 <!-- claim: equivalent_db_max --> cm at K_m = 0.5 and 3.85 <!--
   claim: equivalent_db_min --> cm at K_m = 8, so one fitted bubble size absorbs the
-  extension at one rate constant only. The recycled emulsion gas is not what raises
-  the fraction: with the emulsion at rest, no recycle, and the flows adding up to u_0,
-  the rise is 6.3 % <!-- claim: rest_change_Km05 --> at K_m = 0.5 and 10.5 % <!--
+  extension at one rate constant only. With 3.7 cm bubbles the fraction also rises
+  without recycled emulsion gas: with the emulsion at rest, no recycle, and only u_mf
+  through cloud and wake the rise is 6.3 % <!-- claim: rest_change_Km05 --> at K_m = 0.5,
+  12.1 % <!-- claim: rest_change_Km4 --> at 4 and 10.5 % <!--
   claim: rest_change_Km8 --> at 8. At K_m = 0.5 its size is close to that of eq. 54
   with all of u_0 in the bubble stream, which lies 7.5 % <!--
   claim: eq54_all_gas_in_bubbles_change_Km05 --> higher. With the emulsion velocity
   of eqs. 5 and 7 the fraction of the fed reactant that leaves unconverted lies
   10.0 % <!-- claim: extension_paper_ve_fed_min_change --> to 21.6 % <!--
-  claim: extension_paper_ve_fed_max_change --> higher than eq. 54, because the three
-  flows add up to more than u_0. These numbers come from the exact eigenmode
-  solution; the pymrm finite-volume solve reproduces them at first order and is the
+  claim: extension_paper_ve_fed_max_change --> higher than eq. 54; in that run the
+  three flows add up to 9.7 % <!-- claim: paper_ve_sum_excess --> more than u_0. These
+  numbers come from the exact eigenmode solution, except those with the emulsion at
+  rest, extrapolated from 800 and 1600 cells; the pymrm finite-volume solve reproduces them at first order and is the
   part that carries over to rate laws with no closed form.
 
   Two claims the paper makes in passing, tested. gamma_b between 0 and 0.01 is said
@@ -111,7 +113,7 @@ adds: >
   concentration that holds to K_m = 1.94 <!-- claim: gamma_b_claim_Km_limit -->, and
   the change is 4.7 % <!-- claim: gamma_b_claim_worst --> at K_m = 8, the right-hand
   edge of figure 9. As a percentage of the inlet concentration it holds at every K_m
-  scanned: 0.63 % <!-- claim: gamma_b_inlet_change_Km8 --> at K_m = 8 and at most
+  scanned (0.01 to 1e6): 0.63 % <!-- claim: gamma_b_inlet_change_Km8 --> at K_m = 8 and at most
   0.99 % <!-- claim: gamma_b_inlet_change_max -->. The cloud-wake contribution to the exit gas
   is said to change the fraction unconverted by 10 % at most; true to K_m = 4.9
   <!-- claim: cloud_wake_claim_Km_limit -->, and 12.1 % <!-- claim:
@@ -152,8 +154,8 @@ caveats: >
   conditions on the recirculation loop are likewise a choice, consistent with the
   paper's figure 6 but not written down by it.
 
-  Appendix C's u_0 = (6.6 + 9.9 + 13.2 + 20)/5 = 13.2 has four terms over five; a
-  term was dropped in typesetting. 13.2 is used throughout and is confirmed by the
+  Appendix C's u_0 = (6.6 + 9.9 + 13.2 + 20)/5 = 13.2 has four terms over five.
+  13.2 is used throughout and is confirmed by the
   paper's own u_b = 53.9. It also prints 1.32 K_m where its result 0.706 K_m needs
-  13.2 K_m, a misplaced decimal point. alpha = 0.47 in
+  13.2 K_m. alpha = 0.47 in
   appendix C is outside the 0.25-0.40 range of the paper's own eq. 6.

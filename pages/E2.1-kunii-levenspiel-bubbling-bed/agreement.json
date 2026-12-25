@@ -166,6 +166,12 @@
       "rtol": 0.0001,
       "note": "Richardson from 800 and 1600 cells"
     },
+    "rest_change_Km4": {
+      "kind": "value",
+      "value": 0.12066991492566381,
+      "rtol": 0.0001,
+      "note": "Richardson from 800 and 1600 cells"
+    },
     "rest_change_Km8": {
       "kind": "value",
       "value": 0.10491260966689997,
@@ -175,6 +181,11 @@
     "eq54_all_gas_in_bubbles_change_Km05": {
       "kind": "value",
       "value": 0.07500026686636163,
+      "rtol": 1e-06
+    },
+    "eq54_all_gas_in_bubbles_change_Km8": {
+      "kind": "value",
+      "value": 0.3789218114210533,
       "rtol": 1e-06
     },
     "distributed_passes_limit_Km": {
@@ -581,6 +592,13 @@
       "c_ubr 0.711 -> 0.171 (coef)",
       "K_bc x 1.1 in the cloud row only, emulsion at rest (kbc_asym)"
     ],
+    "rest_change_Km4": [
+      "c_kbc_visc 4.5 -> 3.5 (coef)",
+      "c_kbc_diff 5.85 -> 5.58 (coef)",
+      "c_kce 6.78 -> 8.76 (coef)",
+      "c_ubr 0.711 -> 0.171 (coef)",
+      "K_bc x 1.1 in the cloud row only, emulsion at rest (kbc_asym)"
+    ],
     "rest_change_Km8": [
       "c_kbc_visc 4.5 -> 3.5 (coef)",
       "c_kbc_diff 5.85 -> 5.58 (coef)",
@@ -589,6 +607,13 @@
       "K_bc x 1.1 in the cloud row only, emulsion at rest (kbc_asym)"
     ],
     "eq54_all_gas_in_bubbles_change_Km05": [
+      "c_kbc_visc 4.5 -> 3.5 (coef)",
+      "c_kbc_diff 5.85 -> 5.58 (coef)",
+      "c_kce 6.78 -> 8.76 (coef)",
+      "c_ubr 0.711 -> 0.171 (coef)",
+      "bubble stream u_0 - u_mf instead of u_0 in equation 54 (stream)"
+    ],
+    "eq54_all_gas_in_bubbles_change_Km8": [
       "c_kbc_visc 4.5 -> 3.5 (coef)",
       "c_kbc_diff 5.85 -> 5.58 (coef)",
       "c_kce 6.78 -> 8.76 (coef)",

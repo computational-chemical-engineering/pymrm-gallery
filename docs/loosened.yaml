@@ -2107,3 +2107,43 @@
   metric: c13_in
   date: 2026-12-24
   reason: "claim and limit unchanged; with the load limits at the operating flow ratio the row '10000 for 13300 in the Froude factor of Eq. 29' stays below the limit of 0.03, and two other rows still fail the claim"
+- page: E2.1
+  metric: extension_min_change
+  date: 2026-12-25
+  reason: "value unchanged; the sentence in the notebook is now written by code from this value, so the prose holds no literal"
+- page: E2.1
+  metric: extension_max_change
+  date: 2026-12-25
+  reason: "value unchanged; the sentence in the notebook is now written by code from this value, so the prose holds no literal"
+- page: E2.1
+  metric: extension_paper_ve_min_change
+  date: 2026-12-25
+  reason: "value unchanged; the sentence in the notebook is now written by code from this value, so the prose holds no literal"
+- page: E2.1
+  metric: extension_paper_ve_max_change
+  date: 2026-12-25
+  reason: "value unchanged; the sentence in the notebook is now written by code from this value, so the prose holds no literal"
+- page: E2.1
+  metric: extension_db50_change_Km1
+  date: 2026-12-25
+  reason: "value unchanged; the sentence in the notebook is now written by code from this value, so the prose holds no literal"
+- page: E2.1
+  metric: extension_db50_change_Km8
+  date: 2026-12-25
+  reason: "value unchanged; the sentence in the notebook is now written by code from this value, so the prose holds no literal"
+- page: E2.1
+  metric: equivalent_db_min
+  date: 2026-12-25
+  reason: "value unchanged; the sentence in the notebook is now written by code from this value, so the prose holds no literal"
+- page: E2.1
+  metric: equivalent_db_max
+  date: 2026-12-25
+  reason: "value unchanged; the sentence in the notebook is now written by code from this value, so the prose holds no literal"
+- page: E2.1
+  metric: equivalent_db_Km2
+  date: 2026-12-25
+  reason: "value unchanged; the sentence in the notebook is now written by code from this value, so the prose holds no literal"
+- page: E2.1
+  metric: cloud_wake_change_Km05
+  date: 2026-12-25
+  reason: "value unchanged; the sentence in the notebook is now written by code from this value, so the prose holds no literal"
