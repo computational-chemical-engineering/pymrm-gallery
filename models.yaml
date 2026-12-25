@@ -4951,7 +4951,7 @@ models:
     data: {tier: 4, method: digitised, status: partial, note: "Table 1 typed from the page image; the lines and symbols of Figs. 1 to 5 digitised, the methanol and ether symbols of Fig. 4 left out"}
     note: >
       Read from the page images. Units of the constants, the equilibrium constants, the catalyst mass and the basis of the space velocity are not
-      printed; the choices are labelled. The dehydration law is cited from Bercic and Levec, not consulted.
+      printed; the choices are labelled. The units of the dehydration law are those of Bercic and Levec (1992, 1993), both read.
     related: [C2.4, C2.5, C2.21, D3.3]
 
   - id: C2.8

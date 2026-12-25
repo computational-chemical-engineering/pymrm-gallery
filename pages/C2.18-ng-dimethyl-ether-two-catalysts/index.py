@@ -28,7 +28,7 @@
 #
 # Dimethyl ether can be made from synthesis gas (carbon monoxide, carbon dioxide and hydrogen) in one reactor with two catalysts, one that makes methanol and an acid one that turns methanol into ether and water; Ng, Chadwick and Toseland (1999) measured this at 250 °C and 50 bar and print one rate law for both.
 # **Read the constant K3 of their Table 1 as the square root of the hydrogen adsorption constant, as Vanden Bussche and Froment (1996) tabulate it: with one fitted number, the catalyst mass per flow, the law then returns the paper's own simulated yields within 2 points, while K3 put under the root of Eq. 8 misses the methanol line of Fig. 1 by 3.3 points even with the best mass.**
-# The lines support this reading mainly where carbon dioxide is scarce, below about a tenth of the carbon oxides, with the equilibrium constants quoted in 1996 and a unit of k6 that the lines themselves select; the measured points do not decide. <!-- [BL] k6 -->
+# The lines support this reading mainly where carbon dioxide is scarce, below about a tenth of the carbon oxides, with the equilibrium constants quoted in 1996 and k6 counted per mole of methanol in mol/(g h), as the lines select and as the source of that law counts it (Bercic and Levec, 1993); the measured points do not decide.
 # The fitted mass is about 4.5 times what the printed space velocity suggests for an ordinary bed, so fit it to your own runs: well away from equilibrium, with carbon dioxide in the feed and without the acid catalyst, because the authors found deactivated catalysts after runs with both at high flow.
 # The acid catalyst pays most where carbon dioxide is scarce, as the authors report: in a feed that the paper does not have (one hydrogen per carbon oxide, a tenth of the oxides as carbon dioxide, a tenth of helium) it raises the total methanol yield of the law from 23 to 37 %, at the fitted mass per mole of feed.
 
@@ -121,7 +121,7 @@ def say(text):
 #
 # - **CHOSEN** Pressures in bar and the methanol rates in mol/(kg s), as Vanden Bussche and Froment state for their Eq. 3 (p. 6).
 # - **CHOSEN** $K_{eqm1}$ and $K_{eqm2}$ from the forms that Vanden Bussche and Froment quote from Graaf et al. (1986) (p. 5); $K_{eqm3}$ from NASA polynomials. The NASA values of the first two are the alternative.
-# - **CHOSEN, scored below** Concentrations in kmol/m³ and k6 in moles of methanol per gram of alumina and hour. <!-- [BL] -->
+# - **CHOSEN, scored below** Concentrations in kmol/m³ and k6 in moles of methanol per gram of alumina and hour. These are the units of Bercic and Levec for the same law: adsorption constants in m³/kmol and rate constant in mol per gram and hour (1992, p. 1040), rate as methanol that disappears (1993, p. 2483). Ng et al. do not say that they kept them.
 # - **CHOSEN** Ideal gas at 50 bar, no fugacity coefficients.
 # - **CHOSEN** Space velocity counted on the volume of the CuO/ZnO/Al$_2$O$_3$ alone, gas at 0 °C and 1 atm, and a bed density equal to the mass over the tube volume in Table 3 of Vanden Bussche and Froment (p. 7). The particle density and porosity of the same table give a lighter bed. This enters only the comparison with the space velocity.
 # - **CHOSEN** Fits use the points of Fig. 1 with more than one percent of the carbon oxides as CO$_2$, yield in points and outlet fraction times 100, with equal weights. Other lower ends are tried below.
@@ -133,7 +133,7 @@ NASA = load_data("nasa9-dme-equilibria.csv", page=PAGE)
 FIG = load_data("ng-1999-figs1-5.csv", page=PAGE)
 KEQ_NASA = M.keq_nasa(NASA)
 KEQ = (*M.keq_graaf(), KEQ_NASA[2])
-ROOT = M.Law(KEQ)  # K3 of Table 1 is sqrt(K_H2); k6 per mole of methanol in mol/(g h)  # [BL]
+ROOT = M.Law(KEQ)  # K3 of Table 1 is sqrt(K_H2); k6 per mole of methanol in mol/(g h)
 UNDER = replace(ROOT, k3_is_root=False)  # K3 of Table 1 goes under the root
 
 c, v = M.arrhenius(M.TABLE1), M.arrhenius(M.VBF_TABLE2)
@@ -304,7 +304,7 @@ say(f"With K3 as the root, one fitted mass brings the simulated yield of Fig. 1 
     f"The weight of the outlet fraction in the fit of the mass is CHOSEN: without it the misses are {B['w0_root']:.2f} and {B['w0_printed']:.1f} for the root and under the root, with three times the weight {B['w3_root']:.2f} and {B['w3_printed']:.1f}.")
 say(f"**The measured points do not decide.** With the mass fitted to the measured runs of Fig. 1, the rms on the {B['points_n']} measured points of Figs. 3 to 5 is {B['pt_root_f345_points']:.2f} points for K3 as the root and {B['pt_printed_f345_points']:.2f} for K3 under the root with k6 per mole of ether; on the measured points of Fig. 1 itself it is {B['pt_root_f1_points']:.2f} and {B['pt_printed_f1_points']:.2f}. "
     f"With the mass from the simulated lines the rms is {B['pt_root_f345_lines']:.2f} and {B['pt_printed_f345_lines']:.2f} on Figs. 3 to 5 and {B['pt_root_f1_lines']:.2f} and {B['pt_printed_f1_lines']:.2f} on Fig. 1. "
-    f"The authors find that their model agrees well with the experiments over a range of feeds (p. 3592), and note a deviation from it at high space velocity and large ratios of alumina to methanol catalyst (p. 3592).")  # [BL]
+    f"The authors find that their model agrees well with the experiments over a range of feeds (p. 3592), and note a deviation from it at high space velocity and large ratios of alumina to methanol catalyst (p. 3592).")
 
 # %% [markdown]
 # **The equilibrium constants.** The paper cites them and prints no value. The table gives the largest miss of the simulated yield of Fig. 1 with the mass refitted each time.
@@ -329,7 +329,7 @@ say(f"**The best rival.** Fig. 1 alone does not decide once a printed constant m
 # %% [markdown]
 # ### R2. Which reading of k6?
 #
-# The paper does not say whether the rate of Eq. 10 counts methanol consumed or ether formed. Its Notation gives one unit for all rates, mol per gram of catalyst and hour; the constants of the methanol catalyst come from a law in mol/(kg s). A common unit for all three rates only rescales the fitted mass, so what can be tested is the unit of k6 against that of k1 and k5. Four readings are scored on all lines of Figs. 3, 4 and 5 with the mass from Fig. 1, so no number is fitted here. <!-- [BL] -->
+# The paper does not say whether the rate of Eq. 10 counts methanol consumed or ether formed. Its Notation gives one unit for all rates, mol per gram of catalyst and hour; the constants of the methanol catalyst come from a law in mol/(kg s). A common unit for all three rates only rescales the fitted mass, so what can be tested is the unit of k6 against that of k1 and k5. Four readings are scored on all lines of Figs. 3, 4 and 5 with the mass from Fig. 1, so no number is fitted here.
 
 # %%
 print(f"{'k6 counts, in':<32}" + "".join(f"{k:>26}" for k in ("K3 as the root", "under the root", "under, K4 refitted")))
@@ -337,7 +337,7 @@ for i, r in enumerate(M.READINGS):
     print(f"{r:<32}{B['f345_table_root'][i]:>26.2f}{B['f345_table_printed'][i]:>26.2f}{B['f345_table_K4'][i]:>26.2f}")
 print("\nK3 as the root, k6 per mole of methanol in mol/(g h), largest miss per line:")
 print("  " + ", ".join(f"{k.replace('_yield', '').replace('_', ' ')} {q:.2f}" for k, q in B["f345_series"].items()))
-say(f"With K3 as the root the figures select moles of methanol per gram and hour for k6, beside mol/(kg s) for k1 and k5: {B['f345_root']:.2f} points at worst over {len(STUDY.f345.col)} points of eleven lines. The next reading misses by {np.sort(B['f345_table_root'])[1]:.1f}, and one unit for all three rates, as the Notation has it, by {B['f345_table_root'][2]:.1f}. "  # [BL]
+say(f"With K3 as the root the figures select moles of methanol per gram and hour for k6, beside mol/(kg s) for k1 and k5: {B['f345_root']:.2f} points at worst over {len(STUDY.f345.col)} points of eleven lines. The next reading misses by {np.sort(B['f345_table_root'])[1]:.1f}, and one unit for all three rates, as the Notation has it, by {B['f345_table_root'][2]:.1f}. The selected reading is also the unit of the source of the law: Bercic and Levec (1993, p. 2483) define the rate as methanol that disappears, in kmol/(kg h), which is the same number in mol/(g h). "
     f"With K3 under the root the best of the four misses by {B['f345_printed_best']:.1f}, with the least-squares mass of Fig. 1. One mass chosen for the smallest largest miss over the lines of Figs. 1, 3, 4 and 5 together, with the best of the four readings of k6, still leaves {B['joint_printed_005']:.1f} points for the lines from a CO2 fraction of 0.05 up and {B['joint_printed_010']:.1f} from 0.1 up; K3 as the root leaves {B['joint_root_005']:.1f} from 0.05 up. By the 2.0 points of this page the lines therefore separate the readings up to a CO2 fraction of about a tenth. With 8, 12 or 25 as the equilibrium constant of the dehydration the first number stays at or below {B['keq3_worst']:.2f}. "
     f"The rounding of the five constants of the methanol catalyst (32 corners) moves the fitted A between {B['corner_A_low']:.1f} and {B['corner_A_high']:.1f} and the miss in Fig. 1 to {B['corner_miss']:.2f} at most (the highest corner, {B['corner_A_high']:.2f}, lies just above the window of {WINDOW[0]} to {WINDOW[1]} that was set for the fitted value itself).")
 
@@ -561,7 +561,7 @@ print(f"run time (here {time.time() - T_START:.0f} s; " + ", ".join(f"{k} {q:.1f
 # %% [markdown]
 # **What this page does not claim.** What the authors computed with: only the print is judged, and one reading of it returns their lines. The true mass of catalyst, or why the fitted one is larger than the space velocity suggests. That the measured points favour a reading of K3. Which rate law is best. Anything away from 250 °C and 50 bar, or in a tube. That deactivation does or does not explain a difference.
 #
-# **Other notes for a reader of the paper.** The caption of Fig. 4 gives helium up to 72 %; with 18 % carbon oxides and 18 % hydrogen it is 64 %. Table 1 cites Twigg (1986) and the reference list has Twigg (1989). The abstract and the conclusions date the dehydration model 1993, the reference list 1992, for the same volume and pages. The footnote of Table 1 takes the temperature coefficient of k6 from Bercic and Levec; the text of the same page says it was changed to 105 kJ/mol. <!-- [BL] --> Bercic and Levec (1992) was not read for this page.
+# **Other notes for a reader of the paper.** The caption of Fig. 4 gives helium up to 72 %; with 18 % carbon oxides and 18 % hydrogen it is 64 %. Table 1 cites Twigg (1986) and the reference list has Twigg (1989). The abstract and the conclusions date the dehydration model 1993, the reference list 1992, for the same volume and pages. The footnote of Table 1 takes the temperature coefficient of k6 from Bercic and Levec; the text of the same page says it was changed to 105 kJ/mol, about 10 % up. Table IV of Bercic and Levec (1992, p. 1037) gives 143.7 kJ/mol for this law and 117.2 kJ/mol from the slope of the initial rates, so 105 kJ/mol lies below both. The two heats of adsorption in Table 1, 70.5 and 41.1 kJ/mol, are those of Table IV for this law; the abstract of 1992 has 42.1 kJ/mol for water.
 
 # %% [markdown]
 # ## What pymrm adds
@@ -572,7 +572,7 @@ print(f"run time (here {time.time() - T_START:.0f} s; " + ", ".join(f"{k} {q:.1f
 # ## Reuse
 
 # %%
-say(f"""- **Typing in the table.** Use K3 as $\\sqrt{{K_{{H_2}}}}$, so the hydrogen term of Eqs. 8 and 9 is $K_3\\sqrt{{p_{{H_2}}}}$ with pressures in bar and $k_1$, $k_5$ in mol/(kg s). Take k6 per mole of methanol in mol/(g h), the reading that the figures select, with concentrations in kmol/m³. <!-- [BL] --> Use the equilibrium constants of Graaf et al. as quoted by Vanden Bussche and Froment (`keq_graaf`) with this table; with NASA's pair the constants do not return the paper's lines, and the handbook values that the paper cites were not available for this page.
+say(f"""- **Typing in the table.** Use K3 as $\\sqrt{{K_{{H_2}}}}$, so the hydrogen term of Eqs. 8 and 9 is $K_3\\sqrt{{p_{{H_2}}}}$ with pressures in bar and $k_1$, $k_5$ in mol/(kg s). Take k6 per mole of methanol in mol/(g h), with concentrations in kmol/m³: the figures select this reading, and Bercic and Levec use these units for the same law. Take all three dehydration constants from one paper: Table 1 has other pre-exponential factors than Bercic and Levec (1993, Table III), whose own data are from 290 to 360 °C. Use the equilibrium constants of Graaf et al. as quoted by Vanden Bussche and Froment (`keq_graaf`) with this table; with NASA's pair the constants do not return the paper's lines, and the handbook values that the paper cites were not available for this page.
 - **The number A.** `fit_to_run` returns A from one measured yield, together with A for a yield one point lower and higher. `predict` takes A at the flow of the prediction: with the same catalyst at another flow, multiply A by the flow of the run and divide it by the new flow. A is 3.6 times the mass: divide it by 3.6 to get grams of methanol catalyst per mol/h of feed, helium included (`fit_to_run` returns that as `theta`). It warns when the run is above {M.LIMIT} of equilibrium (CHOSEN) or when one point moves A by more than a quarter (CHOSEN), and raises when the yield is above equilibrium or the feed has no CO$_2$. That a run near equilibrium fixes A badly follows from the law; the two limits are chosen, and none of the measured runs of Fig. 1 meets both. Use several runs, over the methanol catalyst alone and with CO$_2$ in the feed: the authors found that catalysts from runs with both catalysts at high space velocity had deactivated irreversibly (p. 3591). Do not take the mass from a space velocity whose basis is not given.
 - **Range.** `predict` returns the three yields at 250 °C and 50 bar. The paper's feeds have CO$_2$ fractions from 0 to 1, H$_2$/COx from 1 to 4 and up to two grams of alumina per gram. Another temperature or pressure was not tested here. The authors note deviations from their model at high space velocity with much alumina (p. 3592). In the one series over several flows with alumina (Fig. 2, no CO$_2$) the law with the fitted mass is {B['fig2_excess_min']:.1f} to {B['fig2_excess_max']:.1f} points above the measured totals.""")
 
@@ -615,7 +615,11 @@ for bad in (dict(measured=70.0, x=0.1), dict(measured=30.0, x=0.0)):
 #
 # McBride, B. J., Zehe, M. J. and Gordon, S. (2002). *NASA Glenn coefficients for calculating thermodynamic properties of individual species.* NASA/TP-2002-211556. The data file was read, the report was not.
 #
-# Cited by these and not consulted: Bercic, G. and Levec, J. (1992), Ind. Eng. Chem. Res. 31, 1035-1040 (the dehydration law); Graaf et al. (1986) (equilibrium constants); Twigg (1989) and Stull et al. (1969) (the equilibrium constants cited in Table 1).
+# Bercic, G. and Levec, J. (1992). *Intrinsic and global reaction rate of methanol dehydration over γ-Al$_2$O$_3$ pellets.* Industrial & Engineering Chemistry Research **31**, 1035-1040, doi 10.1021/ie00004a010. Read for the dehydration law, its units and Tables III and IV.
+#
+# Bercic, G. and Levec, J. (1993). *Catalytic dehydration of methanol to dimethyl ether. Kinetic investigation and reactor simulation.* Industrial & Engineering Chemistry Research **32**, 2478-2484, doi 10.1021/ie00023a006. Read for Eq. 1, Table III and the Nomenclature. The correction of 2023 (**62**, 5449, doi 10.1021/acs.iecr.3c00674) changes the units of the apparent constants only, which this page does not use.
+#
+# Cited by these and not consulted: Graaf et al. (1986) (equilibrium constants); Twigg (1989) and Stull et al. (1969) (the equilibrium constants cited in Table 1).
 
 # %%
 # The numbers written by hand in the opening, README.md, meta.yaml and models.yaml, each against its claim

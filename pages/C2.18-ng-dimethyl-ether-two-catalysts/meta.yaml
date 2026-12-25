@@ -30,12 +30,18 @@ reference_read_from:
     container: "Journal of Catalysis 161, 1-10"
     doi: "10.1006/jcat.1996.0156"
     note: "Pages 5 to 7: equilibrium constants quoted from Graaf et al. (1986), Eq. 3 with its units, Tables 1 to 3."
-
-origin_not_consulted:
   - authors: ["Bercic, G.", "Levec, J."]
     year: 1992
     container: "Industrial & Engineering Chemistry Research 31, 1035-1040"
-    note: "Not read; cited by the paper for the dehydration law (Eq. 10)."
+    doi: "10.1021/ie00004a010"
+    note: "Eq. 10 (the dehydration law), Tables III and IV, Nomenclature."
+  - authors: ["Bercic, G.", "Levec, J."]
+    year: 1993
+    container: "Industrial & Engineering Chemistry Research 32, 2478-2484"
+    doi: "10.1021/ie00023a006"
+    note: "Eq. 1, Table III, Nomenclature (rate of methanol disappearance, kmol/(kg h)); correction 62, 5449 (2023) read, it concerns the apparent constants only."
+
+origin_not_consulted:
   - authors: ["Graaf et al."]
     year: 1986
     container: "as cited by Vanden Bussche and Froment (1996)"
@@ -73,5 +79,5 @@ caveats: >
   The verdict rests on digitised lines (the authors' simulations) and on one published pair of equilibrium constants; with NASA's
   pair neither reading returns them, and the lines separate the readings mainly where CO2 is scarce, below about a tenth of the carbon oxides. The paper prints no units of its constants, no equilibrium constants, no catalyst mass and no
   basis of the space velocity; the page's choices are labelled. The fitted mass is several times what the space velocity suggests,
-  cause not established. Bercic and Levec (1992) was not read. The second table of check values is a second route, not an independent
+  cause not established. The paper does not say that it kept the units of Bercic and Levec. The second table of check values is a second route, not an independent
   transcription.
