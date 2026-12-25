@@ -2840,8 +2840,9 @@ print("    2200 lands on the same value whatever it was read as. The C1 b_A row 
 # The cut between the two cases is **single-component / mixture**, not micropore /
 # membrane: the mixture side needs a matrix $[\Gamma]$, exchange coefficients, an
 # $n\times n$ friction system and a non-linear IAST solve, none of which appears on
-# `A4.7`; it carries a different headline; and it is where the review's
-# experimental comparisons live. `A4.7` keeps Section 4.1's two single-component
+# `A4.7`; it carries a different headline; and it is where the review prints
+# measured numbers in its text, apart from one pure-component selectivity (1.3,
+# Funke et al.). `A4.7` keeps Section 4.1's two single-component
 # fluxes because they are the only place in the review where the single-component
 # flux law produces a printed number.
 #

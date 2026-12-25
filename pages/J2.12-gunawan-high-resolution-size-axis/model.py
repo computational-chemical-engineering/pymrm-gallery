@@ -290,6 +290,8 @@ def march(cr, f_start, h, k, t, scheme="hr", face="inflow", eq=10, nucleation=No
     """
     f_start = np.asarray(f_start, float)
     n = f_start.size
+    if not (h > 0 and k > 0 and t > 0):
+        raise ValueError("needs h > 0, k > 0 and t > 0")
     if face not in ("inflow", "closed", "zero points"):
         raise ValueError("face is 'inflow', 'closed' or 'zero points'")
     if cr.growth([0.0, n * h]).max() * k / h > 1 + 1e-12:

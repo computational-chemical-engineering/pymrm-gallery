@@ -382,7 +382,7 @@ list was applied by a fixer whose tier followed the will-a-metric-move rule.
 |---|---|---|
 | `J1.4` IAST | Mixture adsorption from pure-component isotherms alone; the page checks the equations on model isotherms and leaves the paper's comparisons with experiments out by choice | eleven sympy identities close the derivation chain; IAST ≡ extended Langmuir at equal capacity (below 1e-12); with unequal capacities the extended rule fails the Gibbs loop by 11.9 % and gives 51 times the IAST amount for a trace of the weaker component; eq. (11) misses its `+`, and p. 123 introduces eq. (21) by its own number |
 | `B1.3` Bischoff | How narrow "narrow" is — measured, with each printed claim true under exactly one spread convention | 14.61 % max/min at m = 1.27 vs "about 15%"; the n = 0 kink gives 28.85 % of the upper curve vs "about 30%"; five printed defects incl. eqs. (27)–(28) wrong as printed by 29–41 % in m; Pan & Zhu's "< 1.5 %" cylinder polynomial misses 6× out of sample |
-| `C1.2` Eley–Rideal | The source itself argues the case's name is wrong (Langmuir–Rideal) — the page is about the attribution, built on the L-H law imported from C1.1 | all eleven printed limiting-order claims verified symbolically; "maximum for c_A = K_A" is dimensionally inconsistent (condition: K_A c_A = 1 + K_B c_B); on H&W's founding dataset the impact law misses by 27.4 % vs a 16.8 % floor, and ONLY hydrogen's decade-wide span carries that discrimination — the two-factor claim on three metadata surfaces was the verifier's main catch |
+| `C1.2` Eley–Rideal | The source itself argues the case's name is wrong (Langmuir–Rideal) — the page is about the attribution, built on the L-H law imported from C1.1 | all eleven printed limiting-order claims verified symbolically; "maximum for c_A = K_A" is dimensionally inconsistent (condition: K_A c_A = 1 + K_B c_B); on H&W's codimer dataset the impact law misses by 27.4 % vs a 16.8 % floor, and ONLY hydrogen's decade-wide span carries that discrimination — the two-factor claim on three metadata surfaces was the verifier's main catch |
 | `B2.1` Voorhies | The origin of C = A tⁿ, tested on what it prints: feed-rate independence survives its own tables | feed-rate exponent −0.116…+0.034 across ten groups vs −0.95…−1.18 for carbon-on-feed, at the rounding floor; but the two columns are tied by a constant implied W/U, so each table is ONE test; eq. (5) re-derived exactly; "K = constant (= A²)" off by exactly 2; n itself transcribed, never tested (both tables sit at θ = 120 min) |
 
 Carry-forward lessons from the four: (1) both pre-dispatch table-vs-figure
@@ -442,9 +442,10 @@ whose stated identity is "printed defects reported, never repaired" had
 
 `E1.1` also carries the standing warning about borrowed data: its four headline
 ratios are **Lewis, Gilliland and Bauer's** particles, not the authors' own, and
-that caveat now leads every file because it is load-bearing — refitting on
-Toomey & Johnstone's own beads gives 2.048 / 0.928 / 0.465, a 4.4× spread
-straddling 1, which cannot fix even the sign. Verification found the caveat
+that caveat now leads every file because it is load-bearing. Toomey &
+Johnstone's own beads do not test the ratio: a refit has only three or four
+legible cells per bead, and the lines the authors draw for these beads give
+1.02 / 0.99 / 1.01 and appear to be drawn through the calculated `u_mf`. Verification found the caveat
 buried in two files and absent from `README.md` entirely.
 
 `A3.5` first called the film temperature a convention that neither part states. Part I
@@ -489,7 +490,7 @@ structural and now supports nothing.
 | `A3.1` Whitman two-film | His own "confirmation" does not test the two-film structure | deleting the liquid film moves the prediction *closer* (+0.054 %); headline was floating-point round-off, now analytic |
 | `A3.3` Danckwerts renewal | The √D exponent is not testable from this paper | both fits have zero residual **by construction**; a real test needs a factor 1.53 in D |
 | `A3.6` Calderbank–Moo-Young | Three misprints proved in the F2.3 order | eq. (6) cannot produce eq. (7); citation read past a text layer claiming "1981, vol 19" |
-| `A3.7` van 't Riet | Eqs. 8/9 **originate** in this review; one exponent of four is unsupported | the fixer's diameter-for-height bug became the page's best break row |
+| `A3.7` van 't Riet | Eqs. 8/9 **originate** in this review; the ionic `v_s` term can be deleted for 26 %, inside the review's own 20-40 % accuracy | the fixer's diameter-for-height bug became the page's best break row |
 | `A3.8` Onda | A structural ceiling (2/3, 0.800) that two of his own six exponents violate | thirteen of the fourteen constants verified across two separate typesettings in the same PDF |
 | `A3.12` Yagi–Kunii | "Two independent tabulations" were one reading — 0.000000 % thrice | γ is identifiable after all; figure review still owed (see decisions page) |
 | `A3.15` Graetz 1882 | His 3-constant calibration cannot fail; computing the constants breaks it | the three fitted runs then differ by 15.6 % between the lowest and the highest flow, 6.5σ on the widest error budget; among the runs never fitted the spread rests on the lowest head, with two consistent runs. The cause is open |
@@ -498,10 +499,10 @@ structural and now supports nothing.
 | `B1.7` Mears criteria | Passing three criteria at once still admits **11.15 %** | every extremum root-found after two rounds of grid-limited numbers |
 | `B2.2` Froment–Bischoff coking | The profile diagnostic gets an amplitude; 3 printed claims corrected | Voorhies exponents 0.38 to 0.7 not reached by parallel-exponential (at least 1) while the coking reaction is not deactivated; all five passed when it is |
 | `B3.2` Grain model | The quasi-steady model is **exactly integrable** (not in the paper), by a published transformation: Problem 4.2 of Froment, De Wilde and Bischoff (2011) | E.P./ℓ = √(6X(θ)), lag Δ = 1/4 + g/30; diffuse zone 0.295 cm from printed constants |
-| `C1.1` LHHW (Hougen & Watson) | A 1946 worksheet error diagnosed: one corrupted Σ(R·p_S) behind 8 rows | ±8.44 % is 16.9 % in rate space; d vs h structurally inseparable at this design |
+| `C1.1` LHHW (Hougen & Watson) | A worksheet slip in the printed tables diagnosed: one corrupted Σ(R·p_S) behind 8 rows | ±8.44 % is 16.9 % in rate space; d vs h not separated: the two forms are close and the scatter of the 40 runs hides the difference |
 | `C1.3` Mars–van Krevelen | **Every tabulated number is SO₂**; the aromatic rate constants are in figures only | the authors' own discussion disclaims mechanistic proof; converter split 23.6:76.4 vs 23:77 |
 | `C2.10` Froment o-xylene | Hot spots reproduced; the padded bracket unpadded | 2-D runaway 0.008 °C *outside* the paper's bracket — reported, not padded; covers `D3.4` |
-| `H1.9` M–S membrane mixture | Data discriminate decisively between models and agree with neither | Funke +4.3 %, Bakker 3.38×; without exchange terms 31× low |
+| `H1.9` M–S membrane mixture | At the review's diffusivity ratio the data favour finite exchange; neither model agrees with them | Funke mixture +4.3 %, but his pure components 5.7× out; Bakker 1.28× and 3.4×; without exchange terms 31× and 11× low |
 
 ### Added 2026-08-02 to 08-03 — six pages
 
@@ -511,7 +512,7 @@ structural and now supports nothing.
 | `A1.6` Wen & Yu u_mf | Where 33.7 and 0.0408 come from, and what they cost | Held out against Geldart's 21 velocities: −17.4 %; at *his* voidage the reference balance is +58 % — worse than what it judges |
 | `A2.5` Edwards–Richardson | How much of a fitted dispersion coefficient is the grid | **experimental** — 55 points digitised by computing and *erasing* the printed curve; null baseline 30.3 % |
 | `A1.8` Gas–solid drag closures | Two closures agreeing in both limits and not in between | Factor **1.73** at Re_m = 4.09 where the limits are 1.192 and 0.957 |
-| `A4.7` Zeolite micropore M–S | Which diffusivity is constant under weak and under strong confinement | 8 printed targets, worst 0.78 %; the factor-of-two confirmed out-of-sample on CH₄ |
+| `A4.7` Zeolite micropore M–S | Which diffusivity is constant under weak and under strong confinement | 7 printed targets, worst 0.78 %; three more do not follow from eq. (23), because the review halves D_z in its running text; its CH₄ example confirms the factor of two out of sample |
 | `B1.2` Aris (repair) | No rescaled modulus explains Table 1's two cells | 0.197 needs Λ×0.961, 0.100 needs ×0.974 — two slips, and the page says it is an inference |
 
 ### Added 2026-07-31 to 08-02 — twenty pages
@@ -889,19 +890,15 @@ live; park blocked cases with a `resume:` block, never wait.
    (the canonical class is LIVE as of 2026-08-05/06 — four monographs on disk,
    per-case verdicts in `papers-inventory.yaml`; then the ACS/Wiley/Elsevier
    batches; `C2.5` by title, not DOI).
-   **New, and it is about pymrm rather than the gallery: there is no
-   pure-outflow boundary condition in the library.** Found while building
-   `A2.4`, where the tank count is a physical parameter rather than a mesh
-   parameter. The nearest available bc, zero-gradient, makes
+   **A chain of tanks needs `{"outflow": True}` at its exit.** The tank count of
+   `A2.4` is a physical parameter, not a mesh parameter, and a stirred tank
+   discharges its own contents. The zero-gradient condition makes
    `construct_convflux_upwind` reconstruct the exit face to second order as
-   `(9 C_N − C_{N−1})/8` — correct for a discretised PDE, a *modelling* error
-   here. It costs 5.9 % at N = 2 and 3.8 % at N = 4, decaying as N^−0.87, which
-   makes it indistinguishable from ordinary discretisation error unless you know
-   to look. `A2.4` derives an exact workaround (suppress the boundary flux with
-   `b=1, d=0`, then add the outflow as a `construct_coefficient_matrix` sink on
-   the last cell), but it had to be derived. Worth a bc kind, or at minimum a
-   documented recipe, in pymrm itself — not actioned here, since that is a
-   different repository.
+   `(9 C_N − C_{N−1})/8`: correct for a discretised PDE, a *modelling* error here.
+   It costs 5.9 % of the outlet concentration at N = 2 and 3.8 % at N = 4 (first
+   order, k t̄ = 2), decaying as N^−0.87, which looks like ordinary discretisation
+   error unless you know to look. `A2.4` also builds the same exit by hand and
+   shows that the two are the same operator.
 3. **Dashboards**: regenerate with `python scripts/dashboards.py` (never
    commit base64 payloads) and republish to the maintainer's two existing
    artifact URLs — they are pinned in the session-start prompt and in

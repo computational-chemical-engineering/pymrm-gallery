@@ -4927,6 +4927,35 @@ models:
       temperature profiles and the gas volume of the runs are not printed; the page's choices are labelled.
     related: [C2.11, C2.13, C2.10, C2.8, D3.5, D3.8]
 
+  - id: C2.18
+    slug: ng-dimethyl-ether-two-catalysts
+    title: "Ng, Chadwick and Toseland (1999): dimethyl ether from synthesis gas over two catalysts, and how to read K3 in Table 1"
+    description: >
+      The rate law of Ng, Chadwick and Toseland for methanol and dimethyl ether from synthesis gas over a methanol catalyst and
+      gamma-alumina in a perfectly mixed reactor at 250 degrees C and 50 bar. K3 of Table 1 has the temperature constant that Vanden Bussche and
+      Froment print for the root of the hydrogen adsorption constant. Read so, one fitted catalyst mass per flow returns the paper's simulated lines
+      of four figures within 2 <!-- claim: f345_root --> points of yield; its number put under the root of Eq. 8 does not. The result holds with one published set of
+      equilibrium constants, and the measured points do not decide between the readings. The page also gives the gain from the second catalyst against the CO2, hydrogen and helium in the feed.
+    section: C
+    status: published
+    page: pages/C2.18-ng-dimethyl-ether-two-catalysts/
+    tier: T1
+    priority: P1
+    structures: [S1]
+    phases: [gas-solid]
+    predicts: [methanol yield, dimethyl ether yield, outlet composition, approach to equilibrium]
+    pymrm_api: [newton, NumJac, find_roots]
+    reference:
+      authors: ["Ng, K. L.", "Chadwick, D.", "Toseland, B. A."]
+      year: 1999
+      container: "Chemical Engineering Science 54, 3587-3592"
+      doi: 10.1016/S0009-2509(98)00514-4
+    data: {tier: 4, method: digitised, status: partial, note: "Table 1 typed from the page image; the lines and symbols of Figs. 1 to 5 digitised, the methanol and ether symbols of Fig. 4 left out"}
+    note: >
+      Read from the page images. Units of the constants, the equilibrium constants, the catalyst mass and the basis of the space velocity are not
+      printed; the choices are labelled. The page takes the units of the dehydration law from Bercic and Levec (1992, 1993), both read; the paper does not say that it kept them.
+    related: [C2.4, C2.5, C2.21, D3.3]
+
   - id: C2.8
     slug: sundaram-froment-thermal-cracking
     title: "Sundaram and Froment (1977): steam cracking, does the superposed mixture scheme follow from the single-feed fits?"
@@ -5072,7 +5101,7 @@ models:
       Graaf et al. (1986), not consulted; the page uses the forms quoted by
       Vanden Bussche and Froment (1996), page C2.5. D3.3 imports GraafKinetics.
     page: pages/C2.4-graaf-methanol-synthesis/
-    related: [C1.1, C2.1, C2.5, D3.1, D3.3, C2.21]
+    related: [C1.1, C2.1, C2.5, D3.1, D3.3, C2.21, C2.18]
 
   - id: C2.5
     slug: vandenbussche-froment-methanol-co2-route
@@ -5110,7 +5139,7 @@ models:
       Heats and heat capacities are not printed; the page reads them from the
       NIST WebBook and tests the alternatives.
     page: pages/C2.5-vandenbussche-froment-methanol-co2-route/
-    related: [C2.1, C2.10, C1.1, C2.19, C2.4, D3.3, C2.21]
+    related: [C2.1, C2.10, C1.1, C2.19, C2.4, D3.3, C2.21, C2.18]
 
   - id: C2.19
     slug: franckaerts-froment-ethanol-dehydrogenation
@@ -5199,7 +5228,7 @@ models:
     note: >
       Read from the page images. Nestler et al. (2020), Chemical Engineering Journal 394, 124881, prints the constants of Graaf (1990) and Henkel (2011), which were
       not consulted. The Seidel law is used as corrected in Chemical Engineering Science 223, 115724 (2020).
-    related: [C2.4, C2.5, C2.19, D3.3]
+    related: [C2.4, C2.5, C2.19, D3.3, C2.18]
 
   - id: C2.22
     slug: todic-fischer-tropsch-carbon-balance
@@ -5928,7 +5957,7 @@ models:
       on the rate law: 0.0031 <!-- claim: r5_g90_Delta --> with the 1990 constants of Graaf's group, 0.00075 <!-- claim: r5_vbf_Delta --> with the rate law of page C2.5. VB's MBAR, RFR and STAR results
       are quoted, not computed.
     page: pages/D3.3-methanol-quasi-isothermal-tube/
-    related: [C2.4, D3.5, D3.7, D3.1, C2.5, I1.7, C2.21]
+    related: [C2.4, D3.5, D3.7, D3.1, C2.5, I1.7, C2.21, C2.18]
 
   - id: D3.5
     slug: ethylene-oxide-multitubular-runaway
@@ -11392,8 +11421,9 @@ models:
       article follow with an rms deviation of 0.8 % <!-- claim: c4_rms_least_drawn --> to 1.5 % <!-- claim: c4_rms_most_drawn --> if RT in the
       whole exponent of the hydrogen equilibrium is taken at the reduction temperature. At the oxidation temperature, as the equation is printed,
       the same batch needs 2.8 <!-- claim: c6_least --> to 8.5 <!-- claim: c6_most --> times as much steam (reduction at 1500 °C, swing 500 °C,
-      95 % of the oxidation, final oxygen pressure 1e-5 to 0.1 bar), and the best cycle stops the oxidation earlier or has a
-      larger temperature swing than the paper finds. A transient bed shows how much of both gases is saved when they cross the ceria without mixing.
+      95 % of the oxidation, final oxygen pressure 1e-5 to 0.1 bar), and with the paper's costs and heat recovery and
+      reduction at 1400 to 1600 °C the best cycle stops the oxidation earlier at the same swing, or has a larger swing at the same end of
+      the oxidation, than the paper finds. A transient bed shows how much of both gases is saved when they cross the ceria without mixing.
     section: J
     status: published
     page: pages/J7.1-bulfin-ceria-steam-and-sweep-demand/

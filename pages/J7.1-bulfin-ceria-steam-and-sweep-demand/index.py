@@ -17,7 +17,7 @@
 # %% [markdown]
 # ---
 # title: "Bulfin et al. (2015): how much steam and sweep gas a ceria cycle needs"
-# description: "The efficiency of a two-step ceria cycle from the equilibrium equations of Bulfin et al. The efficiency curves of the article follow with an rms deviation of 0.8 to 1.5 % if RT in the whole exponent of the hydrogen equilibrium is taken at the reduction temperature. At the oxidation temperature, as the equation is printed, the same batch needs 2.8 to 8.5 times as much steam (reduction at 1500 °C, swing 500 °C, 95 % of the oxidation, final oxygen pressure 1e-5 to 0.1 bar), and the best cycle stops the oxidation earlier or has a larger temperature swing than the paper finds."
+# description: "The efficiency of a two-step ceria cycle from the equilibrium equations of Bulfin et al. The efficiency curves of the article follow with an rms deviation of 0.8 to 1.5 % if RT in the whole exponent of the hydrogen equilibrium is taken at the reduction temperature. At the oxidation temperature, as the equation is printed, the same batch needs 2.8 to 8.5 times as much steam (reduction at 1500 °C, swing 500 °C, 95 % of the oxidation, final oxygen pressure 1e-5 to 0.1 bar), and with the paper's costs and heat recovery and reduction at 1400 to 1600 °C the best cycle stops the oxidation earlier at the same swing, or has a larger swing at the same end of the oxidation, than the paper finds."
 # categories: [sec:J, struct:S4, struct:S5, struct:S10, tier:T1, data:tier4]
 # date: 2026-12-24
 # ---
@@ -146,7 +146,7 @@ def say(text, **v):
 # $$-\frac{\Delta G_{ws}(T_{ox}) + \frac12 R T_{ox}\ln P_{O_2}(\delta,T_{ox})}{R\,T}, \qquad T = T_{ox}\ \text{as printed.}$$
 #
 # "**As drawn**" below is this expression with $T = T_{rd}$: the whole exponent of Eq. 22 times $T_{ox}/T_{rd}$. It is a form that the
-# drawn curves follow (R3); R4 shows what it gives for ceria in equilibrium with pure steam.
+# drawn curves follow (R3); R4 compares the two forms near complete oxidation.
 #
 # **Printed equations that are used in another form here.**
 #

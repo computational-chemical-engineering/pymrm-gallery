@@ -106,13 +106,13 @@ validation:
     THE ONE REAL DISAGREEMENT, and the only quantity here that carries the
     reconstructed thickness at all - through delta^2. Grid-refined UNDER THE
     TRANSIENT (n_z = 30/60/120/240; the steady grid study refines a smooth
-    profile and does not cover a moving front), the methane flux peaks at
-    0.6583 s against the printed 0.73 s, -9.8 %, and the peak height at 0.4452
-    against the printed 0.44, +1.2 %. Both the height's SIGN and the time's
-    magnitude are grid artefacts at n_z = 30, where an earlier version of this
-    page stopped: there the pair read -1.5 % and -0.8 %. Closing the time needs
-    delta +5.3 %, which nothing else on the page forbids, because nothing else
-    on the page contains delta. Reported as an open tension; nothing adjusted.
+    profile and does not cover a moving front), at the production time step, the
+    coarsest of three, the methane flux peaks at 0.6583 s against the printed
+    0.73 s, -9.8 %, and at the finest time step tried -11.7 %. The peak height is
+    0.4452 against the printed 0.44, +1.2 %, at the production step. Closing the
+    time needs delta +5.3 % to +6.4 %, which nothing else on the page forbids,
+    because nothing else on the page contains delta. Reported as an open tension;
+    nothing adjusted.
   henry_selectivity: >
     NOT REPRODUCED, and this is the page's main printed-value finding. The
     dual-site Henry coefficients of Table 1, H_i = sum_s Theta_sat,s b_s, give
@@ -183,9 +183,9 @@ caveat: >
 
   Two printed defects were found on the mixture side and neither is repaired
   silently: eq. (37) is printed as "L_ij = L_ij" in the sentence stating that
-  the Onsager reciprocal relations require [L] to be symmetric, where it must be
-  L_ij = L_ji (nothing on the page uses eq. 37 - the Onsager matrix is never
-  formed); and the caption of Fig. 21 prints "Theta_1,sat = 22 and
+  the Onsager reciprocal relations require [L] to be symmetric, where L_ij = L_ji
+  is meant (the solves do not use eq. (37); with Theta_sat written separately, as
+  in eq. (36), the matrix that reciprocity makes symmetric is Theta_i,sat L_ij); and the caption of Fig. 21 prints "Theta_1,sat = 22 and
   Theta_1,sat = 13" where the second subscript must be 2. The second is NOT a
   repair by inference, because the running text of Section 3.4 supplies the same
   pair correctly; it is recorded in the parameter file's row note. Both readings

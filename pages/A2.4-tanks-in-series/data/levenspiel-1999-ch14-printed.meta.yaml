@@ -118,9 +118,7 @@ validation:
   cross_checks: >
     No other gallery page's dataset is loaded by this page, so no cross-page
     reconciliation applies. A2.8 (Zwietering) uses Erlang RTDs of N equal tanks
-    and states in its own caveats that "A2.4 is not built, so the RTDs used here
-    have no page of their own"; A2.8 publishes no RTD dataset and none is
-    borrowed here. The relation between this model and the axial-dispersion model
+    and publishes no RTD dataset, so none is borrowed here. The relation between this model and the axial-dispersion model
     of A2.1/A2.3/A2.5/A2.6 is derived on this page independently, from the upwind
     scheme's numerical diffusion. Chapter 14 does print such a rule - on
     Fig. 14.7, book p. 327 - and it is inverted; the page's derived rule and the
