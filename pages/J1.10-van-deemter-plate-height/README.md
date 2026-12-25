@@ -2,7 +2,7 @@
 
 **Catalog ID:** `J1.10` · **Section:** J · **Tier:** T0 · **Priority:** P1 ·
 **Structures:** `S4` (1-D transient PDE) · **Data tier:** 6 (the source's own
-four printed tables, transcribed; **no figure digitised**)
+four printed tables, transcribed; **no figure digitised**, two values read by eye from Fig. 12)
 
 A chromatographic column carries a mixture past a material that holds each
 component back for a different time; on the way each band widens, and the plate
@@ -14,7 +14,7 @@ their steps from the Gaussian band to the formula, and also solves the material
 balance of the column numerically without using the formula. **If the
 exchange rate is proportional to the distance from equilibrium, as the paper
 assumes, the derivation holds, but the constants are uncertain: for the
-gas-liquid columns they rest on 36 <!-- claim: table4_n_plate_heights --> plate heights, and the two fits to one column
+gas-liquid columns they rest on 36 <!-- claim: table4_n_plate_heights --> plate heights, and the paper's two fits to one column
 give a different $A$ (0.3 and 0.8 mm) where the theory requires the same.**
 
 Reproduces J. J. van Deemter, F. J. Zuiderweg and A. Klinkenberg, "Longitudinal
@@ -35,7 +35,9 @@ is the gas-liquid plate heights of eqs. (54) and (55), which the paper says were
 obtained by Keulemans (p. 273). All four are
 transcribed; the two that carry the plate height are 3 and 4.
 
-**No point was taken off any figure.** The ambiguous readings were settled by
+**Apart from two values read by eye from Fig. 12, no point was taken off any figure.** The two
+values (the n-butane points at 3.4 and 3.5 mm/s) are used in one comparison, in section 4 of the
+notebook. The ambiguous readings were settled by
 arithmetic constraints the tables impose on themselves (the doubling series of
 Table 2's velocities, the constant column length $nH$ and the particle diameter
 $H/(H/d_p)$ of Table 3); the readings in Table 4 that Figs. 11 and 13 were
@@ -75,7 +77,12 @@ measurement of either constant.
   outlet must be far downstream of the second station): swapping a Danckwerts
   inlet for a Dirichlet one moves $H$ by below 1e-5 <!-- claim: pymrm_bc_insensitivity -->
   relative (a bound, because it is a difference of two nearly equal plate
-  heights), while the same swap read from one station is not cancelled.
+  heights), while the same swap read from one station is not cancelled. In closed
+  form, for this column (50-100 mesh, 0.091 mm/s) and with the mean and variance of the
+  inlet pulse subtracted, a Danckwerts inlet makes a plate height read from one station
+  -7.5e-4 <!-- claim: single_station_entrance_err_600mm --> from eq. (38) at 600 mm
+  and -2.2 % <!-- claim: single_station_entrance_err_20mm --> at 20 mm; a Dirichlet
+  inlet makes none.
 
 - **A refinement study with a known answer.** First-order upwind adds $uh/2$ of
   numerical dispersion, so switching the limiter off must shift $H$ by *exactly
@@ -99,8 +106,11 @@ measurement of either constant.
   five varying-flow rows gives $\lambda$ = 2.99 <!-- claim: lambda_from_table3 -->
   against the printed 3 (0.24 % <!-- claim: lambda_from_table3_rel_dev -->) and
   $D_{II}$ = 1.35e-10 <!-- claim: DII_from_table3_m2s --> m² s⁻¹ against the
-  printed "$1.3\times10^{-10}$" (3.7 % <!-- claim: DII_from_table3_rel_dev -->). The
-  extraction is **almost independent of $D_I$**, for which the paper gives only
+  printed "$1.3\times10^{-10}$" (3.7 % <!-- claim: DII_from_table3_rel_dev -->). One
+  standard error of the five-row fit is 0.4 <!-- claim: lambda_from_table3_se --> in
+  $\lambda$ and 7 % <!-- claim: DII_from_table3_se_rel --> in $D_{II}$, and the two
+  errors are linked (correlation -0.75 <!-- claim: table3_fit_error_correlation -->).
+  The extraction is **almost independent of $D_I$**, for which the paper gives only
   "about 10 times" $D_{II}$: it moves only 1.8 % <!-- claim: DII_D_I_sensitivity --> as
   $D_I$ is swept twofold and then removed altogether. One pair of constants does not
   describe all particle sizes: the paper lets $\lambda$ vary with the size (p. 282).
@@ -112,18 +122,25 @@ measurement of either constant.
   comes back at 3.333e-8 <!-- claim: eq56_coefficient --> against the printed
   "$3.3\times10^{-8}$".
 
-- **Table 1's `calc` column, every value, and what it really pins.** The column
-  depends on one number, $v\sqrt n = \Delta S_0/4$, and the printed values pin
-  $\Delta S_0$ to the window from 166.0 <!-- claim: table1_dS0_window_lo_ml --> to
-  167.4 <!-- claim: table1_dS0_window_hi_ml --> ml (edges in closed form from
+- **Table 1's `calc` column, every value, and what it gives.** The column
+  depends on one number, $v\sqrt n = \Delta S_0/4$. If the authors evaluated eq. (20)
+  and rounded, the printed values give $\Delta S_0$ = 166.0 <!-- claim: table1_dS0_window_lo_ml -->
+  to 167.4 <!-- claim: table1_dS0_window_hi_ml --> ml (edges in closed form from
   eq. (20)), above the paper's own "$\sim$ 165 ml", which is written with a tilde
-  and is therefore not a defect, merely less precise than its own consequences.
+  and is therefore not a defect. If they read Fig. 3 to a hundredth (the paper says that the
+  calculation of the plate number is "most easily performed with the aid of Figs. 3 and 4", p. 276), the
+  window is 164.1 <!-- claim: table1_dS0_window_wide_lo_ml --> to
+  169.5 <!-- claim: table1_dS0_window_wide_hi_ml --> ml and contains the paper's
+  "$\sim$ 165 ml".
 
 - **Table 3 rebuilt from Table 2 by the paper's two routes.** Median deviation
   2.1 % <!-- claim: table3_n_median_rel_dev --> over the printed endpoints; split
   **by route**, the height route (median 1.6 % <!-- claim: table3_n_median_height_route -->)
-  beats the width route (2.2 % <!-- claim: table3_n_median_width_route -->), as it
-  must, because Table 2's widths are printed as integers and $n$ goes as $1/w^2$.
+  is closer than the width route (2.2 % <!-- claim: table3_n_median_width_route -->).
+  The rounding of Table 2 alone allows the height route a smaller range of $n$ than
+  the width route in 7 <!-- claim: table3_rounding_favours_height_rows --> of the nine
+  rows, and it does not explain the largest deviation of the height route, which is
+  4.3 <!-- claim: table3_height_dev_over_rounding_max --> times the ± range that this rounding allows it.
   The printed pair is in ascending order, so route and endpoint are not the same
   split: Fig. 8's own printed labels fix low = height for the 50-100 mesh row, and
   the page prints the rows where the two routes invert.
@@ -158,7 +175,11 @@ measurement of either constant.
 Not the plate height: eq. (38) is exact for this model and the page proves it
 twice. What it adds is a number for the paper's own *unquantified* condition.
 Eqs. (33)/(34) hold "for locations $z$ much larger than both $2D/u$ and
-$F_Iu/\alpha$", and how much larger is never said.
+$F_Iu/\alpha$", and how much larger is not said there. The nearest number is in the
+plate theory, which uses the Gaussian for "say $S'/v > 100$" (p. 274), about 100
+plates. At 100 plates the skewness of this model is
+0.24 <!-- claim: skewness_100_plates_min --> to
+0.34 <!-- claim: skewness_100_plates_max --> for the nine conditions of Table 3.
 
 Because the cumulants of a linear column are exactly additive in $z$, $\kappa_3$
 and $\kappa_4$ per unit length give the skewness and excess kurtosis of a column
@@ -185,8 +206,8 @@ has no such problem: it is grid-limited and barely moves with $\Delta t$.
 ## What the page cannot conclude
 
 - **Nothing about whether eq. (53) is right.** Its constants were fitted to the
-  points it is compared with. The paper has two checks that do not need the film
-  thickness: the slope ratio, which its fit passes (1.6 against
+  points it is compared with. Two of the paper's checks compare the two gases on Celite
+  and do not need the film thickness: the slope ratio, which its fit passes (1.6 against
   1.448 <!-- claim: slope_ratio_theory -->), and an equal eddy term for both gases,
   which its fit fails (0.3 against 0.8 mm). Free fits decide neither: they give a
   slope ratio of 1.4 <!-- claim: celite_slope_ratio_free --> ± 0.4
@@ -194,7 +215,14 @@ has no such problem: it is grid-limited and barely moves with $\Delta t$.
   0.6 <!-- claim: celite_A_gap_mm --> ± 0.5 <!-- claim: celite_A_gap_se_mm --> mm apart
   (one standard error, unweighted). The source is not consistent on two of the
   n-butane points: at `3.4` and `3.5` mm/s Table 4 and Fig. 11 have `2.7` mm, and
-  Fig. 12 has about `3.4` and `3.5` mm. The page uses Table 4.
+  Fig. 12 has about `3.4` and `3.5` mm. These are the same numbers as the two velocities, so a
+  plotting slip is possible; the cause is not established. The page uses Table 4. With the two values of
+  Fig. 12 the free eddy terms are 0.0 <!-- claim: celite_A_gap_fig12_mm --> ± 0.5
+  <!-- claim: celite_A_gap_fig12_se_mm --> mm apart and the slope ratio is
+  2.1 <!-- claim: celite_slope_ratio_fig12 --> ± 0.8 <!-- claim: celite_slope_ratio_fig12_se -->,
+  so the gap between the free eddy terms depends on which of the two sets is right. The n-butane fit
+  has the same rmse with either set of values, 0.21 <!-- claim: celite_n_butane_rmse_fig12_mm -->
+  and 0.21 <!-- claim: celite_n_butane_rmse_table4_mm --> mm, so the fits do not tell which values are right.
 - **Nothing about the transfer coefficients, eqs. (44) and (50).** They are used as
   printed, with the factors $\pi^2$ for a sphere and $\pi^2/4$ for a film. For the
   plate height, diffusion in a sphere or a film gives `15` and `3` instead (`J1.5`).
@@ -245,3 +273,8 @@ data/          four tables + the printed scalars, each with a provenance sidecar
 - 2026-12-23: said that the difference of two stations cancels every exit effect. It cancels only what happens before the first station; the second station must be well upstream of the outlet.
 - 2026-12-23: the reuse advice offered `Column` for Rosen's breakthrough (`J1.7`), which is diffusion in spheres, and for a simulated-moving-bed section, which does not start empty; and it put capillary columns three orders of magnitude from "these columns" with ranges that mixed in the ion-exclusion column.
 - 2026-12-23: said that the paper states that its constants were read off graphs (it does not say how they were found), that it gives nothing on $D_I$ of the ion-exclusion system (it says about 10 times $D_{II}$), that the appendix restates the same two conditions (it has three), and that Table 3's second determination cannot be reproduced because of eq. (21) (only the printed equation is wrong, Fig. 4 is right); and printed $D_{II}$ as `1.34e-10` for `1.35e-10`.
+- 2026-12-25: said that a one-station plate height is only slightly out "because a Danckwerts inlet happens to put very little of an entrance effect into the first two moments here". A Danckwerts inlet adds an entrance effect to the one-station reading, -7.5e-4 <!-- claim: single_station_entrance_err_600mm --> from eq. (38) at 600 mm and -2.2 % <!-- claim: single_station_entrance_err_20mm --> at 20 mm in closed form; a Dirichlet inlet adds none. The one-station run in the break table has a small error because its grid error has the opposite sign and is somewhat larger than the entrance effect.
+- 2026-12-25: said "These constants hold for the 50-100 mesh rows only". Only the value of $\lambda$ does; the paper lets $\lambda$ vary with the particle size and keeps one $D_{II}$ (the dashed lines of Fig. 9 run parallel to the solid line).
+- 2026-12-25: said that the pymrm run "is the only thing on the page that can test eq. (38) without using eq. (38)". The Laplace cumulants give $H$ without using eq. (38) as well.
+- 2026-12-25: said "The 50-100 / 0.091 row is the worst of the nine". It is the worst for the height route only; the width route deviates more on other rows.
+- 2026-12-25: said that the height route must beat the width route because Table 2's widths are integers (the rounding favours it in 7 <!-- claim: table3_rounding_favours_height_rows --> of the nine rows only), that the intercept and the slope of the fit of eq. (49) are independent (their errors have a correlation of -0.75 <!-- claim: table3_fit_error_correlation -->), and that the smallest break is 1 times the error of its baseline (it is 0.1 times).

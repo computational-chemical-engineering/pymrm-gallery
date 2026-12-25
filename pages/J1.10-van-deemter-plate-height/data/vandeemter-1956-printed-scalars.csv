@@ -49,8 +49,8 @@ lambda_200_400,8,-,282,result,8 for 200-400 mesh,
 lambda_50_100,3,-,282,result,3 for 50-100 mesh,
 lambda_20_40,0,-,282,result,practically zero for 20-40 mesh,
 nv_ion_exclusion,70,ml,280,input,70 ml,"effective column volume, Table 2 footnote"
-n_fig8_height,240,-,280,result,240,"Fig. 8 height curve"
-n_fig8_width,277,-,280,result,277,"Fig. 8 width curve"
+n_fig8_height,240,-,281,result,240,"Fig. 8 height curve"
+n_fig8_width,277,-,281,result,277,"Fig. 8 width curve"
 delta_S0_glc,165,ml,278,input,~ 165 ml,"extrapolation of the Delta values to zero feed volume"
 nv_glc,1055,ml,278,result,~ 1055 ml,"via eq (26)"
 n_glc,650,-,278,result,650,"via eq (24); the *calc column of Table 1"
