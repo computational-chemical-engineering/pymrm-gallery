@@ -8768,6 +8768,43 @@ models:
     data: {tier: 6, method: table, status: complete}
     related: [J1.5, J1.6, J1.8, J3.48]
 
+  - id: J1.8
+    slug: grm-labelled-protein-breakthrough
+    title: "How early a labelled protein leaves an ion-exchange column depends on the column (model of von Lieres and Andersson, 2010)"
+    description: >
+      The general rate model of an ion-exchange column (axial flow and dispersion, film, diffusion in the bead,
+      steric mass-action isotherm) for native lysozyme with one labelled molecule per hundred, with the printed
+      parameters of von Lieres and Andersson. The label binds less and breaks through earlier. The page compares the
+      printed column with the ideal one, where so little label leaves almost together with the native protein, and shows
+      that the ratio of the areas above the two curves is the same in both. It checks the model against the outlet curves of the
+      paper's Fig. 3. A calculation for a hypothetical column, no measurement.
+    section: J
+    status: planned
+    tier: T1
+    priority: P1
+    structures: [S4, S8, S10]
+    phases: [liquid-solid]
+    predicts:
+      - breakthrough of a native and a labelled protein in an ion-exchange column with resolved beads
+      - the area above a label's breakthrough curve, from the isotherm at the feed
+      - the label's front in the ideal column from the jump conditions, salt included
+    reference:
+      authors: ["von Lieres, E.", "Andersson, J."]
+      year: 2010
+      container: "Computers & Chemical Engineering 34, 1180-1191"
+      doi: 10.1016/j.compchemeng.2010.03.008
+    origin_not_consulted:
+      - authors: ["Teske, C. A.", "von Lieres, E.", "Schröder, M.", "Ladiwala, A.", "Cramer, S. M.", "Hubbuch, J. J."]
+        year: 2006
+        container: "Competitive adsorption of labeled and native protein in confocal laser scanning microscopy, Biotechnology and Bioengineering 95, 58-66"
+        note: "Not on disk; the origin of the bead and isotherm parameters, used as the 2010 paper prints them."
+    pymrm_api: [ConvFluxTVD, construct_convflux_upwind, construct_grad, construct_div, BlockLayout, NumJac, newton, checks.find_roots]
+    data: {tier: 4, method: digitised, status: complete, note: "Outlet edges of Fig. 3(d) and (g), the paper's own calculated curves"}
+    note: >
+      The unit of the film coefficient is not printed; metres per second reproduces Fig. 3, centimetres or millimetres per second do not.
+      Eqs. 12 and 13 print dc/dr^2 for dc/dr. Column length, porosity, flow, dispersion and film are called hypothetical by the paper.
+    related: [J1.5, J1.7, J1.9, J1.10, J1.19]
+
   - id: J1.9
     slug: rhee-multicomponent-chromatography
     title: "Equilibrium theory / shock-wave"

@@ -1,0 +1,63 @@
+# Page metadata. Validated against models.yaml by scripts/check_metadata.py.
+# models.yaml is canonical; this file must not contradict it.
+id: J1.8
+slug: grm-labelled-protein-breakthrough
+title: "How early a labelled protein leaves an ion-exchange column depends on the column (model of von Lieres and Andersson, 2010)"
+section: J
+status: planned
+tier: T1
+priority: P1
+structures: [S4, S8, S10]
+phases: [liquid-solid]
+
+authors:
+  - name: "PyMRM Gallery contributors"
+    orcid: null
+
+reference:
+  authors: ["von Lieres, E.", "Andersson, J."]
+  year: 2010
+  title: "A fast and accurate solver for the general rate model of column liquid chromatography"
+  container: "Computers & Chemical Engineering 34, 1180-1191"
+  doi: "10.1016/j.compchemeng.2010.03.008"
+  note: >
+    Read from the page images (journal page = PDF page + 1179): Eqs. 1-13 (p. 1182), Eqs. 38a, 38b and Fig. 3
+    (p. 1186), Eqs. 38c, 39, Table 1 and Fig. 4 (p. 1187). The stoichiometric times, the jump conditions of the ideal column
+    and the moments of the linear limit are worked out on this page; no search for other derivations was made.
+    No PDF and no page image is stored in the repository.
+
+origin_not_consulted:
+  - authors: ["Teske, C. A.", "von Lieres, E.", "Schröder, M.", "Ladiwala, A.", "Cramer, S. M.", "Hubbuch, J. J."]
+    year: 2006
+    container: "Biotechnology and Bioengineering 95, 58-66, as cited by von Lieres and Andersson (2010)"
+    note: "Not on disk; the origin of the bead and isotherm parameters, used as the 2010 paper prints them."
+
+pymrm_min_version: "3.4.1"
+runtime_seconds: 279
+datasets:
+  - vonlieres2010-fig3d-load.csv
+  - vonlieres2010-fig3d-wash.csv
+  - vonlieres2010-fig3g-load.csv
+  - vonlieres2010-fig3g-wash.csv
+  - check_values.csv
+
+validation:
+  - "every row of the check table (other programs, no pymrm) agrees within its rtol before the first claim"
+  - "the areas above the outlet curves against the balance of each protein, in four columns"
+  - "mean and variance of the linear limit against closed forms, extrapolated from three levels"
+  - "self-convergence in the axial grid, with one miss of its window printed as a miss"
+  - "each claim that is not an identity has a break row that moves it"
+
+adds: >
+  The transport of the general rate model: ConvFluxTVD, construct_grad and construct_div for the column and the spheres, the film
+  condition with an external bulk value, NumJac for the bead content, newton with bounds, and checks.find_roots. The isotherm, the elimination
+  of the beads, the time stepping and the ideal column are NumPy and SciPy. The model is the paper's.
+
+agreement: >
+  The printed equations with Table 1 give the digitised outlet edges of Fig. 3(d) and (g) within their reading error, during the feed
+  and the washing, once the zero offset of each panel is subtracted. These are calculated curves of the paper, not measurements. The values are printed on the page and checked by CI.
+
+caveats: >
+  A calculation for a column whose length, porosity, flow rate, dispersion and film coefficient the paper calls hypothetical. The unit
+  of the film coefficient is not printed; metres per second fits Fig. 3, which does not fix the value. Binding is at equilibrium.
+  The label with native binding and another diffusivity is the page's own case. All windows were set with planning values known.
