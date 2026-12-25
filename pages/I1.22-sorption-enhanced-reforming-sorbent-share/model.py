@@ -72,6 +72,26 @@ class Kinetics:
                          self.arr("k2", T) * f / h * (o * w - h * d / k3)], axis=-1)
 
 
+# NIST Webbook Shomate coefficients A..H (T/1000 in K; kJ/mol for H), gas phase: CH4 and CO to 1300 K, H2O 500 to 1700 K,
+# CO2 to 1200 K, H2 to 1000 K. The enthalpy relative to 298.15 K is A t + B t^2/2 + C t^3/3 + D t^4/4 - E/t + F - H.
+SHOMATE = {
+    "CH4": (-0.703029, 108.4773, -42.52157, 5.862788, 0.678565, -76.84376, 158.7163, -74.87310),
+    "H2O": (30.09200, 6.832514, 6.793435, -2.534480, 0.082139, -250.8810, 223.3967, -241.8264),
+    "H2": (33.066178, -11.363417, 11.432816, -2.772874, -0.158558, -9.980797, 172.707974, 0.0),
+    "CO": (25.56759, 6.096130, 4.054656, -2.671301, 0.131021, -118.0089, 227.3665, -110.5271),
+    "CO2": (24.99735, 55.18696, -33.69137, 7.948387, -0.136638, -403.6075, 228.2431, -393.5224),
+}
+
+
+def reaction_heats(T):
+    """Heats of reactions 1 to 3 (J/mol) at ``T`` from the heats at 298 K of the paper and the NIST heat capacities."""
+    def dh(sp_, t):
+        a, b, c, d, e, f, _, h = SHOMATE[sp_]
+        t = t / 1000
+        return 1e3 * (a * t + b * t**2 / 2 + c * t**3 / 3 + d * t**4 / 4 - e / t + f - h)
+    return tuple(d0 + sum(n * dh(s_, T) for n, s_ in zip(nu, SPECIES)) for d0, nu in zip(DH, NU))
+
+
 def static_conductivity(T=700.0, d_p=3.57e-4):
     """Static effective conductivity K_z0 (W/(m K)), companion paper Eqs. 3b to 3d."""
     e, beta, phi, gam = 0.35, 0.95, 0.2, 0.667
@@ -113,6 +133,7 @@ class Case:
     rho_heat: float | None = None    # kg/m3 of solid in the heat capacity; None: catalyst plus sorbent
     rho_heat_bare: float | None = None   # the same for the bed without uptake; None: equal beds (CHOSEN)
     isothermal: bool = False
+    printed_flow: bool = False       # heat balance with the flow term as printed in Eq. 8: C_pg d(N T)/dz, without - C_pg T dN/dz
     wall_defect: bool = False        # break row: wall term times 1 - sqrt(dz/L), an error of order 1/2
 
     @property
@@ -176,6 +197,7 @@ class Beds:
         self.dH = np.array([c.dH for c in self.cases])
         self.D = col(lambda c: c.D_z)
         self.iso = col(lambda c: c.isothermal)
+        self.fl = np.tile(1.0 - col(lambda c: c.printed_flow), n)       # 0 for the flow term as printed in Eq. 8
         self.heat = C_PS * col(lambda c: c.rho_cat + c.rho_sorb if c.rho_heat is None else c.rho_heat)
         # Eq. 9 with Pr Re_p k_g = C_pg N d_p and a = 0.5
         self.K = col(lambda c: static_conductivity(700.0, c.d_p) + 0.5 * C_PG * c.F / AREA * (1 + c.ratio) * c.d_p
@@ -270,16 +292,16 @@ class Beds:
         dc = np.repeat(np.tile(self.D / self.t_ref[0, :, 0], self.n + 1), 5) * gy
         j_c = self.div_y @ sp.diags_array(dc, format="csc") @ self.rep @ self.mean @ sp.diags_array(c / th, format="csc")
         j_n = self.div_y @ sp.diags_array(y_f * row, format="csc") @ self.Nf_S
-        # heat: C_pg N dT/dz = C_pg [d(N T)/dz - T dN/dz]
+        # heat: C_pg N dT/dz = C_pg [d(N T)/dz - T dN/dz]; the printed Eq. 8 has C_pg d(N T)/dz only (printed_flow)
         keep = np.tile((1 - self.iso) / self.heat, self.n)
         flow = np.tile(C_PG * self.N0, self.n + 1)
         t_f, div_n = self.up_T @ th + self.up_T_b, self.div_1 @ (flow * nf)
-        g += self.S_Tt @ (keep * (self.div_1 @ (flow * nf * t_f) - th * div_n + self.cond @ th))
+        g += self.S_Tt @ (keep * (self.div_1 @ (flow * nf * t_f) - self.fl * th * div_n + self.cond @ th))
         kp = sp.diags_array(keep, format="csc")
         j_t = kp @ (self.div_1 @ sp.diags_array(flow * nf, format="csc") @ self.up_T
-                    - sp.diags_array(div_n, format="csc") + self.cond)
+                    - sp.diags_array(self.fl * div_n, format="csc") + self.cond)
         j_tn = kp @ (self.div_1 @ sp.diags_array(flow * t_f, format="csc")
-                     - sp.diags_array(th, format="csc") @ self.div_1 @ sp.diags_array(flow, format="csc")) @ self.Nf_1
+                     - sp.diags_array(self.fl * th, format="csc") @ self.div_1 @ sp.diags_array(flow, format="csc")) @ self.Nf_1
         jac = jac + self.S_yt @ (j_y @ self.S_y + j_c @ self.S_T + j_n) + self.S_Tt @ (j_t @ self.S_T + j_tn)
         return g, jac
 
@@ -351,7 +373,12 @@ class Beds:
 
 
 def crossing(t, y, level, after=5.0):
-    """First time after ``after`` at which the step values ``y`` pass ``level`` upwards (linear between steps)."""
+    """First time after ``after`` at which the step values ``y`` pass ``level`` upwards (linear between steps).
+
+    Returns nan when ``y`` is already at or above ``level`` at ``after``, so that the level was passed before it.
+    """
+    if np.interp(after, t, y) >= level:
+        return float("nan")
     up = np.flatnonzero((y[1:] > level) & (t[1:] > after))
     if up.size == 0:
         raise ValueError("the outlet flow does not reach the level before the end time")
@@ -385,6 +412,8 @@ def account(case, t, a, b, t_end=None):
         "extra": float(extra[e]), "held": float(held[e]), "share": float(extra[e] / held[e]),
         "balance": float((held[e] - extra[e] - slipped[e]) / held[e]),
         "rule_half": 1 - at(th, ib) / at(th, ia), "rule5": 1 - at(t5, ib) / at(t5, ia),
+        "rule5_moment": 1 - at(t5, b["X"]) / at(t5, a["X"]),          # E(t) of the paper at one moment, the misuse
+        "late": float(1 - at(0.9 * t[e], held) / held[e]),            # share of the final load still taken up in the last tenth
         "share5": at(t5, extra) / at(t5, held), "load5": at(t5, held) / float(held[e]),
         "H2_per_extra": float(np.trapezoid((a["out"][:, 2] - b["out"][:, 2])[:e + 1], t[:e + 1]) * f / extra[e]),
         "T_out": float(b["T_out"][e]), "T_min": float(b["T_min"][e]),
@@ -456,8 +485,10 @@ def share_limit(T=723.15, ratio=6.0, P=445.7, b=2.36e-4, n=3000):
     Constant temperature and pressure, no dispersion, clean sorbent at the start, filled to the end.
     States leave the bed in the order of the lower convex envelope of q(s), with s the carbon still in
     the gas per methane fed. The capacity of the isotherm cancels, its affinity ``b`` (1/Pa) does not.
-    Warns outside the temperature range of the isotherms.
+    Raises ``ValueError`` for fewer than two H2O per CH4. Warns outside the temperature range of the isotherms.
     """
+    if ratio < 2:
+        raise ValueError("less than two H2O per CH4: complete conversion to CO2 is not possible")
     _check_temperature(T)
     _, k2, k3 = Kinetics.equilibrium(T)
     x0, z0 = equilibrium(T, ratio, P)
@@ -521,7 +552,7 @@ def bed_share(kin, catalyst_g, sorbent_g, F_CH4, ratio, T, P, U0, k, t_end=600.0
     ------
     ValueError
         For masses, feed, ratio or rates that are not positive, a ratio below 2, or an end time at which
-        the bed is not full (outlet CO2 below 99 % of the bed without uptake).
+        the bed is not full (outlet CO2 below 99 % of the bed without uptake, or more than 0.5 % of the final load taken up in the last tenth of the time).
 
     Warns
     -----
@@ -542,6 +573,9 @@ def bed_share(kin, catalyst_g, sorbent_g, F_CH4, ratio, T, P, U0, k, t_end=600.0
     if two[-1]["loaded"] < 0.99:
         raise ValueError(f"the bed is not full at t_end = {t_end:g} s: the outlet carries "
                          f"{100 * two[-1]['loaded']:.1f} % of the CO2 flow of the bed without uptake")
+    if two[-1]["late"] > 0.005:
+        raise ValueError(f"the bed is not full at t_end = {t_end:g} s: it still takes up CO2 "
+                         f"({100 * two[-1]['late']:.1f} % of the final load in the last tenth of the time)")
     r = extrapolated(two[:1], two[1:])[0]
     return {key: r[key] for key in ("extra", "held", "share", "share5", "X_steady", "t_half")}
 
@@ -640,6 +674,22 @@ class MeasuredRun:
         a = area_to(self.t1 if t1 is None else t1, self.x1, end) - area_to(self.t0 if t0 is None else t0, self.x0, end)
         return (a - self.offset * end) / 100 * self.F - self.F * (1 - self.X0) * shift_s / 60
 
+    def share_at(self, t_end, rule=False, delay=True):
+        """Share of the CO2 held at ``t_end`` (min) before any CO2 slips through the bed with sorbent.
+
+        ``rule=True`` gives 1 - (integral of X without)/(integral of X with), the rule E/(1+E) on the conversions
+        of Fig. 3. Otherwise the account: extra methane (offset removed) over extra plus the CO2 that the bed
+        without sorbent has let out by ``t_end``, ``X0 F`` times the integral of its CO2 curve over its end level
+        (``delay=False``: ``X0 F t_end``, which counts CO2 that had not yet reached the detector).
+        """
+        i0, i1 = area_to(self.t0, self.x0, t_end), area_to(self.t1, self.x1, t_end)
+        if rule:
+            return 1 - i0 / i1
+        extra = (i1 - i0 - self.offset * t_end) / 100 * self.F
+        t, y = self.co2_without
+        out = area_to(t, y / y[-5:].mean(), t_end) if delay else t_end
+        return extra / (extra + self.X0 * self.F * out)
+
     def held(self, extra, gc=False):
         """CO2 held (mmol) = extra + CO2 that the bed without sorbent would have let out."""
         d = self.delay(self.co2_with_gc, 5) if gc else self.delay(self.co2_with, 3)
@@ -670,6 +720,27 @@ FAST_PLUG = replace(FAST, D_z=1e-7)      # without dispersion, as the limit assu
 _KEYS = {"Xss": "X_steady", "X60s_with": "X60", "t_half_s": "t_half", "extra_mmol": "extra", "held_mmol": "held",
          "share": "share", "rule_share": "rule_half", "Tout_K": "T_out", "Tmin_K": "T_min",
          "H2_per_extra_CH4": "H2_per_extra", "share_stop_5pct": "share5", "load_fraction_stop_5pct": "load5"}
+
+
+def fig69_curves(fig69, sorbent_g=14.8):
+    """The curves of Figs. 6 to 9 that have a printed steady conversion: extra methane to 5 min and its share.
+
+    The share is the extra methane over the isotherm load of ``sorbent_g`` (g) at the printed steady conversion.
+    Each entry carries ``case``: the keyword arguments of the :class:`Case` for the same feed (activity and wall
+    coefficient are the caller's).
+    """
+    out = []
+    for (fig, level), g in fig69[fig69.X_ss_caption_pct.notna()].groupby(["figure", "level"]):
+        x = float(g.X_ss_caption_pct.iloc[0]) / 100
+        feed = feed_of(level if fig == 6 else TAU) * 6e4
+        low = area_to(g.t_min.to_numpy(), g.E_pct.to_numpy() / 100 * x, 5.0) * feed
+        case = {6: dict(ratio=3.0, T=728.15, F=feed_of(level)), 7: dict(ratio=level, T=728.15, F=feed_of(TAU)),
+                8: dict(ratio=3.0, T=level + 273.15, F=feed_of(TAU)),
+                9: dict(ratio=3.0, T=730.65, F=feed_of(TAU), P=level)}[int(fig)]
+        out.append({"name": f"fig{fig}_{level:g}".replace(".", "p"), "figure": int(fig), "level": float(level), "x": x,
+                    "extra_low": low, "case": case,
+                    "share_low": low / (sorbent_g * langmuir_load(x, level if fig == 7 else 3.0, level if fig == 9 else 445.72))})
+    return out
 
 
 # codehealth: allow params -- all sources of the check table
@@ -704,13 +775,9 @@ def check_rows(kin, coarse, fine, fast60, run, fig69):
               "meas_held_over_isotherm_14p8g": run.held(e) / (14.8 * load), "meas_extra_raw_mmol": raw,
               "meas_share_raw_CO2_from_GC": raw / run.held(raw, gc=True),
               "meas_share_first_sample_dropped": cut / run.held(cut)})
-    for (fig, level), g in fig69[fig69.X_ss_caption_pct.notna()].groupby(["figure", "level"]):
-        x = float(g.X_ss_caption_pct.iloc[0]) / 100
-        feed = feed_of(level if fig == 6 else TAU) * 6e4
-        low = area_to(g.t_min.to_numpy(), g.E_pct.to_numpy() / 100 * x, 5.0) * feed
-        n = f"fig{fig}_{level:g}".replace(".", "p")
-        c[n + "_extra_low_mmol"] = low
-        c[n + "_share_low"] = low / (14.8 * langmuir_load(x, level if fig == 7 else 3.0, level if fig == 9 else 445.72))
+    for q in fig69_curves(fig69):
+        c[q["name"] + "_extra_low_mmol"] = q["extra_low"]
+        c[q["name"] + "_share_low"] = q["share_low"]
     for n, r30, r in zip(CHECK_CASES, coarse, extrapolated(coarse, fine)):
         c.update({f"{n}_{k}": r[v] for k, v in _KEYS.items()})
         tag = n if "_" in n else n + "_s6"

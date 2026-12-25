@@ -3,6 +3,7 @@
 import sys
 from pathlib import Path
 
+import numpy as np
 import pytest
 
 HERE = Path(__file__).resolve().parent
@@ -38,6 +39,28 @@ def test_limit_and_stored_claim():
     ref, rtol = _check("ceiling_share_450C_s6")
     assert abs(M.share_limit() / ref - 1) <= rtol
     assert abs(M.share_limit() / load_claims(PAGE)["n5_limit"] - 1) < 1e-9
+
+
+def test_crossing_after_an_earlier_passage_is_nan():
+    """A level passed before ``after`` gives nan; a level passed later gives its time."""
+    t = np.linspace(0.0, 20.0, 41)
+    assert np.isnan(M.crossing(t, np.minimum(t / 2, 1.0), 0.5, after=5.0))
+    assert abs(M.crossing(t, np.clip((t - 8.0) / 4, 0, 1), 0.55, after=5.0) - 10.2) < 1e-12
+
+
+def test_limit_refuses_fewer_than_two_steam():
+    """Complete conversion to CO2 is impossible below two H2O per CH4; two is accepted."""
+    with pytest.raises(ValueError, match="two H2O"):
+        M.share_limit(ratio=0.5)
+    assert 0.0 < M.share_limit(ratio=2.0) < 1.0
+
+
+def test_bed_still_filling_is_refused(kin):
+    """A slow sorbent at ten times the feed is not full at 600 s although the outlet flow looks complete; a fast one passes."""
+    kw = dict(ratio=6.0, T=723.15, P=445.7, U0=None, n=(15, 30), t_end=600.0)
+    with pytest.raises(ValueError, match="not full"):
+        M.bed_share(kin, 7.2, 14.8, F_CH4=10 * M.F_BASE, k=0.001, **kw)
+    assert M.bed_share(kin, 7.2, 14.8, F_CH4=M.F_BASE, k=0.2, **kw)["share"] > 0
 
 
 def test_wrong_use_is_refused(kin):

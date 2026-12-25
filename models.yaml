@@ -11659,12 +11659,12 @@ models:
 
   - id: I1.22
     slug: sorption-enhanced-reforming-sorbent-share
-    title: "Ding and Alpay (2000): more catalyst, not more sorbent, for more hydrogen per CO2 held"
+    title: "After Ding and Alpay (2000): catalyst, not sorbent, raises the extra hydrogen per CO2 held in sorption-enhanced reforming"
     description: >
       Steam reforming of methane in a fixed bed of catalyst mixed with a CO2 sorbent that fills up. The sorbent also takes up the CO2 that the
       reformer would have made without it, so only a share of the CO2 held stands for extra methane converted. A dynamic model of the bed
-      gives that share for the paper's constants and for the inputs that the paper leaves open, and shows that more sorbent stretches the cycle and more catalyst
-      raises the share. A limit for an infinitely fast catalyst follows from the isotherm and the reaction equilibrium.
+      gives that share for the paper's constants and for the inputs that the paper leaves open, and shows how catalyst, sorbent and the way sorbent is added change
+      it. A limit for an infinitely fast catalyst follows from the isotherm and the reaction equilibrium.
     section: I
     status: planned
     tier: T1

@@ -19,115 +19,115 @@
     },
     "n2_share_min": {
       "kind": "bound",
-      "value": 0.13503733436822113,
+      "value": 0.13503733436875348,
       "min": 0.12,
       "basis": "chosen",
       "note": "base feed, four input sets, k 0.1 to 1 1/s"
     },
     "n2_share_max": {
       "kind": "bound",
-      "value": 0.33073352577448073,
+      "value": 0.33073352577450454,
       "max": 0.35,
       "basis": "chosen",
       "note": "the same runs"
     },
     "n2_share_U102_a1_k0p1": {
       "kind": "value",
-      "value": 0.1744655244421087,
+      "value": 0.17446552444263813,
       "rtol": 0.02
     },
     "n2_share_U102_a1_k0p2": {
       "kind": "value",
-      "value": 0.17667996958811694,
+      "value": 0.17667996958881732,
       "rtol": 0.02
     },
     "n2_share_U102_a1_k1": {
       "kind": "value",
-      "value": 0.177951778863932,
+      "value": 0.17795177886555624,
       "rtol": 0.02
     },
     "n2_share_U102_a4p17_k0p1": {
       "kind": "value",
-      "value": 0.3144790902131747,
+      "value": 0.3144790902131847,
       "rtol": 0.02
     },
     "n2_share_U102_a4p17_k0p2": {
       "kind": "value",
-      "value": 0.32417543071088417,
+      "value": 0.3241754307108728,
       "rtol": 0.02
     },
     "n2_share_U102_a4p17_k1": {
       "kind": "value",
-      "value": 0.33073352577448073,
+      "value": 0.33073352577450454,
       "rtol": 0.02
     },
     "n2_share_U10_a1_k0p1": {
       "kind": "value",
-      "value": 0.13503733436822113,
+      "value": 0.13503733436875348,
       "rtol": 0.02
     },
     "n2_share_U10_a1_k0p2": {
       "kind": "value",
-      "value": 0.13608779803061832,
+      "value": 0.13608779803140106,
       "rtol": 0.02
     },
     "n2_share_U10_a1_k1": {
       "kind": "value",
-      "value": 0.13681062503073046,
+      "value": 0.1368106250325025,
       "rtol": 0.02
     },
     "n2_share_U10_a4p17_k0p1": {
       "kind": "value",
-      "value": 0.2339548602510207,
+      "value": 0.23395486025103912,
       "rtol": 0.02
     },
     "n2_share_U10_a4p17_k0p2": {
       "kind": "value",
-      "value": 0.2386654472601768,
+      "value": 0.23866544726020336,
       "rtol": 0.02
     },
     "n2_share_U10_a4p17_k1": {
       "kind": "value",
-      "value": 0.24181943381485996,
+      "value": 0.2418194338148704,
       "rtol": 0.02
     },
     "n2_share5_min": {
       "kind": "value",
-      "value": 0.18877929300839544,
+      "value": 0.18877929301229482,
       "rtol": 0.02,
       "note": "stopped at 5 % slip"
     },
     "n2_share5_max": {
       "kind": "value",
-      "value": 0.39387451158831904,
+      "value": 0.3938745115883625,
       "rtol": 0.02,
       "note": "stopped at 5 % slip"
     },
     "n3_sorbent_change": {
       "kind": "bound",
-      "value": 0.02873059675557088,
+      "value": 0.028730596755558224,
       "max": 0.04,
       "basis": "chosen",
       "note": "relative change of the share, sorbent x 2, twelve runs"
     },
     "n3_hydrogen_ratio_min": {
       "kind": "bound",
-      "value": 1.9533479900351696,
+      "value": 1.9533479900341228,
       "min": 1.9,
       "basis": "chosen",
       "note": "extra hydrogen, sorbent x 2"
     },
     "n3_hydrogen_ratio_max": {
       "kind": "bound",
-      "value": 2.0564857977478406,
+      "value": 2.056485797747789,
       "max": 2.1,
       "basis": "chosen",
       "note": "extra hydrogen, sorbent x 2"
     },
     "n4_catalyst_change": {
       "kind": "bound",
-      "value": 0.1360726600914064,
-      "min": 0.1,
+      "value": 0.13607266009141816,
+      "min": 0.13,
       "basis": "chosen",
       "note": "relative change of the share, catalyst x 2, twelve runs"
     },
@@ -161,14 +161,14 @@
     },
     "n5_bed_against_limit": {
       "kind": "bound",
-      "value": 0.011498544279989531,
+      "value": 0.011498545165337992,
       "max": 0.03,
       "basis": "chosen",
       "note": "activity 1000, k 20 1/s, isothermal, 60 and 120 cells"
     },
     "n6_rule_gap": {
       "kind": "bound",
-      "value": 0.023341687087315988,
+      "value": 0.023341687063525907,
       "max": 0.08,
       "basis": "chosen",
       "note": "E/(1+E) over the share at 5 % slip, four input sets"
@@ -240,6 +240,172 @@
       "value": 0.5112524010777697,
       "rtol": 0.001,
       "note": "score of a reading, DIGITISED"
+    },
+    "n8_swap_largest": {
+      "kind": "bound",
+      "value": -0.1635404212421001,
+      "max": -0.1,
+      "basis": "chosen",
+      "note": "relative change of the share, 10 % more sorbent in place of catalyst, k 0.2 1/s, four input sets"
+    },
+    "n9_long_min": {
+      "kind": "value",
+      "value": 0.032267704257775254,
+      "rtol": 0.05,
+      "note": "twice the sorbent, same catalyst, wall exchange doubled; k 0.2 1/s, four input sets"
+    },
+    "n9_long_max": {
+      "kind": "value",
+      "value": 0.08613748563296464,
+      "rtol": 0.05,
+      "note": "the same runs"
+    },
+    "n11_cap": {
+      "kind": "value",
+      "value": 0.7173474645915271,
+      "rtol": 0.001,
+      "note": "one minus the equilibrium conversion without sorbent, base feed"
+    },
+    "n11_missing_eq": {
+      "kind": "value",
+      "value": 28.26525354084729,
+      "rtol": 0.02,
+      "unit": "points",
+      "note": "points that the limit lacks to 100 % because methane reacts without sorbent too"
+    },
+    "n11_missing_iso": {
+      "kind": "value",
+      "value": 15.779511891438592,
+      "rtol": 0.03,
+      "unit": "points",
+      "note": "points that the limit lacks to the cap, the isotherm"
+    },
+    "n11_limit_large_b": {
+      "kind": "bound",
+      "value": 0.0,
+      "max": 0.01,
+      "basis": "theory",
+      "note": "share_limit with 1000 times the affinity against one minus the equilibrium conversion"
+    },
+    "n12_meas_min": {
+      "kind": "value",
+      "value": 0.18844298381173352,
+      "rtol": 0.01,
+      "note": "DIGITISED, Figs. 6 to 9"
+    },
+    "n12_meas_max": {
+      "kind": "value",
+      "value": 0.6171870620627433,
+      "rtol": 0.01,
+      "note": "DIGITISED, Figs. 6 to 9"
+    },
+    "n12_curves": {
+      "kind": "exact",
+      "value": 19,
+      "structural": true,
+      "note": "curves of Figs. 6 to 9 with a steady conversion printed in the caption"
+    },
+    "n12_above": {
+      "kind": "exact",
+      "value": 15,
+      "margin": 0.002911583764199255,
+      "min_margin": 0.002,
+      "note": "measured share above the calculated share of the same feed, printed wall coefficient, activity 4.17, 30 cells"
+    },
+    "n13_unequal_min": {
+      "kind": "value",
+      "value": 0.04791722718753776,
+      "rtol": 0.02,
+      "note": "bare bed with the solids of the text or of Table 2, four input sets, 30 cells"
+    },
+    "n13_unequal_max": {
+      "kind": "value",
+      "value": 0.4293645399843577,
+      "rtol": 0.02,
+      "note": "the same runs"
+    },
+    "n13_heats_min": {
+      "kind": "value",
+      "value": 0.1251735004149083,
+      "rtol": 0.02,
+      "note": "reaction heats at 700 K, four input sets, 30 cells"
+    },
+    "n13_rms_equal": {
+      "kind": "value",
+      "value": 4.4849260254263905,
+      "rtol": 0.05,
+      "unit": "K",
+      "note": "Fig. 5 without uptake, equal beds, 30 cells"
+    },
+    "n13_rms_sic": {
+      "kind": "value",
+      "value": 10.329951407317544,
+      "rtol": 0.05,
+      "unit": "K",
+      "note": "Fig. 5 without uptake, bare bed with the solids of the text, 30 cells"
+    },
+    "n13_rms_cat": {
+      "kind": "value",
+      "value": 23.49538312992939,
+      "rtol": 0.05,
+      "unit": "K",
+      "note": "Fig. 5 without uptake, bare bed with the solids of Table 2, 30 cells"
+    },
+    "n7_wall_printed": {
+      "kind": "value",
+      "value": 101.85333314347014,
+      "rtol": 0.01,
+      "unit": "W/(m2 K)"
+    },
+    "n7_ratio_min": {
+      "kind": "value",
+      "value": 6.73735836855314,
+      "rtol": 0.03,
+      "note": "Eqs. 10 and 11 over the highest wall coefficient that Fig. 5 asks for"
+    },
+    "n7_ratio_max": {
+      "kind": "value",
+      "value": 13.131129835898268,
+      "rtol": 0.03,
+      "note": "Eqs. 10 and 11 over the lowest wall coefficient that Fig. 5 asks for"
+    },
+    "n14_a417_min": {
+      "kind": "value",
+      "value": 0.23395486025103912,
+      "rtol": 0.02,
+      "note": "calculated shares with activity 4.17, k 0.1 to 1 1/s, printed and 10 W/(m2 K) wall"
+    },
+    "n14_a417_max": {
+      "kind": "value",
+      "value": 0.33073352577450454,
+      "rtol": 0.02,
+      "note": "the same"
+    },
+    "n14_a1_min": {
+      "kind": "value",
+      "value": 0.13503733436875348,
+      "rtol": 0.02,
+      "note": "calculated shares with activity 1"
+    },
+    "n14_a1_max": {
+      "kind": "value",
+      "value": 0.17795177886555624,
+      "rtol": 0.02,
+      "note": "the same"
+    },
+    "n14_shift_lo": {
+      "kind": "value",
+      "value": 10.699828431975904,
+      "rtol": 0.05,
+      "unit": "s",
+      "note": "clock difference at which the measured share equals the highest share with activity 1"
+    },
+    "n14_shift_hi": {
+      "kind": "value",
+      "value": 12.968134323318157,
+      "rtol": 0.05,
+      "unit": "s",
+      "note": "clock difference at which the measured share equals the lowest share with activity 1"
     }
   },
   "quoted": {},
@@ -295,14 +461,29 @@
     "n2_share5_max": [
       "catalyst doubled in every run"
     ],
+    "n14_a417_min": [
+      "catalyst doubled in every run"
+    ],
+    "n14_a417_max": [
+      "catalyst doubled in every run"
+    ],
+    "n14_a1_min": [
+      "catalyst doubled in every run"
+    ],
+    "n14_a1_max": [
+      "catalyst doubled in every run"
+    ],
+    "n14_shift_lo": [
+      "catalyst doubled in every run"
+    ],
+    "n14_shift_hi": [
+      "catalyst doubled in every run"
+    ],
     "n3_sorbent_change": [
       "uptake constant 0.01 1/s",
       "catalyst doubled where the sorbent should be"
     ],
     "n3_hydrogen_ratio_max": [
-      "uptake constant 0.01 1/s"
-    ],
-    "n6_rule_gap": [
       "uptake constant 0.01 1/s"
     ],
     "n3_hydrogen_ratio_min": [
@@ -315,6 +496,12 @@
       "activity 200 to 400, k 20 1/s, isothermal"
     ],
     "n5_limit": [
+      "affinity b x 10"
+    ],
+    "n11_missing_iso": [
+      "affinity b x 10"
+    ],
+    "n11_limit_large_b": [
       "affinity b x 10"
     ],
     "n5_limit_feeds_min": [
@@ -334,6 +521,15 @@
     ],
     "n7_wall_min": [
       "heat balance over the page's profile with printed constants"
+    ],
+    "n7_ratio_min": [
+      "heat balance over the page's profile with printed constants"
+    ],
+    "n7_ratio_max": [
+      "heat balance over the page's profile with printed constants"
+    ],
+    "n7_wall_printed": [
+      "wall coefficient 10 in the printed set, activity 1"
     ],
     "fig5_rms_printed_without": [
       "wall coefficient 10 in the printed set, activity 1"
@@ -361,10 +557,55 @@
     ],
     "meas_fig2_all": [
       "steady conversion 0.20 instead of 0.2398"
+    ],
+    "n6_rule_gap": [
+      "paper's E(t) at the moment of 5 % slip instead of the integrals"
+    ],
+    "n11_cap": [
+      "equilibrium conversion at 500 C instead of 450 C"
+    ],
+    "n11_missing_eq": [
+      "equilibrium conversion at 500 C instead of 450 C"
+    ],
+    "n8_swap_largest": [
+      "sorbent added without taking catalyst out"
+    ],
+    "n9_long_min": [
+      "wall exchange not doubled with the doubled sorbent"
+    ],
+    "n9_long_max": [
+      "wall exchange not doubled with the doubled sorbent"
+    ],
+    "n12_meas_min": [
+      "sensitivity: sorbent mass 17.0 g of Table 2 in the measured shares of Figs. 6 to 9"
+    ],
+    "n12_meas_max": [
+      "sensitivity: sorbent mass 17.0 g of Table 2 in the measured shares of Figs. 6 to 9"
+    ],
+    "n12_above": [
+      "sensitivity: sorbent mass 17.0 g of Table 2 in the measured shares of Figs. 6 to 9"
+    ],
+    "n13_unequal_min": [
+      "sensitivity: equal heat capacity of the two beds in the unequal rows"
+    ],
+    "n13_unequal_max": [
+      "sensitivity: equal heat capacity of the two beds in the unequal rows"
+    ],
+    "n13_heats_min": [
+      "sensitivity: reaction heats at 298 K instead of 700 K"
+    ],
+    "n13_rms_equal": [
+      "sensitivity: bare bed with the solids of the text in the Fig. 5 comparison"
+    ],
+    "n13_rms_sic": [
+      "sensitivity: equal beds in the Fig. 5 comparison"
+    ],
+    "n13_rms_cat": [
+      "sensitivity: equal beds in the Fig. 5 comparison"
     ]
   },
   "rows": {
-    "defined": 14,
-    "recorded": 14
+    "defined": 23,
+    "recorded": 23
   }
 }
