@@ -1,7 +1,8 @@
 """Kunii and Levenspiel's (1968) bubbling-bed model, in closed form and distributed.
 
-The published model (equations 2 to 57 of the paper, CGS units throughout) is
-algebra: the bubbling-bed flow model gives the interchange coefficients and the
+The published model (equations 2 to 5, 7, 9 to 12, 15, 17, 45, 46, 48 to 51 and
+54 to 56 of the paper, with equations 1, 27 and 38 for appendices A and B; CGS units
+throughout) is algebra: the bubbling-bed flow model gives the interchange coefficients and the
 solids distribution, and for a first-order reaction equations 48a to 48c reduce
 to the continued fraction of equation 49 and the exponential of equation 54.
 
@@ -190,9 +191,11 @@ def velocities(h, convect=True, ve_mode="balance"):
         Output of ``hydrodynamics``.
     convect : bool, optional
         False freezes the cloud and the emulsion (equations 48b and 48c).
-    ve_mode : {"balance", "paper"}, optional
+    ve_mode : {"balance", "paper", "rest"}, optional
         ``"balance"``: the emulsion takes ``u_0`` minus the other two.
         ``"paper"``: the emulsion velocity of equations 5 and 7.
+        ``"rest"``: the emulsion is at rest and the cloud and wake take
+        ``u_0`` minus the bubble gas, so no gas flows down and nothing recycles.
 
     Returns
     -------
@@ -203,6 +206,8 @@ def velocities(h, convect=True, ve_mode="balance"):
     if not convect:
         return np.array([vb, 0.0, 0.0])
     d, emf = h["delta"], h["emf"]
+    if ve_mode == "rest":
+        return np.array([vb, h["u0"] - vb, 0.0])
     vc = d * h["fc"] * emf * h["ub"]          # cloud and wake gas rise with the bubble
     if ve_mode == "balance":
         ve = h["umf"] - vc
@@ -263,11 +268,11 @@ class BubblingBed:
         Number of cells over the fluidised height ``L_f``.
     convect : bool, optional
         False freezes the cloud and the emulsion (the published model).
-    ve_mode : {"balance", "paper"}, optional
+    ve_mode : {"balance", "paper", "rest"}, optional
         Emulsion velocity closure, see ``velocities``.
     outlet : {"outflow", "zero_gradient"}, optional
         ``"outflow"``: the face value at an outlet is the adjacent cell value,
-        exact for a convection-only equation. ``"zero_gradient"`` imposes
+        the value that the upwind flux carries. ``"zero_gradient"`` imposes
         ``dC/dn = 0`` there, which the upwind flux folds in as an extrapolation;
         kept to show what it does to the balance.
     """
@@ -421,7 +426,8 @@ def extended_exact(Km, h, ve_mode="balance", scaled=True):
     Returns
     -------
     dict
-        ``c_exit``, ``c_in``, ``c_top``, the eigenvalues ``lam`` [1/cm], the
+        ``c_exit``, ``c_in``, ``c_top``, ``c_bubble`` (the bubble gas alone at the
+        exit, before mixing with the cloud and wake gas), the eigenvalues ``lam`` [1/cm], the
         condition number ``cond`` of the 5 x 5 system and ``imag``, the largest
         imaginary part discarded.
     """
@@ -446,7 +452,8 @@ def extended_exact(Km, h, ve_mode="balance", scaled=True):
     A[3, :3], A[3, 3], r[3] = -abs(v[2]) * P0[2], su, h["u0"]   # bottom mixing
     A[4, :3], A[4, 4] = -(v[0] * PL[0] + v[1] * PL[1]), su       # top mixing cup
     x = np.linalg.solve(A, r)
-    return dict(c_exit=x[4].real, c_in=x[3].real, c_top=x[4].real, lam=lam,
+    return dict(c_exit=x[4].real, c_in=x[3].real, c_top=x[4].real,
+                c_bubble=float((PL[0] @ x[:3]).real), lam=lam,
                 cond=np.linalg.cond(A), imag=float(np.abs(x.imag).max()))
 
 

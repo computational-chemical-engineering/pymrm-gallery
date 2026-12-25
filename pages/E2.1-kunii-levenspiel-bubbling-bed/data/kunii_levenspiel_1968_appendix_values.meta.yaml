@@ -39,7 +39,7 @@ acquisition:
 
     Every value was read off a 600 dpi render of the printed page, not from the
     PDF text layer. The text layer of this scan is good by 1968 standards
-    (12.4k characters per page) but it mangles the displayed equations: equations
+    (about 4.5k characters per page) but it mangles the displayed equations: equations
     49, 50 and 56 come out as fragments. Nothing here was transcribed mechanically.
 
     The appendices contain three printed slips:
@@ -47,9 +47,9 @@ acquisition:
     (1) Appendix C prints u_0 = (6.6 + 9.9 + 13.2 + 20)/5 = 13.2 cm/s. Four terms
     divided by five. The result 13.2 is the value used in every subsequent step
     of the appendix and is confirmed independently by u_b = 13.2 - 2.1 + 42.8 =
-    53.9, so the value is not in doubt; a term was dropped in typesetting. The
+    53.9, so the value is not in doubt. The
     figure 9 legend lists five velocities, and with the fifth, 16.5, the mean is
-    13.24. That 16.5 is the missing term is an inference.
+    13.24. The paper does not say which term is missing.
 
     (2) Appendix B prints (1 - eps_f)(u_0 + 5.8) = 8.70 where its own stated
     eps_mf = 0.50 and u_br = 15.7 cm/s give 7.87. The printed final answer
@@ -58,7 +58,7 @@ acquisition:
     printed and the page reports both.
 
     (3) Appendix C prints K_r = 1.32 K_m/[(1 - 0.45)(34)] = 0.706 K_m. The result
-    needs 13.2, the value of u_0, so the decimal point is misplaced in the numerator.
+    needs 13.2, the value of u_0, where the numerator has 1.32.
     The row Kr_per_Km holds the printed result, 0.706.
   operator: "Claude Opus 5 (assisted)"
   date: 2026-07-30
