@@ -27,8 +27,11 @@ one_root
 delta_of, width_red, cmax, n_from_height, n_from_width
     Eqs. (20), (21) and (22) of the paper and the two routes from an elution
     curve to a plate number.
-vd, refit, fit_eq49, dii_from_slope
+vd, refit, fit_eq49, fit_eq49_errors, dii_from_slope
     The three-term plate height and the least-squares fits made with it.
+single_station_error
+    Closed-form error of a one-station plate height (the entrance effect of a
+    Danckwerts inlet).
 """
 
 from __future__ import annotations
@@ -364,6 +367,20 @@ def fit_eq49(X, Y, three_term=False):
     return b, float(np.sqrt((r ** 2).mean()))
 
 
+def fit_eq49_errors(X, Y):
+    """Standard errors of the two-term fit of eq. (49), ``H/d_p = 2 lambda + S X``.
+
+    Returns the standard error of ``lambda`` (half that of the intercept), the relative
+    standard error of the slope ``S`` and the correlation of the two errors.
+    """
+    A = np.vstack([np.ones_like(X), X]).T
+    b, *_ = np.linalg.lstsq(A, Y, rcond=None)
+    r = A @ b - Y
+    cov = (r @ r) / (len(Y) - 2) * np.linalg.inv(A.T @ A)
+    return (float(np.sqrt(cov[0, 0]) / 2), float(np.sqrt(cov[1, 1]) / b[1]),
+            float(cov[0, 1] / np.sqrt(cov[0, 0] * cov[1, 1])))
+
+
 def dii_from_slope(S, F_I, F_II, K, D_I=None, visc=75.0):
     """Invert eq. (49)'s ``C`` for ``D_II`` from the slope ``S`` of ``H/d_p`` against ``u_sup d_p``.
 
@@ -376,3 +393,36 @@ def dii_from_slope(S, F_I, F_II, K, D_I=None, visc=75.0):
     if D_I is None:
         return b_c / (S * F_I * (1 + xK) ** 2)
     return b_c * D_I / (S * F_I * D_I * (1 + xK) ** 2 - a_c)
+
+
+def single_station_error(kappa, entrance, z, inlet="danckwerts"):
+    """Relative error of the plate height read from ONE station at ``z``, in closed form.
+
+    The transfer function of eqs. (29)/(30) from the inlet value to ``c_I(z, s)`` is
+    ``exp(-lam(s) z)`` for a Dirichlet inlet and ``2 / (1 + q(s)) exp(-lam(s) z)``
+    for a Danckwerts inlet. The mean and variance of the inlet pulse are
+    subtracted, so the first two cumulants at ``z`` are ``kappa_i z`` plus the
+    entrance cumulants ``entrance_i`` (zero for a Dirichlet inlet). The reading is
+    ``z (kappa_2 z + e_2) / (kappa_1 z + e_1)^2``, and its error is taken against
+    ``kappa_2 / kappa_1^2`` (eq. 38).
+
+    Parameters
+    ----------
+    kappa : sequence of float
+        ``kappa_1`` and ``kappa_2`` per unit length (the first two entries).
+    entrance : sequence of float
+        First and second cumulants of the factor ``2 / (1 + q)``.
+    z : float
+        Station position.
+    inlet : {"danckwerts", "dirichlet"}
+        Inlet condition; the Dirichlet inlet has no entrance factor.
+
+    Returns
+    -------
+    float
+        ``H_one_station / H - 1``.
+    """
+    if inlet not in ("danckwerts", "dirichlet"):
+        raise ValueError(f"unknown inlet {inlet!r}")
+    e1, e2 = (entrance[0], entrance[1]) if inlet == "danckwerts" else (0.0, 0.0)
+    return float((1.0 + e2 / (kappa[1] * z)) / (1.0 + e1 / (kappa[0] * z)) ** 2 - 1.0)

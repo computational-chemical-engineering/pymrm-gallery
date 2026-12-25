@@ -5,7 +5,7 @@
     "pymrm": "3.4.1",
     "numpy": "2.5.4",
     "scipy": "1.18.1",
-    "openblas_coretype": "default",
+    "openblas_coretype": "Haswell",
     "threads": "1"
   },
   "metrics": {
@@ -109,6 +109,18 @@
       "basis": "chosen",
       "note": "relative move of the two-station H when the Danckwerts inlet is replaced by a Dirichlet one; a difference of nearly equal plate heights. The bound keeps it 4x below the baseline's own error against eq (38)"
     },
+    "single_station_entrance_err_600mm": {
+      "kind": "value",
+      "value": -0.0007467610761984211,
+      "rtol": 0.05,
+      "note": "plate height from one station at z = 600 mm against eq. (38), Danckwerts inlet, closed form (signed, pulse mean and variance subtracted)"
+    },
+    "single_station_entrance_err_20mm": {
+      "kind": "value",
+      "value": -0.022031357159835396,
+      "rtol": 0.05,
+      "note": "the same at z = 20 mm, a short column"
+    },
     "step_feed_mean_time_rel": {
       "kind": "bound",
       "value": 5.093297708036459e-07,
@@ -141,6 +153,24 @@
       "kind": "value",
       "value": 0.002433389676793296,
       "rtol": 0.05
+    },
+    "lambda_from_table3_se": {
+      "kind": "value",
+      "value": 0.4313263931913344,
+      "rtol": 0.05,
+      "note": "one standard error of the two-term fit of eq. (49), five rows"
+    },
+    "DII_from_table3_se_rel": {
+      "kind": "value",
+      "value": 0.06665835913806455,
+      "rtol": 0.05,
+      "note": "relative standard error of the slope, and so of D_II"
+    },
+    "table3_fit_error_correlation": {
+      "kind": "value",
+      "value": -0.7506604377093647,
+      "rtol": 0.05,
+      "note": "correlation of the errors of intercept and slope"
     },
     "df_celite_n_butane_um": {
       "kind": "value",
@@ -212,6 +242,46 @@
       "rtol": 0.05,
       "note": "its standard error, to first order"
     },
+    "celite_A_gap_fig12_mm": {
+      "kind": "value",
+      "value": 0.02218414974450067,
+      "rtol": 0.05,
+      "unit": "mm",
+      "note": "the same gap with the two n-butane points at 3.4 and 3.5 mm/s read from Fig. 12 (about 3.4 and 3.5 mm, a reading by eye)"
+    },
+    "celite_A_gap_fig12_se_mm": {
+      "kind": "value",
+      "value": 0.4637279395404068,
+      "rtol": 0.05,
+      "unit": "mm",
+      "note": "its standard error (errors of the two gases taken as independent)"
+    },
+    "celite_slope_ratio_fig12": {
+      "kind": "value",
+      "value": 2.1485612220127006,
+      "rtol": 0.05,
+      "note": "the free slope ratio with Fig. 12's two values"
+    },
+    "celite_slope_ratio_fig12_se": {
+      "kind": "value",
+      "value": 0.8364662217519763,
+      "rtol": 0.05,
+      "note": "its standard error, to first order"
+    },
+    "celite_n_butane_rmse_fig12_mm": {
+      "kind": "value",
+      "value": 0.20766603044214796,
+      "rtol": 0.05,
+      "unit": "mm",
+      "note": "rmse of the free n-butane fit with Fig. 12's two values"
+    },
+    "celite_n_butane_rmse_table4_mm": {
+      "kind": "value",
+      "value": 0.20804153215676838,
+      "rtol": 0.05,
+      "unit": "mm",
+      "note": "rmse of the free n-butane fit with Table 4's values"
+    },
     "table4_n_plate_heights": {
       "kind": "exact",
       "value": 36,
@@ -242,6 +312,17 @@
       "value": 0.022288610108312845,
       "rtol": 0.05
     },
+    "table3_rounding_favours_height_rows": {
+      "kind": "exact",
+      "value": 7,
+      "note": "rows (of nine) where the rounding of Table 2 (0.005 in the height, 0.5 ml in the width) allows the height route a smaller range of n than the width route"
+    },
+    "table3_height_dev_over_rounding_max": {
+      "kind": "value",
+      "value": 4.304418287351236,
+      "rtol": 0.05,
+      "note": "largest ratio of the height route's deviation from Table 3 to the half-range of n that the rounding of Table 2's height allows"
+    },
     "table1_calc_frac_reproduced": {
       "kind": "exact",
       "value": 1.0,
@@ -258,6 +339,20 @@
       "value": 167.41893820986897,
       "rtol": 0.05,
       "unit": "ml"
+    },
+    "table1_dS0_window_wide_lo_ml": {
+      "kind": "value",
+      "value": 164.14817772082495,
+      "rtol": 0.003,
+      "unit": "ml",
+      "note": "the same window if the printed values are read from Fig. 3 to 0.01 (not rounded from eq. 20)"
+    },
+    "table1_dS0_window_wide_hi_ml": {
+      "kind": "value",
+      "value": 169.49959408732627,
+      "rtol": 0.003,
+      "unit": "ml",
+      "note": "upper edge of that window"
     },
     "table3_recovered_length_mm": {
       "kind": "value",
@@ -332,6 +427,18 @@
       "value": 0.5599042781752437,
       "rtol": 0.05,
       "note": "highest of the nine conditions"
+    },
+    "skewness_100_plates_min": {
+      "kind": "value",
+      "value": 0.23592323441708057,
+      "rtol": 0.05,
+      "note": "lowest of the nine conditions of Table 3 at a length of 100 plates (n H, eq. 38)"
+    },
+    "skewness_100_plates_max": {
+      "kind": "value",
+      "value": 0.34477316282225307,
+      "rtol": 0.05,
+      "note": "highest of the nine conditions at 100 plates"
     },
     "z_for_skewness_0p05_mm": {
       "kind": "value",
@@ -506,6 +613,57 @@
     ],
     "eq54_null_rmse_mm": [
       "0.92"
+    ],
+    "single_station_entrance_err_600mm": [
+      "-7.5e-4"
+    ],
+    "single_station_entrance_err_20mm": [
+      "-2.2 %"
+    ],
+    "celite_A_gap_fig12_mm": [
+      "0.0"
+    ],
+    "celite_A_gap_fig12_se_mm": [
+      "0.5"
+    ],
+    "celite_slope_ratio_fig12": [
+      "2.1"
+    ],
+    "celite_slope_ratio_fig12_se": [
+      "0.8"
+    ],
+    "celite_n_butane_rmse_fig12_mm": [
+      "0.21"
+    ],
+    "celite_n_butane_rmse_table4_mm": [
+      "0.21"
+    ],
+    "skewness_100_plates_min": [
+      "0.24"
+    ],
+    "skewness_100_plates_max": [
+      "0.34"
+    ],
+    "lambda_from_table3_se": [
+      "0.4"
+    ],
+    "DII_from_table3_se_rel": [
+      "7 %"
+    ],
+    "table3_fit_error_correlation": [
+      "-0.75"
+    ],
+    "table1_dS0_window_wide_lo_ml": [
+      "164.2"
+    ],
+    "table1_dS0_window_wide_hi_ml": [
+      "169.5"
+    ],
+    "table3_rounding_favours_height_rows": [
+      "7"
+    ],
+    "table3_height_dev_over_rounding_max": [
+      "4.3"
     ]
   },
   "breaks": {
@@ -523,6 +681,24 @@
     ],
     "step_feed_mean_time_rel": [
       "the balance with K 1 % high"
+    ],
+    "celite_A_gap_fig12_mm": [
+      "Table 4's 2.7 mm kept at 3.4 and 3.5 mm/s"
+    ],
+    "celite_slope_ratio_fig12": [
+      "Table 4's 2.7 mm kept at 3.4 and 3.5 mm/s"
+    ],
+    "celite_slope_ratio_fig12_se": [
+      "Table 4's 2.7 mm kept at 3.4 and 3.5 mm/s"
+    ],
+    "celite_n_butane_rmse_fig12_mm": [
+      "Fig. 12 readings 1 mm high"
+    ],
+    "celite_A_gap_fig12_se_mm": [
+      "Fig. 12 readings 1 mm high"
+    ],
+    "celite_n_butane_rmse_table4_mm": [
+      "Table 4 values 1 mm high at 3.4 and 3.5 mm/s"
     ],
     "celite_A_gap_mm": [
       "the two fastest Celite rows dropped"
@@ -548,8 +724,21 @@
     "skewness_table3_max": [
       "lambda = 3 for every mesh size"
     ],
+    "skewness_100_plates_min": [
+      "a length of 50 plates in place of 100"
+    ],
+    "skewness_100_plates_max": [
+      "a length of 50 plates in place of 100",
+      "lambda = 3 for every mesh size"
+    ],
     "pymrm_bc_insensitivity": [
       "ONE station: Dirichlet inlet against Danckwerts"
+    ],
+    "single_station_entrance_err_600mm": [
+      "Dirichlet inlet in the one-station closed form"
+    ],
+    "single_station_entrance_err_20mm": [
+      "Dirichlet inlet in the one-station closed form"
     ],
     "pymrm_grid_order": [
       "bare upwind in place of van Leer"
@@ -601,6 +790,15 @@
       "restore the 1/X molecular term",
       "drop the slowest row"
     ],
+    "lambda_from_table3_se": [
+      "drop the slowest row"
+    ],
+    "DII_from_table3_se_rel": [
+      "drop the slowest row"
+    ],
+    "table3_fit_error_correlation": [
+      "drop the slowest row"
+    ],
     "lambda_from_table3": [
       "H/d_p at the low end of each printed range"
     ],
@@ -642,6 +840,12 @@
       "eq (21) exactly as printed",
       "nv = 77 ml in place of 70 (10 % high)"
     ],
+    "table3_rounding_favours_height_rows": [
+      "Table 2 heights rounded to 0.05 in place of 0.005"
+    ],
+    "table3_height_dev_over_rounding_max": [
+      "Table 2 heights rounded to 0.05 in place of 0.005"
+    ],
     "table3_n_median_height_route": [
       "nv = 77 ml in place of 70 (10 % high)"
     ],
@@ -661,6 +865,12 @@
     "table1_dS0_window_hi_ml": [
       "one printed calc cell altered",
       "every Table 1 feed volume read 10 % high"
+    ],
+    "table1_dS0_window_wide_lo_ml": [
+      "printed values read to 0.005 in place of 0.01"
+    ],
+    "table1_dS0_window_wide_hi_ml": [
+      "printed values read to 0.005 in place of 0.01"
     ],
     "table3_recovered_length_mm": [
       "Table 3 cell 0.93 mis-read as 9.3"
@@ -706,8 +916,8 @@
     ]
   },
   "rows": {
-    "defined": 52,
-    "recorded": 52
+    "defined": 59,
+    "recorded": 59
   },
   "rows_missing_only": [
     "break table 1: construct_div with nu=1 (cylindrical)",

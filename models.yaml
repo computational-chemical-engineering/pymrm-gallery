@@ -8738,7 +8738,7 @@ models:
       The 1956 paper behind H = A + B/u + Cu, step by step. With the linear exchange rate that it
       assumes, the derivation holds,
       also when pymrm solves the column without using the formula. The constants of the gas-liquid columns
-      are uncertain: they rest on 36 plate heights, and the two fits to one column give a different A where
+      are uncertain: they rest on 36 plate heights, and the paper's two fits to one column give a different A where
       the theory requires the same. The page also corrects one misprinted denominator, in eq. (21).
     section: J
     status: published
@@ -8792,11 +8792,13 @@ models:
       tier: 6
       method: >
         All four printed tables and the printed scalars transcribed from digit-scale crops of
-        native-resolution renders. NO POINT TAKEN OFF ANY FIGURE. The scan's text layer misreads
+        native-resolution renders. No point is taken off a figure except two values of Fig. 12 (below). The scan's text layer misreads
         the journal volume in the document's first line ("Vol 6" for "Vol. 5") and was used for
         nothing numeric. Ambiguous readings were settled by arithmetic constraints the tables
         impose on themselves; the readings of Table 4 checked against Figs. 11 and 13 also follow
         from inside Table 4 alone, from its ascending velocity column and from eq. (55). Two
+        values of Fig. 12 (the n-butane points at 3.4 and 3.5 mm/s) are read by eye and used in one
+        comparison; no other point is taken off a figure. Two
         printed curve labels on Fig. 8 are read as text and used only to say which of Table 3's
         printed endpoints came from which route. The paper prints FOUR tables.
       status: complete

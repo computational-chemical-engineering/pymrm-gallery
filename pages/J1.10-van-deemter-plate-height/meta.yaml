@@ -53,8 +53,9 @@ data:
   tier: 6
   method: >
     Four printed tables and the printed scalars transcribed from digit-scale crops
-    of native-resolution renders. NO POINT WAS TAKEN OFF ANY FIGURE and none
-    needed to be: the paper's own tables carry every number this page uses.
+    of native-resolution renders. Apart from two values read by eye from Fig. 12 (the n-butane
+    points at 3.4 and 3.5 mm/s, used in one comparison in section 4), NO POINT WAS TAKEN OFF ANY FIGURE
+    and none was needed: the paper's own tables carry every other number this page uses.
     (a) Ambiguous readings in Tables 2 and 3 were settled by arithmetic
     constraints the tables impose on themselves and not by pixel shape: the
     doubling series of Table 2's velocity column, the base width consistent with
@@ -232,7 +233,11 @@ adds: >
   Not the plate height: eq. (38) is exact for this model and the page proves it
   twice. What this page adds is a number for the paper's own unquantified
   condition. Eqs. (33)/(34) are stated to hold "for locations z much larger than
-  both 2D/u and F_I u/alpha", and how much larger is never said. Because the
+  both 2D/u and F_I u/alpha", and how much larger is not said there. The nearest number is in the plate
+  theory, which uses the Gaussian for "say S'/v > 100" (p. 274), about 100 plates.
+  At 100 plates the skewness of this model is 0.24
+  <!-- claim: skewness_100_plates_min --> to 0.34
+  <!-- claim: skewness_100_plates_max --> for the nine conditions. Because the
   cumulants are exactly additive along the column, kappa_3 and kappa_4 per unit
   length give the skewness and excess kurtosis of a column of any length in
   closed form; all four cumulants come from the Laplace expansion, and pymrm's
