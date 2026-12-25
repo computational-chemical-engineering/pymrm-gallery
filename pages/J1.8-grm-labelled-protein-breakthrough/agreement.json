@@ -5,7 +5,7 @@
     "pymrm": "3.4.1",
     "numpy": "2.5.4",
     "scipy": "1.18.1",
-    "openblas_coretype": "default",
+    "openblas_coretype": "Haswell",
     "threads": "1"
   },
   "metrics": {
@@ -439,12 +439,12 @@
     },
     "new_ratio": {
       "kind": "value",
-      "value": 0.7596613956180024,
+      "value": 0.7597070877906871,
       "rtol": 0.005
     },
     "new_area_ratio": {
       "kind": "value",
-      "value": 0.6248345253818175,
+      "value": 0.6248341668390258,
       "rtol": 0.005
     },
     "area_slope_formula_gap": {
@@ -457,7 +457,7 @@
     },
     "reuse_area_gap": {
       "kind": "bound",
-      "value": 0.00029937608509489344,
+      "value": 0.0002968691839626558,
       "max": 0.02,
       "basis": "chosen",
       "note": "column against balance, three cases on the coarse grid of the default plan"

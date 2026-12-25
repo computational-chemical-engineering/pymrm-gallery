@@ -8748,7 +8748,7 @@ models:
     phases: [liquid-solid]
     predicts:
       - breakthrough of a native and a labelled protein in an ion-exchange column with resolved beads
-      - the area above a label's breakthrough curve, in closed form
+      - the area above a label's breakthrough curve, from the isotherm at the feed
       - the label's front in the ideal column from the jump conditions, salt included
     reference:
       authors: ["von Lieres, E.", "Andersson, J."]

@@ -30,5 +30,5 @@ conditions: >
 columns:
   - {name: z_edge_m, unit: m, description: "axial position assumed for the edge: 1.292 (centre of the last of 80 cells, used by the page) or 1.300 (alternative reading)"}
   - {name: t_s, unit: s, description: "time"}
-  - {name: c_over_feed, unit: "-", description: "concentration over the feed concentration, as read; the load curve starts near -0.02 before the protein arrives, and the page subtracts that offset (median of the first 80 s of the load file of the same panel) from load and washing"}
+  - {name: c_over_feed, unit: "-", description: "concentration over the feed concentration, as read; the load curve starts at -0.013 (d) and -0.017 (g) before the protein arrives, and the page subtracts that offset (median of the first 80 s of the load file of the same panel) from load and washing"}
 use: "DIGITISED READING of a calculated curve: tests the equations and Table 1 as read by the page, and the unit of the film coefficient."

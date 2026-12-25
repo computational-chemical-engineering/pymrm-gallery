@@ -137,7 +137,7 @@ def say(text, **v):
 # **Ends, start and feed (Eqs. 10, 11, 38, 39).** $u c_{in} = u c - D_{ax}\partial c/\partial z$ at the inlet, $\partial c/\partial z = 0$ at the outlet. The bed starts with
 # salt only; protein is fed until 5000 s and then the bed is washed with the salt solution.
 #
-# **What the page works out from these equations.** Two closed forms and one root problem, none of them printed in the paper; no search for other derivations was made. The jump conditions are those of equilibrium theory (page `J1.9`, "Equilibrium theory / shock-wave"), here with the salt as a third component.
+# **What the page works out from these equations.** Two relations that need only the state of the feed (with the free salt ions as the root of Eq. 8) and one root problem, none of them printed in the paper; no search for other derivations was made. The jump conditions are those of equilibrium theory (page `J1.9`, "Equilibrium theory / shock-wave"), here with the salt as a third component.
 #
 # - *Slope and selectivity.* $K_i = q_i/c_{p,i}$ and $S = K_1/K_2$: the native protein binds $S$ times more than the label at the same concentration.
 # - *The area.* Until the outlet equals the feed, the column takes up what the balance says, so
@@ -169,9 +169,9 @@ def say(text, **v):
 # both, $\Lambda$ = 1200 mM per volume of solid, salt 94.2 mM, feed 0.143 and 0.00143 mM: one labelled molecule per 100 native ones.
 # The paper takes the bead and isotherm values from Teske et al. (2006), which was not consulted here.
 #
-# **Not printed.** The unit of $k_f = 10^{-5}$. The page reads m/s, and Fig. 3 supports that (*Results*).
+# **Not printed.** The unit of $k_f = 10^{-5}$. The page reads m/s, and Fig. 3 supports that (*Results*); the axes of that figure run in metres too.
 #
-# **CHOSEN by the page.** Half the feed as the mark of breakthrough. The factors 4 and 16 on the resistances and the factor 10 in the comparison of the three
+# **CHOSEN by the page.** Half the feed as the mark of breakthrough. The factors 4, 8 and 16 on the resistances and the factor 10 in the comparison of the three
 # resistances. "Resistances divided by 4" means $D_{ax}/4$, $4k_f$ and $4D_p$ for all three components; dividing the equations by $L$ shows that this is the same as a column
 # 4 times longer at the same velocity, with time counted in units of $\tau$. The label with native binding and another pore diffusivity: Table 1 prints equal
 # diffusivities for label and native protein. The 300 mM of the linear limit and the cases in *Reuse*. Feeding longer than the 5000 s of the paper where an area is read.
@@ -199,7 +199,7 @@ print(f"slopes q/c at the feed: native {E['K'][0]:.1f}, label {E['K'][1]:.1f}, S
 # 25 s and 0.02 of the feed. The other panels were not scored: (a) to (c) show the salt, (e), (f), (h) and (i) the inside of one bead, where
 # the sharp peaks depend on the times at which the surface was drawn.
 #
-# The check values come from two other programs, written for the plan of this page and for its check, not from the paper.
+# The check values come from other programs, written for the plan of this page, its check and its review, not from the paper.
 
 # %%
 FILES = {(k, part): f"vonlieres2010-fig3{k}-{part}.csv" for k in "dg" for part in ("load", "wash")}
@@ -376,14 +376,14 @@ print(f"{len(DEV)} of {len(TAB)} check values reproduced within their rtol; the 
 
 # %%
 R = {m: v["r"] for m, v in COL.items()}
-say("**In one calculated ion-exchange column the labelled protein, which binds less than the native one, leaves earlier; how much earlier is set by the column and not by the "
-    "binding alone.** In this example of von Lieres and Andersson (2010) one lysozyme molecule in `100` carries a fluorescent label and binds <<s:.1f>> times less than "
+say("**In one calculated ion-exchange column a protein with a fluorescent label, which binds less than the unlabelled (native) protein, leaves earlier; how much earlier depends on the column as well as on the "
+    "binding.** In this example of von Lieres and Andersson (2010) there is one labelled lysozyme molecule per `100` native ones, and the label binds <<s:.1f>> times less than "
     "the native protein at the composition of the feed, with the same diffusivity in the beads. The label reaches half its feed concentration at the outlet after <<a:.3f>> of the time of the native protein; "
     "with the same binding but without dispersion, film and bead resistance that would be <<b:.3f>>, because the native protein then pushes the label along just "
-    "ahead of its own front, and with `4` times the resistances it is <<c:.3f>>. The area above the label's breakthrough curve, counted negative where the "
-    "label exceeds its feed, is <<d:.3f>> of the native one in all these columns. These ratios are worked out on this page, with binding at equilibrium, for a column that the paper calls "
+    "ahead of its own front. The area above an outlet curve, counted negative where the curve exceeds the feed, measures how much of that protein the column holds in the end per unit of its feed concentration; "
+    "the ratio of the two areas, label to native, is <<d:.3f>> in both columns. These ratios are worked out on this page, with binding at equilibrium, for a column whose length, flow and dispersion the paper calls "
     "hypothetical, and no measurement is tested.",
-    s=E["S"], a=R[1]["t50_ratio"], b=IDEAL["ratio"], c=R[0.25]["t50_ratio"], d=R[1]["area_ratio"])
+    s=E["S"], a=R[1]["t50_ratio"], b=IDEAL["ratio"], d=R[1]["area_ratio"])
 say("**Condition of the ideal value.** The ideal ratio is this close to 1 because there is little label and it binds the empty bed <<f:.1f>> times as strongly as the native protein binds at its feed; "
     "it falls gradually when there is more label or when that factor is smaller. With one label per 10 native molecules the ideal ratio is <<i10:.3f>>, with one per 1000 it is <<i1000:.4f>>. "
     "For a label with the native charge and an equilibrium constant 30 times smaller, which binds the empty bed ($K$ = <<k30:.0f>>) less than the native protein binds at its feed ($K$ = <<kn30:.0f>>), "
@@ -413,7 +413,7 @@ ax.plot([], [], color="C0", label="native protein")
 ax.plot([], [], color="C1", label="label")
 for ls, lab in (("-", "Table 1"), ("--", "resistances / 4"), (":", "ideal column")):
     ax.plot([], [], color="0.3", ls=ls, label=lab)
-ax.set(xlim=(0, 2.6), ylim=(0, 2.6), xlabel="time / native stoichiometric time", ylabel="outlet concentration / feed",
+ax.set(xlim=(0, 2.6), ylim=(0, 2.6), xlabel="time / area time of the native protein", ylabel="outlet concentration / feed",
        title="The same feed and the same binding in three columns")
 ax.legend(loc="lower right")
 plt.show()
@@ -463,8 +463,8 @@ q = {k: v["r"] for k, v in TEN.items()}
 say("One resistance at a time, each by the same factor of 10 (40 cells and 30 shells for all four; steps of 25 s for the last, 50 s for the others):\n\n| change | ratio of the half-feed times | change of the ratio | maximum of the label / feed |\n|---|---|---|---|\n"
     + "".join(f"| {lab} | {q[k]['t50_ratio']:.4f} | {q[k]['t50_ratio'] - q['base']['t50_ratio']:+.4f} | {q[k]['max']:.3f} |\n"
               for k, lab in (("base", "none (Table 1)"), ("k_f", "film coefficient x 10"), ("Dax", "dispersion / 10"), ("D_p", "pore diffusivities x 10")))
-    + "\nAt the values of Table 1 the ratio and the overshoot respond to diffusion in the bead, and hardly to the film or the dispersion. Diffusion in the bead is not the whole cause: ten times the pore diffusivities "
-    "closes <<cl:.0f>> % of the distance between the ratio of Table 1 and that of the ideal column.",
+    + "\nAt the values of Table 1 a ten times smaller bead resistance changes the ratio and the overshoot; a ten times smaller film resistance or dispersion hardly does. Ten times the pore diffusivities "
+    "closes <<cl:.0f>> % of the distance between the ratio of Table 1 and that of the ideal column; the run does not say how much of the rest belongs to the film, the dispersion or the tenth of the bead resistance that is left.",
     cl=100 * (q["D_p"]["t50_ratio"] - q["base"]["t50_ratio"]) / (IDEAL["ratio"] - q["base"]["t50_ratio"]))
 
 # %% [markdown]
@@ -532,7 +532,7 @@ say("Rms distance to the digitised edges, over the feed:\n\n| reading | (d) feed
 # ## Validation
 #
 # The rows of the check table for the isotherm, the areas, the linear limit and the ideal column are closed forms or roots computed by other programs from the same equations: they guard the
-# transcription. The rows for the column come from two other solvers of the same model, both finite-volume in space like this page, but with other time integrators, other treatments of the outlet and no pymrm. All three share the reading of the units and
+# transcription. The rows for the column come from other solvers of the same model, finite-volume in space like this page, but with other time integrators, other treatments of the outlet and no pymrm. All share the reading of the units and
 # of the concentration bases, which Fig. 3 tests. The linear limit below is independent of any grid.
 
 # %%
@@ -568,7 +568,7 @@ say("**Identity.** The label's area computed from the fronts of the ideal column
 # ## Reuse
 #
 # `ideal_column(cfg)` takes the isotherm constants, the feed (native, label), the salt, the porosities and $L/u$ from a `Config` and returns the half-feed times, the band and the ratio of the areas of the ideal column.
-# `breakthrough(cfg)` runs the full column; without a `plan` it takes its step and the length of the feed from the balance of that configuration, and `end_gap` says how far the outlet still is from the feed, and it warns when the step or the feed is too coarse or too short for the column.
+# `breakthrough(cfg)` runs the full column. Without a `plan` it takes its step and the length of the feed from the balance of that configuration, and warns when they are too coarse or too short for the column. With a `plan` of your own it does not warn: read `end_gap`, the distance of the outlet from the feed at the end, and use the areas only when it is below 0.001. Repeat the run with a finer grid and step before you quote a half-feed time.
 
 # %%
 CASES = {"new label (charge 4.3, k_eq 0.045), 120 mM salt": replace(C, salt=120.0, nu=(4.70, 4.3), keq=(0.0355, 0.045)),
@@ -576,7 +576,7 @@ CASES = {"new label (charge 4.3, k_eq 0.045), 120 mM salt": replace(C, salt=120.
          "the label of Table 1, 300 mM salt": replace(C, salt=300.0)}
 TRY, rows = {}, ""
 for name, cfg in CASES.items():
-    (i, note), f = ideal_noting(cfg), run(name, cfg, 40, 20, None)["r"]
+    (i, note), f = ideal_noting(cfg), run(name, cfg, 40, 60, None)["r"]
     TRY[name] = dict(ideal=i, full=f, S=M.equilibrium(cfg)["S"], warned=bool(note))
     rows += (f"| {name} | {TRY[name]['S']:.2f} | {i['ratio']:.3f} | {'yes' if note else 'no'} | {f['t50_ratio']:.3f} | {i['area_ratio']:.4f} | {f['area_ratio']:.4f} |\n")
 say("| case | $S$ at the feed | ideal ratio | warning | ratio in the column | ratio of areas, balance | in the column |\n|---|---|---|---|---|---|---|\n" + rows)
@@ -613,13 +613,13 @@ say("- **Compare areas, not times.** With a labelled protein as a stand-in for t
     "- **Where the ideal function stops.** For a label that binds at the feed as strongly as the native protein or more, it raises a `ValueError`: there is no band of label ahead. For a label that binds the empty bed less than the "
     "native protein binds at its feed, it returns the fronts and warns that the label runs ahead by itself (the last case, and the label 30 times weaker). "
     "For more label the warning does not come although the ratio falls: with one label per 2 native molecules it is <<h:.3f>>. Without the warning the ratio can already lie well below 1, so read `ratio`.\n"
-    "- **Another column or protein:** change `Config`, all in mm, s and mM, and refine `n_z` when $uL/D_{ax}$ is large; the page uses 120 cells at <<pe:.0f>>. Another isotherm replaces `sorbed` and `content` (the slopes on the empty bed follow from `sorbed`); `ideal_column` then needs one whose slope falls with the concentration, so that the fronts are sharp. "
+    "- **Another column or protein:** change `Config`, all in mm, s and mM, and refine `n_z` when $uL/D_{ax}$ is large (the page uses 120 cells at <<pe:.0f>>) and `n_r` when the salt is low (at 40 mM the ratio is 0.691 with 20 shells and <<sh:.3f>> with 60). Another isotherm replaces `sorbed` and `content` (the slopes on the empty bed follow from `sorbed`); `ideal_column` then needs one whose slope falls with the concentration, so that the fronts are sharp. "
     "`free_sites` and `linear_moments` hold for the steric mass-action isotherm only. Both proteins need a positive feed: without a label `Config` raises a `ValueError`.\n"
     "- **Related pages.** `J1.19` has the same isotherm without any mass-transfer resistance, `J1.9` several solutes at local equilibrium, `J1.7` a resolved bead with one linear solute, `J1.5` a single bead without a column, and "
     "`J1.10` plate heights. This page puts axial flow, film, a resolved bead and the competition of two proteins and salt together and sets the result against the ideal column.\n\n"
     "**Cite the source, not this page:** von Lieres, E. and Andersson, J., *A fast and accurate solver for the general rate model of column liquid chromatography*, Computers & Chemical Engineering **34**, 1180-1191 (2010), "
     "[doi:10.1016/j.compchemeng.2010.03.008](https://doi.org/10.1016/j.compchemeng.2010.03.008).",
-    pe=16 * C.u * C.length / C.dax, h=IDEAL_HALF["ratio"], ar=E300["stoich"][1] / E300["stoich"][0], iv=1 / E300["S"], k1=K_FROM_AREA[0], k2=K_FROM_AREA[1],
+    pe=16 * C.u * C.length / C.dax, h=IDEAL_HALF["ratio"], ar=E300["stoich"][1] / E300["stoich"][0], iv=1 / E300["S"], k1=K_FROM_AREA[0], k2=K_FROM_AREA[1], sh=TRY["the label of Table 1, 40 mM salt"]["full"]["t50_ratio"],
     kg=max(abs(k / x - 1) for k, x in zip(K_FROM_AREA, E300["K"])),
     g=max(abs(v["full"]["area_ratio"] / v["ideal"]["area_ratio"] - 1) for v in TRY.values()),
     d=max(abs(v["full"]["t50_ratio"] - v["full"]["area_ratio"]) for v in TRY.values()),
