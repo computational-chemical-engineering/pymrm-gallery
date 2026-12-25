@@ -1,0 +1,27 @@
+dataset_id: check-values-extra
+title: "Further check values: feeds with a tenth of helium, gains in points, mass from one yield"
+status: complete
+source:
+  authors: ["Ng, K. L.", "Chadwick, D.", "Toseland, B. A."]
+  year: 1999
+  title: "Kinetics and modelling of dimethyl ether synthesis from synthesis gas"
+  container: "Chemical Engineering Science 54, 3587-3592"
+  doi: 10.1016/S0009-2509(98)00514-4
+  access: >
+    The rate equations and constants are those of the paper (Eqs. 5 to 10, pp. 3588-3589; Table 1, p. 3590). The values are
+    computed from them by a second route, not read from the paper.
+  licence: "computed values (no text, figure or page image reproduced)"
+acquisition:
+  method: computed by a second route, not by the page
+  resolution: "12 significant digits; each row's rtol is the agreement the page must reach"
+  operator: "Claude Opus 5.6 (assisted): the builder's script c218_check_values_extra.py, a copy of the route of c218_check_values.py with the COx fraction as a variable (damped Newton iteration in one feed at a time with a complex-step Jacobian, LSODA cross-check; no pymrm, no page code), 2026-12-25"
+  date: 2026-12-25
+  estimated_error: "none beyond floating point"
+conditions: >
+  250 C, 50 bar, K3 of Table 1 as the root of the hydrogen constant unless a row says "printed", A = 15.23 (the test condition, not a
+  result), equilibrium constants as quoted by Vanden Bussche and Froment (1996, p. 5) unless a row says nasaK.
+notes: "26 rows; the script's output, unchanged. The two run_ rows start from digitised measured points of Fig. 1."
+columns:
+  - {name: name, unit: "-", description: "quantity; units as in the row name, yields in % of the COx fed"}
+  - {name: value, unit: "-", description: "value computed by the second route"}
+  - {name: rtol, unit: "-", description: "relative tolerance the page must meet"}

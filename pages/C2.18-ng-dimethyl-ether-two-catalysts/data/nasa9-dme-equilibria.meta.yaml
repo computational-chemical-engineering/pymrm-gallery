@@ -1,0 +1,28 @@
+dataset_id: nasa9-dme-equilibria
+title: "NASA Glenn nine-coefficient polynomials of CO2, CO, H2, H2O, CH3OH and CH3OCH3, low range"
+status: complete
+source:
+  authors: ["McBride, B. J.", "Zehe, M. J.", "Gordon, S."]
+  year: 2002
+  title: "NASA Glenn Coefficients for Calculating Thermodynamic Properties of Individual Species"
+  container: "NASA/TP-2002-211556"
+  url: "https://github.com/nasa/cea (file data/thermo.inp)"
+  access: "public; the data file was read, the report itself was not"
+  licence: "US government work; coefficients only"
+provenance_tier: {tier: 2, note: "evaluated reference data; CH3OCH3 card: Hf TRC(6/91) w6040, Chao 1986; CH3OH card: Hf TRC(6/87) w5030, Chen 1977"}
+acquisition:
+  method: repository
+  resolution: "all decimals of the source file"
+  tool: "script reading thermo.inp, sha256 fa7746572952d74e249e818a82a35c113829742fb421a308e167185528884363"
+  procedure: "the decimal literals of the first temperature range were copied by script; nothing was typed by hand"
+  operator: "Claude Opus 5.6 (assisted; plan agent)"
+  date: 2026-12-25
+  estimated_error: >
+    none in the copy: the polynomials return the printed heats of formation of all six species at 298.15 K within 2.3 J/mol (R 8.314462618).
+    The methanol equilibrium constant from this file is 1.23 times the form of Graaf et al. (1986), the reverse shift 0.96 times.
+columns:
+  - {name: species, unit: "-", description: "gas species"}
+  - {name: a1..a7, unit: "K^2, K, -, 1/K, 1/K^2, 1/K^3, 1/K^4", description: "Cp/R coefficients"}
+  - {name: b1, unit: K, description: "enthalpy constant"}
+  - {name: b2, unit: "-", description: "entropy constant"}
+  - {name: source_note, unit: "-", description: "source note of the card"}

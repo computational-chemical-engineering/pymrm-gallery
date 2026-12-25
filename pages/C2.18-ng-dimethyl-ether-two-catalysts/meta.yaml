@@ -1,0 +1,83 @@
+# Page metadata. Validated against models.yaml by scripts/check_metadata.py.
+# models.yaml is canonical; this file must not contradict it.
+id: C2.18
+slug: ng-dimethyl-ether-two-catalysts
+title: "Ng, Chadwick and Toseland (1999): dimethyl ether from synthesis gas over two catalysts, and how to read K3 in Table 1"
+section: C
+status: planned
+tier: T1
+priority: P1
+structures: [S1]
+phases: [gas-solid]
+
+authors:
+  - name: "PyMRM Gallery contributors"
+    orcid: null
+
+reference:
+  authors: ["Ng, K. L.", "Chadwick, D.", "Toseland, B. A."]
+  year: 1999
+  title: "Kinetics and modelling of dimethyl ether synthesis from synthesis gas"
+  container: "Chemical Engineering Science 54, 3587-3592"
+  doi: "10.1016/S0009-2509(98)00514-4"
+  note: >
+    Read in full from the page images: Eqs. 5 to 10 (pp. 3588-3589), Table 1 (p. 3590), Figs. 1 to 5 (pp. 3589-3592).
+    No PDF and no page image is stored in the repository.
+
+reference_read_from:
+  - authors: ["Vanden Bussche, K. M.", "Froment, G. F."]
+    year: 1996
+    container: "Journal of Catalysis 161, 1-10"
+    doi: "10.1006/jcat.1996.0156"
+    note: "Pages 5 to 7: equilibrium constants quoted from Graaf et al. (1986), Eq. 3 with its units, Tables 1 to 3."
+  - authors: ["Bercic, G.", "Levec, J."]
+    year: 1992
+    container: "Industrial & Engineering Chemistry Research 31, 1035-1040"
+    doi: "10.1021/ie00004a010"
+    note: "Eq. 10 (the dehydration law), Tables III and IV, Nomenclature."
+  - authors: ["Bercic, G.", "Levec, J."]
+    year: 1993
+    container: "Industrial & Engineering Chemistry Research 32, 2478-2484"
+    doi: "10.1021/ie00023a006"
+    note: "Eq. 1, Table III, Nomenclature (rate of methanol disappearance, kmol/(kg h)); correction 62, 5449 (2023) read, it concerns the apparent constants only."
+
+origin_not_consulted:
+  - authors: ["Graaf et al."]
+    year: 1986
+    container: "as cited by Vanden Bussche and Froment (1996)"
+    note: "Not read; the source of the two equilibrium constants."
+  - authors: ["Twigg, M.", "Stull, D. R. et al."]
+    year: 1989
+    container: "as cited by Ng et al. (1999); Stull et al. is of 1969"
+    note: "Not read; cited in Table 1 for the equilibrium constants."
+
+pymrm_min_version: "3.4.1"
+runtime_seconds: 140
+datasets:
+  - ng-1999-figs1-5.csv
+  - nasa9-dme-equilibria.csv
+  - check_values.csv
+  - check_values_extra.csv
+
+validation:
+  - "every row of two check tables (numpy and scipy, not the page's code) agrees within its rtol before the first result"
+  - "steady states by the implicit march with pymrm against LSODA integrating the unsteady reactor to rest"
+  - "yield at a very large catalyst mass against the equilibrium from mass action alone"
+  - "each claim has a break row that moves it"
+
+adds: >
+  Little: newton and NumJac solve all feeds in one sparse system, checks.find_roots and checks.check_jacobian guard the
+  equilibrium and the Jacobian. No transport operator, no grid, no tube.
+
+agreement: >
+  With K3 of Table 1 read as the square root of the hydrogen adsorption constant and one fitted mass, the law returns the digitised
+  simulated lines of Figs. 1, 3, 4 and 5 within 2 <!-- claim: f345_root --> points of yield, the page's CHOSEN threshold; K3 put under
+  the root of Eq. 8 does not, even with the best mass. The measured points do not decide between the readings. The values are
+  printed on the page and checked by CI.
+
+caveats: >
+  The verdict rests on digitised lines (the authors' simulations) and on one published pair of equilibrium constants; with NASA's
+  pair neither reading returns them, and the lines separate the readings mainly where CO2 is scarce, below about a tenth of the carbon oxides. The paper prints no units of its constants, no equilibrium constants, no catalyst mass and no
+  basis of the space velocity; the page's choices are labelled. The fitted mass is several times what the space velocity suggests,
+  cause not established. The paper does not say that it kept the units of Bercic and Levec. The second table of check values is a second route, not an independent
+  transcription.
