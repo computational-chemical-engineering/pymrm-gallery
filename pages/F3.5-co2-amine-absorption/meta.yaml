@@ -37,9 +37,9 @@ adds: >
   s = 1.4585 <!-- claim: k3_scale_fitted -->, fitted to the bulk CO2 that
   Table 2 implies, reproduces the unpromoted fluxes within
   3.8% <!-- claim: Ju_maxdev_reconstructed -->. It is a reconstruction, not a
-  closure: why the constants differ is not known. The results with amine are
-  met when Kw is divided in the equilibria (3) and (4) and Kc is multiplied by
-  the same number, so that Keq keeps its printed value.
+  closure: why the printed constants do not give Table 2 is not known. The results
+  with amine are met when Kw is divided and Kc is multiplied by the same number, so
+  that Keq keeps the value that the printed constants give.
 
 agreement: >
   Deviation is (model - paper)/paper throughout. With Table 1 exactly as
@@ -55,7 +55,7 @@ agreement: >
   -2.3% <!-- claim: desorption_F_dev_printed_constants --> with the printed
   constants, -12.0% <!-- claim: desorption_F_dev --> with the scalar on Kc2 and
   -4.8% <!-- claim: desorption_F_dev_Kw --> with the same scalar on Kw. With Kw
-  divided in (3) and (4) and Kc multiplied by the scalar, the promoted E agree
+  divided and Kc multiplied by the scalar, the promoted E agree
   within 1.0% <!-- claim: E_promoted_maxdev_Kw_Kc -->, the promotion factors
   within 3.0% <!-- claim: F_maxdev_Kw_Kc --> and the desorption promotion factor
   within 0.9% <!-- claim: desorption_F_dev_Kw_Kc -->; the number is fitted

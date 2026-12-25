@@ -10,7 +10,7 @@ come out high, by up to 21.4% <!-- claim: E_maxdev_printed -->, and the fluxes b
 equilibrium constant, K3 = Kw/Kc2, by 1.4585 <!-- claim: k3_scale_fitted -->, a number fitted to the results
 without amine in that table, brings the fluxes without amine within 3.8% <!-- claim: Ju_maxdev_reconstructed -->.**
 With $K_w$ divided and the carbamate constant $K_c$ multiplied by that number,
-the enhancement factors with amine agree within 1.0% <!-- claim: E_promoted_maxdev_Kw_Kc -->, the promotion factors
+a place chosen with the results with amine in hand, the enhancement factors with amine agree within 1.0% <!-- claim: E_promoted_maxdev_Kw_Kc -->, the promotion factors
 within 3.0% <!-- claim: F_maxdev_Kw_Kc --> and the desorption case within 0.9% <!-- claim: desorption_F_dev_Kw_Kc -->.
 
 - **What was fitted:** the number 1.4585 <!-- claim: k3_scale_fitted --> is fitted without amine. The place that
@@ -34,7 +34,7 @@ CO2 and, through the bulk OH−, the Hatta number at once). One scalar, the root
 of the mean log residual of that identity, s = 1.4585 <!-- claim: k3_scale_fitted -->,
 gives:
 
-| comparison | scalar on K_c2 | K_w divided in (3), (4), K_c multiplied |
+| comparison | scalar on K_c2 | K_w divided, K_c multiplied |
 |---|---|---|
 | **unpromoted flux J_u (4 values), headline** | **3.8% <!-- claim: Ju_maxdev_reconstructed -->** | the same |
 | unpromoted E (4 values) | 0.6% <!-- claim: Eu_maxdev_reconstructed -->, see below | the same |
@@ -54,22 +54,22 @@ refitting to E_u alone gives 1.4735 <!-- claim: k3_scale_refitted_to_Eu -->. The
 flux is the metric to read.
 
 **Where the scalar sits.** The number is fitted without amine. The place is
-chosen with the results with amine in hand, after other places had been tried.
+chosen with the results with amine in hand.
 K_w stands in three places: K_3 = K_w/K_c2, K_B = K_w/K_p and
 K_eq = K_c K_c1 K_w/K_p. On K_c1 instead of K_c2 the scalar fixes the bulk CO2
 but not the OH−, and E_u stays 19.8% <!-- claim: Eu_max_branch_Kc1 --> high: rejected. On K_w or on K_c2 every
 quantity without amine is identical. The results with amine separate them. K_c2
 puts the desorption promotion factor at -12.0% <!-- claim: desorption_F_dev --> from the paper's, and its HDAH+ is up to
-45% <!-- claim: fig_AmH_maxdev_Kc2 --> above Figures 2 and 4. K_w divided in all three places misses a promotion factor by 8.6% <!-- claim: Fmax_branch_Kw -->.
-K_w divided in the equilibria (3) and (4) only, with K_c multiplied by the same
-number so that K_eq keeps the value of the printed constants, meets Table 2 within
+45% <!-- claim: fig_AmH_maxdev_Kc2 --> above Figures 2 and 4. K_w divided alone misses a promotion factor by 8.6% <!-- claim: Fmax_branch_Kw -->.
+K_w divided by the number and K_c multiplied by it, so that K_eq keeps the value
+that the printed constants give, meets Table 2 within
 3.8% <!-- claim: table2_maxdev_Kw_Kc -->, the desorption case within 0.9% <!-- claim: desorption_F_dev_Kw_Kc --> and the bulk compositions of Figures 2 to
 4 within 11% <!-- claim: fig_bulk_maxdev_Kw_Kc -->. The same follows when K_c1 and k_OH are divided and K_c is
-multiplied by the number. So the results with amine are met when K_c2 and K_eq
-keep their printed values, and they do not tell these two repairs apart. Why the
-constants differ is not known. The figure readings await the maintainer's review.
-The page's code keeps the scalar on K_c2 for its later studies, because the
-results without amine do not depend on the place; the Reuse section of the
+multiplied by the number, and when K_c2, K_p and K_c are all multiplied by it, which
+gives the model the same K_3, K_B, K_c and K_eq. The results do not tell these repairs
+apart. Why the printed constants do not give Table 2 is not known. The figure readings await the maintainer's review.
+The later studies of the page keep the scalar on K_c2; their results with amine hold
+for that place. The Reuse section of the
 notebook says how to put it on K_w and K_c.
 
 **A route that uses no enhancement factor at all:** the unpromoted bulk CO2
@@ -89,15 +89,14 @@ driving force for desorption by about one third". The fit used neither.
 | as printed | -2.3% <!-- claim: desorption_F_dev_printed_constants --> | 34.7% <!-- claim: desorption_drive_cut_printed_constants --> |
 | scalar on K_c2 | -12.0% <!-- claim: desorption_F_dev --> | 39.1% <!-- claim: desorption_drive_cut --> |
 | same scalar on K_w | -4.8% <!-- claim: desorption_F_dev_Kw --> | 34.6% <!-- claim: desorption_drive_cut_Kw --> |
-| K_w divided in (3), (4), K_c multiplied | +0.9% <!-- claim: desorption_F_dev_Kw_Kc --> | 35.3% <!-- claim: desorption_drive_cut_Kw_Kc --> |
+| K_w divided, K_c multiplied | +0.9% <!-- claim: desorption_F_dev_Kw_Kc --> | 35.3% <!-- claim: desorption_drive_cut_Kw_Kc --> |
 
 The paper's Figure 4 and its Table 2 give the same cut, a little over one
 third (printed on the page). So this case argues against placing the scalar on
 K_c2, not against the scalar on K_w. It does not call for the scalar either:
 the printed constants meet both numbers. What they miss is the bulk CO2 itself,
-with and without amine, which Figure 4 shows well above them. With K_w divided in
-(3) and (4) and K_c multiplied, both numbers are met. The place was chosen with
-these results in hand.
+with and without amine, which Figure 4 shows well above them. With K_w divided
+and K_c multiplied, both numbers are met.
 
 ## Validation
 
@@ -121,7 +120,7 @@ break table that fails it.
   the Richardson limit from the finest triple is
   11.57% <!-- claim: pen_vs_film_max_richardson -->, and the finest level, n_t = 1280,
   falls short of it by 1.3e-3 <!-- claim: pen_richardson_error_estimate -->.
-  With the scalar fitted on the film, the penetration model differs from Table 2
+  With the same scalar on K_c2, the penetration model differs from Table 2
   by up to 17.8% <!-- claim: pen_vs_table2_max -->, against 7.6% <!-- claim: E_promoted_maxdev_reconstructed --> for the film; the film model is the one
   that the paper's section 4.2 names.
 - **Consistency checks, true by construction:** physical absorption E = 1 to at
@@ -174,13 +173,13 @@ exponents) with the transcription checks described in the sidecars.
 - 2026-12-23: stated that the desorption case is evidence against the reconstruction and that the paper contradicts itself there. It argues against the scalar on K_c2: on K_w the cut of the driving force is met and the promotion factor is off by -4.8% <!-- claim: desorption_F_dev_Kw -->, against -2.3% <!-- claim: desorption_F_dev_printed_constants --> with the constants as printed. The paper's text, Figure 4 and Table 2 agree on the cut.
 - 2026-12-23: stated that the paper rejects its eq. (14) as well as its eq. (15). Its section 5.3 rejects eq. (15) only; eq. (14) is the maximum shuttle factor of Savage et al. (1984).
 - 2026-12-23: the reuse advice was to add another amine as a row of the Table 1 CSV, and to set K_c = 0 for a tertiary amine, which would then not promote. Neither runs: the constants go into the parameter dictionary, and K_c must be small but not zero. A tertiary amine that is a strong base still promotes in the model.
-- 2026-12-25: stated "Where the factor belongs stays open", with the promotion factors preferring K_c2 and the desorption case K_w. A place that meets both exists: K_w divided in the equilibria (3) and (4) and K_c multiplied by the same number, so that K_eq keeps its printed value. The promotion factors then agree within 3.0% <!-- claim: F_maxdev_Kw_Kc --> and the desorption case within 0.9% <!-- claim: desorption_F_dev_Kw_Kc -->. The place was chosen with those results in hand.
-- 2026-12-25: stated that the page reproduces "its concentration profiles" and that it predicts "the bulk compositions the three figures show". It compares the bulk ends of three figures. On K_c2 the carbamate comes out up to 39% <!-- claim: fig_carbamate_maxdev_Kc2 --> low and HDAH+ up to 45% <!-- claim: fig_AmH_maxdev_Kc2 --> high; on K_w in (3), (4) with K_c multiplied every bulk composition read is met within 11% <!-- claim: fig_bulk_maxdev_Kw_Kc -->.
-- 2026-12-25: stated that the hydration enhances absorption "but not by much". Table 2 of the paper gives enhancement factors of more than ten without amine, and the paper says that considerable enhancement already occurred in the unpromoted solutions (p. 2737).
+- 2026-12-25: stated "Where the factor belongs stays open", with the promotion factors preferring K_c2 and the desorption case K_w. A place that meets both exists: K_w divided and K_c multiplied by the number, so that K_eq keeps the value that the printed constants give. The promotion factors then agree within 3.0% <!-- claim: F_maxdev_Kw_Kc --> and the desorption case within 0.9% <!-- claim: desorption_F_dev_Kw_Kc -->. The place was chosen with those results in hand.
+- 2026-12-25: stated that the page reproduces "its concentration profiles" and that it predicts "the bulk compositions the three figures show". It compares the bulk ends of three figures. On K_c2 the carbamate comes out up to 39% <!-- claim: fig_carbamate_maxdev_Kc2 --> low and HDAH+ up to 45% <!-- claim: fig_AmH_maxdev_Kc2 --> high; with K_w divided and K_c multiplied every bulk composition read is met within 11% <!-- claim: fig_bulk_maxdev_Kw_Kc -->.
+- 2026-12-25: stated that the hydration enhances absorption "but not by much". Table 2 of the paper gives enhancement factors of more than ten without amine, and the paper reports considerable enhancement in the unpromoted solutions of Savage et al. (1984) (p. 2737).
 - 2026-12-25: stated that k_2 of HDA is "consistent with the paper's own correlation (11)". The printed k_2 of DEA and of HDA are both 4.09 <!-- claim: k2_over_eq11 --> times correlation (11) at the pK_a of the K_p of Table 1; the paper takes them to vary with the ionic strength in proportion to k_OH (p. 2737).
 - 2026-12-25: stated that the two-row value of the bulk CO2 at a loading of 0.4 is "definition-free". It uses the definition of E and one shared bulk state; k_L cancels.
 - 2026-12-25: stated "The paper's own identity J = E kL (ci − cb)". The paper prints no formula for E. With the usual definition, its Table 2 implies a bulk dissolved CO2.
-- 2026-12-25: stated that the penetration result does not "hinge on the film idealisation". The penetration model differs from Table 2 by up to 17.8% <!-- claim: pen_vs_table2_max -->, the film by 7.6% <!-- claim: E_promoted_maxdev_reconstructed -->.
+- 2026-12-25: stated that the reproduction does not "hinge on the film idealisation". With the scalar on K_c2 the penetration model differs from Table 2 by up to 17.8% <!-- claim: pen_vs_table2_max -->, the film by 7.6% <!-- claim: E_promoted_maxdev_reconstructed -->.
 - 2026-12-25: stated "and the fluxes by more" than the enhancement factors. With the printed constants the fluxes are up to 92.1% <!-- claim: J_maxdev_printed --> high, the enhancement factors up to 21.4% <!-- claim: E_maxdev_printed -->.
 
 ## Files

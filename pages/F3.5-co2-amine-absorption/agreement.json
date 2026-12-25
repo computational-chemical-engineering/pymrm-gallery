@@ -493,7 +493,7 @@
     "desorption_F_dev_Kw_Kc": [
       "K_w transcribed 10 % low (Table 1)",
       "the reconstruction scalar left at s = 1",
-      "K_w divided in (3) and (4) without multiplying K_c",
+      "K_w divided without multiplying K_c",
       "c_Am read 20 % high (Table 1)"
     ],
     "desorption_drive_cut_Kw_Kc": [
@@ -523,17 +523,17 @@
     "E_promoted_maxdev_Kw_Kc": [
       "K_w transcribed 10 % low (Table 1)",
       "the reconstruction scalar left at s = 1",
-      "K_w divided in (3) and (4) without multiplying K_c"
+      "K_w divided without multiplying K_c"
     ],
     "F_maxdev_Kw_Kc": [
       "K_w transcribed 10 % low (Table 1)",
       "the reconstruction scalar left at s = 1",
-      "K_w divided in (3) and (4) without multiplying K_c"
+      "K_w divided without multiplying K_c"
     ],
     "table2_maxdev_Kw_Kc": [
       "K_w transcribed 10 % low (Table 1)",
       "the reconstruction scalar left at s = 1",
-      "K_w divided in (3) and (4) without multiplying K_c"
+      "K_w divided without multiplying K_c"
     ],
     "fig_carbamate_maxdev_Kc2": [
       "the reconstruction scalar left at s = 1"
@@ -543,7 +543,7 @@
     ],
     "fig_bulk_maxdev_Kw_Kc": [
       "the reconstruction scalar left at s = 1",
-      "K_w divided in (3) and (4) without multiplying K_c"
+      "K_w divided without multiplying K_c"
     ],
     "Eu_max_branch_Kc1": [
       "the reconstruction scalar left at s = 1"

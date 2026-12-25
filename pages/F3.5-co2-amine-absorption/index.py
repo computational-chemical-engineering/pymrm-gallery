@@ -37,7 +37,7 @@
 # equilibrium constant, K3 = Kw/Kc2, by 1.4585, a number fitted to the results
 # without amine in that table, brings the fluxes without amine within 3.8%.**
 # With $K_w$ divided and the carbamate constant $K_c$ multiplied by that number,
-# the enhancement factors with amine agree within 1.0%, the promotion factors
+# a place chosen with the results with amine in hand, the enhancement factors with amine agree within 1.0%, the promotion factors
 # within 3.0% and the desorption case within 0.9%.
 #
 # The model is a seven-species boundary-value problem with two kinetic
@@ -183,8 +183,7 @@
 # re-reading Table 2's loadings on the Figure 2/3 convention makes the
 # consistency test of the next section collapse, and the scalar it then
 # demands (printed below) is several times larger and far more scattered. The
-# most economical explanation is a misprint in the Figure 2/3 insets; the
-# figure readings behind this paragraph are set out, with their review status,
+# page does not know the reason; the figure readings behind this paragraph are set out, with their review status,
 # further down the page.
 #
 # **Assumptions added here (both measured):** the gas-side Robin condition is
@@ -466,39 +465,31 @@ print(f"\nE deviations, printed constants: {int((_e > 0).sum())} of {_e.size} hi
 # would fix $c_b$ but leave OH⁻, and the offset, untouched (that alternative is
 # run below and misses $E_u$, `Eu_max_branch_Kc1`).
 #
-# **The place of the factor is a choice among four.** Because
+# **The place of the factor is a choice.** Because
 # $K_3 = K_w/K_{c2}$, dividing $K_w$ by the scalar is indistinguishable from
 # multiplying $K_{c2}$ by it for *every unpromoted* quantity. The two differ
 # only through the amine equilibria, since $K_w$ also enters $K_B = K_w/K_p$
-# and $K_{eq} = K_c K_{c1} K_w/K_p$. Two more places keep $K_{eq}$ as printed:
-# $K_w$ divided in $K_3$ and $K_B$ with the carbamate constant $K_c$ multiplied
-# by the same number, and $K_{c1}$ and $k_{OH}$ divided with $K_c$ multiplied.
+# and $K_{eq} = K_c K_{c1} K_w/K_p$. Two more places keep the $K_{eq}$
+# that the printed constants give: $K_w$ divided with the carbamate constant $K_c$
+# multiplied by the same number, and $K_{c1}$ and $k_{OH}$ divided with $K_c$ multiplied.
 # The number is fitted without amine. The place is chosen with the results with
-# amine in hand, after other places had been tried. **The code keeps $K_{c2}$
-# for its later studies**: the results without amine do not depend on the
-# place. The results with amine separate the places. On $K_{c2}$ the desorption
+# amine in hand, after other places had been tried. **The later studies
+# keep the scalar on $K_{c2}$**; their results with amine hold for that place. The results with amine separate the places. On $K_{c2}$ the desorption
 # case is missed by 12.0% and HDAH⁺ comes out up to 45% above Figures 2 and 4.
-# With $K_w$ divided everywhere a promotion factor is missed by 8.6%. With $K_w$
-# divided in the equilibria (3) and (4) and $K_c$ multiplied, so that $K_{eq}$
-# keeps its printed value, Table 2 is met within 3.8%, the desorption case within
+# With $K_w$ divided alone a promotion factor is missed by 8.6%. With $K_w$
+# divided and $K_c$ multiplied, so that $K_{eq}$ keeps the value that the printed
+# constants give, Table 2 is met within 3.8%, the desorption case within
 # 0.9% and the bulk compositions of Figures 2 to 4 within 11% (the branch table,
 # the figure table and the desorption table below print these). The repair with
 # $K_{c1}$ and $k_{OH}$ divided and $K_c$ multiplied gives nearly the same
-# numbers. So the results with amine are met when $K_{c2}$ and $K_{eq}$ keep
-# their printed values, and they do not tell these two repairs apart. Why the
-# constants differ is not known. The figure readings behind the bulk
+# numbers. Multiplying $K_{c2}$, $K_p$ and $K_c$ by it gives the model the same
+# $K_3$, $K_B$, $K_c$ and $K_{eq}$ as the $K_w$ and $K_c$ place. The results do not
+# tell these repairs apart. The figure readings behind the bulk
 # compositions await the maintainer's review.
 #
-# **Why $K_3$ differs from its printed parts is not determined by anything on
-# this page.** An ionic-strength effect has the right sign (the ionic strength
-# here is several molar, and the paper cites Savage et al. (1980) for exactly
-# such a correction to $k_{OH}$), but the magnitude is not derived: the scalar
-# is a small shift in $pK_{c2}$ for that ionic strength (the fit cell prints
-# it), and the paper itself says non-idealities "were not taken into account".
-# A clerical explanation is possible too: on the $K_w$ branch the required
-# $pK_w$ (also printed) is higher than the printed one, and so belongs to water
-# at a lower temperature than the paper's 363 K. Both are candidate
-# explanations; neither is established here.
+# **Why the printed constants do not give Table 2 is not known.** Nothing on this
+# page determines it. The fit cell prints the scalar as a shift in $pK_{c2}$ or
+# $pK_w$. The paper says that non-idealities "were not taken into account".
 #
 # ### What the scalar is fitted to, stated exactly
 #
@@ -532,11 +523,9 @@ print(f"\nE deviations, printed constants: {int((_e > 0).sum())} of {_e.size} hi
 # results with amine. Only the number is fitted, and it is fitted without amine.
 # The variation of $E_u$ and $J_u$ across loading and pressure, all eight
 # promoted enhancement and promotion factors, the desorption case and the bulk
-# compositions of the three figures are then met as the cells below print, but
-# the place was chosen with the results with amine in hand, so they are not
-# predictions. On $K_{c2}$ the carbamate comes out up to 39% low and HDAH⁺ up to
-# 45% high; on the $K_w$ and $K_c$ place every bulk composition read is met
-# within 11%.
+# compositions of the three figures are then met as the cells below print. The
+# results with amine are not predictions. On $K_{c2}$ the carbamate comes out up to
+# 39% low.
 
 # %%
 # ---- fit the single reconstruction scalar s (K3 -> K3/s, i.e. K_c2 -> s K_c2)
@@ -726,7 +715,7 @@ def place_Kw_Kc(P=P, s=None, kc_factor=None):
 
 
 def study_branch_kwkc(P=P, s=None, kc_factor=None):
-    """The scalar on K_w (equilibria (3) and (4)) with K_eq as printed."""
+    """K_w divided, K_c multiplied: K_eq keeps the value of the printed constants."""
     _, dev, _ = table2_comparison(place_Kw_Kc(P, s, kc_factor), 1.0)
     a = lambda cols: np.abs(dev[cols].to_numpy())
     return {"E_promoted_maxdev_Kw_Kc": float(a(["E_DEA", "E_HDA"]).max()),
@@ -736,9 +725,9 @@ def study_branch_kwkc(P=P, s=None, kc_factor=None):
 
 
 BKW, BKC1, BKWKC = study_branch_kw(), study_branch_kc1(), study_branch_kwkc()
-branch = {"K_c2 (as coded)": summarise(dev_rec), "K_w, all three": summarise(BKW["_dev"]),
+branch = {"K_c2 (as coded)": summarise(dev_rec), "K_w": summarise(BKW["_dev"]),
           "K_c1": summarise(BKC1["_dev"]),
-          "K_w in (3), (4); K_c x s": summarise(BKWKC["_dev"])}
+          "K_w / s, K_c x s": summarise(BKWKC["_dev"])}
 print("deviation (model - paper)/paper, the same scalar in four places:\n")
 print(f"{'branch':26s} {'J_u max':>8s} {'E_u max':>8s} {'E_p max':>8s} "
       f"{'E_p rms':>8s} {'F max':>7s} {'F rms':>7s}")
@@ -747,21 +736,20 @@ for k, v in branch.items():
           f"{v['Ep_rms']:8.1%} {v['F_max']:7.1%} {v['F_rms']:7.1%}")
 print("\nK_c1 fixes the bulk CO2 and nothing else: it leaves the bulk OH- at its")
 print("printed value, so the hydration Hatta number, and E_u, stay high. It is")
-print("rejected. K_c2 and K_w (all three places) are the same change on every")
-print("unpromoted quantity. The last row divides K_w in K_3 and K_B and multiplies")
-print("K_c by the same number, so K_eq = K_c K_c1 K_w/K_p keeps its printed value:")
+print("rejected. K_c2 and K_w are the same change on every")
+print("unpromoted quantity. The last row divides K_w and multiplies K_c by the same")
+print("number, so K_eq = K_c K_c1 K_w/K_p keeps the value of the printed constants:")
 print("it also leaves every unpromoted quantity as K_c2 does, and meets the results")
 print("with amine better than the other two (this section, the figures and the")
 print("desorption case below).")
-# a second repair of two constants and K_c, with K_c2 and K_eq as printed
+# a second repair: K_c1 and k_OH divided, K_c multiplied
 _, _dev2, _ = table2_comparison(
     dict(P, KC1=P["KC1"] / S_FIT, KOH=P["KOH"] / S_FIT,
          KCC={a: v * S_FIT for a, v in P["KCC"].items()}), 1.0)
 _two = summarise(_dev2)
 print(f"\nK_c1 and k_OH divided and K_c multiplied by the scalar: J_u max {_two['Ju_max']:.1%}, "
       f"E_u max {_two['Eu_max']:.1%}, E_p max {_two['Ep_max']:.1%}, F max "
-      f"{_two['F_max']:.1%}.\nIt too keeps the printed K_c2 and K_eq, and differs from the "
-      "K_w repair only in the trace OH-.")
+      f"{_two['F_max']:.1%}.\nIt differs from the K_w and K_c repair only in the trace OH-.")
 # scaling c_carb instead raises the bulk CO2 in the same way and also leaves OH- as it
 # is, but the larger carbonate capacity counts in the film, so E_u lies 2 to 5 % above
 # the K_c1 branch: it fails too and is not run separately.
@@ -888,7 +876,7 @@ FIG_AMINE = {2: "HDA", 3: "DEA", 4: "HDA"}
 def figure_bulk(P=P, s=None, kc_factor=None):
     """Model bulk composition at each figure's condition and its deviation from the reading.
 
-    Two placements of the scalar: on K_c2, and on K_w in (3) and (4) with K_c
+    Two placements of the scalar: on K_c2, and on K_w with K_c
     multiplied. Returns {placement: {(figure, species): (model, deviation)}}.
     """
     s = S_FIT if s is None else s
@@ -916,13 +904,13 @@ def study_figure_bulk(P=P, s=None, kc_factor=None):
 
 FB = study_figure_bulk()
 print("bulk composition of the promoted solution, model against reading (mol/m3):")
-print("fig amine species    reading   K_c2 scalar        K_w (3),(4) and K_c x s")
+print("fig amine species    reading   K_c2 scalar        K_w / s and K_c x s")
 for (fig, sp), (m_c2, d_c2) in FB["_fb"]["Kc2"].items():
     m_kw, d_kw = FB["_fb"]["Kw_Kc"][(fig, sp)]
     print(f"  {fig} {FIG_AMINE[fig]:5s} {sp:6s} {FIG_READ[fig][sp + '_p']:8.1f} "
           f"{m_c2:8.1f} {d_c2:+6.0%}          {m_kw:8.1f} {d_kw:+6.0%}")
 print(f"\nlargest deviation on K_c2: carbamate {FB['fig_carbamate_maxdev_Kc2']:.0%}, "
-      f"HDAH+ {FB['fig_AmH_maxdev_Kc2']:.0%}; with K_w in (3), (4) and K_c multiplied: "
+      f"HDAH+ {FB['fig_AmH_maxdev_Kc2']:.0%}; with K_w divided and K_c multiplied: "
       f"{FB['fig_bulk_maxdev_Kw_Kc']:.0%} over all species and figures.")
 
 # %%
@@ -997,17 +985,15 @@ print(f"\nAgainst Figure 2 itself: free HDA runs {fh.c[0, fh.idx['Am']]:.0f} at 
 # | as printed | -2.3% | 34.7% |
 # | scalar on $K_{c2}$ | -12.0% | 39.1% |
 # | same scalar on $K_w$ | -4.8% | 34.6% |
-# | $K_w$ divided in (3), (4), $K_c$ multiplied | +0.9% | 35.3% |
+# | $K_w$ divided, $K_c$ multiplied | +0.9% | 35.3% |
 #
 # The paper's Figure 4 and its Table 2 give the same cut, a little over one
 # third (printed below). So this case argues against placing the scalar on
 # $K_{c2}$, not against the scalar on $K_w$. It does not call for the scalar
 # either: the printed constants meet both numbers. What they miss is the bulk
 # CO2 itself, with and without amine, which Figure 4 shows well above them. With
-# $K_w$ divided in the equilibria (3) and (4) and $K_c$ multiplied by the scalar,
-# both numbers are met, and so are the promotion factors of Table 2 (largest
-# deviation 3.0%, against 5.6% on $K_{c2}$ and 8.6% on $K_w$ everywhere). The
-# place was chosen with these results in hand.
+# $K_w$ divided and $K_c$ multiplied by the scalar, both numbers are met, and so are the promotion factors of Table 2 (largest
+# deviation 3.0%, against 5.6% on $K_{c2}$ and 8.6% on $K_w$ alone).
 
 # %%
 # ---- desorption: the promotion factor stated in section 4.2 (Fig. 4) ------
@@ -1017,7 +1003,7 @@ DESORB_ALPHA, DESORB_P = 0.6, 0.030      # Fig. 4: alpha = 0.6, p = 30 Pa (kPa h
 
 def study_desorption(P=P, s=None, kc_factor=None):
     """F and the driving-force cut: printed constants, scalar on K_c2, on K_w, and on
-    K_w in (3), (4) with K_c multiplied."""
+    K_w with K_c multiplied."""
     s = S_FIT if s is None else s
     out = {}
     ci = c_interface(P, DESORB_P)
@@ -1038,13 +1024,13 @@ def study_desorption(P=P, s=None, kc_factor=None):
 DS = study_desorption()
 for tag, suf in (("printed constants", "_printed_constants"),
                  ("scalar on K_c2", ""), ("scalar on K_w", "_Kw"),
-                 ("K_w (3),(4), K_c x s", "_Kw_Kc")):
+                 ("K_w / s, K_c x s", "_Kw_Kc")):
     print(f"{tag:18s}: F = {DS['_F' + suf]:5.2f} (paper {F_DESORB_PAPER}, dev "
           f"{DS['desorption_F_dev' + suf]:+5.1%});   driving force cut by "
           f"{DS['desorption_drive_cut' + suf]:4.1%} (paper: 'about one third')")
 print("The scalar on K_c2 misses both numbers; on K_w it meets the cut and comes "
-      "within 5 % of F;\nwith K_w divided in (3) and (4) and K_c multiplied, K_eq is as "
-      f"printed and F is off by {DS['desorption_F_dev_Kw_Kc']:+.1%}.")
+      "within 5 % of F;\nwith K_w divided and K_c multiplied "
+      f"F is off by {DS['desorption_F_dev_Kw_Kc']:+.1%}.")
 _Q2 = dict(P, KC1=P["KC1"] / S_FIT, KOH=P["KOH"] / S_FIT,
            KCC={a: v * S_FIT for a, v in P["KCC"].items()})
 _f2 = run_case(_Q2, DESORB_ALPHA, DESORB_P, "HDA").J_co2() / run_case(
@@ -1061,7 +1047,7 @@ for tag, (_u, _h) in {
         "Table 2 (implied)": (CB_IMPL["u"][_i06], CB_IMPL["HDA"][_i06]),
         "printed constants": DS["_cb_printed_constants"],
         "scalar on K_c2": DS["_cb"], "scalar on K_w": DS["_cb_Kw"],
-        "K_w (3),(4), K_c x s": DS["_cb_Kw_Kc"]}.items():
+        "K_w / s, K_c x s": DS["_cb_Kw_Kc"]}.items():
     print(f"  {tag:30s} {_u:12.3f} {_h:8.3f}   {1 - (_h - _ci_d) / (_u - _ci_d):8.1%}")
 
 # the approximate eq. (15) the paper rejects, F = sqrt(1 + Am^2 Keq / AmH):
@@ -1381,7 +1367,7 @@ print(f"     the n_t = {N_T} table value is "
 print(f"     finest successive difference over the Newton tolerance "
       f"{LAD['pen_ladder_over_newton_tol']:.1e}: the orders measure the time step.")
 _e_film = max(RC["Eu_maxdev_reconstructed"], RC["E_promoted_maxdev_reconstructed"])
-print("     The penetration model gives the LARGER E. With the scalar fitted on the film")
+print("     The penetration model gives the LARGER E. With the same scalar on K_c2")
 print(f"     it differs from Table 2 by up to {PEN['pen_vs_table2_max']:.1%}, against "
       f"{_e_film:.1%} for the film;")
 print("     the film model is the one the paper's section 4.2 names.")
@@ -1509,7 +1495,7 @@ ROWS = [
      [(study_recon, dict(s=1.0)), (study_branch_kw, dict(s=1.0)),
       (study_branch_kc1, dict(s=1.0, **U_ONLY)), (study_desorption, dict(s=1.0)),
       (study_branch_kwkc, dict(s=1.0)), (study_figure_bulk, dict(s=1.0))]),
-    ("K_w divided in (3) and (4) without multiplying K_c",
+    ("K_w divided without multiplying K_c",
      [(study_branch_kwkc, dict(kc_factor=1.0)), (study_desorption, dict(kc_factor=1.0)),
       (study_figure_bulk, dict(kc_factor=1.0))]),
     ("K_p of both amines read a factor 2 high (Table 1)",
@@ -1586,10 +1572,10 @@ print(f"claims no row fails: {missing if missing else 'none'}")
 #   of its three concentration-profile figures. One scalar on
 #   $K_3 = K_w/K_{c2}$, fitted to the bulk CO2 that Table 2 implies, removes most
 #   of the difference in the fluxes without amine. The results with amine are met
-#   when $K_w$ is divided in the equilibria (3) and (4) and $K_c$ is multiplied
-#   by the same number, so that $K_{eq}$ keeps its printed value (deviations
-#   printed above). It is a **reconstruction, not a closure**: why the
-#   constants differ is not known.
+#   when $K_w$ is divided and $K_c$ is multiplied by the same number (deviations
+#   printed above), a place chosen with those results in hand. It is a
+#   **reconstruction, not a closure**: why the printed constants do not give
+#   Table 2 is not known.
 # - **The machinery, reusable.** In 1989 this calculation was a dedicated
 #   research code. Here it is `model.py` on pymrm operators: `construct_grad`
 #   with per-species boundary conditions on a graded grid, `construct_div`,
@@ -1618,12 +1604,14 @@ print(f"claims no row fails: {missing if missing else 'none'}")
 #   name, `P['KP']['MEA']`, `P['KCC']['MEA']` and `P['K2']['MEA']` ($K_p$, $K_c$,
 #   $k_2$) in the units of Table 1, and pass `'MEA'` to `run_case`. The $k_2$ of
 #   Table 1 are 4.09 times the paper's eq. (11), which the paper takes to vary
-#   with the ionic strength in proportion to $k_{OH}$ (p. 2737). Multiply a $k_2$
-#   for dilute solutions by the same number: the first cell below prints E and F
+#   with the ionic strength in proportion to $k_{OH}$ (p. 2737). For this solution
+#   (2000 mol/m³ K₂CO₃, 363 K) multiply a $k_2$ for dilute solutions at 363 K by the
+#   same number; for another carbonate concentration or temperature the number is not
+#   known here. The first cell below prints E and F
 #   of DEA and HDA with and without that factor. Without a fifth argument
 #   `run_case` uses the constants as printed; `S_FIT` as fifth argument puts the
 #   scalar on $K_{c2}$, the place the page's later studies use. The promotion
-#   factor depends on the place, so run both. To put the number on the place that
+#   factor depends on the place, so compare the places. To put the number on the place that
 #   meets the results with amine, call `run_case(Q, alpha, p, 'MEA')` with
 #   `Q = dict(P, KW=P["KW"]/S_FIT, KCC={a: v*S_FIT for a, v in P["KCC"].items()})`
 #   and the default fifth argument 1. The diffusivity `P['D']['Am']` stays that
