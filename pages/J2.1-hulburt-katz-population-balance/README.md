@@ -17,9 +17,9 @@ moment is with the leading and with the next term and which of the two guides tr
 
 **For the empty-start batch case with the paper's diffusion-controlled growth law, the first-moment misses have limits (tau to infinity) of 1 - sqrt(15)/4 = 3.18% <!-- claim: r3_e1_l2_limit_abs --> for the leading term
 and 1.46% <!-- claim: r3_e1_l3_limit_abs --> for the next term, and on the grid both misses stay below them (at 17 <!-- claim: r3_e1_l2_grid_below_limit --> and 17 <!-- claim: r3_e1_l3_grid_below_limit --> of 17 <!-- claim: r3_grid_points --> grid times).
-The stability of the earlier moments estimates the leading-term miss within a factor of 2 at 17 <!-- claim: r4_stab_in_band --> of 17 <!-- claim: r3_grid_points --> grid times, understating it at long times (smallest ratio 0.556 <!-- claim: r4_stab_ratio_min -->), while the formal consistency check (Eq 3.14)
-overstates it at least 5.2 <!-- claim: r4_chk2_ratio_min -->-fold at 17 <!-- claim: r4_chk2_over_count --> of 17 <!-- claim: r3_grid_points --> grid times. Beyond tau = 277.5 <!-- claim: r4_tau_cross --> the check one level up is the larger although its closure is the better, at 12 <!-- claim: r4_worse_beyond --> of 12 <!-- claim: r4_beyond_points --> grid times
-at 12 <!-- claim: r4_worse_beyond --> of 12 <!-- claim: r4_beyond_points --> grid times.**
+The stability of the earlier moments estimates the leading-term miss within a factor of 2 at 17 <!-- claim: r4_stab_in_band --> of 17 <!-- claim: r3_grid_points --> grid times, understating it at long times (smallest ratio 0.556 <!-- claim: r4_stab_ratio_min -->),
+while the consistency check of Eq 3.14, which tests the third moment and not the first, is at least 5.2 <!-- claim: r4_chk2_ratio_min --> times the first-moment miss at 17 <!-- claim: r4_chk2_over_count --> of 17 <!-- claim: r3_grid_points --> grid times; against the third moment itself the check is
+1.02 <!-- claim: r4_chk2_over_mu3_miss_min --> to 1.29 <!-- claim: r4_chk2_over_mu3_miss_max --> times the leading term's miss of that moment. Beyond tau = 277.5 <!-- claim: r4_tau_cross --> the check one level up, which tests the fourth moment, is the larger of the two checks although its closure has the smaller first-moment miss, at 12 <!-- claim: r4_worse_beyond --> of 12 <!-- claim: r4_beyond_points --> grid times.**
 
 - The next term gives the smaller miss at 17 <!-- claim: r3_count_l3_better --> of 17 <!-- claim: r3_grid_points --> grid times (tau = 10^(k/2), k = 0 to 16). On this grid the leading-term miss stays below its limit at 17 <!-- claim: r3_e1_l2_grid_below_limit --> of 17 <!-- claim: r3_grid_points --> points.
 - The check one level up is the larger of the two consistency checks at 12 <!-- claim: r4_worse_beyond --> of 12 <!-- claim: r4_beyond_points --> grid times beyond the crossover.
@@ -35,6 +35,10 @@ The exact solutions are closed forms.
 
 ## Not claimed
 
-That the closure is inadequate in general (one growth law, one nucleation law, a constant environment); that the paper's remark that a very small number of terms will generally be found adequate
-is refuted (the paper gives no numerical tolerance for adequacy); that the paper computed this case; that the consistency check is useless; that the paper is the origin of the population balance; anything from Ramkrishna (2000);
+That the closure is inadequate in general (one growth law, one nucleation law, an empty start, a constant environment); that the paper's remark that a very small number of terms will generally be found adequate
+is refuted (the paper gives no numerical tolerance for adequacy); that the paper computed this case; that the consistency check is useless (it is several times the first-moment miss, but close to the leading term's miss of the third moment (1.02 <!-- claim: r4_chk2_over_mu3_miss_min --> to 1.29 <!-- claim: r4_chk2_over_mu3_miss_max --> times it), which is what it tests); that the paper is the origin of the population balance; anything from Ramkrishna (2000);
 any agreement with an experiment (there are no data).
+
+## Corrections
+
+- 2026-12-25: the page stated "the formal consistency check (Eq 3.14)" "overstates it at least" a multiple of the first-moment miss, and "it flags the miss, too strongly". The check tests the third moment, not the first: against the third moment itself it is 1.02 <!-- claim: r4_chk2_over_mu3_miss_min --> to 1.29 <!-- claim: r4_chk2_over_mu3_miss_max --> times the leading term's miss of that moment.

@@ -13,8 +13,9 @@ name: execute
 #                on one machine only. Changed pages on PRs, every page weekly;
 #                weekly it also leaves NumPy's SIMD dispatch free, so on an
 #                AVX-512 runner it reports what the NumPy pin hides.
-# locked and latest run every page, each in four parallel parts of about equal
-# time (run_pages.py --part=k/4): in one job they reached GitHub's 6 h limit.
+# locked, latest and (outside PRs) portability run every page, each in four parallel
+# parts of about equal time (run_pages.py --part=k/4): in one job they reached
+# GitHub's 6 h limit.
 # Each part checks the agreement files of the pages it ran; the other pages'
 # files are the committed ones there.
 # scripts/run_pages.py pins OPENBLAS_CORETYPE=Haswell, one thread, NumPy's
@@ -123,8 +124,13 @@ jobs:
       matrix:
         job: ["locked", "latest"]
         part: [1, 2, 3, 4]
-        include:
-          - {job: "portability", part: 0}     # 0: not split
+        # portability: one part on a PR (changed pages only; 0: not split), four
+        # parts elsewhere (every page: one job would reach the 6 h limit).
+        include: >-
+          ${{ fromJSON(github.event_name == 'pull_request'
+          && '[{"job": "portability", "part": 0}]'
+          || '[{"job": "portability", "part": 1}, {"job": "portability", "part": 2},
+          {"job": "portability", "part": 3}, {"job": "portability", "part": 4}]') }}
     # Weekly, portability reports on every page without blocking: pages not yet
     # migrated to Claims are expected to fail there (docs/refresh-plan.md, step 0).
     # On a PR it runs only the changed pages, and there it blocks.

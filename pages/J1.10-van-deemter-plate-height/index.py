@@ -17,7 +17,7 @@
 # %% [markdown]
 # ---
 # title: "The van Deemter equation: the derivation holds, the constants are uncertain"
-# description: "The 1956 paper behind H = A + B/u + Cu, step by step: with the paper's linear exchange rate the derivation holds, also in a numerical solution of the column, but the constants rest on 36 plate heights, and two fits to one column disagree on A."
+# description: "The 1956 paper behind H = A + B/u + Cu, step by step: with the paper's linear exchange rate the derivation holds, also in a numerical solution of the column, but the constants rest on 36 plate heights, and the paper's two fits to one column disagree on A."
 # categories: [sec:J, struct:S4, tier:T0, data:tier6, phase:gas-liquid, phase:liquid-solid]
 # date: 2026-08-09
 # ---
@@ -36,7 +36,7 @@
 # balance of the column numerically without using the formula. **If the
 # exchange rate is proportional to the distance from equilibrium, as the paper
 # assumes, the derivation holds, but the constants are uncertain: for the
-# gas-liquid columns they rest on 36 plate heights, and the two fits to one column
+# gas-liquid columns they rest on 36 plate heights, and the paper's two fits to one column
 # give a different $A$ (0.3 and 0.8 mm) where the theory requires the same.**
 
 # %% [markdown]
@@ -44,7 +44,7 @@
 #
 # A band injected into a chromatographic column comes out wider than it went in.
 # The plate theory of Martin and Synge describes *how much* wider with one
-# empirical number per column, the height equivalent to a theoretical plate, and
+# empirical number for a column, a solute and a flow rate, the height equivalent to a theoretical plate, and
 # says nothing about where that number comes from. The rate theory of Lapidus and
 # Amundson describes the mechanisms, longitudinal diffusion, finite mass
 # transfer, but its solution is an integral over a Bessel function, which the
@@ -173,7 +173,7 @@ from pymrm.checks import find_roots, observed_orders
 from gallery_utils import Claims, load_data, load_meta, cite_data
 from model import (Column, cumulants, plate_height, kappas_per_z, one_root,
                    width_red, cmax, n_from_height, n_from_width, vd, refit, fit_eq49,
-                   dii_from_slope)
+                   dii_from_slope, single_station_error, fit_eq49_errors)
 
 plt.rcParams.update({"figure.dpi": 110, "axes.grid": True, "grid.alpha": 0.3})
 claims = Claims(PAGE.split("-")[0])
@@ -219,7 +219,8 @@ def dev(computed, printed):
 # %% [markdown]
 # ## The data
 #
-# Five files, all transcription, no digitisation. The paper has **four** printed
+# Five files, all transcription, no digitisation (two values of Fig. 12 are read by eye
+# for one comparison in section 4). The paper has **four** printed
 # tables, not two, and the ones that carry the plate height are Tables 3 and 4.
 #
 # | file | what it is | who measured it |
@@ -272,7 +273,7 @@ def dev(computed, printed):
 # within a few per cent of it at $u = 31$.
 #
 # Two of the 56 scalars, $n = 240$ and $n = 277$, are numbers **printed as curve
-# labels** on Fig. 8 (p. 280). They are read as printed text, not as point
+# labels** on Fig. 8 (p. 281; the text on p. 280 gives the same two numbers). They are read as printed text, not as point
 # coordinates, and are used in exactly one place: to identify which of Table 3's
 # two printed endpoints came from which of the paper's two routes.
 #
@@ -362,9 +363,9 @@ print(f"      and {h55(81):.2f} mm at u = 81 ({dev(h55(81), h31):+.0%}) - which 
 # * $H \div (H/d_p)$ is the particle diameter, and must be the **same for a given
 #   mesh**, whatever the flow rate.
 #
-# Neither identity enters anything below. They are here because they are
-# the only check available on a transcription of a table whose every cell is a
-# range.
+# The two identities check the transcription; section 8, which rebuilds Table 3
+# from Table 2, is a second check. The column length and the 50-100 mesh diameter
+# found here are used below.
 
 # %%
 # Both printed ranges in a row run in OPPOSITE senses: the larger plate number
@@ -402,8 +403,8 @@ print(f"\n  50-100 mesh, the only series with a flow sweep: d_p = {DP_50_100:.4f
 # Two things are built here. The first is a **symbolic** reconstruction of the
 # paper's chain of equations, which needs no solver and is what most of this page
 # rests on. The second is the **transient two-phase column** of eqs. (29)/(30),
-# solved with pymrm, which is the only thing on the page that can test eq. (38)
-# without using eq. (38).
+# solved with pymrm. Like the Laplace cumulants below, it gives $H$ without using
+# eq. (38), here by a numerical solution.
 #
 # ### The column
 #
@@ -504,6 +505,13 @@ print(f"  kappa_3 / z = {sp.factor(kap[2])}")
 print("  kappa_4 / z comes out of the same expansion (taken to s^4); it is used in")
 print("  *What pymrm adds*, so the excess kurtosis there rests on no PDE cumulant.")
 kap_f = sp.lambdify((D_, u_, a_, FI_, FII_, K_), kap, "numpy")
+# A Danckwerts inlet multiplies the transfer function by 2 / (1 + q), with
+# q = sqrt(1 + 4 D Phi / u^2); its first two cumulants are the entrance effect that a
+# plate height read from ONE station carries and the two-station difference cancels.
+q_s = sp.sqrt(1 + 4 * D_ * Phi / u_ ** 2)
+ent = sp.series(-sp.log((1 + q_s) / 2), s_, 0, 3).removeO()
+entrance = [sp.simplify(-ent.coeff(s_, 1)), sp.simplify(2 * ent.coeff(s_, 2))]
+entrance_f = sp.lambdify((D_, u_, a_, FI_, FII_, K_), entrance, "numpy")
 
 # %% [markdown]
 # ## Results
@@ -613,6 +621,27 @@ def celite_free(u, h_n, h_i):
 uc_, hn_ = SERIES["Celite, n-butane"]
 hi_ = SERIES["Celite, iso-butane"][1]
 CEL = celite_free(uc_, hn_, hi_)
+
+# Fig. 12 (p. 284) plots the two n-butane points at 3.4 and 3.5 mm/s at about 3.4 and
+# 3.5 mm (a reading by eye on a 300 ppi render, +-0.1 mm); Table 4 and Fig. 11 have 2.7 mm
+# there. The values are a hand reading, kept here and used only in this comparison.
+H_FIG12 = {3.4: 3.4, 3.5: 3.5}
+
+
+def celite_variant(h12=None, shift=0.0):
+    """The Celite free fits with the n-butane values of ``h12`` (velocity: H, in mm) in place
+    of Table 4's, and ``shift`` mm added to the two points of ``H_FIG12``; also the rmse of
+    the n-butane fit."""
+    h = np.array(hn_, float)
+    for v, val in (h12 or {}).items():
+        h[np.isclose(uc_, v)] = val
+    for v in H_FIG12:
+        h[np.isclose(uc_, v)] += shift
+    return celite_free(uc_, h, hi_), float(refit(uc_, h)[2])
+
+
+CEL12, RMSE_N12 = celite_variant(H_FIG12)
+_, RMSE_N4 = celite_variant()
 N_TABLE4 = int(T4.hetp_n_butane_mm.notna().sum() + T4.hetp_iso_butane_mm.notna().sum())
 bias2 = float((vd(us_, b2["B"], 0.0, b2["C"]) - hs_).mean())
 print(f"\n  A = {b3['A']:+.3f} +/- {se3['A']:.3f} mm (one standard error): consistent with zero")
@@ -745,7 +774,12 @@ EQ56_DEV = float(abs(dev(R56["Celite,     d_f from eq (53)"], P["ratio56_celite"
 # 1.4 ± 0.4 (one standard error, the errors of the two gases taken as independent).
 # These are unweighted fits, and the source is not consistent on two of the n-butane
 # points: at 3.4 and 3.5 mm s⁻¹ Table 4 and Fig. 11 have 2.7 mm, and Fig. 12 (p. 284)
-# has about 3.4 and 3.5 mm. This page uses Table 4.
+# has about 3.4 and 3.5 mm (a reading from the figure). These are the same
+# numbers as the two velocities, so a plotting slip is possible; the cause is not
+# established. This page uses Table 4. The cell below repeats the free fits with Fig. 12's
+# two values: the gap between the free eddy terms depends on which of the two sets is
+# right, and the fits do not tell,
+# because both describe the n-butane rows equally well.
 
 # %%
 shape = lambda x: x / (1 + x) ** 2
@@ -760,6 +794,13 @@ print(f"\nfree fits of the two gases (section 1), one standard error:")
 print(f"  slope ratio                {CEL['ratio']:.2f} +/- {CEL['ratio_se']:.2f}")
 print(f"  A(iso-butane) - A(n-butane) {CEL['gap']:+.2f} +/- {CEL['gap_se']:.2f} mm   "
       f"(theory: 0; eq (54): {P['eq54_A_iso_butane'] - P['eq54_A_n_butane']:+.1f} mm)")
+print("\nthe same fits with the two n-butane points of Table 4 at 3.4 and 3.5 mm/s replaced by"
+      f" Fig. 12's about {H_FIG12[3.4]:.1f} and {H_FIG12[3.5]:.1f} mm:")
+print(f"  A(n-butane) {CEL12['bn']['A']:+.2f}, A(iso-butane) {CEL12['bi']['A']:+.2f} mm;"
+      f"  slope ratio {CEL12['ratio']:.2f} +/- {CEL12['ratio_se']:.2f}")
+print(f"  A(iso-butane) - A(n-butane) {CEL12['gap']:+.2f} +/- {CEL12['gap_se']:.2f} mm")
+print(f"  rmse of the n-butane fit: {RMSE_N12:.2f} mm with Fig. 12's values, {RMSE_N4:.2f} mm with Table 4's,"
+      f" so the fits do not tell which are right")
 SLOPE_RATIO_DEV = float(abs(dev(ratio_theory, P["slope_ratio_predicted"])))
 
 # %% [markdown]
@@ -845,8 +886,9 @@ LAMBDA_CELITE = float(P["two_lambda_dp"] / (2 * P["celite_dp"] * 1e-3))
 # never be touched. Five rows: the 50-100 mesh series at five flow rates.
 #
 # Two things make this a real extraction rather than an algebraic rearrangement.
-# The intercept gives $\lambda$ and the slope gives $D_{II}$, and they are
-# independent; and, because the first term of $C$ is small, the slope pins
+# The intercept gives $\lambda$ and the slope gives $D_{II}$. Five rows with this
+# scatter leave a standard error in each, printed below, and the two errors are
+# linked; and, because the first term of $C$ is small, the slope pins
 # $D_{II}$ **almost without needing $D_I$**, for which the paper gives only "about 10
 # times" $D_{II}$.
 
@@ -871,6 +913,9 @@ print(f"\n   with the 1/X term restored: B' = {b3t[0]:+.5f}, 2 lambda = {b3t[1]:
 print(f"   B' is NEGATIVE and {abs(b3t[0])/ (two_lam*X.mean()) * 100:.2g} % of the "
       f"intercept term at the mean X - i.e. the five rows carry no molecular-diffusion")
 print("   signal, in line with the paper's 'rough estimate' on p. 282.")
+LAMBDA_SE, S_SE_REL, FIT_CORR = fit_eq49_errors(X, Ymid)
+print(f"\n   One standard error of the two-term fit: {LAMBDA_SE:.2f} in lambda, {S_SE_REL:.1%} in the slope"
+      f" (and so in D_II); the errors have a correlation of {FIT_CORR:+.2f}.")
 
 a_c = FI ** 2 / (75 * (1 - FI) ** 2)
 b_c = FI * KK / (2 * np.pi ** 2 * (1 - FI))
@@ -924,8 +969,12 @@ ax.legend(fontsize=8.5, loc="upper left"); plt.tight_layout(); plt.show()
 # runs symmetrically over $\pm a/2$.
 #
 # The whole `calc` column depends on **one** number, $v\sqrt n = \Delta S_0/4$,
-# not on $n$ and $v$ separately. So the eleven printed values pin $\Delta S_0$, and
-# that is a sharper constraint than the paper's own "$\Delta S_0 = \sim 165$ ml".
+# not on $n$ and $v$ separately. If the authors evaluated eq. (20) and rounded to two
+# decimals, the eleven printed values give a window for $\Delta S_0$ that is sharper
+# than the paper's own "$\Delta S_0 = \sim 165$ ml". The paper says that the plate
+# number from the width and height of the elution curve "is then most easily performed
+# with the aid of Figs. 3 and 4" (p. 276); if the values were read from Fig. 3 to a
+# hundredth, the window is wider, and the cell below prints it.
 
 # %%
 # eq (20) derived from eq (19): the maximum is at the slug centre.
@@ -948,19 +997,21 @@ print(f"   nv from eq (26) with the mean printed S_rf ({S_rf_mean:.1f} ml): "
 def n_match(w):
     return int(sum(abs(round(cmax(A / w), 2) - c) < 1e-9 for A, c in zip(A_vals, printed)))
 
-def calc_window(cells, feeds=None):
+def calc_window(cells, feeds=None, tol=0.005):
     """The interval of v sqrt(n) on which every printed calc value is reproduced.
 
     round(cmax(A/w), 2) = c holds for cmax(A/w) in [c - 0.005, c + 0.005], i.e. for
     w between A / a(c + 0.005) and A / a(c - 0.005), a(y) = 2 sqrt(2) erfinv(y)
     (eq 20 inverted). The window is the intersection over the rows, in closed form;
     an empty intersection (lo >= hi) proves that no v sqrt(n) exists. ``feeds``
-    replaces the printed feed volumes A (a break row reads them wrong).
+    replaces the printed feed volumes A (a break row reads them wrong); ``tol`` is the
+    half-width of the interval of ``cmax`` that reproduces a printed value (0.005 for
+    rounding to two decimals, 0.01 for a reading of a figure to 0.01).
     """
     a_of = lambda y: 2 * SQ2 * erfinv(y)
     feeds = A_vals if feeds is None else feeds
-    lo = max(A / a_of(c + 0.005) for A, c in zip(feeds, cells))
-    hi = min(A / a_of(c - 0.005) for A, c in zip(feeds, cells))
+    lo = max(A / a_of(c + tol) for A, c in zip(feeds, cells))
+    hi = min(A / a_of(c - tol) for A, c in zip(feeds, cells))
     return float(lo), float(hi)
 
 W_LO, W_HI = calc_window(printed)
@@ -980,7 +1031,13 @@ print(f"\n   All {len(A_vals)} printed calc values are reproduced for "
 print(f"   i.e. dS0 in [{4*W_LO:.1f}, {4*W_HI:.1f}] ml - {dev(4*W_LO, P['delta_S0_glc']):+.1%} to "
       f"{dev(4*W_HI, P['delta_S0_glc']):+.1%} on the paper's own '~165 ml'.")
 print("   Nothing here is a defect: the paper writes both 165 and 1055 with a tilde.")
-print("   What the calc column pins is dS0 alone, and it pins it to 0.9 %.")
+W_LO_WIDE, W_HI_WIDE = calc_window(printed, tol=0.01)
+print(f"   If the values were read from Fig. 3 to 0.01 instead of rounded from eq (20), the window is dS0 in "
+      f"[{4*W_LO_WIDE:.1f}, {4*W_HI_WIDE:.1f}] ml, which "
+      f"{'contains' if 4*W_LO_WIDE <= P['delta_S0_glc'] <= 4*W_HI_WIDE else 'does not contain'} "
+      f"the printed ~{P['delta_S0_glc']:.0f}.")
+print("   The calc column depends on dS0 alone; if rounded from eq (20) it fixes dS0 to "
+      f"{(W_HI - W_LO) / (W_HI + W_LO):.1%} either side.")
 CALC_N_OK = n_match(0.5 * (W_LO + W_HI))
 CALC_FRAC = CALC_N_OK / len(A_vals)
 
@@ -1134,16 +1191,40 @@ print(f"   this table's {fig8.n_plates_lo:.0f}-{fig8.n_plates_hi:.0f} for 50-100
       f"{fig8.superficial_velocity_mm_s} mm/s: low end = height, high end = width there.")
 inverted = [f"{mesh} at {uu} mm/s" for mesh, uu, nh, nw, *_ in recs if nh > nw]
 N_MED_H, N_MED_W = route_medians(recs)
-print(f"   BY ROUTE, the height route is the accurate one: median {N_MED_H:.1%} against "
+print(f"   BY ROUTE, the height route is the closer one: median {N_MED_H:.1%} against "
       f"{N_MED_W:.1%} for the width route.")
 print(f"   The two routes invert in {len(inverted)} of {len(recs)} rows ({', '.join(inverted)}),")
 print("   where the height determination is therefore the printed HIGH endpoint;")
 print("   sorting by size instead of by route would report "
       f"{np.median([abs(r[4]) for r in recs]):.1%} and {np.median([abs(r[5]) for r in recs]):.1%}.")
-print("   That asymmetry is expected: Table 2's widths are printed as integers, so")
-print(f"   a +-0.5 ml read on the 200-400 mesh row's 10 ml is +-5 %, and n goes as")
-print("   1/w^2. The height column carries two decimals.")
-print("\n   The 50-100 / 0.091 row is the worst of the nine, and it is the one")
+
+
+def rounding_study(h_half=0.005, w_half=0.5):
+    """Per A = 5 ml row: the half-range of n that the rounding of Table 2 alone allows, by
+    the height route (printed to two decimals, ``h_half``) and by the width route (printed
+    as integers of ml, ``w_half``), and the height route's deviation from Table 3."""
+    rows = []
+    for (_, r), rec in zip(single.iterrows(), recs):
+        A_, h_, w_ = r.feed_volume_ml, r.max_height_frac_c0, r.width_at_base_ml
+        nh_, nw_ = rec[2], rec[3]
+        rh = abs(n_from_height(A_, h_ + h_half, NV) - n_from_height(A_, h_ - h_half, NV)) / 2 / nh_
+        rw = abs(n_from_width(A_, w_ + w_half, NV) - n_from_width(A_, w_ - w_half, NV)) / 2 / nw_
+        dh_ = abs(rec[4] if nh_ <= nw_ else rec[5])
+        rows.append((rec[0], rec[1], rh, rw, dh_))
+    return rows
+
+
+ROUND = rounding_study()
+ROUND_H_FINER = int(sum(rh < rw for _, _, rh, rw, _ in ROUND))   # rows where rounding favours the height route
+ROUND_DEV_RATIO = float(max(dh_ / rh for _, _, rh, _, dh_ in ROUND))
+print("\n   Rounding of Table 2 alone, as a half-range of n: height route (two decimals),"
+      " width route (integer ml), and the height route's deviation from Table 3:")
+for mesh, uu, rh, rw, dh_ in ROUND:
+    print(f"      {mesh:>8}{uu:>7.3f}   +-{rh:5.1%}   +-{rw:5.1%}    deviation {dh_:5.1%}")
+print(f"   The rounding allows the height route a smaller range than the width route in "
+      f"{ROUND_H_FINER} of the {len(ROUND)} rows; the largest deviation of the height route is "
+      f"{ROUND_DEV_RATIO:.1f} times its own rounding half-range.")
+print("\n   The 50-100 / 0.091 row is the worst of the nine for the height route, and it is the one")
 print("   condition carrying a five-point feed-volume sweep: the paper fitted n to")
 print("   the WHOLE sweep in Fig. 8, not to the A = 5 ml pair the table above uses.")
 print("   Over that sweep the height route alone gives:")
@@ -1180,7 +1261,8 @@ print(f"   which brackets the printed {sw_row.n_plates_lo:.0f}-{sw_row.n_plates_
 #
 # The ion-exclusion column, because it is the one whose $F_I$, $F_{II}$ and $K$ are
 # printed. Everything else is printed too, except $d_p$, which is recovered from
-# Table 3, and two quantities the paper itself declares immaterial; their contribution is measured rather than assumed.
+# Table 3, and two quantities that hardly matter here, $\gamma$ and $D_I$. The paper says so for
+# longitudinal molecular diffusion (p. 282); the contribution of both is measured below.
 
 # %%
 DP = DP_50_100                                  # recovered from Table 3, an INFERENCE
@@ -1469,6 +1551,14 @@ BC_MOVE = float(brk[-1][2])                          # against the BASELINE run
 # (z2), where nothing cancels it. Same two runs, no new solve.
 H_single_D = float(zsD[1] * (KcD[1][2] - mu2_in) / (KcD[1][1] - mu1_in) ** 2)
 BC_MOVE_SINGLE = float(abs(dev(H_single_D, H_single)))
+# the entrance effect itself, in closed form from the page's own constants: the
+# one-station plate height at z against eq. (38), Danckwerts inlet; the Dirichlet
+# inlet has no entrance factor
+_kap_col = kap_f(D_LONG, U_INT, ALPHA, FI, FII, KK)
+_ent_col = entrance_f(D_LONG, U_INT, ALPHA, FI, FII, KK)
+ENTRANCE_ERR_600 = single_station_error(_kap_col, _ent_col, Z2)
+ENTRANCE_ERR_20 = single_station_error(_kap_col, _ent_col, 20.0)
+ENTRANCE_ERR_DIR_600 = single_station_error(_kap_col, _ent_col, Z2, inlet="dirichlet")
 
 print(f"{'break':<44}{'H (mm)':>10}{'move vs base':>14}{'|dev| eq (38)':>15}  note")
 for lab, v, dbase, d38, note in brk:
@@ -1476,13 +1566,20 @@ for lab, v, dbase, d38, note in brk:
 moves = [d for lab, v, d, d38, note in brk[1:-1] if np.isfinite(d)]
 BREAK_MIN_MOVE = float(min(moves))
 print(f"\n   smallest move among the {len(moves)} genuine breaks: {BREAK_MIN_MOVE:.1e}, "
-      f"i.e. {BREAK_MIN_MOVE/abs(H_REL):.0f}x the baseline's own error against eq (38)")
+      f"i.e. {BREAK_MIN_MOVE/brk[0][3]:.1f} times the distance of the baseline from eq (38)")
 print(f"   nu = 1 gives {H_nu} - the wrong geometry does not bias this model, it")
 print("   removes it, which is a weaker kind of alarm and is labelled as one.")
 print(f"\n   Changing the INLET CONDITION moves H by less than 1e-5 relative to the")
 print(f"   baseline (here {BC_MOVE:.1e}) - the two-station difference cancels it, as")
 print("   designed and claimed. Read from ONE station (z2) the same change moves H by")
 print(f"   {BC_MOVE_SINGLE:.1e}: that is the row that breaks the claim.")
+print(f"\n   The entrance effect of the Danckwerts inlet in closed form (transfer function"
+      f" 2/(1+q) exp(-lambda z)): a plate height read from ONE station is\n"
+      f"   {ENTRANCE_ERR_600:+.2e} from eq (38) at z = {Z2:g} mm and {ENTRANCE_ERR_20:+.2e} at z = 20 mm;"
+      f" with a Dirichlet inlet it is {ENTRANCE_ERR_DIR_600:+.1e}.")
+print(f"   The ONE-station run of this table (n_z = 700) is {dev(H_single, H38):+.2e} from eq (38),"
+      f" so its grid error is {dev(H_single, H38) - ENTRANCE_ERR_600:+.2e}: the opposite sign to the"
+      f" entrance effect, which it outweighs.")
 
 # %% [markdown]
 # ### A step feed
@@ -1525,8 +1622,12 @@ print(f"   balance below 1e-5 (here {STEP_DEV:.1e})")
 # is stated to hold "for locations $z$ much larger than both $2D/u$ and
 # $F_I u/\alpha$", and the appendix (p. 288) gives
 # $2\alpha z/(F_I u) \gg 1$ and $2D/(uz) \ll 1$, and a third condition that follows
-# from the first. How much larger or smaller than 1 is not said, and it cannot be
-# read off Table 3 or Table 4: those record widths, not shapes.
+# from the first. How much larger or smaller than 1 is not said there. The nearest
+# number is in the plate theory, which uses the Gaussian for "say $S'/v > 100$"
+# (p. 274), about 100 plates; the skewness of this model at 100 plates is printed
+# below for the nine conditions of Table 3. The size of the shape error cannot be
+# read off Table 3 or Table 4: Table 3 comes from widths and heights of the curves,
+# Table 4 gives plate heights, and neither gives an asymmetry.
 #
 # It can be computed. The **cumulants** of the response are exactly additive along
 # the column, so $\kappa_2$, $\kappa_3$ and $\kappa_4$ *per unit length* fix the
@@ -1609,8 +1710,9 @@ print(f"   and the elution curve is still skewed by {SKEW_SW:.3f}.")
 LAM_MESH = {"200-400": 8.0, "50-100": 3.0, "50-70": 3.0, "30-40": 0.0, "16-20": 0.0}
 
 
-def table3_skewness(lam_of):
-    """Skewness of eqs (29)/(30) at the recovered length for the nine conditions of Table 3."""
+def table3_skewness(lam_of, n_plates=None):
+    """Skewness of eqs (29)/(30) for the nine conditions of Table 3, at the recovered length or,
+    with ``n_plates``, at the length of that many plates (``n_plates H``, ``H`` from eq. 38)."""
     out = []
     for (_, row), d in zip(T3[uniq].iterrows(), dp_row[uniq]):
         d = DP if row.particle_mesh == "50-100" else float(d)
@@ -1618,8 +1720,9 @@ def table3_skewness(lam_of):
         ap = 6 * (1 - FI) / d
         inv_a = (6 / 25) * FI / (D_I_ASSUMED * ap ** 2) + (3 / (2 * np.pi ** 2)) * KK * d / (DII_M * ap)
         k = kap_f(GAMMA_ASSUMED * D_I_ASSUMED + lam_of[row.particle_mesh] * v * d, v, 1 / inv_a, FI, FII, KK)
+        z_len = L_SW if n_plates is None else n_plates * k[1] / k[0] ** 2
         out.append((row.particle_mesh, row.superficial_velocity_mm_s,
-                    float(k[2] / (k[1] ** 1.5 * np.sqrt(L_SW)))))
+                    float(k[2] / (k[1] ** 1.5 * np.sqrt(z_len)))))
     return out
 
 
@@ -1628,6 +1731,10 @@ SKEW_MIN, SKEW_MAX = min(s for *_, s in SKEW_T3), max(s for *_, s in SKEW_T3)
 print(f"   The {len(SKEW_T3)} conditions of Table 3, with the paper's lambda (that of the nearest mesh size where it gives none):")
 for mesh, v, s in SKEW_T3:
     print(f"   {mesh:>10} mesh, {v:.3f} mm/s: skewness {s:.2f}")
+SKEW_100 = table3_skewness(LAM_MESH, n_plates=100)
+SKEW100_MIN, SKEW100_MAX = min(s for *_, s in SKEW_100), max(s for *_, s in SKEW_100)
+print(f"   At 100 plates (the paper's 'say S'/v > 100', p. 274) the skewness of the nine conditions runs "
+      f"from {SKEW100_MIN:.2f} to {SKEW100_MAX:.2f}.")
 
 # skew(z) = (k3a / k2a^1.5) z^(-1/2) falls monotonically, so each level is crossed
 # once, at a length in closed form; G1 = 2D/(uz) likewise.
@@ -1906,6 +2013,11 @@ claims.bound("pymrm_bc_insensitivity", BC_MOVE, max=1e-5, basis="chosen",
              note="relative move of the two-station H when the Danckwerts inlet is"
                   " replaced by a Dirichlet one; a difference of nearly equal plate"
                   " heights. The bound keeps it 4x below the baseline's own error against eq (38)")
+claims.value("single_station_entrance_err_600mm", ENTRANCE_ERR_600,
+             note="plate height from one station at z = 600 mm against eq. (38), Danckwerts"
+                  " inlet, closed form (signed, pulse mean and variance subtracted)")
+claims.value("single_station_entrance_err_20mm", ENTRANCE_ERR_20,
+             note="the same at z = 20 mm, a short column")
 # --- the paper's stated results, recomputed ----------------------------------
 claims.bound("step_feed_mean_time_rel", STEP_DEV, max=1e-5, basis="chosen",
              note="step feed through a subclass of Column: difference of the mean breakthrough times at two"
@@ -1915,6 +2027,9 @@ claims.value("DII_from_table3_rel_dev", DII_DEV)
 claims.value("DII_D_I_sensitivity", DII_SPREAD)
 claims.value("lambda_from_table3", two_lam / 2)
 claims.value("lambda_from_table3_rel_dev", LAMBDA_DEV)
+claims.value("lambda_from_table3_se", LAMBDA_SE, note="one standard error of the two-term fit of eq. (49), five rows")
+claims.value("DII_from_table3_se_rel", S_SE_REL, note="relative standard error of the slope, and so of D_II")
+claims.value("table3_fit_error_correlation", FIT_CORR, note="correlation of the errors of intercept and slope")
 claims.value("df_celite_n_butane_um", df_um["Celite, n-butane"], unit="um")
 claims.value("df_celite_iso_butane_um", df_um["Celite, iso-butane"], unit="um")
 claims.value("df_sterchamol_um", df_um["Sterchamol, n-butane"], unit="um")
@@ -1929,16 +2044,37 @@ claims.value("celite_A_gap_se_mm", CEL["gap_se"], unit="mm",
              note="its standard error, the errors of the two gases taken as independent")
 claims.value("celite_slope_ratio_free", CEL["ratio"], note="C(iso-butane)/C(n-butane) from the same free fits")
 claims.value("celite_slope_ratio_free_se", CEL["ratio_se"], note="its standard error, to first order")
+claims.value("celite_A_gap_fig12_mm", CEL12["gap"], unit="mm",
+             note="the same gap with the two n-butane points at 3.4 and 3.5 mm/s read from Fig. 12"
+                  " (about 3.4 and 3.5 mm, a reading by eye)")
+claims.value("celite_A_gap_fig12_se_mm", CEL12["gap_se"], unit="mm",
+             note="its standard error (errors of the two gases taken as independent)")
+claims.value("celite_slope_ratio_fig12", CEL12["ratio"], note="the free slope ratio with Fig. 12's two values")
+claims.value("celite_slope_ratio_fig12_se", CEL12["ratio_se"], note="its standard error, to first order")
+claims.value("celite_n_butane_rmse_fig12_mm", RMSE_N12, unit="mm",
+             note="rmse of the free n-butane fit with Fig. 12's two values")
+claims.value("celite_n_butane_rmse_table4_mm", RMSE_N4, unit="mm",
+             note="rmse of the free n-butane fit with Table 4's values")
 claims.exact("table4_n_plate_heights", N_TABLE4, note="plate heights printed in Table 4")
 claims.value("gamma_iso_butane_superficial", GAMMA_ISO)
 claims.value("table3_n_median_rel_dev", N_MED)
 claims.value("table3_n_max_rel_dev", N_MAX)
 claims.value("table3_n_median_height_route", N_MED_H)
 claims.value("table3_n_median_width_route", N_MED_W)
+claims.exact("table3_rounding_favours_height_rows", ROUND_H_FINER,
+             note="rows (of nine) where the rounding of Table 2 (0.005 in the height, 0.5 ml in the"
+                  " width) allows the height route a smaller range of n than the width route")
+claims.value("table3_height_dev_over_rounding_max", ROUND_DEV_RATIO,
+             note="largest ratio of the height route's deviation from Table 3 to the half-range of n"
+                  " that the rounding of Table 2's height allows")
 claims.exact("table1_calc_frac_reproduced", CALC_FRAC,
              note="fraction of Table 1's eleven printed calc values reproduced")
 claims.value("table1_dS0_window_lo_ml", 4 * W_LO, unit="ml")
 claims.value("table1_dS0_window_hi_ml", 4 * W_HI, unit="ml")
+claims.value("table1_dS0_window_wide_lo_ml", 4 * W_LO_WIDE, unit="ml", rtol=0.003,
+             note="the same window if the printed values are read from Fig. 3 to 0.01 (not rounded from eq. 20)")
+claims.value("table1_dS0_window_wide_hi_ml", 4 * W_HI_WIDE, unit="ml", rtol=0.003,
+             note="upper edge of that window")
 claims.value("table3_recovered_length_mm", L_SW, unit="mm")
 # --- fit, not test: labelled as such everywhere it appears -------------------
 claims.value("eq54_fit_rmse_mm", max(f["rmse"] for f in fitstat.values()), unit="mm")
@@ -1961,6 +2097,9 @@ claims.value("skewness_at_recovered_column", SKEW_SW)
 claims.value("skewness_table3_min", SKEW_MIN,
              note="lowest of the nine conditions of Table 3, the paper's lambda per mesh size")
 claims.value("skewness_table3_max", SKEW_MAX, note="highest of the nine conditions")
+claims.value("skewness_100_plates_min", SKEW100_MIN,
+             note="lowest of the nine conditions of Table 3 at a length of 100 plates (n H, eq. 38)")
+claims.value("skewness_100_plates_max", SKEW100_MAX, note="highest of the nine conditions at 100 plates")
 claims.value("z_for_skewness_0p05_mm", Z_SKEW, unit="mm")
 claims.value("z_for_skewness_over_column", Z_SKEW / L_SW)
 # --- identities --------------------------------------------------------------
@@ -2045,6 +2184,13 @@ CEL_DROP = celite_free(uc_[uc_ < 20], hn_[uc_ < 20], hi_[uc_ < 20])
 SKEW_LAM3 = [s for *_, s in table3_skewness(dict.fromkeys(LAM_MESH, 3.0))]
 BREAKS += [
     ("the balance with K 1 % high", "step_feed_mean_time_rel", lambda: step_dev(K=1.01 * KK)),
+    ("Table 4's 2.7 mm kept at 3.4 and 3.5 mm/s", "celite_A_gap_fig12_mm", lambda: celite_variant()[0]["gap"]),
+    ("Table 4's 2.7 mm kept at 3.4 and 3.5 mm/s", "celite_slope_ratio_fig12", lambda: celite_variant()[0]["ratio"]),
+    ("Table 4's 2.7 mm kept at 3.4 and 3.5 mm/s", "celite_slope_ratio_fig12_se", lambda: celite_variant()[0]["ratio_se"]),
+    ("Fig. 12 readings 1 mm high", "celite_n_butane_rmse_fig12_mm", lambda: celite_variant(H_FIG12, 1.0)[1]),
+    ("Fig. 12 readings 1 mm high", "celite_A_gap_fig12_se_mm", lambda: celite_variant(H_FIG12, 1.0)[0]["gap_se"]),
+    ("Table 4 values 1 mm high at 3.4 and 3.5 mm/s", "celite_n_butane_rmse_table4_mm",
+     lambda: celite_variant(None, 1.0)[1]),
     ("the two fastest Celite rows dropped", "celite_A_gap_mm", lambda: CEL_DROP["gap"]),
     ("the two fastest Celite rows dropped", "celite_A_gap_se_mm", lambda: CEL_DROP["gap_se"]),
     ("the two fastest Celite rows dropped", "celite_slope_ratio_free", lambda: CEL_DROP["ratio"]),
@@ -2055,7 +2201,17 @@ BREAKS += [
      lambda: (P["eq54_A_n_butane"] - b3_off["A"]) / se3_off["A"]),
     ("lambda = 3 for every mesh size", "skewness_table3_min", lambda: min(SKEW_LAM3)),
     ("lambda = 3 for every mesh size", "skewness_table3_max", lambda: max(SKEW_LAM3)),
+    ("a length of 50 plates in place of 100", "skewness_100_plates_min",
+     lambda: min(s for *_, s in table3_skewness(LAM_MESH, n_plates=50))),
+    ("a length of 50 plates in place of 100", "skewness_100_plates_max",
+     lambda: max(s for *_, s in table3_skewness(LAM_MESH, n_plates=50))),
+    ("lambda = 3 for every mesh size", "skewness_100_plates_max",
+     lambda: max(s for *_, s in table3_skewness(dict.fromkeys(LAM_MESH, 3.0), n_plates=100))),
     ("ONE station: Dirichlet inlet against Danckwerts", "pymrm_bc_insensitivity", lambda: BC_MOVE_SINGLE),
+    ("Dirichlet inlet in the one-station closed form", "single_station_entrance_err_600mm",
+     lambda: single_station_error(_kap_col, _ent_col, Z2, inlet="dirichlet")),
+    ("Dirichlet inlet in the one-station closed form", "single_station_entrance_err_20mm",
+     lambda: single_station_error(_kap_col, _ent_col, 20.0, inlet="dirichlet")),
     ("bare upwind in place of van Leer", "pymrm_grid_order", lambda: ORD_UPWIND),
     ("grid ladder with its finest level repeated", "pymrm_grid_roundoff_margin",
      lambda: float(min(abs(GRID[min(a, 1400)] - GRID[min(b, 1400)]) for a, b in zip(NZS[:-1], NZS[1:]))
@@ -2085,6 +2241,9 @@ BREAKS += [
     ("75 -> 7.5 in eq (49)", "DII_D_I_sensitivity", lambda: _spread(7.5)),
     ("restore the 1/X molecular term", "lambda_from_table3_rel_dev",
      lambda: abs(dev(b3t[1] / 2, P["lambda_50_100"]))),
+    ("drop the slowest row", "lambda_from_table3_se", lambda: fit_eq49_errors(X[1:], Ymid[1:])[0]),
+    ("drop the slowest row", "DII_from_table3_se_rel", lambda: fit_eq49_errors(X[1:], Ymid[1:])[1]),
+    ("drop the slowest row", "table3_fit_error_correlation", lambda: fit_eq49_errors(X[1:], Ymid[1:])[2]),
     ("drop the slowest row", "lambda_from_table3_rel_dev",
      lambda: abs(dev(twolam_d / 2, P["lambda_50_100"]))),
     ("H/d_p at the low end of each printed range", "lambda_from_table3", lambda: two_lam_lo / 2),
@@ -2109,6 +2268,10 @@ BREAKS += [
      lambda: N_MED if EQ21_N_SOLVABLE == len(single) else np.nan),
     ("eq (21) exactly as printed", "table3_n_max_rel_dev",
      lambda: N_MAX if EQ21_N_SOLVABLE == len(single) else np.nan),
+    ("Table 2 heights rounded to 0.05 in place of 0.005", "table3_rounding_favours_height_rows",
+     lambda: int(sum(rh < rw for _, _, rh, rw, _ in rounding_study(h_half=0.05)))),
+    ("Table 2 heights rounded to 0.05 in place of 0.005", "table3_height_dev_over_rounding_max",
+     lambda: float(max(dh_ / rh for _, _, rh, _, dh_ in rounding_study(h_half=0.05)))),
     ("nv = 77 ml in place of 70 (10 % high)", "table3_n_median_height_route", lambda: mh_nv),
     ("nv = 77 ml in place of 70 (10 % high)", "table3_n_median_width_route", lambda: mw_nv),
     ("nv = 77 ml in place of 70 (10 % high)", "table3_n_median_rel_dev", lambda: float(np.median(devs_nv))),
@@ -2121,6 +2284,10 @@ BREAKS += [
      lambda: 4 * W_LO_BAD if W_LO_BAD < W_HI_BAD else np.nan),
     ("one printed calc cell altered", "table1_dS0_window_hi_ml",
      lambda: 4 * W_HI_BAD if W_LO_BAD < W_HI_BAD else np.nan),
+    ("printed values read to 0.005 in place of 0.01", "table1_dS0_window_wide_lo_ml",
+     lambda: 4 * calc_window(printed, tol=0.005)[0]),
+    ("printed values read to 0.005 in place of 0.01", "table1_dS0_window_wide_hi_ml",
+     lambda: 4 * calc_window(printed, tol=0.005)[1]),
     ("every Table 1 feed volume read 10 % high", "table1_dS0_window_lo_ml", lambda: 4 * W_LO_A),
     ("every Table 1 feed volume read 10 % high", "table1_dS0_window_hi_ml", lambda: 4 * W_HI_A),
     ("Table 3 cell 0.93 mis-read as 9.3", "table3_recovered_length_mm", lambda: float(L_bad.mean())),
@@ -2217,6 +2384,23 @@ SAYS = {
     "eq21_corrected_large_a_dev": ["1.1e-6"],
     "eq54_fit_rmse_mm": ["0.28"],
     "eq54_null_rmse_mm": ["0.92"],
+    "single_station_entrance_err_600mm": ["-7.5e-4"],
+    "single_station_entrance_err_20mm": ["-2.2 %"],
+    "celite_A_gap_fig12_mm": ["0.0"],
+    "celite_A_gap_fig12_se_mm": ["0.5"],
+    "celite_slope_ratio_fig12": ["2.1"],
+    "celite_slope_ratio_fig12_se": ["0.8"],
+    "celite_n_butane_rmse_fig12_mm": ["0.21"],
+    "celite_n_butane_rmse_table4_mm": ["0.21"],
+    "skewness_100_plates_min": ["0.24"],
+    "skewness_100_plates_max": ["0.34"],
+    "lambda_from_table3_se": ["0.4"],
+    "DII_from_table3_se_rel": ["7 %"],
+    "table3_fit_error_correlation": ["-0.75"],
+    "table1_dS0_window_wide_lo_ml": ["164.1"],
+    "table1_dS0_window_wide_hi_ml": ["169.5"],
+    "table3_rounding_favours_height_rows": ["7"],
+    "table3_height_dev_over_rounding_max": ["4.3"],
 }
 for k, lits in SAYS.items():
     for lit in lits:
@@ -2253,8 +2437,9 @@ claims.report();   # the semicolon keeps the notebook from echoing the payload
 #   0.99999 of the predicted $h$.
 # * Table 3 refitted through eq. (49) returns $\lambda = 2.99$ against the printed
 #   3, and $D_{II} = 1.35\times10^{-10}$ m² s⁻¹ against the printed
-#   $1.3\times10^{-10}$, almost independently of $D_I$. These constants hold for the
-#   50-100 mesh rows only: the paper lets $\lambda$ vary with the particle size.
+#   $1.3\times10^{-10}$, almost independently of $D_I$. The value of $\lambda$ holds for
+#   the 50-100 mesh rows only: the paper lets it vary with the particle size and keeps
+#   one $D_{II}$ (the dashed lines of Fig. 9, p. 282, run parallel to the solid line).
 # * The film thickness comes back as 10.1, 10.6 and 8.7 µm against the printed
 #   $\approx$ 10, $\approx$ 10 and 9 µm.
 # * Eq. (21) has one misprinted denominator: with the printed $(a+\delta)/\delta$ it
@@ -2271,10 +2456,12 @@ claims.report();   # the semicolon keeps the notebook from echoing the payload
 # **What it cannot conclude.**
 #
 # * **Nothing about whether eq. (53) is right.** The constants of eqs. (54) and (55)
-#   were fitted to the points they are compared with, twelve per formula. Two checks
-#   do not need the film thickness: the slope ratio, which the paper's fit passes (1.6
-#   against 1.448), and an equal eddy term for both gases, which it fails (0.3 against
-#   0.8 mm). Free fits have errors too large to decide either (section 4).
+#   were fitted to the points they are compared with, twelve per formula. Two of the
+#   paper's checks compare the two gases on Celite and do not need the film thickness:
+#   the slope ratio, which the paper's fit passes (1.6 against 1.448), and an equal
+#   eddy term for both gases, which it fails (0.3 against 0.8 mm). Free fits have
+#   errors too large to decide either, and the gap between their eddy terms changes with
+#   two n-butane points that Table 4 and Fig. 12 give differently (section 4).
 # * **Nothing about the transfer coefficients, eqs. (44) and (50).** They are used as
 #   printed, with the factors $\pi^2$ for a sphere and $\pi^2/4$ for a film. For the
 #   plate height, diffusion in a sphere or a film gives 15 and 3 instead
@@ -2311,14 +2498,18 @@ claims.report();   # the semicolon keeps the notebook from echoing the payload
 # The two-station cumulant reading is the part worth copying: it gives the asymptotic
 # plate height whatever the inlet did, for one extra recording station. Keep the second
 # station at least five times $2D/u$ upstream of the outlet; a record taken at the
-# outlet itself is not covered.
+# outlet itself is not covered. The record must run until the whole band has passed
+# the second station; a record that ends before that gives a plate height that is too low.
 #
 # **The single-station form is in the break table** rather than in the results.
-# On this column it is only slightly out (break table 1 prints by how much),
-# because a Danckwerts inlet happens to put very little of an entrance effect into
-# the first two moments here; that is a property of *these* conditions and of
-# *that* inlet condition, not a general one, and the two-station form costs one
-# extra recording array.
+# It needs the mean and the variance of the inlet pulse, which the break table
+# subtracts. A Danckwerts inlet then adds an entrance effect that falls as
+# $1/z$: the table prints it in closed form for a station at 600 mm and at
+# 20 mm, with a Dirichlet inlet (no entrance effect) as the row that moves it. On
+# the grid of the break table the grid error of the one-station reading has the
+# opposite sign and is larger at 600 mm, so that run reads high; the table prints
+# both. The two-station form needs no correction, and costs one extra recording
+# array.
 #
 # **The time march.** The step is linear except for the van Leer limiter, so
 # `Column.run` takes the limiter as a deferred correction and factorises one
@@ -2330,7 +2521,7 @@ claims.report();   # the semicolon keeps the notebook from echoing the payload
 # the gap again before keeping the deferred route.
 #
 # **Related pages.** [`J1.5`](../J1.5-ldf-breakthrough/) (the linear driving force
-# that replaces $\alpha$), `J1.6`, `J1.8` (the general rate model),
+# that replaces $\alpha$),
 # [`A2.3`](../A2.3-taylor-aris-dispersion/) and
 # [`A2.6`](../A2.6-gunn-dispersion-correlations/) (where $D$ comes from),
 # [`A2.4`](../A2.4-tanks-in-series/) (plates and dispersion as the same statement).

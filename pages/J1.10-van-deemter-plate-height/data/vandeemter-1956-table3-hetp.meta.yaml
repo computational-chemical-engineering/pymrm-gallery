@@ -18,7 +18,7 @@ acquisition:
     (a) H x n is the column length and must be the same in every row - over the
     ten printed rows (the 50-100 / 0.091 row appears in both blocks) the twenty
     products run 539-578 mm with mean 558.5 mm, which fixes "0 56- 0 93" as
-    0.56-0.93 and not 0.56-0.93 with a different point placement;
+    0.56-0.93 and not 5.6-9.3 with a different point placement;
     (b) H divided by H/dp is the particle diameter and must be the same for a
     given mesh - it fixes "11 -18" as 11-18 (integers) rather than 1.1-1.8,
     because 0.56/11 = 0.051 mm is the 200-400 mesh diameter while 0.56/1.1 =

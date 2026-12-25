@@ -1,0 +1,45 @@
+dataset_id: park2010-fig11-mass-model
+title: 'Fig. 11 of Park, Atreya and Baum (2010): lines of the authors'' model, mass model'
+status: complete
+provenance_tier:
+  tier: 4
+  note: DIGITISED from the figure, no data table.
+source:
+  authors:
+  - Park, W. C.
+  - Atreya, A.
+  - Baum, H. R.
+  year: 2010
+  title: Experimental and theoretical investigation of heat and mass transfer processes during wood pyrolysis
+  container: Combustion and Flame 157, 481-494
+  doi: 10.1016/j.combustflame.2009.10.006
+  access: Publisher PDF held outside the repository, lawful access. No PDF and no page image is stored in this repository.
+  licence: all rights reserved (facts extracted; no figure or page image is reproduced)
+acquisition:
+  method: digitised
+  resolution: 'vector drawing: path nodes, no pixels'
+  figure: Fig. 11, p. 491 (PDF 11), solid lines
+  tool: pdftocairo -svg and the planner's script digitise_park.py (numpy), kept in the build notes (gallery-p-notes/b314_data/),
+    not in the repository
+  procedure: The figure is a vector drawing. Its path nodes were read from `pdftocairo -svg` output of the page and
+    converted with the drawn axis lines and the printed end labels. Thinned to about 50 nodes per curve.
+  operator: planner (Claude Opus 5.6, assisted); a second agent compared the points with the 300 ppi page image; sidecar
+    brought to the repository schema by the builder
+  date: '2026-12-25'
+  estimated_error: drawing precision, about 0.0005
+  completeness: 278 rows
+conditions: Dry wood spheres of 25.4 mm in a tube furnace; furnace and gas temperatures in Table 8. MODEL lines of
+  the authors, not data.
+columns:
+- name: series
+  unit: K
+  description: furnace temperature T_fn of the curve
+- name: t_s
+  unit: s
+  description: time
+- name: Y
+  unit: '-'
+  description: solid mass over the mass of the dry wood
+use: 'MODEL lines of the authors: the page compares its model with them; they are not measurements.'
+redistribution_basis: Numerical values are facts, not protected by copyright (Feist, 1991); extraction for scientific
+  research is covered by Art. 15n Auteurswet (DSM Art. 3). No figure, table image or page image is reproduced.

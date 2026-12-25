@@ -11,7 +11,8 @@ p. 303 in Chapter 13**, which Fig. 14.7's own annotation names.
 > **Origin not consulted.** The RTD of $N$ equal tanks, its means and variances,
 > and the $F$ curve of Fig. 14.7 are attributed *by this book* to **MacMullin,
 > R. B. and Weber, M., Jr., Trans. AIChE 31, 409 (1935)**. That paper is not on
-> disk and was not read. Every equation on the page was read from the 1999
+> disk and was not read. Except for the relation $N \cong \mathrm{Pe}/2 + 1/2$ (Froment, De Wilde and Bischoff 2011),
+> every equation on the page was read from the 1999
 > monograph, on 600 dpi renders, the scan's native resolution. Nothing came from
 > the text layer, which is excellent for prose and destroys every equation and
 > subscript in the chapter (`pdftotext` returns Eq. 3 as `7. = (-&) NN e-tNli`).
@@ -36,8 +37,8 @@ quantities held out of it.
 
 - **Outlet concentration and conversion are different statements.** The gap of the
   five-tank chain is 23.2 % in first-order outlet concentration and only
-  0.16 % <!-- claim: ambiguity_conversion_gap_kt10 --> in *conversion* (99.334 % against 99.488 %). Over the whole sweep the
-  relative gap in conversion never exceeds 0.38 % <!-- claim: ambiguity_conversion_max_gap -->.
+  0.16 % <!-- claim: ambiguity_conversion_gap_kt10 --> in *conversion* (99.334 % against 99.488 %). For this chain and a
+  first-order reaction the relative gap in conversion is largest near $k\bar t = 3.1$ <!-- claim: ambiguity_conversion_max_kt -->, where it is 0.43 % <!-- claim: ambiguity_conversion_max_gap -->.
 - **The gap grows with conversion**: 1.53 % at $k\bar t = 2$, 69.7 % <!-- claim: ambiguity_conc_gap_kt50 --> at
   $k\bar t = 50$, so the value at $k\bar t = 10$ is not a maximum.
 - **The limit over all chains of ideal stirred tanks** with $T = \sum t_i$ and
@@ -63,8 +64,9 @@ The exit curves of the two chains differ by 6.9 % <!-- claim: ambiguity_rtd_peak
    Fig. 13.12 (p. 303) prints $\sigma^2_\theta = 2(\mathbf{D}/uL)$ and Ch. 14
    prints $\sigma^2_\theta = 1/N$, which give $N = \tfrac12(uL/\mathbf{D})$; and
    under that corrected form the annotation's threshold $N>50$ is exactly
-   $\mathbf{D}/uL < 0.01$, the printed validity limit of the very figure it
-   points at. Read literally the rule sends a reader at $N = 64$ to
+   $\mathbf{D}/uL < 0.01$, the limit printed in the heading of the section with that
+   figure (the figure itself marks its 0.0128 curve with an arrow: 'Upper limit of D/uL
+   for "small deviation from plug flow" assumption to apply'). Read literally the rule sends a reader at $N = 64$ to
    $\mathrm{Pe} = 0.0078$ instead of 128: 138 % <!-- claim: defect_fig147_printed_rule_reldev --> too high in outlet concentration
    (conversion 66.7 % <!-- claim: defect_fig147_printed_rule_conversion --> instead of 86.0 % <!-- claim: defect_fig147_tanks_conversion -->) at $k\bar t = 2$, first order, against
    0.053 % <!-- claim: defect_fig147_derived_rule_reldev --> for the corrected ratio. Reported, not repaired.
@@ -89,10 +91,11 @@ The exit curves of the two chains differ by 6.9 % <!-- claim: ambiguity_rtd_peak
 A sixth item is a typesetting ambiguity rather than a defect: Eq. 11's prefactor
 denominator is set as $(N-1)!\,\bar t_N$ with $N$ **lowered**, where $\bar t^{\,N}$
 is required for the kernel to normalise. The book prints the raised form itself
-two pages later in E14.4, which settles the reading.
+five pages later in E14.4 (p. 334), which settles the reading.
 
-None of the six is repaired in the transcription; the CSV carries the glyphs as
-printed.
+None of the six is repaired in the transcription. Four of the five defects are in
+the CSV as printed; the volume ratio of section 14.2 and Eq. 11 are formulas and are
+quoted in the text only.
 
 ## What pymrm adds
 
@@ -108,14 +111,16 @@ printed.
   this last gap comes from the matching rule: at equal closed-vessel variance it is
   25.6 % <!-- claim: disp_reldiff_max_equal_variance -->. Matching on the
   closed-vessel variance or on the conversion instead of on the small-deviation
-  variance shifts Pe by an $O(1)$ offset (1.01 and 1.34 at $N=64$), so the three
+  variance shifts Pe by an $O(1)$ offset (at $N=64$: 1.01 on the variance; on the conversion 1.34 at $k\bar t = 0.5$), so the three
   rules agree to $O(1/N)$ relatively and the page says so.
 - **A caution about outflow boundaries.** The usual PDE outflow, zero-gradient,
   reconstructs the exit face to second order: right for a discretised PDE, wrong
-  when the cell count is a physical parameter. It costs **5.9 % <!-- claim: outflow_bc_relerr_N2 -->
-  at $N=2$ and 3.8 % <!-- claim: outflow_bc_relerr_N4 --> at $N=4$** in outlet concentration (first order, $k\bar t = 2$) and decays as
+  when the cell count is a physical parameter. At $k\bar t = 2$, first order,
+  the concentration in the last tank is **5.9 % <!-- claim: outflow_bc_relerr_N2 -->
+  too high at $N=2$ and 3.8 % <!-- claim: outflow_bc_relerr_N4 --> at $N=4$**, and this error decays as
   $N^{-0.87}$, i.e. it is indistinguishable from ordinary discretisation error and
-  is not it. `model.py` uses the boundary `{"outflow": True}` (pymrm pitfall P6);
+  is not it. The value on the exit face, which is what leaves that model, is
+  5.9 % <!-- claim: outflow_face_relerr_N2 --> too low at $N=2$ and 1.9 % <!-- claim: outflow_face_relerr_N4 --> at $N=4$. `model.py` uses the boundary `{"outflow": True}` (pymrm pitfall P6);
   the page also builds the stirred exit by hand (no flux on the exit face, the
   outflow as a `construct_coefficient_matrix` sink) and shows that the two are
   the same operator.
@@ -184,3 +189,20 @@ stochastic and the seed is set anyway.
 - 2026-12-23: said the closed-form bound holds for any staged model fitted on a mean
   and a variance. It holds for a first-order reaction in a chain of ideal stirred
   tanks without bypass or recycle.
+- 2026-12-25: said "the relative gap in conversion never exceeds 0.38 % anywhere". That
+  was the largest of seven tabulated points. For the chain of 9, 9, 9, 9, 24 s and a
+  first-order reaction the gap is largest near $k\bar t = 3.1$ <!-- claim: ambiguity_conversion_max_kt -->, where it is 0.43 % <!-- claim: ambiguity_conversion_max_gap -->.
+- 2026-12-25: said "`order_n` takes any pointwise rate". It solves a power-law rate
+  $kC^n$ with $n > 0$ and raises when Newton fails; another rate needs an override of
+  `Cascade.reaction` that sets negative concentrations to zero.
+- 2026-12-25: listed multistage extractors, absorbers and pharmacokinetic compartments
+  under Reuse. `Cascade` holds one species in one once-through stream and cannot represent
+  them without extra coupling terms.
+- 2026-12-25: said "it costs 5.9 % of the outlet concentration at N = 2 and 3.8 % at N = 4"
+  for the zero-gradient outflow. Those are the errors of the last tank, which is too
+  high. The value on the exit face, which is what leaves that model, is 5.9 % <!-- claim: outflow_face_relerr_N2 --> too low at N = 2 and 1.9 % <!-- claim: outflow_face_relerr_N4 --> at N = 4.
+- 2026-12-25: said the raised form of Eq. 11 is printed "two pages later in E14.4" and Fig. 14.8 is on
+  "(p. 328)". The raised form is on p. 334, five pages later, and Fig. 14.8 is on p. 329.
+- 2026-12-25: said the printed defects "are carried in the CSV exactly as they appear".
+  Four of the five are; the volume ratio of section 14.2 and Eq. 11 are formulas and are
+  quoted in the text only.

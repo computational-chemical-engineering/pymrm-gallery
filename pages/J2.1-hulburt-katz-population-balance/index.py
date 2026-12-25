@@ -109,15 +109,15 @@ def say(text, **v):
 # "(We must here be certain that" the second moment is below twice the first moment squared over the zeroth). The paper's first guide is a consistency check (p. 564):
 # the moment mu3 computed from Eq 3.14 against the one from its own moment equation (3.15), "If (3.14) is sufficiently closely satisfied" the leading term is taken as
 # "a sufficiently close approximation to the underlying particle size distribution". The second guide (p. 574): carry the truncation for successive numbers l of terms and be
-# "guided in our final choice of l by the stability of the earlier moments"; "This is likely to be as good a guide as any formal consistency check." On p. 564 the authors
-# believe "that a very small number of terms of the Laguerre series will generally be found adequate", and on p. 560 that the moment equations for a linear growth rate "may be consistently closed off at any convenient value of n".
+# "guided in our final choice of l by the stability of the earlier moments"; "This is likely to be as good a guide as any formal consistency check." On p. 564 "A modest amount of numerical experience, reinforced by the appearance of typical empirical distributions," leads the authors
+# to believe "that a very small number of terms of the Laguerre series will generally be found adequate" (they print none of that experience), and on p. 560 that the moment equations for a linear growth rate "may be consistently closed off at any convenient value of n".
 # The paper gives no tolerance for "sufficiently closely" or "adequate".
 #
 # **What the page chooses** (each choice is labelled CHOSEN where it is made): the paper's own batch case (Eq 3.23, constant g and b, p. 566) with diffusion-controlled growth (Eq 3.9) and nuclei of one size, empty at the start,
 # because that case has an exact solution; a second case with growth linear in size, where the closure is exact; the judged moment, the test times, the grid and every numerical parameter.
 #
 # **What is not consulted.** The catalogue cites Ramkrishna (2000), *Population Balances* (a monograph, not on disk), next to the paper. It was not consulted and nothing on this page is taken from it. The page does not
-# call the 1964 paper the origin of the population balance: no source on disk settles priority.
+# call the 1964 paper the origin of the population balance: the paper itself names earlier studies of the crystal size distribution in continuous equipment (Saeman 1956, its reference [1]) and of the diffusional growth of aerosol particles (Frisch and Collins 1952 and 1953, [2]), and refers to Cramer (1946, [5]) for orthogonal series about suitable standard distributional forms. None of these was read for this page.
 
 # %% [markdown]
 # ## The published model
@@ -179,7 +179,7 @@ def say(text, **v):
 # | CHOSEN test densities | Gamma $(\mu_0, a, \lambda)$ = (1.3, 2.2, 3.7) and Gamma + $k_3 L_3$ = (1, 2, 6.5, 0.05) | a $\lambda$ well above 1 where the closures are valid and a small level-3 term, so that the closure formulas are tested at values no limit or special case simplifies (V1) |
 # | CHOSEN second ODE routes | Radau in $\tau$ from $\tau_0$ = 1e-4 at rtol 1e-12, and DOP853 in $\ln\tau$ at rtol 1e-10 | a different method and start, and a looser tolerance: V5 uses Radau as the second method with a later start, and DOP853 for the looser-tolerance run |
 # | CHOSEN limit ladder | $\tau$ = 1e6, 1e7, 1e8 | three levels for an order in $1/R$, far enough out that the extrapolation error is below the bound (V6) |
-# | CHOSEN threshold of "overstates" | $\text{chk}_2/|e_1(2)| > 2$ | the same factor of 2 as the band of the stability guide |
+# | CHOSEN threshold for the check against the first-moment miss | $\text{chk}_2/|e_1(2)| > 2$ | the same factor of 2 as the band of the stability guide |
 # | CHOSEN crossover bracket | $\tau \in [100, 1000]$ | search interval for the crossover of $|\text{chk}_3|$ and $|\text{chk}_2|$ |
 #
 # The page defines numerical versions of the two guides and chooses the tolerances. The error of the closure on the first moment is $e_1(l) = m_1(l)/m_1^{\text{exact}} - 1$; the consistency guide is
@@ -195,7 +195,7 @@ LEVELS = 6                                        # space ladder k = 0 .. 5
 LEVELS_ROW = 4                                    # a defect row runs its first four levels
 WIN = (0.9, 1.1)                                  # window of every observed order, fixed before the run
 BAND = (0.5, 2.0)                                 # band of stab/|e1(2)|, fixed before the run
-CHK_MIN = 2.0                                     # chk2/|e1(2)| above this is "overstates"
+CHK_MIN = 2.0                                     # chk2/|e1(2)| above this the check is more than twice the first-moment miss
 TAUS = cf.grid_taus(P)
 say("Parameters: $\\kappa$ = <<k:g>>, test times $\\tau$ = <<tD:g>> (case D) and $\\ln 3$ = <<tL:.6f>> (case L), $\\tau_0$ = <<t0:.0e>>, grid of <<ng:d>> points from $\\tau$ = <<g0:g>> to <<g1:.0e>>; "
     "finite volumes with $h$ = 1/<<h0:d>> at the coarsest level and <<lv:d>> levels; order windows [<<w0:g>>, <<w1:g>>]; stability band [<<b0:g>>, <<b1:g>>].",
@@ -412,12 +412,16 @@ def f_r4(l2_closure="laguerre", k3_scale=1.0, chk_on="closed", printed=False, cr
     g = cf.guides(TAUS, *a2, *a3, printed=printed, chk_on=chk_on)
     e = np.abs(g["e1_l2"])
     rs, rc = g["stab"] / e, g["chk2"] / e
+    # miss of the third moment itself: Eq 3.14 on the closed level-2 moments against the exact mu3; chk2 tests this moment
+    miss3 = cf.mu3_l2(TAUS, a2[0], TAUS + TAUS ** 2) / cf.m_D(3, TAUS) - 1.0
+    r3m = g["chk2"] / miss3
     lim2, lim3 = cf.limit_l2(l2_closure), cf.limit_l3(k3_scale)
     out = {"r4_stab_in_band": int(np.sum((rs >= BAND[0]) & (rs <= BAND[1]))),
            "r4_stab_in_band__margin": float(np.min(np.minimum(rs - BAND[0], BAND[1] - rs))),
            "r4_stab_ratio_min": float(rs.min()), "r4_stab_ratio_limit": lim3["stab"] / abs(lim2["e1"]),
            "r4_chk2_over_count": int(np.sum(rc > CHK_MIN)), "r4_chk2_over_count__margin": float(np.min(np.abs(rc - CHK_MIN))),
-           "r4_chk2_ratio_min": float(rc.min()), "r4_chk2_ratio_limit": lim2["chk2"] / abs(lim2["e1"]), "_g": g, "_rs": rs, "_rc": rc, "_lim": (lim2, lim3)}
+           "r4_chk2_ratio_min": float(rc.min()), "r4_chk2_ratio_limit": lim2["chk2"] / abs(lim2["e1"]),
+           "r4_chk2_over_mu3_miss_min": float(r3m.min()), "r4_chk2_over_mu3_miss_max": float(r3m.max()), "_g": g, "_rs": rs, "_rc": rc, "_lim": (lim2, lim3)}
     if cross:
         tc = cf.tau_cross(P, printed=printed, k3_scale=k3_scale)
         worse = np.abs(g["chk3"]) - np.abs(g["chk2"])
@@ -583,7 +587,7 @@ lim2, lim3 = F_R4["_lim"]
 say("**R4.** The stability guide $\\text{stab}/|e_1(2)|$ lies in the band [<<b0:g>>, <<b1:g>>] at <<sb:d>> of <<n:d>> grid points; its minimum is <<smin:.4f>> (distance to the band edge <<smg:.3f>>) and its limit is <<slim:.5f>>. "
     "The consistency guide $\\text{chk}_2/|e_1(2)|$ exceeds <<cm:g>> at <<cc:d>> of <<n:d>> points; its minimum is <<cmin:.3f>> and its limit is <<clim:.4f>>. "
     "The root search locates a crossover of $|\\text{chk}_3|$ and $|\\text{chk}_2|$ at $\\tau$ = <<tc:.3f>> in [100, 1000] (gap to the check value <<tg:.1e>>). At <<ba:d>> of <<bt:d>> grid points beyond it the higher-level check is the larger, "
-    "at <<be:d>> of <<bn:d>> points below it the smaller. At the grid points beyond the crossover the consistency check rates the closure with the next term as the worse one.",
+    "at <<be:d>> of <<bn:d>> points below it the smaller. The two checks test different moments (the third and the fourth), so their sizes do not rank the closures.",
     b0=BAND[0], b1=BAND[1], sb=F_R4["r4_stab_in_band"], n=len(TAUS), smin=F_R4["r4_stab_ratio_min"], smg=F_R4["r4_stab_in_band__margin"], slim=F_R4["r4_stab_ratio_limit"],
     cm=CHK_MIN, cc=F_R4["r4_chk2_over_count"], cmin=F_R4["r4_chk2_ratio_min"], clim=F_R4["r4_chk2_ratio_limit"], tc=F_R4["r4_tau_cross"], tg=F_R4["r4_tau_cross_gap"],
     ba=F_R4["r4_worse_beyond"], bt=F_R4["r4_beyond_points"], be=F_R4["r4_better_below"], bn=len(TAUS) - F_R4["r4_beyond_points"])
@@ -650,7 +654,7 @@ BOUNDS = {
     "v1_closure_gap": (None, 1e-9, "tolerance", "the closure formulas against the check values (their rtol is 1e-9 to 1e-11)"),
     "r3_e1_l2_gap": (None, 1e-7, "chosen", "the first-moment miss at the test time within 1e-7 absolute of the check value"),
     "r3_e1_l3_gap": (None, 1e-7, "chosen", "the first-moment miss at the test time within 1e-7 absolute of the check value"),
-    "r4_chk2_ratio_min": (5.2, None, "chosen", "the lower end of the statement that the consistency check overstates the miss at least 5.2-fold"),
+    "r4_chk2_ratio_min": (5.2, None, "chosen", "the lower end of the statement that the consistency check is at least 5.2 times the first-moment miss"),
     "r4_tau_cross_gap": (None, 1e-6, "chosen", "the crossover within 1e-6 relative of the check value"),
     "v5_gap_second_route": (None, 1e-7, "tolerance", "the closed systems by a second route within 1e-7 absolute"),
     "v5_ratio_uncertainty": (None, 1e-4, "chosen", "the integration uncertainty moves the ratios to |e1(2)| by at most 1e-4, far below the band margin"),
@@ -759,21 +763,21 @@ for k_ in sorted(k_ for k_ in claims.metrics if claims.metrics[k_].get("structur
 # %%
 say("**For the empty-start batch case with the paper's diffusion-controlled growth law, the first-moment misses have limits ($\\tau \\to \\infty$) of 1 - $\\sqrt{15}/4$ = <<l2:.2%>> for the leading term and <<l3:.2%>> for the next term, "
     "and on the grid both misses stay below them (at <<g2:d>> and <<g3:d>> of <<n:d>> grid times). "
-    "The stability of the earlier moments estimates the leading-term miss within a factor of 2 at <<sb:d>> of <<n:d>> grid times, "
-    "while the formal consistency check (Eq 3.14) overstates it at least <<cm:.1f>>-fold at <<cc:d>> of <<n:d>> grid times. "
-    "Beyond $\\tau$ = <<tc:.1f>> the check one level up is the larger although its closure is the better, at <<wb:d>> of <<bp:d>> grid times.** "
+    "The stability of the earlier moments estimates the leading-term miss within a factor of 2 at <<sb:d>> of <<n:d>> grid times, understating it at long times (smallest ratio <<smin:.3f>>), "
+    "while the consistency check of Eq 3.14, which tests the third moment and not the first, is at least <<cm:.1f>> times the first-moment miss at <<cc:d>> of <<n:d>> grid times; against the third moment itself the check is <<m3a:.2f>> to <<m3b:.2f>> times the leading term's miss of that moment. "
+    "Beyond $\\tau$ = <<tc:.1f>> the check one level up, which tests the fourth moment, is the larger of the two checks although its closure has the smaller first-moment miss, at <<wb:d>> of <<bp:d>> grid times.** "
     "Within a factor of 2 means $0.5 \\le \\text{stab}/|e_1(2)| \\le 2$, which holds at <<sb:d>> of <<n:d>> grid points (the smallest ratio is <<smin:.3f>>, so the band's margin is <<smg:.3f>>) and in the limit (<<slim:.4f>>); "
-    "overstates means $\\text{chk}_2/|e_1(2)| > 2$, which holds at <<cc:d>> of <<n:d>> points (smallest <<cmin:.3f>>, limit <<clim:.4f>>). The next term beats the leading term at <<cb:d>> of <<n:d>> points. "
+    "The check exceeding the first-moment miss at least twofold means $\\text{chk}_2/|e_1(2)| > 2$, which holds at <<cc:d>> of <<n:d>> points (smallest <<cmin:.3f>>, limit <<clim:.4f>>). The next term beats the leading term at <<cb:d>> of <<n:d>> points. "
     "In V5 the largest second-route gap across the guide quantities is <<v5:.1e>>; dividing it by the smallest reference $|e_1(2)|$ gives <<ru:.0e>>, compared with the band margin of <<smg:.3f>>. "
     "The tested finite-volume moments converge at observed first order under space refinement; at the test time, using the Richardson finite-volume $m_1$ changes the closure miss by <<v7:.1e>> absolute.",
     l2=F_R3["r3_e1_l2_limit_abs"], l3=F_R3["r3_e1_l3_limit_abs"], cm=F_R4["r4_chk2_ratio_min"], tc=F_R4["r4_tau_cross"], sb=F_R4["r4_stab_in_band"], n=len(TAUS),
     smin=F_R4["r4_stab_ratio_min"], smg=F_R4["r4_stab_in_band__margin"], slim=F_R4["r4_stab_ratio_limit"], cc=F_R4["r4_chk2_over_count"], cmin=F_R4["r4_chk2_ratio_min"],
-    clim=F_R4["r4_chk2_ratio_limit"], cb=F_R3["r3_count_l3_better"], v7=F_V2["v7_e1_gap"],
+    clim=F_R4["r4_chk2_ratio_limit"], m3a=F_R4["r4_chk2_over_mu3_miss_min"], m3b=F_R4["r4_chk2_over_mu3_miss_max"], cb=F_R3["r3_count_l3_better"], v7=F_V2["v7_e1_gap"],
     g2=F_R3["r3_e1_l2_grid_below_limit"], g3=F_R3["r3_e1_l3_grid_below_limit"], wb=F_R4["r4_worse_beyond"], bp=F_R4["r4_beyond_points"],
     v5=F_V5["v5_gap_second_route"], ru=F_V5["v5_ratio_uncertainty"])
 
 # %% [markdown]
-# **What the page does not claim.** That the closure is inadequate in general: it tests one growth law, one nucleation law and a constant environment. That the paper's statement that "a very small number of terms of the Laguerre series will generally be found adequate" is refuted: the page quantifies this case, and the paper gives no numerical tolerance for adequacy. That the paper computed this case (it prints no example). That the consistency check is useless: it flags the miss, too strongly. That the paper is the origin of the population balance. Anything from Ramkrishna (2000). Any experimental agreement (there are no data). That the page's ladders say anything about other growth laws.
+# **What the page does not claim.** That the closure is inadequate in general: it tests one growth law, one nucleation law, an empty start and a constant environment. That the paper's statement that "a very small number of terms of the Laguerre series will generally be found adequate" is refuted: the page quantifies this case, and the paper gives no numerical tolerance for adequacy. That the paper computed this case (it prints no example). That the consistency check is useless: it is several times the first-moment miss, but close to the leading term's miss of the third moment, which is what it tests. That the paper is the origin of the population balance. Anything from Ramkrishna (2000). Any experimental agreement (there are no data). That the page's ladders say anything about other growth laws.
 
 # %% [markdown]
 # ## What pymrm adds
@@ -800,7 +804,7 @@ say("**For the empty-start batch case with the paper's diffusion-controlled grow
 SAYS = {
     "r3_e1_l2_limit_abs": ["3.18%"], "r3_e1_l3_limit_abs": ["1.46%"],
     "r3_e1_l2_grid_below_limit": ["17"], "r3_e1_l3_grid_below_limit": ["17"], "r3_count_l3_better": ["17"], "r3_grid_points": ["17"],
-    "r4_stab_in_band": ["17"], "r4_stab_ratio_min": ["0.556"], "r4_chk2_over_count": ["17"], "r4_chk2_ratio_min": ["at least 5.2"], "r4_tau_cross": ["277.5"],
+    "r4_stab_in_band": ["17"], "r4_stab_ratio_min": ["0.556"], "r4_chk2_over_count": ["17"], "r4_chk2_ratio_min": ["at least 5.2"], "r4_chk2_over_mu3_miss_min": ["1.02"], "r4_chk2_over_mu3_miss_max": ["1.29"], "r4_tau_cross": ["277.5"],
     "r4_worse_beyond": ["12"], "r4_beyond_points": ["12"],
     "v2_orders_outside_window": ["0"], "v2_orders_total": ["24"], "v3_orders_outside_window": ["2"], "v3_orders_total": ["18"],
     "m2_mu0_printed_rel_gap": ["-0.2117"], "v4_tail_fraction_max": ["at most 1e-12"],

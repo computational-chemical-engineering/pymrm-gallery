@@ -1,31 +1,33 @@
 id: B3.14
 section: B
-title: Thermally thick wood-particle pyrolysis
 catalog_reference: Park et al., Combustion and Flame 157 (2010)
 priority: P2
 tier: T1
-structures: S4+S12+S13
 status: needs-paper
+title: "Pyrolysis of a dry wood chip (Park, Atreya and Baum 2010): the time needs the heat of the escaping gas, oil and time hardly its pressure"
+source_decision: 'DECIDED BY THE PLANNER 2026-12-25 FROM THE PAGE IMAGES (300 PPI). ORIGIN ON DISK AND READ (COMBUST. FLAME 157, 481-494,
+  PAGE = PDF + 480). EQS. 2-15 AND TABLES 7, 8, 10 COMPLETE. THE PRINTED MODEL REDRAWS THE LINES OF THE AUTHORS TO 0.2 K WITH THE CONDUCTIVITIES
+  OF TABLE 7, NOT WITH THOSE OF THE TEXT. NOT PRINTED: T0 (310 K FROM FIG. 13), GRID, PORE GAS AT THE START. NO TAR, GAS OR PRESSURE WAS MEASURED.'
+structures: [S4, S10]
 reference:
   authors:
   - Park, W. C.
   - Atreya, A.
   - Baum, H. R.
   year: 2010
-  title: Experimental and theoretical investigation of heat and mass transfer processes
-    during wood pyrolysis
-  container: Combustion and Flame 157 481-494
+  title: Experimental and theoretical investigation of heat and mass transfer processes during wood pyrolysis
+  container: Combustion and Flame 157, 481-494
   doi: 10.1016/j.combustflame.2009.10.006
 paper:
-  on_disk: null
+  on_disk: /home/eajfpeters/Zotero/data/storage/P2GHYBE2/Park - 2010 - Experimental and theoretical investigation of heat and mass transfer processes d.pdf
   open_access: false
-  checked: '2026-12-13'
-blocker:
-  kind: paper
-  question: ''
-  detail: 'PDF not on disk; requested from zotero on 2026-12-13 (TR09 browser route).
-    Details and all references: docs/catalog-extension-2026-12.yaml.'
-  artifacts: []
-notes: 'Catalogue extension 2026-12-13. Data availability judged from abstracts: confirm
-  the paper prints its equations and data before building.'
-updated: '2026-12-13'
+  checked: '2026-12-25'
+blocker: null
+correction_search: >-
+  CORRECTION SEARCH 2026-12-25: the Crossref record of 10.1016/j.combustflame.2009.10.006 has no update-to, no updated-by and an empty relation;
+  filter=updates:<doi> returns 0. One web search on the title with erratum or corrigendum found none. The publisher's page was not opened.
+separate_code: 'SEPARATE CODE 2026-12-25: b314_check_values.py (planner) and b314_coord_check.py with b314_coord_check2.py (coordinator, own models with and
+  without the pressure equation, written from the paper, no planner code); both reviewers and both text checkers recomputed the headline with codes of their own.'
+notes: 'Second paper of the catalogue line: Corbetta et al. (2014), Energy Fuels 28, 3884-3898, 10.1021/ef500525v, used for a second permeability set.
+  Credit: Di Blasi (2008) pp. 72-74 already reports that constant pressure is a good assumption. Structures corrected from S4+S12+S13.'
+updated: '2026-12-25'

@@ -1,0 +1,83 @@
+# Page metadata. Validated against models.yaml by scripts/check_metadata.py.
+# models.yaml is canonical; this file must not contradict it.
+id: B3.14
+slug: wood-chip-pyrolysis-pressure
+title: "Pyrolysis of a dry wood chip (Park, Atreya and Baum 2010): the heat taken up by the escaping gas counts for the time, its pressure hardly for oil or time"
+section: B
+status: published
+tier: T1
+priority: P2
+structures: [S4, S10]
+phases: [gas-solid]
+
+authors:
+  - name: "PyMRM Gallery contributors"
+    orcid: null
+
+reference:
+  authors: ["Park, W. C.", "Atreya, A.", "Baum, H. R."]
+  year: 2010
+  title: "Experimental and theoretical investigation of heat and mass transfer processes during wood pyrolysis"
+  container: "Combustion and Flame 157, 481-494"
+  doi: "10.1016/j.combustflame.2009.10.006"
+  note: >
+    Read from the page images (journal page = PDF page + 480): Eqs. 2-7 and Table 10 (p. 490), Eqs. 8-13 and Figs. 11-13
+    (p. 491), Eqs. 14 and 15 and Figs. 15-17 (p. 492), Fig. 18 and the text on pressure (p. 493), Table 7 (p. 487), Table 8
+    (p. 489), Figs. 2 and 3 (p. 485). No correction to the paper was found (Crossref and the journal, 2026-12-25). No PDF and no
+    page image is stored in the repository.
+
+also_consulted:
+  - authors: ["Di Blasi, C."]
+    year: 2008
+    container: "Progress in Energy and Combustion Science 34, 47-90"
+    doi: "10.1016/j.pecs.2006.12.001"
+    note: "Pp. 72-74: constant pressure, permeabilities and convective heat transport. The papers she cites there were not read."
+  - authors: ["Corbetta, M.", "Frassoldati, A.", "Bennadji, H.", "Smith, K.", "Serapiglia, M. J.", "Gauthier, G.", "Melkior, T.", "Ranzi, E.", "Fisher, E. M."]
+    year: 2014
+    container: "Energy & Fuels 28, 3884-3898"
+    doi: "10.1021/ef500525v"
+    note: "Supporting Information, Appendix 2: a permeability of 3e-14 m2 for wood and char, and a wood conductivity of 0.1937 W/(m K)."
+
+pymrm_min_version: "3.4.1"
+runtime_seconds: 265
+datasets:
+  - check_values.csv
+  - check_values_extra.csv
+  - park2010-fig11-mass-model.csv
+  - park2010-fig12-products-model.csv
+  - park2010-fig13-centre-model.csv
+  - park2010-fig15-heat-centre-model.csv
+  - park2010-fig16-pressure-model.csv
+  - park2010-fig16-splits-observed.csv
+  - park2010-fig17-638K-mass-model.csv
+  - park2010-fig17-638K-pressure-dashes.csv
+  - park2010-fig18-879K-mass-model.csv
+  - park2010-fig18-879K-pressure-dashes.csv
+  - park2010-fig2-mass-measured.csv
+  - park2010-fig3-centre-measured.csv
+  - park2010-fig3-surface-measured.csv
+
+validation:
+  - "every row of two check tables from two independent codes (not the page's code) agrees within its rtol before the first result; the rows of the six furnace temperatures test the pymrm route with another scheme, the scan rows mainly guard the transcription"
+  - "pymrm (BDF2, first-order upwind) against a method of lines with LSODA and second-order upwind, both models, six furnace temperatures"
+  - "refinement ladder at 831 K, with self-convergence orders and orders against the limit of the second route"
+  - "small-particle limit: the tar share of an isothermal particle"
+  - "each claim that is not an identity has a break row that moves it"
+
+adds: >
+  pymrm carries the full model and the model without a pressure equation in one class (construct_div and construct_grad on
+  a sphere, NumJac, newton). The page adds the run without the pressure equation, an estimate from that run of the oil it gives too much, the
+  permeabilities of wood and char apart, and a refit of the fitted heats without the gas heat. The time stepper is page code; the
+  scans use numba and scipy.
+
+agreement: >
+  Model against model: the printed equations with the conductivities of Table 7 redraw the authors' lines of Figs. 11 to 13 and 16.
+  Against measured points: the mass of Fig. 2 is met from 688 K up and not at 638 K, as the paper says. Oil, gas and pressure were
+  not measured. The values are printed on the page and checked by CI.
+
+caveats: >
+  Dry spheres that stay whole; moist wood and splitting were not calculated. The estimate of the excess oil of the simple model was tried for 10 to 100 mm,
+  688 to 879 K, wood of 630 kg/m3, 1 atm and one to three times the printed cracking rates (thirty times at 25.4 mm); it holds at the end
+  of the run and is exceeded slightly for wood of 400 kg/m3 and by cracking slower than printed. Gas and solid have one temperature, the
+  reactions of the solid do not depend on pressure, and there is no diffusion. The start temperature, the pore gas at the start, all
+  factors and the thresholds are CHOSEN.

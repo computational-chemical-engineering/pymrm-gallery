@@ -746,3 +746,12 @@ rows and lists any that pymrm already cites as `(gl N)` while they are still ope
 | 719 | 2026-12-25 | `C2.18` | "No measured run meets the rule" was tested on one figure; the page's own data file held a run of another figure that does. |
 | 720 | 2026-12-25 | `C2.18` | Print a least-squares misfit also as the smallest largest miss: a criterion on the largest miss judged with a least-squares parameter is unfair to the losing reading (6.9 against 3.3). |
 | 721 | 2026-12-25 | `C2.18` | Constants that differ per feed in one sparse system make refits fast: warm starts took a joint fit from 57 to 4 s. |
+| 722 | 2026-12-25 | `B3.14` | A function that warns about its range must compare the rate, not the constants: a slower rate through the activation energy passed without a warning (both text checkers found it on their own). |
+| 723 | 2026-12-25 | `B3.14` | "Right to 0.0002" was measured on the highest value only; over the whole run the same quantity was 0.031 off. Say of which value an accuracy holds. |
+| 724 | 2026-12-25 | `B3.14` | A reuse function whose default grid breaks the promised margin inside its own range (0.108 against 0.1 at 100 mm, 60 shells) needs a warning on the grid too. |
+| 725 | 2026-12-25 | `B3.14` | A cause in the catalogue entry was refuted by the page itself (tight char): read the models.yaml entry against the results, not only the page. |
+| 726 | 2026-12-25 | `J1.10` | A cause given for a small error ("the inlet adds very little") was the reverse of the truth: a Dirichlet inlet has no entrance effect at one station, the Danckwerts inlet makes it, and the grid error of opposite sign hid it. Refine the grid before a residual gets a cause. |
+| 727 | 2026-12-25 | `J1.10` | Two figures or tables of one paper can plot the same points with other values: score the fit with both sets before a difference between two fits is stated. |
+| 728 | 2026-12-25 | `A2.4` | "Never exceeds" was read off seven tabulated points; the maximum lay between two of them. Take a maximum over the range, not over the table. |
+| 729 | 2026-12-25 | `A2.4` | A new `raise` on Newton's `success` flag stopped right answers: the absolute tolerance 1e-14 lies below round-off at concentrations of 1000. Scale the tolerance with the feed before a failure flag becomes an error. |
+| 730 | 2026-12-25 | `A2.4` | The error of a wrong outlet condition was given for the last cell; the stream that leaves is the face value, with the other sign. Say of which value an error holds. |
