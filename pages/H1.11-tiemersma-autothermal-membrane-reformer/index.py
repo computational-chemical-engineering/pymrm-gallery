@@ -404,13 +404,15 @@ say("The oxygen burns near the inlet faster than the reforming takes up heat, so
     "<<x:.1f>> % of the methane converted.", t=Q["mem_T_exit"] - KELVIN, x=100 * Q["mem_X"])
 
 # %% [markdown]
-# **Comparison with Fig. 9.** Our bed settles 19 to 22 K above Fig. 9 of the paper, and with the membrane it ends 52 K above it. A likely reason is the inlet: we let no heat flow back into the feed (the flux condition of Table 2), while the drawn curves start at the feed temperature at z = 0. With the feed state held there, on the 400 cells of the paper and with a bed conductivity of 0.175 W/(m K) (fitted; not printed), the same model with the printed feed follows both curves behind the inlet within 4 K and converts 96 % of the methane, as the paper reports. This is not proven: for the paper's run with three oxygen stages (Fig. 12) the flux condition fits better (2.5 K against 6.8 K), and the level of the held-inlet run depends on the cell size, so we use it only for this comparison.
+# **Comparison with Fig. 9.** Our bed settles 19 to 22 K above Fig. 9 of the paper, and with the membrane it ends 53 K above it. A likely reason is the inlet: we let no heat flow back into the feed (the flux condition of Table 2), while the drawn curves start at the feed temperature at z = 0. With the feed state held there, on the 400 cells of the paper and with a bed conductivity of 0.175 W/(m K) (fitted; not printed), the same model with the printed feed follows both curves behind the inlet within 4 K and converts 96 % of the methane, as the paper reports. This is not proven: for the paper's run with three oxygen stages (Fig. 12) the flux condition fits better (2.6 K against 7.1 K), and the level of the held-inlet run depends on the cell size, so we use it only for this comparison.
 
 # %%
 # The fixed sentence above against this run. "Behind the inlet" is z/L >= 0.03, all drawn nodes.
 assert M.HELD["lam0"] == 0.175 and M.HELD["n"] == 400
 assert round(Q["fig9_gap_bed_min"]) == 19 and round(Q["fig9_gap_bed_max"]) == 22
 assert max(Q["c8b_max_bed"], Q["c8b_max_mem"]) <= 4 and round(100 * Q["held_X"]) == 96
+assert round(Q["fig9_gap_mem_end"]) == 53
+assert (round(Q["c8a_T_3"], 1), round(Q["staged_held_T_3"], 1)) == (2.6, 7.1)
 say("| quantity | feed flux at the inlet | feed state held at z = 0 |\n|---|---|---|\n"
     "| Fig. 9, packed bed, difference behind the inlet | <<fig9_gap_bed_min:.1f>> to <<fig9_gap_bed_max:.1f>> K | at most <<c8b_max_bed:.1f>> K |\n"
     "| Fig. 9, with membrane | <<fig9_gap_mem_end:.1f>> K at the last drawn node | at most <<c8b_max_mem:.1f>> K |\n"
