@@ -7185,9 +7185,10 @@ models:
       hot potash by amines, reproduced against the paper's Table 2 and
       desorption result. The printed constants give enhancement factors that
       are too high; a one-scalar reconstruction, from the paper's own numbers,
-      of K3 = Kw/Kc2 removes most of the difference. The promotion factors of
-      Table 2 prefer the scalar on Kc2 the desorption case prefers it on Kw
-      and is met by the printed constants too, so its place stays open.
+      of K3 = Kw/Kc2 removes most of the difference. With Kw divided in the
+      equilibria (3) and (4) and the carbamate constant Kc multiplied by the
+      same number, the results with amine are met too; why the constants
+      differ is not known.
     section: F
     status: published
     tier: T1

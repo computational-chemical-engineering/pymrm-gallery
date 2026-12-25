@@ -5,7 +5,7 @@
     "pymrm": "3.4.1",
     "numpy": "2.5.4",
     "scipy": "1.18.1",
-    "openblas_coretype": "default",
+    "openblas_coretype": "Haswell",
     "threads": "1"
   },
   "metrics": {
@@ -15,6 +15,11 @@
       "max": 0.005,
       "basis": "chosen",
       "note": "printed F against the ratio of printed fluxes, each printed to three significant digits: rounding alone reaches a few 1e-3"
+    },
+    "k2_over_eq11": {
+      "kind": "value",
+      "value": 4.090252009715053,
+      "rtol": 0.05
     },
     "k3_scale_fitted": {
       "kind": "value",
@@ -34,6 +39,11 @@
     "E_maxdev_printed": {
       "kind": "value",
       "value": 0.21412616934291817,
+      "rtol": 0.05
+    },
+    "J_maxdev_printed": {
+      "kind": "value",
+      "value": 0.9206372907170917,
       "rtol": 0.05
     },
     "Ju_maxdev_reconstructed": {
@@ -71,6 +81,21 @@
       "value": 0.1981827715110973,
       "rtol": 0.05
     },
+    "E_promoted_maxdev_Kw_Kc": {
+      "kind": "value",
+      "value": 0.009940695747251649,
+      "rtol": 0.05
+    },
+    "F_maxdev_Kw_Kc": {
+      "kind": "value",
+      "value": 0.030497671080843558,
+      "rtol": 0.05
+    },
+    "table2_maxdev_Kw_Kc": {
+      "kind": "value",
+      "value": 0.0384764269269493,
+      "rtol": 0.05
+    },
     "s_from_figures_mean": {
       "kind": "value",
       "value": 1.4445963992156121,
@@ -89,6 +114,21 @@
       "max": 0.005,
       "basis": "chosen",
       "note": "charge balance of the solid bulk readings, the same reading resolution"
+    },
+    "fig_carbamate_maxdev_Kc2": {
+      "kind": "value",
+      "value": 0.38698084138294164,
+      "rtol": 0.05
+    },
+    "fig_AmH_maxdev_Kc2": {
+      "kind": "value",
+      "value": 0.4478034987245363,
+      "rtol": 0.05
+    },
+    "fig_bulk_maxdev_Kw_Kc": {
+      "kind": "value",
+      "value": 0.10817711678443609,
+      "rtol": 0.05
     },
     "desorption_F_dev_printed_constants": {
       "kind": "value",
@@ -118,6 +158,16 @@
     "desorption_drive_cut_Kw": {
       "kind": "value",
       "value": 0.34619100444431494,
+      "rtol": 0.05
+    },
+    "desorption_F_dev_Kw_Kc": {
+      "kind": "value",
+      "value": 0.008969422718745346,
+      "rtol": 0.05
+    },
+    "desorption_drive_cut_Kw_Kc": {
+      "kind": "value",
+      "value": 0.35250216545638735,
       "rtol": 0.05
     },
     "physical_E1": {
@@ -223,6 +273,11 @@
       "value": 0.1130114176682635,
       "rtol": 0.05
     },
+    "pen_vs_table2_max": {
+      "kind": "value",
+      "value": 0.1783260785186993,
+      "rtol": 0.05
+    },
     "pen_vs_film_max_richardson": {
       "kind": "value",
       "value": 0.1156711162207274,
@@ -252,6 +307,36 @@
   "quoted": {
     "E_maxdev_printed": [
       "21.4%"
+    ],
+    "J_maxdev_printed": [
+      "92.1%"
+    ],
+    "k2_over_eq11": [
+      "4.09"
+    ],
+    "E_promoted_maxdev_Kw_Kc": [
+      "1.0%"
+    ],
+    "F_maxdev_Kw_Kc": [
+      "3.0%"
+    ],
+    "table2_maxdev_Kw_Kc": [
+      "3.8%"
+    ],
+    "desorption_F_dev_Kw_Kc": [
+      "0.9%"
+    ],
+    "desorption_drive_cut_Kw_Kc": [
+      "35.3%"
+    ],
+    "fig_carbamate_maxdev_Kc2": [
+      "39%"
+    ],
+    "fig_AmH_maxdev_Kc2": [
+      "45%"
+    ],
+    "fig_bulk_maxdev_Kw_Kc": [
+      "11%"
     ],
     "k3_scale_fitted": [
       "1.4585"
@@ -328,6 +413,9 @@
     "pen_vs_film_max": [
       "11.3%"
     ],
+    "pen_vs_table2_max": [
+      "17.8%"
+    ],
     "pen_time_order": [
       "between 0.9 and 1.1"
     ],
@@ -375,6 +463,9 @@
     "E_maxdev_printed": [
       "K_w transcribed 10 % low (Table 1)"
     ],
+    "J_maxdev_printed": [
+      "K_w transcribed 10 % low (Table 1)"
+    ],
     "desorption_F_dev_printed_constants": [
       "K_w transcribed 10 % low (Table 1)",
       "c_Am read 20 % high (Table 1)"
@@ -399,6 +490,15 @@
     "desorption_drive_cut_Kw": [
       "c_Am read 20 % high (Table 1)"
     ],
+    "desorption_F_dev_Kw_Kc": [
+      "K_w transcribed 10 % low (Table 1)",
+      "the reconstruction scalar left at s = 1",
+      "K_w divided in (3) and (4) without multiplying K_c",
+      "c_Am read 20 % high (Table 1)"
+    ],
+    "desorption_drive_cut_Kw_Kc": [
+      "c_Am read 20 % high (Table 1)"
+    ],
     "k3_scale_fitted": [
       "K_w transcribed 10 % low (Table 1)",
       "K_c1 transcribed 10 % high (Table 1)",
@@ -419,6 +519,31 @@
     ],
     "fig_charge_dev_promoted_max": [
       "c_carb read 5 % high (Table 1)"
+    ],
+    "E_promoted_maxdev_Kw_Kc": [
+      "K_w transcribed 10 % low (Table 1)",
+      "the reconstruction scalar left at s = 1",
+      "K_w divided in (3) and (4) without multiplying K_c"
+    ],
+    "F_maxdev_Kw_Kc": [
+      "K_w transcribed 10 % low (Table 1)",
+      "the reconstruction scalar left at s = 1",
+      "K_w divided in (3) and (4) without multiplying K_c"
+    ],
+    "table2_maxdev_Kw_Kc": [
+      "K_w transcribed 10 % low (Table 1)",
+      "the reconstruction scalar left at s = 1",
+      "K_w divided in (3) and (4) without multiplying K_c"
+    ],
+    "fig_carbamate_maxdev_Kc2": [
+      "the reconstruction scalar left at s = 1"
+    ],
+    "fig_AmH_maxdev_Kc2": [
+      "the reconstruction scalar left at s = 1"
+    ],
+    "fig_bulk_maxdev_Kw_Kc": [
+      "the reconstruction scalar left at s = 1",
+      "K_w divided in (3) and (4) without multiplying K_c"
     ],
     "Eu_max_branch_Kc1": [
       "the reconstruction scalar left at s = 1"
@@ -441,6 +566,9 @@
     ],
     "Fmax_branch_Kw": [
       "the reconstruction scalar left at s = 1"
+    ],
+    "k2_over_eq11": [
+      "K_p of both amines read a factor 2 high (Table 1)"
     ],
     "table2_F_vs_Jratio_maxdev": [
       "the first printed J_u read 10 % high (Table 2)"
@@ -494,6 +622,9 @@
     "pen_vs_film_max": [
       "penetration at n_t = 160 instead of 640"
     ],
+    "pen_vs_table2_max": [
+      "penetration at n_t = 160 instead of 640"
+    ],
     "pen_vs_film_max_richardson": [
       "contact time D/k_L^2, the 4/pi of Higbie dropped"
     ],
@@ -509,7 +640,7 @@
     ]
   },
   "rows": {
-    "defined": 20,
-    "recorded": 20
+    "defined": 22,
+    "recorded": 22
   }
 }

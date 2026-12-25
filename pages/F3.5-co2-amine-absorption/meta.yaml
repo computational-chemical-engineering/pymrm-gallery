@@ -34,12 +34,12 @@ adds: >
   variant with newton per backward-Euler step; pymrm.checks supplies the roots
   of both fits and the time orders. With it, a forensic reading of the
   paper's parameter set: one scalar on K3 = Kw/Kc2,
-  s = 1.4585 <!-- claim: k3_scale_fitted -->, fitted to the paper's own c_b
-  identity, reproduces the unpromoted fluxes within
+  s = 1.4585 <!-- claim: k3_scale_fitted -->, fitted to the bulk CO2 that
+  Table 2 implies, reproduces the unpromoted fluxes within
   3.8% <!-- claim: Ju_maxdev_reconstructed -->. It is a reconstruction, not a
-  closure: the promotion factors of Table 2 prefer Kc2 the desorption
-  case prefers Kw to Kc2 and is met by the printed constants too, so its place
-  stays open.
+  closure: why the constants differ is not known. The results with amine are
+  met when Kw is divided in the equilibria (3) and (4) and Kc is multiplied by
+  the same number, so that Keq keeps its printed value.
 
 agreement: >
   Deviation is (model - paper)/paper throughout. With Table 1 exactly as
@@ -54,12 +54,18 @@ agreement: >
   desorption promotion factor misses by
   -2.3% <!-- claim: desorption_F_dev_printed_constants --> with the printed
   constants, -12.0% <!-- claim: desorption_F_dev --> with the scalar on Kc2 and
-  -4.8% <!-- claim: desorption_F_dev_Kw --> with the same scalar on Kw.
+  -4.8% <!-- claim: desorption_F_dev_Kw --> with the same scalar on Kw. With Kw
+  divided in (3) and (4) and Kc multiplied by the scalar, the promoted E agree
+  within 1.0% <!-- claim: E_promoted_maxdev_Kw_Kc -->, the promotion factors
+  within 3.0% <!-- claim: F_maxdev_Kw_Kc --> and the desorption promotion factor
+  within 0.9% <!-- claim: desorption_F_dev_Kw_Kc -->; the number is fitted
+  without amine and that place was chosen with those results in hand.
 
 caveats: >
   Provenance tier 6: the comparison targets are the authors' own numerics; the
-  only measured values in the paper are Savage et al.'s promotion factors,
-  printed as "+-4" (DEA) and "+-6" (HDA). The reconstruction is a single fitted
+  paper has no measurements of its own, and its Table 3 sets the experimental
+  promotion factors of Savage et al. beside its numerics, printed as "+-4" (DEA)
+  and "+-6" (HDA). The reconstruction is a single fitted
   scalar, fitted to the implied cb = ci - J/(E kL), so it is not independent of
   the enhancement factors. On Kc1 instead it leaves E_u
   19.8% <!-- claim: Eu_max_branch_Kc1 --> high; Kc2 and Kw are the same change
