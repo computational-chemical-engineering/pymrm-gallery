@@ -23,12 +23,15 @@ Contents
 --------
 KCAL
     kJ per thermochemical kcal.
+D_E_BOOK, LAM_S_BOOK
+    Effective diffusivity (m2/s) and solid conductivity (kJ/(m s K)) printed in
+    Problem 11.5; the defaults of rung 4 and of ``Pellet``.
 Reactor
     The constants of the design case and the groups derived from them.
 film
     Wakao and Funazkri's Sherwood correlation and the analogous Nusselt number.
 eta_sphere, phi_prime
-    Eqs. (11.9.1-11) and (11.9.1-12).
+    Eq. (11.9.1-11) and the Thiele modulus of that equation.
 Ladder
     The five rungs, one finite-volume assembly, solved with ``pymrm.newton``.
 AxisLadder
@@ -65,7 +68,7 @@ from scipy.optimize import brentq
 from pymrm import (NumJac, construct_coefficient_matrix, construct_convflux_upwind,
                    construct_div, construct_grad, newton)
 
-__all__ = ["KCAL", "Reactor", "film", "eta_sphere", "phi_prime", "Ladder", "Pellet",
+__all__ = ["KCAL", "D_E_BOOK", "LAM_S_BOOK", "Reactor", "film", "eta_sphere", "phi_prime", "Ladder", "Pellet",
            "AxisLadder", "hotspot", "guess_from_rung1", "ignited_guess",
            "solve_robust", "T_max_safe", "RAMP",
            "CTL_DELTA", "CTL_JUMP", "CTL_STATS", "NotACrossing", "crossing_control",
@@ -73,6 +76,8 @@ __all__ = ["KCAL", "Reactor", "film", "eta_sphere", "phi_prime", "Ladder", "Pell
            "richardson"]
 
 KCAL = 4.1868                      # kJ per thermochemical kcal
+D_E_BOOK = 5.0e-4 / 3600.0          # m2/s: Problem 11.5 prints 5e-4 m2/h
+LAM_S_BOOK = 1.163e-3               # kJ/(m s K): solid conductivity printed in Problem 11.5
 
 
 @dataclass(frozen=True)
@@ -187,8 +192,8 @@ def film(rx, scale=1.0, lam=4.75e-5, Dm=1.0e-5):
     """Film coefficients from Wakao and Funazkri's Sherwood correlation (page A3.4).
 
     The gas viscosity is fixed by the printed particle Reynolds number
-    ``rx.re_film``; ``lam`` and ``Dm`` are ordinary air values near 360 C that
-    the chapter does not print.
+    ``rx.re_film``; ``lam`` and ``Dm`` are ordinary air values near 360 C;
+    Problem 11.4 of the book prints 4.99e-5 kJ/(m s K) for ``lam``.
 
     Parameters
     ----------
@@ -244,7 +249,7 @@ def eta_sphere(phi):
 
 
 def phi_prime(rx, T_s, D_e):
-    """Eq. (11.9.1-12): Thiele modulus at surface temperature ``T_s`` (K).
+    """Thiele modulus of eq. (11.9.1-11) at surface temperature ``T_s`` (K).
 
     The rate constant in atm-kmol-kg-h is converted to a first-order 1/s, and
     ``D_e`` is in m2/s.
@@ -272,8 +277,8 @@ class Ladder:
     film_scale : float
         Factor on both film coefficients (rungs 3 and 4).
     D_e : float
-        Effective diffusivity in the particle (m2/s, rung 4). The chapter prints
-        none for this catalyst; the default 1e-6 is an assumed value.
+        Effective diffusivity in the particle (m2/s, rung 4). The default is
+        ``D_E_BOOK``, the 5e-4 m2/h of Problem 11.5.
     pe_mr, pe_hr, alpha_w, lam_er : float, optional
         Radial Peclet numbers, wall coefficient and radial conductivity of
         rung 5; default the design case's.
@@ -287,7 +292,7 @@ class Ladder:
     """
 
     def __init__(self, rx, rung=1, n_z=1200, n_r=20, R=None, T_r=None, length=None,
-                 pe_ma=1.5, pe_ha=1.5, film_scale=1.0, D_e=1.0e-6,
+                 pe_ma=1.5, pe_ha=1.5, film_scale=1.0, D_e=D_E_BOOK,
                  pe_mr=None, pe_hr=None, alpha_w=None, lam_er=None, eta_on=True):
         self.rx = rx
         R = rx.R if R is None else R
@@ -493,9 +498,9 @@ class Pellet:
     n_r : int
         Radial cells.
     D_e : float
-        Effective diffusivity (m2/s).
+        Effective diffusivity (m2/s); default ``D_E_BOOK``.
     lam_e : float
-        Effective conductivity (kJ/(m s K)).
+        Effective conductivity (kJ/(m s K)); default ``LAM_S_BOOK``.
     isothermal : bool
         Solve the mass balance only, at the surface temperature.
     nu : int
@@ -503,7 +508,7 @@ class Pellet:
         injected by the page's break table.
     """
 
-    def __init__(self, rx, n_r=64, D_e=1.0e-6, lam_e=1.0e-3, isothermal=True, nu=2):
+    def __init__(self, rx, n_r=64, D_e=D_E_BOOK, lam_e=LAM_S_BOOK, isothermal=True, nu=2):
         self.rx = rx
         self.n_r, self.D_e, self.lam_e, self.iso = n_r, D_e, lam_e, isothermal
         self.nu = nu
@@ -894,8 +899,16 @@ def cross_scan(quantity, xs, target, levels=8, probes=3):
                 pair=(pair[0][0], pair[1][0]), pair_shift=(pair[0][1], pair[1][1]))
 
 
-def ode_reference(rx, p0, T_r=None, R=None, length=None, rtol=1e-12, atol=1e-14):
+def ode_reference(rx, p0, T_r=None, R=None, length=None, rtol=1e-12, atol=1e-14,
+                  rate=None):
     """Rung 1 by an adaptive Radau solve: no grid, no pymrm operator, no Newton.
+
+    Parameters
+    ----------
+    rate : callable, optional
+        ``rate(p, T)``, the consumption rate in atm/m. Default the first-order rate of
+        ``rx``, ``A / u * p * kexp(T)``. A ``Ladder`` whose ``_source`` is replaced does
+        not change this function; pass the same rate here.
 
     Returns
     -------
@@ -910,7 +923,7 @@ def ode_reference(rx, p0, T_r=None, R=None, length=None, rtol=1e-12, atol=1e-14)
 
     def rhs(z, y):
         p, T = y
-        q = A / rx.u * p * rx.kexp(T)
+        q = A / rx.u * p * rx.kexp(T) if rate is None else rate(p, T)
         return [-q, (B / A) * q - C / rx.u * (T - T_r)]
     s = solve_ivp(rhs, (0.0, length), [p0, T_r], method="Radau", rtol=rtol,
                   atol=atol, dense_output=True)
@@ -924,10 +937,14 @@ def ode_reference(rx, p0, T_r=None, R=None, length=None, rtol=1e-12, atol=1e-14)
     return float(Tg[i]), float(zg[i]), s
 
 
-def p0_critical_ode(rx, T_r=None, R=None, ceiling=None, lo=0.010, hi=0.0195):
-    """Rung 1's threshold from ``ode_reference``, root-found with brentq (atm)."""
+def p0_critical_ode(rx, T_r=None, R=None, ceiling=None, lo=0.010, hi=0.0195,
+                    rate=None):
+    """Rung 1's threshold from ``ode_reference``, root-found with brentq (atm).
+
+    ``rate`` is passed on to ``ode_reference``.
+    """
     ceiling = rx.T_perm if ceiling is None else ceiling
-    return brentq(lambda q: ode_reference(rx, q, T_r=T_r, R=R)[0] - ceiling,
+    return brentq(lambda q: ode_reference(rx, q, T_r=T_r, R=R, rate=rate)[0] - ceiling,
                   lo, hi, xtol=1e-12, rtol=8.9e-16)
 
 

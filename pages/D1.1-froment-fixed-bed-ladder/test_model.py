@@ -56,7 +56,7 @@ def test_pellet_against_closed_form():
     rx, _ = _reactor()
     T_s, p_s = 680.0, 0.01
     phi = phi_prime(rx, T_s, 1.0e-6)
-    e = Pellet(rx, n_r=64).solve(rx.theta * p_s, T_s)["eta"]
+    e = Pellet(rx, n_r=64, D_e=1.0e-6).solve(rx.theta * p_s, T_s)["eta"]
     assert abs(e / eta_sphere(phi) - 1.0) < 1e-3
 
 

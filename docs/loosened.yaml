@@ -2147,3 +2147,19 @@
   metric: cloud_wake_change_Km05
   date: 2026-12-25
   reason: "value unchanged; the sentence in the notebook is now written by code from this value, so the prose holds no literal"
+- page: D1.1
+  metric: shift_rung4_pct
+  date: 2026-12-25
+  reason: "break row relabelled only: 'D_e raised to 1e-5 m2/s' is now printed as 'D_e raised to 1e-05 m2/s' and still fails the claim; the value changed because rung 4 uses the diffusivity printed in Problem 11.5 (5e-4 m2/h) instead of an assumed 1e-6 m2/s"
+- page: D1.1
+  metric: shift_rung4_vs_rung3_pct
+  date: 2026-12-25
+  reason: "break row relabelled only: 'D_e raised to 1e-5 m2/s' is now printed as 'D_e raised to 1e-05 m2/s' and still fails the claim; the value changed because rung 4 uses the diffusivity printed in Problem 11.5 (5e-4 m2/h) instead of an assumed 1e-6 m2/s"
+- page: D1.1
+  metric: shift_rung4_high_De_pct
+  date: 2026-12-25
+  reason: "claim and value unchanged; the high diffusivity is now the fixed 1e-5 m2/s, not ten times the diffusivity of rung 4, so raising the latter to 1e-5 m2/s no longer moves it; the rows with the film coefficients halved and with eq. (11.9.1-11) switched off still fail the claim"
+- page: D1.1
+  metric: shift_rung4_high_De_vs_rung3_pct
+  date: 2026-12-25
+  reason: "claim and value unchanged; the high diffusivity is now the fixed 1e-5 m2/s, not ten times the diffusivity of rung 4, so raising the latter to 1e-5 m2/s no longer moves it; the row with eq. (11.9.1-11) switched off still fails the claim"

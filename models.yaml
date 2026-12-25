@@ -4760,7 +4760,7 @@ models:
       correlation whose van 't Hoff slopes are checked against the paper's own
       Table 7.
     page: pages/C2.1-xu-froment-smr/
-    related: [C2.2, C2.6, D3.1, B1.11, B1.1, D1.4, C2.19]
+    related: [C2.2, C2.6, D3.1, B1.11, B1.1, D1.4, C2.19, I1.22]
 
   - id: C2.2
     slug: numaguchi-kikuchi-smr-effectiveness
@@ -5487,8 +5487,9 @@ models:
       book's stated operating range. Plug flow puts this threshold at 0.0180 atm. Axial
       dispersion moves it by +0.17 % and a radial coordinate by -8.8 % (radial mean
       temperature; -10.5 % with the axis at 415 C). The film lowers the threshold by 4.7 %
-      and the particle profiles raise it again, by 21 % at an assumed effective diffusivity
-      of 1e-6 m2/s and by 2 % at 1e-5 m2/s; the chapter prints none. Rung 1's wall
+      and the particle profiles raise it again: with the diffusivity of Problem 11.5, and the
+      printed rate constant taken as the rate without diffusion limits, the threshold is 95 %
+      above plug flow. Rung 1's wall
       coefficient follows from rung 5's two radial parameters through eq. (11.7.4-1); the
       tube radius is the 0.0125 m of the 1970 paper, not half the printed 2.54 cm. Every
       pressure the page reports is in ATM, a stated reading: section 11.5.2 labels its
@@ -5502,14 +5503,14 @@ models:
       for equal feed and wall temperatures, with no cross-reference in either direction.
       Mears' interphase criterion, with the rate per particle volume as he defines it,
       passes at 0.00924 atm and fails at the threshold, where the film lowers the critical
-      inlet pressure by 4.7 %. The chapter reports no experiment, so all comparisons are
-      with computed numbers. Sixteen printed defects reported and none repaired. The largest is that the two
-      columns of Table 11.5.3.A-2 disagree by up to 37 %, because its Q = 3.4675 is the
-      value belonging to the critical radius 0.0175 m that the same example computes two
-      paragraphs later, transplanted onto the 0.0125 m case tabulated; the book's own
+      inlet pressure by 4.7 %. The book gives no measurement for this reactor, so all comparisons are
+      with computed numbers. Fifteen printed defects reported and none repaired. The largest is that the two
+      columns of Table 11.5.3.A-2 disagree by up to 37 %: its printed Q = 3.4675 agrees
+      with the critical radius 0.0175 m that the same example computes two paragraphs later,
+      not with the 0.0125 m the table states; the book's own
       printed C = Q^2 A exp(-E/RT + b) makes Q proportional to R_t^(-1/2) and closes the
-      argument, and a row-by-row transcription check cannot see it because every row was
-      copied correctly - from the wrong case. Next largest is the unit slip above, of
+      argument, and a row-by-row transcription check cannot see it because every row
+      matches its source. Next largest is the unit conversion above, of
       which the atm-to-bar conversion of Example 11.5.3.A is the visible half: the
       back-integrated critical pressure is left in atm and labelled bar, and converting
       it consistently makes the "excellent agreement" the book claims better than the
@@ -5548,10 +5549,10 @@ models:
       equation and every number was read from a 300-450 ppi render of its own pages,
       because this file's Symbol-font operators extract as invisible Private-Use-Area
       glyphs and an extracted equation looks complete with no operators at all. Tier 6:
-      Chapter 11 reports no experiment, so every comparison is with a number the book
-      computed itself or a sentence it asserts. Cite what is on disk - this is the
+      the book gives no measurement for this reactor, so every comparison is with a number
+      the book computed itself or a sentence it asserts. Cite what is on disk - this is the
       THIRD edition and De Wilde is a full author, not the "Froment & Bischoff" of the
-      catalogue citation. Loads and reconciles five published pages rather than
+      catalogue citation. Loads and reconciles published pages rather than
       restating them: D2.2 (Van Welsenaere & Froment's printed originals, which is how
       the atm/bar audit was done), C2.10 (Froment 1967's constants and its two runaway
       limits, against the book's restatement), B1.1 (exact effectiveness factor),
@@ -5631,10 +5632,8 @@ models:
       reduction (11.9.1-9) to (11.9.1-11), validates eq. (11.9.1-11) against a
       spherical pymrm pellet solve of (11.9.1-3) and against B1.1's exact table, and
       tests the chapter's own claim that the particle is practically isothermal while
-      the film carries the temperature resistance. The magnitude of this rung is NOT
-      decidable from the chapter, which prints no effective diffusivity for the
-      catalyst and sends the reader to two documents that are not on disk; D1.1
-      root-finds the crossover instead and says so.
+      the film carries the temperature resistance. The diffusivity is that of Problem 11.5
+      (p. 627); D1.1 also root-finds the crossover.
     related: [D1.1, D1.3, D1.5, B1.1, B1.4, J3.4]
 
   - id: D1.5
@@ -5923,7 +5922,7 @@ models:
       simulation (Figs. 3, 5, 6 and 7, digitised, and the zero of a rate read on Fig. 4). Kinetics loaded from C2.1, Shomate rows from C2.5,
       Fuller volumes from A4.5. T1 is the catalogue's model rank, not a data claim.
     page: pages/D3.1-xu-froment-reformer-tube/
-    related: [C2.1, D1.1, B1.1, C2.10, D3.5, A4.1, A4.5, C2.5, C2.2, I1.11]
+    related: [C2.1, D1.1, B1.1, C2.10, D3.5, A4.1, A4.5, C2.5, C2.2, I1.11, I1.22]
 
   - id: D3.2
     slug: dyson-simon-ammonia-converter
@@ -7873,7 +7872,7 @@ models:
       container: "Chemical Engineering Science 92, 40-66"
       doi: 10.1016/j.ces.2013.01.008
     data: {tier: 4, method: digitised, status: complete}
-    related: [H1.1, H1.3, H1.4, H1.7, H1.15, D1.1, H1.11]
+    related: [H1.1, H1.3, H1.4, H1.7, H1.15, D1.1, H1.11, I1.22]
 
   - id: H1.7
     slug: solution-diffusion
@@ -8447,7 +8446,7 @@ models:
       and not consulted; Eq. 4 and Table 12 are taken from the review, and the page derives the inventory formula
       and checks the printed split rule. Abad et al., Energy Fuels 21, 1843 (2007), the review's ref. 232, print the
       same inventory relation for one reacting gas (their Eq. 14, p. 1850, citing the review's [124] among others).
-    related: [B3.1, B3.2, J2.1, A2.8, I1.9]
+    related: [B3.1, B3.2, J2.1, A2.8, I1.9, I1.22]
 
   # ---------------------------------------------------------------- section J
   - id: J1.1
@@ -8741,7 +8740,7 @@ models:
       year: 1955
       container: "Transactions of the Faraday Society 51 1540–1551"
       doi: 10.1039/tf9555101540
-    related: [J1.7, J1.10, J1.1, B1.1, D1.4, J1.26, J1.16, J1.18]
+    related: [J1.7, J1.10, J1.1, B1.1, D1.4, J1.26, J1.16, J1.18, J1.8, I1.22]
 
   - id: J1.7
     slug: rosen-solid-diffusion-breakthrough
@@ -8767,6 +8766,44 @@ models:
       doi: 10.1063/1.1700431
     data: {tier: 6, method: table, status: complete}
     related: [J1.5, J1.6, J1.8, J3.48]
+
+  - id: J1.8
+    slug: grm-labelled-protein-breakthrough
+    title: "How early a labelled protein leaves an ion-exchange column depends on the column (model of von Lieres and Andersson, 2010)"
+    description: >
+      The general rate model of an ion-exchange column (axial flow and dispersion, film, diffusion in the bead,
+      steric mass-action isotherm) for native lysozyme with one labelled molecule per hundred, with the printed
+      parameters of von Lieres and Andersson. The label binds less and breaks through earlier. The page compares the
+      printed column with the ideal one, where so little label leaves almost together with the native protein, and shows
+      that the ratio of the areas above the two curves is the same in both. It checks the model against the outlet curves of the
+      paper's Fig. 3. A calculation for a hypothetical column, no measurement.
+    section: J
+    status: published
+    page: pages/J1.8-grm-labelled-protein-breakthrough/
+    tier: T1
+    priority: P1
+    structures: [S4, S8, S10]
+    phases: [liquid-solid]
+    predicts:
+      - breakthrough of a native and a labelled protein in an ion-exchange column with resolved beads
+      - the area above a label's breakthrough curve, from the isotherm at the feed
+      - the label's front in the ideal column from the jump conditions, salt included
+    reference:
+      authors: ["von Lieres, E.", "Andersson, J."]
+      year: 2010
+      container: "Computers & Chemical Engineering 34, 1180-1191"
+      doi: 10.1016/j.compchemeng.2010.03.008
+    origin_not_consulted:
+      - authors: ["Teske, C. A.", "von Lieres, E.", "Schröder, M.", "Ladiwala, A.", "Cramer, S. M.", "Hubbuch, J. J."]
+        year: 2006
+        container: "Competitive adsorption of labeled and native protein in confocal laser scanning microscopy, Biotechnology and Bioengineering 95, 58-66"
+        note: "Not on disk; the origin of the bead and isotherm parameters, used as the 2010 paper prints them."
+    pymrm_api: [ConvFluxTVD, construct_convflux_upwind, construct_grad, construct_div, BlockLayout, NumJac, newton, checks.find_roots]
+    data: {tier: 4, method: digitised, status: complete, note: "Outlet edges of Fig. 3(d) and (g), the paper's own calculated curves"}
+    note: >
+      The unit of the film coefficient is not printed; metres per second reproduces Fig. 3, centimetres or millimetres per second do not.
+      Eqs. 12 and 13 print dc/dr^2 for dc/dr. Column length, porosity, flow, dispersion and film are called hypothetical by the paper.
+    related: [J1.5, J1.7, J1.9, J1.10, J1.19]
 
   - id: J1.9
     slug: rhee-multicomponent-chromatography
@@ -8804,7 +8841,7 @@ models:
     predicts: [roots omega and constant states of Langmuir mixtures, shock and simple-wave fronts of Langmuir mixtures, the column length at which three solutes separate, finite-volume orders of convergence per wave type]
     pymrm_api: [construct_convflux_upwind, interp_cntr_to_stagg_tvd, construct_div, construct_grad, find_roots, observed_orders]
     data: {tier: 2, method: table, status: complete}
-    related: [J1.1, J1.4, J1.5, J1.12, J1.13, J1.26, J2.12, J1.18]
+    related: [J1.1, J1.4, J1.5, J1.12, J1.13, J1.26, J2.12, J1.18, J1.8]
 
   - id: J1.10
     slug: van-deemter-plate-height
@@ -9149,7 +9186,7 @@ models:
         container: "Ion-Exchange Displacement Chromatography of Proteins: Dextran Based Polyelectrolytes As High Affinity Displacers, J. Chromatogr., in press (1992)"
         note: "Not on disk; the experiment of Fig. 6 is theirs, digitised second hand from Brooks and Cramer (1992)."
     data: {tier: 4, method: digitised, status: complete}
-    related: [J1.9, J1.13, J1.5, J1.4, J1.1, J1.7]
+    related: [J1.9, J1.13, J1.5, J1.4, J1.1, J1.7, J1.8]
 
   - id: J1.26
     slug: tsa-step-isotherm-shortcut
@@ -11575,7 +11612,7 @@ models:
     pymrm_api: [newton, checks.find_roots, checks.check_jacobian]
     data: {tier: 6, method: table, status: complete}
     page: pages/I1.9-sorption-enhanced-reforming/
-    related: [C2.1, I1.2, I1.3, D2.6, H1.11]
+    related: [C2.1, I1.2, I1.3, D2.6, H1.11, I1.22]
   - id: I1.30
     slug: steam-rinse-co2-peak
     title: "The steam rinse of a sorption-enhanced shift column: in the model, steam uptake raises the CO2 peak more than displacement does"
@@ -11610,7 +11647,7 @@ models:
       doi: 10.1016/j.cej.2014.03.056
       note: "Isotherm constants with 90 % intervals (Table 4) and the reference pressure and molar volume (Eqs. 7-8), which the 2015 paper does not print."
     data: {tier: 6, method: digitised}
-    related: [I1.9, J1.11, J1.12, J1.9, J1.5, J1.16]
+    related: [I1.9, J1.11, J1.12, J1.9, J1.5, J1.16, I1.22]
   - id: I1.10
     slug: simulated-moving-bed-port-switching
     title: "Simulated against true moving bed: the cost of port switching, counted in tanks"
@@ -11695,6 +11732,38 @@ models:
       consulted; the first author's thesis (DTU, 2019), which shows the same measurements, was. The page needs no rate constant. Gas properties and the wall-equilibrium model are the page's own choice.
     related: [D3.1, I1.3, B1.1, A4.5, D3.8, J3.27]
 
+  - id: I1.22
+    slug: sorption-enhanced-reforming-sorbent-share
+    title: "After Ding and Alpay (2000): catalyst, not sorbent, raises the extra hydrogen per CO2 held in sorption-enhanced reforming"
+    description: >
+      Steam reforming of methane in a fixed bed of catalyst mixed with a CO2 sorbent that fills up. The sorbent also takes up the CO2 that the
+      reformer would have made without it, so only a share of the CO2 held stands for extra methane converted. A dynamic model of the bed
+      gives that share for the paper's constants and for the inputs that the paper leaves open, and shows how catalyst, sorbent and the way sorbent is added change
+      it. A limit for an infinitely fast catalyst follows from the isotherm and the reaction equilibrium.
+    section: I
+    status: published
+    page: pages/I1.22-sorption-enhanced-reforming-sorbent-share/
+    tier: T1
+    priority: P2
+    structures: [S4, S7, S10]
+    phases: [gas-solid]
+    predicts:
+      - moles of extra methane and of CO2 taken up per filling of the sorbent, against steam ratio, pressure, space time and catalyst activity
+      - conversion, temperature and sorbent load along the bed during the transient
+      - the limit of the share at local equilibrium
+    pymrm_api: [construct_convflux_upwind, construct_grad, construct_div, NumJac, newton, checks.check_jacobian, checks.observed_orders, checks.find_roots]
+    reference:
+      authors: ["Ding, Y.", "Alpay, E."]
+      year: 2000
+      container: "Chemical Engineering Science 55, 3929-3940"
+      doi: 10.1016/s0009-2509(99)00597-7
+    data: {tier: 4, method: digitised, status: partial, note: "Figs. 2 to 9 digitised; steady conversions printed in the captions"}
+    note: >
+      Read from the page images (300 ppi) with its companion on the sorbent (Chemical Engineering Science 55, 3461-3474,
+      doi 10.1016/s0009-2509(99)00596-5). Wall coefficient, uptake constant, wall and feed temperature of the simulations and the definition of conversion are
+      not printed; the page carries four sets of inputs. Kinetics from Xu and Froment (page C2.1).
+    related: [I1.9, C2.1, D3.1, H1.3, H1.6, J1.5, I1.30, I1.8]
+
   - id: I1.32
     slug: iemr-packed-tube-apparent-km
     title: "Abdul Halim, Szita and Baganz (2013): one film cannot explain the apparent Km of two immobilised enzymes"
@@ -11760,4 +11829,4 @@ models:
                 NumJac, newton, checks.find_roots, checks.observed_orders]
     data: {tier: 6, method: table, status: complete}
     page: pages/H1.3-pd-membrane-concentration-polarisation/
-    related: [H1.1, H1.4, H1.7, A2.6, A2.3]
+    related: [H1.1, H1.4, H1.7, A2.6, A2.3, I1.22]

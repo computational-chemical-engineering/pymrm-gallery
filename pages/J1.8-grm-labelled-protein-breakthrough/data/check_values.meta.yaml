@@ -1,0 +1,30 @@
+dataset_id: check-values
+title: "Independent check values for the page's functions (isotherm, stoichiometric times, linear limit, ideal column, half-feed times and label maxima of the column)"
+status: complete
+source:
+  authors: ["von Lieres, E.", "Andersson, J."]
+  year: 2010
+  title: "A fast and accurate solver for the general rate model of column liquid chromatography"
+  container: "Computers & Chemical Engineering 34, 1180-1191"
+  doi: 10.1016/j.compchemeng.2010.03.008
+  access: >
+    The equations and parameters are those of the paper: Eqs. 1-13 (p. 1182), 38 and 39 (pp. 1186-1187), Table 1
+    (p. 1187), with the film coefficient in m/s. The jump conditions of the ideal column, the stoichiometric times and
+    the moments of the linear limit are worked out from these equations. No value is read from the paper.
+  licence: "computed values (no text, figure or page image reproduced)"
+acquisition:
+  method: computed by a second route, not by the page
+  resolution: "12 significant digits or as many as the grid of the second route supports; each row's rtol is the agreement the page must reach"
+  operator: "Claude Opus 5.6 (assisted), two agents: the plan agent's script j18_check_values.py (numpy and scipy: brentq for the free sites, method of lines with the exact capacity matrix and scipy BDF for the column, extrapolated in the grid) and the plan checker's scripts new_check_values.py, ideal.py (fsolve on the jump conditions) and grm.py (own column solver, SDIRK2, block elimination); no pymrm, no page code, 2026-12-25"
+  date: 2026-12-25
+  estimated_error: "none beyond floating point for the closed-form and ideal rows; the column rows carry the grid error of the second route, inside their rtol"
+conditions: >
+  Table 1 unless the name says otherwise. lin300: trace proteins at 300 mM salt. resistances_x4, _div4, _div16: dispersion, film and
+  every pore diffusion resistance multiplied by 4 or divided by 4 and 16. ideal_ratio_familyA_S30: label with the native charge and an equilibrium
+  constant 30 times smaller. half_Dp: label with the native binding and half the pore diffusivity. wash: 2000 s after the
+  feed stops at 5000 s.
+notes: "56 rows; the scripts' output, unchanged except for one row (named at the end). The plan checker's rows are the last 23. Row t50_ratio_native_binding_half_Dp: one row recomputed by a third program (the reviewer's own column solver, central faces, shells of equal volume, scipy BDF)."
+columns:
+  - {name: name, unit: "-", description: "quantity; units as in the row name"}
+  - {name: value, unit: "-", description: "value computed by the second route"}
+  - {name: rtol, unit: "-", description: "relative tolerance the page must meet"}
