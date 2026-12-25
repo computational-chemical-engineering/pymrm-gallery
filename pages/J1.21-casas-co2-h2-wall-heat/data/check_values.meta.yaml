@@ -1,0 +1,39 @@
+dataset_id: check-values
+title: Independent check values for the page's functions (isotherm, front theory, hand rule, slice balance, printed Nusselt
+  expression, breakthrough of both beds)
+status: complete
+source:
+  authors:
+  - Casas, N.
+  - Schell, J.
+  - Pini, R.
+  - Mazzotti, M.
+  year: 2012
+  title: 'Fixed bed adsorption of CO2/H2 mixtures on activated carbon: experiments and modeling'
+  container: Adsorption 18, 143-161
+  doi: 10.1007/s10450-012-9389-z
+  access: 'The equations and constants are those of Casas et al. (2012): Eqs. 1 to 6 (p. 147), 14 and 15 (p. 149), 19 (p.
+    151), Tables 2 (p. 150), 3 and 4 (p. 152). The front theory, the hand rule and the slice balance are derived for this
+    page. The values are computed from these equations by a second route, not read from the paper.'
+  licence: computed values (no text, figure or page image reproduced)
+acquisition:
+  method: computed by a second route, not by the page
+  resolution: 12 significant digits; each row's rtol is the agreement the page must reach
+  operator: 'Claude Opus 5.6 (assisted): the plan agent''s script j121_check_values.py (numpy and scipy: fsolve, brentq
+    and an explicit finite-volume march; no pymrm, no page code), 2026-12-25'
+  date: '2026-12-25'
+  estimated_error: none beyond floating point for closed forms and roots; the fv rows are Richardson values of an explicit
+    finite-volume march on 100 and 200 cells, 0.2 % at 200 cells
+conditions: 50/50 CO2/H2, 15 bar, 25 C, velocity 0.863 x 10 cm3/s, h_L 55.6 W/(m2 K) (ref); lo = 25 % CO2, 5 bar; hi = 35
+  bar; warm = 45 C.
+notes: 77 rows; the script's output, unchanged.
+columns:
+- name: name
+  unit: '-'
+  description: quantity; units as in the row name and the equations
+- name: value
+  unit: '-'
+  description: value computed by the second route
+- name: rtol
+  unit: '-'
+  description: relative tolerance the page must meet

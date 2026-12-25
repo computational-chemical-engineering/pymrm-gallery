@@ -1,0 +1,41 @@
+dataset_id: casas-2012-fig4-temperature-lines
+title: 'Fig. 4 of Casas et al. (2012): simulated temperatures of the reference run'
+status: complete
+provenance_tier:
+  tier: 4
+  note: DIGITISED figure reads of the SIMULATED lines of the paper.
+source:
+  authors:
+  - Casas, N.
+  - Schell, J.
+  - Pini, R.
+  - Mazzotti, M.
+  year: 2012
+  title: 'Fixed bed adsorption of CO2/H2 mixtures on activated carbon: experiments and modeling'
+  container: Adsorption 18, 143-161
+  doi: 10.1007/s10450-012-9389-z
+  access: Publisher PDF held outside the repository, lawful access. No PDF and no page image is stored in this repository.
+  licence: all rights reserved (facts extracted; no figure or page image is reproduced)
+acquisition:
+  method: digitised
+  resolution: 'vector paths of the PDF: no pixel grid; axis ticks fitted linearly, residual below 2 % of a tick'
+  tool: pdftocairo -svg and a script of the planner (j121_plan_progress.md and j121_study_*.py describe it), kept in the
+    build notes (gallery-p-notes), not in the repository
+  operator: planner (Claude Opus 5.6, assisted); sidecar brought to the repository schema by the builder
+  date: '2026-12-25'
+  figure: Fig. 4 (lower), journal page 151
+  estimated_error: about 0.1 K and 0.3 s
+conditions: 50/50 CO2/H2, 15 bar, 25 C; vertices of the drawn lines.
+columns:
+- name: z_cm
+  unit: cm
+  description: distance from the inlet
+- name: t_s
+  unit: s
+  description: time
+- name: T_K
+  unit: K
+  description: simulated temperature
+use: figure of the reference run
+redistribution_basis: Numerical values are facts, not protected by copyright (Feist, 1991); extraction for scientific research
+  is covered by Art. 15n Auteurswet (DSM Art. 3). No figure, table image or page image is reproduced.
