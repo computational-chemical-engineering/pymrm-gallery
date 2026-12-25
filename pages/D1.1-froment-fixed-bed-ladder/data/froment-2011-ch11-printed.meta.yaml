@@ -7,7 +7,7 @@ title: >
 status: complete
 
 READ_THIS_FIRST: >
-  THIS IS NOT A DATASET OF MEASUREMENTS AND CHAPTER 11 CONTAINS NONE. Every row
+  THIS IS NOT A DATASET OF MEASUREMENTS. None of its rows is one. Every row
   is either a constant the book states for one of its worked cases, a number the
   book reports from its own computation, or a sentence the book asserts. Rows are
   labelled by `kind`: `parameter`, `stated_result`, `claim`. Comparing this page's
@@ -107,7 +107,6 @@ printed_defects_recorded_and_not_repaired:
   - "`oxygen_pressure` 0.211 bar in 11.5.2 against 0.208 in the group A of 11.5.3.A; the two differ by exactly the atm-to-bar factor."
   - "`vwf_caption_year` 1979 against `vwf_text_year` 1970 for the same reference."
   - "`curve_list_text` names a curve 5 that `curve_list_caption` does not carry, and skips curve 3."
-  - "`crossref_1175` sends the reader to Section 11.7.5 for kinetics that are in Section 11.7.3."
   - "`E1_over_R_1173` 13,588 against `rate_E_over_R` 13,636 for the same reaction on the same catalyst."
 
 negative_claims_and_how_they_were_checked:
@@ -119,14 +118,6 @@ negative_claims_and_how_they_were_checked:
       says in as many words "Little information is available on lambda_ea". The
       symbols Pe_ha, Pe_ma appear in (11.6-3) and (11.6-4) with no definition
       anywhere in the book.
-  - claim: "The chapter prints no effective intraparticle diffusivity for the hydrocarbon-oxidation catalyst."
-    checked: >
-      Section 11.9.1 (book p. 598) sends the reader to Satterfield [1970] and
-      Weisz & Hicks [1962] instead - transcribed as `De_source_claim`. Searched
-      the chapter for `De =`, `D_e`, `tortuosity` and `effective diffusivity`:
-      the only numeric value in Chapter 11 is `tortuosity_smr` = 3.54, which
-      belongs to the steam-reforming catalyst of Example 11.9.1.A, not to the
-      V2O5-on-silica of 11.5.2.
   - claim: "Section 11.6 nowhere notes that (11.6-3)'s heat criterion is undefined when T_0 = T_r."
     checked: >
       Read 11.6 in full on renders (book pp. 548-564). Section 12.7.2 (book

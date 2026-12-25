@@ -5,7 +5,7 @@
     "pymrm": "3.4.1",
     "numpy": "2.5.4",
     "scipy": "1.18.1",
-    "openblas_coretype": "default",
+    "openblas_coretype": "Haswell",
     "threads": "1"
   },
   "metrics": {
@@ -62,6 +62,11 @@
       "value": 2.2664489746093748e-05,
       "rtol": 0.05
     },
+    "crossover_D_e_factor": {
+      "kind": "value",
+      "value": 163.184326171875,
+      "rtol": 0.05
+    },
     "crossover_film_scale": {
       "kind": "value",
       "value": 4.93035888671875,
@@ -77,12 +82,17 @@
       "value": 0.3067516186599417,
       "rtol": 0.001
     },
+    "eps_eq_11_5_1_16": {
+      "kind": "value",
+      "value": 0.4955852191704383,
+      "rtol": 0.0001
+    },
     "eta_grid_vs_11_9_1_11": {
       "kind": "bound",
-      "value": 4.5785325931690934e-06,
+      "value": 1.4314410433757807e-05,
       "max": 0.0001,
       "basis": "theory",
-      "note": "256-cell second-order pellet grid against the closed form; measured 4.6e-6"
+      "note": "256-cell second-order pellet grid against the closed form; measured 1.4e-5"
     },
     "eta_vs_B11_worst": {
       "kind": "bound",
@@ -130,12 +140,17 @@
     },
     "film_dT_over_pellet_dT": {
       "kind": "value",
-      "value": 9.063840607206581,
+      "value": 49.10693212947832,
       "rtol": 0.05
     },
     "film_rate_excess_at_threshold_pct": {
       "kind": "value",
       "value": 7.259981212185007,
+      "rtol": 0.05
+    },
+    "film_shift_voidage_problem_pct": {
+      "kind": "value",
+      "value": -3.8943927755746954,
       "rtol": 0.05
     },
     "group_A_printed_dev": {
@@ -272,12 +287,12 @@
     },
     "shift_rung4_pct": {
       "kind": "value",
-      "value": 15.688352588550103,
+      "value": 95.29960159035862,
       "rtol": 0.05
     },
     "shift_rung4_vs_rung3_pct": {
       "kind": "value",
-      "value": 21.45025902976423,
+      "value": 105.02657934733475,
       "rtol": 0.05
     },
     "shift_rung5_R10mm_pct": {
@@ -333,14 +348,14 @@
     "ladder_controls_rejected": {
       "kind": "exact",
       "value": 0,
-      "margin": 0.005980087482271301,
+      "margin": 0.003266258908524833,
       "min_margin": 1e-06,
       "note": "margin in K: closest control solve to the 415 C ceiling, or jump to the 1 K allowance, over the five ladder rungs"
     },
     "thresholds_rejected": {
       "kind": "exact",
       "value": 0,
-      "margin": 0.004787184875794992,
+      "margin": 0.00263021578837197,
       "min_margin": 1e-06,
       "note": "over every bisected threshold on the page, break rows included; margin in K as for ladder_controls_rejected"
     },
@@ -364,6 +379,9 @@
     ],
     "shift_rung5_fine_pct": [
       "-8.8"
+    ],
+    "shift_rung4_pct": [
+      "95"
     ],
     "shift_rung2_pct": [
       "0.17"
@@ -389,6 +407,10 @@
       "crossover definition read as 0.5 %, not 1 %"
     ],
     "crossover_D_e": [
+      "crossover definition read as 2 %, not 1 %",
+      "crossover definition read as 0.5 %, not 1 %"
+    ],
+    "crossover_D_e_factor": [
       "crossover definition read as 2 %, not 1 %",
       "crossover definition read as 0.5 %, not 1 %"
     ],
@@ -541,20 +563,18 @@
     ],
     "shift_rung4_pct": [
       "film coefficients halved",
-      "D_e raised to 1e-5 m2/s",
+      "D_e raised to 1e-05 m2/s",
       "rung 4 with eq. (11.9.1-11) switched off"
     ],
     "shift_rung4_vs_rung3_pct": [
-      "D_e raised to 1e-5 m2/s",
+      "D_e raised to 1e-05 m2/s",
       "rung 4 with eq. (11.9.1-11) switched off"
     ],
     "shift_rung4_high_De_pct": [
       "film coefficients halved",
-      "D_e raised to 1e-5 m2/s",
       "rung 4 with eq. (11.9.1-11) switched off"
     ],
     "shift_rung4_high_De_vs_rung3_pct": [
-      "D_e raised to 1e-5 m2/s",
       "rung 4 with eq. (11.9.1-11) switched off"
     ],
     "shift_rung5_pct": [
@@ -591,6 +611,12 @@
     ],
     "film_rate_excess_at_threshold_pct": [
       "film coefficients halved"
+    ],
+    "film_shift_voidage_problem_pct": [
+      "film shift at eps = 0.4956 of eq. (11.5.1-16), not Problem 11.4's"
+    ],
+    "eps_eq_11_5_1_16": [
+      "eq. (11.5.1-16) at d_t = 0.025 m, not the printed 0.0254 m"
     ],
     "E_over_R_internal_dev": [
       "11.5.2's E/R and 11.7.3's E_1/R swapped"
