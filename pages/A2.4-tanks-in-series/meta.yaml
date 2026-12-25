@@ -37,7 +37,7 @@ fit_or_test: >
   last and 0.05 % with it first). Three qualifications are carried everywhere that number is,
   because each is a way of overstating it. (a) It is a concentration gap, NOT a
   conversion gap: the two chains convert 99.334 % and 99.488 %, and the relative
-  gap in conversion of this chain is largest near k tbar = 3.1, where it is 0.43 %. (b) It is
+  gap in conversion of this chain, for a first-order reaction, is largest near k tbar = 3.1, where it is 0.43 %. (b) It is
   monotone in k tbar - 1.53 % at 2, 69.7 % at 50 - so it is not a maximum. (c) It is ONE chain, hence a LOWER BOUND. For a first-order reaction
   the limit over every chain of ideal stirred tanks matching both moments is
   closed form (the extremal chain has at most two distinct tank sizes, by
@@ -62,7 +62,7 @@ validation:
   - "the N-tank RTD computed by the pymrm cascade marched with Crank-Nicolson against Eq. 3's closed form: 3.7e-08 at the production step, and THAT is the page's second independent route. The Simpson convolution E_M * E_N closes to 6.9e-18 but is NOT a second route and is not cited as one: for equal tank sizes the integrand is a polynomial of degree at most three and Simpson is exact on cubics, so the same number comes back on 20 panels as on 2000 - it is labelled structural. The area under the pymrm curve is 1 to 8.7e-11 after the analytic tail beyond the 300 s window (3.2e-06) is accounted for, with no normalisation applied anywhere"
   - "first-order conversion by three routes - the pymrm sparse solve, Eq. 9's algebra, and Eq. 11's macrofluid quadrature of int e^(-kt) E dt. Only ONE of the three pairings is independent and the page says so: the cascade IS Eq. 9 algebraically, so their 2.4e-15 over 48 cases is an identity that tests the assembly and not the answer, whereas Eq. 11's quadrature is the Laplace transform of Eq. 3 computed numerically and has no way of knowing the answer must be (1+k tbar/N)^-N - it agrees to 1.5e-10, and perturbing Eq. 3 breaks it by 2e-04 to 3e-01. Second order: pymrm's Newton solve against Eq. 10's nest of N radicals to 3.2e-14"
   - "BOTH branches of Eq. 11 exercised: first order, where Levenspiel says micro- and macrofluid must agree and they do to 1.5e-10, and second order, where they must not and the gap reaches 25.4 % in outlet concentration, relative to the microfluid. Eq. 8's brace exercised at its own 'for one tank use the first term' branch as well as the general case"
-  - "THE HEADLINE, which is a limit and not an agreement: a five-stage chain of 9, 9, 9, 9, 24 s matches E14.4's mean and variance to 0 and 0 - exactly, asserted in code - yet its exit curve differs by 6.9 % of the peak and its OUTLET CONCENTRATION by 23.2 % at k tbar = 10, first order (second order: 6.1 % with the 24 s tank last, 0.05 % with it first), while its CONVERSION differs by 0.16 % there and by 0.43 % at most (near k tbar = 3.1). The pymrm unequal chain reproduces the staged product prod(1+k t_i)^-1 to 8.3e-17, so the difference is physics and not a solver artefact"
+  - "THE HEADLINE, which is a limit and not an agreement: a five-stage chain of 9, 9, 9, 9, 24 s matches E14.4's mean and variance to 0 and 0 - exactly, asserted in code - yet its exit curve differs by 6.9 % of the peak and its OUTLET CONCENTRATION by 23.2 % at k tbar = 10, first order (second order: 6.1 % with the 24 s tank last, 0.05 % with it first), while its CONVERSION differs by 0.16 % there and by 0.43 % at most at first order (near k tbar = 3.1). The pymrm unequal chain reproduces the staged product prod(1+k t_i)^-1 to 8.3e-17, so the difference is physics and not a solver artefact"
   - "A vessel outside the family of chains: 4 % bypass without delay around five equal tanks of 12.5 s has a mean of 60 s and a variance of 900 s^2 (to below 1e-9), and its first-order outlet at k tbar = 10 is 0.0434 of the feed, 6.5 times that of the four tanks"
   - "THE LIMIT OVER CHAINS OF IDEAL STIRRED TANKS at first order, in closed form and not by search: extremising prod(1+k t_i) under the two moment constraints gives a Lagrange condition with at most two roots, so every extremal chain has at most TWO distinct tank sizes and the family is an enumeration. The supremum is proved analytically (h(t)/t^2 increasing, with t_i <= sqrt(S) forced by the constraint) and equals 83.1 % at k tbar = 10 and 6.88 % at k tbar = 2; enumerating two-value chains to 400 stages reaches 82.7 % and 6.82 %, i.e. converges to it from below. Among chains of ideal stirred tanks at first order the ambiguity is one-sided: no chain with these moments converts LESS than four equal tanks. This does not hold for a vessel with bypass"
   - "Eq. 4's additivity separated into the part that cannot fail and the part that can: for equal tanks Gamma * Gamma is Gamma AND Simpson is exact on the polynomial integrand (degree at most three), so the 6.9e-18 is doubly structural and is labelled so; for UNEQUAL blocks the moment integrals close to 6.7e-08 and 2.9e-07 on an 800 s window - those two metrics measure THE QUADRATURE WINDOW, not additivity, which is exact for any independent stages, and the page prints the 340 s values (7.6e-05, 1.2e-03) beside them to make that visible - while the moment-matched tanks-in-series curve misses the true composite by 1.8483 % of its peak, bracketed and refined with Brent rather than read off the plotting grid"
@@ -102,7 +102,7 @@ adds: >
   FOURTH, a caution about outflow boundaries. The usual PDE outflow,
   zero-gradient, reconstructs the exit face to second order, which is right for
   a discretised PDE and wrong for a model whose cell count is a physical
-  parameter. At k tbar = 2, first order, the concentration in the last tank is 5.9 % too high at N = 2 and 3.8 % at N = 4, and this error decays as N^-0.87. The value on the exit face, which is what leaves that model, is 5.9 % and 1.9 % too low.
+  parameter. At k tbar = 2, first order, the concentration in the last tank is 5.9 % too high at N = 2 and 3.8 % at N = 4, and this error decays as N^-0.87. The value on the exit face, which is what leaves that model, is 5.9 % too low at N = 2 and 1.9 % at N = 4.
   The error looks exactly like ordinary discretisation error and is not one. The
   page uses the library boundary {"outflow": True} (pymrm pitfall P6) and also
   builds it by hand (suppress the boundary flux with b=1,d=0 and add the outflow
@@ -143,8 +143,8 @@ caveats: >
   annotation inside its axes box, "When N > 50 the curve becomes symmetrical in
   which case use fig. 13-11 with N = 1/2 (D/uL)", has the ratio INVERTED - the
   book's own Ch. 13 gives N = 1/2 (uL/D) two independent ways. The most
-  consequential of the five, because it is a modelling rule rather than a unit or
-  a tick, and 138 % too high in outlet concentration at N = 64, k tbar = 2. (1) Section 14.2,
+  consequential of the five, because it sends a reader to the wrong end of the
+  flow regime, and 138 % too high in outlet concentration at N = 64, k tbar = 2. (1) Section 14.2,
   p. 328: V_Ntanks/V_p = 1 + k tbar_i = 1 + k tbar/(2N); with the book's own
   tbar = N tbar_i these differ by a factor of EXACTLY 2, and expanding the book's
   own Eq. 9 shows the MIDDLE form is the wrong one. (The factor is a limit and is

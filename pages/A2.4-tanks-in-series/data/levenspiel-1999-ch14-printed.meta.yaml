@@ -77,7 +77,7 @@ validation:
     limit printed in the heading of the section with the figure it points at (the figure itself marks its 0.0128 curve with an arrow: 'Upper limit of D/uL for "small deviation from plug flow" assumption to apply'); and Fig. 13.11 is
     parameterised by D/uL between 0.00005 and 0.0128, whereas the printed form
     would send a reader at N > 50 to D/uL > 100. This is the most consequential
-    of the five, because it is a modelling rule and not a unit or a tick label.
+    of the five, because it sends a reader to the wrong end of the flow regime.
 
     (1) E14.2 (book p. 331) prints "from which L = 272 moles". The quantity is a
     distance along the Ohio River; the Comment immediately below reads "any

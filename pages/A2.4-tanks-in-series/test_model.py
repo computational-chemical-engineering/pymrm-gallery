@@ -45,3 +45,30 @@ def test_order_n_raises_when_newton_fails():
         casc.order_n(10.0 / 42.0, order=0.5)       # k tbar / sqrt(C0) = 10
     c_exit, _, sol = casc.order_n(0.02, order=2.0)
     assert sol.success and 0.0 < c_exit < 1.0
+
+
+def test_order_n_scales_with_the_feed():
+    """Concentrations of order 1000 solve to 1000 times the result of order one."""
+    one = Cascade(4, tbar=1.0, c_in=1.0).order_n(2.0)[0]
+    assert abs(Cascade(4, tbar=1.0, c_in=1000.0).order_n(2e-3)[0] / one - 1000.0) < 1e-9
+
+
+def test_order_n_refuses_negative_concentrations():
+    """A saturating rate without a floor at zero must not return a negative result."""
+    class Unfloored(Cascade):
+        def reaction(self, c, k, order):
+            return k * c / (0.2 + c)
+
+    class Floored(Cascade):
+        def reaction(self, c, k, order):
+            c = np.maximum(c, 0.0)
+            return k * c / (0.2 + c)
+
+    with pytest.raises(RuntimeError):
+        Unfloored(4, tbar=1.0, c_in=1.0).order_n(2.0)
+    c = 1.0
+    for _ in range(4):      # tank by tank: c + 0.5 c / (0.2 + c) = c of the previous tank
+        b = 0.7 - c
+        c = (-b + np.sqrt(b * b + 0.8 * c)) / 2
+    c_exit = Floored(4, tbar=1.0, c_in=1.0).order_n(2.0, c_guess=1e-3)[0]
+    assert abs(c_exit - c) < 1e-9

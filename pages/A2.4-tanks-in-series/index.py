@@ -1373,7 +1373,7 @@ differently" would be wrong. At $k\\bar t = {AMBIG_KT_HEADLINE:g}$ the two chain
 convert {_hl.eq_conv * 100:.3f} % and {_hl.un_conv * 100:.3f} % &mdash;
 {abs(_hl.un_conv - _hl.eq_conv) * 100:.2f} percentage points apart, or
 {AMBIG_CONV_HL * 100:.2f} % relative &mdash; and for this chain the relative gap in
-conversion is largest near $k\\bar t = {AMBIG_CONV_KT:.1f}$, where it is **{AMBIG_CONV_MAX * 100:.2f} %**. The two statements are consistent: at high
+conversion, for a first-order reaction, is largest near $k\\bar t = {AMBIG_CONV_KT:.1f}$, where it is **{AMBIG_CONV_MAX * 100:.2f} %**. The two statements are consistent: at high
 $k\\bar t$ both chains convert almost everything, so a large relative difference in
 what is *left* is a small difference in what is *converted*. Which of the two
 matters is the reader's question, not the page's &mdash; for a purification duty,
@@ -2600,9 +2600,12 @@ entry (below $10^{{-14}}$, here {OUTFLOW_VS_SINK:.1e}).
 # in one stream. Countercurrent extractors and absorbers, and compartments that
 # exchange in both directions, need extra coupling terms. `Cascade` in this page's
 # `model.py` takes any `faces`, so unequal stages cost nothing extra. `order_n`
-# solves a power-law rate $kC^n$; for another rate override `Cascade.reaction`. The
-# method raises when Newton fails, which can happen for orders below one at high
-# conversion. `dispersion_exit` is the closed dispersion vessel with TVD convection.
+# solves a power-law rate $kC^n$ with $n > 0$. For another rate override
+# `Cascade.reaction` and set negative concentrations to zero there, as the method
+# itself does. `order_n` raises when Newton does not converge or ends at a negative
+# concentration. The first can happen for orders below one and for saturating rates
+# when most of the reactant is converted; a start value `c_guess` far below the feed
+# concentration helps for a saturating rate. `dispersion_exit` is the closed dispersion vessel with TVD convection.
 #
 # **What to carry over.**
 #
@@ -2639,9 +2642,9 @@ entry (below $10^{{-14}}$, here {OUTFLOW_VS_SINK:.1e}).
 #   outlet curve is not $E$: scale both curves to unit area and divide
 #   $\int C_\text{out}e^{-kt}\,dt$ by $\int C_\text{in}e^{-kt}\,dt$, on the same clock.
 #   Remove the baseline and sample from the first tracer on. At high conversion a very
-#   small part of the tracer, the earliest, decides the result. Move the point where the
-#   curves start a little: if the result changes much, the curves do not fix the outlet
-#   concentration either.
+#   small part of the tracer, the earliest, decides the result. Then start both
+#   integrals a little earlier, where there is no tracer yet: if the result changes much,
+#   noise decides it, and the curves do not fix the outlet concentration either.
 # - **Say whether a gap is in concentration or in conversion.** At $k\bar t = 5$ and
 #   above they differ by more than an order of magnitude here, and
 #   quoting the larger one under the other one's name is the easiest overstatement

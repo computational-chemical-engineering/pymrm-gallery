@@ -162,7 +162,7 @@ class Cascade:
         k : float
             Rate constant.
         order : float, optional
-            Reaction order.
+            Reaction order, above zero.
         c_guess : float, optional
             Uniform initial guess; default the feed concentration.
 
@@ -179,7 +179,9 @@ class Cascade:
         ------
         RuntimeError
             If Newton does not converge, which can happen for an order below
-            one at high conversion.
+            one at high conversion, or if it converges to a negative
+            concentration, which an overridden ``reaction`` can cause when it
+            does not set negative concentrations to zero.
         """
         numjac = NumJac(self.shape)      # (N, 1): last axis is the field, block-diagonal
 
@@ -190,10 +192,12 @@ class Cascade:
             return g, self.jac_const + jac_rxn
 
         guess = np.full(self.shape, self.c_in if c_guess is None else c_guess)
-        sol = newton(residual, guess, tol=1e-14)
+        sol = newton(residual, guess, tol=1e-14 * (abs(self.c_in) or 1.0))
         if not sol.success:
             raise RuntimeError(f"Newton did not converge for order {order}.")
         c = np.asarray(sol.x).ravel()
+        if c.min() < -1e-12 * abs(self.c_in):
+            raise RuntimeError("Newton converged to a negative concentration.")
         return c[-1], c, sol
 
     # ---- transient ------------------------------------------------------

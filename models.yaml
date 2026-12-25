@@ -1153,7 +1153,7 @@ models:
       last and 0.05 % with it first). Stated carefully,
       because each of these is a way of overstating it: that is a CONCENTRATION gap,
       not a conversion gap (the two chains convert 99.334 % and 99.488 %, and the
-      relative conversion gap of this chain is largest near k tbar = 3.1, where it is 0.43 %); it is monotone in k tbar
+      relative conversion gap of this chain, at first order, is largest near k tbar = 3.1, where it is 0.43 %); it is monotone in k tbar
       (1.53 % at 2, 69.7 % at 50), so it is not a maximum; and it is one chain, hence a LOWER BOUND. The first-order limit over every chain of ideal stirred tanks matching both moments is closed form - the Lagrange condition has at most two
       roots, so every extremal chain has at most two distinct tank sizes, and the lowest outlet C/C0 = exp(-k(T - sqrt(S)))/(1 + k sqrt(S)) is proved rather
       than searched - and lies 83.1 % below the four tanks at k tbar = 10, i.e. a factor of 5.9, approached by one 30 s tank
@@ -1226,7 +1226,7 @@ models:
       here: at first order and k tbar = 2 the concentration in the last tank is 5.9 % too
       high at N = 2 and 3.8 % at N = 4, and this error decays as N^-0.87, like an ordinary
       discretisation error. The value on the exit face, which is what leaves that model,
-      is 5.9 % and 1.9 % too low. The page also builds the stirred exit by hand (b=1, d=0 on the exit face and
+      is 5.9 % too low at N = 2 and 1.9 % at N = 4. The page also builds the stirred exit by hand (b=1, d=0 on the exit face and
       a construct_coefficient_matrix sink on the last tank) and shows that it is the same
       operator.
 
