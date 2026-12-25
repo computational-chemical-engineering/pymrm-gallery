@@ -5,7 +5,7 @@ Ding and Alpay (2000) mixed a steam reforming catalyst with a sorbent, a solid t
 - **Structures:** `S4` (transient bed), `S7` (gas and sorbent load in one Newton system), `S10` (total flux as an algebraic unknown)
 - **Reference:** Y. Ding and E. Alpay, Chem. Eng. Sci. 55, 3929-3940 (2000), doi `10.1016/s0009-2509(99)00597-7`, with its companion on the sorbent, Chem. Eng. Sci. 55, 3461-3474, doi `10.1016/s0009-2509(99)00596-5`. Kinetics: Xu and Froment (1989), from page `C2.1`. Sheikh, Kershenbaum and Alpay (1998), "Analytical basis for separation enhanced reaction in continuous flow processes", Chem. Eng. Sci. 53(16), 2933-2939, doi `10.1016/s0009-2509(98)00113-4`, cited in the paper for criteria on catalyst and sorbent combinations, was not consulted.
 - **Data:** Figs. 2 to 9, DIGITISED (tier 4); Figs. 4 and 5 lines are the authors' calculated curves. Independent check values. Each file has a provenance sidecar.
-- **Status:** planned in `models.yaml` (set to published at publication)
+- **Status:** published in `models.yaml`
 - **Runtime:** see `meta.yaml` `runtime_seconds`
 
 ## Finding

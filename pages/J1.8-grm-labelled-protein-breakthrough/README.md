@@ -5,7 +5,7 @@ Von Lieres and Andersson (2010) calculate an ion-exchange column that is fed wit
 - **Structures:** `S4` (transient axial transport), `S8` (a resolved bead at every position), `S10` (implicit isotherm)
 - **Reference:** E. von Lieres and J. Andersson, Comput. Chem. Eng. 34, 1180-1191 (2010), doi `10.1016/j.compchemeng.2010.03.008` (journal page = PDF page + 1179). Teske et al. (2006), the origin of the bead and isotherm parameters, was not consulted.
 - **Data:** outlet edges of Fig. 3(d) and (g), DIGITISED (tier 4), feed and washing: curves calculated by the paper, not measurements; independent check values. Each file has a provenance sidecar.
-- **Status:** planned in `models.yaml` (set to published at publication)
+- **Status:** published in `models.yaml`
 - **Runtime:** see `meta.yaml` `runtime_seconds`
 
 ## Finding

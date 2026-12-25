@@ -4760,7 +4760,7 @@ models:
       correlation whose van 't Hoff slopes are checked against the paper's own
       Table 7.
     page: pages/C2.1-xu-froment-smr/
-    related: [C2.2, C2.6, D3.1, B1.11, B1.1, D1.4, C2.19]
+    related: [C2.2, C2.6, D3.1, B1.11, B1.1, D1.4, C2.19, I1.22]
 
   - id: C2.2
     slug: numaguchi-kikuchi-smr-effectiveness
@@ -5922,7 +5922,7 @@ models:
       simulation (Figs. 3, 5, 6 and 7, digitised, and the zero of a rate read on Fig. 4). Kinetics loaded from C2.1, Shomate rows from C2.5,
       Fuller volumes from A4.5. T1 is the catalogue's model rank, not a data claim.
     page: pages/D3.1-xu-froment-reformer-tube/
-    related: [C2.1, D1.1, B1.1, C2.10, D3.5, A4.1, A4.5, C2.5, C2.2, I1.11]
+    related: [C2.1, D1.1, B1.1, C2.10, D3.5, A4.1, A4.5, C2.5, C2.2, I1.11, I1.22]
 
   - id: D3.2
     slug: dyson-simon-ammonia-converter
@@ -7872,7 +7872,7 @@ models:
       container: "Chemical Engineering Science 92, 40-66"
       doi: 10.1016/j.ces.2013.01.008
     data: {tier: 4, method: digitised, status: complete}
-    related: [H1.1, H1.3, H1.4, H1.7, H1.15, D1.1, H1.11]
+    related: [H1.1, H1.3, H1.4, H1.7, H1.15, D1.1, H1.11, I1.22]
 
   - id: H1.7
     slug: solution-diffusion
@@ -8446,7 +8446,7 @@ models:
       and not consulted; Eq. 4 and Table 12 are taken from the review, and the page derives the inventory formula
       and checks the printed split rule. Abad et al., Energy Fuels 21, 1843 (2007), the review's ref. 232, print the
       same inventory relation for one reacting gas (their Eq. 14, p. 1850, citing the review's [124] among others).
-    related: [B3.1, B3.2, J2.1, A2.8, I1.9]
+    related: [B3.1, B3.2, J2.1, A2.8, I1.9, I1.22]
 
   # ---------------------------------------------------------------- section J
   - id: J1.1
@@ -8740,7 +8740,7 @@ models:
       year: 1955
       container: "Transactions of the Faraday Society 51 1540–1551"
       doi: 10.1039/tf9555101540
-    related: [J1.7, J1.10, J1.1, B1.1, D1.4, J1.26, J1.16, J1.18]
+    related: [J1.7, J1.10, J1.1, B1.1, D1.4, J1.26, J1.16, J1.18, J1.8, I1.22]
 
   - id: J1.7
     slug: rosen-solid-diffusion-breakthrough
@@ -8778,7 +8778,8 @@ models:
       that the ratio of the areas above the two curves is the same in both. It checks the model against the outlet curves of the
       paper's Fig. 3. A calculation for a hypothetical column, no measurement.
     section: J
-    status: planned
+    status: published
+    page: pages/J1.8-grm-labelled-protein-breakthrough/
     tier: T1
     priority: P1
     structures: [S4, S8, S10]
@@ -8840,7 +8841,7 @@ models:
     predicts: [roots omega and constant states of Langmuir mixtures, shock and simple-wave fronts of Langmuir mixtures, the column length at which three solutes separate, finite-volume orders of convergence per wave type]
     pymrm_api: [construct_convflux_upwind, interp_cntr_to_stagg_tvd, construct_div, construct_grad, find_roots, observed_orders]
     data: {tier: 2, method: table, status: complete}
-    related: [J1.1, J1.4, J1.5, J1.12, J1.13, J1.26, J2.12, J1.18]
+    related: [J1.1, J1.4, J1.5, J1.12, J1.13, J1.26, J2.12, J1.18, J1.8]
 
   - id: J1.10
     slug: van-deemter-plate-height
@@ -9185,7 +9186,7 @@ models:
         container: "Ion-Exchange Displacement Chromatography of Proteins: Dextran Based Polyelectrolytes As High Affinity Displacers, J. Chromatogr., in press (1992)"
         note: "Not on disk; the experiment of Fig. 6 is theirs, digitised second hand from Brooks and Cramer (1992)."
     data: {tier: 4, method: digitised, status: complete}
-    related: [J1.9, J1.13, J1.5, J1.4, J1.1, J1.7]
+    related: [J1.9, J1.13, J1.5, J1.4, J1.1, J1.7, J1.8]
 
   - id: J1.26
     slug: tsa-step-isotherm-shortcut
@@ -11611,7 +11612,7 @@ models:
     pymrm_api: [newton, checks.find_roots, checks.check_jacobian]
     data: {tier: 6, method: table, status: complete}
     page: pages/I1.9-sorption-enhanced-reforming/
-    related: [C2.1, I1.2, I1.3, D2.6, H1.11]
+    related: [C2.1, I1.2, I1.3, D2.6, H1.11, I1.22]
   - id: I1.30
     slug: steam-rinse-co2-peak
     title: "The steam rinse of a sorption-enhanced shift column: in the model, steam uptake raises the CO2 peak more than displacement does"
@@ -11646,7 +11647,7 @@ models:
       doi: 10.1016/j.cej.2014.03.056
       note: "Isotherm constants with 90 % intervals (Table 4) and the reference pressure and molar volume (Eqs. 7-8), which the 2015 paper does not print."
     data: {tier: 6, method: digitised}
-    related: [I1.9, J1.11, J1.12, J1.9, J1.5, J1.16]
+    related: [I1.9, J1.11, J1.12, J1.9, J1.5, J1.16, I1.22]
   - id: I1.10
     slug: simulated-moving-bed-port-switching
     title: "Simulated against true moving bed: the cost of port switching, counted in tanks"
@@ -11740,7 +11741,8 @@ models:
       gives that share for the paper's constants and for the inputs that the paper leaves open, and shows how catalyst, sorbent and the way sorbent is added change
       it. A limit for an infinitely fast catalyst follows from the isotherm and the reaction equilibrium.
     section: I
-    status: planned
+    status: published
+    page: pages/I1.22-sorption-enhanced-reforming-sorbent-share/
     tier: T1
     priority: P2
     structures: [S4, S7, S10]
@@ -11827,4 +11829,4 @@ models:
                 NumJac, newton, checks.find_roots, checks.observed_orders]
     data: {tier: 6, method: table, status: complete}
     page: pages/H1.3-pd-membrane-concentration-polarisation/
-    related: [H1.1, H1.4, H1.7, A2.6, A2.3]
+    related: [H1.1, H1.4, H1.7, A2.6, A2.3, I1.22]
