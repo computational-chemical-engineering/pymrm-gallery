@@ -93,7 +93,7 @@
       "kind": "exact",
       "value": true,
       "structural": true,
-      "note": "(32)-(33), (36)-(37) residuals zero; series (30) and (44) coefficients match"
+      "note": "(32)-(33), (36)-(37) residuals zero; series (30) (with alpha in the exponential of its z^2 term, where p. 193 prints a) and (44) coefficients match"
     },
     "fresh_bed_maxerr_n200": {
       "kind": "value",
@@ -484,6 +484,31 @@
       "value": 0.22175523186910298,
       "rtol": 1e-06
     },
+    "diag_pass_pe_2_sections_10pct": {
+      "kind": "value",
+      "value": 0.3923738554541612,
+      "rtol": 1e-06
+    },
+    "diag_pass_pe_3_sections_10pct": {
+      "kind": "value",
+      "value": 0.618712165735165,
+      "rtol": 1e-06
+    },
+    "diag_pass_pe_5_sections_10pct": {
+      "kind": "value",
+      "value": 0.8617739760741233,
+      "rtol": 1e-06
+    },
+    "diag_pass_pe_10_sections_10pct": {
+      "kind": "value",
+      "value": 0.9925562580637676,
+      "rtol": 1e-06
+    },
+    "diag_pass_pe_two_assays_10pct": {
+      "kind": "value",
+      "value": 0.6708106503580745,
+      "rtol": 1e-06
+    },
     "diag_ce_floor20_crosses_once": {
       "kind": "exact",
       "value": 1,
@@ -793,6 +818,11 @@
     "ce_patch_relC_T10": {
       "kind": "value",
       "value": 0.29131181278869395,
+      "rtol": 1e-06
+    },
+    "ce_history_term_az2_T10": {
+      "kind": "value",
+      "value": 2.0736752640156304,
       "rtol": 1e-06
     },
     "ce_patch_dC_growth_per_lnT_10_20": {
@@ -1116,6 +1146,21 @@
     "diag_sigma_pe_10_sections": [
       "profile taken at T = 20 instead of 5"
     ],
+    "diag_pass_pe_2_sections_10pct": [
+      "profile taken at T = 20 instead of 5"
+    ],
+    "diag_pass_pe_3_sections_10pct": [
+      "profile taken at T = 20 instead of 5"
+    ],
+    "diag_pass_pe_5_sections_10pct": [
+      "profile taken at T = 20 instead of 5"
+    ],
+    "diag_pass_pe_10_sections_10pct": [
+      "profile taken at T = 20 instead of 5"
+    ],
+    "diag_pass_pe_two_assays_10pct": [
+      "one assay of each half instead of two"
+    ],
     "diag_ce_floor20_crossing_T": [
       "floor of 10 % assays located instead of 20 %"
     ],
@@ -1254,6 +1299,9 @@
     ],
     "ce_series3_relerr_x2_T2": [
       "series truncated after two terms in eta"
+    ],
+    "ce_history_term_az2_T10": [
+      "history term with the patch's own y(T) in the integrand"
     ],
     "ce_patch_dy_T2": [
       "eq. (49) as printed: alpha z for az (alpha/a = 200)"

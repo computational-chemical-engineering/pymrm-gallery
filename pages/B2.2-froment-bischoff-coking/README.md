@@ -6,8 +6,9 @@ measurements; everything is reproduction, see below)
 
 **In a fixed bed that loses activity by coke, coke made from the reactant is
 thickest at the inlet and coke made from the product is thickest at the outlet;
-when both form, the slope of the deposit shows which of the two first-order
-coking reactions has the larger rate coefficient.**
+when both form, and coke slows both coking reactions equally or not at all,
+the slope of the deposit shows which of the two first-order coking reactions
+has the larger rate coefficient.**
 Froment and Bischoff (1961) derived the two directions by coupling the rate of
 coke formation to the gas composition along an isothermal plug-flow bed without
 diffusion, and they tied the activity to the carbon on the catalyst instead of
@@ -45,7 +46,7 @@ api-text of a class known to drop decimal points, and it contributes nothing.
   does not say whether it counts that one; without the fourth the error is
   68 % <!-- claim: ce_series3_relerr_x2_T2 -->); the large-η patch *under-counts
   carbon by a growing amount* (1.16 in αc by αbη = 10), so the printed
-  Fig. 3(b) and the CE curves of Fig. 4 are low and the claim that the
+  Figs. 3(a) and 3(b) and the CE curves of Fig. 4 are low and the claim that the
   approximation "improves as η increases" is false in c; η ≈ t costs 2.2e-5 for
   the paper's own reactor.
 - **A one-character typo in eq. (49) adjudicated** (αz printed where the
@@ -100,6 +101,24 @@ paper alone and used only in the comparison the paper itself makes.
 
 ## Corrections
 
+- 2026-12-25: said the large-η patch "under-counts carbon by the history term",
+  the integral of y(η) - y(η'). That integral is 2.07 <!-- claim: ce_history_term_az2_T10 -->
+  in αc at az = 2, αbη = 10 with the exact y; the deficit of 1.16 <!-- claim: ce_patch_dC_T10 -->
+  also contains the effect of the patch's too low y.
+- 2026-12-25: said "printed x and x^2 coefficients reproduced" for the series (30).
+  The z^2 term of eq. (30) prints exp(-abη) with the a of γa where eq. (29) requires
+  α, and the check uses α in that place.
+- 2026-12-25: said "Cases the paper does not solve" include full γ and the full
+  transient. The paper solves full γ by the series (30) and the full transient by
+  η = t - z; only the coking reaction deactivated as well and the mixed source are
+  named and not solved.
+- 2026-12-25: said the slope of the deposit "shows which of the two first-order
+  coking reactions has the larger rate coefficient" without a condition. It does if
+  coke slows both reactions equally or not at all; with only the parallel route
+  deactivated, w = 0.3 descends at αbη = 5 and ascends at 20.
+- 2026-12-25: said the zero-gradient and outflow outlets "leave the van Leer scheme
+  first order on the whole profile". They make the last few cells first order; farther
+  upstream the scheme stays second order.
 - 2026-12-23: said every quoted Voorhies exponent is reachable by the consecutive
   mechanism and none by parallel-exponential, so that the data point away from
   the latter. True only when the coking reaction is not deactivated; with both
@@ -116,7 +135,8 @@ paper alone and used only in the comparison the paper itself makes.
   detection floor, so that failing to see it rules out little. That holds for two
   half-bed samples only; three equal sections resolve it with 10 % assays at αbη = 5.
 - 2026-12-23: the title said the coke profile names the fouling mechanism. Both
-  routes may act together; the slope shows which has the larger rate coefficient.
+  routes may act together; the slope shows which has the larger rate coefficient,
+  if coke slows both coking reactions equally or not at all.
 - 2026-12-23: said the consecutive inlet anchor c(0) = 0 never fades. It holds in
   this model only; with diffusion limitation in the pellets the inlet cokes too.
 - 2026-12-23: said the parallel signature fades as 1/t. That is the exponential

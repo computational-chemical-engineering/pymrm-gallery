@@ -30,10 +30,10 @@ fit_or_test: >
   groups (aL = 2, alpha*b*eta <= 5, K*b*eta <= 10, gamma = 1e-3), which come
   from Appendix 2's printed conditions and the authors' own order-of-magnitude
   estimates of k2_0, alpha and K. Those three are the AUTHORS' estimates
-  from ethylbenzene-dehydrogenation data whose origin the paper does not give; this page uses them only to set
-  ranges, exactly as the paper does, and fits nothing to them. The five
+  from ethylbenzene-dehydrogenation data whose origin the paper does not give; this page uses them to set
+  the base ranges az <= 2, alpha*b*eta <= 5, K*b*eta <= 10 (some curves run further) and fits nothing to them. The five
   Voorhies exponents quoted in the comparison are experimental values the
-  paper quotes from four other papers (not consulted; transcribed from this
+  paper quotes from four other papers (their values transcribed from this
   paper only) and enter only the comparison the paper itself makes.
 
 validation:
@@ -44,7 +44,7 @@ validation:
   - "one pymrm finite-volume bed (van Leer by ConvFluxTVD, each gas profile by newton, Heun in coking time) meets all three references through the passage of the activity ridge: max error in y 1.6e-6 (PE), 6.6e-7 (PH), 1.7e-5 (CE) at 400 cells and 480 steps; observed orders 1.99-2.01 for PE and PH, and for CE 1.73 rising to 1.93 on 800 cells, the error peaking in the first cells where the consecutive coke rises from zero (not the limiter: unlimited second-order upwind gives lower orders still; not the time step: refining n alone gives the same errors)"
   - "each refinement axis on its own with the other axis's error cancelled: orders 2.002-2.008 in x (differences of outlet values between successive grids at 240 steps) and 1.984-1.996 in T (coke on a fixed grid)"
   - "a second route to the same discrete equations: van Leer deferred correction, swept to a change below 1e-13 (at most 34 sweeps, geometric), agrees with newton to below 1e-11 on frozen coke and to below 1e-10 over the finest marches, so each finest error is at least 1e3 times its round-off"
-  - "the outlet face: {'outflow': True} and the zero-gradient dict both leave the scheme first order; the bed adds one constant matrix that extrapolates the outlet face linearly from the last two cells, and is second order (1.94-1.98 on the fresh bed)"
+  - "the outlet face: {'outflow': True} and the zero-gradient dict both make the last few cells first order (farther upstream the scheme stays second order); the bed adds one constant matrix that extrapolates the outlet face linearly from the last two cells, and is second order (1.94-1.98 on the fresh bed)"
   # the paper's four approximations, measured
   - "gamma=0 closure: 0.29 % at the paper's own gamma = 1e-3, 5.88 % at its printed 0.02 bound (largest over the window, root-found in T; printed claim: 'within 5 per cent'); pymrm at full gamma against the eq.-29 route agree to 1.3e-6, the bed's discretisation error, so the deviation belongs to the approximation, not a solver"
   - "the series (44) with four terms after -az: 0.87 % of exact along the bed at ab_eta = 1 but 21.6 % at the claimed (az, ab_eta) = (2,2) corner (68 % without the fourth; the paper does not say whether it counts -az) - the printed window is optimistic at its far corner"
@@ -60,7 +60,7 @@ validation:
 
 figures_digitised: none - all six solution figures are recomputed from the
   printed equations, and the paper contains no data figure; the ends and slopes of
-  the curves of Fig. 4 and the end of the top curve of Fig. 3(b) are quoted as readings
+  the curves of Fig. 4 and the end of the top curve of Fig. 3(b) and of the curve az = 2 of Fig. 3(a) are quoted as readings
 
 reference:
   authors: ["Froment, G. F.", "Bischoff, K. B."]
