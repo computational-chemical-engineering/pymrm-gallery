@@ -37,7 +37,7 @@
 # equilibrium constant, K3 = Kw/Kc2, by 1.4585, a number fitted to the results
 # without amine in that table, brings the fluxes without amine within 3.8%.**
 # With $K_w$ divided and the carbamate constant $K_c$ multiplied by that number,
-# a place chosen with the results with amine in hand, the enhancement factors with amine agree within 1.0%, the promotion factors
+# a place chosen with the results with amine in hand, the enhancement factors with amine agree to about 1.0%, the promotion factors
 # within 3.0% and the desorption case within 0.9%.
 #
 # The model is a seven-species boundary-value problem with two kinetic
@@ -174,8 +174,8 @@
 # K2CO3, so that $[\mathrm{HCO_3^-}] = 2\alpha c_{carb}$ and
 # $[\mathrm{CO_3^{2-}}] = (1-\alpha)c_{carb}$ in the unpromoted bulk.
 #
-# **The paper is internally inconsistent about $\alpha$, and this page follows
-# Table 2.** The convention just stated is confirmed by Figure 4, whose
+# **The insets of Figures 2 and 3 do not agree with Table 2 and Figure 4 on
+# $\alpha$, and this page follows Table 2.** The convention just stated is confirmed by Figure 4, whose
 # unpromoted bulk values agree with the speciation at the loading printed in
 # its inset. Figures 2 and 3 do not: their unpromoted bulk is the composition
 # at half the loading their insets print, and only that reading is
@@ -300,8 +300,8 @@ for _a in ("DEA", "HDA"):
 # work later:
 #
 # 1. each printed F must equal the ratio of printed fluxes, $F = J_p/J_u$;
-# 2. each printed (J, E) pair implies, with the usual definition of E, the bulk
-#    dissolved CO2 the authors used, $c_b = c_i - J/(E\,k_L)$, which needs no
+# 2. each printed (J, E) pair implies, with the usual definition of E, a bulk
+#    dissolved CO2, $c_b = c_i - J/(E\,k_L)$, which needs no
 #    model. The paper prints no formula for E.
 
 # %%
@@ -441,12 +441,11 @@ print(f"\nE deviations, printed constants: {int((_e > 0).sum())} of {_e.size} hi
       f"the fluxes are {_j.min():+.1%} to {_j.max():+.1%}.")
 
 # %% [markdown]
-# ### The offset is systematic, and the paper's own numbers locate it
+# ### Every enhancement factor is high, and Table 2 implies a higher bulk CO2
 #
 # Every enhancement factor comes out high, both amines and none, by the margin
-# the cell above prints. A single systematic cause is more likely than twelve
-# coincidences, and the paper provides the instrument to find it: the implied
-# bulk CO2 from identity (2) above.
+# the cell above prints. Table 2 also gives a quantity to compare with the
+# speciation directly: the implied bulk CO2 from relation (2) above.
 #
 # With the constants as printed, the speciation gives a bulk dissolved CO2
 # well **below** what Table 2 itself implies, consistently at every loading,
@@ -457,7 +456,7 @@ print(f"\nE deviations, printed constants: {int((_e > 0).sum())} of {_e.size} hi
 #
 # A single equilibrium constant can carry most of the discrepancy. The bulk CO2
 # at fixed loading scales as $c_b \propto 1/(K_{c1} K_3) = K_{c2}/(K_{c1}
-# K_w)$; if the offending factor sits in $K_3 = K_w/K_{c2}$, the *same*
+# K_w)$; if the factor is put on $K_3 = K_w/K_{c2}$, the *same*
 # rescaling also lowers the bulk OH⁻ (through $[\mathrm{OH^-}] =
 # K_3[\mathrm{CO_3^{2-}}]/[\mathrm{HCO_3^-}]$) and thereby cuts the Hatta
 # number of the hydration reaction by the square root of the scalar, the size
@@ -784,7 +783,7 @@ print(f"\nK_c1 and k_OH divided and K_c multiplied by the scalar: J_u max {_two[
 # (`fig_charge_dev_unpromoted_max`, `fig_charge_dev_promoted_max`).
 #
 # Test (1) is also what shows Figures 2 and 3 to be at half the loading their
-# insets print, the internal inconsistency flagged under Parameters; the
+# insets print, the difference named under Parameters; the
 # promoted carbonates do not enter it.
 
 # %%
@@ -1593,9 +1592,10 @@ print(f"claims no row fails: {missing if missing else 'none'}")
 #   (8b), with `pymrm.checks.observed_orders` supplying the time orders and the
 #   Richardson limit.
 #
-# What this page does **not** do: validate against experiment. The only
-# measured numbers in the paper are "about 4" and "about 6", and both the
-# paper's numerics and this reproduction bracket them.
+# What this page does **not** do: validate against experiment. The
+# experimental promotion factors in Table 3 are those of Savage et al. (1984),
+# printed as "±4" and "±6". Read as about 4 and about 6, they lie inside the
+# ranges of the paper's numerics and of this reproduction.
 
 # %% [markdown]
 # ## Reuse
@@ -1603,11 +1603,13 @@ print(f"claims no row fails: {missing if missing else 'none'}")
 # - **Different amine:** add its three constants to the dictionary under a new
 #   name, `P['KP']['MEA']`, `P['KCC']['MEA']` and `P['K2']['MEA']` ($K_p$, $K_c$,
 #   $k_2$) in the units of Table 1, and pass `'MEA'` to `run_case`. The $k_2$ of
-#   Table 1 are 4.09 times the paper's eq. (11), which the paper takes to vary
-#   with the ionic strength in proportion to $k_{OH}$ (p. 2737). For this solution
-#   (2000 mol/m³ K₂CO₃, 363 K) multiply a $k_2$ for dilute solutions at 363 K by the
-#   same number; for another carbonate concentration or temperature the number is not
-#   known here. The first cell below prints E and F
+#   Table 1 are 4.09 times the paper's eq. (11). The paper takes the $k_2$ of DEA
+#   and HDA to vary with the ionic strength in proportion to $k_{OH}$ (p. 2737).
+#   For another amine this is an assumption: the paper reports a larger effect of
+#   the salts for DEA with carbonate than for MEA with carbonate (p. 2736). For
+#   this solution (2000 mol/m³ K₂CO₃, 363 K) run a $k_2$ for dilute solutions at
+#   363 K both as it is and multiplied by 4.09, and compare. For another carbonate
+#   concentration or temperature the number is not known here. The first cell below prints E and F
 #   of DEA and HDA with and without that factor. Without a fifth argument
 #   `run_case` uses the constants as printed; `S_FIT` as fifth argument puts the
 #   scalar on $K_{c2}$, the place the page's later studies use. The promotion

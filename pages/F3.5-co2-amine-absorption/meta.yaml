@@ -56,7 +56,7 @@ agreement: >
   constants, -12.0% <!-- claim: desorption_F_dev --> with the scalar on Kc2 and
   -4.8% <!-- claim: desorption_F_dev_Kw --> with the same scalar on Kw. With Kw
   divided and Kc multiplied by the scalar, the promoted E agree
-  within 1.0% <!-- claim: E_promoted_maxdev_Kw_Kc -->, the promotion factors
+  to about 1.0% <!-- claim: E_promoted_maxdev_Kw_Kc -->, the promotion factors
   within 3.0% <!-- claim: F_maxdev_Kw_Kc --> and the desorption promotion factor
   within 0.9% <!-- claim: desorption_F_dev_Kw_Kc -->; the number is fitted
   without amine and that place was chosen with those results in hand.

@@ -10,7 +10,7 @@ come out high, by up to 21.4% <!-- claim: E_maxdev_printed -->, and the fluxes b
 equilibrium constant, K3 = Kw/Kc2, by 1.4585 <!-- claim: k3_scale_fitted -->, a number fitted to the results
 without amine in that table, brings the fluxes without amine within 3.8% <!-- claim: Ju_maxdev_reconstructed -->.**
 With $K_w$ divided and the carbamate constant $K_c$ multiplied by that number,
-a place chosen with the results with amine in hand, the enhancement factors with amine agree within 1.0% <!-- claim: E_promoted_maxdev_Kw_Kc -->, the promotion factors
+a place chosen with the results with amine in hand, the enhancement factors with amine agree to about 1.0% <!-- claim: E_promoted_maxdev_Kw_Kc -->, the promotion factors
 within 3.0% <!-- claim: F_maxdev_Kw_Kc --> and the desorption case within 0.9% <!-- claim: desorption_F_dev_Kw_Kc -->.
 
 - **What was fitted:** the number 1.4585 <!-- claim: k3_scale_fitted --> is fitted without amine. The place that
@@ -53,9 +53,7 @@ E_u deviations are one offset repeated, not four independent agreements;
 refitting to E_u alone gives 1.4735 <!-- claim: k3_scale_refitted_to_Eu -->. The
 flux is the metric to read.
 
-**Where the scalar sits.** The number is fitted without amine. The place is
-chosen with the results with amine in hand.
-K_w stands in three places: K_3 = K_w/K_c2, K_B = K_w/K_p and
+**Where the scalar sits.** K_w stands in three places: K_3 = K_w/K_c2, K_B = K_w/K_p and
 K_eq = K_c K_c1 K_w/K_p. On K_c1 instead of K_c2 the scalar fixes the bulk CO2
 but not the OH−, and E_u stays 19.8% <!-- claim: Eu_max_branch_Kc1 --> high: rejected. On K_w or on K_c2 every
 quantity without amine is identical. The results with amine separate them. K_c2
