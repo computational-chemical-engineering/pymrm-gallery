@@ -1,0 +1,38 @@
+dataset_id: check-values-extra
+title: 'Second set of check values: wood and char permeability apart, and the oil lost by leaving the pressure out with its
+  estimate from the outflow model'
+status: complete
+source:
+  authors:
+  - Park, W. C.
+  - Atreya, A.
+  - Baum, H. R.
+  year: 2010
+  title: Experimental and theoretical investigation of heat and mass transfer processes during wood pyrolysis
+  container: Combustion and Flame 157, 481-494
+  doi: 10.1016/j.combustflame.2009.10.006
+  access: The equations are Eqs. 2 to 15 (pp. 490-492) and Tables 7, 8 and 10 of the paper. The values are computed
+    from them by a second route, not read from the paper. The outflow model is not in the paper as equations.
+  licence: computed values (no text, figure or page image reproduced)
+acquisition:
+  method: computed by a second route, not by the page
+  resolution: two to four digits; the scheme is first order on 40 shells, hence the wide rtol; the rows cost_points_831 and cost_points_879
+    with char x0.005 are extrapolated from 120 and 240 shells
+  operator: 'Claude Opus 5.6 (assisted): the coordinator''s own code b314_coord_check.py, b314_coord_check2.py and
+    b314_coord_check8.py (numpy, scipy; written from the paper, no planner code, no pymrm, no page code), 2026-12-25'
+  date: '2026-12-25'
+  estimated_error: a few percent, see rtol
+conditions: 'Factors x on the printed permeabilities of wood and char; crack_xN: both cracking rates times N. cost: oil of the
+  outflow model minus oil of the full model, points of the dry wood; estimate: the same calculated afterwards from the
+  outflow model alone; Pc_full: highest centre pressure of the full model over the outside pressure.'
+notes: 90 rows; the script's output, unchanged.
+columns:
+- name: name
+  unit: '-'
+  description: quantity; units as in the row name
+- name: value
+  unit: '-'
+  description: value computed by the second route
+- name: rtol
+  unit: '-'
+  description: relative tolerance the page must meet

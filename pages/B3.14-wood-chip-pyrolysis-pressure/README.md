@@ -1,0 +1,27 @@
+# B3.14: Pyrolysis of a dry wood chip (Park, Atreya and Baum 2010): oil and time need the heat of the escaping gas, hardly its pressure
+
+Park, Atreya and Baum (2010) heated dry wood spheres in a furnace and modelled conduction, reactions, the flow of tar and gas, and the pressure inside. The page solves their equations with and without the pressure equation, and shows how the model without it can check itself.
+
+- **Structures:** `S4` (transient balances in one dimension), `S10` (pressure and flow coupled)
+- **Reference:** W. C. Park, A. Atreya and H. R. Baum, Combustion and Flame 157, 481-494 (2010), doi `10.1016/j.combustflame.2009.10.006` (journal page = PDF page + 480). No correction was found (Crossref and the journal, 25 December 2026). Also read: C. Di Blasi, Prog. Energy Combust. Sci. 34, 47-90 (2008), pp. 73-74, not the papers cited there; M. Corbetta et al., Energy Fuels 28, 3884-3898 (2014), Supporting Information, for a second set of permeabilities.
+- **Data:** Figs. 2 and 3 and the split times of Fig. 16, measured, DIGITISED (tier 4); the authors' model lines of Figs. 11 to 13 and 15 to 18, DIGITISED; two tables of independent check values. Each file has a provenance sidecar.
+- **Status:** planned in `models.yaml` (set to published at publication)
+- **Runtime:** see `meta.yaml` `runtime_seconds`
+
+## Finding
+
+**For a dry wood chip that stays whole the pressure inside can be left out of the calculation. In the model of Park, Atreya and Baum for a `25.4 mm` sphere, letting the gas simply leave changes the oil by at most 0.2 <!-- claim: cost_oil_max --> points (hundredths of the dry wood) and the time by less than 0.1 <!-- claim: cost_t95_max --> %, for furnaces of `638` to `879 K`. The heat that the escaping gas takes up must stay: without it the calculated time changes by -4.8 <!-- claim: no_gas_heat_dt95_688 --> % at `688 K` and by -14.8 <!-- claim: no_gas_heat_dt95_879 --> % at `879 K`.** Moist wood and splitting were not calculated.
+
+- **Known before.** Di Blasi (2008, pp. 73-74) reports that constant pressure is a good assumption, that the permeabilities hardly matter, and that convective heat transport counts for the time. New are the numbers in this model, the estimate below, and the difference between wood and char.
+- **The simple model checks itself.** Calculate the pressure afterwards from the gas flow and weigh the cracking of the tar with it. Over 30 cases (`10` to `100 mm`, `638` to `879 K`, permeabilities and cracking rates varied) the oil lost at the end of the run is at most the estimate plus 0.1 <!-- claim: excess_max --> point, a CHOSEN threshold set with the values known; the largest difference is 0.075 <!-- claim: excess_max --> points. The estimate can be too large, up to 1.33 <!-- claim: ratio_any --> times the loss where more than half a point is lost.
+- **Limits of the estimate.** It holds at the end, not halfway: just after the wood has reacted the difference is still up to 0.14 <!-- claim: excess_late --> points. For wood of `400 kg/m3` instead of `630` it is 0.110 <!-- claim: light_excess -->. Other outside pressures were not tried.
+- **No limit on the pressure alone.** Two chips with the same highest centre pressure of 2.00 <!-- claim: P_50.8mm_879_crack_x3_wood_x1_char_x0.34 --> times the outside pressure lose 0.93 <!-- claim: cost_50.8mm_879_crack_x3_wood_x1_char_x0.34 --> and 1.55 <!-- claim: cost_50.8mm_879_crack_x3_wood_x60_char_x0.18 --> points.
+- **Char against wood.** Char ten times tighter costs 1.05 <!-- claim: perm_char_879 --> points at `879 K`; wood a hundred times tighter changes the cost by less than `0.01`. The pressure afterwards is then too low, 1.52 <!-- claim: perm_wood_after_879 --> against 1.81 <!-- claim: perm_wood_P_879 --> times the outside pressure.
+- **Splitting** is the use of the pressure that Park et al. name, and it stays. At `879 K`, 4.1 <!-- claim: split_crack_after_879 --> of the 5.9 <!-- claim: split_crack_all_879 --> points of tar that crack in the model do so after the observed split.
+- **Agreement.** The printed equations redraw the authors' lines (mass within 0.0073 <!-- claim: line_Y_max -->, centre temperature within 0.44 <!-- claim: line_T_max --> K) with the conductivities of Table 7. The text (pp. 491-492) describes other values, which make conversion slower, by 6.9 <!-- claim: text_lambda_dt95_638 --> % at `638 K` and 13.7 <!-- claim: text_lambda_dt95_879 --> % at `879 K`. The measured mass is met within 0.033 <!-- claim: measured_Y_max --> (rms) from `688 K` up and not at `638 K` (0.117 <!-- claim: measured_Y_638 -->), as the paper says. Oil, gas and pressure were not measured.
+- **Printing slips that change no result.** Eq. 11 prints the outer derivative as that of the radius, Eq. 14 has no conductivity on the left, and Table 7 labels the conductivity of char as that of wood.
+- **Limits of the model.** One temperature for gas and solid (Di Blasi notes that cracks may reduce the cooling), no diffusion, no shrinkage, and reactions of the solid that do not depend on pressure.
+
+## Files
+
+`index.py` (the notebook source, paired with `index.ipynb`), `model.py` (the pymrm route `Sphere`, the second route `march`, the estimate `afterwards`, the function to reuse `without_pressure`, and the studies as functions of one configuration for the break table), `test_model.py`, `data/` (digitised figures and two tables of check values, each with a provenance sidecar).

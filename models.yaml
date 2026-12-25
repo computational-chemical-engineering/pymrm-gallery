@@ -4309,6 +4309,40 @@ models:
     data: {tier: 2, method: table, status: complete}
     related: [B3.1, B3.2, B3.4, B3.5, E2.1, I1.8]
 
+  - id: B3.14
+    slug: wood-chip-pyrolysis-pressure
+    title: "Pyrolysis of a dry wood chip (Park, Atreya and Baum 2010): oil and time need the heat of the escaping gas, hardly its pressure"
+    description: >
+      The model of Park, Atreya and Baum for a dry wood sphere heated in a furnace: wood, intermediate solid, char, tar and gas,
+      with conduction, the heat taken up by the escaping gas, and the pressure from Darcy's law. The page redraws the
+      authors' lines, compares them with the measured mass and centre temperature, and then leaves the pressure equation out.
+      For a dry sphere that stays whole, oil yield and conversion time hardly change, because all gas that is made must leave
+      whatever the pressure; the heat taken up by that gas does count. The simple model checks the shortcut
+      itself: the pressure calculated afterwards, weighed with the cracking of the tar, gives an estimate; the oil lost
+      was at most that plus 0.1 point in the cases tried with dry wood of this density. The permeability of the char counts for this more than that of the wood. Oil, gas and pressure were not measured in the paper; moist wood and splitting were not calculated.
+    section: B
+    status: planned
+    tier: T1
+    priority: P2
+    structures: [S4, S10]
+    phases: [gas-solid]
+    reference:
+      authors: ["Park, W. C.", "Atreya, A.", "Baum, H. R."]
+      year: 2010
+      container: "Combustion and Flame 157, 481-494"
+      doi: 10.1016/j.combustflame.2009.10.006
+      note: >
+        Second permeability set from the Supporting Information of Corbetta et al. (2014, Energy Fuels 28, 3884-3898,
+        doi 10.1021/ef500525v). That constant pressure is a good assumption, and that convective heat transport counts for the
+        conversion time, is reported by Di Blasi (2008), pp. 73-74.
+    predicts: [mass loss and centre temperature of a wood sphere in a furnace, char tar and gas yields against furnace temperature and size, pressure inside the particle, error of leaving out the pressure equation]
+    pymrm_api: [construct_grad, construct_div, NumJac, newton, checks.check_jacobian, checks.observed_orders, checks.find_roots]
+    data: {tier: 4, method: digitised, status: complete, note: "Tables 7, 8 and 10 transcribed; measured and model curves of Figs. 2, 3, 11 to 13 and 15 to 18 read from the vector drawings"}
+    note: >
+      Read from the page images. The table and the text of the paper give different conductivities; the authors' lines follow
+      the table. The initial temperature is not printed; the page reads it from the model lines of Fig. 13.
+    related: [B3.7, B3.9, B3.1, C1.5]
+
   - id: C1.1
     slug: lhhw-hougen-watson
     title: "Langmuir-Hinshelwood-Hougen-Watson kinetics: the textbook codimer estimation, re-run"

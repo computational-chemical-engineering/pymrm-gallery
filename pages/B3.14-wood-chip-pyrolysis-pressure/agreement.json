@@ -1,0 +1,1264 @@
+{
+  "page": "B3.14",
+  "format": 2,
+  "env": {
+    "pymrm": "3.4.1",
+    "numpy": "2.5.4",
+    "scipy": "1.18.1",
+    "openblas_coretype": "Haswell",
+    "threads": "1"
+  },
+  "metrics": {
+    "line_Y_max": {
+      "kind": "bound",
+      "value": 0.00733870476634224,
+      "max": 0.01,
+      "basis": "chosen",
+      "note": "Fig. 11, DIGITISED model lines, rms, worst of six"
+    },
+    "line_T_max": {
+      "kind": "bound",
+      "value": 0.44187980547024686,
+      "max": 1.0,
+      "basis": "chosen",
+      "note": "Fig. 13, K, worst of six"
+    },
+    "line_P_max": {
+      "kind": "bound",
+      "value": 0.0015834015214699502,
+      "max": 0.005,
+      "basis": "chosen",
+      "note": "Fig. 16, P/P0, worst of six"
+    },
+    "line_products_max": {
+      "kind": "bound",
+      "value": 0.002492835408635541,
+      "max": 0.005,
+      "basis": "chosen",
+      "note": "Fig. 12, largest of 18 gaps"
+    },
+    "measured_Y_max": {
+      "kind": "bound",
+      "value": 0.03282806422476599,
+      "max": 0.05,
+      "basis": "chosen",
+      "note": "Fig. 2, DIGITISED, 688 to 879 K, rms"
+    },
+    "measured_Y_638": {
+      "kind": "bound",
+      "value": 0.11729928501438701,
+      "min": 0.05,
+      "basis": "chosen",
+      "note": "Fig. 2 at 638 K: outside the 0.05 of the others"
+    },
+    "cost_oil_max": {
+      "kind": "bound",
+      "value": 0.1921273869038398,
+      "max": 0.2,
+      "basis": "chosen",
+      "note": "points, six furnace temperatures; the opening says 0.2, the planned rule was 0.5"
+    },
+    "cost_t95_max": {
+      "kind": "bound",
+      "value": 0.05362624220751622,
+      "max": 0.1,
+      "basis": "chosen",
+      "note": "percent; the opening says 0.1, the planned rule was 1"
+    },
+    "cost_Tmax_max": {
+      "kind": "bound",
+      "value": 0.8194427384354412,
+      "max": 2.0,
+      "basis": "chosen",
+      "note": "K, highest centre temperature"
+    },
+    "size_oil_max": {
+      "kind": "bound",
+      "value": 0.3378486550059512,
+      "max": 0.5,
+      "basis": "chosen",
+      "note": "points, 1 to 100 mm, four furnace temperatures"
+    },
+    "size_t95_max": {
+      "kind": "bound",
+      "value": 0.06620804901609212,
+      "max": 1.0,
+      "basis": "chosen",
+      "note": "percent, 1 to 100 mm"
+    },
+    "no_crack_all": {
+      "kind": "bound",
+      "value": 0.004693417032874958,
+      "max": 0.02,
+      "basis": "chosen",
+      "note": "points moved by permeability x 0.01 without cracking"
+    },
+    "after_gap_max": {
+      "kind": "bound",
+      "value": 0.0001917256018275637,
+      "max": 0.01,
+      "basis": "chosen",
+      "note": "peak pressure afterwards against the full model, P/P0"
+    },
+    "after_tight_all": {
+      "kind": "bound",
+      "value": 0.0036120717299410465,
+      "max": 0.01,
+      "basis": "chosen",
+      "note": "relative, both or wood alone x 0.1"
+    },
+    "excess_max": {
+      "kind": "bound",
+      "value": 0.0746,
+      "max": 0.1,
+      "basis": "chosen",
+      "note": "points, oil lost minus estimate, 30 cases, end of the run"
+    },
+    "ratio_max": {
+      "kind": "bound",
+      "value": 1.329497357026045,
+      "max": 1.5,
+      "basis": "chosen",
+      "note": "estimate over oil lost, where more than 0.5 points are lost below 2.5 P0"
+    },
+    "pair_cost_gap": {
+      "kind": "bound",
+      "value": 0.6245143761026899,
+      "min": 0.4,
+      "basis": "chosen",
+      "note": "points between two chips with the same centre pressure"
+    },
+    "pair_P_gap": {
+      "kind": "bound",
+      "value": 0.0030739434060600423,
+      "max": 0.02,
+      "basis": "chosen",
+      "note": "P/P0 between those two chips"
+    },
+    "ends_excess_max": {
+      "kind": "bound",
+      "value": 0.07567128529748358,
+      "max": 0.1,
+      "basis": "chosen",
+      "note": "points, oil lost minus estimate, 10 and 100 mm, 688 and 879 K"
+    },
+    "perm_wood_change_all": {
+      "kind": "bound",
+      "value": 0.000402,
+      "max": 0.01,
+      "basis": "chosen",
+      "note": "points, wood x 0.01 alone"
+    },
+    "perm_char_change_all": {
+      "kind": "bound",
+      "value": 0.134,
+      "min": 0.1,
+      "basis": "chosen",
+      "note": "points, char x 0.1 alone, smallest of three"
+    },
+    "no_gas_heat_least": {
+      "kind": "bound",
+      "value": -4.838398480067729,
+      "max": -4.5,
+      "basis": "chosen",
+      "note": "percent, 688 to 879 K: rounds to 5"
+    },
+    "no_gas_heat_most": {
+      "kind": "bound",
+      "value": -14.785378192180076,
+      "min": -15.0,
+      "basis": "chosen",
+      "note": "percent, 688 to 879 K: not beyond 15"
+    },
+    "text_lambda_least": {
+      "kind": "bound",
+      "value": 6.889253140535034,
+      "min": 5.0,
+      "basis": "chosen",
+      "note": "percent, six furnace temperatures"
+    },
+    "refit2_ratio": {
+      "kind": "bound",
+      "value": 2.135275462191624,
+      "min": 1.5,
+      "basis": "chosen",
+      "note": "score without over score with the gas heat, two heats refitted"
+    },
+    "refit4_ratio": {
+      "kind": "bound",
+      "value": 1.9984930527837543,
+      "min": 1.5,
+      "basis": "chosen",
+      "note": "the same with h and the conductivity free"
+    },
+    "ends_oil_max": {
+      "kind": "bound",
+      "value": 0.3378486550059512,
+      "max": 0.5,
+      "basis": "chosen",
+      "note": "points at the ends of the advice"
+    },
+    "order_oil": {
+      "kind": "bound",
+      "value": 1.0315388307135935,
+      "min": 0.9,
+      "max": 1.1,
+      "basis": "theory",
+      "note": "self-convergence, first-order upwind"
+    },
+    "limit_gap_oil": {
+      "kind": "bound",
+      "value": 5.213692158889671e-06,
+      "max": 5e-05,
+      "basis": "chosen",
+      "note": "extrapolated pymrm against extrapolated LSODA"
+    },
+    "route_cost_gap": {
+      "kind": "bound",
+      "value": 0.0016746625482344513,
+      "max": 0.05,
+      "basis": "chosen",
+      "note": "points, pymrm against LSODA"
+    },
+    "route_estimate_gap": {
+      "kind": "bound",
+      "value": 0.0004901267556658767,
+      "max": 0.01,
+      "basis": "chosen",
+      "note": "points, estimate, pymrm against LSODA"
+    },
+    "small_gap": {
+      "kind": "bound",
+      "value": 0.0003358412139252698,
+      "max": 0.001,
+      "basis": "chosen",
+      "note": "0.05 mm sphere against the isothermal share"
+    },
+    "split_share_min": {
+      "kind": "bound",
+      "value": 0.9747317393341094,
+      "min": 0.95,
+      "basis": "chosen",
+      "note": "736, 783, 831 K, DIGITISED"
+    },
+    "split_share_879": {
+      "kind": "bound",
+      "value": 0.7369954916064663,
+      "max": 0.9,
+      "basis": "chosen",
+      "note": "879 K, DIGITISED"
+    },
+    "jacobian_error": {
+      "kind": "bound",
+      "value": 0.004345215875892494,
+      "max": 0.02,
+      "basis": "chosen",
+      "note": "forward differences of 1e-6 in scaled unknowns"
+    },
+    "mass_open": {
+      "kind": "bound",
+      "value": 2.862144223882146e-12,
+      "max": 1e-09,
+      "basis": "identity",
+      "structural": true,
+      "note": "outflows summed by the BDF formula of the balances"
+    },
+    "order_t95": {
+      "kind": "value",
+      "value": 1.987895335978442,
+      "rtol": 0.05,
+      "note": "printed, no verdict"
+    },
+    "small_tar": {
+      "kind": "value",
+      "value": 0.7150016566482268,
+      "rtol": 0.001
+    },
+    "repeat_Y_max": {
+      "kind": "value",
+      "value": 0.0070230564547736525,
+      "rtol": 0.02
+    },
+    "repeat_P_max": {
+      "kind": "value",
+      "value": 0.007380390538112225,
+      "rtol": 0.05
+    },
+    "heat_dt_max": {
+      "kind": "value",
+      "value": 1.358666666666693,
+      "rtol": 0.05,
+      "atol": 0.5
+    },
+    "refit2_with": {
+      "kind": "value",
+      "value": 11.925775787226138,
+      "rtol": 0.05
+    },
+    "refit2_without": {
+      "kind": "value",
+      "value": 25.464816406062972,
+      "rtol": 0.05
+    },
+    "refit4_with": {
+      "kind": "value",
+      "value": 11.774719099995227,
+      "rtol": 0.05
+    },
+    "refit4_without": {
+      "kind": "value",
+      "value": 23.53169431982064,
+      "rtol": 0.05
+    },
+    "cost_oil_638": {
+      "kind": "value",
+      "value": 0.08264489418076115,
+      "rtol": 0.03
+    },
+    "cost_oil_688": {
+      "kind": "value",
+      "value": 0.09234179523283093,
+      "rtol": 0.03
+    },
+    "cost_oil_736": {
+      "kind": "value",
+      "value": 0.10224586083071863,
+      "rtol": 0.03
+    },
+    "cost_oil_783": {
+      "kind": "value",
+      "value": 0.11959399294828588,
+      "rtol": 0.03
+    },
+    "cost_oil_831": {
+      "kind": "value",
+      "value": 0.1486008478079559,
+      "rtol": 0.03
+    },
+    "cost_oil_879": {
+      "kind": "value",
+      "value": 0.1921273869038398,
+      "rtol": 0.03
+    },
+    "estimate_638": {
+      "kind": "value",
+      "value": 0.0112,
+      "rtol": 0.03
+    },
+    "estimate_688": {
+      "kind": "value",
+      "value": 0.0198,
+      "rtol": 0.03
+    },
+    "estimate_736": {
+      "kind": "value",
+      "value": 0.0312,
+      "rtol": 0.03
+    },
+    "estimate_783": {
+      "kind": "value",
+      "value": 0.0496,
+      "rtol": 0.03
+    },
+    "estimate_831": {
+      "kind": "value",
+      "value": 0.0795,
+      "rtol": 0.03
+    },
+    "estimate_879": {
+      "kind": "value",
+      "value": 0.126,
+      "rtol": 0.03
+    },
+    "pressure_alone_638": {
+      "kind": "value",
+      "value": 0.0104,
+      "rtol": 0.03
+    },
+    "pressure_alone_688": {
+      "kind": "value",
+      "value": 0.0185,
+      "rtol": 0.03
+    },
+    "pressure_alone_736": {
+      "kind": "value",
+      "value": 0.029,
+      "rtol": 0.03
+    },
+    "pressure_alone_783": {
+      "kind": "value",
+      "value": 0.0455,
+      "rtol": 0.03
+    },
+    "pressure_alone_831": {
+      "kind": "value",
+      "value": 0.0714,
+      "rtol": 0.03
+    },
+    "pressure_alone_879": {
+      "kind": "value",
+      "value": 0.111,
+      "rtol": 0.03
+    },
+    "storage_alone_638": {
+      "kind": "value",
+      "value": 0.0721,
+      "rtol": 0.03
+    },
+    "storage_alone_688": {
+      "kind": "value",
+      "value": 0.0742,
+      "rtol": 0.03
+    },
+    "storage_alone_736": {
+      "kind": "value",
+      "value": 0.0725,
+      "rtol": 0.03
+    },
+    "storage_alone_783": {
+      "kind": "value",
+      "value": 0.0731,
+      "rtol": 0.03
+    },
+    "storage_alone_831": {
+      "kind": "value",
+      "value": 0.0775,
+      "rtol": 0.03
+    },
+    "storage_alone_879": {
+      "kind": "value",
+      "value": 0.0831,
+      "rtol": 0.03
+    },
+    "excess_early": {
+      "kind": "value",
+      "value": 0.418,
+      "rtol": 0.05
+    },
+    "excess_late": {
+      "kind": "value",
+      "value": 0.139,
+      "rtol": 0.05
+    },
+    "excess_min": {
+      "kind": "value",
+      "value": -0.909,
+      "rtol": 0.05
+    },
+    "ratio_any": {
+      "kind": "value",
+      "value": 1.33,
+      "rtol": 0.05
+    },
+    "light_excess": {
+      "kind": "value",
+      "value": 0.11,
+      "rtol": 0.05
+    },
+    "cost_50.8mm_879_crack_x3_wood_x1_char_x0.34": {
+      "kind": "value",
+      "value": 0.927,
+      "rtol": 0.02
+    },
+    "cost_50.8mm_879_crack_x3_wood_x60_char_x0.18": {
+      "kind": "value",
+      "value": 1.55,
+      "rtol": 0.02
+    },
+    "estimate_50.8mm_879_crack_x3_wood_x1_char_x0.34": {
+      "kind": "value",
+      "value": 1.12,
+      "rtol": 0.02
+    },
+    "estimate_50.8mm_879_crack_x3_wood_x60_char_x0.18": {
+      "kind": "value",
+      "value": 1.98,
+      "rtol": 0.02
+    },
+    "P_50.8mm_879_crack_x3_wood_x1_char_x0.34": {
+      "kind": "value",
+      "value": 2.004396126820435,
+      "rtol": 0.02
+    },
+    "P_50.8mm_879_crack_x3_wood_x60_char_x0.18": {
+      "kind": "value",
+      "value": 2.007470070226495,
+      "rtol": 0.02
+    },
+    "cost_t95_638": {
+      "kind": "value",
+      "value": -0.028407378393580096,
+      "rtol": 0.1
+    },
+    "cost_t95_688": {
+      "kind": "value",
+      "value": -0.050185250094414435,
+      "rtol": 0.1
+    },
+    "cost_t95_736": {
+      "kind": "value",
+      "value": -0.05362624220751622,
+      "rtol": 0.1
+    },
+    "cost_t95_783": {
+      "kind": "value",
+      "value": -0.05291412935080064,
+      "rtol": 0.1
+    },
+    "cost_t95_831": {
+      "kind": "value",
+      "value": -0.04911470727699818,
+      "rtol": 0.1
+    },
+    "cost_t95_879": {
+      "kind": "value",
+      "value": -0.04405026466480777,
+      "rtol": 0.1
+    },
+    "Pmax_638": {
+      "kind": "value",
+      "value": 1.2334435187282051,
+      "rtol": 0.003
+    },
+    "Pmax_688": {
+      "kind": "value",
+      "value": 1.2963209721861089,
+      "rtol": 0.003
+    },
+    "Pmax_736": {
+      "kind": "value",
+      "value": 1.3343626867744565,
+      "rtol": 0.003
+    },
+    "Pmax_783": {
+      "kind": "value",
+      "value": 1.3671756025309554,
+      "rtol": 0.003
+    },
+    "Pmax_831": {
+      "kind": "value",
+      "value": 1.394203850773326,
+      "rtol": 0.003
+    },
+    "Pmax_879": {
+      "kind": "value",
+      "value": 1.4190685571067856,
+      "rtol": 0.003
+    },
+    "no_gas_heat_dt95_638": {
+      "kind": "value",
+      "value": -1.440807156563162,
+      "rtol": 0.01
+    },
+    "no_gas_heat_dt95_688": {
+      "kind": "value",
+      "value": -4.838398480067729,
+      "rtol": 0.01
+    },
+    "no_gas_heat_dt95_736": {
+      "kind": "value",
+      "value": -7.787060265651569,
+      "rtol": 0.01
+    },
+    "no_gas_heat_dt95_783": {
+      "kind": "value",
+      "value": -10.453899812521783,
+      "rtol": 0.01
+    },
+    "no_gas_heat_dt95_831": {
+      "kind": "value",
+      "value": -12.721434509708784,
+      "rtol": 0.01
+    },
+    "no_gas_heat_dt95_879": {
+      "kind": "value",
+      "value": -14.785378192180076,
+      "rtol": 0.01
+    },
+    "text_lambda_dt95_638": {
+      "kind": "value",
+      "value": 6.889253140535034,
+      "rtol": 0.01
+    },
+    "text_lambda_dt95_688": {
+      "kind": "value",
+      "value": 11.250959823207541,
+      "rtol": 0.01
+    },
+    "text_lambda_dt95_736": {
+      "kind": "value",
+      "value": 12.71203987807863,
+      "rtol": 0.01
+    },
+    "text_lambda_dt95_783": {
+      "kind": "value",
+      "value": 13.420252176102698,
+      "rtol": 0.01
+    },
+    "text_lambda_dt95_831": {
+      "kind": "value",
+      "value": 13.687401883117435,
+      "rtol": 0.01
+    },
+    "text_lambda_dt95_879": {
+      "kind": "value",
+      "value": 13.730633210850328,
+      "rtol": 0.01
+    },
+    "no_reaction_heat_dt95_638": {
+      "kind": "value",
+      "value": -13.362435972548836,
+      "rtol": 0.01
+    },
+    "no_reaction_heat_dt95_688": {
+      "kind": "value",
+      "value": -12.906786549383774,
+      "rtol": 0.01
+    },
+    "no_reaction_heat_dt95_736": {
+      "kind": "value",
+      "value": -10.299161084095998,
+      "rtol": 0.01
+    },
+    "no_reaction_heat_dt95_783": {
+      "kind": "value",
+      "value": -8.45102465950166,
+      "rtol": 0.01
+    },
+    "no_reaction_heat_dt95_831": {
+      "kind": "value",
+      "value": -7.3004175169381735,
+      "rtol": 0.01
+    },
+    "no_reaction_heat_dt95_879": {
+      "kind": "value",
+      "value": -6.513095349949294,
+      "rtol": 0.01
+    },
+    "no_cracking_doil_638": {
+      "kind": "value",
+      "value": 0.772,
+      "rtol": 0.01
+    },
+    "no_cracking_doil_688": {
+      "kind": "value",
+      "value": 0.765,
+      "rtol": 0.01
+    },
+    "no_cracking_doil_736": {
+      "kind": "value",
+      "value": 1.18,
+      "rtol": 0.01
+    },
+    "no_cracking_doil_783": {
+      "kind": "value",
+      "value": 2.02,
+      "rtol": 0.01
+    },
+    "no_cracking_doil_831": {
+      "kind": "value",
+      "value": 3.47,
+      "rtol": 0.01
+    },
+    "no_cracking_doil_879": {
+      "kind": "value",
+      "value": 5.73,
+      "rtol": 0.01
+    },
+    "perm_char_688": {
+      "kind": "value",
+      "value": 0.226,
+      "rtol": 0.01
+    },
+    "perm_char_831": {
+      "kind": "value",
+      "value": 0.699,
+      "rtol": 0.01
+    },
+    "perm_char_879": {
+      "kind": "value",
+      "value": 1.05,
+      "rtol": 0.01
+    },
+    "perm_both_0p01_688": {
+      "kind": "value",
+      "value": 1.0,
+      "rtol": 0.01
+    },
+    "perm_both_0p01_831": {
+      "kind": "value",
+      "value": 3.65,
+      "rtol": 0.01
+    },
+    "perm_both_0p01_879": {
+      "kind": "value",
+      "value": 5.43,
+      "rtol": 0.01
+    },
+    "perm_wood_after_688": {
+      "kind": "value",
+      "value": 1.41,
+      "rtol": 0.01
+    },
+    "perm_wood_after_831": {
+      "kind": "value",
+      "value": 1.49,
+      "rtol": 0.01
+    },
+    "perm_wood_after_879": {
+      "kind": "value",
+      "value": 1.52,
+      "rtol": 0.01
+    },
+    "perm_wood_P_688": {
+      "kind": "value",
+      "value": 1.73,
+      "rtol": 0.01
+    },
+    "perm_wood_P_831": {
+      "kind": "value",
+      "value": 1.8,
+      "rtol": 0.01
+    },
+    "perm_wood_P_879": {
+      "kind": "value",
+      "value": 1.81,
+      "rtol": 0.01
+    },
+    "split_crack_after_879": {
+      "kind": "value",
+      "value": 4.12,
+      "rtol": 0.02
+    },
+    "split_crack_all_879": {
+      "kind": "value",
+      "value": 5.88,
+      "rtol": 0.02
+    },
+    "hot_oil_980": {
+      "kind": "value",
+      "value": 0.33,
+      "rtol": 0.02
+    },
+    "hot_oil_1080": {
+      "kind": "value",
+      "value": 0.465,
+      "rtol": 0.02
+    },
+    "hot_oil_1180": {
+      "kind": "value",
+      "value": 0.507,
+      "rtol": 0.02
+    },
+    "ends_heat_least": {
+      "kind": "value",
+      "value": -1.7784016283242443,
+      "rtol": 0.02
+    },
+    "ends_heat_most": {
+      "kind": "value",
+      "value": -16.833802955293255,
+      "rtol": 0.02
+    }
+  },
+  "quoted": {
+    "cost_oil_max": [
+      "at most 0.2"
+    ],
+    "cost_t95_max": [
+      "less than 0.1"
+    ],
+    "excess_max": [
+      "at most 0.1"
+    ],
+    "ends_excess_max": [
+      "at most 0.1"
+    ],
+    "no_gas_heat_least": [
+      "-5"
+    ],
+    "no_gas_heat_most": [
+      "at least -15"
+    ]
+  },
+  "breaks": {
+    "line_Y_max": [
+      "conductivities of the text"
+    ],
+    "line_T_max": [
+      "conductivities of the text"
+    ],
+    "line_P_max": [
+      "conductivities of the text"
+    ],
+    "line_products_max": [
+      "conductivities of the text",
+      "tar sink times porosity"
+    ],
+    "measured_Y_max": [
+      "conductivities of the text"
+    ],
+    "measured_Y_638": [
+      "638 K compared with a run 20 K hotter"
+    ],
+    "repeat_Y_max": [
+      "conductivities of the text"
+    ],
+    "repeat_P_max": [
+      "conductivities of the text"
+    ],
+    "heat_dt_max": [
+      "conductivities of the text"
+    ],
+    "split_share_min": [
+      "the split time of 879 K used at 736 K"
+    ],
+    "split_share_879": [
+      "879 K split at 300 s instead of 170 s"
+    ],
+    "pressure_alone_638": [
+      "tar sink times porosity",
+      "both permeabilities x 0.1 in the full model"
+    ],
+    "pressure_alone_688": [
+      "tar sink times porosity",
+      "both permeabilities x 0.1 in the full model"
+    ],
+    "pressure_alone_736": [
+      "tar sink times porosity",
+      "both permeabilities x 0.1 in the full model"
+    ],
+    "pressure_alone_783": [
+      "tar sink times porosity",
+      "both permeabilities x 0.1 in the full model"
+    ],
+    "pressure_alone_831": [
+      "tar sink times porosity",
+      "both permeabilities x 0.1 in the full model"
+    ],
+    "pressure_alone_879": [
+      "tar sink times porosity",
+      "both permeabilities x 0.1 in the full model"
+    ],
+    "storage_alone_638": [
+      "tar sink times porosity",
+      "porosity of the wood 0.2 instead of 0.4"
+    ],
+    "storage_alone_688": [
+      "tar sink times porosity",
+      "porosity of the wood 0.2 instead of 0.4"
+    ],
+    "storage_alone_736": [
+      "tar sink times porosity",
+      "porosity of the wood 0.2 instead of 0.4"
+    ],
+    "storage_alone_783": [
+      "tar sink times porosity",
+      "porosity of the wood 0.2 instead of 0.4"
+    ],
+    "storage_alone_831": [
+      "porosity of the wood 0.2 instead of 0.4"
+    ],
+    "storage_alone_879": [
+      "porosity of the wood 0.2 instead of 0.4"
+    ],
+    "split_crack_after_879": [
+      "tar sink times porosity",
+      "cracking x 3",
+      "879 K split at 300 s instead of 170 s"
+    ],
+    "split_crack_all_879": [
+      "tar sink times porosity",
+      "cracking x 3"
+    ],
+    "cost_oil_max": [
+      "both permeabilities x 0.01 in the full model",
+      "gas heat left out of the outflow model",
+      "cracking x 1.2 in the LSODA route only"
+    ],
+    "cost_t95_max": [
+      "both permeabilities x 0.01 in the full model",
+      "gas heat left out of the outflow model"
+    ],
+    "cost_Tmax_max": [
+      "both permeabilities x 0.01 in the full model",
+      "gas heat left out of the outflow model"
+    ],
+    "after_gap_max": [
+      "both permeabilities x 0.01 in the full model",
+      "gas heat left out of the outflow model",
+      "pressure afterwards with the permeability of char everywhere"
+    ],
+    "cost_oil_638": [
+      "both permeabilities x 0.01 in the full model",
+      "gas heat left out of the outflow model"
+    ],
+    "cost_oil_688": [
+      "both permeabilities x 0.01 in the full model",
+      "gas heat left out of the outflow model"
+    ],
+    "cost_oil_736": [
+      "both permeabilities x 0.01 in the full model",
+      "gas heat left out of the outflow model"
+    ],
+    "cost_oil_783": [
+      "both permeabilities x 0.01 in the full model",
+      "gas heat left out of the outflow model",
+      "cracking x 1.2 in the LSODA route only"
+    ],
+    "cost_oil_831": [
+      "both permeabilities x 0.01 in the full model",
+      "gas heat left out of the outflow model",
+      "cracking x 1.2 in the LSODA route only"
+    ],
+    "cost_oil_879": [
+      "both permeabilities x 0.01 in the full model",
+      "gas heat left out of the outflow model",
+      "cracking x 1.2 in the LSODA route only"
+    ],
+    "estimate_638": [
+      "cracking x 1.2 in the LSODA route only"
+    ],
+    "estimate_688": [
+      "gas heat left out of the outflow model",
+      "cracking x 1.2 in the LSODA route only"
+    ],
+    "estimate_736": [
+      "gas heat left out of the outflow model",
+      "cracking x 1.2 in the LSODA route only"
+    ],
+    "estimate_783": [
+      "gas heat left out of the outflow model",
+      "cracking x 1.2 in the LSODA route only"
+    ],
+    "estimate_831": [
+      "gas heat left out of the outflow model",
+      "cracking x 1.2 in the LSODA route only"
+    ],
+    "estimate_879": [
+      "gas heat left out of the outflow model",
+      "cracking x 1.2 in the LSODA route only"
+    ],
+    "cost_t95_638": [
+      "both permeabilities x 0.01 in the full model",
+      "gas heat left out of the outflow model"
+    ],
+    "cost_t95_688": [
+      "both permeabilities x 0.01 in the full model",
+      "gas heat left out of the outflow model"
+    ],
+    "cost_t95_736": [
+      "both permeabilities x 0.01 in the full model",
+      "gas heat left out of the outflow model"
+    ],
+    "cost_t95_783": [
+      "both permeabilities x 0.01 in the full model",
+      "gas heat left out of the outflow model"
+    ],
+    "cost_t95_831": [
+      "both permeabilities x 0.01 in the full model",
+      "gas heat left out of the outflow model"
+    ],
+    "cost_t95_879": [
+      "both permeabilities x 0.01 in the full model",
+      "gas heat left out of the outflow model"
+    ],
+    "Pmax_638": [
+      "both permeabilities x 0.01 in the full model"
+    ],
+    "Pmax_688": [
+      "both permeabilities x 0.01 in the full model"
+    ],
+    "Pmax_736": [
+      "both permeabilities x 0.01 in the full model"
+    ],
+    "Pmax_783": [
+      "both permeabilities x 0.01 in the full model"
+    ],
+    "Pmax_831": [
+      "both permeabilities x 0.01 in the full model"
+    ],
+    "Pmax_879": [
+      "both permeabilities x 0.01 in the full model"
+    ],
+    "hot_oil_980": [
+      "both permeabilities x 0.01 in the full model"
+    ],
+    "hot_oil_1080": [
+      "both permeabilities x 0.01 in the full model"
+    ],
+    "hot_oil_1180": [
+      "both permeabilities x 0.01 in the full model"
+    ],
+    "size_oil_max": [
+      "both permeabilities x 0.1 in the full model",
+      "gas heat left out of the outflow model"
+    ],
+    "size_t95_max": [
+      "gas heat left out of the outflow model"
+    ],
+    "ends_excess_max": [
+      "both permeabilities x 0.1 in the full model"
+    ],
+    "ends_oil_max": [
+      "both permeabilities x 0.1 in the full model"
+    ],
+    "ends_heat_least": [
+      "gas heat x 0.1 where it should be whole"
+    ],
+    "ends_heat_most": [
+      "gas heat x 0.1 where it should be whole"
+    ],
+    "no_crack_all": [
+      "cracking left on in the test without cracking"
+    ],
+    "after_tight_all": [
+      "pressure afterwards tested with wood x 0.01",
+      "cracking x 3"
+    ],
+    "perm_wood_change_all": [
+      "char x 0.1 in the place of wood x 0.01"
+    ],
+    "perm_char_change_all": [
+      "wood x 0.01 in the place of char x 0.1"
+    ],
+    "perm_char_688": [
+      "wood x 0.01 in the place of char x 0.1",
+      "cracking x 3"
+    ],
+    "perm_char_831": [
+      "wood x 0.01 in the place of char x 0.1",
+      "cracking x 3"
+    ],
+    "perm_char_879": [
+      "wood x 0.01 in the place of char x 0.1",
+      "cracking x 3"
+    ],
+    "perm_both_0p01_688": [
+      "cracking x 3"
+    ],
+    "perm_both_0p01_831": [
+      "cracking x 3"
+    ],
+    "perm_both_0p01_879": [
+      "cracking x 3"
+    ],
+    "perm_wood_after_688": [
+      "char x 0.1 in the place of wood x 0.01"
+    ],
+    "perm_wood_after_831": [
+      "char x 0.1 in the place of wood x 0.01"
+    ],
+    "perm_wood_after_879": [
+      "char x 0.1 in the place of wood x 0.01"
+    ],
+    "perm_wood_P_688": [
+      "char x 0.1 in the place of wood x 0.01"
+    ],
+    "perm_wood_P_831": [
+      "char x 0.1 in the place of wood x 0.01"
+    ],
+    "perm_wood_P_879": [
+      "char x 0.1 in the place of wood x 0.01"
+    ],
+    "excess_max": [
+      "estimate: pressure with the printed char where the char is tighter"
+    ],
+    "ratio_max": [
+      "estimate: tar that cracks further out counted too"
+    ],
+    "excess_early": [
+      "estimate: pressure with the printed char where the char is tighter",
+      "estimate: tar that cracks further out counted too",
+      "char x 0.8 in the full model of the two chips"
+    ],
+    "excess_late": [
+      "estimate: pressure with the printed char where the char is tighter",
+      "estimate: tar that cracks further out counted too",
+      "char x 0.8 in the full model of the two chips"
+    ],
+    "excess_min": [
+      "estimate: pressure with the printed char where the char is tighter",
+      "estimate: tar that cracks further out counted too",
+      "char x 0.8 in the full model of the two chips"
+    ],
+    "ratio_any": [
+      "estimate: pressure with the printed char where the char is tighter",
+      "estimate: tar that cracks further out counted too"
+    ],
+    "cost_50.8mm_879_crack_x3_wood_x1_char_x0.34": [
+      "char x 0.8 in the full model of the two chips"
+    ],
+    "cost_50.8mm_879_crack_x3_wood_x60_char_x0.18": [
+      "char x 0.8 in the full model of the two chips"
+    ],
+    "estimate_50.8mm_879_crack_x3_wood_x1_char_x0.34": [
+      "estimate: pressure with the printed char where the char is tighter",
+      "estimate: tar that cracks further out counted too",
+      "char x 0.8 in the full model of the two chips"
+    ],
+    "estimate_50.8mm_879_crack_x3_wood_x60_char_x0.18": [
+      "estimate: pressure with the printed char where the char is tighter",
+      "estimate: tar that cracks further out counted too",
+      "char x 0.8 in the full model of the two chips"
+    ],
+    "P_50.8mm_879_crack_x3_wood_x1_char_x0.34": [
+      "char x 0.8 in the full model of the two chips"
+    ],
+    "P_50.8mm_879_crack_x3_wood_x60_char_x0.18": [
+      "char x 0.8 in the full model of the two chips"
+    ],
+    "pair_cost_gap": [
+      "two chips: both with the printed wood, same char"
+    ],
+    "pair_P_gap": [
+      "two chips: second one with the printed wood"
+    ],
+    "light_excess": [
+      "two chips: second one with the printed wood"
+    ],
+    "route_cost_gap": [
+      "both permeabilities x 0.1 in the LSODA route only"
+    ],
+    "route_estimate_gap": [
+      "cracking x 1.2 in the LSODA route only"
+    ],
+    "mass_open": [],
+    "no_gas_heat_least": [
+      "90 % of the gas heat kept in the run without it"
+    ],
+    "no_gas_heat_most": [
+      "heat capacity of the gas 10 % higher"
+    ],
+    "text_lambda_least": [
+      "wood 0.1937 W/(m K) in the place of the text's value"
+    ],
+    "no_gas_heat_dt95_638": [
+      "90 % of the gas heat kept in the run without it",
+      "heat capacity of the gas 10 % higher"
+    ],
+    "no_gas_heat_dt95_688": [
+      "90 % of the gas heat kept in the run without it",
+      "heat capacity of the gas 10 % higher"
+    ],
+    "no_gas_heat_dt95_736": [
+      "90 % of the gas heat kept in the run without it",
+      "heat capacity of the gas 10 % higher"
+    ],
+    "no_gas_heat_dt95_783": [
+      "90 % of the gas heat kept in the run without it",
+      "heat capacity of the gas 10 % higher"
+    ],
+    "no_gas_heat_dt95_831": [
+      "90 % of the gas heat kept in the run without it",
+      "heat capacity of the gas 10 % higher"
+    ],
+    "no_gas_heat_dt95_879": [
+      "90 % of the gas heat kept in the run without it",
+      "heat capacity of the gas 10 % higher"
+    ],
+    "text_lambda_dt95_638": [
+      "wood 0.1937 W/(m K) in the place of the text's value"
+    ],
+    "text_lambda_dt95_688": [
+      "wood 0.1937 W/(m K) in the place of the text's value"
+    ],
+    "text_lambda_dt95_736": [
+      "wood 0.1937 W/(m K) in the place of the text's value"
+    ],
+    "text_lambda_dt95_783": [
+      "wood 0.1937 W/(m K) in the place of the text's value"
+    ],
+    "text_lambda_dt95_831": [
+      "wood 0.1937 W/(m K) in the place of the text's value"
+    ],
+    "text_lambda_dt95_879": [
+      "wood 0.1937 W/(m K) in the place of the text's value"
+    ],
+    "no_reaction_heat_dt95_638": [
+      "heats of reaction 10 % higher"
+    ],
+    "no_reaction_heat_dt95_688": [
+      "heats of reaction 10 % higher"
+    ],
+    "no_reaction_heat_dt95_736": [
+      "heats of reaction 10 % higher"
+    ],
+    "no_reaction_heat_dt95_783": [
+      "cracking x 3",
+      "heats of reaction 10 % higher"
+    ],
+    "no_reaction_heat_dt95_831": [
+      "cracking x 3",
+      "heats of reaction 10 % higher"
+    ],
+    "no_reaction_heat_dt95_879": [
+      "cracking x 3",
+      "heats of reaction 10 % higher"
+    ],
+    "no_cracking_doil_638": [
+      "cracking x 3"
+    ],
+    "no_cracking_doil_688": [
+      "cracking x 3"
+    ],
+    "no_cracking_doil_736": [
+      "cracking x 3",
+      "heats of reaction 10 % higher"
+    ],
+    "no_cracking_doil_783": [
+      "cracking x 3",
+      "heats of reaction 10 % higher"
+    ],
+    "no_cracking_doil_831": [
+      "cracking x 3",
+      "heats of reaction 10 % higher"
+    ],
+    "no_cracking_doil_879": [
+      "cracking x 3",
+      "heats of reaction 10 % higher"
+    ],
+    "refit2_ratio": [
+      "gas heat kept in the refit without it",
+      "refits: neither keeps the gas heat"
+    ],
+    "refit4_ratio": [
+      "gas heat kept in the refit without it",
+      "refits: neither keeps the gas heat"
+    ],
+    "refit2_with": [
+      "refits: neither keeps the gas heat"
+    ],
+    "refit2_without": [
+      "gas heat kept in the refit without it"
+    ],
+    "refit4_with": [
+      "refits: neither keeps the gas heat"
+    ],
+    "refit4_without": [
+      "gas heat kept in the refit without it"
+    ],
+    "order_oil": [
+      "surface temperature from the last cell centre (pymrm)"
+    ],
+    "limit_gap_oil": [
+      "tar sink times porosity in the pymrm route only"
+    ],
+    "order_t95": [
+      "surface temperature from the last cell centre (pymrm)"
+    ],
+    "jacobian_error": [
+      "Jacobian without the neighbouring shells"
+    ],
+    "small_gap": [
+      "small particle: furnace temperature for the final one"
+    ],
+    "small_tar": [
+      "small particle: tar rate constant 5 % lower"
+    ]
+  },
+  "rows": {
+    "defined": 34,
+    "recorded": 34
+  }
+}
