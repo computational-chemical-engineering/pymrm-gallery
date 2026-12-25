@@ -1,11 +1,14 @@
 id: C2.18
 section: C
-title: CO2 hydrogenation to methanol/DME
 catalog_reference: Ng et al., Chemical Engineering Science 54 (1999)
-priority: P2
-tier: T3
-structures: ''
 status: needs-paper
+title: "Ng, Chadwick and Toseland (1999): dimethyl ether from synthesis gas over two catalysts, and how to read K3 in Table 1"
+source_decision: 'DECIDED BY THE PLANNER 2026-12-25 FROM THE PAGE IMAGES. ORIGIN ON DISK, READ IN FULL (CES 54, 3587-3592, PAGE = PDF + 3586).
+  EQUATIONS 5-10 AND TABLE 1 PRINTED; RESULTS ONLY IN FIGS. 1-5, DIGITISED BY THE PLANNER. NOT PRINTED: UNITS OF THE CONSTANTS, KEQM1-3, CATALYST
+  MASS, BASIS OF GHSV. UNITS OF EQS. 8 AND 9 FROM VANDEN BUSSCHE AND FROMENT 1996 (ON DISK). BERCIC AND LEVEC 1992, 1993 REQUESTED, NOT BLOCKING.'
+priority: P1
+tier: T1
+structures: [S1]
 reference:
   authors:
   - Ng, K. L.
@@ -14,16 +17,12 @@ reference:
   year: 1999
   title: Kinetics and modelling of dimethyl ether synthesis from synthesis gas
   container: Chemical Engineering Science 54 3587-3592
-  doi: 10.1016/s0009-2509(98)00514-4
+  doi: 10.1016/S0009-2509(98)00514-4
 paper:
-  on_disk: null
+  on_disk: "/home/eajfpeters/Zotero/data/storage/SDYIDEFK/Ng - 1999 - Kinetics and modelling of dimethyl ether synthesis from synthesis gas.pdf"
   open_access: null
-  checked: '2026-07-31'
-blocker:
-  kind: paper
-  question: ''
-  detail: Source named in the catalogue extension of 2026-12-13 (docs/catalog-extension-2026-12.yaml);
-    PDF requested from zotero.
-  artifacts: []
-notes: null
-updated: '2026-07-31'
+  checked: '2026-12-25'
+blocker: null
+notes: 'The old title "CO2 hydrogenation to methanol/DME" does not fit: the feeds run from CO to CO2. K3 of Table 1 has the B that
+  Vanden Bussche and Froment tabulate for sqrt(K_H2); read it as that root. Table 1 cites Twigg 1986, the list 1989. Fig. 4 caption: He 10-72 % should end at 64 %.'
+updated: '2026-12-25'
