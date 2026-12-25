@@ -264,6 +264,23 @@
       "value": 4.022327193228989,
       "rtol": 0.02
     },
+    "joint_printed_005": {
+      "kind": "value",
+      "value": 2.794741378233633,
+      "rtol": 0.02
+    },
+    "joint_printed_010": {
+      "kind": "value",
+      "value": 1.9981547016738759,
+      "rtol": 0.02
+    },
+    "joint_root_005": {
+      "kind": "bound",
+      "value": 1.1984883810034113,
+      "max": 2.0,
+      "basis": "chosen",
+      "note": "2.0 points: CHOSEN, twice the distance between the paper's two drawings of one line"
+    },
     "keq3_worst": {
       "kind": "bound",
       "value": 1.4152332033603852,
@@ -1046,6 +1063,15 @@
     ],
     "f345_K4_best": [
       "K3 taken as the root in the competing reading"
+    ],
+    "joint_printed_005": [
+      "K3 taken as the root in the competing reading"
+    ],
+    "joint_printed_010": [
+      "K3 taken as the root in the competing reading"
+    ],
+    "joint_root_005": [
+      "concentrations in mol/m3 in Eq. 10"
     ],
     "he10_rival_without_h1": [
       "K3 taken as the root in the competing reading",

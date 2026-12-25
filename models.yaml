@@ -4948,7 +4948,7 @@ models:
       year: 1999
       container: "Chemical Engineering Science 54, 3587-3592"
       doi: 10.1016/S0009-2509(98)00514-4
-    data: {tier: 4, method: digitised, status: partial, note: "Table 1 typed from the page image; the lines and symbols of Figs. 1 to 5 digitised, some overlapping symbols of Fig. 4 left out"}
+    data: {tier: 4, method: digitised, status: partial, note: "Table 1 typed from the page image; the lines and symbols of Figs. 1 to 5 digitised, the methanol and ether symbols of Fig. 4 left out"}
     note: >
       Read from the page images. Units of the constants, the equilibrium constants, the catalyst mass and the basis of the space velocity are not
       printed; the choices are labelled. The dehydration law is cited from Bercic and Levec, not consulted.

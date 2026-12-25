@@ -487,7 +487,7 @@ def fit_to_run(law, measured, x, h=4.0, phi=0.0, cox=COX, limit=LIMIT, spread=SP
     """The number A from one measured total yield (%), and how well that run fixes it.
 
     A is 3.6 times the mass of methanol catalyst per molar flow of feed, in g h/mol (``theta``, in g per mol/h, is
-    A / 3.6), the number that ``predict`` and ``steady`` take. Returns A, ``theta``, the share of the equilibrium
+    A / 3.6), at the flow of the run; for ``predict`` at another flow, scale it by the ratio of the flows. Returns A, ``theta``, the share of the equilibrium
     yield, and the values of A that a yield one point lower and one point higher would give (``inf`` when that
     yield is at or above equilibrium). Warns when the yield is above ``limit`` of the equilibrium yield or when
     one point moves A by more than ``spread``; the advice in the warning is to run at a higher flow only in the
@@ -507,7 +507,11 @@ def fit_to_run(law, measured, x, h=4.0, phi=0.0, cox=COX, limit=LIMIT, spread=SP
 
 
 def predict(law, A, x, h=4.0, phi=0.5, cox=COX):  # codehealth: allow params -- operating point
-    """Total methanol, methanol and ether yield (%) at 250 degrees C and 50 bar for A, 3.6 times the mass per flow (g h/mol)."""
+    """Total methanol, methanol and ether yield (%) at 250 degrees C and 50 bar for A, 3.6 times the mass per flow (g h/mol).
+
+    A is taken at the flow of the prediction: an A from a run at another flow is first multiplied by the flow of the
+    run and divided by the new flow.
+    """
     if np.min(x) <= 0:
         raise ValueError("the law has no path to methanol without CO2 in the feed")
     return yields(steady(law, x, h, phi, A, cox))
@@ -628,6 +632,31 @@ class Study:
         printed = self._fours(self.c.printed, Ap)
         return {"f345_root": np.abs(own).max(), "f345_series": self.f345.by_series(own), "f345_table_root": self._fours(self.c.root, self.A),
                 "f345_table_printed": printed, "f345_printed_best": printed.min()}
+
+    def joint(self):
+        """Smallest largest miss over the yield lines of Figs. 1, 3, 4 and 5 together, one mass, from a CO2 fraction up.
+
+        K3 under the root with the best of the four readings of k6, K3 as the root with the reading of the case.
+        """
+        fig1, starts = Fig1(self.data, border=0.05), {}
+        cut = np.r_[fig1.x[: fig1.ny], self.f345.at["x"]]
+
+        def size(law, la):  # size of the miss of every point, started from the states of the call before
+            m, starts["fig1"] = fig1.misses(law, np.exp(la), starts.get("fig1"))
+            return np.abs(np.r_[m[: fig1.ny], self.f345.misses(law, np.exp(la), True)])
+
+        def smallest(law, borders):
+            scan = np.log(np.geomspace(4.0, 25.0, 8))
+            coarse, out = np.array([size(law, la) for la in scan]), []
+            for border in borders:
+                here = cut > border
+                i = int(np.clip(coarse[:, here].max(axis=1).argmin(), 1, len(scan) - 2))
+                out.append(minimize_scalar(lambda la, here=here: size(law, la)[here].max(), bounds=scan[[i - 1, i + 1]],
+                                           method="bounded", options={"xatol": 1e-4}).fun)
+            return out
+
+        under = np.min([smallest(with_k6(self.c.printed, r), (0.05, 0.0999)) for r in READINGS], axis=0)
+        return {"joint_printed_005": under[0], "joint_printed_010": under[1], "joint_root_005": smallest(self.c.root, (0.05,))[0]}
 
     def rival(self):
         """The competing reading with constants of the methanol catalyst refitted to Fig. 1, and with k6 refitted too."""
