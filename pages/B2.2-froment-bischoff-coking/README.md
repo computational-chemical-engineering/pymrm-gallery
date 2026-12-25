@@ -6,9 +6,9 @@ measurements; everything is reproduction, see below)
 
 **In a fixed bed that loses activity by coke, coke made from the reactant is
 thickest at the inlet and coke made from the product is thickest at the outlet;
-when both form, and coke slows both coking reactions equally or not at all,
-the slope of the deposit shows which of the two first-order coking reactions
-has the larger rate coefficient.**
+when both form, coking uses little of the reactant, and coke slows both coking
+reactions equally or not at all, the slope of the deposit shows which of the two
+first-order coking reactions has the larger rate coefficient.**
 Froment and Bischoff (1961) derived the two directions by coupling the rate of
 coke formation to the gas composition along an isothermal plug-flow bed without
 diffusion, and they tied the activity to the carbon on the catalyst instead of
@@ -46,7 +46,7 @@ api-text of a class known to drop decimal points, and it contributes nothing.
   does not say whether it counts that one; without the fourth the error is
   68 % <!-- claim: ce_series3_relerr_x2_T2 -->); the large-η patch *under-counts
   carbon by a growing amount* (1.16 in αc by αbη = 10), so the printed
-  Figs. 3(a) and 3(b) and the CE curves of Fig. 4 are low and the claim that the
+  Figs. 3(a) and 3(b) beyond αbη = 2 and the CE curves of Fig. 4 are low and the claim that the
   approximation "improves as η increases" is false in c; η ≈ t costs 2.2e-5 for
   the paper's own reactor.
 - **A one-character typo in eq. (49) adjudicated** (αz printed where the
@@ -95,7 +95,7 @@ Nothing is fitted. The paper contains no measurements, so every agreement is
 a reproduction of its mathematics or an internal-consistency check between
 its printed statements, never a validation. The authors' own
 order-of-magnitude constants (k₂°, α, K, their estimates from
-ethylbenzene-dehydrogenation data whose origin the paper does not give) fix only the ranges computed, exactly as in the paper. The five quoted
+ethylbenzene-dehydrogenation data whose origin the paper does not give) set the base ranges computed; some curves run further. The five quoted
 Voorhies exponents are other papers' measurements, transcribed from this
 paper alone and used only in the comparison the paper itself makes.
 
@@ -109,13 +109,19 @@ paper alone and used only in the comparison the paper itself makes.
   The z^2 term of eq. (30) prints exp(-abη) with the a of γa where eq. (29) requires
   α, and the check uses α in that place.
 - 2026-12-25: said "Cases the paper does not solve" include full γ and the full
-  transient. The paper solves full γ by the series (30) and the full transient by
-  η = t - z; only the coking reaction deactivated as well and the mixed source are
+  transient. The paper gives full γ as the series (30), for small z, and the full
+  transient by η = t - z; only the coking reaction deactivated as well and the mixed source are
   named and not solved.
 - 2026-12-25: said the slope of the deposit "shows which of the two first-order
   coking reactions has the larger rate coefficient" without a condition. It does if
-  coke slows both reactions equally or not at all; with only the parallel route
-  deactivated, w = 0.3 descends at αbη = 5 and ascends at 20.
+  coking uses little of the reactant and coke slows both reactions equally or not at
+  all; with only the parallel route deactivated, a bed with 30 % of the summed coking
+  rate coefficients in the consecutive route (w = 0.3) descends at αbη = 5 and ascends
+  at 20.
+- 2026-12-25: said that with 10 % assays two half-bed samples do not resolve the
+  descending profile at two sigma and three equal sections do. They show it in
+  39 % <!-- claim: diag_pass_pe_2_sections_10pct --> and
+  62 % <!-- claim: diag_pass_pe_3_sections_10pct --> of the experiments (normal errors, one-sided).
 - 2026-12-25: said the zero-gradient and outflow outlets "leave the van Leer scheme
   first order on the whole profile". They make the last few cells first order; farther
   upstream the scheme stays second order.
@@ -133,10 +139,12 @@ paper alone and used only in the comparison the paper itself makes.
   the outlet of a bed of aL = 2, and 1 only for large T.
 - 2026-12-23: said the descending signature is already below a 10 %-assay
   detection floor, so that failing to see it rules out little. That holds for two
-  half-bed samples only; three equal sections resolve it with 10 % assays at αbη = 5.
+  half-bed samples only; with three equal sections and 10 % assays the slope passes two
+  sigma in 62 % <!-- claim: diag_pass_pe_3_sections_10pct --> of the experiments at αbη = 5.
 - 2026-12-23: the title said the coke profile names the fouling mechanism. Both
   routes may act together; the slope shows which has the larger rate coefficient,
-  if coke slows both coking reactions equally or not at all.
+  if coking uses little of the reactant and coke slows both coking reactions equally
+  or not at all.
 - 2026-12-23: said the consecutive inlet anchor c(0) = 0 never fades. It holds in
   this model only; with diffusion limitation in the pellets the inlet cokes too.
 - 2026-12-23: said the parallel signature fades as 1/t. That is the exponential

@@ -3504,8 +3504,9 @@ models:
       coke's formation kinetics to the reactor continuity equation, and showed for
       each of two pure mechanisms that the deposit forms a profile - descending for
       coke from the reactant, ascending for coke from the product - so the slope of
-      the deposit shows which coking reaction has the larger rate coefficient, if coke slows
-      both coking reactions equally or not at all; in the
+      the deposit shows which coking reaction has the larger rate coefficient, if
+      coking uses little of the reactant and coke slows both coking reactions equally or
+      not at all; in the
       parallel-exponential case the locus of maximum rate travels down the bed as
       the catalyst ages. The page
       computes the exact solution of each of the three cases (the consecutive case
@@ -3517,7 +3518,7 @@ models:
       and 5.9 % at its printed 0.02 bound; the series with four terms after -az is
       22 % off at its claimed corner (68 % without the fourth; the paper does not
       say which it counts); the large-eta patch under-counts carbon by an amount that
-      GROWS with time (1.16 in alpha*c by ab_eta = 10, so the printed Figs. 3(a) and 3(b) and
+      GROWS with time (1.16 in alpha*c by ab_eta = 10, so the printed Figs. 3(a) and 3(b) beyond ab_eta = 2 and
       the consecutive curves of Fig. 4 are low and the claim that the approximation
       improves with eta is false in c); and eta ~= t costs 2.2e-5 for the paper's
       own reactor. A one-character typo in eq. (49) (alpha*z for az) is adjudicated
@@ -3597,7 +3598,7 @@ models:
       contains no measurements, so every agreement is reproduction or internal
       consistency, and the page, meta.yaml, README and both data sidecars all say
       so. The model is parameter-free given the printed dimensionless groups; the
-      authors' own order-of-magnitude constants fix only the computed ranges.
+      authors' own order-of-magnitude constants set only the base ranges computed; some curves run further.
 
       HEADLINE SECOND ROUTE: the closed-form baselines are themselves computed a
       second, independent way (the paper's eq.-29 ODE route, below 1e-10; the CE
@@ -3608,7 +3609,7 @@ models:
       (1) eq. (49) prints alpha*z where eq. (48) requires az - a one-character
       typo worth a factor alpha/a; (2) the large-eta patch does NOT improve as eta
       increases in carbon - its deficit grows logarithmically in eta, and the
-      printed Figs. 3(a) and 3(b), which the text says were computed from it, are low too, as
+      printed Figs. 3(a) and 3(b) beyond ab_eta = 2, which the text says were computed from it, are low too, as
       are the CE curves of Fig. 4; (3) the printed slope 0.5 for CE from ~4 is that
       of the approximation (46)+(49), from which Fig. 4's CE curves beyond ab_eta = 2 were built; exact computation
       gives 0.710 at 4 and crosses 0.5 once, near 13, with no plateau. The printed

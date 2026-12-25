@@ -29,9 +29,9 @@
 #
 # **In a fixed bed that loses activity by coke, coke made from the reactant is
 # thickest at the inlet and coke made from the product is thickest at the outlet;
-# when both form, and coke slows both coking reactions equally or not at all,
-# the slope of the deposit shows which of the two first-order coking reactions
-# has the larger rate coefficient.**
+# when both form, coking uses little of the reactant, and coke slows both coking
+# reactions equally or not at all, the slope of the deposit shows which of the two
+# first-order coking reactions has the larger rate coefficient.**
 # Froment and Bischoff (1961) derived the two directions by coupling the rate of
 # coke formation to the gas composition along an isothermal plug-flow bed without
 # diffusion, and they tied the activity to the carbon on the catalyst instead of
@@ -292,8 +292,8 @@ def brk(row, metric, broken):
 # **Fit/test label: nothing on this page is fitted.** The model has no free
 # parameter anywhere: every computation is fixed by the printed dimensionless
 # groups. The paper's $k_2^\circ$, $\alpha$, $K$ are the *authors'*
-# order-of-magnitude estimates from those data, used here (as in the
-# paper) only to fix the ranges above; no measurement exists in the paper to
+# order-of-magnitude estimates from those data, used here only
+# to set the base ranges above (some curves run further); no measurement exists in the paper to
 # validate against, so every agreement below is a **reproduction or an
 # internal-consistency check, never a validation**. The meta.yaml, README and
 # data sidecars carry the same label.
@@ -385,7 +385,7 @@ readings of eq. (49) is $\\alpha/a = {A2['appendix2_alpha_dp_over_a']:.1f}$ m$/d
 # is **recomputed from the printed equations** and can be compared with the paper
 # by eye. The text says that Fig. 3's large-$\eta$ curves were computed from eqs.
 # (46)+(49) and that Fig. 4 was integrated from Figs. 1 to 3. Those equations are
-# low in carbon, so the *printed* Figs. 3(a) and 3(b) and the CE curves of Fig. 4 are low
+# low in carbon, so the *printed* Figs. 3(a) and 3(b) beyond $\alpha b\eta = 2$ and the CE curves of Fig. 4 are low
 # too (below).
 #
 # **Cross-page obligations:** no other page's dataset is loaded. The Voorhies
@@ -981,8 +981,8 @@ whether the coking reaction is itself deactivated. The five experiments themselv
 $\\bar c$ from {ST['PE'][0]:.3f} to {ST['PE'][1]:.3f} (PE, decreases) and {ST['PH'][0]:.3f} to
 {ST['PH'][1]:.3f} (PH, decreases) but {ST['CE'][0]:.3f} to {ST['CE'][1]:.3f} (CE, increases):
 the signs of Sec. 7(a) for runs at two space times, exact. The paper does not expect them to identify the mechanism in
-practice: both routes may act, and data at different space times are probably "not sensitive enough" to reveal a
-profile (pp. 199-200).
+practice: both routes may act, and in situ regeneration is probably "not sensitive enough" to reveal a profile from
+data at different space times (pp. 199-200).
 """))
 
 # %% [markdown]
@@ -1154,7 +1154,7 @@ DH_MIX = [mixed_contrast(w) for w in W_GRID]
 a2.plot(W_GRID, DH_MIX, color="#4a4a4a", lw=2, marker="o", ms=4)
 a2.axhline(0, color="0.6", lw=0.8)
 a2.set(xlabel="consecutive weight $w$ in the mixed source $(1-w)y + w(1-y)$", ylabel=r"$\Delta_h$",
-       title="the larger rate coefficient sets the sign of the slope")
+       title="coking not deactivated: the larger rate coefficient sets the sign")
 a2.grid(alpha=0.25)
 fig.tight_layout()
 plt.show()
@@ -1316,7 +1316,7 @@ The assay it needs with two halves tightens from {100 * claims['diag_sigma_max_c
 at $10^3$; it drops below 20 % at $T = {claims['diag_ce_floor20_crossing_T']:.2f}$.
 In this model $c(0) = 0$ at every $T$, because pure feed carries no product and the pellets have no internal
 gradients; with diffusion limitation the inlet pellets coke as well. So the paper's Sec. 7(a) verdict ("What is
-needed are careful experiments in which the carbon profile is actually measured") has a quantitative edge: the
+needed are careful experiments in which the carbon profile is actually measured") has a quantitative edge:
 with 10 % assays the descending profile at $\\alpha b\\eta = 5$ needs three sections (limit
 {100 * claims['diag_sigma_pe_3_sections']:.1f} %, against {100 * claims['diag_sigma_max_pe_base']:.1f} % for two halves) or two assays
 of each half (limit {100 * claims['diag_sigma_pe_two_assays']:.1f} %). At its limit a slope passes two sigma in only one experiment out
@@ -1898,7 +1898,7 @@ display(Markdown(f"""
   {100 * claims['ce_series_relerr_x2_T2']:.1f} % off at its claimed corner (four terms after $-az$; without the fourth,
   {100 * claims['ce_series3_relerr_x2_T2']:.0f} %); the large-$\\eta$ patch under-counts
   carbon by {claims['ce_patch_dC_T10']:.3f} in $\\alpha c$ at $\\alpha b\\eta = 10$, a deficit that keeps growing
-  logarithmically, so the printed Figs. 3(a) and 3(b) and the CE curves of Fig. 4 are low and the claim that the approximation improves with $\\eta$
+  logarithmically, so the printed Figs. 3(a) and 3(b) beyond $\\alpha b\\eta = 2$ and the CE curves of Fig. 4 are low and the claim that the approximation improves with $\\eta$
   is false in $c$; and $\\eta \\simeq t$ costs {claims['eta_vs_t_cost_y_paper']:.1e} in $y$ for the paper's reactor.
 - **One bed meets all three exact solutions**, with errors at 400 cells and 480 steps of
   {claims['pe_maxerr_y_n400']:.1e} (PE), {claims['ph_maxerr_y_n400']:.1e} (PH) and

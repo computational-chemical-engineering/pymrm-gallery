@@ -36,8 +36,8 @@ validation:
     aL = 1.993 against the printed 2.0 (eq. A.1); alpha*k2_0*P*t = 5.00 against
     eq. (A.2a)'s 5; K*k2_0*P*t = 10.00 against eq. (A.2b)'s 10. A transcription
     error in most rows moves at least one of these - T_op feeds no metric on this
-    page; eps_void and rho_F enter only eps_s = alpha b/a, for which the paper
-    prints no value, so a slip in these three would not show against the paper;
+    page; eps_void and rho_F enter only eps_s = alpha b/a and the gas residence
+    time, for which the paper prints no values, so a slip in these three would not show against the paper;
     the rest are covered (the break table injects
     Omega x10 and gets aL = 19.9).
   what_it_tests: >
