@@ -4036,7 +4036,7 @@ models:
       container: "5th Symposium (International) on Combustion, 231–244"
       doi: 10.1016/s0082-0784(55)80033-1
     data: {tier: 6, method: analytical, status: complete}
-    related: [B3.2, B3.3, I1.8, B1.1, J3.31]
+    related: [B3.2, B3.3, I1.8, B1.1, J3.31, B3.14]
 
   # ---------------------------------------------------------------- section C
   - id: B3.3
@@ -4233,7 +4233,7 @@ models:
     note: >
       Read in full from the page images (300 ppi). The temperature histories, the particle size in micrometres and the
       coal density and thermal conductivity are not printed; the histories are recovered from Fig. 6, one heating time per curve.
-    related: [B3.9, B3.1, C1.5]
+    related: [B3.9, B3.1, C1.5, B3.14]
 
   - id: B3.9
     slug: competing-paths-wood-pyrolysis
@@ -4280,7 +4280,7 @@ models:
     predicts: [isothermal char, tar and gas selectivity of competing first-order paths, char yield under a heat-up and the heating rate that brings it below a threshold, consistency of printed global and path constants, effect of an active-intermediate step on char yield]
     pymrm_api: [newton, checks.find_roots, checks.observed_orders]
     data: {tier: 2, method: table, status: complete, note: "Tables 1 and 2 transcribed; six values of the [97] lines of Figs. 3 and 4 read from the page images"}
-    related: [B3.7, B3.8, C1.5, B3.1, C2.27]
+    related: [B3.7, B3.8, C1.5, B3.1, C2.27, B3.14]
 
   - id: B3.10
     slug: oxygen-carrier-reduction
@@ -4323,7 +4323,8 @@ models:
       itself: the pressure calculated afterwards, weighed with the cracking of the tar, gives an estimate; the simple model
       gave at most that plus 0.1 point more oil than the full model in the cases tried with dry wood of 630 kg/m3 and cracking at the printed rate or faster. The permeability of the char counts for this more than that of the wood. Oil, gas and pressure were not measured in the paper; moist wood and splitting were not calculated.
     section: B
-    status: planned
+    status: published
+    page: pages/B3.14-wood-chip-pyrolysis-pressure/
     tier: T1
     priority: P2
     structures: [S4, S10]
@@ -4722,7 +4723,7 @@ models:
     predicts: [order and rate constant of an n-th order batch law with their uncertainty, activation energy and its correlation with the prefactor, temperature rise that doubles a rate, apparent activation energy of an Arrhenius law with a T^m prefactor]
     pymrm_api: [construct_convflux_upwind, construct_div, compute_boundary_values, NumJac, newton, observed_orders, residual_check]
     data: {tier: 4, method: table, status: complete}
-    related: [C1.1, C1.2, C1.3, C2.8, C2.27]
+    related: [C1.1, C1.2, C1.3, C2.8, C2.27, B3.14]
 
   - id: C2.1
     slug: xu-froment-smr

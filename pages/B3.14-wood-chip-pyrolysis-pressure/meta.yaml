@@ -4,7 +4,7 @@ id: B3.14
 slug: wood-chip-pyrolysis-pressure
 title: "Pyrolysis of a dry wood chip (Park, Atreya and Baum 2010): the heat taken up by the escaping gas counts for the time, its pressure hardly for oil or time"
 section: B
-status: planned
+status: published
 tier: T1
 priority: P2
 structures: [S4, S10]

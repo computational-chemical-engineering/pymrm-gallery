@@ -23,6 +23,11 @@ paper:
   open_access: false
   checked: '2026-12-25'
 blocker: null
+correction_search: >-
+  CORRECTION SEARCH 2026-12-25: the Crossref record of 10.1016/j.combustflame.2009.10.006 has no update-to, no updated-by and an empty relation;
+  filter=updates:<doi> returns 0. One web search on the title with erratum or corrigendum found none. The publisher's page was not opened.
+separate_code: 'SEPARATE CODE 2026-12-25: b314_check_values.py (planner) and b314_coord_check.py with b314_coord_check2.py (coordinator, own models with and
+  without the pressure equation, written from the paper, no planner code); both reviewers and both text checkers recomputed the headline with codes of their own.'
 notes: 'Second paper of the catalogue line: Corbetta et al. (2014), Energy Fuels 28, 3884-3898, 10.1021/ef500525v, used for a second permeability set.
   Credit: Di Blasi (2008) pp. 72-74 already reports that constant pressure is a good assumption. Structures corrected from S4+S12+S13.'
 updated: '2026-12-25'

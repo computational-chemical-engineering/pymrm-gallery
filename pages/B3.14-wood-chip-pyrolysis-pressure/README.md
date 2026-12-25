@@ -5,7 +5,7 @@ Park, Atreya and Baum (2010) heated dry wood spheres in a furnace and modelled c
 - **Structures:** `S4` (transient balances in one dimension), `S10` (pressure and flow coupled)
 - **Reference:** W. C. Park, A. Atreya and H. R. Baum, Combustion and Flame 157, 481-494 (2010), doi `10.1016/j.combustflame.2009.10.006` (journal page = PDF page + 480). No correction was found (Crossref and the journal, 25 December 2026). Also read: C. Di Blasi, Prog. Energy Combust. Sci. 34, 47-90 (2008), pp. 72-74, not the papers cited there; M. Corbetta et al., Energy Fuels 28, 3884-3898 (2014), Supporting Information, for a second set of permeabilities.
 - **Data:** Figs. 2 and 3 and the split times of Fig. 16, measured, DIGITISED (tier 4); the authors' model lines of Figs. 11 to 13 and 15 to 18, DIGITISED; two tables of independent check values. Each file has a provenance sidecar.
-- **Status:** planned in `models.yaml` (set to published at publication)
+- **Status:** published in `models.yaml`
 - **Runtime:** see `meta.yaml` `runtime_seconds`
 
 ## Finding
