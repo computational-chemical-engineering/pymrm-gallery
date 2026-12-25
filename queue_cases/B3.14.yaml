@@ -4,7 +4,7 @@ catalog_reference: Park et al., Combustion and Flame 157 (2010)
 priority: P2
 tier: T1
 status: needs-paper
-title: "Pyrolysis of a dry wood chip (Park, Atreya and Baum 2010): oil and time need the heat of the escaping gas, hardly its pressure"
+title: "Pyrolysis of a dry wood chip (Park, Atreya and Baum 2010): the time needs the heat of the escaping gas, oil and time hardly its pressure"
 source_decision: 'DECIDED BY THE PLANNER 2026-12-25 FROM THE PAGE IMAGES (300 PPI). ORIGIN ON DISK AND READ (COMBUST. FLAME 157, 481-494,
   PAGE = PDF + 480). EQS. 2-15 AND TABLES 7, 8, 10 COMPLETE. THE PRINTED MODEL REDRAWS THE LINES OF THE AUTHORS TO 0.2 K WITH THE CONDUCTIVITIES
   OF TABLE 7, NOT WITH THOSE OF THE TEXT. NOT PRINTED: T0 (310 K FROM FIG. 13), GRID, PORE GAS AT THE START. NO TAR, GAS OR PRESSURE WAS MEASURED.'
@@ -24,5 +24,5 @@ paper:
   checked: '2026-12-25'
 blocker: null
 notes: 'Second paper of the catalogue line: Corbetta et al. (2014), Energy Fuels 28, 3884-3898, 10.1021/ef500525v, used for a second permeability set.
-  Credit: Di Blasi (2008) pp. 73-74 already reports that constant pressure is a good assumption. Structures corrected from S4+S12+S13.'
+  Credit: Di Blasi (2008) pp. 72-74 already reports that constant pressure is a good assumption. Structures corrected from S4+S12+S13.'
 updated: '2026-12-25'

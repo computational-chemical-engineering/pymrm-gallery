@@ -362,7 +362,7 @@ def afterwards(w, N, T_f, eta, made, sink, weight=True):
 
     P dP/dr = -mu R T N/B is integrated inwards from r = r0. In a slice, at given flow and temperature, the share of
     the tar that cracks is proportional to P; so (P/P0 - 1) times the cracking of the outflow model, times the
-    share of the tar at that radius that leaves the sphere uncracked, summed over the shells, estimates the loss.
+    share of the tar at that radius that leaves the sphere uncracked, summed over the shells, estimates the excess oil of the simple model.
 
     Parameters
     ----------
@@ -378,7 +378,7 @@ def afterwards(w, N, T_f, eta, made, sink, weight=True):
     Returns
     -------
     tuple of arrays (...)
-        Centre pressure over P0; oil lost, fraction of the dry wood per second.
+        Centre pressure over P0; oil that the pressure takes away, fraction of the dry wood per second.
     """
     B = (1 - eta) * w.B_w * w.perm_wood + eta * w.B_c * w.perm_char
     half = 0.25 * w.d / eta.shape[-1] / B
@@ -507,7 +507,7 @@ def _flow(z, n, p, k0, E, N, y, Tf, lam, eta, K, eps):
         qa = p[15] * D * (1 + o)
         qb = p[15] * (A * (1 + o) - D * o * yp) + kk * rho0 * vol
         qc = F + K[i, 0] * a * vol + p[15] * A * o * yp
-        # after the reactions the flow is round-off: the bounds keep the fraction finite there
+        # round-off below zero where all tar has cracked, and after the reactions: the bounds keep the fraction finite there
         y[i] = min(max(2 * qc / (qb + np.sqrt(max(qb * qb + 4 * qa * qc, 0.0)) + 1e-300), 0.0), 1.0)
         F += (K[i, 0] * a - kk * rho0 * y[i]) * vol
         N[i + 1], yp = A + D * y[i], y[i]
@@ -586,6 +586,7 @@ def _history(w, full, n, sol, args):
         eps = 1 - (Z[:, 1] + Z[:, 2] + Z[:, 3]) / w.rho_w * (1 - w.eps_w)
         P = RG * T * (Z[:, 5] / w.M_t + Z[:, 6] / w.M_g) / eps / w.P0
         H["Pc"], H["pore"] = P[0] + (P[0] - P[1]) / 8, vol @ (Z[:, 5] + Z[:, 6]) / w.rho_w
+        H["pore_tar"] = vol @ Z[:, 5] / w.rho_w
         k, z = arrhenius(w, T[0]), Z[0]
         rates = np.stack([k[:, 0] * z[1], k[:, 1] * z[1], k[:, 2] * z[1], k[:, 3] * z[2],
                           k[:, 4] * z[5] / eps[0], k[:, 5] * z[5] / eps[0]])
@@ -614,7 +615,7 @@ def _surface_history(w, p, n, T, z):
 
 
 def again(w, H, weight=True):
-    """Histories of the centre pressure and of the oil lost for the permeabilities of ``w``, from a stored outflow run."""
+    """Histories of the centre pressure and of the oil taken away by the pressure for the permeabilities of ``w``, from a stored outflow run."""
     Pc, rate = afterwards(w, H["N"], H["T_f"], H["eta"], H["made"], H["sink"], weight)
     return Pc, cumulative_trapezoid(rate, H["t"], initial=0)
 
@@ -630,28 +631,45 @@ B_WOOD_TESTED = 5e-17    # m2, a tenth of the printed permeability of wood
 WOOD_LEFT = 1e-5         # part of the wood that may be left when cost and estimate are compared
 
 
-def without_pressure(w, route="lsoda", n=60):
-    """Oil, char and conversion time of a dry sphere without a pressure equation, with a check of that shortcut.
-
-    ``estimate`` is the oil, in points of the dry wood, that the pressure would take away, calculated afterwards; the true
-    loss was at most this plus 0.1 point in every case tried with dry wood of 630 kg/m3. Warns when the estimate exceeds one point and when
-    the case lies outside what was tested. ``route`` is "pymrm" or "lsoda".
-    """
-    H = Sphere([w], n, "outflow").solve()[0] if route == "pymrm" else march(w, "outflow", n)
-    estimate, notes = 100 * H["lost"], []
-    if estimate > ESTIMATE_LIMIT:
-        notes.append(f"the pressure may cost {estimate:.1f} points of oil: solve the full model")
-    if H["wood"][-1] > WOOD_LEFT:
-        notes.append("wood is left at the end of the run: the estimate does not hold yet")
+def _range_notes(w):
+    """Notes on what lies outside the cases tried, from the inputs alone (no solve)."""
+    notes = []
+    c = w.rates[4:] / np.array(Wood(831.0).A)[4:]
     if w.rho_w < 630 * (1 - 1e-9):
         notes.append("wood lighter than 630 kg/m3: more vapour stays in the pores than the 0.1 point allows for")
     if w.B_w * w.perm_wood < B_WOOD_TESTED * (1 - 1e-9):
         notes.append("wood is tighter than a tenth of the printed value: the calculated pressure is too low")
-    if not (0.01 <= w.d <= 0.1 and 688 <= w.Tf <= 879 and w.crack <= 3 and abs(w.P0 / 101300 - 1) < 0.05):
-        notes.append("outside 10 to 100 mm, 688 to 879 K, three times the printed cracking or 1 atm: not tested")
+    if not (0.01 <= w.d <= 0.1 and 688 <= w.Tf <= 879 and 1 - 1e-9 <= c.min() and c.max() <= 3 + 1e-9 and abs(w.P0 / 101300 - 1) < 0.05):
+        notes.append("outside 10 to 100 mm, 688 to 879 K, one to three times the printed cracking or 1 atm: not tested")
+    if c.min() < 1 - 1e-9:
+        notes.append("cracking slower than printed: tar vapour left in the pores can exceed the 0.1 point")
+    return notes
+
+
+def without_pressure(w, route="lsoda", n=60):
+    """Oil, char and conversion time of a dry sphere without a pressure equation, with a check of that shortcut.
+
+    ``estimate`` is the oil, in points of the dry wood, that the pressure would take away, calculated afterwards. The simple
+    model gave too much oil by at most this plus 0.1 point in every case tried with dry wood of 630 kg/m3 and cracking at
+    the printed rate or faster. The estimate says nothing about the time. Warns, before any solve, when the case lies
+    outside what was tested, and after it when the estimate exceeds one point. Raises ``ValueError`` for a diameter above 1 m
+    (millimetres given for metres). ``route`` is "pymrm" or "lsoda".
+    """
+    if w.d > 1.0:
+        raise ValueError(f"diameter {w.d:g} m: give the diameter in metres (Wood(Tf, d=0.0254) is 25.4 mm)")
+    notes = _range_notes(w)
     for text in notes:
         warnings.warn(text, stacklevel=2)
-    return SimpleNamespace(oil=H["oil"], char=H["char"], t95=H["t95"], pressure=H["Pmax"], estimate=estimate, notes=notes)
+    H = Sphere([w], n, "outflow").solve()[0] if route == "pymrm" else march(w, "outflow", n)
+    estimate = 100 * H["lost"]
+    late = []
+    if estimate > ESTIMATE_LIMIT:
+        late.append(f"the pressure may cost up to about {estimate:.1f} points of oil (the estimate can be nearly twice the loss): solve the full model")
+    if H["wood"][-1] > WOOD_LEFT:
+        late.append("wood is left at the end of the run: the estimate does not hold yet")
+    for text in late:
+        warnings.warn(text, stacklevel=2)
+    return SimpleNamespace(oil=H["oil"], char=H["char"], t95=H["t95"], pressure=H["Pmax"], estimate=estimate, notes=notes + late)
 
 
 # ---------------------------------------------------------------- studies: every claim, and every row of the break table
@@ -689,6 +707,7 @@ class Setup:
     heat_left: float = 0.0               # gas heat kept in the model "without gas heat"
     lam_other: tuple = LAMBDA_TEXT
     cases: tuple = ESTIMATE_CASES
+    second: tuple = (60.0, 0.3)          # (wood, char) factors of the second set of permeabilities (Corbetta et al.)
     estimate_char: float = 0.0           # the estimate uses at least this factor on the permeability of char
     survival: bool = True                # False: the estimate counts tar that would crack further out anyway
     pair: tuple = ((1.0, 0.34), (60.0, 0.18))   # two chips of 50.8 mm at 879 K, cracking x 3: (wood, char) factors
@@ -841,7 +860,7 @@ def study_permeability(cfg, D):
         f, o = _pair(cfg, Wood(T))
         ref = march(o, "outflow", cfg.n)
         cases = dict(both_0p1=(0.1, 0.1), both_0p01=(0.01, 0.01), wood_0p1=(0.1, 1.0), wood=cfg.wood_only,
-                     char=cfg.char_only, char_as_wood=(1.0, 0.005), corbetta=(60.0, 0.3))
+                     char=cfg.char_only, char_as_wood=(1.0, 0.005), corbetta=cfg.second)
         base = 100 * (ref["oil"] - march(f, n=cfg.n)["oil"])
         for tag, (a, b) in cases.items():
             w = replace(f, perm_wood=a, perm_char=b)
@@ -864,7 +883,7 @@ def study_permeability(cfg, D):
 
 
 def study_one_point(cfg, D, n=40):
-    """For the check rows: factor on BOTH permeabilities at which one point of oil is lost (25.4 mm), and the pressure there."""
+    """For the check rows: factor on BOTH permeabilities at which the simple model gives one point too much oil (25.4 mm), and the pressure there."""
     out = {}
     for T in SHORT:
         f, o = _pair(cfg, Wood(T))
@@ -889,7 +908,7 @@ def case_name(d, T, crack, a, b):
 
 # codehealth: allow params -- one argument per physical quantity or per setting of the run
 def compare(cfg, d, T, crack, a, b, rho_w=630.0):
-    """One case: oil lost by leaving the pressure out (cost) and its estimate from the outflow model, in points.
+    """One case: oil that the simple model gives too much (cost) and its estimate from the outflow model, in points.
 
     Both are extrapolated from 40 and 80 shells: the cost with order 2 (second-order upwind), the estimate with order
     1 (its sum over the shells counts the own shell whole). ``excess`` is cost minus estimate: at the end, and its
@@ -898,14 +917,15 @@ def compare(cfg, d, T, crack, a, b, rho_w=630.0):
     f, o = _pair(cfg, Wood(T, d=d / 1e3, crack=crack, rho_w=rho_w))
     f = replace(f, perm_wood=f.perm_wood * a, perm_char=f.perm_char * b)
     w = replace(f, perm_char=max(f.perm_char, cfg.estimate_char))
-    cost, est = [], []
+    cost, est, dt = [], [], []
     for n in (40, 80):
         O, F = march(o, "outflow", n), march(f, n=n)
         P, lost = again(w, O, cfg.survival)
         cost.append(100 * (O["oil"] - F["oil"]))
         est.append(100 * lost[-1])
+        dt.append(100 * (O["t95"] / F["t95"] - 1))
     gap, left = 100 * (O["oil_t"] - F["oil_t"] - lost), np.maximum(O["wood"], F["wood"])
-    return dict(cost=(4 * cost[1] - cost[0]) / 3, estimate=2 * est[1] - est[0], P=F["Pmax"], after=float(P.max()),
+    return dict(cost=(4 * cost[1] - cost[0]) / 3, estimate=2 * est[1] - est[0], dt=(4 * dt[1] - dt[0]) / 3, P=F["Pmax"], after=float(P.max()),
                 left=float(left[-1]), early=float(gap[left > 1e-3].max()), late=float(gap[left <= 1e-3].max()))
 
 
@@ -922,6 +942,7 @@ def study_estimate(cfg, D):
     out["excess_early"], out["excess_late"] = (max(c[k] for c in runs) for k in ("early", "late"))
     out["ratio_max"] = max(c["estimate"] / c["cost"] for c in runs if c["cost"] > 0.5 and c["P"] < 2.5)
     out["ratio_any"] = max(c["estimate"] / c["cost"] for c in runs if c["cost"] > 0.5)
+    out["estimate_dt_max"] = max(abs(c["dt"]) for c in runs)
     return out
 
 
@@ -932,7 +953,16 @@ def study_pair(cfg, D):
     out["pair_cost_gap"], out["pair_P_gap"] = b["cost"] - a["cost"], abs(b["P"] - a["P"])
     c = compare(cfg, 25.4, 831.0, 1.0, 1.0, 1.0, cfg.light)
     out["light_excess"] = c["cost"] - c["estimate"]
+    big = compare(cfg, 100.0, 879.0, 3.0, 1.0, 0.03)
+    out["ratio_big"], out["big_cost"], out["big_estimate"] = big["estimate"] / big["cost"], big["cost"], big["estimate"]
     return out
+
+
+def study_slow(cfg, D):
+    """Cracking switched off (25.4 mm, 688 K): the oil that the simple model gets too high, its estimate, and the tar still in the pores."""
+    c = compare(cfg, 25.4, 688.0, 0.0, 1.0, 1.0)
+    w = replace(Wood(688.0, crack=0.0), **cfg.both)
+    return dict(slow_cost=c["cost"], slow_estimate=c["estimate"], slow_pore=100 * march(w, n=80)["pore_tar"][-1])
 
 
 def study_leave_out(cfg, D):
@@ -949,6 +979,7 @@ def study_leave_out(cfg, D):
             out[f"{tag}_doil_{T:.0f}"] = 100 * (H["oil"] - ref["oil"])
     out["no_gas_heat_least"] = max(out[f"no_gas_heat_dt95_{T:.0f}"] for T in FIT_T)
     out["no_gas_heat_most"] = min(out[f"no_gas_heat_dt95_{T:.0f}"] for T in FIT_T)
+    out["gas_heat_shorter_min"], out["gas_heat_shorter_max"] = -out["no_gas_heat_least"], -out["no_gas_heat_most"]
     out["text_lambda_least"] = min(out[f"text_lambda_dt95_{T:.0f}"] for T in T_FURNACE)
     return out
 
@@ -1135,7 +1166,7 @@ READINGS = {
 }
 
 STUDIES = dict(lines=study_lines, measured=study_measured, cost=study_cost, split_cost=study_split_cost, size=study_size,
-               permeability=study_permeability, one_point=study_one_point, estimate=study_estimate, pair=study_pair, leave_out=study_leave_out,
+               permeability=study_permeability, one_point=study_one_point, estimate=study_estimate, pair=study_pair, slow=study_slow, leave_out=study_leave_out,
                ends=study_ends, hot=study_hot, small=study_small, splits=study_splits, refit=study_refit,
                ladder=study_ladder, omitted=study_omitted, routes=study_routes, jacobian=study_jacobian)
 

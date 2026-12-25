@@ -63,3 +63,14 @@ def test_estimate_against_the_real_loss():
 def test_unknown_furnace_needs_a_gas_temperature():
     with pytest.raises(ValueError, match="Tg is needed"):
         M.Wood(700.0)
+
+
+def test_slow_cracking_and_millimetres_are_caught_before_a_solve():
+    """Cracking slower than printed warns (also given through ``A``); a diameter in millimetres raises at once."""
+    with pytest.warns(UserWarning, match="cracking slower than printed"):
+        M.without_pressure(M.Wood(688.0, crack=0.0))
+    slow = tuple(x * (0.1 if i >= 4 else 1.0) for i, x in enumerate(M.Wood().A))
+    assert any("cracking slower" in t for t in M._range_notes(M.Wood(688.0, A=slow)))
+    assert not M._range_notes(M.Wood(831.0, d=0.05, crack=3.0))
+    with pytest.raises(ValueError, match="in metres"):
+        M.without_pressure(M.Wood(831.0, d=25.4))
