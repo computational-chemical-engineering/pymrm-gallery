@@ -1,0 +1,54 @@
+dataset_id: ding-2000b-figs6-9
+title: 'Figs. 6 to 9 of Ding and Alpay (2000b): measured enhancement against time for space time, steam, temperature and
+  pressure'
+status: complete
+provenance_tier:
+  tier: 4
+  note: DIGITISED figure reads, not data tables.
+source:
+  authors:
+  - Ding, Y.
+  - Alpay, E.
+  year: 2000
+  title: Adsorption-enhanced steam-methane reforming
+  container: Chemical Engineering Science 55, 3929-3940
+  doi: 10.1016/s0009-2509(99)00597-7
+  access: Publisher PDF held outside the repository, lawful access. No PDF and no page image is stored in this repository.
+  licence: all rights reserved (facts extracted; no figure or page image is reproduced)
+acquisition:
+  method: digitised
+  resolution: '300 or 600 ppi renders; error of a reading in estimated_error'
+  figure: Figs. 6 and 7 (p. 3936), 8 and 9 (p. 3937)
+  tool: poppler pdftoppm, pixel reading by eye (no digitiser script); CSV and notes kept as i122_data/ in the build notes, not in the repository
+  procedure: Page rendered at 300 or 600 ppi (pdftoppm), figure cropped and enlarged; marker centres and line points read
+    by eye in pixels; axes calibrated on the two end grid lines of each axis. Points where markers cover each other are
+    read from the visible part.
+  operator: planner (Claude Opus 5.6, assisted); sidecar brought to the repository schema by the builder
+  date: '2026-12-25'
+  estimated_error: '+-2 % enhancement, +-0.05 min (Fig. 8: +-4 %)'
+  completeness: one point after 10 min of Fig. 9 included, later line ends left out. One series (10.7 g h/mol, ratio 3,
+    445.72 kPa) appears in Figs. 6, 7 and 9. Fig. 7, ratio 2, 3.4 min is hidden and read from the line
+conditions: '445.7 kPa, 455 C, H2O/CH4 3, 10.7 g h/mol unless varied; captions 455 +-5 (Fig. 6), 455 +-4 (Fig. 7), 445.5
+  +-1 C (Fig. 9; its text and Table 1: 457.5 C)'
+columns:
+- name: figure
+  unit: '-'
+  description: figure number
+- name: variable
+  unit: '-'
+  description: what is varied
+- name: level
+  unit: '-'
+  description: legend value
+- name: X_ss_caption_pct
+  unit: '%'
+  description: steady conversion printed in the caption; empty where none is printed for the curve
+- name: t_min
+  unit: min
+  description: time
+- name: E_pct
+  unit: '%'
+  description: conversion enhancement; the point at t = 0 is set to 0
+redistribution_basis: >
+  Numerical values are facts, not protected by copyright (Feist, 1991); extraction for scientific research is
+  covered by Art. 15n Auteurswet (DSM Art. 3). No figure, table image or page image is reproduced.

@@ -1,0 +1,74 @@
+# Page metadata. Validated against models.yaml by scripts/check_metadata.py.
+# models.yaml is canonical; this file must not contradict it.
+id: I1.22
+slug: sorption-enhanced-reforming-sorbent-share
+title: "After Ding and Alpay (2000): catalyst, not sorbent, raises the extra hydrogen per CO2 held in sorption-enhanced reforming"
+section: I
+status: planned
+tier: T1
+priority: P2
+structures: [S4, S7, S10]
+phases: [gas-solid]
+
+authors:
+  - name: "PyMRM Gallery contributors"
+    orcid: null
+
+reference:
+  authors: ["Ding, Y.", "Alpay, E."]
+  year: 2000
+  title: "Adsorption-enhanced steam-methane reforming"
+  container: "Chemical Engineering Science 55, 3929-3940"
+  doi: 10.1016/s0009-2509(99)00597-7
+  note: >
+    Read from the page images (journal page = PDF page + 3928): Eqs. 1 to 3 (p. 3930), Eq. 4 and the masses (p. 3931),
+    Eqs. 5 to 7 and Table 1 (p. 3932), Eqs. 8 to 15 and Table 2 (p. 3933), Figs. 2 to 5 (pp. 3934, 3935), the arguments on pp. 3935 and 3936,
+    Figs. 8 to 10 (p. 3937) and the notation (pp. 3938, 3939). Edwards and Richardson (1968), named in the paper for the axial dispersion coefficient, was not consulted. The isotherm range,
+    the uptake constant and the bed conductivity come from the companion, Ding and Alpay (2000), Chemical Engineering Science 55,
+    3461-3474, doi 10.1016/s0009-2509(99)00596-5 (pp. 3464, 3466, 3468). The rate constants are Tables 5 and 6 of Xu and Froment
+    (1989), AIChE Journal 35, 88-96, doi 10.1002/aic.690350109, read from the data of page C2.1. No PDF and no page image is stored in
+    the repository.
+
+origin_not_consulted:
+  - authors: ["Sheikh, J.", "Kershenbaum, L. S.", "Alpay, E."]
+    year: 1998
+    container: "Chemical Engineering Science 53, 2933-2939, as cited by Ding and Alpay (2000)"
+    title: "Analytical basis for separation enhanced reaction in continuous flow processes"
+    doi: 10.1016/s0009-2509(98)00113-4
+    note: "Not consulted for this page; cited by the paper for criteria on catalyst and sorbent combinations."
+
+pymrm_min_version: "3.4.1"
+runtime_seconds: 306
+datasets:
+  - ding-2000b-fig2.csv
+  - ding-2000b-fig3.csv
+  - ding-2000b-fig4.csv
+  - ding-2000b-fig5-lines.csv
+  - ding-2000b-figs6-9.csv
+  - check_values.csv
+
+validation:
+  - "every row of the check table (numpy and scipy, not the page's code) agrees within its rtol before the first result; rows ending in _n30 guard the transcription only"
+  - "first-order convergence of the extra methane in the cell size, by self-convergence on three grids"
+  - "the bed with a very fast catalyst against the limit from local equilibrium, a route without a grid"
+  - "the steady bed against a plug-flow ODE; the carbon account closes"
+  - "each claim has a break row that moves it"
+
+adds: >
+  pymrm carries the whole bed (upwind convection with an unknown total flux, dispersion, conduction, the cell-local Jacobian and
+  Newton's method) for many beds in one system. The time stepping, the account of the CO2 held in moles and the limit for an
+  infinitely fast catalyst are the page's own. The paper solved the same equations.
+
+agreement: >
+  With the constants as printed the model does not return the authors' own calculated temperatures (Fig. 5); with a wall
+  coefficient of 10 W/(m2 K) and an activity from the printed catalyst masses and factor it comes back with an rms distance of 4.0 <!-- claim: fig5_rms_U10_without --> K
+  without and 4.9 <!-- claim: fig5_rms_U10_with --> K with uptake. Both sets are carried through every result. The one measured run gives a range that
+  the calculated shares with the larger activity lie inside and those with the smaller activity lie below; a larger clock difference between its two runs than the chosen one would reach them, so it does not settle the activity.
+  The measured runs of Figs. 6 to 9 scatter around the model: for the same feed 11 <!-- claim: n12_above_clear --> of 17 <!-- claim: n12_runs --> give a clearly larger share and 4 <!-- claim: n12_below_clear --> a clearly smaller one, and the page does not settle why. The values are printed on the page and
+  checked by CI.
+
+caveats: >
+  The paper does not print the wall coefficient, the uptake constant, the wall and feed temperature of its simulations or its
+  definition of conversion, and gives two catalyst masses; the page prints a range over these inputs. One filling of clean sorbent:
+  no regeneration, no cycles, no radial profile. The comparison beds have equal heat capacity (CHOSEN); with the solids that Table 2 prints for the
+  bed without sorbent or with the silicon carbide of the experiment the shares differ widely, which the page shows.

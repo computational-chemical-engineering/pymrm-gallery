@@ -1,29 +1,27 @@
 id: I1.22
 section: I
-title: Hydrotalcite CO2 sorption and sorption-enhanced SMR
 catalog_reference: Ding & Alpay, Chemical Engineering Science 55 (2000)
 priority: P2
 tier: T1
-structures: S4+S7
 status: needs-paper
+title: "After Ding and Alpay (2000): catalyst, not sorbent, raises the extra hydrogen per CO2 held in sorption-enhanced reforming"
+source_decision: 'DECIDED BY THE PLANNER 2026-12-25 FROM THE PAGE IMAGES (300 PPI). BOTH DING AND ALPAY PAPERS ON DISK AND READ. EQUATIONS 1-15, TABLES 1-2 AND
+  21 STEADY CONVERSIONS PRINTED; TRANSIENTS ONLY IN FIGS. 2-11, DIGITISED BY THE PLANNER. NOT PRINTED: LDF COEFFICIENT USED, U0, D_Z, WALL AND FEED TEMPERATURE,
+  K_EQ, DEFINITION OF CONVERSION. KINETICS FROM XU AND FROMENT 1989A (PAGE C2.1).'
+structures: [S4, S7, S10]
 reference:
   authors:
   - Ding, Y.
   - Alpay, E.
   year: 2000
   title: Adsorption-enhanced steam-methane reforming
-  container: Chemical Engineering Science 55 3929-3940
+  container: Chemical Engineering Science 55, 3929-3940
   doi: 10.1016/s0009-2509(99)00597-7
 paper:
-  on_disk: null
+  on_disk: /home/eajfpeters/Zotero/data/storage/I8YX3R5R/Ding - 2000 - Adsorption-enhanced steam–methane reforming.pdf
   open_access: false
-  checked: '2026-12-13'
-blocker:
-  kind: paper
-  question: ''
-  detail: 'PDF not on disk; requested from zotero on 2026-12-13 (TR09 browser route).
-    Details and all references: docs/catalog-extension-2026-12.yaml.'
-  artifacts: []
-notes: 'Catalogue extension 2026-12-13. Data availability judged from abstracts: confirm
-  the paper prints its equations and data before building.'
-updated: '2026-12-13'
+  checked: '2026-12-25'
+blocker: null
+notes: 'CRITICAL PAGE (constants as printed do not give the calculated temperatures of Fig. 5): two fresh text checks with own solvers done 2026-12-25; Crossref shows no correction for either Ding and Alpay paper (looked 2026-12-25). Companion: Ding and Alpay (2000), CES 55, 3461-3474, doi 10.1016/s0009-2509(99)00596-5 (isotherm, LDF, heat transfer). Table 2 gives 3.87 g catalyst where the
+  text says 7.2 g. Fig. 9 caption 445.5 C, text and Table 1 457.5 C.'
+updated: '2026-12-25'

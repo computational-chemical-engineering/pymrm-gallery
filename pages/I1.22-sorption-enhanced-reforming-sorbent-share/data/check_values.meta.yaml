@@ -1,0 +1,30 @@
+dataset_id: check-values
+title: "Independent check values for the page's functions (constants, equilibria, the limit of the share, the digitised run and the dynamic bed)"
+status: complete
+source:
+  authors: ["Ding, Y.", "Alpay, E."]
+  year: 2000
+  title: "Adsorption-enhanced steam-methane reforming"
+  container: "Chemical Engineering Science 55, 3929-3940"
+  doi: 10.1016/s0009-2509(99)00597-7
+  access: >
+    The bed equations are those of the paper: Eqs. 5 to 15 (pp. 3932-3933), with the static conductivity from its companion
+    (Chemical Engineering Science 55, 3461-3474, p. 3464). The limit of the share (rows ceiling_share) is worked out for the
+    page. The values are computed from these equations by a second route, not read from the paper.
+  licence: "computed values (no text, figure or page image reproduced)"
+acquisition:
+  method: computed by a second route, not by the page
+  resolution: "12 significant digits; each row's rtol is the agreement the page must reach"
+  operator: "Claude Opus 5.6 (assisted): the plan agent's script i122_check_values.py with i122_fv_route.py (numpy and scipy: nested brentq for the equilibria and the limit, a Radau ODE for the steady plug-flow bed, own finite volumes with a banded Newton solver and Richardson extrapolation over 120 and 240 cells, trapezoids over the digitised points; no pymrm, no page code), 2026-12-25"
+  date: 2026-12-25
+  estimated_error: "none beyond floating point for closed-form rows; dynamic rows carry rtol 1e-3 to 2e-2"
+conditions: >
+  Base run: 450 C, 445.7 kPa, 6 steam per methane, 250 ml/min methane (STP), and six other feeds of the paper, with the
+  constants of Table 2 (rows printed) and with a wall coefficient of 10 W/(m2 K) and four times the activity (rows lines).
+  Rows ending in _n30 use the page's own grid of 30 cells and time steps: they guard the transcription only. Rows meas_
+  and fig guard the post-processing of the digitised points.
+notes: "215 rows; the script's output, unchanged."
+columns:
+  - {name: name, unit: "-", description: "quantity; units as in the row name and the equations"}
+  - {name: value, unit: "-", description: "value computed by the second route"}
+  - {name: rtol, unit: "-", description: "relative tolerance the page must meet"}

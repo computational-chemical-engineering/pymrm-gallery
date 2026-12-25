@@ -1,0 +1,43 @@
+dataset_id: ding-2000b-fig3
+title: 'Fig. 3 of Ding and Alpay (2000b): measured methane conversion with and without sorbent, and CO2 in the effluent'
+status: complete
+provenance_tier:
+  tier: 4
+  note: DIGITISED figure reads, not data tables.
+source:
+  authors:
+  - Ding, Y.
+  - Alpay, E.
+  year: 2000
+  title: Adsorption-enhanced steam-methane reforming
+  container: Chemical Engineering Science 55, 3929-3940
+  doi: 10.1016/s0009-2509(99)00597-7
+  access: Publisher PDF held outside the repository, lawful access. No PDF and no page image is stored in this repository.
+  licence: all rights reserved (facts extracted; no figure or page image is reproduced)
+acquisition:
+  method: digitised
+  resolution: '300 or 600 ppi renders; error of a reading in estimated_error'
+  figure: Fig. 3, journal page 3934
+  tool: poppler pdftoppm, pixel reading by eye (no digitiser script); CSV and notes kept as i122_data/ in the build notes, not in the repository
+  procedure: Page rendered at 300 or 600 ppi (pdftoppm), figure cropped and enlarged; marker centres and line points read
+    by eye in pixels; axes calibrated on the two end grid lines of each axis. Points where markers cover each other are
+    read from the visible part.
+  operator: planner (Claude Opus 5.6, assisted); sidecar brought to the repository schema by the builder
+  date: '2026-12-25'
+  estimated_error: +-0.5 % conversion, +-0.2 % CO2, +-0.04 min
+  completeness: conversions to 9.2 min; the CO2 curve (a marker every quarter minute) is thinned after 4.4 min
+conditions: 450 +- 2 C, 445.7 kPa, H2O/CH4 = 6, 250 ml/min (STP) CH4, particles 0.25-0.5 mm, about 7.2 g catalyst, with
+  14.8 g sorbent or with silicon carbide
+columns:
+- name: series
+  unit: '-'
+  description: X without sorbent, X with sorbent, CO2 dry with sorbent
+- name: t_min
+  unit: min
+  description: time
+- name: value_pct
+  unit: '%'
+  description: conversion, or CO2
+redistribution_basis: >
+  Numerical values are facts, not protected by copyright (Feist, 1991); extraction for scientific research is
+  covered by Art. 15n Auteurswet (DSM Art. 3). No figure, table image or page image is reproduced.

@@ -6848,3 +6848,38 @@
   notes: >-
     Journal page = PDF page + 1456. Table 1 prints the last two energies without a minus sign (see p. 1462).
     The PDF is in the Zotero storage only; it has not been copied to ~/papers/pymrm-gallery.
+
+- file: Ding2000-adsorption-enhanced-steam-methane-reforming-CES55-3929.pdf
+  old_names: ["Ding - 2000 - Adsorption-enhanced steam–methane reforming.pdf"]
+  kind: paper
+  identity: >-
+    Ding, Y. & Alpay, E., "Adsorption-enhanced steam-methane reforming", Chem. Eng. Sci. 55, 3929-3940 (2000)
+  doi: "10.1016/s0009-2509(99)00597-7"
+  verified_by: >-
+    page images read, 2026-12-25
+  native_ppi: null
+  pages: 12
+  text_layer: >-
+    not relied on; every number read on 300 ppi page images
+  supports:
+    - {case: I1.22, role: "origin", status: published}
+  notes: >-
+    Journal page = PDF page + 3928. Table 2 gives 3.87 g catalyst where the text says 7.2 g; the caption of Fig. 9 says
+    445.5 C, the text and Table 1 457.5 C. The PDF is in the Zotero storage only; it has not been copied to ~/papers/pymrm-gallery.
+
+- file: Ding2000-CO2-adsorption-hydrotalcite-CES55-3461.pdf
+  old_names: ["Ding - 2000 - Equilibria and kinetics of CO2 adsorption on hydrotalcite adsorbent.pdf"]
+  kind: paper
+  identity: >-
+    Ding, Y. & Alpay, E., "Equilibria and kinetics of CO2 adsorption on hydrotalcite adsorbent", Chem. Eng. Sci. 55, 3461-3474 (2000)
+  doi: "10.1016/s0009-2509(99)00596-5"
+  verified_by: >-
+    page images read, 2026-12-25
+  native_ppi: null
+  pages: 14
+  text_layer: >-
+    not relied on; every number read on 300 ppi page images
+  supports:
+    - {case: I1.22, role: "isotherm, uptake rate and wall heat transfer", status: published}
+  notes: >-
+    Journal page = PDF page + 3460. The PDF is in the Zotero storage only; it has not been copied to ~/papers/pymrm-gallery.
