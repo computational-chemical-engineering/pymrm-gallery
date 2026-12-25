@@ -1,0 +1,34 @@
+dataset_id: vonlieres2010-fig3d-load
+title: "Fig. 3(d) of von Lieres and Andersson (2010): native lysozyme at the column outlet, feed period, up to 5000 s"
+status: complete
+provenance_tier:
+  tier: 4
+  note: DIGITISED figure reads, not data tables.
+source:
+  authors: ["von Lieres, E.", "Andersson, J."]
+  year: 2010
+  title: "A fast and accurate solver for the general rate model of column liquid chromatography"
+  container: "Computers & Chemical Engineering 34, 1180-1191"
+  doi: 10.1016/j.compchemeng.2010.03.008
+  access: "Publisher PDF held outside the repository, lawful access. No PDF and no page image is stored in this repository."
+  licence: "all rights reserved (facts extracted; no figure or page image is reproduced)"
+acquisition:
+  method: digitised
+  resolution: "embedded image of 1434 x 1034 pixels, 200 ppi; one pixel column = 25 s"
+  figure: "Fig. 3(d), journal page 1186"
+  tool: "poppler pdfimages + the planner's script digitise_fig3.py (numpy, Pillow), kept in the build notes (j18_data/), not in the repository"
+  procedure: >
+    The panel is a surface over time and axial position in orthographic projection. The projection is calibrated with the
+    corners of the drawn box (read on a threefold enlargement, +-1.5 pixels of it). The outlet edge is the topmost coloured
+    pixel in each pixel column, with a running median over 5 columns.
+  operator: "planner (Claude Opus 5.6, assisted); sidecar in the repository schema by the builder"
+  date: 2026-12-25
+  estimated_error: "time +-25 s; concentration +-0.02 of the feed"
+  completeness: "every pixel column from the first drawn time to 5000 s; the surface is drawn from samples 160 s apart, between them the edge is a straight chord"
+conditions: >
+  Table 1 of the paper (p. 1187). CALCULATED curve of the paper (its solver, 80 x 50 cells), not a measurement.
+columns:
+  - {name: z_edge_m, unit: m, description: "axial position assumed for the edge: 1.292 (centre of the last of 80 cells, used by the page) or 1.300 (alternative reading)"}
+  - {name: t_s, unit: s, description: "time"}
+  - {name: c_over_feed, unit: "-", description: "concentration over the feed concentration, as read; the load curve starts near -0.02 before the protein arrives, and the page subtracts that offset (median of the first 80 s of the load file of the same panel) from load and washing"}
+use: "DIGITISED READING of a calculated curve: tests the equations and Table 1 as read by the page, and the unit of the film coefficient."

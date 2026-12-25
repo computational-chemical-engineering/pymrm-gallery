@@ -1,0 +1,844 @@
+{
+  "page": "J1.8",
+  "format": 2,
+  "env": {
+    "pymrm": "3.4.1",
+    "numpy": "2.5.4",
+    "scipy": "1.18.1",
+    "openblas_coretype": "Haswell",
+    "threads": "1"
+  },
+  "metrics": {
+    "S_feed": {
+      "kind": "value",
+      "value": 2.472882084149952,
+      "rtol": 0.002
+    },
+    "K_native_feed": {
+      "kind": "value",
+      "value": 245.28911951819575,
+      "rtol": 0.002
+    },
+    "K_label_clean": {
+      "kind": "value",
+      "value": 1346.4910133883945,
+      "rtol": 0.002
+    },
+    "area_time_native": {
+      "kind": "value",
+      "value": 1876.6239354685024,
+      "rtol": 0.002
+    },
+    "area_time_label": {
+      "kind": "value",
+      "value": 791.3280430863288,
+      "rtol": 0.002
+    },
+    "inverse_S": {
+      "kind": "value",
+      "value": 0.40438644705687526,
+      "rtol": 0.002
+    },
+    "native_loss_1in10": {
+      "kind": "value",
+      "value": 2.9667965310934075,
+      "rtol": 0.002
+    },
+    "native_loss_1in100": {
+      "kind": "value",
+      "value": 0.3042693218615722,
+      "rtol": 0.002
+    },
+    "ideal_ratio": {
+      "kind": "value",
+      "value": 0.9924733415089435,
+      "rtol": 0.002
+    },
+    "ideal_t_native": {
+      "kind": "value",
+      "value": 1876.6239354685024,
+      "rtol": 0.002
+    },
+    "ideal_t_label": {
+      "kind": "value",
+      "value": 1862.4992279900885,
+      "rtol": 0.002
+    },
+    "ideal_plateau": {
+      "kind": "value",
+      "value": 76.83669867434601,
+      "rtol": 0.002
+    },
+    "ideal_band_s": {
+      "kind": "value",
+      "value": 14.124707478413939,
+      "rtol": 0.002
+    },
+    "ideal_ratio_1in10": {
+      "kind": "value",
+      "value": 0.934269440626754,
+      "rtol": 0.002
+    },
+    "ideal_ratio_1in1000": {
+      "kind": "value",
+      "value": 0.9992360587020839,
+      "rtol": 5e-05
+    },
+    "ideal_ratio_S30": {
+      "kind": "value",
+      "value": 0.7014395149338285,
+      "rtol": 0.002
+    },
+    "K_label_clean_S30": {
+      "kind": "value",
+      "value": 185.02044094104872,
+      "rtol": 0.002
+    },
+    "K_native_feed_S30": {
+      "kind": "value",
+      "value": 245.9933253757112,
+      "rtol": 0.002
+    },
+    "free_sites_gap": {
+      "kind": "bound",
+      "value": 2.220446049250313e-16,
+      "max": 1e-08,
+      "basis": "tolerance",
+      "note": "Newton stops at 1e-12 of the capacity"
+    },
+    "S_window": {
+      "kind": "bound",
+      "value": 2.472882084149952,
+      "min": 2.46,
+      "max": 2.48,
+      "basis": "chosen",
+      "note": "set with the planning value known"
+    },
+    "ideal_ratio_min": {
+      "kind": "bound",
+      "value": 0.9924733415089435,
+      "min": 0.99,
+      "basis": "chosen",
+      "note": "set with the planning value known"
+    },
+    "ideal_area_identity": {
+      "kind": "bound",
+      "value": 2.220446049250313e-16,
+      "max": 1e-08,
+      "basis": "identity",
+      "structural": true,
+      "note": "follows from the label balances over the two fronts for any salt in the band"
+    },
+    "t50_native": {
+      "kind": "value",
+      "value": 1820.1917564080377,
+      "rtol": 0.002
+    },
+    "t50_label": {
+      "kind": "value",
+      "value": 1171.8484687226544,
+      "rtol": 0.002
+    },
+    "t50_ratio": {
+      "kind": "value",
+      "value": 0.6438049532952382,
+      "rtol": 0.002
+    },
+    "label_max": {
+      "kind": "value",
+      "value": 1.2514432893897285,
+      "rtol": 0.002
+    },
+    "area_first_return": {
+      "kind": "value",
+      "value": 1185.2732444545768,
+      "rtol": 0.002
+    },
+    "label_max_window": {
+      "kind": "bound",
+      "value": 1.2514432893897285,
+      "min": 1.24,
+      "max": 1.26,
+      "basis": "chosen",
+      "note": "set with the planning value known"
+    },
+    "ratio_gap": {
+      "kind": "bound",
+      "value": 1.945513157575185e-05,
+      "max": 0.0015,
+      "basis": "chosen",
+      "note": "rtol of the check value from another solver"
+    },
+    "t50_native_gap": {
+      "kind": "bound",
+      "value": 8.263938666230874e-05,
+      "max": 0.0015,
+      "basis": "chosen",
+      "note": "rtol of the check value from another solver"
+    },
+    "t50_label_gap": {
+      "kind": "bound",
+      "value": 0.00010209291146345834,
+      "max": 0.0015,
+      "basis": "chosen",
+      "note": "rtol of the check value from another solver"
+    },
+    "area_label_5000s": {
+      "kind": "value",
+      "value": 800.2070665449846,
+      "rtol": 0.002
+    },
+    "rms_d_load": {
+      "kind": "bound",
+      "value": 0.010279543393162333,
+      "max": 0.02,
+      "basis": "chosen",
+      "note": "the reading error of the digitised curves; set with the planning value known"
+    },
+    "rms_g_load": {
+      "kind": "bound",
+      "value": 0.015387710239402,
+      "max": 0.02,
+      "basis": "chosen",
+      "note": "the reading error of the digitised curves; set with the planning value known"
+    },
+    "rms_d_wash": {
+      "kind": "bound",
+      "value": 0.010065518782231076,
+      "max": 0.02,
+      "basis": "chosen",
+      "note": "the reading error of the digitised curves; set with the planning value known"
+    },
+    "rms_g_wash": {
+      "kind": "bound",
+      "value": 0.01231204055514591,
+      "max": 0.02,
+      "basis": "chosen",
+      "note": "the reading error of the digitised curves; set with the planning value known"
+    },
+    "rms_rival_film14_disp2": {
+      "kind": "bound",
+      "value": 0.015358763803043225,
+      "max": 0.02,
+      "basis": "chosen",
+      "note": "the same rule as for Table 1"
+    },
+    "rms_film_factor2": {
+      "kind": "bound",
+      "value": 0.03140124908186848,
+      "min": 0.02,
+      "basis": "chosen",
+      "note": "the same rule as for Table 1"
+    },
+    "rms_film2_disp2": {
+      "kind": "value",
+      "value": 0.019978198419228356,
+      "rtol": 0.05
+    },
+    "rms_other_reading": {
+      "kind": "value",
+      "value": 0.04571353829206483,
+      "rtol": 0.05
+    },
+    "rms_edge_1300": {
+      "kind": "value",
+      "value": 0.016925101028992175,
+      "rtol": 0.05
+    },
+    "drawn_t50_native": {
+      "kind": "value",
+      "value": 1830.2617137598654,
+      "rtol": 0.001
+    },
+    "drawn_t50_label": {
+      "kind": "value",
+      "value": 1193.6616657472666,
+      "rtol": 0.001
+    },
+    "drawn_ratio": {
+      "kind": "value",
+      "value": 0.6521808639569662,
+      "rtol": 0.001
+    },
+    "ratio_smallest_rise": {
+      "kind": "bound",
+      "value": 0.07222813193344568,
+      "min": 0.01,
+      "basis": "chosen",
+      "note": "the ratio rises at each step; set with the planning value known"
+    },
+    "ratio_below_ideal": {
+      "kind": "bound",
+      "value": 0.07155463408325757,
+      "min": 0.01,
+      "basis": "chosen",
+      "note": "still below the ideal column; set with the planning value known"
+    },
+    "t50_ratio_x4": {
+      "kind": "value",
+      "value": 0.5715768213617926,
+      "rtol": 0.005
+    },
+    "t50_native_x4": {
+      "kind": "value",
+      "value": 929.8919152737517,
+      "rtol": 0.005
+    },
+    "label_max_x4": {
+      "kind": "value",
+      "value": 1.0652731862976663,
+      "rtol": 0.005
+    },
+    "t50_ratio_div4": {
+      "kind": "value",
+      "value": 0.8063052651086313,
+      "rtol": 0.005
+    },
+    "t50_native_div4": {
+      "kind": "value",
+      "value": 1870.0553439793614,
+      "rtol": 0.005
+    },
+    "label_max_div4": {
+      "kind": "value",
+      "value": 2.156301831374288,
+      "rtol": 0.005
+    },
+    "t50_ratio_div16": {
+      "kind": "value",
+      "value": 0.9209187074256859,
+      "rtol": 0.005
+    },
+    "t50_native_div16": {
+      "kind": "value",
+      "value": 1873.9351199235512,
+      "rtol": 0.005
+    },
+    "label_max_div16": {
+      "kind": "value",
+      "value": 6.369500223764306,
+      "rtol": 0.005
+    },
+    "t50_ratio_x8": {
+      "kind": "value",
+      "value": 0.5717629968797364,
+      "rtol": 0.01
+    },
+    "t50_ratio_x16": {
+      "kind": "bound",
+      "value": 0.9881383329795893,
+      "min": 0.95,
+      "basis": "chosen",
+      "note": "immediate breakthrough; the third decimal depends on the grid"
+    },
+    "area_gap_x4": {
+      "kind": "bound",
+      "value": 0.00046685069140750546,
+      "max": 0.001,
+      "basis": "chosen",
+      "note": "areas of both proteins against the balance; set with the planning value known"
+    },
+    "area_gap_table1": {
+      "kind": "bound",
+      "value": 0.000356405724626363,
+      "max": 0.001,
+      "basis": "chosen",
+      "note": "areas of both proteins against the balance; set with the planning value known"
+    },
+    "area_gap_div4": {
+      "kind": "bound",
+      "value": 9.65700394761626e-07,
+      "max": 0.001,
+      "basis": "chosen",
+      "note": "areas of both proteins against the balance; set with the planning value known"
+    },
+    "area_gap_div16": {
+      "kind": "bound",
+      "value": 1.8318679906315083e-13,
+      "max": 0.001,
+      "basis": "chosen",
+      "note": "areas of both proteins against the balance; set with the planning value known"
+    },
+    "area_ratio": {
+      "kind": "value",
+      "value": 0.42182751643026256,
+      "rtol": 0.001
+    },
+    "ratio_change_film": {
+      "kind": "bound",
+      "value": 0.0034047427754527737,
+      "max": 0.01,
+      "basis": "chosen",
+      "note": "set with the planning value known"
+    },
+    "ratio_change_dispersion": {
+      "kind": "bound",
+      "value": 0.0007283412902181485,
+      "max": 0.01,
+      "basis": "chosen",
+      "note": "set with the planning value known"
+    },
+    "ratio_change_bead": {
+      "kind": "bound",
+      "value": 0.14100101248973107,
+      "min": 0.1,
+      "basis": "chosen",
+      "note": "set with the planning value known"
+    },
+    "label_max_film10": {
+      "kind": "value",
+      "value": 1.2596600072275663,
+      "rtol": 0.005
+    },
+    "t50_ratio_film10": {
+      "kind": "value",
+      "value": 0.6404008007188521,
+      "rtol": 0.005
+    },
+    "label_max_dispersion10": {
+      "kind": "value",
+      "value": 1.2543048737665625,
+      "rtol": 0.005
+    },
+    "t50_ratio_dispersion10": {
+      "kind": "value",
+      "value": 0.644533884784523,
+      "rtol": 0.005
+    },
+    "label_max_bead10": {
+      "kind": "value",
+      "value": 2.343724900547468,
+      "rtol": 0.005
+    },
+    "t50_ratio_bead10": {
+      "kind": "value",
+      "value": 0.7848065559840359,
+      "rtol": 0.005
+    },
+    "linear_mean_gap": {
+      "kind": "bound",
+      "value": 1.6436671231301325e-05,
+      "max": 0.002,
+      "basis": "chosen",
+      "note": "extrapolated from three levels; set with the planning value known"
+    },
+    "linear_variance_gap": {
+      "kind": "bound",
+      "value": 2.3410230099440987e-05,
+      "max": 0.002,
+      "basis": "chosen",
+      "note": "extrapolated from three levels; set with the planning value known"
+    },
+    "linear_order_exact": {
+      "kind": "bound",
+      "value": 1.9715073473777194,
+      "min": 1.8,
+      "max": 2.2,
+      "basis": "theory",
+      "note": "variance against the exact value, two finest levels, lower of the two proteins"
+    },
+    "linear_order_self_native": {
+      "kind": "value",
+      "value": 1.94510273720445,
+      "rtol": 0.05
+    },
+    "linear_order_self_label": {
+      "kind": "value",
+      "value": 1.266598036373057,
+      "rtol": 0.05
+    },
+    "axial_order_mean": {
+      "kind": "value",
+      "value": 1.6569565817674818,
+      "rtol": 0.02
+    },
+    "axial_order_late": {
+      "kind": "value",
+      "value": 1.8963295319320719,
+      "rtol": 0.02
+    },
+    "axial_order_max": {
+      "kind": "value",
+      "value": 0.06876548512781737,
+      "rtol": 0.05,
+      "atol": 0.02
+    },
+    "axial_order_in_window": {
+      "kind": "exact",
+      "value": false,
+      "margin": 0.043043418232518116,
+      "min_margin": 0.01,
+      "note": "window 1.70 to 2.05 for the mean over all cells and times; False is a miss"
+    },
+    "native_binding_ratio_half": {
+      "kind": "value",
+      "value": 0.7780853721978114,
+      "rtol": 0.005
+    },
+    "native_binding_area_gap_half": {
+      "kind": "bound",
+      "value": 0.00019433072089825032,
+      "max": 0.001,
+      "basis": "chosen",
+      "note": "the areas must agree; set with the planning value known"
+    },
+    "native_binding_ratio_twice": {
+      "kind": "value",
+      "value": 1.1831472460066814,
+      "rtol": 0.005
+    },
+    "native_binding_area_gap_twice": {
+      "kind": "bound",
+      "value": 0.00033066123463432184,
+      "max": 0.001,
+      "basis": "chosen",
+      "note": "the areas must agree; set with the planning value known"
+    },
+    "native_binding_max_twice": {
+      "kind": "value",
+      "value": 1.1148237712456681,
+      "rtol": 0.005
+    },
+    "new_ideal_ratio": {
+      "kind": "value",
+      "value": 0.9954661396027619,
+      "rtol": 0.0005
+    },
+    "new_ratio": {
+      "kind": "value",
+      "value": 0.7596613956180024,
+      "rtol": 0.005
+    },
+    "new_area_ratio": {
+      "kind": "value",
+      "value": 0.6248345253818175,
+      "rtol": 0.005
+    },
+    "reuse_area_gap": {
+      "kind": "bound",
+      "value": 0.00029937608509489344,
+      "max": 0.02,
+      "basis": "chosen",
+      "note": "column against balance, three cases on the coarse grid of the default plan"
+    },
+    "reuse_stops_and_warnings": {
+      "kind": "exact",
+      "value": "[True, True, False, False, True]",
+      "note": "S = 0.9 raises, 30 times weaker warns; 120, 40, 300 mM: no, no, yes"
+    }
+  },
+  "quoted": {},
+  "breaks": {
+    "S_feed": [
+      "no shielding, sigma = 0"
+    ],
+    "K_native_feed": [
+      "no shielding, sigma = 0"
+    ],
+    "K_label_clean": [
+      "k_eq of the label 10 % too high"
+    ],
+    "area_time_native": [
+      "no shielding, sigma = 0",
+      "q per bead volume in the balance"
+    ],
+    "area_time_label": [
+      "no shielding, sigma = 0",
+      "q per bead volume in the balance"
+    ],
+    "inverse_S": [
+      "no shielding, sigma = 0"
+    ],
+    "native_loss_1in10": [
+      "no shielding, sigma = 0"
+    ],
+    "native_loss_1in100": [
+      "no shielding, sigma = 0"
+    ],
+    "S_window": [
+      "no shielding, sigma = 0"
+    ],
+    "ideal_ratio": [
+      "no shielding, sigma = 0",
+      "one label in 10 instead of 100",
+      "label 30 times weaker"
+    ],
+    "ideal_t_native": [
+      "no shielding, sigma = 0",
+      "one label in 10 instead of 100"
+    ],
+    "ideal_t_label": [
+      "no shielding, sigma = 0",
+      "one label in 10 instead of 100"
+    ],
+    "ideal_plateau": [
+      "no shielding, sigma = 0",
+      "one label in 10 instead of 100"
+    ],
+    "ideal_band_s": [
+      "no shielding, sigma = 0",
+      "one label in 10 instead of 100"
+    ],
+    "ideal_ratio_min": [
+      "no shielding, sigma = 0",
+      "one label in 10 instead of 100",
+      "label 30 times weaker"
+    ],
+    "ideal_ratio_1in10": [
+      "no shielding, sigma = 0"
+    ],
+    "ideal_ratio_1in1000": [
+      "no shielding, sigma = 0"
+    ],
+    "ideal_ratio_S30": [
+      "no shielding, sigma = 0"
+    ],
+    "K_label_clean_S30": [
+      "salt 2 % too high"
+    ],
+    "K_native_feed_S30": [
+      "no shielding, sigma = 0",
+      "salt 2 % too high"
+    ],
+    "rms_d_load": [
+      "no shielding, sigma = 0",
+      "film 1e-5 cm/s",
+      "film 1e-5 mm/s",
+      "velocity read as superficial"
+    ],
+    "rms_d_wash": [
+      "no shielding, sigma = 0",
+      "velocity read as superficial"
+    ],
+    "rms_g_load": [
+      "no shielding, sigma = 0",
+      "film 1e-5 cm/s",
+      "film 1e-5 mm/s",
+      "velocity read as superficial",
+      "label = native",
+      "label with the charge of the native protein"
+    ],
+    "rms_g_wash": [
+      "no shielding, sigma = 0",
+      "velocity read as superficial",
+      "label = native",
+      "label with the charge of the native protein"
+    ],
+    "area_label_5000s": [
+      "no shielding, sigma = 0",
+      "label = native"
+    ],
+    "free_sites_gap": [
+      "free sites after 3 Newton steps"
+    ],
+    "rms_rival_film14_disp2": [
+      "rival: film factor 2 without the second dispersion"
+    ],
+    "rms_film2_disp2": [
+      "rival: film factor 2 without the second dispersion"
+    ],
+    "rms_film_factor2": [
+      "factor 1.4 with twice the dispersion in the factor-2 test"
+    ],
+    "drawn_t50_native": [
+      "edge at 1.300 m"
+    ],
+    "drawn_t50_label": [
+      "edge at 1.300 m",
+      "no zero offset"
+    ],
+    "drawn_ratio": [
+      "no zero offset"
+    ],
+    "rms_edge_1300": [
+      "no zero offset"
+    ],
+    "rms_other_reading": [
+      "zero offset subtracted in the reading without it"
+    ],
+    "t50_native": [
+      "label = native",
+      "label with the charge of the native protein",
+      "film flux into the liquid 5 % too large (solver only)"
+    ],
+    "t50_label": [
+      "label = native",
+      "label with the charge of the native protein"
+    ],
+    "t50_ratio": [
+      "label = native",
+      "label with the charge of the native protein"
+    ],
+    "label_max": [
+      "label = native",
+      "label with the charge of the native protein"
+    ],
+    "label_max_window": [
+      "label = native",
+      "label with the charge of the native protein"
+    ],
+    "ratio_gap": [
+      "label = native",
+      "label with the charge of the native protein"
+    ],
+    "t50_native_gap": [
+      "label = native",
+      "label with the charge of the native protein",
+      "film flux into the liquid 5 % too large (solver only)"
+    ],
+    "t50_label_gap": [
+      "label = native",
+      "label with the charge of the native protein"
+    ],
+    "area_first_return": [
+      "label = native",
+      "label with the charge of the native protein"
+    ],
+    "area_ratio": [
+      "label = native",
+      "q per bead volume in the balance"
+    ],
+    "ratio_smallest_rise": [
+      "label = native in every column (ratio 1 on any grid)",
+      "only the dispersion is divided, by 10"
+    ],
+    "ratio_below_ideal": [
+      "label = native in every column (ratio 1 on any grid)"
+    ],
+    "t50_ratio_x4": [
+      "label = native in every column (ratio 1 on any grid)"
+    ],
+    "label_max_x4": [
+      "label = native in every column (ratio 1 on any grid)"
+    ],
+    "t50_ratio_div4": [
+      "label = native in every column (ratio 1 on any grid)"
+    ],
+    "label_max_div4": [
+      "label = native in every column (ratio 1 on any grid)"
+    ],
+    "t50_ratio_div16": [
+      "label = native in every column (ratio 1 on any grid)"
+    ],
+    "label_max_div16": [
+      "label = native in every column (ratio 1 on any grid)"
+    ],
+    "t50_ratio_x8": [
+      "the neighbouring column instead"
+    ],
+    "t50_ratio_x16": [
+      "the neighbouring column instead"
+    ],
+    "t50_native_x4": [
+      "the neighbouring column instead"
+    ],
+    "area_gap_x4": [
+      "q per bead volume in the balance"
+    ],
+    "area_gap_table1": [
+      "q per bead volume in the balance",
+      "film flux into the liquid 5 % too large (solver only)"
+    ],
+    "area_gap_div4": [
+      "q per bead volume in the balance"
+    ],
+    "area_gap_div16": [
+      "q per bead volume in the balance"
+    ],
+    "t50_native_div4": [
+      "velocity 2 % too high (at / 16 with label = native)"
+    ],
+    "t50_native_div16": [
+      "velocity 2 % too high (at / 16 with label = native)"
+    ],
+    "ratio_change_bead": [
+      "10 D_p for the salt only"
+    ],
+    "label_max_bead10": [
+      "10 D_p for the salt only"
+    ],
+    "t50_ratio_bead10": [
+      "10 D_p for the salt only"
+    ],
+    "ratio_change_film": [
+      "10 D_p in place of the film or the dispersion"
+    ],
+    "ratio_change_dispersion": [
+      "10 D_p in place of the film or the dispersion"
+    ],
+    "label_max_film10": [
+      "10 D_p in place of the film or the dispersion"
+    ],
+    "label_max_dispersion10": [
+      "10 D_p in place of the film or the dispersion"
+    ],
+    "t50_ratio_film10": [
+      "10 D_p in place of the film or the dispersion"
+    ],
+    "t50_ratio_dispersion10": [
+      "10 D_p in place of the film or the dispersion"
+    ],
+    "linear_variance_gap": [
+      "film term left out of the exact variance"
+    ],
+    "linear_order_exact": [
+      "film term left out of the exact variance",
+      "first-order upwind"
+    ],
+    "linear_mean_gap": [
+      "salt 1 % too high in the closed form"
+    ],
+    "axial_order_mean": [
+      "first-order upwind"
+    ],
+    "axial_order_max": [
+      "first-order upwind"
+    ],
+    "axial_order_late": [
+      "first-order upwind"
+    ],
+    "linear_order_self_native": [
+      "first-order upwind"
+    ],
+    "linear_order_self_label": [
+      "first-order upwind"
+    ],
+    "axial_order_in_window": [
+      "the order after the first 500 s judged by the same window"
+    ],
+    "native_binding_ratio_half": [
+      "the other diffusivity changed as well"
+    ],
+    "native_binding_ratio_twice": [
+      "the other diffusivity changed as well"
+    ],
+    "native_binding_max_twice": [
+      "the other diffusivity changed as well"
+    ],
+    "native_binding_area_gap_half": [
+      "the label's own binding"
+    ],
+    "native_binding_area_gap_twice": [
+      "the label's own binding"
+    ],
+    "new_ideal_ratio": [
+      "new case with the label of Table 1"
+    ],
+    "new_ratio": [
+      "new case with the label of Table 1"
+    ],
+    "new_area_ratio": [
+      "new case with the label of Table 1"
+    ],
+    "reuse_area_gap": [
+      "new case with the label of Table 1"
+    ],
+    "reuse_stops_and_warnings": [
+      "a label that binds 1.1 times less where S = 0.9 and 30 are tried"
+    ]
+  },
+  "rows": {
+    "defined": 32,
+    "recorded": 32
+  }
+}
