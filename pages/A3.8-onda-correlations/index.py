@@ -32,7 +32,7 @@
 # three quarters of the resistance in the gas), and with each printed constant made
 # 1 % larger, the exponent of the gas-side Reynolds number moves the height most:
 # 0.707 in place of 0.7 shortens the column by 2.8 %.** With a solute five times
-# less soluble the exponent of the liquid-side Schmidt number does. Doubling the exponent of the gas-side
+# less soluble, the exponent of the liquid-side Schmidt number moves it most. Doubling the exponent of the gas-side
 # Schmidt number moves the height by only 0.73 % here, because that number is near 1
 # for this gas. Whatever the prefactors, the exponents also cap the slope of
 # $\ln(k_L a)$ against $\ln L$ at 0.8, and two of the six slopes in the authors'
@@ -87,7 +87,7 @@
 # $k_L a$ and $k_G a$ data, from this work and from the literature, by it. Page 57
 # says that the exponent of $Re_L$ in eq. (2) "coincides with that derived on the
 # wetted area basis by Krevelen-Hoftijzer and Fujita-Hayakawa". The
-# introduction says it: *"Assuming that the wetted surface
+# introduction says of the authors' earlier papers: *"Assuming that the wetted surface
 # on packing pieces is identical with the gas-liquid interface, Onda et al.
 # presented the empirical equations of the gas and liquid-side mass transfer
 # coefficients…"*
@@ -663,8 +663,7 @@ print(f"      exponent   {JD_EXPONENT_NUMERIC:.6f} vs printed {E_JD_ONDA}   "
 
 # %% [markdown]
 # **What that 0.45 % is.** It is not experimental agreement and not a model test;
-# it is the paper's own arithmetic, redone. The gap is consistent with the authors
-# having rounded at an intermediate step; the cell below prints what the two obvious
+# it is the paper's own arithmetic, redone. The cell below prints what the two obvious
 # intermediate roundings give, and then what the printed 0.771 *would* require of
 # each constant taken alone. None of the four is implausible, so **no claim is made that anything is
 # mis-set**, this is reported so a reader can see the size of the discrepancy
@@ -698,7 +697,7 @@ alt["relative shift"] = alt["value that would give exactly 0.771"] / alt["printe
 display(alt.round(6))
 print("None of these is a plausible mis-reading of the page image, and the page")
 print("claims no mis-set constant. What the row for a_t D_p shows is that the")
-print("printed 3.4 is itself a rounding of 6(1-eps), which is the likeliest source.")
+print("printed 3.4 is itself a rounding of 6(1-eps), and that this rounding covers the gap.")
 JD_ATDP_FOR_0771 = float(alt.loc[alt["printed constant"] == "a_t D_p 3.4",
                                  "value that would give exactly 0.771"].iloc[0])
 print(f"\n   a_t D_p = {JD_ATDP_FOR_0771:.4f} reproduces 0.771 exactly; the paper prints 3.4,")
@@ -752,10 +751,11 @@ print(f"   worst |deviation| {EQ45_MAX_DEV_PCT:.2f} % (at a range end), "
 print(f"\nNULL BASELINE - what a constant j_D would achieve over the same range:")
 print(f"   j_D itself falls by a factor {EQ45_ONDA_SPAN:.2f} (Onda) and "
       f"{EQ45_SHUL_SPAN:.2f} (Shulman) across those two decades,")
-# a constant set at the geometric middle of the range, X = sqrt(XLO * XHI), on eq. (4)
+# a constant equal to eq. (4) at the geometric middle of the range
+X_MID = float(np.sqrt(XLO * XHI))
 CONST_JD_LOW_PCT = float(100.0 * (1.0 - 1.0 / np.sqrt(EQ45_ONDA_SPAN)))    # too low at XLO
 CONST_JD_HIGH_PCT = float(100.0 * (np.sqrt(EQ45_ONDA_SPAN) - 1.0))         # too high at XHI
-print(f"   so a single constant set at the middle of the range is {CONST_JD_LOW_PCT:.0f} % too low")
+print(f"   so a single constant equal to eq. (4) at X = {X_MID:.0f} is {CONST_JD_LOW_PCT:.0f} % too low")
 print(f"   at X = {XLO:.0f} and {CONST_JD_HIGH_PCT:.0f} % too high at X = {XHI:.0f}, against "
       f"{EQ45_DEV_LO_PCT:+.0f} % and {EQ45_DEV_HI_PCT:+.0f} % between the two correlations.")
 print(f"\nA comparison with a correlation of data from another experiment,")
@@ -1379,8 +1379,9 @@ print(f"{NORMAN} is {100 * (1 - NORMAN / E_RE_LW):.1f} % below 2/3.")
 #
 # The elasticity table is a two-route check as well: the analytic chain rule
 # against central differences on $Z$, and against the same differences pushed
-# through the column solve. It fails if the chain rule or the differencing is wrong. It does not test
-# `OndaSet`: both routes call it, so a wrong coefficient there moves both.
+# through the column solve. It fails if the chain rule or the differencing is wrong,
+# or if `OndaSet` has a wrong group or the wrong area in eq. (2). It does not test the
+# values of the constants: both routes use the same ones.
 #
 # ### V4: what the column check is, and what it is not
 #
@@ -1893,8 +1894,8 @@ print(f"\nclaims no row fails: {missing if missing else 'none'}")
 #    no error bars, where the paired comparisons above separate neither the ceiling
 #    from the no-coupling null nor a fitted constant from the ceiling.
 # 6. **The illustrative operating point.** Air, water, 25 °C and $\sigma_c/\sigma$
-#    = 0.85 are page choices. The elasticities of the three prefactors can be
-#    re-scaled with the two printed numbers $f_G$ and $\varphi$. Those of the
+#    = 0.85 are page choices. The elasticities of the three prefactors
+#    follow from $f_G$ and $\varphi$ at the new point. Those of the
 #    exponents also need the logarithm of their group at the new point, so re-run
 #    them. No break row can test a choice.
 
@@ -1947,8 +1948,8 @@ the signature.
    than 1/2"" for saddles (page 61). For 1/2-in spheres the paper suggests 2.00 for
    vaporization (page 60), while its absorption points lie on the 5.23 line (Fig. 3).
    For vaporization the paper keeps 5.23 (Fig. 7). That figure holds 15-mm rings and
-   1/2-in saddles but no smaller ring, and its 1/2-in saddle points lie roughly 25 to
-   50 % below the line (read from the figure).
+   1/2-in saddles but no smaller ring. The points of both lie mostly below the line,
+   those of the 1/2-in saddles by roughly 25 to 50 % (read from the figure).
    At the illustrative duty the branch is worth a factor
    **`branch_Z_factor`** on packed height, less than the factor `branch_factor` on the constant itself because the liquid film
    does not move with it. On a gas-film-controlled duty the two coincide.
@@ -1975,9 +1976,9 @@ occured"*; the paper compares no absorber height. Those bands are the authors' o
 assessments, on their own and other authors' data; and they do not hold for
 every packing. In Fig. 7 nearly all points of 1.5-in Raschig rings lie above the +30 %
 line and those of 1/2-in spheres below the -30 % line, and many points of Figs. 1, 2
-and 3 lie outside their bands as well. In Fig. 8 the benzene–toluene columns on
-15-mm rings do not keep the height band either, although they are shorter than 1 m:
-about half of the points of the 54-cm column give about 29 to 33 cm, and two of the
+and 3 lie outside their bands as well. In Fig. 8 the 54-cm and the 4-cm
+benzene–toluene column on 15-mm rings do not keep the height band either, although
+they are shorter than 1 m: about half of the points of the 54-cm column give about 29 to 33 cm, and two of the
 five points of the 4-cm column give nearly 8 cm (read from the figure).
 
 **And the finding a reuser most needs.** The exponent set caps

@@ -10,8 +10,8 @@ gas-side mass transfer coefficients of a packed column in three correlations.
 **In the page's absorber (air and water on 1-in spheres, a soluble solute with
 three quarters of the resistance in the gas), and with each printed constant made
 1 % larger, the exponent of the gas-side Reynolds number moves the height most:
-0.707 in place of 0.7 shortens the column by 2.8 % <!-- claim: largest_1pct_reldev -->.** With a solute five times less soluble the exponent of the
-liquid-side Schmidt number does. Doubling the exponent of the gas-side
+0.707 in place of 0.7 shortens the column by 2.8 % <!-- claim: largest_1pct_reldev -->.** With a solute five times less soluble, the exponent of the
+liquid-side Schmidt number moves it most. Doubling the exponent of the gas-side
 Schmidt number moves the height by only 0.73 % <!-- claim: e_ScG_doubled_reldev --> here, because that number is near 1
 for this gas. Whatever the prefactors, the exponents also cap the slope of
 $\ln(k_L a)$ against $\ln L$ at 0.8 <!-- claim: window_hi -->, and two of the six slopes in the authors'
@@ -159,14 +159,18 @@ identity and the exponent window are `sympy` and `numpy` and owe pymrm nothing.
   the closed form in place of the column; it comes from the step of the central
   difference.
 - 2026-12-25: said the elasticity check "fails if either the derivation or `OndaSet` is
-  wrong". It does not test `OndaSet`: both routes call it, so a wrong coefficient there
-  moves both.
+  wrong". It fails for a wrong group or the wrong area in `OndaSet`, but not for a wrong
+  value of a constant: both routes use the same values.
 - 2026-12-25: said a molar velocity "would move it by a molecular weight, a factor of
   about 29 for air". The usual molar form of `j_D` is the same quantity and gives the
   same number; a factor of that size comes only from mixing kg and kg-mole.
 - 2026-12-25: said an exponent "counts most of the printed constants" without a scale.
   The ranking holds when each printed constant is made one percent larger. Per unit of
   exponent the page's own table ranks the Froude exponent first.
+- 2026-12-25: said a constant `j_D` is off by about 100 % at each end of the range. Set
+  at X = 1000 it is 50 % too low at X = 100 and 100 % too high at X = 10000.
+- 2026-12-25: called the rounding of the printed 3.4 the "likeliest source" of the gap
+  between 0.7744 and 0.771. The page shows only that this rounding covers the gap.
 
 ## Rebuilding
 
