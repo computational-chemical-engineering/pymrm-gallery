@@ -34,9 +34,10 @@ acquisition:
     at 90 C; K_c2
     corresponds to pKa2 = 10.14; k_OH agrees with the 25 C literature value
     extrapolated to 363 K with a ~55 kJ/mol activation energy plus the ionic
-    strength correction the paper cites from Savage et al. (1980); k_2(HDA)
-    = 1581 is consistent with the paper's own correlation (11) evaluated with
-    a pKa near 10.9.
+    strength correction the paper cites from Savage et al. (1980); k_2 = 1581
+    (HDA) and 214 (DEA) are both 4.09 <!-- claim: k2_over_eq11 --> times
+    correlation (11) at the pKa of the printed K_p (9.50 and 7.50). The paper
+    takes them to vary with the ionic strength in proportion to k_OH (p. 2737).
   operator: "Claude (builder agent), maintainer review pending"
   date: 2026-07-31
   estimated_error: "transcription believed exact (3 significant figures as printed)"

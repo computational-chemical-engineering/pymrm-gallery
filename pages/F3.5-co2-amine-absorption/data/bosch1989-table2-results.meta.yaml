@@ -15,12 +15,13 @@ conditions:
   system: "CO2 into 2000 mol/m3 K2CO3, unpromoted and with 600 mol/m3 DEA or HDA"
   note: >
     PROVENANCE TIER 6. These are the outputs of the authors' own numerical
-    model (the Versteeg et al. 1989/1990 method), NOT measurements. The only
-    experimental numbers in the paper are the approximate promotion factors of
-    Savage et al. (1984), whose glyphs print in this scan as "+-4" (DEA) and
-    "+-6" (HDA) and are almost certainly "~4" and "~6"; they are used only in
-    that weak sense.
-    Subscript u = unpromoted. E is the enhancement factor J/(k_L (c_i - c_b)),
+    model (the Versteeg et al. 1989/1990 method), NOT measurements. The paper has
+    no measurements of its own; its Table 3 sets the experimental promotion
+    factors of Savage et al. (1984) beside its numerics, printed as "+-4" (DEA)
+    and "+-6" (HDA) and read here as about 4 and about 6, a weak sense in which
+    they are used.
+    Subscript u = unpromoted. E is the enhancement factor, read with the usual
+    definition J/(k_L (c_i - c_b)) because the paper prints no formula for it;
     F the promotion factor J_promoted/J_unpromoted.
 
 acquisition:
@@ -42,7 +43,7 @@ acquisition:
   estimated_error: "transcription believed exact (3 significant figures as printed)"
 
 columns:
-  - {name: alpha, unit: "-", description: "carbonate-to-bicarbonate conversion (loading), as printed"}
+  - {name: alpha, unit: "-", description: "liquid loading, mol CO2 per mol primary absorbent (read here as K2CO3)"}
   - {name: p_co2_kpa, unit: kPa, description: "CO2 partial pressure"}
   - {name: J_u, unit: "mol m-2 s-1", description: "absorption flux, unpromoted solution"}
   - {name: E_u, unit: "-", description: "enhancement factor, unpromoted solution"}
