@@ -5,7 +5,7 @@ Autothermal reforming of methane (steam and a little oxygen) in an adiabatic pac
 - **Structures:** `S3` (steady dispersed bed), `S10` (adiabatic equilibrium as an algebraic system)
 - **Reference:** T. P. Tiemersma, C. S. Patil, M. van Sint Annaland and J. A. M. Kuipers, Chem. Eng. Sci. 61, 1602-1616 (2006), doi `10.1016/j.ces.2005.10.004` (journal page = PDF page + 1601). Limit of the membrane: Gallucci et al., Top. Catal. 51 (2008), part 1, p. 134, and part 2, p. 155; Medrano et al., Int. J. Hydrogen Energy 39 (2014), p. 4734.
 - **Data:** Figs. 7, 9, 10, 12 and 13, digitised from vector graphics: model curves of the paper, no measurements. NIST data from page `D3.8`. Independent check values. Each file has a provenance sidecar.
-- **Status:** planned in `models.yaml` (set to published at publication)
+- **Status:** published in `models.yaml`
 - **Runtime:** see `meta.yaml` `runtime_seconds`
 
 ## Finding

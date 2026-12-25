@@ -4791,7 +4791,7 @@ models:
       Read in full from the page images; the text layer is scrambled. The pore diffusivity, the bed density, the
       equilibrium constants and the constants of the apparent law are not printed as numbers. The five
       measured outlets of Table 1 are the only measurements read as printed numbers; Fig. 4, a measured axial profile, is not used.
-    related: [C2.1, D3.1, C2.5, B1.1, D3.8]
+    related: [C2.1, D3.1, C2.5, B1.1, D3.8, H1.11]
 
   - id: C2.3
     slug: dyson-simon-ammonia
@@ -6104,7 +6104,7 @@ models:
       and equilibrium constants. The comparisons also use C2.1's equilibrium correlation and an SVNA enthalpy band. The comparison is with the authors' simulated outlets; no measured data are
       judged.
     page: pages/D3.8-degroote-froment-cpox-adiabatic-reformer/
-    related: [D3.1, C2.1, I1.9, D3.7, D3.5, J3.27]
+    related: [D3.1, C2.1, I1.9, D3.7, D3.5, J3.27, H1.11]
 
   - id: D3.9
     slug: korsten-hoffmann-hds-trickle-bed
@@ -7814,7 +7814,7 @@ models:
       container: "AIChE Journal 33(9) 1576–1578"
       doi: 10.1002/aic.690330921
     data: {tier: 2, method: stated in text, status: complete}
-    related: [H1.1, H1.5, H1.7, H1.15, F2.3, D2.2]
+    related: [H1.1, H1.5, H1.7, H1.15, F2.3, D2.2, H1.11]
 
   - id: H1.5
     slug: tsotsis-packed-bed-membrane-reactor
@@ -7873,7 +7873,7 @@ models:
       container: "Chemical Engineering Science 92, 40-66"
       doi: 10.1016/j.ces.2013.01.008
     data: {tier: 4, method: digitised, status: complete}
-    related: [H1.1, H1.3, H1.4, H1.7, H1.15, D1.1]
+    related: [H1.1, H1.3, H1.4, H1.7, H1.15, D1.1, H1.11]
 
   - id: H1.7
     slug: solution-diffusion
@@ -8144,7 +8144,8 @@ models:
       the level at which the bed settles, the adiabatic equilibrium temperature of the feed, which no bare
       length lowers and which rises with pressure.
     section: H
-    status: planned
+    status: published
+    page: pages/H1.11-tiemersma-autothermal-membrane-reformer/
     tier: T2
     priority: P1
     structures: [S3, S10]
@@ -8187,7 +8188,7 @@ models:
       and scored. Of the membrane it prints permeances only. The permeate is pure hydrogen at one fixed
       pressure, so there is no
       second domain (no S7).
-    related: [H1.1, H1.3, H1.4, H1.6, C2.3]
+    related: [H1.1, H1.3, H1.4, H1.6, C2.3, H1.11]
 
   - id: H2.2
     slug: coker-hollow-fibre-stage-count
@@ -11574,7 +11575,7 @@ models:
     pymrm_api: [newton, checks.find_roots, checks.check_jacobian]
     data: {tier: 6, method: table, status: complete}
     page: pages/I1.9-sorption-enhanced-reforming/
-    related: [C2.1, I1.2, I1.3, D2.6]
+    related: [C2.1, I1.2, I1.3, D2.6, H1.11]
   - id: I1.30
     slug: steam-rinse-co2-peak
     title: "The steam rinse of a sorption-enhanced shift column: in the model, steam uptake raises the CO2 peak more than displacement does"
