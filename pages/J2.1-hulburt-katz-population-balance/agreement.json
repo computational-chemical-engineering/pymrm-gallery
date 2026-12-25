@@ -23,7 +23,7 @@
     },
     "v2_order_min": {
       "kind": "bound",
-      "value": 0.9994798911353512,
+      "value": 0.999479891339555,
       "min": 0.9,
       "max": 1.1,
       "basis": "theory",
@@ -46,7 +46,7 @@
     },
     "v2_m0_invariant": {
       "kind": "bound",
-      "value": 4.474797527524594e-13,
+      "value": 9.274998127285619e-13,
       "max": 1e-11,
       "basis": "identity",
       "note": "the total number is an invariant of the scheme up to round-off"
@@ -72,7 +72,7 @@
     },
     "v2_richardson_gap": {
       "kind": "bound",
-      "value": 2.4655256259895564e-06,
+      "value": 2.4655362971178513e-06,
       "max": 1e-05,
       "basis": "chosen",
       "note": "the Richardson value within 1e-5 of the exact moment (planning run: 4e-12 to 2.5e-6)"
@@ -104,7 +104,7 @@
     },
     "v4_tail_fraction_max": {
       "kind": "bound",
-      "value": 1.6882327318433204e-32,
+      "value": 1.6882327318434242e-32,
       "max": 1e-12,
       "basis": "chosen",
       "note": "at most 1e-12 of any moment beyond the outer end"
@@ -243,12 +243,22 @@
       "value": 5.249045136178188,
       "min": 5.2,
       "basis": "chosen",
-      "note": "the lower end of the statement that the consistency check overstates the miss at least 5.2-fold"
+      "note": "the lower end of the statement that the consistency check is at least 5.2 times the first-moment miss"
     },
     "r4_chk2_ratio_limit": {
       "kind": "value",
       "value": 5.248655564138286,
       "rtol": 1e-08
+    },
+    "r4_chk2_over_mu3_miss_min": {
+      "kind": "value",
+      "value": 1.0156628117828987,
+      "rtol": 0.0001
+    },
+    "r4_chk2_over_mu3_miss_max": {
+      "kind": "value",
+      "value": 1.285716137756453,
+      "rtol": 0.0001
     },
     "r4_tau_cross": {
       "kind": "value",
@@ -348,11 +358,20 @@
     "r4_stab_in_band": [
       "17"
     ],
+    "r4_stab_ratio_min": [
+      "0.556"
+    ],
     "r4_chk2_over_count": [
       "17"
     ],
     "r4_chk2_ratio_min": [
       "at least 5.2"
+    ],
+    "r4_chk2_over_mu3_miss_min": [
+      "1.02"
+    ],
+    "r4_chk2_over_mu3_miss_max": [
+      "1.29"
     ],
     "r4_tau_cross": [
       "277.5"
@@ -509,6 +528,14 @@
     ],
     "r4_chk2_ratio_limit": [
       "one-size closure mu_(-1) = mu0^2/mu1 in place of Eq 3.12"
+    ],
+    "r4_chk2_over_mu3_miss_min": [
+      "one-size closure mu_(-1) = mu0^2/mu1 in place of Eq 3.12",
+      "consistency checks fed the exact moments"
+    ],
+    "r4_chk2_over_mu3_miss_max": [
+      "one-size closure mu_(-1) = mu0^2/mu1 in place of Eq 3.12",
+      "consistency checks fed the exact moments"
     ],
     "v1_closure_gap": [
       "Eq A.13 as printed"
