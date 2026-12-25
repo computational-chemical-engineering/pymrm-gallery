@@ -8134,6 +8134,30 @@ models:
     data: {tier: 2, method: table}
     related: [H1.1, H1.2, H1.7, B1.1, J3.4]
 
+  - id: H1.11
+    slug: tiemersma-autothermal-membrane-reformer
+    title: "Tiemersma et al. (2006): a bare inlet keeps a palladium membrane out of the hot spike, not below the temperature at which the bed settles"
+    description: >
+      Methane reforming with steam and oxygen in an adiabatic packed bed with a palladium membrane wall. The
+      model of the paper, in one dimension with axial dispersion, separates two reasons why the bed can be too hot for the
+      membrane: a spike of a few millimetres at the inlet, which a bare inlet avoids at little cost, and
+      the level at which the bed settles, the adiabatic equilibrium temperature of the feed, which no bare
+      length lowers and which rises with pressure.
+    section: H
+    status: planned
+    tier: T2
+    priority: P1
+    structures: [S3, S10]
+    phases: [gas-solid]
+    reference:
+      authors: ["Tiemersma, T. P.", "Patil, C. S.", "van Sint Annaland, M.", "Kuipers, J. A. M."]
+      year: 2006
+      container: "Chemical Engineering Science 61, 1602-1616"
+      doi: 10.1016/j.ces.2005.10.004
+    pymrm_api: [construct_grad, construct_div, interp_cntr_to_stagg, NumJac, newton, checks.find_roots, checks.check_jacobian]
+    data: {tier: 6, method: digitised, status: complete}
+    related: [H1.4, H1.6, H1.15, D3.8, C2.2, I1.9]
+
   - id: H1.15
     slug: cechetto-ammonia-membrane-reactor
     title: "Cechetto et al. (2021): hydrogen recovery from ammonia in a Pd-Ag membrane reactor, against the limit set by the pressure ratio"

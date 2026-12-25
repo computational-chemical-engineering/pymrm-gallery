@@ -1,0 +1,29 @@
+dataset_id: check-values
+title: "Independent check values for the page's functions (thermochemistry, rates, flux, equilibrium, the level, plug flow, the bed with dispersion)"
+status: complete
+source:
+  authors: ["Tiemersma, T. P.", "Patil, C. S.", "van Sint Annaland, M.", "Kuipers, J. A. M."]
+  year: 2006
+  title: "Modelling of packed bed membrane reactors for autothermal production of ultrapure hydrogen"
+  container: "Chemical Engineering Science 61, 1602-1616"
+  doi: 10.1016/j.ces.2005.10.004
+  access: >
+    The equations and constants are those of the paper: Tables 1 and 2 (pp. 1604, 1605), Tables 3 to 5 (p. 1606),
+    Table 7 (p. 1608). Enthalpies and equilibrium constants are from the NIST WebBook (Shomate rows of page D3.8). The
+    values are computed from these by a second route, not read from the paper.
+  licence: "computed values (no text, figure or page image reproduced)"
+acquisition:
+  method: computed by a second route, not by the page
+  resolution: "12 significant digits; each row's rtol is the agreement the page must reach"
+  operator: "Claude Opus 5.6 (assisted): the plan agent's script h111_check_values.py (numpy and scipy: nested bracketing for the equilibrium, Radau and BDF for plug flow, own finite volumes with Richardson limits from 160 and 320 cells, solve_bvp for the first 30 mm; no pymrm, no page code), 2026-12-25"
+  date: 2026-12-25
+  estimated_error: "none beyond floating point for the algebraic rows; 1e-4 relative allowed on the rows of the dispersed bed"
+conditions: >
+  Base case of Table 7 with the page's choices (bed conductivity 0.4 W/(m K), molecular dispersion 1.6e-4 m2/s, linear
+  pressure). Rows named collocation_30mm_* and plug_* are routes of another kind; bare_*, mem_*, iso_*, stage1of* and
+  O2_0.35_* come from finite volumes with the same face values as the page and guard the transcription.
+notes: "86 rows; the script's output, unchanged."
+columns:
+  - {name: name, unit: "-", description: "quantity; units as in the row name"}
+  - {name: value, unit: "-", description: "value computed by the second route"}
+  - {name: rtol, unit: "-", description: "relative tolerance the page must meet"}

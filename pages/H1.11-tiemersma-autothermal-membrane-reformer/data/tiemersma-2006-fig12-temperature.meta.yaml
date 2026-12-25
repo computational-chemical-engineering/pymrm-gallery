@@ -1,0 +1,38 @@
+dataset_id: tiemersma-2006-fig12-temperature
+title: 'Fig. 12 of Tiemersma et al. (2006): temperature with oxygen fed in 3 or 10 stages, whole tube'
+status: complete
+source:
+  authors:
+  - Tiemersma, T. P.
+  - Patil, C. S.
+  - van Sint Annaland, M.
+  - Kuipers, J. A. M.
+  year: 2006
+  title: Modelling of packed bed membrane reactors for autothermal production of ultrapure hydrogen
+  container: Chemical Engineering Science 61, 1602-1616
+  doi: 10.1016/j.ces.2005.10.004
+  access: Publisher PDF held outside the repository, lawful access. No PDF and no page image is stored in this repository.
+  licence: all rights reserved (facts extracted; no figure or page image is reproduced)
+acquisition:
+  method: digitised
+  figure: Fig. 12, journal page 1611 (PDF page 10)
+  tool: poppler pdftocairo -svg and digitise_tiemersma2.py (numpy)
+  resolution: vector graphics, no pixels; coordinates to 0.001 pt
+  procedure: The figure is vector graphics; the nodes of the drawn curves are read from the path data and scaled with a
+    straight line through the printed axis ticks. Nodes that straight lines between their neighbours return are left out.
+    No model value used. The script is kept outside the repository.
+  operator: Claude Opus 5.6 (assisted)
+  date: '2026-12-25'
+  estimated_error: '0.2 K (thinning) plus a line width of about 1 K; 0.0002 m'
+  completeness: 'both staged curves over the whole tube; nodes thinned within 0.2 K'
+conditions: 'Table 7 base case, adiabatic membrane reactor, oxygen in 3 or 10 equal parts. MODEL curves of the paper, not measurements.'
+columns:
+- name: curve
+  unit: '-'
+  description: 3_stages or 10_stages
+- name: z_m
+  unit: 'm'
+  description: axial position
+- name: T_K
+  unit: 'K'
+  description: temperature
