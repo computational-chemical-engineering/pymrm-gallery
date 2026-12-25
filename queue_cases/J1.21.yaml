@@ -1,11 +1,15 @@
 id: J1.21
 section: J
-title: CO2/H2 adsorption on activated carbon, pre-combustion PSA
 catalog_reference: Casas et al., Adsorption 18 (2012)
-priority: P1
 tier: T2
-structures: S4+S5+S7
 status: needs-paper
+title: What a lab column's wall adds to the CO2 capacity of activated carbon (Casas et al. 2012)
+source_decision: 'DECIDED BY THE PLANNER 2026-12-25 FROM PAGE IMAGES (300 PPI) AND THE VECTOR PATHS OF THE FIGURES. ORIGIN: ADSORPTION 18 (2012) 143-161
+  [PAGE = PDF + 142]. SECOND: SEP. PURIF. TECHNOL. 104 (2013) 183-192 [PDF + 182], THE ADIABATIC USE OF THE SAME MODEL. THIRD: ADSORPTION 18 (2012) 49-65 [PDF + 48], ISOTHERMS AND
+  BINARY POINTS. PRINTED: EQS 1-19, TABLES 2-4, TABLE 5 (24 SIMULATED ROWS). VECTOR FIGURES: 21 RUNS, FIVE THERMOCOUPLES. NOT PRINTED: GAS HEAT CAPACITIES, PIPING VOLUME, GRID, LENGTH IN RE;
+  THE PRINTED NUSSELT EXPRESSION GIVES H_L 80 TIMES THE VALUE THE DRAWN LINES NEED. STRUCTURES S4 S5 S7 S10, PRIORITY P2.'
+structures: S4+S5+S7+S10
+priority: P2
 reference:
   authors:
   - Casas, N.
@@ -13,20 +17,13 @@ reference:
   - Pini, R.
   - Mazzotti, M.
   year: 2012
-  title: 'Fixed bed adsorption of CO2/H2 mixtures on activated carbon: experiments
-    and modeling'
+  title: 'Fixed bed adsorption of CO2/H2 mixtures on activated carbon: experiments and modeling'
   container: Adsorption 18 143-161
   doi: 10.1007/s10450-012-9389-z
 paper:
-  on_disk: null
-  open_access: true
-  checked: '2026-12-13'
-blocker:
-  kind: paper
-  question: ''
-  detail: 'PDF not on disk; requested from zotero on 2026-12-13 (TR09 browser route).
-    Details and all references: docs/catalog-extension-2026-12.yaml.'
-  artifacts: []
-notes: 'Catalogue extension 2026-12-13. Data availability judged from abstracts: confirm
-  the paper prints its equations and data before building.'
-updated: '2026-12-13'
+  on_disk: /home/eajfpeters/Zotero/data/storage/T8MSPR3K/Casas - 2012 - Fixed bed adsorption of CO2 H2 mixtures on activated carbon experiments and mode.pdf
+  open_access: null      # the case file says true; not verified on the document
+  checked: '2026-12-25'
+blocker: null
+notes: 'Also Casas, Schell, Joss, Mazzotti (2013), doi 10.1016/j.seppur.2012.11.018; Schell, Casas, Pini, Mazzotti (2012), doi 10.1007/s10450-011-9382-y.'
+updated: '2026-12-25'
