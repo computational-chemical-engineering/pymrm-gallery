@@ -1,0 +1,38 @@
+dataset_id: tiemersma-2006-fig10-selectivity-yield
+title: 'Fig. 10 of Tiemersma et al. (2006): CO selectivity and hydrogen per methane reacted, adiabatic'
+status: complete
+source:
+  authors:
+  - Tiemersma, T. P.
+  - Patil, C. S.
+  - van Sint Annaland, M.
+  - Kuipers, J. A. M.
+  year: 2006
+  title: Modelling of packed bed membrane reactors for autothermal production of ultrapure hydrogen
+  container: Chemical Engineering Science 61, 1602-1616
+  doi: 10.1016/j.ces.2005.10.004
+  access: Publisher PDF held outside the repository, lawful access. No PDF and no page image is stored in this repository.
+  licence: all rights reserved (facts extracted; no figure or page image is reproduced)
+acquisition:
+  method: digitised
+  figure: Fig. 10, journal page 1610 (PDF page 9)
+  tool: poppler pdftocairo -svg and digitise_tiemersma2.py (numpy)
+  resolution: vector graphics, no pixels; coordinates to 0.001 pt
+  procedure: The figure is vector graphics; the nodes of the drawn curves are read from the path data and scaled with a
+    straight line through the printed axis ticks. Nodes that straight lines between their neighbours return are left out.
+    No model value used. The script is kept outside the repository.
+  operator: Claude Opus 5.6 (assisted)
+  date: '2026-12-25'
+  estimated_error: '0.001 in selectivity, 0.005 in H2 per CH4 reacted; the right axis has numbers without tick marks and its top is taken as 3'
+  completeness: 'four curves; nodes thinned within 0.0002 (selectivity) and 0.001 (H2 per CH4)'
+conditions: 'Table 7 base case, adiabatic, 400 x 12 cells. MODEL curves of the paper, not measurements.'
+columns:
+- name: curve
+  unit: '-'
+  description: PB (packed bed) or PBMR (membrane reactor), SCO or H2 per CH4 reacted
+- name: z_over_L
+  unit: '-'
+  description: axial position over the length 0.6 m
+- name: value
+  unit: '-'
+  description: CO selectivity, or mol H2 per mol CH4 reacted

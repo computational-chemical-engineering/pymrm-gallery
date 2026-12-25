@@ -11,13 +11,15 @@ feed. Kunii and Levenspiel's 1968 model describes this with one fitted parameter
 the effective bubble diameter. **If the bubbles hold no catalyst, the model gives
 a first-order reaction a conversion limit that is set by the bed and its gas
 exchange and not by the catalyst: 99.1 % <!-- claim: ceiling_conversion_db37 -->
-for the ozone bed of their worked example, with 3.7 cm bubbles.** With solids in
-the bubbles there is no such limit: at 0.001 and 0.01 volumes of solids per volume
-of bubble, the ends of the paper's range, that value is passed when the rate group
-(rate constant times solids volume over gas flow) reaches
+for the ozone bed of their worked example, with 3.7 cm bubbles, and
+94.5 % <!-- claim: ceiling_conversion_db50 --> with 5.0 cm, the size
+whose curve in the paper lies near most of the faster runs of Kobayashi and Arai.**
+With solids in the bubbles there is no such limit: at the ends of the paper's range
+for the volume of solids per volume of bubble, the limit of the 3.7 cm bubbles is passed when the rate group (rate constant times solids volume
+over gas flow) reaches
 372 <!-- claim: limit_passed_Km_gb001 --> and
 109 <!-- claim: limit_passed_Km_gb01 -->, far beyond the 8 at which the paper's
-figure for this bed ends. This page reproduces the numbers of the three worked
+figure for this bed ends. This page reproduces the numbers of the worked
 examples, evaluates the paper's fast-reaction limit for that bed, and then puts
 back the gas flow in the cloud and the emulsion that the model neglects.
 
@@ -31,7 +33,7 @@ back the gas flow in the cloud and the emulsion that the model neglects.
 | --- | --- |
 | `index.py` | the page source (jupytext percent format), paired with `index.ipynb`. Edit this, not the notebook |
 | `index.ipynb` | the executed page |
-| `model.py` | the closed form (equations 2 to 57), `BubblingBed` (the three-region distributed model on pymrm operators) and `extended_exact` (its eigenmode solution) |
+| `model.py` | the closed form (equations 2 to 5, 7, 9 to 12, 15, 17, 45, 46, 48 to 51 and 54 to 56) and the chains of appendices A and B (equations 1, 27, 38 with 10, 11 and 51), `BubblingBed` (the three-region distributed model on pymrm operators) and `extended_exact` (its eigenmode solution) |
 | `test_model.py` | fast offline checks of `model.py` |
 | `agreement.json` | every number the page states, with how CI checks it |
 | `meta.yaml` | page metadata |
@@ -91,17 +93,33 @@ bubble size only at one `K_m`: the `d_b` it needs runs from
 5.00 <!-- claim: equivalent_db_max --> cm at `K_m = 0.5` to
 3.85 <!-- claim: equivalent_db_min --> cm at `K_m = 8`.
 
+With 3.7 cm bubbles the fraction also rises without recycled emulsion gas. With the
+emulsion at rest, no recycle, and only `u_mf` through cloud and wake, the rise is
+6.3 % <!-- claim: rest_change_Km05 --> at `K_m` = 0.5,
+12.1 % <!-- claim: rest_change_Km4 --> at 4 and
+10.5 % <!-- claim: rest_change_Km8 --> at 8, against
+7.2 % <!-- claim: extension_min_change -->, 14.6 % <!-- claim: extension_max_change --> and
+10.6 % <!-- claim: extension_exact_change_Km8 --> with it. At `K_m` = 0.5 its size is
+close to that of equation 54 with all of `u_0` in the bubble stream, which lies
+7.5 % <!-- claim: eq54_all_gas_in_bubbles_change_Km05 --> higher; at 8 that change is
+37.9 % <!-- claim: eq54_all_gas_in_bubbles_change_Km8 -->, far more than the rise. With the emulsion
+velocity of equations 5 and 7 the three flows add up to
+9.7 % <!-- claim: paper_ve_sum_excess --> more than `u_0`; the extra gas carries no
+reactant, and the fraction of the fed reactant that leaves unconverted lies
+10.0 % <!-- claim: extension_paper_ve_fed_min_change --> to
+21.6 % <!-- claim: extension_paper_ve_fed_max_change --> higher than equation 54's.
+
 ## Three printed slips in the appendices
 
 **Appendix C** prints `u_0 = (6.6 + 9.9 + 13.2 + 20)/5 = 13.2 cm/sec`, four terms
 divided by five. The result 13.2 is used in every later step and is confirmed by
-the paper's own `u_b = 13.2 − 2.1 + 42.8 = 53.9`, so the value is not in doubt; a
-term was dropped in typesetting. The legend of figure 9 lists a fifth velocity,
+the paper's own `u_b = 13.2 − 2.1 + 42.8 = 53.9`, so the value is not in doubt;
+the printed sum has one term less than its divisor. The legend of figure 9 lists a fifth velocity,
 16.5 cm/s, and prints 12.3 where its own `u_0/u_mf` = 6.28 needs 13.2. The value 13.2 is used as printed.
 
 **Appendix C** also prints `K_r = 1.32 𝒦_m/[(1 − 0.45)(34)] = 0.706 𝒦_m`. The
-result needs 13.2, the value of `u_0`, so the decimal point is misplaced in the
-numerator. The dataset stores the result 0.706.
+result needs 13.2, the value of `u_0`, where the numerator has
+1.32. The dataset stores the result 0.706.
 
 **Appendix B** prints `(1 − ε_f)(u_0 + 5.8) = 8.70` where its own stated
 `ε_mf = 0.50` and `u_br` give a smaller number. The printed final answer follows
@@ -117,11 +135,12 @@ render.
 
 ## No experimental data, deliberately
 
-The paper's measurements are in figures 3, 5, 7, 8 and 9, all scatter plots. On
-figure 9, three velocity series against a common set of model curves, the markers
-at low `𝒦_m` overlap into a solid mass in which individual centres cannot be
-located, and the three glyphs are not reliably separable there either. The
-extraction is staged for maintainer review under `queue_cases/E2.1/review/` and is
+The paper compares the model with measurements in figures 3, 5, 7, 8 and 9, and
+figure 4 shows measured heat-transfer data. On figure 9, three velocity series
+against a common set of model curves, the markers at low `𝒦_m` overlap and their
+centres cannot be located, and the three glyphs are not reliably separable there
+either; the markers at higher `𝒦_m` stand apart. The paper finds that its curves fit
+figure 9 "extremely well" (p. 489). This page does not test that. The extraction is staged for maintainer review under `queue_cases/E2.1/review/` and is
 **not** on this page.
 
 ## The fast-reaction limit
@@ -134,15 +153,58 @@ K_f_max = K_bc L_f/u_b = K_bc(d_b) (1 − ε_m) L_m / [(1 − ε_mf) u_br(d_b)]
 ```
 
 without a rate constant, and at a fixed bubble size without `u_0`. For the
-appendix C bed that is 99.13 % <!-- claim: ceiling_conversion_db37 --> conversion.
-With `γ_b > 0` there is no limit, because `γ_b K_r` keeps growing: the same bed
-passes that value at `K_m` = 372 <!-- claim: limit_passed_Km_gb001 --> for
+appendix C bed that is 99.13 % <!-- claim: ceiling_conversion_db37 --> conversion,
+and 94.53 % <!-- claim: ceiling_conversion_db50 --> with 5.0 cm bubbles. The bubble
+size grows with the velocity (p. 489), so `u_0` moves the limit through `d_b`; in
+figure 9 the 5.0 cm curve lies near most of the faster runs, and appendix C combines
+3.7 cm with the mean of the five velocities.
+With `γ_b > 0` there is no limit, because `γ_b K_r` keeps growing: the bed
+with 3.7 cm bubbles passes 99.13 % at `K_m` = 372 <!-- claim: limit_passed_Km_gb001 --> for
 `γ_b` = 0.001 and at 109 <!-- claim: limit_passed_Km_gb01 --> for `γ_b` = 0.01.
 The paper ignores `γ_b` only for reactions that are slow enough, and says of equation 55 that it
 "rarely applies" (p. 488).
 
 ## Corrections
 
+- 2026-12-25: said, of the emulsion velocity of equations 5 and 7, that "the rise is 0.25 % to 10.8 %"
+  as the change of the unconverted fraction. Those are the changes of the exit
+  concentration. With that velocity the three flows add up to
+  9.7 % <!-- claim: paper_ve_sum_excess --> more than `u_0`, so the exit concentration
+  is not the unconverted fraction. The fraction of the fed reactant that leaves
+  unconverted lies 10.0 % <!-- claim: extension_paper_ve_fed_min_change --> to
+  21.6 % <!-- claim: extension_paper_ve_fed_max_change --> higher than equation 54's.
+- 2026-12-25: said that the "downflowing emulsion gas fed back to the bed inlet is the obvious candidate"
+  for the rise of the unconverted fraction. With the emulsion at rest and no recycle the
+  rise is 6.3 % <!-- claim: rest_change_Km05 --> at `K_m` = 0.5 instead of
+  7.2 % <!-- claim: extension_min_change -->, and 10.5 % <!-- claim: rest_change_Km8 --> at 8
+  instead of 10.6 % <!-- claim: extension_exact_change_Km8 -->, so the rise does not
+  need the recycle. At `K_m` = 0.5 the size of the rise is close to that of equation 54 with all of
+  `u_0` in the bubble stream, which lies
+  7.5 % <!-- claim: eq54_all_gas_in_bubbles_change_Km05 --> higher.
+- 2026-12-25: described the dataset as "printed while working their own three appendices".
+  One row, `Re/u_0` of appendix B, is not printed in the paper; it was
+  computed from `d_p ρ_g/μ`, so comparing it with the recomputed value compared a
+  calculation with itself. The row is removed; appendix B still agrees to
+  1.8 % <!-- claim: appendixB_max_dev -->.
+- 2026-12-25: said of replacing `u_b` by `u_0/δ` "which cancels the $\delta$", as the
+  reason why the prefactors of equations 27 and 38 differ. They differ because the over-all
+  coefficient takes the bubble gas for the driving force and the apparent one the mean
+  gas in the bed (equation 35, p. 486); the replacement of `u_b` is a further
+  simplification that multiplies the coefficient by `(u_0 − u_mf)/u_0`.
+- 2026-12-25: gave the limit 99.1 % as that "for the ozone bed of their worked example, with 3.7 cm bubbles."
+  without saying that the bubble size grows with the velocity (p. 489). For 5.0 cm, the
+  size of the figure 9 curve that lies near most of the faster runs, the limit is
+  94.5 % <!-- claim: ceiling_conversion_db50 -->.
+- 2026-12-25: gave claim 1 of the paper, about `γ_b`, as
+  "to change the outlet concentration by under 1 %; true to K_m = 1.94", without naming the basis. As a relative change of the outlet
+  concentration it holds to 1.94 <!-- claim: gamma_b_claim_Km_limit -->, and the change is
+  4.7 % <!-- claim: gamma_b_claim_worst --> at `K_m` = 8. As a percentage of the inlet
+  concentration it holds at every `K_m` scanned (0.01 to 10⁶), with 0.63 % <!-- claim: gamma_b_inlet_change_Km8 -->
+  at `K_m` = 8 and at most 0.99 % <!-- claim: gamma_b_inlet_change_max -->.
+- 2026-12-25: called the crossings of backmix flow for 3 and 2 cm "and outside any physical range". That is not
+  shown. They are close to the limit of equation 54 and beyond the `K_m` axes of the paper's
+  figures 7, 8 and 9, where the paper shows no data; they state a property of equation 54,
+  not a prediction for a bed.
 - 2026-12-23: said that the bed cannot exceed 99.13 % "conversion, however active
   the catalyst" and that this follows from equation 49. The limit holds only without
   solids in the bubbles (`γ_b = 0`, equation 56). With `γ_b` = 0.001 to 0.01, the
@@ -193,8 +255,8 @@ The paper ignores `γ_b` only for reactions that are slow enough, and says of eq
 - 2026-11-03: printed the extension at 1600 cells from the finite-volume solve:
   14.7 % <!-- claim: extension_pymrm_change_Km4_n1600 --> at `K_m = 4` and
   10.7 % <!-- claim: extension_pymrm_change_Km8_n1600 --> at `K_m = 8`, and 8.2 %
-  <!-- claim: extension_paper_pymrm_change_Km8_n1600 --> at `K_m = 8` with the
-  emulsion velocity of equations 5 and 7. The exact eigenmode route gives
+  <!-- claim: extension_paper_pymrm_change_Km8_n1600 --> at `K_m = 8` for the exit
+  concentration with the emulsion velocity of equations 5 and 7. The exact eigenmode route gives
   14.6 % <!-- claim: extension_exact_change_Km4 -->,
   10.6 % <!-- claim: extension_exact_change_Km8 --> and
   8.1 % <!-- claim: extension_paper_exact_change_Km8 -->; the earlier values carried the

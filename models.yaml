@@ -4791,7 +4791,7 @@ models:
       Read in full from the page images; the text layer is scrambled. The pore diffusivity, the bed density, the
       equilibrium constants and the constants of the apparent law are not printed as numbers. The five
       measured outlets of Table 1 are the only measurements read as printed numbers; Fig. 4, a measured axial profile, is not used.
-    related: [C2.1, D3.1, C2.5, B1.1, D3.8]
+    related: [C2.1, D3.1, C2.5, B1.1, D3.8, H1.11]
 
   - id: C2.3
     slug: dyson-simon-ammonia
@@ -6104,7 +6104,7 @@ models:
       and equilibrium constants. The comparisons also use C2.1's equilibrium correlation and an SVNA enthalpy band. The comparison is with the authors' simulated outlets; no measured data are
       judged.
     page: pages/D3.8-degroote-froment-cpox-adiabatic-reformer/
-    related: [D3.1, C2.1, I1.9, D3.7, D3.5, J3.27]
+    related: [D3.1, C2.1, I1.9, D3.7, D3.5, J3.27, H1.11]
 
   - id: D3.9
     slug: korsten-hoffmann-hds-trickle-bed
@@ -6360,7 +6360,7 @@ models:
       not measure u_e for this apparatus.
 
       What the page finds. The paper postulates a critical velocity u_e and keeps it
-      apart from u_mf; equation (3) puts u_mf in its place. The printed ratios put u_e at
+      apart from u_mf; equations (1) to (3) are written with u_mf, and equation (3) puts it in the place of u_e. The printed ratios put u_e at
       1.23 u_mf on average, so the visible bubble flow factor is Y = 0.765 at
       u_f = 2 u_mf, if the dense phase keeps the constant flow u_e. The straight lines of
       Figure 3 are consistent with that and do not show it. E2.1's
@@ -6372,8 +6372,8 @@ models:
       Four further results. Tables 1 and 2 agree on the bed weight to 0.49 % over 25
       runs, within the rounding of the printed digits; Table 2's column is probably the
       calculated weight, so this checks the tables and not the physics. Table 3's own
-      derived column u_p/D_p^0.5 was evaluated with a wrong particle diameter for
-      bead size 2, the printed column is LOW by 3.81 %, uniform across all four
+      derived column u_p/D_p^0.5 does not follow from the printed particle diameter for
+      bead size 2: the printed column is LOW by 3.81 %, uniform across all four
       rows to 0.089 %, against a diameter that Tables 1 and 2 and Figure 3's
       own curve label print as 0.0148 in.; bead 4 carries the same signature six
       times weaker and is reported as such. Reported, not repaired. The paper's
@@ -6385,8 +6385,8 @@ models:
       dPke/L column lies on the authors' fitted lines to 0.001 in dPke/dPmf; Table 2's
       legible cells scatter about them by a median 5.25 % over ten runs.
 
-      The pymrm content is the one transport problem in the paper: the authors say
-      the gas expands as the pressure changes through the bed, and do not compute it. The
+      The pymrm content is a transport problem that the paper names and does not
+      compute: the gas expands as the pressure changes through the bed. The
       excess velocity u_f - u_mf varies by 25.8 % (200 F) or 20.5 % (70 F) across the
       deep bed of bead 3's lowest run (1.66 and 1.96 u_mf), and there is a band of superficial velocities exactly
       as wide as the bed's pressure ratio in which the top bubbles and the bottom
@@ -7190,9 +7190,10 @@ models:
       hot potash by amines, reproduced against the paper's Table 2 and
       desorption result. The printed constants give enhancement factors that
       are too high; a one-scalar reconstruction, from the paper's own numbers,
-      of K3 = Kw/Kc2 removes most of the difference. The promotion factors of
-      Table 2 prefer the scalar on Kc2 the desorption case prefers it on Kw
-      and is met by the printed constants too, so its place stays open.
+      of K3 = Kw/Kc2 removes most of the difference. With Kw divided and
+      the carbamate constant Kc multiplied by the same number, a place chosen
+      with those results in hand, the results with amine are met too. Why the
+      printed constants do not give Table 2 is not known.
     section: F
     status: published
     tier: T1
@@ -7813,7 +7814,7 @@ models:
       container: "AIChE Journal 33(9) 1576–1578"
       doi: 10.1002/aic.690330921
     data: {tier: 2, method: stated in text, status: complete}
-    related: [H1.1, H1.5, H1.7, H1.15, F2.3, D2.2]
+    related: [H1.1, H1.5, H1.7, H1.15, F2.3, D2.2, H1.11]
 
   - id: H1.5
     slug: tsotsis-packed-bed-membrane-reactor
@@ -7872,7 +7873,7 @@ models:
       container: "Chemical Engineering Science 92, 40-66"
       doi: 10.1016/j.ces.2013.01.008
     data: {tier: 4, method: digitised, status: complete}
-    related: [H1.1, H1.3, H1.4, H1.7, H1.15, D1.1]
+    related: [H1.1, H1.3, H1.4, H1.7, H1.15, D1.1, H1.11]
 
   - id: H1.7
     slug: solution-diffusion
@@ -8133,6 +8134,31 @@ models:
     data: {tier: 2, method: table}
     related: [H1.1, H1.2, H1.7, B1.1, J3.4]
 
+  - id: H1.11
+    slug: tiemersma-autothermal-membrane-reformer
+    title: "Tiemersma et al. (2006): a bare inlet keeps a palladium membrane out of the hot spike, not below the temperature at which the bed settles"
+    description: >
+      Methane reforming with steam and oxygen in an adiabatic packed bed with a palladium membrane wall. The
+      model of the paper, in one dimension with axial dispersion, separates two reasons why the bed can be too hot for the
+      membrane: a spike of a few millimetres at the inlet, which a bare inlet avoids at little cost, and
+      the level at which the bed settles, the adiabatic equilibrium temperature of the feed, which no bare
+      length lowers and which rises with pressure.
+    section: H
+    status: published
+    page: pages/H1.11-tiemersma-autothermal-membrane-reformer/
+    tier: T2
+    priority: P1
+    structures: [S3, S10]
+    phases: [gas-solid]
+    reference:
+      authors: ["Tiemersma, T. P.", "Patil, C. S.", "van Sint Annaland, M.", "Kuipers, J. A. M."]
+      year: 2006
+      container: "Chemical Engineering Science 61, 1602-1616"
+      doi: 10.1016/j.ces.2005.10.004
+    pymrm_api: [construct_grad, construct_div, interp_cntr_to_stagg, NumJac, newton, checks.find_roots, checks.check_jacobian]
+    data: {tier: 6, method: digitised, status: complete}
+    related: [H1.4, H1.6, H1.15, D3.8, C2.2, I1.9]
+
   - id: H1.15
     slug: cechetto-ammonia-membrane-reactor
     title: "Cechetto et al. (2021): hydrogen recovery from ammonia in a Pd-Ag membrane reactor, against the limit set by the pressure ratio"
@@ -8162,7 +8188,7 @@ models:
       and scored. Of the membrane it prints permeances only. The permeate is pure hydrogen at one fixed
       pressure, so there is no
       second domain (no S7).
-    related: [H1.1, H1.3, H1.4, H1.6, C2.3]
+    related: [H1.1, H1.3, H1.4, H1.6, C2.3, H1.11]
 
   - id: H2.2
     slug: coker-hollow-fibre-stage-count
@@ -11549,7 +11575,7 @@ models:
     pymrm_api: [newton, checks.find_roots, checks.check_jacobian]
     data: {tier: 6, method: table, status: complete}
     page: pages/I1.9-sorption-enhanced-reforming/
-    related: [C2.1, I1.2, I1.3, D2.6]
+    related: [C2.1, I1.2, I1.3, D2.6, H1.11]
   - id: I1.30
     slug: steam-rinse-co2-peak
     title: "The steam rinse of a sorption-enhanced shift column: in the model, steam uptake raises the CO2 peak more than displacement does"
