@@ -29,8 +29,9 @@
 #
 # **In a fixed bed that loses activity by coke, coke made from the reactant is
 # thickest at the inlet and coke made from the product is thickest at the outlet;
-# when both form, the slope of the deposit shows which of the two first-order
-# coking reactions has the larger rate coefficient.**
+# when both form, coking uses little of the reactant, and coke slows both coking
+# reactions equally or not at all, the slope of the deposit shows which of the two
+# first-order coking reactions has the larger rate coefficient.**
 # Froment and Bischoff (1961) derived the two directions by coupling the rate of
 # coke formation to the gas composition along an isothermal plug-flow bed without
 # diffusion, and they tied the activity to the carbon on the catalyst instead of
@@ -72,6 +73,7 @@ import sympy as sp
 import matplotlib.pyplot as plt
 from IPython.display import Markdown, display
 from scipy.integrate import simpson
+from scipy.special import ndtr
 from scipy.optimize import minimize_scalar
 from pymrm import compute_boundary_values, minmod
 from pymrm.checks import find_roots, observed_orders
@@ -144,14 +146,13 @@ def brk(row, metric, broken):
 # Herder. Its central objection is mechanistic: coke "must result in some way
 # either from the reactant or from the product", so its rate belongs in the same
 # continuity framework as the main reaction, and once there is a profile, an
-# activity correlated *only* with time is ill-posed, because activity then varies
-# along the bed. Section 7(a) shows that the coupled models reproduce the *range*
+# activity correlated *only* with time is unsatisfactory (p. 191), because activity then varies
+# along the bed. Section 7(a) argues that the coupled models reproduce the *range*
 # of the observed Voorhies exponents; this page recomputes that comparison exactly
 # and adds the parallel case in which the coking reaction is deactivated as well.
 # The deactivation ladder continues in `B2.3` (Levenspiel's separable
-# rate forms) and `B2.4` (Beeckman-Froment pore blockage); the same authors'
-# fixed-bed canon (`C2.10`/`D3.4` o-xylene, `B1.3` generalised modulus) shares
-# the conventions used here.
+# rate forms) and `B2.4` (Beeckman-Froment pore blockage). Related work of the
+# two authors: Froment's o-xylene reactor (`C2.10`) and Bischoff's generalised modulus for a pellet (`B1.3`).
 
 # %% [markdown]
 # ## The published model
@@ -204,7 +205,7 @@ def brk(row, metric, broken):
 # |---|---|---|---|
 # | **PE** parallel, exponential (18)-(19), only $k_1$ affected | $y_x = -(e^{-C}+\gamma)\,y$ | $C_T = y$ | for $\gamma=0$, eqs. (32)-(33): $y = \{1 + e^{-T}(e^{x}-1)\}^{-1}$, $e^{-C} = \{1 + e^{-x}(e^{T}-1)\}^{-1}$ |
 # | **PH** parallel, hyperbolic (34)-(35), both $k$'s affected, $a$ built on $k_1^\circ + k_2^\circ$ | $y_x = -\dfrac{y}{1+W}$ | $W_T = \dfrac{y}{1+W}$ | eqs. (36)-(37): $s = \sqrt{1+2T}-1$, $W e^{W} = s\,e^{s-x}$, $y = e^{-x+s-W}$ |
-# | **CE** consecutive, exponential (40)-(41), only $k_1$ affected | $y_x = -e^{-C}\,y$ | $C_T = 1-y$ | no closed form; the paper gives a 4-term series (44) and a large-$\eta$ patch (46)+(49) |
+# | **CE** consecutive, exponential (40)-(41), only $k_1$ affected | $y_x = -e^{-C}\,y$ | $C_T = 1-y$ | no closed form; the paper gives a series (44), of which it prints three terms and uses four, and a large-$\eta$ patch (46)+(49) |
 #
 # with $C \equiv \alpha c$ and $W \equiv K c$. Three things worth noticing, each
 # verified below:
@@ -247,6 +248,9 @@ def brk(row, metric, broken):
 # paper's Appendix-2 constants $\alpha/a = 4.2\ \mathrm{m}/d_p$, about $10^3$ for
 # pellets of a few mm (the paper does not give $d_p$), so the two readings differ
 # grossly; the adjudication cell below measures both.
+# In eq. (30) the $z^2$ term prints $e^{-ab\eta}$ (p. 193), with the $a$ of
+# $\gamma a$, where the other exponentials of (30) print $e^{-\alpha b\eta}$; eq. (29)
+# requires $\alpha$ there, and the check below uses $\alpha$ in that place.
 # (Two cosmetic misprints are recorded in the data sidecar rather than here:
 # $\rho_F$ vs $\rho_A$ for the same density, and a $\mathrm{kg/m^2}$ unit on
 # $\rho_B$ in the notation table.)
@@ -288,8 +292,8 @@ def brk(row, metric, broken):
 # **Fit/test label: nothing on this page is fitted.** The model has no free
 # parameter anywhere: every computation is fixed by the printed dimensionless
 # groups. The paper's $k_2^\circ$, $\alpha$, $K$ are the *authors'*
-# order-of-magnitude estimates from those data, used here (as in the
-# paper) only to fix the ranges above; no measurement exists in the paper to
+# order-of-magnitude estimates from those data, used here only
+# to set the base ranges above (some curves run further); no measurement exists in the paper to
 # validate against, so every agreement below is a **reproduction or an
 # internal-consistency check, never a validation**. The meta.yaml, README and
 # data sidecars carry the same label.
@@ -374,14 +378,14 @@ readings of eq. (49) is $\\alpha/a = {A2['appendix2_alpha_dp_over_a']:.1f}$ m$/d
 # **No figure was digitised.** A few values are read off the printed curves and quoted
 # as readings: the ends of the four CE and PH curves of Fig. 4 with their slopes
 # (600 ppi, $\pm 0.01$ in the logarithm, $\pm 0.03$ in a slope), the first slope of its
-# PE curve, and the end of the top curve of Fig. 3(b) ($\pm 0.02$). Figs. 1(a)-3(b) plot the printed
+# PE curve, and the end of the top curve of Fig. 3(b) ($\pm 0.02$) and of the curve $az = 2$ of Fig. 3(a) ($\pm 0.01$). Figs. 1(a)-3(b) plot the printed
 # closed forms and approximations at parameter values stated in the text or
 # readable from curve labels; Fig. 4 plots averages of those same solutions;
 # Fig. 5 is the rate surface of eq. (54). Everything figure-shaped on this page
 # is **recomputed from the printed equations** and can be compared with the paper
 # by eye. The text says that Fig. 3's large-$\eta$ curves were computed from eqs.
 # (46)+(49) and that Fig. 4 was integrated from Figs. 1 to 3. Those equations are
-# low in carbon, so the *printed* Fig. 3(b) and the CE curves of Fig. 4 are low
+# low in carbon, so the *printed* Figs. 3(a) and 3(b) beyond $\alpha b\eta = 2$ and the CE curves of Fig. 4 are low
 # too (below).
 #
 # **Cross-page obligations:** no other page's dataset is loaded. The Voorhies
@@ -494,7 +498,7 @@ def picard(f, ic, var, order):
     return U
 
 
-# (30): C_x = e^-C - 1 - gamma C, C(0) = T; the printed x and x^2 coefficients
+# (30): C_x = e^-C - 1 - gamma C, C(0) = T; the x and x^2 coefficients (alpha in the z^2 exponential)
 C30 = picard(lambda c: sp.exp(-c) - 1 - g_ * c, T_, x_, 2)
 ok30 = (sp.simplify(C30.coeff(x_, 1) - (-g_ * T_ + sp.exp(-T_) - 1)) == 0,
         sp.simplify(C30.coeff(x_, 2) - sp.Rational(1, 2) * (-g_ - sp.exp(-T_))
@@ -508,10 +512,10 @@ ce_series = sp.lambdify((x_, T_), LNY, "numpy")          # ln y, four terms beyo
 ce_series_2 = sp.lambdify((x_, T_), sp.expand(-picard(lambda c: 1 - c - sp.exp(-c), x_, T_, 2)), "numpy")
 SYMBOLIC_OK = all(r == 0 for r in res_pe + res_ph) and all(ok30) and all(ok44)
 claims.exact("symbolic_transcription_checks", bool(SYMBOLIC_OK), structural=True,
-             note="(32)-(33), (36)-(37) residuals zero; series (30) and (44) coefficients match")
+             note="(32)-(33), (36)-(37) residuals zero; series (30) (with alpha in the exponential of its z^2 term, where p. 193 prints a) and (44) coefficients match")
 print("PE (32)-(33) residuals in (18)-(19) at gamma = 0:", res_pe)
 print("PH (36)-(37) residuals in (34)-(35):", res_ph)
-print("series (30): printed x and x^2 coefficients reproduced:", ok30)
+print("series (30): coefficients of x and x^2 match, with alpha in the z^2 term where p. 193 prints a:", ok30)
 print("series (44): printed eta and eta^2 coefficients reproduced:", ok44)
 
 # %%
@@ -566,8 +570,8 @@ observed orders over $n = {NF[0]}, {NF[1]}, {NF[2]}, {NF[3]}$:
 |---|---|---|
 {rows}
 
-Both outlet dictionaries leave the scheme first order: the outlet cell carries an $O(h)$
-error, whether its face takes the cell value or the zero-gradient reconstruction. With the
+Both outlet dictionaries make the last few cells first order, and with them the maximum error;
+farther upstream the scheme stays second order. The outlet cell carries an $O(h)$ error, whether its face takes the cell value or the zero-gradient reconstruction. With the
 outlet face extrapolated, the scheme is second order. **Reading the outlet** (exact
 $y(L) = e^{{-2}}$, $n = 200$): the last cell centre is off by
 {claims['outlet_read_err_last_cell']:.1e}, `compute_boundary_values` under the zero-gradient
@@ -610,17 +614,17 @@ print(f"the two routes agree to below 1e-11 (here {claims['frozen_newton_vs_defe
 
 # %% [markdown]
 # Both routes reach the same discrete solution. The van Leer deferred correction
-# converges here, where pymrm's pitfall P10 has it stall on a steady problem with
-# diffusion: on this pure-convection, monotone profile the sweeps contract steadily
+# converges here, as pitfall P10 reports for smooth steady 1-D profiles; it can stall where a
+# flat profile bends, as behind an inlet in 2-D: on this pure-convection, monotone profile the sweeps contract steadily
 # (the minmod row of the break table shows a limiter for which they do not settle
-# within 300 sweeps, the slow mode P10 describes). The production route is `newton`, which converges in a few
+# within 300 sweeps). The production route is `newton`, which converges in a few
 # iterations and reports success; the sweeps stay as the check.
 
 # %% [markdown]
 # ## Results
 #
 # Everything the paper drew, recomputed exactly, plus two things it does not
-# give: the error of its own approximations, and the assay error at which the
+# give: the error of its own approximations (it prints one, "within 5 per cent" for $\gamma = 0$), and the assay error at which the
 # slope of the coke profile can still be seen.
 
 # %%
@@ -976,7 +980,9 @@ whether the coking reaction is itself deactivated. The five experiments themselv
 **The space-time claim reproduces**: at $T = 5$, going from $aL = 1$ to $aL = 2$ moves
 $\\bar c$ from {ST['PE'][0]:.3f} to {ST['PE'][1]:.3f} (PE, decreases) and {ST['PH'][0]:.3f} to
 {ST['PH'][1]:.3f} (PH, decreases) but {ST['CE'][0]:.3f} to {ST['CE'][1]:.3f} (CE, increases):
-the paper's Sec. 7(a) sign test for the mechanism from runs at two space times, exact.
+the signs of Sec. 7(a) for runs at two space times, exact. The paper does not expect them to identify the mechanism in
+practice: both routes may act, and in situ regeneration is probably "not sensitive enough" to reveal a profile from
+data at different space times (pp. 199-200).
 """))
 
 # %% [markdown]
@@ -1048,8 +1054,9 @@ print(f"ridge at T = 2: maximiser x = {RIDGE.x:.6f} against ln(e^2 - 1) = {X_STA
       f"{claims['ridge_rate_vs_closed_T2']:.0e})")
 print(f"speed of the ridge as it leaves a bed of aL = 2 (T = {T_EXIT:.3f}): {claims['ridge_speed_outlet_aL2']:.3f} "
       f"from the located maxima, e^T/(e^T - 1) = {np.exp(T_EXIT) / np.expm1(T_EXIT):.3f}")
-print("This is Sec. 7(b) made quantitative: in this parallel-exponential case the hot spot MOVES; "
-      "a control scheme tuned to the fresh-bed profile chases it.")
+print("This is Sec. 7(b) made quantitative: in this parallel-exponential case the locus of maximum heat release "
+      "MOVES along the bed; the paper says that this may complicate the design of the control system (p. 200). "
+      "No temperature is computed here.")
 
 # %% [markdown]
 # **Where the maximum is in the other two cases.** The paper (p. 200) says of the
@@ -1147,7 +1154,7 @@ DH_MIX = [mixed_contrast(w) for w in W_GRID]
 a2.plot(W_GRID, DH_MIX, color="#4a4a4a", lw=2, marker="o", ms=4)
 a2.axhline(0, color="0.6", lw=0.8)
 a2.set(xlabel="consecutive weight $w$ in the mixed source $(1-w)y + w(1-y)$", ylabel=r"$\Delta_h$",
-       title="the larger rate coefficient sets the sign of the slope")
+       title="coking not deactivated: the larger rate coefficient sets the sign")
 a2.grid(alpha=0.25)
 fig.tight_layout()
 plt.show()
@@ -1189,6 +1196,27 @@ for k in SECTIONS[1:]:                                    # two sections: diag_s
     claims.value(f"diag_sigma_pe_{k}_sections", SEC["PE", k], rtol=1e-6)
     brk("profile taken at T = 20 instead of 5", f"diag_sigma_pe_{k}_sections",
         slope_assay_limit("PE", 2.0, 20.0, k))
+
+
+# How often a slope passes two sigma at the assay error of 10 %: the fitted slope has a normal error and a
+# standard error proportional to sigma, so the slope is s and the limit sigma_lim is where s = 2 SE.
+SIGMA_ASSAY = 0.10
+
+
+def pass_fraction(sigma_limit, sigma=SIGMA_ASSAY):
+    """Probability that the fitted slope exceeds two of its standard errors (one-sided, in the true direction)."""
+    return float(ndtr(2.0 * sigma_limit / sigma - 2.0))
+
+
+PASS = {k: pass_fraction(SEC["PE", k]) for k in SECTIONS}
+PASS_TWO_ASSAYS = pass_fraction(np.sqrt(2.0) * abs(DH["diag_halfcontrast_pe_base"]) / FLOOR)
+for k in SECTIONS:
+    claims.value(f"diag_pass_pe_{k}_sections_10pct", PASS[k], rtol=1e-6)
+    brk("profile taken at T = 20 instead of 5", f"diag_pass_pe_{k}_sections_10pct",
+        pass_fraction(slope_assay_limit("PE", 2.0, 20.0, k)))
+claims.value("diag_pass_pe_two_assays_10pct", PASS_TWO_ASSAYS, rtol=1e-6)
+brk("one assay of each half instead of two", "diag_pass_pe_two_assays_10pct",
+    pass_fraction(abs(DH["diag_halfcontrast_pe_base"]) / FLOOR))
 
 
 def floor_crossing(sigma):
@@ -1270,8 +1298,9 @@ $\\sigma \\lesssim {100 * claims['diag_sigma_max_pe_base']:.1f}$ %. More section
 |---|---|---|
 {sec_rows}
 
-**With 10 % assays, two half-bed samples do not resolve the descending profile at two sigma; three equal
-sections do.** The descending profile fades with time on stream: for PE its contrast is
+**With 10 % assays, two half-bed samples show the descending profile at two sigma in a minority of experiments
+({100 * claims['diag_pass_pe_2_sections_10pct']:.0f} %); three equal sections in a majority
+({100 * claims['diag_pass_pe_3_sections_10pct']:.0f} %).** The descending profile fades with time on stream: for PE its contrast is
 {DH['diag_halfcontrast_pe_T20']:+.4f} at $T = 20$ (asymptotically the whole profile flattens to
 slope $-1$ and the end-to-end contrast obeys $-aL/(T - aL/2)$, which the exact integral meets to
 below 1e-8, here {claims['diag_endcontrast_pe_T20_vs_asymptote']:.0e}), so it fades as $1/t$. For PH it fades as
@@ -1287,10 +1316,16 @@ The assay it needs with two halves tightens from {100 * claims['diag_sigma_max_c
 at $10^3$; it drops below 20 % at $T = {claims['diag_ce_floor20_crossing_T']:.2f}$.
 In this model $c(0) = 0$ at every $T$, because pure feed carries no product and the pellets have no internal
 gradients; with diffusion limitation the inlet pellets coke as well. So the paper's Sec. 7(a) verdict ("What is
-needed are careful experiments in which the carbon profile is actually measured") has a quantitative edge: the
-descending profile at $\\alpha b\\eta = 5$ needs three sections ({100 * claims['diag_sigma_pe_3_sections']:.1f} % assays resolve
-it, against {100 * claims['diag_sigma_max_pe_base']:.1f} % for two halves), or two assays of each half
-({100 * claims['diag_sigma_pe_two_assays']:.1f} %). These limits count the random error of the assays only.
+needed are careful experiments in which the carbon profile is actually measured") has a quantitative edge:
+with 10 % assays the descending profile at $\\alpha b\\eta = 5$ needs three sections (limit
+{100 * claims['diag_sigma_pe_3_sections']:.1f} %, against {100 * claims['diag_sigma_max_pe_base']:.1f} % for two halves) or two assays
+of each half (limit {100 * claims['diag_sigma_pe_two_assays']:.1f} %). At its limit a slope passes two sigma in only one experiment out
+of two. With 10 % assays and normal errors the slope passes two sigma (one-sided) in
+{100 * claims['diag_pass_pe_2_sections_10pct']:.0f} % of the experiments with two halves,
+{100 * claims['diag_pass_pe_3_sections_10pct']:.0f} % with three sections,
+{100 * claims['diag_pass_pe_two_assays_10pct']:.0f} % with two assays of each half,
+{100 * claims['diag_pass_pe_5_sections_10pct']:.0f} % with five sections and
+{100 * claims['diag_pass_pe_10_sections_10pct']:.0f} % with ten. These limits count the random error of the assays only.
 
 **A mixed source.** With both routes first order and a consecutive weight $w$, the coke source is
 $(1-w)y + w(1-y)$. The profile still descends at $w = 0.3$ (half-bed contrast
@@ -1298,14 +1333,17 @@ $(1-w)y + w(1-y)$. The profile still descends at $w = 0.3$ (half-bed contrast
 ({claims['mixed_w07_halfcontrast']:+.2f}): the slope shows which coking reaction has the larger rate coefficient, not
 which made more coke: at $w = 0.6$ the deposit ascends, although {100 * claims['mixed_w06_share_from_reactant_T5']:.0f} % of it
 came from the reactant ($aL = 2$, $T = 5$). The rule is for two first-order routes that are deactivated alike: with only
-the parallel route deactivated, the profile at $w = 0.3$ descends at $T = 5$ and ascends at $T = 20$. At
+the parallel route deactivated, the profile at $w = 0.3$ descends at $T = 5$ and ascends at $T = 20$ (claims
+`mixed_w03_parallel_deactivated_descends_T5` and `mixed_w03_parallel_deactivated_ascends_T20`). At
 $w = 1/2$ the source is $\\tfrac12$ whatever $y$ is, so the profile is *identically* flat
 (the bed gives $|\\Delta_h|$ below 1e-12, here {claims['mixed_w05_halfcontrast']:.0e}) and independent of
 $aL$, while the average coke grows linearly in time (exponent 1), or as $\\ln(1 + T/2)$ when the coking reaction
 is deactivated too (exponent {claims['mixed_w05_deactivated_exponent_T5']:.2f} at $T = 5$). That such a balance gives a flat
 profile and no effect of space time is the paper's own remark (p. 199), and it is already in Voorhies (1945,
 p. 320), who ascribes carbon independent of feed rate to "a fortuitous balance between the carbonizing
-tendencies of the unconverted feed and the total products of reaction". A flat profile is therefore *not*
+tendencies of the unconverted feed and the total products of reaction". In a semiplant unit with four beds in series,
+regenerated in parallel, he found from the temperature records about the same amount of carbon burned from each bed.
+A flat profile is therefore *not*
 evidence that coke forms independently of the gas composition.
 """))
 
@@ -1609,6 +1647,25 @@ claims.value("ce_patch_dy_T10", PATCH[10.0][0], rtol=1e-6)
 claims.value("ce_patch_dy_T40", PATCH[40.0][0], rtol=1e-6)
 claims.value("ce_patch_dC_T10", PATCH[10.0][1], rtol=1e-6)
 claims.value("ce_patch_relC_T10", PATCH[10.0][2], rtol=1e-6)
+
+
+def history_term(x, T, y_end=None, n=2001):
+    """The integral of ``y(T) - y(T')`` over ``T'`` from 0 to ``T`` at depth ``x``, from the exact ``y``.
+
+    ``y_end`` replaces the ``y(T)`` of the integrand (default: the exact one).
+    """
+    Tg = np.linspace(0.0, T, n)
+    y = ce_exact([x], Tg)[0][0]
+    return float((y[-1] if y_end is None else y_end) * T - simpson(y, x=Tg))
+
+
+HX, HT = 2.0, 10.0                          # az = 2, alpha b eta = 10 (Fig. 3 outlet curve)
+Y_PATCH_HX, C_PATCH_HX = ce_patch(HX, HT)
+Y_EXACT_HX, C_EXACT_HX = (float(v[0, 0]) for v in ce_exact([HX], [HT]))
+FIG3A_READ, FIG3A_ERR = 0.72, 0.01             # my reading of the end of the az = 2 curve of Fig. 3(a), p. 197, 600 ppi
+claims.value("ce_history_term_az2_T10", history_term(HX, HT), rtol=1e-6)
+brk("history term with the patch's own y(T) in the integrand", "ce_history_term_az2_T10",
+    history_term(HX, HT, y_end=Y_PATCH_HX))
 GROW = [(PATCH[b][1] - PATCH[a][1]) / np.log(b / a) for a, b in ((10.0, 20.0), (20.0, 40.0), (40.0, 100.0))]
 for (a, b), gr in zip(((10, 20), (20, 40), (40, 100)), GROW):
     claims.value(f"ce_patch_dC_growth_per_lnT_{a}_{b}", gr, rtol=1e-6)
@@ -1657,15 +1714,20 @@ at the outlet), but at the claimed corner $(az, \\alpha b\\eta) = (2, 2)$ it is 
 The printed justification, "the approximation improves as $\\eta$ increases", is **true in $y$ only
 eventually** (the deviation *rises* from {claims['ce_patch_dy_T2']:.4f} at $\\alpha b\\eta = 2$ to
 {claims['ce_patch_dy_T10']:.4f} at 10 before decaying, to {claims['ce_patch_dy_T40']:.4f} at 40) **and is false
-in the carbon profile**: the patch writes $c = b(1-y)\\eta$ with the *current* $y$, forgetting that earlier,
-more active catalyst coked faster, so it under-counts carbon by the history term
-$\\int_0^\\eta [y(\\eta)-y(\\eta')]\\,d\\eta'$, which keeps growing: {claims['ce_patch_dC_T10']:.3f} in
+in the carbon profile**: the patch writes $c = b(1-y)\\eta$ with the *current* $y$ and so leaves out the extra carbon laid down earlier, when
+the conversion was higher: $\\int_0^\\eta [y(\\eta)-y(\\eta')]\\,d\\eta'$, {claims['ce_history_term_az2_T10']:.2f} in
+$\\alpha c$ at $az = {HX:g}$, $\\alpha b\\eta = {HT:g}$ with the exact $y$. Too little carbon also gives too active a bed and
+too low a $y$ ({Y_PATCH_HX:.3f} against {Y_EXACT_HX:.3f}), which makes up part of the loss. The deficit that remains
+keeps growing: {claims['ce_patch_dC_T10']:.3f} in
 $\\alpha c$ ({100 * claims['ce_patch_relC_T10']:.1f} % relative) at $\\alpha b\\eta = 10$, and then by
 {GROW[0]:.3f}, {GROW[1]:.3f} and {GROW[2]:.3f} per unit of $\\ln \\eta$ between 10 and 20, 20 and 40, 40 and
 100: logarithmic growth. Since the paper states Fig. 3(b)'s large-$\\eta$ curves were computed from these
 equations, the printed figure is low too: its top curve ends at 2.86 (my reading, $\\pm 0.02$), where the patch gives
 {ce_patch(2.0, 10.0)[1]:.2f} and the exact solution {float(ce_exact([2.0], [10.0])[1][0, 0]):.2f}. The CE curves of
 Fig. 4 were integrated from it. The recomputed Fig. 3(b) above is the exact one.
+Fig. 3(a) is affected as well: its curve for $az = {HX:g}$ ends at about $y = {FIG3A_READ:.2f}$ (my reading at 600 ppi,
+$\\pm {FIG3A_ERR:.2f}$), which agrees with the approximation (46)+(49), {Y_PATCH_HX:.3f}; the exact solution gives
+{Y_EXACT_HX:.3f}.
 
 **Eq. (49) adjudicated**: with the deliberately unscaled constants $a = {A_U:g}$, $\\alpha = {ALPHA_U:g}$, the
 reading required by eq. (48) ($az$) reproduces the exact outlet $y$ to
@@ -1807,7 +1869,7 @@ print("rows that do not fail their claim: "
 # route (closed forms, ODE reductions and the pymrm bed) together. The only
 # guards against that class are the Appendix-2 printed intermediates (which pin
 # $a$ and $b$ through $aL = 2.0$ and $\alpha b t = 5$) and the recomputed
-# figures agreeing with the printed ones by eye. They do **not** pin $\alpha$
+# Figs. 1 and 2 and the PE and PH curves of Fig. 4 agreeing with the printed ones. They do **not** pin $\alpha$
 # and $K$ separately, which enter only as the authors' order-of-magnitude
 # estimates and cannot be validated from this paper. Stated so the reader does
 # not mistake agreeing routes for independent witnesses of the scaling.
@@ -1823,8 +1885,9 @@ print("rows that do not fail their claim: "
 # finite-volume bed: `ConvFluxTVD` gives the van Leer fluxes with their exact
 # Jacobian, so each gas profile is a `newton` solve that reports success, and
 # the outlet is a boundary dictionary plus one constant matrix; the same class
-# runs cases the paper does not solve (full $\gamma$, the coking reaction
-# deactivated as well, the mixed source, the full transient) and meets every exact solution at its measured order. The
+# also runs full $\gamma$ (the paper has the series (30), for small $z$), the full transient (which the paper reduces
+# exactly by $\eta = t - z$), and two cases that the paper names and does not solve, the coking reaction deactivated as
+# well (p. 192) and the mixed source (p. 199). It meets every exact solution at its measured order. The
 # numbers it adds are below.
 
 # %%
@@ -1835,7 +1898,7 @@ display(Markdown(f"""
   {100 * claims['ce_series_relerr_x2_T2']:.1f} % off at its claimed corner (four terms after $-az$; without the fourth,
   {100 * claims['ce_series3_relerr_x2_T2']:.0f} %); the large-$\\eta$ patch under-counts
   carbon by {claims['ce_patch_dC_T10']:.3f} in $\\alpha c$ at $\\alpha b\\eta = 10$, a deficit that keeps growing
-  logarithmically, so the printed Fig. 3(b) and the CE curves of Fig. 4 are low and the claim that the approximation improves with $\\eta$
+  logarithmically, so the printed Figs. 3(a) and 3(b) beyond $\\alpha b\\eta = 2$ and the CE curves of Fig. 4 are low and the claim that the approximation improves with $\\eta$
   is false in $c$; and $\\eta \\simeq t$ costs {claims['eta_vs_t_cost_y_paper']:.1e} in $y$ for the paper's reactor.
 - **One bed meets all three exact solutions**, with errors at 400 cells and 480 steps of
   {claims['pe_maxerr_y_n400']:.1e} (PE), {claims['ph_maxerr_y_n400']:.1e} (PH) and
@@ -1843,10 +1906,10 @@ display(Markdown(f"""
   {min(ORD['PH'][0]):.2f}-{max(ORD['PH'][0]):.2f} (PH), and {min(ORD['CE'][0]):.2f} rising to
   {max(ORD['CE'][0]):.2f} on 800 cells (CE); each axis on its own {min(OX['orders']):.3f}-{max(OX['orders']):.3f}
   in $x$ and {min(OT['orders']):.3f}-{max(OT['orders']):.3f} in $T$.
-- **Cases the paper does not solve** run in the same class: full $\\gamma$ (agreeing
+- **Four more cases** run in the same class: full $\\gamma$ (agreeing
   with the eq. 29 route to {claims['pymrm_vs_eq29_gamma002']:.1e}), the parallel case with the coking reaction
   deactivated as well, the mixed parallel+consecutive source, and the full transient with
-  $\\varepsilon_s\\,\\partial y/\\partial T$ retained.
+  $\\varepsilon_s\\,\\partial y/\\partial T$ retained. The paper names the second and the third and does not solve them.
 - **The Voorhies comparison depends on whether the coking reaction is itself deactivated.** The
   parallel-exponential exponent stays above 1 when it is not, and falls from {claims['pe2_slope_T1']:.2f} to
   {claims['pe2_slope_T316']:.2f} between $\\alpha b\\eta$ = {W_LO:g} and {W_HI:g} ($aL = 2$) when it is, past all
@@ -1874,13 +1937,13 @@ display(Markdown(f"""
 # | Outlet handling | `Bed(..., outlet=...)`: the extrapolated face (second order), `"outflow"` or `"zero_gradient"` (both first order at the outlet cell, measured above) |
 #
 # - **For any transient-deactivation or moving-front bed** (aging
-#   chromatography columns, adsorbent poisoning, shell-progressive bed poisoning
-#   `B2.6`, pore blockage `B2.4`): the pattern, a quasi-steady gas phase solved
+#   chromatography columns, adsorbent poisoning): the pattern, a quasi-steady gas phase solved
 #   at frozen solid state and the solid state marched in slow time with both
 #   axes refined, is `S4`+`S5` and is the standard reduction whenever gas transit
 #   is fast against the process that ages the bed. The $\varepsilon_s$ cell
 #   shows how to check that assumption *inside* the same operators rather than
-#   assert it.
+#   assert it. Deactivation inside the pellet is treated in `B2.6` (poison front) and
+#   `B2.4` (pore blockage).
 # - **The outlet face.** `{"outflow": True}` puts the last cell value on the
 #   outlet face, exact for a stirred volume and an $O(h)$ error for a
 #   discretised profile with a gradient there; the zero-gradient dictionary
@@ -1897,8 +1960,8 @@ display(Markdown(f"""
 # - **Related pages**: `B2.1` (Voorhies, the empirical law this paper argues
 #   against), `B2.3`/`B2.4` (the rest of the deactivation ladder), `C2.10`/`D3.4`
 #   (Froment's o-xylene kinetics and reactor), `A2.1` (outward-normal bc
-#   conventions), `J1.5` (the same quasi-steady-plus-slow-variable structure in
-#   adsorption breakthrough).
+#   conventions), `J1.7` (Rosen's fixed-bed adsorption breakthrough, in the same time variable $t - z/v$;
+#   closed form, no pymrm operator).
 # - **Fit/test, one line**: nothing on this page is fitted; every number is
 #   reproduction of, or internal consistency between, printed equations and
 #   printed arithmetic: data tier 6, no measurement exists in the source.
