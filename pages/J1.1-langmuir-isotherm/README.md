@@ -5,7 +5,9 @@ own multilayer equation coincide, because with the second layer held as in the
 liquid both describe a single layer.** The multilayer equation then puts at most
 about 0.15 <!-- claim: share_above_first_max_pct --> % of the molecules above the first layer, and in the most sensitive isotherm the RMS
 scatter of the data is 12.2 <!-- claim: scatter_over_sep_min --> times the largest separation of the two curves, so the isotherm
-cannot choose between them. Langmuir does not use it for that; he argues from the
+cannot choose between them. For carbon dioxide at 155 K the stable phase is the
+solid; with the second layer held as in the solid the scatter is only about 1.8 <!-- claim: scatter_over_sep_min_solid --> times
+the largest separation, so the margin is small. Langmuir does not use it for that; he argues from the
 amounts, which stay below one monomolecular layer: the largest fitted saturation
 amount is 0.857 <!-- claim: beta_max --> of a layer of cubes with the volume per molecule of the liquid.
 The data do separate his isotherm from Freundlich's power law: with two refitted
@@ -19,6 +21,10 @@ are a two-parameter fit (three constants in Tables XIII and XVI, four in the las
 columns of Table IX) compared with the data it was fitted to. That is a goodness of
 fit. It is labelled one everywhere on this page and never reported as an agreement
 metric.
+
+**Pressures are in Langmuir's bars.** One bar in this paper is one dyne per sq. cm.,
+a millionth of the modern bar (journal page 1365). Read as a
+constant per modern bar, his printed $a$ would be wrong by that factor.
 
 **Source.** Langmuir, I. (1918). *The Adsorption of Gases on Plane Surfaces of
 Glass, Mica and Platinum*. J. Am. Chem. Soc. **40**(9), 1361–1403,
@@ -39,8 +45,8 @@ load-bearing: it renders eq. (37)'s coefficient as `25.2e16` where the
 page prints `25.2e15`, a factor ten in every surface coverage
 on the page, which would put **17 <!-- claim: beta_n_above_one_textlayer --> of 20** entries above the monolayer bound and
 reverse the paper's conclusion. (The notebook counts it from the data.) It also mangled half the $b$ column of Table X.
-One ambiguous digit (Table VI, $p$ = `4.6?`) was settled by arithmetic, not by
-pixel shape: only `4.65` reproduces the printed $q_\mathrm{cal}$ = `5.45`.
+One digit (Table VI, $p$ = `4.6?`) is a 5 on the image, and the arithmetic agrees:
+with the printed constants only `4.65` gives the printed $q_\mathrm{cal}$ = `5.45`.
 
 - `index.py`: the page source (jupytext percent format), paired with `index.ipynb`.
 - `index.ipynb`: the page.
@@ -60,11 +66,11 @@ surface atoms with no numbers on it. **No page image is committed anywhere.**
 ## Scope, decided before transcription
 
 Forty-three journal pages, twenty-five tables. Most of it is an experimental
-campaign, and from journal page 1393 on it is irreversible chemisorption on
-platinum with no isotherm in it at all.
+campaign, and from journal page 1393 on it is adsorption on platinum, mostly
+chemisorption, with no isotherm table.
 
 This page is about **the isotherm and the constants derived from it**: the theory
-of journal pages 1368–1376 (Cases I–VI, eqs. 1–33) and Tables II–XI, XIII–XXII.
+of journal pages 1368–1376 (Cases I–VI, eqs. 1–30), eqs. (31)–(39) and Tables II–XI, XIII–XXII.
 Table XXV is carried for one reason, it exercises eq. (37) on a *third*
 adsorbent, and Tables I, XII, XXIII and XXIV are **scoped out and not
 transcribed**. The decision was taken the way the brief asks: *prefer whatever
@@ -98,7 +104,7 @@ headroom $1/\beta$ of only 1.1667 <!-- claim: beta_headroom -->. With a count fo
 that fill the same liquid volume it is 0.935 <!-- claim: beta_max_close_packed -->, and the headroom
 6.9 <!-- claim: headroom_close_packed_pct --> %. $b$ is the fitted asymptote, not a measured amount. $\beta$ is an
 average over the whole area: Langmuir reads the low and variable values as adsorption
-on part of the surface only (journal page 1391), so $\beta$ below one shows that there
+on part of the surface only (journal page 1391), in the manner of his Case II or Case III, so $\beta$ below one shows that there
 is less gas than one full layer, not that every patch is one molecule thick. The correction goes the right way: the paper says the mica
 figures are "10 to 30% too high" because the blank was never subtracted, which lowers
 that worst $\beta$ further (the notebook prints by how much), and no correction is
@@ -115,7 +121,7 @@ $$\frac{N\eta}{N_0} \;=\; \frac{c\,x}{(1-x)\bigl(1+(c-1)x\bigr)},
 with a `sympy` residual of identically zero. **Five** separate symbolic checks,
 each of which can fail and each with a break row that moves it: eq. (26) really
 follows from eqs. (22)–(25); eq. (30)'s $a$, $b$ **and** $c$ really are the
-coefficients of eq. (29), three printed expressions the paper never derives;
+coefficients of eq. (29), three printed expressions of which the paper gives only the first step;
 both of the paper's collapse claims about eq. (30) hold exactly; and the same
 occupancy ladder summed **to infinity in closed form**, with no truncation
 anywhere, gives $cx/[(1-x)(1+(c-1)x)]$ exactly, so the identity does not depend
@@ -142,7 +148,7 @@ Langmuir's case VI", *Langmuir* **6**, 1729 (1990), is on the same equation by i
 title and was not read.
 
 **4. The isotherm cannot tell Case I from Case VI at these pressures.** Eq. (39)
-gives $\sigma\mu = 1$ at saturation, so Table XXI's liquefied-gas lives invert
+gives $\sigma\mu = 1$ at saturation, so Table XXI's liquefied-gas values of $\sigma$ invert
 through eq. (3) into the saturation pressures the paper never prints
 ($p_0$ for nitrogen at 90 K comes out **3.775 <!-- claim: p0_N2_90K_atm --> atm**). **Every pressure in the
 isotherm tables lies below $p/p_0$ = 1.6e-3 <!-- claim: x_max_anywhere -->**, and the
@@ -157,8 +163,8 @@ with a single layer (journal page 1374).
 
 *Two scopes, kept apart on the page.* The separation column needs a fitted
 isotherm, so it exists only for the **18** eq. (31) entries of Bulb A, Tables
-XIII and XVI use eq. (33) and the blank bulb $A'$ ran higher than $A$ on six
-tables. $p/p_0$ needs no fit and no bulb, so it is computed over **every pressure
+XIII and XVI use eq. (33) and the blank bulb $A'$ ran higher than $A$ in all
+ten <!-- claim: blank_tables_higher --> tables that have a blank series. $p/p_0$ needs no fit and no bulb, so it is computed over **every pressure
 in the isotherm tables**: 30 table/gas/bulb entries, 124 pressures, both isotherm
 forms. Widening the scope does not move the maximum: the eq. (33) tables and the
 blank bulb both stay below the headline entry, Table XI.
@@ -179,9 +185,9 @@ recovered $p_0$ all come from Table XXI, whose vapour pressures Langmuir does no
 print. At 155 K nitrogen, carbon monoxide, argon and oxygen are above their critical
 temperature, so these four values are extrapolated vapour pressures and not saturation
 pressures. The conclusion does not depend on them, and the page measures that rather
-than asserting it: the headline maximum comes from Table XI, carbon dioxide at
+than asserting it (carbon dioxide at 155 K is a separate case, treated below): the headline maximum comes from Table XI, carbon dioxide at
 155 K, whose recovered $p_0$ is the **smallest** in the whole set and whose
-Table XXI life (`16.5` s) is the largest; **discarding every 155 K row
+Table XXI value of $\sigma$ (`16.5` s) is the largest; **discarding every 155 K row
 outright** moves the maximum $p/p_0$ *down* to 7.7e-4 <!-- claim: x_max_90K_only -->, the largest
 departure down to 0.082 <!-- claim: departure_max_90K_only --> % and the smallest scatter-to-separation ratio *up* to
 31.1 <!-- claim: scatter_over_sep_min_90K_only -->. And the four 155 K permanent-gas rows, precisely those with the largest
@@ -199,6 +205,8 @@ lands close to the scatter/separation ratio itself: it is **not**
 independent information, it is that ratio restated in the units a sceptic of
 Table XXI would use, and the page says so.
 
+Solid carbon dioxide at 155 K has a vapour pressure of about 0.016 <!-- claim: p0_solid_co2_atm --> atm, 6.9 <!-- claim: p0_liquid_over_solid --> times lower than the value from Table XXI. With the second layer held as in the solid the ratio is 1.8 <!-- claim: scatter_over_sep_min_solid --> and the largest difference between the two equations is 1.1 <!-- claim: departure_max_solid_pct --> %. The data still cannot choose, but the margin is small. The vapour pressure is from the Antoine constants of the NIST Chemistry WebBook, which cites Giauque and Egan (1937); that article was not read.
+
 The ratio of the two isotherms is strictly increasing in $x$ (proved: the
 derivative's numerator is $c(c-1)x^2+2(c-1)x+2>0$), so the maximum over a table
 is *at* its highest pressure, an argument, not a sampled maximum. One per cent
@@ -215,8 +223,8 @@ which is exactly what Langmuir says he does two lines below, and the logarithm
 is $\ln 1 = 0$, so it gives $t_{1/2}=0$ and *not* eq. (16). It also gives
 $t=-\infty$ at $\theta'=0$, where the integration starts. Pinning what is not
 free (eq. 14 is an ODE; eqs. 7, 10 and 16 are printed), the only free thing left
-is the numerator inside the logarithm, and putting $\theta_1$ there, the loss of
-a subscript, makes $t(0)=0$ and returns eq. (16) exactly. The page does not
+is the numerator inside the logarithm, and putting $\theta_1$ there (a prime printed
+for the subscript 1) makes $t(0)=0$ and returns eq. (16) exactly. The page does not
 argue this: it **marches eq. (14)** with a `newton`-solved implicit step and
 compares against both branches, then root-finds the half-coverage time **on the
 marched trajectory**: a discretisation gap from eq. (16) of 1.875e-3 <!-- claim: t_half_march_vs_eq16_rel -->
@@ -251,26 +259,24 @@ and $N_0$ in all three sets and under the recomputed $\beta$ in all three, but
 $d\ln q/d\ln p = 1/(1+ap)$ exactly; with Table VII's own $a$ = `0.156` the printed
 `0.684` at 3 bars is reproduced (0.6812 <!-- claim: slope_at_3bars -->), but `0.20` corresponds to **25.64 <!-- claim: p_for_slope_020 --> bars**,
 not to the printed 100, where the printed value is 3.32 <!-- claim: slope_100_factor --> times what the
-same curve gives. Two readings are printed and neither adopted.
+same curve gives. The points themselves give 0.19 <!-- claim: slope_top_two_points --> between the two highest pressures of Table VII. So the exponent fits the data; the pressure does not. Two readings are printed and neither adopted.
 
-## And, kept separate from those, one reporting convention
+## And, kept separate from those, one pattern whose cause is not established
 
 **The $\sigma$ column** of Tables XVIII–XX runs systematically low: eq. (38)
 reproduces all 21 cells to 3.77 <!-- claim: sigma_max_abs_rel_pct --> %, and **18 <!-- claim: sigma_n_below --> of the 21** printed values lie below
-the computed one. That pattern is real and is not a coin toss, but it is **not an error against Langmuir**, and the page files it separately for
-that reason. The three worst rows are exactly the rows he
-prints to *one or two* significant figures (10,000; 10,000; 26,000), and
-truncating the computed value at each cell's own printed granularity reproduces
-15 <!-- claim: sigma_trunc_reproduces --> of the 21 cells against 11 <!-- claim: sigma_round_reproduces --> for rounding. He discarded figures; he did not
-miscompute them.
+the computed one. That pattern is real and is not a coin toss. Its cause is not established. Cutting the computed value at the printed granularity gives 15 <!-- claim: sigma_trunc_reproduces --> of the 21 cells, rounding it gives 11 <!-- claim: sigma_round_reproduces -->, and rounding it after one common factor on eq. (38), chosen to give the most agreement (§6.3 prints it), gives 19 <!-- claim: sigma_round_factor_reproduces -->. The three worst rows (10,000; 10,000; 26,000) are three of the 15 <!-- claim: sigma_n_two_figures --> cells that are printed to two significant figures or fewer. The page counts the pattern separately from the four defects.
 
 ## What pymrm adds
 
 Nothing to the isotherm. Eqs. (9), (26), (29), (31) and (33) are closed forms in
-one variable; there is no grid, no time step in space, no boundary condition and
-no transport, and most of the notebook would run with pymrm uninstalled,
-exactly as on `A1.6`, `A1.1` and `J1.3`. `newton` and `NumJac` earn three narrow
-places, each because the cheap alternative is *wrong* rather than slow. First, a fit
+one variable. The isotherms have no grid, no boundary condition and no transport;
+only eq. (14) is marched in time. pymrm is used in three places: `newton` with
+`NumJac` for the fits, `newton` for the implicit steps of the march, and
+`pymrm.checks.find_roots` for the crossings. What matters in each is which
+computation is done. For the fits the page checks the solver: a Brent root-find
+on the same objective gives the same constants. In the other two places a scalar
+solver would do. First, a fit
 that shares no algebra with Langmuir's linearisation: that independence is in
 the *objective* (on $q$, not on $p/q$), and the break table carries the row that
 refits his way and moves the discrimination metric. The amplitude is profiled out
@@ -304,6 +310,11 @@ upper layers there; $p_0$ is an input from Table XXI.
 - 2026-12-23. The page called the layer behind $\beta$ close-packed and advised a close-packing count. Langmuir counts one molecule per $d^2$, a square array of cubes; a count for close-packed spheres is 8.4 <!-- claim: close_packed_count_drop_pct --> % lower.
 - 2026-12-23. The page said that Table IV is the only mica table without a $q_\mathrm{cal}$ column and that Tables V and XVII pass the test that Table IV fails. Table V has no such column either, and its printed $b$ is further from the two-point solution than Table IV's; what separates them is the rounding of the observations.
 - 2026-12-23. The notebook put the worst $\beta$, corrected for the blank bulb, between `0.600` and `0.771`, by taking off 30 and 10 %. A value that is 10 to 30 % too high has to be divided by 1.3 to 1.1; the notebook prints the range.
+- 2026-12-25. The page said that "A two-significant-figure life in Table XXI cannot be wrong by a factor" as large as its margin, so that the conclusion was not close to the edge in either direction. The Table XXI value for carbon dioxide at 155 K is a liquid's, and the stable phase there is the solid, whose vapour pressure is 6.9 <!-- claim: p0_liquid_over_solid --> times lower; with the second layer held as in the solid the scatter is 1.8 <!-- claim: scatter_over_sep_min_solid --> times the largest separation, so the margin is small.
+- 2026-12-25. The page said that the three worst values of $\sigma$ "are exactly the rows he prints to one or two significant figures" and that "He discarded figures; he did not miscompute them." Fifteen <!-- claim: sigma_n_two_figures --> of the 21 cells are printed to two significant figures or fewer, and the three worst rows are three of them. The cause is not established: cutting reproduces 15 <!-- claim: sigma_trunc_reproduces --> cells, rounding 11 <!-- claim: sigma_round_reproduces -->, and rounding after one common factor 19 <!-- claim: sigma_round_factor_reproduces -->.
+- 2026-12-25. The page said that the blank bulb "ran higher than $A$ on six tables". It ran to a higher pressure than bulb $A$ in all ten <!-- claim: blank_tables_higher --> tables that have a blank series.
+- 2026-12-25. The page said of Case VI and the BET equation "and this is the whole of the difference". Brunauer, Emmett and Teller also relate $c$ to the heat of adsorption (journal page 313, note 16) and give an equation for a limited number of layers.
+- 2026-12-25. The page said that from journal page 1393 on "it is irreversible chemisorption on platinum with no isotherm in it at all". Only oxygen is called irreversible (journal page 1399); platinum cooled by liquid air adsorbs carbon monoxide in much the same way as glass does (journal page 1400); and Table XXV, on platinum, is used here. The sidecar of that table also quoted journal page 1399 for a sentence that is on journal page 1402.
 
 ## Caveats worth reading before reusing anything
 
@@ -344,8 +355,8 @@ convection and diffusion", J. Am. Chem. Soc.* **30**(11), 1742–1754 (1908), re
 from their own bibliography, and 1953 − 1908 = 45 exactly. The 1918 paper on disk
 contains no flow, no convection and no boundary condition of any kind: the words
 "convection" and "flow" do not occur in its forty-three pages, "diffusion" occurs
-three times and never in a transport equation, and every apparatus in it is a
-sealed static bulb. The claim bears on `A2.1`/`A2.2` and **cannot be settled from
+three times and never in a transport equation, and the amounts are
+measured on gas at rest. The claim bears on `A2.1`/`A2.2` and **cannot be settled from
 this file**; settling it needs JACS **30**(11) 1742, which is not on disk.
 Recorded on the case yaml as an acquisition target. `A2.1` and `A2.2` were not
 touched.

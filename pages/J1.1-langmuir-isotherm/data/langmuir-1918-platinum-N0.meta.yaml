@@ -42,7 +42,7 @@ columns:
 
 caveat: >
   NOT AN ISOTHERM. Do not fit eq. (31) to these rows: no pressure is recorded, the
-  adsorption of oxygen is irreversible (journal page 1399: "The oxygen could not be
+  adsorption of oxygen is irreversible (journal page 1402: "The oxygen could not be
   driven off either by heat or by pumping"), and the amounts depend on the previous
   history of the metal. The only thing the page takes from them is that eq. (37)
   reproduces the printed N0 column exactly on a third adsorbent.

@@ -1,0 +1,9 @@
+# Antoine equation for the vapour pressure of solid carbon dioxide, log10(p/bar) = A - B/(T/K + C).
+# NIST Chemistry WebBook, carbon dioxide, gas phase thermochemistry, Antoine equation parameters,
+# read 2026-12-25 (https://webbook.nist.gov/cgi/cbook.cgi?ID=C124389&Units=SI&Mask=4).
+constant,value,unit
+A,6.81228,-
+B,1301.679,K
+C,-3.494,K
+T_min_K,154.26,K
+T_max_K,195.89,K
