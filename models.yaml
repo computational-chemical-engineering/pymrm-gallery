@@ -8515,11 +8515,13 @@ models:
       weaker than Bradley's fit needs, and about 10^4 times in binding energy. Their own
       equation yields the volume of one layer, and so the surface, that the older theory
       had to be given. The test that is not a fit is that different gases give one
-      surface: over seven isotherms on silica gel the largest deviation falls from
-      46.9 <!-- claim: t3_vm_maxdev_pct --> % in the fitted volume of one layer to
-      10.6 <!-- claim: t3_liquid_maxdev_pct --> % in area, most of it due to butane
-      (16.2 <!-- claim: t3_vm_maxdev_no_butane_pct --> % to 10.5 <!-- claim: t3_liquid_maxdev_no_butane_pct --> %
-      without it). The agreement of that volume with point B is weaker evidence than it
+      surface: over the six isotherms on silica gel without butane the largest deviation
+      falls from 16.2 <!-- claim: t3_vm_maxdev_no_butane_pct --> % in the fitted volume of one
+      layer to 10.5 <!-- claim: t3_liquid_maxdev_no_butane_pct --> % in area on liquid packing.
+      With the butane row of Table III as printed it falls from
+      46.9 <!-- claim: t3_vm_maxdev_pct --> % to 10.6 <!-- claim: t3_liquid_maxdev_pct --> %, but that
+      row does not describe the butane points of Fig. 2, and with the line drawn there the
+      deviation in area is about 19 <!-- claim: t3_liquid_maxdev_line_pct --> %. The agreement of that volume with point B is weaker evidence than it
       looks: the inflection of the infinite-layer isotherm cannot exceed 2/sqrt(3) times
       it, which limits point B from above and not from below.
     section: J
@@ -8530,7 +8532,7 @@ models:
     phases: [gas-solid]
     predicts:
       - multilayer adsorption isotherm, eqs. (A) and (28)
-      - finite-layer isotherm, eq. (B), on every branch including the Langmuir limit
+      - finite-layer isotherm, eq. (B), on n = 1, 2, 5, 6, 7 and infinity, including the Langmuir limit
       - monolayer capacity v_m and specific surface area from a fitted isotherm
       - net heat of adsorption in the first layer, E1 - EL, from c
       - the one-sided inflection-point ceiling v(x_infl) <= (2/sqrt3) v_m for every c (infinite layers)
@@ -8567,13 +8569,14 @@ models:
       adsorption measurement - each is a constant the authors derived from an isotherm
       (Table IV also lists a liquid density and a heat of liquefaction), so
       reproducing one is reproduction and never validation, and the page says so at
-      every such comparison. The isotherms themselves exist in this paper only as
-      drawn curves and NO CURVE IS DIGITISED (one point is read off Fig. 4);
+      every such comparison. The paper gives its isotherms only in figures, as
+      curves with the measured points marked (Figs. 1 to 6); NO CURVE IS DIGITISED (one point is
+      read off Fig. 4 and four straight lines off Fig. 2, the butane line among them);
       otherwise, where a figure is used it is a block
       of hand-lettered constants typeset inside the plot frame (Figs. 3 and 4),
       read as characters off a 300 ppi native crop. Fig. 6 and the Darco statement
       are scoped out for want of printed inputs, and footnote 13's eqs. (C) and (D)
-      are transcribed but deliberately not exercised, because the paper never
+      are described and not used, because the paper never
       evaluates them either. The scan's text layer is a good one by ACS standards
       and was still not used for any digit; reading at crop scale changed one
       transcription (Fig. 1's legend reads catalyst 958, not 358).

@@ -129,7 +129,7 @@ built:
   scope_declined: 'Fig. 6 (ethyl chloride on charcoal, three temperatures) is a fully specified
     eq. (E) prediction but needs vapour pressures the paper does not print - declined rather than
     closed with an outside correlation. The Darco statement (n = 2.2, x = 0.02 to 0.93, 4 %) refers to
-    an isotherm that appears nowhere in the paper. Footnote 18''s eqs. (C) and (D) are transcribed and
+    an isotherm that appears nowhere in the paper. Footnote 13''s eqs. (C) and (D) are transcribed and
     deliberately NOT exercised, because the paper never evaluates them either. No curve is digitised
     anywhere and no review/ directory exists, so this case needs no figure review and cannot stall on
     one.
@@ -152,3 +152,8 @@ built:
     the ceiling, which no change to c could ever move.
 
     '
+correction_search: >-
+  CORRECTION SEARCH 2026-12-25: the Crossref record of 10.1021/ja01269a023 has no update-to, no updated-by and an empty relation;
+  filter=updates:<doi> returns 0. One web search on the title with erratum or correction found none. The publisher's page was not opened.
+separate_code: 'SEPARATE CODE 2026-12-25: the reading of curve 7 of Fig. 2 (journal p. 314) was made twice, by two readers with their own scripts;
+  both gave v_m = 46 cc/g (45.8 and 46.0) and c = 4.5.'

@@ -52,6 +52,6 @@ columns:
 caveat: >
   TIER 6 - derived constants, not measurement. The one thing in this table that
   can fail is the paper's own +- notation: the page shows that all four printed
-  bands are the midrange and half-range of these eight numbers, rounded to the
-  nearest 10 cal., four times out of four. That decoding is then used as a fixed
+  bands are the midrange and half-range of these eight numbers, the centres rounded to the
+  nearest 10 cal. and the half-ranges to the nearest 5 cal., four times out of four. That decoding is then used as a fixed
   yardstick against Table I, in the F2.3 order - pin what is not free first.

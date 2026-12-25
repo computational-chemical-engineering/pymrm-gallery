@@ -16,7 +16,7 @@ conditions: >
   each at the temperature listed.
 
   THESE ARE NOT RAW MEASUREMENTS. v_m comes from the authors' eq. (A) plot over
-  0.05 < p/p0 < 0.35, point B is read by eye off the isotherm, E1 - EL comes from
+  0.05 < p/p0 < 0.35 except for butane, whose points in Fig. 2 start near 0.18, point B is read by eye off the isotherm, E1 - EL comes from
   the fitted c through footnote 16, and the two surface columns are v_m converted
   through molecular cross-sections taken from Emmett & Brunauer, THIS JOURNAL 59,
   1553 (1937) - a paper NOT on disk and NOT consulted. The cross-sections are
@@ -41,7 +41,7 @@ acquisition:
   operator: "Claude Opus 5 (assisted)"
   date: 2026-08-07
   estimated_error: >
-    None beyond the printed precision. v_m and point B carry four significant
+    None beyond the printed precision. v_m and point B carry three or four significant
     figures; the two surface columns are bare integers in square metres per gram,
     so a cross-section recovered by inverting them is good to about 0.2 %.
 
@@ -62,3 +62,5 @@ caveat: >
   printed maximum deviations (15 % and 10 %) against these seven rows; the
   butane anomaly the authors flag (v_m twice point B); and the cross-sections
   recovered here against those recovered independently from Table V.
+  The butane row does not describe the butane points of Fig. 2: see
+  bet-1938-fig2-butane-line.csv and the page's section 5.
