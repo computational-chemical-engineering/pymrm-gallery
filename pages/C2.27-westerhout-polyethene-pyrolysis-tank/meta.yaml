@@ -1,0 +1,79 @@
+# Page metadata. Validated against models.yaml by scripts/check_metadata.py.
+# models.yaml is canonical; this file must not contradict it.
+id: C2.27
+slug: westerhout-polyethene-pyrolysis-tank
+title: "Westerhout et al. (1997): polyethene pyrolysis, and why the batch rate does not size a stirred tank"
+section: C
+status: published
+tier: T1
+priority: P1
+structures: [S1, S11]
+phases: [gas-liquid]
+
+authors:
+  - name: "PyMRM Gallery contributors"
+    orcid: null
+
+reference:
+  authors: ["Westerhout, R. W. J.", "Waanders, J.", "Kuipers, J. A. M.", "van Swaaij, W. P. M."]
+  year: 1997
+  title: "Kinetics of the Low-Temperature Pyrolysis of Polyethene, Polypropene, and Polystyrene Modeling, Experimental Determination, and Comparison with Literature Models and Data"
+  container: "Industrial & Engineering Chemistry Research 36(6), 1955-1964"
+  doi: "10.1021/ie960501m"
+  note: >
+    Read from the page images (journal page = PDF page + 1954): Eqs. 1 to 3 (pp. 1955, 1956, 1959), Tables 1 to 6
+    (pp. 1957, 1958, 1960, 1962), Figs. 1, 9 and 11 (pp. 1956, 1962), Symbols (p. 1963), text of pp. 1959 and 1961. The stirred tank, the
+    two short-cut design rules and the writing of the equation that Harmon et al. credit to Simha and Wall as two
+    exponentials are the page's own; the older literature was not searched. The weighted area under a batch
+    curve is the formula for complete segregation (Zwietering 1959, see A2.8), applied here to a melt that evaporates.
+    No PDF and no page image is stored in the repository.
+
+reference_secondary:
+  authors: ["Harmon, R. E.", "SriBala, G.", "Broadbelt, L. J.", "Burnham, A. K."]
+  year: 2021
+  container: "Energy & Fuels 35, 6765-6775"
+  doi: "10.1021/acs.energyfuels.1c00342"
+  note: "Independent rate constants for HDPE (Tables 1 and 2) and the rate equation of random chain breaking (Eqs. 1 to 3)."
+
+origin_not_consulted:
+  - authors: ["Simha, R.", "Wall, L. A."]
+    year: 1952
+    container: "as cited by Westerhout et al. (1997) and Harmon et al. (2021)"
+    note: "Origin of the closed form, read in Harmon et al. (2021), Eq. 1."
+  - authors: ["Madorsky", "Urzendowski and Guenther", "and the other sources of Table 1"]
+    year: 1952
+    container: "as cited by Westerhout et al. (1997)"
+    note: "Constants used as printed in Table 1."
+
+pymrm_min_version: "3.4.1"
+runtime_seconds: 38
+datasets:
+  - westerhout-1997-tables-1-2-3.csv
+  - westerhout-1997-tables-4-5.csv
+  - harmon-2021-tables-1-2.csv
+  - westerhout-1997-fig1.csv
+  - westerhout-1997-fig6-9-10-11.csv
+  - westerhout-1997-fig11-high.csv
+  - check_values.csv
+
+validation:
+  - "every row of the check table (another script, numpy and scipy) agrees within its rtol before the first result"
+  - "the pymrm march over chain lengths against the closed form of the batch, with the observed order in time"
+  - "the stirred tank by three routes: closed form, steady pymrm balance, pymrm march at a fixed melt holdup from two starts"
+  - "the tank from the area under a sampled batch curve, weighted with exp(-t/tau), against the balance"
+  - "each claim has a break row that moves it"
+
+adds: >
+  A second and a third route: NumJac and newton solve the balance over 1972 chain lengths in a batch, a steady tank and a tank
+  with a fixed melt holdup. The sizes themselves need only the closed forms, and the weighted area under a batch curve needs neither. The stirred tank,
+  the weighted area and the comparison of the design rules are not in the paper.
+
+agreement: >
+  The closed form redraws the curve k2 = 0 of Fig. 11 within 1 % at the digitised points (15 to 60 % conversion), lies below the drawn curve near the end of the range
+  (cause not established) and lies below the band of Fig. 9. A bond constant of Table 5 is not a first-order constant. The values
+  are printed on the page and checked by CI.
+
+caveats: >
+  No measured tank was compared. Mixed melt, one bond type, instant evaporation up to 28 carbon atoms (printed for 430 °C only),
+  no solid residue; 95 % conversion lies above the range that the paper fitted. With its constant matched to published fits for other samples of HDPE, the model
+  asks for a larger tank, up to about twice as much.

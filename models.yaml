@@ -1566,6 +1566,7 @@ models:
       - A2.6
       - A2.9
       - A2.10
+      - C2.27
     note: >
       Nothing is fitted anywhere on this page. The model takes one dimensionless
       group, K = kc0*tau, straight from Zwietering's own column heading, and the number
@@ -4277,7 +4278,7 @@ models:
     predicts: [isothermal char, tar and gas selectivity of competing first-order paths, char yield under a heat-up and the heating rate that brings it below a threshold, consistency of printed global and path constants, effect of an active-intermediate step on char yield]
     pymrm_api: [newton, checks.find_roots, checks.observed_orders]
     data: {tier: 2, method: table, status: complete, note: "Tables 1 and 2 transcribed; six values of the [97] lines of Figs. 3 and 4 read from the page images"}
-    related: [B3.7, B3.8, C1.5, B3.1]
+    related: [B3.7, B3.8, C1.5, B3.1, C2.27]
 
   - id: B3.10
     slug: oxygen-carrier-reduction
@@ -4685,7 +4686,7 @@ models:
     predicts: [order and rate constant of an n-th order batch law with their uncertainty, activation energy and its correlation with the prefactor, temperature rise that doubles a rate, apparent activation energy of an Arrhenius law with a T^m prefactor]
     pymrm_api: [construct_convflux_upwind, construct_div, compute_boundary_values, NumJac, newton, observed_orders, residual_check]
     data: {tier: 4, method: table, status: complete}
-    related: [C1.1, C1.2, C1.3, C2.8]
+    related: [C1.1, C1.2, C1.3, C2.8, C2.27]
 
   - id: C2.1
     slug: xu-froment-smr
@@ -5140,7 +5141,7 @@ models:
       Read in full from the page images. The initial rates and most conversions are only plotted;
       29 conversions at 275 C and one equilibrium constant are printed in Froment, De Wilde and Bischoff (2011); the paper's own data tables are in a 1963 Ghent thesis that is not on disk. The regressions are scipy;
       pymrm marches the plug-flow reactor. No pellet data (see B1.11).
-    related: [C1.1, C2.1, C2.5, C2.9, C2.10, C2.21]
+    related: [C1.1, C2.1, C2.5, C2.9, C2.10, C2.21, C2.27]
 
   - id: C2.24
     slug: aboudheir-co2-loaded-mea
@@ -5297,6 +5298,46 @@ models:
     data: {tier: 2, method: table, status: complete}
     related: [B3.9, C1.5, C2.11, C2.7, C2.8, C2.13]
 
+  - id: C2.27
+    slug: westerhout-polyethene-pyrolysis-tank
+    title: "Westerhout et al. (1997): polyethene pyrolysis, and why the batch rate does not size a stirred tank"
+    description: >
+      Random chain breaking with evaporation of short fragments, the model Westerhout et al. fitted to polyethene, solved as a
+      balance over chain lengths in a batch and in a stirred tank. At 430 °C and 95 % conversion the tank must hold 21 minutes
+      of feed as melt; the batch rate or a first-order law matched at 70 to 90 % asks for 35 to 40 % less, and a tank of that
+      size converts about half. On this model the area under the batch curve of melt left, each time weighted with exp(-t/tau), tau the melt held over the melt outflow, gives the right size. The page also gives the closed form as two first-order steps and compares the published
+      first-order constants at 430 °C.
+    section: C
+    status: published
+    page: pages/C2.27-westerhout-polyethene-pyrolysis-tank/
+    tier: T1
+    priority: P1
+    structures: [S1, S11]
+    phases: [gas-liquid]
+    predicts:
+      - conversion against time for random chain breaking with evaporation of short fragments, for any starting chain-length distribution
+      - batch time and melt holdup of a stirred tank for a given conversion, with the chain-breaking model and with two short-cut design rules
+      - conversion of a stirred tank with a given melt holdup and feed
+    pymrm_api: [NumJac, newton, checks.observed_orders, checks.check_jacobian, checks.find_roots]
+    reference:
+      authors: ["Westerhout, R. W. J.", "Waanders, J.", "Kuipers, J. A. M.", "van Swaaij, W. P. M."]
+      year: 1997
+      container: "Industrial & Engineering Chemistry Research 36(6), 1955-1964"
+      doi: 10.1021/ie960501m
+    reference_secondary:
+      authors: ["Harmon, R. E.", "SriBala, G.", "Broadbelt, L. J.", "Burnham, A. K."]
+      year: 2021
+      container: "Energy & Fuels 35, 6765-6775"
+      doi: 10.1021/acs.energyfuels.1c00342
+      note: "Independent rate constants for HDPE (Tables 1 and 2) and the rate equation of random chain breaking (Eqs. 1 to 3)."
+    origin_not_consulted:
+      - citation: "Madorsky (1952); Urzendowski and Guenther (1971); the other literature sets of Tables 1 to 3"
+        note: "Used as printed by Westerhout et al. (Tables 1 to 3)."
+      - citation: "Simha and Wall (1952)"
+        note: "Origin of the closed form as credited by Harmon et al. (2021); the page writes it as two exponentials."
+    data: {tier: 2, method: table, status: complete, note: "Tables 1 to 5 as printed; points of Figs. 1, 9 and 11 digitised as evidence"}
+    related: [A2.8, C1.5, B3.9, C2.19, C2.28, J5.7]
+
   - id: C2.28
     slug: noureddini-zhu-transesterification
     title: "Noureddini and Zhu (1997): soybean-oil transesterification, and the sign of two activation energies"
@@ -5326,7 +5367,7 @@ models:
         Read in full from the page images. Tables 1 and 2 are printed; time courses and the rate constants
         at the other temperatures are figures only. The unit of the rate constants is not printed.
     data: {tier: 2, method: table, status: complete}
-    related: [C2.26, C1.5, C2.19, C2.8]
+    related: [C2.26, C1.5, C2.19, C2.8, C2.27]
 
   - id: C2.30
     slug: ammonia-decomposition-plug-flow
@@ -11141,7 +11182,7 @@ models:
       doi: 10.1002/mats.1996.040050303
     pymrm_api: [construct_convflux_upwind, construct_grad, construct_div, newton, checks.find_roots, checks.check_jacobian]
     data: {tier: 2, method: table, status: partial, note: "Table 3 as printed; curves of Fig. 4 and peaks of Figs. 5 to 7 digitised and labelled"}
-    related: [J2.1, J5.1, J5.3, J5.6, J5.8, J2.4, J2.5]
+    related: [J2.1, J5.1, J5.3, J5.6, J5.8, J2.4, J2.5, C2.27]
   - id: J5.8
     slug: soares-hamielec-site-deconvolution
     title: "Soares and Hamielec (1995): how many site types a chain-length distribution can show"

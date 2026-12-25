@@ -1,0 +1,49 @@
+dataset_id: harmon-2021-tables-1-2
+title: Tables 1 and 2 of Harmon et al. (2021) - extended Prout-Tompkins parameters for HDPE
+status: complete
+source:
+  authors:
+  - Harmon, R. E.
+  - SriBala, G.
+  - Broadbelt, L. J.
+  - Burnham, A. K.
+  year: 2021
+  title: 'Insight into Polyethylene and Polypropylene Pyrolysis: Global and Mechanistic Models'
+  container: Energy & Fuels 35, 6765-6775
+  doi: 10.1021/acs.energyfuels.1c00342
+  access: Publisher PDF held outside the repository (Zotero library), lawful access. No PDF and no page image is
+    stored in this repository.
+  licence: all rights reserved (facts extracted)
+acquisition:
+  method: table
+  resolution: every printed digit
+  table: Tables 1 (p. 6767) and 2 (p. 6768)
+  tool: read from a 300 ppi page image
+  operator: Claude Opus 5.6 (assisted)
+  date: '2026-12-24'
+  estimated_error: none beyond the printed digits
+  completeness: the two-reaction column of Table 2 and the residual rows are left out
+conditions: 'q = 0.99 in all fits. Table 1: ramps of 0.97, 6.8 and 50.5 C/min; Table 2: ramps and isothermal runs
+  of Budrugeac.'
+columns:
+- name: table
+  unit: '-'
+  description: table number
+- name: fit
+  unit: '-'
+  description: column of the table
+- name: A_1_s
+  unit: 1/s
+  description: frequency factor
+- name: Ea_kJ_mol
+  unit: kJ/mol
+  description: activation energy
+- name: m
+  unit: '-'
+  description: growth coefficient
+- name: n
+  unit: '-'
+  description: reaction order
+redistribution_basis: >
+  Numerical values are facts, not protected by copyright (Feist, 1991); extraction for scientific research is
+  covered by Art. 15n Auteurswet (DSM Art. 3). No figure, table image or page image is reproduced.
