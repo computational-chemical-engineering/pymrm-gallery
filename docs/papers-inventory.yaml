@@ -399,8 +399,8 @@
       Fig. 14.3; the F curve in Fig. 14.7 ATTRIBUTED to MacMullin and Weber (1935); the
       independence/additivity property (M tanks plus N tanks); 14.2 chemical conversion (p. 328)
       with first-order conversion for N tanks compared against plug flow in Figs. 6.5-6.6, the
-      graphical construction of Fig. 14.8, and macrofluid conversion via eq. 11.3. Three worked
-      examples E14.1-E14.3 fit N to real RTD data. States + attributes + carries + tests.
+      graphical construction of Fig. 14.8, and macrofluid conversion via eq. 11.3. Of its
+      four worked examples, E14.3 (peak width) and E14.4 (two moments) get N from tracer data. States + attributes + carries + tests.
     C1.5: >-
       PASSED. Chapter 2 "Kinetics of Homogeneous Reactions" splits exactly the way the case does:
       2.1 "Concentration-Dependent Term of a Rate Equation" (book p. 14) and 2.2 "Temperature-

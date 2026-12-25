@@ -106,13 +106,13 @@ validation:
     THE ONE REAL DISAGREEMENT, and the only quantity here that carries the
     reconstructed thickness at all - through delta^2. Grid-refined UNDER THE
     TRANSIENT (n_z = 30/60/120/240; the steady grid study refines a smooth
-    profile and does not cover a moving front), the methane flux peaks at
-    0.6583 s against the printed 0.73 s, -9.8 %, and the peak height at 0.4452
-    against the printed 0.44, +1.2 %. Both the height's SIGN and the time's
-    magnitude are grid artefacts at n_z = 30, where an earlier version of this
-    page stopped: there the pair read -1.5 % and -0.8 %. Closing the time needs
-    delta +5.3 %, which nothing else on the page forbids, because nothing else
-    on the page contains delta. Reported as an open tension; nothing adjusted.
+    profile and does not cover a moving front), at the production time step, the
+    coarsest of three, the methane flux peaks at 0.6583 s against the printed
+    0.73 s, -9.8 %, and at the finest time step tried -11.7 %. The peak height is
+    0.4452 against the printed 0.44, +1.2 %, at the production step. Closing the
+    time needs delta +5.3 % to +6.4 %, which nothing else on the page forbids,
+    because nothing else on the page contains delta. Reported as an open tension;
+    nothing adjusted.
   henry_selectivity: >
     NOT REPRODUCED, and this is the page's main printed-value finding. The
     dual-site Henry coefficients of Table 1, H_i = sum_s Theta_sat,s b_s, give

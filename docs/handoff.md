@@ -442,9 +442,10 @@ whose stated identity is "printed defects reported, never repaired" had
 
 `E1.1` also carries the standing warning about borrowed data: its four headline
 ratios are **Lewis, Gilliland and Bauer's** particles, not the authors' own, and
-that caveat now leads every file because it is load-bearing — refitting on
-Toomey & Johnstone's own beads gives 2.048 / 0.928 / 0.465, a 4.4× spread
-straddling 1, which cannot fix even the sign. Verification found the caveat
+that caveat now leads every file because it is load-bearing. Toomey &
+Johnstone's own beads do not test the ratio: a refit has only three or four
+legible cells per bead, and the lines the authors draw for these beads give
+1.02 / 0.99 / 1.01 and appear to be drawn through the calculated `u_mf`. Verification found the caveat
 buried in two files and absent from `README.md` entirely.
 
 `A3.5` first called the film temperature a convention that neither part states. Part I
@@ -498,10 +499,10 @@ structural and now supports nothing.
 | `B1.7` Mears criteria | Passing three criteria at once still admits **11.15 %** | every extremum root-found after two rounds of grid-limited numbers |
 | `B2.2` Froment–Bischoff coking | The profile diagnostic gets an amplitude; 3 printed claims corrected | Voorhies exponents 0.38 to 0.7 not reached by parallel-exponential (at least 1) while the coking reaction is not deactivated; all five passed when it is |
 | `B3.2` Grain model | The quasi-steady model is **exactly integrable** (not in the paper), by a published transformation: Problem 4.2 of Froment, De Wilde and Bischoff (2011) | E.P./ℓ = √(6X(θ)), lag Δ = 1/4 + g/30; diffuse zone 0.295 cm from printed constants |
-| `C1.1` LHHW (Hougen & Watson) | A 1946 worksheet error diagnosed: one corrupted Σ(R·p_S) behind 8 rows | ±8.44 % is 16.9 % in rate space; d vs h structurally inseparable at this design |
+| `C1.1` LHHW (Hougen & Watson) | A worksheet slip in the printed tables diagnosed: one corrupted Σ(R·p_S) behind 8 rows | ±8.44 % is 16.9 % in rate space; d vs h not separated: the two forms are close and the scatter of the 40 runs hides the difference |
 | `C1.3` Mars–van Krevelen | **Every tabulated number is SO₂**; the aromatic rate constants are in figures only | the authors' own discussion disclaims mechanistic proof; converter split 23.6:76.4 vs 23:77 |
 | `C2.10` Froment o-xylene | Hot spots reproduced; the padded bracket unpadded | 2-D runaway 0.008 °C *outside* the paper's bracket — reported, not padded; covers `D3.4` |
-| `H1.9` M–S membrane mixture | Data discriminate decisively between models and agree with neither | Funke +4.3 %, Bakker 3.38×; without exchange terms 31× low |
+| `H1.9` M–S membrane mixture | At the review's diffusivity ratio the data favour finite exchange; neither model agrees with them | Funke mixture +4.3 %, but his pure components 5.7× out; Bakker 1.28× and 3.4×; without exchange terms 31× and 11× low |
 
 ### Added 2026-08-02 to 08-03 — six pages
 
@@ -889,19 +890,15 @@ live; park blocked cases with a `resume:` block, never wait.
    (the canonical class is LIVE as of 2026-08-05/06 — four monographs on disk,
    per-case verdicts in `papers-inventory.yaml`; then the ACS/Wiley/Elsevier
    batches; `C2.5` by title, not DOI).
-   **New, and it is about pymrm rather than the gallery: there is no
-   pure-outflow boundary condition in the library.** Found while building
-   `A2.4`, where the tank count is a physical parameter rather than a mesh
-   parameter. The nearest available bc, zero-gradient, makes
+   **A chain of tanks needs `{"outflow": True}` at its exit.** The tank count of
+   `A2.4` is a physical parameter, not a mesh parameter, and a stirred tank
+   discharges its own contents. The zero-gradient condition makes
    `construct_convflux_upwind` reconstruct the exit face to second order as
-   `(9 C_N − C_{N−1})/8` — correct for a discretised PDE, a *modelling* error
-   here. It costs 5.9 % at N = 2 and 3.8 % at N = 4, decaying as N^−0.87, which
-   makes it indistinguishable from ordinary discretisation error unless you know
-   to look. `A2.4` derives an exact workaround (suppress the boundary flux with
-   `b=1, d=0`, then add the outflow as a `construct_coefficient_matrix` sink on
-   the last cell), but it had to be derived. Worth a bc kind, or at minimum a
-   documented recipe, in pymrm itself — not actioned here, since that is a
-   different repository.
+   `(9 C_N − C_{N−1})/8`: correct for a discretised PDE, a *modelling* error here.
+   It costs 5.9 % of the outlet concentration at N = 2 and 3.8 % at N = 4 (first
+   order, k t̄ = 2), decaying as N^−0.87, which looks like ordinary discretisation
+   error unless you know to look. `A2.4` also builds the same exit by hand and
+   shows that the two are the same operator.
 3. **Dashboards**: regenerate with `python scripts/dashboards.py` (never
    commit base64 payloads) and republish to the maintainer's two existing
    artifact URLs — they are pinned in the session-start prompt and in
