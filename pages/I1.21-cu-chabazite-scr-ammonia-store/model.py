@@ -651,7 +651,7 @@ def front_theory(no=400.0, rate=1.0, T0=200.0, T_end=400.0, store=None, kin=Kine
         y, s = isotherm(T + C_TO_K, kin)
         return np.interp(S, s, y)
     duration = (T_end - T0) / rate
-    t = np.linspace(0, duration, n_t + 1)
+    t = np.linspace(0, min(duration, top / (G * y_no)), n_t + 1)    # the used amount cannot exceed ``top``
     I, y_old = np.zeros(n_s), y_eq(T0)
     f_old, hit = S.max(), None
     for k in range(1, n_t + 1):
@@ -679,7 +679,8 @@ def langmuir_front(no, T, kin, psi=None):
 
 
 # --------------------------------------------------------------------------- functions to reuse
-T_RANGE = (100.0, 600.0)      # degrees C, the SCR run to which the constants were fitted (p. 222)
+T_RANGE = (100.0, 600.0)      # degrees C, the SCR run of the paper (p. 222)
+RATE_RANGE = (0.02, 100.0)    # K/s, heating rates at which `split_store` was run and converged
 
 
 def _check_inputs(no, dose, rate, T0, T_end, bed, flow):
@@ -691,31 +692,61 @@ def _check_inputs(no, dose, rate, T0, T_end, bed, flow):
     if not T_end > T0:
         raise ValueError(f"T_end = {T_end:g} C is not above T0 = {T0:g} C: nothing is heated")
     if T0 < T_RANGE[0] or T_end > T_RANGE[1]:
-        raise ValueError(f"{T0:g} to {T_end:g} C leaves the {T_RANGE[0]:g} to {T_RANGE[1]:g} C of the run "
-                         "to which the constants were fitted")
+        raise ValueError(f"{T0:g} to {T_end:g} C leaves the {T_RANGE[0]:g} to {T_RANGE[1]:g} C of the SCR run of the paper")
     if no != 400.0 or dose != 1.0:
         warnings.warn(f"feed of {no:g} ppm NO and {dose * no:g} ppm NH3: the paper's SCR run has 400 ppm of each "
                       "(1 atm, 8 % O2, 5 % H2O); the rates are extrapolated", stacklevel=3)
 
 
+def scaled_washcoat(factor, kin=Kinetics(), bed=Monolith()):
+    """``kin`` and ``bed`` for a washcoat ``factor`` times as much on the same channels.
+
+    The coating and the three site densities (mol/m3 monolith) scale together; the site densities do not
+    follow ``Monolith.coating`` by themselves. Returns the new ``Kinetics`` and ``Monolith``.
+    """
+    sites = {k: factor * getattr(kin, k) for k in ("psi1", "psi2", "psi3")}
+    return replace(kin, **sites), replace(bed, coating=factor * bed.coating)
+
+
 def split_store(no=400.0, dose=1.0, rate=1.0, T0=200.0, T_end=400.0, bed=Monolith(), kin=Kinetics(), flow=1.0,
-                nz=24, nl=2, hold=900.0):
+                nz=24, nl=2, hold=900.0, washcoat=1.0):
     """What becomes of the ammonia stored at ``T0`` when the dosing stops and the catalyst is heated evenly.
 
     Returns a dictionary: ``store``, ``used``, ``slip``, ``oxidised`` (mol/m3 monolith), ``peak`` (ppm) and
-    ``conversion`` (of NO at steady dosing). Raises when the run ends before the catalyst is empty.
+    ``conversion`` (of NO at steady dosing). ``washcoat`` multiplies the coating and the site densities
+    together (`scaled_washcoat`). Raises when the run ends before the catalyst is empty, or when the solver
+    stops: rates from 0.02 to 100 K/s were run. Warns when time steps had to be made with implicit Euler.
     """
     _check_inputs(no, dose, rate, T0, T_end, bed, flow)
-    r = ramp([Case(dose, rate, no, T0, T_end, flow, kin=kin, bed=bed)], nz, nl, hold=hold)[0]
+    kin, bed = scaled_washcoat(washcoat, kin, bed)
+    if not RATE_RANGE[0] <= rate <= RATE_RANGE[1]:
+        warnings.warn(f"rate = {rate:g} K/s is outside the {RATE_RANGE[0]:g} to {RATE_RANGE[1]:g} K/s at which "
+                      "the function was run", stacklevel=2)
+    try:
+        r = ramp([Case(dose, rate, no, T0, T_end, flow, kin=kin, bed=bed)], nz, nl, hold=hold)[0]
+    except RuntimeError as err:
+        raise ValueError(f"the solver stopped ({':'.join(str(err).split(':')[:2])}); rates from {RATE_RANGE[0]:g} to {RATE_RANGE[1]:g} K/s were run, "
+                         "other rates or constants may need more time steps than this function takes") from err
+    if r.replaced > 0:
+        warnings.warn(f"{r.replaced} time steps were made with implicit Euler: check the result against more cells", stacklevel=2)
     if r.left > 1e-2 * r.store:
         raise ValueError(f"{r.left:.2g} of {r.store:.3g} mol/m3 is still stored at the end: raise hold ({hold:g} s) or T_end")
     return {k: float(getattr(r, k)) for k in ("store", "used", "slip", "oxidised", "peak", "conversion")}
 
 
 def fast_limit(no=400.0, rate=1.0, T0=200.0, T_end=400.0, store=None, bed=Monolith(), kin=Kinetics(), flow=1.0):
-    """`front_theory` with the input checks of `split_store`: ``used`` and ``critical`` store, mol/m3 monolith."""
-    if store is not None and not store > 0:
-        raise ValueError(f"store = {store:g}: must be positive")
+    """`front_theory` with the input checks of `split_store`: ``used`` and ``critical`` store, mol/m3 monolith.
+
+    Left out, ``store`` is taken as larger than the critical one; pass the real store when it is smaller,
+    or ``used`` is too high. ``critical`` is that of a store that is not limited. A store above what the
+    sites hold raises.
+    """
+    if store is not None:
+        if not store > 0:
+            raise ValueError(f"store = {store:g}: must be positive")
+        if store > kin.psi1 + kin.psi2 + kin.psi3:
+            raise ValueError(f"store = {store:g} mol/m3 is more than the sites hold ({kin.psi1 + kin.psi2 + kin.psi3:.0f})")
     _check_inputs(no, 1.0, rate, T0, T_end, bed, flow)
     f = front_theory(no, rate, T0, T_end, store, kin, bed, flow)
-    return {"used": float(f.used), "critical": float(f.critical), "time": float(f.time)}
+    critical = f.critical if store is None else front_theory(no, rate, T0, T_end, None, kin, bed, flow).critical
+    return {"used": float(f.used), "critical": float(critical), "time": float(f.time)}

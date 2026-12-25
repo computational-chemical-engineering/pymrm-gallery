@@ -29,5 +29,5 @@ paper:
   checked: '2026-12-25'
 blocker: null
 notes: 'The case file was stale (needs-paper, blocker paper, structures as the string S4+S7+S8). Second source on disk: Olsson, Sjovall and Blint (2008), Appl. Catal. B 81, 203-217,
-  doi 10.1016/j.apcatb.2007.12.011 (film coefficient only). Figs. 10a and 11a label the measured NO line "NH3 Exp.". Eq. 1 prints no minus sign before the convective term.'
+  doi 10.1016/j.apcatb.2007.12.011 (film coefficient only). Figs. 10a and 11a label the measured NO line "NH3 Exp.". Eq. 1 prints no minus sign before the convective term, and Eq. 4 has the gas-bulk minus reaction-layer difference the wrong way round for the signs of Eqs. 1 and 2.'
 updated: '2026-12-25'

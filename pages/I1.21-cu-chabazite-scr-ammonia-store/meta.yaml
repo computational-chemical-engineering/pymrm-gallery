@@ -34,7 +34,7 @@ also_read:
     note: "Film coefficient only: Sh = 3 (p. 206)."
 
 pymrm_min_version: "3.4.1"
-runtime_seconds: 250
+runtime_seconds: 275
 datasets:
   - olsson2015-fig6a-curves.csv
   - olsson2015-fig6b-curves.csv
@@ -47,23 +47,22 @@ datasets:
   - check_values.csv
 
 validation:
-  - "every row of the check table (another program, second-order scheme along the bed, no page code) agrees within its rtol before the first result"
+  - "55 check rows of another program without page code agree within their rtol before the first result; the ramp rows use a second-order scheme along the bed, the up20 rows the page's own"
   - "orders on three grids, halved time steps, two to five washcoat layers"
   - "the front formula for fast rates against its closed form for one Langmuir site, and the full model with fast rates against the formula"
   - "uptake of a clean catalyst against the equilibrium store"
   - "each claim but one identity has a break row that fails it"
 
 adds: >
-  A run that the paper does not print: the ammonia dosing stops and the catalyst heats up. The page splits the stored
+  A run that the paper does not print: the ammonia dosing stops while NO flows on, and the catalyst heats up. The page splits the stored
   ammonia into used, slipped and oxidised, finds a ceiling for the used part and derives why it is flat. pymrm carries the
   transient channel with film and resolved washcoat in one Newton system; the message does not need it.
 
 agreement: >
   With the printed constants the page returns the authors' drawn lines of Figs. 8b, 10 and 11 (DIGITISED). Against the
-  measured lines it is as far off as the authors' own lines. The model gives off less ammonia than was measured at the steps from 208 to
-  258 and from 258 to 308 C. The values are printed on the page and checked by CI.
+  measured lines it is as far off as the authors' own lines. The model gives off less ammonia than was measured at the three steps from 208 to 358 C (30, 5 and 0.5 against 39, 17 and 5 mol/m3). The values are printed on the page and checked by CI.
 
 caveats: >
-  The constants were fitted by the authors to runs with the dosing on; no run with the dosing stopped is printed. Channel
+  The constants of the reactions with NO were determined in runs with the dosing on; the paper's runs with the dosing stopped (Figs. 1b and 3 to 6) have no NO in the gas. Channel
   diameter, washcoat density, gas diffusivity and the state of the gas flow are not printed and are chosen. Feeds of 200 and 800 ppm NO and
   doses other than 1 are extrapolations. No heat balance, no NO2, no hydrocarbons, no ageing.

@@ -11739,8 +11739,8 @@ models:
       The three-site kinetic model of Olsson et al. for NH3-SCR on a Cu-chabazite monolith, rebuilt from the printed rates and constants with a film and a
       resolved washcoat, returns the drawn lines of the paper. The page then stops the ammonia dosing and heats the catalyst: in the model the amount of stored
       ammonia that goes to NO hardly depends on how much was stored once the store is above a ceiling, because more ammonia leaves faster and the time for the
-      NO to use it stays the same; most of the rest leaves as ammonia. A map gives the ceiling against the heating rate and the NO level, and the NO
-      conversion at the start that goes with a store. The constants were fitted by the authors; no run with the dosing stopped is printed.
+      NO to use it stays nearly the same; most of the rest leaves as ammonia. A map gives the ceiling against the heating rate and the NO level, and the NO
+      conversion at the start that goes with a store. The constants are those of the authors; their runs with the dosing stopped have no NO in the gas.
     section: I
     status: planned
     tier: T1

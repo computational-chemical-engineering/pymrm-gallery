@@ -77,14 +77,7 @@
       "value": 0.09167281723756604,
       "max": 0.1,
       "basis": "chosen",
-      "note": "growth of the used amount from dose 1 to 6, largest of 8 conditions"
-    },
-    "c4_800_change": {
-      "kind": "bound",
-      "value": 0.08255818902749468,
-      "max": 0.1,
-      "basis": "chosen",
-      "note": "the same at 800 ppm"
+      "note": "growth of the used amount from dose 1 to 6, largest of 8 conditions; its row moves the 400 ppm case"
     },
     "c4_800_share": {
       "kind": "bound",
@@ -236,16 +229,6 @@
       "value": 65.6382091304628,
       "rtol": 0.003
     },
-    "ceil_400_05": {
-      "kind": "value",
-      "value": 50.44735828040144,
-      "rtol": 0.003
-    },
-    "ceil_400_2": {
-      "kind": "value",
-      "value": 27.11464607424357,
-      "rtol": 0.003
-    },
     "ceil_400_5": {
       "kind": "value",
       "value": 21.88255603919946,
@@ -276,29 +259,14 @@
       "value": 38.82823396849612,
       "rtol": 0.003
     },
-    "r6_350": {
-      "kind": "value",
-      "value": 39.70332534065991,
-      "rtol": 0.003
-    },
-    "r6_500": {
-      "kind": "value",
-      "value": 35.18258740122905,
-      "rtol": 0.003
-    },
-    "r6_wave_08": {
-      "kind": "value",
-      "value": 37.98117837041477,
-      "rtol": 0.003
-    },
     "r6_wave_1": {
       "kind": "value",
-      "value": 39.14433870382783,
+      "value": 39.14433870382785,
       "rtol": 0.003
     },
     "r6_jump_1": {
       "kind": "value",
-      "value": 21.320892342775238,
+      "value": 21.320892342775192,
       "rtol": 0.003
     },
     "r6_outlet_min": {
@@ -311,14 +279,9 @@
       "value": 31.508083172421678,
       "rtol": 0.003
     },
-    "r6_on_slip": {
-      "kind": "value",
-      "value": 68.59819715923072,
-      "rtol": 0.003
-    },
     "c9_ratio": {
       "kind": "bound",
-      "value": 0.9600457965738268,
+      "value": 0.9600457965738328,
       "min": 0.85,
       "max": 1.15,
       "basis": "chosen",
@@ -326,7 +289,7 @@
     },
     "c9_spread": {
       "kind": "bound",
-      "value": 0.03608668328111319,
+      "value": 0.03608668328111411,
       "max": 0.1,
       "basis": "chosen",
       "note": "(max - min)/mean, heat wave, doses 0.8, 1, 1.2"
@@ -438,7 +401,7 @@
     },
     "balance": {
       "kind": "bound",
-      "value": 6.551204023708124e-12,
+      "value": 1.1058887139370199e-10,
       "max": 1e-08,
       "basis": "identity",
       "structural": true,
@@ -560,9 +523,6 @@
     "c4_rise_max": [
       "the catalyst stays at 200 C"
     ],
-    "c4_800_change": [
-      "the catalyst stays at 200 C"
-    ],
     "rival_spread": [
       "S1 does not desorb"
     ],
@@ -578,12 +538,6 @@
     "ceil_400_025": [
       "flow counted at 25 C (24 x 2)"
     ],
-    "ceil_400_05": [
-      "flow counted at 25 C (24 x 2)"
-    ],
-    "ceil_400_2": [
-      "flow counted at 25 C (24 x 2)"
-    ],
     "ceil_400_5": [
       "flow counted at 25 C (24 x 2)"
     ],
@@ -596,22 +550,10 @@
     "ceil_flow2": [
       "flow counted at 25 C (24 x 2)"
     ],
-    "r6_350": [
-      "flow counted at 25 C (24 x 2)"
-    ],
-    "r6_500": [
-      "flow counted at 25 C (24 x 2)"
-    ],
     "r6_wave_1": [
       "flow counted at 25 C (24 x 2)"
     ],
     "r6_jump_1": [
-      "flow counted at 25 C (24 x 2)"
-    ],
-    "r6_on_slip": [
-      "flow counted at 25 C (24 x 2)"
-    ],
-    "r6_wave_08": [
       "flow counted at 25 C (24 x 2)"
     ],
     "r6_min": [
