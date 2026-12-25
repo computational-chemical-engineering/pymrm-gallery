@@ -3,6 +3,8 @@
 import sys
 from pathlib import Path
 
+import pytest
+
 HERE = Path(__file__).resolve().parent
 sys.path.insert(0, str(HERE))
 sys.path.insert(0, str(HERE.parents[1] / "shared"))
@@ -69,3 +71,9 @@ def test_column_matches_closed_form():
     assert abs(up.y_out / y_ex - 1) > 1e-3        # first order: far coarser than van Leer
     dc = Absorber(Z, KGa, M, G_M, L_M, Y_IN, X_IN, n=800).solve(route="deferred")
     assert abs(dc.y_out / col.y_out - 1) < 1e-10
+
+
+def test_closed_form_refuses_lam_zero():
+    """At m G_M = L_M the closed form is singular and raises a clear error."""
+    with pytest.raises(ValueError, match="m G_M = L_M"):
+        column_closed_form(1.0, 1.0, L_M / G_M, G_M, L_M, Y_IN, X_IN)
