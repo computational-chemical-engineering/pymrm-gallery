@@ -16,17 +16,17 @@
 
 # %% [markdown]
 # ---
-# title: "Pyrolysis of a dry wood chip (Park, Atreya and Baum 2010): the time needs the heat of the escaping gas, oil and time hardly its pressure"
+# title: "Pyrolysis of a dry wood chip (Park, Atreya and Baum 2010): the heat taken up by the escaping gas counts for the time, its pressure hardly for oil or time"
 # description: "A model of a pyrolysing wood sphere solved with and without its pressure equation: what changes in oil yield and time, how the simple model checks this itself, and why the heat taken up by the escaping gas must stay when the time is wanted."
 # categories: [sec:B, struct:S4, struct:S10, tier:T1, data:tier4]
 # date: 2026-12-25
 # ---
 #
-# # Pyrolysis of a dry wood chip (Park, Atreya and Baum 2010): the time needs the heat of the escaping gas, oil and time hardly its pressure
+# # Pyrolysis of a dry wood chip (Park, Atreya and Baum 2010): the heat taken up by the escaping gas counts for the time, its pressure hardly for oil or time
 #
 # **Catalog ID:** `B3.14` · **Structures:** `S4`, `S10` · **Tier:** T1
 #
-# **To calculate the oil and the time of a dry wood chip that stays whole, you can leave out the pressure inside, but not the heat that the escaping gas takes up. In the model of Park, Atreya and Baum (2010), for a 25 mm sphere in a furnace of 688 to 879 K, letting the gas simply leave raises the oil by at most 0.2 points (hundredths of the mass of the dry wood) and changes the time by less than 0.1 %. Leaving out the heat of the gas instead, with the printed constants, makes the time 5 to 15 % shorter. With char much tighter than theirs the pressure counts more, and the simple model can estimate this itself: at the end of the run it gave too much oil by at most that estimate plus 0.1 point in every case tried with wood of this density and cracking at the printed rate or faster. Moist wood and chips that split were not calculated.**
+# **To calculate the oil and the time of a dry wood chip that stays whole, you can leave out the pressure inside; for the time you cannot leave out the heat that the escaping gas takes up.** This holds in the model of Park, Atreya and Baum (2010) for a 25 mm sphere in a furnace of 688 to 879 K. If the gas simply leaves, the oil is at most 0.2 points (hundredths of the mass of the dry wood) higher than in the full model, and the time to 95 % of the final mass loss changes by less than 0.1 %. Without the heat of the gas, with the printed constants, that time is 5 to 15 % shorter and the oil at most 0.6 points higher. With much tighter char the pressure counts more, and the simple model can estimate this itself: at the end of the run it gave at most that estimate plus 0.1 point more oil than the full model, in every case tried with wood of 630 kg/m³ and cracking at the printed rate or faster. Moist wood and chips that split were not calculated.
 #
 # Pyrolysis is heating without oxygen: wood falls apart into *char* (the solid that stays), *gas*, and a vapour called *tar* that condenses to *oil* outside. On its way
 # out through the hot char some tar breaks into gas and char, which is called *cracking*. The *permeability* says how easily gas flows through a porous solid. One *point* is one
@@ -35,11 +35,11 @@
 # **Known before.** Di Blasi's review (2008, pp. 72-74) already reports both halves. Constant pressure "does not affect significantly process predictions" for typical permeabilities, and
 # the sensitivity to the biomass and char permeabilities is negligible. Convective transport does play "an important role on the conversion time": in shrinking-core models without
 # convective heat transport across the char layer the process is faster, "up to maximum factors of about 20-40%". Park et al. write that "it is usually assumed that the gases that are generated simply leave the
-# particle" (p. 483). New here are the numbers in this model, the estimate that checks the shortcut, and which of the two permeabilities counts. The page agrees with the review at the printed permeabilities, and adds where that stops for the char: about ten times lower.
+# particle" (p. 483). Not in the pages read are the numbers in this model, the estimate that checks the shortcut, and which of the two permeabilities counts. The page agrees with the review at the printed permeabilities, and adds where that stops for the char: about ten times lower.
 #
 # **What the numbers stand on.** The changes of oil and time hold for furnaces of 638 to 879 K, the 5 to 15 % for the 25 mm sphere at 688 to 879 K. The estimate was tried for dry spheres of 10 to
 # 100 mm at 688 to 879 K (25 mm also at 638 K), wood of 630 kg/m³ and 1 atm outside, with one to three times the printed cracking rates (ten and thirty times at 25 mm). It holds at the end of the run, not halfway.
-# **Much tighter char** is where the pressure counts: with the second set of permeabilities (Corbetta et al., below) the simple model gives 0.43 points too much oil at 879 K, with char ten times tighter than printed 1.05, against at most 0.2 with the printed values.
+# **Much tighter char** is where the pressure counts: with the second set of permeabilities (Corbetta et al., below; char 3.3 times tighter, wood 60 times looser) the simple model gives 0.43 points more oil than the full model at 879 K, with char ten times tighter than printed 1.05, against at most 0.2 with the printed values.
 # Park et al. measured mass and temperature. **Oil, gas and pressure
 # were not measured**, so every statement about them compares one model with another. Gas and solid have one temperature in this model; Di Blasi notes that structural failure and cracks may
 # reduce the cooling by the gas because the two are then not in thermal equilibrium. That would make the heat effect smaller than the 5 to 15 %.
@@ -111,7 +111,7 @@ def table(head, rows):
 # in the centre by a wood-derived intermediate solid that turns into char and gives off heat.
 #
 # Their model also calculates the pressure inside. The abstract calls internal pressure generation "quite important because it controls the pyrolyzate mass transfer and thus affects both the heat transfer and the
-# residence time of the pyrolysis gases for secondary decomposition" (p. 481); the paper shows no run without it. This page makes that run. The authors have another use for the pressure, the splitting of the sphere, and
+# residence time of the pyrolysis gases for secondary decomposition" (p. 481); the paper shows no run without it. This page makes that run: with the printed permeabilities the oil changes by at most 0.2 points up to 879 K and by 0.51 at 1180 K, the hottest furnace they calculate (R2, R5). The authors have another use for the pressure, the splitting of the sphere, and
 # their closing statement that pressure becomes more important in fast pyrolysis rests on it (p. 494). That use stays: the simple model still gives the pressure.
 
 # %% [markdown]
@@ -159,7 +159,7 @@ def table(head, rows):
 # ## Parameters and assumptions
 #
 # **Printed** (Tables 7, 8 and 10, pp. 487, 489, 490): every constant in the class `Wood`. **Fitted by the authors to these spheres:** $A_{is}$ (p. 490: "adjusted by experimental mass loss data from this work"), $A_c$ and $E_c$ (reaction 3 of their model-3, p. 490; p. 489 says of model-3 "Other kinetic parameters and $\Delta h$ are found by
-# fitting with the experimental results"), the heats 80 and -300 kJ/kg ("determined by matching with the experiments", p. 491) and $h$ (p. 492). **Not fitted to these spheres, as far as the paper says:** the rate constants of tar and of the cracking of tar and $E_{is}$ (taken from their model-1, p. 490),
+# fitting with the experimental results"), the heats 80 and -300 kJ/kg ("determined by matching with the experiments", p. 491) and $h$ (p. 492). **Not fitted to these spheres, as far as the paper says:** the kinetic parameters of the primary and secondary tar decomposition reactions and $E_{is}$ (taken from their model-1, p. 490: "except for $A_{is}$"),
 # and both permeabilities (Table 7).
 #
 # **Two places where the paper leaves a choice.**
@@ -280,7 +280,7 @@ table(["furnace, K", "time, s", "oil, points", "highest P/P0 in the centre", "th
       [[t, f"{FULL[T]['t95']:.1f}", f"{100 * FULL[T]['oil']:.2f}", f"{R['Pmax_' + t]:.3f}", f"{R['Pafter_' + t]:.3f}", f"{R['cost_oil_' + t]:+.3f}", f"{R['pressure_alone_' + t]:.3f}",
         f"{R['storage_alone_' + t]:.3f}", f"{R['estimate_' + t]:.3f}", f"{R['cost_t95_' + t]:+.3f}"] for T, t in zip(M.T_FURNACE, TS)])
 say("In the full model the pressure in the centre reaches <<Pmax_638:.2f>> to <<Pmax_879:.2f>> times the outside pressure. Without the pressure equation the oil rises by <<cost_oil_638:.3f>> to <<cost_oil_879:.3f>> points, the time changes "
-    "by at most <<cost_t95_max:.3f>> % and the highest centre temperature by at most <<cost_Tmax_max:.2f>> K. The pressure calculated afterwards is right to <<after_gap_max:.4f>> P0.\n\n"
+    "by at most <<cost_t95_max:.3f>> % and the highest centre temperature by at most <<cost_Tmax_max:.2f>> K. The highest pressure calculated afterwards is right to <<after_gap_max:.4f>> P0. Early in the run the calculated pressure is too low, by up to <<after_history_gap:.3f>> P0; a possible reason is the gas that the pores held at the start, which expands as the wood heats and which the outflow model does not have. Park et al. (p. 493) write that early on the particle develops a small internal pressure \"to push the gases out that are already available because the solid has lost very little mass at this time\".\n\n"
     "**Why.** All gas that is made must leave. The reactions set how much flows; a tighter solid raises the pressure, not the flow. In this model the pressure can act on the oil through the density of the vapour, and so through "
     "cracking (Park et al., p. 483, name that route: cracking \"would otherwise be promoted by high pressure\"). The page removes it: with cracking switched off, a hundred times smaller permeability moves the oil by at most "
     "<<no_crack_all:.4f>> points at 688, 831 and 879 K; with cracking on by <<a:.2f>>, <<b:.2f>> and <<c:.2f>> points.\n\n"
@@ -329,12 +329,12 @@ fig.suptitle("Left out or changed, one at a time (25.4 mm): the pressure equatio
 fig.tight_layout()
 plt.show()
 table(["change of the time, %"] + [t + " K" for t in TS], [[it[0]] + [f"{R[it[1] + t]:+.2f}" for t in TS] for it in ITEMS])
-say("Without the heat that the gas takes up on its way out, with the printed constants, the time is <<x:.1f>> % (688 K) to <<y:.1f>> % (879 K) shorter; at 638 K <<z:.1f>> %. The oil depends on this heat less than the time does: without it the oil rises by <<o1:.2f>> to <<o2:.2f>> points over the six furnaces, at 879 K "
-    "by <<no_gas_heat_doil_879:.2f>> against <<cost_oil_879:.2f>> for the pressure. Di Blasi's review gives the direction and \"maximum factors of about 20-40%\" for simpler models.\n\n"
+say("Without the heat that the gas takes up on its way out, with the printed constants, the time is <<x:.1f>> % (688 K) to <<y:.1f>> % (879 K) shorter; at 638 K <<z:.1f>> %. The oil depends on this heat less than the time does: without it the oil rises by <<o1:.2f>> to <<o2:.2f>> points over the six furnaces, at 783 K "
+    "by <<no_gas_heat_doil_783:.2f>> against <<cost_oil_783:.2f>> for the pressure. Di Blasi's review gives the direction and \"maximum factors of about 20-40%\" for simpler models.\n\n"
     "**Was this heat hidden in the fitted constants?** Park et al. fitted the two heats of reaction with the gas heat in the model. So the page refits both heats to the measured mass and centre temperature (Figs. 2 and 3, 688 to 879 K), "
     "with and without the gas heat. The score adds the squares of (rms mass/0.02) and (temperature distance/7 K), both CHOSEN. Without the gas heat the best score is <<refit2_without:.1f>>, with it <<refit2_with:.1f>>. "
     "With the heat transfer coefficient and the conductivity free as well: <<refit4_without:.1f>> against <<refit4_with:.1f>>. After the refit of the two heats the time is still <<refit2_dt95_688:+.1f>> % off at 688 K and <<refit2_dt95_879:+.1f>> % at 879 K, "
-    "compared with the refit that keeps the gas heat. The refit uses the outflow model on 25 shells, and at 688 K the sign turns: the time is then longer without the gas heat. The two heats take over only part of it. $A_{is}$, $A_c$ and $E_c$, which the authors fitted too, were not refitted here.",
+    "compared with the refit that keeps the gas heat. The refit uses the outflow model on 25 shells, and at 688 K the sign turns: the time is then longer without the gas heat. At 879 K the two heats take over part of it; at 688 K they do more than that, and the error changes sign. $A_{is}$, $A_c$ and $E_c$, which the authors fitted too, were not refitted here.",
     x=-R["no_gas_heat_dt95_688"], y=-R["no_gas_heat_dt95_879"], z=-R["no_gas_heat_dt95_638"],
     o1=min(R[f"no_gas_heat_doil_{t}"] for t in TS), o2=max(R[f"no_gas_heat_doil_{t}"] for t in TS))
 
@@ -349,13 +349,13 @@ say("Without the heat that the gas takes up on its way out, with the printed con
 # $S(r,t)$ is the share of the tar at $r$ that leaves the sphere uncracked in the outflow model: tar that would crack further out anyway is not taken away by the pressure.
 #
 # *Why this is an upper bound for the pressure.* At a given flow $N$ and temperature the share of the tar that cracks per unit length is $q=(k_{c2}+k_{g2})P/(RTN)$, so it is proportional to $P$. Tar made at $r$ reaches the surface with the probability $\exp(-\int_r^{r_0}q\,dr')$. Raising $P_0$ to $P$ lowers that by
-# a factor $e^{-x}$ with $x=\int_r^{r_0}q_0\,(P/P_0-1)\,dr'$, and $1-e^{-x}\le x$. Summed over all the tar that is made, the terms $x$ give $D$. This holds at unchanged flow, temperature and quasi-steady gas. In the full model cracking also makes extra gas and a little heat; that $D$ stayed on the safe side there is measured, not proved.
+# a factor $e^{-x}$ with $x=\int_r^{r_0}q_0\,(P/P_0-1)\,dr'$, and $1-e^{-x}\le x$. Summed over all the tar that is made, the terms $x$ give $D$. This holds at unchanged flow, temperature and quasi-steady gas. In the full model cracking also makes extra gas and a little heat; that $D$ stayed on the safe side there was seen in the cases tried, not proved.
 #
 # $D$ leaves out the tar vapour that is stored in the pores, part of which stays behind when the flow stops. That is what the 0.1 point on top is for.
 
 # %%
 CASES_ = {M.case_name(*c): c for c in M.ESTIMATE_CASES}
-table(["size, mm", "furnace, K", "cracking x", "wood x", "char x", "centre P/P0", "the same, afterwards", "too much oil, points", "estimate, points", "too much oil minus estimate"],
+table(["size, mm", "furnace, K", "cracking x", "wood x", "char x", "centre P/P0", "the same, afterwards", "more oil than the full model, points", "estimate, points", "that minus the estimate"],
       [[f"{v:g}" for v in c] + [f"{R[f'{k}_{n}']:.2f}" for k in ("P", "after")] + [f"{R[f'{k}_{n}']:.2f}" for k in ("cost", "estimate")]
        + [f"{R['cost_' + n] - R['estimate_' + n]:+.2f}"] for n, c in CASES_.items()])
 fig, ax = plt.subplots(1, 2, figsize=(10.5, 4.3))
@@ -366,22 +366,23 @@ for x, m, c in ((1, "o", "#1b4f72"), (3, "s", "#3498db"), (10, "^", "#ca6f1e"), 
 g = np.geomspace(0.008, 5, 100)
 ax[0].plot(g, g + 0.1, "-", color="0.3", lw=1.3, label="estimate + 0.1 point")
 ax[0].plot(g, g, ":", color="0.5", lw=1.2, label="estimate")
-ax[0].set(xscale="log", yscale="log", xlabel="estimate from the outflow model, points", ylabel="too much oil in the simple model, points", title="The estimate is a safe check in the cases tried")
+ax[0].set(xscale="log", yscale="log", xlabel="estimate from the outflow model, points", ylabel="more oil than in the full model, points", title="In the cases tried the extra oil stays below the estimate + 0.1 point")
 ax[0].legend(fontsize=8, loc="lower right")
 _pair = [M.case_name(50.8, 879.0, 3.0, a, b) for a, b in M.Setup().pair]
 ax[1].plot([R["P_" + n] for n in _pair], [R["cost_" + n] for n in _pair], "o", ms=15, mfc="none", mec="k", ls="none", label="two chips of 50.8 mm at 879 K,\ncracking x 3")
-ax[1].set(yscale="log", xlabel="highest centre pressure, P/P0", ylabel="too much oil in the simple model, points", title="The pressure alone does not tell")
+ax[1].set(yscale="log", xlabel="highest centre pressure, P/P0", ylabel="more oil than in the full model, points", title="The pressure alone does not tell")
 ax[1].legend(fontsize=8, loc="lower right")
 fig.tight_layout()
 plt.show()
-say("**The estimate is a safe check in the cases tried.** Over these <<n:d>> cases the simple model gives too much oil by at most the estimate plus <<excess_max:.3f>> points, at the end of the run with all wood gone. The threshold of 0.1 point was CHOSEN after planning runs had shown such values. The estimate can be too large: where the simple model gives more than half a point too much it is, in these cases, "
-    "up to <<ratio_any:.2f>> times that excess (for pressures below 2.5 P0 the bound is 1.5, CHOSEN in the same way); for a large hot sphere with tight char it can be more (<<ratio_big:.1f>> times at 100 mm, 879 K, three times the cracking and char 0.03 times as permeable). "
+say("**In the cases tried the extra oil of the simple model stays below the estimate plus 0.1 point.** Over these <<n:d>> cases the simple model gives at most the estimate plus <<excess_max:.3f>> points more oil than the full model, at the end of the run with all wood gone. The threshold of 0.1 point was CHOSEN after planning runs had shown such values. The estimate can be too large: where the simple model gives more than half a point more oil than the full model it is, in these cases, "
+    "up to <<ratio_any:.2f>> times that extra oil (for pressures below 2.5 P0 the bound is 1.5, CHOSEN in the same way); for a large hot sphere with tight char it can be more (<<ratio_big:.1f>> times at 100 mm, 879 K, three times the cracking and char 0.03 times as permeable). "
     "Costs and estimates are extrapolated from 40 and 80 shells; the time integration leaves about 0.0003 points of noise in a cost. The estimate says nothing about the time; over these cases leaving the pressure out changed the time by at most <<estimate_dt_max:.2f>> %.\n\n"
-    "**Wait for the end.** While more than 0.1 % of the wood is left, the oil that has come out differs from the estimate by up to <<excess_early:.2f>> points more, and in the time after that still by up to <<excess_late:.2f>>: the vapour in the pores of the full model has yet to leave. So compare final yields only.\n\n"
-    "**No limit on the pressure alone.** Two chips of 50.8 mm at 879 K with three times the printed cracking both reach <<P2:.2f>> P0. One has the printed wood and char 0.34 times as permeable and the simple model gives <<c1:.2f>> points too much oil; the other has wood 60 times as permeable, char 0.18 times, and gives <<c2:.2f>>. "
+    "**Wait for the end.** While more than 0.1 % of the wood is left, the simple model is ahead of the full model by up to <<excess_early:.2f>> points more than the estimate, and in the time after that still by up to <<excess_late:.2f>>: the vapour in the pores of the full model has yet to leave. So compare final yields only.\n\n"
+    "**No limit on the pressure alone.** Two chips of 50.8 mm at 879 K with three times the printed cracking both reach <<P2:.2f>> P0. One has the printed wood and char 0.34 times as permeable and the simple model gives <<c1:.2f>> points more oil than the full model; the other has wood 60 times as permeable, char 0.18 times, and gives <<c2:.2f>>. "
     "The estimate sees the difference: <<e1:.2f>> and <<e2:.2f>> points.\n\n"
     "**Lighter wood** has less mass for the same pore volume, so the vapour that stays behind weighs more per kilogram of wood: at 400 kg/m³ (25.4 mm, 831 K, porosity 0.4 and all else as printed) the excess over the estimate is <<light_excess:.3f>> points, just over the 0.1.\n\n"
-    "**Slower cracking** leaves more tar in the pores: with cracking switched off (25.4 mm, 688 K) the simple model gives <<slow_cost:.2f>> points too much oil and the estimate is <<slow_estimate:.2f>>.",
+    "**Slower cracking** leaves more tar in the pores: with cracking switched off (25.4 mm, 688 K) the simple model gives <<slow_cost:.2f>> points more oil than the full model and the estimate is <<slow_estimate:.2f>>.\n\n"
+    "**Other outside pressures.** At 3 atm (25.4 mm, 831 K) the simple model gives <<outside_excess:.2f>> points more oil than the full model plus the estimate: the 0.1 point does not hold there, and the function warns.",
     n=len(CASES_), P2=R["P_" + _pair[0]], c1=R["cost_" + _pair[0]], c2=R["cost_" + _pair[1]], e1=R["estimate_" + _pair[0]], e2=R["estimate_" + _pair[1]])
 
 # %% [markdown]
@@ -455,11 +456,13 @@ SPEC = [
     ("measured_Y_638", "bound", B_("Fig. 2 at 638 K: outside the 0.05 of the others", lo=0.05)),
     ("cost_oil_max", "bound", B_("points, six furnace temperatures; the opening says 0.2, the planned rule was 0.5", hi=0.2)),
     ("cost_t95_max", "bound", B_("percent; the opening says 0.1, the planned rule was 1", hi=0.1)),
+    ("gas_heat_oil_max", "bound", B_("points more oil without the gas heat, 688 to 879 K, printed constants: not beyond 0.6", hi=0.6)),
     ("cost_Tmax_max", "bound", B_("K, highest centre temperature", hi=2.0)),
     ("size_oil_max", "bound", B_("points, 1 to 100 mm, four furnace temperatures", hi=0.5)),
     ("size_t95_max", "bound", B_("percent, 1 to 100 mm", hi=1.0)),
     ("no_crack_all", "bound", B_("points moved by permeability x 0.01 without cracking", hi=0.02)),
     ("after_gap_max", "bound", B_("peak pressure afterwards against the full model, P/P0", hi=0.01)),
+    ("after_history_gap", "bound", B_("largest full minus afterwards pressure over the run and the six furnaces, P/P0", hi=0.04)),
     ("after_tight_all", "bound", B_("relative, both or wood alone x 0.1", hi=0.01)),
     ("excess_max", "bound", B_("points, excess oil minus estimate, 30 cases, end of the run", hi=0.1)),
     ("ratio_max", "bound", B_("estimate over excess oil, where it is more than 0.5 points below 2.5 P0", hi=1.5)),
@@ -488,7 +491,7 @@ SPEC = [
     ("refit2_with", "value", V(0.05)), ("refit2_without", "value", V(0.05)), ("refit4_with", "value", V(0.05)), ("refit4_without", "value", V(0.05)),
 ]
 SPEC += [(f"{k}_{t}", "value", V(0.03)) for k in ("cost_oil", "estimate") for t in TS]
-SPEC += [(n, "value", V(0.05)) for n in ("excess_early", "excess_late", "ratio_any", "ratio_big", "light_excess")]
+SPEC += [(n, "value", V(0.05)) for n in ("excess_early", "excess_late", "ratio_any", "ratio_big", "light_excess", "outside_excess")]
 SPEC += [(f"{k}_50.8mm_879_crack_x3_{p}", "value", V(0.02)) for k in ("cost", "estimate") for p in ("wood_x1_char_x0.34", "wood_x60_char_x0.18")]
 SPEC += [("P_50.8mm_879_crack_x3_wood_x1_char_x0.34", "value", V(0.02))]
 SPEC += [(f"no_gas_heat_dt95_{t}", "value", V()) for t in TS] + [(f"text_lambda_dt95_{t}", "value", V()) for t in ("638", "879")]
@@ -497,7 +500,7 @@ SPEC += [(f"{k}_879", "value", V()) for k in ("perm_wood_after", "perm_wood_P", 
 SPEC += [(n, "value", V(0.02)) for n in ("split_crack_after_879", "split_crack_all_879", "hot_oil_980", "hot_oil_1080", "hot_oil_1180", "ends_heat_least", "ends_heat_most")]
 
 
-NOISY = ("cost_50.8", "estimate_", "excess_", "ratio_any", "ratio_big", "estimate_dt_max", "light_excess", "perm_", "hot_oil", "split_crack")
+NOISY = ("cost_50.8", "estimate_", "excess_", "ratio_any", "ratio_big", "estimate_dt_max", "light_excess", "outside_excess", "perm_", "hot_oil", "split_crack")
 
 
 def register(R):
@@ -510,7 +513,7 @@ def register(R):
 
 register(R)
 for lit, name in (("at most 0.2", "cost_oil_max"), ("less than 0.1", "cost_t95_max"), ("at most 0.1", "excess_max"), ("at most 0.1", "ends_excess_max"),
-                  ("5", "gas_heat_shorter_min"), ("15", "gas_heat_shorter_max"), ("0.43", "perm_corbetta_879"), ("1.05", "perm_char_879")):
+                  ("5", "gas_heat_shorter_min"), ("15", "gas_heat_shorter_max"), ("at most 0.6", "gas_heat_oil_max"), ("0.51", "hot_oil_1180"), ("0.43", "perm_corbetta_879"), ("1.05", "perm_char_879")):
     claims.says(lit, name)
 
 # %% [markdown]
@@ -540,6 +543,7 @@ ROWS = [  # (label, setup, studies rerun)
     ("char x 0.8 in the full model of the two chips", S_(full=dict(perm_char=0.8), cases=tuple((50.8, 879.0, 3.0, a, b) for a, b in M.Setup().pair)), ("estimate",)),
     ("estimate: pressure with the printed char, large hot sphere with tight char", S_(estimate_char=1.0), ("pair",)),
     ("second set of permeabilities with the printed char", S_(second=(60.0, 1.0)), ("permeability",)),
+    ("outside pressure 1 atm in the place of 3 atm", S_(outside=1.0), ("outside_pressure",)),
     ("90 % of the gas heat kept in the run without it", S_(heat_left=0.9), ("leave_out",)),
     ("heat capacity of the gas 10 % higher", S_(both=dict(gas_heat=1.1)), ("leave_out",)),
     ("wood 0.1937 W/(m K) in the place of the text's value", S_(lam_other=(0.1937, M.LAMBDA_TABLE[1])), ("leave_out",)),
@@ -594,9 +598,27 @@ print(f"run time (here {time.time() - T_START:.0f} s; " + ", ".join(f"{k} {v:.0f
 # %% [markdown]
 # ## Reuse
 #
-# `without_pressure(Wood(...))` returns oil, char, time, the pressure calculated afterwards and the estimate of the excess oil that this pressure would take away (R4). It **warns**, before any solve, when the wood is lighter than 630 kg/m³ or tighter than a tenth of the
-# printed value, when cracking is slower than printed, or when size, furnace, cracking or outside pressure lies outside what was tried; and after the solve when the estimate exceeds one point or wood is left at the end. It raises `ValueError` for a diameter above 1 m (millimetres given for metres).
-# Below: a case without and four cases with a warning, and the pymrm route for the first.
+# `without_pressure(Wood(...))` returns oil, char, time, the pressure calculated afterwards and the estimate of the excess oil that this pressure would take away (R4). It **warns** before any solve when the case lies outside what was tried, and after the solve when the estimate exceeds one point or when wood is left at the end of the run.
+# The first cell prints, for the cases named there, the warnings that the inputs alone give, as the code words them. The same notes are in `.notes` of the result: with Python's standard filter a warning in a loop is shown once, so read `.notes` when you run many cases.
+# The function raises `ValueError` for a diameter above 1 m (millimetres given for metres). The second cell has a case without and four cases with a warning, and the pymrm route for the first.
+
+# %%
+_ref = M.Wood()
+_E_low = tuple(120e3 if i >= 4 else e for i, e in enumerate(_ref.E))                  # activation energy of both cracking reactions, J/mol
+_own_k = (1.2 * _ref.A[0],) + tuple(_ref.A[1:])                                       # own rate constant of the tar reaction
+for lab, w, n_ in (("wood of 400 kg/m3", M.Wood(831.0, rho_w=400.0), 60), ("wood 100 times tighter", M.Wood(831.0, perm_wood=0.01), 60),
+                   ("cracking switched off, 688 K", M.Wood(688.0, crack=0.0), 60), ("activation energy 120 kJ/mol for cracking", M.Wood(688.0, E=_E_low), 60),
+                   ("own rate constant of the tar reaction", M.Wood(831.0, A=_own_k), 60), ("3 atm outside", M.Wood(831.0, P0=3 * 101300.0), 60),
+                   ("110 mm", M.Wood(831.0, d=0.11), M.N_SHELLS_LARGE), ("100 mm at 879 K with 60 shells", M.Wood(879.0, d=0.1), 60),
+                   ("100 mm at 879 K with three times the cracking and 120 shells", M.Wood(879.0, d=0.1, crack=3.0), M.N_SHELLS_LARGE)):
+    print(f"{lab}:" + "".join(f"\n    WARNING: {t}" for t in M._range_notes(w, n_)) + ("" if M._range_notes(w, n_) else "   (no warning)"))
+_ex = {}
+for n_ in (60, M.N_SHELLS_LARGE):
+    _w = M.Wood(879.0, d=0.1, crack=3.0)
+    _o, _f = M.march(_w, "outflow", n_), M.march(_w, n=n_)
+    _ex[n_] = 100 * (_o["oil"] - _f["oil"]) - 100 * _o["lost"]
+say("**Above 50 mm use `n=<<N:d>>`.** At 100 mm, 879 K and three times the cracking the simple model gives <<a:.3f>> points more oil than the full model plus the estimate with 60 shells, and <<b:.3f>> with <<N:d>> shells, "
+    "where the 0.1 point of the opening holds. With 60 shells the difference between two runs of this size can come out 0.1 point too large.", N=M.N_SHELLS_LARGE, a=_ex[60], b=_ex[M.N_SHELLS_LARGE])
 
 # %%
 def show(label, w, **kw):
@@ -623,11 +645,11 @@ say("In the first case the two routes differ in the oil by <<gap:.2f>> points, b
 E = [(d, T, c) for d in (10, 100) for T in (688, 879) for c in (1, 3)]
 table(["size, mm", "furnace, K", "cracking x", "oil without pressure, points", "estimate, points", "time, %", "P/P0 full", "P/P0 afterwards", "time without gas heat, %"],
       [[d, T, c] + [f"{R[f'ends_{k}_{d}_{T}_x{c}']:{f}}" for k, f in (("oil", "+.3f"), ("estimate", ".3f"), ("t95", "+.3f"), ("P", ".3f"), ("after", ".3f"), ("heat", "+.1f"))] for d, T, c in E])
-say("**The advice at the ends of its range** (table): the oil changes by at most <<ends_oil_max:.2f>> points, and by at most <<ends_excess_max:.3f>> points more than the estimate. The gas heat is worth between <<ends_heat_least:.1f>> % (10 mm, 688 K) and <<ends_heat_most:.1f>> % (100 mm, 879 K) of the time: least for small spheres in a cool furnace. Di Blasi (p. 72) reports the opposite trend with size, in a passage on a two-dimensional model (her Ref. [171]) of a particle exposed to a high-temperature environment: \"The role played by convective heat transport becomes successively less important as the particle size is increased.\" The reason for the difference was not looked for.")
+say("**The advice at the ends of its range:** in these <<ne:d>> cases (table) the oil changes by at most <<ends_oil_max:.2f>> points (50.8 mm at 879 K with three times the cracking: <<c50:.2f>>, R4), and by at most <<ends_excess_max:.3f>> points more than the estimate. The gas heat is worth between <<ends_heat_least:.1f>> % (10 mm, 688 K) and <<ends_heat_most:.1f>> % (100 mm, 879 K) of the time: least for small spheres in a cool furnace. Di Blasi (p. 72) reports the opposite trend with size for the role of convective transport, without naming the time, in a passage on a two-dimensional model (her Ref. [171]) of a particle exposed to a high-temperature environment: \"The role played by convective heat transport becomes successively less important as the particle size is increased.\" The reason for the difference was not looked for.", ne=len(E), c50=R["cost_" + M.case_name(50.8, 879.0, 3.0, 1.0, 1.0)])
 
 # %% [markdown]
 # - **Dry chip, oil and time wanted:** leave the pressure equation out, keep the heat of the gas, look at the estimate. If it exceeds what you can accept (the function takes one point), solve the full model: `march(w)` or `Sphere([w]).solve()`.
-# - **Know your char.** Its permeability matters more than that of the wood. The estimate was tried from one to three times the printed cracking rates, and up to thirty times for 25.4 mm only; with cracking slower than printed it misses the tar left in the pores, and the function warns. Outside 10 to 100 mm and 688 to 879 K: not tried.
+# - **Know your char.** Its permeability matters more than that of the wood. The estimate was tried from one to three times the printed cracking rates, and up to thirty times for 25.4 mm only; with cracking slower than printed it misses the tar left in the pores, and the function warns. Outside 10 to 100 mm, 688 to 879 K and 1 atm: not tried; at 3 atm the 0.1 point does not hold (R4).
 # - **Moist wood.** In moist wood the steam must pass the tight wood; that was not calculated here, so keep the pressure equation there (Di Blasi, p. 73, reports significant overpressures in the wet region).
 # - **Splitting.** The pressure afterwards tells when it is highest. What a split does to the oil and the time is not in this model.
 # - **The heat of the gas** is counted with gas and solid at one temperature. Di Blasi (2008, p. 74) notes that structural failure and cracks may reduce this cooling; for a cracked chip the 5 to 15 % would then be too much.

@@ -2,7 +2,7 @@
 # models.yaml is canonical; this file must not contradict it.
 id: B3.14
 slug: wood-chip-pyrolysis-pressure
-title: "Pyrolysis of a dry wood chip (Park, Atreya and Baum 2010): the time needs the heat of the escaping gas, oil and time hardly its pressure"
+title: "Pyrolysis of a dry wood chip (Park, Atreya and Baum 2010): the heat taken up by the escaping gas counts for the time, its pressure hardly for oil or time"
 section: B
 status: planned
 tier: T1

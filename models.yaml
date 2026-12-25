@@ -4311,15 +4311,15 @@ models:
 
   - id: B3.14
     slug: wood-chip-pyrolysis-pressure
-    title: "Pyrolysis of a dry wood chip (Park, Atreya and Baum 2010): the time needs the heat of the escaping gas, oil and time hardly its pressure"
+    title: "Pyrolysis of a dry wood chip (Park, Atreya and Baum 2010): the heat taken up by the escaping gas counts for the time, its pressure hardly for oil or time"
     description: >
       The model of Park, Atreya and Baum for a dry wood sphere heated in a furnace: wood, intermediate solid, char, tar and gas,
       with conduction, the heat taken up by the escaping gas, and the pressure from Darcy's law. The page redraws the
       authors' lines, compares them with the measured mass and centre temperature, and then leaves the pressure equation out.
-      For a dry sphere that stays whole, oil yield and conversion time hardly change, because all gas that is made must leave
-      whatever the pressure; the heat taken up by that gas does count for the time. The simple model checks the shortcut
+      For a dry sphere of 25 mm that stays whole, with the printed permeabilities and furnaces of 638 to 879 K, oil yield and
+      conversion time hardly change; with much tighter char the oil does. The heat taken up by the escaping gas does count for the time. The simple model checks the shortcut
       itself: the pressure calculated afterwards, weighed with the cracking of the tar, gives an estimate; the simple model
-      gave too much oil by at most that plus 0.1 point in the cases tried with dry wood of this density and cracking at the printed rate or faster. The permeability of the char counts for this more than that of the wood. Oil, gas and pressure were not measured in the paper; moist wood and splitting were not calculated.
+      gave at most that plus 0.1 point more oil than the full model in the cases tried with dry wood of 630 kg/m3 and cracking at the printed rate or faster. The permeability of the char counts for this more than that of the wood. Oil, gas and pressure were not measured in the paper; moist wood and splitting were not calculated.
     section: B
     status: planned
     tier: T1

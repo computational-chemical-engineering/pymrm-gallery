@@ -65,6 +65,13 @@
       "basis": "chosen",
       "note": "percent; the opening says 0.1, the planned rule was 1"
     },
+    "gas_heat_oil_max": {
+      "kind": "bound",
+      "value": 0.5696130683106593,
+      "max": 0.6,
+      "basis": "chosen",
+      "note": "points more oil without the gas heat, 688 to 879 K, printed constants: not beyond 0.6"
+    },
     "cost_Tmax_max": {
       "kind": "bound",
       "value": 0.8194427384354412,
@@ -99,6 +106,13 @@
       "max": 0.01,
       "basis": "chosen",
       "note": "peak pressure afterwards against the full model, P/P0"
+    },
+    "after_history_gap": {
+      "kind": "bound",
+      "value": 0.031198069580552268,
+      "max": 0.04,
+      "basis": "chosen",
+      "note": "largest full minus afterwards pressure over the run and the six furnaces, P/P0"
     },
     "after_tight_all": {
       "kind": "bound",
@@ -380,6 +394,11 @@
       "value": 0.11,
       "rtol": 0.05
     },
+    "outside_excess": {
+      "kind": "value",
+      "value": 0.229,
+      "rtol": 0.05
+    },
     "cost_50.8mm_879_crack_x3_wood_x1_char_x0.34": {
       "kind": "value",
       "value": 0.927,
@@ -545,6 +564,12 @@
     "gas_heat_shorter_max": [
       "15"
     ],
+    "gas_heat_oil_max": [
+      "at most 0.6"
+    ],
+    "hot_oil_1180": [
+      "0.51"
+    ],
     "perm_corbetta_879": [
       "0.43"
     ],
@@ -601,6 +626,11 @@
       "gas heat left out of the outflow model"
     ],
     "after_gap_max": [
+      "both permeabilities x 0.01 in the full model",
+      "gas heat left out of the outflow model",
+      "pressure afterwards with the permeability of char everywhere"
+    ],
+    "after_history_gap": [
       "both permeabilities x 0.01 in the full model",
       "gas heat left out of the outflow model",
       "pressure afterwards with the permeability of char everywhere"
@@ -797,6 +827,12 @@
       "cracking x 1.2 in the LSODA route only"
     ],
     "mass_open": [],
+    "outside_excess": [
+      "outside pressure 1 atm in the place of 3 atm"
+    ],
+    "gas_heat_oil_max": [
+      "heat capacity of the gas 10 % higher"
+    ],
     "gas_heat_shorter_min": [
       "90 % of the gas heat kept in the run without it"
     ],
@@ -873,7 +909,7 @@
     ]
   },
   "rows": {
-    "defined": 34,
-    "recorded": 34
+    "defined": 35,
+    "recorded": 35
   }
 }

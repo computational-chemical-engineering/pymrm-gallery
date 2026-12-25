@@ -74,3 +74,22 @@ def test_slow_cracking_and_millimetres_are_caught_before_a_solve():
     assert not M._range_notes(M.Wood(831.0, d=0.05, crack=3.0))
     with pytest.raises(ValueError, match="in metres"):
         M.without_pressure(M.Wood(831.0, d=25.4))
+
+
+def test_cracking_rates_and_own_constants_warn():
+    """The cracking rate itself is compared: a lower activation energy warns, printed constants and three times the rate do not."""
+    low = tuple(120e3 if i >= 4 else e for i, e in enumerate(M.Wood().E))
+    assert any("cracking slower" in t for t in M._range_notes(M.Wood(688.0, E=low)))
+    assert not M._range_notes(M.Wood(831.0))
+    assert not M._range_notes(M.Wood(879.0, crack=3.0))
+    own = (1.2e10,) + M.Wood().A[1:]
+    assert any("own rate constants" in t for t in M._range_notes(M.Wood(831.0, A=own)))
+    with pytest.warns(UserWarning, match="own rate constants"):
+        M.without_pressure(M.Wood(831.0, A=own))
+
+
+def test_many_shells_for_a_large_sphere():
+    """Above 50 mm fewer than 120 shells warn; 120 do not."""
+    assert any("shells" in t for t in M._range_notes(M.Wood(879.0, d=0.1, crack=3.0)))
+    assert not M._range_notes(M.Wood(879.0, d=0.1, crack=3.0), n=M.N_SHELLS_LARGE)
+    assert not M._range_notes(M.Wood(879.0, d=0.0508))

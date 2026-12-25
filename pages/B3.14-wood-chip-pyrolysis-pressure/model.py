@@ -631,10 +631,20 @@ B_WOOD_TESTED = 5e-17    # m2, a tenth of the printed permeability of wood
 WOOD_LEFT = 1e-5         # part of the wood that may be left when cost and estimate are compared
 
 
-def _range_notes(w):
-    """Notes on what lies outside the cases tried, from the inputs alone (no solve)."""
+N_SHELLS_LARGE = 120      # shells for a sphere above 50 mm (measured at 100 mm, 879 K, cracking x3: the excess over the estimate is below 0.1 point with this number)
+
+
+def _range_notes(w, n=60):
+    """Notes on what lies outside the cases tried, from the inputs alone (no solve).
+
+    Checked: the density and the permeabilities of the wood, size, furnace temperature, outside pressure, the cracking rates
+    themselves (not their constants: the smallest and largest ratio to the printed rate at 600, 688 and 879 K), own rate constants
+    of the wood, and, above 50 mm, the number of shells ``n``.
+    """
     notes = []
-    c = w.rates[4:] / np.array(Wood(831.0).A)[4:]
+    ref = Wood(831.0)
+    T = np.array([600.0, 688.0, 879.0])                                    # K, where tar cracks
+    c = (arrhenius(w, T) / arrhenius(ref, T))[:, 4:]                        # cracking rate over the printed one
     if w.rho_w < 630 * (1 - 1e-9):
         notes.append("wood lighter than 630 kg/m3: more vapour stays in the pores than the 0.1 point allows for")
     if w.B_w * w.perm_wood < B_WOOD_TESTED * (1 - 1e-9):
@@ -643,6 +653,10 @@ def _range_notes(w):
         notes.append("outside 10 to 100 mm, 688 to 879 K, one to three times the printed cracking or 1 atm: not tested")
     if c.min() < 1 - 1e-9:
         notes.append("cracking slower than printed: tar vapour left in the pores can exceed the 0.1 point")
+    if tuple(w.A[:4]) != tuple(ref.A[:4]) or tuple(w.E[:4]) != tuple(ref.E[:4]):
+        notes.append("own rate constants for the wood: the 0.1 point was not tried with them")
+    if w.d > 0.0508 and n < N_SHELLS_LARGE:
+        notes.append(f"fewer than {N_SHELLS_LARGE} shells above 50 mm: the difference between two runs can come out 0.1 point too large")
     return notes
 
 
@@ -650,14 +664,16 @@ def without_pressure(w, route="lsoda", n=60):
     """Oil, char and conversion time of a dry sphere without a pressure equation, with a check of that shortcut.
 
     ``estimate`` is the oil, in points of the dry wood, that the pressure would take away, calculated afterwards. The simple
-    model gave too much oil by at most this plus 0.1 point in every case tried with dry wood of 630 kg/m3 and cracking at
-    the printed rate or faster. The estimate says nothing about the time. Warns, before any solve, when the case lies
-    outside what was tested, and after it when the estimate exceeds one point. Raises ``ValueError`` for a diameter above 1 m
+    model gave at most this plus 0.1 point more oil than the full model in every case tried with dry wood of 630 kg/m3 and cracking at
+    the printed rate or faster. The estimate says nothing about the time. Warns, before any solve, when size, furnace,
+    density, permeability of the wood, cracking rate, rate constants of the wood, outside pressure or (above 50 mm) the number
+    of shells lies outside what was tested, and after it when the estimate exceeds one point or wood is left. All notes are also in
+    ``.notes`` of the result (Python's standard filter shows the same warning once, also in a loop). Raises ``ValueError`` for a diameter above 1 m
     (millimetres given for metres). ``route`` is "pymrm" or "lsoda".
     """
     if w.d > 1.0:
         raise ValueError(f"diameter {w.d:g} m: give the diameter in metres (Wood(Tf, d=0.0254) is 25.4 mm)")
-    notes = _range_notes(w)
+    notes = _range_notes(w, n)
     for text in notes:
         warnings.warn(text, stacklevel=2)
     H = Sphere([w], n, "outflow").solve()[0] if route == "pymrm" else march(w, "outflow", n)
@@ -720,6 +736,7 @@ class Setup:
     size_T: tuple = (688.0, 736.0, 831.0, 879.0)
     stencil: tuple = (0,)                # neighbours in the pymrm Jacobian
     ladder: int = 0                      # column of LADDER
+    outside: float = 3.0                 # atm, outside pressure of the study "outside_pressure"
     n: int = 60
 
 
@@ -808,20 +825,23 @@ def study_measured(cfg, D, runs=None):
 def study_cost(cfg, D, runs=None):
     """C4 and C7 at 25.4 mm: what changes without the pressure equation, and the pressure calculated afterwards."""
     full, outf, _ = runs or base_runs(cfg)
-    out, gap = {}, []
+    out, gap, history = {}, [], []
     for T in full:
         c = _cost(full[T], outf[T])
         out[f"cost_oil_{T:.0f}"], out[f"cost_t95_{T:.0f}"], out[f"cost_Tmax_{T:.0f}"] = c
         out[f"estimate_{T:.0f}"] = 100 * outf[T]["lost"]
-        P = outf[T]["Pmax"]
+        Pc = outf[T]["Pc"]
         if cfg.after_perm != (1.0, 1.0):
             w = replace(Wood(T), perm_wood=cfg.after_perm[0], perm_char=cfg.after_perm[1])
-            P = float(centre_pressure(w, march(Wood(T), "outflow", cfg.n)).max())
+            Pc = centre_pressure(w, march(Wood(T), "outflow", cfg.n))
+        P = float(Pc.max())
         out[f"Pmax_{T:.0f}"], out[f"Pafter_{T:.0f}"] = full[T]["Pmax"], P
         gap.append(abs(P - full[T]["Pmax"]))
+        history.append(float(np.max(full[T]["Pc"] - np.interp(full[T]["t"], outf[T]["t"], Pc))))
     for k in ("oil", "t95", "Tmax"):
         out[f"cost_{k}_max"] = max(abs(out[f"cost_{k}_{T:.0f}"]) for T in full)
     out["after_gap_max"] = max(gap)
+    out["after_history_gap"] = max(history)          # largest full minus afterwards over the run and the furnaces: positive where afterwards is too low
     return out
 
 
@@ -883,7 +903,7 @@ def study_permeability(cfg, D):
 
 
 def study_one_point(cfg, D, n=40):
-    """For the check rows: factor on BOTH permeabilities at which the simple model gives one point too much oil (25.4 mm), and the pressure there."""
+    """For the check rows: factor on BOTH permeabilities at which the simple model gives one point more oil than the full model (25.4 mm), and the pressure there."""
     out = {}
     for T in SHORT:
         f, o = _pair(cfg, Wood(T))
@@ -907,14 +927,14 @@ def case_name(d, T, crack, a, b):
 
 
 # codehealth: allow params -- one argument per physical quantity or per setting of the run
-def compare(cfg, d, T, crack, a, b, rho_w=630.0):
-    """One case: oil that the simple model gives too much (cost) and its estimate from the outflow model, in points.
+def compare(cfg, d, T, crack, a, b, rho_w=630.0, P0=101300.0):
+    """One case: oil that the simple model gives more than the full model (cost) and its estimate from the outflow model, in points.
 
     Both are extrapolated from 40 and 80 shells: the cost with order 2 (second-order upwind), the estimate with order
     1 (its sum over the shells counts the own shell whole). ``excess`` is cost minus estimate: at the end, and its
     largest value while more than 0.1 % of the wood is left, and after that (80 shells).
     """
-    f, o = _pair(cfg, Wood(T, d=d / 1e3, crack=crack, rho_w=rho_w))
+    f, o = _pair(cfg, Wood(T, d=d / 1e3, crack=crack, rho_w=rho_w, P0=P0))
     f = replace(f, perm_wood=f.perm_wood * a, perm_char=f.perm_char * b)
     w = replace(f, perm_char=max(f.perm_char, cfg.estimate_char))
     cost, est, dt = [], [], []
@@ -959,10 +979,16 @@ def study_pair(cfg, D):
 
 
 def study_slow(cfg, D):
-    """Cracking switched off (25.4 mm, 688 K): the oil that the simple model gets too high, its estimate, and the tar still in the pores."""
+    """Cracking switched off (25.4 mm, 688 K): the oil that the simple model gives more than the full model, its estimate, and the tar still in the pores."""
     c = compare(cfg, 25.4, 688.0, 0.0, 1.0, 1.0)
     w = replace(Wood(688.0, crack=0.0), **cfg.both)
     return dict(slow_cost=c["cost"], slow_estimate=c["estimate"], slow_pore=100 * march(w, n=80)["pore_tar"][-1])
+
+
+def study_outside_pressure(cfg, D):
+    """25.4 mm at 831 K with an outside pressure of ``cfg.outside`` atm: oil that the simple model gives more than the full model, minus its estimate (points)."""
+    c = compare(cfg, 25.4, 831.0, 1.0, 1.0, 1.0, P0=cfg.outside * 101300.0)
+    return dict(outside_excess=c["cost"] - c["estimate"])
 
 
 def study_leave_out(cfg, D):
@@ -980,6 +1006,7 @@ def study_leave_out(cfg, D):
     out["no_gas_heat_least"] = max(out[f"no_gas_heat_dt95_{T:.0f}"] for T in FIT_T)
     out["no_gas_heat_most"] = min(out[f"no_gas_heat_dt95_{T:.0f}"] for T in FIT_T)
     out["gas_heat_shorter_min"], out["gas_heat_shorter_max"] = -out["no_gas_heat_least"], -out["no_gas_heat_most"]
+    out["gas_heat_oil_max"] = max(out[f"no_gas_heat_doil_{T:.0f}"] for T in FIT_T)
     out["text_lambda_least"] = min(out[f"text_lambda_dt95_{T:.0f}"] for T in T_FURNACE)
     return out
 
@@ -1166,7 +1193,7 @@ READINGS = {
 }
 
 STUDIES = dict(lines=study_lines, measured=study_measured, cost=study_cost, split_cost=study_split_cost, size=study_size,
-               permeability=study_permeability, one_point=study_one_point, estimate=study_estimate, pair=study_pair, slow=study_slow, leave_out=study_leave_out,
+               outside_pressure=study_outside_pressure, permeability=study_permeability, one_point=study_one_point, estimate=study_estimate, pair=study_pair, slow=study_slow, leave_out=study_leave_out,
                ends=study_ends, hot=study_hot, small=study_small, splits=study_splits, refit=study_refit,
                ladder=study_ladder, omitted=study_omitted, routes=study_routes, jacobian=study_jacobian)
 
