@@ -1,29 +1,28 @@
 id: J1.8
 section: J
-title: General rate model
 catalog_reference: Guiochon; Gu; von Lieres & Andersson, Computers & Chemical Engineering
   34 (2010)
 priority: P1
 tier: T1
-structures: S4+S8
 status: needs-paper
+title: "Von Lieres and Andersson (2010): a labelled protein leaves the column before the protein it stands for"
+source_decision: 'DECIDED BY THE PLANNER 2026-12-25 FROM THE PAGE IMAGES (300 PPI). ORIGIN ON DISK, READ (COMPUT. CHEM. ENG. 34, 1180-1191,
+  PAGE = PDF + 1179). EQS. 1-13, 38, 39 AND TABLE 1 PRINTED IN FULL; THE UNIT OF K_F IS NOT PRINTED (M/S BY FIG. 3); CONCENTRATIONS ONLY AS
+  3-D SURFACES (FIG. 3), PANELS D AND G DIGITISED. TESKE 2006 (ORIGIN OF THE BEAD AND ISOTHERM PARAMETERS) NOT ON DISK AND NOT NEEDED.'
+structures: [S4, S8, S10]
 reference:
   authors:
   - von Lieres, E.
   - Andersson, J.
   year: 2010
-  title: A fast and accurate solver for the general rate model of column liquid chromatography
-  container: Computers & Chemical Engineering 34 1180-1191
+  title: 'A fast and accurate solver for the general rate model of column liquid chromatography'
+  container: Computers & Chemical Engineering 34, 1180-1191
   doi: 10.1016/j.compchemeng.2010.03.008
 paper:
-  on_disk: null
+  on_disk: '/home/eajfpeters/Zotero/data/storage/6MTPQHP4/von Lieres - 2010 - A fast and accurate solver for the general rate model of column liquid chromatog.pdf'
   open_access: null
-  checked: '2026-07-31'
-blocker:
-  kind: paper
-  question: ''
-  detail: Source named in the catalogue extension of 2026-12-13 (docs/catalog-extension-2026-12.yaml);
-    PDF requested from zotero.
-  artifacts: []
-notes: null
-updated: '2026-07-31'
+  checked: '2026-12-25'
+blocker: null
+notes: 'Eqs. 12 and 13 print dc/dr^2 for dc/dr. Column length, porosity, flow, dispersion and film are called hypothetical by the paper (p. 1186).
+  The case file was stale: status needs-paper, blocker paper, structures as the string S4+S8.'
+updated: '2026-12-25'
