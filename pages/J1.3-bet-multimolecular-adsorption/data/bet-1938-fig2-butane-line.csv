@@ -7,5 +7,5 @@
 gas,temperature_C,curve_fig2,sample_g,scale_power,intercept,intercept_err,slope,slope_err,first_point_p_over_p0,first_point_cc_per_g
 CO2,-78,1,0.606,3,0.563,,15.90,,,
 A,-183,2,0.606,3,0.492,,13.33,,,
-CO,-183,5,0.606,3,0.060,,13.43,,,
+CO,-183,5,0.606,3,0.03,,13.56,,,
 C4H10,0,7,0.606,2,0.80,0.02,2.80,0.05,0.18,27.7

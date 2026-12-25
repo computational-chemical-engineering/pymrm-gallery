@@ -32,7 +32,9 @@ acquisition:
   estimated_error: >
     Butane: intercept +-0.02 and slope +-0.05 (scale B units, a spread over the readings and the
     line search), which moves v_m by about 1 cc/g. First point: about 0.5 cc/g. The lines of the other three
-    gases were read once and carry no estimated error; they check the method against Table III.
+    gases carry no estimated error in the table; they check the v_m of the method against Table III. The error of
+    an intercept on scale A is about 0.01, so the c of these lines, carbon monoxide above all, is not used. The line
+    of carbon monoxide was read a second time from the dark pixels near the axis; that reading is in the table.
 
 columns:
   - {name: gas, unit: "-", description: "the adsorbate"}

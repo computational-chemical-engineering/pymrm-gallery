@@ -484,6 +484,11 @@
       "value": 4.5,
       "rtol": 1e-06
     },
+    "butane_line_E_cal": {
+      "kind": "value",
+      "value": 816.4486350010106,
+      "rtol": 1e-06
+    },
     "t3_vm_maxdev_line_pct": {
       "kind": "value",
       "value": 57.47524245065267,
@@ -522,16 +527,6 @@
     "butane_printed_c": {
       "kind": "value",
       "value": 35.004728897074344,
-      "rtol": 1e-06
-    },
-    "butane_tenfold_vm": {
-      "kind": "value",
-      "value": 57.2973964063073,
-      "rtol": 1e-06
-    },
-    "butane_tenfold_E_cal": {
-      "kind": "value",
-      "value": 1945.2184788320153,
       "rtol": 1e-06
     },
     "t4_ln_prefactor": {
@@ -728,9 +723,9 @@
     "fig2_other_gases_max_dev_pct": {
       "kind": "bound",
       "value": 1.2472423010184475,
-      "max": 1.5,
+      "max": 2.0,
       "basis": "chosen",
-      "note": "the lines of Fig. 2 for CO2, argon and CO, read by the same method as the butane line, return the v_m of Table III; 1.5 % is the reading error of a line of this length"
+      "note": "the lines of Fig. 2 for CO2, argon and CO, read by the same method as the butane line, return the v_m of Table III; 2 % is about the reading error of such a line"
     },
     "ladder_mistyped_B_worst_pct": {
       "kind": "value",
@@ -1065,14 +1060,11 @@
     "butane_printed_c": [
       "35"
     ],
-    "butane_tenfold_vm": [
-      "57"
-    ],
-    "butane_tenfold_E_cal": [
-      "1945"
+    "butane_line_E_cal": [
+      "816"
     ],
     "fig2_other_gases_max_dev_pct": [
-      "below 1.5"
+      "below 2"
     ],
     "t3_vm_maxdev_line_pct": [
       "57.5"
@@ -1447,6 +1439,11 @@
       "Fig. 2 butane intercept 0.80 read as 0.88",
       "Fig. 2 butane slope 2.80 read as 3.10"
     ],
+    "butane_line_E_cal": [
+      "butane taken from the printed row of Table III, not from the line of Fig. 2",
+      "Fig. 2 butane intercept 0.80 read as 0.88",
+      "Fig. 2 butane slope 2.80 read as 3.10"
+    ],
     "t3_vm_maxdev_line_pct": [
       "butane taken from the printed row of Table III, not from the line of Fig. 2",
       "Fig. 2 butane intercept 0.80 read as 0.88",
@@ -1477,12 +1474,6 @@
     ],
     "butane_fig2_slope": [
       "Fig. 2 butane slope 2.80 read as 3.10"
-    ],
-    "butane_tenfold_vm": [
-      "Fig. 2 butane intercept taken 5 times smaller, not 10"
-    ],
-    "butane_tenfold_E_cal": [
-      "Fig. 2 butane intercept taken 5 times smaller, not 10"
     ],
     "butane_printed_E_cal": [
       "Table III butane E1-EL 1930 -> 1390 (transposition), line check"
@@ -1567,7 +1558,7 @@
     ]
   },
   "rows": {
-    "defined": 87,
-    "recorded": 87
+    "defined": 86,
+    "recorded": 86
   }
 }

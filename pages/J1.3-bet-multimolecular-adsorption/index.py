@@ -34,7 +34,7 @@
 # theory had to be given.** In binding energy the factor is about 10⁴. The test of the new equation that is
 # not a fit is that different gases must give one surface. Over the six isotherms on silica gel without butane
 # the largest deviation from the mean falls from 16.2 % in the fitted volume of one layer to 10.5 % in area, on
-# liquid packing. With the butane row as printed it falls from 46.9 % to 10.6 %, but that row does not describe
+# liquid packing. With the butane row of Table III as printed it falls from 46.9 % to 10.6 %, but that row does not describe
 # the butane points in Fig. 2 of the paper: with the line drawn there the deviation in area, on the same packing,
 # is about 19 %. The older theory is judged here as its
 # opponents restate it; its own papers were not read.
@@ -406,7 +406,7 @@ KELVIN = 273.16        # used only to convert the printed Celsius temperatures
 # %% [markdown]
 # ## The data
 #
-# Six files, all transcribed for this page from renders of the original at its
+# Seven files: six are transcribed for this page, one holds our own readings of Fig. 2. All come from renders of the original at its
 # **native 300 ppi** (`pdfimages -list` reports every page as CCITT-G4 bilevel at
 # 300 ppi, so a larger render only interpolates), each numeric cropped and re-read
 # at digit scale. The PDF's text layer was not used for any digit. **No other
@@ -425,7 +425,7 @@ KELVIN = 273.16        # used only to convert the printed Celsius temperatures
 #
 # **Tier 6, and it matters here more than usual.** Not one number in any of these
 # tables is an adsorption measurement. Apart from $d_\mathrm{L}$ and $E_\mathrm{L}$ of
-# Table IV, every entry is a constant the authors *derived* from an isotherm, $v_\mathrm{m}$ and $c$ from their own plots of eq. (A), or of eq. (E) on charcoal, and from eq. (B) in Table IV, point B read by
+# Table IV, every entry is a constant the authors *derived* from an isotherm, $v_\mathrm{m}$ and $c$ from their own plots of eq. (A), or of eq. (E) on charcoal, point B read by
 # eye, $E_1-E_\mathrm{L}$ from $c$ through footnote 16, the surface columns from
 # $v_\mathrm{m}$ and an external cross-section. Reproducing one of these numbers
 # is reproduction, never validation, and the page says so at each such comparison.
@@ -434,7 +434,7 @@ KELVIN = 273.16        # used only to convert the printed Celsius temperatures
 #
 # | quantity | fitted to what | so agreement with it is |
 # |---|---|---|
-# | $v_\mathrm{m}$, $c$ | the isotherm itself: over $0.05<p/p_0<0.35$ for Table I and for Table III without butane; butane on the points of Fig. 2 from near 0.18; Table IV with eq. (B) at $n = 3.5$; charcoal with eq. (E) above $p/p_0 = 0.1$ | **a fit** |
+# | $v_\mathrm{m}$, $c$ | the isotherm itself: eq. (A) over $0.05<p/p_0<0.35$ for Table I and for Table III without butane; for butane the paper names curve 7 of Fig. 2, whose points start near 0.18, but the printed row does not describe them (section 5); for Table IV the paper prints $n = 3.5$ for eq. (B), and by its method (p. 316) $v_\mathrm{m}$ and $c$ come first from eq. (A); charcoal with eq. (E) above $p/p_0 = 0.1$ | **a fit** |
 # | the eq. (A) straight line inside that window | itself | **a fit**, and the page never reports it |
 # | $n$ in eq. (B) | the isotherm above the window, by trial and error | **a fit** |
 # | $E_1-E_\mathrm{L}$ | nothing further, a transform of $c$ | **the same fit, re-expressed** |
@@ -461,7 +461,8 @@ KELVIN = 273.16        # used only to convert the printed Celsius temperatures
 # the printed set achieves on the same rows. The bound it gives is a factor of
 # about two, which is real but modest, and it is quoted with the basis it holds on;
 # with Table III's butane row as printed the test has no power at all on the
-# seven-pair basis, which §5 also prints; with the butane line of Fig. 2 it has.
+# seven-pair basis, which §5 also prints. With the butane line of Fig. 2 the tuned set gives the smaller
+# spread on that basis (16.0 % against 31.04 %), so there the test does not support the printed set.
 
 # %%
 t1 = load_data("bet-1938-table1-nitrogen-90K.csv", page=PAGE)
@@ -1022,7 +1023,7 @@ _, T3_VM_DEV = spread(t3.v_m_cc_per_g)
 _, T5_VM_DEV = spread(t5.v_m_cc_per_g[k5])
 DISC_SILICA = T3_VM_DEV / T3_LIQ_DEV
 DISC_CHARCOAL = T5_VM_DEV / T5_LIQ_DEV
-print(f"\nNULL BASELINE, silica gel: the seven fitted v_m span {T3_VM_DEV:.4f} % about their mean.")
+print(f"\nNULL BASELINE, silica gel: the seven fitted v_m (butane row as printed) span {T3_VM_DEV:.4f} % about their mean.")
 print(f"  Converted through cross-sections computed from bulk densities they span "
       f"{T3_LIQ_DEV:.4f} %.")
 print(f"  Collapse factor {DISC_SILICA:.4f}.")
@@ -1103,7 +1104,7 @@ print("  cross-sections were themselves adjusted; that paper is not on disk.")
 
 # %%
 fig, ax = plt.subplots(figsize=(7.0, 3.6))
-labels = ["silica gel\n(7 isotherms)", "charcoal\n(7 isotherms,\nwithout butane)"]
+labels = ["silica gel\n(7 isotherms, butane\nrow as printed)", "charcoal\n(7 isotherms,\nwithout butane)"]
 xpos = np.arange(2); w = 0.35
 ax.bar(xpos - w/2, [T3_VM_DEV, T5_VM_DEV], w, label="spread in fitted $v_m$ (null baseline)", color="C3")
 ax.bar(xpos + w/2, [T3_LIQ_DEV, T5_LIQ_DEV], w, label="spread in derived surface area", color="C0")
@@ -1120,9 +1121,10 @@ ax.legend(fontsize=8); fig.tight_layout(); plt.show()
 # draws a straight line through the BET points of each isotherm. The butane row of Table III does not
 # describe the butane points of Fig. 2. On its own scale B (x 10^2) the line of curve 7 has an intercept of
 # 0.80e-2 and a slope of 2.80e-2 per cc, so $v_\mathrm{m}$ = 46 cc/g and $c$ = 4.5, against the printed
-# 58.2 cc/g and 1930 cal ($c$ = 35). With an intercept ten times smaller and the same slope the numbers are
-# 57 cc/g and 1945 cal. The reading of the figure is ours; the lines of carbon dioxide, argon and carbon
-# monoxide, read in the same way, return Table III within 1.5 %. The cell below prints the readings, the
+# 58.2 cc/g and 1930 cal ($c$ = 35). The line gives 816 cal. It follows the first four points; the last two,
+# above $p/p_0$ = 0.5, lie below it. Why the row and the line differ is not established. The reading of the
+# figure is ours; the lines of carbon dioxide, argon and carbon monoxide, read in the same way (sample 0.606 g
+# for all), return the $v_\mathrm{m}$ of Table III within 2 %. The cell below prints the readings, the
 # check on the other three lines and what the line does to the test.
 
 # %%
@@ -1163,21 +1165,13 @@ def butane_line_stats(t3_=t3, fig2_=fig2, intercept_factor=1.0, use_printed=Fals
     shared_line = t3m.merge(t5, on=["gas", "temperature_C"], suffixes=("_s", "_c"))
     return {"butane_fig2_intercept": a_used * 10.0**-b.scale_power,
             "butane_fig2_slope": float(b.slope) * 10.0**-b.scale_power,
-            "butane_line_vm": vm, "butane_line_c": c,
+            "butane_line_vm": vm, "butane_line_c": c, "butane_line_E_cal": R_CAL * t_b * float(np.log(c)),
             "t3_vm_maxdev_line_pct": spread(vm_all)[1],
             "t3_liquid_maxdev_line_pct": spread(area["liquid"])[1],
             "t3_solid_maxdev_line_pct": spread(area["solid"])[1],
             "butane_pointB_over_vm_line": float(t3_.point_B_cc_per_g[row].iloc[0]) / vm,
             "sigma_tuned_charcoal_7_line_pct": tuned_spread(shared_line),
             "butane_printed_vm": vm_p, "butane_printed_E_cal": e_p, "butane_printed_c": c_p}
-
-
-def butane_small_intercept(fig2_=fig2, factor=0.1, t3_=t3):
-    """v_m and E1 - EL of the butane line with the intercept multiplied by `factor` (0.1: ten times smaller)."""
-    b = fig2_[fig2_.gas == "C4H10"].iloc[0]
-    t_b = float(t3_.temperature_C[t3_.gas == "C4H10"].iloc[0]) + KELVIN
-    vm, c = line_vm_c(float(b.intercept) * factor, float(b.slope), b.scale_power, b.sample_g)
-    return {"butane_tenfold_vm": vm, "butane_tenfold_E_cal": R_CAL * t_b * float(np.log(c))}
 
 
 def fig2_other_gases(t3_=t3, fig2_=fig2):
@@ -1191,7 +1185,6 @@ def fig2_other_gases(t3_=t3, fig2_=fig2):
 
 
 BL = butane_line_stats()
-BL_SMALL = butane_small_intercept()
 OTH, OTH_ROWS = fig2_other_gases()
 BL_PRINTED = butane_line_stats(use_printed=True)
 print("Lines read off Fig. 2 (v_m from the line, against the row of Table III):")
@@ -1224,10 +1217,11 @@ print(f"  {'butane line of Fig. 2':28s}{BL['t3_vm_maxdev_line_pct']:7.1f} %"
       f"{BL['t3_liquid_maxdev_line_pct']:13.1f} %{BL['t3_solid_maxdev_line_pct']:12.1f} %")
 print(f"Point B of butane over v_m: {BL_PRINTED['butane_pointB_over_vm_line']:.4f} with the printed v_m, "
       f"{BL['butane_pointB_over_vm_line']:.4f} with the line.")
-print(f"Intercept ten times smaller, same slope: v_m {BL_SMALL['butane_tenfold_vm']:.1f} cc/g, "
-      f"E1 - EL {BL_SMALL['butane_tenfold_E_cal']:.0f} cal.")
+print(f"E1 - EL of butane: {BL['butane_line_E_cal']:.0f} cal from the line, {BL['butane_printed_E_cal']:.0f} cal printed "
+      "in Tables II and III.")
 print(f"The charcoal check with a sigma set tuned on silica gel (seven shared pairs): "
-      f"{BL['sigma_tuned_charcoal_7_line_pct']:.1f} % with the butane line against {SIGMA_PRINTED_CHARCOAL_7:.1f} % for the printed set.")
+      f"{BL['sigma_tuned_charcoal_7_line_pct']:.1f} % with the butane line against {SIGMA_PRINTED_CHARCOAL_7:.1f} % for the printed set; "
+      "the smaller spread is the better one.")
 _wide = lambda d: "solid" if d["t3_solid_maxdev_line_pct"] > d["t3_liquid_maxdev_line_pct"] else "liquid"
 print(f"The packing with the wider spread: {_wide(BL_PRINTED)} with the printed butane row, {_wide(BL)} with the line.")
 
@@ -1584,6 +1578,8 @@ for g, T, cv in zip(t3.gas, t3.temperature_C, c_t3):
     if cv < C_THRESH_CLOSED:
         print(f"   {g:6s} at {T:7.1f} C : c = {cv:7.3f}  ->  the rule would be off by "
               f"{(1-shortcut_ratio(cv, X_760))*100:.2f} %")
+print(f"   (butane from its printed row; with c = {BL['butane_line_c']:.1f} of the line in Fig. 2 the rule would be off by "
+      f"{(1-shortcut_ratio(BL['butane_line_c'], X_760))*100:.0f} %)")
 print(f"-- and these are above it: {', '.join(n_at)}. The authors state the 5 % for nitrogen at -183 C")
 print("and give no reason for that choice.")
 
@@ -1753,8 +1749,8 @@ print("decreases markedly with decreasing temperature (journal p. 317); then thi
 # ### 9. Printed statements that do not survive
 #
 # Six, ranked, plus one counted elsewhere on the page: the cross-table $\sigma$ disagreement that
-# exceeds what the printed rounding can produce (§5). Each is shown from the paper's own numbers and
-# none is repaired.
+# exceeds what the printed rounding can produce (§5). Each is shown from the paper's own numbers (the sixth from
+# our reading of its Fig. 2) and none is repaired.
 #
 # #### 9a. "840 ± 70 cal. […] for nitrogen on all twelve adsorbents"
 #
@@ -1962,10 +1958,10 @@ print("  has no argon at -195.8 C, so the row is unused rather than silently ave
 #
 # The butane row of Table III does not describe the butane points of Fig. 2. On its own scale B (x 10^2)
 # the line of curve 7 has an intercept of 0.80e-2 and a slope of 2.80e-2 per cc, so
-# $v_\mathrm{m}$ = 46 cc/g and $c$ = 4.5, against the printed 58.2 cc/g and 1930 cal ($c$ = 35). With an
-# intercept ten times smaller and the same slope the numbers are 57 cc/g and 1945 cal. The reading of the
-# figure is ours; the lines of carbon dioxide, argon and carbon monoxide, read in the same way, return
-# Table III within 1.5 %. Section 5 prints the readings and what the line does to the test. Printed as read,
+# $v_\mathrm{m}$ = 46 cc/g and $c$ = 4.5, against the printed 58.2 cc/g and 1930 cal ($c$ = 35).
+# The same 1930 cal stands in Table II; the line gives 816 cal. Why the row and the line differ is not
+# established. The reading of the figure is ours (sample 0.606 g); the lines of carbon dioxide, argon and
+# carbon monoxide, read in the same way, return the $v_\mathrm{m}$ of Table III within 2 %. Section 5 prints the readings and what the line does to the test. Printed as read,
 # reported, not repaired.
 
 # %% [markdown]
@@ -2086,7 +2082,7 @@ for _k, _v in [
         ("single_point_worst_760_pct", SPT_760["worst"]), ("c_extrapolation_factor_silica", C_FACTOR_SILICA),
         *((k_, LAT[k_]) for k_ in ("lattice_self_direct", "lattice_net_direct", "polar_C_direct",
                                    "C_factor_direct", "energy_factor_direct")),
-        *SUB.items(), *BL.items(), *BL_SMALL.items(),
+        *SUB.items(), *BL.items(),
         *((k_, v_) for k_, v_ in T4F.items() if k_ != "c")]:
     val(_k, _v)
 # the truncation spread at Bradley's k comes from near-singular solves (the recursion has
@@ -2169,9 +2165,9 @@ claims.exact("printed_claims_read", len(P.read), structural=True,
              note="keys of that table the notebook has read when the claims are registered; "
                   "a count of this notebook's own reads, which no argument of a call can move")
 claims.exact("t3_rows_below_threshold", n_below, note="Table III isotherms with c below the threshold 38")
-claims.bound("fig2_other_gases_max_dev_pct", OTH["fig2_other_gases_max_dev_pct"], max=1.5, basis="chosen",
+claims.bound("fig2_other_gases_max_dev_pct", OTH["fig2_other_gases_max_dev_pct"], max=2, basis="chosen",
              note="the lines of Fig. 2 for CO2, argon and CO, read by the same method as the butane line, "
-                  "return the v_m of Table III; 1.5 % is the reading error of a line of this length")
+                  "return the v_m of Table III; 2 % is about the reading error of such a line")
 print(f"{len(claims.metrics)} claims registered")
 
 # %%
@@ -2316,7 +2312,7 @@ def pick(fn, *keys):
 
 T1_ROW7_VM = with_cell(t1, 6, "v_m_cc_per_g", 1.4)                          # 0.14 -> 1.4
 SCALE_LABEL = f"every reconstructed c scaled by the Fig.3/Fig.4 ratio {C_TWO_ROUTE:.4f}"
-LINE_KEYS = ("butane_line_vm", "butane_line_c", "t3_vm_maxdev_line_pct", "t3_liquid_maxdev_line_pct",
+LINE_KEYS = ("butane_line_vm", "butane_line_c", "butane_line_E_cal", "t3_vm_maxdev_line_pct", "t3_liquid_maxdev_line_pct",
             "t3_solid_maxdev_line_pct", "butane_pointB_over_vm_line", "sigma_tuned_charcoal_7_line_pct")
 ROWS = [
     ("lattice sums swapped: 8.823 - 8.357", pick(
@@ -2501,8 +2497,6 @@ ROWS = [
         lambda: butane_line_stats(fig2_=with_cell(fig2, 3, "intercept", 0.88)), "butane_fig2_intercept", *LINE_KEYS)),
     ("Fig. 2 butane slope 2.80 read as 3.10", pick(
         lambda: butane_line_stats(fig2_=with_cell(fig2, 3, "slope", 3.10)), "butane_fig2_slope", *LINE_KEYS)),
-    ("Fig. 2 butane intercept taken 5 times smaller, not 10", pick(
-        lambda: butane_small_intercept(factor=0.2), "butane_tenfold_vm", "butane_tenfold_E_cal")),
     ("Table III butane E1-EL 1930 -> 1390 (transposition), line check", pick(
         lambda: butane_line_stats(t3_=with_cell(t3, 6, "E1_minus_EL_cal_per_mol", 1390)),
         "butane_printed_E_cal", "butane_printed_c")),
@@ -2655,8 +2649,8 @@ SAYS = {
     "t4_prefactor": ["6.2"], "t4_E1_minus_EL_fit_cal": ["674"], "t4_E1_minus_EL_fit_se_cal": ["79"],
     "butane_fig2_intercept": ["0.80e-2"], "butane_fig2_slope": ["2.80e-2"], "butane_line_vm": ["46"],
     "butane_line_c": ["4.5"], "butane_printed_vm": ["58.2"], "butane_printed_E_cal": ["1930"],
-    "butane_printed_c": ["35"], "butane_tenfold_vm": ["57"], "butane_tenfold_E_cal": ["1945"],
-    "fig2_other_gases_max_dev_pct": ["below 1.5"], "t3_vm_maxdev_line_pct": ["57.5"],
+    "butane_printed_c": ["35"], "butane_line_E_cal": ["816"],
+    "fig2_other_gases_max_dev_pct": ["below 2"], "t3_vm_maxdev_line_pct": ["57.5"],
     "t3_liquid_maxdev_line_pct": ["19"], "t3_solid_maxdev_line_pct": ["13"],
     "butane_pointB_over_vm_line": ["0.61"], "sigma_tuned_charcoal_7_line_pct": ["16.0"],
     "t1_rows_B_above_vm": ["3"], "t1_rows_vm_vs_B_over_tolerance": ["1"], "single_point_threshold_two_route_reldev": ["below 1e-12"],

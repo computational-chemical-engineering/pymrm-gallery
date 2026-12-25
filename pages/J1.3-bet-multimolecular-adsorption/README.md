@@ -7,7 +7,7 @@ gas in one complete layer, and with the area of one molecule the surface of the 
 theory had to be given.** In binding energy the factor is about 10⁴. The test of the new equation that is
 not a fit is that different gases must give one surface. Over the six isotherms on silica gel without butane
 the largest deviation from the mean falls from 16.2 <!-- claim: t3_vm_maxdev_no_butane_pct --> % in the fitted volume of one layer to 10.5 <!-- claim: t3_liquid_maxdev_no_butane_pct --> % in area, on
-liquid packing. With the butane row as printed it falls from 46.9 <!-- claim: t3_vm_maxdev_pct --> % to 10.6 <!-- claim: t3_liquid_maxdev_pct --> %, but that row does not describe
+liquid packing. With the butane row of Table III as printed it falls from 46.9 <!-- claim: t3_vm_maxdev_pct --> % to 10.6 <!-- claim: t3_liquid_maxdev_pct --> %, but that row does not describe
 the butane points in Fig. 2 of the paper: with the line drawn there the deviation in area, on the same packing,
 is about 19 <!-- claim: t3_liquid_maxdev_line_pct --> %. The older theory is judged here as its
 opponents restate it; its own papers were not read.
@@ -201,10 +201,10 @@ A sixth is in Fig. 2. The butane row of Table III does not describe the butane p
 own scale B (x 10^2) the line of curve 7 has an intercept of 0.80e-2 <!-- claim: butane_fig2_intercept --> and a
 slope of 2.80e-2 <!-- claim: butane_fig2_slope --> per cc, so $v_\mathrm{m}$ = 46 <!-- claim: butane_line_vm --> cc/g and
 $c$ = 4.5 <!-- claim: butane_line_c -->, against the printed 58.2 <!-- claim: butane_printed_vm --> cc/g and
-1930 <!-- claim: butane_printed_E_cal --> cal ($c$ = 35 <!-- claim: butane_printed_c -->). With an intercept ten times
-smaller and the same slope the numbers are 57 <!-- claim: butane_tenfold_vm --> cc/g and
-1945 <!-- claim: butane_tenfold_E_cal --> cal. The reading of the figure is ours; the lines of carbon dioxide, argon
-and carbon monoxide, read in the same way, return the $v_\mathrm{m}$ of Table III to below 1.5 <!-- claim: fig2_other_gases_max_dev_pct --> %.
+1930 <!-- claim: butane_printed_E_cal --> cal ($c$ = 35 <!-- claim: butane_printed_c -->). The line gives
+816 <!-- claim: butane_line_E_cal --> cal. Why the row and the line differ is not established. The reading of the
+figure is ours (sample 0.606 g); the lines of carbon dioxide, argon
+and carbon monoxide, read in the same way, return the $v_\mathrm{m}$ of Table III to below 2 <!-- claim: fig2_other_gases_max_dev_pct --> %.
 
 ## What pymrm adds
 
@@ -290,7 +290,8 @@ $27+15\sqrt3$ falls with the step as $h^2$ (observed order
   modest; on the seven-row basis with Table III's butane row as printed the test has no power at all
   (31.28 <!-- claim: sigma_tuned_charcoal_7_pct --> % against
   31.04 <!-- claim: sigma_printed_charcoal_7_pct --> %), and with the butane line of Fig. 2 the tuned set
-  gives 16.0 <!-- claim: sigma_tuned_charcoal_7_line_pct --> % against the same 31.04 <!-- claim: sigma_printed_charcoal_7_pct --> %. All are printed.
+  gives 16.0 <!-- claim: sigma_tuned_charcoal_7_line_pct --> % against the same 31.04 <!-- claim: sigma_printed_charcoal_7_pct --> %, so on that basis the test
+  does not support the printed set. All are printed.
 - **Left out:** Fig. 6 (it needs the vapour pressure of ethyl chloride, which the paper prints nowhere
   as a number and only draws as unlabelled dashed verticals) and the Darco statement (it refers to an
   isotherm that appears nowhere in the paper). Footnote 13's eqs. (C) and (D) are described and not used,
@@ -328,7 +329,7 @@ $27+15\sqrt3$ falls with the step as $h^2$ (observed order
 - 2026-12-25: said that "over seven isotherms on silica gel the largest deviation from the mean falls from 46.9 % in the fitted volume of one layer to 10.6 % in area, on the better of the paper's two packings", without a condition. That holds with the butane row of Table III as printed, which does not describe the butane points of Fig. 2. With the line drawn there the deviation in area is about 19 <!-- claim: t3_liquid_maxdev_line_pct --> % on liquid packing and 13 <!-- claim: t3_solid_maxdev_line_pct --> % on solid packing, which reverses the order of the two packings; without butane the change is 16.2 <!-- claim: t3_vm_maxdev_no_butane_pct --> % to 10.5 <!-- claim: t3_liquid_maxdev_no_butane_pct --> %.
 - 2026-12-25: said that the paper reads the six values of Table IV as an E1 - EL that "decreases with temperature (journal p. 317)". The paper says that it decreases markedly with decreasing temperature.
 - 2026-12-25: said "The paper's isotherms exist in it only as drawn curves". The paper gives its isotherms in figures as curves with the measured points marked (Figs. 1 to 6).
-- 2026-12-25: said that $v_\mathrm{m}$ and $c$ were fitted on "the isotherm itself, over $0.05<p/p_0<0.35$" for every table. That holds for Table I and for Table III without butane; butane is fitted on its points in Fig. 2, Table IV with eq. (B), and charcoal with eq. (E).
+- 2026-12-25: said that $v_\mathrm{m}$ and $c$ were fitted on "the isotherm itself, over $0.05<p/p_0<0.35$" for every table. That holds for Table I and for Table III without butane. For butane the paper names curve 7 of Fig. 2, whose points start near 0.18, but the printed row does not describe them. For Table IV the paper prints $n = 3.5$ for eq. (B), and by its method (p. 316) $v_\mathrm{m}$ and $c$ come first from eq. (A). Charcoal is fitted with eq. (E).
 - 2026-12-25: the sidecar of Table I said that c is 'labelled as a reconstruction with a measured factor-2 uncertainty'. The factor 2.24 <!-- claim: c_two_routes_factor_77K --> is the error of carrying $c$ from 90.1 to 77.3 K; the $c$ of Table I are reconstructed from $E_1-E_\mathrm{L}$ through footnote 16, which returns the authors' fitted $c$ to 0.28 <!-- claim: c_rounding_cost_pct --> %.
 - 2026-12-25: said "Eq. (7) is not stated to follow from (5) and (6)". The paper states that eq. (7) follows from (5) and (6) (journal p. 310); a symbolic check confirms it.
 - 2026-12-25: said that "the whole of sections 1, 3, 5, 6, 7, 8 and 9 would run with pymrm uninstalled". Only the algebra of sections 3, 5 and 9 needs no pymrm; sections 1, 6, 7 and 8 call its root finder.
