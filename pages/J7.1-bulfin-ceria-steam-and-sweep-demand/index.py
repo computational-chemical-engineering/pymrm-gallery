@@ -146,7 +146,7 @@ def say(text, **v):
 # $$-\frac{\Delta G_{ws}(T_{ox}) + \frac12 R T_{ox}\ln P_{O_2}(\delta,T_{ox})}{R\,T}, \qquad T = T_{ox}\ \text{as printed.}$$
 #
 # "**As drawn**" below is this expression with $T = T_{rd}$: the whole exponent of Eq. 22 times $T_{ox}/T_{rd}$. It is a form that the
-# drawn curves follow (R3); R4 shows what it gives for ceria in equilibrium with pure steam.
+# drawn curves follow (R3); R4 compares the two forms near complete oxidation.
 #
 # **Printed equations that are used in another form here.**
 #
