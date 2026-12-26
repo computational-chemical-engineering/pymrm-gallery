@@ -8334,8 +8334,8 @@ models:
       reproduce both statements, and the gap between the page's two thresholds
       decomposes into -13.42 degC of length and +2.59 degC of model. On a common
       length the 2-D model needs a higher inlet temperature than either 1-D model,
-      about half of it channel shape (a mismatch the paper's own Fig. 12 comparison
-      does not have). The "less than a 2 degC difference" claim is the paper's Fig. 12: a 2-D run
+      for the constant square-channel value about half of that difference, at a length of 0.25, is channel shape
+      (a mismatch the paper's own Fig. 12 comparison does not have). The "less than a 2 degC difference" claim is the paper's Fig. 12: a 2-D run
       at 316 degC that falls between 1-D runs at 316 and 314 degC. The page's
       Grigull-Tratz 1-D model needs an inlet shift of 2.4 to 2.9 degC at 316 degC,
       depending on the mass-transfer group, which is close to the claim but above it;
@@ -8343,10 +8343,10 @@ models:
       the round-tube value 2.6 to 3.1 degC. Three
       incompatible meanings of
       X* are separated against computations, and the printed check value
-      Tbar(0.25) = 0.0224 measures the paper's own ten-point radial grid. Two
+      Tbar(0.25) = 0.0224 lies 5.9 % <!-- claim: Tbar_X025_paper_grid_error --> above the converged one. Two
       dimensional groups are reconstructed from gas properties and, as a second set,
-      read from Figs. 2 and 3, so every conclusion is a difference between models on
-      identical parameters.
+      read from Figs. 2 and 3. The adequacy results are differences between models on
+      identical parameters; the two light-off statements hold for both sets.
     section: I
     status: published
     page: pages/I1.3-heck-wei-katzer-monolith/

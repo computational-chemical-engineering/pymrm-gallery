@@ -48,8 +48,8 @@ adds: >
   light-off windows are sampled and quoted at two channel lengths; root-found at each
   figure's length the models reproduce both, and the -10.83 degC between the page's two
   thresholds decomposes into -13.42 degC of length and +2.59 degC of model. On a common
-  length the 2-D model needs a higher inlet temperature than either 1-D model
-  (+4.13 degC over the constant square-channel Nu 1-D at L* = 0.25), half of it channel shape, a
+  length the 2-D model needs a higher inlet temperature than either 1-D model. Over the constant
+  square-channel Nu 1-D at L* = 0.25 (+4.13 degC) about half of the difference is channel shape, a
   mismatch the paper's own Fig. 12 comparison does not have. The "less than a 2 degC
   difference" claim is that figure: a 2-D run at 316 degC that falls between 1-D runs at 316 and
   314 degC. The page's Grigull-Tratz 1-D model needs an inlet shift of 2.4 to 2.9 degC
@@ -86,12 +86,14 @@ caveats: >
   follows Figs. 2 and 3.
   TWO DIMENSIONAL GROUPS ARE RECONSTRUCTED in the base set: the paper prints neither
   the molar heat capacity nor the diffusivity, so dT_AD and beta come from ordinary
-  gas properties. A second set is read from Figs. 2 and 3 and used only for the
-  2 degC comparison. The Validation section measures what that costs: +/-10 % in
+  gas properties. A second set is read from Figs. 2 and 3 and used for the
+  2 degC comparison and for the two light-off statements. The Validation section measures what that costs: +/-10 % in
   dT_AD and a factor 1.5 in beta move the absolute upper threshold over 22.3 degC
   and the constant-Nu equivalent shift over 4.55 degC, so NO ABSOLUTE THRESHOLD ON THIS PAGE SHOULD BE READ AS THE
   PAPER'S NUMBER. The 303.5 degC that lands within a degree of the printed 304 is
   not evidence, and the notebook says so in the cell that prints it.
+  NOTHING ABOUT CONDUCTION ALONG THE WALL: both models are steady and leave it out; the paper
+  expects conduction and radiation to move the light-off point towards the entrance (p. 483).
   THE 2-D INLET THRESHOLD DOES NOT EXIST as a continuum quantity (the local
   Sherwood number is infinite at X* = 0), so the number the page reports for it is
   named for the axial step it was computed at and is shown diverging under

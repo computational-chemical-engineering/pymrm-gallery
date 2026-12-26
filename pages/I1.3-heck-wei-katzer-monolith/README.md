@@ -1,19 +1,17 @@
 # I1.3: Heck, Wei & Katzer 1976: what the 1-D monolith model is adequate for
 
-**To predict where a catalytic monolith channel lights off, a one-dimensional model comes
+**To predict where a catalytic monolith channel lights off at the paper's 316 <!-- claim: paper_TG_inlet_fig1 --> °C inlet with 4 % <!-- claim: CO_inlet_fraction --> CO, a steady one-dimensional model comes
 close to a two-dimensional round-tube model if it uses the Nusselt number of a round
-tube; with the constant value of a square channel it is about twice as far off.** At
-the paper's 316 <!-- claim: paper_TG_inlet_fig1 --> °C inlet the difference equals a change of inlet temperature of 2.4 <!-- claim: fig_shift_GT_at316 --> to
-2.9 <!-- claim: equiv_shift_GT_at316 --> °C with the round-tube entrance correlation of its Fig. 12, slightly more than the
+tube; with the constant value of a square channel it is about twice as far off.** The
+difference equals a change of inlet temperature of 2.4 <!-- claim: fig_shift_GT_at316 --> to
+2.9 <!-- claim: equiv_shift_GT_at316 --> °C with the round-tube entrance correlation of the paper's Fig. 12, slightly more than the
 "less than a 2 °C difference" it states, against 2.6 <!-- claim: fig_shift_round_at316 --> to
 3.1 <!-- claim: equiv_shift_round_at316 --> °C with the constant round-tube value and 5.0 <!-- claim: fig_shift_const_at316 --> to
-5.7 <!-- claim: equiv_shift_const_Nu_at316 --> °C with the constant square-channel value of its Fig. 2.
-Each range spans two sets of gas properties, one estimated and one read from the paper's
-Figs. 2 and 3, and the differences grow with the inlet temperature. The infinite
-Nusselt number the paper reports under a rapidly rising wall heat flux is real, but it
-does not lie at the point of zero flux, where the Nusselt number is zero: it lies
-8.7 % <!-- claim: nu_pole_downstream_fig9 --> further downstream, where the wall and the mean gas temperature become
-equal.
+5.7 <!-- claim: equiv_shift_const_Nu_at316 --> °C with the constant square-channel value of its Fig. 2; each range spans two sets of gas properties, one
+estimated and one read from the paper's Figs. 2 and 3. At a 340 <!-- claim: inlet_T_high_C --> °C inlet these shifts are
+6.3 <!-- claim: fig_shift_GT_at340 --> to 6.8 <!-- claim: equiv_shift_GT_at340 -->, 9.0 <!-- claim: fig_shift_round_at340 --> to
+11.2 <!-- claim: equiv_shift_round_at340 --> and 13.1 <!-- claim: fig_shift_const_at340 --> to 15.5 <!-- claim: equiv_shift_const_at340 --> °C. Both models leave out conduction along the wall,
+which the paper expects to move the light-off point towards the entrance.
 
 - **Structure:** `S6` (2-D PDE)
 - **Reference:** Heck, R. H., Wei, J. & Katzer, J. R., *Mathematical Modeling of
@@ -85,7 +83,9 @@ The Notation's $4x/(D\,Re\,Pr)$ (eq. 9), eq. (15)'s $x/(D\,Re\,Pr)$ (every figur
 abscissa) and the Grigull-Tratz correlations' $1000\,x/(D\,Re\,Pr)$, each settled
 against a computation. The printed $\bar T^{*}(0.25) = 0.0224$ settles the second
 and is itself 5.9 % <!-- claim: Tbar_X025_paper_grid_error --> above the converged
-value: it measures the paper's ten-point radial grid.
+value. On this page a uniform ten-point radial grid is 2.0 % <!-- claim: Tbar_X025_nr10_uniform_error --> too high and a
+wall-clustered one 6.2 % <!-- claim: Tbar_X025_nr10_clustered_error -->. The paper's description of its grid gives ten points and
+an axial spacing, not their radial spacing, so the cause is not established.
 
 ## Claim 2: the paper's thresholds are sampled; these are root-found
 
@@ -122,6 +122,29 @@ Absolute thresholds on the page use the gas-property groups and are not the pape
 numbers; only differences between models on the same parameters are claimed.
 
 ## Corrections
+
+- 2026-12-26: advised on `Channel.march_2d` that "the fold is explicit, and light-off is root-found
+  inside its step". The fold depends on the axial step: for a dilute feed at a 300 degC inlet (base set) the
+  function returns 0.060 <!-- claim: march_2d_dilute_G_dG5em4 --> at its coarser step and `inf` at the finer one, so an `inf` does not show
+  that the channel stays cold. The same advice said "the step becomes a two-unknown wall problem" for
+  $Le \ne 1$; both wall fluxes are proportional to one rate, so one scalar root remains.
+- 2026-12-26: opened with "To predict where a catalytic monolith channel lights off, a one-dimensional
+  model comes close to a two-dimensional round-tube model", without inlet temperature or feed, and
+  said "The infinite Nusselt number the paper reports under a rapidly rising wall heat flux is real"
+  without saying where it occurs. The message holds at the paper's 316 degC inlet with 4 % <!-- claim: CO_inlet_fraction --> CO,
+  for models that leave out conduction along the wall; the infinite value is found in a tube without
+  reaction, under an imposed flux that changes sign.
+- 2026-12-26: stated for the 2-D model that "about half of it channel shape" applies to the difference
+  from either 1-D model. It applies to the constant square-channel value; the round-tube correlation
+  has no shape mismatch.
+- 2026-12-26: stated that the printed check value "measures the paper's own ten-point radial grid".
+  The printed value is 5.9 % <!-- claim: Tbar_X025_paper_grid_error --> above the converged one; a uniform ten-point radial grid on this page
+  is 2.0 % <!-- claim: Tbar_X025_nr10_uniform_error --> too high and a wall-clustered one 6.2 % <!-- claim: Tbar_X025_nr10_clustered_error -->. The cause is not established.
+- 2026-12-26: stated "so every conclusion is a difference between models on identical parameters".
+  The two light-off statements are absolute results; they are computed for both sets of groups.
+- 2026-12-26: advised that "by far more on a ten-point radial grid than on the production grid, and the radial
+  convergence order drops to about one" for the Graetz pole read from the last cell. This is the result on
+  the page's uniform radial grid.
 
 - 2026-10-31: stated that the "less than 2 degC" claim is 2 to 5 times too small for
   the constant-Nu 1-D model; the upper end is wrong. Over 310 to 340 degC the shift

@@ -1573,6 +1573,18 @@
       "structural": true,
       "note": "sampled temperatures of the paper"
     },
+    "CO_inlet_fraction": {
+      "kind": "exact",
+      "value": 0.04,
+      "structural": true,
+      "note": "printed inlet CO mole fraction"
+    },
+    "inlet_T_high_C": {
+      "kind": "exact",
+      "value": 340.0,
+      "structural": true,
+      "note": "highest inlet temperature of the sweep"
+    },
     "sampled_T_fig12_third": {
       "kind": "exact",
       "value": 314.0,
@@ -1597,6 +1609,16 @@
     "fig_shift_round_at316": {
       "kind": "value",
       "value": 2.579306893670662,
+      "rtol": 0.0001
+    },
+    "fig_G_lightoff_1d_at_window_low": {
+      "kind": "value",
+      "value": 0.31402652248030394,
+      "rtol": 0.0001
+    },
+    "fig_G_lightoff_2d_at_window_low": {
+      "kind": "value",
+      "value": 0.7010828296969077,
       "rtol": 0.0001
     },
     "fig_G1d_GT_at316": {
@@ -1693,6 +1715,18 @@
       "kind": "value",
       "value": 0.008998007019617782,
       "rtol": 0.001
+    },
+    "fig_window_1d_case_beyond_fig2": {
+      "kind": "exact",
+      "value": true,
+      "margin": 0.11402652248030393,
+      "min_margin": 0.001
+    },
+    "fig_window_2d_case_beyond_fig11": {
+      "kind": "exact",
+      "value": true,
+      "margin": 0.20108282969690772,
+      "min_margin": 0.001
     },
     "window_1d_case_beyond_fig2": {
       "kind": "exact",
@@ -1818,6 +1852,11 @@
     "Tbar_X025_nr10_clustered_error": {
       "kind": "value",
       "value": 0.061662355222876775,
+      "rtol": 1e-05
+    },
+    "Tbar_X025_nr10_uniform_error": {
+      "kind": "value",
+      "value": 0.02022726358426974,
       "rtol": 1e-05
     },
     "Tbar_printed_inside_ten_point_interval": {
@@ -1964,6 +2003,11 @@
       "kind": "value",
       "value": 5.272988084724615,
       "rtol": 1e-06
+    },
+    "march_2d_dilute_G_dG5em4": {
+      "kind": "value",
+      "value": 0.060475572655349384,
+      "rtol": 0.001
     },
     "pole_cell_read_shift_prod": {
       "kind": "value",
@@ -2112,6 +2156,15 @@
     "equiv_shift_const_max": [
       "15.5"
     ],
+    "inlet_T_high_C": [
+      "340"
+    ],
+    "CO_inlet_fraction": [
+      "4 %"
+    ],
+    "equiv_shift_const_at340": [
+      "15.5"
+    ],
     "nu_pole_downstream_fig9": [
       "8.7 %",
       "8.7 %"
@@ -2119,6 +2172,9 @@
     "nu_pole_downstream_fig8": [
       "8.7 %",
       "8.7 %"
+    ],
+    "march_2d_dilute_G_dG5em4": [
+      "0.060"
     ],
     "deferred_omega": [
       "0.6"
@@ -2457,6 +2513,9 @@
     "Tbar_X025_nr10_g1": [
       "ten-point grid graded for the uniform run"
     ],
+    "Tbar_X025_nr10_uniform_error": [
+      "ten-point grid graded for the uniform run"
+    ],
     "Tbar_printed_inside_ten_point_interval": [
       "ten-point grid graded for the uniform run",
       "ten-point grid not graded"
@@ -2632,6 +2691,15 @@
     "fig_shift_round_at316": [
       "figure abscissae read as 4x/(D Re Pr)",
       "1-D Nusselt number on the radius (x 2)"
+    ],
+    "fig_G_lightoff_1d_at_window_low": [
+      "figure abscissae read as 4x/(D Re Pr)",
+      "1-D Nusselt number on the radius (x 2)",
+      "figure-read beta group halved"
+    ],
+    "fig_G_lightoff_2d_at_window_low": [
+      "figure abscissae read as 4x/(D Re Pr)",
+      "figure-read beta group halved"
     ],
     "fig_G1d_GT_at316": [
       "figure abscissae read as 4x/(D Re Pr)"
@@ -3305,6 +3373,15 @@
     ],
     "lower_threshold_2d_above_both_1d": [
       "1-D Nusselt number on the radius (x 2)"
+    ],
+    "fig_window_1d_case_beyond_fig2": [
+      "figure-read beta group halved"
+    ],
+    "fig_window_2d_case_beyond_fig11": [
+      "figure-read beta group halved"
+    ],
+    "march_2d_dilute_G_dG5em4": [
+      "nu=2 (spherical) in the 2-D radial div, dilute feed"
     ]
   }
 }
