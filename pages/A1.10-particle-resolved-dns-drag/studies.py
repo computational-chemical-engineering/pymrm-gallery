@@ -304,7 +304,8 @@ def compute(t2, t3, **defect):
     ten = np.array([cf.f43_tenneti(grid[:9], R, conv) / cf.f21_tang(grid[:9], R) for R in (200.0, 300.0)])
     M["r3_eq17_over_eq21_low_min"] = float(low.min()); M["r3_eq17_over_eq21_low_max"] = float(low.max())
     M["r3_ten_over_eq21_min"] = float(ten.min()); M["r3_ten_over_eq21_max"] = float(ten.max())
-    mid = np.array([law17(grid, R) / cf.f21_tang(grid, R) for R in np.linspace(100.0, 200.0, 101)])    # Re between 100 and 200 on a scan
+    fine = np.linspace(0.1, 0.6, 251)
+    mid = np.array([law17(fine, R) / cf.f21_tang(fine, R) for R in np.linspace(100.0, 200.0, 101)])    # Re between 100 and 200 on a scan
     M["r3_eq17_over_eq21_mid_min"] = float(mid.min()); M["r3_eq17_over_eq21_mid_max"] = float(mid.max())
     # the cell that carries the smallest z near Re = 200: Tang's entry against their own eq. 21, and z with eq. 21 in its place
     f_s, sd_s = TF[(200.0, 0.2)]
@@ -372,7 +373,7 @@ def compute(t2, t3, **defect):
     M["r4_rz_slow_factor_min"], M["r4_rz_slow_factor_max"] = min(two), max(two)
     wd = [(rzv[c + (nm,)] / b, c) for c in slow for nm in ("White", "Dalla") for b in (c[0], bed[c])]
     wd_vals = sorted(v for v, c in wd)
-    M["r4_rz_slow_wd_min"], M["r4_rz_slow_wd_max"] = wd_vals[0] - 1, wd_vals[-1] - 1     # fraction above the nearer bed velocity, White and Dallavalle
+    M["r4_rz_slow_wd_min"], M["r4_rz_slow_wd_max"] = wd_vals[0] - 1, wd_vals[-1] - 1     # fraction above each of the two bed velocities, White and Dallavalle
     fT = [rzv[c + (nm,)] / c[0] for c in fast for nm in RZ_SETS["SN_TL"]]
     M["r4_rz_fast_factor_min"], M["r4_rz_fast_factor_max"] = min(fT), max(fT)
     for nm in SINGLES:

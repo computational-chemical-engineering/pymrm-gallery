@@ -492,7 +492,7 @@
     },
     "r3_eq17_over_eq21_mid_max": {
       "kind": "value",
-      "value": 1.3049617729137721,
+      "value": 1.3051572260330522,
       "rtol": 0.01
     },
     "r3_ten_over_eq21_min": {
