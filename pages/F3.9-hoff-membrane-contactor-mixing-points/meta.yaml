@@ -41,7 +41,7 @@ reference_secondary:
     note: "Eq. 41 and Table 4 (313 K): the termolecular rate law, as on page C2.24."
 
 pymrm_min_version: "3.4.1"
-runtime_seconds: 160
+runtime_seconds: 177
 datasets:
   - hoff-2003-thesis-rates.csv
   - hoff-2003-thesis-sensitivity.csv
@@ -52,11 +52,11 @@ datasets:
   - check_values.csv
 
 validation:
-  - "every row of the check table (numpy and scipy, not the page's code) agrees within its rtol before the first result; the tube rows come from another discretisation, the rows on the measured runs repeat the arithmetic"
+  - "every row of the check table (numpy and scipy, not the page's code) agrees within its rtol before the first result; the tube rows come from a script with the same finite-volume form in the radius, another grid and BDF along the tube, the rows on the measured runs repeat the arithmetic"
   - "observed orders in the radial cells and in the axial steps, and the limit of the grids against the check script"
   - "a one-field model with an uptake law at the wall against the two-field model"
   - "the tube with a saturated wall against the eigenfunction series"
-  - "the printed Table 8-2 of the thesis with nothing fitted"
+  - "the printed Table 8-2 of the thesis with nothing fitted on this page"
   - "each claim has a break row that moves it"
 
 adds: >
@@ -67,9 +67,9 @@ adds: >
 agreement: >
   In this tube three ideal mixing points and a doubled diffusivity of the amine and of the bound CO2 give about the same uptake at equal gas
   pressure. The model rebuilt from the printed constants reproduces the printed row for 30 wt% MEA within the chosen thresholds; it is above
-  the measured uptakes on average and misses the velocity exponent of one of the four measured series. The values are printed on the page and checked by CI.
+  the measured uptakes on average and misses the velocity exponent of one of the four measured series; with the salting out of Eq. 4.75 as printed (all four ions) the exponents differ from the author's by more than the chosen window and three of the four series miss. The values are printed on the page and checked by CI.
 
 caveats: >
   No run had a mixing point: measured gains come from runs at other velocities. Mixing points are ideal, evenly spaced and without pressure drop,
   the gas pressure is that of the module mean, the liquid is isothermal. The factors for 15 wt% MEA and for MDEA are read from the thesis, not
-  rebuilt. The place of the CO2 pressure and the liquid flow of the printed tables are not stated. The rates are digitised.
+  rebuilt. The printed tables do not state where the CO2 pressure holds, nor the liquid flow; Fig. 8.3 of the thesis has 0.200 L/min for one of their cases. The author fitted the diffusivity of the bound CO2 to his own runs under the conditions of the printed factors for 15 wt% MEA and MDEA. The rates are digitised.

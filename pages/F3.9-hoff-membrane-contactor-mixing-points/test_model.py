@@ -1,6 +1,7 @@
 """Fast checks of model.py for page F3.9 (GALLERY_OFFLINE=1, PYTHONPATH=shared)."""
 
 import sys
+import warnings
 from pathlib import Path
 
 import pytest
@@ -47,8 +48,20 @@ def test_reuse_function_refuses_wrong_inputs(props):
     for bad in (dict(velocity=-0.01), dict(points=0), dict(y0=0.6), dict(y0=0.45, wall_law=props.wall_law(100.0))):
         with pytest.raises(ValueError):
             M.mixing_gain(**{**kw, **bad})
-    with pytest.warns(UserWarning, match="0.0288"):
+    with pytest.warns(UserWarning, match="saturated wall"):
         M.mixing_gain(**{**kw, "radius": 0.5e-3})
+
+
+def test_warning_follows_the_number_of_points(props):
+    """At X = 0.024 the raised diffusivity promises under 0.02 too much for three points and over it for nine."""
+    kw = dict(radius=1.5e-3, length=0.43, velocity=M.V_LOW, diffusivity=1.05e-9, amine=props.c.amine,
+              wall_law=props.wall_law(5e3), y0=0.2, grid=M.Grid(cells=16, steps=10))
+    with warnings.catch_warnings(record=True) as told:
+        warnings.simplefilter("always")
+        M.mixing_gain(**kw, points=3)
+    assert not [w for w in told if "saturated wall" in str(w.message)]
+    with pytest.warns(UserWarning, match="9 points"):
+        M.mixing_gain(**kw, points=9)
 
 
 def test_stored_claim(props):

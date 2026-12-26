@@ -7429,7 +7429,7 @@ models:
       Hoff et al. absorb CO2 in amine solutions inside hollow-fibre membrane tubes and advise liquid mixing points without a number. In
       this short laminar tube three ideal mixing points raise the uptake by about the same factor as a doubled diffusivity of the amine and of
       the bound CO2, and Hoff's thesis prints that factor for 40 C and fresh solution: 1.54 for 15 wt% MEA under 90 kPa CO2, but 1.07 for 30 wt% MEA under 1 kPa. A pymrm model of the
-      tube with the printed constants, none fitted, tests the rule and gives the range that the measured rates allow.
+      tube with the printed constants, none fitted here, tests the rule and gives a range for the gain at low CO2 pressure; constants fitted to the measured rates give up to about 1.12 for the case of 1.07.
     section: F
     status: planned
     tier: T1

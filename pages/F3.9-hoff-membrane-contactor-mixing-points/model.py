@@ -412,7 +412,7 @@ class WallLawTubes(TubeMarch):
         return 2 * b - a
 
 
-X_LIMIT = 0.0288      # D L/(v R2) above which the raised diffusivity promises over 0.02 too much (page, Results 1)
+PROMISE = 0.02        # excess of the raised diffusivity over the gain of the points at a saturated wall, above which ``mixing_gain`` warns
 
 
 def mixing_gain(radius, length, velocity, diffusivity, amine, wall_law, y0, points, grid=Grid(cells=64),
@@ -441,6 +441,9 @@ def mixing_gain(radius, length, velocity, diffusivity, amine, wall_law, y0, poin
     dict
         ``gain`` (uptake with the points over uptake without), ``raised`` (the same for a diffusivity times
         sqrt(points + 1)), ``X`` = D L/(v R2) at the inlet loading, ``rise`` (loading taken up without points).
+
+    Warns when, for a wall that is saturated from the inlet on and the same X and number of points, the raised
+    diffusivity would promise more than 0.02 above the gain; ``gain`` is then the number to use.
     """
     if not (radius > 0 and length > 0 and velocity > 0 and amine > 0):
         raise ValueError("radius, length, velocity and amine must be positive")
@@ -456,9 +459,11 @@ def mixing_gain(radius, length, velocity, diffusivity, amine, wall_law, y0, poin
     f = np.sqrt(points + 1)
     raised = (lambda y: f * diffusivity(y)) if callable(diffusivity) else f * diffusivity
     x = d0 * length / (velocity * radius**2)
-    if x > X_LIMIT:
-        warnings.warn(f"D L/(v R2) = {x:.3g} is above {X_LIMIT}: the raised diffusivity can promise over 0.02 too much; "
-                      "use 'gain'", stacklevel=2)
+    wall = ConstantWall()
+    excess = wall.raised(x, f) - wall.gain(x, int(points))
+    if excess > PROMISE:
+        warnings.warn(f"D L/(v R2) = {x:.3g}: at a saturated wall the raised diffusivity promises {excess:.3f} more than "
+                      f"{int(points)} points give, over {PROMISE}; use 'gain'", stacklevel=2)
     tau = length / velocity
     base, high = WallLawTubes([wall_law] * 2, [diffusivity, raised], amine, radius, tau, grid).rise([y0, y0])
     part = WallLawTubes([wall_law], [diffusivity], amine, radius, tau / (points + 1), grid)
@@ -561,7 +566,7 @@ def mean_pressure(rate, drive, y0, v, props):
     return roots[0] - dp / 2
 
 
-def inlet_case(props_list, p_in, y0, v, points=0, pressure="inlet", grid=Grid(), extrapolate=False):
+def inlet_case(props_list, p_in, y0, v, points=0, pressure="inlet", grid=Grid(), extrapolate=False, weight="flow"):
     """Uptakes with the gas pressure falling along the module: the liquid sees the mean of inlet and outlet pressure.
 
     The uptake is computed at 0.7, 0.85 and 1.0 times ``p_in``; the logarithms are interpolated by a parabola, and the
@@ -569,7 +574,7 @@ def inlet_case(props_list, p_in, y0, v, points=0, pressure="inlet", grid=Grid(),
     Returns the rates and the mean pressures, one per entry of ``props_list``.
     """
     n, k = len(props_list), props_list[0].module.gas_molar_flow(props_list[0].c.T)
-    kw = dict(points=points, grid=grid, extrapolate=extrapolate)
+    kw = dict(points=points, grid=grid, extrapolate=extrapolate, weight=weight)
     if pressure == "mean":
         return uptake(list(props_list), np.full(n, p_in), y0, v, **kw), np.full(n, float(p_in))
     f = np.array([0.7, 0.85, 1.0])
@@ -734,6 +739,7 @@ def rule_claims(props, cases=FEW_CASES, **defect):
     q = rule_table(props, p, y, v, **defect)
     gap, i = q["gain"] - q["raised"], cases.index((5e3, 0.2, V_LOW))
     out = {"c1_gap": np.abs(gap[1]).max(), "c1_gap_largest": np.abs(gap[1]).max(),
+           "c1_gap_rel": (np.abs(gap[1]) / (q["gain"][1] - 1)).max(),
            "c2_gap1": abs(gap[0, i]), "c2_gap9": abs(gap[2, i]), "gain3_5kPa": q["gain"][1, i]}
     return out, q
 
@@ -749,15 +755,21 @@ def long_claims(props, stretch=(2.6, 5.0), **defect):
     return {"long_gap_a": gap[0].min(), "long_gap_b": gap[1].min()}, x.reshape(gap.shape), gap
 
 
-def wall_claims(props, profile="parabolic", points=3, raised="D"):
-    """C3 and the limits of the rule at a constant wall loading."""
+def wall_claims(props, profile="parabolic", points=3, raised="D", many=9):
+    """C3 and the limits of the rule at a constant wall loading.
+
+    ``gap_wall_*`` is the gain of ``points`` mixing points minus the raised factor for the module at 8.4, 16.8 and
+    33.6 mm/s; ``gap_wall9_fast`` is the same for ``many`` points at 33.6 mm/s.
+    """
     g, f = ConstantWall(profile), (points + 1) ** 0.5
     up = (lambda x: g.raised(x, f)) if raised == "D" else (lambda x: g.faster(x, points + 1))
     gap = lambda x: g.gain(x, points) - up(x)                                   # noqa: E731
+    xm = lambda v: float(props.d_cb(0.0)) * props.module.length / (v * props.module.radius**2)   # noqa: E731
+    up9 = (lambda x: g.raised(x, (many + 1) ** 0.5)) if raised == "D" else (lambda x: g.faster(x, many + 1))
     out = {"c3_raised": up(0.008), "c3_gain": g.gain(0.008, points), "c3_faster": g.faster(0.008, points + 1),
            "c3_dev": up(0.008) - 1.54,
-           "gap_wall_module": gap(float(props.d_cb(0.0)) * props.module.length
-                                  / (props.module.velocity * props.module.radius**2))}
+           "gap_wall_slow": gap(xm(V_LOW)), "gap_wall_module": gap(xm(props.module.velocity)), "gap_wall_fast": gap(xm(4 * V_LOW)),
+           "gap_wall9_fast": g.gain(xm(4 * V_LOW), many) - up9(xm(4 * V_LOW))}
     if profile == "parabolic" and raised == "D":
         for name, level in (("x_zero", 0.0), ("x_limit", -0.02)):
             roots = find_roots(lambda x: gap(x) - level, 2e-4, 0.3, n_scan=80, log=True)["roots"]
@@ -781,7 +793,8 @@ def table_claims(props, printed, pressure="inlet", f_k=1.0, extrapolate=False):
     r, pm = inlet_case(sets, 1e3, 0.0, props.module.velocity, **kw)
     r3, _ = inlet_case([base], 1e3, 0.0, props.module.velocity, points=3, **kw)
     feed = props.module.gas_molar_flow(props.c.T) * 1e3 / P_ATM
-    return {"c4_rate_dev": r[0] / printed[0] - 1, "c4_D_gap": r[1] / r[0] - printed[1], "c4_k_gap": r[2] / r[0] - printed[2],
+    fixed = uptake(base, [pm[0]] * 2, 0.0, props.module.velocity, points=[0, 3], extrapolate=extrapolate)
+    return {"t82_gain_mean_p": fixed[1] / fixed[0], "c4_rate_dev": r[0] / printed[0] - 1, "c4_D_gap": r[1] / r[0] - printed[1], "c4_k_gap": r[2] / r[0] - printed[2],
             "t82_rate": r[0], "t82_two_D": r[1] / r[0], "t82_two_k": r[2] / r[0], "t82_three": r3[0] / r[0],
             "t82_mean_p": pm[0], "removed": r[0] / feed, "removed_three": r3[0] / feed}
 
@@ -829,7 +842,9 @@ def data_claims(runs, printed_mdea, printed_mea, ratio=None, drive_loading=None)
     m = runs.props.module
     a = velocity_rule(runs.series("7.21"), runs.AMINE["7.21"], m, ratio=ratio)
     b = velocity_rule(runs.series("7.19"), runs.AMINE["7.19"], m, ratio=ratio)
-    out = {"c9_mdea_dev": np.abs(a - printed_mdea).max(), "c9_mea_dev": b.mean() - printed_mea, "c9_mea_mean": b.mean(),
+    sim = velocity_rule(runs.series("7.21", "rate_simulated_1e4_mol_s"), runs.AMINE["7.21"], m, ratio=ratio)
+    out = {"c9_mdea_dev": np.abs(a - printed_mdea).max(), "c9_mdea_sim_dev": np.abs(sim - printed_mdea).max(),
+           "mea_more_first": b[0] - 1, "mea_more_last": b[-1] - 1,
            "gain_meas_lean": velocity_rule(runs.series("7.17"), runs.AMINE["7.17"], m, ratio=ratio)[0]}
     for name, y in (("c7_fall_a", 0.068), ("c7_fall_b", 0.20)):
         d = runs.drive[runs.velocity_runs & (runs.y0 == (y if drive_loading is None else drive_loading))]
@@ -881,8 +896,12 @@ def profile_claims(props, table, state, gravities=(0.0, 1.0, -1.0)):
     return {"c12_viscosity": e[0], "c12_up": e[1], "c12_down": e[2]}, r, u
 
 
-def route_claims(props, law_props=None, profile="parabolic", two_field=None):
-    """The one-field model against the two-field model and against the eigenfunction series."""
+def route_claims(props, law_props=None, profile="parabolic", two_field=None, two_raised=None):
+    """The one-field model against the two-field model and against the eigenfunction series.
+
+    ``route_gap`` is the gain of three points at 5 kPa, loading 0.2, 8.4 mm/s; ``route_gap_raised`` the factor of the raised
+    diffusivity at 10 kPa, loading 0.4, 16.8 mm/s, the case of the largest gap between the routes.
+    """
     q = props if law_props is None else law_props
     m = props.module
     one = mixing_gain(m.radius, m.length, V_LOW, props.d_cb, props.c.amine, q.wall_law(5e3), 0.2, 3)
@@ -890,7 +909,51 @@ def route_claims(props, law_props=None, profile="parabolic", two_field=None):
     wall = mixing_gain(m.radius, x * V_LOW * m.radius**2 / d, V_LOW, d, props.c.amine, lambda y: 1e3 * (0.4 - y), 0.0, 3)
     if two_field is None:
         two_field = float((uptake(props, 5e3, 0.2, V_LOW, 3) / uptake(props, 5e3, 0.2, V_LOW))[0])
-    return {"route_gap": abs(one["gain"] - two_field), "series_gap": abs(wall["gain"] - ConstantWall(profile).gain(x))}
+    far = mixing_gain(m.radius, m.length, m.velocity, props.d_cb, props.c.amine, q.wall_law(1e4), 0.4, 3)
+    if two_raised is None:
+        two_raised = float(rule_table(props, 1e4, 0.4, m.velocity, points=(3,))["raised"][0, 0])
+    return {"route_gap": abs(one["gain"] - two_field), "route_gap_raised": abs(far["raised"] - two_raised),
+            "series_gap": abs(wall["gain"] - ConstantWall(profile).gain(x))}
+
+
+def table72_claims(factors, printed_mdea):
+    """The one-at-a-time factors of TH Table 7-2 at 90 kPa: ``factors`` maps (solution, column) to the printed entry.
+
+    ``t72_mea_am`` and ``t72_mea_cb`` are those of 15 wt% MEA; ``t72_mdea_dev`` is the largest distance of the two
+    entries of 23.5 wt% MDEA from the factor ``printed_mdea`` of both diffusivities doubled together.
+    """
+    mdea = [factors[("23.5 wt% MDEA", c)] for c in ("factor_2D_am_alone", "factor_2D_cb_alone")]
+    return {"t72_mea_am": factors[("15 wt% MEA", "factor_2D_am_alone")], "t72_mea_cb": factors[("15 wt% MEA", "factor_2D_cb_alone")],
+            "t72_mdea_dev": max(abs(q - printed_mdea) for q in mdea)}
+
+
+def fit_range(sets, p_in=1e3, y0=0.0, weight="flow", pressure="inlet", grid=Grid()):
+    """Gain of three points in the case of TH Table 8-2 (``p_in`` at the gas inlet, falling along the module) for each set.
+
+    Returns the smallest and the largest extra uptake (gain minus one) over ``sets``, and all gains.
+    """
+    v = sets[0].module.velocity
+    kw = dict(pressure=pressure, grid=grid, weight=weight)
+    with_points = inlet_case(list(sets), p_in, y0, v, points=3, **kw)[0]
+    without = inlet_case(list(sets), p_in, y0, v, **kw)[0]
+    g = with_points / without
+    return {"fit_more_min": g.min() - 1, "fit_more_max": g.max() - 1}, g
+
+
+def salting_claims(props, runs, printed=None):
+    """The checks of Results 3 for a set of constants: exponents against the author's, misses, rms and 15 % count.
+
+    All claims of ``run_claims`` are returned as well.
+
+    ``printed`` = (rate, 2 D_cb, 2 k2) of TH Table 8-2 adds the factor of the doubled diffusivity.
+    """
+    q, _, n = run_claims(props, runs)
+    margin = float(np.abs(np.abs(runs.exponents(runs.measured) - n) - 0.05).min())     # distance of the count of misses from a flip
+    out = {**q, "salt_c6_gap": q["c6_gap"], "salt_misses": q["c8_misses"], "salt_rms": q["c5_rms"], "salt_within": q["c5_within"],
+           "salt_margin": margin}
+    if printed is not None:
+        out["salt_two_D"] = table_claims(props, printed)["t82_two_D"]
+    return out
 
 
 def reuse_claims(props, radius=0.5e-3, f_k=1.0, points=3):

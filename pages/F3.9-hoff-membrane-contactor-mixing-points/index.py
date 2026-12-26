@@ -26,20 +26,18 @@
 #
 # **Catalog ID:** `F3.9` · **Structures:** `S6` · **Tier:** T1
 #
-# In a membrane contactor CO2 passes from a gas through the wall of thin tubes into an amine solution that flows laminarly, so the
-# liquid at the wall fills up while the core stays fresh. Hoff et al. (2004) advise liquid mixing points in the tubes and give no
-# number for the gain. **In this short tube (3 mm by 0.43 m) three ideal mixing points raise the CO2 uptake by about the same factor
-# as a doubled diffusivity of the amine and of the bound CO2 (within about 0.02 in our simulations, at equal gas pressure), so a
-# sensitivity table of a tube model gives the gain. Hoff's thesis (2003) prints that factor for 40 °C and fresh solution: 1.54 for
-# 15 wt% MEA (monoethanolamine) and 1.26 for 23.5 wt% MDEA (methyldiethanolamine) under 90 kPa CO2, but only 1.07 for 30 wt% MEA
-# under 1 kPa.** The cube-root law for diffusion in the liquid promises 1.59 in all three cases. At 1 kPa the measured rates point to
-# more than 1.07, up to about 1.2.
+# In a membrane contactor CO2 passes from a gas through the wall of thin tubes into an amine solution that flows laminarly, so the liquid at the wall fills up with CO2 while
+# the core stays fresh. Hoff et al. (2004) advise points in the tubes where the liquid is mixed, and give no number for the gain. **In a short tube three ideal mixing points
+# raise the CO2 uptake by about as much as doubling the diffusivities of the amine and of the bound CO2 would, so a tube model without mixing points can already tell what they are
+# worth.** For the tube of Hoff's thesis (2003) his model then gives about half as much uptake again for 15 wt% MEA (monoethanolamine) under 90 kPa of CO2, but less than a tenth
+# more for 30 wt% MEA under 1 kPa. His measured rates, all without mixing points, point to 33 % to 65 % in the first case, more when the liquid already carries more CO2, and to
+# 7 % to 12 % in the second.
 #
-# **What to do with it.** To see what N mixing points would bring, run your tube model once more with the diffusivities of the amine and
-# of the bound CO2 multiplied by $\sqrt{N+1}$. This holds for laminar flow, evenly spaced points that mix the liquid completely, and
-# tubes with $DL/(vR^2)$ below about 0.03 ($D$ that diffusivity, $L$ and $R$ the length and inner radius of the tube, $v$ the mean
-# velocity). The gain is that at a fixed gas pressure: in a long absorber the extra uptake lowers the pressure, and the gain of the whole
-# apparatus is smaller.
+# **What to do with it.** Run your tube model without mixing points twice: as it is, and with the diffusivities of the amine and of the bound CO2 (not that of free CO2) multiplied
+# by $\sqrt{N+1}$. The ratio of the two uptakes is about the gain of N mixing points: within 0.03 for up to three points and within 0.06 for nine in the cases computed here. This needs
+# laminar flow, evenly spaced points that mix the liquid completely, a reaction so fast that hardly any free CO2 is left in the core, and $DL/(vR^2)$ below about 0.03
+# ($D$ that diffusivity, $L$ and $R$ the length and inner radius of the tube, $v$ the mean velocity). In a longer tube the ratio promises too much: start the model again from the
+# mean composition at each point instead (`mixing_gain`). The gain holds at a fixed gas pressure; where the extra uptake lowers the pressure, that of the whole apparatus is smaller.
 #
 # **Terms.** A *mixing point* is a place in the tube where the liquid is mixed over its cross-section, so that it continues with one
 # uniform composition. *Bound CO2* is CO2 that has reacted with the amine and travels as ions. The *loading* $y$ is mol CO2 per mol of
@@ -112,13 +110,12 @@ def timed(name, f, *args, **kw):
 # ## Background
 #
 # Hoff, Juliussen, Falk-Pedersen and Svendsen absorbed CO2 in amine solutions inside a bundle of 28 microporous PTFE tubes, measured the
-# uptake at different CO2 pressures, liquid velocities and temperatures, and built a two-dimensional model of one tube. They found that
-# the slow step is the diffusion of the ionic reaction products from the wall into the liquid, and they conclude that the performance can
+# uptake at different CO2 pressures, liquid velocities and temperatures, and built a two-dimensional model of one tube. They found that "diffusion of the ionic reaction products is a rate-limiting factor", and they conclude that the performance can
 # be raised "by designing a membrane with liquid mixing points and thus reducing the time available for concentration gradients to build
 # up" (p. 4918). How much this brings is not said. Hoff's thesis (NTNU, 2003,
 # [hdl.handle.net/11250/248056](https://hdl.handle.net/11250/248056)), which describes the same module, runs and model in more detail, says
 # that membranes with mixing points "are not studied" and that proprietary data show "a significant increase in mass transfer
-# coefficients" (p. 12), again without a number. (Both text layers were searched for mixing, mixer, mixed, baffle, insert, entrance and
+# coefficients" (p. 12), again without a number. The commercial Kvaerner contactor has mixing points (TH p. 104). (Both text layers were searched for mixing, mixer, mixed, baffle, insert, entrance and
 # re-mix, and each hit was read.)
 #
 # The thesis does print sensitivity tables. Hoff made them to choose conditions under which reaction rate constants, or the diffusivity
@@ -179,7 +176,7 @@ def timed(name, f, *args, **kw):
 #
 # **Constants for 30 wt% MEA at 40 °C, all from the thesis:** $k_2 = 4.4\times10^8 e^{-5400/T}$ m³/(mol s) (TH Eq. 3.36, p. 35); $H$ of the unloaded solution
 # (TH Eqs. A1.19 to A1.21, p. 204) times $10^{h_A I}$ for salting out (TH Eq. 4.73, p. 64); $D_{CO_2}$ (TH Eqs. 7.25 and 7.28, pp. 136-137);
-# $D = \exp(-22.64 - 1000/T - 0.70\ln\mu)$ (TH Eq. 7.47 and Table 7-3, pp. 143-144); the viscosity $\mu(y)$ as drawn in TH Fig. 7.3 (p. 135);
+# $D = \exp(-22.64 - 1000/T - 0.70\ln\mu)$ (TH Eq. 7.47 and Table 7-3, pp. 143-144), which the author regressed on his own runs (TH p. 143; pp. 170 and 171), so the printed factors of 15 wt% MEA and MDEA are not independent of those runs and "nothing fitted" below means nothing fitted on this page; the viscosity $\mu(y)$ as drawn in TH Fig. 7.3 (p. 135);
 # $D_{gas}$ (TH Eq. 7.23, p. 136, with $P$ in kPa, which gives the printed $1.8\times10^{-5}$ m²/s of TH p. 109). Equilibrium pressure and free MEA are the
 # model curves of Fig. 3 of the paper (p. 4911).
 #
@@ -216,7 +213,7 @@ for y in (0.0, 0.2, 0.4, 0.5):
 # **The pressure of each velocity run.** The caption of TH Fig. 7.17 says 5 kPa. The overall coefficient $K_G$ of the same runs gives the driving force of each
 # (TH Eqs. 5.5 and 5.6, p. 97), and with the gas balance the mean CO2 pressure. Along three of the four series it falls while the velocity rises, so part of the effect of the velocity is hidden there.
 #
-# **Left out:** the runs at other temperatures (Figs. 9a, 10a and 11 of the paper), which vary no velocity, and the pilot tests, for which the paper gives a mean deviation only.
+# **Left out:** the runs at other temperatures (Figs. 9a, 10a and 11 of the paper), which vary no velocity, and the pilot tests, for which the paper gives a mean deviation only (TH Fig. 7.23, p. 164, draws their rates against the loading; no velocity was read from it).
 
 # %%
 RATES, SENS, OTHER, PROFILE = (load_data(f"hoff-2003-thesis-{f}.csv", page=PAGE)
@@ -257,7 +254,7 @@ for y in RUNS.loadings("7.17"):
 # - **High pressure.** For 30 wt% MEA under 90 kPa and fresh feed `newton` did not converge in every tube with these steps ($p_{eq}$ rises from about 0.1 to 40 kPa between loadings of 0.4 and 0.6); the page
 #   stays at or below 10 kPa and uses the limit of a constant wall loading above.
 #
-# Every row of the check table has to be reproduced before the first result. Its tube rows come from another discretisation (`solve_ivp` with BDF along the tube, another radial grid);
+# Every row of the check table has to be reproduced before the first result. Its tube rows come from a script with the same finite-volume form in the radius, another grid and BDF along the tube (`solve_ivp`);
 # the rows that repeat arithmetic on the data guard the transcription.
 
 # %%
@@ -302,18 +299,19 @@ B["c2_gap9_table"], B["c2_gap1_table"] = np.abs(GAP[2]).max(), np.abs(GAP[0]).ma
 rows = "".join(f"| {p / 1e3:g} | {y:g} | {v * 1e3:.1f} | {r * 1e4:.3f} | " + " | ".join(
     f"{g:.3f} / {d:.3f}" for g, d in zip(RULE["gain"][:, i], RULE["raised"][:, i])) + " |\n"
     for i, (p, y, v, r) in enumerate(zip(P, Y, V, RULE["rate"])) if p in (1e3, 5e3, 1e4))
-say("30 wt% MEA at 40 °C, constants as printed, nothing fitted. Each entry is the gain of the mixing points / the factor of the raised diffusivity.\n\n"
+say("30 wt% MEA at 40 °C, constants as printed, nothing fitted on this page. Each entry is the gain of the mixing points / the factor of the raised diffusivity.\n\n"
     "| CO2 pressure, kPa | inlet loading | velocity, mm/s | uptake, 10⁻⁴ mol/s | 1 point / $D\\sqrt2$ | 3 points / $2D$ | 9 points / $D\\sqrt{10}$ |\n"
     "|---|---|---|---|---|---|---|\n" + rows)
 say("Over all <<n:d>> cases (0.5 to 10 kPa, loadings 0, 0.2 and 0.4, two velocities) the largest gap is <<a:.3f>> for one point, <<b:.3f>> for three and <<c:.3f>> for nine. "
-    "Where the gain is small, both are small: at 1 kPa three points bring 8 to 15 %, not the <<l:.0f>> % of the cube-root law $(N+1)^{1/3}$.",
-    n=len(P), a=B["c2_gap1_table"], b=B["c1_gap"], c=B["c2_gap9_table"], l=100 * (M.CUBE - 1))
+    "Where the gain is small, both are small: at 1 kPa three points bring 8 to 15 %, not the <<l:.0f>> % of the cube-root law $(N+1)^{1/3}$. "
+    "For three points the gap is at most <<r:.1f>> % of the gain minus one, so it stays small beside the extra uptake itself.",
+    n=len(P), a=B["c2_gap1_table"], b=B["c1_gap"], c=B["c2_gap9_table"], l=100 * (M.CUBE - 1), r=100 * B["c1_gap_rel"])
 assert 1.08 <= RULE["gain"][1][P == 1e3].min() and RULE["gain"][1][P == 1e3].max() <= 1.15
 say("**The other extreme** is a wall that is saturated from the inlet on (constant wall loading): then the uptake is limited by the liquid alone. The classical eigenfunction series (Graetz) gives both factors as a function of "
-    "$X = DL/(vR^2)$. In the module at 16.8 mm/s with the $D$ of fresh 30 wt% MEA the gap for three points is <<m:.3f>>, the largest found for this tube. "
-    "Its largest value over the length is <<w:.3f>>, at $X$ = <<xw:.4f>>, on the safe side: the mixing points bring more than the raised diffusivity says. "
+    "$X = DL/(vR^2)$. In the module with the $D$ of fresh 30 wt% MEA the gap for three points is <<s:.3f>> at 8.4, <<m:.3f>> at 16.8 and <<f:.3f>> at 33.6 mm/s, and for nine points <<n:.3f>> at 33.6 mm/s. "
+    "Over all lengths the gap for three points is at most <<w:.3f>>, at $X$ = <<xw:.4f>>, on the safe side: the mixing points bring more than the raised diffusivity says. "
     "The gap changes sign at $X$ = <<x0:.4f>>, and above $X$ = <<xl:.4f>> the raised diffusivity promises over 0.02 too much.",
-    m=B["gap_wall_module"], w=B["gap_wall_max"], xw=B["x_worst"], x0=B["x_zero"], xl=B["x_limit"])
+    s=B["gap_wall_slow"], m=B["gap_wall_module"], f=B["gap_wall_fast"], n=B["gap_wall9_fast"], w=B["gap_wall_max"], xw=B["x_worst"], x0=B["x_zero"], xl=B["x_limit"])
 say("**Longer tubes with reaction.** With the module 2.6 times as long ($X$ = <<a:.3f>> to <<b:.3f>>, 8.4 mm/s, three cases at 1.1 and 5 kPa) the raised diffusivity is at most <<g:.3f>> above the gain of three points; at five times the length "
     "($X$ = <<c:.3f>> to <<d:.3f>>) at most <<h:.3f>>. The limit $X \\approx$ 0.03 of the advice comes from here and from the series, for three points; for nine points at a saturated wall the limit lies lower (at $X$ = 0.0288 the raised diffusivity is <<n9:.3f>> above the gain).",
     a=LX[0].min(), b=LX[0].max(), c=LX[1].min(), d=LX[1].max(), g=-B["long_gap_a"], h=-B["long_gap_b"], n9=CW.raised(0.0288, 10**0.5) - CW.gain(0.0288, 9))
@@ -333,7 +331,8 @@ for n, c in ((1, "C3"), (3, "C4"), (9, "C5")):
     ax[1].plot(xs, [CW.gain(x, n) for x in xs], "-", color=c, label=f"{n} point{'s' if n > 1 else ''}")
     ax[1].plot(xs, [CW.raised(x, (n + 1) ** 0.5) for x in xs], ":", color=c, lw=2)
 ax[1].plot([], [], "k:", lw=2, label="raised diffusivity")
-ax[1].axvspan(*(float(PR.d_cb(0.0)) * MOD.length / (v * MOD.radius**2) for v in (MOD.velocity, M.V_LOW)), color="0.85", label="this tube, 16.8 to 8.4 mm/s")
+ax[1].axvspan(*(float(PR.d_cb(0.0)) * MOD.length / (v * MOD.radius**2) for v in (4 * M.V_LOW, M.V_LOW)), color="0.85",
+              label=f"this tube, {M.V_LOW * 1e3:.1f} to {4 * M.V_LOW * 1e3:.1f} mm/s")
 ax[1].axvline(B["x_limit"], color="k", lw=0.8)
 ax[1].set(xscale="log", xlabel="$X = DL/(vR^2)$", ylabel="uptake over uptake without points", title="saturated wall", ylim=(0.55, 2.25))
 ax[1].legend(fontsize=8, loc="lower left", ncol=2)
@@ -341,7 +340,7 @@ fig.tight_layout()
 plt.show()
 
 # %% [markdown]
-# The right panel shows the end of the rule: past the thin vertical line, in long and thin tubes, the raised diffusivity promises too much.
+# The right panel shows the end of the rule: past the thin vertical line, in long and thin tubes, the raised diffusivity promises too much for three points.
 #
 # ### 2. The factors that the thesis prints
 
@@ -353,28 +352,32 @@ B.update(M.data_claims(RUNS, FMDEA, F15))
 G21, G19 = (M.velocity_rule(RUNS.series(f), RUNS.AMINE[f], MOD) for f in ("7.21", "7.19"))
 S21, S19 = (M.velocity_rule(RUNS.series(f, "rate_simulated_1e4_mol_s"), RUNS.AMINE[f], MOD) for f in ("7.21", "7.19"))
 lst = lambda q: ", ".join(f"{x:.2f}" for x in q)   # noqa: E731
-say("The line \"2*D\" of TH Tables 8-2 and 8-3 is the uptake with both diffusivities doubled over the uptake without (TH Eq. 7.44, p. 141, and p. 168). By Result 1 it is about the gain of three mixing points in the same tube.\n\n"
+say("The line \"2*D\" of TH Tables 8-2 and 8-3 is the uptake with both diffusivities doubled over the uptake without (TH Eq. 7.44, p. 141, and p. 168). By Result 1 it is about the gain of three mixing points in the same tube. The cube-root law $(N+1)^{1/3}$ of the paper (Eq. 47, p. 4917, for physical absorption and the instantaneous regime) promises <<c:.2f>> in all four cases; for the fast reaction regime the paper expects \"practically no dependence of liquid velocity\".\n\n"
     "| solution, CO2 pressure | printed at 25, 40, 55, 70 °C | cube-root law | gain by the velocity rule, runs measured at 40 °C | same, runs simulated by the author |\n|---|---|---|---|---|\n"
     "| 15 wt% MEA, 90 kPa | <<a>> | <<c:.2f>> | <<ga>> | <<sa>> |\n| 23.5 wt% MDEA, 90 kPa | <<b>> | <<c:.2f>> | <<gb>> | <<sb>> |\n"
     "| 30 wt% MEA, 1 kPa | <<d>> | <<c:.2f>> | no velocity runs | |\n| 23.5 wt% MDEA, 5 kPa | <<e>> | <<c:.2f>> | no velocity runs | |",
     a=lst(MEA15), b=lst(MDEA90), d=lst(MEA30), e=lst(MDEA5), c=M.CUBE, ga=lst(G19), gb=lst(G21), sa=lst(S19), sb=lst(S21))
 say("**What was measured.** No run had a mixing point. The runs varied the velocity, and by step 2 above each of the four sections takes up a quarter of what the module takes up at four times the velocity, from its own loading. "
     "The fourth and fifth columns apply this *velocity rule* to the runs at 8.4 to 33.6 mm/s (DIGITISED; inlet loadings <<l19>> for MEA and <<l21>> for MDEA, power laws in the velocity, linear between the loadings). "
-    "For MDEA the measured runs give the printed factor for fresh solution within <<m:.3f>> at each of the three loadings. For 15 wt% MEA the four series scatter around it: mean <<me:.2f>> for the printed <<f:.2f>>, with the lowest at the lowest loading. "
-    "The author's own simulated runs give <<s0:.2f>> to <<s1:.2f>>.",
-    l19=", ".join(f"{q:g}" for q in RUNS.loadings("7.19")), l21=", ".join(f"{q:g}" for q in RUNS.loadings("7.21")),
-    m=B["c9_mdea_dev"], me=B["c9_mea_mean"], f=F15, s0=S19.min(), s1=S19.max())
+    "For 15 wt% MEA the four measured series rise with the inlet loading, <<g19>> (in the order of the loadings), for the printed <<f:.2f>> of fresh solution; the author's simulated runs give <<s0:.2f>> to <<s1:.2f>>. "
+    "For MDEA the measured runs give <<m0:.2f>> to <<m1:.2f>> (within <<m:.3f>> of the printed <<fm:.2f>>), the author's simulated runs <<t0:.2f>> to <<t1:.2f>> (within <<ms:.3f>>). "
+    "This is no independent test of the printed factors: Hoff fitted the diffusivity of his model to runs under these conditions (TH p. 143, pp. 170 and 171). Nothing is fitted on this page.",
+    l19=", ".join(f"{q:g}" for q in RUNS.loadings("7.19")), l21=", ".join(f"{q:g}" for q in RUNS.loadings("7.21")), g19=lst(G19), f=F15, s0=S19.min(), s1=S19.max(),
+    m0=G21.min(), m1=G21.max(), m=B["c9_mdea_dev"], fm=FMDEA, t0=S21.min(), t1=S21.max(), ms=B["c9_mdea_sim_dev"])
 say("Do not read the ratio of the uptakes at $4v$ and $v$ itself as the gain of three points: it leaves out that each section starts with more CO2. In a tube with a saturated wall at $X$ = 0.008 it is <<v:.2f>>, where three mixing points give <<g:.2f>> and a doubled diffusivity <<d:.2f>>. "
     "The printed <<f:.2f>> for 15 wt% MEA is that of a saturated wall; $X$ = 0.008 is CHOSEN for it, since the page has no viscosity for 15 wt% MEA, and the factor of the doubled diffusivity moves from <<lo:.2f>> to <<hi:.2f>> between $X$ = 0.004 and 0.03.",
     v=B["c3_faster"], g=B["c3_gain"], d=B["c3_raised"], f=F15, lo=CW.raised(0.004), hi=CW.raised(0.03))
-_am, _cb = (printed("15 wt% MEA", 90, col=c, table=OTHER) for c in ("factor_2D_am_alone", "factor_2D_cb_alone"))
-say("**A table has to double both diffusivities.** TH Table 7-2 (p. 142) doubles them one at a time for the same case, and prints <<a:.2f>> for the amine alone and <<b:.2f>> for the bound CO2 alone. Neither is the gain of three points.", a=_am, b=_cb)
+_t72 = {(sol, c): printed(sol, 90, col=c, table=OTHER) for sol in ("15 wt% MEA", "23.5 wt% MDEA") for c in ("factor_2D_am_alone", "factor_2D_cb_alone")}
+B.update(M.table72_claims(_t72, FMDEA))
+say("**A table has to double both diffusivities.** TH Table 7-2 (p. 142) doubles them one at a time. For 15 wt% MEA at 40 °C it prints <<a:.2f>> for the amine and <<b:.2f>> for the bound CO2, against <<f:.2f>> for both together in Table 8-3. "
+    "For 23.5 wt% MDEA it prints <<c:.2f>> for each, the same as Table 8-3 for both together (<<g:.2f>>).",
+    a=_t72[("15 wt% MEA", "factor_2D_am_alone")], b=_t72[("15 wt% MEA", "factor_2D_cb_alone")], f=F15, c=_t72[("23.5 wt% MDEA", "factor_2D_am_alone")], g=FMDEA)
 
 # %% [markdown]
 # ### 3. The author's model rebuilt from the printed constants
 
 # %%
-B.update({k: v for k, v in W82.items() if k in ("c4_rate_dev", "c4_D_gap", "c4_k_gap", "t82_rate", "t82_two_D", "t82_two_k", "t82_three", "removed", "removed_three")})
+B.update({k: v for k, v in W82.items() if k in ("c4_rate_dev", "c4_D_gap", "c4_k_gap", "t82_rate", "t82_two_D", "t82_two_k", "t82_three", "removed", "removed_three", "t82_gain_mean_p")})
 MEAN82 = timed("Table 8-2", M.table_claims, PR, T82, pressure="mean")
 b, MODEL, NMOD = timed("runs", M.run_claims, PR, RUNS)
 B.update(b)
@@ -382,13 +385,18 @@ AT5 = timed("runs", M.run_claims, PR, RUNS, 5e3)[0]
 SIM = RUNS.score(RUNS.simulated)
 B["paper_rms"], B["paper_within"] = SIM["rms"], SIM["within"]
 NMEAS, NSIM = RUNS.exponents(RUNS.measured), RUNS.exponents(RUNS.simulated)
-say("**Table 8-2, 30 wt% MEA, 40 °C, fresh solution.** The table gives a CO2 pressure of 1 kPa without saying where; read as the pressure at the gas inlet, with 3 m³/h of gas and 0.2 L/min of liquid (base case, not stated for the table), the mean is <<pm:.2f>> kPa.\n\n"
+TER, H4 = PR.with_(rate_law="termolecular"), PR.with_(salting=0.055 + 0.043 + 0.073 + 0.021 - 0.019)     # the second: Eq. 4.75 as printed, all four ions
+TERS, HS = timed("runs", M.salting_claims, TER, RUNS), timed("runs", M.salting_claims, H4, RUNS, T82)
+B.update({k: HS[k] for k in ("salt_c6_gap", "salt_misses", "salt_margin")})
+C6_WINDOW = 0.03                                    # CHOSEN: exponents against the author's simulation
+say("**Table 8-2, 30 wt% MEA, 40 °C, fresh solution.** The table gives a CO2 pressure of 1 kPa without saying where; read as the pressure at the gas inlet, with 3 m³/h of gas and 0.2 L/min of liquid (base case; the table does not state the flows, and Fig. 8.3 on TH p. 172 has 0.200 L/min for its MDEA case at 298 K), the mean is <<pm:.2f>> kPa.\n\n"
     "| | printed | this page |\n|---|---|---|\n| uptake, 10⁻⁴ mol/s | <<a:.2f>> | <<b:.3f>> |\n| both diffusivities doubled | <<c:.2f>> | <<d:.3f>> |\n| $k_2$ doubled | <<e:.2f>> | <<f:.3f>> |\n| three mixing points | | <<g:.3f>> |\n\n"
     "Read as the mean pressure, 1 kPa gives an uptake <<mr:.0f>> % above the printed one and <<md:.3f>> for the doubled diffusivities, so the printed 1.07 lies between the two readings. The module takes out <<r:.0f>> % of the CO2 of the gas in this case, and <<r3:.0f>> % with three mixing points: the pressure falls along the gas path, "
-    "and the gain in the apparatus, <<g:.3f>>, is smaller than the <<h:.3f>> at a fixed 1 kPa.",
+    "and the gain in the apparatus, <<g:.3f>>, is smaller than the <<h:.3f>> at a fixed 1 kPa. At a fixed <<pm:.2f>> kPa, the mean here, it is <<fx:.3f>>, so <<sh:.0f>> % of the difference is the lower pressure itself.",
     mr=100 * MEAN82["c4_rate_dev"], md=MEAN82["t82_two_D"], pm=W82["t82_mean_p"] / 1e3, a=T82[0] * 1e4, b=B["t82_rate"] * 1e4, c=T82[1], d=B["t82_two_D"], e=T82[2], f=B["t82_two_k"], g=B["t82_three"],
-    r=100 * B["removed"], r3=100 * B["removed_three"], h=RULE["gain"][1, M.RULE_CASES.index((1e3, 0.0, MOD.velocity))])
-say("**The 32 runs of 30 wt% MEA (DIGITISED).** With nothing fitted the root-mean-square of ln(model/measured) is <<a:.3f>>, with the model on average <<m:.0f>> % high; the author's own simulated points give <<b:.3f>>. "
+    r=100 * B["removed"], r3=100 * B["removed_three"], h=RULE["gain"][1, M.RULE_CASES.index((1e3, 0.0, MOD.velocity))],
+    fx=W82["t82_gain_mean_p"], sh=100 * (RULE["gain"][1, M.RULE_CASES.index((1e3, 0.0, MOD.velocity))] - W82["t82_gain_mean_p"]) / (RULE["gain"][1, M.RULE_CASES.index((1e3, 0.0, MOD.velocity))] - B["t82_three"]))
+say("**The 32 runs of 30 wt% MEA (DIGITISED).** With nothing fitted on this page the root-mean-square of ln(model/measured) is <<a:.3f>>, with the model on average <<m:.0f>> % high; the author's own simulated points give <<b:.3f>>. "
     "Within 15 % of the measurement, the band the paper names for its model (p. 4918), lie <<n:d>> of 32 runs here and <<k:d>> of 32 for the author's points. So the rebuilt model is the poorer one for the level of the uptake. What the gain depends on is how the uptake changes with the velocity:\n\n"
     "| inlet loading | exponent of the velocity, measured | author's simulation | this page | measured minus this page |\n|---|---|---|---|---|\n<<rows>>",
     a=B["c5_rms"], m=100 * (np.exp(B["c5_mean"]) - 1), b=B["paper_rms"], n=B["c5_within"], k=B["paper_within"],
@@ -397,6 +405,12 @@ say("The exponents of this page follow the author's simulation within <<g:.3f>>.
     "The low exponents at 0.068 and 0.20 come partly from the CO2 pressure: the driving force falls by <<fa:.1f>> and <<fb:.1f>> % from the first to the last velocity of these series (by <<fc:.1f>> % at 0.29, where the measured exponent is high). At one pressure of 5 kPa for all velocity runs the model gives <<n5>> for the four series.",
     g=B["c6_gap"], c=B["c8_2"], cs=NMEAS[2] - NSIM[2], fa=100 * B["c7_fall_a"], fb=100 * B["c7_fall_b"],
     fc=100 * M.data_claims(RUNS, FMDEA, F15, drive_loading=0.29)["c7_fall_a"], n5=", ".join(f"{a - q:.3f}" for a, q in zip(NMEAS, (AT5[f"c8_{i}"] for i in range(4)))))
+say("**Salting out.** The baseline of this section is the printed constants with the salting out of the carbamate pair ($h_A$ = 0.079 L/mol, CHOSEN). With Eq. 4.75 as printed, which adds bicarbonate and carbonate (0.173 L/mol), "
+    "two verdicts above change: the exponents differ from the author's by up to <<g4:.3f>> instead of <<g0:.3f>>, beyond the window of <<w:.2f>>, and <<m4:d>> of the 4 series miss instead of <<m0:d>>. "
+    "The other numbers move as follows: rms <<r4:.3f>> instead of <<r0:.3f>>, <<n4:d>> of 32 runs within 15 % instead of <<n0:d>>, and <<d4:.3f>> instead of <<d0:.3f>> for the doubled diffusivities of Table 8-2. "
+    "With the termolecular rate law (page `C2.24`) and the baseline salting out, <<mt:d>> of the 4 series miss.",
+    g4=HS["salt_c6_gap"], g0=B["c6_gap"], w=C6_WINDOW, m4=HS["salt_misses"], m0=B["c8_misses"], r4=HS["salt_rms"], r0=B["c5_rms"], n4=HS["salt_within"], n0=B["c5_within"],
+    d4=HS["salt_two_D"], d0=B["t82_two_D"], mt=TERS["salt_misses"])
 
 # %%
 fig, ax = plt.subplots(1, 2, figsize=(11, 4.3))
@@ -407,7 +421,7 @@ ax[0].loglog(RUNS.measured * 1e4, RUNS.simulated * 1e4, "x", color="0.4", label=
 q = np.array([0.1, 6])
 ax[0].loglog(q, q, "k-", lw=0.8)
 ax[0].fill_between(q, 0.85 * q, 1.15 * q, color="0.9", label="15 %")
-ax[0].set(xlabel="measured uptake, 10⁻⁴ mol/s", ylabel="computed uptake, 10⁻⁴ mol/s", title="30 wt% MEA, nothing fitted (DIGITISED data)")
+ax[0].set(xlabel="measured uptake, 10⁻⁴ mol/s", ylabel="computed uptake, 10⁻⁴ mol/s", title="30 wt% MEA, nothing fitted on this page (DIGITISED data)")
 ax[0].legend(fontsize=8)
 for y, c in zip(RUNS.loadings("7.17"), ("C0", "C1", "C2", "C3")):
     j = k & (RUNS.y0 == y)
@@ -422,7 +436,6 @@ plt.show()
 # ### 4. Where the gas leaves and where it enters
 
 # %%
-TER, H4 = PR.with_(rate_law="termolecular"), PR.with_(salting=0.055 + 0.043 + 0.073 + 0.021 - 0.019)
 FITS = []
 for base, start in ((PR, (1.4, 0.6)), (TER, (1.6, 0.6)), (H4, (1.9, 0.6)), (PR, (None, 0.7)), (PR, (0.8, None))):    # None: the factor stays 1
     f, e = timed("refits", M.refit, base, RUNS.p, RUNS.y0, RUNS.v, RUNS.measured, start=start)
@@ -436,25 +449,28 @@ MAIN = [0, 1, 3, 4]                    # the sets of the claims: printed constan
 b, GE, DE = timed("ends", M.end_claims, SETS, use=MAIN)
 B.update(b)
 X100 = timed("ends", M.end_claims, [SETS[i] for i in MAIN], 100)[0]     # reaction and membrane a hundred times faster
-RM = [B["c5_rms"]] + [RUNS.score(timed("runs", RUNS.model, q, grid=M.Grid(cells=64)))["rms"] for q in (TER, H4)] + [f[2] for f in FITS]
+RM = [B["c5_rms"], TERS["salt_rms"], HS["salt_rms"]] + [f[2] for f in FITS]
 B["low_max_value"], B["low_min_value"], B["high_min_value"], B["high_max_value"] = (B[k] for k in ("c10_low_max", "c10_low_min", "c10_high_min", "c10_high_max"))
 FLOOR = lambda r: (1 - RUNS.pressure_slopes(r)[:, 0]) / 3   # noqa: E731
-say("How large is the gain at the two ends of a flue-gas absorber? The paper names 5.5 vol% CO2 and 80 % removal for its pilot tests (p. 4918), hence about 1.1 kPa where the gas leaves; the page takes 1.1 and 5 kPa (CHOSEN). "
+say("How large is the gain at the two ends of a flue-gas absorber? The paper names 5.5 vol% CO2 and 80 % removal for its pilot tests (p. 4918), hence about 1.1 kPa where the gas leaves; the page takes 1.1 and 5 kPa (CHOSEN), both at the inlet loading 0.2 (CHOSEN), so that only the pressure changes. "
     "The answer depends on constants that the measurements test, so the table also has sets that were fitted to the 32 runs: a factor on the wall conductance $\\sqrt{k\\,D_{CO_2}}/H$, a factor on $D$, or both. "
     "The termolecular rate law is that of Aboudheir et al. (2003), page `C2.24`. Gain of three points / factor of the doubled diffusivity:\n\n"
     "| constants | factors (wall, $D$) | rms of ln uptake, 32 runs | 1 kPa, loading 0, 16.8 mm/s | 1.1 kPa, loading 0.2, 8.4 mm/s | 5 kPa, loading 0.2, 8.4 mm/s |\n|---|---|---|---|---|---|\n<<rows>>",
     rows="\n".join(f"| {n} | {f[0]:.2f}, {f[1]:.2f} | {e:.3f} | " + " | ".join(f"{g:.3f} / {d:.3f}" for g, d in zip(GE[:, i], DE[:, i])) + " |"
                    for i, (n, f, e) in enumerate(zip(NAMES, FACT, RM))))
 say("Three points bring <<a:.0f>> to <<b:.0f>> % at 1.1 kPa and <<c:.0f>> to <<d:.0f>> % at 5 kPa over the four main sets (printed constants and two fitted factors, both rate laws), and in each set the gain at 5 kPa is larger, by <<e:.2f>> or more. "
-    "In mol/s they bring <<r0:.1f>> to <<r1:.1f>> times as much at 5 kPa as at 1.1 kPa. With the rate constant and the membrane coefficient a hundred times larger the model gives <<x0:.0f>> to <<x1:.0f>> % at 1.1 kPa: what keeps the gain small at low pressure is the resistance of the reaction layer and the membrane, on which mixing the liquid has no effect. "
+    "With the rate constant and the membrane coefficient a hundred times larger the model gives <<x0:.0f>> to <<x1:.0f>> % at 1.1 kPa: what keeps the gain small at low pressure is the resistance of the reaction layer and the membrane, on which mixing the liquid has little direct effect. "
     "The trend with the pressure is the author's own result: diffusion of the ionic products controls \"for all conditions except at very low partial pressures\" (TH p. 181). The numbers for the gain are added here.",
     a=100 * (B["c10_low_min"] - 1), b=100 * (B["c10_low_max"] - 1), c=100 * (B["c10_high_min"] - 1), d=100 * (B["c10_high_max"] - 1), e=np.floor(100 * B["c10_difference"]) / 100,
-    r0=B["extra_min"], r1=B["extra_max"], x0=100 * (X100["c10_low_min"] - 1), x1=100 * (X100["c10_low_max"] - 1))
+    x0=100 * (X100["c10_low_min"] - 1), x1=100 * (X100["c10_low_max"] - 1))
 
 # %% [markdown]
 # ### 5. What the measurements say about the low pressures
 
 # %%
+GOOD = [i for i, e in enumerate(RM) if e < 0.1]          # the sets that come closest to the 32 runs
+FR = timed("ends", M.fit_range, [SETS[i] for i in GOOD])[0]
+B.update(FR)
 F_M, F_0, F_2, F_5 = FLOOR(RUNS.measured), FLOOR(MODEL), *(FLOOR(timed("runs", RUNS.model, SETS[i], grid=M.Grid(cells=64))) for i in (3, 4))
 F_S = FLOOR(RUNS.simulated)
 B["floor_measured"] = F_M[0]
@@ -465,36 +481,29 @@ say("No velocity was varied at 1 kPa. The pressure runs give an indirect answer.
                    for i, y in enumerate(RUNS.loadings("7.16"))))
 _n = np.log((RUNS.p[~k][1] / RUNS.p[~k][0]))
 say("In <<n:d>> of 4 series the measured value is above that of the printed constants; at the lowest loading it is <<a:.3f>> against <<b:.3f>>. Two uptakes with independent errors of 5 % would move it by <<s:.3f>>, so this one pair is <<z:.1f>> such errors away; the fourth series (loading 0.4) differs by <<m:.3f>> only. "
-    "The author notes the same thing: the model overpredicts the effect of the pressure, \"especially at low loading\" (TH p. 159). So the runs speak for a gain at 1 kPa above that of the printed constants. The sets that come closest to the 32 runs (rms below 0.1) give <<lo:.2f>> to <<hi:.2f>> at 1 kPa for fresh solution and <<lo2:.2f>> to <<hi2:.2f>> at 1.1 kPa and a loading of 0.2; "
-    "a factor on the wall conductance alone lowers the gain, but leaves an rms of <<e:.2f>>.",
+    "The author writes that his model \"seems to give a slight overprediction of the effect of increasing CO2 partial pressure in the MEA-system, especially at low loading\" (TH p. 159), and that the reason \"is not clear, but it may be related to the equilibrium model through the free CO2 solubility\" (p. 160). "
+    "So the runs speak for a gain at low pressure above that of the printed constants. The sets that come closest to the 32 runs (rms below 0.1) give <<lo2:.2f>> to <<hi2:.2f>> at 1.1 kPa and a loading of 0.2. "
+    "For the case of TH Table 8-2 itself (1 kPa at the gas inlet, falling along the module) the same sets give <<lo:.2f>> to <<hi:.2f>>, the printed constants <<pc:.3f>> and the thesis <<th:.2f>>. "
+    "A factor on the wall conductance alone lowers the gain, but leaves an rms of <<e:.2f>>.",
     n=B["floor_above"], a=F_M[0], b=F_0[0], s=np.hypot(0.05, 0.05) / 3 / _n, z=(F_M[0] - F_0[0]) / (np.hypot(0.05, 0.05) / 3 / _n), m=F_M[3] - F_0[3],
-    lo=GE[0][np.array(RM) < 0.1].min(), hi=GE[0][np.array(RM) < 0.1].max(), lo2=GE[1][np.array(RM) < 0.1].min(), hi2=GE[1][np.array(RM) < 0.1].max(), e=RM[-1])
+    lo=1 + FR["fit_more_min"], hi=1 + FR["fit_more_max"], pc=B["t82_three"], th=F30, lo2=GE[1][GOOD].min(), hi2=GE[1][GOOD].max(), e=RM[-1])
 
 # %% [markdown]
 # ### 6. Limits
 
 # %%
 STATE = timed("velocity profile", M.outlet_profile, PR)
-b, RP, UP = M.profile_claims(PR, PROFILE, STATE)
+b = M.profile_claims(PR, PROFILE, STATE)[0]
 B.update(b)
 _u = timed("spacing", M.uptake, PR, 5e3, 0.2, M.V_LOW, 3, places=(0.1, 0.2, 0.3))[0]
 B["uneven"] = _u / RULE["rate"][M.RULE_CASES.index((5e3, 0.2, M.V_LOW))]
 say("- **Spacing.** Points at 0.1, 0.2 and 0.3 of the length give <<u:.2f>> where even spacing gives <<e:.2f>> (5 kPa, loading 0.2, 8.4 mm/s).\n"
     "- **Ideal points.** Real ones mix in part, take room and cost pressure. None of this is in the model.\n"
     "- **Gas pressure.** The gains hold at a fixed pressure; Result 3 shows the size of the effect for the short module.\n"
-    "- **Gravity.** Bound CO2 makes the liquid at the wall heavier. In an upright tube this would change the velocity profile. The flow calculation of the thesis (TH Fig. 7.14, p. 156, DIGITISED) agrees with the viscosity gradient alone (rms <<v:.3f>> of the ratio to the parabola) and not with the weight added for liquid flowing up "
-    "(<<up:.2f>>) or down (<<dn:.2f>>), so the weight along the tube was probably not in it. Its pressure and loading are not stated; the page takes 5 kPa and 0.1 (CHOSEN). The leanest velocity series, where the weight would matter most, follows the parabolic model: measured over computed uptake is <<l0:.3f>> to <<l1:.3f>> at the four velocities. "
-    "Fig. 7 of the paper (p. 4915) draws the module upright with the liquid entering at the bottom; no sentence says how it stood. The rule is not tested for tubes in which the weight matters.",
-    u=B["uneven"], e=B["gain3_5kPa"], v=B["c12_viscosity"], up=B["c12_up"], dn=B["c12_down"], l0=B["lean_low"], l1=B["lean_high"])
-
-# %%
-fig, ax = plt.subplots(figsize=(5.6, 3.8))
-ax.plot(PROFILE.r_mm, PROFILE.ratio_to_parabola, "k*", label="thesis, flow calculation (DIGITISED)")
-for u, l, s in zip(UP, ("viscosity gradient alone", "with weight, flow up", "with weight, flow down"), ("-", "--", ":")):
-    ax.plot(PROFILE.r_mm, u, s, label=l)
-ax.set(xlabel="radius, mm", ylabel="velocity over parabola", title="30 wt% MEA, 25 mm/s")
-ax.legend(fontsize=8)
-plt.show()
+    "- **Gravity.** The paper (p. 4913) and the thesis (TH pp. 155 and 181) report a flow calculation with the viscosity and density gradients of the liquid and find a negligible deviation from the parabolic profile; the page uses the parabola too. "
+    "A force balance of this page (5 kPa, inlet loading 0.1, both CHOSEN; the sources do not state them for their calculation) agrees with the profile drawn in TH Fig. 7.14 (p. 156, DIGITISED) when it has the viscosity gradient alone (rms <<v:.3f>> of the ratio to the parabola). "
+    "With the weight of the absorbed CO2 along an upright tube added, it differs from it by <<up:.2f>> (liquid flowing up) or <<dn:.2f>> (down). The reason for the difference is not established. The rule is not tested for tubes in which the weight changes the flow.",
+    u=B["uneven"], e=B["gain3_5kPa"], v=B["c12_viscosity"], up=B["c12_up"], dn=B["c12_down"])
 
 # %% [markdown]
 # ## Validation
@@ -506,15 +515,17 @@ plt.show()
 _ref = float(_tab.set_index("name").value["rate_5kPa_y0.2_v16.8"])
 b, NG, KG = timed("ladders", M.ladder_claims, PR, reference=_ref)
 B.update(b)
-B.update(timed("routes", M.route_claims, PR, two_field=RULE["gain"][1, M.RULE_CASES.index((5e3, 0.2, M.V_LOW))]))
-say("| check (5 kPa, loading 0.2) | result | window (CHOSEN before the run, planning values known) |\n|---|---|---|\n"
+B.update(timed("routes", M.route_claims, PR, two_field=RULE["gain"][1, M.RULE_CASES.index((5e3, 0.2, M.V_LOW))],
+               two_raised=RULE["raised"][1, M.RULE_CASES.index((1e4, 0.4, MOD.velocity))]))
+say("| check (5 kPa, loading 0.2, unless stated) | result | window (CHOSEN before the run, planning values known) |\n|---|---|---|\n"
     "| order in the cells, 32, 64, 128 | <<a:.3f>> | 1.9 to 2.1 |\n| order in the steps, 30, 60, 120, without extrapolation | <<b:.3f>> | 0.9 to 1.1 |\n"
     "| limit of the grids against the check script (BDF, other grid) | <<c:.1e>> relative | below 1e-3 |\n"
     "| tighter `newton` tolerance (1e-12 for 1e-9) | below 1e-9 relative (here <<d:.0e>>) | below 1e-9 |\n"
-    "| gain of three points, one field with a wall law against two fields | <<e:.1e>> | below 2e-3 |\n"
+    "| gain of three points, one field with a wall law against two fields (8.4 mm/s) | <<e:.1e>> | below 2e-3 |\n"
+    "| factor of the raised diffusivity, the same two routes (10 kPa, loading 0.4, 16.8 mm/s) | <<r:.1e>> | below 5e-3 |\n"
     "| gain at a saturated wall, `WallLawTubes` against the eigenfunction series | <<f:.1e>> | below 1e-3 |\n\n"
     "Rise of the loading on the three grids: <<g>>; with the three step numbers: <<h>>. The finest differences, <<i:.0e>> and <<j:.0e>>, are far above the effect of the solver tolerance.",
-    a=B["c11_grid"], b=B["c11_steps"], c=B["c11_limit_gap"], d=B["c11_solver"], e=B["route_gap"], f=B["series_gap"], g=", ".join(f"{q:.6f}" for q in NG), h=", ".join(f"{q:.6f}" for q in KG),
+    a=B["c11_grid"], b=B["c11_steps"], c=B["c11_limit_gap"], d=B["c11_solver"], e=B["route_gap"], r=B["route_gap_raised"], f=B["series_gap"], g=", ".join(f"{q:.6f}" for q in NG), h=", ".join(f"{q:.6f}" for q in KG),
     i=NG[2] - NG[1], j=KG[2] - KG[1])
 _cmp = []
 for i, (p, y, v) in enumerate(M.RULE_CASES):
@@ -537,9 +548,9 @@ say("The one-field model replaces the reaction layer by its thin-layer uptake $(
 # ## Reuse
 #
 # - **In practice:** for 30 wt% MEA in this tube (40 °C, 8.4 mm/s, loading 0.2) three ideal mixing points raise the uptake by about 30 to 45 % at 5 kPa, but by about 10 to 20 % at 1.1 kPa (Results 4), where the cube-root law would promise 59 %. Compare that with the cost and the pressure drop of the points, which the page does not know.
-# - **Reading a published sensitivity table:** take the factor for *both* diffusivities doubled, amine and bound CO2, not that of free CO2. It is the gain of three points for that tube, flow and pressure. For another number of points the diffusivity has to be raised by $\sqrt{N+1}$.
+# - **Reading a published sensitivity table:** take the factor for *both* diffusivities doubled, amine and bound CO2, not that of free CO2. It is about the gain of three points for that tube, flow and pressure. For another number of points the diffusivity has to be raised by $\sqrt{N+1}$.
 # - **Your own tube:** `mixing_gain(radius, length, velocity, diffusivity, amine, wall_law, y0, points)` in `model.py` returns the gain with the points (`gain`), with the raised diffusivity (`raised`) and $X$. `wall_law` is the uptake in mol/(m² s) as a function of the wall loading at your CO2 pressure;
-#   `Properties.wall_law(p, radius, wall)` is that of 30 wt% MEA at 40 °C. It warns above $X$ = 0.0288, where `gain` is the one to use, and stops at a velocity that is not positive, less than one point, an inlet loading outside `y_range` (0 to 0.5 for the MEA curves), or a solution that would give off CO2.
+#   `Properties.wall_law(p, radius, wall)` is that of 30 wt% MEA at 40 °C. It warns when, at a saturated wall of the same $X$ and number of points, the raised diffusivity would promise over 0.02 more than the points give (for three points above $X$ = 0.0288), where `gain` is the one to use, and stops at a velocity that is not positive, less than one point, an inlet loading outside `y_range` (0 to 0.5 for the MEA curves), or a solution that would give off CO2.
 #   For another amine give its own `wall_law`, `diffusivity` and `y_range`; that was not tried here with real constants.
 # - **A gas that is depleted:** use the function per piece of the absorber with the local pressure and solve the gas balance around it, as `inlet_case` does for one module with a mean pressure.
 # - **What the page does not know:** the gain of a real mixing point, turbulent flow, temperatures other than 40 °C except for the printed factors, uneven mixing, and the velocities and pressure drop that a design with inserts would need.
@@ -563,13 +574,12 @@ def tube(**change):
     return M.mixing_gain(**{**kw, **change}, grid=M.Grid(cells=32, steps=20))
 
 
-for label, change in (("inlet loading 0", dict(y0=0.0)), ("inlet loading 0.5, 10 kPa", dict(y0=0.5, wall_law=PR.wall_law(1e4))), ("30 points", dict(points=30))):
-    q = tube(**change)
-    print(f"{label:<28} gain {q['gain']:.3f}, raised {q['raised']:.3f}, X {q['X']:.4f}")
-with warnings.catch_warnings(record=True) as told:
-    warnings.simplefilter("always")
-    q = tube(radius=0.5e-3, wall_law=PR.wall_law(5e3, 0.5e-3))
-    print(f"{'1 mm tube of 0.43 m':<28} gain {q['gain']:.3f}, raised {q['raised']:.3f}, X {q['X']:.4f}; warning: {told[-1].message}")
+for label, change in (("inlet loading 0", dict(y0=0.0)), ("inlet loading 0.5, 10 kPa", dict(y0=0.5, wall_law=PR.wall_law(1e4))), ("30 points", dict(points=30)),
+                      ("1 mm tube of 0.43 m", dict(radius=0.5e-3, wall_law=PR.wall_law(5e3, 0.5e-3)))):
+    with warnings.catch_warnings(record=True) as told:
+        warnings.simplefilter("always")
+        q = tube(**change)
+    print(f"{label:<28} gain {q['gain']:.3f}, raised {q['raised']:.3f}, X {q['X']:.4f}" + "".join(f"; warning: {w.message}" for w in told))
 for change in (dict(velocity=-0.01), dict(points=0), dict(y0=0.6), dict(y0=0.45, wall_law=PR.wall_law(100.0))):
     try:
         tube(**change)
@@ -588,30 +598,33 @@ _e = np.abs(np.abs(np.r_[MODEL, RUNS.simulated] / np.tile(RUNS.measured, 2) - 1)
 _m = np.abs(np.abs(NMEAS - NMOD) - 0.05).min()
 SPEC = {
     "c1_gap": CH(hi=0.03, note="three points against the doubled diffusivity, 30 cases"), "c1_gap_largest": V_(1e-2),
+    "c1_gap_rel": CH(hi=0.05, note="gap of three points over the gain minus one, 30 cases"),
     "c2_gap1": CH(hi=0.02, note="one point, 5 kPa, loading 0.2"), "c2_gap9": CH(hi=0.05, note="nine points, same case"),
     "gain3_5kPa": V_(2e-3), "long_gap_a": V_(1e-2), "long_gap_b": V_(1e-2),
-    "gap_wall_module": V_(1e-3), "gap_wall_max": V_(1e-3), "x_zero": V_(1e-3), "x_limit": V_(1e-3),
+    "gap_wall_slow": V_(1e-3), "gap_wall_module": V_(1e-3), "gap_wall_fast": V_(1e-3), "gap_wall9_fast": V_(1e-3), "gap_wall_max": V_(1e-3), "x_zero": V_(1e-3), "x_limit": V_(1e-3),
     "c3_dev": CH(-0.02, 0.02, "doubled D at a saturated wall, X 0.008, minus the printed 1.54"),
     "c3_raised": V_(1e-5), "c3_gain": V_(1e-5), "c3_faster": V_(1e-5), "cube_root": V_(1e-9),
     "print_mea15": V_(1e-9), "print_mdea": V_(1e-9), "print_mea30": V_(1e-9),
-    "c4_rate_dev": CH(-0.05, 0.05, "Table 8-2, uptake"), "c4_D_gap": CH(-0.03, 0.03, "Table 8-2, doubled D"), "c4_k_gap": CH(-0.03, 0.03, "Table 8-2, doubled k2"),
+    "c4_rate_dev": CH(-0.05, 0.05, "Table 8-2, uptake"), "c4_D_gap": CH(-0.03, 0.03, "Table 8-2, doubled D"), "c4_k_gap": CH(-0.03, 0.03, "Table 8-2, doubled k2"), "t82_gain_mean_p": V_(2e-3),
     "t82_three": V_(1e-3), "removed": V_(5e-3),
-    "c5_rms": CH(hi=0.20, note="32 DIGITISED runs, nothing fitted"), "c5_rms_value": V_(1e-3),
+    "c5_rms_value": V_(1e-3),
     "c5_within": ("exact", dict(margin=_e[:32].min(), min_margin=1e-4, note="of 32 DIGITISED runs within 15 %")),
-    "c6_gap": CH(hi=0.03, note="exponents against the author's simulation, DIGITISED"),
+    "c6_gap": CH(hi=C6_WINDOW, note="exponents against the author's simulation, DIGITISED"),
     "c7_fall_a": CH(0.05, note="fall of the driving force, loading 0.068, DIGITISED"), "c7_fall_b": CH(0.05, note="the same, loading 0.20"),
     "c8_0": V_(1e-2, 2e-3), "c8_1": V_(1e-2, 2e-3), "c8_2": V_(1e-2, 2e-3), "c8_3": V_(1e-2, 2e-3),
     "c8_misses": ("exact", dict(margin=_m, min_margin=5e-3, note="of 4 series, exponent off by more than 0.05; a MISS")),
-    "c9_mdea_dev": CH(hi=0.03, note="velocity rule on DIGITISED runs against the printed factor"), "c9_mea_dev": CH(-0.10, 0.10, "mean of four series"), "c9_mea_mean": V_(1e-4),
-    "c10_low_min": CH(1.08, 1.25, "gain at 1.1 kPa, four sets"), "c10_low_max": CH(1.08, 1.25, "the same, largest"),
-    "c10_high_min": CH(1.25, 1.47, "gain at 5 kPa, four sets"), "c10_high_max": CH(1.25, 1.47, "the same, largest"),
+    "c9_mdea_dev": CH(hi=0.03, note="velocity rule on DIGITISED runs against the printed factor"), "c9_mdea_sim_dev": V_(1e-2),
+    "mea_more_first": V_(2e-3), "mea_more_last": V_(2e-3), "fit_more_min": V_(1e-2), "fit_more_max": V_(1e-2),
     "c10_difference": CH(0.10, note="gain at 5 kPa minus that at 1.1 kPa, least of four sets"),
-    "low_min_value": V_(2e-3), "low_max_value": V_(2e-3), "high_min_value": V_(2e-3), "high_max_value": V_(2e-3), "extra_min": V_(1e-2), "extra_max": V_(1e-2),
+    "low_min_value": V_(2e-3), "low_max_value": V_(2e-3), "high_min_value": V_(2e-3), "high_max_value": V_(2e-3),
     "fit_wall": V_(5e-3), "fit_D": V_(5e-3),
     "floor_above": ("exact", dict(margin=float((F_M - F_0).min()), min_margin=0.01, note="of 4 series, DIGITISED, measured above the printed constants")),
     "floor_model": V_(5e-3), "floor_measured": V_(1e-5),
     "c11_grid": ("bound", dict(min=1.9, max=2.1, basis="theory", note="self-convergence, three grids")), "c11_steps": ("bound", dict(min=0.9, max=1.1, basis="theory", note="self-convergence, three step numbers")),
     "c11_limit_gap": CH(hi=1e-3, note="limit of the grids against the check script"), "c11_solver": ("bound", dict(max=1e-9, basis="tolerance", note="newton tolerance 1e-9 against 1e-12")),
+    "t72_mea_am": V_(1e-9), "t72_mea_cb": V_(1e-9), "t72_mdea_dev": CH(hi=5e-3, note="Table 7-2 for MDEA, each factor against that of both together"),
+    "salt_c6_gap": V_(2e-2), "salt_misses": ("exact", dict(margin=B["salt_margin"], min_margin=5e-3, note="of 4 series, exponent off by more than 0.05, Eq. 4.75 as printed; a MISS")),
+    "route_gap_raised": CH(hi=5e-3, note="raised diffusivity, one field against two fields, 10 kPa, loading 0.4"),
     "c12_viscosity": CH(hi=0.02, note="rms over 15 DIGITISED points"), "c12_up": CH(0.05, note="the same with the weight, flow up"), "c12_down": CH(0.05, note="the same, flow down"),
     "uneven": V_(2e-3), "route_gap": CH(hi=2e-3, note="one field against two fields"), "series_gap": CH(hi=1e-3, note="tube against series"),
     "other_gain": V_(1e-3), "other_raised": V_(1e-3), "other_rate_dev": CH(-0.05, 0.05, "Table 8-4, uptake, wall thickness CHOSEN"), "slow_gain": V_(1e-3), "slow_raised": V_(1e-3),
@@ -621,15 +634,15 @@ for name, (kind, opt) in SPEC.items():
         claims.exact(name, int(B[name]), **opt)
     else:
         getattr(claims, kind)(name, float(B[name]), **opt)
-for lit, name in (("0.02", "gap_wall_module"), ("1.54", "print_mea15"), ("1.26", "print_mdea"), ("1.07", "print_mea30"), ("1.59", "cube_root"), ("1.2", "low_max_value"), ("0.03", "x_limit")):
+for lit, name in (("33 %", "mea_more_first"), ("65 %", "mea_more_last"), ("7 %", "fit_more_min"), ("12 %", "fit_more_max"), ("0.03", "gap_wall_max"), ("0.06", "gap_wall9_fast"), ("0.03", "x_limit")):
     claims.says(lit, name)
 
 # %%
 G2 = M.Grid(cells=32, steps=20)
-FEW = ("c1_gap", "c2_gap1", "c2_gap9", "gain3_5kPa")
+FEW = ("c1_gap", "c2_gap1", "c2_gap9", "c1_gap_rel", "gain3_5kPa")
 few = lambda **kw: {k: v for k, v in M.rule_claims(PR, grid=G2, **kw)[0].items() if k in FEW}   # noqa: E731
 _plain = few()
-assert all(_plain[k] <= SPEC[k][1]["max"] for k in FEW[:3]) and abs(_plain["gain3_5kPa"] / B["gain3_5kPa"] - 1) < 2e-3   # the short version passes without a defect
+assert all(_plain[k] <= SPEC[k][1]["max"] for k in FEW[:4]) and abs(_plain["gain3_5kPa"] / B["gain3_5kPa"] - 1) < 2e-3   # the short version passes without a defect
 wall = lambda **kw: M.wall_claims(PR, **kw)                                              # noqa: E731
 runs = lambda pr=PR, **kw: M.run_claims(pr, RUNS, **kw)[0]                               # noqa: E731
 data = lambda **kw: M.data_claims(RUNS, FMDEA, F15, **kw)                                # noqa: E731
@@ -657,17 +670,19 @@ def reuse_with(**kw):
 
 ROWS = [
     ("diffusivity of free CO2 raised instead", lambda: few(doubled="f_co2")),
-    ("mixing points give the area mean", lambda: few(weight="area")),
+    ("mixing points give the area mean", lambda: {**few(weight="area"), **M.fit_range([SETS[i] for i in GOOD], weight="area")[0]}),
     ("diffusivity times N+1 instead of its root", lambda: few(power=1.0)),
     ("longer tubes: diffusivity of free CO2 raised instead", lambda: M.long_claims(PR, doubled="f_co2")[0]),
     ("plug flow at the saturated wall", lambda: wall(profile="plug")),
     ("four times the velocity instead of twice D", lambda: wall(raised="v")),
     ("one mixing point instead of three", lambda: {**wall(points=1), "cube_root": 2 ** (1 / 3), "c1_gap_largest": B["c2_gap1_table"]}),
-    ("factors read at 70 °C instead of 40 °C", lambda: dict(print_mea15=MEA15[3], print_mdea=MDEA90[3], print_mea30=printed("30 wt% MEA", 1, 25))),
+    ("factors read in another temperature column (70 °C, and 25 °C for 30 wt% MEA)", lambda: dict(
+        print_mea15=MEA15[3], print_mdea=MDEA90[3], print_mea30=printed("30 wt% MEA", 1, 25),
+        **M.table72_claims({k: printed(k[0], 90, 70, col=k[1], table=OTHER) for k in _t72}, MDEA90[3]))),
     ("Table 8-2: 1 kPa read as the mean", lambda: MEAN82),
     ("Table 8-2: k2 divided by 600", lambda: M.table_claims(PR, T82, f_k=1 / 600)),
-    ("no salting out", lambda: runs(PR.with_(salting=0.0))),
-    ("D at the viscosity 1 mPa s", lambda: runs(PR.with_(dcb_viscosity=1e-3))),
+    ("no salting out", lambda: M.salting_claims(PR.with_(salting=0.0), RUNS)),
+    ("D at the viscosity 1 mPa s", lambda: M.salting_claims(H4.with_(dcb_viscosity=1e-3), RUNS)),
     ("velocity runs all at 5 kPa", lambda: AT5),
     ("author's simulated exponents in place of the page's", lambda: runs(model_exponents=NSIM)),
     ("two fitted factors in place of the printed constants", lambda: runs(SETS[3])),
@@ -682,7 +697,8 @@ ROWS = [
     ("velocity profile: weight up; a tenth of the weights", lambda: profile_with(1.0, 0.1, -0.1)),
     ("velocity profile: weight down in the viscosity case", lambda: {"c12_viscosity": profile_with(-1.0, 1.0, -1.0)["c12_viscosity"]}),
     ("even spacing in place of 0.1, 0.2, 0.3", lambda: {"uneven": B["gain3_5kPa"]}),
-    ("one-field route only: no salting out; series for plug flow", lambda: M.route_claims(PR, law_props=PR.with_(salting=0.0), profile="plug", two_field=RULE["gain"][1, M.RULE_CASES.index((5e3, 0.2, M.V_LOW))])),
+    ("one-field route only: no salting out; series for plug flow", lambda: M.route_claims(PR, law_props=PR.with_(salting=0.0), profile="plug", two_field=RULE["gain"][1, M.RULE_CASES.index((5e3, 0.2, M.V_LOW))],
+                                                                two_raised=RULE["raised"][1, M.RULE_CASES.index((1e4, 0.4, MOD.velocity))])),
     ("other tube 3 mm wide", lambda: reuse_with(radius=1.5e-3)),
     ("k2 four times larger in the reuse cases", lambda: reuse_with(f_k=4.0)),
 ]
@@ -703,11 +719,12 @@ print(f"\n{len(ROWS)} rows; {len(claims.metrics) - len(_open)} of {len(claims.me
 print(f"run time (here {time.time() - T_START:.0f} s; " + ", ".join(f"{k} {v:.1f}" for k, v in TIMES.items()) + ")")
 
 # %% [markdown]
-# **What the page does not claim.** That mixing points were tested, or what the proprietary data of the thesis contain. That the factor for MDEA was rebuilt. That the printed 1.07 was measured. That the thesis model is wrong: its factors are taken as printed. The rule for turbulent flow, for film models,
-# for tubes with $X$ above 0.03, or for tubes in which the weight of the absorbed CO2 changes the flow.
+# **What the page does not claim.** That mixing points were tested, or what the proprietary data of the thesis contain. That the factor for MDEA was rebuilt. That the printed 1.07 was measured. The rule for turbulent flow, for film models,
+# for tubes with $X$ above 0.03, or for tubes in which the weight of the absorbed CO2 changes the flow. The factors of the thesis are taken as printed.
 #
-# **Misprints and gaps that matter to a reader.** The captions and text of the paper mix up a few figures (p. 4917 "Figures 6b, 7b, and 8b" are 8b, 9b and 10b; the caption of Fig. 3b says 15 wt% MEA, the drawn curve is that of 30 wt%). The thesis gives the canister as 280 mm wide (TH p. 88), the paper as 28 mm (p. 4915), which fits the printed
-# area per volume; it cites Eq. 7.40 for the sensitivity factor, which is Eq. 7.44 (TH p. 168 and p. 141).
+# **When you read the sources beside this page.** The range of exponents on p. 4917 is given for "Figures 6b, 7b, and 8b"; the velocity plots are Figs. 8b, 9b and 10b. The caption of Fig. 3b names 15 wt% MEA; the page uses its curve for 30 wt%,
+# because it starts at a mole fraction of 0.112 (30 wt% gives 0.112, 15 wt% 0.05). The canister is 280 mm wide in the thesis (TH p. 88) and 28 mm in the paper (p. 4915); 28 mm fits the printed area per volume. The sensitivity factor of TH p. 168 is defined
+# by Eq. 7.44 (TH p. 141); p. 168 refers to Eq. 7.40.
 
 # %%
 # Claims: prints every registered number, writes agreement.json for CI, and

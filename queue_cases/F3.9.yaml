@@ -25,7 +25,7 @@ paper:
   open_access: false
   checked: '2026-12-26'
 blocker: null
-notes: 'With the constants of the thesis and nothing fitted the rebuilt model gives rms 0.18 of ln rate on 32 runs (authors: 0.14). The first plan needed
+notes: 'With the constants of the thesis and nothing fitted on this page the rebuilt model gives rms 0.18 of ln rate on 32 runs (authors: 0.14). The first plan needed
   two fitted factors because H of water, one viscosity and no salting out were used. The CO2 pressure falls by 8 to 9 % along two of the velocity series.
-  Misprints: list of f39_PLAN1.md; thesis: canister 280 mm for 28 mm (p. 88), Eq. 7.40 cited for 7.44 (p. 168), open symbols of Fig. 7.19 interchanged.'
+  Differences between the documents: list of f39_PLAN1.md; thesis: canister 280 mm for 28 mm (p. 88), Eq. 7.40 cited for 7.44 (p. 168), open symbols of Fig. 7.19 interchanged.'
 updated: '2026-12-26'

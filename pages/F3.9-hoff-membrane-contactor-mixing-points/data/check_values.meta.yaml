@@ -22,7 +22,7 @@ acquisition:
 conditions: >
   30 wt% MEA at 40 C in the module of 28 tubes; pressures 1 to 5.5 kPa, loadings 0 to 0.4, velocities 8.4 and 16.8 mm/s; constant sets
   P3 (termolecular law), F2 and F5 (two fitted factors, fixed at rounded values).
-notes: "175 rows; the script's output, unchanged. The rows n_, gain3v_, drive_, p_mean_, n_KG_ and ep_ repeat the page's arithmetic on the CSVs and guard the transcription; the rows rate_, gain, two_D_, table82_ and fig714_ come from another discretisation of the same equations."
+notes: "175 rows; the script's output, unchanged. The rows n_, gain3v_, drive_, p_mean_, n_KG_ and ep_ repeat the page's arithmetic on the CSVs and guard the transcription; the rows rate_, gain, two_D_, table82_ and fig714_ come from a script with the same finite-volume form in the radius, another grid and BDF along the tube."
 columns:
   - {name: name, unit: "-", description: "quantity; units as in the row name and the equations"}
   - {name: value, unit: "-", description: "value computed by the second route"}
