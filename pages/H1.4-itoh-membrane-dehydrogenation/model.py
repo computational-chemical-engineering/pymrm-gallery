@@ -23,8 +23,9 @@ MembraneReactor
     The two channels as one pymrm finite-volume system, co-current or
     counter-current, solved by ``pymrm.newton``.
 conversion_ivp
-    The co-current model as an initial-value problem in ``L`` (Radau), an
-    independent route.
+    The co-current model as an initial-value problem in ``L`` (Radau). It calls
+    ``source``, so it tests the discretisation and the solver, not the rate law
+    or the permeation law.
 root_log
     A root in a logarithmic variable whose bracket is widened until it
     brackets.
@@ -134,7 +135,7 @@ def unconverted_at_equilibrium(K_p, y_C0, P0):
     ``9 - 9/(1 + n_Ar) > 0``. The root is therefore unique, and it is found in
     ``ln y`` with ``y = 1 - x`` so that a conversion within 1e-16 of 1 is still
     resolved. The bracket ``y`` in ``[1e-300, 1 - 1e-15]`` covers every ``K_p``
-    from about ``1e-50`` to ``1e300`` Pa3; outside it ``brentq`` raises.
+    from about ``1e-45`` to ``1e300`` Pa3; outside it ``brentq`` raises.
     """
     def f(log_y):
         return _log_kp_of_unconverted(log_y, y_C0, P0) - np.log(K_p)
@@ -411,7 +412,9 @@ class MembraneReactor:
 
 
 def conversion_ivp(case, uC0, vA0, rtol=1e-10, dense=False):
-    """Co-current model as an initial-value problem in ``L`` (Radau): independent route.
+    """Co-current model as an initial-value problem in ``L`` (Radau).
+
+    It shares ``source`` with the finite-volume model.
 
     The paper integrated Eqs. 2-8 by Runge-Kutta-Gill; a stiff integrator plays
     that role here, with no pymrm.

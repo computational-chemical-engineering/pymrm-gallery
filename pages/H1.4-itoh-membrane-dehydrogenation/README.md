@@ -52,7 +52,9 @@ four values of the 1990 paper are read by eye, no figure is digitised:
 3. K_p(473 K) reconstructed from the paper's stated equilibrium conversion,
    cross-checked against an independent van 't Hoff estimate (ratio
    1.58 <!-- claim: Kp_473_vanthoff_ratio -->);
-4. the finite-volume solve against an independent stiff-IVP integration, outlet
+4. the finite-volume solve against a stiff-IVP integration (it shares the function
+   `source` with the finite-volume model, so it tests the discretisation and the solver,
+   not the rate or permeation law), outlet
    and whole profiles on a grid ladder (first order, mid-map outlet error
    4.4e-5 <!-- claim: fv_vs_ivp_absdiff_midmap_nz800 --> at 800 cells), hydrogen
    conservation below 1e-12 <!-- claim: h_balance_rel_error_countercurrent_nz3200 -->
@@ -80,9 +82,9 @@ upsample: every marginal glyph was read on the native bitmap.
   flow rate, positive in `+L`.
 - **K_P = 4.89e35 exp(+3190/T) Pa³** contradicts the paper's own equilibrium
   conversion: it leaves an unconverted fraction of 1e-25 <!-- claim: Kp_printed_unconverted_eq -->.
-  A units re-reading leaves it 27 <!-- claim: Kp_printed_vs_needed_decades -->
-  orders out, and the exponent's sign is independently wrong for an endothermic
-  reaction. Decision table in the notebook. `K_p(473) = 2.357e11 <!-- claim: Kp_473_reconstructed_Pa3 --> Pa³`
+  With the printed unit it is 27 <!-- claim: Kp_printed_vs_needed_decades -->
+  orders too large, read as atm³ 42 <!-- claim: Kp_atm3_reading_decades -->, and
+  the exponent's sign is independently wrong for an endothermic reaction. Decision table in the notebook. `K_p(473) = 2.357e11 <!-- claim: Kp_473_reconstructed_Pa3 --> Pa³`
   is reconstructed from the stated equilibrium conversion, every input printed.
   A 1988 paper by the same author and colleagues (Itoh, Shindo, Haraya and Hakuta, *J. Chem. Eng. Japan*
   21(4) 399, 1988, Eq. 8) prints the same prefactor with the argument -26490/T,
@@ -109,7 +111,7 @@ are written to match it. At the two higher feeds Figure 4's own markers lie belo
 the paper's curves at high purge, and the model lies
 0.03 <!-- claim: fig4_model_minus_marker_min --> to
 0.09 <!-- claim: fig4_model_minus_marker_max --> higher than those markers, read by eye;
-the stated value is where the model does best. The counter-current comparison in
+at the feed of the stated run the model agrees with Figure 4's markers to about the reading error from the second purge rate of that feed upwards. The page compares some, not all, of the figure's markers. The counter-current comparison in
 "What pymrm adds" repeats the one of Itoh, Shindo and Haraya (1990) at the flows of
 the 1987 experiment. It is computed on a fine grid (n_z = 3200, ladder shown to
 6400) with its hydrogen closure reported; its observed order is still rising toward
@@ -131,6 +133,43 @@ GALLERY_OFFLINE=1 python -m pytest -q pages/H1.4-itoh-membrane-dehydrogenation/t
 
 ## Corrections
 
+- 2026-12-26: stated "At low purge, where kinetics and permeation resistance shape the
+  curves". At low purge the modelled conversion lies on its fast-permeation ceiling
+  or within 0.03 <!-- claim: fig4_low_purge_gap_to_ceiling --> of it, so the three
+  markers of Figure 4 compared there test mainly K_p, and the permeance only from below.
+- 2026-12-26: stated "Figure 4 at low purge speaks against the second". It speaks
+  against each of the three single changes that remove the deviation of `1 - X`
+  (a smaller reconstructed K_p, a smaller α_H, a smaller `k·V_r`), and it prefers the
+  reconstructed K_p to the van 't Hoff value, which gives
+  0.04 <!-- claim: fig4_vanthoff_shortfall_min --> to
+  0.08 <!-- claim: fig4_vanthoff_shortfall_max --> less than the three markers.
+- 2026-12-26: stated "the stated value is where the model does best". At the feed of the
+  stated run the model agrees with the figure's markers to about the reading error from
+  the second purge rate of that feed upwards, and the page compares some, not all, of
+  the figure's markers.
+- 2026-12-26: stated "27 orders out whichever way the conversion is applied". With the
+  printed unit the printed K_P is 27 <!-- claim: Kp_printed_vs_needed_decades -->
+  orders too large; read as atm³ it is 42 <!-- claim: Kp_atm3_reading_decades -->.
+- 2026-12-26: stated "is wrong in sign and by 27 orders of magnitude". The printed
+  argument has the wrong sign and makes K_p 27 <!-- claim: Kp_printed_vs_needed_decades -->
+  orders of magnitude too large.
+- 2026-12-26: stated "far from equilibrium" of the co-current mid-map outlet. That outlet
+  lies just below its fast-permeation ceiling, and the page prints the gap.
+- 2026-12-26: stated "an independent stiff initial-value integration (Radau) of the same
+  equations". It calls the same function `source` as the finite-volume model, so it tests
+  the discretisation and the solver, not the rate law or the permeation law.
+- 2026-12-26: stated "which by itself adds only robustness". Recasting the paper's
+  initial-value problem as a finite-volume system adds nothing to the co-current result.
+- 2026-12-26: stated "only the source changes" for more species. The inlet values,
+  `outlets` and `face_profiles` also change; `outlets` would otherwise return another
+  species as the shell hydrogen without an error.
+- 2026-12-26: stated "branch-based guards leave kinks that stall damped Newton". A cut-off
+  on the hydrogen partial pressure also converged at the stated run; what fails is the
+  printed form at the inlet, which is infinite over infinite.
+- 2026-12-26: stated "Near-complete conversion puts the solution on an equilibrium plateau".
+  Monotone damping with bounds carries a solve to conversions very close to 1, not past
+  the point where the cyclohexane runs out inside the reactor: there `solve` raises, in
+  either flow arrangement.
 - 2026-12-22: stated "The comparison establishes that the reactor reached its
   co-current fast-permeation asymptote" and "it is not evidence about the kinetics or
   the permeance". The comparison sets lower limits on both: 0.1 times the printed

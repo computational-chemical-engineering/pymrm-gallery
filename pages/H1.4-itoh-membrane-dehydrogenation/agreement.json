@@ -124,6 +124,11 @@
       "value": 27.245980618363326,
       "rtol": 0.0001
     },
+    "Kp_atm3_reading_decades": {
+      "kind": "value",
+      "value": 42.26280895444417,
+      "rtol": 0.0001
+    },
     "Kp_prefactor_vanthoff_Pa3": {
       "kind": "value",
       "value": 9.038848911014569e+33,
@@ -378,6 +383,21 @@
       "value": 0.2537183155296626,
       "rtol": 0.001
     },
+    "fig4_low_purge_gap_to_ceiling": {
+      "kind": "value",
+      "value": 0.02967634356145854,
+      "rtol": 0.001
+    },
+    "fig4_vanthoff_shortfall_min": {
+      "kind": "value",
+      "value": 0.043893798745476165,
+      "rtol": 0.001
+    },
+    "fig4_vanthoff_shortfall_max": {
+      "kind": "value",
+      "value": 0.08121364225584204,
+      "rtol": 0.001
+    },
     "equilibrium_limit_X": {
       "kind": "value",
       "value": 0.18699999999999972,
@@ -437,7 +457,7 @@
     },
     "newton_iters_min": {
       "kind": "bound",
-      "value": 7.0,
+      "value": 6.0,
       "min": 2.0,
       "basis": "chosen",
       "note": "every solve on the page starts cold, from the inlet state"
@@ -632,6 +652,9 @@
     "Kp_printed_vs_needed_decades": [
       "27"
     ],
+    "Kp_atm3_reading_decades": [
+      "42"
+    ],
     "dH298_kJ_per_mol": [
       "+206"
     ],
@@ -802,6 +825,15 @@
     "fig4_model_minus_marker_max": [
       "0.09"
     ],
+    "fig4_low_purge_gap_to_ceiling": [
+      "0.03"
+    ],
+    "fig4_vanthoff_shortfall_min": [
+      "0.04"
+    ],
+    "fig4_vanthoff_shortfall_max": [
+      "0.08"
+    ],
     "itoh1990_max_absdiff": [
       "0.01"
     ]
@@ -857,6 +889,10 @@
       "argon dilution ignored in K_p (y_C0 = 1)"
     ],
     "Kp_printed_vs_needed_decades": [
+      "argon dilution ignored in K_p (y_C0 = 1)",
+      "printed K_P evaluated with T in degrees Celsius"
+    ],
+    "Kp_atm3_reading_decades": [
       "argon dilution ignored in K_p (y_C0 = 1)",
       "printed K_P evaluated with T in degrees Celsius"
     ],
@@ -1009,6 +1045,15 @@
       "permeance alpha_H / 1000"
     ],
     "fig4_alphaH_x0.15_shortfall_max": [
+      "permeance alpha_H / 1000"
+    ],
+    "fig4_low_purge_gap_to_ceiling": [
+      "permeance alpha_H / 1000"
+    ],
+    "fig4_vanthoff_shortfall_min": [
+      "permeance alpha_H / 1000"
+    ],
+    "fig4_vanthoff_shortfall_max": [
       "permeance alpha_H / 1000"
     ],
     "fig4_marker_top": [
