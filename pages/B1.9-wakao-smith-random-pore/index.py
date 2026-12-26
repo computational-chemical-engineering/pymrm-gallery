@@ -358,8 +358,8 @@ say("| mean calculated/observed | A | B | C | D | E |\n|---|---|---|---|---|---|
 say("**The power of the macroporosity.** With $\\varepsilon_a^m$ in the macropore term and the rest unchanged, the best $m$ is <<m:.3f>>. Over the four readings, "
     "the 32 rounding corners of the five macroporosities and the five fits with one pellet left out (<<n:d>> fits), it stays between <<a:.2f>> and <<b:.2f>>. "
     "With the micropore diffusivity fitted too it is <<m1:.2f>> without and <<m2:.2f>> with the series path. The square rule inside the powder was kept in all of these; "
-    "the best power stays near the 2 of the paper.\n\n"
-    "**The series path.** Its need rests on the micropore diffusivity, on the square rule inside the powder and on the square of the macroporosity. At the authors' value the formula without it scores <<ns:.3f>>. A fitted power of the "
+    "the best power stays near the 2 of the paper (<<nm:.2f>> without the series path, see below).\n\n"
+    "**The series path.** Its need rests on the micropore diffusivity and on the square rule inside the powder; the square of the macroporosity makes it look larger. At the authors' value the formula without it scores <<ns:.3f>>. A fitted power of the "
     "macroporosity (<<nm:.2f>>) brings that to <<nf:.3f>>, still above the unfitted formula. Two changes of the powder make the formula without a series path about as good as the formula. "
     "One is a micropore diffusivity <<fk:.2f>> times larger (<<fr:.3f>>). That is a pore radius of <<fa:.0f>> Angstrom, and nitrogen adsorption, which is independent of the fluxes, "
     "gives 23 to 25 (p. 829). The other keeps the radius and takes the power <<q:.2f>> instead of 2 on the powder's porosity $\\varepsilon_i/(1-\\varepsilon_a)$ in Eq. 6 (<<qr:.4f>>, inside the rounding "
@@ -725,7 +725,7 @@ print(f"run time (here {time.time() - T_START:.1f} s; " + ", ".join(f"{k} {v:.1f
 # ## Reuse
 
 # %%
-_ea, _ei, _ai, _aa = 0.18, 0.34, 84, 4800  # a pellet that is not one of the five
+_ea, _ei, _ai, _aa = 0.18, 0.34, 84, 4800  # the second alumina of the paper (p. 833), not one of the five pellets
 
 
 def _f(P, Dki=None):
@@ -736,11 +736,11 @@ def _f(P, Dki=None):
 
 
 say("- **To estimate a pellet diffusivity** from two porosities and two mean radii, use `joint(ea, Da, Di)` with Eqs. 5 and 6 (`Runs.diffusivities`). "
-    "It returns $F$ in $N_A = -(P/RT)\\,F\\,dy_A/dx$. The paper's $D_e$ (Eq. 17) is $(1-\\alpha y_A)F$. The value that Eq. 18 gives for a whole run is <<a:.1f>> to <<b:.1f>> times $F$ at the mean composition of that run, over the <<k:d>> runs. "
-    "Take both Knudsen diffusivities from `knudsen(a)` with the mean radius of that pore class; `Config.Dki`, 0.0072 cm²/s, is the value for the 23 Angstrom micropores of this powder. "
+    "It returns $F$ in $N_A = -(P/RT)\\,F\\,dy_A/dx$. The paper's $D_e$ (Eq. 17) is $(1-\\alpha y_A)F$. Eq. 18 gives one mean $D_e$ for a whole run. With $N_A$ calculated from the formula it is <<a:.1f>> to <<b:.1f>> times $F$ at the mean composition of that run, over the <<k:d>> runs. A pellet model with the flux law above takes $F$ at the local composition, with the $\\alpha$ of its reaction (see the reaction item below). "
+    "Take both Knudsen diffusivities from `knudsen(a)` with the mean radius of that pore class, or the micropore value from a flux (next item); `Config.Dki`, 0.0072 cm²/s, is the value for the 23 Angstrom micropores of this powder. "
     "For another gas or temperature replace `D0` by $P D_{AB}$ of that pair (atm cm²/s) and multiply both Knudsen diffusivities by $\\sqrt{(28.01/M)(T/297.15)}$: `knudsen(a)` and 0.0072 are for nitrogen at 24 °C. "
-    "Keeping 0.0072 for another powder is an error: for porosities <<ea:.2f>> and <<ei:.2f>> and radii <<ai:.0f>> and <<aa:.0f>> Angstrom (nitrogen-helium, $\\alpha = 0$, $y_A$ = 0.5, <<P1:d>> atm) it gives $F$ <<f1:.2f>> times the value with `knudsen(<<ai:.0f>>)`, and <<f10:.2f>> times at <<P2:d>> atm. "
-    "It worked to about <<r:.0f>> % for one powder pressed to five densities, one gas pair and one temperature. "
+    "Keeping 0.0072 for a powder with other micropores is an error: for the second alumina of the paper (p. 833: porosities <<ea:.2f>> and <<ei:.2f>>, radii <<ai:.0f>> and <<aa:.0f>> Angstrom), here with nitrogen-helium, $\\alpha = 0$, $y_A$ = 0.5 and <<P1:d>> atm, it gives $F$ <<f1:.2f>> times the value with `knudsen(<<ai:.0f>>)`, and <<f10:.2f>> times at <<P2:d>> atm. "
+    "The formula worked to about <<r:.0f>> % for one powder pressed to five densities, one gas pair and one temperature. "
     "The authors report agreement for a second alumina with larger pores in isobutane-helium (p. 833); that is not recomputed here.\n"
     "- **Read the micropore diffusivity from adsorption or from a flux**, and state which. Here the two give nearly the same value; the case for the series path depends on that value.\n"
     "- **Do not read the formula as the conductivity of a random grain network**, and do not use `network` to predict a pellet: of the pore structure it knows only the macroporosity, "
