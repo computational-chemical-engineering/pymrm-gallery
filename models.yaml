@@ -10314,6 +10314,45 @@ models:
     data: {tier: 2, method: table}
     related: [J3.5, J3.17, J3.4, A4.7, J1.7, J1.1]
 
+  - id: J3.26
+    slug: udagawa-solid-oxide-electrolysis-cell
+    title: "Udagawa et al. (2007): at constant current the voltage of an insulated steam electrolysis stack hides most of the ageing of its cells"
+    description: >
+      The one-dimensional solid oxide steam electrolysis cell of Udagawa, Aguiar and Brandon: two gas streams, cell and
+      interconnect under one voltage that is fixed by the mean current. Rebuilt from the printed equations, with one number
+      read from a drawn line (the entropy of reaction), it redraws the paper's figures. The page compares an insulated stack
+      with the same cell held at the inlet temperature when the cells lose activity. At constant current the heat balance
+      keeps the voltage near the thermoneutral value, so that the voltage per cell hides most of the ageing and
+      the outlet becomes hotter instead; at constant voltage, with the steam flow following the current, the current
+      falls as in the held cell. Heat loss or much sweep air ends the effect, and a hand rule gives its size. A calculation;
+      no stack was measured.
+    section: J
+    status: planned
+    tier: T1
+    priority: P2
+    structures: [S3, S7, S10]
+    phases: [gas-solid]
+    reference:
+      authors: ["Udagawa, J.", "Aguiar, P.", "Brandon, N. P."]
+      year: 2007
+      container: "Journal of Power Sources 166, 127-136"
+      doi: 10.1016/j.jpowsour.2006.12.081
+    also:
+      - authors: ["Menon, V.", "Janardhanan, V. M.", "Deutschmann, O."]
+        year: 2014
+        container: "Chemical Engineering Science 110, 83-93"
+        doi: 10.1016/j.ces.2013.10.025
+        note: "Table 4 only (cell resistances measured by Jensen et al. 2007, not read)."
+      - authors: ["Aguiar, P.", "Adjiman, C. S.", "Brandon, N. P."]
+        year: 2004
+        container: "Journal of Power Sources 138, 120-136"
+        doi: 10.1016/j.jpowsour.2004.06.040
+        note: "Eq. 37 only (the extended Butler-Volmer law of the fuel cell anode)."
+    predicts: [cell voltage at a given current, temperature and current density along the cell, voltage and outlet temperature of an aged stack against a cell held at fixed temperature]
+    pymrm_api: [construct_convflux_upwind, construct_grad, construct_div, NumJac, newton, checks.observed_orders, checks.check_jacobian, checks.find_roots]
+    data: {tier: 6, method: digitised, status: complete}
+    related: [J3.8, J3.9, J3.27, J3.1, D3.8]
+
   - id: J4.1
     slug: monod
     title: "Monod: what a growth curve can and cannot pick out of the family"
