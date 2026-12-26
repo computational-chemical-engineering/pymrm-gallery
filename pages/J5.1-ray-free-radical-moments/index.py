@@ -836,8 +836,8 @@ print(f"break table (here {T_BREAK:.0f} s); total run time (here {time.time() - 
 # %% [markdown]
 # ## Reuse
 #
-# `model.py` holds Ray's moment equations for any set of the groups $\nu_0, \kappa, C_m, C_s, q$ (`moments`, `distribution`, `ivp_route`); `closed_form.py` holds the
-# constant-condition averages, the exact long-chain limit and the geometric tail. To adapt: pass other groups, or compute them from a rate-constant set
+# `model.py` holds Ray's moment equations for any set of the groups $\nu_0, \kappa, C_m, C_s, q$ (`moments`, `distribution`, `ivp_route`) and the tail of the
+# distribution beyond the last chain length (`geometric_tail`); `closed_form.py` holds the constant-condition averages and the exact long-chain limit. To adapt: pass other groups, or compute them from a rate-constant set
 # (page J5.3 prints PMMA constants, and Ray attributes the mechanism to Hamielec, Hodgins and Tebbens (1967), not consulted here; whether that paper prints the constants behind Figs. 14 to 17 is not checked). The QSSA and the LCH are inherited.
 #
 # - Page J5.3's system drops the QSSA for the growing chains and has the gel effect: use it where those matter. It keeps the LCH in its monomer balance and has
@@ -850,8 +850,8 @@ print(f"break table (here {T_BREAK:.0f} s); total run time (here {time.time() - 
 #   starts a chain of length one without using a monomer.
 # - The termination constants here are defined by a radical loss of $(k_{tc}+k_{td})P^2$ (eq 183); double a tabulated value that is defined by $2k_tP^2$.
 #
-# Related pages: `J5.3` (bulk kinetics and the gel effect, imported for `single_root`) and `J5.6` (emulsion). The catalogue numbers `J5.2` (the most probable
-# distribution) and `J5.7` (the full distribution by a population balance) have no page yet.
+# Related pages: `J5.3` (bulk kinetics and the gel effect, imported for `single_root`) and `J5.6` (emulsion). [`J5.7`](../J5.7-wulkow-chain-length-closure/) treats the full distribution by a
+# population balance. The catalogue number `J5.2` (the most probable distribution) has no page yet.
 #
 # ## References
 #

@@ -2727,8 +2727,8 @@ claims.report();   # the semicolon keeps the notebook from echoing the payload
 # temperatures, or use Newton.
 #
 # **Structure `S6` relatives.** [`A2.3`](../A2.3-taylor-aris-dispersion/) uses the
-# same `nu=1` radial operators for Taylor–Aris dispersion; `D1.5` (planned) is the
-# two-dimensional fixed bed where $k_e$ from this page is the radial coefficient. The
+# same `nu=1` radial operators for Taylor–Aris dispersion; [`D1.1`](../D1.1-froment-fixed-bed-ladder/)
+# holds the two-dimensional fixed bed (`D1.5`) where $k_e$ from this page is the radial coefficient. The
 # flow term of Eq. (6) is the same lateral-mixing physics `A2.5` treats as axial
 # dispersion.
 #
