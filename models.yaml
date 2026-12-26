@@ -7453,7 +7453,7 @@ models:
       container: "Multicomponent Mass Transfer, Wiley, ISBN 0-471-57417-1"
       doi: null
       note: >
-        Example 8.8.1 (pp. 216-219) prints the film calculation at the Dribika-Sandall sample point the page uses; read from page images.
+        Example 8.8.1 (pp. 216-219) prints a film calculation at the Dribika-Sandall sample point the page uses; read from page images.
     predicts: [multicomponent film fluxes, component mass transfer coefficients, section point efficiencies, column composition profile]
     pymrm_api: [construct_grad, construct_div, NumJac, newton, checks.find_roots]
     data: {tier: 6, method: table, status: complete, note: "printed Example 8.8.1 numbers and Part II table entries; Part II Fig. 3 run R1 points digitised and labelled (tier 4)"}
