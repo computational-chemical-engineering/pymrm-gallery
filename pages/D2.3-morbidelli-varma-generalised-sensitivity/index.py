@@ -100,9 +100,10 @@ def say(text, **v):
 # ## Background
 #
 # Semenov's thermal explosion theory without reactant consumption has a sharp critical
-# Semenov number: $\psi_c = e^{-1}$ in the limit $\varepsilon \to 0$ and
-# $\theta_M/h(\theta_M)$ for finite $\varepsilon$ (1988 paper, p. 94; both values are printed
-# in R4). With consumption (finite heat of reaction $B$) the
+# Semenov number: $\psi_c = \theta_M/h(\theta_M)$ for $0 < \varepsilon < 1/4$, with $h$ the
+# Arrhenius factor below and $\theta_M$ the smaller root of $\theta = (1 + \varepsilon\theta)^2$
+# (eq. 10), and $\psi_c = e^{-1}$ in the limit $\varepsilon \to 0$ (1988 paper, p. 94). R4 prints
+# the limit and the value at $\varepsilon$ = 0.1. With consumption (finite heat of reaction $B$) the
 # transition between a mild and a runaway hot spot is gradual, and "critical" needs a
 # definition. Barkelew (page `D2.1`), Van Welsenaere and Froment (page `D2.2`) and Adler and
 # Enig used geometric features of temperature curves. Lacey (1983) and Boddington et al.
@@ -993,7 +994,7 @@ for _eps, _en in ((0.0, "eps0"), (0.05, "eps0p05"), (0.1, "eps0p1")):
 say("For $n$ = 1 and $\\theta^i$ = 0, the spread (largest minus smallest critical value, over the mean) of criterion (1) over the five $\\phi$ crosses 1 % at "
     "$B$ = <<a1:.3f>> ($\\varepsilon$ = 0), <<b1:.3f>> (0.05) and <<c1:.3f>> (0.1), and 0.1 % at $B$ = "
     "<<a2:.3f>>, <<b2:.3f>> and <<c2:.3f>>, with one root found per tolerance in each search bracket ($B$ = <<r0a:g>> to <<r0b:g>> at $\\varepsilon$ = 0, <<r1a:g>> to <<r1b:g>> at 0.05, <<r2a:g>> to <<r2b:g>> at 0.1). At T it is <<sT:.2%>> (<<sT10:.2%>> over "
-    "all ten columns), at F4 <<sF:.3%>>. For $B$ = 20, $\\varepsilon$ = 0.05 the paper says that the curves \"indicate the same value for $\\psi_c$ (up to three significant figures)\" (p. 97); for its general claim it gives no number. It says that for \"even moderate values of B and ε^-1\" the values are \"virtually indistinguishable\" (p. 99), that a region common to all inputs exists only where the maximum is very sharp (p. 100), that the maximum is very sharp for B > 7 and ε < 0.1 (p. 98), and that for B < 7 and ε > 0.1 intrinsic criteria \"are not reliable\" (pp. 100-101). Inside the range $B$ > 7 and $\\varepsilon$ < 0.1 the inputs can still differ: at $B$ = 8 the spread is <<s80:.2%>> at $\\varepsilon$ = 0 and <<s85:.2%>> at $\\varepsilon$ = 0.05. "
+    "all ten columns), at F4 <<sF:.3%>>. For $B$ = 20, $\\varepsilon$ = 0.05 the paper says that the curves \"indicate the same value for $\\psi_c$ (up to three significant figures)\" (p. 97); for its general claim it gives no tolerance. It says that for \"even moderate values of B and ε^-1\" the values are \"virtually indistinguishable\" (p. 99), that a region common to all inputs exists only where the maximum is very sharp (p. 100), that the maximum is very sharp for B > 7 and ε < 0.1 (p. 98), and that for B < 7 and ε > 0.1 intrinsic criteria \"are not reliable\" (pp. 100-101). Inside the range $B$ > 7 and $\\varepsilon$ < 0.1 the inputs can still differ: at $B$ = 8 the spread is <<s80:.2%>> at $\\varepsilon$ = 0 and <<s85:.2%>> at $\\varepsilon$ = 0.05. "
     "The 1 % holds for the normalised criterion (1) only: at those three $B$ the unnormalised criterion (2) "
     "spreads by <<u0:.2%>>, <<u1:.2%>> and <<u2:.2%>> (same definition). "
     "The printed criterion (1) values in Table 3 show "
@@ -1009,8 +1010,10 @@ say("For $n$ = 1 and $\\theta^i$ = 0, the spread (largest minus smallest critica
     dm=M["r2_miss_deficit_max"], s80=M["r4_spread_B8_eps0"], r0a=SPREAD_RANGE[0.0][0], r0b=SPREAD_RANGE[0.0][1], r1a=SPREAD_RANGE[0.05][0], r1b=SPREAD_RANGE[0.05][1], r2a=SPREAD_RANGE[0.1][0], r2b=SPREAD_RANGE[0.1][1], s85=M["r4_spread_B8_eps0p05"], u0=_sp2[0], u1=_sp2[1], u2=_sp2[2])
 _B02 = (60.0, 80.0)                      # the paper's Fig. 5 is at eps = 0.2; crit_row returns nan there at B = 30 and 40, so 60 and 80 are used
 _s02 = [spread(_b, 0.2) for _b in _B02]
-display(Markdown(f"At $\\varepsilon$ = 0.2 (the paper's Fig. 5) the spread of criterion (1) is still {_s02[0]:.1%} at "
-                 f"$B$ = {_B02[0]:g} and {_s02[1]:.1%} at $B$ = {_B02[1]:g}."))
+display(Markdown(f"At $\\varepsilon$ = 0.2 (the value of the paper's Fig. 5, which ends at $B$ = 40) the spread of "
+                 f"criterion (1) is still {_s02[0]:.1%} at $B$ = {_B02[0]:g} and {_s02[1]:.1%} at $B$ = {_B02[1]:g}. "
+                 f"At $B$ = 30 and 40 no spread is given: the largest $|S^*_{{B^o}}|$ in the $\\psi$ window lies at "
+                 f"its upper end."))
 _lst4 = []
 for _lab, _B, _p, _x, _nm in M["_t4_found"]:
     _i = PHI.index(_p)
@@ -1350,21 +1353,24 @@ for k_ in sorted(k_ for k_ in claims.metrics if claims.metrics[k_].get("structur
 # ## Reuse
 #
 # - `model.t_sens(B, psi, eps, n, thi)` returns $s^*$ and $S^*$ for the five inputs at one
-#   state. At $\varepsilon$ = 0 the values of $S^*$ for $\psi^o$, $B^o$, $\varepsilon$ and $n$
-#   are divided by $\varepsilon$. `model.crit_row(B, eps, find_roots=find_roots)` gives the
-#   critical values of one table row; `nan` from `crit_row` means that the objective is
-#   largest at an end of the window ($\psi$ = 0.05 to $10^4$); a lower local maximum can
-#   exist. `model.ae_psi_c(B, eps, find_roots=find_roots)` gives the Adler-Enig value ($n$ = 1),
+#   state. At $\varepsilon$ = 0 the values of $S^*$ for $\psi^o$, $B^o$, $\varepsilon$ and $n$,
+#   and of $s^*$ for $n$, are divided by $\varepsilon$. `model.crit_row(B, eps, find_roots=find_roots)` gives the
+#   critical values of one table row; `nan` from `crit_row` means that the search
+#   accepted no interior maximum. Either the objective is largest at an end of the window
+#   ($\psi$ = 0.05 to $10^4$; a lower local maximum can exist), or the search failed at a very
+#   narrow peak. The second case occurs at $\varepsilon$ = 0 for $B$ = 50, 60 and 100; the peak
+#   lies there within $10^{-5}$ (relative) of the Adler-Enig value from `ae_psi_c`. `model.ae_psi_c(B, eps, find_roots=find_roots)` gives the Adler-Enig value ($n$ = 1),
 #   with `from pymrm.checks import find_roots`; `nan` from `ae_psi_c` means that there is no
 #   single critical value for $\psi$ between 0.2 and 50. It does not mean that the tube cannot
-#   run away. `model.ae_alpha_c(beta, eps)` is the single back-integration.
+#   run away. Repeat the call with a larger `psi_hi`: $B$ = 6.7, $\varepsilon$ = 0.1 gives 100.9
+#   with `psi_hi=5e4`. `model.ae_alpha_c(beta, eps)` is the single back-integration.
 # - State which input the criterion was computed for, or give the measured spread over the
 #   five inputs as in R4.
 # - At small $B$ (here 5 and 7 at $\varepsilon$ = 0, 7 and 10 at $\varepsilon$ = 0.1) the Adler-Enig
 #   $\psi$ lies above the smallest critical value of criterion (1) (R3): a tube designed just
 #   below it can already be past the critical value for one or more inputs. The five values
-#   differ there, so no single boundary exists. The 1988 paper advises to compute the normalised
-#   sensitivity to the input of interest directly (pp. 99, 101); `model.t_sens` does this.
+#   differ there, so no single boundary exists. For low $B$ and $\varepsilon^{-1}$ the 1988 paper
+#   advises to compute the normalised sensitivity to the input of interest directly (pp. 99, 101); `model.t_sens` does this.
 # - `model.GeneralTube` implements its pointwise rate in `source`. `sensitivities` returns
 #   $\theta^*$ and, by the forward and the adjoint route (one column of $\partial G/\partial p$
 #   per parameter), $d\theta^*/dp$ for $p$ = ($B$, $\psi$, $\varepsilon$, $n$, $\theta^i$), each

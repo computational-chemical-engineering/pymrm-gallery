@@ -270,7 +270,8 @@ def crit_row(other, eps, by="psi", window=(0.05, 1e4), cols=range(10), n=1.0, th
     from the same marches) gives each column's highest node. Each column is refined
     in the bracket of every column's highest interior node (the ten peak together,
     and a narrow peak can fall between scan nodes); the highest refined maximum is
-    kept, and ``nan`` when a window end is higher (a lower interior maximum may exist). The bracket around it is zoomed (7
+    kept, and ``nan`` when a window end is higher (a lower interior maximum may exist) or when no
+    bracket is accepted (a very narrow peak, e.g. eps = 0, B >= 50). The bracket around it is zoomed (7
     points per level) until it is narrower than ``min(0.02 x, 2 w)``, ``w`` the
     curvature width; the maximum is then the single root of a Richardson central
     difference of the objective (steps ``h``, ``h/2``, ``h = min(rel_h x, h_width
