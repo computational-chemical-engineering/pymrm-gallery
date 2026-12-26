@@ -2,7 +2,7 @@
 # models.yaml is canonical; this file must not contradict it.
 id: A1.10
 slug: particle-resolved-dns-drag
-title: "Drag from particle-resolved DNS: Beetstra's law against its own data, the next DNS, and a bed"
+title: "Drag from particle-resolved DNS: Beetstra's law against its own data, a later DNS, and a bed"
 section: A
 status: published
 tier: T1
@@ -22,7 +22,7 @@ reference:
   doi: "10.1002/aic.11065"
   note: >
     Read in full from the page images at 300 dpi (journal page = PDF page + 488): eqs. 1 to 8, 16 and 17, Table 1, Table 2 (the
-    35 deviation triples) and the printed precision statements. The simulated drag values themselves are not printed and are
+    35 deviation triples) and the printed precision statements. The simulated drag values are not tabulated and are
     recovered from Table 2. No PDF and no page image is stored in the repository.
 
 reference_also:

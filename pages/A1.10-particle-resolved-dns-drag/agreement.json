@@ -5,7 +5,7 @@
     "pymrm": "3.4.1",
     "numpy": "2.5.4",
     "scipy": "1.18.1",
-    "openblas_coretype": "default",
+    "openblas_coretype": "Haswell",
     "threads": "1"
   },
   "metrics": {
@@ -463,6 +463,18 @@
       "structural": true,
       "note": "cells at Re = 200 with phi up to 0.5"
     },
+    "r3_ten_closer_tang200": {
+      "kind": "exact",
+      "value": 8,
+      "margin": 0.07507715714556626,
+      "min_margin": 0.02
+    },
+    "r3_ten_closer_phi02": {
+      "kind": "exact",
+      "value": 0,
+      "margin": 0.07507715714556626,
+      "min_margin": 0.02
+    },
     "r3_eq17_over_eq21_low_min": {
       "kind": "value",
       "value": 0.9528168551685083,
@@ -471,6 +483,16 @@
     "r3_eq17_over_eq21_low_max": {
       "kind": "value",
       "value": 1.1477946313287142,
+      "rtol": 0.01
+    },
+    "r3_eq17_over_eq21_mid_min": {
+      "kind": "value",
+      "value": 1.055938036372696,
+      "rtol": 0.01
+    },
+    "r3_eq17_over_eq21_mid_max": {
+      "kind": "value",
+      "value": 1.3051572260330522,
       "rtol": 0.01
     },
     "r3_ten_over_eq21_min": {
@@ -589,6 +611,18 @@
       "kind": "value",
       "value": 0.0865486058406213,
       "rtol": 0.01
+    },
+    "r4_gap_lower_ge200": {
+      "kind": "exact",
+      "value": 44,
+      "margin": 0.06412220875801893,
+      "min_margin": 0.02
+    },
+    "r4_gap_total_ge200": {
+      "kind": "exact",
+      "value": 44,
+      "structural": true,
+      "note": "Tang cells with Re of 200 and more"
     },
     "r4_together_holds": {
       "kind": "exact",
@@ -835,6 +869,16 @@
       "value": 1.172572561931265,
       "rtol": 0.01
     },
+    "r4_rz_slow_wd_min": {
+      "kind": "value",
+      "value": 0.008426575391537128,
+      "rtol": 0.01
+    },
+    "r4_rz_slow_wd_max": {
+      "kind": "value",
+      "value": 0.2154722578264352,
+      "rtol": 0.01
+    },
     "r4_single_White_over_TL": {
       "kind": "value",
       "value": 1.3369010345217875,
@@ -923,6 +967,12 @@
     ],
     "r4_gap_frac_le100": [
       "8.7 %"
+    ],
+    "r4_rz_slow_wd_min": [
+      "0.8 %"
+    ],
+    "r4_rz_slow_wd_max": [
+      "22 %"
     ],
     "r4_rz_slow_above_table1": [
       "22"
@@ -1161,6 +1211,12 @@
       "Tang's F read as the total force (times 1 - phi)",
       "eq. 17 root read on the interstitial Re (that route only)"
     ],
+    "r4_rz_slow_wd_min": [
+      "Tang's F read as the total force (times 1 - phi)"
+    ],
+    "r4_rz_slow_wd_max": [
+      "Tang's F read as the total force (times 1 - phi)"
+    ],
     "r3_sd_at_z3": [
       "Tang's F read as the total force (times 1 - phi)",
       "no rescaling of Tang's value to Beetstra's Re"
@@ -1188,6 +1244,9 @@
     "r4_apart_holds": [
       "Tang's F divided by (1 - phi)"
     ],
+    "r4_gap_lower_ge200": [
+      "Tang's F divided by (1 - phi)"
+    ],
     "r3_sd_spread_flip": [
       "no rescaling of Tang's value to Beetstra's Re"
     ],
@@ -1201,6 +1260,12 @@
       "Tenneti's F not converted by 1 - phi"
     ],
     "r3_ten_over_eq17_phi02_Re300": [
+      "Tenneti's F not converted by 1 - phi"
+    ],
+    "r3_ten_closer_tang200": [
+      "Tenneti's F not converted by 1 - phi"
+    ],
+    "r3_ten_closer_phi02": [
       "Tenneti's F not converted by 1 - phi"
     ],
     "r3_ten_over_tang200_min": [
@@ -1225,6 +1290,12 @@
       "eq. 17 root read on the interstitial Re (that route only)"
     ],
     "r3_eq17_over_eq21_low_max": [
+      "eq. 17 root read on the interstitial Re (that route only)"
+    ],
+    "r3_eq17_over_eq21_mid_min": [
+      "eq. 17 root read on the interstitial Re (that route only)"
+    ],
+    "r3_eq17_over_eq21_mid_max": [
       "eq. 17 root read on the interstitial Re (that route only)"
     ],
     "r4_stokes_gap": [

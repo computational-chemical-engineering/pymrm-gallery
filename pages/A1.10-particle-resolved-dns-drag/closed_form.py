@@ -2,7 +2,7 @@
 
 numpy only; no pymrm, no data loading, no plotting. Normalisation (Beetstra et al. 2007, eq. 1; Tang et al. 2015, p. 690):
 ``F = F_d / (3 pi mu d U)`` with ``F_d = (1 - phi) F_(g->s)`` the drag force, ``U`` the superficial velocity and
-``Re = rho_g U d / mu`` (eq. 2). Every function is vectorised in ``phi`` and ``Re``. The keyword arguments with a default
+``Re = rho_g U d / mu`` (eq. 2). The drag laws are vectorised in ``phi`` and ``Re`` (Re > 0); ``n_rz`` takes one ``Re_t`` at a time. The keyword arguments with a default
 are the printed constants; a break row of the page changes one of them and calls the same function.
 """
 from __future__ import annotations
