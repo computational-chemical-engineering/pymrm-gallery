@@ -357,7 +357,8 @@ class Column:
     flux : {"ks", "lin"}
         Film route.
     ks_kw : dict, optional
-        Defect switches passed to :func:`flux_ks` (``xi_on``, ``b_at``).
+        Defect switches passed to :func:`flux_ks` (``xi_on``, ``b_at``) and its fixed-point controls
+        ``tol`` and ``maxit``.
     perim_factor : float
         Multiplies the interfacial perimeter ``pi d`` (``1/pi`` is an injected defect).
     z0, zt : float
