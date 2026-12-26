@@ -1,11 +1,15 @@
 id: F3.9
 section: F
-title: CO2 absorption in a hollow-fibre membrane contactor
 catalog_reference: Hoff et al., Industrial & Engineering Chemistry Research 43 (2004)
 priority: P2
 tier: T2
-structures: S6+S7+S10
 status: needs-paper
+title: 'What a liquid mixing point is worth in a membrane tube: as much as a larger diffusivity (Hoff et al. 2004)'
+source_decision: 'DECIDED 2026-12-26 FROM PAGE IMAGES. ORIGIN: IND. ENG. CHEM. RES. 43, 4908-4921 (PAGE = PDF + 4907). SECOND DOCUMENT, SAME MODULE AND
+  RUNS, OPEN ACCESS: HOFF, DR. ING. THESIS, NTNU 2003, HTTPS://HDL.HANDLE.NET/11250/248056 (PAGE = PDF - 14): PRINTS K2, H, SALTING-OUT COEFFICIENTS, D_CO2,
+  VISCOSITY (CURVE), PRESSURE PER RUN (THROUGH K_G) AND THE SENSITIVITY TABLES 8-2, 8-3. THIRD: ABOUDHEIR ET AL. 2003 (TERMOLECULAR LAW).'
+structures:
+- S6
 reference:
   authors:
   - Hoff, K. A.
@@ -13,20 +17,15 @@ reference:
   - Falk-Pedersen, O.
   - Svendsen, H. F.
   year: 2004
-  title: Modeling and Experimental Study of Carbon Dioxide Absorption in Aqueous Alkanolamine
-    Solutions Using a Membrane Contactor
+  title: Modeling and Experimental Study of Carbon Dioxide Absorption in Aqueous Alkanolamine Solutions Using a Membrane Contactor
   container: Industrial & Engineering Chemistry Research 43 4908-4921
   doi: 10.1021/ie034325a
 paper:
-  on_disk: null
+  on_disk: /home/eajfpeters/Zotero/data/storage/CLLVLEIP/Hoff - 2004 - Modeling and Experimental Study of Carbon Dioxide Absorption in Aqueous Alkanola.pdf
   open_access: false
-  checked: '2026-12-13'
-blocker:
-  kind: paper
-  question: ''
-  detail: 'PDF not on disk; requested from zotero on 2026-12-13 (TR09 browser route).
-    Details and all references: docs/catalog-extension-2026-12.yaml.'
-  artifacts: []
-notes: 'Catalogue extension 2026-12-13. Data availability judged from abstracts: confirm
-  the paper prints its equations and data before building.'
-updated: '2026-12-13'
+  checked: '2026-12-26'
+blocker: null
+notes: 'With the constants of the thesis and nothing fitted the rebuilt model gives rms 0.18 of ln rate on 32 runs (authors: 0.14). The first plan needed
+  two fitted factors because H of water, one viscosity and no salting out were used. The CO2 pressure falls by 8 to 9 % along two of the velocity series.
+  Misprints: list of f39_PLAN1.md; thesis: canister 280 mm for 28 mm (p. 88), Eq. 7.40 cited for 7.44 (p. 168), open symbols of Fig. 7.19 interchanged.'
+updated: '2026-12-26'
