@@ -1,0 +1,61 @@
+species,formula,phase,description,formula_from
+ACAC,C2H4O2,liquid,acetic acid,ORNL/TM-2021/2335 Table 10
+ACQUA,H2O,solid,moisture,ORNL/TM-2021/2335 Table 10
+ACROL,C3H4O,liquid,acrolein,ORNL/TM-2021/2335 Table 10
+ALD3,C3H6O,liquid,"propanal and acetone, lumped",from the names propanal and acetone
+ANISOLE,C7H8O,liquid,anisole,from the name
+C2H4,C2H4,gas,C2H4,ORNL/TM-2021/2335 Table 10
+C2H5OH,C2H6O,liquid,C2H5OH,ORNL/TM-2021/2335 Table 10
+C2H6,C2H6,gas,C2H6,ORNL/TM-2021/2335 Table 10
+C3H6O2,C3H6O2,liquid,acetol,ORNL/TM-2021/2335 Table 10
+CELL,C6H10O5,solid,cellulose,Fig. S4 of the SI of Note I
+CELLA,C6H10O5,solid,active cellulose,ORNL/TM-2021/2335 Table 10
+CH2O,CH2O,gas,CH2O,ORNL/TM-2021/2335 Table 10
+CH3CHO,C2H4O,liquid,acetaldehyde,ORNL/TM-2021/2335 Table 10
+CH3OH,CH4O,liquid,CH3OH,ORNL/TM-2021/2335 Table 10
+CH4,CH4,gas,CH4,ORNL/TM-2021/2335 Table 10
+CHAR,C,solid,"char, counted as carbon",ORNL/TM-2021/2335 Table 10
+CO,CO,gas,CO,ORNL/TM-2021/2335 Table 10
+CO2,CO2,gas,CO2,ORNL/TM-2021/2335 Table 10
+COUMARYL,C9H10O2,liquid,coumaryl alcohol,from the compound named in Table 2 (coumaryl alcohol)
+CRESOL,C7H8O,liquid,cresol,ORNL/TM-2021/2335 Table 10
+FE2MACR,C11H12O4,liquid,sinapyl aldehyde,from the full name on p. 2874 of Note I
+FFA,C18H32O2,liquid,free fatty acids,p. 2874 of Note I
+FURF,C5H4O2,liquid,furfural,ORNL/TM-2021/2335 Table 10
+GLYOX,C2H2O2,liquid,glyoxal,ORNL/TM-2021/2335 Table 10
+GMSW,C5H8O4,solid,glucomannan (softwood hemicellulose),Fig. S4 of the SI of Note I
+G_C2H4,C2H4,trapped,trapped C2H4,ORNL/TM-2021/2335 Table 10
+G_C2H6,C2H6,trapped,trapped C2H6,ORNL/TM-2021/2335 Table 10
+G_CH3OH,CH4O,trapped,trapped CH3OH,ORNL/TM-2021/2335 Table 10
+G_CH4,CH4,trapped,trapped CH4,ORNL/TM-2021/2335 Table 10
+G_CO,CO,trapped,trapped CO,ORNL/TM-2021/2335 Table 10
+G_CO2,CO2,trapped,trapped CO2,ORNL/TM-2021/2335 Table 10
+G_COH2,CH2O,trapped,trapped CO + H2 (stiff in 2018),ORNL/TM-2021/2335 Table 10
+G_COH2L,CH2O,trapped,"trapped CO + H2, loose (2018)",ORNL/TM-2021/2335 Table 10
+G_H2,H2,trapped,trapped H2,ORNL/TM-2021/2335 Table 10
+G_PHENOL,C6H6O,trapped,trapped PHENOL,ORNL/TM-2021/2335 Table 10
+H2,H2,gas,H2,ORNL/TM-2021/2335 Table 10
+H2O,H2O,liquid,H2O,ORNL/TM-2021/2335 Table 10
+HAA,C2H4O2,liquid,hydroxyacetaldehyde,ORNL/TM-2021/2335 Table 10
+HCE1,C5H8O4,solid,activated hemicellulose 1,ORNL/TM-2021/2335 Table 10
+HCE2,C5H8O4,solid,activated hemicellulose 2,ORNL/TM-2021/2335 Table 10
+HCOOH,CH2O2,liquid,HCOOH,ORNL/TM-2021/2335 Table 10
+HMFU,C6H6O3,liquid,hydroxymethylfurfural,ORNL/TM-2021/2335 Table 10
+HMWL,C24H28O4,liquid,heavy molecular weight lignin,p. 2874 of Note I
+ITANN,C8H4O4,solid,tannin intermediate,ORNL/TM-2021/2335 Table 10
+LIG,C11H12O4,solid,lignin intermediate,ORNL/TM-2021/2335 Table 10
+LIGC,C15H14O4,solid,carbon-rich lignin,Fig. S4 of the SI of Note I
+LIGCC,C15H14O4,solid,lignin intermediate,ORNL/TM-2021/2335 Table 10
+LIGH,C22H28O9,solid,hydrogen-rich lignin,Fig. S4 of the SI of Note I
+LIGO,C20H22O10,solid,oxygen-rich lignin,Fig. S4 of the SI of Note I
+LIGOH,C19H22O8,solid,lignin intermediate,ORNL/TM-2021/2335 Table 10
+LVG,C6H10O5,liquid,levoglucosan,ORNL/TM-2021/2335 Table 10
+MLINO,C19H34O2,liquid,methyl linoleate,ORNL/TM-2021/2335 Table 10
+PHENOL,C6H6O,liquid,phenol,ORNL/TM-2021/2335 Table 10
+TANN,C15H12O7,solid,tannins,Fig. S4 of the SI of Note I
+TGL,C57H100O7,solid,triglycerides,Fig. S4 of the SI of Note I
+U2ME12,C13H22O2,liquid,"unsaturated ester, lumped",ORNL/TM-2021/2335 Table 10
+VANILLIN,C8H8O3,liquid,vanillin,ORNL/TM-2021/2335 Table 10
+XYGR,C5H8O4,solid,grass hemicellulose,ORNL/TM-2021/2335 Table 10
+XYHW,C5H8O4,solid,xylan (hardwood hemicellulose),Fig. S4 of the SI of Note I
+XYLAN,C5H8O4,liquid,"C5 sugars, lumped",ORNL/TM-2021/2335 Table 10

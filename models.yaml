@@ -4318,6 +4318,41 @@ models:
     data: {tier: 2, method: table, status: complete}
     related: [B3.1, B3.2, B3.4, B3.5, E2.1, I1.8]
 
+  - id: B3.12
+    slug: ranzi-multistep-biomass-pyrolysis
+    title: "Ranzi, Debiagi and Frassoldati (2017): a biomass pyrolysis scheme with its missing products filled in"
+    description: >
+      The 29-reaction scheme for cellulose, hemicellulose, lignin and extractives, tested against the yields and calculated
+      curves of the article that prints it. Do not run Table 1 as printed: five reactions end in a bare plus sign and do not
+      balance. This page completes them with terms that the group's schemes of 2014, 2015 and 2018 print, and with two choices of
+      its own: trapped hydrogen added to reaction 2, and the printed trapped CO2 of reaction 9 lowered. Table 1 of 2017 prints
+      none of the added terms. The calculated residues of cellulose, hemicelluloses and six lignins then return, but
+      only 23 of the 52 product yields of the article's Table 2. Its levoglucosan does not return with the constants of Table 1; it does
+      with two rate constants of the 2015 scheme, which does not show how the table was made. No yield is compared with a measurement. For new work take a version that is
+      printed complete, such as the 2018 scheme of the same group (Debiagi et al., 2018), and check the element balance of every reaction.
+    section: B
+    status: planned
+    tier: T1
+    priority: P1
+    structures: [S1]
+    phases: [gas-solid]
+    reference:
+      authors: ["Ranzi, E.", "Debiagi, P. E. A.", "Frassoldati, A."]
+      year: 2017
+      container: "ACS Sustainable Chemistry & Engineering 5(4), 2867-2881"
+      doi: 10.1021/acssuschemeng.6b03096
+      note: >
+        Added terms from the Supporting Information of Corbetta et al. (2014, Energy Fuels 28, 3884-3898) and Debiagi et al.
+        (2015, Energy Fuels 29, 6544-6555) and from Debiagi et al. (2018, J. Anal. Appl. Pyrolysis 134,
+        326-335), read as reprinted in report ORNL/TM-2021/2335 and compared with its Table 1.
+    predicts: [yields of 26 volatile species and solid residue of a biomass under a heating programme, missing terms of an incompletely printed reaction table, levoglucosan yield of the 2017 and 2018 schemes]
+    pymrm_api: [BlockLayout, newton, checks.observed_orders, checks.find_roots]
+    data: {tier: 2, method: table, status: complete, note: "Reaction tables and Table 2 transcribed; calculated lines of Figs. 7, 8, 10, 12 and 14 digitised"}
+    note: >
+      Read from the page images. No value of the gas constant, the start temperature or a hold was found in the article. The added
+      terms are not printed in Table 1 of 2017.
+    related: [B3.9, B3.7, C1.5]
+
   - id: B3.14
     slug: wood-chip-pyrolysis-pressure
     title: "Pyrolysis of a dry wood chip (Park, Atreya and Baum 2010): the heat taken up by the escaping gas counts for the time, its pressure hardly for oil or time"

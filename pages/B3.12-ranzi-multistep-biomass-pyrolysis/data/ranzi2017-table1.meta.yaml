@@ -1,0 +1,51 @@
+dataset_id: ranzi2017-table1
+title: 'Table 1 of Note I: 29 reactions of biomass pyrolysis, as printed'
+status: complete
+provenance_tier:
+  tier: 2
+  note: Printed table, transcribed.
+source:
+  authors:
+  - Ranzi, E.
+  - Debiagi, P. E. A.
+  - Frassoldati, A.
+  year: 2017
+  title: 'Mathematical Modeling of Fast Biomass Pyrolysis and Bio-Oil Formation. Note I: Kinetic Mechanism of Biomass
+    Pyrolysis'
+  container: ACS Sustainable Chemistry & Engineering 5(4), 2867-2881
+  doi: 10.1021/acssuschemeng.6b03096
+  access: Article PDF held outside the repository, lawful access. No PDF and no page image is stored in this repository.
+  licence: all rights reserved (facts extracted; no figure, table layout or page image is reproduced)
+acquisition:
+  method: table
+  table: Table 1, p. 2875
+  operator: plan agent (Claude Opus 5.6, assisted), checked row by row on the page image by the builder
+  estimated_error: none beyond transcription; element balances test the table
+  date: '2026-12-24'
+conditions: The unit of E is not printed in Table 1; p. 2877 prints the ash formulas in kcal/kmol and the 2015 scheme
+  cal/mol.
+notes: The species spelled FENOL in the table is PHENOL here.
+columns:
+- name: reaction
+  unit: '-'
+  description: number in the source
+- name: reactant
+  unit: '-'
+  description: species consumed, first order
+- name: products
+  unit: '-'
+  description: coefficients (mol per mol reactant) and species; G_X is the trapped group written G{X} in the source
+- name: A
+  unit: 1/s, or 1/(s K) when n = 1
+  description: prefactor
+- name: n
+  unit: '-'
+  description: power of T in the prefactor
+- name: E_cal_mol
+  unit: cal/mol
+  description: activation energy
+- name: open_end
+  unit: '-'
+  description: 1 when the printed product list ends in a bare plus sign
+redistribution_basis: Numerical values are facts, not protected by copyright (Feist, 1991); extraction for scientific
+  research is covered by Art. 15n Auteurswet (DSM Art. 3). No figure, page image or table layout is reproduced.

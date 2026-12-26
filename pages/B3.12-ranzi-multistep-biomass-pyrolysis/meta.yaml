@@ -1,0 +1,96 @@
+# Page metadata. Validated against models.yaml by scripts/check_metadata.py.
+# models.yaml is canonical; this file must not contradict it.
+id: B3.12
+slug: ranzi-multistep-biomass-pyrolysis
+title: "Ranzi, Debiagi and Frassoldati (2017): a biomass pyrolysis scheme with its missing products filled in"
+section: B
+status: planned
+tier: T1
+priority: P1
+structures: [S1]
+phases: [gas-solid]
+
+authors:
+  - name: "PyMRM Gallery contributors"
+    orcid: null
+
+reference:
+  authors: ["Ranzi, E.", "Debiagi, P. E. A.", "Frassoldati, A."]
+  year: 2017
+  title: "Mathematical Modeling of Fast Biomass Pyrolysis and Bio-Oil Formation. Note I: Kinetic Mechanism of Biomass Pyrolysis"
+  container: "ACS Sustainable Chemistry & Engineering 5(4), 2867-2881"
+  doi: "10.1021/acssuschemeng.6b03096"
+  note: >
+    Read from the page images (journal page = PDF page + 2866): Table 1 (p. 2875), Table 2 and the ash rule (p. 2877),
+    Figs. 7 (p. 2872), 8 (p. 2873), 10 (p. 2874), 12 (p. 2876) and 14 (p. 2878); Supporting Information, Table S1 (p. S4)
+    and Fig. S4 (p. S5). No PDF and no page image is stored in the repository.
+
+reference_terms:
+  - authors: ["Corbetta, M.", "Frassoldati, A.", "Bennadji, H.", "Smith, K.", "Serapiglia, M. J.", "Gauthier, G.", "Melkior, T.", "Ranzi, E.", "Fisher, E. M."]
+    year: 2014
+    container: "Energy & Fuels 28(6), 3884-3898, Supporting Information, p. S1"
+    note: "Prints the char of reactions 2, 9 and 10."
+  - authors: ["Debiagi, P. E. A.", "Pecchi, C.", "Gentile, G.", "Frassoldati, A.", "Cuoci, A.", "Faravelli, T.", "Ranzi, E."]
+    year: 2015
+    container: "Energy & Fuels 29(10), 6544-6555, Supporting Information, PDF page 7"
+    note: "Prints the same char terms and the two rate constants of active cellulose used in the comparison."
+  - authors: ["Wiggins, G. M.", "Parks II, J. E."]
+    year: 2022
+    container: "ORNL/TM-2021/2335, Oak Ridge National Laboratory, Tables 9, 10 and 15 and pp. 30-32"
+    note: "Reprints the 2018 scheme, which prints the terms added to reaction 14 and the char of reaction 17."
+  - authors: ["Debiagi, P.", "Gentile, G.", "Cuoci, A.", "Frassoldati, A.", "Ranzi, E.", "Faravelli, T."]
+    year: 2018
+    container: "Journal of Analytical and Applied Pyrolysis 134, 326-335"
+    note: "Table 1 (p. 329) compared with the ORNL reprint: all 32 rows agree in products, coefficients and rate constants."
+  - authors: ["Gentile, G.", "Debiagi, P. E. A.", "Cuoci, A.", "Frassoldati, A.", "Ranzi, E.", "Faravelli, T."]
+    year: 2017
+    container: "Chemical Engineering Journal 321, 458-473"
+    note: "Appendix B (p. 472) read for the rows of reactions 2, 9 and 10: the same products and coefficients as in 2014 and 2015."
+
+pymrm_min_version: "3.4.1"
+runtime_seconds: 57
+datasets:
+  - ranzi2017-table1.csv
+  - added-products.csv
+  - debiagi2018-as-reprinted-ornl.csv
+  - group-2014-2015-rows.csv
+  - species.csv
+  - ranzi2017-table2.csv
+  - ranzi2017-table2-totals.csv
+  - ranzi2017-si-lignins.csv
+  - ornl-batch.csv
+  - ranzi2017-fig7-plateaus.csv
+  - ranzi2017-fig8-plateaus.csv
+  - ranzi2017-fig7-fig8-steep.csv
+  - ranzi2017-fig10-calc-tg.csv
+  - ranzi2017-fig12-calc-tg.csv
+  - ranzi2017-fig14-left.csv
+  - check_values.csv
+
+validation:
+  - "element balance of every typed reaction"
+  - "the march against an own network in moles integrated with LSODA, which shares no assembly code with it"
+  - "every row of the check table (numpy and scipy, not the page's code) agrees within its rtol before the first result"
+  - "second order of the march in the step size, for both schemes"
+  - "each claim has a break row that moves it"
+
+adds: >
+  pymrm adds little: the model is a linear set of ordinary differential equations. It supplies BlockLayout for many cases in one
+  system, newton for the steps, checks.observed_orders and checks.find_roots. The page adds the element balance of the
+  printed table, the completed rows with the evidence for each, and their comparison with the article's own numbers.
+
+agreement: >
+  Table 1 as printed does not balance in five rows and loses mass without a warning, while the calculated yields of Table 2 add up to
+  nearly the whole feed. Completed with terms that the same group printed in other versions of the scheme (not printed in Table 1 of 2017)
+  and with two choices of this page, the scheme returns the article's calculated residues of cellulose, two hemicelluloses and six lignins
+  where the drawn lines are flat or fall slowly, and the lignin and tannin products of Table 2; in all, 23 of the 52 product yields
+  of Table 2 return. The char added to reaction 2 is not confirmed by
+  Fig. 7. The levoglucosan and hydroxymethylfurfural of Table 2 do not return with the rate constants of Table 1; they do with two
+  constants of the 2015 scheme, which does not show how the table was made. The residue of Table 2 and its composition do not return
+  exactly. No yield is compared with a measurement. The values are printed on the page and checked by CI.
+
+caveats: >
+  The trapped hydrogen added to reaction 2 and the smaller trapped CO2 of reaction 9 are choices of this page; other endings
+  of reaction 2 close as well. Gas constant, start temperature and hold are CHOSEN. Table 2 and the drawn lines are model results
+  of the article, not measurements: the page scores no scheme on a measured yield. Yields are primary ones, without
+  gas-phase reactions. Verdict thresholds on the drawn lines are CHOSEN.
