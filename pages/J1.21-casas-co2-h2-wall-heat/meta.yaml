@@ -66,7 +66,7 @@ adds: >
 
 agreement: >
   With one h_L law and one velocity factor fitted to the reference run the model follows the thermocouples of 21 runs;
-  its highest temperatures lie below the measured ones in every run. The values are printed on the page and checked by CI.
+  its highest temperatures, as a mean over the five thermocouples, lie below the measured ones in every run. The values are printed on the page and checked by CI.
 
 caveats: >
   A model result for the first pass through a clean bed at feed temperature: no wide bed was measured and no cycle is

@@ -122,7 +122,7 @@
     },
     "fig11_worst_drawn": {
       "kind": "bound",
-      "value": 3.249057685484791,
+      "value": 3.2490573998582017,
       "max": 4.0,
       "basis": "chosen",
       "note": "%, CO2 fed until breakthrough, nine runs of Fig. 11, pressures as drawn"
@@ -149,7 +149,7 @@
     },
     "fig11_H2_high": {
       "kind": "value",
-      "value": 9.788211650708822,
+      "value": 9.788211459679452,
       "rtol": 0.02
     },
     "slice_worst": {
@@ -273,31 +273,31 @@
     },
     "ratio_hL_half": {
       "kind": "value",
-      "value": 0.7340062216946753,
+      "value": 0.7340062150869846,
       "rtol": 0.01
     },
     "ratio_hL_double": {
       "kind": "value",
-      "value": 0.5889703728627403,
+      "value": 0.5889703666712442,
       "rtol": 0.01
     },
     "other_inputs_shift": {
       "kind": "bound",
-      "value": 0.003465361095969288,
+      "value": 0.003465354610304172,
       "max": 0.01,
       "basis": "chosen",
       "note": "four other inputs, the allowance of ratio_ref"
     },
     "drawn_peak_gap": {
       "kind": "bound",
-      "value": 0.4142045927231379,
+      "value": 0.4142045926259357,
       "max": 1.5,
       "basis": "chosen",
       "note": "K, five peaks of the lines drawn in Fig. 4"
     },
     "ratio_capacity": {
       "kind": "value",
-      "value": 0.5976724983215896,
+      "value": 0.5976725046907191,
       "rtol": 0.01
     },
     "ratio_tube": {
@@ -317,7 +317,7 @@
     },
     "q_heat_length_other": {
       "kind": "bound",
-      "value": 2.155379627287224,
+      "value": 2.155371852921184,
       "max": 5.0,
       "basis": "chosen",
       "note": "%, loading of the bed that keeps its heat from 1.2 to 5 m at 25 and 75 % CO2; the bound was set after the values were known"

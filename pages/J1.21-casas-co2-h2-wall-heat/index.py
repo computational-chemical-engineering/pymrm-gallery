@@ -17,7 +17,7 @@
 # %% [markdown]
 # ---
 # title: "CO2 and H2 on activated carbon: what the metal of a lab column adds to the capacity"
-# description: "Adsorbers are sized on breakthrough curves measured in small steel columns. In the column model of Casas et al. (2012) for CO2 and H2 on activated carbon, the same clean bed without its metal keeps its heat and lets CO2 through after about 0.6 of the time. The page holds the model against the thermocouples of 21 runs and gives a hand rule for the bed that keeps its heat."
+# description: "Adsorbers are sized on breakthrough curves measured in small steel columns. In the column model of Casas et al. (2012) for CO2 and H2 on activated carbon, the same clean bed without its metal keeps its heat and lets CO2 through after about 0.64 of the time (equal parts, 15 bar, 25 °C, wall coefficient and flow fitted by this page). The page holds the model against the thermocouples of 21 runs and gives a hand rule for the bed that keeps its heat."
 # categories: [sec:J, struct:S4, struct:S5, struct:S7, struct:S10, tier:T2, data:tier4]
 # date: 2026-12-25
 # ---
@@ -29,19 +29,21 @@
 # To size an adsorber, a vessel with a solid that takes one gas out of a mixture, people feed the mixture to a small clean
 # column and record when that gas appears at the outlet. Casas et al. (2012) did this for CO2 and H2 on activated carbon in
 # a column of 2.5 cm whose metal, tube and heating jacket together, can store far more heat than the carbon. **In their
-# column model, with the wall coefficient and the flow fitted by this page to their measured temperatures, the same clean
-# bed without its metal keeps its heat and lets CO2 through after about 0.64 of the time (equal parts CO2 and H2, 15 bar,
-# 25 °C); refits with other constants that follow the measurements no worse gave between 0.52 and 0.70.** The ratio belongs
-# to this column: a longer bed, another flow or less metal changes it, while the CO2 held per kg in the bed that keeps its
-# heat hardly changes with the length, so size the first pass through a clean, wide bed at feed temperature on that
-# loading. No wide bed was measured, and the bed of a pressure swing cycle starts warm and partly loaded and needs a cycle
-# model.
+# column model, with the wall coefficient and the flow fitted by this page to the measured temperatures of one run, the
+# same clean bed without its metal keeps its heat and lets CO2 through after about 0.64 of the time (equal parts CO2 and
+# H2, 15 bar, 25 °C); refits with other constants and no worse overall score against all 21 runs gave between 0.52 and
+# 0.70, which is what was tried and not an error margin.** The ratio belongs to this column: a longer bed, another flow or
+# less metal changes it. For the first pass through a wide clean bed at feed temperature use the CO2 held per kg in the bed
+# that keeps its heat: in the model it changes by less than 5 % from 1.2 to 5 m at the gas velocity of the lab column, and
+# it is lower in a shorter or faster bed. No wide bed was measured, and the bed of a pressure swing cycle starts warm and
+# partly loaded and needs a cycle model.
 #
 # To fit the model on the lab column and then set the heat transfer to the wall to zero is the authors' own route to a
 # large bed (2013, p. 186), and they state that size and velocity change the times of their adiabatic cycle and not its
-# performance (2013, pp. 185 and 188). The page adds the size of the effect for this column, its test on the 21 runs and
-# the range of the refits. The hand rule was derived for this page; whether a textbook has it was not checked. The fitted
-# model's highest temperatures lie below the measured ones in all 21 runs, by 3 to 4 K on average.
+# performance (2013, pp. 185 and 188). The page adds the size of the effect for this column, a score of the lab
+# column model against the 21 runs, which the authors also compare with their model in Figs. 7 and 9, and the refits. The
+# hand rule was derived for this page; whether a textbook has it was not checked. The fitted model's highest temperatures,
+# as a mean over the five thermocouples, lie below the measured ones in all 21 runs, by 3 to 4 K on average.
 
 # %%
 # Bootstrap: the pymrm this page was checked with, and the gallery files it was
@@ -124,8 +126,8 @@ rms = lambda x: float(np.sqrt(np.mean(np.square(x))))
 # thermally insulated from the column wall, as it happens in industrial PSA plants" (2013, p. 186). They call the model
 # "very sensitive to the details of the description of heat effects, particularly regarding temperature and adsorption
 # capacity" (2012, p. 153). A comparison of the two beds, or a size of the effect, was not found in the three papers read
-# (2012, 2013 and Schell et al. 2012). Four works that the 2012 paper cites were not read: Ruthven (1984),
-# Kim et al. (1994), Lopes et al. (2011) and Mulgundmath et al. (2012).
+# (2012, 2013 and Schell et al. 2012). Of the works that the 2012 paper cites only Schell et al. (2012) was read; not read are,
+# among others, Ruthven (1984), Kim et al. (1994), Lopes et al. (2011) and Mulgundmath et al. (2012).
 #
 # **Against the related pages.** `J1.18` treats a hydrogen bed at one temperature, `J1.26` weighs heat against the uptake
 # rate in a cooled temperature swing step, and `J1.16` runs a cycle. This page asks what the metal of the measuring column
@@ -183,6 +185,10 @@ rms = lambda x: float(np.sqrt(np.mean(np.square(x))))
 # column. $R_o$ and $C_w$ are lumped values for the steel tube and these shells (Table 2). The two $k$ and $h_W$ are the authors' fits to the
 # reference run (pp. 149 and 152).
 #
+# Two reading notes. Table 4 (p. 152) prints the unit mol/m³ for the saturation loading beside mol/kg for its prefactor; Schell et al. print
+# the same numbers in mmol/g, and mol/kg is used here. The 2013 paper gives the inner radius as 2.5 cm in the text (p. 185) and as 0.0125 m
+# in its Table 4 (p. 189); the page uses 0.0125 m.
+#
 # CHOSEN by the page, because the papers do not print them:
 #
 # - **Gas heat capacities:** He 20.8, H2 29.0, CO2 42.0 J/(mol K). The paper uses averages over 298 to 373 K at 15 bar (pp. 148 and 150) and
@@ -230,8 +236,8 @@ say("**Why $h_L$ is fitted here.** The paper fits $Nu = h_L2R_i/K_L = \\eta_1Re^
     "$\\eta_1$ = 41.13 and $\\eta_2$ = 0.32 (p. 152, Table 3), and states $K_L = D_LC_g$ (p. 151). It does not print the length in $Re$. "
     "With $Re$ on the particle (<<re:.0f>>, viscosity 1.5·10⁻⁵ Pa s CHOSEN) this gives <<hL_printed:.0f>> W/(m² K); the twelve readings tried "
     "(three for $K_L$, two lengths, superficial or interstitial velocity) give <<hL_reading_min:.0f>> to <<hL_reading_max:.0f>>. "
-    "In this model the temperature lines drawn in Fig. 4 are followed with 61 W/(m² K) (R1). Since the reading of the expression is open, the "
-    "page fits $h_L$ and does not use it.", re=NU["Re"])
+    "In this model the temperature lines drawn in Fig. 4 are followed with 61 W/(m² K) (R1). Which reading the authors used is not known here, so the "
+    "page fits $h_L$ and does not use the expression.", re=NU["Re"])
 _mu, _M = 1.5e-5, REF.y * 44.01e-3 + (1 - REF.y) * 2.016e-3          # viscosity CHOSEN, molar mass of the feed
 _u = REF.Q / A
 _dp = REF.L * (150 * _mu * (1 - REF.eps_b) ** 2 / (REF.eps_b ** 3 * REF.dp ** 2) * _u
@@ -250,7 +256,7 @@ say("**Pressure drop.** Eq. 10 of the paper, with the viscosity 1.5·10⁻⁵ Pa
 #   10 cm: there model and measurement are compared at + 8 K, so that all 84 arrivals from 35 to 110 cm count.
 # - **Table 5** (p. 158): 24 pairs of SIMULATED breakthrough times. **Fig. 11** (p. 159): SIMULATED pure H2 per pass and
 #   recovery of nine runs with equal parts.
-# - **Pressures as drawn.** Figs. 10 and 11 draw the runs with equal parts at 5, 11, 16, 26 and 37 bar (Fig. 11, 25 °C) and at
+# - **Pressures as drawn.** Fig. 11 draws the runs with equal parts at 5, 11, 16, 26 and 37 bar (25 °C) and at
 #   5, 9, 14 and 26 bar (45 °C), where Table 5 and Figs. 6 to 9 name 5, 10, 15, 25 and 35 bar. R1 scores both.
 # - **Binary loadings** at 25 °C and 20 to 80 bar (Schell et al. 2012, Fig. 8), for the mixture isotherm.
 # - **Refits:** constants, velocities and scores of the versions of the model in R3, computed with a second code (the scores of four of them with the model of this page; see the sidecars).
@@ -430,7 +436,8 @@ beds |= {("fig11", i, d): fig11_bed(r, d) for i, r in enumerate(FIG11) for d in 
 LEAN = [(25.0, y, 15.0) for y in (0.02, 0.04, 0.07, 0.10)] + [(25.0, 0.5, 1.0), (100.0, 0.5, 15.0)]
 beds |= {("lean", c): M.ref_bed(*c, hL=0.0) for c in LEAN}
 beds |= {("long", y): M.ref_bed(25.0, y, 15.0, hL=0.0, L=5.0) for y in (0.25, 0.75)}          # the bed that keeps its heat at 5 m, two more feeds
-beds |= {("drawn",): replace(REF, hL=61.0, Q=0.871e-5), ("printed",): replace(REF, hL=NU["hL"]), **{(k,): replace(REF, Q=1e-5, capacity=1.2, hL=v) for k, v in (("capacity", 70.0), ("adiabatic capacity", 0.0))}}
+beds |= {("short",): replace(REF, hL=0.0, L=0.3)}                                             # and at 0.3 m
+beds |= {("drawn",): replace(REF, hL=61.0, Q=0.871e-5), **{(k,): replace(REF, Q=1e-5, capacity=1.2, hL=v) for k, v in (("capacity", 70.0), ("adiabatic capacity", 0.0))}}
 beds |= {("hL", f): replace(REF, hL=f * REF.hL) for f in (0.5, 2.0)}
 OTHER = {"no dispersion": {"dispersion": 0.0}, "C_CO2 37": {"cp_CO2": 37.0}, "C_CO2 48": {"cp_CO2": 48.0}, "16 bar": {"p": 16e5, "hL": M.hl_law(16e5)}}
 beds |= {("other", k): replace(REF, **v) for k, v in OTHER.items()} | {("adiabatic", "other", k): replace(REF, **{**v, "hL": 0.0}) for k, v in OTHER.items()}
@@ -521,13 +528,12 @@ B["drawn_peak_gap"] = float(np.abs(S["drawn",]["peaks"] - _o["drawn_peak"]).max(
 B["arrival_rms_capacity"], B["peak_rms_capacity"] = SC["capacity"]["arrival_rms"], SC["capacity"]["peak_rms"]
 B["ratio_capacity"] = S["adiabatic capacity",]["tCO2"] / S["capacity",]["tCO2"]
 say("**What $h_L$ and the velocity stand for.** With $h_L$ = 61 W/(m² K) and a velocity factor of 0.871, fitted by the page's makers to the lines *drawn* in Fig. 4, the five highest temperatures of the model lie within <<drawn_peak_gap:.1f>> K of those lines (<<a:.0f>> to <<b:.0f>> K). "
-    "The temperatures depend strongly on $h_L$: with <<hL_printed:.0f>> W/(m² K), one of the readings above, all five stay below <<d:.0f>> K. "
     "The velocity factor is one way to follow the arrivals, not the only one: with the flow as set, a capacity 20 % larger and $h_L$ = 70 (p/15 bar)^0.245 (offline refit) the 21 runs are met with <<arrival_rms_capacity:.1f>> % and <<peak_rms_capacity:.1f>> K, against <<arrival_rms_one:.1f>> % and <<peak_rms_one:.1f>> K with the one velocity factor. "
     "The ratio of R3 is then <<ratio_capacity:.2f>>. So the page does not say that the flow was low.",
-    a=_o["drawn_peak"].min(), b=_o["drawn_peak"].max(), d=np.ceil(S["printed",]["peaks"].max()))
+    a=_o["drawn_peak"].min(), b=_o["drawn_peak"].max())
 _f10 = F10
 B["ratio_fig10"] = S["adiabatic", "fig10"]["tCO2"] / S["fig10",]["tCO2"]
-say("The velocity factors of this page are not those of Fig. 10, which draws <<a:.2f>> to <<b:.2f>> for the same runs, the same values in the same order of pressure at both temperatures. "
+say("The velocity factors of this page are not those of Fig. 10, which draws <<a:.2f>> to <<b:.2f>> for the same runs. "
     "For the reference run Fig. 10 draws <<r:.2f>> (the page: <<u:.3f>>), and the authors call the deviation there \"very small\" (p. 153). With <<r:.2f>> and the $h_L$ of the page the ratio of R3 is "
     "<<ratio_fig10:.2f>> instead of <<rr:.2f>>. Why the two sets differ is not established here.", a=min(_f10.values()), b=max(_f10.values()), r=F10[REF_RUN], u=REF.Q / 1e-5,
     rr=S["adiabatic", "ref"]["tCO2"] / S["ref",]["tCO2"])
@@ -536,8 +542,8 @@ say("The velocity factors of this page are not those of Fig. 10, which draws <<a
 # **A test of the amount fed, without a fitted velocity.** Fig. 11 gives the pure H2 produced until CO2 breaks through and the recovery, "defined as the
 # amount of H2 produced at the specified purity with respect to the amount fed" (p. 159). Read as *fed until CO2 breakthrough*, the two give the moles fed,
 # and with the time of Table 5 the feed rate. The page's model gets this feed rate and the $h_L$ fitted to the lines drawn in Fig. 4 (61 W/(m² K) at 15 bar,
-# same exponent). Because the time of Table 5 is in the feed rate, it nearly cancels: the comparison tests the moles that Fig. 11 implies, that is the capacity
-# of the lab column, and not the printed times.
+# same exponent). Because the time of Table 5 is in the feed rate, it nearly cancels: the comparison tests the moles that the simulated Fig. 11 implies, that is
+# the capacity of the lab column in the paper's simulation, and not the printed times.
 
 # %%
 F11 = {}
@@ -583,9 +589,10 @@ B["tenth_ratio"] = S["adiabatic", "ref"]["tCO2"] / STORE["tenth"]["tCO2"]
 print("last reading at 35 cm [K]: balance / measured, by run (T C, y_CO2, p bar)")
 for i, k in enumerate(runs.keys):
     print(f"  {k[0]:.0f} {k[1]:.2f} {k[2]:4.0f}: {SLICE[i, 0]:.1f} / {SLICE[i, 1]:.1f}", end="\n" if i % 3 == 2 else "   ")
+_rise35 = np.array([SLICE[i, 1] - k[0] - 273.15 for i, k in enumerate(runs.keys)])
 _p35 = np.array([np.interp(runs.obs[k]["t_last_35"], PLAT[k]["t"], PLAT[k]["T"][:, 1]) for k in runs.keys])
-say("The balance misses the last reading by at most <<slice_worst:.1f>> K (rms <<slice_rms:.1f>> K) over the 21 runs. In the model a bed that kept its heat would then be at <<a:.0f>> to <<b:.0f>> K at 35 cm.",
-    a=_p35.min(), b=_p35.max())
+say("The balance misses the last reading by at most <<slice_worst:.1f>> K (rms <<slice_rms:.1f>> K) over the 21 runs, in which this reading lies <<lo:.0f>> to <<hi:.0f>> K above the set temperature. In the model a bed that kept its heat would then be at <<a:.0f>> to <<b:.0f>> K at 35 cm.",
+    a=_p35.min(), b=_p35.max(), lo=_rise35.min(), hi=_rise35.max())
 say("**Insulating the outside changes little.** Taking the heat loss to the surroundings from the 8.8 W/(m² K) of the correlation in Table 3 to zero moves the reference time by <<hW_effect_s:.1f>> s "
     "and the temperatures at 590 s by at most <<hW_effect_K:.1f>> K. The authors write that \"the shape of the tail is controlled by the heat transfer from the column to the environment\" (p. 151). In this model the step of that path that counts up to 590 s is the one from the bed into the metal; the "
     "step from the metal outwards counts later. With a tenth of the metal the bed that keeps its heat needs <<tenth_ratio:.2f>> of the lab time instead of <<r:.2f>>.",
@@ -652,13 +659,13 @@ say("**Over the 24 conditions** the ratio of the times runs from <<ratio24_min:.
 # %% [markdown]
 # **How firm is 0.64?** Each line below is a refit to the 21 runs: one constant is freed or changed, the $h_L$ law is fitted again
 # and each run gets its own velocity. The score is a sum of squares over the arrivals (in units of 5 %), the highest readings (3 K)
-# and the cooling (3 K), so lower is better; the arrivals at 10 cm and the cooling readings have a lower weight (`Runs.score`). The $h_L$ law and the velocities were fitted with a second code and are not repeated here;
+# and the cooling (3 K), so lower is better: a version can score better although one of the three is followed less well; the arrivals at 10 cm and the cooling readings have a lower weight (`Runs.score`). The $h_L$ law and the velocities were fitted with a second code and are not repeated here;
 # the scores of Cs 600, 40 kJ/mol and the two axis readings were computed with the model of this page (see the sidecars). The column "live" is the page's own score of the four versions run
 # here, and the last column is the page's own runs. "Axis reading": the thermocouple is taken to read $T_w + \beta\,(T - T_w)$, nearer the axis than the mean temperature, with
 # $\beta$ = 1.19, and for two versions 1.334 and 1.5.
 #
-# **Heat of adsorption.** The model takes the average of 26 kJ/mol (Table 4). Fig. 3 of the paper draws a heat of CO2 that falls with the loading at 45 °C and rises slightly at 25 °C and 100 °C,
-# between about 17 and 45 kJ/mol. The authors write that the average "leads to an underestimation of $\Delta H_i$ at low loadings particularly in the temperature range of 45 °C and 65 °C, and an
+# **Heat of adsorption.** The model takes the average of 26 kJ/mol (Table 4). Fig. 3 of the paper draws a heat of CO2 that falls with the loading at 45 °C and first falls and then rises slightly at 25 °C and 100 °C,
+# between about 17 and 48 kJ/mol. The authors write that the average "leads to an underestimation of $\Delta H_i$ at low loadings particularly in the temperature range of 45 °C and 65 °C, and an
 # overestimation at CO2 loadings larger than 2 mol/kg" (p. 149). The refits below span 16 to 40 kJ/mol.
 
 # %%
@@ -689,9 +696,11 @@ B["refit_count"], B["refit_min"], B["refit_max"] = refit_range()
 B["score_live_gap"] = max(abs(SC[k]["score"] / refit_scores.score[k] - 1) for k in LIVE)
 B["score_dH20_excess"] = SC["dH 20"]["score"] / SC["base"]["score"]
 say("The <<refit_count:d>> versions that score no worse than the base give ratios of <<refit_min:.3f>> to <<refit_max:.3f>>. They change one or two constants, and the ends depend on how far the constants are moved, "
-    "so this is what was tried and not a confidence interval. Before the runs 0.58 to 0.65 was expected for this range; it came out wider. The 21 runs do not single out one version. "
+    "so this is what was tried and not a confidence interval. At the lower end (C_s 600) the arrivals (<<a6:.1f>> against <<a0:.1f>> %) and the highest readings (<<p6:.1f>> against <<p0:.1f>> K) are followed less well than in the base and the cooling better "
+    "(<<c6:.1f>> against <<c0:.1f>> K). The 21 runs do not single out one version. "
     "The four live scores agree with the offline ones within <<g:.1f>> %. A heat of 20 kJ/mol gives <<refit_dH_20:.3f>>, but its score is <<score_dH20_excess:.2f>> times that of the base. "
-    "The changes are not of equal size; the table ranks no causes.", g=100 * B["score_live_gap"])
+    "The changes are not of equal size; the table ranks no causes.", g=100 * B["score_live_gap"],
+    **{f"{n}{i}": refit_scores.loc[k, c] for n, c in (("a", "arrival_rms_pct"), ("p", "peak_rms_K"), ("c", "tail_rms_K")) for i, k in ((0, "base"), (6, "Cs 600"))})
 say("The base of this table and the first line of R1 are two fits of the same model: <<refit_base:.3f>> and <<ratio_ref:.3f>>.")
 
 # %% [markdown]
@@ -792,8 +801,8 @@ B["q_heat_min"], B["q_heat_max"], B["q_lab_min"], B["q_lab_max"] = min(_u12), ma
 _ql = [100 * (S["long", y]["qCO2"] / S["T5 adiabatic", (25.0, y, 15.0)]["qCO2"] - 1) for y in (0.25, 0.75)]
 B["q_heat_length_other"] = max(abs(v) for v in _ql)
 say("The bed that keeps its heat holds <<q_heat_min:.2f>> to <<q_heat_max:.2f>> mol/kg from 1.2 to 5 m and at one and two times the flow, and <<q_heat_L1p2_u5:.2f>> at five times the flow. "
-    "At 25 and 75 % CO2 (15 bar, 25 °C) its loading differs by <<a:+.1f>> and <<b:+.1f>> % between 1.2 and 5 m. The lab column holds <<q_lab_min:.2f>> to <<q_lab_max:.2f>> over the first four cases. So the ratio belongs to the length and the flow of the lab column: "
-    "<<ratio_L1p2_u1:.2f>> as measured, <<ratio_L1p2_u2_hL32:.2f>> to <<ratio_L1p2_u2:.2f>> at twice the flow (h_L with flow^0.32, or constant), <<ratio_L5_u1:.2f>> at 5 m. In this model a faster lab run is nearer to the bed without a wall, because less heat reaches the metal before breakthrough.", a=_ql[0], b=_ql[1])
+    "At 25 and 75 % CO2 (15 bar, 25 °C) its loading differs by <<a:+.1f>> and <<b:+.1f>> % between 1.2 and 5 m. The lab column holds <<q_lab_min:.2f>> to <<q_lab_max:.2f>> in the cases at one and two times the flow. A bed of 0.3 m without its metal would hold <<q_short:.2f>> mol/kg. So the ratio belongs to the length and the flow of the lab column: "
+    "<<ratio_L1p2_u1:.2f>> at the length and flow of the reference run, <<ratio_L1p2_u2_hL32:.2f>> to <<ratio_L1p2_u2:.2f>> at twice the flow (h_L with flow^0.32, or constant), <<ratio_L5_u1:.2f>> at 5 m. In this model a faster lab run is nearer to the bed without a wall, because less heat reaches the metal before breakthrough.", a=_ql[0], b=_ql[1], q_short=S["short",]["qCO2"])
 say("The authors write on size: \"for an adiabatic process the size of the adsorption column has only an effect on the cycle time but not on the process performance, i.e. CO2 purity and capture rate\" (2013, p. 185), and, of the velocities of the adsorption and the purge step, that \"the velocity values have no impact on the Pareto set shown in Fig. 4, but only scale the duration of the two steps correspondingly\" (2013, p. 188). The nearly constant loading of the bed that keeps its heat is the first-pass counterpart; at five times the flow the uptake rate starts to count.")
 
 _tq = {(q, a): q * S[("flow", q, a if q > 1 else 0.0)]["tCO2"] for q in FLOWS for a in (0.0, 0.32)}
@@ -804,7 +813,7 @@ for q in (2, 4):
     d = [100 * (1 - _tq[q, a] / _tq[1, a]) for a in (0.32, 0.0)]
     B[f"flow_drop_{10 * q}_min"], B[f"flow_drop_{10 * q}_max"] = min(d), max(d)
 say("On the flow rate the 2012 paper reports runs at 10, 20, 30 and 40 cm³/s (p. 146) and finds that \"the effect of the feed flow rate on the mass transfer and consequently on the breakthrough profiles, is found to be negligible in the area of interest\" (p. 151). "
-    "That sentence is about mass transfer, for which the page also takes constant $k_i$. In the page's model the flow acts through the heat: the CO2 fed until breakthrough falls by <<flow_drop_20_min:.0f>> to <<flow_drop_20_max:.0f>> % at 20 cm³/s and by <<flow_drop_40_min:.0f>> to <<flow_drop_40_max:.0f>> % at 40 cm³/s, both against 10 cm³/s. The paper prints no profiles of these runs, so this was not compared with a measurement.")
+    "The sentence names the mass transfer as the path, for which the page also takes constant $k_i$. In the page's model the flow acts through the heat: the CO2 fed until breakthrough falls by <<flow_drop_20_min:.0f>> to <<flow_drop_20_max:.0f>> % at 20 cm³/s and by <<flow_drop_40_min:.0f>> to <<flow_drop_40_max:.0f>> % at 40 cm³/s, both against 10 cm³/s. The paper prints no profiles of these runs, so this was not compared with a measurement.")
 
 # %% [markdown]
 # **From which diameter does the metal stop mattering?** The wall thickness (7.5 mm, tube and heating jacket lumped as in Table 2) and the gas velocity are held. How $h_L$ changes with
@@ -1114,13 +1123,13 @@ print(f"\n{len(ROWS)} rows; {len(_caught)} of {len(claims.metrics)} claims are f
 # The column with its wall as one Newton system: `ConvFluxTVD` with its exact Jacobian for the fronts, `NumJac` for the local balances and the face fluxes, the gas flow as
 # an unknown, and many beds at once on a leading axis, which makes the 21 runs and the 24 conditions cheap enough to run live. A SciPy script could do the same; the check values
 # come from one. The model is that of the paper without its pressure drop, and the route (fit the lab column, then set the heat transfer to the wall to zero) is the authors' own (2013,
-# p. 186). The size of the effect for this column, its test on the 21 runs, the refits, the slice balance and the hand rule are the page's; whether a textbook has the hand rule was not checked.
+# p. 186). The size of the effect for this column, the score against the 21 runs, the refits, the slice balance and the hand rule are the page's; whether a textbook has the hand rule was not checked.
 
 # %% [markdown]
 # ## Reuse
 #
 # - **What it means in practice.** For the first pass through a clean bed at feed temperature do as the authors do (2013, p. 186): fit the model to the lab run, then set the heat transfer to the wall to zero
-#   for a wide bed (`model.breakthrough` with `hL = 0`, or `model.hand_rule`). In this model that loading barely changes from 1.2 to 5 m and between one and two times the flow; at five times the flow it is lower. The time ratio of the lab column does not carry over.
+#   for a wide bed (`model.breakthrough` with `hL = 0`, or `model.hand_rule`). In this model that loading barely changes from 1.2 to 5 m and between one and two times the flow; at five times the flow or in a shorter bed it is lower (R5). The time ratio of the lab column does not carry over.
 # - **Measuring.** In this model a faster or a wider lab column is nearer to the bed without a wall. Outside insulation changes the time little: the metal itself takes the heat.
 # - **`breakthrough(bed)`** takes a `Bed` (sizes, feed fraction, pressure in Pa, flow in m³/s at the pressure and temperature of the column, `hL` and metal, or `hL = 0`) and returns time, loading, pure H2 and highest temperature. **`hand_rule(bed, check=True)`** returns the plateau temperature, the loading and the time. Both are run below on a new case.
 #   They raise on a wrong input, outside the range of the isotherm data and when a run ends before breakthrough; `hand_rule` warns outside the tested conditions and for a bed that is too short or too fast for it.
@@ -1132,7 +1141,7 @@ print(f"\n{len(ROWS)} rows; {len(_caught)} of {len(claims.metrics)} claims are f
 # **Cite the source, not this page:** Casas, N., Schell, J., Pini, R., Mazzotti, M. (2012), Adsorption 18, 143-161, doi 10.1007/s10450-012-9389-z.
 #
 # **References.** Casas, N., Schell, J., Joss, L., Mazzotti, M. (2013), Sep. Purif. Technol. 104, 183-192, doi 10.1016/j.seppur.2012.11.018. Schell, J., Casas, N., Pini, R., Mazzotti, M. (2012), Adsorption 18, 49-65, doi 10.1007/s10450-011-9382-y.
-# Cited by the 2012 paper, not read: Ruthven (1984), Kim et al. (1994), Lopes et al. (2011), Mulgundmath et al. (2012).
+# Cited by the 2012 paper and not read, among others: Ruthven (1984), Kim et al. (1994), Lopes et al. (2011), Mulgundmath et al. (2012).
 
 # %%
 say("**A plain steel tube of 2 mm** in place of the lumped tube and heating jacket, with the same $h_L$ (reference condition): the metal holds <<tube_store:.1f>> times the heat of the carbon, against <<wall_over_carbon:.1f>>, "

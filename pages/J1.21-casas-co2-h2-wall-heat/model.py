@@ -348,8 +348,8 @@ def hand_rule(bed, adsorbed_heat=True, voids=True, check=False):
     """
     if check:
         check_bed(bed)
-        if bed.y < 0.25 or bed.T0 > 318.2 or not 5e5 <= bed.p <= 35e5:
-            warnings.warn("outside the 24 tested conditions (25 to 75 % CO2, 25 to 45 C, 5 to 35 bar): the time can be late by "
+        if not 0.25 <= bed.y <= 0.75 or bed.warm or not 298.1 <= bed.T0 <= 318.2 or not 5e5 <= bed.p <= 35e5:
+            warnings.warn("outside the 24 tested conditions (25 to 75 % CO2, 25 to 45 C, 5 to 35 bar, bed at feed temperature): the time can be late by "
                           "more than 10 %", stacklevel=2)
     cp = bed.cp_CO2 if adsorbed_heat else 0.0
 

@@ -53,9 +53,10 @@ def test_wrong_inputs_raise():
 
 
 def test_hand_rule_warns_outside_tested_conditions():
-    """A lean feed is outside the 24 tested conditions: the rule still returns its time and says so."""
-    with pytest.warns(UserWarning, match="outside the 24 tested"):
-        M.hand_rule(replace(M.Bed(), y=0.04), check=True)
+    """Lean, rich and warm beds are outside the 24 tested conditions: the rule still returns its time and says so."""
+    for other in (dict(y=0.04), dict(y=0.9), dict(warm=20.0)):
+        with pytest.warns(UserWarning, match="outside the 24 tested"):
+            M.hand_rule(replace(M.Bed(), **other), check=True)
 
 
 def test_crossing_and_peak():

@@ -27,3 +27,9 @@ paper:
 blocker: null
 notes: 'Also Casas, Schell, Joss, Mazzotti (2013), doi 10.1016/j.seppur.2012.11.018; Schell, Casas, Pini, Mazzotti (2012), doi 10.1007/s10450-011-9382-y.'
 updated: '2026-12-25'
+correction_search: >-
+  CORRECTION SEARCH 2026-12-26: the Crossref records of 10.1007/s10450-012-9389-z, 10.1016/j.seppur.2012.11.018 and
+  10.1007/s10450-011-9382-y have no updated-by; filter=updates:<doi> returns 0 for each. One web search on the title of the 2012 paper
+  with erratum or correction found none. The publisher's page was not opened.
+separate_code: 'SEPARATE CODE 2026-12-26: the time ratio at the reference condition was recomputed by four readers with code of their own
+  (0.638 each, page 0.638), and by one of them also the two ends of the refit range (0.525 and 0.692, page 0.525 and 0.692).'
