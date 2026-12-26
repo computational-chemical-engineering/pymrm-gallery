@@ -6,11 +6,11 @@ essentially nothing. Taylor and Krishna (1993) present one of the experiments of
 "An Experimental Test of the Maxwell-Stefan Equations". This page asks what the 20 <!-- claim: D_n_data --> composition points
 of the book's re-plot of that experiment can and cannot tell apart: the Maxwell-Stefan model, the same model
 without the acetone-methanol friction, and cheaper routes built on effective diffusivities.
-**Under the page's separability rule the points reject the linear profiles and the separate binary Stefan
-profiles (rms 0.1093 <!-- claim: D_rms_linear --> and 0.0705 <!-- claim: D_rms_binary --> in mole fraction, against 0.0171 <!-- claim: D_rms_ms --> for Maxwell-Stefan with nothing fitted), but
-cannot separate Maxwell-Stefan from the friction-free route, the book's effective-diffusivity route
-(Example 8.6.1) or Wilke diffusivities. Whether the points show the acetone-methanol friction stays undecided,
-and that verdict rests on one station and on the weights.**
+**The points reject the linear profiles and the separate binary Stefan profiles (rms 0.1093 <!-- claim: D_rms_linear --> and 0.0705 <!-- claim: D_rms_binary --> in mole
+fraction, against 0.0171 <!-- claim: D_rms_ms --> for Maxwell-Stefan with nothing fitted), but not the friction-free route, the book's
+effective-diffusivity route (Example 8.6.1) or Wilke diffusivities: these lie too close to Maxwell-Stefan at the
+measuring stations for the page's rule to reject them.** Whether the points show the acetone-methanol friction
+stays undecided: that verdict rests on one station and on the weights.
 
 - **Structures:** `S9` (implicit multicomponent flux)
 - **Reference:** the experiment (the book: "one of their experiments", p. 21) is Carty and Schrodt (1975), Ind. Eng. Chem. Fundam. 14, 276-278, cited and
@@ -35,8 +35,8 @@ page's rule. The vapour-vapour interaction remains undecided.
   4.27 <!-- claim: D_station_t_binary -->. The stations lie on one smooth profile, so none of these t values is a significance level. The verdict uses the point-paired t, the rms gap and the sign in every series. The rule was written in the build plan, with the planning numbers known; the two FAILS labels hold for any t threshold up to 4.72 <!-- claim: D_paired_t_binary --> and any gap factor up to 10.0 <!-- claim: D_gap_ratio_binary -->.
 - Maxwell-Stefan without the acetone-methanol friction (0.0134 <!-- claim: D_rms_nofric -->, paired t
   -2.38 <!-- claim: D_paired_t_nofric -->), Example 8.6.1 (0.0188 <!-- claim: D_rms_eff -->) and Wilke
-  diffusivities at the mean of the two end compositions (0.0170 <!-- claim: D_rms_wilke -->) cannot be separated from it by
-  these points, although their fluxes differ. The Wilke fluxes depend on where the rule is evaluated
+  diffusivities at the mean of the two end compositions (0.0170 <!-- claim: D_rms_wilke -->) lie too close to it at the
+  measuring stations for the page's rule to reject them, although their fluxes differ. The Wilke fluxes depend on where the rule is evaluated
   (the notebook's table gives the interface composition as an extra line). The page never says one of them fits better. The acetone and methanol points supply the
   separate vapour-ratio comparison.
 - The friction fingerprint (the acetone/methanol ratio slope) is undecided under the page's rule, 1.72 <!-- claim: D_ratio_t_friction --> scaled standard errors from zero, and the
@@ -72,3 +72,14 @@ written by the notebook.
 - 2026-12-24: the page stated "What the page adds to the book is the comparison: the six routes on the points". The
   book already draws two of the six routes on these points (Figures 2.5 and 8.11) and finds both good; the page adds
   the other four routes on the points, one verdict rule for all, and the sensitivities.
+- 2026-12-26: the page said that the points "cannot separate" Maxwell-Stefan from the friction-free route, from the
+  book's effective-diffusivity route and from Wilke diffusivities. The rms gap that the rule asks for is larger than
+  the distance between each of these curves and the Maxwell-Stefan curve at the points, so the rule cannot reject them
+  whatever the points are. The verdict tells about the rule and the closeness of the curves, not about a test that the
+  points could have decided.
+- 2026-12-26: the reuse advice for another top composition named `ms_profile_aug` without `inv12`; with the friction
+  left in, the profile of a friction-free flux ends at a wrong composition without an error. The advice passes
+  `inv12=0.0` to both calls, and `ms_profile_aug` raises a `ValueError` when its fluxes do not reach the top composition.
+- 2026-12-26: the reuse advice for another ternary system left out `c_t`, an input of its own to which the fluxes are
+  proportional. The advice for another tube named one starting guess for the flux solver; at low interface air
+  fractions a second guess is advised, and the search window of `eff_fluxes` is named with that of `route_set`.

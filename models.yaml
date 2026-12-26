@@ -177,7 +177,7 @@ models:
       The vapour-vapour interaction is undecided under the page's rule and turns on one station. Routes without the common total flux fail;
       Maxwell-Stefan, Maxwell-Stefan without the acetone-methanol friction, the
       effective-diffusivity route of the book's Example 8.6.1 and Wilke
-      diffusivities at the mean of the two end compositions cannot be separated by the points although their fluxes differ.
+      diffusivities at the mean of the two end compositions lie too close to Maxwell-Stefan at the measuring stations for the page's rule to reject them, although their fluxes differ.
     section: A
     status: published
     page: pages/A4.8-stefan-tube-carty-schrodt/

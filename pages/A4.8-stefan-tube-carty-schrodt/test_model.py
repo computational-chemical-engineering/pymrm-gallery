@@ -62,3 +62,13 @@ def test_wilke_route_at_the_mean_composition():
     n1, n2 = rs["wilke"]["N"]
     assert abs(n1 / 1.4277e-3 - 1.0) < 1e-4 and abs(n2 / 2.5942e-3 - 1.0) < 1e-4
     assert rs["wilke_interface"]["N"][0] < n1
+
+
+def test_profile_aug_checks_that_the_fluxes_belong_to_its_friction():
+    """For the top composition (0.05, 0.20), friction-free fluxes need inv12=0.0 in ms_profile_aug too."""
+    import pytest
+    p = dict(PAR, yd=np.array([0.05, 0.20]))
+    n = cf.ms_fluxes(p, inv12=0.0, form="e6")
+    with pytest.raises(ValueError, match="inv12"):
+        cf.ms_profile_aug(n, 0.5, p)
+    assert np.allclose(cf.ms_profile_aug(n, 1.0, p, inv12=0.0)[:2], p["yd"], atol=1e-9)

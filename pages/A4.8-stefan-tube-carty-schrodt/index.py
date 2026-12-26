@@ -32,11 +32,11 @@
 # "An Experimental Test of the Maxwell-Stefan Equations". This page asks what the 20 composition points
 # of the book's re-plot of that experiment can and cannot tell apart: the Maxwell-Stefan model, the same model
 # without the acetone-methanol friction, and cheaper routes built on effective diffusivities.
-# **Under the page's separability rule the points reject the linear profiles and the separate binary Stefan
-# profiles (rms 0.1093 and 0.0705 in mole fraction, against 0.0171 for Maxwell-Stefan with nothing fitted), but
-# cannot separate Maxwell-Stefan from the friction-free route, the book's effective-diffusivity route
-# (Example 8.6.1) or Wilke diffusivities. Whether the points show the acetone-methanol friction stays undecided,
-# and that verdict rests on one station and on the weights.**
+# **The points reject the linear profiles and the separate binary Stefan profiles (rms 0.1093 and 0.0705 in mole
+# fraction, against 0.0171 for Maxwell-Stefan with nothing fitted), but not the friction-free route, the book's
+# effective-diffusivity route (Example 8.6.1) or Wilke diffusivities: these lie too close to Maxwell-Stefan at the
+# measuring stations for the page's rule to reject them.** Whether the points show the acetone-methanol friction
+# stays undecided: that verdict rests on one station and on the weights.
 
 # %%
 # Bootstrap: the pymrm this page was checked with, and the gallery files it was
@@ -457,6 +457,9 @@ def _part_verdict(cfg, M, c, pts, res):
         M[f"verdict_{nm}"], M[f"verdict_{nm}__margin"] = v["label"], v["margin"]
         M[f"dd_{nm}"] = dd[nm]
     M["dd_ms"] = dd["ms"]
+    for nm in ("nofric", "eff", "wilke"):      # rms of the rms gap is at most the rms distance between the two curves
+        M[f"D_curve_gap_{nm}"] = cf.rms(res["ms"] - res[nm])
+        M[f"D_gap_threshold_{nm}"] = 3.0 * (M["D_read_err_rms"] + max(dd[nm], dd["ms"]))
     if cfg.compare:       # the same rule on the independent reading of the same markers
         M2 = {}
         study(replace(cfg, reading="fig811" if cfg.reading == "fig25" else "fig25", compare=False,
@@ -705,7 +708,7 @@ say("Rule inputs: $D_{read}$ = <<dr:.5f>>, $D_D$ of Maxwell-Stefan = <<dm:.5f>>,
     "linear profiles (rms <<rl:.4f>>, t <<tl:+.2f>>) and the binary Stefan profiles (rms <<rb:.4f>>, t "
     "<<tb:+.2f>>). Maxwell-Stefan (rms <<rm:.4f>>), Maxwell-Stefan without the acetone-methanol friction "
     "(<<rn:.4f>>, t <<tn:+.2f>>), Example 8.6.1 (<<re:.4f>>, t <<te:+.2f>>) and Wilke diffusivities at the "
-    "mean composition (<<rw:.4f>>, t <<tw:+.2f>>) are not separable by these points, although their fluxes differ from "
+    "mean composition (<<rw:.4f>>, t <<tw:+.2f>>) are not separable by the rule at these points, although their fluxes differ from "
     "Maxwell-Stefan by <<fn1:+.1f>> % and <<fn2:+.1f>> %, <<fe1:+.2f>> % and <<fe2:+.2f>> %, <<fw1:+.1f>> % and "
     "<<fw2:+.1f>> %. The Wilke gaps depend on where the rule is evaluated: at the interface composition they are "
     "<<fi1:+.1f>> % and <<fi2:+.1f>> %, with rms <<ri:.4f>> and t <<ti:+.2f>> (the extra line of the table). The "
@@ -717,9 +720,13 @@ say("Rule inputs: $D_{read}$ = <<dr:.5f>>, $D_D$ of Maxwell-Stefan = <<dm:.5f>>,
     "<<cfb:d>> of the <<npt:d>> points lie farther from the linear and the binary route than from "
     "Maxwell-Stefan. The verdict "
     "uses the point-paired t, the rms gap and the sign in every series, so its t part leans on treating the "
-    "points as independent. The friction-free and Maxwell-Stefan routes predict the same air profile, so their "
-    "air series cannot satisfy the positive-gap condition; the vapour-ratio slope below is the separate "
-    "friction comparison.",
+    "points as independent. At the points the friction-free, Example 8.6.1 and Wilke profiles differ from "
+    "Maxwell-Stefan by rms <<gn:.4f>>, <<ge:.4f>> and <<gw:.4f>>. The rms gap of a route cannot exceed these values, "
+    "and the rule asks for <<tn_:.4f>>, <<te_:.4f>> and <<tw_:.4f>>. NOT SEPARABLE therefore means that these routes "
+    "are too close for the rule. It is not a test that they passed. The friction-free and Maxwell-Stefan routes "
+    "also predict the same air profile. The vapour-ratio slope below is the separate friction comparison.",
+    gn=B["D_curve_gap_nofric"], ge=B["D_curve_gap_eff"], gw=B["D_curve_gap_wilke"],
+    tn_=B["D_gap_threshold_nofric"], te_=B["D_gap_threshold_eff"], tw_=B["D_gap_threshold_wilke"],
     dr=B["D_read_err_rms"], dm=B["dd_ms"], de=B["dd_eff"], dw=B["dd_wilke"], pat=B["verdict_pattern"],
     nf=B["n_fail"], ns=B["n_labels_same_other_reading"], po=B["_verdict_pattern_other"], rd=B["D_reading_diff_rms"],
     rl=B["D_rms_linear"], tl=B["D_paired_t_linear"], rb=B["D_rms_binary"], tb=B["D_paired_t_binary"],
@@ -1022,7 +1029,7 @@ say("**The printed points distinguish Maxwell-Stefan from the linear and separat
     "page's rule. The vapour-vapour interaction remains undecided.** The two routes that lack the common total flux fail the page's rule (linear profiles: rms <<rl:.4f>>, "
     "t <<tl:+.2f>>; each vapour with only its own Stefan flux: <<rb:.4f>>, <<tb:+.2f>>), against <<rm:.4f>> for "
     "Maxwell-Stefan. The points form three correlated series; with the series as the unit t is <<sl:.2f>> and "
-    "<<sb:.2f>>, with the measuring station as the unit <<stl:.2f>> and <<stb:.2f>>. The verdict uses the point-paired t, the rms gap and the sign in every series. The three routes that keep it cannot be separated from Maxwell-Stefan (rms <<rn:.4f>>, <<re:.4f>>, "
+    "<<sb:.2f>>, with the measuring station as the unit <<stl:.2f>> and <<stb:.2f>>. The verdict uses the point-paired t, the rms gap and the sign in every series. The three routes that keep it lie too close to Maxwell-Stefan at the measuring stations for the rule to reject them (rms <<rn:.4f>>, <<re:.4f>>, "
     "<<rw:.4f>>; t <<tn:+.2f>>, <<te:+.2f>>, <<tw:+.2f>>) although their fluxes differ from it by up to <<fmax:.0f>> % (Wilke's rule at the mean of the two end "
     "compositions; <<fif:.0f>> % when it is taken at the interface composition). "
     "The friction fingerprint is undecided under the page's rule: the ratio slope is <<t:.2f>> scaled standard errors from zero and "
@@ -1043,7 +1050,7 @@ say("**The printed points distinguish Maxwell-Stefan from the linear and separat
 # %% [markdown]
 # What the page does not claim: that the points are Carty and Schrodt's published measurements (they are the book's
 # re-plot, read from a scan); that the experiment confirms the Maxwell-Stefan interaction, that Maxwell-Stefan fits
-# better than the friction-free or effective-diffusivity routes (not separable), or that it refutes the interaction
+# better than the friction-free or effective-diffusivity routes (the rule cannot separate them), or that it refutes the interaction
 # (undecided); that the printed diffusivities are validated (the profiles are blind to a common scale of the
 # diffusivities and of $c_t$); that the effective-diffusivity fluxes agree "excellently" in the page's own voice (the
 # book's words, with the gaps printed); a cause for the acetone offset or the closure excess, or the validity of the
@@ -1070,19 +1077,26 @@ say("**The printed points distinguish Maxwell-Stefan from the linear and separat
 # ## Reuse
 #
 # - `model.StefanTube(d_ms, length, c_t, y0, yd, n_z)` is a steady ternary Stefan tube with one stagnant carrier.
-#   For another ternary system, change `d_ms`, the end compositions and the length. For more species, generalise
+#   For another ternary system, change `d_ms`, the end compositions, the length and `c_t` (= P/(R T); the
+#   fluxes are proportional to it). For more species, generalise
 #   `model.ms_b_matrix` together with the state, boundary data and flux shapes. For variable $T$, adapt `flux`
 #   to use facewise `c_t` and `d_ms`.
 # - `closed_form.ms_fluxes` and `closed_form.ms_profile` give the exact ternary solution for constant $c_t$ and
 #   $D_{ij}$; `route_set` returns the six routes (and the Wilke route at the interface composition) at one
 #   parameter set with zero vapour fractions at the top: its friction-free and separate-binary routes assume that
-#   top and raise a `ValueError` for any other. For another top composition take the friction-free case from
-#   `StefanTube(..., inv_d12=0.0)` or from `ms_fluxes(p, inv12=0.0, form="e6")` with `ms_profile_aug`.
+#   top, and for any other top `route_set` raises a `ValueError` and returns nothing. For another top
+#   composition take Maxwell-Stefan from `ms_fluxes` with `ms_profile`. Take the friction-free case from
+#   `StefanTube(..., inv_d12=0.0)`, or from `n = ms_fluxes(p, inv12=0.0, form="e6")` with
+#   `ms_profile_aug(n, eta, p, inv12=0.0)`. Pass `inv12=0.0` in both calls: `ms_profile_aug` raises an error when
+#   the fluxes do not belong to its friction.
 #   `verdicts` applies the separability rule, `ratio_fingerprint` the ratio slope. Read the points with
 #   `closed_form.load_points`.
 # - The flux solvers start near this page's fluxes. For another tube pass
-#   `guess=tuple(2 * closed_form.linear_fluxes(p))` to `ms_fluxes`; `route_set` has no such argument and
-#   searches total fluxes up to 0.1 mol/(m2 s) only. With an interface air fraction of 0.05 or less, start
+#   `guess=tuple(2 * closed_form.linear_fluxes(p))` to `ms_fluxes`. With an interface air fraction of 0.05 or
+#   less and no vapour at the top, pass `guess=tuple(closed_form.nofric_fluxes(p))` instead. When the solver
+#   does not converge it raises an error. `route_set` has no such argument. `route_set` and `eff_fluxes` search
+#   total fluxes from 1e-6 to 0.1 mol/(m2 s) only and raise an error outside that range. For this page's gas that
+#   excludes tubes of 12 mm or shorter. With an interface air fraction of 0.05 or less, start
 #   `StefanTube.solve` from the friction-free profile through `x_init`.
 # - On this tube the profiles of the effective-diffusivity route of Example 8.6.1 are not separable from
 #   Maxwell-Stefan, and its flux gaps are those of the R3 table. The gaps do not carry over to another tube (the
