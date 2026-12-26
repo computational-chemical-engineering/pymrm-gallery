@@ -429,6 +429,16 @@
       "value": 114.38323878078396,
       "rtol": 1e-06
     },
+    "x_cross_t6_min": {
+      "kind": "value",
+      "value": 273.95976774193537,
+      "rtol": 1e-06
+    },
+    "x_cross_t6_max": {
+      "kind": "value",
+      "value": 488.62413369863,
+      "rtol": 1e-06
+    },
     "x_cross_19_chenpei27": {
       "kind": "value",
       "value": 1202.8353676102693,
@@ -1167,6 +1177,29 @@
       "value": 1.1672748818047192,
       "rtol": 1e-06
     },
+    "bd19_mm_rho2650_db500": {
+      "kind": "value",
+      "value": 1.140981128925593,
+      "rtol": 1e-06
+    },
+    "t7_B_beyond_eq19_db200": {
+      "kind": "exact",
+      "value": 2,
+      "margin": 0.006204900193177432,
+      "min_margin": 0.0001
+    },
+    "fig3_D_n": {
+      "kind": "exact",
+      "value": 13,
+      "structural": true,
+      "note": "number of printed entries compared"
+    },
+    "fig3_D_below_eq21": {
+      "kind": "exact",
+      "value": 8,
+      "margin": 0.12151555251464208,
+      "min_margin": 0.05
+    },
     "boundary_numbers_undecided": {
       "kind": "exact",
       "value": 11,
@@ -1239,12 +1272,12 @@
     },
     "v2_dp_um_scaled": {
       "kind": "value",
-      "value": 779.4665159548298,
+      "value": 779.4665159548299,
       "rtol": 1e-06
     },
     "v2_eq18_scaling_gap": {
       "kind": "bound",
-      "value": 5.551115123125783e-16,
+      "value": 3.3306690738754696e-16,
       "max": 1e-10,
       "basis": "tolerance",
       "structural": true,
@@ -1843,6 +1876,32 @@
       "eq19_x_lo 500 -> 550",
       "eq20_prefactor 2 -> 2.2",
       "eq18_ub_coef 0.711 -> 0.707107 (Geldart's 1/sqrt 2)",
+      "eq18_eps_mf 0.42 -> 0.45",
+      "eq20_prefactor 2 -> 1 (eq 20 without the factor 2)",
+      "eq20_prefactor 2 -> 3 (eq 20 with the factor 3)"
+    ],
+    "x_cross_t6_min": [
+      "t6_babu_C2 0.0651 -> 0.07161",
+      "eq18_ub_coef 0.711 -> 0.7821",
+      "eq18_db_over_dp 100 -> 110",
+      "eq18_eps_mf 0.42 -> 0.462",
+      "eq20_prefactor 2 -> 2.2",
+      "eq18_ub_coef 0.711 -> 0.707107 (Geldart's 1/sqrt 2)",
+      "eq18_db_over_dp 100 -> 50",
+      "eq18_db_over_dp 100 -> 200",
+      "eq18_eps_mf 0.42 -> 0.45",
+      "eq20_prefactor 2 -> 1 (eq 20 without the factor 2)",
+      "eq20_prefactor 2 -> 3 (eq 20 with the factor 3)"
+    ],
+    "x_cross_t6_max": [
+      "t6_richardson_C2 0.0365 -> 0.04015",
+      "eq18_ub_coef 0.711 -> 0.7821",
+      "eq18_db_over_dp 100 -> 110",
+      "eq18_eps_mf 0.42 -> 0.462",
+      "eq20_prefactor 2 -> 2.2",
+      "eq18_ub_coef 0.711 -> 0.707107 (Geldart's 1/sqrt 2)",
+      "eq18_db_over_dp 100 -> 50",
+      "eq18_db_over_dp 100 -> 200",
       "eq18_eps_mf 0.42 -> 0.45",
       "eq20_prefactor 2 -> 1 (eq 20 without the factor 2)",
       "eq20_prefactor 2 -> 3 (eq 20 with the factor 3)"
@@ -3104,6 +3163,37 @@
       "A_g 9.80665 -> 9.81",
       "A_M_air 0.0289647 -> 0.029",
       "A_S 110.4 -> 120"
+    ],
+    "bd19_mm_rho2650_db500": [
+      "eq15_T_K 298 -> 327.8",
+      "eq15_P_kPa 101.3 -> 111.43",
+      "eq18_ub_coef 0.711 -> 0.7821",
+      "eq18_eps_mf 0.42 -> 0.462",
+      "eq18_C1 27.2 -> 29.92",
+      "eq18_C2 0.0408 -> 0.04488",
+      "t7_mcgaw_rho 2650 -> 2915",
+      "eq18_ub_coef 0.711 -> 0.707107 (Geldart's 1/sqrt 2)",
+      "eq18_eps_mf 0.42 -> 0.45",
+      "Wen-Yu C1, C2 in eq 19 and eq 21",
+      "air viscosity -> 18.0 uPa s",
+      "eq15_T_K 298 -> 293 (air temperature)",
+      "A_g 9.80665 -> 9.81",
+      "A_M_air 0.0289647 -> 0.029",
+      "A_S 110.4 -> 120"
+    ],
+    "t7_B_beyond_eq19_db200": [
+      "eq15_T_K 298 -> 327.8",
+      "eq15_P_kPa 101.3 -> 111.43",
+      "eq18_ub_coef 0.711 -> 0.7821",
+      "eq18_eps_mf 0.42 -> 0.462",
+      "eq18_C1 27.2 -> 29.92",
+      "eq18_eps_mf 0.42 -> 0.45",
+      "Wen-Yu C1, C2 in eq 19 and eq 21"
+    ],
+    "fig3_D_n": [],
+    "fig3_D_below_eq21": [
+      "eq20_prefactor 2 -> 1 (eq 20 without the factor 2)",
+      "eq20_prefactor 2 -> 3 (eq 20 with the factor 3)"
     ],
     "eq15_within": [
       "eq14_coef 0.1 -> 0.11",

@@ -1,0 +1,15 @@
+# Geldart (1973) Fig 3 (p. 290), the 13 crosses (group D powders, 'reported as spoutable'), read by eye from the 600 ppi scan. Size and density difference each read to about 5 %.
+name,d_um,drho_g_cm3
+x01,350,4.0
+x02,600,2.3
+x03,1000,2.6
+x04,900,1.4
+x05,1000,1.4
+x06,1200,1.4
+x07,1300,1.3
+x08,1300,1.1
+x09,1800,1.1
+x10,2100,1.2
+x11,2500,1.4
+x12,2700,1.4
+x13,2800,1.1
