@@ -9336,6 +9336,45 @@ models:
       note: "Supplies every isotherm and column number; both papers were read from the page images."
     data: {tier: 2, method: table, note: "Tables 1 to 5 of Hefti et al.; the Fig. 6 contours and Fig. 8 points are digitised and used for comparison only"}
     related: [J1.5, J1.9, J1.11, J1.13, J1.16, J1.18, J1.21]
+  - id: J1.22
+    slug: protein-a-dbc-shortcut
+    title: "Perez-Almodovar and Carta (2009): what the protein A capacity shortcut leaves out"
+    description: >
+      The two-parameter shortcut that Part II uses to size a protein A capture column, against the
+      pore-diffusion and two-site kinetic models of Part I that it approximates. The page rebuilds the
+      column with a resolved spherical particle in every axial cell, separates the three things the
+      shortcut leaves out (a finite Langmuir constant, the liquid held in the pores, and the slow second
+      binding site), and fits the shortcut to the two-site model's own capacity curve to measure how much
+      of the capacity deficit the authors report the slow sites they measured themselves account for. It
+      prints a simpler rival for the same deficit beside it, and keeps the apparent diffusivity, whose
+      sign depends on a reading of a misprinted correlation, apart from the capacity statement.
+    section: J
+    status: planned
+    tier: T2
+    priority: P1
+    structures: [S4, S5, S8, S12]
+    phases: [liquid-solid]
+    predicts:
+      - the error of the Part II shortcut against the exact constant-pattern solution it approximates
+      - the capacity at 10 % breakthrough with and without the slow binding site, over 0.1 to 2 min
+      - the apparent capacity and diffusivity a fit of the shortcut returns, against the paper's own fit
+      - the share of the reported capacity deficit the slow site accounts for, as a window over its basis
+      - the residence time of maximum productivity and the capacity ratio there
+    pymrm_api: [construct_grad, construct_div, construct_convflux_upwind, NumJac, checks.observed_orders, checks.find_roots, checks.check_jacobian]
+    reference:
+      authors: ["Perez-Almodovar, E. X.", "Carta, G."]
+      year: 2009
+      container: "Journal of Chromatography A 1216, 8339-8347"
+      doi: 10.1016/j.chroma.2009.09.017
+      note: "Part I, adsorption equilibrium and kinetics: the models, the parameters and the closed form"
+    reference_read_from:
+      authors: ["Perez-Almodovar, E. X.", "Carta, G."]
+      year: 2009
+      container: "Journal of Chromatography A 1216, 8348-8354"
+      doi: 10.1016/j.chroma.2009.09.033
+      note: "Part II, pressure-flow curves and optimization for capture: supplies the DBC shortcut (its Eqs. 9-11) and the productivity model (Eq. 7). Both parts were read from the page images."
+    data: {status: placeholder, note: "no figure points digitised; the page compares models with each other and with the paper's own closed form"}
+    related: [J1.1, J1.5, J1.7, J1.8, J1.19, B3.1]
 
   - id: J2.1
     slug: hulburt-katz-population-balance

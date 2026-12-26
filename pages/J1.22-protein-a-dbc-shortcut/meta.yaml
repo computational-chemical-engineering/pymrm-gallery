@@ -1,0 +1,108 @@
+# Page metadata. Validated against models.yaml by scripts/check_metadata.py.
+# models.yaml is canonical; this file must not contradict it.
+id: J1.22
+slug: protein-a-dbc-shortcut
+title: "Perez-Almodovar and Carta (2009): what the protein A capacity shortcut leaves out"
+section: J
+status: planned
+tier: T2
+priority: P1
+structures: [S4, S5, S8, S12]
+phases: [liquid-solid]
+
+authors:
+  - name: "PyMRM Gallery contributors"
+    orcid: null
+
+reference:
+  authors: ["Perez-Almodovar, E. X.", "Carta, G."]
+  year: 2009
+  title: "IgG adsorption on a new protein A adsorbent based on macroporous hydrophilic polymers. I. Adsorption equilibrium and kinetics"
+  container: "Journal of Chromatography A 1216, 8339-8347"
+  doi: "10.1016/j.chroma.2009.09.017"
+  note: >
+    Read from the page images (journal page = PDF page + 8338): the Langmuir isotherm Eq. 2 (p. 8341),
+    the film correlation Eq. 4, the free diffusivity and D_e (p. 8342), the pore-diffusion particle
+    Eq. 6 with 6a and 6b and the heterogeneous two-site particle Eqs. 8-10 (p. 8343), Table 1 with k_2
+    and q_m2/q_m, k_1, the batch Sherwood number and the distribution of fast and slow sites (p. 8344),
+    the column balances and the transfer units Eqs. 16 to 18 (p. 8345), and the constant-pattern and
+    pre-pattern closed form Eqs. 12-15 (pp. 8344-8345). No PDF and no page image is stored in the
+    repository.
+
+reference_read_from:
+  authors: ["Perez-Almodovar, E. X.", "Carta, G."]
+  year: 2009
+  title: "IgG adsorption on a new protein A adsorbent based on macroporous hydrophilic polymers. II. Pressure-flow curves and optimization for capture"
+  container: "Journal of Chromatography A 1216, 8348-8354"
+  doi: "10.1016/j.chroma.2009.09.033"
+  note: >
+    Supplies the dynamic-binding-capacity shortcut (its Eqs. 9-11, p. 8353), the productivity model
+    (Eq. 7, p. 8352), the column void fraction 0.35, the fitted pair EBC = 25 mg/cm3 and
+    D_e = 5.8e-8 cm2/s, and the Fig. 9 caption values. Journal page = PDF page + 8347. Both parts were
+    read from the page images.
+
+origin_not_consulted:
+  - authors: ["Carta, G.", "Ubiera, A. R.", "Pabst, T. M."]
+    year: 2005
+    container: "Chemical Engineering & Technology 28, as cited by Part II, ref. 14"
+    note: "Not on disk; Part II attributes its Eqs. 9-11 to it and prints them in full. Nothing on the page rests on the original."
+  - authors: ["Weber, T. W.", "Chakravorti, R. K."]
+    year: 1974
+    container: "as cited by Part I"
+    note: "Not on disk; Part I prints the rectangular-isotherm closed form it originates as its Eqs. 12-15."
+  - authors: ["Armenante, P. M.", "Kirwan, D. J."]
+    year: 1989
+    container: "as cited by Part I, ref. 28"
+    note: "Not on disk; its correlation gives the stirred-vessel Sherwood number of Part I p. 8344, which this page does not use."
+  - authors: ["Teo, W. K.", "Ruthven, D. M."]
+    year: 1986
+    container: "as cited by Part I"
+    note: "Not on disk; nothing on the page rests on it."
+  - authors: ["LeVan, M. D.", "Carta, G."]
+    year: 2008
+    container: "Perry's Chemical Engineers' Handbook, as cited by Part I"
+    note: "Not on disk; nothing on the page rests on it."
+  - authors: ["Stone, M. C.", "Tao, Y.", "Carta, G."]
+    year: 2009
+    container: "as cited by Part I, ref. 26"
+    note: "Not on disk; nothing on the page rests on it."
+
+pymrm_min_version: "3.4.1"
+runtime_seconds: 541
+datasets:
+  - check_values.csv
+
+validation:
+  - "every row of the 86-row check table (numpy and scipy, not the page's code) agrees within its rtol before the first result"
+  - "the particle against the exact uptake of Part I Eq. 14, with the one resistance that equation drops removed; two definitions of the observed order"
+  - "the overall mass balance of all three column variants over the whole of each run"
+  - "an axial grid ladder with observed orders, its Richardson limit compared with the paper's closed form, and a particle-grid doubling"
+  - "the closed form of Eqs. 12-15 against a direct integration of the shrinking-core column equations on a nu-theta grid"
+  - "checks.check_jacobian on the two-site column"
+  - "each claim has a break row that moves it, except four labelled structural with the reason"
+
+adds: >
+  The column: construct_convflux_upwind, construct_div with nu = 0 along the axis and nu = 2 in the
+  particle, construct_grad with the film condition on the outward normal, and NumJac for the two-site
+  source, assembled once, so that all three model variants run on the same operators and only the term
+  under test changes. Time integration is a stiff BDF on the explicit right-hand side with the analytic
+  sparse Jacobian built from those operators. checks.observed_orders, checks.find_roots and
+  checks.check_jacobian supply the convergence study, the breakthrough times and the Jacobian check.
+
+agreement: >
+  No figure of either paper is digitised and the page makes no point-by-point comparison with a published
+  curve. It compares models with each other and with the paper's own closed form. Fitting Part II Eq. 9 to
+  the two-site model's own capacity curve returns an apparent capacity well below the true one, and the
+  share of the capacity deficit the paper reports that the slow binding sites account for is about three
+  quarters, quoted as a window over the basis of the paper's own EBC-to-q_m conversion. The values are
+  printed on the page and checked by CI.
+
+caveats: >
+  There are no data on this page: every comparison is model against model or model against the paper's
+  closed form. Part I Eq. 4 cannot be evaluated as printed, and the page's reading of it is a decision
+  whose exposure is measured run by run; it moves the apparent diffusivity by 13 % and the capacity
+  headline by 0.1 mg/cm3. The DBC formula used as the reference is derived from Eq. 16, not printed, and
+  its q_F = q_m is CHOSEN: the alternative q*(C_F) moves one verdict out of its window, which the break
+  table records. The apparent-diffusivity decomposition is a secondary result whose sign depends on the
+  reading of Eq. 4, and it is kept apart from the capacity statement. Six cited works are not on disk and
+  nothing rests on them.
