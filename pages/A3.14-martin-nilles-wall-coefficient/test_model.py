@@ -53,6 +53,13 @@ def test_alpha_w_error_without_solution():
     assert M.alpha_w_error(32.9, -0.09) > 0
 
 
+def test_alpha_w_error_small_error_at_constant_temperature():
+    """The error of the wall coefficient is -(1 - s)/s times a small error of the conductivity, s = d ln nu / d ln BI_D."""
+    B, h, e = M.bi_d0(10.0), 1e-4, 1e-4
+    s = np.log(M.nu_developed_T(B * (1 + h)) / M.nu_developed_T(B * (1 - h))) / np.log((1 + h) / (1 - h))
+    assert abs(M.alpha_w_error(10.0, e, wall="temperature") / e / (-(1 - s) / s) - 1) < 1e-3
+
+
 def test_eq11_constant_is_one_place():
     """With b0 = 2.0 in the configuration the wall-share and overall-coefficient studies follow a root of their own."""
     from dataclasses import replace

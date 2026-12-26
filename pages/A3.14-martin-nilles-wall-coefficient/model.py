@@ -458,13 +458,14 @@ def panel_fit(k, x, T, cfg=C0):
     pr = np.diag([b["sG"], b["sB"]])
     printed = spread(pr @ np.array([[1, v["rho"]], [v["rho"], 1]]) @ pr, cfg)
     rho_p = (e3 - e1 - e2) / 2 / np.sqrt(e1 * e2)
-    printed_rp = spread(pr @ np.array([[1, rho_p], [rho_p, 1]]) @ pr, cfg)
+    sums = shifted_sums(k, x, T, Tein, cfg)
+    o1, o2, o3 = (s / fqs - 1 for s in sums)          # the same linear reading of the page's own sums
     return dict(Tein=Tein, fqs=fqs, fqs_rel=fqs / b["FQS"][0], **v,
                 sG_rel=v["sG"] / b["sG"], sB_rel=v["sB"] / b["sB"],
                 line=1 / line if cfg.exchange else line, printed=printed["ratio"],
-                rho_print=rho_p, printed_rp=printed_rp["ratio"],
+                rho_print=rho_p, rho_linear=(o3 - o1 - o2) / 2 / np.sqrt(o1 * o2),
                 Tein_free=Te2, Tw_free=Tw2, fqs_free=fqs2, sG_free=w["sG"], sB_free=w["sB"],
-                shifted=shifted_sums(k, x, T, Tein, cfg))
+                shifted=sums)
 
 
 def ratio_cov(x, GZ, BD, cfg=C0):
@@ -761,7 +762,7 @@ def alpha_w_error(Dd, e, cfg=C0, wall="flux"):
                              "is larger than the wall share of the resistance allows")
         return 1 / gap / B0 - 1
     need = nu_developed_T(B0) / (1 + e)
-    return one_root(lambda B: nu_developed_T(B) - need, 1e-3, 1e5) / B0 - 1
+    return (1 + e) * one_root(lambda B: nu_developed_T(B) - need, 1e-3, 1e5) / B0 - 1     # BI_D there holds the given Lr
 
 
 def study_overall(cfg, data):

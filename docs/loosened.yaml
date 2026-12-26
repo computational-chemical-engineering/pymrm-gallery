@@ -2175,3 +2175,7 @@
   metric: R3_fig4_ratio_min
   date: 2026-12-26
   reason: "kind bound -> value: stricter. The ratio moved from 1.82 to 1.98 because the spline of the rates is now fitted per zone and no longer runs across the end of the heating; no break row left the old bound (1.7 to 2.6) any more, and with the value held to 1e-4 three rows fail it"
+- page: A3.14
+  metric: printed_rp_10b
+  date: 2026-12-26
+  reason: "claim withdrawn: the correlation read linearly from steps of 135 and 82 % does not give the correlation (0.49 on the page's own sums, computed 0.998), so the ratio formed with it is no result; rho_linear_10b states that instead"
