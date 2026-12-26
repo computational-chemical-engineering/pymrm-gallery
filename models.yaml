@@ -10570,7 +10570,7 @@ models:
       no-inhibition control. The page tests both with his own printed constants,
       read off his typeset figure legends, and digitises nothing.
       THE BATCH CLAIM SURVIVES AS A DELAY: going from no inhibition to his K_i
-      multiplies the time to his target biomass by 5.2564 <!-- claim: batch_time_ratio_vs_no_inhibition -->,
+      multiplies the time to his target biomass at 10 g/l of substrate by 5.2564 <!-- claim: batch_time_ratio_vs_no_inhibition -->,
       and 94.40 % <!-- claim: lag_share_of_delay_Ki2 --> of the increase is lag if the
       lag is the tangent at the peak specific growth rate; by the tangent at the start none is,
       and the specific growth rate stays within 10 % of its initial value for
@@ -10586,8 +10586,8 @@ models:
       argument (Rawlings & Ekerdt, Exercise 10.9), and washout is locally stable
       because mu(S_0) < 1/theta. Under Monod the same operating point barely moves and
       washout turns unstable. The exact bistable window runs from the fold of
-      eq. (11) to the transcritical crossing mu(S_0) = 1/theta he does not print, and
-      he operates inside it. The six outcomes of his Figs. 8 to 10
+      eq. (11) to the transcritical crossing mu(S_0) = 1/theta he does not print, for a
+      feed above S_m, and he operates inside it. The six outcomes of his Figs. 8 to 10
       reproduce, and the thresholds he does not print are root-found: the critical
       inoculum 0.1842466 <!-- claim: critical_inoculum_g_per_l --> g/l, computed two
       independent ways, the critical step and the critical ramp, which his 1 hr ramp
@@ -10617,8 +10617,9 @@ models:
         peak-rate tangent, against a no-inhibition control
       - all three chemostat steady states and the local stability of each, from the
         Jacobian
-      - the exact bistable window in residence time, from the fold (eq. 11) and
-        from the transcritical crossing mu(S_0) = 1/theta that Andrews omits
+      - the exact bistable window in residence time for a feed above S_m, from the
+        fold (eq. 11) and from the transcritical crossing mu(S_0) = 1/theta that
+        Andrews omits
       - the critical inoculum, critical step in feed concentration and critical
         ramp duration separating recovery from washout
       - the feed biomass X_0 at which the hysteresis disappears, for a given feed

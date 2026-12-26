@@ -36,3 +36,26 @@ def test_steady_states_and_plug_flow_solve():
     a = 5.0 + 0.1 / P["Y"]
     assert np.max(np.abs((p.c[:, 0] + p.c[:, 1] / P["Y"]) / a - 1)) < 1e-9
     assert np.allclose(p.outlet(), p.c[-1])      # outflow: the face carries the last cell
+
+
+def test_fate_warns_when_no_outcome_at_tend():
+    """3.49 h, 0.006 g/l, S(0) = 0, feed 5 g/l: still recovering at the default tend."""
+    import warnings
+    Q = dict(P, theta=3.49)
+    with warnings.catch_warnings(record=True) as w:
+        warnings.simplefilter("always")
+        assert model.fate(0.006, 0.0, 5.0, Q) == -1
+    assert any(issubclass(x.category, RuntimeWarning) and "raise tend" in str(x.message)
+               for x in w)
+    with warnings.catch_warnings(record=True) as w:
+        warnings.simplefilter("always")
+        assert model.fate(0.006, 0.0, 5.0, Q, tend=20000.0) == 1
+    assert not w
+
+
+def test_fate_recovery_from_below_does_not_warn():
+    """A run that reaches the operating state from a lower substrate has an outcome."""
+    import warnings
+    with warnings.catch_warnings():
+        warnings.simplefilter("error")
+        assert model.fate(2.5, 0.0, 5.0, P) == 1

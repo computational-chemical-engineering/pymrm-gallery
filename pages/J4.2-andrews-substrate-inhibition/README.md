@@ -3,7 +3,7 @@
 Substrate that feeds microorganisms can also inhibit their growth. **In Andrews'
 model (1968) such inhibition only delays a batch culture, but it can make a
 chemostat with a sterile feed wash out for good.** At his constants a batch
-with 10 g/l of substrate takes 5.26 <!-- claim: batch_time_ratio_vs_no_inhibition --> times as long to reach 5 g/l of biomass as without
+with 10 g/l of substrate takes 5.26 <!-- claim: batch_time_ratio_vs_no_inhibition --> times as long to grow from `0.005` to 5 g/l of biomass as without
 inhibition: it grows slowly from the start, which on a linear plot looks like a lag. A
 chemostat fed with 5 g/l of substrate has two stable states, operation and washout, at
 residence times between 1.24 <!-- claim: theta_washout_h --> and 3.51 <!-- claim: theta_transcritical_h --> h. At his 3 h, a start-up from a reactor without
@@ -217,6 +217,11 @@ definition across overstates the maximum by
 - 2026-12-23: said that eq. (1) is 0/0 at `S = 0` and that every batch run begins there. Its limit there is 0, it only divides by `S`, and the batch runs start at 10 or 2 g/l; the start-up run of Fig. 9 begins at `S = 0`.
 - 2026-12-23: said that the second washout condition produces bistability, without its condition. It does so only if `S_0 > S_m`. For a more dilute feed `model.steady_states` returned a state above the feed, with negative biomass; it now returns none.
 - 2026-12-23: quoted p. 719 as saying that the step from 5 to 20 g/l ends in "process failure". Those words stand there in a sentence on shorter residence times; that the step fails is read from Fig. 10.
+- 2026-12-26: advised "A steady state that barely moves can still change character completely". At `3` h and `5` g/l of feed the operating state stays a stable node with and without inhibition; the washout state, which lies at the same place in both, turns from unstable to stable.
+- 2026-12-26: advised "compute the important ones a second way, as `model.fate` and `model.separatrix_X_at` do here" without saying that `model.fate` stops at its integration limit `tend` and returns a run that is still recovering as washout. At a residence time just below `3.51` h, where runs are slow, the default gives a critical inoculum that is too high (section 6 prints one case beside the stable-manifold value); `model.fate` now warns when a run ends at `tend` without an outcome.
+- 2026-12-26: advised "state the definition and the target biomass with any lag you quote". The lag by the peak tangent does not depend on the target biomass; it depends on the inoculum and the initial substrate. Only the lag share depends on the target.
+- 2026-12-26: advised "fit $\hat\mu$, $K_s$, $K_i$" without saying which rates. Rates measured only above `S_m` leave `K_s` and `S_m` poorly determined, rates measured only below it `K_i` and `S_m`.
+- 2026-12-26: the description said that inhibition "delays the batch 5.26-fold". The batch takes 5.26 <!-- claim: batch_time_ratio_vs_no_inhibition --> times as long to grow from `0.005` to `5` g/l of biomass; the delay is that time minus the time without inhibition.
 
 ## Sources
 
@@ -270,6 +275,8 @@ concentrations they are named for. Do not carry a Monod textbook's definition of
 they are the same function but eq. (1) divides by `S`, and the start-up run of
 Fig. 9 begins at `S = 0`. Check **both** washout conditions, not just the printed
 one, and `S_0 > S_m`. Compute the feed seed that removes the hysteresis for your own
-feed (`model.fold_point`). State the definition and the target biomass with any lag
-you quote. Root-find your thresholds: a coarse sweep would hide how
-narrowly Andrews' ramp clears the critical one.
+feed (`model.fold_point`). State the definition, the inoculum and the initial substrate
+with any lag you quote, and the target biomass with any lag share. Root-find your
+thresholds: a coarse sweep would hide how narrowly Andrews' ramp clears the critical
+one. Double the integration limit `tend` of `model.fate` until they no longer change;
+it warns when a run ends there without an outcome.
