@@ -53,7 +53,7 @@ agreement: >
 
 caveats: >
   The micropore Knudsen diffusivity was read by the authors from their own fluxes; the adsorption radius gives nearly
-  the same value. The data show a need for a series path at that diffusivity and with the square rule inside the powder,
+  the same value. The data show a need for a series path at that diffusivity and with both square rules,
   not its exact size; a better conducting powder does as well without the path. The network and the
   cubes are one idealised geometry (cubic lattice, one length, two diffusivities), and the upper bound (4 elements
   per grain edge; it still falls on finer grids) is below the measured flux in all six samples of run D1; at the two
