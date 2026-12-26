@@ -60,10 +60,10 @@ acquisition:
     y_C0 = 0.197, P = 1 atm, T = 473 K) is printed in the paper. An
     independent van 't Hoff estimate from standard formation data gives
     1.49e11 Pa^3 (ratio 1.58), consistent in magnitude. A units error cannot
-    explain the printed line (re-reading it as atm^3 leaves it 27 orders out),
+    explain the printed line (it is 27 orders out in Pa^3 and 42 when re-read as atm^3),
     and the sign of its exponent is independently wrong: the reaction is
-    endothermic (dH298 = +206 kJ/mol), so K_p must rise with T. The most
-    economical diagnosis is that only the exponential argument is corrupted -
+    endothermic (dH298 = +206 kJ/mol), so K_p must rise with T. Changing
+    only the exponential argument removes the difference:
     the printed prefactor is within a factor 54 of exp(dS/R) = 9.0e33 Pa^3, and
     the slope that makes it reproduce the paper's own x_eq is -26,480 K, within
     7 % of the van 't Hoff slope -24,810 K. Itoh, Shindo, Haraya and Hakuta, J. Chem.
