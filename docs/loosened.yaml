@@ -2243,3 +2243,11 @@
   metric: printed_rp_10b
   date: 2026-12-26
   reason: "claim withdrawn: the correlation read linearly from steps of 135 and 82 % does not give the correlation (0.49 on the page's own sums, computed 0.998), so the ratio formed with it is no result; rho_linear_10b states that instead"
+- page: A4.1
+  metric: table1_exampleVI_method1_NA_dev
+  date: 2026-12-27
+  reason: "break row relabelled only: the printed Method-1 N_A of Example VI is now read as -0.194 instead of -0.104, so the row 'read as -0.1144' is now 'read as -0.2134'; it still fails the claim"
+- page: A4.1
+  metric: pf_A_from_printed_cell
+  date: 2026-12-27
+  reason: "break row relabelled only: the printed Method-1 N_A of Example VI is now read as -0.194 instead of -0.104, so the row 'read as -0.1144' is now 'read as -0.2134'; it still fails the claim"
