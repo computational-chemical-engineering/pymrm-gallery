@@ -283,7 +283,16 @@ def k_table2(S_row6=91.42, Y_row6=85.41, first=0, among_others=False):
                 t2_S_from_Y=q["S_from_Y"], t2_r=fit.rvalue, t2_spread=np.ptp(t[:, 3]))
 
 
+def k_t2_below(H=0.25, N=8):
+    """Unstaged yield of Fig. 5 (DIGITISED) at height ``H`` and ``N`` u_mf, minus the yields of Table 2 (20 % staged), points."""
+    f5 = DATA["fig5"]
+    y0 = f5[(f5.F == 0) & np.isclose(f5.H_packed_m, H) & (f5.u_over_umf_room == N)].Y_HCHO_pct.item()
+    d = y0 - M.TABLE2[:, 5]
+    return dict(t2_below_min=d.min(), t2_below_max=d.max(), t2_below_uneven=d[1:].min())   # row 0: 33/33/33
+
+
 D.update(k_table2())
+D.update(k_t2_below())
 say("**Table 2, seven splits of the membrane gas over three bundles (printed).** Selectivity times conversion gives the yield within <<o:.4f>> points in six rows. In the row 40/40/20 it misses by "
     "<<a:.2f>> points; a selectivity of <<s:.2f>> instead of the printed 91.42 repairs the row and also brings its sum of selectivities below 100 %. CO selectivity and conversion are positively correlated "
     "across the seven tested splits (r = <<r:.3f>>).", o=D["c15_others"], a=D["c15_row6"], s=D["t2_S_from_Y"], r=D["t2_r"])
@@ -567,6 +576,17 @@ def k_refit(rich=0.21, readings=REFIT, use="baseline", low=LOW, low_tot=LOW_TOT,
 
 
 
+def k_f20(N=10, F=0.2):
+    """20 % staged at 10 u_mf (Fig. 11b) minus not staged (Fig. 5) at 0.15, 0.20 and 0.25 m, points (DIGITISED)."""
+    f5, m = DATA["fig5"], DATA["fig11m"]
+    out = {}
+    for H in (0.15, 0.20, 0.25):
+        x, s = (m[np.isclose(m.F, F) & np.isclose(m.H_packed_m, H) & (m.quantity == q)].value_pct.item() for q in ("X", "S_HCHO"))
+        y0 = f5[(f5.F == 0) & np.isclose(f5.H_packed_m, H) & (f5.u_over_umf_room == N)].Y_HCHO_pct.item()
+        out[f"f20_dY_{100 * H:.0f}"] = x * s / 100 - y0
+    return out
+
+
 def k_measured(column="Y_HCHO_pct"):
     """Fig. 5 (DIGITISED): 40 % staged minus not staged at equal height and velocity, points."""
     t = DATA["fig5"].pivot(index=["H_packed_m", "u_over_umf_room"], columns="F", values=column).dropna()
@@ -575,26 +595,28 @@ def k_measured(column="Y_HCHO_pct"):
     return dict(meas_dY_min=d.min(), meas_dY_max=d.max(), meas_dY_low_min=d[~high].min(), meas_dY_high_max=d[high].max())
 
 
-for _k in (k_measured, k_head, k_cross, k_profile, k_steps, k_feed, k_75, k_basis, k_sizes, k_ratio, k_cross_utot, k_props, k_tanks, k_refit):
+for _k in (k_measured, k_f20, k_head, k_cross, k_profile, k_steps, k_feed, k_75, k_basis, k_sizes, k_ratio, k_cross_utot, k_props, k_tanks, k_refit):
     D.update(_k())
 D.update(k_cause(keep=True))
 assert D["n2_bubble_part_min"] > 0.5
 _mix = {tag: span(min(D[a], D[b]), max(D[c], D[d])) for tag, a, b, c, d in (
     ("local", "gain_75_min", "gain_uniform_min", "gain_75_max", "gain_uniform_max"), ("overall", "utot_75_min", "utot_uniform_min", "utot_75_max", "utot_uniform_max"))}
-MESSAGE = ("**In the model of Deshmukh et al. (2005) for a fluidized bed with 40 % of the gas entering through membranes, the formaldehyde yield falls as that gas gets richer in oxygen, "
-           "at fixed overall feed and bubble diameter factor.** With the overall gas velocity, the paper's definition, in the bubble diameter and rise formulas, nitrogen in the membranes changes the yield by "
+MESSAGE = ("**In the model of Deshmukh et al. (2005) with 40 % of the gas entering through membranes, the formaldehyde yield falls as that gas gets richer in oxygen, "
+           "at fixed overall feed (17/9 % CH3OH/O2, 275 °C) and bubble diameter factor.** With the overall velocity, the paper's definition, in the bubble diameter and rise formulas, nitrogen changes the yield by "
            f"{span(D['split_utot_total_min'], D['split_utot_total_max'])} points, 7.5 to 9 % oxygen by {_mix['overall']} and air by {span(D['utot_air_min'], D['utot_air_max'])}. "
            f"The local velocity, the page's choice, gives {span(D['c4_n2_min'], D['gain_n2_max'])}, {_mix['local']} and {span(D['gain_air_min'], D['c5_air_max'])}. "
            "The paper does not print the oxygen fraction of that gas. "
-           f"In its experiments staging gives {span(D['meas_dY_min'], D['meas_dY_max'])} points.")
+           f"Its eight measured pairs at 40 % differ by {span(D['meas_dY_min'], D['meas_dY_max'])} points.")
 assert len(MESSAGE.split()) <= 120, len(MESSAGE.split())
 display(Markdown(MESSAGE))
-say("- **Conditions:** 17/9 % CH3OH/O2 overall (p. 5969), nine beds (0.15 to 0.25 m, 6 to 10 $u_{mf}$), $f_{db}$ = 0.9; each change is against the same feed without staging.\n"
+say("- **Conditions:** 17/9 % CH3OH/O2 overall at 275 °C (p. 5969), nine beds (0.15 to 0.25 m, 6 to 10 $u_{mf}$), $f_{db}$ = 0.9; each change is against the same feed without staging.\n"
     "- **7.5 to 9 % oxygen** follows by a mass balance from the 9 to 10 % that the paper gives for the distributor gas (p. 5967).\n"
     "- **Air** carries <<s:.0f>> % of the oxygen into the membranes and leaves <<o:.0f>> % at the distributor; the lower emulsion runs nearly out of it.\n"
     "- **Nitrogen:** most of the gain at the local velocity comes from the smaller bubbles that this velocity gives in the lower bed.\n"
-    "- **Experiments** (Fig. 5, DIGITISED): staging 40 % of the gas changes the yield by <<a>> points at 0.15 and 0.20 m and by <<b:.2f>> and <<c:.2f>> in the two pairs at 0.25 m. None of them separates staging the gas from staging the oxygen, "
-    "so the message is about the model and not about the reactor.".replace("<<a>>", span(D["meas_dY_low_min"], D["meas_dY_max"])),
+    "- **Experiments** (Fig. 5, DIGITISED): staging 40 % of the gas changes the yield by <<a>> points at 0.15 and 0.20 m and by <<b:.2f>> and <<c:.2f>> in the two pairs at 0.25 m. With 20 % staged at 10 $u_{mf}$ (Fig. 11b, conversion times selectivity) the yield is <<p:.1f>> and <<q:.1f>> points above the unstaged one of Fig. 5 at 0.15 and 0.20 m and <<r:.1f>> points below it at 0.25 m. At 0.25 m and 8 $u_{mf}$ (Table 2) it is <<e:.1f>> points below that of Fig. 5c with the gas spread evenly over the three bundles, and <<d>> points below it with the six other splits. "
+    "None of them separates staging the gas from staging the oxygen, "
+    "so the message is about the model and not about the reactor.".replace("<<a>>", span(D["meas_dY_low_min"], D["meas_dY_max"])).replace("<<d>>", span(D["t2_below_uneven"], D["t2_below_max"])),
+    p=D["f20_dY_15"], q=D["f20_dY_20"], r=-D["f20_dY_25"], e=D["t2_below_min"],
     s=D["feed_share_air"], o=D["feed_o2_air"], b=D["meas_dY_min"], c=D["meas_dY_high_max"])
 say("**The other basis reverses the order at this feed.** Keep 9 % oxygen in the distributor gas and compare with the same unstaged feed: air then changes the yield by <<a>> points (<<t>> with the overall velocity) and nitrogen by <<n>>, but the total oxygen is no longer fixed "
     "(<<x:.1f>> % of all gas with air, <<y:.1f>> % with nitrogen). The fixed overall feed answers where to put a given amount of oxygen. The fixed distributor gas answers whether to add oxygen through the membranes when the distributor gas may hold no more."
@@ -710,12 +732,24 @@ def k_one_cause(scale=1.0):
     return {n: M.one_phase(r, activity=a)["dY"][4] for n, r in (("one_no_dme", NO_DME), ("one_no_order", NO_ORDER), ("one_no_use", NO_USE))}
 
 
+def k_one_full(mass=1.0, target=0.84):
+    """One phase without bubbles at ``mass`` times the catalyst of the test condition (the full mass by default), nitrogen and air staged.
+
+    ``target`` is the unstaged conversion that sets the smaller mass ``one_mass``.
+    """
+    d = M.one_phase(BASE, x_m=(0.0, 0.21), activity=mass)["dY"]
+    a = ONE["activity"] if target == 0.84 else M.one_phase(BASE, target=target)["activity"]
+    return dict(one_n2_full=d[0], one_air_full=d[1], one_mass=a)
+
+
 D.update(k_one(root=True))
+D.update(k_one_full())
 D.update(k_drawn_gap())
 D.update(k_one_cause())
-say("Nitrogen gives <<a:+.1f>> points, a membrane gas with 9 % O2 <<b:+.1f>>, air <<c:+.1f>>, and the sign changes at <<d:.1f>> % O2. **Without bubbles the signs are the same at the test condition; the sizes differ.** "
-    "With this smaller catalyst mass the causes weigh differently: with staged air <<e:+.1f>> points remain without DME formation, <<f:+.1f>> with the oxygen factor held at its value for 9 % O2 down to a trace, and <<g:+.1f>> without oxygen consumption, so here a slower reaction at low oxygen "
-    "and the shortage both count. The paper's two plug-flow curves differ by at most <<h:.2f>> points of conversion at equal velocity (DIGITISED).", h=D["pfr_drawn_gap"], a=D["one_n2"], b=D["one_uniform"], c=D["one_air"], d=100 * D["one_xm_even"], e=D["one_no_dme"], f=D["one_no_order"], g=D["one_no_use"])
+say("With <<w:.2f>> times the catalyst mass of the test condition, so that the unstaged feed reaches <<x:.0f>> % conversion, nitrogen gives <<a:+.1f>> points, a membrane gas with 9 % O2 <<b:+.1f>>, air <<c:+.1f>>, and the sign changes at <<d:.1f>> % O2. "
+    "**Without bubbles and at this smaller catalyst mass the signs are the same as in the two-phase model; the sizes differ. With the full mass nitrogen gives <<m:+.2f>> points and air <<n:+.1f>>.** "
+    "With the smaller catalyst mass the causes weigh differently: with staged air <<e:+.1f>> points remain without DME formation, <<f:+.1f>> with the oxygen factor held at its value for 9 % O2 down to a trace, and <<g:+.1f>> without oxygen consumption, so here a slower reaction at low oxygen "
+    "and the shortage both count. The paper's two plug-flow curves differ by at most <<h:.2f>> points of conversion at equal velocity (DIGITISED).", h=D["pfr_drawn_gap"], w=D["one_mass"], x=100 * ONE["X"][0], m=D["one_n2_full"], n=D["one_air_full"], a=D["one_n2"], b=D["one_uniform"], c=D["one_air"], d=100 * D["one_xm_even"], e=D["one_no_dme"], f=D["one_no_order"], g=D["one_no_use"])
 
 
 # %% [markdown]
@@ -803,8 +837,18 @@ def k_feeds(feeds=FEEDS, feed="fixed totals", show=False):
 print("\nCH3OH / O2 overall, temperature, staged part;  nitrogen;  richest membrane gas;  largest step in x_m  (0.15, 0.20, 0.30 m at 10 u_mf, 0.20 m at 6 u_mf; f 0.9)")
 _f, _n = k_feeds(show=True)
 D.update(_f)
-say("Feeds and temperatures of the paper's Figs. 2 to 4 and similar ones: the yield falls at each sampled step in $x_m$ in all <<n:d>> rows (largest step <<a:.2f>> points) and nitrogen gains in every row (at least <<b:.2f>> points). But the loss with the richest membrane gas is not general: in <<k:d>> of the rows "
-    "it still gains at some condition. Several of the largest losses in this sweep occur at feeds with little oxygen per methanol, including 17/9.",
+
+
+def k_feeds_utot(tc=250.0):
+    """Nitrogen at 20/12 %, overall velocity in the diameter and rise formulas, 40 and 50 % staged, four beds: points of yield."""
+    r = replace(R_TOT, T=tc + 273.15, u_unit=BASE.u_unit * (tc + 273.15) / 548.15)
+    d = np.concatenate([M.sweep(r, x_m=(0.0, 0.06), F=F, pairs=((0.15, 10), (0.20, 10), (0.30, 10), (0.20, 6)), xM=0.20, xO=0.12)["dY"][:, 0] for F in (0.4, 0.5)])
+    return dict(feeds_n2_utot_min=d.min(), feeds_n2_utot_max=d.max())
+
+
+D.update(k_feeds_utot())
+say("Feeds and temperatures of the paper's Figs. 2 to 4 and similar ones, with the local velocity: the yield falls at each sampled step in $x_m$ in all <<n:d>> rows (largest step <<a:.2f>> points) and nitrogen gains in every row (at least <<b:.2f>> points). With the overall velocity in the diameter and rise formulas nitrogen changes the yield by <<v>> points at 20/12 % and 250 °C. But the loss with the richest membrane gas is not general: in <<k:d>> of the rows "
+    "it still gains at some condition. Several of the largest losses in this sweep occur at feeds with little oxygen per methanol, including 17/9.".replace("<<v>>", span(D["feeds_n2_utot_min"], D["feeds_n2_utot_max"], 2)),
     n=_n, a=D["feeds_step_max"], b=D["feeds_n2_min"], k=D["feeds_rich_gain"])
 TIMES["readings and feeds"] = time.time() - _t
 
@@ -1071,6 +1115,8 @@ SPEC = dict(
     o2_first_unstaged=V(1e-3), o2_first_air=V(1e-3), ch3oh_first_air=V(1e-3), o2_last_air=V(1e-3),
     one_n2=V(), one_uniform=V(), one_air=V(), one_step_max=Bd("one phase: largest step of the yield in x_m", max=0.0), one_xm_even=V(1e-5),
     one_no_dme=V(), one_no_order=V(), one_no_use=V(),
+    one_mass=V(1e-4, "catalyst mass without bubbles over that of the test condition, unstaged conversion 84 %"),
+    one_n2_full=V(1e-4, "points of yield, one phase, nitrogen, full catalyst mass"), one_air_full=V(1e-4, "points of yield, one phase, air, full catalyst mass"),
     split_place_min=V(), split_place_max=V(), split_comp_min=V(), split_comp_max=V(),
     split_utot_place_min=V(), split_utot_place_max=V(), split_utot_comp_min=V(), split_utot_comp_max=V(), split_utot_total_min=V(), split_utot_total_max=V(),
     feeds_step_max=Bd("largest step in x_m over ten feeds, F 0.4 and 0.5", max=0.0), feeds_n2_min=Bd("smallest gain with nitrogen over the same", min=0.0),
@@ -1087,6 +1133,9 @@ SPEC = dict(
     c14_min=Bd(DIG + ", smallest of three gaps between two drawings of one condition, points of X", min=1.0),
     c14_gap_1=V(1e-6, DIG), c14_gap_2=V(1e-6, DIG), c14_gap_3=V(1e-6, DIG),
     c15_row6=Bd("points, row 40/40/20 of Table 2", min=0.1), c15_others=Bd("points, half units of X, S and Y", max=0.0143), t2_S_from_Y=V(1e-6), t2_r=V(1e-6), t2_spread=V(1e-6),
+    t2_below_min=V(1e-6, DIG + " unstaged yield of Fig. 5c minus the yields of Table 2, smallest of seven (even split)"), t2_below_max=V(1e-6, DIG + " the same, largest"), t2_below_uneven=V(1e-6, DIG + " the same, smallest of the six uneven splits"),
+    **{k: V(1e-6, DIG + " Fig. 11b (20 % staged) minus Fig. 5 (unstaged), 10 u_mf, points of yield") for k in ("f20_dY_15", "f20_dY_20", "f20_dY_25")},
+    feeds_n2_utot_min=V(note="points of yield with nitrogen, 20/12 %, 250 C, overall velocity, 40 and 50 % staged"), feeds_n2_utot_max=V(note="the same, largest"),
     c16_spread=Bd("points of X over seven splits, x_m 9 %, largest of sixteen readings", max=0.3),
     c17_corr=V(1e-6, "10 u_mf (room) in units of u_mf at 548 K, printed correlation at both temperatures"), c17_corr_spread=Bd("its spread over 75, 112.5 and 150 um", max=0.1),
     c17_sieve_min=V(1e-6, "the inferred velocity over u_mf at 548 K, 150 um"), c17_sieve_max=V(1e-6, "the same, 75 um"),
@@ -1155,6 +1204,8 @@ ROWS = [  # (defect or competing reading, what is rerun)
     ("equal bubble sizes not enforced (closures at the local velocity)", lambda: k_cross_utot(BASE)),
     ("no DME formation", lambda: {**k_head(NO_DME), **k_one(NO_DME, root=True)}),
     ("one phase with 20 % more catalyst", lambda: k_one_cause(1.2)),
+    ("one phase with 0.2 of the catalyst mass of the test condition instead of the full mass", lambda: k_one_full(mass=0.2)),
+    ("one phase: catalyst mass set for an unstaged conversion of 80 % instead of 84 %", lambda: k_one_full(target=0.80)),
     ("competing reading: membrane gas to the bubbles", lambda: k_head(R_MB)),
     ("sensitivity: D_g 30 % higher", lambda: {**k_split(R_DG), **k_split(replace(R_TOT, D_g=R_DG.D_g), "_utot"), **k_steps(R_DG)}),
     ("30 % of the gas staged instead of 40 %", lambda: k_feed(0.3)),
@@ -1179,6 +1230,9 @@ ROWS = [  # (defect or competing reading, what is rerun)
     ("yield 85.94 in row 40/40/20", lambda: k_table2(Y_row6=85.94)),
     ("row 40/40/20 counted among the others, S 90.0 in it", lambda: k_table2(S_row6=90.0, among_others=True)),
     ("row 33/33/33 of Table 2 left out", lambda: k_table2(first=1)),
+    ("unstaged yield of Fig. 5 read at 10 u_mf instead of 8", lambda: k_t2_below(N=10)),
+    ("Fig. 5 read at 8 u_mf for the 20 % points", lambda: k_f20(N=8)),
+    ("20/12 % feed at 275 C instead of 250 C, overall velocity", lambda: k_feeds_utot(275.0)),
     ("air through the bundles", lambda: k_splits(SPLITS[0.21])),
     ("viscosity of cold gas (1.76e-5 Pa s)", lambda: k_umf(1.76e-5)),
     ("particles up to 1 mm, outside the sieve range", lambda: k_umf(sizes=(75e-6, 112.5e-6, 1e-3))),
@@ -1224,13 +1278,12 @@ print(f"run time (here {time.time() - T_START:.0f} s; " + ", ".join(f"{k} {v:.0f
 #
 # - **State the composition of a staged gas.** `Conditions(H, N, F, f, xm)` keeps the total feed fixed and rebalances the distributor gas; `xm_M`
 #   puts methanol in the membrane gas.
-# - **Compare staging at one bubble diameter factor** (`f` equal in both runs) before attributing a gain to the feed; `sweep` and `factor_steps` do this. Then repeat it with
+# - **Compare staging at one bubble diameter factor** (`f` equal in both runs) before attributing a gain to the feed; `sweep` does this for any list `x_m` of values up to `xO/F`; `factor_steps` does it for a membrane gas with 9 % O2 only. Then repeat it with
 #   the overall velocity in the bubble diameter formula (`Reading(velocity="d_b total")`), or in the diameter and rise formulas (`velocity="total"`): a correlation that contains the gas velocity changes the bubbles when the local velocity goes into it and the feed is staged.
 # - **State the basis.** With `feed="distributor kept"` the distributor oxygen fraction is held and the total oxygen varies. At the paper's 17/9 feed
 #   the order of nitrogen and air then reverses; with more oxygen per methanol it need not, so run both cases.
-# - **Many cases at once:** give `Conditions` arrays; `solve` puts them in one Newton system. A case without a solution stops the
-#   whole set, so test a new corner of the parameter space on its own first.
-# - **Oxygen near zero:** keep the step of `NumJac` far below the smallest oxygen flow (`eps_jac`), or continue in `oxygen_use`, as `solve` does.
+# - **Many cases at once:** give `Conditions` arrays; `solve` puts them in one Newton system. One case that does not converge stops the whole set. That does not show that it has no solution: run it alone with `march_tanks(c, r)`, with the same reading `r`.
+# - **Oxygen near zero:** keep `step` of `Bed.solve` far below the smallest oxygen flow. It sets `eps_jac` of `NumJac`, so a value that you give there is overwritten. `solve` restarts with a step of 1e-9 and continues in `oxygen_use`; if that fails, try `Bed(20, 5, 1).solve(c, r, step=1e-10)`.
 # - **Do not take the CO selectivity of the printed kinetics as calibrated** for this reactor: the drawn curves in Fig. 11a lie above it by a factor of more than two.
 # - **Other kinetics:** change `NU`, `constants` and `rates` in `model.py`, for the same eight species. `Reading.nu` writes the formaldehyde made per DME oxidised into the
 #   fifth row of `NU`: keep that reaction there and add others below it, or override `Reading.nu` in a subclass. With fewer than five reactions the code stops unless you override it. An override must also multiply the O2 column by `self.oxygen_use`, as the original does; otherwise that switch has no effect and gives no warning.

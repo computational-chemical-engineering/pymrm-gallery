@@ -6747,7 +6747,7 @@ models:
       to the conversions. The page solves the balances, kinetics and closures as one coupled system, compares them with
       the paper's drawn curves and measured points (digitised), and separates the effect of the staged gas from that of the
       fitted step in the factor. At fixed total feed and one bubble diameter factor the computed effect on the formaldehyde yield depends
-      on the oxygen fraction of the membrane gas, which the paper does not print. At the paper's feed, staged nitrogen gives a gain and
+      on the oxygen fraction of the membrane gas, which the paper does not print. At 17/9 % CH3OH/O2 and 275 °C, staged nitrogen gives a gain and
       staged air gives a loss. The gain with nitrogen is below one point when the bubble diameter and
       rise formulas use the overall gas velocity, as the paper defines it, and larger with the local velocity, the page's choice.
       The loss goes with a shortage of oxygen in the lower emulsion. With the distributor oxygen fraction held instead of the overall
@@ -6760,7 +6760,7 @@ models:
     structures: [S7]
     phases: [gas-solid]
     predicts:
-      - methanol conversion and selectivities of a bubbling bed with part of the gas fed through membranes
+      - methanol conversion and formaldehyde yield of a bubbling bed with part of the gas fed through membranes (not the CO selectivity: this page computes less than half of the paper's model curve in Fig. 11a)
       - the effect of the oxygen fraction of the membrane gas on the yield at fixed total feed
       - the bubble diameter factor that the measured conversions need, for each oxygen fraction
     pymrm_api: [construct_convflux_upwind, construct_div, construct_coefficient_matrix, NumJac, newton, checks.find_roots, checks.check_jacobian]
