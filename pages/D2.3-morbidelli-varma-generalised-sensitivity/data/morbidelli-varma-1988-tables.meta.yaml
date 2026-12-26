@@ -16,7 +16,7 @@ source:
 acquisition:
   method: table
   figure: "Table 2 (p. 98), Table 3 (p. 99), Table 4 (p. 100)"
-  resolution: "PDF pages 8 to 10 (journal page = PDF page + 90) rendered at 300 ppi; every cell read from the page image. The OCR text layer of this scan is unusable and is not used"
+  resolution: "PDF pages 8 to 10 (journal page = PDF page + 90) rendered at 300 ppi; every cell read from the page image. The OCR text layer garbles symbols and equations and was not used"
   operator: "Claude Opus 5.5 (assisted)"
   date: 2026-11-30
   estimated_error: >

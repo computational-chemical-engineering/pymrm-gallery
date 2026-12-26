@@ -34,7 +34,7 @@ groups.
   15.202 <!-- claim: r4_B_spread_1pct_eps0p05 --> (`eps = 0.05`) and
   24.158 <!-- claim: r4_B_spread_1pct_eps0p1 --> (`eps = 0.1`), and crosses `0.1 %` at
   13.592 <!-- claim: r4_B_spread_01pct_eps0 -->, 19.962 <!-- claim: r4_B_spread_01pct_eps0p05 --> and
-  33.350 <!-- claim: r4_B_spread_01pct_eps0p1 --> in the respective search brackets. The paper gives no tolerance. It says that for "even moderate
+  33.350 <!-- claim: r4_B_spread_01pct_eps0p1 --> in the respective search brackets. For B = 20, ε = 0.05 the paper says that the curves "indicate the same value for ψc (up to three significant figures)" (p. 97); for its general claim it gives no number. It says that for "even moderate
   values of B and ε^-1" the values are "virtually indistinguishable" (p. 99), that a region common to
   all inputs exists only where the maximum is very sharp (p. 100), that the maximum is very sharp for
   B > 7 and ε < 0.1 (p. 98), and that for B < 7 and ε > 0.1 intrinsic criteria "are not reliable"
@@ -54,12 +54,14 @@ groups.
   at B = 40. At smaller B the order changes: criterion (1) of the five inputs
   differs from the Adler-Enig value by -28 % <!-- claim: r3_gap1_eps0p1_B10_min --> to +6.2 % <!-- claim: r3_gap1_eps0p1_B10_max --> at `eps = 0.1`,
   B = 10, and by -88 % <!-- claim: r3_gap1_eps0p1_B7_min --> to -63 % <!-- claim: r3_gap1_eps0p1_B7_max --> at B = 7, so
-  there the Adler-Enig value is not on the safe side of the sensitivity boundary. Adler-Enig column: 8 <!-- claim: r3_ae_n_within --> of 11 <!-- claim: r3_ae_n_numeric -->
+  there the Adler-Enig value lies above the smallest critical value of criterion (1), and the five values differ, so no
+  single boundary exists. Adler-Enig column: 8 <!-- claim: r3_ae_n_within --> of 11 <!-- claim: r3_ae_n_numeric -->
   cells within one half-unit; the misses lie at -2.2607 <!-- claim: r3_ae_hu_t2_B20 -->, -1.6925 <!-- claim: r3_ae_hu_t3_B40 --> and -1.0055 <!-- claim: r3_ae_hu_t3_B50 --> half-units. The printed slope `4.55` of the 1982 tangent isocline is
   5.9204 <!-- claim: P82_thetax_halfunits_455 --> half-units from the slope at the recomputed alpha_c,
   which rounds to the printed alpha_c.
-- Table 4, read at T^i = 1 (the caption prints 0), has 28 <!-- claim: r4_t4_n_within --> of
-  36 <!-- claim: r4_t4_n_numeric --> numeric cells within one half-unit. For the 4 <!-- claim: r4_t4_n_dagger --> cells
+- Table 4, read at T^i = 1 (the caption prints 0), has 33 <!-- claim: r4_t4_n_within --> of
+  36 <!-- claim: r4_t4_n_numeric --> numeric cells within one half-unit. The row B = 10, eps = 0.1 holds
+  3 <!-- claim: r4_t4_n_miss_row_a10 --> misses: psi^o, T^i and eps. For the 4 <!-- claim: r4_t4_n_dagger --> cells
   printed "No solution", the search finds one psi in each at which S* has a weak local maximum over B, far from the critical
   psi of the other inputs in its row: at psi = 0.38 <!-- claim: r4_t4_dag_psi_B0_min --> to 0.43 <!-- claim: r4_t4_dag_psi_B0_max --> for the
   three B^o cells, where the hot spot is still small, and at psi = 9635 <!-- claim: r4_t4_dag_psi_eps --> for the eps cell, where S* is
@@ -99,6 +101,16 @@ groups.
   over beta, and `model.ae_alpha_c` is the single back-integration.
 - 2026-12-23: the data note of eq. 7 gave the exponent 2/3 inside the bracket. The paper prints
   it outside the bracket (p. 93); eq. 11 (p. 94) has it inside.
+- 2026-12-26: stated for Table 4 (the caption prints 0): "has 28", a count of numeric cells within one half-unit. The page counted a failed search as a miss. With a denser scan and a smaller difference step for the rows B = 20 and B = 30 at eps = 0, the count is
+  33 <!-- claim: r4_t4_n_within --> of 36 <!-- claim: r4_t4_n_numeric -->; the misses lie in the row B = 10, eps = 0.1.
+- 2026-12-26: the docstring of `ae_psi_c` read `nan` as `the region (35a), (35b) of no runaway`. `nan` also stands for a critical psi above the search window and for two critical values, so it does not mean that runaway is impossible.
+- 2026-12-26: stated "None of these uses the printed numbers." Some check values in V5 contain a printed number (`2.946`, `0.616` and `4.55`); the page names them.
+- 2026-12-26: stated "both read from the page images at 300 dpi (the 1988 scan has an unusable text layer)". The 1982 pages were read at a lower resolution than the 1988 pages, and the text layer of the 1988 scan garbles symbols and equations but was not used.
+- 2026-12-26: stated "The paper gives no tolerance." For B = 20, eps = 0.05 the paper says that the curves indicate the same value for psi_c up to three significant figures (p. 97); for its general claim it gives no number.
+- 2026-12-26: stated "Semenov's thermal explosion theory without reactant consumption has a sharp critical Semenov number, $\psi_c = e^{-1}$." That value is the limit of eps to 0; at finite eps the critical number is theta_M/h(theta_M) (p. 94).
+- 2026-12-26: Reuse stated "a tube designed just below it can already be past the sensitivity boundary". At small B the five inputs have different critical values, so there is no single boundary; the paper advises to compute the normalised sensitivity to the input of interest directly (pp. 99, 101).
+- 2026-12-26: Reuse stated "`sensitivities` gives the hot-spot sensitivities for the five model parameters". It returns d theta*/dp for (B, psi, eps, n, theta^i), each with the other four fixed; `model.to_t` converts them to s* and S* for the five inputs of the page.
+- 2026-12-26: the docstring of `crit_row` read `nan` as `(no interior maximum)`. `nan` means that the objective is largest at an end of the window; a lower interior maximum can exist.
 
 ## Files
 

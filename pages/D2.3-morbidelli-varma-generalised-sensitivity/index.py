@@ -100,7 +100,9 @@ def say(text, **v):
 # ## Background
 #
 # Semenov's thermal explosion theory without reactant consumption has a sharp critical
-# Semenov number, $\psi_c = e^{-1}$. With consumption (finite heat of reaction $B$) the
+# Semenov number: $\psi_c = e^{-1}$ in the limit $\varepsilon \to 0$ and
+# $\theta_M/h(\theta_M)$ for finite $\varepsilon$ (1988 paper, p. 94; both values are printed
+# in R4). With consumption (finite heat of reaction $B$) the
 # transition between a mild and a runaway hot spot is gradual, and "critical" needs a
 # definition. Barkelew (page `D2.1`), Van Welsenaere and Froment (page `D2.2`) and Adler and
 # Enig used geometric features of temperature curves. Lacey (1983) and Boddington et al.
@@ -187,9 +189,10 @@ SPREAD_RANGE = {0.0: (7.0, 20.0), 0.05: (8.0, 40.0), 0.1: (10.0, 60.0)}
 # %% [markdown]
 # ## The data
 #
-# Two tables of printed numbers, both read from the page images at 300 dpi (the 1988 scan
-# has an unusable text layer), kept as strings and compared in half-units of their last
-# printed digit. No curve is digitised.
+# Two tables of printed numbers, read from the page images (1988 paper at 300 ppi, 1982
+# paper at 200 ppi), kept as strings and compared in half-units of their last printed
+# digit. The text layer of the 1988 scan garbles symbols and equations and was not used.
+# No curve is digitised.
 
 # %%
 TB = load_data("morbidelli-varma-1988-tables.csv", page=PAGE, dtype=str, keep_default_na=False)
@@ -552,13 +555,17 @@ def part_t4(cfg, M):
     t4 = {}
     for lab, eps in T4_ROWS.items():
         for B in T4_B:
-            t4[(lab, B)] = t4_row(B, eps, rate=cfg.rate, find_roots=find_roots, n_scan=48,
+            # The peaks of the eps = 0 rows B = 20 and 30 are narrow: a coarse scan or a large
+            # difference step misses them, so these two rows use a dense scan and a small step.
+            dense = eps == 0.0 and B in (20, 30)
+            t4[(lab, B)] = t4_row(B, eps, rate=cfg.rate, find_roots=find_roots,
+                                  n_scan=400 if dense else 48, rel_h=3e-5 if dense else 1e-3,
                                   over=cfg.t4_over)
     M["_t4"] = t4
 
 
-def part_t4_printed(cfg, M, t4):
-    num, dag, found = [], [], []
+def part_t4_printed(cfg, M, t4, strict=True):
+    num, dag, found, miss = [], [], [], []
     for (lab, B), (v, nmax) in t4.items():
         for i, p in enumerate(PHI):
             s_ = cell(cfg, 4, B, p, lab)
@@ -568,10 +575,17 @@ def part_t4_printed(cfg, M, t4):
                     found.append((lab, B, p, v[i], nmax[i]))
             elif np.isfinite(v[i]):
                 num.append(half_units(v[i], s_))
-            else:
+                if abs(num[-1]) > 1:
+                    miss.append((lab, B, p, num[-1]))
+            elif strict:
+                raise RuntimeError(f"Table 4 B = {B}, {p}, row {lab}: the search finds no maximum for a numeric cell")
+            else:                                 # a break row: a failed search counts as a miss
                 num.append(np.inf)
+                miss.append((lab, B, p, np.inf))
     M["r4_t4_n_numeric"] = len(num)
     M["r4_t4_n_within"] = sum(abs(h) <= 1 for h in num)
+    M["r4_t4_n_miss_row_a10"] = sum(m[0] == "a" and m[1] == 10 for m in miss)
+    M["_t4_miss"] = miss
     M["r4_t4_n_within__margin"] = min(abs(abs(h) - 1) for h in num if np.isfinite(h))
     M["r4_t4_n_dagger"] = len(dag)
     M["r4_t4_n_dagger_match"] = int(sum(dag))
@@ -952,8 +966,9 @@ for _tab, _B in ((2, 5), (2, 7), (3, 7), (3, 10)):
     _sm.append(f"$\\varepsilon$ = {_eps:g}, $B$ = {_B}: Adler-Enig {_ae:.3g}, criterion (1) {_c.min():.3g} to "
                f"{_c.max():.3g}, below it for {_nb} of 5 inputs")
 say("At smaller $B$ the order changes. " + "; ".join(_sm) + ". The Adler-Enig value lies above <<nb:d>> of the "
-    "<<nt:d>> critical values of criterion (1) in these four rows, so at small $B$ it is not on the safe side of "
-    "the sensitivity boundary: a tube designed just below it can already be past that boundary.", nb=_below, nt=_tot)
+    "<<nt:d>> critical values of criterion (1) in these four rows, so at small $B$ it lies above the smallest "
+    "critical value of criterion (1): a tube designed just below it can already be past the critical value for one or more "
+    "inputs. The five values differ there, so no single boundary exists.", nb=_below, nt=_tot)
 
 # %% [markdown]
 # ### R4: how parameter-free is the boundary?
@@ -978,7 +993,7 @@ for _eps, _en in ((0.0, "eps0"), (0.05, "eps0p05"), (0.1, "eps0p1")):
 say("For $n$ = 1 and $\\theta^i$ = 0, the spread (largest minus smallest critical value, over the mean) of criterion (1) over the five $\\phi$ crosses 1 % at "
     "$B$ = <<a1:.3f>> ($\\varepsilon$ = 0), <<b1:.3f>> (0.05) and <<c1:.3f>> (0.1), and 0.1 % at $B$ = "
     "<<a2:.3f>>, <<b2:.3f>> and <<c2:.3f>>, with one root found per tolerance in each search bracket ($B$ = <<r0a:g>> to <<r0b:g>> at $\\varepsilon$ = 0, <<r1a:g>> to <<r1b:g>> at 0.05, <<r2a:g>> to <<r2b:g>> at 0.1). At T it is <<sT:.2%>> (<<sT10:.2%>> over "
-    "all ten columns), at F4 <<sF:.3%>>. The paper gives no tolerance. It says that for \"even moderate values of B and ε^-1\" the values are \"virtually indistinguishable\" (p. 99), that a region common to all inputs exists only where the maximum is very sharp (p. 100), that the maximum is very sharp for B > 7 and ε < 0.1 (p. 98), and that for B < 7 and ε > 0.1 intrinsic criteria \"are not reliable\" (pp. 100-101). Inside the range $B$ > 7 and $\\varepsilon$ < 0.1 the inputs can still differ: at $B$ = 8 the spread is <<s80:.2%>> at $\\varepsilon$ = 0 and <<s85:.2%>> at $\\varepsilon$ = 0.05. "
+    "all ten columns), at F4 <<sF:.3%>>. For $B$ = 20, $\\varepsilon$ = 0.05 the paper says that the curves \"indicate the same value for $\\psi_c$ (up to three significant figures)\" (p. 97); for its general claim it gives no number. It says that for \"even moderate values of B and ε^-1\" the values are \"virtually indistinguishable\" (p. 99), that a region common to all inputs exists only where the maximum is very sharp (p. 100), that the maximum is very sharp for B > 7 and ε < 0.1 (p. 98), and that for B < 7 and ε > 0.1 intrinsic criteria \"are not reliable\" (pp. 100-101). Inside the range $B$ > 7 and $\\varepsilon$ < 0.1 the inputs can still differ: at $B$ = 8 the spread is <<s80:.2%>> at $\\varepsilon$ = 0 and <<s85:.2%>> at $\\varepsilon$ = 0.05. "
     "The 1 % holds for the normalised criterion (1) only: at those three $B$ the unnormalised criterion (2) "
     "spreads by <<u0:.2%>>, <<u1:.2%>> and <<u2:.2%>> (same definition). "
     "The printed criterion (1) values in Table 3 show "
@@ -992,6 +1007,10 @@ say("For $n$ = 1 and $\\theta^i$ = 0, the spread (largest minus smallest critica
     sT=M["r4_spread_T"], sT10=M["r4_spread10_T"], sF=M["r4_spread_F4"],
     eb=M["r5_psic_budget"], gp=M["r5_psic_extrap_gap_over_err"], bb=M["r4_B_root_budget"],
     dm=M["r2_miss_deficit_max"], s80=M["r4_spread_B8_eps0"], r0a=SPREAD_RANGE[0.0][0], r0b=SPREAD_RANGE[0.0][1], r1a=SPREAD_RANGE[0.05][0], r1b=SPREAD_RANGE[0.05][1], r2a=SPREAD_RANGE[0.1][0], r2b=SPREAD_RANGE[0.1][1], s85=M["r4_spread_B8_eps0p05"], u0=_sp2[0], u1=_sp2[1], u2=_sp2[2])
+_B02 = (60.0, 80.0)                      # the paper's Fig. 5 is at eps = 0.2; crit_row returns nan there at B = 30 and 40, so 60 and 80 are used
+_s02 = [spread(_b, 0.2) for _b in _B02]
+display(Markdown(f"At $\\varepsilon$ = 0.2 (the paper's Fig. 5) the spread of criterion (1) is still {_s02[0]:.1%} at "
+                 f"$B$ = {_B02[0]:g} and {_s02[1]:.1%} at $B$ = {_B02[1]:g}."))
 _lst4 = []
 for _lab, _B, _p, _x, _nm in M["_t4_found"]:
     _i = PHI.index(_p)
@@ -1001,16 +1020,18 @@ for _lab, _B, _p, _x, _nm in M["_t4_found"]:
 _lst4 = "; ".join(_lst4)
 _oth = [M["_t4"][(_l, _B)][0][j] for _l, _B, _p, _x, _nm in M["_t4_found"] for j in range(5)
         if PHI[j] != _p and cell(C0, 4, _B, PHI[j], _l) != "none" and np.isfinite(M["_t4"][(_l, _B)][0][j])]
+_miss4 = "; ".join(f"{_p} at $B$ = {_B}, $\\varepsilon$ = {T4_ROWS[_l]:g} ({_h:+.2f} half-units)"
+                    for _l, _B, _p, _h in M["_t4_miss"])
 say("**Table 4** (maximum over $B$ at fixed $\\psi$, read at $T^i$ = 1): <<w:d>> of <<n:d>> numeric cells within "
-    "one half-unit. For the <<nt:d>> cells printed \"No solution\" the search finds one $\\psi$ in each at which $S^*$ has a weak local maximum over $B$, far from the critical $\\psi$ of the other inputs in its row (<<lo4:.2g>> to <<hi4:.2g>>): <<lst4>>. The maxima are weak (small $S^*$ or a small hot spot $\\theta^*$), so these are not runaway points. Table 4's $\\psi^o$ column and the "
+    "one half-unit. The misses are <<miss4>>. For the <<nt:d>> cells printed \"No solution\" the search finds one $\\psi$ in each at which $S^*$ has a weak local maximum over $B$, far from the critical $\\psi$ of the other inputs in its row (<<lo4:.2g>> to <<hi4:.2g>>): <<lst4>>. The maxima are weak (small $S^*$ or a small hot spot $\\theta^*$), so these are not runaway points. Table 4's $\\psi^o$ column and the "
     "$B^o$ criterion (1) columns of Tables 2 and 3 share the mixed-partial stationarity condition; the selected model peaks agree to <<g:.0e>> at F4. At $B$ = 7 the model gives "
     "<<v:.5f>>, <<h4:.2f>> half-units from Table 4's 3.85 and <<h3:.2f>> from Table 3's 3.84.",
-    w=M["r4_t4_n_within"], n=M["r4_t4_n_numeric"], nd=M["r4_t4_n_dagger_match"], nt=M["r4_t4_n_dagger"], lst4=_lst4, lo4=min(_oth), hi4=max(_oth), g=max(M["r4_e16_gap"], 1e-12),
+    w=M["r4_t4_n_within"], n=M["r4_t4_n_numeric"], nd=M["r4_t4_n_dagger_match"], nt=M["r4_t4_n_dagger"], lst4=_lst4, miss4=_miss4, lo4=min(_oth), hi4=max(_oth), g=max(M["r4_e16_gap"], 1e-12),
     v=M["r4_t4_B7_psi0"], h4=M["r4_t4_B7_hu_t4"], h3=M["r4_t4_B7_hu_t3"])
 say("**Large B** (Adler-Enig route, $n$ = 1): against eq. 11 with the printed 2.946 gives relative "
     "residuals of <<r1:.3%>>, <<r2:.3%>>, <<r3:.3%>> at $B$ = 100, 1000, 10000 ($\\varepsilon$ = 0) and <<q1:.3%>>, "
     "<<q2:.3%>>, <<q3:.3%>> ($\\varepsilon$ = 0.1). From $B$ = 1000 to 10000 their magnitudes decrease by factors "
-    "of $10^{<<s1:.3f>>}$ and $10^{<<s2:.3f>>}$, faster over that decade than the $B^{-2/3}$ term in eq. 11. The limits are $e^{-1}$ = <<l1:.6f>> and $\\theta_M/h(\\theta_M)$ = <<l2:.6f>>. The "
+    "of $10^{<<s1:.3f>>}$ and $10^{<<s2:.3f>>}$, faster over that decade than the $B^{-2/3}$ term in eq. 11. The limits are $e^{-1}$ = <<l1:.6f>> and $\\theta_M/h(\\theta_M)$ at $\\varepsilon$ = 0.1 = <<l2:.6f>>. The "
     "constant 2.946 is <<ha:.2f>> half-units from $2^{1/3}|a_1|$ = <<ai:.6f>> ($a_1$ the first zero of Ai; an "
     "identification of this page, not stated in the paper).",
     r1=M["r4_aelim_res_eps0_B100"], r2=M["r4_aelim_res_eps0_B1000"], r3=M["r4_aelim_res_eps0_B10000"],
@@ -1053,7 +1074,14 @@ say("At T the tube gives $\\theta^*$ = <<t:.6f>> on 32000 cells, extrapolated <<
 # %% [markdown]
 # ## Validation
 #
-# None of these uses the printed numbers.
+# V1, V2 and V4 use no printed number. Some check values in V5 contain one; the next
+# cell counts and names them.
+
+# %%
+_printed_in = {"eq7_B1000": pr(C0, "eq7_const"), "F4_Bc_psi0_at_0p616": pr(C0, "fig7_psi"),
+               "P82_thetax_halfunits_455": pr(C0, "f1b_thetax")}
+display(Markdown(f"{len(_printed_in)} of the {len(CV)} check values in V5 contain a printed number: "
+                 + ", ".join(f"`{k}` ({v})" for k, v in _printed_in.items()) + "."))
 
 # %%
 hB, gB = M["_fd_B"]
@@ -1250,7 +1278,7 @@ def study_b(cfg, parts):
         for lab, B in (("a", 7), ("b", 7), ("a", 10)):
             t4[(lab, B)] = t4_row(B, T4_ROWS[lab], window=(WINDOW[0], cfg.t4_hi), rate=cfg.rate,
                                   find_roots=find_roots, n_scan=48)
-        part_t4_printed(cfg, Mb, t4)
+        part_t4_printed(cfg, Mb, t4, strict=False)
     if "t4b7" in parts:
         Mb["r4_t4_B7_psi0"] = t4_row(7, 0.1, cols=[0], rate=cfg.rate, find_roots=find_roots, n_scan=48)[0][0]
     return Mb
@@ -1322,18 +1350,26 @@ for k_ in sorted(k_ for k_ in claims.metrics if claims.metrics[k_].get("structur
 # ## Reuse
 #
 # - `model.t_sens(B, psi, eps, n, thi)` returns $s^*$ and $S^*$ for the five inputs at one
-#   state. `model.crit_row(B, eps, find_roots=find_roots)` gives the critical values of one
-#   table row and `model.ae_psi_c(B, eps, find_roots=find_roots)` the Adler-Enig value ($n$ = 1),
-#   with `from pymrm.checks import find_roots`. `model.ae_alpha_c(beta, eps)` is the single
-#   back-integration.
+#   state. At $\varepsilon$ = 0 the values of $S^*$ for $\psi^o$, $B^o$, $\varepsilon$ and $n$
+#   are divided by $\varepsilon$. `model.crit_row(B, eps, find_roots=find_roots)` gives the
+#   critical values of one table row; `nan` from `crit_row` means that the objective is
+#   largest at an end of the window ($\psi$ = 0.05 to $10^4$); a lower local maximum can
+#   exist. `model.ae_psi_c(B, eps, find_roots=find_roots)` gives the Adler-Enig value ($n$ = 1),
+#   with `from pymrm.checks import find_roots`; `nan` from `ae_psi_c` means that there is no
+#   single critical value for $\psi$ between 0.2 and 50. It does not mean that the tube cannot
+#   run away. `model.ae_alpha_c(beta, eps)` is the single back-integration.
 # - State which input the criterion was computed for, or give the measured spread over the
 #   five inputs as in R4.
 # - At small $B$ (here 5 and 7 at $\varepsilon$ = 0, 7 and 10 at $\varepsilon$ = 0.1) the Adler-Enig
-#   $\psi$ lies above the smallest critical value of criterion (1): a tube designed just below it
-#   can already be past the sensitivity boundary (R3).
-# - `model.GeneralTube` implements its pointwise rate in `source`, and `sensitivities` gives
-#   the hot-spot sensitivities for the five model parameters using one column of
-#   $\partial G/\partial p$ per parameter.
+#   $\psi$ lies above the smallest critical value of criterion (1) (R3): a tube designed just
+#   below it can already be past the critical value for one or more inputs. The five values
+#   differ there, so no single boundary exists. The 1988 paper advises to compute the normalised
+#   sensitivity to the input of interest directly (pp. 99, 101); `model.t_sens` does this.
+# - `model.GeneralTube` implements its pointwise rate in `source`. `sensitivities` returns
+#   $\theta^*$ and, by the forward and the adjoint route (one column of $\partial G/\partial p$
+#   per parameter), $d\theta^*/dp$ for $p$ = ($B$, $\psi$, $\varepsilon$, $n$, $\theta^i$), each
+#   with the other four fixed. `model.to_t` converts these to $s^*$ and $S^*$ for
+#   ($\psi^o$, $B^o$, $T^i$, $\varepsilon$, $n$).
 #   Above $\psi_c$ Newton can fail from the inlet state. Solve first below $\psi_c$ and raise
 #   $\psi$ in small steps with `pymrm.continuation`, as in R5.
 # - Related pages: `D2.1` (Barkelew's diagram), `D2.2` (Van Welsenaere and Froment's

@@ -270,7 +270,7 @@ def crit_row(other, eps, by="psi", window=(0.05, 1e4), cols=range(10), n=1.0, th
     from the same marches) gives each column's highest node. Each column is refined
     in the bracket of every column's highest interior node (the ten peak together,
     and a narrow peak can fall between scan nodes); the highest refined maximum is
-    kept, and ``nan`` (no interior maximum) when a window end is higher. The bracket around it is zoomed (7
+    kept, and ``nan`` when a window end is higher (a lower interior maximum may exist). The bracket around it is zoomed (7
     points per level) until it is narrower than ``min(0.02 x, 2 w)``, ``w`` the
     curvature width; the maximum is then the single root of a Richardson central
     difference of the objective (steps ``h``, ``h/2``, ``h = min(rel_h x, h_width
@@ -350,7 +350,7 @@ def t4_row(B, eps, cols=range(5), window=(0.05, 1e4), n=1.0, thi=0.0, rate=RATE,
 
     The root in psi of ``dS*/dB`` (Richardson central difference in B, steps
     ``rel_h B`` and half of it) with ``d2S*/dB2 < 0``, found by ``find_roots`` on
-    the whole psi window; ``nan`` for no such root ("no solution"). ``over="psi"``
+    the whole psi window; ``nan`` for no such root ("no solution"; a narrow peak needs a dense scan and a small ``rel_h``). ``over="psi"``
     differentiates in psi instead (a defect for the break table).
 
     Returns
@@ -463,8 +463,10 @@ def ae_psi_c(B, eps, thi=0.0, find_roots=None, rtol=1e-12, e2=2.0, theta_bar_inf
              psi_lo=0.2, psi_hi=50.0):
     """Adler-Enig critical psi at given B: ``B/beta_c`` with ``alpha_c(beta_c) = B``.
 
-    Returns ``nan`` when no ``beta`` in ``[B/psi_hi, B/psi_lo]`` is critical (the
-    region (35a), (35b) of no runaway).
+    Returns ``nan`` when ``[B/psi_hi, B/psi_lo]`` holds no critical ``beta`` or more
+    than one. ``nan`` does not mean that runaway is impossible: psi_c can exceed
+    ``psi_hi``, and for a cold feed (``thi`` well below 0) two critical psi can
+    bound the runaway range (1982 paper, p. 710).
     """
     r = find_roots(lambda b: ae_alpha_c(b, eps, thi, rtol, e2, theta_bar_inf) - B,
                    B / psi_hi, B / psi_lo, n_scan=16, log=True, xtol=1e-13 * B)
