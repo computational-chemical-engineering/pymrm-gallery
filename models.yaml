@@ -7464,6 +7464,30 @@ models:
     page: pages/F3.6-krishnamurthy-taylor-wetted-wall-sections/
     related: [A4.8, A4.9, A4.2, F3.5]
 
+  - id: F3.9
+    slug: hoff-membrane-contactor-mixing-points
+    title: "What a liquid mixing point is worth in a membrane tube: as much as a larger diffusivity (Hoff et al. 2004)"
+    description: >
+      Hoff et al. absorb CO2 in amine solutions inside hollow-fibre membrane tubes and advise liquid mixing points without a number. In
+      this short laminar tube three ideal mixing points raise the uptake by about the same factor as a doubled diffusivity of the amine and of
+      the bound CO2, and Hoff's thesis prints that factor for 40 C and fresh solution: 1.54 for 15 wt% MEA under 90 kPa CO2, but 1.07 for 30 wt% MEA under 1 kPa. A pymrm model of the
+      tube with the printed constants, none fitted here, tests the rule and gives a range for the gain at low CO2 pressure; constants fitted to the measured rates give up to about 1.12 for the case of 1.07.
+    section: F
+    status: planned
+    tier: T1
+    priority: P2
+    structures: [S6]
+    phases: [gas-liquid]
+    predicts: [CO2 absorption rate, gain of liquid mixing points, sensitivity to the liquid diffusivity]
+    pymrm_api: [construct_grad, construct_div, construct_coefficient_matrix, NumJac, newton, checks.observed_orders, checks.find_roots]
+    reference:
+      authors: ["Hoff, K. A.", "Juliussen, O.", "Falk-Pedersen, O.", "Svendsen, H. F."]
+      year: 2004
+      container: "Industrial & Engineering Chemistry Research 43 4908-4921"
+      doi: 10.1021/ie034325a
+    data: {tier: 4, method: digitised}
+    related: [A3.15, C2.24, F3.1, F3.5, H1.3]
+
   # ---------------------------------------------------------------- section G
   - id: G1.1
     slug: larkins-two-phase-packed-bed

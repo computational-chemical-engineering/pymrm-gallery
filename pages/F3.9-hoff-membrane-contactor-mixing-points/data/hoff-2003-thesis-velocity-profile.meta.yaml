@@ -1,0 +1,33 @@
+dataset_id: hoff-2003-thesis-velocity-profile
+title: 'Velocity profile of the CFD test with viscosity and density gradients'
+status: complete
+source:
+  authors:
+  - Hoff, K. A.
+  year: 2003
+  title: Modeling and Experimental Study of Carbon Dioxide Absorption in a Membrane Contactor
+  container: Dr. Ing. thesis, Norwegian University of Science and Technology (NTNU), Trondheim, March 2003
+  url: https://hdl.handle.net/11250/248056
+  access: openly available from the NTNU repository. No PDF and no page image is stored in this repository.
+  licence: not stated in the document (facts extracted; no figure or page image is reproduced)
+acquisition:
+  method: digitised
+  figure: 'Fig. 7.14, p. 156'
+  tool: 'pdftocairo -svg and a Python reader of the drawn paths (thesis_vector_svgp.py and thesis_vector_mkcsv.py, kept in the private notes)'
+  procedure: '15 star markers, converted with the axis frame; ratio to the drawn parabola.'
+  resolution: '0.01 pt'
+  estimated_error: '0.2 % of the ratio, 1 % at the last point'
+  completeness: 'all points of the series with gradients'
+  operator: Claude Opus 5.6 (assisted)
+  date: '2026-12-26'
+conditions: '30 wt% MEA; mean velocity 0.0253 m/s from the drawn parabola; loading, CO2 pressure and axial position are not stated'
+columns:
+- name: r_mm
+  unit: 'mm'
+  description: 'radius'
+- name: v_with_gradients_m_s
+  unit: 'm/s'
+  description: 'velocity with gradients'
+- name: ratio_to_parabola
+  unit: '-'
+  description: 'ratio to the drawn parabolic profile'
