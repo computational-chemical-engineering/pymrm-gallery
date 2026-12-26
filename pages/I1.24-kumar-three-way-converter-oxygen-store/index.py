@@ -26,15 +26,16 @@
 #
 # **Catalog ID:** `I1.24` · **Structures:** `S4`, `S5`, `S7` · **Tier:** T2
 #
-# A three-way catalytic converter burns the unburned fuel and carbon monoxide of a petrol engine (together: the reductant) partly
-# with oxygen that it stores in ceria, so it can hold the reductant back for some seconds when the mixture turns rich, that is, short
-# of air. **Kumar et al. (2012) measured the gas behind such a converter in three warm runs of one car and calculated it with a model
-# of one mixed cell, in which the main rise of the reductant comes within a few seconds of the measured one. The first 2 % of the
-# reductant (a limit chosen here) passes 21, 6 and 5 s after the step to rich gas in the measurements (fresh catalyst, aged catalyst,
-# aged catalyst at idle) and within the first second in the calculated curves. Ten such cells in series, a refinement that the paper
-# proposes (its own rule gives many more cells), give 14, 3 and 5 s with the same constants and at nearly the same fitness, the paper's
-# measure of overall agreement (one minus the root-mean-square deviation of the conversion). So, for the rich side, a model that has to
-# tell when the first reductant passes should be compared with a measured time to the slip limit as well as by its fitness.**
+# A three-way catalytic converter burns the unburned fuel and carbon monoxide of a petrol engine (together: the reductant) partly with
+# oxygen that it stores in ceria, so it can hold the reductant back for some seconds when the mixture turns rich, that is, short of
+# air. **Kumar et al. (2012) measured the gas behind such a converter in three warm runs of one car and calculated it with a model of
+# one mixed cell, in which the main rise of the reductant comes within a few seconds of the measured one. The first 2 % of the
+# reductant (a limit chosen here) passes 21, 6 and 5 s after the step to rich gas in the measurements (fresh catalyst and aged
+# catalyst at 30 mph, aged catalyst at idle) and within the first second in the calculated curves. Ten such cells in series, a
+# refinement that the paper proposes (its own rule gives many more cells), give 14, 3 and 5 s with the same constants and at nearly
+# the same fitness, the paper's measure of overall agreement (one minus the root-mean-square deviation of the conversion). So, for the
+# rich side, a model that has to tell when the first reductant passes should be compared with the measured time to the slip limit in
+# more than one run, as well as by its fitness.**
 #
 # The calculated times of the cells use a gas velocity that the page reads from the paper's calculated curves, because it was not found
 # in print; with 10 % less or more of it ten cells pass 2 % after 16 and 13 s in the fresh-catalyst run (Results, 1). "Passes 2 %" means that
@@ -519,10 +520,11 @@ say("**Reading the table.** After the first step of Fig. 6 the paper's curve pas
     "for the aged catalyst it is <<p8:.1f>> against <<g8:.1f>> s at 30 mph and <<p9:.1f>> against <<g9:.1f>> s at idle. At a limit of 5 % the paper's curve "
     "of the fresh catalyst needs <<q6:.1f>> and <<q6b:.1f>> s in its two steps (measured: <<h6:.1f>> and <<h6b:.1f>> s), so there the difference is much smaller; for the aged "
     "catalyst it stays below one second. The paper gives the delay of the reductant as approximately 25 s for the fresh catalyst and 10 s for the aged one (p. 382): "
-    "that is the main rise, which the measured gas reaches (35 %) after <<m6:.1f>> s in Fig. 6 and <<m8:.1f>> s in Fig. 8.",
+    "that is the main rise, which the measured gas reaches (35 %) after <<m6:.1f>> s in Fig. 6 and <<m8:.1f>> s in Fig. 8. "
+    "From 30 mph to idle (aged catalyst) the main rise of the measured gas comes later (<<m8:.1f>> and <<m9:.1f>> s), as the paper says of the delay; the first 2 % does not (<<g8:.1f>> and <<g9:.1f>> s).",
     p6=TIME["paper's curve", "Fig. 6", 0.02], g6=TIME["measured gas", "Fig. 6", 0.02], p8=TIME["paper's curve", "Fig. 8", 0.02], g8=TIME["measured gas", "Fig. 8", 0.02],
     p9=TIME["paper's curve", "Fig. 9", 0.02], g9=TIME["measured gas", "Fig. 9", 0.02], q6=TIME["paper's curve", "Fig. 6", 0.05], q6b=TIME["paper's curve", "Fig. 6, second step", 0.05],
-    h6=TIME["measured gas", "Fig. 6", 0.05], h6b=TIME["measured gas", "Fig. 6, second step", 0.05], m6=TIME["measured gas", "Fig. 6", MAIN_RISE], m8=TIME["measured gas", "Fig. 8", MAIN_RISE])
+    h6=TIME["measured gas", "Fig. 6", 0.05], h6b=TIME["measured gas", "Fig. 6, second step", 0.05], m6=TIME["measured gas", "Fig. 6", MAIN_RISE], m8=TIME["measured gas", "Fig. 8", MAIN_RISE], m9=TIME["measured gas", "Fig. 9", MAIN_RISE])
 say("**More cells, or two changes in one cell.** With 3, 5 and 10 cells and the channel the time to 2 % grows step by step; one cell with faster ceria does as much or more "
     "at 2, 3 and 5 %. At 1 % it is different for the aged catalyst: that cell passes 1 % after <<f8:.1f>> and <<f9:.1f>> s, ten cells after <<t8:.1f>> and <<t9:.1f>> s, "
     "the measured gas after <<g8:.1f>> and <<g9:.1f>> s. At idle the channel and the cell with faster ceria pass the limits of 2, 3 and 5 % later than the measured gas, at 5 % after <<c5:.1f>> and <<r5:.1f>> against <<m5:.1f>> s. "
@@ -642,7 +644,7 @@ say("The record of Fig. 3 runs from <<t0:.1f>> to <<t1:.1f>> s and that of Fig. 
     "The table gives the calculated curves as such an analyser would show them.",
     t0=FIG["fig3-carbon"].x.min(), t1=FIG["fig3-carbon"].x.max(), r0=REC["Fig. 8"].t[0], r1=REC["Fig. 8"].t[-1],
     m=np.ceil(100 * match3) / 100, b=np.ceil(100 * max(CARBON["rise"])) / 100, d=np.ceil(100 * max(CARBON["fall"])) / 100, lag=CARBON["lag"], delay=CARBON["delay"])
-table(["curve"] + [f"{key}: 2 %, s" for key in REC] + [f"with a lag of {LAG} s" for _ in REC] + [f"{key}: fitness with lag" for key in REC],
+table(["curve"] + [f"{key}: 2 %, s" for key in REC] + [f"{key}: 2 % with a lag of {LAG} s, s" for key in REC] + [f"{key}: fitness with lag" for key in REC],
       [[c] + [f"{time_to(c, key):.1f}" for key in REC] + [f"{lag_time[c, key]:.1f}" for key in REC] + [f"{lag_fit[c, key]:.3f}" for key in REC] for c in CURVES[1:]])
 
 say("With this lag the paper's curve of Fig. 6 passes 2 % after <<v:.1f>> s.", v=lag_time["paper's curve", "Fig. 6"])
@@ -671,7 +673,7 @@ table(["time to 2 %, s", "measured gas", "paper's curve", "10 cells: 10 % less",
       [[key, f"{TIME['measured gas', key, 0.02]:.1f}", f"{TIME[CURVES[1], key, 0.02]:.1f}"]
        + [f"{v:.1f}" for label in ("10 cells", "one cell, faster ceria") for v in (VELOCITY[label, -1, key], TIME[label, key, 0.02], VELOCITY[label, 1, key])] for key in REC])
 say("The velocity of the runs is not printed. With 10 % less or more of it ten cells pass 2 % after <<a6:.1f>> and <<b6:.1f>> s (Fig. 6), <<a8:.1f>> and <<b8:.1f>> s (Fig. 8) and <<a9:.1f>> and <<b9:.1f>> s (Fig. 9), "
-    "and the cell with faster ceria after <<c6:.1f>> and <<d6:.1f>> s, <<c8:.1f>> and <<d8:.1f>> s, and <<c9:.1f>> and <<d9:.1f>> s; the paper's curve stays below one second. At idle the cell with faster ceria passes 2 % "
+    "and the cell with faster ceria after <<c6:.1f>> and <<d6:.1f>> s, <<c8:.1f>> and <<d8:.1f>> s, and <<c9:.1f>> and <<d9:.1f>> s. At idle the cell with faster ceria passes 2 % "
     "later than the measured gas by <<e:.2f>> s with the velocity as read from the paper's curves and by <<f:.2f>> s with 10 % less of it; with 10 % more of it the difference is <<g:+.2f>> s. The comparison at idle depends on this value.",
     **{f"{n}{k[-1]}": VELOCITY[c, sign, k] for n, c, sign in (("a", "10 cells", -1), ("b", "10 cells", 1), ("c", "one cell, faster ceria", -1), ("d", "one cell, faster ceria", 1)) for k in REC},
     e=TIME["one cell, faster ceria", "Fig. 9", 0.02] - TIME["measured gas", "Fig. 9", 0.02], f=VELOCITY["one cell, faster ceria", -1, "Fig. 9"] - TIME["measured gas", "Fig. 9", 0.02],
@@ -862,7 +864,7 @@ rise = {(c, key): abs(TIME[c, key, MAIN_RISE] - TIME["measured gas", key, MAIN_R
 worse35 = [key for key in REC if rise[BY_TIME, key] > rise[BY_FIT, key]]
 say("On Fig. 6 the fitness chooses *<<bf>>* and the time to 2 % chooses *<<bt>>*. On the two records that were not used, the first is off by <<f8:.0f>> and <<f9:.0f>> % in the time to 2 % and the second by "
     "<<t8:.0f>> and <<t9:+.0f>> %. The choice depends on the limit: at 1 % it falls on *<<c1>>*, at 3 % on *<<c3>>*, at 5 % on *<<c5>>*. "
-    "On the three records together the cell with faster ceria is nearest, off by <<x6:.0f>>, <<x8:.0f>> and <<x9:.0f>> %; at idle it passes 2 % later than the gas, so a controller that follows it would act too late there.",
+    "On the three records together the cell with faster ceria is nearest, off by <<x6:.0f>>, <<x8:.0f>> and <<x9:.0f>> %; at idle it passes 2 % later than the gas with the velocity as read (Results, 1), so a controller that follows it would act too late there.",
     **{f"x{k[-1]}": 100 * abs(deviation("one cell, faster ceria", k)) for k in REC},
     bf=BY_FIT, bt=BY_TIME, f8=100 * deviation(BY_FIT, "Fig. 8"), f9=100 * deviation(BY_FIT, "Fig. 9"), t8=100 * deviation(BY_TIME, "Fig. 8"), t9=100 * deviation(BY_TIME, "Fig. 9"),
     c1=chosen(0.01), c3=chosen(0.03), c5=chosen(0.05))
@@ -975,12 +977,12 @@ table(["mean oxidation state when the measured gas passes 2 %"] + [f"{key} ({WHA
       [[c] + [f"{STATE_AT[c, key]:.3f}" for key in REC] for c in ("one cell", "10 cells", "one cell, faster ceria")]
       + [["the paper's curve of Fig. 7", f"{fos_of_paper('Fig. 6', GAS_AT['Fig. 6']):.3f}, {fos_of_paper('Fig. 6, second step', GAS_AT['Fig. 6, second step']):.3f} (two steps)", "", ""]])
 say("With the printed constants one cell passes 2 % while its store is still full (<<s1:.2f>>), ten cells at <<s10:.2f>>, the channel at <<sc:.2f>>, and the cell with faster ceria at <<sf:.2f>>. So a bound that is taken from the slip of a "
-    "model changes with the model. The paper takes it from the curves instead: \"breakthrough occurs when the catalyst is completely reduced or oxidized\" (p. 380), so the oxidation state can be the set point (p. 384). "
+    "model changes with the model. The paper writes of a \"pre-defined upper and lower bound\" (p. 383); values for them were not found in it. From Figs. 6 and 7 it reads that \"breakthrough occurs when the catalyst is completely reduced or oxidized\" (p. 380), so the oxidation state can be the set point (p. 384). "
     "For the runs at 30 mph the state is low when the measured gas passes 2 %: <<f1:.2f>> and <<f2:.2f>> in the two long steps of Fig. 7, <<o6:.2f>> in the rebuilt cell in Fig. 6 and <<o8:.2f>> in Fig. 8, and <<t6:.2f>> and <<t8:.2f>> in ten cells. "
     "At idle (Fig. 9) it is <<o9:.2f>> in one cell and <<t9:.2f>> in ten cells, so a bound read at 30 mph would come too late there. "
     "In the measurements the answer also depends on what is called the store. Before 2 % slip the catalysts at 30 mph give off as much oxygen as the paper's fitted store holds, or more; "
-    "against what they give off in 60 s, a good part is still there. These amounts need the gas velocity, unlike the times, and the velocity was fitted with that store. Two ranges of the table come from a "
-    "steady imbalance (a negative share left means that more came out than the fitted store holds): long after breakthrough the measured gases still show an imbalance of <<lo:.0f>> to <<hi:.0f>> ppm of oxygen (the reductant that is converted needs more oxygen than the oxidant that is converted supplies); its cause is not known. The model has neither this offset nor the slow release after breakthrough.",
+    "against what they give off in 60 s, a good part is still there. These amounts need the gas velocity, unlike the times, and the velocity was fitted with that store. Each range of the table has two ends "
+    "because of a steady imbalance, which one end subtracts and the other does not (a negative share left means that more came out than the fitted store holds): long after breakthrough the measured gases still show an imbalance of <<lo:.0f>> to <<hi:.0f>> ppm of oxygen (the reductant that is converted needs more oxygen than the oxidant that is converted supplies); its cause is not known. The model has neither this offset nor the slow release after breakthrough.",
     s1=STATE["one cell"][1], s10=STATE["10 cells"][1], sc=STATE["channel"][1], sf=STATE["one cell, faster ceria"][1], lo=min(imbalance.values()), hi=max(imbalance.values()),
     f1=fos_of_paper("Fig. 6", GAS_AT["Fig. 6"]), f2=fos_of_paper("Fig. 6, second step", GAS_AT["Fig. 6, second step"]), o6=STATE_AT["one cell", "Fig. 6"], o8=STATE_AT["one cell", "Fig. 8"],
     o9=STATE_AT["one cell", "Fig. 9"], t6=STATE_AT["10 cells", "Fig. 6"], t8=STATE_AT["10 cells", "Fig. 8"], t9=STATE_AT["10 cells", "Fig. 9"])
@@ -1359,7 +1361,8 @@ lap("claims and break rows")
 #
 # **In practice.** If a model has to tell when the first reductant passes, read the time to the slip limit from measured steps at more than one gas flow and
 # temperature, put them beside the times of the model, and choose between models on all of them; then look at the fitness, the main rise and the lean side, which can
-# get worse. One record is not enough: the variant that is best at idle is off by up to 49 % at 30 mph. A controller that acts on the oxidation state, as the paper proposes,
+# get worse. One record is not enough: the variant that is best at idle is off by up to 49 % at 30 mph. The variant that is nearest on all
+# three records is still off by the percentages printed in Results, 4, so keep a margin of that size. A controller that acts on the oxidation state, as the paper proposes,
 # needs that state checked as well (Results, 5). This holds for a warm converter whose slip limit is well above the scatter and the background of the analyser.
 #
 # Two functions in `model.py` do this:
@@ -1460,7 +1463,8 @@ say("**A smaller store.** With 0.7 of the printed store one cell passes 5 % of t
 #
 # **What the page does not know.** Another catalyst, a cold converter or a driving cycle, where velocity and temperature change together; hydrocarbons, CO, hydrogen
 # and NOx one by one (the paper shows their sums and says that CO, hydrocarbons and hydrogen have a similar delay, p. 377); the oxidation of the ceria by CO$_2$ and steam, which the paper
-# neglects because both vary little in its runs (p. 377; it places the reaction above 800 K; the calculated wall in lean gas is at 809 K in the step case of Fig. 6); and why
+# neglects because the concentrations of both vary little in its runs; it writes that the reaction occurs only above 800 K, with a large change of these concentrations and
+# in the absence of other reductants (p. 377); and why
 # the oxidant comes early on the lean side: the cause is not established (the numbers for a smaller store are printed above). The constants are the paper's,
 # tuned on data at idle with one cell (p. 379), so the comparison of the variants favours the one cell in the fitness. The gas velocity is one constant value per run.
 #

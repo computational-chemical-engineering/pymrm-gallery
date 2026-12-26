@@ -31,3 +31,5 @@ updated: '2026-12-26'
 correction_search: >-
   CORRECTION SEARCH 2026-12-26: the Crossref record of 10.1016/j.ces.2011.12.001 has no updated-by; filter=updates:<doi> returns 0.
   One web search on the title with erratum, corrigendum or correction found none. The publisher's page was not opened.
+separate_code: 'SEPARATE CODE 2026-12-26 (second text check, own vector reading of Figs. 6, 8 and 9 and own equations with SciPy BDF, no code of the page):
+  2 % of the reductant after 21.2, 6.4 and 5.1 s (page 21.1, 6.4, 5.1); ten cells 14.2, 3.3 and 5.0 s (page 14.2, 3.3, 4.9).'
