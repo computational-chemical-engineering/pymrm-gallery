@@ -1,0 +1,48 @@
+dataset_id: kumar-2012-fig3-carbon
+title: 'Fig. 3 of Kumar et al. (2012): total carbon at inlet and exit of the brick'
+status: complete
+provenance_tier:
+  tier: 4
+  note: DIGITISED from the vector paths of a figure, not a data table.
+source:
+  authors:
+  - Kumar, P.
+  - Makki, I.
+  - Kerns, J.
+  - Grigoriadis, K.
+  - Franchek, M.
+  - Balakotaiah, V.
+  year: 2012
+  title: A low-dimensional model for describing the oxygen storage capacity and transient behavior of a three-way catalytic
+    converter
+  container: Chemical Engineering Science 73, 373-387
+  doi: 10.1016/j.ces.2011.12.001
+  access: Publisher PDF held outside the repository, lawful access. No PDF and no page image is stored in this repository.
+  licence: all rights reserved (facts extracted; no figure or page image is reproduced)
+acquisition:
+  method: digitised
+  figure: Fig. 3, journal page 376 (PDF page 4)
+  tool: mutool draw -F trace + extract_fig3.py (numpy), kept in the build notes (gallery-p-notes/i124_data/), not in the
+    repository
+  procedure: The figure is vector graphics. The end points of the drawn polylines are read from the file, not from pixels;
+    dashes are a pen attribute, so the curves are complete. The axes follow from the axis ticks by a straight line; the
+    largest residual of a tick is 0.03 s or 2.3e-6.
+  operator: Claude Opus 5.6 (assisted)
+  date: '2026-12-26'
+  estimated_error: +-0.05 s and +-3e-6 in mole fraction
+  completeness: 'inlet: 2541 points, exit: 2544 points'
+  resolution: exact to the coordinates stored in the PDF (about 0.02 pt)
+conditions: The paper names no run for this figure. Its steps fall at the times of Fig. 8 within 0.1 s, so it is taken as
+  the run of Fig. 8 (inferred). Total carbon is CO + CHy + CO2.
+columns:
+- name: series
+  unit: '-'
+  description: 'inlet: feed gas; exit: behind the first brick'
+- name: x
+  unit: s
+  description: time
+- name: y
+  unit: mol/mol
+  description: total carbon, mole fraction
+redistribution_basis: Numerical values are facts, not protected by copyright (Feist, 1991); extraction for scientific research
+  is covered by Art. 15n Auteurswet (DSM Art. 3). No figure, table image or page image is reproduced.

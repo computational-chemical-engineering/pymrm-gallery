@@ -1,0 +1,26 @@
+dataset_id: refit-on-fitness
+title: "Constants of the one-cell model found by an offline search on the fitness of Eq. 28 alone, for the runs of Figs. 6, 8 and 9 together"
+status: complete
+source:
+  authors: ["Kumar, P.", "Makki, I.", "Kerns, J.", "Grigoriadis, K.", "Franchek, M.", "Balakotaiah, V."]
+  year: 2012
+  title: "A low-dimensional model for describing the oxygen storage capacity and transient behavior of a three-way catalytic converter"
+  container: "Chemical Engineering Science 73, 373-387"
+  doi: 10.1016/j.ces.2011.12.001
+  access: "The model and the measured curves are those of the paper; the constants are NOT the paper's. They are a calculation made for this page."
+  licence: "computed values (no text, figure or page image reproduced)"
+acquisition:
+  method: computed offline, not by the page
+  resolution: "three significant digits, as the search printed them; the activation energy to 1 kJ/mol"
+  tool: "the plan checker's script plancheck_i124/t4.py (numpy, scipy, numba), kept in the build notes, not in the repository"
+  procedure: >
+    Nelder-Mead on the mean fitness of the three runs, seen through an analyser lag of 0.7 s, from three starting points. Six constants were free:
+    factors on the three rate constants (the third counted at 780 K), on the washcoat diffusivity and on the oxygen store, and the activation energy of
+    the third reaction. The page runs these constants through its own solver and prints both scores.
+  operator: "Claude Opus 5.6 (assisted), plan check of 2026-12-26"
+  date: 2026-12-26
+  estimated_error: "a local search from three starting points: a set with a higher fitness may exist"
+conditions: "One mixed cell, the gas velocities and inlet temperatures of the page, the same factors for the three runs."
+columns:
+  - {name: constant, unit: "-", description: "name of the constant or of the factor on its printed value"}
+  - {name: value, unit: "-", description: "factor, or kJ/mol for E3_kJ_mol"}

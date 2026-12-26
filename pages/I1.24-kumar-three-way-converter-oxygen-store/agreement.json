@@ -1,0 +1,1045 @@
+{
+  "page": "I1.24",
+  "format": 2,
+  "env": {
+    "pymrm": "3.4.1",
+    "numpy": "2.5.4",
+    "scipy": "1.18.1",
+    "openblas_coretype": "Haswell",
+    "threads": "1"
+  },
+  "metrics": {
+    "t2_gas_6": {
+      "kind": "value",
+      "value": 21.12414057019214,
+      "rtol": 0.02,
+      "unit": "s"
+    },
+    "t2_gas_8": {
+      "kind": "value",
+      "value": 6.400796466217798,
+      "rtol": 0.02,
+      "unit": "s"
+    },
+    "t2_gas_9": {
+      "kind": "value",
+      "value": 5.099563493795586,
+      "rtol": 0.02,
+      "unit": "s"
+    },
+    "t2_gas_6_second": {
+      "kind": "value",
+      "value": 20.415000469919278,
+      "rtol": 0.02,
+      "unit": "s"
+    },
+    "t2_ten_6": {
+      "kind": "value",
+      "value": 14.168686505842174,
+      "rtol": 0.02,
+      "unit": "s"
+    },
+    "t2_ten_8": {
+      "kind": "value",
+      "value": 3.2829658945991014,
+      "rtol": 0.02,
+      "unit": "s"
+    },
+    "t2_ten_9": {
+      "kind": "value",
+      "value": 4.936482558710281,
+      "rtol": 0.02,
+      "unit": "s"
+    },
+    "t2_fast_6": {
+      "kind": "value",
+      "value": 18.803075534839536,
+      "rtol": 0.02,
+      "unit": "s"
+    },
+    "t2_fast_8": {
+      "kind": "value",
+      "value": 4.723893637551782,
+      "rtol": 0.02,
+      "unit": "s"
+    },
+    "t2_fast_9": {
+      "kind": "value",
+      "value": 6.261473846825197,
+      "rtol": 0.02,
+      "unit": "s"
+    },
+    "t5_paper_6": {
+      "kind": "value",
+      "value": 14.621154831649733,
+      "rtol": 0.02,
+      "unit": "s"
+    },
+    "t5_paper_6_second": {
+      "kind": "value",
+      "value": 12.588802757764597,
+      "rtol": 0.02,
+      "unit": "s"
+    },
+    "t5_gas_6": {
+      "kind": "value",
+      "value": 21.727025527487058,
+      "rtol": 0.02,
+      "unit": "s"
+    },
+    "t5_gas_6_second": {
+      "kind": "value",
+      "value": 20.925411665713227,
+      "rtol": 0.02,
+      "unit": "s"
+    },
+    "t5_ox_gas_6": {
+      "kind": "value",
+      "value": 8.23585369226953,
+      "rtol": 0.02,
+      "unit": "s"
+    },
+    "t5_ox_gas_9": {
+      "kind": "value",
+      "value": 9.723761626291662,
+      "rtol": 0.02,
+      "unit": "s"
+    },
+    "t5_ox_min": {
+      "kind": "value",
+      "value": 11.104162521781745,
+      "rtol": 0.02,
+      "unit": "s"
+    },
+    "t5_ox_max": {
+      "kind": "value",
+      "value": 14.51573663241652,
+      "rtol": 0.02,
+      "unit": "s"
+    },
+    "touch_8": {
+      "kind": "value",
+      "value": 4.299472301861897,
+      "rtol": 0.02,
+      "unit": "s"
+    },
+    "pulse_time_gas_min": {
+      "kind": "value",
+      "value": 3.281354109217318,
+      "rtol": 0.02,
+      "unit": "s"
+    },
+    "u_hand_min": {
+      "kind": "value",
+      "value": 1.0938204915176284,
+      "rtol": 0.02,
+      "unit": "m/s"
+    },
+    "u_hand_max": {
+      "kind": "value",
+      "value": 1.238346931431735,
+      "rtol": 0.02,
+      "unit": "m/s"
+    },
+    "lean_peak_8": {
+      "kind": "value",
+      "value": 3.214021654283287,
+      "rtol": 0.03
+    },
+    "fitness_loss": {
+      "kind": "value",
+      "value": 0.019411245106664254,
+      "rtol": 0.02
+    },
+    "fitness_paper_6": {
+      "kind": "value",
+      "value": 0.8747203665087786,
+      "rtol": 0.002
+    },
+    "fitness_paper_8": {
+      "kind": "value",
+      "value": 0.8912679727576787,
+      "rtol": 0.002
+    },
+    "fitness_paper_9": {
+      "kind": "value",
+      "value": 0.9210655737923218,
+      "rtol": 0.002
+    },
+    "fitness_paper_8_lag": {
+      "kind": "value",
+      "value": 0.9322804735264083,
+      "rtol": 0.002
+    },
+    "transfer_time": {
+      "kind": "value",
+      "value": 26.198346370118063,
+      "rtol": 0.05,
+      "unit": "%"
+    },
+    "transfer_fitness": {
+      "kind": "value",
+      "value": 98.50796792775421,
+      "rtol": 0.02,
+      "unit": "%"
+    },
+    "carbon_lag": {
+      "kind": "value",
+      "value": 0.7125359667142256,
+      "rtol": 0.05
+    },
+    "carbon_rise": {
+      "kind": "value",
+      "value": 0.32999473044310434,
+      "rtol": 0.05
+    },
+    "carbon_fall": {
+      "kind": "value",
+      "value": 0.5949367238486047,
+      "rtol": 0.05
+    },
+    "search_fitness_gain": {
+      "kind": "value",
+      "value": 0.005107663259202533,
+      "rtol": 0.1
+    },
+    "search_slip_error": {
+      "kind": "value",
+      "value": 14.05159576796271,
+      "rtol": 0.03
+    },
+    "printed_slip_error": {
+      "kind": "value",
+      "value": 6.477628689641167,
+      "rtol": 0.03
+    },
+    "state_2pct_channel": {
+      "kind": "value",
+      "value": 0.22722828589151203,
+      "rtol": 0.02
+    },
+    "state_2pct_ten": {
+      "kind": "value",
+      "value": 0.3287886009731838,
+      "rtol": 0.02
+    },
+    "state_2pct_fast": {
+      "kind": "value",
+      "value": 0.09059676889845734,
+      "rtol": 0.05
+    },
+    "reach_velocity": {
+      "kind": "value",
+      "value": 0.4080603913216133,
+      "rtol": 0.03
+    },
+    "reach_k3": {
+      "kind": "value",
+      "value": 0.1923437227166518,
+      "rtol": 0.03
+    },
+    "reach_washcoat": {
+      "kind": "value",
+      "value": 0.17448630030521184,
+      "rtol": 0.03
+    },
+    "groups_gas": {
+      "kind": "value",
+      "value": 2.0289476644978075,
+      "rtol": 0.001
+    },
+    "groups_washcoat": {
+      "kind": "value",
+      "value": 120.69399044505911,
+      "rtol": 0.001
+    },
+    "molar_mass": {
+      "kind": "value",
+      "value": 27.990979585377435,
+      "rtol": 0.001
+    },
+    "rich_nearer": {
+      "kind": "exact",
+      "value": 6
+    },
+    "rich_further": {
+      "kind": "exact",
+      "value": 1
+    },
+    "lean_further": {
+      "kind": "exact",
+      "value": 6
+    },
+    "lean_nearer": {
+      "kind": "exact",
+      "value": 1
+    },
+    "lean_spikes_8": {
+      "kind": "exact",
+      "value": 6
+    },
+    "chosen_by_time": {
+      "kind": "exact",
+      "value": "one cell, faster ceria"
+    },
+    "window_t2_gas_6": {
+      "kind": "bound",
+      "value": 21.12414057019214,
+      "min": 19.0,
+      "max": 22.0,
+      "basis": "chosen",
+      "note": "limit set in the planning study"
+    },
+    "window_t2_gas_8": {
+      "kind": "bound",
+      "value": 6.400796466217798,
+      "min": 5.0,
+      "max": 7.0,
+      "basis": "chosen",
+      "note": "limit set in the planning study"
+    },
+    "window_t2_gas_9": {
+      "kind": "bound",
+      "value": 5.099563493795586,
+      "min": 4.0,
+      "max": 6.0,
+      "basis": "chosen",
+      "note": "limit set in the planning study"
+    },
+    "spread_2pct": {
+      "kind": "bound",
+      "value": 0.8667773231879892,
+      "max": 1.0,
+      "basis": "chosen",
+      "note": "limit set in the planning study"
+    },
+    "t2_paper_max": {
+      "kind": "bound",
+      "value": 0.7359271445856166,
+      "max": 1.0,
+      "basis": "chosen",
+      "note": "limit set in the planning study"
+    },
+    "t2_one_max": {
+      "kind": "bound",
+      "value": 0.4774902356346047,
+      "max": 1.5,
+      "basis": "chosen",
+      "note": "limit set in the planning study"
+    },
+    "pulse_time_paper_max": {
+      "kind": "bound",
+      "value": 0.5938694097469579,
+      "max": 1.0,
+      "basis": "chosen",
+      "note": "limit set in the planning study"
+    },
+    "pulse_time_one_max": {
+      "kind": "bound",
+      "value": 0.6297350284144159,
+      "max": 1.5,
+      "basis": "chosen",
+      "note": "limit set in the planning study"
+    },
+    "ten_over_gas_min": {
+      "kind": "bound",
+      "value": 0.5128995917814257,
+      "min": 0.45,
+      "basis": "chosen",
+      "note": "limit set in the planning study"
+    },
+    "ten_over_gas_max": {
+      "kind": "bound",
+      "value": 0.9680206089631559,
+      "max": 1.2,
+      "basis": "chosen",
+      "note": "limit set in the planning study"
+    },
+    "window_fitness_loss": {
+      "kind": "bound",
+      "value": 0.019411245106664254,
+      "max": 0.025,
+      "basis": "chosen",
+      "note": "limit set in the planning study"
+    },
+    "channel_fitness_gap": {
+      "kind": "bound",
+      "value": 0.01266093233176313,
+      "max": 0.02,
+      "basis": "chosen",
+      "note": "limit set in the planning study"
+    },
+    "rise_gap": {
+      "kind": "bound",
+      "value": 1.5964296424613167,
+      "max": 2.0,
+      "basis": "chosen",
+      "note": "limit set in the planning study"
+    },
+    "state_gap_fig6": {
+      "kind": "bound",
+      "value": 0.06300015644054538,
+      "max": 0.08,
+      "basis": "chosen",
+      "note": "limit set in the planning study"
+    },
+    "pulse_gas_max": {
+      "kind": "bound",
+      "value": 0.30750856178314234,
+      "max": 0.5,
+      "basis": "chosen",
+      "note": "limit set in the planning study"
+    },
+    "pulse_paper_min": {
+      "kind": "bound",
+      "value": 3.541459507260556,
+      "min": 3.0,
+      "basis": "chosen",
+      "note": "limit set in the planning study"
+    },
+    "pulse_one_min": {
+      "kind": "bound",
+      "value": 3.4018410828605585,
+      "min": 3.0,
+      "basis": "chosen",
+      "note": "limit set in the planning study"
+    },
+    "pulse_channel_max": {
+      "kind": "bound",
+      "value": 0.0005217133850743412,
+      "max": 0.05,
+      "basis": "chosen",
+      "note": "limit set in the planning study"
+    },
+    "early_gas_max": {
+      "kind": "bound",
+      "value": 0.858796992901577,
+      "max": 1.0,
+      "basis": "chosen",
+      "note": "limit set in the planning study"
+    },
+    "early_one_min": {
+      "kind": "bound",
+      "value": 4.844581112756393,
+      "min": 3.0,
+      "basis": "chosen",
+      "note": "limit set in the planning study"
+    },
+    "early_channel_max": {
+      "kind": "bound",
+      "value": 0.7238903630551803,
+      "max": 1.2,
+      "basis": "chosen",
+      "note": "limit set in the planning study"
+    },
+    "ox_ratio_min": {
+      "kind": "bound",
+      "value": 1.343293259261315,
+      "min": 1.25,
+      "basis": "chosen",
+      "note": "limit set in the planning study"
+    },
+    "fitness_print_gap": {
+      "kind": "bound",
+      "value": 0.005279633491221403,
+      "max": 0.01,
+      "basis": "chosen",
+      "note": "limit set in the planning study"
+    },
+    "lag_effect": {
+      "kind": "bound",
+      "value": 0.7983649280301961,
+      "max": 1.0,
+      "basis": "chosen",
+      "note": "limit set in the planning study"
+    },
+    "fold_gap": {
+      "kind": "bound",
+      "value": 0.11810431208840555,
+      "max": 0.5,
+      "basis": "chosen",
+      "note": "limit set in the planning study"
+    },
+    "conversion_gap": {
+      "kind": "bound",
+      "value": 0.0008469571564719836,
+      "max": 0.002,
+      "basis": "chosen",
+      "note": "limit set in the planning study"
+    },
+    "u_hand_ratio": {
+      "kind": "bound",
+      "value": 1.1321299436560952,
+      "max": 1.25,
+      "basis": "chosen",
+      "note": "limit set in the planning study"
+    },
+    "rms_A_6": {
+      "kind": "bound",
+      "value": 0.01589820176119079,
+      "max": 0.03,
+      "basis": "chosen",
+      "note": "limit set in the planning study"
+    },
+    "rms_O_6": {
+      "kind": "bound",
+      "value": 0.03598690433501405,
+      "max": 0.05,
+      "basis": "chosen",
+      "note": "limit set in the planning study"
+    },
+    "rms_A_8": {
+      "kind": "bound",
+      "value": 0.005150527089047731,
+      "max": 0.01,
+      "basis": "chosen",
+      "note": "limit set in the planning study"
+    },
+    "rms_O_8": {
+      "kind": "bound",
+      "value": 0.007283285572713817,
+      "max": 0.01,
+      "basis": "chosen",
+      "note": "limit set in the planning study"
+    },
+    "rms_A_9": {
+      "kind": "bound",
+      "value": 0.012557917544745433,
+      "max": 0.02,
+      "basis": "chosen",
+      "note": "limit set in the planning study"
+    },
+    "rms_O_9": {
+      "kind": "bound",
+      "value": 0.00674213151146414,
+      "max": 0.01,
+      "basis": "chosen",
+      "note": "limit set in the planning study"
+    },
+    "rms_state": {
+      "kind": "bound",
+      "value": 0.011094936144567127,
+      "max": 0.02,
+      "basis": "chosen",
+      "note": "limit set in the planning study"
+    },
+    "state_1pct_limit": {
+      "kind": "bound",
+      "value": 0.2780949081542348,
+      "min": 0.26,
+      "max": 0.3,
+      "basis": "chosen",
+      "note": "limit set in the planning study"
+    },
+    "state_1pct_channel": {
+      "kind": "bound",
+      "value": 0.2811497939729996,
+      "min": 0.26,
+      "max": 0.3,
+      "basis": "chosen",
+      "note": "limit set in the planning study"
+    },
+    "state_2pct_one": {
+      "kind": "bound",
+      "value": 0.9991263325433626,
+      "min": 0.9,
+      "basis": "chosen",
+      "note": "limit set in the planning study"
+    },
+    "reach_others": {
+      "kind": "bound",
+      "value": 0.026865853009151286,
+      "max": 0.03,
+      "basis": "chosen",
+      "note": "limit set in the planning study"
+    },
+    "order_t1_min": {
+      "kind": "bound",
+      "value": 1.6563662826060572,
+      "min": 1.4,
+      "max": 2.1,
+      "basis": "theory",
+      "note": "limit set in the planning study"
+    },
+    "order_t1_max": {
+      "kind": "bound",
+      "value": 1.7115711765389539,
+      "min": 1.4,
+      "max": 2.1,
+      "basis": "theory",
+      "note": "limit set in the planning study"
+    },
+    "t1_gap": {
+      "kind": "bound",
+      "value": 5.543880087510722e-05,
+      "max": 0.001,
+      "basis": "tolerance",
+      "note": "limit set in the planning study"
+    },
+    "order_linear_min": {
+      "kind": "bound",
+      "value": 1.7331790654029249,
+      "min": 1.7,
+      "max": 2.1,
+      "basis": "theory",
+      "note": "limit set in the planning study"
+    },
+    "order_linear_max": {
+      "kind": "bound",
+      "value": 1.8882027686718676,
+      "min": 1.7,
+      "max": 2.1,
+      "basis": "theory",
+      "note": "limit set in the planning study"
+    },
+    "linear_gap": {
+      "kind": "bound",
+      "value": 0.0012236246670848105,
+      "max": 0.002,
+      "basis": "tolerance",
+      "note": "limit set in the planning study"
+    },
+    "radau_gap": {
+      "kind": "bound",
+      "value": 0.14578584520438653,
+      "max": 0.25,
+      "basis": "tolerance",
+      "note": "limit set in the planning study"
+    },
+    "jacobian": {
+      "kind": "bound",
+      "value": 2.7437667224099104e-07,
+      "max": 0.0001,
+      "basis": "tolerance",
+      "note": "limit set in the planning study"
+    },
+    "oxygen_closure": {
+      "kind": "bound",
+      "value": 5.767630761021474e-16,
+      "max": 1e-08,
+      "basis": "identity",
+      "note": "implicit Euler conserves oxygen to the tolerance of Newton"
+    },
+    "reuse_radau_gap": {
+      "kind": "bound",
+      "value": 0.04440342844800682,
+      "max": 0.15,
+      "basis": "tolerance",
+      "note": "two integrators on a feed record that is not in the paper"
+    },
+    "reuse_background_ppm": {
+      "kind": "bound",
+      "value": 99.57486300141599,
+      "min": 95.0,
+      "max": 105.0,
+      "basis": "tolerance",
+      "note": "100 ppm put in, noise of 10 ppm"
+    },
+    "reuse_measured_gap": {
+      "kind": "bound",
+      "value": 0.4586750698469402,
+      "max": 0.8,
+      "basis": "chosen",
+      "note": "the analyser lag of 0.7 s stays in the measured time"
+    }
+  },
+  "quoted": {
+    "t2_gas_6": [
+      "21"
+    ],
+    "t2_gas_8": [
+      "6"
+    ],
+    "t2_ten_6": [
+      "14"
+    ],
+    "t2_ten_8": [
+      "3"
+    ],
+    "t2_fast_6": [
+      "19"
+    ],
+    "t2_fast_8": [
+      "5"
+    ],
+    "fitness_loss": [
+      "0.02"
+    ],
+    "fitness_paper_6": [
+      "0.88"
+    ],
+    "fitness_paper_8": [
+      "0.89"
+    ],
+    "t5_paper_6_second": [
+      "13"
+    ],
+    "t5_paper_6": [
+      "15"
+    ],
+    "t5_gas_6_second": [
+      "21"
+    ],
+    "t5_gas_6": [
+      "22"
+    ],
+    "touch_8": [
+      "4"
+    ]
+  },
+  "breaks": {
+    "t2_gas_6": [
+      "the paper's curve in the place of the measured gas",
+      "limit of 5 % in the place of 2 %"
+    ],
+    "t2_gas_8": [
+      "the paper's curve in the place of the measured gas",
+      "limit of 5 % in the place of 2 %",
+      "background left in the measured gas"
+    ],
+    "t2_gas_9": [
+      "the paper's curve in the place of the measured gas",
+      "limit of 5 % in the place of 2 %",
+      "background left in the measured gas"
+    ],
+    "t2_ten_6": [
+      "one cell in the place of ten cells and of faster ceria",
+      "three cells in the place of one cell, ten cells and the channel",
+      "limit of 5 % in the place of 2 %",
+      "Eq. 8 without its 2"
+    ],
+    "t2_ten_8": [
+      "one cell in the place of ten cells and of faster ceria",
+      "three cells in the place of one cell, ten cells and the channel",
+      "limit of 5 % in the place of 2 %",
+      "Eq. 8 without its 2"
+    ],
+    "t2_ten_9": [
+      "one cell in the place of ten cells and of faster ceria",
+      "three cells in the place of one cell, ten cells and the channel",
+      "limit of 5 % in the place of 2 %",
+      "Eq. 8 without its 2"
+    ],
+    "t2_fast_6": [
+      "one cell in the place of ten cells and of faster ceria",
+      "limit of 5 % in the place of 2 %",
+      "Eq. 8 without its 2"
+    ],
+    "t2_fast_8": [
+      "one cell in the place of ten cells and of faster ceria",
+      "limit of 5 % in the place of 2 %",
+      "Eq. 8 without its 2"
+    ],
+    "t2_fast_9": [
+      "one cell in the place of ten cells and of faster ceria",
+      "limit of 5 % in the place of 2 %",
+      "Eq. 8 without its 2"
+    ],
+    "t2_gas_6_second": [
+      "the paper's curve in the place of the measured gas",
+      "limit of 5 % in the place of 2 %"
+    ],
+    "window_t2_gas_6": [
+      "the paper's curve in the place of the measured gas"
+    ],
+    "window_t2_gas_8": [
+      "the paper's curve in the place of the measured gas"
+    ],
+    "window_t2_gas_9": [
+      "the paper's curve in the place of the measured gas",
+      "limit of 5 % in the place of 2 %"
+    ],
+    "t2_paper_max": [
+      "measured gas in the place of the paper's curve",
+      "limit of 5 % in the place of 2 %"
+    ],
+    "t2_one_max": [
+      "three cells in the place of one cell, ten cells and the channel",
+      "faster ceria in the place of the printed cell",
+      "limit of 5 % in the place of 2 %"
+    ],
+    "ten_over_gas_min": [
+      "one cell in the place of ten cells and of faster ceria",
+      "three cells in the place of one cell, ten cells and the channel",
+      "Eq. 8 without its 2"
+    ],
+    "ten_over_gas_max": [
+      "the paper's curve in the place of the measured gas",
+      "faster ceria in the place of ten cells"
+    ],
+    "fitness_loss": [
+      "one cell in the place of ten cells and of faster ceria",
+      "three cells in the place of one cell, ten cells and the channel",
+      "faster ceria in the place of the printed cell",
+      "Eq. 8 without its 2"
+    ],
+    "window_fitness_loss": [
+      "Eq. 8 without its 2"
+    ],
+    "channel_fitness_gap": [
+      "Eq. 8 without its 2"
+    ],
+    "rise_gap": [
+      "Eq. 8 without its 2"
+    ],
+    "state_gap_fig6": [
+      "Eq. 8 without its 2"
+    ],
+    "pulse_gas_max": [
+      "the paper's curve in the place of the measured gas",
+      "background left in the measured gas"
+    ],
+    "pulse_paper_min": [
+      "measured gas in the place of the paper's curve"
+    ],
+    "pulse_one_min": [
+      "three cells in the place of one cell, ten cells and the channel",
+      "faster ceria in the place of the printed cell"
+    ],
+    "pulse_channel_max": [
+      "three cells in the place of one cell, ten cells and the channel"
+    ],
+    "early_gas_max": [
+      "the paper's curve in the place of the measured gas",
+      "background left in the measured gas"
+    ],
+    "early_one_min": [
+      "three cells in the place of one cell, ten cells and the channel",
+      "faster ceria in the place of the printed cell"
+    ],
+    "early_channel_max": [
+      "three cells in the place of one cell, ten cells and the channel",
+      "reaction 3 ten times slower in the channel"
+    ],
+    "rich_nearer": [
+      "three cells in the place of one cell, ten cells and the channel"
+    ],
+    "rich_further": [
+      "three cells in the place of one cell, ten cells and the channel",
+      "faster ceria in the place of the printed cell"
+    ],
+    "t5_paper_6": [
+      "limit of 2 % in the place of 5 %"
+    ],
+    "t5_paper_6_second": [
+      "limit of 2 % in the place of 5 %"
+    ],
+    "t5_gas_6": [
+      "the paper's curve in the place of the measured gas",
+      "limit of 2 % in the place of 5 %"
+    ],
+    "t5_gas_6_second": [
+      "the paper's curve in the place of the measured gas",
+      "limit of 2 % in the place of 5 %"
+    ],
+    "t5_ox_gas_6": [
+      "the paper's curve in the place of the measured gas",
+      "limit of 2 % in the place of 5 %"
+    ],
+    "t5_ox_gas_9": [
+      "the paper's curve in the place of the measured gas",
+      "limit of 2 % in the place of 5 %"
+    ],
+    "t5_ox_min": [
+      "limit of 2 % in the place of 5 %",
+      "0.7 of the store in every variant"
+    ],
+    "t5_ox_max": [
+      "0.7 of the store in every variant"
+    ],
+    "ox_ratio_min": [
+      "the paper's curve in the place of the measured gas",
+      "0.7 of the store in every variant"
+    ],
+    "lean_further": [
+      "0.7 of the store in every variant"
+    ],
+    "lean_nearer": [
+      "0.7 of the store in every variant"
+    ],
+    "pulse_time_gas_min": [
+      "the paper's curve in the place of the measured gas"
+    ],
+    "pulse_time_paper_max": [
+      "three cells in the place of the paper's curve and of one cell, short pulses of Fig. 8"
+    ],
+    "pulse_time_one_max": [
+      "three cells in the place of the paper's curve and of one cell, short pulses of Fig. 8"
+    ],
+    "spread_2pct": [
+      "limit of 5 % in the place of 2 %"
+    ],
+    "touch_8": [
+      "a spike has to last 0.5 s and pass 5 % to count"
+    ],
+    "lean_spikes_8": [
+      "a spike has to last 0.5 s and pass 5 % to count"
+    ],
+    "lean_peak_8": [
+      "measured gas of Fig. 8 read without its background in the lean gas"
+    ],
+    "rms_A_6": [
+      "Eq. 8 without its 2"
+    ],
+    "rms_O_6": [
+      "Eq. 8 without its 2"
+    ],
+    "rms_A_8": [
+      "Eq. 8 without its 2"
+    ],
+    "rms_O_8": [
+      "Eq. 8 without its 2"
+    ],
+    "rms_A_9": [
+      "Eq. 8 without its 2"
+    ],
+    "rms_O_9": [
+      "Eq. 8 without its 2"
+    ],
+    "rms_state": [
+      "Eq. 8 without its 2"
+    ],
+    "oxygen_closure": [
+      "Eq. 8 without its 2"
+    ],
+    "fitness_paper_6": [
+      "fitness from mole fractions"
+    ],
+    "fitness_paper_8": [
+      "fitness from mole fractions"
+    ],
+    "fitness_paper_9": [
+      "fitness from mole fractions"
+    ],
+    "fitness_print_gap": [
+      "fitness from mole fractions"
+    ],
+    "fitness_paper_8_lag": [
+      "fitness from mole fractions",
+      "analyser lag of 3 s"
+    ],
+    "chosen_by_time": [
+      "model chosen on the 35 % point"
+    ],
+    "transfer_time": [
+      "model chosen on the 35 % point"
+    ],
+    "transfer_fitness": [
+      "faster ceria counted as the choice of the fitness"
+    ],
+    "carbon_lag": [
+      "0.7 s more lag in the exit signal of Fig. 3"
+    ],
+    "carbon_rise": [
+      "0.7 s more lag in the exit signal of Fig. 3"
+    ],
+    "carbon_fall": [
+      "0.7 s more lag in the exit signal of Fig. 3"
+    ],
+    "lag_effect": [
+      "analyser lag of 3 s"
+    ],
+    "fold_gap": [
+      "molar mass of the gas 28.8",
+      "washcoat without tortuosity"
+    ],
+    "conversion_gap": [
+      "washcoat without tortuosity"
+    ],
+    "groups_washcoat": [
+      "washcoat without tortuosity",
+      "molar mass of the oxidant for the reductant"
+    ],
+    "t1_gap": [
+      "molar mass of the oxidant for the reductant"
+    ],
+    "molar_mass": [
+      "adiabatic rise of 150 C, hydraulic radius 5 % larger"
+    ],
+    "groups_gas": [
+      "adiabatic rise of 150 C, hydraulic radius 5 % larger"
+    ],
+    "u_hand_min": [
+      "one oxygen molecule per reductant in the balance by hand"
+    ],
+    "u_hand_max": [
+      "one oxygen molecule per reductant in the balance by hand"
+    ],
+    "u_hand_ratio": [
+      "one oxygen molecule per reductant in the balance by hand"
+    ],
+    "search_fitness_gain": [
+      "printed constants in the place of the fitted ones"
+    ],
+    "search_slip_error": [
+      "printed constants in the place of the fitted ones"
+    ],
+    "printed_slip_error": [
+      "fitted constants in the place of the printed ones"
+    ],
+    "state_2pct_channel": [
+      "rate constant of reaction 3 halved in the step case"
+    ],
+    "state_1pct_channel": [
+      "rate constant of reaction 3 halved in the step case"
+    ],
+    "state_1pct_limit": [
+      "rate constant of reaction 3 halved in the step case"
+    ],
+    "state_2pct_ten": [
+      "rate constant of reaction 3 halved in the step case"
+    ],
+    "state_2pct_one": [
+      "another variant in the step case"
+    ],
+    "state_2pct_fast": [
+      "another variant in the step case"
+    ],
+    "reach_velocity": [
+      "constants doubled only, not halved"
+    ],
+    "reach_k3": [
+      "constants doubled only, not halved"
+    ],
+    "reach_washcoat": [
+      "constants doubled only, not halved"
+    ],
+    "reach_others": [
+      "washcoat diffusivity counted with the small effects"
+    ],
+    "order_t1_min": [
+      "first-order limiter on the grid"
+    ],
+    "order_t1_max": [
+      "first-order limiter on the grid"
+    ],
+    "order_linear_min": [
+      "first-order limiter on the grid"
+    ],
+    "order_linear_max": [
+      "first-order limiter on the grid"
+    ],
+    "linear_gap": [
+      "first-order limiter on the grid"
+    ],
+    "radau_gap": [
+      "five cells marched, ten integrated by Radau"
+    ],
+    "jacobian": [
+      "NumJac with a perturbation of 0.1"
+    ],
+    "reuse_radau_gap": [
+      "reuse: five cells marched, ten by Radau"
+    ],
+    "reuse_background_ppm": [
+      "reuse: background of 200 ppm"
+    ],
+    "reuse_measured_gap": [
+      "reuse: analyser lag of 3 s"
+    ]
+  },
+  "rows": {
+    "defined": 37,
+    "recorded": 37
+  }
+}

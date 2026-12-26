@@ -11874,6 +11874,35 @@ models:
       that of the group's 2008 paper. The flow is counted at 0 C, which comes closer to the drawn lines of Fig. 11 than 25 C.
     related: [I1.2, I1.3, I1.9, D3.11]
 
+  - id: I1.24
+    slug: kumar-three-way-converter-oxygen-store
+    title: "Kumar et al. (2012): how long a three-way converter holds back the fuel, and why the fitness of a model does not show it"
+    description: >
+      The seven-equation model of Kumar et al. for a three-way catalytic converter with oxygen storage, rebuilt from the printed constants (its light-off curves come
+      back within half a kelvin). The page compares the time after a rich step until 2 % of the reductant passes: some seconds in the gas
+      measured behind a car, less than one second in the calculated curves of the paper, although their fitness is about 0.9. Mixed cells in series with the same constants, and
+      one cell with a faster reduction of the ceria, both hold it back for seconds at nearly the same fitness, so the page compares converter models on
+      the time to a slip limit. The lean side, where the variants with the printed oxidation rate pass the oxidant later than measured, is shown beside it. The gas velocity of
+      the car runs is not printed and is read from the paper's own calculated curves.
+    section: I
+    status: planned
+    tier: T2
+    priority: P2
+    structures: [S4, S5, S7]
+    phases: [gas-solid]
+    reference:
+      authors: ["Kumar, P.", "Makki, I.", "Kerns, J.", "Grigoriadis, K.", "Franchek, M.", "Balakotaiah, V."]
+      year: 2012
+      container: "Chemical Engineering Science 73, 373-387"
+      doi: 10.1016/j.ces.2011.12.001
+    predicts:
+      - oxidant and reductant behind a three-way catalyst during lean and rich steps
+      - time after a rich step until the reductant slip reaches a limit
+      - oxidation state at which the reductant slip reaches a limit
+    pymrm_api: [ConvFluxTVD, construct_div, NumJac, newton, clip_approach, checks.check_jacobian, checks.observed_orders, checks.find_roots]
+    data: {tier: 4, method: digitised, status: placeholder}
+    related: [I1.21, I1.2, I1.3, A2.4, C2.13]
+
   - id: H1.3
     slug: pd-membrane-concentration-polarisation
     title: "Caravella, Barbieri and Drioli (2009): concentration polarisation in Pd membranes, and what a film coefficient misses along a laminar tube"

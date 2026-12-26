@@ -1,0 +1,47 @@
+dataset_id: kumar-2012-fig5-lambda
+title: 'Fig. 5 of Kumar et al. (2012): normalised air/fuel ratio of the feed'
+status: complete
+provenance_tier:
+  tier: 4
+  note: DIGITISED from the vector paths of a figure, not a data table.
+source:
+  authors:
+  - Kumar, P.
+  - Makki, I.
+  - Kerns, J.
+  - Grigoriadis, K.
+  - Franchek, M.
+  - Balakotaiah, V.
+  year: 2012
+  title: A low-dimensional model for describing the oxygen storage capacity and transient behavior of a three-way catalytic
+    converter
+  container: Chemical Engineering Science 73, 373-387
+  doi: 10.1016/j.ces.2011.12.001
+  access: Publisher PDF held outside the repository, lawful access. No PDF and no page image is stored in this repository.
+  licence: all rights reserved (facts extracted; no figure or page image is reproduced)
+acquisition:
+  method: digitised
+  figure: Fig. 5, journal page 380 (PDF page 8)
+  tool: mutool draw -F trace + extract_kumar.py (numpy), kept in the build notes (gallery-p-notes/i124_data/), not in the
+    repository
+  procedure: The figure is vector graphics. The end points of the drawn polylines are read from the file, not from pixels;
+    dashes are a pen attribute, so the curves are complete. The axes follow from the grid lines or ticks by a straight line;
+    the largest residual of a tick is 0.05 s, 0.03 K or 7 ppm.
+  operator: Claude Opus 5.6 (assisted)
+  date: '2026-12-26'
+  estimated_error: +-0.0001 and +-0.06 s
+  completeness: 'meas: 4342 points'
+  resolution: exact to the coordinates stored in the PDF (about 0.02 pt)
+conditions: 30 mph run of Fig. 6.
+columns:
+- name: series
+  unit: '-'
+  description: 'meas: UEGO sensor in the feed gas'
+- name: x
+  unit: s
+  description: time
+- name: y
+  unit: '-'
+  description: normalised air/fuel ratio of the feed
+redistribution_basis: Numerical values are facts, not protected by copyright (Feist, 1991); extraction for scientific research
+  is covered by Art. 15n Auteurswet (DSM Art. 3). No figure, table image or page image is reproduced.

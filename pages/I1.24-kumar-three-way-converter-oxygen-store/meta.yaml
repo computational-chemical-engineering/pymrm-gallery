@@ -1,0 +1,67 @@
+# Page metadata. Validated against models.yaml by scripts/check_metadata.py.
+# models.yaml is canonical; this file must not contradict it.
+id: I1.24
+slug: kumar-three-way-converter-oxygen-store
+title: "Kumar et al. (2012): how long a three-way converter holds back the fuel, and why the fitness of a model does not show it"
+section: I
+status: planned
+tier: T2
+priority: P2
+structures: [S4, S5, S7]
+phases: [gas-solid]
+
+authors:
+  - name: "PyMRM Gallery contributors"
+    orcid: null
+
+reference:
+  authors: ["Kumar, P.", "Makki, I.", "Kerns, J.", "Grigoriadis, K.", "Franchek, M.", "Balakotaiah, V."]
+  year: 2012
+  title: "A low-dimensional model for describing the oxygen storage capacity and transient behavior of a three-way catalytic converter"
+  container: "Chemical Engineering Science 73, 373-387"
+  doi: 10.1016/j.ces.2011.12.001
+  note: >
+    Read from the page images (journal page = PDF page + 372): Table 2 (p. 374), Eqs. 1-9 and Table 3 (p. 375), Eqs. 10-15 and Fig. 3 (p. 376),
+    Eqs. 16-21 (p. 377), Eqs. 23-28 and Table 4 (p. 378), Table 5 and the capacities (p. 379), Figs. 5 to 9 (pp. 380-382), Eq. 29 (p. 384), the rule for the
+    number of cells (p. 385), Fig. 13 (p. 386). Not found: the gas velocity of the car runs, the inlet temperature of Figs. 8 and 9, the molar mass of the gas.
+    No PDF and no page image is stored in the repository.
+
+pymrm_min_version: "3.4.1"
+runtime_seconds: 280
+datasets:
+  - kumar-2012-fig3-carbon.csv
+  - kumar-2012-fig5-lambda.csv
+  - kumar-2012-fig5-tin.csv
+  - kumar-2012-fig6a-oxidant.csv
+  - kumar-2012-fig6b-reductant.csv
+  - kumar-2012-fig7-fos.csv
+  - kumar-2012-fig8a-oxidant.csv
+  - kumar-2012-fig8b-reductant.csv
+  - kumar-2012-fig9a-oxidant.csv
+  - kumar-2012-fig9b-reductant.csv
+  - kumar-2012-fig13a-conversion.csv
+  - kumar-2012-fig13b-conversion.csv
+  - refit-on-fitness.csv
+  - check_values.csv
+
+validation:
+  - "94 check rows of a second program (numpy, scipy, numba; no pymrm, no page code) agree within their rtol before the first result; its channel follows the gas along its path"
+  - "turning points and end conversions of four light-off curves against the lines drawn in Fig. 13"
+  - "grid orders of the time to 1 % slip and of the linear limit, and the linear limit in closed form"
+  - "the times to 2 % slip of ten cells and of the cell with faster ceria by SciPy's Radau"
+  - "the oxygen balance of the step responses, an identity of the scheme"
+  - "each claim has a break row that fails it"
+
+adds: >
+  The time from a rich step to a slip limit, read from the measured and the calculated curves of the paper; the cells in series that the paper proposes, run on its three warm
+  records; a rival with one cell and a faster reduction of the ceria; and the comparison of the two scores. pymrm carries one cell, a few cells and the channel in one code; the message does not need it.
+
+agreement: >
+  The printed constants return the light-off curves of Fig. 13 (DIGITISED) and, with one gas velocity per run read from the paper's calculated curves, those curves themselves. Against the
+  measured gas, one cell passes the first 2 % of the reductant seconds too early in all three records; ten cells or faster ceria come closer at a slightly lower fitness. On the lean side the variants pass
+  the oxidant later than measured. The values are printed on the page and checked by CI.
+
+caveats: >
+  The gas velocity of the car runs is not printed and is read from the paper's calculated curves; the measured times do not need it. The slip limit, the background and the rule for "passes for good" are
+  chosen, and their effect is shown; short spikes in the measured signal of Fig. 8 are not counted. The analyser lag is known from total carbon only. The variants are not fitted: the factor of ten on the reduction of the ceria is chosen. No cold start, no driving cycle, no
+  single species.
