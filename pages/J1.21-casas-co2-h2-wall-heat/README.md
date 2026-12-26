@@ -5,7 +5,7 @@ The page takes the column model of Casas et al. (2012) for CO2 and H2 on activat
 - **Structures:** `S4`, `S5`, `S7`, `S10` (solid uptake, moving fronts, heat effects, gas flow from the total balance)
 - **Reference:** N. Casas, J. Schell, R. Pini and M. Mazzotti, Adsorption 18, 143-161 (2012), doi `10.1007/s10450-012-9389-z` (journal page = PDF page + 142). Second: Casas, Schell, Joss and Mazzotti, Sep. Purif. Technol. 104, 183-192 (2013), doi `10.1016/j.seppur.2012.11.018`. Isotherms: Schell, Casas, Pini and Mazzotti, Adsorption 18, 49-65 (2012), doi `10.1007/s10450-011-9382-y`.
 - **Data:** Figs. 4, 7, 9, 10 and 11, DIGITISED from vector graphics (tier 4), Table 5, Fig. 8 of Schell et al.; velocities and scores of the refits, computed offline; independent check values. Each file has a provenance sidecar.
-- **Status:** planned in `models.yaml` (set to published at publication)
+- **Status:** published in `models.yaml`
 - **Runtime:** see `meta.yaml` `runtime_seconds`
 
 ## Finding

@@ -4762,7 +4762,7 @@ models:
       correlation whose van 't Hoff slopes are checked against the paper's own
       Table 7.
     page: pages/C2.1-xu-froment-smr/
-    related: [C2.2, C2.6, D3.1, B1.11, B1.1, D1.4, C2.19, I1.22]
+    related: [C2.2, C2.6, D3.1, B1.1, D1.4, C2.19, I1.22]
 
   - id: C2.2
     slug: numaguchi-kikuchi-smr-effectiveness
@@ -5213,7 +5213,7 @@ models:
     note: >
       Read in full from the page images. The initial rates and most conversions are only plotted;
       29 conversions at 275 C and one equilibrium constant are printed in Froment, De Wilde and Bischoff (2011); the paper's own data tables are in a 1963 Ghent thesis that is not on disk. The regressions are scipy;
-      pymrm marches the plug-flow reactor. No pellet data (see B1.11).
+      pymrm marches the plug-flow reactor. No pellet data.
     related: [C1.1, C2.1, C2.5, C2.9, C2.10, C2.21, C2.27]
 
   - id: C2.24
@@ -8715,6 +8715,7 @@ models:
     - J1.2
     - A4.2
     - J1.18
+    - J1.21
 
   - id: J1.5
     slug: ldf-breakthrough
@@ -8742,7 +8743,7 @@ models:
       year: 1955
       container: "Transactions of the Faraday Society 51 1540–1551"
       doi: 10.1039/tf9555101540
-    related: [J1.7, J1.10, J1.1, B1.1, D1.4, J1.26, J1.16, J1.18, J1.8, I1.22]
+    related: [J1.7, J1.10, J1.1, B1.1, D1.4, J1.26, J1.16, J1.18, J1.8, I1.22, J1.21]
 
   - id: J1.7
     slug: rosen-solid-diffusion-breakthrough
@@ -8843,7 +8844,7 @@ models:
     predicts: [roots omega and constant states of Langmuir mixtures, shock and simple-wave fronts of Langmuir mixtures, the column length at which three solutes separate, finite-volume orders of convergence per wave type]
     pymrm_api: [construct_convflux_upwind, interp_cntr_to_stagg_tvd, construct_div, construct_grad, find_roots, observed_orders]
     data: {tier: 2, method: table, status: complete}
-    related: [J1.1, J1.4, J1.5, J1.12, J1.13, J1.26, J2.12, J1.18, J1.8]
+    related: [J1.1, J1.4, J1.5, J1.12, J1.13, J1.26, J2.12, J1.18, J1.8, J1.21]
 
   - id: J1.10
     slug: van-deemter-plate-height
@@ -9112,7 +9113,7 @@ models:
       container: "Industrial & Engineering Chemistry Research 48, 3978-3990"
       doi: 10.1021/ie801132t
     data: {tier: 4, method: digitised, status: partial, note: "Isotherm constants, bed and feed as printed; pure isotherms (2009, Figs. 3 and 4), the CO and CO2 outlet lines of run 4 and its thermocouple peaks (2011, Fig. 4), the inlet loadings of a cycle (2011, Fig. 8) and the inlet gas temperature (2011, Fig. 10a) digitised (tier 4)"}
-    related: [J1.9, J1.4, J1.5, J1.1, J1.11, J1.12, J1.26]
+    related: [J1.9, J1.4, J1.5, J1.1, J1.11, J1.12, J1.26, J1.21]
 
   - id: J1.16
     slug: four-step-vsa-co2-13x
@@ -9142,7 +9143,7 @@ models:
       container: "Industrial & Engineering Chemistry Research 52(11), 4249-4265"
       doi: 10.1021/ie302658y
     data: {tier: 2, method: table, note: "Tables 2 to 4 and 6 of the 2013 paper; Table 2 of the pilot plant paper (Krishnamurthy et al., AIChE Journal 60(5), 1830-1842, 2014, 10.1002/aic.14435); digitised points for comparison only"}
-    related: [J1.11, J1.26, J1.12, J1.5, I1.30, D3.10]
+    related: [J1.11, J1.26, J1.12, J1.5, I1.30, D3.10, J1.21]
 
   - id: J1.19
     slug: sma-ion-exchange-displacement
@@ -9199,7 +9200,8 @@ models:
       clean bed, lets CO2 through earlier. It gives the ratio of the two times over pressure, feed, temperature, length and flow and over refits of the model, shows
       that the metal stores the heat whether or not it is insulated outside, and tests a front theory and a hand rule for the bed that keeps its heat.
     section: J
-    status: planned
+    status: published
+    page: pages/J1.21-casas-co2-h2-wall-heat/
     tier: T2
     priority: P2
     structures: [S4, S5, S7, S10]
@@ -9260,7 +9262,7 @@ models:
       doi: 10.1039/c6fd00040a
       note: "Supplies every isotherm and column number; both papers were read from the page images."
     data: {tier: 2, method: table, note: "Tables 1 to 5 of Hefti et al.; the Fig. 6 contours and Fig. 8 points are digitised and used for comparison only"}
-    related: [J1.5, J1.9, J1.11, J1.13, J1.16, J1.18]
+    related: [J1.5, J1.9, J1.11, J1.13, J1.16, J1.18, J1.21]
 
   - id: J2.1
     slug: hulburt-katz-population-balance
@@ -11723,7 +11725,7 @@ models:
       doi: 10.1016/j.cej.2014.03.056
       note: "Isotherm constants with 90 % intervals (Table 4) and the reference pressure and molar volume (Eqs. 7-8), which the 2015 paper does not print."
     data: {tier: 6, method: digitised}
-    related: [I1.9, J1.11, J1.12, J1.9, J1.5, J1.16, I1.22]
+    related: [I1.9, J1.11, J1.12, J1.9, J1.5, J1.16, I1.22, J1.21]
   - id: I1.10
     slug: simulated-moving-bed-port-switching
     title: "Simulated against true moving bed: the cost of port switching, counted in tanks"
