@@ -28,10 +28,11 @@
 #
 # **Rate constants that fit the same coal data about equally well can disagree about the yield at slower heating.**
 # Kobayashi, Howard and Sarofim (1977) describe two coals by two competing reactions (six constants); four-constant
-# refits fit the measurements better and lie within 8 % of each other in rms error for first yields from `0` to `0.5`.
-# Heated to 2100 K the refits differ by 0.02 at $10^5$ K/s, by 0.10 at $10^4$ K/s and by 0.28 at $10^3$ K/s; the paper
+# refits fit the measurements better and lie within 8 % of each other in rms error for first yields from `0` to `0.5`
+# and a second yield of `1`. Heated to 2100 K the refits differ by 0.02 at $10^5$ K/s, by 0.10 at $10^4$ K/s and by 0.28 at $10^3$ K/s; the paper
 # did not run $10^4$ or $10^3$ K/s to 2100 K, so both are extrapolations. The data cannot say whether the reactions
-# compete or follow each other. Do not carry the constants to slow heating, to long holds below about 1500 K or to another coal.
+# compete or follow each other. Do not carry the constants to slow heating, to holds longer than the runs of the paper
+# (about 30 ms at 2100 K, 0.2 s at 1260 K) or to another coal.
 #
 # The paper measured how much of a lignite and of a bituminous coal leaves as volatiles
 # between 1000 and 2100 K, and described both coals with two competing first-order reactions: one with a low
@@ -349,7 +350,7 @@ say("All <<n>> curves come back: the worst median residual is <<c3_worst_median:
     "<<c5_time80_min_ms:.1f>> to <<c5_time80_max_ms:.0f>> ms for 80 % of the rise, <<c5_time90_min_ms:.1f>> to <<c5_time90_max_ms:.0f>> ms for 90 % and "
     "<<c5_time95_min_ms:.1f>> to <<c5_time95_max_ms:.0f>> ms for 95 %: the printed times fit best at 80 to 90 % of the rise, the printed rates at about 95 %. The freed end temperature stays within <<a:.1fu>> % of the furnace temperature up to 1740 K and within <<b:.1fu>> % for all "
     "curves; the largest deviation is at 2100 K, for both coals. "
-    "There the fit returns <<c4_Tend_2100_lo:.0f>> and <<c4_Tend_2100_hi:.0f>> K, not 2100 K: the exponential shape is only an approximation at 2100 K.\n\n"
+    "There the fit returns <<c4_Tend_2100_lo:.0f>> K for the one coal and <<c4_Tend_2100_hi:.0f>> K for the other, not 2100 K: the exponential shape is only an approximation at 2100 K.\n\n"
     "The paper says that conditions were identical for both coals except at 1740 and 1940 K, where the bituminous coal was run with a higher "
     "carrier gas velocity (p. 414). The recovered times show the same: bituminous over lignite is <<c6_same_min:.2fd>> to <<c6_same_max:.2fu>> at the "
     "four shared conditions and at most <<c6_fast_max:.2fu>> at the other two.\n\n"
@@ -465,6 +466,7 @@ for q_ in HITS:
     w_ = M.cached_fit(FIG, *q_, (), False, True)
     print(f"  {q_[0]:<8} {q_[2]:.1f}  {q_[3]:<10} {'+'.join(q_[4]):<20} E1 = {f_['pair'].E1 / 1e3:.0f} kcal/mol, rms {f_['rms']:.4f}; "
           f"E from 0.001 to 400 kcal/mol: rms {w_['rms']:.4f}")
+SHORT = M.cached_fit(FIG, "compete", 4, 0.0, "tau x 0.7", M.COALS[:1])
 say("**Pooled.** Each four-constant refit is closer to the symbols than the printed set: <<c10_ratio_min:.2fd>> to <<c10_ratio_max:.2fu>> of its rms, and with any one "
     "series deleted, for all six values of $\\alpha_1$, the ratio stays below <<c10_deletion_max:.2fu>>. The rms hardly depends on $\\alpha_1$: it is within 5 % of its lowest value "
     "up to $\\alpha_1$ = <<r5_edge_both:.2f>>.\n\n"
@@ -472,11 +474,12 @@ say("**Pooled.** Each four-constant refit is closer to the symbols than the prin
     "<<r5_low_edge_bituminous:.2f>> to <<r5_edge_bituminous:.2f>> (<<z:.1f>> % above it at 0). The lignite prefers a low $\\alpha_1$: the rms is <<r5_rms_lignite_0:.4f>> at 0, <<r5_rms_lignite_1:.4f>> at 0.1, "
     "<<r5_rms_lignite_2:.4f>> at 0.2 and <<r5_rms_lignite_3:.4f>> at 0.3, within 5 % of the lowest up to <<r5_edge_lignite:.2f>>. The value 0 is not a best estimate: from "
     "0 to 0.2 the first energy runs to its lower bound of 1 kcal/mol, so the low rms rests on a first reaction that hardly depends on temperature. "
-    "With that energy held at <<held:.0f>> kcal/mol the rms at 0 is <<r5_held_rms_lignite_0:.3f>>, against <<r5_held_rms_lignite_3:.3f>> at 0.3.\n\n"
+    "With that energy held at <<held:.0f>> kcal/mol the rms at 0 is <<r5_held_rms_lignite_0:.3f>>, against <<r5_held_rms_lignite_3:.3f>> at 0.3. "
+    "This holds for the recovered histories: with heating times 0.7 times as long the first energy at 0 is <<short_E1:.0f>> kcal/mol, off its bound, at an rms of <<short_rms:.3f>>.\n\n"
     "**Consecutive scheme.** With four fitted constants each, its rms is <<c12_ratio_both:.2f>> of the competing one for both coals, "
     "<<c12_ratio_lignite:.2f>> for the lignite and <<c12_ratio_bituminous:.2f>> for the bituminous coal; over the four exponential and stretched readings of the "
     "histories the ratio runs from <<c12_ratio_min:.2fd>> to <<c12_ratio_max:.2fu>>. Leaving out one furnace temperature at a time, with a first yield of 0.3 in both, it predicts the left-out symbols better at "
-    "<<r5_left_out_better>> of <<nT>> temperatures; with first yields of 0.2, 0.4 and 0.5 at <<r5_left_out_better_2>>, <<r5_left_out_better_4>> and <<r5_left_out_better_5>> (fits that end on a bound are included). With both yields free (six constants) it reaches the lowest rms of the fits to both coals with the recovered histories, <<r5_consec6_rms:.4f>>, with a final yield of "
+    "<<r5_left_out_better>> of <<nT>> temperatures; with first yields of 0, 0.1, 0.2, 0.4 and 0.5 at <<r5_left_out_better_0>>, <<r5_left_out_better_1>>, <<r5_left_out_better_2>>, <<r5_left_out_better_4>> and <<r5_left_out_better_5>> (fits that end on a bound are included). With both yields free (six constants) it reaches the lowest rms of the fits to both coals with the recovered histories, <<r5_consec6_rms:.4f>>, with a final yield of "
     "<<r5_consec6_final:.3f>>. The ratio depends on the first yield: with $\\alpha_1$ = 0, 0.1 and 0.2 in both schemes it is <<c12_ratio_a0:.2f>>, <<c12_ratio_a1:.2f>> and <<c12_ratio_a2:.2f>> "
     "on Fig. 6, and <<c12_fig2_ratio_a0:.2f>>, <<c12_fig2_ratio_a1:.2f>> and <<c12_fig2_ratio_a2:.2f>> with the long holds below (the consecutive fits at 0.1 end on the upper bound of $E_1$; "
     "wider bounds give <<w:.3f>> instead of <<c12_ratio_a1:.3f>> on Fig. 6). So 0.3 is the most favourable of the six values for the consecutive scheme on Fig. 6. This does not make it the right scheme: its first energy of about <<E:.0f>> kcal/mol (four constants) is a fit value.\n\n"
@@ -499,6 +502,7 @@ say("**Pooled.** Each four-constant refit is closer to the symbols than the prin
     "the scatter, so the page gives no confidence intervals.",
     w=M.cached_fit(FIG, "consec", 4, 0.1, "exp", M.COALS, (), False, True)["rms"] / FITS[0.1]["rms"],
     z=100 * (B["r5_zero_ratio_bituminous"] - 1), E=C4["pair"].E1 / 1e3, nT=len(M.FURNACE), held=C0.held_E1,
+    short_E1=SHORT["pair"].E1 / 1e3, short_rms=SHORT["rms"],
     n1=1e3 * FIG.long[0][2], n2=1e3 * FIG.long[1][2], u4=M.scheme_ratio(FIG, 0.4), u5=M.scheme_ratio(FIG, 0.5),
     m1=100 * FIG.long[0][3], m2=100 * FIG.long[1][3], p1=100 * B["fig2_consec_a3_1740"], p2=100 * B["fig2_consec_a3_1510"],
     p3=100 * B["fig2_consec_a5_1740"], p4=100 * B["fig2_consec_a5_1510"], p5=100 * B["fig2_consec_free_1740"], p6=100 * B["fig2_consec_free_1510"],
@@ -819,8 +823,8 @@ print(f"run time (here {time.time() - T_START:.1f} s; studies {T_STUDIES:.1f}, b
 
 # %%
 LAST = {c_: max(zip(*FIG.points[c_, 1260][:2])) for c_ in M.COALS}
-say("**A slip in the abstract.** It gives a yield of \"about 30% (d.a.f.) at 1260 K and 20ms\" (p. 411). In Fig. 6 the last 1260 K symbols are "
-    "<<a:.0f>> % at <<ta:.0f>> ms (lignite) and <<b:.0f>> % at <<tb:.0f>> ms (bituminous); 200 ms is probably meant.",
+say("**The abstract and Fig. 6.** The abstract gives a yield of \"about 30% (d.a.f.) at 1260 K and 20ms\" (p. 411). In Fig. 6 the last 1260 K symbols are "
+    "<<a:.0f>> % at <<ta:.0f>> ms (lignite) and <<b:.0f>> % at <<tb:.0f>> ms (bituminous).",
     a=100 * LAST["lignite"][1], ta=1e3 * LAST["lignite"][0], b=100 * LAST["bituminous"][1], tb=1e3 * LAST["bituminous"][0])
 
 # %% [markdown]
@@ -835,13 +839,15 @@ say("**A slip in the abstract.** It gives a yield of \"about 30% (d.a.f.) at 126
 # ## Reuse
 
 # %%
-say("- **Do not carry the six constants to slow heating, to long holds below about 1500 K or to another coal.** Heated to 2100 K, refits that describe these data better differ by "
+say("- **Do not carry the six constants to slow heating, to holds longer than the runs of the paper (about 30 ms at 2100 K, 0.2 s at 1260 K) or to another coal.** Heated to 2100 K, refits that describe these data better differ by "
     "<<c11_mid_spread:.2f>> at $10^4$ K/s and by <<c11_slow_spread:.2f>> at $10^3$ K/s. Heated at $10^5$ K/s to 1260 K and held until the coal has reacted they differ by "
-    "<<c11_hold_spread:.2f>>. The authors write that \"the reaction times reported here are too low to indicate the true asymptotic volatile yield (or yields) at the lower temperatures\" (p. 425). "
+    "<<c11_hold_spread:.2f>>. These are competing refits. At higher temperatures the scheme matters: at 2100 K the consecutive refit of R6 (first yield 0.3, second yield 1) gives "
+    "<<r6_hold_20:.2f>> after a hold of 20 ms and <<r6_hold_50:.2f>> after 50 ms, the competing refit <<hold_compete:.2f>>. The authors write that \"the reaction times reported here are too low to indicate the true asymptotic volatile yield (or yields) at the lower temperatures\" (p. 425). "
     "At $10^5$ K/s to 2100 K the printed constants give <<r6_fast:.3f>> and the six refits <<c11_fast_min:.3f>> to <<c11_fast_max:.3f>>, or <<r6_cond_fast_min:.3f>> to <<r6_cond_fast_max:.3f>> with the condensed matter of R6 added; "
     "the data do not show which is nearer. The constants "
     "stand for two coals with 46 % volatile matter (dry, ash-free); the paper quotes rate constants an order of magnitude apart for eleven coals under the same "
-    "conditions (p. 419). Use data for your coal at the heating rate you need, or run the refits of R5 to see how far the answer spreads.", **B)
+    "conditions (p. 419). Use data for your coal at the heating rate you need, or run the refits of R5 to see how far the answer spreads.",
+    hold_compete=M.ramp_yield(1e5, 2100.0, M.cached_fit(FIG, "compete", 4, 0.3, "exp", M.COALS)["pair"]), **B)
 
 # %% [markdown]
 # - **Your own data:** use the layouts of the two CSV files; the curves file needs only one row per series. With `import model as M`, first set
@@ -852,7 +858,8 @@ say("- **Do not carry the six constants to slow heating, to long holds below abo
 #   With your own histories the number in `furnace_K` is only a label. Give runs to the same temperature at different heating rates different whole numbers;
 #   with the same number they are merged into one series with one history. `M.Fig6` raises an error when the times of a series run back (two runs
 #   listed one after the other), but not when the symbols of both runs are sorted by time together.
-# - **Another scheme:** add a function like `loss_competing` to `LOSS` and pass starting values to `fit_rates` (`starts=`, four or six values). It must use the constants of `Pair`,
+# - **Another scheme:** add a function like `loss_competing` to `LOSS` and pass starting values to `fit_rates`:
+#   `starts=((ln k1, E1/1e4, ln k2, E2/1e4),)`, a tuple of starts, with k at 1700 K and E in cal/mol; for six constants add the two yields and set `n=6`. It must use the constants of `Pair`,
 #   two yields and two rate constants; a third reaction needs a larger `Pair`, `unpack` and bounds. Fit the total number of
 #   constants that you compare with.
 # - **Larger particles:** `SphereModel(Tf, tau, Lam).solve(nt, t_end)` returns the yield and the coal left after `t_end` heating times (20 by

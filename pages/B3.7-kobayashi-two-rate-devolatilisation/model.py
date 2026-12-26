@@ -1021,7 +1021,7 @@ def study_left_out(cfg, fig):
     The count at ``alpha1 = 0.3`` is the claim; the counts at the other first yields include fits that end on a bound.
     """
     out = {}
-    for a1 in (0.3, 0.2, 0.4, 0.5):
+    for a1 in (0.3, 0.0, 0.1, 0.2, 0.4, 0.5):
         better, margin = 0, []
         for T in FURNACE:
             drop = tuple(k for k in fig.keys if k[1] == T)

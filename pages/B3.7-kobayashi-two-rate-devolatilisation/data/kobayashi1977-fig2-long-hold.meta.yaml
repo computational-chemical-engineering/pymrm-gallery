@@ -28,8 +28,8 @@ acquisition:
     40.3 % (used here), and 176.9 ms, 50.2 % and 174.5 ms, 40.2 %. Furnace temperature from the symbol shape
     (diamond 1740 K, square 1510 K). No model value used.
   completeness: Only these two symbols. Fig. 2 has more symbols that Fig. 6 lacks and that are not read here, among them
-    1000 K points at or below zero loss and, for the bituminous coal, one at 1000 K (201 ms, about 8 %) and two at 1260 K
-    (200 ms, about 33 and 27 %)
+    1000 K points at or below zero loss and, for the bituminous coal, one at 1000 K (201 ms, about 9 %) and two at 1260 K
+    (200 ms, about 34 and 28 %)
   resolution: 300 ppi page scan; the drawn zero line lies about 1 % of weight loss above the zero of the ticks
 conditions: Laminar flow furnace, argon, atmospheric pressure, +400-325 Tyler mesh coal; weight loss by difference.
   MEASUREMENTS.
