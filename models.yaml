@@ -9790,7 +9790,9 @@ models:
       printed 0.285; the cause of this gap is not established, and the paper's resistance at full hydration
       (0.13, p. 2339) favours the dry coordinate over a current path stretched by the swelling. With the same
       constant the membrane gives the water flux that the printed anode humidity of the paper's second operating
-      case implies with a deviation of 0.42 <!-- claim: r8_gap_xw1_pct --> %.
+      case implies with a deviation of 0.42 <!-- claim: r8_gap_xw1_pct --> % with Eq. 14 as printed, and of
+      -1.7 <!-- claim: r8_gap_xw1_int_pct --> % with the integral of Eq. 11. Eq. 14 is printed without the factor 1 + alpha that the
+      integral of Eq. 11 has.
     section: J
     status: published
     page: pages/J3.6-springer-zawodzinski-gottesfeld/
@@ -9806,7 +9808,7 @@ models:
     predicts: [membrane water content profile, net water flux per proton, membrane resistance]
     pymrm_api: [construct_grad, construct_div, interp_cntr_to_stagg, compute_boundary_values, NumJac, newton, checks.find_roots, checks.observed_orders]
     data: {tier: 0, method: table, status: complete}
-    related: [J3.4, J3.5, J3.2, J3.7, B1.1, J3.9, J3.27, J3.11]
+    related: [J3.4, J3.5, J3.7, B1.1, J3.9, J3.27, J3.11]
 
   - id: J3.7
     slug: bernardi-verbrugge-water-flux

@@ -17,7 +17,7 @@
 # %% [markdown]
 # ---
 # title: "Springer, Zawodzinski and Gottesfeld (1991): water balance and resistance of a PEM fuel cell membrane"
-# description: "The printed membrane model of Springer, Zawodzinski and Gottesfeld, with the drag counted once and the unprinted dry density over equivalent weight fitted to the water flux of the base case. It gives the printed membrane resistance with a deviation of -2.2 % and the water flux that the printed gas humidities of the paper's second operating case imply with a deviation of +0.4 %."
+# description: "The printed membrane model of Springer, Zawodzinski and Gottesfeld, with the drag counted once and the unprinted dry density over equivalent weight fitted to the water flux of the base case. It gives the printed membrane resistance with a deviation of -2.2 % and the water flux that the printed gas humidities of the paper's second operating case imply to about 2 % (about 4 % with the rounding of the printed inputs)."
 # categories: [sec:J, struct:S3, struct:S10, tier:T1, data:tier0, phase:gas-solid]
 # date: 2026-11-27
 # ---
@@ -30,8 +30,8 @@
 # **With the electro-osmotic drag counted once, and one constant that the paper does not print
 # fitted to the water flux of its base case, the membrane equations of Springer, Zawodzinski
 # and Gottesfeld (1991) give the water flux that the printed gas humidities of the paper's
-# second operating case imply with a deviation of +0.4 % and the membrane resistance of the
-# base case with a deviation of -2.2 %.**
+# second operating case imply to about 2 % (about 4 % with the rounding of the printed inputs), and
+# the membrane resistance of the base case with a deviation of -2.2 %.**
 # Their model describes the water balance of a complete polymer electrolyte fuel cell, in which
 # the protons drag water from anode to cathode and part of it diffuses back. In their laboratory
 # they measured the water sorption, the water diffusion coefficient and the conductivity of the
@@ -39,9 +39,11 @@
 # assumed proportionality. At the base case (0.5 A/cm², 80 °C) the printed net flux of 0.4 H₂O
 # per H₂ fixes the constant, the dry density over the equivalent weight, at 0.00169 mol/cm³; the
 # resistance is then 0.279 Ω cm² against the printed 0.285, and the cause of this gap is not
-# established. The flux of the second case is not printed: it follows from the two printed gas
-# humidities by the paper's flow balances, and it tests the constant only mildly, because the
-# drag dominates there.
+# established. The flux of the second case is not printed and follows from the two printed gas
+# humidities by the paper's flow balances; the membrane value differs from that of the anode humidity
+# by +0.4 % with the paper's formula for the anode gas as printed (Eq. 14) and by -1.7 % with the
+# integral of the differential equation of that gas (Eq. 11), and the test of the constant is mild,
+# because the drag dominates there.
 
 # %%
 # Bootstrap: the pymrm this page was checked with, and the gallery files it was
@@ -237,6 +239,7 @@ class Cfg:
     target_scale: float = 1.0       # bordered row alpha - scale * alpha_printed = 0
     comp_dl2: float = 0.0           # relative change of lambda_2 in the round-off companion
     band_desc: bool = False         # scan the alpha band from high to low (a measurement defect)
+    eq14_factor: bool = True        # exponent of the integral of Eq. 11 with the factor 1 + alpha
 
 
 C0 = Cfg()
@@ -568,10 +571,11 @@ def part_r5(cfg, b, M):
 
 
 # %%
-def second_case(cfg, b, alpha, rh=0, x1=0, x2=0, xl=0):
+def second_case(cfg, b, alpha, rh=0, x1=0, x2=0, xl=0, integral=False):
     """Faces of the membrane in the second operating case (p. 2338): the pair lambda_2,
     lambda_3. The arguments ``rh`` to ``xl`` (-1, 0 or 1) shift RelHum1, Table I's x_w1 and
-    x_w2, and x_liq3 by half a unit of their last printed digit."""
+    x_w2, and x_liq3 by half a unit of their last printed digit. With ``integral`` the exponent
+    is that of the integral of Eq. 11, (1 + alpha) R T I t_A/(P_A D_wH), not Eq. 14 as printed."""
     C, pn = b["C"], cfg.pn
     half = lambda k: 0.5 * float(Decimal(10) ** Decimal(pn[k]).as_tuple().exponent)
     p = 1.0 / C["x_I_w"]    # activity = relative humidity: x_w over the same saturated fraction
@@ -579,6 +583,8 @@ def second_case(cfg, b, alpha, rh=0, x1=0, x2=0, xl=0):
     # exp(R T I t_A/(P_A D_wH)) is the same in both cases; it is taken from Table I
     w = C["alpha"] / (1.0 + C["alpha"])
     e = (C["x_w2"] + x2 * half("x_w2") - w) / (C["x_w1"] + x1 * half("x_w1") - w)
+    if integral and cfg.eq14_factor:
+        e = e ** ((1.0 + alpha) / (1.0 + C["alpha"]))
     w = alpha / (1.0 + alpha)
     xw2 = w + ((C["RelHum1_2"] + rh * half("RelHum1_2")) * C["x_I_w"] - w) * e
     # the liquid fraction as Table I uses it: x_liq = x_w3 - x^I_w at 80 C (R7)
@@ -598,7 +604,9 @@ def part_r8(cfg, b, M):
     u = M["r4_cf_star"] / C_REF
     if not np.isfinite(u):
         for k in ("r8_alpha_mem", "r8_gap_xw1_pct", "r8_gap_xw4_pct", "r8_alpha_lo", "r8_alpha_hi",
-                  "r8_alpha_nodrop", "r8_cf_xw1", "r8_cf_xw4"):
+                  "r8_alpha_nodrop", "r8_cf_xw1", "r8_cf_xw4", "r8_alpha_mem_int",
+                  "r8_gap_xw1_int_pct", "r8_gap_xw4_int_pct", "r8_cf_xw1_int", "r8_cf_xw4_int",
+                  "r8_gap_max_pct", "r8_alpha_int_lo", "r8_alpha_int_hi", "r8_gap_round_max_pct"):
             M[k] = float("nan")
         return
     at = lambda ns=LADDER_S, **f: ladder(lambda n: [mem(cfg, b, n, **f).solve(u).alpha()], ns)[0][0]
@@ -616,6 +624,21 @@ def part_r8(cfg, b, M):
     for tag, a in (("xw1", a1), ("xw4", a4)):
         M[f"r8_cf_{tag}"] = (ladder(lambda n: [bordered(cfg, b, a, n, u, **kw).c_f], LADDER_S)[0][0]
                              if a < drag(kw["l2"], C, cfg.reading) else float("nan"))
+    # the same with the exponent of the integral of Eq. 11 (factor 1 + alpha)
+    kwi, M["_r8_anode_drop_int"] = second_case(cfg, b, a1, integral=True)
+    M["r8_alpha_mem_int"] = at(LADDER, **kwi)
+    M["r8_gap_xw1_int_pct"] = 100.0 * (M["r8_alpha_mem_int"] / a1 - 1.0)
+    M["r8_gap_xw4_int_pct"] = 100.0 * (M["r8_alpha_mem_int"] / a4 - 1.0)
+    M["r8_gap_max_pct"] = max(abs(M[k]) for k in ("r8_gap_xw1_pct", "r8_gap_xw4_pct",
+                                                  "r8_gap_xw1_int_pct", "r8_gap_xw4_int_pct"))
+    # the same corners of the rounding, and the largest deviation over both forms and all corners
+    M["r8_alpha_int_lo"] = at(**second_case(cfg, b, a1, -1, 1, -1, 1, integral=True)[0])
+    M["r8_alpha_int_hi"] = at(**second_case(cfg, b, a1, 1, -1, 1, -1, integral=True)[0])
+    M["r8_gap_round_max_pct"] = max(abs(100.0 * (M[k] / a - 1.0)) for a in (a1, a4) for k in
+                                    ("r8_alpha_lo", "r8_alpha_hi", "r8_alpha_int_lo", "r8_alpha_int_hi"))
+    for tag, a in (("xw1", a1), ("xw4", a4)):
+        M[f"r8_cf_{tag}_int"] = (ladder(lambda n: [bordered(cfg, b, a, n, u, **kwi).c_f], LADDER_S)[0][0]
+                                 if a < drag(kwi["l2"], C, cfg.reading) else float("nan"))
 
 
 def low_current(cfg, b, u, nu_max, n=N_SCAN):
@@ -906,13 +929,18 @@ say("**Full hydration.** p. 2339: \"near 14 water molecules per membrane charge 
 # - **From Table I:** $J$, $\nu_H$, the pressures, the cell temperature and $t_{mem}$, unchanged; the
 #   saturated fraction 0.1558 that its relative humidities refer to, also in the activity
 #   $x_wP/P_{sat}$ of Eqs. 16 and 17, which is the relative humidity (p. 2336); and the factor
-#   $\exp[RTIt_A/(P_AD_{wH})]$ of Eq. 14, which is the same in both cases, from $x_{w1}$, $x_{w2}$ and
-#   $\alpha$.
+#   $\exp[RTIt_A/(P_AD_{wH})]$ of Eq. 14 as printed, which is then the same in both cases, from
+#   $x_{w1}$, $x_{w2}$ and $\alpha$.
 # - **From the second case:** $x_{w1}$ from the anode humidity, then $x_{w2}$ by Eq. 14 and
 #   $\lambda_2$ by Eq. 16; $x_{w3} = 0.1558 + x_{liq,3}$ (the definition that Table I's 0.077 follows,
 #   R7) and $\lambda_3$ by Eq. 17.
 # - **Tested:** the membrane with $c_f^{\ast}$ from Table I, nothing refitted, gives $\alpha$. The two
 #   printed humidities give $\alpha$ without the membrane, through Eq. 8 (anode) and Eq. 7 (cathode).
+#
+# Eq. 14 is printed without the factor $1+\alpha$ that the integral of Eq. 11 has:
+# $x_{w2} = (x_{w1} - \frac{\alpha}{1+\alpha}) \exp[(1+\alpha) RTIt_A/(P_AD_{wH})] + \frac{\alpha}{1+\alpha}$
+# (Eqs. 11 and 14 read on the page image). Both forms are computed. For the integral the factor
+# of Table I is raised to the power $(1+\alpha)/(1+\alpha_{\mathrm{Table\,I}})$.
 
 # %%
 say("Eq. 8 gives $\\alpha$ = <<a1:.4f>> and Eq. 7 gives <<a4:.4f>> (inlet water fractions <<xa:.4f>> and <<xc:.5f>> "
@@ -924,10 +952,21 @@ say("Eq. 8 gives $\\alpha$ = <<a1:.4f>> and Eq. 7 gives <<a4:.4f>> (inlet water 
     l2=M["r8_lambda2"], l3=M["r8_lambda3"], am=M["r8_alpha_mem"], g1=M["r8_gap_xw1_pct"],
     g4=M["r8_gap_xw4_pct"], lo=M["r8_alpha_lo"], hi=M["r8_alpha_hi"], dx=M["r8_anode_drop"],
     a0=M["r8_alpha_nodrop"], n=int(sum(v > 0 for v in M["_r8_inside"])))
+say("The integral of Eq. 11 has a factor $1+\\alpha$ in the exponent, which the printed Eq. 14 lacks. With "
+    "it the anode drop is <<dx:.5f>> and the membrane gives $\\alpha$ = <<am:.4f>>: <<g1:+.2f>> % against "
+    "Eq. 8 and <<g4:+.2f>> % against Eq. 7. The largest of the four deviations, with either form, is "
+    "<<mx:.2f>> %. Over the same rounding this form gives <<il:.4f>> to <<ih:.4f>>. With either form the range "
+    "contains both gas-side values, so this case does not decide between the two forms; over both ranges the "
+    "largest deviation is <<rm:.1f>> %.", il=M["r8_alpha_int_lo"], ih=M["r8_alpha_int_hi"],
+    rm=M["r8_gap_round_max_pct"], dx=M["_r8_anode_drop_int"], am=M["r8_alpha_mem_int"], g1=M["r8_gap_xw1_int_pct"],
+    g4=M["r8_gap_xw4_int_pct"], mx=M["r8_gap_max_pct"])
 say("How sharp is the test? The drag at $\\lambda_2$ alone would be <<d2:.3f>>, so back-diffusion, the term "
     "with $c_f$, offsets only <<bd:.0f>> % of it at the anode face: the test is mild. Fitted to the second case alone, $c_f$ is <<c1:.3e>> (Eq. 8) or "
-    "<<c4:.3e>> mol/cm³ (Eq. 7), <<p1:.1f>> % and <<p4:.1f>> % above $c_f^{\\ast}$. The rounding of "
+    "<<c4:.3e>> mol/cm³ (Eq. 7) with Eq. 14 as printed, <<p1:+.1f>> % and <<p4:+.1f>> % from $c_f^{\\ast}$; "
+    "with the integral of Eq. 11 it is <<i1:.3e>> and <<i4:.3e>> mol/cm³, <<q1:+.1f>> % and <<q4:+.1f>> %. The rounding of "
     "Table I's $\\alpha$ (0.35 to 0.45) alone allows <<clo:.3e>> down to <<chi:.3e>>.",
+    i1=M["r8_cf_xw1_int"], i4=M["r8_cf_xw4_int"], q1=100 * (M["r8_cf_xw1_int"] / M["r4_cf_star"] - 1),
+    q4=100 * (M["r8_cf_xw4_int"] / M["r4_cf_star"] - 1),
     d2=drag(M["r8_lambda2"], b0["C"]),
     bd=100 * (1 - M["r8_alpha_mem"] / drag(M["r8_lambda2"], b0["C"])),
     c1=M["r8_cf_xw1"], c4=M["r8_cf_xw4"], p1=100 * (M["r8_cf_xw1"] / M["r4_cf_star"] - 1),
@@ -1102,6 +1141,7 @@ DEFECTS = [
     printed_row("O2_drop_pct", "6"),
     printed_row("RelHum1_2", "0.904"),
     printed_row("RelHum4_2", "0.920"),
+    ("exponent of the integral of Eq. 11 without the factor 1 + alpha", replace(C0, eq14_factor=False)),
 ]
 CONTROLS = [("control: clean rerun", C0)]
 claims.define_rows([r_ for r_, _ in CONTROLS + DEFECTS])
@@ -1163,14 +1203,24 @@ print(f"\n{len(by_row)} rows recorded, {len(CRASH)} crashed; {len(_caught)} of "
 #
 # - `model.Membrane(n, lam2, lam3, J, T, t, C)` solves the membrane water balance for interface
 #   water contents above 4; `solve(u)` takes $c_f$ in mmol/cm³, and `solve_alpha(alpha)` fixes the
-#   net flux instead, after which the property `c_f` holds $\rho_{dry}/M_m$ in mol/cm³.
+#   net flux instead, after which the property `c_f` holds $\rho_{dry}/M_m$ in mol/cm³. The net
+#   flux must lie on the side of the anode drag $5\lambda_2/22$ that a positive constant can reach:
+#   below it for $\lambda_2 < \lambda_3$, above it for $\lambda_2 > \lambda_3$. Outside this range
+#   `solve_alpha` raises an error.
 # - To couple it to the gas channels, make $\lambda_2$ and $\lambda_3$ functions of $\alpha$ with
-#   Eqs. 8 and 7 and solve for $\alpha$, as `low_current` in this notebook does. For the electrodes add Eq. 14 and
-#   derive the cathode rows from Eq. 9, with a porosity of your own: as printed, the nitrogen term of
+#   Eqs. 8 and 7 and solve for $\alpha$, as `low_current` in this notebook does. That function searches
+#   $\alpha$ from 3 to 6, for the low-current case of Fig. 6. For another condition set
+#   `C["J_low"]` and `C["T_satA_fig6"]` to its current density and anode humidifier temperature, give
+#   `nu_max` as $\nu_H$ at 2 A/cm², and choose your own interval and a fine scan (`n_scan=24`), because trial values that bring $\lambda_2$ to 4 or below
+#   are skipped. For the anode integrate Eq. 11:
+#   $x_{w2} = (x_{w1} - \frac{\alpha}{1+\alpha}) \exp[(1+\alpha) RTIt_A/(P_AD_{wH})] + \frac{\alpha}{1+\alpha}$.
+#   Eq. 14 is printed without the factor $1+\alpha$ in the exponent that this integral has. Eq. 10 gives $P D$ in atm cm²/s, so use
+#   $R$ = 82.06 atm cm³/(mol K) there. Derive the cathode rows from Eq. 9. Both electrodes need a
+#   porosity of your own. As printed, the nitrogen term of
 #   Eq. 12 lacks a factor 0.5 and the last term of Eq. 13 has $D_{ON}$ where Eq. 9 gives $D_{wO}$. With
 #   both repaired the three gradients of the cathode gas sum to zero; as printed they do not.
-#   The printed signs hold from interface 3 to 4; from 4 to 3 they reverse. Do not test the repaired
-#   rows on Table I: its $x_{O3}$ and $x_{w3}$ do not follow from them.
+#   The printed signs of Eqs. 12 and 13 hold from interface 3 to 4; from 4 to 3 they reverse. Do not
+#   test these rows on Table I: its $x_{w2}$, $x_{O3}$ and $x_{w3}$ do not follow from them.
 # - Below $\lambda$ = 4 Eq. 22 does not hold, and `solve` and `solve_alpha` raise a `ValueError` when an
 #   interface value or the profile falls to 4 or below. Fig. 3 draws $D_\lambda$ at 30 °C down to
 #   $\lambda$ = 2. To go lower, give your own function, `model.d_lambda = my_d`, called as
@@ -1180,8 +1230,8 @@ print(f"\n{len(by_row)} rows recorded, {len(CRASH)} crashed; {len(_caught)} of "
 #   with your own, and for `low_current` assign the name in this notebook, `lam_iso = my_iso`.
 # - Read Eqs. 23 and 24 with the drag counted once, and state $\rho_{dry}/M_m$ and the
 #   thickness convention: they move $R_{mem}$ by more than the printed precision.
-# - Related pages: `J3.4` (Doyle-Fuller-Newman), `J3.5` (single particle models), `J3.2`
-#   (Nernst-Planck), `J3.7` (Bernardi-Verbrugge), `B1.1` (nonlinear diffusion).
+# - Related pages: `J3.4` (Doyle-Fuller-Newman), `J3.5` (single particle models), `J3.7`
+#   (Bernardi-Verbrugge), `B1.1` (diffusion with a nonlinear reaction in a catalyst pellet).
 
 # %%
 # Claims: prints every registered number, writes agreement.json for CI, and
