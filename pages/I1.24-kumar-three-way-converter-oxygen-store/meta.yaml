@@ -58,10 +58,10 @@ adds: >
 
 agreement: >
   The printed constants return the light-off curves of Fig. 13 (DIGITISED) and, with one gas velocity per run read from the paper's calculated curves, those curves themselves. Against the
-  measured gas the main rise of one cell comes within a few seconds, and its first 2 % of the reductant some seconds too early in all three records; ten cells, or one cell with a faster reduction and no diffusion resistance in the washcoat, come closer to the time to 2 % at a slightly lower fitness. On the lean side the variants pass
+  measured gas the main rise of one cell comes within a few seconds, and its first 2 % of the reductant 5 to 21 s earlier than measured; ten cells, or one cell with a faster reduction and no diffusion resistance in the washcoat, come closer to the time to 2 % at a slightly lower fitness. On the lean side the variants with the printed oxygen store pass
   the oxidant later than measured. The values are printed on the page and checked by CI.
 
 caveats: >
-  The gas velocity of the car runs is not printed and is read from the paper's calculated curves; the measured times do not need it. The slip limit, the background and the rule for "passes for good" are
+  The gas velocity of the car runs and the inlet temperatures of Figs. 8 and 9 were not found in print and are read from the paper's calculated curves; the measured times do not need it. The slip limit, the background and the rule for "passes for good" are
   chosen, and their effect is shown; short spikes in the measured signal of Fig. 8 are not counted. The analyser lag is known from total carbon only. The variants are not fitted: the factor of ten on the reduction of the ceria is chosen. No cold start, no driving cycle, no
   single species.

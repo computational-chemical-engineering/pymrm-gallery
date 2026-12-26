@@ -28,3 +28,6 @@ paper:
 blocker: null
 notes: 'Case file was stale (needs-paper, S4+S7 as a string). The bibliographic fields are right. Tables 4 and 7 print kJ/mol K for kJ/mol.'
 updated: '2026-12-26'
+correction_search: >-
+  CORRECTION SEARCH 2026-12-26: the Crossref record of 10.1016/j.ces.2011.12.001 has no updated-by; filter=updates:<doi> returns 0.
+  One web search on the title with erratum, corrigendum or correction found none. The publisher's page was not opened.

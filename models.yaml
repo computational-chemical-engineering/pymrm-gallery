@@ -11882,7 +11882,7 @@ models:
       back within half a kelvin). The page compares the time after a rich step until 2 % of the reductant passes: 21 <!-- claim: t2_gas_6 -->, 6 <!-- claim: t2_gas_8 --> and 5 <!-- claim: t2_gas_9 --> s in the gas
       measured behind a car, less than one second in the calculated curves, whose main rise comes within a few seconds of the measured one. Ten mixed cells in series with the
       same constants, or one cell with a faster reduction of the ceria and no diffusion resistance in the washcoat, hold it back for seconds at nearly the same fitness. On the lean side
-      all variants pass the oxidant later than measured. The gas velocity of the car runs was not found in the paper and is read from its calculated curves.
+      the variants with the printed oxygen store pass the oxidant later than measured. The gas velocity of the car runs was not found in the paper and is read from its calculated curves.
     section: I
     status: planned
     tier: T2

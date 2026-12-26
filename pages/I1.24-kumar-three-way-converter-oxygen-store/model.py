@@ -403,7 +403,7 @@ def feed_steps(t, x, gap=3.0, span=(15, 90)):
     """
     lo, hi = np.percentile(x, span)
     s = x - 0.5 * (lo + hi)
-    i = np.flatnonzero(s[:-1] * s[1:] < 0)
+    i = np.flatnonzero((s[:-1] < 0) != (s[1:] < 0))
     cross = t[i] + (t[i + 1] - t[i]) * s[i] / (s[i] - s[i + 1])
     out = {True: [], False: []}
     for tc, up in zip(cross, s[i + 1] > s[i]):
@@ -866,7 +866,8 @@ def predict(record, cells=10, constants=None, limit=0.02, t_step=None):
     ----------
     record : Record
         Feed, inlet temperature and gas velocity on an even time axis (0.2 s was used on the
-        page) that begins with at least 3 s of lean gas before its first rich step.
+        page) that begins with at least 3 s of lean gas before its first rich step. The run starts from
+        1500 s on the mean feed of the first seconds, so the store is taken as full there.
     cells : int
         Mixed cells in series; 1 is the model of the paper.
     constants : Constants, optional
@@ -908,7 +909,7 @@ def predict(record, cells=10, constants=None, limit=0.02, t_step=None):
 def measured_time(t, outlet, feed, background_window, limit=0.02, t_step=None):
     """Time to a slip limit in a measured record.
 
-    The background is the mean of ``outlet`` between the two times of ``background_window``,
+    ``outlet`` and ``feed`` are in the same unit. The background is the mean of ``outlet`` between the two times of ``background_window``,
     a stretch of lean gas in which the converter lets no reductant pass. Returns the time
     in s and the background; warns when the limit is less than three times the scatter of
     the signal there. The signal has to be the measured one, with its background still in it: a record from which the
@@ -921,6 +922,8 @@ def measured_time(t, outlet, feed, background_window, limit=0.02, t_step=None):
         raise ValueError("the background window holds fewer than five samples")
     if outlet.min() < 0 or feed.min() < 0:
         raise ValueError("a negative mole fraction (the signal is read with its background still in it; noise about zero of a record with the background subtracted is refused)")
+    if outlet.max() > 3 * feed.max():
+        raise ValueError("the outlet is more than three times the feed: are both in the same unit?")
     t_step = rich_step(t, feed, t_step)
     background = float(outlet[m].mean())
     if limit * np.percentile(feed, 90) < 3 * outlet[m].std():
