@@ -68,6 +68,17 @@ def check_slope(m, c_db=1.4):
         raise ValueError(f"m = {c_db:g} rho_p d_p u/u_mf = {np.max(m):.4g} is not below 2: eq 15 has no positive solution")
 
 
+def check_reading_a(p, who):
+    """Raise ``ValueError`` when ``p`` is a reading-E bed state (``bed_state(first_only=True)``).
+
+    The continuum limit and the pymrm model hold D_0 = Delta h_1 (1 - m/2) fixed and have no first compartment
+    of their own: they solve reading A only.
+    """
+    if "dh1" in p:
+        raise ValueError(f"{who} solves reading A only; this bed state is reading E (first_only=True). "
+                         "Pass bed_state(..., first_only=False) with dh1 = D_0/(1 - m/2) instead")
+
+
 # codehealth: allow params -- one condition, its u/u_mf and Delta h_1, two CHOSEN values (eps_mf, g) and the printed constants each break row reaches
 def bed_state(c, r, dh1=1.0, eps=EPS_MF, g=G, c11=11.0, cap=None, eq12_div=2.0, c_db=1.4, c_ub=0.711,
               first_only=False):
@@ -194,8 +205,9 @@ def integral(p, f, epsrel=1e-13):
 
 
 def x_continuum(p):
-    """Conversion of the continuum limit, 1 - exp(-int r dh/u), and the exponent."""
+    """Conversion of the continuum limit, 1 - exp(-int r dh/u), and the exponent (reading A only)."""
     check_slope(p["m"])
+    check_reading_a(p, "x_continuum")
     ln_c = -integral(p, lambda h: rate(p, h)) / p["u"]
     return -math.expm1(ln_c), ln_c
 
@@ -420,6 +432,7 @@ class ContinuumBed:
     # codehealth: allow params -- bed state, cells, u_e and four defect switches of this route
     def __init__(self, p, n, ue_rel=0.0, exchange_scale=1.0, exchange_asym=1.0, tvd=False, freeze_first=False):
         check_slope(p["m"])
+        check_reading_a(p, "ContinuumBed")
         self.p, self.tvd = p, tvd
         self.ue = ue_rel * p["umf"]
         self.vb, self.ve = p["u"] - self.ue, self.ue
@@ -561,6 +574,7 @@ def x_ue_bvp(p, ue_rel, tol=1e-9, exchange_scale=1.0, nodes=400):
         Conversion; raises unless the solver reports status 0.
     """
     check_slope(p["m"])
+    check_reading_a(p, "x_ue_bvp")
     ue = ue_rel * p["umf"]
     vb, k = p["u"] - ue, p["k"]
     Ltop = p["Ltop"]

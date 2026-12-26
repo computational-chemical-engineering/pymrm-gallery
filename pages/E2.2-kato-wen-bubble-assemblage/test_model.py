@@ -53,3 +53,12 @@ def test_slope_guard():
     c = dict(_pr()["cond"][S.TEST[0]]["val"])
     with pytest.raises(ValueError, match="m = 1.4 rho_p d_p u/u_mf"):
         M.bed_state(c, 2.0 / (1.4 * c["rho"] * c["dp"]))
+
+
+def test_continuum_refuses_reading_e():
+    """x_continuum and ContinuumBed solve reading A only: a reading-E bed state is refused, naming the reason."""
+    p = S.state(_pr(), S.C0, *S.TEST, first_only=True)
+    with pytest.raises(ValueError, match="reading A only"):
+        M.x_continuum(p)
+    with pytest.raises(ValueError, match="reading A only"):
+        M.ContinuumBed(p, 100)

@@ -32,14 +32,24 @@ acquisition:
     19.4, 25.6, 47.0; 4.4, 5.9, 7.3, 8.6).
   operator: "Claude Opus 5.5 (builder), 2026-12-17"
   estimated_error: "about 0.003 in x (one pixel of line centre plus the tick-calibration residual)"
+  procedure_3p0: >
+    The levels at Delta h_1 = 3.0 cm (columns x_level_3p0 and y_pixel_3p0) are read at the right end of the same
+    lines in the same way: the centre of the dark rows over the columns 850 to 870 px of the 300 dpi bitmap, just left
+    of the end of the line (line width 5 to 8 px), with the y calibration above (the ticks are on the left axis).
+    Each line is lower at the right end than at the left by 2 to 4.5 px (3 px = 0.005 in x). The x axis of the panel
+    is lower by 1 px over the same columns, so about 1 px of the fall (0.0017 in x) is the tilt of the scan; the
+    levels are not corrected for it.
+  estimated_error_3p0: "about 0.003 in x for a level; the change from 1.0 to 3.0 cm, a difference of two levels, about 0.006 and in addition the scan tilt of 0.0017"
 use: >
-  Reported only, beside the page's reading A and reading C conversions at Delta h_1 = 1.0 cm. Only the count of conditions at which reading A is nearer than reading E rests on it.
+  Reported only, beside the page's reading A and reading C conversions at Delta h_1 = 1.0 cm. Only the count of conditions at which reading A is nearer than reading E, and the count of conditions at which reading E is nearer for the change from 1.0 to 3.0 cm, rest on it.
 columns:
 - {name: panel, unit: "-", description: "upper (Lewis et al. conditions) or lower (Kobayashi et al. conditions)"}
 - {name: u_over_umf, unit: "-", description: "the line's printed label u/u_mf"}
 - {name: dh1_cm, unit: cm, description: "Delta h_1 at which the level is read (the left axis)"}
 - {name: x_level, unit: "-", description: "digitised conversion level"}
 - {name: y_pixel, unit: px, description: "line centre in the 300 dpi bitmap of the page"}
+- {name: x_level_3p0, unit: "-", description: "digitised conversion level of the same line at Delta h_1 = 3.0 cm (the right end of the line), method digitised"}
+- {name: y_pixel_3p0, unit: px, description: "line centre at the right end, in the 300 dpi bitmap of the page"}
 redistribution_basis: >
   Numerical values are facts, not protected by copyright (Feist, 1991); extraction for scientific research is
   covered by Art. 15n Auteurswet (DSM Art. 3). The figure image is not reproduced.

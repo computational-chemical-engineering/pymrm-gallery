@@ -1546,6 +1546,13 @@
       "min_margin": 0.004,
       "note": "Fig. 3 conditions at which reading A at 1.0 cm is nearer to the drawn level than reading E by more than the reading error 0.003, of 9; margin = smallest distance of any gain from 0.003"
     },
+    "fig3_n_change_nearer_E": {
+      "kind": "exact",
+      "value": 9,
+      "margin": 0.007999842553012282,
+      "min_margin": 0.004,
+      "note": "Fig. 3 conditions at which reading E's change of x over Delta h_1 = 1.0 to 3.0 cm is nearer to the drawn change than reading A's, at both ends of the reading error 0.008 of the drawn change, of 9; margin = smallest such gain"
+    },
     "fig7_n_nearer_A": {
       "kind": "exact",
       "value": 3,
@@ -1700,6 +1707,13 @@
       "min": 0.05,
       "basis": "chosen",
       "note": "continuum limit, 21-point grid; threshold fixed before the run (CHOSEN)"
+    },
+    "fixed_d0_change_max": {
+      "kind": "bound",
+      "value": 0.05844732720235368,
+      "max": 0.06,
+      "basis": "chosen",
+      "note": "reading E's cascade with D_0 held at 0, 1, 2 and 3 cm over Delta h_1 = 1.0 to 3.0 cm, nine conditions; threshold fixed before the run (CHOSEN)"
     },
     "a_staging_over_spread_max": {
       "kind": "bound",
@@ -4037,6 +4051,11 @@
       "plug-flow compartments, exp(-R_n)",
       "Fig. 3: every digitised level read 0.06 too high"
     ],
+    "fig3_n_change_nearer_E": [
+      "eq 14: F_0 = 110/D_B (interchange x 10)",
+      "eq 7: coefficient 1.4 read 2.8",
+      "Fig. 3: every digitised level at 3.0 cm read 0.10 too low"
+    ],
     "fig7_n_nearer_A": [
       "eq 7: coefficient 1.4 read 2.8",
       "Fig. 7: every digitised point read 0.15 too high"
@@ -4113,6 +4132,14 @@
     "q_spread21_min": [
       "eq 14: F_0 = 110/D_B (interchange x 10)",
       "eq 7: coefficient 1.4 read 2.8"
+    ],
+    "fixed_d0_change_max": [
+      "eq 7: coefficient 1.4 read 2.8",
+      "eq 12 without the 2",
+      "F_on on the bubble phase (bubble plus cloud), not on the bubble",
+      "compartments twice the bubble diameter (s = 0.5)",
+      "plug-flow compartments, exp(-R_n)",
+      "Fixed D_0 study: D_0 tied to the first compartment"
     ],
     "a_staging_over_spread_max": [
       "eq 14: F_0 = 110/D_B (interchange x 10)",
@@ -4223,7 +4250,7 @@
     ]
   },
   "rows": {
-    "defined": 27,
-    "recorded": 27
+    "defined": 29,
+    "recorded": 29
   }
 }
