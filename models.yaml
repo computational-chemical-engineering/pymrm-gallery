@@ -9925,8 +9925,9 @@ models:
       in one Newton system and tests the paper's times with a one-line vanadium balance derived on the page. With the drawn
       charge times and a start at 5 % state of charge the balance meets the discharge times the paper draws at 10 A and 1, 2 and
       3 mL/s within 1.1 %. Eq. 34 of the paper allows one charge time for one state of charge where the paper prints three for
-      three porosities. The contour maps
-      also give the rate constant of the negative electrode.
+      three porosities. With the printed specific area, the simulated contour maps contain a rate constant between
+      2.85 <!-- claim: c10_k_min --> and 3.07 <!-- claim: c10_k_max --> (in 1e-9 m/s) in the negative electrode, where
+      Table 4 of the paper prints 1.75e-7 m/s.
     section: J
     status: published
     page: pages/J3.10-shah-vanadium-flow-battery/
