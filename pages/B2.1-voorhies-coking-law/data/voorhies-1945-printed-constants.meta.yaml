@@ -27,7 +27,7 @@ notes:
   fit_test_label: >
     Eqs. (1), (2), (3), (6), (7) are the AUTHOR'S fits to figure-only data
     (Figs. 1, 3, 5); their coefficients and exponents are transcribed and
-    cannot be refit from anything printed. Eq. (5) is printed algebra, checked
+    cannot be refit from a printed table. Eq. (5) is printed algebra, checked
     exactly. The doubling claim is the author's reading of Table I via Fig. 2,
     so testing it against Table I is a goodness-of-fit check, not validation.
 redistribution_basis: >

@@ -2,15 +2,15 @@
 
 **In fixed-bed catalytic cracking, the carbon left on the catalyst after a given time is
 nearly independent of how fast the oil is fed. In Voorhies' two tables, at a two-hour period,
-the feed-rate exponent of carbon on catalyst is +0.022 <!-- claim: m_cat_tableI_withT --> ± 0.022 <!-- claim: m_cat_tableI_withT_se -->
-(one standard error, 32 <!-- claim: n_rows_tableI --> runs) for a gas oil over a twofold range of feed rate, with temperature
-allowed for, and -0.042 <!-- claim: m_cat_tableII_pooled --> ± 0.029 <!-- claim: m_cat_tableII_pooled_se --> (one standard error, 8 <!-- claim: n_rows_tableII --> runs)
-for two pure compounds over a fourfold range; a deposit that followed the oil passed, at the
-paper's own time exponent, would give 0.44 <!-- claim: n_eq2 -->. With time the carbon grows as a power, with printed
-exponents of 0.41 <!-- claim: n_eq1 --> and 0.44 <!-- claim: n_eq2 --> in fixed beds and 0.38 <!-- claim: n_printed_min --> and 0.53 <!-- claim: n_printed_max --> in fluid
-cracking, that this page quotes and does not test. Two fixed-bed studies in the paper differ by
-a factor 1.82 <!-- claim: A_campaign_gap_ratio --> in the deposit at the same nominal conditions, and the paper does not say why.
-Fit both constants to your own unit, over the times you need.**
+twice the feed rate changes it by at most about 10 <!-- claim: feed_doubling_change_max_pct --> %; a deposit that followed the oil passed
+would grow by about 36 <!-- claim: feed_doubling_change_following_oil_pct --> % at the paper's own time exponent of 0.44 <!-- claim: n_eq2 -->.** With temperature allowed
+for, the exponent of the feed rate is +0.095 <!-- claim: m_cat_natural_withT --> ± 0.020 <!-- claim: m_cat_natural_withT_se --> on the natural and -0.029 <!-- claim: m_cat_synthetic_withT --> ± 0.027 <!-- claim: m_cat_synthetic_withT_se --> on the
+synthetic catalyst for a gas oil over a twofold range (one standard error, 16 <!-- claim: n_rows_catalyst_min --> runs each), and
+-0.042 <!-- claim: m_cat_tableII_pooled --> ± 0.029 <!-- claim: m_cat_tableII_pooled_se --> for two pure compounds over a fourfold range (8 <!-- claim: n_rows_tableII --> runs). With time the carbon
+grows as a power, with printed exponents of 0.41 <!-- claim: n_eq1 --> and 0.44 <!-- claim: n_eq2 --> in fixed beds and 0.38 <!-- claim: n_printed_min --> and 0.53 <!-- claim: n_printed_max --> in
+fluid cracking, that this page quotes and does not test. Two fixed-bed studies in the paper
+differ by a factor 1.82 <!-- claim: A_campaign_gap_ratio --> in the deposit at the same nominal conditions, and the paper does not
+say why. Fit both constants to your own unit, over the times you need.
 
 **Catalog ID:** `B2.1` · **Section:** B · **Tier:** T0 · **Priority:** P1 ·
 **Structures:** `S1` · **Data tier:** 2 (tables printed in the paper, the
@@ -19,14 +19,13 @@ author's own laboratory measurements)
 Reproduces Alexis Voorhies, Jr., "Carbon Formation in Catalytic Cracking",
 *Industrial & Engineering Chemistry* **37**(4) 318–322 (1945),
 doi:10.1021/ie50424a010, the origin of $C_c = A\,\theta^n$, the empirical law
-every time-on-stream deactivation model descends from. The paper's sharper,
+for coke on catalyst against time on stream. The paper's sharper,
 non-obvious claim is the one this page tests: carbon on catalyst at a given
 residence time is, "within limits, independent of the hydrocarbon feed rate".
 
 Built from the 300 ppi CCITT-G4 scan; every numeral read from cropped
 native-resolution renders at digit scale (the exponents $n$ and coefficients
-$A$ *are* the case). The by-line prints "ALEXIS VOORHIES, JR.", the Jr. the
-catalogue omits is carried here. **No figure was digitised**: Figs. 1, 3, 4, 5
+$A$ *are* the case). **No figure was digitised**: Figs. 1, 3, 4, 5
 are figure-only and out of scope, so the time exponent $n$ enters only as the
 author's printed fit and is *never tested against data on this page* (Tables I
 and II sit at a single $\theta$).
@@ -43,9 +42,10 @@ and II sit at a single $\theta$).
   intercept for every group: Table II gives -0.042 <!-- claim: m_cat_tableII_pooled -->
   ± 0.029 <!-- claim: m_cat_tableII_pooled_se -->; Table I gives -0.050 <!-- claim: m_cat_tableI_pooled -->
   ± 0.018 <!-- claim: m_cat_tableI_pooled_se -->, which is not exactly zero, and
-  +0.022 <!-- claim: m_cat_tableI_withT --> ± 0.022 <!-- claim: m_cat_tableI_withT_se -->
   once one temperature coefficient inside the blocks is allowed for (the
-  temperature varies within a block and correlates with the feed rate). The paper's claim is at
+  temperature varies within a block and correlates with the feed rate) it is
+  +0.095 <!-- claim: m_cat_natural_withT --> ± 0.020 <!-- claim: m_cat_natural_withT_se --> on the natural and
+  -0.029 <!-- claim: m_cat_synthetic_withT --> ± 0.027 <!-- claim: m_cat_synthetic_withT_se --> on the synthetic catalyst. The paper's claim is at
   fixed temperature, so the second fit is its test. Every fit
   is tens of standard errors from +1 (the smallest distance, 35 <!-- claim: m_cat_pooled_from_one_se_min -->, is Table II's). A
   fairer competitor lets the deposit follow the oil passed with the paper's own time exponent,
@@ -56,21 +56,24 @@ and II sit at a single $\theta$).
   4.8 <!-- claim: m_cat_closer_to_zero_than_n_ratio_min -->. The standard
   error exceeds the rounding floor of the table in 8 <!-- claim: groups_se_exceeds_floor -->
   of the ten groups, so the floor is the resolution of the print, not the error bar of
-  a slope. Verdict: a feed-rate exponent at most about a tenth in size (95 % intervals:
-  -0.12 <!-- claim: m_cat_tableII_pooled_ci95_low --> to +0.03 <!-- claim: m_cat_tableII_pooled_ci95_high --> on Table II,
-  -0.02 <!-- claim: m_cat_tableI_withT_ci95_low --> to +0.07 <!-- claim: m_cat_tableI_withT_ci95_high --> on Table I with temperature), incompatible with
-  +1, indistinguishable from 0 once temperature is accounted for, and not "proved
-  exactly zero".
+  a slope. Verdict: a feed-rate exponent of at most about 0.14 <!-- claim: m_cat_ci95_abs_max --> in size (95 % intervals:
+  -0.12 <!-- claim: m_cat_tableII_pooled_ci95_low --> to +0.03 <!-- claim: m_cat_tableII_pooled_ci95_high --> on Table II, and with temperature
+  +0.05 <!-- claim: m_cat_natural_withT_ci95_low --> to +0.14 <!-- claim: m_cat_natural_withT_ci95_high --> on the natural and
+  -0.09 <!-- claim: m_cat_synthetic_withT_ci95_low --> to +0.03 <!-- claim: m_cat_synthetic_withT_ci95_high --> on the synthetic catalyst of Table I), incompatible with
+  +1, and not "proved exactly zero". The pooled Table I value with temperature, +0.022 <!-- claim: m_cat_tableI_withT --> ± 0.022 <!-- claim: m_cat_tableI_withT_se -->,
+  is the average of two catalysts that differ by 3.7 <!-- claim: m_cat_catalyst_gap_over_se --> standard errors. The value of the natural catalyst depends on the
+  temperature coefficient: with the slope between its four block means it is
+  +0.038 <!-- claim: m_cat_natural_blockT --> ± 0.016 <!-- claim: m_cat_natural_blockT_se -->.
 - **The two carbon columns are one measurement, so each table carries one
-  test, not two.** The implied catalyst-to-oil ratio
+  test, not two.** The implied oil-to-catalyst density ratio
   $C_c/(C_f\,U\,\theta/60)$ is constant within every group to a worst-group CV of
   2.9 <!-- claim: WU_within_group_cv_max_pct --> %, at the 2-significant-figure rounding floor
   (a half-digit allowance of up to 5.9 <!-- claim: WU_half_digit_allowance_max_pct --> %
-  in the worst row), consistent with both columns being computed from the single printed
+  in the worst row from the two carbon cells alone; the rounding of the feed rate adds more), consistent with both columns being computed from the single printed
   carbon determination (combustion of the discharged catalyst). The identity doubles as
-  a per-row transcription guard, recovers a ratio the paper never prints for these units
+  a coarse transcription check on the feed rate and the carbon columns, recovers a ratio the paper never prints for these units
   (per-system means 0.86 <!-- claim: WU_implied_cetane --> to 1.09 <!-- claim: WU_implied_synthetic -->,
-  not the value printed for the paper's other fixed-bed study, that of eqs. (2) to (5)), and surfaces a drift of that
+  not the value printed for another fixed-bed study in the paper, that of eqs. (2) to (5)), and surfaces a drift of that
   ratio across the temperature blocks of 7.9 <!-- claim: WU_block_drift_natural_pct --> %
   (natural) and 8.7 <!-- claim: WU_block_drift_synthetic_pct --> % (synthetic), 4.6 <!-- claim: WU_block_drift_natural_over_se -->
   and 9.1 <!-- claim: WU_block_drift_synthetic_over_se --> standard errors of the within-block
@@ -89,10 +92,10 @@ and II sit at a single $\theta$).
   of the 10 <!-- claim: eq5_last_digit_alternatives_total --> last-digit ±1 alternatives still round to it)
   and rest on the digit-scale crops, which were read independently twice, at transcription and
   at verification, in agreement. Bonus exact object: the chain implies instantaneous
-  conversion = 0.809 <!-- claim: inst_over_avg_conversion --> × the period average, everywhere.
+  conversion = 0.809 <!-- claim: inst_over_avg_conversion --> × the period average wherever eq. (5) holds; at very short times eq. (5) gives more than 100 %, so it is not to be used there.
 - **"Doubles per 190–200 °F" measured per catalyst, with standard errors** (goodness of fit,
   the claim was derived from Table I): natural 205.6 <!-- claim: doubling_dT_natural_F -->
-  ± 7.1 <!-- claim: doubling_dT_natural_se_F --> °F, which is 0.8 <!-- claim: doubling_natural_vs_band_high_se -->
+  ± 7.1 <!-- claim: doubling_dT_natural_se_F --> °F (on its four block means 205.4 <!-- claim: doubling_dT_natural_blockmean_F --> ± 13.7 <!-- claim: doubling_dT_natural_blockmean_se_F --> °F; its rows also reject the straight line, quadratic term +2.5 <!-- claim: doubling_quadratic_t_natural --> standard errors), which is 0.8 <!-- claim: doubling_natural_vs_band_high_se -->
   standard errors from the band's upper end, so Table I does not contradict the band for the
   natural catalyst; synthetic 175.8 <!-- claim: doubling_dT_synthetic_F -->
   ± 4.8 <!-- claim: doubling_dT_synthetic_se_F --> °F, -3.0 <!-- claim: doubling_synthetic_vs_band_low_se -->
@@ -142,21 +145,34 @@ labels appear in the notebook, `meta.yaml`, and the data sidecars.
 - 2026-11-04: "The implied-$W/U$ temperature drift (~5–8 % down across blocks) is unexplained." understated the drift: it is 7.9 <!-- claim: WU_block_drift_natural_pct --> % for the natural and 8.7 <!-- claim: WU_block_drift_synthetic_pct --> % for the synthetic catalyst.
 - 2026-12-22: "**$A$ is local, $n$ is portable, measured from the paper's own two campaigns**" was wrong. The campaigns differ by a factor 1.82 <!-- claim: A_campaign_gap_ratio --> in the deposit at one residence time, which cannot be assigned to $A$ or to $n$.
 - 2026-12-22: "the doubling claim with standard errors that show it holds for the natural catalyst and not for the synthetic one" was wrong for the synthetic catalyst: it is -1.5 <!-- claim: doubling_synthetic_vs_band_low_blockmean_se --> standard errors from the band's lower end on its four block means, so Table I, with the per cent as printed, contradicts the band for neither catalyst. Read as per cent of the coked catalyst, the synthetic one is -4.4 <!-- claim: doubling_synthetic_vs_band_blockmean_clean_basis_se --> standard errors away, below the band.
-- 2026-12-22: "not the value printed for the fluid-derivation unit" was wrong: the printed density ratio belongs to the paper's other fixed-bed study, that of eqs. (2) to (5), and not to fluid cracking.
+- 2026-12-22: "not the value printed for the fluid-derivation unit" was wrong: the printed density ratio belongs to another fixed-bed study in the paper, that of eqs. (2) to (5), and not to fluid cracking.
 - 2026-12-22: "implies that the run's measured carbon on feed was" was wrong: 1.89 <!-- claim: faulty_point_implied_Cf_wtpct --> wt % is the carbon yield the correlations predict for the flagged run at the conversion eq. (5) predicts, not a measurement.
 - 2026-12-22: "a feed-rate exponent of a few hundredths at most" was too narrow: the 95 % intervals reach -0.12 <!-- claim: m_cat_tableII_pooled_ci95_low --> on Table II and +0.07 <!-- claim: m_cat_tableI_withT_ci95_high --> on Table I with temperature.
 - 2026-12-22: "only the unit and the catalyst batch differ" was wrong: the carbon was also measured differently, the implied catalyst densities differ, and the paper does not say whether the oil or the unit was the same.
 - 2026-12-22: "a quantitative $n = 0.5$ does not" was wrong: the printed exponents carry no error bars, so they do not exclude it.
+- 2026-12-26: "indistinguishable from 0 once temperature is accounted for" was wrong for the natural catalyst. With temperature allowed for, its feed-rate exponent is +0.095 <!-- claim: m_cat_natural_withT --> ± 0.020 <!-- claim: m_cat_natural_withT_se -->, and its 95 % interval reaches +0.14 <!-- claim: m_cat_natural_withT_ci95_high -->; only the synthetic catalyst, -0.029 <!-- claim: m_cat_synthetic_withT --> ± 0.027 <!-- claim: m_cat_synthetic_withT_se -->, cannot be told from 0. The pooled Table I value, +0.022 <!-- claim: m_cat_tableI_withT --> ± 0.022 <!-- claim: m_cat_tableI_withT_se -->, is the average of two catalysts that differ.
+- 2026-12-26: "at most about a tenth in size" was too narrow: the largest end of the 95 % intervals is +0.14 <!-- claim: m_cat_ci95_abs_max -->.
+- 2026-12-26: "The identity doubles as a per-row transcription guard" was wrong. It sees the feed rate and the two carbon columns coarsely, not the temperature, and a misread last digit of a carbon cell stays inside the scatter of its block.
+- 2026-12-26: "re-verifies the transcription automatically if you edit them" was wrong: an edited cell does not stop the run, and a wrong temperature or last digit is not seen. The advice is to read the printed ratios and each changed cell again in the paper.
+- 2026-12-26: "the empirical law every time-on-stream deactivation model descends from" was wrong. The page showed no such descent, and the Froment-Bischoff model of `B2.2` computes the carbon from reaction rates and makes the activity a function of it.
+- 2026-12-26: "the sharpest printed test of the claim" was wrong for Table II: its standard error, 0.029 <!-- claim: m_cat_tableII_pooled_se -->, is the larger of the two tables, and the claim that no other range of the paper is as wide was wrong too, because Fig. 1 also covers a fourfold range.
+- 2026-12-26: "The paper's fixed-bed material comes from two distinct experimental campaigns" was wrong. The paper has West Texas gas oil on natural catalyst (Fig. 1), East Texas gas oil on synthetic catalyst (Fig. 1), Table I, Table II and a semiplant unit with four beds.
+- 2026-12-26: "The five fitted $(A,n)$ pairs" was wrong: the paper prints four, eqs. (1), (2), (6) and (7).
+- 2026-12-26: "the Jr. the catalogue omits is carried here" was wrong: the catalogue prints "Voorhies, A. Jr.". The remark that "pressure was not a variable in the data presented here" is on p. 318, not p. 319.
+- 2026-12-26: "The implied catalyst-to-oil ratio" was wrong. $C_c/(C_f\,U\,\theta/60)$ is the oil-to-catalyst density ratio $D_o/D_c$ of eq. (4); the paper's catalyst-to-oil weight ratio is $C_f/C_c$ and falls as the feed rate rises.
+- 2026-12-26: The half-digit allowance of up to 5.9 <!-- claim: WU_half_digit_allowance_max_pct --> % in the worst row left out the feed rate, which is printed with one decimal and adds to the allowance of every row, and "mildly disfavours the synthetic 1.1" was too strong: a printed feed rate stands for a range, and the identity does not speak against the printed value.
+- 2026-12-26: "so the table does not contradict the band for it" rested on a standard error that is too small for the natural catalyst: its rows reject the straight line too (quadratic term +2.5 <!-- claim: doubling_quadratic_t_natural --> standard errors), and on its four block means the interval is 205.4 <!-- claim: doubling_dT_natural_blockmean_F --> ± 13.7 <!-- claim: doubling_dT_natural_blockmean_se_F --> °F, 0.4 <!-- claim: doubling_natural_vs_band_blockmean_se --> standard errors from the band's upper end, so the band is still not contradicted.
+- 2026-12-26: "× the period average, everywhere" was wrong: eq. (5) gives more than 100 % at very short times, so it is not to be used there.
 
 ## Files
 
 - `index.py`, `index.ipynb`: the page, as a jupytext pair; edit `index.py`. Runs in
   about 12 seconds.
 - `data/voorhies-1945-tableI.csv`, `-tableII.csv`: the two printed tables,
-  with per-cell provenance and the glyph notes (the two `1.1` v/v/hr readings)
+  with their source and the glyph notes (the two `1.1` v/v/hr readings)
   in the sidecars.
 - `data/voorhies-1945-printed-constants.csv`: every printed constant and
-  quantitative prose claim, with locations.
+  quantitative claim that this page uses, with locations.
 - `agreement.json`: every number the page states, written by its Claims cell and
   checked by CI; every claim is failed by at least one row of the break table, or is
   named structural there.
@@ -164,4 +180,4 @@ labels appear in the notebook, `meta.yaml`, and the data sidecars.
 
 Cross-page: loads `froment-bischoff-1961-printed-claims.csv` from `B2.2` only
 to reconcile the quoted exponent range (checked equal to this page's min and max;
-no borrowed number reaches any reported result).
+no number from that file reaches any reported result).
