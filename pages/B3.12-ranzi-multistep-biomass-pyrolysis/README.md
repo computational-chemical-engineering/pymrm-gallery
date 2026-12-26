@@ -5,7 +5,7 @@ The 29-reaction scheme of Ranzi, Debiagi and Frassoldati (2017, "Note I") for th
 - **Structures:** `S1` (batch sample, ordinary differential equations in time)
 - **Reference:** E. Ranzi, P. E. A. Debiagi and A. Frassoldati, ACS Sustainable Chem. Eng. 5(4), 2867-2881 (2017), doi `10.1021/acssuschemeng.6b03096` (journal page = PDF page + 2866), with its Supporting Information. Added terms from the Supporting Information of Corbetta et al. (2014), Energy Fuels 28, 3884-3898, and of Debiagi et al. (2015), Energy Fuels 29, 6544-6555, and from the 2018 scheme (Debiagi et al., J. Anal. Appl. Pyrolysis 134, 326-335) as reprinted in the report ORNL/TM-2021/2335.
 - **Data:** reaction tables and Table 2, transcribed (tiers 2 and 3); calculated lines of Figs. 7, 8, 10, 12 and 14, DIGITISED (tier 4); independent check values. Each file has a provenance sidecar.
-- **Status:** planned in `models.yaml` (set to published at publication)
+- **Status:** published in `models.yaml`
 - **Runtime:** see `meta.yaml` `runtime_seconds`
 
 ## Finding

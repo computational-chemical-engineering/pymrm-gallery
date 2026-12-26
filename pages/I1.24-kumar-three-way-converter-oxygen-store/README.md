@@ -5,7 +5,7 @@ Kumar et al. (2012) describe a three-way catalytic converter with oxygen stored 
 - **Structures:** `S4` (transient plug flow), `S5` (heat balances), `S7` (gas and washcoat coupled)
 - **Reference:** P. Kumar, I. Makki, J. Kerns, K. Grigoriadis, M. Franchek and V. Balakotaiah, Chem. Eng. Sci. 73, 373-387 (2012), doi `10.1016/j.ces.2011.12.001` (journal page = PDF page + 372).
 - **Data:** Figs. 3, 5 to 9 and 13, DIGITISED from the vector paths of the PDF (tier 4): measured gas and the authors' calculated curves; independent check values; one set of constants from an offline search. Each file has a provenance sidecar.
-- **Status:** planned in `models.yaml` (set to published at publication)
+- **Status:** published in `models.yaml`
 - **Runtime:** see `meta.yaml` `runtime_seconds`
 
 ## Finding

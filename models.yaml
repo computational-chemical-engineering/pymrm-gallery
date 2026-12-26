@@ -1139,6 +1139,8 @@ models:
       - A2.8
       - D1.2
       - A2.10
+      - H1.14
+      - I1.24
     note: >
       ONE FITTED NUMBER, and the page is built around what it is worth. E14.4 fits N
       from exactly two numbers - the difference of two means and the difference of two
@@ -4240,7 +4242,7 @@ models:
     note: >
       Read in full from the page images (300 ppi). The temperature histories, the particle size in micrometres and the
       coal density and thermal conductivity are not printed; the histories are recovered from Fig. 6, one heating time per curve.
-    related: [B3.9, B3.1, C1.5, B3.14]
+    related: [B3.9, B3.1, C1.5, B3.14, B3.12]
 
   - id: B3.9
     slug: competing-paths-wood-pyrolysis
@@ -4287,7 +4289,7 @@ models:
     predicts: [isothermal char, tar and gas selectivity of competing first-order paths, char yield under a heat-up and the heating rate that brings it below a threshold, consistency of printed global and path constants, effect of an active-intermediate step on char yield]
     pymrm_api: [newton, checks.find_roots, checks.observed_orders]
     data: {tier: 2, method: table, status: complete, note: "Tables 1 and 2 transcribed; six values of the [97] lines of Figs. 3 and 4 read from the page images"}
-    related: [B3.7, B3.8, C1.5, B3.1, C2.27, B3.14]
+    related: [B3.7, B3.8, C1.5, B3.1, C2.27, B3.14, B3.12]
 
   - id: B3.10
     slug: oxygen-carrier-reduction
@@ -4331,7 +4333,8 @@ models:
       with two rate constants of the 2015 scheme, which does not show how the table was made. No yield is compared with a measurement. For new work take a version that is
       printed complete, such as the 2018 scheme of the same group (Debiagi et al., 2018), and check the element balance of every reaction.
     section: B
-    status: planned
+    status: published
+    page: pages/B3.12-ranzi-multistep-biomass-pyrolysis/
     tier: T1
     priority: P1
     structures: [S1]
@@ -4765,7 +4768,7 @@ models:
     predicts: [order and rate constant of an n-th order batch law with their uncertainty, activation energy and its correlation with the prefactor, temperature rise that doubles a rate, apparent activation energy of an Arrhenius law with a T^m prefactor]
     pymrm_api: [construct_convflux_upwind, construct_div, compute_boundary_values, NumJac, newton, observed_orders, residual_check]
     data: {tier: 4, method: table, status: complete}
-    related: [C1.1, C1.2, C1.3, C2.8, C2.27, B3.14]
+    related: [C1.1, C1.2, C1.3, C2.8, C2.27, B3.14, B3.12]
 
   - id: C2.1
     slug: xu-froment-smr
@@ -4944,7 +4947,7 @@ models:
       activation energies of I1.2 (Oh and Cavendish) are checked to be these,
       unit-converted at face value.
     page: pages/C2.13-voltz-co-propylene-oxidation/
-    related: [I1.2, C1.1, C2.1, C2.10, C2.15]
+    related: [I1.2, C1.1, C2.1, C2.10, C2.15, I1.24]
 
   - id: C2.14
     slug: bos-methanol-olefins-solids-staging
@@ -8206,7 +8209,8 @@ models:
       from a batch time, raises it with the measured current, gives the range of the highest mean current that a run allows, compares
       mixed channels with plug flow, and shows what a voltage step can and cannot tell.
     section: H
-    status: planned
+    status: published
+    page: pages/H1.14-ortiz-brackish-water-electrodialysis/
     tier: T2
     priority: P2
     structures: [S1, S2, S10]
@@ -8277,7 +8281,7 @@ models:
       doi: 10.1002/aic.690440607
     pymrm_api: [construct_convflux_upwind, construct_div, ConvFluxTVD, newton, construct_coefficient_matrix, checks.find_roots]
     data: {tier: 2, method: table, status: complete}
-    related: [H1.4, H1.5, H1.7, H1.8]
+    related: [H1.4, H1.5, H1.7, H1.8, H1.14]
 
   - id: I1.2
     slug: catalytic-converter-lightoff
@@ -8305,7 +8309,7 @@ models:
       container: "I&EC Product Research and Development 21(1) 29–37"
       doi: 10.1021/i300005a006
     data: {tier: 6, method: table, status: complete}
-    related: [I1.1, C2.13, D2.2, I1.21]
+    related: [I1.1, C2.13, D2.2, I1.21, I1.24]
 
   - id: I1.3
     slug: heck-wei-katzer-monolith
@@ -8357,7 +8361,7 @@ models:
       container: "AIChE Journal 22(3) 477-484"
       doi: 10.1002/aic.690220310
     data: {tier: 6, method: table, status: complete}
-    related: [I1.2, A3.15, C2.1, D2.2, J6.8, I1.11, I1.21]
+    related: [I1.2, A3.15, C2.1, D2.2, J6.8, I1.11, I1.21, I1.24]
 
   - id: I1.4
     slug: groppi-tronconi-honeycomb-conductivity
@@ -10102,7 +10106,7 @@ models:
     predicts: [capacity against cycle number for three membranes, the level at which crossover loss stops or its absence, vanadium totals of the two tanks, capacity loss by gassing at a given current efficiency]
     pymrm_api: [BlockLayout, newton, checks.check_jacobian, checks.observed_orders, checks.find_roots]
     data: {tier: 6, method: digitised, status: complete, note: "The paper's own simulated curves, read from the vector paths of the PDF"}
-    related: [J3.10, J3.18, J1.11, D3.10]
+    related: [J3.10, J3.18, J1.11, D3.10, H1.14]
 
   - id: J3.20
     slug: lipf6-electrolyte-transport-properties
@@ -10344,7 +10348,7 @@ models:
     note: >
       Read in full from the page images (300 ppi), with the authors' Comment (doi 10.1149/2.0601610jes). The equilibrium
       potentials are printed only as curves; the conductivity against concentration, the grid and the time step are not printed.
-    related: [J3.10, J3.32, J3.4, J3.31]
+    related: [J3.10, J3.32, J3.4, J3.31, H1.14]
 
   - id: J3.27
     slug: zhu-sofc-anode-elementary-chemistry
@@ -10450,7 +10454,7 @@ models:
     predicts: [cell voltage at a given current, temperature and current density along the cell, voltage and outlet temperature of an aged stack against a cell held at fixed temperature]
     pymrm_api: [construct_convflux_upwind, construct_grad, construct_div, NumJac, newton, checks.observed_orders, checks.check_jacobian, checks.find_roots]
     data: {tier: 6, method: digitised, status: complete}
-    related: [J3.8, J3.9, J3.27, J3.1, D3.8]
+    related: [J3.8, J3.9, J3.27, J3.1, D3.8, H1.14]
 
   - id: J4.1
     slug: monod
@@ -11970,7 +11974,7 @@ models:
     note: >
       Read in full from the page images (300 ppi). Channel diameter, washcoat density, gas diffusivity and film coefficient are not printed: the first three are chosen, the Sherwood number is
       that of the group's 2008 paper. The flow is counted at 0 C, which comes closer to the drawn lines of Fig. 11 than 25 C.
-    related: [I1.2, I1.3, I1.9, D3.11]
+    related: [I1.2, I1.3, I1.9, D3.11, I1.24]
 
   - id: I1.24
     slug: kumar-three-way-converter-oxygen-store
@@ -11982,7 +11986,8 @@ models:
       same constants, or one cell with a faster reduction of the ceria and no diffusion resistance in the washcoat, hold it back for seconds at nearly the same fitness. On the lean side
       the variants with the printed oxygen store pass the oxidant later than measured. The gas velocity of the car runs was not found in the paper and is read from its calculated curves.
     section: I
-    status: planned
+    status: published
+    page: pages/I1.24-kumar-three-way-converter-oxygen-store/
     tier: T2
     priority: P2
     structures: [S4, S5, S7]
@@ -11997,7 +12002,7 @@ models:
       - time after a rich step until the reductant slip reaches a limit
       - oxidation state at which the reductant slip reaches a limit
     pymrm_api: [ConvFluxTVD, construct_div, NumJac, newton, clip_approach, checks.check_jacobian, checks.observed_orders, checks.find_roots]
-    data: {tier: 4, method: digitised, status: placeholder}
+    data: {tier: 4, method: digitised, status: complete}
     related: [I1.21, I1.2, I1.3, A2.4, C2.13]
 
   - id: H1.3
@@ -12028,4 +12033,4 @@ models:
                 NumJac, newton, checks.find_roots, checks.observed_orders]
     data: {tier: 6, method: table, status: complete}
     page: pages/H1.3-pd-membrane-concentration-polarisation/
-    related: [H1.1, H1.4, H1.7, A2.6, A2.3, I1.22]
+    related: [H1.1, H1.4, H1.7, A2.6, A2.3, I1.22, H1.14]

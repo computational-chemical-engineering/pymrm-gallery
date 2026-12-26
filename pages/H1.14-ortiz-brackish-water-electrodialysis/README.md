@@ -5,7 +5,7 @@ Electrodialysis takes salt out of water with an electric current that runs throu
 - **Structures:** `S1` (tanks in time), `S2` (plug flow along the channel), `S10` (one voltage, a local current that follows from an algebraic balance)
 - **Reference:** J. M. Ortiz, J. A. Sotoca, E. Expósito, F. Gallud, V. García-García, V. Montiel and A. Aldaz, J. Membr. Sci. 252, 65-75 (2005), doi `10.1016/j.memsci.2004.11.021` (journal page = PDF page + 64). Plug flow, the lower bounds, the open channel and the voltage step are the page's own; no search for other derivations of the bounds was made.
 - **Data:** Table 2; Figs. 5 and 6, DIGITISED (tier 4): measured symbols and drawn model lines; the symbols on an axis, among them the starting waters, in a file of their own; independent check values. Each file has a provenance sidecar.
-- **Status:** planned in `models.yaml` (set to published at publication)
+- **Status:** published in `models.yaml`
 - **Runtime:** see `meta.yaml` `runtime_seconds`
 
 ## Finding
