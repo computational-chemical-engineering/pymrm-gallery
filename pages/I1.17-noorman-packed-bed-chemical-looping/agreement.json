@@ -365,12 +365,12 @@
     },
     "rise_fitted_min": {
       "kind": "value",
-      "value": 122.82786337438623,
+      "value": 112.8521158788051,
       "rtol": 0.002
     },
     "rise_fitted_max": {
       "kind": "value",
-      "value": 165.5526813011017,
+      "value": 151.77723797971555,
       "rtol": 0.002
     },
     "scan_cases": {
@@ -427,6 +427,10 @@
     "scan_after_loss_n": {
       "kind": "exact",
       "value": 18
+    },
+    "scan_before_loss_n": {
+      "kind": "exact",
+      "value": 5
     },
     "scan_after_drop_max": {
       "kind": "value",
@@ -497,12 +501,12 @@
     },
     "mix_half_min": {
       "kind": "value",
-      "value": 62.18575429438845,
+      "value": 62.18575429439178,
       "rtol": 0.03
     },
     "mix_half_max": {
       "kind": "value",
-      "value": 72.11227095453476,
+      "value": 72.11227095453533,
       "rtol": 0.03
     },
     "c1_fig8": {
@@ -573,7 +577,7 @@
     },
     "c14_grid": {
       "kind": "bound",
-      "value": 0.5147229652548191,
+      "value": 0.5147229652548759,
       "max": 0.7,
       "basis": "chosen",
       "note": "points, gain on 50 against 100 cells"
@@ -623,7 +627,7 @@
     },
     "scan_live_gap": {
       "kind": "bound",
-      "value": 0.45914505868589117,
+      "value": 0.45914505868587696,
       "max": 0.7,
       "basis": "chosen",
       "note": "points, 50 cells now against the stored 100 cells, limit of c14"
@@ -652,7 +656,7 @@
     },
     "cause_rate_T": {
       "kind": "bound",
-      "value": 1.048342693412634,
+      "value": 1.048342693412633,
       "min": 0.7,
       "max": 1.4,
       "basis": "chosen",
@@ -660,7 +664,7 @@
     },
     "cause_oxide": {
       "kind": "bound",
-      "value": 0.11957966892367335,
+      "value": 0.11957966892362713,
       "max": 0.33,
       "basis": "chosen",
       "note": "part of the gain when only the temperature is mixed"
@@ -738,6 +742,15 @@
     ],
     "scan_after_loss_n": [
       "18"
+    ],
+    "scan_before_loss_n": [
+      "5"
+    ],
+    "scan_gain_min": [
+      "1.6"
+    ],
+    "scan_gain_max": [
+      "19"
     ],
     "scan_after_drop_max": [
       "7.5"
@@ -1164,6 +1177,10 @@
       "condition: the stored scan of the base case only (4 of the 88 cases)"
     ],
     "scan_after_loss_n": [
+      "scan: without the changes of rate, conductivity, feed and stop temperature",
+      "condition: the stored scan of the base case only (4 of the 88 cases)"
+    ],
+    "scan_before_loss_n": [
       "scan: without the changes of rate, conductivity, feed and stop temperature",
       "condition: the stored scan of the base case only (4 of the 88 cases)"
     ],
