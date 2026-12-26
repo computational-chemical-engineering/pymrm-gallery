@@ -1,0 +1,8 @@
+# Xu & Froment (1989) Part II, Figure 4, journal p. 101 (PDF p. 5). Authors' SIMULATION, DIGITISED.
+# r_CH4 = intrinsic rate of CH4 consumption, kmol/(kg cat h), read from the curve labelled r_CH4 at four tube lengths.
+# At 6 m the curves r_CH4 and r_CO cross, so the value is the crossing. Reading error +-0.05 kmol/(kg cat h).
+z_m,r_CH4_kmol_kgcat_h
+3,1.50
+6,1.86
+8,1.93
+11,1.94

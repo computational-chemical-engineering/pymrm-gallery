@@ -2171,3 +2171,7 @@
   metric: zg_lastcell_extrapolated_vs_quadrature_rel
   date: 2026-12-26
   reason: "a relative difference of 7e-10 after extrapolation: its fifth digit differs between BLAS kernels, so it is now a bound (at most 1e-9) instead of a value; fewer break rows fail it, the solve on 50 and 100 cells still does"
+- page: D3.1
+  metric: R3_fig4_ratio_min
+  date: 2026-12-26
+  reason: "kind bound -> value: stricter. The ratio moved from 1.82 to 1.98 because the spline of the rates is now fitted per zone and no longer runs across the end of the heating; no break row left the old bound (1.7 to 2.6) any more, and with the value held to 1e-4 three rows fail it"
