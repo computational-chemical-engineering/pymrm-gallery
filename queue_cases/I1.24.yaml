@@ -1,11 +1,14 @@
 id: I1.24
 section: I
-title: Three-way catalyst with oxygen storage
 catalog_reference: Kumar et al., Chemical Engineering Science 73 (2012)
 priority: P2
 tier: T2
-structures: S4+S7
 status: needs-paper
+title: "Kumar et al. (2012): a three-way converter with an oxygen store, and the time until the first reductant passes"
+source_decision: 'DECIDED BY THE PLANNER 2026-12-26 FROM THE PAGE IMAGES (300-400 PPI). ORIGIN ON DISK, READ IN FULL (CES 73, 373-387; PAGE = PDF + 372).
+  EQUATIONS 1-29, TABLES 2-5 PRINTED IN FULL. NOT PRINTED: VELOCITY OF THE CAR RUNS, INLET T OF FIGS. 8-9, GAS MOLAR MASS (LEDGER X1-X8). ALL FIGURE CURVES EXCEPT
+  FIG. 12 ARE VECTOR PATHS, READ EXACTLY. NO CITED WORK IS NEEDED; NONE OF THE CONVERTER REFERENCES CHECKED FOR IS ON DISK EXCEPT VOLTZ 1973 AND OH-CAVENDISH (C2.13, I1.2).'
+structures: [S4, S5, S7]
 reference:
   authors:
   - Kumar, P.
@@ -15,20 +18,18 @@ reference:
   - Franchek, M.
   - Balakotaiah, V.
   year: 2012
-  title: A low-dimensional model for describing the oxygen storage capacity and transient
-    behavior of a three-way catalytic converter
-  container: Chemical Engineering Science 73 373-387
+  title: A low-dimensional model for describing the oxygen storage capacity and transient behavior of a three-way catalytic converter
+  container: Chemical Engineering Science 73, 373-387
   doi: 10.1016/j.ces.2011.12.001
 paper:
-  on_disk: null
+  on_disk: "/home/eajfpeters/Zotero/data/storage/UMJF9K63/Kumar - 2012 - A low-dimensional model for describing the oxygen storage capacity and transient.pdf"
   open_access: false
-  checked: '2026-12-13'
-blocker:
-  kind: paper
-  question: ''
-  detail: 'PDF not on disk; requested from zotero on 2026-12-13 (TR09 browser route).
-    Details and all references: docs/catalog-extension-2026-12.yaml.'
-  artifacts: []
-notes: 'Catalogue extension 2026-12-13. Data availability judged from abstracts: confirm
-  the paper prints its equations and data before building.'
-updated: '2026-12-13'
+  checked: '2026-12-26'
+blocker: null
+notes: 'Case file was stale (needs-paper, S4+S7 as a string). The bibliographic fields are right. Tables 4 and 7 print kJ/mol K for kJ/mol.'
+updated: '2026-12-26'
+correction_search: >-
+  CORRECTION SEARCH 2026-12-26: the Crossref record of 10.1016/j.ces.2011.12.001 has no updated-by; filter=updates:<doi> returns 0.
+  One web search on the title with erratum, corrigendum or correction found none. The publisher's page was not opened.
+separate_code: 'SEPARATE CODE 2026-12-26 (second text check, own vector reading of Figs. 6, 8 and 9 and own equations with SciPy BDF, no code of the page):
+  2 % of the reductant after 21.2, 6.4 and 5.1 s (page 21.1, 6.4, 5.1); ten cells 14.2, 3.3 and 5.0 s (page 14.2, 3.3, 4.9).'
