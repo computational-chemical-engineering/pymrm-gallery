@@ -17,7 +17,7 @@
 # %% [markdown]
 # ---
 # title: "Andrews' inhibition function: the two claims in his Summary, tested"
-# description: "Andrews (1968) puts Haldane's inhibition function into a batch and a chemostat balance. At his constants inhibition delays the batch 5.26-fold, a lag or a slower exponential phase depending on the definition, and leaves the chemostat with a sterile feed with two stable states, operation and washout, between 1.24 and 3.51 h of residence time. The page also computes the feed biomass that removes the second state, and a pymrm plug-flow fermenter with a seeded feed."
+# description: "Andrews (1968) puts Haldane's inhibition function into a batch and a chemostat balance. At his constants a batch with 10 g/l of substrate takes 5.26 times as long as without inhibition, through a lag or a slower exponential phase depending on the definition, and a chemostat with a sterile feed of 5 g/l of substrate has two stable states, operation and washout, between 1.24 and 3.51 h of residence time. The page also computes the feed biomass that removes the second state, and a pymrm plug-flow fermenter with a seeded feed."
 # categories: [sec:J, struct:S1, tier:T0, data:tier1, phase:liquid]
 # date: 2026-08-14
 # ---
@@ -144,6 +144,7 @@ setup(PAGE, PYMRM, GALLERY_REF);  # the semicolon stops the cell echoing the pat
 # %%
 # Imports. Packages beyond pymrm and the Colab defaults (numpy, scipy, pandas,
 # matplotlib, pyyaml) are installed here with subprocess, not %pip.
+import warnings
 from functools import lru_cache
 
 import numpy as np
@@ -1057,8 +1058,9 @@ display(Markdown(
 # Every threshold below is **root-found** with `one_root` over the physical range,
 # never swept, and the trajectory classifier `fate` is **event-based**: it
 # terminates on reaching the operating state or on biomass falling through
-# $10^{-9}$ g/l, so no number here is read off the end of a fixed integration
-# window.
+# $10^{-9}$ g/l. A run within about $10^{-10}$ of a threshold can reach the
+# integration limit `tend` without an event; the bisections take the sign `fate`
+# returns for it, and their routes agree to the bounds printed below.
 #
 # **Fig. 8, $S_0$ from the saddle.** *"When $S_0$ is increased to 5.2 g/l organism
 # washout occurs ... When $S_0$ is decreased to 4.8 g/l the process recovers."*
@@ -1094,11 +1096,21 @@ def _key(P):
     return tuple(sorted(P.items()))
 
 
+def fate_bisect(*args, **kw):
+    """`fate` for a bisection. Within about 1e-10 of a threshold a run ends at `tend`
+    with no event; the bisection takes the returned sign, so this one warning is
+    silenced here and nowhere else."""
+    with warnings.catch_warnings():
+        warnings.filterwarnings("ignore", message="fate: no outcome at tend",
+                                category=RuntimeWarning)
+        return fate(*args, **kw)
+
+
 @lru_cache(maxsize=None)
 def x_crit(key, S1=S1_ZERO, tend=800.0, event=True):
     """Critical inoculum: the single sign change of fate over 1e-3 g/l to Y S_0."""
     P = dict(key)
-    return one_root(lambda x: fate(x, S1, P["S0"], P, tend=tend, event=event),
+    return one_root(lambda x: fate_bisect(x, S1, P["S0"], P, tend=tend, event=event),
                     1e-3, P["Y"]*P["S0"], "critical inoculum", n_scan=12, xtol=1e-14)
 
 
@@ -1116,7 +1128,7 @@ def step_crit(key):
     """Critical step in S_0 from the operating state, over 1.01 S_0 to 10 S_0."""
     P = dict(key)
     s_lo, x_lo = operating_state(key)
-    return one_root(lambda z: fate(x_lo, s_lo, z, P), 1.01*P["S0"], 10*P["S0"],
+    return one_root(lambda z: fate_bisect(x_lo, s_lo, z, P), 1.01*P["S0"], 10*P["S0"],
                     "critical step", n_scan=12, xtol=1e-13)
 
 
@@ -1135,7 +1147,7 @@ def ramp_crit(key):
     """Critical ramp duration from S_0 to STEP_TO, over 0.01 to 10 h."""
     P = dict(key)
     s_lo, x_lo = operating_state(key)
-    return one_root(lambda T: fate(x_lo, s_lo, lambda t: P["S0"] + (STEP_TO - P["S0"])*min(t, T)/T, P),
+    return one_root(lambda T: fate_bisect(x_lo, s_lo, lambda t: P["S0"] + (STEP_TO - P["S0"])*min(t, T)/T, P),
                     0.01, 10.0, "critical ramp", n_scan=12, xtol=1e-13)
 
 
@@ -1219,6 +1231,25 @@ display(Markdown(
     f"{STEP_TO:g} clears it by {100*(STEP_TO/S0_STEP_CRIT - 1):.1f} %; the critical ramp duration "
     f"is **{RAMP_CRIT:.7f} h**, so **his {RAMP_T:g} hr ramp clears it by only "
     f"{100*(RAMP_T/RAMP_CRIT - 1):.2f} %**."))
+
+# %% [markdown]
+# **`model.fate` stops at `tend`.** A run that has neither recovered nor washed out by
+# then is returned as washout (it warns). At Andrews' 3 h that does not matter; at a
+# longer residence time, where recovery is slower, it can. The cell below computes
+# one case.
+
+# %%
+P_SLOW = dict(P0, theta=3.49)           # residence time close to 1/mu(S_0) = 3.506 h
+with warnings.catch_warnings():
+    warnings.filterwarnings("ignore", message="fate: no outcome at tend",
+                            category=RuntimeWarning)
+    X_CRIT_SLOW_800 = x_crit(_key(P_SLOW))                      # tend = 800 h
+X_CRIT_SLOW_MANIFOLD = separatrix_X_at(S1_ZERO, P_SLOW["S0"], P_SLOW)
+display(Markdown(
+    f"At $\\theta$ = {P_SLOW['theta']:g} h instead of {P0['theta']:g} h, with $S_0$ = "
+    f"{P0['S0']:g} g/l and $S_1(0)$ = 0, bisecting on `fate` with the default `tend` gives a "
+    f"critical inoculum of {X_CRIT_SLOW_800:.4f} g/l; the stable manifold gives "
+    f"{X_CRIT_SLOW_MANIFOLD:.4f} g/l."))
 
 # %% [markdown]
 # ### 7. Two extensions: plug flow with a seeded feed, and a seeded chemostat
@@ -1901,9 +1932,10 @@ claims.report();   # the semicolon keeps the notebook from echoing the payload
 # concentrations they are named for.** They coincide only as $K_s/K_i \to 0$, and
 # how far out they are depends on the constants (the table in *Parameters*): quote
 # the error at *your* $K_i$. The naming has no meaning at
-# all unless $K_i \ge 4K_s$. If you are fitting the function, fit $\hat\mu$, $K_s$,
-# $K_i$; if you are reporting it, report $\hat\mu_m$ and $S_m$ from eqs. (2)-(3)
-# as well, because $\hat\mu$ alone is not a rate anything ever achieves.
+# all unless $K_i \ge 4K_s$. If you are fitting the function, use rates measured
+# well below and well above $S_m$: the low side is what determines $K_s$ and $S_m$,
+# the high side $K_i$. If you are reporting it, report $\hat\mu_m$ and $S_m$ from
+# eqs. (2)-(3) as well, because $\hat\mu$ alone is not a rate anything ever achieves.
 #
 # **Do not carry a Monod textbook's definition of $r_m$ across to the inhibition
 # form.** Froment defines $r_m$ as *"the maximum specific rate of biomass growth"*
@@ -1923,14 +1955,20 @@ claims.report();   # the semicolon keeps the notebook from echoing the payload
 # survives, as the $D_c = \mu_m S_f/(K_S + S_f)$ that J4.1 loads from Rawlings &
 # Ekerdt.
 #
-# **A steady state that barely moves can still change character completely**
-# (section 5). Never conclude from *"the inhibition term is negligible at the
-# operating point"* that it is negligible.
+# **Inhibition that hardly moves the operating state can still decide whether the
+# reactor starts up** (section 5). The operating state stays a stable node; washout,
+# which lies at the same place with and without inhibition, turns from unstable to
+# stable. Do not conclude that inhibition is negligible because its term is small at
+# the operating point.
 #
 # **Root-find the thresholds; do not sweep for them**, on event-terminated
 # integrations, and compute the important ones a second way, as `model.fate` and
 # `model.separatrix_X_at` do here. A coarse sweep would hide how narrowly
-# Andrews' ramp clears the critical one.
+# Andrews' ramp clears the critical one. `model.fate` stops at `tend` = 800 h and
+# counts a run that is still recovering then as washed out; it warns when a run ends
+# there without an outcome. For a slow culture, or a residence time close to
+# $1/\mu(S_0)$, raise `tend` until the threshold no longer changes: section 6
+# prints a case at 3.49 h instead of 3 h, where the default and the answer differ.
 #
 # **Seeding the feed can remove the hysteresis, but compute the seed for your own
 # feed.** At $\theta$ = 3 h and Andrews' constants it takes 0.0214 g/l (0.86 % of the
@@ -1943,7 +1981,8 @@ claims.report();   # the semicolon keeps the notebook from echoing the payload
 # slowly from the start, not because it waits: at Andrews' constants the specific
 # growth rate stays within 10 % of its initial 0.1666 h$^{-1}$ for the first 76 % of
 # the run. The tangent at the peak rate reports most of the delay as lag, the tangent
-# at the start reports none, so state the definition and the target biomass with any
-# lag you quote, and do not report the peak slope as the growth rate. Related pages:
+# at the start reports none, so state the definition, the inoculum and the initial
+# substrate with any lag you quote, and the target biomass with any lag share, and do
+# not report the peak slope as the growth rate. Related pages:
 # `J4.1` (Monod, the rows this page borrows); the plug-flow fermenter here is the
 # batch problem of section 1 in space.
