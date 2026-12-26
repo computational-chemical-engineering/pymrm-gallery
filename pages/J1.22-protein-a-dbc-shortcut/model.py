@@ -3,9 +3,9 @@
 Perez-Almodovar, E. X. and Carta, G. (2009), J. Chromatogr. A 1216:
 
 * Part I, 8339-8347 (journal page = PDF page + 8338): the Langmuir isotherm (Eq. 2, p. 8341),
-  the film correlation (Eq. 4, p. 8342), the pore-diffusion particle (Eqs. 6 and 7, p. 8341),
+  the film correlation (Eq. 4, p. 8342), the pore-diffusion particle (Eq. 6 with 6a and 6b, p. 8343),
   the heterogeneous two-site particle (Eqs. 8-10, p. 8343), the column balances (p. 8345) and
-  the rectangular-isotherm closed form (Eqs. 12-16, pp. 8345-8346).
+  the rectangular-isotherm closed form (Eqs. 12-16, pp. 8344-8345).
 * Part II, 8348-8354 (journal page = PDF page + 8347): the two-parameter dynamic-binding-capacity
   shortcut (Eqs. 9-11, p. 8353) and the productivity model (Eq. 7, p. 8352).
 
@@ -39,8 +39,8 @@ class Config:
     """The Part I parameter set, with the page's own run conditions.
 
     Defaults are the printed values: ``qm`` 46 +- 1 mg/cm3 and ``K`` 72 +- 4 cm3/mg (Part I
-    p. 8341), ``De`` 8.0 +- 0.3e-8 cm2/s and ``k2`` 2.0e-4 cm3/(mg s) with ``frac2`` 0.17
-    (Part I Table 1 and its footnote, p. 8344), ``k1`` 10 cm3/(mg s) (Part I p. 8343),
+    p. 8341), ``De`` 8.0 +- 0.3e-8 cm2/s (Part I p. 8342), ``k2`` 2.0e-4 cm3/(mg s) with ``frac2`` 0.17
+    (Part I Table 1, p. 8344) and ``k1`` 10 cm3/(mg s) (Part I p. 8344),
     ``dp`` 57 um and ``eps_p`` 0.62 (Part I pp. 8340-8341), ``D0`` 3.7e-7 cm2/s (Part I
     p. 8342) and ``eps`` 0.35 (Part II p. 8353). ``u`` is the **superficial** velocity
     (Part I Nomenclature, p. 8347).
@@ -56,10 +56,10 @@ class Config:
     eps_p: float = 0.62          # particle porosity, Part I p. 8341
     qm: float = 46.0             # Langmuir capacity, mg/cm3 particle, Part I p. 8341
     K: float = 72.0              # Langmuir constant, cm3/mg, Part I p. 8341
-    De: float = 8.0e-8           # effective pore diffusivity, cm2/s, Part I Table 1 footnote
+    De: float = 8.0e-8           # effective pore diffusivity, cm2/s, Part I p. 8342
     dp: float = 57.0e-4          # volume-average particle diameter, cm, Part I p. 8340
     D0: float = 3.7e-7           # free IgG diffusivity, cm2/s, Part I p. 8342
-    k1: float = 10.0             # fast-site rate constant, cm3/(mg s), Part I p. 8343
+    k1: float = 10.0             # fast-site rate constant, cm3/(mg s), Part I p. 8344
     k2: float = 2.0e-4           # slow-site rate constant, cm3/(mg s), Part I Table 1
     frac2: float = 0.17          # qm2/qm, Part I Table 1
     diameter: float = 0.5        # column inner diameter, cm, Part I p. 8340
@@ -258,7 +258,7 @@ def dbc_closed_form(cfg, x=0.1, q_feed=None):
 
     ``DBC = eps CF + (1-eps) q_F tau_1(X)`` follows from Part I Eq. 16; it is **not printed**.
     Eq. 16 carries ``q_F``, the capacity in equilibrium with the feed. The page takes
-    ``q_F = qm`` (CHOSEN: the closed form assumes a rectangular isotherm, and Part I p. 8345 says
+    ``q_F = qm`` (CHOSEN: the closed form assumes a rectangular isotherm, and Part I p. 8344 says
     the Fig. 7 predictions use the true isotherm capacity). ``q_feed`` overrides it, which is how
     the page scores the alternative ``q*(CF) = 45.70``.
     """

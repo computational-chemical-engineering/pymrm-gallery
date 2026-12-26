@@ -16,20 +16,20 @@
       "max": 0.2,
       "basis": "theory",
       "unit": "%",
-      "note": "largest excess of Eq. 9's constant-pattern branch over Eqs. 12-15 for 2.5 < n <= 11.52, the paper's own n, at r = 0"
+      "note": "largest excess of Eq. 9's constant-pattern branch over Eqs. 12-15 for 2.5 < n <= 31.02, the n the papers' own runs cover, at r = 0"
     },
     "eq9_poly_branch_max_deficit_pct": {
       "kind": "bound",
-      "value": 1.8109031156224198,
+      "value": 1.822641020917537,
       "min": 1.0,
       "max": 3.0,
       "basis": "theory",
       "unit": "%",
-      "note": "largest deficit of the polynomial branch over 0.576 <= n < 2.5"
+      "note": "largest deficit of the polynomial branch over 0.57 <= n < 2.5"
     },
     "eq9_poly_branch_min_deficit_pct": {
       "kind": "value",
-      "value": 1.2936992993515584,
+      "value": 1.2936992993512808,
       "rtol": 0.02,
       "unit": "%",
       "note": "interior minimum of the same deficit, from a bounded search over the same n"
@@ -101,6 +101,12 @@
       "max": 0.9,
       "basis": "theory",
       "note": "share of the 46-to-38 capacity deficit the slow site accounts for, at the printed basis 38; window fixed before the run, with no margin at its low end"
+    },
+    "qm_gap_frac_grid_span": {
+      "kind": "value",
+      "value": 0.01114688141291964,
+      "rtol": 0.2,
+      "note": "spread of that share over n_z = 30, n_z = 60 and the first-order Richardson limit of the two; a tolerance of +-20 % around the measured spread, which is an order below the spread the EBC-to-q_m basis alone allows"
     },
     "De_gap_shortcut_bias_frac": {
       "kind": "bound",
@@ -203,6 +209,9 @@
     "qm_gap_slow_site_frac": [
       "the slow site kept but made fast (k_2 from 2.0e-4 to 2.0e-2)"
     ],
+    "qm_gap_frac_grid_span": [
+      "the Richardson limit of the two fits taken at second order instead of the measured first"
+    ],
     "De_gap_shortcut_bias_frac": [
       "the film left out of the closed-form route"
     ],
@@ -223,7 +232,7 @@
     ]
   },
   "rows": {
-    "defined": 17,
-    "recorded": 17
+    "defined": 18,
+    "recorded": 18
   }
 }

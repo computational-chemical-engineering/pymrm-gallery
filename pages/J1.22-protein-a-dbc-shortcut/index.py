@@ -17,7 +17,7 @@
 # %% [markdown]
 # ---
 # title: "Perez-Almodovar and Carta (2009): what the protein A capacity shortcut leaves out"
-# description: "The two-parameter shortcut that sizes a protein A capture column, against the pore-diffusion and two-site kinetic models of Part I that it approximates."
+# description: "Fitting the two-parameter shortcut that sizes a protein A capture column to the two-site model of Part I: the slow binding sites account for about three quarters of the capacity deficit the authors report."
 # categories: [sec:J, struct:S4, struct:S5, struct:S8, struct:S12, tier:T2, data:tier0]
 # date: 2026-12-26
 # ---
@@ -27,11 +27,18 @@
 # **Catalog ID:** `J1.22` · **Structures:** `S4`, `S5`, `S8`, `S12` · **Tier:** T2
 #
 # Perez-Almodovar and Carta size a protein A capture column with a two-parameter correlation for
-# the dynamic binding capacity (Part II, Eqs. 9 to 11). Behind it stand the models of Part I: a
-# Langmuir isotherm, a spherical particle with pore diffusion and a film, and a heterogeneous
-# particle with a fast and a slow population of binding sites. This page rebuilds the column with
-# a resolved sphere in every axial cell, separates the three things the shortcut leaves out, and
-# fits the shortcut to the capacity curve of the two-site model itself.
+# the dynamic binding capacity (Part II, Eqs. 9 to 11), and its fit returns an equilibrium
+# capacity of 38 mg/cm3 and an effective diffusivity of 5.8e-8 cm2/s, both below the 46 mg/cm3
+# and 8.0e-8 cm2/s Part I measures independently. This page rebuilds the column with a resolved
+# sphere in every axial cell, fits the same correlation to the capacity curve of Part I's
+# two-site particle, and finds that the slow binding sites account for about three quarters of
+# that 8 mg/cm3 capacity deficit, quoted as a window over the basis of the authors' own
+# EBC-to-q_m conversion. The measurement is made inside the validity window Part II p. 8352
+# gives for the shortcut, IgG above about 1 mg/cm3 and residence times below about 5 min, and it
+# says nothing outside that window. A simpler account of the same deficit is printed beside it:
+# the fast-site capacity Part I measures, 0.83 x 46 = 38.18 mg/cm3, reaches the authors' fitted
+# 38 with no solve at all. The page also separates the three terms the shortcut leaves out and
+# measures how faithful it is to the closed-form solution it approximates.
 
 # %%
 # Bootstrap: the pymrm this page was checked with, and the gallery files it was
@@ -82,9 +89,10 @@ claims = Claims(PAGE.split("-")[0])
 # of a 57 um particle.
 #
 # Part I of Perez-Almodovar and Carta measures the equilibrium and the kinetics of one such resin
-# and fits two particle models to them: ordinary pore diffusion with a local Langmuir
-# equilibrium, and a heterogeneous model with two populations of sites, 83 % of the capacity on a
-# fast population and 17 % on a slow one. Part II turns the same physics into a design tool: a
+# and fits three particle models to them: a shrinking core, ordinary pore diffusion with a local
+# Langmuir equilibrium, and a heterogeneous model with two populations of sites, 83 % of the
+# capacity on a fast population and 17 % on a slow one. The third is the page's reference row.
+# Part II turns the same physics into a design tool: a
 # two-parameter correlation (its Eqs. 9 to 11) that gives the DBC from the equilibrium capacity
 # and a single dimensionless group, with no film term and no kinetics.
 #
@@ -105,11 +113,11 @@ claims = Claims(PAGE.split("-")[0])
 # |---|---|---|
 # | $q^{\ast} = q_m K C/(1+KC)$ | I Eq. 2, p. 8341 | `model.qstar` |
 # | $Sh = (1.09/\varepsilon)\,Re^{0.33} Sc^{0.33}$ | I Eq. 4, p. 8342 | `model.film_coefficient` |
-# | $(\varepsilon_p + dq^{\ast}/dC)\,\partial_t C = D_e r^{-2}\partial_r (r^2 \partial_r C)$ | I Eqs. 6, 7, p. 8341 | `Column(two_site=False)` |
+# | $(\varepsilon_p + dq^{\ast}/dC)\,\partial_t C = D_e r^{-2}\partial_r (r^2 \partial_r C)$ | I Eq. 6 with 6a, 6b, p. 8343 | `Column(two_site=False)` |
 # | $\varepsilon_p \partial_t C = D_e \nabla^2 C - \partial_t q_1 - \partial_t q_2$, $\partial_t q_i = k_i[(q_{m,i}-q_i)C - q_i/K]$ | I Eqs. 8-10, p. 8343 | `Column(two_site=True)` |
 # | $\varepsilon\,\partial_t C + u\,\partial_z C + (1-\varepsilon)(3/r_p) J = 0$ | I p. 8345 | `Column.rhs` |
-# | $\Phi,\ \eta,\ \tau_1 = 1-\eta/n$, and the pre-pattern Eqs. 13-15 | I Eqs. 12-15, pp. 8345-8346 | `model.tau1_exact` |
-# | $n = 60(1-\varepsilon)D_e/d_p^2 \cdot L/u$, $r = 10 D_e/(k_f d_p)$ | I Eqs. 16, 17, p. 8345; II Eq. 11 | `model.n_pore`, `model.r_ratio` |
+# | $\Phi,\ \eta,\ \tau_1 = 1-\eta/n$, and the pre-pattern Eqs. 13-15 | I Eqs. 12-15, pp. 8344-8345 | `model.tau1_exact` |
+# | $n = 60(1-\varepsilon)D_e/d_p^2 \cdot L/u$, $r = 10 D_e/(k_f d_p)$ | I Eq. 17, with r the ratio of Eqs. 17 and 18, p. 8345; II Eq. 11 | `model.n_pore`, `model.r_ratio` |
 # | $DBC = EBC\,(0.36n - 0.061n^2 + 0.0042n^3)$, $n<2.5$; $EBC(1-1.03/n)$, $n>2.5$ | II Eq. 9, p. 8353 | `model.eq9_bracket` |
 # | $EBC = \varepsilon C_F + (1-\varepsilon) q_m$ | II Eq. 10, p. 8353 | `model.ebc` |
 # | $P = \eta_E DBC/[(DBC/C_F)(L/u_{Load}) + \sum CV\,(L/u_E) + t_{Clean}]$ | II Eq. 7, p. 8352 | `model.productivity` |
@@ -117,7 +125,7 @@ claims = Claims(PAGE.split("-")[0])
 # **Derived, not printed.** $DBC = \varepsilon C_F + (1-\varepsilon)\,q_F\,\tau_1(X)$ follows from
 # Part I Eq. 16; the paper does not print it. Eq. 16 carries $q_F$, the capacity in equilibrium
 # with the feed. The page takes $q_F = q_m$ (**CHOSEN**: the closed form assumes a rectangular
-# isotherm, and Part I p. 8345 says the Fig. 7 predictions use the true isotherm capacity). The
+# isotherm, and Part I p. 8344 says the Fig. 7 predictions use the true isotherm capacity). The
 # other reading, $q^{\ast}(C_F)$, is scored in the break table, where it moves one verdict.
 #
 # **A reading, not a transcription.** Eq. 4 prints its Schmidt group as
@@ -143,11 +151,11 @@ claims = Claims(PAGE.split("-")[0])
 # |---|---|---|
 # | $q_m$ | 46 ± 1 mg/cm3 particle | p. 8341 |
 # | $K$ | 72 ± 4 cm3/mg | p. 8341 |
-# | $D_e$ | 8.0 ± 0.3 × 10⁻⁸ cm2/s | Table 1 footnote |
+# | $D_e$ | 8.0 ± 0.3 × 10⁻⁸ cm2/s | p. 8342 |
 # | $D_0$ | 3.7 × 10⁻⁷ cm2/s | p. 8342 |
 # | $d_p$ | 57 ± 6 um (volume average) | p. 8340 |
 # | $\varepsilon_p$ | 0.621 ± 0.001, written 0.62 | p. 8341 |
-# | $k_1$, $k_2$ | 10 and 2.0 × 10⁻⁴ cm3/(mg s) | p. 8343 and Table 1 |
+# | $k_1$, $k_2$ | 10 and 2.0 × 10⁻⁴ cm3/(mg s) | p. 8344 and Table 1 |
 # | $q_{m2}/q_m$ | 0.17 at every batch concentration | Table 1 |
 # | $\varepsilon$ (column) | 0.35 | Part II p. 8353 |
 # | column | 0.5 cm i.d., L = 2.0 to 5.7 cm | p. 8340 |
@@ -157,14 +165,19 @@ claims = Claims(PAGE.split("-")[0])
 # isotherm at equilibrium; $q_{m1} = 0.83\,q_m$ and $q_{m2} = 0.17\,q_m$ at every condition.
 #
 # Part I Table 1 fits **batch uptake** at four initial concentrations $C_0$ = 0.2, 0.5, 1.0 and
-# 2.0 mg/cm3 (p. 8344), not column runs. Its per-fit capacities and diffusivities drift (31 to 40
-# mg/cm3 and 8.5 to 6.2 × 10⁻⁸ cm2/s) with that batch concentration. The page uses the single
+# 2.0 mg/cm3 (p. 8344), not column runs. Its per-fit capacities and diffusivities drift (34 to 41
+# mg/cm3 and 8.7 to 7.0 × 10⁻⁸ cm2/s in the pore diffusion column, 31 to 40 and 8.5 to 6.2 in
+# the shrinking core column) with that batch concentration. The page uses the single
 # independent pair $q_m$ = 46 and $D_e$ = 8.0 × 10⁻⁸ instead, and reads the drift as the same
 # phenomenon seen per batch concentration.
 #
-# Part I p. 8344 states the mechanism in words: "attempts by these authors to predict the
-# breakthrough curve with ordinary pore diffusion without kinetic resistance required using
-# binding capacities lower than the true equilibrium values".
+# Part I p. 8346 reports the same effect in other laboratories' data, on other commercial
+# protein A adsorbents, and states the mechanism in words. Its "these authors" are McCue et al.
+# and Hahn et al., not the authors of Part I: "Moreover, similarly to our observations, attempts
+# by these authors [McCue et al., Hahn et al.] to predict the breakthrough curve with ordinary
+# pore diffusion without kinetic resistance required using binding capacities lower than the
+# true equilibrium values and could only match the early rising portion of the experimental
+# breakthrough curve".
 #
 # Six works cited by the two papers are not on disk (Weber and Chakravorti 1974; Teo and Ruthven
 # 1986; LeVan and Carta in Perry's; Stone et al. 2009; Armenante and Kirwan 1989; and Carta,
@@ -357,9 +370,9 @@ C["pct_full_over_sc_Lu1min"] = (LIM["full"] / C["dbc_sc_Lu1min"] - 1) * 100
 C["pct_nohold_over_sc_Lu1min"] = (LIM["nohold"] / C["dbc_sc_Lu1min"] - 1) * 100
 
 # %%
-def curve(cfg0, two_site, tag):
-    """DBC over the seven residence times of every Eq. 9 fit, at n_z = 60 and n_r = 24."""
-    return np.array([run(cfg0.at_residence_time(float(s)), two_site=two_site,
+def curve(cfg0, two_site, tag, n_z=NZ):
+    """DBC over the seven residence times of every Eq. 9 fit, at n_r = 24."""
+    return np.array([run(cfg0.at_residence_time(float(s)), n_z=n_z, two_site=two_site,
                          tag=f"{tag}{s:.1f}")["dbc"] for s in LU7])
 
 
@@ -381,6 +394,26 @@ C["fit_rms_oneSite"] = FIT_ONE["rms"]
 C["qm_gap_slow_site_frac"] = (FIT_ONE["qm"] - FIT_TWO["qm"]) / (TRUE_QM - PAPER_QM)
 C["De_gap_slow_site_frac"] = (FIT_ONE["de"] - FIT_TWO["de"]) / (TRUE_DE - PAPER_DE)
 C["De_gap_shortcut_bias_frac"] = (TRUE_DE - FIT_ONE["de"]) / (TRUE_DE - PAPER_DE)
+
+# The same two fits on the coarser axial grid, so that the share can be quoted with the grid
+# error it carries. The column scheme is first-order upwind, so the limit of two levels a factor
+# two apart is fine + (fine - coarse); `order` is an argument so the break row can assume the
+# wrong one.
+FIT_TWO_30 = M.fit_eq9(LU7, curve(BASE, True, "two", n_z=LADDER[0]), BASE)
+FIT_ONE_30 = M.fit_eq9(LU7, curve(BASE.one_site(), True, "one", n_z=LADDER[0]), BASE)
+
+
+def share_grid(order=1.0):
+    """The share of the 46-to-38 deficit at n_z = 30, at n_z = 60 and at the Richardson limit."""
+    lim = [f["qm"] + (f["qm"] - c["qm"]) / (2.0 ** order - 1.0)
+           for c, f in ((FIT_ONE_30, FIT_ONE), (FIT_TWO_30, FIT_TWO))]
+    return ((FIT_ONE_30["qm"] - FIT_TWO_30["qm"]) / (TRUE_QM - PAPER_QM),
+            C["qm_gap_slow_site_frac"],
+            (lim[0] - lim[1]) / (TRUE_QM - PAPER_QM))
+
+
+SHARE_GRID = share_grid()
+SHARE_GRID_SPAN = max(SHARE_GRID) - min(SHARE_GRID)
 
 # %%
 TAIL_7A = run(RUNS["7a"], two_site=True, levels=(0.5, 0.95), reach=2.2, n_steps=600, tag="tail7a")
@@ -417,15 +450,16 @@ display(Markdown(
         f"{M.r_ratio(c):.4f} | {M.film_coefficient(c):.3e} | {C[f't_sc_X50_{t}']:.1f} | "
         f"{C[f't95_over_t50_sc_{t}']:.3f} |" for t, c in RUNS.items())))
 display(Markdown(
-    f"Part I Fig. 7 prints the two residence times 323 s and 5.9 s; the page computes "
+    f"Part I p. 8344 prints the two residence times 323 s and 5.9 s; the page computes "
     f"{C['Lu_seconds_7a']:.1f} s and {C['Lu_seconds_7b']:.2f} s from the printed flow rates and "
     f"the printed 0.5 cm bore, with $u$ superficial, so the transcription of the flow, the bore "
     f"and the definition of the residence time are all consistent with what is printed. Two "
     f"misprints are carried but used by no claim: Fig. 8b's caption prints "
     f"\"0.2 cm3/min (u = 1200 cm/h)\", and 0.2 cm3/min in a 0.5 cm bore is "
     f"{0.2 / 60.0 / (0.25 * np.pi * 0.25) * 3600:.0f} cm/h, so the flow rate is right and the "
-    f"velocity is the misprint; and Part I's text calls the 1 mg/cm3 column \"5.6-cm\" where "
-    f"Figs. 6b and 7 say 5.7 cm, which is the value used here."))
+    f"velocity is the misprint; and Part I's text calls the 0.2 mg/cm3 column \"5.6-cm\" where "
+    f"Fig. 8a and p. 8340 say 5.7 cm. The page states the discrepancy rather than resolving it, "
+    f"and its run 8a uses L = {RUNS['8a'].L} cm, the caption's value."))
 
 # %% [markdown]
 # ### R2 The shortcut against the solution it approximates
@@ -435,13 +469,15 @@ display(Markdown(
 # scans first and asserts a single turning point; neither is a scan sample.
 
 # %%
-N_LO, N_HI = M.n_pore(BASE.at_residence_time(6.0)), M.n_pore(BASE.at_residence_time(120.0))
+# Part I p. 8344 names 323 and 5.9 s as the largest and smallest residence times used in that
+# work; n depends on the residence time alone, so these two fix the range of the papers' runs.
+N_LO, N_HI = M.n_pore(BASE.at_residence_time(5.9)), M.n_pore(BASE.at_residence_time(323.0))
 POLY_WORST = M.bounded_extreme(deficit, N_LO, 2.4999, maximum=True)
 POLY_BEST = M.bounded_extreme(deficit, N_LO, 2.4999, maximum=False)
 CP_WORST = M.bounded_extreme(excess, 2.5, N_HI, maximum=True)
 ONSET_X50 = M.n_cp_onset(0.5, 0.0)
 X_ONSET_2P5 = find_roots(lambda x: M.n_cp_onset(x, 0.0) - 2.5, 0.01, 0.99, n_scan=40)["roots"]
-ns = np.linspace(0.3, 12.0, 400)
+ns = np.linspace(0.3, 32.0, 400)
 fig, ax = plt.subplots(figsize=(6.4, 3.6))
 ax.plot(ns, [-deficit(n) for n in ns], lw=1.6)
 ax.axvline(2.5, color="0.5", lw=1, ls="--")
@@ -451,8 +487,9 @@ ax.set_ylabel("Eq. 9 / exact - 1  (%)")
 ax.set_title("Part II Eq. 9 against Part I Eqs. 12-15 (shaded: the paper's own n)")
 plt.show()
 display(Markdown(
-    f"At $\\varepsilon$ = 0.35 and $D_e$ = 8.0e-8 the residence times 0.1 to 2 min give "
-    f"n = {N_LO:.3f} to {N_HI:.2f}, and Part I's fastest run is n = {C['n_pore_7b']:.3f}. Over "
+    f"At $\\varepsilon$ = 0.35 and $D_e$ = 8.0e-8 the residence times 5.9 and 323 s that Part I "
+    f"p. 8344 names as the smallest and largest used in that work give "
+    f"n = {N_LO:.3f} to {N_HI:.2f}, and the page's own run 7b is n = {C['n_pore_7b']:.3f}. Over "
     f"that range the polynomial branch is low, by {POLY_WORST['value']:.2f} % at the low end "
     f"(n = {POLY_WORST['x']:.3f}) and least, {POLY_BEST['value']:.2f} %, at an interior minimum at "
     f"n = {POLY_BEST['x']:.3f}. Outside the range the deficit keeps growing as n falls: "
@@ -535,6 +572,9 @@ EBC_BASIS = {"38 mg/cm3 as printed": PAPER_QM,
 SHARES = {k: (FIT_ONE["qm"] - FIT_TWO["qm"]) / (TRUE_QM - v) for k, v in EBC_BASIS.items()}
 SHARE_LO, SHARE_HI = min(SHARES.values()), max(SHARES.values())
 FAST_SITE_QM = (1.0 - BASE.frac2) * TRUE_QM
+# The feed concentration at which Eq. 10 with EBC = 25 returns exactly 37.5, the largest C_F
+# whose implied q_m still rounds to the printed 38.
+CF_ROUNDS_TO_38 = (25.0 - 37.5 * (1.0 - BASE.eps)) / BASE.eps
 display(Markdown(
     "| basis of the paper's 38 | q_m it implies | deficit 46 - q_m | share the slow site covers |\n"
     "|---|---|---|---|\n"
@@ -544,11 +584,21 @@ display(Markdown(
     f"**The fitted parameter is EBC, not q_m.** Part II p. 8353 prints \"the corresponding fitted "
     f"values, EBC = 25 mg/cm3 (corresponding to q_m = 38 mg/cm3) and D_e = 5.8 x 10^-8 cm2/s\", so "
     f"the 38 exists only through Eq. 10 with an assumed eps and C_F, and the paper's own "
-    f"25-to-38 conversion is consistent with C_F between 0 and 1, not with this page's 2.1. The "
+    f"25-to-38 conversion is consistent with C_F below about {CF_ROUNDS_TO_38:.1f}, where Eq. 10 "
+    f"returns {M.qm_from_ebc(25.0, dc.replace(BASE, CF=CF_ROUNDS_TO_38)):.2f} and still rounds to "
+    f"38, and not with this page's 2.1. The "
     f"numerator of the share, {FIT_ONE['qm'] - FIT_TWO['qm']:.3f} mg/cm3, is basis free, because "
     f"both fits use the same C_F; the denominator is not. The share is therefore quoted as a "
     f"window, **{SHARE_LO:.2f} to {SHARE_HI:.2f}**, over the C_F basis and the rounding of the "
-    f"printed EBC."))
+    f"printed EBC.\n\n"
+    f"**What the axial grid does to it, beside that window.** Repeating both fits on the coarser "
+    f"axial grid gives q_m = {FIT_TWO_30['qm']:.3f} and {FIT_ONE_30['qm']:.3f} mg/cm3 at "
+    f"n_z = {LADDER[0]}, against {FIT_TWO['qm']:.3f} and {FIT_ONE['qm']:.3f} at n_z = {NZ}, so "
+    f"the share reads {SHARE_GRID[0]:.3f}, {SHARE_GRID[1]:.3f} and {SHARE_GRID[2]:.3f} at "
+    f"n_z = {LADDER[0]}, at n_z = {NZ} and at the first-order Richardson limit of the two. "
+    f"Refining the grid therefore moves the share by {SHARE_GRID_SPAN:.3f}, an order less than "
+    f"the {SHARE_HI - SHARE_LO:.2f} the EBC-to-q_m basis alone allows, which is why the window "
+    f"above and not the grid is what the share is quoted over."))
 display(Markdown(
     f"**The rival, with no solve at all.** Part I p. 8344 states that \"the distribution of "
     f"binding sites is 83 % fast and 17 % slow\", so the fast-site capacity is "
@@ -715,15 +765,19 @@ display(Markdown(
 # %% [markdown]
 # ## Claims and the break table
 #
-# Every number above is registered here with a defect that moves it. Three claims are labelled
+# Every number above is registered here with a defect that moves it. Four claims are labelled
 # structural because no input of the page can move them: `eq9_jump_at_2p5_pct` is arithmetic of
 # the two printed polynomials at n = 2.5, `n_cp_onset_X10_r0` is an identity of Eqs. 12 and 14,
-# and `column_order_nz` is the order of the upwind scheme itself.
+# `column_order_nz` is the order of the upwind scheme itself, and `jacobian_max_rel_error`
+# compares the analytic Jacobian with central differences of the same assembled operators, so
+# any change of the model moves both sides together and only the difference step is left.
 #
-# **Every verdict window was fixed before this run, and all but three were written with a
+# **Every verdict window here was fixed before the run, and all but three were written with a
 # planning agent's own values already known.** The three that were not are `particle_error_nr48`,
 # `mass_balance_rel` and `productivity_opt_Lu_min`, the last of them the paper's own abstract
-# range. A window that is missed is recorded as a miss, never widened.
+# range. `qm_gap_frac_grid_span` is of a different kind: it is a tolerance of +-20 % around a
+# measured grid spread, so it guards that spread against a change rather than stating a prior
+# expectation. A window that is missed is recorded as a miss, never widened.
 #
 # **Which rows guard only the transcription.** The check table's column rows come from the same
 # kind of finite-volume scheme as this page, so they guard the transcription of the parameters
@@ -749,6 +803,7 @@ claims.define_rows([
     "Eq. 9's 1.03 mistyped as 1.00",
     "the cleaning step left out of Eq. 7 (t_Clean = 0)",
     "the pore liquid kept in the particle while Eq. 14 omits it",
+    "the Richardson limit of the two fits taken at second order instead of the measured first",
 ])
 
 BK = {}
@@ -769,10 +824,14 @@ BK["qF_feed"] = (LIM["nohold"] / M.dbc_closed_form(BASE, q_feed=M.qstar(BASE.CF,
 BK["eps_p_small"] = (variant_dbc("full", cfg=dc.replace(BASE, eps_p=1e-3), tag="full_epsp")
                      / variant_dbc("nohold", cfg=dc.replace(BASE, eps_p=1e-3, hold=False),
                                    tag="nohold_epsp") - 1) * 100
-BK["no_slow_col"] = (variant_dbc("hb", cfg=BASE.one_site(), tag="hb_noslow")
-                     / AT60["full"] - 1) * 100
+# The claim divides two Richardson limits, so the row does too: the same ladder, the same
+# extrapolation, only the slow site removed.
+NOSLOW = [variant_dbc("hb", n_z=n, cfg=BASE.one_site(), tag="hb_noslow") for n in LADDER[1:]]
+BK["no_slow_col"] = ((2.0 * NOSLOW[1] - NOSLOW[0]) / LIM["full"] - 1) * 100
 BK["fast_slow"] = M.fit_eq9(LU7, curve(BASE.fast_slow_site(2.0e-2), True, "fast"), BASE)
 BK["fast_share"] = (FIT_ONE["qm"] - BK["fast_slow"]["qm"]) / (TRUE_QM - PAPER_QM)
+SHARE_GRID_ORDER2 = share_grid(order=2.0)               # the upwind column is first order
+BK["share_span_order2"] = max(SHARE_GRID_ORDER2) - min(SHARE_GRID_ORDER2)
 BK["no_film_de"] = (TRUE_DE - DE_READING["none"]["de"]) / (TRUE_DE - PAPER_DE)
 BK["clean60"] = OPT_CLEAN60["x"]
 BK["noclean"] = M.bounded_extreme(                      # the cleaning step left out of Eq. 7
@@ -793,14 +852,14 @@ BK["particle_hold"] = {n: float(np.max(np.abs(          # the pore liquid Eq. 14
 # %%
 claims.bound("eq9_cp_branch_max_excess_pct", CP_WORST["value"], min=0.0, max=0.2, basis="theory",
              unit="%",
-             note="largest excess of Eq. 9's constant-pattern branch over Eqs. 12-15 for "
-                  "2.5 < n <= 11.52, the paper's own n, at r = 0")
+             note=f"largest excess of Eq. 9's constant-pattern branch over Eqs. 12-15 for "
+                  f"2.5 < n <= {N_HI:.2f}, the n the papers' own runs cover, at r = 0")
 claims.breaks("Eq. 9's 1.03 replaced by the unrounded 1.0325641",
               "eq9_cp_branch_max_excess_pct", BK["unrounded"])
 claims.breaks("Eq. 9's 1.03 mistyped as 1.00", "eq9_cp_branch_max_excess_pct", BK["cp_1p00"])
 claims.bound("eq9_poly_branch_max_deficit_pct", POLY_WORST["value"], min=1.0, max=3.0,
              basis="theory", unit="%",
-             note="largest deficit of the polynomial branch over 0.576 <= n < 2.5")
+             note=f"largest deficit of the polynomial branch over {N_LO:.2f} <= n < 2.5")
 claims.breaks("the constant-pattern branch used below n = 2.5",
               "eq9_poly_branch_max_deficit_pct", BK["cp_below"])
 claims.value("eq9_poly_branch_min_deficit_pct", POLY_BEST["value"], rtol=0.02, unit="%",
@@ -850,6 +909,12 @@ claims.bound("qm_gap_slow_site_frac", C["qm_gap_slow_site_frac"], min=0.65, max=
                   "printed basis 38; window fixed before the run, with no margin at its low end")
 claims.breaks("the slow site kept but made fast (k_2 from 2.0e-4 to 2.0e-2)",
               "qm_gap_slow_site_frac", BK["fast_share"])
+claims.value("qm_gap_frac_grid_span", SHARE_GRID_SPAN, rtol=0.2,
+             note="spread of that share over n_z = 30, n_z = 60 and the first-order Richardson "
+                  "limit of the two; a tolerance of +-20 % around the measured spread, which is "
+                  "an order below the spread the EBC-to-q_m basis alone allows")
+claims.breaks("the Richardson limit of the two fits taken at second order instead of the "
+              "measured first", "qm_gap_frac_grid_span", BK["share_span_order2"])
 claims.bound("De_gap_shortcut_bias_frac", C["De_gap_shortcut_bias_frac"], min=0.25, max=0.45,
              basis="theory",
              note="secondary result, kept apart from the capacity statement: not structural, and "
@@ -907,8 +972,8 @@ display(Markdown(
     f"binding sites can be neglected\", at IgG above about 1 mg/cm3 and residence times below "
     f"about 5 min. This page measures the size of what the authors state, inside that window, at "
     f"C_F = 2.1 mg/cm3, L = 2.0 cm, eps = 0.35, 10 % breakthrough and the Part I parameter set. "
-    f"The shortcut is faithful to the constant-pattern solution it approximates: over the n its "
-    f"own runs cover, {N_LO:.2f} to {N_HI:.1f}, it is {POLY_BEST['value']:.2f} to "
+    f"The shortcut is faithful to the constant-pattern solution it approximates: over the n the "
+    f"papers' own runs cover, {N_LO:.2f} to {N_HI:.1f}, it is {POLY_BEST['value']:.2f} to "
     f"{POLY_WORST['value']:.2f} % low below its switch at n = 2.5 and at most "
     f"{CP_WORST['value']:.2f} % high above it, with a {C['eq9_jump_at_2p5_pct']:.2f} % step at the "
     f"switch where the exact solution is smooth. At a 1 min residence time the slow site takes "
@@ -917,9 +982,12 @@ display(Markdown(
     f"{PORE_LIQUID_PCT:.1f} % back, and fitting the shortcut to the two-site model's own capacity "
     f"curve returns an apparent q_m of {FIT_TWO['qm']:.1f} against {FIT_ONE['qm']:.1f} with the "
     f"slow site removed: about three quarters of the 8 mg/cm3 the authors report, "
-    f"{SHARE_LO:.2f} to {SHARE_HI:.2f} over the basis of their own EBC-to-q_m conversion, a share "
-    f"that barely moves with the grid where the two capacities it is built from move by more than "
-    f"1 mg/cm3. The simplest account of the same 8 is printed beside it with no solve at all: "
+    f"{SHARE_LO:.2f} to {SHARE_HI:.2f} over the basis of their own EBC-to-q_m conversion. "
+    f"Refining the axial grid moves that share by {SHARE_GRID_SPAN:.3f}, reading "
+    f"{SHARE_GRID[0]:.3f} at n_z = {LADDER[0]}, {SHARE_GRID[1]:.3f} at n_z = {NZ} and "
+    f"{SHARE_GRID[2]:.3f} at the first-order Richardson limit of the two, an order less than the "
+    f"{SHARE_HI - SHARE_LO:.2f} the basis alone allows. "
+    f"The simplest account of the same 8 is printed beside it with no solve at all: "
     f"0.83 x 46 = {FAST_SITE_QM:.1f} mg/cm3, the fast-site capacity Part I measures, is the "
     f"paper's 38 to within {abs(FAST_SITE_QM - PAPER_QM):.1f}, and the page's two-site fit lands "
     f"{FIT_TWO['qm'] - FAST_SITE_QM:+.1f} above it; the page claims the computed decomposition, "

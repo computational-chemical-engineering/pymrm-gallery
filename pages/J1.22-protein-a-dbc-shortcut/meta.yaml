@@ -21,12 +21,13 @@ reference:
   container: "Journal of Chromatography A 1216, 8339-8347"
   doi: "10.1016/j.chroma.2009.09.017"
   note: >
-    Read from the page images (journal page = PDF page + 8338): the Langmuir isotherm Eq. 2 and the
-    pore-diffusion particle Eqs. 6 and 7 (p. 8341), the film correlation Eq. 4 and the free diffusivity
-    (p. 8342), the heterogeneous two-site particle Eqs. 8-10 and k_1 (p. 8343), Table 1 with k_2 and
-    q_m2/q_m, the batch Sherwood number and the distribution of fast and slow sites (p. 8344), the column
-    balances and the transfer units Eqs. 16 and 17 (p. 8345), and the constant-pattern and pre-pattern
-    closed form Eqs. 12-15 (pp. 8345-8346). No PDF and no page image is stored in the repository.
+    Read from the page images (journal page = PDF page + 8338): the Langmuir isotherm Eq. 2 (p. 8341),
+    the film correlation Eq. 4, the free diffusivity and D_e (p. 8342), the pore-diffusion particle
+    Eq. 6 with 6a and 6b and the heterogeneous two-site particle Eqs. 8-10 (p. 8343), Table 1 with k_2
+    and q_m2/q_m, k_1, the batch Sherwood number and the distribution of fast and slow sites (p. 8344),
+    the column balances and the transfer units Eqs. 16 to 18 (p. 8345), and the constant-pattern and
+    pre-pattern closed form Eqs. 12-15 (pp. 8344-8345). No PDF and no page image is stored in the
+    repository.
 
 reference_read_from:
   authors: ["Perez-Almodovar, E. X.", "Carta, G."]
@@ -63,11 +64,11 @@ origin_not_consulted:
     note: "Not on disk; nothing on the page rests on it."
   - authors: ["Stone, M. C.", "Tao, Y.", "Carta, G."]
     year: 2009
-    container: "as cited by Part II"
+    container: "as cited by Part I, ref. 26"
     note: "Not on disk; nothing on the page rests on it."
 
 pymrm_min_version: "3.4.1"
-runtime_seconds: 478
+runtime_seconds: 527
 datasets:
   - check_values.csv
 
@@ -78,7 +79,7 @@ validation:
   - "an axial grid ladder with observed orders, its Richardson limit compared with the paper's closed form, and a particle-grid doubling"
   - "the closed form of Eqs. 12-15 against a direct integration of the shrinking-core column equations on a nu-theta grid"
   - "checks.check_jacobian on the two-site column"
-  - "each claim has a break row that moves it, except three labelled structural with the reason"
+  - "each claim has a break row that moves it, except four labelled structural with the reason"
 
 adds: >
   The column: construct_convflux_upwind, construct_div with nu = 0 along the axis and nu = 2 in the
