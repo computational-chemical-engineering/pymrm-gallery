@@ -5,7 +5,7 @@ In a membrane contactor CO2 passes from a gas through the wall of thin tubes int
 - **Structures:** `S6` (laminar tube flow with radial diffusion)
 - **Reference:** K. A. Hoff, O. Juliussen, O. Falk-Pedersen and H. F. Svendsen, Ind. Eng. Chem. Res. 43, 4908-4921 (2004), doi `10.1021/ie034325a` (journal page = PDF page + 4907). Second source, same module and runs, openly available: K. A. Hoff, Dr. Ing. thesis, NTNU 2003, https://hdl.handle.net/11250/248056 (printed page = PDF page - 14). The termolecular rate law is that of Aboudheir et al. (2003), doi `10.1016/j.ces.2003.08.014`, as on page `C2.24`.
 - **Data:** uptakes, transfer coefficients and curves DIGITISED (tier 4) from the vector graphics of the thesis and from Fig. 3 of the paper; four printed sensitivity tables; independent check values. Each file has a provenance sidecar.
-- **Status:** planned in `models.yaml` (set to published at publication)
+- **Status:** published in `models.yaml`
 - **Runtime:** see `meta.yaml` `runtime_seconds`
 
 ## Finding

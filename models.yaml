@@ -2970,7 +2970,7 @@ models:
       constants, and the page inverts the raw temperature and mass columns
       instead. Every reference value used for comparison is one the paper itself
       prints; no modern conductivity is quoted anywhere.
-    related: [A2.3, A2.1, A3.4, I1.3, A3.14, J6.8]
+    related: [A2.3, A2.1, A3.4, I1.3, A3.14, J6.8, F3.9]
 
   - id: A3.4
     slug: wakao-funazkri
@@ -5280,7 +5280,7 @@ models:
       container: "Chemical Engineering Science 58, 5195-5210"
       doi: 10.1016/j.ces.2003.08.014
     data: {tier: 2, method: table, status: complete, note: "Tables 2 to 5; Figs. 7, 8, 10, 12, 14 and 15 digitised"}
-    related: [F3.5, C2.25, A3.2, F3.1]
+    related: [F3.5, C2.25, A3.2, F3.1, F3.9]
 
   - id: C2.21
     slug: printed-rate-laws-co2-methanol-tube
@@ -6215,7 +6215,7 @@ models:
       container: "Chemical Engineering Science 50(4), 565-580"
       doi: 10.1016/0009-2509(94)00443-U
     data: {tier: 6, method: digitised, status: complete}
-    related: [I1.7, C1.3, D2.6, J1.16]
+    related: [I1.7, C1.3, D2.6, J1.16, I1.17]
 
   - id: D3.11
     slug: morud-skogestad-converter-instability
@@ -7256,7 +7256,7 @@ models:
     pymrm_api: [construct_grad, construct_div, NumJac, newton, find_roots, observed_orders]
     data: {tier: 6, method: table, status: complete}
     page: pages/F3.5-co2-amine-absorption/
-    related: [F3.1, F3.2, A4.9, J4.8, C2.25, C2.24]
+    related: [F3.1, F3.2, A4.9, J4.8, C2.25, C2.24, F3.9]
 
   - id: F3.1
     slug: hatta-regimes
@@ -7302,7 +7302,7 @@ models:
     pymrm_api: [construct_grad, construct_div, NumJac, newton, find_roots, observed_orders]
     data: {tier: 6, method: analytical, status: complete}
     page: pages/F3.1-hatta-regimes/
-    related: [F3.2, F3.3, F3.5, B1.1, A4.9, C2.24]
+    related: [F3.2, F3.3, F3.5, B1.1, A4.9, C2.24, F3.9]
 
   - id: F3.2
     slug: van-krevelen-hoftijzer
@@ -7473,7 +7473,8 @@ models:
       the bound CO2, and Hoff's thesis prints that factor for 40 C and fresh solution: 1.54 for 15 wt% MEA under 90 kPa CO2, but 1.07 for 30 wt% MEA under 1 kPa. A pymrm model of the
       tube with the printed constants, none fitted here, tests the rule and gives a range for the gain at low CO2 pressure; constants fitted to the measured rates give up to about 1.12 for the case of 1.07.
     section: F
-    status: planned
+    status: published
+    page: pages/F3.9-hoff-membrane-contactor-mixing-points/
     tier: T1
     priority: P2
     structures: [S6]
@@ -9240,7 +9241,7 @@ models:
       container: "Industrial & Engineering Chemistry Research 52(11), 4249-4265"
       doi: 10.1021/ie302658y
     data: {tier: 2, method: table, note: "Tables 2 to 4 and 6 of the 2013 paper; Table 2 of the pilot plant paper (Krishnamurthy et al., AIChE Journal 60(5), 1830-1842, 2014, 10.1002/aic.14435); digitised points for comparison only"}
-    related: [J1.11, J1.26, J1.12, J1.5, I1.30, D3.10, J1.21]
+    related: [J1.11, J1.26, J1.12, J1.5, I1.30, D3.10, J1.21, I1.17]
 
   - id: J1.19
     slug: sma-ion-exchange-displacement
@@ -11960,7 +11961,8 @@ models:
       the fuel that leaves as air above 1200 K with both mixings, with one and with none, says which loss each mixing lowers, and gives the copper oxide that stays unused
       and the amount of steam that would use up the gain. The reduction rate is also fitted to a breakthrough measured by the same authors (2010).
     section: I
-    status: planned
+    status: published
+    page: pages/I1.17-noorman-packed-bed-chemical-looping/
     tier: T1
     priority: P1
     structures: [S4, S5, S10]
@@ -12010,7 +12012,7 @@ models:
       Read from the page images (300 ppi) with its companion on the sorbent (Chemical Engineering Science 55, 3461-3474,
       doi 10.1016/s0009-2509(99)00596-5). Wall coefficient, uptake constant, wall and feed temperature of the simulations and the definition of conversion are
       not printed; the page carries four sets of inputs. Kinetics from Xu and Froment (page C2.1).
-    related: [I1.9, C2.1, D3.1, H1.3, H1.6, J1.5, I1.30, I1.8]
+    related: [I1.9, C2.1, D3.1, H1.3, H1.6, J1.5, I1.30, I1.8, I1.17]
 
   - id: I1.32
     slug: iemr-packed-tube-apparent-km
@@ -12138,4 +12140,4 @@ models:
                 NumJac, newton, checks.find_roots, checks.observed_orders]
     data: {tier: 6, method: table, status: complete}
     page: pages/H1.3-pd-membrane-concentration-polarisation/
-    related: [H1.1, H1.4, H1.7, A2.6, A2.3, I1.22, H1.14]
+    related: [H1.1, H1.4, H1.7, A2.6, A2.3, I1.22, H1.14, F3.9]

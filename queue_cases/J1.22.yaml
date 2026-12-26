@@ -37,3 +37,6 @@ text_layer:
   render_at: 300 ppi, pdftoppm (done; every number read on images)
 validation_route: the paper's own closed form (Part I Eqs 12-18) and its drawn curves (Figs 7, 8)
 updated: '2026-12-26'
+correction_search: >-
+  CORRECTION SEARCH 2026-12-26: Crossref has no update, erratum or relation for doi 10.1016/j.chroma.2009.09.017 and 10.1016/j.chroma.2009.09.033; one web
+  search found no erratum or comment. Published by decision card gallery-critical-pages.

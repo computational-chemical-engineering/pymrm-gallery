@@ -5,7 +5,7 @@ A packed bed of copper oxide burns methane without mixing it with air: fuel and 
 - **Structures:** `S4` (transient bed), `S5` (two sharp fronts), `S10` (gas in quasi-steady state as an algebraic row)
 - **Reference:** S. Noorman, M. van Sint Annaland and J. A. M. Kuipers, Ind. Eng. Chem. Res. 46(12), 4212-4220 (2007), doi `10.1021/ie061178i` (journal page = PDF page + 4211). Measurements: the same authors, Chem. Eng. Sci. 65, 92-97 (2010), doi `10.1016/j.ces.2009.02.004`.
 - **Data:** Figs. 7a, 8, 10b, 14, 15 and 16 of 2007 (curves calculated by the authors) and Figs. 6 and 8 of 2010 (measured), DIGITISED (tier 4); a stored scan of this page's model; independent check values. Each file has a provenance sidecar.
-- **Status:** planned in `models.yaml` (set to published at publication)
+- **Status:** published in `models.yaml`
 - **Runtime:** see `meta.yaml` `runtime_seconds`
 
 ## Finding
