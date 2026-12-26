@@ -26,7 +26,8 @@ acquisition:
     at py 1076, lower (H2/CO2) 0.000 at py 2464 and 0.500 at py 1306.
     Markers assigned to (bulb, species) using the unambiguous t=0 charge
     (bulb 1 = H2+N2, bulb 2 = N2+CO2) together with closure and the closed-cell
-    exchange balance.
+    exchange balance. The opening merges markers that touch; those were
+    separated by hand.
   operator: "Claude Opus 5 (assisted), reviewed by the gallery maintainers"
   date: 2026-07-25
   estimated_error: >
@@ -34,20 +35,19 @@ acquisition:
     0.025 (upper block) and 0.05 (lower block) gridline spacing.
 
 validation:
-  closure: "max |sum(x) - 1| = 0.0073, mean 0.0031 over all complete bulb/time pairs"
+  closure: "max |sum(x) - 1| = 0.0073, mean 0.0022 over all 10 bulb/time pairs"
   monotonicity: "all six series monotonic; for N2 this is an observation, not a requirement"
-  exchange_balance: "V1*dx1 = -V2*dx2 satisfied to 0.19% (H2), 0.82% (CO2), 3.13% (N2)"
+  exchange_balance: "V1*dx1 = -V2*dx2 within 0.004 mole fraction for every species and time (relative to V1*dx1: at most 7.5 %, at 1 h)"
   note: >
     Closure alone cannot identify which bulb is which (swapping the bulbs
     preserves it), and nearest-neighbour continuation fails for nitrogen because
-    the two N2 series cross - that crossing is POINT O, the phenomenon the
-    experiment exists to show. The assignment therefore uses the t=0 charge plus
+    the two N2 series cross - that crossing is POINT O of the paper's figure. The assignment therefore uses the t=0 charge plus
     the exchange balance, and monotonicity is retained as an independent check
     that was not used to make the assignment.
 
-missing:
-  - "CO2, bulb 2, t = 2 h  - marker overlaps another series in the figure"
-  - "H2,  bulb 2, t = 12 h - marker overlaps another series in the figure"
+overlapping_markers:
+  - "H2 bulb 1 and CO2 bulb 2 at t = 2 h touch; read one by one, error about 0.002"
+  - "H2 bulb 1 and H2 bulb 2 at t = 12 h overlap; read one by one, error about 0.003"
 
 columns:
   - {name: time_h,  unit: h,   description: elapsed time}

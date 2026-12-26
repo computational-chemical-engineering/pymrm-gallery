@@ -6,7 +6,7 @@ at 35.2 °C and 1 atm) the measured nitrogen difference between the bulbs shrink
 zero and then grows the other way, which a Fick law for nitrogen with a positive
 diffusivity cannot give.** The Maxwell–Stefan equations do give it with constants from
 binary measurements, nothing fitted: their mean deviation from the measured mole
-fractions after the start is 0.75 % <!-- claim: mean_abs_dev_after_t0 --> (absolute). Scalar Wilke diffusivities from the
+fractions after the start is 0.70 % <!-- claim: mean_abs_dev_after_t0 --> (absolute). Scalar Wilke diffusivities from the
 same constants give the crossing too when a correction flux makes the fluxes sum to
 zero, but then the mean error in the nitrogen difference over the start and the four
 later sampling times is 2.7 % <!-- claim: wilke_correction_flux_dev --> (absolute), against
@@ -18,11 +18,11 @@ later sampling times is 2.7 % <!-- claim: wilke_correction_flux_dev --> (absolut
 
 ## Agreement
 
-0.59 % <!-- claim: mean_abs_deviation --> mean absolute deviation in mole
-fraction on the 28 <!-- claim: n_points --> digitised points, largest 1.79 % <!-- claim: max_abs_deviation -->,
+0.56 % <!-- claim: mean_abs_deviation --> mean absolute deviation in mole
+fraction on the 30 <!-- claim: n_points --> digitised points, largest 1.79 % <!-- claim: max_abs_deviation -->,
 nothing fitted. The t = 0 rows among them are the model's input: over the
-22 <!-- claim: n_points_after_t0 --> points after t = 0 the mean is
-0.75 % <!-- claim: mean_abs_dev_after_t0 -->, where the paper reports
+24 <!-- claim: n_points_after_t0 --> points after t = 0 the mean is
+0.70 % <!-- claim: mean_abs_dev_after_t0 -->, where the paper reports
 0.7 % <!-- claim: paper_dev_these_runs --> for its own predictions of these runs.
 
 Point O (osmotic diffusion) at 0.96 <!-- claim: point_o_time_h --> h and the
@@ -38,10 +38,11 @@ again.
 
 It exposes a lost decade in any of the three diffusivities and 61.8 for 16.8 in
 D(N2-CO2), which more than double the mean deviation. It does not expose every digit
-swap, nor an error of about ten percent: 4 <!-- claim: n_wrong_readings_fit_better --> wrong
-readings fit slightly better than the values of the paper. They are 86.0 for 68.0 in
-D(H2-CO2), 93.3 for 83.3 in D(H2-N2), 15.8 for 16.8 in D(N2-CO2), and the geometric
-(L/A) in place of the effective one (values in the notebook). The constants
+swap, nor an error of about ten percent: 3 <!-- claim: n_wrong_readings_fit_better --> wrong
+readings fit slightly better than the values of the paper. They are 93.3 for 83.3 in
+D(H2-N2), 15.8 for 16.8 in D(N2-CO2), and the geometric (L/A) in place of the effective
+one (values in the notebook). A fourth, 86.0 for 68.0 in D(H2-CO2), gives a mean
+deviation that these data cannot tell from that of the paper's values. The constants
 rest on the reading of the paper.
 
 Flux uniformity along the capillary (below 1e-12 <!-- claim: flux_nonuniformity -->)
@@ -53,8 +54,8 @@ Neither can see a wrong constant. The notebook's break table perturbs the
 three pair diffusivities, the effective (L/A) and the volume of bulb 2 by a digit
 swap or a lost decade: every row moves the data
 comparison, the regime times or both, and none lifts the flux non-uniformity
-above 1e-10 (6 <!-- claim: n_injections_flux_within_bound --> rows). They are kept, labelled structural, because they catch what
-nothing else here catches: an unconverged capillary solve and a wrong `nu`.
+above 1e-10 (6 <!-- claim: n_injections_flux_within_bound --> rows). They are kept, labelled structural, because they show an unconverged
+capillary solve and a wrong `nu` directly.
 
 ## Numerical error
 
@@ -66,7 +67,7 @@ at least 0.9 <!-- claim: timestep_observed_order --> and at most 1.1 <!-- claim:
 production 400 steps of 3.0e-4 <!-- claim: timestep_error_ns400 --> against
 `solve_ivp` on the same grid. Time dominates, 183 <!-- claim: time_over_grid_error_ratio -->
 times the spatial error; the mean
-model-vs-data deviation is 3.6e3 <!-- claim: dev_over_grid_error --> times the
+model-vs-data deviation is 3.5e3 <!-- claim: dev_over_grid_error --> times the
 spatial error.
 
 ## What pymrm adds
@@ -87,7 +88,7 @@ the page repeats it.
   1.4 % <!-- claim: ms_n2_dev --> for Maxwell-Stefan.
 - The error of the correction-flux form belongs to Wilke's diffusivities, not to that
   form. With three constant diffusivities fitted to these same points it has a mean
-  deviation of 0.39 % <!-- claim: fitted_scalar_mean_dev --> over all points, below the
+  deviation of 0.37 % <!-- claim: fitted_scalar_mean_dev --> over all points, below the
   Maxwell-Stefan prediction. A Fick law for nitrogen itself fails with any positive
   diffusivity. The fit sets the diffusivity of nitrogen to zero, so that the correction
   flux alone carries it. These constants hold for these runs only: with them no nitrogen
@@ -103,15 +104,58 @@ the page repeats it.
 
 ## Data
 
-Digitised from Figure 2 by programmatic marker extraction, validated by closure,
-monotonicity and the closed-cell exchange balance. See
-`data/duncan-toor-1962-run1.meta.yaml` for the method and its limits.
+Digitised from Figure 2 by programmatic marker extraction, checked by closure,
+monotonicity and the closed-cell exchange balance (closure and the balance were also
+used to assign the markers). Two pairs of markers touch or overlap and were read one by
+one. See `data/duncan-toor-1962-run1.meta.yaml` for the method and its limits.
 
 All model parameters were checked against the paper text. The paper uses an
 *effective* (L/A) measured from binary runs, not the geometric value; the
 notebook prints both.
 
 ## Corrections
+
+- 2026-12-26: "Two markers of the figure overlap another series and could not be separated". Both pairs of
+  markers can be read: at 2 h they touch, at 12 h they overlap. They were read one by one, and the two rows that
+  held the mean of two merged markers (hydrogen in bulb 1 at 2 h and at 12 h) were corrected. The dataset has
+  30 <!-- claim: n_points --> rows, 24 <!-- claim: n_points_after_t0 --> of them after t = 0. The mean deviation is
+  0.56 % <!-- claim: mean_abs_deviation --> over all rows, where the old text said "0.59 %" on "the 28" rows, and
+  0.70 % <!-- claim: mean_abs_dev_after_t0 --> after t = 0, where it said "0.75 %" on "over the 22" rows. The fitted
+  scalar form has 0.37 % <!-- claim: fitted_scalar_mean_dev --> over all points, not "0.39 %", and the model-vs-data
+  deviation is 3.5e3 <!-- claim: dev_over_grid_error --> times the spatial error, not "3.6e3".
+- 2026-12-26: "4 wrong readings fit slightly better than the values of the paper", "one of them 86.0 for
+  68.0 in a diffusivity". With the corrected rows 3 <!-- claim: n_wrong_readings_fit_better --> wrong readings fit
+  slightly better. The fourth, 86.0 for 68.0 in D(H2-CO2), gives a mean deviation that these data cannot tell from
+  that of the paper's values.
+- 2026-12-26: reuse advice "any page tagged `struct:S9` can use the same pattern". The flux of `TwoBulbCell`
+  has a zero sum of fluxes built in, and `S9` also covers the Stefan tube (`A4.8`) and the dusty gas model (`A4.3`).
+  The core serves an ideal gas without a net flux; with a net flux a term $x_i N_t$ is added to the flux and one more
+  condition finds $N_t$.
+- 2026-12-26: "$[B]$ depends on composition, so the flux of each species depends on the gradients of all of them".
+  The coupling comes from the off-diagonal terms of $[B]$. The reversal of nitrogen is also there with $[B]$ frozen
+  at the mean composition (printed in the notebook).
+- 2026-12-26: "they catch what nothing else here catches". The structural pair shows an unconverged capillary
+  solve and a wrong `nu` directly; the page does not show that no other check responds to them.
+- 2026-12-26: "`B1.11` multicomponent pellet" as a related page. The gallery has no such page; the entry is removed.
+- 2026-12-26: the provenance sidecar gave the exchange balance of the last sampling time as the balance of every
+  time. The notebook now prints the largest mismatch over all species and times, and the closure statistics
+  of the corrected rows.
+- 2026-12-26: "validated by three independent checks". Closure and the exchange balance were also used to assign the
+  markers, so they are not independent of that; only monotonicity was not used.
+- 2026-12-26: "the $n$ fluxes are independent" for a porous medium. At uniform pressure the fluxes obey Graham's law,
+  $\sum_i \sqrt{M_i}\,N_i = 0$, and do not sum to zero.
+- 2026-12-26: "Keep the flux-uniformity and mole-balance checks only as what they are". With a reaction in the
+  capillary the flux changes along it and both checks fail although the solve has converged.
+- 2026-12-26: reuse advice "`LENGTH`, `VOL_1`, `VOL_2`, `LA_EFF`" for another cell. Only $(L/A)$ acts on the mole
+  fractions; `LENGTH` alone changes only the capillary volume.
+- 2026-12-26: "because a residual concentration gradient exists inside the bulbs, so the effective diffusion path is
+  longer than the capillary". The paper says that if some concentration gradient exists in the bulbs the effective length differs from the
+  geometric one, and gives no cause;
+  the page states the three values of its Table 1 instead.
+- 2026-12-26: "built the cleanest possible demonstration" and "That crossing is the point of the experiment". The
+  paper states its object as a more stringent test of the Maxwell-Stefan equations where they differ most from binary
+  diffusion; the crossing is point O. The figure title "Nitrogen: four regimes in one experiment" claimed more than these runs show: the data
+  show the reversal, the model also a barrier.
 
 - 2026-12-23: "against Toor's linearisation, resolving the composition dependence of
   [B]" was listed as an addition of the page, and the notebook said "The original
@@ -126,8 +170,8 @@ notebook prints both.
 - 2026-12-23: "The notebook's break table perturbs each of the five transcribed constants
   by one digit", and the data comparison was called the guard on them. D(H2-CO2) was not
   perturbed, and the rows are digit swaps and lost decades. The comparison does not expose
-  errors of about ten percent, nor 86.0 for 68.0 in D(H2-CO2):
-  4 <!-- claim: n_wrong_readings_fit_better --> wrong readings fit slightly better than
+  errors of about ten percent:
+  3 <!-- claim: n_wrong_readings_fit_better --> wrong readings fit slightly better than
   the values of the paper.
 - 2026-12-23: reuse advice "add Knudsen terms to $[B]$: this becomes the dusty gas model" and
   "add a source term to the residual". The dusty gas model needs all n fluxes, which do not

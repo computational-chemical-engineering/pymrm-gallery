@@ -43,16 +43,16 @@ diffusion, reverse diffusion, diffusion barrier).
   transient to at most 1e-10 <!-- claim: ms_independent_equivalence --> in mole
   fraction; Maxwell–Stefan is invariant to the eliminated species to at most
   1e-10 <!-- claim: ms_elimination_spread -->.
-- **Against the Duncan–Toor measurements** (the `A4.9` dataset, 28
+- **Against the Duncan–Toor measurements** (the `A4.9` dataset, 30
   <!-- claim: n_exp_points --> points): mean absolute deviation
-  0.59 % <!-- claim: mean_abs_dev_ms --> (mole %) for Maxwell–Stefan and
-  3.14 % <!-- claim: mean_abs_dev_wilke --> for the Wilke scalar law with CO₂
+  0.56 % <!-- claim: mean_abs_dev_ms --> (mole %) for Maxwell–Stefan and
+  3.04 % <!-- claim: mean_abs_dev_wilke --> for the Wilke scalar law with CO₂
   eliminated; without the t = 0 points
-  0.75 % <!-- claim: mean_abs_dev_ms_after_t0 --> and
-  3.99 % <!-- claim: mean_abs_dev_wilke_after_t0 -->. Over the 22 <!-- claim: n_paired_points --> points after t = 0 (the
+  0.70 % <!-- claim: mean_abs_dev_ms_after_t0 --> and
+  3.80 % <!-- claim: mean_abs_dev_wilke_after_t0 -->. Over the 24 <!-- claim: n_paired_points --> points after t = 0 (the
   t = 0 points are the initial condition, paired difference exactly zero) the
-  paired difference is 3.25 % <!-- claim: mean_abs_dev_wilke_minus_ms -->
-  with a standard error of 0.58 % <!-- claim: mean_abs_dev_wilke_minus_ms_se -->
+  paired difference is 3.10 % <!-- claim: mean_abs_dev_wilke_minus_ms -->
+  with a standard error of 0.55 % <!-- claim: mean_abs_dev_wilke_minus_ms_se -->
   (points taken as independent). On the nitrogen bulb difference (5
   <!-- claim: n_n2_points --> paired times): 1.38 % <!-- claim: n2_diff_err_ms -->
   against 9.07 % <!-- claim: n2_diff_err_wilke -->; over the 4
@@ -60,12 +60,12 @@ diffusion, reverse diffusion, diffusion barrier).
   9.61 % <!-- claim: n2_diff_err_wilke_minus_ms --> with standard error
   1.50 % <!-- claim: n2_diff_err_wilke_minus_ms_se -->. Nothing fitted.
 - **The scalar law needs a repair, and the answer depends on it.** Its mean deviation is
-  1.44 % <!-- claim: mean_abs_dev_wilke_elim_n2 --> with N₂ eliminated and
-  4.31 % <!-- claim: mean_abs_dev_wilke_elim_h2 --> with H₂ eliminated. Applied
+  1.43 % <!-- claim: mean_abs_dev_wilke_elim_n2 --> with N₂ eliminated and
+  4.40 % <!-- claim: mean_abs_dev_wilke_elim_h2 --> with H₂ eliminated. Applied
   to all three species its fluxes miss `sum(J) = 0` by
   104.8 % <!-- claim: wilke_closure_defect --> of the largest flux. With a correction
   flux on all three species the mean deviation is
-  1.25 % <!-- claim: mean_abs_dev_wilke_correction -->, and nitrogen crosses zero at
+  1.22 % <!-- claim: mean_abs_dev_wilke_correction -->, and nitrogen crosses zero at
   1.31 <!-- claim: wilke_correction_point_o_time_h --> h with a barrier at
   8.15 <!-- claim: wilke_correction_barrier_time_h --> h and a bulb difference of
   0.0912 <!-- claim: wilke_correction_barrier_dx -->.
@@ -126,6 +126,22 @@ diffusivity; it is neither of the two repairs run here.
 
 ## Corrections
 
+- 2026-12-26: the comparison used the `A4.9` rows with two markers absent and two holding the mean of two merged
+  markers; those four rows are corrected. The page now compares on 30 <!-- claim: n_exp_points --> points
+  ("the `A4.9` dataset, 28") and 24 <!-- claim: n_paired_points --> of them after t = 0 ("Over the 22"). The mean
+  deviations are 0.56 % <!-- claim: mean_abs_dev_ms --> for Maxwell–Stefan ("0.59 %"),
+  3.04 % <!-- claim: mean_abs_dev_wilke --> for Wilke with CO₂ eliminated ("3.14 %"),
+  1.43 % <!-- claim: mean_abs_dev_wilke_elim_n2 --> with N₂ eliminated ("1.44 %"),
+  4.40 % <!-- claim: mean_abs_dev_wilke_elim_h2 --> with H₂ eliminated ("4.31 %") and
+  1.22 % <!-- claim: mean_abs_dev_wilke_correction --> with a correction flux ("1.25 %"). After t = 0 they are
+  0.70 % <!-- claim: mean_abs_dev_ms_after_t0 --> ("0.75 %") and 3.80 % <!-- claim: mean_abs_dev_wilke_after_t0 -->
+  ("3.99 %"), and the paired difference is 3.10 % <!-- claim: mean_abs_dev_wilke_minus_ms --> ("3.25 %") with a standard
+  error of 0.55 % <!-- claim: mean_abs_dev_wilke_minus_ms_se --> ("0.58 %").
+- 2026-12-26: reuse advice "`length`, `vol_1`, `vol_2`, `LA_EFF` for another straight capillary". Only $(L/A)$ acts on
+  the mole fractions; `length` alone changes only the capillary volume.
+- 2026-12-26: "any `struct:S9` page can swap constitutive models this way". The closures serve a closed cell without a
+  net flux; a Stefan tube (`A4.8`) has one.
+- 2026-12-26: "`B1.11` multicomponent pellet" as a related page. The gallery has no such page; the entry is removed.
 - 2026-12-23: "the scalar effective diffusivity fails structurally: osmotic diffusion, uphill
   diffusion, and the diffusion barrier", and one species "always has to be demoted". Only a
   species that carries a positive scalar diffusivity itself, without a net or correction
@@ -146,7 +162,7 @@ diffusivity; it is neither of the two repairs run here.
   the difference against time.
 - 2026-12-23: the digitisation error was given as the only yardstick for the deviations. Duncan
   and Toor expect a larger experimental error, 2.6 mole % (p. 41). The mean deviation of the Wilke law
-  with nitrogen by difference, 1.44 % <!-- claim: mean_abs_dev_wilke_elim_n2 -->, lies inside it, but single
+  with nitrogen by difference, 1.43 % <!-- claim: mean_abs_dev_wilke_elim_n2 -->, lies inside it, but single
   points do not.
 - 2026-12-23: reuse advice to judge a scalar diffusivity from the off-diagonal elements at the feed
   composition. These depend on the eliminated species: compare the fluxes.

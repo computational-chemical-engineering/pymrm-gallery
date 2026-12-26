@@ -33,7 +33,7 @@
 # zero and then grows the other way, which a Fick law for nitrogen with a positive
 # diffusivity cannot give.** The Maxwell–Stefan equations do give it with constants from
 # binary measurements, nothing fitted: their mean deviation from the measured mole
-# fractions after the start is 0.75 % (absolute). Scalar Wilke diffusivities from the
+# fractions after the start is 0.70 % (absolute). Scalar Wilke diffusivities from the
 # same constants give the crossing too when a correction flux makes the fluxes sum to
 # zero, but then the mean error in the nitrogen difference over the start and the four
 # later sampling times is 2.7 % (absolute), against 1.4 % for Maxwell–Stefan.
@@ -83,8 +83,9 @@ claims = Claims(PAGE.split("-")[0])
 # mixtures that is essentially always true. For three or more species it is not,
 # because each species is dragged by every other one.
 #
-# Duncan and Toor (1962) built the cleanest possible demonstration: two bulbs of
-# gas joined by a thin capillary, held at 35.2 °C and 1 atm. Bulb 1 was charged
+# Duncan and Toor (1962) tested the Maxwell–Stefan equations where they differ
+# most from binary diffusion: two bulbs of gas joined by a thin capillary, held at
+# 35.2 °C and 1 atm. Bulb 1 was charged
 # with hydrogen and nitrogen, bulb 2 with nitrogen and carbon dioxide. Hydrogen
 # and carbon dioxide then exchange through the capillary, and nitrogen, which
 # starts only slightly apart between the two bulbs (the difference is printed in
@@ -144,9 +145,11 @@ claims = Claims(PAGE.split("-")[0])
 # B_{ij} = -x_i\!\left(\frac{1}{\mathrm{D}_{ij}} - \frac{1}{\mathrm{D}_{in}}\right).
 # $$
 #
-# $[B]$ depends on composition, so the flux of each species depends on the
-# gradients of *all* of them. That coupling is the entire phenomenon: the
-# off-diagonal terms let $N_i$ be nonzero when $\nabla x_i = 0$.
+# $[B]$ is not diagonal, so the flux of each species depends on the gradients of
+# *all* of them. That coupling is the entire phenomenon: the off-diagonal terms
+# let $N_i$ be nonzero when $\nabla x_i = 0$. $[B]$ also depends on composition,
+# but the reversal does not need that: it is there with $[B]$ frozen at the mean
+# too (printed under "Results").
 #
 # **Capillary and bulbs.** The capillary volume is about 0.4 % of a bulb volume
 # (computed in "PyMRM implementation"), so it is quasi-steady: at each instant
@@ -179,13 +182,13 @@ claims = Claims(PAGE.split("-")[0])
 #
 # - The paper does **not** use the geometric length/area ratio of the capillary.
 #   It measured an *effective* $(L/A)$ from seven binary diffusion runs (its
-#   Table 1; both values are in the next cell) because a residual concentration
-#   gradient exists inside the bulbs, so the effective diffusion path is longer
-#   than the capillary. It states that Figure 2 is computed with the effective
-#   value, and this page follows that.
+#   Table 1: 253.1, 263.9 and 258.5 1/cm for the three pairs, average 258.1; the
+#   values used are in the next cell), because a concentration gradient inside
+#   the bulbs would change the length of the diffusion path. It states that
+#   Figure 2 is computed with the effective value, and this page follows that.
 # - The initial compositions are the $t=0$ points of Figure 2 itself, read from
 #   the dataset. Nitrogen does **not** start equal in the two bulbs: it starts
-#   apart and then crosses over. That crossing is the point of the experiment.
+#   apart and then crosses over. That crossing is point O.
 
 # %%
 # Physical constants and cell geometry, Duncan and Toor (1962).
@@ -223,13 +226,16 @@ print(f"effective L/A {LA_EFF / 100:.1f} 1/cm against geometric {LA_GEOM / 100:.
 #
 # Bulb compositions versus time, digitised from Figure 2 of the original article.
 # The extraction was programmatic (600 dpi render, morphological opening to
-# isolate the markers, axis calibration from the gridlines) and is validated by
-# three independent checks recorded in the provenance sidecar: composition
-# closure, monotonicity of all six series (for nitrogen an observation, not a
-# requirement), and the closed-cell exchange balance.
+# isolate the markers, axis calibration from the gridlines) and is checked for
+# composition closure, monotonicity of all six series (for nitrogen an
+# observation, not a requirement) and the closed-cell exchange balance (the
+# provenance sidecar records the results). Closure and the balance were also used
+# to assign the markers, so they are not independent of that.
 #
-# Two markers of the figure overlap another series and could not be separated;
-# they are absent rather than guessed (the count of points is printed below).
+# Two pairs of markers touch or overlap: hydrogen in bulb 1 with carbon dioxide in
+# bulb 2 at 2 h, and the two hydrogen markers at 12 h. They were read one by one,
+# with an error of about 0.002 at 2 h and 0.003 at 12 h (the count of points is
+# printed below).
 # The initial bulb compositions are the $t = 0$ rows, normalised to sum to one.
 
 # %%
@@ -270,6 +276,22 @@ print(f"\n{N_POINTS} points, {data['time_h'].nunique()} times, "
       f"estimated error {meta['acquisition']['estimated_error'].strip()}")
 print(f"initial N2 difference between the bulbs: {X1_0[1] - X2_0[1]:+.4f}")
 print(f"measured: largest |N2 difference| / initial = {EXP_DX_RATIO:.2f}")
+
+# Checks recorded in the provenance sidecar, recomputed from the rows: closure of each
+# bulb composition and the closed-cell exchange balance V1 dx1 = -V2 dx2.
+_wide = data.pivot_table(index=["time_h", "bulb"], columns="species", values="x")
+_closure = (_wide.sum(axis=1) - 1.0).abs()
+_dx1 = _wide.xs(1, level="bulb").loc[1:] - _wide.xs(1, level="bulb").loc[0]
+_dx2 = _wide.xs(2, level="bulb").loc[1:] - _wide.xs(2, level="bulb").loc[0]
+_gap = VOL_1 * _dx1 + VOL_2 * _dx2                      # zero when the bulbs exchange exactly
+_gap_x = (_gap / VOL_1).abs()                           # as a mole fraction of bulb 1
+_gap_rel = (_gap.abs() / (VOL_1 * _dx1.abs()))          # relative to the change of bulb 1
+print(f"closure |sum x - 1|: largest {_closure.max():.4f}, mean {_closure.mean():.4f} "
+      f"over {len(_closure)} bulb/time pairs")
+print(f"exchange balance V1 dx1 + V2 dx2, as a mole fraction of bulb 1: at most "
+      f"{_gap_x.max().max():.4f} for every species and time; relative to V1 dx1 at most "
+      f"{_gap_rel.max().max():.1%} (species {_gap_rel.max().idxmax()}, "
+      f"{_gap_rel.max(axis=1).idxmax():g} h)")
 data.head()
 
 
@@ -470,7 +492,7 @@ ax.annotate("uphill (reverse) diffusion", xy=(4.0, 0.005), fontsize=9,
             ha="center", style="italic")
 ax.set_xlabel("time, $t$ [h]")
 ax.set_ylabel(r"$x_{\mathrm{N_2},1} - x_{\mathrm{N_2},2}$ [-]")
-ax.set_title("Nitrogen: four regimes in one experiment")
+ax.set_title("Nitrogen: the data show the reversal, the model also a barrier")
 ax.legend(frameon=False, loc="lower right")
 fig.tight_layout()
 plt.show()
@@ -507,11 +529,13 @@ print(f"the measured difference is largest at {exp_dx.abs().idxmax():.0f} h, the
 # that depends on the constants, and it is a coarse one.** It exposes a lost decade
 # in any of the three diffusivities and 61.8 for 16.8 in D(N$_2$-CO$_2$), which more
 # than double the mean deviation (the break table below). It does not expose every
-# digit swap, nor an error of about ten percent: 4 wrong readings fit slightly better
-# than the values of the paper (printed below the break table). They are 86.0 for 68.0
-# in D(H$_2$-CO$_2$), 93.3 for 83.3 in D(H$_2$-N$_2$), 15.8 for 16.8 in
-# D(N$_2$-CO$_2$), and the geometric $(L/A)$ in place of the effective one. The constants rest on the
-# reading of the paper, not on this comparison.
+# digit swap, nor an error of about ten percent: 3 wrong readings fit slightly better
+# than the values of the paper (printed below the break table). They are 93.3 for
+# 83.3 in D(H$_2$-N$_2$), 15.8 for 16.8 in D(N$_2$-CO$_2$), and the geometric
+# $(L/A)$ in place of the effective one. A fourth, 86.0 for 68.0 in
+# D(H$_2$-CO$_2$), gives a mean deviation that these data cannot tell from that of
+# the paper's values (printed with the others). The constants rest on the reading
+# of the paper, not on this comparison.
 #
 # **2. Grid refinement** on the time-exact `solve_ivp` route, so the time error is
 # removed rather than mixed in. **3. Time-step refinement** of backward Euler on
@@ -719,9 +743,11 @@ claims.count("n_injections_flux_within_bound", FLUX_VALS, 1e-10, above=False, mi
 WRONG_READINGS = [
     ("D(H2-N2) 93.3 instead of 83.3", dict(d_ms=with_d(0, 1, 93.3e-6))),
     ("D(N2-CO2) 15.8 instead of 16.8", dict(d_ms=with_d(1, 2, 15.8e-6))),
-    ("D(H2-CO2) 86.0 instead of 68.0", dict(d_ms=with_d(0, 2, 86.0e-6))),
     ("geometric L/A 251.1 instead of effective 258.1", dict(la_eff=LA_GEOM)),
 ]
+# A fourth wrong reading is a tie with the paper's values on these data: its mean
+# deviation differs from theirs by far less than the 0.5 mole % of the sidecar.
+TIED_READING = ("D(H2-CO2) 86.0 instead of 68.0", dict(d_ms=with_d(0, 2, 86.0e-6)))
 
 
 T_HOURS = np.arange(T_END / 3600.0 + 1.0)      # the measured times are whole hours
@@ -738,15 +764,17 @@ def exact_errors(c, sol=None):
                 n2_dev=float(np.mean(np.abs(dx - exp_dx.values))))
 
 
-def wrong_reading_ratios(**over):
+def wrong_reading_ratios(readings=None, **over):
     """Mean |model - measured| of each wrong reading over that of the unchanged constants."""
+    readings = WRONG_READINGS if readings is None else readings
     devs = [exact_errors(TwoBulbCell(**{**CELL, **over, **wrong}, n_z=N_Z))["mean"]
-            for _, wrong in [("", {}), *WRONG_READINGS]]
+            for _, wrong in [("", {}), *readings]]
     return np.array(devs[1:]) / devs[0]
 
 
 MS_EXACT = exact_errors(cell, ode)
 WRONG_RATIOS = wrong_reading_ratios()
+TIED_RATIO = float(wrong_reading_ratios([TIED_READING])[0])
 claims.count("n_wrong_readings_fit_better", WRONG_RATIOS, 1.0, above=False,
              min_margin=0.01, note="wrong readings whose mean deviation is below that of the paper's values")
 
@@ -893,7 +921,9 @@ print(f"\nThe D(N2-CO2) digit swap moves the mean deviation from "
 print("\nWhat the comparison does not expose, mean deviation over all points, time-exact route [mole %]:")
 print(f"  {'values of the paper':48s} {100 * MS_EXACT['mean']:.3f}")
 for (_what, _), _r in zip(WRONG_READINGS, WRONG_RATIOS):
-    print(f"  {_what:48s} {100 * _r * MS_EXACT['mean']:.3f}")
+    print(f"  {_what:48s} {100 * _r * MS_EXACT['mean']:.3f}  ({_r - 1:+.1%})")
+print(f"  {TIED_READING[0]:48s} {100 * TIED_RATIO * MS_EXACT['mean']:.3f}  ({TIED_RATIO - 1:+.1%}): "
+      f"a tie with the values of the paper, these data do not decide between them")
 
 # %% [markdown]
 # ## What pymrm adds
@@ -928,8 +958,8 @@ for (_what, _), _r in zip(WRONG_READINGS, WRONG_RATIOS):
 #
 # The error of the correction-flux form belongs to Wilke's diffusivities, not to that
 # form. With three constant diffusivities fitted to these same points it has a mean
-# deviation of 0.39 mole % over all points, below the 0.59 mole % of the
-# Maxwell–Stefan prediction. A Fick law for nitrogen itself fails with any positive
+# deviation of 0.37 mole % over all points, below that of the Maxwell–Stefan
+# prediction on the same route (both are in the table above). A Fick law for nitrogen itself fails with any positive
 # diffusivity. The fit sets the diffusivity of nitrogen to zero, so that the correction
 # flux alone carries it. These constants hold for these runs only: with them no nitrogen
 # could enter a bulb that starts without it, as it does in the paper's Figure 4. What
@@ -1012,6 +1042,17 @@ ax.legend(frameon=False)
 fig.tight_layout()
 plt.show()
 
+def lin_dx(th):
+    """N2 difference of the linearised solution ([B] frozen at the mean) at th hours."""
+    return float(toor_difference(th * 3600.0, X1_0, X2_0, *geo)[0, 1])
+
+
+_lin_o = find_roots(lin_dx, 0.0, T_END / 3600.0, n_scan=64)
+if len(_lin_o["roots"]) != 1:
+    raise RuntimeError(f"linearised N2 difference does not cross zero once: {_lin_o['message']}")
+_lin_ext = refined_max(lin_dx, 0.0, T_END / 3600.0)    # dx starts negative, so its maximum is the reversed side
+print(f"linearised solution ([B] frozen at the mean): the N2 difference crosses zero at "
+      f"{_lin_o['roots'][0]:.2f} h and reaches {_lin_ext:.3f} the other way")
 print(f"largest |linearised - full| in the N2 difference: {BASE['toor_max_dev']:.4f}, "
       f"{BASE['toor_dev_frac']:.1%} of |dx_N2| at the barrier")
 print(f"with every D_ij equal ([B] constant): largest |linearised - full| below 1e-10 "
@@ -1027,26 +1068,31 @@ print(f"mean |error| against the measured N2 difference: linearised "
 # | Change | Where |
 # |---|---|
 # | Different species or more of them | `SPECIES`, `D_MS` and the dataset; `TwoBulbCell` takes any `n_c`. The helpers of this notebook are written for three species: `bulb_composition`, `full`, and the position of nitrogen in the state vector in `regimes` and `study` |
-# | Different cell geometry | `LENGTH`, `VOL_1`, `VOL_2`, `LA_EFF` |
+# | Different cell geometry | `VOL_1`, `VOL_2` and `LA_EFF`. Only $(L/A)$ acts on the mole fractions; `LENGTH` alone changes only the capillary volume, which must stay small against the bulbs. The effective $(L/A)$ belongs to this cell: measure it again, as the paper did with binary runs |
 # | Different temperature or pressure | `D_MS`: the values hold at 35.2 °C and 1 atm and scale as $1/p$ and about $T^{1.75}$ (Fuller, Schettler and Giddings 1966, page `A4.5`). Changing only `T` or `p` changes nothing in the mole fractions, because $c_t$ cancels |
 # | Non-ideal mixture | in `TwoBulbCell.flux`, replace `grad_x` by $[\Gamma]\nabla x$ with the thermodynamic factor at the face composition, so that $(N) = -c_t [B]^{-1}[\Gamma](\nabla x)$; the order of the matrices matters |
-# | Porous medium instead of an open capillary | not by adding terms to this $[B]$: the wall takes momentum, so the $n$ fluxes are independent and do not sum to zero at uniform pressure. Use the $n \times n$ matrix of the dusty gas model (`A4.3`) |
+# | Porous medium instead of an open capillary | not by adding terms to this $[B]$: the wall takes momentum, so all $n$ flux equations are needed. At uniform pressure the fluxes obey Graham's law, $\sum_i \sqrt{M_i}\,N_i = 0$, and do not sum to zero, so in a closed cell a pressure difference builds up. Use the $n \times n$ matrix of the dusty gas model (`A4.3`) |
 # | Add reaction | a source term in the residual of `TwoBulbCell.solve_capillary`, only when the reaction keeps the number of moles; otherwise the fluxes no longer sum to zero, and all $n$ fluxes must be unknowns |
 #
-# `ms_b_matrix` and `TwoBulbCell.flux` are the reusable core and are independent
-# of the geometry: any page tagged `struct:S9` can use the same pattern. Keep the
-# flux-uniformity and mole-balance checks only as what they are: a convergence
-# and geometry check, not a check on the parameters.
+# `ms_b_matrix` and `TwoBulbCell.flux` are the reusable core for an ideal gas
+# without a net flux. With a net flux $N_t$ (a Stefan tube, `A4.8`) add $x_i N_t$
+# to the flux, and one more condition to find $N_t$. With a wall that takes
+# momentum, use the matrix of `A4.3`. Without a source term, keep the
+# flux-uniformity and mole-balance checks as what they are: a convergence and
+# geometry check, not a check on the parameters. With a reaction the flux changes
+# along the capillary and both fail although the solve has converged.
 #
 # **Related pages:** `A4.2` Maxwell–Stefan vs Fick · `A4.3` dusty gas model ·
-# `A4.8` Stefan tube · `B1.11` multicomponent pellet · `H1.9` zeolite membrane
-# permeation.
+# `A4.8` Stefan tube · `H1.9` zeolite membrane permeation.
 #
 # ## References
 #
 # Fuller, E. N., Schettler, P. D. and Giddings, J. C. (1966). *A new method for
 # prediction of binary gas-phase diffusion coefficients.* Industrial & Engineering
 # Chemistry **58**(5), 18–27.
+#
+# Wilke, C. R. (1950). *Diffusional properties of multicomponent gases.* Chemical
+# Engineering Progress **46**(2), 95–104.
 #
 # Duncan, J. B. and Toor, H. L. (1962). *An experimental study of three component
 # gas diffusion.* AIChE Journal **8**(1), 38–41.
@@ -1065,19 +1111,19 @@ print(f"mean |error| against the measured N2 difference: linearised "
 # checked against its claim; then the claims report.
 SAYS = {
     "capillary_volume_fraction": ["0.4 %"],
-    "mean_abs_deviation": ["0.59 %"], "max_abs_deviation": ["1.79 %"],
+    "mean_abs_deviation": ["0.56 %"], "max_abs_deviation": ["1.79 %"],
     "point_o_time_h": ["0.96"], "barrier_time_h": ["7.50"], "n2_extreme_ratio": ["2.0"],
-    "n_points": ["28"], "n_points_after_t0": ["22"],
-    "mean_abs_dev_after_t0": ["0.75 %"], "paper_dev_these_runs": ["0.7 %"],
+    "n_points": ["30"], "n_points_after_t0": ["24"],
+    "mean_abs_dev_after_t0": ["0.70 %"], "paper_dev_these_runs": ["0.7 %"],
     "wilke_n2_by_difference_dev": ["3.4 %"], "wilke_correction_flux_dev": ["2.7 %"],
-    "n_wrong_readings_fit_better": ["4"], "fitted_scalar_mean_dev": ["0.39 %"],
+    "n_wrong_readings_fit_better": ["3"], "fitted_scalar_mean_dev": ["0.37 %"],
     "fick_n2_dev": ["9.1 %"], "ms_n2_dev": ["1.4 %"], "toor_dev_frac": ["5.0 %"],
     "toor_gap_equal_d": ["below 1e-10"], "exp_n2_diff_ratio": ["between 2.2 and 2.3"],
     "n_injections_flux_within_bound": ["6"],
     "grid_observed_order": ["between 1.8 and 2.2"],
     "timestep_observed_order": ["between 0.9 and 1.1"],
     "grid_error_nz40": ["1.6e-6"], "timestep_error_ns400": ["3.0e-4"],
-    "time_over_grid_error_ratio": ["183"], "dev_over_grid_error": ["3.6e3"],
+    "time_over_grid_error_ratio": ["183"], "dev_over_grid_error": ["3.5e3"],
     "flux_nonuniformity": ["below 1e-12"], "mole_balance_error": ["below 1e-13"],
 }
 for _k, _lits in SAYS.items():
