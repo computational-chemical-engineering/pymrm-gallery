@@ -17,7 +17,7 @@
 # %% [markdown]
 # ---
 # title: "A poison front in a catalyst pellet: can it replace a second type of site?"
-# description: "One resolved pellet model holds the uniform and the shell limit of catalyst poisoning. In the stirred reactor of Markoš et al. (1987), at the printed rate constants, a front does not make up for the second type of site, but the constants of the two types depend on the rate on the fresh catalyst, which the paper gives in two different ways."
+# description: "One resolved pellet model holds the uniform and the shell limit of catalyst poisoning. In the stirred reactor of Markoš et al. (1987), at the printed rate constants, a front does not make up for the second type of site, but the constants of the two types depend on the rate on the fresh catalyst, for which the paper's table and figures give two different values."
 # categories: [sec:B, struct:S12, struct:S3, tier:T1, data:tier4]
 # date: 2026-12-22
 # ---
@@ -26,16 +26,16 @@
 #
 # **Catalog ID:** `B2.6` · **Structures:** `S12`, `S3` · **Tier:** T1
 #
-# **Two types of site fit the exit curves of two poisoning runs of benzene hydrogenation on nickel better than a poison front in pellets with one type.**
+# **With the same rate on the fresh catalyst and site constants fitted at that rate, two types of site fit the exit curves of two poisoning runs of benzene hydrogenation on nickel better than a poison front in pellets with one type.**
 # At the printed constants the front, refitted to each run, has at best 4.5 (413 K) and 2.7 (346 K) times the squared misfit of two types.
-# The paper's figures imply a fresh catalyst at 0.5 and 0.7 of that rate; there two types with refitted site constants fit better than one uniform type, but with the paper's constants one type fits better at 413 K.
-# A front with as many constants does about as well only at 413 K, in one weighting, with a fresh pellet slower than the figures imply.
+# The paper's figures imply a fresh catalyst at 0.5 and 0.7 of the printed rate; there two types with refitted site constants, two constants more, fit better than one uniform type, but with the paper's site constants one type fits better at 413 K.
+# With as many constants as the refitted two types, a front does about as well as they do only at 413 K, in one of two weightings of the curves, and with a fresh pellet slower than the figures imply.
 #
 # **Where the question comes from.** Markoš, Brunovská and Ilavský fitted three models to the hydrogenation of benzene on nickel poisoned by
 # thiophene: uniform poisoning, a poisoned shell, and uniform poisoning of two types of sites. They kept the
 # last one. They find the shell model "not as good as" the uniform ones for these pellets (pp. 387-388), and they name the case between the
 # two limits themselves: it is the "real mechanism" of their Fig. 1b (p. 376), sketched but not computed. This
-# page computes it. One pellet model with one type of sites resolves the poison front, contains both limits,
+# page computes it. One pellet model with one type of sites resolves the poison front, contains both limits of that figure (not the shell model with the printed constants, see R3),
 # and lets benzene diffuse too. Coupled to the reactor of the paper it is scored on the digitised exit curves
 # against the two-type model.
 
@@ -526,6 +526,12 @@ say("At 413 K one type scores lower over the whole range of the points, with bot
     "A front, whose fresh pellet is slower still, lowers the misfit in one case only: with $\\phi_J$ from 3 to the sharp limit and $\\delta$ = 0.3 and 1, its lowest score at 413 K with weights a is <<e:.2f>> times that at $\\phi_J$ = 0.5. "
     "It is <<f:.2f>> times at 346 K with weights a, and <<c:.2f>> (413 K) and <<d:.2f>> (346 K) times with weights b (the front has the constant $\\phi_J$ more).",
     hi=D0["kwfig_high_346"], lo=D0["kwfig_low_346"], ta=_first["a"], tb=_first["b"], a=D0["kwfig_turned_a_346"], b=D0["kwfig_turned_b_346"], n=D0["kwfig_points_346"], c=D0["kwfig_front_b_413"], d=D0["kwfig_front_b_346"], e=D0["kwfig_front_a_413"], f=D0["kwfig_front_a_346"])
+_ft = {(w, t): D0[f"kwfig_front_{w}_{t}"] * D0[f"kwfig_ratio_{w}_{t}"] for w in "ab" for t in (413, 346)}  # front over two types, printed site constants
+assert max(_ft["a", 413], _ft["b", 413]) == D0["kwfig_front_two_413"] < 1 < min(_ft["a", 346], _ft["b", 346])
+say("**With the printed site constants a front fits better than two types at 413 K.** At the median fresh rate its lowest score is <<a:.2f>> (weights a) and <<b:.2f>> (weights b) times that of two types, "
+    "the product of the front's factor above and the ratio of one uniform type to two types. At 346 K it is <<c:.2f>> and <<d:.2f>> times, so two types fit better there. "
+    "The front has $\\phi_J$ and its fresh pellet is slower than the figures give (next paragraphs); with the same fresh rate and refitted site constants it fits less well (below).",
+    a=_ft["a", 413], b=_ft["b", 413], c=_ft["a", 346], d=_ft["b", 346])
 
 # %%
 print("two types refitted with one gamma and one f for both runs and Da per run (4 constants for two runs), at the fresh rate named")
@@ -707,6 +713,7 @@ SPEC += [(k, "value", V(1e-4)) for k in D0 if k.startswith(("r5_", "thio_", "fre
 SPEC += [(k, "value", V(2e-3)) for k in D0 if k.startswith(("free_", "refit_"))]
 SPEC += [("kwfig_sign_413", "bound", dict(max=1.0, basis=CH, note="one over two types, largest over the fresh rates of the " + DG + " and both weights; one constant refitted in each")),
          ("kwfig_sign_346", "bound", dict(min=1.0, basis=CH, note="the same, smallest over the median and the t = 0 symbol"))]
+SPEC += [("kwfig_front_two_413", "bound", dict(max=1.0, basis=CH, note="front (phi_J from 3 up) over two types at the median fresh rate, printed site constants, 413 K: larger of the two weightings"))]
 SPEC += [(f"kwfig_front_b_{t}", "bound", dict(min=1.0, basis=CH, note="phi_J from 3 up over phi_J = 0.5, F_b at the median fresh rate")) for t in (413, 346)]
 SPEC += [(k, "exact", dict(note=DG)) for k in D0 if re.match(r"kwfig_(points|turned)_|fig5_(front_wins|uniform_worse)", k)]
 SPEC += [(k, "bound", dict(min=1.0, basis=CH, note="one type over two types with one refitted gamma and f for both runs, median fresh rate; " + DG))
@@ -790,7 +797,7 @@ print(f"run time (here {time.time() - T_START:.0f} s; " + ", ".join(f"{k} {v:.0f
 # - **For the activity the shell edge is not enough when the reactant is diffusion limited.** The numbers are in the next cell; solve the $W$ equation there as well.
 # - **Another feed history:** the pellet part is unchanged, because only the exposure counts, at constant temperature and without hold-up in the pores. Replace the reactor integral.
 # - **Another main reaction:** change the rate in `Pellet.benzene` and its derivative, and the closed forms of (39) that go with it (`exit_flat`, the activity in `curve_one_site` and `curve_sharp`, `fresh_from_figures`). The start from $u=0$ relies on a concave, increasing rate with a finite slope at zero.
-# - **Fitting such runs:** measure the rate on the fresh catalyst first, because the site constants depend on it. Compare models at an equal number of constants and the same fresh-pellet rate, with one set of site constants for all runs. Scan Da densely when the front is sharp.
+# - **Fitting such runs:** measure the rate on the fresh catalyst first, because the site constants depend on it. Compare models at an equal number of constants and the same fresh-pellet rate, with one set of site constants for all runs. Scan Da densely when the front is sharp. At a large Da also double the number of exposures until the score stays the same: the breakthrough is then so steep that the default of 96 can miss it.
 # - **Related pages:** `B3.2` and `B3.4` (the same exposure method for gas-solid reactions), `B3.1` (a sharp front without catalysis), `B1.1` (a pellet with uniform activity), `B2.2` and `B2.3` (deactivation without a pellet interior).
 
 # %%

@@ -549,6 +549,13 @@
       "basis": "chosen",
       "note": "the same, smallest over the median and the t = 0 symbol"
     },
+    "kwfig_front_two_413": {
+      "kind": "bound",
+      "value": 0.7818164616628912,
+      "max": 1.0,
+      "basis": "chosen",
+      "note": "front (phi_J from 3 up) over two types at the median fresh rate, printed site constants, 413 K: larger of the two weightings"
+    },
     "kwfig_front_b_413": {
       "kind": "bound",
       "value": 1.0631506580937375,
@@ -1513,6 +1520,9 @@
     "kwfig_sign_346": [
       "free fraction instead of the activity of Fig. 4 in the fresh rate",
       "adsorption term left out of the fresh rate from Figs. 2 and 4"
+    ],
+    "kwfig_front_two_413": [
+      "sensitivity: fresh rate as printed instead of from Figs. 2 and 4"
     ],
     "kwfig_front_b_413": [
       "sensitivity: fresh rate as printed instead of from Figs. 2 and 4"
