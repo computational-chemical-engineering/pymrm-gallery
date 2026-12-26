@@ -63,7 +63,7 @@ agreement: >
   0.0171 <!-- claim: D_rms_ms -->, with 1 <!-- claim: D_count_within_u_ms --> point inside its reading
   error and 5 <!-- claim: D_count_within_2u_ms --> inside twice it. Maxwell-Stefan without the acetone-methanol friction (0.0134 <!-- claim: D_rms_nofric -->), the
   effective-diffusivity route of Example 8.6.1 (0.0188 <!-- claim: D_rms_eff -->) and Wilke
-  diffusivities at the mean of the two end compositions (0.0170 <!-- claim: D_rms_wilke -->) cannot be separated from it by these points.
+  diffusivities at the mean of the two end compositions (0.0170 <!-- claim: D_rms_wilke -->) lie too close to it at the measuring stations for the page's rule to reject them.
 
 caveats: >
   The points are the book's re-plot of the experiment, read from a scan; the error of the re-plot against

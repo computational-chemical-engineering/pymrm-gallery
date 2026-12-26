@@ -117,13 +117,27 @@ def phi_matrix(n12, p, inv12=None):
     return phi, ph
 
 
-def ms_profile_aug(n12, eta, p, inv12=None):
-    """E6: ``(y; 1)(eta) = exp([[Phi, phi], [0, 0]] eta) (y0; 1)``; valid when [Phi] is singular."""
+def _ms_profile_aug(n12, eta, p, inv12=None):
+    """E6 without the end-composition check; the flux search of ``ms_fluxes`` uses it."""
     phi, ph = phi_matrix(n12, p, inv12)
     m = np.zeros((3, 3))
     m[:2, :2], m[:2, 2] = phi, ph
     y = (expm(m * eta) @ np.r_[p["y0"], 1.0])[:2]
     return np.array([y[0], y[1], 1.0 - y.sum()])
+
+
+def ms_profile_aug(n12, eta, p, inv12=None):
+    """E6: ``(y; 1)(eta) = exp([[Phi, phi], [0, 0]] eta) (y0; 1)``; valid when [Phi] is singular.
+
+    The profile starts from ``y0`` and does not know the top composition. It raises a ``ValueError``
+    when it does not reach ``p["yd"]`` at ``eta = 1`` (tolerance 1e-5): the fluxes then belong to
+    another friction or are not accurate enough. Use the fluxes of ``ms_fluxes`` with the same ``inv12``.
+    """
+    end = _ms_profile_aug(n12, 1.0, p, inv12)[:2]
+    if np.abs(end - p["yd"]).max() > 1e-5:
+        raise ValueError(f"the profile ends at {end} instead of the top composition {p['yd']}: use the "
+                         "fluxes of ms_fluxes, unrounded, with the same inv12 (0.0 for none)")
+    return _ms_profile_aug(n12, eta, p, inv12)
 
 
 def ms_profile(n12, eta, p, inv12=None):
@@ -160,7 +174,7 @@ def ms_fluxes(p, inv12=None, guess=(1.8e-3, 3.1e-3), form="e5"):
     is singular.
     """
     if form == "e6":
-        res = lambda n: ms_profile_aug(n, 1.0, p, inv12)[:2] - p["yd"]
+        res = lambda n: _ms_profile_aug(n, 1.0, p, inv12)[:2] - p["yd"]
     else:
         def res(n):
             phi, ph = phi_matrix(n, p, inv12)
@@ -266,7 +280,8 @@ def _require_zero_top(p):
     """The friction-free and binary closed forms assume zero vapour fractions at the top."""
     if np.any(np.asarray(p["yd"]) != 0.0):
         raise ValueError("this route assumes zero vapour fractions at the top of the tube; for another top "
-                         "composition use ms_fluxes(p, inv12=0.0, form='e6') with ms_profile_aug")
+                         "composition use n = ms_fluxes(p, inv12=0.0, form='e6') with "
+                         "ms_profile_aug(n, eta, p, inv12=0.0)")
 
 
 def nofric_fluxes(p):
