@@ -148,8 +148,8 @@ measurement of either constant.
 - **One misprinted denominator, in eq. (21).** The paper's own Fig. 4 follows the
   correct form, so its results are not affected. Eq. (21) as printed carries
   $(a+\delta)/\delta$ where the derivation and the paper's *own* eqs. (24) and
-  (25) require $(a+\delta)/a$: as printed it tends to 2
-  <!-- claim: eq21_printed_a0_limit --> in the limit eq. (24) fixes at 4, and
+  (25) require $(a+\delta)/a$: as printed it tends to 2 <!-- claim: eq21_printed_a0_limit -->
+  in the limit eq. (24) fixes at 4, and
   diverges where eq. (25) fixes it at $a+\sqrt{2\pi}$. Eq. (22) is not free, it is
   exactly the inflection condition of eq. (19), verified symbolically, so the
   denominator is the only thing left, and deriving $\Delta s$ from eq. (19)'s own
@@ -210,15 +210,15 @@ has no such problem: it is grid-limited and barely moves with $\Delta t$.
   and do not need the film thickness: the slope ratio, which its fit passes (1.6 against
   1.448 <!-- claim: slope_ratio_theory -->), and an equal eddy term for both gases,
   which its fit fails (0.3 against 0.8 mm). Free fits decide neither: they give a
-  slope ratio of 1.4 <!-- claim: celite_slope_ratio_free --> ± 0.4
-  <!-- claim: celite_slope_ratio_free_se --> and eddy terms
+  slope ratio of 1.4 <!-- claim: celite_slope_ratio_free --> ± 0.4 <!-- claim: celite_slope_ratio_free_se -->
+  and eddy terms
   0.6 <!-- claim: celite_A_gap_mm --> ± 0.5 <!-- claim: celite_A_gap_se_mm --> mm apart
   (one standard error, unweighted). The source is not consistent on two of the
   n-butane points: at `3.4` and `3.5` mm/s Table 4 and Fig. 11 have `2.7` mm, and
   Fig. 12 has about `3.4` and `3.5` mm. These are the same numbers as the two velocities, so a
   plotting slip is possible; the cause is not established. The page uses Table 4. With the two values of
-  Fig. 12 the free eddy terms are 0.0 <!-- claim: celite_A_gap_fig12_mm --> ± 0.5
-  <!-- claim: celite_A_gap_fig12_se_mm --> mm apart and the slope ratio is
+  Fig. 12 the free eddy terms are 0.0 <!-- claim: celite_A_gap_fig12_mm --> ± 0.5 <!-- claim: celite_A_gap_fig12_se_mm -->
+  mm apart and the slope ratio is
   2.1 <!-- claim: celite_slope_ratio_fig12 --> ± 0.8 <!-- claim: celite_slope_ratio_fig12_se -->,
   so the gap between the free eddy terms depends on which of the two sets is right. The n-butane fit
   has the same rmse with either set of values, 0.21 <!-- claim: celite_n_butane_rmse_fig12_mm -->

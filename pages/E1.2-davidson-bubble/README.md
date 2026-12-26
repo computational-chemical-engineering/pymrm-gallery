@@ -180,8 +180,7 @@ field. This page is the `S3` hydrodynamic result those inputs come from.
   The seven values run from 1.001 to 1000: three decades of `u_br/u_f`, six of
   `u_br/u_f - 1`.
 - 2026-11-02: gave the through-flow coefficient as "1.1e-6". That number is its
-  relative error against 4.5, not the coefficient, which is 4.5 to that error
-  <!-- claim: throughflow_coefficient_rel -->.
+  relative error against 4.5, not the coefficient, which is 4.5 to that error <!-- claim: throughflow_coefficient_rel -->.
 - 2026-11-02: called the 1.2e-14 agreement between the cloud radius from the zero
   of `W` and from trajectory bisection "machine precision". Both routes
   interpolated `W` with the same cubic spline, and 45 halvings of the bracket

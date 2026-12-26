@@ -131,9 +131,9 @@ diffusion in spheres in closed form.
   With the exact volumes the 400-cell error at `τ = 0.05` is 6.5e-5 <!-- claim: solver_rel_err_n400 -->, not 6.6e-5.
 - 2026-11-03: printed the LDF crossing as `τ = 0.0912`, `k_eff = 15` at `τ = 0.0219`
   and the worst under-prediction at `τ = 0.0119`, and said the particle is 44 % loaded
-  there. Those were nodes of log-spaced grids. The roots are `τ = 0.0940`
-  <!-- claim: ldf_crossing_tau -->, `0.0217` <!-- claim: k_eff_equals_15_tau --> (43 %
-  <!-- claim: uptake_at_k_eff_15 --> loaded) and `0.0118` <!-- claim: ldf_worst_abs_err_tau -->.
+  there. Those were nodes of log-spaced grids. The roots are `τ = 0.0940` <!-- claim: ldf_crossing_tau -->,
+  `0.0217` <!-- claim: k_eff_equals_15_tau --> (43 % <!-- claim: uptake_at_k_eff_15 -->
+  loaded) and `0.0118` <!-- claim: ldf_worst_abs_err_tau -->.
 - 2026-11-03: said 15 is "the best a constant can do near there because that is where
   the profile really is parabolic". At the instant `k_eff = 15` the profile is far
   from parabolic: the largest gap between it and the parabola with the same mean is

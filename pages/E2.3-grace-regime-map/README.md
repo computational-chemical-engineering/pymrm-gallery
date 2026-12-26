@@ -26,8 +26,8 @@ from another page.
 
 ## Things to know before reusing this
 
-- 36 <!-- claim: boundary_numbers_within --> of the 36
-  <!-- claim: boundary_numbers_within_of --> comparisons with a number Grace prints are
+- 36 <!-- claim: boundary_numbers_within --> of the 36 <!-- claim: boundary_numbers_within_of -->
+  comparisons with a number Grace prints are
   roundings of what his own equations and constants give, taking his printed constants
   as exact (eq 15's four with the page's air viscosity). The closest is Richardson's 53,
   computed 52.507 <!-- claim: t6_richardson_dBD -->, at

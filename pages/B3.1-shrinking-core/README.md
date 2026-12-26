@@ -48,8 +48,8 @@ Eq. 6 was read from a page image, so it needs verifying. Two independent routes:
    by term, i.e. only for the printed coefficients.
 2. Integrating the moving boundary from the three local resistances in series,
    which the paper does not print and whose mean over the core radius is Eq. 5,
-   without ever looking at Eq. 6, gives the same function to round-off, 6.9e-16
-   <!-- claim: eq6_vs_integrated_worst -->, over twelve decades of *k*_c/*k*_f. That
+   without ever looking at Eq. 6, gives the same function to round-off, 6.9e-16 <!-- claim: eq6_vs_integrated_worst -->,
+   over twelve decades of *k*_c/*k*_f. That
    route independently recovers the factor 3 on the film term and the 12 in
    *k*_d1 = 12𝔻/*D*_p; the break table drops each in turn and the claim fails.
 
@@ -64,8 +64,8 @@ The quasi-steady gas profile in the ash shell is solved by pymrm (spherical
 `construct_div`, Robin condition on each face) and the flow to the core is read as
 the discrete gradient on the core face with `compute_boundary_values`. It meets the
 closed-form series resistance to 2.1e-6 <!-- claim: shell_solve_worst_rel_err -->
-at 400 cells on six cases (thin to thick shell), with observed orders 1.90
-<!-- claim: shell_order_finest_min --> to 1.97 <!-- claim: shell_order_finest_max --> on
+at 400 cells on six cases (thin to thick shell), with observed orders 1.90 <!-- claim: shell_order_finest_min -->
+to 1.97 <!-- claim: shell_order_finest_max --> on
 the finest triple of a 25 to 400 cell ladder (the thick shell approaches 2 from
 below). The solve conserves the flow: the flow to the core equals the flow delivered
 by the film to round-off, 3.3e-12 <!-- claim: shell_conservation_gap -->, and the
@@ -81,12 +81,12 @@ alone is short by one minus the share of its resistance. It is within 5 % on
 28.9 % <!-- claim: frac_time_within_2pct -->.
 
 The second is the error of the **shape**, with the total time of the three
-resistances given: some single law is within 5 % on 70.8 %
-<!-- claim: frac_within_5pct --> of the square and within 2 % on 51.3 %
-<!-- claim: frac_within_2pct -->. A right shape does not give the time: at the
-page's example point the nearest law is that of the reaction, 5.0 %
-<!-- claim: example_shape_error --> off in shape, while the reaction is 49 %
-<!-- claim: example_reaction_share --> of the resistance, so the reaction law alone
+resistances given: some single law is within 5 % on 70.8 % <!-- claim: frac_within_5pct -->
+of the square and within 2 % on 51.3 % <!-- claim: frac_within_2pct -->.
+A right shape does not give the time: at the
+page's example point the nearest law is that of the reaction, 5.0 % <!-- claim: example_shape_error -->
+off in shape, while the reaction is 49 % <!-- claim: example_reaction_share -->
+of the resistance, so the reaction law alone
 gives half the burnout time. All these fractions depend on the decades chosen.
 
 The largest shape error on the grid is 20.5 % <!-- claim: worst_single_law_error -->.
@@ -94,8 +94,8 @@ The worst case itself lies on a crest in γ near 0.855 <!-- claim: crest_gamma_o
 reaction law are equally far from Eq. 6, a kink that a grid in γ undersamples. The
 crest error rises with ω: 20.49 % <!-- claim: crest_error_omega1e3 --> at the
 map edge ω = 1e3 and 20.49 % <!-- claim: crest_error_omega1e6 --> at ω = 1e6, the
-limit ω → ∞ being the worst case. There the reaction resistance is under 0.1 %
-<!-- claim: crest_reaction_share_omega1e3 --> of the total, so along the crest only
+limit ω → ∞ being the worst case. There the reaction resistance is under 0.1 % <!-- claim: crest_reaction_share_omega1e3 -->
+of the total, so along the crest only
 the film and the ash layer matter. Both maps are grid counts, computed on
 a ladder of grids.
 
@@ -107,8 +107,8 @@ normal points toward the centre, so the reacting condition is
 opposite to it. Write it with the inward normal and the reaction resistance counts as
 negative. In all six <!-- claim: inward_normal_negative_core_cases --> shell cases the
 reaction holds less than half of the resistance: the concentration at the core goes
-negative, while the flow to the core stays positive, up to 15.3
-<!-- claim: inward_normal_flow_ratio_max --> times too large. Above half, the flow changes
+negative, while the flow to the core stays positive, up to 15.3 <!-- claim: inward_normal_flow_ratio_max -->
+times too large. Above half, the flow changes
 sign and the core appears to emit gas.
 
 ## Not computed, deliberately
@@ -138,9 +138,9 @@ the reading of the figure, about 6 K. The other curves of that figure are not re
 - 2026-12-22: the page asked "which law may you actually use, and how wrong is it?"
   and answered "some single law is within 5 % on 71 % of the plane and within 2 % on 51 %".
   Those fractions are the error of the curve shape with the total time given. The
-  time that one law predicts from its own coefficient is within 5 % on 43 %
-  <!-- claim: frac_time_within_5pct --> and within 2 % on 28.9 %
-  <!-- claim: frac_time_within_2pct --> of the plane.
+  time that one law predicts from its own coefficient is within 5 % on 43 % <!-- claim: frac_time_within_5pct -->
+  and within 2 % on 28.9 % <!-- claim: frac_time_within_2pct -->
+  of the plane.
 - 2026-12-22: said "`k_c1` cannot be recovered from the paper". The units in the
   Nomenclature give the conversion: *A* = 6.53e7 <!-- claim: kc1_prefactor --> in
   `k_c1 = A sqrt(T) exp(-44000/RT)`, which agrees with the line printed in the paper's Figure 6.

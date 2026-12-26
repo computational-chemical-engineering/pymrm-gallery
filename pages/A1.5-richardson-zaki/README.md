@@ -241,9 +241,8 @@ direction, but only ×1.5 <!-- claim: brk_n3_own_speed_ratio --> when `n` is cha
   resamples to two decimals, with upper ends +0.17 (Table I), +1.51
   (fluidisation) and +3.47 (common range). At 2000 resamples the second
   decimal moved with the random seed. From 200000 resamples the upper ends are
-  +0.16 <!-- claim: wall_alpha_sed_tableI_ci_hi -->, +1.50
-  <!-- claim: wall_alpha_flu_ci_hi --> and +3.5
-  <!-- claim: wall_alpha_flu_common_ci_hi -->.
+  +0.16 <!-- claim: wall_alpha_sed_tableI_ci_hi -->, +1.50 <!-- claim: wall_alpha_flu_ci_hi -->
+  and +3.5 <!-- claim: wall_alpha_flu_common_ci_hi -->.
 
 ## Related
 

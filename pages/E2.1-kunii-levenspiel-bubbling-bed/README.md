@@ -240,8 +240,8 @@ The paper ignores `γ_b` only for reactions that are slow enough, and says of eq
   truncation. The residual came from the zero-gradient outlets: the upwind flux
   carried an extrapolated outlet face value while the exit and the recirculated
   emulsion gas were read from the last cells. With `{"outflow": True}` outlets the
-  balance closes to round-off on every grid and `K_m`, below 1e-10
-  <!-- claim: mass_balance_dev -->; the zero-gradient construction is kept as a
+  balance closes to round-off on every grid and `K_m`, below 1e-10 <!-- claim: mass_balance_dev -->;
+  the zero-gradient construction is kept as a
   break row and leaves a gap of -8.1e-6 <!-- claim: mass_balance_zero_gradient_n2000 -->
   at 2000 cells and `K_m = 2`.
 - 2026-11-03: said the extension's effect on the unconverted fraction is
@@ -254,8 +254,8 @@ The paper ignores `γ_b` only for reactions that are slow enough, and says of eq
   the unconverted fraction depends on `d_b` there.
 - 2026-11-03: printed the extension at 1600 cells from the finite-volume solve:
   14.7 % <!-- claim: extension_pymrm_change_Km4_n1600 --> at `K_m = 4` and
-  10.7 % <!-- claim: extension_pymrm_change_Km8_n1600 --> at `K_m = 8`, and 8.2 %
-  <!-- claim: extension_paper_pymrm_change_Km8_n1600 --> at `K_m = 8` for the exit
+  10.7 % <!-- claim: extension_pymrm_change_Km8_n1600 --> at `K_m = 8`, and 8.2 % <!-- claim: extension_paper_pymrm_change_Km8_n1600 -->
+  at `K_m = 8` for the exit
   concentration with the emulsion velocity of equations 5 and 7. The exact eigenmode route gives
   14.6 % <!-- claim: extension_exact_change_Km4 -->,
   10.6 % <!-- claim: extension_exact_change_Km8 --> and

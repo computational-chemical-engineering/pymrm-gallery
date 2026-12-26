@@ -11,8 +11,8 @@ interactions between the adsorbed molecules matter too, and the simulated CF₄ 
 cites rises above the constant beyond about 6 molecules per unit cell, of a
 saturation of 15. With an inflected isotherm neither needs to be constant: if the
 strong scenario is assumed for 3-methylpentane, the Fick diffusivity changes by a
-factor of 11.4 <!-- claim: mp3_fick_swing_strong --> and the M–S one by 8.8
-<!-- claim: mp3_ms_swing_strong_range --> over the loadings of the review's
+factor of 11.4 <!-- claim: mp3_fick_swing_strong --> and the M–S one by 8.8 <!-- claim: mp3_ms_swing_strong_range -->
+over the loadings of the review's
 desorption example. These factors are computed from the review's equations, and no
 measurement is used.
 

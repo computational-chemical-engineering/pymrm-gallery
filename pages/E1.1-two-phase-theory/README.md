@@ -201,8 +201,8 @@ on its physical range (`pymrm.checks.find_roots`). It gives:
   4.2 % <!-- claim: eq1_overprediction -->; with `u_f` at the mean bed pressure it is
   within about 0.2 % <!-- claim: eq1_mean_pressure_worst --> from 1.4 to 2 `u_mf`, and at
   the distributor it is 3.8 % low;
-* a band of `u_f/u_mf` from 1.235 <!-- claim: window_lower_switch --> to 1.358
-  <!-- claim: window_upper_switch -->, exactly as wide as the bed's pressure
+* a band of `u_f/u_mf` from 1.235 <!-- claim: window_lower_switch --> to 1.358 <!-- claim: window_upper_switch -->,
+  exactly as wide as the bed's pressure
   ratio, in which the top bubbles and the bottom does not. With `u_f` read at the bed surface it starts at `u_e`, the
   threshold that the Figure-3 intercepts are extrapolated to.
 

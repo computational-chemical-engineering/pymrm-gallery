@@ -11,8 +11,8 @@ established for each experiment and that the liquid represents only strong ionic
 page tests the first point with a textbook model, a liquid film coupled to a well-mixed tank. **When
 the reaction is neither too slow nor too fast, the reading needs no conversion with a rate constant:
 at the test condition the model reads k_L A to within 20 % for rate constants that span a factor of
-55 <!-- claim: m1_tol20_W_T --> if the reaction is first order in oxygen, and a factor of 20
-<!-- claim: m2_tol20_W_T --> if it is second order.** Both widths rest on an assumed oxygen
+55 <!-- claim: m1_tol20_W_T --> if the reaction is first order in oxygen, and a factor of 20 <!-- claim: m2_tol20_W_T -->
+if it is second order.** Both widths rest on an assumed oxygen
 diffusivity (2.0e-9 m²/s) and on the review's film coefficient of 4e-4 m/s, and the review prints no
 rate constant, so the page cannot say which published measurements were inside this band.
 

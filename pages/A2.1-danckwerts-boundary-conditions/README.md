@@ -111,8 +111,8 @@ one entry is not resolved.
 The outlet row is the point: because `b = 0` and `d = 0` there, the sign of `a`
 is immaterial, so the outward-normal error is **undetectable at that end by any
 test**. Not "the number does not move": the page assembles the system for
-`a = +1`, `-1` and `1e7` and finds max |ΔA| = max |Δb| = **0.0**, against 1.8e3
-<!-- claim: inlet_sign_system_change --> for a flipped inlet sign. Set `d = 0.05`
+`a = +1`, `-1` and `1e7` and finds max |ΔA| = max |Δb| = **0.0**, against 1.8e3 <!-- claim: inlet_sign_system_change -->
+for a flipped inlet sign. Set `d = 0.05`
 and the outlet sign matters again (`f(exit)` 0.2470 <!-- claim: outlet_flux_exit_a_plus -->
 against 0.2219 <!-- claim: outlet_flux_exit_a_minus -->), so the because-clause is
 doing the work. Verifying an outlet condition proves nothing about an inlet
@@ -122,8 +122,8 @@ condition.
 
 The size of the mistake. `c(0) = c_in` over-predicts the outlet concentration by
 179 % <!-- claim: naive_f_error_pe0p1 --> at Pe = 0.1, 50 % <!-- claim: dirichlet_inlet_error_at_ww_fig4 -->
-at Pe = 2.667, the value Wehner and Wilhelm printed on their own Figure 4, and 1 %
-<!-- claim: naive_f_error_pe200 --> at Pe = 200 (all at `R = kL/u = 2`; the error
+at Pe = 2.667, the value Wehner and Wilhelm printed on their own Figure 4, and 1 % <!-- claim: naive_f_error_pe200 -->
+at Pe = 200 (all at `R = kL/u = 2`; the error
 grows with R), and as Pe → 0 it predicts *no conversion at all* where the answer must
 be a stirred tank. Making the bed longer at fixed `u`, `D` and `k` raises Pe and R
 together and does not remove the error in the outlet concentration: it rises to
@@ -203,11 +203,11 @@ No PDF and no dataset needed.
   cell centre, half a cell inside the bed (pitfall P8). The solve's exit, on the
   outlet face, agrees to 3.9e-8 <!-- claim: closed_form_rel_err_n1600 -->, worst
   3.6e-7 <!-- claim: pe_sweep_worst_rel_err --> over the sweep and
-  6.2e-8 <!-- claim: pe_sweep_rel_err_at_pe1e4 --> at Pe = 1e4; the 1.9e-4
-  <!-- claim: pe_sweep_last_cell_at_pe1e4 --> there is the last cell's distance
+  6.2e-8 <!-- claim: pe_sweep_rel_err_at_pe1e4 --> at Pe = 1e4; the 1.9e-4 <!-- claim: pe_sweep_last_cell_at_pe1e4 -->
+  there is the last cell's distance
   from the exit, which is large because the outlet layer is thinner than a cell.
-  The 10-cell grid costs 0.0063 % <!-- claim: defect_coarse_n10 --> (0.32 %
-  <!-- claim: undergrid_pe200_vanleer --> at Pe = 200); Hulburt is matched to
+  The 10-cell grid costs 0.0063 % <!-- claim: defect_coarse_n10 --> (0.32 % <!-- claim: undergrid_pe200_vanleer -->
+  at Pe = 200); Hulburt is matched to
   9.4e-7 <!-- claim: dirichlet_vs_hulburt_closed_form -->, and the unbroken model
   deviates by 1.5e-7 <!-- claim: closed_form_rel_err_n800 -->.
 - 2026-10-31: stated, as a trap found while building the page, that a convection

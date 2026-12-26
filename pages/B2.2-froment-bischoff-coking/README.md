@@ -189,8 +189,7 @@ paper alone and used only in the comparison the paper itself makes.
   22 % and drops below a 20 % floor "by t' ~ 20": the old text placed the crossing
   of the 20 % floor near t' = 20, but it is crossed at αbη = 7.8. The contrasts
   were averages over 400 nodes per half bed; that changes the assay needed at
-  αbη = 5 from 21.5 % (shown as 22 %) to 21.4 %
-  <!-- claim: diag_sigma_max_ce_base -->.
+  αbη = 5 from 21.5 % (shown as 22 %) to 21.4 % <!-- claim: diag_sigma_max_ce_base -->.
 - 2026-11-02: said refining n alone at 720 coking steps gives order 1.93. That
   was an average over a ladder of 2.02, 2.08 and 1.69, whose last step met the
   time error of the 720 steps. With the time error cancelled (differences of outlet
