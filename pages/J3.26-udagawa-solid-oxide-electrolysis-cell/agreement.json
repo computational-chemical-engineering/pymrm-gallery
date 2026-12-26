@@ -328,77 +328,77 @@
     "c8_count": {
       "kind": "exact",
       "value": 24,
-      "margin": 0.19540969890591584,
+      "margin": 0.1789756356447826,
       "min_margin": 0.05,
       "note": "of 24 (12 conditions, two balances) with a factor above 3"
     },
     "c8_layers_min": {
       "kind": "bound",
-      "value": 5.1882916079360255,
+      "value": 5.14708310943294,
       "min": 4.5,
       "basis": "chosen",
       "note": "nine cases, one thing changed"
     },
     "c8_layers_max": {
       "kind": "bound",
-      "value": 6.694018583744858,
+      "value": 6.650459590234002,
       "max": 7.0,
       "basis": "chosen",
       "note": "nine cases, one thing changed"
     },
     "c8_min": {
       "kind": "value",
-      "value": 3.5862290967177475,
+      "value": 3.536926906934348,
       "rtol": 0.001
     },
     "c8_max": {
       "kind": "value",
-      "value": 6.8326579846166835,
+      "value": 6.814030227942204,
       "rtol": 0.001
     },
     "c8_min_closed": {
       "kind": "value",
-      "value": 3.723403375264886,
+      "value": 3.7052771550546053,
       "rtol": 0.001
     },
     "c8_max_closed": {
       "kind": "value",
-      "value": 8.030107351044276,
+      "value": 7.996545906785409,
       "rtol": 0.001
     },
     "c8_profile_min": {
       "kind": "value",
-      "value": 3.6827909043476588,
+      "value": 3.633879665252094,
       "rtol": 0.001
     },
     "c8_profile_max": {
       "kind": "value",
-      "value": 9.001701725685095,
+      "value": 8.99980988375639,
       "rtol": 0.001
     },
     "c8_least_outlet": {
       "kind": "value",
-      "value": 35.43943982578446,
+      "value": 35.4659711129392,
       "rtol": 0.001
     },
     "c8_stack_max": {
       "kind": "value",
-      "value": 32.25269727549818,
+      "value": 32.70171263074428,
       "rtol": 0.001
     },
     "c8_contact": {
       "kind": "value",
-      "value": 5.562311590889688,
+      "value": 5.541829936072699,
       "rtol": 0.001
     },
     "c8_contact_closed": {
       "kind": "value",
-      "value": 6.695887407445307,
+      "value": 6.659727794163464,
       "rtol": 0.001
     },
     "c8_use04": {
       "kind": "value",
-      "value": 4.014369784703106,
+      "value": 3.9807221970439097,
       "rtol": 0.001
     },
     "c18_min": {
@@ -539,22 +539,22 @@
     },
     "c9_mean_min": {
       "kind": "value",
-      "value": 5.981175342883594,
+      "value": 5.989583351509652,
       "rtol": 0.001
     },
     "c9_mean_max": {
       "kind": "value",
-      "value": 6.988524904888004,
+      "value": 7.0153645655683,
       "rtol": 0.001
     },
     "c9_corner_min": {
       "kind": "value",
-      "value": 0.6210607435901961,
+      "value": 0.6223764963158395,
       "rtol": 0.001
     },
     "c9_corner_max": {
       "kind": "value",
-      "value": 1.8563851499812913,
+      "value": 1.8990806932489714,
       "rtol": 0.001
     },
     "c10_gap": {
@@ -566,7 +566,7 @@
     },
     "c11_h": {
       "kind": "bound",
-      "value": 16.275346600223497,
+      "value": 16.275543929056365,
       "min": 10.0,
       "max": 25.0,
       "basis": "chosen",
@@ -574,7 +574,7 @@
     },
     "c11_air": {
       "kind": "bound",
-      "value": 4.336686428526,
+      "value": 4.284760082463093,
       "min": 3.0,
       "max": 6.0,
       "basis": "chosen",
@@ -582,7 +582,7 @@
     },
     "c11_M_low": {
       "kind": "bound",
-      "value": 1.7142920005526814,
+      "value": 1.7138876042346352,
       "max": 2.0,
       "basis": "chosen",
       "note": "factor with radiation to a furnace wall, emissivity 0.1"
@@ -599,7 +599,7 @@
     },
     "c11_M_high": {
       "kind": "value",
-      "value": 1.1454744405816806,
+      "value": 1.1452555472866408,
       "rtol": 0.001
     },
     "c12_cold": {
@@ -705,11 +705,6 @@
       "basis": "tolerance",
       "note": "NumJac and hand-written derivatives against central differences"
     },
-    "c16_restarts": {
-      "kind": "exact",
-      "value": 0,
-      "note": "in the 8 baseline solves"
-    },
     "c17_gap": {
       "kind": "bound",
       "value": 0.02602363540725927,
@@ -744,22 +739,97 @@
     },
     "c19_min": {
       "kind": "value",
-      "value": 0.6210629458519397,
+      "value": 0.27528027245311415,
       "rtol": 0.001
     },
     "c19_max": {
       "kind": "value",
-      "value": 1.8568485745726144,
+      "value": 1.8556945138609346,
       "rtol": 0.001
     },
     "c20_min": {
       "kind": "value",
-      "value": 0.7235638511794107,
+      "value": 0.6991884736750498,
       "rtol": 0.001
     },
     "c20_max": {
       "kind": "value",
-      "value": 1.0519296118057868,
+      "value": 1.0587546186096457,
+      "rtol": 0.001
+    },
+    "c20_contact": {
+      "kind": "value",
+      "value": 1.0612483091245974,
+      "rtol": 0.001
+    },
+    "c22_feed_min": {
+      "kind": "value",
+      "value": 0.5512298391813045,
+      "rtol": 0.001
+    },
+    "c22_feed_max": {
+      "kind": "value",
+      "value": 0.7832991550626509,
+      "rtol": 0.001
+    },
+    "c22_held_min": {
+      "kind": "value",
+      "value": 0.6859003481689862,
+      "rtol": 0.001
+    },
+    "c22_held_max": {
+      "kind": "value",
+      "value": 0.7096800579739218,
+      "rtol": 0.001
+    },
+    "c21_cur_min": {
+      "kind": "value",
+      "value": 2.8440953982573625,
+      "rtol": 0.001
+    },
+    "c21_cur_max": {
+      "kind": "value",
+      "value": 3.345865546495075,
+      "rtol": 0.001
+    },
+    "c21_in_min": {
+      "kind": "value",
+      "value": 4.188948210223531,
+      "rtol": 0.001
+    },
+    "c21_in_max": {
+      "kind": "value",
+      "value": 5.003534703301948,
+      "rtol": 0.001
+    },
+    "c8_area": {
+      "kind": "value",
+      "value": 6.368619885228411,
+      "rtol": 0.001
+    },
+    "c8_area_closed": {
+      "kind": "value",
+      "value": 7.624816677679642,
+      "rtol": 0.001
+    },
+    "c8_edge_min": {
+      "kind": "value",
+      "value": 2.4106634008570387,
+      "rtol": 0.001
+    },
+    "c8_edge_max": {
+      "kind": "value",
+      "value": 8.86230069844626,
+      "rtol": 0.001
+    },
+    "c13_gas_min": {
+      "kind": "value",
+      "value": 5.283010859151921,
+      "rtol": 0.001
+    },
+    "c13_gas_max": {
+      "kind": "value",
+      "value": 6.561332790225196,
       "rtol": 0.001
     },
     "reuse_M": {
@@ -789,7 +859,7 @@
       "15"
     ],
     "c6_outlet": [
-      "46"
+      "47"
     ],
     "c6_outlet_closed": [
       "47"
@@ -1077,6 +1147,33 @@
       "closed balance used for the redraw",
       "exponentials frozen in all cases"
     ],
+    "c20_contact": [
+      "exponentials frozen in all cases",
+      "no temperature correction"
+    ],
+    "c8_area": [
+      "closed balance used for the redraw",
+      "exponentials frozen in all cases"
+    ],
+    "c8_area_closed": [
+      "exponentials frozen in all cases"
+    ],
+    "c21_cur_min": [
+      "gas heat capacity 5 % higher",
+      "sensitivity: current raised 20 % instead of 10 %"
+    ],
+    "c21_cur_max": [
+      "gas heat capacity 5 % higher",
+      "sensitivity: current raised 20 % instead of 10 %"
+    ],
+    "c21_in_min": [
+      "gas heat capacity 5 % higher",
+      "sensitivity: inlet 20 K colder instead of 10 K"
+    ],
+    "c21_in_max": [
+      "gas heat capacity 5 % higher",
+      "sensitivity: inlet 20 K colder instead of 10 K"
+    ],
     "c5_ratio3": [
       "drawn line of Fig. 8 read 10 mV high"
     ],
@@ -1121,7 +1218,6 @@
       "exponentials frozen in all cases"
     ],
     "c8_profile_max": [
-      "activity 0.9 instead of 0.5",
       "exponentials frozen in all cases"
     ],
     "c8_least_outlet": [
@@ -1205,7 +1301,8 @@
     "c17_feed": [
       "activity 0.9 instead of 0.5",
       "steam use 0.6 instead of 0.8",
-      "aged stack compared at constant current"
+      "aged stack compared at constant current",
+      "steam use kept in the five conditions of the feed table"
     ],
     "c19_min": [
       "activity 0.9 instead of 0.5",
@@ -1226,6 +1323,34 @@
       "activity 0.9 instead of 0.5",
       "exponentials frozen in all cases",
       "no temperature correction"
+    ],
+    "c22_feed_min": [
+      "activity 0.9 instead of 0.5",
+      "steam use 0.6 instead of 0.8",
+      "aged stack compared at constant current",
+      "steam use kept in the five conditions of the feed table"
+    ],
+    "c22_feed_max": [
+      "activity 0.9 instead of 0.5",
+      "steam use 0.6 instead of 0.8",
+      "aged stack compared at constant current",
+      "steam use kept in the five conditions of the feed table"
+    ],
+    "c22_held_min": [
+      "activity 0.9 instead of 0.5",
+      "steam use 0.6 instead of 0.8",
+      "steam use kept in the five conditions of the feed table"
+    ],
+    "c22_held_max": [
+      "activity 0.9 instead of 0.5",
+      "steam use 0.6 instead of 0.8",
+      "steam use kept in the five conditions of the feed table"
+    ],
+    "c8_edge_min": [
+      "activity 0.9 instead of 0.5"
+    ],
+    "c8_edge_max": [
+      "activity 0.9 instead of 0.5"
     ],
     "c12_cold": [
       "exponentials frozen in all cases",
@@ -1337,6 +1462,14 @@
       "resistance constant in temperature",
       "resistance at 850 C taken from the fuel cell column"
     ],
+    "c13_gas_min": [
+      "resistance constant in temperature",
+      "resistance at 850 C taken from the fuel cell column"
+    ],
+    "c13_gas_max": [
+      "resistance constant in temperature",
+      "resistance at 850 C taken from the fuel cell column"
+    ],
     "c14_min": [
       "gas means instead of downstream values (second order)"
     ],
@@ -1365,13 +1498,10 @@
     ],
     "jac_error": [
       "Jacobian 0.1 % too large"
-    ],
-    "c16_restarts": [
-      "starting guess 600 K too cold"
     ]
   },
   "rows": {
-    "defined": 31,
-    "recorded": 31
+    "defined": 33,
+    "recorded": 33
   }
 }

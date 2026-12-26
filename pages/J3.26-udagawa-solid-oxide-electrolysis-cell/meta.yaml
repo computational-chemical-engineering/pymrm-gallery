@@ -2,7 +2,7 @@
 # models.yaml is canonical; this file must not contradict it.
 id: J3.26
 slug: udagawa-solid-oxide-electrolysis-cell
-title: "Udagawa et al. (2007): at constant current the voltage of an insulated steam electrolysis stack hides the ageing of its cells"
+title: "Udagawa et al. (2007): at constant current the voltage of an insulated steam electrolysis stack hides most of the ageing of its cells"
 section: J
 status: planned
 tier: T1
@@ -31,17 +31,22 @@ also:
     year: 2025
     title: "Solid Oxide Electrolysis Cells: Bridging Materials Development and Process System Engineering for Gigawatt-Scale Applications"
     container: "arXiv:2512.16488"
-    note: "Review; section 'Compensating degradation' and Fig. 10 (PDF pp. 32-33). The direction of the message, in words, is there."
+    note: "Review; section 'Compensating degradation' and Fig. 10 (PDF pp. 32-33), and PDF p. 11 (stack tests are mostly galvanostatic). The direction of the message, in words, is there."
   - authors: ["Menon, V.", "Janardhanan, V. M.", "Deutschmann, O."]
     year: 2014
     container: "Chemical Engineering Science 110, 83-93"
     doi: "10.1016/j.ces.2013.10.025"
     note: "Table 4 (p. 88): cell resistances measured by Jensen et al. (2007)."
+  - authors: ["Aguiar, P.", "Adjiman, C. S.", "Brandon, N. P."]
+    year: 2004
+    container: "Journal of Power Sources 138, 120-136"
+    doi: "10.1016/j.jpowsour.2004.06.040"
+    note: "Eq. 37 (p. 127): the extended Butler-Volmer law of the fuel cell anode, with the hydrogen ratio on the growing exponential."
   - authors: ["Buttler, A.", "Spliethoff, H."]
     year: 2018
     container: "Renewable and Sustainable Energy Reviews 82, 2440-2454"
     doi: "10.1016/j.rser.2017.09.003"
-    note: "Thermoneutral operation (p. 2441); a stack held at temperature by heaters (p. 2450)."
+    note: "Thermoneutral voltage as the standard operation mode of a high temperature electrolyser (p. 2441); current cells often run below it (p. 2444); a stack held at temperature by heaters (p. 2450)."
 
 origin_not_consulted:
   - authors: ["Jensen, S. H.", "Larsen, P. H.", "Mogensen, M."]
@@ -52,10 +57,10 @@ origin_not_consulted:
     year: 2005
     container: "IMECE2005-81921, 117-126"
     doi: "10.1115/imece2005-81921"
-    note: "Computes isothermal and adiabatic stacks side by side; conference version not read."
+    note: "Computes a stack under isothermal and under adiabatic operation, among other conditions; abstract read only."
 
 pymrm_min_version: "3.4.1"
-runtime_seconds: 85
+runtime_seconds: 131
 datasets:
   - udagawa2007-fig1.csv
   - udagawa2007-fig3.csv
@@ -78,7 +83,7 @@ validation:
 
 adds: >
   pymrm supplies the transport and conduction operators, NumJac, newton and the checks (check_jacobian, observed_orders,
-  find_roots). To the paper the page adds the cell held at fixed temperature, a heat balance that closes, heat loss, sweep air,
+  find_roots). To the paper the page adds the cell held at fixed temperature, a heat balance with the local gas flow and composition, heat loss, sweep air,
   constant voltage and a hand rule for the size of the effect.
 
 agreement: >
@@ -90,4 +95,4 @@ caveats: >
   model curves. The measured resistances in Table 4 of Menon et al. (2014) are second hand; they are the input of an estimate
   and test nothing, so the data tier stays 6. Heat capacities are constant NIST values, borrowed from page D3.8; gas
   conductivities, the closed balance, heat loss, sweep air, ageing as one factor and all thresholds are CHOSEN. Steady states
-  only. The message holds at constant current for a stack that loses little heat and gets little sweep air.
+  only. The message holds at constant current for a stack that loses little heat and gets little sweep air, with all cells aged alike.

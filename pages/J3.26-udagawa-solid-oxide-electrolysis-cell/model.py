@@ -565,17 +565,17 @@ def rule(beta, kap, theta=0.5, loss=0.0):
     return 1 + theta * abs(beta) / (kap + theta * loss)
 
 
-def measured_rule(th, r1, r2, T=1023.15, T1=1023.15, T2=1123.15, y_O2=0.21, cfg=BASE, constant=False):
+def measured_rule(th, r1, r2, T=1023.15, T1=1023.15, T2=1123.15, y_O2=0.21, cfg=BASE, constant=False, x_H2=0.5):
     """The rule with a measured area-specific resistance ``r1`` at ``T1`` and ``r2`` at ``T2`` (ohm cm2).
 
-    The cell runs at its thermoneutral voltage, gas 50/50, NIST entropy. Returns the resistance slope
+    The cell runs at its thermoneutral voltage, cathode gas of hydrogen fraction ``x_H2`` (default 50/50), NIST entropy. Returns the resistance slope
     E/R (K), the current density at that voltage (A/m2) and the masking factor.
     """
     c = replace(cfg, dS_extra=0.0)
     e = 0.0 if constant else np.log(r1 / r2) / (1 / T1 - 1 / T2)
 
     def rev(t):
-        return th.U0(c, t) + R * t / (4 * F) * np.log(y_O2)
+        return th.U0(c, t) + R * t / (2 * F) * np.log(x_H2 / (1 - x_H2)) + R * t / (4 * F) * np.log(y_O2)
 
     loss = th.enthalpy(c, T) / (2 * F) - rev(T)
     slope = -loss * e / T**2 + (rev(T + 0.5) - rev(T - 0.5))
@@ -606,24 +606,27 @@ def current_at_voltage(run, cfg, U, n=100, twin=False, hold="use", lo=0.2, hi=2.
     return found["roots"][0], case(found["roots"][0])
 
 
-def stack_and_twin(run, cell=BASE, current=None, voltage=None, use=0.8, T_in=1023.0, air=0.0, h_loss=0.0,
+def stack_and_twin(run, cell=BASE, current=None, voltage=None, use=None, T_in=None, air=None, h_loss=None,
                    n=100, balance="closed"):
     """Voltage, outlet temperature and current of a stack and of the same cell held at the inlet temperature.
 
     Give ``current`` (A/m2) or ``voltage`` (V), the other is computed; ``use`` is kept. ``cell`` carries the
-    constants and the ageing factors. Values are extrapolated from ``n/2`` and ``n`` cells. Raises when a
-    solve fails, the steam use is outside (0, 1), the local current changes sign or the steam runs out;
-    warns outside the window that the page has scanned (``WINDOW``).
+    constants, the ageing factors and the operation: ``use``, ``T_in``, ``air`` and ``h_loss`` are taken from
+    ``cell`` unless given, and a voltage is searched from ``cell.j_mean``. Values are extrapolated from ``n/2``
+    and ``n`` cells. Raises when a solve fails, the steam use is outside (0, 1), the local current changes sign
+    or the steam runs out; warns outside the window that the page has scanned (``WINDOW``).
     """
     if (current is None) == (voltage is None):
         raise ValueError("give either the current or the voltage")
+    use, T_in, air, h_loss = (getattr(cell, k) if v is None else v for k, v in
+                              (("use", use), ("T_in", T_in), ("air", air), ("h_loss", h_loss)))
     if not 0 < use < 1:
         raise ValueError(f"steam use {use} is outside (0, 1)")
     if air < 0 or h_loss < 0:
         raise ValueError("the sweep air ratio and the heat loss coefficient cannot be negative")
     if current is not None and current <= 0:
         raise ValueError("the current must be positive")
-    cfg = replace(cell, j_mean=5000.0 if current is None else float(current), use=use, T_in=T_in, air=air,
+    cfg = replace(cell, j_mean=cell.j_mean if current is None else float(current), use=use, T_in=T_in, air=air,
                   h_loss=h_loss, balance=balance)
     out, currents = {}, []
     for name, twin in (("stack", False), ("held cell", True)):
@@ -645,11 +648,15 @@ def warn_outside(**seen):
         warnings.warn("outside the window scanned on the page: " + ", ".join(outside), stacklevel=3)
 
 
-def hand_rule(run, cell=BASE, current=5000.0, use=0.8, T_in=1023.0, air=0.0, h_loss=0.0, theta=0.5):
+def hand_rule(run, cell=BASE, current=None, use=None, T_in=None, air=None, h_loss=None, theta=0.5):
     """Hand estimate of the masking factor: rise of the held cell over rise of the stack at constant current.
 
-    A size, not a trend: the page's tables show where it misses the solved cell by a factor of about two.
+    ``current``, ``use``, ``T_in``, ``air`` and ``h_loss`` are taken from ``cell`` unless given. A size, not a
+    trend: it does not warn inside the scanned window, where the page's tables show that it misses the solved
+    cell by up to a factor of about two in either direction.
     """
+    current, use, T_in, air, h_loss = (getattr(cell, k) if v is None else v for k, v in
+                                       (("j_mean", current), ("use", use), ("T_in", T_in), ("air", air), ("h_loss", h_loss)))
     if not 0 < use < 1:
         raise ValueError(f"steam use {use} is outside (0, 1)")
     if current <= 0 or air < 0 or h_loss < 0:
@@ -673,8 +680,10 @@ LAYERS = {
     "contact resistance, 0.22 ohm cm2 added": dict(r_add=R_CONTACT),
     "both electrodes, 0.9 of the activity": dict(f_c=0.9, f_a=0.9),
     "both electrodes, a quarter of the activity": dict(f_c=0.25, f_a=0.25),
+    "active area, 30 % less": {k: 0.7 * getattr(BASE, k) for k in ("k_c", "k_a", "sigma_c", "sigma_a", "sigma_e0", "D_eff")},
 }
 USES = (0.6, 0.7, 0.9)
+USES_EDGE = (0.4, 0.9)
 FIVE = [dict(), dict(j_mean=2000.0), dict(j_mean=8000.0), dict(T_in=973.0), dict(T_in=1073.0)]
 RULE_CASES = [("printed", dict()), ("closed", dict()), ("printed", dict(j_mean=10000.0)),
               ("printed", dict(T_in=973.0, j_mean=8000.0)), ("closed", dict(T_in=973.0, j_mean=8000.0)),
@@ -703,6 +712,10 @@ class Options:
     correct: bool = True                    # correct the stack voltage to the inlet temperature
     freeze: tuple = ("exp", "j0")          # what the two runs without temperature dependence freeze
     twin_T: float = 0.0                     # K, offset of the temperature at which the cell is held
+    feed_hold: str = "feed"                 # what the five conditions of the feed table keep at constant voltage
+    air_ratio: float = 4.28                 # air ratio of the constant-voltage row with sweep air (the root of R5)
+    scale_current: float = 1.1              # factor on the current of the scale of the message
+    scale_inlet: float = -10.0              # K, change of the inlet temperature of the scale of the message
 
 
 @dataclass
@@ -887,15 +900,32 @@ def headline(ctx, base, opt):
     return out | dict(_paper=p, _closed=c)
 
 
+def corrections(ctx, c, d, opt):
+    """Ageing recovered from the stack's voltage rise with a temperature correction, over the rise of the cell held at
+    the stack's first profile: (outlet temperature alone, mean temperature of the cell). ``c`` is the fresh cell."""
+    th = ctx.th
+
+    def slope(T):
+        return abs(isothermal_voltage(th, c, T + 0.5) - isothermal_voltage(th, c, T - 0.5))
+
+    on = 1.0 if opt.correct else 0.0
+    return ((d["stack"] + on * slope(c.T_in) * d["outlet"] / 2) / d["profile"],
+            (d["stack"] + on * slope(d["Tm"]) * d["mean"]) / d["profile"])
+
+
 def layers(ctx, base, opt):
     """Each layer alone, two other activities, three other steam uses, and 0.4 as a stated limit."""
-    rows = {k: pair(ctx, base, v) for k, v in LAYERS.items()}
-    rows |= {f"both electrodes halved, steam use {u}": pair(ctx, replace(base, use=u), dict(opt.aged)) for u in USES}
+    rows = {k: pair(ctx, base, v, limit=True) for k, v in LAYERS.items()}
+    rows |= {f"both electrodes halved, steam use {u}": pair(ctx, replace(base, use=u), dict(opt.aged), limit=True) for u in USES}
     m = [r["M"] for r in rows.values()]
-    low = pair(ctx, replace(base, use=0.4), dict(opt.aged))
-    c = pair(ctx, closed(base), LAYERS["contact resistance, 0.22 ohm cm2 added"])
-    return dict(c8_layers_min=min(m), c8_layers_max=max(m), c8_contact=rows["contact resistance, 0.22 ohm cm2 added"]["M"],
+    low = pair(ctx, replace(base, use=0.4), dict(opt.aged), limit=True)
+    key = "contact resistance, 0.22 ohm cm2 added"
+    c = pair(ctx, closed(base), LAYERS[key], limit=True)
+    ca = pair(ctx, closed(base), LAYERS["active area, 30 % less"], limit=True)
+    cont = max(corrections(ctx, b, d, opt)[1] for b, d in ((base, rows[key]), (closed(base), c)))
+    return dict(c8_layers_min=min(m), c8_layers_max=max(m), c8_layers_n=len(m), c8_contact=rows[key]["M"],
                 c8_contact_closed=c["M"], c8_electrolyte=rows["electrolyte, twice the resistance"]["M"], c8_use04=low["M"],
+                c8_area=rows["active area, 30 % less"]["M"], c8_area_closed=ca["M"], c20_contact=cont,
                 _layers=rows | {"both electrodes halved, steam use 0.4": low})
 
 
@@ -904,15 +934,15 @@ def corners(ctx, base, opt):
     rows = []
     for T, j in CORNERS:
         c = replace(base, T_in=T, j_mean=j)
-        p, q = pair(ctx, c, dict(opt.aged)), pair(ctx, closed(c), dict(opt.aged))
+        p, q = pair(ctx, c, dict(opt.aged), limit=True), pair(ctx, closed(c), dict(opt.aged), limit=True)
         beta = [isothermal_voltage(ctx.th, c, t + 0.5) - isothermal_voltage(ctx.th, c, t - 0.5) for t in (T, p["Tm"])]
         kap = kappa(ctx.th, c)
         r = [rule(b, kap, opt.theta) for b in beta]
-        # voltage of the aged stack corrected to the fresh one's temperature with half the outlet rise
-        cor = [(d["stack"] + (abs(beta[0]) * d["outlet"] / 2 if opt.correct else 0.0)) / d["held"] for d in (p, q)]
-        # and corrected with the mean rise of the solid and the slope of the fresh cell at its own mean temperature
-        cor2 = [(d["stack"] + (abs(beta[1]) * d["mean"] if opt.correct else 0.0)) / d["profile"] for d in (p, q)]
-        rows.append(dict(T=T, j=j, corrected_mean=cor2, held=mV * p["held"], p=p, c=q, rule=r[0], rule_mean=r[1], corrected=cor))
+        # voltage of the aged stack corrected with half the outlet rise, and with the mean rise of the solid; both over the
+        # rise of the cell held at the stack's first profile
+        cor = [corrections(ctx, c, d, opt) for d in (p, q)]
+        rows.append(dict(T=T, j=j, corrected_mean=[x[1] for x in cor], held=mV * p["held"], p=p, c=q, rule=r[0], rule_mean=r[1],
+                         corrected=[x[0] for x in cor]))
     m = np.array([[r["p"]["M"], r["c"]["M"]] for r in rows])
     mp = np.array([[r["p"]["M_profile"], r["c"]["M_profile"]] for r in rows])
     cor = np.array([r["corrected"] for r in rows])
@@ -926,6 +956,26 @@ def corners(ctx, base, opt):
                 c9_corner_min=min(r["rule"] / r["c"]["M"] for r in rows), c9_corner_max=max(r["rule"] / r["c"]["M"] for r in rows),
                 c19_min=float(cor.min()), c19_max=float(cor.max()), c20_min=min(min(r["corrected_mean"]) for r in rows),
                 c20_max=max(max(r["corrected_mean"]) for r in rows), _corners=rows)
+
+
+def corners_use(ctx, base, opt):
+    """The twelve conditions of ``corners`` at the two steam uses of ``USES_EDGE``, both balances."""
+    m = [pair(ctx, b, dict(opt.aged), limit=True)["M"] for u in USES_EDGE for T, j in CORNERS
+         for b in (replace(base, T_in=T, j_mean=j, use=u), closed(replace(base, T_in=T, j_mean=j, use=u)))]
+    return dict(c8_edge_min=min(m), c8_edge_max=max(m))
+
+
+def scale(ctx, base, opt):
+    """What the fresh stack's voltage does when the current rises or the inlet is colder: the scale of the message."""
+    out = {}
+    for key, change in (("cur", dict(j_mean=base.j_mean * opt.scale_current)), ("in", dict(T_in=base.T_in + opt.scale_inlet))):
+        v = []
+        for b in (base, closed(base)):
+            def rise(n, b=b):
+                return ctx.run.stack(replace(b, **change), n).U - ctx.run.stack(b, n).U
+            v.append(mV * abs(float(richardson(rise(100), rise(200)))))
+        out |= {f"c21_{key}_min": min(v), f"c21_{key}_max": max(v)}
+    return out
 
 
 def ranking(ctx, base, opt):
@@ -1020,7 +1070,10 @@ def measured(ctx, base, opt):
     e, j, m = measured_rule(ctx.th, r1, r2, cfg=base, constant=opt.constant_resistance)
     edge = [measured_rule(ctx.th, r1 + a, r2 + b, cfg=base, constant=opt.constant_resistance)[2]
             for a in (-0.005, 0.005) for b in (-0.005, 0.005)]
-    return dict(c13_M=m, c13_low=min(edge), c13_high=max(edge), c13_j=j, c13_E=e)
+    x_out = base.x_H2 + base.use * (1 - base.x_H2)
+    gas = [measured_rule(ctx.th, r1, r2, cfg=base, constant=opt.constant_resistance, x_H2=x, y_O2=y)[2]
+           for x in (base.x_H2, 0.5 * (base.x_H2 + x_out)) for y in (1.0,)]
+    return dict(c13_M=m, c13_low=min(edge), c13_high=max(edge), c13_j=j, c13_E=e, c13_gas_min=min(gas), c13_gas_max=max(gas))
 
 
 def closure(ctx, base, opt):
@@ -1035,11 +1088,15 @@ def closure(ctx, base, opt):
 
 
 # --------------------------------------------------------------------------- R5: where it ends
-def factor(ctx, cfg, opt, n=100):
-    """Masking factor of a pair on one grid."""
+def factor(ctx, cfg, opt, n=100, limit=False):
+    """Masking factor of a pair on one grid, or extrapolated from 100 and 200 cells."""
     new, run = aged(cfg, opt), ctx.run
-    a, b = run.stack(cfg, n), run.stack(new, n)
-    return (run.twin(new, n).U - run.twin(cfg, n).U) / (b.U - a.U)
+
+    def at(m):
+        return np.array([run.twin(new, m).U - run.twin(cfg, m).U, run.stack(new, m).U - run.stack(cfg, m).U])
+
+    r = richardson(at(100), at(200)) if limit else at(n)
+    return float(r[0] / r[1])
 
 
 def one_root(f, lo, hi, n_scan):
@@ -1052,14 +1109,14 @@ def one_root(f, lo, hi, n_scan):
 def ends(ctx, base, opt):
     """Heat loss and sweep air at which the masking factor is 2; radiation to a furnace wall; colder inlets."""
     c = closed(base)
-    h2 = one_root(lambda h: factor(ctx, replace(base, h_loss=h), opt) - 2, 1.0, 200.0, 7)
-    air2 = one_root(lambda a: factor(ctx, replace(c, air=a), opt) - 2, 0.5, 30.0, 6)
+    h2 = one_root(lambda h: factor(ctx, replace(base, h_loss=h), opt, limit=True) - 2, 1.0, 200.0, 7)
+    air2 = one_root(lambda a: factor(ctx, replace(c, air=a), opt, limit=True) - 2, 0.5, 30.0, 6)
     h_rad = [0.0 if opt.no_loss else 4 * e * SIGMA * 1023.0**3 for e in opt.furnace_eps]
-    m_rad = [factor(ctx, replace(base, h_loss=h), opt) for h in h_rad]
+    m_rad = [factor(ctx, replace(base, h_loss=h), opt, limit=True) for h in h_rad]
     hs, airs = (0.0, 1.0, 3.0, 10.0, 30.0, 100.0), (0.0, 0.5, 1.0, 2.0, 4.0, 8.5)
     return dict(c11_h=h2, c11_air=air2, c11_h_low=h_rad[0], c11_h_high=h_rad[1], c11_M_low=m_rad[0], c11_M_high=m_rad[1],
-                _h=[(h, pair(ctx, replace(base, h_loss=h), dict(opt.aged))) for h in hs],
-                _air=[(a, pair(ctx, replace(c, air=a), dict(opt.aged))) for a in airs])
+                _h=[(h, pair(ctx, replace(base, h_loss=h), dict(opt.aged), limit=True)) for h in hs],
+                _air=[(a, pair(ctx, replace(c, air=a), dict(opt.aged), limit=True)) for a in airs])
 
 
 def inlets(ctx, base, opt):
@@ -1074,11 +1131,15 @@ def constant_voltage(ctx, base, opt):
     for change in FIVE:
         c = closed(replace(base, **change))
         rows.append(voltage_row(ctx, c, opt))
-    p, air = voltage_row(ctx, base, opt), voltage_row(ctx, closed(replace(base, air=4.28)), opt)
-    feed = voltage_row(ctx, closed(base), replace(opt, voltage_hold="feed"))
+    p, air = voltage_row(ctx, base, opt), voltage_row(ctx, closed(replace(base, air=opt.air_ratio)), opt)
+    kept = replace(opt, voltage_hold=opt.feed_hold)
+    fives = [voltage_row(ctx, closed(replace(base, **change)), kept) for change in FIVE]
+    feed = fives[0]
     return dict(c17_gap=max(abs(r["stack"] - r["held"]) for r in rows), c17_stack=p["stack"], c17_stack_closed=rows[0]["stack"],
                 c17_held=rows[0]["held"], c17_current=p["stack"] * base.j_mean, c17_feed=feed["stack"], c17_air=air["stack"],
                 c17_shift=max(abs(r["shift"]) for r in rows), c17_max=max(r["stack"] for r in rows), c17_min=min(r["stack"] for r in rows),
+                c22_feed_min=min(r["stack"] for r in fives), c22_feed_max=max(r["stack"] for r in fives),
+                c22_held_min=min(r["held"] for r in fives), c22_held_max=max(r["held"] for r in fives), air_ratio=opt.air_ratio,
                 _voltage=rows, _voltage_feed=feed, _voltage_paper=p, _voltage_air=air)
 
 
@@ -1160,7 +1221,8 @@ def reuse(ctx, base, opt):
                 _fresh=a, _aged=b, _voltage_mode=v)
 
 
-STUDIES = dict(electro=electro, published=published, drawn=drawn, headline=headline, layers=layers, corners=corners, ranking=ranking,
+STUDIES = dict(electro=electro, published=published, drawn=drawn, headline=headline, layers=layers, corners=corners, corners_use=corners_use,
+               scale=scale, ranking=ranking,
                readings=readings, hand_rule=rule_study, measured=measured, closure=closure, ends=ends, inlets=inlets,
                constant_voltage=constant_voltage, grids=grids, jacobian=jacobian, restarts=restarts, reuse=reuse)
 

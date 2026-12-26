@@ -53,3 +53,23 @@ def test_stored_claim():
     """A stored claim: the size of the hand rule at the base case."""
     beta = M.isothermal_voltage(TH, M.BASE, 1023.5) - M.isothermal_voltage(TH, M.BASE, 1022.5)
     assert abs(M.rule(beta, M.kappa(TH)) / load_claims(PAGE)["c9_rule"] - 1) < 1e-6
+
+
+@pytest.mark.parametrize("name, value", [("use", 0.6), ("T_in", 1000.0), ("h_loss", 5.0)])
+def test_reuse_takes_the_operation_of_the_cell(name, value):
+    """A configuration that carries the operation gives what the same value given as an argument gives, for both functions."""
+    run, cell = M.Runner(TH), replace(M.BASE, **{name: value})
+    a = M.stack_and_twin(run, cell, current=5000.0, n=40)
+    b = M.stack_and_twin(run, M.BASE, current=5000.0, n=40, **{name: value})
+    for k in a:
+        assert a[k] == pytest.approx(b[k], rel=1e-12)
+    assert M.hand_rule(run, cell)["M"] == pytest.approx(M.hand_rule(run, M.BASE, **{name: value})["M"], rel=1e-12)
+
+
+def test_reuse_voltage_search_starts_from_the_cell_current():
+    """A voltage search of a cell that carries its own current searches around that current."""
+    run = M.Runner(TH)
+    cell = replace(M.BASE, j_mean=3000.0, use=0.6)
+    u = M.stack_and_twin(run, cell, current=3000.0, n=40)["stack"]["voltage_V"]
+    j = M.stack_and_twin(run, cell, voltage=u, n=40)["stack"]["current_A_m2"]
+    assert j == pytest.approx(3000.0, rel=2e-3)

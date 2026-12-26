@@ -4,7 +4,7 @@ catalog_reference: Udagawa et al., Journal of Power Sources 166 (2007)
 priority: P2
 tier: T1
 status: needs-paper
-title: "Udagawa et al. (2007): at constant current the voltage of an insulated steam electrolysis stack hides the ageing of its cells"
+title: "Udagawa et al. (2007): at constant current the voltage of an insulated steam electrolysis stack hides most of the ageing of its cells"
 source_decision: 'DECIDED BY THE PLANNER 2026-12-25 FROM THE PAGE IMAGES (300 PPI). ORIGIN ON DISK (PAGE = PDF + 126). EQS. 1-25, TABLES 2 AND 3 PRINTED IN FULL. NOT PRINTED: STANDARD
   POTENTIAL, REACTION ENTHALPY, GAS PROPERTIES (NIST ROWS OF PAGE D3.8; CONDUCTIVITIES CHOSEN). NO MEASUREMENTS IN THE PAPER; FIGS. 1, 3-9 ARE MODEL CURVES (DIGITISED). MEASURED
   RESISTANCES AT 750 AND 850 C FROM TABLE 4 OF MENON ET AL. (2014), WHO CITE JENSEN ET AL. (2007), NOT READ.'
