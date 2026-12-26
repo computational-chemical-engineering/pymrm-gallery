@@ -669,7 +669,7 @@ def study_cuts(cfg, data):
         out["cuts"][t] = rows
         out[f"c8_ratio_all_{t}"] = rows[0][-1]
         out[f"c8_ratio_cut_max_{t}"] = max(q[-1] for q in rows[1:])
-    # test B, every point, weights from the drawn bars (the bar of the lowest point is the one the axis cuts)
+    # test B, every point, weights from the drawn bars (the bar of the lowest point lies on the voltage axis)
     x, y, bar = measured(cfg, data, "B", -1.0)
     bar = bar * np.where(x <= cfg.i_cut, cfg.low_bar_factor, 1.0)
     w = 1 / np.hypot(bar, cfg.bar_floor)
