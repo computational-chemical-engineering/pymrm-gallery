@@ -8289,8 +8289,9 @@ models:
     description: >
       A transient monolith channel: an ignition front, and the wrong-way temperature
       rise when a hot converter suddenly receives cold exhaust rich in unburned fuel.
-      The wall gets 236 K hotter (241 in the paper); with the leaner exhaust of the
-      cold start the same cooling raises it by less than 10 K. The six numbers of the
+      With the wall at 750 K at the start, its hottest point gets 236 K hotter (241 in
+      the paper). With the leaner exhaust of the cold start the rise is less than 10 K
+      from 750 K, but more than 100 K from 675 K. The six numbers of the
       paper's Table III come out within 0.9 % and 1.25 grid cells. No parameter was
       adjusted; one of three tabulated Nusselt numbers was chosen with that table, and
       five of the quantities the model needs are never printed.

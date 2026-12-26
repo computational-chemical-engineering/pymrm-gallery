@@ -371,7 +371,8 @@ class Monolith:
 
         Columns: temperatures by 1000 K, mole fractions by their inlet value.
         Rows: each equation by its film-transfer coefficient at 600 K times the
-        column scale, so every scaled row and unknown is of order one.
+        column scale, so the unknowns are of order one and the largest entries of the
+        rows lie within a few decades.
         """
         t_ref = 1000.0
         y_ref = np.maximum(self.y_in, 1e-5)

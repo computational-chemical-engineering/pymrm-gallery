@@ -29,7 +29,7 @@ validation:
   - steady-state outlet gas temperature against the adiabatic rise the achieved conversion pays for, and the H2 overshoot of the wall above it (97.9 K on 80 cells; the inlet value is first order in the grid, and its Richardson estimate puts the overshoot at about 108 K)
   - all six numbers of Table III, three peak wall temperatures and three peak locations, with the molar mass of the exhaust as air's and as nitrogen's
   - the light-off time against a reading of the paper's Figure 4, 47.12 s on 80 cells and 46.7 s extrapolated, against 47.1 s with a reading error of 0.3 s
-  - the cold step of case 2 with case 1's gas, which raises the wall by less than 10 K
+  - the cold step of case 2 with case 1's gas, which raises the hottest point of the wall by less than 10 K from 750 K, and by more than 100 K from 675 K
   - the three tabulated square-duct Nusselt numbers and the two readings of eq 12 run against Table III, with what each gives printed
   - grid and time-step refinement of the light-off time and of the peak wall temperature, with the time of the peak extrapolated in the step
   - a defect-injection table in which every claim that is not structural fails at least one row
@@ -58,7 +58,7 @@ agreement: >
   mean absolute deviation in the peak wall temperature (990.4 / 986.1 / 966.9 K against
   996 / 991 / 975) and at worst 1.25 cells of the paper's own grid in its
   location. Both trends reproduced: raising the solid conductivity lowers the
-  peak and moves it downstream. The transient temperature rise is 236 degC
+  peak and moves it downstream. The transient rise of the hottest wall point is 236 degC
   against their 241, and the peak is reached at 9.73 s with a 0.05 s
   step and at 9.76 s extrapolated in the step, 3.4 % before their 10.1 s.
   Table II reproduces from geometry alone to 0.09 %, and the Lewis
