@@ -68,6 +68,8 @@ class Config:
     fast: float = 1e5                    # K/s
     mid: float = 1e4                     # K/s
     slow: float = 1e3                    # K/s (CHOSEN, below the range of the paper)
+    held_E1: float = 20.0                # kcal/mol, first activation energy held fixed in the fits that test whether the data fix it
+    hold_T: float = 1260.0               # K, final temperature of the spread of the refits after a hold to completion
     consec_refit: bool = True
     exchange: bool = False               # exchange the two schemes, and the two coals, in the comparisons
     pool: tuple = COALS                  # coals of the "pooled" alpha1 search and 6-constant fit
@@ -268,10 +270,20 @@ SIG_W, SIG_T = 0.005, 0.3e-3   # reading error of the digitisation: weight loss 
 GRID = TimeGrid()
 
 
+def _check_one_history(table, what):
+    """Raise ``ValueError`` when the times of one (coal, furnace_K) series run back, as when two runs share a label."""
+    for (coal, Tf), d in table.groupby(["coal", "furnace_K"], sort=False):
+        if (d["t_ms"].diff().dropna() < 0).any():
+            raise ValueError(f"{what} of ({coal}, {Tf}): the times run back, so two runs may share one furnace_K label; "
+                             "give runs to the same temperature at different heating rates different whole numbers")
+
+
 class Fig6:
     """Digitised Fig. 6: drawn curves and symbols, keyed by (coal, furnace temperature)."""
 
     def __init__(self, curves, points, long_hold=None):
+        _check_one_history(curves, "curves")
+        _check_one_history(points, "symbols")
         self.curves, self.points = {}, {}
         self.long = () if long_hold is None else tuple(
             (coal, int(Tf), t / 1e3, w / 100) for coal, Tf, t, w in
@@ -461,10 +473,24 @@ def fit_rates(sym, kind, n=4, a1=0.3, a2=1.0, starts=None, wide=False, tol=1e-8)
             "starts": [rms(s.fun) for s in fits]}
 
 
+def rms_first_energy_held(sym, a1, E1_kcal, tol=1e-8):
+    """Lowest rms of the competing scheme (alpha2 = 1) with the first energy held at ``E1_kcal`` and the other three constants fitted."""
+    keep = [0, 2, 3]
+    held = E1_kcal * 1e3 / 1e4   # the variable is the energy in 1e4 cal/mol
+
+    def full(y):
+        return np.array([y[0], held, y[1], y[2]])
+
+    fits = [least_squares(lambda y: sym.residual("compete", unpack(full(y), a1, 1.0)), np.array(x0)[keep],
+                          bounds=(_LO[keep], _HI[keep]), x_scale=np.maximum(np.abs(np.array(x0)[keep]), 0.3), ftol=tol, xtol=tol, gtol=tol)
+            for x0 in STARTS["compete", 4]]
+    return rms(min(fits, key=lambda f: f.cost).fun)
+
+
 @lru_cache(maxsize=None)
 # codehealth: allow params -- cache key
 def cached_fit(fig, kind, n=4, a1=0.3, history="exp", coals=COALS, drop=(), warm=False, wide=False,
-               a2=1.0, long="", lower=(0.0, 0.0), tol=1e-8, condensed=0.0):
+               a2=1.0, long="", lower=(0.0, 0.0), tol=1e-8, condensed=0.0, strict=True):
     """``fit_rates`` on a selection of series.
 
     ``warm`` starts from the solution of the undropped selection only; ``wide`` widens the bounds and adds the
@@ -476,7 +502,7 @@ def cached_fit(fig, kind, n=4, a1=0.3, history="exp", coals=COALS, drop=(), warm
     if warm or wide:
         starts = (cached_fit(fig, kind, n, a1, history, coals, drop if wide else (), False, False, a2, tol=tol)["x"],) + starts * wide
     out = fit_rates(Symbols(fig, history, coals, drop, long=long, lower=lower, condensed=condensed), kind, n, a1, a2, starts=starts, wide=wide, tol=tol)
-    fatal = n == 4 and history == "exp" and not wide and a2 == 1.0 and (
+    fatal = strict and n == 4 and history == "exp" and not wide and a2 == 1.0 and (
         a1 == 0.3 or (coals == COALS and (0.3 if kind == "consec" else 0.0) <= a1 <= 0.5))
     if fatal and out["room"] < 1e-3:
         raise RuntimeError(f"fit on a bound: {kind} {a1} {history} {coals} {drop} {out}")
@@ -639,6 +665,8 @@ def study_histories(cfg, fig):
         dev = {k: abs(v["Tend"] / k[1] - 1.0) for k, v in E.items()}
         out["c4_dev_to_1740"] = max(v for k, v in dev.items() if k[1] <= 1740)
         out["c4_dev_all"] = max(dev.values())
+        hot = [v["Tend"] for k, v in E.items() if k[1] == 2100]
+        out["c4_Tend_2100_lo"], out["c4_Tend_2100_hi"] = min(hot), max(hot)
         out.update(rise_times(out["c5_tau_min_ms"], out["c5_tau_max_ms"]))
         for a in (0.90, 0.95, 0.99):
             r = [mean_rate(k[1], v["tau"], a, cfg.T0) for k, v in H.items()]
@@ -752,6 +780,9 @@ def study_refits(cfg, fig):
         y = [ramp_yield(rate, 2100.0, f["pair"]) for f in fits.values()]
         out[f"c11_{name}_min"], out[f"c11_{name}_max"] = min(y), max(y)
         out[f"c11_{name}_spread"] = max(y) - min(y)
+    for key, Tf in (("hold", cfg.hold_T), ("1400", 1400.0), ("1510", 1510.0)):
+        y = [ramp_yield(cfg.fast, Tf, f["pair"]) for f in fits.values()]
+        out[f"c11_{key}_spread"] = max(y) - min(y)
     return out
 
 
@@ -798,7 +829,8 @@ def study_condensed(cfg, fig):
     y = [ramp_yield(cfg.fast, 2100.0, cached_fit(fig, "compete", 4, a, "exp", COALS, tol=TIGHT, condensed=cfg.condensed)["pair"])
          for a in cfg.alphas]
     s = Symbols(fig, coals=COALS[1:], condensed=cfg.condensed)
-    return {"r6_cond_fast_min": min(y), "r6_cond_fast_max": max(y),
+    # rounded to 1e-4: the refits stop at a flat minimum and their yields scatter by about 1e-5 across BLAS kernels
+    return {"r6_cond_fast_min": round(min(y), 4), "r6_cond_fast_max": round(max(y), 4),
             "r4_cond_ratio_bituminous": s.rms("compete", cfg.pair) / s.rms("single", cfg.single)}
 
 
@@ -875,6 +907,9 @@ def study_alpha(cfg, fig):
             fits = {a: cached_fit(fig, "compete", 4, a, "exp", coals) for a in (0.0, 0.1, 0.2, 0.3, 0.4, 0.5)}
             out.update({f"r5_rms_{name}_{10 * a:.0f}": v["rms"] for a, v in fits.items()})
             out.update(yield_range(f"r6_{name}_fast", 1e5, fits) | yield_range(f"r6_{name}_mid", 1e4, fits))
+        if name == "lignite":
+            sym = Symbols(fig, "exp", coals)
+            out.update({f"r5_held_rms_lignite_{10 * a:.0f}": rms_first_energy_held(sym, a, cfg.held_E1) for a in (0.0, 0.3)})
     return out
 
 
@@ -981,15 +1016,24 @@ def study_holds(cfg, fig):
 
 
 def study_left_out(cfg, fig):
-    """R5: rms of the symbols at one furnace temperature, predicted by fits to the other five."""
-    better, margin = 0, []
-    for T in FURNACE:
-        drop = tuple(k for k in fig.keys if k[1] == T)
-        test = Symbols(fig, drop=tuple(k for k in fig.keys if k[1] != T))
-        a, b = (test.rms(s, cached_fit(fig, s, 4, 0.3, "exp", COALS, drop)["pair"]) for s in ("consec", "compete"))
-        better += (b < a) if cfg.exchange else (a < b)
-        margin.append(abs(a / b - 1.0))
-    return {"r5_left_out_better": int(better), "r5_left_out_margin": min(margin)}
+    """R5: rms of the symbols at one furnace temperature, predicted by fits to the other five.
+
+    The count at ``alpha1 = 0.3`` is the claim; the counts at the other first yields include fits that end on a bound.
+    """
+    out = {}
+    for a1 in (0.3, 0.2, 0.4, 0.5):
+        better, margin = 0, []
+        for T in FURNACE:
+            drop = tuple(k for k in fig.keys if k[1] == T)
+            test = Symbols(fig, drop=tuple(k for k in fig.keys if k[1] != T))
+            a, b = (test.rms(s, cached_fit(fig, s, 4, a1, "exp", COALS, drop, strict=a1 == 0.3)["pair"]) for s in ("consec", "compete"))
+            better += (b < a) if cfg.exchange else (a < b)
+            margin.append(abs(a / b - 1.0))
+        if a1 == 0.3:
+            out.update({"r5_left_out_better": int(better), "r5_left_out_margin": min(margin)})
+        else:
+            out[f"r5_left_out_better_{int(10 * a1)}"] = int(better)
+    return out
 
 
 def study_ramps(cfg, fig):
@@ -1039,6 +1083,11 @@ def study_size(cfg, fig):
     lims = [out[f"c17_Lam_{T}"] for T in SPHERES]
     out["c17_min"], out["c17_max"] = min(lims), max(lims)
     out["c17_size_um"] = 2e6 / f * np.sqrt(out["c17_Lam_2100"] * cfg.a_th * SPHERES[2100])
+    tau = SPHERES[2100]
+    iso = sphere_series(2100, tau, 0.0)
+    for power, key in ((1.0, "lin"), (2.0, "sq")):   # heating time in proportion to the diameter, or to its square
+        out[f"c17_heat_{key}_um"] = one_root(
+            lambda d: iso - sphere_series(2100, tau * (d / 44.0) ** power, 0.0) - 0.01, 44.0, 120.0, n_scan=8, xtol=1e-4)
     return out
 
 

@@ -4214,12 +4214,13 @@ models:
       Two competing first-order reactions with the six constants printed by Kobayashi, Howard and Sarofim. The page
       recovers one heating time per curve calculated in the paper (which prints only a range) and tests the constants on the
       digitised yields of a lignite and a bituminous coal. Refits to both coals with very different low-temperature
-      yields all lie closer to these yields than the printed set. They agree on the yield at 1e5 K/s, differ by about
-      0.099 <!-- claim: c11_mid_spread --> at 1e4 K/s, the lowest rate of the paper (no run combines it with 2100 K), and by more in an
-      extrapolation below it. The consecutive scheme of the printed discussion, with four constants fitted on each side, a second
+      yields all lie closer to these yields than the printed set. Heated to 2100 K they differ by about 0.02 <!-- claim: c11_fast_spread --> at 1e5 K/s, by about
+      0.099 <!-- claim: c11_mid_spread --> at 1e4 K/s, the lowest rate of the paper (no run combines it with 2100 K), and by more at lower
+      rates, which is an extrapolation. The consecutive scheme of the printed discussion, with four constants fitted on each side, a second
       yield of 1 and a first yield of 0.3 in both, fits Fig. 6 somewhat better; this advantage nearly goes when two long-hold symbols of Fig. 2 are
-      counted, but not when both yields are fitted too (six constants each). A sphere with radial conduction gives the
-      particle size above which the yield falls by 0.01.
+      counted, but not when both yields are fitted too (six constants each). A sphere with radial conduction shows that at the
+      particle size of the paper (44 um taken, thermal diffusivity 1e-7 m2/s chosen) the final yield at 2100 K is that of an
+      isothermal particle.
     section: B
     status: published
     page: pages/B3.7-kobayashi-two-rate-devolatilisation/
@@ -4232,7 +4233,7 @@ models:
       year: 1977
       container: "Symposium (International) on Combustion 16(1), 411-425"
       doi: 10.1016/S0082-0784(77)80341-X
-    predicts: [volatile yield against time and furnace temperature, effect of heating rate and final temperature on yield, particle size above which the yield falls]
+    predicts: [volatile yield against time and furnace temperature, effect of heating rate and final temperature on yield, effect of radial conduction on the final yield for a given surface history]
     pymrm_api: [construct_grad, construct_div, NumJac, newton, checks.observed_orders]
     data: {tier: 4, method: digitised, status: partial, note: "Fig. 6 digitised by the planner: 133 symbols and 12 calculated curves; two long-hold symbols of Fig. 2"}
     note: >
