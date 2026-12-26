@@ -385,12 +385,10 @@
       "note": "digitised points, a data count"
     },
     "R3_fig4_ratio_min": {
-      "kind": "bound",
-      "value": 1.8227185151011764,
-      "min": 1.7,
-      "max": 2.6,
-      "basis": "chosen",
-      "note": "Fig. 4's r_CH4 over the page's a = 1 tube, smallest of four lengths; 'about twice' in the opening"
+      "kind": "value",
+      "value": 1.979690771701107,
+      "rtol": 0.0001,
+      "note": "Fig. 4's r_CH4 over the page's a = 1 tube, smallest of four lengths"
     },
     "R3_x_minus_fig3_1112": {
       "kind": "value",
@@ -835,6 +833,8 @@
       "activity 1.225 in the base tube"
     ],
     "R3_fig4_ratio_min": [
+      "eps_B = 0.40",
+      "Fig. 3's conversion axis read as x",
       "activity 1.225 in the base tube"
     ],
     "F7_x_from_surface": [

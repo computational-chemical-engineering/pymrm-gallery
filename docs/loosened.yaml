@@ -2163,3 +2163,7 @@
   metric: shift_rung4_high_De_vs_rung3_pct
   date: 2026-12-25
   reason: "claim and value unchanged; the high diffusivity is now the fixed 1e-5 m2/s, not ten times the diffusivity of rung 4, so raising the latter to 1e-5 m2/s no longer moves it; the row with eq. (11.9.1-11) switched off still fails the claim"
+- page: D3.1
+  metric: R3_fig4_ratio_min
+  date: 2026-12-26
+  reason: "kind bound -> value: stricter. The ratio moved from 1.82 to 1.98 because the spline of the rates is now fitted per zone and no longer runs across the end of the heating; no break row left the old bound (1.7 to 2.6) any more, and with the value held to 1e-4 three rows fail it"

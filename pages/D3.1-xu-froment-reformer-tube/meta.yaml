@@ -57,8 +57,9 @@ agreement: >
   0.0236 <!-- claim: R4_Tw_ratio --> under imposed wall temperature, largest over the sweeps
   0.0134 <!-- claim: R4_sweep_max_ratio --> under imposed flux and 0.0383 <!-- claim: R4_Tw_sweep_max_ratio -->
   under imposed wall temperature. The pellet at the 4 m state gives
-  eta1 = 0.0315 <!-- claim: R2_eta1_4m --> at a = 1 without the paper's cut at 0.08 mm, above Fig. 6; with the cut and
-  a = 2.246 it agrees with Fig. 6 within the reading error.
+  eta1 = 0.0315 <!-- claim: R2_eta1_4m --> at a = 1 without the paper's cut at 0.08 mm, above Fig. 6; with the cut,
+  a = 2.246 and 894.30 K it agrees with Fig. 6 within the reading error; at the 886.38 K of Fig. 3
+  eta1 does not.
 
 caveats: >
   Part II's activity level, equilibrium constants, furnace model and pressure-drop inputs are

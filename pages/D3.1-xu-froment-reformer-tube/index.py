@@ -36,16 +36,14 @@
 # from a hotter wall.** The ratio stays above ten for catalyst activities from 0.5 to
 # 2.246 times the reference value of the kinetics and in every other sweep of the page; for a
 # catalyst a hundred times less active it does not. The paper does not print the activity, the
-# equilibrium constants or the furnace model, so these are choices of this page; the reaction
-# rates drawn in its Fig. 4 are about twice those at the activity used here, and a more active
-# catalyst makes the ratio of the response to heat over the response to activity larger. Every
-# comparison is with the authors' own simulation, not with plant data.
+# equilibrium constants or the furnace model, so these are choices of this page; a more active
+# catalyst makes the ratio larger. Every comparison is with the authors' own simulation, not with plant data.
 #
 # **The paper.** Part II (the second of two papers) puts the Part I kinetics into a slab model
 # of the catalyst ring and the slab into a one-dimensional heterogeneous model of the tube, and
 # states (p. 101) that the conversion "is limited mainly by the heat flux supplied per unit
 # weight of catalyst". The page changes the heat and the activity inside a rebuild of the
-# model and compares the responses (R4); it does not vary the catalyst mass per unit of heat. It
+# model and compares the responses (R4); a sweep also changes the catalyst mass at the same heat. It
 # also audits the printed inputs and compares the pellet and the tube with the paper's figures.
 #
 # **What the comparison is.** Part II prints no plant measurement. Every comparison on
@@ -749,7 +747,7 @@ say(f"**The feed.** The balances after pre-conversion give CO2/CH4 = {TAB['T2_cl
     f"With the printed ratios the predicted H2/CH4 is {FIG['F7_H2_over_CH4_predicted']:.5f} against "
     f"{FIG['F7_H2_over_CH4_read']:.5f} read; with the CO2 of the raw Nm3 feed it would be "
     f"{FIG['F7_H2_over_CH4_predicted_Nm3_CO2']:.5f}. So the printed ratios fit Fig. 7 to "
-    f"{100 * abs(FIG['F7_H2_over_CH4_predicted'] / FIG['F7_H2_over_CH4_read'] - 1):.1f} %, and the raw feed "
+    f"{100 * abs(FIG['F7_H2_over_CH4_predicted'] / FIG['F7_H2_over_CH4_read'] - 1):.1f} %, and the raw CO2/CH4 with the printed H2/CH4 "
     f"{100 * abs(FIG['F7_H2_over_CH4_predicted_Nm3_CO2'] / FIG['F7_H2_over_CH4_read'] - 1):.1f} %. "
     f"Fig. 7 says nothing about the total flow of {P('equiv_CH4_feed')} kmol/h. "
     f"The paper's factor {P('slab_to_ring_av_factor')} is the slab's external surface per volume over the ring's. "
@@ -844,6 +842,7 @@ def r2_study(ring=None, T=None, n=160, base=None):
     out["R2_fresh_low_gap_fig6"] = max(abs(low[1] - F6_4[0]), abs(low[2] - F6_4[1]))
     out["R2_fresh_low_T_K"] = low[4]
     pair = {(m_[0], m_[4], m_[5], m_[3]): m_[1:3] for m_ in band}
+    out["R2_fresh_cut_eta1_F3_T4"] = pair[(2.246, FIG["F3_T4_K"], 0.08e-3, False)][0]
     out["R2_skeletal_eta_gap"] = max(abs(pair[(a_, T_, c_, True)][i_] - pair[(a_, T_, c_, False)][i_])
                                      for (a_, T_, c_, r_) in pair if r_ for i_ in (0, 1))
     out["R2_skeletal_factor"] = 1 - TAB["eps_s_rho_skeletal"]
@@ -878,17 +877,19 @@ def r2_study(ring=None, T=None, n=160, base=None):
 R2, PROF, PEL7 = r2_study()
 say(f"At the 4 m state ({R2['R2_eta1_4m']:.4f} for eta1 and {R2['R2_eta3_4m']:.4f} for eta3 at "
     f"{FIG['F7F5_T_from_V1_K']:.2f} K) the page lies above Fig. 6 ({F6_4[0]:.4f} ± {ERR6}). At a = 1, "
-    f"eta1 spans {R2['R2_eta1_band_a1_min']:.4f} to {R2['R2_eta1_band_a1_max']:.4f} over T and the "
-    f"0.08 mm cut: "
+    f"eta1 spans {R2['R2_eta1_band_a1_min']:.4f} to {R2['R2_eta1_band_a1_max']:.4f} over T "
+    f"({FIG['F3_T4_K']:.2f} K from Fig. 3 and {FIG['F7F5_T_from_V1_K']:.2f} K) and the 0.08 mm cut: "
     f"{'above' if R2['R2_band_a1_min_minus_fig6'] > ERR6 else 'not above'} Fig. 6 in every member; with "
     f"a = 2.246, Part I's factor for fresh catalyst (p. 94), it spans {R2['R2_eta1_band_fresh_min']:.4f} to "
     f"{R2['R2_eta1_band_fresh_max']:.4f}. Its lower end, at {R2['R2_fresh_low_T_K']:.2f} K and with the cut at "
     f"{R2['R2_fresh_low_cut_mm']:.2f} mm, gives eta1 = {R2['R2_eta1_band_fresh_min']:.5f} and eta3 = "
     f"{R2['R2_fresh_low_eta3']:.5f}, "
     f"{'within' if R2['R2_fresh_low_gap_fig6'] <= ERR6 else 'not within'} "
-    f"the reading error of Fig. 6 ({F6_4[0]:.4f} and {F6_4[1]:.4f}). "
+    f"the reading error of Fig. 6 ({F6_4[0]:.4f} and {F6_4[1]:.4f}); with the same cut at "
+    f"{FIG['F3_T4_K']:.2f} K eta1 = {R2['R2_fresh_cut_eta1_F3_T4']:.4f} is "
+    f"{'within' if abs(R2['R2_fresh_cut_eta1_F3_T4'] - F6_4[0]) <= ERR6 else 'outside'} it. "
     f"Reading ρ_s as the skeletal density (A3) multiplies D_e and the rate per volume by the same factor, "
-    f"{R2['R2_skeletal_factor']:.3f}, so eta changes by at most {R2['R2_skeletal_eta_gap']:.1e}; in the tube "
+    f"{R2['R2_skeletal_factor']:.3f}, so eta does not change (difference less than 1e-12 (here {R2['R2_skeletal_eta_gap']:.1e})); in the tube "
     f"it lowers the catalyst mass by {100 * (1 - R2['R2_skeletal_factor']):.0f} %. "
     f"Against Fig. 7's profiles (2e-5 to 7.9e-5 m) the profiles disagree: {R2['R2_fig7_inside']} of "
     f"{R2['R2_fig7_total']} points lie inside the reading error; the largest H2 difference is "
@@ -1085,7 +1086,13 @@ def r3_study(case=None, z_split=4.0, reading="carbon"):
     res = tubes({("b", n): (case, ("q", flux_coef(Q)), FIG3_PT, n, None, False) for n in NS2})
     z = res[("b", 100)][0]
     Y = extrap(res, "b", NS2, z)
-    sp = CubicSpline(z, Y)
+    # one spline per zone: dT/dz jumps where the heating ends
+    hot, cold = z <= CASE.L_heat + 1e-9, z >= CASE.L_heat - 1e-9
+    sp_hot, sp_cold = CubicSpline(z[hot], Y[hot]), CubicSpline(z[cold], Y[cold])
+
+    def sp(zz):
+        zz = np.asarray(zz, float)
+        return np.where((zz <= CASE.L_heat + 1e-9)[..., None], sp_hot(zz), sp_cold(zz))
     out = {}
     ex = 0.003 * (1.0 if reading == "x" else 1 + N0[4])                      # axis reading error, as conversion
     for col, j, err in (("CH4_axis", 0, ex), ("CO2_axis", 1, ex), ("T_K", 2, 1.5)):
@@ -1149,8 +1156,9 @@ say(f"At 11.12 m the base tube gives x = {SP3(CASE.L_heat)[0]:.4f} against Fig. 
     f"state changes sign at z = {R3['R3_r2_zero_m']:.2f} m (find_roots), against Fig. 6's dashed line "
     f"at 3.50 m, Fig. 4's zero at 3.77 m and the text's 3.4 and \"about 4\" m. Fig. 4's intrinsic r_CH4 "
     f"(read at {', '.join(f'{z_:g}' for z_ in F4.z_m)} m, ± 0.05 kmol/(kg cat h)) is {R3['R3_fig4_ratio_min']:.2f} to "
-    f"{R3['R3_fig4_ratio_max']:.2f} times the intrinsic r_CH4 of this page's a = 1 tube at those lengths, "
-    f"which is the sense of the opening's statement about the rates of Fig. 4.")
+    f"{R3['R3_fig4_ratio_max']:.2f} times the intrinsic r_CH4 of this page's a = 1 tube at those lengths. "
+    f"This is not the ratio of the activities: the rate also depends on the gas state, and the tube's state "
+    f"differs from that of Fig. 3.")
 
 # %% [markdown]
 # ## Validation
@@ -1283,8 +1291,8 @@ claims.bound("R2_fresh_low_gap_fig6", R2["R2_fresh_low_gap_fig6"], max=ERR6, bas
              note="largest of |eta1 - Fig. 6| and |eta3 - Fig. 6| at the lower end of the a = 2.246 band")
 claims.exact("R2_fig7_inside", R2["R2_fig7_inside"])
 claims.exact("R2_fig7_total", R2["R2_fig7_total"], structural=True, note="digitised points, a data count")
-claims.bound("R3_fig4_ratio_min", R3["R3_fig4_ratio_min"], min=1.7, max=2.6, basis="chosen",
-             note="Fig. 4's r_CH4 over the page's a = 1 tube, smallest of four lengths; 'about twice' in the opening")
+claims.value("R3_fig4_ratio_min", R3["R3_fig4_ratio_min"], rtol=1e-4,
+             note="Fig. 4's r_CH4 over the page's a = 1 tube, smallest of four lengths")
 for n_ in ("R3_x_minus_fig3_1112", "R3_T_minus_fig3_1112", "R3_V1_1112", "R3_V1_minus_fig5", "R3_r2_zero_m"):
     claims.value(n_, ALL[n_], rtol=1e-4)
 for c_ in ("CH4_axis", "T_K"):
@@ -1395,11 +1403,13 @@ R4_max = max(R4["R4_flux_ratio"], R4["R4_Tw_ratio"], R4["R4_sweep_max_ratio"], R
 verdict = ("confirmed" if R4_max <= 0.1
            else "refuted" if max(R4["R4_flux_ratio"], R4["R4_Tw_ratio"]) > 0.3 else "partly confirmed")
 say(f"**Inside this page's rebuild of the paper's model (page choices A1 to A12: the activity, the "
-    f"equilibrium constants and U are not the authors'), S1 is {verdict} by the criterion fixed before the "
-    f"runs.** The test changes the heat at a fixed feed and catalyst mass. It does not support the words "
-    f"'per unit weight of catalyst': with {100 * ((1 - EB_LO) / (1 - EB_HI) - 1):.0f} % more catalyst under the same heat "
-    f"(eps_B from {EB_HI:.2f} to {EB_LO:.2f}) x {'does not fall, it rises' if SW['eps_B = 0.40']['x'] > SW['eps_B = 0.60']['x'] else 'falls'} "
-    f"from {SW['eps_B = 0.60']['x']:.4f} to {SW['eps_B = 0.40']['x']:.4f} (n_z = 100). "
+    f"equilibrium constants and U are not the authors'), the part of S1 that names the heat as the main limit is "
+    f"{verdict} by the criterion fixed before the runs.** The test changes the heat at a fixed feed and catalyst "
+    f"mass, so it does not separate heat per kg of catalyst from heat per mol of feed. A sweep changes the "
+    f"catalyst mass alone: with {100 * ((1 - EB_LO) / (1 - EB_HI) - 1):.0f} % more catalyst at the same feed and heat "
+    f"(eps_B from {EB_HI:.2f} to {EB_LO:.2f}) x {'rises' if SW['eps_B = 0.40']['x'] > SW['eps_B = 0.60']['x'] else 'falls'} "
+    f"from {SW['eps_B = 0.60']['x']:.4f} to {SW['eps_B = 0.40']['x']:.4f} (n_z = 100). So here, at a fixed feed, "
+    f"x follows the heat and not the heat per kg of catalyst. "
     f"At the base (Fig. 3's duty "
     f"{Q_BASE / 1e3:.3f} kW, a = 1) under imposed flux, e_a = {R4['R4_flux_e_a']:.5f} and "
     f"e_Q = {R4['R4_flux_e_Q']:.4f}: ratio {R4['R4_flux_ratio']:.4f}. Under an imposed wall "
@@ -1425,7 +1435,7 @@ say(f"**Inside this page's rebuild of the paper's model (page choices A1 to A12:
     f"2.246; smallest relative rise {100 * R4['R4_act_rise_min']:.1f} %, n_z = 100). "
     f"The pellet at the 4 m state gives eta1 = {R2['R2_eta1_4m']:.4f} at a = 1 with the rate active over "
     f"the whole layer, against Fig. 6's {F6_4[0]:.4f} ± {ERR6}. With a = 2.246 and the paper's cut at "
-    f"{R2['R2_fresh_low_cut_mm']:.2f} mm it gives {R2['R2_eta1_band_fresh_min']:.4f}; the bands of R2 are "
+    f"{R2['R2_fresh_low_cut_mm']:.2f} mm at {R2['R2_fresh_low_T_K']:.2f} K it gives {R2['R2_eta1_band_fresh_min']:.4f}; the bands of R2 are "
     f"{R2['R2_eta1_band_a1_min']:.4f} to {R2['R2_eta1_band_a1_max']:.4f} at a = 1 and "
     f"{R2['R2_eta1_band_fresh_min']:.4f} to {R2['R2_eta1_band_fresh_max']:.4f} at a = 2.246. The comparison throughout is with the authors' "
     f"simulation, not with plant data, and it holds for this furnace and the swept heat range only.")
@@ -1454,7 +1464,8 @@ say(f"**Inside this page's rebuild of the paper's model (page choices A1 to A12:
 # `z_grid(n, nodes=...)`, four of them, with the end of heating as the third. `Tube` divides the
 # rates by `ring_factor`, 1.071 for this ring: set it for another catalyst.
 # Part I fitted the rate law to steam-reforming runs at 773 to 848 K and 3 to 15 bar, with
-# H2/CH4 = 1.25 (its Table 1); Part II and this page use it far above that range. The feed must
+# H2/CH4 = 1.25, together with reverse shift and methanation runs at 573 to 673 K and 3 to
+# 10 bar (its Table 1); Part II and this page use it up to about 1020 K at 26 to 29 bar. The feed must
 # contain some hydrogen, because the rates divide by its partial pressure, and `Tube.march`
 # raises a ValueError for a feed without it. Before reusing the
 # numbers: the activity level and the equilibrium constants of Part II are not printed (A1, A2);

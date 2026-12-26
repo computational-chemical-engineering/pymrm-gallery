@@ -10,10 +10,8 @@ catalyst activity when the wall flux is imposed, and about 42 <!-- claim: R4_Tw_
 temperature is imposed and the extra heat comes from a hotter wall.** The ratio stays above ten for catalyst activities from
 0.5 to 2.246 times the reference value of the kinetics and in every other sweep of the page;
 for a catalyst a hundred times less active it does not. The paper does not print the activity,
-the equilibrium constants or the furnace model, so these are choices of this page; the reaction
-rates drawn in its Fig. 4 are about twice those at the activity used here, and a more active
-catalyst makes the ratio of the response to heat over the response to activity larger. Every
-comparison is with the authors' own simulation, not with plant data.
+the equilibrium constants or the furnace model, so these are choices of this page; a more
+active catalyst makes the ratio larger. Every comparison is with the authors' own simulation, not with plant data.
 
 - **Structures:** `S2` (axial march), `S3` (pellet boundary-value problem), `S8` (nested coupling)
 - **Reference:** Xu & Froment (1989), AIChE J 35(1) 97-103, doi:10.1002/aic.690350110;
@@ -69,17 +67,16 @@ gives the reasons for its reading, the evidence against it, and what the other r
   comparisons are registered; the sweep table and the runs with other readings of Fig. 3's axis are printed by the code.
 - 2026-12-26: the sidecar of the methane Shomate row put its use up to about 1060 K. The tube at the lowest activity
   reaches 1122 <!-- claim: R4_low_T_max --> K.
-- 2026-12-26: the page said "so these are choices of this page" without the bound that Fig. 4 gives: its intrinsic
-  r_CH4 is about twice that of the page's tube at the page's activity (claim `R3_fig4_ratio_min`).
 - 2026-12-26: the page said "The simulation used 5.168 kmol/h and the printed" ratios. Fig. 7 gives a composition, so it
   fits the printed ratios and says nothing about the total flow.
 - 2026-12-26: the page said "under a fixed flux, energy forces the" conversion. Under a fixed flux every catalyst receives
   the same heat, so the activity changes only the split between conversion and temperature; under a fixed wall
   temperature it also changes the heat taken up.
 - 2026-12-26: the page said "The page tests that statement inside a rebuild of the model" of the paper's "per unit weight
-  of catalyst". The test changes the heat at a fixed feed and catalyst mass; with more catalyst under the same heat the
+  of catalyst". The test changes the heat at a fixed feed and catalyst mass, so it does not separate heat per kg
+  of catalyst from heat per mol of feed; a separate sweep shows that with more catalyst under the same heat the
   conversion rises.
 - 2026-12-26: the page said "The same numbers come from an independent scipy route". The check values cover test case B,
   its elasticities, the pellet and the equilibrium tube, not the ratios of the opening.
-- 2026-12-26: the Reuse advice gave no limits of the rate law. Part I's runs are at lower temperature and pressure than
-  the tube, and the feed must contain some hydrogen.
+- 2026-12-26: the Reuse advice gave no limits of the rate law. Part I's runs go up to 848 K and 15 bar; the tube
+  goes beyond both, and the feed must contain some hydrogen.
