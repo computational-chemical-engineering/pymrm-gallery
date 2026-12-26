@@ -7435,19 +7435,19 @@ models:
       2.469. It recovers the air viscosity behind Table 4, which the paper never
       prints, linear in temperature to 0.0259 % and 0.819 % from Table 2's value
       out of sample; it reports that Eq. (23) is printed with constant terms
-      -0.774 and -0.744 on the same page, and that the drawn curves favour the latter; and it labels the
+      -0.774 and -0.744 on the same page, and that the drawn curves favour the latter without settling it; and it labels the
       comparison of Eqs. (22) and (23) with these rows a goodness of fit, beside
       null baselines. The pymrm part is the column dP/dz = rho_m/144 - delta_lg(P),
       solved with construct_convflux_upwind, construct_div, NumJac and newton
       with an outflow outlet, and checked against an adaptive quadrature. It prices
       the shortcut the paper's design procedure rests on: the arithmetic mean of the
       terminal pressures is exact for one phase in horizontal flow (proved, and at
-      round-off on the page), and with the two-phase correlation in the loop a
+      round-off on the page, for run 160's air), and with the two-phase correlation in the loop a
       single section is 1 % wrong at 5.60 ft for run 63 from 90 psig, and between
       3.1 and 24 ft when each two-phase run starts at its own mid-column pressure, though
       four of these six beds would end below atmospheric pressure. This is small beside
       the 13 % standard deviation of the correlation, which holds for nonfoaming
-      systems or foaming ones with a foam breaker; sectioning converges at second order.
+      systems or foaming ones with a foam breaker; sectioning converges at second order (observed over 4 ft).
     section: G
     status: published
     page: pages/G1.1-larkins-two-phase-packed-bed/
