@@ -218,6 +218,80 @@
       "value": 14.328665815107813,
       "rtol": 0.001
     },
+    "m_cat_natural_withT": {
+      "kind": "value",
+      "value": 0.09483780418484633,
+      "rtol": 0.001
+    },
+    "m_cat_natural_withT_se": {
+      "kind": "value",
+      "value": 0.019801288637791407,
+      "rtol": 0.001
+    },
+    "m_cat_natural_withT_ci95_low": {
+      "kind": "value",
+      "value": 0.05071778365158894,
+      "rtol": 0.001
+    },
+    "m_cat_natural_withT_ci95_high": {
+      "kind": "value",
+      "value": 0.13895782471810372,
+      "rtol": 0.001
+    },
+    "m_cat_synthetic_withT": {
+      "kind": "value",
+      "value": -0.02887155287042642,
+      "rtol": 0.001
+    },
+    "m_cat_synthetic_withT_se": {
+      "kind": "value",
+      "value": 0.02684458915831222,
+      "rtol": 0.001
+    },
+    "m_cat_synthetic_withT_ci95_low": {
+      "kind": "value",
+      "value": -0.08868502493967138,
+      "rtol": 0.001
+    },
+    "m_cat_synthetic_withT_ci95_high": {
+      "kind": "value",
+      "value": 0.030941919198818543,
+      "rtol": 0.001
+    },
+    "m_cat_catalyst_gap_over_se": {
+      "kind": "value",
+      "value": 3.70859166160331,
+      "rtol": 0.001
+    },
+    "m_cat_natural_blockT": {
+      "kind": "value",
+      "value": 0.03758250802356344,
+      "rtol": 0.001
+    },
+    "m_cat_natural_blockT_se": {
+      "kind": "value",
+      "value": 0.016184372415771493,
+      "rtol": 0.001
+    },
+    "m_cat_ci95_abs_max": {
+      "kind": "value",
+      "value": 0.13895782471810372,
+      "rtol": 0.001
+    },
+    "feed_doubling_change_max_pct": {
+      "kind": "value",
+      "value": 10.11094081498609,
+      "rtol": 0.001
+    },
+    "feed_doubling_change_following_oil_pct": {
+      "kind": "value",
+      "value": 35.66043274476718,
+      "rtol": 0.001
+    },
+    "n_rows_catalyst_min": {
+      "kind": "exact",
+      "value": 16
+    },
     "m_cat_tableI_tempcorrected_mean": {
       "kind": "value",
       "value": 0.008594056641734894,
@@ -990,6 +1064,103 @@
       "Table I: carbon on catalyst made proportional to the feed rate (throughput hypothesis)",
       "last row of Table II dropped (8 -> 7 rows)",
       "printed constant eq6_n 0.38 -> 0.33"
+    ],
+    "m_cat_natural_withT": [
+      "Table I natural 962 F: temp_F 962 -> 902",
+      "Table I natural block 1, U 0.6: C_cat_wtpct 5 -> 5.5",
+      "Table I: carbon on catalyst made proportional to the feed rate (throughput hypothesis)"
+    ],
+    "m_cat_natural_withT_se": [
+      "Table I natural 962 F: temp_F 962 -> 902",
+      "Table I natural block 1, U 0.6: C_cat_wtpct 5 -> 5.5"
+    ],
+    "m_cat_natural_withT_ci95_low": [
+      "Table I natural 962 F: temp_F 962 -> 902",
+      "Table I natural block 1, U 0.6: C_cat_wtpct 5 -> 5.5",
+      "Table I: carbon on catalyst made proportional to the feed rate (throughput hypothesis)"
+    ],
+    "m_cat_natural_withT_ci95_high": [
+      "Table I natural 962 F: temp_F 962 -> 902",
+      "Table I natural block 1, U 0.6: C_cat_wtpct 5 -> 5.5",
+      "Table I: carbon on catalyst made proportional to the feed rate (throughput hypothesis)"
+    ],
+    "m_cat_synthetic_withT": [
+      "Table I synthetic 911 F: C_cat_wtpct 11.8 -> 11.3",
+      "Table I synthetic 911 F: feed_rate_vvhr 1.1 -> 1",
+      "Table I synthetic block 4, U 0.6: C_cat_wtpct 14 -> 13",
+      "Table I synthetic block 3: the two carbon columns swapped",
+      "Table I: carbon on catalyst made proportional to the feed rate (throughput hypothesis)",
+      "last row of Table I dropped (32 -> 31 rows)"
+    ],
+    "m_cat_synthetic_withT_se": [
+      "Table I synthetic 911 F: C_cat_wtpct 11.8 -> 11.3",
+      "Table I synthetic 911 F: feed_rate_vvhr 1.1 -> 1",
+      "Table I synthetic block 4, U 0.6: C_cat_wtpct 14 -> 13",
+      "Table I synthetic block 3: the two carbon columns swapped",
+      "last row of Table I dropped (32 -> 31 rows)"
+    ],
+    "m_cat_synthetic_withT_ci95_low": [
+      "Table I synthetic 911 F: C_cat_wtpct 11.8 -> 11.3",
+      "Table I synthetic 911 F: feed_rate_vvhr 1.1 -> 1",
+      "Table I synthetic block 4, U 0.6: C_cat_wtpct 14 -> 13",
+      "Table I synthetic block 3: the two carbon columns swapped",
+      "Table I: carbon on catalyst made proportional to the feed rate (throughput hypothesis)",
+      "last row of Table I dropped (32 -> 31 rows)"
+    ],
+    "m_cat_synthetic_withT_ci95_high": [
+      "Table I synthetic 911 F: C_cat_wtpct 11.8 -> 11.3",
+      "Table I synthetic block 4, U 0.6: C_cat_wtpct 14 -> 13",
+      "Table I synthetic block 3: the two carbon columns swapped",
+      "Table I: carbon on catalyst made proportional to the feed rate (throughput hypothesis)",
+      "last row of Table I dropped (32 -> 31 rows)"
+    ],
+    "m_cat_catalyst_gap_over_se": [
+      "Table I synthetic 911 F: C_cat_wtpct 11.8 -> 11.3",
+      "Table I synthetic 911 F: feed_rate_vvhr 1.1 -> 1",
+      "Table I natural 962 F: temp_F 962 -> 902",
+      "Table I natural block 1, U 0.6: C_cat_wtpct 5 -> 5.5",
+      "Table I synthetic block 4, U 0.6: C_cat_wtpct 14 -> 13",
+      "Table I synthetic block 3: the two carbon columns swapped",
+      "last row of Table I dropped (32 -> 31 rows)"
+    ],
+    "m_cat_natural_blockT": [
+      "Table I natural 962 F: temp_F 962 -> 902",
+      "Table I natural block 1, U 0.6: C_cat_wtpct 5 -> 5.5",
+      "Table I: carbon on catalyst made proportional to the feed rate (throughput hypothesis)",
+      "Table I natural block 3: carbon on catalyst x 1.2"
+    ],
+    "m_cat_natural_blockT_se": [
+      "Table I natural 962 F: temp_F 962 -> 902",
+      "Table I natural block 1, U 0.6: C_cat_wtpct 5 -> 5.5",
+      "Table I: carbon on catalyst made proportional to the feed rate (throughput hypothesis)",
+      "Table I natural block 3: carbon on catalyst x 1.2"
+    ],
+    "m_cat_ci95_abs_max": [
+      "Table II cetane, U 2.4: C_cat_wtpct 4.7 -> 4.2",
+      "Table II decalin, U 2.4: C_cat_wtpct 3.7 -> 3.2",
+      "Table I natural 962 F: temp_F 962 -> 902",
+      "Table I natural block 1, U 0.6: C_cat_wtpct 5 -> 5.5",
+      "Table I synthetic block 3: the two carbon columns swapped",
+      "Table II: carbon on catalyst made proportional to the feed rate (throughput hypothesis)",
+      "Table I: carbon on catalyst made proportional to the feed rate (throughput hypothesis)",
+      "last row of Table II dropped (8 -> 7 rows)"
+    ],
+    "feed_doubling_change_max_pct": [
+      "Table II cetane, U 2.4: C_cat_wtpct 4.7 -> 4.2",
+      "Table II decalin, U 2.4: C_cat_wtpct 3.7 -> 3.2",
+      "Table I natural 962 F: temp_F 962 -> 902",
+      "Table I natural block 1, U 0.6: C_cat_wtpct 5 -> 5.5",
+      "Table I synthetic block 3: the two carbon columns swapped",
+      "Table II: carbon on catalyst made proportional to the feed rate (throughput hypothesis)",
+      "Table I: carbon on catalyst made proportional to the feed rate (throughput hypothesis)",
+      "last row of Table II dropped (8 -> 7 rows)"
+    ],
+    "feed_doubling_change_following_oil_pct": [
+      "printed constant eq2_n 0.44 -> 0.41",
+      "printed constant eq2_n 0.44 -> 0.5"
+    ],
+    "n_rows_catalyst_min": [
+      "last row of Table I dropped (32 -> 31 rows)"
     ],
     "m_cat_tableI_tempcorrected_mean": [
       "Table I synthetic 911 F: C_cat_wtpct 11.8 -> 11.3",
