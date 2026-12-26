@@ -22,7 +22,7 @@ conditions: >
 
   in arbitrary pressure and amount units. Its purpose is regression: an
   independent IAST implementation solving the same two pairs must reproduce
-  every row to solver tolerance (the equal-capacity pair also has the closed
+  every row to about 1e-11 relative (the file holds 12 significant figures) (the equal-capacity pair also has the closed
   form derived on the page, extended Langmuir). Two consecutive executions of
   the notebook write byte-identical files.
 

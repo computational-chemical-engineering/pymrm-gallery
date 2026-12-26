@@ -8636,8 +8636,8 @@ models:
       component 1 over that pressure range, where IAST closes to below
       1e-12 <!-- claim: loop_circulation_iast_abs -->. On the model pair at P = 10 the rule
       misses the total amount by up to 21.5 % <!-- claim: unequal_m_nt_dev_windowsup --> and
-      gives 51 <!-- claim: trace2_ratio_P10 --> times the IAST amount for a trace of the weaker
-      component. IAST selectivity is exactly constant when the two pure isotherms are one curve
+      gives 51 <!-- claim: trace2_ratio_P10 --> times the IAST amount for a trace of the component
+      with the smaller capacity. IAST selectivity is exactly constant when the two pure isotherms are one curve
       shifted in log P; unequal capacities alone make it depend on composition. The
       comparisons with experiments in the paper are left out by choice.
     section: J
@@ -8655,7 +8655,7 @@ models:
     - the Henry-limit closure n_i = K_i P y_i with constant selectivity K1/K2, eqs. (30)-(35)
     - the lever-rule graphical solution of Fig. 1, eqs. (45)-(46)
     - the condition under which extended Langmuir is thermodynamically consistent (equal capacities, known from 1948; there it IS an IAST), re-derived
-    - a closed-loop Gibbs-consistency diagnostic applicable to any binary mixture model n_i(P, y1) at one temperature (a loop that does not close proves inconsistency; one that closes does not prove consistency)
+    - a closed-loop Gibbs-consistency diagnostic applicable to any binary mixture model n_i(P, y1) at one temperature with a perfect gas phase (a loop that does not close proves inconsistency; one that closes does not prove consistency)
     pymrm_api:
     - newton
     - NumJac
