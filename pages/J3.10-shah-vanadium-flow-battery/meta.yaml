@@ -58,4 +58,4 @@ agreement: >
 caveats: >
   The proton diffusivity in the electrolyte and the end voltage of a discharge are not printed and are CHOSEN; verdicts are
   repeated at other values. Verdicts on the figures rest on digitised model curves and maps. The 131 mV shift and k1
-  are the authors' fits to a measured curve (their first simulation, p. 8094). Water, pressure, the proton balance, migration and side reactions are left out.
+  are the authors' fits to a measured curve (their first simulation, p. 8094). Water, pressure, the proton balance, migration, the diffusion current and side reactions are left out.

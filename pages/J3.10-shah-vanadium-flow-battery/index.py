@@ -29,7 +29,7 @@
 # A vanadium redox-flow battery stores its charge in two tanks and pumps the liquid through two porous
 # electrodes. Shah, Watt-Smith and Walsh model one charge and discharge of such a cell in two dimensions. This
 # page solves the charge and vanadium balances of that model with pymrm, without its water, pressure and proton
-# balances and without migration, and asks what sets the charge and discharge times, and whether the paper's
+# balances and without migration and the diffusion current, and asks what sets the charge and discharge times, and whether the paper's
 # statements on flow rate and porosity follow from them.
 
 # %%
@@ -283,7 +283,7 @@ STUDY = {
     "closed_0_fine": (M.study_closed, {"D_H": 0.0, "only": "porosity 0.6", "nx": 24, "ny": 16, "dt_max": 20.0}),
     "balance": (M.study_balance_drawn, {}), "balance_table": (M.study_balance_drawn, {"start": {}}),
     "current": (M.study_current, {}), "current_low": (M.study_current_low, {}), "current_low_0": (M.study_current_low, {"D_H": 0.0}),
-    "current_low_93": (M.study_current_low, {"D_H": 9.31e-9}), "short": (M.study_short_charge, {}), "limit": (M.study_charge_limit, {}), "defaults": (M.study_start_defaults, {}), "charge_only": (M.study_charge_only, {}), "measured": (M.study_measured, {}), "ratio": (M.study_drawn_ratio, {}),
+    "current_low_93": (M.study_current_low, {"D_H": 9.31e-9}), "short": (M.study_short_charge, {}), "limit": (M.study_charge_limit, {}), "gap_protons": (M.study_gap_protons, {}), "defaults": (M.study_start_defaults, {}), "charge_only": (M.study_charge_only, {}), "measured": (M.study_measured, {}), "ratio": (M.study_drawn_ratio, {}),
     "start": (M.study_start, {}), "drawn": (M.study_drawn_times, {}), "soc5": (M.study_start_soc, {}),
     "cell": (M.study_start_cell, {"names": ("w1", "w2", "w3", "c1440"), "check": True}),
     "cell_0": (M.study_start_cell, {"D_H": 0.0}), "cell_93": (M.study_start_cell, {"D_H": 9.31e-9}),
@@ -498,8 +498,8 @@ say("""
   by <<i20:+.1f>> %; at a proton diffusivity of 0 and 9.31e-9 m²/s by <<i0:+.1f>> and <<i9:+.1f>> %. The voltage is lower at 20 A and passes
   0.6 V before the vanadium runs out: to 0.4 and 0.2 V the gap is <<l4:+.1f>> and <<l2:+.1f>> % (<<l40:+.1f>> and <<l20:+.1f>> % at a proton
   diffusivity of 0, <<l49:+.1f>> and <<l29:+.1f>> % at 9.31e-9 m²/s).
-- **Short charges.** At 10 A and 1 mL/s the cell runs <<sg3:.0f>> s longer to 0.6 V than the balance, after a charge of 300 s as after
-  2017 s. After 300 s that is <<sh:.0f>> % of the discharge.
+- **Short charges.** At 10 A and 1 mL/s the cell runs <<sg3:.0f>> s longer to 0.6 V than the balance (<<sg9:.0f>> s at a proton diffusivity
+  of 9.31e-9 m²/s, after 2017 s), after a charge of 300 s as after 2017 s. After 300 s that is <<sh:.0f>> % of the discharge.
 - **The balance carries the effect.** After the same charge, the cell gains <<g1:.0f>> s of discharge from 1 to 2 mL/s
   and <<g2:.0f>> s from 2 to 3 mL/s. Their ratio is <<r:.2f>>; the balance gives exactly 3, because the loss goes as
   $1/\\omega$. In the model the diminishing gain is this $1/\\omega$. The drawn curves of Fig. 8 gain <<d1:.0f>> and <<d2:.0f>> s; they also
@@ -530,7 +530,7 @@ say("""
     **{f"g{k}b": S["balance"]["gaps"][k - 1] for k in (1, 2, 3)}, s1b=S["balance"]["steps"][0], s2b=S["balance"]["steps"][1],
     ms=S["measured"]["t_short"], mm=S["measured"]["t_long"], bt=S["measured"]["t_table"], bf=S["measured"]["t_five"],
     ml=S["measured"]["c24_measured_min"], mh=S["measured"]["c24_measured_max"],
-    **{f"co{k}": S["charge_only"][f"c27_charge_only_{k}"] for k in (1, 2, 3)}, sh=S["short"]["c26_short_300s"], sg3=S["short"]["c26_gap_s_300"],
+    **{f"co{k}": S["charge_only"][f"c27_charge_only_{k}"] for k in (1, 2, 3)}, sh=S["short"]["c26_short_300s"], sg3=S["short"]["c26_gap_s_300"], sg9=S["gap_protons"]["gap6_1"],
     **{f"l{v}{t}": S[f"current_low{k}"][f"c23_gap_20A_0{v}V"] for v in (4, 2) for t, k in (("", ""), ("0", "_0"), ("9", "_93"))},
     i20=S["current"]["c23_gap_20A"], i0=S["current"]["c23_gap_20A_dh0"], i9=S["current"]["c23_gap_20A_dh93"],
     g1=S["flow"]["c6_gain_12"], g2=S["flow"]["c6_gain_23"], r=S["flow"]["c6_ratio"], s1=S["start"]["c4_min_start"],
@@ -1015,7 +1015,7 @@ print(f"run time (here {time.time() - T_START:.0f} s; " + ", ".join(f"{k} {v:.0f
 # ## Reuse
 
 # %%
-_sh, _lim, _dflt = S["short"], S["limit"], S["defaults"]
+_sh, _lim, _dflt, _gp = S["short"], S["limit"], S["defaults"], S["gap_protons"]
 _gaps6 = [_sh["c26_gap_s_300"], _sh["c26_gap_s_1000"], _sh["c26_gap_s_2017"]]
 _gaps8 = [_sh["gap_s_08V_300"], _sh["gap_s_08V_1000"], _sh["gap_s_08V_2017"]]
 if max(_gaps6) - min(_gaps6) > 0.5 or max(_gaps8) - min(_gaps8) > 0.5:
@@ -1025,17 +1025,17 @@ try:
     raise RuntimeError("the balance gives a time after a charge of 100 s")
 except ValueError:
     pass
-if _lim["done"] != [0.927] or _lim["failed"] != [0.936]:
+if _lim["done"] != [0.927] or _lim["failed"] != [0.945]:
     raise RuntimeError(f"the cell completes {_lim['done']} and stops at {_lim['failed']}")
 say(r"""
 - **Do the balance first.** `discharge_time(Case(...))` gives the discharge time of this model from the charge time, the current,
   the volume, the flow rate, the electrode and the start composition. Set `t_charge` yourself: its default is the paper's 2017 s.
-  When the charge needs more V(III) than `charge_limit(p)` allows, the function raises a `ValueError`. The 2-D cell can be charged
-  a little further: with the defaults `charge_limit(p)` is a state of charge of <<lim:.3f>>, and `FlowCell(p).cycle()` with its
-  default steps still completes at <<ok:.3f>> (Newton repeats <<rep:d>> steps) and stops with an error at <<bad:.3f>>.
-  Whether a run so close to the end completes depends on the time steps: smaller ones can carry it further.
-  After charges of 300, 1000 and 2017 s the balance misses the cell by the same number of seconds. With the defaults the cell runs <<g6:.0f>> s
-  longer to 0.6 V and about <<g8:.0f>> s shorter to 0.8 V. To 0.6 V that is <<s3:.0f>> % of the discharge after 300 s and <<s20:.1f>> %
+  When the charge needs more V(III) than `charge_limit(p)` allows, the function raises a `ValueError`. Keep the 2-D cell
+  below this limit too (a state of charge of <<lim:.3f>> with the defaults). `FlowCell(p).cycle()` runs a little further, but
+  hardly any V(III) leaves the electrode any more and the voltage climbs, to <<emax:.1f>> V at <<ok:.3f>>; at <<bad:.3f>> it stops with an error.
+  After charges of 300, 1000 and 2017 s the balance misses the cell by the same number of seconds. With the defaults the cell runs about <<g6:.0f>> s
+  longer to 0.6 V and about <<g8:.0f>> s shorter to 0.8 V. These seconds depend on the proton diffusivity: after 2017 s they are
+  <<p60:+.0f>> and <<p69:+.0f>> s to 0.6 V at 0 and 9.31e-9 m²/s, and <<p80:+.0f>> and <<p89:+.0f>> s to 0.8 V. With the defaults the gap to 0.6 V is <<s3:.0f>> % of the discharge after 300 s and <<s20:.1f>> %
   after 2017 s. A charge of 100 s is too short for the quasi-steady balance: it gives no positive time and the function raises a
   `ValueError`.
   The page checks the balance against the cell at 10 A on <<area:.0f>> cm² (<<jd:.1f>> A/cm²) and 1 to 3 mL/s.
@@ -1052,7 +1052,7 @@ say(r"""
 - **Unequal diffusivities** within one electrode need a second vanadium unknown.
 - **Related pages:** `J3.1` (the rate law), `J3.4` (porous electrodes with two potentials), `J3.6` (a proton-conducting
   membrane), `J3.17` (a full lithium-ion cell).
-""", lim=_lim["limit"], ok=_lim["done"][0], bad=_lim["failed"][0], rep=_lim["repeats"], g6=_gaps6[0], g8=-_gaps8[0], s3=_sh["c26_short_300s"], s20=_sh["share_2017"],
+""", lim=_lim["limit"], ok=_lim["done"][0], bad=_lim["failed"][0], emax=_lim["E_max"], p60=_gp["gap6_0"], p69=_gp["gap6_1"], p80=_gp["gap8_0"], p89=_gp["gap8_1"], g6=_gaps6[0], g8=-_gaps8[0], s3=_sh["c26_short_300s"], s20=_sh["share_2017"],
     area=P0.h * P0.L_w * 1e4, jd=P0.current / (P0.h * P0.L_w * 1e4), shv=1e3 * P0.shift, dsh=_dflt["dt_shift"], err=_dflt["c_ch_error"])
 
 # %%

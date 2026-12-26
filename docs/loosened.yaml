@@ -2175,3 +2175,7 @@
   metric: R3_fig4_ratio_min
   date: 2026-12-26
   reason: "kind bound -> value: stricter. The ratio moved from 1.82 to 1.98 because the spline of the rates is now fitted per zone and no longer runs across the end of the heating; no break row left the old bound (1.7 to 2.6) any more, and with the value held to 1e-4 three rows fail it"
+- page: J3.10
+  metric: c26_short_300s
+  date: 2026-12-26
+  reason: "the sentence with the literal 7 % is gone: Reuse now writes this share by code from the same value, and the README tags it as 6.9; the value and its tolerance are unchanged"

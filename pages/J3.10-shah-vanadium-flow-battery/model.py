@@ -1001,24 +1001,35 @@ def study_short_charge(runs, data, t=300.0, D_H=None, later=(1000.0, 2017.0)):
     return out
 
 
-def study_charge_limit(runs, data, states=(0.927, 0.936)):
+def study_gap_protons(runs, data, D=(0.0, 9.31e-9), t=2017.0):
+    """Discharge time of the cell minus the closed form (s) to 0.6 and 0.8 V after ``t``, for other proton diffusivities ``D``."""
+    out = {}
+    for k, value in enumerate(D):
+        q = replace(Case(), D_H=value, t_charge=t)
+        b = discharge_time(q)
+        out[f"gap6_{k}"], out[f"gap8_{k}"] = (runs.t_d(q, E, dt_max=20.0) - b for E in (0.6, 0.8))
+    return out
+
+
+def study_charge_limit(runs, data, states=(0.927, 0.945)):
     """The charge limit of the closed form against the charge the cell completes.
 
     Each state of charge in ``states`` is charged for the time Eq. 34 gives, in ``FlowCell(p).cycle()`` with its
     default steps (outside ``runs``: near the limit Newton repeats steps, and the shorter steps of such a run
     change whether it completes). ``done`` lists the states at which the cell completes its cycle and ``failed``
-    those at which it stops with an error; ``repeats`` counts the repeated Newton steps of the completed runs.
+    those at which it stops with an error; ``E_max`` is the highest voltage during the charge of the completed runs (V).
     """
     p = Case()
-    done, failed, repeats = [], [], 0
+    done, failed, E_max = [], [], 0.0
     for s in states:
         q = replace(p, t_charge=s * F * p.V_T * p.c_ox / p.current)
         try:
-            repeats += FlowCell(q).cycle()["retries"]
+            run = FlowCell(q).cycle()
+            E_max = max(E_max, float(run["E"][run["stage"] == 0].max()))
             done.append(s)
         except RuntimeError:  # the step falls below 1 ms
             failed.append(s)
-    return {"limit": charge_limit(p), "done": done, "failed": failed, "repeats": repeats}
+    return {"limit": charge_limit(p), "done": done, "failed": failed, "E_max": E_max}
 
 
 def study_start_defaults(runs, data, shift=0.0):
