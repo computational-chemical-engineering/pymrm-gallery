@@ -245,11 +245,13 @@ class Membrane:
         if self.d_const is None and low <= lo:
             raise ValueError(
                 f"lambda falls to {low:.4g}, and the diffusivity d_lambda holds only above "
-                f"{lo:g} (Eq. 22). Keep both interface values above {lo:g}, or replace d_lambda "
+                f"{lo:g} (Eq. 22). Keep both interface values above {lo:g} and, in solve_alpha, "
+                "the target on the reachable side of the drag at lam2, or replace d_lambda "
                 "by a function that holds there and set C['eq22_lambda_min'] to its limit.")
 
     def solve(self, u=None):
-        """Solve for lambda at c_f = u C_REF (u kept when None); see ``check_range``."""
+        """Solve for lambda at c_f = u C_REF; see ``check_range``. With None, u keeps its
+        last value; a new object starts at u = 1.8, an assumed value and not the fitted 1.694."""
         if u is not None:
             self.u = u
         r = newton(self._fun, self.lam, tol=self.scheme.tol, stagnation=True)
@@ -277,7 +279,19 @@ class Membrane:
     def solve_alpha(self, alpha_target, u0=None):
         """Bordered Newton: lambda and c_f together, with the row alpha - target = 0.
 
-        Returns the object itself; the constant found is its property ``c_f``."""
+        Returns the object itself; the constant found is its property ``c_f``.
+
+        A positive constant lowers the net flux below the drag at the anode face when
+        lam2 < lam3 and raises it above the drag when lam2 > lam3. A target on the other side
+        of that drag has no such constant, and a ``ValueError`` is raised before the solve.
+        For lam2 == lam3 there is no gradient to decide the side and no check is made."""
+        side = np.sign(self.lam3 - self.lam2)
+        d2 = drag(self.lam2, self.C, self.reading)
+        if side != 0 and side * (alpha_target - d2) >= 0:
+            raise ValueError(
+                f"target {alpha_target:g} lies on the side of the anode drag {d2:g} "
+                f"(at lam2 = {self.lam2:g}) that a positive constant cannot reach: it must be "
+                f"{'below' if side > 0 else 'above'} it for lam2 {'<' if side > 0 else '>'} lam3.")
         x0 = np.concatenate((self.lam.reshape(-1), [u0 if u0 is not None else self.u]))
         r = newton(self._fun_b, x0, args=(alpha_target,), tol=self.scheme.tol,
                    stagnation=True)
