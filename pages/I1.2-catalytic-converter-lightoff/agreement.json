@@ -557,7 +557,7 @@
     },
     "case2_case1_gas_rise_K": {
       "kind": "bound",
-      "value": 2.6692001372776986,
+      "value": 4.673399546957626,
       "max": 10.0,
       "basis": "chosen",
       "note": "grid-sensitive and small: only its size matters, against 236 K"
@@ -572,8 +572,9 @@
       "kind": "bound",
       "value": 107.49133961736777,
       "min": 100.0,
+      "max": 115.0,
       "basis": "chosen",
-      "note": "the rise from the cooler wall is large against the under 10 K from 750 K"
+      "note": "on 80 cells; large against the under 10 K from 750 K; the upper end catches a stronger supply of fuel"
     },
     "rich_gas_rise_from_cooler_wall_K": {
       "kind": "bound",

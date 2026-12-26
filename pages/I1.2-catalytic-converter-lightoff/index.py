@@ -17,7 +17,7 @@
 # %% [markdown]
 # ---
 # title: "Light-off in a monolithic catalytic converter"
-# description: "An ignition front that starts near the outlet of a monolith channel and walks upstream to the inlet, and the wrong-way temperature rise when a hot converter suddenly receives cold exhaust rich in unburned fuel."
+# description: "With exhaust at 600 K, an ignition front that starts near the outlet of a monolith channel and walks upstream to the inlet, and the wrong-way temperature rise when a hot converter suddenly receives cold exhaust rich in unburned fuel."
 # categories: [sec:I, struct:S4, struct:S7, tier:T0, data:tier6, phase:gas-solid]
 # date: 2026-07-30
 # ---
@@ -34,10 +34,10 @@
 # exhaust that is rich in unburned fuel, as in a sudden deceleration: the upstream
 # part of the wall cools, but the hottest point, farther downstream, gets 241 °C
 # above the starting temperature in the paper (236 °C here) before it cools as
-# well.** The rise depends on the exhaust and on the wall temperature together: with
-# the exhaust of the cold start, the same cooling raises the hottest point by less
-# than 10 °C from 750 K, but by more than 100 °C from 675 K, where the rich exhaust
-# gives no rise.
+# well.** Whether the wall gets hotter depends on the exhaust and on the starting
+# temperature of the wall together: the leaner exhaust of the cold start, fed just as
+# cold, raises the hottest point by less than 10 °C from 750 K, but by more than
+# 100 °C from 675 K, where the rich exhaust gives no rise.
 
 # %%
 # Bootstrap: the pymrm this page was checked with, and the gallery files it was
@@ -803,7 +803,7 @@ def wall_maximum(feed, n_x, dt, t_end):
                 x=float(m.x_c[mr.records[k].argmax()] / m.length))
 
 
-LEAN = wall_maximum(replace(FEED2, y_in=FEED1.y_in, y_no=FEED1.y_no), n_x=160, dt=0.1, t_end=26.0)
+LEAN = wall_maximum(replace(FEED2, y_in=FEED1.y_in, y_no=FEED1.y_no), n_x=160, dt=0.1, t_end=40.0)
 WARM = wall_maximum(replace(FEED2, T_g_in=FEED1.T_g_in), n_x=80, dt=0.4, t_end=200.0)
 lean_rise = LEAN["T_max"] - FEED2.T_s0
 
@@ -827,22 +827,27 @@ print(f"wall at {FEED2.T_s0:.0f} K at the start, highest wall temperature reache
       f"  case 2's gas at {FEED2.T_g_in:.0f} K : {C2['T_max']:6.1f} K at x/L = {C2['x_max']:.2f}, "
       f"a rise of {rise:.0f} K\n"
       f"  case 1's gas at {FEED2.T_g_in:.0f} K : {LEAN['T_max']:6.1f} K at x/L = {LEAN['x']:.2f}, "
-      f"a rise below 10 K (here {lean_rise:.1f} K, it grows with refinement)\n"
+      f"a rise below 10 K (here {lean_rise:.1f} K, it depends on the grid)\n"
       f"  case 2's gas at {FEED1.T_g_in:.0f} K : {WARM['T_max']:6.1f} K at x/L = {WARM['x']:.2f}\n"
       f"wall at {RISE_675['T_s0']:.0f} K at the start, gas at {FEED2.T_g_in:.0f} K (80 cells), rise of the hottest point:\n"
       f"  case 1's gas: {RISE_675['lean']:6.1f} K, reached at {RISE_675['lean_t']:.1f} s\n"
       f"  case 2's gas: {RISE_675['rich']:6.1f} K, reached at {RISE_675['rich_t']:.1f} s")
 
 # %% [markdown]
-# With case 1's gas the same cooling raises the hottest point of the wall by less
-# than 10 K from 750 K. This does not mean that only a rich exhaust gives a rise:
-# from 675 K, case 1's gas raises it by more than 100 K and case 2's gas by nothing.
-# The paper's Figure 14 shows how sharply the rise with case 2's gas depends on the
-# initial wall temperature. And a colder feed does not make the highest wall temperature higher: with case 2's gas fed at
-# 600 K the reaction stays lit, the hot spot walks back to the inlet in about two
-# minutes, and the wall there stays at 1133 K. With the cold feed the wall gets less
-# hot, its hottest place is downstream ($x/L$ = 0.67), and the rise is temporary: the
-# paper's Figure 11 has the whole wall cold at 200 s.
+# With case 1's gas the same cold feed raises the hottest point of the wall by less
+# than 10 K from 750 K. From 675 K it is the other way round: case 1's gas raises it
+# by more than 100 K and case 2's gas not at all. The paper's abstract asks for
+# reactant concentrations that are "sufficiently high", and its p. 35 names two
+# conditions that must hold together: enough cooling upstream, so that very little
+# reacts there, and enough reactivity downstream. With case 2's gas the paper's
+# Figure 14 has the highest wall temperature at a starting temperature between 700
+# and 750 K; hotter and colder walls get less hot (p. 36).
+#
+# A colder feed does not make the highest wall temperature higher: with case 2's gas
+# fed at 600 K the reaction stays lit, the hot spot walks back to the inlet in about
+# two minutes, and the wall there stays at 1133 K. With the cold feed the wall gets
+# less hot, its hottest place is downstream ($x/L$ = 0.67), and the rise is
+# temporary: the paper's Figure 11 has the whole wall cold at 200 s.
 
 # %% [markdown]
 # ## Validation
@@ -1139,11 +1144,11 @@ print("CASE 2 - peak wall temperature at the standard conductivity (refined in t
       f"first-order Richardson from dt = 0.05 and 0.025: {SP['t_peak_rich']:.3f} s,"
       f"\n  {100 * (PAPER['t_peak'] - SP['t_peak_rich']) / PAPER['t_peak']:.2f} % before the "
       f"paper's {PAPER['t_peak']} s"
-      + "\nsampled time level of the peak at dt = 0.05: "
-      f"{TR['lad2'][(160, 0.05)]['t_sampled']:.2f} s; later than the refined time: "
-      f"{TR['lad2'][(160, 0.05)]['t_sampled'] > TR['lad2'][(160, 0.05)]['t_peak']}; "
-      f"refined time earlier than the extrapolated one: "
-      f"{TR['lad2'][(160, 0.05)]['t_peak'] < SP['t_peak_rich']}")
+      + f"\nsampled time level of the peak at dt = 0.05: {TR['lad2'][(160, 0.05)]['t_sampled']:.2f} s"
+      + "\nerror of the peak time at dt = 0.05: from sampling at the time levels "
+      f"{TR['lad2'][(160, 0.05)]['t_sampled'] - TR['lad2'][(160, 0.05)]['t_peak']:+.3f} s, "
+      f"from backward Euler {TR['lad2'][(160, 0.05)]['t_peak'] - SP['t_peak_rich']:+.3f} s "
+      "(against the extrapolated time)")
 
 # %% [markdown]
 # ### Claims
@@ -1252,8 +1257,8 @@ claims.count("table3_rows_below_paper", tab3.T_model - tab3.T_paper, 0.0, above=
 claims.bound("case2_case1_gas_rise_K", lean_rise, max=10.0, basis="chosen",
              note="grid-sensitive and small: only its size matters, against 236 K")
 claims.value("cooler_wall_start_K", RISE_675["T_s0"], rtol=1e-9, note="the wall temperature of the two extra runs")
-claims.bound("lean_gas_rise_from_cooler_wall_K", RISE_675["lean"], min=100.0, basis="chosen",
-             note="the rise from the cooler wall is large against the under 10 K from 750 K")
+claims.bound("lean_gas_rise_from_cooler_wall_K", RISE_675["lean"], min=100.0, max=115.0, basis="chosen",
+             note="on 80 cells; large against the under 10 K from 750 K; the upper end catches a stronger supply of fuel")
 claims.bound("rich_gas_rise_from_cooler_wall_K", RISE_675["rich"], max=1.0, basis="chosen",
              note="the text says no rise: the hottest point stays at the start value, within 1 K")
 claims.value("case2_feed600_T_max_K", WARM["T_max"], rtol=1e-4)
@@ -1584,18 +1589,19 @@ print(f"{int(tbl.caught.sum())} of {len(tbl)} pairs caught; {len(unc)} uncaught:
 #
 # - **chemistry:** `Monolith.rates` (its last entry is the oxygen rate from the
 #   stoichiometry), the heats of combustion (`dh=`), the diffusivities `SB_COEF`
-#   (a module constant, from `TC`, `PC` and `MW`) and the mean molar mass
-#   (`m_gas=`), and the catalyst area per reactor volume `OhCavendish.a_pt`, which
+#   (a module constant, from `TC`, `PC` and `MW`), the mean molar mass
+#   (`m_gas=`), the catalyst area per reactor volume `OhCavendish.a_pt`, which
 #   multiplies the rates per cm² of platinum (one number; a profile along the channel
-#   needs a change in `Monolith.source`), with the bounds in `Monolith._build_scaling`
-#   set to the range each new species can take. The code has five species and four heats; another number
-#   means editing the field layout, which was not tried here;
+#   needs a change in `Monolith.source`), and the bounds in `Monolith._build_scaling`,
+#   set to the range each new species can take. The code has five species and four
+#   heats; another number means editing the field layout, which was not tried here;
 # - **gas:** the heat capacity `OhCavendish.cp_g` and the conductivity `lamg`
 #   (nitrogen's here). `SB_COEF` (dilute in nitrogen) and the rate constants are for
 #   1 atm, and the code corrects neither. At another `p_tot`, divide `SB_COEF` in
-#   place by the pressure in atm, and rewrite `Monolith.rates` for that pressure: if
-#   the rates follow partial pressures, multiply every mole fraction in it, NO
-#   included, by the pressure in atm. With `SB_COEF` alone the model gives the same
+#   place by the pressure in atm, and rewrite `Monolith.rates` for that pressure. The
+#   paper writes the rates in mole fractions at 1 atm and does not say how they depend
+#   on pressure. If they follow partial pressures, multiply every mole fraction in
+#   them, NO included, by the pressure in atm. With `SB_COEF` alone the model gives the same
 #   answer at every pressure;
 # - **flow and film:** `OhCavendish.w_g` and `area` set the two carrier fluxes,
 #   which are constant because mass flux is conserved and the mole change is
