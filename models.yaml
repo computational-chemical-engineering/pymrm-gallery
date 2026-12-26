@@ -3304,7 +3304,7 @@ models:
     title: "Wakao and Smith (1962): the random-pore diffusivity on its own pellets and on a random grain network"
     description: >
       The three-path formula for the effective diffusivity of a bidisperse pellet, tested on
-      the authors' 22 printed helium-nitrogen fluxes through five alumina pellets: the data fix
+      the authors' 22 printed helium-nitrogen fluxes through five alumina pellets: the data support
       the square rule for the macroporosity, given the same rule inside the powder, but do not
       prove the series path, since a better conducting powder does as well without it. The page
       shows how the formula's shares move with density and pressure and, by solving the
@@ -3323,7 +3323,7 @@ models:
       container: "Chemical Engineering Science 17, 825-834"
       doi: 10.1016/0009-2509(62)87015-8
     predicts: [effective diffusivity of a bidisperse pellet, macropore micropore and series shares, counter-diffusion flux at constant pressure, implied tortuosity]
-    pymrm_api: [construct_grad, construct_div, newton, checks.find_roots, checks.observed_orders]
+    pymrm_api: [construct_grad, construct_div, construct_convflux_upwind_int, newton, checks.find_roots, checks.observed_orders]
     data: {tier: 2, method: table, status: complete}
     related: [A4.3, A4.4, A4.8, B1.1, B1.4]
 
