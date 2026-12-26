@@ -1,12 +1,14 @@
 id: I1.17
 section: I
-title: Packed-bed chemical-looping combustion
 catalog_reference: Noorman et al., Industrial & Engineering Chemistry Research 46
   (2007)
 priority: P1
-tier: T2
-structures: S4+S5+S8+S12
 status: needs-paper
+title: "After Noorman et al. (2007): the two mixings of a chemical-looping bed work as a pair"
+tier: T1
+source_decision: 'DECIDED BY THE PLANNER 2026-12-26 FROM THE PAGE IMAGES (300 PPI). ORIGIN ON DISK (PAGE = PDF + 4211). TABLES 2 TO 4 AND THE STOP RULES PRINTED IN FULL. NOT PRINTED: HEAT CAPACITIES (NIST), HEAT
+  DISPERSION (CORRELATION, CHECKED ON FIG. 8), RATES PER VOLUME (READ FROM FIGS. 7 AND 16). SECOND SOURCE NOORMAN ET AL. (2010), DOI 10.1016/J.CES.2009.02.004: MEASURED BREAKTHROUGH, RISE AND FRONTS.'
+structures: [S4, S5, S10]
 reference:
   authors:
   - Noorman, S.
@@ -14,18 +16,13 @@ reference:
   - Kuipers, J. A. M.
   year: 2007
   title: Packed Bed Reactor Technology for Chemical-Looping Combustion
-  container: Industrial & Engineering Chemistry Research 46 4212-4220
+  container: Industrial & Engineering Chemistry Research 46(12), 4212-4220
   doi: 10.1021/ie061178i
 paper:
-  on_disk: null
+  on_disk: '/home/eajfpeters/Zotero/data/storage/ISLI7LD3/ (Noorman - 2007); /home/eajfpeters/Zotero/data/storage/BEKQNBHJ/ (Noorman - 2010)'
   open_access: true
-  checked: '2026-12-13'
-blocker:
-  kind: paper
-  question: ''
-  detail: 'PDF not on disk; requested from zotero on 2026-12-13 (TR09 browser route).
-    Details and all references: docs/catalog-extension-2026-12.yaml.'
-  artifacts: []
-notes: 'Catalogue extension 2026-12-13. Data availability judged from abstracts: confirm
-  the paper prints its equations and data before building.'
-updated: '2026-12-13'
+  checked: '2026-12-26'
+blocker: null
+notes: 'Bibliographic fields were right (the title page prints "Hans Kuipers"). Structures corrected (S8, S12 out, S10 in). The page carries two sets of heat data: as printed in Table 4,
+  and fitted to Fig. 8.'
+updated: '2026-12-26'
