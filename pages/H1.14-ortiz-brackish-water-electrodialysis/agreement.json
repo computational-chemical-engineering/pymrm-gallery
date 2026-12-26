@@ -591,6 +591,11 @@
       "value": 109.28810885104194,
       "rtol": 0.001
     },
+    "c19_cap": {
+      "kind": "value",
+      "value": 171.2379855765069,
+      "rtol": 0.001
+    },
     "run3_printed_least": {
       "kind": "value",
       "value": 90.35770990638298,
@@ -1425,6 +1430,16 @@
     "thin_min_share": [
       "step from 75 to 80 V"
     ],
+    "c19_over_highest": [
+      "local limit at the tank water in place of the mean current shown"
+    ],
+    "c19_shown_start": [
+      "60 % of the current carries salt",
+      "local limit at the tank water in place of the mean current shown"
+    ],
+    "c19_cap": [
+      "60 % of the current carries salt"
+    ],
     "bound_mixed": [],
     "bound_plug": [
       "mixed-cell form used as the lower bound"
@@ -1490,12 +1505,6 @@
     ],
     "top_gap": [
       "highest current taken at 80 V"
-    ],
-    "c19_over_highest": [
-      "local limit at the tank water in place of the mean current shown"
-    ],
-    "c19_shown_start": [
-      "local limit at the tank water in place of the mean current shown"
     ],
     "c20_now_gap_min": [
       "reading test with a step down from 80 to 60 V"

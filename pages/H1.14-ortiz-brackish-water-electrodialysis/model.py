@@ -522,7 +522,8 @@ def floor_from_time(*, area, n_pairs, volume, flow, t_plus, c_start, c_end, minu
     dict with ``km`` (m/s), ``removal`` (mean fraction removed per pass) and ``j_shown_start``, ``j_shown_end``
     (A/m2): the mean current density F q C x/(phi A) that carries the salt which one pass was seen to remove, with
     q the flow of one channel, A the membrane area of a cell pair, x the removal and C the water in the tank at the
-    start or at the end. The stack can carry at least this mean current. Back diffusion is left out, which lowers it.
+    start or at the end. The limiting current is at least this; the current at the voltage of the run can be lower.
+    Back diffusion is left out, which lowers it.
 
     Raises
     ------
@@ -1040,6 +1041,7 @@ class Page:
         out["c19_shown_start"], out["c19_shown_end"] = current(self.runs[0], self.table["time_measured_min"][0], c, 0.75)
         ratios, skipped = [], 0
         base = self.runs[0]
+        out["c19_cap"] = float(highest_current(base.c_dil, base.c_conc, 0.75, replace(c, km=1.0)))     # all salt that enters
         with warnings.catch_warnings():
             warnings.simplefilter("ignore")      # a flow of 0.1 m3/h is outside the range of the runs, on purpose
             for km, mixing, flow, gap, volts in product((3e-5, 1e-4, 0.77e-3), (1, PLUG), (0.1, 0.75, 1.5), (0.3e-3, 0.6e-3), (40.0, 80.0)):

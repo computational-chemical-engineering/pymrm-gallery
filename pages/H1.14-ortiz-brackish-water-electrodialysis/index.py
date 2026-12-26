@@ -278,22 +278,22 @@ assert B["c3_mixed"] < 0.03 and B["c7_A"] < 0.06 and B["c13_gap"] < 5e-4 and B["
 
 # %%
 say("**The batch times of this electrodialysis stack give a lower bound for its mass transfer coefficient, not its value, so they do not tell "
-    "how close the stack runs to its limiting current.** Ortiz et al. (2005) take the water in each channel as mixed and obtain 0.77e-3 m/s from their four "
+    "how close the water at the membranes is to running out of salt.** Ortiz et al. (2005) take the water in each channel as mixed and obtain 0.77e-3 m/s from their four "
     "measured runs. In their model, rebuilt with the printed inputs, every value from 1e-4 m/s upward gives the same four batch times within "
     "<<p:.1f>> %, but the first run starts at <<s1:.0f>> % of the limiting current with 1e-4 m/s and at <<s2:.0f>> % with 0.77e-3 m/s (local current "
     "over local limit at the cation membrane, at the outlet water). Whatever the mixing of the water in the channels, the printed time of that run requires at least about "
-    "<<f:.0f>>e-5 m/s, and the current measured near its end at least about <<g:.1f>>e-5 m/s if 92 % of it still carries salt. "
-    "What the runs do show is a current: from the salt that it removed, with 92 % of the current carrying salt, the stack can carry a mean current of at least <<j:.0f>> A/m² at the start of the first run, "
-    "where <<jm:.1f>> were measured, and its true limit may be much higher.",
+    "<<f:.0f>>e-5 m/s, and the current measured near its end at least about <<g:.1f>>e-5 m/s if 92 % of it still carries salt (tested, not proven). "
+    "With the same 92 %, the highest mean current at the start of that run lies between <<j:.0f>> A/m², which carries the salt removed per pass, and about <<jc:.0f>> A/m², where the channels run out of salt; "
+    "<<jm:.1f>> were measured at the highest recommended voltage.",
     p=up(100 * ((1 + B["c3_mixed"]) * (1 + B["c3_beyond"]) - 1)), s1=100 * B["c7_low"], s2=100 * B["c7_A"], f=e5(B["c11_floor_run1"]),
-    g=np.floor(10 * e5(B["c18_any_low"])) / 10, j=B["c19_shown_start"], jm=JM)
+    g=np.floor(10 * e5(B["c18_any_low"])) / 10, j=B["c19_shown_start"], jc=B["c19_cap"], jm=JM)
 say("The fitted value remains a valid fit of these runs. Other fits do as well. With the membrane resistance and a factor on the resistance of the water (a spacer takes up part of the "
     "channel) fitted too, 7e-5 and 0.77e-3 m/s give the same four times within <<t:.1f>> %, nearly the same chloride (rms deviation <<r1:.1f>> and <<r2:.1f>> ppm) "
-    "and equally close currents, and start run 1 at <<s1:.0f>> % and <<s2:.0f>> % of the limit, with membranes at <<m1:.2f>> and <<m2:.2f>> times the resistance that the authors measured. "
+    "and currents that deviate equally from the measured ones (rms <<ci:.1f>> %, against <<ca:.1f>> % with the printed inputs), and start run 1 at <<s1:.0f>> % and <<s2:.0f>> % of the limit, with membranes at <<m1:.2f>> and <<m2:.2f>> times the resistance that the authors measured. "
     "In plug flow the chloride curves give <<k:.1f>>e-5 m/s and fit as closely as the paper's own lines "
     "(<<rb:.0f>> against <<rp:.0f>> ppm), but if 92 % of the current carries salt and back diffusion is as printed, such a stack could not carry, at whatever voltage, the current measured at 1.84 and 2.0 h: "
     "it is <<a:.0f>> and <<b:.0f>> % short.",
-    t=up(100 * B["c6_times"]), r1=B["c6_rms_low"], r2=B["c6_rms_high"], s1=100 * B["c6_share_low"], s2=100 * B["c6_share_high"], k=e5(B["c5_km"]),
+    t=up(100 * B["c6_times"]), ci=100 * B["cur_rms_M_low"], ca=100 * B["cur_rms_A"], r1=B["c6_rms_low"], r2=B["c6_rms_high"], s1=100 * B["c6_share_low"], s2=100 * B["c6_share_high"], k=e5(B["c5_km"]),
     rb=B["c5_rms"], rp=B["paper_rms"], a=-100 * B["cur_top184_B"], b=-100 * B["cur_top200_B"], m1=B["c6_membranes_low"], m2=B["c6_membranes_high"])
 
 # %% [markdown]
@@ -311,7 +311,7 @@ say("| run | measured, min | calculated in the paper | this page | this page aga
     "The final concentrates of runs 1 to 3 agree within <<c2:.1f>> %; that is the salt balance of the two tanks and tests the starting waters, not the model.",
     w=up(100 * B["c1_worst"]), l=B["lines_rms_A"], c2=up(100 * B["c2_worst"]))
 say("The paper compares model and measurement in Figs. 5 and 6 and in Table 2, and writes \"The maximum divergence between theoretical and experimental data is no more than 7%\" (p. 73). "
-    "The two printed times of run 3, 91.7 and 103.2 min, differ by <<g:.1f>> % of the measured one. Two more printed numbers do not match the rest: the calculated concentrate of run 4 is 3479.0 ppm in Table 2, "
+    "The two printed times of run 3, 91.7 and 103.2 min, differ by <<g:.1f>> % of the measured one. Two more pairs of printed numbers differ: the calculated concentrate of run 4 is 3479.0 ppm in Table 2, "
     "<<cl:.0f>> on the drawn line of Fig. 6d and <<c4:.0f>> in the rebuilt model; and 80 V times the measured charge of run 4 is <<e4:.0f>> Wh/m³, where the table has 852.0. "
     "The last column of the table compares the salt lost in Fig. 6 with the measured charge: run 4 stands apart. "
     "The current of Fig. 5 integrated over the measured time gives <<q5:.1f>> kC/m³, the table 38.1. None of these numbers enters the message.",
@@ -363,7 +363,7 @@ say("The reason is a textbook one: far below the limiting current, $k_m$ enters 
     "| run 1, mixed channels, printed inputs | 1e-4 m/s | 0.77e-3 m/s |\n|---|---|---|\n"
     "| batch time, min | <<t1:.1f>> | <<t2:.1f>> |\n| share of the limiting current at the start | <<s1:.2f>> | <<s2:.3f>> |\n| the same at the end | <<e1:.2f>> | <<e2:.3f>> |\n"
     "| mean current over the highest mean current that this flow can carry, start | <<u1:.2f>> | <<u2:.2f>> |\n| the same at the end | <<v1:.2f>> | <<v2:.2f>> |\n\n"
-    "**A share of <<sp:.0f>> % does not mean that <<inv:.0f>> times more current is possible.** With 0.77e-3 m/s the current at the start can rise <<room:.1f>> times: then the channel runs out of salt. "
+    "**A share of <<sp:.0f>> % does not mean that <<inv:.0f>> times more current is possible.** With 0.77e-3 m/s the current at the start can rise to <<room:.1f>> times its value: then the channel runs out of salt. "
     "The last two rows show this second limit.",
     t1=B["c7_low_time"], t2=B["c7_A_time"], s1=B["c7_low"], s2=B["c7_A"], e1=B["c7_low_end"], e2=B["c7_A_end"], u1=B["c7_low_use"], u2=B["c7_A_use"],
     v1=B["c7_low_use_end"], v2=B["c7_A_use_end"], room=B["c7_A_room"], sp=100 * B["c7_A"], inv=1 / B["c7_A"])
@@ -392,14 +392,14 @@ say("| description | $k_m$, 1e-5 m/s | factors on membranes, water | chloride rm
     "current, 60 to 80 V at the end water |\n|---|---|---|---|---|---|---|---|---|\n" + rows +
     "| the paper's drawn lines | | | <<p:.1f>> | | | | <<c:+.1f>> % | |\n| measured | | | | | | | <<m:+.1f>> % | |\n",
     p=B["paper_rms"], c=100 * B["c8_calculated"], m=100 * B["c8_measured"])
-say("- **Two equal descriptions.** The two refitted mixed channels differ by <<t:.1f>> % in time, <<rr:.1f>> ppm in rms and less than 0.1 % in the current rms, and by a factor <<q:.1f>> in the share. "
+say("- **Two equal descriptions.** The two refitted mixed channels differ by at most <<t:.1f>> % in time, <<rr:.1f>> ppm in rms and less than 0.1 % in the current rms, and by a factor <<q:.1f>> in the share. "
     "The lower one comes out <<h1:.1f>> and <<h2:.1f>> % short of the measured current at the last two symbols, about the reading error of 2 %. They give <<a:.0f>> and <<b:.0f>> min for run 3; 91.7 were measured.\n"
     "- **Plug flow.** The chloride curves give <<k:.2f>>e-5 m/s, the four printed times alone <<kt:.2f>>e-5. Without polarisation (1e-2 m/s) the rms is <<h:.1f>> ppm. With the membranes fitted too, "
     "<<ke:.2f>>e-5 m/s gives <<re:.1f>> ppm, against <<rh:.1f>> at 0.77e-3 with membranes and spacer refitted. So **if** the flow were known to be plug flow, these curves would give a value. The paper takes mixed channels, and Figs. 5 and 6 "
     "do not settle the flow pattern.\n"
-    "- **Run 3.** With the printed resistances and the electrode voltage subtracted (the page's sign), the computed times of run 3 are <<l3:.1f>> min or more (the shortest: plug flow without polarisation). "
+    "- **Run 3.** With the printed resistances and the electrode voltage subtracted (the page's sign), the conductivity chosen here and 1.5 V at the electrodes, the computed times of run 3 are <<l3:.1f>> min or more (the shortest: plug flow without polarisation). "
     "With the signs of Eq. 5 as printed the shortest is <<l3p:.1f>> min, and <<m3p:.1f>> min in mixed channels at 0.77e-3 m/s; 91.7 were measured. The page does not settle the difference, and the cause is not established.",
-    t=100 * B["c6_times"], rr=abs(B["c6_rms_low"] - B["c6_rms_high"]), q=B["c6_ratio"], h1=-100 * B["cur_top184_M_low"], h2=-100 * B["cur_top200_M_low"], a=B["c6_run3_low"], b=B["c6_run3_high"],
+    t=up(100 * B["c6_times"]), rr=abs(B["c6_rms_low"] - B["c6_rms_high"]), q=B["c6_ratio"], h1=-100 * B["cur_top184_M_low"], h2=-100 * B["cur_top200_M_low"], a=B["c6_run3_low"], b=B["c6_run3_high"],
     k=e5(B["c5_km"]), kt=e5(B["c5_km_times"]), h=B["c5_rms_high"], ke=e5(B["e_km"]), re=B["e_rms"], rh=B["e_rms_high"], l3=np.floor(10 * B["run3_least"]) / 10, l3p=np.floor(10 * B["run3_printed_least"]) / 10, m3p=B["run3_printed_mixed"])
 
 # %%
@@ -638,7 +638,7 @@ VALUES = {1e-3: """c1_time_run1 c1_time_run2 c1_time_run3 c1_time_run4 c2_run4_p
  symbol_time_run1 symbol_time_run2 symbol_time_run3 symbol_time_run4 charge_fig5 line_concentrate_run4
  paper_rms read_sign_lines read_area_run1 read_plateau_max read_share_low_min read_share_low_max c7_A_end c7_A_use c7_A_use_end c7_A_room c7_low_end c7_low_use c7_low_use_end c7_low_time
  c5_rms_high f_rms g_rms run3_least c8_A_low c11_floor_run2 c11_floor_run3 c11_floor_run4 c11_times_paper c11_symbols c11_removal c11_anion c18_mixed_184 c18_mixed_200 c18_plug_184 c18_plug_200 c18_any_184
- c18_any_200 c19_shown_start run3_printed_least run3_printed_mixed c18_mixed_low c18_plug_low c18_any_low c18_carried_184 c18_carried_200 c18_decay slit_50 slit_km slit_factor """,
+ c18_any_200 c19_shown_start c19_cap run3_printed_least run3_printed_mixed c18_mixed_low c18_plug_low c18_any_low c18_carried_184 c18_carried_200 c18_decay slit_50 slit_km slit_factor """,
           1e-2: """c3_beyond c5_rms c5_km_times c5_share e_km e_membranes e_rms e_rms_high e_time_run1 c6_share_low c6_share_high c6_rms_low c6_rms_high c6_run3_low c6_run3_high c6_membranes_low c6_membranes_high
  c6_spacer_low c6_spacer_high c8_M_low c8_M_high surv_km_mem09 surv_km_mem11 
  scan_far_rise slow_min_share thin_min_share cur_rms_A cur_rms_A_low cur_rms_M_low cur_rms_M_high cur_rms_B cur_rms_E cur_rms_F cur_rms_G 
@@ -671,7 +671,7 @@ ROWS = [  # (label, case, studies run again)
     ("step from 75 to 80 V", replace(C0, step=(75.0, 80.0)), ("voltage", "scan")),
     ("share taken on the tank water", replace(C0, share_at="tank"), ("shares", "voltage")),
     ("water resistance 20 % higher", replace(C0, cfg=replace(CFG, spacer=1.2)), ("current",)),
-    ("60 % of the current carries salt", replace(C0, cfg=replace(CFG, phi=0.60)), ("current", "plug_fits")),
+    ("60 % of the current carries salt", replace(C0, cfg=replace(CFG, phi=0.60)), ("current", "plug_fits", "shown")),
     ("fall of the salt from the last two symbols", replace(C0, last=2), ("current",)),
     ("mixed-cell form used as the lower bound", replace(C0, floor_mixed=True), ("floors", "bound_check")),
     ("diluate tank 10 % larger in the bound", replace(C0, cfg=replace(CFG, v_dil=0.33)), ("floors",)),
@@ -713,7 +713,7 @@ print(f"run time (here {time.time() - T_START:.1f} s; break table {T_BREAK:.1f};
 # `bound_mixed` is structural: in a mixed channel the bound divides the current by its own limit, so the ratio cannot pass 1.
 #
 # **What the page does not say.** That the fit of the paper fails, or what the coefficient of this stack is. That the stack ran at its limiting current, or that its channels are in plug flow. How far a
-# coefficient of another stack lies above its lower bound. What causes the misfit of run 3 or the disagreements among the printed numbers. What happens above the limiting current.
+# coefficient of another stack lies above its lower bound. What causes the deviation of run 3 or the differences among the printed numbers. What happens above the limiting current.
 
 # %% [markdown]
 # ## What pymrm adds
@@ -733,7 +733,9 @@ say(r"""**In practice:** if you fit a mass transfer coefficient to batch times a
 0.77e-3 m/s is <<times:.0f>> times the bound for run 1 and fits the runs as well. For the limiting current, take the mean current that the stack has shown, $F q C x/(\phi A)$: $q$ is the flow of one channel,
 $A$ its membrane area, $C$ the water in the tank and $x$ the removal per pass that `floor_from_time` returns. It is the current that carries the salt which the stack was seen to remove per pass, scaled with the
 concentration; back diffusion is left out, which lowers it. For run 1 this is <<j:.0f>> A/m² at the start, where <<jm:.1f>> were measured. In the computed stacks of the Validation it was never above the highest mean
-current of the channel, so it errs on the low side, and a stack sized on it may be larger than needed. Log the current together with the concentration at the end of a batch, because that raises the bound as long
+current of the channel, so as an estimate of the limiting current it errs on the low side. It is not the current at the voltage of the run: at the start of run 1 the stack carried <<jm:.1f>> A/m² at 80 V, the highest
+recommended voltage, and <<j:.0f>> would need more. Size the membrane area on the current at the voltage that you will use, and take the shown current as a limit to stay below. Near the end of a batch the measured current can
+be the larger of the two; then the measured one is the better bound. Log the current together with the concentration at the end of a batch, because that raises the bound as long
 as you know which fraction of the current carries salt.
 
 - **`floor_from_time`** takes the stack (area of a cell pair, number of pairs, tank volume, flow, transport number), the start and end concentration, the batch time and the current efficiency. It returns the bound for $k_m$, the
@@ -743,7 +745,7 @@ as you know which fraction of the current carries salt.
 - Both raise on a wrong input (a target above the start, a fraction outside 0 to 1, a negative flow, a time shorter than the flow allows) and warn outside the range of the source: 0.34 to 77 mol/m³ (p. 71) and the flow per membrane area of the four runs.
   They know nothing about ions other than Na⁺ and Cl⁻, leaking membranes, or a coefficient that changes with the salt.
 - **Voltage step.** Near the end of a batch, raise the voltage from 60 to 80 V (0.75 to 1.0 V per cell pair) and read the current when the channels are steady again, about three residence times of a channel after the step
-  (one is <<res:.0f>> s here at 0.75 m³/h, so wait about <<wait:.0f>> s), and before the water in the tank has changed much: at the end of run 1 the current also falls by about <<fall:.0f>> % per minute with the tank. A reading directly after
+  (one is <<res:.0f>> s here at 0.75 m³/h, so wait about <<wait:.0f>> s), and before the water in the tank has changed much: at the end of run 1 the current also falls by about <<fall:.0f>> % per minute with the tank. Correct for it: divide the current that you read by the tank concentration then over that at the step. A reading directly after
   the step is higher, because the channels still hold the water of the lower voltage: in <<nn:.0f>> computed mixed channels with a steady rise below 5 % it was higher than the steady rise in every case, by <<med:.0f>> percentage points at the median.
   If the steady current rises by less than 5 %, the flow already gives nearly all the current it can, and more voltage does not help. In stacks like
   this one (gap 0.6 mm, 0.5 to 1.5 m³/h, ranges in R7) it means also that the water at the outlet of the channels is at its limiting current; with less flow or a thinner gap it need not. A larger rise says nothing about the distance to the limit.
