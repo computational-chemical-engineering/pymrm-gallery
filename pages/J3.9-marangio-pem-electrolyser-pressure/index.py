@@ -644,6 +644,7 @@ for pair, n in (((2, 1), 40), ((2, 0), 40), ((2, 0), 25)):
         _wc = f"w_c = {_x[-1]:.4f}, cell values {'inside' if _x.min() >= 0 and _x.max() <= 1 else 'far outside'} 0 to 1"
     except (RuntimeError, ValueError):                # NewtonBreakdown is a LinAlgError, hence a ValueError
         _wc = "stops with an error"
+    _wc = _wc if n == 40 else f"round-off decides between an error and w_c = 1 beside cell values far outside 0 to 1 (here {_wc})"
     print(f"  laws {pair}, Pe_eo 2, Pe_pe 4, {n} cells: {_wc}")
 print("One-line check rows (Nernst, conductivities, activation losses, i_c, Fig. 12) and the refit rows use the same formulas as the page "
       "and guard the transcription. Independent of the page's discretisation: the Rm_* and Kdry_* rows.")
@@ -846,7 +847,7 @@ say("- **Do not read fitted constants as properties.** Above 0.03 A/cm², $K_1$ 
 #   at 80 °C water has about 3.6e-4 Pa s, which makes the zero-flux current about three times larger, see R6). For a membrane other than Nafion change the
 #   conductivity law too: `s1` and `s2` in `Config`, and `s_T` for its temperature factor. The resistance uses all three and `w_dry` uses `s1` and `s2`. Pass `peclet_drag(cfg, i)` and `peclet_darcy(cfg, cfg.K_darcy, dP)` to
 #   `solve`, and set the exponents in `Membrane(cfg, n, (p, m))`; other exponents are not checked on this page. Where back flow wins, some, such as (2, 1) or (2, 0),
-#   can stop with an error or return $w_c$ = 1 beside cell values far outside 0 to 1 (Validation, 25 cells). Do not read $w_c$ alone: use a result
+#   can stop with an error or return $w_c$ = 1 beside cell values far outside 0 to 1; at 25 cells round-off decides which (Validation). Do not read $w_c$ alone: use a result
 #   only if every value that `solve` returns lies between 0 and 1. Refine the grid when
 #   $Pe_{pe}$ is large; the solves behind the claims have $Pe$ up to 15 on 25 to 400 cells. The default `K_darcy` is the printed one,
 #   and at 7 MPa it gives the much larger $Pe_{pe}$ printed under Parameters. Where back flow wins, the laws (0, 0) and (1, 0) then return a negative
