@@ -172,33 +172,59 @@
       "basis": "chosen",
       "note": "heat in CO2 and steam, mixed after the air over not"
     },
+    "gain_both_min": {
+      "kind": "value",
+      "value": 4.449360268717214,
+      "rtol": 0.02
+    },
+    "gain_both_max": {
+      "kind": "value",
+      "value": 8.93308527993048,
+      "rtol": 0.02
+    },
+    "pair_margin_min": {
+      "kind": "value",
+      "value": 2.7958639598046773,
+      "rtol": 0.03
+    },
+    "pair_margin_max": {
+      "kind": "value",
+      "value": 3.715407059341601,
+      "rtol": 0.03
+    },
+    "best_part_max": {
+      "kind": "bound",
+      "value": 0.6189877817278368,
+      "max": 0.6666666666666666,
+      "basis": "chosen",
+      "note": "part of the gain that the better single mixing brings, largest of the four sets"
+    },
+    "add_f16_min": {
+      "kind": "value",
+      "value": 0.24562231263234868,
+      "rtol": 0.03
+    },
+    "add_f16_max": {
+      "kind": "value",
+      "value": 0.5632790901805944,
+      "rtol": 0.03
+    },
+    "add_meas_min": {
+      "kind": "value",
+      "value": 0.8985253936496926,
+      "rtol": 0.03
+    },
+    "add_meas_max": {
+      "kind": "value",
+      "value": 0.9300910981995364,
+      "rtol": 0.03
+    },
     "c7_oxide_ratio": {
       "kind": "bound",
       "value": 1.5428171319027169,
       "min": 1.4,
       "basis": "chosen",
       "note": "oxide unused, mixed twice over none"
-    },
-    "c8_hot_time_min": {
-      "kind": "bound",
-      "value": 0.9467408573393619,
-      "min": 0.93,
-      "basis": "chosen",
-      "note": "time above 1200 K, none over twice"
-    },
-    "c8_hot_time_max": {
-      "kind": "bound",
-      "value": 0.9820014468532913,
-      "max": 1.0,
-      "basis": "chosen",
-      "note": "the same, largest"
-    },
-    "c9_hottest_difference": {
-      "kind": "bound",
-      "value": 48.63928142760301,
-      "max": 60.0,
-      "basis": "chosen",
-      "note": "K, hottest point, none minus twice"
     },
     "oxide_both_min": {
       "kind": "value",
@@ -296,6 +322,16 @@
       "value": 23.380553633847413,
       "rtol": 0.02
     },
+    "steam_margin_kg_min": {
+      "kind": "value",
+      "value": 5.619998300020409,
+      "rtol": 0.02
+    },
+    "steam_margin_kg_max": {
+      "kind": "value",
+      "value": 7.465379530657968,
+      "rtol": 0.02
+    },
     "c12_reaction_front": {
       "kind": "bound",
       "value": 13.88444092415457,
@@ -374,6 +410,41 @@
       "value": 0.8684593470107187,
       "rtol": 1e-06
     },
+    "scan_products_after_min": {
+      "kind": "value",
+      "value": 9.475095051834021,
+      "rtol": 1e-06
+    },
+    "scan_products_after_max": {
+      "kind": "value",
+      "value": 15.748409341342906,
+      "rtol": 1e-06
+    },
+    "scan_cooler_before_lower": {
+      "kind": "exact",
+      "value": 83
+    },
+    "scan_after_loss_n": {
+      "kind": "exact",
+      "value": 18
+    },
+    "scan_after_drop_max": {
+      "kind": "value",
+      "value": 7.454099999999997,
+      "rtol": 1e-06
+    },
+    "scan_x3_after_better": {
+      "kind": "exact",
+      "value": 4
+    },
+    "scan_after_all_oxide": {
+      "kind": "exact",
+      "value": 1
+    },
+    "scan_after_all_1100": {
+      "kind": "exact",
+      "value": 1
+    },
     "redraw_start_air_K": {
       "kind": "value",
       "value": 998.0565061420298,
@@ -403,6 +474,36 @@
       "kind": "value",
       "value": 10.060166785820753,
       "rtol": 0.001
+    },
+    "redraw_slip": {
+      "kind": "value",
+      "value": 1.9867970806290565,
+      "rtol": 0.001
+    },
+    "wait_before_max": {
+      "kind": "value",
+      "value": 9.037193451444807,
+      "rtol": 0.05
+    },
+    "wait_none_min": {
+      "kind": "value",
+      "value": 89.59429328343623,
+      "rtol": 0.05
+    },
+    "wait_none_max": {
+      "kind": "value",
+      "value": 433.73375278500265,
+      "rtol": 0.05
+    },
+    "mix_half_min": {
+      "kind": "value",
+      "value": 62.18575429438845,
+      "rtol": 0.03
+    },
+    "mix_half_max": {
+      "kind": "value",
+      "value": 72.11227095453476,
+      "rtol": 0.03
     },
     "c1_fig8": {
       "kind": "bound",
@@ -472,7 +573,7 @@
     },
     "c14_grid": {
       "kind": "bound",
-      "value": 0.5147229652549044,
+      "value": 0.5147229652548191,
       "max": 0.7,
       "basis": "chosen",
       "note": "points, gain on 50 against 100 cells"
@@ -522,7 +623,7 @@
     },
     "scan_live_gap": {
       "kind": "bound",
-      "value": 0.45914505868599065,
+      "value": 0.45914505868589117,
       "max": 0.7,
       "basis": "chosen",
       "note": "points, 50 cells now against the stored 100 cells, limit of c14"
@@ -541,17 +642,17 @@
     },
     "gain1100_min": {
       "kind": "value",
-      "value": 1.918521933803305,
+      "value": 1.5600999999999914,
       "rtol": 0.03
     },
     "gain1100_max": {
       "kind": "value",
-      "value": 3.8419537928044605,
+      "value": 3.7541999999999973,
       "rtol": 0.03
     },
     "cause_rate_T": {
       "kind": "bound",
-      "value": 1.048342693412639,
+      "value": 1.048342693412634,
       "min": 0.7,
       "max": 1.4,
       "basis": "chosen",
@@ -559,7 +660,7 @@
     },
     "cause_oxide": {
       "kind": "bound",
-      "value": 0.11957966892369631,
+      "value": 0.11957966892367335,
       "max": 0.33,
       "basis": "chosen",
       "note": "part of the gain when only the temperature is mixed"
@@ -584,16 +685,68 @@
   },
   "quoted": {
     "share_both_min": [
+      "92",
       "above 92"
     ],
     "share_both_max": [
-      "below 95"
+      "94"
     ],
     "share_none_min": [
-      "above 84"
+      "85"
     ],
     "share_none_max": [
-      "below 89"
+      "89"
+    ],
+    "gain_both_min": [
+      "4"
+    ],
+    "gain_both_max": [
+      "9"
+    ],
+    "add_f16_min": [
+      "0.25"
+    ],
+    "add_f16_max": [
+      "0.56"
+    ],
+    "add_meas_min": [
+      "0.90"
+    ],
+    "add_meas_max": [
+      "0.93"
+    ],
+    "scan_products_after_min": [
+      "9"
+    ],
+    "scan_products_after_max": [
+      "16"
+    ],
+    "scan_cooler_before_lower": [
+      "83"
+    ],
+    "pair_margin_min": [
+      "2.8"
+    ],
+    "pair_margin_max": [
+      "3.7"
+    ],
+    "steam_margin_kg_min": [
+      "5.6"
+    ],
+    "steam_margin_kg_max": [
+      "7.5"
+    ],
+    "scan_after_loss_n": [
+      "18"
+    ],
+    "scan_after_drop_max": [
+      "7.5"
+    ],
+    "mix_half_min": [
+      "62"
+    ],
+    "mix_half_max": [
+      "72"
     ],
     "steam_kg_min": [
       "10"
@@ -618,6 +771,9 @@
     ],
     "redraw_hot_s": [
       "1464"
+    ],
+    "redraw_slip": [
+      "2.0"
     ],
     "redraw_oxide_single": [
       "10"
@@ -691,6 +847,9 @@
       "condition: last cycle of the redrawn bed unmixed"
     ],
     "redraw_oxide_cycle": [
+      "condition: last cycle of the redrawn bed unmixed"
+    ],
+    "redraw_slip": [
       "condition: last cycle of the redrawn bed unmixed"
     ],
     "redraw_oxide_single": [
@@ -801,6 +960,35 @@
     "c6_products_ratio": [
       "compared with the bed mixed only before the air"
     ],
+    "gain_both_min": [
+      "condition: air down to 1100 K useful (50 cells)"
+    ],
+    "gain_both_max": [
+      "condition: air down to 1100 K useful (50 cells)"
+    ],
+    "pair_margin_min": [
+      "condition: air down to 1100 K useful (50 cells)"
+    ],
+    "pair_margin_max": [
+      "condition: air down to 1100 K useful (50 cells)"
+    ],
+    "best_part_max": [
+      "condition: air down to 1100 K useful (50 cells)"
+    ],
+    "add_f16_min": [
+      "condition: air down to 1100 K useful (50 cells)",
+      "condition: reduction rate three times faster (stored scan, 100 cells)"
+    ],
+    "add_f16_max": [
+      "condition: reduction rate three times faster (stored scan, 100 cells)"
+    ],
+    "add_meas_min": [
+      "condition: air down to 1100 K useful (50 cells)",
+      "condition: reduction rate three times faster (stored scan, 100 cells)"
+    ],
+    "add_meas_max": [
+      "condition: reduction rate three times faster (stored scan, 100 cells)"
+    ],
     "gain1100_min": [
       "condition: air down to 1150 K useful instead of 1100 K (50 cells)"
     ],
@@ -809,16 +997,6 @@
     ],
     "c7_oxide_ratio": [
       "reduction rate constant without temperature effect (50 cells)"
-    ],
-    "c8_hot_time_min": [
-      "reduction rate constant without temperature effect (50 cells)",
-      "condition: conductivity halved, fitted set, measured rate (50 cells)"
-    ],
-    "c8_hot_time_max": [
-      "time above 1200 K compared the other way round"
-    ],
-    "c9_hottest_difference": [
-      "condition: fuel stopped at 0.02, printed set, rate of Fig. 16 (50 cells)"
     ],
     "oxide_both_min": [
       "reduction rate constant without temperature effect (50 cells)"
@@ -933,31 +1111,77 @@
       "steam: evaporation left out",
       "steam: particles of 1.1 mm instead of 2 mm"
     ],
+    "steam_margin_kg_min": [
+      "steam: heat of the fuel of the printed set for every set",
+      "steam: evaporation left out"
+    ],
+    "steam_margin_kg_max": [
+      "steam: heat of the fuel of the printed set for every set",
+      "steam: evaporation left out"
+    ],
     "scan_two_thirds": [
       "scan: level 1/2 instead of 2/3, 3/4 instead of 1",
-      "scan: without the changes of rate, conductivity, feed and stop temperature"
+      "scan: without the changes of rate, conductivity, feed and stop temperature",
+      "condition: the stored scan of the base case only (4 of the 88 cases)"
     ],
     "scan_one_is_enough": [
       "scan: level 1/2 instead of 2/3, 3/4 instead of 1",
-      "scan: without the changes of rate, conductivity, feed and stop temperature"
+      "scan: without the changes of rate, conductivity, feed and stop temperature",
+      "condition: the stored scan of the base case only (4 of the 88 cases)"
     ],
     "scan_cases": [
-      "scan: without the changes of rate, conductivity, feed and stop temperature"
+      "scan: without the changes of rate, conductivity, feed and stop temperature",
+      "condition: the stored scan of the base case only (4 of the 88 cases)"
     ],
     "scan_gain_min": [
-      "scan: without the changes of rate, conductivity, feed and stop temperature"
+      "scan: without the changes of rate, conductivity, feed and stop temperature",
+      "condition: the stored scan of the base case only (4 of the 88 cases)"
     ],
     "scan_gain_max": [
-      "scan: without the changes of rate, conductivity, feed and stop temperature"
+      "scan: without the changes of rate, conductivity, feed and stop temperature",
+      "condition: the stored scan of the base case only (4 of the 88 cases)"
     ],
     "scan_margin_min": [
-      "scan: without the changes of rate, conductivity, feed and stop temperature"
+      "scan: without the changes of rate, conductivity, feed and stop temperature",
+      "condition: the stored scan of the base case only (4 of the 88 cases)"
     ],
     "scan_after_min": [
-      "scan: without the changes of rate, conductivity, feed and stop temperature"
+      "scan: without the changes of rate, conductivity, feed and stop temperature",
+      "condition: the stored scan of the base case only (4 of the 88 cases)"
     ],
     "scan_after_limit": [
-      "scan: without the changes of rate, conductivity, feed and stop temperature"
+      "scan: without the changes of rate, conductivity, feed and stop temperature",
+      "condition: the stored scan of the base case only (4 of the 88 cases)"
+    ],
+    "scan_products_after_min": [
+      "condition: the stored scan of the base case only (4 of the 88 cases)"
+    ],
+    "scan_products_after_max": [
+      "condition: the stored scan of the base case only (4 of the 88 cases)"
+    ],
+    "scan_cooler_before_lower": [
+      "scan: without the changes of rate, conductivity, feed and stop temperature",
+      "condition: the stored scan of the base case only (4 of the 88 cases)"
+    ],
+    "scan_after_loss_n": [
+      "scan: without the changes of rate, conductivity, feed and stop temperature",
+      "condition: the stored scan of the base case only (4 of the 88 cases)"
+    ],
+    "scan_after_drop_max": [
+      "scan: without the changes of rate, conductivity, feed and stop temperature",
+      "condition: the stored scan of the base case only (4 of the 88 cases)"
+    ],
+    "scan_x3_after_better": [
+      "scan: without the changes of rate, conductivity, feed and stop temperature",
+      "condition: the stored scan of the base case only (4 of the 88 cases)"
+    ],
+    "scan_after_all_oxide": [
+      "scan: without the changes of rate, conductivity, feed and stop temperature",
+      "condition: the stored scan of the base case only (4 of the 88 cases)"
+    ],
+    "scan_after_all_1100": [
+      "scan: without the changes of rate, conductivity, feed and stop temperature",
+      "condition: the stored scan of the base case only (4 of the 88 cases)"
     ],
     "scan_live_gap": [
       "live cases compared with the stored base case"
@@ -979,10 +1203,25 @@
     ],
     "measured_rise_max": [
       "measured rises of the reduction"
+    ],
+    "wait_before_max": [
+      "sensitivity: outlet within 2 K instead of 10 K of its highest temperature"
+    ],
+    "wait_none_min": [
+      "sensitivity: outlet within 2 K instead of 10 K of its highest temperature"
+    ],
+    "wait_none_max": [
+      "sensitivity: outlet within 2 K instead of 10 K of its highest temperature"
+    ],
+    "mix_half_min": [
+      "sensitivity: each mixing levels 90 % of the differences instead of 50 % (two sets, 50 cells)"
+    ],
+    "mix_half_max": [
+      "sensitivity: each mixing levels 90 % of the differences instead of 50 % (two sets, 50 cells)"
     ]
   },
   "rows": {
-    "defined": 38,
-    "recorded": 38
+    "defined": 39,
+    "recorded": 39
   }
 }

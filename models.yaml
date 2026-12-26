@@ -4316,7 +4316,7 @@ models:
       container: "Energy & Fuels 21(4) 1843-1853"
       doi: 10.1021/ef070025k
     data: {tier: 2, method: table, status: complete}
-    related: [B3.1, B3.2, B3.4, B3.5, E2.1, I1.8]
+    related: [B3.1, B3.2, B3.4, B3.5, E2.1, I1.8, I1.17]
 
   - id: B3.14
     slug: wood-chip-pyrolysis-pressure
@@ -8401,7 +8401,7 @@ models:
       review) and Matros, Catalytic Processes under Unsteady State Conditions, Elsevier (1989) (ref. 20 of the review).
       Neither is on disk or was consulted; the relaxed model, eq. 22 and eqs. 31 and 36 are used as the review prints
       them, corrected where marked on the page.
-    related: [D2.6, I1.2, I1.9, J1.11, D3.10]
+    related: [D2.6, I1.2, I1.9, J1.11, D3.10, I1.17]
   - id: I1.8
     slug: chemical-looping-combustion-inventory
     title: "Chemical-looping combustion: how much oxygen carrier do the fuel and air reactors need?"
@@ -8448,7 +8448,7 @@ models:
       and not consulted; Eq. 4 and Table 12 are taken from the review, and the page derives the inventory formula
       and checks the printed split rule. Abad et al., Energy Fuels 21, 1843 (2007), the review's ref. 232, print the
       same inventory relation for one reacting gas (their Eq. 14, p. 1850, citing the review's [124] among others).
-    related: [B3.1, B3.2, J2.1, A2.8, I1.9, I1.22]
+    related: [B3.1, B3.2, J2.1, A2.8, I1.9, I1.22, I1.17]
 
   # ---------------------------------------------------------------- section J
   - id: J1.1
@@ -11812,12 +11812,12 @@ models:
 
   - id: I1.17
     slug: noorman-packed-bed-chemical-looping
-    title: "After Noorman et al. (2007): the two mixings of a chemical-looping bed work as a pair"
+    title: "After Noorman et al. (2007): each of the two mixings of a chemical-looping bed saves a different part of the heat"
     description: >
-      A packed bed of copper oxide burns methane without mixing it with air: fuel and air take turns, and the air leaves hot enough for a gas
-      turbine. Noorman et al. (2007) propose to mix the bed briefly after each half cycle. A model of the cycle gives the share of the heat of
-      the fuel that leaves as air above 1200 K with both mixings, with one and with none, says which loss each mixing stops and why they work as a pair,
-      and gives the price in copper oxide that stays unused and in steam. The reduction rate is also fitted to a breakthrough measured by the same authors (2010).
+      A packed bed of copper oxide burns methane without mixing it with air: fuel and air take turns, and the air leaves hot.
+      Noorman et al. (2007) propose to mix the bed briefly after each half cycle. A model of the cycle gives the share of the heat of
+      the fuel that leaves as air above 1200 K with both mixings, with one and with none, says which loss each mixing stops, and gives the copper oxide that stays unused
+      and the amount of steam that would use up the gain. The reduction rate is also fitted to a breakthrough measured by the same authors (2010).
     section: I
     status: planned
     tier: T1

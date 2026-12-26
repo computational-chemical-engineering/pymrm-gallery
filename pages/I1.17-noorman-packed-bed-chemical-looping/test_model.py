@@ -51,3 +51,22 @@ def test_stored_claim():
     """The rise of a fully reduced bed with the printed heat, as the page stores it."""
     rise = M.front_theory(M.make("P", "measured"), T0=873.0)["rise_ox"]
     assert abs(rise / load_claims(PAGE)["printed_rise"] - 1) < 1e-9
+
+
+def test_solver_errors_ask_for_more_cells(monkeypatch):
+    """A singular matrix or a failed Newton solve becomes an error that names the remedy; others pass through."""
+    c = M.make("P", "measured")
+
+    def stops(*a, **k):
+        raise RuntimeError("Did not converge")
+
+    monkeypatch.setattr(M, "run_cycles", stops)
+    with pytest.raises(RuntimeError, match="larger n"):
+        M.heat_budget(c)
+
+    def other(*a, **k):
+        raise RuntimeError("something else")
+
+    monkeypatch.setattr(M, "run_cycles", other)
+    with pytest.raises(RuntimeError, match="something else"):
+        M.heat_budget(c)

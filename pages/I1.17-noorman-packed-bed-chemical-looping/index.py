@@ -16,31 +16,33 @@
 
 # %% [markdown]
 # ---
-# title: "After Noorman et al. (2007): the two mixings of a chemical-looping bed work as a pair"
+# title: "After Noorman et al. (2007): each of the two mixings of a chemical-looping bed saves a different part of the heat"
 # description: "A packed bed of copper oxide burns methane without mixing it with air. A model of its cycle gives the share of the heat of the fuel that leaves as air above 1200 K with both mixings of the bed, with one and with none, and what the mixing costs in copper oxide and steam."
 # categories: [sec:I, struct:S4, struct:S5, struct:S10, tier:T1, data:tier4, phase:gas-solid]
 # date: 2026-12-26
 # ---
 #
-# # After Noorman et al. (2007): the two mixings of a chemical-looping bed work as a pair
+# # After Noorman et al. (2007): each of the two mixings of a chemical-looping bed saves a different part of the heat
 #
 # **Catalog ID:** `I1.17` · **Structures:** `S4`, `S5`, `S10` · **Tier:** T1
 #
-# **In chemical-looping combustion, which burns a fuel with the oxygen of a metal oxide so that the CO2 leaves without nitrogen, a packed
-# bed can take turns between air and fuel; the two short mixings per cycle that Noorman et al. (2007) propose, bursts of steam that stir
-# the bed, work as a pair. In a calculation for their copper bed with methane, 92 to 95 % of the heat of the fuel leaves as air above
-# 1200 K with both mixings and 84 to 89 % with none; mixing only before the air brings a third to two thirds of that gain, mixing only
-# after the air between nothing and half.** Mixing after the air keeps the hot end of the bed from giving its heat to the CO2 and steam,
-# but the gain reaches the hot air only when the bed is also mixed before the air, which spreads the oxide that the fuel left at the
-# outlet end. The price is more copper oxide that stays unused, and steam: to raise about 10 to 18 kg from water, per m²
-# of bed and cycle, takes as much heat as the two mixings bring. The gain falls to 1 to 4 points when air down to 1100 K is useful; this is a calculation, the two papers measure no such cycle.
+# **Chemical-looping combustion burns a fuel with the oxygen of a metal oxide, so that the CO2 leaves without nitrogen; in a packed bed, air and
+# fuel take turns. Noorman et al. (2007) propose to mix such a bed for a short time after each turn, by mild fluidisation, preferably with steam. In
+# a calculation with complete and instant mixing for the copper bed of their example the two mixings together raise the share of the heat of the
+# fuel that leaves as air above 1200 K by 4 to 9 points, to more than 92 %, and each saves a different part: mixing after the air keeps heat out of
+# the CO2 and steam, mixing before the air spreads the oxide left at the outlet end, so that less air leaves too cool.** In the four sets of input
+# data used here one mixing alone brings at most two thirds of the gain. How much steam the mixing takes is not known; raising 10 to 18 kg from
+# water, per m² of bed and cycle, would use up the whole gain.
 #
-# The two mixings are the proposal of the paper, and so is the reuse of heat: "essentially the heat is reused by efficient back-mixing of
-# the stored energy" (p. 4218). This page adds the size of the gain, its split over the two mixings and the price. With a reduction three
-# times faster, or a feed 50 K hotter, mixing after the air alone brings up to nine tenths of the gain. After the fuel 8 to 12 % of the copper oxide is
-# left unused with both mixings and 1 to 6 % with none. The steam is an upper value: waste
-# heat can raise it. All numbers hold for four sets of input data that the page explains below, for one bed length and one flow of air
-# and fuel, and for mixing that is complete and instant.
+# In the four sets, 92 to 94 % of the heat of the fuel leaves as air above 1200 K with both mixings and 85 to 89 % with none; mixing only before the
+# air brings three to six tenths of that gain and mixing only after the air between nothing and half. The two mixings are the proposal of the paper.
+# For the one before the air it also names the reuse of heat: "essentially the heat is reused by efficient back-mixing of the stored energy" (p. 4218);
+# this page adds the size of the gain, its split over the two mixings and the price. The gain falls to 1 to 4 points when air down to 1100 K is useful; this is a
+# calculation, the two papers measure no such cycle. With a reduction three times faster, or a feed 50 K hotter, mixing after the air alone brings up to nine tenths
+# of the gain; with 25 % copper oxide, or with air down to 1100 K, it brings all of it in one of the four sets. After the fuel 8 to 12 % of the copper oxide is
+# left unused with both mixings and 1 to 6 % with none. The steam counts all heat for it as lost hot air; when waste heat raises a part of it, the gain pays for
+# more steam. All numbers hold for four sets of input data that the page explains below, for one bed length and one flow of air and fuel, and for mixing that is
+# complete and instant; if each mixing levels only half of the differences, 62 to 72 % of the gain stays.
 
 # %%
 # Bootstrap: the pymrm this page was checked with, and the gallery files it was
@@ -115,9 +117,9 @@ def timed(label, function, *args, **kw):
 # *heat front* follows, where cold air cools the bed. Between them lies hot bed, so the outlet gives air of one temperature, the *plateau*, until the
 # heat front arrives. When the air stops, the end of the bed is still hot, and the fuel that follows carries that heat out with the CO2 and steam.
 #
-# The paper proposes to mix the bed after each half cycle by a short, mild fluidisation, "preferably with steam and close to incipient fluidization
-# conditions" (p. 4217). It gives two reasons: an even temperature at the start of the air period (p. 4217), and the reuse of the heat (p. 4218). What does each
-# of the two mixings bring?
+# The paper proposes to mix the bed for a short time after each half cycle, to level temperature and concentrations (pp. 4212 and 4219). For the mixing before the air it
+# gives two more reasons: an even start of the air period, so that the outlet temperature varies less and the particles stay cooler (p. 4217), and the reuse of the stored heat
+# (p. 4218). It names mild fluidisation, "preferably with steam and close to incipient fluidization conditions" (p. 4217). What does each of the two mixings bring?
 
 # %% [markdown]
 # ## The published model
@@ -236,16 +238,20 @@ assert max(q["cycle"] for q in BASE.values()) <= 12 and sum(q["halved"] for q in
 # %% [markdown]
 # **The Jacobian.** The next cell compares it entry by entry with central differences on a state in the middle of a half cycle (100 cells). `checks.check_jacobian`, which probes random directions,
 # reports a mismatch on some of these states, so the cell also looks where the difference sits: it repeats the comparison without the cells whose neighbours have almost the same temperature, where the limiter switches within
-# the step of the difference, and with the first-order upwind face, which has no limiter.
+# the step of the difference, with the first-order upwind face, which has no limiter, and in the air period with a step of 1e-8 instead of the 1e-6 that `NumJac` takes.
 
 # %%
 JAC = {(air, lim): timed("Jacobian", S.jacobian_check, air, lim) for air in (False, True) for lim in ("vanleer", "upwind")}
-print("gas   face      check_jacobian   largest difference: all entries   cells with a temperature step (number)")
-for (air, lim), q in JAC.items():
-    print(f"{'air' if air else 'fuel':<6}{lim:<10}{'passes' if q['ok'] else 'fails':<17}{q['all']:<33.1e}{q['steep']:.1e} ({q['cells']})")
-say("With the van Leer face the largest difference is about <<a:.2f>>, and it sits in cells without a temperature step: in the other cells, and in all cells with the upwind face, every entry agrees within 0.001 "
-    "(entries are up to about 3 in size). `check_jacobian` still fails with the upwind face during the air period, at a difference of <<b:.0e>>.",
-    a=max(q["all"] for q in JAC.values()), b=JAC[True, "upwind"]["all"])
+JAC_FINE = timed("Jacobian", S.jacobian_check, True, "upwind", eps_jac=1e-8)
+print("gas   face      step of NumJac   check_jacobian   largest difference: all entries   cells with a temperature step (number)")
+for (air, lim, eps_jac), q in [((a, l, 1e-6), v) for (a, l), v in JAC.items()] + [((True, "upwind", 1e-8), JAC_FINE)]:
+    print(f"{'air' if air else 'fuel':<6}{lim:<10}{eps_jac:<17g}{'passes' if q['ok'] else 'fails':<17}{q['all']:<33.1e}{q['steep']:.1e} ({q['cells']})")
+assert JAC[True, "upwind"]["field"] == 2 and JAC[True, "upwind"]["X_cell"] > 0.999     # the largest difference sits in the oxide column of a fully oxidised cell
+say("Two things show here, and neither is a missing term. With the van Leer face the largest difference (<<a:.2f>>) sits in cells without a temperature step, where the limiter switches within the step of the difference. "
+    "With the upwind face the largest difference in the air period is <<b:.0e>>, in the oxide column of fully oxidised cells, where the entry is <<e:.1f>>: the rounded rate (1 - X)/(|1 - X| + <<x:g>>) bends within the step <<s:g>> that `NumJac` takes. "
+    "With a step of <<t:g>> the difference is <<c:.0e>>. `check_jacobian` still fails with the upwind face in the air period, also with the smaller step; the page does not trace that further. "
+    "The solution is fixed by the residual; the Jacobian sets only the number of Newton steps.",
+    a=max(q["all"] for q in JAC.values()), b=JAC[True, "upwind"]["all"], e=JAC[True, "upwind"]["entry"], x=M.make("P", "measured").eps_X, s=1e-6, t=1e-8, c=JAC_FINE["all"])
 
 # %% [markdown]
 # **Check values.** Closed balances over the two fronts and the periodic cycle of the printed set with the measured rate, mixed twice and unmixed, from a separate script (method of lines, fourth-order differences, gas integrated exactly,
@@ -329,7 +335,7 @@ say("The four constants of the fitted set sit at the root of their four equation
     dq=100 * abs(FIT["step"]["q_ox"]), dm=np.ceil(1000 * max(abs(v) for v in FIT["step"].values())) / 10, p=np.ceil(10 * max(abs(R1["b"]), abs(R1["c"]))) / 10, f=R1["fig14"], pp=FIT["printed_heat"][0])
 OX922 = timed("cycle on 200 cells", S.reduction_from, float(fig("fig15_begin_reduction").value.iloc[0]))
 REDRAW = dict(redraw_start_air_K=last["T_before_air"], redraw_fuel_s=last["t_fuel"], redraw_air_s=last["t_air"], redraw_hot_s=last["hot"],
-              redraw_oxide_cycle=last["oxide"], redraw_oxide_single=100 * OX922[0])
+              redraw_oxide_cycle=last["oxide"], redraw_oxide_single=100 * OX922[0], redraw_slip=last["slip"])
 print("claims redraw_*: " + ", ".join(f"{k[7:]} {v:.2f}" for k, v in REDRAW.items()))
 
 # %% [markdown]
@@ -341,6 +347,7 @@ print("claims redraw_*: " + ", ".join(f"{k[7:]} {v:.2f}" for k, v in REDRAW.item
 # | fuel period | 179 to 185 s | 164 s |
 # | air period | 1718 s | 1750 s |
 # | time above 1200 K | text 1300 s, Fig. 14 about 1455 s (the text does not say which temperature it counts) | 1464 s |
+# | methane that leaves unburned | text below 1.5 % | 2.0 % |
 # | mean oxide of Fig. 16 | 0.10 | 0.10 for one reduction of a fully oxidised bed |
 
 # %% [markdown]
@@ -381,14 +388,14 @@ say("**Front velocities of 2010.** With the mean molar mass of Cu and CuO, the c
     "1.3 (p. 97). With the oxygen for the carbon that the authors infer the reaction front comes to <<c:.1f>> × 10⁻³ m/s, against a measured 12 ± 10 %; for the heat front 1.2 ± 10 % was measured. With the molar mass of CuO, the basis of the check rows `lab_v_reaction`, the front would be <<u:.1f>> × 10⁻³ m/s.",
     v=1e3 * LAB["v_reaction"], h=1e3 * LAB["v_heat"], c=1e3 * LABC["v_reaction"], u=1e3 * S.lab_fronts(M.M["CuO"])["v_reaction"])
 say("**The rises measured in 2010** (<<a:.0f>> to <<b:.0f>> K along the bed, two runs) do not decide between the two sets of heat data: the calculated rise is <<p0:.0f>> to <<p1:.0f>> K with the printed heat and <<f0:.0f>> to <<f1:.0f>> K with the fitted one, "
-    "depending on how the active content and the conversion are read, plus the 20 K that the authors estimate for burning carbon (p. 96).",
+    "depending on how the active content and the conversion are read, plus the 20 K that the authors estimate for burning carbon (p. 96). The authors compare the rises with their own front theory, carbon included, and find good agreement (Fig. 9, p. 96).",
     a=MEAS["min"].min(), b=MEAS["max"].max(), p0=min(RP), p1=max(RP), f0=min(RF), f1=max(RF))
 
 # %% [markdown]
 # ### R3. The reduction rate from the measured breakthrough
 #
 # Fig. 6 of the 2010 paper shows methane at the outlet during two reductions. The page fits the rate constant and the share of the oxide that takes part, for several orders in the oxide. The
-# time zero of the figure is the first sample with CO2, and samples come every 24 s, so each fit is made with zero and with 24 s between the start of the fuel and that sample.
+# time zero of the figure is the first sample with CO2, and samples come every 25 s, so each fit is made with zero and with 24 s, about one sample, between the start of the fuel and that sample.
 
 # %%
 print("order in the oxide   time zero, s   k_red, bed of 2007   share that takes part   rms, volume %")
@@ -406,8 +413,8 @@ ax.legend(fontsize=8)
 fg.tight_layout()
 plt.show()
 ONE, ZERO = [LFIT[1.0, z] for z in (0.0, 24.0)], [LFIT[0.0, z] for z in (0.0, 24.0)]
-say("Order 1 fits within <<a:.3f>> volume % (root mean square), order 0 only within <<b:.2f>> to <<c:.2f>>. Order 1.5 does nearly as well as order 1 (<<d:.3f>> to <<e:.3f>>), so with the order 0.4 in methane kept the data exclude orders 0 and 0.5 but not 1.5. "
-    "The fitted share depends on the time zero, which is known to one sample: <<s0:.2f>> to <<s1:.2f>>. The page uses order 1 with all oxide taking part and a rate constant from an earlier run of the same fit, <<kd:.1f>> % from the value at time zero 0.",
+say("Order 1 fits within <<a:.3f>> volume % (root mean square), order 0 only within <<b:.2f>> to <<c:.2f>>. Order 1.5 does nearly as well as order 1 (<<d:.3f>> to <<e:.3f>>), so in this fit, with the order 0.4 in methane kept, orders 1 and 1.5 follow the measurement of 2010 (650 °C, 4 % methane) more closely than 0 and 0.5. "
+    "The fitted share depends on the time zero, which is known to one sample: <<s0:.2f>> to <<s1:.2f>>. The page uses order 1 with all oxide taking part and a rate constant that is <<kd:.1f>> % from the value of this fit at time zero 0.",
     a=np.ceil(1000 * max(q["rms"] for q in ONE)) / 1000, b=min(q["rms"] for q in ZERO), c=max(q["rms"] for q in ZERO), d=LFIT[1.5, 24.0]["rms"], e=LFIT[1.5, 0.0]["rms"], kd=100 * abs(M.RATE_MEASURED["k_red"] / (ONE[0]["k"] * 1800 * 0.2 / (920 * 0.125)) - 1), s0=ONE[0]["share"], s1=ONE[1]["share"])
 
 # %% [markdown]
@@ -447,7 +454,7 @@ fg.tight_layout(rect=(0, 0, 1, 0.92))
 plt.show()
 
 # %% [markdown]
-# This share is not the oxidation cycle efficiency of the paper (a single pass from an even bed, at most 0.77 for copper).
+# This share is not the oxidation cycle efficiency of the paper (a single pass from an even bed; Table 2 gives at most 0.77 for copper at a rise of 600 K).
 
 # %%
 SHOW = ("F", "measured")
@@ -469,11 +476,37 @@ fg.suptitle(name(SHOW), fontsize=10)
 fg.tight_layout()
 plt.show()
 
+# %%
+SC = S.read_scan(SCAN88)
+ADD = S.additivity(GAIN)
+SAVED = {p: BASE[(*p, "none")]["products"] - BASE[(*p, "after the air")]["products"] for p in S.pairs(BASE)}
+LOST = {p: 100 * (BASE[(*p, "after the air")]["cooler"] - BASE[(*p, "none")]["cooler"]) / SAVED[p] for p in S.pairs(BASE)}
+by_rate = lambda D, rate: [v for p, v in D.items() if p[1] == rate]     # noqa: E731
+say("**What each mixing does.** When the air stops, the outlet end of an unmixed bed is hot (middle panel), and the fuel carries that heat out with the CO2 and steam. Mixing after the air saves it: "
+    "the heat in the CO2 and steam falls to <<pa:.0f>> to <<pb:.0f>> % of the unmixed value in all <<n:d>> cases of the scan below. But the fuel also leaves oxide at the outlet end (right panel, no mixing before the air). "
+    "There the air finds less copper to burn, that end stays cooler, and the first gas behind the reaction front leaves colder, part of it below 1200 K (left panel). "
+    "So a bed that is mixed only after the air keeps heat out of the CO2 and steam but loses more with the cooler gas of the air period: <<f0:.0f>> to <<f1:.0f>> % of the heat saved with the rate of Fig. 16, <<m0:.0f>> to <<m1:.0f>> % with the measured rate. "
+    "Mixing before the air leaves the heat in the CO2 and steam as it is (<<qa:.2f>> to <<qb:.2f>> of the unmixed value) and lowers the heat in the cooler gas in <<nb:d>> of the <<n:d>> cases. "
+    "With the measured rate the gains of the two mixings nearly add up (the two single gains make <<s0:.2f>> to <<s1:.2f>> of the gain of both); with the rate of Fig. 16 the two together bring clearly more than the sum (<<t0:.2f>> to <<t1:.2f>>). "
+    "A test supports this: with a mixing that levels the temperature but leaves the oxide where it is, most of the gain is gone. "
+    "A second test is about the price: with a reduction rate that does not depend on temperature, the evenly mixed bed, whose outlet end is colder when the fuel comes, no longer leaves more oxide unused than the unmixed bed.",
+    pa=100 * min(v["products_after"] for v in SC.values()), pb=100 * max(v["products_after"] for v in SC.values()), n=len(SC),
+    f0=min(by_rate(LOST, "Fig. 16")), f1=max(by_rate(LOST, "Fig. 16")), m0=min(by_rate(LOST, "measured")), m1=max(by_rate(LOST, "measured")),
+    qa=min(v["products_before"] for v in SC.values()), qb=max(v["products_before"] for v in SC.values()), nb=sum(v["cooler_before"] < 0 for v in SC.values()),
+    s0=min(by_rate(ADD, "measured")), s1=max(by_rate(ADD, "measured")), t0=min(by_rate(ADD, "Fig. 16")), t1=max(by_rate(ADD, "Fig. 16")))
+
 # %% [markdown]
-# **Why the two belong together.** When the air stops, the outlet end of an unmixed bed is hot (middle panel), and the fuel carries that heat out with the CO2 and steam. Mixing after the air saves it. But the
-# fuel also leaves oxide at the outlet end (right panel, no mixing before the air). There the air finds less copper to burn, that end stays cooler, and the first gas behind the
-# reaction front leaves colder, part of it below 1200 K (left panel). So a bed that is mixed only after the air keeps the heat and then loses much of it with the cooler gas of the air period. A test supports this: with a mixing that levels
-# the temperature but leaves the oxide where it is, most of the gain is gone. A second test is about the price: with a reduction rate that does not depend on temperature, the colder mixed bed no longer leaves more oxide unused than the unmixed bed.
+# **An even start of the air period.** One reason that the paper gives for mixing before the air is the even temperature at the start of the air period (p. 4217). The next cell counts the wait for it, from the last cycle of
+# each bed on 100 cells.
+
+# %%
+T_STOP, BAND = 1200.0, 10.0
+REC = timed("outlet records", S.outlet_records, BASE)
+WAIT = {k: S.plateau_wait(q["record"], T_STOP, BAND) for k, q in REC.items()}
+wb, wn = ([WAIT[(*p, s)] for p in S.pairs(BASE)] for s in ("before the air", "none"))
+say("The reaction front passes when the outlet temperature rises through <<T:.0f>> K. From then until the outlet comes within <<b:.0f>> K of the highest temperature of that hot period, the wait is <<a0:.0f>> to <<a1:.0f>> s "
+    "with mixing before the air and <<c0:.0f>> to <<c1:.0f>> s in the unmixed bed, in the four sets. The calculation agrees with the reason of the paper.",
+    T=T_STOP, b=BAND, a0=min(wb), a1=max(wb), c0=min(wn), c1=max(wn))
 
 # %%
 k4 = [("P", "measured", s) for s in M.SCHEMES]
@@ -483,8 +516,7 @@ both_none = [k for k in S.KEYS if k[2] in ("both", "none")]
 ITEMS += [("1150 K", S.SCAN["air stopped at 1150 K"], k) for k in both_none] + [("base", same, k) for k in both_none]
 ITEMS += [("rate without T", S.rate_without_T, k) for k in both_none]
 ITEMS += [("oxide not mixed", S.put(mix_oxide=False), k) for k in both_none if k[2] == "both"]
-ITEMS += [("conductivity / 2", S.SCAN["conductivity / 2"], ("F", "measured", s)) for s in ("both", "none")]
-ITEMS += [("fuel stopped at 0.02", S.SCAN["fuel stopped at 0.02"], ("P", "Fig. 16", s)) for s in ("both", "none")]
+ITEMS += [(f"mix {m}", S.put(mix_share=m), (*p, "both")) for m, ps in ((0.5, S.pairs(BASE)), (0.9, S.pairs(BASE)[::3])) for p in ps]
 LIVE = ("reduction rate x 3", "feed 923 K", "copper oxide 25 %")
 ITEMS += [(c, S.SCAN[c], k) for c in LIVE for k in k4]
 RUN = timed("other cases, n = 50", S.batch, ITEMS, 50, BASE)
@@ -504,7 +536,6 @@ for p in S.pairs(BASE):
 # and stored; the cases nearest to the limits of the message are run again here on 50 cells.
 
 # %%
-SC = S.read_scan(SCAN88)
 frac = np.array([v["fraction"] for v in SC.values()])
 SCANQ = dict(n=len(SC), gain_min=min(v["gain"] for v in SC.values()), gain_max=max(v["gain"] for v in SC.values()),
              margin_min=min(v["margin"] for v in SC.values()), after_min=min(v["after"] for v in SC.values()),
@@ -538,10 +569,10 @@ ax[1].set(xlabel="only before the air, part of the gain", ylabel="only after the
 fg.tight_layout()
 plt.show()
 
-# %% [markdown]
-# **Is the comparison fair?** The mixed bed is colder, so its plateau lies closer to the 1200 K at which the air stops. Three other ways to count:
-
 # %%
+say("**Is the comparison fair?** The plateau of the bed mixed twice is <<a:.0f>> to <<b:.0f>> K lower, so it lies closer to the <<t:.0f>> K at which the air stops. Three other ways to count:",
+    a=min(BASE[(*p, "none")]["plateau"] - BASE[(*p, "both")]["plateau"] for p in S.pairs(BASE)), b=max(BASE[(*p, "none")]["plateau"] - BASE[(*p, "both")]["plateau"] for p in S.pairs(BASE)),
+    t=M.make("P", "measured").T_stop)
 FAIR = timed("same distance", S.same_distance, BASE)
 FAIRG = {p: BASE[(*p, "both")]["share"] - FAIR[(*p, "none")]["share"] for p in S.pairs(BASE)}
 WORK = {p: BASE[(*p, "none")]["share"] * (BASE[(*p, "none")]["work"] / BASE[(*p, "both")]["work"] - 1) for p in S.pairs(BASE)}
@@ -555,15 +586,21 @@ say("- Stopped at the same distance below its own plateau as the mixed bed, the 
     "- Per methane burnt instead of fed, the gain is larger by <<c:.1f>> to <<d:.1f>> points.",
     b=np.ceil(10 * max(WORK.values())) / 10, c=min(BURNT.values()), d=max(BURNT.values()))
 DEC = S.oxide_limit()
-say("**A limit of the printed set.** With the printed heat the bed reaches about <<h:.0f>> K. It passes <<t:.0f>> K, the temperature at which copper oxide gives off oxygen in this air (NIST data), and 1358 K, the melting point of copper. This set shows the heat balance only. "
+say("**A limit of the printed set.** With the printed heat the bed reaches about <<h:.0f>> K. It passes <<t:.0f>> K, the temperature at which copper oxide gives off oxygen in this air (NIST data), and 1358 K, the melting point of copper. Both papers use copper oxide as a model carrier and name its low melting point (2007, p. 4216; 2010, p. 95). This set shows the heat balance only. "
     "The fitted set stays below <<m:.0f>> K.", t=DEC, h=round(max(q["T_max"] for k, q in BASE.items() if k[0] == "P"), -1), m=10 * np.ceil(max(q["T_max"] for k, q in BASE.items() if k[0] == "F") / 10 + 0.5))
 
 # %% [markdown]
 # ### R5. What the mixing costs
-#
-# **Oxide.** The mixed bed is colder when the fuel comes, the reduction is slower, and more oxide is still there when methane breaks through (table in R4). The air period then stores less oxygen per cycle.
-#
-# **Steam.** The mixing also costs steam, for which the paper gives no amount. Raised from water, 10 to 18 kg of steam per m2 of bed and cycle take as much heat as the two mixings bring; at incipient fluidisation that is 11 to 23 s of mixing in all. This is an upper value: waste heat can raise the steam.
+
+# %%
+say("**Oxide.** On average both beds are equally warm when the fuel comes (<<a:.0f>> K mixed twice, <<b:.0f>> K unmixed; fitted set, rate of Fig. 16), but the outlet end of the mixed bed is colder. "
+    "There the last methane reacts more slowly, and more oxide is still there when methane breaks through (table in R4). The air period then stores less oxygen per cycle.",
+    a=BASE["F", "Fig. 16", "both"]["T_before_fuel"], b=BASE["F", "Fig. 16", "none"]["T_before_fuel"])
+kept = lambda label, ps=S.pairs(BASE): [100 * (RUN[label][(*p, "both")]["share"] - RUN["base"][(*p, "none")]["share"]) / G50[p] for p in ps]     # noqa: E731
+say("**Incomplete mixing.** If each mixing levels only half of the differences in temperature and oxide, <<a:.0f>> to <<b:.0f>> % of the gain stays (50 cells).", a=min(kept("mix 0.5")), b=max(kept("mix 0.5")))
+
+# %% [markdown]
+# **Steam.** The mixing also costs steam, for which the paper gives no amount. Raised from water, 10 to 18 kg of steam per m2 of bed and cycle take as much heat as the two mixings bring; at incipient fluidisation that is 11 to 23 s of mixing in all. When waste heat raises a part of the steam, the gain pays for more.
 #
 # *Incipient fluidisation* is the flow that just lifts the particles. The table takes the gain of each set with the heat of the fuel of that set, and steam raised from water at 20 °C to 873 K. Mixing is taken as complete and instant; how many seconds it really takes is not known here.
 
@@ -608,7 +645,7 @@ say("- **Second route.** The method of lines gives the same gain within <<a:.2f>
 # ### Claims and break table
 #
 # Each number below is registered with its check. Every row of the break table changes one input or puts in one defect, calls the same functions, and shows which claims fail. Rows marked *condition* are another case, not a defect.
-# The rules were fixed before this run with planning values known. No claim rests on the hottest point of a bed or a peak of an outlet curve to better than 10 K, except the two late peaks of Fig. 10b, which do not change with the grid.
+# The rules were fixed before this run with planning values known. No claim rests on the hottest point of a bed or a peak of an outlet curve to better than 10 K, except the two late peaks of Fig. 10b, which change little with the grid.
 
 # %%
 CODE = {("F", "Fig. 16"): "f16", ("F", "measured"): "fm", ("P", "Fig. 16"): "p16", ("P", "measured"): "pm"}
@@ -629,15 +666,19 @@ def message(B, closure=False):
                before_part_min=min(before), before_part_max=max(before), after_part_min=min(after), after_part_max=max(after),
                c4_gain_min=min(g[p]["both"] for p in sets), c5_pair_margin=min(g[p]["both"] - best[p] for p in sets),
                c6_products_ratio=max(max(q(p, "both", "products") / q(p, "before the air", "products"), q(p, "after the air", "products") / q(p, "none", "products")) for p in sets))
+    add, margin = S.additivity(g), [g[p]["both"] - best[p] for p in sets]
+    out.update(gain_both_min=min(g[p]["both"] for p in sets), gain_both_max=max(g[p]["both"] for p in sets), pair_margin_min=min(margin), pair_margin_max=max(margin),
+               best_part_max=max(best[p] / g[p]["both"] for p in sets),
+               add_f16_min=min(add[p] for p in sets if p[1] == "Fig. 16"), add_f16_max=max(add[p] for p in sets if p[1] == "Fig. 16"),
+               add_meas_min=min(add[p] for p in sets if p[1] == "measured"), add_meas_max=max(add[p] for p in sets if p[1] == "measured"))
     return out
 
 
 def both_none_claims(B, only=sets):
     """Ratios of the unmixed bed and the bed mixed twice."""
     r = lambda key: [B[(*p, "none")][key] / B[(*p, "both")][key] for p in only]     # noqa: E731
-    d = [B[(*p, "none")]["T_max"] - B[(*p, "both")]["T_max"] for p in only]
     ox = {s: [B[(*p, s)]["oxide"] for p in only] for s in ("both", "none")}
-    return dict(c7_oxide_ratio=1 / max(r("oxide")), c8_hot_time_min=min(r("hot")), c8_hot_time_max=max(r("hot")), c9_hottest_difference=max(d),
+    return dict(c7_oxide_ratio=1 / max(r("oxide")), 
                 oxide_both_min=min(ox["both"]), oxide_both_max=max(ox["both"]), oxide_none_min=min(ox["none"]), oxide_none_max=max(ox["none"]))
 
 
@@ -659,6 +700,8 @@ def steam_claims(**kw):
     out = {f"steam_kg_{CODE[p]}": v[p][0] for p in sets}
     out.update(steam_kg_min=min(a[0] for a in v.values()), steam_kg_max=max(a[0] for a in v.values()),
                steam_s_min=min(a[1] for a in v.values()), steam_s_max=max(a[2] for a in v.values()))
+    w = {p: S.steam_price(GAIN[p]["both"] - max(GAIN[p]["before the air"], GAIN[p]["after the air"]), BASE[(*(fuel_of or p), "both")]["fuel_heat"], **kw)[0] for p in sets}
+    out.update(steam_margin_kg_min=min(w.values()), steam_margin_kg_max=max(w.values()))
     return out
 
 
@@ -681,24 +724,49 @@ def scan_claims(level=2 / 3, skip=()):
     return dict(scan_cases=len(v), scan_two_thirds=int((f > level).sum()), scan_one_is_enough=int((f >= 1.5 * level).sum()),
                 scan_gain_min=min(q["gain"] for q in v.values()), scan_gain_max=max(q["gain"] for q in v.values()), scan_margin_min=min(q["margin"] for q in v.values()),
                 scan_after_min=min(q["after"] for q in v.values()),
-                scan_after_limit=max([SC[k]["after_fraction"] for k in v if k[0] in LIVE[:2]], default=0.0))
+                scan_after_limit=max([SC[k]["after_fraction"] for k in v if k[0] in LIVE[:2]], default=0.0),
+                scan_products_after_min=100 * min(q["products_after"] for q in v.values()), scan_products_after_max=100 * max(q["products_after"] for q in v.values()),
+                scan_cooler_before_lower=int(sum(q["cooler_before"] < 0 for q in v.values())), scan_after_loss_n=int(sum(q["after"] < 0 for q in v.values())),
+                scan_after_drop_max=-min(q["after"] for q in v.values()),
+                scan_x3_after_better=int(sum(q["after"] > q["before"] for k, q in v.items() if k[0] == "reduction rate x 3")),
+                scan_after_all_oxide=int(sum(q["after_fraction"] >= 1 for k, q in v.items() if k[0] == "copper oxide 25 %")),
+                scan_after_all_1100=int(sum(q["after_fraction"] >= 1 for k, q in v.items() if k[0] == "air stopped at 1100 K")))
+
+
+def wait_claims(records, band=BAND, T_stop=T_STOP):
+    """Wait for an even outlet temperature after the reaction front, in s: mixing before the air, and none."""
+    w = {k: S.plateau_wait(q["record"], T_stop, band) for k, q in records.items()}
+    return dict(wait_before_max=max(w[(*p, "before the air")] for p in sets), wait_none_min=min(w[(*p, "none")] for p in sets), wait_none_max=max(w[(*p, "none")] for p in sets))
+
+
+def add_scan_claims(change):
+    """Sum of the two single gains over the gain of both, from the stored scan, for one change of the input."""
+    a = {(h, r): (SC[change, h, r]["before"] + SC[change, h, r]["after"]) / SC[change, h, r]["gain"] for h, r in M.SETS}
+    f16, meas = ([v for (h, r), v in a.items() if r == rate] for rate in ("Fig. 16", "measured"))
+    return dict(add_f16_min=min(f16), add_f16_max=max(f16), add_meas_min=min(meas), add_meas_max=max(meas))
+
+
+def mix_claims(label, ps=sets):
+    """Share of the gain that stays when each mixing levels only part of the differences."""
+    h = kept(label, ps)
+    return dict(mix_half_min=min(h), mix_half_max=max(h))
 
 
 def redraw_claims(q, single):
     """The periodic cycle on 200 cells."""
-    return dict(redraw_start_air_K=q["T_before_air"], redraw_fuel_s=q["t_fuel"], redraw_air_s=q["t_air"], redraw_hot_s=q["hot"], redraw_oxide_cycle=q["oxide"], redraw_oxide_single=single)
+    return dict(redraw_start_air_K=q["T_before_air"], redraw_fuel_s=q["t_fuel"], redraw_air_s=q["t_air"], redraw_hot_s=q["hot"], redraw_oxide_cycle=q["oxide"], redraw_oxide_single=single, redraw_slip=q["slip"])
 
 
 VALUES = {**message(BASE), **both_none_claims(BASE), **gap_claims(GAIN[PM]["both"], BASE[(*PM, "both")]["share"], BASE[(*PM, "none")]["share"]),
           **lab_claims(LFIT[1.0, 0.0], LFIT[1.0, 24.0]), **steam_claims(), **lab_front_claims(M_MEAN), **rise_claims((0.79, 0.79, share0)), **scan_claims(),
-          **redraw_claims(last, REDRAW["redraw_oxide_single"])}
+          **redraw_claims(last, REDRAW["redraw_oxide_single"]), **wait_claims(REC), **mix_claims("mix 0.5")}
 VALUES.update(c1_fig8=abs(R1["fig8"]), c1_fig10b_b=abs(R1["b"]), c1_fig10b_c=abs(R1["c"]), c2_fig14=R1["fig14"], last_plateau=last["plateau"],
               fit_step=max(abs(v) for v in FIT["step"].values()), printed_rise=HAND0["P"]["rise_ox"], c3_closed_F=CLOSED["F"], c3_closed_P=CLOSED["P"],
               c10_closure=max(abs(v - 100) for v in CLOSURE.values()), c14_grid=max(abs(G50[p] - GAIN[p]["both"]) for p in sets),
               c15_conductivity=abs(COND["P"] / COND["F"] - 1), oxide_limit_K=DEC, loss_products=M.loss_per_100K(P)[0], loss_nitrogen=M.loss_per_100K(P)[1],
               jacobian=max(q["steep"] for q in JAC.values()), front_change=max(abs(FRONT[0] - FRONT[2]), abs(FRONT[1] - FRONT[2])), T_max_printed=max(q["T_max"] for k, q in BASE.items() if k[0] == "P"), scan_live_gap=max(q["gap"] for q in LIVEQ.values()),
               fair_gain_min=min(FAIRG[p] - GAIN[p]["both"] for p in sets), work_drop_max=max(WORK.values()),
-              gain1100_min=min(g["both"] for g in G1100.values()), gain1100_max=max(g["both"] for g in G1100.values()),
+              gain1100_min=min(SC["air stopped at 1100 K", h, r]["gain"] for h, r in M.SETS), gain1100_max=max(SC["air stopped at 1100 K", h, r]["gain"] for h, r in M.SETS),
               cause_rate_T=max(1 / v for v in OXT.values()), cause_oxide=max(GT[p] / G50[p] for p in sets),
               order0_rms=min(q["rms"] for q in ZERO), measured_rise_min=MEAS["min"].min(), measured_rise_max=MEAS["max"].max())
 
@@ -709,8 +777,7 @@ SPEC = {   # bounds: rule and note; every other name is a value with the toleran
     "c3_closed_F": dict(max=3, note="K, unmixed plateau by hand against pymrm"), "c3_closed_P": dict(max=3, note="K, the same, printed set"),
     "c4_gain_min": dict(min=3, note="points, smallest gain of the four sets"), "c5_pair_margin": dict(min=2, note="points, both mixings over the better single one"),
     "c6_products_ratio": dict(max=0.25, note="heat in CO2 and steam, mixed after the air over not"), "c7_oxide_ratio": dict(min=1.4, note="oxide unused, mixed twice over none"),
-    "c8_hot_time_min": dict(min=0.93, note="time above 1200 K, none over twice"), "c8_hot_time_max": dict(max=1.0, note="the same, largest"),
-    "c9_hottest_difference": dict(max=60, note="K, hottest point, none minus twice"), "c11_rms_order1": dict(max=0.1, note="volume %, measured breakthrough"),
+    "best_part_max": dict(max=2 / 3, note="part of the gain that the better single mixing brings, largest of the four sets"), "c11_rms_order1": dict(max=0.1, note="volume %, measured breakthrough"),
     "c13_gain_gap": dict(max=0.15, note="points, against the method of lines"), "c13_share_gap": dict(max=3e-3, note="relative, against the method of lines"),
     "c14_grid": dict(max=0.7, note="points, gain on 50 against 100 cells"), "c15_conductivity": dict(max=0.15, note="correlation against the fit to Fig. 8"),
     "c12_reaction_front": dict(min=13.5, max=14.5, note="1e-3 m/s, rounds to the printed 14"), "c12_heat_front": dict(min=1.25, max=1.35, note="1e-3 m/s, rounds to the printed 1.3"),
@@ -719,7 +786,7 @@ SPEC = {   # bounds: rule and note; every other name is a value with the toleran
     "cause_rate_T": dict(max=1.4, min=0.7, note="oxide unused, none over twice, rate constant without T"), "cause_oxide": dict(max=0.33, note="part of the gain when only the temperature is mixed"),
     "order0_rms": dict(min=0.2, note="volume %, order 0"), "front_change": dict(max=2e-3, note="m, place of the oxygen front, 50 and 100 against 200 cells"),
     "T_max_printed": dict(min=1380, note="K, hottest point of the printed set, above the limit of the oxide by more than the 10 K to which it is known")}
-RTOL = dict(share=1e-3, gain=0.02, before=0.03, after=0.05, oxide=0.02, lab=0.01, steam=0.02, rise=2e-3, scan=1e-6, redraw=1e-3, last=1e-3, printed=1e-3, loss=1e-6, work=0.05, measured=1e-6, gain1100=0.03)
+RTOL = dict(share=1e-3, gain=0.02, before=0.03, after=0.05, oxide=0.02, lab=0.01, steam=0.02, rise=2e-3, scan=1e-6, redraw=1e-3, last=1e-3, printed=1e-3, loss=1e-6, work=0.05, measured=1e-6, gain1100=0.03, add=0.03, pair=0.03, wait=0.05, mix=0.03)
 for k, v in VALUES.items():
     if k in SPEC:
         claims.bound(k, v, basis=CH, **SPEC[k])
@@ -738,9 +805,7 @@ wrong_closure = timed("break rows", S.batch, [("q", same, ("P", "measured", "non
 order1 = timed("break rows", S.reduction_from, 922.7, None, "measured")
 up_gain = {"P16": UP50["P", "Fig. 16", "both"]["share"] - UP50["P", "Fig. 16", "none"]["share"]}
 T_only = {**{k: v for k, v in RUN["base"].items() if k[2] == "none"}, **RUN["oxide not mixed"]}
-cold = RUN["conductivity / 2"]
 jac_bad = timed("break rows", S.jacobian_check, False, "upwind", scale=1.01)
-late = {k: v for k, v in RUN["fuel stopped at 0.02"].items()}
 ROWS = {
     "printed heat with tabulated heat capacities on Figs. 8 and 10b": dict(c1_fig8=abs(FIT["printed_heat"][0] - READ[0]), c1_fig10b_b=abs(pb[4]["peak"] - peak["b"]), c1_fig10b_c=abs(pb[5]["peak"] - peak["c"])),
     "condition: last cycle of the redrawn bed unmixed": dict(c2_fig14=abs(BASE["F", "Fig. 16", "none"]["plateau"] - drawn14[3]), last_plateau=BASE["F", "Fig. 16", "none"]["plateau"],
@@ -753,9 +818,6 @@ ROWS = {
     "condition: air down to 1150 K useful instead of 1100 K (50 cells)": dict(gain1100_min=min(G1150.values()), gain1100_max=max(G1150.values())),
     "compared with the bed mixed only before the air": dict(c6_products_ratio=max(BASE[(*p, "before the air")]["products"] / BASE[(*p, "none")]["products"] for p in sets)),
     "reduction rate constant without temperature effect (50 cells)": both_none_claims(RUN["rate without T"]),
-    "condition: conductivity halved, fitted set, measured rate (50 cells)": {k: v for k, v in both_none_claims(cold, [("F", "measured")]).items() if k.startswith("c8")},
-    "time above 1200 K compared the other way round": dict(c8_hot_time_max=1 / both_none_claims(BASE)["c8_hot_time_min"]),
-    "condition: fuel stopped at 0.02, printed set, rate of Fig. 16 (50 cells)": dict(c9_hottest_difference=both_none_claims(late, [("P", "Fig. 16")])["c9_hottest_difference"]),
     "heat of the fuel taken at 1273 K instead of 873 K": dict(c10_closure=abs(wrong_closure["P", "measured", "none"]["closure"] - 100)),
     "order 0 in the oxide instead of 1": lab_claims(LFIT[0.0, 0.0], LFIT[0.0, 24.0]),
     "time zero 0 s where 24 s is meant": dict(lab_share_zero24=LFIT[1.0, 0.0]["share"]),
@@ -783,6 +845,10 @@ ROWS = {
     "cause tests on the unchanged model": dict(cause_rate_T=min(1 / v for v in OX.values()), cause_oxide=1.0),
     "measured rises with the inert ends of the bed": dict(zip(("measured_rise_min", "measured_rise_max"), D8[D8.half_cycle == "oxidation"].rise_K.agg(["min", "max"]))),
     "measured rises of the reduction": dict(measured_rise_max=D8[D8.half_cycle == "reduction"].rise_K.max()),
+    "condition: reduction rate three times faster (stored scan, 100 cells)": add_scan_claims("reduction rate x 3"),
+    "sensitivity: outlet within 2 K instead of 10 K of its highest temperature": wait_claims(REC, band=2.0),
+    "sensitivity: each mixing levels 90 % of the differences instead of 50 % (two sets, 50 cells)": mix_claims("mix 0.9", S.pairs(BASE)[::3]),
+    "condition: the stored scan of the base case only (4 of the 88 cases)": scan_claims(skip=tuple({k[0] for k in SC} - {"base"})),
 }
 
 # %%
@@ -797,9 +863,12 @@ for row in ROWS:
     print(f"{row:<78}{len(hit):8d} of {len(ROWS[row]):<3d}   " + "; ".join(f"{k}: {v:.4g}" for k, v in hit[:3]))
 caught = {k for _, k, _, c in BREAK if c}
 print(f"\n{len(ROWS)} rows; {len(caught)} of {len(claims.metrics)} claims are failed by at least one row; open: {', '.join(sorted(set(claims.metrics) - caught)) or 'none'}")
-SAYS = [("above 92", "share_both_min"), ("below 95", "share_both_max"), ("above 84", "share_none_min"), ("below 89", "share_none_max"),
+SAYS = [("92", "share_both_min"), ("94", "share_both_max"), ("85", "share_none_min"), ("89", "share_none_max"), ("above 92", "share_both_min"), ("4", "gain_both_min"), ("9", "gain_both_max"),
+        ("0.25", "add_f16_min"), ("0.56", "add_f16_max"), ("0.90", "add_meas_min"), ("0.93", "add_meas_max"), ("9", "scan_products_after_min"), ("16", "scan_products_after_max"), ("83", "scan_cooler_before_lower"),
+        ("2.8", "pair_margin_min"), ("3.7", "pair_margin_max"), ("5.6", "steam_margin_kg_min"), ("7.5", "steam_margin_kg_max"), ("18", "scan_after_loss_n"), ("7.5", "scan_after_drop_max"),
+        ("62", "mix_half_min"), ("72", "mix_half_max"),
         ("10", "steam_kg_min"), ("18", "steam_kg_max"), ("11", "steam_s_min"), ("23", "steam_s_max"), ("998", "redraw_start_air_K"), ("164", "redraw_fuel_s"),
-        ("1750", "redraw_air_s"), ("1464", "redraw_hot_s"), ("10", "redraw_oxide_single"), ("above 1", "gain1100_min"), ("below 4", "gain1100_max"), ("above 8", "oxide_both_min"), ("below 12", "oxide_both_max"),
+        ("1750", "redraw_air_s"), ("1464", "redraw_hot_s"), ("2.0", "redraw_slip"), ("10", "redraw_oxide_single"), ("above 1", "gain1100_min"), ("below 4", "gain1100_max"), ("above 8", "oxide_both_min"), ("below 12", "oxide_both_max"),
         ("above 1", "oxide_none_min"), ("below 6", "oxide_none_max"), ("0.3", "before_part_min"), ("0.6", "before_part_max"), ("0.0", "after_part_min"), ("0.5", "after_part_max"),
         ("0.9", "scan_after_limit"), ("1268", "last_plateau"), ("409", "printed_rise")]
 for literal, k in SAYS:
@@ -807,8 +876,8 @@ for literal, k in SAYS:
 assert VALUES["c2_fig14"] < 4.0
 
 # %% [markdown]
-# **What the page does not claim.** That a cycle was measured; that mixing is needed for an even outlet temperature (the plateau of the unmixed bed is as flat, it only starts with a dip); that a bed fails without mixing: all 88 cases reach a
-# repeated cycle. Anything about other carriers or fuels, or about the efficiency of a turbine or a plant: the heat in the CO2 and steam leaves in another stream and can still be used. That the measured rate holds
+# **What the page does not claim.** That a cycle was measured; that a bed fails without mixing: all 88 cases reach a
+# repeated cycle. Anything about other carriers or fuels, or about the efficiency of a turbine or a plant: the heat in the CO2 and steam leaves in another stream and can still be used (the paper names preheating of the air with the cooler gas, p. 4215). That the measured rate holds
 # for the bed of 2007, or that the activation energy of the reduction was tested, since the measurement has one temperature.
 
 # %% [markdown]
@@ -821,12 +890,14 @@ assert VALUES["c2_fig14"] < 4.0
 # %% [markdown]
 # ## Reuse
 #
-# **In practice.** If a bed of this kind is mixed at all, plan both mixings: one alone may bring nothing, and mixing only after the air can cost a little. Check your own case first, because one mixing can be enough when air down to 1100 K
-# is useful or when the carrier holds more oxide (R4), and compare the gain with the steam of R5.
+# **In practice.** Weigh each mixing against its own steam. In the four sets the second mixing adds 2.8 to 3.7 points over the better single one, worth 5.6 to 7.5 kg of steam from water per m² and cycle; if one mixing takes more, mix
+# once or not at all. The single mixing before the air brings three to six tenths of the gain here; the one after the air made the share lower in 18 of the 88 cases, by up to 7.5 points, but is the better single one when the reduction
+# is three times faster. Check your own case first, because one mixing can be enough when air down to 1100 K is useful or when the carrier holds more oxide (R4); compare the gain with the steam of R5.
 #
 # - **Your own bed:** `model.heat_budget(case)` takes the bed (length, density, active content), the gases (feed temperature, pressure, flow, composition), the rate laws and the stop rules in one `Case` and returns the heat budget of the repeated cycle for
 #   the four ways of mixing. Start from `model.make("P", "measured")` or `model.make("F", "Fig. 16")` and change fields with `dataclasses.replace`. It stops with an error for inputs that make no sense, for a plateau below the stop temperature and for a bed that does not repeat; it warns
-#   outside the range run on this page and when the cells are too coarse. Beds of 0.3 to 2 m were run; one of 5 m was tried and did not finish in two minutes.
+#   outside the range run on this page and when the cells are too coarse. The scan has beds of 0.75 to 2 m. A bed of 5 m was tried as well and takes about three minutes; the time steps are divided by the bed length above 1 m. At 20 bar and the flows of Table 4 the default number of cells is too small
+#   and the solver stops ("singular matrix" or "Did not converge"); `heat_budget` then raises an error that asks for a larger `n`, and `n=200` worked there and takes 3 to 4 minutes.
 # - **By hand first:** `model.front_theory(case)` gives the two front velocities and the plateau of the unmixed bed. For a carrier that does not react completely give `X_red`.
 # - **The steam:** `studies.steam_price(gain, fuel_heat)` with the gain in points and the heat of the fuel per m² and cycle (`fuel_heat` in the budget).
 #
@@ -836,7 +907,7 @@ assert VALUES["c2_fig14"] < 4.0
 NEW = replace(M.make("P", "measured"), L=1.5, w_CuO=0.18, P=5.0e5, G_air=1.5, T_feed=900.0)
 with warnings.catch_warnings(record=True) as seen:
     warnings.simplefilter("always")
-    new = timed("new case", M.heat_budget, NEW, n=60)
+    new = timed("new case", M.heat_budget, NEW, n=60, fine=2.0)
 print("warning:", seen[0].message)
 hand = new["by hand"]
 print(f"by hand: reaction front {1e3 * hand['v_reaction']:.2f}e-3 m/s, heat front {1e3 * hand['v_heat']:.3f}e-3 m/s, plateau of the unmixed bed {hand['plateau']:.0f} K (budget: {new['none']['plateau']:.0f} K)")

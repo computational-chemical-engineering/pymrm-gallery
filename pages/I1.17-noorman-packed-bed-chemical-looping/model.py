@@ -79,6 +79,7 @@ class Case:
     mix_before_air: bool = True
     mix_after_air: bool = True
     mix_oxide: bool = True          # False: a defect, the mixing levels the temperature only
+    mix_share: float = 1.0          # share of the differences that a mixing levels: 1 complete, 0.5 half
     limiter: str = "vanleer"        # or "upwind"
 
     @property
@@ -485,16 +486,22 @@ class Beds:
         return v[0], x, q[0], s[0], reached
 
     def mix(self, u, who):
-        """Level the beds ``who``: mean enthalpy and mean oxide. Complete, instant, no heat taken away (CHOSEN)."""
-        E, X = self.enthalpy(u[..., 1], u[..., 2]).mean(1), u[..., 2].mean(1)
+        """Level the beds ``who``: mean enthalpy and mean oxide, each over a share ``mix_share`` of the differences.
+
+        Complete and instant for ``mix_share = 1`` (CHOSEN), no heat taken away.
+        """
+        E_cell = self.enthalpy(u[..., 1], u[..., 2])
+        E, X = E_cell.mean(1), u[..., 2].mean(1)
         v = u.copy()
         for b in np.flatnonzero(who):
             c = self.cases[b]
+            m = c.mix_share
             if c.mix_oxide:
-                v[b, :, 1] = self.t_ref[b] + E[b] / c.C_bed(X[b])
-                v[b, :, 2] = X[b]
+                x = (1 - m) * u[b, :, 2] + m * X[b]
+                v[b, :, 1] = self.t_ref[b] + ((1 - m) * E_cell[b] + m * E[b]) / c.C_bed(x)
+                v[b, :, 2] = x
             else:
-                v[b, :, 1] = u[b, :, 1].mean()
+                v[b, :, 1] = (1 - m) * u[b, :, 1] + m * u[b, :, 1].mean()
         return v
 
 
@@ -650,6 +657,8 @@ def resample(state, n):
 
 # --- the entry point for a new case ------------------------------------------------------------------------------
 # what was run on this page, for the warning of heat_budget
+# (the scan has beds of 0.75 to 2 m; a bed of 5 m was run once, with `fine` divided by L, and takes about three minutes;
+# 20 bar with the flows of Table 4 stopped with the default cells and ran with n = 200)
 RUN_RANGE = dict(L=(0.75, 2.0), rho_b=(1800.0, 1800.0), w_CuO=(0.2, 0.25), P=(3.0e5, 3.0e5), T_feed=(873.0, 923.0),
                  G_air=(0.5, 2.0), G_fuel=(0.05, 0.1), w_O2=(0.23, 0.23), w_CH4=(1.0, 1.0), T_stop=(1100.0, 1200.0),
                  w_stop=(0.02, 0.10))
@@ -680,7 +689,7 @@ def check_case(case):
     return f
 
 
-def heat_budget(case, schemes=tuple(SCHEMES), n=None, fine=2.0, max_cycles=30):
+def heat_budget(case, schemes=tuple(SCHEMES), n=None, fine=None, max_cycles=30):
     """Heat budget of the periodic cycle of one bed for several mixing schemes.
 
     Parameters
@@ -692,7 +701,12 @@ def heat_budget(case, schemes=tuple(SCHEMES), n=None, fine=2.0, max_cycles=30):
         Names out of ``SCHEMES``: "both", "before the air", "after the air", "none".
     n : int, optional
         Cells. Default: 1 cm per cell, at least 50. The reaction front is 0.1 to 0.2 m long on this page.
-    fine, max_cycles
+    fine : float or (float, float), optional
+        Factor on the time steps, as in ``run_cycles``. Default 2, divided by the bed length in m above 1 m: the steps
+        grow with the front times. At 1 m and below nothing changes. Run on this page: beds of 0.75 to 2 m; a bed of 5 m
+        was run once and takes about three minutes; at 20 bar and the flows of Table 4 the default cells are too few and
+        ``n = 200`` was needed (3 to 4 minutes). The 5 m and 20 bar cases are not run in the notebook.
+    max_cycles : int
         As in ``run_cycles``.
 
     Returns
@@ -705,7 +719,8 @@ def heat_budget(case, schemes=tuple(SCHEMES), n=None, fine=2.0, max_cycles=30):
     ValueError
         For inputs that make no sense, a plateau below the stop temperature, or an unknown scheme.
     RuntimeError
-        When a bed does not repeat within ``max_cycles`` cycles.
+        When a bed does not repeat within ``max_cycles`` cycles, or when the solver stops ("singular matrix", "did
+        not converge"): use a larger ``n``.
     """
     for s in schemes:
         if s not in SCHEMES:
@@ -713,7 +728,14 @@ def heat_budget(case, schemes=tuple(SCHEMES), n=None, fine=2.0, max_cycles=30):
     hand = check_case(case)
     n = max(50, int(np.ceil(100 * case.L))) if n is None else n
     beds = [replace(case, mix_before_air=SCHEMES[s][0], mix_after_air=SCHEMES[s][1]) for s in schemes]
-    out = dict(zip(schemes, run_cycles(beds, n, fine, max_cycles=max_cycles)))
+    fine = 2.0 / max(1.0, case.L) if fine is None else fine
+    try:
+        out = dict(zip(schemes, run_cycles(beds, n, fine, max_cycles=max_cycles)))
+    except (np.linalg.LinAlgError, RuntimeError) as err:
+        text = str(err).lower()
+        if not (isinstance(err, np.linalg.LinAlgError) or "singular" in text or "converge" in text):
+            raise
+        raise RuntimeError(f"the solver stopped ({err}): use a larger n (now {n}); n = 200 worked at 20 bar") from err
     if min(q["slip"] for q in out.values()) < -0.01:
         warnings.warn("the reaction front is thinner than the cells: use a larger n", stacklevel=2)
     cold = [s for s, q in out.items() if not q["hot"] > 0]

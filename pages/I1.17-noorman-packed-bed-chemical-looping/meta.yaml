@@ -2,7 +2,7 @@
 # models.yaml is canonical; this file must not contradict it.
 id: I1.17
 slug: noorman-packed-bed-chemical-looping
-title: "After Noorman et al. (2007): the two mixings of a chemical-looping bed work as a pair"
+title: "After Noorman et al. (2007): each of the two mixings of a chemical-looping bed saves a different part of the heat"
 section: I
 status: planned
 tier: T1
@@ -33,7 +33,7 @@ reference_measured:
   note: "Measured breakthrough (Fig. 6), temperature rises (Fig. 8) and front velocities (p. 97) of single half cycles."
 
 pymrm_min_version: "3.4.1"
-runtime_seconds: 278
+runtime_seconds: 289
 modules: [studies.py]
 datasets:
   - noorman-2007-figs.csv

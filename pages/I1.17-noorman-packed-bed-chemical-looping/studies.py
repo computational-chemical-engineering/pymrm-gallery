@@ -167,12 +167,15 @@ def reduction_from(T0, change=None, rate="Fig. 16", n=200, fine=0.5):
     return float(u[:, 2].mean()), c.L - x9
 
 
-def jacobian_check(air, limiter="vanleer", steps=30, n=100, eps=1e-7, slope=1e-4, scale=1.0):
+def jacobian_check(air, limiter="vanleer", steps=30, n=100, eps=1e-7, slope=1e-4, scale=1.0, eps_jac=1e-6):
     """The Jacobian against central differences, entry by entry, on a state in the middle of a half cycle.
 
     Returns the verdict of ``pymrm.checks.check_jacobian`` (random directions), the largest difference over all
     entries, the same over the energy rows of cells whose temperature differs by more than ``slope`` (in 100 K) from
     each neighbour that the limiter reads, and the number of such cells. ``scale`` multiplies the Jacobian (a defect).
+    ``eps_jac`` is the step of the numerical Jacobian of the residual (``NumJac``). Also returned: the size ``entry`` of
+    the entry at the largest difference, its ``field`` (0 gas, 1 temperature, 2 oxide) and the oxidised fraction
+    ``X_cell`` of its cell.
     """
     from pymrm import checks
     c = M.make("P", "measured")
@@ -184,6 +187,7 @@ def jacobian_check(air, limiter="vanleer", steps=30, n=100, eps=1e-7, slope=1e-4
     E, X = 0.99 * b.enthalpy(u[..., 1], u[..., 2]), u[..., 2]
     b = M.Beds([replace(c, limiter=limiter)], n)
     b.gas(air)
+    b.op = {**b.op, "jac": M.mrm.NumJac((1, n, 3), eps_jac=eps_jac)}
 
     def fun(v):
         g, J = b._residual(v, E, X, np.ones((1, 1)))
@@ -200,8 +204,9 @@ def jacobian_check(air, limiter="vanleer", steps=30, n=100, eps=1e-7, slope=1e-4
     jump = np.abs(np.diff(np.concatenate([[0.0], u[0, :, 1]])))
     steep = np.array([jump[max(i - 1, 0):i + 2].min() > slope for i in range(n)])
     steep[0] = False
+    i, j = np.unravel_index(np.abs(J - D).argmax(), J.shape)
     return dict(ok=bool(checks.check_jacobian(fun, v)["ok"]), all=float(gap.max()), steep=float(gap[steep].max()),
-                cells=int(steep.sum()))
+                cells=int(steep.sum()), entry=float(abs(J[i, j])), field=int(j % 3), X_cell=float(u[0, j // 3, 2]))
 
 
 # --- the measured breakthrough of 2010 ---------------------------------------------------------------------------
@@ -366,7 +371,43 @@ def read_scan(table):
         s = g.set_index("scheme")["share"]
         gain = s["both"] - s["none"]
         one = {a: s[a] - s["none"] for a in ("before the air", "after the air")}
+        prod, cool = g.set_index("scheme")["products"], g.set_index("scheme")["cooler"]
         out[change, heat, rate] = dict(gain=gain, before=one["before the air"], after=one["after the air"],
                                        fraction=max(one.values()) / gain, after_fraction=one["after the air"] / gain,
-                                       margin=gain - max(one.values()))
+                                       margin=gain - max(one.values()),
+                                       products_after=prod["after the air"] / prod["none"],
+                                       products_before=prod["before the air"] / prod["none"],
+                                       cooler_before=cool["before the air"] - cool["none"])
     return out
+
+
+def additivity(g):
+    """Sum of the two single gains over the gain of both mixings, per set (``g`` from ``gains``)."""
+    return {p: (v["before the air"] + v["after the air"]) / v["both"] for p, v in g.items()}
+
+
+def outlet_records(B, schemes=("before the air", "none"), n=100, fine=2.0):
+    """The last cycle of the beds ``schemes`` of every set in ``B``, with outlet records; a dict by key."""
+    keys = [(*p, s) for p in pairs(B) for s in schemes]
+    return dict(zip(keys, M.run_cycles(cases(keys=keys), n, fine, start=[B[k]["state"] for k in keys], cycles=1, keep=True)))
+
+
+def plateau_wait(record, T_stop=1200.0, band=10.0):
+    """Seconds from the passage of the reaction front to an even outlet temperature, in the air period.
+
+    The front passes when the outlet temperature rises through ``T_stop``; the hot period lasts until it falls below
+    ``T_stop`` again; the outlet is even when it comes within ``band`` K of the highest temperature of that hot period.
+    """
+    t, T = np.asarray(record[0], float), np.asarray(record[1], float)
+    up = np.flatnonzero((T[:-1] < T_stop) & (T[1:] >= T_stop))
+    if not up.size:
+        return float("nan")
+    i = up[0]
+    t1 = t[i] + (T_stop - T[i]) / (T[i + 1] - T[i]) * (t[i + 1] - t[i])
+    down = np.flatnonzero(T[i + 1:] < T_stop)
+    end = i + 1 + (down[0] if down.size else T.size - i - 1)
+    hot = np.arange(i + 1, end)
+    level = T[hot].max() - band
+    k = hot[np.flatnonzero(T[hot] >= level)[0]]
+    t2 = t[k - 1] + (level - T[k - 1]) / (T[k] - T[k - 1]) * (t[k] - t[k - 1])
+    return float(t2 - t1)
