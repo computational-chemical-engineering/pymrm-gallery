@@ -364,9 +364,12 @@ def hand_rule(bed, adsorbed_heat=True, voids=True, check=False):
     if check and bed.k_CO2 * t < RATE_TESTED:
         warnings.warn(f"k_CO2 t = {bed.k_CO2 * t:.0f} is below the {RATE_TESTED:g} of the tested conditions: the rule leaves out the "
                       "uptake rate, and the time can be far too late in a short bed or at a high flow", stacklevel=2)
+    if check and bed.L < SHORTEST:
+        warnings.warn(f"the bed is shorter than {SHORTEST:g} m: dispersion widens the front, and the time can be more than 10 % late", stacklevel=2)
     return {"T2": T2, "q2": q, "t": t}
 
 
+SHORTEST = 0.6                # m, shortest bed for which the rule was compared with the column
 RATE_TESTED = 28.0            # smallest k_CO2 t of the 24 conditions, rounded down
 
 

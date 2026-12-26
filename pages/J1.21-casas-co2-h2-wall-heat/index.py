@@ -31,12 +31,12 @@
 # a column of 2.5 cm whose metal, tube and heating jacket together, can store far more heat than the carbon. **In their
 # column model, with the wall coefficient and the flow fitted by this page to the measured temperatures of one run, the
 # same clean bed without its metal keeps its heat and lets CO2 through after about 0.64 of the time (equal parts CO2 and
-# H2, 15 bar, 25 °C); refits with other constants and no worse overall score against all 21 runs gave between 0.52 and
-# 0.70, which is what was tried and not an error margin.** The ratio belongs to this column: a longer bed, another flow or
-# less metal changes it. For the first pass through a wide clean bed at feed temperature use the CO2 held per kg in the bed
-# that keeps its heat: in the model it changes by less than 5 % from 1.2 to 5 m at the gas velocity of the lab column, and
-# it is lower in a shorter or faster bed. No wide bed was measured, and the bed of a pressure swing cycle starts warm and
-# partly loaded and needs a cycle model.
+# H2, 15 bar, 25 °C); refits with other constants that follow all 21 runs no worse by the page's score (arrival times,
+# highest readings and cooling together) gave between 0.52 and 0.70, which is what was tried and not an error margin.**
+# The ratio belongs to this column: a longer bed, another flow or less metal changes it. For the first pass through a wide
+# clean bed at feed temperature use the CO2 held per kg in the bed that keeps its heat: in the model it changes by less than 5 % from 1.2 to 5 m (25 to 75 % CO2, 15 bar, 25 °C) at the
+# gas velocity of the lab column, and it is lower in a shorter or faster bed. No wide bed was
+# measured, and the bed of a pressure swing cycle starts warm and partly loaded and needs a cycle model.
 #
 # To fit the model on the lab column and then set the heat transfer to the wall to zero is the authors' own route to a
 # large bed (2013, p. 186), and they state that size and velocity change the times of their adiabatic cycle and not its
@@ -698,8 +698,8 @@ B["score_dH20_excess"] = SC["dH 20"]["score"] / SC["base"]["score"]
 say("The <<refit_count:d>> versions that score no worse than the base give ratios of <<refit_min:.3f>> to <<refit_max:.3f>>. They change one or two constants, and the ends depend on how far the constants are moved, "
     "so this is what was tried and not a confidence interval. At the lower end (C_s 600) the arrivals (<<a6:.1f>> against <<a0:.1f>> %) and the highest readings (<<p6:.1f>> against <<p0:.1f>> K) are followed less well than in the base and the cooling better "
     "(<<c6:.1f>> against <<c0:.1f>> K). The 21 runs do not single out one version. "
-    "The four live scores agree with the offline ones within <<g:.1f>> %. A heat of 20 kJ/mol gives <<refit_dH_20:.3f>>, but its score is <<score_dH20_excess:.2f>> times that of the base. "
-    "The changes are not of equal size; the table ranks no causes.", g=100 * B["score_live_gap"],
+    "For the base and for 20 kJ/mol the live score agrees with that of the second code within <<g:.1f>> %; the other two offline scores come from the model of this page. A heat of 20 kJ/mol gives <<refit_dH_20:.3f>>, but its score is <<score_dH20_excess:.2f>> times that of the base. "
+    "The changes are not of equal size; the table ranks no causes.", g=100 * max(abs(SC[k]["score"] / refit_scores.score[k] - 1) for k in ("base", "dH 20")),
     **{f"{n}{i}": refit_scores.loc[k, c] for n, c in (("a", "arrival_rms_pct"), ("p", "peak_rms_K"), ("c", "tail_rms_K")) for i, k in ((0, "base"), (6, "Cs 600"))})
 say("The base of this table and the first line of R1 are two fits of the same model: <<refit_base:.3f>> and <<ratio_ref:.3f>>.")
 
@@ -1132,7 +1132,7 @@ print(f"\n{len(ROWS)} rows; {len(_caught)} of {len(claims.metrics)} claims are f
 #   for a wide bed (`model.breakthrough` with `hL = 0`, or `model.hand_rule`). In this model that loading barely changes from 1.2 to 5 m and between one and two times the flow; at five times the flow or in a shorter bed it is lower (R5). The time ratio of the lab column does not carry over.
 # - **Measuring.** In this model a faster or a wider lab column is nearer to the bed without a wall. Outside insulation changes the time little: the metal itself takes the heat.
 # - **`breakthrough(bed)`** takes a `Bed` (sizes, feed fraction, pressure in Pa, flow in m³/s at the pressure and temperature of the column, `hL` and metal, or `hL = 0`) and returns time, loading, pure H2 and highest temperature. **`hand_rule(bed, check=True)`** returns the plateau temperature, the loading and the time. Both are run below on a new case.
-#   They raise on a wrong input, outside the range of the isotherm data and when a run ends before breakthrough; `hand_rule` warns outside the tested conditions and for a bed that is too short or too fast for it.
+#   They raise on a wrong input, outside the range of the isotherm data and when a run ends before breakthrough; `hand_rule` warns outside the tested feeds, temperatures and pressures, when $k_{CO_2}t$ is below 28, and for a bed shorter than 0.6 m, where dispersion makes the rule later still.
 # - **For your own column** set `Ro` and `Cw` to your own metal and fit `hL` to two or more thermocouples: the ratio depends on both. The paper says that "these parameters have to be
 #   estimated from experiments carried out in the range of conditions (geometry, flows, etc.) of interest" (p. 152). The first line below gives the ratio for a plain steel tube of 2 mm.
 # - **What the page does not know:** another adsorbent (change `SIPS`, the heats and `Cs` together), water in the gas, a cycle, temperature profiles over the radius, pressure drop.
@@ -1158,6 +1158,7 @@ for text, call in (("feed fraction 1", lambda: M.breakthrough(replace(new, y=1.0
                    ("run of 100 s", lambda: M.breakthrough(new, n=50, t_end=100.0)), ("4 % CO2, hand rule", lambda: M.hand_rule(replace(new, y=0.04), check=True)),
                    ("15 % CO2, hand rule", lambda: M.hand_rule(replace(new, y=0.15), check=True)),
                    ("0.3 m, 40 cm3/s", lambda: M.hand_rule(replace(new, L=0.3, Q=4e-5), check=True)),
+                   ("0.1 m, 1 cm3/s", lambda: M.hand_rule(M.ref_bed(45.0, 0.25, 15.0, L=0.1, Q=1e-6, hL=0.0), check=True)),
                    ("120 C, no wall", lambda: M.breakthrough(replace(new, T0=393.15, hL=0.0), n=50))):
     with warnings.catch_warnings(record=True) as w:
         warnings.simplefilter("always")
@@ -1178,7 +1179,7 @@ for L_, p_ in ((0.62, 15.0), (0.95, 35.0)):
     _late.append(100 * (h_["t"] / t_ - 1))
     print(f"  {L_} m, {p_:.0f} bar: rule {h_['t']:.0f} s, column {t_:.0f} s, late {_late[-1]:.1f} %, " + (f"warns: {w_[0].message}" if w_ else "no message"))
 _all = [*L24, *LL.values(), B["hand_late_u2"], B["hand_late_u5"], *_late]
-say("Inside the tested conditions a lean, warm feed in a short bed can still be about <<x:.0f>> % late." + (" In every case tried the rule was late, so do not run up to its time." if min(_all) > 0 else ""), x=max(_late))
+say("Without a warning the rule can still be about <<x:.0f>> % late, for a lean, warm feed in a bed of about 0.6 m." + (" In the cases compared above it was late every time, so do not run up to its time." if min(_all) > 0 else ""), x=max(_late))
 B_REUSE = 100 * (c["t"] / b["t"] - 1)
 assert 0 < B_REUSE < 8 and msg != "no message"
 print(f"\nrun time (here {time.time() - T_START:.0f} s; " + ", ".join(f"{k} {v:.0f}" for k, v in TIMES.items()) + ")")

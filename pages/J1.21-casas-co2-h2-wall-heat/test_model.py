@@ -54,8 +54,8 @@ def test_wrong_inputs_raise():
 
 def test_hand_rule_warns_outside_tested_conditions():
     """Lean, rich and warm beds are outside the 24 tested conditions: the rule still returns its time and says so."""
-    for other in (dict(y=0.04), dict(y=0.9), dict(warm=20.0)):
-        with pytest.warns(UserWarning, match="outside the 24 tested"):
+    for other in (dict(y=0.04), dict(y=0.9), dict(warm=20.0), dict(L=0.1, Q=1e-6)):
+        with pytest.warns(UserWarning, match="outside the 24 tested|shorter than"):
             M.hand_rule(replace(M.Bed(), **other), check=True)
 
 
