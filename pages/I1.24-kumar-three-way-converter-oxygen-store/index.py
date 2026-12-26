@@ -16,26 +16,29 @@
 
 # %% [markdown]
 # ---
-# title: "Kumar et al. (2012): how long a three-way converter holds back the fuel, and why the fitness of a model does not show it"
-# description: "A three-way catalytic converter holds unburned fuel back for some seconds with oxygen stored in ceria. The page rebuilds the one-cell model of Kumar et al. and compares the time until a small part of the fuel passes: seconds in the gas measured behind a car, less than one second in the calculated curves, at a fitness of about 0.9."
+# title: "Kumar et al. (2012): a three-way converter with an oxygen store, and the time until the first reductant passes"
+# description: "A three-way catalytic converter holds unburned fuel back for some seconds with oxygen stored in ceria. The page rebuilds the one-cell model of Kumar et al. and compares the time until a small part of the fuel passes: seconds in the gas measured behind a car, less than one second in the calculated curves, whose main rise comes within a few seconds of the measured one."
 # categories: [sec:I, struct:S4, struct:S5, struct:S7, tier:T2, data:tier4]
 # date: 2026-12-26
 # ---
 #
-# # Kumar et al. (2012): how long a three-way converter holds back the fuel, and why the fitness of a model does not show it
+# # Kumar et al. (2012): a three-way converter with an oxygen store, and the time until the first reductant passes
 #
 # **Catalog ID:** `I1.24` · **Structures:** `S4`, `S5`, `S7` · **Tier:** T2
 #
 # A three-way catalytic converter burns the unburned fuel and carbon monoxide of a petrol engine (together: the reductant) partly
 # with oxygen that it stores in ceria, so it can hold the reductant back for some seconds when the mixture turns rich, that is, short
-# of air. **In the measurements of Kumar et al. (2012) at 30 mph, 2 % of the reductant (a limit chosen here) passes 21 s after the
-# step to rich gas with a fresh catalyst and about 6 s after it with an aged one, while the calculated curves of the paper, with a
-# fitness (one minus the mean deviation of the conversion) of 0.88 and 0.89, pass it within the first second. Ten of the same mixed
-# cells in series with the same constants give 14 and 3 s, and one cell with a ten times faster reduction of the ceria and no
-# diffusion resistance in the washcoat, the porous layer that holds the catalyst, gives 19 and 5 s, both at a fitness lower by at
-# most 0.02. So choose and fit a converter model for a fuel controller on the time to the slip limit, not on the mean deviation of
-# the conversion alone.** This holds for the rich side: after the step to lean gas, 5 % of the oxygen passes later in all these variants
-# than in the measurements.
+# of air. **Kumar et al. (2012) measured the gas behind such a converter in three warm runs of one car and calculated it with a model
+# of one mixed cell, in which the main rise of the reductant comes within a few seconds of the measured one. The first 2 % of the
+# reductant (a limit chosen here) passes 21, 6 and 5 s after the step to rich gas in the measurements (fresh catalyst, aged catalyst,
+# aged catalyst at idle) and within the first second in the calculated curves. Ten such cells in series, a refinement that the paper
+# proposes (its own rule gives many more cells), give 14, 3 and 5 s with the same constants and at nearly the same fitness, the paper's
+# measure of overall agreement (one minus the root-mean-square deviation of the conversion). So, for the rich side, a model that has to
+# tell when the first reductant passes should be compared with a measured time to the slip limit as well as by its fitness.**
+#
+# The calculated times of the cells use a gas velocity that the page reads from the paper's calculated curves, because it was not found
+# in print; with 10 % less or more of it ten cells pass 2 % after 16 and 13 s in the fresh-catalyst run (Results, 1). After the step to
+# lean gas, 5 % of the oxidant passes later in all these variants than in the measurements.
 
 # %%
 # Bootstrap: the pymrm this page was checked with, and the gallery files it was
@@ -64,6 +67,7 @@ setup(PAGE, PYMRM, GALLERY_REF);  # the semicolon stops the cell echoing the pat
 # %%
 # Imports. pymrm (in model.py): ConvFluxTVD, construct_div, NumJac, newton, clip_approach.
 # scipy (in model.py): Radau for the second route, bounded searches, the fit of the analyser lag.
+import functools
 import re
 import time
 import warnings
@@ -103,12 +107,13 @@ def table(head, rows):
 
 
 # %% [markdown]
-# **Where the opening comes from.** The third record of the paper, the aged catalyst with the engine at idle, stands beside the two
-# others in the first table of the Results, with every variant and with limits of 1, 2, 3 and 5 %. The limit matters: at 5 % the
+# **Where the opening comes from.** The three records stand in the first table of the Results, with every variant and with limits of 1, 2,
+# 3 and 5 %. The fitness of the variants there is lower than that of the printed cell by at most 0.02. The limit matters: at 5 % the
 # paper's curve for the fresh catalyst also needs 13 to 15 s, against 21 to 22 s in the measurements; for the aged catalyst it
-# passes 5 % within the first second too. At 1 % the cell with faster ceria loses its advantage for the aged catalyst. Short spikes in the
-# signal of the aged catalyst at 30 mph are not counted; the first of them would give 4 s instead of 6 (Results, 1). The measured times need no gas velocity. The calculated ones do; the paper does not print
-# it, and the page reads it from the paper's own calculated curves.
+# passes 5 % within the first second too. The cell with "faster ceria" (a ten times faster reduction of the ceria and no diffusion
+# resistance in the washcoat, defined with the variants below) loses its advantage at 1 % for the aged catalyst. Short spikes in the
+# signal of the aged catalyst at 30 mph are not counted; the first of them would give 4 s instead of 6 (Results, 1). The measured times
+# need no gas velocity. The calculated ones do; the paper does not print it, and the page reads it from the paper's own calculated curves.
 #
 # **What is the paper's.** One cell with one averaged oxidation state is a choice that Kumar et al. make and discuss: the state "will
 # be a function of axial coordinates" in an actual system, and one averaged value is "more meaningful for decision making" (pp.
@@ -131,9 +136,13 @@ def table(head, rows):
 #
 # **How the paper judges the model.** By its fitness (Eqs. 24 to 28, p. 378): one minus the root-mean-square deviation of the
 # conversion, averaged over reductant and oxidant. They print 0.88 for the fresh ("green") catalyst at 30 mph, 0.89 for the aged one at the same
-# speed and 0.92 for the aged one at idle, and write that the model "predicts breakthrough accurately" (p. 379). They also say what
-# the measure weighs: "we define the error based on instantaneous emissions, which is more stringent compared to error computed based
-# on the cumulative emissions since most of the error occurs during the transient delay" (p. 379).
+# speed and 0.92 for the aged one at idle. By breakthrough they mean the main transition, the "difference in transition" between the feed and the outlet curve (p. 379). Of
+# that they write that the model "predicts breakthrough accurately" (p. 379) and "correctly predicts the breakthrough delays as well as
+# emissions" (p. 382): the outlet reaches 35 % of the feed after 21.5, 7.5 and 13.1 s in the calculated curves of Figs. 6, 8 and 9 and
+# after 25.0, 8.7 and 11.3 s in the measurements. For a driving cycle they add that after the cold start the model "is conservative and
+# predicts slightly higher emissions as compared to actual" (p. 383). They also say what the measure weighs: "we define the error based on instantaneous emissions, which is more stringent compared to error computed based
+# on the cumulative emissions since most of the error occurs during the transient delay" (p. 379). The paper minimises the total error
+# of Eq. 24, the mean of the deviations of reductant and oxidant, to find its rate constants (p. 378).
 #
 # **What this page asks.** A controller that has to keep the reductant in needs to know when the first part of it passes. That is an
 # early event with a small deviation of the conversion, so the page reads it separately: the *time to the slip limit*. *Slip* is the
@@ -413,8 +422,12 @@ def run_variants(changes, n, limiter=upwind, records=COARSE):
 
 ONE_CELL = {"one cell": {}, "one cell, faster ceria": FAST_CERIA, "one cell, fitted on the fitness": searched_constants(),
             "Eq. 8 without its 2": {"per_o2": 1.0}, "0.7 of the store": {"capacity": 0.7}}
+# the single changes of the faster ceria are read in the first 60 s after the first rich step only
+ALONE_CHANGES = {"one cell, faster reduction only": {"f3": 10.0}, "one cell, no washcoat resistance only": {"resist": 0.0},
+                 "one cell, reduction 100 times faster": {"f3": 100.0}}
+FIRST_60 = {key: COARSE[key].until(RICH_STEP[key][0] + 60.0) for key in REC}
 RUN, COUNT = {}, []
-for n, limiter, records, changes in ((1, upwind, COARSE, ONE_CELL), (3, upwind, COARSE, {"3 cells": {}}), (5, upwind, COARSE, {"5 cells": {}}),
+for n, limiter, records, changes in ((1, upwind, COARSE, ONE_CELL), (1, upwind, FIRST_60, ALONE_CHANGES), (3, upwind, COARSE, {"3 cells": {}}), (5, upwind, COARSE, {"5 cells": {}}),
                                      (10, upwind, COARSE, {"10 cells": {}}), (40, minmod, SLOW, {"channel": {}})):
     runs, conv = run_variants(changes, n, limiter, records)
     RUN |= runs
@@ -442,6 +455,7 @@ LIMITS = (0.01, 0.02, 0.03, 0.05)
 MAIN_RISE = 0.35 - 1e-9          # just below the level that ends the search
 
 
+@functools.lru_cache(maxsize=None)     # the runs in ``RUN`` that it reads do not change after they are made
 def time_to(label, key, limit=0.02, side="A", back=None, lag=None, hold=None):
     """Time to a slip limit of a curve in ``RUN``, after a rich step (side A) or the long lean step (side O).
 
@@ -467,6 +481,8 @@ def fit_of(label, key, lag=None, basis="conversion"):
 CURVES = ["measured gas", "paper's curve"] + VARIANTS
 TIME = {(c, key, q): time_to(c, key, q) for c in CURVES for key in STEPS for q in (*LIMITS, MAIN_RISE)}
 FIT = {(c, key): fit_of(c, key) for c in CURVES[1:] for key in REC}
+ALONE = ("one cell, faster reduction only", "one cell, no washcoat resistance only", "one cell, reduction 100 times faster")
+TIME |= {(c, key, 0.02): time_to(c, key) for c in ALONE for key in REC}
 rows = []
 for key in STEPS:
     for c in CURVES:
@@ -504,15 +520,19 @@ say("**Reading the table.** After the first step of Fig. 6 the paper's curve pas
     p6=TIME["paper's curve", "Fig. 6", 0.02], g6=TIME["measured gas", "Fig. 6", 0.02], p8=TIME["paper's curve", "Fig. 8", 0.02], g8=TIME["measured gas", "Fig. 8", 0.02],
     p9=TIME["paper's curve", "Fig. 9", 0.02], g9=TIME["measured gas", "Fig. 9", 0.02], q6=TIME["paper's curve", "Fig. 6", 0.05], q6b=TIME["paper's curve", "Fig. 6, second step", 0.05],
     h6=TIME["measured gas", "Fig. 6", 0.05], h6b=TIME["measured gas", "Fig. 6, second step", 0.05], m6=TIME["measured gas", "Fig. 6", MAIN_RISE], m8=TIME["measured gas", "Fig. 8", MAIN_RISE])
-say("**Two changes bring the seconds back.** With 3, 5 and 10 cells and the channel the time to 2 % grows step by step; one cell with faster ceria does as much or more "
+say("**More cells, or two changes in one cell.** With 3, 5 and 10 cells and the channel the time to 2 % grows step by step; one cell with faster ceria does as much or more "
     "at 2, 3 and 5 %. At 1 % it is different for the aged catalyst: that cell passes 1 % after <<f8:.1f>> and <<f9:.1f>> s, ten cells after <<t8:.1f>> and <<t9:.1f>> s, "
     "the measured gas after <<g8:.1f>> and <<g9:.1f>> s. At idle the channel and the cell with faster ceria pass the limits later than the measured gas, at 5 % after <<c5:.1f>> and <<r5:.1f>> against <<m5:.1f>> s. "
     "The paper's rule for the number of cells, (1 + Pe)/Pe with the transverse Peclet number (p. 385), gives <<n6>> for Fig. 6 (at 700 K) and <<n9>> for Fig. 9; ten cells are far fewer. So the "
-    "measurement does not single out the averaging along the axis as the cause: a change of the kinetics in one cell does a similar job. The fitness of the variants is "
+    "measurement does not single out the averaging along the axis as the cause: one cell with a faster reduction of the ceria and no diffusion resistance in the washcoat comes as close. "
+    "At a factor of ten it needs both changes: with either one alone 2 % passes about 2 s or less after the first rich step of each record (<<s6:.1f>>, <<s8:.1f>> and <<s9:.1f>> s with the faster reduction alone, "
+    "<<w6:.1f>>, <<w8:.1f>> and <<w9:.1f>> s without the resistance alone, in Figs. 6, 8 and 9); a reduction a hundred times faster does as much without the other change "
+    "(<<h6:.1f>>, <<h8:.1f>> and <<h9:.1f>> s, against <<ga6:.1f>>, <<ga8:.1f>> and <<ga9:.1f>> s measured). The fitness of the variants is "
     "lower than that of the printed cell by at most <<l6:.3f>>, <<l8:.3f>> and <<l9:.3f>> in Figs. 6, 8 and 9.",
     f8=TIME["one cell, faster ceria", "Fig. 8", 0.01], f9=TIME["one cell, faster ceria", "Fig. 9", 0.01], t8=TIME["10 cells", "Fig. 8", 0.01], t9=TIME["10 cells", "Fig. 9", 0.01],
     g8=TIME["measured gas", "Fig. 8", 0.01], g9=TIME["measured gas", "Fig. 9", 0.01], c5=TIME["channel", "Fig. 9", 0.05], r5=TIME["one cell, faster ceria", "Fig. 9", 0.05], m5=TIME["measured gas", "Fig. 9", 0.05],
-    n6=M.cells_by_paper_rule(700.0, REC["Fig. 6"].u)[0], n9=M.cells_by_paper_rule(631.8, REC["Fig. 9"].u)[0], l6=loss["Fig. 6"], l8=loss["Fig. 8"], l9=loss["Fig. 9"])
+    n6=M.cells_by_paper_rule(700.0, REC["Fig. 6"].u)[0], n9=M.cells_by_paper_rule(631.8, REC["Fig. 9"].u)[0], l6=loss["Fig. 6"], l8=loss["Fig. 8"], l9=loss["Fig. 9"],
+    **{f"{n}{k[-1]}": TIME[c, k, 0.02] for n, c in (("s", ALONE[0]), ("w", ALONE[1]), ("h", ALONE[2]), ("ga", "measured gas")) for k in REC})
 
 # %% [markdown]
 # **What the choices of the page do to the measured times.** The background matters where the limit is close to it: at 1 % the aged
@@ -539,11 +559,23 @@ def spikes(limit=0.02, hold=0.1, back=1.0):
             "lean_peak_8": float(100 * share[r.t < x - 1].max()), "longest": 0.1 * max((len(run) for run in "".join("x" if v else " " for v in lean).split()), default=0)}
 
 
-SPIKE = spikes()
+def raw_spikes(limit=0.02):
+    """Fig. 8: highest point of the digitised curve in the lean gas before the step (% of the later feed) and the longest stretch above the limit, s."""
+    r, x = REC["Fig. 8"], STEPS["Fig. 8"]
+    t, y = M.curve(FIG["fig8b-reductant"], "meas")
+    m = t < x - 1
+    share = (1e-6 * y[m] - BACK_A["Fig. 8"]) / M.feed_level(r.t, r.feed_A, x)
+    fine = np.arange(t[m][0], t[m][-1], 0.005)
+    above = np.interp(fine, t[m], share) > limit
+    return float(100 * share.max()), 0.005 * max(len(run) for run in "".join("x" if v else " " for v in above).split())
+
+
+SPIKE, RAW_SPIKE = spikes(), raw_spikes()
 say("**Spikes in Fig. 8.** The measured reductant of this run has short spikes. In the lean gas before the step, <<n>> of them pass 2 % of the later feed, up to <<p:.1f>> %, for <<w:.1f>> s or less, although no reductant should "
     "break through there. Two more lie on the rise after the step: the signal first touches 2 % after <<t:.1f>> s and falls back. The page takes them as disturbances of the signal and counts the last crossing, <<g:.1f>> s. "
-    "Counted from the first touch, the time is shorter, but still far above that of the paper's curve (<<c:.1f>> s).",
-    n=SPIKE["lean_spikes_8"], p=SPIKE["lean_peak_8"], w=SPIKE["longest"], t=SPIKE["touch_8"], g=TIME["measured gas", "Fig. 8", 0.02], c=TIME["paper's curve", "Fig. 8", 0.02])
+    "Counted from the first touch, the time is shorter, but still far above that of the paper's curve (<<c:.1f>> s). "
+    "The page works on a grid of 0.1 s, which clips the spikes; the points of the digitised curve itself reach <<rp:.2f>> % and none of the spikes lasts longer than <<rw:.2f>> s.",
+    rp=RAW_SPIKE[0], rw=RAW_SPIKE[1], n=SPIKE["lean_spikes_8"], p=SPIKE["lean_peak_8"], w=SPIKE["longest"], t=SPIKE["touch_8"], g=TIME["measured gas", "Fig. 8", 0.02], c=TIME["paper's curve", "Fig. 8", 0.02])
 
 
 # %% [markdown]
@@ -577,13 +609,14 @@ def pulse_time_numbers(put=None, pulses=SHORT_PULSES):
 
 PT = pulse_time_numbers()
 say("In all <<n>> pulses the paper's curve and the rebuilt cell pass 2 % within <<c:.1f>> s and the measured gas after <<g:.1f>> s at the earliest, or not at all. So the finding of the long steps also holds here.",
-    n=len(SHORT_PULSES), c=np.ceil(10 * max(PT["pulse_time_paper_max"], PT["pulse_time_one_max"])) / 10, g=np.floor(10 * PT["pulse_time_gas_min"]) / 10)
+    n=len(SHORT_PULSES), c=np.ceil(10 * max(PT["pulse_time_paper_max"], PT["pulse_time_one_max"])) / 10, g=PT["pulse_time_gas_min"])
 
 # %% [markdown]
 # **The analysers.** Could a slow analyser produce the delay? Fig. 3 of the paper answers this for one signal. It shows the total carbon
 # at the inlet and the exit of the brick. Carbon passes through, so the exit curve against the inlet curve is what the gas lines and
-# analysers add. The paper does not say which run it is; its steps fall at the times of Fig. 8, so the page takes it as that run (inferred).
-# CO, hydrocarbons and hydrogen have their own instruments, and the lag of hydrogen is not in Fig. 3.
+# analysers add. The paper does not say which run it is; its record starts and ends where that of Fig. 8 does and its steps fall at the times of
+# Fig. 8, so the page takes it as that run (inferred). Total carbon is mostly CO$_2$, measured by the same set of analysers as CO and
+# hydrocarbons (Fig. 4); hydrogen has a mass spectrometer, and its lag is not in Fig. 3.
 
 # %%
 def carbon_response(extra_lag=0.0):
@@ -601,12 +634,70 @@ LAG = 0.7                      # s, the rounded lag of Fig. 3, applied to calcul
 match3 = max(abs(a - b) for a, b in zip(CARBON["steps"], RICH_STEP["Fig. 8"]))
 lag_time = {(c, key): time_to(c, key, lag=LAG) for c in CURVES[1:] for key in REC}
 lag_fit = {(c, key): fit_of(c, key, LAG) for c in CURVES[1:] for key in REC}
-say("The steps of Fig. 3 agree with those of Fig. 8 within <<m:.2f>> s. Its exit signal crosses the middle by <<b:.2f>> s or less after the inlet signal when the carbon rises and "
+say("The record of Fig. 3 runs from <<t0:.1f>> to <<t1:.1f>> s and that of Fig. 8 from <<r0:.1f>> to <<r1:.1f>> s, and the steps of Fig. 3 agree with those of Fig. 8 within <<m:.2f>> s. Its exit signal crosses the middle by <<b:.2f>> s or less after the inlet signal when the carbon rises and "
     "by <<d:.2f>> s or less when it falls; as one first-order response the lag is <<lag:.2f>> s with a delay of <<delay:.1f>> s. That is short against the measured times. "
     "The table gives the calculated curves as such an analyser would show them.",
+    t0=FIG["fig3-carbon"].x.min(), t1=FIG["fig3-carbon"].x.max(), r0=REC["Fig. 8"].t[0], r1=REC["Fig. 8"].t[-1],
     m=np.ceil(100 * match3) / 100, b=np.ceil(100 * max(CARBON["rise"])) / 100, d=np.ceil(100 * max(CARBON["fall"])) / 100, lag=CARBON["lag"], delay=CARBON["delay"])
 table(["curve"] + [f"{key}: 2 %, s" for key in REC] + [f"with a lag of {LAG} s" for _ in REC] + [f"{key}: fitness with lag" for key in REC],
       [[c] + [f"{time_to(c, key):.1f}" for key in REC] + [f"{lag_time[c, key]:.1f}" for key in REC] + [f"{lag_fit[c, key]:.3f}" for key in REC] for c in CURVES[1:]])
+
+say("With this lag the paper's curve of Fig. 6 passes 2 % after <<v:.1f>> s.", v=lag_time["paper's curve", "Fig. 6"])
+
+
+# %% [markdown]
+# **The gas velocity.** The velocity of each run is not printed, so the page reads it from the paper's calculated curves. The runs below change it by
+# 10 % less and 10 % more for the two variants that hold the reductant back for seconds, until 30 s after the step.
+
+# %%
+def velocity_times(scale=0.10, labels=("10 cells", "one cell, faster ceria")):
+    """Time to 2 % with the gas velocity of each run changed by ``scale`` less and more: {(variant, sign, record): s}."""
+    out = {}
+    for label in labels:
+        n, change = (10, {}) if label == "10 cells" else (1, FAST_CERIA)
+        recs = {(key, sign): replace(COARSE[key], u=COARSE[key].u * (1 + sign * scale)).until(STEPS[key] + 30) for key in REC for sign in (-1, 1)}
+        runs, _ = run_variants({label: change}, n, upwind, recs)
+        for (key, sign), rec in recs.items():
+            run = runs[label, (key, sign)]
+            out[label, sign, key] = M.slip_time(run.t, run.A, np.interp(run.t, rec.t, rec.feed_A), STEPS[key])
+    return out
+
+
+VELOCITY = velocity_times()
+table(["time to 2 %, s", "measured gas", "paper's curve", "10 cells: 10 % less", "printed", "10 % more", "faster ceria: 10 % less", "printed", "10 % more"],
+      [[key, f"{TIME['measured gas', key, 0.02]:.1f}", f"{TIME[CURVES[1], key, 0.02]:.1f}"]
+       + [f"{v:.1f}" for label in ("10 cells", "one cell, faster ceria") for v in (VELOCITY[label, -1, key], TIME[label, key, 0.02], VELOCITY[label, 1, key])] for key in REC])
+say("The velocity of the runs is not printed. With 10 % less or more of it ten cells pass 2 % after <<a6:.1f>> and <<b6:.1f>> s (Fig. 6), <<a8:.1f>> and <<b8:.1f>> s (Fig. 8) and <<a9:.1f>> and <<b9:.1f>> s (Fig. 9), "
+    "and the cell with faster ceria after <<c6:.1f>> and <<d6:.1f>> s, <<c8:.1f>> and <<d8:.1f>> s, and <<c9:.1f>> and <<d9:.1f>> s; the paper's curve stays below one second. At idle the cell with faster ceria passes 2 % "
+    "later than the measured gas by <<e:.2f>> s with the printed velocity and by <<f:.2f>> s with 10 % less of it; with 10 % more of it the difference is <<g:+.2f>> s. The comparison at idle depends on this value.",
+    **{f"{n}{k[-1]}": VELOCITY[c, sign, k] for n, c, sign in (("a", "10 cells", -1), ("b", "10 cells", 1), ("c", "one cell, faster ceria", -1), ("d", "one cell, faster ceria", 1)) for k in REC},
+    e=TIME["one cell, faster ceria", "Fig. 9", 0.02] - TIME["measured gas", "Fig. 9", 0.02], f=VELOCITY["one cell, faster ceria", -1, "Fig. 9"] - TIME["measured gas", "Fig. 9", 0.02],
+    g=VELOCITY["one cell, faster ceria", 1, "Fig. 9"] - TIME["measured gas", "Fig. 9", 0.02])
+
+
+# %% [markdown]
+# **How much the first seconds weigh in the fitness.** The stretch from the step to rich gas to the measured 2 % point is where the page finds the
+# difference. The fitness weighs it as follows.
+
+# %%
+def early_share(at_rise=False):
+    """Share (%) of the squared deviation of the reductant in the paper's curves that lies between the step and the measured 2 % point, and the gain of the fitness
+    when the paper's curve is replaced by the measured gas there. ``at_rise`` puts the stretch of the same length at the main rise."""
+    share, gain = {}, {}
+    for key, r in REC.items():
+        d = ((r.calc_A - r.meas_A) / r.feed_A) ** 2
+        start = STEPS[key] + (TIME["measured gas", key, MAIN_RISE] if at_rise else 0.0)
+        w = (r.t >= start) & (r.t < start + TIME["measured gas", key, 0.02])
+        share[key] = 100 * d[w].sum() / d.sum()
+        gain[key] = M.fitness(r, np.where(w, r.meas_A, r.calc_A), r.calc_O) - M.fitness(r, r.calc_A, r.calc_O)
+    return share, gain
+
+
+EARLY_SHARE, EARLY_GAIN = early_share()
+say("The time from the step to rich gas to the measured 2 % point holds <<a:.1f>>, <<b:.1f>> and <<c:.1f>> % of the squared deviation of the reductant in the paper's curves of Figs. 6, 8 and 9. "
+    "Without that deviation the fitness would be higher by <<d:.3f>> at most.",
+    a=EARLY_SHARE["Fig. 6"], b=EARLY_SHARE["Fig. 8"], c=EARLY_SHARE["Fig. 9"], d=max(EARLY_GAIN.values()))
+
 
 # %% [markdown]
 # ### 2. The lean side
@@ -650,11 +741,13 @@ lean_d, rich_d = further("O"), further("A")
 ox_ratio = {(c, key): OX[c, key, 0.05] / OX["measured gas", key, 0.05] for c in VARIANTS for key in ("Fig. 6", "Fig. 9")}
 say("5 % of the oxidant passes after <<a:.1f>> s (Fig. 6) and <<b:.1f>> s (Fig. 9) in the measurements and after <<lo:.1f>> to <<hi:.1f>> s in the variants, all of which keep the printed rate constant of "
     "reaction 2: at least <<r:.2f>> times as long. In the <<n>> lean pulses the channel is further from the measured slip than one cell in <<k>> and nearer in <<j>>, counting differences "
-    "above <<tie>> % of the feed; in the <<m>> rich pulses it is nearer in <<p>> and further in <<q>>. More cells therefore help on the rich side and not on the lean side. "
+    "above <<tie>> % of the feed; in the <<m>> rich pulses it is nearer in <<p>> and further in <<q>>. In the slip of whole pulses more cells help on the rich side and not on the lean side. "
+    "In the time to 2 % of the oxidant three cells come nearer to the measured gas than one cell, but still pass it later: <<x6:.1f>> s against <<y6:.1f>> s for one cell and <<z6:.1f>> s measured in Fig. 6, <<x9:.1f>> s against <<y9:.1f>> s and <<z9:.1f>> s in Fig. 9. "
     "The slip of the short rich pulses at idle is also not matched by the cell with faster ceria: it passes <<s:.1f>> % in the first of them, the measured gas <<t:.1f>> %.",
     a=OX["measured gas", "Fig. 6", 0.05], b=OX["measured gas", "Fig. 9", 0.05], lo=min(OX[c, k, 0.05] for c in VARIANTS for k in ("Fig. 6", "Fig. 9")),
     hi=max(OX[c, k, 0.05] for c in VARIANTS for k in ("Fig. 6", "Fig. 9")), r=np.floor(100 * min(ox_ratio.values())) / 100, n=len(lean_d), k=int(sum(lean_d > TIE)), j=int(sum(lean_d < -TIE)), tie=TIE,
-    m=len(rich_d), p=int(sum(rich_d < -TIE)), q=int(sum(rich_d > TIE)), s=PULSE["one cell, faster ceria", "A"]["Fig. 9"][0], t=PULSE["measured gas", "A"]["Fig. 9"][0])
+    m=len(rich_d), p=int(sum(rich_d < -TIE)), q=int(sum(rich_d > TIE)),
+    **{f"{n}{k[-1]}": OX[c, k, 0.02] for n, c in (("x", "3 cells"), ("y", "one cell"), ("z", "measured gas")) for k in ("Fig. 6", "Fig. 9")}, s=PULSE["one cell, faster ceria", "A"]["Fig. 9"][0], t=PULSE["measured gas", "A"]["Fig. 9"][0])
 
 # %% [markdown]
 # ### 3. Is the rebuilt cell the paper's?
@@ -744,7 +837,8 @@ plt.show()
 # ### 4. Does the fitness choose the model with the right time?
 #
 # The advice of the opening is tried here. Each variant gets two scores: its fitness, and the deviation of its time to 2 % slip from the
-# measured one. A model chosen on Fig. 6 alone, once by each score, is then used for Figs. 8 and 9.
+# measured one. A model chosen on one record alone, once by each score, is then used for the two others. The text and the claims
+# start from Fig. 6; the table repeats it from each record.
 
 # %%
 def deviation(label, key, limit=0.02):
@@ -767,6 +861,24 @@ say("On Fig. 6 the fitness chooses *<<bf>>* and the time to 2 % chooses *<<bt>>*
     "<<t8:.0f>> and <<t9:+.0f>> %. The choice depends on the limit: at 1 % it falls on *<<c1>>*, at 3 % on *<<c3>>*, at 5 % on *<<c5>>*.",
     bf=BY_FIT, bt=BY_TIME, f8=100 * deviation(BY_FIT, "Fig. 8"), f9=100 * deviation(BY_FIT, "Fig. 9"), t8=100 * deviation(BY_TIME, "Fig. 8"), t9=100 * deviation(BY_TIME, "Fig. 9"),
     c1=chosen(0.01), c3=chosen(0.03), c5=chosen(0.05))
+def by_fit(key):
+    """The variant of the highest fitness in a record."""
+    return max(VARIANTS, key=lambda c: FIT[c, key])
+
+
+def error_in_others(pick, key):
+    """Deviation (%) of a variant's time to 2 % from the measured one in the two records other than ``key``, as a dict."""
+    return {k: 100 * abs(deviation(pick, k)) for k in REC if k != key}
+
+
+PICKS = {key: (chosen(0.02, key), by_fit(key)) for key in REC}
+table(["chosen on", "by the time: variant", "off in the other records, %", "by the fitness: variant", "off in the other records, %"],
+      [[key, PICKS[key][0], ", ".join(f"{k[-1]}: {v:.0f}" for k, v in error_in_others(PICKS[key][0], key).items()),
+        PICKS[key][1], ", ".join(f"{k[-1]}: {v:.0f}" for k, v in error_in_others(PICKS[key][1], key).items())] for key in REC])
+say("The record matters too. Chosen on Fig. 8 the time picks *<<p8>>*; chosen on Fig. 9 it picks *<<p9>>*, which is off by <<a:.0f>> and <<b:.0f>> % in Figs. 6 and 8. "
+    "The fitness picks *<<f>>* on each record, off by <<m:.0f>> % or more in the others.",
+    p8=PICKS["Fig. 8"][0], p9=PICKS["Fig. 9"][0], a=error_in_others(PICKS["Fig. 9"][0], "Fig. 9")["Fig. 6"], b=error_in_others(PICKS["Fig. 9"][0], "Fig. 9")["Fig. 8"],
+    f=" and ".join(dict.fromkeys(v[1] for v in PICKS.values())), m=np.floor(min(v for key in REC for v in error_in_others(PICKS[key][1], key).values())))
 say("**What gets worse.** The fitness goes down by <<l6:.3f>>, <<l8:.3f>> and <<l9:.3f>>. The main rise (35 %) of the cell chosen on the time is further from the measured one than that of the printed cell in <<n>> of the 3 records "
     "(<<w>>): <<a:.1f>> s against <<b:.1f>> s off in Fig. 6. On the lean side it passes 5 % of the oxidant after <<o:.1f>> s in Fig. 6 and <<p:.1f>> s in Fig. 9, later than the printed cell (<<oo:.1f>> and <<pp:.1f>> s) and than the measured gas "
     "(<<g:.1f>> and <<h:.1f>> s). A controller that also has to hold back oxygen or NOx needs a limit for that side as well.",
@@ -795,7 +907,7 @@ def search_scores(label):
 PRINTED_SCORE, SEARCH_SCORE = search_scores("one cell"), search_scores("one cell, fitted on the fitness")
 say("**A fit on the fitness alone.** In the preparation of this page six constants of the one cell (the three rate constants, one activation energy, the washcoat diffusivity and the store) were searched offline for the highest mean fitness of "
     "the three records, with the analyser lag of <<lag>> s; `refit-on-fitness.csv` holds the result. Run through the solver of this page, these constants raise the mean fitness from <<f0:.3f>> to <<f1:.3f>>, while the mean error of the slip before the main rise "
-    "grows from <<e0:.1f>> to <<e1:.1f>> % of the feed. It was a local search from three starting points, so a better set may exist.",
+    "grows from <<e0:.1f>> to <<e1:.1f>> % of the feed. That error is the mean of five absolute differences from the measured gas: the mean slip in the first seconds after the long rich step of each of the three records, and the slip of the last two short pulses of Fig. 6. It was a local search from three starting points, so a better set may exist.",
     lag=LAG, f0=PRINTED_SCORE[0], f1=SEARCH_SCORE[0], e0=PRINTED_SCORE[1], e1=SEARCH_SCORE[1])
 lap("tables and figures")
 
@@ -841,11 +953,32 @@ table(["measured gas", "given off before 2 % slip, mol O$_2$/m³", "in the first
       [[f"{key} ({WHAT[key]})", f"{SPENT[key, True][0]:.0f} to {SPENT[key, False][0]:.0f}", f"{SPENT[key, True][1]:.0f} to {SPENT[key, False][1]:.0f}", f"{FITTED[key]:.0f}",
         " to ".join(f"{100 * (1 - v):.0f} %" for v in sorted((SPENT[key, o][0] / FITTED[key] for o in (False, True)), reverse=True)),
         " to ".join(f"{100 * (1 - v):.0f} %" for v in sorted((SPENT[key, o][0] / SPENT[key, o][1] for o in (False, True)), reverse=True))] for key in REC])
-say("With the printed constants one cell passes 2 % while its store is still full (<<s1:.2f>>), ten cells at <<s10:.2f>>, the channel at <<sc:.2f>>, and the cell with faster ceria at <<sf:.2f>>. So a lower bound on the oxidation state belongs to one "
-    "model with one set of constants and changes with either. In the measurements the answer also depends on what is called the store. Before 2 % slip the catalysts at 30 mph give off as much oxygen as the paper's fitted store holds, or more; "
-    "against what they give off in 60 s, a good part is still there. These amounts need the gas velocity, unlike the times. Two ranges of the table come from a "
-    "steady imbalance (a negative share left means that more came out than the fitted store holds): long after breakthrough the measured gases still show <<lo:.0f>> to <<hi:.0f>> ppm of oxygen that the reductant used and the feed did not bring. The model has neither this offset nor the slow release after breakthrough.",
-    s1=STATE["one cell"][1], s10=STATE["10 cells"][1], sc=STATE["channel"][1], sf=STATE["one cell, faster ceria"][1], lo=min(imbalance.values()), hi=max(imbalance.values()))
+def state_at(label, key, when):
+    """Mean oxidation state of a run at ``when`` s after the rich step of a record."""
+    run = RUN[label, key[:6]]
+    return float(np.interp(STEPS[key] + when, run.t, run.theta))
+
+
+def fos_of_paper(key, when):
+    """The oxidation state of the paper's curve in Fig. 7, ``when`` s after a rich step of Fig. 6."""
+    return float(np.interp(STEPS[key] + when, *M.curve(FIG["fig7-fos"], "calc")))
+
+
+GAS_AT = {key: TIME["measured gas", key, 0.02] for key in STEPS}
+STATE_AT = {(c, key): state_at(c, key, GAS_AT[key]) for c in ("one cell", "10 cells", "one cell, faster ceria") for key in REC}
+table(["mean oxidation state when the measured gas passes 2 %"] + [f"{key} ({WHAT[key]})" for key in REC],
+      [[c] + [f"{STATE_AT[c, key]:.3f}" for key in REC] for c in ("one cell", "10 cells", "one cell, faster ceria")]
+      + [["the paper's curve of Fig. 7", f"{fos_of_paper('Fig. 6', GAS_AT['Fig. 6']):.3f}, {fos_of_paper('Fig. 6, second step', GAS_AT['Fig. 6, second step']):.3f} (two steps)", "", ""]])
+say("With the printed constants one cell passes 2 % while its store is still full (<<s1:.2f>>), ten cells at <<s10:.2f>>, the channel at <<sc:.2f>>, and the cell with faster ceria at <<sf:.2f>>. So a bound that is taken from the slip of a "
+    "model changes with the model. The paper takes it from the curves instead: \"breakthrough occurs when the catalyst is completely reduced or oxidized\" (p. 380), so the oxidation state can be the set point (p. 384). "
+    "For the runs at 30 mph the state is low when the measured gas passes 2 %: <<f1:.2f>> and <<f2:.2f>> in the two long steps of Fig. 7, <<o6:.2f>> in the rebuilt cell in Fig. 6 and <<o8:.2f>> in Fig. 8, and <<t6:.2f>> and <<t8:.2f>> in ten cells. "
+    "At idle (Fig. 9) it is <<o9:.2f>> in one cell and <<t9:.2f>> in ten cells, so a bound read at 30 mph would come too late there. "
+    "In the measurements the answer also depends on what is called the store. Before 2 % slip the catalysts at 30 mph give off as much oxygen as the paper's fitted store holds, or more; "
+    "against what they give off in 60 s, a good part is still there. These amounts need the gas velocity, unlike the times, and the velocity was fitted with that store. Two ranges of the table come from a "
+    "steady imbalance (a negative share left means that more came out than the fitted store holds): long after breakthrough the measured gases still show an imbalance of <<lo:.0f>> to <<hi:.0f>> ppm of oxygen (the reductant that is converted needs more oxygen than the oxidant that is converted supplies); its cause is not known. The model has neither this offset nor the slow release after breakthrough.",
+    s1=STATE["one cell"][1], s10=STATE["10 cells"][1], sc=STATE["channel"][1], sf=STATE["one cell, faster ceria"][1], lo=min(imbalance.values()), hi=max(imbalance.values()),
+    f1=fos_of_paper("Fig. 6", GAS_AT["Fig. 6"]), f2=fos_of_paper("Fig. 6, second step", GAS_AT["Fig. 6, second step"]), o6=STATE_AT["one cell", "Fig. 6"], o8=STATE_AT["one cell", "Fig. 8"],
+    o9=STATE_AT["one cell", "Fig. 9"], t6=STATE_AT["10 cells", "Fig. 6"], t8=STATE_AT["10 cells", "Fig. 8"], t9=STATE_AT["10 cells", "Fig. 9"])
 
 # %% [markdown]
 # ### 6. What moves the result, with the printed constants
@@ -938,7 +1071,7 @@ def jacobian_error(eps_jac=1e-8):
 
 REPEATED = max(f / e for _, _, _, _, e, f, _ in COUNT)
 assert REPEATED < 0.25, "too many repeated time steps"
-say("The two integrators agree within <<g:.2f>> s. The Newton matrix agrees with central differences to below 1e-4 (here <<j:.0e>>). Of the time steps, at most <<r:.1f>> % were repeated as half steps (the channel; for the cells in series <<c>> of <<n>>).",
+say("The two integrators agree within <<g:.2f>> s. Both call the same `local_rates` for the seven balances, so this checks the time integration and not the transcription of the equations. The Newton matrix agrees with central differences to below 1e-4 (here <<j:.0e>>). Of the time steps, at most <<r:.1f>> % were repeated as half steps (the channel; for the cells in series <<c>> of <<n>>).",
     g=np.ceil(100 * radau_gap()) / 100, j=jacobian_error(), r=np.ceil(1000 * REPEATED) / 10,
     c=sum(f for n, _, _, _, _, f, _ in COUNT if n <= 10), n=sum(e for n, _, _, _, e, _, _ in COUNT if n <= 10))
 lap("validation")
@@ -982,6 +1115,45 @@ def five_percent(put=None, limit=0.05):
     return {"t5_paper_6": v[0], "t5_paper_6_second": v[1], "t5_gas_6": w[0], "t5_gas_6_second": w[1]}
 
 
+def extra_numbers(put=None, limit=0.02, back=None, rise_at=MAIN_RISE):
+    """Times of the channel, the single changes of the faster ceria, the main rise, and the oxidation state when the measured gas passes the limit."""
+    L = (put or {}).get
+    gas, paper, one, ten, chan = (L(c, c) for c in ("measured gas", "paper's curve", "one cell", "10 cells", "channel"))
+    t = {key: time_to(gas, key, limit, back=back) for key in STEPS}
+    out = {f"t2_chan_{key[-1]}": time_to(chan, key, limit) for key in REC}
+    out["single_change_max"] = max(time_to(L(c, c), key, limit) for c in ALONE[:2] for key in REC)
+    out["hundredfold_ratio_min"] = min(time_to(L(ALONE[2], ALONE[2]), key, limit) / t[key] for key in REC)
+    rise = {(n, key): time_to(c, key, rise_at, back=back if n == "gas" else None) for n, c in (("gas", gas), ("paper", paper)) for key in REC}
+    out |= {f"rise_{n}_{key[-1]}": v for (n, key), v in rise.items()}
+    out["rise_gap_paper_max"] = max(abs(rise["gas", key] - rise["paper", key]) for key in REC)
+    out |= {f"state_{n}_{key[-1]}": float(np.interp(STEPS[key] + t[key], RUN[c, key].t, RUN[c, key].theta)) for n, c in (("one", one), ("ten", ten)) for key in REC}
+    return out | {"state_fos_first": fos_of_paper("Fig. 6", t["Fig. 6"]), "state_fos_second": fos_of_paper("Fig. 6, second step", t["Fig. 6, second step"])}
+
+
+def rule_numbers(u_scale=1.0):
+    """Cells that the paper's rule asks for in Figs. 6 and 9."""
+    return {"rule_cells_6": M.cells_by_paper_rule(700.0, REC["Fig. 6"].u * u_scale)[0], "rule_cells_9": M.cells_by_paper_rule(631.8, REC["Fig. 9"].u * u_scale)[0]}
+
+
+def velocity_numbers(label="10 cells"):
+    """Time to 2 % of a variant in Fig. 6 with 10 % less and more gas velocity (ten cells in the claims)."""
+    return {"u_ten_minus_6": VELOCITY[label, -1, "Fig. 6"], "u_ten_plus_6": VELOCITY[label, 1, "Fig. 6"]}
+
+
+def early_numbers(at_rise=False):
+    """Share of the squared deviation of the reductant in the first seconds, and what it does to the fitness."""
+    share, gain = early_share(at_rise)
+    return {f"early_share_{key[-1]}": v for key, v in share.items()} | {"early_fitness_gain": max(gain.values())}
+
+
+def lean_cells_numbers(put=None, limit=0.02):
+    """Records in which three cells pass the oxidant later than the measured gas but nearer than one cell does."""
+    L = (put or {}).get
+    three, one = L("3 cells", "3 cells"), L("one cell", "one cell")
+    g, a, b = ({key: time_to(c, key, limit, "O") for key in ("Fig. 6", "Fig. 9")} for c in (L("measured gas", "measured gas"), three, one))
+    return {"three_nearer": sum(g[k] < a[k] and abs(a[k] - g[k]) < abs(b[k] - g[k]) for k in g)}
+
+
 def lean_numbers(put=None, limit=0.05):
     """The lean side: the oxidant at 5 %."""
     L = (put or {}).get
@@ -1001,11 +1173,14 @@ def fitness_numbers(basis="conversion", lag=LAG):
                                                                   "fitness_paper_8_lag": fit_of("paper's curve", "Fig. 8", lag, basis)}
 
 
-def choice_numbers(limit=0.02, by=None):
-    """What a model chosen on Fig. 6 does on the two other records."""
-    pick = by or chosen(limit)
-    dev = [abs(deviation(pick, key)) for key in ("Fig. 8", "Fig. 9")]
-    return {"chosen_by_time": pick, "transfer_time": 100 * max(dev)}
+def choice_numbers(limit=0.02, by=None, fit=None):
+    """What a model chosen on one record does on the two others, for each record chosen on.
+
+    The time to ``limit`` picks the variant of each record (``by`` forces one); the fitness picks another (``fit`` forces one).
+    """
+    err = {key: max(error_in_others(by or chosen(limit, key), key).values()) for key in REC}
+    floor = min(v for key in REC for v in error_in_others(fit or by_fit(key), key).values())
+    return {"chosen_by_time": by or chosen(limit), "transfer_time": err["Fig. 6"], "transfer_time_8": err["Fig. 8"], "transfer_worst": max(err.values()), "fitness_pick_min": floor}
 
 
 def carbon_numbers(extra_lag=0.0):
@@ -1026,7 +1201,7 @@ def store_numbers(i=0):
 
 
 SMALL = [n for n in SENS_NAMES if n not in ("gas velocity", "rate constant of reaction 3", "washcoat diffusivity")]
-VALUES = (message_numbers() | five_percent() | lean_numbers() | fitness_numbers() | choice_numbers() | carbon_numbers() | rebuild_numbers() | store_numbers()
+VALUES = (message_numbers() | extra_numbers() | rule_numbers() | velocity_numbers() | early_numbers() | lean_cells_numbers() | five_percent() | lean_numbers() | fitness_numbers() | choice_numbers() | carbon_numbers() | rebuild_numbers() | store_numbers()
           | {k: v for k, v in spikes().items() if k != "longest"} | pulse_time_numbers() | {"spread_2pct": treatment_spread(0.02), "transfer_fitness": 100 * max(abs(deviation(BY_FIT, key)) for key in ("Fig. 8", "Fig. 9")),
              "lag_effect": max(lag_time[c, key] - time_to(c, key) for c in ("paper's curve", "one cell", "10 cells", "one cell, faster ceria") for key in REC),
              "groups_gas": CLOSED["RO_over_Df_700"], "groups_washcoat": CLOSED["dc_over_Ds_700_M28"], "molar_mass": 1e3 * CLOSED["M_gas_from_142K"],
@@ -1039,14 +1214,17 @@ VALUES = (message_numbers() | five_percent() | lean_numbers() | fitness_numbers(
              "radau_gap": radau_gap(), "jacobian": jacobian_error()})
 SAY = "limit set in the planning study"
 for name in ("t2_gas_6", "t2_gas_8", "t2_gas_9", "t2_gas_6_second", "t2_ten_6", "t2_ten_8", "t2_ten_9", "t2_fast_6", "t2_fast_8", "t2_fast_9", "t5_paper_6", "t5_paper_6_second",
+             "t2_chan_6", "t2_chan_8", "t2_chan_9", "rise_gas_6", "rise_gas_8", "rise_gas_9", "rise_paper_6", "rise_paper_8", "rise_paper_9", "u_ten_minus_6", "u_ten_plus_6",
              "t5_gas_6", "t5_gas_6_second", "t5_ox_gas_6", "t5_ox_gas_9", "t5_ox_min", "t5_ox_max", "touch_8", "pulse_time_gas_min", "u_hand_min", "u_hand_max"):
     claims.value(name, VALUES[name], rtol=0.02, unit="m/s" if name.startswith("u_") else "s")
-for name, rtol in (("lean_peak_8", 0.03), ("fitness_loss", 0.02), ("fitness_paper_6", 0.002), ("fitness_paper_8", 0.002), ("fitness_paper_9", 0.002), ("fitness_paper_8_lag", 0.002), ("transfer_time", 0.05), ("transfer_fitness", 0.02),
+for name, rtol in (("lean_peak_8", 0.03), ("fitness_loss", 0.02), ("fitness_paper_6", 0.002), ("fitness_paper_8", 0.002), ("fitness_paper_9", 0.002), ("fitness_paper_8_lag", 0.002), ("transfer_time", 0.05), ("transfer_time_8", 0.05), ("transfer_worst", 0.05), ("transfer_fitness", 0.02),
+                   ("state_one_6", 0.03), ("state_one_8", 0.03), ("state_one_9", 0.03), ("state_ten_6", 0.03), ("state_ten_8", 0.03), ("state_ten_9", 0.03), ("state_fos_first", 0.1), ("state_fos_second", 0.1),
+                   ("early_share_6", 0.05), ("early_share_8", 0.05), ("early_share_9", 0.05),
                    ("carbon_lag", 0.05), ("carbon_rise", 0.05), ("carbon_fall", 0.05), ("search_fitness_gain", 0.1), ("search_slip_error", 0.03), ("printed_slip_error", 0.03),
                    ("state_2pct_channel", 0.02), ("state_2pct_ten", 0.02), ("state_2pct_fast", 0.05), ("reach_velocity", 0.03), ("reach_k3", 0.03), ("reach_washcoat", 0.03),
                    ("groups_gas", 1e-3), ("groups_washcoat", 1e-3), ("molar_mass", 1e-3)):
     claims.value(name, VALUES[name], rtol=rtol, unit="%" if name.startswith("transfer") else None)
-for name in ("rich_nearer", "rich_further", "lean_further", "lean_nearer", "lean_spikes_8", "chosen_by_time"):
+for name in ("rich_nearer", "rich_further", "lean_further", "lean_nearer", "lean_spikes_8", "chosen_by_time", "rule_cells_6", "rule_cells_9", "three_nearer"):
     claims.exact(name, VALUES[name])
 BOUND = {"window_t2_gas_6": (19, 22), "window_t2_gas_8": (5, 7), "window_t2_gas_9": (4, 6), "spread_2pct": (None, 1.0), "t2_paper_max": (None, 1.0), "t2_one_max": (None, 1.5), "pulse_time_paper_max": (None, 1.0), "pulse_time_one_max": (None, 1.5),
          "ten_over_gas_min": (0.45, None), "ten_over_gas_max": (None, 1.2), "window_fitness_loss": (None, 0.025), "channel_fitness_gap": (None, 0.02), "rise_gap": (None, 2.0), "state_gap_fig6": (None, 0.08),
@@ -1054,7 +1232,8 @@ BOUND = {"window_t2_gas_6": (19, 22), "window_t2_gas_8": (5, 7), "window_t2_gas_
          "early_channel_max": (None, 1.2), "ox_ratio_min": (1.25, None), "fitness_print_gap": (None, 0.01), "lag_effect": (None, 1.0), "fold_gap": (None, 0.5), "conversion_gap": (None, 0.002),
          "u_hand_ratio": (None, 1.25), "rms_A_6": (None, 0.03), "rms_O_6": (None, 0.05), "rms_A_8": (None, 0.01), "rms_O_8": (None, 0.01), "rms_A_9": (None, 0.02), "rms_O_9": (None, 0.01), "rms_state": (None, 0.02),
          "state_1pct_limit": (0.26, 0.30), "state_1pct_channel": (0.26, 0.30), "state_2pct_one": (0.9, None), "reach_others": (None, 0.03), "order_t1_min": (1.4, 2.1), "order_t1_max": (1.4, 2.1), "t1_gap": (None, 1e-3), "order_linear_min": (1.7, 2.1),
-         "order_linear_max": (1.7, 2.1), "linear_gap": (None, 2e-3), "radau_gap": (None, 0.25), "jacobian": (None, 1e-4)}
+         "order_linear_max": (1.7, 2.1), "rise_gap_paper_max": (None, 4.0), "single_change_max": (None, 2.5), "hundredfold_ratio_min": (0.5, None), "early_fitness_gain": (None, 0.0012),
+         "fitness_pick_min": (95.0, None), "linear_gap": (None, 2e-3), "radau_gap": (None, 0.25), "jacobian": (None, 1e-4)}
 for name, (lo, hi) in BOUND.items():
     basis = "theory" if name.startswith("order") else "tolerance" if name in ("t1_gap", "linear_gap", "radau_gap", "jacobian") else "chosen"
     claims.bound(name, VALUES[name], min=lo, max=hi, basis=basis, note=SAY)
@@ -1099,27 +1278,34 @@ SWAP_ONE = {"10 cells": "one cell", "one cell, faster ceria": "one cell"}
 LOW = {c: "0.7 of the store" for c in VARIANTS}
 ALL3 = {c: "3 cells" for c in ("one cell", "10 cells", "channel")}
 ROWS = [
-    ("the paper's curve in the place of the measured gas", lambda: message_numbers({"measured gas": "paper's curve"}) | five_percent({"measured gas": "one cell"}) | lean_numbers({"measured gas": "paper's curve"})
+    ("the paper's curve in the place of the measured gas", lambda: message_numbers({"measured gas": "paper's curve"}) | extra_numbers({"measured gas": "paper's curve"}) | five_percent({"measured gas": "one cell"}) | lean_numbers({"measured gas": "paper's curve"})
      | {"pulse_time_gas_min": pulse_time_numbers({"measured gas": "paper's curve"})["pulse_time_gas_min"]}),
-    ("one cell in the place of ten cells and of faster ceria", lambda: message_numbers(SWAP_ONE)),
+    ("one cell in the place of ten cells and of faster ceria", lambda: message_numbers(SWAP_ONE) | extra_numbers(SWAP_ONE)),
     ("three cells in the place of the paper's curve and of one cell, short pulses of Fig. 8",
      lambda: {k: v for k, v in pulse_time_numbers({"paper's curve": "3 cells", "one cell": "3 cells"}, [p for p in SHORT_PULSES if p[0] == "Fig. 8"]).items() if k != "pulse_time_gas_min"}),
-    ("three cells in the place of one cell, ten cells and the channel", lambda: message_numbers(ALL3)),
-    ("faster ceria in the place of the printed cell", lambda: message_numbers({"one cell": "one cell, faster ceria"})),
+    ("three cells in the place of one cell, ten cells and the channel", lambda: message_numbers(ALL3) | extra_numbers(ALL3)),
+    ("faster ceria in the place of the printed cell", lambda: message_numbers({"one cell": "one cell, faster ceria"}) | extra_numbers({"one cell": "one cell, faster ceria"})),
     ("faster ceria in the place of ten cells", lambda: {"ten_over_gas_max": message_numbers({"10 cells": "one cell, faster ceria"})["ten_over_gas_max"]}),
-    ("measured gas in the place of the paper's curve", lambda: message_numbers({"paper's curve": "measured gas"})),
-    ("limit of 5 % in the place of 2 %", lambda: message_numbers(limit=0.05) | {"spread_2pct": treatment_spread(0.01)}),
+    ("measured gas in the place of the paper's curve", lambda: message_numbers({"paper's curve": "measured gas"}) | extra_numbers({"paper's curve": "measured gas"})),
+    ("limit of 5 % in the place of 2 %", lambda: message_numbers(limit=0.05) | extra_numbers(limit=0.05) | {"spread_2pct": treatment_spread(0.01)}),
     ("limit of 2 % in the place of 5 %", lambda: five_percent(limit=0.02) | lean_numbers(limit=0.10)),
     ("a spike has to last 0.5 s and pass 5 % to count", lambda: {k: v for k, v in spikes(0.05, hold=0.5).items() if k != "lean_peak_8"}),
     ("measured gas of Fig. 8 read without its background in the lean gas", lambda: {"lean_peak_8": spikes(back=0.0)["lean_peak_8"]}),
-    ("background left in the measured gas", lambda: message_numbers(back=0.0)),
+    ("background left in the measured gas", lambda: message_numbers(back=0.0) | extra_numbers(back=0.0)),
     ("Eq. 8 without its 2", lambda: message_numbers({c: "Eq. 8 without its 2" for c in ("10 cells", "one cell, faster ceria")}) | {k: v for k, v in message_numbers({"one cell": "Eq. 8 without its 2"}).items() if k in ("channel_fitness_gap", "rise_gap", "state_gap_fig6")}
      | rebuild_numbers("Eq. 8 without its 2") | {"oxygen_closure": max(abs(M.oxygen_closure(STEP[80, 0.1], replace(STEP_CASES[i], capacity=0.5), 1.2, i)) for i in range(3))}),
+    ("both changes in the place of each single change", lambda: extra_numbers({ALONE[0]: "one cell, faster ceria", ALONE[1]: "one cell, faster ceria"})),
+    ("sensitivity: the factor of ten in the place of the hundredfold reduction", lambda: extra_numbers({ALONE[2]: ALONE[0]})),
+    ("the 2 % point in the place of the main rise", lambda: extra_numbers(rise_at=0.02)),
+    ("faster ceria in the place of ten cells, velocity runs", lambda: velocity_numbers("one cell, faster ceria")),
+    ("the rule of the paper at a gas velocity 20 % too high", lambda: rule_numbers(1.2)),
+    ("the first seconds moved to the main rise", lambda: early_numbers(True)),
+    ("one cell in the place of three cells on the lean side", lambda: lean_cells_numbers({"3 cells": "one cell"})),
     ("0.7 of the store in every variant", lambda: lean_numbers(LOW)),
     ("reaction 3 ten times slower in the channel", slow_ceria),
     ("fitness from mole fractions", lambda: fitness_numbers("mole fraction")),
     ("model chosen on the 35 % point", lambda: choice_numbers(MAIN_RISE)),
-    ("faster ceria counted as the choice of the fitness", lambda: {"transfer_fitness": choice_numbers(by="one cell, faster ceria")["transfer_time"]}),
+    ("faster ceria counted as the choice of the fitness", lambda: {"transfer_fitness": choice_numbers(by="one cell, faster ceria")["transfer_time"], "fitness_pick_min": choice_numbers(fit="one cell, faster ceria")["fitness_pick_min"]}),
     ("0.7 s more lag in the exit signal of Fig. 3", lambda: carbon_numbers(0.7)),
     ("analyser lag of 3 s", lambda: {"lag_effect": max(time_to(c, key, lag=3.0) - time_to(c, key) for c in ("paper's curve", "one cell", "10 cells") for key in REC)} | fitness_numbers(lag=3.0)),
     ("molar mass of the gas 28.8", lambda: wrong_constants(M_gas=0.0288)),
@@ -1146,7 +1332,8 @@ table(["defect", "claims that fail", "examples: claim, value with the defect"],
       [[label, str(len(hit)), "; ".join(f"`{n}` {v}" if isinstance(v, (str, int)) else f"`{n}` {v:.3g}" for n, v in hit[:3])] for label, hit in BROKEN.items()])
 missed = sorted(n for n in claims.metrics if not any(n == m for hit in BROKEN.values() for m, _ in hit))
 print("claims without a failing row:", ", ".join(missed) or "none")
-for literal, name in (("21", "t2_gas_6"), ("6", "t2_gas_8"), ("14", "t2_ten_6"), ("3", "t2_ten_8"), ("19", "t2_fast_6"), ("5", "t2_fast_8"), ("0.02", "fitness_loss"), ("0.88", "fitness_paper_6"), ("0.89", "fitness_paper_8"),
+for literal, name in (("21", "t2_gas_6"), ("6", "t2_gas_8"), ("5", "t2_gas_9"), ("5", "t2_ten_9"), ("16", "u_ten_minus_6"), ("13", "u_ten_plus_6"), ("21.5", "rise_paper_6"), ("7.5", "rise_paper_8"),
+                      ("13.1", "rise_paper_9"), ("25.0", "rise_gas_6"), ("8.7", "rise_gas_8"), ("11.3", "rise_gas_9"), ("14", "t2_ten_6"), ("3", "t2_ten_8"), ("19", "t2_fast_6"), ("5", "t2_fast_8"), ("0.02", "fitness_loss"), ("0.88", "fitness_paper_6"), ("0.89", "fitness_paper_8"),
                       ("13", "t5_paper_6_second"), ("15", "t5_paper_6"), ("21", "t5_gas_6_second"), ("22", "t5_gas_6"), ("4", "touch_8")):
     claims.says(literal, name)
 lap("claims and break rows")
@@ -1156,7 +1343,7 @@ lap("claims and break rows")
 #
 # `ConvFluxTVD`, `construct_div`, `NumJac` and `newton` carry one cell, a few cells and the channel in one code, with many variants side by side; going from
 # mixed cells to the channel changes the limiter and the number of cells. The message does not need it: the paper's one cell is seven
-# ordinary differential equations, and SciPy's Radau gives the same times (Validation), for one record even faster.
+# ordinary differential equations, and SciPy's Radau gives the same times (Validation).
 #
 # What the page adds to the paper is the time to a slip limit, read from the paper's measured and calculated curves; the runs with 3, 5 and 10 cells and with
 # the channel; the rival with faster ceria; and the comparison of both scores. The averaged state, the cells in series and the rule for their
@@ -1165,15 +1352,17 @@ lap("claims and break rows")
 # %% [markdown]
 # ## Reuse
 #
-# **In practice.** If a converter model has to tell a fuel controller when to end a rich phase, read the time to the slip limit from a measured step, put it
-# beside the model's own time, and choose the number of cells or the constants on that; then look at the fitness, the main rise and the lean side, which can get
-# worse. This holds for a warm converter whose slip limit is well above the scatter and the background of the analyser.
+# **In practice.** If a model has to tell when the first reductant passes, read the time to the slip limit from measured steps at more than one gas flow and
+# temperature, put them beside the times of the model, and choose between models on all of them; then look at the fitness, the main rise and the lean side, which can
+# get worse. One record is not enough: the variant that is best at idle is off by 49 % at 30 mph. A controller that acts on the oxidation state, as the paper proposes,
+# needs that state checked as well (Results, 5). This holds for a warm converter whose slip limit is well above the scatter and the background of the analyser.
 #
 # Two functions in `model.py` do this:
 #
 # - `predict(record, cells, constants, limit)` takes a feed record (`Record`: even time axis, mole fractions, K, m/s), the number of cells and the
 #   constants, and returns the outlet, the mean oxidation state and the time to the slip limit;
-# - `measured_time(t, outlet, feed, background_window, limit)` returns the time to the slip limit of a measured record, and its background.
+# - `measured_time(t, outlet, feed, background_window, limit)` returns the time to the slip limit of a measured record, and its background. It stops
+#   with "a negative mole fraction" when the signal has been shifted or has noise below zero, so give it the record with its background still in it.
 #
 # Both are run here on a feed that is not in the paper: activity 0.7, 700 K, 0.9 m/s, a step from lean to rich gas after 25 s. The "measured" record is made
 # from a calculated one: five cells, seen through an analyser lag of 0.7 s, with a background of 100 ppm and noise of 10 ppm added.
@@ -1248,6 +1437,13 @@ for what, call in (("negative gas velocity", lambda: changed(u=-0.9)), ("feed in
 lap("reuse")
 print(f"run time (here {time.time() - T_START:.0f} s; " + ", ".join(f"{k} {v:.0f}" for k, v in TIMES.items()) + ")")
 
+# %%
+say("**A smaller store.** With 0.7 of the printed store one cell passes 5 % of the oxidant after <<a6:.1f>> s in Fig. 6 and <<a9:.1f>> s in Fig. 9 (printed store <<b6:.1f>> and <<b9:.1f>> s, measured <<c6:.1f>> and <<c9:.1f>> s) "
+    "and 2 % of the reductant after <<r6:.1f>>, <<r8:.1f>> and <<r9:.1f>> s in Figs. 6, 8 and 9 (printed store <<s6:.1f>>, <<s8:.1f>> and <<s9:.1f>> s).",
+    **{f"{n}{k[-1]}": v for n, c, side, q in (("a", "0.7 of the store", "O", 0.05), ("b", "one cell", "O", 0.05), ("c", "measured gas", "O", 0.05)) for k in ("Fig. 6", "Fig. 9") for v in [time_to(c, k, q, side)]},
+    **{f"{n}{k[-1]}": time_to(c, k) for n, c in (("r", "0.7 of the store"), ("s", "one cell")) for k in REC})
+
+
 # %% [markdown]
 # **What to change for another converter.** `Constants` holds the geometry, the washcoat and the rate constants; `a_c` scales the store and the three rates together, as in the paper, and `capacity`
 # the store alone. The paper's rule for the number of cells is `cells_by_paper_rule`; on
@@ -1255,9 +1451,10 @@ print(f"run time (here {time.time() - T_START:.0f} s; " + ", ".join(f"{k} {v:.0f
 # seconds of lean gas before the step.
 #
 # **What the page does not know.** Another catalyst, a cold converter or a driving cycle, where velocity and temperature change together; hydrocarbons, CO, hydrogen
-# and NOx one by one (hydrogen can run ahead of the others, and the model lumps them); the back reaction of CO$_2$ and steam with the reduced ceria, which the paper leaves out below 800 K (p. 377);
-# and what makes the oxidant come early on the lean side: something that this model leaves out. The constants are the paper's, tuned on data at idle with one cell (p. 379), so the
-# comparison of the variants favours the one cell in the fitness. The gas velocity is one constant value per run.
+# and NOx one by one (the paper shows their sums and says that CO, hydrocarbons and hydrogen have a similar delay, p. 377); the oxidation of the ceria by CO$_2$ and steam, which the paper
+# neglects because both vary little in its runs (p. 377; it places the reaction above 800 K, and the page has not compared the calculated wall temperature of its runs with that); and why
+# the oxidant comes early on the lean side: the cause is not established (the numbers for a smaller store are printed above). The constants are the paper's,
+# tuned on data at idle with one cell (p. 379), so the comparison of the variants favours the one cell in the fitness. The gas velocity is one constant value per run.
 #
 # **Related pages:** `I1.21` (an ammonia store in a catalyst that heats up), `I1.2` (light-off of a converter), `I1.3` (when a one-dimensional monolith model is enough), `A2.4` (tanks in
 # series), `C2.13` (CO and propylene oxidation rates).

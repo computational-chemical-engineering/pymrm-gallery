@@ -911,7 +911,8 @@ def measured_time(t, outlet, feed, background_window, limit=0.02, t_step=None):
     The background is the mean of ``outlet`` between the two times of ``background_window``,
     a stretch of lean gas in which the converter lets no reductant pass. Returns the time
     in s and the background; warns when the limit is less than three times the scatter of
-    the signal there.
+    the signal there. The signal has to be the measured one, with its background still in it: a record from which the
+    background has been subtracted is refused when its noise lies below zero.
     """
     t, outlet, feed = (np.asarray(v, float) for v in (t, outlet, feed))
     a, b = background_window
@@ -919,7 +920,7 @@ def measured_time(t, outlet, feed, background_window, limit=0.02, t_step=None):
     if m.sum() < 5:
         raise ValueError("the background window holds fewer than five samples")
     if outlet.min() < 0 or feed.min() < 0:
-        raise ValueError("a negative mole fraction")
+        raise ValueError("a negative mole fraction (the signal is read with its background still in it; noise about zero of a record with the background subtracted is refused)")
     t_step = rich_step(t, feed, t_step)
     background = float(outlet[m].mean())
     if limit * np.percentile(feed, 90) < 3 * outlet[m].std():

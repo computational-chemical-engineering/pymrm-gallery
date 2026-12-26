@@ -4,7 +4,7 @@ catalog_reference: Kumar et al., Chemical Engineering Science 73 (2012)
 priority: P2
 tier: T2
 status: needs-paper
-title: "Kumar et al. (2012): how long a three-way converter holds back the fuel, and why the fitness of a model does not show it"
+title: "Kumar et al. (2012): a three-way converter with an oxygen store, and the time until the first reductant passes"
 source_decision: 'DECIDED BY THE PLANNER 2026-12-26 FROM THE PAGE IMAGES (300-400 PPI). ORIGIN ON DISK, READ IN FULL (CES 73, 373-387; PAGE = PDF + 372).
   EQUATIONS 1-29, TABLES 2-5 PRINTED IN FULL. NOT PRINTED: VELOCITY OF THE CAR RUNS, INLET T OF FIGS. 8-9, GAS MOLAR MASS (LEDGER X1-X8). ALL FIGURE CURVES EXCEPT
   FIG. 12 ARE VECTOR PATHS, READ EXACTLY. NO CITED WORK IS NEEDED; NONE OF THE CONVERTER REFERENCES CHECKED FOR IS ON DISK EXCEPT VOLTZ 1973 AND OH-CAVENDISH (C2.13, I1.2).'

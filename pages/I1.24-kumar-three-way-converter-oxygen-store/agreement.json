@@ -81,6 +81,72 @@
       "rtol": 0.02,
       "unit": "s"
     },
+    "t2_chan_6": {
+      "kind": "value",
+      "value": 16.055778528577434,
+      "rtol": 0.02,
+      "unit": "s"
+    },
+    "t2_chan_8": {
+      "kind": "value",
+      "value": 3.981440656861878,
+      "rtol": 0.02,
+      "unit": "s"
+    },
+    "t2_chan_9": {
+      "kind": "value",
+      "value": 6.220349051190965,
+      "rtol": 0.02,
+      "unit": "s"
+    },
+    "rise_gas_6": {
+      "kind": "value",
+      "value": 25.014246005465907,
+      "rtol": 0.02,
+      "unit": "s"
+    },
+    "rise_gas_8": {
+      "kind": "value",
+      "value": 8.70792584901119,
+      "rtol": 0.02,
+      "unit": "s"
+    },
+    "rise_gas_9": {
+      "kind": "value",
+      "value": 11.346542458920567,
+      "rtol": 0.02,
+      "unit": "s"
+    },
+    "rise_paper_6": {
+      "kind": "value",
+      "value": 21.471910380336908,
+      "rtol": 0.02,
+      "unit": "s"
+    },
+    "rise_paper_8": {
+      "kind": "value",
+      "value": 7.458053383944616,
+      "rtol": 0.02,
+      "unit": "s"
+    },
+    "rise_paper_9": {
+      "kind": "value",
+      "value": 13.097892270812167,
+      "rtol": 0.02,
+      "unit": "s"
+    },
+    "u_ten_minus_6": {
+      "kind": "value",
+      "value": 16.101958187423293,
+      "rtol": 0.02,
+      "unit": "m/s"
+    },
+    "u_ten_plus_6": {
+      "kind": "value",
+      "value": 12.528197540637166,
+      "rtol": 0.02,
+      "unit": "m/s"
+    },
     "t5_gas_6": {
       "kind": "value",
       "value": 21.727025527487058,
@@ -177,11 +243,78 @@
       "rtol": 0.05,
       "unit": "%"
     },
+    "transfer_time_8": {
+      "kind": "value",
+      "value": 22.78450605514093,
+      "rtol": 0.05,
+      "unit": "%"
+    },
+    "transfer_worst": {
+      "kind": "value",
+      "value": 48.710040821857426,
+      "rtol": 0.05,
+      "unit": "%"
+    },
     "transfer_fitness": {
       "kind": "value",
       "value": 98.50796792775421,
       "rtol": 0.02,
       "unit": "%"
+    },
+    "state_one_6": {
+      "kind": "value",
+      "value": 0.06963114830243541,
+      "rtol": 0.03
+    },
+    "state_one_8": {
+      "kind": "value",
+      "value": 0.1272261633533088,
+      "rtol": 0.03
+    },
+    "state_one_9": {
+      "kind": "value",
+      "value": 0.6393980298817077,
+      "rtol": 0.03
+    },
+    "state_ten_6": {
+      "kind": "value",
+      "value": 0.040066780477888427,
+      "rtol": 0.03
+    },
+    "state_ten_8": {
+      "kind": "value",
+      "value": 0.06942245008684587,
+      "rtol": 0.03
+    },
+    "state_ten_9": {
+      "kind": "value",
+      "value": 0.583445495253572,
+      "rtol": 0.03
+    },
+    "state_fos_first": {
+      "kind": "value",
+      "value": 0.03156668831757826,
+      "rtol": 0.1
+    },
+    "state_fos_second": {
+      "kind": "value",
+      "value": 0.13606112923267472,
+      "rtol": 0.1
+    },
+    "early_share_6": {
+      "kind": "value",
+      "value": 0.7972324724152737,
+      "rtol": 0.05
+    },
+    "early_share_8": {
+      "kind": "value",
+      "value": 4.6254235337298715,
+      "rtol": 0.05
+    },
+    "early_share_9": {
+      "kind": "value",
+      "value": 4.911776640168564,
+      "rtol": 0.05
     },
     "carbon_lag": {
       "kind": "value",
@@ -281,6 +414,18 @@
     "chosen_by_time": {
       "kind": "exact",
       "value": "one cell, faster ceria"
+    },
+    "rule_cells_6": {
+      "kind": "exact",
+      "value": 178
+    },
+    "rule_cells_9": {
+      "kind": "exact",
+      "value": 425
+    },
+    "three_nearer": {
+      "kind": "exact",
+      "value": 2
     },
     "window_t2_gas_6": {
       "kind": "bound",
@@ -592,6 +737,41 @@
       "basis": "theory",
       "note": "limit set in the planning study"
     },
+    "rise_gap_paper_max": {
+      "kind": "bound",
+      "value": 3.542335625128999,
+      "max": 4.0,
+      "basis": "chosen",
+      "note": "limit set in the planning study"
+    },
+    "single_change_max": {
+      "kind": "bound",
+      "value": 2.0420488468085978,
+      "max": 2.5,
+      "basis": "chosen",
+      "note": "limit set in the planning study"
+    },
+    "hundredfold_ratio_min": {
+      "kind": "bound",
+      "value": 0.5911050976775135,
+      "min": 0.5,
+      "basis": "chosen",
+      "note": "limit set in the planning study"
+    },
+    "early_fitness_gain": {
+      "kind": "bound",
+      "value": 0.0009514260752061521,
+      "max": 0.0012,
+      "basis": "chosen",
+      "note": "limit set in the planning study"
+    },
+    "fitness_pick_min": {
+      "kind": "bound",
+      "value": 97.4783480074529,
+      "min": 95.0,
+      "basis": "chosen",
+      "note": "limit set in the planning study"
+    },
     "linear_gap": {
       "kind": "bound",
       "value": 0.0012236246670848105,
@@ -649,6 +829,36 @@
     ],
     "t2_gas_8": [
       "6"
+    ],
+    "t2_gas_9": [
+      "5"
+    ],
+    "t2_ten_9": [
+      "5"
+    ],
+    "u_ten_minus_6": [
+      "16"
+    ],
+    "u_ten_plus_6": [
+      "13"
+    ],
+    "rise_paper_6": [
+      "21.5"
+    ],
+    "rise_paper_8": [
+      "7.5"
+    ],
+    "rise_paper_9": [
+      "13.1"
+    ],
+    "rise_gas_6": [
+      "25.0"
+    ],
+    "rise_gas_8": [
+      "8.7"
+    ],
+    "rise_gas_9": [
+      "11.3"
     ],
     "t2_ten_6": [
       "14"
@@ -818,6 +1028,102 @@
       "three cells in the place of one cell, ten cells and the channel",
       "faster ceria in the place of the printed cell"
     ],
+    "t2_chan_6": [
+      "three cells in the place of one cell, ten cells and the channel",
+      "limit of 5 % in the place of 2 %"
+    ],
+    "t2_chan_8": [
+      "three cells in the place of one cell, ten cells and the channel",
+      "limit of 5 % in the place of 2 %"
+    ],
+    "t2_chan_9": [
+      "three cells in the place of one cell, ten cells and the channel",
+      "limit of 5 % in the place of 2 %"
+    ],
+    "single_change_max": [
+      "limit of 5 % in the place of 2 %",
+      "both changes in the place of each single change"
+    ],
+    "hundredfold_ratio_min": [
+      "sensitivity: the factor of ten in the place of the hundredfold reduction"
+    ],
+    "rise_gas_6": [
+      "the paper's curve in the place of the measured gas",
+      "the 2 % point in the place of the main rise"
+    ],
+    "rise_gas_8": [
+      "the paper's curve in the place of the measured gas",
+      "the 2 % point in the place of the main rise"
+    ],
+    "rise_gas_9": [
+      "the paper's curve in the place of the measured gas",
+      "the 2 % point in the place of the main rise"
+    ],
+    "rise_paper_6": [
+      "measured gas in the place of the paper's curve",
+      "the 2 % point in the place of the main rise"
+    ],
+    "rise_paper_8": [
+      "measured gas in the place of the paper's curve",
+      "the 2 % point in the place of the main rise"
+    ],
+    "rise_paper_9": [
+      "measured gas in the place of the paper's curve",
+      "the 2 % point in the place of the main rise"
+    ],
+    "rise_gap_paper_max": [
+      "the 2 % point in the place of the main rise"
+    ],
+    "state_one_6": [
+      "the paper's curve in the place of the measured gas",
+      "three cells in the place of one cell, ten cells and the channel",
+      "faster ceria in the place of the printed cell",
+      "limit of 5 % in the place of 2 %",
+      "background left in the measured gas"
+    ],
+    "state_one_8": [
+      "the paper's curve in the place of the measured gas",
+      "three cells in the place of one cell, ten cells and the channel",
+      "faster ceria in the place of the printed cell",
+      "limit of 5 % in the place of 2 %",
+      "background left in the measured gas"
+    ],
+    "state_one_9": [
+      "the paper's curve in the place of the measured gas",
+      "three cells in the place of one cell, ten cells and the channel",
+      "faster ceria in the place of the printed cell",
+      "limit of 5 % in the place of 2 %",
+      "background left in the measured gas"
+    ],
+    "state_ten_6": [
+      "the paper's curve in the place of the measured gas",
+      "one cell in the place of ten cells and of faster ceria",
+      "three cells in the place of one cell, ten cells and the channel",
+      "limit of 5 % in the place of 2 %",
+      "background left in the measured gas"
+    ],
+    "state_ten_8": [
+      "the paper's curve in the place of the measured gas",
+      "one cell in the place of ten cells and of faster ceria",
+      "three cells in the place of one cell, ten cells and the channel",
+      "limit of 5 % in the place of 2 %",
+      "background left in the measured gas"
+    ],
+    "state_ten_9": [
+      "the paper's curve in the place of the measured gas",
+      "one cell in the place of ten cells and of faster ceria",
+      "limit of 5 % in the place of 2 %",
+      "background left in the measured gas"
+    ],
+    "state_fos_first": [
+      "the paper's curve in the place of the measured gas",
+      "limit of 5 % in the place of 2 %",
+      "background left in the measured gas"
+    ],
+    "state_fos_second": [
+      "the paper's curve in the place of the measured gas",
+      "limit of 5 % in the place of 2 %"
+    ],
     "t5_paper_6": [
       "limit of 2 % in the place of 5 %"
     ],
@@ -902,6 +1208,33 @@
     "oxygen_closure": [
       "Eq. 8 without its 2"
     ],
+    "u_ten_minus_6": [
+      "faster ceria in the place of ten cells, velocity runs"
+    ],
+    "u_ten_plus_6": [
+      "faster ceria in the place of ten cells, velocity runs"
+    ],
+    "rule_cells_6": [
+      "the rule of the paper at a gas velocity 20 % too high"
+    ],
+    "rule_cells_9": [
+      "the rule of the paper at a gas velocity 20 % too high"
+    ],
+    "early_share_6": [
+      "the first seconds moved to the main rise"
+    ],
+    "early_share_8": [
+      "the first seconds moved to the main rise"
+    ],
+    "early_share_9": [
+      "the first seconds moved to the main rise"
+    ],
+    "early_fitness_gain": [
+      "the first seconds moved to the main rise"
+    ],
+    "three_nearer": [
+      "one cell in the place of three cells on the lean side"
+    ],
     "fitness_paper_6": [
       "fitness from mole fractions"
     ],
@@ -923,6 +1256,15 @@
     ],
     "transfer_time": [
       "model chosen on the 35 % point"
+    ],
+    "transfer_time_8": [
+      "model chosen on the 35 % point"
+    ],
+    "transfer_worst": [
+      "model chosen on the 35 % point"
+    ],
+    "fitness_pick_min": [
+      "faster ceria counted as the choice of the fitness"
     ],
     "transfer_fitness": [
       "faster ceria counted as the choice of the fitness"
@@ -1039,7 +1381,7 @@
     ]
   },
   "rows": {
-    "defined": 37,
-    "recorded": 37
+    "defined": 44,
+    "recorded": 44
   }
 }
