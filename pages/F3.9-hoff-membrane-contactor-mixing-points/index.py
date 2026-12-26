@@ -29,15 +29,16 @@
 # In a membrane contactor CO2 passes from a gas through the wall of thin tubes into an amine solution that flows laminarly, so the liquid at the wall fills up with CO2 while
 # the core stays fresh. Hoff et al. (2004) advise points in the tubes where the liquid is mixed, and give no number for the gain. **In a short tube three ideal mixing points
 # raise the CO2 uptake by about as much as doubling the diffusivities of the amine and of the bound CO2 would, so a tube model without mixing points can already tell what they are
-# worth.** For the tube of Hoff's thesis (2003) his model then gives about half as much uptake again for 15 wt% MEA (monoethanolamine) under 90 kPa of CO2, but less than a tenth
-# more for 30 wt% MEA under 1 kPa. His measured rates, all without mixing points, point to 33 % to 65 % in the first case, more when the liquid already carries more CO2, and to
-# 7 % to 12 % in the second.
+# worth.** For the tube of Hoff's thesis (2003) and a fresh solution his model then gives about half as much uptake again for 15 wt% MEA (monoethanolamine) under 90 kPa of CO2, but
+# less than a tenth more for 30 wt% MEA under 1 kPa. His measured rates, all without mixing points, point to 33 % to 65 % for the 15 wt% MEA at inlet loadings of 0.05 to 0.32; the upper
+# end is above what the model can give, a factor of about 1.56 with a saturated wall. For the 30 wt% MEA, constants fitted to his rates give 7 % to 12 %.
 #
 # **What to do with it.** Run your tube model without mixing points twice: as it is, and with the diffusivities of the amine and of the bound CO2 (not that of free CO2) multiplied
 # by $\sqrt{N+1}$. The ratio of the two uptakes is about the gain of N mixing points: within 0.03 for up to three points and within 0.06 for nine in the cases computed here. This needs
 # laminar flow, evenly spaced points that mix the liquid completely, a reaction fast enough that less than about 1 % of the CO2 taken up is still free at the outlet, and $DL/(vR^2)$ below about 0.03
 # ($D$ that diffusivity, $L$ and $R$ the length and inner radius of the tube, $v$ the mean velocity). In a longer tube the ratio promises too much: start the model again from the
-# mean composition at each point instead (`mixing_gain`). The gain holds at a fixed gas pressure; where the extra uptake lowers the pressure, that of the whole apparatus is smaller.
+# mean composition at each point instead (`mixing_gain`). Where the gas is depleted, put the same gas balance in both runs:
+# the ratio is then the gain of the whole apparatus, which is smaller than at a fixed pressure.
 #
 # **Terms.** A *mixing point* is a place in the tube where the liquid is mixed over its cross-section, so that it continues with one
 # uniform composition. *Bound CO2* is CO2 that has reacted with the amine and travels as ions. The *loading* $y$ is mol CO2 per mol of
@@ -205,7 +206,8 @@ for y in (0.0, 0.2, 0.4, 0.5):
 #
 # - **Uptakes of the module** (TH Figs. 7.16, 7.17, 7.19 and 7.21, the same runs as Figs. 8 to 10 of the paper): measured and simulated by the author.
 #   DIGITISED from the vector graphics of the thesis, with markers that lie under others included. For 30 wt% MEA also the overall coefficient of
-#   each run (TH Figs. 6.3 and 6.4). The author puts the largest error of a measured uptake with circulating gas at 12 %, and at 5 % for MEA below a loading of 0.25 (TH p. 209).
+#   each run (TH Figs. 6.3 and 6.4). The author puts the largest error of a measured uptake with circulating gas at 12 %, and at 5 % for MEA below a loading of 0.25 (TH p. 209);
+#   for the runs with a stagnant gas, those of 15 wt% MEA and MDEA, at 2.4 % (TH p. 208).
 # - **The printed sensitivity tables** (TH Tables 8-2 and 8-3, pp. 169-170; Tables 7-2 and 8-4, pp. 142 and 171), typed from the page images. They are results of the author's model, not measurements.
 # - **Curves**: viscosity (TH Fig. 7.3), equilibrium pressure and free MEA (Fig. 3 of the paper), and the velocity profile of a flow calculation (TH Fig. 7.14). DIGITISED model curves.
 # - **Check values** from an independent script, not from the page.
@@ -363,11 +365,12 @@ say("The line \"2*D\" of TH Tables 8-2 and 8-3 is the uptake with both diffusivi
     "| 30 wt% MEA, 1 kPa | <<d>> | <<c:.2f>> | no velocity runs | |\n| 23.5 wt% MDEA, 5 kPa | <<e>> | <<c:.2f>> | no velocity runs | |",
     a=lst(MEA15), b=lst(MDEA90), d=lst(MEA30), e=lst(MDEA5), c=M.CUBE, ga=lst(G19), gb=lst(G21), sa=lst(S19), sb=lst(S21))
 say("**What was measured.** No run had a mixing point. The runs varied the velocity, and by step 2 above each of the four sections takes up a quarter of what the module takes up at four times the velocity, from its own loading. "
-    "The fourth and fifth columns apply this *velocity rule* to the runs at 8.4 to 33.6 mm/s (DIGITISED; inlet loadings <<l19>> for MEA and <<l21>> for MDEA, power laws in the velocity, linear between the loadings). "
+    "The fourth and fifth columns apply this *velocity rule* to the runs at 8.4 to 33.6 mm/s (DIGITISED; inlet loadings <<l19>> for MEA and <<l21>> for MDEA, power laws in the velocity, linear in the loading and continued beyond the last measured one, to 0.36 for MEA and 0.34 for MDEA). "
     "For 15 wt% MEA the four measured series rise with the inlet loading, <<g19>> (in the order of the loadings), for the printed <<f:.2f>> of fresh solution; the author's simulated runs give <<s0:.2f>> to <<s1:.2f>>. "
+    "A saturated wall gives <<sw:.2f>> at $X$ = 0.008, so the measured value at the highest loading lies above what this model can give; the cause is not established. "
     "For MDEA the measured runs give <<m0:.2f>> to <<m1:.2f>> (within <<m:.3f>> of the printed <<fm:.2f>>), the author's simulated runs <<t0:.2f>> to <<t1:.2f>> (within <<ms:.3f>>). "
     "This is no independent test of the printed factors: Hoff fitted the diffusivity of his model to runs under these conditions (TH p. 143, pp. 170 and 171). Nothing is fitted on this page.",
-    l19=", ".join(f"{q:g}" for q in RUNS.loadings("7.19")), l21=", ".join(f"{q:g}" for q in RUNS.loadings("7.21")), g19=lst(G19), f=F15, s0=S19.min(), s1=S19.max(),
+    l19=", ".join(f"{q:g}" for q in RUNS.loadings("7.19")), l21=", ".join(f"{q:g}" for q in RUNS.loadings("7.21")), g19=lst(G19), f=F15, s0=S19.min(), s1=S19.max(), sw=B["c3_gain"],
     m0=G21.min(), m1=G21.max(), m=B["c9_mdea_dev"], fm=FMDEA, t0=S21.min(), t1=S21.max(), ms=B["c9_mdea_sim_dev"])
 say("Do not read the ratio of the uptakes at $4v$ and $v$ itself as the gain of three points: it leaves out that each section starts with more CO2. In a tube with a saturated wall at $X$ = 0.008 it is <<v:.2f>>, where three mixing points give <<g:.2f>> and a doubled diffusivity <<d:.2f>>. "
     "The printed <<f:.2f>> for 15 wt% MEA is that of a saturated wall; $X$ = 0.008 is CHOSEN for it, since the page has no viscosity for 15 wt% MEA, and the factor of the doubled diffusivity moves from <<lo:.2f>> to <<hi:.2f>> between $X$ = 0.004 and 0.03.",
@@ -375,7 +378,8 @@ say("Do not read the ratio of the uptakes at $4v$ and $v$ itself as the gain of 
 _t72 = {(sol, c): printed(sol, 90, col=c, table=OTHER) for sol in ("15 wt% MEA", "23.5 wt% MDEA") for c in ("factor_2D_am_alone", "factor_2D_cb_alone")}
 B.update(M.table72_claims(_t72, FMDEA))
 say("**A table has to double both diffusivities.** TH Table 7-2 (p. 142) doubles them one at a time. For 15 wt% MEA at 40 °C it prints <<a:.2f>> for the amine and <<b:.2f>> for the bound CO2, against <<f:.2f>> for both together in Table 8-3. "
-    "For 23.5 wt% MDEA it prints <<c:.2f>> for each, the same as Table 8-3 for both together (<<g:.2f>>).",
+    "For 23.5 wt% MDEA it prints <<c:.2f>> for each, the same as Table 8-3 for both together (<<g:.2f>>). "
+    "The two tables also start from different diffusivities of the amine: for 15 wt% MEA at 40 °C the uptake is 3.89 and 4.06 × 10⁻⁴ mol/s.",
     a=_t72[("15 wt% MEA", "factor_2D_am_alone")], b=_t72[("15 wt% MEA", "factor_2D_cb_alone")], f=F15, c=_t72[("23.5 wt% MDEA", "factor_2D_am_alone")], g=FMDEA)
 
 # %% [markdown]
@@ -546,13 +550,14 @@ say("The one-field model replaces the reaction layer by its thin-layer uptake $(
 #
 # The rule itself is a scaling argument and needs no solver, and reading the printed factors as gains needs only the rule. The gains by the velocity rule are arithmetic on the data. pymrm carries the tests: the reacting tube with two
 # fields whose diffusivities follow the loading (`construct_grad`, `construct_div`, `construct_coefficient_matrix`, `NumJac`, `newton`), marched as a batch, with a restart at each mixing point; the comparison with the printed Table 8-2 and with the 32 runs;
-# and the range of the gain at low pressure. In neither source: that the sensitivity to the diffusivity is the gain of mixing points, how far this holds, and the size of the gain at both ends of an absorber. From the sources: the advice itself (p. 4918), the cube-root law and the remark that in the
+# and the range of the gain at low pressure. In neither source: that the printed sensitivity to the diffusivity can be read as the gain of mixing points when a reaction and a membrane also resist, how far this holds,
+# and the size of the gain at both ends of an absorber. From the sources: the advice itself (p. 4918), the cube-root law (its Eq. 47 contains the same equivalence for physical absorption) and the remark that in the
 # fast reaction regime "practically no dependence of liquid velocity would be expected" (p. 4917), and the trend with the pressure (TH p. 181).
 
 # %% [markdown]
 # ## Reuse
 #
-# - **In practice:** for 30 wt% MEA in this tube (40 °C, 8.4 mm/s, loading 0.2) three ideal mixing points raise the uptake by about 30 to 45 % at 5 kPa, but by about 10 to 20 % at 1.1 kPa (Results 4), where the cube-root law would promise 59 %. Compare that with the cost and the pressure drop of the points, which the page does not know.
+# - **In practice:** for 30 wt% MEA in this tube (40 °C, 8.4 mm/s, loading 0.2) three ideal mixing points raise the uptake by about 30 to 45 % at 5 kPa, but by about 10 to 20 % at 1.1 kPa (Results 4), where the cube-root law would promise 59 %. In a tube of 1 mm, the size in the pilot module (p. 4918), the same length and velocity give $X$ near 0.1: the rule no longer holds, and the gain at 5 kPa is about 1.20 (last cell of this section). Compare that with the cost and the pressure drop of the points, which the page does not know.
 # - **Reading a published sensitivity table:** take the factor for *both* diffusivities doubled, amine and bound CO2, not that of free CO2. It is about the gain of three points for that tube, flow and pressure. For another number of points the diffusivity has to be raised by $\sqrt{N+1}$.
 # - **Your own tube:** `mixing_gain(radius, length, velocity, diffusivity, amine, wall_law, y0, points)` in `model.py` returns the gain with the points (`gain`), with the raised diffusivity (`raised`) and $X$. `wall_law` is the uptake in mol/(m² s) as a function of the wall loading at your CO2 pressure;
 #   `Properties.wall_law(p, radius, wall)` is that of 30 wt% MEA at 40 °C. The function takes the reaction layer as thin beside the tube, so it cannot show the failure at a slow reaction (Results 1). It warns when, at a saturated wall of the same $X$ and number of points, the raised diffusivity would promise over 0.02 more than the points give (for three points above $X$ = 0.0288), where `gain` is the one to use, and stops at a velocity that is not positive, less than one point, an inlet loading outside `y_range` (0 to 0.5 for the MEA curves), or a solution that would give off CO2.
@@ -641,7 +646,7 @@ for name, (kind, opt) in SPEC.items():
         claims.exact(name, int(B[name]), **opt)
     else:
         getattr(claims, kind)(name, float(B[name]), **opt)
-for lit, name in (("33 %", "mea_more_first"), ("65 %", "mea_more_last"), ("7 %", "fit_more_min"), ("12 %", "fit_more_max"), ("0.03", "gap_wall_max"), ("0.06", "gap_wall9_fast"), ("0.03", "x_limit"), ("1 %", "free_share")):
+for lit, name in (("33 %", "mea_more_first"), ("65 %", "mea_more_last"), ("1.56", "c3_gain"), ("7 %", "fit_more_min"), ("12 %", "fit_more_max"), ("0.03", "gap_wall_max"), ("0.06", "gap_wall9_fast"), ("0.03", "x_limit"), ("1 %", "free_share")):
     claims.says(lit, name)
 
 # %%
