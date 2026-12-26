@@ -26,16 +26,15 @@
 #
 # **Catalog ID:** `I1.21` · **Structures:** `S4`, `S7`, `S8` · **Tier:** T1
 #
-# An SCR catalyst removes NO from exhaust gas with ammonia; it stores ammonia while it is cool and gives it off when it
-# heats up. This page calculates what becomes of that store when the ammonia dosing has stopped, gas with 400 ppm NO
-# flows on, and the whole catalyst is heated evenly from 200 to 400 °C at 1 K/s, with the constants that Olsson et al.
-# (2015) determined for one Cu-chabazite catalyst on a monolith (a honeycomb of channels). **The part of the store that
-# goes to NO has a ceiling: about 35 mol per m³ of monolith, whether steady dosing had stored 45 or 90, and most of the
-# rest leaves as ammonia. The reason is time: the larger store leaves at a higher concentration, so the catalyst is empty
-# after nearly the same time in both cases, and only the NO that arrives in that time can use it; more NO, more gas or a
-# slower ramp raises the ceiling.** The paper has no such run to compare with: it heats a filled catalyst without dosing
-# only in gas without NO, and in its run with NO, where the dosing stays on, more ammonia leaves on heating through most
-# of this range than the model gives.
+# An SCR catalyst removes nitrogen monoxide (NO) from exhaust gas by a reaction with ammonia, and it stores ammonia
+# while it is cool. This page calculates what becomes of that store when the ammonia dosing has stopped, gas with 400
+# ppm NO flows on, and the whole catalyst is heated evenly from 200 to 400 °C at 1 K/s and kept there, with the
+# constants that Olsson et al. (2015) determined for one Cu-chabazite catalyst on a monolith (a honeycomb of channels).
+# **Whether 45 or 90 mol of ammonia per m³ of monolith had been stored, nearly the same amount, about 35, removes NO,
+# and most of the rest leaves as ammonia.** The larger store leaves at a higher concentration, so the catalyst is empty
+# after nearly the same time, and only the NO that arrives in that time can use it; more NO, more gas or a slower ramp
+# raises the amount. The paper has no such run to compare with, and in its run with NO, where the dosing stays on, more
+# ammonia leaves on heating through most of this range than the model gives.
 
 # %%
 # Bootstrap: the pymrm this page was checked with, and the gallery files it was
@@ -149,13 +148,16 @@ def say(text, **v):
 # The constants are those of Table 2 (p. 215) and the site densities 81.1, 7.84 and 129 mol/m³ are those of p. 219; both
 # stand in `Kinetics` of `model.py`. The desorption energies of S1 (with its coverage dependence) and S2 come from
 # micro-calorimetry on the powder, $E_4$ and $E_6$ from Arrhenius plots (footnotes of Table 2), and the O$_2$ orders from
-# runs on Cu/BEA (pp. 221, 222). The site densities and other constants were tuned to the storage, oxidation and SCR runs.
+# runs on Cu/BEA (pp. 221, 222). The site densities and constants of S2,
+# S3 and the oxidation were tuned to the storage and oxidation runs (pp. 218 to 222), and the SCR run "was used to
+# develop the model" (p. 222). The paper does not say how the constants of reactions 7 to 10 were set.
 #
 # **What the authors say of it.** "The updated model well describes the NO, NH3 and N2O concentrations" (p. 223, on
 # Fig. 11).
 #
-# **Slips of the print that change no result.** Eq. 1 is printed without a minus sign before the convective term. Eq. 4
-# has the difference between the gas bulk and the reaction layer the wrong way round for the signs of Eqs. 1 and 2. The
+# **Slips of the print that change no result.** Eq. 1 is printed without a minus sign before the convective term. With
+# the symbols as the nomenclature defines them (p. 213), Eq. 4 has the difference between the gas bulk and the reaction
+# layer the wrong way round for the signs of Eqs. 1 and 2; the equation or the two definitions are interchanged. The
 # measured line in Figs. 10a and 11a is labelled "NH3 Exp."; the caption and the curve say NO.
 #
 # | symbol | meaning | code |
@@ -446,7 +448,7 @@ plt.show()
 say("The page's lines lie <<a:.1f>> (NH$_3$), <<b:.1f>> (NO) and <<c:.2f>> ppm (N$_2$O) rms from the drawn lines of Fig. 11. "
     "Film and pore resistance, the 0 °C of the flow and the factor of 4 in r6 and r7 can each be seen in these scores; the "
     "chosen channel diameter hardly can. Against the measured lines, at the same ten steps, the page is as far off as the authors' own lines "
-    "(NH$_3$ <<d:.1f>> and <<e:.1f>> ppm, NO <<f:.1f>> and <<g:.1f>> ppm). The SCR constants were tuned to this same run, "
+    "(NH$_3$ <<d:.1f>> and <<e:.1f>> ppm, NO <<f:.1f>> and <<g:.1f>> ppm). This same run was used to develop the model (p. 222), "
     "so R1 tests the reading of the equations, not the model.",
     a=B["c1_nh3"], b=B["c1_no"], c=B["c1_n2o"], d=B["meas_page"][0], e=B["meas_drawn"][0], f=B["meas_page"][1], g=B["meas_drawn"][1])
 
@@ -515,7 +517,7 @@ fig.tight_layout()
 plt.show()
 
 # %%
-say("**The ceiling.** With <<a:.1f>> mol/m³ at the start <<b:.1f>> go to NO; with <<c:.1f>> it is <<d:.1f>>. Of each further mol "
+say("**The ceiling.** With <<a:.1f>> mol/m³ at the start <<b:.1f>> remove NO; with <<c:.1f>> it is <<d:.1f>>. Of each further mol "
     "stored <<e:.2f>> mol slips. At a dose of 1 the store is <<f:.1f>>: <<g:.1f>> used, <<h:.1f>> slip, <<i:.1f>> oxidised. "
     "Below the ceiling it is different: at a dose of 0.6 nearly the whole store of <<j:.1f>> is used (<<k:.1f>>).\n\n"
     "**Why.** NO is removed as long as there is ammonia on the catalyst. The NO leaving passes half of the feed after "
@@ -580,10 +582,10 @@ print(f"used amount from an even store of {EVEN.store:.0f} on 24 cells with the 
 for (k, r), g in zip(zip(CAUSES, _each), GAIN.values()):
     print(f"  {k:<34}{r.used:8.2f}   the term adds {g:+.2f}   (time steps made with implicit Euler: {r.replaced})")
 _g = list(GAIN.values())
-say("So the front explains why the amount is flat. The step from <<f:.0f>> to about <<u:.0f>> has several parts. From an even store of <<s:.0f>> the printed rates give <<b:.1f>> on 24 cells; "
+say("The step from <<f:.0f>> to about <<u:.0f>> has several parts. From an even store of <<s:.0f>> the printed rates give <<b:.1f>> on 24 cells; "
     "leaving out film and pores lowers this by <<ga:.1f>>, making the exchange at S3 100 times as fast by <<gb:.1f>>, making r6 100 times as fast by <<gc:.1f>>, and leaving out oxidation "
-    "raises it by <<gd:.1f>>. Each term is changed alone, and the parts are not added up.",
-    f=FRONT.used, u=B["used_full"], s=EVEN.store, b=_base.used, ga=_g[0], gb=_g[1], gc=_g[2], gd=-_g[3])
+    "raises it by <<gd:.1f>>. Each term is changed alone; all taken out together, as above, the amount is <<v:.1f>> (120 cells).",
+    f=FRONT.used, u=B["used_full"], s=EVEN.store, b=_base.used, ga=_g[0], gb=_g[1], gc=_g[2], gd=-_g[3], v=FAST_USED[1])
 
 # %% [markdown]
 # ### R4. Each NO level, ramp rate and flow has its own ceiling
@@ -644,7 +646,7 @@ plt.show()
 # %%
 say("The ceiling runs from <<a:.0f>> mol/m³ at 5 K/s to <<b:.0f>> at 0.25 K/s, and from <<c:.0f>> at 200 ppm to <<d:.0f>> at 800 ppm; at twice the flow it is <<m:.0f>>. Above it the "
     "used amount still creeps up, by at most <<e:.0f>> % from a dose of 1 to a dose of 6 in the eight conditions. Below it the store is used: of a store of "
-    "two thirds of the ceiling at least <<f:.0f>> % goes to NO. The number 45 is therefore not special: at 800 ppm a store of <<g:.0f>> lies "
+    "two thirds of the ceiling at least <<f:.0f>> % removes NO. The number 45 is therefore not special: at 800 ppm a store of <<g:.0f>> lies "
     "below the ceiling and <<h:.0f>> % of it is used.",
     a=CEIL["400 ppm, 5 K/s"]["ceiling"], b=CEIL["400 ppm, 0.25 K/s"]["ceiling"], c=CEIL["200 ppm, 1 K/s"]["ceiling"], d=CEIL["800 ppm, 1 K/s"]["ceiling"], m=CEIL["400 ppm, 1 K/s, twice the flow"]["ceiling"],
     e=np.ceil(100 * B["c4_rise_max"]), f=np.floor(100 * B["share_min"]), g=B["store_800_07"], h=100 * B["c4_800_share"])
@@ -1160,7 +1162,7 @@ print(f"run time (here {time.time() - T_START:.0f} s; " + ", ".join(f"{k} {v:.0f
 # **What the page does not claim.** That the 35 mol/m³ is measured, or that it holds for another catalyst, another NO
 # level, flow, start or end temperature, for NO$_2$ or hydrocarbons in the gas, or for a store that sits at the outlet
 # end. It is per m³ of this monolith (847 mg of coating in 6.9 cm³) at 30,300 1/h. Agreement with the figures does not test the model
-# independently, since most of the constants were tuned to them. The slip of this page is no bound on the real one.
+# independently, since many of the constants were tuned to them. The slip of this page is no bound on the real one.
 
 # %% [markdown]
 # ## What pymrm adds
@@ -1178,10 +1180,12 @@ print(f"run time (here {time.time() - T_START:.0f} s; " + ", ".join(f"{k} {v:.0f
 # ## Reuse
 #
 # - **What becomes of a store:** `split_store(no, dose, rate, T0, T_end, bed, kin, flow)` in `model.py` returns the store, the used, slipped and oxidised
-#   ammonia, the peak and the conversion before the ramp. The run above uses it at 250 ppm NO and 0.5 K/s. It uses 24 cells: good to about 3 % for the used amount; at a low flow the store and the slip can be several percent too high (use `nz=96`; the low-flow case above
-#   prints the numbers), and a peak near 10 ppm needs the extrapolation of R5.
+#   ammonia, the peak and the conversion before the ramp. The run above uses it at 250 ppm NO and 0.5 K/s. `no` is in ppm,
+#   `dose` is NH3 per NO, `rate` in K/s, `T0` and `T_end` in °C, and `flow` is a multiple of the flow of `bed` (1 is the 30,300 1/h of the paper), not mol/(m³ s). It uses 24 cells: good to about
+#   3 % for the used amount from 0.4 of the flow upwards. At 0.4 the store and the slip are already too high (the low-flow case above prints the numbers; `nz=96` helps). It is not meant for a lower
+#   flow: there even `nz=96` gives too much slip and too high a peak. A peak near 10 ppm needs the extrapolation of R5.
 # - **A quick estimate:** `fast_limit(no, rate, T0, T_end, store, bed, kin, flow)` returns the used amount and the critical store for fast rates in a fraction
-#   of a second. It needs the isotherm only. Left out, `store` is taken as larger than the critical one; pass the real store when it is smaller, or the result is too high. In the eight conditions of R4 it lies below the ceiling of the full model; use it for trends.
+#   of a second. It needs the isotherm only. Left out, `store` is taken as larger than the critical one; pass the real store when it is smaller, or the result is too high. In the eight conditions of R4 it lies below the ceiling of the full model; use it for trends. It leaves out oxidation, so at a low flow, where oxidation takes much of the store, it is too high.
 # - **Another catalyst:** put its rate constants and site densities in `Kinetics` and its size, coating and flow in `Monolith`. The site densities are per m³ of monolith
 #   and do not follow `coating`: twice the washcoat needs twice `psi1`, `psi2` and `psi3`. `washcoat=2.0` of `split_store`, or `scaled_washcoat`, scales the coating and the three
 #   site densities together (R6). The rates have the form of Table 1; other reactions go in `reaction_rates` and `production`.

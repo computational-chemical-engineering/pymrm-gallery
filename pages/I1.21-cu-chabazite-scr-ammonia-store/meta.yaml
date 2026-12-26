@@ -31,7 +31,7 @@ also_read:
     title: "A kinetic model for ammonia selective catalytic reduction over Cu-ZSM-5"
     container: "Applied Catalysis B: Environmental 81, 203-217"
     doi: 10.1016/j.apcatb.2007.12.011
-    note: "Film coefficient only: Sh = 3 (p. 206)."
+    note: "Film coefficient, Sh = 3 (p. 206); runs with steps in the ammonia feed at 175 and 350 C (p. 215)."
 
 pymrm_min_version: "3.4.1"
 runtime_seconds: 275

@@ -712,6 +712,8 @@ def split_store(no=400.0, dose=1.0, rate=1.0, T0=200.0, T_end=400.0, bed=Monolit
                 nz=24, nl=2, hold=900.0, washcoat=1.0):
     """What becomes of the ammonia stored at ``T0`` when the dosing stops and the catalyst is heated evenly.
 
+    ``no`` in ppm, ``dose`` NH3 per NO, ``rate`` in K/s, ``T0`` and ``T_end`` in degrees C, ``flow`` as a multiple of the
+    flow of ``bed`` (from 0.4; below it 24 cells are too coarse).
     Returns a dictionary: ``store``, ``used``, ``slip``, ``oxidised`` (mol/m3 monolith), ``peak`` (ppm) and
     ``conversion`` (of NO at steady dosing). ``washcoat`` multiplies the coating and the site densities
     together (`scaled_washcoat`). Raises when the run ends before the catalyst is empty, or when the solver
