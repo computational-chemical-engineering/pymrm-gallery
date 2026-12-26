@@ -1,0 +1,677 @@
+{
+  "page": "I1.21",
+  "format": 2,
+  "env": {
+    "pymrm": "3.4.1",
+    "numpy": "2.5.4",
+    "scipy": "1.18.1",
+    "openblas_coretype": "Haswell",
+    "threads": "1"
+  },
+  "metrics": {
+    "c1_nh3": {
+      "kind": "bound",
+      "value": 1.604634363631086,
+      "max": 3.0,
+      "basis": "chosen",
+      "note": "ppm rms, DIGITISED Fig. 11, 10 steps"
+    },
+    "c1_no": {
+      "kind": "bound",
+      "value": 1.2140390178803842,
+      "max": 3.0,
+      "basis": "chosen",
+      "note": "ppm rms, DIGITISED Fig. 11, 10 steps"
+    },
+    "c1_n2o": {
+      "kind": "bound",
+      "value": 0.11446894937371686,
+      "max": 0.3,
+      "basis": "chosen",
+      "note": "ppm rms, DIGITISED Fig. 11, 10 steps"
+    },
+    "c2_fig10_nh3": {
+      "kind": "bound",
+      "value": 2.2025757686634035,
+      "max": 4.0,
+      "basis": "chosen",
+      "note": "ppm rms, DIGITISED Fig. 10, 10 steps"
+    },
+    "c2_fig10_no": {
+      "kind": "bound",
+      "value": 1.4575898540595338,
+      "max": 4.0,
+      "basis": "chosen",
+      "note": "ppm rms, DIGITISED Fig. 10, 10 steps"
+    },
+    "c2_fig8b": {
+      "kind": "bound",
+      "value": 3.895636329871681,
+      "max": 8.0,
+      "basis": "chosen",
+      "note": "ppm rms, DIGITISED Fig. 8b, 8 steps"
+    },
+    "c3_gap_49": {
+      "kind": "bound",
+      "value": 4.464190098961467,
+      "max": 10.0,
+      "basis": "chosen",
+      "note": "C, half release against the drawn line, DIGITISED Fig. 6a"
+    },
+    "c3_gap_157": {
+      "kind": "bound",
+      "value": 7.98768340461379,
+      "max": 10.0,
+      "basis": "chosen",
+      "note": "C, half release against the drawn line, DIGITISED Fig. 6b"
+    },
+    "c4_spread": {
+      "kind": "bound",
+      "value": 0.04613145517006571,
+      "max": 0.1,
+      "basis": "chosen",
+      "note": "(max - min)/mean of the used amount, stores 45 to 92"
+    },
+    "c4_rise_max": {
+      "kind": "bound",
+      "value": 0.09167281723756604,
+      "max": 0.1,
+      "basis": "chosen",
+      "note": "growth of the used amount from dose 1 to 6, largest of 8 conditions; its row moves the 400 ppm case"
+    },
+    "c4_800_share": {
+      "kind": "bound",
+      "value": 0.9818286428669759,
+      "min": 0.95,
+      "basis": "chosen",
+      "note": "share used at 800 ppm and dose 0.7, below the ceiling"
+    },
+    "share_min": {
+      "kind": "bound",
+      "value": 0.9184892365852996,
+      "min": 0.9,
+      "basis": "chosen",
+      "note": "share used of a store of 2/3 of the ceiling, 8 conditions"
+    },
+    "c5_gap": {
+      "kind": "bound",
+      "value": 0.0003865376571470236,
+      "max": 0.03,
+      "basis": "chosen",
+      "note": "used amount at dose 1 against the check value"
+    },
+    "c6_slope": {
+      "kind": "bound",
+      "value": 0.9323235416629901,
+      "min": 0.88,
+      "basis": "chosen",
+      "note": "mol slip per mol stored"
+    },
+    "time_spread": {
+      "kind": "bound",
+      "value": 0.02829919918503987,
+      "max": 0.06,
+      "basis": "chosen",
+      "note": "time of NO breakthrough, longest over shortest of 5 stores, minus 1; set after the run"
+    },
+    "used_low": {
+      "kind": "value",
+      "value": 33.716001952339184,
+      "rtol": 0.003
+    },
+    "used_high": {
+      "kind": "value",
+      "value": 35.250492431712516,
+      "rtol": 0.003
+    },
+    "used_full": {
+      "kind": "value",
+      "value": 35.08193161874228,
+      "rtol": 0.003
+    },
+    "slip_full": {
+      "kind": "value",
+      "value": 43.097732186364084,
+      "rtol": 0.003
+    },
+    "store_low": {
+      "kind": "value",
+      "value": 44.52022744245968,
+      "rtol": 0.003
+    },
+    "store_high": {
+      "kind": "value",
+      "value": 90.06070651524561,
+      "rtol": 0.003
+    },
+    "store_full": {
+      "kind": "value",
+      "value": 83.63030238322905,
+      "rtol": 0.003
+    },
+    "X_full": {
+      "kind": "value",
+      "value": 0.9167255790180838,
+      "rtol": 0.003
+    },
+    "time_low": {
+      "kind": "value",
+      "value": 228.3038588028979,
+      "rtol": 0.003
+    },
+    "time_high": {
+      "kind": "value",
+      "value": 234.3803890662509,
+      "rtol": 0.003
+    },
+    "peak_low": {
+      "kind": "value",
+      "value": 379.2550027887355,
+      "rtol": 0.01
+    },
+    "peak_high": {
+      "kind": "value",
+      "value": 858.8689664014433,
+      "rtol": 0.01
+    },
+    "c7_dose": {
+      "kind": "bound",
+      "value": 0.6195373597405577,
+      "min": 0.6,
+      "max": 0.64,
+      "basis": "chosen",
+      "note": "dose with a 10 ppm peak, limit of three grids"
+    },
+    "c7_store": {
+      "kind": "bound",
+      "value": 30.93119283102772,
+      "min": 29.5,
+      "max": 32.0,
+      "basis": "chosen",
+      "note": "mol/m3, store of that dose"
+    },
+    "c7_X": {
+      "kind": "value",
+      "value": 0.6135735961880594,
+      "rtol": 0.005
+    },
+    "front_used": {
+      "kind": "value",
+      "value": 27.150060823173916,
+      "rtol": 0.001
+    },
+    "front_critical": {
+      "kind": "value",
+      "value": 45.53856300000001,
+      "rtol": 0.005
+    },
+    "front_langmuir": {
+      "kind": "bound",
+      "value": 2.6349281785353895e-06,
+      "max": 0.0001,
+      "basis": "tolerance",
+      "note": "formula solved numerically against the closed form, 3 NO levels"
+    },
+    "fast_gap": {
+      "kind": "bound",
+      "value": 0.08416788501630768,
+      "max": 0.1,
+      "basis": "chosen",
+      "note": "Channel with fast rates on 120 cells against the front, stores 45 and 90"
+    },
+    "ceil_400_1": {
+      "kind": "value",
+      "value": 35.68817383616205,
+      "rtol": 0.003
+    },
+    "ceil_400_025": {
+      "kind": "value",
+      "value": 65.6382091304628,
+      "rtol": 0.003
+    },
+    "ceil_400_5": {
+      "kind": "value",
+      "value": 21.88255603919946,
+      "rtol": 0.003
+    },
+    "ceil_200_1": {
+      "kind": "value",
+      "value": 21.457387167001457,
+      "rtol": 0.003
+    },
+    "ceil_800_1": {
+      "kind": "value",
+      "value": 57.63171990380277,
+      "rtol": 0.003
+    },
+    "ceil_flow2": {
+      "kind": "value",
+      "value": 53.42860549410741,
+      "rtol": 0.003
+    },
+    "r6_min": {
+      "kind": "value",
+      "value": 31.755422712669837,
+      "rtol": 0.003
+    },
+    "r6_max": {
+      "kind": "value",
+      "value": 38.82823396849612,
+      "rtol": 0.003
+    },
+    "r6_wave_1": {
+      "kind": "value",
+      "value": 39.14433870382785,
+      "rtol": 0.003
+    },
+    "r6_jump_1": {
+      "kind": "value",
+      "value": 21.320892342775192,
+      "rtol": 0.003
+    },
+    "r6_outlet_min": {
+      "kind": "value",
+      "value": 27.368762671633686,
+      "rtol": 0.003
+    },
+    "r6_outlet_max": {
+      "kind": "value",
+      "value": 31.508083172421678,
+      "rtol": 0.003
+    },
+    "c9_ratio": {
+      "kind": "bound",
+      "value": 0.9600457965738328,
+      "min": 0.85,
+      "max": 1.15,
+      "basis": "chosen",
+      "note": "gain of the heat wave over the NO fed in half the passage time"
+    },
+    "c9_spread": {
+      "kind": "bound",
+      "value": 0.03608668328111411,
+      "max": 0.1,
+      "basis": "chosen",
+      "note": "(max - min)/mean, heat wave, doses 0.8, 1, 1.2"
+    },
+    "rel_page_208": {
+      "kind": "value",
+      "value": 29.85547462096919,
+      "rtol": 0.005
+    },
+    "rel_page_258": {
+      "kind": "value",
+      "value": 5.164789732702573,
+      "rtol": 0.02
+    },
+    "rel_refit_208": {
+      "kind": "value",
+      "value": 36.02914518358931,
+      "rtol": 0.005
+    },
+    "rel_refit_258": {
+      "kind": "value",
+      "value": 15.896710799863103,
+      "rtol": 0.02
+    },
+    "c11_ratio_208": {
+      "kind": "bound",
+      "value": 1.4177239771372625,
+      "min": 1.2,
+      "basis": "chosen",
+      "note": "measured over drawn release, 208 to 258 C, DIGITISED Fig. 11b"
+    },
+    "c11_ratio_258": {
+      "kind": "bound",
+      "value": 3.703726435384113,
+      "min": 1.2,
+      "basis": "chosen",
+      "note": "measured over drawn release, 258 to 308 C, DIGITISED Fig. 11b"
+    },
+    "rival_spread": {
+      "kind": "bound",
+      "value": 0.021769647292171748,
+      "max": 0.05,
+      "basis": "chosen",
+      "note": "refitted constants, doses 0.8 to 2"
+    },
+    "rival_gap": {
+      "kind": "bound",
+      "value": 0.06315142516572925,
+      "max": 0.1,
+      "basis": "chosen",
+      "note": "refitted against printed constants, used amount, doses 0.8 to 2"
+    },
+    "rival_used": {
+      "kind": "value",
+      "value": 37.581764173922814,
+      "rtol": 0.003
+    },
+    "refit_fig8b": {
+      "kind": "value",
+      "value": 26.661715359674172,
+      "rtol": 0.01
+    },
+    "page_fig8b": {
+      "kind": "value",
+      "value": 10.974301872688995,
+      "rtol": 0.01
+    },
+    "c10_orders_in": {
+      "kind": "exact",
+      "value": 3,
+      "margin": 0.09442954549535032,
+      "min_margin": 0.02,
+      "note": "of 4 orders in [0.85, 1.15]; the store misses"
+    },
+    "c10_limit_gap": {
+      "kind": "bound",
+      "value": 3.6437168718594926e-05,
+      "max": 0.005,
+      "basis": "chosen",
+      "note": "used amount, limit of three grids against the check value"
+    },
+    "c10_step": {
+      "kind": "bound",
+      "value": 0.00018023454118654136,
+      "max": 0.001,
+      "basis": "chosen",
+      "note": "relative change of the used amount with halved time steps"
+    },
+    "c10_roundoff": {
+      "kind": "bound",
+      "value": 3.347435756276643e-13,
+      "max": 0.01,
+      "basis": "tolerance",
+      "note": "change by a 100 times tighter Newton tolerance over the last grid difference"
+    },
+    "c10_layers": {
+      "kind": "bound",
+      "value": 0.0004891544701564055,
+      "max": 0.005,
+      "basis": "chosen",
+      "note": "used amount, 3 against 5 layers"
+    },
+    "c12_uptake": {
+      "kind": "bound",
+      "value": 6.661338147750939e-16,
+      "max": 0.001,
+      "basis": "theory",
+      "note": "uptake of a clean bed against the equilibrium store"
+    },
+    "balance": {
+      "kind": "bound",
+      "value": 1.1058887139370199e-10,
+      "max": 1e-08,
+      "basis": "identity",
+      "structural": true,
+      "note": "NH3 minus NO, mol/m3, every run; no row can move it"
+    },
+    "reuse_used": {
+      "kind": "value",
+      "value": 36.519732281541,
+      "rtol": 0.003
+    },
+    "reuse_store": {
+      "kind": "value",
+      "value": 78.3387532859836,
+      "rtol": 0.003
+    },
+    "reuse_front": {
+      "kind": "value",
+      "value": 28.297347486442828,
+      "rtol": 0.001
+    }
+  },
+  "quoted": {
+    "used_full": [
+      "35"
+    ],
+    "used_low": [
+      "34"
+    ],
+    "used_high": [
+      "35"
+    ],
+    "store_low": [
+      "45"
+    ],
+    "store_high": [
+      "90"
+    ]
+  },
+  "breaks": {
+    "c1_nh3": [
+      "no film and no pore resistance (20 x 5)",
+      "flow counted at 25 C (20 x 5)",
+      "r6 and r7 count single NO (20 x 5)",
+      "alpha = 0 (20 x 5)"
+    ],
+    "c1_no": [
+      "no film and no pore resistance (20 x 5)",
+      "flow counted at 25 C (20 x 5)",
+      "r6 and r7 count single NO (20 x 5)",
+      "alpha = 0 (20 x 5)"
+    ],
+    "c1_n2o": [
+      "r6 and r7 count single NO (20 x 5)",
+      "alpha = 0 (20 x 5)"
+    ],
+    "c2_fig10_nh3": [
+      "no film and no pore resistance (20 x 5)",
+      "r6 and r7 count single NO (20 x 5)",
+      "alpha = 0 (20 x 5)"
+    ],
+    "c2_fig10_no": [
+      "no film and no pore resistance (20 x 5)",
+      "r6 and r7 count single NO (20 x 5)",
+      "alpha = 0 (20 x 5)"
+    ],
+    "c2_fig8b": [
+      "alpha = 0 (20 x 5)"
+    ],
+    "c3_gap_49": [
+      "alpha = 0 (20 x 5)",
+      "S1 holds 10 kJ/mol more"
+    ],
+    "c3_gap_157": [
+      "alpha = 0 (20 x 5)",
+      "S1 holds 10 kJ/mol more"
+    ],
+    "page_fig8b": [
+      "alpha = 0 (20 x 5)"
+    ],
+    "c4_spread": [
+      "S1 does not desorb",
+      "the catalyst stays at 200 C"
+    ],
+    "c6_slope": [
+      "S1 holds 10 kJ/mol more",
+      "S1 does not desorb",
+      "the catalyst stays at 200 C",
+      "oxidation by O2 three times as fast"
+    ],
+    "c5_gap": [
+      "S1 holds 10 kJ/mol more",
+      "S1 does not desorb",
+      "the catalyst stays at 200 C",
+      "flow counted at 25 C (24 x 2)",
+      "S3 left out"
+    ],
+    "time_spread": [
+      "S1 does not desorb",
+      "the catalyst stays at 200 C"
+    ],
+    "rel_page_208": [
+      "S1 holds 10 kJ/mol more"
+    ],
+    "rel_page_258": [
+      "S1 holds 10 kJ/mol more"
+    ],
+    "rel_refit_208": [
+      "S1 holds 10 kJ/mol more"
+    ],
+    "rel_refit_258": [
+      "S1 holds 10 kJ/mol more"
+    ],
+    "c9_ratio": [
+      "bed with twice the heat capacity against the single front time"
+    ],
+    "c9_spread": [
+      "S1 does not desorb"
+    ],
+    "c4_rise_max": [
+      "the catalyst stays at 200 C"
+    ],
+    "rival_spread": [
+      "S1 does not desorb"
+    ],
+    "rival_gap": [
+      "S1 does not desorb"
+    ],
+    "rival_used": [
+      "S1 does not desorb"
+    ],
+    "ceil_400_1": [
+      "flow counted at 25 C (24 x 2)"
+    ],
+    "ceil_400_025": [
+      "flow counted at 25 C (24 x 2)"
+    ],
+    "ceil_400_5": [
+      "flow counted at 25 C (24 x 2)"
+    ],
+    "ceil_200_1": [
+      "flow counted at 25 C (24 x 2)"
+    ],
+    "ceil_800_1": [
+      "flow counted at 25 C (24 x 2)"
+    ],
+    "ceil_flow2": [
+      "flow counted at 25 C (24 x 2)"
+    ],
+    "r6_wave_1": [
+      "flow counted at 25 C (24 x 2)"
+    ],
+    "r6_jump_1": [
+      "flow counted at 25 C (24 x 2)"
+    ],
+    "r6_min": [
+      "flow counted at 25 C (24 x 2)"
+    ],
+    "r6_max": [
+      "flow counted at 25 C (24 x 2)"
+    ],
+    "r6_outlet_min": [
+      "flow counted at 25 C (24 x 2)"
+    ],
+    "r6_outlet_max": [
+      "flow counted at 25 C (24 x 2)"
+    ],
+    "front_used": [
+      "flow counted at 25 C (24 x 2)"
+    ],
+    "front_critical": [
+      "flow counted at 25 C (24 x 2)"
+    ],
+    "reuse_used": [
+      "flow counted at 25 C (24 x 2)"
+    ],
+    "reuse_store": [
+      "flow counted at 25 C (24 x 2)"
+    ],
+    "reuse_front": [
+      "flow counted at 25 C (24 x 2)"
+    ],
+    "used_low": [
+      "site densities x 0.8 (24 and 48 cells x 3, extrapolated)"
+    ],
+    "used_full": [
+      "site densities x 0.8 (24 and 48 cells x 3, extrapolated)"
+    ],
+    "used_high": [
+      "site densities x 0.8 (24 and 48 cells x 3, extrapolated)"
+    ],
+    "store_low": [
+      "site densities x 0.8 (24 and 48 cells x 3, extrapolated)"
+    ],
+    "store_full": [
+      "site densities x 0.8 (24 and 48 cells x 3, extrapolated)"
+    ],
+    "store_high": [
+      "site densities x 0.8 (24 and 48 cells x 3, extrapolated)"
+    ],
+    "slip_full": [
+      "site densities x 0.8 (24 and 48 cells x 3, extrapolated)"
+    ],
+    "X_full": [
+      "site densities x 0.8 (24 and 48 cells x 3, extrapolated)"
+    ],
+    "peak_low": [
+      "site densities x 0.8 (24 and 48 cells x 3, extrapolated)"
+    ],
+    "peak_high": [
+      "site densities x 0.8 (24 and 48 cells x 3, extrapolated)"
+    ],
+    "time_low": [
+      "site densities x 0.8 (24 and 48 cells x 3, extrapolated)"
+    ],
+    "time_high": [
+      "site densities x 0.8 (24 and 48 cells x 3, extrapolated)"
+    ],
+    "c7_dose": [
+      "site densities x 0.8 (24 and 48 cells x 3, extrapolated)"
+    ],
+    "c7_store": [
+      "site densities x 0.8 (24 and 48 cells x 3, extrapolated)"
+    ],
+    "c7_X": [
+      "site densities x 0.8 (24 and 48 cells x 3, extrapolated)"
+    ],
+    "c10_limit_gap": [
+      "site densities x 0.8 (24 and 48 cells x 3, extrapolated)",
+      "half a layer left out of the film resistance (24 and 48 cells x 3)"
+    ],
+    "c12_uptake": [
+      "S3 left out"
+    ],
+    "share_min": [
+      "oxidation by O2 three times as fast"
+    ],
+    "c4_800_share": [
+      "800 ppm and dose 0.7 heated at 5 K/s"
+    ],
+    "front_langmuir": [
+      "closed form at 1.01 times the NO level"
+    ],
+    "fast_gap": [
+      "front compared with the printed rates"
+    ],
+    "c11_ratio_208": [
+      "measured line 10 ppm lower",
+      "measured line 25 ppm lower"
+    ],
+    "c11_ratio_258": [
+      "measured line 25 ppm lower"
+    ],
+    "refit_fig8b": [
+      "rival with k4 of Table 2"
+    ],
+    "c10_orders_in": [
+      "5 steps over the ramp on the 96 cells only"
+    ],
+    "c10_step": [
+      "time steps ten times as long"
+    ],
+    "c10_roundoff": [
+      "one Newton step per stage"
+    ],
+    "c10_layers": [
+      "one washcoat layer instead of three"
+    ]
+  },
+  "rows": {
+    "defined": 23,
+    "recorded": 23
+  }
+}

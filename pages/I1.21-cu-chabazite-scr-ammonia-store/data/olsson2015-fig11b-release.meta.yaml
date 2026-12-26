@@ -1,0 +1,42 @@
+dataset_id: olsson2015-fig11b-release
+title: "Fig. 11a and b of Olsson et al. (2015): NH3 and NO leaving during each temperature step"
+status: complete
+provenance_tier:
+  tier: 4
+  note: DIGITISED figure reads, not data tables.
+source:
+  authors: ["Olsson, L.", "Wijayanti, K.", "Leistner, K.", "Kumar, A.", "Joshi, S. Y.", "Kamasamudram, K.", "Currier, N. W.", "Yezerets, A."]
+  year: 2015
+  title: "A multi-site kinetic model for NH3-SCR over Cu/SSZ-13"
+  container: "Applied Catalysis B: Environmental 174-175, 212-224"
+  doi: 10.1016/j.apcatb.2015.02.037
+  access: Publisher PDF held outside the repository, lawful access. No PDF and no page image is stored in this repository.
+  licence: all rights reserved (facts extracted; no figure or page image is reproduced)
+acquisition:
+  method: digitised
+  resolution: "300 ppi; 1 px = 1.56 ppm and 0.38 min"
+  figure: "Fig. 11a and b, journal page 222 (PDF page 11)"
+  tool: "poppler pdfimages + the planner's script digitise.py (numpy, Pillow), kept in the build notes (gallery-p-notes/i121_data/), not in the repository"
+  procedure: >
+    Embedded 300 ppi image; colour classes per pixel column, legend masked, axes from the centroids of the major tick marks. Value = mean row of the class in the column. Integral of the outlet concentration over the window times 375.531 mol/(m3 s), the flow counted at 0 C and 1 atm (a reading of this page).
+  operator: planner (Claude Opus 5.6, assisted); sidecar brought to the repository schema by the builder
+  date: 2026-12-25
+  estimated_error: "area: 2 ppm over 33 min is 1.5 mol/m3; peaks +-5 ppm"
+  completeness: "the seven steps up to 357.7 C"
+conditions: >
+  400 ppm NH3, 400 ppm NO, 8 % O2, 5 % H2O (p. 214), stepwise heating from 100 to 600 C. measured = line of the authors' measurement; drawn = line of the authors' simulation.
+columns:
+  - {name: window_start_min, unit: "min", description: "start of the window"}
+  - {name: window_end_min, unit: "min", description: "end of the window"}
+  - {name: T_before_C, unit: "degC", description: "catalyst temperature before the step"}
+  - {name: T_after_C, unit: "degC", description: "catalyst temperature after the step"}
+  - {name: NH3_out_measured, unit: "mol/m3", description: "NH3 leaving in the window per m3 of monolith, measured line"}
+  - {name: NH3_out_drawn, unit: "mol/m3", description: "NH3 leaving in the window per m3 of monolith, drawn line"}
+  - {name: NO_out_measured, unit: "mol/m3", description: "NO leaving in the window per m3 of monolith, measured line"}
+  - {name: NO_out_drawn, unit: "mol/m3", description: "NO leaving in the window per m3 of monolith, drawn line"}
+  - {name: peak_measured_ppm, unit: "ppm", description: "highest NH3, top edge of the measured line"}
+  - {name: peak_drawn_ppm, unit: "ppm", description: "highest NH3, top edge of the drawn line"}
+use: "Release at the heating steps (R7)."
+redistribution_basis: >
+  Numerical values are facts, not protected by copyright (Feist, 1991); extraction for scientific research is
+  covered by Art. 15n Auteurswet (DSM Art. 3). No figure, table image or page image is reproduced.
