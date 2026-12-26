@@ -1,11 +1,8 @@
 id: J1.22
 section: J
-title: Protein A capture of IgG
 catalog_reference: Perez-Almodovar & Carta, Journal of Chromatography A 1216 (2009)
 priority: P1
 tier: T2
-structures: S4+S8+S12
-status: needs-paper
 reference:
   authors:
   - Perez-Almodovar, E. X.
@@ -15,16 +12,28 @@ reference:
     polymers. I. Adsorption equilibrium and kinetics
   container: Journal of Chromatography A 1216 8339-8347
   doi: 10.1016/j.chroma.2009.09.017
+notes: 'Catalogue extension 2026-12-13; both PDFs read as page images 2026-12-26 and the
+  equations, parameters and figures confirmed. Part II subtitle in the catalogue was wrong
+  (it is "II. Pressure-flow curves and optimization for capture") and is corrected here and in
+  docs/catalog-extension-2026-12.yaml.'
+status: planned
+structures: [S4, S5, S8, S12]
+title: "Perez-Almodovar and Carta (2009): what the protein A capacity shortcut leaves out"
+source_decision: 'DECIDED BY THE PLANNER 2026-12-26 FROM THE PAGE IMAGES (300 PPI). BOTH PARTS ON DISK AND
+  READ IN FULL. PART I = ORIGIN OF THE EQUILIBRIUM, THE TWO KINETIC MODELS, THE CLOSED FORM AND EVERY PARAMETER
+  (PAGE = PDF + 8338). PART II = ORIGIN OF THE DBC SHORTCUT AND THE PRODUCTIVITY MODEL (PAGE = PDF + 8347).
+  CATALOGUE SUBTITLE FOR PART II WAS WRONG AND IS CORRECTED HERE. PRINTED: EQS 1-20 (I), EQS 5-11 (II),
+  TABLE 1 (I), ALL PARAMETERS, THE FITTED APPARENT PAIR 25/5.8E-8. NOT PRINTED: ANY DBC OR BREAKTHROUGH VALUE
+  AS A NUMBER (FIGURES ONLY), THE FIG. 9 PARAMETER PAIR (PINNED BY THE PRINTED N = 4.3 AT 1.1 MIN).
+  SIX CITED SOURCES NOT ON DISK, INCLUDING EQ. 9 ORIGIN [14]: NOTHING RESTS ON THEM.
+  MISPRINTS: EQ. 4 SCHMIDT GROUP INVERTED, FIG. 8B VELOCITY 1200 CM/H IMPOSSIBLE, 5.6 VS 5.7 CM.'
 paper:
-  on_disk: null
+  on_disk: /home/eajfpeters/papers/pymrm-gallery/PerezAlmodovar2009a-IgG-protein-A-macroporous-I-equilibrium-kinetics-JChromA1216-8339.pdf
+  on_disk_part2: /home/eajfpeters/papers/pymrm-gallery/PerezAlmodovar2009b-IgG-protein-A-macroporous-II-pressure-flow-capture-JChromA1216-8348.pdf
   open_access: false
-  checked: '2026-12-13'
-blocker:
-  kind: paper
-  question: ''
-  detail: 'PDF not on disk; requested from zotero on 2026-12-13 (TR09 browser route).
-    Details and all references: docs/catalog-extension-2026-12.yaml.'
-  artifacts: []
-notes: 'Catalogue extension 2026-12-13. Data availability judged from abstracts: confirm
-  the paper prints its equations and data before building.'
-updated: '2026-12-13'
+  checked: '2026-12-26'
+text_layer:
+  quality: born-digital Elsevier PDF; equations garble in the text layer
+  render_at: 300 ppi, pdftoppm (done; every number read on images)
+validation_route: the paper's own closed form (Part I Eqs 12-18) and its drawn curves (Figs 7, 8)
+updated: '2026-12-26'
