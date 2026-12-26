@@ -3,6 +3,7 @@
 import sys
 from pathlib import Path
 
+import pandas as pd
 import pytest
 
 HERE = Path(__file__).resolve().parent
@@ -54,6 +55,16 @@ def test_symbols_beyond_the_grid_or_of_an_unknown_coal(monkeypatch):
     monkeypatch.setattr(M, "GRID", M.TimeGrid(0.1, 1000))
     with pytest.raises(ValueError, match="GRID"):
         M.Symbols(fig)
+
+
+def test_two_runs_under_one_label_raise():
+    """Two series listed one after another under one (coal, furnace_K) label raise an error."""
+    curves, points = (load_data(f"kobayashi1977-fig6-{n}.csv", page=PAGE) for n in ("curves", "points"))
+    fig = M.Fig6(curves, points)
+    d = curves[curves.furnace_K == 1510]
+    with pytest.raises(ValueError, match="furnace_K"):
+        M.Fig6(pd.concat([d, d]), points)
+    assert fig.keys
 
 
 def test_symbols_for_three_coals(monkeypatch):

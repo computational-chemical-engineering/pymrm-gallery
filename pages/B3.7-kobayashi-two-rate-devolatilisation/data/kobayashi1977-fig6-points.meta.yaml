@@ -27,7 +27,7 @@ acquisition:
   procedure: Centroid of the white interior of each symbol on the native 300 ppi 1-bit scan; furnace temperature
     from the symbol shape. No model value used.
   completeness: 133 symbols. Fig. 2 (p. 415) shows more (among them lignite near 178 ms at 1510 and 1740 K, and
-    negative losses at 1000 K); it is not used, because its axis is broken at 100 ms and its zero line is about
+    negative losses at 1000 K); it is not used in this file (two of its symbols are in kobayashi1977-fig2-long-hold.csv), because its axis is broken at 100 ms and its zero line is about
     1 % off the ticks
   resolution: 300 ppi page scan; tick residuals of a linear axis at most 0.45 % weight loss
 conditions: Laminar flow furnace, argon, atmospheric pressure, +400-325 Tyler mesh coal; weight loss by difference.
