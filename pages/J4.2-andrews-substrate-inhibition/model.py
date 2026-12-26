@@ -441,7 +441,8 @@ def fate(X0_, S0_ini, S0_feed, P, tend=800.0, rtol=1e-12, event=True):
     Warns
     -----
     RuntimeWarning
-        When the run ends at ``tend`` with neither event (and ``event`` is True).
+        When the run ends at ``tend`` with neither event and not at the operating
+        state (and ``event`` is True).
     """
     ss = steady_states(P, S0_feed if not callable(S0_feed) else S0_feed(tend))
     if not ss:
@@ -473,7 +474,11 @@ def fate(X0_, S0_ini, S0_feed, P, tend=800.0, rtol=1e-12, event=True):
         return 1
     if len(s.t_events[1]):
         return -1
-    outcome = 1 if s.y[1, -1] < s_lo * 2 else -1
+    X_end, S_end = s.y[:, -1]
+    x_lo = Y * ((S0_feed(tend) if callable(S0_feed) else S0_feed) - s_lo)
+    if abs(S_end / s_lo - 1) < 1e-3 and abs(X_end / x_lo - 1) < 1e-3:
+        return 1                      # reached the operating state from below
+    outcome = 1 if S_end < s_lo * 2 else -1
     warnings.warn(f"fate: no outcome at tend = {tend:g} h, returned as {outcome:+d}; "
                   "raise tend", RuntimeWarning, stacklevel=2)
     return outcome
@@ -504,7 +509,7 @@ def separatrix_X_at(S_query, S0_feed, P, eps=1e-8):
     Raises
     ------
     RuntimeError
-        When the manifold does not reach ``S_query`` within 600 h.
+        When the manifold does not reach ``S_query`` within 200 residence times.
     """
     Sm = np.sqrt(P["Ks"] * P["Ki"])
     th, Y = P["theta"], P["Y"]
@@ -528,7 +533,7 @@ def separatrix_X_at(S_query, S0_feed, P, eps=1e-8):
 
     hit = lambda t, y: y[1] - S_query              # noqa: E731
     hit.terminal, hit.direction = True, -1
-    s = solve_ivp(rhs_back, [0, 600], np.array([x_hi, s_hi]) + eps * e, events=[hit],
+    s = solve_ivp(rhs_back, [0, 200 * th], np.array([x_hi, s_hi]) + eps * e, events=[hit],
                   rtol=1e-13, atol=1e-18, method="LSODA")
     if s.status < 0 or not len(s.t_events[0]):
         raise RuntimeError("the stable manifold did not reach the query substrate")

@@ -51,3 +51,11 @@ def test_fate_warns_when_no_outcome_at_tend():
         warnings.simplefilter("always")
         assert model.fate(0.006, 0.0, 5.0, Q, tend=20000.0) == 1
     assert not w
+
+
+def test_fate_recovery_from_below_does_not_warn():
+    """A run that reaches the operating state from a lower substrate has an outcome."""
+    import warnings
+    with warnings.catch_warnings():
+        warnings.simplefilter("error")
+        assert model.fate(2.5, 0.0, 5.0, P) == 1
