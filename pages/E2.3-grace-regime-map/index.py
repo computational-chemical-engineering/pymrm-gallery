@@ -32,11 +32,12 @@
 # times the particle size as in his example, gives about 0.46 mm, the Ergun criterion
 # about 1.17 mm.** With that bubble size the two agree only where the density difference
 # between particle and gas is 437 times the gas density, and the cloud criterion would put
-# four group B materials of his Table 7, of 0.52 to 1.04 mm, in group D. The cloud size
-# depends on the bubble size chosen: with bubbles of 500 times the particle size it is
-# 1.14 mm. Grace recommends the Ergun criterion; of the 13 group D powders in Geldart's
-# Fig. 3, which Grace leaves out of his Fig 4, about eight lie below the Ergun size (read
-# by eye). Grace found no data on this boundary for gases other than air.
+# four group B materials of his Table 7, of 0.52 to 1.04 mm, in group D. The limit from
+# the cloud criterion depends on the bubble size chosen: with bubbles of 500 times the
+# particle size it is 1.14 mm. Grace recommends the Ergun criterion; of the 13 group D
+# powders in Geldart's Fig. 3, which Grace leaves out of his Fig 4 because they were classed by their ability to
+# spout, about eight lie below the Ergun size (read by eye). Grace writes that data on the
+# influence of the gas properties on this boundary seem to be totally lacking.
 #
 # Grace's paper (*Canadian Journal of Chemical Engineering*, 1986, headed "1983 ERCO
 # Award Lecture (Updated)") puts gas-solid contactors on one map: the dimensionless
@@ -126,8 +127,8 @@ def say(text, **v):
 # few results to correlate the effect of pressure, and knew of no study of viscosity
 # alone. Grace (1986) writes the state of a uniform suspension as a function of
 # $d_p^*$, $U^*$ and $\Delta\rho/\rho$ only, and places A/B and B/D in $d_p^*$ as a
-# function of $\Delta\rho/\rho$ at most. C/A depends on the gas through $\rho/\mu^2$
-# (eq 14), so eq 15's 0.68 to 1.1 is for ambient air. The question the paper answers is
+# function of $\Delta\rho/\rho$ at most. Eq 14 fixes $g\Delta\rho d_p^3$ for C/A, so its
+# value in $d_p^*$ depends on the gas through $\rho/\mu^2$, and eq 15's 0.68 to 1.1 is for ambient air. The question the paper answers is
 # where each group ends; the question this page asks is whether the numbers he prints for
 # those ends are the ones his own equations give, and how much his two B/D criteria
 # disagree.
@@ -1021,15 +1022,18 @@ say("Eq 19, with $d_b$ = <<db:.0f>> $d_p$ and $\\epsilon_{mf}$ = <<em:.2f>>, end
 
 # %% [markdown]
 # The size of the bubbles is a choice (Grace: "some reasonable multiple, say 100, of the
-# particle size"; Geldart takes a bubble of 25 cm, his p. 290). The table gives eq 19's
+# particle size"; Geldart takes a bubble of 25 cm, his p. 290). The table gives eq 18's
 # size for the 2650 kg/m³ of the McGaw entry, and how many of the four group B materials
 # of Table 7 it calls group D, for several bubble sizes. Eq 21 contains no bubble size.
+# A material counts as group D only when it lies beyond the criterion at every density of its
+# printed range. The 25 cm row keeps Grace's $C_1$, $C_2$ and $\epsilon_{mf}$; Geldart's own
+# line (his eq 8) is another equation.
 
 # %%
 _bub = [(f"{m:g} $d_p$", cloud_um(K, K["t7_mcgaw_rho"], m), n_b_called_d(K, multiple=m)[0])
         for m in (50.0, K["eq18_db_over_dp"], 150.0, DB_MID, DB_BIG)]
 _bub.append(("25 cm (Geldart)", cloud_um(K, K["t7_mcgaw_rho"], db_m=0.25), n_b_called_d(K, db_m=0.25)[0]))
-display(pd.DataFrame({"bubble diameter": [b[0] for b in _bub], "eq 19 at 2650 kg/m³, mm": [f"{b[1] / 1e3:.2f}" for b in _bub],
+display(pd.DataFrame({"bubble diameter": [b[0] for b in _bub], "eq 18 at 2650 kg/m³, mm": [f"{b[1] / 1e3:.2f}" for b in _bub],
                       "of the 4 group B materials, called D": [b[2] for b in _bub]}))
 say("Eq 21 gives <<e21:.2f>> mm at that density. Read by eye from Geldart's Fig 3 (<<n:d>> crosses, each to about "
     "<<re:.0%>> in size and density difference), <<b:d>> of his group D powders lie below the eq 21 size at their "
@@ -1227,7 +1231,7 @@ assert (round(M["bd19_um_rho2650"] / 1e3, 2), round(M["bd21_um_rho2650"] / 1e3, 
 #   `A_rho_p` in `K` to place a powder in another gas, temperature or pressure. `air` uses the
 #   ideal gas law and a viscosity that does not depend on pressure: for a dense gas, such as
 #   CO2 at 40 bar and 293 K, take the real density, by scaling `A_M_air`, and the real
-#   viscosity, by `A_mu_factor`. This was run for N2 at 20 bar
+#   viscosity, by `A_mu_factor`. The ideal-gas form was run for N2 at 20 bar
 #   and 293 K with a particle of 2500 kg/m³. For C/A it is untested: Grace writes that it is
 #   not known how well eq 15 performs for gases other than air under atmospheric
 #   conditions. For B/D he found no data that show the influence of the gas.
@@ -1243,8 +1247,8 @@ assert (round(M["bd19_um_rho2650"] / 1e3, 2), round(M["bd21_um_rho2650"] / 1e3, 
 #   ratio only (R5).
 # - `vt` is Table 2: beyond its last row it extrapolates the last piece without warning
 #   and gives wrong values; keep $d_p^*$ inside the table.
-# - Eq 17 is a rounded eq 16 for $\Delta\rho/\rho$ = 1000 to 2000 only, where its 5 is
-#   within the factors of eq 16 printed in R6; use eq 16 (R6).
+# - Eq 17 gives one value, 5, for $\Delta\rho/\rho$ = 1000 to 2000, where eq 16 falls from
+#   5.36 to 3.99; use eq 16 (R6).
 # - Related pages: [A1.7](../A1.7-geldart-classification/) (Geldart's dimensional
 #   groups), [A1.8](../A1.8-gas-solid-drag-closures/) (drag closures),
 #   [A1.5](../A1.5-richardson-zaki/) (Richardson-Zaki),
