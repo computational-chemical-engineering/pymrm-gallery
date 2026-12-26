@@ -8166,9 +8166,9 @@ models:
       Batch desalination of brackish water in an electrodialysis stack of 80 cell pairs, with four measured runs.
       The model of the paper takes each channel as mixed and fits a mass transfer coefficient. Rebuilt here, the
       batch times hardly depend on it above 1e-4 m/s, so they give a lower bound and not a value, while the computed
-      distance to the limiting current changes in proportion to it. The page derives that lower bound in closed form
-      from a batch time, raises it with the measured current, compares mixed channels with plug flow, and shows what
-      a voltage step can and cannot tell.
+      share of the limiting current changes almost in inverse proportion to it. The page derives that lower bound in closed form
+      from a batch time, raises it with the measured current, gives the mean current that the runs have shown, compares
+      mixed channels with plug flow, and shows what a voltage step can and cannot tell.
     section: H
     status: planned
     tier: T2

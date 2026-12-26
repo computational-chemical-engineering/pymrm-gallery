@@ -51,6 +51,7 @@ def test_bounds_hold_for_a_known_coefficient():
 def test_stored_claim():
     """The bound from run 1 is the stored claim."""
     assert abs(M.floor_from_time(**RUN1)["km"] / load_claims(PAGE)["c11_floor_run1"] - 1) < 1e-9
+    assert abs(M.floor_from_time(**RUN1)["j_shown_start"] / load_claims(PAGE)["c19_shown_start"] - 1) < 1e-9
 
 
 @pytest.mark.parametrize("wrong", [dict(c_end=40.0), dict(flow=-0.75), dict(phi=1.2), dict(t_plus=0.0), dict(minutes=43.0)])

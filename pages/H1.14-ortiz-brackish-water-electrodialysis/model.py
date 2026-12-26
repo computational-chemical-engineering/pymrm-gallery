@@ -12,7 +12,7 @@ from itertools import product
 
 import numpy as np
 from pymrm import NumJac, construct_convflux_upwind, construct_div, construct_grad, newton
-from pymrm.checks import observed_orders
+from pymrm.checks import find_roots, observed_orders
 from scipy.integrate import solve_ivp
 from scipy.interpolate import CubicSpline, PchipInterpolator
 from scipy.optimize import least_squares
@@ -499,8 +499,14 @@ def units_from_current(moved, c_tank, c_out, mixing):
 
 
 # codehealth: allow params -- keyword-only inputs of a user function
+def mean_current_shown(c_tank, removal, flow, area, n_pairs, phi):
+    """Mean current density F q C x/(phi A), A/m2, that carries the salt which one pass removes from water of ``c_tank``."""
+    return F * flow / 3600 / (n_pairs * area) * c_tank * removal / phi
+
+
+# codehealth: allow params -- keyword-only inputs of a user function
 def floor_from_time(*, area, n_pairs, volume, flow, t_plus, c_start, c_end, minutes, phi):
-    """Lower bound for the mass transfer coefficient from one batch time, and the limiting current computed with it.
+    """Lower bound for the mass transfer coefficient from one batch time, and the mean current that the stack has shown.
 
     Parameters
     ----------
@@ -509,12 +515,14 @@ def floor_from_time(*, area, n_pairs, volume, flow, t_plus, c_start, c_end, minu
     t_plus : transport number of the cation in the water. The membrane with the larger 1 - t sets the bound.
     c_start, c_end : salt in the diluate tank at the start and at the end (mol/m3).
     minutes : measured batch time.
-    phi : current efficiency; it enters the limiting current only, not the bound.
+    phi : current efficiency; it enters the current shown only, not the bound.
 
     Returns
     -------
-    dict with ``km`` (m/s), ``removal`` (mean fraction removed per pass) and ``j_limit_start``, ``j_limit_end``
-    (A/m2): local limiting current density in water of the starting and the final concentration.
+    dict with ``km`` (m/s), ``removal`` (mean fraction removed per pass) and ``j_shown_start``, ``j_shown_end``
+    (A/m2): the mean current density F q C x/(phi A) that carries the salt which one pass was seen to remove, with
+    q the flow of one channel, A the membrane area of a cell pair, x the removal and C the water in the tank at the
+    start or at the end. The stack can carry at least this mean current. Back diffusion is left out, which lowers it.
 
     Raises
     ------
@@ -533,7 +541,8 @@ def floor_from_time(*, area, n_pairs, volume, flow, t_plus, c_start, c_end, minu
     _warn_range((c_start, c_end), flow, area, n_pairs)
     t = max(t_plus, 1 - t_plus)
     km = t * flow / 3600 / (n_pairs * area) * transfer_units(x)
-    return {"km": km, "removal": x, "j_limit_start": F * km * c_start / (phi * t), "j_limit_end": F * km * c_end / (phi * t)}
+    shown = [mean_current_shown(c, x, flow, area, n_pairs, phi) for c in (c_start, c_end)]
+    return {"km": km, "removal": x, "j_shown_start": shown[0], "j_shown_end": shown[1]}
 
 
 # codehealth: allow params -- keyword-only inputs of a user function
@@ -546,7 +555,7 @@ def floor_from_current(*, j, c_tank, decay, area, n_pairs, volume, flow, t_plus,
     c_tank : salt in the diluate tank at that time, mol/m3.
     decay : -d ln(c_tank)/dt at that time, 1/h, from the measured fall of the salt.
     area, n_pairs, volume, flow, t_plus : as in :func:`floor_from_time`.
-    phi : fraction of the current that carries salt. No default: the bound is proportional to it.
+    phi : fraction of the current that carries salt. No default: the bound falls with it.
     mixing : "mixed" (each channel is one mixed cell), "plug" (plug flow, the channel at its limiting current all
         along), or "plug, any current" (plug flow with any distribution of the current; a weaker bound).
 
@@ -647,6 +656,7 @@ class Case:
     last: int = 4                       # symbols in the line that gives the fall of the salt
     misread: float = 1.0                # factor on the digitised chloride and current in the study of the printed data
     limit_volts: float = 4000.0         # V, stands for "any voltage" in the check of the closed form
+    shown_local: bool = False           # the local limit at the tank water in place of the mean current shown
 
 
 # Scan of the voltage step: ranges (CHOSEN) of k_m, factors on membranes, spacer, back diffusion, and efficiency
@@ -670,6 +680,17 @@ def voltage_step(cfg, mixing, flow, water, step):
     low, high = (channel(c_dil, c_conc, v, flow, cfg, mixing) for v in step)
     top = highest_current(c_dil[:, None], c_conc[:, None], flow[:, None], cfg, mixing)[:, 0]
     return high["j"] / low["j"] - 1, high["share"], high["j"] / top
+
+
+# codehealth: allow params -- state and step
+def voltage_step_now(cfg, flow, water, step):
+    """Relative rise of the current of one mixed channel directly after the step, while it still holds the water of ``step[0]``."""
+    m = np.broadcast(cfg.km, np.atleast_2d(np.asarray(flow, float)).T, np.atleast_2d(np.asarray(water[0], float)).T).size
+    c_dil, c_conc, flow = (np.broadcast_to(v, m).astype(float) for v in (water[0], water[1], flow))
+    low = cells_in_series(c_dil, c_conc, step[0], flow, cfg, 1)
+    out = low["out"][:, None]
+    per_pair = (step[1] - cfg.e_el) / cfg.n_pairs
+    return local_current(out, (c_dil + c_conc)[:, None] - out, per_pair, cfg)[0][:, 0] / low["j"] - 1
 
 
 # codehealth: allow params -- ranges of the scan
@@ -808,7 +829,8 @@ class Page:
         sign, seven = rows["signs of Eq. 5 as printed"], [r for k, r in rows.items() if k != "area 0.555 m2"]
         return {"read_sign_lines": sign["lines"], "read_area_run1": rows["area 0.555 m2"]["times"][0],
                 "read_plateau_max": max(r["plateau"] for r in seven), "read_share_low_min": min(r["share_low"] for r in seven),
-                "read_share_low_max": max(r["share_low"] for r in seven), "read_share_max": max(r["share"] for r in seven)}
+                "read_share_low_max": max(r["share_low"] for r in seven), "read_share_max": max(r["share"] for r in seven),
+                "read_run3_max": max(abs(r["dev"][2]) for r in seven), "read_over10": int(sum(abs(r["dev"][2]) > 0.10 for r in seven))}
 
     def survive(self, case):
         """Plug flow with k_m refitted after one other input is changed."""
@@ -881,6 +903,8 @@ class Page:
                 "c5_share": self.start_share(b, PLUG), "e_km": e.km, "e_membranes": e.membranes, "e_rms": self.score(e, PLUG),
                 "e_time_run1": run_times(self.runs, e, PLUG)[0], "e_rms_high": self.fit_score(case.cfg, PLUG),
                 "run3_least": run_times(self.runs, replace(case.cfg, km=case.k_high), PLUG)[2],
+                "run3_printed_least": run_times(self.runs, replace(case.cfg, km=case.k_high, e_el=-1.5), PLUG)[2],
+                "run3_printed_mixed": run_times(self.runs, replace(case.cfg, e_el=-1.5), case.mixing)[2],
                 "f_rms": self.score(*d["F"]), "g_rms": self.score(*d["G"])}
 
     def fit_score(self, cfg, mixing):
@@ -923,8 +947,6 @@ class Page:
     def scan(self, case):
         """The voltage step over 1200 random descriptions."""
         rise, share, use, _ = step_scan(step=case.step)
-        if case.share_at == "tank":
-            share = share * 0.5
         flat = rise < 0.05
         far = share < 0.99
         slow = step_scan(flows=SLOW_FLOWS, step=case.step, seed=5)
@@ -951,6 +973,7 @@ class Page:
                 highest_current(c, self.runs[0].concentrate(c, cfg), 0.75, cfg, mixing) / j - 1)[-2:]
         out["c10_A_worst"] = np.max(np.abs(current_error(self.runs, self.data, *d["A"])))
         out["c10_B_least"] = max(out["cur_top184_B"], out["cur_top200_B"])
+        out["c10_A_worst_printed"] = np.max(np.abs(current_error(self.runs, self.data, replace(d["A"][0], e_el=-1.5), d["A"][1])))
         f = current_floors(self.data, case.cfg, last=case.last)
         out["c18_decay"] = f["decay"]
         for tag, key in (("mixed", "mixed"), ("plug", "plug"), ("any", "plug, any current")):
@@ -959,6 +982,9 @@ class Page:
         out["c18_carried_184"], out["c18_carried_200"] = f["carried"]
         out["c18_mixed_min"], out["c18_plug_min"], out["c18_any_min"] = (f[k].min() for k in ("mixed", "plug", "plug, any current"))
         out["c18_phi_plug"] = case.cfg.phi * d["B"][0].km / f["plug"].max()       # efficiency at which B meets the bound
+        roots = find_roots(lambda p: current_floors(self.data, replace(case.cfg, phi=p), last=case.last)["plug, any current"].max() - d["B"][0].km,
+                           0.5, 1.0, n_scan=11)["roots"]         # the general form is not proportional to the efficiency
+        out["c18_phi_any"] = roots[0] if len(roots) == 1 else np.nan      # nan: no crossing between 0.5 and 1
         return out
 
     def lowest_floor(self, cfg, key):
@@ -997,22 +1023,86 @@ class Page:
         t, ppm = self.data.chloride[i]
         return 60 * float(np.interp(-np.log(C_END * PPM), -np.log(ppm), t))
 
+    def shown(self, case):
+        """Mean current shown by the batch time of run 1, and its test against the highest mean current of computed stacks."""
+        c, out = case.cfg, {}
+        t = max(c.t_plus, 1 - c.t_plus)
+
+        def current(run, minutes, cfg, flow):
+            r = floor_from_time(area=cfg.area, n_pairs=cfg.n_pairs, volume=cfg.v_dil, flow=flow, t_plus=cfg.t_plus,
+                                c_start=run.c_dil, c_end=C_END, minutes=minutes, phi=cfg.phi)
+            if case.shown_local:                                    # the local limit at the tank water
+                return tuple(F * r["km"] * w / (cfg.phi * t) for w in (run.c_dil, C_END))
+            return r["j_shown_start"], r["j_shown_end"]
+
+        for i, run in enumerate(self.runs):
+            out[f"shown_start_run{i + 1}"] = current(run, self.table["time_measured_min"][i], c, run.flow)[0]
+        out["c19_shown_start"], out["c19_shown_end"] = current(self.runs[0], self.table["time_measured_min"][0], c, 0.75)
+        ratios, skipped = [], 0
+        base = self.runs[0]
+        with warnings.catch_warnings():
+            warnings.simplefilter("ignore")      # a flow of 0.1 m3/h is outside the range of the runs, on purpose
+            for km, mixing, flow, gap, volts in product((3e-5, 1e-4, 0.77e-3), (1, PLUG), (0.1, 0.75, 1.5), (0.3e-3, 0.6e-3), (40.0, 80.0)):
+                cfg = replace(c, km=km, gap=gap)
+                run = Run(volts, flow, base.c_dil, base.c_conc)
+                minutes = run_times((run,), cfg, mixing)[0]
+                if not np.isfinite(minutes) or removal_per_pass(cfg.v_dil, flow, run.c_dil, C_END, minutes) >= 1:
+                    skipped += 1
+                    continue
+                top = (highest_current(run.c_dil, run.c_conc, flow, cfg, mixing), highest_current(C_END, run.concentrate(C_END, cfg), flow, cfg, mixing))
+                ratios.extend(np.asarray(current(run, minutes, cfg, flow)) / np.asarray(top).ravel())
+        out["c19_over_highest"], out["c19_least_over_highest"] = max(ratios), min(ratios)
+        out["c19_cases"], out["c19_skipped"] = len(ratios) // 2, skipped
+        return out
+
+    def settle(self, case):
+        """Reading after a voltage step: the current falls with the tank, and a reading directly after the step is higher."""
+        out, run = {}, self.runs[0]
+        hours, ppm = self.data.chloride[0]
+        decay = -np.polyfit(hours[-4:], np.log(ppm[-4:]), 1)[0] / 60            # 1/min, fall of ln C in the tank
+        fall, d = [], self.descriptions(case)
+        for name in ("A", "M low", "M high"):
+            cfg, mixing = d[name]
+            later = C_END * np.exp(-decay)
+            j0, j1 = (channel(c, run.concentrate(c, cfg), run.volts, run.flow, cfg, mixing)["j"][0] for c in (C_END, later))
+            fall.append(1 - j1 / j0)
+        out["c20_fall_min"], out["c20_fall_max"] = min(fall), max(fall)
+        rng, gap = np.random.default_rng(11), []
+        for flow in (*SLOW_FLOWS, *SCAN_FLOWS):
+            draw = {k: rng.uniform(*v, size=(SCAN_CASES, 1)) for k, v in SCAN.items() if k != "km"}
+            draw["km"] = np.exp(rng.uniform(*np.log(SCAN["km"]), size=(SCAN_CASES, 1)))
+            cfg = replace(case.cfg, **draw)
+            rise = voltage_step(cfg, 1, flow, END_WATER, case.step)[0]
+            now = voltage_step_now(cfg, flow, END_WATER, case.step)
+            gap.extend((now - rise)[rise < 0.05])
+        out["c20_now_n"], out["c20_now_gap_min"], out["c20_now_median"] = len(gap), min(gap), float(np.median(gap))
+        return out
+
     def bound_check(self, case):
         """The floor from a current, applied to computed channels with back diffusion: floor over k_m."""
         waters = np.array([34.22, 11.0, 5.64, 3.0, 2.0])
         conc = 34.22 + 3 * (34.22 - waters)
-        ratios = {"mixed": [], "plug": [], "any": []}
+        ratios = {"mixed": [], "plug": [], "any": [], "cells": [], "unequal": []}
         for km, back, volts in product((3e-5, 5e-5, 1e-4, 0.77e-3), (0.0, 1.0, 3.0), (20.0, 80.0, 4000.0)):
             cfg = replace(case.cfg, km=km, back=back)
             s = cfg.area / (0.75 / 3600 / cfg.n_pairs)
-            forms = ((cells_in_series(waters, conc, volts, 0.75, cfg, 1), {"mixed": "mixed"}),
-                     (plug_flow_rk4(waters, conc, volts, 0.75, cfg), {"plug": "plug", "any": "plug, any current"}))
-            for res, keys in forms:
+
+            def collect(res, tag, key):
                 lost = res["out"] < waters                  # no salt removed: the bound does not apply
                 c, o, moved = waters[lost], res["out"][lost], cfg.phi * res["j"][lost] / F * s
-                for tag, key in keys.items():
-                    units = units_from_current(moved, c, o, "mixed" if case.floor_mixed else key)
-                    ratios[tag].extend(units * (1 - cfg.t_plus) / s / km)
+                units = units_from_current(moved, c, o, "mixed" if case.floor_mixed else key)
+                ratios[tag].extend(units * (1 - cfg.t_plus) / s / km)
+
+            collect(cells_in_series(waters, conc, volts, 0.75, cfg, 1), "mixed", "mixed")
+            plug = plug_flow_rk4(waters, conc, volts, 0.75, cfg)
+            collect(plug, "plug", "plug")
+            collect(plug, "any", "plug, any current")
+            for n in (2, 4):                                # whatever distribution: mixed cells in series
+                collect(cells_in_series(waters, conc, volts, 0.75, cfg, n), "cells", "plug, any current")
+            weights = (0.5, 1.5)                            # channels of unequal flow in parallel, three cells each
+            groups = [cells_in_series(waters, conc, volts, 0.75 * w, cfg, 3) for w in weights]
+            collect({"j": sum(g["j"] for g in groups) / 2, "out": sum(w * g["out"] for w, g in zip(weights, groups)) / sum(weights)},
+                    "unequal", "plug, any current")
         return {**{f"bound_{k}": max(v) for k, v in ratios.items()}, **{f"bound_{k}_n": len(v) for k, v in ratios.items()}}
 
     def open_slit(self, case, reference):

@@ -26,7 +26,7 @@ reference:
     no search for other derivations of the bounds was made. No PDF and no page image is stored in the repository.
 
 pymrm_min_version: "3.4.1"
-runtime_seconds: 145
+runtime_seconds: 146
 datasets:
   - ortiz2005-table2.csv
   - ortiz2005-fig5-current.csv
@@ -48,7 +48,7 @@ adds: >
   NumPy and SciPy.
 
 agreement: >
-  The rebuilt model gives the four calculated times of the paper within the CHOSEN 10 % and redraws its chloride lines. The values
+  The rebuilt model gives the four calculated times of the paper within the CHOSEN 10 % (up to 13.4 % at other values of the unprinted inputs) and redraws its chloride lines. The values
   are printed on the page and checked by CI.
 
 caveats: >
