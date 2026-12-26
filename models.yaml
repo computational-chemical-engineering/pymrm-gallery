@@ -2891,7 +2891,7 @@ models:
       against the fits Martin and Nilles print inside their figures: their sums of squares and
       standard deviations are recomputed from the digitised profiles, in a developed profile with a known
       constant wall flux and a known wall temperature the wall coefficient follows from the intercept and the
-      conductivity from the slope of one straight line, and that sets when each of them is the less certain one. Also the wall share of the total resistance.
+      conductivity from the slope of one straight line, and with equal noise at every sensor that sets when each of them is the less certain one. Also the wall share of the total resistance.
     section: A
     status: published
     page: pages/A3.14-martin-nilles-wall-coefficient/

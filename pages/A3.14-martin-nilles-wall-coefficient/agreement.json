@@ -734,6 +734,21 @@
       "value": 0.08994636737169481,
       "rtol": 0.001
     },
+    "printed_rp_10b": {
+      "kind": "value",
+      "value": 1.0287633852894216,
+      "rtol": 0.001
+    },
+    "c5_line_Lr": {
+      "kind": "value",
+      "value": 0.28272222269660574,
+      "rtol": 0.0001
+    },
+    "c5_line_aw": {
+      "kind": "value",
+      "value": -0.08915346366578158,
+      "rtol": 0.0001
+    },
     "c5_star_share": {
       "kind": "value",
       "value": 0.538419585186018,
@@ -1503,6 +1518,11 @@
       "correlation of GZ and BI set to 0",
       "slope and intercept exchanged"
     ],
+    "printed_rp_10b": [
+      "correlation of GZ and BI set to 0",
+      "slope and intercept exchanged",
+      "printed sums for BI - sigma and both exchanged"
+    ],
     "bd_lo_9a": [
       "sensitivity: sums within 5 % instead of 10 % of the print"
     ],
@@ -1585,6 +1605,14 @@
     ],
     "c5_S": [
       "sensor radii spread evenly in r"
+    ],
+    "c5_line_Lr": [
+      "sensor radii spread evenly in r",
+      "profile read as a line at GZ 4.93 instead of 10"
+    ],
+    "c5_line_aw": [
+      "sensor radii spread evenly in r",
+      "profile read as a line at GZ 4.93 instead of 10"
     ],
     "c5_star_share": [
       "sensor radii spread evenly in r"
@@ -1782,7 +1810,7 @@
     ]
   },
   "rows": {
-    "defined": 27,
-    "recorded": 27
+    "defined": 28,
+    "recorded": 28
   }
 }

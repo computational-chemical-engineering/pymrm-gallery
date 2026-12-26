@@ -51,3 +51,24 @@ def test_alpha_w_error_without_solution():
     with pytest.raises(ValueError):
         M.alpha_w_error(40.0, -0.15)
     assert M.alpha_w_error(32.9, -0.09) > 0
+
+
+def test_eq11_constant_is_one_place():
+    """With b0 = 2.0 in the configuration the wall-share and overall-coefficient studies follow a root of their own."""
+    from dataclasses import replace
+    from scipy.optimize import brentq
+    cfg = replace(M.C0, b0=2.0)
+    share = brentq(lambda Dd: M.NU_Q / (M.NU_Q + cfg.b0 * Dd + cfg.b1) - 0.1, 1.0, 200.0)
+    assert abs(M.study_share(cfg, {})["c6_Dd_10pct"] / share - 1) < 1e-12
+    flip = brentq(lambda Dd: M.nu_developed_T(cfg.b0 * Dd + cfg.b1) / (1 + cfg.e_minus) - cfg.nu_T, 1.0, 200.0)
+    assert abs(M.study_overall(cfg, {})["c8_Dd_flip"] / flip - 1) < 1e-6
+    assert abs(M.bi_d(0.0, 10.0, 20.0, cfg=cfg) / M.bi_d0(10.0, cfg) - 1) < 1e-12
+
+
+def test_line_misread_developed_and_scope():
+    """A developed profile is read exactly as a line; at GZ 10 the conductivity reads high and the wall coefficient low."""
+    x = np.linspace(0.05, 0.95, 9)
+    Lr, aw, _ = M.line_misread(x, 0.2, 8.1)
+    assert abs(Lr) < 1e-6 and abs(aw) < 1e-6
+    Lr, aw, r2 = M.line_misread(x, 10.0, 8.1)
+    assert Lr > 0.1 and aw < -0.02 and r2 > 0.98
