@@ -2183,3 +2183,11 @@
   metric: r2_two_ratio_film_rich_p
   date: 2026-12-26
   reason: "removed: the value 0.32164 came from the same mixed calculation; no sentence of the page uses it, and the four film-law thresholds replace it"
+- page: A3.5
+  metric: re_freestream_worst_Re_pct
+  date: 2026-12-26
+  reason: "corrected value: the free-stream Reynolds number is the film value times (T_air/T_ref)^n, not divided by it; the largest change is 13.46 %, not 15.55 %"
+- page: A3.5
+  metric: re_freestream_worst_Nu_pct
+  date: 2026-12-26
+  reason: "corrected value: the free-stream Reynolds number is the film value times (T_air/T_ref)^n, not divided by it; the largest change is 5.04 %, not 5.41 %"

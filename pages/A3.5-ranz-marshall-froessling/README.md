@@ -24,19 +24,19 @@ never mixes them:
 | `1/2` on `Re` | **assumed**, from Frössling; Table 1's heat runs support it (0.4933 <!-- claim: t1_heat_Re_exponent_fitted --> when released with the intercept held at 2.0). |
 | `1/3` on `Pr`/`Sc` | **assumed**, from Frössling; not tested by the transcribed tables. |
 
-**Headline.** Ranz and Marshall fitted the 0.60 to one table only, runs on water drops
-of about 1 mm in room-temperature air at `Re` up to 195, and took the 2.0 from theory. On
-the hot-air runs of Tables 2 and 3, which were not in the fit, the correlation is
-6.8 <!-- claim: t2_heat_eq24_bias_pct --> % and 6.4 <!-- claim: t3_eq21_bias_pct --> % high on
-average, with standard errors of 1.3 <!-- claim: t2_heat_eq24_bias_se_pct --> and
-3.2 <!-- claim: t3_eq21_bias_se_pct --> %, but the first figure falls to
-1.8 <!-- claim: t2_bias_half_corr_pct --> ± 1.2 <!-- claim: t2_bias_half_corr_se_pct --> % with half
-of the sensible-heat correction, the part that the authors say was realized.
-A straight line in `Re^(1/2)` through the fitted table's heat-transfer runs extrapolates to
-2.06 <!-- claim: t1_heat_intercept_free --> at rest, as theory says within its interval, but through its mass-transfer runs it extrapolates to
-1.73 <!-- claim: t1_mass_intercept_free --> ± 0.19 <!-- claim: t1_mass_intercept_ci95 --> (95 %
-interval). That deficit rests on the exponent 1/2: with the exponent free the interval
-includes 2.0. The benzene runs of Table 4 are curved on this axis, so their intercept is no
+Ranz and Marshall fitted the 0.60 to one table only, runs on water drops of about 1 mm in room-temperature air at $N_{Re}$ up to
+195, and took the 2.0 from theory. **On the hot-air runs of Tables 2 and 3, which were not in the fit, the correlation is on
+average 6.8 <!-- claim: t2_heat_eq24_bias_pct --> ± 1.3 <!-- claim: t2_heat_eq24_bias_se_pct --> % and
+6.4 <!-- claim: t3_eq21_bias_pct --> ± 3.2 <!-- claim: t3_eq21_bias_se_pct --> % high (standard errors)**; the first figure falls
+to 3.4 <!-- claim: t2_bias_half_both_pct --> ± 1.2 <!-- claim: t2_bias_half_both_se_pct --> % if only half of the sensible-heat correction, the part that the authors say was realized,
+is made in Tables 1 and 2 and the 0.60 is refitted. A straight line in $N_{Re}^{1/2}$ through the fitted table's heat-transfer
+runs extrapolates to 2.06 <!-- claim: t1_heat_intercept_free --> ± 0.11 <!-- claim: t1_heat_intercept_ci95 --> at rest, as theory
+says, but through its mass-transfer runs it extrapolates to 1.73 <!-- claim: t1_mass_intercept_free --> ±
+0.19 <!-- claim: t1_mass_intercept_ci95 --> (95 % intervals). That deficit rests on the exponent 1/2: with the exponent free the
+intercept is 1.68 <!-- claim: t1_mass_intercept_freeexp --> ± 0.86 <!-- claim: t1_mass_intercept_freeexp_ci95 -->, which does not
+exclude 2.0. The benzene runs of Table 4 are curved on this axis, so their intercept,
+2.05 <!-- claim: t4_benzene_intercept_free --> ± 0.27 <!-- claim: t4_benzene_intercept_ci95 --> with the exponent fixed and
+0.73 <!-- claim: t4_benzene_intercept_freeexp --> ± 0.75 <!-- claim: t4_benzene_intercept_freeexp_ci95 --> with it free, is no
 evidence for 2.0.
 
 Intercepts at `Re = 0` with 95 % intervals from each fit's own residual scatter, the
@@ -69,13 +69,16 @@ at saturation; water vapour from the room air diffusing into the jet at low air 
 0.60.** `N_Nu' ∝ 1/D_v`, so a wrong `D_v` shifts every run alike. The ratio of the apparent
 `N_Nu` to `N_Nu'` is 1.042 <!-- claim: heat_mass_ratio_fast --> above `Re = 100` and
 1.102 <!-- claim: heat_mass_ratio_slow --> in the runs with `Re` smaller than 20, where eqs.
-(21) and (22) ask for a ratio that rises slightly with `Re`. Dividing `D_v` by the
+(21) and (22) ask for a ratio that rises slightly with `Re` from 1 at rest. The still-air pair gives
+1.2458 <!-- claim: stillair_analogy_ratio -->. In the water-drop temperatures of Table 5, too, the opposite of that rise "seemed to be true
+although the trend was slight" (folio 175). Dividing `D_v` by the
 1.155 <!-- claim: dv_factor_from_intercept --> that the intercept asks for puts the runs with
-`Re > 100` 13.2 <!-- claim: mass_eq22_fast_bias_scaled_dv_pct --> % over eq. (22). The deficit
-is not confined to the slow runs either: without the runs below `Re = 20` the line still
-extrapolates to 1.72 <!-- claim: t1_mass_intercept_fast --> ± 0.29 <!-- claim: t1_mass_intercept_fast_ci95 --> (95 % interval).
-The water runs are steeper than eq. (22) over the whole range, so the third and fourth cause,
-which act at low air rates, do not explain it alone. Part I (folio 146) counts
+`Re > 100` 13.2 <!-- claim: mass_eq22_fast_bias_scaled_dv_pct --> % over eq. (22). Without
+the runs below `Re = 20` the line still extrapolates to
+1.72 <!-- claim: t1_mass_intercept_fast --> ± 0.29 <!-- claim: t1_mass_intercept_fast_ci95 --> (95 % interval);
+that interval reaches 2.0, so this does not settle whether the slow runs explain the deficit.
+The line hardly changes without the slow runs. That points away from the third and fourth cause,
+which act at low air rates, but does not rule them out. Part I (folio 146) counts
 the low still-air value among its reasons to prefer the authors' calculated `D_v` over
 higher literature values; these runs do not contradict that preference, and they do not
 confirm the value either.
@@ -101,7 +104,9 @@ against 1.77 <!-- claim: t3_heldout_rms_pct_free_stream --> % at the free stream
 | Reynolds exponent released | 0.4933 <!-- claim: t1_heat_Re_exponent_fitted --> ± 0.0079 <!-- claim: t1_heat_Re_exponent_se --> against the assumed `1/2` |
 | eq. (24) against Table 1 (in-sample) | 1.72 <!-- claim: t1_heat_eq24_rms_pct --> % rms against a best null of 39.8 <!-- claim: t1_heat_null_best_rms_pct --> % |
 | eq. (24) against Table 2 (out of sample) | 7.8 <!-- claim: t2_heat_eq24_rms_pct --> % rms, mean bias +6.8 <!-- claim: t2_heat_eq24_bias_pct --> % ± 1.3 <!-- claim: t2_heat_eq24_bias_se_pct --> % |
-| eq. (24) against Table 2 with half of the sensible-heat correction | mean bias +1.8 <!-- claim: t2_bias_half_corr_pct --> % ± 1.2 <!-- claim: t2_bias_half_corr_se_pct --> |
+| eq. (24) against Table 2 with half of the sensible-heat correction in Table 2 only | mean bias +1.8 <!-- claim: t2_bias_half_corr_pct --> % ± 1.2 <!-- claim: t2_bias_half_corr_se_pct --> |
+| the same with half of the correction in Table 1 as well, the slope refitted there | mean bias +3.4 <!-- claim: t2_bias_half_both_pct --> % ± 1.2 <!-- claim: t2_bias_half_both_se_pct --> |
+| Table 3's `N_Re` and eq. (24)'s `N_Nu` at the free stream instead of the film | lower by up to 28 <!-- claim: t3_freestream_worst_Re_pct --> % and 10 <!-- claim: t3_freestream_worst_Nu_pct --> % (rows of Tables 1, 2 and 4 that print a drop temperature: 13.5 <!-- claim: re_freestream_worst_Re_pct --> % and 5.0 <!-- claim: re_freestream_worst_Nu_pct --> %) |
 | eq. (22) against Table 2's mass-transfer column | mean bias +6.7 <!-- claim: t2_mass_eq22_bias_pct --> % ± 1.6 <!-- claim: t2_mass_eq22_bias_se_pct --> |
 | eq. (21) against Table 3 (out of sample) | 11.0 <!-- claim: t3_eq21_rms_pct --> % rms, 19.1 <!-- claim: t3_eq21_max_pct --> % worst, mean bias +6.4 <!-- claim: t3_eq21_bias_pct --> % ± 3.2 <!-- claim: t3_eq21_bias_se_pct --> % |
 | Table 3 within-pair identities | inside each pair's printing allowance (worst 1.78 <!-- claim: t3_pair_abscissa_max_dev_pct --> % and 1.82 <!-- claim: t3_pair_nu_ratio_max_dev_pct --> %); eq. (21)'s within-run `N_Nu` ratio off by up to 21.9 <!-- claim: t3_pair_worst_nu_ratio_error_pct --> % |
@@ -134,12 +139,18 @@ nothing.
 
 - **It does not test the `1/3`.** Tables 1 to 3 are all heat transfer in air; Table 4
   changes the Schmidt number, but the papers print no diffusivity for benzene. Part II's
-  own test of it is graphical, in Figure 12, which is not digitised.
+  own tests are graphical and are not digitised here: Figure 10 sets the benzene runs beside
+  the line for water drops, and folio 174 calls the agreement "excellent"; Figure 12 adds
+  Kramers's spheres in oil and in water.
 - **It does not say which diffusivity of water vapour is right, or what causes the
   deficit.** It shows that one factor on `D_v`, with the coefficient 0.60 kept, does not fit all runs.
 - **Nothing is digitised.** Figures 5, 12, 13 and 14 exist only as curves, so the
-  free-convection exponent of eqs. (10) and (11) is never exercised and Table 6's
-  calculated rates cannot be reproduced. Table 5 carries no transfer coefficient.
+  free-convection exponent of eqs. (10) and (11) is never exercised. Table 6
+  (ammonium nitrate drops) is not used: its calculated rates are "based on Equation (21),
+  corrected for sensible heat and for the reduced vapor pressure of a saturated solution"
+  (folio 176), the drop temperature is printed beside them, and the printed calculated and
+  measured rates differ by a few per cent at most. Table 5 prints no transfer coefficient,
+  but the authors read the trend of the heat-to-mass ratio from it (folio 175).
   Packed beds are `A3.4`.
 
 ## Corrections
@@ -184,6 +195,39 @@ nothing.
 - 2026-12-22: the title said "the only constant this paper tests is the 2.0". Table 1's
   heat-transfer runs also test the exponent 1/2 (0.4933 <!-- claim: t1_heat_Re_exponent_fitted --> when released with the intercept held at 2.0), and
   Tables 2 and 3 test the 0.60; the constant left untested here is the 1/3.
+- 2026-12-26: said that the "calculated rates cannot be reproduced". Table 6 prints
+  the drop temperature, so its calculated rates do not need Figure 14; they follow
+  eq. (21) as the paper states (folio 176) and lie within a few per cent of the printed
+  measured rates.
+- 2026-12-26: said of the still-air pair that "the authors name free convection and water vapour in the air as possible" causes.
+  For the high `N_Nu` the paper names free convection; for the low `N_Nu'` it gives the `D_v` that 2.0 would need, "a low
+  value compared with other methods of determination" (folio 173). The water vapour from the room air is its third cause
+  for low air rates in the jet (folio 173).
+- 2026-12-26: said that the free-stream temperature moves `N_Re` "by up to 15.5 % on the paper's own rows". The ratio
+  was inverted: the free stream lowers `N_Re` by up to 13.5 <!-- claim: re_freestream_worst_Re_pct --> %
+  and eq. (24)'s `N_Nu` by up to 5.0 <!-- claim: re_freestream_worst_Nu_pct --> % in the rows of Tables 1, 2
+  and 4 that print a drop temperature, and by up to 28 <!-- claim: t3_freestream_worst_Re_pct --> % and 10 <!-- claim: t3_freestream_worst_Nu_pct --> % in Table 3.
+- 2026-12-26: said "the first figure falls to 1.8 ± 1.2 % with half of the sensible-heat correction". That
+  changed Table 2 only, while the 0.60 was fitted to Table 1 with the whole correction. With half of it in both
+  tables and the slope refitted the bias is 3.4 <!-- claim: t2_bias_half_both_pct --> % ± 1.2 <!-- claim: t2_bias_half_both_se_pct -->
+  %. The authors kept the whole correction and say that the errors of that procedure tend to cancel (folio 146).
+- 2026-12-26: said that the deficit "is not confined to the slow runs either" and that the causes that act at low air
+  rates "do not explain it alone". Without the runs below `Re = 20` the
+  intercept is 1.72 <!-- claim: t1_mass_intercept_fast --> ± 0.29 <!-- claim: t1_mass_intercept_fast_ci95 --> (95 %
+  interval), which reaches 2.0: that points away from those causes, but does not rule them out.
+- 2026-12-26: said "Expect roughly 10 % at high air temperature, on the high side". The 11.0 <!-- claim: t3_eq21_rms_pct --> %
+  is an rms; the mean of Table 3 is 6.4 <!-- claim: t3_eq21_bias_pct --> % ± 3.2 <!-- claim: t3_eq21_bias_se_pct --> % high, with
+  rows from under to over the correlation.
+- 2026-12-26: called Table 5 "not used" because "it carries no transfer coefficient". The authors read the trend
+  of the heat-to-mass ratio from it (folio 175), and the page now says so.
+- 2026-12-26: said of the 1/3 that Part II's "own test of it is graphical, in Figure 12". Figure 10 also sets benzene runs beside
+  the line for water drops, and folio 174 calls the agreement "excellent".
+- 2026-12-26: gave the abscissa of Figure 12 as `N_Pr^(1/3) N_Re^(1/2)`. The figure prints `N_Pr^(2/3) N_Re` (folio 176).
+- 2026-12-26: said that the datasets contain nothing that "depends on a figure reading or on this page's argument".
+  The last digit of `N_Nu'` in Table 4 run 11 rests on the ratio argument of this page, and three `N_Nu'` cells of Table 1
+  are left blank because of an ink blot on the scan.
+- 2026-12-26: said that "no property of air, water or benzene is" imported from outside the two papers. The surface vapour fractions printed for Tables 1
+  and 3 use the saturation pressure of water (an Antoine fit); no fit or score uses an outside property.
 
 ## Reading the sources
 
