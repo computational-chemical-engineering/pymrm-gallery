@@ -88,8 +88,8 @@ say("**Do not type Table 1 of Ranzi, Debiagi and Frassoldati (2017), a reaction 
     "This page completes the rows with terms that the same group printed in other versions of the scheme and two small choices of its own; the completed scheme gives "
     "the residues that the article calculates for cellulose, hemicellulose and lignin to within 0.006 of the initial mass, where its curves are flat or fall slowly. "
     "It gives only 23 of the 52 product yields of Table 2 to the printed digit, and levoglucosan (the main sugar in the vapour) is not among them, so do not test a program on that table; "
-    "no yield is compared with a measurement here. For new work take a version printed complete, such as the 2018 scheme reprinted in Table 9 of the report "
-    "ORNL/TM-2021/2335, check that carbon, hydrogen and oxygen balance in every reaction, compare a reprint with its original, and name the version with every yield.")
+    "no yield is compared with a measurement here. For new work take a version printed complete, such as the 2018 scheme of the same group "
+    "(Table 1 of Debiagi et al., 2018), check that carbon, hydrogen and oxygen balance in every reaction, and name the version with every yield.")
 
 # %% [markdown]
 # ## Background
@@ -191,8 +191,8 @@ P = M.Page(lab, {r.row: (r.pine, r.straw) for r in TABLE2.itertuples() if r.kind
 # %% [markdown]
 # ## The data
 #
-# - **Reaction tables**, transcribed from the page images: Table 1 of Note I; the 2018 scheme of the same group (Debiagi et al.), read **as reprinted** in
-#   Table 9 of the report ORNL/TM-2021/2335, because the 2018 article itself was not read; and six rows each of the group's 2014 and 2015 schemes, from the Supporting
+# - **Reaction tables**, transcribed from the page images: Table 1 of Note I; the 2018 scheme of the same group (Debiagi et al.), read as reprinted in
+#   Table 9 of the report ORNL/TM-2021/2335 and compared with Table 1 of the 2018 article (p. 329), which has the same 32 reactions, products, coefficients and rate constants; and six rows each of the group's 2014 and 2015 schemes, from the Supporting
 #   Information of Corbetta et al. (2014) and Debiagi et al. (2015).
 # - **Formulas** of the lumped species: Fig. S4 of the Supporting Information of Note I and Table 10 of the ORNL report. A few follow from the compound's name; `data/species.csv` says which.
 # - **Table 2** of Note I. Its caption says "Predicted Composition": these are the authors' calculated yields, not measurements.
@@ -285,6 +285,9 @@ say(f"**Reaction 9 cannot be closed by adding products alone.** With the formula
     "with other coefficients for some light products. This page adds that char and lowers the trapped CO2 from 0.4 to 0.3; lowering the free CO2 instead gives the same residue at 700 °C. "
     f"The six rows taken from each of the 2014 and 2015 schemes close ({D['closed_1415']} of {len(OLD_ROWS)}).")
 say("**Reaction 17 stands in the 2018 scheme as reaction 18,** with 4.5 CHAR and with 0.6 CH4 + 0.75 C2H4 + 0.5 C2H6 where 2017 prints 1.1 CH4 + C2H4: the same carbon and hydrogen.")
+say("**The three char terms of 2014 and 2015 stand in one more print of the group.** Gentile et al. (2017, Chem. Eng. J. 321, 458-473, Appendix B, p. 472) print 0.61, 1 and 5.735 CHAR in the rows that correspond to "
+    "reactions 2, 9 and 10. Their row for LIGC has the same products and coefficients that Table 1 prints for reaction 10, and then 5.735 CHAR; its rate constant differs. Their other two rows differ from reactions 2 and 9 in several "
+    "products, so they do not show which coefficient of reaction 9 holds the oxygen that is too much. No number of that scheme is used here.")
 
 # %% [markdown]
 # **How to read the ranges.** Fig. 10 gives the residue of six lignins. The residue is linear in the two char coefficients of
@@ -430,7 +433,7 @@ say(f"Of all 52 cells, {D['cells_completed']} return with the completed table an
 # ### R5. The complete 2018 scheme at the same conditions
 
 # %%
-say(f"The 2018 scheme, as reprinted by ORNL, has {len(SCHEMES['2018'])} reactions, and {D['closed_2018']} close. At the conditions of Table 2 it gives {D['lvg18_pine']:.2f} kg of levoglucosan for pine and {D['lvg18_straw']:.2f} kg for straw ({D['lvg18_grass']:.2f} kg with its own grass hemicellulose). "
+say(f"The 2018 scheme has {len(SCHEMES['2018'])} reactions, and {D['closed_2018']} close. At the conditions of Table 2 it gives {D['lvg18_pine']:.2f} kg of levoglucosan for pine and {D['lvg18_straw']:.2f} kg for straw ({D['lvg18_grass']:.2f} kg with its own grass hemicellulose). "
     f"The completed 2017 table gives {D['lvg_pine']:.2f} kg for the pine. In the 2018 scheme hemicellulose forms levoglucosan too (its reaction 8); in the 2017 table only cellulose does. The levoglucosan yield belongs to the version of the scheme, so name the version with it.")
 
 # %% [markdown]
@@ -613,7 +616,7 @@ for label, s in (("2017, as printed", SCHEMES["2017"]), ("2017, completed", TABL
 # %%
 say("- **A closed balance is only the first check.** It finds a missing or a single wrong coefficient, but not a wrong rate constant, not two products with the same formula that are exchanged (acetic acid and hydroxyacetaldehyde), and it says nothing about the yields. This page scores no scheme on a measured product yield. The yields are primary ones: the gas-phase reactions of the companion article are not included.\n"
     f"- **If you need the 2017 scheme**, for example to compare with work that used it, take the completed table (`TABLES.scheme(M.Reading())`) and say that five rows were completed as on this page. Test your program on the residues of Figs. 7, 8 and 10, not on Table 2: only {D['cells_completed']} of its 52 product yields return, and for the levoglucosan of the pine Table 1 gives {D['lvg_pine']:.1f} kg here, not 22.0.\n"
-    f"- **For new work** take a scheme that is printed complete, and name its version. The 2018 scheme is one; it is read here from a reprint, so compare it with the original article (Debiagi et al. 2018) before you publish with it. At the conditions of Table 2 it gives {D['lvg18_pine']:.1f} kg of levoglucosan for the pine, where the completed 2017 table gives {D['lvg_pine']:.1f}.\n"
+    f"- **For new work** take a scheme that is printed complete, and name its version. The 2018 scheme is one; type it from Table 1 of the article (Debiagi et al., 2018, p. 329). At the conditions of Table 2 it gives {D['lvg18_pine']:.1f} kg of levoglucosan for the pine, where the completed 2017 table gives {D['lvg_pine']:.1f}.\n"
     "- **Do not test a typed 2018 scheme on the batch run of the ORNL report** (pp. 30 to 32: 27 wt % total solids at 773.15 K after 20 s). "
     f"With the feed `Residues` of its Table 15, its Table 9 as printed gives {D['ornl_solids']:.1f} wt % here; with a hundred times the printed prefactor of reaction 17 it gives {D['ornl_solids_100']:.1f} wt %. This is a comparison; the cause is not established. "
     "Table 9 prints 8.3 × 10⁻² $T$, as the 2015 and 2017 schemes do for this reaction (16 in 2017): keep that value, and look at it first when you compare Table 9 with the 2018 article. "

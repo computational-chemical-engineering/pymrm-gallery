@@ -16,7 +16,8 @@ source:
   licence: no licence printed; the report carries the notice "Approved for public release. Distribution is unlimited."
     (facts extracted; no table layout or page image is reproduced)
   reprints: Debiagi et al. (2018), A predictive model of biochar formation and characterization, J. Anal. Appl.
-    Pyrolysis 134, 326-335; that article was not read
+    Pyrolysis 134, 326-335; compared with Table 1 (p. 329) of that article on 2026-12-26, all 32 rows agree in
+    reactants, products, coefficients and rate constants
 acquisition:
   method: table
   table: Table 9, pp. 13-14

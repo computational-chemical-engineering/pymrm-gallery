@@ -38,12 +38,14 @@ reference_terms:
     year: 2022
     container: "ORNL/TM-2021/2335, Oak Ridge National Laboratory, Tables 9, 10 and 15 and pp. 30-32"
     note: "Reprints the 2018 scheme, which prints the terms added to reaction 14 and the char of reaction 17."
-
-origin_not_consulted:
-  - authors: ["Debiagi, P.", "et al."]
+  - authors: ["Debiagi, P.", "Gentile, G.", "Cuoci, A.", "Frassoldati, A.", "Ranzi, E.", "Faravelli, T."]
     year: 2018
     container: "Journal of Analytical and Applied Pyrolysis 134, 326-335"
-    note: "Not read; its scheme is taken from the ORNL reprint."
+    note: "Table 1 (p. 329) compared with the ORNL reprint: all 32 rows agree in products, coefficients and rate constants."
+  - authors: ["Gentile, G.", "Debiagi, P. E. A.", "Cuoci, A.", "Frassoldati, A.", "Ranzi, E.", "Faravelli, T."]
+    year: 2017
+    container: "Chemical Engineering Journal 321, 458-473"
+    note: "Appendix B (p. 472) read for the char terms of reactions 2, 9 and 10; no number of it is used."
 
 pymrm_min_version: "3.4.1"
 runtime_seconds: 57
