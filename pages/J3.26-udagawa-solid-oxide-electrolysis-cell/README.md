@@ -5,7 +5,7 @@ Udagawa, Aguiar and Brandon (2007) print a one-dimensional model of a solid oxid
 - **Structures:** `S3` (boundary-value problem along the cell), `S7` (four coupled temperatures), `S10` (the local current follows from one voltage)
 - **Reference:** J. Udagawa, P. Aguiar and N. P. Brandon, J. Power Sources 166, 127-136 (2007), doi `10.1016/j.jpowsour.2006.12.081` (journal page = PDF page + 126). Also read, in part: M. Riegraf et al. (2025), `arXiv:2512.16488`, section "Compensating degradation" and PDF p. 11; P. Aguiar, C. S. Adjiman and N. P. Brandon, J. Power Sources 138, 120-136 (2004), doi `10.1016/j.jpowsour.2004.06.040`, Eq. 37; V. Menon et al. (2014), Chem. Eng. Sci. 110, 83-93, Table 4; A. Buttler and H. Spliethoff (2018), Renew. Sustain. Energy Rev. 82, 2440-2454. Not read: Jensen et al. (2007), the source of the measured resistances. Abstract only: O'Brien et al. (2005), IMECE2005-81921.
 - **Data:** Figs. 1 and 3 to 9, DIGITISED (tier 6): model curves of the paper. Table 4 of Menon et al. is the input of an estimate. Independent check values. Each file has a provenance sidecar.
-- **Status:** planned in `models.yaml` (set to published at publication)
+- **Status:** published in `models.yaml`
 - **Runtime:** see `meta.yaml` `runtime_seconds`
 
 ## Finding

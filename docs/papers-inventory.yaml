@@ -6883,3 +6883,42 @@
     - {case: I1.22, role: "isotherm, uptake rate and wall heat transfer", status: published}
   notes: >-
     Journal page = PDF page + 3460. The PDF is in the Zotero storage only; it has not been copied to ~/papers/pymrm-gallery.
+
+- file: Olsson2015-multi-site-NH3-SCR-Cu-SSZ13-ApplCatalB174-212.pdf
+  old_names: ["Olsson - 2015 - A multi-site kinetic model for NH3-SCR over Cu SSZ-13.pdf"]
+  kind: paper
+  identity: >-
+    Olsson, L., Wijayanti, K., Leistner, K., Kumar, A., Joshi, S. Y., Kamasamudram, K., Currier, N. W. & Yezerets, A.,
+    "A multi-site kinetic model for NH3-SCR over Cu/SSZ-13", Appl. Catal. B 174-175, 212-224 (2015)
+  doi: "10.1016/j.apcatb.2015.02.037"
+  verified_by: >-
+    page images read, 2026-12-26
+  native_ppi: null
+  pages: 13
+  text_layer: >-
+    not relied on; every number read on page images
+  supports:
+    - {case: I1.21, role: "origin", status: published}
+  notes: >-
+    Journal page = PDF page + 211. The PDF is in the Zotero storage only; it has not been copied to
+    ~/papers/pymrm-gallery.
+
+- file: Udagawa2007-SOEC-steady-state-model-JPowerSources166-127.pdf
+  old_names: ["Udagawa - 2007 - Hydrogen production through steam electrolysis Model-based steady state performa.pdf"]
+  kind: paper
+  identity: >-
+    Udagawa, J., Aguiar, P. & Brandon, N. P., "Hydrogen production through steam electrolysis: Model-based steady state
+    performance of a cathode-supported intermediate temperature solid oxide electrolysis cell", J. Power Sources 166,
+    127-136 (2007)
+  doi: "10.1016/j.jpowsour.2006.12.081"
+  verified_by: >-
+    page images read, 2026-12-26
+  native_ppi: null
+  pages: 10
+  text_layer: >-
+    not relied on; every number read on page images
+  supports:
+    - {case: J3.26, role: "origin", status: published}
+  notes: >-
+    Journal page = PDF page + 126. The PDF is in the Zotero storage only; it has not been copied to
+    ~/papers/pymrm-gallery.

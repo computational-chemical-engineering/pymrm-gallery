@@ -5,7 +5,7 @@ Olsson et al. (2015) print a three-site kinetic model for the reduction of NO wi
 - **Structures:** `S4` (transient plug flow), `S7` (gas and store coupled), `S8` (resolved washcoat in every cell)
 - **Reference:** L. Olsson, K. Wijayanti, K. Leistner, A. Kumar, S. Y. Joshi, K. Kamasamudram, N. W. Currier and A. Yezerets, Appl. Catal. B 174-175, 212-224 (2015), doi `10.1016/j.apcatb.2015.02.037` (journal page = PDF page + 211). The film coefficient is that of Olsson, Sjovall and Blint (2008), Appl. Catal. B 81, 203-217, p. 206.
 - **Data:** Figs. 6, 8b, 10 and 11, DIGITISED (tier 4): measured lines and the authors' drawn lines; independent check values. Each file has a provenance sidecar.
-- **Status:** planned in `models.yaml` (set to published at publication)
+- **Status:** published in `models.yaml`
 - **Runtime:** see `meta.yaml` `runtime_seconds`
 
 ## Finding

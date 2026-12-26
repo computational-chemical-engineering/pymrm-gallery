@@ -6104,7 +6104,7 @@ models:
       and equilibrium constants. The comparisons also use C2.1's equilibrium correlation and an SVNA enthalpy band. The comparison is with the authors' simulated outlets; no measured data are
       judged.
     page: pages/D3.8-degroote-froment-cpox-adiabatic-reformer/
-    related: [D3.1, C2.1, I1.9, D3.7, D3.5, J3.27, H1.11]
+    related: [D3.1, C2.1, I1.9, D3.7, D3.5, J3.27, H1.11, J3.26]
 
   - id: D3.9
     slug: korsten-hoffmann-hds-trickle-bed
@@ -6202,7 +6202,7 @@ models:
     data: {tier: 6, method: digitised, status: placeholder}
     note: >
       Digitised points are the authors' own simulations. The plant recording of Fig. 1 is not used.
-    related: [D3.2, D2.6, D2.4]
+    related: [D3.2, D2.6, D2.4, I1.21]
 
   - id: D3.13
     slug: geisselbrecht-lohc-evaporation
@@ -8243,7 +8243,7 @@ models:
       container: "I&EC Product Research and Development 21(1) 29–37"
       doi: 10.1021/i300005a006
     data: {tier: 6, method: table, status: complete}
-    related: [I1.1, C2.13, D2.2]
+    related: [I1.1, C2.13, D2.2, I1.21]
 
   - id: I1.3
     slug: heck-wei-katzer-monolith
@@ -8295,7 +8295,7 @@ models:
       container: "AIChE Journal 22(3) 477-484"
       doi: 10.1002/aic.690220310
     data: {tier: 6, method: table, status: complete}
-    related: [I1.2, A3.15, C2.1, D2.2, J6.8, I1.11]
+    related: [I1.2, A3.15, C2.1, D2.2, J6.8, I1.11, I1.21]
 
   - id: I1.4
     slug: groppi-tronconi-honeycomb-conductivity
@@ -9629,7 +9629,7 @@ models:
       - the surface overpotential distribution in a porous electrode
     pymrm_api: [construct_grad, construct_div, NumJac, stencil_block_diagonals, newton, find_roots, observed_orders]
     data: {tier: 6, method: analytical, status: complete}
-    related: [J3.4, J3.5, J3.3, J3.2, B1.6, D1.4, J3.9, J3.27]
+    related: [J3.4, J3.5, J3.3, J3.2, B1.6, D1.4, J3.9, J3.27, J3.26]
 
   - id: J3.5
     slug: single-particle-model
@@ -9772,7 +9772,7 @@ models:
       Read in full from the page images (300 ppi). Channel heat transfer coefficients, channel heights, effective in-plane conductivity
       and the area of the reforming rate are not printed; the page sets the conduction number and the area factor on the
       cross-flow case, chooses the rest with all of Table 2 in view, and scans them. Stack ends, load change and recycling are not treated.
-    related: [J3.1, J3.6, D3.1, D3.8, C2.1]
+    related: [J3.1, J3.6, D3.1, D3.8, C2.1, J3.26]
 
   - id: J3.9
     slug: marangio-pem-electrolyser-pressure
@@ -9811,7 +9811,7 @@ models:
     predicts: [cell voltage against current density, share of each loss in the pressure penalty, membrane water profile and resistance]
     pymrm_api: [construct_grad, construct_div, interp_cntr_to_stagg, NumJac, newton, checks.observed_orders, checks.check_jacobian]
     data: {tier: 4, method: digitised, status: complete}
-    related: [J3.6, J3.1, H1.7]
+    related: [J3.6, J3.1, H1.7, J3.26]
 
   - id: J3.10
     slug: shah-vanadium-flow-battery
@@ -10271,7 +10271,7 @@ models:
     predicts: [current density and gas composition along the fuel channel, pressure rise in the anode, current with equilibrated and with frozen reforming]
     pymrm_api: [construct_grad, construct_div, BlockLayout, newton, checks.check_jacobian, checks.observed_orders, checks.find_roots]
     data: {tier: 4, method: digitised, status: complete}
-    related: [A4.3, A4.5, D3.1, D3.8, J3.1, J3.6]
+    related: [A4.3, A4.5, D3.1, D3.8, J3.1, J3.6, J3.26]
 
   - id: J3.48
     slug: msmr-open-circuit-potential
@@ -10327,7 +10327,8 @@ models:
       falls as in the held cell. Heat loss or much sweep air ends the effect, and a hand rule gives its size. A calculation;
       no stack was measured.
     section: J
-    status: planned
+    status: published
+    page: pages/J3.26-udagawa-solid-oxide-electrolysis-cell/
     tier: T1
     priority: P2
     structures: [S3, S7, S10]
@@ -11652,7 +11653,7 @@ models:
     pymrm_api: [newton, checks.find_roots, checks.check_jacobian]
     data: {tier: 6, method: table, status: complete}
     page: pages/I1.9-sorption-enhanced-reforming/
-    related: [C2.1, I1.2, I1.3, D2.6, H1.11, I1.22]
+    related: [C2.1, I1.2, I1.3, D2.6, H1.11, I1.22, I1.21]
   - id: I1.30
     slug: steam-rinse-co2-peak
     title: "The steam rinse of a sorption-enhanced shift column: in the model, steam uptake raises the CO2 peak more than displacement does"
@@ -11851,7 +11852,8 @@ models:
       NO to use it stays nearly the same; most of the rest leaves as ammonia. A map gives the ceiling against the heating rate and the NO level, and the NO
       conversion at the start that goes with a store. The constants are those of the authors; their runs with the dosing stopped have no NO in the gas.
     section: I
-    status: planned
+    status: published
+    page: pages/I1.21-cu-chabazite-scr-ammonia-store/
     tier: T1
     priority: P2
     structures: [S4, S7, S8]
