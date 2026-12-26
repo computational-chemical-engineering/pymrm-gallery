@@ -522,7 +522,8 @@ def floor_from_time(*, area, n_pairs, volume, flow, t_plus, c_start, c_end, minu
     dict with ``km`` (m/s), ``removal`` (mean fraction removed per pass) and ``j_shown_start``, ``j_shown_end``
     (A/m2): the mean current density F q C x/(phi A) that carries the salt which one pass was seen to remove, with
     q the flow of one channel, A the membrane area of a cell pair, x the removal and C the water in the tank at the
-    start or at the end. The limiting current is at least this; the current at the voltage of the run can be lower.
+    start or at the end. The highest mean current of the channel is at least this; in plug flow the outlet can be at its
+    limit below it, and the current at the voltage of the run can be lower.
     Back diffusion is left out, which lowers it.
 
     Raises
