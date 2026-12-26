@@ -49,6 +49,8 @@ class Cfg:
     prof_dh1: float = None         # first compartment of the Figs 4 and 5 profiles [cm] (None: printed 1.0)
     dr_scale: float = 1.0          # multiplies the column diameter of the cap in the Fig. 4 cap rows (defect injection)
     f3_shift: float = 0.0          # added to every digitised Fig. 3 level in the nearer-reading count (defect injection)
+    f3_shift3: float = 0.0         # added to every digitised Fig. 3 level at 3.0 cm in the change count (defect injection)
+    d0_tied: bool = False          # fixed-size study: D_0 tied to the first compartment, as in reading A (defect injection)
     f7_shift: float = 0.0          # added to every digitised Fig. 7 point in the nearer-reading count (defect injection)
     t4_u_half: float = 0.5         # uncertainty of the Table 4 velocities [cm/s] in the slope-window overlap
 
@@ -58,7 +60,7 @@ _MODEL = ("eps", "g", "c11_scale", "c_db_scale", "eq12_div", "exchange_on", "sta
 FIELDS = {
     "r1_table4": ("t4_cal", "t4_obs_shift", "n0", "d0_expo", "g", "lp_half_scale", "t4_u_half"),
     "r2_identities": _MODEL,
-    "r3_first_compartment": _MODEL + ("cloud_exp",),
+    "r3_first_compartment": _MODEL + ("cloud_exp", "d0_tied"),
     "r4_staging": _MODEL,
     "r5_emulsion": _MODEL + ("ue_range", "exchange_scale", "exchange_asym", "tvd", "freeze_first"),
     "r6_profiles": _MODEL + ("fig5_umf", "prof_dh1", "f7_shift", "dr_scale"),
@@ -152,6 +154,24 @@ def spread(PR, cfg, name, r, n=GRID_N, **kw):
     xs = casc(state(PR, cfg, name, r, dh1=grid(PR, n), cap=cap, first_only=kw.get("reading") == "E", **st),
               cfg, **kw)["x"]
     return float(xs.max() - xs.min()), xs
+
+
+FIXED_D0 = (0.0, 1.0, 2.0, 3.0)   # initial bubble sizes held fixed in the reading-E cascade [cm] (CHOSEN)
+
+
+def fixed_d0_spread(PR, cfg, name, r, d0, n=GRID_N):
+    """Spread (largest minus smallest conversion) of reading E's cascade over the first compartment, with D_0 held at ``d0``.
+
+    Above the first compartment the bubble is D_B = m h + D_0 with D_0 = ``d0`` [cm] whatever the first compartment
+    is (``bed_state(dh1=d0/(1 - m/2))`` sets D_0, then ``p["dh1"]`` is the first compartment). With
+    ``cfg.d0_tied`` D_0 follows the compartment, D_0 = Delta h_1 (1 - m/2), which is reading A.
+    """
+    dh = grid(PR, n)
+    m = state(PR, cfg, name, r)["m"]
+    p = state(PR, cfg, name, r, dh1=dh if cfg.d0_tied else np.full(n, d0 / (1.0 - m / 2.0)))
+    p["dh1"] = dh
+    xs = casc(p, cfg, reading="E")["x"]
+    return float(xs.max() - xs.min())
 
 
 # --- R1 Table 4 --------------------------------------------------------------------------------------------------
@@ -380,6 +400,10 @@ def r3_first_compartment(PR, cfg=C0):
     out["rE_n_below_005"] = sum(1 for v in out["_rE_values"] if v < SPREAD_MIN)
     out["rE_margin"] = min(abs(v - SPREAD_MIN) for v in out["_rE_values"])
     out["rC_margin"] = min(abs(v - SPREAD_MIN) for v in out["_rC_values"])
+    fixed = {d0: max(fixed_d0_spread(PR, cfg, n_, r_, d0) for n_, r_, _ in PR["fig3"]) for d0 in FIXED_D0}
+    for d0, v in fixed.items():
+        out[f"fixed_d0_{d0:g}_change_max"] = v
+    out["fixed_d0_change_max"] = max(fixed.values())
     out["_xsA"], out["_xsC"], out["_xsE"], out["_sQ"] = xsA, xsC, xsE, sQ
     return out
 
@@ -387,6 +411,7 @@ def r3_first_compartment(PR, cfg=C0):
 CAP_CURVE = 35.3         # the Fig. 4 curve whose bubble outgrows the column in reading E
 UMF_TOL = 0.05           # agreement of Fig. 7's implied u_mf with the assumed one (CHOSEN)
 READ_ERR_F3 = 0.003      # reading error of Fig. 3's digitised levels (sidecar)
+READ_ERR_F3_CHANGE = 0.008   # reading error of the change between two levels, with the scan tilt (sidecar)
 
 
 def f3_nearer(cfg, levels, x_a, x_e):
@@ -398,6 +423,22 @@ def f3_nearer(cfg, levels, x_a, x_e):
     lv = np.asarray(levels, dtype=float) + cfg.f3_shift
     gain = np.abs(np.asarray(x_e) - lv) - np.abs(np.asarray(x_a) - lv)
     return int(np.sum(gain > READ_ERR_F3)), float(np.min(np.abs(gain - READ_ERR_F3)))
+
+
+def f3_change_nearer(cfg, lev1, lev3, x_a, x_e):
+    """Conditions at which reading E's change over Delta h_1 = 1.0 to 3.0 cm is nearer to the drawn change than reading A's.
+
+    ``lev1``, ``lev3`` are Fig. 3's digitised levels at 1.0 and 3.0 cm; ``x_a`` and ``x_e`` are pairs (x at 1.0 cm,
+    x at 3.0 cm) of the two readings over the nine conditions; ``cfg.f3_shift3`` moves every level at 3.0 cm. The
+    drawn change is uncertain by ``READ_ERR_F3_CHANGE``; a condition counts when E is nearer at both ends of that
+    interval. Returns the count and the smallest of the nine gains |A - drawn| - |E - drawn| at the worse end.
+    """
+    drawn = np.asarray(lev3, dtype=float) + cfg.f3_shift3 - np.asarray(lev1, dtype=float)
+    chg_a = np.asarray(x_a[1]) - np.asarray(x_a[0])
+    chg_e = np.asarray(x_e[1]) - np.asarray(x_e[0])
+    ends = (drawn - READ_ERR_F3_CHANGE, drawn + READ_ERR_F3_CHANGE)
+    worst = np.minimum(*[np.abs(chg_a - d) - np.abs(chg_e - d) for d in ends])
+    return int(np.sum(worst > 0.0)), float(np.min(np.abs(worst)))
 
 
 # --- Figs 4 and 5: the drawn bubble-phase profiles ------------------------------------------------------------------
