@@ -2175,3 +2175,11 @@
   metric: R3_fig4_ratio_min
   date: 2026-12-26
   reason: "kind bound -> value: stricter. The ratio moved from 1.82 to 1.98 because the spline of the rates is now fitted per zone and no longer runs across the end of the heating; no break row left the old bound (1.7 to 2.6) any more, and with the value held to 1e-4 three rows fail it"
+- page: H1.6
+  metric: r2_two_ratio_film_rich
+  date: 2026-12-26
+  reason: "removed: the threshold 0.15493 mixed a flux that follows the weight-fraction difference with a control that follows the H2 pressure difference; the page now states the threshold for four film laws, each with the same law for flux and control (claims r2_film_law_pressure, r2_film_law_weight, r2_film_law_stagnant_conc, r2_film_law_stagnant_dens)"
+- page: H1.6
+  metric: r2_two_ratio_film_rich_p
+  date: 2026-12-26
+  reason: "removed: the value 0.32164 came from the same mixed calculation; no sentence of the page uses it, and the four film-law thresholds replace it"
