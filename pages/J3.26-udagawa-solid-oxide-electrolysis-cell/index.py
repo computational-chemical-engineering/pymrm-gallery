@@ -17,7 +17,7 @@
 # %% [markdown]
 # ---
 # title: "Udagawa et al. (2007): at constant current the voltage of an insulated steam electrolysis stack hides most of the ageing of its cells"
-# description: "The one-dimensional solid oxide steam electrolysis cell of Udagawa, Aguiar and Brandon, rebuilt from the printed equations: at constant current an insulated stack shows only a small part of the ageing of its cells in its voltage and the rest in a hotter outlet; at constant voltage, with the steam flow following the current, its current falls as in a cell held at fixed temperature. A calculation; no stack was measured."
+# description: "The one-dimensional solid oxide steam electrolysis cell of Udagawa, Aguiar and Brandon, rebuilt from the printed equations: at constant current the voltage of an insulated stack hides most of the ageing of its cells and the outlet becomes hotter instead; at constant voltage, with the steam flow following the current, its current falls as in a cell held at fixed temperature. A calculation; no stack was measured."
 # categories: [sec:J, struct:S3, struct:S7, struct:S10, tier:T1, data:tier6]
 # date: 2026-12-26
 # ---
@@ -30,15 +30,16 @@
 # electric current. As the cells age, their resistance grows: the same current then needs more voltage and makes more heat.
 #
 # **At constant current the voltage of an insulated steam electrolysis stack hides most of the ageing of its cells; the outlet
-# temperature shows it.** In the cell of Udagawa et al. (5000 A/m², steam fed at 1023 K), electrodes at half their activity in all
-# cells raise the voltage by 15 to 18 mV per cell, against 110 mV when the same cell is held at the inlet temperature. The outlet
-# becomes about 47 K hotter instead, and a hotter cell conducts and reacts better. At constant voltage, with the steam flow
-# following the current, the ageing does show: the current drops to about 60 % of its first value, about as in the held cell; with
-# the steam feed kept, the loss depends on the condition. This is a calculation, no stack was measured, and it needs a stack that
-# loses little heat and gets little sweep air (air blown through to carry the oxygen away).
+# temperature shows it.** In the cell of Udagawa et al. (5000 A/m², steam fed at 1023 K, 80 % of it converted), electrodes at
+# half their activity in all cells raise the voltage by 15 to 18 mV per cell, against 110 mV when the same cell is held at the
+# inlet temperature. The outlet becomes 46 to 47 K hotter instead, and a hotter cell conducts and reacts better. At constant
+# voltage, with the steam flow following the current, the ageing does show: the current drops to about 60 % of its first value,
+# about as in the held cell. This is a calculation, no stack was measured, and it needs a stack that loses little heat and gets
+# little sweep air (air blown through to carry the oxygen away).
 #
-# **The two ends of each range belong to two heat balances:** the paper's, with one constant velocity and mean gas properties per
-# stream, which redraws its figures, and the page's, with the local gas flow and composition. Of the steam fed, 80 % is converted.
+# **The two ends of each range belong to two heat balances.** The 18 mV and 46 K belong to the paper's, with one constant velocity
+# and mean gas properties per stream, which redraws its figures; the 15 mV and 47 K belong to the page's, with the local gas flow
+# and composition.
 #
 # **What was known.** Riegraf et al. (2025, a review; section "Compensating degradation", PDF pp. 32-33) say in words that at a
 # fixed current the overvoltages of a degrading stack grow and that this "induces thermal gradients in the stack", and that under
@@ -137,7 +138,8 @@ def table(head, rows):
 # channel as a means and add that its effect "needs to be quantified" (p. 134). They do not treat ageing.
 #
 # Riegraf et al. (2025, PDF p. 11) write: "Most stack tests are carried out galvanostatically, with degradation typically expressed as
-# relative voltage increase (%/kh) or area-specific resistance (ASR, in mΩ cm²/kh) increase." A voltage at constant current is what
+# relative voltage increase (%/kh) or area-specific resistance (ASR, in mΩ cm²/kh) increase." They add that "these values can depend
+# strongly on current density, temperature, and gas composition". A voltage at constant current is what
 # such a test reads.
 #
 # **The question of this page.** An operator who sees the stack's voltage at constant current wants to know the state of the cells.
@@ -424,7 +426,7 @@ for bal, c, name in ((B0, blue, "insulated stack, printed balance"), (M.closed(B
     ax[1].plot(act, [1e3 * (CTX.run.stack(replace(bal, f_c=a, f_a=a)).U - CTX.run.stack(bal).U) for a in act], "o-", ms=4, color=c, label=name)
 ax[1].plot(act, [1e3 * (CTX.run.twin(replace(B0, f_c=a, f_a=a)).U - CTX.run.twin(B0).U) for a in act], "s--", ms=4, color=red, label="held cell")
 ax[1].invert_xaxis()
-ax[1].set(xlabel="activity of both electrodes, fresh = 1", ylabel="voltage rise, mV", title="Constant current, 5000 A/m²")
+ax[1].set(xlabel="activity of both electrodes, fresh = 1", ylabel="voltage rise per cell, mV", title="Constant current, 5000 A/m²")
 ax[1].legend(fontsize=8)
 fig.tight_layout()
 plt.show()
@@ -499,9 +501,10 @@ def ended(rows, unit, change):
 cols = ["stack, mV per cell", "outlet, K", "held cell, mV", "masking factor", "hand rule"]
 table(["heat loss h (printed balance)"] + cols, ended(E5["_h"], " W/(m² K)", "h_loss"))
 table(["air ratio (closed balance)"] + cols, ended(E5["_air"], "", "air"))
-say("""The factor falls to 2 at a heat loss of <<c11_h:.0f>> W/(m² K) (printed balance) or at an air ratio of <<c11_air:.1f>> (closed balance). Radiation from the plate to a furnace wall at 1023 K is
+say("""At 5000 A/m², 1023 K and 80 % steam use the factor falls to 2 at a heat loss of <<c11_h:.0f>> W/(m² K) (printed balance) or at an air ratio of <<c11_air:.1f>> (closed balance). Radiation from the plate to a furnace wall at 1023 K is
 <<c11_h_low:.0f>> W/(m² K) with the printed emissivity of the interconnect, 0.1, and <<c11_h_high:.0f>> with 0.8 (printed balance, one radiating face); the factor is then <<c11_M_low:.2f>> and
-<<c11_M_high:.2f>>. **So a single cell that faces a furnace wall shows <<s_lo:.0f>> to <<s_hi:.0f>> % of the held cell's rise.** The message is for cells inside a tall, insulated stack.""", **E5,
+<<c11_M_high:.2f>>. **So in this condition a single cell that faces a furnace wall shows <<s_lo:.0f>> to <<s_hi:.0f>> % of the held cell's rise.** Heat loss counts per unit of
+current (the term $\\theta h/j_m$ of R4): at the same inlet temperature a higher current keeps more of the masking, a lower current less. The message is for cells inside a tall, insulated stack.""", **E5,
     s_lo=100 / E5["c11_M_low"], s_hi=100 / E5["c11_M_high"])
 say("""**A colder inlet does not end it; it gives a hotter outlet.** At 5000 A/m² and 80 % steam use, steam fed at 973 K leaves at <<c12_cold:.0f>> K, steam fed at
 1073 K at <<c12_hot:.0f>> K (printed balance, fresh cell). The colder cell has more resistance and makes more heat.""", **I5)
@@ -532,7 +535,7 @@ ax[0].semilogx(a_line, [M.factor(CTX, replace(M.closed(B0), air=float(a)), OPT, 
 ax[0].axhline(2, color=grey, ls=":", lw=1)
 ax[0].plot([E5["c11_h"], E5["c11_air"]], [2, 2], "o", color=red, ms=5)
 ax[0].axvspan(E5["c11_h_low"], E5["c11_h_high"], color=blue, alpha=0.08)
-ax[0].set(xlabel="heat loss coefficient or air ratio", ylabel="masking factor", title="Constant current: what ends the masking", ylim=(0, 8))
+ax[0].set(xlabel="heat loss coefficient or air ratio", ylabel="masking factor", title="5000 A/m², 1023 K: what ends the masking", ylim=(0, 8))
 ax[0].legend(fontsize=8)
 lab, x = [name(r).replace(", ", "\n") for r in V5["_voltage"]], np.arange(5)
 ax[1].bar(x - 0.19, [r["stack"] for r in V5["_voltage"]], 0.36, color=blue, label="insulated stack")
@@ -555,11 +558,11 @@ plt.show()
 
 # %%
 say("""- **With the outlet temperature alone** (half its rise, slope at the inlet temperature): <<c19_min:.2f>> to <<c19_max:.2f>>.
-- **With the mean temperature of the cell** (its rise, slope of the fresh cell at its first mean temperature): <<c20_min:.2f>> to <<c20_max:.2f>> for halved activities, and up to
-  <<c20_contact:.2f>> for the added contact resistance of R3. The mean temperature needs sensors inside the stack, and both need the slope of the fresh cell at fixed temperature.
+- **With the mean temperature of the cell** (its rise, slope of the fresh cell at its first mean temperature): <<c20_min:.2f>> to <<c20_max:.2f>> for halved activities. For the added
+  contact resistance of R3 it was run at 5000 A/m² and 1023 K only: at most <<c20_contact:.2f>> (both balances). The mean temperature needs sensors inside the stack, and both need the slope of the fresh cell at fixed temperature.
 
-To put a number on the ageing from the voltage, temperatures inside the stack are needed; or run the stack at its first voltage, with the steam flow following the current, and
-read the current (R5).""", **(C3 | L3))
+Of these two corrections the one with the mean temperature comes closer to 1, and it needs temperatures inside the stack. The other way that this page computes is to run the stack at
+its first voltage, with the steam flow following the current, and to read the current (R5).""", **(C3 | L3))
 
 # %% [markdown]
 # ## Validation
@@ -586,7 +589,7 @@ print(f"restarts of Newton's iteration: {RS['c16_restarts']} in the 8 baseline s
 
 # %% [markdown]
 # The two finite-volume grids and the `solve_bvp` route share the constant heat capacities, the chosen gas conductivities, the entropy read from Fig. 3 and the absence of a
-# contact resistance. No table on this page tests those.
+# contact resistance. Their agreement does not test those; R3 shows how much the result moves with them.
 #
 # ### Reuse on a new case
 #
@@ -688,7 +691,7 @@ for k_, kind, o_ in SPEC:
     else:
         getattr(claims, kind)(k_, float(RES[k_]), **o_)
 # the numbers of the opening
-for lit, k_ in (("110", "c6_held"), ("18", "c6_stack"), ("15", "c6_stack_closed"), ("47", "c6_outlet"), ("47", "c6_outlet_closed"), ("60 %", "c17_stack"), ("60 %", "c17_stack_closed")):
+for lit, k_ in (("110", "c6_held"), ("18", "c6_stack"), ("15", "c6_stack_closed"), ("46", "c6_outlet"), ("47", "c6_outlet_closed"), ("60 %", "c17_stack"), ("60 %", "c17_stack_closed")):
     claims.says(lit, k_)
 
 # %%
@@ -766,14 +769,14 @@ print(f"run time (here {time.time() - T_START:.1f} s; " + ", ".join(f"{k} {v:.1f
 # - **Your cell:** change the constants in `model.Config` and set `dS_extra=0`: its default, 4.0 J/(mol K), was read from Fig. 3 of Udagawa et al. and lowers the
 #   reversible voltage of a held cell by the offset printed in R1. Then call `stack_and_twin(run, cell, current=... or voltage=..., use=, T_in=, air=, h_loss=)` with
 #   `run = Runner(Thermo.from_shomate(table))`; `use`, `T_in`, `air`, `h_loss` and the starting current of a voltage search are taken from `cell` unless given. It returns voltage, outlet
-#   temperature and current of the insulated stack and of the held cell, by default with the closed balance, and no masking factor: call it for the fresh and for the aged cell; the
+#   temperature and current of the insulated stack and of the held cell, by default with the closed balance (with `voltage=` both cells get that voltage; for the current ratios of R5 the held cell needs a call at its own first voltage), and no masking factor: call it for the fresh and for the aged cell; the
 #   factor is the rise of the held cell over the rise of the stack.
 #   Ageing goes into `f_c`, `f_a` (activity), `f_e` (electrolyte resistance) or `r_add` (contact resistance, ohm m²). The function raises when no solution is found, when the steam use
 #   is outside (0, 1), when the local current changes sign or the steam runs out, and it warns outside the scanned window.
-# - **Scanned window:** 2000 to 10,000 A/m², 973 to 1073 K at the inlet, steam use 0.4 to 0.9, air ratio up to 8.5, heat loss up to 200 W/(m² K); these were varied one or two at a time, not in all combinations. The masking factor differs from the base condition there: read it from `stack_and_twin`.
+# - **Scanned window:** 2000 to 10,000 A/m², 973 to 1073 K at the inlet, steam use 0.4 to 0.9, air ratio up to 8.5, heat loss up to 200 W/(m² K); current, inlet temperature and steam use were varied together, sweep air and heat loss one at a time at the base condition. The other constants of a cell (gas feed, length, pressure) and the computed temperatures raise no warning. The masking factor differs from the base condition there: read it from `stack_and_twin`.
 # - **The hand rule** (`hand_rule`) gives the size near the base condition. Do not use it for a trend with current or inlet temperature: R4 shows misses by a factor of about two,
 #   and it does not warn inside the scanned window.
-# - **Constant current:** read the outlet temperature together with the voltage. A correction of the voltage with the mean temperature of the cell needs temperatures inside the
+# - **Constant current:** read the outlet temperature together with the voltage. In an insulated stack the heat balance ties the two (R4), so the outlet is the larger signal, not an independent one. A correction of the voltage with the mean temperature of the cell needs temperatures inside the
 #   stack, and both corrections need the slope of the fresh cell at fixed temperature (R6).
 # - **Where the message does not hold:** heat loss, much sweep air, constant voltage, heaters that hold the temperature (the case of Buttler and Spliethoff 2018, p. 2450), a stack in which only some
 #   cells have aged, and transients.

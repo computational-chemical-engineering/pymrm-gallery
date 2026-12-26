@@ -1121,7 +1121,10 @@ def ends(ctx, base, opt):
 
 def inlets(ctx, base, opt):
     """Outlet temperature against the inlet temperature at constant current and steam use."""
-    T_out = [T + ctx.run.stack(replace(base, T_in=T), 100).dT for T in INLETS]
+    def rise(T):
+        c = replace(base, T_in=T)
+        return 2 * ctx.run.stack(c, 100).dT - ctx.run.stack(c, 50).dT      # first-order scheme, extrapolated
+    T_out = [T + rise(T) for T in INLETS]
     return dict(c12_fall=float(min(-np.diff(T_out))), c12_cold=T_out[0], c12_hot=T_out[-1], _T_out=T_out)
 
 

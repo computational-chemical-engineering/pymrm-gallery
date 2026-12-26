@@ -604,17 +604,17 @@
     },
     "c12_cold": {
       "kind": "value",
-      "value": 1039.8993886111914,
+      "value": 1040.0919144101651,
       "rtol": 0.001
     },
     "c12_hot": {
       "kind": "value",
-      "value": 1003.1100757363557,
+      "value": 1002.2337406596718,
       "rtol": 0.001
     },
     "c12_fall": {
       "kind": "bound",
-      "value": 6.239634912164888,
+      "value": 6.371041219047925,
       "min": 5.0,
       "basis": "chosen",
       "note": "K, least fall of the outlet per 25 K of inlet, 973 to 1073 K"
@@ -859,7 +859,7 @@
       "15"
     ],
     "c6_outlet": [
-      "47"
+      "46"
     ],
     "c6_outlet_closed": [
       "47"

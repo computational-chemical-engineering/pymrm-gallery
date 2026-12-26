@@ -10284,8 +10284,8 @@ models:
       interconnect under one voltage that is fixed by the mean current. Rebuilt from the printed equations, with one number
       read from a drawn line (the entropy of reaction), it redraws the paper's figures. The page compares an insulated stack
       with the same cell held at the inlet temperature when the cells lose activity. At constant current the heat balance
-      keeps the voltage near the thermoneutral value, so that the voltage per cell shows only a small part of the ageing and
-      the outlet temperature carries the rest; at constant voltage, with the steam flow following the current, the current
+      keeps the voltage near the thermoneutral value, so that the voltage per cell hides most of the ageing and
+      the outlet becomes hotter instead; at constant voltage, with the steam flow following the current, the current
       falls as in the held cell. Heat loss or much sweep air ends the effect, and a hand rule gives its size. A calculation;
       no stack was measured.
     section: J
