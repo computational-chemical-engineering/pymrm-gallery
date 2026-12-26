@@ -160,7 +160,7 @@
     },
     "mean_abs_dev_wilke_correction": {
       "kind": "value",
-      "value": 0.012531790851996625,
+      "value": 0.012235964490993801,
       "rtol": 1e-06
     },
     "n2_diff_err_wilke_correction": {
@@ -242,12 +242,12 @@
     },
     "mean_abs_dev_wilke_elim_h2": {
       "kind": "value",
-      "value": 0.04307273703930592,
+      "value": 0.044004409579817196,
       "rtol": 1e-06
     },
     "mean_abs_dev_wilke_elim_n2": {
       "kind": "value",
-      "value": 0.014425589246090612,
+      "value": 0.01434592533828522,
       "rtol": 1e-06
     },
     "n2_diff_err_wilke_elim_h2": {
@@ -262,7 +262,7 @@
     },
     "n_exp_points": {
       "kind": "exact",
-      "value": 28,
+      "value": 30,
       "structural": true,
       "note": "rows of the A4.9 CSV the comparison uses"
     },
@@ -274,7 +274,7 @@
     },
     "n_paired_points": {
       "kind": "exact",
-      "value": 22,
+      "value": 24,
       "structural": true,
       "note": "rows of the A4.9 CSV the comparison uses"
     },
@@ -286,22 +286,22 @@
     },
     "mean_abs_dev_ms": {
       "kind": "value",
-      "value": 0.005882682969568039,
+      "value": 0.005628149747819988,
       "rtol": 1e-06
     },
     "mean_abs_dev_wilke": {
       "kind": "value",
-      "value": 0.03138504656179077,
+      "value": 0.03041923331325062,
       "rtol": 1e-06
     },
     "mean_abs_dev_ms_after_t0": {
       "kind": "value",
-      "value": 0.007450687415813875,
+      "value": 0.007001853851441658,
       "rtol": 1e-06
     },
     "mean_abs_dev_wilke_after_t0": {
       "kind": "value",
-      "value": 0.03990824107864282,
+      "value": 0.03799070830822995,
       "rtol": 1e-06
     },
     "n2_diff_err_ms": {
@@ -316,12 +316,12 @@
     },
     "mean_abs_dev_wilke_minus_ms": {
       "kind": "value",
-      "value": 0.03245755366282894,
+      "value": 0.030988854456788294,
       "rtol": 1e-06
     },
     "mean_abs_dev_wilke_minus_ms_se": {
       "kind": "value",
-      "value": 0.005768906888190805,
+      "value": 0.005460730361861343,
       "rtol": 1e-06
     },
     "n2_diff_err_wilke_minus_ms": {
@@ -356,7 +356,7 @@
     },
     "mean_abs_dev_wilke_minus_ms_z": {
       "kind": "bound",
-      "value": 5.62629182475989,
+      "value": 5.6748552672037516,
       "min": 3.0,
       "basis": "chosen",
       "note": "verdict: Wilke worse than Maxwell-Stefan by at least three standard errors"

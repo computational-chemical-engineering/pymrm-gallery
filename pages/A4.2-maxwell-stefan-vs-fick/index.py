@@ -335,6 +335,10 @@ print(f"c_t = {c_t:.2f} mol/m3;  pair diffusivities span a factor "
 #    - the closure of the digitised compositions and the bulb-identity note in
 #      the sidecar: the $t=0$ compositions are renormalised to sum to one before
 #      they start the runs, and the $t=0$ points stay in the comparison;
+#    - two pairs of markers of Fig. 2 touch or overlap (hydrogen in bulb 1 with
+#      carbon dioxide in bulb 2 at 2 h, the two hydrogen markers at 12 h) and were
+#      read one by one; those rows are in the comparison with the reading error
+#      stated in the sidecar;
 #    - `A4.9` root-finds point O and the diffusion barrier on a time-exact
 #      `solve_ivp` route and refines its grid and time step: this page
 #      root-finds both features on its own route and repeats both refinements
@@ -1526,17 +1530,17 @@ claims.report();   # the semicolon keeps the notebook from echoing the payload
 # | Different species or more of them | `SPECIES`, `d_ms`, `n_c`, `n_i` $= n-1$, and `n_ind=n_c-1` in `model.build_operators`; the initial compositions with $n$ entries. `flux_ms`, `flux_ms_friction` and the Wilke closures then run as written; `fick_matrix` is a closed-form 2×2 inverse: replace it by `np.linalg.inv(build_b(...))` for $n>3$ |
 # | A different species order | free for Maxwell–Stefan, *not* for the scalar closure: `run_ordering` and the permutation table above show the cost. If you use `flux_wilke`, say which species is taken by difference; `flux_wilke_correction` needs no such choice |
 # | Non-ideal mixture | in `flux_ms`, multiply the gradient by $[\Gamma](x)$ first and then solve with $[B]$: $(J) = -c_t[B]^{-1}[\Gamma](\nabla x)$, in this order, with $[\Gamma]$ written for the same eliminated species as $[B]$ |
-# | Different geometry | `length`, `vol_1`, `vol_2`, `LA_EFF` for another straight capillary. For a passage whose area $A(z)$ varies, a radial shell included, keep `nu = 0` and set `LA_EFF` to $\int \mathrm{d}z/A(z)$, which is $\ln(r_o/r_i)/(2\pi h)$ for a cylindrical shell of height $h$. Do not only change `nu`: `simulate` uses one `area` for both bulb balances and the grid starts at zero, so with `nu = 1` the cell loses mass without an error message |
+# | Different geometry | `vol_1`, `vol_2` and `LA_EFF` for another straight capillary. Only $(L/A)$ acts on the mole fractions (`area` is `length / LA_EFF`): `length` alone changes only the capillary volume, which must stay small against the bulbs. The effective $(L/A)$ belongs to the cell: measure it again, as the paper did with binary runs. For a passage whose area $A(z)$ varies, a radial shell included, keep `nu = 0` and set `LA_EFF` to $\int \mathrm{d}z/A(z)$, which is $\ln(r_o/r_i)/(2\pi h)$ for a cylindrical shell of height $h$. Do not only change `nu`: `simulate` uses one `area` for both bulb balances and the grid starts at zero, so with `nu = 1` the cell loses mass without an error message |
 # | Porous medium | not a change of $[B]$: with wall friction the $n$ balances are independent, so all $n$ fluxes are unknowns, and in a closed cell the pressure gradient too: the dusty gas model, page `A4.3` |
 # | A quick screening decision | for your composition and composition differences $\Delta x$, compare $[D]\Delta x$ (`fick_matrix`, last species by the sum) with the fluxes of the scalar form you intend to use, species by species, at both ends and at the mean composition. If a species has another sign or an unacceptable error, use the matrix. The off-diagonal elements alone do not decide it: they depend on which species is eliminated |
 #
-# The `flux_*` closures against one skeleton are the reusable pattern:
-# any `struct:S9` page can swap constitutive models this way and regression-test
-# their agreement.
+# The `flux_*` closures against one skeleton are the reusable pattern for a
+# closed cell without a net flux: swap the constitutive model and regression-test
+# the agreement.
 #
 # **Related pages:** `A4.9` Duncan–Toor ternary diffusion (the experiment, and
 # the source of the dataset used here) · `A4.3` dusty gas model · `A4.8` Stefan
-# tube · `B1.11` multicomponent pellet · `H1.9` zeolite membrane permeation.
+# tube · `H1.9` zeolite membrane permeation.
 #
 # ## References
 #

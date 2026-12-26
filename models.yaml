@@ -165,7 +165,7 @@ models:
     pymrm_api: [construct_grad, construct_div, NumJac, newton]
     data: {tier: 4, method: digitised, status: complete}
     page: pages/A4.9-duncan-toor/
-    related: [A4.2, A4.3, A4.8, B1.11, H1.9]
+    related: [A4.2, A4.3, A4.8, H1.9]
 
   - id: A4.8
     slug: stefan-tube-carty-schrodt
@@ -217,10 +217,10 @@ models:
       diffusivity per species from Wilke's formula is another model: without a net or
       correction flux, a species that carries it cannot diffuse against its own gradient,
       and with one species taken by difference the answer depends on which one. Against the Duncan-Toor measurements the
-      mean deviation is 0.59 % <!-- claim: mean_abs_dev_ms --> (mole %) for
-      Maxwell-Stefan, and for the Wilke law 1.44 % <!-- claim: mean_abs_dev_wilke_elim_n2 -->,
-      3.14 % <!-- claim: mean_abs_dev_wilke --> and 4.31 % <!-- claim: mean_abs_dev_wilke_elim_h2 -->
-      with N2, CO2 and H2 by difference, and 1.25 % <!-- claim: mean_abs_dev_wilke_correction -->
+      mean deviation is 0.56 % <!-- claim: mean_abs_dev_ms --> (mole %) for
+      Maxwell-Stefan, and for the Wilke law 1.43 % <!-- claim: mean_abs_dev_wilke_elim_n2 -->,
+      3.04 % <!-- claim: mean_abs_dev_wilke --> and 4.40 % <!-- claim: mean_abs_dev_wilke_elim_h2 -->
+      with N2, CO2 and H2 by difference, and 1.22 % <!-- claim: mean_abs_dev_wilke_correction -->
       with a correction flux on all species.
     section: A
     status: published
