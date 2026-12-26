@@ -546,13 +546,49 @@
       "kind": "value",
       "value": 0.8900000000000006,
       "rtol": 1e-06,
-      "note": "DIGITISED unstaged yield of Fig. 5c minus the yields of Table 2, smallest of seven"
+      "note": "DIGITISED unstaged yield of Fig. 5c minus the yields of Table 2, smallest of seven (even split)"
     },
     "t2_below_max": {
       "kind": "value",
       "value": 1.8599999999999994,
       "rtol": 1e-06,
       "note": "DIGITISED the same, largest"
+    },
+    "t2_below_uneven": {
+      "kind": "value",
+      "value": 0.9900000000000091,
+      "rtol": 1e-06,
+      "note": "DIGITISED the same, smallest of the six uneven splits"
+    },
+    "f20_dY_15": {
+      "kind": "value",
+      "value": 1.4267210000000006,
+      "rtol": 1e-06,
+      "note": "DIGITISED Fig. 11b (20 % staged) minus Fig. 5 (unstaged), 10 u_mf, points of yield"
+    },
+    "f20_dY_20": {
+      "kind": "value",
+      "value": 0.8429639999999949,
+      "rtol": 1e-06,
+      "note": "DIGITISED Fig. 11b (20 % staged) minus Fig. 5 (unstaged), 10 u_mf, points of yield"
+    },
+    "f20_dY_25": {
+      "kind": "value",
+      "value": -1.5140079999999898,
+      "rtol": 1e-06,
+      "note": "DIGITISED Fig. 11b (20 % staged) minus Fig. 5 (unstaged), 10 u_mf, points of yield"
+    },
+    "feeds_n2_utot_min": {
+      "kind": "value",
+      "value": -0.5866174744676544,
+      "rtol": 0.0001,
+      "note": "points of yield with nitrogen, 20/12 %, 250 C, overall velocity, 40 and 50 % staged"
+    },
+    "feeds_n2_utot_max": {
+      "kind": "value",
+      "value": -0.051917670386048,
+      "rtol": 0.0001,
+      "note": "the same, largest"
     },
     "c16_spread": {
       "kind": "bound",
@@ -1477,6 +1513,24 @@
     "t2_below_max": [
       "unstaged yield of Fig. 5 read at 10 u_mf instead of 8"
     ],
+    "t2_below_uneven": [
+      "unstaged yield of Fig. 5 read at 10 u_mf instead of 8"
+    ],
+    "f20_dY_15": [
+      "Fig. 5 read at 8 u_mf for the 20 % points"
+    ],
+    "f20_dY_20": [
+      "Fig. 5 read at 8 u_mf for the 20 % points"
+    ],
+    "f20_dY_25": [
+      "Fig. 5 read at 8 u_mf for the 20 % points"
+    ],
+    "feeds_n2_utot_min": [
+      "20/12 % feed at 275 C instead of 250 C, overall velocity"
+    ],
+    "feeds_n2_utot_max": [
+      "20/12 % feed at 275 C instead of 250 C, overall velocity"
+    ],
     "c16_spread": [
       "air through the bundles"
     ],
@@ -1507,7 +1561,7 @@
     ]
   },
   "rows": {
-    "defined": 50,
-    "recorded": 50
+    "defined": 52,
+    "recorded": 52
   }
 }
