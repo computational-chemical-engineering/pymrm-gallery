@@ -2,7 +2,7 @@
 # models.yaml is canonical; this file must not contradict it.
 id: H1.6
 slug: gallucci-membrane-film-limitation
-title: "Gallucci et al. (2013): membrane or bed-to-wall film, which limits the hydrogen flux"
+title: "Gallucci et al. (2013): membrane or bed-to-wall transport, which limits the hydrogen flux"
 section: H
 status: published
 tier: T1
