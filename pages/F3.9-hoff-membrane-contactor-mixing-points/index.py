@@ -31,14 +31,15 @@
 # raise the CO2 uptake by about as much as doubling the diffusivities of the amine and of the bound CO2 would, so a tube model without mixing points can already tell what they are
 # worth.** For the tube of Hoff's thesis (2003) and a fresh solution his model then gives about half as much uptake again for 15 wt% MEA (monoethanolamine) under 90 kPa of CO2, but
 # less than a tenth more for 30 wt% MEA under 1 kPa. His measured rates, all without mixing points, point to 33 % to 65 % for the 15 wt% MEA at inlet loadings of 0.05 to 0.32; the upper
-# end is above what the model can give, a factor of about 1.56 with a saturated wall. For the 30 wt% MEA, constants fitted to his rates give 7 % to 12 %.
+# end is above what the model can give, a factor of about 1.56 with a saturated wall. For the 30 wt% MEA, with 1 kPa at the gas inlet and less further on,
+# constants fitted to his rates give 7 % to 12 %.
 #
 # **What to do with it.** Run your tube model without mixing points twice: as it is, and with the diffusivities of the amine and of the bound CO2 (not that of free CO2) multiplied
 # by $\sqrt{N+1}$. The ratio of the two uptakes is about the gain of N mixing points: within 0.03 for up to three points and within 0.06 for nine in the cases computed here. This needs
 # laminar flow, evenly spaced points that mix the liquid completely, a reaction fast enough that less than about 1 % of the CO2 taken up is still free at the outlet, and $DL/(vR^2)$ below about 0.03
-# ($D$ that diffusivity, $L$ and $R$ the length and inner radius of the tube, $v$ the mean velocity). In a longer tube the ratio promises too much: start the model again from the
+# ($D$ that diffusivity, at its largest value in the tube, $L$ and $R$ the length and inner radius of the tube, $v$ the mean velocity). In a longer tube the ratio promises too much: start the model again from the
 # mean composition at each point instead (`mixing_gain`). Where the gas is depleted, put the same gas balance in both runs:
-# the ratio is then the gain of the whole apparatus, which is smaller than at a fixed pressure.
+# the ratio is then about the gain of the whole apparatus, which is smaller than at a fixed pressure.
 #
 # **Terms.** A *mixing point* is a place in the tube where the liquid is mixed over its cross-section, so that it continues with one
 # uniform composition. *Bound CO2* is CO2 that has reacted with the amine and travels as ions. The *loading* $y$ is mol CO2 per mol of
@@ -166,7 +167,7 @@ def timed(name, f, *args, **kw):
 # 2. The equations contain $z/v$, so a tube with $N+1$ sections takes up what the whole tube would at velocity $(N+1)v$. Hence $f=\sqrt{N+1}$.
 # 3. Two errors oppose each other: the wall is curved, which gives the faster flow more than the larger diffusivity, and each section starts with more CO2 than the first, which takes some of it back.
 #
-# Steps 1 and 2 hold for any uptake law $N_w$ of the wall loading and for a diffusivity that varies with the loading. They need no pymrm; testing how well
+# Steps 1 and 2 hold for any uptake law $N_w$ of the wall loading at one gas pressure along the tube, and for a diffusivity that varies with the loading. They need no pymrm; testing how well
 # the two errors of step 3 cancel does.
 
 # %% [markdown]
@@ -551,7 +552,7 @@ say("The one-field model replaces the reaction layer by its thin-layer uptake $(
 # The rule itself is a scaling argument and needs no solver, and reading the printed factors as gains needs only the rule. The gains by the velocity rule are arithmetic on the data. pymrm carries the tests: the reacting tube with two
 # fields whose diffusivities follow the loading (`construct_grad`, `construct_div`, `construct_coefficient_matrix`, `NumJac`, `newton`), marched as a batch, with a restart at each mixing point; the comparison with the printed Table 8-2 and with the 32 runs;
 # and the range of the gain at low pressure. In neither source: that the printed sensitivity to the diffusivity can be read as the gain of mixing points when a reaction and a membrane also resist, how far this holds,
-# and the size of the gain at both ends of an absorber. From the sources: the advice itself (p. 4918), the cube-root law (its Eq. 47 contains the same equivalence for physical absorption) and the remark that in the
+# and the size of the gain at 1.1 and 5 kPa, about the CO2 pressures at the two ends of such an absorber. From the sources: the advice itself (p. 4918), the cube-root law (its Eq. 47 contains the same equivalence for physical absorption) and the remark that in the
 # fast reaction regime "practically no dependence of liquid velocity would be expected" (p. 4917), and the trend with the pressure (TH p. 181).
 
 # %% [markdown]
@@ -560,7 +561,7 @@ say("The one-field model replaces the reaction layer by its thin-layer uptake $(
 # - **In practice:** for 30 wt% MEA in this tube (40 °C, 8.4 mm/s, loading 0.2) three ideal mixing points raise the uptake by about 30 to 45 % at 5 kPa, but by about 10 to 20 % at 1.1 kPa (Results 4), where the cube-root law would promise 59 %. In a tube of 1 mm, the size in the pilot module (p. 4918), the same length and velocity give $X$ near 0.1: the rule no longer holds, and the gain at 5 kPa is about 1.20 (last cell of this section). Compare that with the cost and the pressure drop of the points, which the page does not know.
 # - **Reading a published sensitivity table:** take the factor for *both* diffusivities doubled, amine and bound CO2, not that of free CO2. It is about the gain of three points for that tube, flow and pressure. For another number of points the diffusivity has to be raised by $\sqrt{N+1}$.
 # - **Your own tube:** `mixing_gain(radius, length, velocity, diffusivity, amine, wall_law, y0, points)` in `model.py` returns the gain with the points (`gain`), with the raised diffusivity (`raised`) and $X$. `wall_law` is the uptake in mol/(m² s) as a function of the wall loading at your CO2 pressure;
-#   `Properties.wall_law(p, radius, wall)` is that of 30 wt% MEA at 40 °C. The function takes the reaction layer as thin beside the tube, so it cannot show the failure at a slow reaction (Results 1). It warns when, at a saturated wall of the same $X$ and number of points, the raised diffusivity would promise over 0.02 more than the points give (for three points above $X$ = 0.0288), where `gain` is the one to use, and stops at a velocity that is not positive, less than one point, an inlet loading outside `y_range` (0 to 0.5 for the MEA curves), or a solution that would give off CO2.
+#   `Properties.wall_law(p, radius, wall)` is that of 30 wt% MEA at 40 °C. The function takes the reaction layer as thin beside the tube, so it cannot show the failure at a slow reaction (Results 1). It warns when, at a saturated wall of the same $X$ and number of points, the raised diffusivity would promise over 0.02 more than the points give (for three points from $X$ = 0.0288 on, until in a very long tube both ratios tend to 1). `gain` is the one to use, also where no warning comes. The function stops at a velocity that is not positive, less than one point, an inlet loading outside `y_range` (0 to 0.5 for the MEA curves), or a solution that would give off CO2.
 #   For another amine give its own `wall_law`, `diffusivity` and `y_range`; that was not tried here with real constants.
 # - **A gas that is depleted:** use the function per piece of the absorber with the local pressure and solve the gas balance around it, as `inlet_case` does for one module with a mean pressure.
 # - **What the page does not know:** the gain of a real mixing point, turbulent flow, temperatures other than 40 °C except for the printed factors, uneven mixing, and the velocities and pressure drop that a design with inserts would need.
@@ -735,7 +736,8 @@ print(f"run time (here {time.time() - T_START:.0f} s; " + ", ".join(f"{k} {v:.1f
 # **What the page does not claim.** That mixing points were tested, or what the proprietary data of the thesis contain. That the factor for MDEA was rebuilt. That the printed 1.07 was measured. The rule for turbulent flow, for film models,
 # for tubes with $X$ above 0.03, or for tubes in which the weight of the absorbed CO2 changes the flow. The factors of the thesis are taken as printed.
 #
-# **When you read the sources beside this page.** The range of exponents on p. 4917 is given for "Figures 6b, 7b, and 8b"; the velocity plots are Figs. 8b, 9b and 10b. The caption of Fig. 3b names 15 wt% MEA; the page uses its curve for 30 wt%,
+# **When you read the sources beside this page.** The range of exponents on p. 4917 is given for "Figures 6b, 7b, and 8b"; the velocity plots are Figs. 8b, 9b and 10b.
+# The printed range is 0.25 to 0.41; the digitised points of 30 wt% MEA at loadings of 0.068 and 0.20 give less (Results 3). The caption of Fig. 3b names 15 wt% MEA; the page uses its curve for 30 wt%,
 # because it starts at a mole fraction of 0.112 (30 wt% gives 0.112, 15 wt% 0.05). The canister is 280 mm wide in the thesis (TH p. 88) and 28 mm in the paper (p. 4915); 28 mm fits the printed area per volume. The sensitivity factor of TH p. 168 is defined
 # by Eq. 7.44 (TH p. 141); p. 168 refers to Eq. 7.40.
 
