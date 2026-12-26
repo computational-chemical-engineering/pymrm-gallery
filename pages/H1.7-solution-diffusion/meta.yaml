@@ -21,7 +21,7 @@ datasets:
 
 validation:
   - eq. (40) is self-checking - the salt permeability B recovered independently from each of the four salt points agrees to 2.7 %, with a trend of 2.4 % across the range (standard error 0.8 %) where a salt leak carried by the water would make it rise 2.22-fold
-  - rejection predicted from A and B alone, neither fitted to the rejection data, against the four rejection markers, with the figure's resolving power measured in printed pixels
+  - rejection predicted from A, the fitted intercept and B, none fitted to the rejection data, against the four rejection markers, with the figure's resolving power measured in printed pixels
   - the pymrm concentration-polarisation film solve, wall value read on the membrane face, against its closed form, refined to show first-order convergence above the round-off floor
   - concentration polarisation tested as an explanation for the intercept gap, with the unknown true permeability matched to the measured slope - possible on the water flux alone, excluded by the nearly constant salt permeability
   - the standard error of the zero-flux intercept, with the slope covariance, against 200 000 simulated data sets with the same scatter
@@ -30,7 +30,7 @@ adds: >
   The rejection panel of Figure 5 looks like a validation of the model and is
   not one. Its four markers all sit on the 100 % line, and its drawn curve is
   not Eq. 42 with the constants of the two fluxes - at 400 psi it reads about
-  89 %, where they give 97.8 %. Closing the model - A from the water flux, B from the salt flux,
+  89 %, where they give 97.8 %. Closing the model - A and the intercept from the water flux, B from the salt flux,
   rejection then fixed - predicts a rise of 0.31 percentage points across the
   measured pressure range, which is 4 px on a printed figure whose line is
   about 6 px (0.46 percentage points) thick. The markers sit 0.30 to 0.54
@@ -53,8 +53,8 @@ agreement: >
   Eq. 37 fits the four water-flux points with r^2 = 0.99981, giving
   A = 0.0482 L/(m2 h psi) and a zero-flux intercept of 322 +/- 4 psi against the
   ~350 psi the caption states for sea water. Eq. 40 gives B = 0.0857 L/(m2 h) with a 2.7 %
-  spread across a 1.56-fold pressure range. Rejection predicted from those two
-  constants is 99.39 to 99.70 % at the rejection markers' pressures; the markers
+  spread across a 1.56-fold pressure range. Rejection predicted from A, the
+  fitted intercept and B is 99.39 to 99.70 % at the rejection markers' pressures; the markers
   sit 0.30 to 0.54 percentage points higher, which is agreement only in the weak
   sense described above. The film solve matches its closed form to 8.1e-5 at
   n = 400 and converges first order, refinement ratio 2.00.

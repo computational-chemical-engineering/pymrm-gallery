@@ -104,7 +104,7 @@ def polarised_fluxes(p, A, pi_bulk, wall_ratio):
 
     Solves ``J = A (p - pi_bulk * wall_ratio(J))`` at each pressure. The
     residual ``J - A (p - pi_bulk w(J))`` is increasing in ``J`` when ``w`` is
-    non-decreasing and at least 1, negative at ``J = 0`` when ``p > pi_bulk``
+    non-decreasing with ``w(0) = 1``, as for the film, negative at ``J = 0`` when ``p > pi_bulk``
     and positive at ``J = A p``, so ``[0, A p]`` brackets exactly one root.
 
     Parameters

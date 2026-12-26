@@ -7918,9 +7918,10 @@ models:
     slug: solution-diffusion
     title: "Wijmans–Baker solution–diffusion model"
     description: >
-      Two constants fitted to two curves predict the third. The prediction sits
-      about one printed line width from the markers, and the markers it is checked
-      against have no power to test it.
+      Three constants fitted to the water flux and the salt flux predict the salt
+      rejection. The prediction sits about one printed line width below the markers,
+      and the markers cannot show whether the rejection rises with pressure as
+      predicted.
     section: H
     status: published
     page: pages/H1.7-solution-diffusion/
