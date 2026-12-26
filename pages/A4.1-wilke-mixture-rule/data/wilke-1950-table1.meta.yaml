@@ -23,10 +23,11 @@ source:
 acquisition:
   method: table
   note: >
-    TIER 6 - these are the author's own COMPUTED rates, not measurements. Wilke's
-    only experimental evidence in this paper is Figure 1 (toluene into
-    hydrogen-argon, from Fairbanks's 1948 M.S. thesis, ref. 10), which is a figure
-    and is deliberately not digitised: nothing on the page rests on it.
+    TIER 6 - these are the author's own COMPUTED rates, not measurements. The
+    paper compares with measurements twice: Figure 1 (toluene into hydrogen-argon
+    mixtures, from Fairbanks's 1948 M.S. thesis, ref. 10) and Table 2 (gas-mixture
+    viscosities, which Wilke takes as an indirect indication that eq. (6) is
+    correct, p. 101). Neither is digitised: nothing on the page rests on them.
     Table 1 is rotated 90 degrees on journal page 99. It was rendered at the
     scan's native 400 ppi (pdfimages -list: JPEG grayscale, 400 x 400 ppi;
     rendering higher only interpolates), rotated losslessly, and every cell
@@ -102,10 +103,18 @@ known_issues:
     structurally identical Example III prints one. Recomputing Method 1 gives
     -5.80 and -0.141: the magnitudes are right and the signs are missing.
   example_VI_method1: >
-    m1_NA for Example VI (-0.104) is contradicted by the paper's own text on
-    journal p. 99, which states that the Method-1 film pressure factor for A in
-    Example VI is 288 mm. That value requires N_A = -0.192; -0.104 requires
-    380 mm. Stored as printed and reported, never repaired.
+    m1_NA for Example VI: the second decimal of the cell is a filled blob on the
+    400 ppi scan, unlike the open zeros of the same cell and of the two 0.105
+    in the row, and the scan does not decide between 0 and 9. It is read as
+    -0.194, for three reasons. (1) The scan: the digit is a filled blob, not an open zero; the scan alone
+    does not decide.
+    (2) The film pressure factor: with the printed N_B = 13.06, -0.194 gives
+    a value close to the 288 mm that the paper states for A under Method 1 on
+    journal p. 99 (the page prints both); -0.104 gives a value about a third larger. (3) The sentence of p. 99, second column: "This would
+    account for the high value for the rate of diffusion of A obtained by Method 1
+    compared with the correct result obtained by Method 3." Method 3 is -0.105,
+    so the Method-1 value must be larger in size: -0.194 is, -0.104 is not.
+    The page stores -0.194 and says so.
   example_VI_method3: >
     m3_NA for Example VI (-0.105) is 10.42 % from the exact solution of that
     example, -0.115941, which is by far the largest miss in the Method-3
@@ -128,10 +137,12 @@ known_issues:
     - so this is most likely Wilke's own hand-solution error rather than a
     misprint, but it is stored as printed and reported either way.
   example_I_set_3: >
-    (4.14, -3.93) as printed misses eq. (23) by 13.2 %. One digit is wrong: with
-    N_A = 4.14 eq. (23) gives N_B = -3.723, and with N_B = -3.93 it gives
-    N_A = 4.301. The constraint does not choose between the two repairs, so
-    neither is adopted. Stored as printed.
+    (4.14, -3.93) as printed misses eq. (23) by 13.2 %, so the pair is not a
+    solution. With N_A = 4.14 eq. (23) gives N_B = -3.723, and with N_B = -3.93 it
+    gives N_A = 4.301. Over all changes of one digit, only a digit of N_B (to
+    -3.73) brings the pair inside its rounding bound. If a single digit is
+    misprinted it is a digit of N_B, but the paper does not settle that and no
+    repair is adopted. Stored as printed.
   exponent_glyph: >
     The Table 1 header's multiplier and the exponent in the p. 101 line
     "N_A = -0.105 x 10^?" are both illegible at native resolution. Both are

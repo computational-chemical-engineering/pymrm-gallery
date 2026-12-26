@@ -11,6 +11,7 @@ import scipy.sparse as sp
 from pymrm import (construct_grad, construct_div, compute_boundary_values, NumJac,
                    newton)
 from pymrm.checks import find_roots
+from scipy.optimize import brentq
 
 P_MM, XLEN, T_K, R_GAS = 150.0, 0.1, 313.15, 82.06      # mm Hg, cm, K, cc atm/mol/K
 P_ATM = P_MM / 760.0
@@ -269,6 +270,50 @@ def exact_expm(NA, NB, y1, DAB, DAC, DBC, x=XLEN, c=C_TOT):
 
 
 # ================================================================ root machinery
+def _roots_one_sign(f, lo, hi, n_scan, xtol):
+    """Roots of f on a logarithmic grid, by pymrm.checks.find_roots.
+
+    When the refinement of a bracket meets nan (find_roots raises the ValueError of
+    brentq), the grid is scanned here instead and a bracket whose refinement meets
+    nan is skipped, so the roots of the other brackets are still returned.
+
+    Parameters
+    ----------
+    f : callable
+        Scalar function of one positive variable; nan where it cannot be evaluated.
+    lo, hi : float
+        Smallest and largest value scanned (both positive).
+    n_scan : int
+        Scan points.
+    xtol : float
+        Absolute tolerance of each refined root.
+
+    Returns
+    -------
+    list of float
+        The roots found, sorted.
+    """
+    try:
+        return find_roots(f, lo, hi, n_scan=n_scan, log=True, xtol=xtol)["roots"]
+    except ValueError:
+        def safe(z):
+            try:
+                return float(f(z))
+            except Exception:  # noqa: BLE001 - a failed evaluation is nan here, as in find_roots
+                return float("nan")
+
+        grid = np.geomspace(lo, hi, n_scan)
+        v = np.array([safe(z) for z in grid])
+        roots = [float(z) for z, w in zip(grid, v) if w == 0.0]
+        for (a, va), (b, vb) in zip(zip(grid, v), zip(grid[1:], v[1:])):
+            if np.isfinite(va) and np.isfinite(vb) and va * vb < 0.0:
+                try:
+                    roots.append(float(brentq(safe, a, b, xtol=xtol)))
+                except ValueError:
+                    continue
+        return sorted(roots)
+
+
 def roots_both_signs(f, lo, hi, n_scan=N_SCAN, xtol=1e-14):
     """Every root of a scalar f with lo <= |z| <= hi, of either sign.
 
@@ -292,9 +337,9 @@ def roots_both_signs(f, lo, hi, n_scan=N_SCAN, xtol=1e-14):
     list of float
         All roots, sorted.
     """
-    neg = find_roots(lambda z: f(-z), lo, hi, n_scan=n_scan, log=True, xtol=xtol)
-    pos = find_roots(f, lo, hi, n_scan=n_scan, log=True, xtol=xtol)
-    return sorted([-z for z in neg["roots"]] + pos["roots"])
+    neg = _roots_one_sign(lambda z: f(-z), lo, hi, n_scan, xtol)
+    pos = _roots_one_sign(f, lo, hi, n_scan, xtol)
+    return sorted([-z for z in neg] + pos)
 
 
 def single(roots, what):
@@ -601,9 +646,12 @@ def film_roots(Kfun, y1, y2, n_scan=N_SCAN, r_range=R_RANGE, sign=0):
 
     Both equations say N_t = K_i * ln[(phi_i - y_i2)/(phi_i - y_i1)], and
     phi_A + phi_B = 1 because N_C = 0, so everything is a function of the single
-    ratio r = N_B/N_A.  Every sign change on r_range, by default
-    1e-7 <= |r| <= 1e5 (R_RANGE), is bracketed by find_roots, so multiple solutions
-    are found rather than missed.
+    ratio r = N_B/N_A.  Each sign change of the function on a grid of n_scan
+    points over r_range, by default 1e-7 <= |r| <= 1e5 (R_RANGE), is refined to a
+    root.  A root close to the edge of the range where the logarithm exists
+    (the function is nan beyond it) can fall between two grid points and be
+    missed: raise n_scan when the list is empty.  A bracket whose refinement
+    meets nan is skipped.
 
     Parameters
     ----------
@@ -633,8 +681,7 @@ def film_roots(Kfun, y1, y2, n_scan=N_SCAN, r_range=R_RANGE, sign=0):
         return float(np.ravel(h)[0])
 
     if sign:
-        found = find_roots(lambda z: H(sign * z), *r_range, n_scan=n_scan, log=True, xtol=1e-14)
-        roots = [sign * z for z in found["roots"]]
+        roots = [sign * z for z in _roots_one_sign(lambda z: H(sign * z), *r_range, n_scan, 1e-14)]
     else:
         roots = roots_both_signs(H, *r_range, n_scan=n_scan)
     out = []

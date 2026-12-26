@@ -5,7 +5,7 @@
     "pymrm": "3.4.1",
     "numpy": "2.5.4",
     "scipy": "1.18.1",
-    "openblas_coretype": "default",
+    "openblas_coretype": "Haswell",
     "threads": "1"
   },
   "metrics": {
@@ -33,7 +33,7 @@
     },
     "table1_exampleVI_method1_NA_dev": {
       "kind": "value",
-      "value": 0.8523298937164041,
+      "value": 0.006998407492237013,
       "rtol": 1e-06
     },
     "table1_method2_repro_max_reldev": {
@@ -91,7 +91,7 @@
     },
     "pf_A_from_printed_cell": {
       "kind": "value",
-      "value": 379.92480302422706,
+      "value": 284.2736722523981,
       "rtol": 1e-06
     },
     "pf_A_exampleVI_method1_reldev": {
@@ -192,6 +192,11 @@
     "wilke_rule_max_err_dominant_phi_near_1": {
       "kind": "value",
       "value": 0.023057642009502666,
+      "rtol": 1e-06
+    },
+    "dominant_phi_near_1_other_gas_max_y": {
+      "kind": "value",
+      "value": 0.03333333333333333,
       "rtol": 1e-06
     },
     "method2_max_dev_on_printed_columns": {
@@ -303,6 +308,21 @@
     "eq23_exIII_best_one_digit_resid": {
       "kind": "value",
       "value": 0.005358897459654788,
+      "rtol": 1e-06
+    },
+    "eq23_exI_set3_best_NB_digit_resid": {
+      "kind": "value",
+      "value": 0.004381737725952961,
+      "rtol": 1e-06
+    },
+    "eq23_exI_set3_best_NB_digit_value": {
+      "kind": "value",
+      "value": -3.73,
+      "rtol": 1e-06
+    },
+    "eq23_exI_set3_best_NA_digit_resid": {
+      "kind": "value",
+      "value": 0.031067587167082023,
       "rtol": 1e-06
     },
     "eq23_exI_set3_NB_required": {
@@ -446,6 +466,42 @@
       "max": 1e-09,
       "basis": "theory",
       "note": "Examples II and III: near-linear exact profiles, grid error at the round-off floor"
+    },
+    "rule_better_end_min_err": {
+      "kind": "value",
+      "value": 0.0957807702707878,
+      "rtol": 1e-06,
+      "note": "Wilke's rule frozen at a film end, minority fluxes of the cause cell"
+    },
+    "rule_better_end_max_err": {
+      "kind": "value",
+      "value": 0.2118576745726799,
+      "rtol": 1e-06,
+      "note": "Wilke's rule frozen at a film end, minority fluxes of the cause cell"
+    },
+    "rule_worse_end_max_err": {
+      "kind": "value",
+      "value": 2.28116418085147,
+      "rtol": 1e-06,
+      "note": "Wilke's rule frozen at a film end, minority fluxes of the cause cell"
+    },
+    "reuse_film_NA_err": {
+      "kind": "value",
+      "value": -0.1955124660595443,
+      "rtol": 1e-06,
+      "note": "Example I's binaries, end compositions of the film cell above"
+    },
+    "reuse_film_NB_method1_over_exact": {
+      "kind": "value",
+      "value": -7.256925419923691,
+      "rtol": 1e-06,
+      "note": "Example I's binaries, end compositions of the film cell above"
+    },
+    "reuse_film_NB_share_exact": {
+      "kind": "value",
+      "value": 0.045691233913091635,
+      "rtol": 1e-06,
+      "note": "Example I's binaries, end compositions of the film cell above"
     }
   },
   "quoted": {
@@ -457,6 +513,9 @@
     ],
     "wilke_rule_max_err_dominant_phi_near_1": [
       "2.31 %"
+    ],
+    "dominant_phi_near_1_other_gas_max_y": [
+      "0.0333"
     ],
     "rule_local_composition_max_err": [
       "79.2 %"
@@ -482,7 +541,8 @@
       "D_AC and D_BC swapped",
       "D_AB x 1.5",
       "R = 82.06 read as 83.0",
-      "film thickness 0.1 cm read as 0.11 cm"
+      "film thickness 0.1 cm read as 0.11 cm",
+      "Example VI Method-1 N_A -0.194 read as -0.2134"
     ],
     "table1_exampleVI_method1_NA_dev": [
       "harmonic rule replaced by the arithmetic mean",
@@ -491,7 +551,7 @@
       "D_AB x 1.5",
       "R = 82.06 read as 83.0",
       "film thickness 0.1 cm read as 0.11 cm",
-      "Example VI Method-1 N_A -0.104 read as -0.1144"
+      "Example VI Method-1 N_A -0.194 read as -0.2134"
     ],
     "table1_method2_repro_max_reldev": [
       "D_AC and D_BC swapped",
@@ -563,7 +623,7 @@
       "D_AB x 1.5"
     ],
     "pf_A_from_printed_cell": [
-      "Example VI Method-1 N_A -0.104 read as -0.1144"
+      "Example VI Method-1 N_A -0.194 read as -0.2134"
     ],
     "pf_A_exampleVI_method1_reldev": [
       "harmonic rule replaced by the arithmetic mean",
@@ -661,13 +721,18 @@
     ],
     "examples_dominant_phi_near_1": [
       "D_AC and D_BC swapped",
-      "N_A scan cut to |N_A| < 1e-6 g.mol/(s cm2)"
+      "N_A scan cut to |N_A| < 1e-6 g.mol/(s cm2)",
+      "phi window |phi - 1| < 30 instead of 0.05 for the dominant species"
     ],
     "wilke_rule_max_err_dominant_phi_near_1": [
       "harmonic rule replaced by the arithmetic mean",
       "rule frozen at terminal 1 instead of the mean",
       "D_AC and D_BC swapped",
-      "D_AB x 1.5"
+      "D_AB x 1.5",
+      "phi window |phi - 1| < 30 instead of 0.05 for the dominant species"
+    ],
+    "dominant_phi_near_1_other_gas_max_y": [
+      "phi window |phi - 1| < 30 instead of 0.05 for the dominant species"
     ],
     "method2_max_dev_on_printed_columns": [
       "Example IV m2_NB -0.0401 read as -0.04411",
@@ -774,6 +839,20 @@
       "film thickness 0.1 cm read as 0.11 cm",
       "Example III m3_NB -0.0528 read as -0.05808"
     ],
+    "eq23_exI_set3_best_NB_digit_resid": [
+      "D_AC and D_BC swapped",
+      "R = 82.06 read as 83.0",
+      "film thickness 0.1 cm read as 0.11 cm"
+    ],
+    "eq23_exI_set3_best_NB_digit_value": [
+      "D_AC and D_BC swapped",
+      "film thickness 0.1 cm read as 0.11 cm"
+    ],
+    "eq23_exI_set3_best_NA_digit_resid": [
+      "D_AC and D_BC swapped",
+      "R = 82.06 read as 83.0",
+      "film thickness 0.1 cm read as 0.11 cm"
+    ],
     "eq23_exI_set3_NB_required": [
       "D_AC and D_BC swapped",
       "R = 82.06 read as 83.0",
@@ -832,6 +911,17 @@
       "other species' flux weighed with its own binary D_AB in the local rule",
       "D_AB x 1.5 in the tests of the cause"
     ],
+    "rule_better_end_min_err": [
+      "D_AB x 1.5 in the tests of the cause"
+    ],
+    "rule_better_end_max_err": [
+      "D_AB x 1.5 in the tests of the cause",
+      "range of D'_i taken from the arithmetic mean"
+    ],
+    "rule_worse_end_max_err": [
+      "D_AB x 1.5 in the tests of the cause",
+      "range of D'_i taken from the arithmetic mean"
+    ],
     "rule_local_composition_median_err": [
       "other species' flux weighed with its own binary D_AB in the local rule",
       "D_AB x 1.5 in the tests of the cause"
@@ -871,6 +961,20 @@
     "pymrm_err_near_linear_examples": [
       "film divergence with nu = 1 (cylinder) instead of 0",
       "interior face composition from the left cell (first order)"
+    ],
+    "reuse_film_NA_err": [
+      "reuse film with the arithmetic mean rule",
+      "reuse film, D_AB x 1.5",
+      "reuse film, second end composition (0.310, 0.325, 0.365)"
+    ],
+    "reuse_film_NB_method1_over_exact": [
+      "reuse film with the arithmetic mean rule",
+      "reuse film, D_AB x 1.5",
+      "reuse film, second end composition (0.310, 0.325, 0.365)"
+    ],
+    "reuse_film_NB_share_exact": [
+      "reuse film, D_AB x 1.5",
+      "reuse film, second end composition (0.310, 0.325, 0.365)"
     ]
   },
   "rows_nan": {
@@ -923,6 +1027,9 @@
       "N_A scan cut to |N_A| < 1e-6 g.mol/(s cm2)"
     ],
     "wilke_rule_max_err_dominant_phi_near_1": [
+      "N_A scan cut to |N_A| < 1e-6 g.mol/(s cm2)"
+    ],
+    "dominant_phi_near_1_other_gas_max_y": [
       "N_A scan cut to |N_A| < 1e-6 g.mol/(s cm2)"
     ],
     "path_average_DppB_exampleIV": [

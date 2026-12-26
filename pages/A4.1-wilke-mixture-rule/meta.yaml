@@ -23,8 +23,8 @@ datasets:
 
 validation:
   - "THE RANK-1 VALIDATION FIRST: the Example-VI sample calculation (journal p. 101, Method 2) reproduced step by step; all 9 <!-- claim: sample_calc_within_print --> printed intermediates round to their printed values, largest relative deviation 0.29 % <!-- claim: sample_calc_max_reldev -->. It fixes the illegible exponent glyph to 1e5."
-  - "TABLE 1 RECOMPUTED CELL BY CELL from the printed inputs: Method 2 to 5.80 % <!-- claim: table1_method2_repro_max_reldev --> and Method 3 (against the page's own exact solution) to 10.42 % <!-- claim: table1_method3_repro_max_reldev -->, both with no cell excluded; Method 1 to 1.92 % <!-- claim: table1_method1_repro_max_reldev --> with the three printed defects carried apart. The Method-3 figure is set by one cell, Example VI's N_A, the minority flux; every other cell is within 2.31 % <!-- claim: table1_method3_repro_second_max -->."
-  - "THREE PRINTED DEFECTS PROVED FROM THE PAPER'S OWN NUMBERS: Method 1 N_B of Examples I and II printed without their minus signs (magnitudes within 0.06 % <!-- claim: method1_sign_defect_magnitude_dev -->); Method 1 N_A of Example VI, whose printed cell implies a film pressure factor of 379.9 mm <!-- claim: pf_A_from_printed_cell --> against the 288 mm the paper's own p. 99 text states, while Method 1 gives 287.4 mm <!-- claim: pf_A_exampleVI_method1 -->; and the first bracket of eq. (22), whose printed 1/D_AC must be 1/D_BC or eqs. (21)+(22) do not integrate to eq. (23), shown symbolically."
+  - "TABLE 1 RECOMPUTED CELL BY CELL from the printed inputs: Method 2 to 5.80 % <!-- claim: table1_method2_repro_max_reldev --> and Method 3 (against the page's own exact solution) to 10.42 % <!-- claim: table1_method3_repro_max_reldev -->, both with no cell excluded; Method 1 to 1.92 % <!-- claim: table1_method1_repro_max_reldev --> with the two lost minus signs carried apart. The Method-3 figure is set by one cell, Example VI's N_A, the minority flux; every other cell is within 2.31 % <!-- claim: table1_method3_repro_second_max -->."
+  - "TWO PRINTED DEFECTS PROVED FROM THE PAPER'S OWN NUMBERS: Method 1 N_B of Examples I and II printed without their minus signs (magnitudes within 0.06 % <!-- claim: method1_sign_defect_magnitude_dev -->); and the first bracket of eq. (22), whose printed 1/D_AC must be 1/D_BC or eqs. (21)+(22) do not integrate to eq. (23), shown symbolically. ONE UNCLEAR DIGIT READ FROM THE PAPER'S OWN NUMBERS: the second decimal of Method 1 N_A of Example VI is not clear on the scan; read as -0.194 the cell implies a film pressure factor of 284.3 mm <!-- claim: pf_A_from_printed_cell --> against the 288 mm the paper's own p. 99 text states, while Method 1 gives 287.4 mm <!-- claim: pf_A_exampleVI_method1 -->."
   - "THE EXAMPLE-IV DIFFUSIVITY AVERAGES recomputed from the paper's own equations rather than digitised from Fig. 3: 2.2222 <!-- claim: eq25_DppB_exampleIV --> against a printed 2.22 (eq. 25) and 2.1571 <!-- claim: path_average_DppB_exampleIV --> against a printed 2.15 (a graphical path integral)."
   - "WILKE'S EQ. (23) AS A CONSTRAINT ON THE PRINTED METHOD-3 PAIRS: 8 <!-- claim: eq23_pairs_inside_1pct --> of ten inside 1 %, the worst of those 0.45 % <!-- claim: eq23_max_resid_consistent_rows -->; Example I's third set misses by -13.2 % <!-- claim: eq23_exI_set3_resid --> and Example III by +9.4 % <!-- claim: eq23_exIII_resid -->."
   - "THE EXACT PROBLEM THREE WAYS: a closed form derived on the page, a matrix-exponential propagator, and a pymrm finite-volume film (construct_grad, construct_div, compute_boundary_values, NumJac, pymrm.newton). Every flux pair is a find_roots scan with its root count checked: one root per problem, 32 <!-- claim: examples_with_one_root_each_method --> problems. The pymrm film converges onto the closed form at observed orders from 1.99 <!-- claim: pymrm_grid_order_min --> to 2.02 <!-- claim: pymrm_grid_order_max --> on a nested ladder, worst flux error 5.50e-6 <!-- claim: pymrm_vs_closed_form_reldiff_n320 --> at 320 cells."
@@ -69,7 +69,7 @@ agreement: >
   5.80 % <!-- claim: table1_method2_repro_max_reldev --> (Method 2) and
   10.42 % <!-- claim: table1_method3_repro_max_reldev --> (Method 3) over all
   printed cells, and to 1.92 % <!-- claim: table1_method1_repro_max_reldev -->
-  for Method 1 over the cells that are not one of the three printed defects;
+  for Method 1 over the cells that are not a lost minus sign;
   the Example-VI Method-1 film pressure factor to
   0.21 % <!-- claim: pf_A_exampleVI_method1_reldev -->; Taylor and Krishna's
   intermediates to 9.8e-5 <!-- claim: taylor_krishna_851_max_reldev -->.
@@ -83,9 +83,11 @@ agreement: >
 
 caveats: >
   NOTHING ON THIS PAGE IS TESTED AGAINST A MEASUREMENT. Every dataset is tier 6,
-  the authors' own computations. The paper's only experimental content is
-  Figure 1 (Fairbanks's M.S. thesis), which is a figure, is scoped out and is
-  not digitised; the paper's own Comment section states that validity of the
+  the authors' own computations. The paper compares with measurements twice:
+  Figure 1, for toluene in hydrogen-argon mixtures (Fairbanks's M.S. thesis), and
+  Table 2, for gas-mixture viscosities, which Wilke takes as an indirect
+  indication that eq. (6) is correct (p. 101). Both are scoped out and not
+  digitised; the paper's own Comment section states that validity of the
   Stefan-Maxwell equations "has not been established experimentally in
   multicomponent systems for other than the stagnant gas case cited here". The
   exact solution is used as the REFERENCE, so if the Stefan-Maxwell equations
@@ -98,8 +100,9 @@ caveats: >
   Every example is ternary with exactly one stagnant species; Wilke's own
   extrapolation of Method 2 to more components is quoted and not tested.
 
-  Example I's third printed Method-3 set is left as printed: eq. (23) proves
-  one of its two digits is wrong and does not say which. Example III's
+  Example I's third printed Method-3 set is left as printed: eq. (23) shows that
+  the pair is not a solution; if a single digit is misprinted it is a digit of N_B,
+  but the paper does not settle that. Example III's
   Method-3 pair misses eq. (23) under both readings of the ambiguous last digit of
   its N_A, and no change of one digit brings it inside its rounding bound. The
   Method-3 N_B of Examples VII and VIII have alternative readings that eq. (23)
