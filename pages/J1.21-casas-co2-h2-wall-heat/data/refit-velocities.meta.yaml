@@ -1,5 +1,5 @@
 dataset_id: refit-velocities
-title: Velocity factor of each run in nine refits
+title: Velocity factor of each run in thirteen refits
 status: complete
 provenance_tier:
   tier: 6
@@ -23,7 +23,7 @@ acquisition:
   date: '2026-12-25'
   estimated_error: fixed point on the mean arrival error, stopped below 0.4 %
 conditions: one velocity factor per run (feed over 10 cm3/s), found so that the mean error of the arrival at 35 to 110 cm
-  vanishes; the constants of each refit were fitted to all 21 runs.
+  vanishes; the constants of each refit were fitted to all 21 runs. The h_L law and the velocities of the four refits Cs 600, dH 40, axis 1.334 dH 19.3 and axis 1.5 dH 16 were fitted with a second code by the reviewer (explicit finite volumes, 60 cells); their scores in refit-scores.csv were computed with the model of this page (model.py, 60 cells).
 columns:
 - name: refit
   unit: '-'

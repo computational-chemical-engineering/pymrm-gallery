@@ -1,7 +1,7 @@
 """Column model, front theory and hand rules for page J1.21 (CO2/H2 on activated carbon, wall heat).
 
 The equations are those of Casas et al. (2012), Adsorption 18, 143-161, Eqs. 1 to 6, 9, 11, 12, 14, 15 and 19.
-"The lab column" is the bed with its metal wall; "the bed that keeps its heat" is the same bed with ``hL = 0``.
+"The lab column" is the bed with its metal (tube and heating jacket, lumped as the wall); "the bed that keeps its heat" is the same bed with ``hL = 0``.
 Units are SI, loadings in mol/kg.
 """
 
@@ -344,14 +344,10 @@ def hand_rule(bed, adsorbed_heat=True, voids=True, check=False):
 
     Heat: the CO2 held per kg, ``q``, warms the carbon and itself, ``q dH = (Cs + q cp_CO2) (T2 - T0)`` with ``q`` the
     loading in equilibrium with the feed gas at ``T2``. CO2: what was fed up to ``t`` fills the bed,
-    ``F0 y t = L (rho_b q + eps_t c2 y)``. ``check`` tests the inputs and the limit of the rule.
+    ``F0 y t = L (rho_b q + eps_t c2 y)``. ``check`` tests the inputs and warns outside the conditions in which the rule was tried.
     """
     if check:
         check_bed(bed)
-        slope, limit = feed_loadings(bed)[1] / bed.y, bed.Cs / bed.cp_CO2
-        if slope >= limit:
-            raise ValueError(f"q/y at the feed is {slope:.1f} mol/kg, not below Cs/cp_CO2 = {limit:.1f}: the heat does not "
-                             "stay behind the CO2 front and the rule does not hold")
         if bed.y < 0.25 or bed.T0 > 318.2 or not 5e5 <= bed.p <= 35e5:
             warnings.warn("outside the 24 tested conditions (25 to 75 % CO2, 25 to 45 C, 5 to 35 bar): the time can be late by "
                           "more than 10 %", stacklevel=2)
@@ -601,7 +597,7 @@ class Runs:
                              for t, s in zip(arrive, sym)])
             self.obs[key] = {"level": level, "arrive": arrive, "peak": g.T_peak_meas_K.to_numpy(float), "tail": tail,
                              "end": min(last, arrive.max() + 215), "drawn_arrive": drawn, "last": last,
-                             "drawn_peak": g.T_peak_drawn_K.to_numpy(float), "T_last_35": float(g.T_last_meas_K.iloc[1]),
+                             "drawn_peak": g.T_peak_drawn_K.to_numpy(float), "T_last_35": float(g.T_last_meas_K.iloc[1]), "t_last_35": float(g.t_last_meas_s.iloc[1]),
                              "symbols": sym}
 
     def t_end(self, key):

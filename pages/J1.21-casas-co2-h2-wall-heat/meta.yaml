@@ -2,7 +2,7 @@
 # models.yaml is canonical; this file must not contradict it.
 id: J1.21
 slug: casas-co2-h2-wall-heat
-title: "CO2 and H2 on activated carbon: what the metal wall of a lab column adds to the capacity"
+title: "CO2 and H2 on activated carbon: what the metal of a lab column adds to the capacity"
 section: J
 status: planned
 tier: T2
@@ -23,8 +23,8 @@ reference:
   note: >
     Read from the page images (journal page = PDF page + 142): Eqs. 1 to 6 (p. 147), 14 and 15 (p. 149), 17 and 18 and
     Table 2 (p. 150), 19 and Fig. 4 (p. 151), Tables 3 and 4 (p. 152), Fig. 7 (p. 155), Table 5 and Fig. 10 (p. 158),
-    Fig. 11 (p. 159). The front theory, the hand rule, the slice balance and the comparison with and without the metal
-    are the page's. No PDF and no page image is stored in the repository.
+    Fig. 11 (p. 159). The front theory is the usual equilibrium theory (local equilibrium, jumps), written out for this page; the hand rule,
+    the slice balance and the comparison with and without the metal are the page's. No PDF and no page image is stored in the repository.
 reference_secondary:
   - authors: ["Casas, N.", "Schell, J.", "Joss, L.", "Mazzotti, M."]
     year: 2013
@@ -38,7 +38,7 @@ reference_secondary:
     note: "Isotherms and binary loadings (Fig. 8, p. 61)."
 
 pymrm_min_version: "3.4.1"
-runtime_seconds: 240
+runtime_seconds: 272
 datasets:
   - casas-2012-fig4-temperature-points.csv
   - casas-2012-fig4-temperature-lines.csv
@@ -56,7 +56,7 @@ validation:
   - "every row of the check table (numpy and scipy, not the page's code) agrees within its rtol before the first result; the march rows guard the transcription, the front theory is a second route"
   - "the bed that keeps its heat against jump conditions solved without a grid: plateau temperature, composition and front time"
   - "a heat balance of one slice with printed constants against the last reading at 35 cm in 21 runs"
-  - "nine CO2 breakthrough times of Table 5 with the feed implied by Fig. 11, without a fitted velocity"
+  - "the CO2 fed until breakthrough in the nine runs of Fig. 11, without a fitted velocity"
   - "grid and time-step orders, closed balances of CO2, H2 and enthalpy"
   - "each claim has a break row that moves it"
 
@@ -71,4 +71,4 @@ agreement: >
 caveats: >
   A model result for the first pass through a clean bed at feed temperature: no wide bed was measured and no cycle is
   computed. The wall coefficient and the velocity are fitted by the page, the gas heat capacities are CHOSEN. The time
-  ratio belongs to the length and the flow of the lab column.
+  ratio belongs to the length, the flow and the metal (steel tube with heating jacket) of the lab column.

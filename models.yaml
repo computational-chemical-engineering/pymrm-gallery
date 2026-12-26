@@ -9153,12 +9153,12 @@ models:
 
   - id: J1.21
     slug: casas-co2-h2-wall-heat
-    title: "CO2 and H2 on activated carbon: what the metal wall of a lab column adds to the capacity"
+    title: "CO2 and H2 on activated carbon: what the metal of a lab column adds to the capacity"
     description: >
-      Casas et al. (2012) measured CO2/H2 breakthrough in a 2.5 cm steel column of activated carbon and fitted a column model with heat balances for bed and wall.
-      The page holds that model against the thermocouples of 21 runs, then removes the wall: the bed keeps its heat, runs hotter and, on the first pass through a
+      Casas et al. (2012) measured CO2/H2 breakthrough in a 2.5 cm steel column with a metal heating jacket, filled with activated carbon, and fitted a column model with heat balances for bed and wall.
+      The page holds that model against the thermocouples of 21 runs, then removes the metal: the bed keeps its heat, runs hotter and, on the first pass through a
       clean bed, lets CO2 through earlier. It gives the ratio of the two times over pressure, feed, temperature, length and flow and over refits of the model, shows
-      that the wall stores the heat whether or not it is insulated outside, and tests a front theory and a hand rule for the bed that keeps its heat.
+      that the metal stores the heat whether or not it is insulated outside, and tests a front theory and a hand rule for the bed that keeps its heat.
     section: J
     status: planned
     tier: T2
@@ -9166,10 +9166,10 @@ models:
     structures: [S4, S5, S7, S10]
     phases: [gas-solid]
     predicts:
-      - breakthrough times, CO2 held and pure H2 per pass with the lab wall and without it
+      - breakthrough times, CO2 held and pure H2 per pass with the lab metal and without it
       - temperatures at five thermocouples against 21 measured runs
       - temperature and loading of the plateau behind an adiabatic CO2 front, from jump conditions and by hand
-      - the column diameter from which the wall matters little, as two bounds
+      - the column diameter from which the metal matters little, as two bounds
     pymrm_api: [construct_convflux_upwind, construct_div, construct_grad, ConvFluxTVD, NumJac, newton, checks.observed_orders, checks.check_jacobian, checks.find_roots]
     reference:
       authors: ["Casas, N.", "Schell, J.", "Pini, R.", "Mazzotti, M."]

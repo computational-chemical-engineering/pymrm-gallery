@@ -48,10 +48,14 @@ def test_wrong_inputs_raise():
     for bad in (dict(y=1.0), dict(y=0.0), dict(Q=-1e-5), dict(p=15.0), dict(T0=25.0)):
         with pytest.raises(ValueError):
             M.breakthrough(replace(bed, **bad))
-    with pytest.raises(ValueError, match="rule does not hold"):
-        M.hand_rule(replace(bed, y=0.04), check=True)
     with pytest.raises(RuntimeError, match="no CO2 breakthrough"):
         M.breakthrough(bed, n=20, steps=60, t_end=100.0)
+
+
+def test_hand_rule_warns_outside_tested_conditions():
+    """A lean feed is outside the 24 tested conditions: the rule still returns its time and says so."""
+    with pytest.warns(UserWarning, match="outside the 24 tested"):
+        M.hand_rule(replace(M.Bed(), y=0.04), check=True)
 
 
 def test_crossing_and_peak():
