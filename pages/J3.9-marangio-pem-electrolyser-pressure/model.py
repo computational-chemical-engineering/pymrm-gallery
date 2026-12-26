@@ -39,6 +39,7 @@ class Config:
     mu: float = 1.1e-3             # Pa s
     s1: float = 0.005139           # Eq. 63 (p. 1152)
     s2: float = 0.00326
+    s_T: float = 1268.0            # K, temperature coefficient of Eq. 63 (reference 303 K)
     printed_step: tuple = ((40, 0.130), (55, 0.100))      # V, 1 to 7 MPa at 1 A/cm2, p. 1157
     printed_T_step: tuple = (0.070, 0.100)                # V, 40 to 55 C at 1 and 7 MPa, p. 1157
     carmo: tuple = (1.0e-7, 1.0e-3)                       # A/cm2, Carmo et al. Table 6
@@ -76,6 +77,8 @@ class Config:
     cathode: str = "leave only"    # or "wet": liquid at the cathode face, water may enter
     wet_run: str = "wet"           # cathode row of the test with liquid at the cathode face
     bar_factor: float = 1.0        # half bar of Fig. 19 used, over the drawn one
+    low_bar_factor: float = 1.0    # the same for the points at or below i_cut (the lowest point of each test)
+    bar_floor: float = 5e-3        # V, added in quadrature to a drawn half bar for the weights of a refit
     open_tol: float = 1e-3         # V rms, how closely a curve must be redrawn for its i0cat to count
     face: str = "central"          # or "upwind": face value in the drag and Darcy terms
     T_fv: float = 313.15           # K, finite-volume route of the membrane resistance only
@@ -113,19 +116,19 @@ def sigma_ion(cfg, D, T, C=None):
     return F**2 * (cfg.C_H if C is None else C) * D / (R * T)
 
 
-def arrhenius(T):
-    """Temperature factor of Eq. 63."""
-    return np.exp(1268 * (1 / 303 - 1 / T))
+def arrhenius(T, E=1268.0):
+    """Temperature factor of Eq. 63; ``E`` in K."""
+    return np.exp(E * (1 / 303 - 1 / T))
 
 
 def sigma_lambda(cfg, lam, T):
     """Conductivity of Eq. 63, S/cm."""
-    return (cfg.s1 * lam - cfg.s2) * arrhenius(T)
+    return (cfg.s1 * lam - cfg.s2) * arrhenius(T, cfg.s_T)
 
 
 def lambda_equivalent(cfg, D, T):
     """Water content at which Eq. 63 gives the conductivity of Eq. 62."""
-    return (sigma_ion(cfg, D, T) / 100 / arrhenius(T) + cfg.s2) / cfg.s1
+    return (sigma_ion(cfg, D, T) / 100 / arrhenius(T, cfg.s_T) + cfg.s2) / cfg.s1
 
 
 # codehealth: allow params -- the inputs of Eq. 60; K and C are the readings the page compares
@@ -180,7 +183,7 @@ def profile(peo, ppe, pair, zeta):
 # codehealth: allow params -- the state of one membrane: two Peclet numbers, law pair, temperature, water content
 def resistance(cfg, peo, ppe, pair, T, lam0=None):
     """Closed-form membrane resistance (ohm cm2); inf when the cathode face is dry."""
-    A, s = cfg.s1 * (cfg.lam0 if lam0 is None else lam0), arrhenius(T)
+    A, s = cfg.s1 * (cfg.lam0 if lam0 is None else lam0), arrhenius(T, cfg.s_T)
     unit = cfg.dm * 100 / s
     if peo >= ppe:
         return unit / (A - cfg.s2)
@@ -653,7 +656,7 @@ CUTS = (0.03, 0.08, 0.13, 0.18, 0.23, 0.28, 0.35)      # A/cm2, each drops one m
 
 
 def study_cuts(cfg, data):
-    """R4: the comparison repeated with every measured point and with 0 to 6 of the lowest ones left out."""
+    """R4: the comparison repeated with every measured point and with 0 to 6 of the lowest ones left out, and with weights from the bars."""
     out = {"cuts": {}}
     for t, T in TK.items():
         K1 = v0(data, "19", {"A": 55, "B": 40}[t], P_BAR[t])
@@ -666,6 +669,14 @@ def study_cuts(cfg, data):
         out["cuts"][t] = rows
         out[f"c8_ratio_all_{t}"] = rows[0][-1]
         out[f"c8_ratio_cut_max_{t}"] = max(q[-1] for q in rows[1:])
+    # test B, every point, weights from the drawn bars (the bar of the lowest point is the one the axis cuts)
+    x, y, bar = measured(cfg, data, "B", -1.0)
+    bar = bar * np.where(x <= cfg.i_cut, cfg.low_bar_factor, 1.0)
+    w = 1 / np.hypot(bar, cfg.bar_floor)
+    K1 = v0(data, "19", 40, P_BAR["B"])
+    a = refit(cfg, x, y, TK["B"], K1=K1, w=w)["rms"]
+    b = refit(cfg, x, y, TK["B"], K1=K1 if cfg.hold_K1 else None, cathode=None, w=w)["rms"]
+    out |= {"c8_bar_cat_B_mV": 1e3 * a, "c8_bar_noc_B_mV": 1e3 * b, "c8_ratio_bar_B": b / a, "bar_low_B_mV": 1e3 * float(bar[0])}
     return out
 
 

@@ -9886,8 +9886,9 @@ models:
       and the anode stays near atmospheric pressure, and the one measured polarisation curve at 7 MPa that the paper
       shows does not identify the loss that carries it. A water balance over the membrane (electro-osmotic drag,
       diffusion and Darcy back flow), with liquid water at the anode face and no water supply at the cathode, keeps
-      the membrane fully wet while water leaves at the cathode. With the printed permeability, viscosity and drag that
-      is so at 1 MPa above 0.39 A/cm2, but nowhere in the 7 MPa test at 40 °C.
+      the membrane fully wet while water leaves at the cathode. With the printed permeability, viscosity and drag, and
+      with a membrane of 254 µm and an anode at 0.1 MPa (both chosen here), that is so at 1 MPa above 0.39 A/cm2, but
+      nowhere in the 7 MPa test at 40 °C.
     section: J
     status: published
     page: pages/J3.9-marangio-pem-electrolyser-pressure/

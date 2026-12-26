@@ -30,7 +30,11 @@ acquisition:
     both Figs. 19 and 23 agrees within 0.8 mV; the 55 C, 10 bar fit differs by up to 6 mV between them, more than
     the reading error.'
 conditions: Stack of 12 cells of 160 cm2, Nafion 110; anode almost atmospheric (p. 1143); voltage per cell.
-notes: 36 rows.
+notes: 'The digitising script did not find the bars of the lowest point of each test (about 0.001 A/cm2; in test B the bar
+  ends 13 mV above the lower end of the voltage axis); they were read from the 1200 ppi image and from the path coordinates of the
+  line art of page 1155. Test B: caps at 1.213 and 1.499 V around the marker at 1.357 V, half bar 0.1428 V. Test A:
+  caps at 1.395 and 1.434 V around the marker at 1.414 V, half bar 0.0199 V. The half
+  bars of both are read to about 1 mV. 36 rows.'
 columns:
 - name: test
   unit: '-'
