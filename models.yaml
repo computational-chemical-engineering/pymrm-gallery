@@ -7447,7 +7447,7 @@ models:
       3.1 and 24 ft when each two-phase run starts at its own mid-column pressure, though
       four of these six beds would end below atmospheric pressure. This is small beside
       the 13 % standard deviation of the correlation, which holds for nonfoaming
-      systems or foaming ones with a foam breaker; sectioning converges at second order in beds well short of the length at which the pressure runs out.
+      systems or foaming ones with a foam breaker; sectioning converges at second order (observed over 4 ft).
     section: G
     status: published
     page: pages/G1.1-larkins-two-phase-packed-bed/

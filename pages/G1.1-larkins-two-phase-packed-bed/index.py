@@ -110,8 +110,9 @@ claims = Claims(PAGE.split("-")[0])
 # ### What this page does, and in what order
 #
 # 1. **Redo Table 4 from Table 3.** Seven of the eight rows close on the liquid
-#    Reynolds number and on the three friction losses. The air Reynolds number
-#    gives the air viscosity (step 2), so it is no test. Run 5 does not, and the page shows why, without repairing it.
+#    Reynolds number and on the three friction losses. Run 5 does not close, and the page
+#    shows where, without repairing it. The air Reynolds number is no test: it gives the
+#    air viscosity (step 2).
 # 2. **Recover a constant the paper never prints.** The air viscosity used in
 #    Table 4 is not in Table 2 except at one temperature; it is determined, row
 #    by row, by Table 3 and Table 4 together.
@@ -127,7 +128,7 @@ claims = Claims(PAGE.split("-")[0])
 # ### What is out of scope, and why
 #
 # The paper carries nine figures. Figures 2-9 are correlation plots. Their
-# packed-bed curves are the printed equations (Figure 9 adds Lockhart and
+# packed-bed curves are marked with the printed equations (Figure 9 adds Lockhart and
 # Martinelli's curves for open pipes), and the individual data points that fall around them
 # are **not tabulated anywhere**. A worked example with printed intermediates
 # ranks above a digitised figure, and it exists here, so no data point is read off
@@ -511,7 +512,7 @@ lines += [f"\nstraight line: mu[cP] = {s_:.6e} * T[F] + {i_:.6f}",
           f" {REC['mu_air_at_80F_offset_corrected_vs_table2_pct']:+.3f} % once the systematic"
           " offset measured on the liquid rows (below) is taken out.",
           *[f"Sutherland's formula (1.716e-5 Pa s at 273.15 K, S = 110.4 K) gives {_suth(80.0):.5f} cP at 80 F;"
-            f" the recovered values lie {min(_gap):.1f} to {max(_gap):.1f} % above it at the run temperatures"
+            f" the recovered values lie about {np.mean(_gap):.1f} % above it at the run temperatures"
             " (they show what the authors used, not the viscosity of air)"],
           f"Table 5 (book p. 237) prints the gas-viscosity range as 0.012 to 0.019 cP; the"
           f" recovered values span {REC['_mu'].min():.6f} to {REC['_mu'].max():.6f}."]
@@ -744,10 +745,10 @@ print(d.to_string(index=False) + "\n"
 # hypothesis a residual this small is what the cell would look like, and the
 # calibration of "this small" rests on the one other single-phase row.
 #
-# *The scales the paper prints for single-phase data are tighter.* For single-phase
-# runs the paper prints other figures: 20 % around Eq. (17) (book p. 236), 3 % for
-# the rotameters and less than 0.5 % for most manometer readings (book p. 234).
-# The 13 % above is the scatter of the two-phase cloud. A liquid rate 3 % lower
+# *Other scales the paper prints.* The constants of Eq. (17) correlate the single-phase
+# nonhydrocarbon data within 20 % (book p. 236). The accuracy of the observations is 3 %
+# for the rotameters and better than 0.5 % for most manometer readings (book p. 234).
+# The 13 % above is the standard deviation of the two-phase data. A liquid rate 3 % lower
 # gives the $\delta_l$ printed below, near the measured 2.321.
 #
 # **This page does not choose.** No footnote attaches to either table (both were
@@ -782,8 +783,8 @@ print(f"run 5, if Table 4's delta_lg is the measurement: dP/dL must be"
 _c5 = Column(BASE.m, 0.97 * float(T3.liquid_rate_lb_sqft_min.values[i5]), 0.0,
              float(T3.column_temperature_F.values[i5]), float(T3.liquid_viscosity_cP.values[i5]))
 print(f"run 5 with the liquid rate 3 % lower: delta_l = {_c5.dl:.4f}, against the measured"
-      f" delta_lg of {R['_dlg'][i5]:.4f} from Table 3's cell and the {T4.delta_l_psi_per_ft.values[i5]:.4f}"
-      f" Table 4 prints")
+      f" delta_lg of {R['_dlg'][i5]:.4f} from Table 3's cell; Table 4 prints delta_l ="
+      f" {T4.delta_l_psi_per_ft.values[i5]:.4f}")
 
 
 # %% [markdown]
@@ -1093,9 +1094,9 @@ print(f"Eq. (22): maximum {S['eq22_max_parameter']:.6f} at chi = {S['eq22_argmax
 # **The claim.** Book p. 236: densities for Eqs. (17) and (20) may be evaluated
 # at the arithmetic average of a section's terminal pressures, and this
 # "produces the correct average friction loss for a section". The supporting
-# reference is the thesis, which is not on disk. For one phase the rule is
-# older: Ergun (1952) takes the velocity in his equation at the average pressure
-# (his p. 94).
+# reference is the thesis, which is not on disk. For one phase the use of
+# an average pressure is older: Ergun (1952) takes the superficial velocity in his
+# equation at the average pressure (his p. 94).
 #
 # **For one phase in horizontal flow the claim is exactly true, and the proof is
 # two lines.** In Eq. (17) the Reynolds number does not contain the density, so
@@ -1436,9 +1437,9 @@ print(f"demonstration column: run {BASE.demo_run}'s rates ({col.Gl:.0f} lb/(sq.f
 # for run 63 from 90 psig; Eq. (5) has no kinetic term, so this is an upper limit to
 # the bed length, not a choking calculation. Sectioning converges at second order
 # (observed 1.9999 over 4 ft), the midpoint rule: twice the sections, a quarter of
-# the error. That holds for beds well short of the length at which the pressure
-# runs out. Close to it the error falls more slowly (the 7-ft figures below, from
-# 90 psig). Double the sections until the pressure drop no longer changes.
+# the error, once the sections are short enough. Near the length at which the pressure
+# runs out that takes more sections (the 7-ft figures below, from 90 psig). Double the
+# sections until the pressure drop changes by less than the accuracy you need.
 #
 # **Set beside the correlation this is small.** The paper gives 13 % as the standard
 # deviation of the friction loss, and says that such errors "are those which would
@@ -2000,7 +2001,7 @@ print("\n".join(lines))
 # $\chi$ = 10 (Eq. (23) with -0.744 gives -0.744 and -0.328, with -0.774 gives -0.774
 # and -0.358). The curve of Figure 4, marked as defined by Eqs. (22) and (23), does
 # not: at its ordinate 2.90, which is $\chi$ = 1, it passes $\log_{10} R_l$ of about
-# -0.81, read from the figure, below both forms, and nearer to -0.774. These
+# -0.81, read from the figure, below both forms. These
 # readings are good to about 0.02 and are not a data set; no claim rests on them.
 #
 # **3. The sphere constant is printed twice as well.** For 3/8-in. spheres the text
@@ -2022,7 +2023,7 @@ print("\n".join(lines))
 # paper asks $R_l \to 1$ of the correlation as $\chi \to \infty$ (book p. 238),
 # finds it met by the data of Figure 7, and says that Eq. (23) "is a power series
 # fit which is only good within the limits given". The numbers here show how far
-# that limit goes.
+# Eq. (23) stays below a full column.
 #
 # **Where the search for these went.** All nine pages were rendered at their
 # native 300 ppi and read; the numerals of Tables 2, 3, 4 and 5, of Eqs. (17)
@@ -2056,8 +2057,8 @@ print("\n".join(lines))
 #   $1/P$, which is what the second phase does;
 # - with the two-phase correlation in the loop it reaches 1 % at 5.60 ft for run 63
 #   from 90 psig, and sooner from a lower pressure;
-# - sectioning converges at second order in beds well short of the length at
-#   which the pressure runs out, and more slowly close to it.
+# - sectioning converges at second order; near the length at which the pressure runs
+#   out it takes more sections before a doubling gives a quarter of the error.
 #
 # Against the 13 % standard deviation of the correlation a 1 % sectioning error is
 # minor, so none of this makes the predicted pressure drop more accurate.
@@ -2083,7 +2084,7 @@ print("\n".join(lines))
 # | A different packing | `alpha`, `beta`, `eps`, `s_surf` of `Larkins` (`Larkins.from_constants(KV, alpha=..., ...)`); book p. 236 prints (118.2, 1.0) for 3/8-in. spheres (Figure 2 prints 118.5) and Ergun's own (150, 1.75) for cylinders, **neither of which any printed data on this page exercises**. Measure the single-phase loss of your own bed: the paper finds friction losses "varying by as much as 50%" at the same porosity (p. 236). Small packing makes foaming worse (p. 238, and the next row). Eq. (23) rests on saturation data that the paper shows for the two 3/8-in. packings only (Figures 3 and 5) |
 # | A different gas-liquid system | `rho_w`, `rho_air_ref`, `t_air_ref` and the air viscosity (`mu_air_mode="table2"` with `mu_air_table2`, or your own `mu_air_line`); Table 2 carries eleven fluids. **Nonfoaming systems, or foaming ones with a foam breaker added**: for foaming ones without it the paper finds the two-phase parameter "as much as five times" the predicted value (p. 238), and its Table 1 marks the 0.5 % methylcellulose, the soap solution and, at high rates, kerosene as severe foamers |
 # | Horizontal flow | `Larkins.from_constants(KV, gravity=False)` drops the static head (expected by the paper to hold for true concurrent flow, p. 238; not tested there or here) |
-# | Upflow | the static head opposes the flow: `Column(m, Gl, Gg, TF, mu_l, upflow=True)`. The sign is set there and used by `Column.dPdz` and by `recipe_outlet`, so `recipe_error` and `threshold_length` compare the same column (with $z$ along the flow). The sign is untested against data; it is checked here only for the recipe against the quadrature, in `test_model.py` |
+# | Upflow | the static head opposes the flow: `Column(m, Gl, Gg, TF, mu_l, upflow=True)`. The sign is set there and used by `Column.dPdz` and by `recipe_outlet`, so `recipe_error` and `threshold_length` compare the same column (with $z$ along the flow). The paper expects its correlations to hold for true concurrent upflow (p. 238). The sign is untested against data; it is checked here only for the recipe against the quadrature, in `test_model.py` |
 # | Another inlet pressure or bed length | `threshold_length(col, p_in, reference=fv_richardson_outlet)` gives the 1 % length in ft, `recipe_error(col, p_in, length, n_sections)` the error of a given sectioning (a fraction), with `col = Column(m, Gl, Gg, TF, mu_l)` and `p_in` in psia |
 # | A reaction in the bed | add species fields to `ColumnFV`: the shape becomes `(n, 1 + n_c)` and `NumJac((n, 1 + n_c))` couples the last axis in full. The `v = 1` of the pressure equation is only a device for marching it; species are convected with their own phase velocities, so they need their own convection operators |
 # | Heat as well | a temperature field in the same state, with its own bc dictionaries; the `S3` pattern is unchanged |

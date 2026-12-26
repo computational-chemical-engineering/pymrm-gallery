@@ -96,7 +96,7 @@ run 5's 2.469 sits 0.081 <!-- claim: run5_vs_ergun_pct --> % from Ergun's δ_l,
 statistic as the first (with no gas, |δ_lg/δ_l − 1| *is* the parameter minus
 one), and against a 13 % scatter alone a 0.081 % residual is the more probable
 of the two; it is evidence only under the hypothesis that Table 4's cell was
-back-computed from Eq. (17). For single-phase runs the paper prints tighter scales than the two-phase scatter (book pp. 234 and 236), and a liquid rate within the rotameter accuracy gives a δ_l near the measured cell, as the notebook prints. **The page does not choose.**
+back-computed from Eq. (17). The paper also prints the accuracy of its observations, `3 %` for the rotameters and better than `0.5 %` for most manometer readings (book p. 234). A liquid rate `3 %` lower gives a δ_l near the measured cell, as the notebook prints. **The page does not choose.**
 
 ## A second printed discrepancy: Eq. (23) is printed twice
 
@@ -202,8 +202,8 @@ GALLERY_OFFLINE=1 PYTHONPATH=shared python -m pytest -q pages/G1.1-larkins-two-p
   paper's printed data cannot settle it. The column uses the typeset one, and the
   curves drawn in Figures 3, 5 and 7 favour the one inside Figure 7.
 - 2026-12-26: said of upflow "change the sign of the $\rho_m$ term in `Column.dPdz`". The
-  recipe functions carry their own sign of the static head, so with that change alone the
-  recipe error and the threshold length compare two different columns. The sign is one
+  recipe functions carried their own sign of the static head, so with that change alone the
+  recipe error and the threshold length compared two different columns. The sign is one
   keyword of `Column` (`upflow=True`), used by `dPdz` and by `recipe_outlet`; it is untested
   against data.
 - 2026-12-26: said that "`G1.7` (Wammes) is the high-pressure alternative and `G1.8` the partial-wetting one" for a hold-up closure instead of Eq. (23). The hold-up of `G1.7` depends on the pressure gradient and the gas density, which `Larkins.f23` does not receive, and `G1.8` has no liquid hold-up closure. A correlation of χ alone replaces `f23`; another one changes `Column.state`.
@@ -211,8 +211,8 @@ GALLERY_OFFLINE=1 PYTHONPATH=shared python -m pytest -q pages/G1.1-larkins-two-p
 - 2026-12-26: said "Every constant that turns one into the other is printed somewhere in the nine pages". The atmospheric pressure and the air viscosity at the run temperatures are not; the page takes the first and recovers the second from the air Reynolds column of Table 4, which therefore cannot test it.
 - 2026-12-26: said that the authors "measured both, over eight fluid systems and four packings". Eight systems and four packings are those of the pressure-drop summary; no liquid saturation was obtained for the hydrocarbon systems (book p. 237), and the paper shows saturation data by packing for the two 3/8-in. packings only.
 - 2026-12-26: said that the constants file carries both constants of Eq. (23) because the page adopts neither. The page's column uses the typeset constant of Eq. (23).
-- 2026-12-26: said "None of the four is on disk". Ergun (1952) is on disk and is read on `A1.1`; the other three were not consulted. Ergun takes the velocity in his equation at the average pressure (his p. 94), so the one-phase average-pressure rule is older than the paper.
-- 2026-12-26: said that the number of sections "follows from one number". Second-order convergence holds for beds well short of the length at which the pressure runs out; close to it the error falls more slowly.
+- 2026-12-26: said "None of the four is on disk". Ergun (1952) is on disk and is read on `A1.1`; the other three were not consulted. Ergun takes the superficial velocity in his equation at the average pressure (his p. 94), so the use of an average pressure for one phase is older than the paper.
+- 2026-12-26: said that the number of sections "follows from one number". Twice the sections give a quarter of the error only once the sections are short enough, and near the length at which the pressure runs out that takes more sections.
 - 2026-12-26: said "The drawn curves decide the constant term as far as they can be read". The curves of Figures 3, 5, 7 and 9 favour −0.744 but do not settle it, and the curve of Figure 4 passes below both forms at χ = 1.
 - 2026-12-26: said that the recovered air viscosities were evidence about air. They come from the authors' arithmetic and show what the authors used.
 - 2026-12-26: said "Figures 2-9 are correlation plots whose curves are the printed equations". The broken curves of Figure 9 are Lockhart and Martinelli's for open pipes.

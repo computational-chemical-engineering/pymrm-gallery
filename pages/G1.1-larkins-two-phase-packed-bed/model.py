@@ -5,8 +5,8 @@ Model code of gallery page G1.1. Two pieces:
 - the correlation chain of the paper: Eqs. (17)-(19) (Ergun regrouped, the
   Reynolds number and the particle diameter), the ideal-gas density, and the
   two-phase correlations Eqs. (22) and (23);
-- the column: ``dP/dz = rho_m(P)/144 - delta_lg(P)`` with ``z`` measured
-  downward, solved three ways that share no assembly: pymrm finite volumes
+- the column: ``dP/dz = rho_m(P)/144 - delta_lg(P)`` with ``z`` along the
+  flow (the static head changes sign in upflow), solved three ways that share no assembly: pymrm finite volumes
   (``ColumnFV``), ``z(P)`` by adaptive quadrature inverted by ``brentq``
   (``quad_outlet``), and the paper's own sectional design procedure
   (``recipe_outlet``). A hand-written backward-Euler march
@@ -245,7 +245,7 @@ def recover_mu_air(m, G, TF, Re_air):
 
 
 class Column:
-    """Two-phase downflow at one operating point, Larkins Eqs. (5), (17)-(23).
+    """Two-phase flow (downflow, or upflow with ``upflow=True``) at one operating point, Larkins Eqs. (5), (17)-(23).
 
     Parameters
     ----------
@@ -410,7 +410,7 @@ def backward_euler_march(col, p_in, length, n, itmax=200, tol=1e-14):
 
 
 class ColumnFV:
-    """The column ``dP/dz = rho_m/144 - delta_lg`` on a finite-volume grid.
+    """The column ``dP/dz = head(rho_m) - delta_lg`` on a finite-volume grid.
 
     First-order upwind convection at ``v = 1`` (``construct_convflux_upwind``)
     and ``construct_div`` with ``nu = 0``; the pointwise source through
