@@ -195,9 +195,9 @@
     },
     "fitted_scalar_mean_dev": {
       "kind": "value",
-      "value": 0.0037331712571764407,
+      "value": 0.003662382480337136,
       "rtol": 1e-05,
-      "note": "mean |model - measured| over the CSV rows, correction flux, three fitted constants"
+      "note": "mean |model - measured| over the CSV rows, correction flux, zero for nitrogen and two fitted constants"
     },
     "ms_n2_dev": {
       "kind": "value",

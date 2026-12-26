@@ -39,10 +39,11 @@ again.
 It exposes a lost decade in any of the three diffusivities and 61.8 for 16.8 in
 D(N2-CO2), which more than double the mean deviation. It does not expose every digit
 swap, nor an error of about ten percent: 3 <!-- claim: n_wrong_readings_fit_better --> wrong
-readings fit slightly better than the values of the paper. They are 93.3 for 83.3 in
+readings have a slightly lower mean deviation than the values of the paper. They are 93.3 for 83.3 in
 D(H2-N2), 15.8 for 16.8 in D(N2-CO2), and the geometric (L/A) in place of the effective
-one (values in the notebook). A fourth, 86.0 for 68.0 in D(H2-CO2), gives a mean
-deviation that these data cannot tell from that of the paper's values. The constants
+one (values in the notebook). A fourth, 86.0 for 68.0 in D(H2-CO2), has nearly
+the same mean deviation. All four are ties: the differences are at most 0.03 mole %, and
+these data do not decide between them and the paper's values. The constants
 rest on the reading of the paper.
 
 Flux uniformity along the capillary (below 1e-12 <!-- claim: flux_nonuniformity -->)
@@ -87,11 +88,12 @@ the page repeats it.
   2.7 % <!-- claim: wilke_correction_flux_dev --> with a correction flux and
   1.4 % <!-- claim: ms_n2_dev --> for Maxwell-Stefan.
 - The error of the correction-flux form belongs to Wilke's diffusivities, not to that
-  form. With three constant diffusivities fitted to these same points it has a mean
-  deviation of 0.37 % <!-- claim: fitted_scalar_mean_dev --> over all points, below the
-  Maxwell-Stefan prediction. A Fick law for nitrogen itself fails with any positive
-  diffusivity. The fit sets the diffusivity of nitrogen to zero, so that the correction
-  flux alone carries it. These constants hold for these runs only: with them no nitrogen
+  form. With constant diffusivities, zero for nitrogen and the other two fitted to these
+  same points, it has a mean deviation of 0.37 % <!-- claim: fitted_scalar_mean_dev -->
+  over all points, below the Maxwell-Stefan prediction. A Fick law for nitrogen itself
+  fails with any positive diffusivity; with zero the correction flux alone carries
+  nitrogen. The data do not fix the value for nitrogen (the notebook prints a second fit
+  with 5e-6 m2/s). These constants hold for these runs only: with exactly zero no nitrogen
   could enter a bulb that starts without it, as it does in the paper's Figure 4. What
   Maxwell-Stefan offers here is a prediction from binary data; the four runs do not rule
   out a fitted scalar form.
@@ -124,9 +126,9 @@ notebook prints both.
   scalar form has 0.37 % <!-- claim: fitted_scalar_mean_dev --> over all points, not "0.39 %", and the model-vs-data
   deviation is 3.5e3 <!-- claim: dev_over_grid_error --> times the spatial error, not "3.6e3".
 - 2026-12-26: "4 wrong readings fit slightly better than the values of the paper", "one of them 86.0 for
-  68.0 in a diffusivity". With the corrected rows 3 <!-- claim: n_wrong_readings_fit_better --> wrong readings fit
-  slightly better. The fourth, 86.0 for 68.0 in D(H2-CO2), gives a mean deviation that these data cannot tell from
-  that of the paper's values.
+  68.0 in a diffusivity". With the corrected rows 3 <!-- claim: n_wrong_readings_fit_better --> have a
+  slightly lower mean deviation, and the fourth, 86.0 for 68.0 in D(H2-CO2), nearly the same. All four are ties:
+  these data do not decide between them and the paper's values.
 - 2026-12-26: reuse advice "any page tagged `struct:S9` can use the same pattern". The flux of `TwoBulbCell`
   has a zero sum of fluxes built in, and `S9` also covers the Stefan tube (`A4.8`) and the dusty gas model (`A4.3`).
   The core serves an ideal gas without a net flux; with a net flux a term $x_i N_t$ is added to the flux and one more
@@ -134,11 +136,14 @@ notebook prints both.
 - 2026-12-26: "$[B]$ depends on composition, so the flux of each species depends on the gradients of all of them".
   The coupling comes from the off-diagonal terms of $[B]$. The reversal of nitrogen is also there with $[B]$ frozen
   at the mean composition (printed in the notebook).
+- 2026-12-26: "The fit sets the diffusivity of nitrogen to zero", of a fit of three constants. The fit does not fix
+  the value for nitrogen: a second fit with 5e-6 m2/s has nearly the same mean deviation. The page sets it to zero and
+  fits the other two.
 - 2026-12-26: "they catch what nothing else here catches". The structural pair shows an unconverged capillary
   solve and a wrong `nu` directly; the page does not show that no other check responds to them.
 - 2026-12-26: "`B1.11` multicomponent pellet" as a related page. The gallery has no such page; the entry is removed.
-- 2026-12-26: the provenance sidecar gave the exchange balance of the last sampling time as the balance of every
-  time. The notebook now prints the largest mismatch over all species and times, and the closure statistics
+- 2026-12-26: the provenance sidecar gave one exchange balance per species without its time: 12 h for carbon dioxide
+  and nitrogen, 4 h for hydrogen. At 1 h the mismatch is larger. The notebook now prints the largest mismatch over all species and times, and the closure statistics
   of the corrected rows.
 - 2026-12-26: "validated by three independent checks". Closure and the exchange balance were also used to assign the
   markers, so they are not independent of that; only monotonicity was not used.
@@ -149,13 +154,13 @@ notebook prints both.
 - 2026-12-26: reuse advice "`LENGTH`, `VOL_1`, `VOL_2`, `LA_EFF`" for another cell. Only $(L/A)$ acts on the mole
   fractions; `LENGTH` alone changes only the capillary volume.
 - 2026-12-26: "because a residual concentration gradient exists inside the bulbs, so the effective diffusion path is
-  longer than the capillary". The paper says that if some concentration gradient exists in the bulbs the effective length differs from the
-  geometric one, and gives no cause;
-  the page states the three values of its Table 1 instead.
+  longer than the capillary". The paper says that the effective length differs from the geometric one if
+  some concentration gradient exists in the bulbs (p. 40). It does not say that the path is longer for that reason.
+  The page also gives the three values of its Table 1.
 - 2026-12-26: "built the cleanest possible demonstration" and "That crossing is the point of the experiment". The
   paper states its object as a more stringent test of the Maxwell-Stefan equations where they differ most from binary
-  diffusion; the crossing is point O. The figure title "Nitrogen: four regimes in one experiment" claimed more than these runs show: the data
-  show the reversal, the model also a barrier.
+  diffusion; the crossing is point O. The figure title "Nitrogen: four regimes in one experiment" is replaced: the
+  sampling times show the reversal, the model also a barrier.
 
 - 2026-12-23: "against Toor's linearisation, resolving the composition dependence of
   [B]" was listed as an addition of the page, and the notebook said "The original

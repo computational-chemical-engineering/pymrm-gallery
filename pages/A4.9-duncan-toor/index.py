@@ -149,7 +149,7 @@ claims = Claims(PAGE.split("-")[0])
 # *all* of them. That coupling is the entire phenomenon: the off-diagonal terms
 # let $N_i$ be nonzero when $\nabla x_i = 0$. $[B]$ also depends on composition,
 # but the reversal does not need that: it is there with $[B]$ frozen at the mean
-# too (printed under "Results").
+# too (printed under "What pymrm adds").
 #
 # **Capillary and bulbs.** The capillary volume is about 0.4 % of a bulb volume
 # (computed in "PyMRM implementation"), so it is quasi-steady: at each instant
@@ -182,8 +182,8 @@ claims = Claims(PAGE.split("-")[0])
 #
 # - The paper does **not** use the geometric length/area ratio of the capillary.
 #   It measured an *effective* $(L/A)$ from seven binary diffusion runs (its
-#   Table 1: 253.1, 263.9 and 258.5 1/cm for the three pairs, average 258.1; the
-#   values used are in the next cell), because a concentration gradient inside
+#   Table 1: 253.1, 263.9 and 258.5 1/cm for the three pairs, and 258.1 as the printed
+#   average; the values used are in the next cell), because a concentration gradient inside
 #   the bulbs would change the length of the diffusion path. It states that
 #   Figure 2 is computed with the effective value, and this page follows that.
 # - The initial compositions are the $t=0$ points of Figure 2 itself, read from
@@ -517,7 +517,9 @@ print(f"the measured difference is largest at {exp_dx.abs().idxmax():.0f} h, the
 # twice as far apart in the *opposite* sense (the printed ratio) before slowly
 # relaxing. At the marked barrier its flux is zero while its gradient is at its
 # largest. The barrier and the return are the model's: the last measured difference
-# is the largest one. The model is also late at the start, where the measured
+# is the largest one. The paper states that this set of runs shows a diffusion barrier
+# (p. 41); the measured nitrogen difference only grows over the sampling times after the
+# crossing. The model is also late at the start, where the measured
 # difference changes sign before the computed one (printed above).
 
 # %% [markdown]
@@ -529,13 +531,14 @@ print(f"the measured difference is largest at {exp_dx.abs().idxmax():.0f} h, the
 # that depends on the constants, and it is a coarse one.** It exposes a lost decade
 # in any of the three diffusivities and 61.8 for 16.8 in D(N$_2$-CO$_2$), which more
 # than double the mean deviation (the break table below). It does not expose every
-# digit swap, nor an error of about ten percent: 3 wrong readings fit slightly better
-# than the values of the paper (printed below the break table). They are 93.3 for
-# 83.3 in D(H$_2$-N$_2$), 15.8 for 16.8 in D(N$_2$-CO$_2$), and the geometric
-# $(L/A)$ in place of the effective one. A fourth, 86.0 for 68.0 in
-# D(H$_2$-CO$_2$), gives a mean deviation that these data cannot tell from that of
-# the paper's values (printed with the others). The constants rest on the reading
-# of the paper, not on this comparison.
+# digit swap, nor an error of about ten percent: 3 wrong readings have a slightly lower
+# mean deviation than the values of the paper (printed below the break table). They
+# are 93.3 for 83.3 in D(H$_2$-N$_2$), 15.8 for 16.8 in D(N$_2$-CO$_2$), and the
+# geometric $(L/A)$ in place of the effective one. A fourth, 86.0 for 68.0 in
+# D(H$_2$-CO$_2$), has nearly the same mean deviation. All four are ties: the
+# differences are at most 0.03 mole %, and these data do not decide between them and
+# the paper's values. The constants rest on the reading of the paper, not on this
+# comparison.
 #
 # **2. Grid refinement** on the time-exact `solve_ivp` route, so the time error is
 # removed rather than mixed in. **3. Time-step refinement** of backward Euler on
@@ -745,8 +748,8 @@ WRONG_READINGS = [
     ("D(N2-CO2) 15.8 instead of 16.8", dict(d_ms=with_d(1, 2, 15.8e-6))),
     ("geometric L/A 251.1 instead of effective 258.1", dict(la_eff=LA_GEOM)),
 ]
-# A fourth wrong reading is a tie with the paper's values on these data: its mean
-# deviation differs from theirs by far less than the 0.5 mole % of the sidecar.
+# A fourth wrong reading: its mean deviation is too close to that of the paper's values
+# for the count below. All four are ties on these data.
 TIED_READING = ("D(H2-CO2) 86.0 instead of 68.0", dict(d_ms=with_d(0, 2, 86.0e-6)))
 
 
@@ -780,7 +783,9 @@ claims.count("n_wrong_readings_fit_better", WRONG_RATIOS, 1.0, above=False,
 
 
 # What pymrm adds: scalar laws and the linearisation against the measurements.
-D_FITTED = np.array([102.9e-6, 0.0, 21.4e-6])   # m2/s, H2, N2, CO2: least squares on these same points
+# m2/s, H2, N2, CO2: nitrogen set, the other two by least squares on these same points
+D_FITTED = np.array([101.9e-6, 0.0, 21.35e-6])
+D_FITTED_N5 = np.array([102.7e-6, 5.0e-6, 20.7e-6])
 
 
 def scalar_closed(closure, d_eff=None, **over):
@@ -792,13 +797,14 @@ SCALAR = {"Wilke, N2 by difference": scalar_closed(1),
           "Wilke, H2 by difference": scalar_closed(0),
           "Wilke, CO2 by difference": scalar_closed(2),
           "Wilke, correction flux": scalar_closed("correction"),
-          "fitted, correction flux": scalar_closed("correction", D_FITTED)}
+          "fitted, correction flux": scalar_closed("correction", D_FITTED),
+          "fitted, nitrogen at 5e-6 m2/s": scalar_closed("correction", D_FITTED_N5)}
 for _k, _lab in (("wilke_n2_by_difference_dev", "Wilke, N2 by difference"),
                  ("wilke_correction_flux_dev", "Wilke, correction flux")):
     claims.value(_k, SCALAR[_lab]["n2_dev"], rtol=1e-5,
                  note="mean |dx_N2 - measured| over the measured times, local Wilke diffusivities")
 claims.value("fitted_scalar_mean_dev", SCALAR["fitted, correction flux"]["mean"], rtol=1e-5,
-             note="mean |model - measured| over the CSV rows, correction flux, three fitted constants")
+             note="mean |model - measured| over the CSV rows, correction flux, zero for nitrogen and two fitted constants")
 for _k in ("ms_n2_dev", "fick_n2_dev", "toor_n2_dev"):
     claims.value(_k, BASE[_k], rtol=1e-6, note="mean |dx_N2 - measured| over the measured times")
 claims.value("toor_max_dev", BASE["toor_max_dev"], rtol=1e-5,
@@ -922,8 +928,8 @@ print("\nWhat the comparison does not expose, mean deviation over all points, ti
 print(f"  {'values of the paper':48s} {100 * MS_EXACT['mean']:.3f}")
 for (_what, _), _r in zip(WRONG_READINGS, WRONG_RATIOS):
     print(f"  {_what:48s} {100 * _r * MS_EXACT['mean']:.3f}  ({_r - 1:+.1%})")
-print(f"  {TIED_READING[0]:48s} {100 * TIED_RATIO * MS_EXACT['mean']:.3f}  ({TIED_RATIO - 1:+.1%}): "
-      f"a tie with the values of the paper, these data do not decide between them")
+print(f"  {TIED_READING[0]:48s} {100 * TIED_RATIO * MS_EXACT['mean']:.3f}  ({TIED_RATIO - 1:+.1%})")
+print("  all four are ties with the values of the paper: these data do not decide between them")
 
 # %% [markdown]
 # ## What pymrm adds
@@ -957,12 +963,14 @@ print(f"  {TIED_READING[0]:48s} {100 * TIED_RATIO * MS_EXACT['mean']:.3f}  ({TIE
 #   Maxwell–Stefan.
 #
 # The error of the correction-flux form belongs to Wilke's diffusivities, not to that
-# form. With three constant diffusivities fitted to these same points it has a mean
-# deviation of 0.37 mole % over all points, below that of the Maxwell–Stefan
-# prediction on the same route (both are in the table above). A Fick law for nitrogen itself fails with any positive
-# diffusivity. The fit sets the diffusivity of nitrogen to zero, so that the correction
-# flux alone carries it. These constants hold for these runs only: with them no nitrogen
-# could enter a bulb that starts without it, as it does in the paper's Figure 4. What
+# form. With constant diffusivities, zero for nitrogen and the other two fitted to these
+# same points, it has a mean deviation of 0.37 mole % over all points, below that of the
+# Maxwell–Stefan prediction on the same route (both are in the table below). A Fick law
+# for nitrogen itself fails with any positive diffusivity; with zero the correction flux
+# alone carries nitrogen. The data do not fix the value for nitrogen: with 5e-6 m²/s and
+# the other two fitted again the mean deviation is nearly the same (last row of the
+# scalar forms in the table). These constants hold for these runs only: with exactly zero no
+# nitrogen could enter a bulb that starts without it, as it does in the paper's Figure 4. What
 # Maxwell–Stefan offers here is a prediction from binary data; these four runs do not
 # rule out a fitted scalar form.
 #
@@ -1011,8 +1019,9 @@ for _lab, _v in {"Maxwell-Stefan": MS_EXACT, **SCALAR}.items():
     print(f"{_lab:34s} {100 * _v['n2_dev']:14.2f} {100 * _v['mean']:11.2f} {_where}")
 print(f"{'own Fick law for every species':34s} {100 * BASE['fick_n2_dev']:14.2f} {'-':>11s} "
       f"{'never':>11s} {'-':>18s}")
-print("fitted diffusivities [1e-6 m2/s]: "
-      + ", ".join(f"{sp} {v * 1e6:.1f}" for sp, v in zip(IDX, D_FITTED)))
+for _d in (D_FITTED, D_FITTED_N5):
+    print("diffusivities, nitrogen set and the others fitted [1e-6 m2/s]: "
+          + ", ".join(f"{sp} {v * 1e6:.1f}" for sp, v in zip(IDX, _d)))
 print(f"\nmean size of the measured N2 difference: {100 * exp_dx.abs().mean():.1f} mole %; the paper "
       f"expects an experimental error of {100 * PAPER_ERR:.1f} mole %")
 

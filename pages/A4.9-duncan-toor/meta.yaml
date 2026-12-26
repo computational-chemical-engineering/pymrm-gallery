@@ -35,8 +35,8 @@ adds: >
   1.4 % <!-- claim: ms_n2_dev --> for Maxwell-Stefan (mole %). The same scalar rule
   with nitrogen by difference or with a correction flux does cross zero, with errors
   of 3.4 % <!-- claim: wilke_n2_by_difference_dev --> and
-  2.7 % <!-- claim: wilke_correction_flux_dev -->. With three fitted constant
-  diffusivities the correction-flux form reaches a mean deviation of
+  2.7 % <!-- claim: wilke_correction_flux_dev -->. With constant
+  diffusivities, zero for nitrogen and the other two fitted, the correction-flux form reaches a mean deviation of
   0.37 % <!-- claim: fitted_scalar_mean_dev --> over all points, so the runs do not
   rule out a fitted scalar form. Against the linearisation with [B]
   frozen at the mean composition (Taylor and Krishna 1993, Example 5.4.1; the paper
