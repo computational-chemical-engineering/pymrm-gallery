@@ -1,0 +1,1737 @@
+{
+  "page": "H1.14",
+  "format": 2,
+  "env": {
+    "pymrm": "3.4.1",
+    "numpy": "2.5.4",
+    "scipy": "1.18.1",
+    "openblas_coretype": "Haswell",
+    "threads": "1"
+  },
+  "metrics": {
+    "c1_worst": {
+      "kind": "bound",
+      "value": 0.09002417063189072,
+      "max": 0.1,
+      "basis": "chosen",
+      "note": "largest deviation from the calculated times of Table 2"
+    },
+    "c2_worst": {
+      "kind": "bound",
+      "value": 0.011500437393821006,
+      "max": 0.015,
+      "basis": "chosen",
+      "note": "final concentrate, runs 1 to 3: salt balance of the tanks"
+    },
+    "c3_mixed": {
+      "kind": "bound",
+      "value": 0.022775071146223125,
+      "max": 0.03,
+      "basis": "chosen",
+      "note": "largest change of a batch time, 1e-2 to 1e-4 m/s, mixed"
+    },
+    "c3_two": {
+      "kind": "bound",
+      "value": 0.02340655760801913,
+      "max": 0.03,
+      "basis": "chosen",
+      "note": "the same, two cells"
+    },
+    "c3_plug": {
+      "kind": "bound",
+      "value": 0.024183054216780686,
+      "max": 0.03,
+      "basis": "chosen",
+      "note": "the same, plug flow"
+    },
+    "c4_rises": {
+      "kind": "exact",
+      "value": 0,
+      "margin": 0.10174136496797104,
+      "min_margin": 0.05,
+      "note": "rises of the rms over 7 values of k_m, margin in ppm"
+    },
+    "c5_km": {
+      "kind": "bound",
+      "value": 3.3770869442659744e-05,
+      "min": 3e-05,
+      "max": 3.8e-05,
+      "basis": "chosen",
+      "note": "plug flow, k_m fitted to the chloride symbols"
+    },
+    "c5_ratio": {
+      "kind": "bound",
+      "value": 1.0165648962373426,
+      "max": 1.05,
+      "basis": "chosen",
+      "note": "rms over that of the paper's lines, 46 symbols"
+    },
+    "c6_times": {
+      "kind": "bound",
+      "value": 0.010182362089634078,
+      "max": 0.02,
+      "basis": "chosen",
+      "note": "two refitted mixed channels: largest difference of a time"
+    },
+    "c6_rms": {
+      "kind": "bound",
+      "value": 20.04511846497491,
+      "max": 25.0,
+      "basis": "chosen",
+      "note": "larger chloride rms of the two, ppm"
+    },
+    "c6_current": {
+      "kind": "bound",
+      "value": 0.0645307389593868,
+      "max": 0.09,
+      "basis": "chosen",
+      "note": "larger current rms of the two"
+    },
+    "c6_ratio": {
+      "kind": "bound",
+      "value": 10.893557858233049,
+      "min": 8.0,
+      "basis": "chosen",
+      "note": "ratio of the shares at the start"
+    },
+    "c7_A": {
+      "kind": "bound",
+      "value": 0.04310752513562618,
+      "max": 0.06,
+      "basis": "chosen",
+      "note": "share at the start of run 1, 0.77e-3 m/s"
+    },
+    "c7_low": {
+      "kind": "bound",
+      "value": 0.32253809369132824,
+      "min": 0.28,
+      "max": 0.36,
+      "basis": "chosen",
+      "note": "the same, 1e-4 m/s"
+    },
+    "c8_A": {
+      "kind": "bound",
+      "value": -0.16225870352855476,
+      "min": -0.18,
+      "max": -0.14,
+      "basis": "chosen",
+      "note": "time of run 1 over run 2 minus 1, the paper's model"
+    },
+    "c8_B": {
+      "kind": "bound",
+      "value": -0.09803429912022477,
+      "min": -0.12,
+      "max": -0.08,
+      "basis": "chosen",
+      "note": "the same, plug flow"
+    },
+    "c9_flat_min": {
+      "kind": "bound",
+      "value": 0.9999994632955864,
+      "min": 0.99,
+      "basis": "chosen",
+      "note": "smallest share among descriptions with a rise below 5 %"
+    },
+    "c9_steep_min": {
+      "kind": "bound",
+      "value": 0.00700022483962654,
+      "max": 0.1,
+      "basis": "chosen",
+      "note": "smallest share among those with a rise above 10 %"
+    },
+    "c9_steep_max": {
+      "kind": "bound",
+      "value": 0.8951495601520394,
+      "min": 0.85,
+      "basis": "chosen",
+      "note": "largest share among them"
+    },
+    "scan_min_share": {
+      "kind": "bound",
+      "value": 0.9999325865533026,
+      "min": 0.99,
+      "basis": "chosen",
+      "note": "the same over 1200 random stacks"
+    },
+    "slow_min_use": {
+      "kind": "bound",
+      "value": 0.9189279855438849,
+      "min": 0.9,
+      "basis": "chosen",
+      "note": "current over the highest possible, slow flow, rise below 5 %"
+    },
+    "thin_min_use": {
+      "kind": "bound",
+      "value": 0.9438399713027984,
+      "min": 0.9,
+      "basis": "chosen",
+      "note": "the same, half the membrane gap"
+    },
+    "c10_A_worst": {
+      "kind": "bound",
+      "value": 0.04660242938667425,
+      "max": 0.06,
+      "basis": "chosen",
+      "note": "current of run 1 at equal concentration, 8 points"
+    },
+    "c10_B_least": {
+      "kind": "bound",
+      "value": -0.15723234288420818,
+      "max": -0.1,
+      "basis": "chosen",
+      "note": "highest current in plug flow against measured, last two points"
+    },
+    "c11_floor_run1": {
+      "kind": "bound",
+      "value": 2.971171877299568e-05,
+      "min": 2.9e-05,
+      "max": 3.1e-05,
+      "basis": "chosen",
+      "note": "lower bound from the time of run 1, m/s"
+    },
+    "c11_worst": {
+      "kind": "bound",
+      "value": 0.8758969154235552,
+      "max": 1.0,
+      "basis": "theory",
+      "note": "lower bound over k_m, computed batches"
+    },
+    "bound_mixed": {
+      "kind": "bound",
+      "value": 1.0000000000000002,
+      "max": 1.000001,
+      "basis": "theory",
+      "structural": true,
+      "note": "lower bound from the current over k_m, mixed"
+    },
+    "bound_plug": {
+      "kind": "bound",
+      "value": 0.9999999958619866,
+      "max": 1.000001,
+      "basis": "theory",
+      "note": "the same, plug flow at the limit"
+    },
+    "bound_any": {
+      "kind": "bound",
+      "value": 0.9999999958619866,
+      "max": 1.000001,
+      "basis": "theory",
+      "note": "the same, whatever distribution"
+    },
+    "slit_75": {
+      "kind": "bound",
+      "value": 0.3371409738017779,
+      "max": 0.4,
+      "basis": "chosen",
+      "note": "open channel, removal per pass at 0.75 m3/h; run 1 needs 0.65"
+    },
+    "slit_gap": {
+      "kind": "bound",
+      "value": 5.215764435689829e-05,
+      "max": 0.0001,
+      "basis": "chosen",
+      "note": "extrapolated removal against the independent route"
+    },
+    "c13_gap": {
+      "kind": "bound",
+      "value": 0.0002250016612795891,
+      "max": 0.0005,
+      "basis": "chosen",
+      "note": "extrapolated batch times against Runge-Kutta"
+    },
+    "c14_low": {
+      "kind": "bound",
+      "value": 0.989648510849978,
+      "min": 0.95,
+      "max": 1.05,
+      "basis": "theory",
+      "note": "order in the number of cells, self-convergence"
+    },
+    "c14_high": {
+      "kind": "bound",
+      "value": 1.0200726369576019,
+      "min": 0.95,
+      "max": 1.05,
+      "basis": "theory",
+      "note": "the same, largest"
+    },
+    "c14_ref_low": {
+      "kind": "bound",
+      "value": 0.9964336284810839,
+      "min": 0.95,
+      "max": 1.05,
+      "basis": "theory",
+      "note": "order against Runge-Kutta"
+    },
+    "c14_ref_high": {
+      "kind": "bound",
+      "value": 1.0083726967697402,
+      "min": 0.95,
+      "max": 1.05,
+      "basis": "theory",
+      "note": "the same, largest"
+    },
+    "c14_finest": {
+      "kind": "bound",
+      "value": 0.003653236594302025,
+      "min": 0.001,
+      "basis": "chosen",
+      "note": "finest change of a time: 1e6 times the newton tolerance"
+    },
+    "c16_high": {
+      "kind": "bound",
+      "value": 0.004230129011208561,
+      "max": 0.01,
+      "basis": "chosen",
+      "note": "full balances against the steady channel"
+    },
+    "c17_failed": {
+      "kind": "exact",
+      "value": 0,
+      "note": "failed newton solves of 12"
+    },
+    "c18_mixed_min": {
+      "kind": "bound",
+      "value": 6.629099650416978e-05,
+      "min": 5.28e-05,
+      "basis": "chosen",
+      "note": "lower bound from the current, mixed, m/s"
+    },
+    "c18_plug_min": {
+      "kind": "bound",
+      "value": 4.3639673470633604e-05,
+      "min": 3.38e-05,
+      "basis": "chosen",
+      "note": "the same, plug flow at the limit"
+    },
+    "c18_any_min": {
+      "kind": "bound",
+      "value": 3.708552306778693e-05,
+      "min": 3.38e-05,
+      "basis": "chosen",
+      "note": "the same, whatever distribution"
+    },
+    "top_gap": {
+      "kind": "bound",
+      "value": 3.3306690738754696e-16,
+      "max": 1e-09,
+      "basis": "tolerance",
+      "note": "closed form of the highest current against the solver"
+    },
+    "scan_flat": {
+      "kind": "exact",
+      "value": 53,
+      "margin": 0.0022630514226340964,
+      "min_margin": 1e-06,
+      "note": "random stacks with a rise below 5 %"
+    },
+    "slow_flat": {
+      "kind": "exact",
+      "value": 508,
+      "margin": 4.575614930675542e-05,
+      "min_margin": 1e-06,
+      "note": "the same at slow flow"
+    },
+    "thin_flat": {
+      "kind": "exact",
+      "value": 325,
+      "margin": 0.0001497009868425686,
+      "min_margin": 1e-06,
+      "note": "the same with half the membrane gap"
+    },
+    "c9_flat_n": {
+      "kind": "exact",
+      "value": 2,
+      "note": "of 8 descriptions"
+    },
+    "c9_steep_n": {
+      "kind": "exact",
+      "value": 6,
+      "note": "of 8 descriptions"
+    },
+    "surv_none": {
+      "kind": "exact",
+      "value": 3,
+      "note": "of 5 changes of an input, no finite k_m"
+    },
+    "c1_time_run1": {
+      "kind": "value",
+      "value": 68.58912886621238,
+      "rtol": 0.001
+    },
+    "c1_time_run2": {
+      "kind": "value",
+      "value": 81.87387819498554,
+      "rtol": 0.001
+    },
+    "c1_time_run3": {
+      "kind": "value",
+      "value": 112.49049440921112,
+      "rtol": 0.001
+    },
+    "c1_time_run4": {
+      "kind": "value",
+      "value": 81.53909061752019,
+      "rtol": 0.001
+    },
+    "c2_run4_ppm": {
+      "kind": "value",
+      "value": 3698.649731479066,
+      "rtol": 0.001
+    },
+    "rms_A": {
+      "kind": "value",
+      "value": 48.72518681098414,
+      "rtol": 0.001
+    },
+    "rms_low": {
+      "kind": "value",
+      "value": 52.90752845772528,
+      "rtol": 0.001
+    },
+    "lines_rms_A": {
+      "kind": "value",
+      "value": 17.05798009432796,
+      "rtol": 0.001
+    },
+    "line_time_run1": {
+      "kind": "value",
+      "value": 66.86591347115461,
+      "rtol": 0.001
+    },
+    "line_time_run2": {
+      "kind": "value",
+      "value": 78.65926299991774,
+      "rtol": 0.001
+    },
+    "line_time_run3": {
+      "kind": "value",
+      "value": 104.7393022601995,
+      "rtol": 0.001
+    },
+    "line_time_run4": {
+      "kind": "value",
+      "value": 86.62040114942384,
+      "rtol": 0.001
+    },
+    "symbol_time_run1": {
+      "kind": "value",
+      "value": 68.59974963481629,
+      "rtol": 0.001
+    },
+    "symbol_time_run2": {
+      "kind": "value",
+      "value": 77.56360047286121,
+      "rtol": 0.001
+    },
+    "symbol_time_run3": {
+      "kind": "value",
+      "value": 90.48649746536618,
+      "rtol": 0.001
+    },
+    "symbol_time_run4": {
+      "kind": "value",
+      "value": 80.29882682144974,
+      "rtol": 0.001
+    },
+    "salt_per_charge_run1": {
+      "kind": "value",
+      "value": 0.8955963188981929,
+      "rtol": 0.001
+    },
+    "salt_per_charge_run2": {
+      "kind": "value",
+      "value": 0.9059725884004879,
+      "rtol": 0.001
+    },
+    "salt_per_charge_run3": {
+      "kind": "value",
+      "value": 0.9459047522335122,
+      "rtol": 0.001
+    },
+    "salt_per_charge_run4": {
+      "kind": "value",
+      "value": 0.7898570348263066,
+      "rtol": 0.001
+    },
+    "charge_fig5": {
+      "kind": "value",
+      "value": 38.774366971820044,
+      "rtol": 0.001
+    },
+    "line_concentrate_run4": {
+      "kind": "value",
+      "value": 3686.3038996455252,
+      "rtol": 0.001
+    },
+    "paper_rms": {
+      "kind": "value",
+      "value": 39.98498704564257,
+      "rtol": 0.001
+    },
+    "read_sign_lines": {
+      "kind": "value",
+      "value": 11.77696152493758,
+      "rtol": 0.001
+    },
+    "read_area_run1": {
+      "kind": "value",
+      "value": 46.098416668077334,
+      "rtol": 0.001
+    },
+    "read_plateau_max": {
+      "kind": "value",
+      "value": 0.023751870994781266,
+      "rtol": 0.001
+    },
+    "read_share_low_min": {
+      "kind": "value",
+      "value": 0.31299071547122237,
+      "rtol": 0.001
+    },
+    "read_share_low_max": {
+      "kind": "value",
+      "value": 0.3420538789402394,
+      "rtol": 0.001
+    },
+    "c7_A_end": {
+      "kind": "value",
+      "value": 0.08817992941094895,
+      "rtol": 0.001
+    },
+    "c7_A_use": {
+      "kind": "value",
+      "value": 0.5547414109032169,
+      "rtol": 0.001
+    },
+    "c7_A_use_end": {
+      "kind": "value",
+      "value": 0.7278570156509663,
+      "rtol": 0.001
+    },
+    "c7_A_room": {
+      "kind": "value",
+      "value": 1.8026416999802186,
+      "rtol": 0.001
+    },
+    "c7_low_end": {
+      "kind": "value",
+      "value": 0.6445840499726159,
+      "rtol": 0.001
+    },
+    "c7_low_use": {
+      "kind": "value",
+      "value": 0.6793557134010927,
+      "rtol": 0.001
+    },
+    "c7_low_use_end": {
+      "kind": "value",
+      "value": 0.8897569643236584,
+      "rtol": 0.001
+    },
+    "c7_low_time": {
+      "kind": "value",
+      "value": 69.78670347953721,
+      "rtol": 0.001
+    },
+    "c5_rms_high": {
+      "kind": "value",
+      "value": 49.7168444787646,
+      "rtol": 0.001
+    },
+    "f_rms": {
+      "kind": "value",
+      "value": 49.60497585208033,
+      "rtol": 0.001
+    },
+    "g_rms": {
+      "kind": "value",
+      "value": 40.97968780694832,
+      "rtol": 0.001
+    },
+    "run3_least": {
+      "kind": "value",
+      "value": 97.87395656044177,
+      "rtol": 0.001
+    },
+    "c8_A_low": {
+      "kind": "value",
+      "value": -0.16302158789732457,
+      "rtol": 0.001
+    },
+    "c11_floor_run2": {
+      "kind": "value",
+      "value": 2.369987339338782e-05,
+      "rtol": 0.001
+    },
+    "c11_floor_run3": {
+      "kind": "value",
+      "value": 1.7237686215232753e-05,
+      "rtol": 0.001
+    },
+    "c11_floor_run4": {
+      "kind": "value",
+      "value": 2.519765640338082e-05,
+      "rtol": 0.001
+    },
+    "c11_times_paper": {
+      "kind": "value",
+      "value": 25.915700329656993,
+      "rtol": 0.001
+    },
+    "c11_symbols": {
+      "kind": "value",
+      "value": 2.807809636525927e-05,
+      "rtol": 0.001
+    },
+    "c11_removal": {
+      "kind": "value",
+      "value": 0.6486078704215806,
+      "rtol": 0.001
+    },
+    "c11_anion": {
+      "kind": "value",
+      "value": 1.9807812515330454e-05,
+      "rtol": 0.001
+    },
+    "c18_mixed_184": {
+      "kind": "value",
+      "value": 6.629099650416978e-05,
+      "rtol": 0.001
+    },
+    "c18_mixed_200": {
+      "kind": "value",
+      "value": 7.257635304217686e-05,
+      "rtol": 0.001
+    },
+    "c18_plug_184": {
+      "kind": "value",
+      "value": 4.3639673470633604e-05,
+      "rtol": 0.001
+    },
+    "c18_plug_200": {
+      "kind": "value",
+      "value": 4.777735311688675e-05,
+      "rtol": 0.001
+    },
+    "c18_any_184": {
+      "kind": "value",
+      "value": 3.708552306778693e-05,
+      "rtol": 0.001
+    },
+    "c18_any_200": {
+      "kind": "value",
+      "value": 3.9952185099142915e-05,
+      "rtol": 0.001
+    },
+    "c18_mixed_low": {
+      "kind": "value",
+      "value": 5.89618443600365e-05,
+      "rtol": 0.001
+    },
+    "c18_plug_low": {
+      "kind": "value",
+      "value": 4.201423897118963e-05,
+      "rtol": 0.001
+    },
+    "c18_any_low": {
+      "kind": "value",
+      "value": 3.5783213156942475e-05,
+      "rtol": 0.001
+    },
+    "c18_carried_184": {
+      "kind": "value",
+      "value": 1.0642503142923927,
+      "rtol": 0.001
+    },
+    "c18_carried_200": {
+      "kind": "value",
+      "value": 1.165156817796123,
+      "rtol": 0.001
+    },
+    "c18_decay": {
+      "kind": "value",
+      "value": 1.3597854338009772,
+      "rtol": 0.001
+    },
+    "slit_50": {
+      "kind": "value",
+      "value": 0.4338675537093569,
+      "rtol": 0.001
+    },
+    "slit_km": {
+      "kind": "value",
+      "value": 1.1681617658348516e-05,
+      "rtol": 0.001
+    },
+    "slit_factor": {
+      "kind": "value",
+      "value": 2.5434592743892424,
+      "rtol": 0.001
+    },
+    "rms47_A": {
+      "kind": "value",
+      "value": 48.21299014522805,
+      "rtol": 0.001
+    },
+    "c3_beyond": {
+      "kind": "value",
+      "value": 0.00021162637192539968,
+      "rtol": 0.01
+    },
+    "c5_rms": {
+      "kind": "value",
+      "value": 40.647334207105125,
+      "rtol": 0.01
+    },
+    "c5_km_times": {
+      "kind": "value",
+      "value": 3.4754084302066216e-05,
+      "rtol": 0.01
+    },
+    "c5_share": {
+      "kind": "value",
+      "value": 0.920084925258034,
+      "rtol": 0.01
+    },
+    "e_km": {
+      "kind": "value",
+      "value": 2.8034712083575833e-05,
+      "rtol": 0.01
+    },
+    "e_membranes": {
+      "kind": "value",
+      "value": 0.5661749434851278,
+      "rtol": 0.01
+    },
+    "e_rms": {
+      "kind": "value",
+      "value": 16.651723493631103,
+      "rtol": 0.01
+    },
+    "e_rms_high": {
+      "kind": "value",
+      "value": 39.59616739108737,
+      "rtol": 0.01
+    },
+    "e_time_run1": {
+      "kind": "value",
+      "value": 74.42425233077171,
+      "rtol": 0.01
+    },
+    "c6_share_low": {
+      "kind": "value",
+      "value": 0.707408494781095,
+      "rtol": 0.01
+    },
+    "c6_share_high": {
+      "kind": "value",
+      "value": 0.06493824184781424,
+      "rtol": 0.01
+    },
+    "c6_rms_low": {
+      "kind": "value",
+      "value": 19.22865313473407,
+      "rtol": 0.01
+    },
+    "c6_rms_high": {
+      "kind": "value",
+      "value": 20.04511846497491,
+      "rtol": 0.01
+    },
+    "c6_run3_low": {
+      "kind": "value",
+      "value": 97.98372894303847,
+      "rtol": 0.01
+    },
+    "c6_run3_high": {
+      "kind": "value",
+      "value": 98.99169825857508,
+      "rtol": 0.01
+    },
+    "c6_membranes_low": {
+      "kind": "value",
+      "value": 0.3325792118256378,
+      "rtol": 0.01
+    },
+    "c6_membranes_high": {
+      "kind": "value",
+      "value": 0.24529934174288437,
+      "rtol": 0.01
+    },
+    "c6_spacer_low": {
+      "kind": "value",
+      "value": 1.0982870606960287,
+      "rtol": 0.01
+    },
+    "c6_spacer_high": {
+      "kind": "value",
+      "value": 1.2490376700149677,
+      "rtol": 0.01
+    },
+    "joint_mixed_53": {
+      "kind": "value",
+      "value": 79.58346314246229,
+      "rtol": 0.01
+    },
+    "joint_mixed_70": {
+      "kind": "value",
+      "value": 86.5447424140106,
+      "rtol": 0.01
+    },
+    "joint_mixed_770": {
+      "kind": "value",
+      "value": 92.2803429587361,
+      "rtol": 0.01
+    },
+    "joint_plug_34": {
+      "kind": "value",
+      "value": 177.67058132098896,
+      "rtol": 0.01
+    },
+    "joint_plug_770": {
+      "kind": "value",
+      "value": 355.40087499995093,
+      "rtol": 0.01
+    },
+    "c8_M_low": {
+      "kind": "value",
+      "value": -0.12446808137055876,
+      "rtol": 0.01
+    },
+    "c8_M_high": {
+      "kind": "value",
+      "value": -0.13123831739253689,
+      "rtol": 0.01
+    },
+    "surv_km_mem09": {
+      "kind": "value",
+      "value": 3.181921880036321e-05,
+      "rtol": 0.01
+    },
+    "surv_km_mem11": {
+      "kind": "value",
+      "value": 3.667043094992761e-05,
+      "rtol": 0.01
+    },
+    "surv_rms_mem09": {
+      "kind": "value",
+      "value": 32.81561502672363,
+      "rtol": 0.01
+    },
+    "surv_rms_mem11": {
+      "kind": "value",
+      "value": 48.78071107979042,
+      "rtol": 0.01
+    },
+    "surv_rms_spacer113": {
+      "kind": "value",
+      "value": 49.84988127062409,
+      "rtol": 0.01
+    },
+    "surv_rms_back19": {
+      "kind": "value",
+      "value": 48.204031099040385,
+      "rtol": 0.01
+    },
+    "surv_rms_phi086": {
+      "kind": "value",
+      "value": 51.19658598038479,
+      "rtol": 0.01
+    },
+    "rms47_B": {
+      "kind": "value",
+      "value": 40.28735042252663,
+      "rtol": 0.01
+    },
+    "scan_far_rise": {
+      "kind": "value",
+      "value": 0.07428173650074799,
+      "rtol": 0.01
+    },
+    "slow_min_share": {
+      "kind": "value",
+      "value": 0.04587010500356129,
+      "rtol": 0.01
+    },
+    "thin_min_share": {
+      "kind": "value",
+      "value": 0.10527902737183717,
+      "rtol": 0.01
+    },
+    "cur_rms_A": {
+      "kind": "value",
+      "value": 0.02762748692040529,
+      "rtol": 0.01
+    },
+    "cur_rms_A_low": {
+      "kind": "value",
+      "value": 0.025071060273168234,
+      "rtol": 0.01
+    },
+    "cur_rms_M_low": {
+      "kind": "value",
+      "value": 0.0645307389593868,
+      "rtol": 0.01
+    },
+    "cur_rms_M_high": {
+      "kind": "value",
+      "value": 0.06452750409819467,
+      "rtol": 0.01
+    },
+    "cur_rms_B": {
+      "kind": "value",
+      "value": 0.10183722113978995,
+      "rtol": 0.01
+    },
+    "cur_rms_E": {
+      "kind": "value",
+      "value": 0.1541366901372148,
+      "rtol": 0.01
+    },
+    "cur_rms_F": {
+      "kind": "value",
+      "value": 0.21495791745084808,
+      "rtol": 0.01
+    },
+    "cur_rms_G": {
+      "kind": "value",
+      "value": 0.10369657190967135,
+      "rtol": 0.01
+    },
+    "cur_top184_A": {
+      "kind": "value",
+      "value": 0.3480833229916782,
+      "rtol": 0.01
+    },
+    "cur_top200_A": {
+      "kind": "value",
+      "value": 0.32852479954141867,
+      "rtol": 0.01
+    },
+    "cur_top184_A_low": {
+      "kind": "value",
+      "value": 0.08801967676291222,
+      "rtol": 0.01
+    },
+    "cur_top200_A_low": {
+      "kind": "value",
+      "value": 0.07223425905216851,
+      "rtol": 0.01
+    },
+    "cur_top184_B": {
+      "kind": "value",
+      "value": -0.15723234288420818,
+      "rtol": 0.01
+    },
+    "cur_top200_B": {
+      "kind": "value",
+      "value": -0.18842245565073024,
+      "rtol": 0.01
+    },
+    "cur_top184_E": {
+      "kind": "value",
+      "value": -0.24441854298117605,
+      "rtol": 0.01
+    },
+    "cur_top200_E": {
+      "kind": "value",
+      "value": -0.27315801146177054,
+      "rtol": 0.01
+    },
+    "cur_top184_F": {
+      "kind": "value",
+      "value": 0.3809092076957403,
+      "rtol": 0.01
+    },
+    "cur_top200_F": {
+      "kind": "value",
+      "value": 0.35837558011424187,
+      "rtol": 0.01
+    },
+    "cur_top184_G": {
+      "kind": "value",
+      "value": 0.396613086039153,
+      "rtol": 0.01
+    },
+    "cur_top200_G": {
+      "kind": "value",
+      "value": 0.37616019476768603,
+      "rtol": 0.01
+    },
+    "step_A": {
+      "kind": "value",
+      "value": 0.1534604337040646,
+      "rtol": 0.01
+    },
+    "step_A_low": {
+      "kind": "value",
+      "value": 0.15440168401466003,
+      "rtol": 0.01
+    },
+    "step_M_low": {
+      "kind": "value",
+      "value": 0.13294032882699058,
+      "rtol": 0.01
+    },
+    "step_M_high": {
+      "kind": "value",
+      "value": 0.14600628632522183,
+      "rtol": 0.01
+    },
+    "step_B": {
+      "kind": "value",
+      "value": 0.012711067811477239,
+      "rtol": 0.01
+    },
+    "step_F": {
+      "kind": "value",
+      "value": 0.16339407577334275,
+      "rtol": 0.01
+    },
+    "step_G": {
+      "kind": "value",
+      "value": 0.15980623409241668,
+      "rtol": 0.01
+    },
+    "c18_phi_plug": {
+      "kind": "value",
+      "value": 0.6502913589883584,
+      "rtol": 0.01
+    },
+    "c16_low": {
+      "kind": "value",
+      "value": 0.002447684094114999,
+      "rtol": 0.01
+    },
+    "slit_order_75": {
+      "kind": "value",
+      "value": 1.1586221732027857,
+      "rtol": 0.01
+    },
+    "slit_order_50": {
+      "kind": "value",
+      "value": 1.1176098056185289,
+      "rtol": 0.01
+    },
+    "cur_top184_M_low": {
+      "kind": "value",
+      "value": -0.006390296072596113,
+      "rtol": 0.02,
+      "atol": 0.001
+    },
+    "cur_top200_M_low": {
+      "kind": "value",
+      "value": -0.020805976738048293,
+      "rtol": 0.02,
+      "atol": 0.001
+    },
+    "step_E": {
+      "kind": "value",
+      "value": 0.00019109734315403415,
+      "rtol": 0.05,
+      "atol": 1e-05
+    }
+  },
+  "quoted": {},
+  "breaks": {
+    "c1_worst": [
+      "plug flow in place of the mixed channel",
+      "all resistances 30 % lower"
+    ],
+    "c2_worst": [
+      "concentrate tank 0.11 m\u00b3"
+    ],
+    "c8_A": [
+      "plug flow in place of the mixed channel",
+      "all resistances 30 % lower"
+    ],
+    "c8_B": [
+      "all resistances 30 % lower",
+      "plug flow with the printed $k_m$"
+    ],
+    "c9_flat_min": [
+      "step from 75 to 80 V",
+      "share taken on the tank water"
+    ],
+    "c9_steep_min": [
+      "1e-4 m/s in every mixed description"
+    ],
+    "c9_steep_max": [
+      "plug flow in place of the mixed channel",
+      "share taken on the tank water"
+    ],
+    "c9_flat_n": [
+      "plug flow with the printed $k_m$",
+      "step from 75 to 80 V"
+    ],
+    "c9_steep_n": [
+      "lower end of the plateau 5e-5 m/s",
+      "plug flow with the printed $k_m$",
+      "step from 75 to 80 V"
+    ],
+    "c1_time_run1": [
+      "plug flow in place of the mixed channel",
+      "concentrate tank 0.11 m\u00b3",
+      "all resistances 30 % lower"
+    ],
+    "c1_time_run2": [
+      "plug flow in place of the mixed channel",
+      "concentrate tank 0.11 m\u00b3",
+      "all resistances 30 % lower"
+    ],
+    "c1_time_run3": [
+      "plug flow in place of the mixed channel",
+      "concentrate tank 0.11 m\u00b3",
+      "all resistances 30 % lower"
+    ],
+    "c1_time_run4": [
+      "plug flow in place of the mixed channel",
+      "concentrate tank 0.11 m\u00b3",
+      "all resistances 30 % lower"
+    ],
+    "c2_run4_ppm": [
+      "concentrate tank 0.11 m\u00b3"
+    ],
+    "rms_A": [
+      "plug flow in place of the mixed channel",
+      "concentrate tank 0.11 m\u00b3",
+      "all resistances 30 % lower"
+    ],
+    "lines_rms_A": [
+      "plug flow in place of the mixed channel",
+      "concentrate tank 0.11 m\u00b3",
+      "all resistances 30 % lower"
+    ],
+    "c8_A_low": [
+      "plug flow in place of the mixed channel",
+      "lower end of the plateau 5e-5 m/s",
+      "all resistances 30 % lower"
+    ],
+    "c8_M_low": [
+      "plug flow in place of the mixed channel"
+    ],
+    "c8_M_high": [
+      "plug flow in place of the mixed channel",
+      "1e-4 m/s in every mixed description"
+    ],
+    "step_A": [
+      "plug flow in place of the mixed channel",
+      "all resistances 30 % lower",
+      "step from 75 to 80 V"
+    ],
+    "step_A_low": [
+      "plug flow in place of the mixed channel",
+      "lower end of the plateau 5e-5 m/s",
+      "all resistances 30 % lower",
+      "step from 75 to 80 V"
+    ],
+    "step_M_low": [
+      "plug flow in place of the mixed channel",
+      "step from 75 to 80 V"
+    ],
+    "step_M_high": [
+      "plug flow in place of the mixed channel",
+      "1e-4 m/s in every mixed description",
+      "step from 75 to 80 V"
+    ],
+    "step_B": [
+      "all resistances 30 % lower",
+      "plug flow with the printed $k_m$",
+      "step from 75 to 80 V"
+    ],
+    "step_F": [
+      "all resistances 30 % lower",
+      "step from 75 to 80 V"
+    ],
+    "step_G": [
+      "all resistances 30 % lower",
+      "1e-4 m/s in every mixed description",
+      "step from 75 to 80 V"
+    ],
+    "step_E": [
+      "all resistances 30 % lower",
+      "step from 75 to 80 V"
+    ],
+    "c3_mixed": [
+      "lower end of the plateau 5e-5 m/s"
+    ],
+    "c3_two": [
+      "lower end of the plateau 5e-5 m/s"
+    ],
+    "c3_plug": [
+      "lower end of the plateau 5e-5 m/s",
+      "all resistances 30 % lower"
+    ],
+    "c4_rises": [
+      "all resistances 30 % lower"
+    ],
+    "c7_A": [
+      "all resistances 30 % lower",
+      "the two coefficients exchanged"
+    ],
+    "c7_low": [
+      "lower end of the plateau 5e-5 m/s",
+      "all resistances 30 % lower",
+      "the two coefficients exchanged",
+      "share taken on the tank water"
+    ],
+    "rms_low": [
+      "all resistances 30 % lower"
+    ],
+    "read_sign_lines": [
+      "all resistances 30 % lower"
+    ],
+    "read_area_run1": [
+      "all resistances 30 % lower"
+    ],
+    "read_plateau_max": [
+      "lower end of the plateau 5e-5 m/s",
+      "all resistances 30 % lower"
+    ],
+    "read_share_low_min": [
+      "lower end of the plateau 5e-5 m/s",
+      "all resistances 30 % lower"
+    ],
+    "read_share_low_max": [
+      "lower end of the plateau 5e-5 m/s",
+      "all resistances 30 % lower"
+    ],
+    "c7_A_end": [
+      "all resistances 30 % lower",
+      "the two coefficients exchanged"
+    ],
+    "c7_A_use": [
+      "all resistances 30 % lower",
+      "the two coefficients exchanged"
+    ],
+    "c7_A_use_end": [
+      "all resistances 30 % lower",
+      "the two coefficients exchanged"
+    ],
+    "c7_A_room": [
+      "all resistances 30 % lower",
+      "the two coefficients exchanged"
+    ],
+    "c7_low_end": [
+      "lower end of the plateau 5e-5 m/s",
+      "all resistances 30 % lower",
+      "the two coefficients exchanged"
+    ],
+    "c7_low_use": [
+      "lower end of the plateau 5e-5 m/s",
+      "all resistances 30 % lower",
+      "the two coefficients exchanged"
+    ],
+    "c7_low_use_end": [
+      "lower end of the plateau 5e-5 m/s",
+      "all resistances 30 % lower",
+      "the two coefficients exchanged"
+    ],
+    "c7_low_time": [
+      "lower end of the plateau 5e-5 m/s",
+      "all resistances 30 % lower",
+      "the two coefficients exchanged"
+    ],
+    "c3_beyond": [
+      "upper end of the plateau 1e-3 m/s",
+      "all resistances 30 % lower"
+    ],
+    "c5_km": [
+      "all resistances 30 % lower",
+      "plug flow with the printed $k_m$",
+      "60 % of the current carries salt"
+    ],
+    "c5_ratio": [
+      "plug flow with the printed $k_m$",
+      "60 % of the current carries salt"
+    ],
+    "c5_rms_high": [
+      "upper end of the plateau 1e-3 m/s",
+      "all resistances 30 % lower",
+      "60 % of the current carries salt"
+    ],
+    "f_rms": [
+      "all resistances 30 % lower",
+      "60 % of the current carries salt"
+    ],
+    "g_rms": [
+      "upper end of the plateau 1e-3 m/s",
+      "all resistances 30 % lower",
+      "60 % of the current carries salt"
+    ],
+    "run3_least": [
+      "upper end of the plateau 1e-3 m/s",
+      "all resistances 30 % lower",
+      "60 % of the current carries salt"
+    ],
+    "c5_rms": [
+      "all resistances 30 % lower",
+      "plug flow with the printed $k_m$",
+      "60 % of the current carries salt"
+    ],
+    "c5_km_times": [
+      "all resistances 30 % lower",
+      "60 % of the current carries salt"
+    ],
+    "c5_share": [
+      "all resistances 30 % lower",
+      "plug flow with the printed $k_m$",
+      "60 % of the current carries salt"
+    ],
+    "e_km": [
+      "60 % of the current carries salt"
+    ],
+    "e_membranes": [
+      "all resistances 30 % lower",
+      "60 % of the current carries salt"
+    ],
+    "e_rms": [
+      "all resistances 30 % lower",
+      "60 % of the current carries salt"
+    ],
+    "e_rms_high": [
+      "60 % of the current carries salt"
+    ],
+    "e_time_run1": [
+      "60 % of the current carries salt"
+    ],
+    "c6_times": [
+      "the pair not refitted",
+      "4e-5 in place of 7e-5 m/s in the pair"
+    ],
+    "c6_rms": [
+      "the pair not refitted",
+      "4e-5 in place of 7e-5 m/s in the pair"
+    ],
+    "c6_current": [
+      "4e-5 in place of 7e-5 m/s in the pair"
+    ],
+    "c6_ratio": [
+      "2e-4 in place of 7e-5 m/s in the pair"
+    ],
+    "c10_A_worst": [
+      "all resistances 30 % lower",
+      "water resistance 20 % higher",
+      "60 % of the current carries salt"
+    ],
+    "c10_B_least": [
+      "plug flow with the printed $k_m$",
+      "water resistance 20 % higher",
+      "60 % of the current carries salt"
+    ],
+    "c11_floor_run1": [
+      "mixed-cell form used as the lower bound",
+      "diluate tank 10 % larger in the bound"
+    ],
+    "c11_worst": [
+      "mixed-cell form used as the lower bound"
+    ],
+    "c18_mixed_min": [
+      "60 % of the current carries salt"
+    ],
+    "c18_plug_min": [
+      "60 % of the current carries salt"
+    ],
+    "c18_any_min": [
+      "60 % of the current carries salt"
+    ],
+    "c11_floor_run2": [
+      "mixed-cell form used as the lower bound",
+      "diluate tank 10 % larger in the bound"
+    ],
+    "c11_floor_run3": [
+      "mixed-cell form used as the lower bound",
+      "diluate tank 10 % larger in the bound"
+    ],
+    "c11_floor_run4": [
+      "mixed-cell form used as the lower bound",
+      "diluate tank 10 % larger in the bound"
+    ],
+    "c11_times_paper": [
+      "mixed-cell form used as the lower bound",
+      "diluate tank 10 % larger in the bound"
+    ],
+    "c11_symbols": [
+      "mixed-cell form used as the lower bound",
+      "diluate tank 10 % larger in the bound"
+    ],
+    "c11_removal": [
+      "diluate tank 10 % larger in the bound"
+    ],
+    "c11_anion": [
+      "mixed-cell form used as the lower bound",
+      "diluate tank 10 % larger in the bound"
+    ],
+    "c18_mixed_184": [
+      "60 % of the current carries salt",
+      "fall of the salt from the last two symbols"
+    ],
+    "c18_mixed_200": [
+      "60 % of the current carries salt",
+      "fall of the salt from the last two symbols"
+    ],
+    "c18_plug_184": [
+      "60 % of the current carries salt",
+      "fall of the salt from the last two symbols"
+    ],
+    "c18_plug_200": [
+      "60 % of the current carries salt",
+      "fall of the salt from the last two symbols"
+    ],
+    "c18_any_184": [
+      "60 % of the current carries salt",
+      "fall of the salt from the last two symbols"
+    ],
+    "c18_any_200": [
+      "60 % of the current carries salt",
+      "fall of the salt from the last two symbols"
+    ],
+    "c18_mixed_low": [
+      "60 % of the current carries salt"
+    ],
+    "c18_plug_low": [
+      "60 % of the current carries salt"
+    ],
+    "c18_any_low": [
+      "60 % of the current carries salt"
+    ],
+    "c18_carried_184": [
+      "60 % of the current carries salt"
+    ],
+    "c18_carried_200": [
+      "60 % of the current carries salt"
+    ],
+    "c18_decay": [
+      "fall of the salt from the last two symbols"
+    ],
+    "rms47_A": [
+      "all resistances 30 % lower"
+    ],
+    "c6_share_low": [
+      "the pair not refitted",
+      "4e-5 in place of 7e-5 m/s in the pair",
+      "2e-4 in place of 7e-5 m/s in the pair"
+    ],
+    "c6_share_high": [
+      "the pair not refitted"
+    ],
+    "c6_rms_low": [
+      "the pair not refitted",
+      "4e-5 in place of 7e-5 m/s in the pair",
+      "2e-4 in place of 7e-5 m/s in the pair"
+    ],
+    "c6_rms_high": [
+      "the pair not refitted"
+    ],
+    "c6_run3_low": [
+      "the pair not refitted",
+      "4e-5 in place of 7e-5 m/s in the pair"
+    ],
+    "c6_run3_high": [
+      "the pair not refitted"
+    ],
+    "c6_membranes_low": [
+      "the pair not refitted",
+      "4e-5 in place of 7e-5 m/s in the pair",
+      "2e-4 in place of 7e-5 m/s in the pair"
+    ],
+    "c6_membranes_high": [
+      "the pair not refitted"
+    ],
+    "c6_spacer_low": [
+      "the pair not refitted",
+      "4e-5 in place of 7e-5 m/s in the pair",
+      "2e-4 in place of 7e-5 m/s in the pair"
+    ],
+    "c6_spacer_high": [
+      "the pair not refitted"
+    ],
+    "rms47_B": [
+      "all resistances 30 % lower",
+      "plug flow with the printed $k_m$"
+    ],
+    "cur_rms_A": [
+      "all resistances 30 % lower",
+      "water resistance 20 % higher",
+      "60 % of the current carries salt"
+    ],
+    "cur_rms_A_low": [
+      "all resistances 30 % lower",
+      "water resistance 20 % higher",
+      "60 % of the current carries salt"
+    ],
+    "cur_rms_M_low": [
+      "the pair not refitted",
+      "4e-5 in place of 7e-5 m/s in the pair",
+      "60 % of the current carries salt"
+    ],
+    "cur_rms_M_high": [
+      "the pair not refitted",
+      "60 % of the current carries salt"
+    ],
+    "cur_rms_B": [
+      "all resistances 30 % lower",
+      "plug flow with the printed $k_m$",
+      "water resistance 20 % higher",
+      "60 % of the current carries salt"
+    ],
+    "cur_rms_E": [
+      "all resistances 30 % lower",
+      "60 % of the current carries salt"
+    ],
+    "cur_rms_F": [
+      "all resistances 30 % lower",
+      "water resistance 20 % higher",
+      "60 % of the current carries salt"
+    ],
+    "cur_rms_G": [
+      "all resistances 30 % lower",
+      "water resistance 20 % higher",
+      "60 % of the current carries salt"
+    ],
+    "cur_top184_A": [
+      "60 % of the current carries salt"
+    ],
+    "cur_top200_A": [
+      "60 % of the current carries salt"
+    ],
+    "cur_top184_A_low": [
+      "60 % of the current carries salt"
+    ],
+    "cur_top200_A_low": [
+      "60 % of the current carries salt"
+    ],
+    "cur_top184_B": [
+      "all resistances 30 % lower",
+      "plug flow with the printed $k_m$",
+      "water resistance 20 % higher",
+      "60 % of the current carries salt"
+    ],
+    "cur_top200_B": [
+      "all resistances 30 % lower",
+      "plug flow with the printed $k_m$",
+      "water resistance 20 % higher",
+      "60 % of the current carries salt"
+    ],
+    "cur_top184_E": [
+      "60 % of the current carries salt"
+    ],
+    "cur_top200_E": [
+      "60 % of the current carries salt"
+    ],
+    "cur_top184_F": [
+      "60 % of the current carries salt"
+    ],
+    "cur_top200_F": [
+      "60 % of the current carries salt"
+    ],
+    "cur_top184_G": [
+      "60 % of the current carries salt"
+    ],
+    "cur_top200_G": [
+      "60 % of the current carries salt"
+    ],
+    "c18_phi_plug": [
+      "all resistances 30 % lower",
+      "plug flow with the printed $k_m$",
+      "water resistance 20 % higher",
+      "60 % of the current carries salt",
+      "fall of the salt from the last two symbols"
+    ],
+    "cur_top184_M_low": [
+      "4e-5 in place of 7e-5 m/s in the pair",
+      "60 % of the current carries salt"
+    ],
+    "cur_top200_M_low": [
+      "4e-5 in place of 7e-5 m/s in the pair",
+      "60 % of the current carries salt"
+    ],
+    "scan_min_share": [
+      "step from 75 to 80 V"
+    ],
+    "slow_min_use": [
+      "step from 75 to 80 V"
+    ],
+    "thin_min_use": [
+      "step from 75 to 80 V"
+    ],
+    "scan_flat": [
+      "step from 75 to 80 V"
+    ],
+    "slow_flat": [
+      "step from 75 to 80 V"
+    ],
+    "thin_flat": [
+      "step from 75 to 80 V"
+    ],
+    "scan_far_rise": [
+      "step from 75 to 80 V"
+    ],
+    "slow_min_share": [
+      "step from 75 to 80 V"
+    ],
+    "thin_min_share": [
+      "step from 75 to 80 V"
+    ],
+    "joint_mixed_53": [
+      "60 % of the current carries salt"
+    ],
+    "joint_mixed_70": [
+      "60 % of the current carries salt"
+    ],
+    "joint_mixed_770": [
+      "60 % of the current carries salt"
+    ],
+    "joint_plug_34": [
+      "60 % of the current carries salt"
+    ],
+    "joint_plug_770": [
+      "60 % of the current carries salt"
+    ],
+    "bound_mixed": [],
+    "bound_plug": [
+      "mixed-cell form used as the lower bound"
+    ],
+    "bound_any": [
+      "mixed-cell form used as the lower bound"
+    ],
+    "slit_75": [
+      "salt diffuses 4 times faster in the open channel",
+      "equal fluxes at the two walls, page's route only"
+    ],
+    "slit_gap": [
+      "salt diffuses 4 times faster in the open channel",
+      "equal fluxes at the two walls, page's route only"
+    ],
+    "slit_50": [
+      "salt diffuses 4 times faster in the open channel",
+      "equal fluxes at the two walls, page's route only"
+    ],
+    "slit_km": [
+      "salt diffuses 4 times faster in the open channel",
+      "equal fluxes at the two walls, page's route only"
+    ],
+    "slit_factor": [
+      "salt diffuses 4 times faster in the open channel",
+      "equal fluxes at the two walls, page's route only"
+    ],
+    "slit_order_75": [
+      "salt diffuses 4 times faster in the open channel"
+    ],
+    "slit_order_50": [
+      "salt diffuses 4 times faster in the open channel"
+    ],
+    "c13_gap": [
+      "20 cells without extrapolation"
+    ],
+    "c14_low": [
+      "order taken of the extrapolated pairs"
+    ],
+    "c14_high": [
+      "order taken of the extrapolated pairs"
+    ],
+    "c14_ref_low": [
+      "order taken of the extrapolated pairs"
+    ],
+    "c14_ref_high": [
+      "order taken of the extrapolated pairs"
+    ],
+    "c14_finest": [
+      "order taken of the extrapolated pairs"
+    ],
+    "c16_high": [
+      "compartments 10 times larger"
+    ],
+    "c16_low": [
+      "compartments 10 times larger"
+    ],
+    "c17_failed": [
+      "three newton iterations allowed"
+    ],
+    "top_gap": [
+      "highest current taken at 80 V"
+    ],
+    "line_time_run1": [
+      "chloride and current axes misread by 5 %"
+    ],
+    "line_time_run2": [
+      "chloride and current axes misread by 5 %"
+    ],
+    "line_time_run3": [
+      "chloride and current axes misread by 5 %"
+    ],
+    "line_time_run4": [
+      "chloride and current axes misread by 5 %"
+    ],
+    "symbol_time_run1": [
+      "chloride and current axes misread by 5 %"
+    ],
+    "symbol_time_run2": [
+      "chloride and current axes misread by 5 %"
+    ],
+    "symbol_time_run3": [
+      "chloride and current axes misread by 5 %"
+    ],
+    "symbol_time_run4": [
+      "chloride and current axes misread by 5 %"
+    ],
+    "salt_per_charge_run1": [
+      "chloride and current axes misread by 5 %"
+    ],
+    "salt_per_charge_run2": [
+      "chloride and current axes misread by 5 %"
+    ],
+    "salt_per_charge_run3": [
+      "chloride and current axes misread by 5 %"
+    ],
+    "salt_per_charge_run4": [
+      "chloride and current axes misread by 5 %"
+    ],
+    "charge_fig5": [
+      "chloride and current axes misread by 5 %"
+    ],
+    "line_concentrate_run4": [
+      "chloride and current axes misread by 5 %"
+    ],
+    "paper_rms": [
+      "chloride and current axes misread by 5 %"
+    ],
+    "surv_none": [
+      "membranes at 0.57 of the printed resistance"
+    ],
+    "surv_km_mem09": [
+      "membranes at 0.57 of the printed resistance"
+    ],
+    "surv_km_mem11": [
+      "membranes at 0.57 of the printed resistance"
+    ],
+    "surv_rms_mem09": [
+      "membranes at 0.57 of the printed resistance"
+    ],
+    "surv_rms_mem11": [
+      "membranes at 0.57 of the printed resistance"
+    ],
+    "surv_rms_spacer113": [
+      "membranes at 0.57 of the printed resistance"
+    ],
+    "surv_rms_back19": [
+      "membranes at 0.57 of the printed resistance"
+    ],
+    "surv_rms_phi086": [
+      "membranes at 0.57 of the printed resistance"
+    ]
+  },
+  "rows": {
+    "defined": 27,
+    "recorded": 27
+  },
+  "rows_nan": {
+    "c9_steep_min": [
+      "step from 75 to 80 V"
+    ],
+    "c9_steep_max": [
+      "step from 75 to 80 V"
+    ]
+  }
+}

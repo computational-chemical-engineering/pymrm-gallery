@@ -1,0 +1,55 @@
+dataset_id: ortiz2005-fig6-chloride
+title: 'Fig. 6 of Ortiz et al. (2005): chloride in the diluate and concentrate tanks against time, four runs, measured symbols and drawn model lines'
+status: complete
+source:
+  authors:
+  - Ortiz, J. M.
+  - Sotoca, J. A.
+  - Expósito, E.
+  - Gallud, F.
+  - García-García, V.
+  - Montiel, V.
+  - Aldaz, A.
+  year: 2005
+  title: 'Brackish water desalination by electrodialysis: batch recirculation operation modeling'
+  container: Journal of Membrane Science 252, 65-75
+  doi: 10.1016/j.memsci.2004.11.021
+  access: Publisher PDF held outside the repository, lawful access. No PDF and no page image is stored in this repository.
+  licence: all rights reserved (facts extracted; no figure or page image is reproduced)
+acquisition:
+  resolution: "600 dpi one-bit bitmap; about 2.7 ppm and 0.0009 h per pixel"
+  method: digitised
+  figure: Fig. 6 (a) to (d), journal page 72 (PDF page 8)
+  tool: poppler pdfimages (embedded 600 dpi one-bit bitmap, 4190 x 4293 px) and the script h114_data/digitise_ortiz.py (numpy, scipy.ndimage; kept in the working notes, not in this repository)
+  procedure: Axes by a least-squares line through all tick centres (largest misfit 0.0016 h and 2.0 ppm). Symbols as the centre of the bounding box of the
+    blob left by an erosion with 17 x 17 px (symbols are 25 px = 67 ppm high). Drawn lines followed column by column from the right end; columns next to a symbol skipped.
+    No model value used.
+  operator: Claude Opus 5.6 (assisted)
+  date: '2026-12-26'
+  estimated_error: 3 ppm and 0.002 h for a symbol centre; 3 ppm for the lines
+  completeness: 'The symbols named here are in ortiz2005-edge-symbols.csv. Symbols at t = 0 are half hidden by the axis and are not in the file; read separately from the ink next to the axis: run 1 1203 (both tanks), run 2 1180 (both),
+    run 3 1137 (diluate) and 709 (concentrate), run 4 1066 (diluate) and 1145 (concentrate), +-5 ppm. The last diluate symbol of run 4 (3.0 h, 27 ppm) touches the axis and is not in this file.
+    The drawn line of the diluate of run 3 is unsafe before 0.13 h, where the two lines cross.'
+conditions: 'Runs 1 to 4: 80, 60, 40 and 80 V; 0.75, 0.75, 0.75 and 0.50 m3/h in both streams; diluate tank 0.3 m3, concentrate tank 0.1 m3. ppm is mg chloride per litre.'
+columns:
+- name: run
+  unit: '-'
+  description: experiment number of the paper
+- name: stream
+  unit: '-'
+  description: diluate or concentrate (tank)
+- name: series
+  unit: '-'
+  description: measured (symbol) or drawn_line (model curve of the paper)
+- name: time_h
+  unit: h
+  description: time
+- name: chloride_ppm
+  unit: ppm
+  description: chloride concentration in the tank
+- name: width_px
+  unit: px
+  description: width of the symbol, empty for lines
+- name: height_px
+  unit: px
+  description: height of the symbol, empty for lines

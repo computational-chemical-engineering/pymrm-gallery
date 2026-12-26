@@ -1,0 +1,36 @@
+dataset_id: ortiz2005-edge-symbols
+title: 'Symbols of Figs. 5 and 6 of Ortiz et al. (2005) that lie on an axis or are cut by the frame'
+status: complete
+source:
+  authors:
+  - Ortiz, J. M.
+  - Sotoca, J. A.
+  - Expósito, E.
+  - Gallud, F.
+  - García-García, V.
+  - Montiel, V.
+  - Aldaz, A.
+  year: 2005
+  title: 'Brackish water desalination by electrodialysis: batch recirculation operation modeling'
+  container: Journal of Membrane Science 252, 65-75
+  doi: 10.1016/j.memsci.2004.11.021
+  access: Publisher PDF held outside the repository, lawful access. No PDF and no page image is stored in this repository.
+  licence: all rights reserved (facts extracted; no figure or page image is reproduced)
+acquisition:
+  method: digitised
+  resolution: "600 dpi one-bit bitmap, as for ortiz2005-fig5-current.csv and ortiz2005-fig6-chloride.csv"
+  figure: Fig. 5, journal page 71 (PDF page 7) and Fig. 6 (a) to (d), journal page 72 (PDF page 8)
+  tool: the visible ink of each symbol next to the axis, on the axis calibration of the other two files
+  procedure: Read one by one, because the symbols merge with an axis or are cut by the frame. The script for the free symbols skips them. No model value used.
+  operator: Claude Opus 5.6 (assisted)
+  date: '2026-12-26'
+  estimated_error: 5 ppm for the starting waters and for the last symbol of run 4; 0.05 mA/cm2 for the current at t = 0 and 0.02 mA/cm2 at 2.0 h
+  completeness: all symbols of Figs. 5 and 6 that are not in the other two files, except the concentrate at 3.0 h of run 4, which is in the file of Fig. 6
+conditions: 'Runs 1 to 4 as in ortiz2005-table2.csv. ppm is mg chloride per litre in the tank.'
+columns:
+- {name: figure, unit: '-', description: panel of the paper}
+- {name: run, unit: '-', description: experiment number of the paper}
+- {name: stream, unit: '-', description: 'diluate or concentrate (tank), or current'}
+- {name: time_h, unit: h, description: time}
+- {name: value, unit: 'see column unit', description: chloride concentration or current density}
+- {name: unit, unit: '-', description: unit of the value}

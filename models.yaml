@@ -8159,6 +8159,32 @@ models:
     data: {tier: 6, method: digitised, status: complete}
     related: [H1.4, H1.6, H1.15, D3.8, C2.2, I1.9]
 
+  - id: H1.14
+    slug: ortiz-brackish-water-electrodialysis
+    title: "Ortiz et al. (2005): the batch times of their electrodialysis stack give a lower bound for the mass transfer coefficient, not its value"
+    description: >
+      Batch desalination of brackish water in an electrodialysis stack of 80 cell pairs, with four measured runs.
+      The model of the paper takes each channel as mixed and fits a mass transfer coefficient. Rebuilt here, the
+      batch times hardly depend on it above 1e-4 m/s, so they give a lower bound and not a value, while the computed
+      distance to the limiting current changes in proportion to it. The page derives that lower bound in closed form
+      from a batch time, raises it with the measured current, compares mixed channels with plug flow, and shows what
+      a voltage step can and cannot tell.
+    section: H
+    status: planned
+    tier: T2
+    priority: P2
+    structures: [S1, S2, S10]
+    phases: [liquid]
+    reference:
+      authors: ["Ortiz, J. M.", "Sotoca, J. A.", "Expósito, E.", "Gallud, F.", "García-García, V.", "Montiel, V.", "Aldaz, A."]
+      year: 2005
+      container: "Journal of Membrane Science 252, 65-75"
+      doi: 10.1016/j.memsci.2004.11.021
+    predicts: [salt concentration and current of a batch electrodialysis run, batch time at another voltage, share of the limiting current, lower bound of the mass transfer coefficient from a batch time]
+    pymrm_api: [construct_convflux_upwind, construct_grad, construct_div, NumJac, newton, checks.observed_orders]
+    data: {tier: 4, method: digitised, status: complete}
+    related: [H2.2, H1.3, J3.26, A2.4, J3.21, J3.52]
+
   - id: H1.15
     slug: cechetto-ammonia-membrane-reactor
     title: "Cechetto et al. (2021): hydrogen recovery from ammonia in a Pd-Ag membrane reactor, against the limit set by the pressure ratio"
