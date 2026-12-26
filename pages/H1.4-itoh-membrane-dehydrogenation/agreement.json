@@ -398,6 +398,16 @@
       "value": 0.08121364225584204,
       "rtol": 0.001
     },
+    "fig4_vanthoff_excess_min": {
+      "kind": "value",
+      "value": 0.012902600891999794,
+      "rtol": 0.001
+    },
+    "fig4_vanthoff_excess_max": {
+      "kind": "value",
+      "value": 0.04157427736440966,
+      "rtol": 0.001
+    },
     "equilibrium_limit_X": {
       "kind": "value",
       "value": 0.18699999999999972,
@@ -834,6 +844,12 @@
     "fig4_vanthoff_shortfall_max": [
       "0.08"
     ],
+    "fig4_vanthoff_excess_min": [
+      "0.01"
+    ],
+    "fig4_vanthoff_excess_max": [
+      "0.04"
+    ],
     "itoh1990_max_absdiff": [
       "0.01"
     ]
@@ -1054,6 +1070,12 @@
       "permeance alpha_H / 1000"
     ],
     "fig4_vanthoff_shortfall_max": [
+      "permeance alpha_H / 1000"
+    ],
+    "fig4_vanthoff_excess_min": [
+      "permeance alpha_H / 1000"
+    ],
+    "fig4_vanthoff_excess_max": [
       "permeance alpha_H / 1000"
     ],
     "fig4_marker_top": [

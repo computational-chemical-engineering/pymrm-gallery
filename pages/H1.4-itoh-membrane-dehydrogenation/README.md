@@ -7,8 +7,8 @@ Reproduces Itoh (1987), *A membrane reactor using palladium*, AIChE Journal
   `model.py` (`ItohCase` for the printed constants, the equilibrium closure
   `kp_of_xeq` and its inverse, the pointwise `source` of Eqs. 1 and 7, the
   kinetics-free `ceiling`, the pymrm `MembraneReactor` with its tube and shell
-  channels in a `BlockLayout`, co-current or counter-current, and the
-  independent `conversion_ivp`), tested by `test_model.py`.
+  channels in a `BlockLayout`, co-current or counter-current, and
+  `conversion_ivp`, the same `source` integrated by Radau), tested by `test_model.py`.
 - **Runtime:** about 15 seconds.
 - `data/itoh-1987-stated-values.csv` and its `.meta.yaml`: the stated values
   (tier 2: numbers printed in the paper) with their provenance.
@@ -29,7 +29,7 @@ instead of 0.61 <!-- claim: co_X_8e-6_nz3200 --> at 8e-6 mol/s of purge, and les
 
 ## Validation route
 
-Stated numerical results plus internal identities; eight markers of Figure 4 and
+Stated numerical results plus internal identities; twelve markers of Figure 4 and
 four values of the 1990 paper are read by eye, no figure is digitised:
 
 1. the stated measured conversion at the stated flows, the one measurement
@@ -111,7 +111,10 @@ are written to match it. At the two higher feeds Figure 4's own markers lie belo
 the paper's curves at high purge, and the model lies
 0.03 <!-- claim: fig4_model_minus_marker_min --> to
 0.09 <!-- claim: fig4_model_minus_marker_max --> higher than those markers, read by eye;
-at the feed of the stated run the model agrees with Figure 4's markers to about the reading error from the second purge rate of that feed upwards. The page compares some, not all, of the figure's markers. The counter-current comparison in
+at the feed of the stated run the model lies
+0.03 <!-- claim: fig4_low_purge_max_absdiff --> below the marker at the first purge rate, on its
+ceiling, and agrees with the four others to about the reading error. The page compares twelve of
+the figure's fifteen markers. The counter-current comparison in
 "What pymrm adds" repeats the one of Itoh, Shindo and Haraya (1990) at the flows of
 the 1987 experiment. It is computed on a fine grid (n_z = 3200, ladder shown to
 6400) with its hydrogen closure reported; its observed order is still rising toward
@@ -135,18 +138,22 @@ GALLERY_OFFLINE=1 python -m pytest -q pages/H1.4-itoh-membrane-dehydrogenation/t
 
 - 2026-12-26: stated "At low purge, where kinetics and permeation resistance shape the
   curves". At low purge the modelled conversion lies on its fast-permeation ceiling
-  or within 0.03 <!-- claim: fig4_low_purge_gap_to_ceiling --> of it, so the three
-  markers of Figure 4 compared there test mainly K_p, and the permeance only from below.
-- 2026-12-26: stated "Figure 4 at low purge speaks against the second". It speaks
-  against each of the three single changes that remove the deviation of `1 - X`
-  (a smaller reconstructed K_p, a smaller α_H, a smaller `k·V_r`), and it prefers the
-  reconstructed K_p to the van 't Hoff value, which gives
+  or within 0.03 <!-- claim: fig4_low_purge_gap_to_ceiling --> of it, so the
+  markers of Figure 4 at the two lower feeds test mainly K_p. At the highest feed half the
+  permeance costs as much conversion as half the K_p.
+- 2026-12-26: stated "Figure 4 at low purge speaks against the second". At low purge
+  it speaks against each of the three single changes that remove the deviation of `1 - X`
+  (a smaller reconstructed K_p, a smaller α_H, a smaller `k·V_r`). For K_p the five markers
+  at higher purge point the other way. The figure does not decide between the reconstructed
+  K_p and the van 't Hoff value, which gives
   0.04 <!-- claim: fig4_vanthoff_shortfall_min --> to
-  0.08 <!-- claim: fig4_vanthoff_shortfall_max --> less than the three markers.
+  0.08 <!-- claim: fig4_vanthoff_shortfall_max --> less than the three low-purge markers and
+  0.01 <!-- claim: fig4_vanthoff_excess_min --> to
+  0.04 <!-- claim: fig4_vanthoff_excess_max --> more than the five others.
 - 2026-12-26: stated "the stated value is where the model does best". At the feed of the
   stated run the model agrees with the figure's markers to about the reading error from
-  the second purge rate of that feed upwards, and the page compares some, not all, of
-  the figure's markers.
+  the second purge rate of that feed upwards, and the page compares twelve of
+  the figure's fifteen markers.
 - 2026-12-26: stated "27 orders out whichever way the conversion is applied". With the
   printed unit the printed K_P is 27 <!-- claim: Kp_printed_vs_needed_decades -->
   orders too large; read as atm³ it is 42 <!-- claim: Kp_atm3_reading_decades -->.
@@ -166,8 +173,8 @@ GALLERY_OFFLINE=1 python -m pytest -q pages/H1.4-itoh-membrane-dehydrogenation/t
 - 2026-12-26: stated "branch-based guards leave kinks that stall damped Newton". A cut-off
   on the hydrogen partial pressure also converged at the stated run; what fails is the
   printed form at the inlet, which is infinite over infinite.
-- 2026-12-26: stated "Near-complete conversion puts the solution on an equilibrium plateau".
-  Monotone damping with bounds carries a solve to conversions very close to 1, not past
+- 2026-12-26: recommended monotone damping with bounds for near-complete conversion
+  without its limit. It carries a solve to conversions very close to 1, not past
   the point where the cyclohexane runs out inside the reactor: there `solve` raises, in
   either flow arrangement.
 - 2026-12-22: stated "The comparison establishes that the reactor reached its

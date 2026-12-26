@@ -344,15 +344,15 @@ X_BAND = (X_MEASURED - 0.0005, X_MEASURED + 0.0005)   # three printed digits
 # and entropies (NIST WebBook values, constant-$\Delta H$ approximation) checks
 # the reconstruction's magnitude independently.
 #
-# The table also localises the corruption. The printed *prefactor* is of the
+# The table also shows which part of the expression disagrees. The printed *prefactor* is of the
 # right thermodynamic family, $\exp(\Delta S^\circ/R) = 9.0\times10^{33}$ Pa³
 # against the printed $4.89\times10^{35}$, a factor 54, whereas the printed
 # *argument* has the wrong sign and makes $K_p$ 27 orders of magnitude too large. Repairing only the
 # argument, i.e. asking what slope makes the printed prefactor reproduce the
 # paper's own $x_{eq}$, gives $-26{,}484$ K, within 7 % of the van 't Hoff slope
-# $-\Delta H^\circ/R = -24{,}814$ K. That is the most economical diagnosis: one
-# number was mangled in typesetting, and repairing only that number reproduces
-# both the paper's own equilibrium conversion and standard thermodynamics. The 1988
+# $-\Delta H^\circ/R = -24{,}814$ K. Changing only the argument
+# therefore reproduces both the paper's own equilibrium conversion and standard
+# thermodynamics. The 1988
 # paper prints this expression with the argument $-26490$ K, 6 K from the repair; the
 # last row of the table below evaluates it and gives $x_{eq}$ = 0.186. The page keeps the reconstruction from the
 # 1987 paper's own $x_{eq}$, 1.2 % higher in $K_p$, which moves the headline
@@ -625,7 +625,7 @@ FIG4_HIGH = {(0.80e-6, 5.2e-5): (0.78, 0.83), (0.80e-6, 9.1e-5): (0.89, 0.94),
 FIG4_LOW = {(0.29e-6, 1.2e-5): 0.75, (0.80e-6, 3.2e-5): 0.70, (1.64e-6, 5.2e-5): 0.62}
 FIG4_TOP = (1.64e-6, 11.8e-5)            # highest feed, highest purge
 # The four other markers of the 0.29e-6 feed (the feed of the stated run), read the same way;
-# the figure carries 15 markers in all (five at each feed), the page compares eight of them.
+# the figure carries 15 markers in all (five at each feed), the page compares twelve of them.
 FIG4_SAME_FEED = {(0.29e-6, v): m for v, m in ((3.2e-5, 0.94), (5.1e-5, 0.98), (9.1e-5, 0.99), (11.8e-5, 1.00))}
 FIG4_N_MARKERS = 15
 
@@ -726,6 +726,11 @@ def low_shortfall(case):
     return np.array(list(FIG4_LOW.values())) - fig4_model(FIG4_LOW, case)
 
 
+def high_excess(case):
+    """Model minus marker at the five markers at higher purge (positive: model too high)."""
+    return fig4_model(FIG4_HIGH, case) - np.array(list(FIG4_HIGH.values()))[:, 0]
+
+
 def fig4_single_changes(case=CASE):
     """Marker minus model at the three low-purge markers of Figure 4 under single changes.
 
@@ -745,6 +750,12 @@ def fig4_single_changes(case=CASE):
 
 
 K_FACTOR, SHORT = fig4_single_changes()
+EXCESS_VH = high_excess(replace(CASE, K_p=K_P_VH))
+EXCESS_KP = high_excess(replace(CASE, K_p=CASE.K_p * KP_BAND[1]))
+# what halving one constant costs at the highest feed (at low purge)
+U_TOP = max(FIG4_LOW)
+HALF_TOP = {n: fig4_model([U_TOP])[0] - fig4_model([U_TOP], c)[0] for n, c in {
+    "alpha": replace(CASE, alpha_H=CASE.alpha_H / 2), "Kp": replace(CASE, K_p=CASE.K_p / 2)}.items()}
 X_SAME_FEED = fig4_model(FIG4_SAME_FEED)
 SAME_FEED_DEV = np.abs(X_SAME_FEED - np.array(list(FIG4_SAME_FEED.values()))).max()
 lines = ["1. the measured conversion, and exactly how much it can resolve",
@@ -775,9 +786,10 @@ lines += [f"\n   alpha_H over a factor 33: X moves by below 1e-8 (here {SENS_ALP
           "   If the reactor is taken to be on its ceiling, the three printed digits",
           f"   ask for {KP_BAND[0]:.2f} to {KP_BAND[2]:.2f} times the reconstructed K_p; the van 't Hoff "
           f"value ({K_P_VH / K_P:.2f})",
-          "   lies inside that band and the reconstruction does not. Figure 4 at low purge",
-          f"   prefers the reconstruction: the van 't Hoff value gives {SHORT['vh'][0]:.2f} to "
-          f"{SHORT['vh'][1]:.2f} less than its three markers.\n",
+          "   lies inside that band and the reconstruction does not. Figure 4 does not decide",
+          f"   between them: the van 't Hoff value gives {SHORT['vh'][0]:.2f} to "
+          f"{SHORT['vh'][1]:.2f} less than its three low-purge",
+          f"   markers and {EXCESS_VH.min():.2f} to {EXCESS_VH.max():.2f} more than the five at higher purge.\n",
           "   Two further honesty points on the same number:",
           "   (a) on the quantity that actually varies, the unconverted fraction:",
           f"       1 - X measured {1 - X_MEASURED:.4f}, model {HL['unconv']:.5f}, "
@@ -1163,19 +1175,25 @@ $k V_r$. The measurement cannot decide between them, because $1-X$ is a
 {(1 - X_MEASURED) * 100:.1f} % effect on a conversion quoted to three digits. Figure 4 at
 low purge speaks against all three: at the three markers of the table they give
 {span('Kp')}, {span('alpha')} and {span('k')} less conversion than the marker, where the printed
-constants with the reconstructed $K_p$ stay within {F4['low_dev']:.2f}. If the reactor is on its
-ceiling, those digits ask for {KP_BAND[0]:.2f} to {KP_BAND[2]:.2f} times the reconstructed $K_p$,
-and the van 't Hoff value lies inside that band. Figure 4 at low purge prefers the
-reconstruction: the van 't Hoff value gives {span('vh')} less than its three markers.
+constants with the reconstructed $K_p$ stay within {F4['low_dev']:.2f}. For $K_p$ the five
+markers at higher purge point the other way: {KP_BAND[1]:.2f} times the reconstruction stays within
+{np.abs(EXCESS_KP).max():.2f} of them, and the reconstruction lies {F4['excess_min']:.2f} to
+{F4['excess_max']:.2f} above them. If the reactor is on its ceiling, the three digits of the stated
+conversion ask for {KP_BAND[0]:.2f} to {KP_BAND[2]:.2f} times the reconstructed $K_p$, and the
+van 't Hoff value lies inside that band. Figure 4 does not decide between the two values: the
+van 't Hoff value gives {span('vh')} less than the three low-purge markers and
+{EXCESS_VH.min():.2f} to {EXCESS_VH.max():.2f} more than the five at higher purge.
 
 At the two higher feeds Figure 4's own markers lie below its curves at high purge: read by
 eye, {FIG4_HIGH[FIG4_TOP][0]:.2f} against {F4['top']:.2f} here at {FIG4_TOP[0] * 1e6:.2f}e-6 mol/s
 of feed and {FIG4_TOP[1] * 1e5:.1f}e-5 mol/s of purge. At the feed of the stated run the model
 agrees with Figure 4 to about {SAME_FEED_DEV:.2f} from {min(v for _, v in FIG4_SAME_FEED) * 1e5:.1f}e-5 mol/s
-of purge upwards. The page compares {len(FIG4_HIGH) + len(FIG4_LOW)} of the figure's {FIG4_N_MARKERS}
+of purge upwards; at the first purge rate it lies
+{FIG4_LOW[min(FIG4_LOW)] - F4['low'][list(FIG4_LOW).index(min(FIG4_LOW))]:.2f} below the marker, on its ceiling. The page compares {len(FIG4_HIGH) + len(FIG4_LOW)} of the figure's {FIG4_N_MARKERS}
 markers in the table under *Results* and {len(FIG4_SAME_FEED)} more here. At low purge the modelled
-conversion lies on its fast-permeation ceiling or within {LOW_GAP:.2f} of it, so the three markers
-compared there test mainly $K_p$, and the permeance only from below. The printed permeance limits
+conversion lies on its fast-permeation ceiling or within {LOW_GAP:.2f} of it, so the markers
+at the two lower feeds test mainly $K_p$. At the highest feed half the permeance lowers the modelled
+conversion by {HALF_TOP['alpha']:.2f}, and half the $K_p$ by {HALF_TOP['Kp']:.2f}. The printed permeance limits
 the model most at the highest feed and purge: {F4['top']:.2f} against a ceiling of
 {ceiling(CASE, *FIG4_TOP):.2f}. A digitisation of the figure would be needed to test the constants
 properly."""))
@@ -1288,6 +1306,8 @@ C.value("fig4_alphaH_x0.15_shortfall_max", F4["short_max"], rtol=1e-3)
 C.value("fig4_low_purge_gap_to_ceiling", LOW_GAP, rtol=1e-3)
 C.value("fig4_vanthoff_shortfall_min", SHORT["vh"][0], rtol=1e-3)
 C.value("fig4_vanthoff_shortfall_max", SHORT["vh"][1], rtol=1e-3)
+C.value("fig4_vanthoff_excess_min", EXCESS_VH.min(), rtol=1e-3)
+C.value("fig4_vanthoff_excess_max", EXCESS_VH.max(), rtol=1e-3)
 # checks 3 to 6
 C.value("equilibrium_limit_X", X_EQ_LIMIT, rtol=1e-6)
 C.value("fv_vs_ivp_absdiff_midmap_nz800", abs(E[800][0]), rtol=1e-2)
@@ -1457,6 +1477,9 @@ brk(row, "fig4_low_purge_gap_to_ceiling",
 SH_A = low_shortfall(replace(CASE_A, K_p=K_P_VH))
 brk(row, "fig4_vanthoff_shortfall_min", SH_A.min())
 brk(row, "fig4_vanthoff_shortfall_max", SH_A.max())
+EX_A = high_excess(replace(CASE_A, K_p=K_P_VH))
+brk(row, "fig4_vanthoff_excess_min", EX_A.min())
+brk(row, "fig4_vanthoff_excess_max", EX_A.max())
 brk("the marker of the middle feed read instead", "fig4_marker_top",
     FIG4_HIGH[(UC0_CURVES[1], FIG4_TOP[1])][0])
 EDGE_A = cc_edge(CASE_A)
@@ -1662,6 +1685,7 @@ for lit, name in [
     ("0.03", "fig4_model_minus_marker_min"), ("0.09", "fig4_model_minus_marker_max"),
     ("0.03", "fig4_low_purge_gap_to_ceiling"), ("0.04", "fig4_vanthoff_shortfall_min"),
     ("0.08", "fig4_vanthoff_shortfall_max"),
+    ("0.01", "fig4_vanthoff_excess_min"), ("0.04", "fig4_vanthoff_excess_max"),
     ("0.911", "sens_alphaH_x0.1_X"), ("0.9970", "sens_alphaH_x0.15_X"),
     ("0.984", "sens_kVr_x0.04_X"), ("0.75", "sens_kVr_x0.03_X"),
     ("-1.27 %", "sens_Kp_div10_dev_frac"), ("0.30 %", "sens_Kp_x1e6_dev_frac"),

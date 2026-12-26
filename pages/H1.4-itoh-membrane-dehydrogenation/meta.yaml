@@ -82,11 +82,13 @@ caveats: >
   point where the model sits exactly on its thermodynamic ceiling, so it tests
   Itoh's Langmuir-Hinshelwood kinetics and the Sieverts permeance from one side
   only, and it does not select the reconstructed K_p over the van 't Hoff value
-  (which agrees marginally better; at Figure 4's three low-purge markers the
-  reconstruction is within 0.03 and the van 't Hoff value 0.04 to 0.08 too low). The measurement is quoted
+  (which agrees marginally better). Figure 4's markers, read by eye, do not decide
+  either: at three low-purge markers the reconstruction is within 0.03 and the
+  van 't Hoff value 0.04 to 0.08 too low; at five markers at higher purge they are
+  0.03 to 0.09 and 0.01 to 0.04 too high. The measurement is quoted
   to three digits with no uncertainty, so the deviation is only known to lie
   between 0.08 % and 0.19 %. At low purge the model lies on its ceiling or within 0.03 of it, so the
-  three markers of Figure 4 read by eye there test mainly K_p; the figure is not
+  markers read by eye there at the two lower feeds test mainly K_p; the figure is not
   digitised. K_p is a reconstruction from the paper's own
   equilibrium statement, every input printed. The counter-current comparison is
   checked against published calculations, not against measurements; its
