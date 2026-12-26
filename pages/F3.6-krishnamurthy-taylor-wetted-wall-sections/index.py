@@ -926,31 +926,37 @@ print(f"{sum(c for *_, c in BROKEN)} of {len(BROKEN)} row-claim pairs caught; C1
 
 # %%
 # Two heights for the second bullet, computed with the calls it names.
-def _gap_over_height(zt):
+def _gap_over_height(zt, mean="arithmetic"):
     a = M.Column(p, zt=zt).ode()
-    b = M.Column(p, K=S.k_equal(p), zt=zt).ode()
+    b = M.Column(p, K=S.k_equal(p, mean), zt=zt).ode()
     g = np.max(np.abs(a(np.linspace(M.Z0, zt, 601)) - b(np.linspace(M.Z0, zt, 601))), axis=0)
     return g[-1], g.max()
 
 (_top_a, _max_a), (_top_b, _max_b) = _gap_over_height(0.9), _gap_over_height(8.3)
 display(Markdown(
-    f"For this page's mixture, the gap at the top is {_top_a:.4f} for `zt=0.9` and {_top_b:.4f} for "
-    f"`zt=8.3`, and the largest gap over the height is {_max_a:.4f} and {_max_b:.4f}."))
+    f"For this page's mixture, the largest difference in any mole fraction between the two columns is, at the top, "
+    f"{_top_a:.4f} for `zt=0.9` and {_top_b:.4f} for `zt=8.3`, and over the whole height {_max_a:.4f} and {_max_b:.4f}."))
+claims.value("reuse_gap_max_8p3", _max_b, rtol=1e-4, note="largest equal-D difference over the height, zt = 8.3 m")
+claims.breaks(R["d23"], "reuse_gap_max_8p3", _gap_over_height(8.3, "D23")[1])
 
 # %% [markdown]
 # - If a call stops with "fixed point did not converge", first pass `ks_kw={"tol": 1e-12}` to `M.Column` or
 #   `S.point_fluxes`, or `tol=1e-12` to `M.flux_ks`: the default of 2e-15 can lie below round-off. If a film
-#   stops again, the iteration itself fails, which can happen for large composition differences with pair
-#   diffusivities that differ by a factor of four or more: use `M.flux_bvp(yb, yi, K)`. `S.eqd_gap` takes no
+#   stops again, the iteration is too slow or does not converge. This can happen for large composition
+#   differences when the largest and the smallest coefficient in `K` differ by a factor of about 2.5 or
+#   more: use `M.flux_bvp(yb, yi, K)`. `S.eqd_gap` takes no
 #   tolerance; use the two `M.Column` calls above instead.
 # - Another column at total reflux: `M.Column(q, K=..., alpha=..., ystart=..., z0=..., zt=...)` takes the
 #   binary coefficients, the volatilities, the start and the heights of bottom and top; flow and
 #   perimeter follow from `G`, `d`, `rho` and `ct`. `sections_pymrm(n, "A")` and `ode()` both run to
 #   `zt`. A column that draws a product needs an operating line in place of $x = y$;
-#   with a liquid-phase resistance the interface compositions become unknowns of the per-section block,
-#   which gains the liquid rate equations (Part I Eq. 28), the equilibrium relations (Eq. 25) and the
-#   sums (Eq. 26). With a volatility that depends on composition and no liquid-phase resistance, set
-#   `M.y_eq` to your own function of `x` and `alpha`.
+#   with a liquid-phase resistance the interface compositions and the interface temperature, which sets
+#   the K values, become unknowns of the per-section block: seven for three components. The block gains
+#   the liquid rate equations (Part I Eq. 28, two rows), the equilibrium relations (Eq. 25, three) and the
+#   sums (Eq. 26, two). With relative volatilities, as in `M.y_eq`, the temperature and the sum of the
+#   vapour fractions drop out: six unknowns, six rows. With a volatility that depends on composition and no liquid-phase resistance, set
+#   `M.y_eq` to your own function of `x` and `alpha`. `x` has the components on its last axis
+#   (`x[..., 0]` is component 1); the result must sum to one.
 # - Section rules: reading A is the midpoint rule; use it when the sections are a discretisation
 #   of a continuous contactor, not for a tray. On the constructed column, B and L give first-order convergence at the top.
 # - Related pages: `A4.8` (Stefan tube film, $N_3 = 0$), `A4.9` (Duncan and Toor, ternary

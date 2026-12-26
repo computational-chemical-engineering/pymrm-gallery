@@ -510,6 +510,12 @@
       "margin": 0.0006402020253553822,
       "min_margin": 0.0001,
       "note": "model and KT predicted increments farther than the read error from the measured ones"
+    },
+    "reuse_gap_max_8p3": {
+      "kind": "value",
+      "value": 0.003994927366498979,
+      "rtol": 0.0001,
+      "note": "largest equal-D difference over the height, zt = 8.3 m"
     }
   },
   "quoted": {
@@ -747,6 +753,9 @@
     ],
     "c12_n_outside_meas": [
       "Fig. 3: the predicted series read where the measured is meant"
+    ],
+    "reuse_gap_max_8p3": [
+      "single diffusivity = D23 for all pairs"
     ]
   },
   "rows": {

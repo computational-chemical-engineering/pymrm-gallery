@@ -93,7 +93,9 @@ def point_fluxes(p, ks_kw=None, K_ks=None):
 
     The binary coefficients come from the Gilliland-Sherwood correlation with the tube diameter
     ``d``, which Part II (p. 459) uses for its wetted-wall columns and replaces by another
-    correlation for trays; pass your own matrix as ``K_ks`` for another apparatus.
+    correlation for trays. ``K_ks`` replaces them in the KS flux only; the linearized and TSP
+    fluxes keep the correlation. For another apparatus call ``M.flux_ks`` and ``M.flux_lin``
+    with your own matrix.
     """
     yb, yi = M.y_bulk(p), M.y_interface(p)
     K = M.kappa_matrix(p)
