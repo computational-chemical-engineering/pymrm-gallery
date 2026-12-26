@@ -5,7 +5,7 @@
     "pymrm": "3.4.1",
     "numpy": "2.5.4",
     "scipy": "1.18.1",
-    "openblas_coretype": "default",
+    "openblas_coretype": "Haswell",
     "threads": "1"
   },
   "metrics": {
@@ -353,9 +353,23 @@
     },
     "c26_short_300s": {
       "kind": "value",
-      "value": 6.8961441596832485,
+      "value": 6.896144159683253,
       "rtol": 0.02,
       "note": "%, balance shorter than the cell after 300 s of charge"
+    },
+    "c26_gap_s_300": {
+      "kind": "value",
+      "value": 11.439860424922017,
+      "rtol": 0.02,
+      "unit": "s",
+      "note": "cell minus balance to 0.6 V after 300 s of charge"
+    },
+    "c26_gap_s_2017": {
+      "kind": "value",
+      "value": 11.373102286290077,
+      "rtol": 0.02,
+      "unit": "s",
+      "note": "cell minus balance to 0.6 V after 2017 s of charge"
     },
     "c27_charge_only_1": {
       "kind": "value",
@@ -872,11 +886,7 @@
       "rtol": 0.02
     }
   },
-  "quoted": {
-    "c26_short_300s": [
-      "7"
-    ]
-  },
+  "quoted": {},
   "breaks": {
     "c1_soc_gap": [
       "tank at eps omega, electrode at omega",
@@ -995,7 +1005,14 @@
       "10 A where 20 A is meant"
     ],
     "c26_short_300s": [
-      "charge of 600 s where 300 s is meant"
+      "charge of 600 s where 300 s is meant",
+      "proton diffusivity 9.31e-9 m2/s where 1.4e-9 is meant, short charges"
+    ],
+    "c26_gap_s_300": [
+      "proton diffusivity 9.31e-9 m2/s where 1.4e-9 is meant, short charges"
+    ],
+    "c26_gap_s_2017": [
+      "proton diffusivity 9.31e-9 m2/s where 1.4e-9 is meant, short charges"
     ],
     "c27_charge_only_1": [
       "rest counted as charge in the drawn charge times"
@@ -1320,7 +1337,7 @@
     ]
   },
   "rows": {
-    "defined": 49,
-    "recorded": 49
+    "defined": 50,
+    "recorded": 50
   }
 }

@@ -2191,3 +2191,7 @@
   metric: re_freestream_worst_Nu_pct
   date: 2026-12-26
   reason: "corrected value: the free-stream Reynolds number is the film value times (T_air/T_ref)^n, not divided by it; the largest change is 5.04 %, not 5.41 %"
+- page: J3.10
+  metric: c26_short_300s
+  date: 2026-12-26
+  reason: "the sentence with the literal 7 % is gone: Reuse now writes this share by code from the same value, and the README tags it as 6.9; the value and its tolerance are unchanged"
