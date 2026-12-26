@@ -76,8 +76,8 @@ Markham & Benton, Lewis et al., and Bering & Serpenskii.
    the equal-capacity closed form; the extended-Langmuir curl and its
    vanishing at $m_1 = m_2$. Found on the way: **eq. (11) is printed without
    the `+` between its two $RT\ln$ terms** (the product form is dimensionally
-   incoherent and provably does not yield eq. (13); the lost `+` is an
-   inference, labelled), and p. 123's "With the pressure $P$ of the mixture
+   incoherent and provably does not yield eq. (13); with a `+` it does, and that
+   a `+` was meant is an inference), and p. 123's "With the pressure $P$ of the mixture
    held constant, Equation (21) becomes" **introduces eq. (21) by its own
    number** where the derivation needs (20). Reported, not repaired.
 2. **The solver is proved against closed forms it never touches.** The page
@@ -182,7 +182,7 @@ $d\ln f_i$ of the fugacities in place of $d\ln(P y_i)$.
   (64.2 % <!-- claim: unequal_m_n1_dilute_limit_dev --> too low). A trace of component 2 on
   the same pair at the same pressure is 51 <!-- claim: trace2_ratio_P10 --> times the IAST amount.
 - 2026-12-23. The page said that the closed-loop integral is zero if and only if the
-  model has a consistent spreading pressure. A nonzero loop proves inconsistency; a
+  model has a consistent spreading pressure. A nonzero loop proves inconsistency for a perfect gas phase; a
   zero loop does not prove consistency, because errors of opposite sign inside the
   rectangle can cancel.
 - 2026-12-23. The page said that a selectivity that depends on composition under IAST measures
@@ -191,8 +191,8 @@ $d\ln f_i$ of the fugacities in place of $d\ln(P y_i)$.
   1.46 <!-- claim: selectivity_capacity_only_ratio_P1 --> apart at $P = 1$.
 - 2026-12-26. The page said that the shortcut gives its large error "times the IAST amount for a trace of the weaker component".
   The component that comes out too high as a trace is the one with the smaller
-  capacity. With the capacities of the model pair exchanged, a trace of the more strongly
-  adsorbed component 1 comes out 11 <!-- claim: trace_exchanged_strong_ratio_P10 --> times the
+  capacity. With the capacities of the model pair exchanged, a trace of component 1,
+  which has the larger affinity, comes out 11 <!-- claim: trace_exchanged_strong_ratio_P10 --> times the
   IAST amount at $P = 10$, and the loop deficit changes sign.
 - 2026-12-26. The page said that "a loop that does not close proves inconsistency" for any
   binary mixture model. The one-form of the loop uses $d\ln(P y_i)$, which is eq. (20) for a
@@ -203,19 +203,21 @@ $d\ln f_i$ of the fugacities in place of $d\ln(P y_i)$.
   isotherm needs no nested solve: integrate the table once to $z(P)$ and interpolate $P$
   as a function of $z$ (`tabulated_pure`, tried in Reuse).
 - 2026-12-26. The page said that eq. (14) "is transcribed and deliberately not exercised". The
-  equation is described and printed nowhere on the page. The page also set the activity
+  page describes the equation but does not print it. The page also set the activity
   coefficient of the adsorbed phase to 1 as part of the perfect gas assumption; the perfect
   gas is $\phi_i = 1$ in eq. (14), and eq. (13) already assumes it and still has $\gamma_i$.
 - 2026-12-26. The page said that "most of this notebook would run with pymrm uninstalled".
-  The model code imports `newton` and `NumJac` and every IAST number needs `iast`.
+  `model.py` imports `newton` and `NumJac`, so the page does not run without pymrm.
 - 2026-12-26. The page said that dropping the Henry anchor "costs 4e-3 in $z$". That is the
-  relative loss for a table that starts at $10^{-3}P$. A table that starts at $10^{-2}P$
+  relative loss for component 1 of pair U at $P = 1$ ($bP = 10$) and a table that starts at
+  $10^{-3}P$. For the same isotherm a table that starts at $10^{-2}P$
   loses 4 % <!-- claim: pi_quadrature_no_anchor_rel_t0_1em2 --> of $z$ and one that starts at $10^{-1}P$ loses
-  29 % <!-- claim: pi_quadrature_no_anchor_rel_t0_1em1 -->, and the Henry segment does not repair a start above the
-  linear range.
+  29 % <!-- claim: pi_quadrature_no_anchor_rel_t0_1em1 -->, and with the Henry segment a smaller error remains, from
+  the curvature of the isotherm below the first point.
 - 2026-12-26. The page said that the Henry segment is "exactly the low-coverage care the paper's conclusions ask for".
   The paper asks for isotherms measured accurately at low coverage, because the integration for
-  spreading pressure is sensitive to that part; it says nothing of an analytic Henry segment.
+  spreading pressure is sensitive to that part. The proportionality at low coverage is used on
+  p. 123 to show that the integral is defined at its lower limit; the analytic segment is this page's.
 - 2026-12-26. The page said "The one alternative on the table". The paper
   presents Arnold's model as an alternative procedure and refers to a complete review.
 - 2026-12-26. The page said "Every number the page states is a registered". Numbers copied from

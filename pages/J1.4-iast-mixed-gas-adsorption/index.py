@@ -151,9 +151,9 @@
 # incoherent (energy²) and §2.1 shows symbolically that equating it with
 # eq. (12) does **not** produce eq. (13), while the sum form produces it
 # exactly. Since (11) is by construction "Substituting Equation (10) into
-# Equation (9)", and both (10) and (9) are printed correctly, the defect is
-# proved from the paper's own equations; the repair (a lost `+`) is an
-# inference, labelled as one.
+# Equation (9)", and both (10) and (9) are printed correctly, this
+# follows from the paper's own equations. With a `+` between the two terms eq. (13)
+# follows; that a `+` was meant is an inference.
 #
 # **The sentence introducing eq. (21) cites eq. (21).** P. 123, verbatim: "With
 # the pressure $P$ of the mixture held constant, Equation (21) becomes", and
@@ -838,7 +838,7 @@ print(f"  the solver at y2 = 1e-6, P = 10, differs from the closed form by {TRAC
 # the same pair with the capacities exchanged: the affinities stay, component 1 keeps b1 but
 # has the smaller capacity, component 2 keeps b2 and has the larger one
 def trace_ratio_exchanged(Pt, m_strong=m2U, m_weak=m1U):
-    """Closed-form n(extended Langmuir)/n(IAST) for a trace of the more strongly adsorbed component 1.
+    """Closed-form n(extended Langmuir)/n(IAST) for a trace of component 1, the one of larger affinity.
 
     Pair U with the capacities exchanged: component 1 has ``b1U`` and capacity ``m_strong``,
     component 2 has ``b2U`` and capacity ``m_weak``. The slopes at ``y1 -> 0`` are those of
@@ -850,7 +850,7 @@ def trace_ratio_exchanged(Pt, m_strong=m2U, m_weak=m1U):
 
 
 def trace_ratio_exchanged_weak(Pt, m_strong=m2U, m_weak=m1U):
-    """The same ratio for a trace of the more weakly adsorbed component 2 of the exchanged pair."""
+    """The same ratio for a trace of component 2 of the exchanged pair, the one of smaller affinity."""
     p_strong, p_weak = langmuir_pure(m_strong, b1U), langmuir_pure(m_weak, b2U)
     slope_iast = Pt/p_weak["Pinv"](p_strong["z"](Pt))*p_strong["n"](Pt)
     return float(m_weak*b2U*Pt/(1 + b1U*Pt)/slope_iast)
@@ -860,7 +860,7 @@ TRACE_SWAP_STRONG, TRACE_SWAP_WEAK = trace_ratio_exchanged(10.0), trace_ratio_ex
 claims.value("trace_exchanged_strong_ratio_P10", TRACE_SWAP_STRONG, rtol=1e-9,
              note="closed form; pair U with the capacities exchanged, trace of the component of larger b")
 print(f"capacities exchanged (m1 = {m2U:g}, b1 = {b1U:g}; m2 = {m1U:g}, b2 = {b2U:g}), P = 10: "
-      f"a trace of component 1, the more strongly adsorbed one, is {TRACE_SWAP_STRONG:.4f} times the IAST amount; "
+      f"a trace of component 1, the one with the larger affinity, is {TRACE_SWAP_STRONG:.4f} times the IAST amount; "
       f"a trace of component 2 is {100*(1 - TRACE_SWAP_WEAK):.1f} % too low "
       f"(the loop deficit of this pair is printed in 7.6)")
 
@@ -1005,7 +1005,7 @@ claims.value("pi_quadrature_no_anchor_rel_t0_1em1", NA_START[1e-1], rtol=1e-3,
 for t0f in (1e-2, 1e-1):
     kept = abs(z_quad(1.0, pU1, 257, t0_frac=t0f)/ZA - 1.0)
     print(f"table starting at {t0f:g} P: rel err {NA_START[t0f]:.3e} without the Henry segment, "
-          f"{kept:.3e} with it (K t0 does not repair a start above the linear range)")
+          f"{kept:.3e} with it (what remains is the curvature of the isotherm below the first point)")
 
 # %% [markdown]
 # ### 7.5 The Gibbs adsorption isotherm along a path, eq. (21) as a solver test
@@ -1450,7 +1450,10 @@ print(f"claims no row fails: {missing or 'none'}")
 #    nested inside the IAST solve. The same works for any fitted isotherm $F_i$ of
 #    eq. (43) without an analytic inverse. A tabulated isotherm does not need it:
 #    integrate the table once to $z(P)$ and interpolate $P$ as a function of $z$
-#    (`tabulated_pure`, tried in Reuse).
+#    (`tabulated_pure`, tried in Reuse). The table must cover $P_i^{\circ}$ of both
+#    components at every state. For the component with the smaller amount adsorbed this
+#    can be far above the mixture pressure: on pair U up to 60 times $P$ at $P = 1$ and
+#    510 times at $P = 10$. `iast` raises when a table is too short.
 # 3. **Refined maxima, closed forms and measured orders where a sweep would
 #    have been wrong.** The §7.2 supremum is a bounded maximisation refined
 #    from a scan (the grid read is 0.7 % low, printed), the dilution limits are
@@ -1485,12 +1488,11 @@ print(f"claims no row fails: {missing or 'none'}")
 #    match** (§2.1, symbolically). With unequal capacities it approaches IAST at low
 #    coverage but is not thermodynamically consistent (§7.6). On pair U at
 #    $P = 10$ its total amount is off by up to 21.5 % (§7.2) and its trace amounts by
-#    more: a trace of component 1 comes out 64 % too low, a trace of component 2, at
+#    more: a trace of component 1 comes out 64 % too low, a trace of component 2 at
 #    51 times the IAST amount (6 times at $P = 1$). The component with the smaller capacity
-#    is the one that comes out too high as a trace, also when it is the more strongly
-#    adsorbed one (§7.2). If you must use it,
+#    is the one that comes out too high as a trace, also when it has the larger affinity (§7.2). If you must use it,
 #    check the capacity ratio and the coverage, and judge it on the trace component,
-#    not on the total. As a correlation it can still fit: Ruthven (1984, p. 107) reports
+#    not on the total. As a correlation it can still fit: Ruthven (1984, pp. 106-107) reports
 #    that Markham and Benton described their O₂–CO data well with it and unequal
 #    capacities, and warns that such a fit cannot be expected to hold over the whole
 #    concentration range and must be extrapolated with caution. For ethylene and carbon dioxide on activated carbon the 1965
@@ -1503,17 +1505,18 @@ print(f"claims no row fails: {missing or 'none'}")
 #    to the wrong value, so no grid refinement will ever surface it.
 # 3. **The low-pressure tail of the pure isotherms is load-bearing.** The
 #    paper's conclusions ask for accurate data at low coverage; §7.4 quantifies it:
-#    dropping the Henry segment below $t_0 = 10^{-3}P$ costs 4e-3 of $z$, below
-#    $10^{-2}P$ 4 % and below $0.1P$ 29 %, while successive refinements
-#    still converge at second order, so refinement looks converged while being
-#    wrong. Measure the Henry
+#    for component 1 of pair U at $P = 1$ ($bP = 10$), dropping the Henry segment
+#    below $t_0 = 10^{-3}P$ costs 4e-3 of $z$, below $10^{-2}P$ 4 % and below $0.1P$
+#    29 %, while successive refinements still converge at second order, so refinement
+#    looks converged while being wrong. For a Langmuir isotherm the loss is
+#    $\ln(1+bt_0)/\ln(1+bP)$, so it grows with $bP$. Measure the Henry
 #    constant, or extrapolate to it explicitly, before integrating eq. (19), and start
 #    the integration inside the linear range. The other end matters too: Ruthven (1984,
 #    pp. 116-117) says the prediction "requires experimental single-component isotherm
 #    data for the less strongly adsorbed species up to pressures exceeding the total
 #    pressure for the binary mixture", and adds that such data are generally easily
 #    obtained. The paper's Fig. 2 runs its methane curve to more than five times the
-#    1 atm of its mixtures. Beyond the data, IAST rests on the fitted equation.
+#    1 atm of its mixtures; mixtures rich in ethane need more. Beyond the data, IAST rests on the fitted equation.
 # 4. **Composition-dependent selectivity means the isotherms are not log P shifts of
 #    each other.** Under IAST, isotherms differing only by a $\log P$ shift give
 #    exactly constant $s_{1,2}$ (§7.8). If your IAST calculation shows composition
