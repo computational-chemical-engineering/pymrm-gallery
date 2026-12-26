@@ -26,16 +26,16 @@
 #
 # **Catalog ID:** `B2.6` · **Structures:** `S12`, `S3` · **Tier:** T1
 #
-# **With the same rate on the fresh catalyst and site constants fitted at that rate, two types of site fit the exit curves of two poisoning runs of benzene hydrogenation on nickel better than a poison front in pellets with one type.**
-# At the printed constants the front, refitted to each run, has at best 4.5 (413 K) and 2.7 (346 K) times the squared misfit of two types.
-# The paper's figures imply a fresh catalyst at 0.5 and 0.7 of the printed rate; there two types with refitted site constants, two constants more, fit better than one uniform type, but with the paper's site constants one type fits better at 413 K.
-# With as many constants as the refitted two types, a front does about as well as they do only at 413 K, in one of two weightings of the curves, and with a fresh pellet slower than the figures imply.
+# **When both models have the same rate on the fresh catalyst (the printed one, or the median one of the paper's figures) and the constants of the two types are fitted at that rate, two types of site fit the exit curves of two poisoning runs of benzene hydrogenation on nickel better than a poison front in pellets with one type.**
+# At the printed constants the front, refitted to each run and with a fresh pellet that benzene diffusion slows, has at best 4.5 (413 K) and 2.7 (346 K) times the squared misfit of two types.
+# The paper's figures imply a fresh catalyst at 0.5 and 0.7 of the printed rate; there two types with refitted site constants (two constants more) fit better than one uniform type, but with the paper's site constants one type fits better at 413 K.
+# With as many constants as the refitted two types, a front does about as well as they do only at 413 K, in one of the two ways used to weight the benzene and the thiophene curve, and with a fresh pellet slower than the figures imply.
 #
 # **Where the question comes from.** Markoš, Brunovská and Ilavský fitted three models to the hydrogenation of benzene on nickel poisoned by
 # thiophene: uniform poisoning, a poisoned shell, and uniform poisoning of two types of sites. They kept the
 # last one. They find the shell model "not as good as" the uniform ones for these pellets (pp. 387-388), and they name the case between the
 # two limits themselves: it is the "real mechanism" of their Fig. 1b (p. 376), sketched but not computed. This
-# page computes it. One pellet model with one type of sites resolves the poison front, contains both limits of that figure (not the shell model with the printed constants, see R3),
+# page computes it. One pellet model with one type of sites resolves the poison front, contains the uniform limit (Fig. 1a) and a sharp shell that is limited by diffusion (the shell model with the printed constants is another case, see R3),
 # and lets benzene diffuse too. Coupled to the reactor of the paper it is scored on the digitised exit curves
 # against the two-type model.
 
@@ -530,7 +530,8 @@ _ft = {(w, t): D0[f"kwfig_front_{w}_{t}"] * D0[f"kwfig_ratio_{w}_{t}"] for w in 
 assert max(_ft["a", 413], _ft["b", 413]) == D0["kwfig_front_two_413"] < 1 < min(_ft["a", 346], _ft["b", 346])
 say("**With the printed site constants a front fits better than two types at 413 K.** At the median fresh rate its lowest score is <<a:.2f>> (weights a) and <<b:.2f>> (weights b) times that of two types, "
     "the product of the front's factor above and the ratio of one uniform type to two types. At 346 K it is <<c:.2f>> and <<d:.2f>> times, so two types fit better there. "
-    "The front has $\\phi_J$ and its fresh pellet is slower than the figures give (next paragraphs); with the same fresh rate and refitted site constants it fits less well (below).",
+    "The front has one constant more ($\\phi_J$), and its fresh pellet is slower than the figures give. With its fresh pellet at the rate of the figures its lowest score at 413 K is <<e:.2f>> (weights a) and <<f:.2f>> (weights b) times that of these two types; with refitted site constants as well, two types fit better in all four cases (below).",
+    **{k: D0[f"matched_{w}_413"] / D0[f"shared_ratio_{w}_413"] * D0[f"kwfig_ratio_{w}_413"] for k, w in (("e", "a"), ("f", "b"))},
     a=_ft["a", 413], b=_ft["b", 413], c=_ft["a", 346], d=_ft["b", 346])
 
 # %%
@@ -713,7 +714,7 @@ SPEC += [(k, "value", V(1e-4)) for k in D0 if k.startswith(("r5_", "thio_", "fre
 SPEC += [(k, "value", V(2e-3)) for k in D0 if k.startswith(("free_", "refit_"))]
 SPEC += [("kwfig_sign_413", "bound", dict(max=1.0, basis=CH, note="one over two types, largest over the fresh rates of the " + DG + " and both weights; one constant refitted in each")),
          ("kwfig_sign_346", "bound", dict(min=1.0, basis=CH, note="the same, smallest over the median and the t = 0 symbol"))]
-SPEC += [("kwfig_front_two_413", "bound", dict(max=1.0, basis=CH, note="front (phi_J from 3 up) over two types at the median fresh rate, printed site constants, 413 K: larger of the two weightings"))]
+SPEC += [("kwfig_front_two_413", "value", dict(rtol=2e-3, note="front (phi_J from 3 up) over two types at the median fresh rate, printed site constants, 413 K: larger of the two weightings"))]
 SPEC += [(f"kwfig_front_b_{t}", "bound", dict(min=1.0, basis=CH, note="phi_J from 3 up over phi_J = 0.5, F_b at the median fresh rate")) for t in (413, 346)]
 SPEC += [(k, "exact", dict(note=DG)) for k in D0 if re.match(r"kwfig_(points|turned)_|fig5_(front_wins|uniform_worse)", k)]
 SPEC += [(k, "bound", dict(min=1.0, basis=CH, note="one type over two types with one refitted gamma and f for both runs, median fresh rate; " + DG))
@@ -797,7 +798,7 @@ print(f"run time (here {time.time() - T_START:.0f} s; " + ", ".join(f"{k} {v:.0f
 # - **For the activity the shell edge is not enough when the reactant is diffusion limited.** The numbers are in the next cell; solve the $W$ equation there as well.
 # - **Another feed history:** the pellet part is unchanged, because only the exposure counts, at constant temperature and without hold-up in the pores. Replace the reactor integral.
 # - **Another main reaction:** change the rate in `Pellet.benzene` and its derivative, and the closed forms of (39) that go with it (`exit_flat`, the activity in `curve_one_site` and `curve_sharp`, `fresh_from_figures`). The start from $u=0$ relies on a concave, increasing rate with a finite slope at zero.
-# - **Fitting such runs:** measure the rate on the fresh catalyst first, because the site constants depend on it. Compare models at an equal number of constants and the same fresh-pellet rate, with one set of site constants for all runs. Scan Da densely when the front is sharp. At a large Da also double the number of exposures until the score stays the same: the breakthrough is then so steep that the default of 96 can miss it.
+# - **Fitting such runs:** measure the rate on the fresh catalyst first, because the site constants depend on it. Compare models at an equal number of constants and the same fresh-pellet rate, with one set of site constants for all runs. Scan Da densely when the front is sharp. At a large Da also double the number of exposures (`n_exposures`) until the score stays the same: the breakthrough is then so steep that the default of 96 can miss it.
 # - **Related pages:** `B3.2` and `B3.4` (the same exposure method for gas-solid reactions), `B3.1` (a sharp front without catalysis), `B1.1` (a pellet with uniform activity), `B2.2` and `B2.3` (deactivation without a pellet interior).
 
 # %%

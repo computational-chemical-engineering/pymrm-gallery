@@ -3948,7 +3948,7 @@ models:
       can replace the second type of site. On the exit curves of two runs, two types fit better
       than a front at the printed rate constants. The paper's figures imply a slower fresh catalyst
       than its table. At that rate two types with refitted site constants fit better than one
-      uniform type, but with the paper's site constants one uniform type fits better at 413 K.
+      uniform type and than a front with the same fresh rate, but with the paper's site constants one uniform type fits better at 413 K.
     section: B
     status: published
     page: pages/B2.6-poison-front-catalyst-pellet/
