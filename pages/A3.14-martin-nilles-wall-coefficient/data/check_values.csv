@@ -126,11 +126,11 @@ ratio_line_fit_10a,0.701254054283,1e-08
 ratio_line_Pe0_Dd10,2.6245569088,1e-09
 ratio_line_Pe0_Dd30,6.41558355485,1e-09
 alphaw_err_q_Dd10_p,-0.15935334873,1e-09
-alphaw_err_T_Dd10_p,-0.299826453453,1e-07
+alphaw_err_T_Dd10_p,-0.235410487171,1e-07
 alphaw_err_q_Dd10_m,0.286219081272,1e-09
-alphaw_err_T_Dd10_m,0.786237324193,1e-07
+alphaw_err_T_Dd10_m,0.625475965015,1e-07
 alphaw_err_q_Dd32.9_p,-0.334696028586,1e-09
-alphaw_err_T_Dd32.9_p,-0.517802295109,1e-07
+alphaw_err_T_Dd32.9_p,-0.473440106259,1e-07
 alphaw_err_q_Dd32.9_m,1.44237930687,1e-09
 NU_needed_T_Dd32.9_m,5.84621917332,1e-09
 Lr_deficit_no_solution_Dd32.9,0.0800815533502,1e-08

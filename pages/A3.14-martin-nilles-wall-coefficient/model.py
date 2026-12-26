@@ -80,8 +80,9 @@ class Config:
         Held fixed in the shifted rows: Tein and Tw, or qw and Tw. C is A with BI (1 - sigma).
     nu_q, nu_T : float
         Core constants of Eqs. 4 and 3.
-    b1 : float
-        The 5 of Eq. 11, Nuw0 = (1.3 + 5 d/D) lbed/lf.
+    b0, b1 : float
+        The 1.3 and the 5 of Eq. 11, Nuw0 = (b0 + b1 d/D) lbed/lf. Every function that uses them
+        reads them here.
     dd_dependent : bool
         Use the CHOSEN form of f(D/d) in Eq. 8, or f = 1.
     share_kind : {'flux', 'temperature'}
@@ -111,6 +112,8 @@ class Config:
     sw : float
         Standard error of the wall temperature in units of the noise of one sensor, in the
         rule with an uncertain wall temperature.
+    gz_line : float
+        GZ of the exact profile that is read as a straight line in :func:`line_misread`.
     """
 
     n: int = 80
@@ -129,6 +132,7 @@ class Config:
     shift_reading: str = "A"
     nu_q: float = NU_Q
     nu_T: float = NU_T
+    b0: float = 1.3
     b1: float = 5.0
     dd_dependent: bool = True
     share_kind: str = "flux"
@@ -145,6 +149,7 @@ class Config:
     power: float = 2.0
     sigma_scale: float = 1.0
     sw: float = 1.0
+    gz_line: float = 10.0
 
 
 C0 = Config()
@@ -253,9 +258,9 @@ def ratio_y(x, GZ, BD, cfg=C0):
 
 
 # --- correlations of the paper ------------------------------------------------------------------
-def bi_d0(Dd, b1=5.0):
-    """BI_D at Pe -> 0 from Eqs. 7, 8 and 11: 1.3 D/d + 5 (lbed cancels)."""
-    return 1.3 * Dd + b1
+def bi_d0(Dd, cfg=C0):
+    """BI_D at Pe -> 0 from Eqs. 7, 8 and 11: b0 D/d + b1 (lbed cancels), b0 and b1 from ``cfg``."""
+    return cfg.b0 * Dd + cfg.b1
 
 
 def f_dd(Dd, dependent=True):
@@ -271,7 +276,7 @@ def lam_ratio(Pe, K, lb=10.0):
 # codehealth: allow params -- the groups of one bed (Eqs. 7, 8, 10, 11)
 def bi_d(Pe, Dd, K, lb=10.0, cfg=C0):
     """BI_D from Eqs. 7, 8, 10 and 11."""
-    nu_w = (1.3 + cfg.b1 / Dd) * lb + 0.19 * Pe**0.75 * cfg.Pr**-0.42
+    nu_w = (cfg.b0 + cfg.b1 / Dd) * lb + 0.19 * Pe**0.75 * cfg.Pr**-0.42
     return nu_w * Dd / lam_ratio(Pe, K, lb)
 
 
@@ -452,12 +457,15 @@ def panel_fit(k, x, T, cfg=C0):
     e1, e2, e3 = (b["FQS"][i] / b["FQS"][0] - 1 for i in cfg.fqs_columns)
     pr = np.diag([b["sG"], b["sB"]])
     printed = spread(pr @ np.array([[1, v["rho"]], [v["rho"], 1]]) @ pr, cfg)
+    rho_p = (e3 - e1 - e2) / 2 / np.sqrt(e1 * e2)
+    sums = shifted_sums(k, x, T, Tein, cfg)
+    o1, o2, o3 = (s / fqs - 1 for s in sums)          # the same linear reading of the page's own sums
     return dict(Tein=Tein, fqs=fqs, fqs_rel=fqs / b["FQS"][0], **v,
                 sG_rel=v["sG"] / b["sG"], sB_rel=v["sB"] / b["sB"],
                 line=1 / line if cfg.exchange else line, printed=printed["ratio"],
-                rho_print=(e3 - e1 - e2) / 2 / np.sqrt(e1 * e2),
+                rho_print=rho_p, rho_linear=(o3 - o1 - o2) / 2 / np.sqrt(o1 * o2),
                 Tein_free=Te2, Tw_free=Tw2, fqs_free=fqs2, sG_free=w["sG"], sB_free=w["sB"],
-                shifted=shifted_sums(k, x, T, Tein, cfg))
+                shifted=sums)
 
 
 def ratio_cov(x, GZ, BD, cfg=C0):
@@ -635,9 +643,33 @@ def study_scope(cfg, data):
     low = one_minimum(lambda t: crossing(x, np.exp(t), cfg), np.log(0.1), np.log(5.0), n_scan=21, xatol=1e-6)
     qw = replace(cfg, held="flux")
     crq = np.array([crossing(x, G, qw) for G in GZs])
-    return dict(c5_qw_low=crq.min(), c5_qw_high=crq.max(), c5_qw_10=crossing(x, 10.0, qw),
+    b9 = BOX["9b"]
+    Lr_line, aw_line, r2_line = line_misread(x, cfg.gz_line, b9["BD"])
+    Lr_9b, aw_9b, _ = line_misread(x, b9["GZ"], b9["BD"])
+    return dict(c5_line_Lr=Lr_line, c5_line_aw=aw_line, line_r2=r2_line, line_Lr_9b=Lr_9b, line_aw_9b=aw_9b,
+                c5_qw_low=crq.min(), c5_qw_high=crq.max(), c5_qw_10=crossing(x, 10.0, qw),
                 c5_qw_20=crossing(x, 20.0, qw), scope=(GZs, cr), c5_low=float(low.fun), c5_low_at=float(np.exp(low.x)), c5_high=cr.max(),
                 c5_cross_10=crossing(x, 10.0, cfg), c5_cross_20=crossing(x, 20.0, cfg))
+
+
+def line_misread(x, GZ, BD):
+    """Relative errors of Lr and aw read from a straight line through an exact profile.
+
+    The exact constant-flux profile (series, no noise) Tw - T in units of qw R/Lr is read as
+    A + B h with h = (1 - x^2)/2; a developed profile has B = 1 and A = 2/BD, so Lr is read as
+    1/B and aw as (2/BD)/A.
+
+    Returns
+    -------
+    tuple of float
+        (Lr read / Lr - 1, aw read / aw - 1, R2 of the line).
+    """
+    h = h_of(x)
+    d = theta_series(1.0, GZ)[0] + 2 / BD - theta_series(x, GZ)
+    A_ = np.c_[h, np.ones_like(h)]
+    B, A = np.linalg.lstsq(A_, d, rcond=None)[0]
+    r2 = 1 - ((d - A_ @ [B, A]) ** 2).sum() / ((d - d.mean()) ** 2).sum()
+    return float(1 / B - 1), float((2 / BD) / A - 1), float(r2)
 
 
 def study_noise(cfg, data, draws=20000, seed=314):
@@ -653,10 +685,10 @@ def study_noise(cfg, data, draws=20000, seed=314):
 
 def study_share(cfg, data):
     """C6: wall share of the resistance at Pe -> 0, developed."""
-    s = {Dd: cfg.nu_q / (cfg.nu_q + bi_d0(Dd, cfg.b1)) for Dd in (3, 10, 30)}
-    sT = {Dd: nu_developed_T(bi_d0(Dd, cfg.b1)) / bi_d0(Dd, cfg.b1) for Dd in (3, 10)}
+    s = {Dd: cfg.nu_q / (cfg.nu_q + bi_d0(Dd, cfg)) for Dd in (3, 10, 30)}
+    sT = {Dd: nu_developed_T(bi_d0(Dd, cfg)) / bi_d0(Dd, cfg) for Dd in (3, 10)}
     return dict(c6_Dd3=s[3], c6_Dd10=s[10], c6_Dd30=s[30], c6_T_Dd3=sT[3], c6_T_Dd10=sT[10],
-                c6_Dd_10pct=(9 * cfg.nu_q - cfg.b1) / 1.3)
+                c6_Dd_10pct=(9 * cfg.nu_q - cfg.b1) / cfg.b0)
 
 
 def curve_rms(curve, Dd, K, cfg=C0):
@@ -698,8 +730,30 @@ def study_pe_cross(cfg, data):
 
 
 def alpha_w_error(Dd, e, cfg=C0, wall="flux"):
-    """Relative error of aw from an exact alpha and Lr (1 + e), at Pe -> 0, developed."""
-    B0 = bi_d0(Dd, cfg.b1)
+    """Relative error of aw from an exact alpha and Lr (1 + e), at Pe -> 0, developed.
+
+    Parameters
+    ----------
+    Dd : float
+        D/d of the bed; BI_D at Pe -> 0 follows from Eq. 11 with b0 and b1 of ``cfg``.
+    e : float
+        Relative error of Lr.
+    cfg : Config
+        Configuration.
+    wall : {'flux', 'temperature'}
+        Developed profile at constant wall flux (default) or constant wall temperature.
+
+    Returns
+    -------
+    float
+        Relative error of aw.
+
+    Raises
+    ------
+    ValueError
+        At constant flux, when no wall coefficient fits the overall coefficient with that Lr.
+    """
+    B0 = bi_d0(Dd, cfg)
     if wall == "flux":
         alpha = 1 / (1 / B0 + 1 / cfg.nu_q)
         gap = 1 / alpha - 1 / (cfg.nu_q * (1 + e))
@@ -708,7 +762,7 @@ def alpha_w_error(Dd, e, cfg=C0, wall="flux"):
                              "is larger than the wall share of the resistance allows")
         return 1 / gap / B0 - 1
     need = nu_developed_T(B0) / (1 + e)
-    return one_root(lambda B: nu_developed_T(B) - need, 1e-3, 1e5) / B0 - 1
+    return (1 + e) * one_root(lambda B: nu_developed_T(B) - need, 1e-3, 1e5) / B0 - 1     # BI_D there holds the given Lr
 
 
 def study_overall(cfg, data):
@@ -719,18 +773,18 @@ def study_overall(cfg, data):
             out[f"c8_q_{t}{s}"] = alpha_w_error(Dd, e, cfg)
             if (t, s) != ("33", "m"):
                 out[f"c8_T_{t}{s}"] = alpha_w_error(Dd, e, cfg, "temperature")
-    nu = nu_developed_T(bi_d0(32.9, cfg.b1))
+    nu = nu_developed_T(bi_d0(32.9, cfg))
     out["c8_needed"] = nu / (1 + cfg.e_minus)
     out["c8_flip"] = 1 - nu / cfg.nu_T
     BD = one_root(lambda B: nu_developed_T(B) / (1 + cfg.e_minus) - cfg.nu_T, 1.0, 1e4)
-    out["c8_Dd_flip"] = (BD - cfg.b1) / 1.3
+    out["c8_Dd_flip"] = (BD - cfg.b1) / cfg.b0
     return out
 
 
 def study_hennecke(cfg, data):
     """C8 with the deviations counted relative to the calculated Lr, and the Pe that restores a solution."""
     Dd = 32.9
-    nu = nu_developed_T(bi_d0(Dd, cfg.b1))
+    nu = nu_developed_T(bi_d0(Dd, cfg))
     rel_lo, rel_hi = 1 / (1 + cfg.e_plus) - 1, 1 / (1 + cfg.e_minus) - 1
     flip = {e: one_root(lambda B: nu_developed_T(B) / (1 + e) - cfg.nu_T, 1.0, 1e4)
             for e in (cfg.e_minus, rel_lo)}
@@ -738,12 +792,12 @@ def study_hennecke(cfg, data):
 
     def pe_back(e):
         """Smallest Pe at which BI_D has dropped to the limit; 0 when Pe -> 0 already has a solution."""
-        if bi_d0(Dd, cfg.b1) <= flip[e]:
+        if bi_d0(Dd, cfg) <= flip[e]:
             return 0.0
         return find_roots(lambda P: bi_d(P, Dd, K, cfg=cfg) - flip[e], 0.1, 1e3, n_scan=60, log=True)["roots"][0]
 
     return dict(c8_rel_lo=rel_lo, c8_rel_hi=rel_hi, c8_needed_rel=nu / (1 + rel_lo),
-                c8_Dd_flip_rel=(flip[rel_lo] - cfg.b1) / 1.3,
+                c8_Dd_flip_rel=(flip[rel_lo] - cfg.b1) / cfg.b0,
                 c8_Pe_back=pe_back(cfg.e_minus), c8_Pe_back_rel=pe_back(rel_lo))
 
 

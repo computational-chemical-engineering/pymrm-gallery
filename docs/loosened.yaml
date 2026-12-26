@@ -2239,3 +2239,7 @@
   metric: feed_gap_psi
   date: 2026-12-26
   reason: "break row renamed, not removed: 'water-flux pressures read 12 psi high' is now 'water-flux pressures 12 psi higher than read', which is the direction that the row computes; same defect, same values"
+- page: A3.14
+  metric: printed_rp_10b
+  date: 2026-12-26
+  reason: "claim withdrawn: the correlation read linearly from steps of 135 and 82 % does not give the correlation (0.49 on the page's own sums, computed 0.998), so the ratio formed with it is no result; rho_linear_10b states that instead"

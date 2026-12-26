@@ -22,7 +22,7 @@ acquisition:
 conditions: >
   Test profile: Abb. 9b, GZ 4.93, BI_D 8.1. Rows on the digitised points (Tin_*, FQS_*, s*_*, refit_*, K_abb8_*,
   rms_abb8_*, Kinf_*) use the CSV files of this page.
-notes: "144 rows; the script's output, unchanged. The page reproduces them with its own series functions, which use the same formulas, so the table guards the transcription; the independent route of the page is the pymrm solution."
+notes: "144 rows; the script's output, unchanged but for the three rows alphaw_err_T_*, computed again on 2026-12-26 (Bessel root by brentq) as the error of alpha_w itself, not of BI_D formed with the given conductivity. The page reproduces them with its own series functions, which use the same formulas, so the table guards the transcription; the independent route of the page is the pymrm solution."
 columns:
   - {name: name, unit: "-", description: "quantity; units as in the row name and the equations"}
   - {name: value, unit: "-", description: "value computed by the second script"}
