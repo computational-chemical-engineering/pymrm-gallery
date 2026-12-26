@@ -172,11 +172,11 @@ def share_elasticities(c, m, sigma, s, n=0.5):
     """``(eps_Q, eps_k, eps_support)`` from the shares of the total drop (E9).
 
     ``c`` film, ``m`` membrane, ``sigma`` support shares; ``s = p_s/p_w`` at the Pd/support
-    interface; ``n`` the membrane exponent. Raises ``ValueError`` for ``s <= 0`` (a vacuum
-    permeate with no support: the interface ratio is then undefined and the support term
-    has no finite limit for ``n < 1``).
+    interface; ``n`` the membrane exponent. Raises ``ValueError`` for ``s < 0``, and for
+    ``s = 0`` when ``n < 1``: the support term has no finite value there. For a vacuum
+    permeate and no support ``eps_Q`` is the value of ``eps_q_bound``.
     """
-    if s <= 0.0:
+    if s < 0.0 or (s == 0.0 and n < 1.0):
         raise ValueError("share_elasticities needs an interface ratio s = p_s/p_w above zero")
     g = n * (1.0 - s) / (1.0 - s ** n) if n != 1.0 else 1.0
     a = (c / m) * g
@@ -308,7 +308,7 @@ def _film_driving(law, y_bulk, y_wall, m_other):
 
 
 # codehealth: allow params -- the two read depletions, the gas and the film law
-def film_law_threshold(D1, D4, y1, m_other, law, q=1.0):
+def film_law_threshold(D1, D4, y1, m_other, law, q=1.0, r_top=1.0):
     """Ratio of the centre H2 partial pressures (4x over 1x) below which the film limits at 4x.
 
     One forward solve per ratio ``r`` of the centre weight fractions (4x over 1x), with the
@@ -317,8 +317,8 @@ def film_law_threshold(D1, D4, y1, m_other, law, q=1.0):
     ``G = Q/(2 sqrt(y_w))`` and ``Q`` the wall flux over ``sqrt(y_w) - sqrt(p_p)``; the
     threshold is ``eps_k = 1/2``. ``y1`` is the H2 mole fraction at the 1x centre, ``m_other``
     the mean molar mass of the rest in g/mol, ``D1``, ``D4`` the depletions in weight
-    fraction (centre to wall), ``law`` one of ``FILM_LAWS``. Only ratios ``r`` up to 1 are
-    searched (no more centre H2 at 4x than at 1x); raises ``ValueError`` unless the
+    fraction (centre to wall), ``law`` one of ``FILM_LAWS``. Only ratios ``r`` up to
+    ``r_top`` are searched (1: no more centre H2 at 4x than at 1x); raises ``ValueError`` unless the
     permeate pressure reaches zero once and ``eps_k = 1/2`` once in that range.
     """
     w1 = _weight_fraction(y1, m_other)
@@ -338,7 +338,7 @@ def film_law_threshold(D1, D4, y1, m_other, law, q=1.0):
         g = f4 / (math.sqrt(a4) - math.sqrt(q) * num / den) / (2.0 * math.sqrt(a4))
         return g / (g - df4)
 
-    r_max = _one_root(lambda r: state(r)[3], 1e-6, 1.0)
+    r_max = _one_root(lambda r: state(r)[3], 1e-6, r_top)
     r = _one_root(lambda r: eps_k(r) - 0.5, 1e-6, r_max * (1.0 - 1e-9))
     return mole(r * w1) / mole(w1)
 

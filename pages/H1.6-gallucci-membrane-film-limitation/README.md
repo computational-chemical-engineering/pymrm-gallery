@@ -17,11 +17,12 @@ from a packed-bed model, does not show a limiting film up to four times the perm
 same film conductance and a permeate H2 pressure that is not lower at the higher permeability,
 the film would limit there at four times the permeability only if the H2 pressure at the centre
 were below about 0.06 <!-- claim: r2_two_ratio_film_2D --> of its value at the lowest
-permeability in a gas with little H2; in a gas with 69 % <!-- claim: r2_two_rich_y1 --> H2 that
-number is anywhere from 0.007 <!-- claim: r2_film_law_pressure --> to
-0.49 <!-- claim: r2_film_law_stagnant_dens -->, depending on the film law. A membrane module
+permeability in a gas with little H2; in an assumed gas with
+69 % <!-- claim: r2_two_rich_y1 --> H2 that number lies between
+0.007 <!-- claim: r2_film_law_pressure --> and 0.49 <!-- claim: r2_film_law_stagnant_dens --> for
+the four film laws tried here (four ways to relate the film flux to the H2 content). A membrane module
 without reaction, solved with pymrm for one feed, shows the ratio of membrane to film conductance
-above which a better film saves more membrane area than a better membrane.
+above which 1 % more film conductance saves more membrane area than 1 % more membrane permeance.
 
 - **Structure:** `S7` (retentate and permeate coupled by the membrane flux), tier T1, data tier
   4 (figure reads and printed numbers; nothing measured is fitted). The page also uses the
@@ -65,16 +66,18 @@ above which a better film saves more membrane area than a better membrane.
   0.047671 <!-- claim: r2_two_ratio_film_q4 --> with a permeate pressure four times higher at 4x;
   for a gas with a H2 mole fraction of 0.69 <!-- claim: r2_two_rich_y1 --> at the 1x centre and a
   mean molar mass of 18 <!-- claim: r2_two_rich_m --> g/mol for the rest (an assumption) the ratio of
-  the H2 partial pressures is 0.007 <!-- claim: r2_film_law_pressure --> with the film law E2 and
-  0.36 <!-- claim: r2_film_law_weight --> with a film flux that follows the weight-fraction difference).
+  the H2 partial pressures is 0.007 <!-- claim: r2_film_law_pressure --> when the film flux follows the H2
+  pressure difference, 0.36 <!-- claim: r2_film_law_weight --> when it follows the weight-fraction difference, and
+  0.087 <!-- claim: r2_film_law_stagnant_conc --> or 0.49 <!-- claim: r2_film_law_stagnant_dens --> when only H2 moves through
+  the film, with the same concentration or the same density times diffusivity).
 - **Area (S3), pymrm module.** At the review's WGS feed (p. 46) with a permeate of pure H2 at
   one bar (assumed), the area elasticity falls to one half, for a recovery of 0.8 <!-- claim: tc_r_star -->, at a conductance ratio of
   1.1403 <!-- claim: r4_beta_half_pymrm --> (pymrm, grid error of the finest-grid value
   0.00056223 <!-- claim: r4_beta_half_pymrm_est -->; quadrature
   1.1403 <!-- claim: r4_beta_half_quad -->); 0.95425 <!-- claim: r4_beta_half_R80_vac --> with a
   vacuum permeate, and across the recoveries of the page's table 1.2546 <!-- claim: r4_beta_half_R50_tc -->
-  at the lowest to 1.0522 <!-- claim: r4_beta_half_R90_tc --> at the highest: above it a better membrane buys less area than a
-  better film. At the feed, with equal conductances, the film takes
+  at the lowest to 1.0522 <!-- claim: r4_beta_half_R90_tc --> at the highest: above it 1 % more membrane
+  permeance saves less area than 1 % more film conductance. At the feed, with equal conductances, the film takes
   0.5033 <!-- claim: r4_share_in --> of the drop while the membrane keeps
   0.59292 <!-- claim: r4_epsQ_in --> of the control: half the drop is not half the control. At equal conductances the area is
   1.7095 <!-- claim: r4_N80_over_mem --> times the membrane-limit area, so neglecting the film does
@@ -123,12 +126,12 @@ above which a better film saves more membrane area than a better membrane.
 
 ## Corrections
 
-- 2026-12-24: "Fig. 15 cannot decide S1 on its own." and, in the finding, "so S1 stays open only through the centre values the" (normalised figure hides them): a halving of the centre H2 was left open as enough for a limiting film. With the same film conductance for both curves, a permeate H2 pressure not lower at 4x and the weight ratio read as the pressure ratio, the film limits at 4x only if the centre H2 there is below 0.058086 <!-- claim: r2_two_ratio_film_2D --> of its 1x value, and the membrane keeps 0.72908 <!-- claim: r2_two_control_half --> of the control at half that value. For a gas with 69 % <!-- claim: r2_two_rich_y1 --> H2 at the 1x centre (rest 18 <!-- claim: r2_two_rich_m --> g/mol, assumed) that ratio of the centre H2 partial pressures lies between 0.007 <!-- claim: r2_film_law_pressure --> and 0.49 <!-- claim: r2_film_law_stagnant_dens -->, depending on the film law.
+- 2026-12-24: "Fig. 15 cannot decide S1 on its own." and, in the finding, "so S1 stays open only through the centre values the" (normalised figure hides them): a halving of the centre H2 was left open as enough for a limiting film. With the same film conductance for both curves, a permeate H2 pressure not lower at 4x and the weight ratio read as the pressure ratio, the film limits at 4x only if the centre H2 there is below 0.058086 <!-- claim: r2_two_ratio_film_2D --> of its 1x value, and the membrane keeps 0.72908 <!-- claim: r2_two_control_half --> of the control at half that value. For a gas with 69 % <!-- claim: r2_two_rich_y1 --> H2 at the 1x centre (rest 18 <!-- claim: r2_two_rich_m --> g/mol, assumed) that ratio of the centre H2 partial pressures lies between 0.007 <!-- claim: r2_film_law_pressure --> and 0.49 <!-- claim: r2_film_law_stagnant_dens --> for the four film laws tried; within the read error of the figure the upper end can lie above one half, so in such a gas a halving can be enough.
 - 2026-12-24: "On the scale of flux elasticity its Fig. 16 decides that with no unprinted number" (models.yaml): Fig. 16 shows a limiting film in the permeation cell with sweep gas it comes from, not in a packed bed.
 - 2026-12-24: "add a reaction source or axial dispersion through the same operators": a reaction changes the flow of the other gases, which the module holds constant, and the module has no gradient operator on the mole fraction for dispersion.
 - 2026-12-24: "compute $\varepsilon_Q$ of E6 (or its bound E9 from a split of the pressure drop), not the share of the drop": the film limits when its elasticity $\varepsilon_k$ exceeds one half; the bound E9 caps the membrane's control only, and the support can take the control.
 - 2026-12-24: "The review prints no permeate pressure": it prints none for Fig. 15; for another Pd module it gives an H2 outlet pressure of 4 bar (p. 47).
 - 2026-12-24: "units $10^{-8}$ times $\mu$m equals $10^{-13}$ times 10": $10^{-8}$ times $\mu$m is $10^{-14}$, that is $10^{-13}$ divided by 10.
 - 2026-12-26: "or about a third of it in a gas with 69 % H2" (opening and finding): the third came from a flux that follows the weight-fraction difference combined with a control that follows the H2 pressure difference. With the same film law for the flux and for the control, in a gas with 69 % <!-- claim: r2_two_rich_y1 --> H2 at the 1x centre (rest 18 <!-- claim: r2_two_rich_m --> g/mol, assumed) the ratio of the centre H2 partial pressures is 0.007 <!-- claim: r2_film_law_pressure --> for the H2 pressure difference, 0.36 <!-- claim: r2_film_law_weight --> for the weight-fraction difference and 0.49 <!-- claim: r2_film_law_stagnant_dens --> for H2 alone moving with the same density times diffusivity.
-- 2026-12-26: "shows the conductance ratio at which the film starts to set the membrane area" (opening and models.yaml): the module gives the ratio of membrane to film conductance at which the area elasticity falls to one half, 1.1403 <!-- claim: r4_beta_half_pymrm --> at the page's feed. Above it a better film saves more membrane area than a better membrane; the film already adds area at smaller ratios.
+- 2026-12-26: "shows the conductance ratio at which the film starts to set the membrane area" (opening and models.yaml): the module gives the ratio of membrane to film conductance at which the area elasticity falls to one half, 1.1403 <!-- claim: r4_beta_half_pymrm --> at the page's feed, for a recovery of 0.8 <!-- claim: tc_r_star --> and a permeate of pure H2 at one bar (assumed). Above it 1 % more film conductance saves more membrane area than 1 % more membrane permeance; the film already adds area at smaller ratios.
 - 2026-12-26: "made the gas film between the catalyst bed and the membrane wall the limiting step for the hydrogen flux" (opening): the review (pp. 54 to 55) speaks of the transport of hydrogen from the bulk of the catalyst bed to the membrane wall and of bed-to-wall mass transfer limitations. The film is this page's model of that transport.

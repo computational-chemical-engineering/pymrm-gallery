@@ -63,20 +63,27 @@ def test_film_laws_hydrogen_rich():
     lean = two_curve_threshold(d1, d4)
     for law in FILM_LAWS:
         assert abs(film_law_threshold(d1, d4, 1e-6, 18.0, law) / lean - 1) < 1e-4
-    got = film_law_threshold(d1, d4, 0.69, 18.0, "pressure")
-    # perturbation route for the pressure law: flux ~ k (p_b - p_w) = Q (sqrt(p_w) - s)
+    # perturbation route: flux = k * driving(p_b, p_w) = Q (sqrt(p_w) - s), k changed by 0.1 %
     w1 = 2 * 0.69 / (2 * 0.69 + 18 * 0.31)
     mole = lambda w: w * 18 / (2 + w * 16)
-    rw = brentq(lambda x: mole(x * w1) / mole(w1) - got, 1e-6, 1.0)
-    b1, a1, b4, a4 = mole(w1), mole(w1 * (1 - d1)), mole(rw * w1), mole(rw * w1 * (1 - d4))
-    c = (b4 - a4) / (b1 - a1)
-    s = (4 * a4 ** 0.5 - c * a1 ** 0.5) / (4 - c)
-    q_ = (b4 - a4) / (a4 ** 0.5 - s)
+    weight = lambda y: 2 * y / (2 * y + 18 * (1 - y))
+    driving = {"pressure": lambda b, a: b - a,
+               "weight": lambda b, a: weight(b) - weight(a),
+               "stagnant_conc": lambda b, a: np.log((1 - a) / (1 - b)),
+               "stagnant_dens": lambda b, a: np.log((1 - weight(a)) / (1 - weight(b)))}
+    assert set(driving) == set(FILM_LAWS)
+    for law, drive in driving.items():
+        got = film_law_threshold(d1, d4, 0.69, 18.0, law)
+        rw = brentq(lambda x: mole(x * w1) / mole(w1) - got, 1e-6, 1.0)
+        b1, a1, b4, a4 = mole(w1), mole(w1 * (1 - d1)), mole(rw * w1), mole(rw * w1 * (1 - d4))
+        c = drive(b4, a4) / drive(b1, a1)
+        s = (4 * a4 ** 0.5 - c * a1 ** 0.5) / (4 - c)
+        q_ = drive(b4, a4) / (a4 ** 0.5 - s)
 
-    def flux(k):
-        a = brentq(lambda p: k * (b4 - p) - q_ * (p ** 0.5 - s), s * s, b4)
-        return q_ * (a ** 0.5 - s)
-    eps = (np.log(flux(1.001)) - np.log(flux(0.999))) / (np.log(1.001) - np.log(0.999))
-    assert abs(eps - 0.5) < 1e-5
+        def flux(k):
+            a = brentq(lambda p: k * drive(b4, p) - q_ * (p ** 0.5 - s), s * s, b4)
+            return q_ * (a ** 0.5 - s)
+        eps = (np.log(flux(1.001)) - np.log(flux(0.999))) / (np.log(1.001) - np.log(0.999))
+        assert abs(eps - 0.5) < 1e-5, law
     with pytest.raises(ValueError):
         share_elasticities(0.8, 0.12, 0.01, 0.0)

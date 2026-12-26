@@ -7894,8 +7894,8 @@ models:
       elasticity, with that transport modelled as a film, its Fig. 16 shows a limiting film in a
       permeation cell with sweep gas, not in a catalyst bed; its Fig. 15, from a packed-bed model,
       does not show one up to four times the permeability; and a pymrm membrane module without
-      reaction shows, for one feed, the ratio of membrane to film conductance above which a better
-      film saves more membrane area than a better membrane.
+      reaction shows, for one feed, the ratio of membrane to film conductance above which 1 %
+      more film conductance saves more membrane area than 1 % more membrane permeance.
     section: H
     status: published
     page: pages/H1.6-gallucci-membrane-film-limitation/
