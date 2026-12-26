@@ -1438,6 +1438,7 @@ def claims_from(cfg, only, data, check, base):
         if cfg.fresh_as_printed:
             prof = {i: {(d, w): v for (j, d, w), v in base["scan"]["profile"].items() if j == i} for i in RUNS}
         D |= {f"kwfig_front_{w}_{int(T[i])}": front_gain(prof, i, w) for i in RUNS for w in "ab"}
+        D["kwfig_front_two_413"] = max(front_gain(prof, 0, w) * r["ratio"][0, "median", w] for w in "ab")
     if "shared" in only:
         r = base["shared"] if cfg == replace(C0, matched_rate=cfg.matched_rate) else study_shared(cfg, data, base["fresh"])
         table = base["matched"] if cfg.matched_rate else {(i, z[0], d, w): z[1:] for i in RUNS for (d, w), prof in base["fresh_front"][i].items() for z in prof}
