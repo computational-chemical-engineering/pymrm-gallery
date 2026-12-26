@@ -1,0 +1,48 @@
+dataset_id: noorman-2010-fig8
+title: 'Fig. 8 of Noorman et al. (2010): MEASURED largest temperature rise along the bed'
+status: complete
+provenance_tier:
+  tier: 4
+  note: DIGITISED figure reads, not data tables.
+source:
+  authors:
+  - Noorman, S.
+  - van Sint Annaland, M.
+  - Kuipers, J. A. M.
+  year: 2010
+  title: Experimental validation of packed bed chemical-looping combustion
+  container: Chemical Engineering Science 65, 92-97
+  doi: 10.1016/j.ces.2009.02.004
+  access: Publisher PDF held outside the repository, lawful access. No PDF and no page image is stored in this repository.
+  licence: all rights reserved (facts extracted; no figure or page image is reproduced)
+acquisition:
+  method: digitised
+  resolution: vector graphics, symbol centres
+  figure: Fig. 8, journal page 96
+  tool: pdftocairo, script digitise_noorman2010.py, kept in the build notes (gallery-p-notes/i117_data/), not in the repository
+  procedure: The figure is vector graphics. The page was converted to SVG and the centre of each drawn symbol computed from
+    its path; axes from the tick lines.
+  operator: Claude Opus 5.6 (assisted)
+  date: '2026-12-26'
+  estimated_error: 0.001 m, 0.3 K (reading only)
+  completeness: all symbols
+conditions: tube 30 mm inside, 12.5 wt% CuO on alumina, 1.1 mm particles, 920 kg/m3, 650 C, 2.5 bar; two consecutive reductions
+  and oxidations
+columns:
+- name: half_cycle
+  unit: '-'
+  description: oxidation or reduction
+- name: experiment
+  unit: '-'
+  description: 1 open, 2 full symbols
+- name: x_m
+  unit: m
+  description: position, m
+- name: rise_K
+  unit: K
+  description: largest temperature minus start temperature, K
+use: Range of the measured rises of the oxidation between 0.41 and 0.80 m.
+redistribution_basis: 'Numerical values are facts, not protected by copyright (Feist, 1991); extraction for scientific research
+  is covered by Art. 15n Auteurswet (DSM Art. 3). No figure, table image or page image is reproduced.
+
+  '

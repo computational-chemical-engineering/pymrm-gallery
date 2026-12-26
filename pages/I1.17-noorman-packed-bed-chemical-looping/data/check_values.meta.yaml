@@ -1,0 +1,37 @@
+dataset_id: check-values
+title: Independent check values for the page's functions (heat capacities, front theory, conductivity, one periodic cycle)
+status: complete
+source:
+  authors:
+  - Noorman, S.
+  - van Sint Annaland, M.
+  - Kuipers, J. A. M.
+  year: 2007
+  title: Packed Bed Reactor Technology for Chemical-Looping Combustion
+  container: Industrial & Engineering Chemistry Research 46(12), 4212-4220
+  doi: 10.1021/ie061178i
+  access: The equations and parameters are those of the paper (Table 3, p. 4216; Table 4, p. 4217; Eqs. 1 to 5, p. 4213).
+    The values are computed, not read from the paper.
+  licence: computed values (no text, figure or page image reproduced)
+acquisition:
+  method: computed by a second route, not by the page
+  resolution: 12 significant digits; each row's rtol is the agreement the page must reach
+  operator: 'Claude Opus 5.6 (assisted): the plan agent''s script i117_check_values.py (numpy and scipy: closed front balances;
+    method of lines with fourth-order central differences, gas integrated exactly along the bed, RK45 with events; no pymrm,
+    no page code), 2026-12-26'
+  date: '2026-12-26'
+  estimated_error: 'none beyond floating point for the closed forms; cycle rows: 200 and 400 cells differ by less than each
+    rtol'
+conditions: 'Table 4 of the 2007 paper, printed heat of reaction, NIST heat capacities at 1100 K, conductivity correlation,
+  measured rate law; lab_* rows: bed of the 2010 paper with the molar mass of CuO'
+notes: 42 rows; the output of the script, unchanged. The cp_*, oxide_* and v_* rows guard the transcription only.
+columns:
+- name: name
+  unit: '-'
+  description: quantity; units as in the row name
+- name: value
+  unit: '-'
+  description: value computed by the second route
+- name: rtol
+  unit: '-'
+  description: relative tolerance the page must meet
