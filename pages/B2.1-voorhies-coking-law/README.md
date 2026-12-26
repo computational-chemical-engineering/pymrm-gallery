@@ -1,16 +1,17 @@
 # B2.1 : Voorhies' coking law
 
-**In fixed-bed catalytic cracking, the carbon left on the catalyst after a given time is
-nearly independent of how fast the oil is fed. In Voorhies' two tables, at a two-hour period,
-twice the feed rate changes it by at most about 10 <!-- claim: feed_doubling_change_max_pct --> %; a deposit that followed the oil passed
-would grow by about 36 <!-- claim: feed_doubling_change_following_oil_pct --> % at the paper's own time exponent of 0.44 <!-- claim: n_eq2 -->.** With temperature allowed
-for, the exponent of the feed rate is +0.095 <!-- claim: m_cat_natural_withT --> ± 0.020 <!-- claim: m_cat_natural_withT_se --> on the natural and -0.029 <!-- claim: m_cat_synthetic_withT --> ± 0.027 <!-- claim: m_cat_synthetic_withT_se --> on the
-synthetic catalyst for a gas oil over a twofold range (one standard error, 16 <!-- claim: n_rows_catalyst_min --> runs each), and
--0.042 <!-- claim: m_cat_tableII_pooled --> ± 0.029 <!-- claim: m_cat_tableII_pooled_se --> for two pure compounds over a fourfold range (8 <!-- claim: n_rows_tableII --> runs). With time the carbon
-grows as a power, with printed exponents of 0.41 <!-- claim: n_eq1 --> and 0.44 <!-- claim: n_eq2 --> in fixed beds and 0.38 <!-- claim: n_printed_min --> and 0.53 <!-- claim: n_printed_max --> in
-fluid cracking, that this page quotes and does not test. Two fixed-bed studies in the paper
-differ by a factor 1.82 <!-- claim: A_campaign_gap_ratio --> in the deposit at the same nominal conditions, and the paper does not
-say why. Fit both constants to your own unit, over the times you need.
+**In Voorhies' two tables of fixed-bed catalytic cracking, the carbon left on the catalyst after two
+hours is nearly independent of how fast the oil is fed. Twice the feed rate changes it by at most
+about 10 <!-- claim: feed_doubling_change_max_pct --> % (the farthest end of the 95 % intervals); a deposit that followed the oil passed
+would grow by about 36 <!-- claim: feed_doubling_change_following_oil_pct --> % at the paper's own time exponent of 0.44 <!-- claim: n_eq2 -->.** With temperature
+allowed for in each catalyst, the exponent of the feed rate is +0.095 <!-- claim: m_cat_natural_withT --> ± 0.020 <!-- claim: m_cat_natural_withT_se --> on the natural
+catalyst (+0.038 <!-- claim: m_cat_natural_blockT --> ± 0.016 <!-- claim: m_cat_natural_blockT_se --> with the temperature slope between its block means) and
+-0.029 <!-- claim: m_cat_synthetic_withT --> ± 0.027 <!-- claim: m_cat_synthetic_withT_se --> on the synthetic one for a gas oil over a twofold range (one standard error,
+16 <!-- claim: n_rows_catalyst_min --> runs each), and -0.042 <!-- claim: m_cat_tableII_pooled --> ± 0.029 <!-- claim: m_cat_tableII_pooled_se --> for two pure compounds over a fourfold range (8 <!-- claim: n_rows_tableII --> runs).
+With time the carbon grows as a power, with printed exponents of 0.41 <!-- claim: n_eq1 --> and 0.44 <!-- claim: n_eq2 --> in fixed beds and
+0.38 <!-- claim: n_printed_min --> and 0.53 <!-- claim: n_printed_max --> in fluid cracking, which this page quotes and does not test. Two fixed-bed studies in
+the paper differ by a factor 1.82 <!-- claim: A_campaign_gap_ratio --> in the deposit at the same nominal conditions, and the paper
+does not say why, so fit both constants to your own unit, over the times you need.
 
 **Catalog ID:** `B2.1` · **Section:** B · **Tier:** T0 · **Priority:** P1 ·
 **Structures:** `S1` · **Data tier:** 2 (tables printed in the paper, the
@@ -42,7 +43,7 @@ and II sit at a single $\theta$).
   intercept for every group: Table II gives -0.042 <!-- claim: m_cat_tableII_pooled -->
   ± 0.029 <!-- claim: m_cat_tableII_pooled_se -->; Table I gives -0.050 <!-- claim: m_cat_tableI_pooled -->
   ± 0.018 <!-- claim: m_cat_tableI_pooled_se -->, which is not exactly zero, and
-  once one temperature coefficient inside the blocks is allowed for (the
+  once a temperature coefficient inside the blocks is fitted for each catalyst (the
   temperature varies within a block and correlates with the feed rate) it is
   +0.095 <!-- claim: m_cat_natural_withT --> ± 0.020 <!-- claim: m_cat_natural_withT_se --> on the natural and
   -0.029 <!-- claim: m_cat_synthetic_withT --> ± 0.027 <!-- claim: m_cat_synthetic_withT_se --> on the synthetic catalyst. The paper's claim is at
@@ -61,7 +62,7 @@ and II sit at a single $\theta$).
   +0.05 <!-- claim: m_cat_natural_withT_ci95_low --> to +0.14 <!-- claim: m_cat_natural_withT_ci95_high --> on the natural and
   -0.09 <!-- claim: m_cat_synthetic_withT_ci95_low --> to +0.03 <!-- claim: m_cat_synthetic_withT_ci95_high --> on the synthetic catalyst of Table I), incompatible with
   +1, and not "proved exactly zero". The pooled Table I value with temperature, +0.022 <!-- claim: m_cat_tableI_withT --> ± 0.022 <!-- claim: m_cat_tableI_withT_se -->,
-  is the average of two catalysts that differ by 3.7 <!-- claim: m_cat_catalyst_gap_over_se --> standard errors. The value of the natural catalyst depends on the
+  lies between the values of two catalysts that differ by 3.7 <!-- claim: m_cat_catalyst_gap_over_se --> standard errors. The value of the natural catalyst depends on the
   temperature coefficient: with the slope between its four block means it is
   +0.038 <!-- claim: m_cat_natural_blockT --> ± 0.016 <!-- claim: m_cat_natural_blockT_se -->.
 - **The two carbon columns are one measurement, so each table carries one
@@ -150,10 +151,10 @@ labels appear in the notebook, `meta.yaml`, and the data sidecars.
 - 2026-12-22: "a feed-rate exponent of a few hundredths at most" was too narrow: the 95 % intervals reach -0.12 <!-- claim: m_cat_tableII_pooled_ci95_low --> on Table II and +0.07 <!-- claim: m_cat_tableI_withT_ci95_high --> on Table I with temperature.
 - 2026-12-22: "only the unit and the catalyst batch differ" was wrong: the carbon was also measured differently, the implied catalyst densities differ, and the paper does not say whether the oil or the unit was the same.
 - 2026-12-22: "a quantitative $n = 0.5$ does not" was wrong: the printed exponents carry no error bars, so they do not exclude it.
-- 2026-12-26: "indistinguishable from 0 once temperature is accounted for" was wrong for the natural catalyst. With temperature allowed for, its feed-rate exponent is +0.095 <!-- claim: m_cat_natural_withT --> ± 0.020 <!-- claim: m_cat_natural_withT_se -->, and its 95 % interval reaches +0.14 <!-- claim: m_cat_natural_withT_ci95_high -->; only the synthetic catalyst, -0.029 <!-- claim: m_cat_synthetic_withT --> ± 0.027 <!-- claim: m_cat_synthetic_withT_se -->, cannot be told from 0. The pooled Table I value, +0.022 <!-- claim: m_cat_tableI_withT --> ± 0.022 <!-- claim: m_cat_tableI_withT_se -->, is the average of two catalysts that differ.
+- 2026-12-26: "indistinguishable from 0 once temperature is accounted for" was wrong for the natural catalyst. With temperature allowed for, its feed-rate exponent is +0.095 <!-- claim: m_cat_natural_withT --> ± 0.020 <!-- claim: m_cat_natural_withT_se -->, and its 95 % interval reaches +0.14 <!-- claim: m_cat_natural_withT_ci95_high -->; only the synthetic catalyst, -0.029 <!-- claim: m_cat_synthetic_withT --> ± 0.027 <!-- claim: m_cat_synthetic_withT_se -->, cannot be told from 0. The pooled Table I value, +0.022 <!-- claim: m_cat_tableI_withT --> ± 0.022 <!-- claim: m_cat_tableI_withT_se -->, lies between the values of two catalysts that differ. With the temperature slope between its block means the natural catalyst has +0.038 <!-- claim: m_cat_natural_blockT --> ± 0.016 <!-- claim: m_cat_natural_blockT_se -->.
 - 2026-12-26: "at most about a tenth in size" was too narrow: the largest end of the 95 % intervals is +0.14 <!-- claim: m_cat_ci95_abs_max -->.
-- 2026-12-26: "The identity doubles as a per-row transcription guard" was wrong. It sees the feed rate and the two carbon columns coarsely, not the temperature, and a misread last digit of a carbon cell stays inside the scatter of its block.
-- 2026-12-26: "re-verifies the transcription automatically if you edit them" was wrong: an edited cell does not stop the run, and a wrong temperature or last digit is not seen. The advice is to read the printed ratios and each changed cell again in the paper.
+- 2026-12-26: "The identity doubles as a per-row transcription guard" was wrong. It sees the feed rate and the two carbon columns coarsely, not the temperature, and a misread last digit of a carbon cell usually stays inside the scatter of its block.
+- 2026-12-26: "re-verifies the transcription automatically if you edit them" was wrong: most edited cells do not stop the run, and a wrong temperature or a wrong last digit of a carbon value is usually not seen. The advice is to read the printed ratios and each changed cell again in the paper.
 - 2026-12-26: "the empirical law every time-on-stream deactivation model descends from" was wrong. The page showed no such descent, and the Froment-Bischoff model of `B2.2` computes the carbon from reaction rates and makes the activity a function of it.
 - 2026-12-26: "the sharpest printed test of the claim" was wrong for Table II: its standard error, 0.029 <!-- claim: m_cat_tableII_pooled_se -->, is the larger of the two tables, and the claim that no other range of the paper is as wide was wrong too, because Fig. 1 also covers a fourfold range.
 - 2026-12-26: "The paper's fixed-bed material comes from two distinct experimental campaigns" was wrong. The paper has West Texas gas oil on natural catalyst (Fig. 1), East Texas gas oil on synthetic catalyst (Fig. 1), Table I, Table II and a semiplant unit with four beds.

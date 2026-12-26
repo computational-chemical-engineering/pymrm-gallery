@@ -3426,7 +3426,7 @@ models:
       0.029 <!-- claim: m_cat_tableII_pooled_se --> on Table II and
       -0.050 <!-- claim: m_cat_tableI_pooled --> +-
       0.018 <!-- claim: m_cat_tableI_pooled_se --> on Table I (not exactly zero;
-      with a temperature coefficient inside the blocks allowed for,
+      with a temperature coefficient inside the blocks fitted for each catalyst,
       +0.095 <!-- claim: m_cat_natural_withT --> +-
       0.020 <!-- claim: m_cat_natural_withT_se --> on natural and
       -0.029 <!-- claim: m_cat_synthetic_withT --> +-

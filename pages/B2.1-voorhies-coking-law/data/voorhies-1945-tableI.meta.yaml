@@ -16,7 +16,7 @@ acquisition:
     No transcription error is known: every cell was read from cropped renders at the
     scan's native 300 ppi, at digit scale. The mass-balance identity between the
     two carbon columns and the feed rate is a coarse second check (see section 2 of
-    the page); it does not see the temperature or a last-digit error in a carbon cell.
+    the page); it does not see the temperature, and usually not a last-digit error in a carbon cell.
     The printed values themselves are rounded to 2 significant figures
     (carbon), 1 F (temperature), 0.1 v/v/hr (feed rate).
 columns:

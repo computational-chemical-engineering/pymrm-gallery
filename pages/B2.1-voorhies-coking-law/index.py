@@ -26,17 +26,18 @@
 #
 # **Catalog ID:** `B2.1` · **Structures:** `S1` · **Tier:** T0
 #
-# **In fixed-bed catalytic cracking, the carbon left on the catalyst after a given time is
-# nearly independent of how fast the oil is fed. In Voorhies' two tables, at a two-hour period,
-# twice the feed rate changes it by at most about 10 %; a deposit that followed the oil passed
-# would grow by about 36 % at the paper's own time exponent of 0.44.** With temperature allowed
-# for, the exponent of the feed rate is +0.095 ± 0.020 on the natural and -0.029 ± 0.027 on the
-# synthetic catalyst for a gas oil over a twofold range (one standard error, 16 runs each), and
-# -0.042 ± 0.029 for two pure compounds over a fourfold range (8 runs). With time the carbon
-# grows as a power, with printed exponents of 0.41 and 0.44 in fixed beds and 0.38 and 0.53 in
-# fluid cracking, that this page quotes and does not test. Two fixed-bed studies in the paper
-# differ by a factor 1.82 in the deposit at the same nominal conditions, and the paper does not
-# say why. Fit both constants to your own unit, over the times you need.
+# **In Voorhies' two tables of fixed-bed catalytic cracking, the carbon left on the catalyst after two
+# hours is nearly independent of how fast the oil is fed. Twice the feed rate changes it by at most
+# about 10 % (the farthest end of the 95 % intervals); a deposit that followed the oil passed
+# would grow by about 36 % at the paper's own time exponent of 0.44.** With temperature
+# allowed for in each catalyst, the exponent of the feed rate is +0.095 ± 0.020 on the natural
+# catalyst (+0.038 ± 0.016 with the temperature slope between its block means) and
+# -0.029 ± 0.027 on the synthetic one for a gas oil over a twofold range (one standard error,
+# 16 runs each), and -0.042 ± 0.029 for two pure compounds over a fourfold range (8 runs).
+# With time the carbon grows as a power, with printed exponents of 0.41 and 0.44 in fixed beds and
+# 0.38 and 0.53 in fluid cracking, which this page quotes and does not test. Two fixed-bed studies in
+# the paper differ by a factor 1.82 in the deposit at the same nominal conditions, and the paper
+# does not say why, so fit both constants to your own unit, over the times you need.
 #
 # The empirical correlation of coke with time on stream comes from five pages of
 # *Industrial & Engineering Chemistry*, April 1945. The Froment–Bischoff reactor model of
@@ -261,8 +262,8 @@ K.update(eberly_n_early=0.77, eberly_n_late=0.55)
 # of catalyst every run*, carbon by combustion of the discharged catalyst.
 # Both used an East Texas gas oil and a synthetic catalyst at 850 °F nominal; the
 # batches differ, and the paper does not say whether the oil or the unit was the same.
-# Study (i) varied the time (Fig. 1), so it fixes both constants of eq. (2); the
-# tables of study (ii) hold one time, so they fix a deposit and no exponent. The
+# Study (i) varied the time (Fig. 1), so it fixes both constants of eq. (2);
+# Table I holds one time, so it fixes a deposit and no exponent. The
 # measured gap between the two deposits is one of the results below.
 
 # %% [markdown]
@@ -964,6 +965,9 @@ say(r"""**The fits `study` makes**, each stated once:
   (<<pooled_dof_I:d>> degrees of freedom for Table I, <<pooled_dof_II:d>> for Table II);
   and for Table I once more with one common temperature coefficient inside the groups,
   $T$ minus the group mean (<<withT_dof_I:d>> degrees of freedom).
+- **One exponent per catalyst of Table I**: the same fit with a temperature coefficient of that catalyst
+  alone (<<dof_catT:d>> degrees of freedom); for the natural catalyst once more with the slope between its
+  four block means, treated as given (<<dof_catB:d>> degrees of freedom).
 - **Doubling interval of a catalyst** (<<n_cat:d>> rows, <<dof_cat:d>> degrees of freedom):
   $\ln C_{cat}$ fitted to $T$, interval $\ln 2/s$, standard error $\ln 2\,\mathrm{se}(s)/s^2$.
   The same fit on the four block means of the catalyst (2 degrees of freedom), and the
@@ -974,7 +978,7 @@ say(r"""**The fits `study` makes**, each stated once:
 """, n_group=int(t1.groupby(["catalyst", "block"]).size().iloc[0]), dof_group=int(X["slopes"].dof.iloc[0]),
     n_cat=int((t1.catalyst == "natural").sum()), dof_cat=int((t1.catalyst == "natural").sum()) - 2,
     n_u=N_U, n_th=N_TH, pooled_dof_I=X["pooled_dof_I"], pooled_dof_II=X["pooled_dof_II"],
-    withT_dof_I=X["withT_dof_I"])
+    withT_dof_I=X["withT_dof_I"], dof_catT=X["withT_dof_natural"], dof_catB=X["natural_blockT"]["dof"])
 
 # %% [markdown]
 # ## Results
@@ -1082,7 +1086,7 @@ hypothesis is excluded by about <<d1_II:.0f>> standard errors. Table II prints o
 temperature and no run temperatures, so it cannot be corrected for them. Table I's raw pooled exponent,
 $<<m_cat_tableI_pooled:+.3f>> \pm <<m_cat_tableI_pooled_se:.3f>>$, is <<z_I:.1f>> standard errors
 below 0, so it is **not** exactly zero; once a temperature coefficient inside the blocks is
-allowed for it is $<<m_cat_tableI_withT:+.3f>> \pm <<m_cat_tableI_withT_se:.3f>>$. That value is the average of two
+allowed for it is $<<m_cat_tableI_withT:+.3f>> \pm <<m_cat_tableI_withT_se:.3f>>$. That value lies between those of two
 catalysts that differ. Fitted for each catalyst alone, the natural one has
 $<<m_cat_natural_withT:+.3f>> \pm <<m_cat_natural_withT_se:.3f>>$ (<<z_nat:.1f>> standard errors from 0) and the
 synthetic one $<<m_cat_synthetic_withT:+.3f>> \pm <<m_cat_synthetic_withT_se:.3f>>$ (<<z_syn:.1f>> standard errors from 0); the two differ by
@@ -1107,10 +1111,7 @@ The honest summary is "a feed-rate exponent of at most about <<m_cat_ci95_abs_ma
 <<m_cat_tableII_pooled_ci95_low:+.2f>> to <<m_cat_tableII_pooled_ci95_high:+.2f>> on Table II, and with
 temperature <<m_cat_natural_withT_ci95_low:+.2f>> to <<m_cat_natural_withT_ci95_high:+.2f>> on the natural and
 <<m_cat_synthetic_withT_ci95_low:+.2f>> to <<m_cat_synthetic_withT_ci95_high:+.2f>> on the synthetic catalyst of Table I),
-incompatible with $+1$. The pooled Table I value, $<<m_cat_tableI_withT:+.3f>> \pm <<m_cat_tableI_withT_se:.3f>>$, is
-the average of two catalysts that differ by <<m_cat_catalyst_gap_over_se:.1f>> standard errors. The value of the
-natural catalyst depends on the temperature coefficient: with the slope between its four block means it is
-$<<m_cat_natural_blockT:+.3f>> \pm <<m_cat_natural_blockT_se:.3f>>$". Twice the feed rate then changes the carbon by at
+incompatible with $+1$". Twice the feed rate then changes the carbon by at
 most <<feed_doubling_change_max_pct:.0f>> % at an end of these intervals, against <<feed_doubling_change_following_oil_pct:.0f>> %
 for a deposit that follows the oil passed at $n = <<eq2_n:g>>$. Read as per cent of the coked catalyst, the carbon
 moves none of the three pooled exponents by more than <<m_cat_clean_basis_shift_max:.3f>>. It is not "proved exactly zero", which is also what the paper's own
@@ -1197,7 +1198,7 @@ fig.tight_layout(); plt.show()
 # *is* $m_{feed}\approx-1$ restated. Checking its constancy simultaneously (a)
 # tests that reading, (b) cross-checks three of the four transcribed columns, the
 # feed rate and the two carbon columns, but not the temperature (it shows a swapped digit in
-# most cells, not an error of one in the last digit of a carbon cell), and (c) recovers the number the paper
+# most cells, usually not an error of one in the last digit of a carbon cell), and (c) recovers the number the paper
 # never prints for these units: the density ratio the eq.-(5) derivation would
 # have needed *here* (the only density ratio printed anywhere in the five pages
 # is the one on p. 321, inside the eq.-(5) derivation for another fixed-bed study in the paper,
@@ -1220,7 +1221,7 @@ for key, r in WU.items():
 say(r"""Within-group scatter: worst CV <<WU_within_group_cv_max_pct:.1f>> %, against a per-row
 half-digit allowance of up to <<WU_half_digit_allowance_max_pct:.1f>> % from the two carbon cells alone
 (<<row>>, whose small one-decimal carbon cells dominate; each cell's allowance comes from its own printed
-decimals, so a two-decimal cell gets a hundredth of that). The rounding of the feed rate, printed to
+decimals, so a cell printed to two decimals gets a tenth of the half digit of a one-decimal cell). The rounding of the feed rate, printed to
 0.1, adds up to <<feed_half_max:.0f>> % more, and with it the allowance of a row runs from <<all_lo:.0f>> to <<all_hi:.0f>> %. The constancy is at the rounding floor: consistent
 with, and at this precision indistinguishable from, both columns being computed from **one**
 carbon determination through the run's fixed feed-to-catalyst mass ratio. Two independent
@@ -1395,9 +1396,9 @@ The printed claim is that carbon formation "doubles for approximately <<doubling
 so its own rows do not contradict the band; the synthetic catalyst (<<doubling_dT_synthetic_F:.0f>> °F)
 is <<syn_abs:.1f>> standard errors below the band's lower end on a straight line through its rows, which
 the rows reject (quadratic term <<doubling_quadratic_t_synthetic:+.1f>> standard errors; natural
-<<doubling_quadratic_t_natural:+.1f>>, against a 5 % limit of <<qlim:.2f>> at <<qdof:d>> degrees of freedom, so the
-natural rows reject the straight line too and its standard error is too small in the same way): the 16 rows sit at four temperatures and curve, so the row
-standard errors treat four temperature levels as 16 independent points. On the four block means of
+<<doubling_quadratic_t_natural:+.1f>>; the 5 % limit is <<qlim:.2f>> at <<qdof:d>> degrees of freedom). The rows of the
+natural catalyst reject it too. The 16 rows of a catalyst sit at four temperature levels, so the row standard errors
+treat four levels as 16 independent points and are too small. On the four block means of
 each catalyst (2 degrees of freedom) the intervals are <<doubling_dT_natural_blockmean_F:.1f>> $\pm$
 <<doubling_dT_natural_blockmean_se_F:.1f>> °F (<<doubling_natural_vs_band_blockmean_se:+.1f>> standard
 errors from the band's upper end) and <<doubling_dT_synthetic_blockmean_F:.1f>> $\pm$
@@ -1723,7 +1724,7 @@ say(r"""1. **The time exponent $n$ is never tested against data here.** Tables I
    limits" hedge is honest and this page inherits it: Table I's raw pooled exponent is
    <<m_cat_tableI_pooled:+.3f>> $\pm$ <<m_cat_tableI_pooled_se:.3f>>, not exactly zero. With temperature allowed for, the synthetic catalyst cannot
    be told from zero, and the natural one is slightly positive, <<m_cat_natural_withT:+.3f>> $\pm$
-   <<m_cat_natural_withT_se:.3f>>.
+   <<m_cat_natural_withT_se:.3f>> (<<m_cat_natural_blockT:+.3f>> $\pm$ <<m_cat_natural_blockT_se:.3f>> with the slope between its block means).
 3. **The claim's evidence is one column, not two.** Since the two carbon columns are linked by the run's
    mass ratio, $m_{feed}\approx-1$ is not corroboration of $m_{cat}\approx0$: it is the same fact. This
    page's contribution is establishing the linkage, not doubling the evidence.
@@ -1807,7 +1808,9 @@ bookkeeping ($C_f = C_c/(W\theta/60)$). Two warnings, both measured above:
 - **The feed-rate independence is bounded.** The tables show it over <<u_lo:g>> to <<u_hi:g>> v/v/hr at
   $\theta = <<theta_tables_min:g>>$ min, with a residual exponent of at most about <<m_cat_ci95_abs_max:.2f>> in size. Fig. 1 puts runs at
   <<u0:g>> to <<u1:g>> v/v/hr on one line in time, which the paper calls an "implicit assumption" (p. 319), so it is
-  weak support (not digitised here). The paper adds a semiplant reactor with four beds in series, where about the
+  weak support (not digitised here; read by eye, its points at equal time differ by up to about 20 % for twice the feed
+  rate, and the paper says of these carbon determinations that their accuracy "was not of a particularly high
+  order", p. 319). The paper adds a semiplant reactor with four beds in series, where about the
   same amount of carbon was burned from each bed (p. 320). It explains the rule by a "fortuitous balance": the feed
   turns into gasoline and gas, which coke less than it does, and into cycle gas oil, which cokes more. Expect the rule
   to fail where these do not cancel; the paper itself declines to claim it "for all feed stocks, all catalysts, or an
@@ -1822,8 +1825,10 @@ the exponent stays above 0.5.
 
 **Transcription reuse:** the three CSVs under `data/` carry Tables I and II and every printed constant and
 quantitative claim that this page uses, with their source. If you edit them, look at the printed ratios of
-section 2: a feed rate or carbon value with a swapped digit usually stands out from its block. Nothing stops the
-run, and a wrong temperature or last digit is not seen, so read each changed cell again in the paper.
+section 2: a feed rate or carbon value with a swapped digit usually stands out from its block. Most edits do not
+stop the run (a few temperatures and feed rates are looked up by the break table, and changing them ends it with an
+IndexError). A wrong temperature is not seen in the ratios, and a wrong last digit of a carbon value usually is not, so
+read each changed cell again in the paper.
 
 **Cite the source, not this page:** Voorhies, A. Jr., *Carbon Formation in Catalytic Cracking*, Industrial &
 Engineering Chemistry **37**(4) 318–322 (1945), [doi:10.1021/ie50424a010](https://doi.org/10.1021/ie50424a010).
