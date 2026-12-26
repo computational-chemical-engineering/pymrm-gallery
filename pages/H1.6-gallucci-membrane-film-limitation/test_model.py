@@ -51,3 +51,32 @@ def test_permeate_prediction_and_linear_threshold():
                - depletion_vacuum(lam * d1 / np.sqrt(1.0 - d1))) < 1e-12
     assert depletion_with_permeate(d1, lam, 0.5) < depletion_with_permeate(d1, lam, 0.0)
     assert abs(theta_star_linear(0.9) - 0.8) < 1e-15
+
+
+def test_film_laws_hydrogen_rich():
+    """The four film laws agree for a lean gas and match a perturbation route at 69 % H2."""
+    import pytest
+    from scipy.optimize import brentq
+    from model import FILM_LAWS, film_law_threshold, two_curve_threshold, share_elasticities
+    from model import centre_depletion
+    d1, d4 = centre_depletion(1 - 0.9264, 1 / 24, 23 / 24), centre_depletion(1 - 0.7094, 1 / 24, 23 / 24)
+    lean = two_curve_threshold(d1, d4)
+    for law in FILM_LAWS:
+        assert abs(film_law_threshold(d1, d4, 1e-6, 18.0, law) / lean - 1) < 1e-4
+    got = film_law_threshold(d1, d4, 0.69, 18.0, "pressure")
+    # perturbation route for the pressure law: flux ~ k (p_b - p_w) = Q (sqrt(p_w) - s)
+    w1 = 2 * 0.69 / (2 * 0.69 + 18 * 0.31)
+    mole = lambda w: w * 18 / (2 + w * 16)
+    rw = brentq(lambda x: mole(x * w1) / mole(w1) - got, 1e-6, 1.0)
+    b1, a1, b4, a4 = mole(w1), mole(w1 * (1 - d1)), mole(rw * w1), mole(rw * w1 * (1 - d4))
+    c = (b4 - a4) / (b1 - a1)
+    s = (4 * a4 ** 0.5 - c * a1 ** 0.5) / (4 - c)
+    q_ = (b4 - a4) / (a4 ** 0.5 - s)
+
+    def flux(k):
+        a = brentq(lambda p: k * (b4 - p) - q_ * (p ** 0.5 - s), s * s, b4)
+        return q_ * (a ** 0.5 - s)
+    eps = (np.log(flux(1.001)) - np.log(flux(0.999))) / (np.log(1.001) - np.log(0.999))
+    assert abs(eps - 0.5) < 1e-5
+    with pytest.raises(ValueError):
+        share_elasticities(0.8, 0.12, 0.01, 0.0)

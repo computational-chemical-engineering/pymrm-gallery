@@ -314,14 +314,24 @@
       "value": 18.0,
       "rtol": 1e-06
     },
-    "r2_two_ratio_film_rich": {
+    "r2_film_law_pressure": {
       "kind": "value",
-      "value": 0.15492967868232077,
+      "value": 0.00721382630836631,
       "rtol": 1e-06
     },
-    "r2_two_ratio_film_rich_p": {
+    "r2_film_law_weight": {
       "kind": "value",
-      "value": 0.32163759557798843,
+      "value": 0.35710409689210143,
+      "rtol": 1e-06
+    },
+    "r2_film_law_stagnant_conc": {
+      "kind": "value",
+      "value": 0.08708303809985816,
+      "rtol": 1e-06
+    },
+    "r2_film_law_stagnant_dens": {
+      "kind": "value",
+      "value": 0.4902078819070236,
       "rtol": 1e-06
     },
     "r3_c_10": {
@@ -1104,12 +1114,22 @@
     "r2_two_rich_m": [
       "other gas of the H2-rich case 18 -> 28 g/mol (assumption)"
     ],
-    "r2_two_ratio_film_rich": [
+    "r2_film_law_pressure": [
       "Fig. 15 profile exponent 2 -> 1 (E15)",
       "other gas of the H2-rich case 18 -> 28 g/mol (assumption)",
       "H2-rich case, mole fraction 0.69 -> 0.5 (assumption)"
     ],
-    "r2_two_ratio_film_rich_p": [
+    "r2_film_law_weight": [
+      "Fig. 15 profile exponent 2 -> 1 (E15)",
+      "other gas of the H2-rich case 18 -> 28 g/mol (assumption)",
+      "H2-rich case, mole fraction 0.69 -> 0.5 (assumption)"
+    ],
+    "r2_film_law_stagnant_conc": [
+      "Fig. 15 profile exponent 2 -> 1 (E15)",
+      "other gas of the H2-rich case 18 -> 28 g/mol (assumption)",
+      "H2-rich case, mole fraction 0.69 -> 0.5 (assumption)"
+    ],
+    "r2_film_law_stagnant_dens": [
       "Fig. 15 profile exponent 2 -> 1 (E15)",
       "other gas of the H2-rich case 18 -> 28 g/mol (assumption)",
       "H2-rich case, mole fraction 0.69 -> 0.5 (assumption)"
