@@ -25,6 +25,7 @@ these functions.
 """
 import numpy as np
 from numpy.polynomial.legendre import leggauss
+from scipy.interpolate import CubicSpline
 from scipy.optimize import minimize_scalar
 from pymrm import NumJac, newton
 
@@ -127,6 +128,40 @@ def dualsite_pure(ma, ba, mb, bb, scale=1.0, tol=TOL):
         return np.exp(sol.x[:, 0])
 
     return dict(n=nf, z=zf, Pinv=Pinv, K=(ma * ba + mb * bb) * scale)
+
+
+def tabulated_pure(Pp, nn, K):
+    """Pure isotherm from a table, with ``z`` and ``Pinv`` by interpolation.
+
+    ``n`` is a cubic spline in ``ln P``; ``z`` is its integral over ``d ln t`` (eq. 19)
+    plus the Henry segment ``K P[0]``; ``Pinv`` interpolates ``ln P`` as a function of
+    ``ln z``, which is monotone, so no nested solve is needed.
+
+    Parameters
+    ----------
+    Pp : ndarray
+        Increasing pressures of the table; the first lies inside the linear range.
+    nn : ndarray
+        Amounts adsorbed at ``Pp``.
+    K : float
+        Henry constant, for the segment ``[0, Pp[0]]``.
+
+    Returns
+    -------
+    dict
+        ``n``, ``z``, ``Pinv`` and ``K`` as in :func:`langmuir_pure`.
+    """
+    lnp = np.log(np.asarray(Pp, float))
+    spline_n = CubicSpline(lnp, np.asarray(nn, float))
+    anti = spline_n.antiderivative()
+    zt = K * Pp[0] + anti(lnp) - anti(lnp[0])
+    lnz = np.log(zt)
+    spline_z = CubicSpline(lnp, lnz)
+    spline_p = CubicSpline(lnz, lnp)
+    return dict(n=lambda P_: spline_n(np.log(P_)),
+                z=lambda P_: np.exp(spline_z(np.log(P_))),
+                Pinv=lambda zz: np.exp(spline_p(np.log(zz))),
+                K=K)
 
 
 # ------------------------------------------------------------- IAST solve

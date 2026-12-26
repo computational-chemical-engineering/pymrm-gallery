@@ -33,3 +33,16 @@ def test_dilute_limit_matches_stored_value():
     assert abs(s2 / 60.0 - 1) < 1e-12
     stored = load_claims(PAGE)["selectivity_dilute1_P1"]
     assert abs(s1 - stored) <= 1e-9 * stored
+
+
+def test_tabulated_pure_reproduces_a_two_site_isotherm():
+    """A 60-point table, integrated and inverted by interpolation, gives IAST to 1e-4."""
+    a = model.dualsite_pure(0.7, 20.0, 0.3, 0.5)
+    b = model.dualsite_pure(0.7, 20.0, 0.3, 0.5, 0.25)
+    Pp = np.geomspace(1e-4, 1e3, 60)
+    ta = model.tabulated_pure(Pp, a["n"](Pp), a["K"])
+    tb = model.tabulated_pure(Pp, b["n"](Pp), b["K"])
+    y = np.array([0.1, 0.5, 0.9])
+    ref, tab = model.iast(1.0, y, a, b), model.iast(1.0, y, ta, tb)
+    assert np.max(np.abs(tab["n1"] / ref["n1"] - 1)) < 1e-4
+    assert np.max(np.abs(tab["n2"] / ref["n2"] - 1)) < 1e-4

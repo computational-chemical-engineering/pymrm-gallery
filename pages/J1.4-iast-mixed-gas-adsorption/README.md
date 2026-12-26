@@ -6,7 +6,7 @@ place, can be much further from it for a trace component than for the total amou
 On two model Langmuir isotherms at one pressure close to saturation, one with twice the
 capacity and five times the affinity of the other, the rule misses the IAST total by up to
 21.5 % <!-- claim: unequal_m_nt_dev_windowsup --> over all gas compositions but gives
-51 <!-- claim: trace2_ratio_P10 --> times the IAST amount for a trace of the weaker component;
+51 <!-- claim: trace2_ratio_P10 --> times the IAST amount for a trace of the component with the smaller capacity;
 both differences grow with pressure.
 With equal capacities the two agree at every pressure; with unequal capacities the rule
 is not thermodynamically consistent, as two papers of 1948 showed (Ruthven 1984, p. 106).
@@ -25,7 +25,7 @@ and it needs no mixture data and no mixture parameters.
 Mixed-Gas Adsorption*. AIChE Journal **11**(1), 121–127,
 [doi:10.1002/aic.690110125](https://doi.org/10.1002/aic.690110125). Of
 Ruthven, *Principles of Adsorption and Adsorption Processes* (1984), pp. 106–107
-were read for the extended Langmuir rule. Identity of the 1965 paper confirmed from its own first
+and 116–117 were read for the extended Langmuir rule and for the data IAST needs. Identity of the 1965 paper confirmed from its own first
 page on a native-resolution render: title, by-line "A. L. MYERS and J. M.
 PRAUSNITZ / University of California, Berkeley, California", the
 Myers-at-Penn footnote, the running feet, and the Wiley margin naming the
@@ -153,15 +153,16 @@ Nothing to the theory. The whole $(P, y_1)$ grid is solved as one Newton
 problem (`newton` on `NumJac((K, 1))`, iterating in $\ln z$ to stay off the
 $P^{\circ}(0) = 0$ singularity), and every solve raises unless `newton`
 reports success; the dual-site pair's isotherm inverse is a nested vectorised
-`newton`, the machinery tabulated-isotherm users actually need;
+`newton`, the machinery for fitted isotherms without an analytic inverse;
 `pymrm.checks.observed_orders` gives the orders of the two quadratures and of
 the Henry-limit approach from successive differences, each with its round-off
 margin. Extrema are closed forms or bounded maximisations refined from a scan,
 never sampled. The part most useful elsewhere is not pymrm: the
 **closed-loop Gibbs consistency diagnostic**, applicable to any proposed
-binary mixture model $n_i(P, y_1)$ at one temperature with no IAST solve required (a
-loop that does not close proves inconsistency; one that closes does not prove
-consistency).
+binary mixture model $n_i(P, y_1)$ at one temperature with a perfect gas phase, with no
+IAST solve required (a loop that does not close proves inconsistency; one that closes
+does not prove consistency). At pressures where the gas is not perfect the test needs
+$d\ln f_i$ of the fugacities in place of $d\ln(P y_i)$.
 
 ## Corrections
 
@@ -188,6 +189,38 @@ consistency).
   a difference of the two isotherms in shape, not in scale. A difference in capacity alone is
   enough: at equal affinity, capacities 1 and 0.5 give dilution limits a factor
   1.46 <!-- claim: selectivity_capacity_only_ratio_P1 --> apart at $P = 1$.
+- 2026-12-26. The page said that the shortcut gives its large error "times the IAST amount for a trace of the weaker component".
+  The component that comes out too high as a trace is the one with the smaller
+  capacity. With the capacities of the model pair exchanged, a trace of the more strongly
+  adsorbed component 1 comes out 11 <!-- claim: trace_exchanged_strong_ratio_P10 --> times the
+  IAST amount at $P = 10$, and the loop deficit changes sign.
+- 2026-12-26. The page said that "a loop that does not close proves inconsistency" for any
+  binary mixture model. The one-form of the loop uses $d\ln(P y_i)$, which is eq. (20) for a
+  perfect gas phase. At pressures where the gas is not perfect a sound model can fail the
+  test unless $d\ln f_i$ of the fugacities is used.
+- 2026-12-26. The page said that the nested inverse is "the machinery tabulated-isotherm users actually need".
+  Eq. (43) of the paper is for isotherms fitted by an analytic equation. A tabulated
+  isotherm needs no nested solve: integrate the table once to $z(P)$ and interpolate $P$
+  as a function of $z$ (`tabulated_pure`, tried in Reuse).
+- 2026-12-26. The page said that eq. (14) "is transcribed and deliberately not exercised". The
+  equation is described and printed nowhere on the page. The page also set the activity
+  coefficient of the adsorbed phase to 1 as part of the perfect gas assumption; the perfect
+  gas is $\phi_i = 1$ in eq. (14), and eq. (13) already assumes it and still has $\gamma_i$.
+- 2026-12-26. The page said that "most of this notebook would run with pymrm uninstalled".
+  The model code imports `newton` and `NumJac` and every IAST number needs `iast`.
+- 2026-12-26. The page said that dropping the Henry anchor "costs 4e-3 in $z$". That is the
+  relative loss for a table that starts at $10^{-3}P$. A table that starts at $10^{-2}P$
+  loses 4 % <!-- claim: pi_quadrature_no_anchor_rel_t0_1em2 --> of $z$ and one that starts at $10^{-1}P$ loses
+  29 % <!-- claim: pi_quadrature_no_anchor_rel_t0_1em1 -->, and the Henry segment does not repair a start above the
+  linear range.
+- 2026-12-26. The page said that the Henry segment is "exactly the low-coverage care the paper's conclusions ask for".
+  The paper asks for isotherms measured accurately at low coverage, because the integration for
+  spreading pressure is sensitive to that part; it says nothing of an analytic Henry segment.
+- 2026-12-26. The page said "The one alternative on the table". The paper
+  presents Arnold's model as an alternative procedure and refers to a complete review.
+- 2026-12-26. The page said "Every number the page states is a registered". Numbers copied from
+  sources (a volume, a year, a printed value) are not claims; the computed numbers of the
+  prose are.
 
 ## Caveats worth reading before reusing anything
 
@@ -202,7 +235,7 @@ consistency).
   Langmuir a deficit nonzero iff the capacities differ, exactly linear in $m_2-m_1$;
   selectivity constant for isotherms that are $\log P$ shifts of each other) are the
   claims.
-- **Eq. (14)** (fugacity form) is transcribed and deliberately not exercised:
+- **Eq. (14)** (fugacity form) is not used:
   the paper prints no real-gas model to put in it.
 - **The four data sources are not consulted**; the claim that Arnold's model
   is inconsistent is the paper's, quoted as such. The inconsistency this page

@@ -17,7 +17,7 @@
 # %% [markdown]
 # ---
 # title: "IAST 1965: mixture adsorption from pure-component isotherms alone, its equations checked on model isotherms"
-# description: "Ideal adsorbed solution theory gives mixture adsorption from pure-component isotherms alone: P y_i = P_i°(π) x_i at one common spreading pressure. The page re-derives the main equations of Myers and Prausnitz (1965) with sympy, reports two printed equation defects, and tests a solver against closed forms on model Langmuir isotherms. With equal capacities the extended Langmuir rule is the IAST solution; with unequal capacities it is not thermodynamically consistent, and on the model pair at P = 10 it misses the total amount by up to 21.5 % and gives 51 times the IAST amount for a trace of the weaker component. The comparisons with experiments in the paper are left out by choice."
+# description: "Ideal adsorbed solution theory gives mixture adsorption from pure-component isotherms alone: P y_i = P_i°(π) x_i at one common spreading pressure. The page re-derives the main equations of Myers and Prausnitz (1965) with sympy, reports two printed equation defects, and tests a solver against closed forms on model Langmuir isotherms. With equal capacities the extended Langmuir rule is the IAST solution; with unequal capacities it is not thermodynamically consistent, and on the model pair at P = 10 it misses the total amount by up to 21.5 % and gives 51 times the IAST amount for a trace of the component with the smaller capacity. The comparisons with experiments in the paper are left out by choice."
 # categories: [sec:J, struct:S1, struct:S10, tier:T0, data:tier6, phase:gas-solid]
 # date: 2026-08-08
 # ---
@@ -33,7 +33,7 @@
 # On two model Langmuir isotherms at one pressure close to saturation, one with twice the
 # capacity and five times the affinity of the other, the rule misses the IAST total by up to
 # 21.5 % over all gas compositions but gives 51 times the IAST amount for a trace of the
-# weaker component; both differences grow with pressure.
+# component with the smaller capacity; both differences grow with pressure.
 # With equal capacities the two agree at every pressure; with unequal capacities the rule
 # is not thermodynamically consistent, as two papers of 1948 showed (Ruthven 1984, p. 106).
 # The page checks the equations of Myers and Prausnitz (1965) and a solver on model
@@ -58,7 +58,7 @@
 # functions of the pure-component parameters, had, in the paper's words, "not
 # been very successful; the predictions have not been in quantitative agreement
 # with the experimental data ($2$) and often not even in qualitative agreement
-# ($1$)". The one alternative on the table, Arnold's liquid entropy model, the
+# ($1$)". An alternative, Arnold's liquid entropy model, the
 # paper dismisses on two grounds it states plainly: "it is thermodynamically
 # inconsistent and … separate numerical integrations are required for each vapor
 # composition."
@@ -234,7 +234,7 @@ from gallery_utils import Claims, cite_data, load_data, load_meta
 from model import (TOL, circulation, dilute_selectivities, dualsite_pure, eqm_dev,
                    ext_langmuir, henry_pure, iast, langmuir_pure, lever_rule,
                    n1_dilute_dev, nt_dev, nt_dev_sup, path_rhs_gauss, path_rhs_trap, rel_spread,
-                   z_quad)
+                   tabulated_pure, z_quad)
 
 plt.rcParams.update({"figure.dpi": 110, "axes.grid": True, "grid.alpha": 0.3})
 pd.set_option("display.width", 130)
@@ -368,9 +368,9 @@ curl_fn = sp.lambdify((lnP, y1, m1s, b1s, m2s, b2s), curl, "numpy")
 #
 # **The paper's assumptions, inherited unchanged:** inert adsorbent;
 # temperature-invariant area equal for all adsorbates; Gibbs definition of
-# adsorption; perfect gas phase ($\gamma_i$ in eq. (13) set to 1, the ideal
-# adsorbed solution; eq. (14)'s fugacity form is transcribed in §2 and **not
-# exercised**, because the paper prints no real-gas model to put in it).
+# adsorption; perfect gas phase (the fugacity form for high pressure, eq. (14), is
+# not used, because the paper prints no real-gas model to put in it). The ideal
+# adsorbed solution adds one more: $\gamma_i = 1$ in eq. (13).
 #
 # **Illustrative parameters, and what they are not.** The paper tabulates no
 # isotherm, not even the pure-component inputs of its own Fig. 2, so every
@@ -501,9 +501,9 @@ print("in the text layer (searched as an index, then verified on crops) is equat
 # Langmuir forms ($z = m\ln(1+bP^{\circ})$, verified symbolically in §2.1), and
 # the **general quadrature** of eq. (19) for isotherms known only pointwise:
 # trapezoid on a logarithmic grid with the Henry-law segment $[0, t_0]$
-# integrated analytically as $K t_0$, exactly the low-coverage care the paper's
-# conclusions ask for ("the integration for spreading pressure is sensitive to
-# this portion of the … isotherm"). §7.4 refines it and breaks it.
+# integrated analytically as $K t_0$. The paper's conclusions ask for accurate data
+# at low coverage, because "the integration for spreading pressure is sensitive to this
+# portion of the pure-component adsorption isotherm". §7.4 refines it and breaks it.
 
 # %%
 # The isotherm objects, the IAST solver and the rival rule live in model.py:
@@ -714,7 +714,7 @@ ref.head(6)
 # %% [markdown]
 # ## Validation
 #
-# Eight numerical sections. Every number the page states is a registered
+# Eight numerical sections. Every computed number in the prose is a registered
 # claim, and §7.9's defect-injection table has a row that fails each one. Since
 # nothing here is experimental, **every check below is a consistency test of
 # the theory's printed structure and of this page's solver, none is evidence
@@ -755,7 +755,7 @@ print("(the solver's tolerance; the break rows of 7.9 move it by orders of magni
 # $\bigl[m_1 b_1 P/(1{+}b_2 P)\bigr] \big/ \bigl[(P/P_1^{\circ}(z_2(P)))\,n_2^{\circ}(P)\bigr]$:
 # a trace of component 1, the stronger one, comes out 64 % too low at $P = 10$. For
 # $y_2 \to 0$ the same expression with the indices exchanged reduces to
-# $(m_2 b_2/m_1 b_1)\,P_2^{\circ}(z_1(P))/P$: a trace of component 2, the weaker one,
+# $(m_2 b_2/m_1 b_1)\,P_2^{\circ}(z_1(P))/P$: a trace of component 2, the one with the smaller capacity,
 # comes out at 51 times the IAST amount at $P = 10$ and 6 times at $P = 1$. On this pair
 # the factor is $1 + 5P$; in general it is
 # $(m_2/m_1)\,[(1+b_1P)^{m_1/m_2}-1]/(b_1P)$, set by the capacity ratio and the coverage
@@ -833,6 +833,36 @@ print(f"trace of component 1 at P = 10, closed form: {N1_DILUTE_DEV:.6f} too low
 print(f"trace of component 2, closed form: extended Langmuir / IAST = {TRACE2_P10:.6f} at P = 10, "
       f"{TRACE2_P1:.6f} at P = 1")
 print(f"  the solver at y2 = 1e-6, P = 10, differs from the closed form by {TRACE2_GAP:.2e} (relative)")
+
+
+# the same pair with the capacities exchanged: the affinities stay, component 1 keeps b1 but
+# has the smaller capacity, component 2 keeps b2 and has the larger one
+def trace_ratio_exchanged(Pt, m_strong=m2U, m_weak=m1U):
+    """Closed-form n(extended Langmuir)/n(IAST) for a trace of the more strongly adsorbed component 1.
+
+    Pair U with the capacities exchanged: component 1 has ``b1U`` and capacity ``m_strong``,
+    component 2 has ``b2U`` and capacity ``m_weak``. The slopes at ``y1 -> 0`` are those of
+    ``trace2_ratio`` with the indices exchanged.
+    """
+    p_strong, p_weak = langmuir_pure(m_strong, b1U), langmuir_pure(m_weak, b2U)
+    slope_iast = Pt/p_strong["Pinv"](p_weak["z"](Pt))*p_weak["n"](Pt)
+    return float(m_strong*b1U*Pt/(1 + b2U*Pt)/slope_iast)
+
+
+def trace_ratio_exchanged_weak(Pt, m_strong=m2U, m_weak=m1U):
+    """The same ratio for a trace of the more weakly adsorbed component 2 of the exchanged pair."""
+    p_strong, p_weak = langmuir_pure(m_strong, b1U), langmuir_pure(m_weak, b2U)
+    slope_iast = Pt/p_weak["Pinv"](p_strong["z"](Pt))*p_strong["n"](Pt)
+    return float(m_weak*b2U*Pt/(1 + b1U*Pt)/slope_iast)
+
+
+TRACE_SWAP_STRONG, TRACE_SWAP_WEAK = trace_ratio_exchanged(10.0), trace_ratio_exchanged_weak(10.0)
+claims.value("trace_exchanged_strong_ratio_P10", TRACE_SWAP_STRONG, rtol=1e-9,
+             note="closed form; pair U with the capacities exchanged, trace of the component of larger b")
+print(f"capacities exchanged (m1 = {m2U:g}, b1 = {b1U:g}; m2 = {m1U:g}, b2 = {b2U:g}), P = 10: "
+      f"a trace of component 1, the more strongly adsorbed one, is {TRACE_SWAP_STRONG:.4f} times the IAST amount; "
+      f"a trace of component 2 is {100*(1 - TRACE_SWAP_WEAK):.1f} % too low "
+      f"(the loop deficit of this pair is printed in 7.6)")
 
 # %% [markdown]
 # ### 7.3 The Henry-law limit, the one case the paper proves rigorous
@@ -917,8 +947,8 @@ print(f"    min {HO['orders'].min():.6f}, max {HO['orders'].max():.6f}; round-of
 # ### 7.4 The general spreading-pressure quadrature, refined and broken
 #
 # Eq. (19) for isotherms known only pointwise: log-grid trapezoid with the
-# Henry segment $[0, t_0]$ added analytically as $K t_0$, the low-coverage
-# care the paper's conclusions single out. Tested against the analytic
+# Henry segment $[0, t_0]$ added analytically as $K t_0$, so that the low-coverage
+# part, which the paper's conclusions single out, is not lost. Tested against the analytic
 # $z = m\ln(1+bP)$ on pair U's component 1. The order comes from successive
 # differences on a ladder of 64 to 512 intervals and must be 2; the error
 # against the closed form is reported at 257 nodes. The two design choices
@@ -965,6 +995,17 @@ print(f"Henry anchor dropped (t0 = 1e-3): rel err {NA['err']:.3e}, observed orde
       + " (converged, and wrong by the missing segment)")
 print(f"restoring the anchor at the same t0: rel err "
       f"{abs(z_quad(1.0, pU1, 257, t0_frac=1e-3)/ZA - 1.0):.3e}")
+
+# a table that starts higher: the loss without the Henry segment, and with it
+NA_START = {t0f: quad_study(t0_frac=t0f, anchor=False)["err"] for t0f in (1e-2, 1e-1)}
+claims.value("pi_quadrature_no_anchor_rel_t0_1em2", NA_START[1e-2], rtol=1e-3,
+             note="Henry segment dropped, the table starting at 1e-2 P")
+claims.value("pi_quadrature_no_anchor_rel_t0_1em1", NA_START[1e-1], rtol=1e-3,
+             note="Henry segment dropped, the table starting at 0.1 P")
+for t0f in (1e-2, 1e-1):
+    kept = abs(z_quad(1.0, pU1, 257, t0_frac=t0f)/ZA - 1.0)
+    print(f"table starting at {t0f:g} P: rel err {NA_START[t0f]:.3e} without the Henry segment, "
+          f"{kept:.3e} with it (K t0 does not repair a start above the linear range)")
 
 # %% [markdown]
 # ### 7.5 The Gibbs adsorption isotherm along a path, eq. (21) as a solver test
@@ -1046,7 +1087,7 @@ print(f"  spreading pressures mismatched by 1 % (eq. 40)  -> residual {PATH_MISM
 # The paper reports (p. 125) that Bering and Serpenskii "noted that the
 # Langmuir equation for mixture adsorption was not thermodynamically
 # consistent". Here is that sentence as a number. If a mixture model
-# $n_i(P, y_1)$ respects the Gibbs adsorption isotherm, the one-form
+# $n_i(P, y_1)$ with a perfect gas phase respects the Gibbs adsorption isotherm, the one-form
 # $n_t\,d\ln P + (n_1/y_1 - n_2/y_2)\,dy_1$ is exact and its integral around
 # any closed loop vanishes: $\pi$ is a state function. Around the rectangle
 # $P \in [0.2, 1]$, $y_1 \in [0.2, 0.8]$:
@@ -1139,6 +1180,10 @@ print(f"loop deficit, extended Langmuir:  {CIRC_EXTL:.6f}  =  {100*CIRC_REL:.2f}
 print(f"same deficit via the symbolic curl (Green route): {circulation_green():.6f}   "
       f"routes agree to below 1e-12 (here {ROUTE_AGREE:.1e})")
 print(f"doubling m1 - m2 multiplies the deficit by 2 to below 1e-12 (here {LINEARITY_DEV:.1e} off)")
+LOOP_SWAP = circulation(lambda Pt, yv_: ext_langmuir(Pt, yv_, m2U, b1U, m1U, b2U), **LOOP)
+print(f"capacities exchanged (m1 = {m2U:g}, m2 = {m1U:g}), same affinities: loop deficit "
+      f"{LOOP_SWAP:+.6f} against {CIRC_EXTL:+.6f}, "
+      f"the sign {'reverses' if LOOP_SWAP*CIRC_EXTL < 0 else 'does not reverse'}")
 
 
 # a loop that closes without consistency: pair U's rule plus a second site (0.5, b 1; mB2, b 3)
@@ -1284,6 +1329,8 @@ ROWS = [
         "loop_circulation_ext_langmuir": lambda: circulation(model_extl(m1U), **LOOP),
         "loop_circulation_over_scale": lambda: circulation(model_extl(m1U), **LOOP)/Z_SCALE,
         "loop_deficit_share_of_scale": lambda: abs(circulation(model_extl(m1U), **LOOP))/Z_SCALE}),
+    ("exchanged pair with equal capacities (the models coincide)", {
+        "trace_exchanged_strong_ratio_P10": lambda: trace_ratio_exchanged(10.0, m1U, m1U)}),
     ("window supremum read off the y1 scan, not refined", {
         "unequal_m_nt_dev_windowsup": lambda: window_sup(refine=False)["sup"],
         "unequal_m_nt_dev_y_at_sup": lambda: window_sup(refine=False)["y"],
@@ -1304,6 +1351,9 @@ ROWS = [
         "pi_quadrature_rel_err_257": lambda: quad_study(grid="linear")["err"]}),
     ("Henry anchor dropped (t0 = 1e-3)", {
         "pi_quadrature_rel_err_257": lambda: quad_study(t0_frac=1e-3, anchor=False)["err"]}),
+    ("Henry segment kept for a table starting at 1e-2 P and 1e-1 P", {
+        "pi_quadrature_no_anchor_rel_t0_1em2": lambda: quad_study(t0_frac=1e-2)["err"],
+        "pi_quadrature_no_anchor_rel_t0_1em1": lambda: quad_study(t0_frac=1e-1)["err"]}),
     ("left rectangle rule instead of the trapezoid", {
         "pi_quadrature_observed_order": lambda: quad_study(rule="rectangle")["worst"],
         "pi_quadrature_no_anchor_order": lambda: quad_study(t0_frac=1e-3, anchor=False,
@@ -1383,8 +1433,8 @@ print(f"claims no row fails: {missing or 'none'}")
 # ## What pymrm adds
 #
 # Nothing to the theory, and the page says so plainly: IAST is algebra plus one
-# scalar root-find per state, and most of this notebook would run with pymrm
-# uninstalled, exactly as on `J1.1`, `J1.3` and `A1.6`. What `newton` and
+# scalar root-find per state, which any root finder can do, as on `J1.1`, `J1.3` and
+# `A1.6`. What `newton` and
 # `NumJac` do here is narrow and real:
 #
 # 1. **The whole $(P, y_1)$ grid as one Newton problem.** The spreading-pressure
@@ -1397,8 +1447,10 @@ print(f"claims no row fails: {missing or 'none'}")
 #    solve raises unless `newton` reports success.
 # 2. **The general-isotherm inverse.** For pair S the pure isotherms have no
 #    analytic inverse; $P^{\circ}(z)$ is itself a vectorised `newton` solve
-#    nested inside the IAST solve. That is the machinery a user with tabulated
-#    isotherms (eq. 43) actually needs.
+#    nested inside the IAST solve. The same works for any fitted isotherm $F_i$ of
+#    eq. (43) without an analytic inverse. A tabulated isotherm does not need it:
+#    integrate the table once to $z(P)$ and interpolate $P$ as a function of $z$
+#    (`tabulated_pure`, tried in Reuse).
 # 3. **Refined maxima, closed forms and measured orders where a sweep would
 #    have been wrong.** The §7.2 supremum is a bounded maximisation refined
 #    from a scan (the grid read is 0.7 % low, printed), the dilution limits are
@@ -1408,8 +1460,10 @@ print(f"claims no row fails: {missing or 'none'}")
 #
 # The part most useful elsewhere is not pymrm: the **closed-loop consistency test of
 # §7.6**. It applies to any proposed binary mixture model $n_i(P, y_1)$ at one
-# temperature and needs no IAST solve. A loop that does not close proves that the model
-# has no spreading pressure. A loop that closes proves nothing alone, because errors of
+# temperature with a perfect gas phase, and needs no IAST solve. A loop that does not
+# close then proves that the model has no spreading pressure. At pressures where the gas
+# is not perfect, use $d\ln f_i$ of the fugacities in place of $d\ln(P y_i)$, otherwise
+# a sound model can fail the test. A loop that closes proves nothing alone, because errors of
 # opposite sign inside it cancel (the two-site rule of §7.6): repeat it on
 # sub-rectangles, or evaluate the curl over the range you use. That extended Langmuir
 # is consistent only at equal capacities is known from 1948 (§7.6); the page re-derives
@@ -1419,7 +1473,7 @@ print(f"claims no row fails: {missing or 'none'}")
 # ## Reuse
 #
 # **Use this page for** a working, tested IAST solver (`iast` +
-# `langmuir_pure`/`dualsite_pure`/`henry_pure`), the consistency-loop
+# `langmuir_pure`/`dualsite_pure`/`henry_pure`/`tabulated_pure`), the consistency-loop
 # diagnostic (`circulation`), and the reference solutions in
 # `data/iast-illustrative-reference.csv` for regression-testing your own
 # implementation (parameters in the file header; equal-capacity pair L also has
@@ -1431,12 +1485,15 @@ print(f"claims no row fails: {missing or 'none'}")
 #    match** (§2.1, symbolically). With unequal capacities it approaches IAST at low
 #    coverage but is not thermodynamically consistent (§7.6). On pair U at
 #    $P = 10$ its total amount is off by up to 21.5 % (§7.2) and its trace amounts by
-#    more: a trace of component 1 comes out 64 % too low, a trace of component 2,
-#    the weaker one, at 51 times the IAST amount (6 times at $P = 1$). If you must use it,
+#    more: a trace of component 1 comes out 64 % too low, a trace of component 2, at
+#    51 times the IAST amount (6 times at $P = 1$). The component with the smaller capacity
+#    is the one that comes out too high as a trace, also when it is the more strongly
+#    adsorbed one (§7.2). If you must use it,
 #    check the capacity ratio and the coverage, and judge it on the trace component,
 #    not on the total. As a correlation it can still fit: Ruthven (1984, p. 107) reports
 #    that Markham and Benton described their O₂–CO data well with it and unequal
-#    capacities. For ethylene and carbon dioxide on activated carbon the 1965
+#    capacities, and warns that such a fit cannot be expected to hold over the whole
+#    concentration range and must be extrapolated with caution. For ethylene and carbon dioxide on activated carbon the 1965
 #    paper (p. 125) reports that the predictions of the Langmuir model for mixtures
 #    "were not quantitative", and that the Langmuir equation gave "a rather poor fit of
 #    the pure-component adsorption isotherms".
@@ -1445,11 +1502,18 @@ print(f"claims no row fails: {missing or 'none'}")
 #    (§7.5), a thermodynamic error, not a numerical one: refinement converges
 #    to the wrong value, so no grid refinement will ever surface it.
 # 3. **The low-pressure tail of the pure isotherms is load-bearing.** The
-#    paper's own conclusions say so; §7.4 quantifies it: dropping the Henry
-#    anchor at $t_0 = 10^{-3}$ costs 4e-3 in $z$ while successive refinements
+#    paper's conclusions ask for accurate data at low coverage; §7.4 quantifies it:
+#    dropping the Henry segment below $t_0 = 10^{-3}P$ costs 4e-3 of $z$, below
+#    $10^{-2}P$ 4 % and below $0.1P$ 29 %, while successive refinements
 #    still converge at second order, so refinement looks converged while being
 #    wrong. Measure the Henry
-#    constant, or extrapolate to it explicitly, before integrating eq. (19).
+#    constant, or extrapolate to it explicitly, before integrating eq. (19), and start
+#    the integration inside the linear range. The other end matters too: Ruthven (1984,
+#    pp. 116-117) says the prediction "requires experimental single-component isotherm
+#    data for the less strongly adsorbed species up to pressures exceeding the total
+#    pressure for the binary mixture", and adds that such data are generally easily
+#    obtained. The paper's Fig. 2 runs its methane curve to more than five times the
+#    1 atm of its mixtures. Beyond the data, IAST rests on the fitted equation.
 # 4. **Composition-dependent selectivity means the isotherms are not log P shifts of
 #    each other.** Under IAST, isotherms differing only by a $\log P$ shift give
 #    exactly constant $s_{1,2}$ (§7.8). If your IAST calculation shows composition
@@ -1469,10 +1533,25 @@ print(f"claims no row fails: {missing or 'none'}")
 # for dynamics**: breakthrough is `J1.7`, and a column with a mixture is `J1.9`. **Do not read pairs L, U, S as any
 # physical system**; they are illustrative parameter sets and nothing more.
 
+# %%
+# The tabulated route of "What pymrm adds", tried once on pair S: each two-site isotherm
+# is reduced to a 60-point table in P, then integrated to z and inverted by interpolation
+# (tabulated_pure), and `iast` runs on the tables.
+TAB_P = np.geomspace(1e-4, 1e3, 60)
+tab1 = tabulated_pure(TAB_P, pS1["n"](TAB_P), pS1["K"])
+tab2 = tabulated_pure(TAB_P, pS2["n"](TAB_P), pS2["K"])
+y_tab = np.linspace(0.05, 0.95, 19)
+TAB_ERR = 0.0
+for Pt_ in (0.2, 1.0, 5.0):
+    ref, tab = iast(Pt_, y_tab, pS1, pS2), iast(Pt_, y_tab, tab1, tab2)
+    TAB_ERR = max(TAB_ERR, np.max(np.abs(tab["n1"]/ref["n1"] - 1)), np.max(np.abs(tab["n2"]/ref["n2"] - 1)))
+print(f"60-point tables of pair S, interpolation only (no nested newton for P(z)): "
+      f"largest relative error of n1 and n2, P = 0.2, 1, 5 and 19 gas compositions: {TAB_ERR:.1e}")
+
 # %% [markdown]
 # ### Claims and the prose
 #
-# Every number the prose of this notebook and of the README states is checked
+# Every computed number the prose of this notebook and of the README states is checked
 # below against the claim it quotes, so a number in the text cannot drift from
 # the computation and a cut in its precision shows in CI (agreement.json
 # "quoted"). Round-off-level results are quoted as bounds.
@@ -1491,6 +1570,7 @@ SAYS = {
     "unequal_m_n1_dilute_limit_dev": ["64 %", "64.2 %", "0.6417"],
     "trace2_ratio_P10": ["51"], "trace2_pure_pressure_ratio": ["510"],
     "trace2_ratio_P1": ["6"], "trace2_solver_vs_closed_rel": ["1.2e-6"],
+    "pi_quadrature_no_anchor_rel_t0_1em2": ["4 %"], "pi_quadrature_no_anchor_rel_t0_1em1": ["29 %"],
     "selectivity_capacity_only_ratio_P1": ["1.46"], "loop_dualsite_closed_abs": ["below 1e-12"],
     "loop_dualsite_lower_half": ["-0.035"], "loop_dualsite_upper_half": ["0.035"],
     "selectivity_dilute1_P1": ["13.660254"], "selectivity_dilute2_P1": ["60"],
@@ -1534,8 +1614,8 @@ claims.report();   # the semicolon keeps the notebook from echoing the payload
 # reference list; nothing was read from it.)
 #
 # Ruthven, D. M. (1984). *Principles of Adsorption and Adsorption Processes*,
-# Wiley-Interscience, New York. Only pp. 106–107 were read for this page, for the
-# extended Langmuir rule with unequal capacities. Its refs. 34 and 35, not read:
+# Wiley-Interscience, New York. Only pp. 106–107 and 116–117 were read for this page, for the
+# extended Langmuir rule with unequal capacities and for the data IAST needs. Its refs. 34 and 35, not read:
 # Kemball, C., Rideal, E. K. and Guggenheim, E. A. (1948). *Trans. Faraday Soc.*
 # **44**, 952; Broughton, D. B. (1948). *Ind. Eng. Chem.* **40**, 1506.
 #

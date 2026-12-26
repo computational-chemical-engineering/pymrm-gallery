@@ -15,7 +15,7 @@ conditions: >
   tabular matter is the NOTATION list and LITERATURE CITED; every experimental
   comparison (Figs. 3-10) is a figure whose points come from four external
   sources, and the pure-component inputs are given as literature citations
-  (refs. 7-11), as the pure ends of the curves in Figs. 4-8 and as the
+  (refs. 2 and 7 to 10), as the pure ends of the curves in Figs. 4-8 and as the
   already-integrated curves of Fig. 2, whose own legend
   says they are "CALCULATED FROM EXPERIMENTAL ADSORPTION ISOTHERMS OF SZEPESY &
   ILLES (1963)". What is printed as numbers - and what this file holds -
@@ -48,7 +48,7 @@ acquisition:
   tool: "poppler pdftoppm -r 300 (the scan's NATIVE resolution), cropped to each statement, read visually at digit scale"
   procedure: >
     pdfimages -list reports every page of this file as CCITT-G4 bilevel at
-    300 ppi native (2325 x 3299 px), so pages were rendered at 300 ppi and each
+    300 ppi native (2325 x 3299 px, page 6 2352 x 3314 px), so pages were rendered at 300 ppi and each
     statement cropped out of it; a larger render would only interpolate. Every
     value in this file was read off such a crop. THE TEXT LAYER WAS NOT USED FOR
     ANY DIGIT; it served only as a search index for negative claims (e.g. that
