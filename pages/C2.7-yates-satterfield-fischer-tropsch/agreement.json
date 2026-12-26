@@ -710,6 +710,78 @@
       "rtol": 0.2,
       "note": "Figure 8 reading error 0.004 on 2 residuals"
     },
+    "reuse_ph2_lo_220": {
+      "kind": "value",
+      "value": 0.3106,
+      "rtol": 0.08100810081008102,
+      "note": "three reading errors on the lowest P_CO"
+    },
+    "reuse_ph2_hi_220": {
+      "kind": "value",
+      "value": 1.0381,
+      "rtol": 0.08100810081008102,
+      "note": "three reading errors on the lowest P_CO"
+    },
+    "reuse_ph2_lo_240": {
+      "kind": "value",
+      "value": 0.1954,
+      "rtol": 0.08100810081008102,
+      "note": "three reading errors on the lowest P_CO"
+    },
+    "reuse_ph2_hi_240": {
+      "kind": "value",
+      "value": 0.9838,
+      "rtol": 0.08100810081008102,
+      "note": "three reading errors on the lowest P_CO"
+    },
+    "reuse_dev_240": {
+      "kind": "value",
+      "value": 0.16429595257887897,
+      "rtol": 0.06,
+      "note": "Figure 8 reading error 0.004 on both rates"
+    },
+    "reuse_short_220_lo": {
+      "kind": "value",
+      "value": 0.13112033195020745,
+      "rtol": 0.15,
+      "note": "Figure 8 reading error 0.004 on both rates"
+    },
+    "reuse_short_220_hi": {
+      "kind": "value",
+      "value": 0.19216954022988508,
+      "rtol": 0.1,
+      "note": "Figure 8 reading error 0.004 on both rates"
+    },
+    "reuse_clump_above": {
+      "kind": "value",
+      "value": 0.23146067415730354,
+      "rtol": 0.25,
+      "note": "reading error 0.006 of the clump edge on both rates"
+    },
+    "reuse_sd_design": {
+      "kind": "value",
+      "value": 4.029540410939196,
+      "rtol": 0.1,
+      "note": "three Monte Carlo spreads of the design reading error"
+    },
+    "reuse_sd_printed": {
+      "kind": "value",
+      "value": 23.581372701116262,
+      "rtol": 0.02,
+      "note": "three Monte Carlo spreads of the design reading error"
+    },
+    "reuse_factor_lo": {
+      "kind": "value",
+      "value": 10.589512602555185,
+      "rtol": 0.1,
+      "note": "three Monte Carlo spreads of the design reading error"
+    },
+    "reuse_factor_max": {
+      "kind": "value",
+      "value": 20.62533674609583,
+      "rtol": 0.04,
+      "note": "three Monte Carlo spreads of the design reading error"
+    },
     "r6_feed": {
       "kind": "value",
       "value": 2.9892072382216037,
@@ -1703,6 +1775,65 @@
     ],
     "r4_sse_fig8_squares": [
       "Figure 8 residuals perpendicular to the 45 degree line"
+    ],
+    "reuse_ph2_lo_220": [
+      "pressures in bar entering eq. 16 (x10)",
+      "Figures 1 and 2 exchanged"
+    ],
+    "reuse_ph2_hi_220": [
+      "pressures in bar entering eq. 16 (x10)"
+    ],
+    "reuse_ph2_lo_240": [
+      "pressures in bar entering eq. 16 (x10)",
+      "Figures 1 and 2 exchanged"
+    ],
+    "reuse_ph2_hi_240": [
+      "pressures in bar entering eq. 16 (x10)"
+    ],
+    "reuse_dev_240": [
+      "b(220 C) and b(240 C) exchanged",
+      "pressures in bar entering eq. 16 (x10)",
+      "Figure 8 axes exchanged (predicted read as measured)",
+      "printed tab2_row1_PH2 0.48 -> 0.84",
+      "printed tab2_row2_PH2 0.48 -> 0.84",
+      "printed tab2_row4_PH2 0.47 -> 0.74",
+      "printed tab2_row1_PCO 0.25 -> 0.52",
+      "printed tab2_row2_PCO 0.24 -> 0.42",
+      "printed tab2_row3_PCO 0.25 -> 0.52",
+      "printed tab2_row4_PCO 0.24 -> 0.42"
+    ],
+    "reuse_short_220_lo": [
+      "Figure 8 axes exchanged (predicted read as measured)"
+    ],
+    "reuse_short_220_hi": [
+      "Figure 8 axes exchanged (predicted read as measured)"
+    ],
+    "reuse_clump_above": [
+      "Figure 8 axes exchanged (predicted read as measured)"
+    ],
+    "reuse_sd_design": [
+      "temperatures in Celsius, not kelvin",
+      "b(220 C) and b(240 C) exchanged",
+      "pressures in bar entering eq. 16 (x10)",
+      "b-sensitivity without its factor 2"
+    ],
+    "reuse_sd_printed": [
+      "temperatures in Celsius, not kelvin",
+      "b(220 C) and b(240 C) exchanged",
+      "pressures in bar entering eq. 16 (x10)",
+      "printed sd_a_220 1.38 -> 1.83",
+      "printed sd_b_220 3.63 -> 3.36"
+    ],
+    "reuse_factor_lo": [
+      "b(220 C) and b(240 C) exchanged",
+      "pressures in bar entering eq. 16 (x10)",
+      "b-sensitivity without its factor 2"
+    ],
+    "reuse_factor_max": [
+      "b(220 C) and b(240 C) exchanged",
+      "pressures in bar entering eq. 16 (x10)",
+      "Figures 1 and 2 exchanged",
+      "b-sensitivity without its factor 2"
     ],
     "r6_feed": [
       "standard state 25 C for the feed",

@@ -5,7 +5,7 @@ doi:10.1021/ef00025a029.
 
 **Use the cobalt Fischer-Tropsch rate law of Yates and Satterfield (1991) with its fitted
 parameters at 220 and 240 °C, inside the partial pressures that were measured, and do not
-move its rate between the two with the 92.7 or 94.5 kJ/mol that the paper quotes. At the CO partial
+move its rate from one temperature to the other with the 92.7 or 94.5 kJ/mol that the paper quotes. At the CO partial
 pressures measured at both temperatures (0.145 <!-- claim: r3_common_lo --> to
 0.515 <!-- claim: r3_common_hi --> MPa) the parameters carry an apparent activation energy of
 133 <!-- claim: r3_band_lo --> to 159 <!-- claim: r3_band_hi --> kJ/mol. The paper's plot of
@@ -76,15 +76,17 @@ paper and is not covered here; `C2.22` covers a Fischer-Tropsch product distribu
 - 2026-12-22: stated that the paper does not let one say which of Table V and the quoted
   activation energies is wrong. It does: Figure 8 plots the measured rates, and at Table II's
   state the quoted 94.5 kJ/mol needs a higher rate at 220 °C than any measured there.
-- 2026-12-27: stated "Use the rate law with its fitted parameters at 220 and 240 °C" and "The
-  fits hold at 220 and 240 °C" with no condition on the partial pressures. The rate law is
-  tested only inside the partial pressures of Figures 1 and 2, and single measured rates there
-  do not lie on it exactly (Range in Reuse).
+- 2026-12-27: the opening stated "Use the rate law with its fitted parameters at 220 and
+  240 °C" with no condition on the partial pressures. The fitted parameters are tested only
+  inside the partial pressures of Figures 1 and 2. Single measured rates there do not lie on
+  the fits exactly (Range in Reuse).
 - 2026-12-27: stated "Propagate them jointly" without saying that the printed standard errors
   cannot be propagated as they are. The printed standard error of a at 220 °C does not fit the
-  correlation; take the 14.7 <!-- claim: r2_sd_a220_design --> that the design implies. The
-  factor holds at the lower end of the common range and is larger inside it, and the joint
-  standard error is a lower bound.
+  correlation; take the 14.7 <!-- claim: r2_sd_a220_design --> that the design implies. Dropping
+  the correlation multiplies the standard error of the activation energy by
+  10.6 <!-- claim: reuse_factor_lo --> at the lower end of the common P_CO range, and by up to
+  21 <!-- claim: reuse_factor_max --> inside it. The joint standard error is a lower bound,
+  because the measured rates scatter more than the printed standard errors imply.
 - 2026-12-27: stated "Between the two temperatures the law is untested here" and gave the
   distance of the three 230 °C runs from the authors' prediction. The paper prints neither the
   partial pressures nor the parameters behind that prediction, so the distance does not show
