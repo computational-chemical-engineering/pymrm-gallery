@@ -58,7 +58,7 @@ agreement: >
   mean absolute deviation in the peak wall temperature (990.4 / 986.1 / 966.9 K against
   996 / 991 / 975) and at worst 1.25 cells of the paper's own grid in its
   location. Both trends reproduced: raising the solid conductivity lowers the
-  peak and moves it downstream. The transient temperature rise is 236 degC
+  peak and moves it downstream. The transient rise of the hottest wall point is 236 degC
   against their 241, and the peak is reached at 9.73 s with a 0.05 s
   step and at 9.76 s extrapolated in the step, 3.4 % before their 10.1 s.
   Table II reproduces from geometry alone to 0.09 %, and the Lewis

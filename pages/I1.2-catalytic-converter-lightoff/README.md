@@ -4,10 +4,13 @@ A cold converter meets hot exhaust at 600 <!-- claim: stated_T_g_in_case1_K --> 
 ceramic, and after 40 s only about a fifth of the CO is converted. Then the wall
 ignites near the outlet, and the hot spot walks *upstream* against the flow
 until it sits at the inlet. **Now start with the wall at 750 <!-- claim: stated_T_s0_case2_K --> K and send in cold
-exhaust that is rich in unburned fuel, as in a sudden deceleration: the wall
-temperature goes *up* by 241 <!-- claim: paper_temperature_rise_K --> °C in the paper (236 <!-- claim: temperature_rise_K --> °C here) before it comes
-down.** The fuel is essential: with the exhaust composition of the cold start,
-the same cooling raises the wall by less than 10 <!-- claim: case2_case1_gas_rise_K --> °C.
+exhaust that is rich in unburned fuel, as in a sudden deceleration: the upstream
+part of the wall cools, but the hottest point, farther downstream, gets 241 <!-- claim: paper_temperature_rise_K --> °C
+above the starting temperature in the paper (236 <!-- claim: temperature_rise_K --> °C here) before it cools as
+well.** The rise depends on the exhaust and on the wall temperature together: with
+the exhaust of the cold start, the same cooling raises the hottest point by
+less than 10 <!-- claim: case2_case1_gas_rise_K --> °C from 750 <!-- claim: stated_T_s0_case2_K --> K, but by more than 100 <!-- claim: lean_gas_rise_from_cooler_wall_K --> °C from 675 <!-- claim: cooler_wall_start_K --> K, where the rich
+exhaust gives no rise.
 
 - **Structures:** `S4` (transient 1-D convection and reaction), `S7` (two-phase
   gas/solid with interfacial transfer)
@@ -139,10 +142,10 @@ model; the effect of the other basis on light-off is not computed.
 
 1. **Bounds keep Newton on the physical root.** The inhibition denominator of the
    kinetics gives the residual roots with negative mole fractions; without bounds,
-   full Newton steps take the first step of case 2 to one of them and report
-   convergence. `bounds=` with every mole fraction in `[0, y_in]` and the
-   temperatures in a range where the rates are defined is the only guard the
-   solve needs, with `damping="monotone"`.
+   full Newton steps can take the first step of case 2 to one of them and report
+   convergence (they do so on 160 cells, not on 80 or 320). `bounds=` with every
+   mole fraction in `[0, y_in]` and the temperatures in a range where the rates
+   are defined is the guard used here, with `damping="monotone"`.
 2. **Check every step.** With the old-time accumulation term given the wrong
    sign, `newton` stops on the temperature bound with status 8 ("stopped on a
    bound"); a march that does not check `success` reads that as a result. Here a
@@ -153,7 +156,9 @@ model; the effect of the other basis on light-off is not computed.
    to the Newton tolerance.
 4. **A refined extreme is still a fixed-step value.** Refining the peak in time
    over the length of one step removes the sampling error of up to half a step,
-   but backward Euler's own first-order error has the same sign; extrapolate in
+   but not backward Euler's own first-order error. The two can have opposite
+   signs: at the step of the Table III runs the sampled peak time is later than the refined one
+   (9.73 <!-- claim: table3_t_peak_1.675e-02 --> s), which is earlier than the extrapolated 9.76 <!-- claim: t_peak_dt_richardson_s --> s. Extrapolate in
    the step before comparing with a reference. The light-off root differs from
    linear interpolation between levels by milliseconds, far inside the
    refinement spread.
@@ -174,8 +179,14 @@ No PDF is needed to rebuild: all four datasets are committed CSVs.
 ## Corrections
 
 - 2026-12-23: stated that sudden cooling makes the wall of a hot converter go up by
-  241 °C. The rise needs the fuel-rich exhaust of case 2; with the exhaust of the
-  cold start the same cooling raises the wall by less than 10 <!-- claim: case2_case1_gas_rise_K --> °C.
+  241 °C. The 241 °C belong to the fuel-rich exhaust of case 2 and a wall at 750 <!-- claim: stated_T_s0_case2_K --> K; with the exhaust of the
+  cold start the same cooling raises the hottest point by less than 10 <!-- claim: case2_case1_gas_rise_K --> °C.
+- 2026-12-26: stated "The fuel is essential: with the exhaust composition of the cold start, the same cooling raises the wall by less than 10 °C." The rise depends on the exhaust and on the wall temperature together: with the exhaust of the cold start the hottest point rises by less than 10 <!-- claim: case2_case1_gas_rise_K --> °C from 750 <!-- claim: stated_T_s0_case2_K --> K, but by more than 100 <!-- claim: lean_gas_rise_from_cooler_wall_K --> °C from 675 <!-- claim: cooler_wall_start_K --> K, where the rich exhaust gives no rise.
+- 2026-12-26: stated that backward Euler's own first-order error in the peak time "has the same sign" as the sampling error. The two can have opposite signs: at the step of the Table III runs the sampled peak time is later than the refined one (9.73 <!-- claim: table3_t_peak_1.675e-02 --> s), which is earlier than the extrapolated 9.76 <!-- claim: t_peak_dt_richardson_s --> s.
+- 2026-12-26: advised for another pressure "at another `p_tot`, divide it by the pressure in atm". Dividing `SB_COEF` alone gives the same answer at every pressure; the rates need rewriting for that pressure as well (see Reuse in the notebook).
+- 2026-12-26: gave a list of what to change for another system that left out the catalyst area per reactor volume `OhCavendish.a_pt`. It multiplies the rates per cm² of platinum and moves the temperature rise strongly.
+- 2026-12-26: stated "An ignition front sweeping down a monolith channel". The front starts near the outlet and walks upstream to the inlet.
+- 2026-12-26: stated "the wall temperature goes *up* by 241 °C in the paper (236 °C here) before it comes down" and "The wall gets 236 K hotter". The upstream part of the wall cools; it is the hottest point, farther downstream, that gets 241 <!-- claim: paper_temperature_rise_K --> °C above the starting temperature in the paper (236 <!-- claim: temperature_rise_K --> °C here).
 - 2026-12-23: stated that the mean molar mass enters only through the gas density,
   and that the Table III residual most plausibly comes from one of four other
   quantities. The molar mass sets the molar flow of fuel, and most of the residual
