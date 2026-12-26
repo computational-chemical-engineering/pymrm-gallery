@@ -151,6 +151,16 @@
       "rtol": 0.05,
       "atol": 0.02
     },
+    "after_drop_min": {
+      "kind": "value",
+      "value": 0.278785656964601,
+      "rtol": 0.05
+    },
+    "after_drop_max": {
+      "kind": "value",
+      "value": 0.4168997828997334,
+      "rtol": 0.05
+    },
     "c4_gain_min": {
       "kind": "bound",
       "value": 4.449360268717214,
@@ -225,6 +235,26 @@
       "min": 1.4,
       "basis": "chosen",
       "note": "oxide unused, mixed twice over none"
+    },
+    "slip_both_min": {
+      "kind": "value",
+      "value": 0.9145657558959892,
+      "rtol": 0.03
+    },
+    "slip_both_max": {
+      "kind": "value",
+      "value": 2.05823984885233,
+      "rtol": 0.03
+    },
+    "slip_none_min": {
+      "kind": "value",
+      "value": 0.4054752578917082,
+      "rtol": 0.03
+    },
+    "slip_none_max": {
+      "kind": "value",
+      "value": 1.5793098365594056,
+      "rtol": 0.03
     },
     "oxide_both_min": {
       "kind": "value",
@@ -815,8 +845,11 @@
     "before_part_max": [
       "0.6"
     ],
-    "after_part_min": [
-      "0.0"
+    "after_drop_min": [
+      "0.3"
+    ],
+    "after_drop_max": [
+      "0.4"
     ],
     "after_part_max": [
       "0.5"
@@ -966,6 +999,12 @@
     "after_part_max": [
       "condition: air down to 1100 K useful (50 cells)"
     ],
+    "after_drop_min": [
+      "condition: air down to 1100 K useful (50 cells)"
+    ],
+    "after_drop_max": [
+      "condition: air down to 1100 K useful (50 cells)"
+    ],
     "c4_gain_min": [
       "condition: air down to 1100 K useful (50 cells)"
     ],
@@ -1013,6 +1052,18 @@
       "condition: air down to 1150 K useful instead of 1100 K (50 cells)"
     ],
     "c7_oxide_ratio": [
+      "reduction rate constant without temperature effect (50 cells)"
+    ],
+    "slip_both_min": [
+      "reduction rate constant without temperature effect (50 cells)"
+    ],
+    "slip_both_max": [
+      "reduction rate constant without temperature effect (50 cells)"
+    ],
+    "slip_none_min": [
+      "reduction rate constant without temperature effect (50 cells)"
+    ],
+    "slip_none_max": [
       "reduction rate constant without temperature effect (50 cells)"
     ],
     "oxide_both_min": [
