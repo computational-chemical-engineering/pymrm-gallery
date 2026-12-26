@@ -27,8 +27,8 @@
 # **Catalog ID:** `C2.7` · **Structures:** `S1`, `S2` · **Tier:** T1
 #
 # **Use the cobalt Fischer-Tropsch rate law of Yates and Satterfield (1991) with its
-# fitted parameters at 220 and 240 °C, and do not move its rate between the two with the
-# 92.7 or 94.5 kJ/mol that the paper quotes. At the CO partial pressures measured at both
+# fitted parameters at 220 and 240 °C, inside the partial pressures that were measured, and
+# do not move its rate between the two with the 92.7 or 94.5 kJ/mol that the paper quotes. At the CO partial pressures measured at both
 # temperatures, 0.145 to 0.515 MPa, the parameters carry an apparent activation energy of
 # 133 to 159 kJ/mol. The paper's plot of measured rates contradicts the quoted values: at
 # the 240 °C state that was run four times, 94.5 kJ/mol needs a rate of 0.242 to
@@ -154,7 +154,8 @@ def page_module(page):
 #
 # Not covered: the product (chain-length) distribution, which the catalogue line for
 # this entry mentions but this paper does not contain ("Product compositions obtained
-# at the same operating conditions will be reported separately", p. 168); the
+# at the same operating conditions will be reported separately", p. 168; `C2.22` covers a
+# Fischer-Tropsch product distribution); the
 # mass-transfer verification (p. 169); the other authors' data of Figs. 9 to 11; a fit
 # at 230 °C, for which no parameters are printed (its three runs in Fig. 8 are compared
 # with the authors' prediction); the linearised forms of Figs. 3 to 7; and a refit of 240 °C rates rebuilt from Figure 8 (planned, not
@@ -1657,13 +1658,49 @@ print(f"\n{len(by_row)} rows; {len(_caught)} of {len(claims.metrics)} claims are
 # ## Reuse
 
 # %%
+# Numbers of the Range and Parameter uncertainty bullets. The covariance at 220 °C is the
+# design one; "printed" keeps its correlation and replaces the standard error of a by the
+# printed one. The lone runs are the Table II rows (240 °C) and the isolated markers of
+# Figure 8 (240 and 220 °C), each against the prediction of eq. 16.
+def lone_run_deviation(T):
+    """Largest relative distance (%) of a single measured rate from its prediction."""
+    sym = {240: "triangle", 220: "square"}[T]
+    x, y = fig8_axes(C0, FIG8[(FIG8.symbol == sym) & (FIG8.status == "isolated")])
+    dev = np.abs(x - y) / y
+    if T == 240:
+        t2 = [tab2(PN, k) for k in (1, 2, 3, 4)]
+        pred = np.array([rate(PAR0["a240"], PAR0["b240"], r["PH2"], r["PCO"]) for r in t2])
+        dev = np.r_[dev, np.abs(np.array([r["R"] for r in t2]) - pred) / pred]
+    return 100 * float(dev.max())
+
+
+def reuse_numbers():
+    lo, hi = M["r3_common_lo"], M["r3_common_hi"]
+    sd_b = num(PN, "sd_b_220")
+    c220p = C220.copy()
+    c220p[0, 0] = num(PN, "sd_a_220") ** 2
+    c220p[0, 1] = c220p[1, 0] = M["r2_rho_220"] * num(PN, "sd_a_220") * sd_b
+    p = np.linspace(lo, hi, 400)
+    ratio = sd_e_app(p, PAR0, C240, C220, rho_zero=True) / sd_e_app(p, PAR0, C240, C220)
+    return {"f_lo": float(ratio[0]), "f_max": float(ratio.max()), "f_min": float(ratio.min()),
+            "sd_design": float(sd_e_app(lo, PAR0, C240, C220)),
+            "sd_printed": float(sd_e_app(lo, PAR0, C240, c220p)),
+            "dev_240": lone_run_deviation(240), "dev_220": lone_run_deviation(220)}
+
+
+REUSE = reuse_numbers()
+assert REUSE["f_min"] >= REUSE["f_lo"] - 1e-9, "the factor is smallest at the lower end only if this holds"
+
+# %%
 say("- **Rate basis.** Yates and Satterfield's rate is moles of H₂ plus CO converted per time "
     "per mass of unreduced catalyst. Maretto and Krishna (1999, eqs. 19 and 20) and Krishna and "
     "Sie (2000, eq. 17) use it as moles of CO, three times the measured activity; `F2.3` "
     "computes the reactor with both. In a balance on CO enter $-R/(1+U)$, with $U$ near 2. The catalyst lost <<loss>> wt % on reduction "
     "(p. 170), so a rate per gram of reduced catalyst is larger.\n"
-    "- **Range.** The fits hold at 220 and 240 °C over the partial pressures of Figures 1 and "
-    "2 ($P_{\\mathrm{CO}}$ <<lo:.3f>> to <<hi:.3f>> MPa at both). Every run lies above "
+    "- **Range.** The fits are for 220 and 240 °C and the partial pressures of Figures 1 and "
+    "2 ($P_{\\mathrm{CO}}$ <<lo:.3f>> to <<hi:.3f>> MPa at both). Inside them the single "
+    "measured rates that can be read lie up to <<d240:.0f>> % from the fit at 240 °C and up to "
+    "<<d220:.0f>> % at 220 °C (Table II and the lone runs of Figure 8). Every run lies above "
     "$P_{\\mathrm{CO}} = 1/b$, so the rate maximum is an extrapolation, and so is any "
     "conversion that takes the outlet $P_{\\mathrm{CO}}$ below the lowest measured value "
     "(dashed lines in R6).\n"
@@ -1671,18 +1708,34 @@ say("- **Rate basis.** Yates and Satterfield's rate is moles of H₂ plus CO con
     "below) carries $E_{\\mathrm{app}}$ = <<b0:.0f>> to <<b1:.0f>> kJ/mol over the measured "
     "range, not the <<q1>> to <<q2>> kJ/mol of the abstract. Do not rescale the rate with "
     "94.5 kJ/mol: from 240 °C it gives rates above every one measured at 220 °C at <<nm:d>> of "
-    "the 17 states run there. Between the two temperatures the law is untested here: the three "
-    "runs at 230 °C in Figure 8 lie <<s0:.0f>> to <<s1:.0f>> % below the authors' own prediction.\n"
+    "the 17 states run there. The <<b0:.0f>> to <<b1:.0f>> kJ/mol are apparent values at fixed "
+    "partial pressures and describe the two fits of this paper. Do not carry them over to another "
+    "cobalt catalyst: the paper cites apparent activation energies of <<l0:.0f>> to <<l1:.0f>> kJ/mol "
+    "from other studies, calculated from rates at similar pressures (pp. 172 and 173), and "
+    "<<ly:.0f>> kJ/mol for the constant $a$ of Yang et al. (p. 173). "
+    "This page cannot test the law between the two temperatures: for its three runs at 230 °C "
+    "(Figure 8) the paper prints neither the partial pressures nor the parameters behind its "
+    "prediction. The runs lie <<s0:.0f>> to <<s1:.0f>> % below that prediction, but this does not show "
+    "how well a two-point form through Table V does at 230 °C.\n"
     "- **Parameter uncertainty.** The design correlates $a$ and $b$ to <<r240:.3f>> (240 °C) "
-    "and <<r220:.3f>> (220 °C). Propagate them jointly: dropping the correlation multiplies the "
-    "standard error of $E_{\\mathrm{app}}$ by <<f:.1f>>.\n"
+    "and <<r220:.3f>> (220 °C). Propagate them jointly. At 220 °C take <<sa:.1f>> "
+    "mmol/(min g MPa²) as the standard error of $a$, which the design implies with the printed "
+    "$\\sigma_b$, and not the printed <<sap:.2f>>, which does not fit this correlation (R2). With "
+    "the printed value the standard error of $E_{\\mathrm{app}}$ at $P_{\\mathrm{CO}}$ = <<lo:.3f>> MPa "
+    "would be <<sd1:.0f>> kJ/mol, with the design value <<sd0:.1f>> kJ/mol. Dropping the correlation "
+    "multiplies the standard error of $E_{\\mathrm{app}}$ by <<f:.1f>> at the lower end of the common "
+    "$P_{\\mathrm{CO}}$ range, and by at least that over it (largest factor <<fmax:.0f>>). Figure 8 scatters more than the "
+    "printed standard errors imply (R4), so the joint standard error is still a lower bound.\n"
     "- Related pages: `F2.3` (slurry bubble column with these kinetics), `C1.1` "
     "(Hougen-Watson discrimination), `C2.13` (a self-inhibited rate with a maximum in an "
     "integral reactor), `C2.1` (an LHHW parameter set and its reactor).",
     loss=printed(PN, "reduction_loss"), lo=M["r3_common_lo"], hi=M["r3_common_hi"],
     b0=M["r3_band_lo"], b1=M["r3_band_hi"], q1=printed(PN, "E_abstract_lo"),
     q2=printed(PN, "E_abstract_hi"), r240=M["r2_rho_240_lo"], r220=M["r2_rho_220"],
-    f=M["r3_sdE_rho0"] / M["r3_sdE_at_min"], nm=M["r4_n_moved_above"],
+    f=REUSE["f_lo"], fmax=REUSE["f_max"], sa=M["r2_sd_a220_design"], sap=num(PN, "sd_a_220"),
+    sd0=REUSE["sd_design"], sd1=REUSE["sd_printed"], d240=REUSE["dev_240"], d220=REUSE["dev_220"],
+    l0=num(PN, "E_lit_lo"), l1=num(PN, "E_lit_hi"), ly=num(PN, "E_lit_yang_a"),
+    nm=M["r4_n_moved_above"],
     s0=100 * M["r4_fig8_230_lo"], s1=100 * M["r4_fig8_230_hi"])
 
 # %%
