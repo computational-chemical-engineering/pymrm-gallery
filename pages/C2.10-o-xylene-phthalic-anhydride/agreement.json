@@ -475,6 +475,11 @@
       "value": -1.81640625,
       "rtol": 0.02
     },
+    "limit_per_ln_factor_C": {
+      "kind": "value",
+      "value": 32.64275068424232,
+      "rtol": 0.02
+    },
     "t0crit_2d_book_C": {
       "kind": "value",
       "value": 357.6275329589844,
@@ -563,6 +568,9 @@
     ],
     "heat_transfer_slope_C_per_pct": [
       "0.3"
+    ],
+    "limit_per_ln_factor_C": [
+      "33"
     ],
     "rise363_kelvin273_shift_C": [
       "1.9"
@@ -874,6 +882,9 @@
       "only lam_R scaled (alpha_w fixed)"
     ],
     "ten_percent_limit_shift_C": [
+      "only lam_R scaled (alpha_w fixed)"
+    ],
+    "limit_per_ln_factor_C": [
       "only lam_R scaled (alpha_w fixed)"
     ],
     "ten_percent_lam_only_shift_C": [

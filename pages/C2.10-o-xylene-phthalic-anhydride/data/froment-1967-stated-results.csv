@@ -2,7 +2,7 @@
 # Every NUMERICAL result stated in the paper's running text about the o-xylene
 # case (pp. 24, 26, 27), read from native 300 ppi renders. These are the
 # authors' own COMPUTED results (Crank-Nicolson on the 2-D model, numerical
-# integration on the 1-D model) - the paper contains no experimental data, so
+# integration on the 1-D model) - the paper contains no measurements of this reactor or of its kinetics, so
 # comparing against these rows is reproduction of a published reference
 # solution, not validation against measurement.
 # "qualifier" preserves the paper's own wording ("about", "now found to be").

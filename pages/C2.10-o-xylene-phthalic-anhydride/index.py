@@ -17,7 +17,7 @@
 # %% [markdown]
 # ---
 # title: "o-Xylene to phthalic anhydride: the classic hot spot"
-# description: "Froment's 1967 two-dimensional pseudo-homogeneous model predicts hot spots and runaway in a cooled o-xylene oxidation tube: both of his models rebuilt from the printed constants, the runaway limit located at 360 °C (2-D) and 364 °C (1-D), and its sensitivity to the heat-transfer data measured."
+# description: "Froment's 1967 two-dimensional pseudo-homogeneous model predicts hot spots and runaway in a cooled o-xylene oxidation tube: both of his models rebuilt from the printed constants, the runaway limit located at 360 °C (2-D) and 364 °C (1-D), and its sensitivity to the heat-transfer parameters computed."
 # categories: [sec:C, struct:S2, struct:S6, tier:T0, data:tier6, phase:gas-solid]
 # date: 2026-08-05
 # ---
@@ -28,22 +28,24 @@
 # **Tier:** T0 · covers `D3.4` (the multitubular reactor half of the same paper;
 # the scope argument is in the case files)
 #
-# **A cooled tube that oxidises *o*-xylene to phthalic anhydride (2.5 cm wide,
-# 3 m of catalyst, 44 g/Nm³ of xylene in air, salt bath at the inlet
-# temperature) shows a mild hot spot, 30 °C above the inlet, at 357 °C and is at
-# the edge of runaway at an inlet three degrees higher. Rebuilt from the constants printed by Froment
-# (1967), with nothing fitted, the model that resolves the radial temperature
+# Froment's two-dimensional model of a cooled tube that oxidises *o*-xylene to
+# phthalic anhydride (2.5 cm wide, 3 m of catalyst, 44 g/Nm³ of xylene in air, salt
+# bath at the inlet temperature) gives a mild hot spot for an inlet at 357 °C, 30 °C
+# above the inlet as the mean over the cross-section and more on the axis, and is at
+# the edge of runaway at an inlet three degrees higher. **Rebuilt from the
+# constants printed by Froment (1967), with nothing fitted, the model that resolves the radial temperature
 # profile runs away above 360.0 °C and the one-dimensional model above 363.9 °C,
-# so the simpler model puts the limit about 4 °C higher. At 357 °C the bed is
+# so the simpler model puts the limit about 4 °C higher.** At 357 °C the bed is
 # too short: the phthalic anhydride conversion at 3 m is 10 % below its maximum,
 # which lies at 6.6 m, and a hotter inlet that would shorten this distance runs
 # into the runaway limit. That limit moves by about 0.3 °C for every percent by
 # which both heat-transfer parameters change together, and by about 2.4 °C when the
 # activation energies are divided by 1.987 instead of the paper's 1.98 (to 357.6 and
 # 361.5 °C: the gap between the models stays, the mild hot spot at 357 °C does not),
-# so the input data, not the numerics, decide how close to it one can operate. All
-# comparisons are with the author's own 1967 computations; the paper contains no
-# measurements.**
+# so the input data and the choice of the model, not the numerics, decide how close
+# to it one can operate. All comparisons are with the author's own 1967
+# computations; the paper contains no measurements of this reactor or of its
+# kinetics.
 #
 # Froment's 1967 paper is a widely used demonstration of this sensitivity with a
 # two-dimensional pseudo-homogeneous model. It builds on earlier two-dimensional
@@ -200,6 +202,14 @@ claims = Claims(PAGE.split("-")[0])
 # = -\alpha\,t$, the tube-wall and coolant-side resistances neglected. Radial
 # mean values are $\zeta_m = 2\int_0^1 \zeta\,(r/R)\,\mathrm{d}(r/R)$.
 #
+# Gas and catalyst have the same temperature in both models: the paper's
+# "effective transport concept does not distinguish between the gas and solid
+# temperatures", and it remarks that "the upper part of Curve 1 may be
+# considerably in error, because the heat transfer between gas and solid may
+# become rate-controlling" (p. 25). Curve 1 is the 360 °C curve of its Figure 9. It
+# adds: "There can be no doubt, however, about the existence of critical conditions
+# for a feed temperature of 360° C."
+#
 # **The one-dimensional model** (p. 25) is the radially lumped reduction,
 #
 # $$
@@ -259,8 +269,8 @@ claims = Claims(PAGE.split("-")[0])
 # - **The absolute-temperature offset is not printed.** The baseline here uses
 #   $T[\mathrm{K}] = t\,[°\mathrm{C}] + 273.15$; 1967 practice was often $+273$.
 #   The 0.15 K difference is 0.024 % in absolute temperature at 357 °C, which the
-#   activation energy amplifies to about 0.5 % in $k_1$, and the runaway limit
-#   sits on an exponential knife edge, so the sensitivity rows below show both
+#   activation energy amplifies to about 0.5 % in $k_1$, and a hot spot
+#   close to the runaway limit is very sensitive to it, so the sensitivity rows below show both
 #   conventions.
 # - **Bed length** is taken as 3 m ("2.5 to 3 meters long").
 #
@@ -345,7 +355,11 @@ print(f"  0.15 K of the Kelvin offset at 357 degC: {100 * 0.15 / (357 + 273.15):
 # %% [markdown]
 # ## The data
 #
-# **There is no experimental dataset in this paper**, and none is claimed here.
+# **There is no measurement of this reactor or of its kinetics in the paper**, and
+# none is claimed here. The measured data it shows are transport coefficients of
+# other authors (Figures 3 to 6 and 15); it calls variations of 10 % in the
+# heat-transfer coefficients "well within the spread of the experimental results"
+# (p. 27).
 # The kinetics are presented by Froment as "fairly representative of the gas
 # phase air oxidation of *o*-xylene into phthalic anhydride on V₂O₅ catalysts":
 # asserted, not fitted to data in this document, and Calderbank (the second name
@@ -682,6 +696,14 @@ print(f"outlet selectivity x/y at 357 degC = {SEL_EXIT:.3f}, total conversion y 
       "(the paper's Figure 10 is not digitised, so only its shape is compared)")
 
 # %% [markdown]
+# For a bed that cannot be made longer the paper sees "only one way out, that is
+# to realize an entirely different type of temperature profile, showing no real
+# hot spot, but leading all together to a higher average temperature. An
+# appropriate dilution of the catalyst with inert packing in the early sections
+# of the bed would make this possible" (p. 25). This page does not compute that
+# profile.
+
+# %% [markdown]
 # ### The one-dimensional model with the derived U, and the two runaway limits
 #
 # The 1-D model must use $U$ built from the same $\lambda_R$ and $\alpha_w$; the
@@ -797,6 +819,12 @@ for c, T0c in CRIT_BY_CONC.items():
 print(f"the limit rises by {D_44_38:.1f} degC from 44 to 38 and a further {D_38_32:.1f} degC "
       "to 32 g/Nm3: the direction and steepening the paper's Figure 11 draws. The figure "
       "itself is not digitised; no quantitative claim is made about its curve positions.")
+
+# %% [markdown]
+# The limit rises as the feed gets weaker, so at a fixed inlet temperature the distance to
+# the limit grows. For a bed that cannot be made longer the paper still concludes, for
+# its range of inlet concentrations, that "No gain in safety margin is to be expected
+# from a decrease in inlet concentration" (p. 25). This page does not test that conclusion.
 
 # %% [markdown]
 # ## Validation
@@ -1550,11 +1578,11 @@ print(f"the 360 degC profile lies between those two limits: its peak mean rise g
 SCALES = np.linspace(0.95, 1.25, 13)
 
 
-def limit_scaled(s, scale_lam=True, scale_aw=True):
+def limit_scaled(s, scale_lam=True, scale_aw=True, lo=355.0, hi=375.0):
     """2-D runaway limit with lambda_R and/or alpha_w multiplied by ``s``."""
     c = replace(CASE, lam_R=CASE.lam_R * (s if scale_lam else 1.0),
                 alpha_w=CASE.alpha_w * (s if scale_aw else 1.0))
-    return limit_2d(lo=355.0, hi=375.0, tol=1e-2, n_r=N_R_SWEEP, case=c)
+    return limit_2d(lo=lo, hi=hi, tol=1e-2, n_r=N_R_SWEEP, case=c)
 
 
 def margin_curve(scale_lam=True, scale_aw=True):
@@ -1578,6 +1606,22 @@ UP_BOTH = CRIT_VS_SCALE[I_UP] - CRIT_VS_SCALE[I_NOM]
 UP_LAM = CRIT_LAM_ONLY[I_UP] - CRIT_LAM_ONLY[I_NOM]
 DOWN_BOTH = limit_scaled(0.90) - CRIT_VS_SCALE[I_NOM]               # direct -10 %
 DOWN_LAM = limit_scaled(0.90, scale_aw=False) - CRIT_LAM_ONLY[I_NOM]
+
+
+def log_sensitivity(scale_aw=True):
+    """Shift of the limit divided by ln s, for the factors 0.5, 0.9, 1.1 and 2 on lambda_R
+    (and on alpha_w when ``scale_aw``); 0.9 and 1.1 are the direct changes above."""
+    crit, down, up = ((CRIT_VS_SCALE, DOWN_BOTH, UP_BOTH) if scale_aw
+                      else (CRIT_LAM_ONLY, DOWN_LAM, UP_LAM))
+    shift = {0.5: limit_scaled(0.5, scale_aw=scale_aw, lo=325.0, hi=375.0) - crit[I_NOM],
+             0.9: down, 1.1: up,
+             2.0: limit_scaled(2.0, scale_aw=scale_aw, lo=355.0, hi=400.0) - crit[I_NOM]}
+    return {k: v / np.log(k) for k, v in shift.items()}, shift
+
+
+LOG_SENS, LOG_SHIFT = log_sensitivity()
+LOG_SENS_LAM = log_sensitivity(scale_aw=False)[0]
+LIMIT_PER_LN = float(np.mean(list(LOG_SENS.values())))
 fig, ax = plt.subplots(figsize=(6.4, 4.0))
 ax.plot(100 * (SCALES - 1), CRIT_VS_SCALE, "o-", lw=1.6, ms=4,
         label=r"$\lambda_R$ and $\alpha_w$ together")
@@ -1593,6 +1637,9 @@ print(f"mean sensitivity over -5 to +25 %: {SLOPE:.2f} degC of runaway limit per
       "prediction 'requires a degree of precision in the measurement of the experimental "
       "parameters seldom achieved'. The Pe_mR shift above is "
       f"what {PE8_SHIFT / SLOPE_NOMINAL:.2f} % in both parameters does.")
+print("limit shift for a common factor s on both parameters, and its ratio to ln s: "
+      + ", ".join(f"s = {k}: {LOG_SHIFT[k]:.2f} degC, {v:.1f} degC" for k, v in LOG_SENS.items())
+      + f"; mean of the ratios {LIMIT_PER_LN:.1f} degC")
 print(f"a direct change of 10 %: the limit rises by {UP_BOTH:.2f} degC when both parameters rise "
       f"and by {UP_LAM:.2f} degC for lambda_R alone; it falls by {-DOWN_BOTH:.2f} and "
       f"{-DOWN_LAM:.2f} degC for a fall of 10 %")
@@ -1605,6 +1652,7 @@ claims.value("ten_percent_limit_shift_C", UP_BOTH, rtol=0.02)
 claims.value("ten_percent_lam_only_shift_C", UP_LAM, rtol=0.02)
 claims.value("minus_ten_percent_limit_shift_C", DOWN_BOTH, rtol=0.02)
 claims.value("minus_ten_percent_lam_only_shift_C", DOWN_LAM, rtol=0.02)
+claims.value("limit_per_ln_factor_C", LIMIT_PER_LN, rtol=0.02)
 claims.value("t0crit_2d_book_C", T0C_2D_BOOK, rtol=1e-5)
 claims.value("t0crit_1d_book_C", T0C_1D_BOOK, rtol=1e-5)
 claims.value("book_limit_drop_2d_C", T0C_2D - T0C_2D_BOOK, rtol=1e-3)
@@ -1628,6 +1676,8 @@ brk("only lam_R scaled (alpha_w fixed)", "heat_transfer_slope_C_per_pct", SLOPE_
 brk("only lam_R scaled (alpha_w fixed)", "heat_transfer_slope_nominal_C_per_pct",
     slopes(CRIT_LAM_ONLY)[1])
 brk("only lam_R scaled (alpha_w fixed)", "ten_percent_limit_shift_C", UP_LAM)
+brk("only lam_R scaled (alpha_w fixed)", "limit_per_ln_factor_C",
+    float(np.mean(list(LOG_SENS_LAM.values()))))
 brk("both parameters scaled", "ten_percent_lam_only_shift_C", UP_BOTH)
 brk("only lam_R scaled (alpha_w fixed)", "minus_ten_percent_limit_shift_C", DOWN_LAM)
 brk("both parameters scaled", "minus_ten_percent_lam_only_shift_C", DOWN_BOTH)
@@ -1662,6 +1712,7 @@ claims.says("6.6", "z_pa_max_357_m")                         # Four results
 claims.says("10%", "pa_shortfall_at_3m_357")                 # Four results
 claims.says("3.2", "z_pa_max_360_m")                         # Four results
 claims.says("0.3", "heat_transfer_slope_C_per_pct")          # Reuse
+claims.says("33", "limit_per_ln_factor_C")                   # Reuse
 claims.says("1.9", "rise363_kelvin273_shift_C")              # Reuse
 claims.says("3.1", "ten_percent_limit_shift_C")              # Reuse: "about 3.1 degC"
 claims.says("1.6", "ten_percent_lam_only_shift_C")           # Reuse
@@ -1733,10 +1784,11 @@ print("claims with no failing row:", ", ".join(_open) or "none")
 # | Change | Where |
 # |---|---|
 # | Other kinetics in a fixed-bed tube | write a pointwise `source(u)` for state `(n_r, n_f)` and pass it to `model.Tube2D` / `model.Tube1D`; `NumJac` takes its Jacobian |
-# | More species or a second temperature | one more field: one more entry in `dispersion` and `wall` |
+# | More species | one more field: one more entry in `dispersion` and `wall`. Keep the temperature last, or pass `field=` to `march` and `hot_spot`: the cap and the hot spot use the last field |
+# | A catalyst temperature that differs from the gas temperature | not one more field, because the solid does not flow. Solve the heat balance of the particle for its temperature inside `source(u)`, take the lowest solution, return the rates at that temperature, and the heat that crosses the film as the heat source of the gas. Where the lowest solution ceases to exist the particle ignites: stop the march there and count it as a runaway. This balance does not describe an ignited particle: that also needs the mass transfer through the film |
 # | A coolant temperature other than the inlet's, constant along the tube | `u_wall=` (the wall condition becomes `dt/dr = -alpha (t - t_wall)`) |
-# | A steady 1-D formulation | `model.Tube1DSteady` (upwind finite volumes, `pymrm.newton`) |
-# | A runaway or ignition threshold | `model.critical_inlet` with a predicate that marches from the inlet; it checks both bracket ends |
+# | A steady 1-D formulation | `model.Tube1DSteady` (first-order upwind finite volumes, `pymrm.newton`), for cases below the runaway limit: close to it refine the grid, and above it Newton may not converge from a zero start |
+# | A runaway or ignition threshold | `model.critical_inlet` with a predicate that marches from the inlet; it checks both bracket ends. Repeat it with a second cap: with a weak feed the peak grows gradually, and the threshold then depends on the cap |
 #
 # **What `Tube2D` assumes**, and so what a new use must also satisfy: plug flow
 # with the same unit convective coefficient for every field (the equations
@@ -1747,9 +1799,10 @@ print("claims with no failing row:", ", ".join(_open) or "none")
 # velocity profile, temperature-dependent properties or a coolant that heats
 # up along the tube need changes to the class, not only a new source.
 #
-# - **The 1-D runaway machinery** with criteria instead of brute force is the
-#   sibling page [`D2.2`](../D2.2-van-welsenaere-froment-runaway/): same
-#   reactor, same $k_1$, closed-form critical-inlet criteria.
+# - **Runaway criteria instead of a march** are on the sibling page
+#   [`D2.2`](../D2.2-van-welsenaere-froment-runaway/): the same reactor and the
+#   same $k_1$, but with one first-order reaction A → B. The criteria give a critical inlet
+#   pressure. Do not apply them to the three reactions of this page.
 # - **The S6 radial-operator pattern** (cylindrical `construct_grad`/
 #   `construct_div`, Robin wall) is shared with
 #   [`A2.3`](../A2.3-taylor-aris-dispersion/) (dispersion closure) and
@@ -1768,16 +1821,17 @@ print("claims with no failing row:", ", ".join(_open) or "none")
 # **Limits to keep in mind.** The kinetics are pseudo-first-order effective rate
 # laws at 1 atm in large air excess on a 1960s V₂O₅ catalyst, asserted by the
 # paper as representative and never fitted to data in this document; do not
-# transplant them quantitatively. The runaway limit is exponentially sensitive:
-# this page measures 0.3 °C of limit per percent when $\lambda_R$ and $\alpha_w$
-# change together (so a rise of 10 % in both moves it by about 3.1 °C, a rise of 10 %
-# in $\lambda_R$ alone by about 1.6 °C), and even the
-# unprinted 273-vs-273.15 Kelvin convention, 0.5 % in $k_1$, moves every
-# limit by exactly 0.15 °C (the model sees only $T_0$ plus the offset) and the
-# 363 °C hot spot by 1.9 °C. Any reuse of the *numbers* (rather than the pattern)
-# inherits that sensitivity.
+# transplant them quantitatively. The rates grow exponentially with temperature,
+# and the runaway limit shifts by about 33 °C times the natural logarithm of a
+# common factor on $\lambda_R$ and $\alpha_w$ (2-D model, 44 g/Nm³, computed here for
+# the factors 0.5, 0.9, 1.1 and 2): 0.3 °C per percent, about 3.1 °C for a rise of 10 % in both, about
+# 1.6 °C for a rise of 10 % in $\lambda_R$ alone. The hot spot close to the limit
+# is far more sensitive. Even the unprinted 273-vs-273.15 Kelvin convention, 0.5 %
+# in $k_1$, moves the 363 °C hot spot by 1.9 °C, and every limit by exactly
+# 0.15 °C (the model sees only $T_0$ plus the offset). Any reuse of the *numbers*
+# (rather than the pattern) inherits that sensitivity.
 #
-# **Take the rate constants from one document, with its gas constant.** The
+# **To reproduce the case, take the rate constants from the 1967 paper, with its gas constant of 1.98.** The
 # author's textbook (Froment, De Wilde & Bischoff 2011, section 11.7.3) restates
 # this case with $E/R$ values that are $E/1.987$ where the paper has $E/1.98$.
 # The 2-D model gives a hot spot of 29.5 °C at 357 °C with the paper's rate constants
