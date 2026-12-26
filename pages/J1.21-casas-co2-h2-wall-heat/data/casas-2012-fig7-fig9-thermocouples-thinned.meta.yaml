@@ -1,0 +1,54 @@
+dataset_id: casas-2012-fig7-fig9-thermocouples-thinned
+title: 'Figs. 7 and 9 of Casas et al. (2012): measured temperatures of 21 runs, thinned'
+status: complete
+provenance_tier:
+  tier: 4
+  note: DIGITISED figure reads, not data tables.
+source:
+  authors:
+  - Casas, N.
+  - Schell, J.
+  - Pini, R.
+  - Mazzotti, M.
+  year: 2012
+  title: 'Fixed bed adsorption of CO2/H2 mixtures on activated carbon: experiments and modeling'
+  container: Adsorption 18, 143-161
+  doi: 10.1007/s10450-012-9389-z
+  access: Publisher PDF held outside the repository, lawful access. No PDF and no page image is stored in this repository.
+  licence: all rights reserved (facts extracted; no figure or page image is reproduced)
+acquisition:
+  method: digitised
+  resolution: 'vector paths of the PDF: no pixel grid; axis ticks fitted linearly, residual below 2 % of a tick'
+  tool: pdftocairo -svg and a script of the planner (j121_plan_progress.md and j121_study_*.py describe it), kept in the
+    build notes (gallery-p-notes), not in the repository
+  operator: planner (Claude Opus 5.6, assisted); sidecar brought to the repository schema by the builder
+  date: '2026-12-25'
+  figure: Fig. 7 (journal page 155) and Fig. 9 (journal page 157)
+  estimated_error: about 0.1 K and 0.3 s
+  procedure: measured symbols, thinned to at most 60 per thermocouple; the thermocouples are told apart by the order of
+    arrival
+conditions: 21 runs at 25 and 45 C, 5 to 35 bar, 25 to 75 % CO2.
+omitted: '25 C, 50/50, 35 bar: the last symbol of each of the five thermocouples (448.8 s; 305.91, 317.48, 320.33, 323.91,
+  324.64 K) lies on the right frame of the panel and jumps 5 to 11 K above the cooling curve; left out of this file, 2026-12-25'
+columns:
+- name: T_set_C
+  unit: degC
+  description: set temperature of the run
+- name: y_CO2
+  unit: '-'
+  description: mole fraction CO2 in the feed, the rest is H2
+- name: p_bar
+  unit: bar
+  description: nominal pressure, as named in the paper
+- name: z_cm
+  unit: cm
+  description: distance from the inlet
+- name: t_s
+  unit: s
+  description: time
+- name: T_K
+  unit: K
+  description: measured temperature
+use: cooling curves in the score, and the arrivals at set temperature + 8 K of the run at 45 C, 25/75, 5 bar
+redistribution_basis: Numerical values are facts, not protected by copyright (Feist, 1991); extraction for scientific research
+  is covered by Art. 15n Auteurswet (DSM Art. 3). No figure, table image or page image is reproduced.

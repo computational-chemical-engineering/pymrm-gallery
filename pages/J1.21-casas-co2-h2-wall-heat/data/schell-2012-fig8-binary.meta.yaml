@@ -1,0 +1,44 @@
+dataset_id: schell-2012-fig8-binary
+title: 'Fig. 8 of Schell et al. (2012): measured CO2/H2 loadings at 25 C'
+status: complete
+provenance_tier:
+  tier: 4
+  note: DIGITISED figure reads, not data tables.
+source:
+  authors:
+  - Schell, J.
+  - Casas, N.
+  - Pini, R.
+  - Mazzotti, M.
+  year: 2012
+  title: Pure and binary adsorption of CO2, H2, and N2 on activated carbon
+  container: Adsorption 18, 49-65
+  doi: 10.1007/s10450-011-9382-y
+  access: Publisher PDF held outside the repository, lawful access. No PDF and no page image is stored in this repository.
+  licence: all rights reserved (facts extracted; no figure or page image is reproduced)
+acquisition:
+  method: digitised
+  resolution: 'vector paths of the PDF: no pixel grid; axis ticks fitted linearly, residual below 2 % of a tick'
+  tool: pdftocairo -svg and a script of the planner (j121_plan_progress.md and j121_study_*.py describe it), kept in the
+    build notes (gallery-p-notes), not in the repository
+  operator: planner (Claude Opus 5.6, assisted); sidecar brought to the repository schema by the builder
+  date: '2026-12-25'
+  figure: Fig. 8, journal page 61
+  estimated_error: 0.03 mol/kg
+conditions: 25 C; 2, 3 and 8 MPa.
+columns:
+- name: p_MPa
+  unit: MPa
+  description: pressure
+- name: y_CO2
+  unit: '-'
+  description: mole fraction CO2 in the gas
+- name: q_CO2_mol_kg
+  unit: mol/kg
+  description: CO2 loading
+- name: q_H2_mol_kg
+  unit: mol/kg
+  description: H2 loading; doubtful in the words of the source (leak)
+use: test of the mixture isotherm for CO2
+redistribution_basis: Numerical values are facts, not protected by copyright (Feist, 1991); extraction for scientific research
+  is covered by Art. 15n Auteurswet (DSM Art. 3). No figure, table image or page image is reproduced.

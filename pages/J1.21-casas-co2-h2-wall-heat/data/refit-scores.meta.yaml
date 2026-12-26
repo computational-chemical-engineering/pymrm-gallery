@@ -1,0 +1,55 @@
+dataset_id: refit-scores
+title: Constants and scores of fourteen versions of the model
+status: complete
+provenance_tier:
+  tier: 6
+  note: COMPUTED values of a second code, not measurements.
+source:
+  authors:
+  - PyMRM Gallery contributors
+  year: 2026
+  title: Refits of the column model to the 21 measured runs
+  container: computed for this page from the digitised temperatures
+  doi: 10.1007/s10450-012-9389-z
+  access: derived from the digitised Figs. 7 and 9 in this folder
+  licence: computed values (no text, figure or page image reproduced)
+acquisition:
+  method: computed offline, not by the page
+  resolution: 4 digits
+  tool: 'explicit finite volumes on 60 cells (numpy, numba, scipy least_squares; no pymrm, no page code): plancheck_j121/rivals.py
+    found the constants, j121_build_refits.py recomputed velocities and scores at the rounded constants; both kept in the
+    build notes (gallery-p-notes)'
+  operator: plan-check agent and builder (Claude Opus 5.6, assisted)
+  date: '2026-12-25'
+  estimated_error: fixed point on the mean arrival error, stopped below 0.4 %
+conditions: one velocity factor per run (feed over 10 cm3/s), found so that the mean error of the arrival at 35 to 110 cm
+  vanishes; the constants of each refit were fitted to all 21 runs. The h_L law and the velocities of the four refits Cs 600, dH 40, axis 1.334 dH 19.3 and axis 1.5 dH 16 were fitted with a second code by the reviewer (explicit finite volumes, 60 cells); their scores were computed with the model of this page (model.py, 60 cells).
+columns:
+- name: refit
+  unit: '-'
+  description: name of the refit
+- name: h0
+  unit: W/(m2 K)
+  description: bed-to-wall coefficient at 15 bar
+- name: a
+  unit: '-'
+  description: its pressure exponent
+- name: arrival_mean_pct
+  unit: '%'
+  description: mean arrival error, 35 to 110 cm
+- name: arrival_rms_pct
+  unit: '%'
+  description: rms arrival error, 35 to 110 cm
+- name: peak_mean_K
+  unit: K
+  description: mean error of the highest reading
+- name: peak_rms_K
+  unit: K
+  description: rms error of the highest reading
+- name: tail_rms_K
+  unit: K
+  description: rms error 60, 120 and 200 s after arrival
+- name: score
+  unit: '-'
+  description: 'sum of squares: arrivals over 5 % (10 cm at 0.3 weight), peaks over 3 K, cooling over 3 K with weight 1/3'
+use: offline scores printed beside the live ones

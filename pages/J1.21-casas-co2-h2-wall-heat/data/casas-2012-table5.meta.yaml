@@ -1,0 +1,45 @@
+dataset_id: casas-2012-table5
+title: 'Table 5 of Casas et al. (2012): simulated breakthrough times'
+status: complete
+provenance_tier:
+  tier: 2
+  note: Printed table of SIMULATED values.
+source:
+  authors:
+  - Casas, N.
+  - Schell, J.
+  - Pini, R.
+  - Mazzotti, M.
+  year: 2012
+  title: 'Fixed bed adsorption of CO2/H2 mixtures on activated carbon: experiments and modeling'
+  container: Adsorption 18, 143-161
+  doi: 10.1007/s10450-012-9389-z
+  access: Publisher PDF held outside the repository, lawful access. No PDF and no page image is stored in this repository.
+  licence: all rights reserved (facts extracted; no figure or page image is reproduced)
+acquisition:
+  method: transcribed
+  resolution: 300 ppi page image; printed to 5 s
+  table: Table 5, journal page 158
+  operator: planner (Claude Opus 5.6, assisted); checked against the page image by the builder
+  date: '2026-12-25'
+  estimated_error: half of the printed 5 s
+conditions: 24 conditions; breakthrough at a mole fraction of 0.002 (p. 158).
+columns:
+- name: T_C
+  unit: degC
+  description: temperature
+- name: y_CO2
+  unit: '-'
+  description: mole fraction CO2 in the feed
+- name: p_bar
+  unit: bar
+  description: pressure as printed
+- name: t_H2_s
+  unit: s
+  description: breakthrough time of H2
+- name: t_CO2_s
+  unit: s
+  description: breakthrough time of CO2
+use: the 24 conditions; test of the CO2 times
+redistribution_basis: Numerical values are facts, not protected by copyright (Feist, 1991); extraction for scientific research
+  is covered by Art. 15n Auteurswet (DSM Art. 3). No figure, table image or page image is reproduced.
