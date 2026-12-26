@@ -4715,7 +4715,7 @@ models:
     data: {tier: 6, method: table, status: complete}
     note: >
       Covers D3.4 (the multitubular-reactor half of the same paper): the paper
-      prints no kinetic data, so the only checkable numbers for the kinetics are
+      prints no measurements of the reactor or of its kinetics, so the only checkable numbers for the kinetics are
       the reactor solves, which are D3.4's content - one page, the A2.1/A2.2
       argument. Calderbank, the catalogue row's second name, is not on disk; a
       future kinetics-with-data page would need it. Two printed values are

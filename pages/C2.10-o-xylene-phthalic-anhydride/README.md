@@ -2,8 +2,9 @@
 
 A cooled tube that oxidises *o*-xylene to phthalic anhydride (2.5 cm wide, 3 m
 of catalyst, 44 g/Nm³ of xylene in air, salt bath at the inlet temperature)
-shows a mild hot spot, 30 <!-- claim: tm2d_hotspot_357_C --> °C above the inlet,
-at 357 °C and is at the edge of runaway at an inlet three degrees higher.
+shows a mild hot spot at 357 °C, 30 <!-- claim: tm2d_hotspot_357_C --> °C above
+the inlet as the mean over the cross-section and more on the axis, and is at the
+edge of runaway at an inlet three degrees higher.
 Rebuilt from the constants printed by Froment (1967), with nothing fitted, the
 model that resolves the radial temperature profile runs away above
 360.0 <!-- claim: t0crit_2d_C --> °C and the one-dimensional model above
@@ -18,9 +19,10 @@ about 2.4 <!-- claim: book_limit_drop_2d_C --> °C when the activation energies
 are divided by 1.987 instead of the paper's 1.98 (to
 357.6 <!-- claim: t0crit_2d_book_C --> and
 361.5 <!-- claim: t0crit_1d_book_C --> °C: the gap between the models stays, the
-mild hot spot at 357 °C does not), so the input data, not the numerics, decide
-how close to it one can operate. All comparisons are with the author's own 1967
-computations; the paper contains no measurements.
+mild hot spot at 357 °C does not), so the input data and the choice of the model,
+not the numerics, decide how close to it one can operate. All comparisons are
+with the author's own 1967 computations; the paper contains no measurements of
+this reactor or of its kinetics.
 
 - **Structures:** `S2` (1-D plug flow), `S6` (2-D radial dispersion, marched)
 - **Reference:** Froment (1967), Ind. Eng. Chem. 59(2) 18–27,
@@ -94,7 +96,9 @@ the 1-D limit from 363.9 to 361.5 <!-- claim: t0crit_1d_book_C --> °C.
 
 ## Provenance: tier 6, reproduction not validation
 
-The paper contains **no experimental data**. Its kinetics are asserted as
+The paper contains **no measurements of the reactor or of its kinetics**. The
+transport data it reviews (Figures 3 to 6 and 15) are measurements of other
+authors. Its kinetics are asserted as
 "fairly representative" of o-xylene oxidation on V₂O₅, never fitted to
 measurements in this document, and every comparison target on this page is
 Froment's own 1967 computed result. Calderbank (the catalogue row's second
@@ -133,6 +137,40 @@ GALLERY_OFFLINE=1 python -m pytest -q pages/C2.10-o-xylene-phthalic-anhydride/te
 No PDF is needed to rebuild: both datasets are committed CSVs.
 
 ## Corrections
+
+- 2026-12-26: "the paper contains no measurements" was wrong: Figures 3 to 6 and
+  15 of the paper show heat- and mass-transport data measured by other authors.
+  The paper has no measurements of this reactor or of its kinetics.
+- 2026-12-26: "one more field: one more entry in `dispersion` and `wall`" was
+  given as the way to add a second temperature. A catalyst temperature cannot be
+  an added field, because the solid does not flow and every field of `Tube2D`
+  is carried along the tube. The balance of the particle belongs inside
+  `source(u)`. A field added after the temperature also switches off the cap and
+  the hot spot, which use the last field unless `field=` is passed.
+- 2026-12-26: "The runaway limit is exponentially sensitive" was wrong: the
+  limit shifts by about 33 <!-- claim: limit_per_ln_factor_C --> °C times the
+  logarithm of a common factor on both heat-transfer parameters. The hot spot
+  close to the limit is the very sensitive quantity.
+- 2026-12-26: "a mild hot spot, 30 °C above the inlet" did not say that 30 °C
+  is the mean over the cross-section; the temperature on the axis is higher
+  (p. 25).
+- 2026-12-26: "the input data, not the numerics, decide how close to it one can
+  operate" left out the choice of the model, and the page did not say that gas
+  and catalyst have one temperature in both models.
+- 2026-12-26: the sibling page `D2.2` was recommended for "same reactor, same
+  $k_1$, closed-form critical-inlet criteria". It treats one first-order
+  reaction, and its criteria are not to be applied to the three reactions of this page.
+- 2026-12-26: "`model.Tube1DSteady` (upwind finite volumes, `pymrm.newton`)" was
+  given without limits: it is for cases below the runaway limit, and a runaway
+  threshold found with `model.critical_inlet` can depend on the cap when the feed
+  is weak.
+- 2026-12-26: "Take the rate constants from one document, with its gas constant"
+  does not reproduce the case: the textbook is one document too, and its constants
+  give a hot spot of 43.5 <!-- claim: tm2d_357_book_constants_C --> °C at 357 °C,
+  not the 30 that it states. The constants of the 1967 paper, with its gas
+  constant, reproduce the case.
+- 2026-12-26: "its sensitivity to the heat-transfer data measured" read as if
+  heat-transfer data were measured on this page; the sensitivity is computed.
 
 - 2026-12-22: "not reproduced" was said of the 3 m bed length at 357 °C. The
   "sufficient" printed on p. 25 is a misprint for *insufficient*, and the model
