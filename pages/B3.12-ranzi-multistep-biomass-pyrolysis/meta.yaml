@@ -45,7 +45,7 @@ reference_terms:
   - authors: ["Gentile, G.", "Debiagi, P. E. A.", "Cuoci, A.", "Frassoldati, A.", "Ranzi, E.", "Faravelli, T."]
     year: 2017
     container: "Chemical Engineering Journal 321, 458-473"
-    note: "Appendix B (p. 472) read for the char terms of reactions 2, 9 and 10; no number of it is used."
+    note: "Appendix B (p. 472) read for the rows of reactions 2, 9 and 10: the same products and coefficients as in 2014 and 2015."
 
 pymrm_min_version: "3.4.1"
 runtime_seconds: 57
