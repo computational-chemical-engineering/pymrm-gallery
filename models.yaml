@@ -905,15 +905,15 @@ models:
 
   - id: A1.10
     slug: particle-resolved-dns-drag
-    title: "Drag from particle-resolved DNS: Beetstra's law against its own data, the next DNS, and a bed"
+    title: "Drag from particle-resolved DNS: Beetstra's law against its own data, a later DNS, and a bed"
     description: >
       Beetstra, van der Hoef and Kuipers fitted one drag law to lattice-Boltzmann results for static random
       sphere arrays at 35 <!-- claim: r2_cells --> conditions. This page recovers the drag values from the paper's deviation table, checks the printed
       fit precision against those deviations, sets the recovered values beside a later immersed-boundary DNS printed in the same normalisation and a third
       DNS law, and carries the difference into the force balance of a homogeneously expanded bed, with
       Richardson and Zaki as the experimental comparison. The printed fit band is not the uncertainty a user inherits: from Re of about 200
-      Beetstra's values lie well above the later simulations of Tang and co-workers, as those authors state, and the difference becomes a
-      factor in the bed velocity. Richardson and Zaki's expansion law gives a higher bed velocity than both at Re up to 100.
+      Beetstra's values lie well above the later simulations of Tang and co-workers, as those authors state, and with this static-array drag they give a lower gas
+      velocity than those simulations do for the same expanded bed. Richardson and Zaki's expansion law gives a higher bed velocity than both at Re up to 100.
     section: A
     status: published
     page: pages/A1.10-particle-resolved-dns-drag/

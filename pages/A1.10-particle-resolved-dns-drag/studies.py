@@ -8,6 +8,7 @@ from __future__ import annotations
 
 import itertools
 import math
+import warnings
 
 import numpy as np
 from pymrm.checks import find_roots
@@ -15,6 +16,7 @@ from pymrm.checks import find_roots
 import closed_form as cf
 
 BRACKET_INERTIAL_HI = 1.0e7        # CHOSEN: upper end of the bracket of the inertial-limit checks (Ar/18 = 1e5)
+RE_LAW_MAX = 1000.0               # upper Re of Tang's eq. 21, the law the page advises for Re above 100 (re_bed warns above it)
 BRACKET = (1.0e-8, 2000.0)        # CHOSEN: bracket of every bed-balance root (Re of the bed)
 SIG_B = 0.025                     # Beetstra p. 494: the data error "on average 2.5%" (an average error estimated from scatter over configurations)
 K_SIGMA = 3.0                     # CHOSEN
@@ -45,9 +47,17 @@ def one_root(f, lo, hi, what, n_scan=64):
     return float(res["roots"][0])
 
 
-def re_bed(F, phi, A18, hi=BRACKET[1], what="bed"):
-    """Root of ``F(phi, Re) Re = (1 - phi) Ar/18`` (derived balance G4); ``A18 = Ar/18``."""
-    return one_root(lambda R: float(F(phi, R)) * R - (1 - phi) * A18, BRACKET[0], hi, what)
+def re_bed(F, phi, A18, hi=BRACKET[1], what="bed", re_max=RE_LAW_MAX):
+    """Root of ``F(phi, Re) Re = (1 - phi) Ar/18`` (derived balance G4); ``A18 = Ar/18``.
+
+    Warns when the root lies above ``re_max``, the upper Reynolds number of the law ``F`` (default: 1000, the limit of
+    Tang's eq. 21); pass the limit of another law, or ``None`` to switch the check off. The bracket ``hi`` is not the
+    range of the law.
+    """
+    root = one_root(lambda R: float(F(phi, R)) * R - (1 - phi) * A18, BRACKET[0], hi, what)
+    if re_max is not None and root > re_max * (1 + 1e-9):
+        warnings.warn(f"{what}: root Re = {root:.6g} lies above the range of the law (Re up to {re_max:g})", stacklevel=2)
+    return root
 
 
 def re_terminal(single, A18, what="terminal"):
@@ -277,18 +287,25 @@ def compute(t2, t3, **defect):
     M["r3_ten_over_eq17_phi02_Re300"] = float(cf.f43_tenneti(0.2, 300.0, conv) / cf.f17(0.2, 300.0))
     # Tenneti's law and eq. 17 against Tang's data at Re = 200 (phi <= 0.5), and the three laws against each other
     t200 = [(p, TF[(200.0, p)]) for (Re, p) in TF if Re == 200.0 and p <= 0.5 + 1e-12]
+    rrs = {}
     for nm, law in (("ten", lambda p, R: cf.f43_tenneti(p, R, conv)), ("eq17", cf.f17)):
-        rr = np.array([float(law(p, 200.0)) / f for p, (f, s) in t200])
+        rr = rrs[nm] = np.array([float(law(p, 200.0)) / f for p, (f, s) in t200])
         zz = np.array([abs(math.log(x)) / math.hypot(D["sigma_beetstra"], s / f) for x, (p, (f, s)) in zip(rr, t200)])
         M[f"r3_{nm}_over_tang200_min"] = float(rr.min()); M[f"r3_{nm}_over_tang200_max"] = float(rr.max())
         M[f"r3_{nm}_tang200_within"] = int(np.sum(zz <= K_SIGMA)); M[f"r3_{nm}_tang200_z_margin"] = float(np.min(np.abs(zz - K_SIGMA)))
     M["r3_tang200_total"] = len(t200)
+    closer = np.abs(np.log(rrs["ten"])) < np.abs(np.log(rrs["eq17"]))       # Tenneti's law nearer to Tang's data than eq. 17
+    M["r3_ten_closer_tang200"] = int(closer.sum())
+    M["r3_ten_closer_phi02"] = int(closer[[abs(p - 0.2) < 1e-9 for p, _ in t200].index(True)])
+    M["r3_ten_closer_margin"] = float(np.min(np.abs(np.abs(np.log(rrs["ten"])) - np.abs(np.log(rrs["eq17"])))))
     law17 = (lambda p, R: cf.f17(p, R / (1 - p))) if D["beetstra_re"] == "interstitial" else cf.f17
     grid = np.linspace(0.1, 0.6, 11)
     low = np.array([law17(grid, R) / cf.f21_tang(grid, R) for R in (50.0, 100.0)])
     ten = np.array([cf.f43_tenneti(grid[:9], R, conv) / cf.f21_tang(grid[:9], R) for R in (200.0, 300.0)])
     M["r3_eq17_over_eq21_low_min"] = float(low.min()); M["r3_eq17_over_eq21_low_max"] = float(low.max())
     M["r3_ten_over_eq21_min"] = float(ten.min()); M["r3_ten_over_eq21_max"] = float(ten.max())
+    mid = np.array([law17(grid, R) / cf.f21_tang(grid, R) for R in np.linspace(100.0, 200.0, 101)])    # Re between 100 and 200 on a scan
+    M["r3_eq17_over_eq21_mid_min"] = float(mid.min()); M["r3_eq17_over_eq21_mid_max"] = float(mid.max())
     # the cell that carries the smallest z near Re = 200: Tang's entry against their own eq. 21, and z with eq. 21 in its place
     f_s, sd_s = TF[(200.0, 0.2)]
     M["r3_tang_phi02_Re200_excess"] = f_s / float(cf.f21_tang(0.2, 200.0)) - 1
@@ -304,7 +321,7 @@ def compute(t2, t3, **defect):
     M["r4_stokes_general_T"] = re_bed(stokes_only, pT, 50.0, what="stokes T")
     M["r4_stokes_closed_T"] = float(cf.re_stokes_closed(pT, 50.0, D["stokes_closed_drop_voidage"]))
     inertial_only = lambda p, R: cf.alpha_inf(p) * R
-    M["r4_inertial_general_T"] = re_bed(inertial_only, pT, 1.0e5, hi=BRACKET_INERTIAL_HI, what="inertial T")
+    M["r4_inertial_general_T"] = re_bed(inertial_only, pT, 1.0e5, hi=BRACKET_INERTIAL_HI, what="inertial T", re_max=None)
     M["r4_inertial_closed_T"] = float(cf.re_inertial_closed(pT, 1.0e5, D["alpha_inf_coef"]))
     for p in (0.1, 0.4, 0.6):
         M[f"r4_n0_phi{p}"] = float(cf.n0_stokes(p, D["stokes_coef"]))
@@ -315,7 +332,7 @@ def compute(t2, t3, **defect):
     wy_v = lambda p, R: (1 - p) ** (sg * 3.7)
     wy_i = lambda p, R: 0.1 * R * (1 - p) ** (sg * 3.7)
     n_v = math.log(re_bed(wy_v, pT, 50.0, what="wy v") / re_bed(wy_v, 0.0, 50.0, what="wy v0")) / math.log(1 - pT)
-    n_i = math.log(re_bed(wy_i, pT, 1e5, BRACKET_INERTIAL_HI, "wy i") / re_bed(wy_i, 0.0, 1e5, BRACKET_INERTIAL_HI, "wy i0")) / math.log(1 - pT)
+    n_i = math.log(re_bed(wy_i, pT, 1e5, BRACKET_INERTIAL_HI, "wy i", None) / re_bed(wy_i, 0.0, 1e5, BRACKET_INERTIAL_HI, "wy i0", None)) / math.log(1 - pT)
     M["r4_wy_index_viscous"] = n_v; M["r4_wy_index_inertial"] = n_i
     M["r4_wy_closed_viscous"] = float(cf.wy_index(3.7, 0.0)); M["r4_wy_closed_inertial"] = float(cf.wy_index(3.7, 1.0))
     # velocity gap and Richardson-Zaki at Tang's cells
@@ -353,6 +370,9 @@ def compute(t2, t3, **defect):
     M["r4_rz_slow_margin"] = min(abs(rzv[c + (nm,)] / max(c[0], bed[c]) - 1) for c in slow for nm in RZ_SETS["table1"])
     two = [rzv[c + (nm,)] / b for c in slow for nm in RZ_SETS["SN_TL"] for b in (c[0], bed[c])]
     M["r4_rz_slow_factor_min"], M["r4_rz_slow_factor_max"] = min(two), max(two)
+    wd = [(rzv[c + (nm,)] / b, c) for c in slow for nm in ("White", "Dalla") for b in (c[0], bed[c])]
+    wd_vals = sorted(v for v, c in wd)
+    M["r4_rz_slow_wd_min"], M["r4_rz_slow_wd_max"] = wd_vals[0] - 1, wd_vals[-1] - 1     # fraction above the nearer bed velocity, White and Dallavalle
     fT = [rzv[c + (nm,)] / c[0] for c in fast for nm in RZ_SETS["SN_TL"]]
     M["r4_rz_fast_factor_min"], M["r4_rz_fast_factor_max"] = min(fT), max(fT)
     for nm in SINGLES:
@@ -360,6 +380,9 @@ def compute(t2, t3, **defect):
     raw["gap"] = gap; raw["rz"] = rzv
     M["r4_gap_phi06_Re1000"] = gap[(1000.0, 0.6)]; M["r4_gap_phi04_Re100"] = gap[(100.0, 0.4)]
     M["r4_gap_max"] = max(gap.values())
+    ge200 = [v for (R, p), v in gap.items() if R >= 200.0]
+    M["r4_gap_lower_ge200"] = sum(v > 1.0 for v in ge200); M["r4_gap_total_ge200"] = len(ge200)     # gap > 1: eq. 17 gives the lower bed velocity
+    M["r4_gap_lower_margin"] = min(abs(math.log(v)) for v in ge200)
     M["r4_gap_maxabslog_le100"] = max(abs(math.log(v)) for (R, p), v in gap.items() if R <= 100)
     M["r4_gap_minabslog_ge500"] = min(abs(math.log(v)) for (R, p), v in gap.items() if R >= 500)
     M["r4_together_holds"] = int(M["r4_gap_maxabslog_le100"] < 0.10); M["r4_apart_holds"] = int(M["r4_gap_minabslog_ge500"] > 0.10)
