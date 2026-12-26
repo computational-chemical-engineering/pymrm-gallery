@@ -47,8 +47,9 @@
 # water drops of about 1 mm in room-temperature air at $N_{Re}$ up to 195, and took
 # the 2.0 from theory. **On the hot-air runs of Tables 2 and 3, which were not in the
 # fit, the correlation is on average 6.8 ± 1.3 % and 6.4 ± 3.2 % high (standard errors)**;
-# the first figure falls to 3.4 ± 1.2 % if only half of the sensible-heat correction is
-# made, in Table 1 as well as in Table 2. A straight line in
+# the first figure falls to 3.4 ± 1.2 % if only half of the sensible-heat
+# correction, the part that the authors say was realized, is made in Tables 1 and 2 and
+# the 0.60 is refitted. A straight line in
 # $N_{Re}^{1/2}$ through the fitted table's heat-transfer runs extrapolates to
 # 2.06 ± 0.11 at rest, as theory says, but through its mass-transfer runs it
 # extrapolates to 1.73 ± 0.19 (95 % intervals). That deficit rests on the exponent
@@ -89,14 +90,15 @@
 #   coefficient 0.60. $N_{Nu}'\propto 1/D_v$, so a wrong $D_v$ shifts every run alike.
 #   The ratio of the apparent $N_{Nu}$ to $N_{Nu}'$ is 1.042 above $N_{Re}=100$ and
 #   1.102 in the runs below 20, where eqs. (21) and (22) ask for a ratio that rises
-#   slightly with $N_{Re}$ (it is 1.2458 in still air). The authors found the opposite of that rise in
-#   their drop temperatures, "although the trend was slight" (folio 175). Dividing $D_v$ by the 1.155 that
+#   slightly with $N_{Re}$ from 1 at rest. The still-air pair gives 1.2458. In the water-drop
+#   temperatures of Table 5, too, the opposite of that rise "seemed to be true although the
+#   trend was slight" (folio 175). Dividing $D_v$ by the 1.155 that
 #   the intercept asks for puts the runs above $N_{Re}=100$ 13.2 % over eq. (22). Without
 #   the runs below $N_{Re}=20$ the line still extrapolates to 1.72 ± 0.29 (95 % interval);
 #   that interval reaches 2.0, so this does not settle whether the slow runs explain the
-#   deficit. The water runs are
-#   steeper than eq. (22) over the whole range, so the authors' causes (3) and (4),
-#   which act at low air rates, do not explain it alone.
+#   deficit. The line hardly
+#   changes without the slow runs. That points away from the authors' causes (3) and (4),
+#   which act at low air rates, but does not rule them out.
 #
 # The authors used the low still-air value themselves. Part I (folio 146) counts "the
 # experimental value of $N_{Nu}'$ at $N_{Re}=0$ obtained in this study" among its
@@ -244,9 +246,8 @@
 # rates being "based on Equation (21), corrected for sensible heat and for the reduced
 # vapor pressure of a saturated solution" (folio 176), with the drop temperature printed
 # beside them, and the printed calculated and measured rates differ by a few per cent at
-# most; and the paper's own test of the
-# Prandtl exponent, which lives entirely in Figure 12, is neither reproduced nor
-# contradicted here. Table 5 (drop temperature against Reynolds number) is not used
+# most; and the paper's own graphical tests of the Prandtl
+# exponent, Figures 10 and 12, are neither reproduced nor contradicted here. Table 5 (drop temperature against Reynolds number) is not used
 # either. It prints no transfer coefficient, but the authors read the trend of the
 # heat-to-mass ratio from it (folio 175).
 
@@ -585,7 +586,7 @@ print(f"  width {A['re_reference_weight_band']:.3f}: the film rule is identified
 print(f"  a 0.55 rule lies inside the band too ({A['re_band_holds_045_and_055']}).")
 print("\n  Part I states this rule (folio 146: 'dry air at the arithmetic average")
 print("  temperature'); the printed columns confirm it, and it matters downstream.")
-print("  Evaluating every row's Reynolds number at the free stream instead of the")
+print("  Evaluating these Reynolds numbers at the free stream instead of the")
 print(f"  film lowers it by up to {A['re_freestream_worst_Re_pct']:.1f} % in Tables 1, 2 and 4, and the")
 print(f"  N_Nu that eq. (24) predicts by up to {A['re_freestream_worst_Nu_pct']:.1f} %. "
       f"Table 3 is treated below. See Reuse.")
@@ -951,7 +952,7 @@ print(f"  their own free line in N_Re^(1/2): intercept {A['t2_heat_intercept_fre
 # TRANSFER DATA**, lists `AIR TO WATER (PRESENT WORK)`, `STEEL TO OIL (17)`,
 # `STEEL TO WATER (17)` and `STEEL TO AIR (17)`: Kramers's spheres in oil and in
 # water, i.e. non-air Prandtl numbers, plotted on the
-# $N_{Pr}^{1/3}N_{Re}^{1/2}$ abscissa; and folio 174 concludes that "the over-all
+# $N_{Pr}^{2/3}N_{Re}$ abscissa; and folio 174 concludes that "the over-all
 # success of this correlation gives credence to the values of the exponents on
 # $N_{Pr}$, $N_{Sc}$, and $N_{Re}$". That test is **graphical**, it lives in a figure
 # this page deliberately does not digitise, and so it is neither reproduced nor
@@ -963,7 +964,7 @@ print(f"  their own free line in N_Re^(1/2): intercept {A['t2_heat_intercept_fre
 # gives 7.8 % rms and is 6.8 % ± 1.3 % high on average. The corrected column takes off
 # a sensible-heat correction. Part I (folio 146) calls it "excessive (about half of it was
 # actually realized)" and says that only it was made for the points on the correlation
-# curve, "the errors in this procedure tending to cancel one another". With half of it in
+# curve, without the smaller ones for radiation and for conduction along the capillary, "the errors in this procedure tending to cancel one another". With half of it in
 # Tables 1 and 2, and the coefficient refitted, the bias is 3.4 % ± 1.2 %. (With half of
 # it in Table 2 only it is 1.8 % ± 1.2 %, but that changes one side of the comparison:
 # the 0.60 was fitted to Table 1 with the whole correction.) The mass-transfer
@@ -1320,9 +1321,9 @@ print(f"  extrapolation to N_Re = 0, so the water deficit is {abs(A['mass_interc
 # explain the deficit, if heat and mass share the coefficient 0.60.** Without the runs
 # below $N_{Re}=20$ the intercept is still 1.72 ± 0.29 (95 % interval); that interval
 # reaches 2.0, so this comparison does not settle whether the slow runs explain the
-# deficit. Two of the authors' other causes, water vapour from the
-# room air in the jet and free convection, act at low air rates, so they are not enough
-# by themselves. The tables do not settle the cause.
+# deficit. The line hardly changes without the slow runs. That points away from two of
+# the authors' other causes, water vapour from the room air in the jet and free
+# convection, which act at low air rates, but does not rule them out. The tables do not settle the cause.
 #
 # **What the authors concluded about $D_v$.** Their calculated values are
 # "approximately 10 per cent lower than that indicated by the S.T.P. value given by the
@@ -2307,31 +2308,35 @@ print(f"claims no row fails: {missing if missing else 'none'}")
 # fluid at 0 < Re < 200.** That is what the paper's own abstract claims ("a Reynolds
 # number range of 0 to 200"), and it covers Tables 1–3; note that Table 4's last
 # benzene run is printed at $N_{Re} = 220$, so the tables reach slightly past the
-# stated range. The paper adds three remarks. "Data of Kramers (17) deviate from the
-# correlation at low values of the Reynolds number because of free convection" (folio
-# 174). At 300 to 500 °C the equations "must be used with care" (folio 176); its own runs
-# stop at 221 °C. For evaporation rates it prefers the heat-transfer form, because "the
-# thermal conductivity is better known than the vapor diffusivity" (folio 176). **Part I's abstract**, not Part II, says the results "could be
+# stated range. **Part I's abstract**, not Part II, says the results "could be
 # extrapolated with remarkable accuracy five times beyond the experimental range of
 # Reynolds numbers"; Part II puts it as "remarkably accurate even when extrapolated
 # five times beyond the experimental range in which they were determined" (folio 174).
 # Either way that claim rests on Figure 12, which is not transcribed here, so this
 # page neither supports nor contradicts it.
 #
+# The paper adds three remarks. "Data of Kramers (17) deviate from the
+# correlation at low values of the Reynolds number because of free convection" (folio
+# 174). At 300 to 500 °C the equations "must be used with care" (folio 176); its own runs
+# stop at 221 °C. For evaporation rates it prefers the heat-transfer form, because "the
+# thermal conductivity is better known than the vapor diffusivity" (folio 176). That form
+# needs the drop temperature, for water the adiabatic saturation temperature (folio 176).
+#
 # **Five warnings, all of them measured above.**
 #
 # - **Evaluate the air properties at the film temperature, the mean of the air and
 #   drop temperatures.** Part I states this (folio 146), and the printed Reynolds column
 #   confirms it at $w$ = 0.4996. Using the free-stream temperature instead lowers
-#   $N_{Re}$ by up to 13.5 % and the predicted $N_{Nu}$ by up to 5.0 % in Tables 1, 2 and
-#   4, and by up to 28 % and 10 % in Table 3, where the air is at 85 to 221 °C.
+#   $N_{Re}$ by up to 13.5 % and the predicted $N_{Nu}$ by up to 5.0 % in the rows of
+#   Tables 1, 2 and 4 that print a drop temperature, and by up to 28 % and 10 % in Table 3, where the air is at 85 to 221 °C.
 # - **The Prandtl exponent is not testable from anything transcribed here, but the
 #   paper does test it, graphically.** Tables 1–3 are all
 #   heat transfer in air; Table 4 changes the Schmidt number, but the papers print no
 #   diffusivity for benzene. So the $1/3$ cannot be identified from these rows. Figure 10
 #   sets the benzene runs beside the line for water drops, and folio 174 calls the
 #   agreement "excellent"; Figure 12 carries Kramers's steel-to-oil and steel-to-water
-#   points on the $N_{Pr}^{1/3}N_{Re}^{1/2}$ abscissa, and folio 174 credits the exponents
+#   points on the
+#   $N_{Pr}^{2/3}N_{Re}$ abscissa, and folio 174 credits the exponents
 #   on that basis. Neither figure is digitised here, so if your fluid is not air the
 #   $1/3$ reaches you supported by plots this page did not check, not by nothing; and the
 #   coefficient and the exponent are still not separable from these tables.
@@ -2360,7 +2365,8 @@ print(f"claims no row fails: {missing if missing else 'none'}")
 #
 # **Datasets are reusable on their own.** All five carry `columns:` blocks and
 # provenance sidecars, and all come from printed tables and text, not from curves. Two
-# things to know: the $N_{Nu}'$ cells of Table 1 runs 12 to 14 are blank, and the last
+# things to know: the $N_{Nu}'$ cells of Table 1 runs 12 to 14 are left
+# blank because of an ink blot on the scan, and the last
 # digit of $N_{Nu}'$ in Table 4 run 11 is inferred from its neighbours.
 
 # %% [markdown]
