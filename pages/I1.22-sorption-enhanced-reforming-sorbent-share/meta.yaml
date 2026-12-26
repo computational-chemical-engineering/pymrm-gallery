@@ -29,13 +29,13 @@ reference:
     (1989), AIChE Journal 35, 88-96, doi 10.1002/aic.690350109, read from the data of page C2.1. No PDF and no page image is stored in
     the repository.
 
-origin_not_consulted:
+reference_secondary:
   - authors: ["Sheikh, J.", "Kershenbaum, L. S.", "Alpay, E."]
     year: 1998
     container: "Chemical Engineering Science 53, 2933-2939, as cited by Ding and Alpay (2000)"
     title: "Analytical basis for separation enhanced reaction in continuous flow processes"
     doi: 10.1016/s0009-2509(98)00113-4
-    note: "Not consulted for this page; cited by the paper for criteria on catalyst and sorbent combinations."
+    note: "Cited by the paper for criteria on catalyst and sorbent combinations: a well-mixed reactor in steady flow at constant temperature. Read for the page; no number of it is used."
 
 pymrm_min_version: "3.4.1"
 runtime_seconds: 306
