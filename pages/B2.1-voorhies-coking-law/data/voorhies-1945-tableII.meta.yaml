@@ -13,13 +13,13 @@ acquisition:
   operator: builder agent (B2.1)
   date: 2026-08-08
   estimated_error: >
-    None from transcription: cells read from cropped renders at native 300 ppi
-    at digit scale, and cross-checked by the same per-feed mass-balance
+    No transcription error is known: cells read from cropped renders at native 300 ppi
+    at digit scale, and coarsely cross-checked by the same per-feed mass-balance
     identity as Table I (section 2 of the page). Printed carbon values are rounded to
     2 significant figures (0.75 carries 2).
 columns:
   - {name: feed,           unit: "-",   description: "cetane or decalin (the paper prints 'Decalin'), pure-compound feeds"}
-  - {name: feed_rate_vvhr, unit: "1/h", description: "U, feed rate, volumes of feed per volume of catalyst per hour, as printed; spans 0.6-2.4, the widest feed-rate range in the paper"}
+  - {name: feed_rate_vvhr, unit: "1/h", description: "U, feed rate, volumes of feed per volume of catalyst per hour, as printed; spans 0.6-2.4, a fourfold range (Table I: twofold)"}
   - {name: C_feed_wtpct,   unit: "wt%", description: "Wt. % C on feed, as printed"}
   - {name: C_cat_wtpct,    unit: "wt%", description: "Wt. % C on catalyst, as printed"}
 notes:

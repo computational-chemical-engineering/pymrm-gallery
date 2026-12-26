@@ -13,10 +13,10 @@ acquisition:
   operator: builder agent (B2.1)
   date: 2026-08-08
   estimated_error: >
-    None from transcription: every cell was read from cropped renders at the
-    scan's native 300 ppi, at digit scale, and the whole table is cross-checked
-    on the page by the mass-balance identity between its two carbon columns
-    (a mis-read digit breaks the identity for its row; see section 2 of the page).
+    No transcription error is known: every cell was read from cropped renders at the
+    scan's native 300 ppi, at digit scale. The mass-balance identity between the
+    two carbon columns and the feed rate is a coarse second check (see section 2 of
+    the page); it does not see the temperature, and usually not a last-digit error in a carbon cell.
     The printed values themselves are rounded to 2 significant figures
     (carbon), 1 F (temperature), 0.1 v/v/hr (feed rate).
 columns:
@@ -38,10 +38,11 @@ notes:
   glyph_note: >
     The synthetic 911 F row's feed rate prints 1.1 (verified at 4x on the
     native render, twice; a whole-page read mis-gives it as 1.0). The natural
-    793 F row also prints 1.1. Both are transcribed as printed. The mass-balance
-    identity mildly disfavours 1.1 for the synthetic row (its implied W/U is
-    6 % below its block mates where 1.0 would leave it 3 % high); the glyph is
-    unambiguous, so 1.1 stands and the tension is reported on the page.
+    793 F row also prints 1.1. Both are transcribed as printed. Read as exactly
+    1.1 the synthetic row has an implied W/U 6.4 % below its block mates, but a
+    printed 1.1 covers 1.05 to 1.15, and at 1.05 it is 2.0 % below them, so the
+    mass-balance identity does not speak against 1.1; the glyph is unambiguous,
+    so 1.1 stands.
   fit_test_label: >
     These rows are the paper's own supporting evidence for its feed-rate
     independence claim and the data behind its Fig. 2 temperature claim.

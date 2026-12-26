@@ -6922,3 +6922,40 @@
   notes: >-
     Journal page = PDF page + 126. The PDF is in the Zotero storage only; it has not been copied to
     ~/papers/pymrm-gallery.
+
+- file: Casas2012-CO2-H2-fixed-bed-activated-carbon-Adsorption18-143.pdf
+  old_names: ["Casas - 2012 - Fixed bed adsorption of CO2 H2 mixtures on activated carbon experiments and mode.pdf"]
+  kind: paper
+  identity: >-
+    Casas, N., Schell, J., Pini, R. & Mazzotti, M., "Fixed bed adsorption of CO2/H2 mixtures on activated carbon:
+    experiments and modeling", Adsorption 18, 143-161 (2012)
+  doi: "10.1007/s10450-012-9389-z"
+  verified_by: >-
+    page images read, 2026-12-26
+  native_ppi: null
+  pages: 19
+  text_layer: >-
+    not relied on; every number read on page images
+  supports:
+    - {case: J1.21, role: "origin", status: published}
+  notes: >-
+    Journal page = PDF page + 142. The PDF is in the Zotero storage only; it has not been copied to
+    ~/papers/pymrm-gallery.
+
+- file: Schell2012-pure-binary-CO2-H2-N2-activated-carbon-Adsorption18-49.pdf
+  old_names: ["Schell - 2012 - Pure and binary adsorption of CO2, H2, and N2 on activated carbon.pdf"]
+  kind: paper
+  identity: >-
+    Schell, J., Casas, N., Pini, R. & Mazzotti, M., "Pure and binary adsorption of CO2, H2, and N2 on activated
+    carbon", Adsorption 18, 49-65 (2012)
+  doi: "10.1007/s10450-011-9382-y"
+  verified_by: >-
+    page images read, 2026-12-26
+  native_ppi: null
+  pages: 17
+  text_layer: >-
+    not relied on; every number read on page images
+  supports:
+    - {case: J1.21, role: "isotherms and binary data", status: published}
+  notes: >-
+    The PDF is in the Zotero storage only; it has not been copied to ~/papers/pymrm-gallery.

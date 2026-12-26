@@ -11,13 +11,13 @@
   "metrics": {
     "n_points": {
       "kind": "exact",
-      "value": 28,
+      "value": 30,
       "structural": true,
       "note": "rows of the CSV"
     },
     "n_points_after_t0": {
       "kind": "exact",
-      "value": 22,
+      "value": 24,
       "structural": true,
       "note": "rows of the CSV with t > 0"
     },
@@ -66,7 +66,7 @@
     },
     "mean_abs_deviation": {
       "kind": "value",
-      "value": 0.005882706638182651,
+      "value": 0.005628174681824426,
       "rtol": 1e-06,
       "note": "mean |model - measured| over the CSV rows"
     },
@@ -78,13 +78,13 @@
     },
     "rmse": {
       "kind": "value",
-      "value": 0.00807082568721596,
+      "value": 0.00772905686278145,
       "rtol": 1e-06,
       "note": "root-mean-square |model - measured| over the CSV rows"
     },
     "mean_abs_dev_after_t0": {
       "kind": "value",
-      "value": 0.0074507175395051965,
+      "value": 0.007001885018947202,
       "rtol": 1e-06,
       "note": "mean, t > 0 only, |model - measured| over the CSV rows"
     },
@@ -143,7 +143,7 @@
     },
     "dev_over_grid_error": {
       "kind": "value",
-      "value": 3619.131386300492,
+      "value": 3462.53942128673,
       "rtol": 0.001
     },
     "ode_route_tol_gap": {
@@ -176,8 +176,8 @@
     },
     "n_wrong_readings_fit_better": {
       "kind": "exact",
-      "value": 4,
-      "margin": 0.02053403430395584,
+      "value": 3,
+      "margin": 0.0158444814595895,
       "min_margin": 0.01,
       "note": "wrong readings whose mean deviation is below that of the paper's values"
     },
@@ -195,9 +195,9 @@
     },
     "fitted_scalar_mean_dev": {
       "kind": "value",
-      "value": 0.0038739082391628433,
+      "value": 0.003662382480337136,
       "rtol": 1e-05,
-      "note": "mean |model - measured| over the CSV rows, correction flux, three fitted constants"
+      "note": "mean |model - measured| over the CSV rows, correction flux, zero for nitrogen and two fitted constants"
     },
     "ms_n2_dev": {
       "kind": "value",
@@ -242,7 +242,7 @@
       "0.4 %"
     ],
     "mean_abs_deviation": [
-      "0.59 %"
+      "0.56 %"
     ],
     "max_abs_deviation": [
       "1.79 %"
@@ -257,13 +257,13 @@
       "2.0"
     ],
     "n_points": [
-      "28"
+      "30"
     ],
     "n_points_after_t0": [
-      "22"
+      "24"
     ],
     "mean_abs_dev_after_t0": [
-      "0.75 %"
+      "0.70 %"
     ],
     "paper_dev_these_runs": [
       "0.7 %"
@@ -275,10 +275,10 @@
       "2.7 %"
     ],
     "n_wrong_readings_fit_better": [
-      "4"
+      "3"
     ],
     "fitted_scalar_mean_dev": [
-      "0.39 %"
+      "0.37 %"
     ],
     "fick_n2_dev": [
       "9.1 %"
@@ -314,7 +314,7 @@
       "183"
     ],
     "dev_over_grid_error": [
-      "3.6e3"
+      "3.5e3"
     ],
     "flux_nonuniformity": [
       "below 1e-12"

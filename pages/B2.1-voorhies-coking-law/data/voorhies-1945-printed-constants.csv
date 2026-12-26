@@ -20,6 +20,6 @@ eq8_n,0.5,"diffusion hypothesis dC_c/dtheta = K/C_c, 'or C_c = A theta^0.5'","eq
 K_identification,2,"nomenclature prints 'K = constant (= A^2)'; exponent 2 of A as printed","Nomenclature, p. 322"
 doubling_low_F,190,"'the carbon formation doubles for approximately 190-200 F. increase in cracking temperature' (low end); drawn from Table I via Fig. 2","p. 320, right column"
 doubling_high_F,200,"high end of the same claim","p. 320, right column"
-faulty_measured_pct,36,"'the point at about 36% conversion ... may represent a faulty determination of conversion'","p. 321, left column (twice)"
+faulty_measured_pct,36,"'The one point considerably off the line, at about 36% conversion, may represent a faulty determination of conversion'","pp. 320-321, across the page break (right column to left column)"
 faulty_predicted_pct,41,"'in which case the predicted value would be 41%'","p. 321, left column"
 theta_tables_min,120,"process period of Tables I and II, 'uniformly maintained at 2 hours'","Table I/II captions and p. 320 left column"

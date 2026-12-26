@@ -5,9 +5,10 @@
 # .meta.yaml sidecar for method and validation). The source figure image is NOT
 # reproduced; these are the extracted coordinates, re-plotted by the notebook.
 #
-# Bulb 1 was charged with H2 + N2, bulb 2 with N2 + CO2. Two markers are absent
-# because they overlap another series in the figure and could not be separated:
-# CO2 in bulb 2 at t = 2 h, and H2 in bulb 2 at t = 12 h.
+# Bulb 1 was charged with H2 + N2, bulb 2 with N2 + CO2. Two pairs of markers
+# touch or overlap (H2 in bulb 1 with CO2 in bulb 2 at t = 2 h, the two H2
+# markers at t = 12 h). They were read one by one, with an error of about 0.002
+# at 2 h and 0.003 at 12 h.
 #
 # columns:
 #   time_h  - elapsed time [h]
@@ -27,19 +28,21 @@ time_h,bulb,species,x
 1,2,H2,0.0809
 1,2,N2,0.4761
 1,2,CO2,0.4410
-2,1,H2,0.4165
+2,1,H2,0.4225
 2,1,N2,0.5130
 2,1,CO2,0.0651
 2,2,H2,0.1190
 2,2,N2,0.4690
+2,2,CO2,0.4103
 4,1,H2,0.3587
 4,1,N2,0.5334
 4,1,CO2,0.1006
 4,2,H2,0.1785
 4,2,N2,0.4479
 4,2,CO2,0.3744
-12,1,H2,0.2691
+12,1,H2,0.2750
 12,1,N2,0.5574
 12,1,CO2,0.1689
+12,2,H2,0.2640
 12,2,N2,0.4233
 12,2,CO2,0.3092

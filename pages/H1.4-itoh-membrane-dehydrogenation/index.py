@@ -195,10 +195,8 @@ claims = Claims(PAGE.split("-")[0])
 #   $[K_p] = \mathrm{Pa^3}$ ($K_p p_C/p_H^3$ is compared with $p_B$, and
 #   $K_B K_p p_C/p_H^3$ must be dimensionless given the printed
 #   $[K_B] = \mathrm{Pa^{-1}}$). Reading the printed number as atm³ instead makes
-#   it $1.04\times10^{15}$ times *larger* in Pa³ (table below); and expressed in
-#   atm³ the printed value is $4\times10^{23}$ atm³ against the
-#   $2.3\times10^{-4}$ atm³ the paper's own $x_{eq}$ requires, 27 orders out
-#   whichever way the conversion is applied.
+#   it $1.04\times10^{15}$ times *larger* in Pa³ (table below): 42 orders above the
+#   value the paper's own $x_{eq}$ requires, against 27 orders with the printed unit.
 # * **The sign of the exponent is independently wrong.** Cyclohexane
 #   dehydrogenation is endothermic ($\Delta H^\circ \approx +206$ kJ/mol from the
 #   standard formation data used below), so $K_p$ must *rise* with temperature and
@@ -346,15 +344,15 @@ X_BAND = (X_MEASURED - 0.0005, X_MEASURED + 0.0005)   # three printed digits
 # and entropies (NIST WebBook values, constant-$\Delta H$ approximation) checks
 # the reconstruction's magnitude independently.
 #
-# The table also localises the corruption. The printed *prefactor* is of the
+# The table also shows which part of the expression disagrees. The printed *prefactor* is of the
 # right thermodynamic family, $\exp(\Delta S^\circ/R) = 9.0\times10^{33}$ Pa³
 # against the printed $4.89\times10^{35}$, a factor 54, whereas the printed
-# *argument* is wrong in sign and by 27 orders of magnitude. Repairing only the
+# *argument* has the wrong sign and makes $K_p$ 27 orders of magnitude too large. Repairing only the
 # argument, i.e. asking what slope makes the printed prefactor reproduce the
 # paper's own $x_{eq}$, gives $-26{,}484$ K, within 7 % of the van 't Hoff slope
-# $-\Delta H^\circ/R = -24{,}814$ K. That is the most economical diagnosis: one
-# number was mangled in typesetting, and repairing only that number reproduces
-# both the paper's own equilibrium conversion and standard thermodynamics. The 1988
+# $-\Delta H^\circ/R = -24{,}814$ K. Changing only the argument
+# therefore reproduces both the paper's own equilibrium conversion and standard
+# thermodynamics. The 1988
 # paper prints this expression with the argument $-26490$ K, 6 K from the repair; the
 # last row of the table below evaluates it and gives $x_{eq}$ = 0.186. The page keeps the reconstruction from the
 # 1987 paper's own $x_{eq}$, 1.2 % higher in $K_p$, which moves the headline
@@ -384,7 +382,8 @@ def thermo(T=T, P0=P0, y_C0=Y_C0, x_eq=X_EQ_STATED, p_std=1e5, dhf_benzene=DHF_B
     return dict(K_p=K_p, K_vh=K_vh, ratio=K_p / K_vh, dH_kJ=dH / 1e3, printed=printed,
                 printed_unconverted=unconverted_at_equilibrium(printed, y_C0, P0),
                 atm3_factor=P0 ** 3, printed_atm3=printed / P0 ** 3, needed_atm3=K_p / P0 ** 3,
-                orders=np.log10(printed / K_p), slope_repair=slope_repair, slope_vh=slope_vh,
+                orders=np.log10(printed / K_p), orders_atm3=np.log10(printed * P0 ** 3 / K_p),
+                slope_repair=slope_repair, slope_vh=slope_vh,
                 slope_gap_pct=abs(slope_repair - slope_vh) / abs(slope_vh) * 100,
                 prefac_vh=prefac_vh, prefac_ratio=KP_PRINTED_PREFACTOR / prefac_vh,
                 K_1988=K_1988, xeq_1988=xeq_of_kp(K_1988, y_C0, P0), ratio_1988=K_p / K_1988,
@@ -423,7 +422,8 @@ print(f"  -> the printed expression, a units re-reading, a sign flip and a digit
       f"     is within a factor {TH['prefac_ratio']:.0f} of exp(dS/R) = "
       f"{TH['prefac_vh']:.2e} Pa^3.\n"
       f"     Printed value in atm^3: {TH['printed_atm3']:.1e}; required: "
-      f"{TH['needed_atm3']:.1e} atm^3 ({TH['orders']:.1f} decades apart).\n"
+      f"{TH['needed_atm3']:.1e} atm^3 ({TH['orders']:.1f} decades apart);\n"
+      f"     read as atm^3 the printed number is {TH['orders_atm3']:.1f} decades above the required K_p.\n"
       f"     Itoh et al. (1988) print this prefactor with -26490 K, {TH['slope_1988_gap']:.0f} K from the\n"
       f"     repair. The page uses the reconstruction from x_eq, {(TH['ratio_1988'] - 1) * 100:.1f} % above it.")
 CASE = ItohCase.printed(T, P0, Y_C0, K_P, alpha_H=ALPHA_H, r_i=RI, l_0=L0)
@@ -586,7 +586,7 @@ ax[0].plot(Lf, 1 - wf[:, 0], lw=2, label="$u_B/u_C^0$ benzene")
 ax[0].plot(Lf, wf[:, 1], lw=2, label="$u_H/u_C^0$ H$_2$, tube")
 ax[0].plot(Lf, wf[:, 2], lw=2, label="$v_H/u_C^0$ H$_2$, shell")
 ax[0].set(xlabel="dimensionless length $L$ (faces)", ylabel="flow / $u_C^0$ [-]",
-          title="the stated run: H$_2$ is exported as fast as it forms")
+          title="the stated run: the wall removes nearly all H$_2$ along the tube")
 ax[0].legend(fontsize=8)
 ax[1].semilogy(Lf[1:], yH_tube[1:], lw=2, label="$y_{H}$ tube side")
 ax[1].semilogy(Lf[1:], yH_shell[1:], lw=2, label="$y'_{H}$ shell side")
@@ -624,6 +624,10 @@ FIG4_HIGH = {(0.80e-6, 5.2e-5): (0.78, 0.83), (0.80e-6, 9.1e-5): (0.89, 0.94),
              (0.80e-6, 11.8e-5): (0.94, 0.97), (1.64e-6, 9.1e-5): (0.68, 0.72), (1.64e-6, 11.8e-5): (0.71, 0.78)}
 FIG4_LOW = {(0.29e-6, 1.2e-5): 0.75, (0.80e-6, 3.2e-5): 0.70, (1.64e-6, 5.2e-5): 0.62}
 FIG4_TOP = (1.64e-6, 11.8e-5)            # highest feed, highest purge
+# The four other markers of the 0.29e-6 feed (the feed of the stated run), read the same way;
+# the figure carries 15 markers in all (five at each feed), the page compares twelve of them.
+FIG4_SAME_FEED = {(0.29e-6, v): m for v, m in ((3.2e-5, 0.94), (5.1e-5, 0.98), (9.1e-5, 0.99), (11.8e-5, 1.00))}
+FIG4_N_MARKERS = 15
 
 
 def fig4_model(points, case=CASE, alpha=1.0):
@@ -666,7 +670,7 @@ print("\n".join(tab))
 # measurement printed as a number, and check 1 spends most of its length establishing
 # how much that comparison can actually resolve, which is less than the headline
 # deviation suggests. The rest are identities the paper pays for, limits, and
-# method-independence checks: reproduction, not validation.
+# cross-method checks: reproduction, not validation.
 
 # %%
 SENS_VARIANTS = {
@@ -715,6 +719,45 @@ def kp_high_dev(factor=1e6):
 
 
 KP_HIGH_DEV = kp_high_dev()
+
+
+def low_shortfall(case):
+    """Marker minus model at Figure 4's three low-purge markers (positive: model too low)."""
+    return np.array(list(FIG4_LOW.values())) - fig4_model(FIG4_LOW, case)
+
+
+def high_excess(case):
+    """Model minus marker at the five markers at higher purge (positive: model too high)."""
+    return fig4_model(FIG4_HIGH, case) - np.array(list(FIG4_HIGH.values()))[:, 0]
+
+
+def fig4_single_changes(case=CASE):
+    """Marker minus model at the three low-purge markers of Figure 4 under single changes.
+
+    Returns the factor on ``k V_r`` that puts the stated run at the measured conversion, and
+    (min, max) of marker minus model for the reconstructed K_p scaled to that conversion,
+    alpha_H x 0.15, that ``k V_r`` factor, and the van 't Hoff K_p.
+    """
+    def x_k(f):
+        return solve(replace(case, k_rate=case.k_rate * f), UC0, VA0, n_z=800).conversion() - X_MEASURED
+    k_factor = root_log(x_k, 0.02, 0.2)
+    variants = {"Kp": replace(case, K_p=case.K_p * KP_BAND[1]),
+                "alpha": replace(case, alpha_H=case.alpha_H * 0.15),
+                "k": replace(case, k_rate=case.k_rate * k_factor),
+                "vh": replace(case, K_p=K_P_VH)}
+    short = {n: low_shortfall(c) for n, c in variants.items()}
+    return k_factor, {n: (d.min(), d.max()) for n, d in short.items()}
+
+
+K_FACTOR, SHORT = fig4_single_changes()
+EXCESS_VH = high_excess(replace(CASE, K_p=K_P_VH))
+EXCESS_KP = high_excess(replace(CASE, K_p=CASE.K_p * KP_BAND[1]))
+# what halving one constant costs at the highest feed (at low purge)
+U_TOP = max(FIG4_LOW)
+HALF_TOP = {n: fig4_model([U_TOP])[0] - fig4_model([U_TOP], c)[0] for n, c in {
+    "alpha": replace(CASE, alpha_H=CASE.alpha_H / 2), "Kp": replace(CASE, K_p=CASE.K_p / 2)}.items()}
+X_SAME_FEED = fig4_model(FIG4_SAME_FEED)
+SAME_FEED_DEV = np.abs(X_SAME_FEED - np.array(list(FIG4_SAME_FEED.values()))).max()
 lines = ["1. the measured conversion, and exactly how much it can resolve",
          f"   measured {X_MEASURED:.3f}, model {X_MODEL:.4f}, deviation {HL['dev'] * 100:+.2f} %",
          "   Nothing was fitted: kinetics and alpha_H are printed constants, K_p",
@@ -743,7 +786,10 @@ lines += [f"\n   alpha_H over a factor 33: X moves by below 1e-8 (here {SENS_ALP
           "   If the reactor is taken to be on its ceiling, the three printed digits",
           f"   ask for {KP_BAND[0]:.2f} to {KP_BAND[2]:.2f} times the reconstructed K_p; the van 't Hoff "
           f"value ({K_P_VH / K_P:.2f})",
-          "   lies inside that band and the reconstruction does not.\n",
+          "   lies inside that band and the reconstruction does not. Figure 4 does not decide",
+          f"   between them: the van 't Hoff value gives {SHORT['vh'][0]:.2f} to "
+          f"{SHORT['vh'][1]:.2f} less than its three low-purge",
+          f"   markers and {EXCESS_VH.min():.2f} to {EXCESS_VH.max():.2f} more than the five at higher purge.\n",
           "   Two further honesty points on the same number:",
           "   (a) on the quantity that actually varies, the unconverted fraction:",
           f"       1 - X measured {1 - X_MEASURED:.4f}, model {HL['unconv']:.5f}, "
@@ -779,8 +825,10 @@ print("    K_p itself came from that statement, so this is a consistency check,"
 print("    not independent evidence)")
 
 # %% [markdown]
-# Check 4 compares the finite-volume solve with an independent stiff
-# initial-value integration (Radau) of the same equations. At the stated run
+# Check 4 compares the finite-volume solve with a stiff
+# initial-value integration (Radau) of the same equations. It shares the function
+# `source` with the finite-volume model, so it tests the discretisation and the
+# solver, not the rate law or the permeation law. At the stated run
 # there is no grid error to show: the outlet sits on the fully equilibrated
 # fixed point, so the grid is tested mid-map, where the profiles are steep near
 # the inlet. Upwinding with the outflow outlet is backward Euler in $L$, so the
@@ -833,7 +881,7 @@ _, LAD = ladder((100, 200, 400, 800, 1600))
 E = {n: (e, pe, pl) for n, e, pe, pl in LAD}
 ORDER_X = order(E[800][0], E[1600][0])
 ORDER_PROF = order(E[800][1], E[1600][1])
-tab = ["4. two independent methods and grid convergence",
+tab = ["4. two methods sharing the source function, and grid convergence",
        f"   stiff-IVP reference (Radau, the paper's own RKG role): X = {X_IVP:.6f}",
        f"   FV at the stated run: X = {M_100.conversion():.6f} (n_z = 100), "
        f"{X_MODEL:.6f} (n_z = 800)",
@@ -862,7 +910,7 @@ M_MID = solve(CASE, UC0_MID, VA0_MID)
 HBAL_MID = abs(M_MID.h_balance_error())
 print(f"   co-current, stated run: |u_H + v_H - 3(u_C0 - u_C)|/3(u_C0 - u_C) below 1e-12 "
       f"(here {HBAL:.1e})")
-print(f"   co-current, mid-map (X = {M_MID.conversion():.3f}, far from equilibrium): below 1e-12 "
+print(f"   co-current, mid-map (X = {M_MID.conversion():.3f}, {ceiling(CASE, UC0_MID, VA0_MID) - M_MID.conversion():.3f} below its ceiling): below 1e-12 "
       f"(here {HBAL_MID:.1e})")
 print("   The source conserves hydrogen exactly, and with face values the discrete")
 print("   fluxes telescope, so this holds to round-off at any n_z, co-current and")
@@ -883,8 +931,8 @@ print("   permeance never beat the bound (zero up to the solver tolerance).")
 #
 # **The paper's own computation is an initial-value problem**: everything enters
 # at $L=0$, so Runge-Kutta marches it. Recasting it as a pymrm finite-volume
-# system with Newton solves reproduces it (check 4), which by itself adds only
-# robustness. The finite-volume form does not care which end a stream enters:
+# system with Newton solves reproduces it (check 4), which by itself adds nothing
+# to the result. The finite-volume form does not care which end a stream enters:
 # **counter-current purge is the same assembly** with the shell channel given
 # velocity $-1$, its inlet condition at $L=1$ and its outflow at $L=0$, while a
 # marching integrator needs shooting. Itoh, Shindo and Haraya (*J. Chem. Eng. Japan*
@@ -1101,22 +1149,56 @@ for tag, label in (("", "Eq. 1 as printed"), ("_smooth", f"sqrt(y) -> y/sqrt(y +
 # does it show that the reactor reached its fast-permeation asymptote, because 0.15
 # times $\alpha_H$ gives 0.9970, short of the asymptote and closer to the measurement.
 # These are computed cases, not fitted limits.
-#
-# For $K_p$ the comparison sets a lower limit only: $K_p/10$ is 1.27 % low, while a
-# millionfold $K_p$ is 0.30 % high.
-# On the quantity that actually varies, the unconverted fraction $1-X$, the model
-# deviates by -45 %. That is the honest measure of the residual disagreement, and it is
-# in the direction of a reconstructed $K_p$ that is too high (0.55 times it would give
-# 0.997), or of a permeance near 0.15 times the printed one. The measurement cannot
-# decide between them, because $1-X$ is a 0.3 % effect on a conversion quoted to three
-# digits. Figure 4 at low purge speaks against the second (table under *Results*). If the reactor is on its ceiling, those digits ask for 0.47 to 0.66 times the
-# reconstructed $K_p$, and the van 't Hoff value lies inside that band.
-#
-# At the two higher feeds Figure 4's own markers lie below its curves at high purge:
-# read by eye, 0.71 against 0.80 here at 1.64e-6 mol/s of feed and 11.8e-5 mol/s of
-# purge. The one stated value is where the model does best. At low purge, where kinetics
-# and permeation resistance shape the curves, the page compares three markers read by
-# eye; a digitisation of the figure would be needed to test either constant properly.
+
+# %%
+from IPython.display import Markdown, display
+
+GAP_POINTS = {**{pt: x for pt, x in zip(FIG4_HIGH, F4["high"])}, **{pt: x for pt, x in zip(FIG4_LOW, F4["low"])}}
+CEIL_GAP = {pt: ceiling(CASE, *pt) - x for pt, x in GAP_POINTS.items()}
+TOP_IS_MAX_GAP = max(CEIL_GAP, key=CEIL_GAP.get) == FIG4_TOP
+LOW_GAP = max(CEIL_GAP[pt] for pt in FIG4_LOW)
+print(f"model below its ceiling: largest of the three low-purge points {LOW_GAP:.4f}; "
+      f"at the highest feed and purge {CEIL_GAP[FIG4_TOP]:.4f}, the largest of the eight: {TOP_IS_MAX_GAP}")
+
+
+def span(name):
+    return f"{SHORT[name][0]:.2f} to {SHORT[name][1]:.2f}"
+
+
+display(Markdown(f"""For $K_p$ the comparison sets a lower limit only: $K_p/10$ is
+{abs(SENS['K_p / 10'] - X_MEASURED) / X_MEASURED * 100:.2f} % low, while a millionfold $K_p$ is
+{KP_HIGH_DEV * 100:.2f} % high. On the quantity that actually varies, the unconverted
+fraction $1-X$, the model deviates by {HL['dev_unconv'] * 100:.0f} %. That is the honest measure
+of the residual disagreement, and three single changes would each remove it:
+{KP_BAND[1]:.2f} times the reconstructed $K_p$, 0.15 times $\\alpha_H$, or {K_FACTOR:.3f} times
+$k V_r$. The measurement cannot decide between them, because $1-X$ is a
+{(1 - X_MEASURED) * 100:.1f} % effect on a conversion quoted to three digits. Figure 4 at
+low purge speaks against all three: at the three markers of the table they give
+{span('Kp')}, {span('alpha')} and {span('k')} less conversion than the marker, where the printed
+constants with the reconstructed $K_p$ stay within {F4['low_dev']:.2f}. For $K_p$ the five
+markers at higher purge point the other way: {KP_BAND[1]:.2f} times the reconstruction stays within
+{np.abs(EXCESS_KP).max():.2f} of them, and the reconstruction lies {F4['excess_min']:.2f} to
+{F4['excess_max']:.2f} above them. If the reactor is on its ceiling, the three digits of the stated
+conversion ask for {KP_BAND[0]:.2f} to {KP_BAND[2]:.2f} times the reconstructed $K_p$, and the
+van 't Hoff value lies inside that band. Figure 4 does not decide between the two values: the
+van 't Hoff value gives {span('vh')} less than the three low-purge markers and
+{EXCESS_VH.min():.2f} to {EXCESS_VH.max():.2f} more than the five at higher purge.
+
+At the two higher feeds Figure 4's own markers lie below its curves at high purge: read by
+eye, {FIG4_HIGH[FIG4_TOP][0]:.2f} against {F4['top']:.2f} here at {FIG4_TOP[0] * 1e6:.2f}e-6 mol/s
+of feed and {FIG4_TOP[1] * 1e5:.1f}e-5 mol/s of purge. At the feed of the stated run the model
+agrees with Figure 4 to about {SAME_FEED_DEV:.2f} from {min(v for _, v in FIG4_SAME_FEED) * 1e5:.1f}e-5 mol/s
+of purge upwards; at the first purge rate it lies
+{FIG4_LOW[min(FIG4_LOW)] - F4['low'][list(FIG4_LOW).index(min(FIG4_LOW))]:.2f} below the marker, on its ceiling. The page compares {len(FIG4_HIGH) + len(FIG4_LOW)} of the figure's {FIG4_N_MARKERS}
+markers in the table under *Results* and {len(FIG4_SAME_FEED)} more here. At low purge the modelled
+conversion lies on its fast-permeation ceiling or within {LOW_GAP:.2f} of it, so the markers
+at the two lower feeds test mainly $K_p$. At the highest feed half the permeance lowers the modelled
+conversion by {HALF_TOP['alpha']:.2f}, and half the $K_p$ by {HALF_TOP['Kp']:.2f}. The printed permeance limits
+the model most at the highest feed and purge: {F4['top']:.2f} against a ceiling of
+{ceiling(CASE, *FIG4_TOP):.2f}. A digitisation of the figure would be needed to test the constants
+properly."""))
+
+# %% [markdown]
 #
 # The $K_p$ used is a reconstruction from the paper's stated equilibrium conversion. It
 # agrees with independent thermodynamic data to a factor 1.6, and with the expression
@@ -1163,6 +1245,7 @@ C.value("Kp_atm3_factor", TH["atm3_factor"], rtol=1e-6)
 C.value("Kp_printed_atm3", TH["printed_atm3"], rtol=1e-6, unit="atm3")
 C.value("Kp_needed_atm3", TH["needed_atm3"], rtol=1e-6, unit="atm3")
 C.value("Kp_printed_vs_needed_decades", TH["orders"], rtol=1e-4)
+C.value("Kp_atm3_reading_decades", TH["orders_atm3"], rtol=1e-4)
 C.value("Kp_prefactor_vanthoff_Pa3", TH["prefac_vh"], rtol=1e-3, unit="Pa3")
 C.value("Kp_prefactor_ratio", TH["prefac_ratio"], rtol=1e-3)
 C.value("Kp_slope_repair_K", TH["slope_repair"], rtol=1e-6, unit="K")
@@ -1220,6 +1303,11 @@ C.value("fig4_model_vs_curve_max_absdiff", F4["curve_dev"], rtol=1e-3)
 C.value("fig4_low_purge_max_absdiff", F4["low_dev"], rtol=1e-3)
 C.value("fig4_alphaH_x0.15_shortfall_min", F4["short_min"], rtol=1e-3)
 C.value("fig4_alphaH_x0.15_shortfall_max", F4["short_max"], rtol=1e-3)
+C.value("fig4_low_purge_gap_to_ceiling", LOW_GAP, rtol=1e-3)
+C.value("fig4_vanthoff_shortfall_min", SHORT["vh"][0], rtol=1e-3)
+C.value("fig4_vanthoff_shortfall_max", SHORT["vh"][1], rtol=1e-3)
+C.value("fig4_vanthoff_excess_min", EXCESS_VH.min(), rtol=1e-3)
+C.value("fig4_vanthoff_excess_max", EXCESS_VH.max(), rtol=1e-3)
 # checks 3 to 6
 C.value("equilibrium_limit_X", X_EQ_LIMIT, rtol=1e-6)
 C.value("fv_vs_ivp_absdiff_midmap_nz800", abs(E[800][0]), rtol=1e-2)
@@ -1317,6 +1405,7 @@ for row, kw in [("argon dilution ignored in K_p (y_C0 = 1)", dict(y_C0=1.0)),
                         ("Kp_printed_unconverted_eq", "printed_unconverted"),
                         ("Kp_printed_atm3", "printed_atm3"), ("Kp_needed_atm3", "needed_atm3"),
                         ("Kp_printed_vs_needed_decades", "orders"),
+                        ("Kp_atm3_reading_decades", "orders_atm3"),
                         ("Kp_prefactor_vanthoff_Pa3", "prefac_vh"),
                         ("Kp_prefactor_ratio", "prefac_ratio"),
                         ("Kp_slope_repair_K", "slope_repair"), ("Kp_slope_vanthoff_K", "slope_vh"),
@@ -1383,6 +1472,14 @@ for metric, key in [("fig4_model_top", "top"), ("fig4_model_minus_marker_min", "
                     ("fig4_alphaH_x0.15_shortfall_min", "short_min"),
                     ("fig4_alphaH_x0.15_shortfall_max", "short_max")]:
     brk(row, metric, F4_A[key])
+brk(row, "fig4_low_purge_gap_to_ceiling",
+    max(ceiling(CASE, *pt) - x for pt, x in zip(FIG4_LOW, F4_A["low"])))
+SH_A = low_shortfall(replace(CASE_A, K_p=K_P_VH))
+brk(row, "fig4_vanthoff_shortfall_min", SH_A.min())
+brk(row, "fig4_vanthoff_shortfall_max", SH_A.max())
+EX_A = high_excess(replace(CASE_A, K_p=K_P_VH))
+brk(row, "fig4_vanthoff_excess_min", EX_A.min())
+brk(row, "fig4_vanthoff_excess_max", EX_A.max())
 brk("the marker of the middle feed read instead", "fig4_marker_top",
     FIG4_HIGH[(UC0_CURVES[1], FIG4_TOP[1])][0])
 EDGE_A = cc_edge(CASE_A)
@@ -1484,16 +1581,21 @@ print("\n".join(out))
 # (here Sieverts, $\propto \sqrt{p}$; a porous membrane would be linear in $p$
 # and non-selective, adding terms to *every* balance), and the constants of
 # `ItohCase`. More species widen the `"tube"` or `"shell"` domain of the
-# `BlockLayout` (`(n_z, n_tube)`, `(n_z, n_shell)`); each channel keeps its own
-# operators and boundary conditions, and only the source changes.
+# `BlockLayout` (`(n_z, n_tube)`, `(n_z, n_shell)`). Then also change the inlet
+# values in `_build_operators`, and `outlets` and `face_profiles`, which are
+# written for two tube fields and one shell field: `outlets` would otherwise
+# return another species as the shell hydrogen without an error. If more than
+# hydrogen crosses the wall, benzene and argon need their own unknowns, because
+# `source` closes them algebraically.
 #
 # **The traps, in the order they will bite:**
 #
 # - `NumJac` perturbs by at least an absolute 10⁻⁶: **scale unknowns to order
 #   one** or the Jacobian of any small-magnitude problem is noise.
 # - Rate expressions with equilibrium groups like $K_p p_C/p_H^3$ must be
-#   **regularised algebraically** (multiply through) before a Newton solver sees
-#   them; branch-based guards leave kinks that stall damped Newton.
+#   **regularised** before a Newton solver sees them: as printed, Eq. 7 is
+#   infinite over infinite at the inlet and the solve breaks down. Multiplying
+#   through by $p_H^3$ does it without a cut-off to choose.
 # - A convection-only outlet takes `{"outflow": True}`; a zero-gradient
 #   dictionary there makes the upwind operator extrapolate the exit face from
 #   two cells, and an outlet read from the last cell then misses what was
@@ -1501,6 +1603,9 @@ print("\n".join(out))
 # - Near-complete conversion puts the solution on an equilibrium plateau:
 #   `newton(..., damping="monotone", bounds=...)`, with a lower bound where a
 #   square root or a denominator needs one.
+#   This carries a solve to conversions very close to 1, not past the point where
+#   the reactant runs out inside the reactor: there `solve` raises, in either flow
+#   arrangement.
 # - Boundary conditions use the **outward normal**: the same `{a, b, d}` dict
 #   means different physics at the two ends. Counter-current flow is the shell
 #   channel's own operator with velocity $-1$, its inlet dictionary at $L=1$ and
@@ -1509,8 +1614,8 @@ print("\n".join(out))
 # **Related pages.** [`H1.1`](../H1.1-sieverts-permeation/) (the permeance of
 # the same tube, derived), [`H1.7`](../H1.7-solution-diffusion/) (membrane
 # transport, solution-diffusion), [`F2.3`](../F2.3-slurry-bubble-column-ft/)
-# (plug-flow reactor with printed-constant corrections established the same
-# way), [`D2.2`](../D2.2-van-welsenaere-froment-runaway/) (the same
+# (slurry reactor with large bubbles in plug flow; a misprinted rate prefactor
+# corrected), [`D2.2`](../D2.2-van-welsenaere-froment-runaway/) (the same
 # convection-source finite-volume Newton assembly),
 # [`C2.1`](../C2.1-xu-froment-smr/) (equilibrium-limited kinetics against
 # experiment).
@@ -1531,7 +1636,7 @@ for lit, name in [
     # misprint 2 and the K_p section
     ("4.2e38", "Kp_printed_473_Pa3"), ("1e-25", "Kp_printed_unconverted_eq"),
     ("1.04e15", "Kp_atm3_factor"), ("4e23", "Kp_printed_atm3"), ("2.3e-4", "Kp_needed_atm3"),
-    ("27", "Kp_printed_vs_needed_decades"), ("+206", "dH298_kJ_per_mol"),
+    ("27", "Kp_printed_vs_needed_decades"), ("42", "Kp_atm3_reading_decades"), ("+206", "dH298_kJ_per_mol"),
     ("9.0e33", "Kp_prefactor_vanthoff_Pa3"), ("54", "Kp_prefactor_ratio"),
     ("-26484", "Kp_slope_repair_K"), ("7", "Kp_slope_gap_pct"),
     ("-24814", "Kp_slope_vanthoff_K"), ("0.72", "ceiling_at_1e-6_reading"),
@@ -1578,6 +1683,9 @@ for lit, name in [
     ("4.4e-5", "fv_vs_ivp_absdiff_midmap_nz800"), ("9.4e-6", "cc_continuation_last_vA0"),
     ("99.83 %", "conversion_model"), ("0.80", "fig4_model_top"), ("0.71", "fig4_marker_top"),
     ("0.03", "fig4_model_minus_marker_min"), ("0.09", "fig4_model_minus_marker_max"),
+    ("0.03", "fig4_low_purge_gap_to_ceiling"), ("0.04", "fig4_vanthoff_shortfall_min"),
+    ("0.08", "fig4_vanthoff_shortfall_max"),
+    ("0.01", "fig4_vanthoff_excess_min"), ("0.04", "fig4_vanthoff_excess_max"),
     ("0.911", "sens_alphaH_x0.1_X"), ("0.9970", "sens_alphaH_x0.15_X"),
     ("0.984", "sens_kVr_x0.04_X"), ("0.75", "sens_kVr_x0.03_X"),
     ("-1.27 %", "sens_Kp_div10_dev_frac"), ("0.30 %", "sens_Kp_x1e6_dev_frac"),

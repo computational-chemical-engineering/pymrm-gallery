@@ -1,0 +1,43 @@
+dataset_id: refit-velocities
+title: Velocity factor of each run in thirteen refits
+status: complete
+provenance_tier:
+  tier: 6
+  note: COMPUTED values of a second code, not measurements.
+source:
+  authors:
+  - PyMRM Gallery contributors
+  year: 2026
+  title: Refits of the column model to the 21 measured runs
+  container: computed for this page from the digitised temperatures
+  doi: 10.1007/s10450-012-9389-z
+  access: derived from the digitised Figs. 7 and 9 in this folder
+  licence: computed values (no text, figure or page image reproduced)
+acquisition:
+  method: computed offline, not by the page
+  resolution: 4 digits
+  tool: 'explicit finite volumes on 60 cells (numpy, numba, scipy least_squares; no pymrm, no page code): plancheck_j121/rivals.py
+    found the constants, j121_build_refits.py recomputed velocities and scores at the rounded constants; both kept in the
+    build notes (gallery-p-notes)'
+  operator: plan-check agent and builder (Claude Opus 5.6, assisted)
+  date: '2026-12-25'
+  estimated_error: fixed point on the mean arrival error, stopped below 0.4 %
+conditions: one velocity factor per run (feed over 10 cm3/s), found so that the mean error of the arrival at 35 to 110 cm
+  vanishes; the constants of each refit were fitted to all 21 runs. The h_L law and the velocities of the four refits Cs 600, dH 40, axis 1.334 dH 19.3 and axis 1.5 dH 16 were fitted with a second code by the reviewer (explicit finite volumes, 60 cells); their scores in refit-scores.csv were computed with the model of this page (model.py, 60 cells).
+columns:
+- name: refit
+  unit: '-'
+  description: name of the refit
+- name: T_set_C
+  unit: degC
+  description: set temperature of the run
+- name: y_CO2
+  unit: '-'
+  description: mole fraction CO2 in the feed, the rest is H2
+- name: p_bar
+  unit: bar
+  description: nominal pressure, as named in the paper
+- name: uf
+  unit: '-'
+  description: feed velocity over 10 cm3/s
+use: input of the live runs of the refits

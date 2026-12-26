@@ -27,7 +27,7 @@ validation:
   - K_p(473 K) reconstructed from the paper's stated equilibrium conversion (18.7 %) and checked against an independent van 't Hoff estimate from standard formation data (ratio 1.58) and against the expression printed in Itoh et al. (1988), 1.2 % lower
   - the co-current and counter-current model against the calculated curves of Itoh, Shindo and Haraya (1990), read by eye, within 0.01 at two parameter sets
   - the alpha_H = 0 limit recovers the stated equilibrium conversion (implementation consistency)
-  - the pymrm finite-volume Newton solution against an independent stiff-IVP integration (the paper's own Runge-Kutta role), outlet and whole profiles on a five-level grid ladder, observed order 1.0 with the finest error at least 1e3 times its noise
+  - the pymrm finite-volume Newton solution against a stiff-IVP integration (the paper's own Runge-Kutta role) that shares the function source with it, so it tests the discretisation and the solver, not the rate or permeation law, outlet and whole profiles on a five-level grid ladder, observed order 1.0 with the finest error at least 1e3 times its noise
   - hydrogen conservation (the corrected Eq. 5) holds below 1e-12 co-current and counter-current, outlet values read from the faces; the whole operating map bounded by the kinetics-free fast-permeation ceiling
   - a defect-injection table in which every claim fails at least one row
 
@@ -75,18 +75,21 @@ agreement: >
   printed alpha_H is recomputed from its own inputs to -0.03 %; the
   reconstructed K_p(473) = 2.36e11 Pa^3 agrees with an independent van 't Hoff
   estimate to a factor 1.58. The pymrm finite-volume solution converges first
-  order to an independent stiff-IVP reference (4.4e-5 at 800 cells mid-map).
+  order to a stiff-IVP reference that shares the function source with it (4.4e-5 at 800 cells mid-map).
 
 caveats: >
   The one measurement printed as a number is a single conversion at an operating
   point where the model sits exactly on its thermodynamic ceiling, so it tests
   Itoh's Langmuir-Hinshelwood kinetics and the Sieverts permeance from one side
   only, and it does not select the reconstructed K_p over the van 't Hoff value
-  (which agrees marginally better). The measurement is quoted
+  (which agrees marginally better). Figure 4's markers, read by eye, do not decide
+  either: at three low-purge markers the reconstruction is within 0.03 and the
+  van 't Hoff value 0.04 to 0.08 too low; at five markers at higher purge they are
+  0.03 to 0.09 and 0.01 to 0.04 too high. The measurement is quoted
   to three digits with no uncertainty, so the deviation is only known to lie
-  between 0.08 % and 0.19 %. The low-purge region, where kinetics and permeation
-  resistance shape the curves, is compared with three of Figure 4's markers read by
-  eye; the figure is not digitised. K_p is a reconstruction from the paper's own
+  between 0.08 % and 0.19 %. At low purge the model lies on its ceiling or within 0.03 of it, so the
+  markers read by eye there at the two lower feeds test mainly K_p; the figure is not
+  digitised. K_p is a reconstruction from the paper's own
   equilibrium statement, every input printed. The counter-current comparison is
   checked against published calculations, not against measurements; its
   grid ladder is still pre-asymptotic at 6400 cells, and on 400

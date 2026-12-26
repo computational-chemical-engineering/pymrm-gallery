@@ -1,0 +1,43 @@
+dataset_id: geldart-1973-fig3-group-D-crosses
+title: "The 13 crosses of Geldart's Fig 3 (group D powders), read by eye"
+status: complete
+
+source:
+  authors: ["Geldart, D."]
+  year: 1973
+  title: "Types of gas fluidization"
+  container: "Powder Technology 7(5) 285-292"
+  doi: 10.1016/0032-5910(73)80037-3
+  access: >
+    Publisher PDF held outside the repository (~/papers/pymrm-gallery/), downloaded
+    through an institutional subscription (TU Eindhoven). No PDF and no page image is
+    stored in this repository.
+  licence: "all rights reserved (numeric facts extracted; no figure or page image reproduced)"
+
+acquisition:
+  method: figure reading by eye
+  resolution: >
+    Journal page 290 (PDF page 6; journal page = PDF page + 284), read at 600 ppi.
+    The axes of Fig 3 are logarithmic: size from 20 to 1000 micrometres and beyond,
+    density difference from 0.1 to 7 g/cm3. The 13 crosses, which Geldart writes are the
+    density-size combinations of powders reported as spoutable, were counted and read
+    against the axis grid.
+  operator: "Claude Sonnet 5.5 (assisted)"
+  date: 2026-12-26
+  estimated_error: "about 5 % in size and about 5 % in the density difference; values rounded to two significant figures"
+
+conditions: >
+  Air at ambient conditions (the caption of Fig 3). The density difference is
+  rho_s minus rho_f of the powder. The names x01 to x13 are the page's own labels.
+
+columns:
+  - {name: name, unit: "-", description: "label given by the page"}
+  - {name: d_um, unit: "um", description: "mean particle size d_sv read from the horizontal axis"}
+  - {name: drho_g_cm3, unit: "g/cm3", description: "density difference read from the vertical axis"}
+
+redistribution_basis: >
+  Numerical values are facts and are not protected by copyright (Feist
+  Publications v. Rural Telephone, 1991). Extraction for scientific research by a
+  research organisation with lawful access is covered by Art. 15n Auteurswet
+  (implementing DSM Directive (EU) 2019/790 Art. 3). No figure or page image is
+  reproduced.
