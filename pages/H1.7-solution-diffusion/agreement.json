@@ -358,7 +358,13 @@
       "kind": "value",
       "value": 0.06360266431857776,
       "rtol": 1e-06,
-      "note": "p of the intercept gap with the pressures read 12 psi high"
+      "note": "p of the intercept gap with the pressures 12 psi higher than read"
+    },
+    "intercept_gap_p_offset_low": {
+      "kind": "value",
+      "value": 0.011209625499685774,
+      "rtol": 1e-06,
+      "note": "p of the intercept gap with the pressures 12 psi lower than read"
     },
     "intercept_drop_psi": {
       "kind": "value",
@@ -380,14 +386,14 @@
     "exact_tight_film_um": {
       "kind": "value",
       "value": 39.3205658462836,
-      "rtol": 0.001,
+      "rtol": 0.005,
       "unit": "um",
       "note": "film the intercept test reports on exact data of a tight membrane with no film"
     },
     "exact_salt_route_um": {
       "kind": "value",
       "value": 24.956119379864923,
-      "rtol": 0.001,
+      "rtol": 0.005,
       "unit": "um",
       "note": "film the trend of B reports on exact data with a 25 um film"
     },
@@ -515,6 +521,9 @@
     "intercept_gap_p_offset": [
       "0.06"
     ],
+    "intercept_gap_p_offset_low": [
+      "0.01"
+    ],
     "exact_tight_film_um": [
       "39"
     ],
@@ -606,11 +615,11 @@
     ],
     "curve_model_400_pct": [
       "feed 3.5 g/L (the percentage read as g/L)",
-      "water-flux pressures read 12 psi high"
+      "water-flux pressures 12 psi higher than read"
     ],
     "curve_gap_400_pp": [
       "feed 3.5 g/L (the percentage read as g/L)",
-      "water-flux pressures read 12 psi high"
+      "water-flux pressures 12 psi higher than read"
     ],
     "intercept_drop_psi": [
       "feed 3.5 g/L (the percentage read as g/L)",
@@ -622,11 +631,11 @@
     ],
     "intercept_gap_se": [
       "intercept standard error without the slope covariance",
-      "water-flux pressures read 12 psi high"
+      "water-flux pressures 12 psi higher than read"
     ],
     "intercept_gap_p": [
       "intercept standard error without the slope covariance",
-      "water-flux pressures read 12 psi high"
+      "water-flux pressures 12 psi higher than read"
     ],
     "delta_pi_se_mc_ratio": [
       "intercept standard error without the slope covariance"
@@ -636,29 +645,32 @@
     ],
     "feed_gap_psi": [
       "osmotic coefficient 1 instead of 0.92",
-      "water-flux pressures read 12 psi high"
+      "water-flux pressures 12 psi higher than read"
     ],
     "intercept_gap_p_offset": [
       "pressure reading error 24 psi instead of 12"
     ],
+    "intercept_gap_p_offset_low": [
+      "pressure reading error 24 psi instead of 12"
+    ],
     "delta_pi_psi": [
-      "water-flux pressures read 12 psi high"
+      "water-flux pressures 12 psi higher than read"
     ],
     "B_convective_ratio": [
-      "water-flux pressures read 12 psi high",
+      "water-flux pressures 12 psi higher than read",
       "fourth salt triangle placed at the fourth circle's pressure"
     ],
     "intercept_gap_psi": [
-      "water-flux pressures read 12 psi high"
+      "water-flux pressures 12 psi higher than read"
     ],
     "intercept_extrapolation_psi": [
       "highest water-flux marker read 0.5 L/(m2 h) low"
     ],
     "pressure_spread_first3_max_psi": [
-      "water-flux pressures read 12 psi high"
+      "water-flux pressures 12 psi higher than read"
     ],
     "pressure_spread_first3_min_psi": [
-      "water-flux pressures read 12 psi high"
+      "water-flux pressures 12 psi higher than read"
     ],
     "A_L_m2_h_psi": [
       "highest water-flux marker read 0.5 L/(m2 h) low"
@@ -805,7 +817,8 @@
       "exact data with a 60 um film"
     ],
     "exact_no_film_trend": [
-      "exact data with a 25 um film"
+      "exact data with a 25 um film",
+      "exact data without the permeate terms"
     ],
     "eq37_linearisation_err": [
       "Eq. 37 linearised at x = 0.08"

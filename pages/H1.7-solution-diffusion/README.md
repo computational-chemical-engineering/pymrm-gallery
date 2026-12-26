@@ -16,7 +16,7 @@ little to see on the printed figure. The water flux extrapolates to zero at
 322 <!-- claim: delta_pi_psi --> psi, 28 <!-- claim: intercept_gap_psi --> psi below
 the osmotic pressure the paper gives for sea water
 (p = 0.02 <!-- claim: intercept_gap_p --> on the scatter of the four points,
-0.06 <!-- claim: intercept_gap_p_offset --> if the pressures are read 12 psi high), and a salt film on the feed side does not
+and 0.01 <!-- claim: intercept_gap_p_offset_low --> to 0.06 <!-- claim: intercept_gap_p_offset --> for an offset of 12 psi either way in the pressures), and a salt film on the feed side does not
 explain that, because the salt flux would have shown it.**
 
 ## Contents
@@ -83,7 +83,7 @@ The fitted osmotic pressure sits 28 <!-- claim: intercept_gap_psi --> psi below
 the caption's stated value, 6.6 <!-- claim: intercept_gap_se --> standard errors
 of the fit (p = 0.02 <!-- claim: intercept_gap_p --> with two degrees of freedom).
 An offset of the pressure axis moves the intercept one for one, and one of 12 psi,
-the reading error of the pressures, gives p = 0.06 <!-- claim: intercept_gap_p_offset -->.
+the reading error of the pressures, gives p = 0.06 <!-- claim: intercept_gap_p_offset --> upward and 0.01 <!-- claim: intercept_gap_p_offset_low --> downward.
 The caption's value is for sea water; the sodium chloride feed has a higher osmotic
 pressure at the same salt mass: 396 <!-- claim: feed_osmotic_psi --> psi for 35 g/L at
 25 °C, from the van 't Hoff form with the osmotic coefficient 0.92 taken as a chosen
@@ -121,7 +121,8 @@ GALLERY_OFFLINE=1 PYTHONPATH=shared python -m pytest -q pages/H1.7-solution-diff
   it can report a film on a tight membrane that has none: exact data of a tight membrane
   with no film give 39 <!-- claim: exact_tight_film_um --> µm, while the trend of B finds
   no rising trend, and with a 25 <!-- claim: exact_salt_route_um --> µm film the trend of B
-  gives that film back. The salt route is the test on a tight membrane.
+  gives that film back. The salt route is the test on a membrane with a
+  rejection above 0.97, when its intrinsic B does not change with pressure.
 - 2026-12-26: stated "set `R_INT` to the intrinsic rejection your own `A` and `B` give";
   the intrinsic rejection is J/(J + B), which rises with the flux, and the constants of
   sodium chloride in `feed_osmotic_psi` also change with the solute.
@@ -131,13 +132,13 @@ GALLERY_OFFLINE=1 PYTHONPATH=shared python -m pytest -q pages/H1.7-solution-diff
   constant diffusivity in a liquid feed, and `D` and `R_int` are scalars, so the function
   has to be changed for a varying diffusivity, a reaction or a second solute.
 - 2026-12-26: stated "(p = 0.02)" for the gap of the intercept to the caption; that p
-  counts only the scatter of the four points, and with the pressures read 12 psi high it is
-  0.06 <!-- claim: intercept_gap_p_offset -->.
+  counts only the scatter of the four points, and with an offset of 12 psi in the pressures it is
+  0.01 <!-- claim: intercept_gap_p_offset_low --> to 0.06 <!-- claim: intercept_gap_p_offset -->.
 - 2026-12-26: stated "a quantity plotted on an axis that spans 320 times the effect being
   tested cannot test it"; the limit on the rejection panel is the scatter and the reading
   of the markers, not the span of the axis.
 - 2026-12-26: stated in the docstring of `polarised_fluxes` that the bracket holds for a
-  wall ratio that is non-decreasing and at least 1; it needs `w(0) = 1`, as for the film.
+  wall ratio that is non-decreasing and at least 1; it holds for `w(0)` at most 1; the film has `w(0) = 1`.
 - 2026-12-23: stated "the third panel of Figure 5" and "the first two" panels; the
   figure has two panels, the water and salt fluxes in the upper one and the rejection
   in the lower one.
