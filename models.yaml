@@ -6543,7 +6543,7 @@ models:
       4.44 <!-- claim: ratio_21_over_19_1e4 --> in d* over 500 to 1e4. His Table 7 agrees with
       eq 21, which he recommends: all 4 <!-- claim: t7_B_below_eq21 --> group B materials of
       0.52 <!-- claim: t7_B_size_lo_mm --> to 1.04 <!-- claim: t7_B_size_hi_mm --> mm lie below it, and
-      eq 19 would call all 4 <!-- claim: t7_B_beyond_eq19 --> group D. Table 7 does not contain
+      eq 19, with its d_b = 100 d_p, would call all 4 <!-- claim: t7_B_beyond_eq19 --> group D. Table 7 does not contain
       Geldart's (1973) group D powders, which Grace leaves out of his Fig 4 because they were
       classed by their ability to spout (p. 361). A correlation page; pymrm contributes
       only pymrm.checks.find_roots.

@@ -26,6 +26,7 @@ runtime_seconds: 6
 datasets:
   - grace-1986-printed-numbers.csv
   - check_values.csv
+  - geldart-1973-fig3-group-D-crosses.csv
 
 structures_note: >
   DELIBERATELY EMPTY, and the page says so in its "PyMRM implementation" section: the
@@ -44,10 +45,11 @@ adds: >
   discretised, and pymrm contributes only pymrm.checks.find_roots for eq 18, the
   crossings, the minimum of eq 19 over eq 16 and the Table 2 inversions. What the page
   adds to the paper is each printed derived number tested in half-units of its last
-  digit, the size of the gap between the two B/D criteria and the density ratio at which
-  they cross (Grace's Fig 4 draws both curves and the Table 7 points for ambient air, but
-  he prints no value for either), the sizes at which each criterion ends group B for four
-  Table 7 materials, and the air-viscosity window that eq 15 implies.
+  digit, the density ratio at which the two B/D criteria cross (Grace's Fig 4 draws both
+  curves and the Table 7 points for ambient air, but he prints no value for the crossing),
+  the sizes at which each criterion ends group B for four Table 7 materials, and the
+  air-viscosity window that eq 15 implies. The gap over 500 to 10^4 already follows from the limits he
+  prints for eq 19 and the value he prints for eq 21 (p. 361).
 
 agreement: >
   36 <!-- claim: boundary_numbers_within --> of the 36
@@ -73,7 +75,7 @@ agreement: >
   <!-- claim: ratio_21_over_19_500 --> to 4.44 <!-- claim: ratio_21_over_19_1e4 --> in
   d* over that range. In his Table 7 the four group B materials of 0.52 <!-- claim: t7_B_size_lo_mm --> to
   1.04 <!-- claim: t7_B_size_hi_mm --> mm lie below eq 21 (4 <!-- claim: t7_B_below_eq21 --> of 4) and beyond
-  eq 19 (4 <!-- claim: t7_B_beyond_eq19 --> of 4). Table 7 does not contain Geldart's (1973) group D
+  eq 19 with its d_b = 100 d_p (4 <!-- claim: t7_B_beyond_eq19 --> of 4). Table 7 does not contain Geldart's (1973) group D
   powders. Grace writes that the eq 21 line passes to the right of some of them, and leaves
   them out of his Fig 4 because they were classed by their ability to spout (p. 361).
 
@@ -87,5 +89,5 @@ caveats: >
   does not contain Geldart's (1973) group D powders, which Grace leaves out of his Fig 4
   because they were classed by their ability to spout (p. 361). The page compares the two
   criteria with each other and with the groups printed in Table 7, which rest on observed
-  behaviour of the beds. C/A (eq 15) is given for ambient air only. Fig 3 is not digitised, and Geldart's measured powders are not
-  placed on the map.
+  behaviour of the beds. C/A (eq 15) is given for ambient air only. Grace's Fig 3 is not digitised, and Geldart's measured powders are not
+  placed on the map, except the group D crosses of his Fig 3, read by eye.
