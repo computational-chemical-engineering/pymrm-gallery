@@ -282,7 +282,7 @@ class Membrane:
         Returns the object itself; the constant found is its property ``c_f``.
 
         A positive constant lowers the net flux below the drag at the anode face when
-        lam2 < lam3 and raises it above the drag when lam2 > lam3. A target on the other side
+        lam2 < lam3 and raises it above the drag when lam2 > lam3 (for J > 0). A target on the other side
         of that drag has no such constant, and a ``ValueError`` is raised before the solve.
         For lam2 == lam3 there is no gradient to decide the side and no check is made."""
         side = np.sign(self.lam3 - self.lam2)
