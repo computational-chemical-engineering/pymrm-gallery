@@ -36,8 +36,8 @@
 # 5.7 °C with the constant square-channel value of its Fig. 2; each range spans two sets of gas properties, one
 # estimated and one read from the paper's Figs. 2 and 3. At a 340 °C inlet these shifts are
 # 6.3 to 6.8, 9.0 to
-# 11.2 and 13.1 to 15.5 °C. Both models leave out conduction along the wall,
-# which the paper expects to move the light-off point towards the entrance.
+# 11.2 and 13.1 to 15.5 °C. Both models leave out conduction along the wall
+# and thermal radiation; the paper expects these to move the light-off point towards the entrance (p. 483).
 #
 # The abstract makes two claims and the page tests both:
 #
@@ -773,7 +773,8 @@ Nu = {fr('nu_branch_top_Nu'):.0f}, X* = {fr('nu_branch_top_X'):.4f} (here Nu = {
 # the Graetz problem "for several unusual wall-flux boundary conditions" (p. 480), and
 # the infinite value is found in such a tube, under an imposed flux that changes sign. At the zero of the wall flux
 # the Nusselt number of eq. (19) has a vanishing *numerator*, so it passes through
-# **zero**, not infinity. The pole is the zero
+# **zero**, not infinity. For the reacting tube the paper reports a spike at the
+# light-off point (p. 481, Fig. 11). The pole is the zero
 # of the *denominator* $T_w-\bar T_G$, and it lies **8.7 %** further downstream in
 # both of the paper's flux functions. The two are close but distinct, and they must
 # be: the bulk temperature integrates the flux history, so it keeps falling for a
@@ -1178,7 +1179,7 @@ FS = figure_set(CH, FG)
 claims.exact("sampled_T_fig12_third", T_314, structural=True, note="case label of Fig. 12")
 for k, v in FS.items():
     claims.value(k, v, rtol=1e-3 if k == "fig12_max_absdiff" else 1e-4)
-print(f"""The same two statements with the groups read from Figs. 2 and 3: the 1-D light-off at {T_F2:.0f} C is at
+print(f"""The paper's two light-off statements (Fig. 2 at {T_F2:.0f} C, Fig. 11 at {T_F11:.0f} C) with the groups read from Figs. 2 and 3: the 1-D light-off at {T_F2:.0f} C is at
 G* = {FS['fig_G_lightoff_1d_at_window_low']:.3f}, {'beyond' if FS['fig_G_lightoff_1d_at_window_low'] > L_F2 else 'inside'} Fig. 2's {L_F2:.2f}, and the 2-D one at {T_F11:.0f} C at G* = {FS['fig_G_lightoff_2d_at_window_low']:.3f}, {'beyond' if FS['fig_G_lightoff_2d_at_window_low'] > L_F11 else 'inside'} Fig. 11's {L_F11:.2f}.""")
 claims.exact("fig_window_1d_case_beyond_fig2", bool(FS["fig_G_lightoff_1d_at_window_low"] > L_F2),
              margin=float(FS["fig_G_lightoff_1d_at_window_low"] - L_F2), min_margin=1e-3)
@@ -1445,9 +1446,9 @@ Converged: {lad[-1]:.6f}. On ten radial points the answer lies between {min(lad[
 and {max(lad[0], lad[1]):.6f} (wall-clustered), and the printed {TBAR} {'lies' if inside10 else 'does not lie'} inside that interval. The
 uniform ten-point solve is {100 * TB['Tbar_X025_nr10_uniform_error']:.1f} % above converged, the wall-clustered one
 {100 * TB['Tbar_X025_nr10_clustered_error']:.1f} % and the printed value {100 * TB['Tbar_X025_paper_grid_error']:.1f} % above it. The paper gives the number of its radial
-points but not their spacing, so its grid is a possible cause and not an established one. An error of
-this size is not small against the 1-D/2-D difference the model is used to judge. That is why every
-adequacy statement here is a difference between two models on one grid.""")
+points but not their spacing, so its grid is a possible cause and not an established one. This is
+the error of the mean temperature in a cooled tube without reaction. It does not measure the error of a
+light-off position.""")
 for k, v in TB.items():
     claims.value(k, v, rtol=1e-6 if "error" not in k else 1e-5)
 claims.exact("Tbar_printed_inside_ten_point_interval", inside10,
@@ -1657,7 +1658,7 @@ print(f"""
 observed order {R['G_lightoff_2d_316_dG_order']:.2f} (backward Euler: 1); first-order Richardson on the last two
 steps {R['G_lightoff_2d_316_richardson']:.6f}, so the dG = {DG:.0e} value is {R['G_lightoff_2d_316_dG1em4_vs_richardson_pct']:+.3f} % from it. The lower 2-D
 threshold at L* = {L_F3:.2f} moves from {R['T_low_2d_L025']:.3f} to {R['T_low_2d_L025_dG5em5']:.3f} C when the step is halved.
-Every 2-D result on this page is the value at dG = {DG:.0e}.""")
+Every 2-D threshold and inlet shift on this page is the value at dG = {DG:.0e}.""")
 
 # %% [markdown]
 # `Channel.march_2d` finds light-off as a fold of the wall balance, and the fold is a
@@ -1672,9 +1673,9 @@ CH_DIL = Channel(replace(KIN, cg0=CO_DIL), DTAD * CO_DIL / CG0, B0)   # dT_AD sc
 DIL_DG = (2e-3, 1e-3, 5e-4, 1e-4)
 
 
-def dilute_ladder(nu_r=1):
+def dilute_ladder(ch=CH_DIL, nu_r=1):
     """2-D light-off position of the dilute feed for each axial step; inf if the march has no fold."""
-    return [CH_DIL.march_2d(T_DIL, d, GMAX, nu_r=nu_r) for d in DIL_DG]
+    return [ch.march_2d(T_DIL, d, GMAX, nu_r=nu_r) for d in DIL_DG]
 
 
 gd = dilute_ladder()
@@ -1684,6 +1685,7 @@ print("\n".join(f"  dG = {d:.0e}   " + (f"G* = {g:.4f}" if np.isfinite(g) else f
 print(f"""`march_2d` returns {gd[2]:.4f} at dG = {DIL_DG[2]:.0e} and {gd[3]} at dG = {DIL_DG[3]:.0e}. An inf means that no step before
 G = {GMAX} has a fold; it does not show that the channel stays cold.""")
 claims.value("march_2d_dilute_G_dG5em4", gd[2], rtol=1e-3)
+claims.exact("march_2d_dilute_no_fold_dG1em4", bool(np.isinf(gd[3])))
 
 # %% [markdown]
 # ### What the reconstruction moves
@@ -1937,6 +1939,9 @@ brk("figure-read beta group halved",
        "fig_window_2d_case_beyond_fig11": bool(FS_B["fig_G_lightoff_2d_at_window_low"] > L_F11)})
 brk("nu=2 (spherical) in the 2-D radial div, dilute feed",
     {"march_2d_dilute_G_dG5em4": dilute_ladder(nu_r=2)[2]})
+CH_2PC = Channel(replace(KIN, cg0=2 * CO_DIL), 2 * CH_DIL.dTad, B0)
+brk("twice the CO in the dilute feed",
+    {"march_2d_dilute_no_fold_dG1em4": bool(np.isinf(dilute_ladder(CH_2PC)[3]))})
 brk("quad subdivision limit 600 -> 30",
     {"quad_CG_endpoint_error": float(max(abs(CH.lightoff_quad_CG(T, NU_SQ, limit=30)
                                              / CH.lightoff_quad(T, NU_SQ) - 1.0)
@@ -2043,8 +2048,8 @@ print(f"{len(claims.metrics)} claims, {n_struct} structural")
 # * **There is no 2-D inlet light-off threshold**; the number reported for it is
 #   the value at its axial step and diverges as the step shrinks.
 # * **The absolute thresholds are not the paper's numbers.** They use the base set, a
-#   reconstruction; only differences between models on the same parameters are
-#   claimed.
+#   reconstruction. The page claims differences between models on the same
+#   parameters, and the two light-off statements, which hold for both sets of groups.
 # * **Which mass-transfer coefficient the authors meant**: Fig. 1 and Figs. 2 and 3
 #   disagree, and the paper does not say.
 # * **The square-duct $Nu_T$ discrepancy is not attributed**, and three of Table
@@ -2077,8 +2082,10 @@ print(f"{len(claims.metrics)} claims, {n_struct} structural")
 # The effective $\beta$ of that balance grows as the step shrinks, so a less steep
 # light-off can have no fold. With 1 % CO at a 300 °C inlet (base set) the function returns
 # 0.060 at a step of 5e-4 and `inf` at 1e-4, as printed above. An `inf` therefore does not
-# show that the channel stays cold. For another feed, march on with the single root and
-# follow the wall temperature. The function takes $Le = 1$ (one field). With
+# show that the channel stays cold. Where the function returns `inf`, record the wall
+# temperature in its loop, $T_w = T_{G0} + \Delta T_{\mathrm{AD}}(1 - c_w)$ with $c_w$ scaled by the
+# inlet value, and state the rise that you call light-off. With a leaner feed the wall can heat
+# gradually, and the position then depends on that choice. The function takes $Le = 1$ (one field). With
 # $Le \ne 1$ a step needs two linear solves, one per field, and still one scalar root,
 # because both wall fluxes are proportional to the same rate.
 #

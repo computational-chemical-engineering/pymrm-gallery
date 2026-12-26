@@ -10,8 +10,8 @@ difference equals a change of inlet temperature of 2.4 <!-- claim: fig_shift_GT_
 5.7 <!-- claim: equiv_shift_const_Nu_at316 --> °C with the constant square-channel value of its Fig. 2; each range spans two sets of gas properties, one
 estimated and one read from the paper's Figs. 2 and 3. At a 340 <!-- claim: inlet_T_high_C --> °C inlet these shifts are
 6.3 <!-- claim: fig_shift_GT_at340 --> to 6.8 <!-- claim: equiv_shift_GT_at340 -->, 9.0 <!-- claim: fig_shift_round_at340 --> to
-11.2 <!-- claim: equiv_shift_round_at340 --> and 13.1 <!-- claim: fig_shift_const_at340 --> to 15.5 <!-- claim: equiv_shift_const_at340 --> °C. Both models leave out conduction along the wall,
-which the paper expects to move the light-off point towards the entrance.
+11.2 <!-- claim: equiv_shift_round_at340 --> and 13.1 <!-- claim: fig_shift_const_at340 --> to 15.5 <!-- claim: equiv_shift_const_at340 --> °C. Both models leave out conduction along the wall
+and thermal radiation; the paper expects these to move the light-off point towards the entrance (p. 483).
 
 - **Structure:** `S6` (2-D PDE)
 - **Reference:** Heck, R. H., Wei, J. & Katzer, J. R., *Mathematical Modeling of
@@ -119,21 +119,22 @@ equivalent inlet shift of the page's models, as a ratio to the claim:
 
 The 310 and 340 degC columns are the page's extension; the paper makes its claim at 316.
 Absolute thresholds on the page use the gas-property groups and are not the paper's
-numbers; only differences between models on the same parameters are claimed.
+numbers. The page claims differences between models on the same parameters, and the two
+light-off statements, which hold for both sets of groups.
 
 ## Corrections
 
 - 2026-12-26: advised on `Channel.march_2d` that "the fold is explicit, and light-off is root-found
-  inside its step". The fold depends on the axial step: for a dilute feed at a 300 degC inlet (base set) the
-  function returns 0.060 <!-- claim: march_2d_dilute_G_dG5em4 --> at its coarser step and `inf` at the finer one, so an `inf` does not show
+  inside its step". The fold depends on the axial step: for 1 % CO at a 300 degC inlet (base set) the
+  function returns 0.060 <!-- claim: march_2d_dilute_G_dG5em4 --> at a step of 5e-4 and `inf` at 1e-4, so an `inf` does not show
   that the channel stays cold. The same advice said "the step becomes a two-unknown wall problem" for
   $Le \ne 1$; both wall fluxes are proportional to one rate, so one scalar root remains.
 - 2026-12-26: opened with "To predict where a catalytic monolith channel lights off, a one-dimensional
-  model comes close to a two-dimensional round-tube model", without inlet temperature or feed, and
-  said "The infinite Nusselt number the paper reports under a rapidly rising wall heat flux is real"
-  without saying where it occurs. The message holds at the paper's 316 degC inlet with 4 % <!-- claim: CO_inlet_fraction --> CO,
-  for models that leave out conduction along the wall; the infinite value is found in a tube without
-  reaction, under an imposed flux that changes sign.
+  model comes close to a two-dimensional round-tube model", with the inlet temperature only in the next
+  sentence and without the feed. The message holds at the paper's 316 degC inlet with 4 % <!-- claim: CO_inlet_fraction --> CO,
+  for models that leave out conduction along the wall and thermal radiation. The opening also said "The
+  infinite Nusselt number the paper reports under a rapidly rising wall heat flux is real", without saying
+  that this tube has no reaction and that its imposed flux changes sign.
 - 2026-12-26: stated for the 2-D model that "about half of it channel shape" applies to the difference
   from either 1-D model. It applies to the constant square-channel value; the round-tube correlation
   has no shape mismatch.
@@ -142,9 +143,8 @@ numbers; only differences between models on the same parameters are claimed.
   is 2.0 % <!-- claim: Tbar_X025_nr10_uniform_error --> too high and a wall-clustered one 6.2 % <!-- claim: Tbar_X025_nr10_clustered_error -->. The cause is not established.
 - 2026-12-26: stated "so every conclusion is a difference between models on identical parameters".
   The two light-off statements are absolute results; they are computed for both sets of groups.
-- 2026-12-26: advised that "by far more on a ten-point radial grid than on the production grid, and the radial
-  convergence order drops to about one" for the Graetz pole read from the last cell. This is the result on
-  the page's uniform radial grid.
+- 2026-12-26: stated for the Graetz pole read from the last cell that "the radial
+  convergence order drops to about one", without naming the grid. This holds on the page's uniform radial grid.
 
 - 2026-10-31: stated that the "less than 2 degC" claim is 2 to 5 times too small for
   the constant-Nu 1-D model; the upper end is wrong. Over 310 to 340 degC the shift

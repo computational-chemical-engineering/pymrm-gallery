@@ -97,7 +97,7 @@ caveats: >
   THE 2-D INLET THRESHOLD DOES NOT EXIST as a continuum quantity (the local
   Sherwood number is infinite at X* = 0), so the number the page reports for it is
   named for the axial step it was computed at and is shown diverging under
-  refinement. Every 2-D result is the value at the axial step 1e-4. It is not comparable with the paper's 1-D bracket and the page does
+  refinement. Every 2-D threshold and inlet shift is the value at the axial step 1e-4. It is not comparable with the paper's 1-D bracket and the page does
   not compare them.
   The channel length is not printed anywhere; the lower threshold needs one, so it
   is swept over 0.20-0.30 in Graetz units, the two ends the paper does fix for its

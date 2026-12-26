@@ -8333,9 +8333,9 @@ models:
       channel lengths; root-found at each figure's length the page's models
       reproduce both statements, and the gap between the page's two thresholds
       decomposes into -13.42 degC of length and +2.59 degC of model. On a common
-      length the 2-D model needs a higher inlet temperature than either 1-D model,
-      for the constant square-channel value about half of that difference, at a length of 0.25, is channel shape
-      (a mismatch the paper's own Fig. 12 comparison does not have). The "less than a 2 degC difference" claim is the paper's Fig. 12: a 2-D run
+      length the 2-D model needs a higher inlet temperature than either 1-D model.
+      At a length of 0.25 about half of the difference from the constant square-channel
+      value is channel shape (a mismatch the paper's own Fig. 12 comparison does not have). The "less than a 2 degC difference" claim is the paper's Fig. 12: a 2-D run
       at 316 degC that falls between 1-D runs at 316 and 314 degC. The page's
       Grigull-Tratz 1-D model needs an inlet shift of 2.4 to 2.9 degC at 316 degC,
       depending on the mass-transfer group, which is close to the claim but above it;
