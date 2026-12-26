@@ -60,3 +60,14 @@ def test_chi_below_saturation_is_eq19():
         by_hand = (f_e * wetted + (1.0 - f_e) / inv - wetted) / wetted     # alpha_gs -> inf
         assert abs(chi_table1(phi, L, C_star_L=c) / by_hand - 1.0) < 1e-12
         assert abs(s.chi(phi, L, C_star_L=c) / by_hand - 1.0) < 1e-4
+
+
+def test_chi_refuses_f_e_above_one():
+    """Eq. 20 reaches f_e = 1 at L_m = 13.6: chi and chi_table1 raise above it."""
+    import pytest
+    limit = PAPER.L_full_wetting()
+    for fun in (chi_table1, WettedSphere(n_u=50).chi):
+        with pytest.raises(ValueError, match="Eq. 20 reaches 1"):
+            fun(10.0, 1.5 * limit)
+        assert 0.0 < float(fun(10.0, 0.9 * limit))
+        assert abs(float(fun(10.0, limit))) < 1e-9      # f_e = 1: no gain, no error

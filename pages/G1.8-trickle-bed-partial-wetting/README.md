@@ -11,8 +11,8 @@ taken as negligible. **From the second row down, the legend of that figure and i
 drawn curves disagree by one row: the paper's own equations give the first three
 curves, counted from the top, at the liquid rates 0.50, 2.0 and 7.0 kg/(m² s), the first, third and fourth
 values of the legend.** At a Thiele modulus of 10 they then meet the curves within
-the reading error of about 7 <!-- claim: chi_reading_error_worst_pct --> % with nothing fitted, while the legend as printed misses the third curve by
-314 <!-- claim: chi10_dev_printed_curve3_pct --> %. The fourth curve fits a rate of about 10, read back from the curve itself, and
+the reading error of about 7 <!-- claim: chi_reading_error_worst_pct --> % with nothing fitted, while with the legend as printed they give about
+four <!-- claim: chi10_dev_printed_curve3_pct --> times the value of the third curve. The fourth curve fits a rate of about 10, read back from the curve itself, and
 the figure cannot show whether the legend or the plotting is wrong.
 
 - **Source:** `index.py` (paired with `index.ipynb`); model code in `model.py`
@@ -133,3 +133,30 @@ GALLERY_OFFLINE=1 PYTHONPATH=shared python -m pytest -q pages/G1.8-trickle-bed-p
   $\alpha_{gs}$. The figure cannot show whether the legend or the plotting is wrong, and at
   $\alpha_{gs}$ = 300 the three printed values still return within
   4.0 <!-- claim: L_rec_alpha_gs_300_worst_pct --> %.
+- 2026-12-26: the `n_scale` docstring of `WettedSphere` named 3 as the one value that is
+  not a defect, which is wrong for the slab and the cylinder. The value that matches the geometry is `nu + 1`: 1 for the
+  slab, 2 for the cylinder, 3 for the sphere.
+- 2026-12-26: the Reuse section called `B1.4` "the observable form of the same Thiele
+  modulus". `B1.1` and `B1.4` define the modulus on the radius: for the sphere
+  it is $3\phi$ of this page, and the $\Phi$ of `B1.4` is $9\,\eta_o\,\phi^2$ for a
+  first-order reaction and $C^*_L = 1$.
+- 2026-12-26: `chi` and `chi_table1` returned a number at every $L_m$. Above the
+  $L_m$ where Eq. 20 gives $f_e = 1$ the dry fraction is negative and the number has no
+  meaning; both functions raise a `ValueError` there. The paper asks for a measured
+  wetting efficiency at low $L_m$ and $\phi \gg 1$ (page 8); the Reuse section says so.
+- 2026-12-26: the Reuse section said "the reference is the fully wetted pellet in the same
+  liquid, as in Eq. 19". The reference is a pellet with $f_e = 1$ and the same
+  $\alpha_{gLs}$; a fully wetted bed has a different $\alpha_{gLs}$, because Eq. 21 contains
+  the $f_e$ of Eq. 20.
+- 2026-12-26: the Reuse section gave the slab and cylinder as `nu` and `n_scale` only. `chi`
+  of those objects still takes $\alpha_{gLs}$ from Eq. 21, which is for the spheres of Figure 6;
+  pass `closures=` for the shape.
+- 2026-12-26: the opening said the legend as printed "misses the third curve by
+  314 %". The reading of the curve at $\phi = 10$ carries an error of several per cent, so the
+  opening says about four times the value of the third curve; the table keeps the
+  deviation from the data file.
+- 2026-12-26: the description said "legend and curves are one row apart". The first row
+  agrees; the disagreement is from the second row down.
+- 2026-12-26: the data section said a straight line through a curve of the model's shape
+  "lies about 3 % below it, inside that error". Read against the printed gridlines the
+  data-file values at $\phi = 10$ lie further below the drawn curves; the sentence is removed.

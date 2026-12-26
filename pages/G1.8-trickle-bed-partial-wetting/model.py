@@ -67,6 +67,20 @@ class Closures:
 PAPER = Closures()
 
 
+def _require_partial_wetting(L_m, closures):
+    """Raise ``ValueError`` when ``f_e(L_m) > 1`` anywhere (a negative dry fraction).
+
+    ``f_e = 1`` itself, the end of the range where ``chi = 0``, is allowed; the margin
+    ``1e-12`` covers the round-off of ``L_full_wetting``.
+    """
+    fe = closures.f_e(L_m)
+    if np.any(fe > 1.0 + 1e-12):
+        raise ValueError(
+            f"f_e = {float(np.max(fe)):.4g} > 1 at L_m = {float(np.max(np.asarray(L_m, float))):g}: "
+            f"Eq. 20 reaches 1 at L_m = {closures.L_full_wetting():.3g}, and chi is defined "
+            "up to that value only")
+
+
 def eta_sphere(phi, length_ratio=3.0):
     """Sphere effectiveness factor with ``phi`` defined on ``R / length_ratio``.
 
@@ -103,7 +117,14 @@ def eta_o_table1(phi, L_m, alpha_gs=np.inf, C_star_L=1.0, closures=PAPER, length
 
 
 def chi_table1(phi, L_m, alpha_gs=np.inf, C_star_L=1.0, closures=PAPER, length_ratio=3.0):
-    """Eq. 19, ``chi = eta_o / eta_o(f_e = 1) - 1``, on Table 1's sphere row."""
+    """Eq. 19, ``chi = eta_o / eta_o(f_e = 1) - 1``, on Table 1's sphere row.
+
+    Raises
+    ------
+    ValueError
+        When ``f_e(L_m) > 1`` (``L_m`` above ``closures.L_full_wetting()``).
+    """
+    _require_partial_wetting(L_m, closures)
     # denominator: the same row at f_e = 1 and the same C*_L, the wetted term alone
     eta_full = C_star_L / (phi ** 2 / closures.alpha_gLs(L_m) + 1.0 / eta_sphere(phi, length_ratio))
     return eta_o_table1(phi, L_m, alpha_gs, C_star_L, closures, length_ratio) / eta_full - 1.0
@@ -222,8 +243,9 @@ class WettedSphere:
     nu : int, optional
         Geometry of ``construct_div``: 0 slab, 1 cylinder, 2 sphere (the model).
     n_scale : float, optional
-        ``R`` over the length of the paper's normal derivative and Thiele
-        modulus, 3 for ``V/S``. Any other value is a defect the page injects.
+        ``R`` over ``V_p/S_x``, the length of the paper's normal derivative and
+        Thiele modulus: 1 for the slab, 2 for the cylinder, 3 for the sphere
+        (``nu + 1``). A value other than ``nu + 1`` is a defect the page injects.
     tol : float, optional
         ``newton`` step tolerance, above the round-off floor of the unknowns.
     """
@@ -320,7 +342,14 @@ class WettedSphere:
         return grad / (self.n_scale ** 2 * phi ** 2 * self.v_tot) * (self.u_f[-1] ** self.nu)
 
     def chi(self, phi, L_m, m=1.0, alpha_gs=np.inf, C_star_L=1.0, closures=PAPER):
-        """Eq. 19 from two finite-volume solves and the Eq. 6 superposition."""
+        """Eq. 19 from two finite-volume solves and the Eq. 6 superposition.
+
+        Raises
+        ------
+        ValueError
+            When ``f_e(L_m) > 1`` (``L_m`` above ``closures.L_full_wetting()``).
+        """
+        _require_partial_wetting(L_m, closures)
         a, fe = float(closures.alpha_gLs(L_m)), float(closures.f_e(L_m))
         eta_wet = self.eta(self.solve(phi, a, C_star_L, m), m)    # wetted path
         eta_dry = self.eta(self.solve(phi, alpha_gs, 1.0, m), m)  # dry path
