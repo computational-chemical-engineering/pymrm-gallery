@@ -87,8 +87,8 @@
 # Two printed defects are proved from the paper's own numbers along the way: the
 # lost minus signs in Table 1 and one subscript of eq. (22). One digit of Table 1,
 # in the Method-1 $N_A$ of Example VI, is not clear on the scan: read as -0.194 it
-# agrees with Method 1 and with the 288 mm of p. 99, read as -0.104 it contradicts
-# both. Two printed typos are quoted with `[sic]` rather than corrected, and one
+# is within 1 % of Method 1 and gives a film pressure factor of 284 mm, near the 288 mm
+# of p. 99; read as -0.104 it gives 380 mm. Two printed typos are quoted with `[sic]` rather than corrected, and one
 # printed claim is checked and found to hold on the author's arithmetic and
 # fail on the true solution.
 
@@ -1499,8 +1499,8 @@ print(f"\n  Example I set 3, printed ({rI.NA}, {rI.NB}): holding N_A, eq. (23) r
 print(f"    Over all changes of one digit, the best for N_B gives N_B = "
       f"{S0['eq23_exI_set3_best_NB_digit_value']:+.2f} with a miss of "
       f"{S0['eq23_exI_set3_best_NB_digit_resid']:.2%} (round_bound {rI.round_bound:.2%}); the best "
-      f"for N_A leaves {S0['eq23_exI_set3_best_NA_digit_resid']:.2%}. If a single digit is "
-      "misprinted it is one in N_B; the paper does not settle that, and no repair is adopted.")
+      f"for N_A leaves {S0['eq23_exI_set3_best_NA_digit_resid']:.2%}. The paper "
+      "does not settle which value was meant, and no repair is adopted.")
 print(f"\n  Do the printed sets solve the boundary-value problem?  y_A at x_2 should be "
       f"{y2I[0]:.6f}:")
 for r in E23[E23.example == "I"].itertuples():
@@ -1629,9 +1629,9 @@ def reuse_film(rule=wilke_rule, Dfix=IDENT, y2=REUSE_Y2, c=C_TOT, x=XLEN):
 
 
 def cheap_fix(y1, y2):
-    """Exact fluxes and the flux-ratio substitution on Example I's binaries between y1 and y2.
+    """Exact fluxes, Method 1 and the flux-ratio substitution on Example I's binaries between y1 and y2.
 
-    Returns (exact pair, substitution pair or None, the reason it stopped or None)."""
+    Returns (exact pair, substitution pair or None, the reason it stopped or None, Method-1 pair)."""
     row = BASE.loc["I"].copy()
     for k, n in enumerate("ABC"):
         row[f"p1_{n}"], row[f"p2_{n}"] = y1[k] * P_MM, y2[k] * P_MM
@@ -1640,17 +1640,26 @@ def cheap_fix(y1, y2):
     set_table(tbl)
     try:
         ex = np.array(single(exact_solve("film"), "cheap-fix film, exact"))
+        m1 = np.array(single(method1("film")[0], "cheap-fix film, Method 1"))
         try:
-            return ex, np.array(flux_ratio_iteration("film")[0]), None
+            return ex, np.array(flux_ratio_iteration("film")[0]), None, m1
         except RuntimeError as exc:
-            return ex, None, str(exc)
+            return ex, None, str(exc), m1
     finally:
         set_table(BASE)
 
 
-CHEAP_STOP_Y = ((0.50, 0.32, 0.18), (0.16, 0.58, 0.26))   # end compositions outside Table 1
+CHEAP_STOP_Y = ((0.77, 0.12, 0.11), (0.19, 0.08, 0.73))   # end compositions outside Table 1
 CHEAP_BIG_Y = ((0.13, 0.62, 0.25), (0.46, 0.21, 0.33))
 CHEAP_STOP, CHEAP_BIG = cheap_fix(*CHEAP_STOP_Y), cheap_fix(*CHEAP_BIG_Y)
+# two dilute gases against each other in much C, and a film where flux share and dilution do not help
+DILUTE_ERR = {}
+for _y in (0.01, 0.03):
+    _f = cheap_fix((_y, 0.0, 1.0 - _y), (0.0, _y, 1.0 - _y))
+    DILUTE_ERR[_y] = float(np.max(np.abs(_f[3] / _f[0] - 1.0)))
+SHARE_Y = ((0.59, 0.0, 0.41), (0.63, 0.01, 0.36))
+_f = cheap_fix(*SHARE_Y)
+SHARE_PHI, SHARE_ERR = float(_f[0][0] / _f[0].sum()), float(_f[3][0] / _f[0][0] - 1.0)
 RF = reuse_film()
 print(f"flux-ratio substitution, film {CHEAP_STOP_Y[0]} to {CHEAP_STOP_Y[1]}: "
       f"{CHEAP_STOP[2] or 'converged'}")
@@ -1963,17 +1972,25 @@ from IPython.display import Markdown, display
 _S = TKR["_S"]
 _e04 = float(_S.err[np.isclose(_S.y1_interface, 0.4)].iloc[0])
 display(Markdown(
-    f"**When Wilke's rule is safe.** Two cases. (1) Every other species stands still "
-    f"and the driving force is small. In Taylor and Krishna's example the error is "
-    f"{abs(TKR['tk_frozen_composition_err']):.3%}; it is {abs(_e04):.1%} when the "
-    f"interface mole fraction is 0.4. (2) All binary diffusivities are equal; the "
+    f"**When Wilke's rule is safe.** Three limiting cases. (1) Every other species stands still "
+    f"and the driving force is small. In Taylor and Krishna's example, with an "
+    f"interface mole fraction of 0.0634, the error is "
+    f"{abs(TKR['tk_frozen_composition_err']):.3%}; it is {abs(_e04):.1%} when that "
+    f"mole fraction is 0.4. (2) All binary diffusivities are equal; the "
     f"effective diffusivity is then their common value (Taylor and Krishna, eq. 6.1.12). "
-    f"Beyond these two cases the page has examples only. In the "
+    f"(3) One gas is in large excess, all others are dilute and their fluxes are of similar "
+    f"size. The rule then tends to the binary diffusivity with the gas in excess, as the exact "
+    f"coefficient does (their eq. 6.1.13). With the diffusivities of Example I, A falling from "
+    f"$y$ to 0 and B rising from 0 to $y$, both fluxes of Method 1 are within {DILUTE_ERR[0.01]:.1%} at "
+    f"$y$ = 0.01 and within {DILUTE_ERR[0.03]:.1%} at $y$ = 0.03. "
+    f"Beyond these cases the page has examples only. In the "
     f"{S0['examples_dominant_phi_near_1']} examples with $\\phi$ of the dominant species "
     f"close to one, the rule is within {S0['wilke_rule_max_err_dominant_phi_near_1']:.2%} for "
     f"that species. There the other moving gas is dilute, with a largest mole fraction of "
-    f"{S0['dominant_phi_near_1_other_gas_max_y']:.4f}. A net flux carried by one species is "
-    f"not enough. With the diffusivities of Example I and end compositions "
+    f"{S0['dominant_phi_near_1_other_gas_max_y']:.4f}. The two together are no guarantee: with "
+    f"end compositions {SHARE_Y[0]} and {SHARE_Y[1]} A carries {SHARE_PHI:.1%} of the net flux and "
+    f"Method 1 gives $N_A$ {abs(SHARE_ERR):.1%} too low. A net flux carried by one species alone "
+    f"can fail worse. With the diffusivities of Example I and end compositions "
     f"({', '.join(f'{v:.3f}' for v in REUSE_Y1)}) and ({', '.join(f'{v:.3f}' for v in REUSE_Y2)}), "
     f"the exact $N_B$ is {RF['reuse_film_NB_share_exact']:.1%} of $N_A$ and the driving force "
     f"of A is {RF['_dy_A']:.3f}, but Method 1 gives $N_A$ {abs(RF['reuse_film_NA_err']):.1%} too "
@@ -1982,7 +1999,8 @@ display(Markdown(
 # %% [markdown]
 #
 # **When it is not.** Anything you intend to read off the *minority* flux, and
-# either flux when the two are comparable (Examples I to III). The
+# either flux when the two are comparable (Examples I to III), unless both gases are
+# dilute. In the eight examples the
 # minority-flux entries are wrong by tens of percent, and the sign of the error
 # is not even consistent (compare Examples IV and VII in the headline cell).
 #
@@ -1996,8 +2014,8 @@ display(Markdown(
 # stagnant species is the one without a law.
 #
 # %%
-_ex_stop, _N_stop, _why = CHEAP_STOP
-_ex_big, _N_big, _ = CHEAP_BIG
+_ex_stop, _N_stop, _why, _ = CHEAP_STOP
+_ex_big, _N_big, _, _ = CHEAP_BIG
 _fmt = lambda y: "(" + ", ".join(f"{v:.2f}" for v in y) + ")"  # noqa: E731
 _err_big = float(np.max(np.abs(_N_big / _ex_big - 1.0)))
 _ends = MIN_ENDS
@@ -2009,17 +2027,17 @@ display(Markdown(
     f"worst error of {S0['method2_max_err_vs_exact']:.1%}, but it is not general. For other "
     "end compositions it can stop without a root: with the diffusivities of Example I and "
     f"end compositions {_fmt(CHEAP_STOP_Y[0])} and {_fmt(CHEAP_STOP_Y[1])} it stops "
-    f"(`{_why}`). Where it converges, the error can exceed {S0['method2_max_err_vs_exact']:.1%}: "
+    f"(`{_why}`), although the whole range of flux ratios is scanned. Where it converges, the error can exceed {S0['method2_max_err_vs_exact']:.1%}: "
     f"for {_fmt(CHEAP_BIG_Y[0])} and {_fmt(CHEAP_BIG_Y[1])} it is {_err_big:.1%}. This $D_i$ "
-    "can also be negative or infinite (Taylor and Krishna, p. 126). With constant binaries "
+    "can also be negative or infinite (Taylor and Krishna, p. 126). \n\nWith constant binaries "
     "and one stagnant gas use `exact_solve` instead; it needs no effective diffusivity. "
-    "Enter your own film as one more row of the table you hand to `set_table` (the film cell "
+    "Enter your own film, with the stagnant gas as C, as one more row of the table you hand to `set_table` (the film cell "
     "above does it), with partial pressures that add up to 150 mm, and pass its real `c` and "
     "`x`. An empty list means that the scan failed: raise `lim` for a very thin film, and "
-    "use `route=exact_expm` when the binaries are equal. Do not start a Newton solve of "
-    "eq. (14) near a zero flux: for a gas present at both ends (Examples II and III) a flux "
-    "of exactly zero solves eq. (14) with any $D_i$, and so it does for the carbon dioxide "
-    f"of Example VI, which is present at both ends. No film composition makes Wilke's rule "
+    "use `route=exact_expm` when the binaries are equal.\n\nDo not start a Newton solve of "
+    "eq. (14) near a zero flux: for a gas present at both ends (both moving gases of Examples "
+    "II and III, carbon dioxide in Example VI) a flux of exactly zero solves eq. (14) with any "
+    f"$D_i$.\n\nNo film composition makes Wilke's rule "
     f"exact for {CS['minority_fluxes_out_of_reach']} of the {len(CS['_minor'])} minority "
     f"fluxes (cause cell). At the better of the two film ends their errors are "
     f"{CS['rule_better_end_min_err']:.1%} to {CS['rule_better_end_max_err']:.1%}, but which "
@@ -2047,7 +2065,12 @@ display(Markdown(
 #   face $q = (B_{AA}N_A + B_{AB}N_B)/c$ with the face composition, and minus that
 #   at the right face. For a rate law $q$ therefore depends on the solution: solve
 #   for the $q$ at which $N_A$ equals the rate at the face composition, with a
-#   secant iteration started from the film without reaction. Updating $q$ by plain
+#   secant iteration. Start with a fast rate, from the film with both ends fixed, and
+#   lower the rate constant in steps of at most a factor 3, each started from the last
+#   $q$. A direct start fails for slow rates (Example I, right face, first order:
+#   5 cm/s and below). With constant diffusivities and no reaction inside the film it is
+#   simpler to keep the composition condition and to find, with a bracketing root finder,
+#   the face mole fraction at which the flux from `exact_solve` equals the rate. Updating $q$ by plain
 #   substitution can diverge (it does for a fixed flux or a first-order rate in
 #   Example I).
 # - `nu=0` in `construct_div` is the Cartesian film. For a sphere set `nu=2`, make
@@ -2083,9 +2106,9 @@ display(Markdown(
 #   that equally satisfactory results would be obtained in extending the method to
 #   systems of any number of components." That extrapolation is not tested here.
 # - Nothing certain about Example I's third Method-3 set. Eq. (23) shows that the
-#   pair is not a solution. If a single digit is misprinted, it is a digit of
-#   $N_B$ (the cell on eq. (23) prints the value it would then need), but the
-#   paper does not settle that.
+#   pair is not a solution. Of all changes of one digit, only one in $N_B$
+#   brings it inside its rounding bound (the cell on eq. (23) prints it). The
+#   paper does not settle which value was meant.
 # - Nothing about Example III's Method-3 pair, whose $N_A$ has an ambiguous last
 #   digit: it misses eq. (23) under either reading.
 

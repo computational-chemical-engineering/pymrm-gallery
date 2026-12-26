@@ -2175,3 +2175,11 @@
   metric: R3_fig4_ratio_min
   date: 2026-12-26
   reason: "kind bound -> value: stricter. The ratio moved from 1.82 to 1.98 because the spline of the rates is now fitted per zone and no longer runs across the end of the heating; no break row left the old bound (1.7 to 2.6) any more, and with the value held to 1e-4 three rows fail it"
+- page: A4.1
+  metric: table1_exampleVI_method1_NA_dev
+  date: 2026-12-27
+  reason: "break row relabelled only: the printed Method-1 N_A of Example VI is now read as -0.194 instead of -0.104, so the row 'read as -0.1144' is now 'read as -0.2134'; it still fails the claim"
+- page: A4.1
+  metric: pf_A_from_printed_cell
+  date: 2026-12-27
+  reason: "break row relabelled only: the printed Method-1 N_A of Example VI is now read as -0.194 instead of -0.104, so the row 'read as -0.1144' is now 'read as -0.2134'; it still fails the claim"

@@ -53,9 +53,9 @@ Three readings of that table matter more than the numbers themselves.
 - **The split is by flux share.** On the species whose flux is at least half the
   larger of the two the rule is 7.7 % <!-- claim: wilke_rule_median_err_majority_flux -->
   off at the median, but up to 30.5 % <!-- claim: wilke_rule_max_err_majority_flux -->
-  where the two fluxes are comparable (Examples I to III); it is small only when
-  one species carries nearly the whole net flux and, in these films, the other
-  moving gas is dilute. In the examples whose dominant
+  where the two fluxes are comparable (Examples I to III); in these films it is
+  small only when one species carries nearly the whole net flux, and there the
+  other moving gas is dilute. In the examples whose dominant
   species has `|φ - 1|` below
   `0.05` (IV to VIII) it is never worse than 2.31 % <!-- claim: wilke_rule_max_err_dominant_phi_near_1 -->
   on that species. On the minority species it is 24.2 % <!-- claim: wilke_rule_min_err_minority_flux -->
@@ -208,7 +208,7 @@ rounding bound; holding `N_A` the equation wants `N_B` = -3.723 <!-- claim: eq23
 and holding `N_B` it wants `N_A` = 4.302 <!-- claim: eq23_exI_set3_NA_required -->. Over all changes of one digit, the best for `N_B` gives `N_B` = -3.73 <!-- claim: eq23_exI_set3_best_NB_digit_value -->
 with a miss of 0.44 % <!-- claim: eq23_exI_set3_best_NB_digit_resid -->, inside the
 rounding bound, and the best for `N_A` leaves 3.1 % <!-- claim: eq23_exI_set3_best_NA_digit_resid -->.
-If a single digit is misprinted it is one in `N_B`, but the paper does not settle that.
+The paper does not settle which value was meant.
 Example III's pair misses by +9.4 % <!-- claim: eq23_exIII_resid -->
 against a 0.38 % <!-- claim: eq23_exIII_round_bound --> bound. The last digit of its
 `N_A` is ambiguous on the scan: read as 8 here, it may be a 3, and then the miss is
@@ -304,8 +304,8 @@ the multicomponent-diffusion cluster.
 - 2026-12-23: said that "Every reactor model that carries one diffusion coefficient per species in a multicomponent gas is using some version of" the rule. Many do; the dilute limit is another common choice.
 - 2026-12-23: said that the analytic route disappears with "a fourth species with its own flux". With constant diffusivities a matrix exponential still solves that film; a reaction in the film or composition-dependent diffusivities end it.
 - 2026-12-23: gave the Literature Cited of the paper as 30 items; it runs to no. 33.
-- 2026-12-26: said that Wilke's rule is safe when "Species $i$ carries essentially all of the net flux ($\phi_i \to 1$, or every other species stagnant), the driving force is small, and you want the flux of *that* species." That is not enough. In the film of the Reuse section, where A carries nearly the whole net flux under a small driving force, Method 1 gives `N_A` off by -19.6 % <!-- claim: reuse_film_NA_err --> and `N_B` -7.26 <!-- claim: reuse_film_NB_method1_over_exact --> times the exact value. The rule is safe in the two cases the Reuse section names.
-- 2026-12-26: said that the rule stays within 2.31 % <!-- claim: wilke_rule_max_err_dominant_phi_near_1 --> for a species "only for a species that carries nearly the whole net flux". In the five films behind that number the other moving gas is also dilute, with a largest mole fraction of 0.0333 <!-- claim: dominant_phi_near_1_other_gas_max_y -->, so flux share and dilution change together, and the flux share alone does not give a small error.
+- 2026-12-26: said that Wilke's rule is safe when "Species $i$ carries essentially all of the net flux ($\phi_i \to 1$, or every other species stagnant), the driving force is small, and you want the flux of *that* species." That is not enough. In the film of the Reuse section, where A carries nearly the whole net flux under a small driving force, Method 1 gives `N_A` off by -19.6 % <!-- claim: reuse_film_NA_err --> and `N_B` -7.26 <!-- claim: reuse_film_NB_method1_over_exact --> times the exact value. The Reuse section names the limiting cases in which the rule holds.
+- 2026-12-26: said that the rule stays within 2.31 % <!-- claim: wilke_rule_max_err_dominant_phi_near_1 --> "only for a species that carries nearly the whole net flux". In the five films behind that number the other moving gas is also dilute, with a largest mole fraction of 0.0333 <!-- claim: dominant_phi_near_1_other_gas_max_y -->, so flux share and dilution change together, and the flux share alone does not give a small error.
 - 2026-12-26: said "Another film composition in Wilke's rule does not help for most of the minority fluxes". At the better of the two film ends the rule is 9.6 % <!-- claim: rule_better_end_min_err --> to 21.2 % <!-- claim: rule_better_end_max_err --> off on every minority flux, against 24.2 % <!-- claim: wilke_rule_min_err_minority_flux --> to 86.6 % <!-- claim: wilke_rule_max_err_minority_flux --> at the mean composition; at the other end it reaches 228.1 % <!-- claim: rule_worse_end_max_err -->.
 - 2026-12-26: said "The paper's only experimental content is Figure 1". The paper compares with measurements twice: Figure 1, for toluene in hydrogen-argon mixtures, and Table 2, for gas-mixture viscosities, which Wilke takes as an indirect indication that eq. (6) is correct (p. 101).
 - 2026-12-26: said of Example VI that "The printed cell implies a film pressure factor of 379.9" mm and that "the table cell is the outlier", and counted three printed defects. The second decimal of the Method-1 `N_A` is unclear on the scan. Read as -0.194 the cell implies 284.3 <!-- claim: pf_A_from_printed_cell --> mm and agrees with Method 1 and with the paper's text of p. 99; read as -0.104 it does not. Two printed defects are proved.
@@ -313,6 +313,7 @@ the multicomponent-diffusion cluster.
 - 2026-12-26: said of the cheap fix that "when both moving gases are present at both ends the iteration often stops without a root". It can stop without a root, and where it converges the error can exceed the 12.1 % <!-- claim: method2_max_err_vs_exact --> of the eight examples; the Reuse section shows one film of each kind.
 - 2026-12-26: said that the exact problem is solved "three independent ways". The three routes share the Stefan-Maxwell balance and differ in the solution method.
 - 2026-12-26: said that "Eq. (23) proves one of the two is wrong and does not say which" for Example I's third Method-3 set. Eq. (23) shows that the pair is not a solution. Of all changes of one digit, only one in `N_B` (to -3.73 <!-- claim: eq23_exI_set3_best_NB_digit_value -->) brings it inside its rounding bound; the paper does not settle that.
+- 2026-12-27: the Reuse section said, for a reaction at a face, to start the secant iteration "from the film without reaction". That start fails for slow rates. The section now gives a route from fast to slow rates and a simpler one with `exact_solve`.
 
 ## Rebuilding
 

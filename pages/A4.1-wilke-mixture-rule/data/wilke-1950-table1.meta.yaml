@@ -106,11 +106,9 @@ known_issues:
     m1_NA for Example VI: the second decimal of the cell is a filled blob on the
     400 ppi scan, unlike the open zeros of the same cell and of the two 0.105
     in the row, and the scan does not decide between 0 and 9. It is read as
-    -0.194, for three reasons. (1) The scan: the digit is a filled blob, not an open zero; the scan alone
-    does not decide.
-    (2) The film pressure factor: with the printed N_B = 13.06, -0.194 gives
+    -0.194, for two reasons. (1) The film pressure factor: with the printed N_B = 13.06, -0.194 gives
     a value close to the 288 mm that the paper states for A under Method 1 on
-    journal p. 99 (the page prints both); -0.104 gives a value about a third larger. (3) The sentence of p. 99, second column: "This would
+    journal p. 99 (the page prints both); -0.104 gives a value about a third larger. (2) The sentence of p. 99, second column: "This would
     account for the high value for the rate of diffusion of A obtained by Method 1
     compared with the correct result obtained by Method 3." Method 3 is -0.105,
     so the Method-1 value must be larger in size: -0.194 is, -0.104 is not.
@@ -139,10 +137,9 @@ known_issues:
   example_I_set_3: >
     (4.14, -3.93) as printed misses eq. (23) by 13.2 %, so the pair is not a
     solution. With N_A = 4.14 eq. (23) gives N_B = -3.723, and with N_B = -3.93 it
-    gives N_A = 4.301. Over all changes of one digit, only a digit of N_B (to
-    -3.73) brings the pair inside its rounding bound. If a single digit is
-    misprinted it is a digit of N_B, but the paper does not settle that and no
-    repair is adopted. Stored as printed.
+    gives N_A = 4.302. Over all changes of one digit, only a digit of N_B (to
+    -3.73) brings the pair inside its rounding bound. The paper does
+    not settle which value was meant, and no repair is adopted. Stored as printed.
   exponent_glyph: >
     The Table 1 header's multiplier and the exponent in the p. 101 line
     "N_A = -0.105 x 10^?" are both illegible at native resolution. Both are

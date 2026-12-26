@@ -101,8 +101,8 @@ caveats: >
   extrapolation of Method 2 to more components is quoted and not tested.
 
   Example I's third printed Method-3 set is left as printed: eq. (23) shows that
-  the pair is not a solution; if a single digit is misprinted it is a digit of N_B,
-  but the paper does not settle that. Example III's
+  the pair is not a solution; of all changes of one digit only one in N_B brings it
+  inside its rounding bound, and the paper does not settle which value was meant. Example III's
   Method-3 pair misses eq. (23) under both readings of the ambiguous last digit of
   its N_A, and no change of one digit brings it inside its rounding bound. The
   Method-3 N_B of Examples VII and VIII have alternative readings that eq. (23)
