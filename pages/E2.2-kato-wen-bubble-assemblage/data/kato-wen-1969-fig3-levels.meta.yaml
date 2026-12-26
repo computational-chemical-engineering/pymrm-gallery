@@ -1,5 +1,5 @@
 dataset_id: kato-wen-1969-fig3-levels
-title: Kato and Wen (1969), Fig. 3, level of each of the nine drawn lines at Delta h_1 = 1.0 cm (digitised, reported only)
+title: Kato and Wen (1969), Fig. 3, level of each of the nine drawn lines at Delta h_1 = 1.0 cm and at 3.0 cm (digitised, reported only)
 status: complete
 source:
   authors: ["Kato, K.", "Wen, C. Y."]
@@ -23,7 +23,7 @@ acquisition:
   procedure: >
     The nine lines are drawn horizontal and start at the left axis (Delta h_1 = 1.0 cm). Each line's level is the
     centre of the dark rows over the columns 290 to 310 px of the 300 dpi bitmap, just right of the axis (line
-    width 5 to 7 px; the scan is tilted by about 3 px over the panel width, so the level is taken at the left end).
+    width 5 to 7 px; the lines are 2 to 4.5 px lower at their right end, so the level is taken at the left end).
     The y axis is calibrated by a least-squares line through the printed 0.2 ticks found in the same column band:
     upper panel ticks at 244.0 (1.0), 483.0 (0.6), 604.0 (0.4), 722.0 (0.2) and 842.5 px (0, the x axis; the 0.8
     tick is hidden under the 25.6 line), slope -0.00167127 per px, largest tick residual 0.0016; lower panel ticks

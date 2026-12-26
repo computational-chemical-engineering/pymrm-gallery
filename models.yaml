@@ -6524,11 +6524,13 @@ models:
     description: >
       Kato and Wen divide a bubbling bed into compartments one bubble diameter high, the bubble growing with
       height, each with a well-mixed bubble phase and a stagnant emulsion exchanging gas at a rate inversely
-      proportional to bubble size. How much the assumed first compartment moves the predicted conversion depends on
-      whether it also fixes the initial bubble size. The text says the assumed first compartment "does not affect
+      proportional to bubble size. At the nine
+      conditions of Fig. 3, how much the assumed first compartment moves the predicted conversion depends on
+      whether it also fixes the initial bubble size (compared with initial sizes held at 0, 1, 2 and 3 cm). The text says the assumed first compartment "does not affect
       greatly" the conversion. With eq 6's porous-plate law above that compartment (reading E) this holds over Fig. 3's axis: the
       conversion varies little. With eq 7's initial bubble tied to the first compartment (reading A) it varies
-      appreciably, also in the continuum limit. The text does not say which was used, and the calculated
+      appreciably, also in the continuum limit (but by less than 0.05 at two of the nine conditions if the bubbles
+      are capped at the column diameter). The text does not say which was used, and the calculated
       figures point both ways: the small change that Fig. 3 draws over its axis, the profiles of Fig. 4, and those of
       Fig. 5 with Fig. 3's u_mf, are nearer to reading E, the conversions of Fig. 3 at 1.0 cm mostly nearer to reading A.
       Each full compartment in the dense bed

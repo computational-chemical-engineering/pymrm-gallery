@@ -1553,6 +1553,13 @@
       "min_margin": 0.004,
       "note": "Fig. 3 conditions at which reading E's change of x over Delta h_1 = 1.0 to 3.0 cm is nearer to the drawn change than reading A's, at both ends of the reading error 0.008 of the drawn change, of 9; margin = smallest such gain"
     },
+    "fig3_n_change_nearer_E_capped": {
+      "kind": "exact",
+      "value": 7,
+      "margin": 0.008118067472337342,
+      "min_margin": 0.004,
+      "note": "the same count with reading C (reading A capped at the column diameter) in place of reading A, of 9"
+    },
     "fig7_n_nearer_A": {
       "kind": "exact",
       "value": 3,
@@ -1713,7 +1720,7 @@
       "value": 0.05844732720235368,
       "max": 0.06,
       "basis": "chosen",
-      "note": "reading E's cascade with D_0 held at 0, 1, 2 and 3 cm over Delta h_1 = 1.0 to 3.0 cm, nine conditions; threshold fixed before the run (CHOSEN)"
+      "note": "reading E's cascade with D_0 held at 0, 1, 2 and 3 cm over Delta h_1 = 1.0 to 3.0 cm, nine conditions; CHOSEN: 0.06 is the bound of reading E, which is the case D_0 = 0"
     },
     "a_staging_over_spread_max": {
       "kind": "bound",
@@ -4052,6 +4059,11 @@
       "Fig. 3: every digitised level read 0.06 too high"
     ],
     "fig3_n_change_nearer_E": [
+      "eq 14: F_0 = 110/D_B (interchange x 10)",
+      "eq 7: coefficient 1.4 read 2.8",
+      "Fig. 3: every digitised level at 3.0 cm read 0.10 too low"
+    ],
+    "fig3_n_change_nearer_E_capped": [
       "eq 14: F_0 = 110/D_B (interchange x 10)",
       "eq 7: coefficient 1.4 read 2.8",
       "Fig. 3: every digitised level at 3.0 cm read 0.10 too low"
