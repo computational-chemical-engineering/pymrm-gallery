@@ -112,7 +112,7 @@ claims = Claims(PAGE.split("-")[0])
 # | equation | where | in the code |
 # |---|---|---|
 # | $q^{\ast} = q_m K C/(1+KC)$ | I Eq. 2, p. 8341 | `model.qstar` |
-# | $Sh = (1.09/\varepsilon)\,Re^{0.33} Sc^{0.33}$ | I Eq. 4, p. 8342 | `model.film_coefficient` |
+# | $Sh = (1.09/\varepsilon)\,Re^{0.33} Sc^{0.33}$ | I Eq. 4, p. 8342 (as read; see below) | `model.film_coefficient` |
 # | $(\varepsilon_p + dq^{\ast}/dC)\,\partial_t C = D_e r^{-2}\partial_r (r^2 \partial_r C)$ | I Eq. 6 with 6a, 6b, p. 8343 | `Column(two_site=False)` |
 # | $\varepsilon_p \partial_t C = D_e \nabla^2 C - \partial_t q_1 - \partial_t q_2$, $\partial_t q_i = k_i[(q_{m,i}-q_i)C - q_i/K]$ | I Eqs. 8-10, p. 8343 | `Column(two_site=True)` |
 # | $\varepsilon\,\partial_t C + u\,\partial_z C + (1-\varepsilon)(3/r_p) J = 0$ | I p. 8345 | `Column.rhs` |
@@ -209,10 +209,14 @@ TRUE_QM, TRUE_DE = 46.0, 8.0e-8                                # Part I, the ind
 # page's code. The page asserts every row before its first result, so a wrong function stops the
 # page instead of reaching a claim.
 #
-# Three of its rows (`poly_worst_deficit_pct`, `fig9_opt_Lu_min`, `fig9_opt_DBC_over_EBC`) carry a
-# relative tolerance of 1e-6 where the rows beside them carry 1e-11: each is the location of an
-# extreme, or a value read at one, and bounded searches place such a point to about 1e-8 while
-# the objective itself is flat to round-off there.
+# Four of its rows (`poly_worst_deficit_pct`, `poly_worst_deficit_at_n`, `fig9_opt_Lu_min`,
+# `fig9_opt_DBC_over_EBC`) carry a relative tolerance of 1e-6: each is the location of an
+# extreme, or a value read at one, and a bounded search places such a point to about 1e-8 while
+# the objective itself is flat to round-off there. The tolerances the file carries, counted over
+# all 86 rows: 50 at 1e-11, three more at 1e-9 or 1e-5, those four at 1e-6, seven at 5e-3, and
+# the remaining 22 spread between 2e-3 and 0.32. The nine at 0.05 and above are the three weak
+# guards named under the check below, the two rms residuals of the Eq. 9 fits, the three observed
+# orders and `De_gap_slow_site_frac`.
 
 # %%
 display(Markdown(cite_data(load_meta("check_values.csv", page=PAGE))))
@@ -259,16 +263,24 @@ print("check_jacobian on the two-site column:", JAC["ok"], f"{JAC['max_rel_error
 # Every row below is computed by this page's own functions and compared with the independent
 # table before any result is stated.
 #
-# Three of the 86 rows are **weak guards**, and the table after the check prints them with their
-# tolerance and this page's deviation. `pct_full_over_sc_Lu1min`, `pct_nohold_over_sc_Lu1min` and
+# Five of the 86 rows carry a tolerance loose enough to need a reason, and the table after the
+# check prints each of them with its tolerance and this page's deviation.
+#
+# Three are **weak guards**. `pct_full_over_sc_Lu1min`, `pct_nohold_over_sc_Lu1min` and
 # `De_gap_shortcut_bias_frac` are each a difference of two nearly equal numbers, so the tolerance
 # they can carry is the propagated tolerance of their inputs, not the tolerance of the difference:
 # the 3e-3 the table allows `dbc_full_Lu1min_richardson` is already +-0.304 on a value of 1.222,
 # and the 2e-2 it allows `apparent_De_oneSite` is +-0.066 on a value of 0.3346. Those three rows
 # catch a sign, a factor or a swapped parameter. They do not catch a difference between two
 # discretisations, and this page's own deviation against the check route, printed beside them, is
-# an example of exactly what they cannot catch. The claims built on these quantities are judged by
-# their own verdict windows, which are far tighter than these tolerances.
+# an example of exactly what they cannot catch.
+#
+# The other two are `fit_rms_twosite` and `fit_rms_oneSite`, both at 0.2, and they are the rms
+# residuals of the two Eq. 9 fits the finding rests on, not harmless corners of the page. An rms
+# over seven residence times moves with the grid the curve was computed on, and these two sit
+# further from the check route than any other row of the table. What the fits return is held much
+# more tightly: the rows carrying their fitted q_m and D_e allow 0.01 to 0.03, and the claims
+# built on these quantities are judged by their own verdict windows, tighter again.
 
 # %%
 CACHE = {}
@@ -424,12 +436,19 @@ C["t50_hb_7b"] = TAIL_7B["times"][0.5]
 C["t85_over_t50_hb_7b"] = TAIL_7B["times"][0.85] / TAIL_7B["times"][0.5]
 DEV = assert_check_values(C, page=PAGE)
 WEAK = ["pct_full_over_sc_Lu1min", "pct_nohold_over_sc_Lu1min", "De_gap_shortcut_bias_frac"]
+LOOSE = ["fit_rms_twosite", "fit_rms_oneSite"]
+ROLE = dict.fromkeys(WEAK, "weak guard: a difference of two nearly equal numbers")
+ROLE.update(dict.fromkeys(LOOSE, "rms of an Eq. 9 fit over seven residence times"))
 _RT = load_data("check_values.csv", page=PAGE).set_index("name")["rtol"]
+WORST = max(DEV, key=lambda k: abs(DEV[k]))
 display(Markdown(
-    "The three weak guards, with the tolerance their inputs imply and this page's deviation:\n\n"
-    "| row | this page | rtol (propagated from its inputs) | deviation against the check route |\n"
-    "|---|---|---|---|\n"
-    + "\n".join(f"| `{k}` | {C[k]:.5f} | {float(_RT[k]):g} | {DEV[k]:+.1e} |" for k in WEAK)))
+    "The five rows of the table with the loosest tolerance, each with that tolerance and this "
+    "page's deviation against the check route:\n\n"
+    "| row | this page | rtol | what it is | deviation against the check route |\n"
+    "|---|---|---|---|---|\n"
+    + "\n".join(f"| `{k}` | {C[k]:.5f} | {float(_RT[k]):g} | {ROLE[k]} | {DEV[k]:+.1e} |"
+                for k in WEAK + LOOSE)
+    + f"\n\nThe largest deviation over all {len(DEV)} rows is `{WORST}`, at {DEV[WORST]:+.1e}."))
 
 # %% [markdown]
 # ## Results
@@ -457,7 +476,8 @@ display(Markdown(
     f"misprints are carried but used by no claim: Fig. 8b's caption prints "
     f"\"0.2 cm3/min (u = 1200 cm/h)\", and 0.2 cm3/min in a 0.5 cm bore is "
     f"{0.2 / 60.0 / (0.25 * np.pi * 0.25) * 3600:.0f} cm/h, so the flow rate is right and the "
-    f"velocity is the misprint; and Part I's text calls the 0.2 mg/cm3 column \"5.6-cm\" where "
+    f"velocity is the misprint, and p. 8340 packs these columns at 1200 cm/h, which is the "
+    f"number the caption repeats; and Part I's text calls the 0.2 mg/cm3 column \"5.6-cm\" where "
     f"Fig. 8a and p. 8340 say 5.7 cm. The page states the discrepancy rather than resolving it, "
     f"and its run 8a uses L = {RUNS['8a'].L} cm, the caption's value."))
 
@@ -522,8 +542,9 @@ display(Markdown("| model | DBC (mg/cm3) | change from the line above |\n|---|--
                              for n, v, d in STEPS)))
 display(Markdown(
     f"The three computed rows are Richardson limits of a first-order upwind ladder over "
-    f"n_z = 60 and 120 at n_r = 24; the observed orders over n_z = 30, 60 and 120 are "
-    f"{ORDER['nohold']:.3f}, {ORDER['full']:.3f} and {ORDER['hb']:.3f}. Part II calls the neglect "
+    f"n_z = 60 and 120 at n_r = 24; by self-convergence over n_z = 30, 60 and 120 the three give "
+    f"observed orders {ORDER['full']:.3f} with the pore liquid, {ORDER['nohold']:.3f} without it "
+    f"and {ORDER['hb']:.3f} for the two-site row. Part II calls the neglect "
     f"of the slow sites *conservative*, so that real capacities should exceed what the shortcut "
     f"predicts. The row above does not contradict that: it evaluates Eq. 9 at the true "
     f"q_m = {TRUE_QM:.0f}, which is not how Part II uses it, since Part II fits EBC to its own "
@@ -591,6 +612,14 @@ display(Markdown(
     f"both fits use the same C_F; the denominator is not. The share is therefore quoted as a "
     f"window, **{SHARE_LO:.2f} to {SHARE_HI:.2f}**, over the C_F basis and the rounding of the "
     f"printed EBC.\n\n"
+    f"**The two fits are not over the same experiments.** Part II fitted Eq. 9 to the DBC data "
+    f"of its Fig. 7, p. 8353, measured in Part I at C_F = 1, 2.1 and 4.0 mg/cm3 on columns of "
+    f"L = 2.0, 4.9 and 5.5 cm, out to residence times above 5 min. This page fits one feed "
+    f"concentration, one bed height and the seven residence times above, "
+    f"{LU7[0] / 60.0:.1f} to {LU7[-1] / 60.0:.2f} min. Both are Eq. 9 least-squares fitted to a "
+    f"DBC-against-L/u curve, so the comparison holds, but the long residence times left out here "
+    f"are where the slow site has the most time to load, which makes the omitted region the one "
+    f"most favourable to the effect this page measures.\n\n"
     f"**What the axial grid does to it, beside that window.** Repeating both fits on the coarser "
     f"axial grid gives q_m = {FIT_TWO_30['qm']:.3f} and {FIT_ONE_30['qm']:.3f} mg/cm3 at "
     f"n_z = {LADDER[0]}, against {FIT_TWO['qm']:.3f} and {FIT_ONE['qm']:.3f} at n_z = {NZ}, so "
@@ -746,7 +775,8 @@ display(Markdown(
     f"a physical statement; it is printed rather than pinned at zero, because CI does not compare "
     f"metrics below 1e-12.\n\n"
     f"**V3, the grids.** The axial ladder n_z = 30, 60, 120 at n_r = 24 gives observed orders "
-    f"{ORDER['full']:.3f}, {ORDER['nohold']:.3f} and {ORDER['hb']:.3f} by self-convergence, which "
+    f"{ORDER['full']:.3f} with the pore liquid, {ORDER['nohold']:.3f} without it and "
+    f"{ORDER['hb']:.3f} for the two-site column, by self-convergence, which "
     f"is what first-order upwind gives. Its Richardson limit for the pore-diffusion column, "
     f"{LIM['full']:.3f} mg/cm3, sits {C['pct_full_over_sc_Lu1min']:+.2f} % from the closed form of "
     f"Eqs. 12 to 15, an independent route; the two differ by the finite Langmuir constant and the "
@@ -980,7 +1010,8 @@ display(Markdown(
     f"{abs(SLOW_SITE_PCT):.1f} % off the capacity at 10 % breakthrough, where a finite Langmuir "
     f"constant takes {abs(FINITE_K_PCT):.1f} % and the liquid held in the pores gives "
     f"{PORE_LIQUID_PCT:.1f} % back, and fitting the shortcut to the two-site model's own capacity "
-    f"curve returns an apparent q_m of {FIT_TWO['qm']:.1f} against {FIT_ONE['qm']:.1f} with the "
+    f"curve over seven residence times, {LU7[0] / 60.0:.1f} to {LU7[-1] / 60.0:.2f} min, returns "
+    f"an apparent q_m of {FIT_TWO['qm']:.1f} against {FIT_ONE['qm']:.1f} with the "
     f"slow site removed: about three quarters of the 8 mg/cm3 the authors report, "
     f"{SHARE_LO:.2f} to {SHARE_HI:.2f} over the basis of their own EBC-to-q_m conversion. "
     f"Refining the axial grid moves that share by {SHARE_GRID_SPAN:.3f}, reading "
@@ -1025,6 +1056,9 @@ O_SHORT = OTHER.at_residence_time(12.0)
 O_QM_SPREAD = abs(M.qm_from_ebc(20.0, OTHER) - M.qm_from_ebc(20.0, dc.replace(OTHER, CF=0.0)))
 O_TAIL = (float(M.closed_form_curve(O_SHORT, [0.95])[0])
           / float(M.closed_form_curve(O_SHORT, [0.5])[0]))
+O_LONG = OTHER.at_residence_time(156.0)          # the same resin at n of about 1.5
+O_TAIL_LONG = (float(M.closed_form_curve(O_LONG, [0.95])[0])
+               / float(M.closed_form_curve(O_LONG, [0.5])[0]))
 O_P = dc.replace(OTHER, K=7.2e5, hold=False)
 O_THETA = M.theta_eq14(YS, M.r_ratio(O_P))
 O_GRADED = float(np.max(np.abs(M.Particle(O_P, 24).uptake(O_THETA) - YS)))
@@ -1041,10 +1075,14 @@ display(Markdown(
     f"{O_QM_SPREAD:.2f} mg/cm3 between C_F = 0 and C_F = 2.1. State the basis wherever the "
     f"capacity is quoted; this page's own share moves from {SHARE_LO:.2f} to {SHARE_HI:.2f} for "
     f"that reason alone.\n"
-    f"* **Do not read a drawn-out breakthrough curve as evidence of heterogeneity.** At a short "
-    f"residence time the rectangular closed form alone is strongly asymmetric: on the scratch "
-    f"adsorbent at L/u = 0.2 min it gives t95/t50 = {O_TAIL:.2f} with no kinetics in the model at "
-    f"all.\n"
+    f"* **Do not read a drawn-out breakthrough curve as evidence of heterogeneity: a long tail "
+    f"comes from small n, not from a short clock.** The rectangular closed form alone is strongly "
+    f"asymmetric wherever n is small, with no kinetics in the model at all. On the scratch "
+    f"adsorbent at L/u = {O_SHORT.residence_time / 60.0:.1f} min, where n = {M.n_pore(O_SHORT):.2f}"
+    f", it gives t95/t50 = {O_TAIL:.2f}; at L/u = {O_LONG.residence_time / 60.0:.1f} min, where "
+    f"n = {M.n_pore(O_LONG):.2f}, the same form gives {O_TAIL_LONG:.2f}. Since "
+    f"n = 60(1-eps) D_e (L/u)/d_p^2, a resin with a larger D_e or a smaller particle reaches the "
+    f"symmetric end at the same clock, so read n before reading the tail.\n"
     f"* **Check whether a fitted capacity is simply the fast-site capacity before building a "
     f"kinetic account of it.** On this page the two are {abs(FAST_SITE_QM - PAPER_QM):.2f} mg/cm3 "
     f"apart on the paper's own numbers, which is the test: an equilibrium coincidence gives one "
