@@ -1,0 +1,65 @@
+# Page metadata. Validated against models.yaml by scripts/check_metadata.py.
+# models.yaml is canonical; this file must not contradict it.
+id: I1.17
+slug: noorman-packed-bed-chemical-looping
+title: "After Noorman et al. (2007): the two mixings of a chemical-looping bed work as a pair"
+section: I
+status: planned
+tier: T1
+priority: P1
+structures: [S4, S5, S10]
+phases: [gas-solid]
+
+authors:
+  - name: "PyMRM Gallery contributors"
+    orcid: null
+
+reference:
+  authors: ["Noorman, S.", "van Sint Annaland, M.", "Kuipers, J. A. M."]
+  year: 2007
+  title: "Packed Bed Reactor Technology for Chemical-Looping Combustion"
+  container: "Industrial & Engineering Chemistry Research 46(12), 4212-4220"
+  doi: "10.1021/ie061178i"
+  note: >
+    Read from the page images (journal page = PDF page + 4211): Eqs. 1 to 5 (p. 4213), Table 3 (p. 4216), Table 4 (p. 4217),
+    the two reasons for mixing (pp. 4217 and 4218), the rules of the cycle (p. 4219). No PDF and no page image is stored in the repository.
+
+reference_measured:
+  authors: ["Noorman, S.", "van Sint Annaland, M.", "Kuipers, J. A. M."]
+  year: 2010
+  title: "Experimental validation of packed bed chemical-looping combustion"
+  container: "Chemical Engineering Science 65, 92-97"
+  doi: "10.1016/j.ces.2009.02.004"
+  note: "Measured breakthrough (Fig. 6), temperature rises (Fig. 8) and front velocities (p. 97) of single half cycles."
+
+pymrm_min_version: "3.4.1"
+runtime_seconds: 278
+modules: [studies.py]
+datasets:
+  - noorman-2007-figs.csv
+  - noorman-2007-fig10b-peaks.csv
+  - noorman-2010-fig6.csv
+  - noorman-2010-fig8.csv
+  - scan88.csv
+  - check_values.csv
+
+validation:
+  - "every row of the check table (numpy and scipy, not the page's code) agrees within its rtol before the first result; the cycle rows come from a method of lines"
+  - "the plateau of the unmixed bed against the theory of two sharp fronts"
+  - "the gain of the two mixings on 50 and 100 cells, for all four sets"
+  - "the heat budget of a repeated cycle closes (identity)"
+  - "each claim has a break row that moves it"
+
+adds: >
+  pymrm supplies the finite-volume operators, the van Leer face with its Jacobian, NumJac and newton, so that sixteen beds with
+  their own time steps are one array and one Newton solve. The mixing step, the heat budget, the fits and the front theory are
+  NumPy and SciPy. The proposal to mix twice and its reasons are the paper's; the page adds the size of the gain, its split over
+  the two mixings and the price in oxide and steam.
+
+agreement: >
+  With both mixings more of the heat of the fuel leaves as air above 1200 K than with one or none, in all four sets of input data;
+  the values are printed on the page and checked by CI. It is a calculation: no cycle was measured.
+
+caveats: >
+  Two sets of heat data and two reduction rates are carried side by side. Mixing is complete and instant, the bed loses no heat, gas and particles have one temperature.
+  The gain is smaller when cooler air is useful, and one mixing can be enough in some cases of the scan. Copper oxide and methane only.

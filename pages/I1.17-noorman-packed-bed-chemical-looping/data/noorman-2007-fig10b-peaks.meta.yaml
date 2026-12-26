@@ -1,0 +1,46 @@
+dataset_id: noorman-2007-fig10b-peaks
+title: 'Fig. 10b of Noorman et al. (2007): late peaks of curves b and c, calculated by the authors, no measurements'
+status: complete
+provenance_tier:
+  tier: 4
+  note: DIGITISED figure reads, not data tables.
+source:
+  authors:
+  - Noorman, S.
+  - van Sint Annaland, M.
+  - Kuipers, J. A. M.
+  year: 2007
+  title: Packed Bed Reactor Technology for Chemical-Looping Combustion
+  container: Industrial & Engineering Chemistry Research 46(12), 4212-4220
+  doi: 10.1021/ie061178i
+  access: Publisher PDF held outside the repository, lawful access. No PDF and no page image is stored in this repository.
+  licence: all rights reserved (facts extracted; no figure or page image is reproduced)
+acquisition:
+  method: digitised
+  resolution: 600 ppi bitmap; 1 px = 0.55 K
+  figure: Fig. 10b, journal page 4218
+  tool: pdfimages and a numpy scan of the pixel columns between 1540 and 1660 s, kept in the build notes (gallery-p-notes/i117_data/),
+    not in the repository
+  procedure: Same axes as noorman-2007-figs.csv (2500 s = 1110.5 px, 400 K = 726 px). Highest centre of the ink run of each
+    curve over the pixel columns; the time is the middle of the flat top.
+  operator: Claude Opus 5.6 (assisted)
+  date: '2026-12-26'
+  estimated_error: 0.6 K, 15 s
+  completeness: the two late peaks; the early peaks of curves d and e are not used
+conditions: Table 4 of the paper, air into a fully reduced bed whose first 0.2 m (b) or 0.3 m (c) starts up to 100 K (b)
+  or 150 K (c) above 873 K
+columns:
+- name: curve
+  unit: '-'
+  description: b or c
+- name: t_s
+  unit: s
+  description: time of the peak
+- name: T_K
+  unit: K
+  description: outlet temperature at the peak
+use: Prediction of the fitted set, claims c1_fig10b_b and c1_fig10b_c.
+redistribution_basis: 'Numerical values are facts, not protected by copyright (Feist, 1991); extraction for scientific research
+  is covered by Art. 15n Auteurswet (DSM Art. 3). No figure, table image or page image is reproduced.
+
+  '

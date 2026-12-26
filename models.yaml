@@ -11810,6 +11810,35 @@ models:
       consulted; the first author's thesis (DTU, 2019), which shows the same measurements, was. The page needs no rate constant. Gas properties and the wall-equilibrium model are the page's own choice.
     related: [D3.1, I1.3, B1.1, A4.5, D3.8, J3.27]
 
+  - id: I1.17
+    slug: noorman-packed-bed-chemical-looping
+    title: "After Noorman et al. (2007): the two mixings of a chemical-looping bed work as a pair"
+    description: >
+      A packed bed of copper oxide burns methane without mixing it with air: fuel and air take turns, and the air leaves hot enough for a gas
+      turbine. Noorman et al. (2007) propose to mix the bed briefly after each half cycle. A model of the cycle gives the share of the heat of
+      the fuel that leaves as air above 1200 K with both mixings, with one and with none, says which loss each mixing stops and why they work as a pair,
+      and gives the price in copper oxide that stays unused and in steam. The reduction rate is also fitted to a breakthrough measured by the same authors (2010).
+    section: I
+    status: planned
+    tier: T1
+    priority: P1
+    structures: [S4, S5, S10]
+    phases: [gas-solid]
+    predicts:
+      - share of the heat of the fuel in hot air, in the CO2 and steam and in the cooler gas of the air period, for four ways of mixing
+      - temperature, gas and oxide along the bed and the outlet temperature over the periodic cycle
+      - velocities of reaction front and heat front and the plateau temperature, by hand and against measurements
+    pymrm_api: [ConvFluxTVD, construct_convflux_upwind, construct_grad, construct_div, NumJac, newton, checks.check_jacobian]
+    reference:
+      authors: ["Noorman, S.", "van Sint Annaland, M.", "Kuipers, J. A. M."]
+      year: 2007
+      container: "Industrial & Engineering Chemistry Research 46(12), 4212-4220"
+      doi: 10.1021/ie061178i
+    data: {tier: 4, method: digitised, status: complete, note: "Figs. 7, 8, 10, 14 to 16 of the 2007 paper (calculated by the authors); Figs. 6 and 8 of Noorman et al., Chemical Engineering Science 65, 92-97 (2010), 10.1016/j.ces.2009.02.004 (measured)"}
+    note: >
+      Read from the page images (300 ppi). The page carries two sets of heat data and two rate laws.
+    related: [I1.8, B3.10, I1.7, D3.10, J1.16, I1.22]
+
   - id: I1.22
     slug: sorption-enhanced-reforming-sorbent-share
     title: "After Ding and Alpay (2000): catalyst, not sorbent, raises the extra hydrogen per CO2 held in sorption-enhanced reforming"

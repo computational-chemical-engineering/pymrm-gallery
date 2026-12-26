@@ -1,0 +1,66 @@
+dataset_id: scan88
+title: Heat budget of the periodic cycle for 22 cases of the input, four sets and four ways of mixing
+status: complete
+source:
+  authors:
+  - Noorman, S.
+  - van Sint Annaland, M.
+  - Kuipers, J. A. M.
+  year: 2007
+  title: Packed Bed Reactor Technology for Chemical-Looping Combustion
+  container: Industrial & Engineering Chemistry Research 46(12), 4212-4220
+  doi: 10.1021/ie061178i
+  access: Computed with this page's model.py from the parameters of Table 4 (p. 4217).
+  licence: computed values (no text, figure or page image reproduced)
+acquisition:
+  method: computed offline with this page's model.py and studies.py (studies.SCAN), 100 cells, time steps fine = (1, 2)
+  resolution: 4 decimals
+  operator: Claude Opus 5.6 (assisted), script i117_build_scan.py, kept in the build notes (gallery-p-notes/)
+  date: '2026-12-26'
+  estimated_error: shares repeat from cycle to cycle within 0.01 points; from 50 to 100 cells a gain changes by less than
+    0.7 points
+conditions: each change alone, see studies.SCAN; everything else as in the four sets of the page
+notes: '352 rows. Not an independent route: the notebook runs four of the cases again.'
+columns:
+- name: change
+  unit: '-'
+  description: name of the change in studies.SCAN
+- name: heat
+  unit: '-'
+  description: F fitted set, P printed set
+- name: rate
+  unit: '-'
+  description: Fig. 16 or measured
+- name: scheme
+  unit: '-'
+  description: 'mixing: both, before the air, after the air, none'
+- name: cycles
+  unit: '-'
+  description: cycles until the bed repeats
+- name: share
+  unit: '% of the heat of the methane fed'
+  description: air above the stop temperature
+- name: cooler
+  unit: '% of the heat of the methane fed'
+  description: other gas of the air period
+- name: products
+  unit: '% of the heat of the methane fed'
+  description: CO2 and steam
+- name: slip
+  unit: '% of the heat of the methane fed'
+  description: unburnt methane
+- name: oxide
+  unit: '%'
+  description: oxide left after the fuel
+- name: plateau_K
+  unit: K
+  description: plateau of the outlet
+- name: hot_s
+  unit: s
+  description: time above the stop temperature
+- name: T_max_K
+  unit: K
+  description: hottest point of the bed, not converged closer than 10 K
+- name: closure
+  unit: '%'
+  description: heat out over heat burnt

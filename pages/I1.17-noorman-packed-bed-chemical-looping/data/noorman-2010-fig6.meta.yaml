@@ -1,0 +1,48 @@
+dataset_id: noorman-2010-fig6
+title: 'Fig. 6 of Noorman et al. (2010): MEASURED outlet concentrations of two consecutive reductions'
+status: complete
+provenance_tier:
+  tier: 4
+  note: DIGITISED figure reads, not data tables.
+source:
+  authors:
+  - Noorman, S.
+  - van Sint Annaland, M.
+  - Kuipers, J. A. M.
+  year: 2010
+  title: Experimental validation of packed bed chemical-looping combustion
+  container: Chemical Engineering Science 65, 92-97
+  doi: 10.1016/j.ces.2009.02.004
+  access: Publisher PDF held outside the repository, lawful access. No PDF and no page image is stored in this repository.
+  licence: all rights reserved (facts extracted; no figure or page image is reproduced)
+acquisition:
+  method: digitised
+  resolution: vector graphics, symbol centres
+  figure: Fig. 6, journal page 95
+  tool: pdftocairo, script digitise_noorman2010.py, kept in the build notes (gallery-p-notes/i117_data/), not in the repository
+  procedure: The figure is vector graphics. The page was converted to SVG and the centre of each drawn symbol computed from
+    its path; axes from the tick lines.
+  operator: Claude Opus 5.6 (assisted)
+  date: '2026-12-26'
+  estimated_error: 0.1 s, 0.01 volume per cent (reading only)
+  completeness: all symbols
+conditions: tube 30 mm inside, 12.5 wt% CuO on alumina, 1.1 mm particles, 920 kg/m3, 650 C, 2.5 bar; 20 l_n/min of 4 % CH4
+  in N2
+columns:
+- name: gas
+  unit: '-'
+  description: CH4, CO2 or CO
+- name: experiment
+  unit: '-'
+  description: 1 open, 2 full symbols
+- name: t_s
+  unit: s
+  description: time from the first CO2, s
+- name: volume_percent
+  unit: '%'
+  description: outlet concentration, volume per cent
+use: Fit of the reduction rate (methane only).
+redistribution_basis: 'Numerical values are facts, not protected by copyright (Feist, 1991); extraction for scientific research
+  is covered by Art. 15n Auteurswet (DSM Art. 3). No figure, table image or page image is reproduced.
+
+  '
