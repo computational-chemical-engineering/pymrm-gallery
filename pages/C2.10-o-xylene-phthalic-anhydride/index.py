@@ -28,14 +28,14 @@
 # **Tier:** T0 · covers `D3.4` (the multitubular reactor half of the same paper;
 # the scope argument is in the case files)
 #
-# **A cooled tube that oxidises *o*-xylene to phthalic anhydride (2.5 cm wide,
-# 3 m of catalyst, 44 g/Nm³ of xylene in air, salt bath at the inlet
-# temperature) shows a mild hot spot at 357 °C, 30 °C above the inlet as the mean
-# over the cross-section and more on the axis, and is at the edge of runaway at
-# an inlet three degrees higher. Rebuilt from the constants printed by Froment
-# (1967), with nothing fitted, the model that resolves the radial temperature
+# Froment's two-dimensional model of a cooled tube that oxidises *o*-xylene to
+# phthalic anhydride (2.5 cm wide, 3 m of catalyst, 44 g/Nm³ of xylene in air, salt
+# bath at the inlet temperature) gives a mild hot spot for an inlet at 357 °C, 30 °C
+# above the inlet as the mean over the cross-section and more on the axis, and is at
+# the edge of runaway at an inlet three degrees higher. **Rebuilt from the
+# constants printed by Froment (1967), with nothing fitted, the model that resolves the radial temperature
 # profile runs away above 360.0 °C and the one-dimensional model above 363.9 °C,
-# so the simpler model puts the limit about 4 °C higher. At 357 °C the bed is
+# so the simpler model puts the limit about 4 °C higher.** At 357 °C the bed is
 # too short: the phthalic anhydride conversion at 3 m is 10 % below its maximum,
 # which lies at 6.6 m, and a hotter inlet that would shorten this distance runs
 # into the runaway limit. That limit moves by about 0.3 °C for every percent by
@@ -45,7 +45,7 @@
 # so the input data and the choice of the model, not the numerics, decide how close
 # to it one can operate. All comparisons are with the author's own 1967
 # computations; the paper contains no measurements of this reactor or of its
-# kinetics.**
+# kinetics.
 #
 # Froment's 1967 paper is a widely used demonstration of this sensitivity with a
 # two-dimensional pseudo-homogeneous model. It builds on earlier two-dimensional
@@ -206,7 +206,9 @@ claims = Claims(PAGE.split("-")[0])
 # "effective transport concept does not distinguish between the gas and solid
 # temperatures", and it remarks that "the upper part of Curve 1 may be
 # considerably in error, because the heat transfer between gas and solid may
-# become rate-controlling" (p. 25).
+# become rate-controlling" (p. 25). Curve 1 is the 360 °C curve of its Figure 9. It
+# adds: "There can be no doubt, however, about the existence of critical conditions
+# for a feed temperature of 360° C."
 #
 # **The one-dimensional model** (p. 25) is the radially lumped reduction,
 #
@@ -267,8 +269,8 @@ claims = Claims(PAGE.split("-")[0])
 # - **The absolute-temperature offset is not printed.** The baseline here uses
 #   $T[\mathrm{K}] = t\,[°\mathrm{C}] + 273.15$; 1967 practice was often $+273$.
 #   The 0.15 K difference is 0.024 % in absolute temperature at 357 °C, which the
-#   activation energy amplifies to about 0.5 % in $k_1$, and the runaway limit
-#   sits on an exponential knife edge, so the sensitivity rows below show both
+#   activation energy amplifies to about 0.5 % in $k_1$, and a hot spot
+#   close to the runaway limit is very sensitive to it, so the sensitivity rows below show both
 #   conventions.
 # - **Bed length** is taken as 3 m ("2.5 to 3 meters long").
 #
@@ -819,9 +821,10 @@ print(f"the limit rises by {D_44_38:.1f} degC from 44 to 38 and a further {D_38_
       "itself is not digitised; no quantitative claim is made about its curve positions.")
 
 # %% [markdown]
-# The limit rises as the feed gets weaker, but the paper concludes that "No gain
-# in safety margin is to be expected from a decrease in inlet concentration"
-# (p. 25). This page does not test that conclusion.
+# The limit rises as the feed gets weaker, so at a fixed inlet temperature the distance to
+# the limit grows. For a bed that cannot be made longer the paper still concludes, for
+# its range of inlet concentrations, that "No gain in safety margin is to be expected
+# from a decrease in inlet concentration" (p. 25). This page does not test that conclusion.
 
 # %% [markdown]
 # ## Validation
@@ -1782,7 +1785,7 @@ print("claims with no failing row:", ", ".join(_open) or "none")
 # |---|---|
 # | Other kinetics in a fixed-bed tube | write a pointwise `source(u)` for state `(n_r, n_f)` and pass it to `model.Tube2D` / `model.Tube1D`; `NumJac` takes its Jacobian |
 # | More species | one more field: one more entry in `dispersion` and `wall`. Keep the temperature last, or pass `field=` to `march` and `hot_spot`: the cap and the hot spot use the last field |
-# | A catalyst temperature that differs from the gas temperature | not one more field, because the solid does not flow. Solve the heat balance of the particle for its temperature inside `source(u)`, return the rates at that temperature, and the heat that crosses the film as the heat source of the gas |
+# | A catalyst temperature that differs from the gas temperature | not one more field, because the solid does not flow. Solve the heat balance of the particle for its temperature inside `source(u)`, take the lowest solution, return the rates at that temperature, and the heat that crosses the film as the heat source of the gas. Where the lowest solution ceases to exist the particle ignites: stop the march there and count it as a runaway. This balance does not describe an ignited particle: that also needs the mass transfer through the film |
 # | A coolant temperature other than the inlet's, constant along the tube | `u_wall=` (the wall condition becomes `dt/dr = -alpha (t - t_wall)`) |
 # | A steady 1-D formulation | `model.Tube1DSteady` (first-order upwind finite volumes, `pymrm.newton`), for cases below the runaway limit: close to it refine the grid, and above it Newton may not converge from a zero start |
 # | A runaway or ignition threshold | `model.critical_inlet` with a predicate that marches from the inlet; it checks both bracket ends. Repeat it with a second cap: with a weak feed the peak grows gradually, and the threshold then depends on the cap |
@@ -1797,8 +1800,8 @@ print("claims with no failing row:", ", ".join(_open) or "none")
 # up along the tube need changes to the class, not only a new source.
 #
 # - **Runaway criteria instead of a march** are on the sibling page
-#   [`D2.2`](../D2.2-van-welsenaere-froment-runaway/): the same kind of cooled
-#   tube, but one first-order reaction A → B. The criteria give a critical inlet
+#   [`D2.2`](../D2.2-van-welsenaere-froment-runaway/): the same reactor and the
+#   same $k_1$, but with one first-order reaction A → B. The criteria give a critical inlet
 #   pressure. Do not apply them to the three reactions of this page.
 # - **The S6 radial-operator pattern** (cylindrical `construct_grad`/
 #   `construct_div`, Robin wall) is shared with
@@ -1819,9 +1822,9 @@ print("claims with no failing row:", ", ".join(_open) or "none")
 # laws at 1 atm in large air excess on a 1960s V₂O₅ catalyst, asserted by the
 # paper as representative and never fitted to data in this document; do not
 # transplant them quantitatively. The rates grow exponentially with temperature,
-# and the runaway limit shifts by about 33 °C times the logarithm of a common
-# factor on $\lambda_R$ and $\alpha_w$ (computed here for the factors 0.5, 0.9,
-# 1.1 and 2): 0.3 °C per percent, about 3.1 °C for a rise of 10 % in both, about
+# and the runaway limit shifts by about 33 °C times the natural logarithm of a
+# common factor on $\lambda_R$ and $\alpha_w$ (2-D model, 44 g/Nm³, computed here for
+# the factors 0.5, 0.9, 1.1 and 2): 0.3 °C per percent, about 3.1 °C for a rise of 10 % in both, about
 # 1.6 °C for a rise of 10 % in $\lambda_R$ alone. The hot spot close to the limit
 # is far more sensitive. Even the unprinted 273-vs-273.15 Kelvin convention, 0.5 %
 # in $k_1$, moves the 363 °C hot spot by 1.9 °C, and every limit by exactly
