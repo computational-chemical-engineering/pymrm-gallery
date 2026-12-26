@@ -130,13 +130,13 @@ def ms_profile_aug(n12, eta, p, inv12=None):
     """E6: ``(y; 1)(eta) = exp([[Phi, phi], [0, 0]] eta) (y0; 1)``; valid when [Phi] is singular.
 
     The profile starts from ``y0`` and does not know the top composition. It raises a ``ValueError``
-    when it does not reach ``p["yd"]`` at ``eta = 1`` (tolerance 1e-6): the fluxes then belong to
-    another friction, and ``inv12`` must be the value that was passed to ``ms_fluxes``.
+    when it does not reach ``p["yd"]`` at ``eta = 1`` (tolerance 1e-5): the fluxes then belong to
+    another friction or are not accurate enough. Use the fluxes of ``ms_fluxes`` with the same ``inv12``.
     """
     end = _ms_profile_aug(n12, 1.0, p, inv12)[:2]
-    if np.abs(end - p["yd"]).max() > 1e-6:
-        raise ValueError(f"the profile ends at {end} instead of the top composition {p['yd']}: the fluxes do "
-                         "not belong to this friction; pass the same inv12 that ms_fluxes used (0.0 for none)")
+    if np.abs(end - p["yd"]).max() > 1e-5:
+        raise ValueError(f"the profile ends at {end} instead of the top composition {p['yd']}: use the "
+                         "fluxes of ms_fluxes, unrounded, with the same inv12 (0.0 for none)")
     return _ms_profile_aug(n12, eta, p, inv12)
 
 

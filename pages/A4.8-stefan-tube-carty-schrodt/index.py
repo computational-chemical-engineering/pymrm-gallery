@@ -32,11 +32,12 @@
 # "An Experimental Test of the Maxwell-Stefan Equations". This page asks what the 20 composition points
 # of the book's re-plot of that experiment can and cannot tell apart: the Maxwell-Stefan model, the same model
 # without the acetone-methanol friction, and cheaper routes built on effective diffusivities.
-# **The points reject the linear profiles and the separate binary Stefan profiles (rms 0.1093 and 0.0705 in mole
+# **By the page's rule the points reject the linear profiles and the separate binary Stefan profiles (rms 0.1093 and 0.0705 in mole
 # fraction, against 0.0171 for Maxwell-Stefan with nothing fitted), but not the friction-free route, the book's
-# effective-diffusivity route (Example 8.6.1) or Wilke diffusivities: these lie too close to Maxwell-Stefan at the
-# measuring stations for the page's rule to reject them.** Whether the points show the acetone-methanol friction
-# stays undecided: that verdict rests on one station and on the weights.
+# effective-diffusivity route (Example 8.6.1) or Wilke diffusivities: at the points these differ from Maxwell-Stefan by
+# rms 0.0103 or less, and the rule asks for an rms gap of at least 0.0160.** A separate test, the slope of the
+# acetone/methanol ratio along the tube, leaves the acetone-methanol friction undecided: that verdict rests on one
+# station and on the weights.
 
 # %%
 # Bootstrap: the pymrm this page was checked with, and the gallery files it was
@@ -724,7 +725,7 @@ say("Rule inputs: $D_{read}$ = <<dr:.5f>>, $D_D$ of Maxwell-Stefan = <<dm:.5f>>,
     "Maxwell-Stefan by rms <<gn:.4f>>, <<ge:.4f>> and <<gw:.4f>>. The rms gap of a route cannot exceed these values, "
     "and the rule asks for <<tn_:.4f>>, <<te_:.4f>> and <<tw_:.4f>>. NOT SEPARABLE therefore means that these routes "
     "are too close for the rule. It is not a test that they passed. The friction-free and Maxwell-Stefan routes "
-    "also predict the same air profile. The vapour-ratio slope below is the separate friction comparison.",
+    "also predict the same air profile, so their air series can never meet the rule's sign condition. The vapour-ratio slope below is the separate friction comparison.",
     gn=B["D_curve_gap_nofric"], ge=B["D_curve_gap_eff"], gw=B["D_curve_gap_wilke"],
     tn_=B["D_gap_threshold_nofric"], te_=B["D_gap_threshold_eff"], tw_=B["D_gap_threshold_wilke"],
     dr=B["D_read_err_rms"], dm=B["dd_ms"], de=B["dd_eff"], dw=B["dd_wilke"], pat=B["verdict_pattern"],
@@ -862,6 +863,7 @@ CLAIMED = (
        "T_nf_N1_relgap", "T_nf_N2_relgap", "wilke_N1_gap", "wilke_N2_gap",
        "wilke_if_N1_gap", "wilke_if_N2_gap", "D_rms_wilke_if", "D_paired_t_wilke_if"]
     + ["D_n_data", "D_reading_diff_rms", "D_read_err_rms", "D_rms_ms"]
+    + [f"D_{q}_{r}" for q in ("curve_gap", "gap_threshold") for r in ("nofric", "eff", "wilke")]
     + [f"D_rms_ms_{s}" for s in SP3] + [f"D_mean_resid_ms_{s}" for s in SP3]
     + ["D_count_within_u_ms", "D_count_within_2u_ms", "resid_u_below_2", "resid_u_above_2", "D_n_complete_stations", "D_closure_mean_excess",
        "D_closure_sd"]
@@ -1077,8 +1079,8 @@ say("**The printed points distinguish Maxwell-Stefan from the linear and separat
 # ## Reuse
 #
 # - `model.StefanTube(d_ms, length, c_t, y0, yd, n_z)` is a steady ternary Stefan tube with one stagnant carrier.
-#   For another ternary system, change `d_ms`, the end compositions, the length and `c_t` (= P/(R T); the
-#   fluxes are proportional to it). For more species, generalise
+#   For another ternary system, change `d_ms`, the end compositions, the length and `c_t` (= P/(R T); at
+#   given `d_ms` the fluxes are proportional to it, but gas diffusivities fall as 1/P). For more species, generalise
 #   `model.ms_b_matrix` together with the state, boundary data and flux shapes. For variable $T$, adapt `flux`
 #   to use facewise `c_t` and `d_ms`.
 # - `closed_form.ms_fluxes` and `closed_form.ms_profile` give the exact ternary solution for constant $c_t$ and
@@ -1088,15 +1090,18 @@ say("**The printed points distinguish Maxwell-Stefan from the linear and separat
 #   composition take Maxwell-Stefan from `ms_fluxes` with `ms_profile`. Take the friction-free case from
 #   `StefanTube(..., inv_d12=0.0)`, or from `n = ms_fluxes(p, inv12=0.0, form="e6")` with
 #   `ms_profile_aug(n, eta, p, inv12=0.0)`. Pass `inv12=0.0` in both calls: `ms_profile_aug` raises an error when
-#   the fluxes do not belong to its friction.
+#   the fluxes do not reach the top composition with its friction.
 #   `verdicts` applies the separability rule, `ratio_fingerprint` the ratio slope. Read the points with
 #   `closed_form.load_points`.
 # - The flux solvers start near this page's fluxes. For another tube pass
 #   `guess=tuple(2 * closed_form.linear_fluxes(p))` to `ms_fluxes`. With an interface air fraction of 0.05 or
-#   less and no vapour at the top, pass `guess=tuple(closed_form.nofric_fluxes(p))` instead. When the solver
-#   does not converge it raises an error. `route_set` has no such argument. `route_set` and `eff_fluxes` search
-#   total fluxes from 1e-6 to 0.1 mol/(m2 s) only and raise an error outside that range. For this page's gas that
-#   excludes tubes of 12 mm or shorter. With an interface air fraction of 0.05 or less, start
+#   less and no vapour at the top, pass `guess=tuple(closed_form.nofric_fluxes(p))` instead. These guesses were
+#   tested for this page's gas. When the solver does not converge it raises an error, for example with a carrier in
+#   which the vapours diffuse ten times faster than in each other, at an air fraction of 0.05. Then use
+#   `StefanTube`, started from the friction-free profile. `route_set` has no such argument. `route_set` and `eff_fluxes` search
+#   total fluxes from 1e-6 to 0.1 mol/(m2 s) only and raise an error outside that range. For this page's gas
+#   `route_set` therefore raises an error for tubes of 12 mm or shorter. It also raises one for long tubes (2 m in
+#   a test), because its Maxwell-Stefan solver starts near this page's fluxes. With an interface air fraction of 0.05 or less, start
 #   `StefanTube.solve` from the friction-free profile through `x_init`.
 # - On this tube the profiles of the effective-diffusivity route of Example 8.6.1 are not separable from
 #   Maxwell-Stefan, and its flux gaps are those of the R3 table. The gaps do not carry over to another tube (the
@@ -1129,6 +1134,7 @@ SAYS = {
     "D_series_t_linear": ["1.88"], "D_series_t_binary": ["1.83"], "D_station_t_linear": ["5.07"],
     "D_station_t_binary": ["4.27"], "D_count_farther_linear": ["19"], "D_count_farther_binary": ["17"], "D_count_within_2u_ms": ["5"],
     "T_halfunits_ms_N2": ["1.98"], "T_halfunits_eff_N2": ["1.65"], "D_paired_t_nofric": ["-2.38"],
+    "D_curve_gap_nofric": ["0.0103"], "D_gap_threshold_nofric": ["0.0160"],
 }
 for _k, _lits in SAYS.items():
     for _lit in _lits:

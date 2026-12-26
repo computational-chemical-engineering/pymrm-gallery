@@ -175,6 +175,36 @@
       "value": 0.017149907202282037,
       "rtol": 1e-06
     },
+    "D_curve_gap_nofric": {
+      "kind": "value",
+      "value": 0.010335818920238498,
+      "rtol": 1e-06
+    },
+    "D_curve_gap_eff": {
+      "kind": "value",
+      "value": 0.0038598459575226052,
+      "rtol": 1e-06
+    },
+    "D_curve_gap_wilke": {
+      "kind": "value",
+      "value": 0.003278381116324618,
+      "rtol": 1e-06
+    },
+    "D_gap_threshold_nofric": {
+      "kind": "value",
+      "value": 0.016000245426236907,
+      "rtol": 1e-06
+    },
+    "D_gap_threshold_eff": {
+      "kind": "value",
+      "value": 0.018306126419635242,
+      "rtol": 1e-06
+    },
+    "D_gap_threshold_wilke": {
+      "kind": "value",
+      "value": 0.016000245426236907,
+      "rtol": 1e-06
+    },
     "D_rms_ms_acetone": {
       "kind": "value",
       "value": 0.021493535836472653,
@@ -873,6 +903,12 @@
     ],
     "D_paired_t_nofric": [
       "-2.38"
+    ],
+    "D_curve_gap_nofric": [
+      "0.0103"
+    ],
+    "D_gap_threshold_nofric": [
+      "0.0160"
     ]
   },
   "breaks": {
@@ -1059,6 +1095,62 @@
       "D12 divided by 3",
       "missing air marker of station 1 filled by closure",
       "stations without an air marker dropped"
+    ],
+    "D_curve_gap_nofric": [
+      "D13 and D23 swapped",
+      "interface composition swapped (acetone and methanol)",
+      "z measured from the tube top",
+      "D12 divided by 3",
+      "missing air marker of station 1 filled by closure",
+      "stations without an air marker dropped"
+    ],
+    "D_curve_gap_eff": [
+      "D13 and D23 swapped",
+      "interface composition swapped (acetone and methanol)",
+      "z measured from the tube top",
+      "Example 8.6.1 bootstrap at the top composition",
+      "D12 divided by 3",
+      "missing air marker of station 1 filled by closure",
+      "stations without an air marker dropped"
+    ],
+    "D_curve_gap_wilke": [
+      "D13 and D23 swapped",
+      "interface composition swapped (acetone and methanol)",
+      "z measured from the tube top",
+      "Example 8.6.1 bootstrap at the top composition",
+      "D12 divided by 3",
+      "missing air marker of station 1 filled by closure",
+      "stations without an air marker dropped"
+    ],
+    "D_gap_threshold_nofric": [
+      "D13 and D23 swapped",
+      "interface composition swapped (acetone and methanol)",
+      "z measured from the tube top",
+      "air triangles read at the bounding-box centre (+0.0086)",
+      "D12 divided by 3",
+      "missing air marker of station 1 filled by closure",
+      "stations without an air marker dropped",
+      "reading error taken as the reproducibility alone (0.0023)"
+    ],
+    "D_gap_threshold_eff": [
+      "D13 and D23 swapped",
+      "interface composition swapped (acetone and methanol)",
+      "z measured from the tube top",
+      "air triangles read at the bounding-box centre (+0.0086)",
+      "Example 8.6.1 bootstrap at the top composition",
+      "missing air marker of station 1 filled by closure",
+      "stations without an air marker dropped",
+      "reading error taken as the reproducibility alone (0.0023)"
+    ],
+    "D_gap_threshold_wilke": [
+      "D13 and D23 swapped",
+      "interface composition swapped (acetone and methanol)",
+      "z measured from the tube top",
+      "air triangles read at the bounding-box centre (+0.0086)",
+      "D12 divided by 3",
+      "missing air marker of station 1 filled by closure",
+      "stations without an air marker dropped",
+      "reading error taken as the reproducibility alone (0.0023)"
     ],
     "D_rms_ms_acetone": [
       "D13 and D23 swapped",
