@@ -1,0 +1,1377 @@
+{
+  "page": "J3.26",
+  "format": 2,
+  "env": {
+    "pymrm": "3.4.1",
+    "numpy": "2.5.4",
+    "scipy": "1.18.1",
+    "openblas_coretype": "Haswell",
+    "threads": "1"
+  },
+  "metrics": {
+    "c1_fig3": {
+      "kind": "bound",
+      "value": 0.21788615471501502,
+      "max": 1.0,
+      "basis": "chosen",
+      "note": "mV, largest RMS of five DIGITISED lines above 2500 A/m2; 1 px = 1.5 mV"
+    },
+    "c1_fig4": {
+      "kind": "bound",
+      "value": 0.42787719308763944,
+      "max": 1.0,
+      "basis": "chosen",
+      "note": "mV, largest RMS of five DIGITISED lines"
+    },
+    "c1_fig6": {
+      "kind": "bound",
+      "value": 0.06751584925782915,
+      "max": 0.25,
+      "basis": "chosen",
+      "note": "kJ/mol, one pixel of Fig. 6"
+    },
+    "c2_count": {
+      "kind": "exact",
+      "value": 8,
+      "margin": 0.012184096029751318,
+      "min_margin": 0.005,
+      "note": "of 8 printed numbers of p. 133; margin in units of the last digit or of the limit"
+    },
+    "c2_total": {
+      "kind": "value",
+      "value": 1.2795128457114187,
+      "rtol": 0.001
+    },
+    "c2_anode": {
+      "kind": "value",
+      "value": 0.1806940308757441,
+      "rtol": 0.001
+    },
+    "c2_ohmic": {
+      "kind": "value",
+      "value": 0.11308643429790127,
+      "rtol": 0.001
+    },
+    "c2_cathode": {
+      "kind": "value",
+      "value": 0.09259548623397153,
+      "rtol": 0.001
+    },
+    "c2_conc": {
+      "kind": "value",
+      "value": 0.019756318079404974,
+      "rtol": 0.001
+    },
+    "c2_973": {
+      "kind": "value",
+      "value": 1.36078745000502,
+      "rtol": 0.001
+    },
+    "c2_1073": {
+      "kind": "value",
+      "value": 1.0264988604626126,
+      "rtol": 0.001
+    },
+    "c2_cut": {
+      "kind": "value",
+      "value": 0.6291970471156605,
+      "rtol": 0.001
+    },
+    "offset_mV": {
+      "kind": "value",
+      "value": 21.109044669109124,
+      "rtol": 0.001
+    },
+    "fig6_cross": {
+      "kind": "value",
+      "value": 5450.994133274085,
+      "rtol": 0.001
+    },
+    "fig1_dG": {
+      "kind": "bound",
+      "value": -0.020709948650875276,
+      "min": -0.7,
+      "max": 0.7,
+      "basis": "chosen",
+      "note": "kJ/mol, Fig. 1 DIGITISED at 1023 K minus NIST; 1 px"
+    },
+    "fig1_dH": {
+      "kind": "bound",
+      "value": -0.13606567933248925,
+      "min": -0.7,
+      "max": 0.7,
+      "basis": "chosen",
+      "note": "kJ/mol, Fig. 1 DIGITISED at 1023 K minus NIST; 1 px"
+    },
+    "c3_count": {
+      "kind": "exact",
+      "value": 2,
+      "margin": 0.04405264598917835,
+      "min_margin": 0.02,
+      "note": "of 2 printed voltages; margin in units of the last digit"
+    },
+    "c3_energy_gap": {
+      "kind": "bound",
+      "value": 0.11798112561933749,
+      "max": 0.5,
+      "basis": "chosen",
+      "note": "kJ/mol, against the printed 250.1"
+    },
+    "c3_U5000": {
+      "kind": "value",
+      "value": 1.2827348578208915,
+      "rtol": 0.0001
+    },
+    "c3_U7000": {
+      "kind": "value",
+      "value": 1.2954405264598918,
+      "rtol": 0.0001
+    },
+    "c3_energy": {
+      "kind": "value",
+      "value": 249.98201887438066,
+      "rtol": 0.0001
+    },
+    "c3_kWh": {
+      "kind": "value",
+      "value": 3.0980391579962507,
+      "rtol": 0.0001
+    },
+    "c4_T5000": {
+      "kind": "bound",
+      "value": 0.2080312039175211,
+      "max": 0.5,
+      "basis": "chosen",
+      "note": "K, RMS against DIGITISED Fig. 5"
+    },
+    "c4_T7000": {
+      "kind": "bound",
+      "value": 0.24668147074814584,
+      "max": 0.5,
+      "basis": "chosen",
+      "note": "K, RMS against DIGITISED Fig. 5"
+    },
+    "c4_V5000": {
+      "kind": "bound",
+      "value": 0.7748862965415984,
+      "max": 2.0,
+      "basis": "chosen",
+      "note": "mV, largest RMS of five DIGITISED lines, Figs. 7 and 8"
+    },
+    "c4_V7000": {
+      "kind": "bound",
+      "value": 1.3994735401081648,
+      "max": 2.0,
+      "basis": "chosen",
+      "note": "mV, largest RMS of five DIGITISED lines, Figs. 7 and 8"
+    },
+    "c4_j5000": {
+      "kind": "bound",
+      "value": 0.1941419767426958,
+      "max": 0.5,
+      "basis": "chosen",
+      "note": "%, RMS against DIGITISED Fig. 9"
+    },
+    "c4_j7000": {
+      "kind": "bound",
+      "value": 0.17060925638183075,
+      "max": 0.5,
+      "basis": "chosen",
+      "note": "%, RMS against DIGITISED Fig. 9"
+    },
+    "heat_left_out": {
+      "kind": "value",
+      "value": 0.18437605636949506,
+      "rtol": 0.001
+    },
+    "heat_left_out_fresh": {
+      "kind": "value",
+      "value": 0.15780603684919503,
+      "rtol": 0.001
+    },
+    "slope_model": {
+      "kind": "value",
+      "value": 2.5516183205374188,
+      "rtol": 0.001
+    },
+    "slope_drawn": {
+      "kind": "value",
+      "value": 2.4088054788496605,
+      "rtol": 0.001
+    },
+    "slope_closed": {
+      "kind": "value",
+      "value": 3.094242868102087,
+      "rtol": 0.001
+    },
+    "c5_ratio3": {
+      "kind": "bound",
+      "value": 5.763575904930806,
+      "min": 4.0,
+      "basis": "chosen",
+      "note": "DIGITISED: rise at 1023 K in Fig. 3 over the rise between Figs. 7 and 8"
+    },
+    "c5_ratio6": {
+      "kind": "bound",
+      "value": 6.061232211219378,
+      "min": 4.0,
+      "basis": "chosen",
+      "note": "DIGITISED: rise at 1023 K in Fig. 6 over the rise between Figs. 7 and 8"
+    },
+    "c5_stack": {
+      "kind": "value",
+      "value": 13.330258620689595,
+      "rtol": 0.001
+    },
+    "c5_fig3": {
+      "kind": "value",
+      "value": 76.82995739270271,
+      "rtol": 0.001
+    },
+    "c5_fig6": {
+      "kind": "value",
+      "value": 80.79779293560857,
+      "rtol": 0.001
+    },
+    "c5_worst": {
+      "kind": "value",
+      "value": 4.521052550825127,
+      "rtol": 0.001
+    },
+    "c6_most_stack": {
+      "kind": "bound",
+      "value": 18.27773249842446,
+      "max": 25.0,
+      "basis": "chosen",
+      "note": "mV, the larger of the two heat balances"
+    },
+    "c6_held": {
+      "kind": "bound",
+      "value": 109.97054756371804,
+      "min": 100.0,
+      "basis": "chosen",
+      "note": "mV"
+    },
+    "c6_least_outlet": {
+      "kind": "bound",
+      "value": 46.32746562068866,
+      "min": 40.0,
+      "basis": "chosen",
+      "note": "K, the smaller of the two heat balances"
+    },
+    "c6_stack": {
+      "kind": "value",
+      "value": 18.27773249842446,
+      "rtol": 0.001
+    },
+    "c6_stack_closed": {
+      "kind": "value",
+      "value": 15.178118347397351,
+      "rtol": 0.001
+    },
+    "c6_outlet": {
+      "kind": "value",
+      "value": 46.32746562068866,
+      "rtol": 0.001
+    },
+    "c6_outlet_closed": {
+      "kind": "value",
+      "value": 46.96404678326974,
+      "rtol": 0.001
+    },
+    "c6_M": {
+      "kind": "value",
+      "value": 6.016640607536931,
+      "rtol": 0.001
+    },
+    "c6_M_closed": {
+      "kind": "value",
+      "value": 7.2453347013580975,
+      "rtol": 0.001
+    },
+    "c6_held_profile": {
+      "kind": "value",
+      "value": 110.82416376383031,
+      "rtol": 0.001
+    },
+    "c7_M": {
+      "kind": "bound",
+      "value": 6.016640607536931,
+      "min": 5.0,
+      "basis": "chosen",
+      "note": "masking factor, the smaller of the two heat balances"
+    },
+    "c7_frozen": {
+      "kind": "bound",
+      "value": 1.2297345014633079,
+      "max": 2.0,
+      "basis": "chosen",
+      "note": "masking factor, exponentials at 1023 K"
+    },
+    "c7_frozen_all": {
+      "kind": "bound",
+      "value": 0.979754678984623,
+      "max": 2.0,
+      "basis": "chosen",
+      "note": "masking factor, whole exchange currents at 1023 K"
+    },
+    "c7_frozen_stack": {
+      "kind": "value",
+      "value": 89.4262521160949,
+      "rtol": 0.001
+    },
+    "c7_frozen_outlet": {
+      "kind": "value",
+      "value": 217.38208756211128,
+      "rtol": 0.001
+    },
+    "c8_count": {
+      "kind": "exact",
+      "value": 24,
+      "margin": 0.19540969890591584,
+      "min_margin": 0.05,
+      "note": "of 24 (12 conditions, two balances) with a factor above 3"
+    },
+    "c8_layers_min": {
+      "kind": "bound",
+      "value": 5.1882916079360255,
+      "min": 4.5,
+      "basis": "chosen",
+      "note": "nine cases, one thing changed"
+    },
+    "c8_layers_max": {
+      "kind": "bound",
+      "value": 6.694018583744858,
+      "max": 7.0,
+      "basis": "chosen",
+      "note": "nine cases, one thing changed"
+    },
+    "c8_min": {
+      "kind": "value",
+      "value": 3.5862290967177475,
+      "rtol": 0.001
+    },
+    "c8_max": {
+      "kind": "value",
+      "value": 6.8326579846166835,
+      "rtol": 0.001
+    },
+    "c8_min_closed": {
+      "kind": "value",
+      "value": 3.723403375264886,
+      "rtol": 0.001
+    },
+    "c8_max_closed": {
+      "kind": "value",
+      "value": 8.030107351044276,
+      "rtol": 0.001
+    },
+    "c8_profile_min": {
+      "kind": "value",
+      "value": 3.6827909043476588,
+      "rtol": 0.001
+    },
+    "c8_profile_max": {
+      "kind": "value",
+      "value": 9.001701725685095,
+      "rtol": 0.001
+    },
+    "c8_least_outlet": {
+      "kind": "value",
+      "value": 35.43943982578446,
+      "rtol": 0.001
+    },
+    "c8_stack_max": {
+      "kind": "value",
+      "value": 32.25269727549818,
+      "rtol": 0.001
+    },
+    "c8_contact": {
+      "kind": "value",
+      "value": 5.562311590889688,
+      "rtol": 0.001
+    },
+    "c8_contact_closed": {
+      "kind": "value",
+      "value": 6.695887407445307,
+      "rtol": 0.001
+    },
+    "c8_use04": {
+      "kind": "value",
+      "value": 4.014369784703106,
+      "rtol": 0.001
+    },
+    "c18_min": {
+      "kind": "value",
+      "value": 5.243869502342816,
+      "rtol": 0.001
+    },
+    "c18_max": {
+      "kind": "value",
+      "value": 7.0337562926534,
+      "rtol": 0.001
+    },
+    "r_nist_M": {
+      "kind": "value",
+      "value": 5.782482721695732,
+      "rtol": 0.001
+    },
+    "r_nist_stack": {
+      "kind": "value",
+      "value": 19.017877416410034,
+      "rtol": 0.001
+    },
+    "r_nist_outlet": {
+      "kind": "value",
+      "value": 47.58649122928576,
+      "rtol": 0.001
+    },
+    "r_stack_min": {
+      "kind": "value",
+      "value": 15.178118347397351,
+      "rtol": 0.001
+    },
+    "r_stack_max": {
+      "kind": "value",
+      "value": 19.872628401008896,
+      "rtol": 0.001
+    },
+    "r_outlet_min": {
+      "kind": "value",
+      "value": 46.116831096703734,
+      "rtol": 0.001
+    },
+    "r_outlet_max": {
+      "kind": "value",
+      "value": 49.681061760941155,
+      "rtol": 0.001
+    },
+    "r_M_min": {
+      "kind": "value",
+      "value": 5.533769632512982,
+      "rtol": 0.001
+    },
+    "r_M_max": {
+      "kind": "value",
+      "value": 7.2453347013580975,
+      "rtol": 0.001
+    },
+    "c9_closed_dev": {
+      "kind": "bound",
+      "value": -0.16759591541385055,
+      "min": -0.2,
+      "max": 0.2,
+      "basis": "chosen",
+      "note": "rule over solved cell minus 1, closed balance"
+    },
+    "c9_paper_dev": {
+      "kind": "bound",
+      "value": -0.1270141909942355,
+      "min": -0.2,
+      "max": 0.2,
+      "basis": "chosen",
+      "note": "the same, printed balance with its own kappa"
+    },
+    "c9_beta": {
+      "kind": "value",
+      "value": -3.251992304398099,
+      "rtol": 0.001
+    },
+    "c9_kappa": {
+      "kind": "value",
+      "value": 0.32319245097112265,
+      "rtol": 0.001
+    },
+    "c9_kappa_own": {
+      "kind": "value",
+      "value": 0.38236763783474786,
+      "rtol": 0.001
+    },
+    "c9_rule": {
+      "kind": "value",
+      "value": 6.0310461996042495,
+      "rtol": 0.001
+    },
+    "c9_rule_own": {
+      "kind": "value",
+      "value": 5.252441868267562,
+      "rtol": 0.001
+    },
+    "c9_printed": {
+      "kind": "value",
+      "value": 6.1053172654315135,
+      "rtol": 0.001
+    },
+    "c9_miss_min": {
+      "kind": "value",
+      "value": 0.7280681790262067,
+      "rtol": 0.001
+    },
+    "c9_miss_max": {
+      "kind": "value",
+      "value": 2.211503879818259,
+      "rtol": 0.001
+    },
+    "c9_theta_min": {
+      "kind": "value",
+      "value": 0.31262091983297374,
+      "rtol": 0.001
+    },
+    "c9_theta_max": {
+      "kind": "value",
+      "value": 0.8420163596516496,
+      "rtol": 0.001
+    },
+    "c9_full_worst": {
+      "kind": "value",
+      "value": 0.21175371340877946,
+      "rtol": 0.001
+    },
+    "c9_rule_min": {
+      "kind": "value",
+      "value": 2.4774693735248166,
+      "rtol": 0.001
+    },
+    "c9_rule_max": {
+      "kind": "value",
+      "value": 9.480411065020212,
+      "rtol": 0.001
+    },
+    "c9_mean_min": {
+      "kind": "value",
+      "value": 5.981175342883594,
+      "rtol": 0.001
+    },
+    "c9_mean_max": {
+      "kind": "value",
+      "value": 6.988524904888004,
+      "rtol": 0.001
+    },
+    "c9_corner_min": {
+      "kind": "value",
+      "value": 0.6210607435901961,
+      "rtol": 0.001
+    },
+    "c9_corner_max": {
+      "kind": "value",
+      "value": 1.8563851499812913,
+      "rtol": 0.001
+    },
+    "c10_gap": {
+      "kind": "bound",
+      "value": 1.193218489170685e-16,
+      "max": 1e-09,
+      "basis": "identity",
+      "note": "V, integral of the closed balance at 5000 and 7000 A/m2; zero by construction"
+    },
+    "c11_h": {
+      "kind": "bound",
+      "value": 16.275346600223497,
+      "min": 10.0,
+      "max": 25.0,
+      "basis": "chosen",
+      "note": "W/(m2 K), root of factor = 2"
+    },
+    "c11_air": {
+      "kind": "bound",
+      "value": 4.336686428526,
+      "min": 3.0,
+      "max": 6.0,
+      "basis": "chosen",
+      "note": "air ratio, root of factor = 2"
+    },
+    "c11_M_low": {
+      "kind": "bound",
+      "value": 1.7142920005526814,
+      "max": 2.0,
+      "basis": "chosen",
+      "note": "factor with radiation to a furnace wall, emissivity 0.1"
+    },
+    "c11_h_low": {
+      "kind": "value",
+      "value": 24.282792518238036,
+      "rtol": 0.001
+    },
+    "c11_h_high": {
+      "kind": "value",
+      "value": 194.2623401459043,
+      "rtol": 0.001
+    },
+    "c11_M_high": {
+      "kind": "value",
+      "value": 1.1454744405816806,
+      "rtol": 0.001
+    },
+    "c12_cold": {
+      "kind": "value",
+      "value": 1039.8993886111914,
+      "rtol": 0.001
+    },
+    "c12_hot": {
+      "kind": "value",
+      "value": 1003.1100757363557,
+      "rtol": 0.001
+    },
+    "c12_fall": {
+      "kind": "bound",
+      "value": 6.239634912164888,
+      "min": 5.0,
+      "basis": "chosen",
+      "note": "K, least fall of the outlet per 25 K of inlet, 973 to 1073 K"
+    },
+    "c13_low": {
+      "kind": "bound",
+      "value": 5.5150385814367135,
+      "min": 4.5,
+      "basis": "chosen",
+      "note": "rule with second-hand measured resistances, lowest rounding corner"
+    },
+    "c13_high": {
+      "kind": "bound",
+      "value": 5.830769195252599,
+      "max": 7.0,
+      "basis": "chosen",
+      "note": "the same, highest rounding corner"
+    },
+    "c13_M": {
+      "kind": "value",
+      "value": 5.6721034152588805,
+      "rtol": 0.001
+    },
+    "c14_min": {
+      "kind": "bound",
+      "value": 0.9843810704543173,
+      "min": 0.9,
+      "max": 1.1,
+      "basis": "theory",
+      "note": "self-convergence, 50-100-200 cells, four cells, voltage and outlet"
+    },
+    "c14_max": {
+      "kind": "bound",
+      "value": 1.0134557652701508,
+      "min": 0.9,
+      "max": 1.1,
+      "basis": "theory",
+      "note": "the same, largest"
+    },
+    "c14_err_min": {
+      "kind": "bound",
+      "value": 0.9949875610047064,
+      "min": 0.9,
+      "max": 1.1,
+      "basis": "theory",
+      "note": "error order against solve_bvp, 100-200 cells, smallest"
+    },
+    "c14_err_max": {
+      "kind": "bound",
+      "value": 1.0073766335152434,
+      "min": 0.9,
+      "max": 1.1,
+      "basis": "theory",
+      "note": "the same, largest"
+    },
+    "c14_floor": {
+      "kind": "bound",
+      "value": 60837.667468227606,
+      "min": 1000.0,
+      "basis": "chosen",
+      "note": "smallest grid difference over the step tolerance of newton"
+    },
+    "c15_U": {
+      "kind": "bound",
+      "value": 6.174006841330737e-07,
+      "max": 5e-06,
+      "basis": "chosen",
+      "note": "V, extrapolated against solve_bvp, four cells"
+    },
+    "c15_T": {
+      "kind": "bound",
+      "value": 0.00194623521289905,
+      "max": 0.005,
+      "basis": "chosen",
+      "note": "K, extrapolated against solve_bvp, four cells"
+    },
+    "c15_held": {
+      "kind": "bound",
+      "value": 5.982300010920483e-08,
+      "max": 1e-06,
+      "basis": "chosen",
+      "note": "V, held cell against quadrature"
+    },
+    "jac_error": {
+      "kind": "bound",
+      "value": 4.2409424131866995e-07,
+      "max": 0.0001,
+      "basis": "tolerance",
+      "note": "NumJac and hand-written derivatives against central differences"
+    },
+    "c16_restarts": {
+      "kind": "exact",
+      "value": 0,
+      "note": "in the 8 baseline solves"
+    },
+    "c17_gap": {
+      "kind": "bound",
+      "value": 0.02602363540725927,
+      "max": 0.03,
+      "basis": "chosen",
+      "note": "current ratios of stack and held cell, five conditions, closed balance"
+    },
+    "c17_stack": {
+      "kind": "value",
+      "value": 0.6009808454196309,
+      "rtol": 0.001
+    },
+    "c17_stack_closed": {
+      "kind": "value",
+      "value": 0.6013818818542843,
+      "rtol": 0.001
+    },
+    "c17_held": {
+      "kind": "value",
+      "value": 0.6009254187371605,
+      "rtol": 0.001
+    },
+    "c17_current": {
+      "kind": "value",
+      "value": 3004.9042270981545,
+      "rtol": 0.001
+    },
+    "c17_feed": {
+      "kind": "value",
+      "value": 0.6959961283130781,
+      "rtol": 0.001
+    },
+    "c19_min": {
+      "kind": "value",
+      "value": 0.6210629458519397,
+      "rtol": 0.001
+    },
+    "c19_max": {
+      "kind": "value",
+      "value": 1.8568485745726144,
+      "rtol": 0.001
+    },
+    "c20_min": {
+      "kind": "value",
+      "value": 0.7235638511794107,
+      "rtol": 0.001
+    },
+    "c20_max": {
+      "kind": "value",
+      "value": 1.0519296118057868,
+      "rtol": 0.001
+    },
+    "reuse_M": {
+      "kind": "value",
+      "value": 6.270387641451765,
+      "rtol": 0.001
+    },
+    "reuse_rule": {
+      "kind": "value",
+      "value": 6.904732764634426,
+      "rtol": 0.001
+    },
+    "reuse_current": {
+      "kind": "value",
+      "value": 4072.3981149725428,
+      "rtol": 0.001
+    }
+  },
+  "quoted": {
+    "c6_held": [
+      "110"
+    ],
+    "c6_stack": [
+      "18"
+    ],
+    "c6_stack_closed": [
+      "15"
+    ],
+    "c6_outlet": [
+      "46"
+    ],
+    "c6_outlet_closed": [
+      "47"
+    ],
+    "c17_stack": [
+      "60 %"
+    ],
+    "c17_stack_closed": [
+      "60 %"
+    ]
+  },
+  "breaks": {
+    "c1_fig3": [
+      "ratios of Eq. 10 exchanged",
+      "entropy of NIST",
+      "reaction enthalpy 1 kJ/mol higher",
+      "anode activity, electrolyte resistance and diffusivity 10 % worse",
+      "Figs. 3 and 4 read 2 mV high"
+    ],
+    "c1_fig4": [
+      "ratios of Eq. 10 exchanged",
+      "entropy of NIST",
+      "reaction enthalpy 1 kJ/mol higher",
+      "anode activity, electrolyte resistance and diffusivity 10 % worse",
+      "Figs. 3 and 4 read 2 mV high"
+    ],
+    "c1_fig6": [
+      "ratios of Eq. 10 exchanged",
+      "anode activity, electrolyte resistance and diffusivity 10 % worse"
+    ],
+    "c2_count": [
+      "ratios of Eq. 10 exchanged",
+      "entropy of NIST",
+      "reaction enthalpy 1 kJ/mol higher",
+      "anode activity, electrolyte resistance and diffusivity 10 % worse"
+    ],
+    "c2_total": [
+      "ratios of Eq. 10 exchanged",
+      "entropy of NIST",
+      "reaction enthalpy 1 kJ/mol higher",
+      "anode activity, electrolyte resistance and diffusivity 10 % worse"
+    ],
+    "c2_anode": [
+      "anode activity, electrolyte resistance and diffusivity 10 % worse"
+    ],
+    "c2_ohmic": [
+      "anode activity, electrolyte resistance and diffusivity 10 % worse"
+    ],
+    "c2_cathode": [
+      "ratios of Eq. 10 exchanged",
+      "anode activity, electrolyte resistance and diffusivity 10 % worse"
+    ],
+    "c2_conc": [
+      "anode activity, electrolyte resistance and diffusivity 10 % worse"
+    ],
+    "c2_973": [
+      "ratios of Eq. 10 exchanged",
+      "entropy of NIST",
+      "reaction enthalpy 1 kJ/mol higher",
+      "anode activity, electrolyte resistance and diffusivity 10 % worse"
+    ],
+    "c2_1073": [
+      "ratios of Eq. 10 exchanged",
+      "entropy of NIST",
+      "reaction enthalpy 1 kJ/mol higher",
+      "anode activity, electrolyte resistance and diffusivity 10 % worse"
+    ],
+    "c2_cut": [
+      "ratios of Eq. 10 exchanged",
+      "anode activity, electrolyte resistance and diffusivity 10 % worse"
+    ],
+    "offset_mV": [
+      "reaction enthalpy 1 kJ/mol higher",
+      "reaction enthalpy and entropy 1 kJ/mol and 1 J/(mol K) higher"
+    ],
+    "fig6_cross": [
+      "ratios of Eq. 10 exchanged",
+      "entropy of NIST",
+      "reaction enthalpy and entropy 1 kJ/mol and 1 J/(mol K) higher",
+      "anode activity, electrolyte resistance and diffusivity 10 % worse"
+    ],
+    "fig1_dG": [
+      "reaction enthalpy 1 kJ/mol higher"
+    ],
+    "fig1_dH": [
+      "reaction enthalpy 1 kJ/mol higher",
+      "reaction enthalpy and entropy 1 kJ/mol and 1 J/(mol K) higher"
+    ],
+    "c3_count": [
+      "entropy of NIST",
+      "reaction enthalpy 1 kJ/mol higher",
+      "closed balance used for the redraw"
+    ],
+    "c3_energy_gap": [
+      "ratios of Eq. 10 exchanged",
+      "entropy of NIST",
+      "reaction enthalpy 1 kJ/mol higher"
+    ],
+    "c3_U5000": [
+      "ratios of Eq. 10 exchanged",
+      "entropy of NIST",
+      "reaction enthalpy 1 kJ/mol higher",
+      "closed balance used for the redraw"
+    ],
+    "c3_U7000": [
+      "ratios of Eq. 10 exchanged",
+      "entropy of NIST",
+      "reaction enthalpy 1 kJ/mol higher",
+      "closed balance used for the redraw",
+      "gas heat capacity 5 % higher"
+    ],
+    "c3_energy": [
+      "ratios of Eq. 10 exchanged",
+      "entropy of NIST",
+      "reaction enthalpy 1 kJ/mol higher",
+      "closed balance used for the redraw",
+      "gas heat capacity 5 % higher"
+    ],
+    "c3_kWh": [
+      "ratios of Eq. 10 exchanged",
+      "entropy of NIST",
+      "reaction enthalpy 1 kJ/mol higher",
+      "closed balance used for the redraw",
+      "gas heat capacity 5 % higher"
+    ],
+    "c4_T5000": [
+      "ratios of Eq. 10 exchanged",
+      "entropy of NIST"
+    ],
+    "c4_T7000": [
+      "ratios of Eq. 10 exchanged",
+      "entropy of NIST",
+      "closed balance used for the redraw"
+    ],
+    "c4_V5000": [
+      "ratios of Eq. 10 exchanged",
+      "entropy of NIST",
+      "reaction enthalpy 1 kJ/mol higher"
+    ],
+    "c4_V7000": [
+      "ratios of Eq. 10 exchanged",
+      "entropy of NIST",
+      "reaction enthalpy 1 kJ/mol higher",
+      "closed balance used for the redraw"
+    ],
+    "c4_j5000": [
+      "ratios of Eq. 10 exchanged",
+      "entropy of NIST"
+    ],
+    "c4_j7000": [
+      "ratios of Eq. 10 exchanged",
+      "entropy of NIST"
+    ],
+    "heat_left_out": [
+      "ratios of Eq. 10 exchanged",
+      "entropy of NIST",
+      "closed balance used for the redraw",
+      "gas heat capacity 5 % higher"
+    ],
+    "heat_left_out_fresh": [
+      "ratios of Eq. 10 exchanged",
+      "entropy of NIST",
+      "closed balance used for the redraw",
+      "gas heat capacity 5 % higher"
+    ],
+    "slope_model": [
+      "ratios of Eq. 10 exchanged",
+      "entropy of NIST",
+      "closed balance used for the redraw",
+      "gas heat capacity 5 % higher"
+    ],
+    "slope_drawn": [
+      "drawn line of Fig. 8 read 10 mV high"
+    ],
+    "slope_closed": [
+      "gas heat capacity 5 % higher"
+    ],
+    "reuse_M": [
+      "ratios of Eq. 10 exchanged"
+    ],
+    "reuse_rule": [
+      "ratios of Eq. 10 exchanged",
+      "hand rule with theta = 1"
+    ],
+    "reuse_current": [
+      "ratios of Eq. 10 exchanged"
+    ],
+    "c6_most_stack": [
+      "heat loss of 100 W/(m2 K)",
+      "exponentials frozen in all cases"
+    ],
+    "c6_held": [
+      "activity 0.9 instead of 0.5"
+    ],
+    "c6_least_outlet": [
+      "heat loss of 100 W/(m2 K)",
+      "activity 0.9 instead of 0.5"
+    ],
+    "c6_stack": [
+      "entropy of NIST",
+      "gas heat capacity 5 % higher",
+      "heat loss of 100 W/(m2 K)",
+      "activity 0.9 instead of 0.5",
+      "exponentials frozen in all cases"
+    ],
+    "c6_stack_closed": [
+      "entropy of NIST",
+      "gas heat capacity 5 % higher",
+      "heat loss of 100 W/(m2 K)",
+      "activity 0.9 instead of 0.5",
+      "exponentials frozen in all cases"
+    ],
+    "c6_outlet": [
+      "entropy of NIST",
+      "gas heat capacity 5 % higher",
+      "heat loss of 100 W/(m2 K)",
+      "activity 0.9 instead of 0.5",
+      "exponentials frozen in all cases"
+    ],
+    "c6_outlet_closed": [
+      "entropy of NIST",
+      "gas heat capacity 5 % higher",
+      "heat loss of 100 W/(m2 K)",
+      "activity 0.9 instead of 0.5",
+      "exponentials frozen in all cases"
+    ],
+    "c6_M": [
+      "entropy of NIST",
+      "gas heat capacity 5 % higher",
+      "heat loss of 100 W/(m2 K)",
+      "activity 0.9 instead of 0.5",
+      "exponentials frozen in all cases"
+    ],
+    "c6_M_closed": [
+      "entropy of NIST",
+      "gas heat capacity 5 % higher",
+      "heat loss of 100 W/(m2 K)",
+      "activity 0.9 instead of 0.5",
+      "exponentials frozen in all cases"
+    ],
+    "c6_held_profile": [
+      "entropy of NIST",
+      "heat loss of 100 W/(m2 K)",
+      "activity 0.9 instead of 0.5",
+      "exponentials frozen in all cases"
+    ],
+    "c7_M": [
+      "heat loss of 100 W/(m2 K)",
+      "exponentials frozen in all cases"
+    ],
+    "c7_frozen": [
+      "the frozen runs freeze the electrolyte only"
+    ],
+    "c7_frozen_all": [
+      "the frozen runs freeze the electrolyte only"
+    ],
+    "c7_frozen_stack": [
+      "entropy of NIST",
+      "gas heat capacity 5 % higher",
+      "heat loss of 100 W/(m2 K)",
+      "activity 0.9 instead of 0.5",
+      "the frozen runs freeze the electrolyte only"
+    ],
+    "c7_frozen_outlet": [
+      "entropy of NIST",
+      "gas heat capacity 5 % higher",
+      "heat loss of 100 W/(m2 K)",
+      "activity 0.9 instead of 0.5",
+      "the frozen runs freeze the electrolyte only"
+    ],
+    "c8_layers_min": [
+      "exponentials frozen in all cases"
+    ],
+    "c8_layers_max": [
+      "closed balance used for the redraw"
+    ],
+    "c8_contact": [
+      "closed balance used for the redraw",
+      "exponentials frozen in all cases"
+    ],
+    "c8_contact_closed": [
+      "exponentials frozen in all cases"
+    ],
+    "c8_use04": [
+      "closed balance used for the redraw",
+      "exponentials frozen in all cases"
+    ],
+    "c5_ratio3": [
+      "drawn line of Fig. 8 read 10 mV high"
+    ],
+    "c5_ratio6": [
+      "drawn line of Fig. 8 read 10 mV high"
+    ],
+    "c5_stack": [
+      "drawn line of Fig. 8 read 10 mV high"
+    ],
+    "c5_fig3": [
+      "Figs. 3 and 6 read at 5100 instead of 5000 A/m2"
+    ],
+    "c5_fig6": [
+      "Figs. 3 and 6 read at 5100 instead of 5000 A/m2"
+    ],
+    "c5_worst": [
+      "drawn line of Fig. 8 read 10 mV high",
+      "Figs. 3 and 6 read at 5100 instead of 5000 A/m2"
+    ],
+    "c8_count": [
+      "activity 0.9 instead of 0.5",
+      "exponentials frozen in all cases"
+    ],
+    "c8_min": [
+      "activity 0.9 instead of 0.5",
+      "exponentials frozen in all cases"
+    ],
+    "c8_max": [
+      "activity 0.9 instead of 0.5",
+      "exponentials frozen in all cases"
+    ],
+    "c8_min_closed": [
+      "activity 0.9 instead of 0.5",
+      "exponentials frozen in all cases"
+    ],
+    "c8_max_closed": [
+      "activity 0.9 instead of 0.5",
+      "exponentials frozen in all cases"
+    ],
+    "c8_profile_min": [
+      "activity 0.9 instead of 0.5",
+      "exponentials frozen in all cases"
+    ],
+    "c8_profile_max": [
+      "activity 0.9 instead of 0.5",
+      "exponentials frozen in all cases"
+    ],
+    "c8_least_outlet": [
+      "activity 0.9 instead of 0.5",
+      "exponentials frozen in all cases"
+    ],
+    "c8_stack_max": [
+      "activity 0.9 instead of 0.5",
+      "exponentials frozen in all cases"
+    ],
+    "c9_rule_min": [
+      "exponentials frozen in all cases",
+      "hand rule with theta = 1"
+    ],
+    "c9_rule_max": [
+      "exponentials frozen in all cases",
+      "hand rule with theta = 1"
+    ],
+    "c9_mean_min": [
+      "exponentials frozen in all cases",
+      "hand rule with theta = 1"
+    ],
+    "c9_mean_max": [
+      "exponentials frozen in all cases",
+      "hand rule with theta = 1"
+    ],
+    "c9_corner_min": [
+      "activity 0.9 instead of 0.5",
+      "exponentials frozen in all cases",
+      "hand rule with theta = 1"
+    ],
+    "c9_corner_max": [
+      "activity 0.9 instead of 0.5",
+      "exponentials frozen in all cases",
+      "hand rule with theta = 1"
+    ],
+    "c11_h": [
+      "heat lost on both faces of the interconnect"
+    ],
+    "c11_air": [
+      "heat capacity of the sweep air halved"
+    ],
+    "c11_M_low": [
+      "furnace loss left out"
+    ],
+    "c11_h_low": [
+      "furnace loss left out"
+    ],
+    "c11_h_high": [
+      "furnace loss left out"
+    ],
+    "c11_M_high": [
+      "activity 0.9 instead of 0.5",
+      "heat lost on both faces of the interconnect",
+      "furnace loss left out"
+    ],
+    "c17_gap": [
+      "aged stack compared at constant current",
+      "steam feed kept instead of the steam use"
+    ],
+    "c17_stack": [
+      "activity 0.9 instead of 0.5",
+      "aged stack compared at constant current",
+      "steam feed kept instead of the steam use"
+    ],
+    "c17_stack_closed": [
+      "activity 0.9 instead of 0.5",
+      "aged stack compared at constant current",
+      "steam feed kept instead of the steam use"
+    ],
+    "c17_held": [
+      "activity 0.9 instead of 0.5",
+      "steam use 0.6 instead of 0.8",
+      "steam feed kept instead of the steam use"
+    ],
+    "c17_current": [
+      "activity 0.9 instead of 0.5",
+      "aged stack compared at constant current",
+      "steam feed kept instead of the steam use"
+    ],
+    "c17_feed": [
+      "activity 0.9 instead of 0.5",
+      "steam use 0.6 instead of 0.8",
+      "aged stack compared at constant current"
+    ],
+    "c19_min": [
+      "activity 0.9 instead of 0.5",
+      "exponentials frozen in all cases",
+      "no temperature correction"
+    ],
+    "c19_max": [
+      "activity 0.9 instead of 0.5",
+      "exponentials frozen in all cases",
+      "no temperature correction"
+    ],
+    "c20_min": [
+      "activity 0.9 instead of 0.5",
+      "exponentials frozen in all cases",
+      "no temperature correction"
+    ],
+    "c20_max": [
+      "activity 0.9 instead of 0.5",
+      "exponentials frozen in all cases",
+      "no temperature correction"
+    ],
+    "c12_cold": [
+      "exponentials frozen in all cases",
+      "steam use 0.6 instead of 0.8"
+    ],
+    "c12_hot": [
+      "exponentials frozen in all cases",
+      "steam use 0.6 instead of 0.8"
+    ],
+    "c12_fall": [
+      "exponentials frozen in all cases"
+    ],
+    "c18_min": [
+      "steam use 0.6 instead of 0.8"
+    ],
+    "c18_max": [
+      "steam use 0.6 instead of 0.8"
+    ],
+    "r_nist_M": [
+      "steam use 0.6 instead of 0.8"
+    ],
+    "r_nist_stack": [
+      "steam use 0.6 instead of 0.8"
+    ],
+    "r_nist_outlet": [
+      "steam use 0.6 instead of 0.8"
+    ],
+    "r_stack_min": [
+      "steam use 0.6 instead of 0.8"
+    ],
+    "r_stack_max": [
+      "steam use 0.6 instead of 0.8"
+    ],
+    "r_outlet_min": [
+      "steam use 0.6 instead of 0.8"
+    ],
+    "r_outlet_max": [
+      "steam use 0.6 instead of 0.8"
+    ],
+    "r_M_min": [
+      "steam use 0.6 instead of 0.8"
+    ],
+    "r_M_max": [
+      "steam use 0.6 instead of 0.8"
+    ],
+    "c9_closed_dev": [
+      "hand rule with theta = 1"
+    ],
+    "c9_paper_dev": [
+      "hand rule with theta = 1"
+    ],
+    "c9_beta": [
+      "steam use 0.6 instead of 0.8"
+    ],
+    "c9_kappa": [
+      "steam use 0.6 instead of 0.8",
+      "kappa without the oxygen"
+    ],
+    "c9_kappa_own": [
+      "steam use 0.6 instead of 0.8",
+      "small ageing taken as 0.5 instead of 0.98"
+    ],
+    "c9_rule": [
+      "steam use 0.6 instead of 0.8",
+      "hand rule with theta = 1",
+      "kappa without the oxygen"
+    ],
+    "c9_rule_own": [
+      "steam use 0.6 instead of 0.8",
+      "hand rule with theta = 1",
+      "small ageing taken as 0.5 instead of 0.98"
+    ],
+    "c9_printed": [
+      "steam use 0.6 instead of 0.8",
+      "hand rule with theta = 1",
+      "kappa without the oxygen"
+    ],
+    "c9_miss_min": [
+      "hand rule with theta = 1",
+      "kappa without the oxygen"
+    ],
+    "c9_miss_max": [
+      "steam use 0.6 instead of 0.8",
+      "hand rule with theta = 1",
+      "kappa without the oxygen"
+    ],
+    "c9_theta_min": [
+      "steam use 0.6 instead of 0.8",
+      "small ageing taken as 0.5 instead of 0.98"
+    ],
+    "c9_theta_max": [
+      "small ageing taken as 0.5 instead of 0.98"
+    ],
+    "c9_full_worst": [
+      "steam use 0.6 instead of 0.8",
+      "hand rule with theta = 1",
+      "small ageing taken as 0.5 instead of 0.98"
+    ],
+    "c10_gap": [
+      "kappa without the oxygen"
+    ],
+    "c13_low": [
+      "resistance constant in temperature"
+    ],
+    "c13_high": [
+      "resistance at 850 C taken from the fuel cell column"
+    ],
+    "c13_M": [
+      "resistance constant in temperature",
+      "resistance at 850 C taken from the fuel cell column"
+    ],
+    "c14_min": [
+      "gas means instead of downstream values (second order)"
+    ],
+    "c14_max": [
+      "gas means instead of downstream values (second order)"
+    ],
+    "c14_err_min": [
+      "gas means instead of downstream values (second order)",
+      "one molar mean heat capacity in the pymrm route only"
+    ],
+    "c14_err_max": [
+      "gas means instead of downstream values (second order)"
+    ],
+    "c14_floor": [
+      "gas means instead of downstream values (second order)"
+    ],
+    "c15_U": [
+      "one molar mean heat capacity in the pymrm route only"
+    ],
+    "c15_T": [
+      "one molar mean heat capacity in the pymrm route only"
+    ],
+    "c15_held": [
+      "gas means instead of downstream values (second order)",
+      "held cell solved 1 K warmer than its quadrature"
+    ],
+    "jac_error": [
+      "Jacobian 0.1 % too large"
+    ],
+    "c16_restarts": [
+      "starting guess 600 K too cold"
+    ]
+  },
+  "rows": {
+    "defined": 31,
+    "recorded": 31
+  }
+}

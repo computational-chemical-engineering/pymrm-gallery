@@ -1,0 +1,4 @@
+gas,T_C,asr_exp_electrolysis_ohm_cm2,asr_exp_fuel_cell_ohm_cm2,asr_num_electrolysis_ohm_cm2,asr_num_fuel_cell_ohm_cm2
+50% H2O + 50% H2,750,0.55,0.41,0.548,0.4
+50% H2O + 50% H2,850,0.26,0.16,0.28,0.186
+70% H2O + 30% H2,950,0.17,,0.159,

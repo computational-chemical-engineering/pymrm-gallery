@@ -1,0 +1,42 @@
+dataset_id: check-values
+title: Independent check values for the page's functions (thermochemistry, points of Figs. 3 and 4, held cells, insulated
+  cells, hand rule)
+status: complete
+source:
+  authors:
+  - Udagawa, J.
+  - Aguiar, P.
+  - Brandon, N. P.
+  year: 2007
+  title: 'Hydrogen production through steam electrolysis: Model-based steady state performance of a cathode-supported intermediate
+    temperature solid oxide electrolysis cell'
+  container: Journal of Power Sources 166, 127-136
+  doi: 10.1016/j.jpowsour.2006.12.081
+  access: The equations are those of the paper (Eqs. 1-25, pp. 130-132) with Tables 2 and 3; the closed heat balance, the
+    heat loss and the hand rule are the page's own. The values are computed from these equations by a second route, not
+    read from the paper.
+  licence: computed values (no text, figure or page image reproduced)
+acquisition:
+  method: computed by a second route, not by the page
+  resolution: 12 significant digits; each row's rtol is the agreement the page must reach
+  operator: 'Claude Opus 5.6 (assisted): the plan agent''s script j326_check_values.py (numpy; scipy.integrate.solve_bvp
+    for the held and the insulated cells with the voltage and the two flow averages as free parameters; closed forms for
+    the rest; no pymrm, no page code), 2026-12-25'
+  date: '2026-12-25'
+  estimated_error: none beyond floating point for the closed forms; solve_bvp tolerance 1e-9 (held cells) and 1e-7 (insulated
+    cells)
+conditions: 'Tables 2 and 3: 5000 A/m2 unless the row says 7000, 1023 K inlet, 10/90 hydrogen and steam, 80 % steam use,
+  entropy of reaction NIST + 4.0 J/(mol K) unless the row says nist; "aged" is half the activity of both electrodes, "Rel2"
+  twice the electrolyte resistance, "h10" a heat loss of 10 W/(m2 K).'
+notes: 72 rows; the script's output, unchanged. The closed-form rows guard the transcription only; the rows of the cells
+  are an independent route.
+columns:
+- name: name
+  unit: '-'
+  description: quantity; units SI, temperature differences to 1023 K in K
+- name: value
+  unit: '-'
+  description: value computed by the second route
+- name: rtol
+  unit: '-'
+  description: relative tolerance the page must meet

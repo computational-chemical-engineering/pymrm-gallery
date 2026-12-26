@@ -1,0 +1,55 @@
+dataset_id: menon2014-table4
+title: Area-specific resistance of a Ni/YSZ-supported cell measured by Jensen et al. (2007), as printed by Menon et al.
+  (2014), Table 4
+status: complete
+provenance_tier:
+  tier: 2
+  note: Printed table; the experiment columns are second hand (Jensen et al. 2007, not read).
+source:
+  authors:
+  - Menon, V.
+  - Janardhanan, V. M.
+  - Deutschmann, O.
+  year: 2014
+  title: A mathematical model to analyze solid oxide electrolyzer cells (SOECs) for hydrogen production
+  container: Chemical Engineering Science 110, 83-93
+  doi: 10.1016/j.ces.2013.10.025
+  access: Publisher PDF held outside the repository (Zotero library), lawful access. No PDF and no page image is stored
+    in this repository.
+  licence: all rights reserved (facts extracted; no figure or page image is reproduced)
+  origin: Jensen, S. H., Larsen, P. H. and Mogensen, M. (2007) Hydrogen and synthetic fuel production from renewable energy
+    sources. Int. J. Hydrogen Energy 32, 3253-3257. NOT READ; cited by Menon et al.
+acquisition:
+  method: table
+  figure: Table 4, journal page 88 (PDF p. 6)
+  tool: read from the page image at 300 ppi
+  procedure: typed as printed
+  operator: Claude Opus 5.6 (assisted)
+  date: '2026-12-25'
+  estimated_error: rounding of the printed digits (0.005 ohm cm2)
+  completeness: whole table; the current density of the evaluation is not printed
+  resolution: as printed, two or three digits
+conditions: Button cell; Menon et al. (p. 87) state air at the oxygen electrode for the 50/50 gas. The columns exp are MEASURED,
+  the columns num are the simulation of Menon et al.
+columns:
+- name: gas
+  unit: '-'
+  description: gas at the hydrogen electrode
+- name: T_C
+  unit: C
+  description: temperature
+- name: asr_exp_electrolysis_ohm_cm2
+  unit: ohm cm2
+  description: measured, electrolysis mode
+- name: asr_exp_fuel_cell_ohm_cm2
+  unit: ohm cm2
+  description: measured, fuel cell mode
+- name: asr_num_electrolysis_ohm_cm2
+  unit: ohm cm2
+  description: simulated, electrolysis mode
+- name: asr_num_fuel_cell_ohm_cm2
+  unit: ohm cm2
+  description: simulated, fuel cell mode
+use: the two measured values in electrolysis mode at 750 and 850 C are the input of an estimate (R4); they test nothing
+redistribution_basis: Numerical values are facts, not protected by copyright (Feist, 1991); extraction for scientific research
+  is covered by Art. 15n Auteurswet (DSM Art. 3). No figure, table image or page image is reproduced.
