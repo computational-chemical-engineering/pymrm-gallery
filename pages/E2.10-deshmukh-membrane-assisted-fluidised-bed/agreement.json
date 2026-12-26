@@ -257,6 +257,24 @@
       "value": -3.0608109497691216,
       "rtol": 0.0001
     },
+    "one_mass": {
+      "kind": "value",
+      "value": 0.14015659550234408,
+      "rtol": 0.0001,
+      "note": "catalyst mass without bubbles over that of the test condition, unstaged conversion 84 %"
+    },
+    "one_n2_full": {
+      "kind": "value",
+      "value": -0.15362121110873428,
+      "rtol": 0.0001,
+      "note": "points of yield, one phase, nitrogen, full catalyst mass"
+    },
+    "one_air_full": {
+      "kind": "value",
+      "value": -19.219986067295856,
+      "rtol": 0.0001,
+      "note": "points of yield, one phase, air, full catalyst mass"
+    },
     "split_place_min": {
       "kind": "value",
       "value": -2.525464895312652,
@@ -523,6 +541,18 @@
       "kind": "value",
       "value": 2.710000000000008,
       "rtol": 1e-06
+    },
+    "t2_below_min": {
+      "kind": "value",
+      "value": 0.8900000000000006,
+      "rtol": 1e-06,
+      "note": "DIGITISED unstaged yield of Fig. 5c minus the yields of Table 2, smallest of seven"
+    },
+    "t2_below_max": {
+      "kind": "value",
+      "value": 1.8599999999999994,
+      "rtol": 1e-06,
+      "note": "DIGITISED the same, largest"
     },
     "c16_spread": {
       "kind": "bound",
@@ -1244,6 +1274,15 @@
     "one_no_use": [
       "one phase with 20 % more catalyst"
     ],
+    "one_n2_full": [
+      "one phase with 0.2 of the catalyst mass of the test condition instead of the full mass"
+    ],
+    "one_air_full": [
+      "one phase with 0.2 of the catalyst mass of the test condition instead of the full mass"
+    ],
+    "one_mass": [
+      "one phase: catalyst mass set for an unstaged conversion of 80 % instead of 84 %"
+    ],
     "split_place_min": [
       "sensitivity: D_g 30 % higher"
     ],
@@ -1432,6 +1471,12 @@
     "t2_spread": [
       "row 33/33/33 of Table 2 left out"
     ],
+    "t2_below_min": [
+      "unstaged yield of Fig. 5 read at 10 u_mf instead of 8"
+    ],
+    "t2_below_max": [
+      "unstaged yield of Fig. 5 read at 10 u_mf instead of 8"
+    ],
     "c16_spread": [
       "air through the bundles"
     ],
@@ -1462,7 +1507,7 @@
     ]
   },
   "rows": {
-    "defined": 47,
-    "recorded": 47
+    "defined": 50,
+    "recorded": 50
   }
 }
