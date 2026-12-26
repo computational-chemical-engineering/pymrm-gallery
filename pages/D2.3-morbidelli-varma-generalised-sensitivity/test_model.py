@@ -52,3 +52,10 @@ def test_tube_forward_equals_adjoint():
     """The pymrm tube's discrete forward and adjoint sensitivities agree."""
     q = tube_hot_spot(*T, n_z=1000)
     assert np.max(np.abs(q["fwd"] / q["adj"] - 1)) < 1e-10
+
+
+def test_ae_psi_c_nan_is_not_no_runaway():
+    """At B = 6.7, eps = 0.1 the critical psi lies above the default window (nan there)."""
+    assert np.isnan(ae_psi_c(6.7, 0.1, find_roots=find_roots))
+    wide = ae_psi_c(6.7, 0.1, find_roots=find_roots, psi_hi=5e4)
+    assert abs(wide - 100.9) < 0.1

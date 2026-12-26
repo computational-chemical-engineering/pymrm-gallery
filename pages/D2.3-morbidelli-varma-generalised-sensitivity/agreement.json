@@ -1311,9 +1311,13 @@
     },
     "r4_t4_n_within": {
       "kind": "exact",
-      "value": 28,
+      "value": 33,
       "margin": 0.04010735067263482,
       "min_margin": 0.001
+    },
+    "r4_t4_n_miss_row_a10": {
+      "kind": "exact",
+      "value": 3
     },
     "r4_t4_n_dagger": {
       "kind": "exact",
@@ -1456,6 +1460,12 @@
     "r4_t4_n_within": [
       "S* normalised by theta*, not T*",
       "every printed number one unit up in its last digit",
+      "Table 4 dagger rows scanned to psi = 0.1 only"
+    ],
+    "r4_t4_n_miss_row_a10": [
+      "S* normalised by theta*, not T*",
+      "every printed number one unit up in its last digit",
+      "double daggers read as numbers",
       "Table 4 dagger rows scanned to psi = 0.1 only"
     ],
     "r4_t4_n_dagger": [

@@ -59,7 +59,7 @@ agreement: >
   eps = 0, 15.202 <!-- claim: r4_B_spread_1pct_eps0p05 --> at eps = 0.05 and
   24.158 <!-- claim: r4_B_spread_1pct_eps0p1 --> at eps = 0.1. Adler-Enig column:
   8 <!-- claim: r3_ae_n_within --> of 11 <!-- claim: r3_ae_n_numeric --> cells; Table 4:
-  28 <!-- claim: r4_t4_n_within --> of 36 <!-- claim: r4_t4_n_numeric -->.
+  33 <!-- claim: r4_t4_n_within --> of 36 <!-- claim: r4_t4_n_numeric -->.
 
 caveats: >
   The model is pseudo-homogeneous; neither paper reports experimental data or physical
