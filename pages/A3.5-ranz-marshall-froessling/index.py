@@ -37,25 +37,25 @@
 # | `2.0` | **theoretical.** Part I derives it (eq. 7) from the conduction/diffusion field around a sphere at rest. Nothing was fitted. |
 # | `0.60` | **fitted**, to Figure 6, that is, to Table 1 (Part II, folio 173). Tables 2, 3 and 4 and the literature data of Figure 12 were compared with it afterwards. |
 # | `1/2` | **assumed.** Froessling's boundary-layer form, carried over. Table 1's heat-transfer runs support it: released with the intercept held at 2.0, it comes out at 0.4933 ± 0.0079. |
-# | `1/3` | **assumed.** Same, and not tested here: Tables 1–3 are all heat transfer in air; Table 4 changes the Schmidt number, but the papers print no diffusivity for benzene. Part II tests it graphically in Figure 12, which this page does not digitise. |
+# | `1/3` | **assumed.** Same, and not tested here: Tables 1–3 are all heat transfer in air; Table 4 changes the Schmidt number, but the papers print no diffusivity for benzene. Part II's own tests are graphical and are not digitised here: Figure 10 sets the benzene runs beside the line for water drops, and folio 174 calls the agreement "excellent"; Figure 12 adds Kramers's spheres in oil and in water. |
 #
 # So the rms of the correlation against Table 1 is a goodness of fit, and its rms
 # against Tables 2 and 3 is a test. This page keeps the four constants and the two
 # kinds of comparison apart, and asks what the data can decide.
 #
-# **What comes out.** **Ranz and Marshall fitted the 0.60 to one table only, runs on
+# **What comes out.** Ranz and Marshall fitted the 0.60 to one table only, runs on
 # water drops of about 1 mm in room-temperature air at $N_{Re}$ up to 195, and took
-# the 2.0 from theory. On the hot-air runs of Tables 2 and 3, which were not in the
-# fit, the correlation is on average 6.8 ± 1.3 % and 6.4 ± 3.2 % high (standard errors),
-# but the first figure falls to 1.8 ± 1.2 % with half of the sensible-heat correction, the
-# part that the authors say was realized. A straight line in
+# the 2.0 from theory. **On the hot-air runs of Tables 2 and 3, which were not in the
+# fit, the correlation is on average 6.8 ± 1.3 % and 6.4 ± 3.2 % high (standard errors)**;
+# the first figure falls to 3.4 ± 1.2 % if only half of the sensible-heat correction is
+# made, in Table 1 as well as in Table 2. A straight line in
 # $N_{Re}^{1/2}$ through the fitted table's heat-transfer runs extrapolates to
 # 2.06 ± 0.11 at rest, as theory says, but through its mass-transfer runs it
 # extrapolates to 1.73 ± 0.19 (95 % intervals). That deficit rests on the exponent
 # 1/2: with the exponent free the intercept is 1.68 ± 0.86, which does not exclude
 # 2.0. The benzene runs of Table 4 are curved on this axis, so their intercept,
 # 2.05 ± 0.27 with the exponent fixed and 0.73 ± 0.75 with it free, is no evidence
-# for 2.0.**
+# for 2.0.
 #
 # Table 2's hot-air runs, extrapolated along the same straight line, give
 # 1.41 ± 0.28 (heat) and 1.57 ± 0.33 (mass; standard errors), too uncertain to decide.
@@ -89,10 +89,12 @@
 #   coefficient 0.60. $N_{Nu}'\propto 1/D_v$, so a wrong $D_v$ shifts every run alike.
 #   The ratio of the apparent $N_{Nu}$ to $N_{Nu}'$ is 1.042 above $N_{Re}=100$ and
 #   1.102 in the runs below 20, where eqs. (21) and (22) ask for a ratio that rises
-#   slightly with $N_{Re}$ (it is 1.2458 in still air). Dividing $D_v$ by the 1.155 that
-#   the intercept asks for puts the runs above $N_{Re}=100$ 13.2 % over eq. (22). The
-#   deficit is not confined to the slow runs either: without the runs below $N_{Re}=20$
-#   the line still extrapolates to 1.72 ± 0.29 (95 % interval). The water runs are
+#   slightly with $N_{Re}$ (it is 1.2458 in still air). The authors found the opposite of that rise in
+#   their drop temperatures, "although the trend was slight" (folio 175). Dividing $D_v$ by the 1.155 that
+#   the intercept asks for puts the runs above $N_{Re}=100$ 13.2 % over eq. (22). Without
+#   the runs below $N_{Re}=20$ the line still extrapolates to 1.72 ± 0.29 (95 % interval);
+#   that interval reaches 2.0, so this does not settle whether the slow runs explain the
+#   deficit. The water runs are
 #   steeper than eq. (22) over the whole range, so the authors' causes (3) and (4),
 #   which act at low air rates, do not explain it alone.
 #
@@ -221,9 +223,11 @@
 # thermal diffusion or Dufour effect ("negligible in this study").
 #
 # **Ours.** Nothing added. Every transfer number used here is the paper's own
-# $N_{Nu}$, $N_{Nu}'$ and $N_{Re}$ column; no property of air, water or benzene is
-# imported from outside the two papers, and the one Prandtl number that appears is
-# back-calculated from the paper's own eq. (24). The pymrm sections use a unit
+# $N_{Nu}$, $N_{Nu}'$ and $N_{Re}$ column; no fit or score uses a property of air, water
+# or benzene from outside the two papers, and the one Prandtl number that appears is
+# back-calculated from the paper's own eq. (24). The one outside property is the
+# saturation pressure of water (an Antoine fit), which gives the surface vapour fractions
+# printed for Tables 1 and 3. The pymrm sections use a unit
 # diffusivity and a unit sphere, because both answers are dimensionless.
 #
 # **What is out of scope, and why.** Figures 5 (transport properties), 12 (the
@@ -233,14 +237,18 @@
 # number on this page comes from one. Figure 12 is *named* twice below, once for what
 # its printed legend lists and once for the sentence on folio 174 that comments on it;
 # that is reading type, not reading a curve, and nothing numerical follows from it.
-# Three consequences are stated rather than worked around: the
+# Three limits are stated rather than worked around: the
 # free-convection exponent $1/4$ of eqs. (10) and (11) is **never exercised on this
 # page**, because the only zero-Reynolds datum in any table is the single still-air
-# row; Table 6's calculated evaporation rates cannot be reproduced, because
-# they need the vapour-pressure curve of Figure 14; and the paper's own test of the
+# row; Table 6 (ammonium nitrate drops at $N_{Re}$ = 66.6) is not used, its calculated
+# rates being "based on Equation (21), corrected for sensible heat and for the reduced
+# vapor pressure of a saturated solution" (folio 176), with the drop temperature printed
+# beside them, and the printed calculated and measured rates differ by a few per cent at
+# most; and the paper's own test of the
 # Prandtl exponent, which lives entirely in Figure 12, is neither reproduced nor
-# contradicted here. Table 5 (drop temperature
-# against Reynolds number) is not used either: it carries no transfer coefficient.
+# contradicted here. Table 5 (drop temperature against Reynolds number) is not used
+# either. It prints no transfer coefficient, but the authors read the trend of the
+# heat-to-mass ratio from it (folio 175).
 
 # %% [markdown]
 # ## The data
@@ -519,9 +527,10 @@ def reynolds(D, P, w=None, band=1.05):
                re_band_holds_045_and_055=bool(lo < 0.45 and hi > 0.55),
                _band_margin=float(min(0.45 - lo, hi - 0.55)) if np.isfinite(lo) else np.nan)
     # every row's N_Re re-evaluated at the free stream instead of at T_ref(w)
+    # (rho/mu ~ P T^n, so N_Re at the free stream is N_Re at T_ref times (T_air/T_ref)^n)
     ratio = ((R.Ta + 273.15).to_numpy() / t_ref(R, w)) ** n_best
-    nu_now, nu_alt = nu_corr(R.Re.to_numpy(), P), nu_corr(R.Re.to_numpy() / ratio, P)
-    out.update(re_freestream_worst_Re_pct=float(100 * np.max(np.abs(1 / ratio - 1))),
+    nu_now, nu_alt = nu_corr(R.Re.to_numpy(), P), nu_corr(R.Re.to_numpy() * ratio, P)
+    out.update(re_freestream_worst_Re_pct=float(100 * np.max(np.abs(ratio - 1))),
                re_freestream_worst_Nu_pct=float(100 * np.max(np.abs(nu_alt / nu_now - 1))))
     # nine rows of Table 1 at one pressure: Re/v is nearly one number
     iso = t1f[t1f.press_mmHg == 738]
@@ -576,10 +585,10 @@ print(f"  width {A['re_reference_weight_band']:.3f}: the film rule is identified
 print(f"  a 0.55 rule lies inside the band too ({A['re_band_holds_045_and_055']}).")
 print("\n  Part I states this rule (folio 146: 'dry air at the arithmetic average")
 print("  temperature'); the printed columns confirm it, and it matters downstream.")
-print("  Re-evaluating every row's Reynolds number at the free stream instead of")
-print(f"  the film shifts it by up to {A['re_freestream_worst_Re_pct']:.1f} %, and the N_Nu "
-      f"that eq. (24)")
-print(f"  then predicts by up to {A['re_freestream_worst_Nu_pct']:.1f} %. See Reuse.")
+print("  Evaluating every row's Reynolds number at the free stream instead of the")
+print(f"  film lowers it by up to {A['re_freestream_worst_Re_pct']:.1f} % in Tables 1, 2 and 4, and the")
+print(f"  N_Nu that eq. (24) predicts by up to {A['re_freestream_worst_Nu_pct']:.1f} %. "
+      f"Table 3 is treated below. See Reuse.")
 _r = RE["_r_best"]
 for tab in (1, 2, 4):
     sel = (R_ALL.tab == tab).to_numpy()
@@ -657,8 +666,8 @@ print(f"  So the still-air run follows the rule of Part I as well.")
 # computed by the rule the text states.
 #
 # The rule carries into any reuse of the correlation: evaluating $N_{Re}$ at the free
-# stream instead of the film would move it by up to 15.5 % on these very rows, and
-# the $N_{Nu}$ that eq. (24) then predicts by up to 5.4 %.
+# stream instead of the film would lower it by up to 13.5 % on these very rows, and
+# the $N_{Nu}$ that eq. (24) then predicts by up to 5.0 %.
 #
 # The identification has a width and the page states it: the band of $w$ within 5 % of
 # the best residual, between the two roots of rms$(w) = 1.05\,$rms$(w^*)$, is 0.178
@@ -704,6 +713,22 @@ def t3_rms(w, D, P, R, y):
     return rms_pct(t3_abscissa(w, D, P, R, y), D["t3"].Re_half_Pr_third.to_numpy())
 
 
+def t3_free_stream(w, D, P, R, y):
+    """Table 3's N_Re and eq. (24)'s N_Nu evaluated at the free-stream temperature instead
+    of T_ref(w): the largest change over the nine rows, in per cent. Table 3 prints no
+    Reynolds column, so its N_Re comes from the law refitted at this w."""
+    d3 = D["t3"]
+    c = np.polyfit(np.log(t_ref(R, w)), y, 1)
+    F = pd.DataFrame({"Ta": d3.air_temp_C, "Td": d3.drop_temp_C})
+    scale = np.exp(c[1]) * d3.D_p_corresponding_cm.to_numpy() * d3.air_vel_cm_s.to_numpy() \
+        * P["table3_pressure_mmHg"]
+    re_now = scale * t_ref(F, w) ** c[0]
+    re_alt = scale * (F.Ta.to_numpy() + 273.15) ** c[0]
+    return {"t3_freestream_worst_Re_pct": float(100 * np.max(np.abs(re_alt / re_now - 1))),
+            "t3_freestream_worst_Nu_pct": float(100 * np.max(np.abs(
+                nu_corr(re_alt, P) / nu_corr(re_now, P) - 1)))}
+
+
 W_SCAN = np.linspace(0.0, 1.0, 101)
 
 
@@ -721,7 +746,9 @@ def table3_heldout(D, P, w, R, y):
                                      options={"xatol": 1e-10}).x)
     T_fit = t_ref(R, w)
     T_t3 = t_ref(pd.DataFrame({"Ta": D["t3"].air_temp_C, "Td": D["t3"].drop_temp_C}), w)
-    return {"t3_heldout_rms_pct": t3_rms(w, D, P, R, y) if np.isfinite(w) else np.nan,
+    fs = t3_free_stream(w, D, P, R, y) if np.isfinite(w) else {
+        "t3_freestream_worst_Re_pct": np.nan, "t3_freestream_worst_Nu_pct": np.nan}
+    return {**fs, "t3_heldout_rms_pct": t3_rms(w, D, P, R, y) if np.isfinite(w) else np.nan,
             "t3_extrapolation_K": float(T_t3.max() - T_fit.max()), "_T": (T_fit, T_t3),
             "t3_heldout_rms_pct_free_stream": t3_rms(0.0, D, P, R, y),
             "t3_heldout_rms_pct_drop_surface": t3_rms(1.0, D, P, R, y),
@@ -736,7 +763,10 @@ print(f"reference temperatures the law was FITTED on : "
 print(f"reference temperatures Table 3 asks it about : "
       f"{T_t3.min():.1f} - {T_t3.max():.1f} K  ({len(t3)} rows, NONE in the fit)")
 print(f"  the two ranges overlap: {T_t3.min() <= T_fit.max()}; the extrapolation reaches "
-      f"{A['t3_extrapolation_K']:.0f} K beyond the fit.\n")
+      f"{A['t3_extrapolation_K']:.0f} K beyond the fit.")
+print(f"  Evaluated at the free stream instead of the film, Table 3's N_Re (from the same law) "
+      f"is lower by up to {A['t3_freestream_worst_Re_pct']:.1f} % and eq. (24)'s N_Nu by up to "
+      f"{A['t3_freestream_worst_Nu_pct']:.1f} %.\n")
 
 X3p = t3.Re_half_Pr_third.to_numpy()
 print(f"  {'w':>6}{'reference temperature':>24}{'Table 3 abscissa rms':>22}{'worst':>10}")
@@ -926,13 +956,17 @@ print(f"  their own free line in N_Re^(1/2): intercept {A['t2_heat_intercept_fre
 # $N_{Pr}$, $N_{Sc}$, and $N_{Re}$". That test is **graphical**, it lives in a figure
 # this page deliberately does not digitise, and so it is neither reproduced nor
 # contradicted here. The honest statement is: *untested by anything transcribed on
-# this page; tested graphically in the paper's own Figure 12.*
+# this page; tested graphically in the paper's own Figures 10 and 12.*
 #
 # And the fit is worth something: 1.72 % rms against a best null of
 # 39.8 %. On Table 2, nine runs in 66 to 90 °C air that were not in the fit, eq. (24)
 # gives 7.8 % rms and is 6.8 % ± 1.3 % high on average. The corrected column takes off
-# a sensible-heat correction, and Part I (folio 146) says that about half of that
-# correction was realized. With half of it the bias is 1.8 % ± 1.2 %. The mass-transfer
+# a sensible-heat correction. Part I (folio 146) calls it "excessive (about half of it was
+# actually realized)" and says that only it was made for the points on the correlation
+# curve, "the errors in this procedure tending to cancel one another". With half of it in
+# Tables 1 and 2, and the coefficient refitted, the bias is 3.4 % ± 1.2 %. (With half of
+# it in Table 2 only it is 1.8 % ± 1.2 %, but that changes one side of the comparison:
+# the 0.60 was fitted to Table 1 with the whole correction.) The mass-transfer
 # column needs no such correction; eq. (22) is 6.7 % ± 1.6 % high on it.
 #
 # ### Mass transfer: where the intercept stops working
@@ -1283,9 +1317,10 @@ print(f"  extrapolation to N_Re = 0, so the water deficit is {abs(A['mass_interc
 # (22) misses the water runs by 11.6 % rms instead of 2.4 %, and the runs above
 # $N_{Re}=100$ lie 13.2 % over it (eqs. (21) and (22) ask for a ratio that rises slightly
 # with $N_{Re}$, not one that is constant). **So one factor on the diffusivity does not
-# explain the deficit, if heat and mass share the coefficient 0.60.** The slow runs alone
-# do not explain it either: without the runs below $N_{Re}=20$ the intercept is still
-# 1.72 ± 0.29 (95 % interval). Two of the authors' other causes, water vapour from the
+# explain the deficit, if heat and mass share the coefficient 0.60.** Without the runs
+# below $N_{Re}=20$ the intercept is still 1.72 ± 0.29 (95 % interval); that interval
+# reaches 2.0, so this comparison does not settle whether the slow runs explain the
+# deficit. Two of the authors' other causes, water vapour from the
 # room air in the jet and free convection, act at low air rates, so they are not enough
 # by themselves. The tables do not settle the cause.
 #
@@ -1420,6 +1455,13 @@ def hot_air_tests(D, P, antoine=None):
     Re2 = d2.Re.to_numpy(float)
     half = (d2.Nu_apparent - 0.5 * (d2.Nu_apparent - d2.Nu_corrected)).to_numpy(float)
     dev_half = pct(nu_corr(Re2, P), half)
+    # half of the correction in Table 1 too, with the slope refitted there at the
+    # intercept 2.0 (the same fit as heat()'s b_fixed), then scored on Table 2's half
+    _, t1f, _, _ = split(D, P["exponent_Re"])
+    sq1 = t1f.sqRe.to_numpy()
+    nu1_half = (t1f.Nu_apparent - 0.5 * (t1f.Nu_apparent - t1f.Nu_corrected)).to_numpy(float)
+    slope_half = float(np.sum(sq1 * (nu1_half - P["correlation_intercept"])) / np.sum(sq1 ** 2))
+    dev_half_both = pct(P["correlation_intercept"] + slope_half * Re2 ** P["exponent_Re"], half)
     A2, Kc, m = P["correlation_intercept"], P["correlation_coefficient_K"], P["exponent_Pr_Sc"]
     sc = diffusivity_factor(D, P)["sc_water_from_tables"]
     dev_mass = pct(A2 + Kc * sc ** m * Re2 ** P["exponent_Re"], d2.Nu_prime.to_numpy(float))
@@ -1428,6 +1470,8 @@ def hot_air_tests(D, P, antoine=None):
     y3 = 100.0 * psat_water_mmHg(d3.drop_temp_C, antoine) / P["table3_pressure_mmHg"]
     se = lambda v: float(np.std(v, ddof=1) / np.sqrt(len(v)))
     return {"t2_bias_half_corr_pct": float(np.mean(dev_half)), "t2_bias_half_corr_se_pct": se(dev_half),
+            "t2_bias_half_both_pct": float(np.mean(dev_half_both)),
+            "t2_bias_half_both_se_pct": se(dev_half_both),
             "t2_mass_eq22_bias_pct": float(np.mean(dev_mass)), "t2_mass_eq22_bias_se_pct": se(dev_mass),
             "t1_surface_vapour_max_pct": float(y1.max()),
             "t3_surface_vapour_min_pct": float(y3.min()), "t3_surface_vapour_max_pct": float(y3.max()),
@@ -1441,8 +1485,10 @@ A.update(HA)
 print("Table 2 against eq. (24) and eq. (22), mean bias +- standard error of the mean:")
 print(f"  heat, printed corrected column      : {A['t2_heat_eq24_bias_pct']:+.2f} +- "
       f"{A['t2_heat_eq24_bias_se_pct']:.2f} %")
-print(f"  heat, half of the sensible-heat correction: {A['t2_bias_half_corr_pct']:+.2f} +- "
+print(f"  heat, half of the correction in Table 2 only: {A['t2_bias_half_corr_pct']:+.2f} +- "
       f"{A['t2_bias_half_corr_se_pct']:.2f} %")
+print(f"  heat, half of the correction in Tables 1 and 2, slope refitted on Table 1: "
+      f"{A['t2_bias_half_both_pct']:+.2f} +- {A['t2_bias_half_both_se_pct']:.2f} %")
 print(f"  mass, N_Nu' with N_Sc = {A['sc_water_from_tables']:.3f}: {A['t2_mass_eq22_bias_pct']:+.2f} +- "
       f"{A['t2_mass_eq22_bias_se_pct']:.2f} %")
 print(f"water vapour at the drop surface (saturation pressure at the printed drop temperature): "
@@ -1916,6 +1962,7 @@ for k in ("pr_air_implied_by_eq24",
           "test80_printed_vs_recomputed_rel",
           "t1_mass_intercept_fast", "t1_mass_intercept_fast_ci95",
           "t2_bias_half_corr_pct", "t2_bias_half_corr_se_pct",
+          "t2_bias_half_both_pct", "t2_bias_half_both_se_pct",
           "t2_mass_eq22_bias_pct", "t2_mass_eq22_bias_se_pct",
           "t1_surface_vapour_max_pct", "t3_surface_vapour_min_pct", "t3_surface_vapour_max_pct",
           "t3_drop_temp_min_C", "t3_drop_temp_max_C"):
@@ -1932,6 +1979,7 @@ for k in ("t1_heat_intercept_freeexp", "t1_heat_intercept_freeexp_ci95",
           "t1_heat_Re_exponent_fitted", "t1_heat_Re_exponent_se",
           "re_reference_temperature_weight", "re_law_T_exponent", "re_law_resid_max_pct",
           "re_freestream_worst_Re_pct", "re_freestream_worst_Nu_pct",
+          "t3_freestream_worst_Re_pct", "t3_freestream_worst_Nu_pct",
           "t1_iso_expected_spread_from_T_pct", "t3_heldout_rms_pct", "t3_heldout_w"):
     claims.value(k, A[k], rtol=SOLV)
 # the verdicts: (intercept - 2.0)/standard error, Student t under "the intercept is 2.0"
@@ -2259,7 +2307,11 @@ print(f"claims no row fails: {missing if missing else 'none'}")
 # fluid at 0 < Re < 200.** That is what the paper's own abstract claims ("a Reynolds
 # number range of 0 to 200"), and it covers Tables 1–3; note that Table 4's last
 # benzene run is printed at $N_{Re} = 220$, so the tables reach slightly past the
-# stated range. **Part I's abstract**, not Part II, says the results "could be
+# stated range. The paper adds three remarks. "Data of Kramers (17) deviate from the
+# correlation at low values of the Reynolds number because of free convection" (folio
+# 174). At 300 to 500 °C the equations "must be used with care" (folio 176); its own runs
+# stop at 221 °C. For evaporation rates it prefers the heat-transfer form, because "the
+# thermal conductivity is better known than the vapor diffusivity" (folio 176). **Part I's abstract**, not Part II, says the results "could be
 # extrapolated with remarkable accuracy five times beyond the experimental range of
 # Reynolds numbers"; Part II puts it as "remarkably accurate even when extrapolated
 # five times beyond the experimental range in which they were determined" (folio 174).
@@ -2270,27 +2322,32 @@ print(f"claims no row fails: {missing if missing else 'none'}")
 #
 # - **Evaluate the air properties at the film temperature, the mean of the air and
 #   drop temperatures.** Part I states this (folio 146), and the printed Reynolds column
-#   confirms it at $w$ = 0.4996. Using the free-stream temperature instead moves
-#   $N_{Re}$ by up to 15.5 % on the paper's own rows and the predicted $N_{Nu}$ by up to
-#   5.4 %.
+#   confirms it at $w$ = 0.4996. Using the free-stream temperature instead lowers
+#   $N_{Re}$ by up to 13.5 % and the predicted $N_{Nu}$ by up to 5.0 % in Tables 1, 2 and
+#   4, and by up to 28 % and 10 % in Table 3, where the air is at 85 to 221 °C.
 # - **The Prandtl exponent is not testable from anything transcribed here, but the
 #   paper does test it, graphically.** Tables 1–3 are all
 #   heat transfer in air; Table 4 changes the Schmidt number, but the papers print no
-#   diffusivity for benzene. So the $1/3$ cannot be identified from these rows. Figure 12 carries Kramers's steel-to-oil and
-#   steel-to-water points on the $N_{Pr}^{1/3}N_{Re}^{1/2}$ abscissa and folio 174
-#   credits the exponents on that basis. That figure is not digitised here, so if your
-#   fluid is not air the $1/3$ reaches you supported by a plot this page did not check,
-#   not by nothing; and the coefficient and the exponent are still not separable from
-#   these tables.
-# - **Expect roughly 10 % at high air temperature, on the high side.** Table 3
-#   (85–221 °C) sits 11.0 % rms from the correlation, against 1.72 % for the
-#   room-temperature runs it was fitted to; Tables 2 and 3 are both over-predicted, by
-#   6 to 7 % on average on the printed values (Table 2's heat figure depends on the
-#   sensible-heat correction).
-# - **At low Reynolds number the two forms are the same equation, and the paper's data
-#   do not confirm it to better than 25 %.** The single still-air pair has a ratio of
-#   1.2458; the authors name free convection and water vapour in the air as possible
-#   causes.
+#   diffusivity for benzene. So the $1/3$ cannot be identified from these rows. Figure 10
+#   sets the benzene runs beside the line for water drops, and folio 174 calls the
+#   agreement "excellent"; Figure 12 carries Kramers's steel-to-oil and steel-to-water
+#   points on the $N_{Pr}^{1/3}N_{Re}^{1/2}$ abscissa, and folio 174 credits the exponents
+#   on that basis. Neither figure is digitised here, so if your fluid is not air the
+#   $1/3$ reaches you supported by plots this page did not check, not by nothing; and the
+#   coefficient and the exponent are still not separable from these tables.
+# - **At high air temperature expect the correlation to be high on average, with much
+#   more scatter.** Table 3 (85–221 °C) is over-predicted by 6.4 ± 3.2 % (standard
+#   error), with an rms of 11.0 %, against 1.72 % for the room-temperature runs it was
+#   fitted to. For air near 200 °C the authors call the difference "of the order of
+#   magnitude of the error involved in obtaining the data" (folio 173). Table 2
+#   (66–90 °C) is over-predicted by 6.8 % on the printed values, a figure that depends
+#   on the sensible-heat correction.
+# - **At rest the two forms are the same equation, and the paper's one still-air pair
+#   does not confirm it to better than 25 %.** The pair has a ratio of 1.2458. The
+#   authors put the high $N_{Nu}$ down to free convection. For the low $N_{Nu}'$ they
+#   note that 2.0 would need $D_v$ = 0.204 sq.cm/sec, "a low value compared with other
+#   methods of determination" (folio 173). In the forced runs below $N_{Re}=20$ the
+#   ratio of the apparent $N_{Nu}$ to $N_{Nu}'$ is 1.102.
 # - **If you use the mass-transfer form, state the diffusivity.** $N_{Nu}'$ was reduced
 #   with the authors' own $D_v$, about 0.228 sq.cm/sec at 290 K and 741 mm Hg (inferred
 #   from 0.204 × 2/1.79), about 10 % below the International Critical Tables. With
@@ -2298,12 +2355,13 @@ print(f"claims no row fails: {missing if missing else 'none'}")
 #
 # **Do not use this page for**: free convection (the $N_{Gr}^{1/4}$ form of eqs. 10
 # and 11 is never exercised here; say so if you cite it); drops containing
-# dissolved or suspended solids (Part II's second half, whose calculated rates need
-# Figure 14); or packed beds, which is `A3.4`.
+# dissolved or suspended solids (Part II's second half, which this page does not treat);
+# or packed beds, which is `A3.4`.
 #
 # **Datasets are reusable on their own.** All five carry `columns:` blocks and
-# provenance sidecars, and all five are table transcriptions, so nothing in them
-# depends on a figure reading or on this page's argument.
+# provenance sidecars, and all come from printed tables and text, not from curves. Two
+# things to know: the $N_{Nu}'$ cells of Table 1 runs 12 to 14 are blank, and the last
+# digit of $N_{Nu}'$ in Table 4 run 11 is inferred from its neighbours.
 
 # %% [markdown]
 # ### 6. Prose numbers
@@ -2341,7 +2399,9 @@ PROSE = [
     ("0.027", "re_law_T_exponent_se"), ("0.69", "re_law_resid_rms_pct"),
     ("-1.32", "re_law_T_exponent_free_stream"),
     ("1.14", "re_law_resid_rms_pct_free_stream"), ("0.15", "stillair_film_minus_stated_K"),
-    ("15.5", "re_freestream_worst_Re_pct"), ("5.4", "re_freestream_worst_Nu_pct"),
+    ("13.5", "re_freestream_worst_Re_pct"), ("5.0", "re_freestream_worst_Nu_pct"),
+    ("28", "t3_freestream_worst_Re_pct"), ("10", "t3_freestream_worst_Nu_pct"),
+    ("3.4", "t2_bias_half_both_pct"), ("1.2", "t2_bias_half_both_se_pct"),
     ("0.178", "re_reference_weight_band"), ("0.578", "t1_iso_expected_spread_from_T_pct"),
     ("0.492", "t1_iso_Re_over_v_spread_pct"), ("0.612", "t1_iso_rounding_ptp_bound_pct"),
     ("0.82", "t3_heldout_rms_pct"), ("1.77", "t3_heldout_rms_pct_free_stream"),
