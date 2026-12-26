@@ -88,6 +88,11 @@ breakthrough curve is compared.
 
 ## Corrections
 
+- 2026-12-27: the Reuse section said that `L=30` in the `ldf` form leaves an error up to 7e-5 at γx = 1. That holds only
+  from σθ of about 0.03 on; at σθ = 0.001 the error is 1.5e-3. The section now gives a rule for the error of a cut-off, with a test.
+- 2026-12-27: the Reuse section named `u_edgeworth` without its arguments. It takes τ = 3σθ/2, not σθ.
+- 2026-12-27: the error text of `Exact` called γx/ν of 50 or more safe. That was tested for γx ≥ 0.1; at γx = 0.01 the
+  constructor can still stop.
 - 2026-12-23: the Reuse advice gave `Exact(gx, nu, st_max)` for any linear bed with a film, and its `ldf` form,
   without a range. Without a cut-off of your own `Exact` was tested for γx ≥ 0.1 with γx/ν ≥ 50 (or ν = 0), and the `ldf` form
   needs γx > 8(1 + 5ν); at γx/ν ≤ 40, or below the `ldf` limit, it stops with an error, and `talbot` (for `ldf`, a cut-off `L`) is the way to go.
