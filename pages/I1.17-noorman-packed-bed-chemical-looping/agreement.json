@@ -941,10 +941,12 @@
       "condition: air down to 1100 K useful (50 cells)"
     ],
     "share_both_min": [
-      "condition: air down to 1100 K useful (50 cells)"
+      "condition: air down to 1100 K useful (50 cells)",
+      "mixing levels the temperature, not the oxide (50 cells)"
     ],
     "share_both_max": [
-      "condition: air down to 1100 K useful (50 cells)"
+      "condition: air down to 1100 K useful (50 cells)",
+      "mixing levels the temperature, not the oxide (50 cells)"
     ],
     "share_none_min": [
       "condition: air down to 1100 K useful (50 cells)"
@@ -974,10 +976,12 @@
       "compared with the bed mixed only before the air"
     ],
     "gain_both_min": [
-      "condition: air down to 1100 K useful (50 cells)"
+      "condition: air down to 1100 K useful (50 cells)",
+      "mixing levels the temperature, not the oxide (50 cells)"
     ],
     "gain_both_max": [
-      "condition: air down to 1100 K useful (50 cells)"
+      "condition: air down to 1100 K useful (50 cells)",
+      "mixing levels the temperature, not the oxide (50 cells)"
     ],
     "pair_margin_min": [
       "condition: air down to 1100 K useful (50 cells)"

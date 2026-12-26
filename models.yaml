@@ -11816,7 +11816,7 @@ models:
     description: >
       A packed bed of copper oxide burns methane without mixing it with air: fuel and air take turns, and the air leaves hot.
       Noorman et al. (2007) propose to mix the bed briefly after each half cycle. A model of the cycle gives the share of the heat of
-      the fuel that leaves as air above 1200 K with both mixings, with one and with none, says which loss each mixing stops, and gives the copper oxide that stays unused
+      the fuel that leaves as air above 1200 K with both mixings, with one and with none, says which loss each mixing lowers, and gives the copper oxide that stays unused
       and the amount of steam that would use up the gain. The reduction rate is also fitted to a breakthrough measured by the same authors (2010).
     section: I
     status: planned

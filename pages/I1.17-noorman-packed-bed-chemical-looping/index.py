@@ -38,7 +38,7 @@
 # brings three to six tenths of that gain and mixing only after the air between nothing and half. The two mixings are the proposal of the paper. For the
 # one before the air it also names the reuse of heat: "essentially the heat is reused by efficient back-mixing of the stored energy" (p. 4218); this
 # page adds the size of the gain, its split over the two mixings and the price. The gain falls to 1 to 4 points when air down to 1100 K is useful; this
-# is a calculation, the two papers measure no such cycle. Over the 88 cases of the scan below the gain is 1.6 to 19 points. With a reduction three times
+# is a calculation, the two papers measure no such cycle. Over the 88 cases of the scan below, each with at most one input changed, the gain is 1.6 to 19 points. With a reduction three times
 # faster, or a feed 50 K hotter, mixing after the air alone brings up to nine tenths of the gain; with 25 % copper oxide, or with air down to 1100 K, it
 # brings all of it in one of the four sets. After the fuel 8 to 12 % of the copper oxide is left unused with both mixings and 1 to 6 % with none. The
 # steam counts all heat for it as lost hot air; when waste heat raises a part of it, the gain pays for more steam. All numbers hold for four sets of
@@ -388,9 +388,9 @@ RP, RF = ([v[i] for v in RISES.values()] for i in (0, 1))
 say("**Front velocities of 2010.** With the mean molar mass of Cu and CuO, the choice that the 2007 paper recommends (p. 4213), and the conversion of 79 % that the authors give, the front theory gives <<v:.1f>> and <<h:.2f>> × 10⁻³ m/s; the paper prints 14 and "
     "1.3 (p. 97). With the oxygen for the carbon that the authors infer the reaction front comes to <<c:.1f>> × 10⁻³ m/s, against a measured 12 ± 10 %; for the heat front 1.2 ± 10 % was measured. With the molar mass of CuO, the basis of the check rows `lab_v_reaction`, the front would be <<u:.1f>> × 10⁻³ m/s.",
     v=1e3 * LAB["v_reaction"], h=1e3 * LAB["v_heat"], c=1e3 * LABC["v_reaction"], u=1e3 * S.lab_fronts(M.M["CuO"])["v_reaction"])
-say("**The rises measured in 2010** (<<a:.0f>> to <<b:.0f>> K along the bed, two runs) do not decide between the two sets of heat data: the calculated rise is <<p0:.0f>> to <<p1:.0f>> K with the printed set and <<f0:.0f>> to <<f1:.0f>> K with the fitted set, "
-    "depending on how the active content and the conversion are read, plus the 20 K that the authors estimate for burning carbon (p. 96). The authors compare the rises with their own front theory, carbon included, and find good agreement (Fig. 9, p. 96).",
-    a=MEAS["min"].min(), b=MEAS["max"].max(), p0=min(RP), p1=max(RP), f0=min(RF), f1=max(RF))
+say("**The rises measured in 2010** (<<a:.0f>> to <<b:.0f>> K along the bed, two runs) lie closer to the printed set than to the fitted set: with the 20 K that the authors estimate for burning carbon (p. 96), the calculated rise is <<p0:.0f>> to <<p1:.0f>> K with the printed set and <<f0:.0f>> to <<f1:.0f>> K with the fitted set, "
+    "depending on how the active content and the conversion are read. The authors compare the rises with their own front theory, carbon included, and find good agreement (Fig. 9, p. 96).",
+    a=MEAS["min"].min(), b=MEAS["max"].max(), p0=min(RP) + 20, p1=max(RP) + 20, f0=min(RF) + 20, f1=max(RF) + 20)
 
 # %% [markdown]
 # ### R3. The reduction rate from the measured breakthrough
@@ -486,11 +486,11 @@ by_rate = lambda D, rate: [v for p, v in D.items() if p[1] == rate]     # noqa: 
 say("**What each mixing does.** When the air stops, the outlet end of an unmixed bed is hot (middle panel), and the fuel carries that heat out with the CO2 and steam. Mixing after the air saves it: "
     "the heat in the CO2 and steam falls to <<pa:.0f>> to <<pb:.0f>> % of the unmixed value in all <<n:d>> cases of the scan below. But the fuel also leaves oxide at the outlet end (right panel, no mixing before the air). "
     "There the air finds less copper to burn, that end stays cooler, and the first gas behind the reaction front leaves colder, part of it below 1200 K (left panel). "
-    "So a bed that is mixed only after the air keeps heat out of the CO2 and steam but loses more with the cooler gas of the air period: <<f0:.0f>> to <<f1:.0f>> % of the heat saved with the rate of Fig. 16, <<m0:.0f>> to <<m1:.0f>> % with the measured rate. "
+    "So in the four sets a bed that is mixed only after the air keeps heat out of the CO2 and steam but loses more with the cooler gas of the air period: <<f0:.0f>> to <<f1:.0f>> % of the heat saved with the rate of Fig. 16, <<m0:.0f>> to <<m1:.0f>> % with the measured rate. "
     "Mixing before the air leaves the heat in the CO2 and steam as it is (<<qa:.2f>> to <<qb:.2f>> of the unmixed value) and lowers the heat in the cooler gas in <<nb:d>> of the <<n:d>> cases. "
-    "With the measured rate the gains of the two mixings nearly add up (the two single gains make <<s0:.2f>> to <<s1:.2f>> of the gain of both); with the rate of Fig. 16 the two together bring clearly more than the sum (<<t0:.2f>> to <<t1:.2f>>). "
+    "In the four sets, with the measured rate the gains of the two mixings nearly add up (the two single gains make <<s0:.2f>> to <<s1:.2f>> of the gain of both); with the rate of Fig. 16 the two together bring clearly more than the sum (<<t0:.2f>> to <<t1:.2f>>). "
     "A test supports this for the bed mixed twice: with a mixing that levels the temperature but leaves the oxide where it is, most of the gain is gone. "
-    "A bed mixed only before the air also gains by the even temperature (R4), the reason that the paper gives (pp. 4217 and 4218). "
+    "A bed mixed only before the air also gains by the even temperature alone (line under the next table); the paper names the even temperature (p. 4217) and the reuse of the stored heat (p. 4218) for this mixing. "
     "A second test is about the price: with a reduction rate that does not depend on temperature, the evenly mixed bed, whose outlet end is colder when the fuel comes, no longer leaves more oxide unused than the unmixed bed.",
     pa=100 * min(v["products_after"] for v in SC.values()), pb=100 * max(v["products_after"] for v in SC.values()), n=len(SC),
     f0=min(by_rate(LOST, "Fig. 16")), f1=max(by_rate(LOST, "Fig. 16")), m0=min(by_rate(LOST, "measured")), m1=max(by_rate(LOST, "measured")),
@@ -533,7 +533,7 @@ print("                                 with the rate law   rate without T      
 for p in S.pairs(BASE):
     print(f"{name(p):<32}{OX[p]:12.2f}{OXT[p]:18.2f}{G50[p]:20.1f}{GT[p]:16.1f}")
 GB = {p: RUN["oxide not mixed"][(*p, "before the air")]["share"] - RUN["base"][(*p, "none")]["share"] for p in S.pairs(BASE)}
-say("Mixed only before the air, the bed gains " + ", ".join(f"{GAIN[p]['before the air']:.1f}" for p in S.pairs(BASE)) + " points in the four sets when temperature and oxide are levelled, and "
+say("Mixed only before the air, the bed gains " + ", ".join(f"{GAIN[p]['before the air']:.1f}" for p in S.pairs(BASE)) + " points in the four sets (100 cells) when temperature and oxide are levelled, and "
     + ", ".join(f"{GB[p]:.1f}" for p in S.pairs(BASE)) + " points (50 cells) when only the temperature is.")
 
 # %% [markdown]
@@ -591,7 +591,7 @@ say("- Stopped at the same distance below its own plateau as the mixed bed, the 
     "- Per methane burnt instead of fed, the gain is larger by <<c:.1f>> to <<d:.1f>> points.",
     b=np.ceil(10 * max(WORK.values())) / 10, c=min(BURNT.values()), d=max(BURNT.values()))
 DEC = S.oxide_limit()
-say("**A limit of the printed set.** With the printed heat the bed reaches about <<h:.0f>> K. It passes <<t:.0f>> K, the temperature at which copper oxide gives off oxygen in this air (NIST data), and 1358 K, the melting point of copper. Both papers use copper oxide as a model carrier and name its low melting point (2007, p. 4216; 2010, p. 95). This set shows the heat balance only. "
+say("**A limit of the printed set.** With the printed heat the bed reaches about <<h:.0f>> K. It passes <<t:.0f>> K, the temperature at which copper oxide gives off oxygen in this air (NIST data), and 1358 K, the melting point of copper. The 2007 paper uses copper oxide as a model carrier and names its low melting temperature (p. 4216); the 2010 paper names that of copper (p. 95). This set shows the heat balance only. "
     "The fitted set stays below <<m:.0f>> K.", t=DEC, h=round(max(q["T_max"] for k, q in BASE.items() if k[0] == "P"), -1), m=10 * np.ceil(max(q["T_max"] for k, q in BASE.items() if k[0] == "F") / 10 + 0.5))
 
 # %% [markdown]
@@ -831,7 +831,9 @@ ROWS = {
     "2010 bed: molar mass of CuO instead of the mean": fr(M.M["CuO"]),
     "2010 bed: solid heat capacity 10 % higher": dict(c12_heat_front=fr(M_MEAN, cp_solid=1.1)["c12_heat_front"]),
     "2010 bed: full conversion for every reading": rise_claims((1.0, 1.0, 1.0)),
-    "mixing levels the temperature, not the oxide (50 cells)": gap_claims(GT[PM], T_only[(*PM, "both")]["share"], T_only[(*PM, "none")]["share"]),
+    "mixing levels the temperature, not the oxide (50 cells)": {**gap_claims(GT[PM], T_only[(*PM, "both")]["share"], T_only[(*PM, "none")]["share"]),
+        "gain_both_min": min(GT.values()), "gain_both_max": max(GT.values()),
+        **{f"share_both_{k}": f(T_only[(*p, "both")]["share"] for p in sets) for k, f in (("min", min), ("max", max))}},
     "first-order upwind temperature faces (50 cells)": {**gap_claims(diff(UP50, PM), UP50[(*PM, "both")]["share"], UP50[(*PM, "none")]["share"]), "c14_grid": abs(up_gain["P16"] - GAIN["P", "Fig. 16"]["both"])},
     "conductivity without the gas film": dict(c15_conductivity=abs(M.conductivity(film=False)[1] / COND["F"] - 1)),
     "oxide limit at 1 bar instead of 3 bar": dict(oxide_limit_K=S.oxide_limit(P=1e5)),
@@ -898,12 +900,12 @@ assert VALUES["c2_fig14"] < 4.0
 #
 # **In practice.** Weigh each mixing against its own steam. In the four sets the second mixing adds 2.8 to 3.7 points over the better single one, worth 5.6 to 7.5 kg of steam from water per m² and cycle; if one mixing takes more, mix
 # once or not at all. The single mixing before the air brings three to six tenths of the gain here; the one after the air made the share lower in 18 of the 88 cases, by up to 7.5 points, but is the better single one when the reduction
-# is three times faster. The one before the air made the share lower in 5 of the 88 cases. Check your own case first, because one mixing can be enough when air down to 1100 K is useful or when the carrier holds more oxide (R4); compare the gain with the steam of R5.
+# is three times faster. The one before the air made the share lower in 5 of the 88 cases. Check your own case first, because one mixing can be enough when air down to 1100 K is useful or when the carrier holds more oxide (R4). The scan changes one input at a time; two changes together can go further. Compare the gain with the steam of R5.
 #
 # - **Your own bed:** `model.heat_budget(case)` takes the bed (length, density, active content), the gases (feed temperature, pressure, flow, composition), the rate laws and the stop rules in one `Case` and returns the heat budget of the repeated cycle for
 #   the four ways of mixing. Start from `model.make("P", "measured")` or `model.make("F", "Fig. 16")` and change fields with `dataclasses.replace`. It stops with an error for inputs that make no sense, for a plateau below the stop temperature and for a bed that does not repeat; it warns
 #   when length, density, active content, pressure, feed temperature, flows, composition or a stop value lies outside the range run on this page, and when the cells are too coarse. It does not warn for other rate constants,
-#   heats of reaction or conductivities. The molar masses and heat capacities are those of copper, copper oxide and alumina, so it does not fit another carrier. The scan has beds of 0.75 to 2 m. A bed of 5 m was tried as well and takes about three minutes; the time steps are divided by the bed length above 1 m. At 20 bar and the flows of Table 4 the default number of cells is too small
+#   reaction orders, heats of reaction, conductivities or another factor on the solid heat capacity. The molar masses and heat capacities are those of copper, copper oxide and alumina, so it does not fit another carrier. The scan has beds of 0.75 to 2 m. A bed of 5 m was tried as well and takes about three minutes; the time steps are divided by the bed length above 1 m. At 20 bar and the flows of Table 4 the default number of cells is too small
 #   and the solver stops ("singular matrix" or "Did not converge"); `heat_budget` then raises an error that asks for a larger `n`, and `n=200` worked there and takes 3 to 4 minutes.
 # - **By hand first:** `model.front_theory(case)` gives the two front velocities and the plateau of the unmixed bed. For a carrier that does not react completely give `X_red`.
 # - **The steam:** `studies.steam_price(gain, fuel_heat)` with the gain in points and the heat of the fuel per m² and cycle (`fuel_heat` in the budget).
