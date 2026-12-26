@@ -755,6 +755,23 @@ def long_claims(props, stretch=(2.6, 5.0), **defect):
     return {"long_gap_a": gap[0].min(), "long_gap_b": gap[1].min()}, x.reshape(gap.shape), gap
 
 
+def free_claims(props, slow=1e-5, slower=1e-6, **defect):
+    """The rule when the reaction is so slow that free CO2 leaves with the liquid (three points, 8.4 mm/s).
+
+    Rate constant times ``slow`` and ``slower``, each at 90 kPa with fresh feed and at 5 kPa with a loading of 0.2.
+    ``share`` is the part of the CO2 taken up without mixing points that is still free at the outlet.
+    """
+    q = [props.with_(f_k=f) for f in (slow, slow, slower, slower)]
+    p, y0 = np.tile([9e4, 5e3], 2), np.tile([0.0, 0.2], 2)
+    tube = AmineTubes(q, p, V_LOW, props.module.length)
+    rise = tube.rise(y0)[0]
+    share = tube.mean((tube.outlet - tube.feed(y0))[..., 0]) * tube.c_ref / tube.amine / rise
+    rule = rule_table(q, p, y0, V_LOW, points=(3,), **defect)
+    gain, raised = rule["gain"][0], rule["raised"][0]
+    gap = gain - raised
+    return {"free_share": share[:2].max(), "free_gap": np.abs(gap[:2]).max(), "freer_share": share[2:].min(), "freer_gap": gap[2:].min()}, share, gain, raised
+
+
 def wall_claims(props, profile="parabolic", points=3, raised="D", many=9):
     """C3 and the limits of the rule at a constant wall loading.
 

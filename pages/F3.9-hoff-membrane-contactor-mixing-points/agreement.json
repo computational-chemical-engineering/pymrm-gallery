@@ -57,6 +57,30 @@
       "value": -0.04743372607241625,
       "rtol": 0.01
     },
+    "free_share": {
+      "kind": "bound",
+      "value": 0.00628725419578024,
+      "max": 0.01,
+      "basis": "chosen",
+      "note": "free part of the uptake, k2 divided by 1e5, two pressures"
+    },
+    "free_gap": {
+      "kind": "bound",
+      "value": 0.01119833359759892,
+      "max": 0.02,
+      "basis": "chosen",
+      "note": "gap of three points in the same cases"
+    },
+    "freer_share": {
+      "kind": "value",
+      "value": 0.08557640643088196,
+      "rtol": 0.01
+    },
+    "freer_gap": {
+      "kind": "value",
+      "value": 0.07512970488317405,
+      "rtol": 0.01
+    },
     "gap_wall_slow": {
       "kind": "value",
       "value": 0.00969783127242696,
@@ -480,6 +504,9 @@
     ],
     "x_limit": [
       "0.03"
+    ],
+    "free_share": [
+      "1 %"
     ]
   },
   "breaks": {
@@ -517,6 +544,18 @@
     ],
     "long_gap_b": [
       "longer tubes: diffusivity of free CO2 raised instead"
+    ],
+    "free_share": [
+      "slow reaction: rate constants ten times smaller"
+    ],
+    "free_gap": [
+      "slow reaction: rate constants ten times smaller"
+    ],
+    "freer_share": [
+      "slow reaction: rate constants ten times smaller"
+    ],
+    "freer_gap": [
+      "slow reaction: rate constants ten times smaller"
     ],
     "c3_raised": [
       "plug flow at the saturated wall",
@@ -771,7 +810,7 @@
     ]
   },
   "rows": {
-    "defined": 29,
-    "recorded": 29
+    "defined": 30,
+    "recorded": 30
   }
 }

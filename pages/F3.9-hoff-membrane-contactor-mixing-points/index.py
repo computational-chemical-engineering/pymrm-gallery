@@ -35,7 +35,7 @@
 #
 # **What to do with it.** Run your tube model without mixing points twice: as it is, and with the diffusivities of the amine and of the bound CO2 (not that of free CO2) multiplied
 # by $\sqrt{N+1}$. The ratio of the two uptakes is about the gain of N mixing points: within 0.03 for up to three points and within 0.06 for nine in the cases computed here. This needs
-# laminar flow, evenly spaced points that mix the liquid completely, a reaction so fast that hardly any free CO2 is left in the core, and $DL/(vR^2)$ below about 0.03
+# laminar flow, evenly spaced points that mix the liquid completely, a reaction fast enough that less than about 1 % of the CO2 taken up is still free at the outlet, and $DL/(vR^2)$ below about 0.03
 # ($D$ that diffusivity, $L$ and $R$ the length and inner radius of the tube, $v$ the mean velocity). In a longer tube the ratio promises too much: start the model again from the
 # mean composition at each point instead (`mixing_gain`). The gain holds at a fixed gas pressure; where the extra uptake lowers the pressure, that of the whole apparatus is smaller.
 #
@@ -315,6 +315,11 @@ say("**The other extreme** is a wall that is saturated from the inlet on (consta
 say("**Longer tubes with reaction.** With the module 2.6 times as long ($X$ = <<a:.3f>> to <<b:.3f>>, 8.4 mm/s, three cases at 1.1 and 5 kPa) the raised diffusivity is at most <<g:.3f>> above the gain of three points; at five times the length "
     "($X$ = <<c:.3f>> to <<d:.3f>>) at most <<h:.3f>>. The limit $X \\approx$ 0.03 of the advice comes from here and from the series, for three points; for nine points at a saturated wall the limit lies lower (at $X$ = 0.0288 the raised diffusivity is <<n9:.3f>> above the gain).",
     a=LX[0].min(), b=LX[0].max(), c=LX[1].min(), d=LX[1].max(), g=-B["long_gap_a"], h=-B["long_gap_b"], n9=CW.raised(0.0288, 10**0.5) - CW.gain(0.0288, 9))
+b, FS, FG, FR3 = timed("slow reaction", M.free_claims, PR)
+B.update(b)
+say("**A slow reaction.** Mixing also carries free CO2 away from the wall, which a larger diffusivity of the amine and of the bound CO2 does not. With $k_2$ divided by 10⁵ (90 kPa and fresh feed; 5 kPa and loading 0.2) <<a:.1f>> and <<b:.1f>> % of the CO2 taken up is still free at the outlet; three points give <<g0:.3f>> and <<g1:.3f>>, the doubled diffusivity <<d0:.3f>> and <<d1:.3f>>. "
+    "With $k_2$ divided by 10⁶ the free part is <<c:.0f>> and <<d:.0f>> %, and the rule fails: <<g2:.3f>> and <<g3:.3f>> against <<d2:.3f>> and <<d3:.3f>>.",
+    a=100 * FS[0], b=100 * FS[1], c=100 * FS[2], d=100 * FS[3], **{f"g{i}": x for i, x in enumerate(FG)}, **{f"d{i}": x for i, x in enumerate(FR3)})
 
 # %%
 fig, ax = plt.subplots(1, 2, figsize=(11, 4.3))
@@ -550,7 +555,7 @@ say("The one-field model replaces the reaction layer by its thin-layer uptake $(
 # - **In practice:** for 30 wt% MEA in this tube (40 °C, 8.4 mm/s, loading 0.2) three ideal mixing points raise the uptake by about 30 to 45 % at 5 kPa, but by about 10 to 20 % at 1.1 kPa (Results 4), where the cube-root law would promise 59 %. Compare that with the cost and the pressure drop of the points, which the page does not know.
 # - **Reading a published sensitivity table:** take the factor for *both* diffusivities doubled, amine and bound CO2, not that of free CO2. It is about the gain of three points for that tube, flow and pressure. For another number of points the diffusivity has to be raised by $\sqrt{N+1}$.
 # - **Your own tube:** `mixing_gain(radius, length, velocity, diffusivity, amine, wall_law, y0, points)` in `model.py` returns the gain with the points (`gain`), with the raised diffusivity (`raised`) and $X$. `wall_law` is the uptake in mol/(m² s) as a function of the wall loading at your CO2 pressure;
-#   `Properties.wall_law(p, radius, wall)` is that of 30 wt% MEA at 40 °C. It warns when, at a saturated wall of the same $X$ and number of points, the raised diffusivity would promise over 0.02 more than the points give (for three points above $X$ = 0.0288), where `gain` is the one to use, and stops at a velocity that is not positive, less than one point, an inlet loading outside `y_range` (0 to 0.5 for the MEA curves), or a solution that would give off CO2.
+#   `Properties.wall_law(p, radius, wall)` is that of 30 wt% MEA at 40 °C. The function takes the reaction layer as thin beside the tube, so it cannot show the failure at a slow reaction (Results 1). It warns when, at a saturated wall of the same $X$ and number of points, the raised diffusivity would promise over 0.02 more than the points give (for three points above $X$ = 0.0288), where `gain` is the one to use, and stops at a velocity that is not positive, less than one point, an inlet loading outside `y_range` (0 to 0.5 for the MEA curves), or a solution that would give off CO2.
 #   For another amine give its own `wall_law`, `diffusivity` and `y_range`; that was not tried here with real constants.
 # - **A gas that is depleted:** use the function per piece of the absorber with the local pressure and solve the gas balance around it, as `inlet_case` does for one module with a mean pressure.
 # - **What the page does not know:** the gain of a real mixing point, turbulent flow, temperatures other than 40 °C except for the printed factors, uneven mixing, and the velocities and pressure drop that a design with inserts would need.
@@ -564,7 +569,7 @@ _p84 = {c: printed("30 wt% MEA", 1, col=c, table=OTHER) for c in ("rate_mol_s", 
 B["other_rate_dev"] = B["other_rate"] / _p84["rate_mol_s"] - 1
 say("**Another tube** (5 cm long, 1 mm wide, 100 tubes, 1 kPa, fresh 30 wt% MEA, 5 cm/s from the printed contact time of 1 s; wall of 240 µm CHOSEN, not printed): $X$ = <<x:.4f>>, three points <<g:.3f>>, doubled diffusivity <<d:.3f>>, printed <<f:.2f>>. "
     "The uptake is <<r:.2e>> mol/s for the printed <<rp:.2e>>.\n\n"
-    "**A slow reaction at 90 kPa** ($k_2$ of MEA divided by 600, about the size of MDEA; everything else as for MEA, so this is not a model of MDEA): <<s:.3f>> and <<sd:.3f>>.",
+    "**A slow reaction at 90 kPa** ($k_2$ of MEA divided by 600, about the size of MDEA; everything else as for MEA, so this is not a model of MDEA; reaction layer taken as thin): <<s:.3f>> and <<sd:.3f>>.",
     x=B["other_X"], g=B["other_gain"], d=B["other_raised"], f=_p84["factor_2D_both"], r=B["other_rate"], rp=_p84["rate_mol_s"], s=B["slow_gain"], sd=B["slow_raised"])
 
 
@@ -601,6 +606,8 @@ SPEC = {
     "c1_gap_rel": CH(hi=0.05, note="gap of three points over the gain minus one, 30 cases"),
     "c2_gap1": CH(hi=0.02, note="one point, 5 kPa, loading 0.2"), "c2_gap9": CH(hi=0.05, note="nine points, same case"),
     "gain3_5kPa": V_(2e-3), "long_gap_a": V_(1e-2), "long_gap_b": V_(1e-2),
+    "free_share": CH(hi=0.01, note="free part of the uptake, k2 divided by 1e5, two pressures"), "free_gap": CH(hi=0.02, note="gap of three points in the same cases"),
+    "freer_share": V_(1e-2), "freer_gap": V_(1e-2),
     "gap_wall_slow": V_(1e-3), "gap_wall_module": V_(1e-3), "gap_wall_fast": V_(1e-3), "gap_wall9_fast": V_(1e-3), "gap_wall_max": V_(1e-3), "x_zero": V_(1e-3), "x_limit": V_(1e-3),
     "c3_dev": CH(-0.02, 0.02, "doubled D at a saturated wall, X 0.008, minus the printed 1.54"),
     "c3_raised": V_(1e-5), "c3_gain": V_(1e-5), "c3_faster": V_(1e-5), "cube_root": V_(1e-9),
@@ -634,7 +641,7 @@ for name, (kind, opt) in SPEC.items():
         claims.exact(name, int(B[name]), **opt)
     else:
         getattr(claims, kind)(name, float(B[name]), **opt)
-for lit, name in (("33 %", "mea_more_first"), ("65 %", "mea_more_last"), ("7 %", "fit_more_min"), ("12 %", "fit_more_max"), ("0.03", "gap_wall_max"), ("0.06", "gap_wall9_fast"), ("0.03", "x_limit")):
+for lit, name in (("33 %", "mea_more_first"), ("65 %", "mea_more_last"), ("7 %", "fit_more_min"), ("12 %", "fit_more_max"), ("0.03", "gap_wall_max"), ("0.06", "gap_wall9_fast"), ("0.03", "x_limit"), ("1 %", "free_share")):
     claims.says(lit, name)
 
 # %%
@@ -673,6 +680,7 @@ ROWS = [
     ("mixing points give the area mean", lambda: {**few(weight="area"), **M.fit_range([SETS[i] for i in GOOD], weight="area")[0]}),
     ("diffusivity times N+1 instead of its root", lambda: few(power=1.0)),
     ("longer tubes: diffusivity of free CO2 raised instead", lambda: M.long_claims(PR, doubled="f_co2")[0]),
+    ("slow reaction: rate constants ten times smaller", lambda: M.free_claims(PR, 1e-6, 1e-7)[0]),
     ("plug flow at the saturated wall", lambda: wall(profile="plug")),
     ("four times the velocity instead of twice D", lambda: wall(raised="v")),
     ("one mixing point instead of three", lambda: {**wall(points=1), "cube_root": 2 ** (1 / 3), "c1_gap_largest": B["c2_gap1_table"]}),
