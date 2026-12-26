@@ -1,0 +1,33 @@
+dataset_id: xu-froment-1989-ii-fig4
+title: 'Figure 4: simulated intrinsic rate r_CH4 at four tube lengths'
+status: complete
+source:
+  authors:
+  - Xu, J.
+  - Froment, G. F.
+  year: 1989
+  container: 'AIChE Journal 35(1) 97-103 (Methane steam reforming: II. Diffusional limitations and reactor simulation)'
+  doi: 10.1002/aic.690350110
+  access: institutional subscription, TU Eindhoven (lawful access)
+  licence: all rights reserved (facts extracted; no page image reproduced)
+provenance_tier:
+  tier: 4
+  note: Authors' simulation results digitised (data tier 4 by provenance, not experiment).
+acquisition:
+  method: digitised
+  figure: Figure 4, journal page 101 (PDF page 5)
+  tool: poppler pdftoppm at 600 dpi; numpy column scans of the curves
+  procedure: Axis ticks located in a 600 dpi render (221.7 px per kmol/(kg cat h), 134.8 px per m); the centre of the dark run of the r_CH4 curve read in the pixel column of each length. The authors' simulation, not plant data.
+  operator: Claude Sonnet 5.5 (assisted; text layer not used for numbers), to be reviewed by the gallery maintainers
+  date: '2026-12-26'
+  estimated_error: +-0.05 kmol/(kg cat h)
+columns:
+- name: z_m
+  unit: m
+  description: distance from the tube inlet
+- name: r_CH4_kmol_kgcat_h
+  unit: kmol/(kg cat h)
+  description: intrinsic rate of CH4 consumption read from the r_CH4 curve
+redistribution_basis: Numerical values are facts and are not protected by copyright (Feist Publications v. Rural
+  Telephone, 1991). Extraction for scientific research by a research organisation with lawful access is covered
+  by Art. 15n Auteurswet (implementing DSM Directive (EU) 2019/790 Art. 3). The original page images are NOT reproduced.

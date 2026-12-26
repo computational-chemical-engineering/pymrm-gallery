@@ -22,7 +22,7 @@ acquisition:
   operator: Claude Opus 5.5 (assisted; extracted by the planning agent from 150 to 600 dpi the web table, the text
     layer not used for numbers), reviewed by the gallery maintainers
   date: '2026-11-28'
-  estimated_error: as printed; used up to about 1060 K, inside the row's range
+  estimated_error: as printed; used up to about 1120 K (the tube at a = 0.005), inside the row's range
 columns:
 - name: species
   unit: see header

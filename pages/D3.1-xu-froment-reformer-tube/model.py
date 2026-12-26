@@ -301,7 +301,7 @@ def pellet_rates(case, pb, T, De, n=80, levels=2, geom="slab", cut=None, guesses
     """Richardson-extrapolated observed rates (layer basis) from n, 2n (, 4n) cells.
 
     Returns ``(r_ext, values)`` with ``values`` per level when ``return_all``; the
-    extrapolation assumes the scheme's second order, checked by ``observed_orders``.
+    extrapolation assumes the scheme's second order (checked on the linear slab, V2).
     """
     vals, sols, pels = [], [], []
     for k in range(levels):
@@ -318,6 +318,13 @@ def pellet_rates(case, pb, T, De, n=80, levels=2, geom="slab", cut=None, guesses
     if return_all:
         return ext, v, sols, pels
     return ext
+
+
+
+def require_hydrogen(case):
+    """Raise ``ValueError`` for a feed without hydrogen: the rates divide by its partial pressure."""
+    if case.n0[2] <= 0.0:
+        raise ValueError("the feed must contain some hydrogen: the rates divide by its partial pressure")
 
 
 class Tube:
@@ -382,6 +389,7 @@ class Tube:
         same right-point rule the energy residual uses (for the invariant).
         """
         case = self.case
+        require_hydrogen(case)
         k_ = case.omega * case.rho_B * KMOLH / case.F0
         Y = np.empty((len(z), 3))
         Y[0] = (0.0, 0.0, case.T0)

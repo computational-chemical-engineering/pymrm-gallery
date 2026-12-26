@@ -5,7 +5,7 @@
     "pymrm": "3.4.1",
     "numpy": "2.5.4",
     "scipy": "1.18.1",
-    "openblas_coretype": "default",
+    "openblas_coretype": "Haswell",
     "threads": "1"
   },
   "metrics": {
@@ -367,6 +367,13 @@
       "value": -0.05489085139449923,
       "rtol": 0.0001
     },
+    "R2_fresh_low_gap_fig6": {
+      "kind": "bound",
+      "value": 0.00019383085501388508,
+      "max": 0.0007,
+      "basis": "tolerance",
+      "note": "largest of |eta1 - Fig. 6| and |eta3 - Fig. 6| at the lower end of the a = 2.246 band"
+    },
     "R2_fig7_inside": {
       "kind": "exact",
       "value": 0
@@ -376,6 +383,14 @@
       "value": 35,
       "structural": true,
       "note": "digitised points, a data count"
+    },
+    "R3_fig4_ratio_min": {
+      "kind": "bound",
+      "value": 1.8227185151011764,
+      "min": 1.7,
+      "max": 2.6,
+      "basis": "chosen",
+      "note": "Fig. 4's r_CH4 over the page's a = 1 tube, smallest of four lengths; 'about twice' in the opening"
     },
     "R3_x_minus_fig3_1112": {
       "kind": "value",
@@ -543,6 +558,11 @@
       "value": 349.2679468617561,
       "rtol": 1e-06,
       "unit": "W/(m2 K)"
+    },
+    "R4_act_rise_min": {
+      "kind": "value",
+      "value": 0.05676996958232716,
+      "rtol": 0.001
     },
     "R4_sweep_n_below": {
       "kind": "exact",
@@ -724,6 +744,12 @@
       "ring factor omitted",
       "Knudsen diffusion off"
     ],
+    "R2_fresh_low_gap_fig6": [
+      "steam/CH4 of 3.0 in the pellet state",
+      "H2 in the feed 0.3 per CH4 in the pellet state",
+      "ring factor omitted",
+      "Knudsen diffusion off"
+    ],
     "R2_eta1_4m": [
       "steam/CH4 of 3.0 in the pellet state",
       "H2 in the feed 0.3 per CH4 in the pellet state",
@@ -806,6 +832,9 @@
     "R3_r2_zero_m": [
       "eps_B = 0.40",
       "Fig. 3's conversion axis read as x",
+      "activity 1.225 in the base tube"
+    ],
+    "R3_fig4_ratio_min": [
       "activity 1.225 in the base tube"
     ],
     "F7_x_from_surface": [
@@ -1030,6 +1059,9 @@
       "activity times 0.01 in every sweep"
     ],
     "R4_Tw_sweep_max_ratio": [
+      "activity times 0.01 in every sweep"
+    ],
+    "R4_act_rise_min": [
       "activity times 0.01 in every sweep"
     ],
     "V3_order_min": [

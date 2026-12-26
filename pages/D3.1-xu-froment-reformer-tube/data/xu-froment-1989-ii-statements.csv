@@ -9,6 +9,6 @@ S6,"The effectiveness factors of reactions I and III both decrease through the r
 S7,"These low effectiveness factors also explain why many authors obtained activation energies for steam reforming of approximately half the intrinsic values.",101,5,R3 (one number)
 S8,"Since the partial pressure gradients are limited to a very thin layer near the surface, planar geometry was used.",100,4,R3 (slab against shells)
 S9,"The two splines, in which the concentration gradients occur, have a total thickness of 0.08 mm.",100,4,R3 (rate cut at 0.08 mm)
-S10,"easily calculated to be 1.071 times that of the active part of the ring",100,4,R1 (not reproduced)
+S10,"This active volume-equivalent slab has an external surface per unit volume (a_v or a_mρ_s) which is easily calculated to be 1.071 times that of the active part of the ring",100,4,R1 (not reproduced)
 S11,"The intrinsic rate r2 changes from positive to negative at a reactor length of about 4 m.",100,4,R1/R4
 S12,"The partial pressures of the catalyst surface components are very close to the equilibrium values at reactor lengths exceeding 6 m.",101,5,R4
