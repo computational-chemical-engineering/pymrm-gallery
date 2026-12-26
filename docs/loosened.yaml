@@ -2175,3 +2175,7 @@
   metric: R3_fig4_ratio_min
   date: 2026-12-26
   reason: "kind bound -> value: stricter. The ratio moved from 1.82 to 1.98 because the spline of the rates is now fitted per zone and no longer runs across the end of the heating; no break row left the old bound (1.7 to 2.6) any more, and with the value held to 1e-4 three rows fail it"
+- page: H1.7
+  metric: axis_over_rise
+  date: 2026-12-26
+  reason: "literal 320 left the prose with the sentence that used it: the limit on the rejection panel is the scatter and the reading of the markers, not the span of the axis; the claim itself is unchanged"
