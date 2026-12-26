@@ -1,0 +1,51 @@
+dataset_id: hoff-2003-thesis-rates
+title: 'CO2 absorption rates and overall transfer coefficients of the laboratory module, figures of the thesis'
+status: complete
+source:
+  authors:
+  - Hoff, K. A.
+  year: 2003
+  title: Modeling and Experimental Study of Carbon Dioxide Absorption in a Membrane Contactor
+  container: Dr. Ing. thesis, Norwegian University of Science and Technology (NTNU), Trondheim, March 2003
+  url: https://hdl.handle.net/11250/248056
+  access: openly available from the NTNU repository. No PDF and no page image is stored in this repository.
+  licence: not stated in the document (facts extracted; no figure or page image is reproduced)
+acquisition:
+  method: digitised
+  figure: 'Figs 7.16, 7.17, 7.19, 7.21 (rates, pp. 161-163) and Figs 6.3, 6.4 (K_G, pp. 111-112)'
+  tool: 'pdftocairo -svg and a Python reader of the drawn paths (thesis_vector_vec.py and thesis_vector_mkcsv.py, kept in the private notes)'
+  procedure: 'The figures are vector graphics: each marker is one drawn path, and its centre is converted with the drawn axis frame. Markers hidden under others are read as well. K_G is paired with the rate of the same run by its abscissa.'
+  resolution: '0.01 pt in the file, about 0.01 % of the axis'
+  estimated_error: 'below 0.3 % of the axis (check: the abscissas of the rate and K_G figures agree within 0.0003 m/s and 0.03 kPa)'
+  completeness: 'All points of the four rate figures. Fig. 6.4 has a fifth series (loading 0.34) without rates, not included. In Fig. 7.19 the legend gives the open squares to loading 0.324 and the open diamonds to 0.194, the filled ones the other way round; the simulated points are paired by marker shape with the filled ones, whose abscissas they share.'
+  operator: Claude Opus 5.6 (assisted)
+  date: '2026-12-26'
+conditions: '40 C. 7.16: 30 wt% MEA, 0.2 L/min. 7.17: 30 wt% MEA, 5 kPa. 7.19: 15 wt% MEA, 90 kPa. 7.21: 23.5 wt% MDEA, 90 kPa'
+columns:
+- name: figure
+  unit: '-'
+  description: 'figure of the thesis'
+- name: figure_2004
+  unit: '-'
+  description: 'same figure in Hoff et al. (2004)'
+- name: solution
+  unit: '-'
+  description: 'amine solution'
+- name: loading
+  unit: 'mol CO2/mol amine'
+  description: 'inlet loading'
+- name: x_name
+  unit: '-'
+  description: 'abscissa'
+- name: x
+  unit: 'kPa or m/s'
+  description: 'CO2 pressure (mean over the module, see page) or liquid velocity'
+- name: rate_measured_1e4_mol_s
+  unit: '1e-4 mol/s'
+  description: 'measured rate of the module'
+- name: rate_simulated_1e4_mol_s
+  unit: '1e-4 mol/s'
+  description: 'rate simulated by the author at the same conditions'
+- name: K_G_1e4_mol_m2_s_kPa
+  unit: '1e-4 mol/(m2 s kPa)'
+  description: 'overall coefficient, Eq. 5.5: rate over area and log-mean driving force'

@@ -1,0 +1,51 @@
+dataset_id: hoff-2003-thesis-sensitivity
+title: 'Printed sensitivity factors of the absorption rate, Tables 8-2 and 8-3'
+status: complete
+source:
+  authors:
+  - Hoff, K. A.
+  year: 2003
+  title: Modeling and Experimental Study of Carbon Dioxide Absorption in a Membrane Contactor
+  container: Dr. Ing. thesis, Norwegian University of Science and Technology (NTNU), Trondheim, March 2003
+  url: https://hdl.handle.net/11250/248056
+  access: openly available from the NTNU repository. No PDF and no page image is stored in this repository.
+  licence: not stated in the document (facts extracted; no figure or page image is reproduced)
+acquisition:
+  method: transcribed
+  figure: 'Tables 8-2 (p. 169) and 8-3 (p. 170)'
+  tool: 'read by eye from page images and typed'
+  procedure: 'Typed from page images at 200 and 120 dpi.'
+  resolution: 'three digits'
+  estimated_error: 'half of the last printed digit'
+  completeness: 'both tables, all cells'
+  operator: Claude Opus 5.6 (assisted)
+  date: '2026-12-26'
+conditions: 'Module of 28 tubes, 0.43 m, 3 mm; inlet loading zero; D_am = D_cb (p. 168); liquid flow not stated in the tables (base case 0.2 L/min, p. 93)'
+columns:
+- name: table
+  unit: '-'
+  description: 'table of the thesis'
+- name: solution
+  unit: '-'
+  description: 'amine solution'
+- name: p_CO2_kPa
+  unit: 'kPa'
+  description: 'CO2 pressure as printed'
+- name: T_C
+  unit: 'C'
+  description: 'temperature'
+- name: rate_mol_s
+  unit: 'mol/s'
+  description: 'simulated rate'
+- name: factor_2k2
+  unit: '-'
+  description: 'rate with doubled k2 over rate'
+- name: factor_2D_CO2
+  unit: '-'
+  description: 'with doubled diffusivity of free CO2'
+- name: factor_2D_cb
+  unit: '-'
+  description: 'with doubled diffusivity of bound CO2 (and of the amine)'
+- name: factor_irreversible
+  unit: '-'
+  description: 'with the reverse reaction left out'

@@ -1,0 +1,39 @@
+dataset_id: hoff-2004-fig3-mea-40C
+title: 'Fig. 3 of Hoff et al. (2004): equilibrium CO2 pressure and free MEA of 30 wt% MEA at 40 C, the authors'' model curves'
+status: complete
+source:
+  authors:
+  - Hoff, K. A.
+  - Juliussen, O.
+  - Falk-Pedersen, O.
+  - Svendsen, H. F.
+  year: 2004
+  title: Modeling and Experimental Study of Carbon Dioxide Absorption in Aqueous Alkanolamine Solutions Using a Membrane Contactor
+  container: Industrial & Engineering Chemistry Research 43 4908-4921
+  doi: 10.1021/ie034325a
+  access: Publisher PDF held outside the repository, lawful access. No PDF and no page image is stored in this repository.
+  licence: all rights reserved (facts extracted; no figure or page image is reproduced)
+acquisition:
+  method: digitised
+  figure: Fig. 3a (curve 40 C) and Fig. 3b (curve MEA), journal page 4911
+  tool: pdfimages (embedded 600 ppi bitmaps) and numpy/scipy scripts (digitise_fig3a.py, digitise_fig3b.py) kept in the private notes
+  procedure: Curves traced column by column and read at 19 loadings. Free MEA is the drawn mole fraction over its value 0.1122
+    at zero loading.
+  resolution: 1 px = 2.1 % in the pressure, 8.8e-5 in the mole fraction
+  estimated_error: 2 % in the pressure below a loading of 0.45, about 5 % on the steep part (1 px in the loading); 0.001 in
+    the fraction of free MEA
+  completeness: The caption of Fig. 3b says 15 wt% MEA; the drawn fraction at zero loading is that of 30 wt% (0.1122; 15 wt%
+    would be 0.0495), so the curve is used for 30 wt%.
+  operator: Claude Opus 5.6 (assisted)
+  date: '2026-12-26'
+conditions: 30 wt% MEA, 40 C
+columns:
+- name: loading
+  unit: mol CO2/mol MEA
+  description: loading
+- name: p_CO2_eq_kPa
+  unit: kPa
+  description: equilibrium CO2 pressure
+- name: free_MEA_fraction
+  unit: '-'
+  description: free MEA over total MEA
