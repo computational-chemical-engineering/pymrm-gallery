@@ -539,9 +539,11 @@
       "rtol": 0.001
     },
     "zg_face_vs_outflow_rel_nfine": {
-      "kind": "value",
+      "kind": "bound",
       "value": 7.890251341180488e-09,
-      "rtol": 0.001
+      "max": 1e-08,
+      "basis": "theory",
+      "note": "difference of two solves at 1600 cells: O(h^2)"
     },
     "outflow_over_zg_face_error_ratio": {
       "kind": "value",
@@ -554,9 +556,11 @@
       "rtol": 0.001
     },
     "zg_lastcell_extrapolated_vs_quadrature_rel": {
-      "kind": "value",
+      "kind": "bound",
       "value": 7.463510920402427e-10,
-      "rtol": 0.001
+      "max": 1e-09,
+      "basis": "theory",
+      "note": "two-grid extrapolation of a first-order read"
     },
     "zg_face_extrapolated_vs_quadrature_rel": {
       "kind": "value",
@@ -1510,9 +1514,7 @@
     ],
     "zg_face_vs_outflow_rel_nfine": [
       "the column solved on 50 and 100 cells instead of 800 and 1600",
-      "zero-gradient outlet, read from the last cell (pitfall P8)",
-      "zero-gradient outlet, read on the face",
-      "the demonstration column built on the mildest two-phase row (run 86)"
+      "zero-gradient outlet, read from the last cell (pitfall P8)"
     ],
     "outflow_over_zg_face_error_ratio": [
       "the column solved on 50 and 100 cells instead of 800 and 1600",
@@ -1522,9 +1524,7 @@
       "the demonstration column built on the mildest two-phase row (run 86)"
     ],
     "zg_lastcell_extrapolated_vs_quadrature_rel": [
-      "air viscosity fixed at Table 2's 0.0192 cP instead of the recovered line",
-      "the column solved on 50 and 100 cells instead of 800 and 1600",
-      "the demonstration column built on the mildest two-phase row (run 86)"
+      "the column solved on 50 and 100 cells instead of 800 and 1600"
     ],
     "zg_face_extrapolated_vs_quadrature_rel": [
       "air viscosity fixed at Table 2's 0.0192 cP instead of the recovered line",

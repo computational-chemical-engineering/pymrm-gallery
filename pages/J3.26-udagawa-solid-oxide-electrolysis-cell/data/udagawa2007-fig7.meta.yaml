@@ -1,0 +1,47 @@
+dataset_id: udagawa2007-fig7
+title: 'Fig. 7 of Udagawa et al. (2007): reversible potential and losses along the cell at 5000 A/m2'
+status: complete
+provenance_tier:
+  tier: 6
+  note: DIGITISED reads of model curves; the paper has no measurements.
+source:
+  authors:
+  - Udagawa, J.
+  - Aguiar, P.
+  - Brandon, N. P.
+  year: 2007
+  title: 'Hydrogen production through steam electrolysis: Model-based steady state performance of a cathode-supported intermediate
+    temperature solid oxide electrolysis cell'
+  container: Journal of Power Sources 166, 127-136
+  doi: 10.1016/j.jpowsour.2006.12.081
+  access: Publisher PDF held outside the repository (Zotero library), lawful access. No PDF and no page image is stored
+    in this repository.
+  licence: all rights reserved (facts extracted; no figure or page image is reproduced)
+acquisition:
+  method: digitised
+  resolution: embedded 200 dpi grey raster; 1 px = 1.5 mV
+  figure: Fig. 7, journal page 135 (PDF p. 9)
+  tool: poppler pdfimages + the planner's script digitise_udagawa.py (numpy, Pillow), kept in the build notes (gallery-p-notes/j326_data/),
+    not in the repository
+  procedure: Embedded 200 dpi grey raster of the figure. The plot frame coincides with the axis limits and sets the scale.
+    Each line followed column by column (darkness-weighted centre of the nearest dark run, linear prediction from the last
+    12 columns), every fourth column kept.
+  operator: planner (Claude Opus 5.6, assisted); sidecar brought to the repository schema by the builder
+  date: '2026-12-25'
+  estimated_error: +-0.0015 V (1 px); the flat line of the cell voltage about +-0.0005 V
+  completeness: all drawn lines; the first and last percent of the axis are not read
+conditions: full model, Table 3. MODEL curves of the paper, not measurements.
+columns:
+- name: curve
+  unit: '-'
+  description: 0 cell voltage U (sum of all); 1 U minus anode activation; 2 also minus cathode activation; 3 also minus
+    cathode concentration overpotential; 4 reversible potential
+- name: x_over_L
+  unit: '-'
+  description: horizontal axis
+- name: voltage_V
+  unit: V
+  description: vertical axis
+use: scores the solved cell (R1); cell voltage (R2)
+redistribution_basis: Numerical values are facts, not protected by copyright (Feist, 1991); extraction for scientific research
+  is covered by Art. 15n Auteurswet (DSM Art. 3). No figure, table image or page image is reproduced.

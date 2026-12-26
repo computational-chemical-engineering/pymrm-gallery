@@ -1,0 +1,98 @@
+# Page metadata. Validated against models.yaml by scripts/check_metadata.py.
+# models.yaml is canonical; this file must not contradict it.
+id: J3.26
+slug: udagawa-solid-oxide-electrolysis-cell
+title: "Udagawa et al. (2007): at constant current the voltage of an insulated steam electrolysis stack hides most of the ageing of its cells"
+section: J
+status: published
+tier: T1
+priority: P2
+structures: [S3, S7, S10]
+phases: [gas-solid]
+
+authors:
+  - name: "PyMRM Gallery contributors"
+    orcid: null
+
+reference:
+  authors: ["Udagawa, J.", "Aguiar, P.", "Brandon, N. P."]
+  year: 2007
+  title: "Hydrogen production through steam electrolysis: Model-based steady state performance of a cathode-supported intermediate temperature solid oxide electrolysis cell"
+  container: "Journal of Power Sources 166, 127-136"
+  doi: "10.1016/j.jpowsour.2006.12.081"
+  note: >
+    Read from the page images (journal page = PDF page + 126): Eqs. 1-7 (p. 130), Eqs. 8-17 and Table 2 (p. 131),
+    Eqs. 18-25 and Table 3 (p. 132), Figs. 3 and 4 (p. 133), Figs. 5 and 6 (p. 134), Figs. 7 to 9 and the printed
+    voltages (p. 135). The closed heat balance, the held cell, heat loss, sweep air, constant voltage and the hand rule
+    are this page's. No PDF and no page image is stored in the repository.
+
+also:
+  - authors: ["Riegraf, M.", "Riedel, M.", "Jensen, S. H.", "Santhanam, S.", "Ansar, S. A.", "Heddrich, M."]
+    year: 2025
+    title: "Solid Oxide Electrolysis Cells: Bridging Materials Development and Process System Engineering for Gigawatt-Scale Applications"
+    container: "arXiv:2512.16488"
+    note: "Review; section 'Compensating degradation' and Fig. 10 (PDF pp. 32-33), and PDF p. 11 (stack tests are mostly galvanostatic). The direction of the message, in words, is there."
+  - authors: ["Menon, V.", "Janardhanan, V. M.", "Deutschmann, O."]
+    year: 2014
+    container: "Chemical Engineering Science 110, 83-93"
+    doi: "10.1016/j.ces.2013.10.025"
+    note: "Table 4 (p. 88): cell resistances measured by Jensen et al. (2007)."
+  - authors: ["Aguiar, P.", "Adjiman, C. S.", "Brandon, N. P."]
+    year: 2004
+    container: "Journal of Power Sources 138, 120-136"
+    doi: "10.1016/j.jpowsour.2004.06.040"
+    note: "Eq. 37 (p. 127): the extended Butler-Volmer law of the fuel cell anode, with the hydrogen ratio on the growing exponential."
+  - authors: ["Buttler, A.", "Spliethoff, H."]
+    year: 2018
+    container: "Renewable and Sustainable Energy Reviews 82, 2440-2454"
+    doi: "10.1016/j.rser.2017.09.003"
+    note: "Thermoneutral voltage as the standard operation mode of a high temperature electrolyser (p. 2441); current cells often run below it (p. 2444); a stack held at temperature by heaters (p. 2450)."
+
+origin_not_consulted:
+  - authors: ["Jensen, S. H.", "Larsen, P. H.", "Mogensen, M."]
+    year: 2007
+    container: "International Journal of Hydrogen Energy 32, 3253-3257"
+    note: "Not read; its measured resistances are taken from Table 4 of Menon et al. (2014)."
+  - authors: ["O'Brien, J. E.", "Stoots, C. M.", "Herring, J. S.", "Hawkes, G. L."]
+    year: 2005
+    container: "IMECE2005-81921, 117-126"
+    doi: "10.1115/imece2005-81921"
+    note: "Computes a stack under isothermal and under adiabatic operation, among other conditions; abstract read only."
+
+pymrm_min_version: "3.4.1"
+runtime_seconds: 131
+datasets:
+  - udagawa2007-fig1.csv
+  - udagawa2007-fig3.csv
+  - udagawa2007-fig4.csv
+  - udagawa2007-fig5.csv
+  - udagawa2007-fig6.csv
+  - udagawa2007-fig7.csv
+  - udagawa2007-fig8.csv
+  - udagawa2007-fig9.csv
+  - menon2014-table4.csv
+  - check_values.csv
+
+validation:
+  - "every row of the check table (scipy solve_bvp and closed forms, not the page's code) agrees within its rtol before the first result"
+  - "extrapolated finite volumes against solve_bvp for four insulated cells: voltage, outlet temperature and orders"
+  - "the held cell against a quadrature without a grid"
+  - "the exact integral of the closed heat balance (an identity)"
+  - "the Jacobian against central differences"
+  - "each claim has a break row that moves it"
+
+adds: >
+  pymrm supplies the transport and conduction operators, NumJac, newton and the checks (check_jacobian, observed_orders,
+  find_roots). To the paper the page adds the cell held at fixed temperature, a heat balance with the local gas flow and composition, heat loss, sweep air,
+  constant voltage and a hand rule for the size of the effect.
+
+agreement: >
+  With one number read from the flat line of Fig. 3 (the entropy of reaction) the printed equations redraw Figs. 3 to 9 within
+  about a pixel or a few and give the printed voltages. The values are printed on the page and checked by CI.
+
+caveats: >
+  A calculation: no stack was measured, and no dataset on the page is a measurement of a stack. The figures of the paper are
+  model curves. The measured resistances in Table 4 of Menon et al. (2014) are second hand; they are the input of an estimate
+  and test nothing, so the data tier stays 6. Heat capacities are constant NIST values, borrowed from page D3.8; gas
+  conductivities, the closed balance, heat loss, sweep air, ageing as one factor and all thresholds are CHOSEN. Steady states
+  only. The message holds at constant current for a stack that loses little heat and gets little sweep air, with all cells aged alike.

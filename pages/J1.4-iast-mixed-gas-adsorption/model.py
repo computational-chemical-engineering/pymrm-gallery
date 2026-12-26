@@ -25,6 +25,7 @@ these functions.
 """
 import numpy as np
 from numpy.polynomial.legendre import leggauss
+from scipy.interpolate import CubicSpline
 from scipy.optimize import minimize_scalar
 from pymrm import NumJac, newton
 
@@ -129,6 +130,44 @@ def dualsite_pure(ma, ba, mb, bb, scale=1.0, tol=TOL):
     return dict(n=nf, z=zf, Pinv=Pinv, K=(ma * ba + mb * bb) * scale)
 
 
+def tabulated_pure(Pp, nn, K):
+    """Pure isotherm from a table, with ``z`` and ``Pinv`` by interpolation.
+
+    ``n`` is a cubic spline in ``ln P``; ``z`` is its integral over ``d ln t`` (eq. 19)
+    plus the Henry segment ``K P[0]``; ``Pinv`` interpolates ``ln P`` as a function of
+    ``ln z``, which is monotone, so no nested solve is needed.
+
+    The table must cover ``P_i(z)`` of the component at every state that :func:`iast` solves.
+    For the component with the smaller amount adsorbed that can be far above the mixture
+    pressure. ``Prange`` holds the ends of the table, and :func:`iast` raises beyond them.
+
+    Parameters
+    ----------
+    Pp : ndarray
+        Increasing pressures of the table; the first lies inside the linear range.
+    nn : ndarray
+        Amounts adsorbed at ``Pp``.
+    K : float
+        Henry constant, for the segment ``[0, Pp[0]]``.
+
+    Returns
+    -------
+    dict
+        ``n``, ``z``, ``Pinv`` and ``K`` as in :func:`langmuir_pure`, and ``Prange``.
+    """
+    lnp = np.log(np.asarray(Pp, float))
+    spline_n = CubicSpline(lnp, np.asarray(nn, float))
+    anti = spline_n.antiderivative()
+    zt = K * Pp[0] + anti(lnp) - anti(lnp[0])
+    lnz = np.log(zt)
+    spline_z = CubicSpline(lnp, lnz)
+    spline_p = CubicSpline(lnz, lnp)
+    return dict(n=lambda P_: spline_n(np.log(P_)),
+                z=lambda P_: np.exp(spline_z(np.log(P_))),
+                Pinv=lambda zz: np.exp(spline_p(np.log(zz))),
+                K=K, Prange=(float(Pp[0]), float(Pp[-1])))
+
+
 # ------------------------------------------------------------- IAST solve
 def iast(Pt, y1v, pure1, pure2, tol=TOL, backward_tol=1e-8, zfac2=1.0, nt_mode="harmonic"):
     """Solve eqs. (36) to (42) for a vector of binary states.
@@ -162,6 +201,8 @@ def iast(Pt, y1v, pure1, pure2, tol=TOL, backward_tol=1e-8, zfac2=1.0, nt_mode="
     ------
     RuntimeError
         When newton does not converge.
+    ValueError
+        When a table of :func:`tabulated_pure` is too short for a state, or ``nt_mode`` is unknown.
     """
     Pt = np.broadcast_to(np.asarray(Pt, float), np.shape(y1v)).ravel().copy()
     y1v = np.asarray(y1v, float).ravel()
@@ -179,6 +220,11 @@ def iast(Pt, y1v, pure1, pure2, tol=TOL, backward_tol=1e-8, zfac2=1.0, nt_mode="
         raise RuntimeError(f"IAST newton failed ({sol.message})")
     zz = np.exp(sol.x[:, 0])
     P1v, P2v = pure1["Pinv"](zz), pure2["Pinv"](zfac2 * zz)
+    for name, pure, Pv in (("1", pure1, P1v), ("2", pure2, P2v)):
+        lo, hi = pure.get("Prange", (0.0, np.inf))
+        if np.any(Pv < lo * (1 - 1e-9)) or np.any(Pv > hi * (1 + 1e-9)):
+            raise ValueError(f"IAST needs component {name} from P = {Pv.min():.4g} to {Pv.max():.4g}; "
+                             f"its table covers {lo:.4g} to {hi:.4g}")
     x1v = Pt * y1v / P1v                                          # eq. (22)
     n1o, n2o = pure1["n"](P1v), pure2["n"](P2v)
     if nt_mode == "harmonic":
@@ -454,9 +500,10 @@ def path_rhs_trap(n_nodes, Pt, ya, yb, pure1, pure2, rule="trapezoid", **iast_kw
 def circulation(model, ngauss=48, skip_edge4=False, Pa=0.2, Pb=1.0, ya=0.2, yb=0.8):
     """Loop integral of ``n_t d ln P + (n1/y1 - n2/y2) d y1`` around a rectangle.
 
-    Zero for any mixture model with a spreading pressure (a state function). A
-    nonzero value proves that the model has none; a zero value proves nothing
-    alone, because errors of opposite sign inside the rectangle cancel.
+    Zero for any mixture model with a spreading pressure (a state function) and a
+    perfect gas phase. For a perfect gas phase a nonzero value proves that the model
+    has none; a zero value proves nothing alone, because errors of opposite sign
+    inside the rectangle cancel.
 
     Parameters
     ----------

@@ -289,6 +289,13 @@
       "basis": "chosen",
       "note": "the same at 1e3 K/s, below the range of the paper"
     },
+    "c11_hold_spread": {
+      "kind": "bound",
+      "value": 0.14622194597743204,
+      "min": 0.1,
+      "basis": "chosen",
+      "note": "the same at 1e5 K/s to 1260 K, held until the coal has reacted"
+    },
     "c11_mid_spread": {
       "kind": "value",
       "value": 0.09892935871227149,
@@ -631,6 +638,16 @@
       "value": 0.05755267329305632,
       "rtol": 0.002
     },
+    "r5_held_rms_lignite_0": {
+      "kind": "value",
+      "value": 0.07040550110050892,
+      "rtol": 0.001
+    },
+    "r5_held_rms_lignite_3": {
+      "kind": "value",
+      "value": 0.07354391377172802,
+      "rtol": 0.001
+    },
     "r5_low_edge_bituminous": {
       "kind": "value",
       "value": 0.03236453596428792,
@@ -683,12 +700,12 @@
     },
     "r6_cond_fast_min": {
       "kind": "value",
-      "value": 0.6178750031663156,
+      "value": 0.6179,
       "rtol": 0.005
     },
     "r6_cond_fast_max": {
       "kind": "value",
-      "value": 0.6349357113546177,
+      "value": 0.6349,
       "rtol": 0.005
     },
     "r4_cond_ratio_bituminous": {
@@ -928,6 +945,15 @@
     ],
     "r6_cond_fast_max": [
       "0.635"
+    ],
+    "r5_held_rms_lignite_0": [
+      "0.070"
+    ],
+    "r5_low_edge_bituminous": [
+      "0.03"
+    ],
+    "r5_edge_bituminous": [
+      "0.48"
     ]
   },
   "breaks": {
@@ -1272,6 +1298,9 @@
     "c11_slow_spread": [
       "fast and slow rate exchanged, 3e4 for 1e4 K/s"
     ],
+    "c11_hold_spread": [
+      "spread after a hold read at 2100 K instead of 1260 K"
+    ],
     "c11_mid_spread": [
       "alpha1 = 0.7 added to the refits",
       "alpha1 changed without refitting the rates",
@@ -1378,6 +1407,14 @@
     ],
     "r5_left_out_better": [
       "coals and schemes exchanged in the comparisons"
+    ],
+    "r5_held_rms_lignite_0": [
+      "coals and schemes exchanged in the comparisons",
+      "first energy held at 10 kcal/mol instead of 20"
+    ],
+    "r5_held_rms_lignite_3": [
+      "coals and schemes exchanged in the comparisons",
+      "first energy held at 10 kcal/mol instead of 20"
     ],
     "r5_low_edge_bituminous": [
       "coals and schemes exchanged in the comparisons"
@@ -1545,7 +1582,7 @@
     ]
   },
   "rows": {
-    "defined": 39,
-    "recorded": 39
+    "defined": 41,
+    "recorded": 41
   }
 }

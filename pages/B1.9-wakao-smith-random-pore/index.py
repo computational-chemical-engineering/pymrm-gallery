@@ -182,7 +182,7 @@ def say(text, **v):
 # **Printed.** $D^\circ_{AB}$ = 0.697 atm cm²/s for nitrogen-helium at 24 °C (p. 830); $\bar D_{ki}$ = 0.0072
 # cm²/s (Eq. 16, p. 830); end area 5.07 cm² (Table 2, p. 829); porosities, radii and thicknesses in Table 1 (p. 828).
 #
-# **What the authors fitted.** $\bar D_{ki}$ was read from their own fluxes: straight lines through pellets C, D
+# **What the authors fitted.** $\bar D_{ki}$ was read from their own fluxes: straight lines on a logarithmic flux axis through pellets C, D
 # and E at 1, 2 and 3 atm (Fig. 3a), extrapolated to $\varepsilon_a = 0$ (Eqs. 14 to 16, p. 830). So the test is not free of measured flux data. The micropore radius from
 # nitrogen adsorption gives almost the same diffusivity, and the page scores that reading as well. For
 # the macropores no constant was fitted to a flux.
@@ -357,16 +357,16 @@ say("| mean calculated/observed | A | B | C | D | E |\n|---|---|---|---|---|---|
 # %%
 say("**The power of the macroporosity.** With $\\varepsilon_a^m$ in the macropore term and the rest unchanged, the best $m$ is <<m:.3f>>. Over the four readings, "
     "the 32 rounding corners of the five macroporosities and the five fits with one pellet left out (<<n:d>> fits), it stays between <<a:.2f>> and <<b:.2f>>. "
-    "With the micropore diffusivity fitted too it is <<m1:.2f>> without and <<m2:.2f>> with the series path. With the square rule kept inside the powder, "
-    "the square rule for the macroporosity is firm.\n\n"
-    "**The series path.** Its need rests on the micropore diffusivity and on the square rule inside the powder. At the authors' value the formula without it scores <<ns:.3f>>. A fitted power of the "
+    "With the micropore diffusivity fitted too it is <<m1:.2f>> without and <<m2:.2f>> with the series path. The square rule inside the powder was kept in all of these; "
+    "the best power stays near the 2 of the paper (<<nm:.2f>> without the series path, see below).\n\n"
+    "**The series path.** Its need rests on the micropore diffusivity and on the square rule inside the powder; the square of the macroporosity makes it look larger. At the authors' value the formula without it scores <<ns:.3f>>. A fitted power of the "
     "macroporosity (<<nm:.2f>>) brings that to <<nf:.3f>>, still above the unfitted formula. Two changes of the powder make the formula without a series path about as good as the formula. "
     "One is a micropore diffusivity <<fk:.2f>> times larger (<<fr:.3f>>). That is a pore radius of <<fa:.0f>> Angstrom, and nitrogen adsorption, which is independent of the fluxes, "
     "gives 23 to 25 (p. 829). The other keeps the radius and takes the power <<q:.2f>> instead of 2 on the powder's porosity $\\varepsilon_i/(1-\\varepsilon_a)$ in Eq. 6 (<<qr:.4f>>, inside the rounding "
     "range of the formula). Adsorption does not test that power.\n\n"
     "**How well its size is known.** Half the series term scores <<h:.3f>>, inside the rounding range of the formula (<<lo:.3f>> to <<hi:.3f>>); twice the term scores "
     "<<dd:.3f>>, outside it. The best multiplier is <<x:.2f>>, or <<xd:.2f>> with the other reading of pellet D. So at this micropore "
-    "diffusivity and with the square rule in the powder, the data fix the size of the series path to about a factor 2; with the diffusivity fitted as "
+    "diffusivity and with both square rules, the data fix the size of the series path to about a factor 2; with the diffusivity fitted as "
     "well, the best multiplier is <<x2:.2f>> at <<f2:.2f>> times the diffusivity (rms <<r2:.3f>>).",
     m=B["best_m"], n=B["c6_n"], a=B["c6_min"], b=B["c6_max"], ns=B["rms_noseries"], nm=B["noseries_fit_m"], nf=B["noseries_fit_rms"],
     fk=B["noseries_Dki_factor"], fr=B["noseries_Dki_rms"], fa=B["noseries_Dki_factor"] * C0.Dki / M.knudsen(1), h=B["half"], lo=B["c5_ws_min"], hi=B["c5_ws_max"], dd=B["double"], x=B["mult"], xd=B["mult_D"],
@@ -725,10 +725,22 @@ print(f"run time (here {time.time() - T_START:.1f} s; " + ", ".join(f"{k} {v:.1f
 # ## Reuse
 
 # %%
+_ea, _ei, _ai, _aa = 0.18, 0.34, 84, 4800  # the second alumina of the paper (p. 833), not one of the five pellets
+
+
+def _f(P, Dki=None):
+    """F with the micropore diffusivity of this powder over F with knudsen(radius), nitrogen-helium, alpha = 0, y_A = 0.5."""
+    Da = 1 / (P / C0.D0 + 1 / M.knudsen(_aa))
+    F = lambda Dki: M.joint(_ea, Da, (_ei / (1 - _ea)) ** 2 / (P / C0.D0 + 1 / Dki))
+    return F(C0.Dki) / F(M.knudsen(_ai))
+
+
 say("- **To estimate a pellet diffusivity** from two porosities and two mean radii, use `joint(ea, Da, Di)` with Eqs. 5 and 6 (`Runs.diffusivities`). "
-    "It returns $F$ in $N_A = -(P/RT)\\,F\\,dy_A/dx$. The paper's $D_e$ (Eq. 17) is $(1-\\alpha y_A)F$, <<a:.1f>> to <<b:.1f>> times larger in the <<k:d>> runs at the mean composition of each run. "
-    "For another gas or temperature replace `D0` by $P D_{AB}$ of that pair (atm cm²/s) and multiply both Knudsen diffusivities, `knudsen(a)` for the macropores and $\\bar D_{ki}$ (`Config.Dki`, 0.0072 cm²/s), by $\\sqrt{(28.01/M)(T/297.15)}$: both are for nitrogen at 24 °C. "
-    "It worked to about <<r:.0f>> % for one powder pressed to five densities, one gas pair and one temperature. "
+    "It returns $F$ in $N_A = -(P/RT)\\,F\\,dy_A/dx$. The paper's $D_e$ (Eq. 17) is $(1-\\alpha y_A)F$. Eq. 18 gives one mean $D_e$ for a whole run. With $N_A$ calculated from the formula it is <<a:.1f>> to <<b:.1f>> times $F$ at the mean composition of that run, over the <<k:d>> runs. A pellet model with the flux law above takes $F$ at the local composition, with the $\\alpha$ of its reaction (see the reaction item below). "
+    "Take both Knudsen diffusivities from `knudsen(a)` with the mean radius of that pore class, or the micropore value from a flux (next item); `Config.Dki`, 0.0072 cm²/s, is the value for the 23 Angstrom micropores of this powder. "
+    "For another gas or temperature replace `D0` by $P D_{AB}$ of that pair (atm cm²/s) and multiply both Knudsen diffusivities by $\\sqrt{(28.01/M)(T/297.15)}$: `knudsen(a)` and 0.0072 are for nitrogen at 24 °C. "
+    "Keeping 0.0072 for a powder with other micropores is an error: for the second alumina of the paper (p. 833: porosities <<ea:.2f>> and <<ei:.2f>>, radii <<ai:.0f>> and <<aa:.0f>> Angstrom), here with nitrogen-helium, $\\alpha = 0$, $y_A$ = 0.5 and <<P1:d>> atm, it gives $F$ <<f1:.2f>> times the value with `knudsen(<<ai:.0f>>)`, and <<f10:.2f>> times at <<P2:d>> atm. "
+    "The formula worked to about <<r:.0f>> % for one powder pressed to five densities, one gas pair and one temperature. "
     "The authors report agreement for a second alumina with larger pores in isobutane-helium (p. 833); that is not recomputed here.\n"
     "- **Read the micropore diffusivity from adsorption or from a flux**, and state which. Here the two give nearly the same value; the case for the series path depends on that value.\n"
     "- **Do not read the formula as the conductivity of a random grain network**, and do not use `network` to predict a pellet: of the pore structure it knows only the macroporosity, "
@@ -738,9 +750,9 @@ say("- **To estimate a pellet diffusivity** from two porosities and two mean rad
     "- **For a reaction in the pellet**, the flux ratio follows from the reaction, not from these runs. For A → B at constant pressure, one mole of B per mole of A, "
     "set $\\alpha = 0$: then $F = D_e$, and it goes into a pellet model such as `B1.1` or `B1.4`. With the helium-nitrogen ratio $F$ would be <<c:.2f>> to <<d:.2f>> "
     "of that value (the five pellets, 1 to 12 atm, $y_A = 0.5$).\n"
-    "- **Related pages:** `A4.3` (dusty gas), `A4.4` (Knudsen and bulk diffusion in one pore), `A4.8` (counter-diffusion with a net flux), "
+    "- **Related pages:** `A4.3` (dusty gas), `A4.4` (Knudsen and bulk diffusion in one pore), `A4.8` (two vapours evaporating through stagnant air), "
     "`B1.1` (effectiveness factor), `B1.4` (diffusion limitation from a measured rate).",
-    a=B["reuse_de_min"], b=B["reuse_de_max"], k=len(T["t2"]), r=100 * B["rms_ws"], w=B["net_worse"], o=down(100 * B["c16_gap"], 1),
+    a=B["reuse_de_min"], b=B["reuse_de_max"], k=len(T["t2"]), ea=_ea, ei=_ei, ai=_ai, aa=_aa, P1=1, P2=10, f1=_f(1), f10=_f(10), r=100 * B["rms_ws"], w=B["net_worse"], o=down(100 * B["c16_gap"], 1),
     c=B["reuse_pair_min"], d=B["reuse_pair_max"])
 
 # %%

@@ -1,0 +1,68 @@
+# Page metadata. Validated against models.yaml by scripts/check_metadata.py.
+# models.yaml is canonical; this file must not contradict it.
+id: I1.21
+slug: cu-chabazite-scr-ammonia-store
+title: "Olsson et al. (2015): how much of the ammonia stored on an SCR catalyst removes NO when the catalyst heats up"
+section: I
+status: published
+tier: T1
+priority: P2
+structures: [S4, S7, S8]
+phases: [gas-solid]
+
+authors:
+  - name: "PyMRM Gallery contributors"
+    orcid: null
+
+reference:
+  authors: ["Olsson, L.", "Wijayanti, K.", "Leistner, K.", "Kumar, A.", "Joshi, S. Y.", "Kamasamudram, K.", "Currier, N. W.", "Yezerets, A."]
+  year: 2015
+  title: "A multi-site kinetic model for NH3-SCR over Cu/SSZ-13"
+  container: "Applied Catalysis B: Environmental 174-175, 212-224"
+  doi: 10.1016/j.apcatb.2015.02.037
+  note: >
+    Read from the page images (journal page = PDF page + 211): Eqs. 1-4 (p. 214), Eq. 6 and Tables 1 and 2 (p. 215), site
+    densities and Fig. 6 (p. 219), Fig. 8 (p. 220), Fig. 10 (p. 221), Fig. 11 (p. 222). No PDF and no page image is stored in the
+    repository.
+
+also_read:
+  - authors: ["Olsson, L.", "Sjovall, H.", "Blint, R. J."]
+    year: 2008
+    title: "A kinetic model for ammonia selective catalytic reduction over Cu-ZSM-5"
+    container: "Applied Catalysis B: Environmental 81, 203-217"
+    doi: 10.1016/j.apcatb.2007.12.011
+    note: "Film coefficient, Sh = 3 (p. 206); runs with steps in the ammonia feed at 175 and 350 C (p. 215)."
+
+pymrm_min_version: "3.4.1"
+runtime_seconds: 275
+datasets:
+  - olsson2015-fig6a-curves.csv
+  - olsson2015-fig6b-curves.csv
+  - olsson2015-fig8b-plateaus.csv
+  - olsson2015-fig10-fig11-plateaus.csv
+  - olsson2015-fig11a-no-curves.csv
+  - olsson2015-fig11b-nh3-curves.csv
+  - olsson2015-fig11b-release.csv
+  - olsson2015-fig11-temperature.csv
+  - check_values.csv
+
+validation:
+  - "55 check rows of another program without page code agree within their rtol before the first result; the ramp rows use a second-order scheme along the bed, the up20 rows the page's own"
+  - "orders on three grids, halved time steps, two to five washcoat layers"
+  - "the front formula for fast rates against its closed form for one Langmuir site, and the full model with fast rates against the formula"
+  - "uptake of a clean catalyst against the equilibrium store"
+  - "each claim but one identity has a break row that fails it"
+
+adds: >
+  A run that the paper does not print: the ammonia dosing stops while NO flows on, and the catalyst heats up. The page splits the stored
+  ammonia into used, slipped and oxidised, finds a ceiling for the used part and derives why it is flat. pymrm carries the
+  transient channel with film and resolved washcoat in one Newton system; the message does not need it.
+
+agreement: >
+  With the printed constants the page returns the authors' drawn lines of Figs. 8b, 10 and 11 (DIGITISED). Against the
+  measured lines it is as far off as the authors' own lines. The model gives off less ammonia than was measured at the three steps from 208 to 358 C (30, 5 and 0.5 against 39, 17 and 5 mol/m3). The values are printed on the page and checked by CI.
+
+caveats: >
+  The constants of the reactions with NO were determined in runs with the dosing on; the paper's runs with the dosing stopped (Figs. 1b and 3 to 6) have no NO in the gas. Channel
+  diameter, washcoat density, gas diffusivity and the state of the gas flow are not printed and are chosen. Feeds of 200 and 800 ppm NO and
+  doses other than 1 are extrapolations. No heat balance, no NO2, no hydrocarbons, no ageing.

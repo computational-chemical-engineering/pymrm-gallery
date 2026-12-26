@@ -1,11 +1,14 @@
 id: I1.21
 section: I
-title: Cu-chabazite NH3-SCR monolith with NH3 storage
 catalog_reference: 'Olsson et al., Applied Catalysis B: Environmental 174-175 (2015)'
 priority: P2
 tier: T1
-structures: S4+S7+S8
 status: needs-paper
+title: 'Olsson et al. (2015): how much of the ammonia stored on an SCR catalyst removes NO when the catalyst heats up'
+source_decision: 'DECIDED BY THE PLANNER 2026-12-25 FROM THE PAGE IMAGES (300 PPI). ORIGIN ON DISK, READ (APPL. CATAL. B 174-175, 212-224, PAGE = PDF + 211).
+  EQS. 1-6, TABLES 1 AND 2 AND THE SITE DENSITIES PRINTED IN FULL; RESULTS ONLY AS FIGURES (6, 8B, 10, 11 DIGITISED). FILM FROM OLSSON 2008 (ON DISK, SH = 3).
+  CHANNEL DIAMETER AND WASHCOAT DENSITY CHOSEN; FLOW COUNTED AT 0 C (FROM FIGS. 7 AND 9).'
+structures: [S4, S7, S8]
 reference:
   authors:
   - Olsson, L.
@@ -18,18 +21,13 @@ reference:
   - Yezerets, A.
   year: 2015
   title: A multi-site kinetic model for NH3-SCR over Cu/SSZ-13
-  container: 'Applied Catalysis B: Environmental 174-175 212-224'
+  container: 'Applied Catalysis B: Environmental 174-175, 212-224'
   doi: 10.1016/j.apcatb.2015.02.037
 paper:
-  on_disk: null
-  open_access: false
-  checked: '2026-12-13'
-blocker:
-  kind: paper
-  question: ''
-  detail: 'PDF not on disk; requested from zotero on 2026-12-13 (TR09 browser route).
-    Details and all references: docs/catalog-extension-2026-12.yaml.'
-  artifacts: []
-notes: 'Catalogue extension 2026-12-13. Data availability judged from abstracts: confirm
-  the paper prints its equations and data before building.'
-updated: '2026-12-13'
+  on_disk: '/home/eajfpeters/Zotero/data/storage/QA7FUQMP/Olsson - 2015 - A multi-site kinetic model for NH3-SCR over Cu SSZ-13.pdf'
+  open_access: null
+  checked: '2026-12-25'
+blocker: null
+notes: 'The case file was stale (needs-paper, blocker paper, structures as the string S4+S7+S8). Second source on disk: Olsson, Sjovall and Blint (2008), Appl. Catal. B 81, 203-217,
+  doi 10.1016/j.apcatb.2007.12.011 (film coefficient only). Figs. 10a and 11a label the measured NO line "NH3 Exp.". Eq. 1 prints no minus sign before the convective term, and Eq. 4 has the gas-bulk minus reaction-layer difference the wrong way round for the signs of Eqs. 1 and 2.'
+updated: '2026-12-25'

@@ -1,0 +1,45 @@
+dataset_id: olsson2015-fig10-fig11-plateaus
+title: "Figs. 10 and 11 of Olsson et al. (2015): gas leaving at the end of each temperature step"
+status: complete
+provenance_tier:
+  tier: 4
+  note: DIGITISED figure reads, not data tables.
+source:
+  authors: ["Olsson, L.", "Wijayanti, K.", "Leistner, K.", "Kumar, A.", "Joshi, S. Y.", "Kamasamudram, K.", "Currier, N. W.", "Yezerets, A."]
+  year: 2015
+  title: "A multi-site kinetic model for NH3-SCR over Cu/SSZ-13"
+  container: "Applied Catalysis B: Environmental 174-175, 212-224"
+  doi: 10.1016/j.apcatb.2015.02.037
+  access: Publisher PDF held outside the repository, lawful access. No PDF and no page image is stored in this repository.
+  licence: all rights reserved (facts extracted; no figure or page image is reproduced)
+acquisition:
+  method: digitised
+  resolution: "300 ppi; 1 px = 1.56 ppm and 0.38 min"
+  figure: "Figs. 10 and 11, journal pages 221 and 222 (PDF pages 10 and 11)"
+  tool: "poppler pdfimages + the planner's script digitise.py (numpy, Pillow), kept in the build notes (gallery-p-notes/i121_data/), not in the repository"
+  procedure: >
+    Embedded 300 ppi image; colour classes per pixel column, legend masked, axes from the centroids of the major tick marks. Value = mean row of the class in the column. Medians over the window at the end of each step; a line hidden by the axis is read as 0.
+  operator: planner (Claude Opus 5.6, assisted); sidecar brought to the repository schema by the builder
+  date: 2026-12-25
+  estimated_error: "concentration +-2 ppm (N2O +-0.1); temperature +-1 C"
+  completeness: "12 steps; the drawn lines at 258.3 and 308 C are not steady at the end of the step"
+conditions: >
+  400 ppm NH3, 400 ppm NO, 8 % O2, 5 % H2O (p. 214), stepwise heating from 100 to 600 C. measured = line of the authors' measurement; drawn = line of the authors' simulation. Fig. 10 is drawn with reactions 1 to 6 only.
+columns:
+  - {name: T_C, unit: "degC", description: "catalyst temperature drawn in the figure (panels a and b, mean)"}
+  - {name: window_start_min, unit: "min", description: "start of the averaging window"}
+  - {name: window_end_min, unit: "min", description: "end of the averaging window"}
+  - {name: fig11a_NO_measured, unit: "ppm", description: "NO leaving, measured line of Fig. 11a"}
+  - {name: fig11a_NO_drawn, unit: "ppm", description: "NO leaving, drawn line of Fig. 11a"}
+  - {name: fig11b_NH3_measured, unit: "ppm", description: "NH3 leaving, measured line of Fig. 11b"}
+  - {name: fig11b_NH3_drawn, unit: "ppm", description: "NH3 leaving, drawn line of Fig. 11b"}
+  - {name: fig11c_N2O_measured, unit: "ppm", description: "N2O leaving, measured line of Fig. 11c"}
+  - {name: fig11c_N2O_drawn, unit: "ppm", description: "N2O leaving, drawn line of Fig. 11c"}
+  - {name: fig10a_NO_measured, unit: "ppm", description: "NO leaving, measured line of Fig. 10a"}
+  - {name: fig10a_NO_drawn, unit: "ppm", description: "NO leaving, drawn line of Fig. 10a"}
+  - {name: fig10b_NH3_measured, unit: "ppm", description: "NH3 leaving, measured line of Fig. 10b"}
+  - {name: fig10b_NH3_drawn, unit: "ppm", description: "NH3 leaving, drawn line of Fig. 10b"}
+use: "Scores the page's steady states against the drawn and the measured lines (R1)."
+redistribution_basis: >
+  Numerical values are facts, not protected by copyright (Feist, 1991); extraction for scientific research is
+  covered by Art. 15n Auteurswet (DSM Art. 3). No figure, table image or page image is reproduced.

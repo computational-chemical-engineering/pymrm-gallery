@@ -5,7 +5,7 @@
     "pymrm": "3.4.1",
     "numpy": "2.5.4",
     "scipy": "1.18.1",
-    "openblas_coretype": "default",
+    "openblas_coretype": "Haswell",
     "threads": "1"
   },
   "metrics": {
@@ -119,6 +119,12 @@
       "rtol": 0.001,
       "note": "solver at y2 = 1e-6, P = 10; first-order approach in y2"
     },
+    "trace_exchanged_strong_ratio_P10": {
+      "kind": "value",
+      "value": 11.000000000000002,
+      "rtol": 1e-09,
+      "note": "closed form; pair U with the capacities exchanged, trace of the component of larger b"
+    },
     "henry_model_solver_max_rel": {
       "kind": "bound",
       "value": 2.174349832795058e-16,
@@ -179,6 +185,18 @@
       "max": 2.1,
       "basis": "theory",
       "note": "refinement converges, at second order, to the wrong value"
+    },
+    "pi_quadrature_no_anchor_rel_t0_1em2": {
+      "kind": "value",
+      "value": 0.03974743221087251,
+      "rtol": 0.001,
+      "note": "Henry segment dropped, the table starting at 1e-2 P"
+    },
+    "pi_quadrature_no_anchor_rel_t0_1em1": {
+      "kind": "value",
+      "value": 0.2890652968402079,
+      "rtol": 0.001,
+      "note": "Henry segment dropped, the table starting at 0.1 P"
     },
     "gibbs_path_trap65_rel": {
       "kind": "value",
@@ -373,6 +391,12 @@
     "trace2_solver_vs_closed_rel": [
       "1.2e-6"
     ],
+    "pi_quadrature_no_anchor_rel_t0_1em2": [
+      "4 %"
+    ],
+    "pi_quadrature_no_anchor_rel_t0_1em1": [
+      "29 %"
+    ],
     "selectivity_capacity_only_ratio_P1": [
       "1.46"
     ],
@@ -494,6 +518,9 @@
       "m2 -> m1 in pair U (the models coincide again)",
       "m2 -> 0 in extended Langmuir (m1 - m2 doubled)"
     ],
+    "trace_exchanged_strong_ratio_P10": [
+      "exchanged pair with equal capacities (the models coincide)"
+    ],
     "unequal_m_nt_dev_y_at_sup": [
       "window supremum read off the y1 scan, not refined"
     ],
@@ -516,6 +543,12 @@
     "pi_quadrature_rel_err_257": [
       "linear grid instead of logarithmic in eq. (19)",
       "Henry anchor dropped (t0 = 1e-3)"
+    ],
+    "pi_quadrature_no_anchor_rel_t0_1em2": [
+      "Henry segment kept for a table starting at 1e-2 P and 1e-1 P"
+    ],
+    "pi_quadrature_no_anchor_rel_t0_1em1": [
+      "Henry segment kept for a table starting at 1e-2 P and 1e-1 P"
     ],
     "pi_quadrature_observed_order": [
       "left rectangle rule instead of the trapezoid"
@@ -598,7 +631,7 @@
     ]
   },
   "rows": {
-    "defined": 30,
-    "recorded": 30
+    "defined": 32,
+    "recorded": 32
   }
 }

@@ -3304,7 +3304,7 @@ models:
     title: "Wakao and Smith (1962): the random-pore diffusivity on its own pellets and on a random grain network"
     description: >
       The three-path formula for the effective diffusivity of a bidisperse pellet, tested on
-      the authors' 22 printed helium-nitrogen fluxes through five alumina pellets: the data fix
+      the authors' 22 printed helium-nitrogen fluxes through five alumina pellets: the data support
       the square rule for the macroporosity, given the same rule inside the powder, but do not
       prove the series path, since a better conducting powder does as well without it. The page
       shows how the formula's shares move with density and pressure and, by solving the
@@ -3323,7 +3323,7 @@ models:
       container: "Chemical Engineering Science 17, 825-834"
       doi: 10.1016/0009-2509(62)87015-8
     predicts: [effective diffusivity of a bidisperse pellet, macropore micropore and series shares, counter-diffusion flux at constant pressure, implied tortuosity]
-    pymrm_api: [construct_grad, construct_div, newton, checks.find_roots, checks.observed_orders]
+    pymrm_api: [construct_grad, construct_div, construct_convflux_upwind_int, newton, checks.find_roots, checks.observed_orders]
     data: {tier: 2, method: table, status: complete}
     related: [A4.3, A4.4, A4.8, B1.1, B1.4]
 
@@ -4214,12 +4214,13 @@ models:
       Two competing first-order reactions with the six constants printed by Kobayashi, Howard and Sarofim. The page
       recovers one heating time per curve calculated in the paper (which prints only a range) and tests the constants on the
       digitised yields of a lignite and a bituminous coal. Refits to both coals with very different low-temperature
-      yields all lie closer to these yields than the printed set. They agree on the yield at 1e5 K/s, differ by about
-      0.099 <!-- claim: c11_mid_spread --> at 1e4 K/s, the lowest rate of the paper (no run combines it with 2100 K), and by more in an
-      extrapolation below it. The consecutive scheme of the printed discussion, with four constants fitted on each side, a second
+      yields all lie closer to these yields than the printed set. Heated to 2100 K they differ by about 0.02 <!-- claim: c11_fast_spread --> at 1e5 K/s, by about
+      0.099 <!-- claim: c11_mid_spread --> at 1e4 K/s, the lowest rate of the paper (no run combines it with 2100 K), and by more at lower
+      rates, which is an extrapolation. The consecutive scheme of the printed discussion, with four constants fitted on each side, a second
       yield of 1 and a first yield of 0.3 in both, fits Fig. 6 somewhat better; this advantage nearly goes when two long-hold symbols of Fig. 2 are
-      counted, but not when both yields are fitted too (six constants each). A sphere with radial conduction gives the
-      particle size above which the yield falls by 0.01.
+      counted, but not when both yields are fitted too (six constants each). A sphere with radial conduction shows that at the
+      particle size of the paper (44 um taken, thermal diffusivity 1e-7 m2/s chosen) the final yield at 2100 K is that of an
+      isothermal particle.
     section: B
     status: published
     page: pages/B3.7-kobayashi-two-rate-devolatilisation/
@@ -4232,7 +4233,7 @@ models:
       year: 1977
       container: "Symposium (International) on Combustion 16(1), 411-425"
       doi: 10.1016/S0082-0784(77)80341-X
-    predicts: [volatile yield against time and furnace temperature, effect of heating rate and final temperature on yield, particle size above which the yield falls]
+    predicts: [volatile yield against time and furnace temperature, effect of heating rate and final temperature on yield, effect of radial conduction on the final yield for a given surface history]
     pymrm_api: [construct_grad, construct_div, NumJac, newton, checks.observed_orders]
     data: {tier: 4, method: digitised, status: partial, note: "Fig. 6 digitised by the planner: 133 symbols and 12 calculated curves; two long-hold symbols of Fig. 2"}
     note: >
@@ -6103,7 +6104,7 @@ models:
       and equilibrium constants. The comparisons also use C2.1's equilibrium correlation and an SVNA enthalpy band. The comparison is with the authors' simulated outlets; no measured data are
       judged.
     page: pages/D3.8-degroote-froment-cpox-adiabatic-reformer/
-    related: [D3.1, C2.1, I1.9, D3.7, D3.5, J3.27, H1.11]
+    related: [D3.1, C2.1, I1.9, D3.7, D3.5, J3.27, H1.11, J3.26]
 
   - id: D3.9
     slug: korsten-hoffmann-hds-trickle-bed
@@ -6201,7 +6202,7 @@ models:
     data: {tier: 6, method: digitised, status: placeholder}
     note: >
       Digitised points are the authors' own simulations. The plant recording of Fig. 1 is not used.
-    related: [D3.2, D2.6, D2.4]
+    related: [D3.2, D2.6, D2.4, I1.21]
 
   - id: D3.13
     slug: geisselbrecht-lohc-evaporation
@@ -7435,19 +7436,19 @@ models:
       2.469. It recovers the air viscosity behind Table 4, which the paper never
       prints, linear in temperature to 0.0259 % and 0.819 % from Table 2's value
       out of sample; it reports that Eq. (23) is printed with constant terms
-      -0.774 and -0.744 on the same page, and that the drawn curves favour the latter; and it labels the
+      -0.774 and -0.744 on the same page, and that the drawn curves favour the latter without settling it; and it labels the
       comparison of Eqs. (22) and (23) with these rows a goodness of fit, beside
       null baselines. The pymrm part is the column dP/dz = rho_m/144 - delta_lg(P),
       solved with construct_convflux_upwind, construct_div, NumJac and newton
       with an outflow outlet, and checked against an adaptive quadrature. It prices
       the shortcut the paper's design procedure rests on: the arithmetic mean of the
       terminal pressures is exact for one phase in horizontal flow (proved, and at
-      round-off on the page), and with the two-phase correlation in the loop a
+      round-off on the page, for run 160's air), and with the two-phase correlation in the loop a
       single section is 1 % wrong at 5.60 ft for run 63 from 90 psig, and between
       3.1 and 24 ft when each two-phase run starts at its own mid-column pressure, though
       four of these six beds would end below atmospheric pressure. This is small beside
       the 13 % standard deviation of the correlation, which holds for nonfoaming
-      systems or foaming ones with a foam breaker; sectioning converges at second order.
+      systems or foaming ones with a foam breaker; sectioning converges at second order (observed over 4 ft).
     section: G
     status: published
     page: pages/G1.1-larkins-two-phase-packed-bed/
@@ -8242,7 +8243,7 @@ models:
       container: "I&EC Product Research and Development 21(1) 29–37"
       doi: 10.1021/i300005a006
     data: {tier: 6, method: table, status: complete}
-    related: [I1.1, C2.13, D2.2]
+    related: [I1.1, C2.13, D2.2, I1.21]
 
   - id: I1.3
     slug: heck-wei-katzer-monolith
@@ -8294,7 +8295,7 @@ models:
       container: "AIChE Journal 22(3) 477-484"
       doi: 10.1002/aic.690220310
     data: {tier: 6, method: table, status: complete}
-    related: [I1.2, A3.15, C2.1, D2.2, J6.8, I1.11]
+    related: [I1.2, A3.15, C2.1, D2.2, J6.8, I1.11, I1.21]
 
   - id: I1.4
     slug: groppi-tronconi-honeycomb-conductivity
@@ -8636,8 +8637,8 @@ models:
       component 1 over that pressure range, where IAST closes to below
       1e-12 <!-- claim: loop_circulation_iast_abs -->. On the model pair at P = 10 the rule
       misses the total amount by up to 21.5 % <!-- claim: unequal_m_nt_dev_windowsup --> and
-      gives 51 <!-- claim: trace2_ratio_P10 --> times the IAST amount for a trace of the weaker
-      component. IAST selectivity is exactly constant when the two pure isotherms are one curve
+      gives 51 <!-- claim: trace2_ratio_P10 --> times the IAST amount for a trace of the component
+      with the smaller capacity. IAST selectivity is exactly constant when the two pure isotherms are one curve
       shifted in log P; unequal capacities alone make it depend on composition. The
       comparisons with experiments in the paper are left out by choice.
     section: J
@@ -8655,7 +8656,7 @@ models:
     - the Henry-limit closure n_i = K_i P y_i with constant selectivity K1/K2, eqs. (30)-(35)
     - the lever-rule graphical solution of Fig. 1, eqs. (45)-(46)
     - the condition under which extended Langmuir is thermodynamically consistent (equal capacities, known from 1948; there it IS an IAST), re-derived
-    - a closed-loop Gibbs-consistency diagnostic applicable to any binary mixture model n_i(P, y1) at one temperature (a loop that does not close proves inconsistency; one that closes does not prove consistency)
+    - a closed-loop Gibbs-consistency diagnostic applicable to any binary mixture model n_i(P, y1) at one temperature with a perfect gas phase (a loop that does not close proves inconsistency; one that closes does not prove consistency)
     pymrm_api:
     - newton
     - NumJac
@@ -9628,7 +9629,7 @@ models:
       - the surface overpotential distribution in a porous electrode
     pymrm_api: [construct_grad, construct_div, NumJac, stencil_block_diagonals, newton, find_roots, observed_orders]
     data: {tier: 6, method: analytical, status: complete}
-    related: [J3.4, J3.5, J3.3, J3.2, B1.6, D1.4, J3.9, J3.27]
+    related: [J3.4, J3.5, J3.3, J3.2, B1.6, D1.4, J3.9, J3.27, J3.26]
 
   - id: J3.5
     slug: single-particle-model
@@ -9771,7 +9772,7 @@ models:
       Read in full from the page images (300 ppi). Channel heat transfer coefficients, channel heights, effective in-plane conductivity
       and the area of the reforming rate are not printed; the page sets the conduction number and the area factor on the
       cross-flow case, chooses the rest with all of Table 2 in view, and scans them. Stack ends, load change and recycling are not treated.
-    related: [J3.1, J3.6, D3.1, D3.8, C2.1]
+    related: [J3.1, J3.6, D3.1, D3.8, C2.1, J3.26]
 
   - id: J3.9
     slug: marangio-pem-electrolyser-pressure
@@ -9810,7 +9811,7 @@ models:
     predicts: [cell voltage against current density, share of each loss in the pressure penalty, membrane water profile and resistance]
     pymrm_api: [construct_grad, construct_div, interp_cntr_to_stagg, NumJac, newton, checks.observed_orders, checks.check_jacobian]
     data: {tier: 4, method: digitised, status: complete}
-    related: [J3.6, J3.1, H1.7]
+    related: [J3.6, J3.1, H1.7, J3.26]
 
   - id: J3.10
     slug: shah-vanadium-flow-battery
@@ -10270,7 +10271,7 @@ models:
     predicts: [current density and gas composition along the fuel channel, pressure rise in the anode, current with equilibrated and with frozen reforming]
     pymrm_api: [construct_grad, construct_div, BlockLayout, newton, checks.check_jacobian, checks.observed_orders, checks.find_roots]
     data: {tier: 4, method: digitised, status: complete}
-    related: [A4.3, A4.5, D3.1, D3.8, J3.1, J3.6]
+    related: [A4.3, A4.5, D3.1, D3.8, J3.1, J3.6, J3.26]
 
   - id: J3.48
     slug: msmr-open-circuit-potential
@@ -10312,6 +10313,46 @@ models:
         of Crank (1956, The Mathematics of Diffusion, section 11.7, p. 256).
     data: {tier: 2, method: table}
     related: [J3.5, J3.17, J3.4, A4.7, J1.7, J1.1]
+
+  - id: J3.26
+    slug: udagawa-solid-oxide-electrolysis-cell
+    title: "Udagawa et al. (2007): at constant current the voltage of an insulated steam electrolysis stack hides most of the ageing of its cells"
+    description: >
+      The one-dimensional solid oxide steam electrolysis cell of Udagawa, Aguiar and Brandon: two gas streams, cell and
+      interconnect under one voltage that is fixed by the mean current. Rebuilt from the printed equations, with one number
+      read from a drawn line (the entropy of reaction), it redraws the paper's figures. The page compares an insulated stack
+      with the same cell held at the inlet temperature when the cells lose activity. At constant current the heat balance
+      keeps the voltage near the thermoneutral value, so that the voltage per cell hides most of the ageing and
+      the outlet becomes hotter instead; at constant voltage, with the steam flow following the current, the current
+      falls as in the held cell. Heat loss or much sweep air ends the effect, and a hand rule gives its size. A calculation;
+      no stack was measured.
+    section: J
+    status: published
+    page: pages/J3.26-udagawa-solid-oxide-electrolysis-cell/
+    tier: T1
+    priority: P2
+    structures: [S3, S7, S10]
+    phases: [gas-solid]
+    reference:
+      authors: ["Udagawa, J.", "Aguiar, P.", "Brandon, N. P."]
+      year: 2007
+      container: "Journal of Power Sources 166, 127-136"
+      doi: 10.1016/j.jpowsour.2006.12.081
+    also:
+      - authors: ["Menon, V.", "Janardhanan, V. M.", "Deutschmann, O."]
+        year: 2014
+        container: "Chemical Engineering Science 110, 83-93"
+        doi: 10.1016/j.ces.2013.10.025
+        note: "Table 4 only (cell resistances measured by Jensen et al. 2007, not read)."
+      - authors: ["Aguiar, P.", "Adjiman, C. S.", "Brandon, N. P."]
+        year: 2004
+        container: "Journal of Power Sources 138, 120-136"
+        doi: 10.1016/j.jpowsour.2004.06.040
+        note: "Eq. 37 only (the extended Butler-Volmer law of the fuel cell anode)."
+    predicts: [cell voltage at a given current, temperature and current density along the cell, voltage and outlet temperature of an aged stack against a cell held at fixed temperature]
+    pymrm_api: [construct_convflux_upwind, construct_grad, construct_div, NumJac, newton, checks.observed_orders, checks.check_jacobian, checks.find_roots]
+    data: {tier: 6, method: digitised, status: complete}
+    related: [J3.8, J3.9, J3.27, J3.1, D3.8]
 
   - id: J4.1
     slug: monod
@@ -11612,7 +11653,7 @@ models:
     pymrm_api: [newton, checks.find_roots, checks.check_jacobian]
     data: {tier: 6, method: table, status: complete}
     page: pages/I1.9-sorption-enhanced-reforming/
-    related: [C2.1, I1.2, I1.3, D2.6, H1.11, I1.22]
+    related: [C2.1, I1.2, I1.3, D2.6, H1.11, I1.22, I1.21]
   - id: I1.30
     slug: steam-rinse-co2-peak
     title: "The steam rinse of a sorption-enhanced shift column: in the model, steam uptake raises the CO2 peak more than displacement does"
@@ -11800,6 +11841,38 @@ models:
       Voidage and diffusivities are not printed and are chosen or scanned. Bead porosity and the Michaelis
       constants of the co-substrates are not printed and are not in the model. The immobilised-enzyme mg/mL refers to the 100 uL loaded (p. 570; 0.1 mg/mL is given as 10 ug, p. 571).
     related: [J4.6, A3.4, B1.4, D1.4]
+
+  - id: I1.21
+    slug: cu-chabazite-scr-ammonia-store
+    title: "Olsson et al. (2015): how much of the ammonia stored on an SCR catalyst removes NO when the catalyst heats up"
+    description: >
+      The three-site kinetic model of Olsson et al. for NH3-SCR on a Cu-chabazite monolith, rebuilt from the printed rates and constants with a film and a
+      resolved washcoat, returns the drawn lines of the paper. The page then stops the ammonia dosing and heats the catalyst: in the model the amount of stored
+      ammonia that removes NO hardly depends on how much was stored once the store is above a ceiling, because more ammonia leaves faster and the time for the
+      NO to use it stays nearly the same; most of the rest leaves as ammonia. A map gives the ceiling against the heating rate and the NO level, and the NO
+      conversion at the start that goes with a store. The constants are those of the authors; their runs with the dosing stopped have no NO in the gas.
+    section: I
+    status: published
+    page: pages/I1.21-cu-chabazite-scr-ammonia-store/
+    tier: T1
+    priority: P2
+    structures: [S4, S7, S8]
+    phases: [gas-solid]
+    reference:
+      authors: ["Olsson, L.", "Wijayanti, K.", "Leistner, K.", "Kumar, A.", "Joshi, S. Y.", "Kamasamudram, K.", "Currier, N. W.", "Yezerets, A."]
+      year: 2015
+      container: "Applied Catalysis B: Environmental 174-175, 212-224"
+      doi: 10.1016/j.apcatb.2015.02.037
+    predicts:
+      - NH3, NO and N2O leaving a Cu-chabazite SCR monolith at steady state and during temperature steps
+      - stored ammonia that reduces NO, and ammonia that leaves, on a heating ramp after the dosing stops
+      - largest store that keeps the ammonia peak of a ramp below a limit
+    pymrm_api: [construct_convflux_upwind, construct_grad_int, construct_div, NumJac, newton, checks.check_jacobian, checks.observed_orders, checks.find_roots]
+    data: {tier: 4, method: digitised, status: complete}
+    note: >
+      Read in full from the page images (300 ppi). Channel diameter, washcoat density, gas diffusivity and film coefficient are not printed: the first three are chosen, the Sherwood number is
+      that of the group's 2008 paper. The flow is counted at 0 C, which comes closer to the drawn lines of Fig. 11 than 25 C.
+    related: [I1.2, I1.3, I1.9, D3.11]
 
   - id: H1.3
     slug: pd-membrane-concentration-polarisation

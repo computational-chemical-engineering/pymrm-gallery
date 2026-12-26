@@ -10,7 +10,8 @@ sys.path.insert(0, str(HERE.parents[1] / "shared"))
 
 from gallery_utils import load_claims, load_data  # noqa: E402
 from model import (Column, ColumnFV, Larkins, backward_euler_march,  # noqa: E402
-                   fv_richardson_outlet, quad_outlet, recipe_outlet, recover_mu_air,
+                   fv_richardson_outlet, quad_outlet, recipe_error, recipe_outlet,
+                   recover_mu_air,
                    threshold_length)
 
 PAGE = HERE.name
@@ -72,3 +73,15 @@ def test_one_percent_length_matches_stored_claim():
     L1, _ = threshold_length(_column(_model(), 63), P_IN, 0.01, reference=fv_richardson_outlet)
     x0 = STORED["two_phase_recipe_1pct_length_ft"]
     assert abs(L1 - x0) <= 1e-3 * abs(x0)
+
+
+def test_upflow_recipe_agrees_with_reference_over_three_feet():
+    """One sign of the static head, set on the column, serves dPdz and recipe_outlet."""
+    # 1800 lb/(sq ft min) water, 60 air, 68 F, 60 psig, upflow
+    m = _model()
+    col = Column(m, 1800.0, 60.0, 68.0, 1.002, upflow=True)
+    p_in = 60.0 + m.p_atm
+    err = recipe_error(col, p_in, 3.0)
+    assert abs(err / 9.1376e-4 - 1.0) < 1e-3  # 0.0914 %, an independent code gives the same
+    down = recipe_error(Column(m, 1800.0, 60.0, 68.0, 1.002), p_in, 3.0)
+    assert abs(err - down) > 1e-4

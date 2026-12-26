@@ -22,7 +22,7 @@ READ_THIS_FIRST: >
   TABLE 2's PARENTHESES ARE TEMPERATURES AND THEY DIFFER WITHIN A ROW: air is
   "0.0808 (32)" for density and "0.0192 (80)" for viscosity.
   EQ. (23) IS PRINTED TWICE ON BOOK P. 237 WITH TWO DIFFERENT CONSTANT TERMS, and
-  this file carries both because the page adopts neither.  `eq23_c0` is the
+  this file carries both; the page's column uses the typeset one.  `eq23_c0` is the
   typeset equation's; `eq23_c0_figure7` is the annotation printed inside
   Figure 7 on the facing column of the same page.  Every other coefficient
   agrees between the two printings, and so does the whole of Eq. (22), which
