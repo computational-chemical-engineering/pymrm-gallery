@@ -101,7 +101,10 @@ say("Steam reforming makes hydrogen from methane, CH4 + 2 H2O = CO2 + 4 H2, but 
 # space time "the reaction kinetics dictate a low production rate of CO2" and the advantages of in situ separation "will not be realised" (p. 3935), and that at high temperature "further enhancement of
 # conversion is difficult due to the relatively low adsorption affinity" (p. 3936). The catalyst result gives an account in moles of the first argument. The limit bears on the second in part: at 450 °C a larger affinity raises it, at 600 °C the conversion without sorbent sets it. It refers to Sheikh, Kershenbaum and
 # Alpay (1998), "Analytical basis for separation enhanced reaction in continuous flow processes", Chem. Eng. Sci. 53(16), 2933-2939, doi `10.1016/s0009-2509(98)00113-4`, for "analytical criteria for favourable
-# catalyst and adsorbent combinations"; that paper was not consulted for this page. We searched the whole text of the paper for moles of CO2 held or of extra methane per filling and for a variation of the amount of sorbent, and found
+# catalyst and adsorbent combinations". That paper treats a well-mixed reactor in steady flow at constant temperature, with fluid and sorbent in equilibrium. The conversion rises when only the product is adsorbed, and also when the product is adsorbed more
+# than the reactant if the backward reaction is fast enough; it cannot rise for an irreversible reaction (pp. 2935-2936). The criteria give the enhancement of the conversion; the share of the product taken up that stands for extra conversion, and a bed that fills in time, are not in it.
+#
+# We searched the whole text of Ding and Alpay (2000) for moles of CO2 held or of extra methane per filling and for a variation of the amount of sorbent, and found
 # neither.
 
 # %% [markdown]
