@@ -138,8 +138,8 @@ GALLERY_OFFLINE=1 PYTHONPATH=shared python -m pytest -q pages/G1.8-trickle-bed-p
   slab, 2 for the cylinder, 3 for the sphere.
 - 2026-12-26: the Reuse section called `B1.4` "the observable form of the same Thiele
   modulus". `B1.1` and `B1.4` define the modulus on the radius: for the sphere
-  it is $3\phi$ of this page, and the $\Phi$ of `B1.4` is $9\,\eta_o\,\phi^2$ for a
-  first-order reaction and $C^*_L = 1$.
+  it is $3\phi$ of this page, and the $\Phi$ of `B1.4` is $9\,\eta_o\,\phi^2$ when its
+  $c_0$ is the $C_L$ that scales the concentrations here.
 - 2026-12-26: `chi` and `chi_table1` returned a number at every $L_m$. Above the
   $L_m$ where Eq. 20 gives $f_e = 1$ the dry fraction is negative and the number has no
   meaning; both functions raise a `ValueError` there. The paper asks for a measured

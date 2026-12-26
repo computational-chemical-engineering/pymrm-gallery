@@ -113,7 +113,9 @@ COL = ["#1f77b4", "#d62728", "#2ca02c", "#9467bd"]   # one colour per drawn curv
 # This page does not use those data.
 #
 # Figure 6 calculates the second case for a negligible gas-side resistance. Its
-# ordinate is the fractional gain over a pellet with $f_e = 1$ and the same mass-transfer resistances,
+# ordinate is the fractional gain over a completely wetted pellet. This page gives that
+# pellet the same $\alpha_{gLs}$; the paper does not say so on page 8, but with it the first
+# curve is met at its printed $L_m$:
 #
 # $$
 # \chi = \frac{\eta_o - \eta_o(f_e=1)}{\eta_o(f_e=1)} \tag{19}
@@ -269,6 +271,8 @@ print("\n".join(lines))
 # The CSV holds one straight line per drawn curve, fitted in $(\log\phi, \log\chi)$.
 # This page reads only one number from each line, its $\chi$ at $\phi = 10$, near the
 # middle of the traced range, with the rms residual of the fit as the reading error.
+# Read between the printed gridlines at $\phi = 10$, the drawn curves lie about 4 to 8 %
+# above these values.
 # The data file reduces each drawn curve to a straight line, and the printed grid is
 # slightly rotated in the scan, so the slopes of the fitted lines are not used.
 #
@@ -438,7 +442,7 @@ The first curve lands at **{d_printed[0]*100:+.1f} %**; the other three are out 
 """))
 
 # %% [markdown]
-# ### Legend and curves are one row apart
+# ### From the second row down, legend and curves are one row apart
 #
 # Solve, per drawn curve, for the $L_m$ that puts it where it sits at $\phi = 10$. On
 # $0 < L_m < L_{m,1}$, where Eq. 20 reaches $f_e = 1$ at $L_{m,1}$, both $1-f_e$ and
@@ -1006,11 +1010,11 @@ claims.value("m2_over_m1_excess_phimax_pct", (M_RATIO_HI - 1) * 100, rtol=1e-3)
 #
 # | you want | change |
 # |---|---|
-# | a different pellet geometry | `WettedSphere(nu=0, n_scale=1)` slab, `WettedSphere(nu=1, n_scale=2)` cylinder: `n_scale` is $R/(V_p/S_x)$, that is `nu + 1`, so 3 only for the sphere (checked below). `eta` is then right for the shape; `chi` still takes $\alpha_{gLs}$ from Eq. 21, which is for spheres of 1.5 mm, so pass `closures=` for the shape too |
+# | a different pellet geometry | `WettedSphere(nu=0, n_scale=1)` slab, `WettedSphere(nu=1, n_scale=2)` cylinder: `n_scale` is $R/(V_p/S_x)$, that is `nu + 1`, so 3 only for the sphere (checked below). `eta` is then right for the shape; `chi` still takes $\alpha_{gLs}$ from Eq. 21, which is for spheres of 1.5 mm, so evaluate Eq. 4d for the shape and pass the result as `c21` of a `Closures` (see the row on correlations) |
 # | a different reaction order, $m$ of 1 or more | `sph.chi(phi, L_m, m=...)`. Below one a deep pellet has a core without reactant and `solve` stops with an error (seen for $m$ = 0.5 from $\phi$ of about 1.2) |
 # | a finite gas-side resistance | `sph.chi(..., alpha_gs=...)`; see the sweep in Validation |
 # | a nonvolatile reactant | `sph.chi(..., alpha_gs=0)` returns $f_e - 1$ at every $\phi$ for $m$ = 1 (for $m$ = 2 `solve` stops with an error), the loss of a deep pellet; for this case the paper gives a separate expression, Eq. 8 (page 5) |
-# | a liquid below saturation | `C_star_L` on `chi` (checked below); the reference is, as in Figure 6, a pellet with $f_e = 1$ in the same liquid and with the same $\alpha_{gLs}$. Eq. 21 has the $f_e$ of Eq. 20 inside, so this is not the pellet of a fully wetted bed: that one has a different $\alpha_{gLs}$ |
+# | a liquid below saturation | `C_star_L` on `chi` (checked below); the reference is, as in this page's calculation of Figure 6, a pellet with $f_e = 1$ in the same liquid and with the same $\alpha_{gLs}$. Eq. 21 has the $f_e$ of Eq. 20 inside, so this is not the pellet of a fully wetted bed: that one has a different $\alpha_{gLs}$ |
 # | a different wetting or mass-transfer correlation | a `Closures` with other constants (`fe_coef`, `fe_expo`, `c21`), passed as `closures=`; Eq. 21 also contains the $f_e$ of Eq. 20, so a new wetting correlation needs a new `c21` too, and it contains the caption's conditions, so another system needs Eq. 4d evaluated again |
 # | the fully wetted pellet | `sph.solve(phi, alpha_gLs)` and `sph.eta`; with `alpha = np.inf` it is `B1.1`'s Dirichlet pellet |
 #
@@ -1019,10 +1023,10 @@ claims.value("m2_over_m1_excess_phimax_pct", (M_RATIO_HI - 1) * 100, rtol=1e-3)
 # `F3.1` (the gas–liquid film that $\alpha_{gLs}$ lumps). `B1.1` and `B1.4` define the
 # Thiele modulus on the radius $R$: for the sphere their $\phi$ is $3\phi$ of this page,
 # and the $\Phi = r_\mathrm{obs}R^2/(D_ec_0)$ of `B1.4` equals $9\,\eta_o\,\phi^2$ here
-# for a first-order reaction and $C^*_L = 1$.
+# when its $c_0$ is the $C_L$ that scales the concentrations here.
 #
 # %%
-# The limit of the wetting correlation, and what the paper asks for beyond it.
+# The limit of the wetting correlation, and what the paper asks for at low L_m.
 L_LIM = PAPER.L_full_wetting()
 try:
     sph.chi(10.0, 2.0 * L_LIM)
@@ -1035,9 +1039,10 @@ CHI_FE_ERR = abs(float(chi_table1(10.0, 2.0, closures=_shift)) / float(chi_table
 display(Markdown(rf"""
 **Range.** `chi` and `chi_table1` take $f_e$ from Eq. 20, which reaches 1 at
 $L_m$ = {L_LIM:.1f} kg/(m² s), and raise a `ValueError` above it (at
-$L_m$ = {2.0*L_LIM:.1f}: `{GUARD_MSG}`). For $L_m$ below 10 and $\phi \gg 1$ the paper asks for
+$L_m$ = {2.0*L_LIM:.1f}: `{GUARD_MSG}`). `eta_o_table1` and `chi_collapsed`
+do not check this. For $L_m$ below 10 and $\phi \gg 1$ the paper asks for
 a wetting efficiency measured in the reaction system (page 8): at $L_m = 2$ and
-$\phi = 10$ an error of {_dfe} in $f_e$ alone changes $\chi$ by {CHI_FE_ERR*100:.0f} %.
+$\phi = 10$ an error of {_dfe} in $f_e$, with $\alpha_{{gLs}}$ held fixed, changes $\chi$ by {CHI_FE_ERR*100:.0f} %.
 """))
 
 # %%
