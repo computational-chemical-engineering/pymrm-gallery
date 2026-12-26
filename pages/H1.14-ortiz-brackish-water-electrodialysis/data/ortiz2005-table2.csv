@@ -1,0 +1,5 @@
+run,voltage_V,flow_m3_h,charge_measured_kC_m3,charge_calculated_kC_m3,energy_measured_Wh_m3,energy_calculated_Wh_m3,time_measured_min,time_calculated_min,concentrate_measured_ppm,concentrate_calculated_ppm
+1,80,0.75,38.1,40.6,847.3,903.0,66.4,69.6,4069.3,4209.0
+2,60,0.75,36.8,38.9,613.3,647.6,75.3,80.4,3939.9,4075.0
+3,40,0.75,33.7,35.2,374.7,390.7,91.7,103.2,3372.9,3480.0
+4,80,0.50,37.3,38.0,852.0,845.0,81.9,85.2,3632.1,3479.0

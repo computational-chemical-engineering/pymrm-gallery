@@ -1,33 +1,31 @@
 id: H1.14
 section: H
-title: Electrodialysis / ion-exchange membrane
 catalog_reference: Ortiz et al., Journal of Membrane Science 252 (2005)
-priority: P3
-tier: T2
-structures: S10
 status: needs-paper
+title: "Ortiz et al. (2005): the batch times of their electrodialysis stack give a lower bound for the mass transfer coefficient, not its value"
+priority: P2
+tier: T2
+structures: [S1, S2, S10]
+source_decision: 'DECIDED BY THE PLANNER 2026-12-26 FROM THE PAGE IMAGES. ORIGIN ON DISK (PAGE = PDF + 64). EQS. 1-25, TABLE 1 (PARAMETERS) AND TABLE 2 (FOUR RUNS, MEASURED AND CALCULATED) PRINTED;
+  FIGS. 5, 6 ARE 600 DPI BITMAPS (DIGITISED). NOT PRINTED: CONDUCTIVITY AT INFINITE DILUTION, ACTIVITY COEFFICIENTS (CHOSEN, NO INFLUENCE ON THE MESSAGE), SPACER, CHANNEL LENGTH, ERROR OF KM. NOTHING WAITS FOR A DOCUMENT.
+  CITED, NOT ON DISK, NOT NEEDED: KROL 1997 (LIMITING CURRENTS), NWAL AMANG 2003 (KM, D), TANAKA 2000, 2002. NOT THE MAINTAINER''S OWN GROUP.'
 reference:
   authors:
   - Ortiz, J. M.
   - Sotoca, J. A.
-  - Exposito, E.
+  - Expósito, E.
   - Gallud, F.
-  - Garcia-Garcia, V.
+  - García-García, V.
   - Montiel, V.
+  - Aldaz, A.
   year: 2005
-  title: 'Brackish water desalination by electrodialysis: batch recirculation operation
-    modeling'
-  container: Journal of Membrane Science 252 65-75
+  title: 'Brackish water desalination by electrodialysis: batch recirculation operation modeling'
+  container: Journal of Membrane Science 252, 65-75
   doi: 10.1016/j.memsci.2004.11.021
 paper:
-  on_disk: null
+  on_disk: '/home/eajfpeters/Zotero/data/storage/VBJVSJJM/ (Ortiz - 2005)'
   open_access: null
-  checked: '2026-07-31'
-blocker:
-  kind: paper
-  question: ''
-  detail: Source named in the catalogue extension of 2026-12-13 (docs/catalog-extension-2026-12.yaml);
-    PDF requested from zotero.
-  artifacts: []
-notes: null
-updated: '2026-07-31'
+  checked: '2026-12-26'
+blocker: null
+notes: 'Case file corrected: seventh author (Aldaz) was missing, structures were S10 only. Table 1 prints A = 0.555 m2; the text and Vk/L give 0.055. Table 2, calculated concentrate of run 4 (3479.0) disagrees with Fig. 6d.'
+updated: '2026-12-26'

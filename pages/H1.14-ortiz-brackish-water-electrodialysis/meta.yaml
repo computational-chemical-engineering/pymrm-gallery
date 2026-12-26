@@ -1,0 +1,57 @@
+# Page metadata. Validated against models.yaml by scripts/check_metadata.py.
+# models.yaml is canonical; this file must not contradict it.
+id: H1.14
+slug: ortiz-brackish-water-electrodialysis
+title: "Ortiz et al. (2005): the batch times of their electrodialysis stack give a lower bound for the mass transfer coefficient, not its value"
+section: H
+status: planned
+tier: T2
+priority: P2
+structures: [S1, S2, S10]
+phases: [liquid]
+
+authors:
+  - name: "PyMRM Gallery contributors"
+    orcid: null
+
+reference:
+  authors: ["Ortiz, J. M.", "Sotoca, J. A.", "Expósito, E.", "Gallud, F.", "García-García, V.", "Montiel, V.", "Aldaz, A."]
+  year: 2005
+  title: "Brackish water desalination by electrodialysis: batch recirculation operation modeling"
+  container: "Journal of Membrane Science 252, 65-75"
+  doi: "10.1016/j.memsci.2004.11.021"
+  note: >
+    Read from the page images (journal page = PDF page + 64): Eqs. 1 to 25 (pp. 67-72), Table 1 (p. 70), Fig. 5 (p. 71),
+    Fig. 6 (p. 72), Table 2 (p. 73). Plug flow, the lower bounds, the open channel and the voltage step are the page's own;
+    no search for other derivations of the bounds was made. No PDF and no page image is stored in the repository.
+
+pymrm_min_version: "3.4.1"
+runtime_seconds: 146
+datasets:
+  - ortiz2005-table2.csv
+  - ortiz2005-fig5-current.csv
+  - ortiz2005-fig6-chloride.csv
+  - ortiz2005-edge-symbols.csv
+  - check_values.csv
+
+validation:
+  - "every row of the check table (numpy and scipy, not the page's code) agrees within its rtol before the first result"
+  - "extrapolated cells in series against Runge-Kutta plug flow, with the order in the number of cells"
+  - "the steady channel against the full balances with compartment volumes"
+  - "the lower bounds applied to computed batches and channels with a known coefficient"
+  - "the two-dimensional open channel against an eigenfunction route"
+  - "each claim that is not structural has a break row that moves it"
+
+adds: >
+  One pymrm operator for one mixed cell (the paper), a few cells and, extrapolated, plug flow, with a current density that differs
+  from cell to cell under one voltage; a two-dimensional open channel. The lower bounds, the refits and the batch integral are
+  NumPy and SciPy.
+
+agreement: >
+  The rebuilt model gives the four calculated times of the paper within the CHOSEN 10 % (up to 13.4 % at other values of the unprinted inputs) and redraws its chloride lines. The values
+  are printed on the page and checked by CI.
+
+caveats: >
+  The conductivity at infinite dilution, the activity coefficients and the sign of the electrode voltage are CHOSEN; the page prints
+  what changes with them. The starting waters are DIGITISED. The bound from the current holds if 92 % of the current carries salt,
+  the printed efficiency. The model has no water dissociation and says nothing about currents above the limit.

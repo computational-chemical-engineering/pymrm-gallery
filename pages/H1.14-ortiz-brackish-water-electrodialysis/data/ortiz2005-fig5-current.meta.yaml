@@ -1,0 +1,46 @@
+dataset_id: ortiz2005-fig5-current
+title: 'Fig. 5 of Ortiz et al. (2005): current density against time in run 1, measured symbols and drawn model line'
+status: complete
+source:
+  authors:
+  - Ortiz, J. M.
+  - Sotoca, J. A.
+  - Expósito, E.
+  - Gallud, F.
+  - García-García, V.
+  - Montiel, V.
+  - Aldaz, A.
+  year: 2005
+  title: 'Brackish water desalination by electrodialysis: batch recirculation operation modeling'
+  container: Journal of Membrane Science 252, 65-75
+  doi: 10.1016/j.memsci.2004.11.021
+  access: Publisher PDF held outside the repository, lawful access. No PDF and no page image is stored in this repository.
+  licence: all rights reserved (facts extracted; no figure or page image is reproduced)
+acquisition:
+  resolution: "600 dpi one-bit bitmap; about 0.008 mA/cm2 and 0.0013 h per pixel"
+  method: digitised
+  figure: Fig. 5, journal page 71 (PDF page 7)
+  tool: poppler pdfimages (embedded 600 dpi one-bit bitmap, 1902 x 1436 px) and the script h114_data/digitise_ortiz.py (numpy, scipy.ndimage; kept in the working notes, not in this repository)
+  procedure: As for Fig. 6. Axes by a least-squares line through all tick centres (largest misfit 0.001 h and 0.015 mA/cm2). No model value used.
+  operator: Claude Opus 5.6 (assisted)
+  date: '2026-12-26'
+  estimated_error: 0.02 mA/cm2 and 0.002 h for a symbol centre; 0.02 mA/cm2 for the line
+  completeness: 'The symbols named here are in ortiz2005-edge-symbols.csv. The symbols at t = 0 (about 9.55 mA/cm2, half hidden by the axis) and at 2.0 h (about 1.03 mA/cm2, cut by the frame) are not in the file. The drawn line starts
+    with a vertical stroke at t = 0 that leaves the frame at 10 mA/cm2; read back from 0.02 h it starts at about 9.65 mA/cm2.'
+conditions: 'Run 1: 80 V, 0.75 m3/h in both streams. Current density on the membrane area of one cell pair (550 cm2).'
+columns:
+- name: series
+  unit: '-'
+  description: measured (symbol) or drawn_line (model curve of the paper)
+- name: time_h
+  unit: h
+  description: time
+- name: current_density_mA_cm2
+  unit: mA/cm2
+  description: current density
+- name: width_px
+  unit: px
+  description: width of the symbol, empty for lines
+- name: height_px
+  unit: px
+  description: height of the symbol, empty for lines
