@@ -34,7 +34,7 @@ origin_not_consulted:
 
 pymrm_min_version: "3.4.1"
 modules: [studies.py]
-runtime_seconds: 119
+runtime_seconds: 134
 datasets:
   - achenbach-1994-tables.csv
   - achenbach-1994-maps.csv
@@ -58,13 +58,13 @@ agreement: >
   inputs leave a window; the voltage order at 300 mA/cm2 (counter-, cross-, co-flow) and the most even current in co-flow hold in all of them.
   In the rebuilt cell counter-flow leads by 23.6 mV; with the temperature dependence of all three resistances frozen it has no lead at 900 to 1000 degC and
   3.0 mV at 1061 degC, the highest solid temperature in Table 2. A constant ohmic
-  resistance set on the cross-flow voltage is closer on co-flow voltage, current spread and isotherms than the fitted law, and farther off on counter-flow voltage and the cross-flow maps. The printed gradients are not met: the rebuilt cell is above the
-  tabulated gradient in counter-flow, with the predicted gradient varying across the scan, and far below the table in co-flow, where the sampled map gradient is
-  also far below. The values are printed on the page and checked by CI.
+  resistance set on the cross-flow voltage is closer on co-flow voltage, current spread and isotherms than the fitted law, and farther off on counter-flow voltage and the cross-flow maps. The printed co-flow gradient is not met: the rebuilt
+  cell and the sampled map gradient are both far below it. In counter-flow the cell is above the table at a point and close to it over 10 mm, a length chosen by the page, at the base inputs; the paper prints no
+  length over which its gradients are taken. The values are printed on the page and checked by CI.
 
 caveats: >
   The paper prints no ohmic resistance, channel heat transfer coefficients or effective in-plane conductivity. It prints 2 W/(m K) for
   the ceramic design without saying that it holds in the plane; times the cell pitch this is twice the page's value and puts the cross-flow minimum at 875 degC, against 823. The ohmic law and the area
   factor are fitted to estimates from its figures, one conduction number is set on its cross-flow row, and the rest is CHOSEN.
   The co- and counter-flow rows were known while the inputs were chosen, so their agreement at the base inputs shows
-  consistency. The reference results taken from the paper are simulated. The paper gives no comparison with a measured cell. The page's results are for 300 mA/cm2; at 1000 mA/cm2 the rebuilt cell does not give the voltage order of the paper's Fig. 7.
+  consistency. The reference results taken from the paper are simulated. The paper gives no comparison with a measured cell. The page's results are for 300 mA/cm2; in one run at 1000 mA/cm2 the rebuilt cell has cross-flow above co-flow, the reverse of the paper's Fig. 7.

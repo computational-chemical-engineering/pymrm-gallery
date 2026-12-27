@@ -862,3 +862,17 @@ rows and lists any that pymrm already cites as `(gl N)` while they are still ope
 | 835 | 2026-12-26 | `A1.10` | Before a page says that a figure does not show the simulated values, read the caption: here two figures plot them. |
 | 836 | 2026-12-27 | `A4.1` | A list of cases in which a rule is safe needs the limiting cases that the cited book prints, and a random scan of other inputs: here two of the three limits were on the page, and examples outside them were taken for a general result. |
 | 837 | 2026-12-27 | `G1.8` | A docstring that calls every other value a defect contradicts a reuse table that asks for those values. Read the docstrings of the advised arguments together with the advice, and compare how related pages define a number of the same name (modulus on R or on R/3). |
+| 838 | 2026-12-27 | `J4.3` | A correction may itself be the error: before an old sentence is called wrong, go back to the derivation in the paper (here an equation follows from another one with a constant that the old sentence named correctly). |
+| 839 | 2026-12-27 | `H1.9` | Advice on an option needs one case in which the option helps, run on the page; and a paper that does not treat a point is described neutrally, not with "without a word on". |
+| 840 | 2026-12-27 | `A3.15` | Name the direction of the error of a neglected flux by where the heat goes, not by the sign of the term. |
+| 841 | 2026-12-27 | `J4.1` | After the main message changes, search all files of the page for the old one: validation and caveats in meta.yaml still had it. |
+| 842 | 2026-12-27 | `J3.11` | A switch that the page always sets together with another one is one cause, not two. |
+| 843 | 2026-12-27 | `A3.12` | A replacement text from a second reader is not checked by that reader: "a sum of mechanisms" was wrong for a model with mechanisms partly in series, and a limit computed with one voidage must name that voidage. |
+| 844 | 2026-12-27 | `J3.8` | "The gradient is not met" needs the length over which the paper takes the gradient; and a result stated for one load needs its run in the notebook. |
+| 845 | 2026-12-27 | `F2.6` | The accuracy printed for a correlation is not the accuracy of the method that uses it. |
+| 846 | 2026-12-27 | `A1.7` | "Drawn through this table" must say through which rows: the two rows that counted were not in the fit. A lower limit is not a sufficient size: try the advised model just above it. |
+| 847 | 2026-12-27 | `B1.7` | A list of screening tests is itself a claim of completeness: solve one case that passes all listed tests and see whether it is still wrong (here the film for heat was missing). |
+| 848 | 2026-12-27 | `A2.9` | The condition under which a function works can be a product of inputs together with a third one: scan the inputs that the advice allows before one ratio is named as the limit. |
+| 849 | 2026-12-27 | `C2.7` | Before a page advises to propagate errors jointly, check that the printed standard errors fit the printed correlation: here one of them did not, and the advice gave six times too large an error. |
+| 850 | 2026-12-27 | `B3.1` | A map given by its end values needs the scale of its axes (logarithmic) as well. |
+| 851 | 2026-12-27 | `J3.27` | Two functions that share an advice need not share a precondition: `LimitChannel` brings the gas to equilibrium, `limit_anode` took any gas and gave a wrong current without an error. A march with an adaptive step needs a limit on its steps. |

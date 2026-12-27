@@ -54,7 +54,7 @@ validation:
 
 adds: >
   A column in which composition, temperature, loading, gas flow and pressure are solved together with pymrm, the
-  separation of the lost uptake into heat and mass transfer, the distance the step must keep from the coolant, and an
+  separation of the lost uptake into heat and mass transfer, the distance the step of MOF-Mn must keep from the coolant, and an
   estimate of the uptake from one slice of the bed. Both source papers already used a detailed column model.
 
 agreement: >

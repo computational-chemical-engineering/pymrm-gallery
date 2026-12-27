@@ -182,3 +182,29 @@ friction-system check) is seeded.
   butane, where the butane loading falls only far above the feed pressure.
 - 2026-12-23: gave the computed 487 as what comes through the membrane. The model
   gives it; Bakker measured 380 <!-- claim: measured_bakker_95_5 -->.
+- 2026-12-27: the Reuse advice put the symmetry condition of a crystallite in place of the
+  downstream face. The centre r = 0 is the first (upstream) face of `Membrane`. The gas goes in
+  as `pd`, and an uptake calculation needs its own start loading (`Th_start` of `transient`).
+- 2026-12-27: the Reuse advice said that `B_matrix` and the isotherm are the only
+  zeolite-specific parts of `Membrane`. The limit on the occupancy is a third: with an ordinary
+  Fick matrix and a `Th_sat` below the concentrations, `transient` gives wrong fluxes without an
+  error.
+- 2026-12-27: the Reuse advice said that the exchange coefficients barely matter for sorbates of
+  similar mobility. With equal mobilities and eq. (43) they lower the flux in self-diffusion and in
+  equimolar counter-diffusion by the factor 1 + θ, at most 2 (eq. (55)), and the smaller of two
+  unequal opposite fluxes by more. What counts is the loading of the other species, the ratio of
+  the mobilities and the ratio of the fluxes.
+- 2026-12-27: the Reuse advice offered `force_continuation=True` for a case that does not
+  converge. `steady` goes over to continuation by itself; the option only leaves out the direct
+  solve.
+- 2026-12-27: the Reuse advice said that the Langmuir with unequal capacities is wrong by more
+  than an order of magnitude at high loading. For the 95–5 mixture at 100 kPa it gives
+  1.8 <!-- claim: langmuir_C1_gap_feed --> times too little methane; the factor 10 is reached at
+  4.0 MPa <!-- claim: langmuir_C1_gap10_MPa -->.
+- 2026-12-27: said that the review states its experimental comparisons as numbers rather than
+  plots. Its Figs. 26 and 29(c) plot measured points too.
+- 2026-12-27: said that every check on the coupled machinery has a second route that shares no
+  code with the first. The numerical thermodynamic factors use the same IAST solve.
+- 2026-12-27: said that the review passes over the measured 60 for the 50–50 feed without
+  comment. It concludes from the two feeds that the exchange occurs at a finite rate. Its own 202
+  is 3.4 <!-- claim: bakker_5050_model_over_measured --> times the measured 60.

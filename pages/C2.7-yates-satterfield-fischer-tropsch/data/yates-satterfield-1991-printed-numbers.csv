@@ -81,3 +81,6 @@ range_SV_lo,0.008,L(STP)/(min g),170,text
 range_X_lo,11,%,170,text (total synthesis gas conversion)
 range_X_hi,70,%,170,text (total synthesis gas conversion)
 reduction_loss,18,wt %,170,text
+E_lit_lo,84,kJ/mol,172,text (apparent activation energy reported by Anderson)
+E_lit_hi,103,kJ/mol,172,text (apparent activation energy reported by Storch et al.)
+E_lit_yang_a,100,kJ/mol,173,text (apparent activation energy of the constant a of Yang et al.)

@@ -1,9 +1,9 @@
 # J4.1 - Monod
 
-**A batch growth curve shows that growth saturates, but one run may not show which
-saturating law it follows.** Microbes grow faster when they have more food (the
-substrate), up to a maximum; Monod's equation describes this with a maximum growth
-rate and the substrate concentration at which the rate is half of it. On the one run
+**A batch growth curve can show that the growth rate stops rising in proportion to the
+food, but one run may not show which law it follows.** Microbes grow faster when they have more food (the
+substrate). In Monod's equation the rate rises to a maximum; its constants are that
+maximum and the substrate concentration at which the rate is half of it. On the one run
 used here, seven intervals printed by Levenspiel, Monod's law and four alternatives
 all fit with a root-mean-square misfit below 0.04<!-- claim: rmsB_max_five_laws --> h⁻¹, for growth rates up to
 0.78<!-- claim: mu_max_interval --> h⁻¹, when each law is averaged over the interval. In this run Contois's law and
@@ -48,7 +48,7 @@ the power is 0.76<!-- claim: run2_half_substrate_power -->, and with nearly the 
 
 **Moser contains Monod at `n = 1`**, so no data can reject Moser in favour of Monod, but
 data can reject Monod when `n` is well above 1. With a Moser law of `n = 3` as the
-truth, the closest Monod curve on these seven intervals is 1.62<!-- claim: sep_moser_n3_over_scatter --> times the scatter
+truth, with the maximum rate and half-rate substrate of the fitted Monod law, the closest Monod curve on these seven intervals is 1.62<!-- claim: sep_moser_n3_over_scatter --> times the scatter
 away.
 
 **About one run gives an even chance of rejecting Blackman; Tessier needs six to nine.**
@@ -274,6 +274,19 @@ its own constant-yield material balance first; it is free, and it is sharp.
 
 ## Corrections
 
+- 2026-12-27: said that a batch growth curve shows that growth saturates. The run excludes growth in proportion
+  to the substrate, but it does not show a maximum rate: `mu = k ln(1 + S/S1)`, which has none, fits with a misfit of
+  0.0381<!-- claim: rmsB_log_law --> h⁻¹.
+- 2026-12-27: said that Williams' structured model is case J4.9. That case is ADM1 anaerobic digestion;
+  Williams' model is not in the catalogue.
+- 2026-12-27: said that a chemostat separates Contois from Monod. A chemostat alone does so with two or
+  more feed concentrations; together with the batch run, one feed well below its total substrate is enough.
+- 2026-12-27: the advice on `fit_B` did not name the limits of its search. Outside them Blackman's fit can return a
+  wrong curve without an error.
+- 2026-12-27: gave the distance between Moser (`n = 3`) and Monod without its condition, the maximum rate and the
+  half-rate substrate of the fitted Monod law.
+- 2026-12-27: the advice on a dispersed tubular reactor did not say that newton, started from the feed, can end on
+  negative biomass.
 - 2026-12-23: said that no batch experiment separates Contois from Monod and that a
   chemostat is the experiment to run. That holds for one run. Two batch runs can
   separate them when their total substrates differ enough.

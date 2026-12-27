@@ -58,7 +58,8 @@ conditions:
     methane permeation selectivity of eq. (60), S_P = (N_2/N_1)/(p_2,0/p_1,0).
     The review compares 380 against its own computed 487 ("quite close to the
     estimations of the M-S model including interchange") and quotes 60 for the
-    50-50 case beside its own computed 202 without comment.
+    50-50 case beside its own computed 202, and concludes that the interchange
+    "occurs at a finite rate".
   funke: >
     Permeation of an n-hexane / 3-methylpentane mixture across an MFI membrane
     with an upstream pressure of 15 kPa; the review's Section 4.3 places this at
@@ -74,7 +75,8 @@ acquisition:
   procedure: >
     These are MEASUREMENTS, not the authors' computed output, which is what
     separates this file from the other two on this page. They are printed as
-    numbers in running text rather than plotted, so they are TIER 2 on
+    numbers in running text (Figs. 26 and 29(c) also plot measured points, not
+    read here), so they are TIER 2 on
     docs/data-strategy.md's ladder (method `table`: numbers already in numeric
     form), not tier 4 - there is no digitisation and no digitisation error. No
     value here was adjusted, reconciled or inferred.

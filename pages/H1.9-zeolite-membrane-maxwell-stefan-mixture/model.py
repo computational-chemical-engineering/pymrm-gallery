@@ -455,9 +455,12 @@ class Membrane:
     pd_frac : float, optional
         Downstream partial pressures as this fraction of the upstream ones
         (the review's "vanishing values").
-    nu, gamma_mode, swap_exponents
-        Defects for the page's break table, not modelling options: ``nu=1``
-        treats the slab as a cylinder, ``gamma_mode`` ``"identity"`` or
+    nu : int, optional
+        Geometry of the divergence. The class is a slab, 0; ``nu=1`` with these
+        boundary conditions is a defect for the page's break table. A sphere
+        (``nu=2``) needs symmetry at the first face, r = 0, as well.
+    gamma_mode, swap_exponents
+        Defects for the page's break table, not modelling options: ``gamma_mode`` ``"identity"`` or
         ``"diagonal"`` replaces ``[Gamma]``, ``swap_exponents`` exchanges the
         exponents of eq. (43).
     """
@@ -645,8 +648,8 @@ class Membrane:
             raise RuntimeError(f"div N = 0 not met: flux spread {self.flux_spread:.1e}")
         return Th, J
 
-    def transient(self, p0, t_out, pd=None, dt_frac=0.09, dt0=1e-6, tol=1e-11, maxit=40):
-        """Permeation from a membrane equilibrated with the downstream gas.
+    def transient(self, p0, t_out, pd=None, dt_frac=0.09, dt0=1e-6, tol=1e-11, maxit=40, Th_start=None):
+        """Permeation from a membrane equilibrated with the downstream gas, or from ``Th_start``.
 
         Backward Euler with steps ``dt_frac * t`` (at least ``dt0``), cut at each
         output time. Within a step the face matrices are frozen and the linear
@@ -655,7 +658,10 @@ class Membrane:
         converged after ``maxit`` passes is cut by four, never accepted.
         Iterates are held above ``1e-10`` and below saturation; the counts of
         accepted steps whose final iterate needed either guard are kept in
-        ``guard_accepted``.
+        ``guard_accepted``. Held below saturation, the result is not a solution of
+        the equations. Held at ``1e-10``, it is one only where the true loading is
+        zero, for example with ``pd = 0``. ``Th_start``, ``(n_z, n)`` and above 0,
+        replaces the start in equilibrium with ``pd``; ``p0`` must be positive.
 
         Returns
         -------
@@ -665,7 +671,7 @@ class Membrane:
         Th0, Thd = self.boundary_loadings(p0, pd)
         gbc = self._gbc(Th0, Thd)
         eye = sp.eye_array(self.n_z * self.n, format="csc")
-        Th = np.tile(Thd, (self.n_z, 1))
+        Th = np.tile(Thd, (self.n_z, 1)) if Th_start is None else np.array(Th_start, float)
         t = 0.0
         rec = []
         self.nsteps = self.maxinner = self.cutbacks = self.guard_accepted = 0

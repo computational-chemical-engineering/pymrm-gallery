@@ -396,6 +396,11 @@
       "value": 12.001601326864318,
       "rtol": 1e-06
     },
+    "table3_lines_no_hrv_vs_exp_mean_abs_pct": {
+      "kind": "value",
+      "value": 18.460333002314393,
+      "rtol": 1e-06
+    },
     "table3_hrs_share_min_pct": {
       "kind": "value",
       "value": 0.1614969818618639,
@@ -436,6 +441,41 @@
       "value": 1.9008461801700516,
       "rtol": 1e-06
     },
+    "granular_line_b_over_a_min_pct": {
+      "kind": "value",
+      "value": 3.9412658612166362,
+      "rtol": 1e-06
+    },
+    "granular_line_b_over_a_max_pct": {
+      "kind": "value",
+      "value": 22.591423664997823,
+      "rtol": 1e-06
+    },
+    "granular_exp_between_lines_rows": {
+      "kind": "value",
+      "value": 1.0,
+      "rtol": 1e-06
+    },
+    "granular_line_a_vs_exp_mean_abs_pct": {
+      "kind": "value",
+      "value": 17.919376542622928,
+      "rtol": 1e-06
+    },
+    "granular_line_b_vs_exp_mean_abs_pct": {
+      "kind": "value",
+      "value": 26.240186775928414,
+      "rtol": 1e-06
+    },
+    "granular_line_a_vs_exp_worst_abs_pct": {
+      "kind": "value",
+      "value": 51.301836013598475,
+      "rtol": 1e-06
+    },
+    "granular_line_b_vs_exp_worst_abs_pct": {
+      "kind": "value",
+      "value": 55.872269156239376,
+      "rtol": 1e-06
+    },
     "table3_granular_line_a_mean_abs_pct": {
       "kind": "value",
       "value": 1.9121873350342327,
@@ -464,6 +504,41 @@
     "table3_ks_estimated_rows": {
       "kind": "value",
       "value": 15.0,
+      "rtol": 1e-06
+    },
+    "hs_bound_ks_over_kg_eps040": {
+      "kind": "value",
+      "value": 5.006086393481456,
+      "rtol": 1e-06
+    },
+    "hs_bound_ks_over_kg_eps054": {
+      "kind": "value",
+      "value": 7.48819132245277,
+      "rtol": 1e-06
+    },
+    "hs_bound_line_a_eps040": {
+      "kind": "value",
+      "value": 5.892808672355697,
+      "rtol": 1e-06
+    },
+    "hs_bound_line_a_eps054": {
+      "kind": "value",
+      "value": 10.474236760590781,
+      "rtol": 1e-06
+    },
+    "hs_bound_hydrogen_eps040": {
+      "kind": "value",
+      "value": 8.854622158456129,
+      "rtol": 1e-06
+    },
+    "firebrick_below_hs_min_pct": {
+      "kind": "value",
+      "value": 3.855535624488715,
+      "rtol": 1e-06
+    },
+    "firebrick_below_hs_max_pct": {
+      "kind": "value",
+      "value": 12.906528073076618,
       "rtol": 1e-06
     },
     "ks_equals_kg_ratio_eps040": {
@@ -983,6 +1058,16 @@
       "Figure 9's lines A and B exchanged",
       "Figure 10's correction for the gas left out"
     ],
+    "table3_lines_no_hrv_vs_exp_mean_abs_pct": [
+      "kg frozen at its 0 degC value, not the printed kg(t)",
+      "0.1952 in Eqs. (7)-(8) read as 0.01952",
+      "emissivity p = 0.8 instead of the assumed 1.0",
+      "sign flip on the contact term in Eq. (15)",
+      "1/phi in Eq. (15) read as phi",
+      "gamma(kg/ks) dropped from Eq. (15)'s denominator",
+      "Figure 9's lines A and B exchanged",
+      "Figure 10's correction for the gas left out"
+    ],
     "table3_hrs_share_min_pct": [
       "kg frozen at its 0 degC value, not the printed kg(t)",
       "0.1952 in Eqs. (7)-(8) read as 0.01952",
@@ -1030,6 +1115,66 @@
       "sign flip on the contact term in Eq. (15)",
       "1/phi in Eq. (15) read as phi",
       "gamma(kg/ks) dropped from Eq. (15)'s denominator",
+      "Figure 10's correction for the gas left out"
+    ],
+    "granular_line_b_over_a_min_pct": [
+      "kg frozen at its 0 degC value, not the printed kg(t)",
+      "sign flip on the contact term in Eq. (15)",
+      "1/phi in Eq. (15) read as phi",
+      "gamma(kg/ks) dropped from Eq. (15)'s denominator",
+      "Figure 9's lines A and B exchanged",
+      "Figure 10's correction for the gas left out"
+    ],
+    "granular_line_b_over_a_max_pct": [
+      "kg frozen at its 0 degC value, not the printed kg(t)",
+      "0.1952 in Eqs. (7)-(8) read as 0.01952",
+      "emissivity p = 0.8 instead of the assumed 1.0",
+      "sign flip on the contact term in Eq. (15)",
+      "1/phi in Eq. (15) read as phi",
+      "gamma(kg/ks) dropped from Eq. (15)'s denominator",
+      "Figure 9's lines A and B exchanged",
+      "Figure 10's correction for the gas left out"
+    ],
+    "granular_exp_between_lines_rows": [
+      "kg frozen at its 0 degC value, not the printed kg(t)",
+      "sign flip on the contact term in Eq. (15)",
+      "1/phi in Eq. (15) read as phi",
+      "gamma(kg/ks) dropped from Eq. (15)'s denominator"
+    ],
+    "granular_line_a_vs_exp_mean_abs_pct": [
+      "kg frozen at its 0 degC value, not the printed kg(t)",
+      "0.1952 in Eqs. (7)-(8) read as 0.01952",
+      "emissivity p = 0.8 instead of the assumed 1.0",
+      "sign flip on the contact term in Eq. (15)",
+      "1/phi in Eq. (15) read as phi",
+      "gamma(kg/ks) dropped from Eq. (15)'s denominator",
+      "Figure 9's lines A and B exchanged",
+      "Figure 10's correction for the gas left out"
+    ],
+    "granular_line_b_vs_exp_mean_abs_pct": [
+      "kg frozen at its 0 degC value, not the printed kg(t)",
+      "0.1952 in Eqs. (7)-(8) read as 0.01952",
+      "emissivity p = 0.8 instead of the assumed 1.0",
+      "sign flip on the contact term in Eq. (15)",
+      "1/phi in Eq. (15) read as phi",
+      "gamma(kg/ks) dropped from Eq. (15)'s denominator",
+      "Figure 9's lines A and B exchanged",
+      "Figure 10's correction for the gas left out"
+    ],
+    "granular_line_a_vs_exp_worst_abs_pct": [
+      "kg frozen at its 0 degC value, not the printed kg(t)",
+      "sign flip on the contact term in Eq. (15)",
+      "1/phi in Eq. (15) read as phi",
+      "gamma(kg/ks) dropped from Eq. (15)'s denominator",
+      "Figure 9's lines A and B exchanged",
+      "Figure 10's correction for the gas left out"
+    ],
+    "granular_line_b_vs_exp_worst_abs_pct": [
+      "kg frozen at its 0 degC value, not the printed kg(t)",
+      "sign flip on the contact term in Eq. (15)",
+      "1/phi in Eq. (15) read as phi",
+      "gamma(kg/ks) dropped from Eq. (15)'s denominator",
+      "Figure 9's lines A and B exchanged",
       "Figure 10's correction for the gas left out"
     ],
     "table3_granular_line_a_mean_abs_pct": [
@@ -1182,6 +1327,27 @@
       "sign flip on the contact term in Eq. (15)",
       "1/phi in Eq. (15) read as phi",
       "gamma(kg/ks) dropped from Eq. (15)'s denominator"
+    ],
+    "hs_bound_ks_over_kg_eps040": [
+      "phi of Table 4 read 10 % too large in the comparison with the lower bound"
+    ],
+    "hs_bound_ks_over_kg_eps054": [
+      "phi of Table 4 read 10 % too large in the comparison with the lower bound"
+    ],
+    "hs_bound_line_a_eps040": [
+      "phi of Table 4 read 10 % too large in the comparison with the lower bound"
+    ],
+    "hs_bound_line_a_eps054": [
+      "phi of Table 4 read 10 % too large in the comparison with the lower bound"
+    ],
+    "hs_bound_hydrogen_eps040": [
+      "phi of Table 4 read 10 % too large in the comparison with the lower bound"
+    ],
+    "firebrick_below_hs_min_pct": [
+      "phi of Table 4 read 10 % too large in the comparison with the lower bound"
+    ],
+    "firebrick_below_hs_max_pct": [
+      "phi of Table 4 read 10 % too large in the comparison with the lower bound"
     ],
     "phi_implied_dp_rows_min": [
       "kg frozen at its 0 degC value, not the printed kg(t)",
@@ -1830,6 +1996,41 @@
     ],
     "delete_hrs_exact_reproduction_resid": [
       "0.1952 in Eqs. (7)-(8) read as 0.01952"
+    ],
+    "hs_bound_ks_over_kg_eps040": [
+      "1/phi in Eq. (15) read as phi",
+      "gamma(kg/ks) dropped from Eq. (15)'s denominator",
+      "sign flip on the contact term in Eq. (15)"
+    ],
+    "hs_bound_ks_over_kg_eps054": [
+      "1/phi in Eq. (15) read as phi",
+      "gamma(kg/ks) dropped from Eq. (15)'s denominator",
+      "sign flip on the contact term in Eq. (15)"
+    ],
+    "hs_bound_line_a_eps040": [
+      "1/phi in Eq. (15) read as phi",
+      "gamma(kg/ks) dropped from Eq. (15)'s denominator",
+      "sign flip on the contact term in Eq. (15)"
+    ],
+    "hs_bound_line_a_eps054": [
+      "1/phi in Eq. (15) read as phi",
+      "gamma(kg/ks) dropped from Eq. (15)'s denominator",
+      "sign flip on the contact term in Eq. (15)"
+    ],
+    "hs_bound_hydrogen_eps040": [
+      "1/phi in Eq. (15) read as phi",
+      "gamma(kg/ks) dropped from Eq. (15)'s denominator",
+      "sign flip on the contact term in Eq. (15)"
+    ],
+    "firebrick_below_hs_min_pct": [
+      "1/phi in Eq. (15) read as phi",
+      "gamma(kg/ks) dropped from Eq. (15)'s denominator",
+      "sign flip on the contact term in Eq. (15)"
+    ],
+    "firebrick_below_hs_max_pct": [
+      "1/phi in Eq. (15) read as phi",
+      "gamma(kg/ks) dropped from Eq. (15)'s denominator",
+      "sign flip on the contact term in Eq. (15)"
     ],
     "delete_gamma_max_phi_needed": [
       "sign flip on the contact term in Eq. (15)"

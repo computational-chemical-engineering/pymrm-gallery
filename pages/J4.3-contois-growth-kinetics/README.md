@@ -1,7 +1,7 @@
 # J4.3: Contois, does doubling the feed double the half-saturation constant?
 
-**Contois's tables do not show it: when the feed doubled, A rose by a factor of
-about 1.6 <!-- claim: A_ratio_pair2 --> in both of his pairs of chemostat cultures.** Contois (1959) concluded
+**Contois's tables do not show it: with the printed nutrient concentrations and all the error
+put in the growth rate, A rose by a factor of about 1.6 <!-- claim: A_ratio_pair2 --> when the feed doubled, in both of his pairs of chemostat cultures.** Contois (1959) concluded
 that Monod's half-saturation constant A is proportional to the feed
 concentration of the limiting nutrient, A = b S0, which makes the specific
 growth rate R depend on population density P as well as on nutrient S,
@@ -11,7 +11,8 @@ a second feed concentration can. Refitted with one maximum rate per pair, both
 pairs give more than the factor 1 of Monod's law. Whether the factor differs from
 2 depends on the error model: the 95 % intervals reach 2.15 <!-- claim: w_fieller_hi_pair2 --> and
 2.07 <!-- claim: w_fieller_hi_pair3 --> when the fit is weighted for a constant relative error in R,
-and without weights one of them stops at 1.86 <!-- claim: A_ratio_fieller_hi_pair3 -->.
+and without weights one of them stops at 1.86 <!-- claim: A_ratio_fieller_hi_pair3 -->;
+all of them take the nutrient concentrations as exact.
 
 The page refits Contois's Tables 1-3, reproduces his four printed slopes, checks
 his washout and Novick arguments and his batch example, and marches eq. (12) in a
@@ -75,6 +76,12 @@ cause is not established.
 
 ## Corrections
 
+- 2026-12-27: gave the factor of about 1.6 without its condition. The fits take the printed nutrient
+  concentrations as exact and put all the error in the growth rate; an error in the nutrient concentration is in none of the intervals.
+- 2026-12-27: the docstring of `march` said that the scheme conserves s + p to round-off from every start. That holds
+  when s + p = 1 at the start, as on the page; from another start the sum has an error of first order in the time step.
+- 2026-12-27: the advice on the A ratio did not say that the common R_m and the comparison with the feed ratio need
+  equal maximum rates and equal yields.
 - 2026-12-23: said of the chemostat march that "no data test it". Fig. 1 prints a measured step in dilution rate of a glucose-limited culture, and its
   density falls faster than eq. (12) with eq. (2) allows at 2 <!-- claim: fig1_points_below_limit --> of the 2 points read.
 - 2026-12-23: advised to report the A ratio with the interval of the unweighted fit of 1/R. For a constant

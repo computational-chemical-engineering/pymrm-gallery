@@ -43,3 +43,10 @@ def test_stored_claim_reproduced():
     """The committed lower end of the E_app band, held to its claim's rtol."""
     x0 = load_claims(HERE.name)["r3_band_lo"]
     assert np.isclose(float(e_app(0.145, PAR)), x0, rtol=0.0112)
+
+
+def test_cited_activation_energies():
+    """The three literature values the Reuse section quotes from pp. 172 and 173."""
+    text = (HERE / "data" / "yates-satterfield-1991-printed-numbers.csv").read_text()
+    rows = dict(line.split(",")[:2] for line in text.splitlines()[1:])
+    assert (rows["E_lit_lo"], rows["E_lit_hi"], rows["E_lit_yang_a"]) == ("84", "103", "100")

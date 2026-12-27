@@ -39,9 +39,10 @@
 # In temperature swing adsorption (TSA) a packed bed takes up CO₂ cold and releases it hot. Joss et al. (2015) replace the
 # simulation of the column by balances over the whole bed: local equilibrium, uniform states, and an adsorption step
 # at constant temperature. Hefti et al. (2016) use this shortcut for materials whose CO₂ isotherm jumps at a
-# temperature-dependent step pressure. The adsorption heat of such a jump is released in a narrow
-# front. This page rebuilds the shortcut, runs its adsorption step in a column with an energy balance, and changes one
-# assumption at a time.
+# temperature-dependent step pressure. At the two operating points below, the heat of
+# adsorption warms the bed to just below the step temperature. From there the bed takes up more CO₂ only as fast as the
+# coolant removes the heat. This page rebuilds the shortcut, runs its adsorption step in a column with an energy balance,
+# and changes one assumption at a time.
 #
 # The first two percentages hold for MOF-Mn with adsorption at 326 K and desorption at 387 K, and for MOF-Fe with 305 K
 # and 351 K; over 18 readings of the inputs (heat transfer coefficient, gas heat capacity, pressure of the feed flux and
@@ -50,7 +51,8 @@
 # uptake, because the coolant at 300 K keeps cooling the bed. The missing uptake is late, not lost: with 1.3 times
 # (MOF-Mn) and 2.7 times (MOF-Fe) the step time the column catches up, at the price of CO₂ that leaves with the off-gas.
 #
-# For 80 % of the isothermal uptake with adsorption at 305 K, the step of MOF-Mn must lie about 45 K above the coolant.
+# For 80 % of the isothermal uptake with adsorption at 305 K, the step temperature of MOF-Mn at the CO₂ pressure of the feed
+# must lie about 45 K above the coolant.
 # With four times the heat transfer coefficient the shortfall of MOF-Mn is gone. The changed step times (shorter
 # adsorption, longer cooling, slightly shorter heating) cost productivity, 58 instead of the shortcut's 84 kg/(m³ h) (the column at the shortcut's step times gives 71.4, at the lower
 # recovery), and heat, 3.5 instead of 2.8 MJ/kg. The 45 K hold for the printed column and flow (36 and 55 K at two
@@ -353,7 +355,7 @@ print("what more time does             5 % of the rise at the outlet      f = 1 
 for key in M.HEAD:
     print(f"  {NAME[key]}   {B['t5_' + key]:.2f} t_ads (f = {B['f5_' + key]:.2f})              {B['t1_' + key]:.2f} t_ads             {B['lost1_' + key]:.2f}")
 say("**Late, not lost.** Behind the front the bed warms to <<c8_gap_Mn:.1f>> K (MOF-Mn) and <<c8_gap_Fe:.1f>> K (MOF-Fe) below the step temperature "
-    "at the feed pressure; from there it loads further only as it cools. With more time it does: $f$ reaches 1 after <<t1_Mn:.2f>> and "
+    "at the feed pressure; from there it loads further only as fast as the coolant removes the heat. With more time $f$ reaches 1, after <<t1_Mn:.2f>> and "
     "<<t1_Fe:.2f>> times $t_{ads}$, when <<a:.0f>> and <<b:.0f>> % of the CO₂ fed has left at the outlet. Part of that leaves without any warming: the isothermal shortcut recovers <<sa:.0f>> and <<sb:.0f>> % of what it is fed. Joss et al. name "
     "\"the extreme case of long adsorption times\", with \"low recovery\", as a possible basis for a comparison (p. 3035).",
     a=100 * B["lost1_Mn"], b=100 * B["lost1_Fe"], sa=100 * B["sc_Mn_r"], sb=100 * B["sc_Fe_r"])
@@ -738,24 +740,26 @@ print(f"run time (here {time.time() - T_START:.0f} s; " + ", ".join(f"{k} {v:.1f
 # %%
 _below = [r for r in B["nodes"].values() if r["f"] < 1]
 study("othersteps")
-say("- **Screen with the shortcut, then estimate $f$ with `model.slice_estimate`** where the adsorption temperature is well below the step. It needs "
+say("In this notebook the module `model` is imported as `M`.\n\n"
+    "- **Screen with the shortcut, then estimate $f$ with `model.slice_estimate`** where the adsorption temperature is well below the step. It needs "
     "no column solve. At the printed inputs it lies within <<b:.2f>> of the column at the <<n:d>> nodes of the table above where $f$ is below 1. It "
     "does not follow $f$ above 1 (<<est_345:.2f>> against <<c15_f345:.2f>> for MOF-Mn at 345 K), and away from the printed inputs it can be too high: "
-    "by 0.12 for MOF-Fe at 305 and 351 K with twice the heat transfer coefficient, and by 0.05 to 0.13 for a made-up adsorbent at 25 W/(m² K). It can also be too low: with half the coefficient the miss at the 16 nodes of the table ran from 0.10 too low (MOF-Fe at 311 and 351 K) to 0.06 too high (MOF-Mn at 302 and 410 K). These values were run outside the page. "
+    "by 0.12 for MOF-Fe at 305 and 351 K with twice the heat transfer coefficient. It can also be too low: with half the coefficient the miss at the 16 nodes of the table ran from 0.10 too low (MOF-Fe at 311 and 351 K) to 0.06 too high (MOF-Mn at 302 and 410 K). These values were run outside the page. "
     "Before a decision run `model.adsorption`, which takes about a second.\n"
-    "- **Size the step position** with $45\\,\\mathrm{K}\\,(\\Delta T^{\\ast}/56\\,\\mathrm{K})^{0.6}$ for 80 % of the isothermal uptake, for an "
-    "isotherm like that of MOF-Mn. It was run at $\\Delta T^{\\ast}$ of 28, 56 and 112 K by changing $U$, flow and length, with adsorption at 305 K. "
+    "- **Size the step position**: for 80 % of the isothermal uptake the step temperature at the CO₂ pressure of the feed must lie about "
+    "$45\\,\\mathrm{K}\\,(\\Delta T^{\\ast}/56\\,\\mathrm{K})^{0.6}$ above the coolant, for an isotherm like that of MOF-Mn and its printed mean heat. "
+    "With the local heat of the isotherm MOF-Mn needs <<margin_local:.0f>> K, not <<margin_base:.0f>>; for that case solve `model.step_run(C0, margin, heat=\"isotherm\")[\"f\"]` for 0.80. Search between 15 and 80 K: below about 6 K $f$ also passes 0.80, because the isothermal uptake is small there. The formula was run at $\\Delta T^{\\ast}$ of 28, 56 and 112 K by changing $U$, flow and length, with adsorption at 305 K. "
     "With the isotherms of MOF-Fe and MOF-Zn moved in the same way, 80 % was not reached at the margins run, 10, 30, 40 and 75 K (highest <<fe_step_max:.2f>> and "
-    "<<zn_step_max:.2f>>). For another feed composition `y` set `p = replace(C0.pr, y_F=y)`, place the step with `mat = C0.mn.with_step_at(300 + margin, p=y*p.P)`, and "
-    "solve `model.adsorption(mat, p, 305, 419)[\"f\"]` for 0.80; `p.dT_star(mat)` gives $\\Delta T^{\\ast}$ for the fit. In that way the margin at 6 and 18 % CO₂ is "
-    "<<m6:.0f>> and <<m18:.0f>> K, against <<r6:.0f>> and <<r18:.0f>> K from the fit. (`model.step_run` places the step at the feed pressure of 12 % CO₂.) For another heat of adsorption solve `model.step_run`.\n"
+    "<<zn_step_max:.2f>>). For another feed composition `y` set `p = replace(C0.pr, y_F=y)` and "
+    "solve `model.step_run(C0, margin, p)[\"f\"]` for 0.80; `p.dT_star(C0.mn)` gives $\\Delta T^{\\ast}$ for the fit. In that way the margin at 6 and 18 % CO₂ is "
+    "<<m6:.0f>> and <<m18:.0f>> K, against <<r6:.0f>> and <<r18:.0f>> K from the fit. For another heat of adsorption `dH`, in J/mol, solve `model.step_run(C0, margin, mat=replace(C0.mn, dH=dH))[\"f\"]` for 0.80. `model.step_run` counts the margin from the coolant temperature to the step temperature at the CO₂ pressure of the feed; coolant and feed are those of the `Process` it is given. Adsorption stays at 305 K and desorption at 419 K.\n"
     "- **Do not take the shortcut's step times as an operating schedule** for a step isotherm: search the step times with `model.cycle` (raise `max_pass` when it reports that the cycle is not periodic), starting from the shortcut's, as Joss et al. propose (p. 3036). For MOF-Mn "
     "a shorter adsorption step raised the recovery more than longer cooling, and longer cooling alone did not restore it. A shorter adsorption step alone did (<<own:.0f>> to <<sht:.0f>> s), at <<ads_short_Pr:.0f>> kg/(m³ h) against the shortcut's <<sc_Mn_Pr:.0f>>, "
     "a purity of <<ads_short_Phi:.3f>> and a heat demand of <<ads_short_e:.1f>> MJ/kg; with all three step times changed the productivity was <<long_Pr:.0f>>.\n"
     "- **Another adsorbent:** make a `Material` with its constants (also its heat capacity `cp`; give any `dH` first and then `replace(mat, dH=mat.mean_heat())`) and a `Process` with its bed density `rho`, material density "
     "`rho_s` and uptake rate `k`, and call `shortcut`, `adsorption` and `cycle`. If its mean heat hides a large "
     "value at the step, run `adsorption` with `heat=\"isotherm\"`; `shortcut` and `cycle` take the constant `dH` of the `Material` only.\n"
-    "- **Related pages:** `J1.5` (isothermal bed with a linear driving force), `J1.9` and `J1.13` (equilibrium theory of fronts), `J1.11` "
+    "- **Related pages:** `J1.5` (the linear driving force tested on one sphere, no column), `J1.21` (a column with heat balances held against measured temperatures), `J1.9` and `J1.13` (equilibrium theory of fronts), `J1.11` "
     "(isothermal pressure swing cycle).", b=np.ceil(100 * B["slice_below"]) / 100, n=len(_below), own=B["own_times"][2], sht=B["ads_short_times"][2],
     m6=B["feed"][0.06][0], r6=B["feed"][0.06][1], m18=B["feed"][0.18][0], r18=B["feed"][0.18][1])
 
