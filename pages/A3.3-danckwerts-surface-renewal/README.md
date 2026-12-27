@@ -4,8 +4,8 @@
 coefficients of different gases in the same liquid and the same flow grow as the
 square root of their diffusivity in that liquid, where a stagnant film of fixed
 thickness makes them proportional to the diffusivity itself. That square root holds for
-any distribution of surface ages, and also with a first-order reaction, as long as
-the liquid is deep and nothing else limits the uptake. A resistance in series, an
+any distribution of surface ages, and also with a first-order reaction of the same rate
+constant, as long as the liquid is deep and nothing else limits the uptake. A resistance in series, an
 instantaneous reaction with a reagent that has its own diffusivity, or a liquid
 layer too thin for the renewal gives another exponent. Danckwerts' paper contains no
 measurement that could test the square root: his one estimate of the renewal rate
@@ -161,7 +161,7 @@ Danckwerts prints.
 - 2026-10-31: listed "arithmetic instead of harmonic face mean" as a structural
   break row. With a uniform diffusivity it injects nothing; it is gone.
 - 2026-12-27: the docstring of `Element` gave `depth` in units of `sqrt(D/s)`. It is a plain length in the unit
-  of `D`; the default of `45` is a deep liquid only for `D = s = 1`.
+  of `D`; the default of `45` is 45 diffusion lengths only for `D = s`.
 - 2026-12-27: the reuse advice offered `age_average` for any process that "runs for a random duration". It holds when
   the chance of ending does not depend on the age; eq. 19 is for other distributions. It also did not say that
   the absorption beyond the last age is left out without a warning.

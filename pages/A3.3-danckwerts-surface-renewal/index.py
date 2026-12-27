@@ -30,8 +30,8 @@
 # coefficients of different gases in the same liquid and the same flow grow as the
 # square root of their diffusivity in that liquid, where a stagnant film of fixed
 # thickness makes them proportional to the diffusivity itself. That square root holds for
-# any distribution of surface ages, and also with a first-order reaction, as long as
-# the liquid is deep and nothing else limits the uptake. A resistance in series, an
+# any distribution of surface ages, and also with a first-order reaction of the same rate
+# constant, as long as the liquid is deep and nothing else limits the uptake. A resistance in series, an
 # instantaneous reaction with a reagent that has its own diffusivity, or a liquid
 # layer too thin for the renewal gives another exponent. Danckwerts' paper contains no
 # measurement that could test the square root: his one estimate of the renewal rate
@@ -1745,7 +1745,8 @@ print("rows that do not fail their claim: "
 #    liquid, its flow and the packing, not on the gas (p. 1463). Danckwerts says that it must be
 #    determined by experiment for any given system, and that a value measured with one gas may
 #    then serve for another gas, or for a reacting solution of nearly the same density and
-#    viscosity (p. 1461). The $k_L$ in cm/s on this page rests on his $s \sim 5$ s⁻¹.
+#    viscosity (p. 1461). For a reacting solution, or with a resistance at the surface, this also
+#    needs the exponential distribution of surface ages (pp. 1461 and 1464). The $k_L$ in cm/s on this page rests on his $s \sim 5$ s⁻¹.
 #
 # **Related pages.** [`F3.1`](../F3.1-hatta-regimes/) solves the same
 # reaction-diffusion competition in a *steady film* and is the natural comparison
