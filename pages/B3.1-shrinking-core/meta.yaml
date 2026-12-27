@@ -32,7 +32,7 @@ adds: >
   its own resistance, so one law used alone with its own coefficient is short by one
   minus the share of its resistance. It is within 5 % on 43 % of the square and
   within 2 % on 29 %. The second is the error of the curve shape, with the total time
-  of the three resistances given: some single law is within 5 % on 71 % of the
+  of the three resistances given: some single law is within 5 % of that time on 71 % of the
   square and within 2 % on 51 %, and the worst error on the grid is 20 %; the worst case
   lies on a crest in gamma near 0.855, where the film and reaction laws tie, and rises
   with omega to about 20.49 % in the limit omega to infinity, where the reaction
@@ -58,6 +58,6 @@ caveats: >
   different model. No burnout time is quoted, because the paper gives no ash
   diffusivity; k_c1 follows from the paper's eq. (1) and the units in its
   Nomenclature, and of the paper's Figure 6 only the k_c1 line is computed. The maps
-  are a statement about eq. (6), not about any particular particle. Constant outer radius is assumed
-  throughout; a solid that sheds its ash is a different problem. The quasi-steady
+  are a statement about eq. (6), not about any particular particle. Constant outer radius and a constant gas
+  concentration around the particle are assumed throughout; a solid that sheds its ash is a different problem. The quasi-steady
   assumption behind both eq. (6) and the shell solve is argued rather than tested.

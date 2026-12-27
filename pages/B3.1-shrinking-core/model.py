@@ -418,7 +418,8 @@ class Shell:
     C1 : float
         Bulk concentration.
     nu : int
-        Geometry of ``construct_div``: 2 is spherical; another value is a defect.
+        Geometry of ``construct_div``: 2 is the sphere of this page, 1 a cylinder, 0 a
+        plate; the flow functions use the sphere's area.
     inner_normal : {"outward", "inward"}
         ``"inward"`` writes the core condition with the inward normal, a defect.
     film : bool

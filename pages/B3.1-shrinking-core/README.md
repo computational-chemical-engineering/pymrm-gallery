@@ -3,15 +3,17 @@
 From Yagi, S. & Kunii, D., *Studies on combustion of carbon particles in flames
 and fluidized beds*, 5th Symposium (International) on Combustion, 231–244 (1955).
 
-**A single textbook law of the shrinking core gives the conversion time only if its own
-resistance holds nearly all of the total: used with its own coefficient, it predicts a time for
-complete conversion that is short by the share of the resistances it leaves out. An error of at
-most 5 % in that time needs one resistance with at least 95 % of the total, which holds on
-43 % <!-- claim: frac_time_within_5pct --> of a map of six decades in each of the two ratios of coefficients.
-The remedy costs nothing: add the times of the three laws, and the sum is exact at every conversion. The shape of the curve is
-more forgiving: once the total time is known, some single law stays within 5 % of it on
-71 % <!-- claim: frac_within_5pct --> of the same map.
-All this holds for a nonporous sphere of constant size, isothermal, with a first-order reaction and quasi-steady gas in the ash layer.**
+**A single textbook law of the shrinking core gives the time for complete conversion only if its own
+resistance holds nearly all of the total: used with its own coefficient, it predicts a time that is
+short by the share of the resistances it leaves out. An error of at most 5 % in that time needs one
+resistance with at least 95 % of the total, which holds on
+43 % <!-- claim: frac_time_within_5pct --> of a map from `0.001` to `1000` in each of the two ratios of coefficients.
+If all three coefficients are known, add the times of the three laws: the sum is exact at every
+conversion. The shape of the curve is more forgiving: once the total time is known, some single law
+departs from the curve by at most 5 % of that total time on
+71 % <!-- claim: frac_within_5pct --> of the same map. All this holds for a nonporous sphere of constant size
+in gas of constant concentration, isothermal, with a first-order reaction and quasi-steady gas in the
+ash layer.**
 
 ## Contents
 
@@ -36,7 +38,7 @@ earlier papers of the authors in two Japanese journals (its refs. 3 and 4). Leve
 sum of the three times and credits Yagi and Kunii.
 
 The scan's text layer is unusable for equations (it renders `θ_B` as `0B` and
-drops the exponents in Eq. 6's numerator), so both equations were read off 600 dpi
+loses ω and γ in Eq. 6), so both equations were read off 600 dpi
 renders.
 
 ## The check that establishes the reading
@@ -81,7 +83,7 @@ alone is short by one minus the share of its resistance. It is within 5 % on
 28.9 % <!-- claim: frac_time_within_2pct -->.
 
 The second is the error of the **shape**, with the total time of the three
-resistances given: some single law is within 5 % on 70.8 %
+resistances given: some single law is within 5 % of that time on 70.8 %
 <!-- claim: frac_within_5pct --> of the square and within 2 % on 51.3 %
 <!-- claim: frac_within_2pct -->. A right shape does not give the time: at the
 page's example point the nearest law is that of the reaction, 5.0 %
@@ -156,3 +158,15 @@ the reading of the figure, about 6 K. The other curves of that figure are not re
   `Shell` takes a constant diffusivity; the Reuse section names the changes it needs.
 - 2026-12-22: printed the pressure in Parker and Hottel's correlation as P_o. The paper
   prints P_1, the oxygen pressure.
+- 2026-12-27: said "A lump of carbon burning in air develops an ash shell". A particle of pure
+  carbon leaves no ash and shrinks. The page is about a particle that keeps an ash layer.
+- 2026-12-27: the title and the opening spoke of "the conversion time". The rule of one resistance
+  with at least 95 % of the total is for the time for complete conversion; at partial conversion
+  the relative error of the time can be much larger. The opening now also names the
+  constant gas concentration around the particle.
+- 2026-12-27: said of the scan's text layer that it "drops the exponents in Eq. 6's numerator", that it
+  changes a velocity range in Table 1 and that Tables 2 and 3 "transcribe cleanly". The exponents are there,
+  Table 1 has no velocity range, and in Tables 2 and 3 powers of ten and range signs are lost.
+- 2026-12-27: said that `Shell` has "the geometry of every ash-layer, product-layer or
+  shell-progressive problem". It is for a sphere; a cylinder or a plate needs other areas in the flow
+  functions. A core that also reacts inside needs a second domain, not only a source term.

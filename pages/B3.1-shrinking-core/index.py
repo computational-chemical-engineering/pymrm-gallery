@@ -16,27 +16,30 @@
 
 # %% [markdown]
 # ---
-# title: "The shrinking core, and when one textbook law gives the conversion time"
-# description: "Yagi and Kunii's one equation contains all three classical regimes. The page reads it off the 1955 print, confirms it by integrating the moving boundary, and maps where one textbook law gives the conversion time, and where it gives only the shape of the curve."
+# title: "The shrinking core, and when one textbook law gives the time for complete conversion"
+# description: "Yagi and Kunii's one equation contains all three classical regimes. The page reads it off the 1955 print, confirms it by integrating the moving boundary, and maps where one textbook law gives the time for complete conversion, and where it gives only the shape of the curve."
 # categories: [sec:B, struct:S12, tier:T0, data:tier6, phase:gas-solid]
 # date: 2026-07-29
 # ---
 #
-# # The shrinking core, and when one textbook law gives the conversion time
+# # The shrinking core, and when one textbook law gives the time for complete conversion
 #
 # **Catalog ID:** `B3.1` · **Structures:** `S12` (moving boundary) · **Tier:** T0
 #
-# **A single textbook law of the shrinking core gives the conversion time only if its own
-# resistance holds nearly all of the total: used with its own coefficient, it predicts a time for
-# complete conversion that is short by the share of the resistances it leaves out. An error of at
-# most 5 % in that time needs one resistance with at least 95 % of the total, which holds on
-# 43 % of a map of six decades in each of the two ratios of coefficients. The remedy costs nothing: add the
-# times of the three laws, and the sum is exact at every conversion. The shape of the curve is
-# more forgiving: once the total time is known, some single law stays within 5 % of it on
-# 71 % of the same map. All this holds for a nonporous sphere of constant size, isothermal, with a
-# first-order reaction and quasi-steady gas in the ash layer.**
+# **A single textbook law of the shrinking core gives the time for complete conversion only if its own
+# resistance holds nearly all of the total: used with its own coefficient, it predicts a time that is
+# short by the share of the resistances it leaves out. An error of at most 5 % in that time needs one
+# resistance with at least 95 % of the total, which holds on
+# 43 % of a map from 0.001 to 1000 in each of the two ratios of coefficients.
+# If all three coefficients are known, add the times of the three laws: the sum is exact at every
+# conversion. The shape of the curve is more forgiving: once the total time is known, some single law
+# departs from the curve by at most 5 % of that total time on
+# 71 % of the same map. All this holds for a nonporous sphere of constant size
+# in gas of constant concentration, isothermal, with a first-order reaction and quasi-steady gas in the
+# ash layer.**
 #
-# A lump of carbon burning in air develops an ash shell. Oxygen must cross a
+# A solid fuel particle with enough ash can keep an ash shell while it burns. (A particle of
+# pure carbon leaves no ash and shrinks; this page does not treat that case.) Oxygen must cross a
 # boundary film, diffuse through that shell, and react at the surface of the
 # shrinking unburned core. Three resistances in series, and a boundary that moves
 # as the core is consumed.
@@ -150,8 +153,9 @@ def brk(row, metric, broken):
 # \theta_B = \frac{D_p}{2\alpha\bar k_1 C_1}
 # $$
 #
-# $\theta_B$ is the time for complete combustion. Two dimensionless groups
-# $(\omega,\gamma)$ therefore fix the entire conversion history, which is why this
+# $\theta_B$ is the time for complete combustion, $C_1$ the gas concentration in the bulk and $\alpha$ the
+# particle volume per mole of carbon. Two dimensionless groups $(\omega,\gamma)$ therefore fix the
+# entire conversion history as a fraction of $\theta_B$, which is why this
 # page can be complete without a single physical property.
 #
 # | symbol | code |
@@ -165,7 +169,7 @@ def brk(row, metric, broken):
 #
 # **Assumptions:** non-porous solid, so a sharp interface; quasi-steady gas
 # diffusion in the ash shell; constant particle size (ash retained, no shrinkage of
-# the outer radius); isothermal; first-order in the gas.
+# the outer radius); isothermal; constant gas concentration in the bulk; first-order in the gas.
 #
 # **What this page deliberately does not compute.** The paper obtains $k_{c1}$ in
 # cm/s "by changing the unit of the specific combustion rate $K_c$" in Parker and
@@ -533,8 +537,8 @@ print("conversion curve that flattens rather than a straight line.")
 # **The time.** A law used with its own coefficient knows only its own resistance. Eq. 6
 # is the sum of the three laws, each multiplied by the time of its own resistance
 # (`sum_of_times`). All three terms are positive, so the law of one resistance is
-# always short, most of all at complete conversion, and there by one minus the share of
-# its resistance (`time_error_map`).
+# always short. In units of the total time the shortage is largest at complete conversion, and there
+# it is one minus the share of its resistance (`time_error_map`).
 #
 # **The shape.** With $\theta_B$ the total time of the three resistances, known for
 # example from a measured burnout time, the distance between the nearest law and Eq. 6
@@ -686,7 +690,7 @@ display(Markdown(rf"""
 resistance, used with its own coefficient, gives the time for complete conversion within 5 % on
 {100*t5[FIN]:.0f} % of the square and within 2 % on {100*t2[FIN]:.1f} %. Elsewhere add the three times.
 
-**The shape.** With the total time $\theta_B$ given, some law is within 5 % of the curve on {100*f5[FIN]:.1f} % of the
+**The shape.** With the total time $\theta_B$ given, some law is within 5 % of $\theta_B$ of the curve on {100*f5[FIN]:.1f} % of the
 square and within 2 % on {100*f2[FIN]:.1f} %. A right shape does not name the resistance. At $\omega$ = {OM_EX:g},
 $\gamma$ = {GA_EX:g} the nearest law is that of the reaction, {100*SHAPE_EX:.1f} % off in shape, yet the reaction is
 {100*SHARE_EX:.0f} % of the resistance and the reaction law alone gives {SHARE_EX:.2f} of the burnout time.
@@ -757,19 +761,23 @@ print("rows that do not fail their claim: "
 # %% [markdown]
 # ## Reuse
 #
-# **`eq6(x, omega, gamma)` is the whole model** and needs nothing else: two
-# dimensionless groups in, conversion history out as a fraction of the total time
-# $\theta_B = D_p/(2\alpha\bar k_1 C_1)$, with all three resistances in $\bar k_1$. For a particle whose
-# coefficients you know, `groups(kc, kf, D, R)` converts them, using the paper's own
-# $k_{d1} = 12\mathbb{D}_{vs}/D_p$.
+# **`eq6(x, omega, gamma)` gives the history as a fraction of the total time**: two dimensionless
+# groups in, $\theta/\theta_B$ out. The time itself needs $\theta_B = D_p/(2\alpha\bar k_1 C_1)$, which
+# you calculate yourself: $\bar k_1$ holds all three resistances (Eq. 5), $C_1$ is the gas
+# concentration in the bulk, and $\alpha$ is the particle volume per mole of carbon (for another solid:
+# the particle volume that one mole of gas converts). For a particle whose coefficients you know,
+# `groups(kc, kf, D, R)` gives $\omega$ and $\gamma$, using the paper's own
+# $k_{d1} = 12\mathbb{D}_{vs}/D_p$. For a step without resistance pass a large finite coefficient:
+# `eq6` returns `nan` for an infinite group.
 #
 # **`Shell` is the reusable pymrm piece.** A spherical shell with a Robin condition
-# at each face is the geometry of every ash-layer, product-layer or
-# shell-progressive problem. `Shell` takes a constant $\mathbb{D}$. For a $\mathbb{D}$
+# at each face is the geometry of an ash or product layer on a sphere. For a cylinder or a plate set
+# `nu` to 1 or 0 and replace the areas $4\pi r_c^2$ and $4\pi R^2$ in `flow_core` and `flow_outer`
+# (`eq6` and the three laws are for the sphere only). `Shell` takes a constant $\mathbb{D}$. For a $\mathbb{D}$
 # that depends on radius, as in a sintering ash layer, multiply the gradient by a
 # diagonal matrix of face values, and use the two end values in the boundary
-# dictionaries and in `flow_core`. A solid that also reacts internally needs a source
-# term. Read a boundary flux with `compute_boundary_values` on the
+# dictionaries and in `flow_core`. A reaction inside the layer needs a source
+# term. A core that also reacts inside needs the core as a second domain, which `Shell` does not have. Read a boundary flux with `compute_boundary_values` on the
 # boundary dictionary the solve used: that is the flux the solve conserves, and
 # the page measures its conservation. A two-cell difference is the discrete flux
 # through the face at its midpoint, second-order accurate and not exact; it equals
@@ -789,9 +797,8 @@ print("rows that do not fail their claim: "
 # the flow changes sign and the core appears to emit gas.
 #
 # **Reading this paper.** The scan's text layer is not usable for equations: it
-# gives $\theta_B$ as `0B`, drops the exponents in Eq. 6's numerator, and turns
-# Table 1's velocity range into `0.00 1-0.249`. Render at 600 dpi. Table 2 and
-# Table 3 transcribe cleanly if you need the elutriation data.
+# gives $\theta_B$ as `0B` and loses $\omega$ and $\gamma$ in Eq. 6. In Tables 2 and 3 it loses powers of
+# ten and range signs. Read the equations and the tables from a page image at 600 dpi.
 #
 # **Related pages.** `B3.2`, `B3.3` (other gas-solid conversion models), `I1.8`,
 # [`B1.1`](../B1.1-thiele-weisz-hicks/) (the porous-particle counterpart, where the
