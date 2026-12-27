@@ -638,7 +638,8 @@ class Runs:
     def turn(self, layer, p, supply_k=None, c_salt=C_GDE):
         """Where the Fig. 9 curve turns: potential, total current there (mA/cm2), and that over F k c_HCO3.
 
-        ``supply_k`` is the coefficient in the supply (default: the one of the run), ``c_salt`` the KHCO3
+        ``supply_k`` is the coefficient in the supply (default: ``p.k_one``, the coefficient at 0.5 ml/min; for
+        another flow rate give the one of the run, ``p.k_one * sqrt(p.q / 0.5)``), ``c_salt`` the KHCO3
         concentration of the electrolyte (mol/m3), which sets c_HCO3.
         """
         y = self.half_loading(layer, p, c_salt=c_salt)

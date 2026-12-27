@@ -5,7 +5,7 @@
     "pymrm": "3.4.1",
     "numpy": "2.5.4",
     "scipy": "1.18.1",
-    "openblas_coretype": "default",
+    "openblas_coretype": "Haswell",
     "threads": "1"
   },
   "metrics": {
@@ -924,6 +924,18 @@
     }
   },
   "quoted": {
+    "turn_two_f": [
+      "0.73"
+    ],
+    "turn_two_w": [
+      "0.73"
+    ],
+    "turn_one_f": [
+      "0.89"
+    ],
+    "turn_one_w": [
+      "0.86"
+    ],
     "depth_base_w": [
       "25"
     ],
