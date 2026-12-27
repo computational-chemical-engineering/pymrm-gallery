@@ -79,8 +79,8 @@ class Pellet:
         Grading exponent of every axis, see :func:`graded`.
     bc_low : dict, optional
         Boundary dictionary of the low end of every axis. Default
-        :data:`SEALED`. :data:`EXPOSED` makes a layer that is supplied from its
-        inner face, or a shell whose inner face is exposed by mistake.
+        :data:`SEALED`. :data:`EXPOSED` opens an inner face; with more than one axis
+        it opens the symmetry planes too. Use :meth:`eta` with it, not :meth:`eta_flux`.
     bc_high : dict, optional
         Boundary dictionary of the high end of every axis. Default
         :data:`EXPOSED`. With another choice use :meth:`eta`; :meth:`eta_flux`
@@ -143,7 +143,7 @@ class Pellet:
         return spsolve(mat, -self.g_diff).reshape(self.shape)
 
     def eta(self, lam, chi=None):
-        """Effectiveness factor as the volume average of ``chi`` (Aris eq. 13).
+        """Effectiveness factor for first order: the volume average of ``chi`` (Aris eq. 13).
 
         Parameters
         ----------
@@ -160,7 +160,7 @@ class Pellet:
         return float(np.sum(self.volume * chi) / np.sum(self.volume))
 
     def eta_flux(self, lam, chi=None, read="face"):
-        """Effectiveness factor from the flux through the exposed faces.
+        """Effectiveness factor from the flux through the high-end faces.
 
         ``eta = (1 / (lambda^2 v_p)) * surface integral of dchi/dn``. The face
         gradient is read with ``compute_boundary_values``, the gradient the
