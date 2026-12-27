@@ -19,8 +19,8 @@ acquisition:
     poppler pdftoppm. First pass at 600 dpi; every digit then re-read at the scan's NATIVE 300 ppi on 2026-08-05 (pdfimages -list: 2400x3299 CCITT-G4 at 300x300, so 600 dpi was interpolation); every cell confirmed unchanged.
   procedure: >
     Read from a page render (see acquisition.tool). The text layer scrambles this table badly - it merges
-    the cement-clinker and insulating-firebrick blocks, splits "0.20 at 400 deg C const."
-    across columns, and renders the Raschig-ring beta expression as
+    the cement-clinker and insulating-firebrick blocks, splits "0.20 at 400 deg C." and
+    "4.48 const." across columns, and renders the Raschig-ring beta expression as
     "P = 1 X (1/3) f (l/d?) X (2/3)". The two Raschig beta expressions and the
     gamma = ls/Dp argument were read from the running text on journal page 379, where
     they are derived, not from the table cell.
@@ -49,14 +49,14 @@ validation:
     to their measurement, because that measurement is only in the figures.
 
 known_issues:
-  - "The ks/kg column carries a number ONLY on the two insulating-firebrick rows (4.48);
+  - "The ks/kg column carries a number ONLY on the two insulating-firebrick rows (printed '4.48 const.');
      every other row prints an em dash. The page's comparison against the printed
      theoretical curves of Figure 16 shows why that matters: evaluating Eq. (15) with
      ks = 0.20 held constant misses the authors' own low-temperature curve by 50-61 %,
      while holding ks/kg = 4.48 constant matches it to 0.9-6.6 %. So for those two rows
-     the RATIO is the input the authors used, not ks. The page keeps ks = 0.20 as its
-     base case (it is the column Table 4 labels ks, and every other packing uses it) and
-     reports the firebrick radiation-crossover temperature both ways, 265 and 233 degC."
+     the RATIO is the input the authors used, not ks. The firebrick
+     spheres reach a radiation share of one half at 233 degC with that ratio, and at 265 degC
+     with ks held at 0.20."
   - "ks is printed once per material block and applies to every row of the block
      (cement clinker 1.7, insulating firebrick 0.20, Raschig rings 1.40). The value is
      repeated on each row here; the paper prints it centred on the block."

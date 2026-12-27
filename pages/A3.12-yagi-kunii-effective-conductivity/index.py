@@ -16,7 +16,7 @@
 
 # %% [markdown]
 # ---
-# title: "Yagi and Kunii's effective conductivity: a sum of five mechanisms, and the one Table 3 cannot test"
+# title: "Yagi and Kunii's effective conductivity: four mechanisms without flow, and the one Table 3 cannot test"
 # description: "The 1957 packed-bed conductivity model: its Table 3 recomputed from the authors' own figures, the one radiation term that table cannot test, and the bias of the authors' data reduction for the mean bed temperature they define."
 # categories: [sec:A, struct:S6, tier:T0, data:tier2, phase:gas-solid]
 # date: 2026-08-05
@@ -27,10 +27,13 @@
 # **Catalog ID:** `A3.12` · **Structures:** `S6` · **Tier:** T0
 #
 # **Equation (15) of Yagi and Kunii predicts the stagnant conductivity $k_e^0$ of a packed
-# bed as a sum of mechanisms. With the film thickness $\varphi$ read from the authors' own
-# Figures 9 and 10, and line A of Figure 9 assigned by this page to the granular solids, it
-# returns the calculated column of their Table 3 to a mean of
-# 3.5 <!-- claim: table3_lines_vs_calcd_mean_abs_pct --> %. Table 3 cannot test the term for radiation
+# bed from four mechanisms: conduction through the solid, in series with the gas film and the
+# solid-to-solid radiation at the contacts, plus radiation from void to void. With the film
+# thickness $\varphi$ read from the authors' own Figures 9 and 10, and line A of Figure 9
+# assigned by this page to the granular solids, it returns the calculated column of their
+# Table 3 to a mean of 3.5 <!-- claim: table3_lines_vs_calcd_mean_abs_pct --> %; that column itself lies
+# 15.3 <!-- claim: paper_calcd_vs_exp_mean_abs_pct --> % from the measurements in the same table on average,
+# and 52.0 <!-- claim: paper_calcd_vs_exp_worst_abs_pct --> % at worst. Table 3 cannot test the term for radiation
 # from solid to solid, which carries at most 5.3 <!-- claim: table3_hrs_share_max_pct --> % of $k_e^0$
 # on its rows with a measurement and a particle diameter. The iron spheres of Figure 13 do
 # need that term, provided $\beta$ stays at or below 1, the paper's own bound. The authors'
@@ -38,16 +41,15 @@
 # 6.2 <!-- claim: reduction_bias_min_pct --> to 7.6 <!-- claim: reduction_bias_max_pct --> % too high at the
 # temperature drops of Figure 12.**
 #
-# A packed bed conducts heat by several routes at once, and Yagi & Kunii's
-# contribution was to write them down as a sum instead of a fitted lump. Their
-# Equation (15) adds conduction through the solid, conduction through the thin film
-# of gas at the contact points, radiation from solid surface to solid surface,
-# radiation from void to void, and, once gas flows, lateral mixing. Each term
-# carries its own geometric factor. The additive form is one of the two common starting
-# points for a stagnant bed; `A3.13` treats the other, a unit cell.
+# A packed bed conducts heat by several routes at once. Equation (15) puts conduction through
+# the solid in series with two parallel paths at the contact points, the thin gas film and
+# radiation from solid surface to solid surface, and adds radiation from void to void. Once gas
+# flows, Equation (6) adds lateral mixing, after Ranz. The authors start from earlier theoretical
+# studies and say that their equations are simpler (page 373). `A3.13` starts from a unit cell
+# instead.
 #
-# That structure sets the honest question for this page. **A sum of mechanisms is
-# only as good as the range over which each term has been exercised.** If every
+# That structure sets the honest question for this page. **A model built from
+# several mechanisms is only as good as the range over which each term has been exercised.** If every
 # number the model was checked against sits where one of the terms is negligible,
 # the coefficient in front of that term is not evidence-backed, and a reader has no
 # way to tell from the printed comparison. Section
@@ -168,7 +170,7 @@ print("pymrm", pymrm.__version__)
 # (7) lateral mixing of fluid.
 #
 # Two of those get argued away immediately, and the argument is worth keeping
-# because it is what makes the additive split legitimate. Mechanism 5 is analysed
+# because it is what allows Eq. (5) to split off the flow term. Mechanism 5 is analysed
 # on a two-dimensional model (their Figure 2) and found to carry nearly all its
 # heat through the thin film right at the contact point, interstices that "are
 # embedded in the boundary layers except in the case of large Reynolds number", so
@@ -712,7 +714,7 @@ print(f"  standard error of the bias: {METRICS['paper_calcd_vs_exp_bias_se_pct']
 # %% [markdown]
 # ## Which mechanisms the data actually exercise
 #
-# This is the section the case exists for. Equation (15) is a sum, so the question
+# This is the section the case exists for. Equation (15) is built from several mechanisms, so the question
 # is not "does it fit" but **which terms were switched on when it was checked**.
 #
 # Take the printed `Calcd.` column at face value and solve Eq. (15), or Eq. (16)
@@ -818,13 +820,14 @@ def table3_study(e15=eq15, HS=h_rs, HV=h_rv, kgf=kg_air, swap=False, flat_gas=Fa
         phi = float(lines[line](r.eps) * gas(ratio))
         Dp = 0.0 if np.isnan(r.Dp_mm) else r.Dp_mm * 1e-3       # no Dp: Eq. (16)
         hv = float(HV(r.temp_C, r.eps))
-        val, no_hrs = (float(e15(r.eps, 1.0, 1.0, phi, Dp, r.ks_kcal_m_hr_C, kg, h, hv))
-                       for h in (float(HS(r.temp_C)), 0.0))
+        hs = float(HS(r.temp_C))
+        val, no_hrs, no_hrv = (float(e15(r.eps, 1.0, 1.0, phi, Dp, r.ks_kcal_m_hr_C, kg, a, b))
+                               for a, b in ((hs, hv), (0.0, hv), (hs, 0.0)))
         val_hi = float(e15(r.eps, 1.0, 1.0, PHI_READ_ERR_FACTOR * phi, Dp, r.ks_kcal_m_hr_C, kg,
                            float(HS(r.temp_C)), hv))
         out.append(dict(solid=r.solid, fluid=r.fluid, Dp_mm=r.Dp_mm, line=line, phi=phi,
                         exp=r.exp_ke0_over_kg, calcd=r.calcd_ke0_over_kg, eq15=val,
-                        dev_pct=100 * (val / r.calcd_ke0_over_kg - 1), no_hrs=no_hrs,
+                        dev_pct=100 * (val / r.calcd_ke0_over_kg - 1), no_hrs=no_hrs, no_hrv=no_hrv,
                         shift_pct=100 * (val_hi / val - 1),
                         hrs_share_pct=100 * (1 - no_hrs / val)))
     d = pd.DataFrame(out)
@@ -837,6 +840,7 @@ def table3_study(e15=eq15, HS=h_rs, HV=h_rv, kgf=kg_air, swap=False, flat_gas=Fa
          "table3_lines_vs_calcd_worst_abs_pct": d.dev_pct.abs().max(),
          "table3_lines_vs_exp_mean_abs_pct": (100 * (both.eq15 / both.exp - 1)).abs().mean(),
          "table3_lines_no_hrs_vs_exp_mean_abs_pct": (100 * (both.no_hrs / both.exp - 1)).abs().mean(),
+         "table3_lines_no_hrv_vs_exp_mean_abs_pct": (100 * (both.no_hrv / both.exp - 1)).abs().mean(),
          "table3_hrs_share_min_pct": both.hrs_share_pct.min(),
          "table3_hrs_share_max_pct": both.hrs_share_pct.max(),
          "table3_hrs_share_no_exp_max_pct": d[d.exp.isna()].hrs_share_pct.max(),
@@ -850,7 +854,16 @@ def table3_study(e15=eq15, HS=h_rs, HV=h_rv, kgf=kg_air, swap=False, flat_gas=Fa
         db = table3_study(e15, HS, HV, kgf, swap, flat_gas, all_b=True)[0]
         g = np.asarray(GRANULAR, bool)
         off = d.dev_pct.abs() > WITHIN_PCT
-        M.update({"table3_granular_line_a_mean_abs_pct": d.dev_pct.abs()[g].mean(),
+        gm = g & d.exp.notna().values                          # granular rows with a measurement
+        a, b, x = d.eq15[gm], db.eq15[gm], d.exp[gm]
+        M.update({"granular_line_b_over_a_min_pct": (100 * (b / a - 1)).min(),
+                  "granular_line_b_over_a_max_pct": (100 * (b / a - 1)).max(),
+                  "granular_exp_between_lines_rows": ((x > np.minimum(a, b)) & (x < np.maximum(a, b))).sum(),
+                  "granular_line_a_vs_exp_mean_abs_pct": (100 * (a / x - 1)).abs().mean(),
+                  "granular_line_b_vs_exp_mean_abs_pct": (100 * (b / x - 1)).abs().mean(),
+                  "granular_line_a_vs_exp_worst_abs_pct": (100 * (a / x - 1)).abs().max(),
+                  "granular_line_b_vs_exp_worst_abs_pct": (100 * (b / x - 1)).abs().max(),
+                  "table3_granular_line_a_mean_abs_pct": d.dev_pct.abs()[g].mean(),
                   "table3_granular_line_b_mean_abs_pct": db.dev_pct.abs()[g].mean(),
                   "table3_line_b_all_rows_mean_abs_pct": db.dev_pct.abs().mean(),
                   "table3_rows_within_5pct": (~off).sum(),
@@ -890,6 +903,45 @@ print(f"rows reproduced within {WITHIN_PCT:g} %: {T3M['table3_rows_within_5pct']
 print(_off[["solid", "fluid", "Dp_mm", "dev_pct"]].to_string(index=False, float_format=lambda v: f"{v:.1f}"))
 print(f"a reading error of {100 * (PHI_READ_ERR_FACTOR - 1):.0f} % in phi moves ke0 on those rows by at most "
       f"{T3M['table3_off_rows_phi_shift_max_pct']:.1f} %")
+_gran = pd.DataFrame(dict(solid=tab3.solid, fluid=tab3.fluid, Dp_mm=tab3.Dp_mm, exp=tab3.exp, calcd=tab3.calcd,
+                          line_A=tab3.eq15, line_B=table3_study(all_b=True)[0].eq15))[np.asarray(GRANULAR, bool)]
+print("\ngranular rows of Table 3 with either line of Figure 9:")
+print(_gran.to_string(index=False, float_format=lambda v: f"{v:.2f}"))
+print(f"rows with a measurement: line B gives {T3M['granular_line_b_over_a_min_pct']:.0f} to "
+      f"{T3M['granular_line_b_over_a_max_pct']:.0f} % more than line A; measurements between the two: "
+      f"{T3M['granular_exp_between_lines_rows']:.0f} of {_gran.exp.notna().sum()}; mean |dev| from the measurement "
+      f"{T3M['granular_line_a_vs_exp_mean_abs_pct']:.0f} % with A and {T3M['granular_line_b_vs_exp_mean_abs_pct']:.0f} % "
+      f"with B, worst {T3M['granular_line_a_vs_exp_worst_abs_pct']:.0f} and "
+      f"{T3M['granular_line_b_vs_exp_worst_abs_pct']:.0f} %")
+_gs = t3.index[t3.solid.str.contains("Glass sphere")][0]
+print(f"glass spheres (reference 14): calculated {t3.calcd_ke0_over_kg[_gs]:.1f}, line B {tab3.eq15[_gs]:.2f}, "
+      f"line A {table3_study(swap=True)[0].eq15[_gs]:.2f}")
+print(f"without h_rv the mean |dev| from the measurements on the rows with a Dp is "
+      f"{T3M['table3_lines_no_hrv_vs_exp_mean_abs_pct']:.1f} % instead of {T3M['table3_lines_vs_exp_mean_abs_pct']:.1f} %")
+
+
+def bound_study(e15=eq15, phi_factor=1.0):
+    """Conduction part of Eq. (15), beta = gamma = 1, against the lower Hashin-Shtrikman bound.
+
+    The bound is Maxwell's formula with the gas as the continuous phase. Returned: the ks/kg at which
+    the two are equal, for phi of Table 4 (times ``phi_factor``, for the break table), and how far the
+    insulating firebrick lies below the bound.
+    """
+    hs = lambda eps, q: 1 + 3 * (1 - eps) * (q - 1) / (3 + eps * (q - 1))
+    cond = lambda eps, phi, q: float(e15(eps, 1.0, 1.0, phi_factor * phi, 0.0, q, 1.0, 0.0, 0.0))
+    q_eq = [one_root(lambda q: cond(e, p, q) / hs(e, q) - 1, 1.0, 50.0) for e, p in ((0.40, 0.034), (0.54, 0.060))]
+    fb = t4[t4.solid.str.startswith("Insulating")]
+    below = [100 * (1 - cond(r.eps, r.phi, r.ks_over_kg_printed) / hs(r.eps, r.ks_over_kg_printed))
+             for _, r in fb.iterrows()]
+    return {"hs_bound_ks_over_kg_eps040": q_eq[0], "hs_bound_ks_over_kg_eps054": q_eq[1],
+            "firebrick_below_hs_min_pct": min(below), "firebrick_below_hs_max_pct": max(below)}
+
+
+HSM = bound_study()
+METRICS.update(HSM)
+print(f"conduction part below the lower Hashin-Shtrikman bound for ks/kg under {HSM['hs_bound_ks_over_kg_eps040']:.1f} at "
+      f"eps = 0.40 and {HSM['hs_bound_ks_over_kg_eps054']:.1f} at 0.54; firebrick (4.48) "
+      f"{HSM['firebrick_below_hs_min_pct']:.0f} to {HSM['firebrick_below_hs_max_pct']:.0f} % below it")
 METRICS["ks_equals_kg_ratio_eps040"] = float(eq16(0.40, 1.0, 0.034, 1.0, 1.0))
 print(f"limit ks = kg at eps = 0.40: Eq. (16) gives ke0/kg = {METRICS['ks_equals_kg_ratio_eps040']:.2f}")
 
@@ -1040,8 +1092,10 @@ METRICS["delete_hrs_exact_reproduction_resid"] = resid
 #   0.058 <!-- claim: phi_implied_dp_rows_max -->). No row needs more than Table 4's highest value, and
 #   7 <!-- claim: delete_hrs_rows_phi_below_printed --> rows lie below its lowest, as
 #   7 <!-- claim: phi_implied_rows_below_printed --> do with the term in place.
-# - **The void-to-void coefficient $h_{rv}$ is barely better.** It resists deletion on
-#   only the printed count of rows, with the printed worst shortfall.
+# - **With $\varphi$ free, the void-to-void coefficient $h_{rv}$ is barely better.** It resists deletion on
+#   only the printed count of rows, with the printed worst shortfall. With $\varphi$ from the
+#   authors' lines it is needed: without it the mean deviation from the measurements rises from
+#   11.8 <!-- claim: table3_lines_vs_exp_mean_abs_pct --> to 18.5 <!-- claim: table3_lines_no_hrv_vs_exp_mean_abs_pct --> %.
 # - **$\gamma$ is a different case.** Deleting the whole $\gamma(k_g/k_s)$ term is
 #   also "reachable", no row unmatched, but only because the search may run to
 #   $\varphi = 1$. The $\varphi$ it demands (printed above) is a sizeable fraction of
@@ -1424,9 +1478,9 @@ print(f"with every reading shifted by -/+{CURVE_READ_ERR} the zero moves to "
 #
 # The insulating-firebrick curves miss badly at low temperature, and the miss is
 # informative rather than embarrassing. Table 4 prints, for those two rows and no
-# others, **both** a $k_s$ (0.20, qualified "at 400 °C const.") and a $k_s/k_g$ (4.48).
-# Everywhere else the $k_s/k_g$ cell is an em dash. Holding $k_s$ constant is one
-# reading of that row; holding the **ratio** constant is the other.
+# others, **both** a $k_s$ (0.20, "at 400 °C.") and a $k_s/k_g$ ("4.48 const.").
+# Everywhere else the $k_s/k_g$ cell is an em dash and "const." stands with $k_s$. The next
+# cell holds each of the two constant in turn.
 
 # %%
 KS_OVER_KG_FB = float(t4[t4.solid.str.startswith("Insulating")].ks_over_kg_printed.iloc[0])
@@ -1459,15 +1513,14 @@ print(f"\nRadiation reaches half of ke0 for the firebrick spheres at "
 METRICS["radiation_half_temp_firebrick_sphere_C_ks_over_kg_const"] = T_half_ratio
 
 # %% [markdown]
-# So the low-temperature end of Figure 16 says the authors held
-# $k_s/k_g$ fixed at the printed 4.48 for the insulating firebrick, not $k_s$ at 0.20,
-# which is presumably why that is the only row where Table 4 prints the ratio at all.
+# So the low-temperature end of Figure 16 agrees with the table: the authors held
+# $k_s/k_g$ fixed at 4.48 for the insulating firebrick, not $k_s$ at 0.20.
 #
-# This page keeps $k_s = 0.20$ as its base case, because that is the column Table 4
-# labels $k_s$ and it is what every other packing uses, and reports the firebrick
-# radiation-crossover temperature **both ways**, 265 °C and 233 °C. The paper's
-# conclusion being reproduced ("higher than 400 °C", for poorly conductive solids) is
-# unaffected: both numbers sit well below it, which is the direction that matters.
+# With that ratio the firebrick spheres reach a radiation share of one half at
+# 233 <!-- claim: radiation_half_temp_firebrick_sphere_C_ks_over_kg_const --> °C. The table and the figure
+# of [the section on the terms switched on](#what-the-model-does-once-the-terms-are-switched-on) hold
+# $k_s = 0.20$ for every temperature, which gives 265 <!-- claim: radiation_half_temp_firebrick_sphere_C --> °C.
+# Both lie well below the paper's 400 °C.
 
 # %% [markdown]
 # ## Validation
@@ -1846,7 +1899,7 @@ def recompute(ell_factor=2.0, Di=DI_M, kg_flat=None, hr_scale=1.0, p=1.0,
     M.update(table3_study(e15, HS, HV, kgf, swap_lines, flat_gas)[1])
     M["ks_equals_kg_ratio_eps040"] = float(e15(0.40, 1.0, 1.0, 0.034, 0.0, 1.0, 1.0, 0.0, 0.0))
     for _f, _names in ((lambda: fig13_study(e15, HS, HV, kgf), F13),
-                       (lambda: shares_800(e15, HS, HV, kgf)[1], SHM)):
+                       (lambda: shares_800(e15, HS, HV, kgf)[1], SHM), (lambda: bound_study(e15), HSM)):
         try:
             M.update(_f())
         except ValueError:                      # the best phi lies on the end of its range
@@ -2645,6 +2698,7 @@ study_row("Cartesian bed with a constant k, where the scheme is exact",
 study_row("fixed point stopped at a 1e-3 degC step", picard_study(tol=1e-3))
 study_row("fixed point run on an 800 degC drop",
           picard_study(row=pd.Series(dict(t_inside_C=900.0, t_outside_C=100.0))))
+study_row("phi of Table 4 read 10 % too large in the comparison with the lower bound", bound_study(phi_factor=1.1))
 study_row("fixed point stall measured at 400 cells", picard_study(n_stall=400))
 
 bt = pd.DataFrame(BREAK, columns=["row", "claim", "caught"])
@@ -2667,15 +2721,23 @@ claims.report();   # the semicolon keeps the notebook from echoing the payload
 # %% [markdown]
 # ## Reuse
 #
-# **Use Equation (15) when** you need a stagnant-bed conductivity and you know
-# $\epsilon$, $D_p$, $k_s$, $k_g$ and can defend a value for $\varphi$. It is
-# additive, cheap, and its temperature dependence is physically motivated rather than
-# fitted.
+# **Use Equation (15) when** you need a stagnant-bed conductivity, you know
+# $\epsilon$, $D_p$, $k_s$ and $k_g$, and you can defend a value for $\varphi$. Take
+# $\beta = \gamma = 1$ for spheres, cylinders and granules (Table 4; page 376: "approximately unity");
+# $k_e^0$ is proportional to $\beta$, and the paper's range for it is 0.82 to 1.0. Raschig rings
+# need the values of Table 4. The authors' calculated values lie
+# 15.3 <!-- claim: paper_calcd_vs_exp_mean_abs_pct --> % from the measurements of Table 3 on average and
+# 52.0 <!-- claim: paper_calcd_vs_exp_worst_abs_pct --> % at worst. The equation is cheap, and its temperature
+# dependence comes from the radiation terms and from $k_g$ instead of a fit.
 #
-# **Do not use it when $k_s$ is close to $k_g$.** It has no conduction through the open
-# void, so for $k_s = k_g$ it gives 0.58 <!-- claim: ks_equals_kg_ratio_eps040 --> at $\epsilon = 0.40$
-# instead of 1. The omitted path is of the order of $\epsilon k_g$, which stops mattering
-# once $k_e^0$ is many times $k_g$.
+# **Do not use it when $k_s$ is less than about 5.0 <!-- claim: hs_bound_ks_over_kg_eps040 --> times $k_g$ at
+# $\epsilon = 0.40$, or 7.5 <!-- claim: hs_bound_ks_over_kg_eps054 --> times at $\epsilon = 0.54$.** Its conduction part
+# then lies below the lower Hashin-Shtrikman bound, the least that an isotropic bed of the two materials can
+# conduct. The insulating firebrick of Table 4, at 4.48, is already
+# 4 <!-- claim: firebrick_below_hs_min_pct --> to 13 <!-- claim: firebrick_below_hs_max_pct --> % below it. The equation has no
+# conduction through the open void, so for $k_s = k_g$ it gives
+# 0.58 <!-- claim: ks_equals_kg_ratio_eps040 --> at $\epsilon = 0.40$ instead of 1. The omitted path is of the order
+# of $\epsilon k_g$, which stops mattering once $k_e^0$ is many times $k_g$.
 #
 # **Know what is behind the radiation terms.** Table 3 cannot test the solid-to-solid
 # coefficient $h_{rs}$, which is too small there. The iron spheres of Figure 13 need it as
@@ -2685,22 +2747,33 @@ claims.report();   # the semicolon keeps the notebook from echoing the payload
 # 19 <!-- claim: others_hrs_share_800C_max_pct --> %, and void-to-void radiation $h_{rv}$ carries
 # 42 <!-- claim: others_hrv_share_800C_min_pct --> to 86 <!-- claim: others_hrv_share_800C_max_pct --> %. The
 # evidence for $h_{rv}$ in those beds is in Figures 14 to 17, whose points this page does
-# not read.
+# not read. Table 3, up to 300 °C, does support $h_{rv}$: with $\varphi$ from the authors' lines,
+# leaving it out raises the mean deviation from the measurements from
+# 11.8 <!-- claim: table3_lines_vs_exp_mean_abs_pct --> to 18.5 <!-- claim: table3_lines_no_hrv_vs_exp_mean_abs_pct --> % on the
+# rows with a measurement and a diameter.
 #
 # **Take $\varphi$ from the authors' lines, and correct it for the gas.** In air Table 4
 # prints 0.034 at $\epsilon = 0.40$, 0.040 at 0.43, 0.050 at 0.50
 # and 0.060 at 0.54, all from line B, for spheres and cylinders and also for porcelain
-# granules and cement clinker. The calculated values of Table 3 for sand, coal, glass and
-# broken solids fit the higher line A instead. For a granular solid compute with both lines
-# and take the difference as the uncertainty. **These values are for air.** Figure 10 gives
+# granules and cement clinker. The calculated values of Table 3 for sand, coal, broken
+# solids and the glass of reference 13, whose shape is not printed, fit the higher line A
+# instead; the glass spheres of reference 14 fit line B. For a granular solid compute with both
+# lines, but do not take their difference as the uncertainty. On the ten granular rows of Table 3
+# that have a measurement, line B gives 4 <!-- claim: granular_line_b_over_a_min_pct --> to
+# 23 <!-- claim: granular_line_b_over_a_max_pct --> % more than line A, and only
+# 1 <!-- claim: granular_exp_between_lines_rows --> measurement lies between the two. The mean deviation from the
+# measurements is 18 <!-- claim: granular_line_a_vs_exp_mean_abs_pct --> % with line A and
+# 26 <!-- claim: granular_line_b_vs_exp_mean_abs_pct --> % with line B, the largest
+# 51 <!-- claim: granular_line_a_vs_exp_worst_abs_pct --> and
+# 56 <!-- claim: granular_line_b_vs_exp_worst_abs_pct --> %. **These values are for air.** Figure 10 gives
 # the correction for another fluid, about $k_g/k_{air}$ to the power 0.35 <!-- claim: fig10_exponent -->: a factor
 # 2.0 <!-- claim: fig10_factor_H2 --> for hydrogen and 3.0 <!-- claim: fig10_factor_water --> for water. Steel
 # spheres in hydrogen, without radiation, come out a factor
 # 1.9 <!-- claim: steel_H2_air_phi_over_fig10_phi --> too high with the value for air.
 #
 # **For insulating firebrick, use the printed $k_s/k_g$, not the printed $k_s$.**
-# Table 4 gives that ratio for the firebrick rows and an em dash for every other
-# packing, and the low-temperature end of Figure 16 shows why: holding $k_s = 0.20$
+# Table 4 gives $k_s = 0.20$ only "at 400 °C." and prints the ratio as "4.48 const."; every
+# other packing has an em dash there. The low-temperature end of Figure 16 agrees: holding $k_s = 0.20$
 # misses the authors' own curve badly there, while holding $k_s/k_g = 4.48$
 # matches it to a few per cent (both printed in that section).
 #
@@ -2709,7 +2782,7 @@ claims.report();   # the semicolon keeps the notebook from echoing the payload
 # Equation (19) proves it. And the Raschig-ring $\gamma$ is printed as
 # "1.2 mm./9.0 mm. = 0.0134", ten times too small for that ratio; Table 4 carries the
 # ratio, so the paper's own calculations are unaffected, but using the decimal shifts
-# $k_e^0/k_g$ by the printed amount at 400 °C.
+# $k_e^0/k_g$ of the regularly packed rings by 9.2 <!-- claim: gamma_printed_decimal_cost_at_400C_pct --> % at 400 °C.
 #
 # **Equation (19)'s reduction carries a bias that depends on the bed.** Its ordinate is a
 # temperature average and its abscissa the volume mean of a straight profile, so a bed
@@ -2718,19 +2791,22 @@ claims.report();   # the semicolon keeps the notebook from echoing the payload
 # 1.5 <!-- claim: reduction_bias_fine_clinker_min_pct --> to 3.1 <!-- claim: reduction_bias_fine_clinker_max_pct --> %
 # for the 0.18 mm clinker and 8.3 <!-- claim: reduction_bias_firebrick_min_pct --> to
 # 11.5 <!-- claim: reduction_bias_firebrick_max_pct --> % for the insulating firebrick. Compute it for the
-# bed and the drop in question with `reduction_bias_pct(kfun, Ti, To,
-# straight_mean_fraction())`; do not subtract one number from Figures 13 to 17. If you run a bed
-# with a much larger drop, solve the variable-coefficient problem instead: it is the
-# `solve_annulus` above, a Newton solve whose bias is on a cell ladder in the section
+# bed and the drop in question with `reduction_bias_pct(kfun, Ti, To, straight_mean_fraction())`, with
+# `kfun` the conductivity $k_e^0$ itself, not $k_e^0/k_g$. The closed form behind it is exact for any drop;
+# for another annulus use `straight_mean_fraction(Ri, Ro)`. The paper does not print the wall temperatures
+# of the points in Figures 13 to 17, so do not subtract one number from those figures. `solve_annulus`
+# gives the temperature profile as well, by a Newton solve whose bias is on a cell ladder in the section
 # on the variable-conductivity solve. Its fixed-point route stops falling at the
 # round-off of the temperatures on fine grids; stop it on a step relative to the
 # temperatures, or use Newton.
 #
 # **Structure `S6` relatives.** [`A2.3`](../A2.3-taylor-aris-dispersion/) uses the
 # same `nu=1` radial operators for Taylor–Aris dispersion; [`D1.1`](../D1.1-froment-fixed-bed-ladder/)
-# holds the two-dimensional fixed bed (`D1.5`) where $k_e$ from this page is the radial coefficient. The
-# flow term of Eq. (6) is the same lateral-mixing physics `A2.5` treats as axial
-# dispersion.
+# holds the two-dimensional fixed bed (`D1.5`). Such a bed needs a radial conductivity with flow,
+# which is $k_e$ of Eq. (6) and not $k_e^0$; that page takes its value from its textbook. The flow
+# term of Eq. (6) is mixing across the flow: $\alpha\beta$ of 0.10 to 0.14 (page 376) is a radial
+# Péclet number of 7 to 10. [`A2.5`](../A2.5-edwards-richardson-dispersion/) treats mixing along the
+# flow, where the Péclet number tends to 2, so one coefficient cannot replace the other.
 #
 # **What would extend this case.** The *measured points* of Figures 14 to 17, digitised with
 # a maintainer review, would test the void-to-void term on poor conductors. The

@@ -1,21 +1,25 @@
 # A3.12: Yagi–Kunii effective thermal conductivity
 
 **Equation (15) of Yagi and Kunii predicts the stagnant conductivity `ke0` of a packed bed
-as a sum of mechanisms. With the film thickness `phi` read from the authors' own Figures 9
-and 10, and line A of Figure 9 assigned by this page to the granular solids, it returns the
-calculated column of their Table 3 to a mean of
-3.5 <!-- claim: table3_lines_vs_calcd_mean_abs_pct --> %. Table 3 cannot test the term for radiation
+from four mechanisms: conduction through the solid, in series with the gas film and the
+solid-to-solid radiation at the contacts, plus radiation from void to void. With the film
+thickness `phi` read from the authors' own Figures 9 and 10, and line A of Figure 9 assigned by
+this page to the granular solids, it returns the calculated column of their Table 3 to a mean of
+3.5 <!-- claim: table3_lines_vs_calcd_mean_abs_pct --> %; that column itself lies
+15.3 <!-- claim: paper_calcd_vs_exp_mean_abs_pct --> % from the measurements in the same table on average, and
+52.0 <!-- claim: paper_calcd_vs_exp_worst_abs_pct --> % at worst. Table 3 cannot test the term for radiation
 from solid to solid, which carries at most 5.3 <!-- claim: table3_hrs_share_max_pct --> % of `ke0`
 on its rows with a measurement and a particle diameter. The iron spheres of Figure 13 do
 need that term, provided `beta` stays at or below 1, the paper's own bound. The authors'
 data reduction plots a bed of iron spheres that obeys Equation (15) exactly
 6.2 <!-- claim: reduction_bias_min_pct --> % to 7.6 <!-- claim: reduction_bias_max_pct --> % too high at the temperature drops of Figure 12.**
 
-A packed bed conducts heat by several routes at once. Equation (15) adds solid
-conduction, the thin gas film at the contact points, radiation surface-to-surface and
-radiation void-to-void, and Equation (6) puts Ranz's lateral mixing in parallel once gas
-flows. The additive form is one of the two common starting points for a stagnant bed;
-`A3.13` treats the other, a unit cell.
+A packed bed conducts heat by several routes at once. Equation (15) puts conduction through
+the solid in series with two parallel paths at the contact points, the thin gas film and
+radiation from solid surface to solid surface, and adds radiation from void to void. Once gas
+flows, Equation (6) adds lateral mixing, after Ranz. The authors start from earlier theoretical
+studies and say that their equations are simpler (page 373). `A3.13` starts from a unit cell
+instead.
 
 - **Structures:** `S6` (cylindrical `nu=1` radial conduction, for the apparatus)
 - **Reference:** Yagi & Kunii (1957), *AIChE J* **3**(3) 373–381,
@@ -57,7 +61,8 @@ assignment, Eq. (15) or (16) returns the calculated column to a mean of
 measurement and a diameter the solid-to-solid term is then
 0.16 <!-- claim: table3_hrs_share_min_pct --> to 5.3 <!-- claim: table3_hrs_share_max_pct --> % of `ke0`. The mean
 deviation from the measurements is 11.8 <!-- claim: table3_lines_vs_exp_mean_abs_pct --> % with it and
-12.0 <!-- claim: table3_lines_no_hrs_vs_exp_mean_abs_pct --> % without it.
+12.0 <!-- claim: table3_lines_no_hrs_vs_exp_mean_abs_pct --> % without it; without `h_rv` it is
+18.5 <!-- claim: table3_lines_no_hrv_vs_exp_mean_abs_pct --> %.
 
 **Fitting `phi` row by row would hide the term as well.** `h_rs` enters only through the
 sum `1/phi + Dp·h_rs/kg`. Deleting one term at a time and re-solving for `phi` on the
@@ -104,9 +109,9 @@ the scatter is 14.0 <!-- claim: fig13_no_hrs_beta_capped_rms_pct --> %. The fit 
 
 Three stated conclusions reproduced from printed parameters: radiation reaches half
 of `ke0` at 461 °C <!-- claim: radiation_half_temp_iron_sphere_C --> (iron
-spheres) and 265 °C <!-- claim: radiation_half_temp_firebrick_sphere_C -->
-(insulating firebrick; 233 °C <!-- claim: radiation_half_temp_firebrick_sphere_C_ks_over_kg_const -->
-if Table 4's printed `ks/kg` is held instead of its `ks`) against the paper's "higher
+spheres) and 233 °C <!-- claim: radiation_half_temp_firebrick_sphere_C_ks_over_kg_const -->
+(insulating firebrick with the constant `ks/kg` that Table 4 prints; 265 °C <!-- claim: radiation_half_temp_firebrick_sphere_C -->
+with `ks` held at 0.20) against the paper's "higher
 than 400 °C"; `0.18 mm` cement clinker varies 9.5 <!-- claim: fine_clinker_spread_pct_200_1000C --> %
 over `200 to 1000 °C` against 154 <!-- claim: coarse_clinker_spread_pct_200_1000C --> %
 for the 5 mm grade ("nearly constant for particles smaller than 0.35 mm"); randomly
@@ -132,8 +137,8 @@ and internal-consistency check and labels it as one.
   affected.
 - **`gamma = 1.2 mm/9.0 mm` is printed as `0.0134`**, ten times too small for that
   ratio. Table 4 carries the ratio, so the paper's own calculations are unaffected;
-  using the decimal shifts `ke0/kg` by +9.2 <!-- claim: gamma_printed_decimal_cost_at_400C_pct --> %
-  at 400 °C.
+  using the decimal shifts `ke0/kg` of the regularly packed rings by
+  +9.2 <!-- claim: gamma_printed_decimal_cost_at_400C_pct --> % at 400 °C.
 
 ## What pymrm adds
 
@@ -168,8 +173,8 @@ also follows from a closed form; the solve confirms it and gives the profile.
 
 - **`h_rs` rests on one figure and one bound.** The evidence is the iron spheres of
   Figure 13 with `beta` at most 1. The points were read here twice and not reviewed by a
-  maintainer. The evidence for `h_rv` in poor conductors is in Figures 14 to 17, which this
-  page does not read.
+  maintainer. Table 3 supports `h_rv`; the evidence for it in poor conductors
+  above 300 °C is in Figures 14 to 17, which this page does not read.
 - **The emissivity `p` is never printed in the paper.** `p = 1` is assumed. The
   curve-end comparison is the only quantitative evidence about it. At `p = 1` every
   deviation is positive, the mean 2.4 <!-- claim: fig13to17_curve_ends_mean_abs_pct --> %
@@ -194,10 +199,12 @@ also follows from a closed form; the solve confirms it and gives the profile.
   3.5 <!-- claim: table3_lines_vs_calcd_mean_abs_pct --> %. The `phi` inferred row by row spans a factor
   of 7.56 <!-- claim: phi_implied_spread_at_eps040 --> at `eps = 0.40`; that is mostly error
   amplification, because `kg/ks` dominates the resistance of the poor conductors.
-- **Not for `ks` close to `kg`.** Eq. (15) has no conduction through the open void: for
+- **Not for `ks` below about 5.0 <!-- claim: hs_bound_ks_over_kg_eps040 --> times `kg` at `eps = 0.40`, or
+  7.5 <!-- claim: hs_bound_ks_over_kg_eps054 --> times at `eps = 0.54`.** The conduction part of Eq. (15) then lies below
+  the lower Hashin-Shtrikman bound for an isotropic bed. It has no conduction through the open void: for
   `ks = kg` it gives 0.58 <!-- claim: ks_equals_kg_ratio_eps040 --> at `eps = 0.40` instead of 1.
 - **For insulating firebrick, Table 4's printed `ks/kg = 4.48` is the input the
-  authors used, not its `ks = 0.20`.** Holding `ks` misses their own Figure 16 curve
+  authors used, not its `ks = 0.20`.** The table prints "const." with the ratio. Holding `ks` misses their own Figure 16 curve
   ends by 37.2 <!-- claim: firebrick_curve_ends_mean_abs_pct_ks_const --> % on
   average; holding the ratio, by 3.5 <!-- claim: firebrick_curve_ends_mean_abs_pct_ratio_const --> %.
 - **Ranz (1952) is cited, not consulted.** It is not on disk; nothing about it is
@@ -261,20 +268,45 @@ curves.
 - 2026-12-22: gave Table 4's values of `phi` as "the defensible source" without saying that they
   hold for air. Figure 10 raises them by a factor 2.0 <!-- claim: fig10_factor_H2 --> for hydrogen.
 
+- 2026-12-27: the title and the description called Equation (15) a sum of five mechanisms, lateral
+  mixing among them. It has four, solid conduction stands in series with the gas film and the
+  solid-to-solid radiation, and lateral mixing is the separate flow term of Equation (6).
+- 2026-12-27: the notebook said of the mechanisms that the authors' "contribution was to write them down as a sum
+  instead of a fitted lump". The paper names earlier theoretical studies as its basis and calls its own equations simpler.
+- 2026-12-27: the advice for a granular solid was to "compute with both lines and take the difference as the uncertainty". Only
+  1 <!-- claim: granular_exp_between_lines_rows --> of the ten measurements lies between the two results.
+- 2026-12-27: the notebook called the flow term of Eq. (6) "the same lateral-mixing physics" that A2.5 treats as axial
+  dispersion. It is mixing across the flow, with a Péclet number of 7 to 10 instead of 2.
+- 2026-12-27: the notebook said that `ke` of this page is the radial coefficient of D1.1. That page takes its
+  value from its textbook.
+- 2026-12-27: gave 265 °C as the temperature at which radiation carries half of `ke0` for the insulating
+  firebrick. That holds `ks` at 0.20; with the constant `ks/kg` that Table 4 prints it is
+  233 °C <!-- claim: radiation_half_temp_firebrick_sphere_C_ks_over_kg_const -->. The data file gave the word "const." to `ks`.
+
 ## Reuse
 
 Take `phi` from the authors' lines. In air Table 4 prints, all from line B, `0.034` at
 `eps = 0.40`, `0.040` at `0.43`, `0.050` at `0.50` and `0.060` at `0.54`, for spheres and
 cylinders and also for porcelain granules and cement clinker. The calculated values of
-Table 3 for sand, coal, glass and broken solids fit the higher line A instead. For a granular
-solid compute with both lines and take the difference as the uncertainty. **These values are for air.** Figure 10 gives the correction
+Table 3 for sand, coal, broken solids and the glass of reference 13, whose shape is not printed,
+fit the higher line A instead; the glass spheres of reference 14 fit line B. For a granular
+solid compute with both lines, but do not take their difference as the uncertainty. On the ten
+granular rows of Table 3 that have a measurement, line B gives
+4 <!-- claim: granular_line_b_over_a_min_pct --> to 23 <!-- claim: granular_line_b_over_a_max_pct --> % more than
+line A, and only 1 <!-- claim: granular_exp_between_lines_rows --> measurement lies between the two. The mean
+deviation from the measurements is 18 <!-- claim: granular_line_a_vs_exp_mean_abs_pct --> % with line A and
+26 <!-- claim: granular_line_b_vs_exp_mean_abs_pct --> % with line B, the largest
+51 <!-- claim: granular_line_a_vs_exp_worst_abs_pct --> and
+56 <!-- claim: granular_line_b_vs_exp_worst_abs_pct --> %. **These values are for air.** Figure 10 gives the correction
 for another fluid, about `kg/k_air` to the power 0.35 <!-- claim: fig10_exponent -->: a factor
 2.0 <!-- claim: fig10_factor_H2 --> for hydrogen and 3.0 <!-- claim: fig10_factor_water --> for water. Steel spheres in
 hydrogen, without radiation, come out a factor 1.9 <!-- claim: steel_H2_air_phi_over_fig10_phi --> too high
 with the value for air.
 
 Do not subtract one number from Figures 13 to 17 for the reduction bias. Compute it for the
-bed and the drop in question with `reduction_bias_pct` of `model.py`.
+bed and the drop in question with `reduction_bias_pct` of `model.py`, with `kfun` the conductivity
+`ke0` itself and not `ke0/kg`; its closed form is exact for any drop. The paper does not print the wall
+temperatures of the points in those figures.
 
 ## Rebuilding
 
