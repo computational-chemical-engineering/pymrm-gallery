@@ -658,8 +658,10 @@ class Membrane:
         converged after ``maxit`` passes is cut by four, never accepted.
         Iterates are held above ``1e-10`` and below saturation; the counts of
         accepted steps whose final iterate needed either guard are kept in
-        ``guard_accepted``; above 0 the result is not a solution of the equations.
-        ``Th_start``, ``(n_z, n)``, replaces the start in equilibrium with ``pd``.
+        ``guard_accepted``. Held below saturation, the result is not a solution of
+        the equations. Held at ``1e-10``, it is one only where the true loading is
+        zero, for example with ``pd = 0``. ``Th_start``, ``(n_z, n)`` and above 0,
+        replaces the start in equilibrium with ``pd``; ``p0`` must be positive.
 
         Returns
         -------

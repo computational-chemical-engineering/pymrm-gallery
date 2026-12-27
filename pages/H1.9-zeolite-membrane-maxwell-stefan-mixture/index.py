@@ -1256,9 +1256,9 @@ print(f"ratio D_nC4/D_C1 = {D_NC4/D_C1:g}, which it states without a source; the
 print("refits it.")
 print(f"\nThe review's own words for the 95-5 case are 'quite close', and at "
       f"{BAKKER_FIN[0]:.2f}x that is")
-print("defensible. For the 50-50 feed it quotes 202 and 5.4 computed and 60 measured, and")
-print("concludes that the exchange 'occurs at a finite rate'; it does not mention that")
-print(f"the finite-exchange model is {BAKKER_FIN[1]:.1f}x high there.")
+print("defensible. For the 50-50 feed it prints 202 and 5.4 computed and 60 measured, and")
+print("concludes that the exchange 'occurs at a finite rate'. The finite-exchange model is")
+print(f"{BAKKER_FIN[1]:.1f}x the measurement there.")
 print("Neither number is a fit: nothing in this calculation was tuned to either.")
 
 # %%
@@ -2169,11 +2169,11 @@ fick_exact = FickMembrane.D_F @ (fick_p * FickMembrane.K_P)
 wide, tight = (FickMembrane([C1, NC4], [cap] * 2, [1.0, 1.0], n_z=20) for cap in (1e9, 10.0))
 J_wide, J_tight = (m_.transient(fick_p, [50.0])[-1][2].mean(0) for m_ in (wide, tight))
 print(f"Fick matrix, exact fluxes {fick_exact.round(1)}: Th_sat = 1e9 gives {J_wide.round(1)}, Th_sat = 10 gives {J_tight.round(1)}")
-print(f"   (steps held below saturation: {wide.guard_accepted} and {tight.guard_accepted > 0})")
+print(f"   (steps held below saturation: {wide.guard_accepted} and {'more than 0' if tight.guard_accepted else 0})")
 assert np.allclose(J_wide, fick_exact, rtol=1e-3) and np.allclose(wide.steady(fick_p)[1], fick_exact, rtol=1e-6)
 assert not np.allclose(J_tight, fick_exact, rtol=0.1) and tight.guard_accepted > 0
 
-print("two species of equal mobility in counter-diffusion, single-site Langmuir: flux without exchange over flux with it")
+print("two species of equal mobility in equimolar counter-diffusion, single-site Langmuir: flux without exchange over flux with it")
 twin = DSL(1e-4, 10.0)
 for bP in (0.1, 1.0, 9.0):
     up, down = np.array([bP, bP * 1e-4]) / 1e-4, np.array([bP * 1e-4, bP]) / 1e-4
@@ -2753,8 +2753,9 @@ print("    2200 lands on the same value whatever it was read as. The C1 b_A row 
 # words the distinction deserves.** Krishna & Baur state four measured
 # selectivities in running text and compare against them qualitatively. Put on one
 # axis, the model with finite exchange coefficients is 1.28× Bakker's 95–5
-# measurement and **3.4× the 50–50 one**. The review quotes the 60 beside its own 202 and
-# concludes that the exchange "occurs at a finite rate", without a word on that gap. The infinite-exchange model is 31× and 11× too
+# measurement and **3.4× the 50–50 one**. The review prints the 60 beside its own 202, shows
+# Bakker's data beside both models in its Fig. 26, and concludes that the exchange
+# "occurs at a finite rate". The infinite-exchange model is 31× and 11× too
 # *low*. Both measurements lie between the two models, nearer the finite-exchange
 # one on a log axis (0.93 and 0.66 of the way from the infinite-exchange model), so
 # at the review's diffusivity ratio of 0.01, which it states without a source, the
@@ -2888,8 +2889,8 @@ print("    2200 lands on the same value whatever it was read as. The C1 b_A row 
 # scales them back. For an ordinary Fick matrix, return it from `Membrane._M` as the
 # whole face matrix, let `load` return the concentrations at the two faces, and set
 # `Th_sat` far above every concentration. **With a smaller `Th_sat`, `transient` gives
-# wrong fluxes without an error**; `guard_accepted` above 0 shows it. `FickMembrane`
-# in the cell before the claims does this.
+# wrong fluxes without an error**; `guard_accepted` above 0 shows it (a concentration
+# of zero also raises it). `FickMembrane` in the cell before the claims does this.
 #
 # Its geometry is the `nu` of `construct_div` in `_build_operators`. A crystallite
 # (`nu=2`) needs three more changes, made in `Crystallite` in the same cell. The
@@ -2897,12 +2898,13 @@ print("    2200 lands on the same value whatever it was read as. The C1 b_A row 
 # `{"a": 1, "b": 0, "d": 0}` replaces the first (upstream) boundary dictionary
 # there. The crystal surface is then the second face, so the gas pressures go in as
 # `pd`. `transient` starts in equilibrium with `pd`, so an uptake calculation also
-# needs its own start loading, `Th_start`.
+# needs its own start loading, `Th_start`, which must be positive. `p0` must still be
+# given and be positive, but has no effect.
 #
 # `steady` goes over to `pymrm.continuation` in the feed pressure by itself when the
-# direct solve does not converge, and it raises when that fails too. More pressures
-# (`n_cont`, 4 by default) can then help; `force_continuation=True` only leaves out
-# the direct solve.
+# direct solve does not converge, and it raises when that fails too. The
+# continuation shortens its own steps, so more pressures (`n_cont`) add little, and
+# `force_continuation=True` only leaves out the direct solve.
 #
 # **When the coupling matters, and when it does not.** If both isotherms are
 # single-site Langmuir with equal saturation capacities, the multicomponent Langmuir
@@ -2910,8 +2912,9 @@ print("    2200 lands on the same value whatever it was read as. The C1 b_A row 
 # capacities alone are not enough: with two dual-site isotherms of equal capacity the
 # multicomponent Langmuir with the site-A affinities gives 2.4 times the methane
 # loading of IAST at 95 + 5 kPa, so use IAST for dual-site isotherms. If the capacities differ (19 against 10 here)
-# the Langmuir with the site-A affinities gives 1.8 times too little methane at the
-# 95–5 feed of 100 kPa and more than 10 times too little above 4.0 MPa, and the
+# the Langmuir with the site-A affinities gives, for the 95–5 mixture, 1.8 times too little
+# methane at 100 kPa and more than 10 times too little above 4.0 MPa (sooner with more
+# butane), and the
 # error is also *qualitative*: no Langmuir isotherm can produce, at fixed
 # composition, a component loading that falls as the pressure rises. That fall is what separates the hexane isomers. It
 # does not make the methane–butane membrane selective: there the butane loading
@@ -2920,14 +2923,19 @@ print("    2200 lands on the same value whatever it was read as. The C1 b_A row 
 #
 # **How much the exchange coefficients matter** follows from eq. (44): in the balance
 # of species $i$ the exchange adds $\theta_j\eth_i/\eth_{ij}$ to 1. This term is
-# large for a fast species among a slow one that fills the pores. Here butane is a
+# large for a fast species among a slow one that fills the pores. It acts on the
+# difference in velocity: two species that move together do not feel it. Here butane is a
 # hundred times slower and holds 88 % of its capacity at the 95–5 feed, and the
 # exchange is worth a factor of about 40 in selectivity. At low loading the term is
-# small, unless the mobilities are very far apart. Similar mobilities are no reason
-# to leave it out: with equal ones it still lowers the flux in self-diffusion and in
-# counter-diffusion by up to a factor of 2 (eq. (55), and the cell before the claims),
-# and the review needs it for CH₄/CF₄ in FAU, where the zero-loading diffusivities
-# differ by less than a factor of 2.
+# small for similar mobilities, but not for a ratio of 100: with the slow species at
+# 5 % occupancy and hardly any of the fast one it comes near 5.
+#
+# Similar mobilities are no reason to leave it out. With equal mobilities and
+# eq. (43) it lowers the flux in self-diffusion and in equimolar counter-diffusion by
+# the factor $1+\theta$, at most 2 (eq. (55), and the cell before the claims). Of two
+# unequal opposite fluxes it lowers the smaller one by more. The review needs it for
+# CH₄/CF₄ in FAU, where the zero-loading diffusivities differ by less than a factor
+# of 2.
 #
 # **Which limit you are in cannot be read off the topology.** The review finds that
 # finite exchange coefficients are needed in MFI and also in FAU, a cage structure
@@ -2937,8 +2945,8 @@ print("    2200 lands on the same value whatever it was read as. The C1 b_A row 
 # dynamics of Skoulidas et al. (2003, CH₄/CF₄) both contradict the infinite limit there.
 # For another host run both (`Dij="vignes"` and `"inf"`) and report the spread. The two
 # values are not bounds: an exchange coefficient below that of eq. (43) gives more
-# friction than either. Skoulidas et al. find for methane in MFI a self-exchange
-# coefficient of $0.52\,e^{-1.2\theta}$ times $\eth_i$ (their eq. (19) and Table 2). Add
+# friction than either. Skoulidas et al. find for methane in MFI at 298 K, by
+# molecular dynamics, a self-exchange coefficient of $0.52\,e^{-1.2\theta}$ times $\eth_i$ (their eq. (19) and Table 2). Add
 # `"onsager"` when the saturation capacities differ. None of the three has the
 # self-exchange coefficients of Skoulidas et al., which `B_matrix` does not take.
 #

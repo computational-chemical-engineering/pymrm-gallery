@@ -190,14 +190,15 @@ friction-system check) is seeded.
   Fick matrix and a `Th_sat` below the concentrations, `transient` gives wrong fluxes without an
   error.
 - 2026-12-27: the Reuse advice said that the exchange coefficients barely matter for sorbates of
-  similar mobility. With equal mobilities they still lower the flux in self-diffusion and in
-  counter-diffusion by up to a factor of 2 (eq. (55)); what counts is the loading of the other
-  species and the ratio of the mobilities.
+  similar mobility. With equal mobilities and eq. (43) they lower the flux in self-diffusion and in
+  equimolar counter-diffusion by the factor 1 + θ, at most 2 (eq. (55)), and the smaller of two
+  unequal opposite fluxes by more. What counts is the loading of the other species, the ratio of
+  the mobilities and the ratio of the fluxes.
 - 2026-12-27: the Reuse advice offered `force_continuation=True` for a case that does not
   converge. `steady` goes over to continuation by itself; the option only leaves out the direct
-  solve. More pressures (`n_cont`) can help.
+  solve.
 - 2026-12-27: the Reuse advice said that the Langmuir with unequal capacities is wrong by more
-  than an order of magnitude at high loading. At the 95–5 feed it gives
+  than an order of magnitude at high loading. For the 95–5 mixture at 100 kPa it gives
   1.8 <!-- claim: langmuir_C1_gap_feed --> times too little methane; the factor 10 is reached at
   4.0 MPa <!-- claim: langmuir_C1_gap10_MPa -->.
 - 2026-12-27: said that the review states its experimental comparisons as numbers rather than
@@ -205,5 +206,5 @@ friction-system check) is seeded.
 - 2026-12-27: said that every check on the coupled machinery has a second route that shares no
   code with the first. The numerical thermodynamic factors use the same IAST solve.
 - 2026-12-27: said that the review passes over the measured 60 for the 50–50 feed without
-  comment. It concludes from the two feeds that the exchange occurs at a finite rate; it does not
-  mention that its own 202 is 3.4 <!-- claim: bakker_5050_model_over_measured --> times higher.
+  comment. It concludes from the two feeds that the exchange occurs at a finite rate. Its own 202
+  is 3.4 <!-- claim: bakker_5050_model_over_measured --> times the measured 60.

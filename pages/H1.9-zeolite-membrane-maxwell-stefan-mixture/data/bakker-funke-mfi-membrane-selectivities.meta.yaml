@@ -59,7 +59,7 @@ conditions:
     The review compares 380 against its own computed 487 ("quite close to the
     estimations of the M-S model including interchange") and quotes 60 for the
     50-50 case beside its own computed 202, and concludes that the interchange
-    "occurs at a finite rate", without a word on the gap.
+    "occurs at a finite rate".
   funke: >
     Permeation of an n-hexane / 3-methylpentane mixture across an MFI membrane
     with an upstream pressure of 15 kPa; the review's Section 4.3 places this at
