@@ -3160,7 +3160,7 @@ models:
       rate is chemistry or transport, most of them with a stated tolerance of 5 %. This
       page solves the pellet, film and dispersion problems exactly at the
       boundary of the pellet, film and axial criteria and reports what each
-      actually admits (the volume-change, radial heat and dilution tests are only stated): eq. 17 is exact at first order, the isothermal
+      actually admits (the volume-change, radial heat and dilution tests are only stated, and the thermal part of the combined test is not solved): eq. 17 is exact at first order, the isothermal
       intraparticle family is liberal by its admitted 0.75-to-1 rounding, eq. 9
       is unsafe in a measured window around the compensation point (a capped bound
       of this page's own is tested as a repair), the combined criterion covers the pellet effect only and
