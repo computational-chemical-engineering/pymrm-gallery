@@ -48,7 +48,8 @@ def developed(U, Gs, rhos, Dt, Vt, x, eq="1b", basis="literal", ugc="div", m=M_E
         Superficial gas velocity [m/s], net solids flux [kg/(m2 s)], particle density [kg/m3], riser diameter [m],
         terminal velocity [m/s].
     x : float
-        Core radius over riser radius (printed, never solved: eq 17 needs the unprinted f_w).
+        Core radius over riser radius (printed, never solved: eq 17 needs the unprinted f_w). Below
+        (2/(m + 2))^(1/m), 0.778 for m = 5, eq 9 gives no positive ``a`` and the function raises.
     eq : {'1b', '1a'}
         Slip-factor correlation (eq 1b: 5.6/Fr^2; eq 1a: 5.6/Fr).
         The paper proposes eq 1b for risers wider than 0.25 m at U_o below 5 m/s (p. 59).
@@ -66,7 +67,11 @@ def developed(U, Gs, rhos, Dt, Vt, x, eq="1b", basis="literal", ugc="div", m=M_E
     -------
     dict
         phi, Fr, Frt, psi, eps, Vp, a, B, Ugc, V0, epsc, eps_rc, Gcr, Gc, Ga, epsa, Vpc, Vpa (downward magnitude).
+        The state is not checked: ``Vpa`` must be positive, and ``epsa`` must lie below ``epsc`` and above the
+        voidage of a settled bed.
     """
+    if (m + 2.0) * x ** m <= 2.0:
+        raise ValueError(f"r_c/R = {x:.4g}: eq 9 has no positive a at or below {(2.0 / (m + 2.0)) ** (1.0 / m):.4g}")
     phi = x * x
     Fr = U / math.sqrt(G * Dt)
     Frt = Vt / math.sqrt(G * Dt)

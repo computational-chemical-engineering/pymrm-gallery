@@ -17,7 +17,7 @@
 # %% [markdown]
 # ---
 # title: "Pugsley–Berruti core–annulus riser model: the printed annulus velocity is met with the core-area flux average"
-# description: "For the Fig. 7 riser of Pugsley and Berruti's predictive model, the printed annulus velocity of 0.33 m/s comes out, among the readings tested, only when the core solids flux is averaged over the core area, where the mass balance needs it per unit riser area; with the flux per unit riser area the annulus moves at most 0.075 m/s over the rounding corners under every reading tested. The acceleration length, solved in pymrm as a free-length problem, depends on the unprinted tolerance of the search: at a thousandth of a metre per second it is 87 % (core-area basis) or 72 % (riser-area basis) of the length at exact continuity. The 1989 model of Berruti and Kalogerakis at the same condition puts a much thinner annulus carrying more downflow, and eq 11 places the core boundary well inside the printed core radii."
+# description: "For the Fig. 7 riser of Pugsley and Berruti's predictive model, with the core radius taken as printed and not computed, the printed annulus velocity of 0.33 m/s comes out, among the readings tested, only when the core solids flux is averaged over the core area, where the mass balance needs it per unit riser area; with the flux per unit riser area the annulus moves at most 0.075 m/s over the rounding corners under every reading tested. The acceleration length, solved in pymrm as a free-length problem, depends on the unprinted tolerance of the search: at a thousandth of a metre per second it is 87 % (core-area basis) or 72 % (riser-area basis) of the length at exact continuity. The 1989 model of Berruti and Kalogerakis at the same condition puts a much thinner annulus carrying more downflow, and eq 11, fitted to gas residence times, places the core boundary well inside the printed core radii; the paper itself says that it underpredicts the radius of zero net particle velocity."
 # categories: [sec:E, struct:S2, struct:S7, struct:S10, tier:T1, data:tier6]
 # date: 2026-12-20
 # ---
@@ -26,8 +26,8 @@
 #
 # **Catalog ID:** `E2.7` · **Structures:** `S2`, `S7`, `S10` · **Tier:** T1
 #
-# **For the Fig. 7 riser of Pugsley and Berruti (1996), the printed mean velocity of the particles falling at the
-# wall, "0.33 m/s", comes out, among the readings tried, only when the core solids flux is averaged over the core
+# **For the Fig. 7 riser of Pugsley and Berruti (1996), with the core radius taken as printed, the printed mean
+# velocity of the particles falling at the wall, "0.33 m/s", comes out, among the readings tried, only when the core solids flux is averaged over the core
 # area, as the paper's text describes.** The mass balance needs that flux per unit riser area, which gives at most
 # 0.075 m/s. The acceleration length depends on an unprinted search tolerance: a thousandth of a metre per second
 # gives 87 % of 1.95 m (core-area flux) or 72 % of 2.64 m (riser-area flux), the lengths at zero tolerance. The page
@@ -683,14 +683,21 @@ print(f"\nrun time (here {time.time() - T_START:.0f} s; " + ", ".join(f"{k} {v:.
 #
 # - Another riser: call `model.developed` with its $U_o$, $G_s$, $\rho_s$, $D_t$, $V_t$ and the ratio $r_c/R$ (not the core
 #   radius in metres), pass `basis="consistent"` (the default is the core-area average), and choose the slip factor. The default, eq 1b, is the paper's proposal for risers wider than 0.25 m at $U_o$ below 5 m/s (p. 59);
-#   outside that range pass `eq="1a"`. Check that `epsa` is below `epsc`: outside that range the default can return an
-#   annulus more dilute than the core. The model takes $r_c/R$ as an input; solving
-#   it from eq 17 needs a solids-wall friction factor.
+#   outside that range pass `eq="1a"`. The model takes $r_c/R$ as an input; solving it from eq 17 needs a solids-wall
+#   friction factor. It must exceed 0.778, because eq 9 gives no positive $a$ at or below that value and the function
+#   raises. Eq 11 (`model.x11`) falls below it for the risers of Figs 5, 7 and 9.
+# - Check the state that `model.developed` returns: `Vpa` must be positive, and `epsa` must lie below `epsc` and above the
+#   voidage of a settled bed, about 0.4. A thin annulus or a high solids flux can break the last condition.
 # - The basis of $G_c$ is one argument (`basis`). In a model of your own use the core flux per unit riser area, which
 #   closes the mass balance with eq 8; run the core-area average only to find out which basis a printed number came from.
-# - The acceleration zone: `model.AccelZone` takes any developed state; `fv_solve` is the pattern for an ODE whose
-#   length is fixed by an end condition (a bordered row in `newton`), with a stretched grid where the solution is
-#   steep. Use tol2 > 0 or report the overshoot: the exact crossing is ill-conditioned.
+# - The acceleration zone: `model.AccelZone` takes any developed state that passes this check; `fv_solve` is the pattern
+#   for an ODE whose length is fixed by an end condition (a bordered row in `newton`). The scheme is first order, so
+#   solve on $n$ and $2n$ cells and extrapolate. The stretched grid (`beta=4`; the default is uniform) makes the
+#   extrapolated length more accurate in the Fig. 7 case, but not the length at a given $n$.
+# - State the end tolerance `tol2` with every length. Then compare `epsa` with the voidage at the base (`eps_b`, 0.85 by
+#   default). If `epsa` is higher, as in the Fig. 7 case, the end velocity overshoots, and the length at zero tolerance
+#   exists but is ill-conditioned. If `epsa` is lower, there is no length at zero tolerance, and for small tolerances
+#   the length grows as 1/tol2.
 # - Related pages: E2.4 (Thompson, Bi and Grace: bubbling to turbulent, the same rounding-corner method), E2.1
 #   (Kunii and Levenspiel bubbling bed), E2.3 (Grace's regime map), E1.6, A1.8, A1.5.
 
