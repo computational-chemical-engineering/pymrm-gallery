@@ -5,7 +5,7 @@
     "pymrm": "3.4.1",
     "numpy": "2.5.4",
     "scipy": "1.18.1",
-    "openblas_coretype": "default",
+    "openblas_coretype": "Haswell",
     "threads": "1"
   },
   "metrics": {
@@ -208,6 +208,16 @@
     "exp_t_vs_minus_third": {
       "kind": "value",
       "value": -1.2424232046618149,
+      "rtol": 1e-06
+    },
+    "rule_free_pred_factor_95_min": {
+      "kind": "value",
+      "value": 3.4245949431477767,
+      "rtol": 1e-06
+    },
+    "rule_free_pred_factor_95_max": {
+      "kind": "value",
+      "value": 4.723878608824433,
       "rtol": 1e-06
     },
     "exp_ci_lo": {
@@ -444,6 +454,11 @@
     "diam_ratio_water_038_over_010": {
       "kind": "value",
       "value": 1.0230267874562502,
+      "rtol": 1e-06
+    },
+    "diam_ratio_water_015_over_010": {
+      "kind": "value",
+      "value": 0.9806757216915779,
       "rtol": 1e-06
     },
     "diam_ratio_tellus_038_over_010": {
@@ -2128,6 +2143,42 @@
       "triangle centre at the box centre (Figs. 5, 9)",
       "Fig. 5 y scale stretched 1 %"
     ],
+    "rule_free_pred_factor_95_min": [
+      "rho_water 998 -> 1097.8",
+      "mu_water 1 -> 1.1",
+      "DL_water 2.11 -> 2.321",
+      "rho_tetradecane 763 -> 839.3",
+      "mu_tetradecane 2.2 -> 2.42",
+      "DL_tetradecane 4.11 -> 4.521",
+      "rho_paraffin 795 -> 874.5",
+      "mu_paraffin 2.9 -> 3.19",
+      "DL_paraffin 3.69 -> 4.059",
+      "rho_tellus 862 -> 948.2",
+      "mu_tellus 75 -> 82.5",
+      "DL_tellus 1.02 -> 1.122",
+      "mu_tellus 75 -> 7.5",
+      "Tellus and water D_L swapped",
+      "triangle centre at the box centre (Figs. 5, 9)",
+      "Fig. 5 y scale stretched 1 %"
+    ],
+    "rule_free_pred_factor_95_max": [
+      "rho_water 998 -> 1097.8",
+      "mu_water 1 -> 1.1",
+      "DL_water 2.11 -> 2.321",
+      "rho_tetradecane 763 -> 839.3",
+      "mu_tetradecane 2.2 -> 2.42",
+      "DL_tetradecane 4.11 -> 4.521",
+      "rho_paraffin 795 -> 874.5",
+      "mu_paraffin 2.9 -> 3.19",
+      "DL_paraffin 3.69 -> 4.059",
+      "rho_tellus 862 -> 948.2",
+      "mu_tellus 75 -> 82.5",
+      "DL_tellus 1.02 -> 1.122",
+      "mu_tellus 75 -> 7.5",
+      "Tellus and water D_L swapped",
+      "triangle centre at the box centre (Figs. 5, 9)",
+      "Fig. 5 y scale stretched 1 %"
+    ],
     "exp_ci_lo": [
       "rho_water 998 -> 1097.8",
       "mu_water 1 -> 1.1",
@@ -2506,6 +2557,9 @@
       "Fig. 11 y scale stretched 1 %"
     ],
     "diam_ratio_water_038_over_010": [
+      "Fig. 11 y scale stretched 1 %"
+    ],
+    "diam_ratio_water_015_over_010": [
       "Fig. 11 y scale stretched 1 %"
     ],
     "diam_ratio_tellus_038_over_010": [
