@@ -26,8 +26,8 @@
 #
 # **Catalog ID:** `A1.7` · **Structures:** `S3` (the one pymrm solve on the page) · **Tier:** T0 · **Data tier:** 2 (a printed table of the author's own measurements)
 #
-# Geldart's powder groups come from two boundaries on a map of particle size
-# against density difference: group A (the bed expands smoothly before it bubbles)
+# Geldart's powder groups A, B and D come from two boundaries on a map of particle size
+# against density difference (group C, the cohesive powders, has only a band drawn by hand): group A (the bed expands smoothly before it bubbles)
 # turns into B (it bubbles as soon as it fluidises) at $(\rho_s-\rho_f)\,d' = 225$,
 # and B turns into D (large or very dense particles, which can be made to spout) at
 # $(\rho_s-\rho_f)\,d'^2 = 10^6$, with $\rho$ in g cm$^{-3}$ and $d'$ the mean
@@ -39,14 +39,14 @@
 # Figure 3, which this page does not use; it scores Table 1 row by row instead.
 # The A/B boundary rests on two formulas: one for the minimum fluidisation velocity,
 # whose constant would have to differ by a factor 6.4
-# between these fractions to fit each of them, and one for the start of bubbling, whose constant is given for
-# air at ambient conditions, so do not apply the boundary to another gas by changing the viscosity alone.
+# between these fractions to fit each of them, and one for the start of bubbling, whose constant Geldart
+# drew through this same table and gives for air at ambient conditions, so do not apply the boundary to another gas by changing the viscosity alone.
 # The B/D boundary marks where a 25 cm bubble loses its cloud (the gas that circulates with it), but only with the laminar formula for the minimum fluidisation velocity, which is outside its range for coarse sand: with Wen and Yu's formula a 25 cm bubble in a 700 µm sand, group D, still has a cloud.
 #
 # **What this page does not do:** it does not reproduce the C/A boundary. Geldart
 # prints no expression for it (on his Figure 3 it is a shaded band drawn by hand
-# between the powders other authors called difficult and those they called
-# group A) and nothing here is digitised from any figure.
+# between powders reported as extremely difficult to fluidise and powders for which
+# bubble-free bed expansion was noted) and nothing here is digitised from any figure.
 
 # %%
 # Bootstrap: the pymrm this page was checked with, and the gallery files it was
@@ -894,7 +894,8 @@ data reach.""",
 # column:
 #
 # - **the criterion**: group A when $(\rho_s-\rho_f)\,d' \le 225$. Uses the
-#   density and the size. Never sees a velocity.
+#   density and the size. Never sees a velocity of its row (the 100 behind the 225 was drawn
+#   through the $U_{MB}$ column of this table, see below).
 # - **the measurement**: group A when $U_{MB}/U_0 > 1$, equation (4) applied to
 #   the two measured velocity columns. Never sees a size or a density.
 
@@ -2069,8 +2070,8 @@ of @@spread@@ across Geldart's own powders, from @@lo@@ to @@hi@@ times the prin
 $8\times10^{-4}$, about a geometric mean of @@gm@@ that hides a different offset for each powder
 (@@g_dk@@, @@g_fr@@ and @@g_sp@@) and a fall with size inside each. It
 holds to about ±@@worst@@ % on Diakon above 100 µm and is worse on most of the
-catalyst fractions. The factor @@spread@@ is the number a reader needs before carrying the boundary
-to a new powder. [`A1.6`](../A1.6-wen-yu-minimum-fluidisation/) tests Wen and Yu's
+catalyst fractions. On these fractions equation (3) is up to @@toohigh@@ times too high and up to
+@@hi@@ times too low; it can be off by as much for a new powder. [`A1.6`](../A1.6-wen-yu-minimum-fluidisation/) tests Wen and Yu's
 correlation on the same measured velocities: on the Diakon fractions its mean absolute
 deviation is @@wy_mad@@ %, against @@dr_mad@@ % for equation (3) (A1.6's numbers).
 Over all 21 rows the two are equal, @@wy_all@@ % against @@dr_all@@ %, because equation (3) is far too high on the spent catalyst.
@@ -2094,8 +2095,8 @@ operator or closed form changes, these cloud numbers move.
 
 **Honest accounting of the reverse direction.** Nothing on this page improves
 Geldart's classification, and nothing on it validates the C/A or B/D boundary
-against data. The paper's own evidence for those two is the set of powders of other
-authors on its Figure 3, which this page does not use (the C/A band was drawn to separate them, so they do not test it); of the spouted powders Geldart
+against data. The paper's own evidence for those two is the set of powders, most of them
+of other authors, on its Figure 3, which this page does not use (the C/A band was drawn to separate them, so they do not test it); of the spouted powders Geldart
 says that, except for one of 350 µm, they "fall near or to the right of the line" of
 equation (8).""",
     C6=f"{C6:.1f}", C8=f"{C8:.4g}", d6=f"{d6:.1f}", d8=f"{d8:.1f}", max8=f"{GAPS['BD_max_prod8_in_table1']:.3g}",
@@ -2106,7 +2107,7 @@ equation (8).""",
     inside=f"{BR['AB_last_A_row_inside_pct']:.1f}", round_pct=f"{BR['AB_last_A_row_rounding_pct']:.2f}",
     n_up=BR["AB_rows_agreeing_upper_rounding"], d_dis=f"{row_d.d_sv_um:.0f}",
     spread=f"{K0['eq3_K0eff_spread_factor']:.1f}", lo=f"{K0['eq3_K0eff_ratio_min']:.2f}",
-    hi=f"{K0['eq3_K0eff_ratio_max']:.2f}", gm=f"{K0['eq3_K0eff_geomean']:.3f}",
+    hi=f"{K0['eq3_K0eff_ratio_max']:.2f}", toohigh=f"{1 / K0['eq3_K0eff_ratio_min']:.2f}", gm=f"{K0['eq3_K0eff_geomean']:.3f}",
     g_dk=f"{K0['eq3_K0eff_geomean_diakon']:.2f}", g_fr=f"{K0['eq3_K0eff_geomean_fresh']:.2f}",
     g_sp=f"{K0['eq3_K0eff_geomean_spent']:.2f}", wy_mad=f"{A16['wenyu_mad_diakon_pct']:.0f}",
     dr_mad=f"{A16['davies_richardson_mad_diakon_pct']:.0f}", wy_all=f"{A16['wenyu_mad_all_pct']:.0f}", dr_all=f"{K0['eq3_mad_all_pct']:.0f}", worst=f"{K0['eq3_K0eff_diakon_gt100_worst_pct']:.0f}",
@@ -2115,7 +2116,8 @@ equation (8).""",
 # %% [markdown]
 # ## Reuse
 #
-# The whole classification is four short functions, and they are worth lifting
+# The A, B and D part of the classification is four short functions (a group C powder comes
+# back as "A"), and they are worth lifting
 # directly (the cell below runs them, and the assertions check that they give the
 # page's own groups and cloud threshold):
 
@@ -2129,6 +2131,7 @@ g, mu, K_MB, C3, rho_f = 981.0, 1.8e-4, 100.0, 8.0e-4, 1.2e-3   # CGS, air ambie
 # Returns 'A', 'B' or 'D'.  Group C is NOT returned: Geldart prints no
 # expression for the C/A boundary, only a hand-drawn band on his Fig. 3.
 # K_MB belongs to air at ambient conditions: do not change mu without a K_MB for that gas.
+# Do not change eps_0 alone: C3 = 8e-4 contains the same voidage and changes more.
 def geldart_group(d_um, rho_s, eps_0=0.4, d_B=25.0):
     drho = rho_s - rho_f
     if drho * d_um**2 >= np.sqrt(g * d_B / 2) * mu * eps_0 / (C3 * g * 1e-8):
@@ -2140,13 +2143,14 @@ def U_0(d_um, rho_s):                       # eq. (3), Davies & Richardson
     return C3 * g * (d_um * 1e-4)**2 * (rho_s - rho_f) / mu
 
 
-def U_MB(d_um):                             # eq. (2)
+def U_MB(d_um):                             # eq. (2), group A only: groups B and D bubble at U_0
     return K_MB * d_um * 1e-4
 
 
 # Smallest bubble diameter (cm) that carries a Davidson cloud.
 # Uses eq. (3) for U_0.  With Wen and Yu's U_0 the result is about 1.7 times smaller for fine
 # sand and 2.7 times smaller for a 700 um sand, where eq. (3) is also outside its laminar range (section 5).
+# Do not change eps_0 alone: C3 = 8e-4 contains the same voidage and changes more.
 def min_cloud_bubble(d_um, rho_s, eps_0=0.4):
     return (U_0(d_um, rho_s) / (0.711 * eps_0))**2 / g
 
@@ -2155,6 +2159,23 @@ assert [geldart_group(d, r) for d, r in zip(t1.d_sv_um, t1.rho_s)] == list(t1.gr
 assert [geldart_group(*BEDS[k]) for k in BEDS] == CLOUD["cloud_beds_groups"].split(",")
 assert np.isclose(min_cloud_bubble(np.sqrt(C8_dt / (2.6 - rho_f)), 2.6), P["d_B"])   # the 25 cm contour is eq. (8) with 0.711
 assert min_cloud_bubble(*BEDS["sand_600um"]) < P["d_B"] < min_cloud_bubble(*BEDS["sand_700um"])
+
+# %%
+# Four checks behind the advice below.
+eps_a, eps_b = 0.4, 0.5
+C3_ratio = (eps_b**3 / (1 - eps_b)) / (eps_a**3 / (1 - eps_a))    # laminar part of Ergun's equation: C3 ~ eps^3/(1 - eps)
+print(f"1. voidage {eps_a} to {eps_b}: the constant of eq. (8) changes by {100 * (eps_b / eps_a - 1):+.0f} % when eps_0 is changed "
+      f"alone,\n   and by {100 * (eps_b / eps_a / C3_ratio - 1):+.0f} % when the 8e-4 follows the same voidage")
+print(f"2. the smallest bubble with a cloud in a 500 um sand (2.6 g/cm3, group {geldart_group(500, 2.6)}), eq. (3): "
+      f"{min_cloud_bubble(500, 2.6):.1f} cm")
+has_U0 = t1[t1.U_0.notna()]
+by_measured = np.where(100.0 * has_U0.d_sv_um * 1e-4 > has_U0.U_0, "A", "B")
+print(f"3. 100 d_sv against the MEASURED U_0 gives the group of eq. (6) on {int(np.sum(by_measured == has_U0.group_eq6))} "
+      f"of {len(has_U0)} fractions of Table 1")
+print("4. mean absolute deviation from the measured U_0 (%)      eq. (3)   Wen and Yu")
+for powder, rows in has_U0.groupby("powder"):
+    dev = [100 * np.mean(np.abs(f(rows.d_sv_um, rows.rho_s - rho_f) / rows.U_0 - 1)) for f in (U_0_eq3, U_0_wenyu)]
+    print(f"   {powder:<52}{dev[0]:>9.1f}{dev[1]:>13.1f}")
 
 # %% [markdown]
 # Note that `geldart_group` uses the constants **recomputed here**
@@ -2176,21 +2197,29 @@ assert min_cloud_bubble(*BEDS["sand_600um"]) < P["d_B"] < min_cloud_bubble(*BEDS
 #   solve reused here, the closed form for $R_c/R$, and the no-cloud threshold that
 #   section 5 identifies with Geldart's equation (7).
 # - [`E2.1`](../E2.1-kunii-levenspiel-bubbling-bed/): the bubbling-bed model.
-#   Presumes a bubble phase with a cloud, i.e. presumes the powder is on the
-#   cloud-bearing side of the line this page draws.
+#   Presumes bubbles with a cloud, so bubbles larger than `min_cloud_bubble` gives for the
+#   powder. Group B alone is not enough: line 2 above prints that size for a 500 µm sand.
 # - [`A1.6`](../A1.6-wen-yu-minimum-fluidisation/): Wen and Yu's correlation, tested
 #   there on the same measured velocities, where it is no clear gain over equation (3):
-#   worse on Diakon, better on the spent catalyst and equal over all 21 rows.
+#   worse on Diakon and on the fresh catalyst, better on the spent catalyst (line 4 above) and
+#   about equal over all 21 rows.
 # - [`A1.1`](../A1.1-ergun-pressure-drop/): the Ergun equation, the pressure-drop
 #   relation whose laminar limit equation (3) is a special case of.
-# - [`E2.3`](../E2.3-grace-regime-map/): Grace's regime map, with Geldart's boundaries
-#   in dimensionless form.
+# - [`E2.3`](../E2.3-grace-regime-map/): Grace's regime map: his own dimensionless
+#   boundaries between Geldart's groups.
 #
-# **What to change first if you reuse this.** The $8\times10^{-4}$ in equation (3)
-# hides a voidage and is the single input most likely to be wrong for your powder;
-# section 3 shows what it costs. The $\varepsilon_0 = 0.4$ and $d_B = 25$ cm in the
-# B/D boundary are Geldart's choices; he calls that of $d_B$ "arbitrary (though
-# reasonable)". Break table 1 shows how far each moves the line.
+# **What to check first if you reuse this.** Equation (3) is the input most likely to be wrong for
+# your powder: its $8\times10^{-4}$ hides a voidage, and section 3 shows the misfit. Do not fit the
+# constant at one size and use it at another, because within each powder of Table 1 the measured
+# $U_0$ rises more slowly than $d^2$. Measure $U_0$ in ambient air at the size you need and compare it
+# with $100\,d_{sv}$ (cm/s, $d_{sv}$ in cm): group A if $U_0$ is the smaller. On Table 1 this gives the
+# same groups as equation (6) (line 3 above).
+#
+# The $\varepsilon_0 = 0.4$ and $d_B = 25$ cm in the B/D boundary are Geldart's choices; he calls that of
+# $d_B$ "arbitrary (though reasonable)", and break table 1 shows how far it moves the line. Do not change
+# $\varepsilon_0$ alone: the $8\times10^{-4}$ contains the same voidage. By the laminar part of Ergun's
+# equation a looser bed lowers the constant of equation (8), while changing $\varepsilon_0$ alone raises
+# it (line 1 above).
 
 # %%
 # Claims: prints every registered number, writes agreement.json for CI, and

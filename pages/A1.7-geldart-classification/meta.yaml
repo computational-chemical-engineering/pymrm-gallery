@@ -20,7 +20,7 @@ datasets:
   - geldart_1973_table1.csv
 
 validation:
-  - "the A/B criterion, eq. (6), classifies 20 <!-- claim: AB_rows_agreeing --> of the 21 <!-- claim: AB_rows_compared --> fractions of Geldart's own Table 1 that carry a measured U_0 the same way the measured U_MB/U_0 ratio does; the two routes share no input column, the criterion side never seeing a velocity and the measurement side never seeing a size or a density. THAT SCORE IS NOT THE HEADLINE, see the next bullet"
+  - "the A/B criterion, eq. (6), classifies 20 <!-- claim: AB_rows_agreeing --> of the 21 <!-- claim: AB_rows_compared --> fractions of Geldart's own Table 1 that carry a measured U_0 the same way the measured U_MB/U_0 ratio does; the two routes share no input column, the criterion side never seeing a velocity of its row (the 100 behind the 225 was drawn through the U_MB column) and the measurement side never seeing a size or a density. THAT SCORE IS NOT THE HEADLINE, see the next bullet"
   - "the classes are badly unbalanced, so the page prints a null baseline beside the score and quotes the discriminating rows instead. 19 <!-- claim: AB_rows_null_baseline --> of the 21 <!-- claim: AB_rows_compared --> comparable rows are measured group A, so a constant 'everything is group A' predictor scores 19 <!-- claim: AB_rows_null_baseline -->/21 <!-- claim: AB_rows_compared --> (Diakon 6 <!-- claim: AB_rows_null_baseline_diakon -->/8 <!-- claim: AB_rows_compared_diakon -->) against the criterion's 20 <!-- claim: AB_rows_agreeing -->/21 <!-- claim: AB_rows_compared --> (Diakon 7 <!-- claim: AB_rows_agreeing_diakon -->/8 <!-- claim: AB_rows_compared_diakon -->), one row of information. The only rows on which the two predictors can differ are the 3 <!-- claim: AB_discriminating_rows --> the criterion calls group B (Diakon at 220, 263 and 318 um), and on those the criterion is right 2 <!-- claim: AB_discriminating_rows_agreeing --> of 3 <!-- claim: AB_discriminating_rows -->. That is the reported result"
   - "the margin rests on a tie-break, which the page states and costs. 2 <!-- claim: AB_tie_rows --> Diakon rows print U_MB = U_0 exactly, so their ratio is 1.000. Eq. (4) is DISPLAYED on journal page 289 as U_MB/U_0 >= 1 but RESTATED in words in the same section 4.3, on journal page 288, as '(U_MB/U_0 > 1 for group A powders)', in the sentence that assigns those very fractions to group B. The page takes the strict form because it is the only reading that reproduces the author's verdict; break table 2 carries the non-strict reading, which gives 18 <!-- claim: AB_rows_agreeing_nonstrict -->/21 <!-- claim: AB_rows_compared --> (Diakon 5 <!-- claim: AB_rows_agreeing_diakon_nonstrict -->/8 <!-- claim: AB_rows_compared_diakon -->, 0 <!-- claim: AB_discriminating_rows_agreeing_nonstrict --> of 3 <!-- claim: AB_discriminating_rows --> on the discriminating rows) against a null baseline of 21 <!-- claim: AB_rows_null_baseline_nonstrict -->/21 <!-- claim: AB_rows_compared -->"
   - "on the single row where eq. (6) and the strict measured ratio part company (the 220 um Diakon fraction, (rho_s-rho_f)d' = 259.3 <!-- claim: AB_disagree_row_prod6 -->, U_MB/U_0 = 1.029 <!-- claim: AB_disagree_row_ratio -->) Geldart's own section 4.3 says that fraction 'should be classified as belonging to group B'. GELDART SIDES WITH EQ. (6), against a mechanical reading of his own velocity columns; the page tabulates all three verdicts. The last group A row sits 0.46 <!-- claim: AB_last_A_row_inside_pct --> % inside the boundary and is measured group A (U_MB/U_0 = 1.054 <!-- claim: AB_last_A_row_ratio -->)"
@@ -74,10 +74,10 @@ adds: >
   6.4 <!-- claim: eq3_K0eff_spread_factor --> across Geldart's own powders. The geometric mean 0.998 <!-- claim: eq3_K0eff_geomean --> is a balance
   between three powder series, 1.03 <!-- claim: eq3_K0eff_geomean_diakon --> for Diakon, 1.43 <!-- claim: eq3_K0eff_geomean_fresh --> for fresh and 0.63 <!-- claim: eq3_K0eff_geomean_spent --> for spent catalyst, and within each
   powder the ratio falls with size on average, so it gives no error bar for a new powder.
-  The factor 6.4 <!-- claim: eq3_K0eff_spread_factor --> is the number a reader needs before carrying the boundary to a new powder.
+  A single fraction needs between 0.46 <!-- claim: eq3_K0eff_ratio_min --> and 2.94 <!-- claim: eq3_K0eff_ratio_max --> times the printed constant; eq. (3) can be off by as much for a new powder.
   A1.6 tests Wen and Yu's correlation on the same measured velocities: on the
   Diakon fractions its mean absolute deviation is larger than that of eq. (3);
-  it is no clear gain: worse on Diakon, better on the spent catalyst and equal over all 21 <!-- claim: AB_rows_compared --> rows.
+  it is no clear gain: worse on Diakon and on the fresh catalyst, better on the spent catalyst and about equal over all 21 <!-- claim: AB_rows_compared --> rows.
 
   The B/D boundary re-read as a cloud condition, with the one solve pymrm
   contributes. Eq. (7) is the statement that a 25 cm bubble rises more slowly
@@ -118,7 +118,7 @@ caveats: >
   Every powder in Table 1 is group A or borderline A/B, the table's own title says
   so, and the sizes and densities are far from the B/D line. So the A/B boundary
   is the ONLY boundary on this page tested against data. The paper's own evidence for
-  the other two is the set of powders of other authors on its Figure 3, which this
+  the other two is the set of powders, most of them of other authors, on its Figure 3, which this
   page does not use (the C/A band was drawn to separate them, so they do not test it); of the spouted powders Geldart says that, except for one of
   350 um, they "fall near or to the right of the line" of equation (8). The C/A boundary is not
   reproduced at all, because Geldart prints no expression for it: on his Fig. 3 it
