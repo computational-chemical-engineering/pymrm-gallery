@@ -17,7 +17,7 @@
 # %% [markdown]
 # ---
 # title: "Monod: what a growth curve can and cannot pick out of the family"
-# description: "A growth curve shows that growth saturates, but one batch run may not show which law it follows: on seven intervals printed by Levenspiel, Monod's equation and four alternatives all fit with a misfit below 0.04 1/h, and Contois's law is the same curve as Monod's. The page fits the five laws with the exact interval average and at the printed average substrate, and computes a second batch run and a chemostat that separate Contois from Monod."
+# description: "A growth curve can show that the growth rate stops rising in proportion to the substrate, but one batch run may not show which law it follows: on seven intervals printed by Levenspiel, Monod's equation and four alternatives all fit with a misfit below 0.04 1/h, and Contois's law is the same curve as Monod's. The page fits the five laws with the exact interval average and at the printed average substrate, and computes a second batch run and a chemostat with a varying feed concentration that separate Contois from Monod."
 # categories: [sec:J, struct:S1, tier:T0, data:tier2, phase:liquid]
 # date: 2026-08-13
 # ---
@@ -28,8 +28,8 @@
 #
 # ## Background
 #
-# **A batch growth curve shows that growth saturates, but one run may not show which
-# saturating law it follows.** Microbes grow faster when they have more food (the
+# **A batch growth curve can show that the growth rate stops rising in proportion to the
+# food, but one run may not show which law it follows.** Microbes grow faster when they have more food (the
 # substrate), up to a maximum; Monod's equation describes this with a maximum growth
 # rate and the substrate concentration at which the rate is half of it. On the one run
 # used here, seven intervals printed by Levenspiel, Monod's law and four alternatives
@@ -80,7 +80,8 @@
 # Blackman's and Tessier's differ from it, and the page computes how many repeats of
 # the run it takes to see that. On the run used here the order of the laws depends on
 # how the interval average is taken and on one doubtful printed value. Contois and
-# Monod are separated by a second run with less substrate, or by a chemostat.
+# Monod are separated by a second run with less substrate, or by a chemostat run at two
+# or more feed concentrations.
 #
 # **The data.** Levenspiel, O., *Chemical Reaction Engineering*, 3rd edn (1999),
 # **Problem 29.18, book p. 644**, prints seven time intervals of a batch run and
@@ -90,13 +91,16 @@
 # catalogues. That book is not on disk either and was not consulted. Levenspiel's
 # own account, quoted as his, is that Monod proposed the equation *"in 1939, as
 # part of his thesis"*, that *"the thesis was published as a book in 1948"*, and
-# that it *"was later condensed and translated into English in 1949"*. **Which of
+# that it *"was later condensed and translated into English in 1949"*. Contois (1959, p. 50)
+# lists the book with the year 1942, so these dates are not certain. Levenspiel says
+# (p. 643) that Monod presented four such runs, and prints one; the other three were
+# not available for this page. **Which of
 # those documents actually prints this table is not established here.**
 #
 # **Scope.** Substrate inhibition - Froment's eq. (1.5.2-4), attributed there to
 # Graef and Andrews [1973], and Rawlings' $\mu = \mu_m S/(K_s + S + K_1S^2)$ - is
 # **case J4.2** and gets no quantitative treatment on this page. Williams'
-# structured model, eqs. (1.5.2-5) to (1.5.2-8) in the same section, is J4.9's.
+# structured model, eqs. (1.5.2-5) to (1.5.2-8) in the same section, is not treated here.
 
 # %%
 # Bootstrap: the pymrm this page was checked with, and the gallery files it was
@@ -358,8 +362,8 @@ print("constants by, and differ by a third of the maximum rate at S = 2 K_S.")
 # not numberless: book p. 26 prints the selectivity identity
 # $y_B + y_P + y_D = 1$, and the caption of Fig. 1.5.2-1 on book p. 29 prints
 # $k_1 = 0.0125\,$s$^{-1}$, $k_2 = 0.025\,$s$^{-1}$, $M_0/D_0 = 1$ - but those
-# belong to **Williams'** structured model, eqs. (1.5.2-5) to (1.5.2-8), which is
-# `J4.9`'s, and none of them is a Monod constant. Both are transcribed into the
+# belong to **Williams'** structured model, eqs. (1.5.2-5) to (1.5.2-8),
+# and none of them is a Monod constant. Both are transcribed into the
 # printed-laws CSV so the claim is checkable.) Rawlings & Ekerdt's set
 # ($\mu_m = 1$, $K_s = 1$, $S_f = 5$, $y = 1$) is printed on their book p. 597 as
 # the values *"used to prepare"* Fig. 10.12 - body text, not a caption - and is
@@ -594,16 +598,19 @@ print("Monod (1958) p. 74. Neither Monod publication was consulted.")
 # mu = mu_m * g(theta; S, X).  theta is what is NOT linear.
 G = {**GROWTH,      # the five laws and the zero-order null, from model.py
      # the first-order null, scaled by the largest printed CA_bar
-     "first order": lambda th, S, X: S/np.max(CAb)}
+     "first order": lambda th, S, X: S/np.max(CAb),
+     # a law without a maximum rate, not one of the five: mu = k ln(1 + S/S1)
+     "log law": lambda th, S, X: np.log1p(S/th[0])}
 NTH  = {"Monod": 1, "Blackman": 1, "Tessier": 1, "Moser": 2, "Contois": 1,
-        "zero order": 0, "first order": 0}
+        "zero order": 0, "first order": 0, "log law": 1}
 LAWS  = ["Monod", "Blackman", "Tessier", "Moser", "Contois"]
 NULLS = ["zero order", "first order"]
 # GLOBAL scan grids.  A local start is not safe here - see the break table.
 RANGE = {"Monod":    np.geomspace(1e-2, 1e5, 240),
          "Blackman": np.geomspace(1e-2, 1e5, 240),
          "Tessier":  np.geomspace(1e-5, 1e1, 240),
-         "Contois":  np.geomspace(1e-4, 1e3, 240)}
+         "Contois":  np.geomspace(1e-4, 1e3, 240),
+         "log law":  np.geomspace(1e-2, 1e5, 240)}
 MOSER_KS, MOSER_N = np.geomspace(1e-2, 1e12, 60), np.linspace(0.3, 6.0, 36)
 MUM_LO, MUM_HI = 0.05, 5.0
 
@@ -912,6 +919,11 @@ def mean_error(X_used):
     return float(max(e_))
 
 
+RB_LOG = fit_B("log law")
+M["rmsB_log_law"] = RB_LOG["rms"]
+print(f"\nThe run does not prove that there is a maximum rate. The law mu = k ln(1 + S/S1) has none"
+      f"\nand fits with k = {RB_LOG['p'][0]:.4f} 1/h and S1 = {RB_LOG['p'][1]:.3f} to {RB_LOG['rms']:.4f} 1/h,"
+      f" against {RB['Blackman']['rms']:.4f} for Blackman's.")
 M["rmsB_max_five_laws"] = max(RB[k]["rms"] for k in LAWS)
 M["mu_max_interval"] = float(np.max(mu))
 M["levenspiel_eq3_dt_relerr"] = eq3_dt(RB["Monod"]["p"][1])
@@ -2102,6 +2114,8 @@ rec_many("power read as the chance that the excess alone passes the limit",
          POWER_KEYS)
 rec("the five laws evaluated at the printed average substrate", "rmsB_max_five_laws",
     lambda: max(RA[k]["rms"] for k in LAWS), "the misfit below 0.04 1/h needs the exact average")
+rec("the law without a maximum evaluated at the printed average substrate", "rmsB_log_law",
+    lambda: fit_A("log law")["rms"], "its misfit too needs the exact average")
 rec("the Moser truth given n = 1.5 instead of 3", "sep_moser_n3_over_scatter",
     lambda: moser_truth_distance(1.5), "the distance vanishes as n goes to 1")
 rec_many("the second batch run given nearly the same starting substrate",
@@ -2684,7 +2698,7 @@ SAYS = {
     "rmsA_Monod": ["0.05469"], "rmsA_Blackman": ["0.02677"],
     "rmsA_Tessier": ["0.03871"], "rmsA_Contois": ["0.05153"],
     "rmsB_Monod": ["0.03147"], "rmsB_Blackman": ["0.03955"], "rmsB_max_five_laws": ["below 0.04"],
-    "rmsB_Tessier": ["0.02631"],
+    "rmsB_Tessier": ["0.02631"], "rmsB_log_law": ["0.0381"],
     "routeA_n_moser": ["1.93"], "routeB_n_moser": ["1.51"],
     "routeA_F_moser_vs_monod": ["12.3"], "routeB_F_moser_vs_monod": ["1.44"],
     "F_crit_95": ["7.71"],
@@ -2794,7 +2808,9 @@ claims.report();   # the semicolon keeps the notebook from echoing the payload
 #
 # **What travels.** The rate law does. `PlugFlowFermenter.source` itself expects two
 # fields, $S$ and $X$, on the last axis, so it can go into a dispersed tubular reactor
-# (`A2.1`, `A2.6`) once `construct_grad` is added. For a pellet with a fixed amount of
+# (`A2.1`, `A2.6`) once `construct_grad` is added. With strong dispersion, start newton
+# from the outlet state of a mixed tank and check that both fields are positive: from the
+# feed it can end on a solution with negative biomass without an error. For a pellet with a fixed amount of
 # biomass or enzyme (`B1.1`) write a source for $S$ alone, with that amount as a
 # constant.
 
@@ -2811,6 +2827,14 @@ claims.report();   # the semicolon keeps the notebook from echoing the payload
 # ODE for any law. `fit_B(name, y=...)` on this page does it. Pass your own
 # $\mu_i$ as `y`, because the default is this table's. It reads `dt`, `Cc0`, `NOBS` and
 # the balance line (`A_BAL`, `PHI_BAL`) from the notebook's globals, so set those first.
+# It searches $\mu_m$ from 0.05 to 5 and $K_S$ from 0.01 to 10⁵ (Tessier's constant from
+# 10⁻⁵ to 10), in your units. If your constants can lie outside, change `MUM_LO`,
+# `MUM_HI`, `RANGE` and `MOSER_KS`. **Outside these limits most fits stop with an error,
+# but Blackman's can return a wrong curve without one.**
+#
+# **Do not read a maximum rate from such a run as proved.** The law
+# $\mu = k\ln(1 + S/S_1)$ has none, and it fits these seven intervals with a misfit of
+# 0.0381 h$^{-1}$, closer than Blackman's.
 #
 # **If you are choosing between growth laws:** ask first whether your experiment *can*
 # tell them apart. In one constant-yield batch run Contois gives exactly the same curve
@@ -2818,7 +2842,7 @@ claims.report();   # the semicolon keeps the notebook from echoing the payload
 # $K_S' = K_{sx}\varphi a/(1-K_{sx}\varphi)$. Moser contains Monod at $n = 1$, so no
 # data can reject Moser in favour of Monod, but a run can reject Monod when $n$ is well
 # above 1: on these seven intervals the closest Monod curve to a Moser law with
-# $n = 3$ is 1.62 times the scatter away. A $\chi^2$ test
+# $n = 3$ and the same maximum rate and half-rate substrate is 1.62 times the scatter away. A $\chi^2$ test
 # of one law against the averages of the repeats (seven intervals minus two constants, 5
 # degrees of freedom) has an even chance of rejecting Blackman after about one run and
 # Tessier after six to nine.
@@ -2842,7 +2866,9 @@ claims.report();   # the semicolon keeps the notebook from echoing the payload
 # **If you are checking a printed table:** the constant-yield material balance is
 # free, needs no kinetics and is sharp. Six of these seven rows sit on it at
 # $R^2 = 0.99996$; the seventh is the whole reason the all-seven fit reads 0.98505.
-# A leave-one-out sweep says *which* row, not merely that one is off - and that
+# A leave-one-out sweep says *which* row, not merely that one is off, when one row is
+# wrong. If no single row restores the line, suspect a biomass reading: it stands in two
+# neighbouring rows. That
 # distinction matters, because "the table has scatter" and "one cell is wrong" lead
 # to different analyses. Then price the cell before quoting anything that depends
 # on it: on this table, putting that one cell at its balance-implied value takes
@@ -2853,7 +2879,8 @@ claims.report();   # the semicolon keeps the notebook from echoing the payload
 # eq. (1.5.2-4) and Rawlings' $\mu_m S/(K_s+S+K_1S^2)$, the form whose rate has a
 # *maximum* where Monod has an asymptote - is case **J4.2**, and gets no
 # quantitative treatment here. Williams' structured model, eqs. (1.5.2-5) to
-# (1.5.2-8) of the same section, is **J4.9**. The enzyme rate law Froment says
+# (1.5.2-8) of the same section, is not treated on this page and is not a case in the
+# gallery's catalogue. The enzyme rate law Froment says
 # Monod-kinetics are *"shaped after"* is **J4.6**, and the isotherm this page proves
 # Monod identical to is **J1.1**.
 #

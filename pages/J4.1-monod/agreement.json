@@ -5,7 +5,7 @@
     "pymrm": "3.4.1",
     "numpy": "2.5.4",
     "scipy": "1.18.1",
-    "openblas_coretype": "default",
+    "openblas_coretype": "Haswell",
     "threads": "1"
   },
   "metrics": {
@@ -224,6 +224,11 @@
       "kind": "value",
       "value": 1.7380794668275377,
       "rtol": 0.01
+    },
+    "rmsB_log_law": {
+      "kind": "value",
+      "value": 0.03810344324422778,
+      "rtol": 0.05
     },
     "rmsB_max_five_laws": {
       "kind": "bound",
@@ -877,6 +882,9 @@
     "rmsB_Tessier": [
       "0.02631"
     ],
+    "rmsB_log_law": [
+      "0.0381"
+    ],
     "routeA_n_moser": [
       "1.93"
     ],
@@ -1295,6 +1303,9 @@
     "rmsB_max_five_laws": [
       "the five laws evaluated at the printed average substrate"
     ],
+    "rmsB_log_law": [
+      "the law without a maximum evaluated at the printed average substrate"
+    ],
     "sep_moser_n3_over_scatter": [
       "the Moser truth given n = 1.5 instead of 3"
     ],
@@ -1624,8 +1635,8 @@
     ]
   },
   "rows": {
-    "defined": 61,
-    "recorded": 61
+    "defined": 62,
+    "recorded": 62
   },
   "rows_missing_only": [
     "route-A Moser scan restricted to n <= 1.5"

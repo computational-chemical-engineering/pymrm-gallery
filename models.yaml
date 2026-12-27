@@ -10536,12 +10536,12 @@ models:
     slug: monod
     title: "Monod: what a growth curve can and cannot pick out of the family"
     description: >
-      A growth curve shows that growth saturates, but one batch run may not show which law it
-      follows: on seven intervals printed by Levenspiel, Monod's equation and four alternatives
+      A growth curve can show that the growth rate stops rising in proportion to the substrate,
+      but one batch run may not show which law it follows: on seven intervals printed by Levenspiel, Monod's equation and four alternatives
       all fit with a misfit below 0.04 1/h, and Contois's law is the same curve as Monod's. The
       page fits the five laws with the exact interval average and at the printed average
-      substrate, and computes a second batch run and a chemostat that separate Contois from
-      Monod.
+      substrate, and computes a second batch run and a chemostat with a varying feed
+      concentration that separate Contois from Monod.
     section: J
     status: published
     page: pages/J4.1-monod/
@@ -10629,7 +10629,7 @@ models:
       SCOPE BOUNDARY: substrate inhibition (Froment eq. 1.5.2-4, Graef & Andrews
       [1973]; Rawlings' mu_m S/(K_s+S+K_1 S^2)) belongs to J4.2 and gets no
       quantitative treatment here; Williams' structured model, eqs. (1.5.2-5) to
-      (1.5.2-8) of the same section, is J4.9's.
+      (1.5.2-8) of the same section, is not treated on the page.
     related: [J4.2, J4.3, J4.6, J4.8, J4.9, J1.1, C1.1, B1.1, J4.7, J4.10]
 
   - id: J4.2
