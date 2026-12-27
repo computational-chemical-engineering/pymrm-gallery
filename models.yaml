@@ -1292,8 +1292,8 @@ models:
       argon in air follows the 55 points read from their figure to 11.75 % on average
       for beads of 0.0377 to 0.60 cm; for finer particles it holds only at very low
       Reynolds number, and another laboratory's curve for air gives a dispersion
-      coefficient 2 to 3 times larger at Re of 1 to 4. The
-      pulse experiment is simulated in pymrm and inverted with the paper's two-point
+      coefficient 2 to 3 times larger at Re of 1 to 4, while Gunn and Pryce's points
+      for argon lie near it there. The pulse experiment is simulated in pymrm and inverted with the paper's two-point
       moment method, which shows how much of a fitted dispersion coefficient can be
       the grid.
     section: A
@@ -1348,7 +1348,7 @@ models:
       replots these data and is catalogued as A2.6; it is deliberately not merged
       here, because it prints its Eq. (42) but not the p(Re) function that makes it
       evaluable, which lives in Gunn 1969 (Trans. IChemE 47 351) and Gunn 1987
-      (Chem. Eng. Sci. 42 363). Gunn's "maximum at Re about 4" is for his Fig. 1's
+      (Chem. Eng. Sci. 42 363), and A2.6 evaluates it on these points. Gunn's "maximum at Re about 4" is for his Fig. 1's
       combined gas-phase set, not for E&R's points alone. The figure review is
       pending and non-blocking.
 

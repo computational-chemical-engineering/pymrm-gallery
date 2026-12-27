@@ -115,8 +115,8 @@ corrected:
     was discarded and replaced by one fitted centre per glyph visible on the
     render. Patching point by point is what leaves a stale centroid behind, so
     the mapping below is cluster to cluster, not row to row. Ten rows went in,
-    eleven centres came out. `review/extract-fig9.py` carries the boxes, the
-    seeds and the fit, and reproduces this file from the page render.
+    eleven centres came out. The extraction script (not in the repository) carries the boxes,
+    the seeds and the fit, and reproduces this file from the page render.
   clusters:
     - box: [968, 660, 1040, 745]
       old_rows: [[992.2, 710.4], [1004.0, 687.2]]

@@ -319,11 +319,17 @@ def _record(t_end, dt):
     return ns, np.arange(ns + 1) * dt
 
 
-def simulate_experiment(u, D, dx_probe=100.0, n=1200, cfl=0.5, theta=1.0, limiter=vanleer,
+def simulate_experiment(u, D, dx_probe=100.0, n=1200, cfl=0.5, theta=0.5, limiter=vanleer,
                         sigma=SIGMA, tail=TAIL, n_spread=7.0, l_tail=L_TAIL, t_end_mult=1.0,
                         **bed_kw):
-    """Run E&R's experiment: one pulse, two detectors a distance ``dx_probe`` apart.
+    """Simulate the tracer experiment: one pulse, two detectors ``dx_probe`` apart.
 
+    E&R themselves had one detector, at the outlet, and used two lengths of bed
+    with identically injected pulses (p. 110).
+
+    ``theta=0.5`` is Crank-Nicolson; ``theta=1.0``, implicit Euler, adds
+    ``u**2 dt/2`` to the recovered coefficient. The pulse starts ``X0`` from the
+    inlet, so ``D/u`` must stay small against that length.
     The detectors read the cells whose centres are nearest ``X1`` and
     ``X1 + dx_probe``; the separation used in the inversion is that of those
     centres. ``t_end_mult`` scales how long the record runs and ``l_tail`` is
