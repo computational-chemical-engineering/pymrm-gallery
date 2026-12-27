@@ -105,7 +105,7 @@ adds: >
   4.3 % with nothing fitted, inside a 1.57x band of three readings the review's
   one sentence about that run leaves open, but the same model gives 7.4 for Funke's
   pure-component 1.3, while Bakker's two come out 1.28x
-  and 3.4x, the second passed over by the review without comment. (2) The
+  and 3.4x. (2) The
   printed Henry-limit selectivity of 2200 does not follow from Table 1, and no
   single-parameter transcription slip in the two Table 1 rows explains it
   without breaking A4.7's certifying check. (3) A4.7's reconstructed membrane
@@ -113,8 +113,8 @@ adds: >
   peak time, and it misses by 9.8 % to 11.7 %. (4) Two structural claims of the review
   are separated from its numbers: the multicomponent Langmuir does make S_P
   composition-independent, and its printed 800 is not reproduced; the hexane
-  thresholds are true but loose. (5) Every check on the coupled machinery has a
-  second route that shares no code with the first. (6) The review's own
+  thresholds are true but loose. (5) The coupled machinery is checked by
+  second routes; the one for the thermodynamic factors uses the same IAST solve. (6) The review's own
   counter-example, zeolite 4A, where the exchange coefficients are effectively
   infinite, is carried rather than dropped. (7) A later correction of the
   exchange coefficients is tried: with different saturation capacities the printed

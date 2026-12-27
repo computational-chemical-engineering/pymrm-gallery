@@ -70,6 +70,7 @@ import numpy as np
 import matplotlib.pyplot as plt
 from scipy.integrate import quad
 from scipy.optimize import brentq
+from pymrm import construct_coefficient_matrix, construct_grad
 from gallery_utils import load_data, load_claims, Claims
 from model import (DSL, IAST, B_matrix, onsager_ratio, gamma_numerical, friction_solve,
                    Membrane, selectivity, locate_peak)
@@ -274,8 +275,9 @@ T_START = time.perf_counter()
 # is tier 2 rather than tier 6.** Four permeation selectivities *measured* on MFI
 # membranes: Bakker's two for methane–butane at two feed compositions, and Funke
 # et al.'s for a hexane-isomer mixture together with the value for the same pair
-# measured as pure components. All four are stated in the review's **running
-# text**, not drawn in a figure, so on
+# measured as pure components. All four are printed as numbers in the review's
+# **running text** (its Figs. 26 and 29(c) also plot measured points, and nothing
+# is read from them here), so on
 # [`docs/data-strategy.md`](../../docs/data-strategy.md)'s ladder they are tier 2,
 # method `table`: numbers already in numeric form, with no digitisation error at
 # all. Neither Bakker's thesis nor Funke et al. is on disk; the review is the
@@ -1254,8 +1256,9 @@ print(f"ratio D_nC4/D_C1 = {D_NC4/D_C1:g}, which it states without a source; the
 print("refits it.")
 print(f"\nThe review's own words for the 95-5 case are 'quite close', and at "
       f"{BAKKER_FIN[0]:.2f}x that is")
-print("defensible. It quotes the 50-50 measurement in the next sentence and does")
-print(f"not comment on it; there the finite-exchange model is {BAKKER_FIN[1]:.1f}x high.")
+print("defensible. For the 50-50 feed it prints 202 and 5.4 computed and 60 measured, and")
+print("concludes that the exchange 'occurs at a finite rate'. The finite-exchange model is")
+print(f"{BAKKER_FIN[1]:.1f}x the measurement there.")
 print("Neither number is a fit: nothing in this calculation was tuned to either.")
 
 # %%
@@ -1615,6 +1618,27 @@ def langmuir_capacity_check(cap_a, cap_b):
 LC_A, LC_B, LANG_CAP_DEV = langmuir_capacity_check(4.0, 4.0)
 print(f"\n   (Theta_sat = 4 vs 19 at 50-50: {LC_A:.3f} vs {LC_B:.3f}, (here {LANG_CAP_DEV:.0e}) apart)")
 
+
+def langmuir_c1_gap(P_total, nc4=NC4):
+    """C1 loading by IAST over that by eq. (39), 95-5 mixture at ``P_total``, and the nC4 occupancy by IAST."""
+    p = np.array([0.95, 0.05]) * P_total
+    isos = [C1, nc4]
+    T = IAST(isos).forward(p)[0]
+    L = membrane(isos, iso_model="langmuir").load(p)[0]
+    return float(T[0] / L[0]), float(T[1] / nc4.Th_sat)
+
+
+def gap_pressure(factor=10.0, nc4=NC4):
+    """Total pressure (Pa) of the 95-5 mixture at which that ratio reaches ``factor``."""
+    return 10 ** brentq(lambda q: langmuir_c1_gap(10 ** q, nc4)[0] - factor, 5, 8, xtol=1e-12)
+
+
+GAP_FEED, OCC_NC4 = langmuir_c1_gap(1e5)
+GAP10 = gap_pressure()
+print("\n   At constant composition eq. (39) with the capacities of Table 1 gives too little methane:")
+print(f"   {GAP_FEED:.1f} times too little at the 95-5 feed of 100 kPa, 10 times too little at {GAP10 / 1e6:.1f} MPa.")
+print(f"   Butane holds {100 * OCC_NC4:.0f} % of its capacity at that feed (IAST).")
+
 # %% [markdown]
 # **Zeolite 4A goes the other way.** Section 4.4 compares both implementations
 # against Habgood's measured N₂/CH₄ uptake in 4A and finds that the M–S model with
@@ -1797,7 +1821,7 @@ print(f"       Table 1 affinities), eq. (39) with the site-A affinities gives {D
 print("       loading of IAST at 95 + 5 kPa.")
 
 # %%
-print("2. [Gamma] and [B], each by two routes that share no code\n")
+print("2. [Gamma] and [B], each by two routes\n")
 TS_V = np.array([C1.Th_sat, NC4.Th_sat])
 states = mix.forward(np.logspace(1, 6.5, 12)[:, None] * Y)
 G_nu = gamma_numerical(mix, states, TS_V)
@@ -2104,6 +2128,60 @@ print("  sign of eq. (25), the nu_zz + nu_zz denominator of eq. (23c), and")
 print("  nu_str printed twice in the CH4 jump-frequency sentence. None of the")
 print("  three touches anything computed here.")
 
+# %%
+# The three uses of Membrane that the Reuse section describes, each against a known answer.
+class Crystallite(Membrane):
+    """Sphere: symmetry at r = 0 (the first face), equilibrium with the gas ``pd`` at the second face."""
+
+    def _build_operators(self, nu):
+        super()._build_operators(nu)
+        bc = ({"a": 1.0, "b": 0.0, "d": 0.0},             # r = 0:  dTheta/dr = 0
+              {"a": 0.0, "b": 1.0, "d": 1.0})             # r = R:  Theta = Theta_eq(pd)
+        self.grad, self.grad_bc_in, self.grad_bc_out = construct_grad(
+            self.shape, self.z_f, self.z_c, bc, axis=0, shapes_d=((1, self.n), (1, self.n)))
+
+
+class FickMembrane(Membrane):
+    """Constant Fick matrix, linear partition."""
+
+    D_F, K_P = np.array([[1.0, 0.3], [0.2, 0.5]]), np.array([1e-3, 2e-3])
+
+    def load(self, p):
+        return np.atleast_2d(p) * self.K_P
+
+    def _M(self, Th, Th0, Thd):
+        return construct_coefficient_matrix(np.repeat(self.D_F[None], self.n_z + 1, 0),
+                                            shape=self._face_shapes, format="csr")
+
+
+henry, gas, tau = DSL(1e-4, 10.0), np.array([1.0]), [0.01, 0.05, 0.1, 0.3]
+ball = Crystallite([henry], [10.0], [1.0], n_z=80, nu=2)
+shells = np.diff(ball.z_f ** 3)
+uptake = [float(shells @ T_[:, 0]) / float(henry.theta(1.0)) for _, T_, _ in ball.transient(
+    gas, tau, pd=gas, dt_frac=0.02, dt0=1e-7, Th_start=np.full((80, 1), 1e-9))]
+exact = [1 - 6 / np.pi ** 2 * sum(np.exp(-(k * np.pi) ** 2 * t_) / k ** 2 for k in range(1, 400)) for t_ in tau]
+print("uptake of a sphere, Henry range, D t/R^2 = 0.01, 0.05, 0.1, 0.3")
+print("   Crystallite " + " ".join(f"{u_:.3f}" for u_ in uptake) + "    series " + " ".join(f"{u_:.3f}" for u_ in exact))
+assert np.max(np.abs(np.array(uptake) - exact)) < 0.004
+
+fick_p = np.array([2e4, 1e4])                              # both species 20 at the feed face
+fick_exact = FickMembrane.D_F @ (fick_p * FickMembrane.K_P)
+wide, tight = (FickMembrane([C1, NC4], [cap] * 2, [1.0, 1.0], n_z=20) for cap in (1e9, 10.0))
+J_wide, J_tight = (m_.transient(fick_p, [50.0])[-1][2].mean(0) for m_ in (wide, tight))
+print(f"Fick matrix, exact fluxes {fick_exact.round(1)}: Th_sat = 1e9 gives {J_wide.round(1)}, Th_sat = 10 gives {J_tight.round(1)}")
+print(f"   (steps held below saturation: {wide.guard_accepted} and {'more than 0' if tight.guard_accepted else 0})")
+assert np.allclose(J_wide, fick_exact, rtol=1e-3) and np.allclose(wide.steady(fick_p)[1], fick_exact, rtol=1e-6)
+assert not np.allclose(J_tight, fick_exact, rtol=0.1) and tight.guard_accepted > 0
+
+print("two species of equal mobility in equimolar counter-diffusion, single-site Langmuir: flux without exchange over flux with it")
+twin = DSL(1e-4, 10.0)
+for bP in (0.1, 1.0, 9.0):
+    up, down = np.array([bP, bP * 1e-4]) / 1e-4, np.array([bP * 1e-4, bP]) / 1e-4
+    Jv, Ji = (Membrane([twin, twin], [10, 10], [1, 1], n_z=40, Dij=mode).steady(up, pd=down)[1].mean(0)[0]
+              for mode in ("vignes", "inf"))
+    print(f"   occupancy {bP / (1 + bP):.2f}: {Ji / Jv:.2f}")
+    assert abs(Ji / Jv - (1 + bP / (1 + bP))) < 0.01
+
 # %% [markdown]
 # ### Claims
 #
@@ -2259,6 +2337,9 @@ C.value("hex_3MP_DMB_ternary", SP_TERN, rtol=1e-4)
 C.value("langmuir_SP_mean", LANG_MEAN, rtol=1e-4)
 C.value("langmuir_SP_955_equal_capacities", LANG[0], rtol=1e-4)
 C.value("langmuir_SP_955_table1_capacities", LANG_TABLE1, rtol=1e-4)
+C.value("langmuir_C1_gap_feed", GAP_FEED, rtol=1e-6)
+C.value("langmuir_C1_gap10_MPa", GAP10 / 1e6, rtol=1e-6)
+C.value("nC4_occupancy_feed", OCC_NC4, rtol=1e-6)
 C.value("langmuir_SP_over_printed", LANG_MEAN / PRINTED["mix_SP_langmuir"], rtol=1e-4)
 C.value("langmuir_composition_spread", LANG_SPREAD, rtol=1e-4)
 C.value("iast_composition_spread", IAST_SPREAD, rtol=1e-4)
@@ -2533,6 +2614,11 @@ row = "Langmuir counterfactual with the Table 1 capacities (unequal)"
 brk(row, "langmuir_capacity_independence", langmuir_capacity_check(C1.Th_sat, NC4.Th_sat)[2])
 row = "Langmuir with equal capacities in place of Table 1's"
 brk(row, "langmuir_SP_955_table1_capacities", LANG[0])
+row = "nC4 first-site capacity read as C1's, 11"
+bad_cap = DSL(NC4.bA, C1.tA, NC4.bB, NC4.tB)
+for k, v in zip(("langmuir_C1_gap_feed", "nC4_occupancy_feed"), langmuir_c1_gap(1e5, bad_cap)):
+    brk(row, k, v)
+brk(row, "langmuir_C1_gap10_MPa", gap_pressure(nc4=bad_cap) / 1e6)
 row = "counterfactual run with the Table 1 isotherms through IAST"
 brk(row, "langmuir_composition_spread", IAST_SPREAD)
 row = "exchange coefficients removed (eq. 47) in the composition sweep"
@@ -2667,8 +2753,9 @@ print("    2200 lands on the same value whatever it was read as. The C1 b_A row 
 # words the distinction deserves.** Krishna & Baur state four measured
 # selectivities in running text and compare against them qualitatively. Put on one
 # axis, the model with finite exchange coefficients is 1.28× Bakker's 95–5
-# measurement and **3.4× the 50–50 one**, which the review quotes in the following
-# sentence and does not comment on. The infinite-exchange model is 31× and 11× too
+# measurement and **3.4× the 50–50 one**. The review prints the 60 beside its own 202, shows
+# Bakker's data beside both models in its Fig. 26, and concludes that the exchange
+# "occurs at a finite rate". The infinite-exchange model is 31× and 11× too
 # *low*. Both measurements lie between the two models, nearer the finite-exchange
 # one on a log axis (0.93 and 0.66 of the way from the infinite-exchange model), so
 # at the review's diffusivity ratio of 0.01, which it states without a source, the
@@ -2732,10 +2819,10 @@ print("    2200 lands on the same value whatever it was read as. The C1 b_A row 
 # to the hexane thresholds: "$\Theta_{\rm mix}>4$ above 1 kPa" is true but loose by
 # 6.4×, and "$S_P>10$ above 2 kPa" crosses at 2.5 kPa.
 #
-# **5. Every check on the coupled machinery has an independent second route, and
-# the identities are labelled instead of scored.** $[\Gamma]$ is obtained by
+# **5. The coupled machinery is checked by second routes, and the identities are
+# labelled instead of scored.** $[\Gamma]$ is obtained by
 # implicit differentiation of eqs. (62)–(65) and checked against central
-# differences of the IAST inverse map; $[B]$ is assembled from eq. (44) and also
+# differences of the IAST inverse map (which uses the same IAST solve); $[B]$ is assembled from eq. (44) and also
 # never assembled at all, the friction system of eq. (42) being solved matrix-free
 # by GMRES. The surface potential is checked against adaptive quadrature, which
 # never sees the closed form. The steady solve is `pymrm.newton` with monotone
@@ -2795,16 +2882,29 @@ print("    2200 lands on the same value whatever it was read as. The C1 b_A row 
 # differentiation of the IAST constraint gives every element in closed form from
 # **one** solve, and the numerical route (`gamma_numerical`) is kept as the check.
 #
-# **`Membrane` is a general $n$-component coupled-diffusion slab.** The only
-# zeolite-specific parts are `B_matrix` (the friction model) and the isotherm
-# (`load` and `gamma`). Replace $[B]^{-1}[\Gamma]$ in `Membrane._M` with an
-# ordinary Fick matrix and it is a multicomponent membrane. Its geometry is the
-# `nu` of `construct_div` in `_build_operators`, but a crystallite (`nu=2`) also
-# needs a symmetry condition at $r=0$ in place of the downstream Dirichlet face,
-# a change to the boundary dictionaries there, not only to `nu`. The steady
-# solve raises when it does not converge; a hard case can use
-# `steady(..., force_continuation=True)` to march the feed pressure up with
-# `pymrm.continuation`.
+# **`Membrane` is a general $n$-component coupled-diffusion slab for species with a
+# saturation capacity.** The zeolite-specific parts are `B_matrix` (the friction
+# model), the isotherm (`load` and `gamma`) and the limit on the occupancy: `steady`
+# refuses states with $\sum_i\Theta_i/\Theta_{i,\mathrm{sat}}\ge1$ and `transient`
+# scales them back. For an ordinary Fick matrix, return it from `Membrane._M` as the
+# whole face matrix, let `load` return the concentrations at the two faces, and set
+# `Th_sat` far above every concentration. **With a smaller `Th_sat`, `transient` gives
+# wrong fluxes without an error**; `guard_accepted` above 0 shows it (a concentration
+# of zero also raises it). `FickMembrane` in the cell before the claims does this.
+#
+# Its geometry is the `nu` of `construct_div` in `_build_operators`. A crystallite
+# (`nu=2`) needs three more changes, made in `Crystallite` in the same cell. The
+# centre $r=0$ is the first face, so the symmetry condition
+# `{"a": 1, "b": 0, "d": 0}` replaces the first (upstream) boundary dictionary
+# there. The crystal surface is then the second face, so the gas pressures go in as
+# `pd`. `transient` starts in equilibrium with `pd`, so an uptake calculation also
+# needs its own start loading, `Th_start`, which must be positive. `p0` must still be
+# given and be positive, but has no effect.
+#
+# `steady` goes over to `pymrm.continuation` in the feed pressure by itself when the
+# direct solve does not converge, and it raises when that fails too. The
+# continuation shortens its own steps, so more pressures (`n_cont`) add little, and
+# `force_continuation=True` only leaves out the direct solve.
 #
 # **When the coupling matters, and when it does not.** If both isotherms are
 # single-site Langmuir with equal saturation capacities, the multicomponent Langmuir
@@ -2812,16 +2912,30 @@ print("    2200 lands on the same value whatever it was read as. The C1 b_A row 
 # capacities alone are not enough: with two dual-site isotherms of equal capacity the
 # multicomponent Langmuir with the site-A affinities gives 2.4 times the methane
 # loading of IAST at 95 + 5 kPa, so use IAST for dual-site isotherms. If the capacities differ (19 against 10 here)
-# the Langmuir is wrong by more than an order of magnitude at high loading and the
-# error is *qualitative*: no Langmuir isotherm can produce, at fixed
+# the Langmuir with the site-A affinities gives, for the 95–5 mixture, 1.8 times too little
+# methane at 100 kPa and more than 10 times too little above 4.0 MPa (sooner with more
+# butane), and the
+# error is also *qualitative*: no Langmuir isotherm can produce, at fixed
 # composition, a component loading that falls as the pressure rises. That fall is what separates the hexane isomers. It
 # does not make the methane–butane membrane selective: there the butane loading
 # falls only far above the feed pressure, and IAST gives a lower selectivity than
 # the Langmuir.
 #
-# If your sorbates have similar mobilities the exchange
-# coefficients barely matter; the further apart they are the more they do, and at
-# a hundredfold ratio they are worth a factor of about 40 in selectivity.
+# **How much the exchange coefficients matter** follows from eq. (44): in the balance
+# of species $i$ the exchange adds $\theta_j\eth_i/\eth_{ij}$ to 1. This term is
+# large for a fast species among a slow one that fills the pores. It acts on the
+# difference in velocity: two species that move together do not feel it. Here butane is a
+# hundred times slower and holds 88 % of its capacity at the 95–5 feed, and the
+# exchange is worth a factor of about 40 in selectivity. At low loading the term is
+# small for similar mobilities, but not for a ratio of 100: with the slow species at
+# 5 % occupancy and hardly any of the fast one it comes near 5.
+#
+# Similar mobilities are no reason to leave it out. With equal mobilities and
+# eq. (43) it lowers the flux in self-diffusion and in equimolar counter-diffusion by
+# the factor $1+\theta$, at most 2 (eq. (55), and the cell before the claims). Of two
+# unequal opposite fluxes it lowers the smaller one by more. The review needs it for
+# CH₄/CF₄ in FAU, where the zero-loading diffusivities differ by less than a factor
+# of 2.
 #
 # **Which limit you are in cannot be read off the topology.** The review finds that
 # finite exchange coefficients are needed in MFI and also in FAU, a cage structure
@@ -2829,7 +2943,10 @@ print("    2200 lands on the same value whatever it was read as. The C1 b_A row 
 # Its conclusion 9 says that guidelines for deciding in advance are still missing.
 # In MFI use finite coefficients: the review's kinetic Monte Carlo runs and the molecular
 # dynamics of Skoulidas et al. (2003, CH₄/CF₄) both contradict the infinite limit there.
-# For another host run both (`Dij="vignes"` and `"inf"`) and report the spread. Add
+# For another host run both (`Dij="vignes"` and `"inf"`) and report the spread. The two
+# values are not bounds: an exchange coefficient below that of eq. (43) gives more
+# friction than either. Skoulidas et al. find for methane in MFI at 298 K, by
+# molecular dynamics, a self-exchange coefficient of $0.52\,e^{-1.2\theta}$ times $\eth_i$ (their eq. (19) and Table 2). Add
 # `"onsager"` when the saturation capacities differ. None of the three has the
 # self-exchange coefficients of Skoulidas et al., which `B_matrix` does not take.
 #
@@ -2865,7 +2982,9 @@ print("    2200 lands on the same value whatever it was read as. The C1 b_A row 
 # the dataset sidecar and neither was opened. So is **Cavalcante & Ruthven
 # (1995)**, which is not the origin of any measured row but *is* the origin of the
 # one diffusivity ratio the whole hexane result turns on; the review states the
-# ratio and the attribution, and nothing here checks either.
+# ratio and the attribution, and the article was not opened. Funke's pure components
+# do not support the ratio: with these isotherms their selectivity of 1.3 needs 0.88
+# instead of 5.
 #
 # The catalogue's other named reference for this case, "Krishna & van den Broeke
 # (1995)", is not the source of this page: that paper is van den Broeke & Krishna,
@@ -2916,7 +3035,8 @@ for lit, name in [
     ("11.7 %", "peak_time_shortfall_at_finest_dt"), ("6.4 %", "delta_shift_at_finest_dt"),
     ("1652", "langmuir_SP_955_equal_capacities"), ("870", "langmuir_SP_955_table1_capacities"),
     ("341", "SP_955_reciprocal"), ("151", "SP_5050_reciprocal"), ("24.1", "SP_funke_reciprocal"),
-    ("2.4", "dual_site_equal_capacity_C1_gap"),
+    ("2.4", "dual_site_equal_capacity_C1_gap"), ("1.8", "langmuir_C1_gap_feed"),
+    ("4.0", "langmuir_C1_gap10_MPa"), ("88 %", "nC4_occupancy_feed"), ("1.3", "measured_funke_pure"),
 ]:
     claims.says(lit, name)
 

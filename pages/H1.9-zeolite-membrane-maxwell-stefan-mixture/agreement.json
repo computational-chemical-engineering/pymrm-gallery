@@ -5,7 +5,7 @@
     "pymrm": "3.4.1",
     "numpy": "2.5.4",
     "scipy": "1.18.1",
-    "openblas_coretype": "default",
+    "openblas_coretype": "Haswell",
     "threads": "1"
   },
   "metrics": {
@@ -697,6 +697,21 @@
       "value": 869.6267408781783,
       "rtol": 0.0001
     },
+    "langmuir_C1_gap_feed": {
+      "kind": "value",
+      "value": 1.8372614780994956,
+      "rtol": 1e-06
+    },
+    "langmuir_C1_gap10_MPa": {
+      "kind": "value",
+      "value": 3.9984051291486797,
+      "rtol": 1e-06
+    },
+    "nC4_occupancy_feed": {
+      "kind": "value",
+      "value": 0.8829273785306689,
+      "rtol": 1e-06
+    },
     "langmuir_SP_over_printed": {
       "kind": "value",
       "value": 2.1029264372688257,
@@ -937,6 +952,7 @@
     ],
     "measured_funke_pure": [
       "1.3",
+      "1.3",
       "1.3"
     ],
     "a47_p0_C1_kPa": [
@@ -1171,6 +1187,15 @@
     ],
     "dual_site_equal_capacity_C1_gap": [
       "2.4"
+    ],
+    "langmuir_C1_gap_feed": [
+      "1.8"
+    ],
+    "langmuir_C1_gap10_MPa": [
+      "4.0"
+    ],
+    "nC4_occupancy_feed": [
+      "88 %"
     ],
     "worst_steady_target_rel_dev": [
       "0.74 %"
@@ -1704,6 +1729,15 @@
     ],
     "langmuir_SP_955_table1_capacities": [
       "Langmuir with equal capacities in place of Table 1's"
+    ],
+    "langmuir_C1_gap_feed": [
+      "nC4 first-site capacity read as C1's, 11"
+    ],
+    "nC4_occupancy_feed": [
+      "nC4 first-site capacity read as C1's, 11"
+    ],
+    "langmuir_C1_gap10_MPa": [
+      "nC4 first-site capacity read as C1's, 11"
     ],
     "langmuir_composition_spread": [
       "counterfactual run with the Table 1 isotherms through IAST"
