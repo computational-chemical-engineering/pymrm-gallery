@@ -17,7 +17,7 @@
 # %% [markdown]
 # ---
 # title: "The Robeson upper bound, revisited: where the 2008 line moved, and what \"primarily the front factor\" can mean"
-# description: "Robeson's 2008 upper bound, the line P = k alpha^n above which almost no homogeneous polymer membrane lies in a plot of selectivity against permeability, can be compared with his earlier one for nine gas pairs. Most of the rise sits in the front factor k, but the share depends on the selectivity at which it is read. The three helium pairs he calls significant come out on top by the selectivity gain at fixed permeability, a test that does not single out one measure. For H2/CO2 the two lines cross, as his Fig. 10 shows, at alpha = 37.5 on the Table 12 constants, so above it the 2008 line is the lower one. The line is a dated reference drawn by eye, not a limit: 19 of the 117 data points he tabulates close to his lines, for eleven gas pairs, lie above them."
+# description: "Robeson's 2008 upper bound, the line P = k alpha^n above which almost no homogeneous polymer membrane lies in a plot of selectivity against permeability, can be compared with his earlier one for nine gas pairs. Between the two printed lines most of the rise in permeability sits in the front factor k, but the share depends on the selectivity at which it is read and on how the line is drawn. The three helium pairs he calls significant come out on top by the selectivity gain at fixed permeability, a test that does not single out one measure. For H2/CO2 the two lines cross, as his Fig. 10 shows, at alpha = 37.5 on the Table 12 constants, so above it the 2008 line is the lower one. The line is a dated reference drawn by eye, not a limit: 19 of the 117 data points he tabulates close to his lines, for eleven gas pairs, lie above them."
 # categories: [sec:H, tier:T0, data:tier2, phase:gas, kind:correlation]
 # date: 2026-08-08
 # ---
@@ -28,10 +28,13 @@
 #
 # **Robeson's 2008 upper bound, the line $P = k\alpha^n$ above which almost no
 # homogeneous polymer membrane lies in a plot of selectivity against permeability,
-# can be compared with his earlier one for nine gas pairs. Most of the rise sits in
-# the front factor $k$ (median share 0.98 at each pair's mean selectivity), but the
-# share depends on where it is read: for H2/CO2 it is 0.56 at one selectivity of
-# his own Table 13 and 1.39 at the pair's mean selectivity. The three helium pairs he calls
+# can be compared with his earlier one for nine gas pairs. Between the two
+# printed lines, most of the rise in permeability at fixed selectivity sits in the front
+# factor $k$ (median share 0.98 at the geometric mean of each pair's tabulated
+# selectivities), but the share depends on where it is read (for H2/CO2 it is 0.56 at one
+# selectivity of his own Table 13 and 1.39 at that mean) and on how the line is drawn (the
+# median is 0.43 when this page replaces his 2008 line by one that just covers his
+# tabulated points). The three helium pairs he calls
 # "significant" come out on top when the gain is measured in selectivity at fixed
 # permeability, a test that does not single out one measure. For H2/CO2 the two
 # lines cross, at $\alpha = 37.5$ on the Table 12 constants, so above that
@@ -39,8 +42,8 @@
 # by eye, not a limit: 19 of the 117 data points he tabulates close to his lines,
 # for eleven gas pairs, lie above them.**
 #
-# Every polymer membrane paper that plots selectivity against permeability draws
-# one diagonal line on it. That line is
+# Plots of selectivity against permeability for polymer membranes often carry a
+# diagonal line. That line is
 #
 # $$
 # P_i \;=\; k\,\alpha_{ij}^{\,n},
@@ -50,10 +53,10 @@
 # Robeson's empirical **upper bound**: for a given selectivity, a permeability
 # that virtually no homogeneous polymer film in the literature of the day
 # exceeded. In 1991 he drew it for
-# nine gas pairs. In 2008 he redrew it against seventeen more years of
-# literature and printed both sets of $(k,n)$ side by side, together with the
-# 2008 data points that set the new line, together with a Knudsen-transition
-# analysis computed from those same $(k,n)$.
+# nine gas pairs; the prior bounds of H2/CO2 and He/CO2 come from a 1994 paper. In 2008
+# he reviewed the data published since 1991, drew the line for eleven pairs and printed
+# the old and new $(k,n)$ in one table, together with the data points close to each new
+# line and a Knudsen-transition analysis computed from those same $(k,n)$.
 #
 # The paper's central testable claim is a **decomposition**: the bound moved,
 # and *"the shift observed is primarily due to a change in the front factor,
@@ -65,14 +68,16 @@
 # **meaningless until the reference is named**: two log–log lines with different
 # slopes pivot, so moving the reference moves the split.
 #
-# Four results, all from printed numbers:
+# Four results, from printed numbers and, in result 3, a few eye readings of Fig. 10:
 #
 # 1. **Nine, not thirteen.** H2/O2 and He/O2 have a prior bound and no present
 #    one; CO2/N2 and N2/CH4 have a present bound and no prior one. Any statement
-#    about "the shift" lives on nine pairs. Robeson's own Conclusions name
-#    exactly those nine.
-# 2. **The claim holds where the paper says it holds, and the size of a shift
-#    depends on what is held fixed.** Because $|n|$ varies by a factor of more than
+#    about "the shift" lives on nine pairs. Robeson's own Conclusions
+#    (p. 399) class the shift of exactly those nine.
+# 2. **For six of the nine pairs the two lines are near-parallel and the claim holds
+#    wherever it is read in the data. For H2/N2 the share of the front factor changes over the
+#    data, but it carries most of the shift everywhere there. For H2/CH4 and H2/CO2 the answer
+#    depends on the reference. The size of a shift depends on what is held fixed.** Because $|n|$ varies by a factor of more than
 #    7 across Table 12, the same $\Delta\log k$ buys very different amounts of
 #    separation. The **selectivity gain at fixed permeability** puts the paper's
 #    three *"significant"* pairs (He/CH4, He/CO2, He/H2) on top. $\Delta\log k$
@@ -87,15 +92,18 @@
 #    end"*, and adds that the few points at low permeability *"may have skewed the
 #    slope"*. This page puts a number on it: $\alpha^\star = 37$ from Table 12,
 #    and 17.9 when this page's covering line (V3) replaces the printed 2008 line,
-#    a wide range because the bounds are drawn by eye. Above $\alpha^\star$ the
+#    a wide range, because the two slopes differ little and a small change in either line
+#    moves the crossing far. Above $\alpha^\star$ the
 #    2008 "upper bound" lies *below* the 1994 one. Fig. 10 plots at least 4 films
 #    above $\alpha^\star = 37$ (eye readings, listed in Result 2); Table 10 lists
 #    one of them.
 # 4. **19 of the 117 points the paper tables as "close to the present empirical
 #    upper bound" lie above it** (16 whatever the rounding of the printed $P$ and
-#    $\alpha$), by up to a factor 3.5 in permeability. That is
-#    not an error: the line is drawn *"by eye"*, as the paper says. It is what
-#    "by eye" amounts to, measured.
+#    $\alpha$), by up to a factor 3.5 in permeability. That does
+#    not contradict the paper: it draws the line *"by eye"* and says that *"virtually all"*
+#    points, not all, lie below it. The excursions mix the position of a hand-drawn line with
+#    errors in the data, and this page does not separate the two. The paper itself doubts
+#    two of these points, one for O2/N2 (p. 392) and one for N2/CH4 (p. 395).
 #
 # The page is a **correlation audit**, not a reactor model. There is no PDE, no
 # grid and no pymrm operator in it, and the *What pymrm adds* section says so
@@ -2376,8 +2384,8 @@ for lab, _ in ROWS:
 #   lies inside the tabulated range of 5 of the nine pairs.
 # - It shows that $\Delta\log k$, the quantity the abstract highlights, does
 #   **not** put the paper's three "significant" pairs on top, and that the
-#   selectivity gain at fixed permeability does at every evaluation point inside
-#   the range all nine pairs share, with a third-to-fourth margin of 0.011 to
+#   selectivity gain at fixed permeability does at all seven evaluation points
+#   tried, three common ones and four of each pair's own, with a third-to-fourth margin of 0.011 to
 #   0.111 decades. It does not reproduce the rest: H2/CO2, the only pair the
 #   Conclusions call "minor", comes between place 4 and place 9 of the nine. The distance between
 #   the lines at right angles in the log-log plot (equal scales on both axes) gives the same top three
@@ -2386,7 +2394,7 @@ for lab, _ in ROWS:
 # - It puts a number on the crossing that Robeson's Fig. 10 draws for H2/CO2, and
 #   shows how far that number moves (37.47 to 17.9) when the 2008 line is drawn
 #   as a covering line.
-# - It measures what *"by eye"* costs: 19 of 117 points above the line,
+# - It counts the tabulated points above the line drawn *"by eye"*: 19 of 117,
 #   16 whatever the rounding. At
 #   each pair's $\alpha_{gm}$ the tightest covering line through the same
 #   points sits above the printed one for 7 pairs and below it for 4; that
@@ -2425,14 +2433,21 @@ for lab, _ in ROWS:
 # **4**, 947, 2015, doi:`10.1021/acsmacrolett.5b00512`; Comesaña-Gándara et al.,
 # *Energy Environ. Sci.* **12**, 2733, 2019, doi:`10.1039/c9ee01384a`; neither was
 # consulted here). Judge a new material against the latest line for its gas pair.
+# The line does not go on without end: the paper says that at high permeability the
+# transport changes to Knudsen diffusion (p. 396), and Tables 13a and 13b estimate where.
+# The lowest estimate is about 16 000 barrer, for CO2/N2. Each pair has two estimates, one per table,
+# which can lie far apart. Near or above the lower one for your pair, $r$ says little. For H2/CO2 above a selectivity of about 37 the 1994 line is the
+# higher one, so compare with both there: $r>1$ against the 2008 line then does not
+# by itself mean above the 1994 line.
 # Take the 2008 $(k,n)$ from the `present` block of the Table 12 dataset, and note
 # that only eleven pairs have one.
 #
 # **Four cautions, in order of how often they bite.**
 #
-# 1. **Nine, not thirteen.** If you are comparing 1991 with 2008, H2/O2 and
-#    He/O2 have no 2008 bound and CO2/N2 and N2/CH4 have no 1991 one. Comparing
-#    them is comparing against `NA`.
+# 1. **Nine, not thirteen, and two of the nine are from 1994.** H2/O2 and He/O2 have a
+#    prior bound and no 2008 one; CO2/N2 and N2/CH4 have a 2008 bound and no prior one.
+#    Comparing them is comparing against `NA`. The prior bounds of H2/CO2 and He/CO2 come
+#    from the 1994 paper, so only seven pairs compare 1991 with 2008.
 # 2. **Never quote a front-factor share without its reference selectivity.**
 #    $\Delta\log k$ is the shift at $\alpha=1$, a selectivity with no special
 #    standing in the data. On this page's own numbers the share of the He/H2 shift carried
@@ -2465,9 +2480,10 @@ for lab, _ in ROWS:
 #
 # **Datasets** are reusable as they stand: `robeson-2008-table12-upper-bounds`
 # is the canonical $(k,n)$ table, and `robeson-2008-near-bound-points` is 117
-# literature points with the compiler's citation on every row. Both carry the
-# caveats above in their sidecars; read them before loading, per the gallery's
-# cross-page rule.
+# literature points with the compiler's citation on every row. Their
+# sidecars say which cells are `NA`, which rows the paper itself doubts and what was not
+# checked. They do not carry cautions 2 to 4 above, nor the note that later lines exist.
+# Read both the sidecars and this section before loading, per the gallery's cross-page rule.
 
 # %%
 # Every number in the prose above, in README.md and in meta.yaml, checked against its claim.

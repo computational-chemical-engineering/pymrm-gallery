@@ -105,7 +105,7 @@ data:
 fit_or_test: >
   NEITHER. Robeson's (k, n) are not a fit: p. 391 states the line is "determined empirically
   ('by eye')". So nothing on this page is a goodness-of-fit statement, and the tabulated points
-  that lie above the line are not fit residuals; they are what "by eye" amounts to. Three labels
+  that lie above the line are not fit residuals; they mix the position of a line drawn by eye with errors in the data. Three labels
   are used throughout: (a) TRANSCRIPTION, Tables 1-13 as printed; (b) INTERNAL CONSISTENCY, V1
   (Tables 13a/13b from Table 12) and V2 (the printed prior/present pairs of Table 13), which test
   this page's arithmetic and transcription and cannot test Robeson's; (c) SEPARATE ESTIMATE,
