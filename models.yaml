@@ -2775,9 +2775,10 @@ models:
     slug: yagi-kunii-effective-conductivity
     title: Yagi–Kunii effective thermal conductivity
     description: >
-      The stagnant packed-bed conductivity as a sum of five mechanisms (solid
-      conduction, the contact film, two radiation paths and lateral mixing), and a
-      recomputation of the paper's Table 3 that shows which of them that table can test.
+      The stagnant packed-bed conductivity from four mechanisms (conduction through the
+      solid, the gas film and radiation at the contacts, and radiation from void to void),
+      the lateral mixing that flow adds, and a recomputation of the paper's Table 3 that
+      shows which of the four that table can test.
     section: A
     status: published
     tier: T0
