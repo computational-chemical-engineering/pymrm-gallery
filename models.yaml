@@ -10959,7 +10959,8 @@ models:
       substrate concentration by at most about eps c_A0, with
       eps = C_E0/(c_A0 + K_M) the parameter of Segel and Slemrod (1989), and most in
       the first moments, while the complex forms. To tell rho = 1e4 from 1e-4 with 25
-      samples in 18 min at a resolution of 5e-4 cmol/L, eps must be
+      samples in 18 min from c_A0 = 0.978 cmol/L, with the r_m and K_M given below and a
+      resolution of 5e-4 cmol/L, eps must be
       7.0e-3 <!-- claim: eps_star_comp_CE0_known --> when C_E0 is known and
       5.798e-2 <!-- claim: eps_star_discrimination_with_compensation --> when it is not. The
       seven-point batch table of Rawlings & Ekerdt Exercise 9.15 gives
@@ -11041,9 +11042,10 @@ models:
         native: the reciprocal plot's axes "1/(-r_A) versus 1/C_A", which
         corroborates the second printed defect; and his statement that the method
         that fits C_A versus tau "is direct, is less prone to fiddling, and is more
-        reliable". On the one table the reciprocal construction returns K_M
+        reliable". On the one table the reciprocal construction, with
+        rates between neighbouring samples at their mean concentration, returns K_M
         -46.7 % <!-- claim: lb_KM_bias_vs_nls --> and r_m -34.1 % <!-- claim: lb_rm_bias_vs_nls --> off
-        the page's nonlinear fit; the differencing alone moves K_M by
+        the page's nonlinear fit; these rates alone move K_M by
         14.0 % <!-- claim: lb_KM_bias_finite_difference_only --> upward.
     data:
       tier: 2
