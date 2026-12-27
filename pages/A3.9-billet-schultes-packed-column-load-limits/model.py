@@ -752,6 +752,7 @@ class Panel:
         r = np.log(z / self.y)
         return dict(rms=float(np.mean(r[up] ** 2) ** 0.5), low=float(np.mean(r[self.low] ** 2) ** 0.5),
                     peak=float(z[up].max() / self.y[up].max()), d80=float(np.abs(z / self.y - 1)[near].max()),
+                    at80=float(self.curve(np.array([0.8 * self.F_Fl]), q, c15, **kw)[0] / np.interp(0.8 * self.F_Fl, self.F, self.y) - 1),
                     n=int(up.sum()))
 
     def window_ratio(self, end, q, c15, **kw):
@@ -831,6 +832,7 @@ def study_fig3(cfg, ctx):
     out["c15_peak_min"] = min(d["printed"]["peak"] for d in P)
     out["c16_min"], out["c16_max"] = min(d["best"] for d in P), max(d["best"] for d in P)
     out["c18_dev"] = max(d["printed"]["d80"] for d in P)
+    out.update({f"c18_at80_{k}": out["panels"][k]["printed"]["at80"] for k in "abc"})
     return out
 
 
