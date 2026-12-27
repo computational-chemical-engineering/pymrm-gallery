@@ -4044,7 +4044,7 @@ models:
       container: "5th Symposium (International) on Combustion, 231–244"
       doi: 10.1016/s0082-0784(55)80033-1
     data: {tier: 6, method: analytical, status: complete}
-    related: [B3.2, B3.3, I1.8, B1.1, J3.31, B3.14]
+    related: [B3.2, B3.3, I1.8, B1.1, J3.31, B3.14, J1.22]
 
   # ---------------------------------------------------------------- section C
   - id: B3.3
@@ -8637,7 +8637,7 @@ models:
       renders eq. (37)'s coefficient a factor ten too large, which would reverse the
       paper's conclusion; it is carried as a break row.
     page: pages/J1.1-langmuir-isotherm/
-    related: [J1.3, J1.5, C1.1, A2.1, J1.18]
+    related: [J1.3, J1.5, C1.1, A2.1, J1.18, J1.22]
 
   - id: J1.3
     slug: bet-multimolecular-adsorption
@@ -8841,7 +8841,7 @@ models:
       year: 1955
       container: "Transactions of the Faraday Society 51 1540–1551"
       doi: 10.1039/tf9555101540
-    related: [J1.7, J1.10, J1.1, B1.1, D1.4, J1.26, J1.16, J1.18, J1.8, I1.22, J1.21]
+    related: [J1.7, J1.10, J1.1, B1.1, D1.4, J1.26, J1.16, J1.18, J1.8, I1.22, J1.21, J1.22]
 
   - id: J1.7
     slug: rosen-solid-diffusion-breakthrough
@@ -8866,7 +8866,7 @@ models:
       container: "Journal of Chemical Physics 20(3) 387-394"
       doi: 10.1063/1.1700431
     data: {tier: 6, method: table, status: complete}
-    related: [J1.5, J1.6, J1.8, J3.48]
+    related: [J1.5, J1.6, J1.8, J3.48, J1.22]
 
   - id: J1.8
     slug: grm-labelled-protein-breakthrough
@@ -8904,7 +8904,7 @@ models:
     note: >
       The unit of the film coefficient is not printed; metres per second reproduces Fig. 3, centimetres or millimetres per second do not.
       Eqs. 12 and 13 print dc/dr^2 for dc/dr. Column length, porosity, flow, dispersion and film are called hypothetical by the paper.
-    related: [J1.5, J1.7, J1.9, J1.10, J1.19]
+    related: [J1.5, J1.7, J1.9, J1.10, J1.19, J1.22]
 
   - id: J1.9
     slug: rhee-multicomponent-chromatography
@@ -9287,7 +9287,7 @@ models:
         container: "Ion-Exchange Displacement Chromatography of Proteins: Dextran Based Polyelectrolytes As High Affinity Displacers, J. Chromatogr., in press (1992)"
         note: "Not on disk; the experiment of Fig. 6 is theirs, digitised second hand from Brooks and Cramer (1992)."
     data: {tier: 4, method: digitised, status: complete}
-    related: [J1.9, J1.13, J1.5, J1.4, J1.1, J1.7, J1.8]
+    related: [J1.9, J1.13, J1.5, J1.4, J1.1, J1.7, J1.8, J1.22]
 
   - id: J1.21
     slug: casas-co2-h2-wall-heat
@@ -9374,7 +9374,8 @@ models:
       prints a simpler rival for the same deficit beside it, and keeps the apparent diffusivity, whose
       sign depends on a reading of a misprinted correlation, apart from the capacity statement.
     section: J
-    status: planned
+    status: published
+    page: pages/J1.22-protein-a-dbc-shortcut/
     tier: T2
     priority: P1
     structures: [S4, S5, S8, S12]
