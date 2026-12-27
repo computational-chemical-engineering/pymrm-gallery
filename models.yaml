@@ -1539,8 +1539,8 @@ models:
     phases:
       - liquid
     predicts:
-      - the lower bound on exit concentration for a given RTD (complete segregation)
-      - the upper bound on exit concentration for a given RTD (maximum mixedness)
+      - the exit concentration under complete segregation for a given RTD (the lower limit above order one, the upper limit below it)
+      - the exit concentration under maximum mixedness for a given RTD (the upper limit above order one, the lower limit below it)
       - conversion for n stirred tanks in series, each internally segregated
       - conversion for n stirred tanks in series, each ideally mixed
       - Danckwerts' degree of segregation J for each of those four states of mixing
@@ -1601,8 +1601,8 @@ models:
       and four as exact rationals. The eighth, maximum mixedness with
       a three-tank RTD, computes to 0.080296 <!-- claim: J_mm_3tank_computed --> against the printed 0.0831. The two-tank
       companion meets its closed form (2e E1(1) - 1)/7 and Appendix I's variance
-      identity closes, so the printed value is probably a slip, but the page does not
-      adjust either number.
+      identity closes. The cause is not established, and the page does not adjust either
+      number.
 
       THE DEVIATION OF ZWIETERING'S STEPWISE INTEGRATION is measured. Every
       algebraic row in both tables is inside one unit of his last decimal (0.001),
@@ -1621,7 +1621,7 @@ models:
       0.85 <!-- claim: bracket_mu_max --> of the band, and the closest either comes to an edge is
       0.15 <!-- claim: bracket_min_margin_of_interior --> of the bracket width, so a
       maximum-mixedness solve wrong by more than that in the wrong direction would put one
-      of them outside. Whether a real vessel can reach either edge is not tested. For
+      of them outside. Whether a real vessel with one of these two RTDs can reach either edge is not tested. For
       power-law rates the bracket closes at reaction order one (to below
       1e-12 <!-- claim: limit_first_order_bracket_width -->; the two routes share the RTD functions,
       so the anchor is the exact closed-form value, not route independence) and in the

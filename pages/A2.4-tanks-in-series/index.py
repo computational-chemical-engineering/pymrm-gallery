@@ -90,7 +90,7 @@ claims = Claims(PAGE.split("-")[0])
 # %% [markdown]
 # ## Background
 #
-# Four gallery pages already end at a residence-time distribution.
+# Four gallery pages treat axial dispersion, one way to describe the spread in residence times.
 # [`A2.1`](../A2.1-danckwerts-boundary-conditions/) settles what boundary
 # conditions the axial-dispersion model needs,
 # [`A2.3`](../A2.3-taylor-aris-dispersion/) derives a dispersion coefficient,
