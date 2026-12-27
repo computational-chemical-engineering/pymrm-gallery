@@ -88,7 +88,7 @@ agreement: >
   thermodynamic driving force; the paper states that it assumes an ideal electrolyte), and after 1627 <!-- claim: n2_tdep_app_troom --> s, more than 20 <!-- claim: n3_tdep_min_min --> minutes,
   with the apparent diffusion coefficient and the transport number with respect to the room that Nyman et al. measured (read from their Figs. 12 and 11; 1337 <!-- claim: n1_tdep_app --> s
   with the coefficient alone); and discharge capacity is more sensitive to the negative diffusivity than to the positive
-  diffusivity at all three tested rates.
+  diffusivity at all three tested rates, while the voltage during most of the discharge is more sensitive to the positive one.
 
 caveats: >
   Isothermal DFN with the printed OCP fits (the paper's simulations interpolate the measured OCV data, which the article does not print but says are available in the PyBaMM package; not used here); the depletion times use

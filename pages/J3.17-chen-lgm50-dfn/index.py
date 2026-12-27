@@ -17,7 +17,7 @@
 # %% [markdown]
 # ---
 # title: "DFN with a measured parameter set, LG M50 (Chen et al.): what the tuned parameters do"
-# description: "Solves the Doyle-Fuller-Newman model of Chen et al. (2020) for the LG M50 cell from its printed numbers: with the measured Bruggeman exponents put back the electrolyte is nearly depleted within five minutes at 1C, but only after more than twenty minutes with the diffusivity and transport number that its source (Nyman et al.) gives for a concentration gradient, and the negative-electrode diffusivity weighs more than the positive one at C/2, 1C and 1.5C."
+# description: "Solves the Doyle-Fuller-Newman model of Chen et al. (2020) for the LG M50 cell from its printed numbers: with the measured Bruggeman exponents put back the electrolyte is nearly depleted within five minutes at 1C, but only after more than twenty minutes with the diffusivity and transport number that its source (Nyman et al.) gives for a concentration gradient, and with the tuned values the discharged capacity depends more on the negative-electrode diffusivity than on the positive one at C/2, 1C and 1.5C, while the voltage during most of the discharge depends more on the positive one."
 # categories: [sec:J, struct:S8, struct:S10, struct:S3, tier:T1, data:tier2]
 # date: 2026-12-16
 # ---
@@ -30,16 +30,18 @@
 # eight of them, so that their battery model would follow measured discharges better; this page solves that model
 # (Doyle-Fuller-Newman, DFN: lithium moves through the electrolyte between the two electrodes and by diffusion inside
 # the electrode particles) from the printed numbers, to see what the changes do. **With the measured exponents for
-# transport through the pores put back and the other changes kept, the smallest salt concentration in the electrolyte of
-# the model as printed falls to 1 % of its initial value after 267 s of a discharge at 1C (5 A, about one hour), which
-# supports one of the paper's reasons for replacing them, that the electrolyte "depletes after a few minutes". With the
-# diffusion coefficient and the transport number that the paper's source for the electrolyte, Nyman et al. (2008), gives
-# for a concentration gradient it takes more than 20 minutes, still long before the end of the discharge.** The paper
-# assumes an ideal electrolyte and uses the coefficient that Nyman et al. define for the thermodynamic driving force;
-# the one for a concentration gradient is 2.1 times as large at 1 mol/dm³. The paper also calls lithium diffusion in the
-# negative electrode the more sensitive one, and in the model it is: the discharged capacity responds 15.6, 4.5 and 1.4
-# times more strongly to it than to diffusion in the positive electrode at C/2, 1C and 1.5C, each with the negative
-# diffusivity that the paper gives for that rate.
+# transport through the pores put back and the other changes kept, the smallest salt concentration in the electrolyte
+# of the model as printed falls to 1 % of its initial value after 267 s of a discharge at 1C (5 A, about one hour),
+# which supports one of the paper's reasons for replacing them, that the electrolyte "depletes after a few minutes".
+# With the diffusion coefficient and the transport number that the paper's source for the electrolyte, Nyman et al.
+# (2008), gives for a concentration gradient it takes more than 20 minutes, still less than half of the 59 minutes
+# that the discharge with the paper's tuned values lasts.** The paper assumes an ideal electrolyte and uses the
+# coefficient that Nyman et al. define for the thermodynamic driving force; the one for a concentration gradient is
+# 2.1 times as large at 1 mol/dm³. Where the paper matches the final voltage it calls lithium diffusion in the
+# negative electrode the more sensitive one. In the model this holds for the discharged capacity, and so for the
+# voltage after a complete rest, but not for the voltage during most of the discharge: the capacity responds 15.6, 4.5
+# and 1.4 times more strongly to it than to diffusion in the positive electrode at C/2, 1C and 1.5C, each with the
+# negative diffusivity that the paper gives for that rate.
 #
 # <!-- Page for the refreshed layout (docs/page-infrastructure.md): index.py is the source, index.ipynb its pair. -->
 
@@ -257,7 +259,9 @@ ce_hi = {k: float(NY[k]["run"]["model"].fields(NY[k]["run"]["y"])[0].max()) for 
 NY_RATIO = S.apparent_ratio(PT, C_NY, D_APP)                                                # apparent over eq. 23 at 1 mol/dm3
 NY_RANK = S.ranking_1c(PT, C_NY, D_APP, DSN["1C"])                                          # S_Dsn / S_Dsp at 1C with the apparent diffusivity
 lap("apparent electrolyte diffusivity")
-SENS = {(k, p): S.sensitivity(dict(PT, Dsn=DSN[k]), CRATE[k], p) for k in ("C2", "1C", "1p5C") for p in ("Dsn", "Dsp", "b")}
+PAIR = {(k, p): S.step_pair(dict(PT, Dsn=DSN[k]), CRATE[k], p) for k in ("C2", "1C", "1p5C") for p in ("Dsn", "Dsp", "b")}
+SENS = {kp: S.capacity_response(runs) for kp, runs in PAIR.items()}
+VRMS = {(k, p): S.voltage_response(PAIR[(k, p)], CRATE[k]) for k in CRATE for p in ("Dsn", "Dsp")}      # V per unit ln D
 lap("sensitivities (18 discharges)")
 LOW = S.lowrate(PT)
 lap("low-rate discharges")
@@ -446,13 +450,16 @@ diffusivity; the subsection "The electrolyte diffusivity behind the depletion ti
 
 # %%
 SR = {k: SENS[(k, "Dsn")] / SENS[(k, "Dsp")] for k in CRATE}
+VR = {k: VRMS[(k, "Dsp")] / VRMS[(k, "Dsn")] for k in CRATE}
 SB = {k: abs(SENS[(k, "b")]) / SENS[(k, "Dsn")] for k in CRATE}
 fig, ax = plt.subplots(figsize=(6.5, 3.4))
 w = 0.25
 for j, p in enumerate(("Dsn", "Dsp", "b")):
     ax.bar(np.arange(3) + (j - 1) * w, [abs(SENS[(k, p)]) for k in CRATE], w, label={"Dsn": "D_s,n", "Dsp": "D_s,p", "b": "|b| (all three)"}[p])
 ax.set_xticks(range(3), ["C/2", "1C", "1.5C"]); ax.set_ylabel("|dln Q / dln p|"); ax.legend(); plt.show()
-md(f"""$S_{{D_{{s,n}}}}/S_{{D_{{s,p}}}}$ = {SR['C2']:.1f} at C/2, {SR['1C']:.2f} at 1C and {SR['1p5C']:.2f} at 1.5C: the negative diffusivity weighs more at all three tested rates.
+md(f"""$S_{{D_{{s,n}}}}/S_{{D_{{s,p}}}}$ = {SR['C2']:.1f} at C/2, {SR['1C']:.2f} at 1C and {SR['1p5C']:.2f} at 1.5C: for the capacity the negative diffusivity weighs more at all three tested rates.
+For the voltage during the discharge it is the other way round. At equal times the voltage responds {VR['C2']:.1f}, {VR['1C']:.1f} and {VR['1p5C']:.1f} times more strongly to the positive diffusivity than to the negative one
+at C/2, 1C and 1.5C ({1e3 * VRMS[('1C', 'Dsp')]:.0f} against {1e3 * VRMS[('1C', 'Dsn')]:.0f} mV per unit of ln D at 1C; root mean square from 60 to 3300 s at 1C, and over the same share of the charge at the other rates). Only close to 2.5 V, where the capacity is decided, does the negative one weigh more.
 $|S_b|/S_{{D_{{s,n}}}}$ = {SB['C2']:.2f}, {SB['1C']:.2f}, {SB['1p5C']:.2f} for the common Bruggeman exponent: at 1.5C the magnitude of its capacity sensitivity is {SB['1p5C']:.2f} times that of the negative diffusivity.""")
 
 # %% [markdown]
@@ -667,6 +674,7 @@ claims.value("n7_app_over_dtilde_1M", NY_RATIO, rtol=0.03, note="apparent coeffi
 # ---- R4
 for k in CRATE:
     claims.value(f"k7_ratio_{k}", SR[k], rtol=0.03)
+    claims.value(f"k7_vratio_{k}", VR[k], rtol=0.03, note="response of the voltage at equal times to ln D_s,p over that to ln D_s,n (rms)")
     claims.value(f"k8_bratio_{k}", SB[k], rtol=0.03)
 claims.count("k7_neg_more_sensitive", [np.log(SR[k]) for k in CRATE], 0.0, min_margin=0.1, note="rates at which S_Dsn > S_Dsp")
 claims.count("k8_b_over_Dsn", [np.log(SB[k]) for k in CRATE], 0.0, min_margin=0.1, note="rates at which |S_b| > S_Dsn")
@@ -690,10 +698,11 @@ claims.value("k10_end_mV", pg_end, rtol=0.05, unit="mV")
 claims.bound("k10_paper_grid_dtcut", pg_dt, max=1e-3, basis="chosen", note="relative t_cut change within 1e-3")
 claims.bound("k11_order", float(np.ravel(LOW["orders"])[0]), min=0.95, max=1.05, basis="theory", note="the gap to the OCV path is O(I)")
 claims.bound("k11_limit_mV", abs(1e3 * LOW["limit"]), max=0.05, basis="theory", note="first-order Richardson of the gap to I = 0 (window 0.05 mV)")
+claims.value("r2_tcut_1C_min", Rv["t_cut"] / 60.0, rtol=TOL_RICH, unit="min", note="duration of the 1C discharge with the tuned set")
 # numbers written in the opening and in Reuse
 for lit, nm in (("267", "k5_tdep_VIIb"), ("15.6", "k7_ratio_C2"), ("4.5", "k7_ratio_1C"), ("1.4", "k7_ratio_1p5C"),
                 ("0.16", "r2_relaxed_low_C2"), ("0.08", "r2_relaxed_high_1p5C"),
-                ("2.1", "n7_app_over_dtilde_1M"), ("more than 20", "n3_tdep_min_min")):
+                ("2.1", "n7_app_over_dtilde_1M"), ("59", "r2_tcut_1C_min"), ("more than 20", "n3_tdep_min_min")):
     claims.says(lit, nm)
 lap("claims")
 
@@ -761,10 +770,12 @@ rec(R[13], "k6_depleting_count", k6_count(DEP["bn"], a13, ALONE["s"], L1["by_f"]
 rec(R[13], "k6_cemin_bp", S.shifted(ALONE["p"]["rich_ce"], a13["ce_end"][2], ALONE["p"]["ce_end"][2]))
 a14 = S.event_ladder(cf.parameters(s, "tuned", b_s=4.0), 1.0, fs=(2,), ce_floor=10.0)
 rec(R[14], "k6_cemin_bs", S.shifted(ALONE["s"]["rich_ce"], a14["ce_end"][2], ALONE["s"]["ce_end"][2]))
-S15 = {(k, p): S.sensitivity(dict(PT, Dsn=10 * DSN[k]), CRATE[k], p) for k in CRATE for p in ("Dsn", "Dsp")}
+PAIR15 = {(k, p): S.step_pair(dict(PT, Dsn=10 * DSN[k]), CRATE[k], p) for k in CRATE for p in ("Dsn", "Dsp")}
+S15 = {kp: S.capacity_response(runs) for kp, runs in PAIR15.items()}
 SR15 = {k: S15[(k, "Dsn")] / S15[(k, "Dsp")] for k in CRATE}
 for k in CRATE:
     rec(R[15], f"k7_ratio_{k}", SR15[k])
+    rec(R[15], f"k7_vratio_{k}", S.voltage_response(PAIR15[(k, "Dsp")], CRATE[k]) / S.voltage_response(PAIR15[(k, "Dsn")], CRATE[k]))
 for k in ("C2", "1C"):      # numerator and denominator from the one defected parameter set (D_s,n x 10)
     rec(R[15], f"k8_bratio_{k}", abs(S.sensitivity(dict(PT, Dsn=10 * DSN[k]), CRATE[k], "b")) / S15[(k, "Dsn")])
 rec(R[15], "k7_neg_more_sensitive", int(sum(v > 1 for v in SR15.values())))
@@ -806,6 +817,7 @@ chk = load_data("check_values.csv", page=PAGE).set_index("name")
 dev25 = max(abs(S.shifted(L1["rich"][i], tp25["rich"][i], B10["rich"][i]) / chk.loc[n, "value"] - 1) / chk.loc[n, "rtol"]
             for i, n in enumerate(["B_1C_V_600s_V", "B_1C_V_1800s_V", "B_1C_V_3000s_V", "B_1C_tcut_s", "B_1C_cemin_1800s_mol_m3", "B_1C_cemin_cut_mol_m3"]))
 rec(R[25], "v3_dev_in_rtol", dev25)
+rec(R[25], "r2_tcut_1C_min", S.shifted(Rv["t_cut"], tp25["by_f"][2]["t_cut"], B10["by_f"][2]["t_cut"]) / 60.0)
 rec(R[25], "r2_Q_1C", S.shifted(Qcut["1C"], tp25["by_f"][2]["Q"], B10["by_f"][2]["Q"]))
 rec(R[25], "k9_rest_gap_max", max(abs(S.rest(tp25["by_f"][2]["run"]) - cf.ocv_path(PT, tp25["by_f"][2]["Q"])), *(abs(v) for v in GAP.values())))
 c26 = S.discharge(PT, 1, 1.0, 10.0, model_kw={"ce_right": "dirichlet"})
@@ -862,13 +874,15 @@ lap("break rows 33-36")
 #
 # **Change this cell.** Pass keywords to `closed_form.parameters(s, which, **change)`: geometry, porosities, radii, exponents, diffusivities,
 # maximum concentrations, rate constants. The current density of 1C is the key `I1C` (A m⁻²) and does not follow a changed `area`.
+# With the exponents of Table VII, so also with `which="measured"`, a run at C/2 or 1C to the cut-off voltage stops with a `newton` error after
+# the salt is depleted. Pass `ce_floor=10.0` (mol m⁻³) to `studies.discharge` to end the run at depletion.
 #
 # **Another cell.** A cell with other electrode materials or another electrolyte needs these replaced together, as keywords of the same call:
 # - the table values, all in SI units, with volume fractions between 0 and 1 (Table VII prints per cent) and `m_n` and `m_p` in the unit of
 #   Table VII (geometry `Ln`, `Ls`, `Lp`, `Rn`, `Rp`, `area`; volume fractions `eps_*`, `act_*`; `b_*`, `Dsn`, `Dsp`, `sig_n`, `sig_p`, `cmax_n`,
 #   `cmax_p`, `m_n`, `m_p`, `tplus`, `ce0`) and `T`, the temperature of these values;
 # - the two open-circuit potentials `ocp_n` and `ocp_p`, functions of the stoichiometry and a coefficient list (`Un_coef`, `Up_coef`; a function
-#   may ignore it), which must accept arrays with any stoichiometry between 0 and 1;
+#   may ignore it), which must accept arrays and also a single number, with any stoichiometry between 0 and 1;
 # - the electrolyte functions `d_e(c, P)` and `sigma_e(c, P)`, with `c` in mol m⁻³. The model puts `d_e` into Fick's law, so it must be the
 #   coefficient of the concentration gradient in the salt balance (the apparent diffusion coefficient of Nyman et al.), not a diffusivity
 #   defined for another driving force: eq. 23 is Nyman's $\tilde D$ for the thermodynamic driving force, and `closed_form.tabulated_de` builds
