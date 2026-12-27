@@ -12,10 +12,10 @@ with Ha^2 = k_m C*^(m-1) D / k_L^2 and Al = k_L^2 / (D k_L A), the Hinterland
 ratio. phi = -u'(0) is the absorption rate relative to k_L A C*: what the
 sulfite method reports as its k_L A when it takes the bulk as nil. None of this
 is printed in van 't Riet (1979); it is a textbook model (Bird, Stewart and
-Lightfoot 2002, Example 18.4-1), here for any order.
+Lightfoot 2002, Example 18.4-1), here for any order of 1 or more.
 
 Two routes. :func:`closed_m1` is the exact solution for m = 1. :class:`FilmTank`
-solves any order with pymrm: a bordered Newton system whose last unknown is the
+solves orders of 1 or more with pymrm: a bordered Newton system whose last unknown is the
 bulk level u_b, entering the film through the right Dirichlet face of a constant
 gradient operator (``shapes_d``). The study functions below take either route as
 a callable ``solve(Ha2, Al, m) -> dict``.
@@ -372,7 +372,7 @@ class SulfiteTank:
         return hinterland(self.P["kL"] if kL is None else kL, self.kla(pv, vs), self.P["D"])
 
     def conditions(self, kL=None):
-        """k_L A and Al at T and at the box corners (Al falls as k_L A rises)."""
+        """k_L A and Al at T and at the box corners (Al falls as k_L A rises; no negative exponent)."""
         P = self.P
         pv, vs = P["pv_box"], P["vs_box"]
         return dict(kla_T=self.kla(P["pv_T"], P["vs_T"]), Al_T=self.Al(P["pv_T"], P["vs_T"], kL),

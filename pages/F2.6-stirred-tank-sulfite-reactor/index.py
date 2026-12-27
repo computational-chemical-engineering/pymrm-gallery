@@ -36,12 +36,16 @@
 # conversion with a rate constant: at the test condition the model reads $k_\mathrm{L}A$ to within
 # 20 % for rate constants that span a factor of 55 if the reaction is first order in oxygen, and a
 # factor of 20 if it is second order.** Both widths rest on an assumed oxygen diffusivity (2.0e-9
-# m²/s) and on the review's film coefficient of 4e-4 m/s, and the review prints no rate constant, so
-# the page cannot say which published measurements were inside this band.
+# m²/s) and on the review's film coefficient of 4e-4 m/s, and whether an experiment is inside the
+# band depends on its rate constant, which the review does not print. If the reaction is second order
+# and the bulk holds 1 % of the saturation concentration, the experiment is outside the band: at the
+# test condition the model then reads 3.2 times $k_\mathrm{L}A$, and the reading must be converted, as
+# the review says.
 #
-# The test condition T is the middle of the review's range of power input (eq. 9, its correlation
-# for $k_\mathrm{L}A$) at the gas velocity of its Figure 4 sulfite line. For a first-order reaction
-# the reactor has a closed form; for the second order pymrm solves it.
+# The test condition T is the geometric middle of the power range of eq. 9 (2236 W/m³), the review's
+# correlation for $k_\mathrm{L}A$ in strong ionic solutions, at the gas velocity of its Figure 4
+# sulfite line (4.7 cm/s). For a first-order reaction the reactor has a closed form; for the second
+# order pymrm solves it.
 
 # %%
 # Bootstrap: the pymrm this page was checked with, and the gallery files it was
@@ -123,7 +127,7 @@ def brk(row, metric, broken):
 # inside the band (no $k_R$, catalyst level, partial pressure or temperature is
 # printed), the ion effects on $A$ and $k_\mathrm{L}$ the review discusses, and
 # gas-phase depletion (page `A3.7` covers eqs. 8 and 9 and the gas column; pages
-# `F3.1` to `F3.3` cover film enhancement with a nil bulk). The catalogue also
+# `F3.1` and `F3.2` cover film enhancement with a nil bulk, `F3.3` the surface-renewal model). The catalogue also
 # lists Bakker for this entry; no Bakker source is held for the gallery and none
 # is used.
 
@@ -1158,16 +1162,16 @@ display(Markdown(
 # - Another reactor with absorption and a liquid reaction in a stirred tank: change the
 #   rate and its derivative in `_power`, which `FilmTank.solve` uses in the film and in
 #   the bulk, and the bulk balance if the tank differs. `SulfiteTank` takes the closed
-#   first-order solution for `m = 1`: pass `m1_route="pymrm"` there, or the new rate is
-#   not used.
-# - Another $k_\mathrm{L}A$ power law or window: give `SulfiteTank` a copy of `P0` with
+#   first-order solution for `m = 1`: pass `m1_route="pymrm"` there, or neither the
+#   new rate nor the new balance is used.
+# - Another $k_\mathrm{L}A$ power law (no negative exponent) or window: give `SulfiteTank` a copy of `P0` with
 #   `K`, `alpha`, `beta`, `pv_T`, `vs_T`, `pv_box` and `vs_box` changed, and call
 #   `conditions`, `band` and `box`. Do not change `P0` in the notebook: its check values
 #   and several of its sentences belong to eq. 9.
 # - Another diffusivity or contact-area basis: the flip table of R4 already gives
 #   the verdicts as functions of $D_m$ (or $D_m/(1-\varepsilon)$).
-# - Related pages: `A3.7` (eqs. 8 and 9, the gassing-out column), `F3.1` to `F3.3`
-#   (film enhancement with a nil bulk), `A2.4` (tanks in series), `F2.3` (a
+# - Related pages: `A3.7` (eqs. 8 and 9, the gassing-out column), `F3.1` and `F3.2`
+#   (film enhancement with a nil bulk), `F3.3` (enhancement in the surface-renewal model), `A2.4` (tanks in series), `F2.3` (a
 #   well-mixed slurry exchanging with gas).
 
 # %%
