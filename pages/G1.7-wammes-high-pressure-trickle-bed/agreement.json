@@ -513,6 +513,18 @@
       "rtol": 0.01,
       "note": "v_g = 1e-6 m/s, water at 8 mm/s"
     },
+    "h2_re_g": {
+      "kind": "value",
+      "value": 95.9871707447296,
+      "rtol": 0.001,
+      "note": "hydrogen, 7 MPa, 300 K, 0.1 m/s, 3 mm spheres"
+    },
+    "glycol_beta_t_no_gas": {
+      "kind": "value",
+      "value": 0.9993914021108408,
+      "rtol": 0.0001,
+      "note": "v_g = 1e-6 m/s, v_l = 14 mm/s"
+    },
     "gas_side_limit_n2_bar": {
       "kind": "value",
       "value": 15.65217391304348,
@@ -587,6 +599,12 @@
     "holdup_mean_abs_dev_prefactor": [
       "2.0 %"
     ],
+    "h2_re_g": [
+      "96"
+    ],
+    "glycol_beta_t_no_gas": [
+      "0.999"
+    ],
     "ga_l_table2_min": [
       "3.5e4"
     ],
@@ -660,6 +678,12 @@
       "cylinder porosity 0.41 instead of 0.43"
     ],
     "no_gas_beta_dyn": [
+      "cylinder porosity 0.41 instead of 0.43"
+    ],
+    "h2_re_g": [
+      "cylinder porosity 0.41 instead of 0.43"
+    ],
+    "glycol_beta_t_no_gas": [
       "cylinder porosity 0.41 instead of 0.43"
     ],
     "as_alt_factor": [

@@ -35,12 +35,12 @@ validation:
 adds: >
   The paper states that its pressure-gradient correlation (which contains the
   hold-up) and its hold-up correlation (which contains the pressure gradient)
-  "can be" combined to predict both quantities from operating conditions, but
+  determine both quantities from operating conditions, but
   never shows the closed loop. This page closes it - 36 operating points solved
   simultaneously with NumJac + newton - and shows the coupled pair reproduces
   the paper's hold-up figure to 2.9% and its pressure-gradient figure to ~10%
   with nothing fitted. It also puts a number on the gas effect on the hold-up:
-  between 52.2 and 10.4 kg/m3 the measured hold-up changes by 9.2%, while Eq. (9),
+  between 52.2 and 10.4 kg/m3, at a gas velocity of 0.05 m/s, the measured hold-up changes by 9.2%, while Eq. (9),
   which routes the whole effect through the pressure gradient, predicts 13.1%. On
   the ratio that is 3.5%, inside the 5% reproducibility the paper gives for a
   dynamic hold-up, so the pair gives no evidence for a density effect outside the
