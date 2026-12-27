@@ -69,7 +69,7 @@ import numpy as np
 import matplotlib.pyplot as plt
 import mpmath as mp
 from scipy.special import erf, erfinv
-from scipy.stats import norm
+from scipy.stats import ncx2, norm
 from pymrm.checks import find_roots, observed_orders
 from gallery_utils import Claims, assert_check_values, cite_data, load_data, load_meta
 
@@ -315,7 +315,7 @@ class Exact:
             r = find_roots(f, 1e-3, 1e4, n_scan=200, log=True)["roots"]
             if len(r) != 1:
                 raise RuntimeError(f"cut-off of eq. 25: {len(r)} roots of gx H1(L) = {Lcut:g} (gx {gx:g}, nu {nu:g}); "
-                                   f"one needs gx/nu > {Lcut:g} (50 or more is safe), else use talbot(gx, nu, st); "
+                                   f"one needs gx/nu > {Lcut:g} (50 or more is safe for gx >= 0.1), else use talbot(gx, nu, st); "
                                    f"form ldf needs gx > {Lcut / 5:g} (1 + 5 nu), else pass L")
             L = r[0]
         self.L = L
@@ -409,7 +409,7 @@ def du_filmvar(tau, gx, nu):
 
 
 def u_edgeworth(tau, gx, nu, k3_scale=1.0):
-    """Normal curve plus the third-cumulant (Edgeworth) term; k3_scale is for a break row."""
+    """Normal curve plus the third-cumulant (Edgeworth) term at tau = 3 st / 2; k3_scale is for a break row."""
     k1, k2, k3 = cumulants(gx, nu)
     xi, g1 = (tau - k1) / np.sqrt(k2), k3_scale * k3 / k2 ** 1.5
     return norm.cdf(xi) - norm.pdf(xi) * g1 / 6 * (xi ** 2 - 1)
@@ -1244,8 +1244,8 @@ print(f"Cause at T: the third cumulant removes a factor {R4['r4_skew_factor'][0]
 #   volume of adsorbent, $v$ the velocity in the voids and $m = \epsilon/(1 - \epsilon)$, not the void
 #   fraction $\epsilon$. With the superficial velocity for $v$, $\gamma x$ comes out too large by a
 #   factor $1/\epsilon$.
-# - For a linear bed with film and solid diffusion in spheres, `Exact(gx, nu, st_max)` gives
-#   the breakthrough curve for $\sigma\theta \le$ `st_max`, with an error below 1e-12 where checked,
+# - For a linear bed with film and solid diffusion in spheres, `Exact(gx, nu, st_max).u(st)` gives
+#   the breakthrough curve at $\sigma\theta$ = `st`, up to `st_max`, with an error below 1e-12 where checked,
 #   for $\gamma x \ge 0.1$ and $\gamma x/\nu \ge 50$ (or $\nu = 0$). At $\gamma x/\nu \le 40$ its cut-off
 #   $\gamma x H_1(L) = 40$ has no root and the constructor stops with an error; between 40 and 50, and
 #   for shorter beds, it can be slow, run out of memory or stop as well. Use
@@ -1254,12 +1254,16 @@ print(f"Cause at T: the third cumulant removes a factor {R4['r4_skew_factor'][0]
 #   $\tau = 3\sigma\theta/2$, so counted from the arrival of the liquid at $t = z/v$ and not from the start of the feed) in the stated
 #   range for fractions inside the band tested above; outside it its error at $\gamma x = 50$
 #   passes 1 percent (band ends printed above); for concentrations within 0.01 of the feed use the exact curve or, for
-#   $\gamma x \ge 5$ and $\nu \le 0.1$, the Edgeworth form `u_edgeworth`, whose largest error there is
+#   $\gamma x \ge 5$ and $\nu \le 0.1$, the Edgeworth form `u_edgeworth(tau, gx, nu)`, which takes
+#   $\tau = 3\sigma\theta/2$ and not $\sigma\theta$. Its largest error there is
 #   0.008 (0.0006 at $\gamma x = 50$, $\nu = 0.01$). It is slightly negative in the leading tail.
 # - Another particle model changes only $y_D(s)$: the `ldf` form of `Exact` is the
 #   linear-driving-force particle of [`J1.5`](../J1.5-ldf-breakthrough/) in the same inversion.
-#   Without a cut-off of your own it needs $\gamma x > 8(1 + 5\nu)$; for a shorter bed pass one, for
-#   example `L=30` at $\gamma x = 5$ (at $\gamma x = 1$ the same `L` leaves an error up to 7e-5).
+#   Without a cut-off of your own it needs $\gamma x > 8(1 + 5\nu)$. For a shorter bed use its closed form
+#   `u_ldf_closed(gx, nu, st)` in the next cell, which needs no cut-off, or pass an `L`. A cut-off `L` of 20 or more
+#   leaves an error of about $e^{-5\gamma x/(1 + 5\nu)}/(\pi\,\sigma\theta\,L^2)$ or less (tested in the next cell).
+#   For an error of at most $\delta$ from the time $\sigma\theta_1$ on, take
+#   $L = [e^{-5\gamma x/(1 + 5\nu)}/(\pi\,\sigma\theta_1\,\delta)]^{1/2}$, or 20 if that is larger.
 #
 # **Related pages.** [`J1.5`](../J1.5-ldf-breakthrough/) (the single sphere and the LDF
 # constant), `J1.6` (planned) (Thomas and Bohart-Adams),
@@ -1270,6 +1274,34 @@ print(f"Cause at T: the third cumulant removes a factor {R4['r4_skew_factor'][0]
 # solid diffusion into spherical particles*, Journal of Chemical Physics **20** 387-394
 # (1952), [doi:10.1063/1.1700431](https://doi.org/10.1063/1.1700431).
 
+# %%
+# The error that a cut-off L leaves in the ldf form, against the closed form of that bed.
+def u_ldf_closed(gx, nu, st):
+    """Linear-driving-force bed with a film: the J function, as a noncentral chi-square tail."""
+    k = 5 / (1 + 5 * nu)
+    return ncx2.sf(2 * k * gx, 2, 2 * k * 1.5 * st)
+
+
+def study_cut(rule_nu=True, show=False):
+    """Largest error that a cut-off L leaves in the ldf form, over the rule of the Reuse section."""
+    st, worst = np.geomspace(0.002, 6, 1500), 0.0
+    for gx, nu, L in ((5, 0, 30), (1, 0, 30), (5, 1, 30), (1, 0.2, 60), (3, 0.1, 20)):
+        e = np.abs(Exact(gx, nu, st_max=6.0, form="ldf", L=L).u(st) - u_ldf_closed(gx, nu, st))
+        rule = np.exp(-5 * gx / (1 + 5 * nu * rule_nu)) / (np.pi * st * L ** 2)
+        big = e > 1e-9                    # smaller errors are only reported as below 1e-9
+        if big.any():
+            worst = max(worst, float(np.max(e[big] / rule[big])))
+        if show:
+            cells = ((f"{e.max():.1e}", f"{e[st >= 0.1].max():.1e}", f"{np.max(e[big] / rule[big]):.2f}")
+                     if big.any() else ("below 1e-9", "below 1e-9", "all below 1e-9"))
+            print(f"{gx:4g} {nu:4g} {L:4g}   " + cells[0].ljust(29) + cells[1].ljust(15) + cells[2])
+    return {"cut_error_over_rule": (worst, dict(kind="bound", max=1.01, basis="theory",
+            note="error of the cut-off in the ldf form over exp(-5 gx/(1 + 5 nu))/(pi st L^2), L of 20 or more"))}
+
+
+print("  gx   nu    L   largest error, st >= 0.002   at st >= 0.1   largest error / rule")
+CUT = study_cut(show=True)
+
 # %% [markdown]
 # ### Claims and the defect-injection table
 #
@@ -1278,7 +1310,7 @@ print(f"Cause at T: the third cumulant removes a factor {R4['r4_skew_factor'][0]
 # whether each claim's own check catches the change.
 
 # %%
-BASE = {"R1": R1, "R2": R2, "R3": R3, "R4": R4, "EW": EW, "V": V, "V4": V4, "V5": V5}
+BASE = {"R1": R1, "R2": R2, "R3": R3, "R4": R4, "EW": EW, "V": V, "V4": V4, "V5": V5, "CUT": CUT}
 for study in BASE.values():
     for name, (val, spec) in study.items():
         spec = dict(spec)
@@ -1292,7 +1324,7 @@ for study in BASE.values():
 
 STUDY_FN = {"R1": lambda **k: study_r1(**k)[0], "R2": lambda **k: study_r2(**k)[0],
             "R3": lambda **k: study_r3(**k)[0], "R4": study_r4, "EW": study_ew, "V": study_v,
-            "V4": study_v4, "V5": study_v5}
+            "V4": study_v4, "V5": study_v5, "CUT": study_cut}
 K_SWAP = dict(K0, swap_hd=True)
 K_SIN = dict(K0, hd1_sin_sign=-1.0)
 K_PI = dict(K0, c_int=1 / np.pi)
@@ -1325,6 +1357,7 @@ ROWS = [
                                          "V5": dict(npp_prod=2)}),
     ("band 0.10 to 0.90 for reading (b)", {"R3": dict(band=(0.10, 0.90))}),
     ("third cumulant halved in the Edgeworth form", {"EW": dict(k3_scale=0.5)}),
+    ("film left out of the cut-off rule", {"CUT": dict(rule_nu=False)}),
 ]
 claims.define_rows([lab for lab, _ in ROWS])
 TABLE, CRASHED, NO_NUMBER = [], [], []
