@@ -1601,8 +1601,8 @@ models:
       and four as exact rationals. The eighth, maximum mixedness with
       a three-tank RTD, computes to 0.080296 <!-- claim: J_mm_3tank_computed --> against the printed 0.0831. The two-tank
       companion meets its closed form (2e E1(1) - 1)/7 and Appendix I's variance
-      identity closes, so the printed value is probably a slip, but the page does not
-      adjust either number.
+      identity closes. The cause is not established, and the page does not adjust either
+      number.
 
       THE DEVIATION OF ZWIETERING'S STEPWISE INTEGRATION is measured. Every
       algebraic row in both tables is inside one unit of his last decimal (0.001),

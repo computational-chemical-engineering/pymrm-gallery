@@ -139,10 +139,12 @@ insensitivity belongs to the domain length rather than to the check.
 - 2026-12-27: stated that whether a physical vessel can approach maximum mixedness "is not addressed here or
   in the paper". For the RTD of one stirred tank it is: a tank that is ideally mixed on the molecular scale has the
   conversion of maximum mixedness (Zwietering, p. 10; validation section 3 of the page).
-- 2026-12-27: stated that the related pages `A2.1`, `A2.3`, `A2.5` and `A2.6` "end with an RTD". They treat axial
-  dispersion; only `A2.4` treats an RTD.
+- 2026-12-27: stated that the related pages `A2.1`, `A2.3`, `A2.5` and `A2.6` "end with an RTD". `A2.4` treats
+  the RTD of tanks in series; the others treat axial dispersion.
 - 2026-12-27: the reuse advice called the bracket "the error bar on that prediction" and did not ask for constant
   temperature. The bracket holds the unknown state of mixing only, not the errors in the RTD and the rate constant.
+- 2026-12-27: called the printed three-tank value of J "probably a slip" and the interchange of the tables "an inference about
+  typesetting". The numbers do not show a cause; none is established.
 - 2026-12-23: called the conservative form of eq. (31) this page's reformulation. It is
   Zwietering's own balance over a slice (p. 9), from which he derives eq. (31).
 - 2026-12-23: stated that the page reproduces all 44 conversions and all 8 degrees of

@@ -126,13 +126,11 @@ caveats: >
   One printed value is not reproduced and is not repaired. The three-tank degree
   of segregation under maximum mixedness computes to 0.080296 <!-- claim: J_mm_3tank_computed --> against the printed
   0.0831, a 3.4 % <!-- claim: J_mm_3tank_rel_discrepancy --> discrepancy. The two-tank companion meets its closed form and
-  Appendix I's variance identity closes, so the quadrature is probably right and
-  the printed value probably a slip, but the page says "probably" and adjusts
-  neither number.
+  Appendix I's variance identity closes. The cause is not established, and the page
+  adjusts neither number.
 
-  The interchange of the tables is an inference about typesetting, not about
-  physics. The evidence is strong and paper-internal, but what happened in 1959 is
-  not recoverable, and the page scores both readings rather than only the one it
+  The interchange of the tables is an inference from the numbers. The
+  evidence is strong and paper-internal; the cause is not established, and the page scores both readings rather than only the one it
   argues for.
 
   The far-field boundary condition is untested, not weakly tested. Measured, it

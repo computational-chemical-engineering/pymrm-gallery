@@ -1858,7 +1858,7 @@ print(f"{len(BREAK)} break rows in all; {len(_cc)} of {len(claims.metrics)} clai
 # **When this page's result matters.** Whenever a conversion is predicted from a
 # measured RTD for one premixed feed at constant temperature and density, with a power-law
 # rate of order other than one. The bracket is the range that the unknown state of mixing
-# leaves open. Errors in the RTD and in the rate constant come on top of it. For second order and two tanks it is
+# leaves open. Errors in the RTD and in the rate constant come on top of it. For second order and two tanks the bracket is
 # largest in conversion near $K = 10$ (5.4 points) and falls to 4.0 points at
 # $K = 50$. In the unconverted fraction it keeps growing: a factor 2.12 at $K = 50$.
 # So it matters most when the residual reactant has a specification.
@@ -1866,7 +1866,8 @@ print(f"{len(BREAK)} break rows in all; {len(_cc)} of {len(claims.metrics)} clai
 # For a rate whose curvature changes sign (strong inhibition by the
 # reactant; an exothermic reaction in an adiabatic reactor can do the same), compute the two
 # states (`rate_states` does it for any rate law, but only for the RTD of $n$ equal tanks;
-# above 60 tanks give it `X=4`), but do not call them bounds: with $\tau R/c_0 = 30\gamma/(1 + 7.5\gamma)^2$ two ideally mixed tanks convert
+# from 61 to 400 tanks give it `X=4`, and write a rate of order below one as
+# `K*np.maximum(g, 0)**p`), but do not call them bounds: with $\tau R/c_0 = 30\gamma/(1 + 7.5\gamma)^2$ two ideally mixed tanks convert
 # 66.6 % while the two states give 49.5 % and 62.3 %.
 #
 # **How to reuse the solver.** The Erlang pair here is only the example Zwietering
@@ -1912,13 +1913,11 @@ print(f"{len(BREAK)} break rows in all; {len(_cc)} of {len(claims.metrics)} clai
 # - **The three-tank degree of segregation under maximum mixedness is unresolved.**
 #   The computed and printed values are in validation section 4 and they disagree by
 #   more than 3 % of the printed value. The two-tank companion reproduces its closed form and
-#   Appendix I's variance identity closes, so the quadrature is probably right and
-#   the printed value probably a slip, but "probably" is as far as the evidence
-#   goes, and the page does not adjust either number to make them agree.
-# - **The interchange is an inference about typesetting, not about physics.** The
-#   evidence is that three printed two-vessel closed forms land on the table
+#   Appendix I's variance identity closes. The cause is not established, and the page does
+#   not adjust either number to make them agree.
+# - **The interchange is an inference from the numbers.** The evidence is that three printed two-vessel closed forms land on the table
 #   captioned three vessels, that the physical ordering agrees, and that the $J$
-#   column does not move. What actually happened in 1959 is not recoverable.
+#   column does not move. The cause is not established.
 # - **The far-field boundary condition is untested.** Not weakly tested: untested.
 #   See validation section 6.
 #
