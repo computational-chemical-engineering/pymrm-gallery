@@ -960,7 +960,7 @@ print(f"run time (here {time.time() - T_START:.0f} s; " + ", ".join(f"{k} {v:.0f
 # capacity that grows with voltage (Eq. 21) overestimates the charge at any moment by about 12 % <!-- claim: a_rule_all --> at most for a diffuse-layer voltage below $4\,\mathrm{arcsinh}\sqrt{1/(12\epsilon)}$ in units
 # of $k_BT/e$. This is the voltage between one electrode and the solution, not that of a cell with two electrodes;
 # with a Stern layer `voltage(D, delta)` gives the total. There `D` and the total are in units of $k_BT/e$ (25.7 mV at
-# 25 °C), and `delta` is the thickness of the Stern layer in Debye lengths. The cell below gives the limit of the
+# 25 °C), and `delta` is the effective thickness of the Stern layer over the Debye length at the initial concentration (Eq. 7). The cell below gives the limit of the
 # diffuse-layer voltage in mV from laboratory units; it does not add the Stern layer.
 
 # %%
