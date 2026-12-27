@@ -5,7 +5,7 @@
     "pymrm": "3.4.1",
     "numpy": "2.5.4",
     "scipy": "1.18.1",
-    "openblas_coretype": "default",
+    "openblas_coretype": "Haswell",
     "threads": "1"
   },
   "metrics": {
@@ -381,7 +381,7 @@
     },
     "k7_vratio_C2": {
       "kind": "value",
-      "value": 2.0081899347282466,
+      "value": 2.01,
       "rtol": 0.03,
       "note": "response of the voltage at equal times to ln D_s,p over that to ln D_s,n (rms)"
     },
@@ -397,7 +397,7 @@
     },
     "k7_vratio_1C": {
       "kind": "value",
-      "value": 4.9447922414527685,
+      "value": 4.94,
       "rtol": 0.03,
       "note": "response of the voltage at equal times to ln D_s,p over that to ln D_s,n (rms)"
     },
@@ -413,7 +413,7 @@
     },
     "k7_vratio_1p5C": {
       "kind": "value",
-      "value": 9.436912061801497,
+      "value": 9.44,
       "rtol": 0.03,
       "note": "response of the voltage at equal times to ln D_s,p over that to ln D_s,n (rms)"
     },
