@@ -983,7 +983,9 @@ def study_nodes(cfg, data):
 
 # codehealth: allow params -- the operating point of one run and its changed inputs
 def step_run(cfg, margin, pr=None, **kw):
-    """The adsorption step at 305 K of MOF-Mn, or of ``mat=...``, with the isotherm step moved.
+    """The adsorption step at 305 K, after desorption at 419 K, with the isotherm step moved.
+
+    The material is MOF-Mn, or ``mat=...``.
 
     The step temperature at the CO2 pressure of the feed is placed ``margin`` kelvin above the
     coolant; feed and coolant are those of ``pr`` (default ``cfg.pr``).
