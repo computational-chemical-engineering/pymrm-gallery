@@ -23,7 +23,7 @@ Di Blasi's review (2008) collects one-component kinetic sets for wood pyrolysis 
 
 ## Limits
 
-Kinetic control only: one uniform temperature, no heat or mass transfer and no secondary tar cracking, so a real particle need not see the page's heat-up. The final temperature, the threshold, the start temperature of the heat-up, the heating-rate grid, the hold and the gas constant are the page's choices (labelled CHOSEN on the page); the review prints "about 770 K" and "typical", and no gas constant. The final temperature lies above the printed ranges of [92] and [99]. The half-unit corners cover the rounding of the printed strings only, not the fit uncertainty of the constants, which the review does not print. No set is judged against experiment.
+Kinetic control only: one uniform temperature, no heat or mass transfer and no secondary tar cracking, so a real particle need not see the page's heat-up. Table 1 prints a fourth path for [14], with the constant kW; the page reads it as the evaporation of moisture and leaves it out. The final temperature, the threshold, the start temperature of the heat-up, the heating-rate grid, the hold and the gas constant are the page's choices (labelled CHOSEN on the page); the review prints "about 770 K" and "typical", and no gas constant. The final temperature lies above the printed ranges of [92] and [99]. The half-unit corners cover the rounding of the printed strings only, not the fit uncertainty of the constants, which the review does not print. No set is judged against experiment.
 
 ## Files
 
