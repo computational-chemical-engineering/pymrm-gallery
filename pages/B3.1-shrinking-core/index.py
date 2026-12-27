@@ -30,10 +30,10 @@
 # resistance holds nearly all of the total: used with its own coefficient, it predicts a time that is
 # short by the share of the resistances it leaves out. An error of at most 5 % in that time needs one
 # resistance with at least 95 % of the total, which holds on
-# 43 % of a map from 0.001 to 1000 in each of the two ratios of coefficients.
+# 43 % of a map with logarithmic axes from 0.001 to 1000 in each of the two ratios of coefficients.
 # If all three coefficients are known, add the times of the three laws: the sum is exact at every
-# conversion. The shape of the curve is more forgiving: once the total time is known, some single law
-# departs from the curve by at most 5 % of that total time on
+# conversion. The curve of conversion against time is more forgiving: once the total time is known, the
+# nearest of the three laws departs from it by at most 5 % of that total time on
 # 71 % of the same map. All this holds for a nonporous sphere of constant size
 # in gas of constant concentration, isothermal, with a first-order reaction and quasi-steady gas in the
 # ash layer.**
@@ -690,8 +690,8 @@ display(Markdown(rf"""
 resistance, used with its own coefficient, gives the time for complete conversion within 5 % on
 {100*t5[FIN]:.0f} % of the square and within 2 % on {100*t2[FIN]:.1f} %. Elsewhere add the three times.
 
-**The shape.** With the total time $\theta_B$ given, some law is within 5 % of $\theta_B$ of the curve on {100*f5[FIN]:.1f} % of the
-square and within 2 % on {100*f2[FIN]:.1f} %. A right shape does not name the resistance. At $\omega$ = {OM_EX:g},
+**The shape.** With the total time $\theta_B$ given, the nearest law departs from the curve by less than 5 % of $\theta_B$ on
+{100*f5[FIN]:.1f} % of the square and by less than 2 % on {100*f2[FIN]:.1f} %. A right shape does not name the resistance. At $\omega$ = {OM_EX:g},
 $\gamma$ = {GA_EX:g} the nearest law is that of the reaction, {100*SHAPE_EX:.1f} % off in shape, yet the reaction is
 {100*SHARE_EX:.0f} % of the resistance and the reaction law alone gives {SHARE_EX:.2f} of the burnout time.
 
@@ -768,12 +768,13 @@ print("rows that do not fail their claim: "
 # the particle volume that one mole of gas converts). For a particle whose coefficients you know,
 # `groups(kc, kf, D, R)` gives $\omega$ and $\gamma$, using the paper's own
 # $k_{d1} = 12\mathbb{D}_{vs}/D_p$. For a step without resistance pass a large finite coefficient:
-# `eq6` returns `nan` for an infinite group.
+# `eq6` returns `nan` for an infinite group and for two groups that are both zero.
 #
 # **`Shell` is the reusable pymrm piece.** A spherical shell with a Robin condition
 # at each face is the geometry of an ash or product layer on a sphere. For a cylinder or a plate set
 # `nu` to 1 or 0 and replace the areas $4\pi r_c^2$ and $4\pi R^2$ in `flow_core` and `flow_outer`
-# (`eq6` and the three laws are for the sphere only). `Shell` takes a constant $\mathbb{D}$. For a $\mathbb{D}$
+# ($2\pi r_c$ and $2\pi R$ per unit length of a cylinder, 1 per unit area of a plate;
+# `eq6` and the three laws are for the sphere only). `Shell` takes a constant $\mathbb{D}$. For a $\mathbb{D}$
 # that depends on radius, as in a sintering ash layer, multiply the gradient by a
 # diagonal matrix of face values, and use the two end values in the boundary
 # dictionaries and in `flow_core`. A reaction inside the layer needs a source

@@ -7,10 +7,10 @@ and fluidized beds*, 5th Symposium (International) on Combustion, 231–244 (195
 resistance holds nearly all of the total: used with its own coefficient, it predicts a time that is
 short by the share of the resistances it leaves out. An error of at most 5 % in that time needs one
 resistance with at least 95 % of the total, which holds on
-43 % <!-- claim: frac_time_within_5pct --> of a map from `0.001` to `1000` in each of the two ratios of coefficients.
+43 % <!-- claim: frac_time_within_5pct --> of a map with logarithmic axes from `0.001` to `1000` in each of the two ratios of coefficients.
 If all three coefficients are known, add the times of the three laws: the sum is exact at every
-conversion. The shape of the curve is more forgiving: once the total time is known, some single law
-departs from the curve by at most 5 % of that total time on
+conversion. The curve of conversion against time is more forgiving: once the total time is known, the
+nearest of the three laws departs from it by at most 5 % of that total time on
 71 % <!-- claim: frac_within_5pct --> of the same map. All this holds for a nonporous sphere of constant size
 in gas of constant concentration, isothermal, with a first-order reaction and quasi-steady gas in the
 ash layer.**
