@@ -13,20 +13,23 @@ the reaction is neither too slow nor too fast, the reading needs no conversion w
 at the test condition the model reads k_L A to within 20 % for rate constants that span a factor of
 55 <!-- claim: m1_tol20_W_T --> if the reaction is first order in oxygen, and a factor of 20
 <!-- claim: m2_tol20_W_T --> if it is second order.** Both widths rest on an assumed oxygen
-diffusivity (2.0e-9 m²/s) and on the review's film coefficient of 4e-4 m/s, and the review prints no
-rate constant, so the page cannot say which published measurements were inside this band.
+diffusivity (2.0e-9 m²/s) and on the review's film coefficient of 4e-4 m/s, and whether an experiment
+is inside the band depends on its rate constant, which the review does not print. If the reaction is
+second order and the bulk holds 1 % of the saturation concentration, one reading of the review's "nil",
+the experiment is outside the band: at the test condition the model then reads
+3.2 <!-- claim: m2_nil01_phi_T --> times k_L A, and the reading should be converted, as the review says.
 
-The test condition T is the middle of the review's range of power input (eq. 9, its correlation for
-k_L A) at the gas velocity of its Figure 4 sulfite line. The model is in Bird, Stewart and Lightfoot
-(2002, Examples 18.4-1 and 22.5-2), who also note that there is a region where the reaction does not
-change the absorption. For a given reaction order and tolerance one group sets the width of the
-band, Al = k_L^2/(D k_L A). The review prints that the methods are "accurate for 20-40%" and that 5
-% glycerin changes k_R by a factor of 25; "the shift fits" below means that the band is at least
-that wide, and the reading then stays in the band only if k_R starts near its upper edge (within a
-factor W/25).
+The test condition T is the geometric middle of the power range of eq. 9 (`2236 W/m³`), the review's
+correlation for k_L A in strong ionic solutions, at the gas velocity of its Figure 4 sulfite line
+(`4.7 cm/s`). The model is in Bird, Stewart and Lightfoot (2002, Examples 18.4-1 and 22.5-2), who also
+note a region where the gas is absorbed as fast as by physical absorption into a gas-free liquid. For
+a given reaction order and tolerance one group sets the width of the band, Al = k_L^2/(D k_L A). The
+tolerances of `20` and `40 %` are the accuracy that the review prints for eq. 9, "accurate for 20-40%".
+The review also prints that `5 %` glycerin reduces k_R by a factor of 25; "the shift fits" below means
+that the band is at least that wide, and the reading then stays in the band only if k_R starts near its
+upper edge (within a factor W/25).
 
-
-- at the test condition (centre of eq. 9's P/V range, Figure 4's Reith sulphite line,
+- at the test condition (geometric middle of eq. 9's P/V range, Figure 4's Reith sulphite line,
   `k_L = 4e-4 m/s`) Al = 333.43 <!-- claim: Al_T -->; the band width W = k_hi/k_lo is
   54.548 <!-- claim: m1_tol20_W_T --> (first order) and 20.429 <!-- claim: m2_tol20_W_T -->
   (second order) at `20 %`, 292.18 <!-- claim: m1_tol40_W_T --> and
@@ -35,7 +38,7 @@ factor W/25).
   reverses for a diffusivity below 1.5518e-09 <!-- claim: m2_tol20_D_flip_T --> m2/s (the first-order verdict
   holds up to 4.6178e-09 <!-- claim: m1_tol20_D_flip_T --> m2/s), or once k_L exceeds
   4.5411e-04 <!-- claim: m2_tol20_kL_flip_T --> m/s (the first-order verdict once k_L falls under the flip value 2.6324e-04 <!-- claim: m1_tol20_kL_flip_T --> m/s);
-- over the box, Al runs from 116.85 <!-- claim: box_kL4e-4_Al_min --> to
+- over the box (`500` to `10,000 W/m³`, `0.45` to `4.7 cm/s`), Al runs from 116.85 <!-- claim: box_kL4e-4_Al_min --> to
   1521 <!-- claim: box_kL4e-4_Al_max -->, W at `20 %` from 20.684 <!-- claim: box_m1_tol20_kL4e-4_W_min -->
   to 240 <!-- claim: box_m1_tol20_kL4e-4_W_max --> (first order) and from
   9.7118 <!-- claim: box_m2_tol20_kL4e-4_W_min --> to 74.822 <!-- claim: box_m2_tol20_kL4e-4_W_max -->
@@ -77,6 +80,15 @@ sulfite experiment sat inside or outside the band: for no sulfite experiment doe
 k_R, catalyst level, partial pressure or temperature. The 25 is the effect of "5% glycerin" (Onken and Schalk), not the
 uncertainty of k_R in a clean experiment. Ion effects on A and k_L, gas-phase depletion and
 scale-up are not modelled.
+
+## Corrections
+
+- 2026-12-27: this file said: 'The review prints that the methods are "accurate for 20-40%"'. The review
+  prints this (page 361) for eq. 9 and its other formulas, not for the methods of measuring k_L A.
+- 2026-12-27: the page described `F3.3` as film enhancement with a nil bulk. `F3.3` is about the
+  surface-renewal model.
+- 2026-12-27: the Reuse section named only the new rate as the thing that is not used when
+  `m1_route="pymrm"` is left out. A changed bulk balance is not used either.
 
 ## Files
 
