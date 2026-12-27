@@ -382,7 +382,9 @@ def _ssr_dead(kap, td, k, ks, T):
 
 @lru_cache(maxsize=None)
 def dead_time_fit(k, ks, T):
-    """E10d: rate and dead time minimising the closed-form sum of squares."""
+    """E10d: rate and dead time minimising the closed-form sum of squares; needs a record longer than 0.5/ks."""
+    if T <= 0.5 / ks:
+        raise ValueError(f"record of {T:g} s is too short for a dead-time fit: it must be longer than 0.5/ks = {0.5 / ks:g} s")
     f = lambda p: _ssr_dead(p[0], p[1], k, ks, T) if p[0] > 0 and 0 <= p[1] < T else 1e3
     opts = {"xatol": 1e-10, "fatol": 1e-16, "maxiter": 20000, "maxfev": 20000}
     x = minimize(f, [0.9 * k, 0.5 / ks], method="Nelder-Mead", options=opts).x
@@ -493,6 +495,9 @@ def study(K, C):
     M["exp_free_slope"], M["exp_free_se"], M["exp_free_C"], M["exp_resid_s_log"] = b, se, math.exp(a), s
     M["exp_t_vs_minus_third"] = (b + 1 / 3) / se
     X["exp_t975_dof2"] = T975
+    # 95 % prediction factor with the exponent fitted too, smallest (at the mean ln Sc) and largest (at the ends) in the range
+    _w = 1 + 1 / 4 + np.array([0.0, *(x - x.mean())]) ** 2 / np.sum((x - x.mean()) ** 2)
+    M["rule_free_pred_factor_95_min"], M["rule_free_pred_factor_95_max"] = (math.exp(T975 * s * math.sqrt(v)) for v in (_w.min(), _w.max()))
     M["exp_ci_lo"], M["exp_ci_hi"] = b - T975 * se, b + T975 * se
     sxx = np.sum((x - x.mean()) ** 2)
     M["exp_leverage_tellus"] = 1 / 4 + (x[3] - x.mean()) ** 2 / sxx
@@ -557,6 +562,7 @@ def study(K, C):
     w = P11["water"]
     M["diam_ratio_water_063_over_010"], M["diam_ratio_water_063_over_015"] = w[3][1] / w[0][1], w[3][1] / w[1][1]
     M["diam_ratio_water_038_over_010"] = w[2][1] / w[0][1]
+    M["diam_ratio_water_015_over_010"] = w[1][1] / w[0][1]
     M["diam_ratio_tellus_038_over_010"] = P11["tellus"][1][1] / P11["tellus"][0][1]
     M["AY_D_exponent"] = 2 * C.ay["p_Bo"] + 3 * C.ay["q_Ga"] - 2
     M["AY_diam_ratio_063_over_015"] = (K["D_T_4"] / K["D_T_2"]) ** M["AY_D_exponent"]
@@ -878,7 +884,10 @@ say("The drawn line of Figure 5 has a slope of <<s:.5f>> (a drawn $-1/3$) and gi
     "fixed slope is <<rr:.3f>>.\n\n"
     "These are misses for liquids that are in the fit. Predicting each liquid from a line of slope $-1/3$ through the other "
     "three misses by <<l0:+.0%>> (water), <<l1:+.0%>> (tetradecane), <<l2:+.0%>> (paraffin oil) and <<l3:+.0%>> (Tellus "
-    "oil); the 95 % prediction interval for another liquid is a factor <<pf:.1f>> either way (3 degrees of freedom).",
+    "oil); the 95 % prediction interval for another liquid is a factor <<pf:.1f>> either way (3 degrees of freedom). "
+    "This holds only if the exponent is exactly $-1/3$. With the exponent fitted too (2 degrees of freedom) the factor is "
+    "<<p1:.1f>> to <<p2:.1f>> within the range of $Sc$ of the four liquids.",
+    p1=M["rule_free_pred_factor_95_min"], p2=M["rule_free_pred_factor_95_max"],
     l0=M["rule_loo_miss_water"], l1=M["rule_loo_miss_tetradecane"], l2=M["rule_loo_miss_paraffin"],
     l3=M["rule_loo_miss_tellus"], pf=M["rule_pred_factor_95"],
     s=M["fig5_line_slope"], c=M["fig5_line_C"], e=M["fig5_line_C_end_spread"], cls=M["rule_C_LS_fixed_slope"],
@@ -1175,33 +1184,39 @@ say("**The exponent.** The paper's own plateaus give $b$ = <<b:.3f>> ± <<se:.3f
 # %% [markdown]
 # ## Reuse
 #
-# The estimates below are for ambient air above 0.08 m/s and, with solids, for silica particles.
+# The estimates below are for air at ambient pressure and about 293 K, from 0.08 to about 0.4 m/s. With solids they are for
+# the porous silica particles of the paper; its water slurries were measured only up to about 0.25 m/s (13.6 vol%) and
+# 0.17 m/s (21.3 vol%, Figure 6). The solids fraction $\varepsilon_s$ is the volume of the particles, liquid-filled pores
+# included, over the volume of the gas-free slurry (p. 988).
 
 # %%
-_rw = {d: M["fig5_line_C"] * Sc["water"] ** (-1 / 3) / p - 1 for d, p in polylines(C, "fig11")["water"]}
-_low = sorted(-v for d, v in _rw.items() if d > 0.11)
 say("- For a pure liquid of the paper take its measured plateau at the nearest column diameter (Figure 11 for water and Tellus oil). For another pure liquid $k_La = \\varepsilon_G\\,C\\,Sc^{-1/3}$ "
-    "with $C$ from `drawn_line` gives the order of magnitude: predicting each of the four liquids from the other three misses by "
-    "<<l1:+.0%>> to <<l2:+.0%>>, and the 95 % prediction interval is a factor <<pf:.1f>> either way. $C$ is in 1/s, comes from "
-    "the 0.1 m column and goes with oxygen diffusivities estimated by Wilke-Chang and Hayduk-Minhas (p. 991); the rule is "
-    "<<r1:.0%>> to <<r2:.0%>> low for water in the 0.15 to 0.63 m columns.\n"
+    "with $C$ from `drawn_line` gives the order of magnitude. With the exponent held at $-1/3$, predicting each of the four liquids from the other three misses by "
+    "<<l1:+.0%>> to <<l2:+.0%>> and the 95 % prediction interval is a factor <<pf:.1f>> either way; with a fitted exponent it is "
+    "<<p1:.1f>> to <<p2:.1f>>. Three of the four liquids have $Sc$ below 1000 and the fourth has about 85,000, so nothing in between is tested.\n"
+    "- $C$ is in 1/s, comes from the 0.1 m column and goes with estimated oxygen diffusivities: Wilke-Chang for water, Hayduk-Minhas "
+    "for tetradecane, paraffin oil and Tellus oil (p. 991). The rule is <<r1:.0%>> low for water in that column already. In wider "
+    "columns the measured plateau itself changes: for water by factors <<d1:.2f>>, <<d2:.2f>> and <<d3:.2f>> at 0.15, 0.38 and "
+    "0.63 m (the last with another sparger), for Tellus oil by <<d4:.2f>> at 0.38 m.\n"
     "- With silica particles multiply $P$, not $k_La$, by the ratio of R6: water <<w1:.2f>> at 13.6 vol% and <<w2:.2f>> at 21.3 vol%; tetradecane "
-    "<<t1:.2f>>, <<t2:.2f>> and <<t3:.2f>> at 4.5, 15 and 25 vol%, all in the 0.1 m column. Use the gas holdup of "
-    "the slurry: the particles lower it too (Figures 6a and 6d). $P$ of the pure liquid alone is up to <<sm:.1f>> times too high for "
+    "<<t1:.2f>>, <<t2:.2f>> and <<t3:.2f>> at 4.5, 15 and 25 vol%, all in the 0.1 m column. Then use the gas holdup "
+    "measured in the slurry: the particles lower it too, by another factor that changes with $U$ (Figures 6a and 6d). $P$ of the pure liquid alone is up to <<sm:.1f>> times too high for "
     "these slurries. The ratio differs between the two liquids, so it cannot be assumed for another one.\n"
     "- $k_La$ here is per volume of dispersion; per volume of liquid divide by $1-\\varepsilon_G$, for a slurry by "
     "$(1-\\varepsilon_G)(1-f_s\\varepsilon_s)$ (eq. 6).\n"
     "- `ls_rate(k, ks, T)` and `dead_time_fit(k, ks, T)[0]` give the rate that a whole-curve exponential fit without sensor model "
-    "returns for a true rate `k`, on a record of length `T`; `log(2)/t_half(k, ks)` gives the rate from the half time and "
+    "returns for a true rate `k`, on a record of length `T` (for `dead_time_fit` longer than `0.5/ks`, otherwise it stops with an error); `log(2)/t_half(k, ks)` gives the rate from the half time and "
     "`log_rate(k, ks, c1, c2)` that from the logarithmic formula; its correction is smaller for a late window and `k` well below `ks` (R4), not for an "
     "early window or a slow probe. All need `k` different "
-    "from `ks`.\n"
+    "from `ks`, by 0.1 % or more.\n"
     "- Related pages: [F1.1](../F1.1-akita-yoshida-bubble-column/) (Akita-Yoshida), "
     "[F1.4](../F1.4-krishna-ellenberger-holdup/) (holdup in churn flow), [F1.8](../F1.8-shah-bubble-column-kla/) (kLa "
     "correlations), [F1.3](../F1.3-wilkinson-high-pressure-holdup/) and [F1.2](../F1.2-hikita-gas-holdup/) (holdup correlations), "
     "[A3.7](../A3.7-vant-riet-kla/) (the logarithmic formula and the probe lag in stirred vessels).",
     l1=min(M[f"rule_loo_miss_{k}"] for k in LIQ4), l2=max(M[f"rule_loo_miss_{k}"] for k in LIQ4), pf=M["rule_pred_factor_95"],
-    r1=_low[0], r2=_low[-1], w1=M["slurry_ratio_water_es0.136"], w2=M["slurry_ratio_water_es0.213"],
+    p1=M["rule_free_pred_factor_95_min"], p2=M["rule_free_pred_factor_95_max"], r1=-M["rule_miss_water"],
+    d1=M["diam_ratio_water_015_over_010"], d2=M["diam_ratio_water_038_over_010"], d3=M["diam_ratio_water_063_over_010"],
+    d4=M["diam_ratio_tellus_038_over_010"], w1=M["slurry_ratio_water_es0.136"], w2=M["slurry_ratio_water_es0.213"],
     t1=M["slurry_ratio_tetradecane_es0.045"], t2=M["slurry_ratio_tetradecane_es0.150"], t3=M["slurry_ratio_tetradecane_es0.250"],
     sm=M["slurry_reduction_max"])
 

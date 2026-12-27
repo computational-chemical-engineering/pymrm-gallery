@@ -50,10 +50,12 @@ and Table II ranges are loaded from [F1.1](../F1.1-akita-yoshida-bubble-column/)
   3.2045 <!-- claim: fig5_line_C --> 1/s, and it misses the plateaus by
   -27.4 % <!-- claim: rule_miss_tetradecane --> (tetradecane) to
   +29.6 % <!-- claim: rule_miss_tellus --> (Tellus oil). For
-  another liquid it gives the order of magnitude: each of the four predicted from the other three
+  another pure liquid it gives the order of magnitude: with the exponent held at -1/3, each of the four predicted from the other three
   is missed by -35 % <!-- claim: rule_loo_miss_tetradecane --> to +40 % <!-- claim: rule_loo_miss_tellus -->, and the
-  95 % prediction interval is a factor 2.7 <!-- claim: rule_pred_factor_95 --> either way. Use the measured
-  plateau when the liquid is one of the four.
+  95 % prediction interval is a factor 2.7 <!-- claim: rule_pred_factor_95 --> either way
+  (3.4 <!-- claim: rule_free_pred_factor_95_min --> to 4.7 <!-- claim: rule_free_pred_factor_95_max --> with a fitted exponent).
+  When the liquid is one of the four, use its measured plateau at the nearest column diameter: that of Tellus oil is
+  1.34 <!-- claim: diam_ratio_tellus_038_over_010 --> times higher in the 0.38 m column than in the 0.1 m column.
 - "Practically independent of U" holds in size for the series read here: P follows U to a power
   between -0.06 <!-- claim: r3_power_water --> and 0.12 <!-- claim: r3_power_tellus_D0.38 -->. The slope is still
   measurable: past the paper's threshold velocity,
@@ -79,13 +81,23 @@ and Table II ranges are loaded from [F1.1](../F1.1-akita-yoshida-bubble-column/)
   0.56 <!-- claim: probe_rate_min_wt --> to 0.73 <!-- claim: probe_rate_max_wt_nodead --> for water and tetradecane,
   0.82 <!-- claim: probe_rate_min_wt_deadtime --> to 0.88 <!-- claim: probe_rate_max_wt --> with a fitted dead time. The paper
   calls the correction "small in all the experiments".
-- C carries 1/s and comes from the 0.1 m column with pure liquids and ambient air; for slurries
-  multiply P (not kLa) by the ratios of R6 and use the gas holdup of the slurry, which is lower too (water 0.55 <!-- claim: slurry_ratio_water_es0.136 --> and
-  0.37 <!-- claim: slurry_ratio_water_es0.213 --> at the two solids fractions, tetradecane
-  0.87 <!-- claim: slurry_ratio_tetradecane_es0.045 --> to 0.47 <!-- claim: slurry_ratio_tetradecane_es0.250 -->).
+- C carries 1/s and comes from the 0.1 m column with pure liquids and ambient air. For the silica slurries
+  multiply P (not kLa) by the ratio of R6: water 0.55 <!-- claim: slurry_ratio_water_es0.136 --> at 13.6 vol% and
+  0.37 <!-- claim: slurry_ratio_water_es0.213 --> at 21.3 vol%, tetradecane
+  0.87 <!-- claim: slurry_ratio_tetradecane_es0.045 --> at 4.5 vol% to 0.47 <!-- claim: slurry_ratio_tetradecane_es0.250 --> at 25 vol%
+  (particle volume in the gas-free slurry, liquid-filled pores included, p. 988). Then use the gas holdup measured in the
+  slurry. It is lower than in the pure liquid too, by another factor that changes with U (Figures 6a and 6d).
 
 ## Corrections
 
+- 2026-12-27: said in this README "use the gas holdup of the slurry, which is lower too" and put the ratios of P (water
+  0.55 <!-- claim: slurry_ratio_water_es0.136 --> and 0.37 <!-- claim: slurry_ratio_water_es0.213 -->) behind it as if they were ratios of the
+  holdup. The holdup has other ratios, which change with U.
+- 2026-12-27: gave the prediction interval, a factor 2.7 <!-- claim: rule_pred_factor_95 -->, without its condition: the exponent is
+  exactly -1/3. With a fitted exponent it is 3.4 <!-- claim: rule_free_pred_factor_95_min --> to 4.7 <!-- claim: rule_free_pred_factor_95_max -->.
+- 2026-12-27: gave the misses of the rule for water in the 0.15 to 0.63 m columns as if the column diameter caused them. The rule
+  misses water by -12 % <!-- claim: rule_miss_water --> in the 0.1 m column already.
+- 2026-12-27: `dead_time_fit` returned its starting value on a record shorter than 0.5/ks; it now stops with an error.
 - 2026-12-23: said that "An uncorrected evaluation would return" 0.56 <!-- claim: probe_rate_min_wt --> to 0.88 <!-- claim: probe_rate_max_wt -->
   of the corrected value for water and tetradecane, over four conventions. The usual logarithmic formula was
   not among the four; it returns 0.89 <!-- claim: probe_log_rate_min_wt --> to 0.94 <!-- claim: probe_log_rate_max_wt --> between 30 and
