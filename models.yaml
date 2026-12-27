@@ -2926,8 +2926,8 @@ models:
       same excess at the lowest head, which has four runs, three of them never fitted.
       So the apparatus did not behave as the model says, and the fitted constants hid
       it. A warm water layer on the outside of the tube, which Graetz saw, would bring
-      the water runs from 17.0 to 2.8 % but leaves alcohol at 15 %: a candidate, not a
-      diagnosis. The page also adds the Levêque entrance law, which his series cannot
+      the water runs from 17.0 to 2.8 % with one resistance fitted to the three runs, but
+      leaves alcohol at 15 %: a candidate, not a diagnosis. The page also adds the Levêque entrance law, which his series cannot
       give, and Nu_inf = mu_1^2/2 = 3.65679, which follows from his first root.
       Two of his five series coefficients are slightly wrong (0.58 % and 2.4 %), his
       second eigenvalue 6.50 is 2.7 % low, and the exponent printed in his working

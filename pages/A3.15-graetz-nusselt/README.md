@@ -9,8 +9,8 @@ then give conductivities that differ by 15.6 % <!-- claim: kc_spread_calibration
 between the lowest and the highest flow, and his mean for water falls by
 21.6 % <!-- claim: k_drop_unfitted_water -->. **So the apparatus did not behave as the
 model says, and the fitted constants hid it.** A warm water layer on the outside of
-the tube, which Graetz saw, would bring his water runs at different flows into line
-but not his alcohol runs, and it would put water 15 % <!-- claim: film_k_water_over_his -->
+the tube, which Graetz saw, would, with its resistance fitted to the same three runs, bring
+his water runs at different flows into line but not his alcohol runs, and it would put water 15 % <!-- claim: film_k_water_over_his -->
 above his value: a candidate, not a diagnosis.
 
 - **Structure:** `S6` (2-D PDE)
@@ -170,6 +170,21 @@ would widen the spread.
 
 ## Corrections
 
+- 2026-12-27: the Reuse advice named `inv_pe2` a term for axial dispersion. It is axial
+  conduction with the feed value imposed at x = 0; without a cooled feed line the outlet
+  temperature then comes out too high, and in a short tube the correction can have the
+  wrong sign.
+- 2026-12-27: the Reuse advice said that the asymptotic Nusselt number is wrong by an order of
+  magnitude in the entrance. A factor of ten holds only very close to the inlet.
+- 2026-12-27: the Reuse advice called Graetz's test on the other liquids the right one. His
+  fitted constants pass it, and the departure from the model stays hidden.
+- 2026-12-27: called this problem the ancestor of every entrance-length correlation. That was not
+  checked against a source.
+- 2026-12-27: the opening did not say that the resistance of the water layer is fitted to the same
+  three runs.
+- 2026-12-27: said that both variants of §8j are compared with a closed form (the slab is compared
+  with a balance), that A2.3 is the only other `S6` page (there are many), and that the error of
+  the larger axis is the one to quote (errors of equal sign add).
 - 2026-12-22: stated that the bath thermometer, a 1 % weighing error and no averaging
   together leave 8.0 sigma. That row had left out the weighing error; with all three it
   is 6.5 <!-- claim: kc_spread_significance_wide -->.
