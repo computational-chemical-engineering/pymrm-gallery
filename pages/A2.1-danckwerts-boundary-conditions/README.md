@@ -128,7 +128,9 @@ grows with R), and as Pe → 0 it predicts *no conversion at all* where the answ
 be a stirred tank. Making the bed longer at fixed `u`, `D` and `k` raises Pe and R
 together and does not remove the error in the outlet concentration: it rises to
 `(a - 1)/2`, with `a = sqrt(1 + 4kD/u²)`, and stays there, while the error in
-conversion vanishes. Both papers had that algebra; neither plotted it.
+conversion vanishes. Wehner & Wilhelm print that the two
+solutions differ by the factor `f(0)` of their eq. (22) (p. 90); neither paper plots the
+error.
 
 Danckwerts' criterion for neglecting dispersion, `R²/Pe ≪ 1`, needs Pe far above `R²`:
 at R = 2 dispersion raises the outlet concentration over plug flow by
@@ -235,3 +237,7 @@ No PDF and no dataset needed.
   the catalog entry for hold-back, segregation and the laminar pipe. The model is steady
   and its pair of conditions is not general in a transient; `F2.3` has no axial-dispersion
   inlet; `A2.4` has the F curve only.
+- 2026-12-27: stated that `ThreeSection` keeps the cells on the two sides of a jump in diffusivity equal in width. It does so only with `stretch=False`; on the default stretched grid the outer cell is narrower and the unweighted harmonic mean is approximate.
+- 2026-12-27: stated that `D1.2` supplies a correlation for the axial Péclet number. It does not. `A2.5` and `A2.6` do, for a Péclet number on the particle diameter, not on the bed length.
+- 2026-12-27: advised the inlet velocity in `a = D/u` for every variable velocity. That holds when the velocity just inside the bed equals that of the feed; with axial dispersion of heat it does not, and the inlet has to be written as a balance of fluxes.
+- 2026-12-27: said of the solution for `c(0) = c*` "Both papers had that algebra". Wehner & Wilhelm have it (p. 90); in Danckwerts' paper it was not found.

@@ -991,8 +991,8 @@ models:
     title: "The Danckwerts boundary conditions, and Wehner & Wilhelm's proof of them"
     description: >
       Two conditions close the axial-dispersion reactor: a flux balance at the
-      inlet that makes the concentration jump across the bed entrance, and a
-      zero gradient at the outlet. Both checked against the closed form and
+      inlet, which puts the concentration just inside the bed below that of the feed,
+      and a zero gradient at the outlet. Both checked against the closed form and
       against a three-section problem that never writes them, both broken on
       purpose, and the naive c(0) = c_in inlet's error in the outlet concentration,
       set in a long bed by kD/u^2 and not by the bed length, measured across four
@@ -1018,7 +1018,7 @@ models:
     predicts:
       - inlet and outlet closure for the axial-dispersion reactor
       - conversion of a first-order reaction with axial dispersion
-      - the concentration discontinuity at the bed entrance
+      - the concentration drop at the bed entrance, a step when the inlet pipe does not disperse
       - the error made by a Dirichlet inlet condition, as a function of Peclet number
     pymrm_api:
       - construct_grad

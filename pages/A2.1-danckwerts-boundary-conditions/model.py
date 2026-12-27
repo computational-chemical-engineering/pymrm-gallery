@@ -394,9 +394,10 @@ class ThreeSection(_Linear1D):
         d_l, d_r = d_cell[:-1], d_cell[1:]
         self.d_face = np.empty(self.n + 1)
         if face_average == "harmonic":
-            # two cells of different D are two resistances in series; the cells on
-            # either side of each jump have the same width, so the unweighted
-            # harmonic mean is the series resistance (pitfalls P2)
+            # two cells of different D are two resistances in series; the unweighted
+            # harmonic mean is that series resistance when the two cells have the same
+            # width (stretch=False). On the stretched grid the widths differ and the
+            # mean is approximate (pitfalls P2)
             self.d_face[1:-1] = 2 * d_l * d_r / (d_l + d_r)
         elif face_average == "arithmetic":
             self.d_face[1:-1] = 0.5 * (d_l + d_r)
@@ -406,7 +407,8 @@ class ThreeSection(_Linear1D):
         self.k_cell = np.where(self.z_c > 0 if react_past_bed else bed, R, 0.0)
         # W&W eq. 8, f(-inf) = 1: Dirichlet at the upstream truncation -> a=0, b=1, d=1
         # W&W eq. 15, f(+inf) finite: no growing mode; with no reaction downstream
-        #   this is df/dz = 0 at any truncation. n = +z -> a=1, b=0, d=0
+        #   this is df/dz = 0 at any truncation at steady state (a transient needs a
+        #   long after section). n = +z -> a=1, b=0, d=0
         self.bc = ({"a": 0.0, "b": 1.0, "d": 1.0}, {"a": 1.0, "b": 0.0, "d": 0.0})
         d_mat = construct_coefficient_matrix(self.d_face.reshape(-1, 1), shape=self.shape,
                                              axis=0)
