@@ -201,7 +201,7 @@ def q_from_ea(Ea, r, rule="penetration"):
     ----------
     Ea, r : float
     rule : {"penetration", "eq14"}
-        ``"eq14"`` returns ``Ea - 1`` at every ``r`` (misprint M2 as a defect).
+        ``"eq14"`` returns ``Ea - 1`` at every ``r``, which is exact at ``r = 1`` only (a defect for the break table).
 
     Returns
     -------
@@ -258,7 +258,8 @@ class RenewalMarch:
     r : float
         ``D_B/D_A``.
     n : int
-        Cells in ``eta``.
+        Cells in ``eta``. When ``Ea`` is not small against ``sqrt(M)`` the reaction layer must be resolved: keep
+        ``2 sqrt(M) x_f[1]`` at or below 0.5. The class does not check this.
     dsigma : float
         Step in ``sigma`` after the reaction-free phase.
     theta0, theta_end : float
