@@ -30,14 +30,15 @@
 # **Sit and Grace (1981) postulate that when two bubbles in a gas fluidised bed interact, the gas
 # flowing through them (the throughflow) carries more tracer out, while diffusion at their surface
 # hardly changes; their own Table 2 supports the first part, and the second only in its 93 μm row.**
-# With its increase read as a ratio of coefficients, the six pairs of rows that can be ordered show
-# the larger increase at the larger throughflow share computed from their equations; the factor of
-# the 390 μm row gives this order, but 17 to 25 % for the 160 μm row, where 15 % is printed. In the
-# 93 μm row diffusion is more than nine tenths of the computed coefficient, and the whole rises by
-# only 3 to 8 %. Their factor of 1.8 gives back the total transfer in Table 1, but it was matched to
-# such bubble pairs, so this is no independent test. For the 390 μm beads the throughflow term of
-# their single-bubble equation alone is 1.05 times the coefficient they print for an isolated
-# bubble.
+# The table does not define its increase over a single bubble. Read as a ratio of coefficients, it
+# is larger at the larger throughflow share in all six pairs of rows that can be ordered; the share
+# is computed from their equations with a voidage and a bubble velocity that the page assumes. One
+# factor for all rows, taken from the 390 μm row, gives 17 to 25 % for the 160 μm row, where 15 % is
+# printed. In the 93 μm row diffusion is more than nine tenths of the computed coefficient, and the
+# whole rises by only 3 to 8 %. Their factor of 1.8 gives back the total transfer in Table 1, but it
+# was matched to such bubble pairs, so this is no independent test. For the 390 μm beads the
+# throughflow term of their single-bubble equation alone is 1.05 times the coefficient they print
+# for an isolated bubble.
 
 # %%
 # Bootstrap: the pymrm this page was checked with, and the gallery files it was
@@ -1461,7 +1462,7 @@ say("The paper calls its explanation \"semi-quantitative\" (p. 333), and its num
     "- **The size is not one number.** The implied $E_T - 1$ is <<a>> at 390 μm and <<b>> at 160 μm; carried from "
     "390 μm the postulate with the same factor overpredicts the 160 μm row (<<p>> % against 15). Both parts free, with Pereira, $E_D - 1$ = "
     "<<fb>> and its interval contains 0 at <<n4:d>> of <<N4:d>> combinations; without Pereira $E_D - 1$ = <<fb3>>, "
-    "0 inside at <<n3:d>> of <<N3:d>>. Pereira's 93 μm row alone limits the diffusive term: with an unchanged throughflow its "
+    "0 inside at <<n3:d>> of <<N3:d>>. Taken by itself, Pereira's 93 μm row limits the diffusive term: with an unchanged throughflow its "
     "3 to 8 % leave at most <<ed:.1f>> % for it. The table is consistent with the postulate and does not prove it.\n"
     "- **Eqn (1) does not give the isolated 390 μm coefficient.** $U_{mf}/\\pi$ alone is <<kt:.4f>> times the isolated 3.4 cm/s, "
     "and <<kh:.3f>> times it with both printed values moved half a unit against the gap, so eqn (1), at <<K>> times it "
@@ -1514,9 +1515,10 @@ say("The paper calls its explanation \"semi-quantitative\" (p. 333), and its num
 #
 # - For eqns (1) and (2) of another bed add `k_throughflow` and `k_diffusion` from `model.py`; for
 #   eqns (3) and (4) add 0.4 or 1/3 times $U_{mf}$ to `k_diffusion`, with the mean bubble size and
-#   velocity. $\epsilon_{mf}$ and $U_B$ must come from the user: the paper prints no voidage, and a velocity only for its own pairs (Figs. 2 to 4).
+#   velocity. $\epsilon_{mf}$ and $U_B$ must come from the user: the paper prints no voidage, and only for its
+#   own pairs nose heights from which a velocity follows (Figs. 2 to 4).
 #   For the one isolated bubble with a printed coefficient, in the 390 μm beads, eqn (1) gives 1.28 to 1.35 times that
-#   value with the bubble velocity of a pair.
+#   value with the bubble velocity of a pair and a voidage of 0.38 to 0.50.
 #   Read eqns (3) and (4) as approximate, as the paper does: constants "given only to a single
 #   significant figure, reflecting the approximate nature of the correction" (p. 334). The 1.8 is
 #   matched to vertical pairs in one two-dimensional bed of 390 μm beads (p. 334) and the 40 % comes

@@ -6,7 +6,7 @@ pymrm solve, the scaled penetration problem behind the diffusive term (finite vo
 Dirichlet face, exact in time through the matrix exponential of the augmented constant
 operator, or backward Euler), and a plain numpy march of the tracer balance of a growing
 two-dimensional bubble (implicit in time). For eqns (3), (4) add 0.4 U_mf or U_mf/3 to
-`k_diffusion`. Every quantity also has a closed form here. cgs units throughout
+`k_diffusion`. The tracer balance also has closed forms here. cgs units throughout
 (cm, s). No plotting, no data loading.
 """
 

@@ -1,6 +1,6 @@
 # E1.4: Sit and Grace (1981), bubble interaction and interphase mass transfer
 
-**Sit and Grace (1981) postulate that when two bubbles in a gas fluidised bed interact, the gas flowing through them (the throughflow) carries more tracer out, while diffusion at their surface hardly changes; their own Table 2 supports the first part, and the second only in its 93 μm row.** With its increase read as a ratio of coefficients, the six <!-- claim: r2_conc_T_min --> pairs of rows that can be ordered show the larger increase at the larger throughflow share computed from their equations; the factor of the 390 μm row gives this order, but 17 <!-- claim: r2_pred160_min --> to 25 <!-- claim: r2_pred160_max --> % for the 160 μm row, where 15 % is printed. In the 93 μm row diffusion is more than nine tenths of the computed coefficient, and the whole rises by only 3 to 8 %. Their factor of 1.8 <!-- claim: r6_factor --> gives back the total transfer in Table 1, but it was matched to such bubble pairs, so this is no independent test. For the 390 μm beads the throughflow term of their single-bubble equation alone is 1.05 <!-- claim: r3_kT_over_iso --> times the coefficient they print for an isolated bubble.
+**Sit and Grace (1981) postulate that when two bubbles in a gas fluidised bed interact, the gas flowing through them (the throughflow) carries more tracer out, while diffusion at their surface hardly changes; their own Table 2 supports the first part, and the second only in its 93 μm row.** The table does not define its increase over a single bubble. Read as a ratio of coefficients, it is larger at the larger throughflow share in all six <!-- claim: r2_conc_T_min --> pairs of rows that can be ordered; the share is computed from their equations with a voidage and a bubble velocity that the page assumes. One factor for all rows, taken from the 390 μm row, gives 17 <!-- claim: r2_pred160_min --> to 25 <!-- claim: r2_pred160_max --> % for the 160 μm row, where 15 % is printed. In the 93 μm row diffusion is more than nine tenths of the computed coefficient, and the whole rises by only 3 to 8 %. Their factor of 1.8 <!-- claim: r6_factor --> gives back the total transfer in Table 1, but it was matched to such bubble pairs, so this is no independent test. For the 390 μm beads the throughflow term of their single-bubble equation alone is 1.05 <!-- claim: r3_kT_over_iso --> times the coefficient they print for an isolated bubble.
 
 Source: Sit and Grace, *Chem. Eng. Sci.* **36**, 327-335 (1981),
 [doi:10.1016/0009-2509(81)85012-9](https://doi.org/10.1016/0009-2509(81)85012-9). The paper splits
@@ -46,7 +46,7 @@ Each CSV has a `.meta.yaml` provenance sidecar beside it. The page loads one cla
   half-width of 0.071 <!-- claim: r2_fit4_bhw_min --> to 0.373 <!-- claim: r2_fit4_bhw_max -->; without
   that row it is between -0.416 <!-- claim: r2_fit3_b_min --> and -0.051 <!-- claim: r2_fit3_b_max -->,
   with its one-degree-of-freedom interval containing 0 at 472 <!-- claim: r2_fit3_b_ci0 --> of
-  512 <!-- claim: r2_fit3_n --> corners. Pereira's 93 μm row alone limits it: diffusion is more than nine tenths of its
+  512 <!-- claim: r2_fit3_n --> corners. Taken by itself, Pereira's 93 μm row limits it: diffusion is more than nine tenths of its
   computed coefficient, so a rise of 3 to 8 % leaves at most 8.8 <!-- claim: r2_ED1_per_max_pct --> % for the diffusive
   term, unless the throughflow falls.
 - At the paper's own conditions, eqn (1)'s throughflow term alone is
@@ -75,7 +75,7 @@ Each CSV has a `.meta.yaml` provenance sidecar beside it. The page loads one cla
   enhanced and, the 1.8 <!-- claim: r6_factor --> being matched to such pairs, is no independent test of it: a factor of
   3.0 <!-- claim: r6_ED_min --> to 7.1 <!-- claim: r6_ED_max --> on the diffusive
   term alone gives the printed total as well. The total at the end of Table 1 comes back, the transfer up to 0.6 s
-  does not: there the march with the factor lies above the printed value and the march without it below. The total uses the
+  does not: there the march with the factor lies above the printed value and the march without it below. Up to 0.7 s both lie below it. The total uses the
   printed product of the last row, not the product of its printed volume and concentration. The coalescing fraction is a choice inside the
   paper's visual estimate of "30-60%" (p. 334); this page does not test it, and nothing here
   tests eqns (3), (4) against a freely bubbling bed.
@@ -95,6 +95,6 @@ Each CSV has a `.meta.yaml` provenance sidecar beside it. The page loads one cla
 - 2026-12-23: the page said that "the throughflow-only postulate predicts the increases in the order of" the throughflow share. That needs one and the same factor for every row; the paper uses one in its eqns (3) and (4), but does not say it of Table 2.
 - 2026-12-23: the page called Table 2 "five studies". It lists five types of particles (p. 333), which are not five separate studies.
 - 2026-12-23: the page named "bubble growth (Figs. 5 to 7, page `E1.3`)" and listed `E1.3` as a related page. No page `E1.3` exists.
-- 2026-12-27: the opening said that Table 2 "leaves the second open". Its 93 μm row limits the rise of the diffusive term to 8.8 <!-- claim: r2_ED1_per_max_pct --> % when the increase is a ratio of coefficients and the throughflow does not fall. The opening also did not say that one factor on the throughflow term gives the order of the rows and not their sizes.
+- 2026-12-27: the opening said that Table 2 "leaves the second open". Its 93 μm row limits the rise of the diffusive term to 8.8 <!-- claim: r2_ED1_per_max_pct --> % when the increase is a ratio of coefficients and the throughflow does not fall. The opening also did not say that the factor of the 390 μm row gives more than the printed increase for the 160 μm row.
 - 2026-12-27: the README said "Only the total at the end of Table 1 is compared". The page also compares the transfer up to 0.6 s, and there the march does not give the printed value.
 - 2026-12-27: the docstring of `model.py` promised forms for eqns (3) and (4) that the file does not have, and called the tracer march a pymrm solve. It is plain numpy. The Reuse section did not say that `tracer_march` needs a dense phase without tracer.
