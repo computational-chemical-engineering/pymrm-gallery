@@ -22,7 +22,7 @@ N_AV = 6.02214076e23
 
 @dataclass(frozen=True)
 class Case:
-    """One electrode and one voltage step; the last five fields exist for the break table.
+    """One electrode and one voltage step; the last three fields exist for the checks and the break table.
 
     Parameters
     ----------

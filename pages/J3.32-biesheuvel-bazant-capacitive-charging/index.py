@@ -959,7 +959,9 @@ print(f"run time (here {time.time() - T_START:.0f} s; " + ", ".join(f"{k} {v:.0f
 # cylindrical pore, p. 4) and find $\epsilon=\lambda_D/h_p$. In the runs of this page constant salt with the
 # capacity that grows with voltage (Eq. 21) overestimates the charge at any moment by about 12 % <!-- claim: a_rule_all --> at most for a diffuse-layer voltage below $4\,\mathrm{arcsinh}\sqrt{1/(12\epsilon)}$ in units
 # of $k_BT/e$. This is the voltage between one electrode and the solution, not that of a cell with two electrodes;
-# with a Stern layer `voltage(D, delta)` gives the total. The cell below does this from laboratory units.
+# with a Stern layer `voltage(D, delta)` gives the total. There `D` and the total are in units of $k_BT/e$ (25.7 mV at
+# 25 °C), and `delta` is the thickness of the Stern layer in Debye lengths. The cell below gives the limit of the
+# diffuse-layer voltage in mV from laboratory units; it does not add the Stern layer.
 
 # %%
 print("limit of the diffuse-layer voltage (mV, water at room temperature, 1:1 salt)")
@@ -988,10 +990,13 @@ print("- : eps outside the range computed here, 0.00121 to 0.121")
 #   model, as Shocron and Suss (2017, p. 3) do for micropores.
 # - **The rule is for a voltage step, blocking electrodes and the charge.** The range of the runs is printed below.
 # - **At higher voltage** use `Electrode(Case(...))`, and run it with `wall=True` as well: if the two answers differ,
-#   wall conduction decides, and this model does not settle it. There is an upper end: at a strongly charged wall the
+#   wall conduction decides, and this model does not settle it. If they agree, check the concentration at the wall. At the end
+#   of charging it is the salt concentration times $e^{D}$, with $D$ the voltage over the diffuse layer in units of $k_BT/e$.
+#   At several mol per litre or more both answers are results of the model and not of the electrode, because neither run
+#   contains ion crowding. There is an upper end: at a strongly charged wall the
 #   equations of the paper cannot be marched below $c\approx\epsilon^2$ (salt at fixed charge then falls when $c$ rises),
-#   and `newton` stops with an error. With `wall=True` the run ends without an error at $c<4\epsilon^2$: check
-#   `complete` in the result. The paper's electrode is tried below.
+#   and `newton` stops with an error. With `wall=True` the run ends without an error once $c<4\epsilon^2$, but
+#   `newton` can stop with an error before that: check `complete` in the result. The paper's electrode is tried below.
 # - **Do not use the classical line with a fixed capacity above about 40 mV** (without a Stern layer) if the final
 #   charge matters to 10 %.
 # - **Another electrode:** change `eps`, `phi1`, `p`, `d`, `L` and `delta` in `Case`.
@@ -1008,7 +1013,7 @@ for V_ in (12.0, 12.5):
         try:
             with np.errstate(invalid="ignore"):   # a failing Newton iterate reaches c < 0
                 h = M.Electrode(M.Case(phi1=-V_, wall=w), 40).march(M.time_grid(0.121, 10.0, 15))
-        except RuntimeError as err:
+        except (RuntimeError, np.linalg.LinAlgError) as err:   # newton raises either one
             print(f"{head} stops with an error ({str(err).split(':')[0]})")
         else:
             print(f"{head} complete = {h['complete']}, last time {h['t'][-1]:.2f}, lowest c {h['cmin'].min():.4f}")
