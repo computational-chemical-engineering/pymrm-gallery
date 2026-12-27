@@ -8193,10 +8193,10 @@ models:
     title: "Surface exchange against Wagner diffusion in an oxide membrane (Bouwmeester, Kruidhof and Burggraaf 1994)"
     description: >
       The characteristic thickness L_c of a mixed-conducting oxide membrane is the small-gradient
-      limit of the thickness at which surface exchange halves the Wagner flux. At a pressure ratio of
-      about 10^4 that thickness depends on where the exchange rate is taken: 42 L_c with the rate at
-      the gas pressure of each face, 1.9 L_c at the pressure in the solid surface, and 3.5 L_c with
-      the rate averaged between the two (the page's choice, not the paper's). The thicknesses the
+      limit of the thickness at which surface exchange halves the Wagner flux. For erbia-stabilised bismuth
+      oxide (BE25) at a pressure ratio of about 10^4 that thickness depends on where the exchange rate is
+      taken: 42 L_c with the rate at the gas pressure of each face, 1.9 L_c at the pressure in the solid
+      surface, and 3.5 L_c with the rate averaged over ln P between the two (the page's choice, not the paper's). The thicknesses the
       paper estimated from experiments are 3.8 and 4.2 L_c (650 and 800 C), with L_c at the feed
       pressure of 1e5 Pa.
     section: H
