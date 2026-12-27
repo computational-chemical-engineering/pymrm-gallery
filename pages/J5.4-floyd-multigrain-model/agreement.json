@@ -5,7 +5,7 @@
     "pymrm": "3.4.1",
     "numpy": "2.5.4",
     "scipy": "1.18.1",
-    "openblas_coretype": "default",
+    "openblas_coretype": "Haswell",
     "threads": "1"
   },
   "metrics": {
@@ -539,6 +539,11 @@
       "value": 3.8583546946924776,
       "rtol": 0.002
     },
+    "lim_M_flow": {
+      "kind": "value",
+      "value": 9.005155893329723,
+      "rtol": 0.002
+    },
     "lim_kC": {
       "kind": "value",
       "value": 1.5889854162978607,
@@ -867,6 +872,11 @@
       "value": 0.800726387213814,
       "rtol": 0.0001
     },
+    "bsf_loss": {
+      "kind": "value",
+      "value": 0.19927361278618605,
+      "rtol": 0.001
+    },
     "bsf_back": {
       "kind": "value",
       "value": 60.23045480586307,
@@ -920,6 +930,12 @@
   "quoted": {
     "c22_loss": [
       "30 %"
+    ],
+    "bsf_loss": [
+      "20 %"
+    ],
+    "lim_M_flow": [
+      "9"
     ],
     "c22_back_min": [
       "2"
@@ -1208,6 +1224,9 @@
     "lim_Dl_flow": [
       "limits with twice the storage number"
     ],
+    "lim_M_flow": [
+      "limits with twice the storage number"
+    ],
     "lim_kC": [
       "limits with twice the storage number"
     ],
@@ -1340,6 +1359,9 @@
       "sensitivity: C* per litre of original particle in the basis runs"
     ],
     "bsf_min": [
+      "sensitivity: C* per litre of original particle in the basis runs"
+    ],
+    "bsf_loss": [
       "sensitivity: C* per litre of original particle in the basis runs"
     ],
     "bsf_back": [

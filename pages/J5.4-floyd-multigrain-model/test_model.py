@@ -3,6 +3,8 @@
 import sys
 from pathlib import Path
 
+import pytest
+
 HERE = Path(__file__).resolve().parent
 sys.path.insert(0, str(HERE))
 sys.path.insert(0, str(HERE.parents[1] / "shared"))
@@ -48,3 +50,13 @@ def test_both_levels_together():
     assert abs(es / r["eta_s"] - 1) < 1e-10 and abs(rate / 4000.0 - 1) < 1e-10
     slurry = M.corner(M.TABLE1["PEs"], 2.0)
     assert not slurry["kC"] > 0.0 and slurry["cap"] < 4000.0
+
+
+def test_monomer_flow_needs_storage():
+    """phi_m without s is refused; with storage and a film a gas with an inert marches from rate0."""
+    with pytest.raises(ValueError):
+        M.GrowingParticle(10.0, phi_m=0.9).march(1.0)
+    gas = M.TABLE1["PPg"]
+    p = M.GrowingParticle(10.0, s=M.storage_number(gas), phi_m=0.9, Bi=gas.D_b / 1e-4)
+    rate, _ = p.march(100.0)
+    assert abs(rate(0.0) / p.rate0() - 1) < 1e-4

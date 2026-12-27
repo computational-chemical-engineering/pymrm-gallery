@@ -11482,8 +11482,8 @@ models:
       growing polymer particle and through the polymer shell round each catalyst fragment. The page tests the
       paper's criteria and regime maps against its own equations and Table I, computes the temperature rise at
       its typical operating points, and follows a particle whose shells grow at their own rates, the idea of the
-      multigrain model (Yermakov et al. 1970, as cited by the paper). A strongly diffusion-limited particle first
-      loses rate, until its diameter has about doubled; from then on growth raises the rate, as the paper says. At
+      multigrain model (Yermakov et al. 1970, as cited by the paper). In this growth model, with the
+      same porosity in catalyst and product, a strongly diffusion-limited particle first loses rate, until its diameter has about doubled; from then on growth raises the rate, as the paper says. At
       the lowest pore diffusivity of Table I a 60 um propylene slurry particle, with monomer storage and an external
       film, loses 30 % if it starts near 900 g/(g cat h) and 69 % if it starts near 2700, without storage and film
       (starts of 1000 and 4000) 37 and 79 %. The rate falls for about 10 s. The growth balance was derived for the page.
