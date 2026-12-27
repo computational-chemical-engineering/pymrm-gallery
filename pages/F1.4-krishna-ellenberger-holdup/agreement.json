@@ -277,6 +277,11 @@
       "value": 0.09972518117264362,
       "rtol": 1e-06
     },
+    "sf6_over_eq19": {
+      "kind": "value",
+      "value": -0.048107224909898494,
+      "rtol": 1e-06
+    },
     "sf6_log_excess": {
       "kind": "value",
       "value": 0.09506031329269111,
@@ -414,6 +419,9 @@
     ],
     "wilkinson_argon_over_helium_labelled": [
       "13 %"
+    ],
+    "sf6_over_eq19": [
+      "-5 %"
     ]
   },
   "breaks": {
@@ -978,6 +986,18 @@
       "an SF6 marker dropped (63 -> 62 points)",
       "an unlabelled marker dropped (63 -> 62 points)",
       "the largest-velocity marker dropped (63 -> 62 points)",
+      "the smallest-velocity marker dropped (63 -> 62 points)",
+      "marker 12 labelled SF6 instead of unassigned",
+      "marker 0 labelled unassigned instead of SF6"
+    ],
+    "sf6_over_eq19": [
+      "Eq. 19 prefactor 0.268 -> 0.286",
+      "Eq. 19 diameter exponent -0.18 -> -0.081",
+      "Eq. 19 velocity exponent 0.58 -> 0.85",
+      "column diameter 0.1 -> 0.19",
+      "abscissa U - U_df scaled by 1.1",
+      "large-bubble holdup scaled by 1.1",
+      "an SF6 marker dropped (63 -> 62 points)",
       "the smallest-velocity marker dropped (63 -> 62 points)",
       "marker 12 labelled SF6 instead of unassigned",
       "marker 0 labelled unassigned instead of SF6"

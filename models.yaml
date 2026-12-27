@@ -6885,7 +6885,7 @@ models:
     description: >
       A large-bubble holdup correlation with no fluid property in it at all,
       tested against a figure of its own paper and against the one it replaced,
-      which overpredicts the large-bubble holdup at every gas density. The level is
+      which overpredicts the large-bubble holdup of that figure whichever of its four gases is assumed. The level is
       right; the gas independence is not supported: at equal, low excess velocity the
       air and argon markers lie on average about a quarter above the helium markers, by two eye
       readings of the marker shapes.

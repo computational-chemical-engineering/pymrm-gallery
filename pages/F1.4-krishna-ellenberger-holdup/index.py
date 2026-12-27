@@ -27,9 +27,10 @@
 # **Catalog ID:** `F1.4` · **Structures:** `S1` (algebraic closure) · **Tier:** T1
 #
 # **In a 0.1 m column with tetradecane, Krishna and Ellenberger's Eq. 19, which
-# contains no fluid property, gets the level of the large-bubble holdup right: its
-# mean deviation from the 63 digitised markers of their Figure 11 is 13.8 %, where
-# the Wilkinson correlation it replaced is 64 % too high. The same figure does not
+# contains no fluid property and was fitted to the authors' own runs, gets the level of
+# the large-bubble holdup right: its mean absolute deviation from the 63 digitised markers
+# of their Figure 11 is 13.8 %, where the Wilkinson correlation it replaced, fitted to
+# total holdup, is 64 % too high. The same figure does not
 # support the independence of gas density. At low excess velocities (superficial minus
 # dense-phase gas velocity), where the marker shapes can be read,
 # the air and argon markers lie on average 21 % to 27 % above the helium markers (two
@@ -39,13 +40,16 @@
 # against gas independence near the start of its range, not a measured density
 # exponent and not a test at higher velocity.**
 #
-# Above about 0.1 m/s a bubble column separates into two populations: small
-# bubbles carried with the liquid, and fast large bubbles that short-circuit the
-# column. The large ones carry most of the gas throughput and almost none of the
-# residence time, so how much of the column they occupy decides the conversion.
+# Above a transition velocity a bubble column holds two populations: small bubbles
+# carried with the liquid, and fast large bubbles that short-circuit the column. In the
+# column of this page, with air, the large ones appear from about 0.05 m/s and the regime
+# is developed from about 0.1 m/s (Figure 3). At high velocity they carry most of the gas
+# and rise several times faster than the small ones, and the paper states that they largely
+# dictate the gas-phase conversion (p. 2627).
 #
-# Krishna and Ellenberger measured that holdup over a large data set and report that
-# it depends on almost nothing. This page runs their correlation, Eq. 19, against the
+# Krishna and Ellenberger measured their holdup over a large data set. They report that
+# above 0.1 m/s it is independent of the liquid, of the gas density and of how the
+# gas is distributed, but is affected significantly by the column diameter. This page runs their correlation, Eq. 19, against the
 # markers of their Figure 11, next to the Wilkinson correlation it replaced.
 
 # %%
@@ -125,8 +129,8 @@ def say(text, **v):
 # stage, the small ones in a much slower second.
 #
 # The design question is what fraction of the column the large bubbles occupy,
-# $\varepsilon_b$, because that fraction is gas that passes through in seconds
-# instead of minutes. Get it wrong and the predicted conversion is wrong.
+# $\varepsilon_b$, because that gas passes through several times faster than the
+# gas in the small bubbles. Get it wrong and the predicted conversion is wrong.
 #
 # The correlation in use at the time was Wilkinson's, which builds $\varepsilon_b$
 # from a bubble rise velocity that depends on gas density, liquid density,
@@ -372,7 +376,7 @@ def si_parameters(par):
 
 
 def reilly_transition(rho_G, k, liq):
-    """Reilly et al. (1994) Eq. 8. ``rho_G`` in kg/m3, ``k`` the constants, ``liq`` with
+    """Eq. 8 of the paper, after Reilly et al. (1994). ``rho_G`` in kg/m3, ``k`` the constants, ``liq`` with
     ``rho_L``, ``sigma`` and ``B`` in SI. Returns (eps_trans, V_small, U_trans)."""
     eps = k["aR"] * liq["B"] ** k["pB"] * np.sqrt(
         rho_G ** k["rR"] / liq["rho_L"] * liq["sigma"] ** k["sR"])
@@ -393,8 +397,8 @@ def morton(k, liq):
 
 
 def wilkinson(u_excess, rho_G, k, liq):
-    """Wilkinson et al. (1992) Eqs. 1, 3 and 4: eps_b at the excess velocity ``u_excess``
-    (m/s) and gas density ``rho_G`` (kg/m3). ``liq`` holds ``rho_L``, ``mu_L`` and
+    """Eqs. 1, 3 and 4 of the paper, after Wilkinson et al. (1992): eps_b at the excess velocity
+    ``u_excess`` over Wilkinson's own transition velocity (m/s) and gas density ``rho_G`` (kg/m3). ``liq`` holds ``rho_L``, ``mu_L`` and
     ``sigma`` in SI. Calls ``morton``."""
     rho_L, mu_L, sigma = liq["rho_L"], liq["mu_L"], liq["sigma"]
     mo = morton(k, liq)
@@ -570,6 +574,7 @@ def study(k, c):
     ln_excess = float(np.mean(np.log(ys / pred)))
     M["sf6_excess_over_extrapolation"] = float(np.mean(ys / pred - 1))
     M["sf6_excess_geometric"] = float(np.exp(ln_excess) - 1)
+    M["sf6_over_eq19"] = float(np.exp(np.mean(np.log(ys / eq19(xs, k, liq)))) - 1)
     M["sf6_log_excess"] = ln_excess
     M["sf6_log_excess_se"] = se
     M["sf6_excess_z_vs_zero"] = ln_excess / se
@@ -690,7 +695,8 @@ d_ours, d_wilk = P["delta_eps_b_this_work"], P["delta_eps_b_wilkinson"]
 say(r"""**1. Eq. (19) against the paper's own statistic.** On this figure the mean absolute
 deviation is <<mad:.3f>>. The paper's Table 3 gives $\delta = <<d_ours:.3f>>$ for its Eqs. 8 and
 19 over its full set. Same order, and this is one column and one liquid, so exact agreement
-is neither expected nor a test. The scatter is not digitisation: moving every abscissa by
+is neither expected nor a test. The paper's check on data outside its fit is the second row of Table 3 (p. 2634): 241 points of
+Wezorke (1986), with $\delta = 0.24$ for Eqs. 8 and 19 and 1.48 for Wilkinson. The scatter is not digitisation: moving every abscissa by
 <<dx:pct1>> and every holdup by <<dy:pct1>> at once, in the direction that raises the predicted
 to measured ratio, moves the mean absolute deviation by only <<shift:.2f>> percentage points.
 
@@ -935,9 +941,11 @@ plt.show()
 # `si_parameters` converts it.
 
 # %%
-say(r"""**Where Eq. 19 applies.** The paper recommends Eq. 19 over Wilkinson, with Reilly's Eq. 8 for the
-transition, and on this figure the level supports that. Its runs are solid-free, near atmospheric pressure. Its
-range is $U >$ <<win:g>> m/s, dispersion height above 1 m and columns up to <<dmax:g>> m. The authors state it
+say(r"""**Where Eq. 19 applies.** The paper recommends Eq. 19 over Wilkinson for the large-bubble holdup, with Reilly's Eq. 8 for the
+transition, and on this figure the level supports that. For the total holdup the two do equally well: Table 3 gives an average
+relative deviation of <<dt:.2f>> for Eqs. 8, 19 and 20 and <<dw:.2f>> for Wilkinson. The runs are solid-free, near atmospheric pressure. The
+range is $U >$ <<win:g>> m/s, dispersion height above 1 m and columns of 0.1 to <<dmax:g>> m, with water, tetradecane, two paraffin
+oils (1 to 2.9 mPa s) and dilute polyacrylamide solutions as liquids (Table 2): that no liquid property is needed was found for these. The authors state it
 for gas densities up to <<rsf6:g>> kg/m³, but their SF₆ runs stop at <<usf6:g>> m/s (Table 1), so above
 <<win:g>> m/s the data end at argon, <<rar:g>> kg/m³; they write that "The validity of this conclusion
 needs to be tested for higher gas densities" (p. 2633). For helium at low excess velocity
@@ -952,7 +960,10 @@ column diameter; at <<d:g>> m Eq. 19 would give <<low:pct0>> less.
 
 **At elevated pressure do not use it as it stands.** Krishna and Sie (2000) multiply the
 large-bubble rise velocity by $\sqrt{<<rref:g>>/\rho_G}$, which raises the holdup by a factor
-<<fac:.1f>> at <<rp:g>> kg/m³ (`F2.4`).""",
+<<fac:.1f>> at <<rp:g>> kg/m³ (`F2.4`). Figure 11 does not show such a factor: its SF₆ markers, at <<rsf6:g>> kg/m³ but near
+atmospheric pressure and below <<win:g>> m/s, lie on average <<s6:+pct0>> from Eq. 19 as it stands. The closure of `F2.3`, for a
+reactor at pressure, has no such factor either.""",
+    dt=P["delta_eps_total_this_work"], dw=P["delta_eps_total_wilkinson"], s6=M["sf6_over_eq19"],
     win=K["window"], dmax=P["D_T_max"], rsf6=GAS["SF6"], usf6=P["U_max_SF6"], rar=GAS["argon"], hb=-M["helium_over_eq19_reading_b"],
     d=K["d_big"], low=-M["eq19_vs_f23_prefactor_large_column"], rref=P["f24_rho_G_ref"],
     fac=M["f24_holdup_factor_at_pressure"], rp=P["f24_rho_G"])
@@ -961,11 +972,18 @@ large-bubble rise velocity by $\sqrt{<<rref:g>>/\rho_G}$, which raises the holdu
 # **Careful with $U_{df}$.** Eq. 19 is written in the *measured* dense-phase
 # velocity. When predicting rather than correlating you do not have that, and the
 # paper's recommendation is to substitute Reilly's $U_{\mathrm{trans}}$, which is
-# what its own model curves do.
+# what its own model curves do. Reilly's Eq. 8 has limits of its own (p. 2630). With
+# $B = 3.85$ it is a very good estimate for air with water and with tetradecane. For a
+# liquid mixture such as paraffin oil it is too low. It was developed on data up to
+# $\varepsilon_{\mathrm{trans}} = 0.32$, which it reaches in tetradecane at the density of SF₆.
+#
+# Give `wilkinson` the excess over Wilkinson's own transition velocity (Eq. 2,
+# `wilkinson_transition` in `F1.3`), not over that of `reilly_transition`: for air in
+# tetradecane the latter gives a lower holdup, most of all near 0.1 m/s.
 #
 # **Related pages.** `F2.3` (a reactor model with the slurry form of this closure), `F2.4` (its pressure rule), `F1.3` (Wilkinson's
 # correlation end to end, and the abscissa question), `F3.1` (gas–liquid reaction
-# regimes), `F1.1`, `F1.6`.
+# regimes), `F1.1` and `F1.2` (other holdup correlations for bubble columns).
 #
 # **Cite the source, not this page:** Krishna, R. and Ellenberger, J., *Gas holdup
 # in bubble column reactors operating in the churn-turbulent flow regime*, AIChE
@@ -1008,7 +1026,7 @@ for literal, name in (("63", "n_points"), ("13.8 %", "eq19_mean_abs_dev"), ("64 
                       ("27 %", "air_argon_over_helium_reading_a"),
                       ("21 %", "air_argon_over_helium_reading_b_clear"),
                       ("11 %", "wilkinson_air_over_helium_labelled"),
-                      ("13 %", "wilkinson_argon_over_helium_labelled")):
+                      ("13 %", "wilkinson_argon_over_helium_labelled"), ("-5 %", "sf6_over_eq19")):
     claims.says(literal, name)
 
 # %% [markdown]
