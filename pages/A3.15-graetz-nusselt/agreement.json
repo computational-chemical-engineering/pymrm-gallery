@@ -333,6 +333,16 @@
       "basis": "tolerance",
       "note": "the 11th mode is damped below 1e-16 at the calibration runs"
     },
+    "cup_mean_six_pairs_err": {
+      "kind": "value",
+      "value": 0.0045689009611113995,
+      "rtol": 0.01
+    },
+    "cup_mean_two_pairs_err": {
+      "kind": "value",
+      "value": 0.009293847891781115,
+      "rtol": 0.01
+    },
     "kc_spread_2d_route": {
       "kind": "value",
       "value": 0.15581193705865562,
@@ -539,6 +549,12 @@
     "kc_10_vs_20_modes": [
       "below 1e-12"
     ],
+    "cup_mean_six_pairs_err": [
+      "0.5 %"
+    ],
+    "cup_mean_two_pairs_err": [
+      "1 %"
+    ],
     "kc_spread_calibration_unfitted": [
       "15.6 %"
     ],
@@ -732,6 +748,12 @@
     ],
     "kc_10_vs_20_modes": [
       "2 modes instead of 10"
+    ],
+    "cup_mean_six_pairs_err": [
+      "one pair fewer"
+    ],
+    "cup_mean_two_pairs_err": [
+      "one pair fewer"
     ],
     "kc_spread_2d_route": [
       "theta_cup(x) from the nu_r=0 solve"

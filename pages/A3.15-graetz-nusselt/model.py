@@ -72,7 +72,8 @@ class GraetzTube:
         two cross-section means follow it.
     inv_pe2 : float, optional
         ``1/Pe^2``, the axial conduction term; 0 is Graetz's equation. The inlet stays at
-        ``theta = 1``, so conduction back into the feed is left out.
+        ``theta = 1``, so the cooling of the feed by conduction before
+        ``x = 0`` is left out.
     inv_bi : float, optional
         ``1/Bi``, the wall resistance over the liquid's: ``k/(h R)`` for an
         outside film, ``D/(k_w R)`` for a first-order wall reaction; 0 puts the

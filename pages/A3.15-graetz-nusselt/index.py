@@ -1380,6 +1380,21 @@ claims.bound("kc_10_vs_20_modes", KC20_GAP, max=1e-12, basis="tolerance",
 brk("2 modes instead of 10", "kc_10_vs_20_modes",
     max(abs(a / b - 1) for a, b in zip(cal_kc(MU[:2], P_CUP[:2]), v20)))
 
+
+def cup_truncation(x, k):
+    """Relative shortfall of the cup mean at ``x`` when only the first ``k`` modes are kept."""
+    terms = P_CUP_HI * np.exp(-MU_HI ** 2 * x)
+    return 1 - terms[:k].sum() / terms.sum()
+
+
+print("\n      Nearer the inlet a short series is not enough. The cup mean comes out too low by")
+print(f"      {100 * cup_truncation(1e-3, 6):.2f} % at x = 0.001 with the six pairs printed above, and by "
+      f"{100 * cup_truncation(0.014, 2):.2f} % at x = 0.014 with the first two.")
+claims.value("cup_mean_six_pairs_err", cup_truncation(1e-3, 6), rtol=0.01)
+claims.value("cup_mean_two_pairs_err", cup_truncation(0.014, 2), rtol=0.01)
+brk("one pair fewer", "cup_mean_six_pairs_err", cup_truncation(1e-3, 5))
+brk("one pair fewer", "cup_mean_two_pairs_err", cup_truncation(0.014, 1))
+
 print("\n    Does it depend on the eigenfunction route at all? Invert the same")
 print("    three rows through the 2-D SOLVE's own theta_cup(x) curve instead:")
 print("    no eigenfunction anywhere, only the finite-volume field.")
@@ -2076,10 +2091,11 @@ print(f"\nNewton iterations over the {len(_nits)} van Leer solves on this page: 
 # compares the wall resistance with a closed form and the slab with a balance over
 # its own cross-section.
 #
-# **With `inv_pe2` the feed value stays imposed at $x = 0$**, so the heat conducted
-# back into the feed is left out. When the feed line itself is not cooled, the outlet
-# temperature then comes out too high, and at low $\mathrm{Pe}$ the correction can
-# have the wrong sign. Do not put a Taylor dispersion coefficient in it: the resolved
+# **With `inv_pe2` the feed value stays imposed at $x = 0$.** A hot feed then gives
+# heat to the tube by conduction without cooling itself. When the feed line is not
+# cooled, the real liquid is already partly cooled at $x = 0$, so the computed outlet
+# temperature is too high, and in a short tube the correction can have the wrong
+# sign. Do not put a Taylor dispersion coefficient in it: the resolved
 # velocity profile already gives that spreading.
 #
 # **Solve the limited convection by Newton with `ConvFluxTVD`.** A pure
@@ -2101,13 +2117,13 @@ print(f"\nNewton iterations over the {len(_nits)} van Leer solves on this page: 
 #
 # **Read the amplitude table before lumping.** A "Nusselt number for a tube" of
 # $\mu_1^2/2$ is the $x\to\infty$ limit. The local value in the entrance is higher,
-# and near the inlet the ratio grows as $x^{-1/3}$. For a uniform feed in a tube with
-# its wall at a fixed temperature, the printed $p_i$ and $\mu_i$ above give the
-# cup-mean temperature downstream of the entrance; the closer to the inlet, the more
-# of them it takes.
+# and near the inlet it grows as $x^{-1/3}$. For a uniform feed in a tube with its
+# wall at a fixed temperature, the six $p_i$ and $\mu_i$ printed above give the
+# cup-mean temperature within 0.5 % from $x = 0.001$ on; the first two give it within
+# 1 % from $x = 0.014$ on (§8f prints both errors).
 #
 # **Quote the errors of both axes, not the agreement number.** On a 2-D grid they can
-# have opposite signs, and then the number at one grid is far smaller than either
+# have opposite signs, and then the number at one grid can be far smaller than either
 # (§3b). With equal signs they add. Measure each axis on its own ladder and quote the
 # sum of the two magnitudes.
 #
@@ -2150,8 +2166,9 @@ for _lit, _name in (("below 1e-10", "newton_vs_deferred_field"),
                     ("below 1e-7", "fit_window_bias_exact_series"),
                     ("below 1e-12", "kc_10_vs_20_modes")):
     claims.says(_lit, _name)
-# the numbers written in the opening and in "What pymrm adds"
-for _lit, _name in (("15.6 %", "kc_spread_calibration_unfitted"),
+# the numbers written in the opening, in "What pymrm adds" and in the reuse section
+for _lit, _name in (("0.5 %", "cup_mean_six_pairs_err"), ("1 %", "cup_mean_two_pairs_err"),
+                    ("15.6 %", "kc_spread_calibration_unfitted"),
                     ("21.6 %", "k_drop_unfitted_water"),
                     ("15 %", "film_k_water_over_his"),
                     ("6.9 %", "kc_middle_over_upper_head_largest"),

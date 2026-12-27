@@ -172,11 +172,14 @@ would widen the spread.
 
 - 2026-12-27: the Reuse advice named `inv_pe2` a term for axial dispersion. It is axial
   conduction with the feed value imposed at x = 0; without a cooled feed line the outlet
-  temperature then comes out too high, and at low Pe the correction can have the wrong sign.
+  temperature then comes out too high, and in a short tube the correction can have the
+  wrong sign.
 - 2026-12-27: the Reuse advice said that the asymptotic Nusselt number is wrong by an order of
   magnitude in the entrance. A factor of ten holds only very close to the inlet.
-- 2026-12-27: the Reuse advice took a fit that is tested out of sample as sufficient. Graetz's
-  fitted constants pass that test on his other runs, and the departure from the model stays hidden.
+- 2026-12-27: the Reuse advice called Graetz's test on the other liquids the right one. His
+  fitted constants pass it, and the departure from the model stays hidden.
+- 2026-12-27: called this problem the ancestor of every entrance-length correlation. That was not
+  checked against a source.
 - 2026-12-27: the opening did not say that the resistance of the water layer is fitted to the same
   three runs.
 - 2026-12-27: said that both variants of §8j are compared with a closed form (the slab is compared
