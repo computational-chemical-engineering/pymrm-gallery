@@ -95,8 +95,8 @@ def say(text, **v):
 #
 # Without flow, heat crosses a packed bed through the particles and the gas between them. The gas path is
 # short near the contact points, so heat converges there when the solid conducts much better than the gas. The formula of Zehner and Schlünder (1970) is a common closed form for this, also as the
-# stagnant part of the conductivity of a bed with flow. `A3.12` treats the older sum of mechanisms of Yagi
-# and Kunii, with a contact-film thickness read from figures. Here a geometry gives a closed form, and the
+# stagnant part of the conductivity of a bed with flow. `A3.12` treats the older model of Yagi
+# and Kunii, several mechanisms partly in series, with a contact-film thickness read from figures. Here a geometry gives a closed form, and the
 # page tests that geometry.
 #
 # Zehner and Schlünder (1970), and Bauer and Schlünder (1978), who added contact and radiation, were not
@@ -1153,7 +1153,7 @@ print(f"run time (here {time.time() - T_START:.0f} s)")
 #   interface where the film is thin, and use the series resistance of the segment between cell centres.
 # - Limits: no radiation, no flow, ratios of at least 1, porosity 0.40 for the single numbers.
 #
-# Related pages: `A3.12` (Yagi and Kunii, the sum of mechanisms), `A3.15` (the radial operator in a tube),
+# Related pages: `A3.12` (Yagi and Kunii, several mechanisms partly in series), `A3.15` (the radial operator in a tube),
 # `D1.1` (a fixed bed that needs such a conductivity).
 
 # %%
