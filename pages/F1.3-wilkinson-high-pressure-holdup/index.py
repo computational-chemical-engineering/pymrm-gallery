@@ -17,7 +17,7 @@
 # %% [markdown]
 # ---
 # title: "Wilkinson's high-pressure bubble-column holdup correlation"
-# description: "Four equations that predict gas holdup from fluid properties alone. Run end to end, the transition equation leaves almost no small bubbles at atmospheric pressure, and separately the large-bubble rise velocity is too low, which gives too much large-bubble holdup. The two errors partly cancel in the total holdup, which is what the correlation was fitted to."
+# description: "Four equations that predict gas holdup from fluid properties and the gas velocity. Run end to end, the transition equation leaves almost no small bubbles for helium, air and argon at atmospheric pressure, and separately the large-bubble rise velocity is too low, which gives too much large-bubble holdup. The two errors partly cancel in the total holdup, which is what the correlation was fitted to."
 # categories: [sec:F, struct:S1, tier:T1, data:tier4, phase:gas-liquid]
 # date: 2026-07-31
 # ---
@@ -32,15 +32,17 @@
 # written for **scale-up of high-pressure bubble columns**, and pressure enters it
 # in exactly one place: the gas density.
 #
-# **Wilkinson's correlation predicts the total gas holdup reasonably well, but not how the gas is divided over
-# small and large bubbles. In a 0.10 m column with tetradecane at atmospheric pressure, above 0.1 m/s, its total
-# is on average within 2 % for helium, 13 % low for air and 23 % low for argon. For air, however, it gives the small
-# bubbles a holdup of 0.003, where a gas voidage of 0.139 was measured between the large bubbles, and over the
-# large-bubble markers of all gases together it gives about 80 % too much. The two errors largely cancel in the total, the only holdup the correlation was
-# fitted to. For a reactor model that needs the split, in a pure liquid, use Reilly's transition equation with Krishna and
-# Ellenberger's Eq. 19; above 0.1 m/s their data go no further than argon, 1.83 kg/m³.**
+# **At atmospheric pressure Wilkinson's correlation predicts the total gas holdup reasonably well, but not how
+# the gas is divided over small and large bubbles. In a 0.10 m column with tetradecane and a sintered glass plate,
+# above 0.1 m/s, its total is on average within 2 % for helium, 13 % low for air and 23 % low for argon. For air,
+# however, it gives the small bubbles a holdup of 0.003, where a gas voidage of 0.139 was measured between the large
+# bubbles, and over the large-bubble markers of all gases, each taken as air, it gives about 80 % too much. The two
+# errors largely cancel in the total, the only holdup the correlation was fitted to. For a reactor model that needs
+# the split, in water or tetradecane above 0.1 m/s, use Reilly's transition equation with Krishna and Ellenberger's
+# Eq. 19; their data there go no further than argon, 1.83 kg/m³, and in water
+# only to air.**
 #
-# The numbers are computed below, on markers from two figures of Krishna and Ellenberger (1996).
+# The numbers are computed below, on markers and points of Figures 5, 6 and 11 of Krishna and Ellenberger (1996).
 
 # %%
 # Bootstrap: the pymrm this page was checked with, and the gallery files it was
@@ -128,8 +130,8 @@ def say(text, **v):
 # original paper, *AIChE Journal* **38**(4) 544–554 (1992), was not available. What
 # is used here is the correlation **as reprinted in full by Krishna and Ellenberger
 # (1996)**, their Eqs. 1–4, verified equation by equation on 600 dpi renders of
-# that paper. Krishna and Ellenberger are testing Wilkinson's correlation and
-# replacing it, so they are a hostile witness rather than a neutral one; every
+# that paper. Krishna and Ellenberger test Wilkinson's correlation and propose
+# another one; every
 # statement on this page that depends on their opinion is marked as theirs. What
 # does *not* depend on them is the algebra, which is what most of this page is
 # about. Wilkinson et al. (1992) are cited as the origin of the result; Krishna and
@@ -1142,8 +1144,8 @@ for r, seen in zip(FIG6_RHO, FIG6_CURVE_EPS):
           f"this page computes {float(reilly_transition(r)[0]):.3f}")
 print("   -> the authors' own Reilly curve is reproduced to within its drawn width.")
 ew_, _, uw_ = (float(v) for v in wilkinson_transition(GAS["argon"]))
-print(f"   Wilkinson's curves lie on the axis for helium, and rise to {FIG6_WILK_ARGON[0]:.4f} and "
-      f"{FIG6_WILK_ARGON[1]:.4f} m/s at argon;")
+print(f"   Wilkinson's curves lie on the axis for helium, and rise at argon to a holdup of {FIG6_WILK_ARGON[0]:.4f} and "
+      f"a velocity of {FIG6_WILK_ARGON[1]:.4f} m/s;")
 print(f"   eqs. 2 and 3 give {ew_:.4f} and {uw_:.4f} m/s there. The reading error is about 0.001 in")
 print("   eps_trans and 0.0003 m/s in U_trans, so this supports the transcription of eq. 2.")
 print("\n   Reilly's drawn U_trans curve is not eq. 8 as printed. It is the eps_trans of eq. 8")
@@ -1663,8 +1665,8 @@ say(r"""**First, the correlation has two defects, and they can be separated.**
 Krishna and Ellenberger report that Wilkinson underpredicts the dense-phase
 parameters and overpredicts the large-bubble holdup, and give a statistic for
 each. Running the equations end to end shows these are *not* the same fact.
-Eq. 2 puts the regime transition <<d_ar:.1f>>–<<d_air:.1f>> decades too low at argon and air
-and <<d_he:.1f>> decades too low at helium, which empties the small-bubble population;
+Eq. 2 puts the transition holdup <<d_ar:.1f>>–<<d_air:.1f>> decades below the measured dense-phase voidage at argon and air
+and <<d_he:.1f>> decades below it at helium, which empties the small-bubble population;
 that defect is entirely Eq. 2's, and at <<sf6:g>> kg/m³ it is still a factor of
 <<r_sf6:.1f>> against Reilly while at <<he_rho:g>> kg/m³ it is a factor of $<<r_he:tex1>>$.
 But at the *measured* excess velocity Eq. 2 does not enter at all, and the
@@ -1849,27 +1851,56 @@ print("extrapolations, drawn to show where they disagree, not to settle it.")
 # %% [markdown]
 # ## Reuse
 #
-# **Five standalone functions.** `wilkinson_transition`, `wilkinson_vb`,
-# `wilkinson`, `reilly_transition` and `eq19` take SI arguments, and *must* take
-# SI arguments, because two of them are unit-bound. `wilkinson(U, rho_G, liquid)`
+# **Five functions.** `wilkinson_transition`, `wilkinson_vb`, `wilkinson`,
+# `reilly_transition` and `eq19` take SI arguments, and *must* take SI arguments: the
+# constants of Eqs. 2, 8 and 19 carry units, and `K` holds $g$ in m/s². To lift them,
+# take the dictionary `K`, the helper `morton` and the defaults `TETRA` and `D_T` with
+# them. Some values come from the data files: write `B=3.85` and `D_max=0.63` in `K`,
+# `TETRA = (763, 2.2e-3, 0.027)` (density, viscosity and surface tension in SI units) and
+# `D_T = 0.10`. `wilkinson(U, rho_G, liquid)`
 # runs the whole correlation from a superficial velocity and returns every
 # intermediate; below $U_{\mathrm{trans}}$ it returns the homogeneous branch.
 # Every constant is in the dictionary `K`; pass a modified copy as
 # `k=` to test a different transcription.
-#
-# **Which transition closure to use.** Krishna and Ellenberger recommend Reilly's
-# Eq. 8 with $\varepsilon_{df} = \varepsilon_{\mathrm{trans}}$ and
-# $U_{df} = U_{\mathrm{trans}}$, and at atmospheric conditions that is clearly
-# right. **Do not read this page as saying that Wilkinson's Eq. 2 takes over at
-# high pressure: it does not.** In the liquids of Table 2, Eq. 8 exceeds Eq. 2 at every density, so there is
-# no density at which the page's own figure shows Eq. 2 overtaking it, and the
-# measured dense-phase voidage rises with density too, which Eq. 2's ceiling caps.
-# For a pressurised column **neither** closure has support in this source: Eq. 8 was
-# developed on data reaching the ceiling stated above, which SF₆ already exceeds,
-# and it gives $\varepsilon_{\mathrm{trans}} > 1$ at high enough density: do not use it
-# where it returns more than 0.32. Eq. 8 remains the better-supported of the two, and above the
-# SF₆ density the honest answer is that this source does not settle the question.
-#
+
+# %%
+FIG3_END = (0.047, 0.23)        # Fig. 3, air: end of the homogeneous regime (U in m/s, holdup), read by eye
+SF6_TOTAL = (0.27, 0.30)        # Fig. 5: total holdup of SF6 at 0.06 to 0.075 m/s, read by eye
+_e8 = [float(reilly_transition(r)[0]) for r in FIG6_RHO]
+_w, _r = wilkinson_transition(FIG6_RHO[1]), reilly_transition(FIG6_RHO[1])
+say(r"""**Which transition closure to use.** Krishna and Ellenberger recommend Reilly's
+Eq. 8 with $\varepsilon_{df} = \varepsilon_{\mathrm{trans}}$ and
+$U_{df} = U_{\mathrm{trans}}$. At atmospheric pressure it is far closer to the measured
+dense-phase voidage than Eq. 2: in tetradecane (Figure 6) it deviates by
+<<he:+pct0>> for helium, <<air:+pct0>> for air and <<ar:+pct0>> for argon.
+**Do not read this page as saying that Wilkinson's Eq. 2 takes over at
+high pressure: it does not.** In the liquids of Table 2, Eq. 8 exceeds Eq. 2 at every density, so there is
+no density at which the page's own figure shows Eq. 2 overtaking it, and the
+measured dense-phase voidage rises with density too, which Eq. 2's ceiling caps.
+
+**A pressurised column: judge it by its gas density.** In both closures pressure enters
+only through the gas density. Hydrogen at 20 bar and room temperature (about 1.6 kg/m³) is lighter than
+the argon of the source. The source compares Eq. 8 with a measured dense-phase voidage up to argon,
+<<rho_ar:g>> kg/m³ (Figure 6). At SF₆, <<rho_sf:g>> kg/m³, the runs end at 0.075 m/s. There Eq. 8 is too high in tetradecane: it
+gives <<e_sf:.2f>>, while the total holdup of Figure 5, large bubbles included, is
+<<t0:.2f>> to <<t1:.2f>> at 0.06 to 0.075 m/s (read by eye). Eq. 2 gives <<w_sf:.2f>> there, so
+Eq. 8 remains the better of the two. Above 0.1 m/s it is not tested with SF₆. The authors note that the data
+behind Eq. 8 go up to a transition holdup of 0.32 (p. 2630). Above the SF₆ density **neither** closure has
+support in this source, and at high enough density Eq. 8 gives
+$\varepsilon_{\mathrm{trans}} > 1$.
+
+**Neither closure gives the measured transition point of this source.** For air in
+tetradecane (0.10 m column, sintered glass plate) the homogeneous regime of Figure 3 ends
+at about <<u3:.3f>> m/s and a holdup of about <<e3:.2f>> (read by eye). Eq. 8 gives
+<<ur:.3f>> m/s and <<er:.2f>>, Eq. 2 gives <<uw:.4f>> m/s and <<ew:.3f>>. What the
+source tests is Eq. 8 as an estimate of the dense-phase voidage and velocity above 0.1 m/s. The authors
+recommend Eq. 8 for the transition parameters too (p. 2634); for this case it does not agree with their Figure 3.
+""", he=_e8[0] / FIG6_EPS_DF[0] - 1, air=_e8[1] / FIG6_EPS_DF[1] - 1, ar=_e8[2] / FIG6_EPS_DF[2] - 1,
+    rho_ar=GAS["argon"], rho_sf=GAS["SF6"], e_sf=float(reilly_transition(GAS["SF6"])[0]),
+    w_sf=float(wilkinson_transition(GAS["SF6"])[0]), t0=SF6_TOTAL[0], t1=SF6_TOTAL[1],
+    u3=FIG3_END[0], e3=FIG3_END[1], ur=float(_r[2]), er=float(_r[0]), uw=float(_w[2]), ew=float(_w[0]))
+
+# %% [markdown]
 # **Which holdup correlation to use.** For $U > 0.1$ m/s, dispersion heights
 # above 1 m, Eq. 19 with Eq. 8 (and Eq. 20 for the total). The authors state it for gas
 # densities up to 6.7 kg/m³, but their SF₆ runs stop at 0.075 m/s (Table 1), so above
@@ -1879,20 +1910,18 @@ print("extrapolations, drawn to show where they disagree, not to settle it.")
 # it against these same markers. If only the total holdup is needed, Wilkinson's
 # correlation is usable at the conditions of Validation 5, with the deviations printed
 # there; do not take its small-bubble or large-bubble part from it. Its other value is
-# as a *structure*: it is the
-# correlation that says the split follows from a regime transition, and if you need
-# the transition itself, it is Eq. 2 or Reilly's Eq. 8 and nothing else in either
-# paper. **Do not evaluate Wilkinson at the plotted abscissa and read the result as
+# as a *structure*: the split follows from the holdup and the velocity at the regime
+# transition, as it also does when Eq. 8 is used with Eqs. 19 and 20. **Do not evaluate Wilkinson at the plotted abscissa and read the result as
 # an end-to-end prediction**: at small excess velocity the two differ by a large
 # factor, as the abscissa study shows.
 #
 # **Where the closure is consumed.** [`F2.3`](../F2.3-slurry-bubble-column-ft/)
-# builds the `S7` two-phase bubble-column reactor that needs $\varepsilon_b$; `F1.9`
-# is the regime-transition page proper.
+# builds the `S7` two-phase bubble-column reactor that needs $\varepsilon_b$;
+# [`F1.9`](../F1.9-zahradnik-regime-transition/) is the regime-transition page proper.
 #
 # **Related pages.** [`F1.4`](../F1.4-krishna-ellenberger-holdup/) (the replacement
 # correlation and the data), [`F2.3`](../F2.3-slurry-bubble-column-ft/) (the reactor
-# model), `F1.9` (regime transition), [`F3.1`](../F3.1-hatta-regimes/) (gas–liquid
+# model), [`F1.9`](../F1.9-zahradnik-regime-transition/) (regime transition), [`F3.1`](../F3.1-hatta-regimes/) (gas–liquid
 # reaction regimes).
 #
 # **Cite the origin, and the text it was read from.** The correlation is Wilkinson,
