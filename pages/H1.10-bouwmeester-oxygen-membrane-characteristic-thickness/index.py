@@ -27,18 +27,18 @@
 # **Catalog ID:** `H1.10` · **Structures:** `S3` · **Tier:** T1
 #
 # The thickness at which the exchange of oxygen at the two surfaces halves the flux through a dense oxide membrane
-# marks the change from control by diffusion to control by the surfaces: below it a thinner membrane still passes
-# more oxygen, but gains less and less. Bouwmeester, Kruidhof and Burggraaf (1994) calculate it as $L_c$ for a
-# small pressure difference, here taken at the 1e5 Pa of the feed (at 10 Pa their $L_c$ is about 30 times larger),
-# and compare it with thicknesses estimated from experiments on erbia-stabilised bismuth oxide (BE25) between pure
-# oxygen and helium with about 10 Pa of oxygen. **At such a large pressure ratio the half-flux thickness depends on
-# where at each surface the exchange rate is taken: 42 $L_c$ at the pressure of the gas, 1.9 $L_c$ at the pressure in
-# the solid and 3.5 $L_c$ averaged over ln P between the two, against 3.8 and 4.2 $L_c$ from the experiments at 650 and 800
-# °C.** The averaged rate is the page's choice, not the paper's. It gives thicknesses 8 % and 16 % below those from the
-# experiments, for which the paper prints no uncertainty; another average gives another thickness. With it, and also
-# with the rate at the pressure in the solid, the flux depends more strongly on the feed pressure as the membrane
-# gets thinner, the direction that the paper reports (p. 189); with the rate at the gas pressure it depends less
-# strongly.
+# marks the change from control by diffusion to control by the surfaces: below it a thinner membrane still passes more
+# oxygen, but each further halving of the thickness raises the flux by a smaller factor. Bouwmeester, Kruidhof and
+# Burggraaf (1994) calculate it as $L_c$ for a small pressure difference, here taken at the 1e5 Pa of the feed (at 10
+# Pa their $L_c$ is about 30 times larger), and compare it with thicknesses estimated from experiments on
+# erbia-stabilised bismuth oxide (BE25) between pure oxygen and helium with about 10 Pa of oxygen. **At such a large
+# pressure ratio the half-flux thickness depends on where at each surface the exchange rate is taken: 42 $L_c$ at the
+# pressure of the gas, 1.9 $L_c$ at the pressure in the solid and 3.5 $L_c$ averaged over ln P between the two,
+# against 3.8 and 4.2 $L_c$ from the experiments at 650 and 800 °C.** The averaged rate is the page's choice, not the
+# paper's. It gives thicknesses 8 % and 16 % below those from the experiments, for which the paper prints no
+# uncertainty; another average gives another thickness. With the average over ln P, and also with the rate at the
+# pressure in the solid, the flux depends more strongly on the feed pressure as the membrane gets thinner, the
+# direction that the paper reports (p. 189); with the rate at the gas pressure it depends less strongly.
 
 # %%
 # Bootstrap: the pymrm this page was checked with, and the gallery files it was
@@ -787,7 +787,8 @@ assert _jE[0] > _jE[1] > _jE[2], "reading E no longer falls with the permeate pr
 say("- `model.Case` holds one membrane; for another oxide set `T_C`, `sigma_r`, `j_r` and the exponents `a` and `m`,"
     " whose defaults are those of BE25 (Eq. 10 gives $m$ = 1/2 for CSZ). `t_ion` is one constant over the whole thickness: use it only"
     " where it is close to 1. Otherwise set `t_ion` = 1 and let `sigma_r` and `a` describe the product $t_{el}t_{ion}\\sigma_{total}$ of"
-    " Eq. (3) between the two pressures. Set `P1`, `P2` and `reading` too: their defaults are 1e5 Pa, 10 Pa and reading A. `sigma_r` and `j_r` belong to `P_REF` = 1e5 Pa:"
+    " Eq. (3) between the two pressures as a power law, which fails where the product has a minimum between them."
+    " Take $L_c$ from `lc_eq6` with the product at the pressure itself, not from `lc_case`. Set `P1`, `P2` and `reading` too: their defaults are 1e5 Pa, 10 Pa and reading A. `sigma_r` and `j_r` belong to `P_REF` = 1e5 Pa:"
     " convert a value given at another pressure $P$ with $(10^5/P)^a$ and $(10^5/P)^m$ first. `lc_case` gives $L_c$ at 1e5 Pa;"
     " for an air feed call `lc_eq6` with the values at the feed pressure. Do not use reading A to choose a sweep gas: it"
     " takes the permeate rate at the gas pressure, so in this range the flux rises with the permeate pressure (BE25, 650 °C, 0.16 cm,"
