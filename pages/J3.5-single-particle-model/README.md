@@ -123,8 +123,8 @@ not be assumed on another cell. The cause is not known.
 - 2026-12-27: said that the applicability calculator can "decide *before* any solve" whether the reduction may be used. It shows where
   it may not be used. It does not give the size of the error, and the page's models also need S_c far below one, because they
   leave out diffusion inside the particles.
-- 2026-12-27: named chromatography columns and a slowly deactivating pellet as cases for the reduction pattern. Neither was tried, and in a column the
-  correction grows with the length.
+- 2026-12-27: named chromatography columns and a slowly deactivating pellet as cases for the reduction pattern. Neither was tried, and a column has no
+  almost uniform state at leading order.
 - 2026-12-27: said "The industry answer is the *single particle model*". Marquis et al. say that battery management systems
   use equivalent circuit models (page A3693).
 - 2026-12-22: wrote the matrix ohmic drop as "\frac{I\delta_c}{2\sigma}", and computed it so in the

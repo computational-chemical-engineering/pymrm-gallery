@@ -17,7 +17,7 @@
 # %% [markdown]
 # ---
 # title: "Marquis et al. (2019): when a single particle model can replace the full battery model"
-# description: "The single particle model without (SPM) and with (SPMe) an electrolyte correction, tested against the full model of the 1993 lithium cell. The correction makes the voltage error at low current far smaller. What remains falls with the square of the current only up to about 1 A/m², where the salt concentration stays close to uniform; near 5 A/m² about half of the salt at the current collector is gone."
+# description: "The single particle model without (SPM) and with (SPMe) an electrolyte correction, tested against the full model of the 1993 lithium cell. The correction makes the voltage error at low current far smaller. The error that remains grows with the square of the current up to about 1 A/m², where the salt concentration stays close to uniform, and faster above it; near 5 A/m² about half of the salt at the current collector is gone."
 # categories: [sec:J, struct:S8, struct:S10, struct:S3, tier:T1, data:tier6, phase:liquid-solid]
 # date: 2026-07-31
 # ---
@@ -1602,8 +1602,8 @@ print(f"\n{len(BREAK)} rows over {len(claims.metrics)} claims; {len(_caught)} cl
 # transport process that is fast enough to leave an almost uniform state at leading
 # order, and a correction that stays small for the whole transient. A solid with small
 # temperature differences inside is another candidate (not tried here). A chromatography
-# column is not: its leading order is a moving band, and the correction grows with the
-# length of the column. What carries over: constant operators and one eigendecomposition (or one
+# column is not: at leading order the concentration is a band or a front that moves
+# through the column, not an almost uniform state. What carries over: constant operators and one eigendecomposition (or one
 # `splu`) per transient; the known leading-order flux on the faces with the
 # balancing datum in a Neumann dictionary, so conservation is an identity; and an
 # exact quasi-steady solution to test the operator against.
@@ -1611,7 +1611,8 @@ print(f"\n{len(BREAK)} rows over {len(claims.metrics)} claims; {len(_caught)} cl
 # **The applicability calculator.** `salt_group`, `c_e`, `kappa_hat`, `s_c`, `c_r` and the
 # root of the collector concentration cost milliseconds and show *before* any solve where the
 # reduction may not be used. They do not predict the size of the error: on Marquis et al.'s own
-# cell the salt group is 0.10 at 1 C and the SPMe error 3.04 mV, on this cell 1.04 and 2.8 mV at 5 A/m².
+# cell the salt group is 0.10 at 1 C and the SPMe error 3.04 mV (discharge to 3.2 V), on this cell 1.04
+# and 2.8 mV at 5 A/m² ($0.05\le u\le0.80$). The cells also differ in their open-circuit curves.
 # `SPMe`, `v_spm` and `Cell` contain no diffusion inside the particles, so they need $S_c\ll1$
 # (`s_c`), which is stricter than the $S_c\ll1/\mathcal{C}_e$ of Table VI when $\mathcal{C}_e$ is
 # small. The utilisation at the particle surface runs ahead of its mean by about $S_c/15$, and no
