@@ -26,11 +26,12 @@
 #
 # **Catalog ID:** `D3.3` · **Structures:** `S2` (a steady wall-cooled plug-flow tube, one sparse finite-volume Newton system) · **Tier:** T1
 #
-# **At equal catalyst, a wall-cooled methanol tube with a temperature maximum makes more methanol than the best isothermal tube: 4 % more with the rate
-# law of Graaf et al. (1988), 1 % more with that of Vanden Bussche and Froment.** This holds at the feed and 9.8 MPa of Vanden Bussche and Froment (1996),
-# the feed entering at the coolant temperature, set at its best value; 10 K colder, it falls behind the isothermal tube. Tube, cooling and catalyst load
-# are chosen here. The best temperature falling with conversion is textbook knowledge; the page gives the size. Both rate laws are extrapolated: the
-# pressure and the hot spot (267 and 285 °C) exceed their data (to 245 and 280 °C).
+# **At equal catalyst, a wall-cooled methanol tube can make more methanol than the best isothermal tube: 4 % more with the rate law of
+# Graaf et al. (1988), 1 % more with that of Vanden Bussche and Froment (page C2.5).** This holds for one tube, cooling and catalyst load
+# chosen here, at the feed composition and 9.8 MPa of Vanden Bussche and Froment (1996), the feed entering at the coolant temperature, set at
+# its best value. With a third of that cooling, or with the coolant 10 K colder, the cooled tube falls behind; 10 K hotter it falls behind
+# with the second rate law. The best temperature falling with conversion is textbook knowledge; the page gives the size of the gain. Both
+# rate laws are extrapolated: the pressure and the hot spot (267 and 285 °C) exceed their data (to 245 and 280 °C).
 #
 # Vanden Bussche and Froment set two methanol reactors against the usual multibed adiabatic one: multitubular reactors "provide quasi isothermal
 # conditions, yielding higher conversions" (p. 729), and in their reversed-flow reactor "the temperature decrease towards the reactor exit allows for a
@@ -662,6 +663,14 @@ def part_hot(cfg, ns=NS_LAW, tag="r5_vbf"):
     return {f"{tag}_T_max_C": rich(lv, "T_max") - 273.15, "_Tc": rich(lv, "T")}
 
 
+def part_weak(factor=1.0 / 3.0, ns=NS_LAW, **edit):
+    """The rate law of page C2.5 with ``factor`` times the chosen cooling, each tube at its best temperature: outlet
+    methanol minus that of the best isothermal tube."""
+    cfg = cfg_vbf(**edit)
+    lv = [{"d": best(n, a=factor * A_D, cfg=cfg)["y"] - best(n, iso=True, cfg=cfg)["y"]} for n in ns]
+    return {"r5_vbf_Delta_third": rich(lv, "d")}
+
+
 def part_cross(ns=NS_LAW):
     """Each rate law's tube at the best coolant temperature of the other: outlet methanol minus that of its own best isothermal tube."""
     cv, out = cfg_vbf(), {}
@@ -829,6 +838,7 @@ jobs2 = {
     "brk_p98": lambda: part_r2(cfg_of(p=P_BAR / 10.0)), "brk_a64": lambda: part_r3(a=64.0),
     "brk_dh0": lambda: part_r4_design(cfg_of(dH=np.zeros(3))),
     "vbf_hot": lambda: part_hot(cfg_vbf()), "vbf_off": lambda: part_offset(cfg=cfg_vbf(), ns=NS_LAW, tag="r5_vbf"), "cross": part_cross,
+    "vbf_weak": part_weak,
 }
 with np.errstate(all="ignore"):
     B2 = dict(zip(jobs2, D.pmap(list(jobs2.values()))))
@@ -1022,12 +1032,14 @@ VBF = part_law("vbf", levels=[RES[("vbf", n)] for n in NS_LAW])
 say("The gain depends on the rate law. With the constants that Graaf's group published in 1990 (Nestler et al., 2020, Table 6) the chosen tube gains "
     "<<gd:.5f>> (<<gm:.1f>> % more methanol formed), and it exceeds 5e-4 from NTU <<gl:.2f>> to <<gh:.1f>>. With the CO$_2$-route rate law of Vanden Bussche "
     "and Froment (J. Catal. 161, 1996; page C2.5) it gains <<vd:.5f>> (<<vm:.1f>> %), and it exceeds 5e-4 only between NTU <<vl:.2f>> and <<vh:.1f>>. "
+    "With a third of the chosen cooling (NTU <<n3:.2f>>) that tube falls behind its best isothermal tube (<<v3:+.4f>>). "
     "With the rate law of page C2.5 the hot spot is <<vhot:.0f>> °C, above the 280 °C and the 51 bar at which its data end (J. Catal. 161, p. 1), so that gain is an "
     "extrapolation too. Equilibrium, heats, feed and catalyst are the same in all three; the best coolant temperature is not: it is <<tcg:.1f>> K with Graaf's constants "
     "of 1988 and <<tcv:.1f>> K with the rate law of page C2.5. At the best coolant temperature of the other rate law, the tube gives, against its own best isothermal tube, <<xg:+.4f>> with Graaf's constants (at <<tcv:.1f>> K) "
     "and <<xv:+.4f>> with the rate law of page C2.5 (at <<tcg:.1f>> K).",
     gd=G90["r5_g90_Delta"], gm=G90["r5_g90_more_pct"], gl=G90["r5_g90_NTU_lo"], gh=G90["r5_g90_NTU_hi"],
     vd=VBF["r5_vbf_Delta"], vm=VBF["r5_vbf_more_pct"], vl=VBF["r5_vbf_NTU_lo"], vh=VBF["r5_vbf_NTU_hi"],
+    n3=NTU_D / 3.0, v3=B2["vbf_weak"]["r5_vbf_Delta_third"],
     vhot=B2["vbf_hot"]["r5_vbf_T_max_C"], tcg=R3["r3_Tc_star"], tcv=B2["vbf_hot"]["_Tc"], xg=B2["cross"]["graaf_at_vbf"], xv=B2["cross"]["vbf_at_graaf"])
 
 # %% [markdown]
@@ -1069,7 +1081,7 @@ print(f"V8 optimum: root of the exact derivative against bounded maximisation, s
 # Claims: every number the page states, with how it is checked. Temperatures to 1e-7 relative (about 0.05 mK), fractions to 1e-6,
 # roots of the R4 scan to 1e-4 (the undefected 500-cell values used by the break rows pass at that tolerance, printed below).
 CL = {}
-CL.update(U3); CL.update(OFF); CL.update(B2["vbf_hot"]); CL.update(B2["vbf_off"]); CL.update(G90); CL.update(VBF)
+CL.update(U3); CL.update(OFF); CL.update(B2["vbf_hot"]); CL.update(B2["vbf_off"]); CL.update(B2["vbf_weak"]); CL.update(G90); CL.update(VBF)
 CL.update(R1); CL.update(R2); CL.update(TM); CL.update(R3); CL.update(R4D); CL.update(R4R); CL.update(COR); CL.update(PRE)
 CL.update(VAL); CL.update(V5P); CL.update(CMP); CL.update(V7P); CL.update(V8T); CL.update(R4O)
 for k_ in ("r1_dH_A", "r1_dH_B", "r1_dH_C"):
@@ -1096,7 +1108,7 @@ claims.value("r4_more_pct", CL["r4_more_pct"], rtol=1e-4, unit="%")
 for k_ in ("r3_U600_rise", "r3_U600_Delta", "r3_U600_more_pct", "r3_Delta_10K_low", "r3_Delta_10K_high", "r3_iso_10K_low"):
     claims.value(k_, CL[k_], rtol=1e-4)
 claims.value("r5_vbf_T_max_C", CL["r5_vbf_T_max_C"], rtol=1e-4, unit="degC")
-for k_ in ("Delta_10K_low", "Delta_10K_high"):
+for k_ in ("Delta_10K_low", "Delta_10K_high", "Delta_third"):
     claims.value("r5_vbf_" + k_, CL["r5_vbf_" + k_], rtol=1e-3)
 for k_ in ("Delta", "more_pct", "NTU_lo", "NTU_hi"):
     claims.value("r5_g90_" + k_, CL["r5_g90_" + k_], rtol=1e-4)
@@ -1151,7 +1163,9 @@ DEFECTS = [
     ("temperature offset 8 K instead of 10 K", [lambda: part_offset(d=8.0), lambda: part_offset(d=8.0, cfg=cfg_vbf(), ns=(125, 250), tag="r5_vbf")]),
     ("1990 constants with k_A3 of 1988", [lambda: part_law("g90", cfg_of(kin=replace(kin, par=dict(GRAAF1990, k_A3=C24.GRAAF1988["k_A3"]))), ns=(125, 250))]),
     ("C2.5 rate law without its water term over f_H2", [lambda: part_law("vbf", cfg_vbf(A_Kw=0.0), ns=(125, 250)),
-                                                         lambda: part_hot(cfg_vbf(A_Kw=0.0), ns=(125, 250)), lambda: part_offset(cfg=cfg_vbf(A_Kw=0.0), ns=(125, 250), tag="r5_vbf")]),
+                                                         lambda: part_hot(cfg_vbf(A_Kw=0.0), ns=(125, 250)), lambda: part_offset(cfg=cfg_vbf(A_Kw=0.0), ns=(125, 250), tag="r5_vbf"),
+                                                         lambda: part_weak(ns=(125, 250), A_Kw=0.0)]),
+    ("half of the chosen cooling instead of a third", [lambda: part_weak(factor=0.5, ns=(125, 250))]),
     ("no heat of reaction (dH = 0)", [lambda: B2["brk_dh0"]]),
     ("design tube at NTU 1.5", [lambda: part_r4_design(ntu_d=NTU_WINDOW[0])]),
     ("no heat of reaction in every corner", [lambda: part_corners(dH=np.zeros(3))]),
@@ -1243,9 +1257,15 @@ print(f"break table (here {T_BREAK:.0f} s); total run time (here {time.time() - 
 # heats. The rate law must accept complex `f` and `T`, because the derivatives are taken by complex step. The `Kinetics` class of page C2.5 casts T to a
 # real number and makes `optimum` fail; `CO2RouteKinetics` is its formula without the cast, with two reactions. The number of species and the product
 # (CH$_3$OH, the fourth) are written into the class, so another reaction needs an edited copy. `optimum` finds the best coolant or isothermal temperature
-# as the root of an exact derivative; `heats` gives the heats of the three methanol reactions from Kp3 and Kp2. To adapt: change the feed and
-# the choices (`RHO_B`, `D_TUBE`, `U_WALL`, `C_FEED`), and keep the coolant window wide enough for one root. Related
-# pages: `C2.4` (the kinetics, imported), `D3.5` and `D3.7` (multitubular runaway, not repeated here), `D3.1` (a tube on imported kinetics), `C2.5`
+# as the root of an exact derivative; `heats` gives the heats of the three methanol reactions from Kp3 and Kp2.
+#
+# To adapt, write your own script on `model.py`: the cooling enters as `a` = $4U/(d_t\rho_b)$ in W/(kg$_{cat}$ K), the catalyst load as
+# `tau_L` in kg$_{cat}$ s per mol of feed and the pressure `p` in bar; the feed enters at `T_c` unless `T_in` is given. The notebook itself
+# runs only with its own feed and choices (`RHO_B`, `D_TUBE`, `U_WALL`, `C_FEED`): with other values its check values stop it. Give
+# `optimum` a window that holds the best temperature but is not much wider: 420 to 620 K works for the tubes of this page with both rate
+# laws, 380 to 700 K stops with failed points.
+#
+# Related pages: `C2.4` (the kinetics, imported), `D3.5` and `D3.7` (multitubular runaway, not repeated here), `D3.1` (a tube on imported kinetics), `C2.5`
 # (the CO$_2$-route methanol kinetics of Vanden Bussche and Froment), `I1.7` (reversed flow).
 #
 # ## References
@@ -1273,7 +1293,7 @@ SAYS = {
     "r4_Delta_peak": ["0.00277"], "r4_NTU_even": ["3.821"], "r3_Tc_star": ["494.58"], "r3_T_max": ["540.56"], "r3_rise": ["46.0"],
     "r2_T_iso_star": ["508.19"], "r2_y_iso_star": ["0.06848"], "r3_y_star": ["0.07125"], "r2_tau_min_ratio": ["0.165"], "r4_corners_beats": ["8"],
     "r4_more_pct": ["4", "3.9"], "r5_vbf_more_pct": ["1", "1.2"], "r3_T_max_C": ["267"], "r3_U600_rise": ["15.0"], "r3_U600_Delta": ["0.0013"],
-    "r3_U600_more_pct": ["1.9"], "r3_Delta_10K_low": ["-0.0055"], "r3_Delta_10K_high": ["0.0012"], "r5_vbf_T_max_C": ["285"], "r5_vbf_Delta_10K_low": ["-0.0010"], "r5_vbf_Delta_10K_high": ["-0.0009"], "r5_g90_Delta": ["0.0031"],
+    "r3_U600_more_pct": ["1.9"], "r3_Delta_10K_low": ["-0.0055"], "r3_Delta_10K_high": ["0.0012"], "r5_vbf_T_max_C": ["285"], "r5_vbf_Delta_10K_low": ["-0.0010"], "r5_vbf_Delta_10K_high": ["-0.0009"], "r5_vbf_Delta_third": ["-0.0008"], "r5_g90_Delta": ["0.0031"],
     "r5_g90_NTU_lo": ["4.1"], "r5_g90_NTU_hi": ["84"], "r5_vbf_Delta": ["0.00075"], "r5_vbf_NTU_lo": ["8.0"], "r5_vbf_NTU_hi": ["55"],
     "r4_corner_min_margin": ["0.00180"], "v5_orders_inside": [str(CL["v5_orders_inside"])], "r1_Teq_MBAR": ["549.41"], "r1_T_ad_eq": ["578.58"],
     "r1_y_ad_eq": ["0.03246"], "r2_T_opt_tau_min": ["541.60"], "v5_orders_total": ["20"],
