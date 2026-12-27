@@ -6961,15 +6961,15 @@ models:
     title: "Wilkinson high-pressure bubble-column gas holdup"
     description: >
       The four-equation correlation that predicts bubble-column gas holdup from
-      fluid properties alone, run end to end. It predicts the total holdup reasonably
-      well, but not how the gas is divided over small and large bubbles. Pressure
+      fluid properties and the gas velocity, run end to end. At atmospheric pressure it predicts the total
+      holdup reasonably well, but not how the gas is divided over small and large bubbles. Pressure
       enters it in one place only, the gas density: at atmospheric densities its
-      transition equation puts the regime change 1.4-1.7 decades too low at air and
-      argon and 6.8 decades too low at helium, which empties the small-bubble
+      transition holdup lies 1.4-1.7 decades below the measured dense-phase voidage for argon and
+      air and 6.8 decades below it for helium, which empties the small-bubble
       population. Separately, the large-bubble holdup is 64 % too high at the measured
       excess velocity, which is the large-bubble rise velocity, eq. 4. The two errors
       largely cancel in the total holdup, which is what the correlation was fitted to:
-      in a 0.10 m column with tetradecane, above 0.1 m/s, the total is on average within 2 %
+      in a 0.10 m column with tetradecane and a sintered glass plate, above 0.1 m/s, the total is on average within 2 %
       for helium, 13 % low for air and 23 % for argon. The transition gap does
       not close with density: in the liquids of the source Reilly's transition closure
       exceeds Wilkinson's at every density, so the two never cross, and above 6.7 kg/m3
