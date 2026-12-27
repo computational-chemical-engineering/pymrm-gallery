@@ -15,8 +15,8 @@ conditions:
   system: >
     Correlations for axial and radial dispersion of mass in fixed beds of
     spheres, solid cylinders and hollow cylinders, fitted by the author to
-    published measurements spanning Schmidt groups 0.77 to 1500 and Reynolds
-    numbers 0.01 to about 1000.
+    published measurements at Schmidt groups of 0.77 and about 800 (Figure 1 also
+    has a line for 1500) and Reynolds numbers 0.01 to about 1000.
   reynolds_definition: >
     Re = d U_0 rho / mu, with U_0 the SUPERFICIAL velocity (Notation, journal page
     372, read at 300 ppi native and re-read on a crop). The same Notation defines

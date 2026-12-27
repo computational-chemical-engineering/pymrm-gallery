@@ -32,8 +32,8 @@
 # `D`) is often taken as 2, "the widely quoted value" (Gunn 1987, p. 366). **In Gunn's
 # own correlations that limit holds for spheres only: his constants give 2 for
 # spheres, 1.70 for solid cylinders and 1.17 for hollow
-# cylinders.** This is a result of his constants, not a rule for every bed of rings:
-# Edwards and Richardson (1968, p. 116) quote 1.94 ± 0.07, measured with air flowing
+# cylinders.** His constants for cylinders are based on measurements with argon (p. 366),
+# but they are not a rule for every bed of rings: Edwards and Richardson (1968, p. 116) quote 1.94 ± 0.07, measured with air flowing
 # around Raschig rings at Reynolds numbers from 6 to 200. Gunn's paper does not say which
 # diameter he uses for a cylinder, and that must be known before a value for a
 # cylinder is used or compared with 2. The page derives the three limits, compares
@@ -46,7 +46,9 @@
 # empty tube, and [`A2.5`](../A2.5-edwards-richardson-dispersion/) treats the
 # measurements used here and the two-constant correlation fitted to them. Gunn's
 # model is a stochastic argument about a molecule moving between a fast and a slow
-# stream, with **one** empirical function in it. He applies it to spheres and
+# stream. The axial correlation contains one empirical function, $p(\mathrm{Re})$, and one
+# empirical constant, the tortuosity; the radial correlation has an empirical function of
+# its own, $\mathrm{Pe}_f(\mathrm{Re})$. He applies the model to spheres and
 # cylinders, and to gases and liquids whose Schmidt groups differ 1000-fold.
 
 # %%
@@ -114,8 +116,9 @@ def dev(model, reference):
 # identified with "the relative proportions of the moving region of fluid in a cell
 # of particles to the slow moving or static regions of fluid".
 #
-# Everything else in the resulting expression is geometry or molecular physics.
-# There is exactly one thing to fit, and it is $p(\mathrm{Re})$.
+# Two things in the resulting expression are empirical: the function $p(\mathrm{Re})$ and
+# the tortuosity $\tau$, one constant per particle shape. Everything else is geometry or
+# molecular physics.
 #
 # **Why the 1987 paper.** Gunn's 1993 note in *Chem. Eng. Process.* prints the
 # same model as its eq. (42), but it never prints $p(\mathrm{Re})$, deferring it to
@@ -183,7 +186,7 @@ def dev(model, reference):
 # part of the second and leaves a finite limit. That cancellation is where
 # $\mathrm{Pe}\to 2$ comes from, and the Results section performs it.
 #
-# ### The one empirical function: eqs (3), (4), (5)
+# ### The empirical function of the axial correlation: eqs (3), (4), (5)
 #
 # $$\begin{aligned}
 # p &= 0.17 + 0.33\exp(-24/\mathrm{Re}), &&\text{spheres},\ \tau = 1.4\\
@@ -742,7 +745,11 @@ FIG2_LAST_RE = {"solid cylinders": 140.0, "hollow cylinders": 200.0}
 REACH = {s: float(np.exp(-G["p_reynolds_scale"] / R)) for s, R in FIG2_LAST_RE.items()}
 RING_LO, RING_HI = (float(Pe_axial(R, SC, G, EPS, shape="hollow cylinders"))
                     for R in (RINGS["re_lo"], RINGS["re_hi"]))
-RING_HI_06 = float(Pe_axial(RINGS["re_hi"], SC, G, 0.6, shape="hollow cylinders"))
+EPS_RINGS = 0.7                  # reproduces the drawn line for hollow cylinders in Figure 2
+RING_LO_07, RING_HI_07 = (float(Pe_axial(R, SC, G, EPS_RINGS, shape="hollow cylinders"))
+                          for R in (RINGS["re_lo"], RINGS["re_hi"]))
+RING_MAX, RING_MAX_07 = (float(np.max(Pe_axial(np.logspace(0, 1, 400), SC, G, e,
+                                               shape="hollow cylinders"))) for e in (EPS, EPS_RINGS))
 _bore = 0.6                      # a ring as long as its outer diameter: 6 V/S in outer diameters
 RING_6VS = 6 * (1 - _bore ** 2) / 4 / (1 + _bore + (1 - _bore ** 2) / 2)
 display(Markdown(rf"""
@@ -780,11 +787,17 @@ due to poor packing.
 that De Maria and White found {RINGS['pe']} ± {RINGS['pm']} with air flowing around
 Raschig rings, at Reynolds numbers from {RINGS['re_lo']:.0f} to
 {RINGS['re_hi']:.0f}. Over that range Gunn's eqs (1) and (5) fall from
-{RING_LO:.2f} to {RING_HI:.2f} (argon in air, $\varepsilon$ = {EPS}; at
-$\varepsilon$ = 0.6 the last value is {RING_HI_06:.2f}), so at
+{RING_LO:.2f} to {RING_HI:.2f} (argon in air, $\varepsilon$ = {EPS}), so at
 Re = {RINGS['re_hi']:.0f} the quoted value is
 {CS['rings_measured_over_gunn_at_Re_200']:.2f} times Gunn's. The papers read for
 this page do not explain the difference.
+
+A bed of rings usually has a higher porosity than a bed of spheres. The line for hollow cylinders
+in Gunn's Figure 2 has its maximum at about 2.6 (read by eye). Eqs (1) and (5) give a
+maximum of {RING_MAX:.2f} at $\varepsilon$ = {EPS} and {RING_MAX_07:.2f} at
+$\varepsilon$ = {EPS_RINGS}. With {EPS_RINGS} they fall from {RING_LO_07:.2f} at
+Re = {RINGS['re_lo']:.0f} to {RING_HI_07:.2f} at Re = {RINGS['re_hi']:.0f}: at that porosity they agree
+with the quoted value at the low end of its range, and not at the high end.
 
 **The diameter of a cylinder is not defined in Gunn's paper.** Its Notation says
 "particle diameter", and the 1993 note says "characteristic dimension (diameter) of
@@ -2581,19 +2594,30 @@ print(f"\nclaims no row fails: {missing if missing else 'none'}")
 # `Pe_f` and `Pe_radial` in `model.py` are the paper, and they are the reusable
 # part. Every constant they use comes from the dictionary `G` built from
 # `gunn-1987-stated.csv`, so substituting a shape is one keyword and substituting
-# a constant is one dictionary entry. `Bed` is a reactor this page chose: its
+# a constant is one dictionary entry. Give the functions the Reynolds number on the
+# superficial velocity. The Péclet groups are on the interstitial velocity $U$, so
+# $D = Ud/\mathrm{Pe}$ with $U$ interstitial. `Bed` is a reactor this page chose: its
 # geometry and operating point are not Gunn's, and the only printed constant it
 # carries, the wall region's extent, is passed in from the CSV.
 #
+# **Eq. (1) is for a well-packed bed.** For a poorly packed bed, or one that the flow
+# disturbs strongly, Gunn uses eq. (2), which this page does not implement (p. 365). For
+# cylinders at Re from 1 to 10 he writes that eq. (1) lies above the measured points
+# (p. 366). In his Figure 2 the line for solid cylinders lies there up to about a factor of
+# two above the points (read by eye), so eq. (1) gives a dispersion coefficient that is too
+# small by about that factor.
+#
 # **Before you use eq. (1), measure the porosity of your bed, or vary it.** Gunn
-# prints none for his figures. V4 prints how far the headline agreement moves
+# prints none for his figures. V4 prints how far the mean deviation from the markers moves
 # between 0.34 and 0.40: further than the difference between Gunn's Schmidt group
 # for argon–air and Edwards and Richardson's, and further than the digitisation
-# systematic.
+# systematic. For rings the porosity is usually higher than for spheres (Results,
+# section 1).
 #
-# **Do not take $\mathrm{Pe}=2$ for a bed of rings without a check.** Gunn's eq. (5)
-# gives 1.17 at high Reynolds number; De Maria and White's measurement, quoted by
-# Edwards and Richardson, is 1.94 ± 0.07 (Results, section 1). Check which particle
+# **Do not take $\mathrm{Pe}=2$ for a bed of rings without a check.** Gunn's eq. (5),
+# based on measurements with argon, gives 1.17 at high Reynolds number; De Maria and
+# White's measurement with air, quoted by Edwards and Richardson, is 1.94 ± 0.07 for Re = 6
+# to 200 (Results, section 1). The papers read for this page do not explain the difference. Check which particle
 # diameter a value is based on before you use it: Gunn's paper does not say it for
 # cylinders.
 #
@@ -2607,10 +2631,13 @@ print(f"\nclaims no row fails: {missing if missing else 'none'}")
 # `exp(x) - 1` the liquid-phase branch loses digits; V2(c) prints how many.
 #
 # **Choose the outlet condition from what follows the bed.** If the bed ends at $L$
-# and nothing reacts behind it, use $\partial c/\partial x = 0$: at steady state it
-# gives the exact outlet concentration (V8, and `A2.1`, which also says when it fails in
-# a transient). If $L$ is only the end of your grid and the same reacting bed continues,
-# use eq. (18). The two outlet values differ by a factor of about $1 + \lambda D/U$ when
+# and nothing reacts behind it, use $\partial c/\partial x = 0$: at steady state,
+# and with a concentration that is uniform over the cross-section, it gives the exact outlet
+# concentration (V8, and `A2.1`, which also says when it fails in a transient). If $L$ is
+# only the end of your grid and the same reacting bed continues, use eq. (18). It is exact
+# for a first-order reaction at steady state. For another rate law it is an approximation,
+# with $k$ replaced by $r/(c-c_{eq})$ and $c$ by $c-c_{eq}$ (Gunn, p. 371); for transients
+# Gunn gives other conditions (pp. 371 and 372). The two outlet values differ by a factor of about $1 + \lambda D/U$ when
 # that group is small, and a longer bed at the same rate constant does not reduce the
 # factor. This departs from Gunn, who gives eq. (18) for $\mathrm{Re\,Sc} > 1$ whatever
 # follows the bed, because in convection-dominated dispersion no material diffuses
@@ -2637,7 +2664,8 @@ print(f"\nclaims no row fails: {missing if missing else 'none'}")
 # boundary conditions), [`A2.3`](../A2.3-taylor-aris-dispersion/) (a dispersion
 # coefficient from a known velocity profile),
 # [`A2.5`](../A2.5-edwards-richardson-dispersion/) (the measurements used in V4),
-# `A3.4` (wall effects in packed beds).
+# [`A3.4`](../A3.4-wakao-funazkri/) (particle-fluid mass transfer in a packed bed, where
+# the result depends on the axial dispersion coefficient).
 #
 # **Cite the source, not this page:** Gunn, D. J., *Axial and radial dispersion in
 # fixed beds*, Chemical Engineering Science **42**(2) 363–373 (1987),

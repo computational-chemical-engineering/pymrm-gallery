@@ -1357,7 +1357,7 @@ models:
     title: "Gunn's dispersion correlations, and what the number 2 depends on"
     description: >
       Gunn's stochastic fast/slow-stream model for dispersion in fixed beds, with the
-      one empirical function p(Re) that makes it evaluable, printed here as eqs (3)
+      empirical function p(Re) of its axial correlation, printed here as eqs (3)
       to (5) for spheres, solid cylinders and hollow cylinders. Its
       high-Reynolds-number limit is Ud/D -> 2p/(1-p); the "widely quoted value
       of 2" is what his sphere constants give, while his cylinder constants give
@@ -1368,9 +1368,9 @@ models:
       of it, and used to put a number on his wall-channel argument, for a reaction in
       the fluid, and on the difference between the two downstream boundary conditions.
       The axial correlation is compared with
-      the 55 <!-- claim: n_fig9_markers_used --> measured points A2.5 digitised, with the resolving power of that
-      comparison measured and the overlap question settled from printed text rather
-      than assumed.
+      the 55 <!-- claim: n_fig9_markers_used --> measured points A2.5 digitised. At the
+      measured voidage these points do not distinguish p(Re) from a constant. They are
+      probably not among the data from which Gunn found p(Re), but the papers do not say so.
     section: A
     status: published
     page: pages/A2.6-gunn-dispersion-correlations/
@@ -1397,7 +1397,7 @@ models:
         print p(Re), which is why this case needed the 1987 paper. Both readings are
         carried in the notebook and compared.
     predicts:
-      - axial dispersion coefficient in a fixed bed, over Sc = 0.77 to 1500
+      - axial dispersion coefficient in a fixed bed, compared by Gunn with measurements at Sc = 0.77 and about 800
       - radial dispersion coefficient in a fixed bed
       - the high-Reynolds-number Peclet limit as a function of particle shape
       - the fluid-to-particle Sherwood group (eq. 13, transcribed but not exercised)

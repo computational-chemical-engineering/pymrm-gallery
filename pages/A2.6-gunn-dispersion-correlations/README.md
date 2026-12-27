@@ -5,8 +5,8 @@ At high Reynolds number the axial Péclet number `Pe = Ud/D` of a packed bed
 `D`) is often taken as 2, "the widely quoted value" (Gunn 1987, p. 366). **In Gunn's
 own correlations that limit holds for spheres only: his constants give 2 for
 spheres, 1.70 <!-- claim: pe_limit_solid_cylinders --> for solid cylinders and 1.17 <!-- claim: pe_limit_hollow_cylinders --> for hollow
-cylinders.** This is a result of his constants, not a rule for every bed of rings:
-Edwards and Richardson (1968, p. 116) quote 1.94 ± 0.07, measured with air flowing
+cylinders.** His constants for cylinders are based on measurements with argon (p. 366),
+but they are not a rule for every bed of rings: Edwards and Richardson (1968, p. 116) quote 1.94 ± 0.07, measured with air flowing
 around Raschig rings at Reynolds numbers from 6 to 200. Gunn's paper does not say which
 diameter he uses for a cylinder, and that must be known before a value for a
 cylinder is used or compared with 2. The page derives the three limits, compares
@@ -207,6 +207,10 @@ Outlet values are read with `compute_boundary_values` under the outlet's own bc.
 - 2026-12-23: said that at Gunn's corrected velocity ratio "the wall region is not worth putting in a model at all". That holds for a reaction in the fluid only; for a reaction on the particles the wall region has 2.55 <!-- claim: wall_solid_per_fluid_ratio --> times less solid per volume of fluid.
 - 2026-12-23: said that the markers are compared "at a porosity nobody printed" and that a porosity error cannot be separated from a model error. Edwards and Richardson print the voidages of these beds, 0.361 <!-- claim: er_voidage_min --> to 0.383 <!-- claim: er_voidage_max -->, and the bias of eq. (1) remains over that range.
 - 2026-12-23: said that Gunn's Figure 2 plots cylinder measurements over Re = 1 to 400. The measured points end at Re of about 140 (solid) and 200 (hollow); only the drawn lines go further.
+- 2026-12-27: `models.yaml` said "the overlap question settled from printed text rather than assumed". It is not settled: the markers are probably not among the data from which Gunn found `p(Re)`, but the papers do not say so.
+- 2026-12-27: called `A3.4` "wall effects in packed beds". That page is about particle-fluid mass transfer in a packed bed.
+- 2026-12-27: said of `p(Re)` "There is exactly one thing to fit". The tortuosity is empirical as well (Gunn 1993, p. 335), and the radial correlation has an empirical function of its own.
+- 2026-12-27: advised eq. (18) for a bed that continues without saying that it is exact for a first-order reaction at steady state only, and the zero gradient without saying that the outlet concentration must be uniform over the cross-section.
 
 ## Rebuilding
 
