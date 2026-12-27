@@ -136,9 +136,7 @@ negative_claims_and_how_they_were_checked:
       identity; and Fig. 1.5.2-1's caption on book p. 29, "(for k1 = 0.0125 s-1;
       k2 = 0.025 s-1; M0/D0 = 1)", which belongs to WILLIAMS' structured model,
       eqs. (1.5.2-5) to (1.5.2-8), not used on the page.  Both are transcribed as rows of
-      the CSV so the claim is checkable.  An earlier version of the page said the
-      section "prints no numbers at all", which is a claim about a document and
-      was wrong as written.
+      the CSV so the claim is checkable.
   - claim: "Rawlings & Ekerdt cite the five growth laws to two textbooks, not to their originators."
     check: >
       The sentence introducing them is "Many different cell growth expressions

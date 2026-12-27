@@ -2,8 +2,8 @@
 
 **A batch growth curve can show that the growth rate stops rising in proportion to the
 food, but one run may not show which law it follows.** Microbes grow faster when they have more food (the
-substrate), up to a maximum; Monod's equation describes this with a maximum growth
-rate and the substrate concentration at which the rate is half of it. On the one run
+substrate). In Monod's equation the rate rises to a maximum; its constants are that
+maximum and the substrate concentration at which the rate is half of it. On the one run
 used here, seven intervals printed by Levenspiel, Monod's law and four alternatives
 all fit with a root-mean-square misfit below 0.04<!-- claim: rmsB_max_five_laws --> h⁻¹, for growth rates up to
 0.78<!-- claim: mu_max_interval --> h⁻¹, when each law is averaged over the interval. In this run Contois's law and
@@ -279,13 +279,14 @@ its own constant-yield material balance first; it is free, and it is sharp.
   0.0381<!-- claim: rmsB_log_law --> h⁻¹.
 - 2026-12-27: said that Williams' structured model is case J4.9. That case is ADM1 anaerobic digestion;
   Williams' model is not in the catalogue.
-- 2026-12-27: said that a chemostat separates Contois from Monod. It does so with two or more feed concentrations.
+- 2026-12-27: said that a chemostat separates Contois from Monod. A chemostat alone does so with two or
+  more feed concentrations; together with the batch run, one feed well below its total substrate is enough.
 - 2026-12-27: the advice on `fit_B` did not name the limits of its search. Outside them Blackman's fit can return a
   wrong curve without an error.
 - 2026-12-27: gave the distance between Moser (`n = 3`) and Monod without its condition, the maximum rate and the
   half-rate substrate of the fitted Monod law.
 - 2026-12-27: the advice on a dispersed tubular reactor did not say that newton, started from the feed, can end on
-  negative biomass when the dispersion is strong.
+  negative biomass.
 - 2026-12-23: said that no batch experiment separates Contois from Monod and that a
   chemostat is the experiment to run. That holds for one run. Two batch runs can
   separate them when their total substrates differ enough.

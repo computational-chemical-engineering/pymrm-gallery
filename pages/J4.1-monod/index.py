@@ -30,8 +30,8 @@
 #
 # **A batch growth curve can show that the growth rate stops rising in proportion to the
 # food, but one run may not show which law it follows.** Microbes grow faster when they have more food (the
-# substrate), up to a maximum; Monod's equation describes this with a maximum growth
-# rate and the substrate concentration at which the rate is half of it. On the one run
+# substrate). In Monod's equation the rate rises to a maximum; its constants are that
+# maximum and the substrate concentration at which the rate is half of it. On the one run
 # used here, seven intervals printed by Levenspiel, Monod's law and four alternatives
 # all fit with a root-mean-square misfit below 0.04 h⁻¹, for growth rates up to
 # 0.78 h⁻¹, when each law is averaged over the interval. In this run Contois's law and
@@ -80,8 +80,9 @@
 # Blackman's and Tessier's differ from it, and the page computes how many repeats of
 # the run it takes to see that. On the run used here the order of the laws depends on
 # how the interval average is taken and on one doubtful printed value. Contois and
-# Monod are separated by a second run with less substrate, or by a chemostat run at two
-# or more feed concentrations.
+# Monod are separated by a second run with less substrate, or by a chemostat: at two or
+# more feed concentrations, or together with the batch run at one feed well below that
+# run's total substrate.
 #
 # **The data.** Levenspiel, O., *Chemical Reaction Engineering*, 3rd edn (1999),
 # **Problem 29.18, book p. 644**, prints seven time intervals of a batch run and
@@ -92,7 +93,7 @@
 # own account, quoted as his, is that Monod proposed the equation *"in 1939, as
 # part of his thesis"*, that *"the thesis was published as a book in 1948"*, and
 # that it *"was later condensed and translated into English in 1949"*. Contois (1959, p. 50)
-# lists the book with the year 1942, so these dates are not certain. Levenspiel says
+# lists the book with the year 1942, so the year of the book is not certain. Levenspiel says
 # (p. 643) that Monod presented four such runs, and prints one; the other three were
 # not available for this page. **Which of
 # those documents actually prints this table is not established here.**
@@ -2808,8 +2809,8 @@ claims.report();   # the semicolon keeps the notebook from echoing the payload
 #
 # **What travels.** The rate law does. `PlugFlowFermenter.source` itself expects two
 # fields, $S$ and $X$, on the last axis, so it can go into a dispersed tubular reactor
-# (`A2.1`, `A2.6`) once `construct_grad` is added. With strong dispersion, start newton
-# from the outlet state of a mixed tank and check that both fields are positive: from the
+# (`A2.1`, `A2.6`) once `construct_grad` and the flux condition at the inlet are added.
+# With dispersion, above all at a long residence time, start newton from the outlet state of a mixed tank and check that both fields are positive: from the
 # feed it can end on a solution with negative biomass without an error. For a pellet with a fixed amount of
 # biomass or enzyme (`B1.1`) write a source for $S$ alone, with that amount as a
 # constant.
@@ -2828,7 +2829,8 @@ claims.report();   # the semicolon keeps the notebook from echoing the payload
 # $\mu_i$ as `y`, because the default is this table's. It reads `dt`, `Cc0`, `NOBS` and
 # the balance line (`A_BAL`, `PHI_BAL`) from the notebook's globals, so set those first.
 # It searches $\mu_m$ from 0.05 to 5 and $K_S$ from 0.01 to 10⁵ (Tessier's constant from
-# 10⁻⁵ to 10), in your units. If your constants can lie outside, change `MUM_LO`,
+# 10⁻⁵ to 10, Contois's from 10⁻⁴ to 10³, Moser's $K_s$ from 0.01 to 10¹² and its $n$
+# from 0.3 to 6), in your units. If your constants can lie outside, change `MUM_LO`,
 # `MUM_HI`, `RANGE` and `MOSER_KS`. **Outside these limits most fits stop with an error,
 # but Blackman's can return a wrong curve without one.**
 #
@@ -2842,7 +2844,7 @@ claims.report();   # the semicolon keeps the notebook from echoing the payload
 # $K_S' = K_{sx}\varphi a/(1-K_{sx}\varphi)$. Moser contains Monod at $n = 1$, so no
 # data can reject Moser in favour of Monod, but a run can reject Monod when $n$ is well
 # above 1: on these seven intervals the closest Monod curve to a Moser law with
-# $n = 3$ and the same maximum rate and half-rate substrate is 1.62 times the scatter away. A $\chi^2$ test
+# $n = 3$ and the maximum rate and half-rate substrate of the fitted Monod law is 1.62 times the scatter away. A $\chi^2$ test
 # of one law against the averages of the repeats (seven intervals minus two constants, 5
 # degrees of freedom) has an even chance of rejecting Blackman after about one run and
 # Tessier after six to nine.
@@ -2857,7 +2859,8 @@ claims.report();   # the semicolon keeps the notebook from echoing the payload
 # ($S_0 = 148$, $X_0 = 0.5$). With $S_0 = 20$ and the printed run's inoculum of 15.5 it is
 # 0.83, but only if rates over intervals of 0.11 h are as precise as those of the table. Fit the whole curves of both runs together: early growth rates of runs with one common inoculum
 # follow Monod's form under Contois's law too, as Contois (1959, p. 48) points out. A
-# chemostat run at two or more feed concentrations does the same. Monod washes out at
+# chemostat does the same with two or more feed concentrations; together with the batch
+# run, one feed well below its total substrate is enough. Monod washes out at
 # $D_c = \mu_m S_f/(K_S+S_f)$ and Contois at $D_c = \mu_m$ regardless of $S_f$, so the
 # two predictions cross at exactly $S_f = a$, the total substrate of your own batch
 # run. At the constants fitted here that is $S_f = 197.1$; the gap exceeds 10 % below
