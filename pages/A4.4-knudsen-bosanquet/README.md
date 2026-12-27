@@ -180,8 +180,8 @@ of Bischoff (1965).
   misprint of the review; the formula used, with `nu_1`, is right.
 - 2026-12-27: for a flux ratio other than Graham's, when the wall counts, the Reuse table said
   "and the default `dgm` finds the ratio". By default `dgm` keeps the pair diffusivity constant,
-  while the two faces are at different pressures. For Kn = 0.7, a mass ratio of 5 and a flux
-  ratio of 2.5 it then finds a flux of A about a quarter too high and a ratio near 2.1. With `dab_local=True` and
+  while the two faces are at different pressures. For Kn = 0.7, a mass ratio of 5, a flux
+  ratio of 2.5 and mole fractions of A of 0.7 and 0.2 it then finds a flux of A about a quarter too high and a ratio near 2.1. With `dab_local=True` and
   concentrations relative to one face it finds the right flux and ratio; `test_model.py` checks both.
 - 2026-12-27: the rule "below the error you accept" lacked a condition. It holds between two
   faces at equal pressure and in a pellet with one reaction. For equal and opposite fluxes of
@@ -191,8 +191,11 @@ of Bischoff (1965).
   5.35 % <!-- claim: bosanquet_eta_error_bulk_phi1 --> at phi = 1.
 - 2026-12-27: "the Bosanquet error grows with it, somewhat less than in proportion" (the surface
   mole fraction) holds for more than one mole of B per mole of A; for less than one it grows
-  somewhat more than in proportion. The closed form for a stagnant second gas also
-  needs a Knudsen number far below the smallest mole fraction of that gas.
+  somewhat more than in proportion. The closed form for a stagnant second gas, or a
+  small flux ratio, also needs a Knudsen number far below `x_B + rho x_A` at the face with the most A.
+- 2026-12-27: "because a thinner reacting shell samples the" composition near the surface was the wrong
+  cause for the growth of the error with the Thiele modulus. In a slab the shell gets thinner too, and the
+  error stays the same from 10 up. The effectiveness factor of a slow reaction depends less on the diffusivity.
 
 ## Rebuilding
 

@@ -950,8 +950,8 @@ $x_A$. For a slower reaction they are smaller; from a Thiele modulus of 10 up th
 less on it: at $\mathrm{{Kn}} = 10^{{-3}}$ and in pure A the error is
 {SF['bosanquet_eta_error_bulk_phi1']:.1%} at $\phi = 1$, {HD['bosanquet_eta_error_bulk_phi10']:.1%} at $\phi = 10$ and
 {HD['bosanquet_eta_error_bulk_phi100']:.1%} at $\phi = 100$. It grows with $\phi$
-across these values, because a thinner reacting shell samples the
-composition where $x_A$ is closest to its surface value. For $\phi \to \infty$ in the
+across these values, because the slower the reaction, the less the effectiveness factor
+depends on the diffusivity; for a fast reaction it goes with the square root of the diffusivity. For $\phi \to \infty$ in the
 bulk limit the error has a closed form, Bischoff's (1965) eq. (33) for a first-order
 reaction with volume change: {SF['bischoff_limit_error']:.2%} (his Table 1 prints the
 factor {BI['_table1']:.2f} for $\omega C_0 = 1$; here it is
@@ -1572,7 +1572,7 @@ print(f"claims no row fails: {missing if missing else 'none'}")
 # | Your own pore size, temperature and gas | `knudsen_D(d0, T, M)`; then `Kn = D_AB/D_K`, with the flux ratio, decides whether any of this matters |
 # | Your own surface composition | `xs` in `pellet(...)`, the mole fraction of A at the surface with B as the rest; the size of the Bosanquet error grows with it, somewhat less than in proportion for `nu_b` above 1 and somewhat more for `nu_b` below 1 |
 # | A different stoichiometry | `nu_b` in `pellet(...)`; mass conservation fixes $M_B = M_A/\nu_B$, so `dbm` follows |
-# | A different flux ratio (not from a reaction) | Under bulk control (Kn of 0.01 or less) `isobaric_flux_closed_form(dam, dab, rho, x1, x2)`, also for `rho=0`, a stagnant second gas, if `Kn` is also far below the smallest mole fraction of that gas. When the wall counts, a flux ratio other than Graham's comes with a pressure difference, and $\mathrm{D}_{AB}$ changes with the pressure. Choose one face as the reference. Give `Cell` the two end states in `bc`, each as concentrations at its own pressure divided by the total concentration of the reference face, `dab` at the pressure of that face, and `dab_local=True`. The default `dgm` then finds the ratio; multiply its fluxes by the total concentration of the reference face. If you know the ratio $\rho$ and not the pressure of the second face, solve $N_B + \rho N_A = 0$ for that pressure (`scipy.optimize.brentq`) |
+# | A different flux ratio (not from a reaction) | Under bulk control (Kn of 0.01 or less) `isobaric_flux_closed_form(dam, dab, rho, x1, x2)`, also for `rho=0` (a stagnant second gas) or a small ratio, if `Kn` is also far below $x_B + \rho x_A$ at the face with the most A. When the wall counts, a flux ratio other than Graham's comes with a pressure difference, and $\mathrm{D}_{AB}$ changes with the pressure. Choose one face as the reference. Give `Cell` the two end states in `bc`, each as concentrations at its own pressure divided by the total concentration of the reference face, `dab` at the pressure of that face, and `dab_local=True`. The default `dgm` then finds the ratio; multiply its fluxes by the total concentration of the reference face. If you know the ratio $\rho$ and not the pressure of the second face, solve $N_B + \rho N_A = 0$ for that pressure (`scipy.optimize.brentq`, between 0.1 and 10 times the first pressure; when the wall dominates and $\rho$ is near 0 the root can lie lower) |
 # | A porosity and tortuosity | `EPS_POROSITY` and `TAU_CYL`, whose ratio is `EPS_TAU`; eq. (83) scales $\mathrm{D}^e_{ij}$ and eq. (85) $\mathrm{D}^e_{iM}$ by the same factor, so `Kn` is unchanged and every dimensionless result carries over |
 # | More than two species | eq. (87) for general $n$ with `np.linalg.solve`: page `A4.3` (`DustyGas`) |
 # | Viscous flow | the third term of eq. (109), which needs $B_0$, $\eta$ and the $\alpha'_i$: page `A4.3` |
