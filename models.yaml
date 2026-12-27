@@ -4798,13 +4798,13 @@ models:
     note: >
       Two datasets. The kinetic parameters are tier 2 (Tables 5 and 6) but had
       to be read from a 600 dpi page render because the scan's text layer
-      mangles every exponent; the validation measurements are tier 4, the
+      mangles most exponents; the validation measurements are tier 4, the
       experimental markers of Figures 2 and 3. The equilibrium constants are in
       neither - the paper does not tabulate them - so they come from a cited
       correlation whose van 't Hoff slopes are checked against the paper's own
       Table 7.
     page: pages/C2.1-xu-froment-smr/
-    related: [C2.2, C2.6, D3.1, B1.1, D1.4, C2.19, I1.22]
+    related: [C2.2, D3.1, B1.1, D1.4, C2.19, I1.22, D3.8]
 
   - id: C2.2
     slug: numaguchi-kikuchi-smr-effectiveness

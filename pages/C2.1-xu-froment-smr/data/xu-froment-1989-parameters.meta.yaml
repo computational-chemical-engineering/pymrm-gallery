@@ -17,7 +17,7 @@ acquisition:
   figure: "Table 5 (parameter estimates and reference temperatures) and Table 6 (preexponential factors), journal page 94"
   tool: "poppler pdftoppm at 600 dpi; values read from the rendered page image"
   procedure: >
-    The PDF text layer of this scan renders every exponent as literal text -
+    The PDF text layer of this scan renders most exponents as literal text -
     `8.664 lo-'` where the value is 8.664e-n - so `pdftotext` output was NOT
     used for any number here. Journal page 94 (PDF page 7) was rendered at
     600 dpi with pdftoppm, cropped to the two tables, and each entry read

@@ -26,13 +26,16 @@
 #
 # **Catalog ID:** `C2.1` · **Structures:** `S1` (0D/1D reaction network), `S2` (plug flow with reaction) · **Tier:** T1
 #
-# Many steam-reformer models use the three rate equations of Xu and Froment (1989).
-# This page rebuilds them from the printed tables and solves them for the isothermal
+# Many steam-reformer models use the three rate equations of Xu and Froment (1989),
+# which this page rebuilds from the printed tables and solves for the isothermal
 # laboratory bed. **With nothing fitted here, they reproduce the paper's 61 plotted
-# measurements of conversion at 773 to 848 K, 10 bar and H₂O/CH₄ = 3 to 0.0017 on average, 2.7 % of
-# the mean measured conversion.** These runs are among those the constants were estimated
-# from, so the agreement tests the transcription and the solution, not the law beyond its
-# data. The equilibrium constants are not printed in the paper and come from a correlation.
+# measurements of conversion at 773 to 848 K, 10 bar, H₂O/CH₄ = 3 and H₂/CH₄ = 1.25 to
+# 0.0017 on average, 2.7 % of the mean measured conversion.** These runs are among those
+# the constants were estimated from, so the agreement tests the solution and would show a
+# gross misreading of most constants; it does not test the law beyond its data. It hardly sees
+# the adsorption constants of H₂ and CO: a factor of two in either changes the 0.0017 by about
+# 0.0003 or less. The equilibrium constants are not printed in the paper and come from a
+# correlation.
 
 # %%
 # Bootstrap: the pymrm this page was checked with, and the gallery files it was
@@ -70,7 +73,8 @@ from scipy.optimize import brentq
 from pymrm.checks import observed_orders
 from gallery_utils import Claims, cite_data, load_data, load_meta
 from model import (ATOMS, R_KJ, SPECIES, STOICH, SteamReformer, XuFroment, half_ulp,
-                   partial_pressures, reference_profile, reference_solution, round_trip)
+                   partial_pressures, reference_profile, reference_solution, round_trip,
+                   shomate_equilibrium)
 
 plt.rcParams.update({"figure.dpi": 110, "axes.grid": True, "grid.alpha": 0.3})
 claims = Claims(PAGE.split("-")[0])
@@ -210,7 +214,7 @@ def brk(row, metric, broken):
 #    for the reverse water-gas shift and methanation reference level (the curves
 #    in the paper's Figures 4 and 5 were drawn that way), and by **2.246** for
 #    fresh catalyst. The steam-reforming data used here need *neither*.
-# 3. **The exponents do not survive OCR.** In the PDF text layer
+# 3. **Most exponents do not survive OCR.** In the PDF text layer
 #    $8.664 \times 10^{-7}$ comes out as `8.664 lo-'`. Every parameter below was
 #    read from a 600 dpi render of the printed page instead, and none was
 #    repaired by inference: a misread exponent is a wrong rate constant with no
@@ -223,8 +227,8 @@ def brk(row, metric, broken):
 # kinetics (Twigg, *Catalyst Handbook*, 2nd ed., 1989),
 # $K_1 = \exp(-26830/T + 30.114)$ bar², $K_2 = \exp(4400/T - 4.036)$ and
 # $K_3 = K_1 K_2$, and then tests them against the paper's own Table 7 reaction
-# enthalpies, which is the strongest consistency check available without
-# importing a thermodynamic database.
+# enthalpies. That tests their slopes only; their values are compared with NIST
+# data under What pymrm adds.
 
 # %%
 par = load_data("xu-froment-1989-parameters.csv", page=PAGE)
@@ -239,14 +243,15 @@ HR = float(cond["h2_ch4_molar"])      # H2/CH4 in the feed (Table 1)
 TEMPS = [float(T) for T in cond["temperatures_K"]]   # K, the four curves
 TAU_MAX = 0.45                        # g_cat h / mol_CH4, beyond the last run
 N_TAU = 1000                          # cells in tau (Validation, check 4)
+shomate = load_data("nist-webbook-shomate.csv", page="D3.8-degroote-froment-cpox-adiabatic-reformer")
 kin = XuFroment.from_table(par)       # Table 6 A, Table 5 E, the correlation above
 print(f"p_t = {P_T} bar, H2O/CH4 = {SR}, H2/CH4 = {HR}, T = {TEMPS} K")
 
 # %% [markdown]
 # ## The data
 #
-# Two datasets, both extracted from the paper and both carrying a provenance
-# sidecar.
+# Two datasets extracted from the paper, both carrying a provenance sidecar, and one
+# borrowed table of thermodynamic data.
 #
 # The **parameters** are Tables 5 and 6 read off a 600 dpi page render. The
 # **measurements** are the experimental markers of Figures 2 and 3: total
@@ -257,6 +262,12 @@ print(f"p_t = {P_T} bar, H2O/CH4 = {SR}, H2/CH4 = {HR}, T = {TEMPS} K")
 # against someone else's fit. The sidecar records the cross-figure pairing of
 # the two digitisations, the carbon closure $x_{\mathrm{CO_2}} \le x_{\mathrm{CH_4}}$
 # and one merged glyph in Figure 2 that was recorded once rather than guessed.
+#
+# The **NIST data** are the Shomate coefficients in `nist-webbook-shomate.csv` of page
+# `D3.8`. That page notes that the ranges of a species meet with small enthalpy steps
+# (the largest here at 1300 K, for CH₄) and its sidecar that the H₂O row starts at 500 K; neither
+# touches the temperatures of the runs. `D3.8` compares this page's
+# correlation with the JANAF tables only at its own outlet temperatures, 1153 to 1412 K, and finds it 4 to 12 % low there.
 
 # %%
 print(par[["symbol", "A", "E_or_dH_kJ_per_mol", "value_at_Tref", "T_ref_K"]]
@@ -281,6 +292,7 @@ brk("regular expression matching the W/F error instead of the conversion error",
     "digitisation_error_conversion",
     float(re.search(r"\+/-\s*[0-9.]+ in conversion and \+/-\s*([0-9.]+) in W/F", _err).group(1)))
 print(cite_data(obs_meta))
+print(cite_data(load_meta("nist-webbook-shomate.csv", page="D3.8-degroote-froment-cpox-adiabatic-reformer")))
 
 # %% [markdown]
 # ## PyMRM implementation
@@ -735,16 +747,36 @@ plt.show()
 # Both equilibrium intercepts, invisible to check 2, fail every deviation claim
 # here. A transposed digit in an adsorption preexponential (`K_CO`, `K_H2`) is
 # *not* caught by the measurements; it is caught by check 1, which is why the
-# round trip has to be sharp enough to see it.
+# round trip has to be sharp enough to see it. The next cell changes the seven
+# preexponential factors by a factor of two, one at a time: the measurements see $K_{\mathrm{CO}}$ and $K_{\mathrm{H_2}}$ least, and doubling
+# either even brings the law a little closer to them.
 #
 # **The activity factors quoted in Reuse are exercised here, not validated.** The
 # runs they belong to have a CO₂/H₂ feed (the paper's Figures 4 and 5, and the
 # fresh catalyst). The same three rate equations describe them, but this page does
 # not solve that feed. The rate coefficients
 # multiplied by each factor are run against *these* data, the reference-level
-# runs, so the fit can only get worse.
+# runs, and the fit gets worse.
 
 # %%
+FACTOR2 = {(s, f): data_metrics(deviations(solve_all(kin.edited(s, A=f * kin.A[s]))))["mad_conversion"]
+           for s in kin.A for f in (0.5, 2.0)}
+print(f"   MAD with one constant multiplied by a factor (as published {DM['mad_conversion']:.5f})")
+for s in kin.A:
+    print(f"   {s:6s}  x 0.5: {FACTOR2[s, 0.5]:.5f}   x 2: {FACTOR2[s, 2.0]:.5f}")
+SHIFT2 = {k: abs(v - DM["mad_conversion"]) for k, v in FACTOR2.items()}
+WEAK = ("K_CO", "K_H2")
+claims.value("mad_shift_factor2_KCO_KH2_max", max(SHIFT2[s, f] for s in WEAK for f in (0.5, 2.0)),
+             note="largest change of the mean absolute deviation when K_CO or K_H2 is halved or doubled")
+claims.value("mad_shift_factor2_others_min", min(v for (s, _), v in SHIFT2.items() if s not in WEAK),
+             note="smallest change for a halved or doubled k1, k2, k3, K_CH4 or K_H2O")
+brk("K_CO x 10 instead of x 2 (kin.edited('K_CO', A=10 * A))", "mad_shift_factor2_KCO_KH2_max",
+    abs(data_metrics(deviations(solve_all(kin.edited("K_CO", A=10 * kin.A["K_CO"]))))["mad_conversion"]
+        - DM["mad_conversion"]))
+brk("k2 x 1.2 instead of x 0.5 (kin.edited('k2', A=1.2 * A))", "mad_shift_factor2_others_min",
+    abs(data_metrics(deviations(solve_all(kin.edited("k2", A=1.2 * kin.A["k2"]))))["mad_conversion"]
+        - DM["mad_conversion"]))
+
 ACT = {}
 for f, what in ((1.225, "the paper's Figures 4 and 5"), (2.246, "fresh catalyst")):
     ACT[f] = data_metrics(deviations(solve_all(replace(kin, activity=f))))["mad_conversion"]
@@ -896,6 +928,62 @@ display(Markdown(
     f"{DM['bias_long_798K']:+.4f}). "
     f"At short space time the bias is {DM['bias_short_over_long']:.2f} of its long-space-time "
     f"value."))
+
+# %%
+# The correlation against equilibrium constants from NIST data, and the law with those.
+def k_excess(k, T):
+    """Percentage by which K1 and K2 of kinetics ``k`` lie above the NIST values."""
+    return [100 * (a / b - 1) for a, b in zip(k.equilibrium(T), shomate_equilibrium(shomate, T))]
+
+
+def nist_metrics(rows):
+    """Deviation metrics of the law with K1, K2 from Shomate ``rows`` and K3 = K1 K2."""
+    k = replace(kin, eq_fun=lambda T: shomate_equilibrium(rows, T))
+    return data_metrics(deviations(solve_all(k)))
+
+
+def k_excess_claims(k):
+    """The K1 and K2 comparisons quoted below: over the four runs, at 573 K and at 1000 K."""
+    e = np.array([k_excess(k, T) for T in TEMPS])
+    low, high = k_excess(k, 573.0), k_excess(k, 1000.0)
+    return {"K1_over_nist_min_pct": e[:, 0].min(), "K1_over_nist_max_pct": e[:, 0].max(),
+            "K2_over_nist_min_pct": e[:, 1].min(), "K2_over_nist_max_pct": e[:, 1].max(),
+            "K1_below_nist_573K_pct": -low[0], "K2_below_nist_573K_pct": -low[1],
+            "K1_over_nist_1000K_pct": high[0]}
+
+
+KEX = k_excess_claims(kin)
+print("K of the correlation against NIST, %:")
+for T in (573.0, 673.0, *TEMPS, 1000.0):
+    print("   {:.0f} K:  K1 {:+.1f}   K2 {:+.1f}".format(T, *k_excess(kin, T)))
+for name, v in KEX.items():
+    claims.value(name, v, unit="%")
+_kx = k_excess_claims(replace(kin, eq=(a1, b1 + 1, a2, b2 + 1)))
+for name in KEX:
+    brk("both intercepts one higher (XuFroment(eq=...))", name, _kx[name])
+
+NM = nist_metrics(shomate)
+_swap = shomate.copy()
+_swap.loc[(_swap.species == "CH4") & (_swap.T_min_K < 1000), "F"] = -78.64376
+_nm = nist_metrics(_swap)
+NIST_CLAIMS = {"mad_conversion_nist": "mad_conversion",
+               **{f"bias_long_nist_{T:.0f}K": f"bias_long_{T:.0f}K" for T in TEMPS}}
+for name, src in NIST_CLAIMS.items():
+    claims.value(name, NM[src], note="the law with K1, K2 from NIST data")
+    brk("NIST F of CH4 -76.84376 -> -78.64376", name, _nm[src])
+print(f"law with NIST constants: MAD {NM['mad_conversion']:.5f} (correlation {DM['mad_conversion']:.5f}), "
+      f"mean deviation {NM['bias_conversion']:+.4f} ({DM['bias_conversion']:+.4f})")
+display(Markdown(
+    f"**The correlation is about that far off.** Against equilibrium constants computed from NIST data it is "
+    f"{KEX['K1_over_nist_min_pct']:.0f} % high in $K_1$ and {KEX['K2_over_nist_max_pct']:.0f} % high in $K_2$ at "
+    f"773 to 848 K. With the NIST constants in the same law the mean absolute deviation falls from "
+    f"{DM['mad_conversion']:.4f} to {NM['mad_conversion']:.4f}, and the bias at long space time from "
+    + ", ".join(f"{DM[f'bias_long_{T:.0f}K']:+.4f}" for T in TEMPS) + " to "
+    + ", ".join(f"{NM[f'bias_long_{T:.0f}K']:+.4f}" for T in TEMPS)
+    + " at 773, 798, 823 and 848 K. Most or all of the bias at the two hotter temperatures is then gone, and less than "
+      "half of it at the two colder ones. This does not show that the correlation is the cause: the rate constants were "
+      "fitted with the authors' own $K_i$, which the paper does not print, and the paper's own curves run above most of "
+      "the same markers."))
 
 # %% [markdown]
 # **Where does each reaction of this law stop being kinetically controlled?** In the
@@ -1085,14 +1173,18 @@ print(f"\n{len(BREAK)} rows; {len(_caught)} of {len(claims.metrics)} claims are 
 #
 # The last two are **transcriptions from the paper's text that nothing on this
 # page validates.** Check 5 executes them, so they are at least run, and shows
-# what they do to the fit against *these* data, which is to make it worse, as it
-# must. Reproducing Figures 4 and 5 would need a CO₂/H₂ feed, which the same three
+# what they do to the fit against *these* data, which is to make it worse.
+# Reproducing Figures 4 and 5 would need a CO₂/H₂ feed, which the same three
 # rate equations describe but this page does not solve. Treat both factors as
 # unchecked.
 #
 # **Range.** The paper's steam-reforming runs cover 773 to 848 K and 3 to 15 bar with
 # H₂/CH₄ = 1.25; this page tests the set at 10 bar and H₂O/CH₄ = 3. Industrial tubes
-# go up to 1000 K at about 30 bar, so use there is an extrapolation. The rates
+# go up to 1000 K at about 30 bar, so use there is an extrapolation. They also hold large
+# pellets, and the paper says that the equations must then be combined with the diffusion
+# limitations (p. 95): in the commercial tube of Part II the effectiveness factors of
+# reactions I and III are about 0.02 over most of its length (its Figure 6), so the rates at bulk conditions are
+# about 40 to 60 times too high there. `D3.1` has such a pellet model. The rates of this page
 # diverge as $p_{\mathrm{H_2}}$ goes to zero, as the paper notes: give the feed some
 # hydrogen (`hr` > 0; `hr=0` stops with an error).
 #
@@ -1103,24 +1195,35 @@ print(f"\n{len(BREAK)} rows; {len(_caught)} of {len(claims.metrics)} claims are 
 # with $R = 8.312$ J/(mol K) (`round_trip(rows, R=8.312e-3)`): each row as printed is
 # then inside its rounding, and a ratio above 1 points to a slip.
 #
-# **The equilibrium constants are the least tested ingredient.** They are not from
-# this paper and check 2 cannot see their intercepts. At the two hotter temperatures
-# the long-space-time residual is the size of a 5 % change in them, but do not tune
-# them to remove it: the paper's own curves run above most of the same markers. A
-# model that replaces them by a thermodynamic database should re-run check 5.
+# **The equilibrium constants do not come from this paper**, and check 2 cannot see their
+# intercepts. Against NIST data the correlation is 5 % high in $K_1$ and 2 % high in $K_2$ at
+# 773 to 848 K, 13 % and 7 % low at 573 K, and within 2 % at 1000 K; at 1153 to 1412 K it
+# is 4 to 12 % low (`D3.8`). With the NIST constants
+# the mean deviation here falls from 0.0017 to 0.0013 (What pymrm adds). To use them, pass
+# `eq_fun=lambda T: shomate_equilibrium(shomate, T)` to `XuFroment.from_table`, with `shomate` the table loaded
+# under Parameters and assumptions; below 500 K the function stops with an error. Any other
+# function that returns $K_1$ (bar²) and $K_2$ works too, and check 5 is the one to re-run. Do not
+# tune the constants to remove the rest of the residual: the paper's own curves run above
+# most of the same markers.
 #
 # **Going further with the same residual.** `SteamReformer.residual` is the whole
-# model. To make the tube non-isothermal, add an enthalpy field to the state (a
-# third entry on the last axis) and a wall-flux term; to resolve the pellet, keep
-# this as the bulk equation and couple a `B1.1`-style intraparticle model to it,
-# which is `D1.4`; `D3.1` puts these kinetics into a catalyst slab inside a reformer
-# tube. First-order upwind is enough here because the error is checked
+# model. To make the tube non-isothermal, add the temperature minus the feed
+# temperature as a third entry on the last axis: after the constructor set
+# `self.shape = (n_tau, 3)` and call `_build_operators()` again. Put the reaction heats and the
+# wall flux in `reaction`, divided by the heat-capacity flow per mole of CH₄ fed, and call `rates` there with the local temperature and `kc=None`. The class
+# computes the rate and adsorption constants once, at the constructor's `T`; if they stay
+# there, the solver may still converge, but to a wrong profile. To resolve the pellet, keep
+# this as the bulk equation and replace the rates in `reaction` by those observed for a
+# pellet. `D3.1` does this with these kinetics, for a slab model of the catalyst ring in an
+# industrial tube. `B1.1` and `D1.1` treat a single first-order reaction; the closed-form
+# effectiveness factor of `D1.1` does not hold for these three reversible rates. First-order upwind is enough here because the error is checked
 # at the points used (check 4); a profile with a sharp front would want
 # `ConvFluxTVD`.
 #
 # **Related pages.** `B1.1` (intraparticle diffusion and reaction, the resistance
-# these intrinsic kinetics deliberately exclude), `D1.4` (fixed bed with resolved
-# particles), `C2.2`, `C2.6`, `D3.1`.
+# these intrinsic kinetics deliberately exclude), `D3.1` (these kinetics in pellets in an
+# industrial tube), `C2.2` (another rate law for the same reactions), `D1.1` (fixed-bed
+# models in five steps, covers `D1.4`).
 #
 # **Cite the source, not this page**, for the kinetics: Xu, J. and Froment, G. F.,
 # *Methane steam reforming, methanation and water-gas shift: I. Intrinsic
@@ -1132,6 +1235,15 @@ print(f"\n{len(BREAK)} rows; {len(_caught)} of {len(claims.metrics)} claims are 
 claims.says("61", "n_measurements")                    # opening
 claims.says("0.0017", "mad_conversion")                # opening
 claims.says("2.7", "mad_rel_mean_pct")                 # opening
+claims.says("0.0003", "mad_shift_factor2_KCO_KH2_max")   # opening
+for _n in ("K1_over_nist_min_pct", "K1_over_nist_max_pct"):
+    claims.says("5", _n)                               # Reuse
+for _n in ("K2_over_nist_min_pct", "K2_over_nist_max_pct"):
+    claims.says("2", _n)                               # Reuse
+claims.says("13", "K1_below_nist_573K_pct")            # Reuse
+claims.says("7", "K2_below_nist_573K_pct")             # Reuse
+claims.says("2", "K1_over_nist_1000K_pct")             # Reuse
+claims.says("0.0013", "mad_conversion_nist")           # Reuse
 claims.says("5", "param_round_trip_rows_over_precision")   # Validation intro
 claims.says("0.93", "e_precision_share_pct")           # Validation intro
 claims.report();   # the semicolon keeps the notebook from echoing the payload

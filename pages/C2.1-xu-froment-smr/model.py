@@ -21,6 +21,8 @@ reference_profile, reference_solution
     The same two ODEs integrated by ``scipy.integrate.solve_ivp`` (Radau), the
     independent route for the discretisation error; ``reference_solution``
     keeps the dense output, for root-finding on the profile.
+shomate_equilibrium
+    K1 and K2 from NIST Shomate rows, for ``XuFroment(eq_fun=...)``.
 half_ulp, round_trip
     The Table 5 to Table 6 round trip, each row scored against its own printed
     precision.
@@ -38,7 +40,8 @@ from pymrm import (NumJac, compute_boundary_values, construct_convflux_upwind,
 from pymrm.checks import residual_check
 
 __all__ = ["R_KJ", "SPECIES", "STOICH", "ATOMS", "XuFroment", "partial_pressures",
-           "SteamReformer", "reference_profile", "reference_solution", "half_ulp", "round_trip"]
+           "SteamReformer", "reference_profile", "reference_solution", "shomate_equilibrium",
+           "half_ulp", "round_trip"]
 
 R_KJ = 8.314e-3  # gas constant, kJ/(mol K)
 SPECIES = ("CH4", "H2O", "H2", "CO", "CO2")
@@ -99,6 +102,9 @@ class XuFroment:
         the paper; the correlation usually quoted with these kinetics.
     eq_factor : float, optional
         Multiplies each of K1, K2, K3 (a sensitivity knob; 1 as published).
+    eq_fun : callable, optional
+        ``eq_fun(T)`` returning ``(K1, K2)``, used instead of the correlation
+        ``eq`` (``vant_hoff_enthalpies`` always refers to ``eq``).
     activity : float, optional
         Multiplies k1, k2, k3 (1 for the steam-reforming reference level of
         Tables 5 and 6).
@@ -109,6 +115,7 @@ class XuFroment:
     eq: tuple = (26830.0, 30.114, 4400.0, -4.036)
     eq_factor: float = 1.0
     activity: float = 1.0
+    eq_fun: object = None
     stoich: np.ndarray = field(default_factory=STOICH.copy, repr=False)
 
     @classmethod
@@ -137,7 +144,7 @@ class XuFroment:
     def equilibrium(self, T):
         """``(K1, K2, K3)`` at ``T`` (K); K1 and K3 in bar^2, K2 dimensionless."""
         a1, b1, a2, b2 = self.eq
-        K1, K2 = np.exp(-a1 / T + b1), np.exp(a2 / T + b2)
+        K1, K2 = (np.exp(-a1 / T + b1), np.exp(a2 / T + b2)) if self.eq_fun is None else self.eq_fun(T)
         f = self.eq_factor
         return f * K1, f * K2, f * K1 * K2
 
@@ -311,6 +318,39 @@ def reference_profile(kin, T, taus, p_t=10.0, sr=3.0, hr=1.25, rtol=1e-12, atol=
     """
     taus = np.asarray(taus, dtype=float)
     return reference_solution(kin, T, taus.max(), p_t, sr, hr, rtol, atol)(taus).T
+
+
+def shomate_equilibrium(rows, T, R=8.314462618e-3):
+    """K1 (bar^2) and K2 of reactions I and II from NIST Shomate coefficients.
+
+    Parameters
+    ----------
+    rows : DataFrame
+        Columns ``species, T_min_K, T_max_K, A, ..., G`` (NIST WebBook units,
+        standard state 1 bar), with the ranges of the five species.
+    T : float or array_like
+        Temperature (K), inside the range of every species (500 K and up).
+    R : float, optional
+        Gas constant (kJ/(mol K)).
+
+    Returns
+    -------
+    tuple of ndarray
+        ``(K1, K2)``.
+    """
+    T = np.asarray(T, dtype=float)
+    t, g = T / 1000, {}
+    for s in SPECIES:
+        g[s] = np.full(T.shape, np.nan)
+        for r in rows[rows.species == s].itertuples():
+            h = r.A * t + r.B * t**2 / 2 + r.C * t**3 / 3 + r.D * t**4 / 4 - r.E / t + r.F
+            e = r.A * np.log(t) + r.B * t + r.C * t**2 / 2 + r.D * t**3 / 3 - r.E / (2 * t**2) + r.G
+            g[s] = np.where((T >= r.T_min_K) & (T < r.T_max_K), h - T * e / 1000, g[s])
+        if np.any(np.isnan(g[s])):
+            raise ValueError(f"shomate_equilibrium: T outside the ranges of {s}")
+    dg1 = g["CO"] + 3 * g["H2"] - g["CH4"] - g["H2O"]
+    dg2 = g["CO2"] + g["H2"] - g["CO"] - g["H2O"]
+    return np.exp(-dg1 / (R * T)), np.exp(-dg2 / (R * T))
 
 
 def half_ulp(s):

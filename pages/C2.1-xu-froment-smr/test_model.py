@@ -10,7 +10,7 @@ sys.path.insert(0, str(HERE))
 sys.path.insert(0, str(HERE.parents[1] / "shared"))
 
 from gallery_utils import load_claims, load_data  # noqa: E402
-from model import ATOMS, STOICH, SteamReformer, XuFroment, reference_profile  # noqa: E402
+from model import ATOMS, STOICH, SteamReformer, XuFroment, reference_profile, shomate_equilibrium  # noqa: E402
 
 PAGE = HERE.name
 
@@ -40,3 +40,14 @@ def test_stored_claim_reproduced():
            for r in obs.itertuples()]
     x0 = load_claims(PAGE)["mad_conversion"]
     assert abs(np.mean(np.abs(dev)) - x0) <= 0.05 * abs(x0)
+
+
+def test_nist_equilibrium():
+    """K1 of the correlation against NIST at 773 K reproduces the stored claim."""
+    rows = load_data("nist-webbook-shomate.csv", page="D3.8-degroote-froment-cpox-adiabatic-reformer")
+    K1, K2 = shomate_equilibrium(rows, 773.0)
+    kin = _kin()
+    pct = 100 * (kin.equilibrium(773.0)[0] / K1 - 1)
+    assert abs(pct - load_claims(PAGE)["K1_over_nist_min_pct"]) < 0.05
+    swapped = XuFroment(A=kin.A, E=kin.E, eq_fun=lambda T: shomate_equilibrium(rows, T))
+    assert np.allclose(swapped.equilibrium(773.0), (K1, K2, K1 * K2))

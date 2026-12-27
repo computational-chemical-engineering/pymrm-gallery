@@ -23,9 +23,10 @@ datasets:
 validation:
   - >-
     Mean and worst deviation against the 61 digitised measurements at four
-    temperatures (MAD 0.0017, worst 0.0058). It is the only check that sees the
-    equilibrium correlation's intercepts: a +1 slip in either fails every
-    deviation claim (MAD 0.016 and 0.015).
+    temperatures (MAD 0.0017, worst 0.0058). It sees the equilibrium
+    correlation's intercepts, which the slope check cannot: a +1 slip in either
+    fails every deviation claim (MAD 0.016 and 0.015). The comparison of the
+    correlation with NIST data sees them too.
   - >-
     Table 5 to Table 6 parameter round trip, each row scored against its own
     printed precision (read from the CSV as text). The worst per-row deviation
@@ -69,7 +70,9 @@ adds: >
   848 K. The paper's own curves also run above the markers at these space times,
   above all of them at 773 and 798 K, most at 823 K and the last one at 848 K, so
   the cause is not established; at 773 and 798 K the same shift covers
-  only 0.19 and 0.36 of the bias. Second, the
+  only 0.19 and 0.36 of the bias. Against NIST data the correlation used here is 5 %
+  high in K1 and 2 % high in K2 at these temperatures; with the NIST constants the mean
+  deviation falls from 0.0017 to 0.0013. Second, the
   approach to equilibrium of each reaction is plotted along the reactor: the
   water-gas shift runs 0.03 to 0.18 in beta ahead of reforming at the outlet and
   reaches beta = 0.90 at 0.55 to 0.56 of the space time reforming needs (823 and
@@ -93,6 +96,9 @@ caveats: >
   conversion at the measured space times above 0.28, where beta is 0.57 to 0.90
   for reaction I and 0.45 to 0.88 for reaction III. Only at 823 and 848 K is that
   bias the size of a 5 % uncertainty in the equilibrium constants.
+  The agreement hardly tests the adsorption constants of H2 and CO: a factor of two in either
+  changes the mean deviation by about 0.0003 or less. The rates are intrinsic: in an
+  industrial tube they must be combined with a pellet model.
   The parameters are for the partially deactivated catalyst at the
   steam-reforming reference activity level; using them for fresh catalyst needs
   the paper's factor of 2.246, and reproducing the paper's Figures 4 and 5
