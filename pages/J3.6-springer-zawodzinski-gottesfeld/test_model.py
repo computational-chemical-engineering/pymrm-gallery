@@ -90,7 +90,10 @@ def test_solve_alpha_wrong_side_raises():
     with pytest.raises(ValueError, match="cannot reach"):
         Membrane(50, l3, l2, *args).solve_alpha(model.drag(l3, C) - 0.1, 1.7)
     assert Membrane(50, l2, l3, *args).solve_alpha(0.3, 1.7).c_f > 0
-    try:                                    # equal case: the guard does not refuse; the solve decides
+    # Equal case: the guard does not refuse. The system is singular there, so round-off decides how
+    # the solve ends (no convergence, a singular Jacobian or a range error); only the guard's
+    # message is excluded.
+    try:
         Membrane(50, l2, l2, *args).solve_alpha(d2 + 0.1, 1.7)
-    except RuntimeError:
-        pass
+    except (RuntimeError, ValueError) as exc:
+        assert "cannot reach" not in str(exc)
