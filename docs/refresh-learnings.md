@@ -876,3 +876,17 @@ rows and lists any that pymrm already cites as `(gl N)` while they are still ope
 | 849 | 2026-12-27 | `C2.7` | Before a page advises to propagate errors jointly, check that the printed standard errors fit the printed correlation: here one of them did not, and the advice gave six times too large an error. |
 | 850 | 2026-12-27 | `B3.1` | A map given by its end values needs the scale of its axes (logarithmic) as well. |
 | 851 | 2026-12-27 | `J3.27` | Two functions that share an advice need not share a precondition: `LimitChannel` brings the gas to equilibrium, `limit_anode` took any gas and gave a wrong current without an error. A march with an adaptive step needs a limit on its steps. |
+| 852 | 2026-12-27 | `J4.6` | A rule of thumb (here: the signal is proportional to eps c_A0) must be tried far from the page's case and with the free constants refitted, before it is given as advice. |
+| 853 | 2026-12-27 | `A3.13` | Compare a changed geometry with its own limit, not with the limit of the old one. |
+| 854 | 2026-12-27 | `B1.2` | A recipe for other kinetics must be run exactly as written: a rate of shape (n,) with a field of shape (n, 1) broadcast without an error and gave 195 for 0.65. |
+| 855 | 2026-12-27 | `A2.1` | A converged solve is no proof that a recipe works: with a saturation rate the advised solver converged to a negative concentration without an error. |
+| 856 | 2026-12-27 | `D3.3` | A range of settings that "works" must be tried on every grid that the page uses. |
+| 857 | 2026-12-27 | `F2.4` | The axis limits of a figure are not the span of the data in it: limits of validity come from the points. |
+| 858 | 2026-12-27 | `F3.3` | A condition must name the quantity that decides, not one case of it: E_a against sqrt(M), not "B in large excess". |
+| 859 | 2026-12-27 | `J3.5` | "Grows with the length" for a front holds only for some isotherms (a favourable one gives a constant pattern): name the condition with the statement. |
+| 860 | 2026-12-27 | `J3.5` | Two errors that are compared must state their windows, or the ratio means nothing. |
+| 861 | 2026-12-27 | `A4.4` | A recipe with two end states must say how the unknown one is found (here the pressure at the second face). |
+| 862 | 2026-12-27 | `A4.4` | Test a "because" in the case where the named cause acts alone (here the slab between two faces). |
+| 863 | 2026-12-27 | `J5.4` | A stated limit names the terms that are kept, and what remains without them. |
+| 864 | 2026-12-27 | `J5.4` | An option that has no effect without another one must raise an error, not be ignored. |
+| 865 | 2026-12-27 | `H1.15` | A correction is itself a claim: the nine checks of the corrected text, each of two pages, found 11 must-fix items, in eight of the nine. Keep the fresh check after every correction. |
