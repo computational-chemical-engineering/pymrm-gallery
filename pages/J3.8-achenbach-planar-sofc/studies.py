@@ -23,6 +23,8 @@ SCAN = [("base", {})] + [
     (f"a_a {v:g}", dict(a_a=v)) for v in (100.0, 400.0)] + [
     (f"a_a {a:g}, ld {v:g}", dict(a_a=a, ld=v)) for v in (0.004, 0.0125) for a in (100.0, 400.0)]
 FREEZE_AT = (900.0, 941.0, 964.0, 983.0, 1000.0, 1061.0)  # degC, CHOSEN; the last is the highest of Table 2
+CHORDS_MM = (1.0, 5.0, 10.0)                            # lengths over which a gradient is taken, CHOSEN
+AIR_RATIO = 7.0                                         # of the reference cell (p. 337)
 RESET = [(f"aa{v:g}", dict(a_a=v)) for v in (100.0, 146.0, 251.0, 400.0)] + [
     ("fr0p4", dict(f_r=0.4)), ("fr1", dict(f_r=1.0))]
 
@@ -119,7 +121,7 @@ def isotherm_rms(ctx, cfg, flow, fine):
 
 
 def gradient_order(g):
-    """Label of the gradient order and the smallest relative step between neighbours."""
+    """Label of the order of three numbers (gradients, voltages) and the smallest relative step between neighbours."""
     rank = sorted(g, key=g.get, reverse=True)
     return " > ".join(rank), min(g[a] / g[b] - 1 for a, b in zip(rank[:-1], rank[1:]))
 
@@ -170,6 +172,55 @@ def map_gradient(ctx, width_cm=13.0):
     return {"map_gradients": v, "c11_map": max(v), "g_counter_map30": 30 / (10 * (x[i + 3] - x[i])),
             "counter_steps": step[i:i + 3] / (10 * np.diff(x)[i:i + 3]),
             "counter_map": tuple(step[i] / (10 * s) for s in (d, d + 0.04, d - 0.04))}
+
+
+def chords(ctx, cfg=M.BASE, scale=1.0, fine=2):
+    """Largest temperature difference over a length, divided by it (degC/mm), of the three cells.
+
+    ``scale`` multiplies the lengths of ``CHORDS_MM``. A pair of points lies along or across the fuel.
+    ``gl_counter_map30`` is the counter-flow cell read as ``g_counter_map30`` is read on the map: from
+    1010 to 1040 degC on the line y = 7.8 cm.
+    """
+    n, side = 1000, 1e3 * cfg.side
+    s = np.linspace(0, 1, n + 1)
+    line = np.linspace(0, 1, 41)
+    out = {}
+    for f in M.FLOWS:
+        a, b = (ctx.run.solution(cfg, f, k) for k in (fine - 1, fine))
+        along, across = (2 * b.Ts(*g) - a.Ts(*g) for g in ((s, line), (line, s)))
+        for L in CHORDS_MM:
+            k = round(n * scale * L / side)
+            d = max(np.abs(along[k:] - along[:-k]).max(), np.abs(across[:, k:] - across[:, :-k]).max())
+            out[f"gl_{f}_{L:g}"] = d / (k * side / n)
+        if f == "counter":
+            t = (2 * b.Ts(s, [0.63]) - a.Ts(s, [0.63]))[:, 0]              # active area from 1.5 cm on the map
+            top = int(np.argmax(t))
+            x = np.interp([1010.0, 1040.0], t[:top + 1], s[:top + 1] * side)
+            out["gl_counter_map30"] = 30 / (x[1] - x[0])
+    return out
+
+
+@np.errstate(invalid="ignore")          # trial states of newton with a negative pressure, not the solutions
+def high_load(ctx, cfg=M.BASE, j=1e4, rise=100.0, fine=1):
+    """Voltages of ``cfg`` at ``j`` (A/m2) with the fuel utilisation of the base case and a mean air temperature rise ``rise`` (K).
+
+    The air flow is solved for in each arrangement (conditions of Fig. 7, p. 344). ``rise=None`` keeps the air ratio of the base case.
+    """
+    out, up = {"hl_air": {}}, j / cfg.j_mean
+    for f in M.FLOWS:
+        at = lambda r: replace(cfg, j_mean=j, n_fuel=up * cfg.n_fuel, n_air=up * cfg.n_air * r / AIR_RATIO)
+        ratio = AIR_RATIO
+        if rise is not None:
+            gap = lambda r: ctx.run.limit(at(r), f, fine)["Taout"] - (cfg.T_in - M.T0C) - rise
+            s = checks.find_roots(gap, 11.0, 17.0, n_scan=2, xtol=1e-3)
+            if len(s["roots"]) != 1 or s["failed"]:
+                raise RuntimeError(f"{f}: {s['message']}")
+            ratio = s["roots"][0]
+        out["hl_air"][f] = ratio
+        out[f"hl_{f}_U"] = ctx.run.limit(at(ratio), f, fine)["U"]
+    U = {f: out[f"hl_{f}_U"] for f in M.FLOWS}
+    out["hl_order"], out["hl_margin"] = gradient_order(U)
+    return out
 
 
 def energy(ctx, printed_inlet=False):
