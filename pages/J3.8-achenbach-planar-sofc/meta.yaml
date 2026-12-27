@@ -59,7 +59,7 @@ agreement: >
   In the rebuilt cell counter-flow leads by 23.6 mV; with the temperature dependence of all three resistances frozen it has no lead at 900 to 1000 degC and
   3.0 mV at 1061 degC, the highest solid temperature in Table 2. A constant ohmic
   resistance set on the cross-flow voltage is closer on co-flow voltage, current spread and isotherms than the fitted law, and farther off on counter-flow voltage and the cross-flow maps. The printed co-flow gradient is not met: the rebuilt
-  cell and the sampled map gradient are both far below it. In counter-flow the cell is above the table at a point and close to it over 10 mm; the paper prints no
+  cell and the sampled map gradient are both far below it. In counter-flow the cell is above the table at a point and close to it over 10 mm, a length chosen by the page, at the base inputs; the paper prints no
   length over which its gradients are taken. The values are printed on the page and checked by CI.
 
 caveats: >
