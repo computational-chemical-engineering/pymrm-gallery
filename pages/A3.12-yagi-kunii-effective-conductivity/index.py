@@ -2443,9 +2443,9 @@ fig.tight_layout(); plt.show()
 checked = {k: (METRICS[k], BASE[k]) for k in BASE}
 bad = {k: v for k, v in checked.items() if not np.isclose(v[0], v[1], rtol=1e-8, atol=1e-12)}
 worst = max(abs(a - b) / max(abs(b), 1e-300) for a, b in checked.values())
-print(f"all {len(BASE)} metrics, narrative cells vs recompute(): worst relative difference "
-      f"{worst:.2e}")
 assert not bad, f"narrative cells disagree with recompute(): {bad}"
+print(f"all {len(BASE)} metrics, narrative cells vs recompute(): each within 1e-8 relative or 1e-12 absolute "
+      f"(here at most {worst:.2e} relative)")
 assert set(METRICS) == set(BASE), (
     f"reported but not in recompute(): {sorted(set(METRICS) - set(BASE))}; "
     f"in recompute() but never reported: {sorted(set(BASE) - set(METRICS))}")
