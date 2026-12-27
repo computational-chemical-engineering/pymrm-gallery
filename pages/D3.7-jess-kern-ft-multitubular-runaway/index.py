@@ -13,7 +13,7 @@
 # %% [markdown]
 # ---
 # title: "Jess and Kern (2009): runaway limit of a fixed-bed Fischer-Tropsch tube"
-# description: "Whether the cooled iron-catalyst Fischer-Tropsch tube Jess and Kern state gives their printed runaway limits of 247 C (two-dimensional model) and 255 C (one-dimensional model), what moves that limit, and how the pellet diffusivity of Post et al. (1989) compares with the one the paper uses."
+# description: "Whether the cooled iron-catalyst Fischer-Tropsch tube Jess and Kern state gives their printed runaway limits of 247 C (two-dimensional model) and 255 C (one-dimensional model), how far the radial conductivity, the inner wall coefficient and the pellet diffusivity move the two-dimensional limit, and how the pellet diffusivity of Post et al. (1989) compares with the one the paper uses."
 # categories: [sec:D, struct:S6, struct:S2, tier:T1, data:tier6, phase:gas-solid]
 # date: 2026-11-30
 # ---
@@ -25,7 +25,8 @@
 #
 # **For the Fischer-Tropsch tube of Jess and Kern (2009), the one-dimensional model puts the
 # runaway limit only about 3 K higher than the two-dimensional one, not the 8 K that the paper
-# prints.** Rebuilt from the paper's equations, the limits of the cooling temperature are 249 °C
+# prints.** Rebuilt from the paper's equations, with the heats of reaction taken per mole of H₂ and the
+# wall term of the 1-D heat balance as a loss, the limits of the cooling temperature are 249 °C
 # (2-D) and 252 °C (1-D), taken where the axial maximum reaches 450 °C; the paper's own Fig. 8,
 # read in the same way, gives the same difference. Its text gives 247 and 255 °C. The operating
 # point, 224 °C, is set by the allowed maximum of 250 °C and lies more than 20 K below both
@@ -37,8 +38,9 @@
 # critical cooling temperature of 247 °C, whereas the one-dimensional model leads to 255 °C"
 # (p. 1170). They advise that the two-dimensional model "should be preferred" if all heat
 # transfer data are available. This page checks both models against printed numbers at the
-# operating point, locates both limits on one definition, measures what moves them, and compares
-# the pellet diffusivity with that of Post et al. (1989).
+# operating point, locates both limits on one definition, measures how far the radial conductivity,
+# the inner wall coefficient and the pellet diffusivity move the 2-D limit, and compares the
+# pellet diffusivity with that of Post et al. (1989).
 
 # %%
 # Bootstrap: the pymrm this page was checked with, and the gallery files it was
@@ -1143,17 +1145,22 @@ say("**Jess and Kern's pellet against Post's.** Post et al. define the reaction 
     r1=BASE["c_rho_p_230C"], r2=BASE["c_rho_p_240C"], r3=BASE["c_rho_p_250C"],
     d1=BASE["c_DJK_bed_500K_rho230"], d2=BASE["c_DJK_bed_500K_rho240"], d3=BASE["c_DJK_bed_500K_rho250"],
     D=PAR["D_post"], q=BASE["c_DJK_bed_over_DPost"], lo=D_LO, hi=D_HI)
+one_grid = lambda k=None: tc_fn(C0, [CEIL], 247.0 + TK, k=k, step=2.0)(NZ, NR, None)[0][CEIL]
+rho_shift = {t: one_grid(Kinetics(PAR, post=True, D_post=PAR["D_post"] * BASE[f"c_rho_p_{t}C"] / PAR["rho_b"])) - one_grid()
+             for t in RHO_T}
 say("The remaining difference moves the runaway limit and the operating temperature together. With strong pore diffusion "
     "the effective constants scale with $\\sqrt{D}$, so Post's value, with the density at 240 C, multiplies eqs 13-15 by "
     "<<s:.3f>> (a constant, taken at 224 C; Post's eq 9 and Jess and Kern's eq 11 contain the same factor $RT$). The 2-D "
     "limit at the 450 C ceiling is then <<tc:.2f>> C, <<dl:.1f>> K higher, and the base conversion is reached at "
     "<<tx:.2f>> C instead of 224 C. The margin, the limit minus the cooling temperature that gives the base conversion, "
-    "is <<mp:.2f>> K against <<mb:.2f>> K, a shift of <<dm:.1f>> K. The choice between the two diffusivities therefore "
-    "moves the runaway limit (<<dl:.1f>> K) by about as much as the choice between a 1-D and a 2-D model (<<g:.1f>> K). "
+    "is <<mp:.2f>> K against <<mb:.2f>> K, a shift of <<dm:.1f>> K. With this density the choice between the two "
+    "diffusivities moves the runaway limit (<<dl:.1f>> K) by about as much as the choice between a 1-D and a 2-D model (<<g:.1f>> K). "
+    "The size depends on the inferred density: on the (<<nz:d>>, <<nr:d>>) grid the limit moves by <<s1:.1f>> K with the density at 230 C, "
+    "<<s2:.1f>> K with that at 240 C and <<s3:.1f>> K with that at 250 C. "
     "This is a sensitivity: Post et al. inferred $D$ from runs on cobalt catalysts, Jess and Kern's pellet is iron.",
     s=BASE["c_scale_pellet_224"], tx=BASE["r5_pellet_Tx_C"], tc=BASE["r5_pellet_TC2D_C"],
     dl=BASE["r5_pellet_limit_shift_K"], g=BASE["r3_gap_K"], mp=BASE["r5_pellet_margin_K"], mb=BASE["r5_base_margin_K"],
-    dm=BASE["r5_pellet_margin_shift_K"])
+    dm=BASE["r5_pellet_margin_shift_K"], nz=NZ, nr=NR, s1=rho_shift[230], s2=rho_shift[240], s3=rho_shift[250])
 
 # %% [markdown]
 # ## Validation
@@ -1412,9 +1419,11 @@ say("The stated model reproduces Jess and Kern's operating point (<<k:d>> of <<n
 # ## Reuse
 #
 # - `model.FTTube(Kinetics(par), dim=2, n_z, n_r)` is a steady wall-cooled tube with radial
-#   conduction and a wall in series; replace `Kinetics.source` for another reaction system
-#   (fields last, a pointwise source). `dim=1` with `U` gives the lumped tube on the same
-#   assembly.
+#   conduction and a wall in series; for another reaction system replace `Kinetics.source`
+#   (fields last, pointwise, the change per metre of tube) and `FTTube.inlet_values`, which sets
+#   a feed of H₂ and CO. The layout is five concentrations and the temperature: leave the
+#   concentrations that you do not need at zero. `summary` is for H₂ and CO only. `dim=1` with
+#   `U` gives the lumped tube on the same assembly.
 # - `model.critical_tc(tube, ceilings, lo, hi)` (all temperatures in K) follows the start-up
 #   branch and returns the cooling temperature at which the axial maximum reaches each ceiling.
 #   It is a runaway limit only where the maximum rises steeply there: compare two ceilings. For
@@ -1426,9 +1435,11 @@ say("The stated model reproduces Jess and Kern's operating point (<<k:d>> of <<n
 #   give the bed term of eq 27 and name Crider and Foss (1965) among those with "slightly different
 #   but analogous relationships"; the page did not trace the formula to its first source.
 # - `scale_post(T, par, D)` rescales effective rate constants to another pellet diffusivity in the
-#   strong-diffusion limit; `D` is required and per volume of pellet (Post et al.'s value is per
-#   volume of bed: divide it by the solid fraction $\rho_b/\rho_p$). `Kinetics(post=True)` likewise
-#   needs `D_post`.
+#   strong-diffusion limit; `D` is required, per volume of pellet and at the temperature `T` (Post
+#   et al.'s value is per volume of bed: divide it by the solid fraction $\rho_b/\rho_p$). For a tube
+#   use `Kinetics(par, post=True, D_post=D)`: it keeps the factor at its value at 224 °C, as R5 does.
+#   With `post_power=1` the diffusivity `D` stays constant while Jess and Kern's grows with $T$; the
+#   factor then falls along the hot spot, and the limit comes out higher than in R5.
 # - Related pages: `D1.1` (Froment's fixed-bed ladder), `D2.2`, `D2.3` (runaway criteria),
 #   `D3.5` (ethylene oxide multitubular), `C2.7` (Fischer-Tropsch rate laws), `F2.3`.
 

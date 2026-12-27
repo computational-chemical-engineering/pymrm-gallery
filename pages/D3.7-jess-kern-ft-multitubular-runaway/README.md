@@ -6,7 +6,8 @@ Pellet diffusivity: Post, M. F. M., van 't Hoog, A. C., Minderhoud, J. K. and Si
 
 **For the Fischer-Tropsch tube of Jess and Kern (2009), the one-dimensional model puts the runaway
 limit only about 3 <!-- claim: r3_gap_K --> K higher than the two-dimensional one, not the 8 K that the paper prints.**
-Rebuilt from the paper's equations, the limits of the cooling temperature are
+Rebuilt from the paper's equations, with the heats of reaction taken per mole of H₂ and the wall term of
+the 1-D heat balance as a loss, the limits of the cooling temperature are
 249 <!-- claim: r3_TC2D_450_C --> °C (2-D) and 252 <!-- claim: r3_TC1D_450_C --> °C (1-D), taken where the
 axial maximum reaches 450 °C; the paper's own Fig. 8, read in the same way, gives the same
 difference. Its text gives 247 and 255 °C. The operating point, 224 °C, is set by the allowed maximum
@@ -21,7 +22,8 @@ prints the two limits) and finds:
   6 <!-- claim: r1_n_within --> lie within half a unit of their last digit. The misses are the 1-D
   conversion, -1.026 <!-- claim: r1_X1D_halfunits --> half-units from its printed value with
   R = 8.314 <!-- claim: c_R --> J/(mol K) (not printed; -0.53 <!-- claim: r1_X1D_halfunits_R83145 --> with 8.3145 <!-- claim: c_R_5digit -->,
-  inside), and the CO conversion printed as 32 <!-- claim: r1_printed_XCO_224_pct --> %;
+  inside), and the CO conversion printed as 32 <!-- claim: r1_printed_XCO_224_pct --> % (p. 1170 also prints it as
+  "31.5 %", which the 2-D model meets);
 - with the axial maximum at 450 C as the criterion the gap is 3.24 <!-- claim: r3_gap_K --> K, against
   3.26 <!-- claim: r3_fig8_gap_K --> K in Fig. 8 of the paper read at that ceiling. Both limits sit
   0.45 <!-- claim: r3_TC2D_minus_fig8_K --> and 0.43 <!-- claim: r3_TC1D_minus_fig8_K --> K above
@@ -47,9 +49,9 @@ prints the two limits) and finds:
   Post et al. estimate. The remaining difference, as a constant factor on the rates, raises the 2-D limit to
   251.89 <!-- claim: r5_pellet_TC2D_C --> C, by 2.9 <!-- claim: r5_pellet_limit_shift_K --> K, and the cooling
   temperature for the same conversion to 226.22 <!-- claim: r5_pellet_Tx_C --> C; the margin between the two
-  (the limit minus that cooling temperature) changes by 0.7 <!-- claim: r5_pellet_margin_shift_K --> K. The choice
-  between the two diffusivities moves the runaway limit by about as much as the choice between a 1-D and a
-  2-D model (3.24 <!-- claim: r3_gap_K --> K above).
+  (the limit minus that cooling temperature) changes by 0.7 <!-- claim: r5_pellet_margin_shift_K --> K. With
+  this density the choice between the two diffusivities moves the runaway limit by about as much as the choice
+  between a 1-D and a 2-D model (3.24 <!-- claim: r3_gap_K --> K above); the size depends on the inferred density.
 
 pymrm computes the 2-D tube (`construct_convflux_upwind` in z, `construct_grad` and `construct_div`
 in r with the wall in series as a Robin condition, `NumJac`, `newton` on the whole grid) and its
@@ -89,3 +91,11 @@ a provenance sidecar).
   both limits.
 - 2026-12-23: the reuse advice called every temperature returned by `critical_tc` a critical cooling
   temperature. It is the crossing of a ceiling, and a runaway limit only where the maximum rises steeply.
+- 2026-12-27: the reuse advice said of a tube with another pellet diffusivity only that "`Kinetics(post=True)`
+  likewise needs `D_post`". Called like that, it gave a larger rise of the 2-D limit than the page states,
+  because the factor then fell with the temperature. The default now keeps the factor constant, as in R5.
+- 2026-12-27: the page said without a condition that the choice between the two diffusivities moves the runaway
+  limit by about as much as the choice between a 1-D and a 2-D model. That holds with the pellet density
+  inferred at 240 C; the size depends on that density.
+- 2026-12-27: "replace `Kinetics.source` for another reaction system" is not enough: the feed is set in
+  `FTTube.inlet_values`, which must be replaced too.
