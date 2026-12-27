@@ -8054,8 +8054,9 @@ models:
       sorbates are FINITE, so the slow species holds back the fast one. Removing
       the exchange alone divides the selectivity by about 40. The mixture loadings
       need IAST, because the saturation capacities differ.
-      The review states its experimental comparisons as numbers rather than
-      plots, so the page is TIER 2 and the comparison is validation. Funke et
+      The review prints four measured selectivities as numbers in its text, so the
+      page is TIER 2 and the comparison with them is validation. Its Figs. 26 and
+      29(c) also plot measured points; nothing is read from those figures here. Funke et
       al.'s hexane-isomer selectivity comes out 4.3 % high from nothing but
       pure-component isotherm fits and one diffusivity ratio, inside a 1.57x band
       of readings the review's one sentence about that run leaves open, all swept
@@ -8081,8 +8082,10 @@ models:
       (2649.9 from Table 1 against 2200, and no single-parameter slip in the two
       Table 1 rows explains it without breaking A4.7's certifying check), and the
       multicomponent-Langmuir counterfactual, whose structural claim holds and
-      whose value does not. Every check on the coupled machinery has a second
-      route sharing no code with the first, the steady membrane is solved by
+      whose value does not. The friction matrix is checked
+      against a matrix-free solve of eq. (42), the surface potential against
+      quadrature of the isotherm, and the thermodynamic factors against central
+      differences, which use the same IAST solve. The steady membrane is solved by
       pymrm.newton on the logarithm of the loadings with pymrm.continuation as
       the comparison route, and the review's own counter-example, zeolite 4A,
       is carried rather than dropped.
