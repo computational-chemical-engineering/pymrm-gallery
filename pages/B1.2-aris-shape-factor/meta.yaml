@@ -47,9 +47,9 @@ validation:
   - every claim is failed by at least one row of a break table that injects one defect
 
 adds: >
-  Aris quantified the shape-independence of the v_p/s_x collapse on the only
-  three shapes with closed-form answers, and wrote that the general case "would
-  be an excessively difficult task, equivalent to solving the problem
+  Aris quantified the shape-independence of the v_p/s_x collapse on the plate, the long
+  cylinder and the sphere, and at Lambda = 1 on the spherical shell, and wrote that the general
+  case "would be an excessively difficult task, equivalent to solving the problem
   completely". One pymrm class (construct_grad, construct_div with nu on axis 0,
   construct_coefficient_matrix) solves the shell, finite cylinders from long rod
   to flat disc, a square rod and a cube, each checked against its closed form or

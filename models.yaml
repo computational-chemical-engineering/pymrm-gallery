@@ -3071,8 +3071,8 @@ models:
     description: >
       One length scale, volume over external surface, brings the effectiveness
       factors of compact pellets of many shapes onto nearly one curve (first-order,
-      isothermal, no film resistance). Aris quantified that on the three shapes with
-      closed-form answers; this page computes fourteen. All lie on or below the
+      isothermal, no film resistance). Aris quantified that for the plate, the long
+      cylinder and the sphere, and at one modulus for the spherical shell; this page computes fourteen shapes. All lie on or below the
       flat-plate curve, and the cube, not the sphere, is the lowest. It is not a
       bound for every pellet: one with thick and thin parts can fall further.
     section: B

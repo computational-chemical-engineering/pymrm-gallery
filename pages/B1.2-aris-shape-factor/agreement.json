@@ -218,6 +218,16 @@
       "value": 1.2066833771181158,
       "rtol": 0.05
     },
+    "plate_over_cube_max_pct": {
+      "kind": "value",
+      "value": 20.94060898296446,
+      "rtol": 0.05
+    },
+    "plate_over_cube_max_pct_Lambda": {
+      "kind": "value",
+      "value": 1.5250507942022768,
+      "rtol": 0.05
+    },
     "equal_volume_points_sphere_lowest": {
       "kind": "exact",
       "value": 28,
@@ -406,6 +416,12 @@
     "cube_below_sphere_max_pct": [
       "3.9"
     ],
+    "plate_over_cube_max_pct": [
+      "21"
+    ],
+    "plate_over_cube_max_pct_Lambda": [
+      "1.5"
+    ],
     "cyl_LD2_below_sphere_max_pct": [
       "0.95"
     ],
@@ -551,6 +567,12 @@
       "cube series built on v_p/s_x = a/2 instead of a/3"
     ],
     "cube_below_sphere_max_pct_Lambda": [
+      "cube series built on v_p/s_x = a/2 instead of a/3"
+    ],
+    "plate_over_cube_max_pct": [
+      "cube series built on v_p/s_x = a/2 instead of a/3"
+    ],
+    "plate_over_cube_max_pct_Lambda": [
       "cube series built on v_p/s_x = a/2 instead of a/3"
     ],
     "band_aris_plate_sphere_max": [

@@ -13,10 +13,12 @@ One review blocker is open; see below and `meta.yaml`'s `blocker` block.
 
 **For a first-order, isothermal reaction in a pellet without external film
 resistance, take particle volume over external surface area as the length in the
-Thiele modulus and read the effectiveness factor off the flat-plate curve. For the fourteen shapes computed
-here the result is never too low and up to
-0.1165 <!-- claim: band_all_shapes --> too high, worst near a modulus of
-1. The lowest of the fourteen is the cube, not the sphere: at the same modulus it
+Thiele modulus and read the effectiveness factor off the flat-plate curve. Count every face that the gas
+reaches, also the wall of an open hole, and no sealed face. For the fourteen shapes computed
+here the result is never too low. It is up to
+0.1165 <!-- claim: band_all_shapes --> too high, near a modulus of 1, and up to
+21 <!-- claim: plate_over_cube_max_pct --> % of the true value too high, near a modulus of
+1.5 <!-- claim: plate_over_cube_max_pct_Lambda -->. The lowest of the fourteen is the cube, not the sphere: at the same modulus it
 lies up to 3.9 <!-- claim: cube_below_sphere_max_pct --> % below the sphere, while
 a circular cylinder two diameters long lies up to
 0.95 <!-- claim: cyl_LD2_below_sphere_max_pct --> % below it. This is not a
@@ -203,6 +205,13 @@ restating it.
   0.164 <!-- claim: stepped_plate_below_plate_curve --> below the plate curve at
   a modulus of 1.32 <!-- claim: stepped_plate_modulus -->, outside the band of
   0.1165 <!-- claim: band_all_shapes -->.
+- 2026-12-27: said that Aris quantified the collapse on "the only three shapes" with closed-form answers. He also gave the
+  spherical shell in closed form and five values of it at a modulus of 1.
+- 2026-12-27: gave the error of the plate curve only as a difference in the effectiveness factor. As a share of the true value it is
+  up to 21 <!-- claim: plate_over_cube_max_pct --> %. The opening also did not say that the wall of an open hole counts as external surface.
+- 2026-12-27: the Reuse section did not say that `Pellet.eta` holds for first order only, that it takes the modulus on `a`, and that
+  `bc_low=EXPOSED` opens the low end of every axis. It called `J4.7` "the same equation"; that entry has Michaelis-Menten
+  kinetics and no page yet.
 
 ## Files
 

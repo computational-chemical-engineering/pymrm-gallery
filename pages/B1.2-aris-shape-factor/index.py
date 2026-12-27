@@ -17,7 +17,7 @@
 # %% [markdown]
 # ---
 # title: "Aris's shape factor: fourteen pellet shapes on nearly one curve"
-# description: "With particle volume over external surface area as the length, the effectiveness factors of fourteen pellet shapes lie on or just below the flat-plate curve (first-order, isothermal, no film resistance). The cube, not the sphere, is the lowest of them. It is not a bound for every pellet: a particle with thick and thin parts can fall further below."
+# description: "With particle volume over external surface area as the length, the effectiveness factors of fourteen pellet shapes lie on or below the flat-plate curve, which is at most 21 % too high for them (first-order, isothermal, no film resistance). The cube, not the sphere, is the lowest of them. It is not a bound for every pellet: a particle with thick and thin parts can fall further below."
 # categories: [sec:B, struct:S3, struct:S13, tier:T0, data:tier6, phase:gas-solid]
 # date: 2026-07-31
 # ---
@@ -29,9 +29,10 @@
 #
 # **For a first-order, isothermal reaction in a pellet without external film
 # resistance, take particle volume over external surface area as the length in the
-# Thiele modulus and read the effectiveness factor off the flat-plate curve. For the fourteen shapes
-# computed here the result is never too low and up to 0.1165 too high, worst near
-# a modulus of 1. The lowest of the fourteen is the cube, not the sphere: at the
+# Thiele modulus and read the effectiveness factor off the flat-plate curve. Count every
+# face that the gas reaches, also the wall of an open hole, and no sealed face. For the fourteen shapes
+# computed here the result is never too low. It is up to 0.1165 too high, near a modulus of 1, and up to
+# 21 % of the true value too high, near a modulus of 1.5. The lowest of the fourteen is the cube, not the sphere: at the
 # same modulus it lies up to 3.9 % below the sphere, while a circular cylinder two
 # diameters long lies up to 0.95 % below it. This is not a bound for every pellet:
 # five plates of very different thickness, joined into one wide particle, fall 0.164
@@ -44,12 +45,13 @@
 # external surface area, as the characteristic length and they very nearly
 # collapse.
 #
-# "Very nearly" is the entire content of the paper, and Aris quantified it on the
-# only three shapes whose answer he could write down: flat plate, long cylinder,
-# sphere. Of the general case he wrote that estimating the divergence "would be an
+# How nearly is the question of this page. Aris answered it for the flat plate, the long
+# cylinder and the sphere in his Table 1 ($\Lambda$ = 0.1 to 10), and for a spherical
+# shell at $\Lambda = 1$ only. Of the general case he wrote that estimating the divergence "would be an
 # excessively difficult task, equivalent to solving the problem completely."
 #
-# This page evaluates the shapes his table leaves out: the spherical shell he gave
+# This page evaluates the shapes that his Table 1 leaves out, over a wide range of
+# $\Lambda$: the spherical shell he gave
 # in closed form, the finite cylinder he left as an unevaluated series (from a long
 # rod to a flat disc), a square rod and a cube. One pymrm class solves all of
 # them, and each solve is checked against an independent series or closed form.
@@ -139,7 +141,7 @@ def eta_both(pel, lam, key=None):
 # **Why this page is not [`B1.1`](../B1.1-thiele-weisz-hicks/).** That page plots
 # the collapse and reports the residual spread between Thiele's three geometries,
 # three curves that all have closed forms. The question here is the one Aris
-# declined: what happens for shapes that have no closed form. Corners, edges,
+# declined: what happens for other shapes. Corners, edges,
 # hollow interiors, finite aspect ratios.
 #
 # **Later work on the same question.** Luss and Amundson,
@@ -805,6 +807,8 @@ below_abs, L_below = widest(eta_sphere, eta_cube_series)
 r_rel = minimize_scalar(lambda L: eta_cube_series(L) / eta_sphere(L), bounds=(0.3, 20.0),
                         method="bounded", options={"xatol": 1e-6})
 below_rel, L_below_rel = 1 - r_rel.fun, r_rel.x
+r_over = minimize_scalar(lambda L: -eta_plate(L) / eta_cube_series(L), bounds=(0.3, 20.0),
+                         method="bounded", options={"xatol": 1e-6})
 claims.value("band_all_shapes", band_all)
 claims.value("band_all_Lambda", L_band)
 claims.value("band_aris_plate_sphere_max", band_aris)
@@ -814,12 +818,16 @@ claims.value("cube_below_sphere", below_abs)
 claims.value("cube_below_sphere_pct_there", 100 * below_abs / eta_sphere(L_below))
 claims.value("cube_below_sphere_max_pct", 100 * below_rel)
 claims.value("cube_below_sphere_max_pct_Lambda", L_below_rel)
+claims.value("plate_over_cube_max_pct", 100 * (-r_over.fun - 1))
+claims.value("plate_over_cube_max_pct_Lambda", r_over.x)
 print(f"widest band over all 14 shapes : {band_all:.4f} at Lambda = {L_band:.3f} (plate to cube)")
 print(f"Aris's plate-sphere band       : {band_aris:.4f} at Lambda = {L_aris:.3f}"
       f"   -> the full band is {band_all / band_aris:.3f} x wider")
 print(f"deepest excursion below sphere : {below_abs:.4f} at Lambda = {L_below:.3f} "
       f"({claims['cube_below_sphere_pct_there']:.2f} % of the sphere's eta there); "
       f"relative, {below_rel:.2%} at Lambda = {L_below_rel:.2f}")
+print(f"plate curve above the cube     : up to {claims['plate_over_cube_max_pct']:.1f} % of the cube's eta, "
+      f"at Lambda = {r_over.x:.2f}")
 
 # %%
 lo, hi = np.array([curves[k] for k in names]).min(0), np.array([curves[k] for k in names]).max(0)
@@ -1500,6 +1508,10 @@ _rb = minimize_scalar(lambda L: eta_cube_series(L, 0.5) / eta_sphere(L), bounds=
                       method="bounded", options={"xatol": 1e-6})
 brk(_lab, "cube_below_sphere_max_pct", 100 * (1 - _rb.fun))
 brk(_lab, "cube_below_sphere_max_pct_Lambda", _rb.x)
+_ro = minimize_scalar(lambda L: -eta_plate(L) / eta_cube_series(L, 0.5), bounds=(0.3, 20.0),
+                      method="bounded", options={"xatol": 1e-6})
+brk(_lab, "plate_over_cube_max_pct", 100 * (-_ro.fun - 1))
+brk(_lab, "plate_over_cube_max_pct_Lambda", _ro.x)
 _lab = "sphere with the modulus on the radius (eq. 17 at Lambda / 3)"
 _ab = widest(eta_plate, lambda L: eta_sphere(L / 3))
 brk(_lab, "band_aris_plate_sphere_max", _ab[0])
@@ -1552,6 +1564,8 @@ brk("eq. 19 averaged on the sphere curve", "mixture_eta_eq19_without_Lambda2",
 # the numbers of the opening paragraph
 claims.says("0.1165", "band_all_shapes")
 claims.says("3.9", "cube_below_sphere_max_pct")
+claims.says("21", "plate_over_cube_max_pct")
+claims.says("1.5", "plate_over_cube_max_pct_Lambda")
 claims.says("0.95", "cyl_LD2_below_sphere_max_pct")
 claims.says("1.32", "stepped_plate_modulus")
 claims.says("0.164", "stepped_plate_below_plate_curve");
@@ -1598,12 +1612,12 @@ print("rows that do not fail their claim: "
 # the new results reproduces the known ones. [`B1.1`](../B1.1-thiele-weisz-hicks/)
 # already plots the collapse for those three shapes.
 #
-# **What it adds is a solver for every other shape with one class.** Aris's
+# **What it adds is a solver for the other shapes with one class.** Aris's
 # method, solve $\nabla^2\chi = \lambda^2\chi$ with $\chi = 1$ on the boundary and
 # average $\chi$, is completely general. Every shape on this page happens to be
 # separable, so each also has a series (case (iv) as Aris printed it, unevaluated;
 # the rod and the cube written here), and those series are the references. What
-# the solver adds is that the same few lines handle every shape without deriving a
+# the solver adds is that the same few lines handle every shape that is a product of axes, without deriving a
 # series for each, and that its answer is independent of those derivations, which
 # is what settles the reading of case (iv). The same pymrm operators (`construct_grad`,
 # `construct_div` with `nu` on axis 0, `construct_coefficient_matrix` for the
@@ -1630,8 +1644,9 @@ print("rows that do not fail their claim: "
 # %%
 display(Markdown(
     f"**The practical consequence.** Use $v_p/s_x$ and read $\\eta$ off the plate curve. For "
-    f"the fourteen shapes here the error stays inside the band ({band_all:.4f} at most), is worst "
-    f"near $\\Lambda = 1$ and is one-sided: the true $\\eta$ is lower. That is not a bound for "
+    f"the fourteen shapes here the error stays inside the band ({band_all:.4f} at most, near "
+    f"$\\Lambda = 1$; {claims['plate_over_cube_max_pct']:.0f} % of the true $\\eta$ at most, near "
+    f"$\\Lambda$ = {r_over.x:.1f}) and is one-sided: the true $\\eta$ is lower. That is not a bound for "
     f"every pellet. One with thick and thin parts can fall further: the five plates of the mixture "
     f"example, joined into one wide stepped plate, have $\\Lambda$ = {Lam_bar:.3f} and $\\eta$ = "
     f"{eta_correct:.3f} where the plate curve gives {eta_from_mean:.3f}. A layer exposed only on a "
@@ -1647,7 +1662,7 @@ display(Markdown(
 # ## Reuse
 #
 # **`Pellet` (in `model.py`) is the reusable piece.** Per-axis `n`, `extent` and
-# `nu`, plus an `origin` for hollow shapes. Every geometry on this page is one
+# `nu`, plus an `origin` for a shape with a hole. Each of the fourteen shapes is one
 # call:
 #
 # ```python
@@ -1657,9 +1672,19 @@ display(Markdown(
 # Pellet((32, 32, 32), (1.0,) * 3, (0, 0, 0))   # cube
 # ```
 #
+# `solve(lam)` and `eta(lam)` take $\lambda a$, with $a$ the unit of `extent`, and not
+# $\Lambda$. The functions `slab`, `long_cylinder`, `sphere`, `spherical_shell`,
+# `finite_cylinder`, `square_rod` and `cube` of `model.py` return the pellet and `va` = $(v_p/s_x)/a$: call `eta(Lam / va)`. A hole
+# is sealed by default. `bc_low=EXPOSED` opens the low end of every axis: use it for one
+# radial axis only, because in a finite ring it opens the mid-plane as well.
+#
 # To put kinetics other than first order on it, replace the
 # `lambda**2 * jac_react` term with a `NumJac((*shape, 1))` Jacobian of the rate
-# and a Newton solve; the diffusion operator is unchanged. That is the step `B1.3`
+# and a Newton solve; the diffusion operator is unchanged. Do not read the result with
+# `Pellet.eta` then: it averages $\chi$, which is the effectiveness factor for first order
+# only. Average the rate instead, scaled to 1 at $\chi = 1$:
+# `np.sum(pel.volume * rate(chi)) / np.sum(pel.volume)`. Check that `newton` reports
+# success, above all for orders below one, where part of the pellet can run empty. That is the step `B1.3`
 # takes: `B1.3` puts this same $v_p/s_x$ in Bischoff's generalised modulus, which
 # he derived for a slab.
 #
@@ -1689,8 +1714,8 @@ display(Markdown(
 # **Related pages.** [`B1.1`](../B1.1-thiele-weisz-hicks/) (Thiele's exact
 # solutions and the non-isothermal pellet); `B1.3` (Bischoff: the same length
 # scale, arbitrary kinetics); `B1.4` (Weisz-Prater); `B1.12` (contour-averaged
-# non-spherical pellets, deferred pending publication); `J4.7` (the same equation
-# in an enzyme pellet).
+# non-spherical pellets, deferred pending publication); `J4.7` (an enzyme pellet
+# with Michaelis-Menten kinetics; planned, no page yet).
 #
 # **Cite the source, not this page:** Aris, R., *On shape factors for irregular
 # particles. I. The steady state problem. Diffusion and reaction*, Chemical
