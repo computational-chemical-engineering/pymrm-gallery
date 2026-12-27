@@ -952,17 +952,22 @@ say("**Summary.** Table 1: <<h:d>> of 11 entries from the printed moments with E
 #   `("diff",)` ($k_2/r$), `("lin", c0, c1)` ($c_0 + c_1 r$; $c_1 = 0$ is a constant rate, the
 #   free-molecular case) and `("cube", kp)` ($k'/r^2$). For your own law add a branch to `phi` in
 #   `model.py`, and one to `characteristic` for the closed form, which holds for pure growth. Evaporation
-#   is not covered once a node reaches zero radius. `M.laguerre` implements the Laguerre closure for $\phi = k_2/r$ and raises for
-#   other laws. For a law $c_0 + c_1 r$ QMOM is the exact method of moments (R2).
+#   is covered only until the first droplet of the start reaches zero radius: QMOM does not remove that droplet from the
+#   count, and the code gives no warning at that point. A start that reaches down to zero radius, like McGraw's, loses
+#   droplets from the first moment. `M.laguerre` implements the Laguerre closure for $\phi = k_2/r$ and McGraw's start
+#   only; it raises for other laws. For a law $c_0 + c_1 r$ QMOM is the exact method of moments (R2).
 # - **Another start:** give its moments $\mu_0$ to $\mu_{2N-1}$ to `M.pd` (mean scaling on) and check `ok`
 #   in the result. The largest usable $N$ depends on the distribution, and R8 tested one start only. `ok`
-#   is False when PD breaks down; it does not warn of digits lost in the nodes, which comes first for
+#   is False when PD breaks down; then take a smaller $N$. For a start with fewer than $N$ distinct sizes it is usually False, but
+#   round-off can leave it True: the extra node then has a weight near zero and a radius without meaning. It does not warn of digits lost in the nodes, which comes first for
 #   narrow distributions.
-# - **Nucleation, aggregation or breakage:** nucleation, aggregation or breakage can change the weights and
-#   require source terms. Marchisio and Fox's Eqs. 11 and 67 give linear systems for the DQMOM source
-#   coefficients. This page does not test that.
+# - **Nucleation, aggregation or breakage:** these can change the weights and require source terms. Marchisio and
+#   Fox's Eq. 11 (Eq. 67 in matrix form) is the linear system for the DQMOM source coefficients. It can be solved only
+#   while the nodes are defined and distinct. For nucleation into a system without particles they are not at the start;
+#   Marchisio and Fox (p. 54) describe two ways to begin. This page does not test that.
 # - **Related pages:** `J2.1` (the Laguerre closure of Hulburt and Katz with nucleation), `J2.6`
-#   (Smoluchowski coagulation, where the weights change), `J2.7` (drop breakage and coalescence).
+#   (Smoluchowski coagulation) and `J2.7` (drop breakage and coalescence), both solved size by size and not with
+#   quadrature nodes.
 
 # %%
 # Claims: prints every registered number, writes agreement.json for CI, and
