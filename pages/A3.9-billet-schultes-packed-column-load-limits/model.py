@@ -8,7 +8,9 @@ Three layers:
 - the studies (:data:`STUDIES`, :func:`run`): every number of the page as a function of one
   :class:`Config`, so that a break row is a changed field and nothing else.
 
-SI units; superficial velocities. The derivation of the film is the page's, not the paper's.
+SI units; superficial velocities. The film and its conditions are those of
+the authors' papers of 1993 and 1995; the step from the flooding conditions to Eqs. 13 and 36 and the solve
+are the page's.
 """
 
 from __future__ import annotations

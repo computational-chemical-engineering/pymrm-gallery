@@ -17,7 +17,7 @@
 # %% [markdown]
 # ---
 # title: "Billet and Schultes (1999): packed-column load limits as one film balance"
-# description: "A film balance solved with pymrm returns the loading and flooding equations; the flooding velocity and holdup follow from the film's turning point, the flooding condition of the authors' 1995 paper, while the zero-gradient condition of the 1999 paper gives the velocity only with the gas pressure gradient on the film."
+# description: "A film balance solved with pymrm, with a gas resistance that does not depend on the holdup, returns the loading and flooding equations; the flooding velocity and holdup follow from the film's turning point, the flooding condition of the authors' 1995 paper, while the zero-gradient condition of the 1999 paper gives the velocity only with the gas pressure gradient on the film."
 # categories: [sec:A, struct:S3, struct:S10, tier:T1, data:tier4]
 # date: 2026-12-22
 # ---
@@ -31,13 +31,15 @@
 # limits, and for the holdup, the pressure drop and the mass transfer between them. **One film gives the equations of
 # both limits: in a laminar liquid film under the shear of the gas, with a resistance that does not depend on the
 # holdup, loading is the point where the surface of the film stands still, and flooding is the highest gas velocity for
-# which the film has a solution, the condition that the authors themselves state in their paper of 1995.** Run from the
+# which the film has a solution at the given liquid load, the condition that the authors themselves state in their paper of 1995.** Run from the
 # printed constants, the equations return the flood points of the authors' calculated curves within 2.2 % and the
 # markers of the pressure-drop figure with a mean deviation of 10 % at the three liquid loads inside the range of the
 # authors' pressure-drop data and 17 % at the five higher ones. Between loading and flooding, take the holdup of Eq. 12
-# also in the mass transfer equation (Eq. 16), as the authors' worked example of 1995 does: the largest number of
-# transfer units per metre is then 0.90 to 1.04 times the largest on the curves that the authors calculated, while Eq.
-# 16 as printed, with the holdup of Eq. 11, gives 1.70 to 1.89 times and so a column that is too short. The film, its
+# also in the mass transfer equation (Eq. 16), as the authors' worked example of 1995 does. With the level of
+# each curve taken below the loading point, the largest number of transfer units per metre up to 0.97 of the flood end
+# is then 0.90 to 1.04 times the largest on the curves that the authors calculated. Eq. 16 as printed, with the holdup
+# of Eq. 11, stays within 16.3 % of these curves up to 0.8 of flooding, but close to flooding it gives 1.70 to 1.89
+# times their largest value, and so a column that is too short there. The film, its
 # conditions and the equations are the authors'; this page solves the film with pymrm, tests the condition that the
 # paper of 1999 names, and scores the equations on the paper's figures and on the worked example of 1995.
 
@@ -117,7 +119,7 @@ def say(text, **v):
 # Billet and Schultes (1995, Chem. Eng. Technol. 18, 371, p. 373) write of the flood point that the curves of holdup against gas velocity
 # "become vertical at the flood point, and the condition du_V/dh_L = 0 can thus be formulated", add du_L/dh_L = 0, and state that "these conditions allow Eqs (10) and (11)
 # to be derived for the gas and liquid velocities at the flood point ... and Eq. (12) for the liquid holdup h_L,Fl if the L/V ratio is constant". Their Eqs. 10 and 12 are
-# Eqs. 36 and 13 of the 1999 paper. The first of these conditions is the turning point of the film used below. The papers print the film, the conditions and the results, not the steps between them,
+# Eqs. 36 and 13 of the 1999 paper. The first of these conditions is the turning point of the film used below. The papers print the film, the conditions and the results, not the steps from the flooding conditions to Eqs. 13 and 36,
 # and name no gas pressure gradient on the film. This page carries out the steps on a solved film and tests the condition that the 1999 paper names.
 
 # %% [markdown]
@@ -165,7 +167,7 @@ def say(text, **v):
 # dry coefficient $C_{P,0}(64/Re_V + 1.8/Re_V^{0.08})$ times
 # $[(\varepsilon - h_L)/\varepsilon]^{1.5}(h_L/h_{L,S})^{0.3}\exp(C_1\sqrt{Fr_L})$, $C_1 = 13300/a^{3/2}$ (29).
 #
-# **The film behind the load limits** (the film and the conditions are those of the 1993 and 1995 papers; the algebra below and the solve are this page's). A laminar film of thickness
+# **The film behind the load limits** (the film, its integral for $\beta = 0$ (Eq. 8 of the 1993 paper) and the conditions are those of the 1993 and 1995 papers; the algebra of the flooding point, the film with $\beta = 1$ and the solve are this page's). A laminar film of thickness
 # $s = h_L/a$ on a vertical wall carries its own weight and the shear $\tau$ of the gas at its surface. The gas
 # force on the film per volume of column is $\tau a = (\varepsilon - h_L)\Delta p/H$, with $\Delta p/H$ in the form of (28)
 # without the wall factor, so $\tau = \psi\rho_V u_V^2/[2(\varepsilon - h_L)^2]$. With $\eta = y/s$ from the wall, $H = h_L/\varepsilon$,
@@ -810,7 +812,7 @@ print(f"\n{len(ROWS)} rows; claims no row fails: {', '.join(_open) or 'none'}")
 print(f"run time (here {time.time() - T_START:.1f} s; " + ", ".join(f"{k} {v:.1f}" for k, v in TIMES.items()) + ")")
 
 # %% [markdown]
-# **What the page does not claim.** That the authors derived their equations as this page does: their papers print the film, the conditions and the results, not the steps between. That the zero-gradient condition of the 1999 paper is wrong. That a turning point of a laminar film is the physical mechanism of flooding. That Eq. 16 is a proven misprint, or
+# **What the page does not claim.** That the authors derived their equations as this page does: their papers print the film, the conditions and the results, not the steps from the flooding conditions to Eqs. 13 and 36. That the zero-gradient condition of the 1999 paper is wrong. That a turning point of a laminar film is the physical mechanism of flooding. That Eq. 16 is a proven misprint, or
 # that measured data favour one of the readings. Agreement with the authors' database, or that Fig. 4 is an independent test. A cause for the larger
 # deviations at high liquid load. That the fitted lumps are diffusivities or an equilibrium slope. That the theoretical holdup is the real one.
 
@@ -829,32 +831,36 @@ print(f"run time (here {time.time() - T_START:.1f} s; " + ", ".join(f"{k} {v:.1f
 
 # %%
 _lastdev = [100 * B["fig4_dev"][q][-1] for q in (67.9, 90.5, 113.2)]
+_last2 = [100 * B["fig4_dev"][q][-1] for q in (135.8, 158.4)]
+_pan = PAN["a"]["panel"]
 _inr = [100 * np.abs(B["fig4_dev"][q]).mean() for q in (22.6, 34.0, 45.3)]
 _oth = [100 * np.abs(B["fig4_dev"][q]).mean() for q in (67.9, 90.5, 113.2, 158.4)]
-say("- **Mass transfer between loading and flooding:** `Column.liquid_velocity(uV, uL, \"h_L\")` takes the holdup of Eq. 12, as the authors' worked example does; without the last argument it is Eq. 16 as printed, which there gives <<um:.0f>> % more and so a shorter column. "
+say("- **Mass transfer between loading and flooding:** `Column.liquid_velocity(uV, uL, \"h_L\")` takes the holdup of Eq. 12, as the authors' worked example does; without the last argument it is Eq. 16 as printed, which in that example, at 0.8 of flooding, gives <<um:.0f>> % more liquid velocity and so a shorter column; the difference grows towards flooding. "
     "Use it only between the two velocities of `Column.refs(uV, uL)`; below the first it returns too low a value without a warning.\n"
-    "- **Load limits of a packing in Table 2:** `Column(packing, fluids).u_S(uL)` and `.u_Fl(uL)` at a given liquid load, or `.at_ratio(FP)` at a given flow ratio; the paper writes the limits for a given flow ratio. "
+    "- **Load limits of a packing in Table 2:** `Column(packing, fluids).u_S(uL)` and `.u_Fl(uL)` at a given liquid load `uL` in m/s (the value in m³/(m² h) divided by 3600), or `.at_ratio(FP)` at a given flow ratio, where `FP` is the flow parameter $(L/V)\\sqrt{\\rho_V/\\rho_L}$, not $L/V$ itself; the paper writes the limits for a given flow ratio. "
     "State which of the two you mean: the ratio of loading to flooding depends on it. The authors' data for the load limits cover liquid loads of 4.88 to 144 m³/(m² h), liquid densities of 750 to 1026 kg/m³, kinematic liquid viscosities "
-    "of 0.40 to 104 × 10⁻⁶ m²/s and gas densities of 0.30 to 1.37 kg/m³ (Table 1, p. 499); this page tests nothing outside them, and the gas density of Fig. 3 a, <<rho:.3f>> kg/m³, is just below the lowest. "
+    "of 0.40 to 104 × 10⁻⁶ m²/s and gas densities of 0.30 to 1.37 kg/m³ (Table 1, p. 499). Two comparisons on this page go a little outside them: Fig. 3 a has a gas density of <<rho:.3f>> kg/m³ and its loading point at <<la:.1f>> m³/(m² h), and Fig. 4 goes up to 158.4 m³/(m² h). "
     "<<nx:d>> of the <<n:d>> packings have no $C_S$ and $C_{Fl}$, and the functions stop with an error for them.\n"
-    "- **Pressure drop:** `Column(packing, fluids, d_S=D).dp(uV, uL)` with the column diameter `D` in m; without `d_S` the wall factor of Eq. 24 is left out. Use it below `u_Fl(uL)` only: above it the function returns a number without a warning. "
-    "On the one packing that could be checked, the mean deviation was <<a:.0f>> to <<b:.0f>> % at the three wetted loads up to 45.3 m³/(m² h) and <<c:.0f>> to <<d:.0f>> % at 67.9, 90.5, 113.2 and 158.4, and Eq. 28 was <<e:.0f>> to <<f:.0f>> % too low at the last gas load drawn for 67.9 to 113.2. "
+    "- **Pressure drop:** `Column(packing, fluids, d_S=D).dp(uV, uL)` with the column diameter `D` in m; without `d_S` the wall factor of Eq. 24 is left out. Use it below `u_Fl(uL)` only: above it the function returns a number without a warning. For a packing without $C_{P,0}$ in Table 2 it returns `nan`. "
+    "On the one packing that could be checked, the mean deviation was <<a:.0f>> to <<b:.0f>> % at the three wetted loads up to 45.3 m³/(m² h), <<c:.0f>> to <<d:.0f>> % at 67.9, 90.5, 113.2 and 158.4, and <<m5:.0f>> % at 135.8. At the last gas load drawn Eq. 28 was <<e:.0f>> to <<f:.0f>> % too low for 67.9 to 113.2, <<l5:.0f>> % too low for 135.8 and <<l8:.0f>> % too high for 158.4. "
     "Do not read the pressure drop at flooding off Eq. 28 and off the film as if they were one number.\n"
     "- **Transfer near flooding:** in the scored windows of Fig. 3, Eqs. 6 and 14 to 16 as printed give higher peak transfer units per metre than the drawn curves. The paper designs for loads of 70 to 80 % of flooding and calls operation over 80 % of the flooding load uneconomical (p. 504); "
     "the scored windows begin at the loading point and end at 0.97 of the drawn flood end, so they reach beyond that range. For a rectification in which the surface tension falls from the top to the bottom of the column, the paper reduces the interface with its Eq. 20, which `Column` does not contain.\n"
     "- **The flooding velocity and the flooding holdup are different statements about the film.** Eq. 36 follows from zero gradient at the packing with the "
     "gas pressure gradient on the film, and from the turning point with shear alone; Eq. 13 follows from the turning point. If you change the "
     "film model, take both from one condition and one assumption about the pressure gradient.\n"
-    "- **Another film model:** `Film` takes the pressure gradient term (`beta`). A resistance coefficient that depends on the holdup, or another shear law, changes `residual` and `_gas_mean`; the search for the turning point stays the same. "
-    "`Film.fold(W, powers=(p, m))` already takes a resistance coefficient $(1-H)^pH^m$.\n"
+    "- **Another film model:** `Film` takes the pressure gradient term (`beta`), and `Film.fold(W, powers=(p, m))` a resistance coefficient with the factor $(1-H)^pH^m$, which the returned `k` contains. "
+    "For another factor or another shear law change `_gas_mean` (the value and its derivative) for the turning point, `residual` for the full system, and `profile` and `wall_gradient` for the velocity profile. "
+    "The search for the turning point stays the same, and it stops with an error when there is not exactly one.\n"
     "- **Related pages:** `A3.8` (wetted area and transfer coefficients of random packings, and an absorber), `A1.1` (pressure drop of a dry "
     "bed), `G1.3` (two-phase flow through a bed with relative permeabilities), `D2.4` (turning points of a stirred reactor).",
     um=100 * (B["ex_ubar_printed_form"] / B["ex_ubar"] - 1), rho=M.chlorobenzene_ethylbenzene().rhoV, nx=len(CTX.rows) - len(CTX.loaded), n=len(CTX.rows), a=min(_inr), b=max(_inr), c=min(_oth), d=max(_oth),
-    e=-max(_lastdev), f=-min(_lastdev))
+    e=-max(_lastdev), f=-min(_lastdev), la=3600 * float(_pan.liquid(np.array([_pan.F_S]))[0]), m5=100 * np.abs(B["fig4_dev"][135.8]).mean(), l5=-_last2[0], l8=_last2[1])
+assert _last2[0] < 0 < _last2[1]
 
 # %%
 # Numbers written in the opening, tied to their claims.
-for literal, name in (("2.2 %", "c14_dev"), ("10 %", "c12_in"), ("17 %", "c12_out"), ("0.90", "c15_window_own_c"), ("1.04", "c15_window_own_a"), ("1.70", "c15_window_c"), ("1.89", "c15_window_b")):
+for literal, name in (("2.2 %", "c14_dev"), ("10 %", "c12_in"), ("17 %", "c12_out"), ("0.90", "c15_window_own_c"), ("1.04", "c15_window_own_a"), ("1.70", "c15_window_c"), ("1.89", "c15_window_b"), ("16.3 %", "c18_dev")):
     claims.says(literal, name)
 assert min(B["c15_window_own_" + k] for k in "abc") == B["c15_window_own_c"] and max(B["c15_window_own_" + k] for k in "abc") == B["c15_window_own_a"]
 assert min(B["c15_window_" + k] for k in "abc") == B["c15_window_c"] and max(B["c15_window_" + k] for k in "abc") == B["c15_window_b"]
