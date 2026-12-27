@@ -6,15 +6,15 @@
 The experimenter's side of the pellet problem, completing the arc of
 `B1.1`/`B1.4`/`B1.6`: the one-line inequalities in **observables** that decide
 whether a measured rate is chemistry or transport (intraparticle, interphase,
-interparticle), almost all claiming the same promise, *satisfy this and the
+interparticle), most of them with the same promise, *satisfy this and the
 rate deviates by less than 5 %*. This page solves the underlying pellet, film
 and dispersion problems exactly, for a sphere at steady state, and measures what
-the boundary of each pellet, film and axial criterion actually admits.
+the boundary of each pellet, film and axial criterion actually admits, except the volume-change form (eq. 5).
 
 Mears (1971) collects one-line tests that should tell an experimenter whether
 heat and mass transport change a result by more than 5 %. **Solved exactly for a
-spherical pellet and an isothermal bed at steady state, two of them can be trusted
-as printed: the film test for mass at first order (eq. 17), and the axial-dispersion
+spherical pellet and an isothermal bed at steady state, two of Mears' own tests
+can be trusted as printed: the film test for mass at first order (eq. 17), and the axial-dispersion
 test (eqs. 30 and 32) at all conversions computed for orders 1 to 3.** The pellet test
 for a reaction with a heat effect (eq. 9) is unsafe where that effect nearly cancels
 the diffusion limitation (gamma*beta, activation energy times heat of reaction in
@@ -169,6 +169,17 @@ row that fails it.
 - 2026-11-01: said a final cell maps every one of the 53 agreement metrics to
   the break row that moves it. The cell assigned labels; rows were run on 8 of
   the 53 metrics. Every claim except the three structural identities now has its own row, printed in the break table.
+- 2026-12-27: the advice on how to screen a measurement left out the film test for heat
+  (eq. 14), also for a reaction with a heat effect. A state can pass every test that the
+  advice listed while its rate is 18.7 % <!-- claim: heat_film_gap_exo --> too high (first
+  order, gamma = 20, beta = 0.01, Bi_m = 10, thermal Biot number 0.1); eq. 14 rejects it.
+- 2026-12-27: said that each criterion claims a tolerance of 5 %, that Mears derives three
+  of them in this paper, that all derivations are perturbation expansions and that one
+  criterion has an exclusion zone. Eqs. 16, 18, 27 and 28 state no tolerance; the paper
+  presents eqs. 17 and 21 and takes others of Mears' own from two companion papers; some
+  derivations take another route; eqs. 9 and 21 both have an exclusion zone.
+- 2026-12-27: the title said "each transport-limit test". The volume-change, radial heat and
+  dilution tests are stated on the page and not solved.
 
 ## Files
 

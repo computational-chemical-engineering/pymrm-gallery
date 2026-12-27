@@ -222,6 +222,16 @@
       "value": 0.0488499736399269,
       "rtol": 1e-09
     },
+    "heat_film_gap_exo": {
+      "kind": "value",
+      "value": 0.1871652109518167,
+      "rtol": 1e-06
+    },
+    "heat_film_gap_endo": {
+      "kind": "value",
+      "value": -0.21042972889239386,
+      "rtol": 1e-06
+    },
     "film_mass_dimensional_xcheck": {
       "kind": "bound",
       "value": 0.0,
@@ -768,6 +778,9 @@
     }
   },
   "quoted": {
+    "heat_film_gap_exo": [
+      "18.7 %"
+    ],
     "joint_pass_worst_dev": [
       "11.1 %"
     ],
@@ -881,6 +894,12 @@
     ],
     "eq14_dev_endo_gamma30": [
       "sign of the heat of reaction flipped in the film balance"
+    ],
+    "heat_film_gap_exo": [
+      "temperature step across the film left out"
+    ],
+    "heat_film_gap_endo": [
+      "temperature step across the film left out"
     ],
     "film_mass_dimensional_xcheck": [
       "closed form with a = 2/r_p"

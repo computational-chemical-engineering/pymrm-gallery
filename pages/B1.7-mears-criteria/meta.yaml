@@ -2,7 +2,7 @@
 # models.yaml is canonical; this file must not contradict it.
 id: B1.7
 slug: mears-criteria
-title: "The Mears criteria: what each transport-limit test actually guarantees"
+title: "The Mears criteria: what the pellet, film and axial tests actually guarantee"
 section: B
 status: published
 tier: T0
