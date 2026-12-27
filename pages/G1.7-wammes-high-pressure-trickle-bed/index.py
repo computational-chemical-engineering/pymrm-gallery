@@ -32,15 +32,16 @@
 # Only where the pressure gradient is below about a tenth of the weight of the liquid per volume
 # does the gas hardly change the hold-up. Solved as a pair, with nothing fitted, the correlations
 # reproduce the 16 dynamic hold-ups of the paper's Fig. 7 (water on 3.2 mm cylinders) with a mean
-# deviation of 2.9 % and the 20 pressure gradients of its Fig. 6 (ethanol on 3 mm spheres) with 10
-# %, almost all of it overprediction. At a gas velocity of 0.05 m/s the measured hold-up rises by
-# 9.2 % and the predicted one by 13.1 % when the gas density falls from 52.2 to 10.4 kg/m³. This is
-# the size of the gas effect at that velocity, not a test of density against pressure. The gas
-# densities go up to 73 kg/m³, which is nitrogen at 6.3 MPa. The points come from the same
-# experiments as the correlations, although 11 of the 20 pressure gradients lie below the gas
-# Reynolds number of 200 at which the printed fitting range of their correlation starts. The
-# comparison therefore checks the printed equations and constants, not how well they predict another
-# bed.**
+# deviation of 2.9 % and the 20 pressure gradients of its Fig. 6 (ethanol on 3 mm spheres) with
+# 10 %, almost all of it overprediction. The points come from the same experiments as the
+# correlations, although 11 of the 20 pressure gradients lie below the gas Reynolds number of 200
+# at which the printed fitting range of their correlation starts. The comparison therefore checks
+# the printed equations and constants, not how well they predict another bed.**
+#
+# At a gas velocity of 0.05 m/s the measured hold-up rises by 9.2 % and the predicted one by
+# 13.1 % when the gas density falls from 52.2 to 10.4 kg/m³. This is the size of the gas effect at
+# that velocity, not a test of density against pressure. The gas densities go up to 73 kg/m³,
+# which is nitrogen at 6.3 MPa.
 #
 # Industrial trickle-bed reactors operate at pressures of up to 20 to 30 MPa, while, the
 # paper says, the published hydrodynamic studies had mostly been made at atmospheric
@@ -1000,9 +1001,9 @@ def reuse_cases(eps=EPS_S):
 
 s_h2, s_gly = reuse_cases()
 RE_G_H2, BT_GLY, RE_L_GLY = (float(v[0]) for v in (s_h2["Re_g_hyd"], s_gly["beta_t"], s_gly["Re_l"]))
-print(f"hydrogen at 7 MPa, 300 K, 0.1 m/s over 3 mm spheres: Re_g = {RE_G_H2:.0f} (the range starts at 200)")
+print(f"hydrogen at 7 MPa, 300 K, 0.1 m/s with ethanol at 5 mm/s over 3 mm spheres: Re_g = {RE_G_H2:.0f} (the range starts at 200)")
 print(f"40 % ethylene glycol at 14 mm/s, almost no gas: beta_t = {BT_GLY:.4f} at Re_l = {RE_L_GLY:.0f}, "
-      f"Ga_l = {float(s_gly['Ga_l'][0]):.1e}: groups in range, bed full of liquid")
+      f"Ga_l = {float(s_gly['Ga_l'][0]):.1e}: Re_l and Ga_l in range, Re_g not, bed full of liquid")
 
 # %% [markdown]
 # ### Claims: what each number is, and how it is checked
@@ -1422,8 +1423,8 @@ print(pd.DataFrame(BREAK).to_string(index=False, formatters={
 # `solve()` returns hold-up, pressure gradient, and the dimensionless groups for
 # range checking; it raises when Newton does not converge. Use it as the
 # hydrodynamic closure of a trickle-bed reactor model inside the ranges below. A
-# hydrogenation is often outside them, because hydrogen is light: at 7 MPa, 300 K and
-# $v_g$ = 0.1 m/s over the 3 mm spheres $Re_g$ is 96, and a hot liquid of low viscosity can
+# hydrogenation can be outside them, because hydrogen is light: at 7 MPa, 300 K and
+# $v_g$ = 0.1 m/s with ethanol at 5 mm/s over the 3 mm spheres $Re_g$ is 96, and a hot liquid of low viscosity can
 # exceed the upper limit of $Ga_l$. Below $Re_g$ = 200 the pair still followed Fig. 6, with a mean
 # deviation of 12 %, for ethanol on one packing. A gas velocity of exactly zero raises, because
 # Eq. (8) contains $Re_g^{-0.37}$; pass a small one such as 1e-6 m/s instead (the cell
@@ -1437,7 +1438,7 @@ print(pd.DataFrame(BREAK).to_string(index=False, formatters={
 # $\beta_t = 0.25$ Eq. (8) *underestimates*, approaching the Ergun limits. For the
 # hold-up, $2 \le Re_l \le 55$, $3.2{\times}10^3 \le Ga_l \le
 # 0.32{\times}10^6$, $\Delta P/\rho_l g L \le 16$ (`Re_l`, `Ga_l`, `dP_grav`).
-# All data behind these ranges come from two packings, 3 mm spheres and 3.2 mm cylinders, with
+# The paper names two packings, 3 mm spheres and 3.2 mm cylinders, with
 # porosities of 0.39 and 0.43 (pp. 406-407). Another particle size or porosity can pass every one of these
 # checks and is still an extrapolation.
 # The lowest $Ga_l$ of a Table 2 liquid on these packings is 3.5e4, above the
@@ -1447,7 +1448,9 @@ print(pd.DataFrame(BREAK).to_string(index=False, formatters={
 # dynamic hold-up. `solve()` does not check these ranges; the returned groups
 # are there so that the caller can. They do not show the flow regime: 40 % ethylene glycol at
 # 14 mm/s with almost no gas has $Re_l$ and $Ga_l$ in range and returns $\beta_t$ = 0.999, a bed
-# full of liquid, without a warning. Compare `beta_t` with the hold-ups at which pulses start in the paper's Fig. 3.
+# full of liquid, without a warning. For this liquid on the 3 mm spheres
+# the paper's Fig. 3 gives the `beta_t` at which pulses start, for gas velocities of about 0.06 to
+# 0.31 m/s. Other liquids differ: with ethanol pulses start at lower hold-ups (p. 409).
 #
 # **Residual hold-up:** $\varepsilon\beta_r = 0.06$ for well-wetted packings (Van
 # Swaaij's Eötvös relation); poorly wetted surfaces can halve it: the paper's
