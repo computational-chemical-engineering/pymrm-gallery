@@ -27,8 +27,9 @@
 # **Catalog ID:** `C2.7` · **Structures:** `S1`, `S2` · **Tier:** T1
 #
 # **Use the cobalt Fischer-Tropsch rate law of Yates and Satterfield (1991) with its
-# fitted parameters at 220 and 240 °C, and do not move its rate between the two with the
-# 92.7 or 94.5 kJ/mol that the paper quotes. At the CO partial pressures measured at both
+# fitted parameters at 220 and 240 °C, inside the partial pressures that were measured, and
+# do not move its rate from one temperature to the other with the 92.7 or 94.5 kJ/mol that
+# the paper quotes. At the CO partial pressures measured at both
 # temperatures, 0.145 to 0.515 MPa, the parameters carry an apparent activation energy of
 # 133 to 159 kJ/mol. The paper's plot of measured rates contradicts the quoted values: at
 # the 240 °C state that was run four times, 94.5 kJ/mol needs a rate of 0.242 to
@@ -154,7 +155,8 @@ def page_module(page):
 #
 # Not covered: the product (chain-length) distribution, which the catalogue line for
 # this entry mentions but this paper does not contain ("Product compositions obtained
-# at the same operating conditions will be reported separately", p. 168); the
+# at the same operating conditions will be reported separately", p. 168; `C2.22` covers a
+# Fischer-Tropsch product distribution); the
 # mass-transfer verification (p. 169); the other authors' data of Figs. 9 to 11; a fit
 # at 230 °C, for which no parameters are printed (its three runs in Fig. 8 are compared
 # with the authors' prediction); the linearised forms of Figs. 3 to 7; and a refit of 240 °C rates rebuilt from Figure 8 (planned, not
@@ -837,6 +839,41 @@ def part_fig8(cfg, M, D):
     M["r4_sse_fig8_squares"] = fig8_square_sse(cfg)
 
 
+def lone_runs(cfg, sym):
+    """Measured rate over prediction, minus 1, of the runs that stand alone in Figure 8."""
+    x, y = fig8_axes(cfg, FIG8[(FIG8.symbol == sym) & (FIG8.status == "isolated")])
+    return x / y - 1.0
+
+
+def part_reuse(cfg, M, D):
+    """Reuse: scatter of single runs around eq. 16, and the standard error of E_app."""
+    pn, par = cfg.pn, params(cfg)
+    for T in (220, 240):
+        ph = D["vis"][T][1]
+        M[f"reuse_ph2_lo_{T}"], M[f"reuse_ph2_hi_{T}"] = float(ph.min()), float(ph.max())
+    t2 = [tab2(pn, k) for k in (1, 2, 3, 4)]
+    dev2 = np.array([r["R"] / rate(par["a240"], par["b240"], r["PH2"] * cfg.p_scale,
+                                   r["PCO"] * cfg.p_scale) - 1.0 for r in t2])
+    M["reuse_dev_240"] = float(np.abs(np.r_[lone_runs(cfg, "triangle"), dev2]).max())
+    short = -lone_runs(cfg, "square")
+    M["reuse_short_220_lo"], M["reuse_short_220_hi"] = float(short.min()), float(short.max())
+    x, y = fig8_axes(cfg, FIG8R.loc[["clump_right"]])
+    M["reuse_clump_above"] = float(x[0] / y[0] - 1.0)
+    # The design covariance at 220 C scales with the printed sd of b. "printed" keeps its
+    # correlation and replaces the standard error of a by the printed one.
+    lo, hi = M["r3_common_lo"], M["r3_common_hi"]
+    c240, c220 = covs(cfg, par, D, M["_i_min"])
+    c220p = c220.copy()
+    c220p[0, 0] = num(pn, "sd_a_220") ** 2
+    c220p[0, 1] = c220p[1, 0] = c220[0, 1] * num(pn, "sd_a_220") / np.sqrt(c220[0, 0])
+    p = np.linspace(lo, hi, 400)
+    sd = sd_e_app(p, par, c240, c220, rho_zero=cfg.rho_zero)
+    ratio = sd_e_app(p, par, c240, c220, rho_zero=True) / sd
+    M["reuse_sd_design"] = float(sd[0])
+    M["reuse_sd_printed"] = float(sd_e_app(lo, par, c240, c220p, rho_zero=cfg.rho_zero))
+    M["reuse_factor_lo"], M["reuse_factor_max"] = float(ratio[0]), float(ratio.max())
+
+
 def part_reactor(cfg, M):
     """R6 and V4: Table II closure, the CSTR and the ideal PFR at the Table II feed."""
     pn, par = cfg.pn, params(cfg)
@@ -926,6 +963,7 @@ def study(cfg, parts=ALL):
     if "r4" in parts:
         part_r4(cfg, M, D)
         part_fig8(cfg, M, D)
+        part_reuse(cfg, M, D)
     if "reactor" in parts:
         part_reactor(cfg, M)
     if "cross" in parts:
@@ -1260,7 +1298,7 @@ say("The three runs at 230 °C were measured at <<a:s>> mmol/(min g), <<lo:.0f>>
     "rate equation\" (p. 173). The other runs that stand alone below 0.5 mmol/(min g) lie "
     "<<dl:.0f>> to <<dh:.0f>> % below their predictions, so the 230 °C runs are at or beyond the "
     "edge of that scatter, all on the same side. The paper prints neither the parameters used at "
-    "230 °C nor the partial pressures, so the figure is the only check between the two fits.",
+    "230 °C nor the partial pressures, so the runs cannot be compared with Table V directly.",
     a=", ".join(f"{v:.3f}" for v in c230.R_exp), lo=100 * M["r4_fig8_230_lo"],
     hi=100 * M["r4_fig8_230_hi"], dl=DEV_LOW.min(), dh=DEV_LOW.max())
 
@@ -1387,6 +1425,7 @@ VIA_MC = {"r2_ratio_240_lo": "r2_ratio_240", "r2_ratio_240_hi": "r2_ratio_240",
           "r3_z_945_pair_fig8": "r3_z_945", "r4_sse_implied_240_lo": "r4_sse_implied_240",
           "r4_sse_implied_240_hi": "r4_sse_implied_240"}
 READ = {"r1_pco_lo_220", "r1_pco_hi_220", "r1_pco_lo_240", "r1_pco_hi_240", "r3_common_lo",
+        "reuse_ph2_lo_220", "reuse_ph2_hi_220", "reuse_ph2_lo_240", "reuse_ph2_hi_240",
         "r3_common_hi", "r3_p_at_min", "r3_lowest_over_root_927", "r3_lowest_over_root_945",
         "r3_pmax_240_over_lowest", "r3_pmax_220_over_lowest"}
 OTHER_RTOL = {"r4_spread_220": (0.05, "three times the 240 C Monte Carlo spread, rounded up"),
@@ -1407,6 +1446,14 @@ OTHER_RTOL |= {
     "r4_fig8_230_lo": (0.1, "Figure 8 reading error 0.004 to 0.006 on both rates"),
     "r4_fig8_230_hi": (0.1, "Figure 8 reading error 0.004 to 0.006 on both rates"),
     "r4_sse_fig8_squares": (0.2, "Figure 8 reading error 0.004 on 2 residuals"),
+    "reuse_dev_240": (0.06, "Figure 8 reading error 0.004 on both rates"),
+    "reuse_short_220_lo": (0.15, "Figure 8 reading error 0.004 on both rates"),
+    "reuse_short_220_hi": (0.1, "Figure 8 reading error 0.004 on both rates"),
+    "reuse_clump_above": (0.25, "reading error 0.006 of the clump edge on both rates"),
+    "reuse_sd_design": (0.1, "three Monte Carlo spreads of the design reading error"),
+    "reuse_sd_printed": (0.02, "three Monte Carlo spreads of the design reading error"),
+    "reuse_factor_lo": (0.1, "three Monte Carlo spreads of the design reading error"),
+    "reuse_factor_max": (0.04, "three Monte Carlo spreads of the design reading error"),
     "r3_sse220_z2": (0.3, "three Monte Carlo spreads of z, on a difference of squares")}
 FIG8_READ = ("r4_fig8_dev_220_1", "r4_fig8_dev_220_2", "r4_fig8_dev_220_over_tol")
 BOUNDS = {
@@ -1548,7 +1595,7 @@ DEFECTS = [
     printed_row("b_240", "11.16", NO_MC),
     printed_row("sd_a_240", "9.02", ("design",)),
     printed_row("sd_b_240", "0.79", ("design", "eapp", "r4")),
-    printed_row("sd_a_220", "1.83", ("design",)),
+    printed_row("sd_a_220", "1.83", ("design", "r4")),
     printed_row("sd_b_220", "3.36", ("design", "eapp", "r4")),
     printed_row("t_a_240", "8.32", ("design",)),
     printed_row("t_b_240", "12.20", ("design",)),
@@ -1662,8 +1709,13 @@ say("- **Rate basis.** Yates and Satterfield's rate is moles of H₂ plus CO con
     "Sie (2000, eq. 17) use it as moles of CO, three times the measured activity; `F2.3` "
     "computes the reactor with both. In a balance on CO enter $-R/(1+U)$, with $U$ near 2. The catalyst lost <<loss>> wt % on reduction "
     "(p. 170), so a rate per gram of reduced catalyst is larger.\n"
-    "- **Range.** The fits hold at 220 and 240 °C over the partial pressures of Figures 1 and "
-    "2 ($P_{\\mathrm{CO}}$ <<lo:.3f>> to <<hi:.3f>> MPa at both). Every run lies above "
+    "- **Range.** The fits are for 220 and 240 °C and the partial pressures of Figures 1 and "
+    "2: $P_{\\mathrm{CO}}$ <<c0:.3f>> to <<c1:.3f>> and $P_{\\mathrm{H_2}}$ <<h0:.2f>> to <<h1:.2f>> MPa "
+    "at 220 °C, <<c2:.3f>> to <<c3:.3f>> and <<h2:.2f>> to <<h3:.2f>> MPa at 240 °C, with high "
+    "$P_{\\mathrm{H_2}}$ mostly at high $P_{\\mathrm{CO}}$ (R1). Inside them single measured rates lie up to "
+    "<<d240:.0f>> % from the fit at 240 °C (Table II and Figure 8). At 220 °C the two runs that stand "
+    "alone in Figure 8 lie <<d220a:.0f>> and <<d220:.0f>> % below it; the other 15 merge into one "
+    "clump, whose right edge lies about <<dcl:.0f>> % above it. Every run lies above "
     "$P_{\\mathrm{CO}} = 1/b$, so the rate maximum is an extrapolation, and so is any "
     "conversion that takes the outlet $P_{\\mathrm{CO}}$ below the lowest measured value "
     "(dashed lines in R6).\n"
@@ -1671,18 +1723,40 @@ say("- **Rate basis.** Yates and Satterfield's rate is moles of H₂ plus CO con
     "below) carries $E_{\\mathrm{app}}$ = <<b0:.0f>> to <<b1:.0f>> kJ/mol over the measured "
     "range, not the <<q1>> to <<q2>> kJ/mol of the abstract. Do not rescale the rate with "
     "94.5 kJ/mol: from 240 °C it gives rates above every one measured at 220 °C at <<nm:d>> of "
-    "the 17 states run there. Between the two temperatures the law is untested here: the three "
-    "runs at 230 °C in Figure 8 lie <<s0:.0f>> to <<s1:.0f>> % below the authors' own prediction.\n"
+    "the 17 states run there. The <<b0:.0f>> to <<b1:.0f>> kJ/mol are apparent values at fixed "
+    "partial pressures and describe the two fits of this paper. Do not carry them over to another "
+    "cobalt catalyst: this page tests them on this one only. The <<l0:.0f>> to <<l1:.0f>> kJ/mol that the "
+    "paper cites from other studies come from data at \"similar pressures, feed rates, and feed "
+    "compositions\" (pp. 172 and 173), not at fixed partial pressures, so they do not compare "
+    "directly with the values here. Yang et al. report <<ly:.0f>> kJ/mol for the constant $a$ of a "
+    "different rate law (eq. 5, p. 173). "
+    "This page cannot test the law between the two temperatures: for its three runs at 230 °C "
+    "(Figure 8) the paper prints neither the partial pressures nor the parameters behind its "
+    "prediction. The runs lie <<s0:.0f>> to <<s1:.0f>> % below that prediction, but this does not show "
+    "how well a two-point form through Table V does at 230 °C.\n"
     "- **Parameter uncertainty.** The design correlates $a$ and $b$ to <<r240:.3f>> (240 °C) "
-    "and <<r220:.3f>> (220 °C). Propagate them jointly: dropping the correlation multiplies the "
-    "standard error of $E_{\\mathrm{app}}$ by <<f:.1f>>.\n"
+    "and <<r220:.3f>> (220 °C). Propagate them jointly. At 220 °C take <<sa:.1f>> "
+    "mmol/(min g MPa²) as the standard error of $a$, which the design implies with the printed "
+    "$\\sigma_b$, and not the printed <<sap:.2f>>, which does not fit this correlation (R2). With "
+    "the printed value the standard error of $E_{\\mathrm{app}}$ at $P_{\\mathrm{CO}}$ = <<lo:.3f>> MPa "
+    "would be <<sd1:.0f>> kJ/mol, with the design value <<sd0:.1f>> kJ/mol. Dropping the correlation "
+    "multiplies the standard error of $E_{\\mathrm{app}}$ by <<f:.1f>> at the lower end of the common "
+    "$P_{\\mathrm{CO}}$ range and by up to <<fmax:.0f>> inside it. The measured rates scatter more than "
+    "the printed standard errors imply (R4), so the joint standard error is a lower bound of the "
+    "real one.\n"
     "- Related pages: `F2.3` (slurry bubble column with these kinetics), `C1.1` "
     "(Hougen-Watson discrimination), `C2.13` (a self-inhibited rate with a maximum in an "
     "integral reactor), `C2.1` (an LHHW parameter set and its reactor).",
-    loss=printed(PN, "reduction_loss"), lo=M["r3_common_lo"], hi=M["r3_common_hi"],
+    loss=printed(PN, "reduction_loss"), lo=M["r3_common_lo"],
+    c0=M["r1_pco_lo_220"], c1=M["r1_pco_hi_220"], c2=M["r1_pco_lo_240"], c3=M["r1_pco_hi_240"],
+    h0=M["reuse_ph2_lo_220"], h1=M["reuse_ph2_hi_220"], h2=M["reuse_ph2_lo_240"], h3=M["reuse_ph2_hi_240"],
     b0=M["r3_band_lo"], b1=M["r3_band_hi"], q1=printed(PN, "E_abstract_lo"),
     q2=printed(PN, "E_abstract_hi"), r240=M["r2_rho_240_lo"], r220=M["r2_rho_220"],
-    f=M["r3_sdE_rho0"] / M["r3_sdE_at_min"], nm=M["r4_n_moved_above"],
+    f=M["reuse_factor_lo"], fmax=M["reuse_factor_max"], sa=M["r2_sd_a220_design"], sap=num(PN, "sd_a_220"),
+    sd0=M["reuse_sd_design"], sd1=M["reuse_sd_printed"], d240=100 * M["reuse_dev_240"],
+    d220a=100 * M["reuse_short_220_lo"], d220=100 * M["reuse_short_220_hi"], dcl=100 * M["reuse_clump_above"],
+    l0=num(PN, "E_lit_lo"), l1=num(PN, "E_lit_hi"), ly=num(PN, "E_lit_yang_a"),
+    nm=M["r4_n_moved_above"],
     s0=100 * M["r4_fig8_230_lo"], s1=100 * M["r4_fig8_230_hi"])
 
 # %%
