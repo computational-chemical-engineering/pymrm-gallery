@@ -10788,7 +10788,7 @@ models:
       (what his Fig. 4 draws, reproducing the four printed slopes within
       1.8 % <!-- claim: m3_dev_maxabs -->), doubling the feed raised A by
       a factor of 1.587 <!-- claim: A_ratio_pair2 --> and 1.563 <!-- claim: A_ratio_pair3 -->,
-      between 1 and 2; pair 2's 95 % interval contains 2, and pair 3's does when the
+      between 1 and 2; with the nutrient concentrations taken as exact, pair 2's 95 % interval contains 2, and pair 3's does when the
       fit is weighted for a relative error in R (to 2.07 <!-- claim: w_fieller_hi_pair3 -->) but not
       without weights (to 1.860 <!-- claim: A_ratio_fieller_hi_pair3 -->). Constant A is rejected at 5 % in 6 <!-- claim: monod_rejected_count -->
       of 6 tests with R_m common to the pair (in 1 <!-- claim: monod_free_Rm_rejected_count --> of 2 pairs
