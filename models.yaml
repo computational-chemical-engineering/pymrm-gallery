@@ -6084,12 +6084,13 @@ models:
     title: "Fixed-bed FT (ARGE-type)"
     description: >
       Jess and Kern's cooled iron-catalyst Fischer-Tropsch tube, 2-D with a wall in series
-      and 1-D, rebuilt from the stated equations and Table 1 and checked against the printed
-      operating point. On one definition of the runaway limit the 1-D/2-D gap is the size of
+      and 1-D, rebuilt from the stated equations and Table 1 (heats of reaction per mole of H2, wall term
+      of eq 28 as a loss) and checked against the printed operating point. On one definition of the runaway limit the 1-D/2-D gap is the size of
       the paper's own Fig. 8 read at the same ceiling, not the printed 8 K; the page sets it
       against the radial conductivity and the wall coefficient, and compares the pellet
-      diffusivity with that of Post et al. (1989): the choice between the two diffusivities moves the
-      2-D limit by about as much as the choice between a 1-D and a 2-D model.
+      diffusivity with that of Post et al. (1989): with the pellet density inferred at 240 C the choice between
+      the two moves the 2-D limit by about as much as the choice between a 1-D and a 2-D model, and the size
+      depends on that density.
     section: D
     status: published
     tier: T1
