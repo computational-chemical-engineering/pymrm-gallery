@@ -673,20 +673,33 @@ print(f"\nrun time (here {time.time() - T_START:.0f} s; " + ", ".join(f"{k} {v:.
 # %% [markdown]
 # ## Reuse
 #
-# - Change `Config` (reading, $U$, $\varepsilon_s$, $D_T$, $\phi$, $k_La$ factor, dissolved inventory) or the printed
-#   numbers CSV; `DispersedFV(case, n, dax)` accepts a nonnegative dispersion coefficient. For a small `dax` at high conversion start
-#   Newton from the solution at 10 m²/s (`fv10 = DispersedFV(case, n, 10.0)`, the same `n`, solved from
-#   `fv10.guess_well_mixed(well_mixed(case))`; then `fv.solve(fv10.u)`), not from the well-mixed state: from there it can fail or
-#   reach a root with negative concentrations, and `solve` raises. `plug_ivp(case)` gives the plug-flow limit directly.
-#   The closures need $U$ above $U_{df}$ and $\varepsilon_s$ above 0.16: KS find the large-bubble holdup practically independent
-#   of $\varepsilon_s$ between 0.16 and 0.36 (p. 87), and their relations for it leave $\varepsilon_s$ out. Above 0.386 eq. 9
-#   gives a negative small-bubble holdup and `Case` raises a `ValueError`.
-# - For a design with this catalyst use the rate as measured, `Config(a_fac=MEASURED)`: the default is three times the
-#   measured activity, and 3 MPa is twice the highest pressure of the measurements.
+# - Change the case through `M.Config` in a new cell (reading, $U$, $\varepsilon_s$, $D_T$, $\phi$, $k_La$ factor, dissolved
+#   inventory), for example `M.Case(P, M.Config(U=0.25, eps_s=0.33, D_T=5.0))`. The reactor takes $U$ and $D_T$ from `Config`, not
+#   from the rows `U_test` and `D_T` of the printed numbers. For another printed number pass a changed copy, for example
+#   `M.Case(dict(P, H=20.0), M.Config())`. Do not edit the CSV: the notebook compares its results with stored values and stops.
+#   `rho_G`, `nu_L`, `phi`, `m_CO`, `m_H2` and the diffusivities do not follow `P`, `T`, `inerts` or `H2_CO`: change them
+#   together. The rows `mu_L`, `rho_L` and `rho_SK` do not enter the reactor; eq. 15 uses `nu_L`.
+# - `M.DispersedFV(case, n, dax)` accepts a nonnegative dispersion coefficient. For a small `dax` at high conversion start
+#   Newton from the solution at 10 m²/s (`fv10 = M.DispersedFV(case, n, 10.0)`, the same `n`, solved from
+#   `fv10.guess_well_mixed(M.well_mixed(case))`; then `fv.solve(fv10.u)`), not from the well-mixed state: from there it can fail or
+#   reach a root with negative concentrations, and `solve` raises. `M.plug_ivp(case)` gives the plug-flow limit directly.
+# - Stay inside the ranges of the closures: $U$ above about 0.1 m/s, where KS find the small-bubble holdup approximately
+#   constant (p. 87); $U - U_{df}$ between about 0.05 and 0.5 m/s, where their Fig. 10 (p. 88) compares the closures with data;
+#   and $\varepsilon_s$ between 0.16 and 0.36, where they find the large-bubble holdup practically independent of
+#   $\varepsilon_s$ (p. 87). These data are for air in columns of 0.10 to 0.38 m, and the data on pressure (Fig. 11, p. 90) end at
+#   1.2 MPa: a column of several metres at 3 MPa, as on this page, is an extrapolation.
+# - The code gives no warning outside these ranges. Above $\varepsilon_s$ = 0.386 `M.Case` stops with a `ValueError` (negative
+#   small-bubble holdup of eq. 9). Below $U_{df}$ there is no solution: `M.Case` stops with a `TypeError` or, when $U$ is a
+#   NumPy number, gives `nan`; then `M.plug_ivp` returns `nan` and `M.well_mixed` raises.
+# - For a design with this catalyst use the rate as measured, `M.Config(a_fac=M.MEASURED)`: the default is three times the
+#   measured activity, and 3 MPa is twice the highest pressure of the measurements. The default reading B leaves out the paper's
+#   gas-density correction of the large bubbles, and KS write that their model must be modified for high-pressure operation
+#   (p. 89). Compute a design also with `M.Config(a_fac=M.MEASURED, reading="A")`: at the test condition the conversion is 0.268
+#   with B and 0.188 with A.
 # - The large-bubble flux formulation and per-species Danckwerts conditions are reusable in two-class bubble-column
 #   models with plug-flow large bubbles and a dispersed, reacting slurry under the same boundary assumptions.
 # - Related: `F2.3` (the well-mixed slurry reactor with Maretto-Krishna closures), `F2.1` (Deckwer's
-#   liquid-dispersion model), `F2.2` (two-class holdup), `F1.4`, `C2.7` (FT kinetics), `D3.7` (the fixed-bed
+#   liquid-dispersion model), `F2.2` and `F1.4` (two-class gas holdup), `C2.7` (FT kinetics), `D3.7` (the fixed-bed
 #   alternative).
 
 # %%
@@ -694,7 +707,7 @@ print(f"\nrun time (here {time.time() - T_START:.0f} s; " + ", ".join(f"{k} {v:.
 for lit_, name_ in (("10", "dax_7m"), ("0.73", "X_D_B"), ("0.76", "X_plug_B"), ("0.68", "X_wm_B"),
                     ("0.268", "X_D_meas_B"), ("0.269", "X_plug_meas_B"), ("0.264", "X_wm_meas_B"),
                     ("0.4", "cost_points_meas_B"), ("5.6", "cost_points_B"), ("0.54", "X_D_A"), ("0.55", "X_plug_A"),
-                    ("0.52", "X_wm_A"), ("2.6", "cost_points_A")):
+                    ("0.52", "X_wm_A"), ("2.6", "cost_points_A"), ("0.188", "X_D_meas_A")):
     claims.says(lit_, name_)
 
 # %%
