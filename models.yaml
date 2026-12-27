@@ -6681,8 +6681,8 @@ models:
       solved as a free-length problem depends on the unprinted tolerance of the search: at a thousandth of a metre per
       second it is 87 <!-- claim: frac_literal_0.001 --> % (core-area basis) or 72 <!-- claim: frac_consistent_0.001 --> % (riser-area basis) of
       the length at exact continuity. The 1989 model at the same condition puts a thinner annulus carrying more downflow, and the
-      gas-tracer correlation the paper quotes places the core boundary well inside the printed radii, as the paper
-      itself remarks.
+      gas-tracer correlation the paper quotes places the core boundary well inside the printed radii; the paper
+      itself says that this correlation underpredicts the radius of zero net particle velocity.
     section: E
     status: published
     page: pages/E2.7-pugsley-berruti-core-annulus-riser/

@@ -685,19 +685,22 @@ print(f"\nrun time (here {time.time() - T_START:.0f} s; " + ", ".join(f"{k} {v:.
 #   radius in metres), pass `basis="consistent"` (the default is the core-area average), and choose the slip factor. The default, eq 1b, is the paper's proposal for risers wider than 0.25 m at $U_o$ below 5 m/s (p. 59);
 #   outside that range pass `eq="1a"`. The model takes $r_c/R$ as an input; solving it from eq 17 needs a solids-wall
 #   friction factor. It must exceed 0.778, because eq 9 gives no positive $a$ at or below that value and the function
-#   raises. Eq 11 (`model.x11`) falls below it for the risers of Figs 5, 7 and 9.
+#   raises. Eq 11 (`model.x11`) falls below it for the risers of Figs 5, 7 and 9; for that of Fig. 6 it gives 0.800, and
+#   the state then fails the check below.
 # - Check the state that `model.developed` returns: `Vpa` must be positive, and `epsa` must lie below `epsc` and above the
-#   voidage of a settled bed, about 0.4. A thin annulus or a high solids flux can break the last condition.
+#   voidage of a settled bed, about 0.4. Outside its range eq 1b often breaks the second condition; a thin annulus or a
+#   high solids flux can break the last one. The check is necessary, not sufficient: a state with a small $r_c/R$ can
+#   pass and still have an annulus that falls at several metres per second.
 # - The basis of $G_c$ is one argument (`basis`). In a model of your own use the core flux per unit riser area, which
 #   closes the mass balance with eq 8; run the core-area average only to find out which basis a printed number came from.
-# - The acceleration zone: `model.AccelZone` takes any developed state that passes this check; `fv_solve` is the pattern
-#   for an ODE whose length is fixed by an end condition (a bordered row in `newton`). The scheme is first order, so
+# - The acceleration zone: `model.AccelZone` takes a developed state that passes this check and has `epsc` above the
+#   voidage at the base (`eps_b`, 0.85 by default); `fv_solve` is the pattern for an ODE whose length is fixed by an end condition (a bordered row in `newton`). The scheme is first order, so
 #   solve on $n$ and $2n$ cells and extrapolate. The stretched grid (`beta=4`; the default is uniform) makes the
 #   extrapolated length more accurate in the Fig. 7 case, but not the length at a given $n$.
-# - State the end tolerance `tol2` with every length. Then compare `epsa` with the voidage at the base (`eps_b`, 0.85 by
-#   default). If `epsa` is higher, as in the Fig. 7 case, the end velocity overshoots, and the length at zero tolerance
-#   exists but is ill-conditioned. If `epsa` is lower, there is no length at zero tolerance, and for small tolerances
-#   the length grows as 1/tol2.
+# - State the end tolerance `tol2` with every length. Then, with the default drag (eq 30), compare `epsa` with `eps_b`. If
+#   `epsa` is higher, as in the Fig. 7 case, the end velocity overshoots and the length at zero tolerance exists; how
+#   strongly `tol2` changes the length differs from case to case. If `epsa` is lower, there is no length at zero
+#   tolerance: it grows without bound, in the limit as 1/tol2.
 # - Related pages: E2.4 (Thompson, Bi and Grace: bubbling to turbulent, the same rounding-corner method), E2.1
 #   (Kunii and Levenspiel bubbling bed), E2.3 (Grace's regime map), E1.6, A1.8, A1.5.
 
