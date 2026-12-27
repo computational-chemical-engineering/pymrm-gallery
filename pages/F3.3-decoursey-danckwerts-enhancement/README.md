@@ -68,7 +68,7 @@ more than 6.3 % from the exact model, for a dimensionless reaction rate $M$ from
 - At unequal diffusivities E_a and q = B0/(z A_i) are linked by the exact penetration relation
   (`q_from_ea`, `ea_from_q`), not by Eq. (14), which the paper says is exact only for equal diffusivities. At
   large M Eq. (21) tends to E_a, so an error in E_a passes in full to E.
-- With B in large excess the default grid of `RenewalMarch` can be too coarse, without a warning: at D_B/D_A = 10,
+- When E_a is not small against sqrt(M) the default grid of `RenewalMarch` can be too coarse, without a warning: at D_B/D_A = 10,
   M = `1.6e5` and B frozen, E_D is off by -8.1879 <!-- claim: v6_default_err_pct --> %. The Reuse section gives a rule
   for the first cell; with it the error is -0.75160 <!-- claim: v6_rule_err_pct --> %.
 - At the test case (E_a = 6, D_B/D_A = 1) the fast-reaction approach falls nearly as 1/M: d ln(E_a - E_D)/d ln M is
@@ -88,8 +88,8 @@ more than 6.3 % from the exact model, for a dimensionless reaction rate $M$ from
 - 2026-12-23: stated without its condition that E_a - E_D falls as 1/M in the fast limit. It was measured at E_a = 6,
   D_B/D_A = 1 only.
 - 2026-12-27: said that `RenewalMarch` returns its averages "at every $M$ below the march's end over 30", without the
-  condition that the grid must resolve the reaction layer when B is in large excess.
-- 2026-12-27: recommended Eq. (21) without saying that at unequal diffusivities its E_a must come from the penetration
+  condition that the grid must resolve the reaction layer when E_a is not small against sqrt(M).
+- 2026-12-27: the Reuse section recommended Eq. (21) without saying that at unequal diffusivities its E_a must come from the penetration
   relation.
 
 ## Contents

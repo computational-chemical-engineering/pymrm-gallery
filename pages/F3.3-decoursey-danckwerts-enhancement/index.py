@@ -1037,8 +1037,8 @@ print(f"\n{len(by_row)} rows; {len(_caught)} of {len(claims.metrics)} claims are
 # - `model.RenewalMarch(q, r).run()` returns a `History` with `danckwerts(M)`, `higbie(M)`
 #   and `mean_b0(M)` at every $M$ below the march's end over 30. `q_from_ea(E_a, r)` maps
 #   the paper's $E_a$ to $q$ at any diffusivity ratio.
-# - With B in large excess the grid must also resolve the reaction layer: keep $2\sqrt{M}$
-#   times the first cell width, `RenewalMarch(...).x_f[1]`, at or below 0.5 by raising `n`.
+# - When $E_a$ is not small against $\sqrt{M}$ (B in large excess, or already at $q$ = 30 when
+#   $D_B/D_A$ = 100) the grid must also resolve the reaction layer: keep $2\sqrt{M}$ times the first cell width, `RenewalMarch(...).x_f[1]`, at or below 0.5 by raising `n`.
 #   With B frozen the error of $E$ is then below 1 % (V6). For $D_B/D_A \le 1$ the default grid
 #   and end meet this; at $D_B/D_A$ = 10 the default grid does not above $M$ = 20 000. The
 #   class gives no warning.

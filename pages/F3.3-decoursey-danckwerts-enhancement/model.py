@@ -258,7 +258,7 @@ class RenewalMarch:
     r : float
         ``D_B/D_A``.
     n : int
-        Cells in ``eta``. With B in large excess the reaction layer must be resolved: keep
+        Cells in ``eta``. When ``Ea`` is not small against ``sqrt(M)`` the reaction layer must be resolved: keep
         ``2 sqrt(M) x_f[1]`` at or below 0.5. The class does not check this.
     dsigma : float
         Step in ``sigma`` after the reaction-free phase.
