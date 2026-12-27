@@ -65,8 +65,12 @@ more than 6.3 % from the exact model, for a dimensionless reaction rate $M$ from
   Asai's Eq. (23) (p. 1870); the recomputed corrections reach 4.8421 <!-- claim: r5_max_equal_pct --> % at equal
   diffusivities and 12.907 <!-- claim: r5_max_002_pct --> % at D_B/D_A = `0.02`. It is not a film-model estimate
   (F3.1).
-- At unequal diffusivities q = B0/(z A_i) comes from the exact penetration relation for E_a,
-  not from Eq. (14), which the paper says is exact only for equal diffusivities.
+- At unequal diffusivities E_a and q = B0/(z A_i) are linked by the exact penetration relation
+  (`q_from_ea`, `ea_from_q`), not by Eq. (14), which the paper says is exact only for equal diffusivities. At
+  large M Eq. (21) tends to E_a, so an error in E_a passes in full to E.
+- When E_a is not small against sqrt(M) the default grid of `RenewalMarch` can be too coarse, without a warning: at D_B/D_A = 10,
+  M = `1.6e5` and B frozen, E_D is off by -8.1879 <!-- claim: v6_default_err_pct --> %. The Reuse section gives a rule
+  for the first cell; with it the error is -0.75160 <!-- claim: v6_rule_err_pct --> %.
 - At the test case (E_a = 6, D_B/D_A = 1) the fast-reaction approach falls nearly as 1/M: d ln(E_a - E_D)/d ln M is
   -0.99164 <!-- claim: v1_fast_slope --> between M = `1e4` and `1e5`; at unequal diffusivities it was not measured.
 - Not covered: reversible reactions, A_0 not zero, other orders, experiments.
@@ -83,6 +87,10 @@ more than 6.3 % from the exact model, for a dimensionless reaction rate $M$ from
 - 2026-12-23: named a page `F3.4` on Danckwerts' theory, which does not exist; that page is `A3.3`.
 - 2026-12-23: stated without its condition that E_a - E_D falls as 1/M in the fast limit. It was measured at E_a = 6,
   D_B/D_A = 1 only.
+- 2026-12-27: said that `RenewalMarch` returns its averages "at every $M$ below the march's end over 30", without the
+  condition that the grid must resolve the reaction layer when E_a is not small against sqrt(M).
+- 2026-12-27: the Reuse section recommended Eq. (21) without saying that at unequal diffusivities its E_a must come from the penetration
+  relation.
 
 ## Contents
 

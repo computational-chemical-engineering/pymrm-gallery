@@ -13,10 +13,10 @@ particle much larger than its pores, speeds up before it slows down if and only 
 its pore structure parameter $\psi = 4\pi L_o(1-\epsilon_o)/S_o^2$ (initial pore length
 $L_o$, porosity $\epsilon_o$ and surface $S_o$ per volume) exceeds 2.0000 <!-- claim: rate_max_onset_psi_sigma_inf -->.
 The fastest rate always comes before 39.35 % <!-- claim: XM_sup --> conversion, whatever the
-pore structure. The spherical-grain model imitates it best at $\psi$ = 1.03
-<!-- claim: rpm_vs_grain_best_psi -->, to within 0.0131 <!-- claim: rpm_vs_grain_min_max_dX --> in
-conversion, and Petersen's (1957) model of equal pores stays within 0.0218
-<!-- claim: fig7_max_dX_upto_75 --> of it up to 75 % conversion on the parameter set for
+pore structure. The spherical-grain model imitates it best at $\psi$ = 1.03 <!-- claim: rpm_vs_grain_best_psi -->,
+to within 0.0131 <!-- claim: rpm_vs_grain_min_max_dX --> in
+conversion, and Petersen's (1957) model of equal pores stays within 0.0218 <!-- claim: fig7_max_dX_upto_75 -->
+of it up to 75 % conversion on the parameter set for
 which the paper reports good agreement, but disagrees with it on the paper's other set.
 These are properties of the model and not evidence about a real
 solid: no measured curve is used, and one of the three measured maxima that the paper
@@ -55,10 +55,10 @@ derived from those three numbers is a prediction of the model, not a
 validation of it.
 
 In prose (pp. 382-383) the paper also sets eq. (33) beside three measured maxima:
-"about 34.5% conversion" (Walker and Raats 1956), which eq. (33) gives at $\psi$ = 13.007
-<!-- claim: walker_raats_psi -->; "below X = 0.4" (Dutta et al. 1977; Dutta and Wen 1977); and
-"about 40 to 50% conversion" (Kawahata and Walker 1962), which starts 0.0065
-<!-- claim: kawahata_lo_minus_XM_sup --> in $X$ above the largest value eq. (33) can reach. The
+"about 34.5% conversion" (Walker and Raats 1956), which eq. (33) gives at $\psi$ = 13.007 <!-- claim: walker_raats_psi -->;
+"below X = 0.4" (Dutta et al. 1977; Dutta and Wen 1977); and
+"about 40 to 50% conversion" (Kawahata and Walker 1962), which starts 0.0065 <!-- claim: kawahata_lo_minus_XM_sup -->
+in $X$ above the largest value eq. (33) can reach. The
 paper attributes the last to a large closed pore volume.
 
 ## What the page establishes
@@ -69,34 +69,33 @@ paper attributes the last to a large closed pore volume.
   surface maximum sits at $\epsilon = 1/2$ for every structure, which is all
   eq. (34) says. Labelled structural.
 - **The printed structural claims, as numbers.** The best-fit grain shape
-  factor from the paper's own integral $I$ is 0.4905224
-  <!-- claim: m_star_psi2 --> at $\psi = 2$ and 1 at $\psi = 0$ (printed
+  factor from the paper's own integral $I$ is 0.4905224 <!-- claim: m_star_psi2 -->
+  at $\psi = 2$ and 1 at $\psi = 0$ (printed
   $0.49 \le m \le 1$), and 0.6638850 <!-- claim: m_star_psi1 --> at $\psi = 1$
   (printed "very close to two-thirds"). $\tau_{1/2}$ at $\sigma = 100$ is within
   2.92 % <!-- claim: sigma100_max_rel --> of its plateau, and at
   $\sigma = 0.25$ spreads only 7.16 % <!-- claim: sigma025_psi_spread --> across
   $0 \le \psi \le 100$. The printed $X_M < 0.393$ is a truncation: $X_M$ tends to
-  $1 - e^{-1/2}$ and passes 0.393 at $\psi$ = 1293
-  <!-- claim: XM_exceeds_printed_psi -->.
+  $1 - e^{-1/2}$ and passes 0.393 at $\psi$ = 1293 <!-- claim: XM_exceeds_printed_psi -->.
 - **When the rate has a maximum.** For $\sigma \to \infty$, if and only if $\psi > 2$;
   at finite $\sigma$ the threshold is $\psi > 2 + 12/\sigma + 12/\sigma^2$, which is
-  2.1212 <!-- claim: rate_max_onset_psi_sigma_100 --> at $\sigma = 100$ and 3.320
-  <!-- claim: rate_max_onset_psi_sigma_10 --> at $\sigma = 10$, because the external surface shrinks.
+  2.1212 <!-- claim: rate_max_onset_psi_sigma_100 --> at $\sigma = 100$ and 3.320 <!-- claim: rate_max_onset_psi_sigma_10 -->
+  at $\sigma = 10$, because the external surface shrinks.
 - **Two comparisons with earlier models.** The grain model's integral, eq. (40), is
   the published `B3.1`'s Yagi–Kunii eq. (6) at $\omega = 0$, to round-off (a check of
   the reprint; the random pore model does not reduce to eq. (40) for any $\psi$), and
   `B3.1`'s committed reaction-control gap (loaded with `load_claims`) is
   reproduced on its own grid. The approach to Petersen (1957) is measured:
   under the convention p. 384 prints for curve B ($\epsilon_o$ and $L_o$ fixed),
-  the conversion curves differ by at most 0.0218
-  <!-- claim: fig7_max_dX_upto_75 --> up to $X = 0.75$ and first part by 0.02, a threshold
+  the conversion curves differ by at most 0.0218 <!-- claim: fig7_max_dX_upto_75 -->
+  up to $X = 0.75$ and first part by 0.02, a threshold
   this page chooses, at $X = 0.7423$ <!-- claim: fig7_X_at_two_points -->. With 0.015 it is
   0.719 <!-- claim: fig7_X_part_gap_0015 -->, with 0.03 it is 0.783 <!-- claim: fig7_X_part_gap_0030 --> and
   with 0.05 it is 0.854 <!-- claim: fig7_X_part_gap_0050 -->; the paper gives no threshold. Its
   "about 75 %" fits a tolerance of about 0.02 in $X$; one below 0.0114 <!-- claim: fig7_lead_max -->
   is already exceeded before the second crossing.
-  The other two pairings of the over-determined triple part at 0.7599
-  <!-- claim: fig7_X_part_eps_S --> and 0.7687 <!-- claim: fig7_X_part_S_L -->.
+  The other two pairings of the over-determined triple part at 0.7599 <!-- claim: fig7_X_part_eps_S -->
+  and 0.7687 <!-- claim: fig7_X_part_S_L -->.
   The two overlap laws, $1-e^{-V_E}$ and $3u^2-2u^3$, differ at order
   $V_E^{3/2}$, so no parameter choice makes the models identical.
 - **One thing the paper's own numbers say that it does not.** Figure 7's curve C
@@ -169,8 +168,7 @@ within 1.12e-3 <!-- claim: small_sigma_shrinking_max_dX --> of $1-(1-\tau/\sigma
   400 nodes the quadrature error. Gauss-Legendre converges exponentially here and
   is below 1e-13 <!-- claim: I_gl400_vs_40digit_rel --> against a 40-digit
   quadrature at 400 nodes. The remaining gap to the closed form is the closed
-  form's own cancellation error, below 1e-10
-  <!-- claim: I_closed_vs_40digit_rel -->.
+  form's own cancellation error, below 1e-10 <!-- claim: I_closed_vs_40digit_rel -->.
 - 2026-11-02: said the best grain shape factor misfits by more than 8 % at
   $\psi = 2$. It misfits by 7.99 % <!-- claim: nrms_best_psi2 --> there and
   reaches 8 % at $\psi$ = 2.001 <!-- claim: nrms_8pct_psi -->.

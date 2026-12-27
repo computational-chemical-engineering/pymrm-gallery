@@ -5,7 +5,7 @@
     "pymrm": "3.4.1",
     "numpy": "2.5.4",
     "scipy": "1.18.1",
-    "openblas_coretype": "default",
+    "openblas_coretype": "Haswell",
     "threads": "1"
   },
   "metrics": {
@@ -729,6 +729,26 @@
       "basis": "tolerance",
       "note": "Gauss points and subintervals doubled"
     },
+    "v6_default_cell": {
+      "kind": "value",
+      "value": 1.4195399856160704,
+      "rtol": 1e-06
+    },
+    "v6_default_err_pct": {
+      "kind": "value",
+      "value": -8.18789555794519,
+      "rtol": 1e-06
+    },
+    "v6_rule_cell": {
+      "kind": "value",
+      "value": 0.499909523622719,
+      "rtol": 1e-06
+    },
+    "v6_rule_err_pct": {
+      "kind": "value",
+      "value": -0.75160454242722,
+      "rtol": 1e-06
+    },
     "f31_decoursey_worst_error_pct_loaded": {
       "kind": "value",
       "value": 8.73013786163641,
@@ -1261,6 +1281,18 @@
     "v5_quad_change": [
       "one Gauss point per step"
     ],
+    "v6_default_cell": [
+      "V6 on grids a tenth coarser"
+    ],
+    "v6_default_err_pct": [
+      "V6 on grids a tenth coarser"
+    ],
+    "v6_rule_cell": [
+      "V6 on grids a tenth coarser"
+    ],
+    "v6_rule_err_pct": [
+      "V6 on grids a tenth coarser"
+    ],
     "v3_tol_effect": [
       "tolerance companion run with q 1e-6 high"
     ],
@@ -1269,7 +1301,7 @@
     ]
   },
   "rows": {
-    "defined": 22,
-    "recorded": 22
+    "defined": 23,
+    "recorded": 23
   }
 }

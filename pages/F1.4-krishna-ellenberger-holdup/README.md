@@ -8,10 +8,10 @@ The page tests Eq. 19, a correlation containing no fluid property at all,
 against the markers of the paper's Figure 11, and against the Wilkinson
 correlation it replaced.
 
-**In the column of Figure 11, with tetradecane, Eq. 19 gets the level of the large-bubble holdup
-right: its mean deviation from the 63 <!-- claim: n_points --> digitised markers is
-13.8 % <!-- claim: eq19_mean_abs_dev -->, where Wilkinson is 64 % <!-- claim: wilkinson_bias --> too
-high. The same figure does not support the independence of gas density. At low excess
+**In the column of Figure 11, with tetradecane, Eq. 19, fitted to the authors' own runs, gets the level of the large-bubble holdup
+right: its mean absolute deviation from the 63 <!-- claim: n_points --> digitised markers is
+13.8 % <!-- claim: eq19_mean_abs_dev -->, where Wilkinson, fitted to total
+holdup, is 64 % <!-- claim: wilkinson_bias --> too high. The same figure does not support the independence of gas density. At low excess
 velocities (superficial minus dense-phase gas velocity), where the marker shapes can be read,
 the air and argon markers lie on average 21 % <!-- claim: air_argon_over_helium_reading_b_clear --> to
 27 % <!-- claim: air_argon_over_helium_reading_a --> above the helium markers (two
@@ -46,7 +46,8 @@ algebra; no pymrm operator appears on the page, and the page says so. To reuse
 dictionary `K`. Every argument is in SI; the parameters file is in mPa s and mN/m, and
 `si_parameters` converts it. Do not use Eq. 19 for a concentrated slurry (`F2.3` has
 the form for a high solids fraction) and do not use it at elevated pressure as it stands (`F2.4` has the
-correction).
+correction; Figure 11 does not show it: its SF₆ markers, near atmospheric pressure and below 0.1 m/s, deviate on average by
+-5 % <!-- claim: sf6_over_eq19 --> from Eq. 19).
 
 **The gas labels are incomplete on purpose.** The four series on Figure 11
 differ only by marker shape, drawn as overlapping open outlines. Automatic shape
@@ -86,6 +87,14 @@ unlabelled markers are, so this weaker test cannot tell the two correlations apa
 
 ## Corrections
 
+- 2026-12-27: said that the authors "report that it depends on almost nothing", meaning the large-bubble holdup. They report that it
+  is affected significantly by the column diameter.
+- 2026-12-27: the opening called the mean absolute deviation the "mean deviation" and did not say that Eq. 19 was fitted to the
+  authors' own runs and Wilkinson's correlation to total holdup.
+- 2026-12-27: `models.yaml` said that Wilkinson's correlation "overpredicts the large-bubble holdup at every gas density". The page
+  shows it for the gases of one figure, near atmospheric pressure.
+- 2026-12-27: the Reuse section named a page `F1.6`, which does not exist, and left out the liquids of the data, the total holdup (where
+  the two correlations do equally well), the limits of Eq. 8, and the transition velocity that `wilkinson` needs.
 - 2026-12-22: said Eq. 19 is tested "against the figure it was fitted to". It was fitted to runs of all
   columns above 0.1 m/s; the 12 <!-- claim: n_sf6_outside_window --> SF₆ markers of Figure 11 are outside that range (Table 1).
 - 2026-12-22: said "The figure cannot distinguish the two", meaning gas independence and

@@ -23,8 +23,8 @@ N = 0 (eq 4), the sign and start under which the note's eq 5 gives eq 6.
 - R2: the table against eq 6's structure, with the rounding of its printed digits:
   rho = 1.625 <!-- claim: r2_rho --> (a common k X_r needs rho no larger than one),
   3 <!-- claim: r2_count_consistent --> of 10 cells
-  meet eq 6 within its rounding box, and the Arrhenius slopes of the two columns differ (30238
-  <!-- claim: r2_E_k --> and 39272 <!-- claim: r2_E_xr --> J/mol, least squares) where eq 6 has one energy.
+  meet eq 6 within its rounding box, and the Arrhenius slopes of the two columns differ (30238 <!-- claim: r2_E_k -->
+  and 39272 <!-- claim: r2_E_xr --> J/mol, least squares) where eq 6 has one energy.
   One common product needs the cells moved by 9.8 <!-- claim: r2_lambda_tie --> log half-widths of their digits, all three constants
   together 30 <!-- claim: r2_lambda_all -->, a number set by the k column. If the k that end in 0 or 5 were rounded to steps of 0.05,
   these are 6.5 <!-- claim: r2_lambda_tie_step005 --> and 7.2 <!-- claim: r2_lambda_k_step005 -->. The test compares with rounding only and

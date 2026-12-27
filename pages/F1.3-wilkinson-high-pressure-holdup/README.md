@@ -45,16 +45,16 @@ a **transcription cross-check between the pages, not an independent computation*
 
 ## Headline result
 
-**Wilkinson's correlation predicts the total gas holdup reasonably well, but not how
-the gas is divided over small and large bubbles.** In a 0.10 m column with tetradecane at
-atmospheric pressure, above 0.1 m/s, its total deviates on average by
+**At atmospheric pressure Wilkinson's correlation predicts the total gas holdup reasonably
+well, but not how the gas is divided over small and large bubbles.** In a 0.10 m column with
+tetradecane and a sintered glass plate, above 0.1 m/s, its total deviates on average by
 -1 % <!-- claim: total_dev_fig5_helium --> for helium (still within 2 % with the one helium
 marker that the data file leaves out), -13 % <!-- claim: total_dev_fig5_air --> for
 air and -23 % <!-- claim: total_dev_fig5_argon --> for argon from the markers of Figure 5. For air
 it gives the small bubbles almost nothing. Over the large-bubble markers of all gases together, taken at air density, it gives
 79 % <!-- claim: churn_eps_b_dev --> too much. The two errors largely cancel in the total, the
-only holdup the correlation was fitted to. For the split, in a pure liquid, use Reilly's Eq. 8 with Krishna and
-Ellenberger's Eq. 19; above 0.1 m/s their data go no further than argon, 1.83 kg/m³.
+only holdup the correlation was fitted to. For the split, in water or tetradecane above 0.1 m/s, use Reilly's Eq. 8 with Krishna and
+Ellenberger's Eq. 19; their data there go no further than argon, 1.83 kg/m³, and in water only to air.
 
 **The transition equation. This is the authors' own finding, made specific.** Krishna and Ellenberger
 write that "the Wilkinson correlation severely underpredicts the values of the
@@ -180,3 +180,12 @@ boundary, which is a structural identity, **not** a transcription check.
 - 2026-12-22: said the Reilly velocity curve in Figure 6 is inconsistent with Eq. 8 as printed, by about 20 %, without a cause. The curve is
   the holdup of Eq. 8 times the small-bubble velocity of Wilkinson's Eq. 3. It was read again: Eq. 8 lies
   -12 % <!-- claim: reilly_U_trans_vs_curve_helium_density --> (helium) and -23 % <!-- claim: reilly_U_trans_vs_curve_argon_density --> (argon) from it.
+- 2026-12-27: the advice said "if you need the transition itself, it is Eq. 2 or Reilly's Eq. 8 and nothing else in
+  either paper". Figure 3 of the source shows the measured transition point, and neither equation gives it. The source
+  tests Eq. 8 as an estimate of the dense-phase voidage above 0.1 m/s. The 1992 paper was not read.
+- 2026-12-27: said "For a pressurised column neither closure has support in this source". That holds above the density of
+  SF₆, not for every pressurised column: hydrogen at 20 bar and room temperature (about 1.6 kg/m³) is
+  lighter than the argon of the source (1.83 kg/m³).
+- 2026-12-27: advised not to use Eq. 8 "where it returns more than 0.32". That limit is the largest value in
+  the data behind Eq. 8 (p. 2630), not a tested one: for SF₆ in tetradecane, just past it, Eq. 8 gives 0.324, more than the
+  whole measured holdup, 0.27 to 0.30.

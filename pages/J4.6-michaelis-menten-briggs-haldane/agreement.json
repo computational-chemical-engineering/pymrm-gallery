@@ -5,7 +5,7 @@
     "pymrm": "3.4.1",
     "numpy": "2.5.4",
     "scipy": "1.18.1",
-    "openblas_coretype": "default",
+    "openblas_coretype": "Haswell",
     "threads": "1"
   },
   "metrics": {
@@ -186,6 +186,16 @@
     "lb_KM_bias_finite_difference_only": {
       "kind": "value",
       "value": 0.14024339306899058,
+      "rtol": 0.0001
+    },
+    "lb_rm_bias_central_inner": {
+      "kind": "value",
+      "value": -0.15651672835843466,
+      "rtol": 0.0001
+    },
+    "lb_KM_bias_central_inner": {
+      "kind": "value",
+      "value": -0.26420818641522936,
       "rtol": 0.0001
     },
     "lineweaver_printed_axes_nonlinearity_minimax": {
@@ -386,6 +396,46 @@
     "refit_miss_total_rho_1e4": {
       "kind": "value",
       "value": 8.66,
+      "rtol": 0.05
+    },
+    "refit_start_free_miss_max": {
+      "kind": "value",
+      "value": 0.579,
+      "rtol": 0.05
+    },
+    "refit_start_free_KM_low_pct": {
+      "kind": "value",
+      "value": 1.62,
+      "rtol": 0.05
+    },
+    "refit_start_free_KM_high_pct": {
+      "kind": "value",
+      "value": 22.1,
+      "rtol": 0.05
+    },
+    "batch_fit_KM_start_fixed_low_pct": {
+      "kind": "value",
+      "value": 4.9,
+      "rtol": 0.05
+    },
+    "batch_fit_KM_start_fixed_high_pct": {
+      "kind": "value",
+      "value": 47.2,
+      "rtol": 0.05
+    },
+    "batch_fit_KM_start_free_worst_pct": {
+      "kind": "value",
+      "value": 7.79,
+      "rtol": 0.05
+    },
+    "rho_limit_misfit_0p1_and_10_min": {
+      "kind": "value",
+      "value": 2.19,
+      "rtol": 0.05
+    },
+    "rho_limit_misfit_0p01_and_100_max": {
+      "kind": "value",
+      "value": 0.307,
       "rtol": 0.05
     },
     "qssa_group_spread_CE0_over_cA0_plus_KM_rho100": {
@@ -766,6 +816,36 @@
       "0.1402",
       "14.0 %"
     ],
+    "lb_rm_bias_central_inner": [
+      "-15.7 %"
+    ],
+    "lb_KM_bias_central_inner": [
+      "-26.4 %"
+    ],
+    "refit_start_free_miss_max": [
+      "0.58"
+    ],
+    "refit_start_free_KM_low_pct": [
+      "1.6"
+    ],
+    "refit_start_free_KM_high_pct": [
+      "22"
+    ],
+    "batch_fit_KM_start_fixed_low_pct": [
+      "5"
+    ],
+    "batch_fit_KM_start_fixed_high_pct": [
+      "47"
+    ],
+    "batch_fit_KM_start_free_worst_pct": [
+      "8"
+    ],
+    "rho_limit_misfit_0p1_and_10_min": [
+      "2.19"
+    ],
+    "rho_limit_misfit_0p01_and_100_max": [
+      "0.31"
+    ],
     "qssa_group_spread_CE0_over_cA0": [
       "94.9",
       "95.0"
@@ -904,6 +984,12 @@
     "lb_KM_bias_finite_difference_only": [
       "c_S(9 min) moved by +5e-4 (one print ulp)"
     ],
+    "lb_rm_bias_central_inner": [
+      "c_S(9 min) moved by +5e-4 (one print ulp)"
+    ],
+    "lb_KM_bias_central_inner": [
+      "c_S(9 min) moved by +5e-4 (one print ulp)"
+    ],
     "rho_profile_sse_span_fraction": [
       "c_S(9 min) moved by +5e-4 (one print ulp)"
     ],
@@ -1007,6 +1093,30 @@
     "refit_miss_total_rho_1e4": [
       "r_m and K_M held instead of refitted"
     ],
+    "refit_start_free_miss_max": [
+      "start of the batch run fixed at c_A0 instead of refitted"
+    ],
+    "refit_start_free_KM_low_pct": [
+      "start of the batch run fixed at c_A0 instead of refitted"
+    ],
+    "refit_start_free_KM_high_pct": [
+      "start of the batch run fixed at c_A0 instead of refitted"
+    ],
+    "batch_fit_KM_start_free_worst_pct": [
+      "start of the batch run fixed at c_A0 instead of refitted"
+    ],
+    "batch_fit_KM_start_fixed_low_pct": [
+      "start of the batch run refitted instead of fixed at c_A0"
+    ],
+    "batch_fit_KM_start_fixed_high_pct": [
+      "start of the batch run refitted instead of fixed at c_A0"
+    ],
+    "rho_limit_misfit_0p1_and_10_min": [
+      "misfit to the end of the rho range read at eps = 0.05"
+    ],
+    "rho_limit_misfit_0p01_and_100_max": [
+      "misfit to the end of the rho range read at eps = 0.05"
+    ],
     "qssa_error_over_eps_cA0_max": [
       "c_A0 dropped from the bound eps c_A0"
     ],
@@ -1104,7 +1214,7 @@
     ]
   },
   "rows": {
-    "defined": 41,
-    "recorded": 41
+    "defined": 44,
+    "recorded": 44
   }
 }

@@ -43,8 +43,8 @@ diffusion, reverse diffusion, diffusion barrier).
   transient to at most 1e-10 <!-- claim: ms_independent_equivalence --> in mole
   fraction; Maxwell–Stefan is invariant to the eliminated species to at most
   1e-10 <!-- claim: ms_elimination_spread -->.
-- **Against the Duncan–Toor measurements** (the `A4.9` dataset, 30
-  <!-- claim: n_exp_points --> points): mean absolute deviation
+- **Against the Duncan–Toor measurements** (the `A4.9` dataset, 30 <!-- claim: n_exp_points -->
+  points): mean absolute deviation
   0.56 % <!-- claim: mean_abs_dev_ms --> (mole %) for Maxwell–Stefan and
   3.04 % <!-- claim: mean_abs_dev_wilke --> for the Wilke scalar law with CO₂
   eliminated; without the t = 0 points
@@ -53,10 +53,10 @@ diffusion, reverse diffusion, diffusion barrier).
   t = 0 points are the initial condition, paired difference exactly zero) the
   paired difference is 3.10 % <!-- claim: mean_abs_dev_wilke_minus_ms -->
   with a standard error of 0.55 % <!-- claim: mean_abs_dev_wilke_minus_ms_se -->
-  (points taken as independent). On the nitrogen bulb difference (5
-  <!-- claim: n_n2_points --> paired times): 1.38 % <!-- claim: n2_diff_err_ms -->
-  against 9.07 % <!-- claim: n2_diff_err_wilke -->; over the 4
-  <!-- claim: n_paired_n2_points --> times after t = 0 the paired difference is
+  (points taken as independent). On the nitrogen bulb difference (5 <!-- claim: n_n2_points -->
+  paired times): 1.38 % <!-- claim: n2_diff_err_ms -->
+  against 9.07 % <!-- claim: n2_diff_err_wilke -->; over the 4 <!-- claim: n_paired_n2_points -->
+  times after t = 0 the paired difference is
   9.61 % <!-- claim: n2_diff_err_wilke_minus_ms --> with standard error
   1.50 % <!-- claim: n2_diff_err_wilke_minus_ms_se -->. Nothing fitted.
 - **The scalar law needs a repair, and the answer depends on it.** Its mean deviation is

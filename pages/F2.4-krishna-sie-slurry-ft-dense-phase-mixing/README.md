@@ -30,6 +30,8 @@ At the test condition, U = 0.35 m/s and eps_s = 0.30, with the source's rate unl
 - 2026-12-23: the page used the rate of Yates and Satterfield as moles of CO, as its source does, without saying that it was measured as moles of H2 plus CO, a third of that activity. The verdict at 0.35 m/s is the same with the measured rate; the conversions, the size of the well-mixed error, the CO gradient, the pilot shift and the velocities at which the verdict reverses depend on it.
 - 2026-12-23: the Reuse section said that `dax=0` gives the plug-flow dense phase. Started from the well-mixed state at high conversion, as at the design case of 0.30 m/s and 35 vol% solids, it could converge to negative concentrations and a conversion above 1. `solve` now raises there; start it from a solution at a larger dispersion coefficient, or use `plug_ivp`.
 - 2026-12-23: the page said that the hydrodynamics of the simulations of Fig. 18 are not stated and that Sie and Krishna do not give the rise velocity behind their "4 m2/s". Maretto and Krishna (1999, eq. 9) state the holdup relation, and Sie and Krishna refer to their Fig. 15.
+- 2026-12-27: the Reuse section said that the case can be changed through the printed numbers CSV. The reactor takes the gas velocity and the column diameter from `Config` only, so these two rows of the CSV do not change it, and a change of either stops the notebook at its check values.
+- 2026-12-27: the Reuse section gave wider limits for the closures than the data behind them, and the advice for a design did not say that the default leaves out the paper's gas-density correction.
 
 ## Files
 

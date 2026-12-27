@@ -324,10 +324,10 @@ models:
       Kn = 1e-3, 14.12 % <!-- claim: bosanquet_eta_error_kn1 --> at Kn = 1 (equal
       resistances) and 2.67 % <!-- claim: bosanquet_eta_error_kn10 --> at Kn = 10.
       With x_A = 0.1 at the surface, the rest B, the first number becomes
-      3.18 % <!-- claim: bosanquet_eta_error_bulk_xa10 -->; the Thiele modulus
-      matters much less (25.49 % <!-- claim: bosanquet_eta_error_bulk_phi10 --> at
+      3.18 % <!-- claim: bosanquet_eta_error_bulk_xa10 -->. From a
+      Thiele modulus of 10 up that modulus matters much less (25.49 % <!-- claim: bosanquet_eta_error_bulk_phi10 --> at
       phi = 10, 27.43 % <!-- claim: bosanquet_eta_error_bulk_phi100 --> at
-      phi = 100). All are extrapolated to zero cell size.
+      phi = 100); for slower reactions the error is smaller. All are extrapolated to zero cell size.
     section: A
     status: published
     page: pages/A4.4-knudsen-bosanquet/
@@ -345,7 +345,7 @@ models:
         (82)-(87), (105), (107), (109) and (110) in full, attributes them, names
         the Bosanquet formula ("a relation usually referred to as the Bosanquet
         formula... very restricted in its applicability"), states its three
-        conditions verbatim and uses it twice as a foil. All verified on 600 dpi
+        conditions verbatim and uses it once as a foil. All verified on 600 dpi
         renders.
     origin_not_consulted: >
       Knudsen (1909); Bosanquet's 1944 British report BR-507; Jackson (1977);
@@ -991,8 +991,8 @@ models:
     title: "The Danckwerts boundary conditions, and Wehner & Wilhelm's proof of them"
     description: >
       Two conditions close the axial-dispersion reactor: a flux balance at the
-      inlet that makes the concentration jump across the bed entrance, and a
-      zero gradient at the outlet. Both checked against the closed form and
+      inlet, which puts the concentration just inside the bed below that of the feed,
+      and a zero gradient at the outlet. Both checked against the closed form and
       against a three-section problem that never writes them, both broken on
       purpose, and the naive c(0) = c_in inlet's error in the outlet concentration,
       set in a long bed by kD/u^2 and not by the bed length, measured across four
@@ -1018,7 +1018,7 @@ models:
     predicts:
       - inlet and outlet closure for the axial-dispersion reactor
       - conversion of a first-order reaction with axial dispersion
-      - the concentration discontinuity at the bed entrance
+      - the concentration drop at the bed entrance, a step when the inlet pipe does not disperse
       - the error made by a Dirichlet inlet condition, as a function of Peclet number
     pymrm_api:
       - construct_grad
@@ -1357,7 +1357,7 @@ models:
     title: "Gunn's dispersion correlations, and what the number 2 depends on"
     description: >
       Gunn's stochastic fast/slow-stream model for dispersion in fixed beds, with the
-      one empirical function p(Re) that makes it evaluable, printed here as eqs (3)
+      empirical function p(Re) of its axial correlation, printed here as eqs (3)
       to (5) for spheres, solid cylinders and hollow cylinders. Its
       high-Reynolds-number limit is Ud/D -> 2p/(1-p); the "widely quoted value
       of 2" is what his sphere constants give, while his cylinder constants give
@@ -1368,9 +1368,9 @@ models:
       of it, and used to put a number on his wall-channel argument, for a reaction in
       the fluid, and on the difference between the two downstream boundary conditions.
       The axial correlation is compared with
-      the 55 <!-- claim: n_fig9_markers_used --> measured points A2.5 digitised, with the resolving power of that
-      comparison measured and the overlap question settled from printed text rather
-      than assumed.
+      the 55 <!-- claim: n_fig9_markers_used --> measured points A2.5 digitised. At the
+      measured voidage these points do not distinguish p(Re) from a constant. They are
+      probably not among the data from which Gunn found p(Re), but the papers do not say so.
     section: A
     status: published
     page: pages/A2.6-gunn-dispersion-correlations/
@@ -1397,7 +1397,7 @@ models:
         print p(Re), which is why this case needed the 1987 paper. Both readings are
         carried in the notebook and compared.
     predicts:
-      - axial dispersion coefficient in a fixed bed, over Sc = 0.77 to 1500
+      - axial dispersion coefficient in a fixed bed, compared by Gunn with measurements at Sc = 0.77 and about 800
       - radial dispersion coefficient in a fixed bed
       - the high-Reynolds-number Peclet limit as a function of particle shape
       - the fluid-to-particle Sherwood group (eq. 13, transcribed but not exercised)
@@ -3071,8 +3071,8 @@ models:
     description: >
       One length scale, volume over external surface, brings the effectiveness
       factors of compact pellets of many shapes onto nearly one curve (first-order,
-      isothermal, no film resistance). Aris quantified that on the three shapes with
-      closed-form answers; this page computes fourteen. All lie on or below the
+      isothermal, no film resistance). Aris quantified that for the plate, the long
+      cylinder and the sphere, and at one modulus for the spherical shell; this page computes fourteen shapes. All lie on or below the
       flat-plate curve, and the cube, not the sphere, is the lowest. It is not a
       bound for every pellet: one with thick and thin parts can fall further.
     section: B
@@ -4251,10 +4251,10 @@ models:
     slug: competing-paths-wood-pyrolysis
     title: "Competing char, tar and gas paths in wood pyrolysis (Shafizadeh-Chin and Bradbury schemes, Di Blasi's review)"
     description: >
-      Di Blasi's review judges the one-component kinetic sets of its Table 1 (three parallel first-order paths to
-      char, tar and gas) by their predicted char yields against temperature and finds only two
-      suited, in principle, to fast pyrolysis. A batch heat-up to the fast-pyrolysis temperature that stays at or below it,
-      marched with pymrm, cannot take the char below the isothermal value there for a set whose char path has
+      Di Blasi's review judges the one-component kinetic sets of its Table 1 (five of the ten have three parallel
+      first-order paths to char, tar and gas) by their predicted char yields against temperature and finds only two
+      suited, in principle, to fast pyrolysis. A batch heat-up that stays at or below the fast-pyrolysis temperature and is
+      held there until all the wood has reacted, marched with pymrm, cannot take the char below the isothermal value there for a set whose char path has
       the lowest activation energy; the page finds the heating rate each of the two sets needs, what the
       printed precision of Table 1 supports, and what the active-intermediate step of the Table 2 chain changes.
     section: B
@@ -6014,7 +6014,8 @@ models:
       Graaf's methanol kinetics (page C2.4) at Vanden Bussche and Froment's Table 1 feed and 9.8 MPa: the best
       isothermal tube against a chosen wall-cooled tube fed at its coolant temperature, at equal catalyst, with every
       optimum a root of a derivative of the discrete model. At its best coolant temperature the chosen cooled tube makes
-      4 <!-- claim: r4_more_pct --> % more methanol than the best isothermal tube, and 1 <!-- claim: r5_vbf_more_pct --> % more with the rate law of page C2.5.
+      4 <!-- claim: r4_more_pct --> % more methanol than the best isothermal tube, and 1 <!-- claim: r5_vbf_more_pct --> % more with the rate law of page C2.5;
+      with a third of that cooling it makes less.
     section: D
     status: published
     tier: T1
@@ -6084,12 +6085,13 @@ models:
     title: "Fixed-bed FT (ARGE-type)"
     description: >
       Jess and Kern's cooled iron-catalyst Fischer-Tropsch tube, 2-D with a wall in series
-      and 1-D, rebuilt from the stated equations and Table 1 and checked against the printed
-      operating point. On one definition of the runaway limit the 1-D/2-D gap is the size of
+      and 1-D, rebuilt from the stated equations and Table 1 (heats of reaction per mole of H2, wall term
+      of eq 28 as a loss) and checked against the printed operating point. On one definition of the runaway limit the 1-D/2-D gap is the size of
       the paper's own Fig. 8 read at the same ceiling, not the printed 8 K; the page sets it
       against the radial conductivity and the wall coefficient, and compares the pellet
-      diffusivity with that of Post et al. (1989): the choice between the two diffusivities moves the
-      2-D limit by about as much as the choice between a 1-D and a 2-D model.
+      diffusivity with that of Post et al. (1989): with the pellet density inferred at 240 C the choice between
+      the two moves the 2-D limit by about as much as the choice between a 1-D and a 2-D model, and the size
+      depends on that density.
     section: D
     status: published
     tier: T1
@@ -6885,7 +6887,7 @@ models:
     description: >
       A large-bubble holdup correlation with no fluid property in it at all,
       tested against a figure of its own paper and against the one it replaced,
-      which overpredicts the large-bubble holdup at every gas density. The level is
+      which overpredicts the large-bubble holdup of that figure whichever of its four gases is assumed. The level is
       right; the gas independence is not supported: at equal, low excess velocity the
       air and argon markers lie on average about a quarter above the helium markers, by two eye
       readings of the marker shapes.
@@ -6961,15 +6963,15 @@ models:
     title: "Wilkinson high-pressure bubble-column gas holdup"
     description: >
       The four-equation correlation that predicts bubble-column gas holdup from
-      fluid properties alone, run end to end. It predicts the total holdup reasonably
-      well, but not how the gas is divided over small and large bubbles. Pressure
+      fluid properties and the gas velocity, run end to end. At atmospheric pressure it predicts the total
+      holdup reasonably well, but not how the gas is divided over small and large bubbles. Pressure
       enters it in one place only, the gas density: at atmospheric densities its
-      transition equation puts the regime change 1.4-1.7 decades too low at air and
-      argon and 6.8 decades too low at helium, which empties the small-bubble
+      transition holdup lies 1.4-1.7 decades below the measured dense-phase voidage for argon and
+      air and 6.8 decades below it for helium, which empties the small-bubble
       population. Separately, the large-bubble holdup is 64 % too high at the measured
       excess velocity, which is the large-bubble rise velocity, eq. 4. The two errors
       largely cancel in the total holdup, which is what the correlation was fitted to:
-      in a 0.10 m column with tetradecane, above 0.1 m/s, the total is on average within 2 %
+      in a 0.10 m column with tetradecane and a sintered glass plate, above 0.1 m/s, the total is on average within 2 %
       for helium, 13 % low for air and 23 % for argon. The transition gap does
       not close with density: in the liquids of the source Reilly's transition closure
       exceeds Wilkinson's at every density, so the two never cross, and above 6.7 kg/m3
@@ -8273,8 +8275,8 @@ models:
       pressure of the leaving gas and compared with the recovery at which that pressure meets the permeate.
       At 450 C, the lowest feed flow and 1 bar behind the membrane, doubling the feed pressure gained more than any better membrane or
       catalyst could have added at the lower pressure. At 5 bar and twice the feed flow little or nothing of
-      this advantage is left in the page's own packed-bed models, fitted to ten runs with several
-      rate and permeation laws; the paper has no reactor model.
+      this advantage is left in the page's own packed-bed models, in which the feed pressure is then doubled to 10 bar.
+      They are fitted to ten runs at 2 to 6 bar with several rate and permeation laws; the paper has no reactor model.
     section: H
     status: published
     page: pages/H1.15-cechetto-ammonia-membrane-reactor/
@@ -9824,8 +9826,9 @@ models:
       (J3.4). The correction lowers the voltage error at 1 A/m2 from
       12.14 <!-- claim: rms_spm_I1_mV --> to 0.0451 <!-- claim: rms_spme_I1_mV --> mV, and the remaining error
       falls with the square of the current at low current (order 2.08 <!-- claim: spme_order_I05_I0125 -->).
-      This holds only while the salt concentration stays close to uniform, which on this
-      cell ends near 5 A/m2; at 10 A/m2 the error is 41 <!-- claim: rms_spme_I10_mV --> mV. The errors the paper
+      The square law holds up to about 1 A/m2, while the salt concentration stays close to
+      uniform. At 5 A/m2 about half of the salt at the current collector is gone, and at
+      10 A/m2 the error is 41 <!-- claim: rms_spme_I10_mV --> mV. The errors the paper
       prints for its own cell fall more slowly, for a reason not known. Model against
       model throughout.
     section: J
@@ -10957,7 +10960,8 @@ models:
       substrate concentration by at most about eps c_A0, with
       eps = C_E0/(c_A0 + K_M) the parameter of Segel and Slemrod (1989), and most in
       the first moments, while the complex forms. To tell rho = 1e4 from 1e-4 with 25
-      samples in 18 min at a resolution of 5e-4 cmol/L, eps must be
+      samples in 18 min from c_A0 = 0.978 cmol/L, with the r_m and K_M given below and a
+      resolution of 5e-4 cmol/L, eps must be
       7.0e-3 <!-- claim: eps_star_comp_CE0_known --> when C_E0 is known and
       5.798e-2 <!-- claim: eps_star_discrimination_with_compensation --> when it is not. The
       seven-point batch table of Rawlings & Ekerdt Exercise 9.15 gives
@@ -11039,9 +11043,10 @@ models:
         native: the reciprocal plot's axes "1/(-r_A) versus 1/C_A", which
         corroborates the second printed defect; and his statement that the method
         that fits C_A versus tau "is direct, is less prone to fiddling, and is more
-        reliable". On the one table the reciprocal construction returns K_M
+        reliable". On the one table the reciprocal construction, with
+        rates between neighbouring samples at their mean concentration, returns K_M
         -46.7 % <!-- claim: lb_KM_bias_vs_nls --> and r_m -34.1 % <!-- claim: lb_rm_bias_vs_nls --> off
-        the page's nonlinear fit; the differencing alone moves K_M by
+        the page's nonlinear fit; these rates alone move K_M by
         14.0 % <!-- claim: lb_KM_bias_finite_difference_only --> upward.
     data:
       tier: 2
@@ -11483,8 +11488,8 @@ models:
       growing polymer particle and through the polymer shell round each catalyst fragment. The page tests the
       paper's criteria and regime maps against its own equations and Table I, computes the temperature rise at
       its typical operating points, and follows a particle whose shells grow at their own rates, the idea of the
-      multigrain model (Yermakov et al. 1970, as cited by the paper). A strongly diffusion-limited particle first
-      loses rate, until its diameter has about doubled; from then on growth raises the rate, as the paper says. At
+      multigrain model (Yermakov et al. 1970, as cited by the paper). In this growth model, with the
+      same porosity in catalyst and product, a strongly diffusion-limited particle first loses rate, until its diameter has about doubled; from then on growth raises the rate, as the paper says. At
       the lowest pore diffusivity of Table I a 60 um propylene slurry particle, with monomer storage and an external
       film, loses 30 % if it starts near 900 g/(g cat h) and 69 % if it starts near 2700, without storage and film
       (starts of 1000 and 4000) 37 and 79 %. The rate falls for about 10 s. The growth balance was derived for the page.

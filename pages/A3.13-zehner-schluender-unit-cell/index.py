@@ -35,7 +35,8 @@
 # which the formula with the contact term of Mou et al. follows to 6.3 % (mean absolute error). So that agreement
 # does not show that the heat takes the paths the formula assumes; the page does not establish what brings the
 # measured beds down to the formula.** It tests one candidate, the rarefied gas in the narrow gap beside the
-# contact, on the six rows of LaNi4.7Al0.3: with the accommodation coefficients of Mou et al. it takes the cell
+# contact, on the six rows of LaNi4.7Al0.3: with accommodation coefficients from Eq. 4 of Mou et al., in which
+# this page takes the formula weight of the alloy as the molar mass, it takes the cell
 # below the measurements and makes it rise too fast with pressure; radiation is not included.
 
 # %%
@@ -557,15 +558,18 @@ def study_gap_rise(mass=M_LANI, n=N_ROWS, last=-1):
     return q
 
 
-def study_sphere(b=1.0, eps_min=1 / 3):
+def study_sphere(b=1.0, eps_min=1 / 3, lateral=True):
     """Cell with shape factor ``b`` in the outer cylinder that gives a sphere the porosity of the bed.
 
     Excess over the formula at the reference porosity, and over the measurement on the rows with porosity
-    above ``eps_min`` (the sphere fits the cylinder only above 1/3)."""
+    above ``eps_min`` (the sphere fits the cylinder only above 1/3). ``c19_sphere_own_strips_k100`` is the
+    excess over the strips through the same sphere cell; ``lateral=False`` forbids sideways conduction in it."""
     def outer(eps):
         return np.sqrt(2 / 3 / (1 - eps))
 
     q = {f"c19_sphere_eq_k{k}": cell(k, b=b, r_out=outer(EPS)) / zs(k) - 1 for k in (100, 1000)}
+    strips = M.strip_integral(100, b, 1 - outer(EPS) ** -4)       # inner cylinder: 1/R_o^2 of the area
+    q["c19_sphere_own_strips_k100"] = cell(100, b=b, r_out=outer(EPS), lateral=lateral) / strips - 1
     excess = np.array([k * cell(k_s / k, eps, n=N_ROWS, b=b, r_out=outer(eps)) / k_m - 1
                        for k, k_s, eps, k_m in zip(k_gas, rows["k_s"], rows["eps"], measured) if eps > eps_min])
     return q | {"c19_sphere_eq_rows_min": excess.min(), "c19_sphere_eq_rows_max": excess.max(),
@@ -665,7 +669,9 @@ say("""**In short, at porosity 0.40 unless said otherwise.**
    follows the same rows with a mean absolute error of <<m:.1%>>.
 4. **So this agreement is no evidence that the heat takes the paths the formula assumes, and the page does
    not establish what makes up the rest of the difference.** A sphere of the same porosity in the cell
-   exceeds the formula by 9.8 % only (ratio 100), so part of the excess depends on the shape of the body (R2).
+   exceeds the formula by 9.8 % only (ratio 100), because it conducts less than the flattened body also when
+   sideways conduction is forbidden. Sideways conduction matters as much for it: the sphere cell exceeds its own
+   strips by 48 % (R2).
    With a local
    gap in the gas correction, a jump length of <<j1:.2%>> of the particle diameter would bring the cell down
    to the formula at a ratio of 1000, and <<j2:.2%>> at 100. For the six rows of LaNi4.7Al0.3 every input is
@@ -674,7 +680,7 @@ say("""**In short, at porosity 0.40 unless said otherwise.**
    sign and is too large there. It also rises too strongly with pressure: for LaNi4.7Al0.3 the cell with the local gap
    rises by <<rn:.3f>> W/m/K in nitrogen (<<pn0:.2f>> to <<pn1:.2f>> MPa) and by <<ra:.3f>> in argon
    (<<pa0:.2f>> to <<pa1:.2f>> MPa), where the measurements rise by <<mn:.3f>> and <<ma:.3f>>. With point contact
-   and the accommodation coefficients of Mou et al. it is therefore not the explanation. The page does not claim a cause.""",
+   and these accommodation coefficients it is therefore not the explanation. The page does not claim a cause.""",
     rn=D["c23_rise_cell_N2"], ra=D["c23_rise_cell_Ar"], mn=D["c23_rise_meas_N2"], ma=D["c23_rise_meas_Ar"],
     pn0=LANI_P["N2"][0], pn1=LANI_P["N2"][1], pa0=LANI_P["Ar"][0], pa1=LANI_P["Ar"][1],
     a=D["c7_ratio_k10"] - 1, b=D["c7_ratio_k100"] - 1, c=D["c7_ratio_k1000"] - 1, lo=D["c10_excess_min"],
@@ -751,10 +757,11 @@ of 100 and <<b:.1%>> at 1000, where the cell with the flattened body lies <<a0:.
 Of the <<tot>> printed rows, <<n>> have a porosity above 1/3. There, with the same recovered gas
 conductivity, the sphere lies from <<lo:.1%>> below to <<hi:.1%>> above the measurement, on average
 <<m:.1%>> above, and above it on <<na>> rows. So the sphere takes away most of the excess over the formula
-and part of the excess over the measurements, not all of it.""", x=1 / B, a=D["c19_sphere_eq_k100"],
+and part of the excess over the measurements, not all of it. It does so because its strips conduct less, not
+because sideways conduction matters less: at a ratio of 100 the sphere cell lies <<s:.1%>> above its own strips.""", x=1 / B, a=D["c19_sphere_eq_k100"],
     b=D["c19_sphere_eq_k1000"], a0=D["c7_ratio_k100"] - 1, b0=D["c7_ratio_k1000"] - 1, tot=len(rows),
     n=D["c19_sphere_eq_rows_n"], lo=-D["c19_sphere_eq_rows_min"], hi=D["c19_sphere_eq_rows_max"],
-    m=D["c19_sphere_eq_rows_mean"], na=D["c19_sphere_eq_rows_above"])
+    s=D["c19_sphere_own_strips_k100"], m=D["c19_sphere_eq_rows_mean"], na=D["c19_sphere_eq_rows_above"])
 
 # %% [markdown]
 # ### R3. Growth with the conductivity ratio
@@ -869,8 +876,8 @@ and the porosity <<e:.2f>> printed for LaNi5. The crossing falls as the
 ratio rises, so for these powders in argon and nitrogen (ratios above <<k:.0f>>) the margin is larger. So in this reading the correction is large enough
 to cancel the excess. Its pressure dependence is too strong, however: for LaNi4.7Al0.3 the cell with the local gap
 rises by <<rn:.3f>> W/m/K in nitrogen (<<pn0:.2f>> to <<pn1:.2f>> MPa) and by <<ra:.3f>> in argon (<<pa0:.2f>> to
-<<pa1:.2f>> MPa), where the measurements rise by <<mn:.3f>> and <<ma:.3f>>. With point contact and M's accommodation
-coefficients it is therefore not the explanation. M's Figs. 4 to 10 would extend the test to its own powders; they
+<<pa1:.2f>> MPa), where the measurements rise by <<mn:.3f>> and <<ma:.3f>>. With point contact and accommodation
+coefficients from M's Eq. 4 with the formula weight it is therefore not the explanation. M's Figs. 4 to 10 would extend the test to its own powders; they
 are not digitised here.""",
     rn=D["c23_rise_cell_N2"], ra=D["c23_rise_cell_Ar"], mn=D["c23_rise_meas_N2"], ma=D["c23_rise_meas_Ar"],
     pn0=LANI_P["N2"][0], pn1=LANI_P["N2"][1], pa0=LANI_P["Ar"][0], pa1=LANI_P["Ar"][1],
@@ -1042,7 +1049,7 @@ for k, low, window in zip((100, 500, 1000), (3, 10, 10), ((6.5e-3, 7.2e-3), (1.7
 values = {f"c7_cell_k{k}": 1e-3 for k in KAPPAS} | {n: 0.01 for n in (
     "c9_mape_T2", "c9_mape_T3", "c10_excess_max", "c10_excess_mean", "c10_ratio_min", "c10_ratio_max",
     "c10_factor_min", "c10_factor_max", "c13_jump_min", "c14_rise_min", "c14_rise_max", "c7_excess_k100",
-    "c9_mape_default", "c15_ms_low", "c15_ms_high", "c19_sphere_eq_k100", "c19_sphere_eq_k1000",
+    "c9_mape_default", "c15_ms_low", "c15_ms_high", "c19_sphere_eq_k100", "c19_sphere_eq_k1000", "c19_sphere_own_strips_k100",
     "c19_sphere_eq_rows_min", "c19_sphere_eq_rows_max", "c19_sphere_eq_rows_mean", "c20_gap_low",
     "c20_gap_high", "c21_err_max", "c21_fitB_min", "c22_he_shift", "c22_he_share",
     "c23_rise_cell_N2", "c23_rise_cell_Ar", "c23_rise_meas_N2", "c23_rise_meas_Ar",
@@ -1066,7 +1073,8 @@ print(f"{len(claims.metrics)} claims; margins of the counts: " + ", ".join(f"{k}
 print("thresholds chosen after the first run: " + ", ".join(n for n, v in bounds.items() if v.get("note") == AFTER))
 # numbers typed in the description, the opening, the Results and Reuse
 for literal, name in (("44.5 %", "c7_excess_k100"), ("21 %", "c10_excess_min"), ("79 %", "c10_excess_max"),
-                      ("39", "c10_rows_above"), ("6.3 %", "c9_mape_all"), ("7.5 %", "c9_mape_default"), ("9.8 %", "c19_sphere_eq_k100")):
+                      ("39", "c10_rows_above"), ("6.3 %", "c9_mape_all"), ("7.5 %", "c9_mape_default"), ("9.8 %", "c19_sphere_eq_k100"),
+                      ("48 %", "c19_sphere_own_strips_k100")):
     claims.says(literal, name)
 
 # %% [markdown]
@@ -1107,6 +1115,7 @@ BREAKS = [
     ("segment resistance where the harmonic mean is measured", lambda: study_face(face_mean="segment")),
     ("a jump length of 1e-4 in the pymrm route only", lambda: study_ladder(jump=1e-4)),
     ("sensitivity: exact B in place of B = 1", lambda: study_sphere(b=B)),
+    ("no sideways conduction in the sphere cell", lambda: study_sphere(lateral=False)),
     ("sensitivity: sphere rows above porosity 0.40 only", lambda: study_sphere(eps_min=0.40)),
     ("sensitivity: HWT 5800 molar mass window 56 to 150 g/mol", lambda: study_mass_range(unknown=(56.0, 150.0))),
     ("sensitivity: HWT 5800 molar mass window 200 to 610 g/mol", lambda: study_mass_range(unknown=(200.0, 610.0))),
@@ -1140,15 +1149,18 @@ print(f"run time (here {time.time() - T_START:.0f} s)")
 # %% [markdown]
 # ## Reuse
 #
-# - **As a correlation**, use `zs_conductivity` from `model.py`. The errors in R4 belong to M's form,
+# - **As a correlation**, use `zs_conductivity` from `model.py`. Its default shape factor is the root of K's
+#   Eq. 9b. `shape_fit(eps)` is K's Eq. 10 with the constant for spheres and lies close to it. For broken particles and for cylinders K prints 1.40 and 2.5 in place of 1.25 in Eq. 10
+#   (p. 7): pass `shape_fit(eps, c=1.40)` or `shape_fit(eps, c=2.5)` as `b`. This page has not tested these two
+#   against data. The errors in R4 belong to M's form,
 #   `zs_conductivity(kappa, eps, shape_fit(eps), DELTA)` with the corrected gas conductivity; the default
 #   call (exact $B$, no contact) has a mean absolute error of 7.5 % on the same rows. K states that the
 #   formula underpredicts above a ratio of $10^3$ (p. 7) and names 2000 on p. 3.
 # - **Do not put the contact fraction into a resolved model as an area** (R5).
 # - **This cell with uniform gas overestimates every measured row used here** (R4, which gives the ranges of
 #   ratio and porosity of those rows; the page does not test the sign beyond them). A small jump length in
-#   the narrow gap (R6) moves the result strongly, and a sphere of the same porosity in the cell (R2) removes
-#   part of the excess over the measurements.
+#   the narrow gap (R6) moves the result strongly, and a sphere of the same porosity in the cell (R2;
+#   possible only above a porosity of 1/3, and it needs its own `r_out`, see `UnitCell`) removes part of the excess over the measurements.
 # - **For another geometry** with an interface that cuts cells, take the two rules of `UnitCell`: put faces on the
 #   interface where the film is thin, and use the series resistance of the segment between cell centres.
 # - Limits: no radiation, no flow, ratios of at least 1, porosity 0.40 for the single numbers.

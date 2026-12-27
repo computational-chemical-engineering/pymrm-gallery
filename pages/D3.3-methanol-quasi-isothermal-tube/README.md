@@ -1,11 +1,12 @@
 # D3.3: Methanol synthesis tube: does a cooled tube beat the best isothermal tube?
 
-**At equal catalyst, a wall-cooled methanol tube with a temperature maximum makes more methanol than the best isothermal
-tube: 4 <!-- claim: r4_more_pct --> % more with the rate law of Graaf et al. (1988), 1 <!-- claim: r5_vbf_more_pct --> % more with that of
-Vanden Bussche and Froment.** This holds at the feed and 9.8 MPa of Vanden Bussche and Froment (1996), the feed entering at the coolant
-temperature, set at its best value; 10 K colder, it falls behind the isothermal tube. Tube, cooling and catalyst load are chosen here.
-The best temperature falling with conversion is textbook knowledge; the page gives the size. Both rate laws are extrapolated: the
-pressure and the hot spot (267 <!-- claim: r3_T_max_C --> and 285 <!-- claim: r5_vbf_T_max_C --> °C) exceed their data (to 245 and 280 °C).
+**At equal catalyst, a wall-cooled methanol tube can make more methanol than the best isothermal tube: 4 <!-- claim: r4_more_pct --> % more
+with the rate law of Graaf et al. (1988), 1 <!-- claim: r5_vbf_more_pct --> % more with that of Vanden Bussche and Froment (page C2.5).**
+This holds for one tube, cooling and catalyst load chosen here, at the feed composition and 9.8 MPa of Vanden Bussche and Froment (1996),
+the feed entering at the coolant temperature, set at its best value for each rate law and cooling. With a third of that cooling, or with the coolant 10 K colder, the
+cooled tube falls behind; 10 K hotter it falls behind with the second rate law. The best temperature falling with conversion is textbook
+knowledge; the page gives the size of the gain. Both rate laws are extrapolated: the pressure and the hot spot
+(267 <!-- claim: r3_T_max_C --> and 285 <!-- claim: r5_vbf_T_max_C --> °C) exceed their data (to 245 and 280 °C).
 
 Vanden Bussche and Froment set two methanol reactors against the usual multibed adiabatic one: multitubular reactors
 "provide quasi isothermal conditions, yielding higher conversions" (p. 729), and in their reversed-flow reactor "the
@@ -42,7 +43,8 @@ the printed interval of one rate constant) beat the isothermal tube, the smalles
 
 - **The rate law sets the size of the gain.** With the 1990 constants of Graaf's group it is 0.0031 <!-- claim: r5_g90_Delta -->, and it exceeds 5e-4
   over NTU 4.1 <!-- claim: r5_g90_NTU_lo --> to 84 <!-- claim: r5_g90_NTU_hi -->. With the CO2-route rate law of page C2.5 it is 0.00075 <!-- claim: r5_vbf_Delta -->, and it exceeds 5e-4 only
-  between NTU 8.0 <!-- claim: r5_vbf_NTU_lo --> and 55 <!-- claim: r5_vbf_NTU_hi -->. With that rate law the hot spot is
+  between NTU 8.0 <!-- claim: r5_vbf_NTU_lo --> and 55 <!-- claim: r5_vbf_NTU_hi -->; with a third of the chosen cooling the tube falls behind
+  (-0.0008 <!-- claim: r5_vbf_Delta_third -->). With that rate law the hot spot is
   285 <!-- claim: r5_vbf_T_max_C --> °C, above the 280 °C and the 51 bar at which its data end (J. Catal. 161, p. 1), so that gain is an
   extrapolation too. Equilibrium, heats, feed and catalyst are the same in all three, the best coolant temperature is not: each rate law
   has its own, and at the best value of the one the tube of the other falls behind its isothermal tube.
@@ -101,3 +103,7 @@ fractions and the check values, each with a provenance sidecar), `meta.yaml`. `a
 - 2026-12-23: called the chosen tube "Lurgi-like". Its tube and cooling are the page's own choices, not a Lurgi design; with
   Graaf's rate law and a feed entering at the coolant temperature that cooling lies close to the best one, and the page does not claim it
   optimal otherwise.
+- 2026-12-27: the opening did not say that the gain needs enough cooling, and named only a colder coolant as a loss. With a third of the
+  chosen cooling the cooled tube falls behind with both rate laws, and with the rate law of page C2.5 also with the coolant 10 K hotter.
+- 2026-12-27: advised to adapt the page by changing its feed and choices. The check values stop the notebook then; a script on `model.py`
+  works. The advice on the coolant window did not say that a window can be too wide.

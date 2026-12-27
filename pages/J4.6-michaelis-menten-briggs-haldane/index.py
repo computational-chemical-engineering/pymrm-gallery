@@ -700,8 +700,10 @@ print("Fit, not test: r_m and K_M were fitted to these same seven points. The "
 # $1/(-r_{\rm A})$ against $1/C_{\rm A}$. The first part of the cell settles which is
 # right from Froment's own eq. (1.5.1-15), by measuring on the fitted constants how
 # far each is from a straight line. The second part runs the exercise's hint on the
-# table, $1/r$ against $1/C_{\rm A}$. The rates by central difference and the
-# unweighted linear least squares are this page's choices.
+# table, $1/r$ against $1/C_{\rm A}$. The exercise does not say how to take the rates. This
+# page takes them between neighbouring samples, at their mean concentration, and uses an
+# unweighted linear least-squares fit. Central differences at the five inner samples are
+# the second choice in the cell.
 
 # %%
 # "How far from a straight line" is a MAXIMUM OVER AN INTERVAL, and it is only
@@ -876,10 +878,15 @@ print(f"    n -> inf     geomspace {M['lineweaver_printed_axes_nonlinearity']:.6
       f"   (closed form)")
 
 
-def lineweaver(tv, yv):
-    """The exercise's hint: central-difference rates, then LS on 1/r vs 1/c."""
-    cm = 0.5*(yv[:-1] + yv[1:])
-    rr = -(yv[1:] - yv[:-1])/(tv[1:] - tv[:-1])
+def lineweaver(tv, yv, inner=False):
+    """Rates from the samples, then the exercise's hint, least squares on 1/r against 1/c.
+
+    The rate between two neighbouring samples is placed at their mean concentration;
+    inner=True takes the central difference at each inner sample instead."""
+    if inner:
+        cm, rr = yv[1:-1], -(yv[2:] - yv[:-2])/(tv[2:] - tv[:-2])
+    else:
+        cm, rr = 0.5*(yv[:-1] + yv[1:]), -(yv[1:] - yv[:-1])/(tv[1:] - tv[:-1])
     A = np.vstack([1/cm, np.ones_like(cm)]).T
     sl, ic = np.linalg.lstsq(A, 1/rr, rcond=None)[0]
     return 1/sl, ic/sl, cm, rr                       # k = 1/slope, K = intercept*k
@@ -890,12 +897,17 @@ k_lbm, K_lbm, _, _ = lineweaver(t_d, s_closed(t_d, cA0, rm_fit, KM_fit))
 M["lb_rm_bias_vs_nls"] = (k_lb/K_lb)/rm_fit - 1
 M["lb_KM_bias_vs_nls"] = (1/K_lb)/KM_fit - 1
 M["lb_KM_bias_finite_difference_only"] = (1/K_lbm)/KM_fit - 1
+k_lbi, K_lbi, _, _ = lineweaver(t_d, c_d, inner=True)
+M["lb_rm_bias_central_inner"] = (k_lbi/K_lbi)/rm_fit - 1
+M["lb_KM_bias_central_inner"] = (1/K_lbi)/KM_fit - 1
 print(f"\nLineweaver on the seven printed points : k = {k_lb:.5f}, K = {K_lb:.5f}")
 print(f"   -> r_m = {k_lb/K_lb:.5f} ({100*M['lb_rm_bias_vs_nls']:+.2f} %), "
       f"K_M = {1/K_lb:.5f} ({100*M['lb_KM_bias_vs_nls']:+.2f} %) vs the direct fit")
 print(f"same construction on the FITTED CURVE sampled at the same seven times : "
       f"K_M = {1/K_lbm:.5f} ({100*M['lb_KM_bias_finite_difference_only']:+.2f} %)")
-print("   so the differencing alone biases K_M UP by 14 %; the rest of the -47 %"
+print(f"central differences at the five inner samples of the table : "
+      f"r_m {100*M['lb_rm_bias_central_inner']:+.2f} %, K_M {100*M['lb_KM_bias_central_inner']:+.2f} %")
+print("   so the rates between neighbouring samples alone bias K_M UP by 14 %; the rest of the -47 %"
       " is the reciprocal transform amplifying the scatter of the last points.")
 print("   This is one table without a known true K_M: the gap is between two "
       "estimates.")
@@ -1317,9 +1329,13 @@ print(f"  (c)/(a) = {M['eps_star_raw_ratio_unlike_statistics']:.2f}  <- the raw 
 # states the condition for route 1 only as words (*"the decomposition of the
 # complex A-E into the product P and the enzyme E is the rate determining step"*).
 # Both are turned into numbers here. At the loading of (c) above, $\varepsilon$ =
-# 5.80e-2, eq. (1.5.1-15) is no longer adequate for the free substrate: on the same 25
-# points, with $r_m$ and $K_M$ refitted, it misses by 16.2 ($\rho$ = 1e4) to 22.5
-# ($\rho$ = 1e-4) times the resolution. In total substrate, $C_{\rm A} + C_{A-E}$, the
+# 5.80e-2, the integral of eq. (1.5.1-15) that starts at $c_{\rm A0}$ no longer fits the free
+# substrate: on the same 25 points, with $r_m$ and $K_M$ refitted, it misses by 16.2
+# ($\rho$ = 1e4) to 22.5 ($\rho$ = 1e-4) times the resolution, because the enzyme binds part of
+# the substrate at once. With the starting concentration refitted too and the point at $t = 0$
+# left out, it misses by at most 0.58 times the resolution, but $K_M$ comes out 1.6 % to 22 %
+# too high. The rate law then fits and its constant is wrong. In total substrate,
+# $C_{\rm A} + C_{A-E}$, with the start fixed at $c_{\rm A0}$, the
 # miss is 8.7 and 0.70 times. With nothing refitted, the largest difference in time at
 # $\rho = 1$ is 88.9 times the resolution in free and 38.8 times in total substrate.
 
@@ -1411,6 +1427,64 @@ print("  with r_m and K_M refitted on the 25 points of the discrimination, RMS o
 for _k, (_r, _tot) in REFIT_CASES.items():
     M[_k] = refit_miss(_r, _tot)
     print(f"    rho = {_r:<6g} {'C_A + C_A-E' if _tot else 'free C_A   '}  {M[_k]:.2f}")
+
+
+def law_fit(rho, CE0, a0, grid, start_free):
+    """Fit the integral of eq. (1.5.1-15) to the free substrate of the full model.
+
+    start_free=True refits the starting concentration too and leaves out t = 0. Returns the
+    RMS miss over the print resolution and the error of the fitted K_M in per cent."""
+    truth = ma(elem(rho, CE0, rm_fit, KM_fit), CE0, grid, a0=a0)
+    use = slice(1, None) if start_free else slice(None)
+    resid = lambda q: (s_closed(grid, np.exp(q[2]) if start_free else a0, *np.exp(q[:2])) - truth)[use]
+    r = least_squares(resid, np.log([rm_fit, KM_fit] + [a0]*start_free),
+                      xtol=1e-13, ftol=1e-13, gtol=1e-13)
+    return (float(f"{np.sqrt(np.mean(r.fun**2))/RES:.3g}"),
+            float(f"{100*(np.exp(r.x[1])/KM_fit - 1):.3g}"))
+
+
+def refit_start(start_free=True):
+    """law_fit at the loading of (c) for rho = 1e4, 1, 1e-4: largest miss, K_M error low and high."""
+    out = np.array([law_fit(r_, _ce, cA0, tt_d, start_free) for r_ in (RHO_HI, 1.0, RHO_LO)])
+    return out[:, 0].max(), out[:, 1].min(), out[:, 1].max()
+
+
+def batch_KM_errors(start_free, eps=1e-2):
+    """K_M error in per cent of law_fit in nine runs, 25 samples to 95 % conversion."""
+    out = {}
+    for x in (0.2, 1.0, 30.0):                       # c_A0/K_M
+        a0 = x*KM_fit
+        grid = np.linspace(0, (0.95*a0 + KM_fit*np.log(20))/rm_fit, 25)
+        for r_ in (1e-2, 1.0, 1e2):
+            out[x, r_] = law_fit(r_, eps*(a0 + KM_fit), a0, grid, start_free)[1]
+    return out
+
+
+def limit_misfit(rhos, eps=0.1):
+    """Misfit over the resolution between a run at rho and the nearer end of [1e-4, 1e4],
+    C_E0 known, r_m and K_M refitted, on the 25 samples of (c)."""
+    return [float(f"{discriminate(eps, r_, RHO_LO if r_ < 1 else RHO_HI, starts=1, CE0_known=True)[0]/RES:.3g}")
+            for r_ in rhos]
+
+
+(M["refit_start_free_miss_max"], M["refit_start_free_KM_low_pct"],
+ M["refit_start_free_KM_high_pct"]) = refit_start()
+print(f"  with the starting concentration refitted too and t = 0 left out, free C_A, rho = 1e4, 1, 1e-4:\n"
+      f"    miss at most {M['refit_start_free_miss_max']:.2f} times the resolution, K_M "
+      f"{M['refit_start_free_KM_low_pct']:.1f} to {M['refit_start_free_KM_high_pct']:.0f} % too high")
+_fix, _free = batch_KM_errors(False), batch_KM_errors(True)
+M["batch_fit_KM_start_fixed_low_pct"] = min(_fix.values())
+M["batch_fit_KM_start_fixed_high_pct"] = max(_fix.values())
+M["batch_fit_KM_start_free_worst_pct"] = max(map(abs, _free.values()))
+print("\nerror of the K_M fitted to an exact batch run at eps = 1e-2, per cent:")
+print("  c_A0/K_M   rho     start fixed at c_A0   start refitted, t = 0 left out")
+for (_x, _r), _v in _fix.items():
+    print(f"  {_x:<8g} {_r:<8g} {_v:+10.1f} {_free[_x, _r]:+22.1f}")
+_near, _far = limit_misfit((0.1, 10.0)), limit_misfit((1e-2, 1e2))
+M["rho_limit_misfit_0p1_and_10_min"], M["rho_limit_misfit_0p01_and_100_max"] = min(_near), max(_far)
+print("\nmisfit at eps = 0.1 to the nearer end of the rho range, over the resolution, C_E0 known:")
+print(f"  rho = 0.1: {_near[0]:.2f}, rho = 10: {_near[1]:.2f}; rho = 0.01: {_far[0]:.2f}, "
+      f"rho = 100: {_far[1]:.2f} (below 1: the run gives only a bound)")
 
 # which group? fix C_E0/c_A0 and sweep K_M over three decades
 def qssa_group(KMs=(0.05, 0.5, 5.0, 50.0), ratio=1e-3, route="BH", rho=1.0):
@@ -1871,6 +1945,7 @@ def fit_metrics(y):
     nulls = {kind: null_fit(kind, t_d, y)[0] for kind in ("zero", "first", "second")}
     k_l, K_l, _, _ = lineweaver(t_d, y)
     k_m, K_m, _, _ = lineweaver(t_d, s_closed(t_d, y[0], k/K, 1/K))
+    k_i, K_i, _, _ = lineweaver(t_d, y, inner=True)
     k_p, n_p, rms_p = power_fit(t_d, y)
     return {
         "mm_fit_k_per_min": k, "mm_fit_K_L_per_cmol": K,
@@ -1892,6 +1967,8 @@ def fit_metrics(y):
         "lb_rm_bias_vs_nls": (k_l/K_l)/(k/K) - 1,
         "lb_KM_bias_vs_nls": (1/K_l)/(1/K) - 1,
         "lb_KM_bias_finite_difference_only": (1/K_m)*K - 1,
+        "lb_rm_bias_central_inner": (k_i/K_i)/(k/K) - 1,
+        "lb_KM_bias_central_inner": (1/K_i)/(1/K) - 1,
     }
 
 
@@ -1975,6 +2052,8 @@ claims.value("lb_rm_bias_vs_nls", M["lb_rm_bias_vs_nls"], rtol=1e-5)
 claims.value("lb_KM_bias_vs_nls", M["lb_KM_bias_vs_nls"], rtol=1e-5)
 claims.value("lb_KM_bias_finite_difference_only", M["lb_KM_bias_finite_difference_only"],
              rtol=1e-4)
+claims.value("lb_rm_bias_central_inner", M["lb_rm_bias_central_inner"], rtol=1e-4)
+claims.value("lb_KM_bias_central_inner", M["lb_KM_bias_central_inner"], rtol=1e-4)
 
 # -- straightness of the printed Lineweaver axes (closed form)
 claims.value("lineweaver_printed_axes_nonlinearity_minimax",
@@ -2002,7 +2081,11 @@ for _k in ("rho_spread_induction_over_eps", "rho_spread_induction_peak_min",
            "rho_spread_peak_min_at_discrimination", "rho_spread_half_left_min_at_discrimination",
            "eps_star_comp_reversed", "eps_star_comp_CE0_known",
            "eps_star_comp_CE0_known_reversed", "eps_star_compensation_penalty_CE0_known",
-           *REFIT_CASES, "qssa_group_spread_CE0_over_cA0_plus_KM_rho100",
+           *REFIT_CASES, "refit_start_free_miss_max", "refit_start_free_KM_low_pct",
+           "refit_start_free_KM_high_pct", "batch_fit_KM_start_fixed_low_pct",
+           "batch_fit_KM_start_fixed_high_pct", "batch_fit_KM_start_free_worst_pct",
+           "rho_limit_misfit_0p1_and_10_min", "rho_limit_misfit_0p01_and_100_max",
+           "qssa_group_spread_CE0_over_cA0_plus_KM_rho100",
            "qssa_error_over_eps_cA0_min", "rho_spread_over_eps_cA0_min"):
     claims.value(_k, M[_k])
 claims.bound("qssa_error_over_eps_cA0_max", M["qssa_error_over_eps_cA0_max"], max=1.0,
@@ -2148,6 +2231,17 @@ ROWS = [
         "eps_star_comp_reversed": lambda: eps_star_comp()}),
     ("r_m and K_M held instead of refitted", {
         k: (lambda a=a: refit_miss(*a, refit=False)) for k, a in REFIT_CASES.items()}),
+    ("start of the batch run fixed at c_A0 instead of refitted", {
+        "refit_start_free_miss_max": lambda: refit_start(False)[0],
+        "refit_start_free_KM_low_pct": lambda: refit_start(False)[1],
+        "refit_start_free_KM_high_pct": lambda: refit_start(False)[2],
+        "batch_fit_KM_start_free_worst_pct": lambda: max(batch_KM_errors(False).values())}),
+    ("start of the batch run refitted instead of fixed at c_A0", {
+        "batch_fit_KM_start_fixed_low_pct": lambda: min(batch_KM_errors(True).values()),
+        "batch_fit_KM_start_fixed_high_pct": lambda: max(batch_KM_errors(True).values())}),
+    ("misfit to the end of the rho range read at eps = 0.05", {
+        "rho_limit_misfit_0p1_and_10_min": lambda: min(limit_misfit((0.1, 10.0), eps=0.05)),
+        "rho_limit_misfit_0p01_and_100_max": lambda: max(limit_misfit((1e-2, 1e2), eps=0.05))}),
     ("c_A0 dropped from the bound eps c_A0", {
         "qssa_error_over_eps_cA0_max": lambda: change_over_bound(with_cA0=False)[1],
         "rho_spread_over_eps_cA0_max":
@@ -2313,6 +2407,16 @@ SAYS = {
     "lb_KM_bias_vs_nls": ["-0.4673", "-46.7 %"],
     "lb_rm_bias_vs_nls": ["-0.3406", "-34.1 %"],
     "lb_KM_bias_finite_difference_only": ["0.1402", "14.0 %"],
+    "lb_rm_bias_central_inner": ["-15.7 %"],
+    "lb_KM_bias_central_inner": ["-26.4 %"],
+    "refit_start_free_miss_max": ["0.58"],
+    "refit_start_free_KM_low_pct": ["1.6"],
+    "refit_start_free_KM_high_pct": ["22"],
+    "batch_fit_KM_start_fixed_low_pct": ["5"],
+    "batch_fit_KM_start_fixed_high_pct": ["47"],
+    "batch_fit_KM_start_free_worst_pct": ["8"],
+    "rho_limit_misfit_0p1_and_10_min": ["2.19"],
+    "rho_limit_misfit_0p01_and_100_max": ["0.31"],
     "qssa_group_spread_CE0_over_cA0": ["94.9", "95.0"],
     "qssa_group_spread_CE0_over_cA0_plus_KM": ["1.91"],
     "qssa_error_over_eps_KM_0p05": ["0.9541"],
@@ -2376,8 +2480,9 @@ claims.report();   # the semicolon keeps the notebook from echoing the payload
 #   $C_{\rm E}^0/c_{\rm A0}$ and $\rho = 1$, and of $\varepsilon\,c_{\rm A0}$ as a
 #   bound on the error in $C_{\rm A}$ over a fixed set of cases;
 # - the enzyme loading a discriminating batch run needs, with $C_{\rm E}^0$ known
-#   and unknown, and the finding that at the larger of the two the Michaelis-Menten
-#   form no longer fits the free substrate.
+#   and unknown, and the finding that at the larger of the two the integral of the rate
+#   law from $c_{\rm A0}$ no longer fits the free substrate, and that a refitted start
+#   makes it fit with a $K_M$ that is too high.
 #
 # **Two printed defects reported, neither repaired**, both settled from the book's
 # own equations rather than from outside knowledge.
@@ -2386,21 +2491,38 @@ claims.report();   # the semicolon keeps the notebook from echoing the payload
 # ## Reuse
 #
 # **If you have rate-versus-substrate data and want $K_M$:** fit
-# eq. (1.5.1-15) - or, for a batch run, its integral - directly, and report
-# $(r_m, K_M)$. Do **not** report $k_{-1}/k_1$ or $(k_{-1}+k_2)/k_1$ as though
+# eq. (1.5.1-15) directly, and report $(r_m, K_M)$. **For a batch run** with samples of the free
+# substrate fit its integral, with the starting concentration as a third constant and without the sample at $t = 0$,
+# because the enzyme binds part of the substrate at once. On nine exact runs at
+# $\varepsilon = 0.01$ ($c_{\rm A0}$ of 0.2 to 30 $K_M$, $\rho$ of 0.01 to 100, 25 samples to 95 %
+# conversion) a start fixed at $c_{\rm A0}$ gave a $K_M$ 5 % to 47 % too high, and a refitted
+# start gave it within 8 %. For samples of the total substrate, free plus bound, the same fit
+# with a refitted start works too. At a larger $\varepsilon$ the $K_M$ comes out too high also with a
+# refitted start (Results, section 5): fit the mass-action model there. The fit of the seven-point
+# table on this page keeps the start at the first point. The product must not inhibit: with competitive inhibition by the
+# product, with an inhibition constant above $K_M$, the integral has the same form, so the fit
+# is just as good and $K_M$ is wrong. A run at another $c_{\rm A0}$ then gives another $K_M$.
+#
+# Do **not** report $k_{-1}/k_1$ or $(k_{-1}+k_2)/k_1$ as though
 # your data distinguished them. They do not, and this is exact, not approximate. If
 # you need the elementary constants, use transient experimentation, or a batch run
 # at $\varepsilon = C_{\rm E}^0/(c_{\rm A0}+K_M)$ of order 0.1 with a known
-# $C_{\rm E}^0$; if $C_{\rm E}^0$ is not known, take samples inside the induction time
-# $1/[k_1(c_{\rm A0}+K_M)]$ too. Fit the mass-action model. With neither, such a run may
-# give no more than a bound on $k_2/k_{-1}$. `s_closed` overflows when $c_{\rm A0}/K_M$ exceeds about 700.
+# $C_{\rm E}^0$, and fit the mass-action model. Such a run gives $k_2/k_{-1}$ only when the two
+# constants are not far apart and $c_{\rm A0}$ is not small against $K_M$. For $\varepsilon = 0.1$, $c_{\rm A0}$ = 0.978 cmol/L (twice $K_M$) and
+# 25 samples of the free substrate, a ratio of 0.1 or 10 lies at least 2.19 times the resolution of $5\times10^{-4}$ cmol/L
+# from the ends of the range, 1e-4 and 1e4, and a ratio of 0.01 or 100 at most 0.31 times: there
+# you get only a bound. Samples taken while the complex forms help when the
+# ratio is small; at a ratio of 100 you still get only a bound. You need them when
+# $C_{\rm E}^0$ is not known. The time constant is $1/[k_1(c_{\rm A0}+K_M)]$, at most
+# $C_{\rm E}^0 K_M/[r_m(c_{\rm A0}+K_M)]$. `s_closed` overflows when $c_{\rm A0}/K_M$ exceeds about 700.
 #
 # **If you are linearising:** the abscissa is $1/C_{\rm A}$, and even then
-# consider not doing it. On the one table here the reciprocal plot, with rates by
-# central difference and equal weights, returns $K_M$ **47 % lower** and $r_m$
-# **34 % lower** than the direct fit of the same seven points. The
-# central-difference rates alone move $K_M$ up by 14 %; the rest comes from the
-# reciprocals, which weight the smallest concentrations most.
+# consider not doing it. On the one table here the reciprocal plot, with each rate taken
+# between two neighbouring samples at their mean concentration, and equal weights, returns
+# $K_M$ **47 % lower** and $r_m$ **34 % lower** than the direct fit of the same seven points.
+# These rates alone move $K_M$ up by 14 %; the rest comes from the
+# reciprocals, which weight the smallest concentrations most. Central differences at the five
+# inner samples give 26 % and 16 % lower.
 #
 # **If you are checking whether the quasi-steady state is safe:** compute
 # $\varepsilon = C_{\rm E}^0/(c_{\rm A0}+K_M)$, the parameter of Segel and Slemrod,
@@ -2428,8 +2550,8 @@ claims.report();   # the semicolon keeps the notebook from echoing the payload
 # is $\phi = R_p\sqrt{r_m/(D_e c_s)}$, with $R_p$ the pellet radius. The page on the immobilised enzyme particle, `J4.7`, is planned and not built.
 #
 # **What NOT to reuse.** The seven-point table is an exercise dataset whose
-# provenance the source book does not state. It is used here because the gallery
-# is mostly tier-6 for want of any measurement at all, and because what the page
+# provenance the source book does not state. It is used here because the source
+# section prints no numbers, and because what the page
 # concludes about the rate law does not depend on it - the degeneracy, the $\varepsilon$ scaling and
 # the two printed defects are all properties of the printed equations. Do not
 # cite these numbers as a measured $K_M$ for any enzyme; no enzyme is named.

@@ -36,7 +36,7 @@
 # catalyst could have: from 3 to 6 bar the measured recovery rose by 13.8 points,
 # while at 3 bar it was only 4.7 points below that limit. This is arithmetic on the printed measurements; the paper
 # has no reactor model. At 5 bar and twice the feed flow little or nothing of this advantage is left: in this
-# page's fitted reactor models twice the feed pressure then gains about as much as twice the membrane and catalyst.**
+# page's reactor models, fitted to runs at 2 to 6 bar, doubling the feed pressure to 10 bar then gains about as much as twice the membrane and catalyst.**
 #
 # The other doubling measured with 1 bar behind the membrane, 2 to 4 bar, gained 36.8 points where 16.9 were open. A third, 1 to 2 bar
 # under vacuum (Fig. 7), gained only a few points; it cannot be set against its limit, because the permeate pressure is not printed.
@@ -581,7 +581,7 @@ say("**At 1.0 L_N/min the advantage of half the permeate pressure is gone.** <<n
     "The ranges are the spread of this list of closures, not bounds.",
     n=len(DESCRIBE), cut=M.RMS_CUT, a=down(min(M06)), b=up(max(M10), 2), c=min(M10), h0=down(min(H10)), h1=up(max(H10)), d0=down(min(D10)), d1=up(max(D10)), g=B["gain_flow"],
     k=len(_pos), kn="; ".join(_pos) or "none")
-say("Doubling the feed pressure instead of halving the permeate pressure is worth <<p0:+.1f>> to <<p1:+.1f>> points against twice the reactor at 1.0 L_N/min and <<p2:.1f>> to <<p3:.1f>> at 0.6. "
+say("Doubling the feed pressure to 10 bar, above the 6 bar of the runs, instead of halving the permeate pressure is worth <<p0:+.1f>> to <<p1:+.1f>> points against twice the reactor at 1.0 L_N/min and <<p2:.1f>> to <<p3:.1f>> at 0.6. "
     "These are margins at the printed recoveries. With the recovery at 1.0 L_N/min <<s1:.1f>> or <<s2:.1f>> points higher, the largest margin of half the permeate pressure over twice the reactor "
     "becomes <<h1:.1f>> or <<h2:.1f>> points, above the CHOSEN 1 point. The closures with a positive margin then number <<m1:d>> and <<m2:d>> of <<n:d>>. "
     "Twice the feed pressure is more sensitive: with the recovery <<s1:.1f>> or <<s2:.1f>> points higher it gains <<a0:+.2f>> to <<a1:+.2f>> or <<b0:+.2f>> to <<b1:+.2f>> points more than twice the reactor, "
@@ -1071,14 +1071,24 @@ for text, name in (("13.8", "gain_3to6"), ("4.7", "room_T3_P3"), ("36.8", "gain_
 # ## Reuse
 #
 # - **Compute the room before changing the hardware.** `ceiling(P, p_perm)` minus the measured recovery is all that a membrane or a catalyst can still add, for pure ammonia and a permeate of
-#   pure hydrogen without sweep. If it is smaller than the gain you need, change the pressure ratio.
-#   That has a price, which the paper names (p. 6): from 3 to 6 bar the impurity of the recovered hydrogen rose from 110 to
-#   200 ppm (Table 3), and vacuum also lowers the purity and "makes the system more complex".
+#   pure hydrogen without sweep. Take the recovery per hydrogen fed as ammonia, not per hydrogen produced, and give both pressures as
+#   absolute pressures. If the room is smaller than the gain you need, change the pressure ratio.
+#   That has a price, which the paper names (p. 6). From 3 to 6 bar, with 1 bar behind the membrane, the impurity of the recovered
+#   hydrogen rose from 110 to 200 ppm (Table 3). At the same feed pressure vacuum lowers the purity too, and it "makes the system more
+#   complex". But vacuum allows a lower feed pressure (p. 6): at 1 bar with vacuum the recovery was 94.8 % (p. 7) with about 50 ppm
+#   impurity (Figs. 7 and 8, DIGITISED), against 92.4 % with 200 ppm at 6 bar without vacuum (Table 3), both at 450 °C and 0.5 L_N/min.
 # - **Know where the ceiling ends.** It falls to zero at $p_p/P$ = 3/4, the hydrogen fraction of cracked ammonia; above that no hydrogen can be recovered. The next cell runs the formula and the
 #   reactor up to that edge.
 # - **Do not take `Pi`, `kc` or `k` from this page.** Fit them to your own runs, with more than one rate law, and include runs
 #   well below their ceiling: near it wrong constants fit as well. `fit` assumes a permeate at 1 bar and the membrane of
-#   this paper: for other runs pass `pp` (bar) and `area` (your membrane area over 83.57 cm²). With a finite rate pass also
+#   this paper: for other runs pass `pp` (bar) and `area` (your membrane area over 83.57 cm²).
+#   That is enough with complete decomposition in plug flow. With a finite rate the place of the membrane in the bed counts too, and the page
+#   has it from 5 to 24 cm in a bed of 28 cm. For another place scale all lengths so that the bed is 28 cm, set `M.W_CAT` to
+#   your catalyst mass (kg, not scaled), use `rx = M.Reactor(l_mem=..., l_pre=...)` (m; the scaled membrane length and the scaled bed
+#   before it), and take `area` as your membrane area over that of a tube of 1.4 cm and the scaled length `l_mem`. With bed before the
+#   membrane, the code stops with an error when the membrane ends at the end of the bed or is longer than 23 cm on that scale. Then
+#   calculate with a bed 1.5 times as long and 1.5 times the catalyst mass: in plug flow the bed behind the membrane does not change
+#   the recovery. With a finite rate pass also
 #   `free=("Pi", "kc", "k")` and a start for `k` from `rate_constant` (pass it the `X`, `P` and `q` of your own bed without membrane); otherwise `k` is held. `calibrate`, `levers`,
 #   `lever_table` and `left_out` keep the permeate at 1 bar: for another one compare the remedies with
 #   `rx.recovery_pt(cl, P, q, pp=..., area=..., cat=...)`. For another temperature give `Closure` its `K`; the catalyst mass

@@ -17,7 +17,7 @@
 # %% [markdown]
 # ---
 # title: "The Danckwerts boundary conditions, and Wehner & Wilhelm's proof of them"
-# description: "Two conditions close the axial-dispersion reactor: a flux balance at the inlet that makes the concentration jump, and a zero gradient at the outlet. Both against the closed form, both broken on purpose, and the naive inlet's error in the outlet concentration, set in a long bed by kD/u^2 and not by the bed length, measured across four decades of Peclet number."
+# description: "Two conditions close the axial-dispersion reactor: a flux balance at the inlet, which puts the concentration just inside the bed below that of the feed, and a zero gradient at the outlet. Both against the closed form, both broken on purpose, and the naive inlet's error in the outlet concentration, set in a long bed by kD/u^2 and not by the bed length, measured across four decades of Peclet number."
 # categories: [sec:A, struct:S4, tier:T0, data:tier6, phase:liquid]
 # date: 2026-08-02
 # ---
@@ -1754,8 +1754,9 @@ print("rows that do not fail their claim: " + (", ".join(f"{n} -> {m}" for n, m 
 #    reactor"*. Check 5 turns that into a curve at $R = 2$, from a large error in
 #    $f$ at $\mathrm{Pe} = 0.1$ to a small one by $\mathrm{Pe} = 200$, and complete
 #    loss of conversion as $\mathrm{Pe}\to0$. At a given $\mathrm{Pe}$ the error
-#    grows with $R$, and lengthening the bed does not remove it. Both papers had the
-#    algebra; neither plotted it.
+#    grows with $R$, and lengthening the bed does not remove it. Wehner & Wilhelm
+#    print that the two solutions differ by the factor $f(0)$ of their eq. (22) (p. 90);
+#    neither paper plots the error.
 # 2. **The outward-normal trap is asymmetric, and the safe-looking end is the
 #    dangerous one.** At the inlet a flipped sign is a large error. At the outlet
 #    it is *undetectable by any test whatsoever*: with $b = d = 0$ the assembled
@@ -1810,13 +1811,22 @@ print(f"  3. a 200-cell upwind grid at Pe = 200 runs at Pe_eff = "
 # %% [markdown]
 # ## Reuse
 #
-# **Copy `ClosedVessel` from `model.py` for a steady `S4` model.** In a transient
+# **Copy `ClosedVessel` from `model.py` for a steady model with convection, axial
+# dispersion, one species and a first-order reaction.** For another rate law set `R = 0`,
+# and in `_solve` add the rate to the residual `g` and its derivative to the Jacobian,
+# both zero for `c < 0`. Without that limit a saturation rate `V*c/(K + c)` can converge
+# to a negative concentration, and no error is raised. Only `solve` with a limiter uses
+# the added rate; `limiter=None` and `solve_deferred` do not.
+# In a transient
 # (tracer, start-up, breakthrough) the pair holds only when the pipes before and
 # after the bed do not disperse: Wehner & Wilhelm's Appendix (p. 93) says the zero
 # outlet gradient *"is valid only for $\mathrm{Pe}_c = \infty$ in the non-steady
 # state, but for all values of $\mathrm{Pe}_c$ in the steady state"*. With dispersing
 # pipes, model the three sections, as `ThreeSection` does at steady state, and add the
-# accumulation term. The two `bc` dicts are the reusable part, and the comment above
+# accumulation term. Keep the end sections at the default length of 30 decay lengths:
+# only at steady state may the after section be cut short. Start a feed step at the bed
+# entrance, as the initial state (`c = 1` for `z < 0`): from the upstream end it first has
+# to travel through the fore section. The two `bc` dicts are the reusable part, and the comment above
 # each one is the point:
 #
 # ```python
@@ -1837,8 +1847,13 @@ print(f"  3. a 200-cell upwind grid at Pe = 200 runs at Pe_eff = "
 # axis; the shape convention is `(n_z, n_c)`, spatial axis first.
 #
 # **With a variable velocity** (gas contraction, temperature change) discretise
-# $\mathrm{d}(uc)/\mathrm{d}z$ as the divergence of the flux, and set $a = D/u$
-# using the *inlet* velocity. [`F2.3`](../F2.3-slurry-bubble-column-ft/) writes a
+# $\mathrm{d}(uc)/\mathrm{d}z$ as the divergence of the flux, and write the
+# inlet as a balance of fluxes, `{"a": D, "b": u0, "d": u_feed * c_star}`, with `u0` the
+# velocity on the first face. When `u0` equals the feed velocity this is $a = D/u$ as
+# above. It does for a gas that contracts at constant temperature and pressure, with equal
+# dispersion coefficients. With a temperature change it does not in general, and `u0`
+# follows from the solution: with axial dispersion of heat, for example, the temperature
+# just inside the bed already differs from that of the feed. [`F2.3`](../F2.3-slurry-bubble-column-ft/) writes a
 # contracting gas as a molar flux, but in plug flow: without axial dispersion its
 # inlet is a prescribed value, not this condition.
 #
@@ -1856,8 +1871,10 @@ print(f"  3. a 200-cell upwind grid at Pe = 200 runs at Pe_eff = "
 #   it costs is an **order**: first instead of second at the jump, so the penalty grows in proportion to $n$. The page
 #   measures both rates; do not copy a single "$N\times$ worse" figure out of it.
 #   Where the cells on the two sides of the jump differ in width, weight the
-#   harmonic mean by the half-cell distances (pitfall P2); `ThreeSection` keeps
-#   them equal.
+#   harmonic mean by the half-cell distances (pitfall P2). `ThreeSection` does
+#   not: its mean is unweighted. With `stretch=False` the two widths are equal. On its
+#   default stretched grid the outer cell is somewhat narrower. At steady state this
+#   changes the error in the fore section and leaves the bed as it is.
 # - On a single field write the shape as `(n, 1)`, never `(n,)`. It matters for
 #   `NumJac` (a dense Jacobian otherwise) and it is the house layout anyway.
 # - Solve steady TVD with `ConvFluxTVD` and `newton(..., damping="monotone")`,
@@ -1867,8 +1884,11 @@ print(f"  3. a 200-cell upwind grid at Pe = 200 runs at Pe_eff = "
 #
 # **Related pages.** [`A2.3`](../A2.3-taylor-aris-dispersion/) computes the $D$
 # that these conditions then close. `A2.4` (tanks-in-series) is the other classical
-# way to represent the same non-ideality; `D1.2` and `A2.5`/`A2.6` supply
-# $\mathrm{Pe}_{\mathrm{ax}}$ correlations for real packings.
+# way to represent the same non-ideality. [`A2.5`](../A2.5-edwards-richardson-dispersion/) and
+# [`A2.6`](../A2.6-gunn-dispersion-correlations/) give correlations for the axial
+# dispersion in packed beds. Their Péclet number is on the particle diameter $d$; the one
+# of this page is $L/d$ times larger. [`D1.1`](../D1.1-froment-fixed-bed-ladder/) (rung 2,
+# `D1.2`) uses the two conditions in a fixed-bed reactor.
 #
 # **Cite the sources, not this page:**
 #

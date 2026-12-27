@@ -212,8 +212,8 @@ it and none is invented.
   46 <!-- claim: production_grid_over_step_err_min -->.
 - 2026-10-31: gave the grid order as 2.07, from errors against the finest grid
   taken as exact. From successive differences of three levels it is 2.00 (1.997
-  to 1.999); the grid error at 400 cells is 1.12e-5
-  <!-- claim: space_err_n400 -->, not 1.05e-5.
+  to 1.999); the grid error at 400 cells is 1.12e-5 <!-- claim: space_err_n400 -->,
+  not 1.05e-5.
 - 2026-10-31: called the 1.3e-12 gap between Froment's Eq. 6.4.2-8 and the
   quadrature of his Eq. 6.4.2-4 pure round-off. It was the default tolerance of
   `scipy.integrate.quad`; at relative tolerances of 1e-10 and 1e-13 the gap is

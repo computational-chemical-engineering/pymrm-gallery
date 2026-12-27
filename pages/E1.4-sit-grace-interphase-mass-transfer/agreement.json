@@ -294,6 +294,11 @@
       "value": 1.3836419096045378,
       "rtol": 1e-06
     },
+    "r2_ED1_per_max_pct": {
+      "kind": "value",
+      "value": 8.788311151524526,
+      "rtol": 1e-06
+    },
     "r2_ET1_per_text_min": {
       "kind": "value",
       "value": 0.5574138545756133,
@@ -1045,6 +1050,24 @@
     ],
     "r6_factor": [
       "1.8"
+    ],
+    "r2_pred160_min": [
+      "17"
+    ],
+    "r2_pred160_max": [
+      "25"
+    ],
+    "r2_ED1_per_max_pct": [
+      "8.8"
+    ],
+    "r3_kT_over_iso": [
+      "1.05"
+    ],
+    "r3_K1_over_iso_min": [
+      "1.28"
+    ],
+    "r3_K1_over_iso_max": [
+      "1.35"
     ]
   },
   "breaks": {
@@ -1295,6 +1318,13 @@
       "bubble radius in place of D_B in the penetration term",
       "enhancement on the whole coefficient",
       "enhancement on the diffusive term",
+      "eqn (1) for Pereira's 3-d row",
+      "Table 2 93 um overall_pct_inc 3-8 read 13-18"
+    ],
+    "r2_ED1_per_max_pct": [
+      "Davidson throughflow in place of Murray's (2 U_mf/pi, 3 U_mf/4)",
+      "eps_mf outside the root (effective diffusivity eps D_G)",
+      "bubble radius in place of D_B in the penetration term",
       "eqn (1) for Pereira's 3-d row",
       "Table 2 93 um overall_pct_inc 3-8 read 13-18"
     ],

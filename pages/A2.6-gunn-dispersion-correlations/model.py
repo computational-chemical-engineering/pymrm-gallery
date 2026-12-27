@@ -125,7 +125,8 @@ def D_over_Ud(Re, Sc, G, eps, shape="spheres", p=None, alpha1=ALPHA1,
     Returns
     -------
     numpy.ndarray
-        ``D / (U d)``; the axial Peclet group is its reciprocal.
+        ``D / (U d)``, with ``U`` the interstitial velocity; the axial Peclet group is
+        its reciprocal.
     """
     Re, Sc = np.asarray(Re, float), np.asarray(Sc, float)
     tau = G[SHAPES[shape][1]]
@@ -198,7 +199,7 @@ def Pe_f(Re, G, shape="spheres"):
     Parameters
     ----------
     Re : float or numpy.ndarray
-        Reynolds number.
+        Reynolds number on the superficial velocity, ``d U_0 rho / mu``.
     G : dict
         Printed constants.
     shape : str, optional
@@ -219,7 +220,7 @@ def Pe_radial(Re, Sc, G, eps, shape="spheres"):
     Parameters
     ----------
     Re, Sc : float or numpy.ndarray
-        Reynolds and Schmidt numbers.
+        Reynolds number (superficial) and Schmidt number.
     G : dict
         Printed constants.
     eps : float
@@ -230,7 +231,7 @@ def Pe_radial(Re, Sc, G, eps, shape="spheres"):
     Returns
     -------
     numpy.ndarray
-        Radial Peclet group ``U d / D_R``.
+        Radial Peclet group ``U d / D_R``, with ``U`` the interstitial velocity.
     """
     tau = G[SHAPES[shape][4]]
     Re, Sc = np.asarray(Re, float), np.asarray(Sc, float)
@@ -250,7 +251,7 @@ class Bed:
     D, D_R : float
         Axial and radial dispersion coefficients.
     k : float
-        First-order rate constant.
+        First-order rate constant per volume of fluid.
     U : float, optional
         Area-mean interstitial velocity.
     d : float, optional

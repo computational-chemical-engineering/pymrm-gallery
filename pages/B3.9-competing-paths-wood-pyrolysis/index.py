@@ -17,7 +17,7 @@
 # %% [markdown]
 # ---
 # title: "Competing char, tar and gas paths in wood pyrolysis (Shafizadeh-Chin and Bradbury schemes, Di Blasi's review)"
-# description: "Di Blasi's review judges the one-component kinetic sets of its Table 1 by their predicted char yields against temperature: only two appear suitable, in principle, for fast pyrolysis. A heat-up to the fast-pyrolysis temperature that stays at or below it, marched with pymrm, cannot take the char below the isothermal value at that temperature when the char path has the lowest activation energy; the page finds the heating rate each of the two sets needs, what the printed precision allows, and what the Table 2 activation step changes."
+# description: "Di Blasi's review judges the one-component kinetic sets of its Table 1 by their predicted char yields against temperature: only two appear suitable, in principle, for fast pyrolysis. A heat-up that stays at or below the fast-pyrolysis temperature and is held there until all the wood has reacted, marched with pymrm, cannot take the char below the isothermal value at that temperature when the char path has the lowest activation energy; the page finds the heating rate each of the two sets needs, what the printed precision allows, and what the Table 2 activation step changes."
 # categories: [sec:B, struct:S1, tier:T1, data:tier2, phase:gas-solid]
 # date: 2026-12-09
 # ---
@@ -26,7 +26,7 @@
 #
 # **Catalog ID:** `B3.9` · **Structures:** `S1` (batch initial-value problem in time, one uniform temperature) · **Tier:** T1
 #
-# **Slow heating adds char: the two sets of rate constants that Di Blasi's review of wood pyrolysis (2008) finds suitable, in principle, for fast pyrolysis predict char below the threshold of 15 % only above heating rates of about 1.7 K/s (Ref. 99 of the review) and 6.2 K/s (Ref. 97; 2 to 17 K/s by the rounding of its constants).** This holds for one uniform temperature rising linearly from 300 to 770 K, then constant. Real particles differ: a particle model in the review with the constants of Ref. 99 gives "11-13%" to "15-17%" char for "1-2 mm" sizes (p. 76). The three other three-path sets give char above the threshold of 15 % at every rate tested. No set is compared with measurements.
+# **Slow heating adds char: the two sets of rate constants that Di Blasi's review of wood pyrolysis (2008) finds suitable, in principle, for fast pyrolysis predict char below the threshold of 15 % only above heating rates of about 1.7 K/s (Ref. 99 of the review; 0.7 to 4 K/s by the rounding of its constants) and 6.2 K/s (Ref. 97; 2 to 17 K/s).** This holds for one uniform temperature rising linearly from 300 to 770 K, then constant until all the wood has reacted. Real particles differ: a particle model in the review with the constants of Ref. 99 gives "11-13%" to "15-17%" char for "1-2 mm" sizes (p. 76). The three other three-path sets give char above the threshold of 15 % at every rate tested. No set is compared with measurements.
 #
 # In the one-component scheme Di Blasi's review attributes to Shafizadeh and Chin (Fig. 1, p. 51), dry wood decomposes along three parallel first-order paths to char, tar
 # (liquids) and gas. Table 1 (p. 52) prints the kinetic constants of five such three-path sets; Di Blasi compares char yields "under kinetic conditions" (Fig. 3: four of these sets and the global-only [64] and [98]; [95] is discussed in the text only) and concludes (pp. 54 and 64) that only the sets of
@@ -122,7 +122,7 @@ def say(text, **v):
 # $$Y_i(\infty) = \int_{T_0}^{T_F} \frac{k_i}{\beta}\, e^{-I(T)/\beta}\, dT + s_i(T_F)\, e^{-I(T_F)/\beta}.$$
 #
 # **Conversion-weighted average** (exact, M4): $dY_C = s_C(T(t))\,dX$ with conversion $X = 1 - Y$, so the char yield is the average of $s_C$ over the temperatures at which conversion happens. With $E_C$ smallest and $T \le T_F$,
-# $Y_C \ge s_C(T_F)$ for any heat-up that stays at or below $T_F$ and ends there; on a linear ramp the conversion moves to higher $T$ as $\beta$ grows, so $Y_C(\beta)$ falls strictly toward $s_C(T_F)$ and crosses a threshold at most once ($\beta^{\ast}$).
+# $Y_C \ge s_C(T_F)$ for any heat-up that stays at or below $T_F$ and is held there until all the wood has reacted; on a linear ramp the conversion moves to higher $T$ as $\beta$ grows, so $Y_C(\beta)$ falls strictly toward $s_C(T_F)$ and crosses a threshold at most once ($\beta^{\ast}$).
 # For [92], $Y_C \ge (1 - X_{450})\min(s_C(450\,\mathrm{K}), s_C(T_F))$, with $X_{450}$ the conversion reached at 450 K (unimodal $s_C$). This weighted-average bound is a standard property of parallel first-order reactions; the page does not claim it is new.
 #
 # **Table 2 chain** (p. 58; p. 57 builds it on Bradbury et al. [91], and Fig. 11, p. 62, shows their scheme with an added tar-cracking step K4 that the page leaves out; Table 2 itself is Miller and Bellan's [118], with Bradbury's cellulose constants, p. 57). For each component $C$: $C \xrightarrow{k_1} A$, $A \xrightarrow{k_2}$ tar, $A \xrightarrow{k_3} \nu_C$ char $+ (1-\nu_C)$ gas:
@@ -944,7 +944,7 @@ print(f"break table run time (here {T_BREAK:.0f} s)")
 
 # %%
 assert R3b["r3_bstar_99_corner_hi"] < 5.0 < R3b["r3_bstar_97_corner_hi"] and R3b["r3_bstar_97_corner_lo"] < 5.0 and BS["r3_bstar_99"] < 5.0, "the p. 76 comparison sentence below"
-say("**For a set whose char path has the lowest activation energy, any heat-up that stays at or below $T_F$ and ends there can only add char to the isothermal value $s_C(T_F)$. Integrated over a linear heat-up from <<t0:g>> K to <<tf:g>> K and a hold, "
+say("**For a set whose char path has the lowest activation energy, any heat-up that stays at or below $T_F$ and is held there until all the wood has reacted can only add char to the isothermal value $s_C(T_F)$. Integrated over a linear heat-up from <<t0:g>> K to <<tf:g>> K and a hold, "
     "Di Blasi's split holds only above a heating rate: [99] and [97] give char below the threshold only above $\\beta^{\\ast}$ = <<b99:.3f>> and <<b97:.3f>> K/s (corner ranges <<l99:.2f>>-<<h99:.2f>> and <<l97:.1f>>-<<h97:.1f>> K/s), "
     "while [14] and [95] stay above it at every heating rate (floors <<f14:.2f>> and <<f95:.2f>> % at $T_F$) and [92] at every heating rate of the grid (at least <<b92:.1f>> %); [92]'s isothermal char stays above it at any temperature above <<tl:g>> K (infimum <<inf:.2f>> %).** "
     "In Table 2's chain the activation step leaves the isothermal char unchanged and lowers the heat-up char at <<nn:d>> of <<npair:d>> points; p. 58's ordering holds on the window and at the <<nbt:d>> heating rates. "
@@ -973,8 +973,8 @@ print(f"run times: check rows (here {T_CHECK:.0f} s), R1 to R3 closed forms and 
 # ## Reuse
 #
 # `model.py` holds `BatchMarch` (any set of linear first-order blocks under a ramp-and-hold, with the time grid of this page) and the block builders `one_component_block` and `chain_block`; `closed_form.py` holds the selectivities, the exact ramp integral through E1, the heat-up
-# quadrature, the corner method and `perturb`, with every constant in one dictionary built from the CSVs. To adapt, call the modules rather than editing this notebook, whose cells check the stored values of its own inputs: `M.BatchMarch([M.one_component_block(paths, beta, T0, TF)], R).march(N)["y"]` marches any three paths `{'C': [A, E], 'L': [A, E], 'G': [A, E]}` (solid, char, liquid, gas), with A in 1/s, E in kJ/mol, temperatures in K, beta in K/s and R in J/(mol K) (set A = 0 for a path that is absent), and `cf.heatup_paths(paths, beta, cf.PAGE, TF=TF, T0=T0)` returns the same yields by quadrature, with the fraction left unconverted at the end of the ramp. **What carries over to other competing first-order paths**, such as the two rates of `B3.7`: the conversion-weighted-average result (a yield lies between the extreme instantaneous selectivities over the temperatures where conversion happens, and is monotone in the heating rate when the selectivity is monotone in $T$),
-# the exact ramp integral, the ramp-and-hold grid with the 30 e-fold hold and the half-unit corner method; no Di Blasi constant travels. **Related pages:** `B3.7` (Kobayashi's two competing devolatilisation rates, with data), `B3.8` (network pyrolysis, planned), `C1.5` (Arrhenius forms and printed precision), `B3.1` (gas-solid conversion of a particle, with the transport this page leaves out).
+# quadrature, the corner method and `perturb`, with every constant in one dictionary built from the CSVs. To adapt, call the modules rather than editing this notebook, whose cells check the stored values of its own inputs: `M.BatchMarch([M.one_component_block(paths, beta, T0, TF)], R).march(N)["y"]` marches any three paths `{'C': [A, E], 'L': [A, E], 'G': [A, E]}` (solid, char, liquid, gas), with A in 1/s, E in kJ/mol, temperatures in K, beta in K/s and R in J/(mol K) (set A = 0 for a path that is absent), and `cf.heatup_paths(paths, beta, cf.PAGE, TF=TF, T0=T0)` returns the same yields by quadrature, with the fraction left unconverted at the end of the ramp. Both routes hold at TF until the solid has reacted. For a shorter hold pass `hold_efolds` to `M.one_component_block`: the hold time multiplied by the sum of the rate constants at TF. **What carries over to other competing first-order paths**, such as the two rates of `B3.7`: the conversion-weighted-average result (once all the solid has reacted, a yield lies between the extreme instantaneous selectivities over the temperatures where conversion happens; for linear heat-ups between the same two temperatures it is then monotone in the heating rate when the selectivity is monotone in $T$; after a shorter hold the limits apply to the yield divided by the fraction of the solid that has reacted),
+# the exact ramp integral, the ramp-and-hold grid with the 30 e-fold hold and the half-unit corner method; no Di Blasi constant travels. **Related pages:** `B3.7` (Kobayashi's two competing devolatilisation rates, with data), `B3.8` (network pyrolysis, planned), `C1.5` (Arrhenius forms and printed precision), `B3.14` (pyrolysis of a dry wood sphere, with the heat conduction this page leaves out), `B3.1` (an isothermal particle that reacts with a gas, with diffusion of the gas).
 #
 # ## References
 #
@@ -985,7 +985,7 @@ print(f"run times: check rows (here {T_CHECK:.0f} s), R1 to R3 closed forms and 
 # %%
 # Prose literals of README.md, meta.yaml and models.yaml, each checked against its claim; then the claims report.
 SAYS = {
-    "r3_bstar_99": ["1.661", "1.7"], "r3_bstar_97": ["6.159", "6.2"], "r3_bstar_99_corner_lo": ["0.66"], "r3_bstar_99_corner_hi": ["4.00"],
+    "r3_bstar_99": ["1.661", "1.7"], "r3_bstar_97": ["6.159", "6.2"], "r3_bstar_99_corner_lo": ["0.66", "0.7"], "r3_bstar_99_corner_hi": ["4.00", "4"],
     "r3_bstar_97_corner_lo": ["2.23", "2"], "r3_bstar_97_corner_hi": ["16.77", "17"], "r3_floor_14": ["22.42 %"], "r3_floor_95": ["37.63 %"],
     "r3_bstar_97_thr_lo": ["10.08"], "r3_bstar_97_thr_hi": ["3.894"], "r3_bstar_99_thr_lo": ["2.334"], "r3_bstar_99_thr_hi": ["1.205"],
     "r3_92_bound": ["22.8 %"], "r3_92_inf": ["15.18 %"], "r3_T15_97_K": ["707.35"], "r3_T15_99_K": ["663.38"],

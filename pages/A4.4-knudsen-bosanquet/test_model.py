@@ -45,8 +45,10 @@ def test_flux_ratio_is_never_ignored():
             model.isobaric_slab(1.0, 14.0, n=10, **kw)
 
 
-def _consistent_slab(kn, mass_ratio, rho, x1, x2):
+def _consistent_slab(kn, mass_ratio, rho, x1, x2, local=False):
     """Dusty gas ODE (eq. 86, p fixed at z = 0) shot for N_A so that x_A reaches x2.
+
+    ``local``: pair diffusivity inversely proportional to the pressure, ``dab`` at z = 0.
 
     Returns ``(N_A, c_t at z = 1)`` for the flux ratio N_B/N_A = -rho.
     """
@@ -59,8 +61,9 @@ def _consistent_slab(kn, mass_ratio, rho, x1, x2):
         def f(z, c):
             xa = c[0] / c.sum()
             xb, nb = 1.0 - xa, -rho * na
-            return [-(na / dam + (xb * na - xa * nb) / dab),
-                    -(nb / dbm + (xa * nb - xb * na) / dab)]
+            d = dab / c.sum() if local else dab
+            return [-(na / dam + (xb * na - xa * nb) / d),
+                    -(nb / dbm + (xa * nb - xb * na) / d)]
         c = solve_ivp(f, (0, 1), [x1, 1 - x1], rtol=1e-10, atol=1e-12).y[:, -1]
         return c.sum() if full else c[0] / c.sum() - x2
     na = brentq(end, 1e-4, 3.0)
@@ -83,3 +86,36 @@ def test_flux_ratio_other_than_graham_needs_two_pressures():
         if tol:
             ref = model.isobaric_flux_closed_form(dam, dab, rho, x1, x2)
             assert abs(f[0] / ref - 1.0) < tol
+
+
+def test_two_pressures_need_the_local_pair_diffusivity():
+    """The Reuse recipe in SI units, with D_AB inversely proportional to the pressure: with
+    dab_local the dgm closure returns the asked flux and ratio, by default it does not."""
+    kn, mr, rho, x1, x2 = 0.7, 5.0, 2.5, 0.7, 0.2
+    na, p = _consistent_slab(kn, mr, rho, x1, x2, local=True)
+    dam, dab = model.d_groups(kn)
+    ct, d0, length = 17.0, 3e-6, 2e-3          # mol/m3 and m2/s at the reference face, m
+    for local, dev_flux, dev_ratio in ((True, 0.0, 0.0), (False, 0.252, -0.165)):
+        s = model.Cell(n=200, dam=dam * d0, dbm=dam * d0 * mr ** -0.5, dab=dab * d0, L=length,
+                       dab_local=local, bc=(model.dirichlet(x1, 1 - x1),
+                                            model.dirichlet(x2 * p, (1 - x2) * p)))
+        f = ct * s.flux(s.solve(np.linspace([x1, 1 - x1], [x2 * p, (1 - x2) * p], 200)))[100]
+        tol = 1e-5 if local else 1e-3
+        assert abs(f[0] / (na * ct * d0 / length) - 1.0 - dev_flux) < tol
+        assert abs(-f[1] / f[0] / rho - 1.0 - dev_ratio) < tol
+
+
+def test_second_pressure_from_the_flux_ratio():
+    """N_B + rho N_A = 0 solved for the second pressure gives that of the dusty gas ODE."""
+    from scipy.optimize import brentq
+    kn, mr, rho, x1, x2 = 0.7, 5.0, 2.5, 0.7, 0.2
+    dam, dab = model.d_groups(kn)
+
+    def gap(p):
+        end = [x2 * p, (1 - x2) * p]
+        s = model.Cell(n=100, dam=dam, dbm=dam * mr ** -0.5, dab=dab, dab_local=True,
+                       bc=(model.dirichlet(x1, 1 - x1), model.dirichlet(*end)))
+        na, nb = s.flux(s.solve(np.linspace([x1, 1 - x1], end, 100)))[50]
+        return nb + rho * na
+    p = _consistent_slab(kn, mr, rho, x1, x2, local=True)[1]
+    assert abs(brentq(gap, 0.3, 4.0) / p - 1.0) < 1e-4

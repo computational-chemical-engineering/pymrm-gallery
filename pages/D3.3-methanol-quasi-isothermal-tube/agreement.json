@@ -239,6 +239,11 @@
       "value": -0.00089367361622907,
       "rtol": 0.001
     },
+    "r5_vbf_Delta_third": {
+      "kind": "value",
+      "value": -0.0007830426808083055,
+      "rtol": 0.001
+    },
     "r5_g90_Delta": {
       "kind": "value",
       "value": 0.0030520551052466796,
@@ -534,6 +539,9 @@
     "r5_vbf_Delta_10K_high": [
       "-0.0009"
     ],
+    "r5_vbf_Delta_third": [
+      "-0.0008"
+    ],
     "r5_g90_Delta": [
       "0.0031"
     ],
@@ -783,6 +791,10 @@
     "r5_vbf_T_max_C": [
       "C2.5 rate law without its water term over f_H2"
     ],
+    "r5_vbf_Delta_third": [
+      "C2.5 rate law without its water term over f_H2",
+      "half of the chosen cooling instead of a third"
+    ],
     "r5_vbf_Delta": [
       "C2.5 rate law without its water term over f_H2"
     ],
@@ -848,7 +860,7 @@
     ]
   },
   "rows": {
-    "defined": 25,
-    "recorded": 25
+    "defined": 26,
+    "recorded": 26
   }
 }

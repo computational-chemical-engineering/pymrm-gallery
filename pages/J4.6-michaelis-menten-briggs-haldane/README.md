@@ -47,12 +47,18 @@ with r_m, K_M and C_E0 free to compensate. The last number is for a true rho of
 `1e4` fitted with `1e-4` and one sample per `0.75 min`; with the two exchanged it is
 3.99e-2 <!-- claim: eps_star_comp_reversed -->. If C_E0 is known, eps = 7.0e-3 <!-- claim: eps_star_comp_CE0_known -->
 is enough, and 7.0e-3 <!-- claim: eps_star_comp_CE0_known_reversed --> with the two exchanged.
+These numbers are for c_A0 = `0.978 cmol/L`. Do not scale them to another c_A0. Repeat the computation
+for yours: at c_A0 far below K_M a larger eps may not help.
 
-**At the larger loading the rate law no longer fits the free substrate.** On the
-same 25 points, with r_m and K_M refitted, eq. (1.5.1-15) misses by
+**At the larger loading the rate law that starts at c_A0 no longer fits the free substrate.** On the
+same 25 points, with r_m and K_M refitted, the integral of eq. (1.5.1-15) from c_A0 misses by
 16.2 <!-- claim: refit_miss_free_rho_1e4 --> (rho = `1e4`) to 22.5 <!-- claim: refit_miss_free_rho_1em4 -->
-(rho = `1e-4`) times the resolution, so the mass-action scheme must be fitted there. In
-total substrate, C_A + C_A-E, the miss is 8.7 <!-- claim: refit_miss_total_rho_1e4 --> and
+(rho = `1e-4`) times the resolution, because the enzyme binds part of the substrate at once. With the
+starting concentration refitted too, and the point at t = 0 left out, the largest miss is
+0.58 <!-- claim: refit_start_free_miss_max --> times the resolution, but K_M is too high by
+1.6 <!-- claim: refit_start_free_KM_low_pct --> % (rho = `1e4`) to 22 <!-- claim: refit_start_free_KM_high_pct --> %
+(rho = `1e-4`). To get K_M there, fit the mass-action scheme. In
+total substrate, C_A + C_A-E, with the start fixed at c_A0, the miss is 8.7 <!-- claim: refit_miss_total_rho_1e4 --> and
 0.70 <!-- claim: refit_miss_total_rho_1em4 --> times. With nothing refitted, the largest
 difference in time at rho = 1 is 88.9 <!-- claim: qssa_error_at_discrimination_eps_over_resolution -->
 times the resolution in free and 38.8 <!-- claim: qssa_error_at_discrimination_eps_total_over_resolution -->
@@ -141,10 +147,12 @@ concludes about the rate law depends on it.
 for the reciprocal plot's axes and for his statement that fitting C_A versus tau
 "is direct, is less prone to fiddling, and is more reliable"; his method is a
 straight-line plot of the integrated law. On this one table the reciprocal plot, with
-rates by central difference and equal weights, returns
+rates taken between neighbouring samples at their mean concentration and equal weights, returns
 K_M -46.7 % <!-- claim: lb_KM_bias_vs_nls --> and r_m -34.1 % <!-- claim: lb_rm_bias_vs_nls -->
-off the page's nonlinear fit of the integrated law; the central-difference rates alone
-move K_M by 14.0 % <!-- claim: lb_KM_bias_finite_difference_only --> upward.
+off the page's nonlinear fit of the integrated law; these rates alone
+move K_M by 14.0 % <!-- claim: lb_KM_bias_finite_difference_only --> upward. With central differences at the
+five inner samples the two are -26.4 % <!-- claim: lb_KM_bias_central_inner --> and
+-15.7 % <!-- claim: lb_rm_bias_central_inner -->.
 
 ## Files
 
@@ -180,12 +188,29 @@ move K_M by 14.0 % <!-- claim: lb_KM_bias_finite_difference_only --> upward.
 
 ## Reuse
 
-Fit eq. (1.5.1-15), or its integral for a batch run, directly and report
-(r_m, K_M). Do not report k_-1/k_1 or (k_-1 + k_2)/k_1 as though the data
+Fit eq. (1.5.1-15) directly and report (r_m, K_M). For a batch run with samples of the free
+substrate fit its integral, with the starting concentration as a third constant and without the sample at t = 0, because the enzyme
+binds part of the substrate at once. On nine exact runs at eps = `0.01` (c_A0 of `0.2` to 30 K_M,
+rho of `0.01` to 100, 25 samples to 95 % conversion) a start fixed at c_A0 gave a K_M
+5 <!-- claim: batch_fit_KM_start_fixed_low_pct --> to 47 <!-- claim: batch_fit_KM_start_fixed_high_pct --> %
+too high, and a refitted start gave it within 8 <!-- claim: batch_fit_KM_start_free_worst_pct --> %. For samples
+of the total substrate, free plus bound, the same fit with a refitted start works too. At a larger eps K_M
+comes out too high also with a refitted start (see "What it finds"): fit the mass-action scheme there. The fit
+of the seven-point table on this page keeps the start at the first point. The
+product must not inhibit: with competitive inhibition by the product, with an inhibition constant
+above K_M, the integral has the same form, so the fit is just as good and K_M is wrong. A run at
+another c_A0 then gives another K_M.
+
+Do not report k_-1/k_1 or (k_-1 + k_2)/k_1 as though the data
 distinguished them. If you need them, use transient experimentation, or a batch run
-at eps of order `0.1` with a known C_E0; if C_E0 is not known, take samples inside the
-induction time 1/[k_1(c_A0 + K_M)] too. Fit the mass-action scheme. With neither, such a
-run may give no more than a bound on k_2/k_-1. If you linearise, the
+at eps of order `0.1` with a known C_E0, and fit the mass-action scheme. Such a run gives k_2/k_-1
+only when the two constants are not far apart and c_A0 is not small against K_M. For eps = `0.1`, c_A0 = `0.978 cmol/L` (twice K_M) and 25
+samples of the free substrate, a ratio of `0.1` or 10 lies 2.19 <!-- claim: rho_limit_misfit_0p1_and_10_min --> times
+the resolution of `5e-4 cmol/L` or more from the ends of the range, `1e-4` and `1e4`. A ratio of `0.01` or 100
+lies 0.31 <!-- claim: rho_limit_misfit_0p01_and_100_max --> times the resolution or less from them: there you get only a bound.
+Samples taken while the complex forms help when the ratio is small; at a ratio of 100 you still get only a
+bound. You need them when C_E0 is not known. The complex forms with the time constant
+1/[k_1(c_A0 + K_M)], at most C_E0 K_M/[r_m(c_A0 + K_M)]. If you linearise, the
 abscissa is 1/C_A; and consider not linearising.
 
 If you check the quasi-steady state, the group is eps = C_E0/(c_A0 + K_M), the
@@ -211,6 +236,10 @@ enzyme particle, `J4.7`, is planned and not built.
 
 ## Corrections
 
+- 2026-12-27: said that at the larger loading "the rate law no longer fits the free substrate". That holds for the integral started at c_A0. With the start refitted it fits, and K_M is too high.
+- 2026-12-27: the Reuse section advised to fit the integral of the rate law to a batch run without its conditions: a refitted start, the sample at t = 0 left out, no inhibition by the product. It also did not say that a batch run at eps of order `0.1` gives only a bound on k_2/k_-1 when the ratio is far from 1.
+- 2026-12-27: called the rates of the reciprocal plot "central-difference rates". They are taken between neighbouring samples at their mean concentration. Central differences at the inner samples give other numbers.
+- 2026-12-27: said that the gallery "is mostly tier-6". Most published pages have data of a better tier.
 - 2026-12-23: stated "The maximum error in $C_{\rm A}(t)$ is $\approx 0.65$-$0.97\,\varepsilon$". The error is a concentration and the factor c_A0 was missing: it is at most about eps c_A0, and 0.013 <!-- claim: qssa_error_over_eps_cA0_min --> to 1.00 <!-- claim: qssa_error_over_eps_cA0_max --> times that in 72 cases. The spreads given as 0.9773 <!-- claim: rho_spread_induction_over_eps --> and 0.242 <!-- claim: rho_spread_over_eps_trace_limit --> eps are in cmol/L at c_A0 = `0.978 cmol/L`.
 - 2026-12-23: stated that the group eps = C_E0/(c_A0 + K_M) is "derived here rather than taken from anywhere". It is the parameter of Segel and Slemrod (1989, eq. 18b); the page checks it by a sweep.
 - 2026-12-23: stated that the 9.71 <!-- claim: null_first_order_rms_ratio --> times RMS ratio is "a claim about saturation". It compares two parameters with one; a two-parameter power law without a plateau misses the points by only 1.23 <!-- claim: power_law_rms_ratio --> times the RMS of eq. (1.5.1-15).
