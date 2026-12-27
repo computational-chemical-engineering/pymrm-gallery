@@ -6014,7 +6014,8 @@ models:
       Graaf's methanol kinetics (page C2.4) at Vanden Bussche and Froment's Table 1 feed and 9.8 MPa: the best
       isothermal tube against a chosen wall-cooled tube fed at its coolant temperature, at equal catalyst, with every
       optimum a root of a derivative of the discrete model. At its best coolant temperature the chosen cooled tube makes
-      4 <!-- claim: r4_more_pct --> % more methanol than the best isothermal tube, and 1 <!-- claim: r5_vbf_more_pct --> % more with the rate law of page C2.5.
+      4 <!-- claim: r4_more_pct --> % more methanol than the best isothermal tube, and 1 <!-- claim: r5_vbf_more_pct --> % more with the rate law of page C2.5;
+      with a third of that cooling it makes less.
     section: D
     status: published
     tier: T1
