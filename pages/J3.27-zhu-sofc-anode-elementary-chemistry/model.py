@@ -319,11 +319,16 @@ class SurfaceMechanism:
         return None
 
     def cold_start(self, u):
-        """March the coverages in time from a bare surface (implicit Euler, growing step), then Newton."""
+        """March the coverages in time from a bare surface (implicit Euler, growing step), then Newton.
+
+        Raises ``RuntimeError`` when the march needs more than 2000 steps or Newton does not settle.
+        """
         theta = np.full((len(u), 13), 1e-20)
         theta[:, 0] = 1.0
         dt = 1e-10
-        while dt < 1e8:
+        for _ in range(2000):
+            if dt >= 1e8:
+                break
             old = theta
             res, jac = self._system(u, old, 1 / dt, old)[:2]
             step = -np.linalg.solve(jac, res[..., None])[..., 0]
@@ -331,6 +336,8 @@ class SurfaceMechanism:
             lam = np.minimum(1, np.where(down, -0.9 * old / np.where(down, step, -1.0), 1.0).min(1))
             theta = old + lam[:, None] * step
             dt *= 1.5 if lam.min() == 1 else 1.0
+        else:
+            raise RuntimeError("no steady coverages found")
         theta = self._newton(u, theta, 100)
         if theta is None:
             raise RuntimeError("no steady coverages found")
@@ -781,7 +788,9 @@ def limit_anode(cell, u0, e_cell, mode, guess=None, steps=16):
     """Currents at the voltage ``e_cell`` for a batch of channel gases ``u0``, by safeguarded Newton.
 
     Returns the currents and the pressures at the electrolyte, shapes ``(m,)`` and ``(m, 5)``. The mode "none" needs H2
-    in the gas and the other modes need all five species; another gas raises ``ValueError``.
+    in the gas and the other modes need all five species; another gas raises ``ValueError``. In the modes "equilibrium"
+    and "shift" the gas must already be at that equilibrium (:func:`equilibrate`, :func:`shift_equilibrate`). This is
+    not checked: another gas gives a wrong current.
     """
     u0 = np.atleast_2d(u0)
     if not (u0[:, 0] > 0).all() or (mode != "none" and not (u0 > 0).all()):

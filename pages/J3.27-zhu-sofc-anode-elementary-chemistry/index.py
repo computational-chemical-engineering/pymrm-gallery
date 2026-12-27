@@ -17,7 +17,7 @@
 # %% [markdown]
 # ---
 # title: "Zhu et al. (2005): what the reforming kinetics are worth in a solid-oxide fuel cell anode"
-# description: "A solid-oxide fuel cell anode with 42 elementary surface steps on nickel, dusty-gas transport and a 5 cm fuel channel, rebuilt from the paper. Elementary kinetics and equilibrated reforming give nearly the same total current there (800 °C, 0.5 V) because the fuel is almost used up; over the first half of the channel equilibrium delivers a tenth more."
+# description: "A solid-oxide fuel cell anode with 42 elementary surface steps on nickel, dusty-gas transport and a 5 cm fuel channel, rebuilt from the paper. Elementary kinetics and equilibrated reforming give nearly the same total current there (800 °C, 0.5 V, 30 cm/s) because the fuel is almost used up; over the first half of the channel equilibrium delivers a tenth more."
 # categories: [sec:J, struct:S2, struct:S3, struct:S9, struct:S10, tier:T1, data:tier4]
 # date: 2026-12-22
 # ---
@@ -33,7 +33,7 @@
 #
 # **In the solid-oxide fuel cell of Zhu et al. (2005), which turns methane into hydrogen inside its nickel anode, the
 # total current would hardly change if that reaction were infinitely fast, because the fuel is almost used up (feed
-# 66 % H₂, 22 % CO, 12 % CH₄; 800 °C, 0.5 V, 5 cm channel).** Their printed efficiency of 39.2 % means that 95 % to 96 % of the
+# 66 % H₂, 22 % CO, 12 % CH₄ at 30 cm/s; 800 °C, 0.5 V, 5 cm channel).** Their printed efficiency of 39.2 % means that 95 % to 96 % of the
 # charge the fuel can give has become current, so at the same feed and voltage a faster reaction can add at most 5.4
 # %. The authors themselves find the cell performance integrated over the entire channel "quite similar" for 42
 # elementary reaction steps on the nickel and for a gas that is at chemical equilibrium everywhere in the anode, with
@@ -1333,33 +1333,63 @@ assert 0 < B["c10_low"] and B["c10_high"] < 0.054          # "at most" holds aft
 # %% [markdown]
 # ## Reuse
 #
-# - **Another feed, voltage or length:** set `model.FEED` (five fractions that add up to 1; keep some H₂ or CO in
-#   it: the cold start fails on CH₄ and steam alone), then `stream = FuelStream(cell)` and
-#   `KineticChannel(AnodeFV(cell, SurfaceMechanism(), n), stream, e_cell, length)`.
+# - **Another feed, voltage or length:** set `model.FEED` (five fractions that add up to 1, in the order H₂, CH₄, H₂O,
+#   CO₂, CO), then `stream = FuelStream(cell)`, `anode = AnodeFV(cell, SurfaceMechanism(), n)` and
+#   `KineticChannel(anode, stream, e_cell, length)`. The first solve of an anode can fail on a gas with little H₂ and
+#   CO, such as CH₄ and steam alone. Then first call `anode.solve([0.66, 0.12, 0, 0, 0.22], e_cell=e_cell)`, the
+#   paper's feed, on the same object (line 4 below).
 #   Before comparing two reforming models, compute the share of the fuel charge that each uses. When both use above
 #   about 95 %, the total current cannot tell them apart by more than about 5 %; compare a shorter channel or a higher
 #   flow, and measure the methane along the channel as well as the current. With the paper's feed, which
-#   is close to equilibrium, the excess is largest where 73 % of the charge is used, and small in a very short channel. A
-#   steam-rich feed far from equilibrium (10 % H₂, 25 % CH₄, 60 % H₂O, 3 % CO₂, 2 % CO; tried outside the page) has its
-#   largest excess at the inlet. Look at the ratio along the whole channel.
+#   is close to equilibrium, the excess at 0.5 V is largest where 73 % of the charge is used, and small in a very short
+#   channel. At 0.8 V it is largest where a much smaller share is used, and almost as large near the inlet (line 2
+#   below). A steam-rich feed far from equilibrium (10 % H₂, 25 % CH₄, 60 % H₂O, 3 % CO₂, 2 % CO; tried outside the
+#   page at 0.5 V) has its largest excess at the inlet. Look at the ratio along the whole channel.
 # - **Another mechanism:** `SurfaceMechanism` is written for the 13 surface species of Table I and leaves out steps 3 and 4
-#   (the O₂ steps) by number. Another table needs its own `SURFACE`, `REACTIONS`, `LOOPS` and `table_equilibrium`, that
-#   exclusion changed and the array size 13 replaced. Check the loops and the implied equilibrium constants against
+#   (the O₂ steps) by number. Another table needs its own `SURFACE`, `REACTIONS`, `LOOPS`, `table_equilibrium` and
+#   site density `GAMMA`, that exclusion changed and the array size 13 replaced. Only the CO coverage can change an
+#   activation energy. Check the loops and the implied equilibrium constants against
 #   thermochemistry first: a table has its own equilibrium.
 # - **Dusty gas in another layer:** `Cell.flux` returns fluxes and exact derivatives for five species; page `A4.3` has the
-#   same transport in a catalyst pellet with global kinetics, page `D3.1` the reforming tube.
-# - `limit_anode` and `LimitChannel` give the equilibrium case without a boundary-value problem, for a feed with carbon.
-#   Their `"none"` mode needs H₂ in the feed; `"shift"` needs CH₄, CO or CO₂, and H₂ or the CO and steam that make it.
-#   Other feeds raise an error.
+#   same transport in a catalyst pellet with one first-order reaction. Page `D3.1`, the reformer tube, uses one
+#   effective diffusivity per species instead.
+# - **The limiting cases:** `LimitChannel` gives the equilibrium case without a boundary-value problem, for a feed with
+#   carbon; it brings the channel gas to equilibrium first. `limit_anode` does not. For one gas, call it with
+#   `equilibrate(ELEMENTS @ gas, cell.thermo.ln_k())[0]`: a gas that is not at equilibrium gives a wrong current and no
+#   error (line 3 below). The `"none"` mode of both needs H₂ in the feed; `"shift"` needs CH₄, also CO or CO₂, and also
+#   H₂ (or CO with steam, which make it). `LimitChannel` raises an error for other feeds.
 # - Related: `J3.1` (Butler-Volmer kinetics), `J3.6` (membrane fuel cell), `A4.5` (diffusivities), `D3.8`
 #   (thermochemistry).
 
 # %%
-# The advice of the first two points, run once: twice the velocity, and the loop check on a misread table.
+# The advice above, run once.
 used = scaled["stream"].utilisation(scaled["run"].charge(5.0))
-print(f"feed at 60 cm/s: the kinetic run uses {used:.3f} of the charge in 5 cm; equilibrium delivers "
+print(f"1. feed at 60 cm/s: the kinetic run uses {used:.3f} of the charge in 5 cm; equilibrium delivers "
       f"{scaled['limit'].charge(5.0) / scaled['run'].charge(5.0):.3f} times its current there")
-print("a table with step 35 read as 1.77e24: largest loop closure "
+print("2. the paper's feed at 0.8 V, equilibrium over kinetics (current delivered up to each position):")
+x_long = np.linspace(0.05, 12.0, 240)
+q_long = np.array([float(long_kin.charge(x)) for x in x_long])
+for name, label in (("nist", "NIST constants"), ("own", "constants of Table I")):
+    ratio = np.array([float(long_eq[name].charge(x)) for x in x_long]) / q_long
+    print(f"   {label:<21} largest ratio {ratio.max():.2f}, with {stream.utilisation(q_long[ratio.argmax()]):.2f} of the "
+          f"charge used; {ratio[0]:.2f} at {x_long[0]:.2f} cm")
+steam_rich = np.array([0.10, 0.25, 0.60, 0.03, 0.02])
+as_given, balanced = (float(M.limit_anode(cell, gas, 0.5, "equilibrium")[0][0])
+                      for gas in (steam_rich, M.equilibrate(M.ELEMENTS @ steam_rich, LN_K)[0]))
+print(f"3. limit_anode in the mode equilibrium, steam-rich feed, 0.5 V: {balanced:.2f} A/cm2 with the gas brought to "
+      f"equilibrium first, {as_given:.2f} (wrong) with the gas as it is")
+bare = [0.0, 0.25, 0.75, 0.0, 0.0]
+anode = M.AnodeFV(cell, M.SurfaceMechanism(), 20)
+try:
+    anode.solve(bare, e_cell=0.5)
+    first = "succeeds"
+except RuntimeError:
+    first = "fails"
+anode = M.AnodeFV(cell, M.SurfaceMechanism(), 20)
+anode.solve([0.66, 0.12, 0, 0, 0.22], e_cell=0.5)
+print(f"4. 25 % CH4 in steam at 0.5 V: a first solve {first}; after one solve on the paper's feed the current is "
+      f"{anode.solve(bare, e_cell=0.5)['i']:.2f} A/cm2")
+print("5. a table with step 35 read as 1.77e24: largest loop closure "
       f"{scale_row({35: 1.77 / 1.70})['c2_closed']:.3f} instead of {B['c2_closed']:.1e}")
 
 # %%
