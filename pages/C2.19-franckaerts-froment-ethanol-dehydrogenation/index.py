@@ -17,7 +17,7 @@
 # %% [markdown]
 # ---
 # title: "Franckaerts and Froment (1964): ethanol dehydrogenation, and the gas constant the paper does not print"
-# description: "The dual-site rate equation for ethanol dehydrogenation over a copper-cobalt-chromia catalyst: its printed Arrhenius lines agree with a gas constant of 2.00 cal/(mol K), which the paper does not state. A plug-flow reactor recalculates 29 printed conversions, and the constants are restated as E over the gas constant."
+# description: "The dual-site rate equation for ethanol dehydrogenation over a copper-cobalt-chromia catalyst: its printed Arrhenius lines lie closer to the paper's own tables with a gas constant of 2.00 cal/(mol K), which the paper does not state, than with the usual 1.987. A plug-flow reactor recalculates 29 printed conversions, and the constants are restated as E over the gas constant."
 # categories: [sec:C, struct:S2, tier:T2, data:tier2]
 # date: 2026-12-23
 # ---
@@ -733,7 +733,7 @@ say("- **Use $E/R_g$** = 8155 ($k$), 2945 ($K_A$), 5535 ($K_R$) and 3425 K ($K_S
     "different mass velocity and equal $W/F_{A0}$ (p. 809). For one run at 275 °C, 1 bar and $W/F_{A0}$ = 1 g h/mol, with a tube of 3.5 cm (the paper prints 3.3 cm) and a pellet size "
     "that the paper does not print, the textbook estimates a film temperature difference of 10.6 K \"that has to be accounted for\" (pp. 165 to 172); the reaction takes up heat, so the catalyst would be the colder side. "
     "If there was such a difference, the constants contain it for the paper's bed and gas velocity only.\n"
-    "- **Use this $K(T)$ with these constants, and do not extrapolate it.** The paper used its own $K$ to obtain them (eq. 6). The line of Fig. 2 has a slope of <<s:.0f>> K (<<h:.0f>> kJ/mol) and is empirical for 225 to 285 °C; "
+    "- **Use this $K(T)$ with these constants, and do not extrapolate it.** The paper used its own $K$ to obtain them (eq. 6). The line of Fig. 2 (DIGITISED) is $\\ln K$ = <<kl0:.2f>> - <<s:.0f>>/$T$, with $K$ in atm and $T$ in K (<<h:.0f>> kJ/mol). It is empirical for 225 to 285 °C. At 275 °C it gives <<k275:.3f>> atm, where the textbook prints 0.589; "
     "the textbook uses 70 kJ/mol for the heat of this reaction (p. 172). They differ inside the range as well: from 225 to 285 °C the line raises $K$ <<kfac:.0f>> times, 70 kJ/mol <<kfac70:.1f>> times.\n"
     "- **For the azeotropic feed, do not take 15.8 % as the error of these equations with the $E/R_g$ above.** There the initial rates deviate by <<lo:.1f>> to <<hi:.1f>> % on average, "
     "and the 66 conversions by <<c66:.1f>> % (root mean square). For feeds with acetaldehyde no measured rate is printed; against rates rebuilt from Table 4 (model values) the four feeds of p. 810 at 1 and 3 atm "
@@ -741,13 +741,13 @@ say("- **Use $E/R_g$** = 8155 ($k$), 2945 ($K_A$), 5535 ($K_R$) and 3425 K ($K_S
     "- **Range of the constants.** They rest on the ethanol-water azeotrope at 1 to 10 atm and on feeds with 4.0 to 18.3 mole % acetaldehyde at 1 and 3 atm (p. 810). No printed feed contains hydrogen and $K_S$ is not significant: "
     "with 1 mol of hydrogen per mol of ethanol at 275 °C, 3 atm and 0.6 g h/mol, $K_S$ between 0 and its printed upper limit (<<ksh:.2f>> 1/atm, p. 815) gives conversions from <<xh0:.2f>> to <<xh1:.2f>> "
     "(<<xh_eq:.2f>> with eq. (16)). Water was varied up to 22.8 mole % (p. 815) and has no adsorption term here; a feed with more water is outside the data.\n"
-    "- **Another feed or a second reaction:** `PlugFlow` in `model.py` takes the feed (mol per mol ethanol), the constants and $K$. A second reaction needs its own rate and a row in `nu`, "
+    "- **Another feed or a second reaction:** `PlugFlow` in `model.py` takes the feed (mol per mol ethanol), the constants and $K$. It is first order in the cell size and the conversion comes out low: extrapolate from two grids, $2x_{2n} - x_n$. A second reaction needs its own rate and a row in `nu`, "
     "with `source` returning `np.stack([r1, r2], -1) @ self.nu`, and one more flow (the 4 in the shapes, one more entry in `feed`) if it makes a new species. "
     "$F_A + F_R$ is then not constant, so the third value of `solve` is no longer a check.\n"
-    "- **Related pages:** `C1.1` (choosing between mechanisms), `C2.1`, `C2.5` and `C2.9` (printed kinetics tested against their own data), `C2.10`.",
+    "- **Related pages:** `C1.1` (choosing between mechanisms), `C2.1` and `C2.9` (printed kinetics tested against their own data), `C2.5` (printed kinetics tested against the paper's own simulations), `C2.10`.",
     kfac=DATA.k_line(285) / DATA.k_line(225), kfac70=math.exp(70e3 / M.R_SI * (1 / 498.16 - 1 / 558.16)),
     alo=D0["mixed_alone_lo"], ahi=D0["mixed_alone_hi"], ksh=_ksh, xh0=_xh[0.0], xh1=_xh[_ksh], xh_eq=_xh["eq16"],
-    a=np.ceil(1000 * D0["reuse_k_dev"]) / 10, b=100 * B["reuse_k_dev_usual"], s=round(_sl, -2), h=_sl * M.R_SI / 1e3,
+    a=np.ceil(1000 * D0["reuse_k_dev"]) / 10, b=100 * B["reuse_k_dev_usual"], s=_sl, kl0=math.log(DATA.k_line(275)) + _sl / 548.16, k275=DATA.k_line(275), h=_sl * M.R_SI / 1e3,
     kr=100 * abs(_KR[_i]), krt=M.TEMPS[_i], lo=D0["c16_line_lo"], hi=D0["c16_line_hi"], c66=_all66)
 
 # %%
