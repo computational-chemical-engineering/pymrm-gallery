@@ -703,11 +703,12 @@ models:
     description: >
       Three of the four letters everyone quotes, A, B and D, come from two inequalities, and
       both are quantitative predictions that can be checked; group C is set apart from A only by a
-      band drawn by hand. Recomputed from the
+      band, drawn to separate the reported powders. Recomputed from the
       expressions Geldart derives them from, they are 229.4 <!-- claim: eq6_constant_recomputed --> and 1.016e6 <!-- claim: eq8_constant_recomputed --> against
       the printed 225 and 1e6: a little higher, and harmless. The A/B
       criterion sorts 20 <!-- claim: AB_rows_agreeing --> of the 21 <!-- claim: AB_rows_compared --> fractions of his own measured Table 1 the same
-      way their measured U_MB/U_0 does (the 100 behind the 225 was itself drawn through the U_MB column of this table),
+      way their measured U_MB/U_0 does (the 100 behind the 225 was itself drawn through the U_MB of the
+      group A fractions of this table; the two coarsest Diakon fractions were not used),
       but a null model that calls every powder group A already scores 19 <!-- claim: AB_rows_null_baseline -->, so
       the page reports the score on the 3 <!-- claim: AB_discriminating_rows --> rows that can discriminate, 2 <!-- claim: AB_discriminating_rows_agreeing --> of 3 <!-- claim: AB_discriminating_rows -->,
       and states the tie-break on the 2 <!-- claim: AB_tie_rows --> rows that print U_MB = U_0 exactly. On the
