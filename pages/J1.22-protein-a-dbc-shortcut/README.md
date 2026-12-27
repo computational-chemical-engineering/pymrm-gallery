@@ -5,7 +5,7 @@ Part II of Perez-Almodovar and Carta sizes a protein A capture column with a two
 - **Structures:** `S4` (convection with a resolved second scale), `S5` (nonlinear adsorption equilibrium), `S8` (two-scale coupling, column and particle), `S12` (parameter fitting against a model curve)
 - **Reference:** E. X. Perez-Almodovar and G. Carta, J. Chromatogr. A 1216, 8339-8347 (2009), doi `10.1016/j.chroma.2009.09.017`, Part I (journal page = PDF page + 8338). Read from: the same authors, J. Chromatogr. A 1216, 8348-8354 (2009), doi `10.1016/j.chroma.2009.09.033`, Part II, "Pressure-flow curves and optimization for capture" (journal page = PDF page + 8347), which supplies the shortcut and the productivity model. Both parts were read from the page images; no PDF is in the repository. Carta, Ubiera and Pabst (2005), the origin of Eqs. 9 to 11, Weber and Chakravorti (1974), the origin of the closed form, Armenante and Kirwan (1989), Teo and Ruthven (1986), LeVan and Carta in Perry's and Stone, Tao and Carta (2009) are cited by the papers and are not on disk; nothing on the page rests on any of them.
 - **Data:** none. No figure of either paper is digitised and the page compares models with each other and with the paper's own closed form. The only `data/` file is the independent check table, with a provenance sidecar.
-- **Status:** planned in `models.yaml` (the page has no dataset; it compares models with each other and with printed values)
+- **Status:** published in `models.yaml` (the page has no dataset; it compares models with each other and with printed values)
 - **Runtime:** see `meta.yaml` `runtime_seconds`
 
 ## Finding
