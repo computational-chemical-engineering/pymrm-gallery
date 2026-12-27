@@ -29,7 +29,7 @@
 # **At equal catalyst, a wall-cooled methanol tube can make more methanol than the best isothermal tube: 4 % more with the rate law of
 # Graaf et al. (1988), 1 % more with that of Vanden Bussche and Froment (page C2.5).** This holds for one tube, cooling and catalyst load
 # chosen here, at the feed composition and 9.8 MPa of Vanden Bussche and Froment (1996), the feed entering at the coolant temperature, set at
-# its best value. With a third of that cooling, or with the coolant 10 K colder, the cooled tube falls behind; 10 K hotter it falls behind
+# its best value for each rate law and cooling. With a third of that cooling, or with the coolant 10 K colder, the cooled tube falls behind; 10 K hotter it falls behind
 # with the second rate law. The best temperature falling with conversion is textbook knowledge; the page gives the size of the gain. Both
 # rate laws are extrapolated: the pressure and the hot spot (267 and 285 °C) exceed their data (to 245 and 280 °C).
 #
@@ -1260,10 +1260,12 @@ print(f"break table (here {T_BREAK:.0f} s); total run time (here {time.time() - 
 # as the root of an exact derivative; `heats` gives the heats of the three methanol reactions from Kp3 and Kp2.
 #
 # To adapt, write your own script on `model.py`: the cooling enters as `a` = $4U/(d_t\rho_b)$ in W/(kg$_{cat}$ K), the catalyst load as
-# `tau_L` in kg$_{cat}$ s per mol of feed and the pressure `p` in bar; the feed enters at `T_c` unless `T_in` is given. The notebook itself
+# `tau_L` in kg$_{cat}$ s per mol of feed and the pressure `p` in bar; the feed enters at `T_c` unless `T_in` is given. `dH` is in J/mol in
+# the order of the columns of `nu`, `C` in J/(K mol of feed). `GraafKinetics`, `NU`, `EQUIL_VBF` and `R_GAS` are in the `model.py` of
+# page C2.4: save that file under another name. The notebook itself
 # runs only with its own feed and choices (`RHO_B`, `D_TUBE`, `U_WALL`, `C_FEED`): with other values its check values stop it. Give
-# `optimum` a window that holds the best temperature but is not much wider: 420 to 620 K works for the tubes of this page with both rate
-# laws, 380 to 700 K stops with failed points.
+# `optimum` a window that holds the best temperature but is not much wider: 420 to 600 K works for the tubes of this page with both rate
+# laws (tried on 60 to 1000 cells), 380 to 700 K stops with failed points.
 #
 # Related pages: `C2.4` (the kinetics, imported), `D3.5` and `D3.7` (multitubular runaway, not repeated here), `D3.1` (a tube on imported kinetics), `C2.5`
 # (the CO$_2$-route methanol kinetics of Vanden Bussche and Froment), `I1.7` (reversed flow).

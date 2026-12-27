@@ -3,7 +3,7 @@
 **At equal catalyst, a wall-cooled methanol tube can make more methanol than the best isothermal tube: 4 <!-- claim: r4_more_pct --> % more
 with the rate law of Graaf et al. (1988), 1 <!-- claim: r5_vbf_more_pct --> % more with that of Vanden Bussche and Froment (page C2.5).**
 This holds for one tube, cooling and catalyst load chosen here, at the feed composition and 9.8 MPa of Vanden Bussche and Froment (1996),
-the feed entering at the coolant temperature, set at its best value. With a third of that cooling, or with the coolant 10 K colder, the
+the feed entering at the coolant temperature, set at its best value for each rate law and cooling. With a third of that cooling, or with the coolant 10 K colder, the
 cooled tube falls behind; 10 K hotter it falls behind with the second rate law. The best temperature falling with conversion is textbook
 knowledge; the page gives the size of the gain. Both rate laws are extrapolated: the pressure and the hot spot
 (267 <!-- claim: r3_T_max_C --> and 285 <!-- claim: r5_vbf_T_max_C --> °C) exceed their data (to 245 and 280 °C).
