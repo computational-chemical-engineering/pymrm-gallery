@@ -35,8 +35,8 @@
 # which the formula with the contact term of Mou et al. follows to 6.3 % (mean absolute error). So that agreement
 # does not show that the heat takes the paths the formula assumes; the page does not establish what brings the
 # measured beds down to the formula.** It tests one candidate, the rarefied gas in the narrow gap beside the
-# contact, on the six rows of LaNi4.7Al0.3: with accommodation coefficients from Eq. 4 of Mou et al. and the
-# formula weight of the alloy, which is this page's choice, it takes the cell
+# contact, on the six rows of LaNi4.7Al0.3: with accommodation coefficients from Eq. 4 of Mou et al., in which
+# this page takes the formula weight of the alloy as the molar mass, it takes the cell
 # below the measurements and makes it rise too fast with pressure; radiation is not included.
 
 # %%
@@ -1149,8 +1149,8 @@ print(f"run time (here {time.time() - T_START:.0f} s)")
 # %% [markdown]
 # ## Reuse
 #
-# - **As a correlation**, use `zs_conductivity` from `model.py`. Its default shape factor and `shape_fit(eps)`
-#   are for spheres. For broken particles and for cylinders K prints 1.40 and 2.5 in place of 1.25 in Eq. 10
+# - **As a correlation**, use `zs_conductivity` from `model.py`. Its default shape factor is the root of K's
+#   Eq. 9b. `shape_fit(eps)` is K's Eq. 10 with the constant for spheres and lies close to it. For broken particles and for cylinders K prints 1.40 and 2.5 in place of 1.25 in Eq. 10
 #   (p. 7): pass `shape_fit(eps, c=1.40)` or `shape_fit(eps, c=2.5)` as `b`. This page has not tested these two
 #   against data. The errors in R4 belong to M's form,
 #   `zs_conductivity(kappa, eps, shape_fit(eps), DELTA)` with the corrected gas conductivity; the default
