@@ -339,6 +339,16 @@
       "value": 1.466728198935542,
       "rtol": 0.05
     },
+    "table4_spme_1C_mV": {
+      "kind": "value",
+      "value": 3.04,
+      "rtol": 0.05
+    },
+    "table4_salt_group_1C": {
+      "kind": "value",
+      "value": 0.10480758201338859,
+      "rtol": 0.05
+    },
     "dfn_ref_error_over_spme_error_max": {
       "kind": "bound",
       "value": 0.0003923206634687064,
@@ -479,6 +489,12 @@
     ],
     "table4_spme_slope_max": [
       "1.5"
+    ],
+    "table4_salt_group_1C": [
+      "0.10"
+    ],
+    "table4_spme_1C_mV": [
+      "3.04"
     ]
   },
   "breaks": {
@@ -510,17 +526,26 @@
       "Table I L_p 10 % high (data)"
     ],
     "table4_spm_slope_min": [
+      "Table IV 1 C entries 20 % high (data)",
       "Table IV 0.5 C entries 20 % high (data)"
     ],
     "table4_spm_slope_max": [
+      "Table IV 1 C entries 20 % high (data)",
       "Table IV 0.5 C entries 20 % high (data)",
       "Table IV 3 C entries 10 % high (data)"
     ],
     "table4_spme_slope_min": [
+      "Table IV 1 C entries 20 % high (data)",
       "Table IV 0.5 C entries 20 % high (data)"
     ],
     "table4_spme_slope_max": [
       "Table IV 3 C entries 10 % high (data)"
+    ],
+    "table4_spme_1C_mV": [
+      "Table IV 1 C entries 20 % high (data)"
+    ],
+    "table4_salt_group_1C": [
+      "Table I D_e_typ 10 % high (data)"
     ],
     "Ce_doyle_at_I10": [
       "D 7.5e-12 -> 5.7e-12 in the reductions (P)"

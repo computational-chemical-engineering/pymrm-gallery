@@ -565,6 +565,8 @@ def u_of_t(t, I, P):
 def v_spm(u, I, P):
     """Leading order (SPM): uniform reaction, uniform electrolyte, algebraic, V.
 
+    No diffusion inside the particles: valid for ``s_c(I, P)`` far below one.
+
     Parameters
     ----------
     u : float or numpy.ndarray
@@ -623,7 +625,8 @@ class SPMe:
     leading-order migration flux, with zero total salt flux at both ends. It is
     linear with constant operators, so it is solved exactly in time by the
     eigendecomposition of the operator; :meth:`march` (backward Euler, one LU
-    factorisation) is an independent route to the same profiles.
+    factorisation) is an independent route to the same profiles. The model has no
+    diffusion inside the particles: it is valid for ``s_c(I, P)`` far below one.
 
     Parameters
     ----------
