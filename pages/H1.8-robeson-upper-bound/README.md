@@ -192,8 +192,8 @@ from the 1994 paper, H2/CO2 and He/CO2, are not checked.
   against the committed values.
 - 2026-12-27: the Reuse section spoke of nine pairs for "comparing 1991 with 2008". The prior bounds of two of the nine, H2/CO2 and He/CO2, are from the 1994 paper, so seven pairs compare 1991 with 2008.
 - 2026-12-27: the Reuse section said of the two data files that both "carry the caveats above in their sidecars". The sidecars do not carry cautions 2 to 4, nor the note on later lines.
-- 2026-12-27: the opening gave the share of the front factor "at each pair's mean selectivity" without saying that this is the geometric mean, and that the share is smaller when the 2008 line is redrawn to cover the tabulated points.
-- 2026-12-27: the excursions above the line were called a measure of what "by eye" amounts to. They also contain errors in the data; the paper itself questions one of the points (p. 392).
+- 2026-12-27: the opening gave the share of the front factor "at each pair's mean selectivity" without saying that this is the geometric mean, and that the median share is smaller when the 2008 line is redrawn to cover the tabulated points.
+- 2026-12-27: the excursions above the line were called a measure of what "by eye" amounts to. They can also contain errors in the data; the paper itself doubts two of the points (pp. 392 and 395).
 
 ## Rebuilding the page
 

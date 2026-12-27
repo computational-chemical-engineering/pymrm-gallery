@@ -75,8 +75,9 @@
 #    about "the shift" lives on nine pairs. Robeson's own Conclusions
 #    (p. 399) class the shift of exactly those nine.
 # 2. **For six of the nine pairs the two lines are near-parallel and the claim holds
-#    wherever it is read in the data; for H2/N2, H2/CH4 and H2/CO2 the split depends on the
-#    reference. The size of a shift depends on what is held fixed.** Because $|n|$ varies by a factor of more than
+#    wherever it is read in the data. For H2/N2 the share of the front factor changes over the
+#    data, but it carries most of the shift everywhere there. For H2/CH4 and H2/CO2 the answer
+#    depends on the reference. The size of a shift depends on what is held fixed.** Because $|n|$ varies by a factor of more than
 #    7 across Table 12, the same $\Delta\log k$ buys very different amounts of
 #    separation. The **selectivity gain at fixed permeability** puts the paper's
 #    three *"significant"* pairs (He/CH4, He/CO2, He/H2) on top. $\Delta\log k$
@@ -101,8 +102,8 @@
 #    $\alpha$), by up to a factor 3.5 in permeability. That does
 #    not contradict the paper: it draws the line *"by eye"* and says that *"virtually all"*
 #    points, not all, lie below it. The excursions mix the position of a hand-drawn line with
-#    errors in the data, and this page does not separate the two. The paper itself questions
-#    one of these points, for O2/N2 (p. 392).
+#    errors in the data, and this page does not separate the two. The paper itself doubts
+#    two of these points, one for O2/N2 (p. 392) and one for N2/CH4 (p. 395).
 #
 # The page is a **correlation audit**, not a reactor model. There is no PDE, no
 # grid and no pymrm operator in it, and the *What pymrm adds* section says so
@@ -2393,7 +2394,7 @@ for lab, _ in ROWS:
 # - It puts a number on the crossing that Robeson's Fig. 10 draws for H2/CO2, and
 #   shows how far that number moves (37.47 to 17.9) when the 2008 line is drawn
 #   as a covering line.
-# - It counts how far the tabulated points and a line drawn *"by eye"* disagree: 19 of 117 points above the line,
+# - It counts the tabulated points above the line drawn *"by eye"*: 19 of 117,
 #   16 whatever the rounding. At
 #   each pair's $\alpha_{gm}$ the tightest covering line through the same
 #   points sits above the printed one for 7 pairs and below it for 4; that
@@ -2434,9 +2435,10 @@ for lab, _ in ROWS:
 # consulted here). Judge a new material against the latest line for its gas pair.
 # The line does not go on without end: the paper says that at high permeability the
 # transport changes to Knudsen diffusion (p. 396), and Tables 13a and 13b estimate where.
-# The lowest estimate is about 16 000 barrer, for CO2/N2. Near or above the value for your
-# pair, $r$ says little. For H2/CO2 above a selectivity of about 37 the 1994 line is the
-# higher one, so compare with both there: $r>1$ against the 2008 line is then not yet above the 1994 one.
+# The lowest estimate is about 16 000 barrer, for CO2/N2. Each pair has two estimates, one per table,
+# which can lie far apart. Near or above the lower one for your pair, $r$ says little. For H2/CO2 above a selectivity of about 37 the 1994 line is the
+# higher one, so compare with both there: $r>1$ against the 2008 line then does not
+# by itself mean above the 1994 line.
 # Take the 2008 $(k,n)$ from the `present` block of the Table 12 dataset, and note
 # that only eleven pairs have one.
 #
