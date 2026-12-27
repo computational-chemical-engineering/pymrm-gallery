@@ -18,8 +18,8 @@ A packed bed conducts heat by several routes at once. Equation (15) puts conduct
 the solid in series with two parallel paths at the contact points, the thin gas film and
 radiation from solid surface to solid surface, and adds radiation from void to void. Once gas
 flows, Equation (6) adds lateral mixing, after Ranz. The authors start from earlier theoretical
-studies and say that their equations are simpler (page 373). `A3.13` starts from a unit cell
-instead.
+studies and say that their equations are simpler (page 373). `A3.13` treats the formula of
+Zehner and Schlünder, which has a unit cell.
 
 - **Structures:** `S6` (cylindrical `nu=1` radial conduction, for the apparatus)
 - **Reference:** Yagi & Kunii (1957), *AIChE J* **3**(3) 373–381,
@@ -173,7 +173,7 @@ also follows from a closed form; the solve confirms it and gives the profile.
 
 - **`h_rs` rests on one figure and one bound.** The evidence is the iron spheres of
   Figure 13 with `beta` at most 1. The points were read here twice and not reviewed by a
-  maintainer. Table 3 supports `h_rv`; the evidence for it in poor conductors
+  maintainer. With `phi` from the authors' lines Table 3 supports `h_rv`; the evidence for it in poor conductors
   above 300 °C is in Figures 14 to 17, which this page does not read.
 - **The emissivity `p` is never printed in the paper.** `p = 1` is assumed. The
   curve-end comparison is the only quantitative evidence about it. At `p = 1` every
@@ -201,7 +201,9 @@ also follows from a closed form; the solve confirms it and gives the profile.
   amplification, because `kg/ks` dominates the resistance of the poor conductors.
 - **Not for `ks` below about 5.0 <!-- claim: hs_bound_ks_over_kg_eps040 --> times `kg` at `eps = 0.40`, or
   7.5 <!-- claim: hs_bound_ks_over_kg_eps054 --> times at `eps = 0.54`.** The conduction part of Eq. (15) then lies below
-  the lower Hashin-Shtrikman bound for an isotropic bed. It has no conduction through the open void: for
+  the lower Hashin-Shtrikman bound for an isotropic bed. These limits are for air with `phi` of Table 4 (line B), and they
+  rise with `phi`: 5.9 <!-- claim: hs_bound_line_a_eps040 --> and 10.5 <!-- claim: hs_bound_line_a_eps054 --> with line A, and
+  8.9 <!-- claim: hs_bound_hydrogen_eps040 --> for hydrogen with line B at `eps = 0.40`. Eq. (15) has no conduction through the open void: for
   `ks = kg` it gives 0.58 <!-- claim: ks_equals_kg_ratio_eps040 --> at `eps = 0.40` instead of 1.
 - **For insulating firebrick, Table 4's printed `ks/kg = 4.48` is the input the
   authors used, not its `ks = 0.20`.** The table prints "const." with the ratio. Holding `ks` misses their own Figure 16 curve
@@ -268,8 +270,8 @@ curves.
 - 2026-12-22: gave Table 4's values of `phi` as "the defensible source" without saying that they
   hold for air. Figure 10 raises them by a factor 2.0 <!-- claim: fig10_factor_H2 --> for hydrogen.
 
-- 2026-12-27: the title and the description called Equation (15) a sum of five mechanisms, lateral
-  mixing among them. It has four, solid conduction stands in series with the gas film and the
+- 2026-12-27: the title and the description called the conductivity a sum of five mechanisms, lateral
+  mixing among them. Equation (15) has four, solid conduction stands in series with the gas film and the
   solid-to-solid radiation, and lateral mixing is the separate flow term of Equation (6).
 - 2026-12-27: the notebook said of the mechanisms that the authors' "contribution was to write them down as a sum
   instead of a fitted lump". The paper names earlier theoretical studies as its basis and calls its own equations simpler.
@@ -297,7 +299,8 @@ line A, and only 1 <!-- claim: granular_exp_between_lines_rows --> measurement l
 deviation from the measurements is 18 <!-- claim: granular_line_a_vs_exp_mean_abs_pct --> % with line A and
 26 <!-- claim: granular_line_b_vs_exp_mean_abs_pct --> % with line B, the largest
 51 <!-- claim: granular_line_a_vs_exp_worst_abs_pct --> and
-56 <!-- claim: granular_line_b_vs_exp_worst_abs_pct --> %. **These values are for air.** Figure 10 gives the correction
+56 <!-- claim: granular_line_b_vs_exp_worst_abs_pct --> %. Table 3 does not decide between the lines: for
+porcelain granules and cement clinker the authors use line B. **These values are for air.** Figure 10 gives the correction
 for another fluid, about `kg/k_air` to the power 0.35 <!-- claim: fig10_exponent -->: a factor
 2.0 <!-- claim: fig10_factor_H2 --> for hydrogen and 3.0 <!-- claim: fig10_factor_water --> for water. Steel spheres in
 hydrogen, without radiation, come out a factor 1.9 <!-- claim: steel_H2_air_phi_over_fig10_phi --> too high

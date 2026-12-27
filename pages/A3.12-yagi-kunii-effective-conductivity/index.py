@@ -45,8 +45,8 @@
 # the solid in series with two parallel paths at the contact points, the thin gas film and
 # radiation from solid surface to solid surface, and adds radiation from void to void. Once gas
 # flows, Equation (6) adds lateral mixing, after Ranz. The authors start from earlier theoretical
-# studies and say that their equations are simpler (page 373). `A3.13` starts from a unit cell
-# instead.
+# studies and say that their equations are simpler (page 373). `A3.13` treats the formula of
+# Zehner and Schlünder, which has a unit cell.
 #
 # That structure sets the honest question for this page. **A model built from
 # several mechanisms is only as good as the range over which each term has been exercised.** If every
@@ -64,7 +64,7 @@
 #
 # | | what it is | where | this page's label |
 # |---|---|---|---|
-# | **Theory** | Equations (1)–(19), derived from a seven-mechanism picture plus Ranz's lateral mixing | journal pages 374–376 | *reproduced*, re-derived and cross-checked against its own printed limits |
+# | **Theory** | Equations (1)–(19), derived from a picture of seven mechanisms, the seventh being Ranz's lateral mixing | journal pages 374–376 | *reproduced*, re-derived and cross-checked against its own printed limits |
 # | **Other people's data, re-analysed** | Table 1 ($\alpha\beta$ from flow experiments) and Table 3 (20 rows of $k_e^0/k_g$, measured elsewhere, beside Yagi & Kunii's calculated value) | pages 373, 377 | *third-party measurement + the authors' reduction of it* |
 # | **The authors' own measurements** | air over iron spheres, porcelain, cement clinker, insulating firebrick, Raschig rings, 0–1000 °C | **Figures 13–17 only**, as plotted points | Figure 13 *read*, Figures 14–17 *not read*, see below |
 #
@@ -230,7 +230,8 @@ print("pymrm", pymrm.__version__)
 #  + \epsilon\beta\frac{D_p h_{rv}}{k_g}. \tag{13} $$
 #
 # Analysing powder data under 0.05–0.20 mm Hg the authors find $\delta < 10^{-5}$,
-# so at atmospheric pressure $\delta$ drops out and Eq. (13) becomes the working
+# so at atmospheric pressure $\delta$ drops out, and with it mechanism 2, conduction through
+# the contact surfaces. Mechanisms 1, 3, 4 and 5 are left, and Eq. (13) becomes the working
 # form:
 #
 # $$ \boxed{\;\frac{k_e^0}{k_g} =
@@ -924,23 +925,29 @@ def bound_study(e15=eq15, phi_factor=1.0):
     """Conduction part of Eq. (15), beta = gamma = 1, against the lower Hashin-Shtrikman bound.
 
     The bound is Maxwell's formula with the gas as the continuous phase. Returned: the ks/kg at which
-    the two are equal, for phi of Table 4 (times ``phi_factor``, for the break table), and how far the
-    insulating firebrick lies below the bound.
+    the two are equal, for phi of Table 4 (line B, air), for line A in air and for line B in hydrogen (all
+    times ``phi_factor``, for the break table), and how far the insulating firebrick lies below the bound.
     """
     hs = lambda eps, q: 1 + 3 * (1 - eps) * (q - 1) / (3 + eps * (q - 1))
     cond = lambda eps, phi, q: float(e15(eps, 1.0, 1.0, phi_factor * phi, 0.0, q, 1.0, 0.0, 0.0))
-    q_eq = [one_root(lambda q: cond(e, p, q) / hs(e, q) - 1, 1.0, 50.0) for e, p in ((0.40, 0.034), (0.54, 0.060))]
+    lines, gas, _ = phi_lines()
+    q_eq = [one_root(lambda q: cond(e, p, q) / hs(e, q) - 1, 1.0, 50.0) for e, p in (
+        (0.40, 0.034), (0.54, 0.060), (0.40, float(lines["A"](0.40))), (0.54, float(lines["A"](0.54))),
+        (0.40, float(lines["B"](0.40) * gas(GAS_RATIO["H2"]))))]
     fb = t4[t4.solid.str.startswith("Insulating")]
     below = [100 * (1 - cond(r.eps, r.phi, r.ks_over_kg_printed) / hs(r.eps, r.ks_over_kg_printed))
              for _, r in fb.iterrows()]
     return {"hs_bound_ks_over_kg_eps040": q_eq[0], "hs_bound_ks_over_kg_eps054": q_eq[1],
+            "hs_bound_line_a_eps040": q_eq[2], "hs_bound_line_a_eps054": q_eq[3], "hs_bound_hydrogen_eps040": q_eq[4],
             "firebrick_below_hs_min_pct": min(below), "firebrick_below_hs_max_pct": max(below)}
 
 
 HSM = bound_study()
 METRICS.update(HSM)
 print(f"conduction part below the lower Hashin-Shtrikman bound for ks/kg under {HSM['hs_bound_ks_over_kg_eps040']:.1f} at "
-      f"eps = 0.40 and {HSM['hs_bound_ks_over_kg_eps054']:.1f} at 0.54; firebrick (4.48) "
+      f"eps = 0.40 and {HSM['hs_bound_ks_over_kg_eps054']:.1f} at 0.54 (air, phi of Table 4); with line A "
+      f"{HSM['hs_bound_line_a_eps040']:.1f} and {HSM['hs_bound_line_a_eps054']:.1f}; hydrogen, line B, eps = 0.40: "
+      f"{HSM['hs_bound_hydrogen_eps040']:.1f}; firebrick (4.48) "
       f"{HSM['firebrick_below_hs_min_pct']:.0f} to {HSM['firebrick_below_hs_max_pct']:.0f} % below it")
 METRICS["ks_equals_kg_ratio_eps040"] = float(eq16(0.40, 1.0, 0.034, 1.0, 1.0))
 print(f"limit ks = kg at eps = 0.40: Eq. (16) gives ke0/kg = {METRICS['ks_equals_kg_ratio_eps040']:.2f}")
@@ -1211,6 +1218,8 @@ for name, dp in [("Iron sphere", 11.0), ("Porcelain cylinder", 9.05),
     Tc = one_root(g, 0.0, 3000.0)          # scanned over 0 to 3000 degC: exactly one crossing
     cross_T[(name, dp)] = Tc
     print(f"  {name:32s} Dp = {dp:5.2f} mm   t = {Tc:6.0f} degC")
+print("The fire-brick rows and crossing above hold ks at 0.20, the value Table 4 prints for 400 degC. With its constant\n"
+      "ratio ks/kg = 4.48 the crossing is lower; see 'The two readings that do not fit'.")
 METRICS["radiation_half_temp_iron_sphere_C"] = cross_T[("Iron sphere", 11.0)]
 METRICS["radiation_half_temp_firebrick_sphere_C"] = cross_T[("Insulating fire brick, sphere", 5.0)]
 _fine = t4[(t4.solid == "Cement clinker") & np.isclose(t4.Dp_mm, 0.18)].iloc[0]
@@ -2724,15 +2733,19 @@ claims.report();   # the semicolon keeps the notebook from echoing the payload
 # **Use Equation (15) when** you need a stagnant-bed conductivity, you know
 # $\epsilon$, $D_p$, $k_s$ and $k_g$, and you can defend a value for $\varphi$. Take
 # $\beta = \gamma = 1$ for spheres, cylinders and granules (Table 4; page 376: "approximately unity");
-# $k_e^0$ is proportional to $\beta$, and the paper's range for it is 0.82 to 1.0. Raschig rings
+# Table 4 also prints $\beta = 0.9$ for the iron spheres. $k_e^0$ is proportional to $\beta$, for which
+# the paper gives 0.82 to 1.0 in practical beds. Raschig rings
 # need the values of Table 4. The authors' calculated values lie
 # 15.3 <!-- claim: paper_calcd_vs_exp_mean_abs_pct --> % from the measurements of Table 3 on average and
 # 52.0 <!-- claim: paper_calcd_vs_exp_worst_abs_pct --> % at worst. The equation is cheap, and its temperature
 # dependence comes from the radiation terms and from $k_g$ instead of a fit.
 #
 # **Do not use it when $k_s$ is less than about 5.0 <!-- claim: hs_bound_ks_over_kg_eps040 --> times $k_g$ at
-# $\epsilon = 0.40$, or 7.5 <!-- claim: hs_bound_ks_over_kg_eps054 --> times at $\epsilon = 0.54$.** Its conduction part
-# then lies below the lower Hashin-Shtrikman bound, the least that an isotropic bed of the two materials can
+# $\epsilon = 0.40$, or 7.5 <!-- claim: hs_bound_ks_over_kg_eps054 --> times at $\epsilon = 0.54$.** These limits
+# are for air with $\varphi$ of Table 4 (line B), and they rise with $\varphi$: with line A they are
+# 5.9 <!-- claim: hs_bound_line_a_eps040 --> and 10.5 <!-- claim: hs_bound_line_a_eps054 -->, and for hydrogen with line B
+# 8.9 <!-- claim: hs_bound_hydrogen_eps040 --> at $\epsilon = 0.40$. Below the limit the conduction part
+# lies below the lower Hashin-Shtrikman bound, the least that an isotropic bed of the two materials can
 # conduct. The insulating firebrick of Table 4, at 4.48, is already
 # 4 <!-- claim: firebrick_below_hs_min_pct --> to 13 <!-- claim: firebrick_below_hs_max_pct --> % below it. The equation has no
 # conduction through the open void, so for $k_s = k_g$ it gives
@@ -2765,7 +2778,8 @@ claims.report();   # the semicolon keeps the notebook from echoing the payload
 # measurements is 18 <!-- claim: granular_line_a_vs_exp_mean_abs_pct --> % with line A and
 # 26 <!-- claim: granular_line_b_vs_exp_mean_abs_pct --> % with line B, the largest
 # 51 <!-- claim: granular_line_a_vs_exp_worst_abs_pct --> and
-# 56 <!-- claim: granular_line_b_vs_exp_worst_abs_pct --> %. **These values are for air.** Figure 10 gives
+# 56 <!-- claim: granular_line_b_vs_exp_worst_abs_pct --> %. Table 3 does not decide between the lines:
+# for porcelain granules and cement clinker the authors use line B. **These values are for air.** Figure 10 gives
 # the correction for another fluid, about $k_g/k_{air}$ to the power 0.35 <!-- claim: fig10_exponent -->: a factor
 # 2.0 <!-- claim: fig10_factor_H2 --> for hydrogen and 3.0 <!-- claim: fig10_factor_water --> for water. Steel
 # spheres in hydrogen, without radiation, come out a factor
@@ -2804,8 +2818,8 @@ claims.report();   # the semicolon keeps the notebook from echoing the payload
 # same `nu=1` radial operators for Taylor–Aris dispersion; [`D1.1`](../D1.1-froment-fixed-bed-ladder/)
 # holds the two-dimensional fixed bed (`D1.5`). Such a bed needs a radial conductivity with flow,
 # which is $k_e$ of Eq. (6) and not $k_e^0$; that page takes its value from its textbook. The flow
-# term of Eq. (6) is mixing across the flow: $\alpha\beta$ of 0.10 to 0.14 (page 376) is a radial
-# Péclet number of 7 to 10. [`A2.5`](../A2.5-edwards-richardson-dispersion/) treats mixing along the
+# term of Eq. (6) is mixing across the flow: for spheres, cylinders, pellets and broken granules
+# $\alpha\beta$ is 0.10 to 0.14 (page 376), a radial Péclet number of 7 to 10. [`A2.5`](../A2.5-edwards-richardson-dispersion/) treats mixing along the
 # flow, where the Péclet number tends to 2, so one coefficient cannot replace the other.
 #
 # **What would extend this case.** The *measured points* of Figures 14 to 17, digitised with

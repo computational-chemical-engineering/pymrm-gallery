@@ -89,6 +89,7 @@ caveats: >
   granular solids by this page, not by the paper. The emissivity p is never printed; p = 1 is
   assumed, and the curve-end comparison excludes only a large deficit. For ks below about
   5.0 <!-- claim: hs_bound_ks_over_kg_eps040 --> times kg at eps = 0.40 (7.5 <!-- claim: hs_bound_ks_over_kg_eps054 --> times at 0.54) the
-  conduction part of Eq. (15) lies below the lower Hashin-Shtrikman bound for an isotropic bed.
+  conduction part of Eq. (15) lies below the lower Hashin-Shtrikman bound for an isotropic bed. These limits
+  are for air with phi of Table 4 (line B), and they rise with phi.
   Ranz (1952), the
   source of Eq. (1), is cited but not consulted.

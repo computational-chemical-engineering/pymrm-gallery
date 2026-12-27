@@ -516,6 +516,21 @@
       "value": 7.48819132245277,
       "rtol": 1e-06
     },
+    "hs_bound_line_a_eps040": {
+      "kind": "value",
+      "value": 5.892808672355697,
+      "rtol": 1e-06
+    },
+    "hs_bound_line_a_eps054": {
+      "kind": "value",
+      "value": 10.474236760590781,
+      "rtol": 1e-06
+    },
+    "hs_bound_hydrogen_eps040": {
+      "kind": "value",
+      "value": 8.854622158456129,
+      "rtol": 1e-06
+    },
     "firebrick_below_hs_min_pct": {
       "kind": "value",
       "value": 3.855535624488715,
@@ -1319,6 +1334,15 @@
     "hs_bound_ks_over_kg_eps054": [
       "phi of Table 4 read 10 % too large in the comparison with the lower bound"
     ],
+    "hs_bound_line_a_eps040": [
+      "phi of Table 4 read 10 % too large in the comparison with the lower bound"
+    ],
+    "hs_bound_line_a_eps054": [
+      "phi of Table 4 read 10 % too large in the comparison with the lower bound"
+    ],
+    "hs_bound_hydrogen_eps040": [
+      "phi of Table 4 read 10 % too large in the comparison with the lower bound"
+    ],
     "firebrick_below_hs_min_pct": [
       "phi of Table 4 read 10 % too large in the comparison with the lower bound"
     ],
@@ -1979,6 +2003,21 @@
       "sign flip on the contact term in Eq. (15)"
     ],
     "hs_bound_ks_over_kg_eps054": [
+      "1/phi in Eq. (15) read as phi",
+      "gamma(kg/ks) dropped from Eq. (15)'s denominator",
+      "sign flip on the contact term in Eq. (15)"
+    ],
+    "hs_bound_line_a_eps040": [
+      "1/phi in Eq. (15) read as phi",
+      "gamma(kg/ks) dropped from Eq. (15)'s denominator",
+      "sign flip on the contact term in Eq. (15)"
+    ],
+    "hs_bound_line_a_eps054": [
+      "1/phi in Eq. (15) read as phi",
+      "gamma(kg/ks) dropped from Eq. (15)'s denominator",
+      "sign flip on the contact term in Eq. (15)"
+    ],
+    "hs_bound_hydrogen_eps040": [
       "1/phi in Eq. (15) read as phi",
       "gamma(kg/ks) dropped from Eq. (15)'s denominator",
       "sign flip on the contact term in Eq. (15)"
