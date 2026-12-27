@@ -446,7 +446,12 @@ class GrowingParticle:
 
     # -- marches in tau = k_g t
     def march(self, T, start=None):
-        """Integrate to ``tau = T``; returns ``rate(tau)`` and ``volume(tau)`` as functions."""
+        """Integrate to ``tau = T``; returns ``rate(tau)`` and ``volume(tau)`` as functions.
+
+        Raises ``ValueError`` for ``phi_m`` without storage: the monomer flow needs ``s > 0``.
+        """
+        if self.s == 0.0 and self.phi_m != 0.0:
+            raise ValueError("phi_m needs s > 0 in the march: pass s=storage_number(sys)")
         if self.s == 0.0:
             def rhs(t, g):
                 c, e = self.steady(g)
@@ -981,8 +986,10 @@ def study_critical_film(Bi=(80.0, 8.0), q=0.0):
 def study_limits(s=None, Bi=80.0):
     """Parameter values at which the loss vanishes once storage is kept."""
     s = storage_number() if s is None else s
-    phi = monomer_fraction()
-    return {"lim_alpha_storage": no_loss_at(lambda x: dict(a02=x * x, s=s), 3.0, 5.0),
+    phi, M0 = monomer_fraction(), TABLE1["PPs"].M          # s and phi_m are proportional to the monomer content
+    return {"lim_M_flow": no_loss_at(lambda x: dict(a02=A60, s=s * x / M0, Bi=Bi, phi_m=phi * x / M0), 7.0, 10.0, xtol=1e-3),
+            "loss_M9_no_flow": 1.0 - loss_of(a02=A60, s=s * 9.0 / M0, Bi=Bi)[0],
+            "lim_alpha_storage": no_loss_at(lambda x: dict(a02=x * x, s=s), 3.0, 5.0),
             "lim_alpha_storage_film": no_loss_at(lambda x: dict(a02=x * x, s=s, Bi=Bi), 3.0, 5.0),
             "lim_q_storage": no_loss_at(lambda x: dict(a02=A60, q=x, s=s), 0.3, 0.62),
             "lim_q_storage_film": no_loss_at(lambda x: dict(a02=A60, q=x, s=s, Bi=Bi), 0.3, 0.6),
