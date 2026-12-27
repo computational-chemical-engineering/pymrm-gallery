@@ -47,7 +47,7 @@
 # and rise several times faster than the small ones, and the paper states that they largely
 # dictate the gas-phase conversion (p. 2627).
 #
-# Krishna and Ellenberger measured their holdup over a large data set. They report that
+# Krishna and Ellenberger measured the holdup of the large bubbles over a large data set. They report that
 # above 0.1 m/s it is independent of the liquid, of the gas density and of how the
 # gas is distributed, but is affected significantly by the column diameter. This page runs their correlation, Eq. 19, against the
 # markers of their Figure 11, next to the Wilkinson correlation it replaced.
@@ -696,7 +696,7 @@ say(r"""**1. Eq. (19) against the paper's own statistic.** On this figure the me
 deviation is <<mad:.3f>>. The paper's Table 3 gives $\delta = <<d_ours:.3f>>$ for its Eqs. 8 and
 19 over its full set. Same order, and this is one column and one liquid, so exact agreement
 is neither expected nor a test. The paper's check on data outside its fit is the second row of Table 3 (p. 2634): 241 points of
-Wezorke (1986), with $\delta = 0.24$ for Eqs. 8 and 19 and 1.48 for Wilkinson. The scatter is not digitisation: moving every abscissa by
+Wezorke (1986), in columns of 0.09 to 0.441 m with water, ethylene glycol and propylene glycol, with $\delta = 0.24$ for Eqs. 8 and 19 and 1.48 for Wilkinson. The scatter is not digitisation: moving every abscissa by
 <<dx:pct1>> and every holdup by <<dy:pct1>> at once, in the direction that raises the predicted
 to measured ratio, moves the mean absolute deviation by only <<shift:.2f>> percentage points.
 
@@ -944,8 +944,8 @@ plt.show()
 say(r"""**Where Eq. 19 applies.** The paper recommends Eq. 19 over Wilkinson for the large-bubble holdup, with Reilly's Eq. 8 for the
 transition, and on this figure the level supports that. For the total holdup the two do equally well: Table 3 gives an average
 relative deviation of <<dt:.2f>> for Eqs. 8, 19 and 20 and <<dw:.2f>> for Wilkinson. The runs are solid-free, near atmospheric pressure. The
-range is $U >$ <<win:g>> m/s, dispersion height above 1 m and columns of 0.1 to <<dmax:g>> m, with water, tetradecane, two paraffin
-oils (1 to 2.9 mPa s) and dilute polyacrylamide solutions as liquids (Table 2): that no liquid property is needed was found for these. The authors state it
+range is $U >$ <<win:g>> m/s, dispersion height above 1 m and columns of 0.1 to <<dmax:g>> m, with water, tetradecane and two paraffin
+oils (1 to 2.9 mPa s for these four), and dilute polyacrylamide solutions (zero-shear viscosity 50 to 350 mPa s), as liquids (Table 2): that no liquid property is needed was found for these. The authors state it
 for gas densities up to <<rsf6:g>> kg/m³, but their SF₆ runs stop at <<usf6:g>> m/s (Table 1), so above
 <<win:g>> m/s the data end at argon, <<rar:g>> kg/m³; they write that "The validity of this conclusion
 needs to be tested for higher gas densities" (p. 2633). For helium at low excess velocity
@@ -961,8 +961,9 @@ column diameter; at <<d:g>> m Eq. 19 would give <<low:pct0>> less.
 **At elevated pressure do not use it as it stands.** Krishna and Sie (2000) multiply the
 large-bubble rise velocity by $\sqrt{<<rref:g>>/\rho_G}$, which raises the holdup by a factor
 <<fac:.1f>> at <<rp:g>> kg/m³ (`F2.4`). Figure 11 does not show such a factor: its SF₆ markers, at <<rsf6:g>> kg/m³ but near
-atmospheric pressure and below <<win:g>> m/s, lie on average <<s6:+pct0>> from Eq. 19 as it stands. The closure of `F2.3`, for a
-reactor at pressure, has no such factor either.""",
+atmospheric pressure and below <<win:g>> m/s, deviate on average by <<s6:+pct0>> from Eq. 19 as it stands. The closure of `F2.3`, for a
+reactor at pressure, has no such factor either. This page cannot decide between the two: at pressure, calculate with and
+without the factor.""",
     dt=P["delta_eps_total_this_work"], dw=P["delta_eps_total_wilkinson"], s6=M["sf6_over_eq19"],
     win=K["window"], dmax=P["D_T_max"], rsf6=GAS["SF6"], usf6=P["U_max_SF6"], rar=GAS["argon"], hb=-M["helium_over_eq19_reading_b"],
     d=K["d_big"], low=-M["eq19_vs_f23_prefactor_large_column"], rref=P["f24_rho_G_ref"],
@@ -973,13 +974,15 @@ reactor at pressure, has no such factor either.""",
 # velocity. When predicting rather than correlating you do not have that, and the
 # paper's recommendation is to substitute Reilly's $U_{\mathrm{trans}}$, which is
 # what its own model curves do. Reilly's Eq. 8 has limits of its own (p. 2630). With
-# $B = 3.85$ it is a very good estimate for air with water and with tetradecane. For a
-# liquid mixture such as paraffin oil it is too low. It was developed on data up to
+# $B = 3.85$ the paper calls it a very good estimate of the dense-phase voidage for air with
+# water and with tetradecane. The velocity is less close: for air in tetradecane Eq. 8 gives
+# 0.028 m/s, and the measured $U_{df}$ in Figure 6 is 0.023 m/s. For liquid mixtures such as
+# paraffin oil the voidage from Eq. 8 is too low. It was developed on data up to
 # $\varepsilon_{\mathrm{trans}} = 0.32$, which it reaches in tetradecane at the density of SF₆.
 #
 # Give `wilkinson` the excess over Wilkinson's own transition velocity (Eq. 2,
 # `wilkinson_transition` in `F1.3`), not over that of `reilly_transition`: for air in
-# tetradecane the latter gives a lower holdup, most of all near 0.1 m/s.
+# tetradecane the latter gives a holdup that is 18 % lower at 0.1 m/s and 4 % lower at 0.3 m/s.
 #
 # **Related pages.** `F2.3` (a reactor model with the slurry form of this closure), `F2.4` (its pressure rule), `F1.3` (Wilkinson's
 # correlation end to end, and the abscissa question), `F3.1` (gas–liquid reaction

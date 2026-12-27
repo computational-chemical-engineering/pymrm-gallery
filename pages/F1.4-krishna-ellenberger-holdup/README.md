@@ -46,7 +46,7 @@ algebra; no pymrm operator appears on the page, and the page says so. To reuse
 dictionary `K`. Every argument is in SI; the parameters file is in mPa s and mN/m, and
 `si_parameters` converts it. Do not use Eq. 19 for a concentrated slurry (`F2.3` has
 the form for a high solids fraction) and do not use it at elevated pressure as it stands (`F2.4` has the
-correction; Figure 11 does not show it: its SF₆ markers, near atmospheric pressure, lie on average
+correction; Figure 11 does not show it: its SF₆ markers, near atmospheric pressure and below 0.1 m/s, deviate on average by
 -5 % <!-- claim: sf6_over_eq19 --> from Eq. 19).
 
 **The gas labels are incomplete on purpose.** The four series on Figure 11
