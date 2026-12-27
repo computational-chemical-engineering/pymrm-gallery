@@ -54,7 +54,7 @@ air and -23 % <!-- claim: total_dev_fig5_argon --> for argon from the markers of
 it gives the small bubbles almost nothing. Over the large-bubble markers of all gases together, taken at air density, it gives
 79 % <!-- claim: churn_eps_b_dev --> too much. The two errors largely cancel in the total, the
 only holdup the correlation was fitted to. For the split, in water or tetradecane above 0.1 m/s, use Reilly's Eq. 8 with Krishna and
-Ellenberger's Eq. 19; their data there go no further than argon, 1.83 kg/m³.
+Ellenberger's Eq. 19; their data there go no further than argon, 1.83 kg/m³, and in water only to air.
 
 **The transition equation. This is the authors' own finding, made specific.** Krishna and Ellenberger
 write that "the Wilkinson correlation severely underpredicts the values of the
@@ -184,6 +184,8 @@ boundary, which is a structural identity, **not** a transcription check.
   either paper". Figure 3 of the source shows the measured transition point, and neither equation gives it. The source
   tests Eq. 8 as an estimate of the dense-phase voidage above 0.1 m/s. The 1992 paper was not read.
 - 2026-12-27: said "For a pressurised column neither closure has support in this source". That holds above the density of
-  SF₆, not for every pressurised column: hydrogen at 20 bar is lighter than argon at 1 bar.
-- 2026-12-27: advised not to use Eq. 8 "where it returns more than 0.32". That limit is too generous: for SF₆ in
-  tetradecane Eq. 8 gives 0.32, more than the whole measured holdup, 0.27 to 0.30.
+  SF₆, not for every pressurised column: hydrogen at 20 bar and room temperature (about 1.6 kg/m³) is
+  lighter than the argon of the source (1.83 kg/m³).
+- 2026-12-27: advised not to use Eq. 8 "where it returns more than 0.32". That limit is the largest value in
+  the data behind Eq. 8 (p. 2630), not a tested one: for SF₆ in tetradecane, just past it, Eq. 8 gives 0.324, more than the
+  whole measured holdup, 0.27 to 0.30.

@@ -111,7 +111,7 @@ caveats: >
   a quotation of its authors, and 14 kg/m3 is only where eq. 2 crosses a FIXED
   0.15, which is a lower bound on adequacy rather than a crossover, because the
   measured dense-phase voidage rises with density too. Krishna and Ellenberger
-  are replacing this correlation, so they are a hostile witness, and every claim
+  propose another correlation in its place, and every claim
   of theirs used here is attributed. This is an algebraic closure, not a
   discretised model; no pymrm operator appears and the page says so rather than
   inventing a PDE. The measurements used are the total holdup markers of Figure 5,

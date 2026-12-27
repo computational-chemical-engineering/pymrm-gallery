@@ -39,7 +39,8 @@
 # bubbles, and over the large-bubble markers of all gases, each taken as air, it gives about 80 % too much. The two
 # errors largely cancel in the total, the only holdup the correlation was fitted to. For a reactor model that needs
 # the split, in water or tetradecane above 0.1 m/s, use Reilly's transition equation with Krishna and Ellenberger's
-# Eq. 19; their data there go no further than argon, 1.83 kg/m³.**
+# Eq. 19; their data there go no further than argon, 1.83 kg/m³, and in water
+# only to air.**
 #
 # The numbers are computed below, on markers and points of Figures 5, 6 and 11 of Krishna and Ellenberger (1996).
 
@@ -129,8 +130,8 @@ def say(text, **v):
 # original paper, *AIChE Journal* **38**(4) 544–554 (1992), was not available. What
 # is used here is the correlation **as reprinted in full by Krishna and Ellenberger
 # (1996)**, their Eqs. 1–4, verified equation by equation on 600 dpi renders of
-# that paper. Krishna and Ellenberger are testing Wilkinson's correlation and
-# replacing it, so they are a hostile witness rather than a neutral one; every
+# that paper. Krishna and Ellenberger test Wilkinson's correlation and propose
+# another one; every
 # statement on this page that depends on their opinion is marked as theirs. What
 # does *not* depend on them is the algebra, which is what most of this page is
 # about. Wilkinson et al. (1992) are cited as the origin of the result; Krishna and
@@ -1854,7 +1855,9 @@ print("extrapolations, drawn to show where they disagree, not to settle it.")
 # `reilly_transition` and `eq19` take SI arguments, and *must* take SI arguments: the
 # constants of Eqs. 2, 8 and 19 carry units, and `K` holds $g$ in m/s². To lift them,
 # take the dictionary `K`, the helper `morton` and the defaults `TETRA` and `D_T` with
-# them. `wilkinson(U, rho_G, liquid)`
+# them. Some values come from the data files: write `B=3.85` and `D_max=0.63` in `K`,
+# `TETRA = (763, 2.2e-3, 0.027)` (density, viscosity and surface tension in SI units) and
+# `D_T = 0.10`. `wilkinson(U, rho_G, liquid)`
 # runs the whole correlation from a superficial velocity and returns every
 # intermediate; below $U_{\mathrm{trans}}$ it returns the homogeneous branch.
 # Every constant is in the dictionary `K`; pass a modified copy as
@@ -1876,12 +1879,13 @@ no density at which the page's own figure shows Eq. 2 overtaking it, and the
 measured dense-phase voidage rises with density too, which Eq. 2's ceiling caps.
 
 **A pressurised column: judge it by its gas density.** In both closures pressure enters
-only through the gas density. Hydrogen at 20 bar and room temperature (about 1.6 kg/m³) is lighter than argon at
-1 bar. The source compares Eq. 8 with a measured dense-phase voidage up to argon,
-<<rho_ar:g>> kg/m³ (Figure 6). At SF₆, <<rho_sf:g>> kg/m³, Eq. 8 is too high in tetradecane: it
+only through the gas density. Hydrogen at 20 bar and room temperature (about 1.6 kg/m³) is lighter than
+the argon of the source. The source compares Eq. 8 with a measured dense-phase voidage up to argon,
+<<rho_ar:g>> kg/m³ (Figure 6). At SF₆, <<rho_sf:g>> kg/m³, the runs end at 0.075 m/s. There Eq. 8 is too high in tetradecane: it
 gives <<e_sf:.2f>>, while the total holdup of Figure 5, large bubbles included, is
 <<t0:.2f>> to <<t1:.2f>> at 0.06 to 0.075 m/s (read by eye). Eq. 2 gives <<w_sf:.2f>> there, so
-Eq. 8 remains the better of the two. Above the SF₆ density **neither** closure has
+Eq. 8 remains the better of the two. Above 0.1 m/s it is not tested with SF₆. The authors note that the data
+behind Eq. 8 go up to a transition holdup of 0.32 (p. 2630). Above the SF₆ density **neither** closure has
 support in this source, and at high enough density Eq. 8 gives
 $\varepsilon_{\mathrm{trans}} > 1$.
 
@@ -1889,7 +1893,8 @@ $\varepsilon_{\mathrm{trans}} > 1$.
 tetradecane (0.10 m column, sintered glass plate) the homogeneous regime of Figure 3 ends
 at about <<u3:.3f>> m/s and a holdup of about <<e3:.2f>> (read by eye). Eq. 8 gives
 <<ur:.3f>> m/s and <<er:.2f>>, Eq. 2 gives <<uw:.4f>> m/s and <<ew:.3f>>. What the
-source tests is Eq. 8 as an estimate of the dense-phase voidage and velocity above 0.1 m/s.
+source tests is Eq. 8 as an estimate of the dense-phase voidage and velocity above 0.1 m/s. The authors
+recommend Eq. 8 for the transition parameters too (p. 2634); for this case it does not agree with their Figure 3.
 """, he=_e8[0] / FIG6_EPS_DF[0] - 1, air=_e8[1] / FIG6_EPS_DF[1] - 1, ar=_e8[2] / FIG6_EPS_DF[2] - 1,
     rho_ar=GAS["argon"], rho_sf=GAS["SF6"], e_sf=float(reilly_transition(GAS["SF6"])[0]),
     w_sf=float(wilkinson_transition(GAS["SF6"])[0]), t0=SF6_TOTAL[0], t1=SF6_TOTAL[1],
