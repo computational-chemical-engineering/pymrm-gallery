@@ -34,6 +34,9 @@ Franckaerts and Froment (1964) fit a dual-site rate equation to the dehydrogenat
 - 2026-12-23: the page stated "Dissociated hydrogen fits worse on six of the seven sets tried". That law had no adsorption term for acetaldehyde. With both adsorption terms, hydrogen dissociated, the fit is at least as good as the paper's law (0.98 <!-- claim: kr_diss_66 --> times its sum of squares on the full set), so the data cannot tell whether hydrogen dissociates.
 - 2026-12-23: the page stated "Do not quote 15.8 % as the error of these equations". The test was made for the azeotropic feed only. For feeds with acetaldehyde no measured rate is printed, and against rates rebuilt from Table 4 these feeds deviate by 15.9 <!-- claim: mixed_alone_lo --> to 20.0 <!-- claim: mixed_alone_hi --> % on average.
 - 2026-12-23: the page stated "With 2.00, 3 of the lines still miss their tables by more than rounding allows" and "The slopes alone do not decide". The 3 lines miss the mean of their table. The slopes allow `1.987` for 8 <!-- claim: slope_ok_usual --> of 11 lines and `2.00` for 5 <!-- claim: slope_ok_line -->, within the rounding of E' and of the cells.
+- 2026-12-27: the description of the page said that the printed lines "agree with" a gas constant of 2.00. They lie closer to the paper's tables with it than with 1.987.
+- 2026-12-27: the advice on the equilibrium constant gave the slope of the line and not the line.
+- 2026-12-27: `C2.5` was named as a page that tests printed kinetics against data. It tests them against the paper's own simulations.
 
 ## Files
 
