@@ -1259,10 +1259,11 @@ print(f"Cause at T: the third cumulant removes a factor {R4['r4_skew_factor'][0]
 #   0.008 (0.0006 at $\gamma x = 50$, $\nu = 0.01$). It is slightly negative in the leading tail.
 # - Another particle model changes only $y_D(s)$: the `ldf` form of `Exact` is the
 #   linear-driving-force particle of [`J1.5`](../J1.5-ldf-breakthrough/) in the same inversion.
-#   Without a cut-off of your own it needs $\gamma x > 8(1 + 5\nu)$; for a shorter bed pass one.
-#   A cut-off `L` of 20 or more leaves an error of about
-#   $e^{-5\gamma x/(1 + 5\nu)}/(\pi\,\sigma\theta\,L^2)$ or less (tested below). It is largest at early
-#   times and grows with the film resistance: take a larger `L` there.
+#   Without a cut-off of your own it needs $\gamma x > 8(1 + 5\nu)$. For a shorter bed use its closed form
+#   `u_ldf_closed(gx, nu, st)` in the next cell, which needs no cut-off, or pass an `L`. A cut-off `L` of 20 or more
+#   leaves an error of about $e^{-5\gamma x/(1 + 5\nu)}/(\pi\,\sigma\theta\,L^2)$ or less (tested in the next cell).
+#   For an error of at most $\delta$ from the time $\sigma\theta_1$ on, take
+#   $L = [e^{-5\gamma x/(1 + 5\nu)}/(\pi\,\sigma\theta_1\,\delta)]^{1/2}$, or 20 if that is larger.
 #
 # **Related pages.** [`J1.5`](../J1.5-ldf-breakthrough/) (the single sphere and the LDF
 # constant), `J1.6` (planned) (Thomas and Bohart-Adams),
@@ -1281,15 +1282,25 @@ def u_ldf_closed(gx, nu, st):
     return ncx2.sf(2 * k * gx, 2, 2 * k * 1.5 * st)
 
 
-_st = np.geomspace(0.002, 6, 1500)
+def study_cut(rule_nu=True, show=False):
+    """Largest error that a cut-off L leaves in the ldf form, over the rule of the Reuse section."""
+    st, worst = np.geomspace(0.002, 6, 1500), 0.0
+    for gx, nu, L in ((5, 0, 30), (1, 0, 30), (5, 1, 30), (1, 0.2, 60), (3, 0.1, 20)):
+        e = np.abs(Exact(gx, nu, st_max=6.0, form="ldf", L=L).u(st) - u_ldf_closed(gx, nu, st))
+        rule = np.exp(-5 * gx / (1 + 5 * nu * rule_nu)) / (np.pi * st * L ** 2)
+        big = e > 1e-9                    # smaller errors are only reported as below 1e-9
+        if big.any():
+            worst = max(worst, float(np.max(e[big] / rule[big])))
+        if show:
+            cells = ((f"{e.max():.1e}", f"{e[st >= 0.1].max():.1e}", f"{np.max(e[big] / rule[big]):.2f}")
+                     if big.any() else ("below 1e-9", "below 1e-9", "all below 1e-9"))
+            print(f"{gx:4g} {nu:4g} {L:4g}   " + cells[0].ljust(29) + cells[1].ljust(15) + cells[2])
+    return {"cut_error_over_rule": (worst, dict(kind="bound", max=1.01, basis="theory",
+            note="error of the cut-off in the ldf form over exp(-5 gx/(1 + 5 nu))/(pi st L^2), L of 20 or more"))}
+
+
 print("  gx   nu    L   largest error, st >= 0.002   at st >= 0.1   largest error / rule")
-for _gx, _nu, _L in ((5, 0, 30), (1, 0, 30), (5, 1, 30), (1, 0.2, 60), (3, 0.1, 20)):
-    _e = np.abs(Exact(_gx, _nu, st_max=6.0, form="ldf", L=_L).u(_st) - u_ldf_closed(_gx, _nu, _st))
-    _rule = np.exp(-5 * _gx / (1 + 5 * _nu)) / (np.pi * _st * _L ** 2)
-    _big = _e > 1e-9                      # below this the ratio is round-off, not the cut-off
-    _ratio = f"{np.max(_e[_big] / _rule[_big]):.2f}" if _big.any() else "all below 1e-9"
-    print(f"{_gx:4g} {_nu:4g} {_L:4g}   " + (f"{_e.max():.1e}" if _big.any() else "below 1e-9").ljust(29)
-          + (f"{_e[_st >= 0.1].max():.1e}" if _big.any() else "below 1e-9").ljust(15) + _ratio)
+CUT = study_cut(show=True)
 
 # %% [markdown]
 # ### Claims and the defect-injection table
@@ -1299,7 +1310,7 @@ for _gx, _nu, _L in ((5, 0, 30), (1, 0, 30), (5, 1, 30), (1, 0.2, 60), (3, 0.1, 
 # whether each claim's own check catches the change.
 
 # %%
-BASE = {"R1": R1, "R2": R2, "R3": R3, "R4": R4, "EW": EW, "V": V, "V4": V4, "V5": V5}
+BASE = {"R1": R1, "R2": R2, "R3": R3, "R4": R4, "EW": EW, "V": V, "V4": V4, "V5": V5, "CUT": CUT}
 for study in BASE.values():
     for name, (val, spec) in study.items():
         spec = dict(spec)
@@ -1313,7 +1324,7 @@ for study in BASE.values():
 
 STUDY_FN = {"R1": lambda **k: study_r1(**k)[0], "R2": lambda **k: study_r2(**k)[0],
             "R3": lambda **k: study_r3(**k)[0], "R4": study_r4, "EW": study_ew, "V": study_v,
-            "V4": study_v4, "V5": study_v5}
+            "V4": study_v4, "V5": study_v5, "CUT": study_cut}
 K_SWAP = dict(K0, swap_hd=True)
 K_SIN = dict(K0, hd1_sin_sign=-1.0)
 K_PI = dict(K0, c_int=1 / np.pi)
@@ -1346,6 +1357,7 @@ ROWS = [
                                          "V5": dict(npp_prod=2)}),
     ("band 0.10 to 0.90 for reading (b)", {"R3": dict(band=(0.10, 0.90))}),
     ("third cumulant halved in the Edgeworth form", {"EW": dict(k3_scale=0.5)}),
+    ("film left out of the cut-off rule", {"CUT": dict(rule_nu=False)}),
 ]
 claims.define_rows([lab for lab, _ in ROWS])
 TABLE, CRASHED, NO_NUMBER = [], [], []

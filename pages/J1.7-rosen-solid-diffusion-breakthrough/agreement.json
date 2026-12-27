@@ -491,6 +491,13 @@
       "max": 1e-13,
       "basis": "tolerance",
       "note": "production rule against all four knobs refined together"
+    },
+    "cut_error_over_rule": {
+      "kind": "bound",
+      "value": 1.0013837889049073,
+      "max": 1.01,
+      "basis": "theory",
+      "note": "error of the cut-off in the ldf form over exp(-5 gx/(1 + 5 nu))/(pi st L^2), L of 20 or more"
     }
   },
   "quoted": {
@@ -799,10 +806,13 @@
     ],
     "ew_lowest": [
       "third cumulant halved in the Edgeworth form"
+    ],
+    "cut_error_over_rule": [
+      "film left out of the cut-off rule"
     ]
   },
   "rows": {
-    "defined": 19,
-    "recorded": 19
+    "defined": 20,
+    "recorded": 20
   }
 }
