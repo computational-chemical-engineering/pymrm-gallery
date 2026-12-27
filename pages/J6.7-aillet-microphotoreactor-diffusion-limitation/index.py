@@ -41,7 +41,8 @@
 #
 # The *light dose* is the light received per volume of liquid during its stay; here it is the dose that gives 95 %
 # when the depth is mixed. The *absorbance* is Napierian and is 10 in the example: reactant and product together,
-# each at the inlet concentration of the reactant. The table for a product that absorbs more, less or not at all, for
+# each at the inlet concentration of the reactant; the liquid itself has an absorbance of 5 at every conversion,
+# which is 2.2 on the decadic scale. The table for a product that absorbs more, less or not at all, for
 # light through one wall, and the limit without diffusion follow in the Results.
 
 # %%
@@ -719,15 +720,19 @@ print(f"run time (here {time.time() - T_START:.0f} s; " + ", ".join(f"{k} {v:.0f
 # ## Reuse
 #
 # - **Your own channel.** `model.channel_report` takes the depth, the flux at each lit wall, the inlet concentration, the
-#   diffusivity and the two molar absorption coefficients, and returns the loss and its parts at one light dose: the
-#   dose that would give the conversion `X` (0.95 unless you give another) if the depth were mixed. It also returns the
+#   diffusivity, the two molar absorption coefficients and the quantum yield (`quantum_yield`, 1 unless you give it),
+#   and returns the loss and its parts at one light dose: the
+#   dose that would give the conversion `X` (0.95 unless you give another) if the depth were mixed. Both walls are lit unless you pass `both_sides=False`. It also returns the
 #   residence time that belongs to this dose. For your own residence time, vary `X` until the two agree. The coefficients are
 #   NAPIERIAN, in m² mol⁻¹: multiply a decadic value in L mol⁻¹ cm⁻¹ by $0.1\ln 10$. The function was tried against a
 #   separate finite-difference program in laboratory units, for absorbance 1 to 30, $b$ from 0.1 to 1, $Da_{II}$ from 0.3
 #   to 21, one and both walls lit; the losses agreed to 0.001 points.
 # - **Isotropic light** (`collimation=2`) acts as twice the absorbance in this model. Tried in the same way.
-# - **An unstirred layer lit for a time $\tau$** without flow is the run with an even velocity (`flow="flat"`), with $\tau$ as the residence
-#   time. Tried in the same way.
+# - **An unstirred layer lit for a time $\tau$** without flow is the run with an even velocity, with $\tau$ as the
+#   residence time. `channel_report` gives its loss as `light_only`; its `conversion` and `both` are for laminar flow.
+#   For your own $\tau$, take `g = model.numbers_from_lab(...)` with the same arguments as `channel_report`, without
+#   `X` (also `quantum_yield` and `both_sides`), and call `model.conversion(A=g["A"], b=g["b"],
+#   dose=tau / g["tau_r"], daii=g["daii"], v=g["v"], flow="flat")`. Tried in the same way.
 # - **To reduce the loss** at absorbance 10, lower the flux and lengthen the stay at the same dose (table of R1); the
 #   amount converted per lit area and time then falls almost in proportion to the flux. If the solubility allows it,
 #   halve the depth and double the inlet concentration and keep the flux (the geometry of the paper's second case,
