@@ -31,8 +31,9 @@
 # resistance, take particle volume over external surface area as the length in the
 # Thiele modulus and read the effectiveness factor off the flat-plate curve. Count every
 # face that the gas reaches, also the wall of an open hole, and no sealed face. For the fourteen shapes
-# computed here the result is never too low. It is up to 0.1165 too high, near a modulus of 1, and up to
-# 21 % of the true value too high, near a modulus of 1.5. The lowest of the fourteen is the cube, not the sphere: at the
+# computed here the result is never too low. The effectiveness factor, which runs from 0 to 1,
+# comes out up to 0.1165 too high, near a modulus of 1. As a share of the true value the error is largest
+# near a modulus of 1.5: 21 %. The lowest of the fourteen is the cube, not the sphere: at the
 # same modulus it lies up to 3.9 % below the sphere, while a circular cylinder two
 # diameters long lies up to 0.95 % below it. This is not a bound for every pellet:
 # five plates of very different thickness, joined into one wide particle, fall 0.164
@@ -141,7 +142,7 @@ def eta_both(pel, lam, key=None):
 # **Why this page is not [`B1.1`](../B1.1-thiele-weisz-hicks/).** That page plots
 # the collapse and reports the residual spread between Thiele's three geometries,
 # three curves that all have closed forms. The question here is the one Aris
-# declined: what happens for other shapes. Corners, edges,
+# left open: what happens for other shapes. Corners, edges,
 # hollow interiors, finite aspect ratios.
 #
 # **Later work on the same question.** Luss and Amundson,
@@ -1675,16 +1676,20 @@ display(Markdown(
 # `solve(lam)` and `eta(lam)` take $\lambda a$, with $a$ the unit of `extent`, and not
 # $\Lambda$. The functions `slab`, `long_cylinder`, `sphere`, `spherical_shell`,
 # `finite_cylinder`, `square_rod` and `cube` of `model.py` return the pellet and `va` = $(v_p/s_x)/a$: call `eta(Lam / va)`. A hole
-# is sealed by default. `bc_low=EXPOSED` opens the low end of every axis: use it for one
-# radial axis only, because in a finite ring it opens the mid-plane as well.
+# is sealed by default. `bc_low=EXPOSED` opens the low end of every axis: in a
+# finite ring give the axial axis the full length, because on the half length it opens the
+# mid-plane. Then calculate $v_p/s_x$ yourself with the wall of the hole in it:
+# `spherical_shell` returns `va` for the sealed hole.
 #
-# To put kinetics other than first order on it, replace the
-# `lambda**2 * jac_react` term with a `NumJac((*shape, 1))` Jacobian of the rate
-# and a Newton solve; the diffusion operator is unchanged. Do not read the result with
-# `Pellet.eta` then: it averages $\chi$, which is the effectiveness factor for first order
-# only. Average the rate instead, scaled to 1 at $\chi = 1$:
-# `np.sum(pel.volume * rate(chi)) / np.sum(pel.volume)`. Check that `newton` reports
-# success, above all for orders below one, where part of the pellet can run empty. That is the step `B1.3`
+# To put kinetics other than first order on it, write `rate(chi)` with `rate(1) = 1`, and let
+# `newton` solve `pel.jac_diff @ chi.ravel() + pel.g_diff + lam**2 * r.ravel() = 0` with the
+# Jacobian `pel.jac_diff + lam**2 * J`, where `r, J = NumJac((*pel.shape, 1))(rate, chi)` and
+# `chi` has the shape `(*pel.shape, 1)`. Do not read the result with `Pellet.eta`: it averages
+# $\chi$, which is the effectiveness factor for first order only. Average the rate instead,
+# with `chi` back in the shape `pel.shape`: `np.sum(pel.volume * rate(chi)) / np.sum(pel.volume)`.
+# Check that `newton` reports success. For orders below one part of the pellet can run
+# empty: write the rate with `np.maximum(chi, 0)`. There `newton` can report no success although
+# the average is right: compare a second grid. That is the step `B1.3`
 # takes: `B1.3` puts this same $v_p/s_x$ in Bischoff's generalised modulus, which
 # he derived for a slab.
 #

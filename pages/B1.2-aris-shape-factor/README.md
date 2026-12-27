@@ -15,10 +15,10 @@ One review blocker is open; see below and `meta.yaml`'s `blocker` block.
 resistance, take particle volume over external surface area as the length in the
 Thiele modulus and read the effectiveness factor off the flat-plate curve. Count every face that the gas
 reaches, also the wall of an open hole, and no sealed face. For the fourteen shapes computed
-here the result is never too low. It is up to
-0.1165 <!-- claim: band_all_shapes --> too high, near a modulus of 1, and up to
-21 <!-- claim: plate_over_cube_max_pct --> % of the true value too high, near a modulus of
-1.5 <!-- claim: plate_over_cube_max_pct_Lambda -->. The lowest of the fourteen is the cube, not the sphere: at the same modulus it
+here the result is never too low. The effectiveness factor, which runs from 0 to 1, comes out up to
+0.1165 <!-- claim: band_all_shapes --> too high, near a modulus of 1. As a share of the true value the error is
+largest near a modulus of 1.5 <!-- claim: plate_over_cube_max_pct_Lambda -->:
+21 <!-- claim: plate_over_cube_max_pct --> %. The lowest of the fourteen is the cube, not the sphere: at the same modulus it
 lies up to 3.9 <!-- claim: cube_below_sphere_max_pct --> % below the sphere, while
 a circular cylinder two diameters long lies up to
 0.95 <!-- claim: cyl_LD2_below_sphere_max_pct --> % below it. This is not a
@@ -149,7 +149,7 @@ you get a perfectly convergent solution to a different problem, with no warning.
 ## Relationship to B1.1
 
 `B1.1` plots the Aris collapse for Thiele's three geometries. This page is about
-the shapes that have no closed form, and cross-links to `B1.1` rather than
+the other shapes, and cross-links to `B1.1` rather than
 restating it.
 
 ## Corrections
