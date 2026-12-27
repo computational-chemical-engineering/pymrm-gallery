@@ -11,22 +11,21 @@ appeared as Wammes, Middelkamp, Huisman, de Baas and Westerterp, AIChE J. 37 (19
 
 ## Finding
 
-**At elevated pressure the liquid hold-up and the pressure gradient of a trickle
-bed have to be predicted together, because each of the two correlations of Wammes
-and Westerterp contains the other quantity. Solved as a pair, with nothing
-fitted, they reproduce the dynamic hold-ups of Fig. 7 with a mean deviation of
-2.9 % <!-- claim: holdup_mean_abs_dev --> and the pressure gradients of Fig. 6
-with 10.4 % <!-- claim: pgrad_mean_abs_dev -->, almost all of it overprediction.
-When the gas density falls from `52.2` to `10.4 kg/m³` the measured hold-up rises
-by 9.2 <!-- claim: gas_density_shift_meas_pct --> % and the predicted one by
-13.1 <!-- claim: gas_density_shift_model_pct --> %; that is the size of the gas
-effect, not a test of density against pressure. The comparison covers trickle
-flow of water or ethanol over packings of about `3 mm` at up to
-6.3 <!-- claim: fig6_max_n2_pressure_mpa --> MPa, with points from the same experiments
-as the correlations, although 11 <!-- claim: fig6_n_re_g_below_200 --> of the 20 pressure
-gradients lie below the gas Reynolds number of `200` at which the printed fitting range
-of their correlation starts. It therefore checks the printed equations and constants, not
-how well they predict another bed.**
+**The two trickle-bed correlations of Wammes and Westerterp each contain the quantity that the other one
+predicts, so the liquid hold-up and the pressure gradient have to be solved as a pair. Only where the pressure
+gradient is below about a tenth of the weight of the liquid per volume does the gas hardly change the hold-up.
+Solved as a pair, with nothing fitted, the correlations reproduce the 16 dynamic hold-ups of the paper's Fig.
+7 (water on `3.2 mm` cylinders) with a mean deviation of 2.9 % <!-- claim: holdup_mean_abs_dev --> and the 20
+pressure gradients of its Fig. 6 (ethanol on `3 mm` spheres) with 10.4 % <!-- claim: pgrad_mean_abs_dev -->,
+almost all of it overprediction. At a gas velocity of `0.05 m/s` the measured hold-up rises by
+9.2 <!-- claim: gas_density_shift_meas_pct --> % and the predicted one by
+13.1 <!-- claim: gas_density_shift_model_pct --> % when the gas density falls from `52.2` to `10.4 kg/m³`.
+This is the size of the gas effect at that velocity, not a test of density against pressure. The gas densities
+go up to `73 kg/m³`, which is nitrogen at 6.3 <!-- claim: fig6_max_n2_pressure_mpa --> MPa. The points come
+from the same experiments as the correlations, although 11 <!-- claim: fig6_n_re_g_below_200 --> of the 20
+pressure gradients lie below the gas Reynolds number of `200` at which the printed fitting range of their
+correlation starts. The comparison therefore checks the printed equations and constants, not how well they
+predict another bed.**
 
 The page closes the paper's two mutually dependent correlations, pressure
 gradient (Eq. 8, containing the hold-up) and dynamic hold-up (Eq. 9, containing
@@ -121,3 +120,9 @@ GALLERY_OFFLINE=1 PYTHONPATH=shared python -m pytest -q pages/G1.7-wammes-high-p
   correlations were fitted to". They come from the same experiments, but
   11 <!-- claim: fig6_n_re_g_below_200 --> of the 20 pressure gradients lie below the
   printed fitting range of Eq. (8), and the paper does not say whether they were used.
+- 2026-12-27: the opening said that the hold-up and the pressure gradient have to be predicted together "at elevated
+  pressure". The two correlations contain each other at every pressure; what decides is the pressure gradient relative to
+  the weight of the liquid (p. 412). It also gave the size of the gas effect without its gas velocity.
+- 2026-12-27: the Reuse section named a high-pressure hydrogenation as an example inside the ranges. Hydrogen is light: at
+  7 MPa, 300 K and `0.1 m/s` over the `3 mm` spheres its Reynolds number is 96 <!-- claim: h2_re_g -->, below the `200` at
+  which the range starts. It also did not say that the data come from two packings only.
