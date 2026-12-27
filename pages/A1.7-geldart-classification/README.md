@@ -1,7 +1,7 @@
 # A1.7: Geldart's powder groups
 
-Geldart's powder groups come from two boundaries on a map of particle size
-against density difference: group A (the bed expands smoothly before it bubbles)
+Geldart's powder groups A, B and D come from two boundaries on a map of particle size
+against density difference (group C, the cohesive powders, has only a band, drawn to separate the reported powders): group A (the bed expands smoothly before it bubbles)
 turns into B (it bubbles as soon as it fluidises) at `(rho_s - rho_f) d' = 225`,
 and B turns into D (large or very dense particles, which can be made to spout) at
 `(rho_s - rho_f) d'^2 = 1e6`, with `rho` in g/cm3 and `d'` the mean
@@ -13,8 +13,8 @@ criterion is right on 2 <!-- claim: AB_discriminating_rows_agreeing -->.** Gelda
 Figure 3, which this page does not use; it scores Table 1 row by row instead.
 The A/B boundary rests on two formulas: one for the minimum fluidisation velocity,
 whose constant would have to differ by a factor 6.4 <!-- claim: eq3_K0eff_spread_factor -->
-between these fractions to fit each of them, and one for the start of bubbling, whose constant is given for
-air at ambient conditions, so do not apply the boundary to another gas by changing the viscosity alone.
+between these fractions to fit each of them, and one for the start of bubbling, whose constant Geldart
+drew through the group A fractions of this same table and gives for air at ambient conditions, so do not apply the boundary to another gas by changing the viscosity alone.
 The B/D boundary marks where a 25 cm bubble loses its cloud (the gas that circulates with it), but only with the laminar formula for the minimum fluidisation velocity, which is outside its range for coarse sand: with Wen and Yu's formula a 25 cm bubble in a 700 µm sand, group D, still has a cloud.
 
 - **Structures:** `S3` (the single pymrm solve, E1.2's model copied unchanged; the
@@ -101,11 +101,11 @@ states the method for `U_0` and `U_MB` only and says nothing about those two.
 ## What is not here
 
 - **No C/A boundary.** Geldart prints no expression for it; on his Figure 3 it is
-  a hand-drawn shaded band, and the finest fraction of Table 1 lies at the edge of it.
+  a shaded band, drawn to separate the reported powders, and the finest fraction of Table 1 lies at the edge of it.
 - **No test of the B/D boundary against Table 1.** Table 1 stops at its largest fraction and its
   densest powder; at that powder's density equation (8) does not begin until 817 <!-- claim: BD_eq8_onset_um_at_rho_s_1p5 --> µm.
-  The paper's own evidence for the C/A and B/D boundaries is the set of powders of other
-  authors on its Figure 3, which this page does not use (the C/A band was drawn to separate them, so they do not test it); of the spouted powders Geldart says that,
+  The paper's own evidence for the C/A and B/D boundaries is the set of powders, most of them of other
+  authors, on its Figure 3, which this page does not use (the C/A band was drawn to separate them, so they do not test it); of the spouted powders Geldart says that,
   except for one of 350 µm, they "fall near or to the right of the line" of equation (8).
 - **No claim that pymrm improves the classification.** It does not. The one solve
   on the page answers a question the classification raises and does not answer
@@ -132,11 +132,15 @@ states the method for `U_0` and `U_MB` only and says nothing about those two.
 - 2026-12-24: said that "the B/D one is the Davidson cloud-existence condition in other symbols", without a condition. It holds with the laminar equation (3) for the minimum fluidisation velocity, which is outside its range at that line; with Wen and Yu's formula a 25 cm bubble in a 700 µm sand, group D, still has a cloud.
 - 2026-12-24: called Wen and Yu's correlation "the obvious replacement for equation (3)", "not built here". It is tested on the same measured velocities on `A1.6`, where on the Diakon fractions its mean absolute deviation is larger than that of eq. (3).
 - 2026-12-24: said that "paper flags both as arbitrary-but-reasonable" of eps_0 and d_B. The paper calls the choice of d_B arbitrary though reasonable; of eps_0 it gives only a value for large-particle systems. It also called Table 1 the content of "one seven-page paper"; the paper is eight pages, the last with references only.
+- 2026-12-27: the catalogue entry (`models.yaml`) said that all four group letters come from two inequalities. Three do, A, B and D; group C has only a band, drawn to separate the reported powders.
+- 2026-12-27: gave `eps_0` as an input of the reuse functions to change on its own. The `8e-4` of eq. (3) contains the same voidage, so changing `eps_0` alone moves the B/D line the wrong way.
+- 2026-12-27: said that the C/A band lies "between the powders other authors called difficult and those they called group A". Those authors reported bubble-free expansion; the groups are Geldart's.
+- 2026-12-27: said that Wen and Yu's correlation is "worse on Diakon, better on the spent catalyst and equal over all 21 rows". It is worse on the fresh catalyst too.
 
 ## Related
 
 `E1.2` (the Davidson bubble: owns the percolation solve and the cloud threshold,
 and its `model.py` is copied here), `E2.1` (the bubbling-bed model, which presumes
 a cloud), `A1.6` (Wen and Yu, tested there on the same measured velocities),
-`A1.1` (Ergun), `E2.3` (Grace's regime map, with Geldart's boundaries in
-dimensionless form).
+`A1.1` (Ergun), `E2.3` (Grace's regime map: his own dimensionless
+boundaries between Geldart's groups).
