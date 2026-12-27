@@ -53,7 +53,8 @@ class Case:
         ln P between its gas and its solid surface, J = (j_r / m)(P_gas^m - P_solid^m) in units of ``P_REF``
         (the page's own choice, not printed in the paper).
     t_ion : float
-        Ionic transference number (Table 1 prints 1 for BE25).
+        Ionic transference number, constant over the thickness (Table 1 prints 1 for BE25). Where it varies, set 1 and
+        give ``sigma_r`` and ``a`` for the product t_el t_ion sigma_total.
     kelvin : float
         Offset from degC to K (273.15; a break row sets 0).
     """

@@ -79,8 +79,8 @@ agreement: >
   the printed Table 2 in 27 <!-- claim: t2_n_within --> of 28. At the experiment's pressure ratio the half-flux
   thickness of Eq. (3) is 41.98 <!-- claim: Lhalf_over_Lc_A --> L_c under reading A (CHOSEN baseline), 1.915
   <!-- claim: Lhalf_over_Lc_B --> (B), 0.460 <!-- claim: Lhalf_over_Lc_C --> (C), 145.4
-  <!-- claim: Lhalf_over_Lc_D --> (D) and 3.537 <!-- claim: Lhalf_over_Lc_E --> (E, the rate averaged between gas and
-  solid, the page's choice), against a measured window of 3.792 <!-- claim: win_lo --> to 4.102
+  <!-- claim: Lhalf_over_Lc_D --> (D) and 3.537 <!-- claim: Lhalf_over_Lc_E --> (E, the rate averaged over ln P between
+  gas and solid, the page's choice), against a measured window of 3.792 <!-- claim: win_lo --> to 4.102
   <!-- claim: win_hi --> L_c.
 
 caveats: >

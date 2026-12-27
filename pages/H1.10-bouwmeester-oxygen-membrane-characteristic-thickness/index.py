@@ -17,7 +17,7 @@
 # %% [markdown]
 # ---
 # title: "Surface exchange against Wagner diffusion in an oxide membrane (Bouwmeester, Kruidhof and Burggraaf 1994)"
-# description: "The characteristic thickness L_c of a mixed-conducting oxide membrane is the small-gradient limit of the thickness at which surface exchange halves the Wagner flux. At the pressure ratio of the experiment it is compared with, that thickness depends on where the exchange rate is taken: at the gas pressure of each face, at the pressure in the solid surface, or averaged between the two (the page's choice, not the paper's). Of these three, the averaged rate comes closest to the two thicknesses the paper estimated from experiments, and stays below both."
+# description: "The characteristic thickness L_c of a mixed-conducting oxide membrane is the small-gradient limit of the thickness at which surface exchange halves the Wagner flux. At the pressure ratio of the experiment it is compared with, that thickness depends on where the exchange rate is taken: at the gas pressure of each face, at the pressure in the solid surface, or averaged over ln P between the two (the page's choice, not the paper's). Of these three, the averaged rate comes closest to the two thicknesses the paper estimated from experiments, and stays below both."
 # categories: [sec:H, struct:S3, tier:T1, data:tier2]
 # date: 2026-12-21
 # ---
@@ -27,13 +27,15 @@
 # **Catalog ID:** `H1.10` · **Structures:** `S3` · **Tier:** T1
 #
 # The thickness at which the exchange of oxygen at the two surfaces halves the flux through a dense oxide membrane
-# tells how thin the membrane is worth making. Bouwmeester, Kruidhof and Burggraaf (1994) calculate it as $L_c$ for a
+# marks the change from control by diffusion to control by the surfaces: below it a thinner membrane still passes
+# more oxygen, but gains less and less. Bouwmeester, Kruidhof and Burggraaf (1994) calculate it as $L_c$ for a
 # small pressure difference, here taken at the 1e5 Pa of the feed (at 10 Pa their $L_c$ is about 30 times larger),
 # and compare it with thicknesses estimated from experiments on erbia-stabilised bismuth oxide (BE25) between pure
 # oxygen and helium with about 10 Pa of oxygen. **At such a large pressure ratio the half-flux thickness depends on
 # where at each surface the exchange rate is taken: 42 $L_c$ at the pressure of the gas, 1.9 $L_c$ at the pressure in
-# the solid and 3.5 $L_c$ averaged between the two, against 3.8 and 4.2 $L_c$ from the experiments at 650 and 800
-# °C.** The averaged rate is the page's choice, not the paper's, and is still 8 % and 16 % too low. With it, and also
+# the solid and 3.5 $L_c$ averaged over ln P between the two, against 3.8 and 4.2 $L_c$ from the experiments at 650 and 800
+# °C.** The averaged rate is the page's choice, not the paper's. It gives thicknesses 8 % and 16 % below those from the
+# experiments, for which the paper prints no uncertainty; another average gives another thickness. With it, and also
 # with the rate at the pressure in the solid, the flux depends more strongly on the feed pressure as the membrane
 # gets thinner, the direction that the paper reports (p. 189); with the rate at the gas pressure it depends less
 # strongly.
@@ -782,8 +784,10 @@ _jj = [M.kirchhoff(_cs(p2_), 0.16)["J"] for p2_ in (10.0, 100.0, 1000.0)]
 assert _jj[0] < _jj[1] < _jj[2], "reading A no longer rises with the permeate pressure"
 _jE = [M.kirchhoff(replace(_cs(p2_), reading="E"), 0.16)["J"] for p2_ in (10.0, 100.0, 1000.0)]
 assert _jE[0] > _jE[1] > _jE[2], "reading E no longer falls with the permeate pressure"
-say("- `model.Case` holds one membrane; for another oxide set `T_C`, `sigma_r`, `j_r`, `t_ion` and the exponents `a` and `m`,"
-    " whose defaults are those of BE25 (Eq. 10 gives $m$ = 1/2 for CSZ). `sigma_r` and `j_r` belong to `P_REF` = 1e5 Pa:"
+say("- `model.Case` holds one membrane; for another oxide set `T_C`, `sigma_r`, `j_r` and the exponents `a` and `m`,"
+    " whose defaults are those of BE25 (Eq. 10 gives $m$ = 1/2 for CSZ). `t_ion` is one constant over the whole thickness: use it only"
+    " where it is close to 1. Otherwise set `t_ion` = 1 and let `sigma_r` and `a` describe the product $t_{el}t_{ion}\\sigma_{total}$ of"
+    " Eq. (3) between the two pressures. Set `P1`, `P2` and `reading` too: their defaults are 1e5 Pa, 10 Pa and reading A. `sigma_r` and `j_r` belong to `P_REF` = 1e5 Pa:"
     " convert a value given at another pressure $P$ with $(10^5/P)^a$ and $(10^5/P)^m$ first. `lc_case` gives $L_c$ at 1e5 Pa;"
     " for an air feed call `lc_eq6` with the values at the feed pressure. Do not use reading A to choose a sweep gas: it"
     " takes the permeate rate at the gas pressure, so in this range the flux rises with the permeate pressure (BE25, 650 °C, 0.16 cm,"
