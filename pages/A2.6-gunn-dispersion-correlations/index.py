@@ -32,7 +32,7 @@
 # `D`) is often taken as 2, "the widely quoted value" (Gunn 1987, p. 366). **In Gunn's
 # own correlations that limit holds for spheres only: his constants give 2 for
 # spheres, 1.70 for solid cylinders and 1.17 for hollow
-# cylinders.** His constants for cylinders are based on measurements with argon (p. 366),
+# cylinders.** His constants for cylinders are based on measurements of the dispersion of argon (p. 366),
 # but they are not a rule for every bed of rings: Edwards and Richardson (1968, p. 116) quote 1.94 ± 0.07, measured with air flowing
 # around Raschig rings at Reynolds numbers from 6 to 200. Gunn's paper does not say which
 # diameter he uses for a cylinder, and that must be known before a value for a
@@ -170,7 +170,7 @@ def dev(model, reference):
 # where "$\alpha_1$ is the first root of $J_0(u)=0$, $\varepsilon$ is the porosity
 # of the bed, $\tau$ is a tortuosity". Note the Bessel function: $J_0$, not $J_1$.
 #
-# **A printing error in the source, recorded and not repaired.** The second
+# **Eqs. (1) and (2) are printed with different denominators.** The second
 # denominator of eq. (1) is $16\alpha_1^4(1-\varepsilon)^2$. Eq. (2) on journal page
 # 365, which is eq. (1) generalised to a non-uniform velocity and must reduce to it
 # at $\sigma_v^2 = 0$, prints the same denominator as $16\alpha_1^4(1-\varepsilon)$,
@@ -746,8 +746,9 @@ REACH = {s: float(np.exp(-G["p_reynolds_scale"] / R)) for s, R in FIG2_LAST_RE.i
 RING_LO, RING_HI = (float(Pe_axial(R, SC, G, EPS, shape="hollow cylinders"))
                     for R in (RINGS["re_lo"], RINGS["re_hi"]))
 EPS_RINGS = 0.7                  # reproduces the drawn line for hollow cylinders in Figure 2
-RING_LO_07, RING_HI_07 = (float(Pe_axial(R, SC, G, EPS_RINGS, shape="hollow cylinders"))
-                          for R in (RINGS["re_lo"], RINGS["re_hi"]))
+RE_MID = 10.0
+RING_LO_07, RING_MID_07, RING_HI_07 = (float(Pe_axial(R, SC, G, EPS_RINGS, shape="hollow cylinders"))
+                                       for R in (RINGS["re_lo"], RE_MID, RINGS["re_hi"]))
 RING_MAX, RING_MAX_07 = (float(np.max(Pe_axial(np.logspace(0, 1, 400), SC, G, e,
                                                shape="hollow cylinders"))) for e in (EPS, EPS_RINGS))
 _bore = 0.6                      # a ring as long as its outer diameter: 6 V/S in outer diameters
@@ -795,9 +796,10 @@ this page do not explain the difference.
 A bed of rings usually has a higher porosity than a bed of spheres. The line for hollow cylinders
 in Gunn's Figure 2 has its maximum at about 2.6 (read by eye). Eqs (1) and (5) give a
 maximum of {RING_MAX:.2f} at $\varepsilon$ = {EPS} and {RING_MAX_07:.2f} at
-$\varepsilon$ = {EPS_RINGS}. With {EPS_RINGS} they fall from {RING_LO_07:.2f} at
-Re = {RINGS['re_lo']:.0f} to {RING_HI_07:.2f} at Re = {RINGS['re_hi']:.0f}: at that porosity they agree
-with the quoted value at the low end of its range, and not at the high end.
+$\varepsilon$ = {EPS_RINGS}. Gunn does not state a porosity for this figure; {EPS_RINGS} is a value
+that reproduces the line. With {EPS_RINGS}, and argon in air, the equations give {RING_LO_07:.2f} at
+Re = {RINGS['re_lo']:.0f}, {RING_MID_07:.2f} at Re = {RE_MID:.0f} and {RING_HI_07:.2f} at
+Re = {RINGS['re_hi']:.0f}: they agree with the quoted value only at the low end of its range.
 
 **The diameter of a cylinder is not defined in Gunn's paper.** Its Notation says
 "particle diameter", and the 1993 note says "characteristic dimension (diameter) of
@@ -2615,7 +2617,7 @@ print(f"\nclaims no row fails: {missing if missing else 'none'}")
 # section 1).
 #
 # **Do not take $\mathrm{Pe}=2$ for a bed of rings without a check.** Gunn's eq. (5),
-# based on measurements with argon, gives 1.17 at high Reynolds number; De Maria and
+# based on measurements of the dispersion of argon, gives 1.17 at high Reynolds number; De Maria and
 # White's measurement with air, quoted by Edwards and Richardson, is 1.94 ± 0.07 for Re = 6
 # to 200 (Results, section 1). The papers read for this page do not explain the difference. Check which particle
 # diameter a value is based on before you use it: Gunn's paper does not say it for
@@ -2636,10 +2638,11 @@ print(f"\nclaims no row fails: {missing if missing else 'none'}")
 # concentration (V8, and `A2.1`, which also says when it fails in a transient). If $L$ is
 # only the end of your grid and the same reacting bed continues, use eq. (18). It is exact
 # for a first-order reaction at steady state. For another rate law it is an approximation,
-# with $k$ replaced by $r/(c-c_{eq})$ and $c$ by $c-c_{eq}$ (Gunn, p. 371); for transients
-# Gunn gives other conditions (pp. 371 and 372). The two outlet values differ by a factor of about $1 + \lambda D/U$ when
+# with $k$ replaced by $r/(c-c_{eq})$ and $c$ by $c-c_{eq}$ (Gunn, p. 371); for a pulse or a
+# step without reaction Gunn gives other conditions (pp. 371 and 372). For a first-order
+# reaction at steady state the two outlet values differ by a factor of about $1 + \lambda D/U$ when
 # that group is small, and a longer bed at the same rate constant does not reduce the
-# factor. This departs from Gunn, who gives eq. (18) for $\mathrm{Re\,Sc} > 1$ whatever
+# factor. This choice departs from Gunn, who gives eq. (18) for $\mathrm{Re\,Sc} > 1$ whatever
 # follows the bed, because in convection-dominated dispersion no material diffuses
 # against the flow. Read the
 # outlet on the face with `compute_boundary_values` under the same boundary dict; V8

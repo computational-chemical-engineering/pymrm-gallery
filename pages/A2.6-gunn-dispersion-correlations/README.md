@@ -5,7 +5,7 @@ At high Reynolds number the axial Péclet number `Pe = Ud/D` of a packed bed
 `D`) is often taken as 2, "the widely quoted value" (Gunn 1987, p. 366). **In Gunn's
 own correlations that limit holds for spheres only: his constants give 2 for
 spheres, 1.70 <!-- claim: pe_limit_solid_cylinders --> for solid cylinders and 1.17 <!-- claim: pe_limit_hollow_cylinders --> for hollow
-cylinders.** His constants for cylinders are based on measurements with argon (p. 366),
+cylinders.** His constants for cylinders are based on measurements of the dispersion of argon (p. 366),
 but they are not a rule for every bed of rings: Edwards and Richardson (1968, p. 116) quote 1.94 ± 0.07, measured with air flowing
 around Raschig rings at Reynolds numbers from 6 to 200. Gunn's paper does not say which
 diameter he uses for a cylinder, and that must be known before a value for a
