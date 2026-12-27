@@ -23,9 +23,10 @@ datasets:
 validation:
   - >-
     Mean and worst deviation against the 61 digitised measurements at four
-    temperatures (MAD 0.0017, worst 0.0058). It is the only check that sees the
-    equilibrium correlation's intercepts: a +1 slip in either fails every
-    deviation claim (MAD 0.016 and 0.015).
+    temperatures (MAD 0.0017, worst 0.0058). It sees the equilibrium
+    correlation's intercepts, which the slope check cannot: a +1 slip in either
+    fails every deviation claim (MAD 0.016 and 0.015). The comparison of the
+    correlation with NIST data sees them too.
   - >-
     Table 5 to Table 6 parameter round trip, each row scored against its own
     printed precision (read from the CSV as text). The worst per-row deviation

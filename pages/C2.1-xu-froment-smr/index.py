@@ -31,10 +31,11 @@
 # laboratory bed. **With nothing fitted here, they reproduce the paper's 61 plotted
 # measurements of conversion at 773 to 848 K, 10 bar, H₂O/CH₄ = 3 and H₂/CH₄ = 1.25 to
 # 0.0017 on average, 2.7 % of the mean measured conversion.** These runs are among those
-# the constants were estimated from, so the agreement tests the solution and the reading of
-# most constants, not the law beyond its data. It hardly sees the adsorption constants of H₂
-# and CO: a factor of two in either changes the average by about 0.0003 or less. The
-# equilibrium constants are not printed in the paper and come from a correlation.
+# the constants were estimated from, so the agreement tests the solution and would show a
+# gross misreading of most constants; it does not test the law beyond its data. It hardly sees
+# the adsorption constants of H₂ and CO: a factor of two in either changes the 0.0017 by about
+# 0.0003 or less. The equilibrium constants are not printed in the paper and come from a
+# correlation.
 
 # %%
 # Bootstrap: the pymrm this page was checked with, and the gallery files it was
@@ -265,8 +266,8 @@ print(f"p_t = {P_T} bar, H2O/CH4 = {SR}, H2/CH4 = {HR}, T = {TEMPS} K")
 # The **NIST data** are the Shomate coefficients in `nist-webbook-shomate.csv` of page
 # `D3.8`. That page notes that the ranges of a species meet with small enthalpy steps
 # (the largest here at 1300 K, for CH₄) and its sidecar that the H₂O row starts at 500 K; neither
-# touches the temperatures of the runs. `D3.8` uses this page's correlation beside the
-# NIST constants, but does not print how far the two are apart at these temperatures.
+# touches the temperatures of the runs. `D3.8` compares this page's
+# correlation with the JANAF tables only at its own outlet temperatures, 1153 to 1412 K, and finds it 4 to 12 % low there.
 
 # %%
 print(par[["symbol", "A", "E_or_dH_kJ_per_mol", "value_at_Tref", "T_ref_K"]]
@@ -746,8 +747,8 @@ plt.show()
 # Both equilibrium intercepts, invisible to check 2, fail every deviation claim
 # here. A transposed digit in an adsorption preexponential (`K_CO`, `K_H2`) is
 # *not* caught by the measurements; it is caught by check 1, which is why the
-# round trip has to be sharp enough to see it. The next cell changes every constant by a
-# factor of two: the measurements see $K_{\mathrm{CO}}$ and $K_{\mathrm{H_2}}$ least, and doubling
+# round trip has to be sharp enough to see it. The next cell changes the seven
+# preexponential factors by a factor of two, one at a time: the measurements see $K_{\mathrm{CO}}$ and $K_{\mathrm{H_2}}$ least, and doubling
 # either even brings the law a little closer to them.
 #
 # **The activity factors quoted in Reuse are exercised here, not validated.** The
@@ -979,9 +980,10 @@ display(Markdown(
     f"{DM['mad_conversion']:.4f} to {NM['mad_conversion']:.4f}, and the bias at long space time from "
     + ", ".join(f"{DM[f'bias_long_{T:.0f}K']:+.4f}" for T in TEMPS) + " to "
     + ", ".join(f"{NM[f'bias_long_{T:.0f}K']:+.4f}" for T in TEMPS)
-    + " at 773, 798, 823 and 848 K. So the error of the correlation could account for most or all of the bias at the "
-      "two hotter temperatures, and for less than half of it at the two colder ones. What the authors used for the $K_i$ when they fitted the rate "
-      "constants stays unknown."))
+    + " at 773, 798, 823 and 848 K. Most or all of the bias at the two hotter temperatures is then gone, and less than "
+      "half of it at the two colder ones. This does not show that the correlation is the cause: the rate constants were "
+      "fitted with the authors' own $K_i$, which the paper does not print, and the paper's own curves run above most of "
+      "the same markers."))
 
 # %% [markdown]
 # **Where does each reaction of this law stop being kinetically controlled?** In the
@@ -1195,17 +1197,20 @@ print(f"\n{len(BREAK)} rows; {len(_caught)} of {len(claims.metrics)} claims are 
 #
 # **The equilibrium constants do not come from this paper**, and check 2 cannot see their
 # intercepts. Against NIST data the correlation is 5 % high in $K_1$ and 2 % high in $K_2$ at
-# 773 to 848 K, 13 % and 7 % low at 573 K, and within 2 % at 1000 K. With the NIST constants
+# 773 to 848 K, 13 % and 7 % low at 573 K, and within 2 % at 1000 K; at 1153 to 1412 K it
+# is 4 to 12 % low (`D3.8`). With the NIST constants
 # the mean deviation here falls from 0.0017 to 0.0013 (What pymrm adds). To use them, pass
-# `eq_fun=lambda T: shomate_equilibrium(shomate, T)` to `XuFroment.from_table`; any other
+# `eq_fun=lambda T: shomate_equilibrium(shomate, T)` to `XuFroment.from_table`, with `shomate` the table loaded
+# under Parameters and assumptions; below 500 K the function stops with an error. Any other
 # function that returns $K_1$ (bar²) and $K_2$ works too, and check 5 is the one to re-run. Do not
 # tune the constants to remove the rest of the residual: the paper's own curves run above
 # most of the same markers.
 #
 # **Going further with the same residual.** `SteamReformer.residual` is the whole
 # model. To make the tube non-isothermal, add the temperature minus the feed
-# temperature as a third entry on the last axis, put the reaction heats and the wall flux
-# in `reaction`, and call `rates` there with the local temperature and `kc=None`. The class
+# temperature as a third entry on the last axis: after the constructor set
+# `self.shape = (n_tau, 3)` and call `_build_operators()` again. Put the reaction heats and the
+# wall flux in `reaction`, divided by the heat-capacity flow per mole of CH₄ fed, and call `rates` there with the local temperature and `kc=None`. The class
 # computes the rate and adsorption constants once, at the constructor's `T`; if they stay
 # there, the solver may still converge, but to a wrong profile. To resolve the pellet, keep
 # this as the bulk equation and replace the rates in `reaction` by those observed for a

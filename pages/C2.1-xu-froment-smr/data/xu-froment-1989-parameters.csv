@@ -2,7 +2,7 @@
 # Table 6 (preexponential factors) and Table 5 (activation energies, adsorption
 # enthalpies, and the values at the reference temperatures).
 # Read from a 600 dpi render of journal page 94; the PDF text layer mangles
-# every exponent and was not used.
+# most exponents and was not used.
 # T_ref differs by parameter group: 648 K for k1, k2, k3, K_CO and K_H2;
 # 823 K for K_CH4 and K_H2O (paper, page 93).
 # All values are at the REFERENCE (partially deactivated) activity level, which

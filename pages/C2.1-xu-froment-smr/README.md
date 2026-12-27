@@ -5,10 +5,11 @@ which this page rebuilds from the printed tables and solves for the isothermal
 laboratory bed. **With nothing fitted here, they reproduce the paper's 61 <!-- claim: n_measurements --> plotted
 measurements of conversion at 773 to 848 K, 10 bar, H₂O/CH₄ = 3 and H₂/CH₄ = 1.25 to
 0.0017 <!-- claim: mad_conversion --> on average, 2.7 <!-- claim: mad_rel_mean_pct --> % of the mean measured conversion.** These runs are among those
-the constants were estimated from, so the agreement tests the solution and the reading of
-most constants, not the law beyond its data. It hardly sees the adsorption constants of H₂
-and CO: a factor of two in either changes the average by about 0.0003 <!-- claim: mad_shift_factor2_KCO_KH2_max --> or less. The
-equilibrium constants are not printed in the paper and come from a correlation.
+the constants were estimated from, so the agreement tests the solution and would show a
+gross misreading of most constants; it does not test the law beyond its data. It hardly sees
+the adsorption constants of H₂ and CO: a factor of two in either changes the 0.0017 by about
+0.0003 <!-- claim: mad_shift_factor2_KCO_KH2_max --> or less. The equilibrium constants are not printed in the paper and come from a
+correlation.
 
 - **Structures:** `S1` (0D/1D reaction network), `S2` (plug flow with reaction)
 - **Reference:** Xu & Froment (1989), AIChE J 35(1) 88-96, doi:10.1002/aic.690350109
@@ -193,10 +194,10 @@ and carbon-closure checks, exiting non-zero if any of them fails.
   It hardly tests two of the transcribed constants: K_H2 or K_CO wrong by a factor of two changes
   the mean deviation by about 0.0003 <!-- claim: mad_shift_factor2_KCO_KH2_max --> or less. It also gave the
   conditions of the runs without the hydrogen in the feed, H₂/CH₄ = 1.25.
-- 2026-12-27: said "The equilibrium constants are the least tested ingredient" and tested only
-  their slopes. The comparison with NIST data is now on the page (see Agreement).
-- 2026-12-27: the advice for an industrial tube named temperature and pressure only. The
-  effectiveness factors of about 0.02 in Part II matter more.
+- 2026-12-27: said "The equilibrium constants are the least tested ingredient" and compared
+  their values with no independent source. The comparison with NIST data is now on the page (see Agreement).
+- 2026-12-27: the advice for an industrial tube named temperature and pressure only. It
+  left out the pellets: the effectiveness factors calculated in Part II are about 0.02.
 - 2026-12-27: the advice for a non-isothermal tube left out that the class computes the rate and
   adsorption constants once, at the constructor's temperature; for the pellet it pointed to
   `D1.4`, whose effectiveness factor holds for one first-order reaction.
