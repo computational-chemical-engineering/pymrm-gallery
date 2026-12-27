@@ -324,10 +324,10 @@ models:
       Kn = 1e-3, 14.12 % <!-- claim: bosanquet_eta_error_kn1 --> at Kn = 1 (equal
       resistances) and 2.67 % <!-- claim: bosanquet_eta_error_kn10 --> at Kn = 10.
       With x_A = 0.1 at the surface, the rest B, the first number becomes
-      3.18 % <!-- claim: bosanquet_eta_error_bulk_xa10 -->; the Thiele modulus
-      matters much less (25.49 % <!-- claim: bosanquet_eta_error_bulk_phi10 --> at
+      3.18 % <!-- claim: bosanquet_eta_error_bulk_xa10 -->. From a
+      Thiele modulus of 10 up that modulus matters much less (25.49 % <!-- claim: bosanquet_eta_error_bulk_phi10 --> at
       phi = 10, 27.43 % <!-- claim: bosanquet_eta_error_bulk_phi100 --> at
-      phi = 100). All are extrapolated to zero cell size.
+      phi = 100); for slower reactions the error is smaller. All are extrapolated to zero cell size.
     section: A
     status: published
     page: pages/A4.4-knudsen-bosanquet/
@@ -345,7 +345,7 @@ models:
         (82)-(87), (105), (107), (109) and (110) in full, attributes them, names
         the Bosanquet formula ("a relation usually referred to as the Bosanquet
         formula... very restricted in its applicability"), states its three
-        conditions verbatim and uses it twice as a foil. All verified on 600 dpi
+        conditions verbatim and uses it once as a foil. All verified on 600 dpi
         renders.
     origin_not_consulted: >
       Knudsen (1909); Bosanquet's 1944 British report BR-507; Jackson (1977);

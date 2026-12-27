@@ -82,6 +82,6 @@ caveats: >
   eps/tau = 1 is eq. (84)'s tau = 1 with an assumed porosity of 1. The
   effectiveness-factor errors are quoted for a pellet in pure A at a named Thiele
   modulus; they grow with the surface mole fraction of A, somewhat less than in proportion, and vary
-  much less with the Thiele modulus. The Knudsen number is defined here as D^e_12/D^e_1M, which the review never
+  much less with the Thiele modulus from 10 up. The Knudsen number is defined here as D^e_12/D^e_1M, which the review never
   defines. The Jackson check is blind to the friction terms, the geometry and the
   grid in the Knudsen limit, all measured.

@@ -159,6 +159,11 @@
       "value": 0.026740563453369372,
       "rtol": 1e-06
     },
+    "bosanquet_eta_error_bulk_phi1": {
+      "kind": "value",
+      "value": 0.053472879614813215,
+      "rtol": 1e-06
+    },
     "bischoff_limit_error": {
       "kind": "value",
       "value": 0.27649742523652,
@@ -449,6 +454,9 @@
       "nu_B = 1/2: diluted pellet, Kn = 10 and Bischoff's limit"
     ],
     "bosanquet_eta_error_kn10": [
+      "nu_B = 1/2: diluted pellet, Kn = 10 and Bischoff's limit"
+    ],
+    "bosanquet_eta_error_bulk_phi1": [
       "nu_B = 1/2: diluted pellet, Kn = 10 and Bischoff's limit"
     ],
     "bischoff_limit_error": [

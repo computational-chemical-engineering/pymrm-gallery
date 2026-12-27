@@ -15,7 +15,8 @@ reaction `A -> 2B` (Thiele modulus of 30) by
 negligible, 14.12 % <!-- claim: bosanquet_eta_error_kn1 --> when the two resistances
 are equal and 2.67 % <!-- claim: bosanquet_eta_error_kn10 --> when that of the wall is
 ten times larger; with a tenth of A at the surface, the rest B, the first number
-becomes 3.18 % <!-- claim: bosanquet_eta_error_bulk_xa10 -->. Use the formula when
+becomes 3.18 % <!-- claim: bosanquet_eta_error_bulk_xa10 -->. Between two faces
+at equal pressure, or in a pellet with one reaction `A -> nu B`, use the formula when
 `|rho - 1| x_A / (1 + Kn)` is below the error you accept (`rho` the moles of B crossing
 per mole of A, `x_A` the largest mole fraction of A, `Kn` the wall resistance over the
 molecular one); otherwise use the full binary relation.
@@ -57,11 +58,12 @@ Abasher (1993) and Reddy & Murty (1995), **not consulted**.
    (18 <!-- claim: bosanquet_eta_error_decreasing_in_kn --> steps on the 600-cell sweep), but at
    Kn = 10 it is still 2.67 % <!-- claim: bosanquet_eta_error_kn10 -->. The numbers
    hold for pure A at the surface: with `x_A = 0.1` there, the rest B, the bulk-limit
-   error is 3.18 % <!-- claim: bosanquet_eta_error_bulk_xa10 -->. They depend much less
-   on the Thiele modulus: in pure A the bulk-limit error is
+   error is 3.18 % <!-- claim: bosanquet_eta_error_bulk_xa10 -->. For a slower reaction
+   they are smaller; from a Thiele modulus of 10 up they depend much less on it: in pure A
+   the bulk-limit error is 5.35 % <!-- claim: bosanquet_eta_error_bulk_phi1 --> at phi = 1,
    25.49 % <!-- claim: bosanquet_eta_error_bulk_phi10 --> at phi = 10 and
    27.43 % <!-- claim: bosanquet_eta_error_bulk_phi100 --> at phi = 100, rising
-   with phi at both steps (2 <!-- claim: bosanquet_eta_error_grows_with_phi -->)
+   from 10 to 30 to 100 at both steps (2 <!-- claim: bosanquet_eta_error_grows_with_phi -->)
    towards 27.65 % <!-- claim: bischoff_limit_error -->, Bischoff's closed form for a
    first-order reaction with volume change (his Table 1 prints the same factor for
    omega C_0 = 1, to its printed digits <!-- claim: bischoff_table1_dev -->).
@@ -151,20 +153,22 @@ of Bischoff (1965).
   effectiveness factor is still
   14.12 % <!-- claim: bosanquet_eta_error_kn1 --> too high at Kn = 1 and
   2.67 % <!-- claim: bosanquet_eta_error_kn10 --> at Kn = 10. The formula is safe when
-  the flux ratio is 1 and the molar masses are equal (as for `A -> B`), or when
+  the flux ratio is 1 and the molar masses are equal (as for `A -> B`), or, between two
+  faces at equal pressure or in a pellet with one reaction, when
   `|rho - 1| x_A / (1 + Kn)` is below the accepted error.
 - 2026-12-22: "Those percentages are conditions-specific, and the condition is the
   Thiele modulus." names the wrong condition. They hold for a pellet in pure A: with
   `x_A = 0.1` at the surface the bulk-limit error is
-  3.18 % <!-- claim: bosanquet_eta_error_bulk_xa10 -->, and the Thiele modulus matters
-  much less.
+  3.18 % <!-- claim: bosanquet_eta_error_bulk_xa10 -->, and the Thiele modulus, from 10 up,
+  matters much less.
 - 2026-12-22: two rows of the Reuse table did not do what they said. For a porosity and
   tortuosity, "`Kn` is unchanged" was not what the code did: `EPS_TAU` reached only the
   Knudsen diffusivity in the transition figure and the scaling check. It now multiplies
   both diffusivities; at the page's value of 1 no number moves. For a different flux
   ratio, "`rho=` on `Cell`" had no effect with the default closure, and between two faces
   at equal pressure Graham's law already fixes the ratio. The row now gives the closed
-  form for bulk control and two end pressures otherwise.
+  form for bulk control and two end pressures, with the pair diffusivity at the local
+  pressure, otherwise.
 - 2026-12-23: "**Assumptions**, all of them the review's" was wrong for one of them: the
   pellet held the pair diffusivity at its surface value, while the review has it inversely
   proportional to the pressure (p. 887). With the local value the errors of the
@@ -174,6 +178,21 @@ of Bischoff (1965).
 - 2026-12-22: "and eq. (109)'s stoichiometric subscript" was said to be garbled by the
   OCR. The printed page itself has `nu_{1i}` in the first bracket of eq. (109), a
   misprint of the review; the formula used, with `nu_1`, is right.
+- 2026-12-27: for a flux ratio other than Graham's, when the wall counts, the Reuse table said
+  "and the default `dgm` finds the ratio". By default `dgm` keeps the pair diffusivity constant,
+  while the two faces are at different pressures. For Kn = 0.7, a mass ratio of 5 and a flux
+  ratio of 2.5 it then finds a flux of A about a quarter too high and a ratio near 2.1. With `dab_local=True` and
+  concentrations relative to one face it finds the right flux and ratio; `test_model.py` checks both.
+- 2026-12-27: the rule "below the error you accept" lacked a condition. It holds between two
+  faces at equal pressure and in a pellet with one reaction. For equal and opposite fluxes of
+  gases with unequal masses it gives 0, while a flux calculated with a uniform pressure is wrong.
+- 2026-12-27: "They depend much less on the Thiele modulus" holds from a Thiele modulus of 10 up.
+  For slower reactions the errors are smaller:
+  5.35 % <!-- claim: bosanquet_eta_error_bulk_phi1 --> at phi = 1.
+- 2026-12-27: "the Bosanquet error grows with it, somewhat less than in proportion" (the surface
+  mole fraction) holds for more than one mole of B per mole of A; for less than one it grows
+  somewhat more than in proportion. The closed form for a stagnant second gas also
+  needs a Knudsen number far below the smallest mole fraction of that gas.
 
 ## Rebuilding
 

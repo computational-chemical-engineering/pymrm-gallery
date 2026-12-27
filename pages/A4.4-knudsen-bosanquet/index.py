@@ -17,7 +17,7 @@
 # %% [markdown]
 # ---
 # title: "Knudsen diffusion and the Bosanquet relation"
-# description: "The Bosanquet formula 1/D = 1/D_K + 1/D_AB is exact only when the two gases cross in equal and opposite fluxes. Otherwise its error is largest under bulk control and, at a given composition, fades only when the pore wall carries nearly all of the resistance: for A -> 2B in a pellet in pure A it is still 14 % too high in the effectiveness factor when the two resistances are equal."
+# description: "The Bosanquet formula 1/D = 1/D_K + 1/D_AB is exact only when the two gases cross in equal and opposite fluxes. Otherwise its error is largest under bulk control and, at a given composition, fades only when the pore wall carries nearly all of the resistance: for a fast reaction A -> 2B in a pellet in pure A it is still 14 % too high in the effectiveness factor when the two resistances are equal."
 # categories: [sec:A, struct:S3, tier:T0, data:tier6, phase:gas]
 # date: 2026-08-01
 # ---
@@ -40,7 +40,8 @@
 # that of the wall is ten times larger; with 10 % A at the surface, the rest B, the
 # 27.0 % becomes 3.2 %. For hydrogen diffusing against nitrogen at equal pressure on
 # both sides (mole fractions 0.9 and 0.1) it underestimates the hydrogen flux by
-# 41.3 % when the wall resistance is negligible. Use it when the moles of the other
+# 41.3 % when the wall resistance is negligible. Between two faces at equal pressure, or in
+# a pellet with one reaction A → νB, use it when the moles of the other
 # gas crossing per mole of this one, minus one (either sign), times the largest mole
 # fraction of this gas, divided by one plus the wall-to-molecular resistance ratio, is below the error you accept; otherwise use the full binary relation,
 # which costs one extra term.**
@@ -868,15 +869,17 @@ print(f"phi = 30 and 100 extrapolated in 1/phi, against Bischoff's eq. (33): "
 # %%
 def surface_study(xs=XS_DILUTE, nu_b=NU_B, ns=NS_SURF):
     """Effectiveness error with x_A = xs at the surface (Kn = 1e-3), at Kn = 10 in pure A,
-    and Bischoff's closed form for phi -> infinity in pure A."""
-    def err(kn_, xs_):
+    for a slow reaction (phi = 1) in pure A, and Bischoff's closed form for phi -> infinity
+    in pure A."""
+    def err(kn_, xs_, phi_=PHI):
         def q(n):
-            a, ca = pellet(kn_, nu_b, PHI, n=n, xs=xs_, tol=TOL)
-            b, cb = pellet(kn_, nu_b, PHI, n=n, xs=xs_, model="bosanquet", tol=TOL)
+            a, ca = pellet(kn_, nu_b, phi_, n=n, xs=xs_, tol=TOL)
+            b, cb = pellet(kn_, nu_b, phi_, n=n, xs=xs_, model="bosanquet", tol=TOL)
             return b.eta(cb) / a.eta(ca) - 1.0
         return float(observed_orders(q, ns)["extrapolated"])
     return {"bosanquet_eta_error_bulk_xa10": err(1e-3, xs),
             "bosanquet_eta_error_kn10": err(10.0, 1.0),
+            "bosanquet_eta_error_bulk_phi1": err(1e-3, 1.0, 1.0),
             "bischoff_limit_error": float(eta_error_thick_pellet(nu_b - 1.0))}
 
 
@@ -884,6 +887,7 @@ SF = surface_study()
 print(f"effectiveness error at phi = {PHI:.0f}, extrapolated from {NS_SURF} cells:")
 print(f"  Kn = 1e-3, x_A = {XS_DILUTE:g} at the surface : {SF['bosanquet_eta_error_bulk_xa10']:.4%}")
 print(f"  Kn = 10,   pure A at the surface     : {SF['bosanquet_eta_error_kn10']:.4%}")
+print(f"  Kn = 1e-3, pure A, but phi = 1       : {SF['bosanquet_eta_error_bulk_phi1']:.4%}")
 print(f"Bischoff (1965), eq. (33), Kn -> 0 and phi -> infinity, pure A: "
       f"{SF['bischoff_limit_error']:.4%}")
 
@@ -942,10 +946,11 @@ $\mathrm{{Kn}} = 10^{{-3}}$, {HD['bosanquet_eta_error_kn1']:.1%} at $\mathrm{{Kn
 **Those percentages hold for a pellet in pure A.** With $x_A = {XS_DILUTE:g}$ at the
 surface (the rest B) the {HD['bosanquet_eta_error_bulk']:.1%} becomes
 {SF['bosanquet_eta_error_bulk_xa10']:.1%}, because the local error is proportional to
-$x_A$. They depend much less on the Thiele modulus: at $\mathrm{{Kn}} = 10^{{-3}}$ and
-in pure A the error is {HD['bosanquet_eta_error_bulk_phi10']:.1%} at $\phi = 10$ and
+$x_A$. For a slower reaction they are smaller; from a Thiele modulus of 10 up they depend much
+less on it: at $\mathrm{{Kn}} = 10^{{-3}}$ and in pure A the error is
+{SF['bosanquet_eta_error_bulk_phi1']:.1%} at $\phi = 1$, {HD['bosanquet_eta_error_bulk_phi10']:.1%} at $\phi = 10$ and
 {HD['bosanquet_eta_error_bulk_phi100']:.1%} at $\phi = 100$. It grows with $\phi$
-across the three values, because a thinner reacting shell samples the
+across these values, because a thinner reacting shell samples the
 composition where $x_A$ is closest to its surface value. For $\phi \to \infty$ in the
 bulk limit the error has a closed form, Bischoff's (1965) eq. (33) for a first-order
 reaction with volume change: {SF['bischoff_limit_error']:.2%} (his Table 1 prints the
@@ -971,7 +976,8 @@ are equal, Bosanquet is still {HD['bosanquet_eta_error_kn1']:.1%} high for this 
 and the isobaric H₂ flux above is {ISO['_rows'][1.0][3]:+.1%} off; at $\mathrm{{Kn}} = 10$
 the two are {SF['bosanquet_eta_error_kn10']:.1%} and {ISO['_rows'][10.0][3]:+.1%}. The
 practical reading: *that Knudsen diffusion matters is not enough. Bosanquet is safe
-when the flux ratio is 1 and the molar masses are equal (as for A -> B), or when $|\rho-1|\,x_A/(1+\mathrm{{Kn}})$, the error of the
+when the flux ratio is 1 and the molar masses are equal (as for A -> B), or, between two faces at
+equal pressure or in a pellet with one reaction, when $|\rho-1|\,x_A/(1+\mathrm{{Kn}})$, the error of the
 local diffusivity, is below the error you accept.* For this pellet that test is on the
 cautious side: at $\mathrm{{Kn}} = 10$ it gives {(NU_B - 1) / (1 + 10):.1%}, where the
 effectiveness factor is {SF['bosanquet_eta_error_kn10']:.1%} off.
@@ -1564,9 +1570,9 @@ print(f"claims no row fails: {missing if missing else 'none'}")
 # | Change | Where |
 # |---|---|
 # | Your own pore size, temperature and gas | `knudsen_D(d0, T, M)`; then `Kn = D_AB/D_K`, with the flux ratio, decides whether any of this matters |
-# | Your own surface composition | `xs` in `pellet(...)`, the mole fraction of A at the surface with B as the rest; the Bosanquet error grows with it, somewhat less than in proportion |
+# | Your own surface composition | `xs` in `pellet(...)`, the mole fraction of A at the surface with B as the rest; the size of the Bosanquet error grows with it, somewhat less than in proportion for `nu_b` above 1 and somewhat more for `nu_b` below 1 |
 # | A different stoichiometry | `nu_b` in `pellet(...)`; mass conservation fixes $M_B = M_A/\nu_B$, so `dbm` follows |
-# | A different flux ratio (not from a reaction) | Under bulk control (Kn of 0.01 or less) `isobaric_flux_closed_form(dam, dab, rho, x1, x2)`, also for `rho=0`, a stagnant second gas. When the wall counts, a flux ratio other than Graham's comes with a pressure difference: give `Cell` the two end states in `bc`, each as concentrations at its own pressure, and the default `dgm` finds the ratio |
+# | A different flux ratio (not from a reaction) | Under bulk control (Kn of 0.01 or less) `isobaric_flux_closed_form(dam, dab, rho, x1, x2)`, also for `rho=0`, a stagnant second gas, if `Kn` is also far below the smallest mole fraction of that gas. When the wall counts, a flux ratio other than Graham's comes with a pressure difference, and $\mathrm{D}_{AB}$ changes with the pressure. Choose one face as the reference. Give `Cell` the two end states in `bc`, each as concentrations at its own pressure divided by the total concentration of the reference face, `dab` at the pressure of that face, and `dab_local=True`. The default `dgm` then finds the ratio; multiply its fluxes by the total concentration of the reference face |
 # | A porosity and tortuosity | `EPS_POROSITY` and `TAU_CYL`, whose ratio is `EPS_TAU`; eq. (83) scales $\mathrm{D}^e_{ij}$ and eq. (85) $\mathrm{D}^e_{iM}$ by the same factor, so `Kn` is unchanged and every dimensionless result carries over |
 # | More than two species | eq. (87) for general $n$ with `np.linalg.solve`: page `A4.3` (`DustyGas`) |
 # | Viscous flow | the third term of eq. (109), which needs $B_0$, $\eta$ and the $\alpha'_i$: page `A4.3` |
@@ -1582,10 +1588,12 @@ print(f"claims no row fails: {missing if missing else 'none'}")
 # $1/D = 1/D_K + 1/D_{AB}$, compute $\mathrm{Kn} = \mathrm{D}_{AB}/D_K$ and the
 # flux ratio $\rho$ your problem imposes. The relative error in the effective
 # diffusivity is $(\rho-1)x/(1+\mathrm{Kn})$, with $x$ the largest mole fraction of the
-# species in the pellet or slab. If $\rho = 1$ (equimolar counter-diffusion) it is
-# exact, as long as viscous flow is left out: with unequal masses the pressure is then
-# not uniform. If the expression is below the error you accept, the formula will do.
-# Otherwise use eq. (109), which costs one extra term.
+# species in the pellet or slab. If $\rho = 1$ (equimolar counter-diffusion) the formula is
+# exact, as long as viscous flow is left out and $\mathrm{D}_{AB}$ is taken at the local
+# pressure: with unequal masses the pressure is not uniform, and a flux calculated as if
+# it were is wrong. Between two faces at equal pressure, or in a pellet with one reaction,
+# the formula will do if the expression is below the error you accept. Otherwise use
+# eq. (109), which costs one extra term.
 #
 # **Related pages:** `A4.2` Maxwell–Stefan vs Fick (the same review, bulk
 # mixtures, no pore) · `A4.3` dusty gas model, the $n$-component matrix form ·
