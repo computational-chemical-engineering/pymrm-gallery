@@ -1,6 +1,7 @@
 """Fast checks of model.py for page J1.26 (GALLERY_OFFLINE=1, PYTHONPATH=shared)."""
 
 import sys
+from dataclasses import replace
 from pathlib import Path
 
 HERE = Path(__file__).resolve().parent
@@ -49,3 +50,12 @@ def test_stored_claim():
     """A stored claim: the shortcut's recovery of MOF-Mn."""
     s = M.shortcut(M.MN, M.Process(), 326.0, 387.0)
     assert abs(s["r"] / load_claims(PAGE)["sc_Mn_r"] - 1) < 1e-8
+
+
+def test_step_run_uses_the_given_process():
+    """step_run places the step from the coolant and the feed pressure of the process it is given."""
+    cfg = replace(M.C0, N=15)
+    pr = replace(cfg.pr, T_cool=290.0, y_F=0.18)
+    mat = cfg.mn.with_step_at(335.0, p=0.18 * pr.P)
+    ref = M.adsorption(mat, pr, *M.R4_T, N=15, n_t=60)["f"]
+    assert abs(M.step_run(cfg, 45.0, pr)["f"] - ref) < 1e-10
