@@ -510,6 +510,11 @@
       "value": 0.13249051111884746,
       "rtol": 0.01
     },
+    "c19_sphere_own_strips_k100": {
+      "kind": "value",
+      "value": 0.4776113973484224,
+      "rtol": 0.01
+    },
     "c19_sphere_eq_rows_min": {
       "kind": "value",
       "value": -0.08627084673859386,
@@ -565,6 +570,9 @@
     ],
     "c19_sphere_eq_k100": [
       "9.8 %"
+    ],
+    "c19_sphere_own_strips_k100": [
+      "48 %"
     ]
   },
   "breaks": {
@@ -841,6 +849,10 @@
     "c19_sphere_eq_k1000": [
       "sensitivity: exact B in place of B = 1"
     ],
+    "c19_sphere_own_strips_k100": [
+      "sensitivity: exact B in place of B = 1",
+      "no sideways conduction in the sphere cell"
+    ],
     "c19_sphere_eq_rows_min": [
       "sensitivity: exact B in place of B = 1",
       "sensitivity: sphere rows above porosity 0.40 only"
@@ -866,7 +878,7 @@
     ]
   },
   "rows": {
-    "defined": 29,
-    "recorded": 29
+    "defined": 30,
+    "recorded": 30
   }
 }

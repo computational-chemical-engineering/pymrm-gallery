@@ -36,7 +36,9 @@ def single_root(f, lo, hi, n_scan=32, log=True, xtol=1e-13):
 
 
 def shape_fit(eps, c=1.25, m=10 / 9):
-    """Fitted shape factor ``B = C ((1 - eps)/eps)^m`` (K Eq. 10, M Eq. 8)."""
+    """Fitted shape factor ``B = C ((1 - eps)/eps)^m`` (K Eq. 10, M Eq. 8).
+
+    ``c`` is 1.25 for spheres, 1.40 for broken particles and 2.5 for cylinders (K p. 7)."""
     return c * ((1 - eps) / eps) ** m
 
 
@@ -135,7 +137,8 @@ class UnitCell:
     Parameters
     ----------
     eps : float
-        Porosity.
+        Porosity of the bed; it sets the defaults of ``b`` and ``r_out``. With another ``b`` the cell has this
+        porosity only if ``r_out`` is ``sqrt(solid_fraction_inner(b) / (1 - eps))``.
     b : float, optional
         Shape factor; default the exact root of K Eq. 9b.
     n : int
@@ -150,7 +153,8 @@ class UnitCell:
     aligned : bool
         Put the ``z`` faces on the interface at the ``r`` faces; False takes a graded grid that ignores it.
     r_out : float, optional
-        Outer radius in particle radii; default ``(1 - eps)^(-1/4)``.
+        Outer radius in particle radii, larger than 1 (not checked); default ``(1 - eps)^(-1/4)``. For a sphere
+        (``b=1``) of porosity ``eps`` take ``sqrt(2 / (3 (1 - eps)))``, which needs ``eps > 1/3``.
     """
 
     # codehealth: allow params -- the cell, its grid and the two choices of the face rule
