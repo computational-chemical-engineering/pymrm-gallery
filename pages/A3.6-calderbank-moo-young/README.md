@@ -99,7 +99,8 @@ the crossing of eq. (9) with Chilton-Colburn.
 
 - 2026-12-27: said that eqs. (1) and (2) differ "only in the" Schmidt exponent. Their constants differ too.
 - 2026-12-27: advised eq. (2) for clean large bubbles in a shallow pool without the paper's third condition, a
-  gas rate that is not high (p. 47), and said that the exponent "tells which transport mechanism a model is in"; eqs. (1)
+  gas rate that is not high (pp. 46 and 47), and eq. (1) for every bubble below about 2½ mm, although `k_L` rises between
+  about 0.5 to 0.9 mm and 2½ mm (Fig. 3); and said that the exponent "tells which transport mechanism a model is in"; eqs. (1)
   and (4) share 2/3 with different mechanisms.
 - 2026-12-27: said that the algebra "owes pymrm nothing" (one crossing uses `find_roots`), and that everything
   attributed to the cited authors is printed in the paper (Froessling's 0.552 and Allen's 10 are not).

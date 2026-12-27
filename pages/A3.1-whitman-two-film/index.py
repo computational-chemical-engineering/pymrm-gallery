@@ -542,7 +542,8 @@ plt.show()
 # **Film thickness is a gauge.** Both films are given unit thickness so that the
 # conductance $D/\delta$ equals Whitman's printed coefficient. He publishes no
 # area, no thickness and no diffusivity, so nothing else is recoverable and
-# nothing on this page depends on the choice.
+# nothing computed for Whitman's runs depends on the choice (the reacting film of
+# section 8 does, through $k_a\delta$).
 #
 # ### The pymrm solve against the algebra: an identity, and labelled as one
 #
@@ -1184,7 +1185,7 @@ plt.show()
 # interface $c_2$ it is exact on the real curve too, an identity, since that
 # chord is what eq. (4) eliminates; but $c_2$ is only known after the solve.
 # So the errors below come from the curvature of the equilibrium line: between $c_3$
-# and the interface $c_2$ for the tangent, between $c_2$ and $c_1$ for the secant.
+# and the interface $c_2$ for the tangent, over the whole span from $c_3$ to $c_1$ for the secant.
 
 
 # %%
@@ -1779,7 +1780,8 @@ print("rows that do not fail their claim: "
 # - $k_p$ and $k_c$ are **per-apparatus conductances for one 1923 rig**, not film
 #   coefficients. They carry no area and no thickness. Do not
 #   transfer them to another apparatus or other operating conditions: Whitman says that
-#   they depend on both (pp. 429 and 431). Within his three runs they do carry over: his own
+#   $k_p$ and $k_c$ depend on the experimental conditions (p. 431), and absorption coefficients
+#   in general on the apparatus and the operating conditions (p. 429). Within his three runs they do carry over: his own
 #   check takes them from runs 3 and 1 to run 2.
 # - The reconstructed equilibrium relation
 #   $\log_{10}(p/\mathrm{mmHg}) = A + B\,c$ is fitted to *Whitman's own four

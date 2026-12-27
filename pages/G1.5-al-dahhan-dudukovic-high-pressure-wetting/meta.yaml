@@ -40,11 +40,11 @@ validation:
   - Monte Carlo and bootstrap draw counts fixed by a twelve-seed study
 
 adds: >
-  One thing: the pellet first-moment problem behind the tracer method, solved with
+  Mainly the pellet first-moment problem behind the tracer method, solved with
   construct_grad and construct_div (sphere, cylinder, slab; Dirichlet and Robin on the
   outward normal), a sparse direct solve and observed_orders, as a second route to the
   coefficients 1/15, 1/8 and 1/3 that Tables 1 and 2 use. Everything about eq. 9 and eq.
-  1 is closed forms and linear least squares on digitised data; pymrm adds nothing there.
+  1 is closed forms and linear least squares on digitised data, apart from one find_roots call for the prefactor range.
 
 agreement: >
   Eq. 9 with its printed constants, at the paper's own measured pressure drops and

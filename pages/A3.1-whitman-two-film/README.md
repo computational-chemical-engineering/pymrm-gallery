@@ -17,7 +17,8 @@ problem, and measures what his three runs can and cannot test.
   reprint. The 1962 Editor's Foreword (signed "D.B.S.", quoting Sherwood and
   Pigford 1951) is editorial commentary and is never attributed to Whitman.
 - **Data:** Table 1 (tier 3, three runs) and every number printed outside it
-  (tier 6). No figure is digitised; no other page's dataset is used.
+  (tier 6). Two readings of the line of Fig. 3 are digitised, for one comparison; nothing is
+  fitted to them. No other page's dataset is used.
 
 ## How it is solved
 
@@ -68,10 +69,10 @@ limit check; [`F3.1`](../F3.1-hatta-regimes/) owns enhancement.
 - 2026-12-27: gave 1.126 to 1.244 as the k_c "admitted at 2 % rms by every subset with run 1". That
   range holds all their bands; the part that every subset admits is 1.137 to 1.232.
 - 2026-12-27: said that k_p and k_c "are not transferable to anything". Whitman carries them from runs
-  3 and 1 to run 2 himself; what he rules out is another apparatus or other conditions.
+  3 and 1 to run 2 himself; he says that they depend on the experimental conditions (p. 431).
 - 2026-12-27: said that nothing depends on the film thickness (the reacting film of section 8 does), that
-  the linearisation error is the curvature "between c3 and the point m is taken at" (it is between c3 and
-  c2, or c2 and c1), that `TwoFilm` carries over to other geometries with only a new source (it does not),
+  the linearisation error is the curvature "between c3 and the point m is taken at" (for the
+  tangent it is between c3 and c2, for the secant over c3 to c1), that `TwoFilm` carries over to other geometries with only a new source (it does not),
   and that A3.2 holds "all three sources" (it works from textbooks and does not consult Higbie) and leaves the
   sqrt(D) exponent an open question (BSL p. 708 and A3.6 report measurements of it).
 - 2026-10-31: wrote the linearised overall coefficient as
@@ -92,7 +93,7 @@ limit check; [`F3.1`](../F3.1-hatta-regimes/) owns enhancement.
   refining from 25 to 200 cells moves it by 4 %.
 - 2026-10-31: gave the k_c band of every subset containing run 1 as
   [1.14, 1.24], and runs 2 and 3 alone as [0.40, 3000]. The edges were sweep
-  samples; root-found they are [1.126, 1.244], and without run 1 the band starts
+  samples; root-found they are [1.126, 1.244] (the union of the subsets' bands), and without run 1 the band starts
   at 0.396 and has no upper end (3000 was the top of the sweep).
 - 2026-10-31: said 3 and 600 cells give "the same twelve figures". They agree
   to below 1e-9 relative (round-off), about ten figures.

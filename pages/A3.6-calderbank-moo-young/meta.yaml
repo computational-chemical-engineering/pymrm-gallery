@@ -38,7 +38,7 @@ adds: >
   every step of the scan from 2/3 to 1/2, halfway at Lambda = 0.2721 <!-- claim: lambda_half -->
   and within `10 %` of the mobile end by Lambda = 1.507 <!-- claim: lambda_within_10pct_mobile -->.
   pymrm supplies the operators of the two linear problems and the flux reads; the
-  paper's algebra owes it nothing. The boundary layer does not predict `0.31` or
+  paper's algebra uses only its `find_roots`, for one crossing. The boundary layer does not predict `0.31` or
   `0.42`, which absorb bubble shape, slip velocity and swarm hindrance.
 
 agreement: >

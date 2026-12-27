@@ -120,7 +120,7 @@ caveats: >
   construction, and penetration alone predicts it with no free constant, but
   A3.2 does not test the diffusivity exponent either, since one measured
   coefficient at one diffusivity cannot. BSL (p. 708) and A3.6 report
-  measurements that do. The
+  that others did. The
   reaction cell is a limit check, not an enhancement model; F3.1 owns Hatta.
   k_p and k_c are assumed equal across all three runs, which
   Whitman explicitly says need not hold ("the values of k_p and k_c will, of

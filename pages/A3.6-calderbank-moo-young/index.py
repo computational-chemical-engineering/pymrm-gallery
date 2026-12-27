@@ -638,7 +638,7 @@ print(f"\nThe two predictions bracket the fitted constant: {A['c28_value']:.3f} 
 # %% [markdown]
 # ### 2. Where the two correlations cross, and where the data sit
 #
-# Eqs. (1) and (2) differ only in the Schmidt exponent, so they give the same
+# Eqs. (1) and (2) differ in the Schmidt exponent and in the constant, so they give the same
 # $k_L$ at exactly one Schmidt number, $N_{Sc}^\star = (0.42/0.31)^{6}$. The paper
 # notices the crossing in words ("the mass transfer coefficients for large and
 # small bubbles approach each other at low values of the Schmidt group") but never
@@ -1282,8 +1282,8 @@ print(f"\nThe large-bubble row of the Range of Variables table starts at d = "
 # to $1/2$, and the halfway point is a root. The paper's two correlations are the
 # two ends of that one curve. pymrm supplies the operators of the two linear
 # problems (the spherical shell and the marched layer) and the flux reads; the
-# rest of the page, the paper's own algebra, is NumPy and sympy and owes pymrm
-# nothing.
+# rest of the page, the paper's own algebra, is NumPy and sympy; from pymrm it uses
+# only `find_roots`, for the crossing of eq. (9) with Chilton-Colburn.
 #
 # **The boundary layer does not predict the constants.** It reproduces the
 # exponents and the interpolation between them, which is the mechanism claim. The
@@ -1303,7 +1303,11 @@ print(f"the scan falls at {claims['transition_steps_decreasing']} of {LAMS.size 
 # below about 2½ mm, or any interface contaminated by surface-active material, or a
 # deep pool where a large bubble has had time to accumulate a skin: eq. (1); clean,
 # freshly formed bubbles above 2½ mm in a shallow pool, at a gas rate that is not high: eq. (2). At the high
-# gas flow rates of industrial columns the paper expects large bubbles to approach eq. (1) too (p. 47). Both of the
+# gas flow rates of sieve-plate columns large bubbles approach eq. (1) too (pp. 46 and 47).
+#
+# Just below 2½ mm neither equation holds for a clean bubble. In Fig. 3 (p. 45) $k_L$ leaves the small-bubble value at about
+# 0.5 to 0.9 mm and reaches the large-bubble value at about 2½ mm, and at a large gas hold-up the transition
+# lies at larger sizes (p. 46). Take eq. (1) for a clean bubble only below that region. Both of the
 # paper's data sets sit far above the crossover $N_{Sc}^\star$ (section 2), so in a
 # liquid the choice matters.
 #
@@ -1320,7 +1324,7 @@ print(f"the scan falls at {claims['transition_steps_decreasing']} of {LAMS.size 
 #
 # **Take the exponent diagnostic.** `d_ln_k_d_ln_D` differentiates the coefficient of this
 # page's layer with respect to the diffusivity at a fixed velocity profile; for another model take the
-# same difference at fixed flow. Near 1/2 the interface moves with the liquid, near 2/3 it is rigid. The number does not tell
+# same difference at fixed flow. Near 1/2 the interface moves with the liquid, near 2/3 it is rigid, and above 2/3 a stagnant film or shell takes part. The number does not tell
 # what drives the flow: eq. (1) (gravity) and eq. (4) (turbulence) both have 2/3.
 #
 # **Related pages.** `A3.3` (Danckwerts surface renewal) solves the penetration

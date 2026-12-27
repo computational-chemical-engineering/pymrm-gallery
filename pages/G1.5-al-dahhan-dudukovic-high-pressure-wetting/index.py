@@ -279,7 +279,7 @@ C0 = Inputs(F4, F5, F6, F7, BEDS, PROPS)
 # ## PyMRM implementation
 #
 # Eq. 9, eq. 1, the metrics and the refits are closed forms and linear least squares in
-# logarithms (`model.py`); pymrm adds nothing there. The tracer method of eq. 8 turns the
+# logarithms (`model.py`); pymrm gives only one root search there. The tracer method of eq. 8 turns the
 # variance of a tracer response into an effective diffusivity through the pellet's
 # first-moment coefficient: $\tau_1 = c\,\varepsilon_p R^2/D_e$, with $c$ = 1/15
 # (sphere), 1/8 (infinite cylinder), 1/3 (slab), plus a film term $c_f/Bi$
@@ -1155,15 +1155,15 @@ say("**G1.** Route A gives <<ma:pct2>> against \"The mean relative error is 3.7%
 # %% [markdown]
 # ## What pymrm adds
 #
-# pymrm contributes one thing on this page: the pellet first-moment problem (structure
+# The main contribution of pymrm to this page is the pellet first-moment problem (structure
 # S3) solved with `construct_grad` and `construct_div` for the sphere, cylinder and slab,
 # with Dirichlet and Robin conditions on the outward normal (`describe_bc` printed
 # above), a sparse direct solve, exact volume weights, and `observed_orders` with its
 # Richardson value. It is a second route to the 1/15, 1/8 and 1/3 that turn a tracer
 # variance into an effective diffusivity, and it is what shows that Tables 1 and 2 carry
 # those coefficients while dropping the factor 2. Everything about eq. 9 and eq. 1 (R1 to
-# R5) is closed forms and linear least squares on digitised data; pymrm adds nothing
-# there.
+# R5) is closed forms and linear least squares on digitised data, apart from one
+# `find_roots` call for the range of the prefactor in R2.
 
 # %% [markdown]
 # ## Reuse

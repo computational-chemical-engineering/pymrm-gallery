@@ -422,7 +422,7 @@ say("The lower end of the band: the rate per volume of Fig. 5 over the rate per 
 say("**At the hold-up of Akita and Yoshida, with classes up to 1.2 cm³** (<<p1:.4f>> at 4.4 and <<p2:.4f>> at 5.2 cm/s) the printed radii need $c$ = <<a:.2f>> and <<b:.2f>> with shear, <<lo:.2f>> to <<hi:.2f>> with the rounding, inside the CHOSEN window 1.6 to 2.2. "
     "Without shear they need <<c:.2f>> and <<d:.2f>>. This verdict rests on their correlation, used for a column size they did not test, and on the dissipation rate: the smallest of these values reaches 1.6 at <<f16:.3f>> times Eq. 6. "
     "At 1.10 times Eq. 6 the printed radii need <<e1:.2f>> and <<e2:.2f>> with shear, at the base-pressure rate <<e3:.2f>> and <<e4:.2f>>. "
-    "At Eq. 6 as printed, the level and the radii with shear give factors near 2. Both leave their chosen windows when the dissipation is about 6 % higher, and the factor from the level is down to 1.5 at 10 % higher.\n\n"
+    "At Eq. 6 as printed, the level and the radii with shear give factors near 2. At about 6 % higher dissipation the factor from the level leaves its chosen window; of the radii only the upper rounding edge at 5.2 cm/s does, and the printed radii are still inside at 10 % higher. The factor from the level is then down to 1.5.\n\n"
     "| mean radius, cm | 4.4 cm/s | 5.2 cm/s |\n|---|---|---|\n| printed | 0.24 | 0.23 |\n| c = 1, no shear | <<r1:.4f>> | <<r2:.4f>> |\n| c = 1, shear | <<r3:.4f>> | <<r4:.4f>> |\n"
     "| c = 2, no shear | <<r5:.4f>> | <<r6:.4f>> |\n| c = 2, shear (A) | <<r7:.4f>> | <<r8:.4f>> |\n| c = 1.890, shear (B) | <<r9:.4f>> | <<r10:.4f>> |\n\n"
     "Reading B rounds to both printed values; reading A gives 0.22 at 5.2 cm/s.",
