@@ -1,0 +1,819 @@
+{
+  "page": "F3.9",
+  "format": 2,
+  "env": {
+    "pymrm": "3.4.1",
+    "numpy": "2.5.4",
+    "scipy": "1.18.1",
+    "openblas_coretype": "Haswell",
+    "threads": "1"
+  },
+  "metrics": {
+    "c1_gap": {
+      "kind": "bound",
+      "value": 0.01610715823023856,
+      "max": 0.03,
+      "basis": "chosen",
+      "note": "three points against the doubled diffusivity, 30 cases"
+    },
+    "c1_gap_largest": {
+      "kind": "value",
+      "value": 0.01610715823023856,
+      "rtol": 0.01
+    },
+    "c1_gap_rel": {
+      "kind": "bound",
+      "value": 0.038422672504468236,
+      "max": 0.05,
+      "basis": "chosen",
+      "note": "gap of three points over the gain minus one, 30 cases"
+    },
+    "c2_gap1": {
+      "kind": "bound",
+      "value": 0.0011575569768011995,
+      "max": 0.02,
+      "basis": "chosen",
+      "note": "one point, 5 kPa, loading 0.2"
+    },
+    "c2_gap9": {
+      "kind": "bound",
+      "value": 0.0001394541061727761,
+      "max": 0.05,
+      "basis": "chosen",
+      "note": "nine points, same case"
+    },
+    "gain3_5kPa": {
+      "kind": "value",
+      "value": 1.3173263734282703,
+      "rtol": 0.002
+    },
+    "long_gap_a": {
+      "kind": "value",
+      "value": -0.020201438726567433,
+      "rtol": 0.01
+    },
+    "long_gap_b": {
+      "kind": "value",
+      "value": -0.04743372607241625,
+      "rtol": 0.01
+    },
+    "free_share": {
+      "kind": "bound",
+      "value": 0.00628725419578024,
+      "max": 0.01,
+      "basis": "chosen",
+      "note": "free part of the uptake, k2 divided by 1e5, two pressures"
+    },
+    "free_gap": {
+      "kind": "bound",
+      "value": 0.01119833359759892,
+      "max": 0.02,
+      "basis": "chosen",
+      "note": "gap of three points in the same cases"
+    },
+    "freer_share": {
+      "kind": "value",
+      "value": 0.08557640643088196,
+      "rtol": 0.01
+    },
+    "freer_gap": {
+      "kind": "value",
+      "value": 0.07512970488317405,
+      "rtol": 0.01
+    },
+    "gap_wall_slow": {
+      "kind": "value",
+      "value": 0.00969783127242696,
+      "rtol": 0.001
+    },
+    "gap_wall_module": {
+      "kind": "value",
+      "value": 0.021785996702632815,
+      "rtol": 0.001
+    },
+    "gap_wall_fast": {
+      "kind": "value",
+      "value": 0.026818282687555817,
+      "rtol": 0.001
+    },
+    "gap_wall9_fast": {
+      "kind": "value",
+      "value": 0.05498742724954697,
+      "rtol": 0.001
+    },
+    "gap_wall_max": {
+      "kind": "value",
+      "value": 0.027693938093430015,
+      "rtol": 0.001
+    },
+    "x_zero": {
+      "kind": "value",
+      "value": 0.0172852793944287,
+      "rtol": 0.001
+    },
+    "x_limit": {
+      "kind": "value",
+      "value": 0.028853594666907626,
+      "rtol": 0.001
+    },
+    "c3_dev": {
+      "kind": "bound",
+      "value": 0.0011765234321245988,
+      "min": -0.02,
+      "max": 0.02,
+      "basis": "chosen",
+      "note": "doubled D at a saturated wall, X 0.008, minus the printed 1.54"
+    },
+    "c3_raised": {
+      "kind": "value",
+      "value": 1.5411765234321246,
+      "rtol": 1e-05
+    },
+    "c3_gain": {
+      "kind": "value",
+      "value": 1.5592607548408,
+      "rtol": 1e-05
+    },
+    "c3_faster": {
+      "kind": "value",
+      "value": 1.6516304085404836,
+      "rtol": 1e-05
+    },
+    "cube_root": {
+      "kind": "value",
+      "value": 1.5874010519681994,
+      "rtol": 1e-09
+    },
+    "print_mea15": {
+      "kind": "value",
+      "value": 1.54,
+      "rtol": 1e-09
+    },
+    "print_mdea": {
+      "kind": "value",
+      "value": 1.26,
+      "rtol": 1e-09
+    },
+    "print_mea30": {
+      "kind": "value",
+      "value": 1.07,
+      "rtol": 1e-09
+    },
+    "c4_rate_dev": {
+      "kind": "bound",
+      "value": 0.025920028942574946,
+      "min": -0.05,
+      "max": 0.05,
+      "basis": "chosen",
+      "note": "Table 8-2, uptake"
+    },
+    "c4_D_gap": {
+      "kind": "bound",
+      "value": -0.01513515286302547,
+      "min": -0.03,
+      "max": 0.03,
+      "basis": "chosen",
+      "note": "Table 8-2, doubled D"
+    },
+    "c4_k_gap": {
+      "kind": "bound",
+      "value": -0.018856143322170116,
+      "min": -0.03,
+      "max": 0.03,
+      "basis": "chosen",
+      "note": "Table 8-2, doubled k2"
+    },
+    "t82_gain_mean_p": {
+      "kind": "value",
+      "value": 1.0676547862499441,
+      "rtol": 0.002
+    },
+    "t82_three": {
+      "kind": "value",
+      "value": 1.0552741903000664,
+      "rtol": 0.001
+    },
+    "removed": {
+      "kind": "value",
+      "value": 0.3846258215459763,
+      "rtol": 0.005
+    },
+    "c5_rms_value": {
+      "kind": "value",
+      "value": 0.1773097511980531,
+      "rtol": 0.001
+    },
+    "c5_within": {
+      "kind": "exact",
+      "value": 10,
+      "margin": 0.001929657152054981,
+      "min_margin": 0.0001,
+      "note": "of 32 DIGITISED runs within 15 %"
+    },
+    "c6_gap": {
+      "kind": "bound",
+      "value": 0.015475411299046976,
+      "max": 0.03,
+      "basis": "chosen",
+      "note": "exponents against the author's simulation, DIGITISED"
+    },
+    "c7_fall_a": {
+      "kind": "bound",
+      "value": 0.08638084782554944,
+      "min": 0.05,
+      "basis": "chosen",
+      "note": "fall of the driving force, loading 0.068, DIGITISED"
+    },
+    "c7_fall_b": {
+      "kind": "bound",
+      "value": 0.07961646076018414,
+      "min": 0.05,
+      "basis": "chosen",
+      "note": "the same, loading 0.20"
+    },
+    "c8_0": {
+      "kind": "value",
+      "value": 0.002496749371727336,
+      "rtol": 0.01,
+      "atol": 0.002
+    },
+    "c8_1": {
+      "kind": "value",
+      "value": 0.034664928060286565,
+      "rtol": 0.01,
+      "atol": 0.002
+    },
+    "c8_2": {
+      "kind": "value",
+      "value": 0.10703959122146159,
+      "rtol": 0.01,
+      "atol": 0.002
+    },
+    "c8_3": {
+      "kind": "value",
+      "value": 0.02452358305357083,
+      "rtol": 0.01,
+      "atol": 0.002
+    },
+    "c8_misses": {
+      "kind": "exact",
+      "value": 1,
+      "margin": 0.015335071939713438,
+      "min_margin": 0.005,
+      "note": "of 4 series, exponent off by more than 0.05; a MISS"
+    },
+    "c9_mdea_dev": {
+      "kind": "bound",
+      "value": 0.013354242270674499,
+      "max": 0.03,
+      "basis": "chosen",
+      "note": "velocity rule on DIGITISED runs against the printed factor"
+    },
+    "c9_mdea_sim_dev": {
+      "kind": "value",
+      "value": 0.07723798507702151,
+      "rtol": 0.01
+    },
+    "mea_more_first": {
+      "kind": "value",
+      "value": 0.3338058412277054,
+      "rtol": 0.002
+    },
+    "mea_more_last": {
+      "kind": "value",
+      "value": 0.6499618053932095,
+      "rtol": 0.002
+    },
+    "fit_more_min": {
+      "kind": "value",
+      "value": 0.07004730373770762,
+      "rtol": 0.01
+    },
+    "fit_more_max": {
+      "kind": "value",
+      "value": 0.11986796047352,
+      "rtol": 0.01
+    },
+    "c10_difference": {
+      "kind": "bound",
+      "value": 0.1808336768128478,
+      "min": 0.1,
+      "basis": "chosen",
+      "note": "gain at 5 kPa minus that at 1.1 kPa, least of four sets"
+    },
+    "low_min_value": {
+      "kind": "value",
+      "value": 1.1063352162853244,
+      "rtol": 0.002
+    },
+    "low_max_value": {
+      "kind": "value",
+      "value": 1.2100026466107927,
+      "rtol": 0.002
+    },
+    "high_min_value": {
+      "kind": "value",
+      "value": 1.3098615545388825,
+      "rtol": 0.002
+    },
+    "high_max_value": {
+      "kind": "value",
+      "value": 1.4396866408978486,
+      "rtol": 0.002
+    },
+    "fit_wall": {
+      "kind": "value",
+      "value": 1.391725712156582,
+      "rtol": 0.005
+    },
+    "fit_D": {
+      "kind": "value",
+      "value": 0.5792092349930653,
+      "rtol": 0.005
+    },
+    "floor_above": {
+      "kind": "exact",
+      "value": 4,
+      "margin": 0.026700047359646373,
+      "min_margin": 0.01,
+      "note": "of 4 series, DIGITISED, measured above the printed constants"
+    },
+    "floor_model": {
+      "kind": "value",
+      "value": 0.11274597240374429,
+      "rtol": 0.005
+    },
+    "floor_measured": {
+      "kind": "value",
+      "value": 0.19290696254849968,
+      "rtol": 1e-05
+    },
+    "c11_grid": {
+      "kind": "bound",
+      "value": 1.975730909622969,
+      "min": 1.9,
+      "max": 2.1,
+      "basis": "theory",
+      "note": "self-convergence, three grids"
+    },
+    "c11_steps": {
+      "kind": "bound",
+      "value": 0.9849535259711691,
+      "min": 0.9,
+      "max": 1.1,
+      "basis": "theory",
+      "note": "self-convergence, three step numbers"
+    },
+    "c11_limit_gap": {
+      "kind": "bound",
+      "value": 0.0001741131472596802,
+      "max": 0.001,
+      "basis": "chosen",
+      "note": "limit of the grids against the check script"
+    },
+    "c11_solver": {
+      "kind": "bound",
+      "value": 3.276268145668837e-13,
+      "max": 1e-09,
+      "basis": "tolerance",
+      "note": "newton tolerance 1e-9 against 1e-12"
+    },
+    "t72_mea_am": {
+      "kind": "value",
+      "value": 1.48,
+      "rtol": 1e-09
+    },
+    "t72_mea_cb": {
+      "kind": "value",
+      "value": 1.29,
+      "rtol": 1e-09
+    },
+    "t72_mdea_dev": {
+      "kind": "bound",
+      "value": 0.0,
+      "max": 0.005,
+      "basis": "chosen",
+      "note": "Table 7-2 for MDEA, each factor against that of both together"
+    },
+    "salt_c6_gap": {
+      "kind": "value",
+      "value": 0.04050700743485838,
+      "rtol": 0.02
+    },
+    "salt_misses": {
+      "kind": "exact",
+      "value": 3,
+      "margin": 0.014717564677365194,
+      "min_margin": 0.005,
+      "note": "of 4 series, exponent off by more than 0.05, Eq. 4.75 as printed; a MISS"
+    },
+    "route_gap_raised": {
+      "kind": "bound",
+      "value": 0.0034176593873520567,
+      "max": 0.005,
+      "basis": "chosen",
+      "note": "raised diffusivity, one field against two fields, 10 kPa, loading 0.4"
+    },
+    "c12_viscosity": {
+      "kind": "bound",
+      "value": 0.0099356973576609,
+      "max": 0.02,
+      "basis": "chosen",
+      "note": "rms over 15 DIGITISED points"
+    },
+    "c12_up": {
+      "kind": "bound",
+      "value": 0.11337933943115988,
+      "min": 0.05,
+      "basis": "chosen",
+      "note": "the same with the weight, flow up"
+    },
+    "c12_down": {
+      "kind": "bound",
+      "value": 0.13070782497812355,
+      "min": 0.05,
+      "basis": "chosen",
+      "note": "the same, flow down"
+    },
+    "uneven": {
+      "kind": "value",
+      "value": 1.2136332208897556,
+      "rtol": 0.002
+    },
+    "route_gap": {
+      "kind": "bound",
+      "value": 0.0009051879120482997,
+      "max": 0.002,
+      "basis": "chosen",
+      "note": "one field against two fields"
+    },
+    "series_gap": {
+      "kind": "bound",
+      "value": 0.00012959478087459786,
+      "max": 0.001,
+      "basis": "chosen",
+      "note": "tube against series"
+    },
+    "other_gain": {
+      "kind": "value",
+      "value": 1.0221995768069674,
+      "rtol": 0.001
+    },
+    "other_raised": {
+      "kind": "value",
+      "value": 1.0217901181937403,
+      "rtol": 0.001
+    },
+    "other_rate_dev": {
+      "kind": "bound",
+      "value": 0.0384819276680477,
+      "min": -0.05,
+      "max": 0.05,
+      "basis": "chosen",
+      "note": "Table 8-4, uptake, wall thickness CHOSEN"
+    },
+    "slow_gain": {
+      "kind": "value",
+      "value": 1.2636761426664112,
+      "rtol": 0.001
+    },
+    "slow_raised": {
+      "kind": "value",
+      "value": 1.2652810627812594,
+      "rtol": 0.001
+    }
+  },
+  "quoted": {
+    "mea_more_first": [
+      "33 %"
+    ],
+    "mea_more_last": [
+      "65 %"
+    ],
+    "c3_gain": [
+      "1.56"
+    ],
+    "fit_more_min": [
+      "7 %"
+    ],
+    "fit_more_max": [
+      "12 %"
+    ],
+    "gap_wall_max": [
+      "0.03"
+    ],
+    "gap_wall9_fast": [
+      "0.06"
+    ],
+    "x_limit": [
+      "0.03"
+    ],
+    "free_share": [
+      "1 %"
+    ]
+  },
+  "breaks": {
+    "c1_gap": [
+      "diffusivity of free CO2 raised instead",
+      "mixing points give the area mean",
+      "diffusivity times N+1 instead of its root"
+    ],
+    "c1_gap_rel": [
+      "diffusivity of free CO2 raised instead",
+      "mixing points give the area mean",
+      "diffusivity times N+1 instead of its root"
+    ],
+    "c2_gap1": [
+      "diffusivity of free CO2 raised instead",
+      "mixing points give the area mean",
+      "diffusivity times N+1 instead of its root"
+    ],
+    "c2_gap9": [
+      "diffusivity of free CO2 raised instead",
+      "mixing points give the area mean",
+      "diffusivity times N+1 instead of its root"
+    ],
+    "gain3_5kPa": [
+      "mixing points give the area mean"
+    ],
+    "fit_more_min": [
+      "mixing points give the area mean"
+    ],
+    "fit_more_max": [
+      "mixing points give the area mean"
+    ],
+    "long_gap_a": [
+      "longer tubes: diffusivity of free CO2 raised instead"
+    ],
+    "long_gap_b": [
+      "longer tubes: diffusivity of free CO2 raised instead"
+    ],
+    "free_share": [
+      "slow reaction: rate constants ten times smaller"
+    ],
+    "free_gap": [
+      "slow reaction: rate constants ten times smaller"
+    ],
+    "freer_share": [
+      "slow reaction: rate constants ten times smaller"
+    ],
+    "freer_gap": [
+      "slow reaction: rate constants ten times smaller"
+    ],
+    "c3_raised": [
+      "plug flow at the saturated wall",
+      "four times the velocity instead of twice D",
+      "one mixing point instead of three"
+    ],
+    "c3_gain": [
+      "plug flow at the saturated wall",
+      "one mixing point instead of three"
+    ],
+    "c3_faster": [
+      "plug flow at the saturated wall",
+      "one mixing point instead of three"
+    ],
+    "c3_dev": [
+      "plug flow at the saturated wall",
+      "four times the velocity instead of twice D",
+      "one mixing point instead of three"
+    ],
+    "gap_wall_slow": [
+      "plug flow at the saturated wall",
+      "four times the velocity instead of twice D",
+      "one mixing point instead of three"
+    ],
+    "gap_wall_module": [
+      "plug flow at the saturated wall",
+      "four times the velocity instead of twice D",
+      "one mixing point instead of three"
+    ],
+    "gap_wall_fast": [
+      "plug flow at the saturated wall",
+      "four times the velocity instead of twice D",
+      "one mixing point instead of three"
+    ],
+    "gap_wall9_fast": [
+      "plug flow at the saturated wall",
+      "four times the velocity instead of twice D"
+    ],
+    "x_zero": [
+      "one mixing point instead of three"
+    ],
+    "x_limit": [
+      "one mixing point instead of three"
+    ],
+    "gap_wall_max": [
+      "one mixing point instead of three"
+    ],
+    "cube_root": [
+      "one mixing point instead of three"
+    ],
+    "c1_gap_largest": [
+      "one mixing point instead of three"
+    ],
+    "print_mea15": [
+      "factors read in another temperature column (70 \u00b0C, and 25 \u00b0C for 30 wt% MEA)"
+    ],
+    "print_mdea": [
+      "factors read in another temperature column (70 \u00b0C, and 25 \u00b0C for 30 wt% MEA)"
+    ],
+    "print_mea30": [
+      "factors read in another temperature column (70 \u00b0C, and 25 \u00b0C for 30 wt% MEA)"
+    ],
+    "t72_mea_am": [
+      "factors read in another temperature column (70 \u00b0C, and 25 \u00b0C for 30 wt% MEA)"
+    ],
+    "t72_mea_cb": [
+      "factors read in another temperature column (70 \u00b0C, and 25 \u00b0C for 30 wt% MEA)"
+    ],
+    "t72_mdea_dev": [
+      "factors read in another temperature column (70 \u00b0C, and 25 \u00b0C for 30 wt% MEA)"
+    ],
+    "t82_gain_mean_p": [
+      "Table 8-2: 1 kPa read as the mean",
+      "Table 8-2: k2 divided by 600"
+    ],
+    "c4_rate_dev": [
+      "Table 8-2: 1 kPa read as the mean",
+      "Table 8-2: k2 divided by 600"
+    ],
+    "c4_D_gap": [
+      "Table 8-2: k2 divided by 600"
+    ],
+    "c4_k_gap": [
+      "Table 8-2: k2 divided by 600"
+    ],
+    "t82_three": [
+      "Table 8-2: 1 kPa read as the mean",
+      "Table 8-2: k2 divided by 600"
+    ],
+    "removed": [
+      "Table 8-2: 1 kPa read as the mean",
+      "Table 8-2: k2 divided by 600"
+    ],
+    "c5_rms_value": [
+      "no salting out",
+      "D at the viscosity 1 mPa s",
+      "velocity runs all at 5 kPa",
+      "two fitted factors in place of the printed constants"
+    ],
+    "c5_within": [
+      "no salting out",
+      "D at the viscosity 1 mPa s",
+      "velocity runs all at 5 kPa",
+      "two fitted factors in place of the printed constants"
+    ],
+    "c6_gap": [
+      "no salting out",
+      "D at the viscosity 1 mPa s",
+      "velocity runs all at 5 kPa",
+      "two fitted factors in place of the printed constants"
+    ],
+    "c8_misses": [
+      "D at the viscosity 1 mPa s",
+      "author's simulated exponents in place of the page's"
+    ],
+    "floor_model": [
+      "no salting out",
+      "D at the viscosity 1 mPa s",
+      "two fitted factors in place of the printed constants"
+    ],
+    "floor_above": [
+      "no salting out",
+      "two fitted factors in place of the printed constants"
+    ],
+    "c8_0": [
+      "no salting out",
+      "D at the viscosity 1 mPa s",
+      "velocity runs all at 5 kPa",
+      "author's simulated exponents in place of the page's",
+      "two fitted factors in place of the printed constants"
+    ],
+    "c8_1": [
+      "no salting out",
+      "D at the viscosity 1 mPa s",
+      "velocity runs all at 5 kPa",
+      "author's simulated exponents in place of the page's",
+      "two fitted factors in place of the printed constants"
+    ],
+    "c8_2": [
+      "no salting out",
+      "D at the viscosity 1 mPa s",
+      "velocity runs all at 5 kPa",
+      "two fitted factors in place of the printed constants"
+    ],
+    "c8_3": [
+      "no salting out",
+      "D at the viscosity 1 mPa s",
+      "velocity runs all at 5 kPa",
+      "author's simulated exponents in place of the page's",
+      "two fitted factors in place of the printed constants"
+    ],
+    "salt_c6_gap": [
+      "no salting out",
+      "D at the viscosity 1 mPa s"
+    ],
+    "salt_misses": [
+      "no salting out"
+    ],
+    "c9_mdea_dev": [
+      "velocity rule with three times the velocity"
+    ],
+    "c9_mdea_sim_dev": [
+      "velocity rule with three times the velocity"
+    ],
+    "mea_more_first": [
+      "velocity rule with three times the velocity"
+    ],
+    "mea_more_last": [
+      "velocity rule with three times the velocity"
+    ],
+    "c7_fall_a": [
+      "driving force of the series at 0.41 used for the others"
+    ],
+    "c7_fall_b": [
+      "driving force of the series at 0.41 used for the others"
+    ],
+    "c10_difference": [
+      "k2 and k_m a hundred times larger"
+    ],
+    "low_min_value": [
+      "k2 and k_m a hundred times larger"
+    ],
+    "low_max_value": [
+      "k2 and k_m a hundred times larger"
+    ],
+    "high_min_value": [
+      "k2 and k_m a hundred times larger"
+    ],
+    "high_max_value": [
+      "k2 and k_m a hundred times larger"
+    ],
+    "fit_wall": [
+      "fit to the author's simulated uptakes"
+    ],
+    "fit_D": [
+      "fit to the author's simulated uptakes"
+    ],
+    "floor_measured": [
+      "measured pressure slope of the author's simulation"
+    ],
+    "c11_grid": [
+      "uniform radial grid"
+    ],
+    "c11_limit_gap": [
+      "uniform radial grid"
+    ],
+    "c11_steps": [
+      "step order read on extrapolated values"
+    ],
+    "c11_solver": [
+      "one pass per step in one of the two solves"
+    ],
+    "c12_viscosity": [
+      "velocity profile: weight up; a tenth of the weights",
+      "velocity profile: weight down in the viscosity case"
+    ],
+    "c12_up": [
+      "velocity profile: weight up; a tenth of the weights"
+    ],
+    "c12_down": [
+      "velocity profile: weight up; a tenth of the weights"
+    ],
+    "uneven": [
+      "even spacing in place of 0.1, 0.2, 0.3"
+    ],
+    "route_gap": [
+      "one-field route only: no salting out; series for plug flow"
+    ],
+    "route_gap_raised": [
+      "one-field route only: no salting out; series for plug flow"
+    ],
+    "series_gap": [
+      "one-field route only: no salting out; series for plug flow"
+    ],
+    "other_gain": [
+      "other tube 3 mm wide",
+      "k2 four times larger in the reuse cases"
+    ],
+    "other_raised": [
+      "other tube 3 mm wide",
+      "k2 four times larger in the reuse cases"
+    ],
+    "slow_gain": [
+      "k2 four times larger in the reuse cases"
+    ],
+    "slow_raised": [
+      "k2 four times larger in the reuse cases"
+    ],
+    "other_rate_dev": [
+      "other tube 3 mm wide",
+      "k2 four times larger in the reuse cases"
+    ]
+  },
+  "rows": {
+    "defined": 30,
+    "recorded": 30
+  }
+}

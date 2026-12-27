@@ -777,7 +777,8 @@ class Channel:
         Returns
         -------
         float
-            Light-off position, ``inf`` if none before ``Gmax``.
+            Position of the step in which the cold root folds; ``inf`` if no step before
+            ``Gmax`` has a fold. A dilute feed can light off without a fold.
         """
         rad = Radial(n_r, grade=grade, nu_r=nu_r)
         gam = 2.0 * self.b0 * self.cg0                 # eq. (18) group

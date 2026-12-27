@@ -26,7 +26,7 @@ reference:
     form for the discharge time is derived on this page. No PDF and no page image is stored in the repository.
 
 pymrm_min_version: "3.4.1"
-runtime_seconds: 188
+runtime_seconds: 198
 datasets:
   - shah2008-measured-voltage.csv
   - shah2008-drawn-voltage.csv
@@ -58,4 +58,4 @@ agreement: >
 caveats: >
   The proton diffusivity in the electrolyte and the end voltage of a discharge are not printed and are CHOSEN; verdicts are
   repeated at other values. Verdicts on the figures rest on digitised model curves and maps. The 131 mV shift and k1
-  are the authors' fits to a measured curve (their first simulation, p. 8094). Water, pressure, the proton balance, migration and side reactions are left out.
+  are the authors' fits to a measured curve (their first simulation, p. 8094). Water, pressure, the proton balance, migration, the diffusion current and side reactions are left out.

@@ -403,7 +403,8 @@ class Bed:
         """Solve all conditions; return a dict of arrays (one value per condition) and the profiles.
 
         ``step`` is the absolute perturbation of ``NumJac``. It must stay small against the oxygen
-        left, which enters the rates as a square root.
+        left, which enters the rates as a square root. Each call sets ``self.jac.eps_jac`` to ``step``,
+        so a value assigned there beforehand is overwritten.
         """
         self.jac.eps_jac = step
         fun, inlet, h = self.problem(c, r)
@@ -656,7 +657,7 @@ def one_phase(r=BASE, x_m=X_M, feed="fixed totals", target=0.84, activity=None):
 
 
 def factor_steps(r=BASE, pairs=NINE, F=0.4):
-    """Staging alone and the step f 0.9 to 0.8 alone, in points of conversion and yield."""
+    """Staging alone (membrane gas with 9 % O2) and the step f 0.9 to 0.8 alone, in points of conversion and yield."""
     H, N = np.array(pairs, float).T
     k = len(H)
     c = Conditions(np.tile(H, 4), np.tile(N, 4), np.repeat([0, 0, F, F], k), np.repeat([0.9, 0.8, 0.9, 0.8], k))

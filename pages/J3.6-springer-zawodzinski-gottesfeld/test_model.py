@@ -76,3 +76,24 @@ def test_range_of_eq22(monkeypatch):
     assert abs(a / b - 1) < 1e-9
     with pytest.raises(ValueError, match="eq22_lambda_min"):
         Membrane(50, 2.0, *args, own).solve(1.7)
+
+
+def test_solve_alpha_wrong_side_raises():
+    """A target on the wrong side of the anode drag raises before the solve; the reachable side
+    and the equal case lam2 == lam3 (no gradient) do not."""
+    C, l2, l3 = table()
+    args = (C["J"], C["T_cell"], C["t_mem"], C)
+    d2 = model.drag(l2, C)
+    assert l2 < l3
+    with pytest.raises(ValueError, match="cannot reach"):
+        Membrane(50, l2, l3, *args).solve_alpha(d2 + 0.1, 1.7)
+    with pytest.raises(ValueError, match="cannot reach"):
+        Membrane(50, l3, l2, *args).solve_alpha(model.drag(l3, C) - 0.1, 1.7)
+    assert Membrane(50, l2, l3, *args).solve_alpha(0.3, 1.7).c_f > 0
+    # Equal case: the guard does not refuse. The system is singular there, so round-off decides how
+    # the solve ends (no convergence, a singular Jacobian or a range error); only the guard's
+    # message is excluded.
+    try:
+        Membrane(50, l2, l2, *args).solve_alpha(d2 + 0.1, 1.7)
+    except (RuntimeError, ValueError) as exc:
+        assert "cannot reach" not in str(exc)

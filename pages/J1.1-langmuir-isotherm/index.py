@@ -2713,6 +2713,5 @@ claims.report();   # the semicolon keeps the notebook from echoing the payload
 # flow, no convection and no boundary condition of any kind: the words "convection"
 # and "flow" do not occur in its forty-three pages, "diffusion" occurs three times
 # and never in a transport equation, and the amounts are measured on gas at rest. The claim bears on `A2.1`/`A2.2` and cannot be settled from this file;
-# settling it needs JACS **30**(11) 1742, which is not on disk. Recorded on the
-# case yaml as an acquisition target. **`A2.1` and `A2.2` were not touched.**
+# settling it needs JACS **30**(11) 1742, which is not on disk.
 #

@@ -15,7 +15,8 @@ two fluxes by a mass balance and should rise by only
 little to see on the printed figure. The water flux extrapolates to zero at
 322 <!-- claim: delta_pi_psi --> psi, 28 <!-- claim: intercept_gap_psi --> psi below
 the osmotic pressure the paper gives for sea water
-(p = 0.02 <!-- claim: intercept_gap_p -->), and a salt film on the feed side does not
+(p = 0.02 <!-- claim: intercept_gap_p --> on the scatter of the four points,
+and 0.01 <!-- claim: intercept_gap_p_offset_low --> to 0.06 <!-- claim: intercept_gap_p_offset --> for an offset of 12 psi either way in the pressures), and a salt film on the feed side does not
 explain that, because the salt flux would have shown it.**
 
 ## Contents
@@ -31,8 +32,8 @@ explain that, because the salt flux would have shown it.**
 
 ## The argument
 
-`A` is fitted to the water flux alone (Eq. 37) and `B` to the salt flux alone
-(Eq. 40). Rejection is then not free: the permeate concentration is fixed by
+`A` and the zero-flux intercept are fitted to the water flux alone (Eq. 37) and
+`B` to the salt flux alone (Eq. 40). Rejection is then not free: the permeate concentration is fixed by
 the ratio of the two fluxes, so the lower panel of Figure 5 is a **prediction**
 from the two fluxes. It is a mass balance that any membrane model obeys, not an
 independent test of the mechanism; what tests solution-diffusion is that the salt
@@ -40,7 +41,8 @@ flux does not depend on pressure.
 
 Two results:
 
-**The rejection panel cannot test the model it appears to test.** The prediction
+**The rejection panel cannot show whether the rejection rises with pressure as
+predicted.** The prediction
 is a rise of 0.31 <!-- claim: rejection_rise_pp --> percentage points across the
 measured range: about 4 <!-- claim: rejection_rise_px --> px on a figure whose
 printed frame line is 6 px thick. The markers sit
@@ -60,13 +62,13 @@ a 50 µm boundary layer at the highest measured flux. On the water flux alone, a
 measured slope and the fitted intercept (322 <!-- claim: delta_pi_psi --> psi
 against the stated ~350). But the salt flux would follow the wall: B computed
 from bulk would rise 29 % <!-- claim: pol_B_trend_pred --> across the range,
-against a measured 2.4 % <!-- claim: B_trend_frac -->, 35
-<!-- claim: pol_B_trend_gap_se --> standard errors. The measured trend allows a
+against a measured 2.4 % <!-- claim: B_trend_frac -->, 35 <!-- claim: pol_B_trend_gap_se -->
+standard errors. The measured trend allows a
 film of at most 13 <!-- claim: salt_delta_max_um --> µm (two standard
 errors; 19 <!-- claim: salt_delta_95_um --> µm at 95 %), which moves the
 intercept by 0.3 <!-- claim: salt_dpi_shift_psi --> psi. The curvature of the
-water flux points the same way only weakly (p = 0.09
-<!-- claim: curvature_gap_p --> on one degree of freedom).
+water flux points the same way only weakly (p = 0.09 <!-- claim: curvature_gap_p -->
+on one degree of freedom).
 
 ## The one trap
 
@@ -81,7 +83,7 @@ The fitted osmotic pressure sits 28 <!-- claim: intercept_gap_psi --> psi below
 the caption's stated value, 6.6 <!-- claim: intercept_gap_se --> standard errors
 of the fit (p = 0.02 <!-- claim: intercept_gap_p --> with two degrees of freedom).
 An offset of the pressure axis moves the intercept one for one, and one of 12 psi,
-the reading error of the pressures, gives p = 0.06 <!-- claim: intercept_gap_p_offset -->.
+the reading error of the pressures, gives p = 0.06 <!-- claim: intercept_gap_p_offset --> upward and 0.01 <!-- claim: intercept_gap_p_offset_low --> downward.
 The caption's value is for sea water; the sodium chloride feed has a higher osmotic
 pressure at the same salt mass: 396 <!-- claim: feed_osmotic_psi --> psi for 35 g/L at
 25 °C, from the van 't Hoff form with the osmotic coefficient 0.92 taken as a chosen
@@ -103,6 +105,40 @@ GALLERY_OFFLINE=1 PYTHONPATH=shared python -m pytest -q pages/H1.7-solution-diff
 
 ## Corrections
 
+- 2026-12-26: stated that the review derives its four processes "from one consequence
+  of that picture" and that "the applied pressure does its work entirely by lowering the
+  activity of the permeate face"; the paper names two assumptions (the fluids are in
+  equilibrium with the membrane at both faces, and the pressure is uniform inside the
+  membrane), and in gas permeation the pressure works at the feed face, through the
+  partial pressure of the feed gas (Eqs. 47 and 50).
+- 2026-12-26: stated "Two constants fitted to two curves predict the third."; three
+  constants are fitted (A and the zero-flux intercept to the water flux, B to the salt
+  flux), and the rejection is predicted from them.
+- 2026-12-26: stated that "the markers it is checked against have no power to test it";
+  the prediction lies about one line width below the markers, and the markers cannot
+  show whether the rejection rises with pressure as predicted.
+- 2026-12-26: stated "The intercept test (`polarisation`) is for tight membranes only";
+  it can report a film on a tight membrane that has none: exact data of a tight membrane
+  with no film give 39 <!-- claim: exact_tight_film_um --> µm, while the trend of B finds
+  no rising trend, and with a 25 <!-- claim: exact_salt_route_um --> µm film the trend of B
+  gives that film back. The salt route is the test on a membrane with a
+  rejection above 0.97, when its intrinsic B does not change with pressure.
+- 2026-12-26: stated "set `R_INT` to the intrinsic rejection your own `A` and `B` give";
+  the intrinsic rejection is J/(J + B), which rises with the flux, and the constants of
+  sodium chloride in `feed_osmotic_psi` also change with the solute.
+- 2026-12-26: stated "the concentration-polarisation closure any pressure-driven
+  membrane model needs" and "variable diffusivity, a reacting boundary layer, or a second
+  solute all drop into the same assembly"; the film holds for one dilute solute with a
+  constant diffusivity in a liquid feed, and `D` and `R_int` are scalars, so the function
+  has to be changed for a varying diffusivity, a reaction or a second solute.
+- 2026-12-26: stated "(p = 0.02)" for the gap of the intercept to the caption; that p
+  counts only the scatter of the four points, and with an offset of 12 psi in the pressures it is
+  0.01 <!-- claim: intercept_gap_p_offset_low --> to 0.06 <!-- claim: intercept_gap_p_offset -->.
+- 2026-12-26: stated "a quantity plotted on an axis that spans 320 times the effect being
+  tested cannot test it"; the limit on the rejection panel is the scatter and the reading
+  of the markers, not the span of the axis.
+- 2026-12-26: stated in the docstring of `polarised_fluxes` that the bracket holds for a
+  wall ratio that is non-decreasing and at least 1; it holds for `w(0)` at most 1; the film has `w(0) = 1`.
 - 2026-12-23: stated "the third panel of Figure 5" and "the first two" panels; the
   figure has two panels, the water and salt fluxes in the upper one and the rejection
   in the lower one.

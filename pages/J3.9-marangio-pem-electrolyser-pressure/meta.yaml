@@ -68,7 +68,7 @@ adds: >
 agreement: >
   The published expression redraws the paper's fitted curves closely. On the measured points of the 40 C, 7 MPa test above
   0.03 A/cm2 it fits worse than the same expression without a cathode loss and with a free constant voltage or anode constant, which is itself a poor
-  fit; with the point near zero current included the order reverses,
+  fit; with equal weights and the point near zero current included the order reverses (with weights from the drawn bars it does not),
   and without the last two points, which have the same voltage, a fit with three free constants finds a cathode loss (the two-constant comparison still favours none). The values are printed on the page and checked by CI.
 
 caveats: >

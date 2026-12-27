@@ -9,7 +9,9 @@ misses the exact Stefan-Maxwell flux by
 86.6 % <!-- claim: wilke_rule_max_err_minority_flux --> for the smaller of the
 two fluxes, and stays within
 2.31 % <!-- claim: wilke_rule_max_err_dominant_phi_near_1 --> only for a species
-that carries nearly the whole net flux. The cause is the flux of the other
+that carries nearly the whole net flux, in films where the other moving gas is
+dilute (largest mole fraction
+0.0333 <!-- claim: dominant_phi_near_1_other_gas_max_y -->). The cause is the flux of the other
 species, which the rule weighs with its mean diffusivity instead of the binary
 one: evaluated at the local composition everywhere in the film, the rule is
 still up to 79.2 % <!-- claim: rule_local_composition_max_err --> wrong. Keeping
@@ -51,8 +53,9 @@ Three readings of that table matter more than the numbers themselves.
 - **The split is by flux share.** On the species whose flux is at least half the
   larger of the two the rule is 7.7 % <!-- claim: wilke_rule_median_err_majority_flux -->
   off at the median, but up to 30.5 % <!-- claim: wilke_rule_max_err_majority_flux -->
-  where the two fluxes are comparable (Examples I to III); it is small only when
-  one species carries nearly the whole net flux. In the examples whose dominant
+  where the two fluxes are comparable (Examples I to III); in these films it is
+  small only when one species carries nearly the whole net flux, and there the
+  other moving gas is dilute. In the examples whose dominant
   species has `|φ - 1|` below
   `0.05` (IV to VIII) it is never worse than 2.31 % <!-- claim: wilke_rule_max_err_dominant_phi_near_1 -->
   on that species. On the minority species it is 24.2 % <!-- claim: wilke_rule_min_err_minority_flux -->
@@ -156,34 +159,41 @@ section `8.6`, not `8.7`, and the exact/linearised comparison is sub-section
 not apply. No figure is digitised and no page image exists anywhere in this
 directory.
 
-## Three printed defects, proved from the paper's own numbers
+## Two printed defects, proved from the paper's own numbers
 
 1. **Two missing minus signs.** Table 1's Method-1 `N_B` for Examples I and II
    is printed without a minus, while the structurally identical Example III
    prints one. The magnitudes agree with Method 1 to within 0.06 % <!-- claim: method1_sign_defect_magnitude_dev -->
    , so the signs are lost, not
    the numbers.
-2. **Example VI, Method 1, `N_A`.** The printed cell implies a film pressure
-   factor of 379.9 <!-- claim: pf_A_from_printed_cell --> mm for A. The paper's
-   own text on journal p. 99 states that quantity: *"In Example VI the film
-   pressure factor for the diffusion of A as calculated under Method 1 is
-   288 mm."* Solving Method 1 gives 287.4 <!-- claim: pf_A_exampleVI_method1 --> mm,
-   1.2 <!-- claim: pf_A_exampleVI_half_units --> half-units of the printed last
-   digit away, and the same paragraph's other three numbers round to their printed
-   values. The paragraph is internally consistent; the table cell is the outlier.
-3. **Eq. (22)'s first bracket.** Printed as `[1/D_AB - 1/D_AC]`; every other
+2. **Eq. (22)'s first bracket.** Printed as `[1/D_AB - 1/D_AC]`; every other
    subscript in (22) is (21)'s under A and B exchanged with `D_AC -> D_BC`.
    Shown symbolically: (21) reproduces the Maxwell-Stefan balance identically,
    (22) does so only with `D_BC`, and (21)+(22) integrates to the paper's own
    eq. (23) only with `D_BC`. Eq. (23) is not in doubt: 8 <!-- claim: eq23_pairs_inside_1pct -->
    of the ten printed Method-3 pairs satisfy it inside `1 %`.
 
-All three are **reported, never repaired**: the CSV stores every cell as
-printed. So are two printed *typos*, quoted with `[sic]` rather than silently
+Both are **reported, never repaired**: the CSV stores every cell as
+printed, except the one digit of the next paragraph. So are two printed *typos*, quoted with `[sic]` rather than silently
 corrected: journal p. 100 prints *"a maximum **derivation** of less than 10%"*
 (crisp at native resolution, not a degraded "deviation"), and Taylor & Krishna's
 printed p. 126 reads *"When species i diffuses through **a** n − 1 stagnant
 gases"*.
+
+**One digit of Table 1 is unclear on the scan and is read from the paper's own
+numbers.** The second decimal of the Method-1 `N_A` of Example VI is a filled blob,
+unlike the open zeros of the same row, and the scan does not decide between a
+0 and a 9. The CSV stores -0.194. The paper's text on journal p. 99 states the
+film pressure factor of that cell: *"In Example VI the film pressure factor for the
+diffusion of A as calculated under Method 1 is 288 mm."* The stored pair gives
+284.3 <!-- claim: pf_A_from_printed_cell --> mm for A, Method 1 solved here gives
+287.4 <!-- claim: pf_A_exampleVI_method1 --> mm, 1.2 <!-- claim: pf_A_exampleVI_half_units -->
+half-units of the printed last digit away, and the same paragraph's other three
+numbers round to their printed values. The reading -0.104 gives a much larger
+value. The same passage says of its argument: *"This would account for the high value for
+the rate of diffusion of A obtained by Method 1 compared with the correct result
+obtained by Method 3."* Method 3 prints -0.105, so the Method-1 value must be larger
+in size: -0.194 is, -0.104 is not.
 
 One reference number in the paper is also wrong and is flagged rather than
 silently mapped: Wilke cites "(25)" for both *"Sherwood (25) presents
@@ -191,12 +201,15 @@ differential equations"* and *"Gilliland (25) has integrated (21) and (22)"*,
 but his ref. 25 is *Sherwood, T. K., Ibid., p. 11 (1937)*, the same book as
 ref. 24, while Gilliland & Sherwood (1934) is his ref. **12**.
 
-Two further cells are left unrepaired because the constraint does not decide
+Two further cells are left unrepaired because the paper does not settle
 them. Example I's third Method-3 set, `(4.14, −3.93)`, misses eq. (23) by
 -13.2 % <!-- claim: eq23_exI_set3_resid --> against a 0.73 % <!-- claim: eq23_exI_set3_round_bound -->
 rounding bound; holding `N_A` the equation wants `N_B` = -3.723 <!-- claim: eq23_exI_set3_NB_required -->
-and holding `N_B` it wants `N_A` = 4.302 <!-- claim: eq23_exI_set3_NA_required -->,
-and nothing chooses between them. Example III's pair misses by +9.4 % <!-- claim: eq23_exIII_resid -->
+and holding `N_B` it wants `N_A` = 4.302 <!-- claim: eq23_exI_set3_NA_required -->. Over all changes of one digit, the best for `N_B` gives `N_B` = -3.73 <!-- claim: eq23_exI_set3_best_NB_digit_value -->
+with a miss of 0.44 % <!-- claim: eq23_exI_set3_best_NB_digit_resid -->, inside the
+rounding bound, and the best for `N_A` leaves 3.1 % <!-- claim: eq23_exI_set3_best_NA_digit_resid -->.
+The paper does not settle which value was meant.
+Example III's pair misses by +9.4 % <!-- claim: eq23_exIII_resid -->
 against a 0.38 % <!-- claim: eq23_exIII_round_bound --> bound. The last digit of its
 `N_A` is ambiguous on the scan: read as 8 here, it may be a 3, and then the miss is
 +7.3 % <!-- claim: eq23_exIII_resid_alt_reading -->. Over both readings the best
@@ -226,9 +239,9 @@ The p. 101 sample calculation: all 9 <!-- claim: sample_calc_within_print --> pr
 steps round to their printed values (largest relative deviation 0.29 % <!-- claim: sample_calc_max_reldev -->
 ). Table 1 against the printed cells:
 Method 1 to 1.92 % <!-- claim: table1_method1_repro_max_reldev --> over the
-cells that are not one of the three printed defects, Method 2 to 5.80 % <!-- claim: table1_method2_repro_max_reldev -->
+cells that are not one of the two printed minus signs, Method 2 to 5.80 % <!-- claim: table1_method2_repro_max_reldev -->
 and Method 3 to 10.42 % <!-- claim: table1_method3_repro_max_reldev -->
-over all sixteen cells. Few cells round to the printed entry: 5 <!-- claim: table1_m1_cells_within_print --> of the thirteen Method-1 cells, 1 <!-- claim: table1_m2_cells_within_print --> of sixteen for Method 2 and 4 <!-- claim: table1_m3_cells_within_print --> of sixteen for Method 3, at the page's chosen R, for which the paper prints units but no value. The Example-IV diffusivity averages: eq. (25) gives 2.2222 <!-- claim: eq25_DppB_exampleIV -->
+over all sixteen cells. Few cells round to the printed entry: 5 <!-- claim: table1_m1_cells_within_print --> of the Method-1 cells that are not a lost minus sign, 1 <!-- claim: table1_m2_cells_within_print --> of sixteen for Method 2 and 4 <!-- claim: table1_m3_cells_within_print --> of sixteen for Method 3, at the page's chosen R, for which the paper prints units but no value. The Example-IV diffusivity averages: eq. (25) gives 2.2222 <!-- claim: eq25_DppB_exampleIV -->
 against a printed `2.22`, and the path integral
 2.1571 <!-- claim: path_average_DppB_exampleIV --> against a printed `2.15` from a
 graphical evaluation, 1.42 <!-- claim: path_average_DppB_exampleIV_half_units -->
@@ -244,8 +257,10 @@ with every other species stagnant.
 ## What the page cannot conclude
 
 **Nothing measured.** Every dataset is tier 6: the authors' own computed
-numbers. The paper's only experimental content is Figure 1 (from Fairbanks's
-1948 M.S. thesis), which is a figure, is scoped out, and is not digitised. The
+numbers. The paper compares with measurements twice: Figure 1, for toluene in
+hydrogen-argon mixtures (from Fairbanks's 1948 M.S. thesis), and Table 2, for
+gas-mixture viscosities, which Wilke takes as an indirect indication that eq. (6)
+is correct (p. 101). Both are out of scope here and not digitised. The
 paper's own Comment section says validity of the Stefan-Maxwell equations *"has
 not been established experimentally in multicomponent systems for other than the
 stagnant gas case cited here"*, so the exact solution is used here as the
@@ -289,6 +304,16 @@ the multicomponent-diffusion cluster.
 - 2026-12-23: said that "Every reactor model that carries one diffusion coefficient per species in a multicomponent gas is using some version of" the rule. Many do; the dilute limit is another common choice.
 - 2026-12-23: said that the analytic route disappears with "a fourth species with its own flux". With constant diffusivities a matrix exponential still solves that film; a reaction in the film or composition-dependent diffusivities end it.
 - 2026-12-23: gave the Literature Cited of the paper as 30 items; it runs to no. 33.
+- 2026-12-26: said that Wilke's rule is safe when "Species $i$ carries essentially all of the net flux ($\phi_i \to 1$, or every other species stagnant), the driving force is small, and you want the flux of *that* species." That is not enough. In the film of the Reuse section, where A carries nearly the whole net flux under a small driving force, Method 1 gives `N_A` off by -19.6 % <!-- claim: reuse_film_NA_err --> and `N_B` -7.26 <!-- claim: reuse_film_NB_method1_over_exact --> times the exact value. The Reuse section names the limiting cases in which the rule holds.
+- 2026-12-26: said that the rule stays within 2.31 % <!-- claim: wilke_rule_max_err_dominant_phi_near_1 --> "only for a species that carries nearly the whole net flux". In the five films behind that number the other moving gas is also dilute, with a largest mole fraction of 0.0333 <!-- claim: dominant_phi_near_1_other_gas_max_y -->, so flux share and dilution change together, and the flux share alone does not give a small error.
+- 2026-12-26: said "Another film composition in Wilke's rule does not help for most of the minority fluxes". At the better of the two film ends the rule is 9.6 % <!-- claim: rule_better_end_min_err --> to 21.2 % <!-- claim: rule_better_end_max_err --> off on every minority flux, against 24.2 % <!-- claim: wilke_rule_min_err_minority_flux --> to 86.6 % <!-- claim: wilke_rule_max_err_minority_flux --> at the mean composition; at the other end it reaches 228.1 % <!-- claim: rule_worse_end_max_err -->.
+- 2026-12-26: said "The paper's only experimental content is Figure 1". The paper compares with measurements twice: Figure 1, for toluene in hydrogen-argon mixtures, and Table 2, for gas-mixture viscosities, which Wilke takes as an indirect indication that eq. (6) is correct (p. 101).
+- 2026-12-26: said of Example VI that "The printed cell implies a film pressure factor of 379.9" mm and that "the table cell is the outlier", and counted three printed defects. The second decimal of the Method-1 `N_A` is unclear on the scan. Read as -0.194 the cell implies 284.3 <!-- claim: pf_A_from_printed_cell --> mm and agrees with Method 1 and with the paper's text of p. 99; read as -0.104 it does not. Two printed defects are proved.
+- 2026-12-26: said that `film_roots` "returns **every** root on the scanned range". It returns each sign change on a grid of `n_scan` points. A root close to the edge of the range where the logarithm exists can be missed, and the list is then empty.
+- 2026-12-26: said of the cheap fix that "when both moving gases are present at both ends the iteration often stops without a root". It can stop without a root, and where it converges the error can exceed the 12.1 % <!-- claim: method2_max_err_vs_exact --> of the eight examples; the Reuse section shows one film of each kind.
+- 2026-12-26: said that the exact problem is solved "three independent ways". The three routes share the Stefan-Maxwell balance and differ in the solution method.
+- 2026-12-26: said that "Eq. (23) proves one of the two is wrong and does not say which" for Example I's third Method-3 set. Eq. (23) shows that the pair is not a solution. Of all changes of one digit, only one in `N_B` (to -3.73 <!-- claim: eq23_exI_set3_best_NB_digit_value -->) brings it inside its rounding bound; the paper does not settle that.
+- 2026-12-27: the Reuse section said, for a reaction at a face, to start the secant iteration "from the film without reaction". That start fails for slow rates. The section now gives a route from fast to slow rates and a simpler one with `exact_solve`.
 
 ## Rebuilding
 

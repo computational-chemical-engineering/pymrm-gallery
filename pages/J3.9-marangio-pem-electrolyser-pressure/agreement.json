@@ -5,7 +5,7 @@
     "pymrm": "3.4.1",
     "numpy": "2.5.4",
     "scipy": "1.18.1",
-    "openblas_coretype": "default",
+    "openblas_coretype": "Haswell",
     "threads": "1"
   },
   "metrics": {
@@ -334,6 +334,23 @@
       "kind": "value",
       "value": 1.1730079210676605,
       "rtol": 1e-05
+    },
+    "c8_ratio_bar_B": {
+      "kind": "bound",
+      "value": 0.5983740889446715,
+      "max": 1.0,
+      "basis": "chosen",
+      "note": "DIGITISED; all 18 points, weights from the drawn bars with 5 mV added; below 1 the form without a cathode loss is the better one"
+    },
+    "c8_ratio_bar_value_B": {
+      "kind": "value",
+      "value": 0.5983740889446715,
+      "rtol": 1e-05
+    },
+    "bar_low_B_mV": {
+      "kind": "value",
+      "value": 142.8,
+      "rtol": 0.0001
     },
     "rms_cat_A_mV": {
       "kind": "value",
@@ -854,6 +871,18 @@
       "paper's K1 kept in the fit without a cathode loss",
       "i0an = 1.0e-10 A/cm2 in the refits"
     ],
+    "c8_ratio_bar_B": [
+      "paper's K1 kept in the fit without a cathode loss",
+      "test B: the bar of the lowest point set to zero in the weights"
+    ],
+    "c8_ratio_bar_value_B": [
+      "paper's K1 kept in the fit without a cathode loss",
+      "i0an = 1.0e-10 A/cm2 in the refits",
+      "test B: the bar of the lowest point set to zero in the weights"
+    ],
+    "bar_low_B_mV": [
+      "test B: the bar of the lowest point set to zero in the weights"
+    ],
     "rms_cat_A_mV": [
       "i0an = 1.0e-10 A/cm2 in the refits"
     ],
@@ -1065,7 +1094,7 @@
     ]
   },
   "rows": {
-    "defined": 36,
-    "recorded": 36
+    "defined": 37,
+    "recorded": 37
   }
 }

@@ -32,6 +32,8 @@ Every root is found by :func:`one_root`, a scan of a stated range with
 Every defect the page's break table injects enters through ``P`` or an
 argument of these functions.
 """
+import warnings
+
 import numpy as np
 from scipy.integrate import solve_ivp
 from scipy.sparse import identity as speye
@@ -307,8 +309,9 @@ def lag_share(P, Ki=None, Xf=5.0, base_Ki=1e12, tangent="peak"):
     r = lag_split(P, Ki, Xf=Xf, tangent=tangent)
     b = lag_split(P, base_Ki, Xf=Xf, tangent=tangent)
     d = r["t_f"] - b["t_f"]
-    return dict(dtf=d, lag=(r["lag"] - b["lag"]) / d, expo=(r["expo"] - b["expo"]) / d,
-                tail=(r["tail"] - b["tail"]) / d)
+    with np.errstate(invalid="ignore", divide="ignore"):     # no extra time: shares are nan
+        return dict(dtf=d, lag=(r["lag"] - b["lag"]) / d, expo=(r["expo"] - b["expo"]) / d,
+                    tail=(r["tail"] - b["tail"]) / d)
 
 
 def acclimate(mode, P, target=5.0, S_add=2.0, S_stop=0.02):
@@ -419,7 +422,10 @@ def fate(X0_, S0_ini, S0_feed, P, tend=800.0, rtol=1e-12, event=True):
     P : dict
         Parameters (``theta``, ``Y``, ``muh``, ``Ks``, ``Ki``).
     tend : float
-        Integration limit, h.
+        Integration limit, h. A run without an outcome by then is returned as -1
+        unless its substrate is below twice the low steady value, so a slow
+        recovery counts as washout: raise it until the answer no longer changes.
+        Such a run issues a ``RuntimeWarning``.
     rtol : float
         LSODA tolerance; ``atol = 1e-3 rtol``.
     event : bool
@@ -430,7 +436,13 @@ def fate(X0_, S0_ini, S0_feed, P, tend=800.0, rtol=1e-12, event=True):
     Returns
     -------
     int
-        +1 or -1.
+        +1, or -1 when it washes out or has not recovered by ``tend``.
+
+    Warns
+    -----
+    RuntimeWarning
+        When the run ends at ``tend`` with neither event and not at the operating
+        state (and ``event`` is True).
     """
     ss = steady_states(P, S0_feed if not callable(S0_feed) else S0_feed(tend))
     if not ss:
@@ -462,7 +474,14 @@ def fate(X0_, S0_ini, S0_feed, P, tend=800.0, rtol=1e-12, event=True):
         return 1
     if len(s.t_events[1]):
         return -1
-    return 1 if s.y[1, -1] < s_lo * 2 else -1
+    X_end, S_end = s.y[:, -1]
+    x_lo = Y * ((S0_feed(tend) if callable(S0_feed) else S0_feed) - s_lo)
+    if abs(S_end / s_lo - 1) < 1e-3 and abs(X_end / x_lo - 1) < 1e-3:
+        return 1                      # reached the operating state from below
+    outcome = 1 if S_end < s_lo * 2 else -1
+    warnings.warn(f"fate: no outcome at tend = {tend:g} h, returned as {outcome:+d}; "
+                  "raise tend", RuntimeWarning, stacklevel=2)
+    return outcome
 
 
 def separatrix_X_at(S_query, S0_feed, P, eps=1e-8):
@@ -486,6 +505,11 @@ def separatrix_X_at(S_query, S0_feed, P, eps=1e-8):
     -------
     float
         Biomass on the manifold at ``S_query``, g/l.
+
+    Raises
+    ------
+    RuntimeError
+        When the manifold does not reach ``S_query`` within 200 residence times.
     """
     Sm = np.sqrt(P["Ks"] * P["Ki"])
     th, Y = P["theta"], P["Y"]
@@ -509,7 +533,7 @@ def separatrix_X_at(S_query, S0_feed, P, eps=1e-8):
 
     hit = lambda t, y: y[1] - S_query              # noqa: E731
     hit.terminal, hit.direction = True, -1
-    s = solve_ivp(rhs_back, [0, 600], np.array([x_hi, s_hi]) + eps * e, events=[hit],
+    s = solve_ivp(rhs_back, [0, 200 * th], np.array([x_hi, s_hi]) + eps * e, events=[hit],
                   rtol=1e-13, atol=1e-18, method="LSODA")
     if s.status < 0 or not len(s.t_events[0]):
         raise RuntimeError("the stable manifold did not reach the query substrate")

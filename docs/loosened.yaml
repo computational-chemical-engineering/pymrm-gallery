@@ -2175,3 +2175,79 @@
   metric: R3_fig4_ratio_min
   date: 2026-12-26
   reason: "kind bound -> value: stricter. The ratio moved from 1.82 to 1.98 because the spline of the rates is now fitted per zone and no longer runs across the end of the heating; no break row left the old bound (1.7 to 2.6) any more, and with the value held to 1e-4 three rows fail it"
+- page: H1.6
+  metric: r2_two_ratio_film_rich
+  date: 2026-12-26
+  reason: "removed: the threshold 0.15493 mixed a flux that follows the weight-fraction difference with a control that follows the H2 pressure difference; the page now states the threshold for four film laws, each with the same law for flux and control (claims r2_film_law_pressure, r2_film_law_weight, r2_film_law_stagnant_conc, r2_film_law_stagnant_dens)"
+- page: H1.6
+  metric: r2_two_ratio_film_rich_p
+  date: 2026-12-26
+  reason: "removed: the value 0.32164 came from the same mixed calculation; no sentence of the page uses it, and the four film-law thresholds replace it"
+- page: A3.5
+  metric: re_freestream_worst_Re_pct
+  date: 2026-12-26
+  reason: "corrected value: the free-stream Reynolds number is the film value times (T_air/T_ref)^n, not divided by it; the largest change is 13.46 %, not 15.55 %"
+- page: A3.5
+  metric: re_freestream_worst_Nu_pct
+  date: 2026-12-26
+  reason: "corrected value: the free-stream Reynolds number is the film value times (T_air/T_ref)^n, not divided by it; the largest change is 5.04 %, not 5.41 %"
+- page: J3.10
+  metric: c26_short_300s
+  date: 2026-12-26
+  reason: "the sentence with the literal 7 % is gone: Reuse now writes this share by code from the same value, and the README tags it as 6.9; the value and its tolerance are unchanged"
+- page: H1.7
+  metric: axis_over_rise
+  date: 2026-12-26
+  reason: "literal 320 left the prose with the sentence that used it: the limit on the rejection panel is the scatter and the reading of the markers, not the span of the axis; the claim itself is unchanged"
+- page: H1.7
+  metric: delta_pi_psi
+  date: 2026-12-26
+  reason: "break row renamed, not removed: 'water-flux pressures read 12 psi high' is now 'water-flux pressures 12 psi higher than read', which is the direction that the row computes; same defect, same values"
+- page: H1.7
+  metric: B_convective_ratio
+  date: 2026-12-26
+  reason: "break row renamed, not removed: 'water-flux pressures read 12 psi high' is now 'water-flux pressures 12 psi higher than read', which is the direction that the row computes; same defect, same values"
+- page: H1.7
+  metric: pressure_spread_first3_max_psi
+  date: 2026-12-26
+  reason: "break row renamed, not removed: 'water-flux pressures read 12 psi high' is now 'water-flux pressures 12 psi higher than read', which is the direction that the row computes; same defect, same values"
+- page: H1.7
+  metric: pressure_spread_first3_min_psi
+  date: 2026-12-26
+  reason: "break row renamed, not removed: 'water-flux pressures read 12 psi high' is now 'water-flux pressures 12 psi higher than read', which is the direction that the row computes; same defect, same values"
+- page: H1.7
+  metric: curve_model_400_pct
+  date: 2026-12-26
+  reason: "break row renamed, not removed: 'water-flux pressures read 12 psi high' is now 'water-flux pressures 12 psi higher than read', which is the direction that the row computes; same defect, same values"
+- page: H1.7
+  metric: curve_gap_400_pp
+  date: 2026-12-26
+  reason: "break row renamed, not removed: 'water-flux pressures read 12 psi high' is now 'water-flux pressures 12 psi higher than read', which is the direction that the row computes; same defect, same values"
+- page: H1.7
+  metric: intercept_gap_psi
+  date: 2026-12-26
+  reason: "break row renamed, not removed: 'water-flux pressures read 12 psi high' is now 'water-flux pressures 12 psi higher than read', which is the direction that the row computes; same defect, same values"
+- page: H1.7
+  metric: intercept_gap_se
+  date: 2026-12-26
+  reason: "break row renamed, not removed: 'water-flux pressures read 12 psi high' is now 'water-flux pressures 12 psi higher than read', which is the direction that the row computes; same defect, same values"
+- page: H1.7
+  metric: intercept_gap_p
+  date: 2026-12-26
+  reason: "break row renamed, not removed: 'water-flux pressures read 12 psi high' is now 'water-flux pressures 12 psi higher than read', which is the direction that the row computes; same defect, same values"
+- page: H1.7
+  metric: feed_gap_psi
+  date: 2026-12-26
+  reason: "break row renamed, not removed: 'water-flux pressures read 12 psi high' is now 'water-flux pressures 12 psi higher than read', which is the direction that the row computes; same defect, same values"
+- page: A3.14
+  metric: printed_rp_10b
+  date: 2026-12-26
+  reason: "claim withdrawn: the correlation read linearly from steps of 135 and 82 % does not give the correlation (0.49 on the page's own sums, computed 0.998), so the ratio formed with it is no result; rho_linear_10b states that instead"
+- page: A4.1
+  metric: table1_exampleVI_method1_NA_dev
+  date: 2026-12-27
+  reason: "break row relabelled only: the printed Method-1 N_A of Example VI is now read as -0.194 instead of -0.104, so the row 'read as -0.1144' is now 'read as -0.2134'; it still fails the claim"
+- page: A4.1
+  metric: pf_A_from_printed_cell
+  date: 2026-12-27
+  reason: "break row relabelled only: the printed Method-1 N_A of Example VI is now read as -0.194 instead of -0.104, so the row 'read as -0.1144' is now 'read as -0.2134'; it still fails the claim"

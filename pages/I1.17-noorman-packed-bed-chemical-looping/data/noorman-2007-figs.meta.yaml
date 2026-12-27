@@ -1,0 +1,49 @@
+dataset_id: noorman-2007-figs
+title: 'Figs. 7a, 8, 10b, 14, 15 and 16 of Noorman et al. (2007): curves calculated by the authors, no measurements'
+status: complete
+provenance_tier:
+  tier: 4
+  note: DIGITISED figure reads, not data tables.
+source:
+  authors:
+  - Noorman, S.
+  - van Sint Annaland, M.
+  - Kuipers, J. A. M.
+  year: 2007
+  title: Packed Bed Reactor Technology for Chemical-Looping Combustion
+  container: Industrial & Engineering Chemistry Research 46(12), 4212-4220
+  doi: 10.1021/ie061178i
+  access: Publisher PDF held outside the repository, lawful access. No PDF and no page image is stored in this repository.
+  licence: all rights reserved (facts extracted; no figure or page image is reproduced)
+acquisition:
+  method: digitised
+  resolution: 600 ppi bitmap
+  figure: Figs. 7a, 8, 10b, 14, 15, 16, journal pages 4217 to 4219
+  tool: pdfimages, script digitise_noorman2007.py, kept in the build notes (gallery-p-notes/i117_data/), not in the repository
+  procedure: The figure is a 600 ppi bitmap in the PDF (pdfimages). Axes calibrated on the centres of all major ticks; a
+    point is the centre of the ink run on one pixel row or column.
+  operator: Claude Opus 5.6 (assisted)
+  date: '2026-12-26'
+  estimated_error: 'Figs. 8 and 10b: 0.5 K, 2 s; Fig. 14: 0.6 K, 11 s; Fig. 15: 0.5 K, 0.001 m; Figs. 7a and 16: 0.003,
+    0.001 m'
+  completeness: a selection of points per curve; Figs. 9, 11, 12 and 13 not digitised
+conditions: 'Table 4 of the paper: air 1.0 and methane 0.1 kg/(m2 s) at 873 K, bed 1 m, 3 bar, 20 wt% active material'
+columns:
+- name: series
+  unit: '-'
+  description: 'figure and curve; fig14_vertical_line: dashed switch lines and the steep rises of the outlet temperature'
+- name: t_s
+  unit: s
+  description: time, s
+- name: x_m
+  unit: m
+  description: position, m
+- name: value
+  unit: '-'
+  description: temperature, K (Figs. 8, 10b, 14, 15) or drawn fraction (Figs. 7a, 16)
+use: 'Fig. 7a at 240 s and Fig. 8: fitted by the fitted set. Fig. 14 plateaus: compared. Start of the reduction in Fig.
+  15 and Fig. 16: reduction rate. The other rows are kept for reference and not compared.'
+redistribution_basis: 'Numerical values are facts, not protected by copyright (Feist, 1991); extraction for scientific research
+  is covered by Art. 15n Auteurswet (DSM Art. 3). No figure, table image or page image is reproduced.
+
+  '

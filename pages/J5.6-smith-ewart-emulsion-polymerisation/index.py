@@ -1292,7 +1292,7 @@ print(f"\n{len(by_row)} rows; {len(_caught)} of {len(claims.metrics)} claims are
 # - `StageIPBE` takes another nucleation rule when a subclass overrides its method `inflow`,
 #   as `StageISizeCapture` does; `v_max` must exceed the stage end, or the micelles never run out.
 # - Related pages: `J5.3` (bulk free-radical kinetics), `J5.1` (moments), `J5.2`
-#   (Flory-Schulz), `J2.1` and `J2.2` (population balances), `J2.6` (coagulation).
+#   (Flory-Schulz, no page yet), `J2.1` and `J2.2` (population balances, `J2.2` has no page yet), `J2.6` (coagulation).
 
 # %%
 # Claims: prints every registered number, writes agreement.json for CI, and

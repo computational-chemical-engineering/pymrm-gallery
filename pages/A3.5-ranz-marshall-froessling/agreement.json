@@ -419,6 +419,16 @@
       "value": 1.2483016412454522,
       "rtol": 1e-06
     },
+    "t2_bias_half_both_pct": {
+      "kind": "value",
+      "value": 3.359263677418811,
+      "rtol": 1e-06
+    },
+    "t2_bias_half_both_se_pct": {
+      "kind": "value",
+      "value": 1.2443359977635395,
+      "rtol": 1e-06
+    },
     "t2_mass_eq22_bias_pct": {
       "kind": "value",
       "value": 6.746514330753959,
@@ -541,12 +551,22 @@
     },
     "re_freestream_worst_Re_pct": {
       "kind": "value",
-      "value": 15.547339262172999,
+      "value": 13.455384919679215,
       "rtol": 0.0001
     },
     "re_freestream_worst_Nu_pct": {
       "kind": "value",
-      "value": 5.413760188000638,
+      "value": 5.036386363473588,
+      "rtol": 0.0001
+    },
+    "t3_freestream_worst_Re_pct": {
+      "kind": "value",
+      "value": 28.157885951470774,
+      "rtol": 0.0001
+    },
+    "t3_freestream_worst_Nu_pct": {
+      "kind": "value",
+      "value": 10.400711890617586,
       "rtol": 0.0001
     },
     "t1_iso_expected_spread_from_T_pct": {
@@ -900,10 +920,22 @@
       "0.15"
     ],
     "re_freestream_worst_Re_pct": [
-      "15.5"
+      "13.5"
     ],
     "re_freestream_worst_Nu_pct": [
-      "5.4"
+      "5.0"
+    ],
+    "t3_freestream_worst_Re_pct": [
+      "28"
+    ],
+    "t3_freestream_worst_Nu_pct": [
+      "10"
+    ],
+    "t2_bias_half_both_pct": [
+      "3.4"
+    ],
+    "t2_bias_half_both_se_pct": [
+      "1.2"
     ],
     "re_reference_weight_band": [
       "0.178"
@@ -1585,6 +1617,24 @@
       "eq. (24) coefficient 0.54 read as 0.60",
       "Table 2 apparent N_Nu column replaced by its corrected column"
     ],
+    "t2_bias_half_both_pct": [
+      "Table 1 run 1 N_Re read 195.1 instead of 159.1",
+      "Table 1 apparent N_Nu used for the corrected column",
+      "Table 1 run 18 N_Nu read 6.56 instead of 9.56",
+      "Table 2 run 4 corrected N_Nu read 5.9 instead of 5.4",
+      "theoretical intercept 2.0 read as 1.7",
+      "Reynolds exponent 1/2 read as 1/3",
+      "Table 2 apparent N_Nu column replaced by its corrected column"
+    ],
+    "t2_bias_half_both_se_pct": [
+      "Table 1 run 1 N_Re read 195.1 instead of 159.1",
+      "Table 1 apparent N_Nu used for the corrected column",
+      "Table 1 run 18 N_Nu read 6.56 instead of 9.56",
+      "Table 2 run 4 corrected N_Nu read 5.9 instead of 5.4",
+      "theoretical intercept 2.0 read as 1.7",
+      "Reynolds exponent 1/2 read as 1/3",
+      "Table 2 apparent N_Nu column replaced by its corrected column"
+    ],
     "t2_mass_eq22_bias_pct": [
       "Table 1 run 1 N_Re read 195.1 instead of 159.1",
       "Table 1 drop diameter read 0.954 instead of 0.0954 on every row",
@@ -1752,6 +1802,26 @@
       "theoretical intercept 2.0 read as 1.7",
       "Reynolds exponent 1/2 read as 1/3",
       "eq. (24) coefficient 0.54 read as 0.60"
+    ],
+    "t3_freestream_worst_Re_pct": [
+      "Table 1 run 1 N_Re read 195.1 instead of 159.1",
+      "Table 1 run 14 air velocity read 3.4 instead of 3.37",
+      "Table 1 drop temperatures replaced by the air temperatures",
+      "Table 1 run 6 air velocity read 92.5 instead of 95.2",
+      "Table 3 drop temperatures replaced by its air temperatures",
+      "reference temperature fixed at the free stream (w = 0)"
+    ],
+    "t3_freestream_worst_Nu_pct": [
+      "Table 1 run 1 N_Re read 195.1 instead of 159.1",
+      "Table 1 run 14 air velocity read 3.4 instead of 3.37",
+      "Table 1 drop temperatures replaced by the air temperatures",
+      "Table 1 run 6 air velocity read 92.5 instead of 95.2",
+      "Table 3 drop temperatures replaced by its air temperatures",
+      "reference temperature fixed at the free stream (w = 0)",
+      "theoretical intercept 2.0 read as 1.7",
+      "Reynolds exponent 1/2 read as 1/3",
+      "eq. (24) coefficient 0.54 read as 0.60",
+      "Table 3 pressure 743 mm Hg read as 473"
     ],
     "t1_iso_expected_spread_from_T_pct": [
       "Table 1 run 1 N_Re read 195.1 instead of 159.1",
@@ -1946,6 +2016,12 @@
       "Table 1 drop diameter read 0.954 instead of 0.0954 on every row"
     ],
     "re_freestream_worst_Nu_pct": [
+      "Table 1 drop diameter read 0.954 instead of 0.0954 on every row"
+    ],
+    "t3_freestream_worst_Re_pct": [
+      "Table 1 drop diameter read 0.954 instead of 0.0954 on every row"
+    ],
+    "t3_freestream_worst_Nu_pct": [
       "Table 1 drop diameter read 0.954 instead of 0.0954 on every row"
     ],
     "t1_iso_expected_spread_from_T_pct": [

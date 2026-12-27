@@ -9,7 +9,7 @@ source:
   doi: "10.1016/j.ces.2013.01.008"
   access: >
     The review prints no model equation. The equations are the page's resistances-in-series model
-    (Sieverts membrane behind a bed-to-wall film, the module balances, the figure conversions) as
+    (Sieverts membrane behind a film for the transport from the bed to the wall, the module balances, the figure conversions) as
     stated in the build plan's equations file, built to test the review's statements on p. 55 to 57.
     The values are not read from the review but computed from those equations by a second route.
   licence: "computed values (no text, figure or page image reproduced)"

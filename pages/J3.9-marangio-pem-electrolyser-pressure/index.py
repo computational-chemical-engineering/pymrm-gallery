@@ -17,7 +17,7 @@
 # %% [markdown]
 # ---
 # title: "Marangio, Santarelli and Cali (2009): the pressure penalty of a PEM water electrolyser"
-# description: "A 12-cell PEM electrolyser with up to 7 MPa at the cathode: at 1 A/cm2, with undiluted hydrogen and a near-atmospheric anode, most of the reported voltage penalty is not the Nernst term, and the one measured curve at 7 MPa that the paper shows does not identify the loss that carries it. A water balance over the membrane, with liquid water at the anode face and no water supply at the cathode, keeps the membrane fully wet while water leaves at the cathode. With the printed permeability, viscosity and drag that is so at 1 MPa above 0.39 A/cm2, but nowhere in the 7 MPa test at 40 °C."
+# description: "A 12-cell PEM electrolyser with up to 7 MPa at the cathode: at 1 A/cm2, with undiluted hydrogen and a near-atmospheric anode, most of the reported voltage penalty is not the Nernst term, and the one measured curve at 7 MPa that the paper shows does not identify the loss that carries it. A water balance over the membrane, with liquid water at the anode face and no water supply at the cathode, keeps the membrane fully wet while water leaves at the cathode. With the printed permeability, viscosity and drag, and with a membrane of 254 µm and an anode at 0.1 MPa (both chosen here), that is so at 1 MPa above 0.39 A/cm2, but nowhere in the 7 MPa test at 40 °C."
 # categories: [sec:J, struct:S3, struct:S10, tier:T2, data:tier4]
 # date: 2026-12-22
 # ---
@@ -36,8 +36,9 @@
 # fitted curves, and most of that is not thermodynamic: the Nernst term is 26 and 28 mV if water does not dilute the
 # hydrogen and the anode stays near atmospheric pressure.** In those fitted curves the ohmic loss leads at 40 °C and
 # the cathode loss at 55 °C, the latter only because of one test, at 1 MPa. The one measured curve at 7 MPa that the
-# paper shows (40 °C) does not settle which loss carries the rest: whether a fit with or without a cathode loss is
-# the better one changes with a single point near zero current. Drying of the membrane is neither shown nor
+# paper shows (40 °C) does not settle which loss carries the rest: the paper shows no measured curve at 40 °C and a
+# lower pressure to compare it with, and whether a fit finds a cathode loss in it depends on which of its end points
+# are used. Drying of the membrane is neither shown nor
 # excluded: in the page's water balance, with liquid water at the anode face, it adds no voltage while water leaves
 # at the cathode, but with the permeability that the paper takes from the literature, pressure would push water back
 # faster than the current drags it to the cathode, throughout that 7 MPa test.
@@ -124,7 +125,7 @@ def say(text, **v):
 # $$V = K_1 + \frac{RT}{\alpha_{an}F}\,\mathrm{arcsinh}\frac{i}{2 i_{0,an}}
 #   + \frac{RT}{\alpha_{cat}F}\,\mathrm{arcsinh}\frac{i}{2 i_{0,cat}} + r\,i .$$
 #
-# $K_1 = E + \eta_{diff}$ is a constant in each fit, $\alpha_{an} = 2$ and $\alpha_{cat} = 0.5$ (p. 1146). The paper
+# $K_1 = E + \\eta_{diff}$ is a constant in each fit, $\alpha_{an} = 2$ and $\alpha_{cat} = 0.5$ (p. 1146). The paper
 # fitted two constants per test: $i_{0,cat}$ and $r$, which it reads as the proton diffusivity $D_{H^+}$
 # (p. 1155); in the paper $r$ also contains the resistances of the electrodes and plates,
 # $r/A = K_6 = R_{eq,an} + R_{eq,cat} + \delta_m/(A\sigma_m)$ with $A$ the cell area. The anode constant is "the value which allowed the best experimental data fitting" (p. 1146); it
@@ -289,7 +290,7 @@ say("- **More than half of the penalty is not thermodynamic**, provided that wat
     "<<d4:.0f>> and <<d5:.0f>> %, and the statement would fail at 55 °C (R1).\n"
     "- **Which loss leads at 55 °C depends on the reference.** From 1 to 7 MPa the ohmic loss carries <<r4:.0f>> mV at 40 °C and the cathode loss <<c5:.0f>> mV at 55 °C; counted from 2 MPa the ohmic loss leads at both temperatures (R3).\n"
     "- **On the measured points** of the 40 °C, 7 MPa test above 0.03 A/cm², with two free constants each, a fit without a cathode loss misses by <<b:.0f>> mV and one with it by <<a:.0f>> mV; the fit without it has a free constant voltage or anode constant instead. "
-    "Both fits are poor, and one point near zero current reverses the order. Without the last two points, which have the same voltage, a fit with a third free constant finds a cathode loss, although the two-constant comparison still favours none (R4).\n"
+    "Both fits are poor. With equal weights one point near zero current reverses the order; with weights from the drawn bars it does not. Without the last two points, which have the same voltage, a fit with a third free constant finds a cathode loss, although the two-constant comparison still favours none (R4).\n"
     "- **If the cathode side got no water back,** the printed permeability would cost more voltage than was measured, at least at low current (R6).",
     s4=100 * B["share_40"], s5=100 * B["share_55"], t4=100 * B["both_sides_share_40"], t5=100 * B["both_sides_share_55"],
     d4=100 * B["diluted_share_40"], d5=100 * B["diluted_share_55"], r4=S["10", 40]["ohmic"], c5=S["10", 55]["cathode"],
@@ -466,7 +467,7 @@ say("**Test A says little.** There the paper's form already ends without a catho
 _r = ["| lowest current used, A/cm² | points | A: paper's form, mV | A: no cathode loss | B: paper's form, mV | B: no cathode loss | B: ratio |", "|---|---|---|---|---|---|---|"]
 for a, b in zip(B["cuts"]["A"], B["cuts"]["B"]):
     _r.append(f"| {'all points' if a[0] < 0 else format(a[0], 'g')} | {a[1]} | {a[2]:.2f} | {a[3]:.2f} | {b[2]:.2f} | {b[3]:.2f} | {b[4]:.2f} |")
-display(Markdown("**For test B the point near zero current reverses the order.** Each test has one more point, at about 0.001 A/cm²:\n\n" + "\n".join(_r)))
+display(Markdown("**With equal weights, the point near zero current reverses the order for test B.** Each test has one more point, at about 0.001 A/cm²:\n\n" + "\n".join(_r)))
 _x18 = M.measured(C0, DATA, "B", -1.0)[0]
 
 
@@ -477,12 +478,15 @@ def _above(cut):
 
 
 _3 = {(t, c): M.three_constants(C0, DATA, t, c) for t in "AB" for c in (None, -1.0)}
-say("With that point the paper's form is better for test B (ratio <<r:.2f>>). For each of the <<nc:d>> cuts from 0.03 to 0.35 A/cm² the form without a cathode loss is better, with a gain that shrinks as low points are dropped "
+say("With equal weights and that point the paper's form is better for test B (ratio <<r:.2f>>). For each of the <<nc:d>> cuts from 0.03 to 0.35 A/cm² the form without a cathode loss is better, with a gain that shrinks as low points are dropped "
     "(ratio at most <<m:.2f>>; above 0.8 from the cut at 0.13). "
     "The paper says that at 7 MPa currents below 10 A (<<ten:.4f>> A/cm²) were not always possible, because the low hydrogen production stopped the process for safety reasons (p. 1155). "
-    "The point near zero current of test B lies at <<i0:.4f>> A/cm². With the points above <<ten:.4f>> A/cm² only, the ratio is <<rt:.2f>>. With three free constants each and all 18 points, $K_1$, $r$, $i_{0,cat}$ miss test B by <<a:.1f>> mV, and $i_{0,an}$, $\\alpha_{an}$, $r$ without "
+    "The point near zero current of test B lies at <<i0:.4f>> A/cm². The bar drawn there is about <<hb:.0f>> mV each way. "
+    "With weights from the drawn bars (<<fl:.0f>> mV added in quadrature) the form without a cathode loss stays the better one with this point included (ratio <<rb:.2f>>; weighted rms <<nb:.1f>> mV without and <<cb:.1f>> mV with a cathode loss), so the order changes with equal weights but not with these weights. "
+    "With equal weights and the points above <<ten:.4f>> A/cm² only, the ratio is <<rt:.2f>>. With equal weights, three free constants each and all 18 points, $K_1$, $r$, $i_{0,cat}$ miss test B by <<a:.1f>> mV, and $i_{0,an}$, $\\alpha_{an}$, $r$ without "
     "a cathode loss by <<b:.1f>> mV (with $\\alpha_{an}$ = <<al:.2f>> instead of 2). So neither set of points shows that a cathode loss is needed, or that it is absent.",
-    r=B["c8_ratio_all_B"], m=B["c8_ratio_cut_max_B"], nc=len(M.CUTS), ten=10 / 160, i0=_x18[0], rt=_above(10 / 160), a=_3["B", -1.0][0], b=_3["B", -1.0][1], al=_3["B", -1.0][2])
+    r=B["c8_ratio_all_B"], m=B["c8_ratio_cut_max_B"], nc=len(M.CUTS), ten=10 / 160, i0=_x18[0], rt=_above(10 / 160), a=_3["B", -1.0][0], b=_3["B", -1.0][1], al=_3["B", -1.0][2],
+    hb=B["bar_low_B_mV"], fl=1e3 * C0.bar_floor, rb=B["c8_ratio_bar_B"], nb=B["c8_bar_noc_B_mV"], cb=B["c8_bar_cat_B_mV"])
 
 # %%
 _ts = {t: M.tafel_scan(C0, DATA, t) for t in "AB"}
@@ -508,7 +512,7 @@ for key, lab in (("base", "above 0.03 A/cm²"), ("zero", "with the point near ze
     q = B["sets"][key]
     _r.append(f"| {lab} | {q['n']} | {B[f'set_{key}_cat_mV']:.1f} | {B[f'set_{key}_noc_mV']:.1f} | {B[f'set_{key}_free_mV']:.1f} | "
               f"{'no cathode loss (end of the scan)' if q['free']['edge'] else format(q['free']['i0cat'], '.3f')} |")
-display(Markdown("**Both ends of the data carry the verdict that the points do not settle the loss.** The point near zero current changes which two-constant form fits better, and that point as well as "
+display(Markdown("**With equal weights, both ends of the data carry the verdict that the points do not settle the loss.** The point near zero current changes which two-constant form fits better, and that point as well as "
                  "the two points at equal voltage change whether a cathode loss is found:\n\n" + "\n".join(_r)))
 say("**One prediction with less freedom.** Take $K_1$ of test A from the fit without a cathode loss (<<ka:.4f>> V), add 15 K of cooling (<<dt:.1f>> mV) and the Nernst term (<<n:.1f>> mV), and use it in test B with only $r$ free: "
     "<<c:.1f>> mV, better than the paper's form with two constants (<<a:.1f>> mV). Without the Nernst term it is <<c0:.1f>> mV.",
@@ -586,8 +590,8 @@ say("**Water leaves at the cathode: no drying,** if liquid water touches the ano
     "not a test of the paper. The resistance is then <<a:.3f>>, <<b:.3f>> and <<c:.3f>> Ω cm² at 40 °C for $\\lambda_0$ = 14, 22 and 25, whatever the pressure and the current. The same holds, also to below $10^{-9}$, "
     "if liquid water touches the cathode face and may enter.", a=_rf[14.0], b=_rf[22.0], c=_rf[25.0])
 say("**No water can enter and back flow wins: the cathode side dries.** Examples at 40 °C, resistance over the flat value: " + "; ".join(f"{p}: {v:.2f}" for p, v in B["starved_over_flat"].items()) + ".")
-say("**With the printed permeability back flow wins in test B.** Drag and back flow of a wet membrane cancel at <<i:.2f>> A/cm² for a cathode at 7 MPa ($K_{darcy}$ = 1.58e-18 m², $n_d$ = 7), and test B ends at <<m:.2f>> A/cm². So the printed constants send "
-    "water from the cathode to the anode over the whole of test B, where the paper reports water transported to the cathode without naming the pressure. The verdict changes at $K_{darcy}$ = <<k:.2e>> m² or $n_d$ = <<n:.1f>>. At 1 MPa the balance is at <<j:.2f>> A/cm², so there the printed constants let water leave above that current. "
+say("**With the printed permeability back flow wins in test B.** Drag and back flow of a wet membrane cancel at <<i:.2f>> A/cm² for a cathode at 7 MPa, with the membrane of 254 µm and the anode at 0.1 MPa chosen here ($K_{darcy}$ = 1.58e-18 m², $n_d$ = 7), and test B ends at <<m:.2f>> A/cm². So the printed constants send "
+    "water from the cathode to the anode over the whole of test B, where the paper reports water transported to the cathode without naming the pressure. The verdict changes at $K_{darcy}$ = <<k:.2e>> m² or $n_d$ = <<n:.1f>>. At 1 MPa, with the same two choices, the balance is at <<j:.2f>> A/cm², so there the printed constants let water leave above that current. "
     "The current is inversely proportional to the water viscosity: with <<mu:.4g>> Pa s, which Bernardi and Verbrugge (1991, Table 3) use at 80 °C, it is <<f:.1f>> times that with the printed 1.1e-3 Pa s.",
     mu=MU_80, f=M.current_zero_flux(replace(C0, mu=MU_80), C0.dP_high) / B["i_c"],
     i=B["i_c"], m=B["i_max_B"], k=B["K_flip"], n=B["nd_flip"], j=B["i_c_1MPa"])
@@ -634,6 +638,14 @@ for pair in ((0, 0), (1, 0)):
         except RuntimeError:
             _wc = "no convergence"
         print(f"  laws {pair}, {i:.3f} A/cm2: {_wc}")
+for pair, n in (((2, 1), 40), ((2, 0), 40), ((2, 0), 25)):
+    try:
+        _x = M.Membrane(C0, n, pair).solve(2.0, 4.0)
+        _wc = f"w_c = {_x[-1]:.4f}, cell values {'inside' if _x.min() >= 0 and _x.max() <= 1 else 'far outside'} 0 to 1"
+    except (RuntimeError, ValueError):                # NewtonBreakdown is a LinAlgError, hence a ValueError
+        _wc = "stops with an error"
+    _wc = _wc if n == 40 else f"round-off decides between an error and w_c = 1 beside cell values far outside 0 to 1 (here {_wc})"
+    print(f"  laws {pair}, Pe_eo 2, Pe_pe 4, {n} cells: {_wc}")
 print("One-line check rows (Nernst, conductivities, activation losses, i_c, Fig. 12) and the refit rows use the same formulas as the page "
       "and guard the transcription. Independent of the page's discretisation: the Rm_* and Kdry_* rows.")
 
@@ -685,6 +697,8 @@ SPEC += [
     ("c8_held_ratio_B", "bound", dict(max=1.0, basis=CH, note=DG + "leave-one-out errors; threshold set after the planning run")),
     ("c8_ratio_cut_max_B", "bound", dict(max=1.0, basis=CH, note=DG + "7 lower cuts, 0.03 to 0.35 A/cm2; threshold set after the run")),
     ("c8_ratio_all_B", "value", V(1e-5)),
+    ("c8_ratio_bar_B", "bound", dict(max=1.0, basis=CH, note=DG + "all 18 points, weights from the drawn bars with 5 mV added; below 1 the form without a cathode loss is the better one")),
+    ("c8_ratio_bar_value_B", "value", V(1e-5)), ("bar_low_B_mV", "value", V(1e-4)),
     ("rms_cat_A_mV", "value", V(1e-4)), ("rms_noc_A_mV", "value", V(1e-4)), ("rms_cat_B_mV", "value", V(1e-4)), ("rms_noc_B_mV", "value", V(1e-4)),
     ("held_cat_B_mV", "value", V(1e-4)), ("held_noc_B_mV", "value", V(1e-4)),
     ("c8_anode_gap", "bound", dict(max=1e-9, basis="theory", note="free K1 against free i0an; same logarithm above 0.03 A/cm2")),
@@ -719,7 +733,7 @@ SPEC += [
     ("c17_gap", "bound", dict(max=5e-7, basis=CH, note="dry-out permeability against the closed form, three pairs")),
 ]
 ALIAS = {"c5_shift_value_mV": "c5_shift_mV", "c6_share_value": "c6_ohmic_share_40", "low_noc_value_B_mV": "low_noc_B_mV",
-         "c10_rms_value_mV": "c10_rms_mV", "c12_lambda_max_value": "c12_lambda_max"}
+         "c10_rms_value_mV": "c10_rms_mV", "c12_lambda_max_value": "c12_lambda_max", "c8_ratio_bar_value_B": "c8_ratio_bar_B"}
 
 
 def derive(q):
@@ -758,6 +772,7 @@ ROWS = [  # (label, configuration, studies rerun)
     ("K1 carried from A to B without the Nernst term", replace(C0, nernst_sign=0.0), ("refits",)),
     ("K1 carried from A to B, Nernst term with the wrong sign", replace(C0, nernst_sign=-1.0), ("refits",)),
     ("test B: the two points with equal voltage left out (sensitivity)", replace(C0, i_max_fit=1.2), ("refits",)),
+    ("test B: the bar of the lowest point set to zero in the weights", replace(C0, low_bar_factor=0.0), ("cuts",)),
     ("reduced sets of B: the two points kept (sensitivity)", replace(C0, i_max_drop=np.inf), ("sets",)),
     ("reduced sets of B: no point near zero (sensitivity)", replace(C0, i_zero=0.03), ("sets",)),
     ("alpha_cat = 1 in the reduced sets of B", replace(C0, a_cat=1.0), ("sets",)),
@@ -809,22 +824,31 @@ print(f"run time (here {time.time() - T_START:.1f} s; " + ", ".join(f"{k} {v:.1f
 # The paper asks for a numerical model in place of its zero-dimensional one and for a closer study of the water flows
 # through the membrane (p. 1158). The page supplies one part of it, the water balance over the membrane, with
 # a cathode row that switches between "water leaves" and "no water enters" inside one Newton solve. For the four law pairs used here closed forms
-# exist, so pymrm adds no accuracy on this page; the same class accepts other exponents, but the page runs none, and from its start $w$ = 1 the solve does not converge for every pair. The Nernst comparison and
+# exist, so pymrm adds no accuracy on this page; the same class accepts other exponents, which the page does not check, and from its start $w$ = 1 the solve does not converge for every pair (Validation). The Nernst comparison and
 # all curve fits, on which the opening rests except its last sentence, are plain NumPy and SciPy.
 
 # %% [markdown]
 # ## Reuse
 #
-# - **Budget the pressure penalty from data at your current density,** not from the Nernst term alone: on this stack the ratio at 1 A/cm² is several
-#   times one. Between the fitted curves it is below one at low current, but the measured 40 °C, 7 MPa points there do not follow this, so do not rely on it.
-# - **Do not read fitted constants as properties.** $K_1$, $i_{0,an}$ and $i_{0,cat}$ trade against each other above 0.03 A/cm²; an independent
-#   measurement (impedance, a reference electrode) is needed to separate them.
+# %%
+say("- **Budget the pressure penalty from data at your current density,** not from the Nernst term alone: on this stack the step on the fitted curves at 1 A/cm² is <<a:.1f>> times (40 °C) and <<b:.1f>> times (55 °C) "
+    "the Nernst term, if water does not dilute the hydrogen and the anode stays near atmospheric pressure. Between the fitted curves the step is smaller than the Nernst term at low current, but the measured 40 °C, 7 MPa points there do not follow this, so do not rely on it.",
+    a=B["c1_ratio_40"], b=B["c1_ratio_55"])
+say("- **Do not read fitted constants as properties.** Above 0.03 A/cm², $K_1$ and $\\ln i_{0,an}$ act as one constant. $i_{0,cat}$ and $r$ depend on what is assumed beside them: for test B, $r$ is <<r1:.2f>> Ω cm² with the paper's form "
+    "and <<r2:.2f>> Ω cm² without a cathode loss. A reference electrode can separate the anode from the cathode. Impedance gives the ohmic resistance. It also gives $i_{0,cat}$, if the arc of the cathode can be told from that of the anode and the current is not much above $2i_{0,cat}$: with the <<i0:.2f>> A/cm² of the paper's fit of test B, the charge-transfer resistance of the cathode at 1 A/cm² is only <<pc:.1f>> % below $RT/(\\alpha_{cat}Fi)$, which does not contain $i_{0,cat}$. "
+    "Neither separates $K_1$ from $i_{0,an}$ at these currents: there the charge-transfer resistance of the anode is $RT/(\\alpha_{an}Fi)$, without $i_{0,an}$. For that, $K_1 = E + \\eta_{diff}$ must be known from elsewhere, for instance from the reversible voltage at the temperature and pressures of the cell if $\\eta_{diff}$ is small.",
+    i0=_pi, pc=100 * (1 - 1 / np.hypot(1, 2 * _pi)),
+    r1=FT["B"]["cat"]["r"], r2=FT["B"]["noc"]["r"])
+
+# %% [markdown]
 # - **Check the direction of the water flux first:** `current_zero_flux(cfg, dP)` gives the current at which drag and back flow of a wet membrane
 #   cancel. Above it the membrane stays wet in this model, if liquid water touches the anode face.
 # - **Other membranes:** change `dm`, `Dw`, `K_darcy`, `nd`, `lam0` and the water viscosity `mu` in `Config` (the default 1.1e-3 Pa s is the printed one;
-#   at 80 °C water has about 3.6e-4 Pa s, which makes the zero-flux current about three times larger, see R6), pass `peclet_drag(cfg, i)` and `peclet_darcy(cfg, cfg.K_darcy, dP)` to
-#   `solve`, and set the exponents in `Membrane(cfg, n, (p, m))`; other exponents are untested here and some, such as (2, 1) or (2, 0) where back flow wins,
-#   do not converge. Refine the grid when
+#   at 80 °C water has about 3.6e-4 Pa s, which makes the zero-flux current about three times larger, see R6). For a membrane other than Nafion change the
+#   conductivity law too: `s1` and `s2` in `Config`, and `s_T` for its temperature factor. The resistance uses all three and `w_dry` uses `s1` and `s2`. Pass `peclet_drag(cfg, i)` and `peclet_darcy(cfg, cfg.K_darcy, dP)` to
+#   `solve`, and set the exponents in `Membrane(cfg, n, (p, m))`; other exponents are not checked on this page. Where back flow wins, some, such as (2, 1) or (2, 0),
+#   can stop with an error or return $w_c$ = 1 beside cell values far outside 0 to 1; at 25 cells round-off decides which (Validation). Do not read $w_c$ alone: use a result
+#   only if every value that `solve` returns lies between 0 and 1. Refine the grid when
 #   $Pe_{pe}$ is large; the solves behind the claims have $Pe$ up to 15 on 25 to 400 cells. The default `K_darcy` is the printed one,
 #   and at 7 MPa it gives the much larger $Pe_{pe}$ printed under Parameters. Where back flow wins, the laws (0, 0) and (1, 0) then return a negative
 #   water content or do not converge (last lines of the Validation output). Read $w_c$ below `w_dry(cfg)` as "dry, no steady wet state", not as a result; the resistance

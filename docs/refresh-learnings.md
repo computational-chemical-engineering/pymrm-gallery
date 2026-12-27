@@ -836,3 +836,29 @@ rows and lists any that pymrm already cites as `(gl N)` while they are still ope
 | 809 | 2026-12-26 | `I1.2` | "The fuel is essential" rested on one starting temperature: from a cooler wall the lean gas gives the rise and the rich gas none. A statement that a thing is needed is tried at a second value of every other input that matters. |
 | 810 | 2026-12-26 | `I1.2` | The sampled and the backward Euler error of a peak time have opposite signs here (+0.024 and -0.034 s); row 48 calls them the same sign, against its own numbers. Compute the signs of two errors, do not state them from memory. |
 | 811 | 2026-12-26 | `I1.2` | A one-sided bound on a claim lets half of the mistakes pass: at least 100 K caught a 10 % larger catalyst area (97 K), not a 10 % smaller one (119 K). Give both ends where the value is known. |
+| 812 | 2026-12-26 | `I1.17` | Mixing keeps the mean: test a sentence such as "the mixed bed is colder" on the mean and on the end of the bed separately. |
+| 813 | 2026-12-26 | `I1.17` | Time steps scale with the cells, not with the bed length: a longer bed on the same number of cells needed 227 halvings of the step. |
+| 814 | 2026-12-26 | `I1.17` | A signed sentence can hold a wrong number of our own. Recalculate each number of a sentence on a card with the page's own run before the card is sent, each gain with the heat of the fuel of its own data set. |
+| 815 | 2026-12-26 | `I1.17` | "As a pair", "only together": test such words on every data set. In two of the four sets the single gains nearly added up to the joint one. |
+| 816 | 2026-12-26 | `I1.17` | A range that starts at zero can hide a negative case: "between nothing and half" was a loss in two of the four sets. |
+| 817 | 2026-12-26 | `F3.9` | A sensitivity table may double coupled diffusivities one at a time (Table 7-2: 1.48 and 1.29) or together (Table 8-3: 1.54): say which factor is quoted. |
+| 818 | 2026-12-26 | `F3.9` | Two ranges for "the same" pressure can differ because one holds the pressure at the inlet and the other along the whole tube: a number in the opening carries the place where its condition holds. |
+| 819 | 2026-12-26 | `F3.9` | Renormalising a truncated Galerkin series cost 1.6e-6: too small to see in the profile, too large for the check against a second route. |
+| 820 | 2026-12-26 | `J1.22` | A one-line rival can reach the same number without a solve (0.83 times 46 gives 38.2, the fitted 38): print the rival beside the result and claim only what the computation adds. |
+| 821 | 2026-12-26 | `J1.22` | State the window that the source leaves open before the grid error: the share runs from 0.67 to 0.83 with the reading of the fitted parameter, and moves by 0.011 with the grid. |
+| 822 | 2026-12-26 | `J1.22` | A check row that is the difference of two nearly equal numbers gets its tolerance from the errors of its inputs, worked out before the deviation is looked at. |
+| 823 | 2026-12-26 | `B2.6` | In the checks of these sixteen corrections nearly every must-fix item stood in new text: the brief, the reader's replacement text or the wording of the fixer. A corrected condition is a new claim; try it at the other values that the paper's own data allow. |
+| 824 | 2026-12-26 | `J4.2` | A function that decides recovery or washout from a finite run gave a wrong verdict without an error close to the boundary. A new warning is tried on the runs that succeed too, not only on the ones that fail. |
+| 825 | 2026-12-26 | `A4.8` | A guard needs a tolerance that the correct inputs of the page's other solvers meet, and an optional argument whose default keeps a term belongs in the advice. |
+| 826 | 2026-12-26 | `J3.6` | When a source allows two readings, give the rounding range of both: a range beside one of them makes the other look refuted. |
+| 827 | 2026-12-26 | `E2.10` | A range in the text covers all of the paper's data or names the part that it leaves out. |
+| 828 | 2026-12-26 | `A3.5` | Read the axis of a figure from the figure, not from the text about it; and when a number needs a refit, name the refit beside it. |
+| 829 | 2026-12-26 | `J3.9` | A failing solve may return numbers instead of an error: the advice names a check on all returned values. A solve whose outcome depends on round-off is printed with "(here ...)". |
+| 830 | 2026-12-26 | `H1.7` | A test that turns a trend into a thickness needs the standard error of the trend and one run on data without the effect. |
+| 831 | 2026-12-26 | `F3.6` | Count the rows and the unknowns of a block of equations that the page advises: the liquid rate equations were missing, and the system was singular. |
+| 832 | 2026-12-26 | `I1.3` | The error of one quantity (mean temperature without reaction) says nothing about another (light-off). |
+| 833 | 2026-12-26 | `E2.2` | A title gives a cause as well: here the tie of two inputs decided, not the size alone. Vary each input of a cause by itself before it goes into a title. |
+| 834 | 2026-12-26 | `A3.14` | A constant that stands in the code at five places is changed at two by a reader who follows the advice: one field in the configuration, and the advice names that one place. |
+| 835 | 2026-12-26 | `A1.10` | Before a page says that a figure does not show the simulated values, read the caption: here two figures plot them. |
+| 836 | 2026-12-27 | `A4.1` | A list of cases in which a rule is safe needs the limiting cases that the cited book prints, and a random scan of other inputs: here two of the three limits were on the page, and examples outside them were taken for a general result. |
+| 837 | 2026-12-27 | `G1.8` | A docstring that calls every other value a defect contradicts a reuse table that asks for those values. Read the docstrings of the advised arguments together with the advice, and compare how related pages define a number of the same name (modulus on R or on R/3). |

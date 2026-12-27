@@ -5,7 +5,7 @@
     "pymrm": "3.4.1",
     "numpy": "2.5.4",
     "scipy": "1.18.1",
-    "openblas_coretype": "default",
+    "openblas_coretype": "Haswell",
     "threads": "1"
   },
   "metrics": {
@@ -603,6 +603,51 @@
     "r8_cf_xw4": {
       "kind": "value",
       "value": 0.0016994737873384982,
+      "rtol": 1e-06
+    },
+    "r8_alpha_mem_int": {
+      "kind": "value",
+      "value": 2.1002106628998676,
+      "rtol": 1e-06
+    },
+    "r8_gap_xw1_int_pct": {
+      "kind": "value",
+      "value": -1.7194177638718111,
+      "rtol": 1e-06
+    },
+    "r8_gap_xw4_int_pct": {
+      "kind": "value",
+      "value": -2.070236363849487,
+      "rtol": 1e-06
+    },
+    "r8_gap_max_pct": {
+      "kind": "value",
+      "value": 2.070236363849487,
+      "rtol": 1e-06
+    },
+    "r8_alpha_int_lo": {
+      "kind": "value",
+      "value": 2.0546186826128148,
+      "rtol": 1e-06
+    },
+    "r8_alpha_int_hi": {
+      "kind": "value",
+      "value": 2.1464578123797007,
+      "rtol": 1e-06
+    },
+    "r8_gap_round_max_pct": {
+      "kind": "value",
+      "value": 4.196123986498879,
+      "rtol": 1e-06
+    },
+    "r8_cf_xw1_int": {
+      "kind": "value",
+      "value": 0.0015525692839298286,
+      "rtol": 1e-06
+    },
+    "r8_cf_xw4_int": {
+      "kind": "value",
+      "value": 0.0015223249487895326,
       "rtol": 1e-06
     },
     "r7_full_beta_nu1": {
@@ -1354,6 +1399,138 @@
       "printed RelHum1_2 0.914 -> 0.904",
       "printed RelHum4_2 0.930 -> 0.920"
     ],
+    "r8_alpha_mem_int": [
+      "printed nu_H 4 -> 3",
+      "printed x_w1 0.1015 -> 0.1016",
+      "printed x_w2 0.1013 -> 0.1014",
+      "printed x_I_w 0.1558 -> 0.1556",
+      "printed alpha 0.4 -> 0.2",
+      "printed eq15_c0 -2.1794 -> -2.1784",
+      "printed eq16_c1 17.81 -> 17.91",
+      "printed eq18_ndrag_sat 2.5 -> 2.0",
+      "printed eq22_c0 2.563 -> 2.573",
+      "printed RelHum1_2 0.914 -> 0.904",
+      "exponent of the integral of Eq. 11 without the factor 1 + alpha"
+    ],
+    "r8_gap_xw1_int_pct": [
+      "bordered row alpha 1e-6 high",
+      "printed nu_H 4 -> 3",
+      "printed x_w1 0.1015 -> 0.1016",
+      "printed x_w2 0.1013 -> 0.1014",
+      "printed x_I_w 0.1558 -> 0.1556",
+      "printed alpha 0.4 -> 0.2",
+      "printed eq15_c0 -2.1794 -> -2.1784",
+      "printed eq16_c1 17.81 -> 17.91",
+      "printed eq18_ndrag_sat 2.5 -> 2.0",
+      "printed eq22_c0 2.563 -> 2.573",
+      "printed RelHum1_2 0.914 -> 0.904",
+      "exponent of the integral of Eq. 11 without the factor 1 + alpha"
+    ],
+    "r8_gap_xw4_int_pct": [
+      "bordered row alpha 1e-6 high",
+      "printed nu_H 4 -> 3",
+      "printed x_w1 0.1015 -> 0.1016",
+      "printed x_w2 0.1013 -> 0.1014",
+      "printed x_I_w 0.1558 -> 0.1556",
+      "printed alpha 0.4 -> 0.2",
+      "printed eq15_c0 -2.1794 -> -2.1784",
+      "printed eq16_c1 17.81 -> 17.91",
+      "printed eq18_ndrag_sat 2.5 -> 2.0",
+      "printed eq22_c0 2.563 -> 2.573",
+      "printed RelHum1_2 0.914 -> 0.904",
+      "printed RelHum4_2 0.930 -> 0.920",
+      "exponent of the integral of Eq. 11 without the factor 1 + alpha"
+    ],
+    "r8_gap_max_pct": [
+      "bordered row alpha 1e-6 high",
+      "printed nu_H 4 -> 3",
+      "printed x_w1 0.1015 -> 0.1016",
+      "printed x_w2 0.1013 -> 0.1014",
+      "printed x_I_w 0.1558 -> 0.1556",
+      "printed alpha 0.4 -> 0.2",
+      "printed eq15_c0 -2.1794 -> -2.1784",
+      "printed eq16_c1 17.81 -> 17.91",
+      "printed eq18_ndrag_sat 2.5 -> 2.0",
+      "printed eq22_c0 2.563 -> 2.573",
+      "printed RelHum1_2 0.914 -> 0.904",
+      "printed RelHum4_2 0.930 -> 0.920",
+      "exponent of the integral of Eq. 11 without the factor 1 + alpha"
+    ],
+    "r8_alpha_int_lo": [
+      "face lambda from the left cell (one-sided)",
+      "printed nu_H 4 -> 3",
+      "printed x_w1 0.1015 -> 0.1016",
+      "printed x_w2 0.1013 -> 0.1014",
+      "printed x_I_w 0.1558 -> 0.1556",
+      "printed alpha 0.4 -> 0.2",
+      "printed eq15_c0 -2.1794 -> -2.1784",
+      "printed eq16_c1 17.81 -> 17.91",
+      "printed eq18_ndrag_sat 2.5 -> 2.0",
+      "printed eq22_c0 2.563 -> 2.573",
+      "printed RelHum1_2 0.914 -> 0.904",
+      "exponent of the integral of Eq. 11 without the factor 1 + alpha"
+    ],
+    "r8_alpha_int_hi": [
+      "face lambda from the left cell (one-sided)",
+      "printed nu_H 4 -> 3",
+      "printed x_w1 0.1015 -> 0.1016",
+      "printed x_w2 0.1013 -> 0.1014",
+      "printed x_I_w 0.1558 -> 0.1556",
+      "printed alpha 0.4 -> 0.2",
+      "printed eq15_c0 -2.1794 -> -2.1784",
+      "printed eq16_c1 17.81 -> 17.91",
+      "printed eq18_ndrag_sat 2.5 -> 2.0",
+      "printed eq22_c0 2.563 -> 2.573",
+      "printed RelHum1_2 0.914 -> 0.904",
+      "exponent of the integral of Eq. 11 without the factor 1 + alpha"
+    ],
+    "r8_gap_round_max_pct": [
+      "face lambda from the left cell (one-sided)",
+      "bordered row alpha 1e-6 high",
+      "printed nu_H 4 -> 3",
+      "printed x_w1 0.1015 -> 0.1016",
+      "printed x_w2 0.1013 -> 0.1014",
+      "printed x_I_w 0.1558 -> 0.1556",
+      "printed alpha 0.4 -> 0.2",
+      "printed eq15_c0 -2.1794 -> -2.1784",
+      "printed eq16_c1 17.81 -> 17.91",
+      "printed eq18_ndrag_sat 2.5 -> 2.0",
+      "printed eq22_c0 2.563 -> 2.573",
+      "printed RelHum1_2 0.914 -> 0.904",
+      "printed RelHum4_2 0.930 -> 0.920",
+      "exponent of the integral of Eq. 11 without the factor 1 + alpha"
+    ],
+    "r8_cf_xw1_int": [
+      "Arrhenius factor omitted in Eq. 22",
+      "thickness divided by the wet-to-dry ratio 1 + 14 s (1.1764)",
+      "face lambda from the left cell (one-sided)",
+      "printed nu_H 4 -> 3",
+      "printed x_w1 0.1015 -> 0.1016",
+      "printed x_w2 0.1013 -> 0.1014",
+      "printed x_I_w 0.1558 -> 0.1556",
+      "printed alpha 0.4 -> 0.2",
+      "printed eq15_c0 -2.1794 -> -2.1784",
+      "printed eq16_c1 17.81 -> 17.91",
+      "printed eq22_c0 2.563 -> 2.573",
+      "printed RelHum1_2 0.914 -> 0.904",
+      "exponent of the integral of Eq. 11 without the factor 1 + alpha"
+    ],
+    "r8_cf_xw4_int": [
+      "Arrhenius factor omitted in Eq. 22",
+      "thickness divided by the wet-to-dry ratio 1 + 14 s (1.1764)",
+      "face lambda from the left cell (one-sided)",
+      "printed nu_H 4 -> 3",
+      "printed x_w1 0.1015 -> 0.1016",
+      "printed x_w2 0.1013 -> 0.1014",
+      "printed x_I_w 0.1558 -> 0.1556",
+      "printed alpha 0.4 -> 0.2",
+      "printed eq15_c0 -2.1794 -> -2.1784",
+      "printed eq16_c1 17.81 -> 17.91",
+      "printed eq22_c0 2.563 -> 2.573",
+      "printed RelHum1_2 0.914 -> 0.904",
+      "printed RelHum4_2 0.930 -> 0.920",
+      "exponent of the integral of Eq. 11 without the factor 1 + alpha"
+    ],
     "r7_full_beta_nu1": [
       "face lambda from the left cell (one-sided)",
       "printed x_w2 0.1013 -> 0.1014",
@@ -1466,8 +1643,8 @@
     ]
   },
   "rows": {
-    "defined": 37,
-    "recorded": 37
+    "defined": 38,
+    "recorded": 38
   },
   "rows_nan": {
     "r4_cf_star": [
@@ -1534,6 +1711,33 @@
       "literal drag of Eqs. 23-24 (lambda/22 twice)"
     ],
     "r8_cf_xw4": [
+      "literal drag of Eqs. 23-24 (lambda/22 twice)"
+    ],
+    "r8_alpha_mem_int": [
+      "literal drag of Eqs. 23-24 (lambda/22 twice)"
+    ],
+    "r8_gap_xw1_int_pct": [
+      "literal drag of Eqs. 23-24 (lambda/22 twice)"
+    ],
+    "r8_gap_xw4_int_pct": [
+      "literal drag of Eqs. 23-24 (lambda/22 twice)"
+    ],
+    "r8_gap_max_pct": [
+      "literal drag of Eqs. 23-24 (lambda/22 twice)"
+    ],
+    "r8_alpha_int_lo": [
+      "literal drag of Eqs. 23-24 (lambda/22 twice)"
+    ],
+    "r8_alpha_int_hi": [
+      "literal drag of Eqs. 23-24 (lambda/22 twice)"
+    ],
+    "r8_gap_round_max_pct": [
+      "literal drag of Eqs. 23-24 (lambda/22 twice)"
+    ],
+    "r8_cf_xw1_int": [
+      "literal drag of Eqs. 23-24 (lambda/22 twice)"
+    ],
+    "r8_cf_xw4_int": [
       "literal drag of Eqs. 23-24 (lambda/22 twice)"
     ],
     "r7_full_beta_nu1": [

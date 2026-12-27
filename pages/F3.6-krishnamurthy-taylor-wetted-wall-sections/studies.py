@@ -89,7 +89,14 @@ def example_881(p, half, out, d=None, corners=True):
 
 # ----------------------------------------------------------------- R2, R3: the point
 def point_fluxes(p, ks_kw=None, K_ks=None):
-    """Fluxes at the printed point by KS (with defect switches), linearized and TSP routes."""
+    """Fluxes at the printed point by KS (with defect switches), linearized and TSP routes.
+
+    The binary coefficients come from the Gilliland-Sherwood correlation with the tube diameter
+    ``d``, which Part II (p. 459) uses for its wetted-wall columns and replaces by another
+    correlation for trays. ``K_ks`` replaces them in the KS flux only; the linearized and TSP
+    fluxes keep the correlation. For another apparatus call ``M.flux_ks`` and ``M.flux_lin``
+    with your own matrix.
+    """
     yb, yi = M.y_bulk(p), M.y_interface(p)
     K = M.kappa_matrix(p)
     n_ks, it = M.flux_ks(yb, yi, K if K_ks is None else K_ks, **(ks_kw or {}))

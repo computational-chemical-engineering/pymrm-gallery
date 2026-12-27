@@ -5685,10 +5685,47 @@
   pages: 28
   text_layer: >-
     born-digital; not assessed beyond the identity check, verify numerics against the page image
-  supports:
-    - {case: I1.17, role: "origin", status: needs-paper}
+  supports: []
   notes: >-
-    Arrived 2026-12-13 via zotero; Zotero key gallucci2015experimental, item XWM9KCN9.
+    Arrived 2026-12-13 via zotero; Zotero key gallucci2015experimental, item XWM9KCN9. Not a source of I1.17.
+
+- file: Noorman2007-packed-bed-reactor-technology-chemical-looping-combustion-IndEngChemRes46-4212.pdf
+  old_names: ["Noorman - 2007 - Packed Bed Reactor Technology for Chemical-Looping Combustion.pdf"]
+  kind: paper
+  identity: >-
+    Noorman, van Sint Annaland and Kuipers, Packed Bed Reactor Technology for Chemical-Looping Combustion,
+    Industrial & Engineering Chemistry Research 46(12), 4212-4220 (2007)
+  doi: "10.1021/ie061178i"
+  verified_by: >-
+    page images read, 2026-12-26
+  native_ppi: null
+  pages: 9
+  text_layer: >-
+    not relied on for numbers; every number read on page images
+  supports:
+    - {case: I1.17, role: "origin", status: published}
+  notes: >-
+    Origin of the two mixings of the bed and of the model; copper oxide with methane. Journal page = PDF page + 4211. The PDF is in the Zotero
+    storage only; it has not been copied to ~/papers/pymrm-gallery.
+
+- file: Noorman2010-experimental-validation-packed-bed-chemical-looping-combustion-ChemEngSci65-92.pdf
+  old_names: ["Noorman - 2010 - Experimental validation of packed bed chemical-looping combustion.pdf"]
+  kind: paper
+  identity: >-
+    Noorman, van Sint Annaland and Kuipers, Experimental validation of packed bed chemical-looping combustion,
+    Chemical Engineering Science 65, 92-97 (2010)
+  doi: "10.1016/j.ces.2009.02.004"
+  verified_by: >-
+    page images of pp. 95 to 97 read, 2026-12-26
+  native_ppi: null
+  pages: 6
+  text_layer: >-
+    not relied on for numbers; every number read on page images
+  supports:
+    - {case: I1.17, role: "measurements", status: published}
+  notes: >-
+    Measured breakthrough (Fig. 6), temperature rises (Fig. 8) and front velocities (p. 97) of single half cycles. Journal page = PDF page + 91. The PDF is in the Zotero
+    storage only; it has not been copied to ~/papers/pymrm-gallery.
 
 - file: StampiBombelli2020-analysis-direct-capture-hbox-co-Adsorption26-1183.pdf
   old_names: []
@@ -7094,3 +7131,71 @@
     - {case: B3.12, role: "scheme of 2015", status: published}
   notes: >-
     On disk in ~/papers/pymrm-gallery.
+
+- file: PerezAlmodovar2009a-IgG-protein-A-macroporous-I-equilibrium-kinetics-JChromA1216-8339.pdf
+  old_names: []
+  kind: paper
+  identity: >-
+    Perez-Almodovar, E. X. & Carta, G., "IgG adsorption on a new protein A adsorbent based on macroporous hydrophilic polymers. I. Adsorption equilibrium and kinetics", J. Chromatogr. A 1216, 8339-8347 (2009)
+  doi: "10.1016/j.chroma.2009.09.017"
+  verified_by: >-
+    page images read, 2026-12-26
+  native_ppi: null
+  pages: 9
+  text_layer: >-
+    not relied on for numbers; every number read on page images
+  supports:
+    - {case: J1.22, role: "origin", status: published}
+  notes: >-
+    Journal page = PDF page + 8338.
+
+- file: PerezAlmodovar2009b-IgG-protein-A-macroporous-II-pressure-flow-capture-JChromA1216-8348.pdf
+  old_names: []
+  kind: paper
+  identity: >-
+    Perez-Almodovar, E. X. & Carta, G., "IgG adsorption on a new protein A adsorbent based on macroporous hydrophilic polymers. II. Pressure-flow curves and optimization for capture", J. Chromatogr. A 1216, 8348-8354 (2009)
+  doi: "10.1016/j.chroma.2009.09.033"
+  verified_by: >-
+    page images read, 2026-12-26
+  native_ppi: null
+  pages: 7
+  text_layer: >-
+    not relied on for numbers; every number read on page images
+  supports:
+    - {case: J1.22, role: "Part II: the capacity shortcut and the productivity model", status: published}
+  notes: >-
+    Journal page = PDF page + 8347.
+
+- file: Hoff2004-modeling-experimental-CO2-absorption-alkanolamine-membrane-contactor-IECR43-4908.pdf
+  old_names: ["Hoff - 2004 - Modeling and Experimental Study of Carbon Dioxide Absorption in Aqueous Alkanola.pdf"]
+  kind: paper
+  identity: >-
+    Hoff, K. A., Juliussen, O., Falk-Pedersen, O. & Svendsen, H. F., "Modeling and Experimental Study of Carbon Dioxide Absorption in Aqueous Alkanolamine Solutions Using a Membrane Contactor", Ind. Eng. Chem. Res. 43, 4908-4921 (2004)
+  doi: "10.1021/ie034325a"
+  verified_by: >-
+    page images read, 2026-12-26
+  native_ppi: null
+  pages: 14
+  text_layer: >-
+    not relied on for numbers; every number read on page images
+  supports:
+    - {case: F3.9, role: "origin", status: published}
+  notes: >-
+    Journal page = PDF page + 4907. The PDF is in the Zotero storage only; it has not been copied to ~/papers/pymrm-gallery.
+
+- file: Hoff2003-membrane-contactor-CO2-alkanolamine-thesis-NTNU.pdf
+  old_names: []
+  kind: misc
+  identity: >-
+    Hoff, K. A., Dr. Ing. thesis, NTNU, Trondheim (2003), https://hdl.handle.net/11250/248056
+  doi: null
+  verified_by: >-
+    page images read, 2026-12-26
+  native_ppi: null
+  pages: 224
+  text_layer: >-
+    not relied on for numbers; every number read on page images
+  supports:
+    - {case: F3.9, role: "rates, sensitivity tables and constants of the same module", status: published}
+  notes: >-
+    Printed page = PDF page - 14.

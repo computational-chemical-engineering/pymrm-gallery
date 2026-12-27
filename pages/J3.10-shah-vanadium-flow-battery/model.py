@@ -981,13 +981,70 @@ def study_current_low(runs, data, current=20.0, D_H=None):
             for tag, E in (("04V", 0.4), ("02V", 0.2))}
 
 
-def study_short_charge(runs, data, t=300.0):
-    """By how much (%) the closed form is shorter than the discharge time of the cell after a short charge.
+def study_short_charge(runs, data, t=300.0, D_H=None, later=(1000.0, 2017.0)):
+    """Discharge time of the cell minus the closed form (s) after a short charge and after longer ones.
 
-    Steps of at most 5 s: with longer ones some Newton solves of this discharge fail.
+    Returns the gap to 0.6 V and to 0.8 V after ``t`` (steps of at most 5 s) and after each charge time of
+    ``later`` (steps of at most 20 s, which moves the gap by less than 0.1 s). ``c26_short_300s`` is the closed
+    form's shortfall after ``t`` as a percentage of the cell's discharge time to 0.6 V.
     """
-    q = replace(Case(), t_charge=t)
-    return {"c26_short_300s": 100 * (1 - discharge_time(q) / runs.t_d(q, dt_max=5.0))}
+    p = Case() if D_H is None else replace(Case(), D_H=D_H)
+    out = {}
+    for tc, dt in [(t, 5.0)] + [(x, 20.0) for x in later]:
+        q = replace(p, t_charge=tc)
+        b = discharge_time(q)
+        g6, g8 = runs.t_d(q, 0.6, dt_max=dt) - b, runs.t_d(q, 0.8, dt_max=dt) - b
+        if tc == t:
+            out.update({"c26_short_300s": 100 * g6 / (b + g6), "c26_gap_s_300": g6, "gap_s_08V_300": g8, "balance_300": b})
+        else:
+            out.update({f"c26_gap_s_{tc:g}": g6, f"gap_s_08V_{tc:g}": g8, f"share_{tc:g}": 100 * g6 / (b + g6)})
+    return out
+
+
+def study_gap_protons(runs, data, D=(0.0, 9.31e-9), t=2017.0):
+    """Discharge time of the cell minus the closed form (s) to 0.6 and 0.8 V after ``t``, for other proton diffusivities ``D``."""
+    out = {}
+    for k, value in enumerate(D):
+        q = replace(Case(), D_H=value, t_charge=t)
+        b = discharge_time(q)
+        out[f"gap6_{k}"], out[f"gap8_{k}"] = (runs.t_d(q, E, dt_max=20.0) - b for E in (0.6, 0.8))
+    return out
+
+
+def study_charge_limit(runs, data, states=(0.927, 0.945)):
+    """The charge limit of the closed form against the charge the cell completes.
+
+    Each state of charge in ``states`` is charged for the time Eq. 34 gives, in ``FlowCell(p).cycle()`` with its
+    default steps (outside ``runs``: near the limit Newton repeats steps, and the shorter steps of such a run
+    change whether it completes). ``done`` lists the states at which the cell completes its cycle and ``failed``
+    those at which it stops with an error; ``E_max`` is the highest voltage during the charge of the completed runs (V).
+    """
+    p = Case()
+    done, failed, E_max = [], [], 0.0
+    for s in states:
+        q = replace(p, t_charge=s * F * p.V_T * p.c_ox / p.current)
+        try:
+            run = FlowCell(q).cycle()
+            E_max = max(E_max, float(run["E"][run["stage"] == 0].max()))
+            done.append(s)
+        except RuntimeError:  # the step falls below 1 ms
+            failed.append(s)
+    return {"limit": charge_limit(p), "done": done, "failed": failed, "E_max": E_max}
+
+
+def study_start_defaults(runs, data, shift=0.0):
+    """Reuse of `Case`: the page's cell without the 131 mV shift, and a start without V(II) and V(V).
+
+    ``dt_shift`` is the discharge time to 0.8 V of the page's cell minus that with ``shift``; ``c_ch_error`` is
+    the name of the error that a run with ``c_ch = 0`` raises.
+    """
+    p = Case()
+    out = {"dt_shift": runs.t_d(p, 0.8) - runs.t_d(replace(p, shift=shift), 0.8), "c_ch_error": "none"}
+    try:
+        FlowCell(replace(p, c_ch=0.0)).cycle()
+    except Exception as e:  # any error is the answer
+        out["c_ch_error"] = type(e).__name__
+    return out
 
 
 def study_charge_only(runs, data, with_rest=False):

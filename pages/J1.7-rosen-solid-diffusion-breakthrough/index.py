@@ -98,8 +98,8 @@ T_START = time.perf_counter()
 #
 # This page complements [`J1.5`](../J1.5-ldf-breakthrough/), which treats the single sphere
 # and where the linear-driving-force constant 15 comes from; the LDF bed (Thomas solution)
-# is the subject of `J1.6`, and a bed with resolved particles solved numerically
-# that of `J1.8` (both planned).
+# is the subject of `J1.6` (planned), and a bed with resolved particles solved numerically
+# that of [`J1.8`](../J1.8-grm-labelled-protein-breakthrough/).
 
 # %% [markdown]
 # ## The published model
@@ -1234,7 +1234,7 @@ print(f"Cause at T: the third cumulant removes a factor {R4['r4_skew_factor'][0]
 # the integral, $\lambda_0$ of eq. 32 (with its uniqueness), every maximum as a root of a
 # derivative, $\tau(u)$ and the bed lengths at which eq. 37 reaches 1 percent, and
 # `pymrm.checks.observed_orders` for the quadrature ladder. A bed with resolved spheres would be
-# a third, transform-free route; that is the subject of `J1.8` (planned).
+# a third, transform-free route; that is the subject of [`J1.8`](../J1.8-grm-labelled-protein-breakthrough/).
 
 # %% [markdown]
 # ## Reuse
@@ -1263,7 +1263,7 @@ print(f"Cause at T: the third cumulant removes a factor {R4['r4_skew_factor'][0]
 #
 # **Related pages.** [`J1.5`](../J1.5-ldf-breakthrough/) (the single sphere and the LDF
 # constant), `J1.6` (planned) (Thomas and Bohart-Adams),
-# `J1.8` (planned) (the general rate model, numerical),
+# [`J1.8`](../J1.8-grm-labelled-protein-breakthrough/) (the general rate model, numerical),
 # [`J1.10`](../J1.10-van-deemter-plate-height/) (moments and plate height).
 #
 # **Cite the source, not this page:** Rosen, J. B., *Kinetics of a fixed bed system for

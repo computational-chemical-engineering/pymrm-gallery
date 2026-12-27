@@ -1,0 +1,238 @@
+{
+  "page": "J1.22",
+  "format": 2,
+  "env": {
+    "pymrm": "3.4.1",
+    "numpy": "2.5.4",
+    "scipy": "1.18.1",
+    "openblas_coretype": "Haswell",
+    "threads": "1"
+  },
+  "metrics": {
+    "eq9_cp_branch_max_excess_pct": {
+      "kind": "bound",
+      "value": 0.1462742491768143,
+      "min": 0.0,
+      "max": 0.2,
+      "basis": "theory",
+      "unit": "%",
+      "note": "largest excess of Eq. 9's constant-pattern branch over Eqs. 12-15 for 2.5 < n <= 31.02, the n the papers' own runs cover, at r = 0"
+    },
+    "eq9_poly_branch_max_deficit_pct": {
+      "kind": "bound",
+      "value": 1.822641020917537,
+      "min": 1.0,
+      "max": 3.0,
+      "basis": "theory",
+      "unit": "%",
+      "note": "largest deficit of the polynomial branch over 0.57 <= n < 2.5"
+    },
+    "eq9_poly_branch_min_deficit_pct": {
+      "kind": "value",
+      "value": 1.2936992993512808,
+      "rtol": 0.02,
+      "unit": "%",
+      "note": "interior minimum of the same deficit, from a bounded search over the same n"
+    },
+    "eq9_jump_at_2p5_pct": {
+      "kind": "bound",
+      "value": 0.6203208556149642,
+      "min": 0.5,
+      "max": 0.7,
+      "basis": "identity",
+      "structural": true,
+      "unit": "%",
+      "note": "arithmetic of the two printed polynomials at n = 2.5; no input of the page enters it, while the exact solution is continuous there"
+    },
+    "n_cp_onset_X10_r0": {
+      "kind": "bound",
+      "value": 3.53256411369566,
+      "min": 2.5,
+      "max": 4.0,
+      "basis": "identity",
+      "structural": true,
+      "note": "5/2 + r + eta(X, r), from Eq. 14 at Y0 = 1 with Eq. 12; above 2.5 for every r >= 0 because eta(0.1, 0) is positive"
+    },
+    "n_cp_onset_X50_r0": {
+      "kind": "value",
+      "value": 2.6793194635109527,
+      "rtol": 1e-06,
+      "note": "the same onset read at X = 0.5; it equals 2.5 at X = 0.566, not at X = 0.5"
+    },
+    "dbc_finite_K_pct": {
+      "kind": "value",
+      "value": -0.997035112940603,
+      "rtol": 0.30089211112655373,
+      "unit": "%",
+      "note": "window [-1.3, -0.7] % fixed before the run; against the closed form with q_F = q_m, which is CHOSEN"
+    },
+    "dbc_pore_liquid_pct": {
+      "kind": "value",
+      "value": 2.205941954135837,
+      "rtol": 0.13599632548696095,
+      "unit": "%",
+      "note": "window [1.9, 2.5] % fixed before the run"
+    },
+    "dbc_slow_site_pct": {
+      "kind": "value",
+      "value": -14.880170001279946,
+      "rtol": 0.06720353328718577,
+      "unit": "%",
+      "note": "window [-15.9, -13.9] % fixed before the run, at L/u = 1 min"
+    },
+    "apparent_qm_twosite": {
+      "kind": "value",
+      "value": 39.79987343169347,
+      "rtol": 0.025125708043173805,
+      "unit": "mg/cm3",
+      "note": "window +-1.0 mg/cm3 fixed before the run; seven residence times at n_z = 60, n_r = 24"
+    },
+    "apparent_De_twosite": {
+      "kind": "value",
+      "value": 6.971023504846836e-08,
+      "rtol": 0.03,
+      "unit": "cm2/s",
+      "note": "window +-3 % fixed before the run, and below the measured 8.0e-8"
+    },
+    "qm_gap_slow_site_frac": {
+      "kind": "bound",
+      "value": 0.7852040333013548,
+      "min": 0.65,
+      "max": 0.9,
+      "basis": "theory",
+      "note": "share of the 46-to-38 capacity deficit the slow site accounts for, at the printed basis 38; window fixed before the run, with no margin at its low end"
+    },
+    "qm_gap_frac_grid_span": {
+      "kind": "value",
+      "value": 0.01114688141291964,
+      "rtol": 0.2,
+      "note": "spread of that share over n_z = 30, n_z = 60 and the first-order Richardson limit of the two; a tolerance of +-20 % around the measured spread, which is an order below the spread the EBC-to-q_m basis alone allows"
+    },
+    "De_gap_shortcut_bias_frac": {
+      "kind": "bound",
+      "value": 0.32450580921765515,
+      "min": 0.25,
+      "max": 0.45,
+      "basis": "theory",
+      "note": "secondary result, kept apart from the capacity statement: not structural, and its window fails under the literal reading of Eq. 4"
+    },
+    "t95_over_t50_twosite_7a": {
+      "kind": "bound",
+      "value": 1.6718279916534298,
+      "min": 1.5,
+      "max": 2.0,
+      "basis": "theory",
+      "note": "window fixed before the run; run 7a, L/u = 324 s"
+    },
+    "productivity_opt_Lu_min": {
+      "kind": "bound",
+      "value": 1.0699551004531227,
+      "min": 1.0,
+      "max": 1.5,
+      "basis": "theory",
+      "unit": "min",
+      "note": "the paper's own abstract range, written before the run; the margin to the lower edge is 0.07 min and t_Clean moves it"
+    },
+    "mass_balance_rel": {
+      "kind": "bound",
+      "value": 2.7026682486295674e-06,
+      "min": 0.0,
+      "max": 0.0001,
+      "basis": "tolerance",
+      "note": "fed minus left minus held, over what was fed; a tolerance effect, printed rather than pinned at zero"
+    },
+    "column_order_nz": {
+      "kind": "bound",
+      "value": 0.9874268437052205,
+      "min": 0.85,
+      "max": 1.15,
+      "basis": "theory",
+      "structural": true,
+      "note": "self-convergence over n_z = 30, 60, 120; first order is what upwind gives, and no input of the page changes the order of the scheme"
+    },
+    "particle_error_nr48": {
+      "kind": "bound",
+      "value": 8.411881459047255e-05,
+      "min": 0.0,
+      "max": 0.01,
+      "basis": "theory",
+      "note": "largest error against Part I Eq. 14 at four saturations, n_r = 48, with the pore liquid removed; window fixed before the run"
+    },
+    "particle_error_ratio_nr24_48": {
+      "kind": "bound",
+      "value": 6.262213867541383,
+      "min": 1.7,
+      "max": 100.0,
+      "basis": "theory",
+      "note": "fall of that error on the last doubling; window fixed before the run"
+    },
+    "jacobian_max_rel_error": {
+      "kind": "bound",
+      "value": 1.9243089028730177e-08,
+      "min": 0.0,
+      "max": 1e-05,
+      "basis": "tolerance",
+      "structural": true,
+      "note": "checks.check_jacobian on the two-site column: the analytic Jacobian against central differences, a property of the assembled operators alone"
+    }
+  },
+  "quoted": {},
+  "breaks": {
+    "eq9_cp_branch_max_excess_pct": [
+      "Eq. 9's 1.03 mistyped as 1.00"
+    ],
+    "eq9_poly_branch_max_deficit_pct": [
+      "the constant-pattern branch used below n = 2.5"
+    ],
+    "eq9_poly_branch_min_deficit_pct": [
+      "the constant-pattern branch used below n = 2.5"
+    ],
+    "n_cp_onset_X50_r0": [
+      "the onset read at X = 0.1 instead of X = 0.5"
+    ],
+    "dbc_finite_K_pct": [
+      "K raised from 72 to 7200 (a nearly rectangular isotherm)",
+      "q_F = q*(C_F) instead of q_m in the DBC reference"
+    ],
+    "dbc_pore_liquid_pct": [
+      "eps_p lowered from 0.62 to 1e-3 in both members of the ratio"
+    ],
+    "dbc_slow_site_pct": [
+      "the slow site removed (q_m2 = 0) from the two-site column"
+    ],
+    "apparent_qm_twosite": [
+      "the slow site removed (q_m2 = 0) from the fitted curve"
+    ],
+    "apparent_De_twosite": [
+      "the slow site removed (q_m2 = 0) from the fitted curve"
+    ],
+    "qm_gap_slow_site_frac": [
+      "the slow site kept but made fast (k_2 from 2.0e-4 to 2.0e-2)"
+    ],
+    "qm_gap_frac_grid_span": [
+      "the Richardson limit of the two fits taken at second order instead of the measured first"
+    ],
+    "De_gap_shortcut_bias_frac": [
+      "the film left out of the closed-form route"
+    ],
+    "t95_over_t50_twosite_7a": [
+      "the slow site removed (q_m2 = 0) from the two-site column"
+    ],
+    "productivity_opt_Lu_min": [
+      "the cleaning step left out of Eq. 7 (t_Clean = 0)"
+    ],
+    "mass_balance_rel": [
+      "the integrator's rtol loosened from 1e-8 to 1e-4"
+    ],
+    "particle_error_nr48": [
+      "the film left out of the particle but kept in Eq. 14"
+    ],
+    "particle_error_ratio_nr24_48": [
+      "the pore liquid kept in the particle while Eq. 14 omits it"
+    ]
+  },
+  "rows": {
+    "defined": 18,
+    "recorded": 18
+  }
+}

@@ -1,0 +1,52 @@
+dataset_id: check-values
+title: "Independent check values for the page's functions (the rectangular-isotherm closed form of Part I Eqs. 12-16, the film correlation of Eq. 4, the transfer units, Part II's shortcut Eqs. 9-11 and its productivity model Eq. 7, and a finite-volume column for the pore-diffusion and two-site particles)"
+status: complete
+source:
+  authors: ["Perez-Almodovar, E. X.", "Carta, G."]
+  year: 2009
+  title: "IgG adsorption on a new protein A adsorbent based on macroporous hydrophilic polymers. I. Adsorption equilibrium and kinetics"
+  container: "Journal of Chromatography A 1216, 8339-8347"
+  doi: 10.1016/j.chroma.2009.09.017
+  access: >
+    The equations are those of Part I (journal page = PDF page + 8338): the Langmuir isotherm Eq. 2 and
+    the pore-diffusion particle Eqs. 6 and 7 (p. 8341), the film correlation Eq. 4 (p. 8342), the
+    heterogeneous two-site particle Eqs. 8-10 (p. 8343), the column balances and the transfer units
+    Eqs. 16 and 17 (p. 8345) and the constant-pattern and pre-pattern closed form Eqs. 12-15
+    (pp. 8345-8346); and of Part II, Journal of Chromatography A 1216, 8348-8354,
+    doi 10.1016/j.chroma.2009.09.033 (journal page = PDF page + 8347): the productivity model Eq. 7
+    (p. 8352) and the dynamic-binding-capacity shortcut Eqs. 9-11 (p. 8353). The values are computed
+    from those equations by a second route, not read from the papers.
+  licence: "computed values (no text, figure or page image reproduced)"
+acquisition:
+  method: computed by a second route, not by the page
+  resolution: "12 significant digits; each row's rtol is the agreement the page must reach"
+  operator: "Claude Opus 5 (assisted): the plan agent's script j122_check_values.py (numpy and scipy only: brentq for the closed form, a direct integration of the shrinking-core column equations on a nu-theta grid, minimize_scalar for the bounded searches, and a finite-volume column with first-order upwind in z, a volume-centred spherical particle in r and BDF in time with an analytic Jacobian; no pymrm and no page code), 2026-12-26"
+  date: 2026-12-26
+  estimated_error: >
+    None beyond floating point for the closed-form rows (rtol 1e-11). The column rows are Richardson
+    limits over nz = 60, 120, 240 at nr = 24 (rtol 3e-3), values at nz = 60 (5e-3) or ratios at a
+    matched grid (2e-3); their rtol is not a grid tolerance. Three rows, `poly_worst_deficit_pct`,
+    `fig9_opt_Lu_min` and `fig9_opt_DBC_over_EBC`, carry an rtol of 1e-6 rather than the 1e-9 of the
+    rows beside them: each is the location of an extreme, or a value read at one, and the bounded
+    searches that produce it scatter over about 1e-8 while the objective is flat to 2.6e-16, so an
+    rtol of 1e-9 is tighter than the route's own error. Three further rows are weak guards and are
+    marked as such on the page: `pct_full_over_sc_Lu1min` (rtol 0.25), `pct_nohold_over_sc_Lu1min`
+    (0.32) and `De_gap_shortcut_bias_frac` (0.20). Each is a difference of two nearly equal numbers,
+    so its tolerance is the propagated tolerance of its inputs: 3e-3 on `dbc_full_Lu1min_richardson`
+    is +-0.304 on a value of 1.222, 2e-2 on `apparent_De_oneSite` is +-0.066 on a value of 0.3346.
+    They catch a sign, a factor or a swapped parameter, not a discretisation difference. Only those
+    six tolerance fields differ from the first run of the script; all 86 values are unchanged.
+conditions: >
+  The Part I parameter set: CF = 2.1 mg/cm3, L = 2.0 cm, L/u = 1.0 min, eps = 0.35, eps_p = 0.62,
+  qm = 46 mg/cm3, K = 72 cm3/mg, De = 8.0e-8 cm2/s, dp = 57 um, D0 = 3.7e-7 cm2/s, k1 = 10 and
+  k2 = 2.0e-4 cm3/(mg s), qm2/qm = 0.17, breakthrough at X = 0.1, and kf from Eq. 4 with its Schmidt
+  group read as eta/(rho D0). The four drawn runs 7a, 7b, 8a and 8b carry their own L and flow rate.
+  The Fig. 9 rows use the caption values CF = 2, eps = 0.39, eta_E = 1, CV 4/4/3, L/u_E = 1 min and
+  t_Clean = 20 min with the paper's fitted pair EBC = 25 mg/cm3 and De = 5.8e-8 cm2/s. The fitted
+  rows come from capacity curves at seven residence times, L/u = 0.1, 0.2, 0.35, 0.6, 1.0, 1.5 and
+  1.96 min.
+notes: "86 rows; the plan script's output, unchanged."
+columns:
+  - {name: name, unit: "-", description: "quantity; units as in the row name and the equations"}
+  - {name: value, unit: "-", description: "value computed by the second route"}
+  - {name: rtol, unit: "-", description: "relative tolerance the page must meet"}

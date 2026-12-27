@@ -257,7 +257,7 @@ Added 2026-12-13 from a literature survey of 2000 to 2026 (plus missed earlier c
 | I1.14 | Open-cell foam pressure drop and mass transfer | Giani et al., *Industrial & Engineering Chemistry Research* 44 (2005) | Delta-p and gas-solid k_m in foams | S2+S3 | T1 | P1 |
 | I1.15 | Washcoat internal and external mass transfer (two-mode model) | Joshi et al., *Chemical Engineering Science* 64 (2009) | Monolith conversion with Sh_int and Sh_ext | S3+S6+S8 | T1 | P1 |
 | I1.16 | Gas-liquid mass transfer in Taylor flow | van Baten & Krishna, *Chemical Engineering Science* 59 (2004) | k_L a from cap and film contributions | S6+S4 | T1 | P1 |
-| I1.17 | Packed-bed chemical-looping combustion | Noorman et al., *Industrial & Engineering Chemistry Research* 46 (2007) | Reaction and heat fronts in an oxygen-carrier bed | S4+S5+S8+S12 | T2 | P1 |
+| I1.17 | Two mixings of a packed-bed chemical-looping cycle | Noorman et al., *Industrial & Engineering Chemistry Research* 46 (2007) | Heat saved by mixing the oxygen-carrier bed after each half cycle | S4+S5+S10 | T1 | P1 |
 | I1.18 | Sorption-enhanced SMR in an adiabatic CaO bed | Fernandez et al., *Chemical Engineering Science* 84 (2012) | H2 breakthrough and temperature fronts | S4+S5+S7 | T2 | P1 |
 | I1.19 | Kinetic identification from transient flow ramps | Hone et al., *Reaction Chemistry & Engineering* 2 (2017) | Rate constants from one flow-ramp experiment | S2+S4 | T3 | P1 |
 | I1.20 | Wall-flow particulate filter and regeneration | Bissett, *Chemical Engineering Science* 39 (1984); Konstandopoulos & Johnson, *SAE Technical Paper Series* (1989) | Filter pressure drop, soot loading and regeneration | S7+S10+S4+S12 | T1 | P2 |

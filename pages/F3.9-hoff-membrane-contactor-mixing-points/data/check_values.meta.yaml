@@ -1,0 +1,29 @@
+dataset_id: check-values
+title: "Independent check values for the page's functions (properties, arithmetic on the measured runs, tube rates and gains, Table 8-2, Graetz limit, velocity profile)"
+status: complete
+source:
+  authors: ["Hoff, K. A.", "Juliussen, O.", "Falk-Pedersen, O.", "Svendsen, H. F."]
+  year: 2004
+  title: "Modeling and Experimental Study of Carbon Dioxide Absorption in Aqueous Alkanolamine Solutions Using a Membrane Contactor"
+  container: "Industrial & Engineering Chemistry Research 43 4908-4921"
+  doi: 10.1021/ie034325a
+  access: >
+    The equations are those of the paper (Eqs. 6, 29, 30, 32, 35-39, pp. 4910-4914) with the constants of Hoff's thesis
+    (NTNU 2003, https://hdl.handle.net/11250/248056: Eqs. 3.36, 4.73, 6.12, 7.23, 7.25, 7.28, 7.47, A1.19-A1.21, Table 7-3)
+    and the termolecular law of Aboudheir et al. (2003), Chem. Eng. Sci. 58, 5195-5210, doi 10.1016/j.ces.2003.08.014.
+    The values are computed from these equations by a second route, not read from the sources.
+  licence: "computed values (no text, figure or page image reproduced)"
+acquisition:
+  method: computed by a second route, not by the page
+  resolution: "12 significant digits; each row's rtol is the agreement the page must reach"
+  operator: "Claude Opus 5.6 (assisted): the plan agent's script f39_check_values.py (numpy and scipy: solve_ivp with BDF along the tube on another radial grid, PCHIP, brentq, eigh; no pymrm, no page code), 2026-12-26"
+  date: 2026-12-26
+  estimated_error: "none beyond floating point for the property and Graetz rows; below the rtol of the row for the tube rows"
+conditions: >
+  30 wt% MEA at 40 C in the module of 28 tubes; pressures 1 to 5.5 kPa, loadings 0 to 0.4, velocities 8.4 and 16.8 mm/s; constant sets
+  P3 (termolecular law), F2 and F5 (two fitted factors, fixed at rounded values).
+notes: "175 rows; the script's output, unchanged. The rows n_, gain3v_, drive_, p_mean_, n_KG_ and ep_ repeat the page's arithmetic on the CSVs and guard the transcription; the rows rate_, gain, two_D_, table82_ and fig714_ come from a script with the same finite-volume form in the radius, another grid and BDF along the tube."
+columns:
+  - {name: name, unit: "-", description: "quantity; units as in the row name and the equations"}
+  - {name: value, unit: "-", description: "value computed by the second route"}
+  - {name: rtol, unit: "-", description: "relative tolerance the page must meet"}

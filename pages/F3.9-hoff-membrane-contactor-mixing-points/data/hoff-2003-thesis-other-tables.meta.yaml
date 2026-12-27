@@ -1,0 +1,54 @@
+dataset_id: hoff-2003-thesis-other-tables
+title: 'Printed sensitivity factors of the absorption rate, Tables 7-2 and 8-4'
+status: complete
+source:
+  authors:
+  - Hoff, K. A.
+  year: 2003
+  title: Modeling and Experimental Study of Carbon Dioxide Absorption in a Membrane Contactor
+  container: Dr. Ing. thesis, Norwegian University of Science and Technology (NTNU), Trondheim, March 2003
+  url: https://hdl.handle.net/11250/248056
+  access: openly available from the NTNU repository. No PDF and no page image is stored in this repository.
+  licence: not stated in the document (facts extracted; no figure or page image is reproduced)
+acquisition:
+  method: transcribed
+  figure: 'Tables 7-2 (p. 142) and 8-4 (p. 171)'
+  tool: 'read by eye from page images and typed'
+  procedure: 'Typed from page images at 110 dpi and compared with the text layer.'
+  resolution: 'three digits'
+  estimated_error: 'half of the last printed digit'
+  completeness: 'both tables; the row for an irreversible reaction of Table 8-4 is left out'
+  operator: Claude Opus 5.6 (assisted)
+  date: '2026-12-26'
+conditions: '7-2: module of 28 tubes, 0.43 m, 3 mm, zero inlet loading, the two diffusivities doubled one at a time. 8-4: 100 tubes of 5 cm and 1 mm, contact time 1 s (p. 171), the two diffusivities doubled together (D_am = D_cb, p. 168)'
+columns:
+- name: table
+  unit: '-'
+  description: 'table of the thesis'
+- name: solution
+  unit: '-'
+  description: 'amine solution'
+- name: p_CO2_kPa
+  unit: 'kPa'
+  description: 'CO2 pressure as printed'
+- name: T_C
+  unit: 'C'
+  description: 'temperature'
+- name: rate_mol_s
+  unit: 'mol/s'
+  description: 'simulated rate'
+- name: factor_2k2
+  unit: '-'
+  description: 'rate with doubled k2 over rate'
+- name: factor_2D_CO2
+  unit: '-'
+  description: 'with doubled diffusivity of free CO2'
+- name: factor_2D_am_alone
+  unit: '-'
+  description: 'Table 7-2: with doubled diffusivity of the amine alone'
+- name: factor_2D_cb_alone
+  unit: '-'
+  description: 'Table 7-2: with doubled diffusivity of bound CO2 alone'
+- name: factor_2D_both
+  unit: '-'
+  description: 'Table 8-4: with both doubled'

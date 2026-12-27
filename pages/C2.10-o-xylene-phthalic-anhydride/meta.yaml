@@ -87,8 +87,11 @@ agreement: >
 
 caveats: >
   Provenance tier 6, and reproduction rather than validation: the paper
-  contains no experimental data, the kinetics are asserted by Froment as
-  "fairly representative" (never fitted to data in this document), and every
+  contains no measurements of the reactor or of its kinetics (the transport data
+  it reviews, Figures 3 to 6 and 15, come from other authors:
+  measurements, and a few calculated lines), the
+  kinetics are asserted by Froment as "fairly representative" (never fitted to
+  data in this document), and every
   comparison target is his own 1967 computed result. Calderbank, the second
   name on the catalogue row, is not on disk. The absolute-temperature offset
   is unprinted (273.15 used; 273 shifts the 363 degC rise by 1.9 degC and

@@ -17,7 +17,7 @@
 # %% [markdown]
 # ---
 # title: "The solution-diffusion model, and what a rejection plot cannot tell you"
-# description: "Two constants fitted to two curves predict the third. The prediction sits about one printed line width from the markers, and the markers it is checked against have no power to test it."
+# description: "Three constants fitted to the water flux and the salt flux predict the salt rejection. The prediction sits about one printed line width below the markers, and the markers cannot show whether the rejection rises with pressure as predicted."
 # categories: [sec:H, struct:S3, tier:T0, data:tier4, phase:liquid]
 # date: 2026-07-29
 # ---
@@ -33,19 +33,23 @@
 # rejection follows from the two fluxes by a mass balance and should rise by only
 # 0.31 percentage points between the markers, too little to see on the printed
 # figure. The water flux extrapolates to zero at 322 psi, 28 psi below the osmotic
-# pressure the paper gives for sea water (p = 0.02), and a salt film on the feed side
+# pressure the paper gives for sea water (p = 0.02 on the scatter of the four points,
+# and 0.01 to 0.06 for an offset of 12 psi either way in the pressures), and a salt film on the feed side
 # does not explain that, because the salt flux would have shown it.**
 #
 # A dense membrane has no pores. Everything that crosses it dissolves in the
 # polymer at one face, diffuses down a concentration gradient, and leaves
 # at the other. Wijmans and Baker's review derives reverse osmosis, dialysis, gas
-# permeation and pervaporation from one consequence of that picture (the reverse
-# osmosis equations were first derived by Merten and co-workers, as they say):
-# **pressure is uniform inside the membrane**, and the applied
-# pressure does its work entirely by lowering the *activity* of the permeate face.
+# permeation and pervaporation from two assumptions: the fluids are in equilibrium
+# with the membrane at both faces, and **the pressure is uniform inside the
+# membrane**. Fick's law then gives the flux. (They write that this application to
+# reverse osmosis was first derived by Merten and co-workers.) In reverse osmosis
+# the applied pressure works by lowering the *activity* of the water at the permeate
+# face. In gas permeation it works at the feed face, through the partial pressure of
+# the feed gas.
 #
-# That single assumption produces the two equations reverse osmosis is designed
-# with. The lower panel of the paper's figure, the rejection, follows from the two
+# When the exponent in the flux law is small, these two assumptions give the two equations that
+# reverse osmosis is designed with. The lower panel of the paper's figure, the rejection, follows from the two
 # fluxes by a mass balance.
 
 # %%
@@ -147,8 +151,9 @@ claims = Claims(PAGE.split("-")[0])
 # $\mathcal{R} = (1-c_{j\ell}/c_{j_o})\times100\,\%$ (printed as
 # $(1-c_{j\ell})/c_{j_o}$, a misprint).
 #
-# **The point that makes this page worth writing.** $A$ can be fitted to the water
-# flux alone. $B$ can be fitted to the salt flux alone. Rejection is then *not
+# **The point that makes this page worth writing.** $A$ and the zero-flux intercept
+# $\Delta\pi$ can be fitted to the water flux alone. $B$ can be fitted to the salt
+# flux alone. Rejection is then *not
 # free to be fitted*: the permeate concentration is fixed by the ratio of the two
 # fluxes, $c_{j\ell} = J_j/J_v$, which closes to
 #
@@ -384,7 +389,7 @@ def fit_membrane(water, salt, c_feed=C_FEED, covariance=True):
 
 
 def rejection_pct(fit, p):
-    """Rejection predicted from A and B alone, Eqs. 37, 40 and 42."""
+    """Rejection predicted from A, the fitted intercept dpi and B, Eqs. 37, 40 and 42."""
     Jv = fit["A"] * (np.asarray(p) - fit["dpi"])
     return 100.0 * Jv / (Jv + fit["B"])
 
@@ -421,7 +426,7 @@ ax[1].set(xlabel="applied pressure [psig]", ylabel="salt flux [g m$^{-2}$ h$^{-1
           title="salt flux: flat, eq. (40)", ylim=(0, 5))
 ax[1].legend(fontsize=8)
 
-ax[2].plot(pp, rejection_pct(FIT, pp), "k-", lw=1.8, label="predicted from $A$ and $B$")
+ax[2].plot(pp, rejection_pct(FIT, pp), "k-", lw=1.8, label=r"predicted from $A$, $\Delta\pi$ and $B$")
 ax[2].plot(rej.p_psig, rej.value, "o", ms=8, mfc="none", mew=1.6, color="tab:purple",
            label="digitised")
 ax[2].set(xlabel="applied pressure [psig]", ylabel="salt rejection [%]",
@@ -514,10 +519,18 @@ print("3. The rejection prediction, and what the figure can say about it\n"
       f"prediction, {RES['gap_px_min']:.0f} to {RES['gap_px_max']:.0f} px:\n"
       "   about one line width, on circles that straddle the 100 % frame line.\n"
       "   -> the prediction is consistent with the figure to a line width, and the\n"
-      "      figure's markers have essentially no power to test it.\n"
-      f"   the drawn curve is lower: at {P_CURVE:.0f} psi it reads {R_CURVE:.1f} %, and A and B "
+      "      markers cannot show whether the rejection rises with pressure as predicted.\n"
+      f"   the drawn curve is lower: at {P_CURVE:.0f} psi it reads {R_CURVE:.1f} %, and the constants "
       f"of the\n   two fluxes give {RES['curve']:.1f} %, {RES['curve_gap']:.1f} pp more; "
       f"the lowest rejection marker is at {rej.p_psig.min():.0f} psi")
+
+_pr, _rv = rej.p_psig.values, rej.value.values
+_sl, _ic = np.polyfit(_pr, _rv, 1)
+_se_sl = np.sqrt(((_rv - (_sl * _pr + _ic)) ** 2).sum() / (len(_pr) - 2)
+                 / ((_pr - _pr.mean()) ** 2).sum())
+_span = np.ptp(_pr)
+print(f"   the markers' own rise across their pressures: {_sl*_span:.2f} +/- {_se_sl*_span:.2f} "
+      f"percentage points (a line through the four markers),\n   against {RES['rise']:.2f} predicted")
 
 # %% [markdown]
 # **Check 4: can concentration polarisation explain the intercept?** The fit puts
@@ -572,12 +585,13 @@ def matched_A_true(delta, fit, **kw):
                   fit["A"], 20.0 * fit["A"], xtol=1e-10 * fit["A"], rtol=1e-10)
 
 
-def polarisation(fit, match_slope=True, deltas_um=(50, 100, 150, 200), **kw):
+def polarisation(fit, match_slope=True, deltas_um=(50, 100, 150, 200), xtol=1e-9, **kw):
     """Film thickness at which the apparent intercept equals the fitted one.
 
     Scans ``deltas_um`` upward for the first sign change of
     (apparent intercept - fitted intercept), then refines it with brentq on
-    that bracket. Raises if the scan finds no sign change.
+    that bracket to the absolute tolerance ``xtol`` in metres. Raises if the scan
+    finds no sign change.
     """
     A_of = (lambda d: matched_A_true(d, fit, **kw)) if match_slope else (lambda d: fit["A"])
     g = lambda d: apparent_line(d, A_of(d), fit, **kw)["dpi"] - fit["dpi"]
@@ -591,7 +605,7 @@ def polarisation(fit, match_slope=True, deltas_um=(50, 100, 150, 200), **kw):
         lo, g_lo = hi, g_hi
     else:
         raise ValueError("no film thickness in the scan reproduces the fitted intercept")
-    d_star = brentq(g, lo, hi, xtol=1e-9)
+    d_star = brentq(g, lo, hi, xtol=xtol)
     a_true = A_of(d_star)
     line = apparent_line(d_star, a_true, fit, **kw)
     return dict(delta=d_star, A_true=a_true, A_ratio=a_true / fit["A"], quad=line["quad"],
@@ -616,12 +630,13 @@ def salt_trend_under_film(fit, delta, A_true, D=D_SALT, n=200, c_feed=C_FEED):
     return trend_frac(p_s, B_app)[0], w
 
 
-def salt_limit(fit, trend_max, delta_hi, delta_lo=1e-6, **kw):
+def salt_limit(fit, trend_max, delta_hi, delta_lo=1e-6, xtol=1e-9, **kw):
     """Thickest film (A_true matched to the slope) whose predicted B trend stays
     at trend_max, and the intercept shift it produces. brentq on
-    [delta_lo, delta_hi] raises unless the predicted trend crosses trend_max."""
+    [delta_lo, delta_hi], to the absolute tolerance ``xtol`` in metres, raises unless
+    the predicted trend crosses trend_max."""
     g = lambda d: salt_trend_under_film(fit, d, matched_A_true(d, fit, **kw), **kw)[0] - trend_max
-    d_max = brentq(g, delta_lo, delta_hi, xtol=1e-9)
+    d_max = brentq(g, delta_lo, delta_hi, xtol=xtol)
     return d_max, PI_CAPTION - apparent_line(d_max, matched_A_true(d_max, fit, **kw), fit, **kw)["dpi"]
 
 
@@ -668,7 +683,7 @@ def feed_osmotic_psi(c_g_l=C_FEED, phi=PHI_NACL, T=T_ASSUMED):
 
 
 def offset_gap_p(offset):
-    """Two-sided p of the intercept gap when the water-flux pressures are read ``offset`` psi high."""
+    """Two-sided p of the intercept gap when the water-flux pressures are ``offset`` psi higher than read."""
     fit = fit_membrane(water.assign(p_psig=water.p_psig + offset), salt)
     return 2.0 * student_t.sf(abs((PI_CAPTION - fit["dpi"]) / fit["se_dpi"]), df=2)
 
@@ -676,6 +691,7 @@ def offset_gap_p(offset):
 PI_FEED = feed_osmotic_psi()
 FEED_GAP = PI_FEED - FIT["dpi"]
 OFFSET_P = offset_gap_p(P_READ_PSI)
+OFFSET_P_LOW = offset_gap_p(-P_READ_PSI)
 print("4. Can concentration polarisation explain the intercept?\n"
       f"   assumed true osmotic pressure {PI_CAPTION:.0f} psi; A_true matched to the "
       "measured slope\n   " + "\n   ".join(rows) + "\n"
@@ -710,7 +726,8 @@ print("4. Can concentration polarisation explain the intercept?\n"
       f"osmotic coefficient {PHI_NACL}:\n"
       f"   {PI_FEED:.0f} psi, so the gap against the feed is {FEED_GAP:.0f} psi (against "
       f"{PI_CAPTION - FIT['dpi']:.0f} psi for the caption).\n"
-      f"   Pressures read {P_READ_PSI:.0f} psi high move the p of the gap to {OFFSET_P:.2f}.")
+      f"   Pressures {P_READ_PSI:.0f} psi higher than read move the p of the gap to {OFFSET_P:.2f}, "
+      f"{P_READ_PSI:.0f} psi lower to {OFFSET_P_LOW:.2f}.")
 
 # %% [markdown]
 # **A weaker, secondary argument: the curvature.** The matched film bends the
@@ -738,6 +755,72 @@ print("   curvature per psi2: film "
       f"{CURV_T_1PCT[0]:.1f} to {CURV_T_1PCT[1]:.1f} standard errors\n"
       f"   the film's flux departs from its own straight line by at most "
       f"{POL['dev']*PX_PER_LMH:.0f} px; the printed line is {LINE_PX:.0f} px")
+
+# %% [markdown]
+# **The intercept test on a tight membrane, tried on exact data.** The test assumes a
+# flux law without the osmotic pressure of the permeate. To see what that does, take
+# a tight membrane with no film at all, $A$ = 0.05 L/(m² h psi) and $B$ = 0.08 L/(m² h),
+# a feed with an osmotic pressure of 350 psi, and four pressures from 550 to 950 psi. The fluxes below solve
+# the flux law that keeps the permeate osmotic pressure,
+# $J_v = A\,(p - \pi\,w\,J_v/(J_v + B))$, with $w$ the film's wall ratio (1 for no
+# film), and the salt flux $J_s = B\,w\,c_\mathrm{feed}\,J_v/(J_v + B)$. Then the page's own
+# functions are applied to these data, with a scan from 20 µm and 50 cells: `polarisation` for the
+# film from the intercept, `b_trend` and `salt_limit` for the film from the salt flux.
+
+# %%
+EXACT_P = np.linspace(550.0, 950.0, 4)    # psi
+
+
+def exact_data(A, B, delta_um, pressures=EXACT_P, pi=PI_CAPTION, permeate=True, D=D_SALT, n=50):
+    """Water and salt fluxes of a membrane with permeabilities A [L/(m2 h psi)] and
+    B [L/(m2 h)] under a film of delta_um micrometres (0 for none), as data frames.
+    ``permeate=False`` leaves the osmotic pressure of the permeate out of the water
+    flux and the permeate concentration out of the salt flux."""
+    cut = (lambda J: J / (J + B)) if permeate else (lambda J: 1.0)
+    w = (lambda J: film(J, delta_um * 1e-6, D=D, n=n)) if delta_um > 0 else (lambda J: 1.0)
+    Jv = polarised_fluxes(pressures, A, pi, lambda J: w(J) * cut(J))
+    Js = B * C_FEED * np.array([w(J) * cut(J) for J in Jv])
+    frame = lambda v: pd.DataFrame({"p_psig": np.asarray(pressures, float), "value": v})
+    return frame(Jv), frame(Js)
+
+
+def exact_film_tests(A, B, delta_um, intercept=True, salt=True, match_slope=True,
+                     scan_um=(20, 40, 80, 160), salt_hi_um=60.0, n=50, **kw):
+    """The film in micrometres that the intercept test reports and that the trend of B
+    reports on exact data (nan where a test raises or is not asked for), with the
+    trend of B. ``salt_hi_um`` is the upper end of the bracket of the salt route. The film
+    is solved on ``n`` = 50 cells to keep the run short; the thickness the intercept test
+    gives differs by about a percent from the one on 200 cells."""
+    fit = fit_membrane(*exact_data(A, B, delta_um, n=n, **kw))
+    trend = b_trend(fit)[0]
+    d_pol = d_salt = np.nan
+    if intercept:
+        try:
+            d_pol = 1e6 * polarisation(fit, match_slope=match_slope, deltas_um=scan_um,
+                                       xtol=1e-7, n=n)["delta"]
+        except ValueError:
+            pass
+    if salt:
+        try:
+            d_salt = 1e6 * salt_limit(fit, trend, 1e-6 * salt_hi_um, xtol=1e-7, n=n)[0]
+        except ValueError:
+            pass
+    return dict(intercept_um=d_pol, salt_um=d_salt, trend=trend, dpi=fit["dpi"])
+
+
+EX_A, EX_B = 0.05, 0.08
+EX0 = exact_film_tests(EX_A, EX_B, 0)
+EX25 = exact_film_tests(EX_A, EX_B, 25, intercept=False)
+EX_NOPERM = fit_membrane(*exact_data(EX_A, EX_B, 0, permeate=False))
+SALT0 = "raises (no rising trend)" if np.isnan(EX0["salt_um"]) else f"{EX0['salt_um']:.1f} um"
+print(f"   exact data, A = {EX_A} L/(m2 h psi), B = {EX_B} L/(m2 h), feed osmotic pressure {PI_CAPTION:.0f} psi, "
+      f"{EXACT_P.min():.0f} to {EXACT_P.max():.0f} psi\n"
+      f"   no film:    intercept test {EX0['intercept_um']:.1f} um, salt route {SALT0}, "
+      f"trend of B {100*EX0['trend']:+.3f} %\n"
+      f"               straight line at zero flux {EX0['dpi']:.1f} psi; without the osmotic pressure of the permeate "
+      f"{EX_NOPERM['dpi']:.1f} psi\n"
+      f"   25 um film: salt route {EX25['salt_um']:.1f} um, trend of B "
+      f"{100*EX25['trend']:+.1f} %")
 
 # %% [markdown]
 # ### Claims
@@ -787,7 +870,7 @@ claims.value("marker_gap_min_px", RES["gap_px_min"], rtol=1e-6)
 claims.value("marker_gap_max_px", RES["gap_px_max"], rtol=1e-6)
 claims.value("line_width_pp", RES["line_pp"], rtol=1e-9)
 claims.value("curve_model_400_pct", RES["curve"], rtol=1e-6,
-             note="Eq. 42 with A and B of the two fluxes at 400 psi")
+             note="Eq. 42 with the constants of the two fluxes at 400 psi")
 claims.value("curve_gap_400_pp", RES["curve_gap"], rtol=1e-6,
              note="the same minus the drawn rejection curve")
 claims.value("film_err_n400", ERRS[GRIDS.index(400)], rtol=1e-3,
@@ -835,12 +918,20 @@ claims.value("feed_osmotic_psi", PI_FEED, rtol=1e-9, unit="psi",
              note="van 't Hoff, 35 g/L NaCl, 25 C, chosen osmotic coefficient 0.92")
 claims.value("feed_gap_psi", FEED_GAP, rtol=1e-6, unit="psi")
 claims.value("intercept_gap_p_offset", OFFSET_P, rtol=1e-6,
-             note="p of the intercept gap with the pressures read 12 psi high")
+             note="p of the intercept gap with the pressures 12 psi higher than read")
+claims.value("intercept_gap_p_offset_low", OFFSET_P_LOW, rtol=1e-6,
+             note="p of the intercept gap with the pressures 12 psi lower than read")
 claims.value("intercept_drop_psi", DROP, rtol=1e-5,
              note="exponential of Eq. 35 and permeate osmotic pressure, 25 C assumed")
 claims.value("intercept_extrapolation_psi", FIT["p_w"].min() - FIT["dpi"], rtol=1e-6)
 claims.value("eq37_linearisation_err", LIN_ERR, rtol=1e-6,
              note="1 - (1 - exp(-x))/x at the paper's x = 0.06")
+claims.value("exact_tight_film_um", EX0["intercept_um"], rtol=5e-3, unit="um",
+             note="film the intercept test reports on exact data of a tight membrane with no film")
+claims.value("exact_salt_route_um", EX25["salt_um"], rtol=5e-3, unit="um",
+             note="film the trend of B reports on exact data with a 25 um film")
+claims.bound("exact_no_film_trend", EX0["trend"], min=-1e-4, max=1e-4, basis="chosen",
+             note="trend of B across the pressures, exact data with no film")
 
 # prose numbers, section by section
 claims.says("12", "pressure_spread_first3_max_psi")              # The data
@@ -855,7 +946,6 @@ claims.says("0.8 %", "B_trend_se_frac")
 claims.says("2.22", "B_convective_ratio")
 claims.says("0.31", "rejection_rise_pp")                         # What pymrm adds, meta.yaml
 claims.says("4", "rejection_rise_px")
-claims.says("320", "axis_over_rise")
 claims.says("0.30", "marker_gap_min_pp")
 claims.says("0.54", "marker_gap_max_pp")
 claims.says("4", "marker_gap_min_px")
@@ -882,6 +972,9 @@ claims.says("28", "intercept_gap_psi")
 claims.says("6.6", "intercept_gap_se")
 claims.says("0.02", "intercept_gap_p")
 claims.says("0.06", "intercept_gap_p_offset")
+claims.says("0.01", "intercept_gap_p_offset_low")
+claims.says("39", "exact_tight_film_um")
+claims.says("25", "exact_salt_route_um")
 claims.says("396", "feed_osmotic_psi")
 claims.says("74", "feed_gap_psi")
 claims.says("7", "intercept_drop_psi")
@@ -1016,12 +1109,13 @@ for m, v in (("feed_osmotic_psi", feed_osmotic_psi(phi=1.0)),
              ("feed_gap_psi", feed_osmotic_psi(phi=1.0) - FIT["dpi"])):
     brk(ROW, m, v)
 brk("pressure reading error 24 psi instead of 12", "intercept_gap_p_offset", offset_gap_p(2 * P_READ_PSI))
+brk("pressure reading error 24 psi instead of 12", "intercept_gap_p_offset_low", offset_gap_p(-2 * P_READ_PSI))
 
 # --- the small terms with a wrong molar volume -----------------------------------------------------
 brk("molar volume of water 36 cm3/mol", "intercept_drop_psi", intercept_drop(FIT, v=2 * V_WATER))
 
 # --- the water-flux pressures: digitisation offset of 12 psi --------------------------------------
-ROW = "water-flux pressures read 12 psi high"
+ROW = "water-flux pressures 12 psi higher than read"
 _w = water.assign(p_psig=water.p_psig + 12.0)
 _c = fit_claims(fit_membrane(_w, salt))
 for m in ("delta_pi_psi", "B_convective_ratio", "intercept_gap_psi", "intercept_gap_se",
@@ -1129,6 +1223,14 @@ brk("reference taken from the n = 800 solve", "film_finest_err_over_noise",
     abs(film(water.value.max(), 50e-6, n=GRIDS[-1]) - film(water.value.max(), 50e-6,
                                                             n=GRIDS[-1])) / NOISE_BOUND)
 
+# --- the intercept test and the salt route on exact data ----------------------------------------------
+_e = exact_film_tests(EX_A, EX_B, 0, salt=False, match_slope=False)
+brk("intercept test with A_true held at the measured slope", "exact_tight_film_um", _e["intercept_um"])
+_e = exact_film_tests(EX_A, EX_B, 60, intercept=False, salt_hi_um=100.0)
+brk("exact data with a 60 um film", "exact_salt_route_um", _e["salt_um"])
+brk("exact data with a 25 um film", "exact_no_film_trend", EX25["trend"])
+brk("exact data without the permeate terms", "exact_no_film_trend", b_trend(EX_NOPERM)[0])
+
 # --- Eq. 37: the linearisation at a larger argument ------------------------------------------------------
 _x = 0.08
 brk("Eq. 37 linearised at x = 0.08", "eq37_linearisation_err",
@@ -1163,9 +1265,9 @@ print(pd.DataFrame(BREAK).to_string(index=False, formatters={
 # across the range, where a salt leak carried by the water would make it rise
 # 2.22-fold.
 #
-# That is worth stating plainly because it generalises: a quantity plotted on an
-# axis that spans 320 times the effect being tested cannot test it, however good
-# the agreement looks.
+# That is worth stating plainly: the markers' own rise, printed in the results above,
+# agrees within its error with the predicted rise and also with no rise at all. So the
+# agreement says nothing about the rise.
 #
 # **Second, a test of the weakest assumption.** The derivation, as this page
 # transcribes it, assumes no polarisation; the page quotes nothing from the
@@ -1226,7 +1328,7 @@ fig.tight_layout(); plt.show()
 # 28 psi below the caption's stated osmotic pressure, 6.6 standard errors of the
 # fit (two-sided p = 0.02 with two degrees of freedom), and it is an extrapolation 279 psi beyond the
 # nearest point; a systematic offset of the pressure axis moves it one for one, and one of 12 psi, the reading error of the pressures, gives
-# p = 0.06.
+# p = 0.06 upward and 0.01 downward.
 # Polarisation does not explain it: the salt data limit the film to a shift of
 # a fraction of a psi, unless the intrinsic $B$ falls with pressure in exact step with the
 # wall, which nothing here can exclude. Two small terms the straight line leaves
@@ -1247,25 +1349,51 @@ fig.tight_layout(); plt.show()
 # **The film solve is the reusable piece.** `film_wall_ratio` in `model.py` takes
 # SI arguments and knows nothing about this membrane: give it a permeate
 # velocity, a film thickness, a diffusivity and an intrinsic rejection, and it
-# returns the wall enrichment, read on the membrane face. It is the
-# concentration-polarisation closure any pressure-driven membrane model needs,
-# and it is a plain `S3` convection-diffusion solve, so it extends directly:
-# variable diffusivity, a reacting boundary layer, or a second solute all drop
-# into the same assembly. `polarised_fluxes` puts it in the loop of the flux
+# returns the wall concentration divided by the bulk concentration, read on the
+# membrane face. The convection is upwind: for a membrane that rejects the solute
+# fully the relative error is about $Pe^2/(2n)$ with $Pe = J\delta/D$. That is small
+# for salt, but for a macromolecule raise `n` or use `film_analytic`. The film
+# holds for one dilute solute with a constant diffusivity in a liquid feed. It is a
+# plain `S3` convection-diffusion solve, so the assembly can be extended to a
+# diffusivity that varies along the film, a first-order reaction, or a second dilute
+# solute; `D` and `R_int` are scalars now, so the function has to be changed for
+# that. A diffusivity that depends on the concentration, or a nonlinear rate, also
+# needs an iteration. `polarised_fluxes` puts it in the loop of the flux
 # equation, with a bracket that is proved, not guessed.
-#
-# **To adapt to your system:** change `C_FEED` and the osmotic pressure
-# `PI_CAPTION`, refit `A` and `B` to your own flux data, set `D_SALT` for your
-# solute, and set `R_INT` to the intrinsic rejection your own `A` and `B` give:
-# 0.994 belongs to this membrane, and for a leaky one it overstates the wall
-# concentration. At the highest flux of this page a 50 µm film gives a wall
-# enrichment of 13 % for an intrinsic rejection of 0.5, against 29 % for 0.994.
-# If a film is present, your $B$ comes out high, because it is computed from the
-# bulk concentration, and the intrinsic rejection low. The intercept test
-# (`polarisation`) is for tight membranes only: its flux law leaves out the osmotic
-# pressure of the permeate, so for a leaky membrane it can find no film at all and
-# raise. Its film scan `deltas_um` may need another range.
-#
+
+# %%
+from IPython.display import Markdown, display
+
+display(Markdown(
+    "**To adapt to your system:** change `C_FEED` and the osmotic pressure "
+    "`PI_CAPTION`, refit `A` and `B` to your own flux data, and set `D_SALT` for your "
+    "solute. For another solute or temperature also change `M_NACL`, "
+    "`PHI_NACL`, `T_ASSUMED` and the factor 2 (ions per formula unit) in `feed_osmotic_psi`. That function "
+    "does not set `PI_CAPTION`: enter the osmotic pressure of your feed there. Set `R_INT` to the intrinsic "
+    "rejection $J/(J+B)$ at the flux you study: it rises with the flux, and for a "
+    f"leaky membrane one value does not serve all pressures. The {R_INT} belongs to "
+    "this membrane, and for a leaky one it overstates the wall concentration. At the "
+    f"highest flux of this page a 50 µm film gives a wall enrichment of "
+    f"{100 * (WALL_LEAKY - 1):.0f} % for an intrinsic rejection of {R_LEAKY}, against "
+    f"{100 * (WALL_50 - 1):.0f} % for {R_INT}. If a film is present, your $A$ and the "
+    "intrinsic rejection come out low, and your $B$ comes out high, because it is "
+    "computed from the bulk concentration.\n\n"
+    "The intercept test (`polarisation`) does not show by itself that a film is "
+    "present. Its flux law leaves out the osmotic pressure of the permeate, so it can "
+    "report a film on a tight membrane that has none. For a leaky membrane it can find no film at all and raise. On a tight "
+    "membrane, test for a film with the trend of $B$ with pressure. `b_trend` returns the "
+    "trend and its standard error. With four points, a trend below 4.3 standard errors "
+    "(95 %) does not show a film. `salt_limit` turns a trend into a thickness. Give it the "
+    "trend plus 4.3 standard errors to get an upper limit. It raises when no film between "
+    "`delta_lo` and `delta_hi` gives that trend, so an error does not mean that there is no "
+    "film. All this holds when the intrinsic $B$ does not change with pressure. The scan "
+    "`deltas_um` of the intercept test may need another range.\n\n"
+    f"Tried on the exact data above ($A$ = {EX_A} L/(m² h psi), $B$ = {EX_B} L/(m² h), "
+    f"feed osmotic pressure {PI_CAPTION:.0f} psi): with no film `polarisation` reports a film of "
+    f"{EX0['intercept_um']:.0f} µm (scan from 20 µm; the default scan starts at 50 µm and raises) and `salt_limit` finds no rising trend; with a 25 µm "
+    f"film `b_trend` and `salt_limit` give {EX25['salt_um']:.0f} µm."))
+
+# %% [markdown]
 # **The one trap.** The wall boundary condition uses the **outward** normal, which
 # at the downstream face points in $+x$; the rejected-salt term therefore enters
 # with a minus sign. Getting that sign wrong gives a wall concentration *below*

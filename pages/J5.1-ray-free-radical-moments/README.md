@@ -51,8 +51,8 @@ Misprints (R1 and V7 give numerical examples for eqs 185, 200 and 213; the page 
 
 ## Files
 
-`index.py` (the notebook source, paired with `index.ipynb`), `model.py` (the moment, distribution and `solve_ivp` routes), `closed_form.py` (constant-condition
-averages, the exact long-chain limit, the geometric tail, the sympy re-derivations), `test_model.py`, `data/` (the printed values and the check values, each with a
+`index.py` (the notebook source, paired with `index.ipynb`), `model.py` (the moment, distribution and `solve_ivp` routes, the geometric tail), `closed_form.py` (constant-condition
+averages, the exact long-chain limit, the sympy re-derivations), `test_model.py`, `data/` (the printed values and the check values, each with a
 provenance sidecar), `meta.yaml`. `agreement.json` is written by the notebook.
 
 ## Corrections
