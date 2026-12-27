@@ -15,9 +15,9 @@ at the test condition the model reads k_L A to within 20 % for rate constants th
 <!-- claim: m2_tol20_W_T --> if it is second order.** Both widths rest on an assumed oxygen
 diffusivity (2.0e-9 m²/s) and on the review's film coefficient of 4e-4 m/s, and whether an experiment
 is inside the band depends on its rate constant, which the review does not print. If the reaction is
-second order and the bulk holds 1 % of the saturation concentration, the experiment is outside the
-band: at the test condition the model then reads 3.2 <!-- claim: m2_nil01_phi_T --> times k_L A, and the
-reading must be converted, as the review says.
+second order and the bulk holds 1 % of the saturation concentration, one reading of the review's "nil",
+the experiment is outside the band: at the test condition the model then reads
+3.2 <!-- claim: m2_nil01_phi_T --> times k_L A, and the reading should be converted, as the review says.
 
 The test condition T is the geometric middle of the power range of eq. 9 (`2236 W/m³`), the review's
 correlation for k_L A in strong ionic solutions, at the gas velocity of its Figure 4 sulfite line
@@ -29,7 +29,7 @@ The review also prints that `5 %` glycerin reduces k_R by a factor of 25; "the s
 that the band is at least that wide, and the reading then stays in the band only if k_R starts near its
 upper edge (within a factor W/25).
 
-- at the test condition (centre of eq. 9's P/V range, Figure 4's Reith sulphite line,
+- at the test condition (geometric middle of eq. 9's P/V range, Figure 4's Reith sulphite line,
   `k_L = 4e-4 m/s`) Al = 333.43 <!-- claim: Al_T -->; the band width W = k_hi/k_lo is
   54.548 <!-- claim: m1_tol20_W_T --> (first order) and 20.429 <!-- claim: m2_tol20_W_T -->
   (second order) at `20 %`, 292.18 <!-- claim: m1_tol40_W_T --> and

@@ -38,9 +38,9 @@
 # factor of 20 if it is second order.** Both widths rest on an assumed oxygen diffusivity (2.0e-9
 # m²/s) and on the review's film coefficient of 4e-4 m/s, and whether an experiment is inside the
 # band depends on its rate constant, which the review does not print. If the reaction is second order
-# and the bulk holds 1 % of the saturation concentration, the experiment is outside the band: at the
-# test condition the model then reads 3.2 times $k_\mathrm{L}A$, and the reading must be converted, as
-# the review says.
+# and the bulk holds 1 % of the saturation concentration, one reading of the review's "nil", the
+# experiment is outside the band: at the test condition the model then reads 3.2 times
+# $k_\mathrm{L}A$, and the reading should be converted, as the review says.
 #
 # The test condition T is the geometric middle of the power range of eq. 9 (2236 W/m³), the review's
 # correlation for $k_\mathrm{L}A$ in strong ionic solutions, at the gas velocity of its Figure 4

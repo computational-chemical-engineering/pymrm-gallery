@@ -7172,8 +7172,8 @@ models:
       wide as the one printed shift of k_R, a factor 25, in 2 <!-- claim: fits_whole_box_count --> of four
       cases, both orders at 40 %; at 20 % it is not, for either order. At the test condition and a bulk of 1 % of
       saturation the film carries most of the reaction for the second order only; for the first order the bulk
-      must fall below 0.0013211 <!-- claim: m1_film50_ub_T --> of saturation there. At the test condition the
-      second-order 20 % band is as wide as that shift only for a diffusivity
+      must fall below 0.0013211 <!-- claim: m1_film50_ub_T --> of saturation there. At the test condition and
+      this k_L the second-order 20 % band is as wide as that shift only for a diffusivity
       below 1.5518e-09 <!-- claim: m2_tol20_D_flip_T --> m2/s.
     section: F
     status: published
