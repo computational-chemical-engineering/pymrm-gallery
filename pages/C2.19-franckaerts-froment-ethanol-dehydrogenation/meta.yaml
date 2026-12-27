@@ -72,8 +72,8 @@ adds: >
   single reaction a closed form does the same. The test of the Arrhenius lines is arithmetic; the regressions and refits are scipy.
 
 agreement: >
-  All 11 printed Arrhenius lines lie closer to their own tables with 2.00 cal/(mol K) than with 1.987; 3 of them miss the mean
-  of the table by more than rounding allows. Table 6 is matched with a smaller constant if it holds
+  All 11 printed Arrhenius lines lie closer to their own tables with 2.00 cal/(mol K) than with 1.987; with 2.00, 3 of them
+  still miss the mean of their table by more than rounding allows. Table 6 is matched with a smaller constant if it holds
   the azeotropic feed only, and about as well with a lower rate constant. The values are printed on the page and checked by CI.
 
 caveats: >
