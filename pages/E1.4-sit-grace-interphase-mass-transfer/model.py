@@ -1,12 +1,12 @@
 """Sit and Grace (1981): model functions for page E1.4.
 
 The single-bubble interphase coefficient of eqns (1), (2) as a throughflow term plus a
-penetration term, its enhanced forms (eqns 3, 4 and the page's alternatives), the
-potential-flow surface-renewal mean of the penetration term, and two small pymrm solves:
-the scaled penetration problem behind the diffusive term (finite volumes, Dirichlet face,
-exact in time through the matrix exponential of the augmented constant operator, or
-backward Euler) and the tracer balance of a growing two-dimensional bubble (an implicit
-march in time). Every quantity also has a closed form here. cgs units throughout
+penetration term, the potential-flow surface-renewal mean of the penetration term, one small
+pymrm solve, the scaled penetration problem behind the diffusive term (finite volumes,
+Dirichlet face, exact in time through the matrix exponential of the augmented constant
+operator, or backward Euler), and a plain numpy march of the tracer balance of a growing
+two-dimensional bubble (implicit in time). For eqns (3), (4) add 0.4 U_mf or U_mf/3 to
+`k_diffusion`. Every quantity also has a closed form here. cgs units throughout
 (cm, s). No plotting, no data loading.
 """
 

@@ -29,11 +29,14 @@
 #
 # **Sit and Grace (1981) postulate that when two bubbles in a gas fluidised bed interact, the gas
 # flowing through them (the throughflow) carries more tracer out, while diffusion at their surface
-# hardly changes; their own Table 2 supports the first part and leaves the second open.** Of its
-# pairs of rows, the six that can be ordered show the larger increase at the larger throughflow
-# share, as one factor on that term requires. Their factor of 1.8 gives back the total transfer in
-# Table 1, but it was matched to such bubble pairs, so this is no independent test. The throughflow
-# term of their single-bubble equation alone exceeds the coefficient they print for an isolated
+# hardly changes; their own Table 2 supports the first part, and the second only in its 93 μm row.**
+# With its increase read as a ratio of coefficients, the six pairs of rows that can be ordered show
+# the larger increase at the larger throughflow share computed from their equations; the factor of
+# the 390 μm row gives this order, but 17 to 25 % for the 160 μm row, where 15 % is printed. In the
+# 93 μm row diffusion is more than nine tenths of the computed coefficient, and the whole rises by
+# only 3 to 8 %. Their factor of 1.8 gives back the total transfer in Table 1, but it was matched to
+# such bubble pairs, so this is no independent test. For the 390 μm beads the throughflow term of
+# their single-bubble equation alone is 1.05 times the coefficient they print for an isolated
 # bubble.
 
 # %%
@@ -555,6 +558,7 @@ def r2_size(C, R, F):
     lo, hi = R["per"]["pct"]
     M["r2_ET1_per_min"] = float((E_from_pct(lo / 100, F["per"], on) - 1).min())
     M["r2_ET1_per_max"] = float((E_from_pct(hi / 100, F["per"], on) - 1).max())
+    M["r2_ED1_per_max_pct"] = hi / (1 - float(F["per"].max()))   # all of the rise on diffusion, throughflow unchanged
     M["r2_ET1_per_text_min"] = float((E_from_pct(rng(C.pn["pereira_text_pct"])[0] / 100, F["per"], on) - 1).min())
     E390 = E_from_pct(R["p390"]["pct"][0] / 100, F["p390"][:, None], on)
     pred = 100 * pct_from_E(E390, F["t160"][None, :], on)
@@ -1457,7 +1461,8 @@ say("The paper calls its explanation \"semi-quantitative\" (p. 333), and its num
     "- **The size is not one number.** The implied $E_T - 1$ is <<a>> at 390 μm and <<b>> at 160 μm; carried from "
     "390 μm the postulate with the same factor overpredicts the 160 μm row (<<p>> % against 15). Both parts free, with Pereira, $E_D - 1$ = "
     "<<fb>> and its interval contains 0 at <<n4:d>> of <<N4:d>> combinations; without Pereira $E_D - 1$ = <<fb3>>, "
-    "0 inside at <<n3:d>> of <<N3:d>>. The table is consistent with the postulate and does not prove it.\n"
+    "0 inside at <<n3:d>> of <<N3:d>>. Pereira's 93 μm row alone limits the diffusive term: with an unchanged throughflow its "
+    "3 to 8 % leave at most <<ed:.1f>> % for it. The table is consistent with the postulate and does not prove it.\n"
     "- **Eqn (1) does not give the isolated 390 μm coefficient.** $U_{mf}/\\pi$ alone is <<kt:.4f>> times the isolated 3.4 cm/s, "
     "and <<kh:.3f>> times it with both printed values moved half a unit against the gap, so eqn (1), at <<K>> times it "
     "for the whole coefficient, cannot give it. The paper prints no error for the 3.4 cm/s, and the page does not say "
@@ -1478,7 +1483,7 @@ say("The paper calls its explanation \"semi-quantitative\" (p. 333), and its num
     cd=span(M["r2_conc_D_min"], M["r2_conc_D_max"], "d"), cu=M["r2_conc_U"], a=M_span("r2_ET1_p390", ".2f"),
     b=M_span("r2_ET1_t160", ".2f"), p=M_span("r2_pred160", ".1f"), fb=M_span("r2_fit4_b", ".3f"),
     n4=M["r2_fit4_b_ci0"], N4=M["_n_fit4"], fb3=M_span("r2_fit3_b", ".3f"), n3=M["r2_fit3_b_ci0"], N3=M["_n_fit3"],
-    kt=M["r3_kT_over_iso"], kh=M["r3_kT_over_iso_hu_min"], K=M_span("r3_K1_over_iso", ".2f"), lv=M["r3_ratio_vert"], lo=M["r3_ratio_obl"],
+    ed=M["r2_ED1_per_max_pct"], kt=M["r3_kT_over_iso"], kh=M["r3_kT_over_iso_hu_min"], K=M_span("r3_K1_over_iso", ".2f"), lv=M["r3_ratio_vert"], lo=M["r3_ratio_obl"],
     Kf=M["r4_K_front"], Kh=M_span("r4_K_front_hu", ".2f"), K9=M["r4_K_fig9"],
     btw=("between" if min(M["r4_K_fig9"], M["r4_K_front"]) < num(C0, "K_vertical_cm_s") < max(M["r4_K_fig9"], M["r4_K_front"]) else "not between"), h1=M["r4_hu_0.6_rear"], h2=M["r4_hu_1.1_resultant"],
     h3=M["r5_hu_eqn3"], h4=M["r5_hu_eqn4_den"], ni=M["r5_inside"],
@@ -1509,7 +1514,9 @@ say("The paper calls its explanation \"semi-quantitative\" (p. 333), and its num
 #
 # - For eqns (1) and (2) of another bed add `k_throughflow` and `k_diffusion` from `model.py`; for
 #   eqns (3) and (4) add 0.4 or 1/3 times $U_{mf}$ to `k_diffusion`, with the mean bubble size and
-#   velocity. $\epsilon_{mf}$ and $U_B$ must come from the user: the paper prints no voidage, and a velocity only for its own pairs (Figs. 2 and 4).
+#   velocity. $\epsilon_{mf}$ and $U_B$ must come from the user: the paper prints no voidage, and a velocity only for its own pairs (Figs. 2 to 4).
+#   For the one isolated bubble with a printed coefficient, in the 390 μm beads, eqn (1) gives 1.28 to 1.35 times that
+#   value with the bubble velocity of a pair.
 #   Read eqns (3) and (4) as approximate, as the paper does: constants "given only to a single
 #   significant figure, reflecting the approximate nature of the correction" (p. 334). The 1.8 is
 #   matched to vertical pairs in one two-dimensional bed of 390 μm beads (p. 334) and the 40 % comes
@@ -1522,9 +1529,10 @@ say("The paper calls its explanation \"semi-quantitative\" (p. 333), and its num
 # - `Penetration` is a template for a Higbie-type exposure problem with a constant Dirichlet
 #   face read through `compute_boundary_values`; keep the domain at least six times the square
 #   root of the scaled time, with the cell count in proportion (`L` = 12 serves up to a scaled
-#   time of 4). `tracer_march` serves first-order exchange of a two-dimensional bubble of
-#   thickness `w` whose volume changes linearly in time (S/V = 4φ/D_eq). A spherical bubble has
-#   S/V = 6/D and needs its own rate.
+#   time of 4). `tracer_march` serves first-order loss of tracer from a two-dimensional
+#   bubble of thickness `w` to a dense phase without tracer, with a volume that changes linearly in time
+#   (S/V = 4φ/D_eq). For a shrinking bubble it does not count tracer that leaves with the gas. A spherical
+#   bubble has S/V = 6/D and needs its own rate.
 # - Related pages: `E1.2` (throughflow and cloud; it cites eqn (2) of this paper, $U_{mf}/4$ per
 #   unit bubble surface from Murray's analysis), `E1.1` (two-phase theory), `E2.1`
 #   (Kunii-Levenspiel bubbling bed).
@@ -1659,7 +1667,9 @@ print(f"\n{len(by_row)} rows; {len(_caught)} of {len(claims.metrics)} claims are
 # The numbers of the README, checked against the claims.
 for lit, nm in (("3.07", "r6_with_min"), ("3.43", "r6_with_max"), ("2.16", "r6_without_min"),
                 ("2.55", "r6_without_max"), ("3.16", "r6_printed_total"), ("0.8", "r6_span_s"),
-                ("1.8", "r6_factor")):
+                ("1.8", "r6_factor"), ("17", "r2_pred160_min"), ("25", "r2_pred160_max"),
+                ("8.8", "r2_ED1_per_max_pct"), ("1.05", "r3_kT_over_iso"), ("1.28", "r3_K1_over_iso_min"),
+                ("1.35", "r3_K1_over_iso_max")):
     claims.says(lit, nm)
 
 # %%

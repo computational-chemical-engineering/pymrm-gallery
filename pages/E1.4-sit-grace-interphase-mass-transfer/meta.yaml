@@ -74,11 +74,12 @@ agreement: >
   0.8 <!-- claim: r6_span_s --> s, against 3.16 <!-- claim: r6_printed_total --> cm3 printed and
   2.16 <!-- claim: r6_without_min --> to 2.55 <!-- claim: r6_without_max --> cm3 without the factor;
   the total does not show which term is enhanced and, the 1.8 being matched to such pairs, is no
-  independent test of it.
+  independent test of it. Up to 0.6 s the march does not give the printed transfer: with the factor it
+  lies above it, without the factor below.
 
 caveats: >
   The paper calls its explanation semi-quantitative, and the page tests it, it does not
-  endorse it. The voidage is printed nowhere and the bubble velocity only for the 390 μm pairs (Figs. 2 and 4);
+  endorse it. The voidage is printed nowhere and the bubble velocity only for the 390 μm pairs (Figs. 2 to 4);
   the rest are page brackets. The pair coefficients 9.6 and 8.5 are the paper's least-squares fits (its ref. [14]) and the
   1.8 was matched to such pairs there; the 3.4 for an isolated bubble is from its ref. [5]. The per-bubble points are plotted in its Figs. 5, 6, 8 and 10 and are
   not digitised or refitted here.
