@@ -103,3 +103,19 @@ def test_two_pressures_need_the_local_pair_diffusivity():
         tol = 1e-5 if local else 1e-3
         assert abs(f[0] / (na * ct * d0 / length) - 1.0 - dev_flux) < tol
         assert abs(-f[1] / f[0] / rho - 1.0 - dev_ratio) < tol
+
+
+def test_second_pressure_from_the_flux_ratio():
+    """N_B + rho N_A = 0 solved for the second pressure gives that of the dusty gas ODE."""
+    from scipy.optimize import brentq
+    kn, mr, rho, x1, x2 = 0.7, 5.0, 2.5, 0.7, 0.2
+    dam, dab = model.d_groups(kn)
+
+    def gap(p):
+        end = [x2 * p, (1 - x2) * p]
+        s = model.Cell(n=100, dam=dam, dbm=dam * mr ** -0.5, dab=dab, dab_local=True,
+                       bc=(model.dirichlet(x1, 1 - x1), model.dirichlet(*end)))
+        na, nb = s.flux(s.solve(np.linspace([x1, 1 - x1], end, 100)))[50]
+        return nb + rho * na
+    p = _consistent_slab(kn, mr, rho, x1, x2, local=True)[1]
+    assert abs(brentq(gap, 0.3, 4.0) / p - 1.0) < 1e-4
