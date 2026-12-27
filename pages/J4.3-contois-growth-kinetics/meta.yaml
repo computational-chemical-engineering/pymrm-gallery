@@ -77,8 +77,8 @@ agreement: >
 caveats: >
   Fits use the printed averages as independent points with errors in R only;
   the individual determinations are not printed. Pair 3's verdict on
-  proportionality depends on the weights of the fit, on which Se column is used
-  (measured or eq. 2), and both pairs' verdicts depend on an R that a figure plots differently from its table. The catalogue line names Moser
+  proportionality depends on the weights of the fit, its ratio lies above 2
+  instead of below it when S_e comes from eq. (2), and both pairs' verdicts depend on an R that a figure plots differently from its table. The catalogue line names Moser
   and Tessier, whose papers are not on disk; nothing here is about their laws.
 
 related: [J4.1, J4.2, J4.4, J4.6]

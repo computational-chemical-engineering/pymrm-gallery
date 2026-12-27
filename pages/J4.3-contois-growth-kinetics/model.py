@@ -198,7 +198,8 @@ def pair_test(d, c1, c2, se="measured", drop=None, S0_override=None, slopes_prin
     Returns
     -------
     dict
-        Every quantity under the check-value names without the pair suffix.
+        Every quantity under the check-value names without the pair suffix. The Fieller
+        limits are nan when the slope of the low-feed culture does not differ from zero.
     """
     k, x, y, pe, S0, (g1, g2) = _pair_xy(d, c1, c2, se, drop, S0_override)
     n = len(y)
@@ -495,8 +496,10 @@ def march(nt, t_end, y0, rate, D=0.0, yield_factor=1.0, tol=1e-14, theta=1.0):
 
     ``dp/dt = p (R - D)`` (eq. 3 in p = P/cS0) and ``ds/dt = D (1 - s) - Y R p``
     (the substrate balance implied by the yield of eq. 1, Y = 1 as printed;
-    ``yield_factor`` is a break row). With Y = 1, s + p = 1 + (s0 + p0 - 1) e^{-Dt}
-    is conserved by the scheme to round-off.
+    ``yield_factor`` is a break row). With Y = 1 the balances give
+    s + p = 1 + (s0 + p0 - 1) e^{-Dt}. The scheme keeps s + p = 1 to round-off when the
+    start has it. From any other start backward Euler gives
+    1 + (s0 + p0 - 1)/(1 + D dt)^i after i steps, which is first order in dt.
 
     Parameters
     ----------
