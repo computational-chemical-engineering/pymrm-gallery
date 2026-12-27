@@ -50,8 +50,8 @@ validation:
   - "WHAT THE THERMOMETRY ROWS CANNOT DO, stated on the page: they only make an ASSUMED error source coarser, so no row of that shape can reveal an OMITTED source. The narrow budget carries E1 and E2 only and gives 0.77 %, 20.4 sigma; adding E3 gives 17.9 sigma, a 1 % weighing/timing error 9.4 sigma, dropping the sqrt(5) averaging instead 8.0 sigma, and all of them together 6.5 sigma. All of it is reading error; repeat runs at one head scatter by up to 5.7 %"
 
 adds: >
-  Graetz wrote that expressing the amplitudes p_i in closed form "requires an
-  exhaustive investigation of the function V(r,beta,R), which is probably not
+  Graetz wrote that expressing the amplitudes p_i in closed form "requires a
+  thorough investigation of the function V(r,beta,R), which is probably not
   simple", and determined them experimentally instead, fitting p_1, p_2 and k/c
   to three runs of copper sulfate at three pressure heads. This page computes
   them by an eigenfunction projection: p_1 = 0.819050, p_2 = 0.097527, and the

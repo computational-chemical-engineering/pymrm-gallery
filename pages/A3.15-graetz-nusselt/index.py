@@ -34,9 +34,10 @@
 # fit. The three runs then give conductivities that differ by 15.6 % between the
 # lowest and the highest flow, and his mean for water falls by 21.6 %. **So the
 # apparatus did not behave as the model says, and the fitted constants hid it.** A
-# warm water layer on the outside of the tube, which Graetz saw, would bring his
-# water runs at different flows into line but not his alcohol runs, and it would
-# put water 15 % above his value: a candidate, not a diagnosis.
+# warm water layer on the outside of the tube, which Graetz saw, would, with its
+# resistance fitted to the same three runs, bring his water runs at different flows
+# into line but not his alcohol runs, and it would put water 15 % above his value: a
+# candidate, not a diagnosis.
 #
 # Leo Graetz did not set out to found a branch of convective heat transfer. He was
 # trying to measure the thermal conductivity of liquids, and the problem now named
@@ -44,7 +45,7 @@
 # own instrument.
 #
 # The calculation stopped one step short. He obtained the eigenvalues, and then
-# wrote that the *amplitudes* multiplying them would need "an exhaustive
+# wrote that the *amplitudes* multiplying them would need "a thorough
 # investigation of the function $V(r,\beta,R)$, which is probably not simple",
 # so for physical purposes he determined them **experimentally, as constants of the
 # apparatus**.
@@ -147,9 +148,8 @@ def solve2d(**kw):
 #
 # Two things make this worth a page rather than a footnote:
 #
-# 1. It is the ancestor of every entrance-length correlation in heat and mass
-#    transfer, and the asymptotic Nusselt number of a tube at constant wall
-#    temperature is the first eigenvalue of this problem squared and halved.
+# 1. The asymptotic Nusselt number of a tube at constant wall temperature is the
+#    first eigenvalue of this problem squared and halved.
 # 2. **The paper contains measurements** (six liquids, three pressure heads), and
 #    it contains a calibration step whose weakness is invisible from inside the
 #    paper and obvious from outside it.
@@ -206,7 +206,7 @@ def solve2d(**kw):
 #
 # *(Therein the $p_i$ are constants which, besides on the $\mu_i$, depend only on
 # $R$. It would of course be of essential advantage if the $p_i$ could be expressed
-# definitely through $R$ and $\mu_i$. However, that requires an exhaustive
+# definitely through $R$ and $\mu_i$. However, that requires a thorough
 # investigation of the function $V(r,\beta,R)$, which is probably not simple, but
 # which as an extension of the Bessel function may perhaps possess independent
 # mathematical interest. For physical purposes, on the other hand, the $p_i$ can
@@ -2064,15 +2064,23 @@ print(f"\nNewton iterations over the {len(_nits)} van Leer solves on this page: 
 # transfer problem: a wall-coated monolith channel, a membrane tube, a
 # diffusion-limited wall reaction. The switches are the ones you will want: `nu_r`
 # for the geometry (1 a tube, 0 a slab; the cross-section means follow it), `plug`
-# for the velocity profile, `inv_pe2` for axial dispersion, `inv_bi` for the wall
+# for the velocity profile, `inv_pe2` for axial conduction (for mass: axial diffusion with
+# the same coefficient as the radial one), `inv_bi` for the wall
 # and `limiter` for the face values. `inv_bi` is $k/(hR)$ for a film outside the
 # wall or $\mathcal{D}/(k_w R)$ for a first-order wall reaction. `nusselt`
 # subtracts the wall value, so it stays the liquid-side number in both cases. Its
 # length is $2R$; for a slab, multiply by 2 to get the number on the hydraulic
 # diameter. The $x$ of the solver is $a^{2}z/(uR^{2})$ and its $\mathrm{Pe}$ is
 # $uR/a^{2}$, with $u$ the centre velocity: $2\alpha$ in a tube, $\tfrac{3}{2}\alpha$
-# in a slab and $\alpha$ in plug flow, where $\alpha$ is the mean velocity. §8j runs
-# both cases against a closed form.
+# in a slab and $\alpha$ in plug flow, where $\alpha$ is the mean velocity. §8j
+# compares the wall resistance with a closed form and the slab with a balance over
+# its own cross-section.
+#
+# **With `inv_pe2` the feed value stays imposed at $x = 0$**, so the heat conducted
+# back into the feed is left out. When the feed line itself is not cooled, the outlet
+# temperature then comes out too high, and at low $\mathrm{Pe}$ the correction can
+# have the wrong sign. Do not put a Taylor dispersion coefficient in it: the resolved
+# velocity profile already gives that spreading.
 #
 # **Solve the limited convection by Newton with `ConvFluxTVD`.** A pure
 # convection-radial-diffusion problem has no physical axial diffusion, so
@@ -2092,30 +2100,35 @@ print(f"\nNewton iterations over the {len(_nits)} van Leer solves on this page: 
 # implementation cell does.
 #
 # **Read the amplitude table before lumping.** A "Nusselt number for a tube" of
-# $\mu_1^2/2$ is the $x\to\infty$ limit and it is wrong by an order of magnitude
-# in the entrance. The printed $p_i$ and $\mu_i$ above are all you need for the
-# answer at any $x$ downstream of the entrance.
+# $\mu_1^2/2$ is the $x\to\infty$ limit. The local value in the entrance is higher,
+# and near the inlet the ratio grows as $x^{-1/3}$. For a uniform feed in a tube with
+# its wall at a fixed temperature, the printed $p_i$ and $\mu_i$ above give the
+# cup-mean temperature downstream of the entrance; the closer to the inlet, the more
+# of them it takes.
 #
-# **Quote the error of the larger axis, not the agreement number.** On a 2-D grid
-# the errors of the two axes can carry opposite signs, and the single number at one
-# grid can be far smaller than either (§3b). Measure each axis on its own ladder.
+# **Quote the errors of both axes, not the agreement number.** On a 2-D grid they can
+# have opposite signs, and then the number at one grid is far smaller than either
+# (§3b). With equal signs they add. Measure each axis on its own ladder and quote the
+# sum of the two magnitudes.
 #
 # **What to take from the calibration.** A fit with as many constants as
-# observations reproduces those observations exactly and tells you nothing, and
-# this is not a historical curiosity: it is `A2.3`'s lesson in another form and
-# the most common defect this repository finds. The test Graetz proposed for
-# himself was the right one, *"so mussten sich für die anderen Flüssigkeiten mit
-# diesen Constanten übereinstimmende Werthe von k ergeben"* (*then the other
-# liquids must yield agreeing values of k with these constants*): the fit is
-# tested out of sample or not at all. What this page adds is a route that needs no
-# fit, and §8h runs his test with it, on every liquid he measured at more than one
-# pressure head. With his fitted constants it passes, as he says. With the
-# computed ones it fails on all three liquids that span three heads, always with
-# the highest value at the lowest head. That rests on the few runs at that head,
-# most of them never fitted.
+# observations can reproduce those observations exactly, so that agreement says
+# nothing about the model. Graetz went further and tested his constants on runs that
+# he had not fitted: *"so mussten sich für die anderen Flüssigkeiten mit diesen
+# Constanten übereinstimmende Werthe von k ergeben, ob man nun die oberste, mittelste
+# oder unterste Druckhöhe benutzte"* (*then the other liquids had to yield agreeing
+# values of k with these constants, whether one used the highest, the middle or the
+# lowest pressure head*, p. 89). His constants pass, as he says. That is not enough:
+# the other runs come from the same apparatus at the same heads, and constants that
+# absorb a departure from the model in the fitted runs can absorb it in the others
+# too. What shows it here is a route that needs no fit: §8h runs his test with the
+# computed constants on every liquid he measured at more than one pressure head, and
+# it fails on all three liquids that span three heads, always with the highest value
+# at the lowest head. That rests on the few runs at that head, most of them never
+# fitted.
 #
-# **Related pages.** [`A2.3`](../A2.3-taylor-aris-dispersion/) is the gallery's
-# other `S6` page and the other half of this physics: Graetz resolves the radial
+# **Related pages.** [`A2.3`](../A2.3-taylor-aris-dispersion/) is the
+# other half of this physics: Graetz resolves the radial
 # profile, Taylor–Aris asks when you may stop resolving it.
 # [`I1.3`](../I1.3-heck-wei-katzer-monolith/) solves the same Graetz operator with
 # a reacting wall. `A2.1`, `A3.4`.

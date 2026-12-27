@@ -71,7 +71,8 @@ class GraetzTube:
         0 a slab (``R`` its half-width). The divergence and the weights of the
         two cross-section means follow it.
     inv_pe2 : float, optional
-        ``1/Pe^2``, the axial conduction term; 0 is Graetz's equation.
+        ``1/Pe^2``, the axial conduction term; 0 is Graetz's equation. The inlet stays at
+        ``theta = 1``, so conduction back into the feed is left out.
     inv_bi : float, optional
         ``1/Bi``, the wall resistance over the liquid's: ``k/(h R)`` for an
         outside film, ``D/(k_w R)`` for a first-order wall reaction; 0 puts the
@@ -351,16 +352,17 @@ def eigen(n_modes=10, hi=40.0, weight=lambda s: 1.0 - s * s):
     Parameters
     ----------
     n_modes : int, optional
-        Number of eigenvalues returned.
+        Largest number of eigenvalues returned.
     hi : float, optional
-        Upper end of the scan; the roots are about 4 apart.
+        Upper end of the scan; the roots are about 4 apart, so the default holds 10.
+        Roots above ``hi`` are left out without a warning: raise it for more modes.
     weight : callable, optional
         ``w(s)``.
 
     Returns
     -------
     numpy.ndarray
-        The first ``n_modes`` eigenvalues ``mu_i``.
+        The first eigenvalues ``mu_i``: at most ``n_modes``, and only those below ``hi``.
     """
     grid = np.linspace(0.5, hi, 300)        # spacing at most 0.24; roots ~4 apart
     val = np.array([V_end(m, rtol=1e-9, weight=weight) for m in grid])
