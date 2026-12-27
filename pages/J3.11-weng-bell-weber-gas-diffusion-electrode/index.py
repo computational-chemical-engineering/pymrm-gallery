@@ -57,7 +57,8 @@
 # its bulk value, on average. In the model the turn follows that supply also when the electrolyte is 0.25 or 1.0 M KHCO3
 # and not the 0.5 M of the paper, a change that played no part in the adjustment. It does not keep up with a supply that is
 # raised through the electrolyte-side coefficient: with twice the coefficient, which is a four times higher flow rate in this
-# model, the turn comes at 0.73 times the supply (0.73 also with gas in the pores), and not at 0.89 (0.86).
+# model, the total current at the turn is 0.73 times the supply (0.73 also with gas in the pores); with the fitted
+# coefficient it is 0.89 (0.86) times.
 #
 # **How to read this.** Fig. 9 of the paper shows the change of the CO current when the catalyst loading is halved. *Flooded*
 # means that liquid fills all pores of the catalyst layer; *wetted* means that a 10 nm liquid film covers the pore walls and gas
@@ -512,7 +513,7 @@ At that potential bicarbonate is at <<hco3_0_f:.0f>> / <<hco3_0_w:.0f>> % of its
 When the coefficient is halved or doubled, the turn moves with the supply, though not in proportion, and with Eq. 34, at a supply of <<supply34:.1f>> mA/cm2, the curve turns close to the supply again. With the reaction off, and all else as above, it turns at <<off_r_f:.2f>> / <<off_r_w:.2f>> times the supply.
 
 **Another electrolyte.** The coefficient was fitted to the figures; the concentration of the bicarbonate was not. With 0.25 and 1.0 M KHCO3 in place of 0.5 M, and nothing else changed, the curve turns at <<turn_c025_f:.2f>> / <<turn_c025_w:.2f>>
-and <<turn_c100_f:.2f>> / <<turn_c100_w:.2f>> times the supply of that electrolyte. So in the model the current at the turn follows the bicarbonate supply nearly in proportion. In the flooded layer the ratio to the supply falls slowly, as it does when the coefficient is raised. This is not compared with a measurement.
+and <<turn_c100_f:.2f>> / <<turn_c100_w:.2f>> times the supply of that electrolyte. So in the model the current at the turn follows the bicarbonate supply nearly in proportion. In the flooded layer the ratio to the supply falls slowly; it falls faster when the coefficient is raised. This is not compared with a measurement.
 
 With the buffer off ($k_2=k_4=0$) the pH rises from the start, there is no steep climb, and there is no turn (<<depth_buffer_f:.0f>> / <<depth_buffer_w:.0f>> points). So in this model the turn needs both the pH term and the buffer.
 
@@ -1117,7 +1118,7 @@ print(f"(here {time.time() - T_START:.0f} s in all, {RUNS.sweeps} sweeps, {RUNS.
 #   is that of the flooded layer with 4 mg/cm², printed in *Validation*; use 160 cells when that matters. The flow rate enters through its square root, which was compared with Fig. 11 only.
 # - **Look for the cause with switches.** `reaction`, `buffer`, `ph_co` and `ph_h2` are factors; 0, 0.5 and 1 were tried for each. Change one cause at a time, and compare at the same potential.
 #   The pH is one cause with two factors: set `ph_co` and `ph_h2` to 0 together, as in the runs that this page calls *pH held (both reactions)*. With `ph_h2=0` alone the turn of
-#   the wetted layer becomes deeper, not shallower (the depths with one factor at 0 are printed above).
+#   the wetted layer becomes deeper, and that of the flooded layer disappears (the depths with one factor at 0 are printed above).
 # - **Stop a curve with a held pH early.** Its K$^+$ concentration grows without the brake of the pH term, to the values printed above at SHE -1.6 V and more beyond it, where a dilute-solution model says nothing. All held curves of this page solve to SHE -1.75 V.
 # - **A flat electrode.** `Planar(Params(c_salt=..., delta=...))`. Tried for 0.1 M KHCO3 with 60 to 160 µm and 0.5 M with 60 to 170 µm.
 # - **Related pages:** `J3.1` (Tafel kinetics), `J3.4` (a porous electrode with an electrolyte), `J3.6` (transport with a coupled potential in a fuel cell), `B1.1` (diffusion with reaction in a pellet).
