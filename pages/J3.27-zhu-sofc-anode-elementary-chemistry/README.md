@@ -33,7 +33,7 @@ Zhu, Kee, Janardhanan, Deutschmann and Goodwin (2005) model an anode-supported s
 - 2026-12-23: said that Fig. 4 excludes the refit with lower diffusivities. Only its computed curves do; the measured ones agree with neither set of diffusivities and lie closer to the lower ones at `9` of the 12 points compared.
 - 2026-12-27: said that `limit_anode` gives the equilibrium case for a feed with carbon. It does so only for a gas that is already at equilibrium; `LimitChannel` brings the gas there first.
 - 2026-12-27: said without naming the voltage that the excess is small in a very short channel. That holds at 0.5 V; at 0.8 V the excess near the inlet is almost the largest.
-- 2026-12-27: said that a feed needs some H₂ or CO because the cold start fails on CH₄ and steam alone. A little H₂ or CO is not enough, and after one solve on the paper's feed CH₄ and steam alone can be solved.
+- 2026-12-27: said that a feed needs some H₂ or CO because the cold start fails on CH₄ and steam alone. A little H₂ or CO is not always enough, and after one solve on the paper's feed CH₄ and steam alone can be solved.
 - 2026-12-27: named page `D3.1` as an example of dusty-gas transport. Its pellet uses one effective diffusivity per species.
 
 ## Files

@@ -1333,11 +1333,12 @@ assert 0 < B["c10_low"] and B["c10_high"] < 0.054          # "at most" holds aft
 # %% [markdown]
 # ## Reuse
 #
-# - **Another feed, voltage or length:** set `model.FEED` (five fractions that add up to 1, in the order H₂, CH₄, H₂O,
-#   CO₂, CO), then `stream = FuelStream(cell)`, `anode = AnodeFV(cell, SurfaceMechanism(), n)` and
-#   `KineticChannel(anode, stream, e_cell, length)`. The first solve of an anode can fail on a gas with little H₂ and
-#   CO, such as CH₄ and steam alone. Then first call `anode.solve([0.66, 0.12, 0, 0, 0.22], e_cell=e_cell)`, the
-#   paper's feed, on the same object (line 4 below).
+# - **Another feed, voltage or length:** set `model.FEED` to a NumPy array (five fractions that add up to 1, in the
+#   order H₂, CH₄, H₂O, CO₂, CO), then `stream = FuelStream(cell)`, `anode = AnodeFV(cell, SurfaceMechanism(), n)` and
+#   `KineticChannel(anode, stream, e_cell, length)`. The first solve of an anode can fail, for example at 0.5 V on CH₄
+#   and steam alone or on 10 % H₂ in steam. Then first call `anode.solve([0.66, 0.12, 0, 0, 0.22], e_cell=e_cell)`,
+#   the paper's feed, on the same object (line 4 below). If it still fails, the voltage may be above the open-circuit
+#   voltage of the gas, as for 10 % H₂ in steam at 0.8 V.
 #   Before comparing two reforming models, compute the share of the fuel charge that each uses. When both use above
 #   about 95 %, the total current cannot tell them apart by more than about 5 %; compare a shorter channel or a higher
 #   flow, and measure the methane along the channel as well as the current. With the paper's feed, which
@@ -1347,22 +1348,27 @@ assert 0 < B["c10_low"] and B["c10_high"] < 0.054          # "at most" holds aft
 #   page at 0.5 V) has its largest excess at the inlet. Look at the ratio along the whole channel.
 # - **Another mechanism:** `SurfaceMechanism` is written for the 13 surface species of Table I and leaves out steps 3 and 4
 #   (the O₂ steps) by number. Another table needs its own `SURFACE`, `REACTIONS`, `LOOPS`, `table_equilibrium` and
-#   site density `GAMMA`, that exclusion changed and the array size 13 replaced. Only the CO coverage can change an
+#   site density `GAMMA` (set it before building `Cell`, which uses it too), that exclusion changed and the array size
+#   13 replaced. Only the CO coverage can change an
 #   activation energy. Check the loops and the implied equilibrium constants against
 #   thermochemistry first: a table has its own equilibrium.
 # - **Dusty gas in another layer:** `Cell.flux` returns fluxes and exact derivatives for five species; page `A4.3` has the
 #   same transport in a catalyst pellet with one first-order reaction. Page `D3.1`, the reformer tube, uses one
 #   effective diffusivity per species instead.
 # - **The limiting cases:** `LimitChannel` gives the equilibrium case without a boundary-value problem, for a feed with
-#   carbon; it brings the channel gas to equilibrium first. `limit_anode` does not. For one gas, call it with
-#   `equilibrate(ELEMENTS @ gas, cell.thermo.ln_k())[0]`: a gas that is not at equilibrium gives a wrong current and no
-#   error (line 3 below). The `"none"` mode of both needs H₂ in the feed; `"shift"` needs CH₄, also CO or CO₂, and also
+#   carbon; it brings the channel gas to equilibrium first. `limit_anode` does not: a gas that is not at
+#   equilibrium gives a wrong current and no error (line 3 below). In the mode `"equilibrium"`, call it with
+#   `equilibrate(ELEMENTS @ gas, cell.thermo.ln_k())[0]`. That is the current after the channel gas itself has reached
+#   equilibrium. When the channel gas stays as it is, as in a small cell with a high flow, use
+#   `AnodeFV(cell, GlobalReactions(cell.thermo.ln_k()), 40).solve(gas, e_cell=e_cell)`; for the gas of line 3 its
+#   current is lower. The `"none"` mode of both needs H₂ in the feed; `"shift"` needs CH₄, also CO or CO₂, and also
 #   H₂ (or CO with steam, which make it). `LimitChannel` raises an error for other feeds.
+#   It also stops when the fuel of the mode is used up well before the exit; take a shorter channel.
 # - Related: `J3.1` (Butler-Volmer kinetics), `J3.6` (membrane fuel cell), `A4.5` (diffusivities), `D3.8`
 #   (thermochemistry).
 
 # %%
-# The advice above, run once.
+# Parts of the advice above, run once.
 used = scaled["stream"].utilisation(scaled["run"].charge(5.0))
 print(f"1. feed at 60 cm/s: the kinetic run uses {used:.3f} of the charge in 5 cm; equilibrium delivers "
       f"{scaled['limit'].charge(5.0) / scaled['run'].charge(5.0):.3f} times its current there")
@@ -1378,6 +1384,8 @@ as_given, balanced = (float(M.limit_anode(cell, gas, 0.5, "equilibrium")[0][0])
                       for gas in (steam_rich, M.equilibrate(M.ELEMENTS @ steam_rich, LN_K)[0]))
 print(f"3. limit_anode in the mode equilibrium, steam-rich feed, 0.5 V: {balanced:.2f} A/cm2 with the gas brought to "
       f"equilibrium first, {as_given:.2f} (wrong) with the gas as it is")
+held = M.AnodeFV(cell, M.GlobalReactions(LN_K), 40).solve(steam_rich, e_cell=0.5)["i"]
+print(f"   equilibrium in the anode only, the channel gas held as it is: {held:.2f} A/cm2")
 bare = [0.0, 0.25, 0.75, 0.0, 0.0]
 anode = M.AnodeFV(cell, M.SurfaceMechanism(), 20)
 try:
