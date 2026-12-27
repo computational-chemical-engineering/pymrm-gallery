@@ -1,0 +1,36 @@
+dataset_id: check-values
+title: "Independent check values for the page's functions (conductivity, cell voltage, channel outlets, batch times, floors, open channel, scores)"
+status: complete
+source:
+  authors:
+  - Ortiz, J. M.
+  - Sotoca, J. A.
+  - Expósito, E.
+  - Gallud, F.
+  - García-García, V.
+  - Montiel, V.
+  - Aldaz, A.
+  year: 2005
+  title: 'Brackish water desalination by electrodialysis: batch recirculation operation modeling'
+  container: Journal of Membrane Science 252, 65-75
+  doi: 10.1016/j.memsci.2004.11.021
+  access: >
+    The equations are those of the paper: Eqs. 1 to 9 and 13 (pp. 67-69), Eqs. 18 to 21 (p. 69), Table 1 (p. 70) and
+    Eq. 25 (p. 72). The plug-flow channel, the floor and the open channel are the page's own. The values are computed
+    from these equations by a second route, not read from the paper.
+  licence: "computed values (no text, figure or page image reproduced)"
+acquisition:
+  method: computed by a second route, not by the page
+  resolution: "12 significant digits; each row's rtol is the agreement the page must reach"
+  operator: "Claude Opus 5.6 (assisted): the plan agent's script h114_check_values.py (numpy and scipy: brentq, DOP853 and BDF, Gauss-Legendre quadrature, Chebyshev collocation; no pymrm, no page code), 2026-12-26"
+  date: 2026-12-26
+  estimated_error: "none beyond floating point for the closed-form and root rows; the rows at rtol 1e-4 to 1e-2 cover the page's extrapolation in the number of cells and its spline over 26 concentrations"
+conditions: >
+  Start rows: 34.22 mM in both tanks, 80 V, 0.75 m3/h. Run rows: the four runs with the digitised starting waters.
+  End rows: 5.64 mM in the diluate and 119.96 mM in the concentrate. Conductivity at infinite dilution 0.01137 S m2/mol,
+  Debye-Hueckel activity coefficients and an electrode voltage of 1.5 V, subtracted (CHOSEN).
+notes: "77 rows; the script's output, unchanged. The rows for the conductivity, the cell voltage, the mean removal and the floor use the same formula as the page and guard the transcription only."
+columns:
+  - {name: name, unit: "-", description: "quantity; units as in the row name"}
+  - {name: value, unit: "-", description: "value computed by the second route"}
+  - {name: rtol, unit: "-", description: "relative tolerance the page must meet"}

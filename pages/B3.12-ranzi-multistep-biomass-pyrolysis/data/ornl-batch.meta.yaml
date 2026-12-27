@@ -1,0 +1,37 @@
+dataset_id: ornl-batch
+title: 'The report''s batch run with its Table 9: feed, conditions and printed yields'
+status: complete
+provenance_tier:
+  tier: 2
+  note: Printed table, transcribed.
+source:
+  authors:
+  - Wiggins, G. M.
+  - Parks II, J. E.
+  year: 2022
+  title: Using Chemical Reactor Models to Predict Fluidized Bed Pyrolysis Yields of Biomass Feedstocks
+  container: ORNL/TM-2021/2335, Oak Ridge National Laboratory
+  access: Public report, printed as "Approved for public release. Distribution is unlimited." No PDF and no page
+    image is stored in this repository.
+  licence: no licence printed; the report carries the notice "Approved for public release. Distribution is unlimited."
+    (facts extracted; no table layout or page image is reproduced)
+  reprints: Debiagi et al. (2018), A predictive model of biochar formation and characterization, J. Anal. Appl.
+    Pyrolysis 134, 326-335; its Table 1 (p. 329) agrees with Table 9 of the report in all 32 rows
+acquisition:
+  method: table
+  table: Table 15, p. 26 (Residues, Cycle 1, estimated), and text of p. 30
+  operator: plan agent (Claude Opus 5.6, assisted), checked row by row on the page image by the builder
+  estimated_error: none beyond transcription; element balances test the table
+  date: '2026-12-24'
+columns:
+- name: quantity
+  unit: '-'
+  description: feed species, condition or product group
+- name: value
+  unit: see unit
+  description: printed value
+- name: unit
+  unit: '-'
+  description: unit
+redistribution_basis: Numerical values are facts, not protected by copyright (Feist, 1991); extraction for scientific
+  research is covered by Art. 15n Auteurswet (DSM Art. 3). No figure, page image or table layout is reproduced.

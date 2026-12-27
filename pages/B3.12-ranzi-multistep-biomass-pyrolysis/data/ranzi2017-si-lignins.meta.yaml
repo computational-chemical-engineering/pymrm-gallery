@@ -1,0 +1,42 @@
+dataset_id: ranzi2017-si-lignins
+title: Reference lignins of the six samples of Fig. 10
+status: complete
+provenance_tier:
+  tier: 3
+  note: Supplementary material, transcribed.
+source:
+  authors:
+  - Ranzi, E.
+  - Debiagi, P. E. A.
+  - Frassoldati, A.
+  year: 2017
+  title: Note I, Supporting Information
+  container: ACS Sustainable Chemistry & Engineering 5(4), 2867-2881
+  doi: 10.1021/acssuschemeng.6b03096
+  access: Article PDF held outside the repository, lawful access. No PDF and no page image is stored in this repository.
+  licence: CC BY-NC 4.0, as the publisher's Figshare record of the Supporting Information states (facts extracted; no figure, table layout or page image is reproduced)
+acquisition:
+  method: supplementary
+  table: Table S1, p. S4
+  operator: plan agent (Claude Opus 5.6, assisted), checked row by row on the page image by the builder
+  estimated_error: none beyond transcription
+  date: '2026-12-24'
+notes: That the lines of Fig. 10 use these compositions is a choice of this page; the caption does not say it.
+columns:
+- name: panel
+  unit: '-'
+  description: panel of Fig. 10
+- name: sample
+  unit: '-'
+  description: name
+- name: LIGH
+  unit: wt %
+  description: hydrogen-rich lignin
+- name: LIGO
+  unit: wt %
+  description: oxygen-rich lignin
+- name: LIGC
+  unit: wt %
+  description: carbon-rich lignin
+redistribution_basis: Numerical values are facts, not protected by copyright (Feist, 1991); extraction for scientific
+  research is covered by Art. 15n Auteurswet (DSM Art. 3). No figure, page image or table layout is reproduced.

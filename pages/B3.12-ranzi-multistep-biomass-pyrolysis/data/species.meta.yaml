@@ -1,0 +1,43 @@
+dataset_id: species
+title: Formulas of the species and lumped species
+status: complete
+provenance_tier:
+  tier: 2
+  note: Printed table, transcribed.
+source:
+  authors:
+  - Ranzi, E.
+  - Debiagi, P. E. A.
+  - Frassoldati, A.
+  year: 2017
+  title: Note I, Supporting Information
+  container: ACS Sustainable Chemistry & Engineering 5(4), 2867-2881
+  doi: 10.1021/acssuschemeng.6b03096
+  access: Article PDF held outside the repository, lawful access. No PDF and no page image is stored in this repository.
+  licence: CC BY-NC 4.0, as the publisher's Figshare record of the Supporting Information states (facts extracted; no figure, table layout or page image is reproduced)
+  also: Table 10 of ORNL/TM-2021/2335; p. 2874 of Note I
+acquisition:
+  method: table
+  table: Fig. S4 (p. S5); ORNL Table 10, pp. 14-15
+  operator: plan agent (Claude Opus 5.6, assisted), checked row by row on the page image by the builder
+  estimated_error: none beyond transcription; element balances test the table
+  date: '2026-12-24'
+columns:
+- name: species
+  unit: '-'
+  description: name used on the page
+- name: formula
+  unit: '-'
+  description: C, H, O
+- name: phase
+  unit: '-'
+  description: solid, trapped, gas or liquid; as in ORNL Table 10, and for the species that it lacks by the same
+    rule
+- name: description
+  unit: '-'
+  description: what it stands for
+- name: formula_from
+  unit: '-'
+  description: where the formula is printed, or the name it follows from
+redistribution_basis: Numerical values are facts, not protected by copyright (Feist, 1991); extraction for scientific
+  research is covered by Art. 15n Auteurswet (DSM Art. 3). No figure, page image or table layout is reproduced.

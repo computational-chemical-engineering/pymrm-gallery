@@ -1,0 +1,45 @@
+dataset_id: check-values
+title: Independent check values for the page's functions (groups, rates, light-off folds, linear limit, cells in series,
+  the channel, readings of the figure curves)
+status: complete
+source:
+  authors:
+  - Kumar, P.
+  - Makki, I.
+  - Kerns, J.
+  - Grigoriadis, K.
+  - Franchek, M.
+  - Balakotaiah, V.
+  year: 2012
+  title: A low-dimensional model for describing the oxygen storage capacity and transient behavior of a three-way catalytic
+    converter
+  container: Chemical Engineering Science 73, 373-387
+  doi: 10.1016/j.ces.2011.12.001
+  access: 'The equations are those of the paper: Eqs. 1 to 18 (pp. 375 to 377), Table 2 (p. 374), Table 3 (p. 375), Table
+    4 (p. 378), Table 5 (p. 379). The channel is the page''s own extension. The values are computed from these equations
+    by a second route, not read from the paper; the rows fig*, fitness* and u_from* are read from the digitised curves.'
+  licence: computed values (no text, figure or page image reproduced)
+acquisition:
+  method: computed by a second route, not by the page
+  resolution: 12 significant digits; each row's rtol is the agreement the page must reach
+  operator: 'Claude Opus 5.6 (assisted): the plan agent''s script i124_check_values.py (numpy, scipy and numba: roots of
+    the steady balances in logarithms, implicit Radau for cells in series, the channel along the characteristics with the
+    trapezoidal rule in z and SDIRK2 in time and Richardson extrapolation; no pymrm, no page code), 2026-12-26'
+  date: '2026-12-26'
+  estimated_error: none beyond floating point for the closed forms; 1e-7 for the cells in series; the channel rows carry
+    their extrapolation error in rtol
+conditions: 'Condition T (CHOSEN): 800 K held, 1.2 m/s, fresh catalyst, store full or half full, gas and washcoat empty,
+  feed 0.0206 reductant and 0.0034 oxidant from t = 0. Case S (CHOSEN): 1000 s of lean gas (0.0068, 0.0141) at 745 K, then
+  the same rich gas, both heat balances. Light-off: 1.5 % reductant, 0.75 % oxidant, 1 and 10 m/s.'
+notes: 94 rows; the script's output, unchanged. Rows for groups, rates and transfer coefficients guard the transcription
+  only.
+columns:
+- name: name
+  unit: '-'
+  description: quantity; units as in the row name (temperatures in K, times in s)
+- name: value
+  unit: '-'
+  description: value computed by the second route
+- name: rtol
+  unit: '-'
+  description: relative tolerance the page must meet

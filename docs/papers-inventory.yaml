@@ -6959,3 +6959,138 @@
     - {case: J1.21, role: "isotherms and binary data", status: published}
   notes: >-
     The PDF is in the Zotero storage only; it has not been copied to ~/papers/pymrm-gallery.
+
+- file: Ortiz2005-brackish-water-electrodialysis-batch-recirculation-JMembrSci252-65.pdf
+  old_names: ["Ortiz - 2005 - Brackish water desalination by electrodialysis batch recirculation operation mod.pdf"]
+  kind: paper
+  identity: >-
+    Ortiz, J. M. et al., "Brackish water desalination by electrodialysis: batch recirculation operation modeling", J. Membr. Sci. 252 (2005)
+  doi: "10.1016/j.memsci.2004.11.021"
+  verified_by: >-
+    page images read, 2026-12-26
+  native_ppi: null
+  pages: 11
+  text_layer: >-
+    not relied on; every number read on page images
+  supports:
+    - {case: H1.14, role: "origin", status: published}
+  notes: >-
+    Journal page = PDF page + 64.
+    The PDF is in the Zotero storage only; it has not been copied to ~/papers/pymrm-gallery.
+
+- file: Kumar2012-low-dimensional-model-oxygen-storage-three-way-converter-CES73-373.pdf
+  old_names: ["Kumar - 2012 - A low-dimensional model for describing the oxygen storage capacity and transient.pdf"]
+  kind: paper
+  identity: >-
+    Kumar, P., Makki, I., Kerns, J., Grigoriadis, K., Franchek, M. & Balakotaiah, V., Chem. Eng. Sci. 73, 373-387 (2012)
+  doi: "10.1016/j.ces.2011.12.001"
+  verified_by: >-
+    page images read, 2026-12-26
+  native_ppi: null
+  pages: 15
+  text_layer: >-
+    not relied on; every number read on page images
+  supports:
+    - {case: I1.24, role: "origin", status: published}
+  notes: >-
+    Journal page = PDF page + 372. All figure curves except Fig. 12 are vector paths.
+    The PDF is in the Zotero storage only; it has not been copied to ~/papers/pymrm-gallery.
+
+- file: Ranzi2017-mathematical-modeling-fast-biomass-pyrolysis-bio-oil-Note-I-ACSSustainChemEng5-2867.pdf
+  old_names: ["Ranzi - 2017 - Mathematical Modeling of Fast Biomass Pyrolysis and Bio-Oil Formation. Note I Ki.pdf"]
+  kind: paper
+  identity: >-
+    Ranzi, E., Debiagi, P. E. A. & Frassoldati, A., "Mathematical Modeling of Fast Biomass Pyrolysis and Bio-Oil Formation. Note I", ACS Sustainable Chem. Eng. 5, 2867-2881 (2017)
+  doi: "10.1021/acssuschemeng.6b03096"
+  verified_by: >-
+    page images read, 2026-12-26
+  native_ppi: null
+  pages: 15
+  text_layer: >-
+    not relied on; every number read on page images
+  supports:
+    - {case: B3.12, role: "origin", status: published}
+  notes: >-
+    Journal page = PDF page + 2866. Its supporting information is on disk in ~/papers/pymrm-gallery.
+    The PDF is in the Zotero storage only; it has not been copied to ~/papers/pymrm-gallery.
+
+- file: Ranzi2017-mathematical-modeling-fast-biomass-pyrolysis-bio-oil-Note-II-ACSSustainChemEng5-2882.pdf
+  old_names: ["Ranzi - 2017 - Mathematical Modeling of Fast Biomass Pyrolysis and Bio-Oil Formation. Note II S.pdf"]
+  kind: paper
+  identity: >-
+    Ranzi, E., Debiagi, P. E. A. & Frassoldati, A., companion article, Note II, ACS Sustainable Chem. Eng. 5, 2882 (2017)
+  doi: null
+  verified_by: >-
+    page images read, 2026-12-26
+  native_ppi: null
+  pages: 15
+  text_layer: >-
+    not relied on; every number read on page images
+  supports:
+    - {case: B3.12, role: "companion; Table S1 of its supporting information repeats the scheme", status: published}
+  notes: >-
+    The PDF is in the Zotero storage only; it has not been copied to ~/papers/pymrm-gallery.
+
+- file: Debiagi2018-predictive-model-biochar-formation-characterization-JAnalApplPyrolysis134-326.pdf
+  kind: paper
+  identity: >-
+    Debiagi et al., J. Anal. Appl. Pyrolysis 134, 326 (2018)
+  doi: null
+  verified_by: >-
+    page images read, 2026-12-26
+  native_ppi: null
+  pages: 10
+  text_layer: >-
+    not relied on; every number read on page images
+  supports:
+    - {case: B3.12, role: "later version of the scheme, printed complete", status: published}
+  notes: >-
+    On disk in ~/papers/pymrm-gallery.
+
+- file: ORNL-TM-2021-2335-chemical-reactor-models-fluidized-bed-pyrolysis-yields.pdf
+  kind: paper
+  identity: >-
+    Oak Ridge National Laboratory report ORNL/TM-2021/2335 (2021)
+  doi: null
+  verified_by: >-
+    page images read, 2026-12-26
+  native_ppi: null
+  pages: 61
+  text_layer: >-
+    not relied on; every number read on page images
+  supports:
+    - {case: B3.12, role: "Table 9 reprints the 2018 scheme", status: published}
+  notes: >-
+    On disk in ~/papers/pymrm-gallery.
+
+- file: Corbetta2014-pyrolysis-centimeter-scale-woody-biomass-particles-EnergyFuels28-3884-SI.pdf
+  kind: paper
+  identity: >-
+    Corbetta et al., Energy & Fuels 28, 3884 (2014), supporting information
+  doi: null
+  verified_by: >-
+    page images read, 2026-12-26
+  native_ppi: null
+  pages: 6
+  text_layer: >-
+    not relied on; every number read on page images
+  supports:
+    - {case: B3.12, role: "scheme of 2014", status: published}
+  notes: >-
+    On disk in ~/papers/pymrm-gallery.
+
+- file: Debiagi2015-extractives-multistep-kinetic-scheme-biomass-pyrolysis-EnergyFuels29-6544-SI.pdf
+  kind: paper
+  identity: >-
+    Debiagi et al., Energy & Fuels 29, 6544 (2015), supporting information
+  doi: null
+  verified_by: >-
+    page images read, 2026-12-26
+  native_ppi: null
+  pages: 8
+  text_layer: >-
+    not relied on; every number read on page images
+  supports:
+    - {case: B3.12, role: "scheme of 2015", status: published}
+  notes: >-
+    On disk in ~/papers/pymrm-gallery.

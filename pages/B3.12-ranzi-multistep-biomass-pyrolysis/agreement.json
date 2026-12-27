@@ -1,0 +1,1284 @@
+{
+  "page": "B3.12",
+  "format": 2,
+  "env": {
+    "pymrm": "3.4.1",
+    "numpy": "2.5.4",
+    "scipy": "1.18.1",
+    "openblas_coretype": "Haswell",
+    "threads": "1"
+  },
+  "metrics": {
+    "missing_pct_r2": {
+      "kind": "value",
+      "value": 4.767399979030598,
+      "rtol": 1e-06,
+      "unit": "%"
+    },
+    "missing_pct_r9": {
+      "kind": "value",
+      "value": 5.7602089089051205,
+      "rtol": 1e-06,
+      "unit": "%"
+    },
+    "missing_pct_r10": {
+      "kind": "value",
+      "value": 26.670648887030392,
+      "rtol": 1e-06,
+      "unit": "%"
+    },
+    "missing_pct_r14": {
+      "kind": "value",
+      "value": 3.9956181268946014,
+      "rtol": 1e-06,
+      "unit": "%"
+    },
+    "missing_pct_r17": {
+      "kind": "value",
+      "value": 25.958753776181123,
+      "rtol": 1e-06,
+      "unit": "%"
+    },
+    "r9_oxygen_excess": {
+      "kind": "value",
+      "value": 0.20000000000000018,
+      "rtol": 1e-06,
+      "unit": "mol/mol"
+    },
+    "lost_pine": {
+      "kind": "value",
+      "value": 4.6288829803711735,
+      "rtol": 0.005,
+      "unit": "kg/100 kg"
+    },
+    "lost_straw": {
+      "kind": "value",
+      "value": 3.4498325387474154,
+      "rtol": 0.005,
+      "unit": "kg/100 kg"
+    },
+    "gap_pine": {
+      "kind": "value",
+      "value": 3.8343001875719267,
+      "rtol": 0.005,
+      "unit": "kg/100 kg"
+    },
+    "gap_straw": {
+      "kind": "value",
+      "value": 3.360821518965963,
+      "rtol": 0.005,
+      "unit": "kg/100 kg"
+    },
+    "residue_pine": {
+      "kind": "value",
+      "value": 20.341808567293185,
+      "rtol": 0.005,
+      "unit": "kg/100 kg"
+    },
+    "residue_straw": {
+      "kind": "value",
+      "value": 20.830703672553554,
+      "rtol": 0.005,
+      "unit": "kg/100 kg"
+    },
+    "residue_printed_pine": {
+      "kind": "value",
+      "value": 16.50750837972126,
+      "rtol": 0.005,
+      "unit": "kg/100 kg"
+    },
+    "residue_printed_straw": {
+      "kind": "value",
+      "value": 17.46988215358759,
+      "rtol": 0.005,
+      "unit": "kg/100 kg"
+    },
+    "char_diff_pine": {
+      "kind": "value",
+      "value": 0.7418085672931838,
+      "rtol": 0.005,
+      "unit": "kg/100 kg"
+    },
+    "char_diff_straw": {
+      "kind": "value",
+      "value": 1.0307036725535532,
+      "rtol": 0.005,
+      "unit": "kg/100 kg"
+    },
+    "char_diff_printed_pine": {
+      "kind": "value",
+      "value": -3.092491620278743,
+      "rtol": 0.005,
+      "unit": "kg/100 kg"
+    },
+    "char_diff_printed_straw": {
+      "kind": "value",
+      "value": -2.33011784641241,
+      "rtol": 0.005,
+      "unit": "kg/100 kg"
+    },
+    "comp_C_pine": {
+      "kind": "value",
+      "value": 78.02320933726139,
+      "rtol": 0.002,
+      "unit": "% of the residue"
+    },
+    "comp_C_straw": {
+      "kind": "value",
+      "value": 72.79316902438418,
+      "rtol": 0.002,
+      "unit": "% of the residue"
+    },
+    "comp_H_pine": {
+      "kind": "value",
+      "value": 4.424151950755275,
+      "rtol": 0.002,
+      "unit": "% of the residue"
+    },
+    "comp_H_straw": {
+      "kind": "value",
+      "value": 5.015544544350023,
+      "rtol": 0.002,
+      "unit": "% of the residue"
+    },
+    "comp_O_pine": {
+      "kind": "value",
+      "value": 17.552638711983334,
+      "rtol": 0.002,
+      "unit": "% of the residue"
+    },
+    "comp_O_straw": {
+      "kind": "value",
+      "value": 22.1912864312658,
+      "rtol": 0.002,
+      "unit": "% of the residue"
+    },
+    "comp_printed_C_pine": {
+      "kind": "value",
+      "value": 73.22258422391951,
+      "rtol": 0.002,
+      "unit": "% of the residue"
+    },
+    "comp_printed_C_straw": {
+      "kind": "value",
+      "value": 67.81616583538138,
+      "rtol": 0.002,
+      "unit": "% of the residue"
+    },
+    "comp_printed_H_pine": {
+      "kind": "value",
+      "value": 5.147718046007093,
+      "rtol": 0.002,
+      "unit": "% of the residue"
+    },
+    "comp_printed_H_straw": {
+      "kind": "value",
+      "value": 5.72343175901183,
+      "rtol": 0.002,
+      "unit": "% of the residue"
+    },
+    "comp_printed_O_pine": {
+      "kind": "value",
+      "value": 21.629697730073406,
+      "rtol": 0.002,
+      "unit": "% of the residue"
+    },
+    "comp_printed_O_straw": {
+      "kind": "value",
+      "value": 26.4604024056068,
+      "rtol": 0.002,
+      "unit": "% of the residue"
+    },
+    "table2_total_pine": {
+      "kind": "value",
+      "value": 99.8,
+      "rtol": 1e-06,
+      "unit": "kg/100 kg"
+    },
+    "table2_total_straw": {
+      "kind": "value",
+      "value": 99.5,
+      "rtol": 1e-06,
+      "unit": "kg/100 kg"
+    },
+    "lost_p2876": {
+      "kind": "value",
+      "value": 4.6643272942714304,
+      "rtol": 0.002,
+      "unit": "kg/100 kg"
+    },
+    "lvg_k23_p2876": {
+      "kind": "value",
+      "value": 22.131909802416697,
+      "rtol": 0.002,
+      "unit": "kg/100 kg"
+    },
+    "phenol_p2876": {
+      "kind": "value",
+      "value": 1.6843888100246265,
+      "rtol": 0.005,
+      "unit": "kg/100 kg"
+    },
+    "fit_r2": {
+      "kind": "value",
+      "value": 0.49715292207017175,
+      "rtol": 0.01,
+      "unit": "mol/mol"
+    },
+    "fit_r2_lo": {
+      "kind": "value",
+      "value": 0.39778533649803305,
+      "rtol": 0.01,
+      "unit": "mol/mol"
+    },
+    "fit_r2_hi": {
+      "kind": "value",
+      "value": 0.5965205076423101,
+      "rtol": 0.01,
+      "unit": "mol/mol"
+    },
+    "fit_r2_k23": {
+      "kind": "value",
+      "value": 0.6549341566911813,
+      "rtol": 0.01,
+      "unit": "mol/mol"
+    },
+    "fit_r2_k23_lo": {
+      "kind": "value",
+      "value": 0.5298637013787324,
+      "rtol": 0.01,
+      "unit": "mol/mol"
+    },
+    "fit_r2_k23_hi": {
+      "kind": "value",
+      "value": 0.7800046120036299,
+      "rtol": 0.01,
+      "unit": "mol/mol"
+    },
+    "fit_error_needed": {
+      "kind": "value",
+      "value": 0.0025955860255203788,
+      "rtol": 0.02,
+      "unit": "-"
+    },
+    "fit_r10_R2": {
+      "kind": "value",
+      "value": 5.747296745437128,
+      "rtol": 0.005,
+      "unit": "mol/mol"
+    },
+    "fit_r17_R2": {
+      "kind": "value",
+      "value": 4.167809169453586,
+      "rtol": 0.01,
+      "unit": "mol/mol"
+    },
+    "R2_lost_pine": {
+      "kind": "value",
+      "value": 4.637488810533696,
+      "rtol": 0.001,
+      "unit": "kg/100 kg"
+    },
+    "R2_gap_pine": {
+      "kind": "value",
+      "value": 3.8429040924598894,
+      "rtol": 0.001,
+      "unit": "kg/100 kg"
+    },
+    "end_gap_lo": {
+      "kind": "value",
+      "value": 3.6345690387368315,
+      "rtol": 0.01,
+      "unit": "kg/100 kg"
+    },
+    "end_gap_hi": {
+      "kind": "value",
+      "value": 3.8343001875719267,
+      "rtol": 0.01,
+      "unit": "kg/100 kg"
+    },
+    "fig7_printed_max": {
+      "kind": "value",
+      "value": 0.019261831296419313,
+      "rtol": 0.02,
+      "unit": "-"
+    },
+    "fig8_printed_max": {
+      "kind": "value",
+      "value": 0.06017508685655143,
+      "rtol": 0.02,
+      "unit": "-"
+    },
+    "fig12_pine_printed_max": {
+      "kind": "value",
+      "value": 0.036697498373818443,
+      "rtol": 0.02,
+      "unit": "-"
+    },
+    "fig12_straw_printed_max": {
+      "kind": "value",
+      "value": 0.041424958404496476,
+      "rtol": 0.02,
+      "unit": "-"
+    },
+    "steep_printed_max": {
+      "kind": "value",
+      "value": 39.34763821984154,
+      "rtol": 0.02,
+      "unit": "\u00b0C"
+    },
+    "fit_r10": {
+      "kind": "value",
+      "value": 5.679001552232254,
+      "rtol": 0.01,
+      "unit": "mol/mol"
+    },
+    "fit_r10_lo": {
+      "kind": "value",
+      "value": 5.6141294325963695,
+      "rtol": 0.01,
+      "unit": "mol/mol"
+    },
+    "fit_r10_hi": {
+      "kind": "value",
+      "value": 5.743873671868142,
+      "rtol": 0.01,
+      "unit": "mol/mol"
+    },
+    "fit_r17": {
+      "kind": "value",
+      "value": 3.8831387709315597,
+      "rtol": 0.02,
+      "unit": "mol/mol"
+    },
+    "fit_r17_lo": {
+      "kind": "value",
+      "value": 3.1701654119251654,
+      "rtol": 0.02,
+      "unit": "mol/mol"
+    },
+    "fit_r17_hi": {
+      "kind": "value",
+      "value": 4.596112129937951,
+      "rtol": 0.02,
+      "unit": "mol/mol"
+    },
+    "fit_r9": {
+      "kind": "value",
+      "value": 1.001474460747763,
+      "rtol": 0.01,
+      "unit": "mol/mol"
+    },
+    "acrolein_pine": {
+      "kind": "value",
+      "value": 0.3461642005180105,
+      "rtol": 0.005,
+      "unit": "kg/100 kg"
+    },
+    "acrolein_straw": {
+      "kind": "value",
+      "value": 0.2176799420435328,
+      "rtol": 0.005,
+      "unit": "kg/100 kg"
+    },
+    "hmwl_pine": {
+      "kind": "value",
+      "value": 0.5873195797209183,
+      "rtol": 0.005,
+      "unit": "kg/100 kg"
+    },
+    "hmwl_straw": {
+      "kind": "value",
+      "value": 0.3693267295791056,
+      "rtol": 0.005,
+      "unit": "kg/100 kg"
+    },
+    "acrolein_coeff_lo": {
+      "kind": "value",
+      "value": 0.07222006193184984,
+      "rtol": 0.005,
+      "unit": "mol/mol"
+    },
+    "acrolein_coeff_hi": {
+      "kind": "value",
+      "value": 0.10110808670458975,
+      "rtol": 0.005,
+      "unit": "mol/mol"
+    },
+    "hmwl_coeff_lo": {
+      "kind": "value",
+      "value": 0.02369175935349096,
+      "rtol": 0.005,
+      "unit": "mol/mol"
+    },
+    "hmwl_coeff_hi": {
+      "kind": "value",
+      "value": 0.027668071287052363,
+      "rtol": 0.005,
+      "unit": "mol/mol"
+    },
+    "lvg_pine": {
+      "kind": "value",
+      "value": 18.108869878693998,
+      "rtol": 0.002,
+      "unit": "kg/100 kg"
+    },
+    "lvg_straw": {
+      "kind": "value",
+      "value": 16.198101833939713,
+      "rtol": 0.002,
+      "unit": "kg/100 kg"
+    },
+    "hmfu_pine": {
+      "kind": "value",
+      "value": 3.925248608442291,
+      "rtol": 0.002,
+      "unit": "kg/100 kg"
+    },
+    "hmfu_straw": {
+      "kind": "value",
+      "value": 3.5110736953212816,
+      "rtol": 0.002,
+      "unit": "kg/100 kg"
+    },
+    "lvg_k23_pine": {
+      "kind": "value",
+      "value": 22.02626822818079,
+      "rtol": 0.002,
+      "unit": "kg/100 kg"
+    },
+    "lvg_k23_straw": {
+      "kind": "value",
+      "value": 19.702153594991447,
+      "rtol": 0.002,
+      "unit": "kg/100 kg"
+    },
+    "hmfu_k23_pine": {
+      "kind": "value",
+      "value": 3.1635242092278237,
+      "rtol": 0.002,
+      "unit": "kg/100 kg"
+    },
+    "hmfu_k23_straw": {
+      "kind": "value",
+      "value": 2.8297230936258466,
+      "rtol": 0.002,
+      "unit": "kg/100 kg"
+    },
+    "lvg_k23_R2_pine": {
+      "kind": "value",
+      "value": 21.959499064274155,
+      "rtol": 0.002,
+      "unit": "kg/100 kg"
+    },
+    "lvg_k23_R2_straw": {
+      "kind": "value",
+      "value": 19.642429618643305,
+      "rtol": 0.002,
+      "unit": "kg/100 kg"
+    },
+    "lvg_ash_pine": {
+      "kind": "value",
+      "value": 18.99244255055369,
+      "rtol": 0.002,
+      "unit": "kg/100 kg"
+    },
+    "lvg_ash_straw": {
+      "kind": "value",
+      "value": 15.03517113308065,
+      "rtol": 0.002,
+      "unit": "kg/100 kg"
+    },
+    "lvg_k1234_pine": {
+      "kind": "value",
+      "value": 22.51330783243798,
+      "rtol": 0.002,
+      "unit": "kg/100 kg"
+    },
+    "k3k2_lo": {
+      "kind": "value",
+      "value": 1.5039627340338686,
+      "rtol": 0.002,
+      "unit": "-"
+    },
+    "k3k2_hi": {
+      "kind": "value",
+      "value": 1.517289805545779,
+      "rtol": 0.002,
+      "unit": "-"
+    },
+    "k3k2_2015": {
+      "kind": "value",
+      "value": 1.5151515151515151,
+      "rtol": 1e-06,
+      "unit": "-"
+    },
+    "rate_max_per_cellulose": {
+      "kind": "value",
+      "value": 0.4783030545643004,
+      "rtol": 0.002,
+      "unit": "-"
+    },
+    "lvg18_pine": {
+      "kind": "value",
+      "value": 19.43624288637135,
+      "rtol": 0.002,
+      "unit": "kg/100 kg"
+    },
+    "lvg18_straw": {
+      "kind": "value",
+      "value": 16.950372652066548,
+      "rtol": 0.002,
+      "unit": "kg/100 kg"
+    },
+    "lvg18_grass": {
+      "kind": "value",
+      "value": 15.987184373908038,
+      "rtol": 0.002,
+      "unit": "kg/100 kg"
+    },
+    "ornl_solids": {
+      "kind": "value",
+      "value": 19.40629461997473,
+      "rtol": 0.002,
+      "unit": "wt %"
+    },
+    "ornl_solids_100": {
+      "kind": "value",
+      "value": 27.64590075434328,
+      "rtol": 0.002,
+      "unit": "wt %"
+    },
+    "fig14_rms": {
+      "kind": "value",
+      "value": 0.010661204926755841,
+      "rtol": 0.02,
+      "unit": "-"
+    },
+    "fig14_rms_R2": {
+      "kind": "value",
+      "value": 0.0012005520807078153,
+      "rtol": 0.02,
+      "unit": "-"
+    },
+    "closed_residual_max": {
+      "kind": "bound",
+      "value": 1.7763568394002505e-15,
+      "max": 1e-09,
+      "basis": "identity"
+    },
+    "loss_min": {
+      "kind": "bound",
+      "value": 3.360821518965963,
+      "min": 3.0,
+      "basis": "chosen",
+      "note": "threshold CHOSEN with planning values known"
+    },
+    "closure_max": {
+      "kind": "bound",
+      "value": 2.1316282072803006e-13,
+      "max": 1e-09,
+      "basis": "identity"
+    },
+    "end_trapped_max": {
+      "kind": "bound",
+      "value": 0.002841694718718202,
+      "max": 0.01,
+      "basis": "chosen",
+      "note": "threshold CHOSEN with planning values known"
+    },
+    "fig7_max": {
+      "kind": "bound",
+      "value": 0.004967416813789205,
+      "max": 0.006,
+      "basis": "chosen",
+      "note": "threshold CHOSEN with planning values known"
+    },
+    "fig8_max": {
+      "kind": "bound",
+      "value": 0.0022112208064419547,
+      "max": 0.006,
+      "basis": "chosen",
+      "note": "threshold CHOSEN with planning values known"
+    },
+    "fig10_max": {
+      "kind": "bound",
+      "value": 0.005160176464975297,
+      "max": 0.006,
+      "basis": "chosen",
+      "note": "threshold CHOSEN with planning values known"
+    },
+    "lines_max": {
+      "kind": "bound",
+      "value": 0.005160176464975297,
+      "max": 0.006,
+      "basis": "chosen",
+      "note": "threshold CHOSEN with planning values known"
+    },
+    "fig10_printed_max": {
+      "kind": "bound",
+      "value": 0.1679188564552096,
+      "min": 0.03,
+      "basis": "chosen",
+      "note": "threshold CHOSEN with planning values known"
+    },
+    "fig12_pine_max": {
+      "kind": "bound",
+      "value": 0.005177489870929586,
+      "max": 0.01,
+      "basis": "chosen",
+      "note": "threshold CHOSEN with planning values known"
+    },
+    "fig12_straw_max": {
+      "kind": "bound",
+      "value": 0.007816685914492444,
+      "max": 0.01,
+      "basis": "chosen",
+      "note": "threshold CHOSEN with planning values known"
+    },
+    "steep_max": {
+      "kind": "bound",
+      "value": 0.5542233906501224,
+      "max": 3.0,
+      "basis": "chosen",
+      "note": "CHOSEN before the comparison was run; the reading error is about 2 C"
+    },
+    "fit_r10_margin": {
+      "kind": "bound",
+      "value": 0.008873671868141919,
+      "min": 0.0,
+      "basis": "chosen",
+      "note": "threshold CHOSEN with planning values known"
+    },
+    "fit_r17_margin": {
+      "kind": "bound",
+      "value": 0.09611212993795082,
+      "min": 0.0,
+      "basis": "chosen",
+      "note": "threshold CHOSEN with planning values known"
+    },
+    "fit_r9_dev": {
+      "kind": "bound",
+      "value": 0.001474460747763029,
+      "max": 0.03,
+      "basis": "chosen",
+      "note": "threshold CHOSEN with planning values known"
+    },
+    "fit_error_needed_R2": {
+      "kind": "bound",
+      "value": 0.0014085937746918023,
+      "max": 0.002,
+      "basis": "chosen",
+      "note": "threshold CHOSEN with planning values known"
+    },
+    "R2_change_max": {
+      "kind": "bound",
+      "value": 0.00860583016252292,
+      "max": 0.01,
+      "basis": "chosen",
+      "note": "threshold CHOSEN with planning values known"
+    },
+    "table2_total_min": {
+      "kind": "bound",
+      "value": 99.5,
+      "min": 99.0,
+      "basis": "chosen",
+      "note": "threshold CHOSEN with planning values known"
+    },
+    "lignin_margin": {
+      "kind": "bound",
+      "value": 0.003183220230037878,
+      "min": 0.0,
+      "basis": "chosen",
+      "note": "threshold CHOSEN with planning values known"
+    },
+    "single_max": {
+      "kind": "bound",
+      "value": 20.78951407403053,
+      "max": 21.9,
+      "basis": "chosen",
+      "note": "threshold CHOSEN with planning values known"
+    },
+    "curve_cellulose": {
+      "kind": "bound",
+      "value": 0.004943365628985154,
+      "max": 0.006,
+      "basis": "chosen",
+      "note": "threshold CHOSEN with planning values known"
+    },
+    "curve_pine": {
+      "kind": "bound",
+      "value": 0.002073826425841807,
+      "max": 0.003,
+      "basis": "chosen",
+      "note": "threshold CHOSEN with planning values known"
+    },
+    "order_min": {
+      "kind": "bound",
+      "value": 2.0005288815403173,
+      "min": 1.95,
+      "max": 2.05,
+      "basis": "theory"
+    },
+    "order_max": {
+      "kind": "bound",
+      "value": 2.0007553070444817,
+      "min": 1.95,
+      "max": 2.05,
+      "basis": "theory"
+    },
+    "order_roundoff": {
+      "kind": "bound",
+      "value": 9.006975129605311e-08,
+      "max": 0.001,
+      "basis": "chosen",
+      "structural": true,
+      "note": "round-off estimate from the machine precision, not from the model"
+    },
+    "route_gap": {
+      "kind": "bound",
+      "value": 4.034053091572787e-10,
+      "max": 1e-06,
+      "basis": "tolerance"
+    },
+    "open_rows": {
+      "kind": "exact",
+      "value": "2, 9, 10, 14, 17"
+    },
+    "closed_printed": {
+      "kind": "exact",
+      "value": 24
+    },
+    "closed_completed": {
+      "kind": "exact",
+      "value": 29
+    },
+    "closed_2018": {
+      "kind": "exact",
+      "value": 32
+    },
+    "closed_1415": {
+      "kind": "exact",
+      "value": 12
+    },
+    "lignin_cells": {
+      "kind": "exact",
+      "value": 12,
+      "margin": 0.003183220230037878,
+      "min_margin": 1e-05
+    },
+    "cells_completed": {
+      "kind": "exact",
+      "value": 23,
+      "margin": 0.00041379982214860556,
+      "min_margin": 1e-05
+    },
+    "cells_printed": {
+      "kind": "exact",
+      "value": 19,
+      "margin": 0.00041379982214860556,
+      "min_margin": 1e-05
+    },
+    "cells_k23": {
+      "kind": "exact",
+      "value": 29,
+      "margin": 0.00041379982214860556,
+      "min_margin": 1e-05
+    },
+    "cells_row2k3": {
+      "kind": "exact",
+      "value": 34,
+      "margin": 0.00041379982214860556,
+      "min_margin": 1e-05
+    },
+    "branch_inside_t1": {
+      "kind": "exact",
+      "value": 0,
+      "margin": 0.6610736953212817,
+      "min_margin": 1e-05
+    },
+    "branch_inside_k23": {
+      "kind": "exact",
+      "value": 4,
+      "margin": 0.013524209227823561,
+      "min_margin": 1e-05
+    },
+    "subsets_returning": {
+      "kind": "exact",
+      "value": 1,
+      "margin": 0.009855980837682396,
+      "min_margin": 1e-05
+    },
+    "branch_inside_k23_R2": {
+      "kind": "exact",
+      "value": 3,
+      "margin": 0.0074935736388177104,
+      "min_margin": 1e-05
+    },
+    "row2_terms": {
+      "kind": "exact",
+      "value": 14
+    },
+    "row2_differ": {
+      "kind": "exact",
+      "value": 10
+    },
+    "comp_closer": {
+      "kind": "exact",
+      "value": 5,
+      "margin": 0.04831116312739994,
+      "min_margin": 1e-05
+    }
+  },
+  "quoted": {
+    "closed_completed": [
+      "29"
+    ],
+    "cells_completed": [
+      "23"
+    ],
+    "lost_pine": [
+      "4.6"
+    ],
+    "table2_total_min": [
+      "more than 99"
+    ],
+    "lines_max": [
+      "below 0.006"
+    ],
+    "fig14_rms": [
+      "0.011"
+    ],
+    "fig14_rms_R2": [
+      "0.001"
+    ],
+    "R2_change_max": [
+      "less than 0.01"
+    ]
+  },
+  "breaks": {
+    "open_rows": [
+      "reaction 16 typed with 1 G{COH2} instead of 2"
+    ],
+    "closed_printed": [
+      "reaction 16 typed with 1 G{COH2} instead of 2"
+    ],
+    "closed_completed": [
+      "reaction 16 typed with 1 G{COH2} instead of 2",
+      "acrolein left out of reaction 14"
+    ],
+    "closed_residual_max": [
+      "reaction 16 typed with 1 G{COH2} instead of 2",
+      "2018 scheme, reaction 15 without acrolein"
+    ],
+    "missing_pct_r2": [
+      "half the CO in reactions 2, 10, 14 and 17"
+    ],
+    "missing_pct_r10": [
+      "half the CO in reactions 2, 10, 14 and 17"
+    ],
+    "missing_pct_r14": [
+      "half the CO in reactions 2, 10, 14 and 17"
+    ],
+    "missing_pct_r17": [
+      "half the CO in reactions 2, 10, 14 and 17"
+    ],
+    "r9_oxygen_excess": [
+      "reaction 9 typed with 0.3 G{CO2}"
+    ],
+    "missing_pct_r9": [
+      "reaction 9 typed with 0.3 G{CO2}"
+    ],
+    "closed_2018": [
+      "2018 scheme, reaction 15 without acrolein"
+    ],
+    "closed_1415": [
+      "2015 scheme, char of its HCE2 row 0.9"
+    ],
+    "row2_terms": [
+      "reaction 2 typed with 0.31 CO and without G{CH4}"
+    ],
+    "row2_differ": [
+      "reaction 2 typed with 0.31 CO and without G{CH4}"
+    ],
+    "table2_total_pine": [
+      "CHAR typed in place of the solid residue with ash"
+    ],
+    "table2_total_straw": [
+      "CHAR typed in place of the solid residue with ash"
+    ],
+    "table2_total_min": [
+      "CHAR typed in place of the solid residue with ash"
+    ],
+    "lost_pine": [
+      "only what is added to 2, 9 and 14 left out"
+    ],
+    "lost_straw": [
+      "only what is added to 2, 9 and 14 left out"
+    ],
+    "gap_pine": [
+      "only what is added to 2, 9 and 14 left out"
+    ],
+    "gap_straw": [
+      "only what is added to 2, 9 and 14 left out"
+    ],
+    "residue_printed_pine": [
+      "only what is added to 2, 9 and 14 left out"
+    ],
+    "residue_printed_straw": [
+      "only what is added to 2, 9 and 14 left out"
+    ],
+    "char_diff_printed_pine": [
+      "only what is added to 2, 9 and 14 left out"
+    ],
+    "char_diff_printed_straw": [
+      "only what is added to 2, 9 and 14 left out"
+    ],
+    "loss_min": [
+      "only what is added to 2, 9 and 14 left out"
+    ],
+    "comp_closer": [
+      "only what is added to 2, 9 and 14 left out"
+    ],
+    "comp_printed_C_pine": [
+      "only what is added to 2, 9 and 14 left out"
+    ],
+    "comp_printed_C_straw": [
+      "only what is added to 2, 9 and 14 left out"
+    ],
+    "comp_printed_H_pine": [
+      "only what is added to 2, 9 and 14 left out"
+    ],
+    "comp_printed_H_straw": [
+      "only what is added to 2, 9 and 14 left out"
+    ],
+    "comp_printed_O_pine": [
+      "only what is added to 2, 9 and 14 left out"
+    ],
+    "comp_printed_O_straw": [
+      "only what is added to 2, 9 and 14 left out"
+    ],
+    "residue_pine": [
+      "nothing added to reactions 10 and 17"
+    ],
+    "residue_straw": [
+      "nothing added to reactions 10 and 17"
+    ],
+    "char_diff_pine": [
+      "nothing added to reactions 10 and 17"
+    ],
+    "char_diff_straw": [
+      "nothing added to reactions 10 and 17"
+    ],
+    "closure_max": [
+      "nothing added to reactions 10 and 17"
+    ],
+    "comp_C_pine": [
+      "nothing added to reactions 10 and 17"
+    ],
+    "comp_C_straw": [
+      "nothing added to reactions 10 and 17"
+    ],
+    "comp_H_pine": [
+      "nothing added to reactions 10 and 17"
+    ],
+    "comp_H_straw": [
+      "nothing added to reactions 10 and 17"
+    ],
+    "comp_O_pine": [
+      "nothing added to reactions 10 and 17"
+    ],
+    "comp_O_straw": [
+      "nothing added to reactions 10 and 17"
+    ],
+    "R2_lost_pine": [
+      "R = 1.987 where 2.0 is meant",
+      "R = 2.1 where 2.0 is meant"
+    ],
+    "R2_gap_pine": [
+      "R = 1.987 where 2.0 is meant",
+      "R = 2.1 where 2.0 is meant"
+    ],
+    "R2_change_max": [
+      "R = 2.1 where 2.0 is meant"
+    ],
+    "lost_p2876": [
+      "pine of Table 2 where that of p. 2876 is meant"
+    ],
+    "lvg_k23_p2876": [
+      "pine of Table 2 where that of p. 2876 is meant"
+    ],
+    "phenol_p2876": [
+      "pine of Table 2 where that of p. 2876 is meant"
+    ],
+    "end_trapped_max": [
+      "free H2 counted as trapped"
+    ],
+    "end_gap_lo": [
+      "k2 and k3 of 2015 in all endings"
+    ],
+    "end_gap_hi": [
+      "k2 and k3 of 2015 in all endings"
+    ],
+    "fig7_max": [
+      "nothing added to reaction 2"
+    ],
+    "lines_max": [
+      "nothing added to reaction 2",
+      "nothing added to reaction 9",
+      "nothing added to reaction 10",
+      "nothing added to reaction 17"
+    ],
+    "fig12_straw_max": [
+      "nothing added to reaction 2",
+      "nothing added to reaction 9"
+    ],
+    "fig8_max": [
+      "nothing added to reaction 9"
+    ],
+    "fig10_max": [
+      "nothing added to reaction 10",
+      "nothing added to reaction 17"
+    ],
+    "fig12_pine_max": [
+      "nothing added to reaction 10"
+    ],
+    "steep_max": [
+      "k1 and k5 halved"
+    ],
+    "fig7_printed_max": [
+      "printed table with the additions to 2, 9 and 10"
+    ],
+    "fig8_printed_max": [
+      "printed table with the additions to 2, 9 and 10"
+    ],
+    "fig10_printed_max": [
+      "printed table with the additions to 2, 9 and 10"
+    ],
+    "fig12_pine_printed_max": [
+      "printed table with the additions to 2, 9 and 10"
+    ],
+    "fig12_straw_printed_max": [
+      "printed table with the additions to 2, 9 and 10"
+    ],
+    "steep_printed_max": [
+      "printed table with the additions to 2, 9 and 10"
+    ],
+    "fit_r10": [
+      "char of reaction 13 typed 5.75"
+    ],
+    "fit_r10_lo": [
+      "char of reaction 13 typed 5.75"
+    ],
+    "fit_r10_hi": [
+      "char of reaction 13 typed 5.75"
+    ],
+    "fit_r10_margin": [
+      "char of reaction 13 typed 5.75"
+    ],
+    "fit_error_needed": [
+      "char of reaction 13 typed 5.75"
+    ],
+    "fit_r17": [
+      "char of reaction 14 typed 4.00"
+    ],
+    "fit_r17_lo": [
+      "char of reaction 14 typed 4.00"
+    ],
+    "fit_r17_hi": [
+      "char of reaction 14 typed 4.00"
+    ],
+    "fit_r17_margin": [
+      "char of reaction 14 typed 4.00"
+    ],
+    "fit_r2": [
+      "G{CH4} of reaction 2 typed 0.2"
+    ],
+    "fit_r2_lo": [
+      "G{CH4} of reaction 2 typed 0.2"
+    ],
+    "fit_r2_hi": [
+      "G{CH4} of reaction 2 typed 0.2"
+    ],
+    "fit_r2_k23": [
+      "G{CH4} of reaction 2 typed 0.2"
+    ],
+    "fit_r2_k23_lo": [
+      "G{CH4} of reaction 2 typed 0.2"
+    ],
+    "fit_r2_k23_hi": [
+      "G{CH4} of reaction 2 typed 0.2"
+    ],
+    "fit_r10_R2": [
+      "R = 1.987 where 2.0 is meant, in the fit"
+    ],
+    "fit_r17_R2": [
+      "R = 1.987 where 2.0 is meant, in the fit"
+    ],
+    "fit_error_needed_R2": [
+      "R = 1.987 where 2.0 is meant, in the fit"
+    ],
+    "fit_r9": [
+      "G{CH4} of reaction 9 typed 0.15"
+    ],
+    "fit_r9_dev": [
+      "G{CH4} of reaction 9 typed 0.15"
+    ],
+    "acrolein_pine": [
+      "0.2 acrolein and 0.05 heavy lignin in reaction 14"
+    ],
+    "acrolein_straw": [
+      "0.2 acrolein and 0.05 heavy lignin in reaction 14"
+    ],
+    "hmwl_pine": [
+      "0.2 acrolein and 0.05 heavy lignin in reaction 14"
+    ],
+    "hmwl_straw": [
+      "0.2 acrolein and 0.05 heavy lignin in reaction 14"
+    ],
+    "acrolein_coeff_lo": [
+      "0.2 acrolein and 0.05 heavy lignin in reaction 14"
+    ],
+    "acrolein_coeff_hi": [
+      "0.2 acrolein and 0.05 heavy lignin in reaction 14"
+    ],
+    "hmwl_coeff_lo": [
+      "0.2 acrolein and 0.05 heavy lignin in reaction 14"
+    ],
+    "hmwl_coeff_hi": [
+      "0.2 acrolein and 0.05 heavy lignin in reaction 14"
+    ],
+    "lignin_cells": [
+      "0.2 acrolein and 0.05 heavy lignin in reaction 14",
+      "k15 halved"
+    ],
+    "lignin_margin": [
+      "0.2 acrolein and 0.05 heavy lignin in reaction 14",
+      "k15 halved",
+      "k14 halved and 5 % less LIG from reaction 14"
+    ],
+    "cells_completed": [
+      "0.2 acrolein and 0.05 heavy lignin in reaction 14",
+      "k15 halved"
+    ],
+    "cells_printed": [
+      "k15 halved"
+    ],
+    "cells_k23": [
+      "k15 halved"
+    ],
+    "cells_row2k3": [
+      "k15 halved"
+    ],
+    "lvg_pine": [
+      "k3 of 2015 already in Table 1",
+      "k2 and k3 of 2015 already in Table 1"
+    ],
+    "lvg_straw": [
+      "k3 of 2015 already in Table 1"
+    ],
+    "hmfu_pine": [
+      "k3 of 2015 already in Table 1"
+    ],
+    "hmfu_straw": [
+      "k3 of 2015 already in Table 1"
+    ],
+    "lvg_ash_pine": [
+      "k3 of 2015 already in Table 1"
+    ],
+    "lvg_ash_straw": [
+      "k3 of 2015 already in Table 1"
+    ],
+    "k3k2_2015": [
+      "k3 of 2015 already in Table 1",
+      "2015 scheme typed with k3 = 3.3 T"
+    ],
+    "branch_inside_t1": [
+      "k2 and k3 of 2015 already in Table 1"
+    ],
+    "lvg_k23_pine": [
+      "k2 of 2015 only",
+      "all four constants of 2015"
+    ],
+    "lvg_k23_straw": [
+      "k2 of 2015 only"
+    ],
+    "hmfu_k23_pine": [
+      "k2 of 2015 only"
+    ],
+    "hmfu_k23_straw": [
+      "k2 of 2015 only"
+    ],
+    "lvg_k23_R2_pine": [
+      "k2 of 2015 only"
+    ],
+    "lvg_k23_R2_straw": [
+      "k2 of 2015 only"
+    ],
+    "branch_inside_k23": [
+      "k2 of 2015 only",
+      "all four constants of 2015"
+    ],
+    "branch_inside_k23_R2": [
+      "k2 of 2015 only"
+    ],
+    "subsets_returning": [
+      "2015 scheme typed with k3 = 3.3 T"
+    ],
+    "lvg_k1234_pine": [
+      "2015 scheme typed with k3 = 3.3 T"
+    ],
+    "k3k2_lo": [
+      "k1 halved"
+    ],
+    "k3k2_hi": [
+      "k1 halved"
+    ],
+    "single_max": [
+      "k3 of 2015 in every single choice"
+    ],
+    "rate_max_per_cellulose": [
+      "k3 of 2015 in every single choice"
+    ],
+    "lvg18_pine": [
+      "2018 scheme with k2 and k3 of 2015"
+    ],
+    "lvg18_straw": [
+      "2018 scheme with k2 and k3 of 2015"
+    ],
+    "lvg18_grass": [
+      "2018 scheme with k2 and k3 of 2015"
+    ],
+    "curve_cellulose": [
+      "k2 = 1e9 exp(-30000/RT), k3 = 4 T exp(-10000/RT)"
+    ],
+    "curve_pine": [
+      "k2 = 1e9 exp(-30000/RT), k3 = 4 T exp(-10000/RT)"
+    ],
+    "order_min": [
+      "implicit weight 0.55 instead of 0.5"
+    ],
+    "order_max": [
+      "implicit weight 0.55 instead of 0.5"
+    ],
+    "route_gap": [
+      "k3 with T frozen at 650 K, in the march only"
+    ],
+    "ornl_solids": [
+      "prefactor of reaction 17 of the 2018 scheme times 10"
+    ],
+    "ornl_solids_100": [
+      "prefactor of reaction 17 of the 2018 scheme times 10"
+    ],
+    "fig14_rms": [
+      "Fig. 14 with the constants of 2015"
+    ],
+    "fig14_rms_R2": [
+      "Fig. 14 with the constants of 2015"
+    ]
+  },
+  "rows": {
+    "defined": 42,
+    "recorded": 42
+  }
+}

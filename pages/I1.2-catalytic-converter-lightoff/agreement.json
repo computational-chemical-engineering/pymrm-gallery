@@ -5,7 +5,7 @@
     "pymrm": "3.4.1",
     "numpy": "2.5.4",
     "scipy": "1.18.1",
-    "openblas_coretype": "default",
+    "openblas_coretype": "Haswell",
     "threads": "1"
   },
   "metrics": {
@@ -557,10 +557,31 @@
     },
     "case2_case1_gas_rise_K": {
       "kind": "bound",
-      "value": 2.6692001372776986,
+      "value": 4.673399546957626,
       "max": 10.0,
       "basis": "chosen",
       "note": "grid-sensitive and small: only its size matters, against 236 K"
+    },
+    "cooler_wall_start_K": {
+      "kind": "value",
+      "value": 675.0,
+      "rtol": 1e-09,
+      "note": "the wall temperature of the two extra runs"
+    },
+    "lean_gas_rise_from_cooler_wall_K": {
+      "kind": "bound",
+      "value": 107.49133961736777,
+      "min": 100.0,
+      "max": 115.0,
+      "basis": "chosen",
+      "note": "on 80 cells; large against the under 10 K from 750 K; the upper end catches a stronger supply of fuel"
+    },
+    "rich_gas_rise_from_cooler_wall_K": {
+      "kind": "bound",
+      "value": 0.0,
+      "max": 1.0,
+      "basis": "chosen",
+      "note": "the text says no rise: the hottest point stays at the start value, within 1 K"
     },
     "case2_feed600_T_max_K": {
       "kind": "value",
@@ -967,6 +988,14 @@
       "less than 10",
       "less than 10"
     ],
+    "lean_gas_rise_from_cooler_wall_K": [
+      "more than 100",
+      "more than 100"
+    ],
+    "cooler_wall_start_K": [
+      "675",
+      "675"
+    ],
     "gas_residence_time_ms": [
       "9"
     ],
@@ -1008,6 +1037,7 @@
       "7"
     ],
     "stated_T_s0_case2_K": [
+      "750",
       "750"
     ],
     "stated_y_CH4_case1": [
@@ -1632,6 +1662,15 @@
     ],
     "case2_case1_gas_rise_K": [
       "case 2's own gas in the comparison with case 1's"
+    ],
+    "cooler_wall_start_K": [
+      "the cooler wall left at 750 K in the two extra runs"
+    ],
+    "lean_gas_rise_from_cooler_wall_K": [
+      "the cooler wall left at 750 K in the two extra runs"
+    ],
+    "rich_gas_rise_from_cooler_wall_K": [
+      "the cooler wall left at 750 K in the two extra runs"
     ],
     "case2_feed600_T_max_K": [
       "the 600 K feed left at 300 K"

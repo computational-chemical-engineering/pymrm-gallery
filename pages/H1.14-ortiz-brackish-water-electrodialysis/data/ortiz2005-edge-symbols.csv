@@ -1,0 +1,12 @@
+figure,run,stream,time_h,value,unit
+6a,1,diluate,0,1203,ppm
+6a,1,concentrate,0,1203,ppm
+6b,2,diluate,0,1180,ppm
+6b,2,concentrate,0,1180,ppm
+6c,3,diluate,0,1137,ppm
+6c,3,concentrate,0,709,ppm
+6d,4,diluate,0,1066,ppm
+6d,4,concentrate,0,1145,ppm
+6d,4,diluate,3.0,27,ppm
+5,1,current,0,9.55,mA/cm2
+5,1,current,2.0,1.03,mA/cm2

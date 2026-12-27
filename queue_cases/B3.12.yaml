@@ -1,31 +1,32 @@
 id: B3.12
 section: B
-title: Ranzi multistep biomass pyrolysis kinetics
 catalog_reference: Ranzi et al., Energy & Fuels 22 (2008)
 priority: P1
 tier: T1
-structures: S1
 status: needs-paper
+title: "Ranzi, Debiagi and Frassoldati (2017): a biomass pyrolysis scheme with its missing products filled in"
+source_decision: 'DECIDED BY THE PLANNER 2026-12-24 (VERSION 2) FROM THE PAGE IMAGES. MAIN SOURCE NOTE I (2017), PAGE = PDF + 2866, TABLES 1 AND 2,
+  FIGS. 7, 8, 10, 12, 14, AND ITS SI (FIG. S4, TABLE S1). FIVE OF 29 REACTIONS END IN A BARE PLUS, IN TABLE 1 AND IN TABLE S1 OF NOTE II. TERMS INFERRED FROM
+  BALANCES AND FROM THE SCHEMES OF 2014 AND 2015 (SI) AND 2018 (AS REPRINTED IN ORNL/TM-2021/2335, TABLE 9). THE 2008 ARTICLE OF THE CATALOGUE IS NOT USED.'
+structures: [S1]
 reference:
   authors:
   - Ranzi, E.
-  - Cuoci, A.
-  - Faravelli, T.
+  - Debiagi, P. E. A.
   - Frassoldati, A.
-  year: 2008
-  title: Chemical Kinetics of Biomass Pyrolysis
-  container: Energy & Fuels 22 4292-4300
-  doi: 10.1021/ef800551t
+  year: 2017
+  title: 'Mathematical Modeling of Fast Biomass Pyrolysis and Bio-Oil Formation. Note I: Kinetic Mechanism of Biomass Pyrolysis'
+  container: ACS Sustainable Chemistry & Engineering 5(4) 2867-2881
+  doi: 10.1021/acssuschemeng.6b03096
+reference_terms:
+- 'Corbetta, M., Frassoldati, A., Bennadji, H., Smith, K., Serapiglia, M. J., Gauthier, G., Melkior, T., Ranzi, E., Fisher, E. M. (2014) Energy Fuels 28(6), 3884-3898, Supporting Information S1-S2'
+- 'Debiagi, P. E. A., Pecchi, C., Gentile, G., Frassoldati, A., Cuoci, A., Faravelli, T., Ranzi, E. (2015) Energy Fuels 29(10), 6544-6555, Supporting Information, multistep kinetic scheme'
+- 'Wiggins, G. M., Parks II, J. E. (2022) ORNL/TM-2021/2335, Tables 9 and 10; reprints Debiagi et al. (2018) J. Anal. Appl. Pyrolysis 134, 326-335 (not read)'
 paper:
-  on_disk: null
-  open_access: false
-  checked: '2026-12-13'
-blocker:
-  kind: paper
-  question: ''
-  detail: 'PDF not on disk; requested from zotero on 2026-12-13 (TR09 browser route).
-    Details and all references: docs/catalog-extension-2026-12.yaml.'
-  artifacts: []
-notes: 'Catalogue extension 2026-12-13. Data availability judged from abstracts: confirm
-  the paper prints its equations and data before building.'
-updated: '2026-12-13'
+  on_disk: '/home/eajfpeters/Zotero/data/storage/SETCQZ49/Ranzi - 2017 - Mathematical Modeling of Fast Biomass Pyrolysis and Bio-Oil Formation. Note I Ki.pdf'
+  open_access: true
+  checked: '2026-12-24'
+blocker: null
+notes: 'Catalogue source was the 2008 article (seven authors; the case file listed four; Energy Fuels 22(6), 4292-4300, doi 10.1021/ef800551t). SI files, ORNL report and the
+  current file are in ~/papers/pymrm-gallery/. Critical page: two reviews, two text checks.'
+updated: '2026-12-24'

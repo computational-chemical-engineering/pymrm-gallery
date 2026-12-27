@@ -1,0 +1,63 @@
+dataset_id: ortiz2005-table2
+title: 'Table 2 of Ortiz et al. (2005): charge, energy, time and final concentrate of four runs, measured and calculated'
+status: complete
+source:
+  authors:
+  - Ortiz, J. M.
+  - Sotoca, J. A.
+  - Expósito, E.
+  - Gallud, F.
+  - García-García, V.
+  - Montiel, V.
+  - Aldaz, A.
+  year: 2005
+  title: 'Brackish water desalination by electrodialysis: batch recirculation operation modeling'
+  container: Journal of Membrane Science 252, 65-75
+  doi: 10.1016/j.memsci.2004.11.021
+  access: Publisher PDF held outside the repository, lawful access. No PDF and no page image is stored in this repository.
+  licence: all rights reserved (facts extracted; no figure or page image is reproduced)
+acquisition:
+  resolution: "printed digits"
+  method: table
+  figure: Table 2 with its footnote, journal page 73 (PDF page 9)
+  tool: read from a page image of 424 dpi
+  procedure: Typed from the image, digit by digit. Values are strings with the printed digits.
+  operator: Claude Opus 5.6 (assisted)
+  date: '2026-12-26'
+  estimated_error: half a unit of the last printed digit
+  completeness: all cells of the table
+conditions: 'End of a run: 5.64 mM (200 ppm) chloride in the diluate. The measured energy of run 4 is printed as 852.0; 80 V times the printed charge (37.3 kC/m3) gives 829. The calculated concentrate of run 4 is 3479.0 in the table and 3686 ppm on the drawn line of Fig. 6d at the end of the run.'
+columns:
+- name: run
+  unit: '-'
+  description: experiment number
+- name: voltage_V
+  unit: 'V'
+  description: stack voltage (the paper prints it with a minus sign)
+- name: flow_m3_h
+  unit: 'm3/h'
+  description: flow rate of each stream (stack total)
+- name: charge_measured_kC_m3
+  unit: 'kC/m3'
+  description: measured charge per m3 of diluate
+- name: charge_calculated_kC_m3
+  unit: 'kC/m3'
+  description: calculated charge
+- name: energy_measured_Wh_m3
+  unit: 'Wh/m3'
+  description: measured energy per m3 of diluate
+- name: energy_calculated_Wh_m3
+  unit: 'Wh/m3'
+  description: calculated energy
+- name: time_measured_min
+  unit: 'min'
+  description: measured time to 200 ppm chloride in the diluate
+- name: time_calculated_min
+  unit: 'min'
+  description: calculated time
+- name: concentrate_measured_ppm
+  unit: 'ppm'
+  description: measured final chloride in the concentrate
+- name: concentrate_calculated_ppm
+  unit: 'ppm'
+  description: calculated final chloride in the concentrate

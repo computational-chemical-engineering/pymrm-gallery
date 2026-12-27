@@ -86,3 +86,17 @@ def test_energy_invariant_short_tube():
     gap = case.h_flow(*Y[-1]) - case.h_flow(*Y[0]) - Qs[-1]
     assert abs(gap) / Qs[-1] < 1e-12
     assert 0.0 < Y[-1, 0] < 1.0
+
+
+def test_feed_without_hydrogen_is_refused():
+    """The rate law divides by the hydrogen partial pressure: a feed without hydrogen raises a ValueError."""
+    from dataclasses import replace
+    case, _ = _case()
+    case = replace(case, n0=np.array([1.0, 3.358, 0.0, 0.0, 0.056, 0.164]))
+    tb = M.Tube(case, lambda z: 29.0, q=lambda z: 70.0e3, n_r=40)
+    try:
+        tb.march(np.linspace(0.0, 0.5, 6))
+    except ValueError as e:
+        assert "hydrogen" in str(e)
+    else:
+        raise AssertionError("no ValueError")

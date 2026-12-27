@@ -1,0 +1,40 @@
+dataset_id: ranzi2017-table2
+title: 'Table 2 of Note I: pine and wheat straw at 80 K/min, 700 C, calculated by the authors'
+status: complete
+provenance_tier:
+  tier: 2
+  note: Printed table, transcribed.
+source:
+  authors:
+  - Ranzi, E.
+  - Debiagi, P. E. A.
+  - Frassoldati, A.
+  year: 2017
+  title: 'Mathematical Modeling of Fast Biomass Pyrolysis and Bio-Oil Formation. Note I: Kinetic Mechanism of Biomass
+    Pyrolysis'
+  container: ACS Sustainable Chemistry & Engineering 5(4), 2867-2881
+  doi: 10.1021/acssuschemeng.6b03096
+  access: Article PDF held outside the repository, lawful access. No PDF and no page image is stored in this repository.
+  licence: all rights reserved (facts extracted; no figure, table layout or page image is reproduced)
+acquisition:
+  method: table
+  table: Table 2, p. 2877
+  operator: plan agent (Claude Opus 5.6, assisted), checked row by row on the page image by the builder
+  estimated_error: none beyond transcription; element balances test the table
+  date: '2026-12-24'
+conditions: '"Predicted composition" in the caption: a model result of the paper, not a measurement.'
+columns:
+- name: row
+  unit: '-'
+  description: row of the table
+- name: kind
+  unit: '-'
+  description: feed, product, solid, or element content of CHAR
+- name: pine
+  unit: 'wt % of initial biomass (element rows: % of CHAR)'
+  description: Pinus radiata
+- name: straw
+  unit: as pine
+  description: wheat straw
+redistribution_basis: Numerical values are facts, not protected by copyright (Feist, 1991); extraction for scientific
+  research is covered by Art. 15n Auteurswet (DSM Art. 3). No figure, page image or table layout is reproduced.
