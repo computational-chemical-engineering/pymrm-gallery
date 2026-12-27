@@ -38,15 +38,15 @@
 # inhibition by the reactant, the two need not be bounds: in one computed case two
 # well-mixed tanks with the same RTD convert more than both.**
 #
-# Four gallery pages treat the residence-time distribution as the answer.
+# Four gallery pages treat axial dispersion, one way to describe the spread in residence times.
 # [`A2.1`](../A2.1-danckwerts-boundary-conditions/) asks what boundary conditions
 # the axial-dispersion model needs, [`A2.3`](../A2.3-taylor-aris-dispersion/)
 # derives a dispersion coefficient from first principles,
 # [`A2.5`](../A2.5-edwards-richardson-dispersion/) measures one and
-# [`A2.6`](../A2.6-gunn-dispersion-correlations/) correlates it. All four end with
-# an RTD.
+# [`A2.6`](../A2.6-gunn-dispersion-correlations/) correlates it. None of them
+# asks how the fluid is mixed on the molecular scale.
 #
-# This page is about what you still do not know once you have it. Zwietering's
+# This page is about what you still do not know once you have the RTD. Zwietering's
 # answer is a **pair of bounds**: for a given RTD and a power-law rate of order other
 # than one, he states that the exit concentration lies between the completely
 # segregated value and the maximum-mixedness value. This page uses the pair as bounds only for a rate whose
@@ -1118,8 +1118,8 @@ display(Markdown(
     f"$K = 50$ it is {BK['gap_K50_n2']:.1f} points: at $K = 50$ one RTD allows "
     f"{100 * (1 - _w50['segregation']):.1f} % conversion (complete segregation) and "
     f"{100 * (1 - _w50['max mixedness']):.1f} % (maximum mixedness).\n\n"
-    f"**Two ordinary reactors lie well inside the band; whether a real vessel can "
-    f"reach either edge is not tested.** Zwietering's two intermediate "
+    f"**Two ordinary reactors lie well inside the band; whether a real vessel "
+    f"with one of these two RTDs can reach either edge is not tested.** Zwietering's two intermediate "
     f"states run from mu = {BK['mu_min']:.2f} to mu = {BK['mu_max']:.2f} across the "
     f"cases, spanning {BK['mu_span'] * 100:.0f} % of the band, and the closest either "
     f"comes to a bound is **{BK['margin']:.2f}** of the bracket width. That is the number that makes the "
@@ -1856,15 +1856,17 @@ print(f"{len(BREAK)} break rows in all; {len(_cc)} of {len(claims.metrics)} clai
 # ## Reuse
 #
 # **When this page's result matters.** Whenever a conversion is predicted from a
-# measured RTD for one premixed feed and a power-law rate of order other than one. The
-# bracket is the error bar on that prediction. For second order and two tanks it is
+# measured RTD for one premixed feed at constant temperature and density, with a power-law
+# rate of order other than one. The bracket is the range that the unknown state of mixing
+# leaves open. Errors in the RTD and in the rate constant come on top of it. For second order and two tanks it is
 # largest in conversion near $K = 10$ (5.4 points) and falls to 4.0 points at
 # $K = 50$. In the unconverted fraction it keeps growing: a factor 2.12 at $K = 50$.
 # So it matters most when the residual reactant has a specification.
 #
 # For a rate whose curvature changes sign (strong inhibition by the
-# reactant), compute the two states (`rate_states` does it for any rate law, but only
-# for the RTD of $n$ equal tanks), but do not call them bounds: with $\tau R/c_0 = 30\gamma/(1 + 7.5\gamma)^2$ two ideally mixed tanks convert
+# reactant; an exothermic reaction in an adiabatic reactor can do the same), compute the two
+# states (`rate_states` does it for any rate law, but only for the RTD of $n$ equal tanks;
+# above 60 tanks give it `X=4`), but do not call them bounds: with $\tau R/c_0 = 30\gamma/(1 + 7.5\gamma)^2$ two ideally mixed tanks convert
 # 66.6 % while the two states give 49.5 % and 62.3 %.
 #
 # **How to reuse the solver.** The Erlang pair here is only the example Zwietering
@@ -1879,6 +1881,7 @@ print(f"{len(BREAK)} break rows in all; {len(_cc)} of {len(claims.metrics)} clai
 # - **Interpolate a sampled $w$ with a monotone cubic**
 #   (`scipy.interpolate.PchipInterpolator`), not linearly, and check the answer on
 #   every second sample: refining the cells does not show the error of the sampling.
+#   For an RTD with a jump the difference between the two answers can be smaller than the error.
 # - **Take the cell source from the face values of $w$**, the default when `w` is given:
 #   `-np.diff(w_f)/np.diff(x_f)`. With $E$ at the cell centres an RTD with a jump costs
 #   8.0e-3 in $c_e/c_0$ (laminar tube, $K = 1$, 800 cells to $X = 20$);
@@ -1901,11 +1904,11 @@ print(f"{len(BREAK)} break rows in all; {len(_cc)} of {len(claims.metrics)} clai
 #   Zwietering 1959. Every number is a comparison against his arithmetic or against
 #   an analytical limit; the page is tier 6 and calling it anything else would be
 #   wrong.
-# - **The bounds are not shown to be attainable by a real vessel.** Zwietering's two
-#   imaginary reactors are constructions. What the page shows is that two *ordinary*
-#   reactors with the same RTD sit well inside the band, not that anything reaches
-#   its edges. Whether a physical vessel can approach maximum mixedness is not
-#   addressed here or in the paper.
+# - **For the two RTDs of the tables no reactor is shown at an edge of the band.** There
+#   the two states are imaginary reactors, and the two ordinary reactors lie well inside. For
+#   the RTD of one stirred tank the edge is an ordinary reactor: a tank that is ideally mixed on
+#   the molecular scale has the conversion of maximum mixedness (Zwietering, p. 10; validation
+#   section 3). How close a real vessel comes to an edge is not measured here or in the paper.
 # - **The three-tank degree of segregation under maximum mixedness is unresolved.**
 #   The computed and printed values are in validation section 4 and they disagree by
 #   more than 3 % of the printed value. The two-tank companion reproduces its closed form and

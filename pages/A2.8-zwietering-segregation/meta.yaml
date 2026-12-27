@@ -117,10 +117,11 @@ caveats: >
   nothing is digitised. Every number here is checked against his arithmetic or
   against an analytical limit.
 
-  The bounds are not shown to be ATTAINABLE by a real vessel. Both extremes are
-  imaginary reactors. What the page shows is that two ordinary reactors with the
-  same RTD sit between 0.23 <!-- claim: bracket_mu_min --> and 0.85 <!-- claim: bracket_mu_max --> of the band; whether anything
-  physical approaches either edge is not addressed here or in the paper.
+  For the two RTDs of the tables no reactor is shown at an edge of the band. Two ordinary
+  reactors with the same RTD sit between 0.23 <!-- claim: bracket_mu_min --> and 0.85 <!-- claim: bracket_mu_max --> of it for K from
+  3 to 50. For the RTD of one stirred tank the edge is an ordinary reactor: a tank ideally
+  mixed on the molecular scale has the conversion of maximum mixedness (Zwietering, p. 10).
+  How close a real vessel comes to an edge is not measured here or in the paper.
 
   One printed value is not reproduced and is not repaired. The three-tank degree
   of segregation under maximum mixedness computes to 0.080296 <!-- claim: J_mm_3tank_computed --> against the printed
