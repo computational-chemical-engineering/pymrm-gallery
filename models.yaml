@@ -2069,14 +2069,15 @@ models:
     title: "Danckwerts surface renewal"
     description: >
       Danckwerts' objection to the stagnant liquid film is that the conditions
-      for one are absent: turbulence reaches the surface, and liquid running over
-      a packing does not keep its identity past the next discontinuity. His
+      for one appear to be lacking: turbulence probably reaches the surface, and liquid
+      running over a packing is unlikely to keep its identity through all the
+      discontinuities of the flow. His
       replacement is one assumption, that the chance of a surface element being
       replaced does not depend on how long it has already been there, and that
       forces the age distribution phi = s exp(-s theta), whose average over the
       penetration flux gives k_L = sqrt(Ds). Film theory gives k_L proportional
-      to D, so the exponent on diffusivity is the falsifiable content, and this
-      page is built around what that exponent can and cannot settle. Six of the
+      to D, so the exponent on diffusivity is a difference that an experiment can test, and
+      this page is built around what that exponent can and cannot settle. Six of the
       numerical statements in the paper reproduce, three of them loosely enough
       to be worth reporting rather than rounding away. A pymrm transient element,
       marched by backward Euler on an age grid uniform in sqrt(theta), extrapolated
@@ -2106,8 +2107,8 @@ models:
       Eq. 13a, and the k = 0 case of Eq. 6.4.3-1 in Froment, De Wilde and Bischoff, 2011,
       credited there to Huang and Kuo), and whose two limits are Danckwerts' eq. 8 and the
       film eq. 1 with x_L = d: the exponent n = 1/2 + z/sinh(2z) interpolates,
-      and Danckwerts' own depth-of-penetration rule reads as z > 3.6, where
-      n = 0.5054. A printed defect in eq. 25 is proved from the paper's own
+      and Danckwerts' own depth-of-penetration rule, applied at the mean surface age 1/s,
+      reads as z > 3.6, where n = 0.5054. A printed defect in eq. 25 is proved from the paper's own
       eqs. 9 and 29 and reported, not repaired: the exponent needs H squared,
       settled parameter-independently (over a 15-point (H, kG/H) sweep the H^2
       form reproduces eq. 9 to round-off and the printed form nowhere, closest

@@ -91,7 +91,8 @@ class Element:
     r : float, optional
         First-order rate constant.
     depth : float, optional
-        Depth of the element in units of ``sqrt(D/s)``.
+        Depth of the element, in the length unit of ``D``. The default is a
+        deep liquid for ``D = s = 1``; otherwise use ``45 * sqrt(D / s)``.
     n_x : int, optional
         Number of cells.
     stretch : float, optional
@@ -241,7 +242,8 @@ def age_average(th, Q, s):
     Parameters
     ----------
     th : numpy.ndarray
-        Ages, uniform in ``sqrt(th)``, an even number of intervals.
+        Ages, uniform in ``sqrt(th)``, an even number of intervals. The last
+        age should be at least ``10 / s``: absorption beyond it is left out.
     Q : numpy.ndarray
         Cumulative uptake at those ages.
     s : float

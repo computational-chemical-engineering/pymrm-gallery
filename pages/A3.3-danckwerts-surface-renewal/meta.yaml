@@ -144,8 +144,8 @@ adds: >
   limits are Danckwerts' eq. 8 (z to infinity) and eq. 1 with
   x_L = d (z to 0). The exponent n = dln kL/dln D = 1/2 + z/sinh(2z)
   interpolates: half-way between the theories at z = 1.089, within 10 % of 1/2
-  only beyond z = 2.250. Danckwerts' own depth-of-penetration rule reads as
-  z > 3.6, where n = 0.5054. pymrm reproduces coth z to 7.4e-6 across the
+  only beyond z = 2.250. Danckwerts' own depth-of-penetration rule, applied at the
+  mean surface age 1/s, reads as z > 3.6, where n = 0.5054. pymrm reproduces coth z to 7.4e-6 across the
   crossover, its grid and step error.
   The refusal: the sqrt(D) exponent is the paper's discriminating prediction and
   NOTHING here tests it. The page maps where the exponent survives (any age
@@ -179,8 +179,8 @@ caveats: >
   published experimental measurements." Every target on this page is an
   arithmetic statement he makes about his own equations.
 
-  THE PAGE CANNOT TEST THE sqrt(D) EXPONENT, WHICH IS THE THEORY'S ONLY
-  DISCRIMINATING CLAIM. Two numbers in the paper rest on experiment, both for CO2
+  THE PAGE CANNOT TEST THE sqrt(D) EXPONENT, WHICH IS A DISCRIMINATING CLAIM
+  OF THE THEORY. Two numbers in the paper rest on experiment, both for CO2
   and water. The first is an apparent surface-resistance coefficient kS of about
   0.05 cm/s, quoted from Higbie (1935, not on disk) with the remark that it
   requires confirmation; in series with sqrt(Ds) at s = 5 s^-1 and independent of D
