@@ -71,7 +71,7 @@ limit check; [`F3.1`](../F3.1-hatta-regimes/) owns enhancement.
 - 2026-12-27: said that k_p and k_c "are not transferable to anything". Whitman carries them from runs
   3 and 1 to run 2 himself; he says that they depend on the experimental conditions (p. 431).
 - 2026-12-27: said that nothing depends on the film thickness (the reacting film of section 8 does), that
-  the linearisation error is the curvature "between c3 and the point m is taken at" (for the
+  the linearisation error is the curvature between c3 "and the point $m$ is taken at" (for the
   tangent it is between c3 and c2, for the secant over c3 to c1), that `TwoFilm` carries over to other geometries with only a new source (it does not),
   and that A3.2 holds "all three sources" (it works from textbooks and does not consult Higbie) and leaves the
   sqrt(D) exponent an open question (BSL p. 708 and A3.6 report measurements of it).
