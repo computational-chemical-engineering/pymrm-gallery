@@ -44,7 +44,8 @@ adds: >
   Figure 4 at the same u, D and k keeps an error of 50 %, so in such a long
   bed the naive inlet is nearly harmless for the outlet concentration only when
   kD/u^2 << 1. As Pe tends to zero it predicts no conversion at all where the answer must be a stirred tank.
-  Both papers had that algebra, neither plotted it. The outward-normal trap is
+  Wehner and Wilhelm print that the two solutions differ by the factor f(0) of their
+  eq. 22 (p. 90); neither paper plots the error. The outward-normal trap is
   measured and found to be asymmetric: a flipped sign at the inlet is a 197 %
   error, at the outlet it is undetectable by any test whatsoever because b = d =
   0 there makes the assembled matrix and right-hand side bit-identical for
