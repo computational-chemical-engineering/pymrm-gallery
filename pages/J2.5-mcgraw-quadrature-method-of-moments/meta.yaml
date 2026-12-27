@@ -36,8 +36,8 @@ reference_secondary:
     Read from the page images (journal page = PDF page + 42): the conditioning remark (p. 45), the accuracy
     with N (p. 49), Eqs. 18-26 and Section 4.1 (p. 51; the closed form of N-node QMOM integrates Eqs. 25
     and 26 and is verified on the page), Fig. 1 (p. 52), the three-node
-    abscissas of a uniform distribution quoted in the nucleation discussion (p. 54). Used for the DQMOM
-    form and the power-law test only.
+    abscissas of a uniform distribution quoted in the nucleation discussion (p. 54). Used mainly for the
+    DQMOM form and the power-law test.
 
 origin_not_consulted:
   - authors: ["Gordon, R. G."]

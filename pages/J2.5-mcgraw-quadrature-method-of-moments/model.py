@@ -210,9 +210,11 @@ def pd(m, N, a5="corrected", scale=True, square=True, p10=1.0, scale_by=1.0):
     -------
     dict
         ``r`` (ascending), ``w``, ``a``, ``b``, ``alpha``, ``p1`` (|P(1,j)|, j = 1..2N+1) and
-        ``ok``: False when an alpha(n), n >= 2, is not finite and positive (the products in P
-        underflow or overflow, so the moments are no longer those of a distribution in double
-        precision); then ``r`` and ``w`` are None.
+        ``ok``: False when an alpha(n), n >= 2, is not finite and positive; then ``r`` and ``w``
+        are None. This happens when the products in P underflow or overflow. It also happens when
+        round-off exceeds a difference in P, for example for a very narrow start or for one with
+        fewer than N distinct sizes; then take a smaller N. In the last case round-off can also
+        leave ``ok`` True, with an extra node of nearly zero weight and a meaningless radius.
     """
     m = np.asarray(m, dtype=float)[: 2 * N]
     m0 = m[0]
@@ -335,8 +337,9 @@ def dqmom_ode(r0, w0, ts, cfg=C0, law=("diff",)):
 def laguerre(cfg=C0, law=("diff",), with_b=False):
     """Laguerre closure: Eqs. 9 with mu_-1 from Eq. 10, mu_0 = 1, mu_2 from Eq. 13a.
 
-    Valid only for phi = k2/r (Eqs. 9). Returns the dense solution of mu_1 (and of mu_3, mu_5
-    for reading B: dmu_k/dt = k k2 mu_(k-2)).
+    Valid only for phi = k2/r (Eqs. 9) and only from McGraw's start (Eq. 11 with ``cfg.b``).
+    Returns the dense solution of mu_1 (and of mu_3, mu_5 for reading B:
+    dmu_k/dt = k k2 mu_(k-2)).
     """
     if law[0] != "diff":
         raise ValueError("the Laguerre closure of Eqs. 9-10 holds only for phi = k2/r")
