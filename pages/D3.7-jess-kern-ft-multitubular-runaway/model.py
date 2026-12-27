@@ -58,7 +58,7 @@ class Kinetics:
         Multiply eqs 13-15 by ``closed_forms.scale_post(T_ref, par, D_post)`` (E16), a constant
         factor unless ``post_power`` is set.
     D_post : float
-        Required with ``post``: the diffusivity (m2/s) per volume of pellet. Post et al.'s printed
+        Required with ``post``: the diffusivity (m2/s) at ``T_ref``, per volume of pellet. Post et al.'s printed
         value ``par["D_post"]`` is per volume of bed: give it divided by rho_b/rho_p.
     post_power : float
         Exponent on the factor's temperature dependence. 0 (default) keeps its value at

@@ -25,8 +25,8 @@
 #
 # **For the Fischer-Tropsch tube of Jess and Kern (2009), the one-dimensional model puts the
 # runaway limit only about 3 K higher than the two-dimensional one, not the 8 K that the paper
-# prints.** Rebuilt from the paper's equations, with the heats of reaction taken per mole of H₂ and the
-# wall term of the 1-D heat balance as a loss, the limits of the cooling temperature are 249 °C
+# prints.** Rebuilt from the paper's equations and its Table 1, with the heats of reaction taken per
+# mole of H₂ and the wall term of the 1-D heat balance as a loss, the limits of the cooling temperature are 249 °C
 # (2-D) and 252 °C (1-D), taken where the axial maximum reaches 450 °C; the paper's own Fig. 8,
 # read in the same way, gives the same difference. Its text gives 247 and 255 °C. The operating
 # point, 224 °C, is set by the allowed maximum of 250 °C and lies more than 20 K below both
@@ -1422,7 +1422,8 @@ say("The stated model reproduces Jess and Kern's operating point (<<k:d>> of <<n
 #   conduction and a wall in series; for another reaction system replace `Kinetics.source`
 #   (fields last, pointwise, the change per metre of tube) and `FTTube.inlet_values`, which sets
 #   a feed of H₂ and CO. The layout is five concentrations and the temperature: leave the
-#   concentrations that you do not need at zero. `summary` is for H₂ and CO only. `dim=1` with
+#   concentrations that you do not need at zero. `summary` is for H₂ and CO only. So are
+#   `march_1d` and `critical_tc_march`, which set that feed themselves. `dim=1` with
 #   `U` gives the lumped tube on the same assembly.
 # - `model.critical_tc(tube, ceilings, lo, hi)` (all temperatures in K) follows the start-up
 #   branch and returns the cooling temperature at which the axial maximum reaches each ceiling.
@@ -1437,9 +1438,10 @@ say("The stated model reproduces Jess and Kern's operating point (<<k:d>> of <<n
 # - `scale_post(T, par, D)` rescales effective rate constants to another pellet diffusivity in the
 #   strong-diffusion limit; `D` is required, per volume of pellet and at the temperature `T` (Post
 #   et al.'s value is per volume of bed: divide it by the solid fraction $\rho_b/\rho_p$). For a tube
-#   use `Kinetics(par, post=True, D_post=D)`: it keeps the factor at its value at 224 °C, as R5 does.
+#   use `Kinetics(par, post=True, D_post=D)` with `D` at 224 °C: it keeps the factor at its value
+#   there, as R5 does (another temperature: `T_ref`).
 #   With `post_power=1` the diffusivity `D` stays constant while Jess and Kern's grows with $T$; the
-#   factor then falls along the hot spot, and the limit comes out higher than in R5.
+#   factor then falls along the hot spot, and the limit comes out higher than with the default.
 # - Related pages: `D1.1` (Froment's fixed-bed ladder), `D2.2`, `D2.3` (runaway criteria),
 #   `D3.5` (ethylene oxide multitubular), `C2.7` (Fischer-Tropsch rate laws), `F2.3`.
 

@@ -6,8 +6,8 @@ Pellet diffusivity: Post, M. F. M., van 't Hoog, A. C., Minderhoud, J. K. and Si
 
 **For the Fischer-Tropsch tube of Jess and Kern (2009), the one-dimensional model puts the runaway
 limit only about 3 <!-- claim: r3_gap_K --> K higher than the two-dimensional one, not the 8 K that the paper prints.**
-Rebuilt from the paper's equations, with the heats of reaction taken per mole of H₂ and the wall term of
-the 1-D heat balance as a loss, the limits of the cooling temperature are
+Rebuilt from the paper's equations and its Table 1, with the heats of reaction taken per mole of H₂ and the
+wall term of the 1-D heat balance as a loss, the limits of the cooling temperature are
 249 <!-- claim: r3_TC2D_450_C --> °C (2-D) and 252 <!-- claim: r3_TC1D_450_C --> °C (1-D), taken where the
 axial maximum reaches 450 °C; the paper's own Fig. 8, read in the same way, gives the same
 difference. Its text gives 247 and 255 °C. The operating point, 224 °C, is set by the allowed maximum
