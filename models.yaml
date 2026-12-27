@@ -9826,8 +9826,9 @@ models:
       (J3.4). The correction lowers the voltage error at 1 A/m2 from
       12.14 <!-- claim: rms_spm_I1_mV --> to 0.0451 <!-- claim: rms_spme_I1_mV --> mV, and the remaining error
       falls with the square of the current at low current (order 2.08 <!-- claim: spme_order_I05_I0125 -->).
-      This holds only while the salt concentration stays close to uniform, which on this
-      cell ends near 5 A/m2; at 10 A/m2 the error is 41 <!-- claim: rms_spme_I10_mV --> mV. The errors the paper
+      The square law holds up to about 1 A/m2, while the salt concentration stays close to
+      uniform. At 5 A/m2 about half of the salt at the current collector is gone, and at
+      10 A/m2 the error is 41 <!-- claim: rms_spme_I10_mV --> mV. The errors the paper
       prints for its own cell fall more slowly, for a reason not known. Model against
       model throughout.
     section: J

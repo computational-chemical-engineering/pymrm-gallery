@@ -17,7 +17,7 @@
 # %% [markdown]
 # ---
 # title: "Marquis et al. (2019): when a single particle model can replace the full battery model"
-# description: "The single particle model without (SPM) and with (SPMe) an electrolyte correction, tested against the full model of the 1993 lithium cell. The correction makes the voltage error at low current far smaller and lets it fall with the square of the current, but only while the salt concentration stays close to uniform, which on this cell ends near 5 A/m²."
+# description: "The single particle model without (SPM) and with (SPMe) an electrolyte correction, tested against the full model of the 1993 lithium cell. The correction makes the voltage error at low current far smaller. The error that remains grows with the square of the current up to about 1 A/m², where the salt concentration stays close to uniform, and faster above it; near 5 A/m² about half of the salt at the current collector is gone."
 # categories: [sec:J, struct:S8, struct:S10, struct:S3, tier:T1, data:tier6, phase:liquid-solid]
 # date: 2026-07-31
 # ---
@@ -29,10 +29,11 @@
 # reaction), reduced towards `S3` · **Tier:** T1
 #
 # The full pseudo-two-dimensional battery model
-# ([`J3.4`](../J3.4-doyle-fuller-newman/)) is too expensive for the places most
-# battery models actually run: battery management systems, pack simulations,
-# parameter estimation loops. The industry answer is the *single particle model*
-# (SPM) and its electrolyte-corrected extension (SPMe). This page builds both,
+# ([`J3.4`](../J3.4-doyle-fuller-newman/)) is too expensive for some uses.
+# Battery management systems run equivalent circuit models instead, and in pack
+# simulations its detail is often unnecessary (Marquis et al., page A3693). The simplest
+# physics-based alternative is the *single particle model* (SPM); the SPMe adds a
+# correction for the electrolyte. This page builds both,
 # not as ad-hoc simplifications but as the leading- and first-order terms of a
 # systematic asymptotic expansion, and then measures whether the errors shrink
 # at the rate the asymptotics promise.
@@ -622,6 +623,8 @@ print(f"The second half of that condition, c_e,typ/c_n,max << 1/C_e, holds: C_e 
 print(f"\nC_e at I = 10 is {T6['Ce_doyle_at_I10']:.3f}; Doyle et al. print S_s = {tab2[('S_s', TAB2)]} (Eq. 27). "
       f"C_e against Doyle's S_s formula: identical to below 1e-15 (here {T6['Ce_equals_S_s_gap']:.1e}).")
 print(f"S_c at I = 10 is {s_c(10.0, P):.1e}; Doyle et al. print {tab2[('S_c', TAB2)]:.1e} (Eq. 26).")
+print("The models of this page leave out diffusion inside the particles, so they need S_c << 1 itself, not only "
+      f"S_c << 1/C_e: it is at most {max(T6['_rows']['S_c']):.1e} in the table.")
 print(f"Conditions 2, 4 and 5 hold by at least {T6['table6_conditions_245_min_orders']:.1f} orders of "
       "magnitude at every current in the table.")
 print(f"The first-order quasi-steady profile reaches c = 0 at the collector for I = "
@@ -1088,12 +1091,16 @@ def two_point_slopes(x, e):
     return np.diff(np.log(e)) / np.diff(np.log(x))
 
 
-def table4_metrics(stated=STATED):
+def table4_metrics(stated=STATED, cell=M):
+    """Slopes of Table IV, its SPMe error at 1 C and the salt group ``I L/(D F c_0)`` of that cell at 1 C."""
+    group = (cell["I_typ"] * (cell["L_n"] + cell["L_s"] + cell["L_p"])
+             / (cell["D_e_typ"] * cell["F"] * cell["c_e_typ"]))
     s = {q: two_point_slopes([c for _, c in C_RATES], [stated[f"rms_{q}_{k}"] for k, _ in C_RATES])
          for q in ("spm", "spme")}
     return {"table4_spm_slope_min": float(s["spm"].min()), "table4_spm_slope_max": float(s["spm"].max()),
             "table4_spme_slope_min": float(s["spme"].min()),
-            "table4_spme_slope_max": float(s["spme"].max()), "_s": s}
+            "table4_spme_slope_max": float(s["spme"].max()),
+            "table4_spme_1C_mV": float(stated["rms_spme_1C"]), "table4_salt_group_1C": float(group), "_s": s}
 
 
 T4 = table4_metrics()
@@ -1108,8 +1115,11 @@ print(f"this page's cell, I = {SWEEP_I[-1]:g} to {SWEEP_I[0]:g} A/m2, low to hig
       f"(C_e = {c_e(SWEEP_I[-1], P):.1e} to {c_e(SWEEP_I[0], P):.1e}):")
 for q, name in (("spm", "SPM"), ("spme", "SPMe")):
     print(f"  {name:<5}" + "".join(f"{x:>7.2f}" for x in SLOPE[q][::-1]))
-for k in ("table4_spm_slope_min", "table4_spm_slope_max", "table4_spme_slope_min", "table4_spme_slope_max"):
+for k in ("table4_spm_slope_min", "table4_spm_slope_max", "table4_spme_slope_min", "table4_spme_slope_max",
+          "table4_spme_1C_mV", "table4_salt_group_1C"):
     claims.value(k, T4[k])
+print(f"their cell at 1 C: salt group I L/(D F c_0) = {T4['table4_salt_group_1C']:.2f}, SPMe error "
+      f"{T4['table4_spme_1C_mV']:.2f} mV; this page's cell at 5 A/m2: {T6['salt_group_at_I5']:.2f}")
 
 # %%
 display(Markdown(
@@ -1420,7 +1430,10 @@ def marquis_counts(d):
 
 run_row("Table I L_p 10 % high (data)", marquis_counts(marquis_metrics(dict(M, L_p=1.1 * M["L_p"]))))
 run_row("Table I D_e_typ 10 % high (data)",
-        marquis_counts(marquis_metrics(dict(M, D_e_typ=1.1 * M["D_e_typ"]))))
+        {**marquis_counts(marquis_metrics(dict(M, D_e_typ=1.1 * M["D_e_typ"]))),
+         **table4_metrics(cell=dict(M, D_e_typ=1.1 * M["D_e_typ"]))})
+run_row("Table IV 1 C entries 20 % high (data)", table4_metrics(
+    {**STATED, **{k: 1.2 * STATED[k] for k in ("rms_spm_1C", "rms_spme_1C")}}))
 run_row("printed values rounded instead of truncated (data)",
         marquis_counts(marquis_metrics(M, stated={**STATED, **{
             k: round(v / UNIT[k]) * UNIT[k] for k, v in MQ["_der"].items()}})))
@@ -1585,17 +1598,25 @@ print(f"\n{len(BREAK)} rows over {len(claims.metrics)} claims; {len(_caught)} cl
 #
 # **The reduction pattern, not just the battery.** Solve the leading-order
 # problem, freeze its fluxes, drive one *linear* correction PDE with them, and
-# collect the output corrections by averaging over the domain. It applies
-# wherever a fast transport process coexists with a slow capacity: the `B1.1`
-# pellet with slowly deactivating catalyst, chromatography columns, thermal
-# packs. What carries over: constant operators and one eigendecomposition (or one
+# collect the output corrections by averaging over the domain. It needs a
+# transport process that is fast enough to leave an almost uniform state at leading
+# order, and a correction that stays small for the whole transient. A solid with small
+# temperature differences inside is another candidate (not tried here). A chromatography
+# column is not: at leading order the concentration is a band or a front that moves
+# through the column, not an almost uniform state. What carries over: constant operators and one eigendecomposition (or one
 # `splu`) per transient; the known leading-order flux on the faces with the
 # balancing datum in a Neumann dictionary, so conservation is an identity; and an
 # exact quasi-steady solution to test the operator against.
 #
-# **The applicability calculator.** `salt_group`, `c_e`, `kappa_hat` and the root of the
-# collector concentration cost milliseconds and decide *before* any solve
-# whether the reduction may be used. Look at `salt_group` first: on this cell it is the
+# **The applicability calculator.** `salt_group`, `c_e`, `kappa_hat`, `s_c`, `c_r` and the
+# root of the collector concentration cost milliseconds and show *before* any solve where the
+# reduction may not be used. They do not predict the size of the error: on Marquis et al.'s own
+# cell the salt group is 0.10 at 1 C and the SPMe error 3.04 mV (discharge to 3.2 V), on this cell 1.04
+# and 2.8 mV at 5 A/m² ($0.05\le u\le0.80$). The cells also differ in their open-circuit curves.
+# `SPMe`, `v_spm` and `Cell` contain no diffusion inside the particles, so they need $S_c\ll1$
+# (`s_c`), which is stricter than the $S_c\ll1/\mathcal{C}_e$ of Table VI when $\mathcal{C}_e$ is
+# small. The utilisation at the particle surface runs ahead of its mean by about $S_c/15$, and no
+# comparison between these models shows that. Look at `salt_group` first: on this cell it is the
 # one that binds. The group leaves out the porosity and the transference number; the root
 # of the collector concentration contains both, so use the two together. Any reduced model
 # worth shipping should travel with its own version of these.
@@ -1612,10 +1633,11 @@ print(f"\n{len(BREAK)} rows over {len(claims.metrics)} claims; {len(_caught)} cl
 # Eq. 30; the pair 0.3/0.7 meets that one and not this one.
 #
 # **What not to reuse.** The linearised electrolyte correction where $IL/(DFc_0)$ is
-# not well below one, and
-# the constant-$\kappa$ ohmic term for any electrolyte whose conductivity
-# actually varies: there, use Marquis et al.'s Eqs. 40 with the full
-# $\kappa_e(c_e)$, or stay with the DFN.
+# not well below one: stay with the DFN there. A conductivity that depends on the salt
+# concentration is no reason to drop the ohmic term. Marquis et al.'s Eqs. 40p and 48p take
+# $\kappa_e$ at the typical concentration $c_{e,\rm typ}$, and what this leaves out is of
+# second order in $\mathcal{C}_e$. Give `SPMe` the conductivity and the diffusivity at $c_0$. The
+# error can then be larger than the one measured here.
 #
 # **Cite the source, not this page:** Marquis, S. G., Sulzer, V., Timms, R.,
 # Please, C. P. and Chapman, S. J., *An asymptotic derivation of a single
@@ -1629,6 +1651,7 @@ print(f"\n{len(BREAK)} rows over {len(claims.metrics)} claims; {len(_caught)} cl
 for _lit, _name in (("12.14", "rms_spm_I1_mV"), ("0.0451", "rms_spme_I1_mV"),
                     ("1.04", "salt_group_at_I5"), ("2.07", "salt_group_at_I10"),
                     ("2.8", "rms_spme_I5_mV"), ("41", "rms_spme_I10_mV"),
-                    ("1.2", "table4_spme_slope_min"), ("1.5", "table4_spme_slope_max")):
-    claims.says(_lit, _name)          # the numbers written in the opening
+                    ("1.2", "table4_spme_slope_min"), ("1.5", "table4_spme_slope_max"),
+                    ("0.10", "table4_salt_group_1C"), ("3.04", "table4_spme_1C_mV")):
+    claims.says(_lit, _name)          # the numbers written in the opening and in Reuse
 claims.report();   # the semicolon keeps the notebook from echoing the payload
