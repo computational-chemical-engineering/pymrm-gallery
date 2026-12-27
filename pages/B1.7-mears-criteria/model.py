@@ -290,14 +290,15 @@ def cross(rate, val, lo=1e-6, hi=20.0, n_scan=90, nu=2, bim=None, rtol=1e-10, wh
     val : callable
         Condition; its zeros are returned.
     lo, hi : float, optional
-        Range of ``t``.
+        Range of ``t``. A state deep in the diffusion regime (``Phi`` of 50 or more
+        at first order) needs a ``lo`` below the default.
     n_scan : int, optional
         Scan points.
     nu, bim, rtol
         As for :func:`shoot`.
     which : {"deep", "kinetic", "all"}, optional
-        ``"deep"`` returns the root with the smallest ``t``, the largest-``Phi``
-        state (the deep-side entry into the condition's band);
+        ``"deep"`` returns the root with the smallest ``t``, the lowest centre
+        concentration (the largest ``Phi`` unless the branch folds);
         ``"kinetic"`` the one with the largest ``t``; ``"all"`` every root,
         deep end first.
 

@@ -16,45 +16,48 @@
 
 # %% [markdown]
 # ---
-# title: "The Mears criteria: what each transport-limit test actually guarantees"
-# description: "Mears (1971) collects the diagnostic inequalities that decide whether a measured rate is chemistry or transport, each claiming a 5 % tolerance. This page solves the pellet, film and dispersion problems exactly and measures what each criterion's boundary really admits: the one that is exact, the ones the rounding made liberal, the one that is unsafe near compensation, with a repair of this page's own, and the combined one that covers the pellet only and must be paired with the film test."
+# title: "The Mears criteria: what the pellet, film and axial tests actually guarantee"
+# description: "Mears (1971) collects the diagnostic inequalities that decide whether a measured rate is chemistry or transport, most of them with a stated tolerance of 5 %. This page solves the pellet, film and dispersion problems exactly and measures what the boundary of each solved criterion admits (the volume-change, radial heat and dilution tests are only stated, and the thermal part of the combined test is not solved): the one that is exact, the ones the rounding made liberal, the one that is unsafe near compensation, with a repair of this page's own, and the combined one that covers the pellet only and must be paired with the film test for mass, and with the one for heat when there is a heat effect."
 # categories: [sec:B, struct:S3, struct:S4, tier:T0, data:tier6, phase:gas-solid]
 # date: 2026-08-06
 # ---
 #
-# # The Mears criteria: what each transport-limit test actually guarantees
+# # The Mears criteria: what the pellet, film and axial tests actually guarantee
 #
 # **Catalog ID:** `B1.7` · **Structures:** `S3` (1D steady BVP) + `S4` (axial dispersion) · **Tier:** T0
 #
 # Mears (1971) collects one-line tests that should tell an experimenter whether
 # heat and mass transport change a result by more than 5 %. **Solved exactly for a
-# spherical pellet and an isothermal bed at steady state, two of them can be trusted
-# as printed: the film test for mass at first order (eq. 17), and the axial-dispersion
+# spherical pellet and an isothermal bed at steady state, two of Mears' own tests
+# can be trusted as printed: the film test for mass at first order (eq. 17), and the axial-dispersion
 # test (eqs. 30 and 32) at all conversions computed for orders 1 to 3.** The pellet test
 # for a reaction with a heat effect (eq. 9) is unsafe where that effect nearly cancels
 # the diffusion limitation ($\gamma\beta$, activation energy times heat of reaction in
 # dimensionless form, close to the reaction order), a case the paper sets apart without
 # saying how wide it is: at first order, $\gamma\beta = 0.95$ and $\gamma = 30$ it passes a rate
 # that is 44 % too low even with the stricter constant 0.75 in place of the printed 1.
-# The combined test for pellet and film (eq. 21) covers the pellet only and must be used
-# together with eq. 17, and even a rate that passes both and the isothermal pellet test
-# (eq. 1) can be 11.1 % too low in an isothermal first-order reaction.
+# The combined test for pellet and film (eq. 21) covers the pellet only: it must be used
+# together with eq. 17 and, for a reaction with a heat effect, with the film test for heat
+# (eq. 14), which admits about 5.1 % for $\gamma$ from 10 to 40. Even an isothermal
+# first-order rate that passes eqs. 1, 17 and 21 can be 11.1 % too low.
 #
 # An experimenter measures a rate. Before that number can be called kinetics,
 # gradients must be ruled out in three domains: *intraparticle* (inside the
 # pellet), *interphase* (across the film around it) and *interparticle* (across
-# the reactor). Mears (1971) collects, and in three cases derives, one-line
-# inequalities in **observables** for each domain, almost all carrying the same
+# the reactor). Mears (1971) collects one-line inequalities, several of them his own,
+# in **observables** for each domain, most of them carrying the same
 # promise: satisfy this, and the measured rate deviates from the true one by less
 # than 5 %.
 #
 # Those inequalities are still the standard screening tests. What none of them
-# comes with is a measurement of what the promise is worth: the derivations are
-# first-order perturbation expansions, several right-hand sides are rounded, and
-# one is stated with an unquantified exclusion zone. [`B1.4`](../B1.4-weisz-prater-criterion/)
-# does this audit for the Weisz-Prater criterion alone; this page does it for the
-# rest of the family. The pellet, film and axial criteria are solved against
-# exactly (the volume-change, radial and dilution criteria are only stated), and
+# comes with is a measurement of what the promise is worth: most
+# derivations are first-order perturbation expansions, several right-hand sides are
+# rounded, and two (eqs. 9 and 21) are stated with an exclusion zone of unknown
+# width. [`B1.4`](../B1.4-weisz-prater-criterion/) does this audit for the Weisz-Prater
+# criterion, with and without a heat effect; this page does it for the family that
+# Mears collects. The pellet, film and axial criteria are solved against
+# exactly (the volume-change, radial and dilution criteria are only stated, and the
+# thermal part of eqs. 21 and 22 is not solved), and
 # the page reports, per criterion, the deviation its boundary actually admits:
 #
 # 1. **One criterion is exact.** The interphase mass test (eq. 17) holds its 5 %
@@ -72,7 +75,8 @@
 # 4. **The combined criterion (eq. 21) bounds the pellet effect only.** Against the
 #    rate at surface conditions its boundary admits the same rounding again down to
 #    $\mathrm{Bi}_m = 1$ at orders 1 and 2. It says nothing about the loss
-#    across the film, so it needs eq. 17 beside it; passing eqs. 1, 17 and 21 at
+#    across the film, so it needs eq. 17 beside it, and eq. 14 when there is a heat
+#    effect; passing eqs. 1, 17 and 21 at
 #    once still admits more than twice the 5 %, because the tolerances stack.
 # 5. **The axial-dispersion criterion (eq. 30), Mears' own, holds its claim** at
 #    every conversion and order tested.
@@ -143,7 +147,7 @@ def brk(row, metric, broken):
 # diffusivity) with the criterion $\Phi < 1$.
 #
 # Mears' 1971 review assembles the whole toolbox in that spirit and extends it.
-# Its route to each criterion is *perturbation analysis*: expand the rate in a
+# Its own route to a criterion is *perturbation analysis*: expand the rate in a
 # Taylor series in the concentration and temperature perturbations, and bound the
 # group of observables that keeps the first-order rate deviation below a stated
 # tolerance, usually 5 %. That construction has two systematic consequences this
@@ -800,6 +804,47 @@ print(f"The exothermic side exceeds 5 % for every gamma ({claims['eq14_dev_exo_g
       f"{claims['eq14_dev_exo_gamma40'] * 100:.2f} %) because the perturbation")
 print("linearises exp(): liberal by construction, by about a tenth of a percentage point;")
 print("the endothermic side is conservative by the same curvature.")
+
+# %%
+# A state that passes the tests for the pellet, the film for mass and the combined test, and fails eq. 14:
+# first order, gamma_b = 20, Bi_m = 10, thermal Biot number h r_p/lambda = 0.1, observed Phi_b = 0.30.
+GAP = dict(gamma=20.0, bim=10.0, bih=0.1, Phi=0.30)
+
+
+def heat_film_gap(beta, gamma=GAP["gamma"], bim=GAP["bim"], bih=GAP["bih"], Phi=GAP["Phi"], heat_film=True):
+    """Rate over the rate at bulk conditions, minus 1, from the observables at bulk conditions.
+
+    The two film balances fix the surface state; the pellet is solved with its Prater number and
+    Arrhenius number at that state, at the observable referred to the surface concentration.
+    """
+    ys = 1 - Phi / (3 * bim)
+    ts = 1 + beta * Phi / (3 * bih) * heat_film
+    rate = WeiszHicks(1.0, gamma * beta * ys / ts ** 2, gamma / ts)
+    eta = cross(rate, lambda phi, eta, Phi_s, om, y: Phi_s - Phi / ys)[2]
+    return eta * ys * np.exp(gamma * (1 - 1 / ts)) - 1
+
+
+GAP_BETA = 0.01
+GAP_EXO, GAP_ENDO = heat_film_gap(GAP_BETA), heat_film_gap(-GAP_BETA)
+claims.value("heat_film_gap_exo", GAP_EXO, rtol=1e-6)
+claims.value("heat_film_gap_endo", GAP_ENDO, rtol=1e-6)
+brk("temperature step across the film left out", "heat_film_gap_exo", heat_film_gap(GAP_BETA, heat_film=False))
+brk("temperature step across the film left out", "heat_film_gap_endo", heat_film_gap(-GAP_BETA, heat_film=False))
+_om, _gchi = GAP["Phi"] / GAP["bim"], GAP["gamma"] * GAP_BETA * GAP["Phi"] / GAP["bih"]
+print(f"first order, gamma_b = 20, Bi_m = 10, h r_p/lambda = 0.1, Phi_b = {GAP['Phi']:.2f}, beta_b = +-{GAP_BETA}:")
+print(f"  eq. 17: omega = {_om:.2f} (limit 0.15), passed")
+for _b in (GAP_BETA, -GAP_BETA):
+    _g = GAP["gamma"] * _b
+    _cap = 0.75 / max(1.0, abs(1 - _g))
+    _r21 = (1 + 0.33 * _gchi * np.sign(_b)) / (abs(1 - _g) * (1 + 0.33 * _om))
+    assert GAP["Phi"] < min(_cap, _r21) and _om < 0.15 < _gchi
+    print(f"  beta_b = {_b:+.2f}: capped bound {_cap:.2f} and eq. 21 {_r21:.2f}, both passed; eq. 14: gamma_b |chi| = "
+          f"{_gchi:.2f} (limit 0.15), failed; rate {100 * (GAP_EXO if _b > 0 else GAP_ENDO):+.1f} %")
+claims.says("18.7 %", "heat_film_gap_exo")             # the Reuse section
+_e22 = abs(GAP["gamma"] * GAP_BETA + 0.3 * _gchi)
+assert _e22 > 0.05                                       # the same for both signs of the heat effect
+print("Of the tests in this cell only eq. 14 rejects the state. Eq. 22, stated above and not solved here, contains the")
+print(f"temperature step across the film too: {_e22:.2f} against its limit of 0.05.")
 
 # %%
 # Dimensional cross-checks that never touch the closed forms.
@@ -1579,6 +1624,7 @@ print(f"  pymrm with the film surface, 800 cells, agrees to below 1e-6 (here "
       f"{claims['joint_worst_pymrm_vs_shooting']:.0e}).")
 claims.says("11.1 %", "joint_pass_worst_dev")          # the opening paragraph
 claims.says("44 %", "eq9_window_inside_dev_gb095")
+claims.says("5.1 %", "eq14_dev_exo_gamma40")
 print(f"Two resistances, each inside its own 5 % criterion, compound to {JOINT_WORST * 100:.1f} %. None of "
       "the criteria")
 print("says so; the perturbation derivations treat each resistance alone.")
@@ -2014,7 +2060,7 @@ display(Markdown(f"""
   orders 1 and 2 and $\\mathrm{{Bi}}_m$ from 1 to 100 ({claims['eq21_dev_surface_Bim03'] * 100:.1f} % at $\\mathrm{{Bi}}_m = 0.3$, first
   order). Measured against the rate at bulk conditions the ratio of the exact 5 % state to its bound falls to
   {claims['eq21_ratio_Bim03']:.3f} at $\\mathrm{{Bi}}_m = 0.3$, because the film loss is not in it: apply eq. 17
-  as well. Passing eqs. 1, 17 and 21 at once still admits {JOINT_WORST * 100:.1f} % for an isothermal
+  as well, and eq. 14 when there is a heat effect. Passing eqs. 1, 17 and 21 at once still admits {JOINT_WORST * 100:.1f} % for an isothermal
   first-order reaction, at an interior optimum $\\mathrm{{Bi}}_m = {JOINT_BIM:.2f}$ where eqs. 1 and 17 bind
   at once.
 - **Eq. 30/32, Mears' axial criterion, holds its claim everywhere tested**:
@@ -2028,24 +2074,34 @@ display(Markdown(f"""
 #
 # | Change | Where |
 # |---|---|
-# | Audit your own criterion | write it as `val(phi, eta, Phi, omega, y_s)` and hand it to `cross`, which finds the state where it binds; the default returns the *deep-side* (largest-$\Phi$) state, so use `which="all"` wherever the condition can cross more than once |
+# | Audit your own criterion | write it as `val(phi, eta, Phi, omega, y_s)` and hand it to `cross`, which finds the state where it binds; the default returns the state with the lowest centre concentration (the largest $\Phi$, unless the branch folds), so use `which="all"` wherever the condition can cross more than once; it returns None when no crossing lies between `lo` and `hi`: at first order the default `lo` reaches $\Phi = 49$ and `lo=1e-12` reaches 85; at order 1/2 $\Phi$ stays below 12 |
 # | Different kinetics | any object with `r(y)` and `dr(y)` into `shoot`, `cross` and `Pellet.solve`; keep $\mathcal{F}(1)=1$ so $\Phi$ stays the printed observable |
 # | Film instead of Dirichlet surface | `Pellet(bim=...)` and `shoot(..., bim=...)`: one bc dict, `{a:1, b:Bim, d:Bim}` on the outward normal |
 # | Slab or cylinder | `nu=0` or `1`; the printed thresholds are for the sphere, and the break table shows how much that matters |
-# | A tolerance other than 5 % | change the `0.05` in the `cross` conditions; the bounds scale linearly only at first order |
+# | A tolerance other than 5 % | change the `0.05` in the `cross` conditions; the pellet bounds are proportional to the tolerance only when it is small; the bound of eq. 17 is exactly proportional to it at reaction order 1 |
 # | Axial criterion at your conversion and order | `axial_dev(X, n_react=..., n_z=...)` for $n \ge 1$; the closed form (`n_z=None`) is first order only |
 #
 # **How to screen a measurement, given what is above.** Use eq. 17 as printed: it
-# is exact at first order and close otherwise. For an isothermal pellet, use $0.75/n$, not
-# $1/n$, if the 5 % is meant literally, and take $r_p$ as a radius. If the reaction
+# is exact at first order and within 0.2 percentage points of 5 % for orders 1/2 to 3. For an
+# isothermal pellet, use $0.75/n$, not $1/n$, if the 5 % is meant literally (computed for orders
+# 1/2 to 3; at zero order the paper gives Weisz's value of 6), and take $r_p$ as a radius. If the reaction
 # has a heat effect, of either sign, compute $\gamma\beta$ first: near $\gamma\beta = n$ eq. 9 is no 5 %
 # test. Use this page's capped bound $\Phi < 0.75/\max(n, |n - \gamma\beta|)$, whose largest
 # deviation is printed per order in Section 4; it was tested for orders 1 to 3 and the
 # paper's range of $\beta$, not outside. The window printed there moves with $n$, so do
-# not carry the $n = 1$ window to another order. Apply eq. 17
-# *alongside* eq. 21, never eq. 21 alone, and remember that passing every test
-# still admits the stacked deviation of Section 5 when two resistances sit at
-# their boundaries at once. The axial criterion can be trusted as
+# not carry the $n = 1$ window to another order. **With a heat effect apply the
+# film test for heat (eq. 14) as well, also when the pellet itself is isothermal:** no other test in this list
+# limits the temperature step across the film. The first-order example of Section 3 ($\gamma\beta = 0.2$, mass Biot
+# number 10, thermal Biot number 0.1; with Sh = Nu = 2 this is a pellet with a tenth of the diffusivity and ten
+# times the conductivity of the gas) passes eq. 17, the capped bound and eq. 21, and its rate is 18.7 % too high. The paper finds for typical cases that heat transfer
+# across the film disturbs the rate long before mass transfer does (page 544). With a heat effect
+# the bed also needs the radial heat test (eq. 23, or eq. 26 when the resistance at the wall counts), which this
+# page did not test: it shows whether the bed is isothermal. The paper puts the heat-transport resistances of
+# experimental reactors generally in the order interparticle, interphase, intraparticle (page 545). Use eq. 21
+# only beside the pellet bound above, eq. 17 and, with a heat effect, eq. 14: near $\gamma\beta = n$ it has the
+# same gap as eq. 9, and its thermal part was not tested here. The
+# deviations add up when several resistances sit at their boundaries at once: Section 5 gives
+# 11.1 % for an isothermal first-order reaction with the printed constants. The axial criterion can be trusted as
 # printed for orders 1 to 3, the range computed here.
 #
 # **Reading the paper.** The scan's text layer destroys the criteria; read every
@@ -2054,7 +2110,7 @@ display(Markdown(f"""
 # starts partway down page 1 of the file.
 #
 # **Related pages.** [`B1.4`](../B1.4-weisz-prater-criterion/), the same audit
-# for eq. 1 alone, with the fold analysis this page leans on;
+# for eq. 1 and its extension to a heat effect, with the fold analysis this page leans on;
 # [`B1.1`](../B1.1-thiele-weisz-hicks/), the forward problem behind Section 4;
 # [`B1.6`](../B1.6-prater-relation/), the reduction used in the pellet model;
 # [`A2.1`](../A2.1-danckwerts-boundary-conditions/), the axial vessel and its

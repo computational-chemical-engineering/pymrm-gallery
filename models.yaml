@@ -3153,18 +3153,18 @@ models:
 
   - id: B1.7
     slug: mears-criteria
-    title: "The Mears criteria: what each transport-limit test actually guarantees"
+    title: "The Mears criteria: what the pellet, film and axial tests actually guarantee"
     description: >
       Mears' 1971 review collects the diagnostic inequalities in observables
       (intraparticle, interphase, interparticle) that decide whether a measured
-      rate is chemistry or transport, almost all claiming a 5 % tolerance. This
+      rate is chemistry or transport, most of them with a stated tolerance of 5 %. This
       page solves the pellet, film and dispersion problems exactly at the
       boundary of the pellet, film and axial criteria and reports what each
-      actually admits: eq. 17 is exact at first order, the isothermal
+      actually admits (the volume-change, radial heat and dilution tests are only stated, and the thermal part of the combined test is not solved): eq. 17 is exact at first order, the isothermal
       intraparticle family is liberal by its admitted 0.75-to-1 rounding, eq. 9
       is unsafe in a measured window around the compensation point (a capped bound
       of this page's own is tested as a repair), the combined criterion covers the pellet effect only and
-      must be paired with eq. 17, tolerances stack to 11 % for an isothermal
+      must be paired with eq. 17, and with eq. 14 when there is a heat effect, tolerances stack to 11 % for an isothermal
       first-order reaction, and Mears' own axial criterion holds its claim at
       all conversions computed for orders 1 to 3.
     section: B

@@ -6,15 +6,16 @@
 The experimenter's side of the pellet problem, completing the arc of
 `B1.1`/`B1.4`/`B1.6`: the one-line inequalities in **observables** that decide
 whether a measured rate is chemistry or transport (intraparticle, interphase,
-interparticle), almost all claiming the same promise, *satisfy this and the
+interparticle), most of them with the same promise, *satisfy this and the
 rate deviates by less than 5 %*. This page solves the underlying pellet, film
 and dispersion problems exactly, for a sphere at steady state, and measures what
-the boundary of each pellet, film and axial criterion actually admits.
+the boundary of the pellet, film and axial criteria admits. Not solved are the
+volume-change form (eq. 5), eq. 13 and the thermal part of eqs. 21 and 22.
 
 Mears (1971) collects one-line tests that should tell an experimenter whether
 heat and mass transport change a result by more than 5 %. **Solved exactly for a
-spherical pellet and an isothermal bed at steady state, two of them can be trusted
-as printed: the film test for mass at first order (eq. 17), and the axial-dispersion
+spherical pellet and an isothermal bed at steady state, two of Mears' own tests
+can be trusted as printed: the film test for mass at first order (eq. 17), and the axial-dispersion
 test (eqs. 30 and 32) at all conversions computed for orders 1 to 3.** The pellet test
 for a reaction with a heat effect (eq. 9) is unsafe where that effect nearly cancels
 the diffusion limitation (gamma*beta, activation energy times heat of reaction in
@@ -22,9 +23,11 @@ dimensionless form, close to the reaction order), a case the paper sets apart wi
 saying how wide it is: at first order, gamma*beta = 0.95 and gamma = 30 it passes a rate
 that is 44 % <!-- claim: eq9_window_inside_dev_gb095 --> too low even with the stricter
 constant 0.75 in place of the printed 1. The combined test for pellet and film (eq. 21)
-covers the pellet only and must be used together with eq. 17, and even a rate that passes
-both and the isothermal pellet test (eq. 1) can be 11.1 % <!-- claim: joint_pass_worst_dev -->
-too low in an isothermal first-order reaction.
+covers the pellet only: it must be used together with eq. 17 and, for a reaction with a heat
+effect, with the film test for heat (eq. 14), which admits about
+5.1 % <!-- claim: eq14_dev_exo_gamma40 --> for gamma from 10 to 40. Even an isothermal
+first-order rate that passes eqs. 1, 17 and 21 can be 11.1 % <!-- claim: joint_pass_worst_dev -->
+too low.
 
 ## Provenance
 
@@ -78,7 +81,8 @@ which is also how the literature cites them.
    to 0.1, for orders 1, 2 and 3 at gamma = 30 and order 1 at gamma = 10 and 40.
    Eq. 21, scored with eta referred to the rate at surface conditions, admits 5.8 % <!-- claim: eq21_dev_surface_min --> to
    7.0 % <!-- claim: eq21_dev_surface_max --> for orders 1 and 2 and Bi_m from 1 to 100; it leaves
-   the film loss out and must be paired with eq. 17. Mears' axial criterion
+   the film loss out and must be paired with eq. 17, and with eq. 14 when there is a heat
+   effect. Mears' axial criterion
    holds everywhere tested: 3.91 % <!-- claim: eq30_dev_X02 --> to
    4.95 % <!-- claim: eq30_dev_X099 --> at first order.
 3. **Measures what stacking tolerances costs**: passing eqs. 1, 17 and 21
@@ -121,7 +125,8 @@ row that fails it.
   gives its printed form, its boundary admits 5.8 % <!-- claim: eq21_dev_surface_min --> to
   7.0 % <!-- claim: eq21_dev_surface_max --> for orders 1 and 2 and Bi_m from 1 to 100 and
   11.5 % <!-- claim: eq21_dev_surface_Bim03 --> at Bi_m = 0.3 (first order). It
-  covers the pellet effect only and must be paired with eq. 17.
+  covers the pellet effect only and must be paired with eq. 17, and with eq. 14 when
+  there is a heat effect.
 - 2026-12-23: said that eq. 1's band certifies a deviation of 3135 and eq. 9's
   does not, "because its bound has shrunk below the ignited branch's reach". The
   state with that deviation is unstable
@@ -169,6 +174,19 @@ row that fails it.
 - 2026-11-01: said a final cell maps every one of the 53 agreement metrics to
   the break row that moves it. The cell assigned labels; rows were run on 8 of
   the 53 metrics. Every claim except the three structural identities now has its own row, printed in the break table.
+- 2026-12-27: the advice on how to screen a measurement left out the film test for heat
+  (eq. 14), also for a reaction with a heat effect. A state can pass every test that the
+  advice listed while its rate is 18.7 % <!-- claim: heat_film_gap_exo --> too high (first
+  order, gamma = 20, beta = 0.01, Bi_m = 10, thermal Biot number 0.1); eq. 14 rejects it.
+- 2026-12-27: said that each criterion claims a tolerance of 5 %, that Mears derives three
+  of them in this paper, that all derivations are perturbation expansions and that one
+  criterion has an exclusion zone. Eqs. 16, 18 and 28 state no tolerance, and eq. 27 uses the
+  experimental error in the conversion; the paper presents, among others, eqs. 17 and 21 and takes others of Mears' own from two companion papers; some
+  derivations take another route; eqs. 9 and 21 both have an exclusion zone.
+- 2026-12-27: the title said "each transport-limit test". The volume-change, radial heat and
+  dilution tests are stated on the page and not solved.
+- 2026-12-27: said that the bounds scale linearly with the tolerance only at first order. Only
+  the bound of eq. 17 does so exactly there; the pellet bounds do so only for a small tolerance.
 
 ## Files
 
