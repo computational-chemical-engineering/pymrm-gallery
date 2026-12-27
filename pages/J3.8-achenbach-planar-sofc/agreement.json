@@ -5,7 +5,7 @@
     "pymrm": "3.4.1",
     "numpy": "2.5.4",
     "scipy": "1.18.1",
-    "openblas_coretype": "default",
+    "openblas_coretype": "Haswell",
     "threads": "1"
   },
   "metrics": {
@@ -701,6 +701,62 @@
       "unit": "degC/mm",
       "note": "DIGITISED Fig. 3(b), 1010 to 1040 degC"
     },
+    "gl_cross_10": {
+      "kind": "value",
+      "value": 7.143994000721216,
+      "rtol": 0.02,
+      "unit": "degC/mm",
+      "note": "largest temperature difference over 10 mm, divided by it"
+    },
+    "gl_co_10": {
+      "kind": "value",
+      "value": 2.0160015071152886,
+      "rtol": 0.02,
+      "unit": "degC/mm",
+      "note": "largest temperature difference over 10 mm, divided by it"
+    },
+    "gl_counter_10": {
+      "kind": "value",
+      "value": 5.223049673294804,
+      "rtol": 0.02,
+      "unit": "degC/mm",
+      "note": "largest temperature difference over 10 mm, divided by it"
+    },
+    "gl_counter_map30": {
+      "kind": "value",
+      "value": 4.841029203757166,
+      "rtol": 0.02,
+      "unit": "degC/mm",
+      "note": "counter-flow cell from 1010 to 1040 degC on the line of g_counter_map30"
+    },
+    "hl_cross_U": {
+      "kind": "value",
+      "value": 0.3858721671240092,
+      "rtol": 0.002,
+      "unit": "V",
+      "note": "at 1000 mA/cm2, 85 % utilisation, air temperature rise 100 K"
+    },
+    "hl_co_U": {
+      "kind": "value",
+      "value": 0.35442996389989684,
+      "rtol": 0.002,
+      "unit": "V",
+      "note": "at 1000 mA/cm2, 85 % utilisation, air temperature rise 100 K"
+    },
+    "hl_counter_U": {
+      "kind": "value",
+      "value": 0.4267857825387739,
+      "rtol": 0.002,
+      "unit": "V",
+      "note": "at 1000 mA/cm2, 85 % utilisation, air temperature rise 100 K"
+    },
+    "hl_order": {
+      "kind": "exact",
+      "value": "counter > cross > co",
+      "margin": 0.0887120346094461,
+      "min_margin": 0.03,
+      "note": "voltage order at 1000 mA/cm2; margin is the smallest relative step"
+    },
     "rs_aa100": {
       "kind": "value",
       "value": 2.086473851767482,
@@ -1192,6 +1248,34 @@
     "s_co_grad_min": [
       "l = 0.02 W/K added to the scan"
     ],
+    "gl_cross_10": [
+      "reforming on the whole area, differences over 10 mm"
+    ],
+    "gl_co_10": [
+      "reforming on the whole area, differences over 10 mm"
+    ],
+    "gl_counter_10": [
+      "reforming on the whole area, differences over 10 mm",
+      "base case, differences over half the length"
+    ],
+    "gl_counter_map30": [
+      "reforming on the whole area, differences over 10 mm"
+    ],
+    "hl_cross_U": [
+      "1000 mA/cm2 with all resistances frozen",
+      "1000 mA/cm2 with the air ratio of 300 mA/cm2"
+    ],
+    "hl_co_U": [
+      "1000 mA/cm2 with all resistances frozen",
+      "1000 mA/cm2 with the air ratio of 300 mA/cm2"
+    ],
+    "hl_counter_U": [
+      "1000 mA/cm2 with all resistances frozen",
+      "1000 mA/cm2 with the air ratio of 300 mA/cm2"
+    ],
+    "hl_order": [
+      "1000 mA/cm2 with all resistances frozen"
+    ],
     "c11_map": [
       "Fig. 3(c) axis taken as 100 mm wide"
     ],
@@ -1312,7 +1396,7 @@
     ]
   },
   "rows": {
-    "defined": 36,
-    "recorded": 36
+    "defined": 40,
+    "recorded": 40
   }
 }
