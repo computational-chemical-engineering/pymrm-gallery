@@ -46,6 +46,15 @@ def test_one_march():
     assert math.isclose(stored["t_ED"], ref, rel_tol=1e-6)
 
 
+def test_first_cell_rule():
+    """B frozen, D_B/D_A = 10: 2 sqrt(M) times the first cell at 0.5 keeps the error below 1 %; three times that does not."""
+    m = 1.6e3
+    for n, low, high in ((230, 0.0, 0.01), (76, 0.03, 0.2)):
+        march = RenewalMarch(np.inf, 10.0, n=n, dsigma=0.08, theta_end=5e4)
+        assert (2 * math.sqrt(m) * march.x_f[1] <= 0.5) == (n == 230)
+        assert low < 1 - march.run().danckwerts(m) / math.sqrt(1 + m) < high
+
+
 def test_bulk_gas_not_zero():
     """Bulk gas A_0 = 0.3 A_i, B frozen, rate a - A_0/A_i: the averages divided by
     1 - A_0/A_i give E = 1 without reaction and sqrt(1 + M) with it."""

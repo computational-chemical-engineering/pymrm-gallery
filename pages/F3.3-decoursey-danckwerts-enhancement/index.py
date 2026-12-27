@@ -310,6 +310,7 @@ class Cfg:
     comp_tol: float = 1e-12          # newton tolerance of the tolerance companion
     comp_q: float = 1.0              # q factor of the tolerance companion (a defect when not 1)
     m_hi: float = 1e5                # upper end of the M window of the Table 2 cases
+    layer_n: tuple = (800, 2268)     # V6: the default grid, and one that meets the first-cell rule
 
 
 C0 = Cfg()
@@ -531,6 +532,16 @@ def part_frozen(c, M):
     M["v1_e21_limit_gap"] = float(np.max(np.abs(e21(Ms, 1e12, c.q_power) / d - 1)))
 
 
+def part_layer(c, M):
+    """V6: B frozen at D_B/D_A = 10, M = 1.6e5: the default grid, and one with 2 sqrt(M) times the first cell at 0.5."""
+    m = 1.6e5
+    for tag, n in zip(("default", "rule"), c.layer_n):
+        h = march(c, np.inf, 10.0, n, 0.02, 5e6)
+        x1 = RenewalMarch(np.inf, 10.0, n=n).x_f[1]
+        M[f"v6_{tag}_cell"] = float(2 * math.sqrt(m) * x1)
+        M[f"v6_{tag}_err_pct"] = float(100 * (h.danckwerts(m, c.weight) / e_danckwerts_pfo(m) - 1))
+
+
 def ladder_cases(c, M):
     """The two cases of V3 and V4: the test case and the R1 worst case, as (tag, q, r, M, quantity)."""
     ea, rs, m = TEST
@@ -592,7 +603,7 @@ def part_v5(c, M):
 
 
 F31 = load_claims("F3.1-hatta-regimes")
-ALL = ("closed", "sweep", "big", "test", "frozen", "grid", "steps", "companion", "v5")
+ALL = ("closed", "sweep", "big", "test", "frozen", "grid", "steps", "companion", "v5", "layer")
 
 
 def study(c, parts=ALL, cases=CASES):
@@ -617,6 +628,8 @@ def study(c, parts=ALL, cases=CASES):
         part_companion(c, M)
     if "v5" in parts:
         part_v5(c, M)
+    if "layer" in parts:
+        part_layer(c, M)
     return M
 
 
@@ -812,6 +825,8 @@ say("The largest difference, $100\\,(E_H/E_D - 1)$, is <<w:.4f>> % at $M$ = <<m:
 #   change from a hundredfold tighter Newton tolerance.
 # - **V5**: the domain end raised by half, the start age over a decade either side, and
 #   the quadrature refined (Gauss points and subintervals both doubled).
+# - **V6, the reaction layer** at large $M$ with B in excess, where it is thinner than the
+#   first cells of the default grid of `RenewalMarch`: B frozen, against $\sqrt{1 + M}$.
 
 # %%
 say("V1: with B frozen the extrapolated Danckwerts and Higbie averages meet $\\sqrt{1 + M}$ and "
@@ -834,6 +849,11 @@ say("V3, cells (100 to 400, step 0.01): observed order <<a1:.3f>> at the test ca
     d1=M["v4_test_order"], d2=M["v4_test_errest"], e1=M["v4_worst_order"], e2=M["v4_worst_errest"],
     r=M["v3_finest_over_tol"],
     t=M["v3_tol_effect"], v1=M["v5_domain_change"], v2=M["v5_theta0_change"], v3=M["v5_quad_change"])
+say("V6: B frozen, $D_B/D_A$ = 10, $M = 1.6\\times10^5$. On the default grid of `RenewalMarch` (<<n1>> cells) "
+    "$2\\sqrt{M}$ times the first cell width is <<c1:.2f>> and $E_D$ is off by <<e1:+.2f>> %; with <<n2>> cells it is "
+    "<<c2:.2f>> and the error <<e2:+.2f>> %. The class gives no warning.",
+    n1=C0.layer_n[0], n2=C0.layer_n[1], c1=M["v6_default_cell"], e1=M["v6_default_err_pct"],
+    c2=M["v6_rule_cell"], e2=M["v6_rule_err_pct"])
 
 # %% [markdown]
 # ### The claims
@@ -940,6 +960,7 @@ DEFECTS = [
     ("eta_max = 2 in the domain test", replace(C0, eta_max=2.0), ("v5",), []),
     ("(E_a - 1)^1 under M^2/4 in Eq. (21)", replace(C0, q_power=1), ("closed", "big", "test", "frozen", "grid", "steps"), []),
     ("upwind face value of the eta/2 flux", replace(C0, conv="upwind"), ("grid", "sweep", "test"), [(11.0, "0.02")]),
+    ("V6 on grids a tenth coarser", replace(C0, layer_n=(720, 2041)), ("layer",), []),
     ("backward Euler steps in sigma", replace(C0, scheme="euler"), ("steps",), []),
     ("tolerance companion run with q 1e-6 high", replace(C0, comp_q=1 + 1e-6), ("companion",), []),
     ("start ages 1e-4 to 1e-2", replace(C0, theta0_ladder=(1e-4, 1e-3, 1e-2)), ("v5",), []),
@@ -1016,15 +1037,23 @@ print(f"\n{len(by_row)} rows; {len(_caught)} of {len(claims.metrics)} claims are
 # - `model.RenewalMarch(q, r).run()` returns a `History` with `danckwerts(M)`, `higbie(M)`
 #   and `mean_b0(M)` at every $M$ below the march's end over 30. `q_from_ea(E_a, r)` maps
 #   the paper's $E_a$ to $q$ at any diffusivity ratio.
+# - With B in large excess the grid must also resolve the reaction layer: keep $2\sqrt{M}$
+#   times the first cell width, `RenewalMarch(...).x_f[1]`, at or below 0.5 by raising `n`.
+#   With B frozen the error of $E$ is then below 1 % (V6). For $D_B/D_A \le 1$ the default grid
+#   and end meet this; at $D_B/D_A$ = 10 the default grid does not above $M$ = 20 000. The
+#   class gives no warning.
 # - Eq. (21) is a good explicit estimate for the Danckwerts model over the paper's grid (the
-#   worst error above). For the Higbie model the paper finds it as good as Hikita and Asai's
+#   worst error above). At unequal diffusivities this needs the $E_a$ of the penetration
+#   model: take it from `ea_from_q(q, r)` with $q = B_0/(zA_i)$, not from Eq. (14) and not
+#   from the film value $1 + qD_B/D_A$. At large $M$ Eq. (21) tends to $E_a$, so an error in
+#   $E_a$ passes in full to $E$. For the Higbie model the paper finds it as good as Hikita and Asai's
 #   Eq. (23) (p. 1870); R5 gives the corrections it needs there for $M$ = 0.83 to 660,
 #   largest at $D_B/D_A$ = 0.02. It is not a film-model estimate (`F3.1`). Outside $E_a$ 3
 #   to 21 and $D_B/D_A$ 0.02 to 10 (and the $E_a$ = 100, $D_B/D_A$ = 1 case) this page says
 #   nothing.
 # - For another order ($m \ge 1$ in A, $n \ge 1$ in B) change the rate in
 #   `RenewalMarch._source`, with a non-integer power taken of `np.maximum(u, 0)` (an iterate
-#   slightly below zero otherwise stops the solve); $M$ is then $D_A k_{mn} A_i^{m-1} B_0^n/(k_L^*)^2$, without the
+#   slightly below zero can otherwise stop the solve); $M$ is then $D_A k_{mn} A_i^{m-1} B_0^n/(k_L^*)^2$, without the
 #   factor $2/(m+1)$ of the paper's $M$ (p. 1871).
 # - For $A_0 \ne 0$ set $a = A_0/A_i$ in the condition at $\eta_{\max}$ (`right` in
 #   `RenewalMarch.__init__`) and divide `danckwerts(M)` and `higbie(M)` by $1 - A_0/A_i$: the
