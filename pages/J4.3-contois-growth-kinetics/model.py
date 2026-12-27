@@ -199,7 +199,8 @@ def pair_test(d, c1, c2, se="measured", drop=None, S0_override=None, slopes_prin
     -------
     dict
         Every quantity under the check-value names without the pair suffix. The Fieller
-        limits are nan when the slope of the low-feed culture does not differ from zero.
+        limits are nan when the slope of the low-feed culture does not differ
+        significantly from zero, and with ``common_intercept=False``.
     """
     k, x, y, pe, S0, (g1, g2) = _pair_xy(d, c1, c2, se, drop, S0_override)
     n = len(y)

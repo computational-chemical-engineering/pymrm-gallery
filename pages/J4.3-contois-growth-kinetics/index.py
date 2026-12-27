@@ -17,7 +17,7 @@
 # %% [markdown]
 # ---
 # title: "Contois: does doubling the feed double the half-saturation constant?"
-# description: "Not shown by Contois's own tables: with all the error put in the growth rate, Monod's half-saturation constant A rose by a factor of about 1.6 in both of his pairs of chemostat cultures. With one maximum rate per pair that is more than the factor 1 of Monod's law; whether it differs from 2, the factor of A = b S0 from which Contois derives R = u_m S/(B P + S), depends on the error model. This page refits the tables, tests constant A and proportional A against them, and puts eq. (12) into a pymrm chemostat checked against its closed form."
+# description: "Not shown by Contois's own tables: with the printed nutrient concentrations and all the error put in the growth rate, Monod's half-saturation constant A rose by a factor of about 1.6 in both of his pairs of chemostat cultures. With one maximum rate per pair that is more than the factor 1 of Monod's law; whether it differs from 2, the factor of A = b S0 from which Contois derives R = u_m S/(B P + S), depends on the error model. This page refits the tables, tests constant A and proportional A against them, and puts eq. (12) into a pymrm chemostat checked against its closed form."
 # categories: [sec:J, struct:S1, tier:T2, data:tier1, phase:liquid]
 # date: 2026-11-29
 # ---
@@ -26,8 +26,9 @@
 #
 # **Catalog ID:** `J4.3` · **Structures:** `S1` · **Tier:** T2
 #
-# **Contois's tables do not show it: with all the error put in the growth rate, $A$ rose
-# by a factor of about 1.6 when the feed doubled, in both of his pairs of chemostat cultures.** Contois (1959) concluded
+# **Contois's tables do not show it: with the printed nutrient concentrations and all the
+# error put in the growth rate, $A$ rose by a factor of about 1.6 when the feed doubled,
+# in both of his pairs of chemostat cultures.** Contois (1959) concluded
 # that Monod's half-saturation constant $A$ is proportional to the feed
 # concentration of the limiting nutrient, $A = bS_0$, which makes the specific
 # growth rate $R$ depend on population density $P$ as well as on nutrient $S$,
@@ -552,8 +553,9 @@ display(Markdown(
     f"slope per culture (a common intercept): F = {DATA['F_contois10_pooled_pair2']:.2f}, "
     f"p = {DATA['p_contois10_pooled_pair2']:.3g} (pair 2) and F = "
     f"{DATA['F_contois10_pooled_pair3']:.2f}, p = {DATA['p_contois10_pooled_pair3']:.3g} (pair 3), "
-    f"rejected in {N_C10_REJ} of 2. The pair that rejects depends on the form: eq. (9) with one $b$ "
-    f"also needs one yield $c$ for the pair, eq. (10) does not. Half a unit of one printed R reverses both verdicts: "
+    f"rejected in {N_C10_REJ} of 2. The pair that rejects depends on the form: eqs. (9) and (10), "
+    f"each with one set of constants for the pair, are the same law only when the two cultures "
+    f"share the yield $c$. Half a unit of one printed R reverses both verdicts: "
     f"reading 2A row 2's R of 0.22 as 0.225 gives p = {HALF['p_contois10_pair2_halfunit']:.3f} "
     f"(pair 2) and reading 3A row 5's R of 0.27 as 0.265 gives p = "
     f"{HALF['p_contois10_pair3_halfunit']:.3f} (pair 3).\n\n"
@@ -1149,7 +1151,7 @@ print(f"claims no row fails: {_missing or 'none'}; structural (no row can move):
 #   feeds. Fit the pair with a common $R_m$ and report $r = A_2/A_1$ with its Fieller
 #   interval against 1 and against $\rho$. This rests on two premises. The cultures share
 #   $R_m$: fit one $R_m$ per culture as well and report both, because the interval misses the
-#   true ratio when the two rates differ. They share the yield $c$: with constant $B$ and
+#   true ratio more often the more the two rates differ. They share the yield $c$: with constant $B$ and
 #   $u_m$, eq. (12) gives $A = bS_0$ with $b = Bc/(1 - Bc)$, so $r$ is $\rho$ only for equal yields.
 # - **Weight that fit for your error.** For a constant relative error in $R$ multiply each
 #   squared residual of $1/R$ by $R^2$ (`pair_test(..., weighted=True)`). In the synthetic

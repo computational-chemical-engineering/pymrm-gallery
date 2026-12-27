@@ -1,7 +1,7 @@
 # J4.3: Contois, does doubling the feed double the half-saturation constant?
 
-**Contois's tables do not show it: with all the error put in the growth rate, A rose by a factor of
-about 1.6 <!-- claim: A_ratio_pair2 --> when the feed doubled, in both of his pairs of chemostat cultures.** Contois (1959) concluded
+**Contois's tables do not show it: with the printed nutrient concentrations and all the error
+put in the growth rate, A rose by a factor of about 1.6 <!-- claim: A_ratio_pair2 --> when the feed doubled, in both of his pairs of chemostat cultures.** Contois (1959) concluded
 that Monod's half-saturation constant A is proportional to the feed
 concentration of the limiting nutrient, A = b S0, which makes the specific
 growth rate R depend on population density P as well as on nutrient S,
@@ -76,12 +76,12 @@ cause is not established.
 
 ## Corrections
 
-- 2026-12-27: gave the factor of about 1.6 without its condition. The fits put all the error in the growth rate; an
-  error in the nutrient concentration is in none of the intervals.
+- 2026-12-27: gave the factor of about 1.6 without its condition. The fits take the printed nutrient
+  concentrations as exact and put all the error in the growth rate; an error in the nutrient concentration is in none of the intervals.
 - 2026-12-27: the docstring of `march` said that the scheme conserves s + p to round-off from every start. That holds
   when s + p = 1 at the start, as on the page; from another start the sum has an error of first order in the time step.
 - 2026-12-27: the advice on the A ratio did not say that the common R_m and the comparison with the feed ratio need
-  equal maximum rates and equal yields. It also said that eq. (10) needs one yield for the pair; eq. (9) with one b does.
+  equal maximum rates and equal yields.
 - 2026-12-23: said of the chemostat march that "no data test it". Fig. 1 prints a measured step in dilution rate of a glucose-limited culture, and its
   density falls faster than eq. (12) with eq. (2) allows at 2 <!-- claim: fig1_points_below_limit --> of the 2 points read.
 - 2026-12-23: advised to report the A ratio with the interval of the unweighted fit of 1/R. For a constant
