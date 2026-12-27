@@ -55,7 +55,9 @@
 # 236 mA/cm2 whose hydroxide the bicarbonate from the electrolyte can bind (with the electrolyte-side coefficient FITTED
 # to the figures; 8.3 mA/cm2 with Eq. 34 of the paper). The bicarbonate concentration in the layer is then about 5 % of
 # its bulk value, on average. In the model the turn follows that supply also when the electrolyte is 0.25 or 1.0 M KHCO3
-# and not the 0.5 M of the paper, a change that played no part in the adjustment.
+# and not the 0.5 M of the paper, a change that played no part in the adjustment. It does not keep up with a supply that is
+# raised through the electrolyte-side coefficient: with twice the coefficient, which is a four times higher flow rate in this
+# model, the turn comes at 0.73 times the supply (0.73 also with gas in the pores), and not at 0.89 (0.86).
 #
 # **How to read this.** Fig. 9 of the paper shows the change of the CO current when the catalyst loading is halved. *Flooded*
 # means that liquid fills all pores of the catalyst layer; *wetted* means that a 10 nm liquid film covers the pore walls and gas
@@ -976,7 +978,7 @@ V.update(off_165=off["flooded"][E9.index(-1.65)], off_185=off["flooded"][E9.inde
 V = derived(V)
 for name, kind, opt in SPEC:
     getattr(claims, kind)(name, V[name] if kind == "exact" else float(V[name]), **opt)
-for literal, name in (("25", "depth_base_w"), ("24", "off_size_w"), ("2.75", "per_ph"), ("3.1", "depth_base_f"), ("6.7", "off_size_f"),
+for literal, name in (("0.73", "turn_two_f"), ("0.73", "turn_two_w"), ("0.89", "turn_one_f"), ("0.86", "turn_one_w"), ("25", "depth_base_w"), ("24", "off_size_w"), ("2.75", "per_ph"), ("3.1", "depth_base_f"), ("6.7", "off_size_f"),
                       ("0", "depth_held_f"), ("210", "j_turn_f"), ("203", "j_turn_w"), ("236", "supply"), ("5", "hco3_av_f"), ("5", "hco3_av_w"),
                       ("10.3", "printed_base_w"), ("27.0", "printed_off_size_w"), ("0", "printed_held_w"), ("-0.7", "printed_start_rhe_w"),
                       ("9", "drawn_gain_f"), ("12", "deep_gain_f"), ("8", "drawn_loss_w"), ("7", "deep_loss_w")):
@@ -1113,7 +1115,9 @@ print(f"(here {time.time() - T_START:.0f} s in all, {RUNS.sweeps} sweeps, {RUNS.
 #   These runs solve, but at the most negative potentials the concentrations are far beyond what a dilute-solution model can describe (the values of the base set and of the paper's
 #   warning about precipitation are printed below). The largest grid error found
 #   is that of the flooded layer with 4 mg/cm², printed in *Validation*; use 160 cells when that matters. The flow rate enters through its square root, which was compared with Fig. 11 only.
-# - **Look for the cause with switches.** `reaction`, `buffer`, `ph_co` and `ph_h2` are factors; 0, 0.5 and 1 were tried for each. Change one at a time, and compare at the same potential.
+# - **Look for the cause with switches.** `reaction`, `buffer`, `ph_co` and `ph_h2` are factors; 0, 0.5 and 1 were tried for each. Change one cause at a time, and compare at the same potential.
+#   The pH is one cause with two factors: set `ph_co` and `ph_h2` to 0 together, as in the runs that this page calls *pH held (both reactions)*. With `ph_h2=0` alone the turn of
+#   the wetted layer becomes deeper, not shallower (the depths with one factor at 0 are printed above).
 # - **Stop a curve with a held pH early.** Its K$^+$ concentration grows without the brake of the pH term, to the values printed above at SHE -1.6 V and more beyond it, where a dilute-solution model says nothing. All held curves of this page solve to SHE -1.75 V.
 # - **A flat electrode.** `Planar(Params(c_salt=..., delta=...))`. Tried for 0.1 M KHCO3 with 60 to 160 µm and 0.5 M with 60 to 170 µm.
 # - **Related pages:** `J3.1` (Tafel kinetics), `J3.4` (a porous electrode with an electrolyte), `J3.6` (transport with a coupled potential in a fuel cell), `B1.1` (diffusion with reaction in a pellet).
