@@ -66,7 +66,7 @@ def particle_conductivity(krs, eps):
 
 
 def groups(Re, krs, dtdp, eps=0.4, fw="31", rf="26", nufs="30", nufs_factor=1.0, Bis=INF):
-    """Dimensionless groups of the two-phase bed from the paper's correlations.
+    """Dimensionless groups of the two-phase bed from the paper's correlations, for air (``PR`` = 0.72).
 
     Parameters
     ----------
@@ -249,7 +249,8 @@ class TwoPhaseBed:
     m : int
         Grid multiplier; ``m = 1`` is 42 x 15 cells.
     x_out : float
-        Outlet position; the inlet is at -4 and the wall temperature steps at the face x = 0.
+        Outlet position; the inlet is at -4 and the wall temperature steps at the face x = 0. Do not read closer than
+        about one tube radius to the outlet, and not beyond it: ``profile`` extrapolates without a warning.
     nu : int
         Geometry of the radial divergence: 1 is a cylinder.
     central : bool
@@ -651,6 +652,7 @@ class Config:
     solid_point: object = None        # y1^2 of the solid alone (None: the same point as the fluid)
     case2_K: float = 1.0              # K of case (2)
     unique_fw: str = "31"             # equation for Nu_fw in the uniqueness test
+    unique_low_bis: object = "34"     # lower Bi_s of the uniqueness test
 
     def case1(self, **kw):
         g = {**CASE1, "Bif": self.Bif, "Bis": self.Bis, "NS": self.NS, "NF": CASE1["NF"] * self.NS / CASE1["NS"]}
@@ -1085,7 +1087,9 @@ def study_unique(c, data=None):
         return bi_values(Re, bis) * 2 / np.array(ds)
 
     out = {Re: group(Re, c.fig5_bis) for Re in (100, 200, 400)}
-    bound = np.concatenate([group(Re, "34") for Re in (50, 100, 200, 400)])
+    with34 = {Re: group(Re, c.unique_low_bis) for Re in (50, 100, 200, 400)}
+    bound = np.concatenate(list(with34.values()))
+    (n_100, m_100), (n_400, m_400) = _inside(with34[100]), _inside(with34[400])
     eq36 = [groups(Re, 7.0, 7.5, fw=c.unique_fw)["Bif"] / 3.75 for Re in out]
     full = np.concatenate(list(out.values()))
     n_gt10 = int((np.concatenate([bi_values(Re, c.fig5_bis) for Re in out]) > 10.0).sum())
@@ -1093,7 +1097,8 @@ def study_unique(c, data=None):
     (n_full, m_full), (n_36, m_36) = _inside(full), _inside(eq36)
     return dict(unique=out, spread=spread, c16_min=min(spread.values()), c16_max=max(spread.values()), unique_n=full.size,
                 unique_full_inside=n_full, unique_full_margin=m_full, unique_eq36_inside=n_36, unique_eq36_margin=m_36,
-                unique_low=full.min(), unique_high=full.max(), unique_Bi_gt10=n_gt10, unique34_low=bound.min(), unique34_high=bound.max())
+                unique_low=full.min(), unique_high=full.max(), unique_Bi_gt10=n_gt10, unique34_low=bound.min(), unique34_high=bound.max(),
+                unique34_in_100=n_100, unique34_in_100_margin=m_100, unique34_in_400=n_400, unique34_in_400_margin=m_400)
 
 
 def study_table1(c, data):

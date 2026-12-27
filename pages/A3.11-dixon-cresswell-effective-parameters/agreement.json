@@ -770,6 +770,20 @@
       "min_margin": 0.02,
       "note": "of 3 Reynolds numbers, Eq. 36 in the same range"
     },
+    "unique34_in_100": {
+      "kind": "exact",
+      "value": 0,
+      "margin": 0.0744989392202342,
+      "min_margin": 0.02,
+      "note": "of 6 packings at Re 100 with Eq. 34, in the printed range 0.7 to 1.2"
+    },
+    "unique34_in_400": {
+      "kind": "exact",
+      "value": 6,
+      "margin": 0.0645625958641397,
+      "min_margin": 0.02,
+      "note": "of 6 packings at Re 400 with Eq. 34, in the printed range 0.7 to 1.2"
+    },
     "unique_low": {
       "kind": "value",
       "value": 1.6015446787917003,
@@ -1212,6 +1226,12 @@
     "unique_eq36_inside": [
       "sensitivity: Nu_fw by Eq. 32 in the uniqueness test"
     ],
+    "unique34_in_100": [
+      "sensitivity: uniqueness test, lower Bi_s = Bi_f instead of Eq. 34"
+    ],
+    "unique34_in_400": [
+      "uniqueness test, lower Bi_s = infinity instead of Eq. 34"
+    ],
     "unique_low": [
       "sensitivity: Fig. 5 and uniqueness with Bi_s = Bi_f",
       "sensitivity: Nu_fw by Eq. 32 in the uniqueness test"
@@ -1221,10 +1241,14 @@
       "sensitivity: Nu_fw by Eq. 32 in the uniqueness test"
     ],
     "unique34_low": [
-      "sensitivity: Nu_fw by Eq. 32 in the uniqueness test"
+      "sensitivity: Nu_fw by Eq. 32 in the uniqueness test",
+      "sensitivity: uniqueness test, lower Bi_s = Bi_f instead of Eq. 34",
+      "uniqueness test, lower Bi_s = infinity instead of Eq. 34"
     ],
     "unique34_high": [
-      "sensitivity: Nu_fw by Eq. 32 in the uniqueness test"
+      "sensitivity: Nu_fw by Eq. 32 in the uniqueness test",
+      "sensitivity: uniqueness test, lower Bi_s = Bi_f instead of Eq. 34",
+      "uniqueness test, lower Bi_s = infinity instead of Eq. 34"
     ],
     "fig5_10dp": [
       "all reads of Fig. 5 0.3 high"
@@ -1289,7 +1313,7 @@
     ]
   },
   "rows": {
-    "defined": 36,
-    "recorded": 36
+    "defined": 38,
+    "recorded": 38
   }
 }

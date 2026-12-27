@@ -288,18 +288,19 @@ _d, _fit = B["deep"], B["fits"]
 say("**In the two-phase bed at $Re$ = 50 to 1000 the contact between the solid and the wall shows up in the apparent wall Biot number and hardly in the effective radial Peclet number. "
     "In the paper's formulas the Biot number is fixed and the contact enters through the radial Peclet number. At the paper's case (1) ($Re$ = 50), when the solid/wall Biot number goes from the paper's lower bound, <<g:.2f>>, to infinity, "
     "the deep bed's wall Biot number changes by a factor <<b:.2f>> and its radial Peclet number by <<p:.3f>>; in the formulas the first is fixed and the second changes by <<q:.2f>>. "
-    "The radial Peclet numbers that the paper fitted to its measurements (Fig. 5) lie with the formulas (Eq. 24 is off by a mean factor of <<f:.3f>>, "
-    "the deep two-phase bed with an infinite solid/wall Biot number by <<h:.3f>>); the solid/wall coefficient was not measured, so they do not show which parameter carries the contact.**",
-    g=M.C0.low_bis, b=B["bound_Bi"], p=B["bound_PeR"], q=B["bound_PeR24"], f=B["c12_eq24"], h=B["c12_full"])
+    "The radial Peclet numbers that the paper fitted to its measurements (Fig. 5) lie with the formulas (with an infinite solid/wall Biot number Eq. 24 is off by a mean factor of <<f:.3f>> "
+    "and the deep two-phase bed by <<h:.3f>>; with the paper's lower bound, Eq. 34, by <<f34:.3f>> and <<h34:.3f>>); the solid/wall coefficient was not measured, so they do not show which parameter carries the contact.**",
+    g=M.C0.low_bis, b=B["bound_Bi"], p=B["bound_PeR"], q=B["bound_PeR24"], f=B["c12_eq24"], h=B["c12_full"], f34=B["read_24_max"], h34=B["read_full_max"])
 say("In terms of the wall coefficient $h_{w,eff} = Bi\\,k_{r,eff}/R$ the formulas are not blind to the contact: in case (1) it changes $h_{w,eff}$ by <<q:.2f>>, like $k_{r,eff}$ "
     "(the paper says that its Nusselt number, Eq. 39, depends on the solid/wall coefficient, p. 669), against <<h:.2f>> for the full bed.", q=B["bound_PeR24"], h=B["bound_hw"])
 say("At 10 particle diameters with an infinite solid/wall Biot number the full bed's wall Biot number is <<bi:.1f>> (area weights) against 3.97 for the fluid, "
-    "and its radial Peclet number is <<p1:.2f>> to <<p2:.2f>> times Eq. 24 over three weightings. The range that the paper prints for the measured group $Bi\\,d_p/R$ (p. 671) "
-    "holds Eq. 36 at <<n:d>> of 3 Reynolds numbers and the deep full bed at <<k:d>> of <<m:d>>; with Eq. 34 for the solid/wall Biot number the deep full bed has <<l34:.2f>> to <<h34:.2f>> for that group. "
+    "and its radial Peclet number is <<p1:.2f>> to <<p2:.2f>> times Eq. 24 over three weightings. The paper prints the range 0.7 to 1.2 for the measured group $Bi\\,d_p/R$ at $Re$ 40 to 400 (p. 671). "
+    "Eq. 36 lies in it at <<n:d>> of 3 Reynolds numbers. With an infinite solid/wall Biot number the deep full bed lies in it at <<k:d>> of <<m:d>> values. With the paper's lower bound, Eq. 34, "
+    "it has <<l34:.2f>> to <<h34:.2f>> at $Re$ 50 to 400. It lies in the range for <<i4:d>> of 6 packings at $Re$ = 400, for about half of them at $Re$ = 200 and for <<i1:d>> of 6 at $Re$ = 100. "
     "Of the <<nb:d>> confidence intervals of Fig. 5 with two readable ends, <<ba:d>> hold Eq. 24 and <<bb:d>> hold the deep full bed. "
     "A wider range of the solid/wall Biot number and the decay rate along the bed follow.",
     bi=B["c8_Bi"], p1=B["c8_PeR_min"], p2=B["c8_PeR_max"], n=B["unique_eq36_inside"], k=B["unique_full_inside"], m=B["unique_n"],
-    l34=B["unique34_low"], h34=B["unique34_high"], nb=B["bars_read"], ba=B["bars_eq24"], bb=B["bars_full"])
+    l34=B["unique34_low"], h34=B["unique34_high"], i4=B["unique34_in_400"], i1=B["unique34_in_100"], nb=B["bars_read"], ba=B["bars_eq24"], bb=B["bars_full"])
 say("**A wider range.** From $Bi_s$ = 2, which is below the paper's lower bound, to infinity the factors (largest value over the smallest) are <<b:.2f>> for the full bed's $Bi$, <<p:.3f>> for its $Pe'_R$ and "
     "<<q:.2f>> for Eq. 24. At $Bi_s = \\infty$ the decay rate of the formulas is <<mu:.3f>> times that of the full bed. **Depth.** The factor on $Bi$ depends on the depth: with infinite $Bi_s$ it is "
     "<<n1:.1f>> to <<n2:.1f>> at 3.8 $d_p$, <<b1:.1f>> to <<b2:.1f>> at 10 $d_p$ over three weightings and <<bd:.1f>> far downstream (least squares; <<bdr:.1f>> by the ratio rule), and one fit "
@@ -610,7 +611,7 @@ say("At one Reynolds number the full bed spreads by a factor <<a:.2f>> to <<b:.2
     a=B["c16_min"], b=B["c16_max"])
 say("**Against the measured Biot numbers.** The paper compares Eq. 37 with measured Biot numbers from several laboratories (Fig. 2) and calls it \"fairly close\" (p. 668). It states that for $40 \\le Re \\le 400$ "
     "\"the Biot number lies in the range (0.7 to 1.2)\" times $R/d_p$ (p. 671). Fig. 2 is not digitised here. Eq. 36 is inside that range at <<a:d>> of 3 Reynolds numbers, the full bed with $Bi_s = \\infty$ at <<b:d>> of <<n:d>> values "
-    "(<<c:.2f>> to <<d:.2f>>). As for $Pe_R$, the measured values lie with the formula and not with the full bed. The paper calls its Biot numbers \"a relatively small body of data\" selected from the literature and says that the fit is insensitive to $Bi$ when $Bi \\ge 10$, so that data on beds of large $d_t/d_p$ \"should be rejected\" (p. 671); <<g:d>> of the <<n:d>> full-bed values are above 10. With Eq. 34 for $Bi_s$ the deep full bed has <<e:.2f>> to <<f:.2f>> ($Re$ 50 to 400).",
+    "(<<c:.2f>> to <<d:.2f>>). As for $Pe_R$, the measured values lie with the formula and not with the full bed at an infinite solid/wall Biot number. Some symbols of Fig. 2 between $Re$ 60 and 150 lie above the range, up to about 1.6 (read by eye). The paper calls its Biot numbers \"a relatively small body of data\" selected from the literature and says that the fit is insensitive to $Bi$ when $Bi \\ge 10$, so that data on beds of large $d_t/d_p$ \"should be rejected\" (p. 671); <<g:d>> of the <<n:d>> full-bed values are above 10. With Eq. 34 for $Bi_s$ the deep full bed has <<e:.2f>> to <<f:.2f>> ($Re$ 50 to 400).",
     a=B["unique_eq36_inside"], b=B["unique_full_inside"], n=B["unique_n"], c=B["unique_low"], d=B["unique_high"], e=B["unique34_low"], f=B["unique34_high"], g=B["unique_Bi_gt10"])
 
 # %% [markdown]
@@ -756,6 +757,7 @@ SPEC = [  # (name, kind, options)
     ("unique_full_inside", "exact", dict(margin=B["unique_full_margin"], min_margin=0.02, note="of 18 full-bed values of Bi d_p/R in the printed range 0.7 to 1.2")),
     ("unique_Bi_gt10", "exact", dict(note="of 18 full-bed values of Bi (Bi_s infinite) above 10")),
     ("unique_eq36_inside", "exact", dict(margin=B["unique_eq36_margin"], min_margin=0.02, note="of 3 Reynolds numbers, Eq. 36 in the same range")),
+    *[(f"unique34_in_{r}", "exact", dict(margin=B[f"unique34_in_{r}_margin"], min_margin=0.02, note=f"of 6 packings at Re {r} with Eq. 34, in the printed range 0.7 to 1.2")) for r in (100, 400)],
     *[(n, "value", V(1e-5)) for n in ("unique_low", "unique_high", "unique34_low", "unique34_high")],
 ]
 for name, kind, opt in SPEC:
@@ -798,6 +800,8 @@ ROWS = [  # (label, configuration, studies rerun)
     ("k_rs/k_g twice as high, 95 % intervals", D(krs_factor=2.0), ("bars",)),
     ("all reads of Fig. 5 0.3 high", D(fig5_shift=0.3), ("fig5_depth",)),
     ("sensitivity: Nu_fw by Eq. 32 in the uniqueness test", D(unique_fw="32"), ("unique",)),
+    ("sensitivity: uniqueness test, lower Bi_s = Bi_f instead of Eq. 34", D(unique_low_bis="Bif"), ("unique",)),
+    ("uniqueness test, lower Bi_s = infinity instead of Eq. 34", D(unique_low_bis=np.inf), ("unique",)),
     ("runs, pymrm bed only: upwind convection", D(runs_central=False), ("runs",)),
     ("parabola in place of J0 in Eqs. 49 and 50", D(parabola=True), ("table1",)),
     ("wall at 100 C instead of the printed T_w", D(t_wall=100.0), ("table1",)),
@@ -852,11 +856,19 @@ say("- **Take Eqs. 22 to 24 as a set, for steady state, and not at low $Re$.** A
 
 # %% [markdown]
 # - **To compare a two-phase model with one-phase parameters,** fit the one-phase bed to the profile of the full one
-#   (`apparent`, `deep_parameters`) and say which phase, weights and depth were used.
+#   and say which phase, weights, depth and axial Peclet number were used. The last one matters at low $Re$ (case (2) at
+#   the start of the Results). `apparent(bed, x, pe_a)` fits the fluid profile at one depth. `deep_parameters(g)` takes the
+#   slowest mode of the fluid far downstream, with $Pe'_A$ from Eq. 23. Use the second one far downstream. Where the
+#   profile is nearly flat, the fit at one depth stops with the error `Singular matrix` or returns a wrong pair without a
+#   message. For `groups(1000, 8, 20)` it stops where the mean of $1-T$ is still 0.05.
 # - **One collocation point** gives one parabola, whose Biot number is that of its own wall condition. For the shape of the profile near a wall with a
 #   large Biot number use more points (`SpectralBed(g, n)`) or a grid.
-# - **Another bed:** `groups(Re, krs, dtdp, ...)` gives the groups from the paper's correlations, `TwoPhaseBed(g, m)` solves it. Keep cells inside
-#   the wall layer, whose width is about $(N_F + N_S)^{-1/2}$ tube radii.
+# - **Another bed:** `g = groups(Re, krs, dtdp, ...)` gives the groups from the paper's correlations for air ($Pr$ = 0.72 is fixed in
+#   `model.py`), with a voidage of 0.4 and an infinite $Bi_s$ unless you pass `eps` and `Bis`. Eq. 30 is printed for $Re$ > 100 and
+#   $d_t/d_p$ > 8, Eq. 31 for $Re$ 1 to 2000. The paper says that Eq. 28 appears to overestimate $Pe_{AF}$ seriously for columns of
+#   small diameter (p. 667). `TwoPhaseBed(g, m).solve()` solves a bed that ends at `x_out` = 8 tube radii. For a deeper bed set
+#   `x_out` at least one tube radius beyond the last depth that you read; beyond the outlet the profile is extrapolated without a
+#   warning. Keep cells inside the wall layer, whose width is about $(N_F + N_S)^{-1/2}$ tube radii.
 # - **Related pages:** `A2.5`, `A2.6` (axial and radial Peclet numbers of the fluid), `A3.4` (particle to fluid transfer), `A3.12`
 #   (stagnant bed conductivity), `A3.15` (one phase with a wall step), `D1.1` (a reactor that takes the two effective parameters as given).
 
