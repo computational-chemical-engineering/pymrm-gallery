@@ -597,13 +597,13 @@ say("Part II assumes that $k_{1p} + k_{1o}$ is so high that \"A and B will not c
 assert M.semibatch_finite_k1(10, 0.105, 0.026, 20, rates=(M.K1P / M.K2O, M.K1O / M.K2O, M.K2P / M.K2O)) == M.semibatch_finite_k1(10, 0.105, 0.026, 20)
 
 
-def finite_k1(a, F, Da_bar, k, **kw):
-    """(X_S, S_T, largest zone over the contents) with 20 parts, or None when the function stops.
+def finite_k1(a, F, Da_bar, k, parts=20, **kw):
+    """(X_S, S_T, largest zone over the contents) with ``parts`` feed parts, or None when the function stops.
 
     ``k`` is k1/k2 of one pair; None takes the four couplings with the printed constants.
     """
     try:
-        return M.semibatch_finite_k1(a, F, Da_bar, 20, rates=None if k is None else (k, 0.0, 0.0), zone_ratio=True, **kw)
+        return M.semibatch_finite_k1(a, F, Da_bar, parts, rates=None if k is None else (k, 0.0, 0.0), zone_ratio=True, **kw)
     except RuntimeError:
         return None
 
@@ -620,14 +620,17 @@ _way = [(*q_, lo_) for q_, _, lo_ in _lim] + [(*q_, 0.001, None) for q_ in _four
 _w6, _w5 = ([finite_k1(*c_, cb_end=e_) for c_ in _way] for e_ in (1e-6, 1e-5))
 assert all(_w6) and max(abs(p[0] - q[0]) for p, q in zip(_w6, _w5)) < 1e-4, "cb_end = 1e-6 gives a value that 1e-5 repeats"
 assert finite_k1(10, 0.105, 0.1, 20, cb_end=1e-6) is None, "cb_end = 1e-6 has a limit too"
+assert finite_k1(10, 0.2, 0.1, 40), "a larger excess of A (aF = 2) moves the limit down"
+_h6, _h5 = (finite_k1(10, 0.105, 0.001, None, parts=100, cb_end=e_) for e_ in (1e-6, 1e-5))
+assert _h6 is None and _h5, "with 100 parts the four couplings need cb_end = 1e-5"
 print("largest k1/k2 tried that stops, one pair, 20 parts, C_B = 1e-9 at the end of a part; X_S with cb_end = 1e-6:")
 for (q_, hi_, lo_), h_, w_ in zip(_lim, _hi, _w6):
     print(f"  a = {q_[0]}, F = {q_[1]:g}, Da-bar = {q_[2]:g}: stops at {lo_} (product with Da-bar {lo_ * q_[2]:.0f}; X_S = {w_[0]:.4f}), "
           f"value at {hi_} (product {hi_ * q_[2]:.0f}; largest zone {h_[2]:.0f} times the contents)")
-say("**Limit of the function.** `semibatch_finite_k1` stops with \"B is not used up\" when the first reaction is too slow against engulfment. The measure is $k_1/k_2$ times $\\overline{\\mathrm{Da}}$, not $k_1/k_2$ alone: "
-    "at $a = 10$ and $F = 0.105$ it stops for $k_1/k_2$ = 10 000 at $\\overline{\\mathrm{Da}}$ = 0.001, and returns a value for 0.5 at $\\overline{\\mathrm{Da}}$ = 10. The four couplings with the printed constants "
-    "stop at $\\overline{\\mathrm{Da}}$ = 0.001 and give a value at 0.005 (both volume ratios). An earlier end of the part, `cb_end=1e-6`, returns a value in all these cases, and $10^{-5}$ gives the same $X_S$ to better than $10^{-4}$; "
-    "it has a limit too ($k_1/k_2$ = 20 at $\\overline{\\mathrm{Da}}$ = 0.1 still stops).")
+say("**Limit of the function.** `semibatch_finite_k1` stops with \"B is not used up\" when the first reaction is too slow against engulfment. The measure is $k_1/k_2$ times $\\overline{\\mathrm{Da}}$, not $k_1/k_2$ alone, and the limit falls when A is in larger excess: "
+    "at $a = 10$ and $F = 0.105$ it stops for $k_1/k_2$ = 10 000 at $\\overline{\\mathrm{Da}}$ = 0.001, and returns a value for 0.5 at $\\overline{\\mathrm{Da}}$ = 10; at $\\overline{\\mathrm{Da}}$ = 0.1 it stops for 80 at $aF$ = 1.05 and returns a value for 40 at $aF$ = 2. The four couplings with the printed constants "
+    "stop at $\\overline{\\mathrm{Da}}$ = 0.001 and give a value at 0.005 (both volume ratios). An earlier end of the part, `cb_end=1e-6`, returns a value in all these cases (20 parts), and $10^{-5}$ gives the same $X_S$ to better than $10^{-4}$; "
+    "it has a limit too ($k_1/k_2$ = 20 at $a = 10$, $F = 0.105$, $\\overline{\\mathrm{Da}}$ = 0.1 still stops, and so do the four couplings at $a = 10$, $\\overline{\\mathrm{Da}}$ = 0.001 with 100 parts).")
 assert min(B["finite_shift"]) > 0, "finite k1 raises X_S, as the decrease with k1 in I Table 7"
 assert max(abs(p - q[0]) for p, q in zip(_f7, B["finite"])) < 1e-5
 
@@ -823,8 +826,8 @@ print(f"run time (here {time.time() - T_START:.1f} s; " + ", ".join(f"{k} {v:.1f
 #
 # - **Use the sigma-free limit** (`limit(a, F, Da_bar)`) for a slow feed. A finite $\sigma$ (`semibatch`) can stand for the feed time over the bulk mixing time (I eq. 30), but not for a fast feed: it leaves out self-engulfment, so few parts give a lower $X_S$, while all B at once gives a higher one (`batch`). Part II calls one part without self-engulfment "physically unrealistic" (p. 96).
 # - **A steady stirred tank needs no march:** `tank_steady` for two reactions, `tank_steady_newton` for four.
-# - **From a stirred vessel to Da:** $E = 0.05776(\varepsilon/\nu)^{1/2}$ with the dissipation rate where the feed reacts ("in the reaction zone", II p. 98), then $\overline{\mathrm{Da}} = k_2c_{B0}/[E(1+a)]$. That is the value at the feed point only if a part is used up close to it: in R2 a part lasts about 2 to 5 times $1/E$. For the four couplings (`tank_steady_newton`, and `semibatch_finite_k1` without `rates`) put $k_{2o}$ in place of $k_2$ (II p. 94).
-# - **Other fast-slow pairs:** `limit`, `semibatch`, `batch` and `tank_steady` take any pair A + B → R (instantaneous), R + B → S with second-order rates. `yield_q` holds only for $c_{B0} = c_{C0}$ and one mole of A fed per mole of B and of C (II eqs. 63 and 64). `semibatch_finite_k1` computes the four couplings of the papers; for one pair with your own rate constants call it with `rates=(k1/k2, 0, 0)` and $\overline{\mathrm{Da}}$ on $k_2$. The function stops with "B is not used up" when $k_1/k_2$ times $\overline{\mathrm{Da}}$ (the first reaction against engulfment) is too small; $k_1/k_2$ alone does not decide. With 20 parts, $a = 10$ and $F = 0.105$ it stops for $k_1/k_2$ = 80 at $\overline{\mathrm{Da}}$ = 0.1 and for 10 000 at $\overline{\mathrm{Da}}$ = 0.001, and returns a value for 100 and for 20 000; the four couplings with the printed constants stop at $\overline{\mathrm{Da}}$ = 0.001. In these cases `cb_end=1e-6` returns a value; repeat it with `1e-5` to see that $X_S$ does not depend on the end chosen (R9). `zone_ratio=True` also returns the largest zone over the reactor contents. Above 1, I eq. 29 has a negative weight; for one pair the ratio passed 1 before the function stopped (R9), so it is an early warning.
+# - **From a stirred vessel to Da:** $E = 0.05776(\varepsilon/\nu)^{1/2}$ with the dissipation rate where the feed reacts ("in the reaction zone", II p. 98), then $\overline{\mathrm{Da}} = k_2c_{B0}/[E(1+a)]$. That is the value at the feed point only if a part is used up close to it: in the five parts of R2 it lasts about 2 to 5 times $1/E$. For the four couplings (`tank_steady_newton`, `semibatch` and `limit` with `scheme=M.FOUR`, and `semibatch_finite_k1` without `rates`) put $k_{2o}$ in place of $k_2$ (II p. 94).
+# - **Other fast-slow pairs:** `limit`, `semibatch`, `batch` and `tank_steady` take any pair A + B → R (instantaneous), R + B → S with second-order rates. `yield_q` holds only for $c_{B0} = c_{C0}$ and one mole of A fed per mole of B and of C (II eqs. 63 and 64). `semibatch_finite_k1` computes the four couplings of the papers; for one pair with your own rate constants call it with `rates=(k1/k2, 0, 0)` and $\overline{\mathrm{Da}}$ on $k_2$. The function stops with "B is not used up" when $k_1/k_2$ times $\overline{\mathrm{Da}}$ (the first reaction against engulfment) is too small; $k_1/k_2$ alone does not decide, and the limit falls when A is in larger excess (R9). With 20 parts, $a = 10$ and $F = 0.105$ it stops for $k_1/k_2$ = 80 at $\overline{\mathrm{Da}}$ = 0.1 and for 10 000 at $\overline{\mathrm{Da}}$ = 0.001, and returns a value for 100 and for 20 000; the four couplings with the printed constants stop at $\overline{\mathrm{Da}}$ = 0.001. In these cases, with 20 parts, `cb_end=1e-6` returns a value; the four couplings at $a = 10$ and $\overline{\mathrm{Da}}$ = 0.001 with 100 parts need `1e-5`. Repeat a value with a second end: equal values show that $X_S$ does not depend on the end chosen (R9), not that zones larger than the reactor contents have no effect. `zone_ratio=True` also returns the largest zone over the reactor contents. Above 1, I eq. 29 has a negative weight. The function can stop only after the ratio has passed 1 in an earlier part, so the ratio warns of the stop; it does not say that $X_S$ is wrong.
 # - **Stay inside the papers' conditions:** Sc ≪ 4000, $F$ ≪ 1, A not short of the B fed, B fed slowly against bulk mixing and against the vortex lifetime (I p. 87, II p. 96), and for the tank a residence time above $1000/E$ (II p. 97). The page does not test the first two, nor that the feed is slow.
 # - **Related pages:** `A2.8` (bounds on conversion for one premixed feed), `A2.4` (tanks in series) and `A2.1` (axial dispersion and its boundary conditions).
 

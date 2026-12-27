@@ -193,7 +193,7 @@ def tank_steady(a, F, Dab, rtol=RTOL):
 def tank_steady_newton(a, F, Dab, scheme=FOUR):
     """Steady tank for the four reactions with ``pymrm.newton``; (X_S, S_T, result).
 
-    ``Dab`` is Da-bar on k2o (II p. 94).
+    ``Dab`` is Da-bar on k2o (II p. 94); with ``scheme=SIMPLE`` on k2.
     Unknowns (A, Z, W), each over its feed value, solve (a + v) <C> = v C_T + a C_feed.
     S follows from the same balance.
     """
@@ -323,7 +323,8 @@ def semibatch_finite_k1(a, F, Dab, sigma, k1_factor=1.0, cb_end=1e-9, rates=None
     ``Dab`` is Da-bar on k2o (II p. 94).
     ``rates`` = (k1p, k1o, k2p), each over k2o, replaces the printed constants.
     One pair A + B -> R, R + B -> S is ``rates=(k1/k2, 0, 0)``, with ``Dab`` on its k2.
-    Raises RuntimeError ("B is not used up") when k1/k2 times Da-bar is too small; a larger
+    Raises RuntimeError ("B is not used up") when k1/k2 times Da-bar is too small (the limit
+    also falls when A is in larger excess); a larger
     ``cb_end`` (1e-6) moves that limit down.
     The part ends at C_B = ``cb_end``; the last zones can then exceed the reactor contents.
     ``zone_ratio`` True returns the largest zone volume over the reactor contents as a third value.
