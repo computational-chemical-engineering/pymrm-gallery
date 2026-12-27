@@ -730,7 +730,8 @@ print(f"run time (here {time.time() - T_START:.0f} s; " + ", ".join(f"{k} {v:.0f
 # - **Isotropic light** (`collimation=2`) acts as twice the absorbance in this model. Tried in the same way.
 # - **An unstirred layer lit for a time $\tau$** without flow is the run with an even velocity, with $\tau$ as the
 #   residence time. `channel_report` gives its loss as `light_only`; its `conversion` and `both` are for laminar flow.
-#   For your own $\tau$, take `g = model.numbers_from_lab(...)` and call `model.conversion(A=g["A"], b=g["b"],
+#   For your own $\tau$, take `g = model.numbers_from_lab(...)` with the same arguments as `channel_report`, without
+#   `X` (also `quantum_yield` and `both_sides`), and call `model.conversion(A=g["A"], b=g["b"],
 #   dose=tau / g["tau_r"], daii=g["daii"], v=g["v"], flow="flat")`. Tried in the same way.
 # - **To reduce the loss** at absorbance 10, lower the flux and lengthen the stay at the same dose (table of R1); the
 #   amount converted per lit area and time then falls almost in proportion to the flux. If the solubility allows it,
