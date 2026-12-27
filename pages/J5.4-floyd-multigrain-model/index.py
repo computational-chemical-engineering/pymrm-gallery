@@ -43,7 +43,7 @@
 # volume of that layer or faster. It is 20 % instead of 30 % if the site concentration counts per litre of
 # crystallite instead of per litre of porous particle, and a product more porous than the catalyst can remove it.
 # The examples are for 4 mol/L of propylene. With the flow that replaces consumed monomer (an estimate), the first
-# grain loses nothing above about 9 mol/L; pure liquid propylene has 10.9.
+# grain loses nothing above about 9 mol/L; without that flow it still loses 27 % there. Pure liquid propylene has 10.9.
 # With one growth factor for the whole particle, as in Eq. 31, and no micro resistance, the rate rises from the
 # start. The table in "The growing particle" gives the loss for each set of terms, and the limits are computed there.
 #
@@ -332,8 +332,9 @@ say("**The loss and its conditions.** The paper writes that \"as the polymer par
     "A60 has a kinetic activity of <<kin:.0f>> g/(g cat h) and shows <<c17_obs:.0f>> at the start (quasi-steady); its loss for each set of terms is in the table above, "
     "with the monomer flow as an estimate. With storage and film it starts at <<c22_obs:.0f>>, and the rate is lowest after <<c22_t_min:.1f>> s, at <<c22_d_min:.2f>> times the original diameter; "
     "the particle of observed 4000 starts at <<o40_obs:.0f>> and is lowest after <<o40_t_min:.1f>> s, at <<o40_d_min:.2f>> times. In all runs of the table the minimum lies at <<t_min_first:.0f>> to <<t_min_last:.0f>> s, "
-    "and the rate rises from there on. With storage and film the loss is gone above $D_l$ = <<lim_Dl:.2f>>e-6 cm²/s (with the flow above <<lim_Dl_flow:.2f>>e-6, and with the flow at 1e-6 cm²/s above <<lim_M_flow:.1f>> mol/L of propylene, where the pure liquid has <<pureM:.1f>>), where Table I "
-    "runs to 1e-5; below $k_pC_*$ = <<lim_kC:.2f>> 1/s at 60 µm and 1e-6 cm²/s; and when $D_l$ of a shell rises as $g^{<<lim_q_storage_film:.2f>>}$ or faster (checked on eleven points "
+    "and the rate rises from there on. With storage and film the loss is gone above $D_l$ = <<lim_Dl:.2f>>e-6 cm²/s, where Table I runs to 1e-5 (with the flow above <<lim_Dl_flow:.2f>>e-6). "
+    "With the flow and 1e-6 cm²/s it is gone above <<lim_M_flow:.1f>> mol/L of propylene, where the pure liquid has <<pureM:.1f>>; without the flow a loss of <<M9:.0f>> % remains at 9 mol/L. "
+    "Without the flow it is also gone below $k_pC_*$ = <<lim_kC:.2f>> 1/s at 60 µm and 1e-6 cm²/s; and when $D_l$ of a shell rises as $g^{<<lim_q_storage_film:.2f>>}$ or faster (checked on eleven points "
     "beyond these limits, up to $g^1$ and 1e-5 cm²/s and down to 0.66 1/s: smallest ratio <<beyond_min:.4f>>). Without storage and film <<lowp:.1f>> % remains at 1e-5 cm²/s, "
     "which has the modulus of a60. If $C_*$ counts per litre of crystallite the loss is smaller (<<bsf_loss:.0f>> % with storage and film), back after <<bsf_back:.0f>> s. The density does not settle the basis: "
     "the paper calls $\\rho_c$ the density of the catalyst particle (p. 2959), and 2.0 g/cm³ at porosity 0.4 then means a solid of <<solid:.1f>> g/cm³, heavier than MgCl₂ (2.3) or TiCl₃ (2.6; both handbook values); as a crystallite density 2.0 is below both. "
@@ -341,7 +342,7 @@ say("**The loss and its conditions.** The paper writes that \"as the polymer par
     "A film ten times thicker ($Bi$ = 8) leaves <<bi8:.3f>>, and with the monomer flow no loss (<<bi8f:.3f>>): this is a sensitivity only, since it means $Sh$ = <<sh8:.1f>>, "
     "below the minimum of 2 for a sphere.",
     bi8=M.study_loss("x", s=S, Bi=8.0)["x_min"], bi8f=M.study_loss("x", s=S, Bi=8.0, phi_m=PHI_M)["x_min"], big_bm=B["big_back"] / 60, bsf_loss=100 * (1 - B["bsf_min"]), solid=2.0 / (1 - M.EPS), lowp=100 * (1 - B["low_min"]),
-    pureM=1000.0 * M.TABLE1["PPs"].rho_m / M.TABLE1["PPs"].MW, sh8=2.0 * 8.0 / (M.TABLE1["PPs"].D_b / 1e-6), kin=round(M.kinetic_activity(13.2), -1))
+    M9=100 * B["loss_M9_no_flow"], pureM=1000.0 * M.TABLE1["PPs"].rho_m / M.TABLE1["PPs"].MW, sh8=2.0 * 8.0 / (M.TABLE1["PPs"].D_b / 1e-6), kin=round(M.kinetic_activity(13.2), -1))
 say("**Why.** At the start the slope of the quasi-steady rate has a closed form (envelope theorem; $c$ is the starting profile $\\sinh(\\alpha_0y)/(y\\sinh\\alpha_0)$):\n\n"
     "$$\\left.\\frac{dE}{d\\tau}\\right|_0 = \\frac{3}{\\alpha_0^2}\\int_0^1y^2c_y^2\\,c\\left[\\tfrac43\\eta_l(\\alpha_0y) - 1 + q\\right]dy - a\\int_0^1y^2c^3dy .$$\n\n"
     "The term 4/3 is the larger surface outside a grown core, the $-1$ is the longer path. The slope is <<c15_shells_A60:.4f>> for A60 and <<c15_shells_a60:.4f>> for a60, "
@@ -607,7 +608,7 @@ SPEC = [  # (name, kind, options)
     ("c16_fv_high", "bound", dict(max=0.0, basis=TH, note="finite-volume slope at alpha_0 = 2.8")),
     ("c16_alpha_film80", "value", V(1e-4)), ("c16_alpha_film8", "value", V(1e-4)),
     ("lim_alpha_storage", "value", V(1e-3)), ("lim_alpha_storage_film", "value", V(1e-3)),
-    ("lim_q_storage_film", "value", V(2e-3)), ("lim_Dl", "value", V(2e-3)), ("lim_Dl_flow", "value", V(2e-3)), ("lim_M_flow", "value", V(2e-3)), ("lim_kC", "value", V(2e-3)),
+    ("lim_q_storage_film", "value", V(2e-3)), ("lim_Dl", "value", V(2e-3)), ("lim_Dl_flow", "value", V(2e-3)), ("lim_M_flow", "value", V(2e-3)), ("loss_M9_no_flow", "value", V(1e-3)), ("lim_kC", "value", V(2e-3)),
     ("c17_min", "bound", dict(max=0.7, basis=CH, note="A60, quasi-steady")),
     ("c17_back", "bound", dict(min=100.0, max=3600.0, basis=CH, note="s")),
     ("c17_t_min", "value", V(1e-3)), ("c17_obs", "value", V(1e-4)),
@@ -648,7 +649,7 @@ SPEC = [  # (name, kind, options)
 ]
 for name, kind, opt in SPEC:
     getattr(claims, kind)(name, float(B[name]), **opt)
-for text, name in (("30 %", "c22_loss"), ("20 %", "bsf_loss"), ("9", "lim_M_flow"), ("2", "c22_back_min"), ("69 %", "o40_loss"), ("50", "o40_back_min")):
+for text, name in (("30 %", "c22_loss"), ("20 %", "bsf_loss"), ("9", "lim_M_flow"), ("27 %", "loss_M9_no_flow"), ("2", "c22_back_min"), ("69 %", "o40_loss"), ("50", "o40_back_min")):
     claims.says(text, name)                       # the numbers of the opening
 
 # %%
@@ -772,7 +773,8 @@ say("**What the page does not claim.** That the paper's statement on growth is w
 #   propylene, 353 K for ethylene); a hotter particle needs a smaller $\delta$.
 # - **A gas-phase particle:** the paper names two cases (p. 2950). In a one-component gas it expects a substantial
 #   convective flow and assumes a negligible resistance of the pores: take $E$ = 1, no particle model is needed (`phi_m` = 1 says the same,
-#   but the starting iteration of `GrowingParticle` then fails above $\alpha_0^2$ of about 20). With an inert gas, a transfer agent or a comonomer, which the paper calls the usual case,
+#   but from `phi_m` = 0.99 up, so also in pure liquid propylene, the starting iteration of `GrowingParticle` can stop with an
+#   error above $\alpha_0^2$ of about 20). With an inert gas, a transfer agent or a comonomer, which the paper calls the usual case,
 #   counterdiffusion applies. With an inert that stays in the pores, set `phi_m` to the mole fraction of monomer in the
 #   gas and keep `s=storage_number(sys)` and `Bi=sys.D_b/D_l`: `march` refuses `phi_m` without `s`, and without a film it often
 #   stops with an error at the small `s` of a gas. `phi_m` = 0 is plain diffusion, which the paper uses for this case (Eq. 37); it is right for dilute monomer and overstates the

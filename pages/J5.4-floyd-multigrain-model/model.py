@@ -988,6 +988,7 @@ def study_limits(s=None, Bi=80.0):
     s = storage_number() if s is None else s
     phi, M0 = monomer_fraction(), TABLE1["PPs"].M          # s and phi_m are proportional to the monomer content
     return {"lim_M_flow": no_loss_at(lambda x: dict(a02=A60, s=s * x / M0, Bi=Bi, phi_m=phi * x / M0), 7.0, 10.0, xtol=1e-3),
+            "loss_M9_no_flow": 1.0 - loss_of(a02=A60, s=s * 9.0 / M0, Bi=Bi)[0],
             "lim_alpha_storage": no_loss_at(lambda x: dict(a02=x * x, s=s), 3.0, 5.0),
             "lim_alpha_storage_film": no_loss_at(lambda x: dict(a02=x * x, s=s, Bi=Bi), 3.0, 5.0),
             "lim_q_storage": no_loss_at(lambda x: dict(a02=A60, q=x, s=s), 0.3, 0.62),

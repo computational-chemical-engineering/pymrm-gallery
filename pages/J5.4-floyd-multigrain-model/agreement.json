@@ -544,6 +544,11 @@
       "value": 9.005155893329723,
       "rtol": 0.002
     },
+    "loss_M9_no_flow": {
+      "kind": "value",
+      "value": 0.27144604201743194,
+      "rtol": 0.001
+    },
     "lim_kC": {
       "kind": "value",
       "value": 1.5889854162978607,
@@ -937,6 +942,9 @@
     "lim_M_flow": [
       "9"
     ],
+    "loss_M9_no_flow": [
+      "27 %"
+    ],
     "c22_back_min": [
       "2"
     ],
@@ -1225,6 +1233,9 @@
       "limits with twice the storage number"
     ],
     "lim_M_flow": [
+      "limits with twice the storage number"
+    ],
+    "loss_M9_no_flow": [
       "limits with twice the storage number"
     ],
     "lim_kC": [
