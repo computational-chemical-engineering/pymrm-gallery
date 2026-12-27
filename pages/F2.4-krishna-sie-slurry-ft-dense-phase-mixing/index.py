@@ -673,24 +673,28 @@ print(f"\nrun time (here {time.time() - T_START:.0f} s; " + ", ".join(f"{k} {v:.
 # %% [markdown]
 # ## Reuse
 #
-# - Change the case through `Config` in a new cell (reading, $U$, $\varepsilon_s$, $D_T$, $\phi$, $k_La$ factor, dissolved
+# - Change the case through `M.Config` in a new cell (reading, $U$, $\varepsilon_s$, $D_T$, $\phi$, $k_La$ factor, dissolved
 #   inventory), for example `M.Case(P, M.Config(U=0.25, eps_s=0.33, D_T=5.0))`. The reactor takes $U$ and $D_T$ from `Config`, not
 #   from the rows `U_test` and `D_T` of the printed numbers. For another printed number pass a changed copy, for example
 #   `M.Case(dict(P, H=20.0), M.Config())`. Do not edit the CSV: the notebook compares its results with stored values and stops.
-#   `rho_G`, `phi`, `m_CO`, `m_H2` and the diffusivities do not follow `P`, `T` or `inerts`: change them together.
-# - `DispersedFV(case, n, dax)` accepts a nonnegative dispersion coefficient. For a small `dax` at high conversion start
-#   Newton from the solution at 10 m²/s (`fv10 = DispersedFV(case, n, 10.0)`, the same `n`, solved from
-#   `fv10.guess_well_mixed(well_mixed(case))`; then `fv.solve(fv10.u)`), not from the well-mixed state: from there it can fail or
-#   reach a root with negative concentrations, and `solve` raises. `plug_ivp(case)` gives the plug-flow limit directly.
-# - Stay inside the data of the closures: $U$ above about 0.1 m/s, where KS find the small-bubble holdup approximately constant
-#   (p. 87); $U - U_{df}$ between about 0.05 and 0.5 m/s, the span of their large-bubble data (Fig. 10, p. 88); and
-#   $\varepsilon_s$ between 0.16 and 0.36, where they find the large-bubble holdup practically independent of $\varepsilon_s$
-#   (p. 87). The code gives no warning outside these ranges. It stops only when $U$ is below $U_{df}$ (`TypeError`) or
-#   $\varepsilon_s$ is above 0.386 (`ValueError`, negative small-bubble holdup of eq. 9).
-# - For a design with this catalyst use the rate as measured, `Config(a_fac=MEASURED)`: the default is three times the
+#   `rho_G`, `nu_L`, `phi`, `m_CO`, `m_H2` and the diffusivities do not follow `P`, `T`, `inerts` or `H2_CO`: change them
+#   together. The rows `mu_L`, `rho_L` and `rho_SK` do not enter the reactor; eq. 15 uses `nu_L`.
+# - `M.DispersedFV(case, n, dax)` accepts a nonnegative dispersion coefficient. For a small `dax` at high conversion start
+#   Newton from the solution at 10 m²/s (`fv10 = M.DispersedFV(case, n, 10.0)`, the same `n`, solved from
+#   `fv10.guess_well_mixed(M.well_mixed(case))`; then `fv.solve(fv10.u)`), not from the well-mixed state: from there it can fail or
+#   reach a root with negative concentrations, and `solve` raises. `M.plug_ivp(case)` gives the plug-flow limit directly.
+# - Stay inside the ranges of the closures: $U$ above about 0.1 m/s, where KS find the small-bubble holdup approximately
+#   constant (p. 87); $U - U_{df}$ between about 0.05 and 0.5 m/s, where their Fig. 10 (p. 88) compares the closures with data;
+#   and $\varepsilon_s$ between 0.16 and 0.36, where they find the large-bubble holdup practically independent of
+#   $\varepsilon_s$ (p. 87). These data are for air in columns of 0.10 to 0.38 m, and the data on pressure (Fig. 11, p. 90) end at
+#   1.2 MPa: a column of several metres at 3 MPa, as on this page, is an extrapolation.
+# - The code gives no warning outside these ranges. Above $\varepsilon_s$ = 0.386 `M.Case` stops with a `ValueError` (negative
+#   small-bubble holdup of eq. 9). Below $U_{df}$ there is no solution: `M.Case` stops with a `TypeError` or, when $U$ is a
+#   NumPy number, gives `nan`; then `M.plug_ivp` returns `nan` and `M.well_mixed` raises.
+# - For a design with this catalyst use the rate as measured, `M.Config(a_fac=M.MEASURED)`: the default is three times the
 #   measured activity, and 3 MPa is twice the highest pressure of the measurements. The default reading B leaves out the paper's
 #   gas-density correction of the large bubbles, and KS write that their model must be modified for high-pressure operation
-#   (p. 89). Compute a design also with `Config(a_fac=MEASURED, reading="A")`: at the test condition the conversion is 0.268
+#   (p. 89). Compute a design also with `M.Config(a_fac=M.MEASURED, reading="A")`: at the test condition the conversion is 0.268
 #   with B and 0.188 with A.
 # - The large-bubble flux formulation and per-species Danckwerts conditions are reusable in two-class bubble-column
 #   models with plug-flow large bubbles and a dispersed, reacting slurry under the same boundary assumptions.
