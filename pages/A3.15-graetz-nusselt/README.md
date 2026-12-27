@@ -163,8 +163,8 @@ from 20.9 to 8.6 % <!-- claim: film_spread_cuso4 -->. But it leaves alcohol at
 4.0 % <!-- claim: film_spread_nacl --> and puts $k$ of water
 15 % <!-- claim: film_k_water_over_his --> above his value: a candidate, not a
 diagnosis. A developing velocity profile is excluded as the explanation. At the upper
-head the profile of water needs 4.6 cm to develop
-<!-- claim: entrance_length_water_head_I --> of the 9.8 cm tube (with 0.8 mPa s, a value
+head the profile of water needs 4.6 cm to develop <!-- claim: entrance_length_water_head_I -->
+of the 9.8 cm tube (with 0.8 mPa s, a value
 not in the paper), but correcting for that
 would widen the spread.
 
@@ -213,9 +213,9 @@ would widen the spread.
   differences, which cancel it, the order is 2.00 (2.01 and 2.00 on the
   triples); the axial order stays 1.94.
 - 2026-10-31: stated that the solver's honest accuracy at the published grid is
-  about 4.5e-5 in $\mu_1$, from refining one axis alone (600/256: 4.5e-5
-  <!-- claim: mu1_rel_err_600x256 -->, 1200/128: 3.8e-5
-  <!-- claim: mu1_rel_err_1200x128 -->). Those grids still cancel partly. The
+  about 4.5e-5 in $\mu_1$, from refining one axis alone (600/256: 4.5e-5 <!-- claim: mu1_rel_err_600x256 -->,
+  1200/128: 3.8e-5 <!-- claim: mu1_rel_err_1200x128 -->).
+  Those grids still cancel partly. The
   components at the published grid are +5.9e-5 (axial) and -5.3e-5 (radial).
 - 2026-10-31: gave the order of the Lévêque ladder as 1.9. It was fitted against
   the exact constant, which the ladder does not reach: the Richardson limits of
@@ -225,8 +225,8 @@ would widen the spread.
   0.7 % from the perturbation result. -4.6091 was C at Pe = 80 on 300 x 64 cells,
   fitted up to the outlet, where the zero-gradient condition (a real one once
   axial conduction is in) acts on the last cells. Fitted before the outlet, C
-  agrees with the perturbation result to below 1e-3
-  <!-- claim: axial_pert_rel_gap --> once extrapolated to large Pe.
+  agrees with the perturbation result to below 1e-3 <!-- claim: axial_pert_rel_gap -->
+  once extrapolated to large Pe.
 - 2026-10-31: said first-order upwind needs 16 times the cells of the van Leer
   scheme for the same error. With orders 1 and 2 the factor grows with the
   accuracy asked: about 15 <!-- claim: upwind_cells_factor_n75 --> at the axial

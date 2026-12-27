@@ -6,11 +6,11 @@ suggests. At a centreline Peclet number of 50, for a slug released evenly over t
 cross-section, the variance grows at 95 % or more of its final, constant rate (Taylor's) from
 `τ = tD/a²` = 0.20 <!-- claim: tau_settle_5pct_modal --> on, with `a` the tube radius and
 `D` the molecular diffusivity. The variance itself,
-which is what a lumped dispersion coefficient predicts, is then still 30 %
-<!-- claim: variance_short_at_rate_5pct_modal --> short, and comes within 5 % only
-from `τ` = 1.24 <!-- claim: tau_variance_5pct_modal -->, 18.2
-<!-- claim: variance_5pct_equilibration_times --> radial equilibration times or 31.0
-<!-- claim: tube_length_variance_5pct --> tube radii of travel. To predict the spread
+which is what a lumped dispersion coefficient predicts, is then still 30 % <!-- claim: variance_short_at_rate_5pct_modal -->
+short, and comes within 5 % only
+from `τ` = 1.24 <!-- claim: tau_variance_5pct_modal -->, 18.2 <!-- claim: variance_5pct_equilibration_times -->
+radial equilibration times or 31.0 <!-- claim: tube_length_variance_5pct -->
+tube radii of travel. To predict the spread
 within a few per cent, a lumped axial dispersion coefficient applied from the inlet of a
 laminar tube therefore needs a residence time of tens of equilibration times.**
 
@@ -43,8 +43,8 @@ with `D + k`:
 | direct 2-D transient, window τ = 0.6 to 1.2 | 1.112 % <!-- claim: direct_late_rel_err_n3200 --> at `n_z = 3200`, first order in Δz, extrapolated limit -2.4e-5 <!-- claim: direct_late_richardson_rel_err --> |
 | the same, window τ = 0.2 to 1.0 | extrapolated limit 0.416 % <!-- claim: direct_richardson_rel_err --> below Eq. 25: the start-up deficit, 0.407 % <!-- claim: modal_window_deficit_early --> by the modal series |
 
-Against the paper: Taylor's worked capillary run recomputes to 0.04 %
-<!-- claim: taylor_k_rel_err --> in `k` and 0.38 % <!-- claim: taylor_D_rel_err -->
+Against the paper: Taylor's worked capillary run recomputes to 0.04 % <!-- claim: taylor_k_rel_err -->
+in `k` and 0.38 % <!-- claim: taylor_D_rel_err -->
 in the diffusivity it implies, 5.98e-6 <!-- claim: taylor_D_inferred --> cm²/s. Two
 further runs in the same 0.0252 cm tube give 7.85e-6 <!-- claim: taylor_D_eq42 -->
 (Eq. 42, printed "0.79 × 10⁻⁵") and 8.02e-6 <!-- claim: taylor_D_eq43 --> (Eq. 43, printed
@@ -75,20 +75,20 @@ questions, for a slug released evenly over the cross-section at Pe = 50:
 
 The variance keeps the start-up deficit: its shortfall fades only as
 `k/(D + k)/(15 τ)`. At high Peclet number a band `b` needs a tube of about `Pe/(30 b)`
-radii. The simulation, extrapolated in Δz, gives 0.620
-<!-- claim: tau_variance_10pct_sim --> for the ±10 % variance time; the tighter
+radii. The simulation, extrapolated in Δz, gives 0.620 <!-- claim: tau_variance_10pct_sim -->
+for the ±10 % variance time; the tighter
 variance bands rest on the series.
 
 The rate times are close to `ln(A/b)/3.83²` with `A` = 0.9014 <!-- claim: modal_amplitude --> at
 Pe = 50: each factor e of accuracy costs one equilibration time. The 2-D pymrm
-simulation reproduces the rate times once its upwind numerical-dispersion floor (1.114 %
-<!-- claim: numerical_dispersion_floor_n3200 --> of the rate at `n_z = 3200`,
+simulation reproduces the rate times once its upwind numerical-dispersion floor (1.114 % <!-- claim: numerical_dispersion_floor_n3200 -->
+of the rate at `n_z = 3200`,
 equal to its closed form `Pe Δz/8 / (1 + Pe²/192)` to the radial error of the
-24-cell grid) is removed: the corrected times lie 0.58 %
-<!-- claim: tau_settle_3pct_corrected_vs_modal --> above the series in every band,
+24-cell grid) is removed: the corrected times lie 0.58 % <!-- claim: tau_settle_3pct_corrected_vs_modal -->
+above the series in every band,
 the bias of backward Euler and the radial grid in the fitted decay rate. Read off
-a single mesh the same times are biased low (0.2115
-<!-- claim: tau_settle_3pct_n3200 --> for ±3 % at `n_z = 3200`), and a band
+a single mesh the same times are biased low (0.2115 <!-- claim: tau_settle_3pct_n3200 -->
+for ±3 % at `n_z = 3200`), and a band
 narrower than the floor is never entered.
 
 The series is scipy, not pymrm; pymrm supplies the operators of the closure and
@@ -143,14 +143,13 @@ No PDF needed: the dataset is a committed CSV.
   grid is not zero, so the system was inconsistent: moving the pinned cell from
   the axis to the wall changes `k` by 1.5e-4 <!-- claim: closure_u0half_pin_gap_n200 -->,
   and the second-order error is that inconsistency. With the grid's own mean
-  subtracted the pin changes `k` by round-off and the error is 1.9e-9
-  <!-- claim: closure_rel_err_n200 -->, at fourth order.
+  subtracted the pin changes `k` by round-off and the error is 1.9e-9 <!-- claim: closure_rel_err_n200 -->,
+  at fourth order.
 - 2026-10-31: stated that the direct simulation converges to Eq. 25 at first
   order in Δz and that its error is upwind numerical dispersion. Over the window
-  τ = 0.2 to 1.0 it measured, it converges to 0.416 %
-  <!-- claim: direct_richardson_rel_err --> below Eq. 25, the start-up deficit
-  inside that window; over τ = 0.6 to 1.2 the limit is -2.4e-5
-  <!-- claim: direct_late_richardson_rel_err -->.
+  τ = 0.2 to 1.0 it measured, it converges to 0.416 % <!-- claim: direct_richardson_rel_err -->
+  below Eq. 25, the start-up deficit
+  inside that window; over τ = 0.6 to 1.2 the limit is -2.4e-5 <!-- claim: direct_late_richardson_rel_err -->.
 - 2026-10-31: stated that a wrong geometry (`nu = 0`) and a dropped mean
   subtraction move the closure error by 3 and 2 orders of magnitude; from the
   1.0e-4 then published they move it to 0.47 and 4.0, 3.7 and 4.6 orders.
@@ -173,8 +172,8 @@ No PDF needed: the dataset is a committed CSV.
 - 2026-12-22: stated that the second inferred value (Eq. 42) is left out "because the
   tube radius for those runs is not stated beside the calculation, and back-solving it
   implies a different tube". Eq. 42 prints the radius, 0.0252 cm, the same tube; Eqs. 42
-  and 43 recompute to 7.85e-6 <!-- claim: taylor_D_eq42 --> and 8.02e-6
-  <!-- claim: taylor_D_eq43 --> cm²/s.
+  and 43 recompute to 7.85e-6 <!-- claim: taylor_D_eq42 --> and 8.02e-6 <!-- claim: taylor_D_eq43 -->
+  cm²/s.
 - 2026-12-22: the Reuse section advised to "Swap `velocity_deviation` for a turbulent
   profile, an annulus or a packed-bed velocity distribution" in the closure. The closure
   mixes radially by a constant molecular `D`, so that holds for laminar profiles only

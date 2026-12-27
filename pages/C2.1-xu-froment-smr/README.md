@@ -137,27 +137,27 @@ and carbon-closure checks, exiting non-zero if any of them fails.
 - 2026-11-02: said the discretisation error at 1000 cells is 2.1e-5, 1 % of the
   mean deviation from the data. That was one point (x_CH4 at 848 K, W/F = 0.40),
   estimated from the grid ladder; against an independent Radau integration at
-  every measured point it is 4.1e-5 <!-- claim: disc_error_max_n1000 -->, 2.4
-  <!-- claim: disc_error_share_of_mad_pct --> % of the mean deviation.
+  every measured point it is 4.1e-5 <!-- claim: disc_error_max_n1000 -->, 2.4 <!-- claim: disc_error_share_of_mad_pct -->
+  % of the mean deviation.
 - 2026-11-02: said a 5 % shift in the equilibrium constants moves the
   long-space-time predictions by 0.0026 to 0.0039, the size of the bias, so the
   residual there cannot be charged to the kinetics. That was computed at 823 and
   848 K only, at W/F = 0.35, on a coarser grid than the model it was compared
   with. At the measured points the shift is the size of the bias at 823 and 848 K, but at 773 and 798 K
-  the shift is 0.0005 <!-- claim: k_halfspan_long_773K --> and 0.0014
-  <!-- claim: k_halfspan_long_798K --> against biases of 0.0028
-  <!-- claim: bias_long_773K --> and 0.0039 <!-- claim: bias_long_798K -->.
+  the shift is 0.0005 <!-- claim: k_halfspan_long_773K --> and 0.0014 <!-- claim: k_halfspan_long_798K -->
+  against biases of 0.0028 <!-- claim: bias_long_773K -->
+  and 0.0039 <!-- claim: bias_long_798K -->.
 - 2026-11-02: said reactions I and III are 85-97 % of the way to equilibrium at
   the longest space times. Those are the 848 K values of reaction I between W/F = 0.28 and
-  0.45; at the measured points above W/F = 0.28, beta is 0.57
-  <!-- claim: beta_I_long_min --> to 0.90 <!-- claim: beta_I_long_max --> for
-  reaction I and 0.45 <!-- claim: beta_III_long_min --> to 0.88
-  <!-- claim: beta_III_long_max --> for reaction III.
+  0.45; at the measured points above W/F = 0.28, beta is 0.57 <!-- claim: beta_I_long_min -->
+  to 0.90 <!-- claim: beta_I_long_max --> for
+  reaction I and 0.45 <!-- claim: beta_III_long_min --> to 0.88 <!-- claim: beta_III_long_max -->
+  for reaction III.
 - 2026-11-02: printed the space times at which beta reaches 0.90 as the first
   point above 0.90 on a 200-point grid, late by more than the printed digit: 0.345, 0.432, 0.242 and
-  0.327 are 0.343 <!-- claim: tau90_II_798K -->, 0.430
-  <!-- claim: tau90_I_823K -->, 0.240 <!-- claim: tau90_II_823K --> and 0.326
-  <!-- claim: tau90_I_848K --> when root-found.
+  0.327 are 0.343 <!-- claim: tau90_II_798K -->, 0.430 <!-- claim: tau90_I_823K -->,
+  0.240 <!-- claim: tau90_II_823K --> and 0.326 <!-- claim: tau90_I_848K -->
+  when root-found.
 - 2026-11-02: printed beta at W/F = 0.45 as "the end of the measured range"; the
   last measurement is at 0.405 <!-- claim: W_F_measured_max -->, and 0.45 is the outlet of the computed bed.
 - 2026-12-23: said the paper asserts from its V(II) plot, but never shows, that the
@@ -165,8 +165,8 @@ and carbon-closure checks, exiting non-zero if any of them fails.
   curves and stops. Figure 6 of the paper plots the measured V(II) against space time,
   and Figure 5 of Part II plots all three ratios along a commercial tube.
 - 2026-12-23: said the deviations of the Table 5 to Table 6 round trip come from the
-  printed precision of the activation energies. 5
-  <!-- claim: param_round_trip_rows_over_precision --> of the 7 rows deviate by more than
+  printed precision of the activation energies. 5 <!-- claim: param_round_trip_rows_over_precision -->
+  of the 7 rows deviate by more than
   their printed digits allow; the offset is common to all rows and disappears if
   R T_ref is slightly smaller.
 - 2026-12-23: said the residual at 823 and 848 K cannot be charged to the kinetics. A

@@ -8,10 +8,10 @@ doi:10.1021/ie00040a002. Criterion: Morbidelli, M. and Varma, A. (1988), *Chem. 
 printed for a cooled tube: it gives no runaway in any case tested, but with its combustion
 constant multiplied by 113 <!-- claim: F_fig6 -->, as their Figure 6 needs (page `C2.11`), it
 does.** In a borrowed 25 mm tube (3 % ethene in air, 0.5 MPa) the hot spot is then most sensitive
-at 508 <!-- claim: Tc_crit_C210_03_F6 --> K coolant, where it reaches 750
-<!-- claim: Tstar_crit_C210_03_F6 --> K, far above the measured 454 to 527 K: extrapolated
-kinetics. Models I and II, fitted with almost the same accuracy, give 524
-<!-- claim: Tc_crit_C210_03_modelI --> and 510 <!-- claim: Tc_crit_C210_03_modelII --> K as
+at 508 <!-- claim: Tc_crit_C210_03_F6 --> K coolant, where it reaches 750 <!-- claim: Tstar_crit_C210_03_F6 -->
+K, far above the measured 454 to 527 K: extrapolated
+kinetics. Models I and II, fitted with almost the same accuracy, give 524 <!-- claim: Tc_crit_C210_03_modelI -->
+and 510 <!-- claim: Tc_crit_C210_03_modelII --> K as
 printed. At 40 % catalyst activity, 508 becomes 534 <!-- claim: Tc_crit_C210_03_a04 --> K.
 
 Most sensitive is meant in the sense of Morbidelli and Varma: a small change of the coolant
@@ -24,9 +24,9 @@ Each critical cooling perturbs the cooling, each critical coolant temperature th
 inlet) temperature.
 
 - with the model III constants of Table 6 as printed (combustion factor 1) no sensitive point is
-  found in the window: the largest normalised sensitivity of the hot spot to the cooling is 0.0634
-  <!-- claim: max_abs_Sh_M_F1 --> at 500 K and the explosion limit, and 0.0770
-  <!-- claim: max_abs_Sh_window_F1 --> at the worst corner of the window; the F = 1 maximum at 500
+  found in the window: the largest normalised sensitivity of the hot spot to the cooling is 0.0634 <!-- claim: max_abs_Sh_M_F1 -->
+  at 500 K and the explosion limit, and 0.0770 <!-- claim: max_abs_Sh_window_F1 -->
+  at the worst corner of the window; the F = 1 maximum at 500
   K and the explosion limit has a hot spot of 558.9 <!-- claim: Tstar_at_Sh_max_M_F1 --> K, past
   the highest kinetic temperature, 527 K: extrapolated kinetics;
 - models I and II of the same table, as printed and without a factor, make the `C2.10` tube
@@ -38,48 +38,48 @@ inlet) temperature.
   the explosion limit and 500 K the critical cooling is 14.449 <!-- claim: hcrit_MV_M_F6 --> W/(kg
   K), 0.4326 <!-- claim: hcrit_over_hSem_M_F6 --> of the Semenov tangency, with a sensitivity peak
   of about -418 <!-- claim: smin_MV_M_F6 --> (three grids, two Richardson steps); at 1.8 % ethene
-  the peak is only 3.4 <!-- claim: speak_527_018_F6 --> (527 K) to 8.0
-  <!-- claim: speak_454_018_F6 --> (454 K) in size, and the hot spot rises steeply but does not
-  jump; over the corners of the window the ratio to the tangency runs from 0.327
-  <!-- claim: map_ratio_min --> to 0.493 <!-- claim: map_ratio_max -->; the `C2.10` tube at
-  activity 1, that of the paper's first series, is critical for coolant temperatures near 507.86
-  <!-- claim: Tc_crit_C210_03_F6 --> K at the explosion limit and 526.1
-  <!-- claim: Tc_crit_C210_018_F6 --> K at the standard ethene fraction of Table 4, inside the top
+  the peak is only 3.4 <!-- claim: speak_527_018_F6 --> (527 K) to 8.0 <!-- claim: speak_454_018_F6 -->
+  (454 K) in size, and the hot spot rises steeply but does not
+  jump; over the corners of the window the ratio to the tangency runs from 0.327 <!-- claim: map_ratio_min -->
+  to 0.493 <!-- claim: map_ratio_max -->; the `C2.10` tube at
+  activity 1, that of the paper's first series, is critical for coolant temperatures near 507.86 <!-- claim: Tc_crit_C210_03_F6 -->
+  K at the explosion limit and 526.1 <!-- claim: Tc_crit_C210_018_F6 -->
+  K at the standard ethene fraction of Table 4, inside the top
   kelvin of the measured range; at activity 0.4, that of the paper's last series (p. 55), it is
   critical at 534.0 <!-- claim: Tc_crit_C210_03_a04 --> K at the explosion limit, above the
   window;
 - all 7 <!-- claim: Tstar_crit_above_top --> critical hot spots computed with this factor at
   activity 1 lie above the highest kinetic temperature (733.8 <!-- claim: Tstar_crit_M_F6 --> K at
-  the explosion limit and 500 K), and the hot spot reaches that temperature only at 1.2675
-  <!-- claim: h527_over_hcrit_M_F6 --> times the critical cooling: the boundary is located by
+  the explosion limit and 500 K), and the hot spot reaches that temperature only at 1.2675 <!-- claim: h527_over_hcrit_M_F6 -->
+  times the critical cooling: the boundary is located by
   extrapolated kinetics;
 - at 500 K and the explosion limit the critical point is the same when the ethene fraction is
   perturbed instead of the cooling (0.0300 <!-- claim: ycrit_MV_at_hcrit_M_F6 -->), tested at this
   point only; normalising by the rise instead of the hot-spot temperature moves the `C2.10` tube's
-  critical coolant temperature at the standard ethene fraction by -0.25
-  <!-- claim: Tc_crit_rise_shift_018_K --> K; with `C2.11`'s Table 4 row 1 factor the critical
+  critical coolant temperature at the standard ethene fraction by -0.25 <!-- claim: Tc_crit_rise_shift_018_K -->
+  K; with `C2.11`'s Table 4 row 1 factor the critical
   cooling is 7.796 <!-- claim: hcrit_MV_M_Frow1 -->, proportional to the factor (logarithmic slope
   1.031 <!-- claim: dlnh_dlnF_M -->); the h scan covers U, d_t, voidage and activity, but not c_p;
-- `C2.11` fits the factor at 476 K, where the Figure 6 curves agree to 0.148
-  <!-- claim: F_fig6_curve_spread_pct --> percent (0.153 <!-- claim: hcrit_move_F_spread_pct -->
-  percent in the critical cooling); at 500 K the three runs of Table 4 need 62.0
-  <!-- claim: F_run1 -->, 100.7 <!-- claim: F_run2 --> and 113.1 <!-- claim: F_run3 -->, and
+- `C2.11` fits the factor at 476 K, where the Figure 6 curves agree to 0.148 <!-- claim: F_fig6_curve_spread_pct -->
+  percent (0.153 <!-- claim: hcrit_move_F_spread_pct -->
+  percent in the critical cooling); at 500 K the three runs of Table 4 need 62.0 <!-- claim: F_run1 -->,
+  100.7 <!-- claim: F_run2 --> and 113.1 <!-- claim: F_run3 -->, and
   nothing tests it above 500 K. The runs are three fresh samples, not the batch of the rate law,
-  and each has its own two rates, in units of model III as printed: epoxidation at 0.21
-  <!-- claim: act_epox_run1 -->, 0.61 <!-- claim: act_epox_run2 --> and 0.56
-  <!-- claim: act_epox_run3 -->, combustion at 13 <!-- claim: rate_comb_run1 -->, 61
-  <!-- claim: rate_comb_run2 --> and 64 <!-- claim: rate_comb_run3 -->. With the two rates of each
-  run the `C2.10` tube is critical at 579 <!-- claim: Tc_crit_C210_03_run1 -->, 525
-  <!-- claim: Tc_crit_C210_03_run2 --> and 524 <!-- claim: Tc_crit_C210_03_run3 --> K at 3 %
-  ethene, and at 611 <!-- claim: Tc_crit_C210_018_run1 -->, 546
-  <!-- claim: Tc_crit_C210_018_run2 --> and 544 <!-- claim: Tc_crit_C210_018_run3 --> K at 1.8 %,
+  and each has its own two rates, in units of model III as printed: epoxidation at 0.21 <!-- claim: act_epox_run1 -->,
+  0.61 <!-- claim: act_epox_run2 --> and 0.56 <!-- claim: act_epox_run3 -->,
+  combustion at 13 <!-- claim: rate_comb_run1 -->, 61 <!-- claim: rate_comb_run2 -->
+  and 64 <!-- claim: rate_comb_run3 -->. With the two rates of each
+  run the `C2.10` tube is critical at 579 <!-- claim: Tc_crit_C210_03_run1 -->, 525 <!-- claim: Tc_crit_C210_03_run2 -->
+  and 524 <!-- claim: Tc_crit_C210_03_run3 --> K at 3 %
+  ethene, and at 611 <!-- claim: Tc_crit_C210_018_run1 -->, 546 <!-- claim: Tc_crit_C210_018_run2 -->
+  and 544 <!-- claim: Tc_crit_C210_018_run3 --> K at 1.8 %,
   against the top of the window at 527 K;
 - the hot spot costs selectivity: at half conversion 0.0149 <!-- claim: sel_cost_hotspot_B --> in
   the base tube (1.8 % ethene) and 0.0663 <!-- claim: sel_cost_hotspot_nc --> near the boundary (3
   % ethene), with a hot spot 51.3 <!-- claim: dTstar_nc --> K above 500 K, past the highest
   kinetic temperature, 527 K: extrapolated kinetics; the change of composition along the base tube
-  costs 0.0311 <!-- claim: sel_cost_products_B -->, of which 0.0104
-  <!-- claim: sel_cost_noproducts_B --> remains when the products do not adsorb.
+  costs 0.0311 <!-- claim: sel_cost_products_B -->, of which 0.0104 <!-- claim: sel_cost_noproducts_B -->
+  remains when the products do not adsorb.
 
 This is a consequence of `C2.11`'s finding on the printed combustion constant, not evidence for
 it. Nothing here is compared with reactor or plant data.
@@ -108,8 +108,8 @@ it. Nothing here is compared with reactor or plant data.
 - 2026-12-23: the spread of the combustion factor was given as 0.148 percent. That is the spread
   between three curves of one figure at 476 K; the runs at 500 K need 62.0 <!-- claim: F_run1 -->,
   100.7 <!-- claim: F_run2 --> and 113.1 <!-- claim: F_run3 -->, and with their own two rates the
-  `C2.10` tube is critical at 3 % ethene at 579 <!-- claim: Tc_crit_C210_03_run1 -->, 525
-  <!-- claim: Tc_crit_C210_03_run2 --> and 524 <!-- claim: Tc_crit_C210_03_run3 --> K.
+  `C2.10` tube is critical at 3 % ethene at 579 <!-- claim: Tc_crit_C210_03_run1 -->, 525 <!-- claim: Tc_crit_C210_03_run2 -->
+  and 524 <!-- claim: Tc_crit_C210_03_run3 --> K.
 - 2026-12-23: "No packed-bed data exist for comparison" is withdrawn. The paper prints none; it
   cites Borman's thesis on the packed bed, which was not read for this page.
 - 2026-12-23: the selectivity loss of 0.0311 <!-- claim: sel_cost_products_B --> was attributed
@@ -120,8 +120,8 @@ it. Nothing here is compared with reactor or plant data.
   At activity 0.4 the `C2.10` tube is critical above the window.
 - 2026-12-23: the largest sensitivity over the whole window without the factor was compared with
   the peak of about -418 with it, without naming its point. That is the peak at 500 K and 3 %
-  ethene; at 1.8 % it is 3.4 <!-- claim: speak_527_018_F6 --> to 8.0
-  <!-- claim: speak_454_018_F6 --> in size.
+  ethene; at 1.8 % it is 3.4 <!-- claim: speak_527_018_F6 --> to 8.0 <!-- claim: speak_454_018_F6 -->
+  in size.
 - 2026-12-23: "No number comes from a figure of this paper" is withdrawn: the combustion factor
   comes from its Figure 6.
 - 2026-12-23: the page said that models II and III print identical adsorption constants for the

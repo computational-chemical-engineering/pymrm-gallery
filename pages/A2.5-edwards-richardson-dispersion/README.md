@@ -7,11 +7,11 @@ the 55 <!-- claim: n_fig9_markers --> points read from their figure with a mean
 deviation of 11.75 % <!-- claim: eq18_vs_fig9_mean_abs_dev -->, for beads of
 "0.0377-0.60 cm". That is the scatter of one laboratory about its own fit:
 another laboratory's curve for air, drawn in the same paper, means a dispersion
-coefficient 2.1 <!-- claim: eq18_over_sinclair_potter_re35 --> to 3.3
-<!-- claim: eq18_over_sinclair_potter_low_end --> times larger at Reynolds numbers
+coefficient 2.1 <!-- claim: eq18_over_sinclair_potter_re35 --> to 3.3 <!-- claim: eq18_over_sinclair_potter_low_end -->
+times larger at Reynolds numbers
 of 3.5 to 1.1. For finer particles the formula holds only at very low Reynolds
-number; above that the measured coefficient is up to 4.0
-<!-- claim: fig8_max_over_eq17 --> times larger. A simulation of the experiment can
+number; above that the measured coefficient is up to 4.0 <!-- claim: fig8_max_over_eq17 -->
+times larger. A simulation of the experiment can
 go wrong just as quietly: a first-order upwind scheme with implicit Euler on 400
 cells returns 4.5 <!-- claim: upwind_n400_over_true --> times the true coefficient
 from curves that look smooth.**
@@ -89,31 +89,31 @@ The fine-particle section turns the authors' own shape diagnostic round. They
 report that for fine particles the computed second response curve peaks *later*
 than the measured one and attribute it to channels forming. A two-zone bed
 constrained to their measured `D_L` reproduces that sign when the zone holding
-the smaller share of the void is the **slower** one, in all 8
-<!-- claim: split_scan_sign_ok --> distinct beds of the volume-split scan on
+the smaller share of the void is the **slower** one, in all 8 <!-- claim: split_scan_sign_ok -->
+distinct beds of the volume-split scan on
 1000 cells and in all 8 <!-- claim: flux_scan_sign_ok --> of the flow-split
 scan. Every bed of the volume-split scan was also run on 2000 cells: the sign
 rule holds in 8 <!-- claim: split_scan_sign_ok_n2000 --> of 8 there too, the
-largest change of a lag where the minority zone is slow is 7.9 %
-<!-- claim: split_lag_change_slow_minority -->, where it is fast 48 % <!-- claim: split_lag_change_fast_minority -->: the
+largest change of a lag where the minority zone is slow is 7.9 % <!-- claim: split_lag_change_slow_minority -->,
+where it is fast 48 % <!-- claim: split_lag_change_fast_minority -->: the
 fast-minority lags are grid values good to about 50 %, not converged numbers.
 
 The beds give the sign of the authors' Figure 15 and not its size. Read from the
 figure, the computed peak is late by 0.21 <!-- claim: fig15_lag_over_width --> of the
-measured curve's width at half height (reading error 0.02), it is 0.82
-<!-- claim: fig15_height_ratio --> times as high, and the difference of the two curves,
+measured curve's width at half height (reading error 0.02), it is 0.82 <!-- claim: fig15_height_ratio -->
+times as high, and the difference of the two curves,
 each scaled to its own peak, spans 42 % <!-- claim: fig15_resid --> of the peak
-from its lowest to its highest value. The largest lag of the scans is 0.085
-<!-- claim: split_scan_lag_over_width_max --> in the same units, 2.5
-<!-- claim: fig15_lag_over_scan_max --> times smaller. A slow zone alone is therefore
+from its lowest to its highest value. The largest lag of the scans is 0.085 <!-- claim: split_scan_lag_over_width_max -->
+in the same units, 2.5 <!-- claim: fig15_lag_over_scan_max -->
+times smaller. A slow zone alone is therefore
 not shown to be enough.
 
 As a fraction of the transit time, on matched grids of 3200 cells the
 largest lag is 0.49 % <!-- claim: flux_scan_lag_max_n3200 --> of the transit time
 at the published slice and 1.34 % <!-- claim: split_scan_lag_max_n3200 --> once
-the volume fraction moves, a ratio of 2.73
-<!-- claim: lag_ratio_matched_n3200 --> (2.93
-<!-- claim: lag_ratio_matched_n1600 --> on 1600 cells); the shape residual
+the volume fraction moves, a ratio of 2.73 <!-- claim: lag_ratio_matched_n3200 -->
+(2.93 <!-- claim: lag_ratio_matched_n1600 -->
+on 1600 cells); the shape residual
 reaches 18.0 % <!-- claim: split_scan_resid_max --> on 1000 cells and moves by
 1.2 % <!-- claim: split_resid_change_fine --> on 2000.
 
@@ -141,9 +141,9 @@ the production route.
   review is **pending and non-blocking**; the overlay is
   `queue_cases/A2.5/review/fig9-overlay.png` (git-ignored).
 - The solver diagnostics are complementary but **not jointly sufficient**:
-  reading the voidage off the adjacent row of Table 1 moves `u` by 6.1 %
-  <!-- claim: parameter_chain_u_shift --> and `D_L` by 6.9 %
-  <!-- claim: parameter_chain_D_L_shift_unseen --> and moves no diagnostic on
+  reading the voidage off the adjacent row of Table 1 moves `u` by 6.1 % <!-- claim: parameter_chain_u_shift -->
+  and `D_L` by 6.9 % <!-- claim: parameter_chain_D_L_shift_unseen -->
+  and moves no diagnostic on
   the page beyond its fifth decimal.
 - One printed check does not come out. The liquid crossover Reynolds number
   needs ν ≈ 0.0180 <!-- claim: liquid_crossover_nu_implied --> cm²/s where water at
@@ -193,21 +193,20 @@ repository deliberately does not carry.
   and (1 − θ₁, u₂/u₁) are the same bed with the zones renamed, and the two
   exceptions were one bed counted twice. That exception was the 500-cell grid:
   on 1000 cells the rule holds in all 8 beds, 7 <!-- claim: split_scan_above_floor -->
-  of them above 0.05 %, and the same on 2000 cells (7
-  <!-- claim: split_scan_above_floor_n2000 --> above 0.05 %); the largest lag
+  of them above 0.05 %, and the same on 2000 cells (7 <!-- claim: split_scan_above_floor_n2000 -->
+  above 0.05 %); the largest lag
   and residual are 1.33 % <!-- claim: split_scan_lag_max --> and 18.0 % on
   1000 cells.
 - 2026-10-31: stated that the peak displacement "more than quadruples" when the
   volume fraction moves; the numbers then published, 0.36 % and 1.14 %, give a
-  factor 3.2, and on matched refined grids it is 2.93 on 1600 cells and 2.73
-  <!-- claim: lag_ratio_matched_n3200 --> on 3200.
+  factor 3.2, and on matched refined grids it is 2.93 on 1600 cells and 2.73 <!-- claim: lag_ratio_matched_n3200 -->
+  on 3200.
 - 2026-10-31: stated that the recovered velocity is exact because
   `Δt̄ = Δx/u` "holds in the discrete system too for a uniform velocity". It
   holds to round-off for a linear scheme (bare upwind, with implicit Euler or
   Crank-Nicolson); the nonlinear van Leer limiter breaks it, and with the limiter
   it is a discretisation error, 3.3e-6 <!-- claim: v5_u_ratio_dev --> at n = 800
-  and 4.9e-7 <!-- claim: fig13_u_rel_err --> at n = 1600, order 2.7
-  <!-- claim: u_ratio_order -->.
+  and 4.9e-7 <!-- claim: fig13_u_rel_err --> at n = 1600, order 2.7 <!-- claim: u_ratio_order -->.
 - 2026-10-31: stated that seven merged-cluster centres were re-fitted. The
   sidecar replaces ten rows by eleven re-fitted centres; seven of the ten
   replaced rows moved by 5 px or more.

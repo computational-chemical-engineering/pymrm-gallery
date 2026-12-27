@@ -65,16 +65,16 @@ because none is reported.
   side-by-side joins them. Wherever the poison profile equals the reactant
   profile ($d = 1$, $n' = n$, $\sigma = \kappa/\lambda$), side-by-side **is**
   parallel with the same constants, in the batch, in the mixed reactor *and in
-  the plug-flow bed* (below 1e-12 on the condition in each, 1.66e-2
-  <!-- claim: degen_batch_sbs_off_condition --> off it). And with $\sigma$ left
+  the plug-flow bed* (below 1e-12 on the condition in each, 1.66e-2 <!-- claim: degen_batch_sbs_off_condition -->
+  off it). And with $\sigma$ left
   free, at $n = n' = d = 1$ the poison profile is a *power* of the reactant
   profile, so **side-by-side with any $\sigma$ is parallel with
-  $n' \to \lambda\sigma/\kappa$**: below 1e-7
-  <!-- claim: degen_sbs_is_parallel_famB_batch --> in the batch and below
+  $n' \to \lambda\sigma/\kappa$**: below 1e-7 <!-- claim: degen_sbs_is_parallel_famB_batch -->
+  in the batch and below
   1e-8 <!-- claim: degen_sbs_is_parallel_famB_plug --> in the bed (integrator
-  tolerances) over $\sigma$ = 0.2–3, against 1.2e-1
-  <!-- claim: degen_sbs_is_parallel_famB_mixed --> and 3.5e-1
-  <!-- claim: degen_sbs_is_parallel_famB_constC --> in the two well-mixed
+  tolerances) over $\sigma$ = 0.2–3, against 1.2e-1 <!-- claim: degen_sbs_is_parallel_famB_mixed -->
+  and 3.5e-1 <!-- claim: degen_sbs_is_parallel_famB_constC -->
+  in the two well-mixed
   devices, where it correctly fails. $n' = 0$ collapses all four everywhere
   (0.0 exactly), which is the paper's own statement. **The bed is therefore
   *not* "the only device that is not exactly degenerate".** What the bed and
@@ -140,8 +140,8 @@ because none is reported.
   against series gives 7 <!-- claim: evidence_plug_par_vs_ser -->. **44 of the 64 entries have an exact
   identity behind them and the matrix reports min(fit, identity twin), not the
   fit**: on one of those (plug flow, independent truth, series candidate) the
-  multistart alone falls into a wrong basin 1.31e-3
-  <!-- claim: sep_optimiser_worst_overstatement --> short of a minimum that is
+  multistart alone falls into a wrong basin 1.31e-3 <!-- claim: sep_optimiser_worst_overstatement -->
+  short of a minimum that is
   exactly zero. The error is in the safe direction and moves no verdict, but
   printed as a fit it would have read as a measured separation.
 - **The diagonal checks the fitter, and a profile measures what eq. (6) can
@@ -152,8 +152,8 @@ because none is reported.
   below the instrument resolution. That the five constants of eq. (6) trade
   against each other is measured with a profile: holding $d$ anywhere in
   [0.5, 1.5] in either device, or $n'$ anywhere in [0.5, 1.5] (mixed flow), the
-  other four refit to an RMS residual below 2e-4
-  <!-- claim: sep_profile_d_mixed -->, a tenth of the conversion resolution,
+  other four refit to an RMS residual below 2e-4 <!-- claim: sep_profile_d_mixed -->,
+  a tenth of the conversion resolution,
   while +1 % on any single constant with the others held at the truth costs at
   least 3.9e-4 <!-- claim: sep_stall_1pct_cheapest_batch -->.
 - **Within one run the best discriminator is the profile, not the effluent, and
@@ -187,8 +187,8 @@ because none is reported.
   shows what it is worth.** The parallel-to-series relabelling needs
   $d_s = d - n'/n \ge 0$, and $d$ is an *order*, so below $d = n'/n$ no exact
   twin exists. Measured, with the twin evaluated directly where it exists: at
-  or above the line the best impersonation is below 1e-8
-  <!-- claim: mixed_boundary_worst_inside -->; below it the residual grows
+  or above the line the best impersonation is below 1e-8 <!-- claim: mixed_boundary_worst_inside -->;
+  below it the residual grows
   smoothly: below 1e-3 <!-- claim: mixed_boundary_np1_d0.75 --> at
   $d - n'/n = -0.25$, 4.0e-3 <!-- claim: mixed_boundary_np1_d0.25 --> at
   −0.75, and it crosses 2e-3 between −0.25 and −0.5. The line is a prediction
@@ -270,10 +270,10 @@ because none is reported.
 - **The printed structure proved.** 26 symbolic identities re-derive
   eqs. (12)–(32) and Fig. 6's slope and intercept from the predecessors the
   paper derives them from, with zero nonzero residuals; each device
-  additionally meets the paper's own closed forms: eq. (15) to below 1e-7
-  <!-- claim: eq15_maxdev --> (integrator tolerance), eq. (19) and
-  eqs. (28)–(31) to round-off, and eq. (22) to 3.0e-6
-  <!-- claim: eq22_maxdev_pymrm --> *on the pymrm bed* (its discretisation
+  additionally meets the paper's own closed forms: eq. (15) to below 1e-7 <!-- claim: eq15_maxdev -->
+  (integrator tolerance), eq. (19) and
+  eqs. (28)–(31) to round-off, and eq. (22) to 3.0e-6 <!-- claim: eq22_maxdev_pymrm -->
+  *on the pymrm bed* (its discretisation
   error).
 
 ## Fit vs test

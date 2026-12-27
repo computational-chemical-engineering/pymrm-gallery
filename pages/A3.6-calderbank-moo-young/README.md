@@ -108,10 +108,10 @@ rest of the page, is NumPy and sympy and owes pymrm nothing.
   either branch by less than 1e-8 <!-- claim: bl_domain_effect -->.
 - 2026-11-09: said the boundary-layer march gave "Observed orders 1.11 and 1.09
   in the march step". Those orders were read on a ladder that refined the cells
-  together with the step. Refined alone, the step gives orders 0.9994
-  <!-- claim: leveque_x_order_min --> to 0.9997 <!-- claim: leveque_x_order_max -->
-  on the Lévêque branch and 0.9997 <!-- claim: higbie_x_order_min --> to 0.9998
-  <!-- claim: higbie_x_order_max --> on the Higbie branch, the first order of
+  together with the step. Refined alone, the step gives orders 0.9994 <!-- claim: leveque_x_order_min -->
+  to 0.9997 <!-- claim: leveque_x_order_max -->
+  on the Lévêque branch and 0.9997 <!-- claim: higbie_x_order_min --> to 0.9998 <!-- claim: higbie_x_order_max -->
+  on the Higbie branch, the first order of
   backward Euler.
 
 ## Rebuilding
