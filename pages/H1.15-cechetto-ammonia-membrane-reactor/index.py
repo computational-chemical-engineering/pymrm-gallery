@@ -1076,16 +1076,19 @@ for text, name in (("13.8", "gain_3to6"), ("4.7", "room_T3_P3"), ("36.8", "gain_
 #   That has a price, which the paper names (p. 6). From 3 to 6 bar, with 1 bar behind the membrane, the impurity of the recovered
 #   hydrogen rose from 110 to 200 ppm (Table 3). At the same feed pressure vacuum lowers the purity too, and it "makes the system more
 #   complex". But vacuum allows a lower feed pressure (p. 6): at 1 bar with vacuum the recovery was 94.8 % (p. 7) with about 50 ppm
-#   impurity (Fig. 7, DIGITISED), against 92.4 % with 200 ppm at 6 bar without vacuum (Table 3), both at 450 °C and 0.5 L_N/min.
+#   impurity (Figs. 7 and 8, DIGITISED), against 92.4 % with 200 ppm at 6 bar without vacuum (Table 3), both at 450 °C and 0.5 L_N/min.
 # - **Know where the ceiling ends.** It falls to zero at $p_p/P$ = 3/4, the hydrogen fraction of cracked ammonia; above that no hydrogen can be recovered. The next cell runs the formula and the
 #   reactor up to that edge.
 # - **Do not take `Pi`, `kc` or `k` from this page.** Fit them to your own runs, with more than one rate law, and include runs
 #   well below their ceiling: near it wrong constants fit as well. `fit` assumes a permeate at 1 bar and the membrane of
 #   this paper: for other runs pass `pp` (bar) and `area` (your membrane area over 83.57 cm²).
 #   That is enough with complete decomposition in plug flow. With a finite rate the place of the membrane in the bed counts too, and the page
-#   has it from 5 to 24 cm in a bed of 28 cm. For another place scale all lengths so that the bed is 28 cm, use
-#   `rx = M.Reactor(l_mem=..., l_pre=...)` (m; the membrane length and the bed before it), and take `area` as your membrane area over that
-#   of a tube of 1.4 cm and length `l_mem`. With a finite rate pass also
+#   has it from 5 to 24 cm in a bed of 28 cm. For another place scale all lengths so that the bed is 28 cm, set `M.W_CAT` to
+#   your catalyst mass (kg, not scaled), use `rx = M.Reactor(l_mem=..., l_pre=...)` (m; the scaled membrane length and the scaled bed
+#   before it), and take `area` as your membrane area over that of a tube of 1.4 cm and the scaled length `l_mem`. With bed before the
+#   membrane, the code stops with an error when the membrane ends at the end of the bed or is longer than 23 cm on that scale. Then
+#   calculate with a bed 1.5 times as long and 1.5 times the catalyst mass: in plug flow the bed behind the membrane does not change
+#   the recovery. With a finite rate pass also
 #   `free=("Pi", "kc", "k")` and a start for `k` from `rate_constant` (pass it the `X`, `P` and `q` of your own bed without membrane); otherwise `k` is held. `calibrate`, `levers`,
 #   `lever_table` and `left_out` keep the permeate at 1 bar: for another one compare the remedies with
 #   `rx.recovery_pt(cl, P, q, pp=..., area=..., cat=...)`. For another temperature give `Closure` its `K`; the catalyst mass

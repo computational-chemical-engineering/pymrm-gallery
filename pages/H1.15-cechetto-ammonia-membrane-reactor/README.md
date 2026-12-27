@@ -34,5 +34,5 @@ The other doubling measured with 1 bar behind the membrane, 2 to 4 bar, gained 3
 - 2026-12-24: the range given for the hydrogen pressure of the leaving gas holds for the 450 °C runs of Table 3, not for every run at that feed flow.
 - 2026-12-24: the page said that at `1.0 L_N/min` the repeatability of the runs, not the choice of closure, decides whether twice the feed pressure or twice the reactor gains more. Both matter: at the printed recovery the answer depends on the closure.
 - 2026-12-27: the opening compared twice the feed pressure with twice the reactor at 5 bar without saying that this is 10 bar, above the 2 to 6 bar of the runs to which the models are fitted.
-- 2026-12-27: the advice named the price of vacuum without its condition. Vacuum lowers the purity at the same feed pressure; the paper (p. 6) recommends it because it allows a low feed pressure.
+- 2026-12-27: the advice named the price of vacuum without its condition. Vacuum lowers the purity at the same feed pressure; the paper (p. 6) names it as a potential solution, because it gives a higher recovery at a low feed pressure.
 - 2026-12-27: the advice on `fit` said that `pp` and `area` are enough for other runs. With a finite rate the place of the membrane in the bed is needed too. The advice on the room did not say that the recovery is per hydrogen fed and that the pressures are absolute.
