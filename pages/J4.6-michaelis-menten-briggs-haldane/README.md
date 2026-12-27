@@ -47,8 +47,8 @@ with r_m, K_M and C_E0 free to compensate. The last number is for a true rho of
 `1e4` fitted with `1e-4` and one sample per `0.75 min`; with the two exchanged it is
 3.99e-2 <!-- claim: eps_star_comp_reversed -->. If C_E0 is known, eps = 7.0e-3 <!-- claim: eps_star_comp_CE0_known -->
 is enough, and 7.0e-3 <!-- claim: eps_star_comp_CE0_known_reversed --> with the two exchanged.
-These numbers are for c_A0 = `0.978 cmol/L`. A smaller c_A0 needs a larger eps, because the signal is
-proportional to eps c_A0.
+These numbers are for c_A0 = `0.978 cmol/L`. Do not scale them to another c_A0. Repeat the computation
+for yours: at c_A0 far below K_M a larger eps may not help.
 
 **At the larger loading the rate law that starts at c_A0 no longer fits the free substrate.** On the
 same 25 points, with r_m and K_M refitted, the integral of eq. (1.5.1-15) from c_A0 misses by
@@ -188,12 +188,15 @@ five inner samples the two are -26.4 % <!-- claim: lb_KM_bias_central_inner --> 
 
 ## Reuse
 
-Fit eq. (1.5.1-15) directly and report (r_m, K_M). For a batch run fit its integral, with the
-starting concentration as a third constant and without the sample at t = 0, because the enzyme
+Fit eq. (1.5.1-15) directly and report (r_m, K_M). For a batch run with samples of the free
+substrate fit its integral, with the starting concentration as a third constant and without the sample at t = 0, because the enzyme
 binds part of the substrate at once. On nine exact runs at eps = `0.01` (c_A0 of `0.2` to 30 K_M,
 rho of `0.01` to 100, 25 samples to 95 % conversion) a start fixed at c_A0 gave a K_M
 5 <!-- claim: batch_fit_KM_start_fixed_low_pct --> to 47 <!-- claim: batch_fit_KM_start_fixed_high_pct --> %
-too high, and a refitted start gave it within 8 <!-- claim: batch_fit_KM_start_free_worst_pct --> %. The
+too high, and a refitted start gave it within 8 <!-- claim: batch_fit_KM_start_free_worst_pct --> %. For samples
+of the total substrate, free plus bound, the same fit with a refitted start works too. At a larger eps K_M
+comes out too high also with a refitted start (see "What it finds"): fit the mass-action scheme there. The fit
+of the seven-point table on this page keeps the start at the first point. The
 product must not inhibit: with competitive inhibition by the product, with an inhibition constant
 above K_M, the integral has the same form, so the fit is just as good and K_M is wrong. A run at
 another c_A0 then gives another K_M.
@@ -201,11 +204,12 @@ another c_A0 then gives another K_M.
 Do not report k_-1/k_1 or (k_-1 + k_2)/k_1 as though the data
 distinguished them. If you need them, use transient experimentation, or a batch run
 at eps of order `0.1` with a known C_E0, and fit the mass-action scheme. Such a run gives k_2/k_-1
-only when the two constants are not far apart. For eps = `0.1`, c_A0 = `0.978 cmol/L` (twice K_M) and 25
-samples, a ratio of `0.1` or 10 lies 2.19 <!-- claim: rho_limit_misfit_0p1_and_10_min --> times
+only when the two constants are not far apart and c_A0 is not small against K_M. For eps = `0.1`, c_A0 = `0.978 cmol/L` (twice K_M) and 25
+samples of the free substrate, a ratio of `0.1` or 10 lies 2.19 <!-- claim: rho_limit_misfit_0p1_and_10_min --> times
 the resolution of `5e-4 cmol/L` or more from the ends of the range, `1e-4` and `1e4`. A ratio of `0.01` or 100
 lies 0.31 <!-- claim: rho_limit_misfit_0p01_and_100_max --> times the resolution or less from them: there you get only a bound.
-Samples taken while the complex forms help, and you need them when C_E0 is not known. That time is
+Samples taken while the complex forms help when the ratio is small; at a ratio of 100 you still get only a
+bound. You need them when C_E0 is not known. The complex forms with the time constant
 1/[k_1(c_A0 + K_M)], at most C_E0 K_M/[r_m(c_A0 + K_M)]. If you linearise, the
 abscissa is 1/C_A; and consider not linearising.
 

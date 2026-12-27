@@ -2491,12 +2491,15 @@ claims.report();   # the semicolon keeps the notebook from echoing the payload
 # ## Reuse
 #
 # **If you have rate-versus-substrate data and want $K_M$:** fit
-# eq. (1.5.1-15) directly, and report $(r_m, K_M)$. **For a batch run** fit its integral,
-# with the starting concentration as a third constant and without the sample at $t = 0$,
+# eq. (1.5.1-15) directly, and report $(r_m, K_M)$. **For a batch run** with samples of the free
+# substrate fit its integral, with the starting concentration as a third constant and without the sample at $t = 0$,
 # because the enzyme binds part of the substrate at once. On nine exact runs at
 # $\varepsilon = 0.01$ ($c_{\rm A0}$ of 0.2 to 30 $K_M$, $\rho$ of 0.01 to 100, 25 samples to 95 %
 # conversion) a start fixed at $c_{\rm A0}$ gave a $K_M$ 5 % to 47 % too high, and a refitted
-# start gave it within 8 %. The product must not inhibit: with competitive inhibition by the
+# start gave it within 8 %. For samples of the total substrate, free plus bound, the same fit
+# with a refitted start works too. At a larger $\varepsilon$ the $K_M$ comes out too high also with a
+# refitted start (Results, section 5): fit the mass-action model there. The fit of the seven-point
+# table on this page keeps the start at the first point. The product must not inhibit: with competitive inhibition by the
 # product, with an inhibition constant above $K_M$, the integral has the same form, so the fit
 # is just as good and $K_M$ is wrong. A run at another $c_{\rm A0}$ then gives another $K_M$.
 #
@@ -2505,11 +2508,12 @@ claims.report();   # the semicolon keeps the notebook from echoing the payload
 # you need the elementary constants, use transient experimentation, or a batch run
 # at $\varepsilon = C_{\rm E}^0/(c_{\rm A0}+K_M)$ of order 0.1 with a known
 # $C_{\rm E}^0$, and fit the mass-action model. Such a run gives $k_2/k_{-1}$ only when the two
-# constants are not far apart. For $\varepsilon = 0.1$, $c_{\rm A0}$ = 0.978 cmol/L (twice $K_M$) and
-# 25 samples, a ratio of 0.1 or 10 lies at least 2.19 times the resolution of $5\times10^{-4}$ cmol/L
+# constants are not far apart and $c_{\rm A0}$ is not small against $K_M$. For $\varepsilon = 0.1$, $c_{\rm A0}$ = 0.978 cmol/L (twice $K_M$) and
+# 25 samples of the free substrate, a ratio of 0.1 or 10 lies at least 2.19 times the resolution of $5\times10^{-4}$ cmol/L
 # from the ends of the range, 1e-4 and 1e4, and a ratio of 0.01 or 100 at most 0.31 times: there
-# you get only a bound. Samples taken while the complex forms help, and you need them when
-# $C_{\rm E}^0$ is not known. That time is $1/[k_1(c_{\rm A0}+K_M)]$, at most
+# you get only a bound. Samples taken while the complex forms help when the
+# ratio is small; at a ratio of 100 you still get only a bound. You need them when
+# $C_{\rm E}^0$ is not known. The time constant is $1/[k_1(c_{\rm A0}+K_M)]$, at most
 # $C_{\rm E}^0 K_M/[r_m(c_{\rm A0}+K_M)]$. `s_closed` overflows when $c_{\rm A0}/K_M$ exceeds about 700.
 #
 # **If you are linearising:** the abscissa is $1/C_{\rm A}$, and even then
