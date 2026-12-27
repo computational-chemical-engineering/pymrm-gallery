@@ -32,7 +32,7 @@
 # constants, and asks whether it reproduces those numbers and whether its residuals
 # are free of structure. It also solves, with pymrm, the pellet moment problem behind
 # the tracer method that produced the data. The wetting part is closed forms and
-# least squares; pymrm enters only in the moment problem.
+# least squares; of pymrm it uses only `pymrm.checks.find_roots`, for one range of the prefactor.
 
 # %%
 # Bootstrap: the pymrm this page was checked with, and the gallery files it was
@@ -1016,11 +1016,11 @@ say("The observed orders lie between <<a:.4f>> and <<b:.4f>> (theory 2), every R
     "LAPACK solve of the same system. These are the coefficients behind Tables 1 and 2: Table 2's "
     "$\\delta_i = ((1-\\varepsilon_B)\\varepsilon_p/\\varepsilon_B)\\,r_p^2\\varepsilon_p/(15 D_e)$ is $1/15$ times "
     "the pellet term, Table 1's $(r_p^2\\varepsilon_p/8)$ is the cylinder's $1/8$. The variance of a pulse through "
-    "plug flow with pellets is $2 t_f\\delta_0'\\tau_1$ (second cumulant), but Table 2 and Table 1's liquid-filled lines "
-    "write the reduced variance without the 2: at T2 Table 2's $\\sigma_D^2$ is <<t:.4f>> of the standard one, and "
+    "plug flow with pellets is $2 t_f\\delta_0'\\tau_1$ (second cumulant), but Table 2, Table 1's liquid-filled lines and the two "
+    "$\\sigma_D^2$ lines of its two-phase part write the variance without the 2 (the last of these also prints its denominator without the square): at T2 Table 2's $\\sigma_D^2$ is <<t:.4f>> of the standard one, and "
     "$D_e$ recovered from a measured variance with Table 2 is <<de:.4f>> of the true value. In eq. 8 the factor cancels "
     "when the liquid-filled and two-phase variances use the same form; combining Table 1's two-phase $\\sigma^2$ "
-    "line (which carries the full form) with the liquid-filled slope would give <<mx:.5f>> times the true "
+    "line (the only one with the full form) with the liquid-filled slope would give <<mx:.5f>> times the true "
     "$\\eta_{CE}$. Which form the authors used is not stated; this page tests no tracer data.",
     a=_omin, b=_omax, g=below(_gmax, 1e-10), r=above(min(Mv[f"r6_roundoff_ratio_{nm}"] for nm in r6t["case"]), 1e6),
     t=Mv["r6_table2_over_standard"], de=Mv["r6_de_recovered_over_true"], mx=Mv["r6_eta_mixed_over_true"])
@@ -1169,7 +1169,7 @@ say("**G1.** Route A gives <<ma:pct2>> against \"The mean relative error is 3.7%
 # ## Reuse
 #
 # - Eq. 9 is `model.eta9`; the printed constants enter through `K`. Within the range of
-#   Table 3 (0.31 to 4.93 MPa, $L$ 0.42 to 2.7 kg/(m² s), hexane and nitrogen, these two
+#   Table 3 (0.31 to 5.0 MPa, with data to 4.93 MPa; $L$ 0.42 to 2.7 kg/(m² s), hexane and nitrogen, these two
 #   beds) it reproduces the paper's own data to the R2 error with the bed bias of R4; it
 #   carries no particle-size effect, so do not use it to compare particle sizes.
 # - For a new bed, refit $a_{bed}$, $n$ and $m$ with `model.design_bed` and `model.ols`

@@ -22,10 +22,10 @@ datasets:
 
 validation:
   - "over-determined transcription check: Table 1 holds four equilibrium pairs by Whitman's own subscript convention; the two-parameter semi-log line of his Fig. 3 fits them to 0.383 % in p, and a lost mid-dot (p3 of run 1 read as 5.5) moves that above 100 %. Runs 2 and 3 share p1 and print the same c1, which corroborates the reading with no fit"
-  - "Fig. 3's printed top axis corner recovered to 0.0081 log units; the bottom corner is not a target (an identity: box shortfall plus the top deviation)"
+  - "the line drawn in Fig. 3, DIGITISED at 460 and 180 g/l to about 0.03 in log10 p, met within 0.03 and 0.08"
   - "Whitman's worked example reproduced from Table 1 alone with his printed numbers held out (all but the first depend on the reconstructed curve); the held-out run-2 rate is 0.558 % below the observed one"
   - "three models on the three runs: single gas film 41.7 % rms, single liquid film 59.5 %, two films 0.379 % with one degree of freedom left, which the two-film model misses by 0.934 % where a parameter-free gas film misses by 0.319 %"
-  - "power analysis: run 2 is 99.4 % gas-film controlled; deleting the liquid film (closed form, checked by Richardson extrapolation of the root solve) moves the prediction to 0.054 % above the observation; every subset with run 1 admits k_c only in 1.126 to 1.244 (root-found edges), without run 1 every k_c above 0.396"
+  - "power analysis: run 2 is 99.4 % gas-film controlled; deleting the liquid film (closed form, checked by Richardson extrapolation of the root solve) moves the prediction to 0.054 % above the observation; the bands of k_c of the subsets with run 1 lie within 1.126 to 1.244 (root-found edges) and share 1.137 to 1.232, without run 1 every k_c above 0.396"
   - "the linearised overall coefficient 1/K_p = 1/k_p + m/k_c against the exact nonlinear interface: run 1 off by 34.1 % (tangent m) and 12.8 % (secant m); exact with a linear equilibrium and with the chord from c3 to the solved interface"
   - "pymrm two-film solve against the algebra: an identity (a linear profile is exact in the finite-volume scheme), labelled as such; it moves for nu = 1 and for a missing equilibrium jump"
   - "a first-order reaction in the liquid film against the exact reacting-film profile: second order on a resolved layer; at a fast reaction the rate tends to k_p (p1 - f(0)), the gap set by the intercept of the reconstructed line, not by the grid"
@@ -53,8 +53,8 @@ agreement: >
   semi-log line to 0.383 % in p. Model comparison: two films 0.379 % rms over
   the three runs against 41.7 % and 59.5 % for a single gas or liquid film, the
   one remaining degree of freedom off by 0.934 % where a parameter-free gas film
-  is off by 0.319 %. Identities (pymrm against the algebra, the bottom axis
-  corner, the K_p disagreement of runs 2 and 3) are bounds, labelled as such.
+  is off by 0.319 %. Identities (pymrm against the algebra,
+  the K_p disagreement of runs 2 and 3) are bounds, labelled as such.
 
 caveats: >
   TIER 3 for Table 1 and TIER 6 for everything derived from the worked example.
@@ -97,8 +97,8 @@ caveats: >
   THE EQUILIBRIUM RELATION IS A RECONSTRUCTION, not a digitisation and not a
   thermodynamic correlation. It is fitted to the four (c, p) equilibrium pairs
   Whitman prints in Table 1's own columns and validated against four numbers he
-  read off Fig. 3 and against Fig. 3's printed axis ticks. No pixel of Figs 2 or
-  3 is measured and no figure is reproduced; the Dolezalek (1898) and Bates &
+  read off Fig. 3 and against the line drawn in Fig. 3, digitised at two ticks
+  only. No figure is reproduced; the Dolezalek (1898) and Bates &
   Kirschman (1919) points plotted on Fig. 3 are not transcribed. It should be
   used inside this page's argument and nowhere else.
 
@@ -115,11 +115,12 @@ caveats: >
   of freedom to spare. It cannot choose between film, penetration and surface
   renewal: the diffusivity exponent that separates those pictures is not
   something Whitman's data can see. THAT COMPARISON IS MADE ON A3.2
-  (pages/A3.2-higbie-penetration/), the page that holds all three sources at
-  once: film and surface renewal each fit A3.2's one measured coefficient by
+  (pages/A3.2-higbie-penetration/), the page that sets the three models side by
+  side, from textbook accounts: film and surface renewal each fit A3.2's one measured coefficient by
   construction, and penetration alone predicts it with no free constant, but
-  A3.2 does not settle the underlying diffusivity exponent either, since one
-  measured coefficient at one diffusivity cannot resolve an exponent. The
+  A3.2 does not test the diffusivity exponent either, since one measured
+  coefficient at one diffusivity cannot. BSL (p. 708) and A3.6 report
+  measurements that do. The
   reaction cell is a limit check, not an enhancement model; F3.1 owns Hatta.
   k_p and k_c are assumed equal across all three runs, which
   Whitman explicitly says need not hold ("the values of k_p and k_c will, of

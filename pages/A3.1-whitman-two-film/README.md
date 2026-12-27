@@ -44,7 +44,7 @@ convention puts in Table 1, not digitised from Fig. 3.
 | gas-film share of run 2's resistance | 99.4 % <!-- claim: run2_gasfilm_resistance_share --> |
 | three runs, rms: gas film / liquid film / two films | 41.7<!-- claim: gasfilm_3run_rms_pct --> % / 59.5<!-- claim: liquidfilm_3run_rms_pct --> % / 0.379<!-- claim: twofilm_3run_rms_pct --> % |
 | the one degree of freedom (run3/run2): two films / gas film alone | +0.934<!-- claim: dof_ratio_overpredict_pct --> % / +0.319<!-- claim: gasfilm_dof_ratio_dev_pct --> % |
-| k_c admitted at 2 % rms by every subset with run 1 | 1.126 <!-- claim: kc_band_low_run1_subsets --> to 1.244 <!-- claim: kc_band_high_run1_subsets --> |
+| k_c admitted at 2 % rms, over the subsets with run 1 | bands within 1.126 <!-- claim: kc_band_low_run1_subsets --> to 1.244 <!-- claim: kc_band_high_run1_subsets -->; common to all 1.137 <!-- claim: kc_band_low_run1_common --> to 1.232 <!-- claim: kc_band_high_run1_common --> |
 | k_c admitted with run 1 removed | from 0.396 <!-- claim: kc_band_low_without_run1 -->, no upper end |
 | 1/K_p = 1/k_p + m/k_c on run 1, tangent / secant m | 34.1<!-- claim: constH_run1_tangent_err_pct --> % / 12.8<!-- claim: constH_run1_secant_err_pct --> % |
 | K_p, K_c over the operating window at fixed k_p, k_c | factors 3.80 <!-- claim: Kp_range_factor --> and 13.59 <!-- claim: Kc_range_factor --> |
@@ -62,6 +62,18 @@ limit check; [`F3.1`](../F3.1-hatta-regimes/) owns enhancement.
 
 ## Corrections
 
+- 2026-12-27: said that the line of Fig. 3 "exits at the top-right corner" of the box
+  of 460 g/l and 2.8. The frame ends near 480 g/l and, on the evenly spaced grid, at 3.0. The line
+  does pass near 2.8 at 460 g/l; the page now compares with the drawn line at two ticks.
+- 2026-12-27: gave 1.126 to 1.244 as the k_c "admitted at 2 % rms by every subset with run 1". That
+  range holds all their bands; the part that every subset admits is 1.137 to 1.232.
+- 2026-12-27: said that k_p and k_c "are not transferable to anything". Whitman carries them from runs
+  3 and 1 to run 2 himself; what he rules out is another apparatus or other conditions.
+- 2026-12-27: said that nothing depends on the film thickness (the reacting film of section 8 does), that
+  the linearisation error is the curvature "between c3 and the point m is taken at" (it is between c3 and
+  c2, or c2 and c1), that `TwoFilm` carries over to other geometries with only a new source (it does not),
+  and that A3.2 holds "all three sources" (it works from textbooks and does not consult Higbie) and leaves the
+  sqrt(D) exponent an open question (BSL p. 708 and A3.6 report measurements of it).
 - 2026-10-31: wrote the linearised overall coefficient as
   1/K_p = 1/k_p + 1/(m k_c), which is dimensionally inconsistent, and published
   its errors on run 1 as 87.8 % (tangent m) and 114.9 % (secant m), 29.1 % and

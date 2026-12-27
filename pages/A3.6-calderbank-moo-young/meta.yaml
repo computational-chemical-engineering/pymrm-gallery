@@ -84,7 +84,8 @@ caveats: >
   no number, dataset or sentence from A3.1, A3.3 or A3.4.
 
   SCOPE: Higbie, Froessling, Allen, Friedlander, Chu, Fallat, Baird, Kolmogoroff
-  and Batchelor are cited by the paper and none is consulted; everything
-  attributed to them is transcribed from what Calderbank & Moo-Young print. The
+  and Batchelor are cited by the paper and none is consulted; what is
+  attributed to them is transcribed from what Calderbank & Moo-Young print, except
+  Froessling's `0.552` and the `10` of Allen's law, which the article does not print. The
   heat-transfer halves of eqs. (1) and (4), the competing suspension-power laws
   and the sieve-tray material are not examined.

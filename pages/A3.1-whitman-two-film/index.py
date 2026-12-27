@@ -182,8 +182,8 @@ def brk(row, metric, broken):
 # renewal (`A3.3`) replace the steady film with an unsteady one and predict a
 # different exponent on the diffusivity. Whitman's three runs cannot see that
 # exponent, so the comparison is not made here; it is made on
-# [`A3.2`](../A3.2-higbie-penetration/), the only one of the three pages holding
-# all three sources in hand.
+# [`A3.2`](../A3.2-higbie-penetration/), from textbook accounts (Higbie's paper is
+# not consulted there).
 
 # %% [markdown]
 # ## The published model
@@ -234,7 +234,9 @@ def brk(row, metric, broken):
 #   and no film thickness or diffusivity can be recovered from them. The pymrm
 #   model below therefore uses films of unit thickness so that the conductance
 #   $D/\delta$ *is* the printed coefficient; the thickness is a gauge choice and
-#   nothing on this page depends on it. Reconstructing a $\delta$ would be
+#   nothing computed for Whitman's runs depends on it. The reacting film of section 8 is
+#   the exception: there only the product $k_a\delta$ counts, so its $k_a$ is a value for
+#   $\delta = 1$. Reconstructing a $\delta$ would be
 #   fabrication.
 # - All three runs are at 30 °C, gas and liquid.
 # - $k_p$ and $k_c$ are assumed the same in all three runs. Whitman states the
@@ -252,7 +254,7 @@ def brk(row, metric, broken):
 # Table 1 therefore prints **four distinct equilibrium points**. Fig. 3 plots a
 # straight dashed line on $\log_{10} p$ against $c$ axes; fitting that form to the
 # four printed points gives the curve, with every input traceable to a printed
-# number and no pixel measured anywhere. Run 3's $(c_3, p_3)$ is not usable: its
+# number. Run 3's $(c_3, p_3)$ is not usable: its
 # printed $p_3$ is a zero, a rounding.
 #
 # **Table 1 corroborates that reading on its own**, before any fit: runs 2 and 3
@@ -270,7 +272,7 @@ def brk(row, metric, broken):
 #
 # Two CSVs, both transcriptions of printed characters read off renders of the 1962
 # reprint at its native 300 ppi, with every numeric cropped and re-read at that
-# resolution. Neither is digitised and neither contains a pixel measurement.
+# resolution, except for two readings of the line drawn in Fig. 3.
 #
 # - `whitman-1923-table1.csv`: the ten printed columns of Table 1 (reprint
 #   page 431): three runs, each with the observed rate, the two pressures, the two
@@ -278,8 +280,9 @@ def brk(row, metric, broken):
 # - `whitman-1923-printed-results.csv`: everything Whitman prints outside
 #   Table 1 (reprint pages 431–432): the numbers of his worked example, three
 #   ratios he states in words, his "negligible up to approximately 250 g/l", the
-#   30 °C, and the four printed **axis tick labels** of Fig. 3. The tick labels are
-#   characters, not positions; no curve or marker is extracted.
+#   30 °C, and the four printed **axis tick labels** of Fig. 3. Two rows are
+#   DIGITISED: the drawn line of Fig. 3 at 180 and 460 g/l, to about 0.03 in the logarithm. Nothing
+#   is fitted to them.
 #
 # **Tier.** Table 1 is a measurement, so it is tier 3, but a very small one:
 # three runs, no replicates, no error estimate, no apparatus description, and the
@@ -437,21 +440,16 @@ claims.value("eq_curve_worst_resid_gl", EQ_RESID_MAX_GL, rtol=0.01)
 claims.value("eq_pairs_decades", DECADES, rtol=1e-3)
 
 # %% [markdown]
-# **One corroboration from Fig. 3's printed axis box, and one from his prose.**
+# **One corroboration from the line drawn in Fig. 3, and one from his prose.**
 #
-# Fig. 3's printed ticks bound a box, and the dashed line drawn in it **exits at
-# the top-right corner**, visible at a glance, no measurement involved.
-# Extrapolating the reconstruction to the printed abscissa ticks should therefore
-# reproduce the printed *top* ordinate tick.
-#
-# **It cannot do the same at the bottom, and the arithmetic says why before the
-# number is looked at.** A straight line of the reconstructed slope spans
-# $B$ times the abscissa width in log units, which is *less* than the box is
-# tall. A line that leaves through the top-right corner must therefore start
-# somewhere **above** the bottom-left one, by exactly the difference, so the
-# bottom tick is not a target and a deviation there is not a failure. Both ends
-# are printed below; only the top one is a check, and the page counts it as one
-# corroboration, not two.
+# The first is the line Whitman drew in Fig. 3. The page reads it at two printed
+# abscissa ticks on a 300 ppi render of the reprint, to about 0.03 in the logarithm:
+# it passes 2.78 at 460 g/l and -0.76 at 180 g/l. The logarithms are read on the grid
+# lines labelled -0.6 to 2.6, which are evenly spaced; the top edge of the frame, where
+# the label 2.8 stands, is a full step of 0.4 above 2.6 and so lies at 3.0 on that grid.
+# The reconstruction, extrapolated to both ticks, should come out near the two readings.
+# The upper end is the sharper test: the lower one hangs on the pair (0.3 mmHg, 204 g/l),
+# and a pressure printed as 0.3 leaves the logarithm open between -0.60 and -0.46.
 #
 # The second corroboration is Whitman's own sentence that the back pressure is
 # "negligible up to concentrations of approximately 250 g/l": the reconstruction
@@ -459,36 +457,20 @@ claims.value("eq_pairs_decades", DECADES, rtol=1e-3)
 
 # %%
 C_LO, C_HI = printed("fig3_abscissa_min"), printed("fig3_abscissa_max")
-O_LO, O_HI = printed("fig3_ordinate_min"), printed("fig3_ordinate_max")
+O_LO, O_HI = printed("fig3_line_at_180"), printed("fig3_line_at_460")   # DIGITISED
 
 
-def axis_box(eq):
-    """Top-corner deviation, and the signed identity bottom = shortfall + top."""
-    lo, hi = eq.A + eq.B * C_LO, eq.A + eq.B * C_HI
-    shortfall = (O_HI - O_LO) - eq.B * (C_HI - C_LO)
-    return lo, hi, abs(hi - O_HI), (lo - O_LO) - (shortfall + (hi - O_HI)), shortfall
+def drawn_line_gaps(eq):
+    """Reconstruction minus the drawn line of Fig. 3, in log10 p, at 180 and 460 g/l."""
+    return eq.A + eq.B * C_LO - O_LO, eq.A + eq.B * C_HI - O_HI
 
 
-LO, HI, AXIS_TOP_DEV, AXIS_IDENTITY, SHORTFALL = axis_box(EQ)
-print("Fig. 3's printed axis box, against the reconstruction extrapolated to it:")
-print(f"   at c = {C_HI:.0f} g/l  reconstruction gives log10 p = {HI:+.3f}   "
-      f"printed TOP tick    {O_HI:+.1f}   <-- the check")
-print(f"   at c = {C_LO:.0f} g/l  reconstruction gives log10 p = {LO:+.3f}   "
-      f"printed bottom tick {O_LO:+.1f}   <-- not a target")
-print(f"\n   top-corner deviation    {AXIS_TOP_DEV:.4f} log10 units")
-print(f"   bottom-corner deviation {LO - O_LO:.4f} log10 units, and expected:")
-print(f"      printed box height                 {O_HI - O_LO:.3f} log units")
-print(f"      line span over {C_LO:.0f} to {C_HI:.0f} g/l      "
-      f"{EQ.B * (C_HI - C_LO):.3f} log units")
-print(f"      shortfall + top deviation          {SHORTFALL + HI - O_HI:.4f}")
-print(f"   bottom deviation minus (shortfall + top deviation): below 1e-12 "
-      f"(here {abs(AXIS_IDENTITY):.1e}), an identity")
-print("   A line of this slope cannot touch both corners of this box. It touches the")
-print("   top one, which is where Whitman drew it.")
-print("   (printed tick labels only: no pixel of either figure is measured)")
-claims.value("fig3_axis_top_dev_log10", AXIS_TOP_DEV, rtol=0.01)
-claims.bound("fig3_axis_bottom_identity", abs(AXIS_IDENTITY), max=1e-12, basis="identity",
-             structural=True, note="bottom deviation = box shortfall + top deviation")
+GAP_LO, GAP_HI = drawn_line_gaps(EQ)
+print("The line drawn in Fig. 3 (DIGITISED), against the reconstruction extrapolated to it, in log10 p:")
+print(f"   at c = {C_HI:.0f} g/l  drawn {O_HI:+.2f}   reconstruction {O_HI + GAP_HI:+.3f}   gap {GAP_HI:+.3f}")
+print(f"   at c = {C_LO:.0f} g/l  drawn {O_LO:+.2f}   reconstruction {O_LO + GAP_LO:+.3f}   gap {GAP_LO:+.3f}")
+claims.value("fig3_line_gap_460", GAP_HI, rtol=0.01)
+claims.value("fig3_line_gap_180", GAP_LO, rtol=0.01)
 
 C_NEG = printed("c_negligible_backpressure")
 P_NEG = float(EQ.p(C_NEG))
@@ -508,14 +490,11 @@ ax.plot(C_EQ, np.log10(P_EQ), "o", ms=8, mfc="none", mew=1.8, color="C0",
 ax.plot([printed("c2_run1"), printed("c2_run2")],
         np.log10([printed("p2_run1"), printed("p2_run2")]), "s", ms=7, color="C3",
         label="Whitman's own Fig. 3 readings (held out)")
-for v in (O_LO, O_HI):
-    ax.axhline(v, ls=":", lw=1, color="0.6")
-for v in (C_LO, C_HI):
-    ax.axvline(v, ls=":", lw=1, color="0.6")
+ax.plot([C_LO, C_HI], [O_LO, O_HI], "x", ms=8, mew=1.8, color="C2",
+        label="the line drawn in Fig. 3, read at two ticks (DIGITISED)")
 ax.set_xlabel("c  /  g HCl per litre")
 ax.set_ylabel(r"$\log_{10}(p\,/\,\mathrm{mmHg})$")
-ax.set_title("HCl over aqueous HCl at 30 °C, reconstructed from printed numbers\n"
-             "dotted box = the printed axis ticks of Whitman's Fig. 3")
+ax.set_title("HCl over aqueous HCl at 30 °C, reconstructed from printed numbers")
 ax.legend(fontsize=8, loc="upper left")
 fig.tight_layout()
 plt.show()
@@ -951,9 +930,9 @@ claims.value("twofilm_run1_resid_pct", 100 * abs(res_2[0]), rtol=0.05)
 #
 # Run 1's two-film residual is the smallest of the three, because $k_c$ is the
 # parameter that fits it. Strip run 1 out and what remains is a **two-point,
-# one-parameter** problem, whose residual is fixed by how well runs 2 and 3 agree
-# under a single gas coefficient: a number Table 1 prints directly, as $K_p$
-# twice.
+# one-parameter** problem. For a gas film alone its residual is fixed by how well runs 2
+# and 3 agree under a single gas coefficient: a number Table 1 prints directly, as $K_p$
+# twice. The liquid film of the two-film model adds to it.
 
 # %%
 KP_COL = {run: OBS[run] / float(R[run]["delta_p_mmHg"]) for run in (2, 3)}
@@ -1125,8 +1104,10 @@ KC_LO_RUN1 = min(BANDS[s][0] for s in WITH_RUN1)
 KC_HI_RUN1 = max(BANDS[s][1] for s in WITH_RUN1)
 KC_BAND_WIDTH_ALL = BANDS[(1, 2, 3)][1] / BANDS[(1, 2, 3)][0]
 P23 = PROF[(2, 3)]
-print(f"\n  every subset containing run 1 admits k_c only in [{KC_LO_RUN1:.3f}, "
-      f"{KC_HI_RUN1:.3f}]; with all three runs the band spans a factor "
+KC_LO_COMMON = max(BANDS[s][0] for s in WITH_RUN1)
+KC_HI_COMMON = min(BANDS[s][1] for s in WITH_RUN1)
+print(f"\n  the bands of the subsets with run 1 lie together in [{KC_LO_RUN1:.3f}, "
+      f"{KC_HI_RUN1:.3f}] and share [{KC_LO_COMMON:.3f}, {KC_HI_COMMON:.3f}]; with all three runs the band spans a factor "
       f"{KC_BAND_WIDTH_ALL:.4f}")
 UNBOUNDED_NO1 = bool(np.isinf(BANDS[(2, 3)][1]))
 RISES_NO1 = int(np.sum(np.diff(P23) > 0))
@@ -1141,6 +1122,8 @@ claims.value("kc_band_high_all_runs", BANDS[(1, 2, 3)][1], rtol=1e-4)
 claims.value("kc_band_width_all_runs", KC_BAND_WIDTH_ALL, rtol=1e-4)
 claims.value("kc_band_low_run1_subsets", KC_LO_RUN1, rtol=1e-4)
 claims.value("kc_band_high_run1_subsets", KC_HI_RUN1, rtol=1e-4)
+claims.value("kc_band_low_run1_common", KC_LO_COMMON, rtol=1e-4)
+claims.value("kc_band_high_run1_common", KC_HI_COMMON, rtol=1e-4)
 claims.value("kc_band_low_without_run1", BANDS[(2, 3)][0], rtol=1e-4)
 
 fig, ax = plt.subplots(figsize=(7.6, 4.4))
@@ -1200,8 +1183,8 @@ plt.show()
 # break table puts that in. And with the chord from $c_3$ to the solved
 # interface $c_2$ it is exact on the real curve too, an identity, since that
 # chord is what eq. (4) eliminates; but $c_2$ is only known after the solve.
-# So the errors below are the curvature of the equilibrium line between $c_3$
-# and the point $m$ is taken at.
+# So the errors below come from the curvature of the equilibrium line: between $c_3$
+# and the interface $c_2$ for the tangent, between $c_2$ and $c_1$ for the secant.
 
 
 # %%
@@ -1506,7 +1489,8 @@ EQ_P31 = Equilibrium.fit(*_pairs.T)
 _w = EQ_P31.residuals(*_pairs.T)
 brk("p3(run 1) 55 -> 5.5 (lost mid-dot)", "eq_curve_worst_resid_pct", _w[0])
 brk("p3(run 1) 55 -> 5.5 (lost mid-dot)", "eq_curve_worst_resid_gl", _w[1])
-brk("p3(run 1) 55 -> 5.5 (lost mid-dot)", "fig3_axis_top_dev_log10", axis_box(EQ_P31)[2])
+brk("p3(run 1) 55 -> 5.5 (lost mid-dot)", "fig3_line_gap_460", drawn_line_gaps(EQ_P31)[1])
+brk("p3(run 1) 55 -> 5.5 (lost mid-dot)", "fig3_line_gap_180", drawn_line_gaps(EQ_P31)[0])
 brk("p3(run 1) 55 -> 5.5 (lost mid-dot)", "intercept_over_p1", float(EQ_P31.p(0.0)) / P1[1])
 for k, v in worked_chain(EQ_P31)[0].items():
     if k != "worked_p2_run1_dev_mmHg":
@@ -1597,6 +1581,8 @@ for k, v in [("kc_band_low_all_runs", _b95[(1, 2, 3)][0]),
              ("kc_band_width_all_runs", _b95[(1, 2, 3)][1] / _b95[(1, 2, 3)][0]),
              ("kc_band_low_run1_subsets", min(_b95[s][0] for s in WITH_RUN1)),
              ("kc_band_high_run1_subsets", max(_b95[s][1] for s in WITH_RUN1)),
+             ("kc_band_low_run1_common", max(_b95[s][0] for s in WITH_RUN1)),
+             ("kc_band_high_run1_common", min(_b95[s][1] for s in WITH_RUN1)),
              ("kc_band_low_without_run1", _b95[(2, 3)][0])]:
     brk("equilibrium slope x 0.95 (same centroid)", k, v)
 
@@ -1630,7 +1616,8 @@ brk("grid n = 1600 -> 800", "fast_c2_n1600_over_exact", FAST[800]["c2"] / ex_fas
 
 # ---- 5. the curve without its extreme point
 EQ_NO425 = Equilibrium.fit(C_EQ[C_EQ < C_EQ.max()], P_EQ[C_EQ < C_EQ.max()])
-brk("curve refitted without its highest pair", "fig3_axis_top_dev_log10", axis_box(EQ_NO425)[2])
+brk("curve refitted without its highest pair", "fig3_line_gap_460", drawn_line_gaps(EQ_NO425)[1])
+brk("curve refitted without its highest pair", "fig3_line_gap_180", drawn_line_gaps(EQ_NO425)[0])
 for k, v in worked_chain(EQ_NO425)[0].items():
     if k != "worked_p2_run1_dev_mmHg":               # arithmetic on Table 1, no curve in it
         brk("curve refitted without its highest pair", k, v)
@@ -1754,9 +1741,9 @@ print("rows that do not fail their claim: "
 # 1. **Section 8** puts a reaction in the liquid film and checks the
 #    finite-volume solve against the exact reacting-film profile at second order.
 #    For first-order kinetics that profile exists in closed form, so the check is
-#    the point here: the same `TwoFilm`, with no change but the source, is what
-#    carries over to kinetics, geometries and property variations that have no
-#    closed form.
+#    the point here: kinetics without a closed form need only another source in the
+#    same finite-volume film. `TwoFilm` itself has a linear source, constant $k_p$ and $k_c$ and
+#    flat films; a curved film or a variable diffusivity needs other faces and fluxes.
 # 2. **The coupling pattern**: two films on one `BlockLayout`, their interface
 #    values as `shapes_d` unknowns, every block placed by name, and the one
 #    nonlinear row with an exact derivative; it converges in a few Newton
@@ -1790,8 +1777,10 @@ print("rows that do not fail their claim: "
 # **Numbers you may take from this page, and the ones you may not.**
 #
 # - $k_p$ and $k_c$ are **per-apparatus conductances for one 1923 rig**, not film
-#   coefficients. They carry no area and no thickness. They are not
-#   transferable to anything.
+#   coefficients. They carry no area and no thickness. Do not
+#   transfer them to another apparatus or other operating conditions: Whitman says that
+#   they depend on both (pp. 429 and 431). Within his three runs they do carry over: his own
+#   check takes them from runs 3 and 1 to run 2.
 # - The reconstructed equilibrium relation
 #   $\log_{10}(p/\mathrm{mmHg}) = A + B\,c$ is fitted to *Whitman's own four
 #   printed points* at 30 °C and is a reconstruction of the curve he drew, not a
@@ -1811,12 +1800,14 @@ print("rows that do not fail their claim: "
 # data and that two films fit them with one degree of freedom to spare. The
 # diffusivity exponent that distinguishes the three pictures is not something
 # Whitman's data can see. **Go to [`A3.2`](../A3.2-higbie-penetration/)
-# instead**: it is the page holding all three sources at once, and it takes the
+# instead**: it sets the three models side by side, from textbook accounts, and takes the
 # three-way comparison on the one measured coefficient available there, with film
 # and surface renewal each fitting that datum by construction and penetration
-# alone predicting it with no free constant. It does *not* settle the underlying
-# $\sqrt{D}$ exponent (one measured coefficient at one diffusivity cannot resolve
-# an exponent), so that question still stands.
+# alone predicting it with no free constant. That one measured
+# coefficient at one diffusivity does not test the $\sqrt{D}$ exponent. Other
+# measurements do: Bird, Stewart and Lightfoot (p. 708) say that it is confirmed for several gas-liquid
+# systems, and [`A3.6`](../A3.6-calderbank-moo-young/) reports it for bubbles above 2.5 mm, with 2/3 for
+# small ones.
 #
 # **If you need enhancement by reaction**, go to [`F3.1`](../F3.1-hatta-regimes/);
 # the reaction cell here is a limit check, not a model. $k_p$ and $k_c$ are also
