@@ -10,6 +10,7 @@
 #   prediction       = a rate he predicts and compares with Table 1
 #   prose_claim      = a ratio or bound he states in words
 #   figure_axis      = a printed axis tick label of Figs 2 and 3
+#   digitised_fig3   = read by this page from the drawn line of Fig. 3 (not printed)
 quantity,value,unit,reprint_page,role,note
 p2_run1,156,mmHg,432,derived_in_paper,"interface partial pressure of run 1, from eq. (4) with k_p taken as K_p of run 3"
 c2_run1,412,g_per_l,432,read_from_fig3,"interface liquid concentration in equilibrium with p2 = 156 mmHg"
@@ -26,3 +27,5 @@ fig3_abscissa_max,460,g_per_l,432,figure_axis,"rightmost printed tick of Fig. 3"
 fig3_ordinate_min,-1.0,log10_mmHg,432,figure_axis,"lowest printed tick of Fig. 3, log pressure of HCl"
 fig3_ordinate_max,2.8,log10_mmHg,432,figure_axis,"highest printed tick of Fig. 3, log pressure of HCl"
 temperature,30,degC,431,prose_claim,"'a constant temperature of gas and liquid of 30 deg. C'"
+fig3_line_at_180,-0.76,log10_mmHg,432,digitised_fig3,"drawn line of Fig. 3 at the 180 g/l tick; about 0.03"
+fig3_line_at_460,2.78,log10_mmHg,432,digitised_fig3,"drawn line of Fig. 3 at the 460 g/l tick; about 0.03"

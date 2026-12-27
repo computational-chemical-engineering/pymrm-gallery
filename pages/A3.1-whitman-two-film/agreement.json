@@ -55,18 +55,15 @@
       "value": 2.8750612633917,
       "rtol": 0.001
     },
-    "fig3_axis_top_dev_log10": {
+    "fig3_line_gap_460": {
       "kind": "value",
-      "value": 0.008107965425084629,
+      "value": 0.028107965425084647,
       "rtol": 0.01
     },
-    "fig3_axis_bottom_identity": {
-      "kind": "bound",
-      "value": 0.0,
-      "max": 1e-12,
-      "basis": "identity",
-      "structural": true,
-      "note": "bottom deviation = box shortfall + top deviation"
+    "fig3_line_gap_180": {
+      "kind": "value",
+      "value": -0.07489167316307399,
+      "rtol": 0.01
     },
     "negligible_backpressure_mmHg": {
       "kind": "value",
@@ -295,6 +292,16 @@
       "value": 1.2439291542375497,
       "rtol": 0.0001
     },
+    "kc_band_low_run1_common": {
+      "kind": "value",
+      "value": 1.1366998405744329,
+      "rtol": 0.0001
+    },
+    "kc_band_high_run1_common": {
+      "kind": "value",
+      "value": 1.2322046253095305,
+      "rtol": 0.0001
+    },
     "kc_band_low_without_run1": {
       "kind": "value",
       "value": 0.39591592689622235,
@@ -459,9 +466,12 @@
     "eq_curve_worst_resid_gl": [
       "p3(run 1) 55 -> 5.5 (lost mid-dot)"
     ],
-    "fig3_axis_top_dev_log10": [
+    "fig3_line_gap_460": [
       "p3(run 1) 55 -> 5.5 (lost mid-dot)",
       "curve refitted without its highest pair"
+    ],
+    "fig3_line_gap_180": [
+      "p3(run 1) 55 -> 5.5 (lost mid-dot)"
     ],
     "intercept_over_p1": [
       "p3(run 1) 55 -> 5.5 (lost mid-dot)"
@@ -585,6 +595,12 @@
       "equilibrium slope x 0.95 (same centroid)"
     ],
     "kc_band_width_all_runs": [
+      "equilibrium slope x 0.95 (same centroid)"
+    ],
+    "kc_band_low_run1_common": [
+      "equilibrium slope x 0.95 (same centroid)"
+    ],
+    "kc_band_high_run1_common": [
       "equilibrium slope x 0.95 (same centroid)"
     ],
     "constH_interface_chord_identity": [

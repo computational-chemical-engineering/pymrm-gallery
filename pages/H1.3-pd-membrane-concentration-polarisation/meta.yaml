@@ -44,7 +44,7 @@ adds: >
   total flow bordering the cell block, pymrm.newton per BDF2 step with NumJac for the
   Sieverts flux, compute_boundary_values at the wall), and pymrm.checks supplies the
   thresholds (find_roots) and the extrapolations (observed_orders). The film relations are
-  scalar roots and a scipy ODE.
+  scalar roots (find_roots too) and a scipy ODE.
 
 agreement: >
   At the test condition (2-D depletion 5.677 <!-- claim: r1_depl_pct --> %, inside the
