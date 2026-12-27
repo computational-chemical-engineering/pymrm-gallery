@@ -3,6 +3,8 @@
 import sys
 from pathlib import Path
 
+import pytest
+
 HERE = Path(__file__).resolve().parent
 sys.path.insert(0, str(HERE))
 sys.path.insert(0, str(HERE.parents[1] / "shared"))
@@ -50,3 +52,11 @@ def test_free_length_pymrm_against_shooting():
 def test_stored_claim():
     stored = load_claims(PAGE)["tc_Vpa_literal"]
     assert abs(stored / M.developed(**_fig7())["Vpa"] - 1) < 1e-9
+
+
+def test_developed_raises_below_the_smallest_core():
+    """Eq 9 has no positive a at or below r_c/R = (2/7)^(1/5)."""
+    case = dict(U=3.7, Gs=30.0, rhos=2600.0, Dt=0.4, Vt=0.56, basis="consistent")
+    with pytest.raises(ValueError, match="no positive a"):
+        M.developed(x=0.77, **case)
+    assert M.developed(x=0.956, **case)["epsa"] < M.developed(x=0.956, **case)["epsc"]
