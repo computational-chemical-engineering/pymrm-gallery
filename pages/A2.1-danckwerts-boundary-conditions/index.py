@@ -1813,7 +1813,10 @@ print(f"  3. a 200-cell upwind grid at Pe = 200 runs at Pe_eff = "
 #
 # **Copy `ClosedVessel` from `model.py` for a steady model with convection, axial
 # dispersion, one species and a first-order reaction.** For another rate law set `R = 0`,
-# and in `_solve` add the rate to the residual `g` and its derivative to the Jacobian.
+# and in `_solve` add the rate to the residual `g` and its derivative to the Jacobian,
+# both zero for `c < 0`. Without that limit a saturation rate `V*c/(K + c)` can converge
+# to a negative concentration, and no error is raised. Only `solve` with a limiter uses
+# the added rate; `limiter=None` and `solve_deferred` do not.
 # In a transient
 # (tracer, start-up, breakthrough) the pair holds only when the pipes before and
 # after the bed do not disperse: Wehner & Wilhelm's Appendix (p. 93) says the zero
@@ -1821,7 +1824,9 @@ print(f"  3. a 200-cell upwind grid at Pe = 200 runs at Pe_eff = "
 # state, but for all values of $\mathrm{Pe}_c$ in the steady state"*. With dispersing
 # pipes, model the three sections, as `ThreeSection` does at steady state, and add the
 # accumulation term. Keep the end sections at the default length of 30 decay lengths:
-# only at steady state may the after section be cut short. The two `bc` dicts are the reusable part, and the comment above
+# only at steady state may the after section be cut short. Start a feed step at the bed
+# entrance, as the initial state (`c = 1` for `z < 0`): from the upstream end it first has
+# to travel through the fore section. The two `bc` dicts are the reusable part, and the comment above
 # each one is the point:
 #
 # ```python
@@ -1846,9 +1851,9 @@ print(f"  3. a 200-cell upwind grid at Pe = 200 runs at Pe_eff = "
 # inlet as a balance of fluxes, `{"a": D, "b": u0, "d": u_feed * c_star}`, with `u0` the
 # velocity on the first face. When `u0` equals the feed velocity this is $a = D/u$ as
 # above. It does for a gas that contracts at constant temperature and pressure, with equal
-# dispersion coefficients. With axial dispersion of heat it does not: the temperature
-# just inside the bed already differs from that of the feed, and `u0` follows from the
-# solution. [`F2.3`](../F2.3-slurry-bubble-column-ft/) writes a
+# dispersion coefficients. With a temperature change it does not in general, and `u0`
+# follows from the solution: with axial dispersion of heat, for example, the temperature
+# just inside the bed already differs from that of the feed. [`F2.3`](../F2.3-slurry-bubble-column-ft/) writes a
 # contracting gas as a molar flux, but in plug flow: without axial dispersion its
 # inlet is a prescribed value, not this condition.
 #
