@@ -4251,10 +4251,10 @@ models:
     slug: competing-paths-wood-pyrolysis
     title: "Competing char, tar and gas paths in wood pyrolysis (Shafizadeh-Chin and Bradbury schemes, Di Blasi's review)"
     description: >
-      Di Blasi's review judges the one-component kinetic sets of its Table 1 (three parallel first-order paths to
-      char, tar and gas) by their predicted char yields against temperature and finds only two
-      suited, in principle, to fast pyrolysis. A batch heat-up to the fast-pyrolysis temperature that stays at or below it,
-      marched with pymrm, cannot take the char below the isothermal value there for a set whose char path has
+      Di Blasi's review judges the one-component kinetic sets of its Table 1 (five of the ten have three parallel
+      first-order paths to char, tar and gas) by their predicted char yields against temperature and finds only two
+      suited, in principle, to fast pyrolysis. A batch heat-up that stays at or below the fast-pyrolysis temperature and is
+      held there until all the wood has reacted, marched with pymrm, cannot take the char below the isothermal value there for a set whose char path has
       the lowest activation energy; the page finds the heating rate each of the two sets needs, what the
       printed precision of Table 1 supports, and what the active-intermediate step of the Table 2 chain changes.
     section: B

@@ -57,7 +57,7 @@ datasets:
   - check_values.csv
 
 validation:
-  - "PRIMARY - Any heat-up that stays at or below the final temperature and ends there can only add char to the isothermal value there when the char path has the lowest activation energy. For a linear heat-up from 300 K <!-- claim: chosen_T0_K --> to 770 K <!-- claim: chosen_TF_K --> and a hold, [99] and [97] give char below the threshold only above beta* = 1.661 <!-- claim: r3_bstar_99 --> and 6.159 <!-- claim: r3_bstar_97 --> K/s; [14] and [95] stay above it at every heating rate (floors 22.42 % <!-- claim: r3_floor_14 --> and 37.63 % <!-- claim: r3_floor_95 -->), [92] at every heating rate of the grid (at least 22.8 % <!-- claim: r3_92_bound -->)"
+  - "PRIMARY - Any heat-up that stays at or below the final temperature and is held there until all the wood has reacted can only add char to the isothermal value there when the char path has the lowest activation energy. For a linear heat-up from 300 K <!-- claim: chosen_T0_K --> to 770 K <!-- claim: chosen_TF_K --> and a hold, [99] and [97] give char below the threshold only above beta* = 1.661 <!-- claim: r3_bstar_99 --> and 6.159 <!-- claim: r3_bstar_97 --> K/s; [14] and [95] stay above it at every heating rate (floors 22.42 % <!-- claim: r3_floor_14 --> and 37.63 % <!-- claim: r3_floor_95 -->), [92] at every heating rate of the grid (at least 22.8 % <!-- claim: r3_92_bound -->)"
   - "The CN march (Richardson on two levels) reproduces the independent quadrature and Radau check values; step ladders give second order. The isothermal char of the Table 2 chain does not depend on k1, and the activation step lowers the heat-up char at all 9 <!-- claim: r4_k1effect_negative --> (component, heating rate) pairs"
 
 adds: >
