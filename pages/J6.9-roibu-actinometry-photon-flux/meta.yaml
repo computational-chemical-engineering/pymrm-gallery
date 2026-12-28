@@ -66,7 +66,8 @@ adds: >
   checks.find_roots.
 
 agreement: >
-  Table 3 follows from Table 2 inside the rounding of both, and the fitted path is the printed one. The values
+  Table 3 follows from Table 2 inside the rounding of both, and the fitted path is the printed one of the
+  analytical estimation. The values
   are printed on the page and checked by CI.
 
 caveats: >
