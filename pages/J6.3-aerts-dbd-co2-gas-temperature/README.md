@@ -12,18 +12,17 @@ Aerts, Somers and Bogaerts (2015) reduced a plasma chemistry for CO2 splitting t
 ## Finding
 
 **A conversion computed with the 17 reactions of Aerts et al. (2015) for splitting CO2 in a dielectric barrier discharge (a gas gap crossed by many short sparks) depends on the gas temperature, so the temperature must be stated with it.**
-With the constants printed in that paper and the same energy per molecule (`129 J` per cm3 of gas at `400 K`), the set converts 11.6 <!-- claim: c4_x300_129 --> % of the CO2 at `300 K` and 8.8 <!-- claim: c4_x400_129 --> % at `400 K`, because in the warmer gas more of the O atoms burn CO back to CO2.
-The size of this effect depends on two constants, those of O + O2 + M and O + CO + M (M is any third molecule): with the values of the group's 2012 paper the two temperatures give nearly the same conversion at this energy (12.5 <!-- claim: c6_k1416_x300_129 --> and 12.2 <!-- claim: c6_k1416_x400_129 --> %).
-The difference grows with the energy, but the authors advise the set only up to `15 %` conversion; above that it levels off while their full model keeps rising.
-State with every result the gas temperature, the source of these two constants, and whether the energy is counted per molecule or per volume: at equal energy per volume the two temperatures give about the same conversion at `129 J/cm3`.
+With the constants printed there and the same energy per molecule (`129 J` per cm3 of gas at `400 K`), the set converts 11.6 <!-- claim: c4_x300_129 --> % of the CO2 at `300 K` and 8.8 <!-- claim: c4_x400_129 --> % at `400 K`, because in the warmer gas more of the O atoms burn CO back to CO2.
+At the same energy per volume, `129 J/cm3`, the gas at `300 K` converts 9.0 <!-- claim: c4_vol_x300_129 --> %, about as much as at `400 K`.
+With the constants of O + O2 + M and O + CO + M (M is any third molecule) from the group's 2012 paper the difference at this energy nearly vanishes per molecule (12.5 <!-- claim: c6_k1416_x300_129 --> and 12.2 <!-- claim: c6_k1416_x400_129 --> %), but not per volume (9.6 <!-- claim: c6_k1416_vol_x300_129 --> and 12.2 <!-- claim: c6_k1416_x400_129 --> %).
+State with every result the gas temperature, the source of these two constants and the basis of the energy, and use the set only up to `15 %` conversion, as its authors advise.
 
-This holds for the constants printed in 2015, at `1 atm`, with the same electron constants at both temperatures; the dose per pulse is not printed and is CHOSEN. Energies are per cm3 of gas at `400 K`, on the scale of the paper's model (`7` times the measured one); only at equal energy per volume are they per cm3 of the gas itself. That a warmer gas speeds up the back reaction is in the paper (PDF p. 8).
+Conditions: `1 atm`, the same electron constants at both temperatures, `0.75 J/cm3` per pulse (CHOSEN), energies on the scale of the paper's model (`7` times the measured one, counted per cm3). That a warmer gas speeds up the back reaction is in the paper (PDF p. 8).
 
-- **The temperature behind the figures.** The 2015 paper prints none for its runs; the 2012 description of the model assumes `400 K` in an atmospheric pressure plasma. With the printed constants, `400 K` returns Figs. 11 and 12 within an rms factor of 1.32 <!-- claim: c2_rms_400 -->, `300 K` within 3.00 <!-- claim: c2_rms_300 -->.
-- **The stop.** With more energy the conversion stops at about 54 <!-- claim: c5_stop_300 --> % at `300 K` and 21 <!-- claim: c5_stop_400 --> % at `400 K`. Other published constants of O + CO + M give 8 <!-- claim: c6_stop_400_k16_co2 --> to 34 <!-- claim: c6_stop_400_k16_2012 --> % at `400 K`.
-- **The gap.** In a model with conduction only and walls at `300 K`, a detector more than about 2 <!-- claim: c8_length_laminar_133 --> cm behind the electrode (`500 ml/min`, rod of `13 mm`) cannot tell how warm the gas was between the electrodes.
-- **Equal energy per volume.** The gas at `300 K` then converts 9.0 <!-- claim: c4_vol_x300_129 --> % at `129 J/cm3` with the constants of 2015, and 9.6 <!-- claim: c6_k1416_vol_x300_129 --> % with k14 and k16 of 2012, less than the 12.2 <!-- claim: c6_k1416_x400_129 --> % at `400 K`.
-- **Misprints.** Reaction 15 in Table 1 of the 2015 paper (PDF p. 9) has the exponent -17.13/T; read as `17.13 kJ/mol` it gives the drawn ozone. Reaction 66 of the 2012 paper (p. 23268) is printed O + CO2 + M, which loses an O atom; Koelman et al. (2017) print O + CO + M with the same number.
+- **The temperature behind the figures.** The 2015 paper prints none for its runs; the 2012 description assumes `400 K`. With the printed constants, `400 K` returns Figs. 11 and 12 within an rms factor of 1.32 <!-- claim: c2_rms_400 -->, `300 K` within 3.00 <!-- claim: c2_rms_300 -->. With `0.75 atm` and two changed constants, `300 K` fits as well.
+- **More energy.** The pulsed runs stop at about 54 <!-- claim: c5_stop_300 --> % at `300 K` and 21 <!-- claim: c5_stop_400 --> % at `400 K`, above the `15 %`; the authors' full model keeps rising there (Fig. 9).
+- **The gap.** In a model with conduction only and walls at `300 K`, a detector more than about 2 <!-- claim: c8_length_laminar_133 --> cm behind the electrode (`40` to `133 W`, `500 ml/min`, rod of `13 mm`) cannot tell how warm the gas was between the electrodes.
+- **Misprints.** In the authors' version, reaction 15 (PDF p. 9) has the exponent -17.13/T; read as `17.13 kJ/mol` it gives the drawn ozone. Reaction 66 of the 2012 paper (p. 23268) is printed O + CO2 + M; Koelman et al. (2017) print O + CO + M with the same number.
 
 ## Files
 

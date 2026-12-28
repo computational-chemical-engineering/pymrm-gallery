@@ -483,7 +483,9 @@ def peclet(case, ml_min):
 
 
 def length_behind(case, march, ml_min, *, expansion=True, laminar=True):
-    """Distance (cm) behind the electrode at which the mean gas temperature is within 1 K of the wall, for a flow in normal ml/min.
+    """Distance (cm) behind the electrode at which the mean gas temperature is within 1 K of the wall, for a flow in normal ml/min (0 °C, 1 atm).
+
+    Conduction along the flow is left out: use it where `peclet` is well above 1, below that the true length is longer.
 
     Parameters
     ----------

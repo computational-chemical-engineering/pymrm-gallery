@@ -23,5 +23,5 @@ reference:
   title: "Carbon dioxide splitting in a dielectric barrier discharge plasma: A combined experimental and computational study"
   container: "ChemSusChem 8(4), 702-716"
   doi: 10.1002/cssc.201402818
-notes: "R15 exponent read as 17.13 kJ/mol. k16 differs between papers of the group (8.2e-34 to 5.8e-33 cm6/s before the exponential). Check against the journal version when it arrives."
+notes: "R15 exponent read as 17.13 kJ/mol. k16 differs between papers of the group (8.2e-34 to 5.8e-33 cm6/s before the exponential). Check against the journal version when it arrives. Two misprints (reaction 15 of the 2015 paper in the authors' version, reaction 66 of the 2012 paper), stated neutrally. Crossref searched 2026-12-28 before publication: no correction registered for 10.1002/cssc.201402818, 10.1021/jp307525t, 10.1002/ppap.201600155 and 10.1021/acs.jpcc.0c04257. The 2012 paper has a published correction (2014, J. Phys. Chem. C 118; read), which Crossref does not link; it does not list reaction 66."
 updated: '2026-12-28'

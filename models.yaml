@@ -11810,7 +11810,7 @@ models:
     description: >
       The reduced chemistry of Aerts, Somers and Bogaerts (2015) for CO2 splitting in a dielectric barrier discharge, run pulse by
       pulse from the printed rate constants. At equal energy per molecule the conversion at 300 K is 1.31 <!-- claim: c4_ratio_129 --> times that at 400 K
-      for `129 J/cm3` in the model (per cm3 of gas at 400 K) and 2.23 <!-- claim: c4_ratio_990 --> times for `990 J/cm3`, and with more energy it stops at a level set by the gas
+      for `129 J/cm3` in the model (per cm3 of gas at 400 K) and 2.23 <!-- claim: c4_ratio_990 --> times for `990 J/cm3`, and with more energy it stops at a level (above the 15 % for which the authors advise the set) set by the gas
       temperature and by the constants of O + O2 + M and O + CO + M, for which papers of the same group print different
       values: a conversion computed with this set means little without the gas temperature, the source of these two constants and the basis of the energy. A pymrm model of conduction in the annular gap gives the temperature at a given power and how quickly the
       gas loses it behind the electrode.

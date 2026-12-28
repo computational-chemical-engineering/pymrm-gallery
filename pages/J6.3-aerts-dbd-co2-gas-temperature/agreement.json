@@ -244,11 +244,9 @@
       "note": "the same for Fig. 12B"
     },
     "c2_rms_400": {
-      "kind": "bound",
+      "kind": "value",
       "value": 1.324703586327421,
-      "max": 1.5,
-      "basis": "chosen",
-      "note": "rms factor on 13 DIGITISED numbers"
+      "rtol": 0.002
     },
     "c2_rms_300": {
       "kind": "value",
@@ -271,11 +269,9 @@
       "rtol": 0.002
     },
     "c8_length_500": {
-      "kind": "bound",
+      "kind": "value",
       "value": 1.2472556784270534,
-      "max": 5.0,
-      "basis": "chosen",
-      "note": "cm behind the electrode to within 1 K, 40 W, 500 ml/min, plug flow at the wall velocity"
+      "rtol": 0.002
     },
     "c8_length_laminar_40": {
       "kind": "value",
@@ -422,11 +418,9 @@
       "rtol": 0.002
     },
     "c8_length_laminar_133": {
-      "kind": "bound",
+      "kind": "value",
       "value": 2.0311465443907877,
-      "max": 5.0,
-      "basis": "chosen",
-      "note": "cm behind the electrode to within 1 K, 133 W, 500 ml/min, gas expansion and a laminar profile"
+      "rtol": 0.002
     },
     "c5_rule_gap_pulses": {
       "kind": "bound",
@@ -448,6 +442,12 @@
     ],
     "c6_k1416_x400_129": [
       "12.2"
+    ],
+    "c4_vol_x300_129": [
+      "9.0"
+    ],
+    "c6_k1416_vol_x300_129": [
+      "9.6"
     ]
   },
   "breaks": {
@@ -715,7 +715,8 @@
       "gap: 10 % less power"
     ],
     "c8_length_500": [
-      "gap: conductivity divided by 10"
+      "gap: conductivity divided by 10",
+      "gap: last time step 0.4 instead of 0.25 ms"
     ],
     "c8_length_laminar_40": [
       "gap: conductivity divided by 10",
