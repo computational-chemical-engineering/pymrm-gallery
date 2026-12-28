@@ -5,7 +5,8 @@ and 1 atm, the Maxwell–Stefan equations and Fick's law with a full matrix of
 diffusivities that follows the composition are the same model. One effective
 diffusivity per species, from Wilke's formula, is another model, and it is further from
 the measurements.** The mean error in the nitrogen difference between the two bulbs,
-over the start and the four later sampling times of Duncan and Toor's runs, is 1.4 % <!-- claim: n2_diff_err_ms --> (mole %) for
+over the start and the four later sampling times of the runs in Fig. 2 of Duncan and Toor, one of their
+five sets of ternary runs, is 1.4 % <!-- claim: n2_diff_err_ms --> (mole %) for
 Maxwell–Stefan, with pair diffusivities from the literature and nothing fitted to these runs. With
 Wilke's formula and the same pair diffusivities it is 9.1 % <!-- claim: n2_diff_err_wilke --> when nitrogen has its own
 Fick law and carbon dioxide is taken by difference, 3.4 % <!-- claim: n2_diff_err_wilke_elim_n2 --> with nitrogen by difference,
@@ -16,10 +17,11 @@ measurements; in the other two it can.
 Reproduces the bulk-fluid core of Krishna & Wesselingh (1997), *The
 Maxwell–Stefan approach to mass transfer*, Chem. Eng. Sci. 52(6) 861–911
 ([doi:10.1016/S0009-2509(96)00458-7](https://doi.org/10.1016/S0009-2509(96)00458-7)):
-the demonstration that the Maxwell–Stefan formulation and the generalized Fick
-matrix `[D] = [B]^-1 [Gamma]` are two bookkeepings of the same physics, and
-three forms of the scalar effective-diffusivity simplification beside them (osmotic
-diffusion, reverse diffusion, diffusion barrier).
+the two worked matrix examples, and the demonstration that the Maxwell–Stefan formulation and the
+generalized Fick matrix `[D] = [B]^-1 [Gamma]` are two bookkeepings of the same physics. Beside them
+the page runs the scalar law with the diffusivities of the review's eq. (32), with each of the three
+species by difference in turn and with a correction flux. For the runs used here Duncan
+and Toor (1962, p. 41) report osmotic diffusion, reverse diffusion and a diffusion barrier of nitrogen.
 
 ## Headline
 
@@ -125,6 +127,18 @@ diffusivity; it is neither of the two repairs run here.
   published with page `A4.9` cross-page; nothing was re-digitised.
 
 ## Corrections
+
+- 2026-12-28: "For a binary mixture there is one diffusion coefficient and everyone agrees what it means." That holds for
+  ideal mixtures. In a non-ideal binary mixture the Fick and the Maxwell–Stefan value differ by the thermodynamic factor
+  (review, p. 867).
+- 2026-12-28: called the Maxwell–Stefan diffusivity "one drag coefficient" per pair. It is an inverse drag coefficient, and
+  `[B]`, called the "inverted-drag matrix", is made of drag terms. In general all elements of the Fick matrix depend on the composition, not only the "off-diagonal terms".
+- 2026-12-28: the opening did not say that the measurements are one of five sets of runs (Fig. 2 of Duncan and Toor). The ranking
+  of the three scalar forms belongs to that set.
+- 2026-12-28: the reuse advice left out three conditions: the pair diffusivities must be given at the reader's temperature and
+  pressure, in a non-ideal liquid they depend on the composition, and `t_end` must be scaled with the cell. The docstring of
+  `fick_matrix` did not say that it is for three species only.
+- 2026-12-28: "near-constant and predictable" was said of the pair diffusivities in general. It holds for ideal gas mixtures.
 
 - 2026-12-26: the comparison used the `A4.9` rows with two markers absent and two holding the mean of two merged
   markers; those four rows are corrected. The page now compares on 30 <!-- claim: n_exp_points --> points
