@@ -4,13 +4,30 @@ title: Periodic/liquid-induced operation
 catalog_reference: Silveston & Hanika
 priority: P3
 tier: T2
-structures: S4
-status: unclaimed
-reference: {}
+status: needs-paper
+source_decision: 'PARKED BY THE PLANNER 2026-12-28 FROM THE PAGE IMAGES. THE REVIEW PRINTS NO EQUATION, TABLE, RATE LAW OR PARAMETER LIST. ITS LEVER RULE
+  (P. 3375, FIG. 2) IS IN WORDS AND IN A SCHEMATIC WITHOUT AXIS NUMBERS, FROM HAURE ET AL. (1989). A MODEL BUILT FROM IT WOULD HAVE EVERY CONSTANT CHOSEN.
+  THE ONE USABLE DATA SET, FIG. 4, IS A REPRINT FROM GABARAIN ET AL. (1997).'
+structures: [S4]        # provisional: a transient particle; settle it on Gabarain et al. (1997)
+reference:
+  authors:
+  - Silveston, P. L.
+  - Hanika, J.
+  year: 2002
+  title: Challenges for the periodic operation of trickle-bed catalytic reactors
+  container: Chemical Engineering Science 57(16) 3373-3385
+  doi: 10.1016/S0009-2509(02)00206-3
 paper:
   on_disk: /home/eajfpeters/papers/pymrm-gallery/Silveston2002-periodic-operation-trickle-bed-CES57-3373.pdf
   open_access: null
-  checked: '2026-07-31'
-blocker: null
-notes: null
-updated: '2026-11-19'
+  checked: '2026-12-28'
+blocker:
+  kind: paper
+  question: ''
+  detail: 'Gabarain, Castellari, Cechini, Tobolski and Haure (1997), AIChE J. 43(1), 166-172, doi 10.1002/aic.690430119 (particle model and Fig. 4), and Haure,
+    Hudgins and Silveston (1989), AIChE J. 35(9), 1437-1444, doi 10.1002/aic.690350904 (lever rule, Figs. 1 and 2). Fallback: Khadilkar, Al-Dahhan and Dudukovic
+    (2005), Ind. Eng. Chem. Res. 44, 6354-6370, doi 10.1021/ie0402261. None on disk.'
+  artifacts: []
+notes: 'Review. Misprints: p. 3383 gives 600 s and 0.00026 Hz for the same runs; the Notation calls the period dimensionless. Evidence, scores of five page ideas and
+  the plan for the day the papers arrive: gallery-p-notes/g111_PLAN.md.'
+updated: '2026-12-28'
