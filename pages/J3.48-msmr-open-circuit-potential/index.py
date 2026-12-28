@@ -17,7 +17,7 @@
 # %% [markdown]
 # ---
 # title: "MSMR open-circuit potential (Verbrugge et al. 2017): what one diffusion coefficient looks like in a potential-step experiment"
-# description: "The open-circuit potential of an insertion electrode as a sum of galleries, rebuilt from the paper's parameter table, and simulated potential steps on a sphere of Table I graphite: with one constant lithium-vacancy coefficient the diffusivity that is read still changes with the potential and the direction of the step, and dividing by a weighted mean of the thermodynamic factor returns the constant within 5 %, if the surface is at equilibrium and the equilibrium curve is known exactly."
+# description: "The open-circuit potential of an insertion electrode as a sum of galleries, rebuilt from the paper's parameter table, and simulated potential steps on a sphere of Table I graphite: with one constant lithium-vacancy coefficient the diffusivity that is read still changes with the potential and the direction of the step, and for 10 mV steps, read when half of the charge has passed, dividing by a weighted mean of the thermodynamic factor returns the constant within 5 %, if the surface is at equilibrium and the equilibrium curve is known exactly."
 # categories: [sec:J, struct:S4, tier:T3, data:tier2]
 # date: 2026-12-23
 # ---
@@ -30,8 +30,8 @@
 # potential in small steps and timing the charge that follows each step. **Even when the diffusion coefficient $D_0$ that multiplies the
 # chemical driving force is constant, such a measurement on graphite reads a value that changes with the potential and with the direction of
 # the step.** In simulated 10 mV steps on a sphere between 0.05 and 0.25 V, with the equilibrium curve (potential against lithium content) that
-# Verbrugge et al. (2017) fitted to graphite and read when half of the charge has passed, the value varies 39- to 57-fold, and a step and its reverse differ by up to a factor
-# of 2.85. Dividing by a mean over the step of the thermodynamic factor, which is Fick's diffusivity over $D_0$ and follows from the curve,
+# Verbrugge et al. (2017) fitted to graphite and read when half of the charge has passed, the value varies 39- to 57-fold, and in the four series
+# of steps computed here a step and its reverse differ by up to a factor of 2.85. Dividing by a mean over the step of the thermodynamic factor, which is Fick's diffusivity over $D_0$ and follows from the curve,
 # returns $D_0$ within 5 % if the mean is weighted towards the end composition of the step, the surface is at equilibrium and the curve is known exactly; an error of 1 mV in
 # potential can already put it more than 30 % off. A slow surface reaction without any diffusion resistance gives the same two effects, so
 # they do not show that $D_0$ is constant.
@@ -347,9 +347,9 @@ say("**One step returns $D_0$.** Divided by the mean of $\\chi$ weighted with th
 say("**Conditions.** The 5 % holds for 10 mV steps, read at half uptake, with the surface at equilibrium and $x(U)$ known exactly.\n\n"
     "| case | one step / weighted mean | average / plain mean |\n|---|---|---|\n"
     "| 10 mV, 298 K, four offsets | <<a0:.2f>> to <<a1:.2f>> | <<b0:.2f>> to <<b1:.2f>> |\n"
-    "| 10 mV, 288 and 308 K | <<c0:.2f>> to <<c1:.2f>> | <<d0:.2f>> to <<d1:.2f>> |\n"
-    "| 5 mV | <<e0:.2f>> to <<e1:.2f>> | <<f0:.2f>> to <<f1:.2f>> |\n"
-    "| 20 mV | <<g0:.2f>> to <<g1:.2f>> | <<h0:.2f>> to <<h1:.2f>> |\n"
+    "| 10 mV, 288 and 308 K, offset 0 | <<c0:.2f>> to <<c1:.2f>> | <<d0:.2f>> to <<d1:.2f>> |\n"
+    "| 5 mV, offset 0 | <<e0:.2f>> to <<e1:.2f>> | <<f0:.2f>> to <<f1:.2f>> |\n"
+    "| 20 mV, offset 0 | <<g0:.2f>> to <<g1:.2f>> | <<h0:.2f>> to <<h1:.2f>> |\n"
     "| 10 mV, read at $q$ = 0.1, four offsets | <<i0:.2f>> to <<i1:.2f>> | <<j0:.2f>> to <<j1:.2f>> |\n"
     "| 10 mV, read at $q$ = 0.9, four offsets | <<k0:.2f>> to <<k1:.2f>> | <<l0:.2f>> to <<l1:.2f>> |\n\n"
     "At 20 mV the correction leaves the 5 % band. A 10 mV step is already <<dl:.1f>> times the width $\\omega_1RT/F$ = <<wd:.2f>> mV of the main plateau.",
@@ -675,7 +675,7 @@ print(f"run time (here {time.time() - T_START:.0f} s; " + ", ".join(f"{k} {v:.1f
 #   lithium-aluminium reference wires hold their potential within 1 to 2 mV over a week, but different wires lie between 0.375 and 0.385 V
 #   (pp. E3243 and E3244). `chi_mean` takes $\Delta x$ from the isotherm.
 #   Compute `chi_mean` also with both potentials shifted by plus and minus your own error, and leave out the steps where it changes by more
-#   than the error you accept. An error below 1 mV is not safe either.
+#   than the error you accept. The error of the formula itself, up to 5 % for 10 mV steps, can come on top of it. An error below 1 mV is not safe either.
 # - **Compare the charge of each step with $\Delta x$ of the isotherm.** The shift finds an error in the potential, not one in the slope. On the
 #   twelve 10 mV steps between 0.145 and 0.205 V, `chi_mean` with the measured slope of Fig. 3 (DIGITISED) is 0.67 to 1.29 times that of
 #   Table I, although a shift of 1 mV changes 11 of them by less than 3 %. Multiply `chi_mean` by $\Delta x$ of the isotherm over the
