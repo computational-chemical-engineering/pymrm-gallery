@@ -30,8 +30,8 @@
 # potential in small steps and timing the charge that follows each step. **Even when the diffusion coefficient $D_0$ that multiplies the
 # chemical driving force is constant, such a measurement on graphite reads a value that changes with the potential and with the direction of
 # the step.** In simulated 10 mV steps on a sphere between 0.05 and 0.25 V, with the equilibrium curve (potential against lithium content) that
-# Verbrugge et al. (2017) fitted to graphite and read when half of the charge has passed, the value varies 39- to 57-fold, and in the four series
-# of steps computed here a step and its reverse differ by up to a factor of 2.85. Dividing by a mean over the step of the thermodynamic factor, which is Fick's diffusivity over $D_0$ and follows from the curve,
+# Verbrugge et al. (2017) fitted to graphite and read when half of the charge has passed, the value varies 39- to 57-fold, and a step and its
+# reverse differ by up to a factor of 2.85 (four series of steps at 298 K, each from another starting potential). Dividing by a mean over the step of the thermodynamic factor, which is Fick's diffusivity over $D_0$ and follows from the curve,
 # returns $D_0$ within 5 % if the mean is weighted towards the end composition of the step, the surface is at equilibrium and the curve is known exactly; an error of 1 mV in
 # potential can already put it more than 30 % off. A slow surface reaction without any diffusion resistance gives the same two effects, so
 # they do not show that $D_0$ is constant.
