@@ -1,0 +1,1538 @@
+{
+  "page": "J1.20",
+  "format": 2,
+  "env": {
+    "pymrm": "3.4.1",
+    "numpy": "2.5.4",
+    "scipy": "1.18.1",
+    "openblas_coretype": "Haswell",
+    "threads": "1"
+  },
+  "metrics": {
+    "w_max": {
+      "kind": "bound",
+      "value": 1.197832888526771,
+      "max": 2.0,
+      "basis": "chosen",
+      "note": "sccm, printed loadings; one controller is good to 2"
+    },
+    "w_max_printed": {
+      "kind": "value",
+      "value": 1.197832888526771,
+      "rtol": 1e-06,
+      "unit": "sccm",
+      "note": "the same number, held as a value"
+    },
+    "w_min": {
+      "kind": "value",
+      "value": 0.17137040112436827,
+      "rtol": 1e-06
+    },
+    "w_max_ues": {
+      "kind": "value",
+      "value": 1.3814530569415777,
+      "rtol": 1e-06
+    },
+    "w_max_ees": {
+      "kind": "value",
+      "value": 2.186964045824425,
+      "rtol": 1e-06
+    },
+    "w_max_pn": {
+      "kind": "value",
+      "value": 4.216800777665167,
+      "rtol": 1e-06
+    },
+    "w_max_350": {
+      "kind": "value",
+      "value": 1.197832888526771,
+      "rtol": 1e-06
+    },
+    "w_corrected": {
+      "kind": "value",
+      "value": 2.3295419079734008,
+      "rtol": 0.001
+    },
+    "alpha_min": {
+      "kind": "value",
+      "value": 89.58333333333333,
+      "rtol": 1e-06
+    },
+    "alpha_max": {
+      "kind": "value",
+      "value": 989.6797153024911,
+      "rtol": 1e-06
+    },
+    "des_min": {
+      "kind": "value",
+      "value": 1.1869020750628423,
+      "rtol": 1e-06
+    },
+    "des_max": {
+      "kind": "value",
+      "value": 1.5775162318588578,
+      "rtol": 1e-06
+    },
+    "alpha_over_des": {
+      "kind": "bound",
+      "value": 56.7875826087528,
+      "min": 50.0,
+      "basis": "chosen",
+      "note": "smallest selectivity over largest desorption factor, printed loadings"
+    },
+    "alpha_over_des_ues": {
+      "kind": "value",
+      "value": 93.12597977186633,
+      "rtol": 1e-06
+    },
+    "alpha_over_des_ees": {
+      "kind": "value",
+      "value": 66.23462767587323,
+      "rtol": 1e-06
+    },
+    "alpha_over_des_pn": {
+      "kind": "value",
+      "value": 38.29333775218696,
+      "rtol": 1e-06
+    },
+    "bearable_min": {
+      "kind": "value",
+      "value": 0.00010104279036317871,
+      "rtol": 1e-06
+    },
+    "bearable_max": {
+      "kind": "value",
+      "value": 0.001116279069767442,
+      "rtol": 1e-06
+    },
+    "fill_ratio_15": {
+      "kind": "value",
+      "value": 2.257158885411684,
+      "rtol": 1e-06
+    },
+    "q_low_1": {
+      "kind": "value",
+      "value": 0.035693612589841245,
+      "rtol": 0.001,
+      "unit": "mol/kg",
+      "note": "DIGITISED Fig. 7"
+    },
+    "q_low_2": {
+      "kind": "value",
+      "value": 0.030265147658938518,
+      "rtol": 0.001,
+      "unit": "mol/kg",
+      "note": "DIGITISED Fig. 7"
+    },
+    "q_low_3": {
+      "kind": "value",
+      "value": 0.011486878844038744,
+      "rtol": 0.001,
+      "unit": "mol/kg",
+      "note": "DIGITISED Fig. 7"
+    },
+    "q_low_4": {
+      "kind": "value",
+      "value": 0.0041998507472248425,
+      "rtol": 0.001,
+      "unit": "mol/kg",
+      "note": "DIGITISED Fig. 7"
+    },
+    "q_high_1": {
+      "kind": "value",
+      "value": 0.04400267413823071,
+      "rtol": 0.001,
+      "unit": "mol/kg",
+      "note": "DIGITISED Fig. 7"
+    },
+    "q_high_2": {
+      "kind": "value",
+      "value": 0.03734010400073404,
+      "rtol": 0.001,
+      "unit": "mol/kg",
+      "note": "DIGITISED Fig. 7"
+    },
+    "q_high_3": {
+      "kind": "value",
+      "value": 0.015322801594073716,
+      "rtol": 0.001,
+      "unit": "mol/kg",
+      "note": "DIGITISED Fig. 7"
+    },
+    "q_high_4": {
+      "kind": "value",
+      "value": 0.005757118534897401,
+      "rtol": 0.001,
+      "unit": "mol/kg",
+      "note": "DIGITISED Fig. 7"
+    },
+    "ratio_low_1": {
+      "kind": "value",
+      "value": 1.2702353234818948,
+      "rtol": 0.001,
+      "note": "over Table 1"
+    },
+    "ratio_low_2": {
+      "kind": "value",
+      "value": 1.5763097739030478,
+      "rtol": 0.001,
+      "note": "over Table 1"
+    },
+    "ratio_low_3": {
+      "kind": "value",
+      "value": 0.6175741313999326,
+      "rtol": 0.001,
+      "note": "over Table 1"
+    },
+    "ratio_low_4": {
+      "kind": "value",
+      "value": 0.5121769203932734,
+      "rtol": 0.001,
+      "note": "over Table 1"
+    },
+    "ratio_high_1": {
+      "kind": "value",
+      "value": 1.5659314639939754,
+      "rtol": 0.001,
+      "note": "over Table 1"
+    },
+    "ratio_high_2": {
+      "kind": "value",
+      "value": 1.9447970833715646,
+      "rtol": 0.001,
+      "note": "over Table 1"
+    },
+    "ratio_high_3": {
+      "kind": "value",
+      "value": 0.8238065373157912,
+      "rtol": 0.001,
+      "note": "over Table 1"
+    },
+    "ratio_high_4": {
+      "kind": "value",
+      "value": 0.702087626207,
+      "rtol": 0.001,
+      "note": "over Table 1"
+    },
+    "flat_1": {
+      "kind": "value",
+      "value": 0.027902691292289446,
+      "rtol": 1e-06
+    },
+    "flat_2": {
+      "kind": "value",
+      "value": 0.021755174385363188,
+      "rtol": 1e-06
+    },
+    "flat_3": {
+      "kind": "value",
+      "value": 0.007198598787511514,
+      "rtol": 1e-06
+    },
+    "flat_4": {
+      "kind": "value",
+      "value": 0.002006338452668618,
+      "rtol": 1e-06
+    },
+    "q_check_gap": {
+      "kind": "bound",
+      "value": 0.00027019626546354036,
+      "max": 0.005,
+      "basis": "chosen",
+      "note": "as planned against the check values, relative"
+    },
+    "inside_range": {
+      "kind": "exact",
+      "value": 16,
+      "margin": 0.024725591358384924,
+      "min_margin": 0.01,
+      "note": "of 16: four readings, four runs; margin in half widths"
+    },
+    "readings": {
+      "kind": "exact",
+      "value": 23,
+      "structural": true,
+      "note": "rows of the table of readings"
+    },
+    "readings_all_inside": {
+      "kind": "exact",
+      "value": 17,
+      "margin": 0.020223302538111776,
+      "min_margin": 0.01,
+      "note": "readings with all four runs inside"
+    },
+    "outside_bracket": {
+      "kind": "exact",
+      "value": 69,
+      "margin": 0.02205140603383056,
+      "min_margin": 0.01,
+      "note": "printed loading outside the bracket, runs 1, 2, 4, all readings"
+    },
+    "run3_in_bracket": {
+      "kind": "exact",
+      "value": 4,
+      "margin": 0.02205140603383056,
+      "min_margin": 0.01,
+      "note": "readings"
+    },
+    "spread": {
+      "kind": "bound",
+      "value": 1.1910018510412095,
+      "max": 1.4,
+      "basis": "chosen",
+      "note": "UES over the loading read, largest over smallest"
+    },
+    "spread_range": {
+      "kind": "value",
+      "value": 1.3291523856736034,
+      "rtol": 0.001
+    },
+    "spread_printed": {
+      "kind": "bound",
+      "value": 2.5911611731732163,
+      "min": 2.0,
+      "basis": "chosen",
+      "note": "the same with the printed loadings, four runs with helium"
+    },
+    "spread_printed_none": {
+      "kind": "value",
+      "value": 1.9398257549830624,
+      "rtol": 1e-06
+    },
+    "spread_printed_all": {
+      "kind": "value",
+      "value": 3.532522083782193,
+      "rtol": 1e-06
+    },
+    "loss_min": {
+      "kind": "bound",
+      "value": 0.36588646397636015,
+      "min": 0.3,
+      "max": 0.75,
+      "basis": "chosen",
+      "note": "N2 missed with outlet flow = sweep flow"
+    },
+    "loss_max": {
+      "kind": "bound",
+      "value": 0.6515030148316421,
+      "min": 0.3,
+      "max": 0.75,
+      "basis": "chosen",
+      "note": "the same, largest of four runs"
+    },
+    "loss_range_max": {
+      "kind": "bound",
+      "value": 0.70969330191713,
+      "min": 0.3,
+      "max": 0.75,
+      "basis": "chosen",
+      "note": "the same over the readings of the range"
+    },
+    "share_min": {
+      "kind": "value",
+      "value": 0.1103342378214006,
+      "rtol": 0.001
+    },
+    "share_max": {
+      "kind": "value",
+      "value": 0.18710953320741922,
+      "rtol": 0.001
+    },
+    "half_min": {
+      "kind": "value",
+      "value": 0.13638914985840198,
+      "rtol": 0.001
+    },
+    "half_max": {
+      "kind": "value",
+      "value": 0.2367704108824806,
+      "rtol": 0.001
+    },
+    "end_min": {
+      "kind": "value",
+      "value": 0.0004906143428571429,
+      "rtol": 1e-06
+    },
+    "end_max": {
+      "kind": "value",
+      "value": 0.0014524849999999997,
+      "rtol": 1e-06
+    },
+    "tail_add_min": {
+      "kind": "value",
+      "value": 0.4086882767713629,
+      "rtol": 0.001
+    },
+    "tail_add_max": {
+      "kind": "value",
+      "value": 1.5690941834725907,
+      "rtol": 0.001
+    },
+    "late_y2": {
+      "kind": "value",
+      "value": 5.496960150654359e-05,
+      "rtol": 0.001,
+      "note": "y_N2 of the column at 15 bed volumes, largest of four runs (UES)"
+    },
+    "he_max": {
+      "kind": "value",
+      "value": 0.9605986921778191,
+      "rtol": 0.0001,
+      "note": "most helium in the voids over the gas in them at the start (UES)"
+    },
+    "moved": {
+      "kind": "value",
+      "value": 10.856165255648477,
+      "rtol": 0.001,
+      "unit": "C",
+      "note": "largest change of the bed temperature in the four desorptions"
+    },
+    "front_1": {
+      "kind": "value",
+      "value": 755.0723914933122,
+      "rtol": 0.001
+    },
+    "front_2": {
+      "kind": "value",
+      "value": 232.03382116487674,
+      "rtol": 0.001
+    },
+    "front_3": {
+      "kind": "value",
+      "value": 148.65817922067865,
+      "rtol": 0.001
+    },
+    "front_ratio_min": {
+      "kind": "value",
+      "value": 0.7546100468054754,
+      "rtol": 0.001,
+      "note": "over the drawn line, DIGITISED Fig. 5a"
+    },
+    "front_ratio_max": {
+      "kind": "value",
+      "value": 0.8872766057500732,
+      "rtol": 0.001,
+      "note": "over the drawn line, DIGITISED Fig. 5a"
+    },
+    "front_3h_min": {
+      "kind": "value",
+      "value": 0.9729842374185317,
+      "rtol": 0.001,
+      "note": "over the drawn line, DIGITISED Fig. 5a"
+    },
+    "front_3h_max": {
+      "kind": "value",
+      "value": 1.0099369468453305,
+      "rtol": 0.001,
+      "note": "over the drawn line, DIGITISED Fig. 5a"
+    },
+    "lag01_cost_min": {
+      "kind": "value",
+      "value": 0.0543846686927939,
+      "rtol": 0.001
+    },
+    "lag01_cost_max": {
+      "kind": "value",
+      "value": 0.09255602869265811,
+      "rtol": 0.001
+    },
+    "lag03_cost_min": {
+      "kind": "value",
+      "value": 0.1604418292062222,
+      "rtol": 0.001
+    },
+    "lag03_cost_max": {
+      "kind": "value",
+      "value": 0.27994620761176825,
+      "rtol": 0.001
+    },
+    "per_bar_first": {
+      "kind": "value",
+      "value": 0.10293023190229406,
+      "rtol": 0.001
+    },
+    "per_bar_last": {
+      "kind": "value",
+      "value": 0.05935173747316908,
+      "rtol": 0.001
+    },
+    "per_bar_table_first": {
+      "kind": "value",
+      "value": 0.06573099415204678,
+      "rtol": 1e-06
+    },
+    "per_bar_table_last": {
+      "kind": "value",
+      "value": 0.08453608247422681,
+      "rtol": 1e-06
+    },
+    "shape_ues": {
+      "kind": "value",
+      "value": 0.09133031252742607,
+      "rtol": 0.001
+    },
+    "shape_ees": {
+      "kind": "value",
+      "value": 0.10276358178096134,
+      "rtol": 0.001
+    },
+    "shape_ssl_pn": {
+      "kind": "value",
+      "value": 0.11466900819352621,
+      "rtol": 0.001
+    },
+    "shape_ssl_pp": {
+      "kind": "value",
+      "value": 1.1073196033743087,
+      "rtol": 0.001
+    },
+    "shape_plain": {
+      "kind": "value",
+      "value": 0.10383376546621559,
+      "rtol": 0.001
+    },
+    "shape_proportional": {
+      "kind": "value",
+      "value": 0.31690594148305307,
+      "rtol": 0.001
+    },
+    "control_min": {
+      "kind": "bound",
+      "value": 0.9792940220287125,
+      "min": 0.95,
+      "max": 1.05,
+      "basis": "chosen",
+      "note": "helium balance on the drawn UES and EES lines over the known loading"
+    },
+    "control_max": {
+      "kind": "bound",
+      "value": 1.031238684385816,
+      "min": 0.95,
+      "max": 1.05,
+      "basis": "chosen",
+      "note": "the same, largest of 16"
+    },
+    "control_pn_min": {
+      "kind": "value",
+      "value": 1.0597310910941786,
+      "rtol": 0.001
+    },
+    "control_pn_max": {
+      "kind": "value",
+      "value": 1.1150343954090818,
+      "rtol": 0.001
+    },
+    "control_pp_min": {
+      "kind": "value",
+      "value": 0.8520249334560999,
+      "rtol": 0.001
+    },
+    "control_pp_max": {
+      "kind": "value",
+      "value": 1.1006262108068794,
+      "rtol": 0.001
+    },
+    "rms_max": {
+      "kind": "bound",
+      "value": 0.0069578316217529055,
+      "max": 0.01,
+      "basis": "chosen",
+      "note": "column against drawn UES and EES lines, bed filled at 1.0 bar"
+    },
+    "rms_min": {
+      "kind": "value",
+      "value": 0.003282591711771827,
+      "rtol": 0.001
+    },
+    "rms_printed_min": {
+      "kind": "value",
+      "value": 0.006610158165065596,
+      "rtol": 0.001
+    },
+    "rms_printed_max": {
+      "kind": "value",
+      "value": 0.01443723350011584,
+      "rtol": 0.001
+    },
+    "rms_pn_min": {
+      "kind": "value",
+      "value": 0.016867790004636615,
+      "rtol": 0.001
+    },
+    "single_min": {
+      "kind": "bound",
+      "value": 1.115690109475167,
+      "min": 1.0,
+      "max": 1.3,
+      "basis": "chosen",
+      "note": "helium balance on Fig. 4a over Table 1, with the warm-bed factor"
+    },
+    "single_max": {
+      "kind": "bound",
+      "value": 1.2326604823838336,
+      "min": 1.0,
+      "max": 1.3,
+      "basis": "chosen",
+      "note": "the same, largest of three"
+    },
+    "single_excess_min": {
+      "kind": "value",
+      "value": 0.115690109475167,
+      "rtol": 0.001
+    },
+    "single_excess_max": {
+      "kind": "value",
+      "value": 0.23266048238383363,
+      "rtol": 0.001
+    },
+    "single_cold_min": {
+      "kind": "value",
+      "value": 1.025602947461093,
+      "rtol": 0.001
+    },
+    "single_cold_max": {
+      "kind": "value",
+      "value": 1.1871591602675822,
+      "rtol": 0.001
+    },
+    "single_flat_min": {
+      "kind": "value",
+      "value": 0.9354410159204765,
+      "rtol": 0.001
+    },
+    "single_flat_max": {
+      "kind": "value",
+      "value": 1.1456035342818254,
+      "rtol": 0.001
+    },
+    "single_raw_min": {
+      "kind": "value",
+      "value": 1.1395107572838532,
+      "rtol": 0.001
+    },
+    "single_raw_max": {
+      "kind": "value",
+      "value": 1.27005376537446,
+      "rtol": 0.001
+    },
+    "single_line_max": {
+      "kind": "value",
+      "value": 0.013650582283265988,
+      "rtol": 0.01
+    },
+    "lag_seconds": {
+      "kind": "value",
+      "value": 5.539195147495879,
+      "rtol": 0.001
+    },
+    "lag_table": {
+      "kind": "value",
+      "value": 0.2886937330746226,
+      "rtol": 0.001
+    },
+    "lag_row": {
+      "kind": "value",
+      "value": 0.1909924770624346,
+      "rtol": 0.001
+    },
+    "factor_table": {
+      "kind": "value",
+      "value": 0.8709483161430791,
+      "rtol": 0.001
+    },
+    "factor_row": {
+      "kind": "value",
+      "value": 0.9143495855415157,
+      "rtol": 0.001
+    },
+    "fit_1": {
+      "kind": "value",
+      "value": 0.0441681190224054,
+      "rtol": 0.001,
+      "unit": "mol/kg"
+    },
+    "fit_2": {
+      "kind": "value",
+      "value": 0.035702846581569796,
+      "rtol": 0.001,
+      "unit": "mol/kg"
+    },
+    "fit_3": {
+      "kind": "value",
+      "value": 0.015048884434952014,
+      "rtol": 0.001,
+      "unit": "mol/kg"
+    },
+    "fit_4": {
+      "kind": "value",
+      "value": 0.004948709830430512,
+      "rtol": 0.001,
+      "unit": "mol/kg"
+    },
+    "fit_gap": {
+      "kind": "value",
+      "value": 0.14041897862040398,
+      "rtol": 0.01
+    },
+    "fit_T_1": {
+      "kind": "value",
+      "value": 0.03012053228912837,
+      "rtol": 0.001
+    },
+    "fit_T_2": {
+      "kind": "value",
+      "value": 0.029570089687404634,
+      "rtol": 0.001
+    },
+    "fit_T_2h_1": {
+      "kind": "value",
+      "value": 0.039604343450573946,
+      "rtol": 0.001
+    },
+    "fit_T_2h_2": {
+      "kind": "value",
+      "value": 0.03859665740143151,
+      "rtol": 0.001
+    },
+    "area_gap": {
+      "kind": "bound",
+      "value": 0.0004417918155459333,
+      "max": 0.001,
+      "basis": "chosen",
+      "note": "500 steps, against the independent column"
+    },
+    "kappa_gap": {
+      "kind": "bound",
+      "value": 0.0013117663875878982,
+      "max": 0.003,
+      "basis": "chosen",
+      "note": "500 steps, against the independent column"
+    },
+    "limit_gap": {
+      "kind": "bound",
+      "value": 0.0006186301494961466,
+      "max": 0.001,
+      "basis": "chosen",
+      "note": "extrapolated in the time step, against the independent column"
+    },
+    "order_min": {
+      "kind": "bound",
+      "value": 1.6636668583929013,
+      "min": 1.5,
+      "max": 2.1,
+      "basis": "theory",
+      "note": "self-convergence in time, area and kappa"
+    },
+    "order_max": {
+      "kind": "bound",
+      "value": 1.762930968308846,
+      "min": 1.5,
+      "max": 2.1,
+      "basis": "theory",
+      "note": "the same, largest"
+    },
+    "order_floor": {
+      "kind": "bound",
+      "value": 736276501.9070122,
+      "min": 1000.0,
+      "basis": "tolerance",
+      "note": "finest difference over the effect of the Newton tolerance"
+    },
+    "grid_change": {
+      "kind": "bound",
+      "value": 0.0009396507165966295,
+      "max": 0.001,
+      "basis": "chosen",
+      "note": "30 to 60 cells"
+    },
+    "closure": {
+      "kind": "bound",
+      "value": 3.998661489946263e-14,
+      "max": 1e-08,
+      "basis": "identity",
+      "note": "N2 lost by the bed against N2 through the last face"
+    },
+    "jacobian": {
+      "kind": "bound",
+      "value": 0.00018748419641782273,
+      "max": 0.001,
+      "basis": "chosen",
+      "note": "NumJac differences against central differences"
+    },
+    "T_rms_page": {
+      "kind": "value",
+      "value": 0.11728813433272227,
+      "rtol": 0.001,
+      "unit": "C"
+    },
+    "T_rms_table3": {
+      "kind": "value",
+      "value": 0.6666984352432628,
+      "rtol": 0.001,
+      "unit": "C"
+    },
+    "new_true": {
+      "kind": "value",
+      "value": 0.023587734781808173,
+      "rtol": 1e-06
+    },
+    "new_low": {
+      "kind": "value",
+      "value": 0.022521263606062762,
+      "rtol": 0.001
+    },
+    "new_high": {
+      "kind": "value",
+      "value": 0.02461270775576805,
+      "rtol": 0.001
+    },
+    "new_place": {
+      "kind": "bound",
+      "value": 0.5099209442889931,
+      "min": 0.0,
+      "max": 1.0,
+      "basis": "theory",
+      "note": "place of the true loading in the bracket"
+    }
+  },
+  "quoted": {
+    "w_max_printed": [
+      "at most 1.2"
+    ],
+    "ratio_low_1": [
+      "1.3"
+    ],
+    "ratio_high_2": [
+      "1.9"
+    ],
+    "ratio_low_4": [
+      "0.5"
+    ],
+    "ratio_high_3": [
+      "0.8"
+    ],
+    "single_excess_min": [
+      "12 %"
+    ],
+    "single_excess_max": [
+      "23 %"
+    ]
+  },
+  "breaks": {
+    "w_max": [
+      "N2 loading of the SSL-PN set instead of the printed one",
+      "N2 loading of the EES set instead of the printed one",
+      "selectivity without the mole fractions"
+    ],
+    "w_max_printed": [
+      "printed N2 loadings 10 % higher",
+      "N2 loading of the SSL-PN set instead of the printed one",
+      "N2 loading of the EES set instead of the printed one",
+      "selectivity without the mole fractions"
+    ],
+    "w_min": [
+      "printed N2 loadings 10 % higher",
+      "N2 loading of the SSL-PN set instead of the printed one",
+      "N2 loading of the EES set instead of the printed one",
+      "selectivity without the mole fractions"
+    ],
+    "w_max_ues": [
+      "printed N2 loadings 10 % higher",
+      "selectivity without the mole fractions"
+    ],
+    "w_max_ees": [
+      "printed N2 loadings 10 % higher",
+      "selectivity without the mole fractions"
+    ],
+    "w_max_pn": [
+      "printed N2 loadings 10 % higher",
+      "selectivity without the mole fractions"
+    ],
+    "w_max_350": [
+      "printed N2 loadings 10 % higher"
+    ],
+    "w_corrected": [
+      "balance: outlet flow = inlet flow, y_N2 in place of y_N2/y_He",
+      "balance: outlet flow of the column",
+      "balance: gas in the voids not subtracted",
+      "balance: storage term left out",
+      "storage term from the SSL-PN set",
+      "times of all digitised curves 5 % longer"
+    ],
+    "alpha_min": [
+      "printed N2 loadings 10 % higher",
+      "N2 loading of the SSL-PN set instead of the printed one",
+      "N2 loading of the EES set instead of the printed one",
+      "selectivity without the mole fractions"
+    ],
+    "alpha_max": [
+      "printed N2 loadings 10 % higher",
+      "N2 loading of the SSL-PN set instead of the printed one",
+      "N2 loading of the EES set instead of the printed one",
+      "selectivity without the mole fractions"
+    ],
+    "des_min": [
+      "printed N2 loadings 10 % higher",
+      "N2 loading of the SSL-PN set instead of the printed one",
+      "N2 loading of the EES set instead of the printed one"
+    ],
+    "des_max": [
+      "printed N2 loadings 10 % higher",
+      "N2 loading of the SSL-PN set instead of the printed one",
+      "N2 loading of the EES set instead of the printed one"
+    ],
+    "alpha_over_des": [
+      "N2 loading of the SSL-PN set instead of the printed one",
+      "selectivity without the mole fractions"
+    ],
+    "alpha_over_des_ues": [
+      "selectivity without the mole fractions"
+    ],
+    "alpha_over_des_ees": [
+      "selectivity without the mole fractions"
+    ],
+    "alpha_over_des_pn": [
+      "selectivity without the mole fractions"
+    ],
+    "bearable_min": [
+      "printed N2 loadings 10 % higher",
+      "N2 loading of the SSL-PN set instead of the printed one",
+      "N2 loading of the EES set instead of the printed one",
+      "selectivity without the mole fractions"
+    ],
+    "bearable_max": [
+      "printed N2 loadings 10 % higher",
+      "N2 loading of the SSL-PN set instead of the printed one",
+      "N2 loading of the EES set instead of the printed one",
+      "selectivity without the mole fractions"
+    ],
+    "fill_ratio_15": [
+      "times of all digitised curves 5 % longer"
+    ],
+    "q_low_1": [
+      "balance: outlet flow = inlet flow, y_N2 in place of y_N2/y_He",
+      "balance: outlet flow of the column",
+      "balance: gas in the voids not subtracted",
+      "balance: storage term left out",
+      "times of all digitised curves 5 % longer"
+    ],
+    "q_low_2": [
+      "balance: outlet flow = inlet flow, y_N2 in place of y_N2/y_He",
+      "balance: outlet flow of the column",
+      "balance: gas in the voids not subtracted",
+      "balance: storage term left out",
+      "storage term from the SSL-PN set",
+      "times of all digitised curves 5 % longer"
+    ],
+    "q_low_3": [
+      "balance: outlet flow = inlet flow, y_N2 in place of y_N2/y_He",
+      "balance: outlet flow of the column",
+      "balance: gas in the voids not subtracted",
+      "balance: storage term left out",
+      "storage term from the SSL-PN set",
+      "times of all digitised curves 5 % longer"
+    ],
+    "q_low_4": [
+      "balance: outlet flow = inlet flow, y_N2 in place of y_N2/y_He",
+      "balance: outlet flow of the column",
+      "balance: gas in the voids not subtracted",
+      "balance: storage term left out",
+      "storage term from the SSL-PN set",
+      "times of all digitised curves 5 % longer"
+    ],
+    "q_high_1": [
+      "balance: outlet flow = inlet flow, y_N2 in place of y_N2/y_He",
+      "balance: outlet flow of the column",
+      "balance: gas in the voids not subtracted",
+      "balance: storage term left out",
+      "times of all digitised curves 5 % longer"
+    ],
+    "q_high_2": [
+      "balance: outlet flow = inlet flow, y_N2 in place of y_N2/y_He",
+      "balance: outlet flow of the column",
+      "balance: gas in the voids not subtracted",
+      "balance: storage term left out",
+      "storage term from the SSL-PN set",
+      "times of all digitised curves 5 % longer"
+    ],
+    "q_high_3": [
+      "balance: outlet flow = inlet flow, y_N2 in place of y_N2/y_He",
+      "balance: outlet flow of the column",
+      "balance: gas in the voids not subtracted",
+      "balance: storage term left out",
+      "storage term from the SSL-PN set",
+      "times of all digitised curves 5 % longer"
+    ],
+    "q_high_4": [
+      "balance: outlet flow = inlet flow, y_N2 in place of y_N2/y_He",
+      "balance: outlet flow of the column",
+      "balance: gas in the voids not subtracted",
+      "balance: storage term left out",
+      "storage term from the SSL-PN set",
+      "times of all digitised curves 5 % longer"
+    ],
+    "ratio_low_1": [
+      "printed N2 loadings 10 % higher",
+      "balance: outlet flow = inlet flow, y_N2 in place of y_N2/y_He",
+      "balance: outlet flow of the column",
+      "balance: gas in the voids not subtracted",
+      "balance: storage term left out",
+      "times of all digitised curves 5 % longer"
+    ],
+    "ratio_low_2": [
+      "printed N2 loadings 10 % higher",
+      "balance: outlet flow = inlet flow, y_N2 in place of y_N2/y_He",
+      "balance: outlet flow of the column",
+      "balance: gas in the voids not subtracted",
+      "balance: storage term left out",
+      "storage term from the SSL-PN set",
+      "times of all digitised curves 5 % longer"
+    ],
+    "ratio_low_3": [
+      "printed N2 loadings 10 % higher",
+      "balance: outlet flow = inlet flow, y_N2 in place of y_N2/y_He",
+      "balance: outlet flow of the column",
+      "balance: gas in the voids not subtracted",
+      "balance: storage term left out",
+      "storage term from the SSL-PN set",
+      "times of all digitised curves 5 % longer"
+    ],
+    "ratio_low_4": [
+      "printed N2 loadings 10 % higher",
+      "balance: outlet flow = inlet flow, y_N2 in place of y_N2/y_He",
+      "balance: outlet flow of the column",
+      "balance: gas in the voids not subtracted",
+      "balance: storage term left out",
+      "storage term from the SSL-PN set",
+      "times of all digitised curves 5 % longer"
+    ],
+    "ratio_high_1": [
+      "printed N2 loadings 10 % higher",
+      "balance: outlet flow = inlet flow, y_N2 in place of y_N2/y_He",
+      "balance: outlet flow of the column",
+      "balance: gas in the voids not subtracted",
+      "balance: storage term left out",
+      "times of all digitised curves 5 % longer"
+    ],
+    "ratio_high_2": [
+      "printed N2 loadings 10 % higher",
+      "balance: outlet flow = inlet flow, y_N2 in place of y_N2/y_He",
+      "balance: outlet flow of the column",
+      "balance: gas in the voids not subtracted",
+      "balance: storage term left out",
+      "storage term from the SSL-PN set",
+      "times of all digitised curves 5 % longer"
+    ],
+    "ratio_high_3": [
+      "printed N2 loadings 10 % higher",
+      "balance: outlet flow = inlet flow, y_N2 in place of y_N2/y_He",
+      "balance: outlet flow of the column",
+      "balance: gas in the voids not subtracted",
+      "balance: storage term left out",
+      "storage term from the SSL-PN set",
+      "times of all digitised curves 5 % longer"
+    ],
+    "ratio_high_4": [
+      "printed N2 loadings 10 % higher",
+      "balance: outlet flow = inlet flow, y_N2 in place of y_N2/y_He",
+      "balance: outlet flow of the column",
+      "balance: gas in the voids not subtracted",
+      "balance: storage term left out",
+      "storage term from the SSL-PN set",
+      "times of all digitised curves 5 % longer"
+    ],
+    "flat_1": [
+      "balance: outlet flow of the column",
+      "balance: gas in the voids not subtracted",
+      "times of all digitised curves 5 % longer"
+    ],
+    "flat_2": [
+      "balance: outlet flow of the column",
+      "balance: gas in the voids not subtracted",
+      "times of all digitised curves 5 % longer"
+    ],
+    "flat_3": [
+      "balance: outlet flow of the column",
+      "balance: gas in the voids not subtracted",
+      "times of all digitised curves 5 % longer"
+    ],
+    "flat_4": [
+      "balance: outlet flow of the column",
+      "balance: gas in the voids not subtracted",
+      "times of all digitised curves 5 % longer"
+    ],
+    "q_check_gap": [
+      "balance: outlet flow = inlet flow, y_N2 in place of y_N2/y_He",
+      "balance: outlet flow of the column",
+      "balance: gas in the voids not subtracted",
+      "balance: storage term left out",
+      "storage term from the SSL-PN set",
+      "times of all digitised curves 5 % longer"
+    ],
+    "inside_range": [
+      "balance: outlet flow = inlet flow, y_N2 in place of y_N2/y_He",
+      "balance: outlet flow of the column",
+      "balance: gas in the voids not subtracted",
+      "balance: storage term left out",
+      "times of all digitised curves 5 % longer"
+    ],
+    "readings_all_inside": [
+      "printed N2 loadings 10 % higher",
+      "balance: outlet flow = inlet flow, y_N2 in place of y_N2/y_He",
+      "balance: outlet flow of the column",
+      "balance: gas in the voids not subtracted",
+      "balance: storage term left out",
+      "times of all digitised curves 5 % longer"
+    ],
+    "outside_bracket": [
+      "balance: outlet flow = inlet flow, y_N2 in place of y_N2/y_He"
+    ],
+    "run3_in_bracket": [
+      "printed N2 loadings 10 % higher",
+      "balance: outlet flow = inlet flow, y_N2 in place of y_N2/y_He",
+      "times of all digitised curves 5 % longer"
+    ],
+    "spread": [
+      "balance: outlet flow = inlet flow, y_N2 in place of y_N2/y_He"
+    ],
+    "spread_range": [
+      "balance: outlet flow = inlet flow, y_N2 in place of y_N2/y_He",
+      "balance: outlet flow of the column",
+      "balance: gas in the voids not subtracted",
+      "balance: storage term left out",
+      "storage term from the SSL-PN set",
+      "times of all digitised curves 5 % longer"
+    ],
+    "spread_printed": [
+      "printed spread of the five runs without helium"
+    ],
+    "spread_printed_none": [
+      "printed spreads with the EES set instead of UES"
+    ],
+    "spread_printed_all": [
+      "printed spreads with the EES set instead of UES"
+    ],
+    "loss_min": [
+      "balance: outlet flow = inlet flow, y_N2 in place of y_N2/y_He",
+      "balance: outlet flow of the column",
+      "balance: gas in the voids not subtracted"
+    ],
+    "loss_max": [
+      "balance: outlet flow = inlet flow, y_N2 in place of y_N2/y_He",
+      "balance: outlet flow of the column"
+    ],
+    "loss_range_max": [
+      "balance: outlet flow = inlet flow, y_N2 in place of y_N2/y_He",
+      "balance: outlet flow of the column"
+    ],
+    "share_min": [
+      "balance: outlet flow = inlet flow, y_N2 in place of y_N2/y_He",
+      "balance: outlet flow of the column",
+      "balance: gas in the voids not subtracted",
+      "balance: storage term left out",
+      "storage term from the SSL-PN set",
+      "times of all digitised curves 5 % longer"
+    ],
+    "share_max": [
+      "balance: outlet flow = inlet flow, y_N2 in place of y_N2/y_He",
+      "balance: outlet flow of the column",
+      "balance: gas in the voids not subtracted",
+      "balance: storage term left out",
+      "storage term from the SSL-PN set",
+      "times of all digitised curves 5 % longer"
+    ],
+    "half_min": [
+      "balance: outlet flow = inlet flow, y_N2 in place of y_N2/y_He",
+      "balance: outlet flow of the column",
+      "balance: gas in the voids not subtracted",
+      "balance: storage term left out",
+      "times of all digitised curves 5 % longer"
+    ],
+    "half_max": [
+      "balance: outlet flow = inlet flow, y_N2 in place of y_N2/y_He",
+      "balance: outlet flow of the column",
+      "balance: gas in the voids not subtracted",
+      "balance: storage term left out",
+      "storage term from the SSL-PN set",
+      "times of all digitised curves 5 % longer"
+    ],
+    "end_min": [
+      "end value of y_N2 taken from 8 bed volumes on"
+    ],
+    "end_max": [
+      "end value of y_N2 taken from 8 bed volumes on"
+    ],
+    "tail_add_min": [
+      "balance: outlet flow = inlet flow, y_N2 in place of y_N2/y_He",
+      "balance: outlet flow of the column",
+      "balance: gas in the voids not subtracted",
+      "balance: storage term left out",
+      "times of all digitised curves 5 % longer"
+    ],
+    "tail_add_max": [
+      "balance: outlet flow = inlet flow, y_N2 in place of y_N2/y_He",
+      "balance: outlet flow of the column",
+      "balance: gas in the voids not subtracted",
+      "balance: storage term left out",
+      "storage term from the SSL-PN set",
+      "times of all digitised curves 5 % longer"
+    ],
+    "lag01_cost_min": [
+      "balance: outlet flow = inlet flow, y_N2 in place of y_N2/y_He",
+      "balance: outlet flow of the column",
+      "balance: gas in the voids not subtracted",
+      "balance: storage term left out",
+      "times of all digitised curves 5 % longer"
+    ],
+    "lag01_cost_max": [
+      "balance: outlet flow = inlet flow, y_N2 in place of y_N2/y_He",
+      "balance: outlet flow of the column",
+      "balance: gas in the voids not subtracted",
+      "balance: storage term left out",
+      "storage term from the SSL-PN set",
+      "times of all digitised curves 5 % longer"
+    ],
+    "lag03_cost_min": [
+      "balance: outlet flow = inlet flow, y_N2 in place of y_N2/y_He",
+      "balance: outlet flow of the column",
+      "balance: gas in the voids not subtracted",
+      "balance: storage term left out",
+      "times of all digitised curves 5 % longer"
+    ],
+    "lag03_cost_max": [
+      "balance: outlet flow = inlet flow, y_N2 in place of y_N2/y_He",
+      "balance: outlet flow of the column",
+      "balance: gas in the voids not subtracted",
+      "balance: storage term left out",
+      "storage term from the SSL-PN set",
+      "times of all digitised curves 5 % longer"
+    ],
+    "per_bar_first": [
+      "balance: outlet flow = inlet flow, y_N2 in place of y_N2/y_He",
+      "balance: outlet flow of the column",
+      "balance: gas in the voids not subtracted",
+      "balance: storage term left out",
+      "times of all digitised curves 5 % longer"
+    ],
+    "per_bar_last": [
+      "balance: outlet flow = inlet flow, y_N2 in place of y_N2/y_He",
+      "balance: outlet flow of the column",
+      "balance: gas in the voids not subtracted",
+      "balance: storage term left out",
+      "storage term from the SSL-PN set",
+      "times of all digitised curves 5 % longer"
+    ],
+    "per_bar_table_first": [
+      "printed N2 loadings 10 % higher"
+    ],
+    "per_bar_table_last": [
+      "printed N2 loadings 10 % higher"
+    ],
+    "shape_ues": [
+      "balance: outlet flow = inlet flow, y_N2 in place of y_N2/y_He",
+      "balance: outlet flow of the column",
+      "balance: gas in the voids not subtracted",
+      "balance: storage term left out",
+      "storage term from the SSL-PN set",
+      "times of all digitised curves 5 % longer"
+    ],
+    "shape_ees": [
+      "balance: outlet flow = inlet flow, y_N2 in place of y_N2/y_He",
+      "balance: outlet flow of the column",
+      "balance: gas in the voids not subtracted",
+      "balance: storage term left out",
+      "storage term from the SSL-PN set",
+      "times of all digitised curves 5 % longer"
+    ],
+    "shape_ssl_pn": [
+      "balance: outlet flow = inlet flow, y_N2 in place of y_N2/y_He",
+      "balance: outlet flow of the column",
+      "balance: gas in the voids not subtracted",
+      "balance: storage term left out",
+      "storage term from the SSL-PN set",
+      "times of all digitised curves 5 % longer"
+    ],
+    "shape_ssl_pp": [
+      "balance: outlet flow = inlet flow, y_N2 in place of y_N2/y_He",
+      "balance: outlet flow of the column",
+      "balance: gas in the voids not subtracted",
+      "balance: storage term left out",
+      "storage term from the SSL-PN set",
+      "times of all digitised curves 5 % longer"
+    ],
+    "shape_plain": [
+      "balance: outlet flow = inlet flow, y_N2 in place of y_N2/y_He",
+      "balance: outlet flow of the column",
+      "balance: gas in the voids not subtracted",
+      "balance: storage term left out",
+      "storage term from the SSL-PN set",
+      "times of all digitised curves 5 % longer",
+      "plain form with 1 + y1 instead of 1 + 2 y1"
+    ],
+    "shape_proportional": [
+      "balance: outlet flow = inlet flow, y_N2 in place of y_N2/y_He",
+      "balance: outlet flow of the column",
+      "balance: gas in the voids not subtracted",
+      "balance: storage term left out",
+      "storage term from the SSL-PN set",
+      "times of all digitised curves 5 % longer"
+    ],
+    "single_min": [
+      "times of the N2/He curves 15 % shorter"
+    ],
+    "single_max": [
+      "balance: gas in the voids not subtracted"
+    ],
+    "single_excess_min": [
+      "printed N2 loadings 10 % higher",
+      "balance: outlet flow = inlet flow, y_N2 in place of y_N2/y_He",
+      "balance: gas in the voids not subtracted",
+      "times of the N2/He curves 15 % shorter",
+      "times of all digitised curves 5 % longer"
+    ],
+    "single_excess_max": [
+      "printed N2 loadings 10 % higher",
+      "balance: outlet flow = inlet flow, y_N2 in place of y_N2/y_He",
+      "balance: gas in the voids not subtracted",
+      "times of the N2/He curves 15 % shorter",
+      "times of all digitised curves 5 % longer"
+    ],
+    "single_cold_min": [
+      "printed N2 loadings 10 % higher",
+      "balance: outlet flow = inlet flow, y_N2 in place of y_N2/y_He",
+      "balance: gas in the voids not subtracted",
+      "times of the N2/He curves 15 % shorter",
+      "times of all digitised curves 5 % longer"
+    ],
+    "single_cold_max": [
+      "printed N2 loadings 10 % higher",
+      "balance: outlet flow = inlet flow, y_N2 in place of y_N2/y_He",
+      "balance: gas in the voids not subtracted",
+      "times of the N2/He curves 15 % shorter",
+      "times of all digitised curves 5 % longer"
+    ],
+    "single_flat_min": [
+      "printed N2 loadings 10 % higher",
+      "balance: gas in the voids not subtracted",
+      "times of the N2/He curves 15 % shorter",
+      "times of all digitised curves 5 % longer"
+    ],
+    "single_flat_max": [
+      "printed N2 loadings 10 % higher",
+      "balance: gas in the voids not subtracted",
+      "times of the N2/He curves 15 % shorter",
+      "times of all digitised curves 5 % longer"
+    ],
+    "single_raw_min": [
+      "printed N2 loadings 10 % higher",
+      "balance: outlet flow = inlet flow, y_N2 in place of y_N2/y_He",
+      "balance: gas in the voids not subtracted",
+      "times of the N2/He curves 15 % shorter",
+      "times of all digitised curves 5 % longer"
+    ],
+    "single_raw_max": [
+      "printed N2 loadings 10 % higher",
+      "balance: outlet flow = inlet flow, y_N2 in place of y_N2/y_He",
+      "balance: gas in the voids not subtracted",
+      "times of the N2/He curves 15 % shorter",
+      "times of all digitised curves 5 % longer"
+    ],
+    "single_line_max": [
+      "balance: outlet flow = inlet flow, y_N2 in place of y_N2/y_He",
+      "balance: gas in the voids not subtracted",
+      "times of the N2/He curves 15 % shorter",
+      "times of all digitised curves 5 % longer"
+    ],
+    "lag_seconds": [
+      "balance: outlet flow = inlet flow, y_N2 in place of y_N2/y_He",
+      "balance: gas in the voids not subtracted",
+      "times of the N2/He curves 15 % shorter",
+      "times of all digitised curves 5 % longer"
+    ],
+    "lag_table": [
+      "balance: outlet flow = inlet flow, y_N2 in place of y_N2/y_He",
+      "balance: gas in the voids not subtracted",
+      "times of the N2/He curves 15 % shorter",
+      "times of all digitised curves 5 % longer"
+    ],
+    "lag_row": [
+      "balance: outlet flow = inlet flow, y_N2 in place of y_N2/y_He",
+      "balance: gas in the voids not subtracted",
+      "times of the N2/He curves 15 % shorter",
+      "times of all digitised curves 5 % longer"
+    ],
+    "factor_table": [
+      "times of the N2/He curves 15 % shorter",
+      "times of all digitised curves 5 % longer"
+    ],
+    "factor_row": [
+      "times of the N2/He curves 15 % shorter",
+      "times of all digitised curves 5 % longer"
+    ],
+    "late_y2": [
+      "column: molar flow held at its inlet value"
+    ],
+    "he_max": [
+      "column: molar flow held at its inlet value"
+    ],
+    "moved": [
+      "column: molar flow held at its inlet value"
+    ],
+    "rms_max": [
+      "column: molar flow held at its inlet value"
+    ],
+    "rms_min": [
+      "column: molar flow held at its inlet value"
+    ],
+    "rms_printed_min": [
+      "column: molar flow held at its inlet value"
+    ],
+    "rms_printed_max": [
+      "column: molar flow held at its inlet value"
+    ],
+    "rms_pn_min": [
+      "column: molar flow held at its inlet value"
+    ],
+    "control_min": [
+      "balance: outlet flow = inlet flow, y_N2 in place of y_N2/y_He",
+      "balance: gas in the voids not subtracted"
+    ],
+    "control_max": [
+      "balance: outlet flow = inlet flow, y_N2 in place of y_N2/y_He",
+      "balance: gas in the voids not subtracted",
+      "balance: storage term left out",
+      "times of all digitised curves 5 % longer"
+    ],
+    "control_pn_min": [
+      "balance: outlet flow = inlet flow, y_N2 in place of y_N2/y_He",
+      "balance: gas in the voids not subtracted",
+      "balance: storage term left out",
+      "times of all digitised curves 5 % longer"
+    ],
+    "control_pn_max": [
+      "balance: outlet flow = inlet flow, y_N2 in place of y_N2/y_He",
+      "balance: gas in the voids not subtracted",
+      "balance: storage term left out",
+      "times of all digitised curves 5 % longer"
+    ],
+    "control_pp_min": [
+      "balance: outlet flow = inlet flow, y_N2 in place of y_N2/y_He",
+      "balance: gas in the voids not subtracted",
+      "balance: storage term left out",
+      "times of all digitised curves 5 % longer"
+    ],
+    "control_pp_max": [
+      "balance: outlet flow = inlet flow, y_N2 in place of y_N2/y_He",
+      "balance: gas in the voids not subtracted",
+      "balance: storage term left out",
+      "times of all digitised curves 5 % longer"
+    ],
+    "front_1": [
+      "CO2 breakthrough with heat transfer coefficients x 1.5"
+    ],
+    "front_2": [
+      "CO2 breakthrough with heat transfer coefficients x 1.5"
+    ],
+    "front_3": [
+      "CO2 breakthrough with heat transfer coefficients x 1.5"
+    ],
+    "front_ratio_min": [
+      "CO2 breakthrough with heat transfer coefficients x 1.5"
+    ],
+    "front_ratio_max": [
+      "CO2 breakthrough with heat transfer coefficients x 1.5"
+    ],
+    "front_3h_min": [
+      "CO2 breakthrough with heat transfer coefficients x 1.5"
+    ],
+    "front_3h_max": [
+      "CO2 breakthrough with heat transfer coefficients x 1.5"
+    ],
+    "new_true": [
+      "new case with the UES set"
+    ],
+    "new_low": [
+      "new case with the UES set",
+      "new case: record one bed volume late, not corrected"
+    ],
+    "new_high": [
+      "new case with the UES set",
+      "new case: record one bed volume late, not corrected"
+    ],
+    "new_place": [
+      "new case: record one bed volume late, not corrected"
+    ],
+    "fit_1": [
+      "times of all digitised curves 5 % longer",
+      "fitted column filled at 1.0 bar"
+    ],
+    "fit_2": [
+      "times of all digitised curves 5 % longer",
+      "fitted column filled at 1.0 bar"
+    ],
+    "fit_3": [
+      "times of all digitised curves 5 % longer",
+      "fitted column filled at 1.0 bar"
+    ],
+    "fit_4": [
+      "times of all digitised curves 5 % longer",
+      "fitted column filled at 1.0 bar"
+    ],
+    "fit_gap": [
+      "times of all digitised curves 5 % longer",
+      "fitted column filled at 1.0 bar"
+    ],
+    "fit_T_1": [
+      "fitted column with heat transfer coefficients x 1.5"
+    ],
+    "fit_T_2": [
+      "fitted column with heat transfer coefficients x 1.5"
+    ],
+    "fit_T_2h_1": [
+      "fitted column with heat transfer coefficients x 1.5"
+    ],
+    "fit_T_2h_2": [
+      "fitted column with heat transfer coefficients x 1.5"
+    ],
+    "area_gap": [
+      "first-order time steps throughout (run 1)",
+      "D_m doubled in the column (run 1)"
+    ],
+    "kappa_gap": [
+      "first-order time steps throughout (run 1)",
+      "D_m doubled in the column (run 1)"
+    ],
+    "limit_gap": [
+      "first-order time steps throughout (run 1)",
+      "D_m doubled in the column (run 1)"
+    ],
+    "order_min": [
+      "first-order time steps throughout (run 1)"
+    ],
+    "order_max": [
+      "first-order time steps throughout (run 1)"
+    ],
+    "order_floor": [
+      "Newton tolerance 0.01"
+    ],
+    "grid_change": [
+      "grid check on 5 and 10 cells"
+    ],
+    "closure": [
+      "flux through the last face left out of the N2 balance"
+    ],
+    "jacobian": [
+      "Jacobian 1 % off"
+    ],
+    "T_rms_page": [
+      "gas heat capacity 60 instead of 30 J/(mol K)"
+    ],
+    "T_rms_table3": [
+      "gas heat capacity 800 instead of 1600 J/(mol K)"
+    ]
+  },
+  "rows": {
+    "defined": 29,
+    "recorded": 29
+  }
+}
