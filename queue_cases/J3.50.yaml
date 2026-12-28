@@ -1,30 +1,16 @@
 id: J3.50
 section: J
-title: Coupled degradation mechanisms in one cell model
 catalog_reference: O'Kane et al., Physical Chemistry Chemical Physics 24 (2022)
+title: "O'Kane et al. (2022): stress-driven diffusion in electrode particles, which constants set the loss of active material"
 priority: P3
 tier: T2
-structures: S8+S10+S1
-status: unclaimed
-reference:
-  authors:
-  - O'Kane, S. E. J.
-  - Ai, W.
-  - Madabattula, G.
-  - Alonso-Alvarez, D.
-  - Timms, R.
-  - Sulzer, V.
-  year: 2022
-  title: 'Lithium-ion battery degradation: how to model it'
-  container: Physical Chemistry Chemical Physics 24 7909-7922
-  doi: 10.1039/D2CP00417H
-paper:
-  on_disk: OKane2022-lithium-ion-battery-degradation-how-PCCP24-7909.pdf
-  open_access: true
-  checked: '2026-12-13'
-  identified_by: >
-    Title pages verified on 2026-12-13 (title, first author, journal); see docs/papers-inventory.yaml.
+structures: S4+S1
+status: planned
+source_decision: >
+  Article and ESI on disk (CC BY 3.0). Equations and constants printed, except the stress-diffusion coupling (printed by Ai et al. 2020, on disk) and t_0 (1 h, public parameter file). Results only as figures: 5c, 5d raster, S2, S3 vector.
+  Chen et al. 2020 (on disk) gives the origin of the diffusivities and the open-circuit voltage.
+reference: {authors: ["O'Kane, S. E. J.", "Ai, W.", "Madabattula, G.", "Alonso-Alvarez, D.", "Timms, R.", "Sulzer, V.", "Edge, J. S.", "Wu, B.", "Offer, G. J.", "Marinescu, M."], year: 2022, title: 'Lithium-ion battery degradation: how to model it', container: 'Physical Chemistry Chemical Physics 24, 7909-7922', doi: 10.1039/d2cp00417h}
+paper: {on_disk: OKane2022-lithium-ion-battery-degradation-how-PCCP24-7909.pdf, supplementary: OKane2022-lithium-ion-battery-degradation-how-PCCP24-7909-ESI.pdf, open_access: true, licence: CC BY 3.0, checked: '2026-12-28'}
 blocker: null
-notes: 'Catalogue extension 2026-12-13. Data availability judged from abstracts: confirm
-  the paper prints its equations and data before building.'
-updated: '2026-12-13'
+notes: 'Model against model. Also read: Ai2020 (JES 167, 013512; eqs. 11, 12, Table III), Chen2020 (JES 167, 080534; p. 13, 20). Zhang et al. 2007 + erratum and Xu et al. 2019 would help, not needed.'
+updated: '2026-12-28'
