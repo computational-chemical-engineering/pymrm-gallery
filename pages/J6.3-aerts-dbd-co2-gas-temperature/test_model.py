@@ -72,6 +72,9 @@ def test_gap_refuses_wrong_input():
         M.GapCase(power=-40.0)
     with pytest.raises(ValueError):
         M.GapCase(r_in=9e-3)
+    for other_unit in (dict(r_in=6.5, r_out=8.27), dict(length=90.0), dict(T_wall=25.0)):
+        with pytest.raises(ValueError):
+            M.GapCase(**other_unit)
 
 
 def test_stored_claim():

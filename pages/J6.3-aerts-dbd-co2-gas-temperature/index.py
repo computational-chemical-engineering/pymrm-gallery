@@ -32,7 +32,7 @@
 # The difference grows with the energy, but the authors advise the set only up to 15 % conversion; above that it levels off while their full model keeps rising.
 # State with every result the gas temperature, the source of these two constants, and whether the energy is counted per molecule or per volume: at equal energy per volume the two temperatures give about the same conversion at 129 J/cm3.
 #
-# This holds for the constants printed in 2015, at 1 atm, with the electron constants (k1 to k6) the same at both temperatures and with the dose of a pulse constant after the first 5 s. All energies are per cm3 of gas at 400 K and 1 atm, on the scale of the paper's model (7 times that of its measurements).
+# This holds for the constants printed in 2015, at 1 atm, with the electron constants (k1 to k6) the same at both temperatures and with the dose of a pulse constant after the first 5 s. All energies are per cm3 of gas at 400 K and 1 atm (at equal energy per volume: per cm3 of the gas itself), on the scale of the paper's model (7 times that of its measurements).
 # The paper itself says that a higher gas temperature speeds up the back reaction of CO, that three-body constants differ between publications (PDF p. 8), and that O atoms made from O2 burn CO and flatten the conversion (PDF p. 9); the numbers and the comparison of temperatures are this page's.
 
 # %%
@@ -98,7 +98,7 @@ def say(text, **v):
 #
 # What the papers print about the temperature:
 #
-# - The 2015 paper prints no temperature for its own runs and no pressure for its model; its experiments were at atmospheric pressure (caption of Table 2, PDF p. 12). It says that "the gas temperature remains close to room temperature" and that the back reaction O + CO + M "will be less important" for that reason, "at least for not too long residence times" (PDF p. 8), and refers to a paper of 2012 for the
+# - The 2015 paper prints no temperature for its own runs and no pressure for its model; its experiments were at atmospheric pressure (caption of Table 2, PDF p. 12). It says that "the gas temperature remains close to room temperature" and that the back reaction O + CO + M "will be less important" for that reason, "at least for not too long residence times" (PDF p. 8), and refers to papers of 2012 and 2014 for the
 #   equations and the chemistry (PDF p. 16).
 # - That paper (Aerts, Martens and Bogaerts 2012, p. 23258) writes: "It should be mentioned that gas heating was not calculated explicitly in the model, but a gas temperature of 400 K was assumed. We know from
 #   experiments that the bulk gas temperature does not rise significantly, i.e., the gas at the outlet is still more or less at room temperature. There could be local heating during one single microdischarge. However, we
@@ -138,7 +138,7 @@ def say(text, **v):
 # Chosen by this page, because the paper does not print it or because the print leaves a question:
 #
 # - **CHOSEN: 17.13 in reaction 15 is read as 17.13 kJ/mol**, so 2060 K. With 17.13 K the ozone comes out far too low (R1). Koelman et al. (2017) print the same prefactor with 2056 K.
-# - **CHOSEN: 1 atm.** The pressure of the model is not printed.
+# - **CHOSEN: 1 atm.** The 2015 paper does not print the pressure of its model. The 2012 description is for an atmospheric pressure plasma (p. 23257) and starts from 1.8e19 CO2 per cm3 (p. 23261), which is 0.98 atm at 400 K.
 # - **CHOSEN: 0.75 J/cm3 per pulse.** Figs. 11 and 12 are for a SEI of 129 J/cm3 (read as the energy of the model; R1 compares Figs. 9 and 12 there) and run to 5 s, which is 172 pulses.
 # - **CHOSEN: the fluence.** Up to 5 s each pulse splits, at 400 K, as much CO2 as Fig. 11 draws at that time (sum of reactions 1 to 3); after that it stays constant. The same sequence is then used in all runs, unless a line says otherwise. The electron
 #   density is thus an input here. The paper computes it, and gives its decrease through attachment to oxygen as the first of two causes for the flattening of the conversion; the second is the back reaction (PDF p. 9).
@@ -194,8 +194,8 @@ print(f"k15 at 400 K, cm3/s: Table 1 read as kJ/mol {C15.k('k15', 400.0):.2e}, 2
 # %% [markdown]
 # ## The data
 #
-# Four files with points read from the figures of the paper (tier 4: curves of a model, not measurements), the constants of the other papers, and the check values. The measured conversions (Figs. 2, 3 and 8) are not used: the
-# paper brings its model to them with the factor 7 on the energy, which it calls "a kind of fitting parameter" (PDF p. 7). Fig. 9 also has a curve of the full model; the page does not decide why the two curves separate. The paper gives two reasons why the reduced model should not be used above 15 %: the ionization of CO and O2 and further reactions of negative ions are left out (PDF p. 8).
+# Four files with points read from the figures of the paper (tier 4: curves of a model, not measurements), the constants of the other papers, and the check values. The measured conversions (Figs. 2, 3 and 8) are not used in the runs: the
+# paper brings its model to them with the factor 7 on the energy, which it says "can be considered as a kind of fitting parameter" and has a physical meaning, because the sparks fill only a part of the volume (PDF p. 7). Fig. 9 also has a curve of the full model; the page does not decide why the two curves separate. The paper gives two reasons why the reduced model should not be used above 15 %: the ionization of CO and O2 and further reactions of negative ions are left out (PDF p. 8).
 
 # %%
 fig9 = load_data("aerts-2015-fig9.csv", page=PAGE)
@@ -269,7 +269,7 @@ def pulsed_stop(name, T):
 
 
 ENERGIES = (25, 50, 129, 300, 500, 990)
-VOL3 = run("2015", 300.0, "volume")
+VOL3, VOL1416 = (run(name, 300.0, "volume") for name in ("2015", "k14 and k16 of 2012"))
 CONST = {T: run("2015", T, "constant") for T in (300.0, 400.0)}
 ALL1416 = {T: run("k14 and k16 of 2012", T) for T in (300.0, 400.0)}
 RUNS = {"k16 of 2012": run("k16 of 2012", 400.0), "k16 for CO2": run("k16 for CO2", 400.0), "frozen": run("k16 fixed at its 400 K value", 300.0)}
@@ -371,7 +371,7 @@ plt.show()
 say("""With the printed constants and 1 atm, 400 K returns the curves of Figs. 11 and 12 within an rms factor of <<a:.2f>> (1 is exact) and 300 K within <<b:.1f>>. The 13 numbers scored are CO, O2 and O3 at 0.5, 2 and 5 s (Fig. 12A) and the rate of O + CO + M at 0.03, 0.5, 2 and 5 s (Fig. 11), spread over the residence time; on all <<nw:d>> points read from these figures the factors are <<aw:.2f>> and <<bw:.1f>>.
 The rate of O + CO + M of the 400 K run lies above <<na:d>> of the <<nt:d>> points of Fig. 11, by <<rmin:.2f>> (5 s) to <<rmax:.1f>> times (0.03 s). The CO2 density drawn in Fig. 12 is that of <<t1:.0f>> to <<t2:.0f>> K at 1 atm; one pixel of Fig. 12A is 34 K.
 So the drawn runs look like runs at about 400 K and 1 atm. One rival fits as well: 300 K and <<pr:.2f>> atm, the constant of O + O2 + M multiplied by 0.099 and that of O + CO + M by 1.22, with the dose of each pulse as drawn in Fig. 11, scores <<c:.2f>> (CO2 density <<n75:.2e>> cm-3 against <<d12:.2e>> drawn in Fig. 12A). These factors are a fit made for this page, which no paper read here prints; the two papers read here that print a constant of O + O2 + M give a larger one than Table 1, not a smaller one.
-**The figures alone do not exclude 300 K, if the pressure was 0.75 atm and two constants were others than printed. With the printed constants and 1 atm they are those of about 400 K, the temperature of the 2012 description; the 2015 paper does not say so.**
+**The figures alone do not exclude 300 K, if the pressure was 0.75 atm and two constants were others than printed. With the printed constants and 1 atm they are those of about 400 K, the temperature of the 2012 description; the 2015 paper does not say so.** The 2012 description speaks against the rival: 400 K, an atmospheric pressure plasma and 1.8e19 CO2 per cm3 at the start.
 With reaction 15 at 17.13 K instead of 17.13 kJ/mol the drawn ozone at 5 s is <<o:.0f>> times the computed one.
 
 Not explained: at 129 J/cm3 Fig. 12 has <<x12:.1f>> % conversion and Fig. 9 <<x9:.1f>> %. The page's run at 400 K gives <<x:.1f>> %.""",
@@ -443,7 +443,7 @@ for T_, c_ in ((300.0, BLUE), (400.0, RED)):
 ax.axhline(15, color=GREY, lw=1.2, ls=":")
 ax.axvspan(0, H["e15"], color=GREY, alpha=0.13, lw=0)
 ax.text(H["e15"] + 8, 51.0, "up to 15 %: the range for which the paper advises the set (400 K run)", color=GREY, fontsize=8.5, ha="left")
-ax.set(xlim=(0, 1000), ylim=(0, 60), xlabel="energy input in the model (J per cm$^3$ of gas at 400 K)", ylabel="CO$_2$ conversion (%)", title="Same 17 reactions, same energy per molecule: 100 K changes the answer")
+ax.set(xlim=(0, 1000), ylim=(0, 60), xlabel="energy input in the model (J per cm$^3$ of gas at 400 K; thin line: of the gas itself)", ylabel="CO$_2$ conversion (%)", title="Same 17 reactions, same energy per molecule: 100 K changes the answer")
 top = ax.secondary_xaxis("top", functions=(lambda x: x / 7, lambda x: x * 7))
 top.set_xlabel("energy input on the axis of the measurements = model / 7 (J/cm$^3$)")
 ax.legend(loc="lower right", fontsize=8.5, ncol=2)
@@ -464,7 +464,7 @@ say("""The two curves separate from the start: 300 K gives <<r25:.2f>> times the
 stop of the pulses at 400 K, so no energy reaches it. The 400 K run arrives at the 15 % limit of the paper at <<e:.0f>> J/cm3 (model; <<em:.0f>> on the measured axis), where 300 K has <<q15:.2f>> times as much; at 10 % the factor is <<q10:.2f>>.
 At 129 J/cm3 the two temperatures differ by <<dd:.1f>> points, against <<d912:.1f>> points between Figs. 9 and 12 of the paper at that energy (<<x9:.1f>> and <<x12:.1f>> %).
 
-**The comparison above is at equal energy per molecule.** The experiment fixes that energy: power divided by a flow that mass flow controllers set. A model in which the power density is prescribed, as in the paper's own model (PDF p. 7), fixes the energy per volume. At equal energy per *volume* and equal number of pulses the gas at 300 K, <<n:.2f>> times denser, gets less energy per molecule, and the two curves cross between 50 and 129 J/cm3 (thin line; ratio <<v5:.2f>> at 50 and <<v:.2f>> at 129). The difference is then still a factor <<v9:.1f>> at 990.
+**The comparison above is at equal energy per molecule.** The experiment fixes that energy: power divided by a flow that mass flow controllers set. A model in which the power density and the time are prescribed, as in the paper's own model (PDF p. 7), fixes the energy per volume. A model with flow, with the power density and the mass flow given, fixes the energy per molecule: the colder gas is denser and stays longer in the discharge. At equal energy per *volume* and equal number of pulses the gas at 300 K, <<n:.2f>> times denser, gets less energy per molecule, and the two curves cross between 50 and 129 J/cm3 (thin line; ratio <<v5:.2f>> at 50 and <<v:.2f>> at 129). The difference is then still a factor <<v9:.1f>> at 990.
 The dose per pulse is a choice as well. If a pulse carries <<w:.1f>> J/cm3 (the same sequence, energy axis doubled) the ratio is <<w1:.2f>> at 129 and <<w9:.2f>> at 990 J/cm3: the limit of <<lim:.1f>> set beforehand for 990 J/cm3 is then missed. With a dose constant from the first pulse (the same total at 5 s) the ratios are <<k1:.2f>> and <<k9:.2f>>.
 
 **Against the paper.** At the right end of Fig. 9 the run at 400 K is <<d:.1f>> points below the drawn curve. With the ratios R1 : R2 : R3 of Fig. 11 instead of those of Table 1 (and the dose from R2 alone) it gives <<s:.1f>> %, drawn <<dr:.1f>> %. At low energy the agreement is
@@ -479,8 +479,8 @@ poor: at 25 J/cm3 the drawn curve has <<l0:.1f>> %, the page <<l4:.1f>> % at 400
 #
 # The paper gives this mechanism (PDF p. 9): more O2, so more O atoms from reaction 5, so more O + CO. It names the loss of electrons to oxygen as the other cause of the flattening; that one is not in these runs, because the dose is an input. The paper's full model does not level off in the range drawn (Fig. 9), so the stop belongs to the 17 reactions, above the 15 % for which they are advised.
 #
-# Electrons split O2 as well as CO2, and each O2 split gives two O atoms. An O atom has two ways out. It can meet O2 and make ozone (R14), and the ozone then takes up a second O atom and becomes O2 again (R15). Or it can meet CO and burn it
-# back to CO2 (R16). The more CO and O2 there is, the more O atoms are made and the more of them meet CO. The conversion stops when the CO burnt equals the CO made. The ratio $k_{16}/k_{14}$ says how the atoms divide, and it rises with
+# Electrons split O2 as well as CO2, and each O2 split gives two O atoms. An O atom has two main ways out here. It can meet O2 and make ozone (R14), and the ozone then takes up a second O atom and becomes O2 again (R15). Or it can meet CO and burn it
+# back to CO2 (R16). The more CO and O2 there is, the more O atoms are made and the more of them meet CO. The paper names a third way, O + O + M (R13), as the main one (PDF p. 8); with the constants of Table 1 it takes the smaller part. The conversion stops when the CO burnt equals the CO made. The ratio $k_{16}/k_{14}$ says how the atoms divide, and it rises with
 # temperature.
 #
 # The balances of O2, O3, CO and of all O atoms, with only R1 to R6, R8, R11 and R14 to R16 and with all O⁻ going to CO, give by hand
@@ -555,11 +555,11 @@ say("""At 400 K the train of pulses stops at <<a:.0f>>, <<b:.0f>> or <<c:.0f>> %
 GRI-Mech 3.0 has O + CO (+M) as a fall-off reaction (lines 35 to 37 of its file): the constant of 2020 is its low-pressure limit, and with its high-pressure limit as well the constant at 1 atm of CO2 is <<gf4:.2f>> times that of Table 1 at 400 K (<<gf3:.2f>> at 300 K), and the train of pulses stops at <<gr:.0f>> %, not at <<c:.0f>> %.
 The page shows a spread; it does not say which value is right. The constant for CO2 is used here for the whole gas, although the sources give CO and O2 other factors.
 
-The source of k14 also matters: the value of 2012 is <<k:.1f>> times that of 2015 at 400 K and lifts the stop of the pulses to <<d:.0f>> %. **With all four constants of 2012 the temperature hardly matters at 129 J/cm3** (<<e3:.1f>> % at 300 K, <<e4:.1f>> % at 400 K); with only k14 and k16 of 2012 the two conversions are <<f3:.1f>> and <<f4:.1f>> % (ratio <<fr:.2f>>), and at 990 J/cm3 with all four they are
+The source of k14 also matters: the value of 2012 is <<k:.1f>> times that of 2015 at 400 K and lifts the stop of the pulses to <<d:.0f>> %. **With all four constants of 2012 the temperature hardly matters at 129 J/cm3 and equal energy per molecule** (<<e3:.1f>> % at 300 K, <<e4:.1f>> % at 400 K); with only k14 and k16 of 2012 the two conversions are <<f3:.1f>> and <<f4:.1f>> % (ratio <<fr:.2f>>). At equal energy per volume it does matter with these two: the gas at 300 K then converts <<fv:.1f>> %, against <<fb:.1f>> % with the constants of 2015. At 990 J/cm3 with all four, at equal energy per molecule, the two conversions are
 <<g3:.0f>> and <<g4:.0f>> %. The finding at the top is therefore one about the set printed in 2015. The constant of O + O + M (k13) does next to nothing to the stop with steady electrons, but in the pulses, where the O atoms come in bursts, the value of 2012 gives <<g:.1f>> instead of <<h:.1f>> % at 990 J/cm3 and 400 K.""",
     a=STOP["k16 of 2012", 400.0][0], b=STOP["2015", 400.0][0], c=STOP["k16 for CO2", 400.0][0], kq=STOP["k16 of Koelman", 400.0][0], k=SETS["k14 of 2012"].k("k14", 400.0) / C15.k("k14", 400.0), d=STOP["k14 of 2012", 400.0][0],
     gf4=chem_at("GRI-Mech 3.0, both limits", 400.0).k("k16", 400.0) / C15.k("k16", 400.0), gf3=chem_at("GRI-Mech 3.0, both limits", 300.0).k("k16", 300.0) / C15.k("k16", 300.0), gr=STOP["GRI-Mech 3.0, both limits", 400.0][0],
-    e3=ALL["x300_129"], e4=ALL["x400_129"], f3=100 * ALL1416[300.0].at(129), f4=100 * ALL1416[400.0].at(129), fr=ALL1416[300.0].at(129) / ALL1416[400.0].at(129), g3=ALL["x300_990"], g4=ALL["x400_990"], g=100 * K13.at(990), h=H["x400_990"])
+    e3=ALL["x300_129"], e4=ALL["x400_129"], f3=100 * ALL1416[300.0].at(129), f4=100 * ALL1416[400.0].at(129), fr=ALL1416[300.0].at(129) / ALL1416[400.0].at(129), fv=100 * VOL1416.at(129), fb=100 * VOL3.at(129), g3=ALL["x300_990"], g4=ALL["x400_990"], g=100 * K13.at(990), h=H["x400_990"])
 
 # %% [markdown]
 # ### R5. Which temperature then? The gap between the electrodes
@@ -602,7 +602,7 @@ plt.show()
 say("""With conduction alone and walls at 300 K, 40 W already puts the mean gas temperature at <<a:.0f>> K and 133 W at <<b:.0f>> K; the conversion at the stop with steady electrons goes from <<sa:.0f>> to <<sb:.0f>> % between them. Behind the electrode the gas loses this heat to the walls in <<ta:.2f>> to <<tb:.2f>> s. The paper reads the gas temperature at the inlet and the outlet of the reactor, a tube of 200 mm with an electrode of 90 mm (PDF p. 14); it does not print the distance from the electrode to the detector.
 **In this model a detector more than about <<l:.0f>> cm behind the electrode cannot tell how warm the gas was between the electrodes** (500 ml/min, rod of 13 mm, walls at 300 K, no conduction along the flow). The gas needs <<l40:.2f>> cm at 40 W and <<l133:.2f>> cm at 133 W to come within 1 K of the wall. The hot gas expands, which lengthens the way, and a laminar profile loses heat <<nr:.2f>> times as slowly as plug flow (Nusselt number 7.541 between two plates at constant temperature, against pi^2 for plug flow); plug flow at the velocity of the wall temperature would give <<p40:.2f>> and <<p133:.2f>> cm.
 The length grows with the flow, and with a rod of 10 mm it is <<w:.1f>> cm at 1000 ml/min. No length is given for lower flows: at 10 and 50 ml/min the Peclet number is <<pe10:.2f>> and <<pe50:.1f>> (<<pe5:.0f>> at 500), so conduction along the flow, which the model leaves out, matters there.
-This says nothing about how warm the gas was in the experiment: the walls may have been warmer, and part of the heat is released in thin channels. Do not read the stops in this table as predictions: the paper measured up to about 34 % at 40 W and about 25 % at 133 W (Fig. 6A, PDF p. 6), more than the <<sa:.0f>> and <<sb:.0f>> % here. The gas may have been cooler than in this model, the constants may be off, or the 17 reactions may fail above the 15 % for which they are advised; the page does not decide which.""",
+This says nothing about how warm the gas was in the experiment: the walls may have been warmer, and part of the heat is released in thin channels. Do not read the stops in this table as predictions: the paper measured up to about 34 % at 40 W (10 ml/min) and about 25 % at 133 W (50 ml/min; Fig. 6A, PDF p. 6), more than the <<sa:.0f>> and <<sb:.0f>> % here. The gas may have been cooler than in this model, the constants may be off, or the 17 reactions may fail above the 15 % for which they are advised; the page does not decide which.""",
     w=L_WIDER, a=GAPT[40.0][0], b=GAPT[133.0][0], sa=STOP_GAP[40.0], sb=STOP_GAP[133.0], ta=TT[40.0]["tcool"], tb=TT[133.0]["tcool"], l=max(LEN.values()), l40=LEN[40.0], l133=LEN[133.0], nr=M.NU_RATIO, p40=LEN_PLUG[40.0], p133=LEN_PLUG[133.0],
     pe10=PE[10.0], pe50=PE[50.0], pe5=PE[FLOW])
 
@@ -715,7 +715,7 @@ with warnings.catch_warnings(record=True) as w_:
 # Each claim is registered with its check. Each row of the break table puts in one defect or one competing reading and shows which claims fail.
 
 # %%
-def collect(cold=BASE3, warm=BASE4, k16_2012=RUNS["k16 of 2012"], k16_co2=RUNS["k16 for CO2"], all12=ALL12, k13=K13, shares=SHARES, const=CONST, k1416=ALL1416):
+def collect(cold=BASE3, warm=BASE4, k16_2012=RUNS["k16 of 2012"], k16_co2=RUNS["k16 for CO2"], all12=ALL12, k13=K13, shares=SHARES, const=CONST, k1416=ALL1416, vol=(VOL3, VOL1416)):
     """Claims that rest on the pulsed runs."""
     h = headline(cold, warm, STOP["2015", 400.0][0] / 100)
     d = {f"c4_{k}": h[k] for k in ("x300_129", "x400_129", "x300_990", "x400_990", "ratio_129", "ratio_990", "ratio_15", "ratio_10", "energy_factor")}
@@ -725,6 +725,7 @@ def collect(cold=BASE3, warm=BASE4, k16_2012=RUNS["k16 of 2012"], k16_co2=RUNS["
     d["c4_near300_n"] = advised_range(cold, warm)[0]
     d["c6_k1416_x300_129"], d["c6_k1416_x400_129"] = (100 * k1416[T].at(129) for T in (300.0, 400.0))
     d["c6_k1416_ratio_129"] = k1416[300.0].at(129) / k1416[400.0].at(129)
+    d["c4_vol_x300_129"], d["c6_k1416_vol_x300_129"] = (100 * v.at(129) for v in vol)      # equal energy per volume
     d["c3_gap_fig9"] = h["x400_990"] - DRAWN[990]
     d["c3_shares_990"] = 100 * shares.at(990)
     d["c6_x400_k16_2012_990"], d["c6_x400_k16_co2_990"] = 100 * k16_2012.at(990), 100 * k16_co2.at(990)
@@ -818,12 +819,13 @@ def thin_gaps():
 
 
 ROWS = {
-    "all runs made at 400 K": lambda: {**collect(cold=BASE4, all12={300.0: ALL12[400.0], 400.0: ALL12[400.0]}, const={300.0: CONST[400.0], 400.0: CONST[400.0]}, k1416={300.0: ALL1416[400.0], 400.0: ALL1416[400.0]}), **stops(same4)},
+    "all runs made at 400 K": lambda: {**collect(cold=BASE4, all12={300.0: ALL12[400.0], 400.0: ALL12[400.0]}, const={300.0: CONST[400.0], 400.0: CONST[400.0]}, k1416={300.0: ALL1416[400.0], 400.0: ALL1416[400.0]}, vol=(BASE4, ALL1416[400.0])), **stops(same4)},
     "sensitivity: same energy per volume instead of per molecule": lambda: collect(cold=VOL3),
+    "equal energy per volume with the dose left per molecule": lambda: collect(vol=(BASE3, ALL1416[300.0])),
     "300 K with k16 kept at its 400 K value": lambda: collect(cold=RUNS["frozen"]),
     "400 K with k16 kept at its 300 K value": lambda: collect(warm=warm300k16),
     "k16 of 2012 in place of Table 1": lambda: {**collect(warm=RUNS["k16 of 2012"]), **stops(swap)},
-    "constants of Table 1 in every set": lambda: {**collect(k16_2012=BASE4, k16_co2=BASE4, all12={300.0: BASE3, 400.0: BASE4}, k13=BASE4, shares=BASE4, k1416={300.0: BASE3, 400.0: BASE4}), **stops(table1), **readings(sc=base_score, o3=S12[-1][3] / BASE4.y[171, 4])},
+    "constants of Table 1 in every set": lambda: {**collect(k16_2012=BASE4, k16_co2=BASE4, all12={300.0: BASE3, 400.0: BASE4}, k13=BASE4, shares=BASE4, k1416={300.0: BASE3, 400.0: BASE4}, vol=(VOL3, VOL3)), **stops(table1), **readings(sc=base_score, o3=S12[-1][3] / BASE4.y[171, 4])},
     "figures scored at 300 K": lambda: {"c2_rms_400": SCORE["300 K"], "c2_r16_above": readings(run_=BASE3)["c2_r16_above"]},
     "figures scored with R15 at 17.13 K": lambda: {"c2_rms_400": SCORE["400 K, R15 with 17.13 K"]},
     "figures scored with k16 for CO2": lambda: {"c2_rms_400": SCORE["400 K, k16 for CO2"]},
@@ -870,10 +872,10 @@ for literal, name in (("11.6", "c4_x300_129"), ("8.8", "c4_x400_129"), ("12.5", 
 # ## Reuse
 #
 # - **In practice:** when these 17 reactions go into a 2D or 3D model, report the gas temperature, the pressure, the basis of the energy (per molecule or per volume) and the source of k14 and k16, with the third body they were printed for, beside every conversion; and run the set at the lowest and the highest gas
-#   temperature that the reactor can have. With the constants printed in 2015 and equal energy per molecule, the choice between 300 and 400 K changes the conversion by a sixth at 25 J/cm3 (model, per cm3 of gas at 400 K) and by more at the higher energies tried; at equal energy per volume the two stay close up to 129 J/cm3 and separate above it (R2). With the constants of 2012 the change is much smaller at 129 J/cm3 (R4).
+#   temperature that the reactor can have. With the constants printed in 2015 and equal energy per molecule, the choice between 300 and 400 K changes the conversion by a sixth at 25 J/cm3 (model, per cm3 of gas at 400 K) and by more at the higher energies tried; at equal energy per volume the gas at 300 K converts less at 25 J/cm3, about as much at 129 J/cm3 and more above it (R2). With the constants of 2012 and equal energy per molecule the change is much smaller at 129 J/cm3; at equal energy per volume it is not: the gas at 300 K then converts less (R4).
 # - **Where will it stop?** `stop_conversion(T, k14, k15, k16)` returns the conversion at the stop of the pulses from your own constants, at 300 to 450 K and 0.5 to 1 atm; outside, or for a constant that is not positive or not in cm6/s (k15: cm3/s), it raises an error, and it warns when a constant is more than ten times
 #   away from Table 1. It gives a level, not the conversion at your energy. It leaves out O + O + M and the thermal decay of ozone, so in strong pulses, or with a large k13, the true stop lies higher (table in R4), and in a weak discharge it lies lower (R3).
-# - **Another reactor gap:** `GapCase(power, r_in, r_out, length, T_wall)` (in W, m and K) with `Gap(case, n).steady()`, `thermal_times(case)` and `length_behind(case, thermal_times(case), ml_min)`. A wider gap needs larger `dts`, `t_heat` and `t_cool` (R5 shows a rod of 10 mm); a march that ends too early raises an error. The conductivity law rests on values at 200 and 300 K and is extrapolated above.
+# - **Another reactor gap:** `GapCase(power, r_in, r_out, length, T_wall)` (in W, m and K; a gap that can only be in other units, such as mm or degrees C, is refused) with `Gap(case, n).steady()`, `thermal_times(case)` and `length_behind(case, thermal_times(case), ml_min)`. A wider gap needs larger `dts`, `t_heat` and `t_cool` (R5 shows a rod of 10 mm); a march that ends too early raises an error. The conductivity law rests on values at 200 and 300 K and is extrapolated above.
 # - **Not known here:** k14 with CO2 as the third body, how the electron constants change with temperature and with conversion, and the wall temperature of the reactor.
 # - **Related pages:** `J6.10` (the thermal limit for plasma CO2 splitting) and `J6.11` (cooling of warm CO2 plasma, with more on published rate constants).
 

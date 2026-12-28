@@ -58,7 +58,7 @@ agreement: >
   right end of Fig. 9; at low energy it lies below Fig. 9. The values are printed on the page and checked by CI.
 
 caveats: >
-  The paper prints no gas temperature, pressure or dose per pulse for its model: each is CHOSEN or read from the figures.
-  The figures alone do not exclude 300 K, if the pressure was 0.75 atm and two constants (k14 and k16) were others than printed. The finding holds for the constants printed in 2015; with those
-  of the 2012 paper the temperature matters much less. The electron constants are held fixed. The gap model has conduction
+  The 2015 paper prints no gas temperature, pressure or dose per pulse for its model: each is CHOSEN or read from the figures.
+  The figures alone do not exclude 300 K, if the pressure was 0.75 atm and two constants (k14 and k16) were others than printed; the 2012 description (400 K, atmospheric pressure, 1.8e19 CO2 per cm3) speaks against that. The finding holds for the constants printed in 2015; with those
+  of the 2012 paper and equal energy per molecule the temperature matters much less at 129 J/cm3. The electron constants are held fixed. The gap model has conduction
   only, uniform heat and walls at 300 K.

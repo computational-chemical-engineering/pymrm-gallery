@@ -115,6 +115,16 @@
       "value": 1.0305230641723753,
       "rtol": 0.002
     },
+    "c4_vol_x300_129": {
+      "kind": "value",
+      "value": 8.953928906706173,
+      "rtol": 0.002
+    },
+    "c6_k1416_vol_x300_129": {
+      "kind": "value",
+      "value": 9.582961777936587,
+      "rtol": 0.002
+    },
     "c3_gap_fig9": {
       "kind": "bound",
       "value": -1.179340252056683,
@@ -546,6 +556,15 @@
       "all runs made at 400 K",
       "constants of Table 1 in every set"
     ],
+    "c4_vol_x300_129": [
+      "all runs made at 400 K",
+      "equal energy per volume with the dose left per molecule"
+    ],
+    "c6_k1416_vol_x300_129": [
+      "all runs made at 400 K",
+      "equal energy per volume with the dose left per molecule",
+      "constants of Table 1 in every set"
+    ],
     "c3_gap_fig9": [
       "400 K with k16 kept at its 300 K value",
       "k16 of 2012 in place of Table 1"
@@ -730,8 +749,8 @@
     ]
   },
   "rows": {
-    "defined": 22,
-    "recorded": 22
+    "defined": 23,
+    "recorded": 23
   },
   "rows_nan": {
     "c4_e_over_stop": [

@@ -357,6 +357,8 @@ class GapCase:
     def __post_init__(self):
         if not (self.power > 0 and self.length > 0 and self.T_wall > 0 and 0 < self.r_in < self.r_out):
             raise ValueError("a gap needs power, length and T_wall above zero and 0 < r_in < r_out")
+        if self.r_out > 0.1 or self.length > 10 or self.T_wall < 200:
+            raise ValueError("radii and length must be in m and T_wall in K (accepted: r_out up to 0.1 m, length up to 10 m, T_wall from 200 K)")
 
     @property
     def area(self):
