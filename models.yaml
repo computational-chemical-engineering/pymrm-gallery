@@ -8827,6 +8827,7 @@ models:
     - A4.2
     - J1.18
     - J1.21
+    - J1.20
 
   - id: J1.5
     slug: ldf-breakthrough
@@ -8854,7 +8855,7 @@ models:
       year: 1955
       container: "Transactions of the Faraday Society 51 1540–1551"
       doi: 10.1039/tf9555101540
-    related: [J1.7, J1.10, J1.1, B1.1, D1.4, J1.26, J1.16, J1.18, J1.8, I1.22, J1.21, J1.22]
+    related: [J1.7, J1.10, J1.1, B1.1, D1.4, J1.26, J1.16, J1.18, J1.8, I1.22, J1.21, J1.22, J1.20]
 
   - id: J1.7
     slug: rosen-solid-diffusion-breakthrough
@@ -9224,7 +9225,7 @@ models:
       container: "Industrial & Engineering Chemistry Research 48, 3978-3990"
       doi: 10.1021/ie801132t
     data: {tier: 4, method: digitised, status: partial, note: "Isotherm constants, bed and feed as printed; pure isotherms (2009, Figs. 3 and 4), the CO and CO2 outlet lines of run 4 and its thermocouple peaks (2011, Fig. 4), the inlet loadings of a cycle (2011, Fig. 8) and the inlet gas temperature (2011, Fig. 10a) digitised (tier 4)"}
-    related: [J1.9, J1.4, J1.5, J1.1, J1.11, J1.12, J1.26, J1.21]
+    related: [J1.9, J1.4, J1.5, J1.1, J1.11, J1.12, J1.26, J1.21, J1.20]
 
   - id: J1.16
     slug: four-step-vsa-co2-13x
@@ -9254,7 +9255,7 @@ models:
       container: "Industrial & Engineering Chemistry Research 52(11), 4249-4265"
       doi: 10.1021/ie302658y
     data: {tier: 2, method: table, note: "Tables 2 to 4 and 6 of the 2013 paper; Table 2 of the pilot plant paper (Krishnamurthy et al., AIChE Journal 60(5), 1830-1842, 2014, 10.1002/aic.14435); digitised points for comparison only"}
-    related: [J1.11, J1.26, J1.12, J1.5, I1.30, D3.10, J1.21, I1.17]
+    related: [J1.11, J1.26, J1.12, J1.5, I1.30, D3.10, J1.21, I1.17, J1.20]
 
   - id: J1.19
     slug: sma-ion-exchange-displacement
@@ -9302,6 +9303,35 @@ models:
     data: {tier: 4, method: digitised, status: complete}
     related: [J1.9, J1.13, J1.5, J1.4, J1.1, J1.7, J1.8, J1.22]
 
+  - id: J1.20
+    slug: helium-sweep-n2-loading-13x
+    title: "N2 beside CO2 on zeolite 13X: the helium sweep of a desorption test as its flow meter"
+    description: >
+      Wilkins and Rajendran (2019) could not get the N2 loading of zeolite 13X from CO2/N2 breakthrough, traced this to accumulated errors of flow and composition and desorbed the bed into helium instead. The page
+      puts numbers on it: until the CO2 has filled the bed, the N2 held is one part in the selectivity of the N2 fed, with the printed loadings less than the accuracy of one flow
+      controller in all nine mixed runs. It then reads the four published desorption curves with half helium in the feed by a helium balance, which replaces the outlet flow meter but needs the gas volume of the bed
+      with its pores, tests that balance on the paper's simulated curves and on its three measured N2/He curves, where it reads 11 to 23 % high, and gives the loadings as ranges, 1.1 to 1.8 times the
+      printed ones in the two runs with least CO2 and 0.5 to 0.7 times in the other two, inside the printed 95 % intervals with the pore volume of Table 3, beside four isotherms. A non-isothermal pymrm column supplies the helium stored in the bed.
+    section: J
+    status: published
+    page: pages/J1.20-helium-sweep-n2-loading-13x/
+    tier: T2
+    priority: P2
+    structures: [S4, S5, S10]
+    phases: [gas-solid]
+    predicts:
+      - the flow error that hides the loading of a weakly adsorbed gas in a breakthrough balance
+      - ranges of the N2 loading beside CO2 from outlet composition, sweep flow and gas volume of the bed, with a bracket that needs no column model
+      - N2, CO2 and flow at the outlet of a non-isothermal bed desorbed into helium, for four isotherms
+    pymrm_api: [ConvFluxTVD, construct_convflux_upwind, construct_grad, construct_div, NumJac, newton, checks.observed_orders, checks.check_jacobian]
+    reference:
+      authors: ["Wilkins, N. S.", "Rajendran, A."]
+      year: 2019
+      container: "Adsorption 25, 115-133"
+      doi: 10.1007/s10450-018-00004-2
+    data: {tier: 4, method: digitised, status: complete, note: "Tables 1 and 2 as printed; Fig. 4a (three N2/He runs), Fig. 7 (four runs, sixteen simulated lines), the 95 % intervals of Fig. 6 and three times of Fig. 5a from the vector paths"}
+    related: [J1.16, J1.21, J1.18, J1.5, J1.4, J1.26]
+
   - id: J1.21
     slug: casas-co2-h2-wall-heat
     title: "CO2 and H2 on activated carbon: what the metal of a lab column adds to the capacity"
@@ -9335,7 +9365,7 @@ models:
       doi: 10.1016/j.seppur.2012.11.018
       note: "Uses the same model with an adiabatic bed (p. 186). The isotherms and the binary points are from Schell et al. (2012), Adsorption 18, 49-65, doi 10.1007/s10450-011-9382-y."
     data: {tier: 4, method: digitised, status: planned, note: "thermocouples of 21 runs from the vector figures; Tables 2 to 5"}
-    related: [J1.4, J1.5, J1.9, J1.16, J1.18, J1.26, I1.30]
+    related: [J1.4, J1.5, J1.9, J1.16, J1.18, J1.26, I1.30, J1.20]
 
   - id: J1.26
     slug: tsa-step-isotherm-shortcut
@@ -9374,7 +9404,7 @@ models:
       doi: 10.1039/c6fd00040a
       note: "Supplies every isotherm and column number; both papers were read from the page images."
     data: {tier: 2, method: table, note: "Tables 1 to 5 of Hefti et al.; the Fig. 6 contours and Fig. 8 points are digitised and used for comparison only"}
-    related: [J1.5, J1.9, J1.11, J1.13, J1.16, J1.18, J1.21]
+    related: [J1.5, J1.9, J1.11, J1.13, J1.16, J1.18, J1.21, J1.20]
   - id: J1.22
     slug: protein-a-dbc-shortcut
     title: "Perez-Almodovar and Carta (2009): what the protein A capacity shortcut leaves out"
@@ -9772,7 +9802,7 @@ models:
       it reaches a large audience outside classical reaction engineering.
       Figure 2 contains no measurements - every curve is the authors' own
       simulation - so this is a reference-solution page, not an experimental one.
-    related: [J3.3, J3.5, D1.4, J1.5, J3.10, J3.11, J3.48, J3.32, J3.20]
+    related: [J3.3, J3.5, D1.4, J1.5, J3.10, J3.11, J3.48, J3.32, J3.20, J3.50]
 
   - id: J3.1
     slug: butler-volmer-tafel
@@ -9862,7 +9892,7 @@ models:
       and no parameter of the shared set. Their own Table IV gives slopes only: the
       property functions of their cell live in cited codes, not the printed
       paper.
-    related: [J3.4, J1.5, B1.1, J3.31, J3.48, J3.32]
+    related: [J3.4, J1.5, B1.1, J3.31, J3.48, J3.32, J3.50]
 
   - id: J3.6
     slug: springer-zawodzinski-gottesfeld
@@ -10127,7 +10157,7 @@ models:
       Chen et al. credit the model to Newman and his collaborators: Newman and Tiedemann (1975), Doyle, Fuller and
       Newman (1993) and Fuller, Doyle and Newman (1994), their refs. 16, 8 and 9, not consulted.
     data: {tier: 2, method: table, status: complete}
-    related: [J3.4, J3.5, J3.1, D1.4, J1.7, J3.10, J3.48, J3.19, J3.20]
+    related: [J3.4, J3.5, J3.1, D1.4, J1.7, J3.10, J3.48, J3.19, J3.20, J3.50]
 
   - id: J3.18
     slug: sei-growth-capacity-fade
@@ -10171,7 +10201,36 @@ models:
         activation energies) for the Broussely et al. cells. Single, Latz and Horstmann (2018, ChemSusChem 11 1950,
         doi 10.1002/cssc.201800077) are cited from an arXiv copy for the mechanism question only.
     data: {tier: 2, method: table, status: complete}
-    related: [J3.5, J3.4, J3.17, B3.1, B3.2, J3.21, J4.10]
+    related: [J3.5, J3.4, J3.17, B3.1, B3.2, J3.21, J4.10, J3.50]
+
+  - id: J3.50
+    slug: okane-stress-driven-diffusion
+    title: "Stress-driven diffusion in electrode particles (O'Kane et al. 2022): when the modulus stops mattering"
+    description: >
+      O'Kane et al. (2022) compute the loss of active material that lithium gradients cause through stress in the particles of a lithium-ion cell. The page solves diffusion in a sphere with and without the drift of lithium along
+      the stress gradient, a term that Zhang et al. (2007) and Ai et al. (2020) print and O'Kane et al. do not. With it, the printed constants, a time constant of one hour and a reference concentration of zero (the paper prints neither) give the twelve loss rates of the paper's figures within 7 %; without it the positive electrode
+      is lost within four cycles. The ratio of stress-driven to ordinary diffusion tells which constants count: in the positive electrode a tenfold modulus changes the loss by 1 <!-- claim: c6_E_x10_change_pct --> % at the printed constants (a volume change of 45 <!-- claim: r4_volume_printed_pct --> %) and for an ideal solution; at the `4 to 6 %` reported for the material the modulus counts again. In the negative electrode a doubled modulus nearly
+      triples the loss. A diffusivity that was fitted with Fick's law may already contain the effect of stress, so the coupling is counted once; then the modulus counts in full. Model against model; no measured cell is compared.
+    section: J
+    status: published
+    page: pages/J3.50-okane-stress-driven-diffusion/
+    tier: T2
+    priority: P3
+    structures: [S4, S1]
+    phases: [liquid-solid]
+    predicts:
+      - loss of active material in both electrodes per ampere-hour of throughput, for six cycling protocols
+      - surface stress of a particle during charge and discharge, with and without stress-driven diffusion
+      - the sensitivity of the loss to the modulus, the partial molar volume and the diffusivity
+      - the limit of the stress when stress-driven diffusion dominates
+    pymrm_api: [construct_grad, construct_div, newton, checks.observed_orders]
+    reference:
+      authors: ["O'Kane, S. E. J.", "Ai, W.", "Madabattula, G.", "Alonso-Alvarez, D.", "Timms, R.", "Sulzer, V.", "Edge, J. S.", "Wu, B.", "Offer, G. J.", "Marinescu, M."]
+      year: 2022
+      container: "Physical Chemistry Chemical Physics 24, 7909-7922"
+      doi: 10.1039/d2cp00417h
+    data: {tier: 6, method: digitised, status: complete}
+    related: [J3.17, J3.4, J3.5, J3.18]
 
   - id: J3.21
     slug: tang-vanadium-crossover-capacity

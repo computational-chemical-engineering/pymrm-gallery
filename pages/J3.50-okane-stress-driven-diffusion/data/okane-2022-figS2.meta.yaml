@@ -1,0 +1,37 @@
+dataset_id: okane-2022-figS2
+title: "O'Kane et al. (2022), Fig. S2: crack area over area without cracks"
+status: complete
+
+source:
+  authors: ["O'Kane, S. E. J.", "Ai, W.", "Madabattula, G.", "Alonso-Alvarez, D.", "Timms, R.", "Sulzer, V.", "Edge, J. S.", "Wu, B.", "Offer, G. J.", "Marinescu, M."]
+  year: 2022
+  title: "Lithium-ion battery degradation: how to model it"
+  container: "Physical Chemistry Chemical Physics 24, 7909-7922, supplementary information p. 7"
+  doi: "10.1039/d2cp00417h"
+  access: "electronic supplementary information, vector paths of the figure"
+  licence: "CC BY 3.0 Unported (article; the ESI belongs to it); points extracted, no figure image reproduced"
+
+conditions:
+  quantity: "crack area divided by the interfacial area without cracks"
+  system: "simulated LG M50T cell (Doyle-Fuller-Newman model with degradation, PyBaMM), 1000 cycles; output of the paper's program, not a measurement"
+  figure: "Fig. S2"
+
+provenance_tier:
+  tier: 6
+  note: "DIGITISED curves of a model calculation, not a measurement."
+
+acquisition:
+  method: digitised
+  resolution: "vector paths; 0.016 in the ratio and 3.6 A h"
+  tool: "pdftocairo -svg; the vertices of the drawn polylines (matplotlib path simplification leaves only the vertices it needs, so the points are uneven and straight between them)"
+  operator: "Claude Opus 5.6 (plan agent); the script stays in the build notes (gallery-p-notes/j350_data), not in the repository"
+  date: 2026-12-28
+  calibration: "x and y tick marks, residual 0.06 A h and 4e-4"
+  estimated_error: "0.016 in the ratio and 3.6 A h (1/9 pixel of the path simplification)"
+
+columns:
+  - {name: panel, unit: "-", description: "panel of the figure"}
+  - {name: series, unit: "-", description: "cracking rate factor"}
+  - {name: throughput_Ah, unit: A h, description: "total charge throughput, eq. 24"}
+  - {name: crack_area_ratio, unit: "-", description: "crack area divided by the interfacial area without cracks"}
+redistribution_basis: "CC BY 3.0 Unported, attributed; numerical values extracted and re-plotted, no figure image reproduced."

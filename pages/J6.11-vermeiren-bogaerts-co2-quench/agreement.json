@@ -35,6 +35,23 @@
       "basis": "chosen",
       "note": "same"
     },
+    "c2_koelman_off": {
+      "kind": "bound",
+      "value": 0.06342864239187795,
+      "max": 0.1,
+      "basis": "chosen",
+      "note": "N2 and N5 of Koelman et al. fit equilibrium within a tenth; set with the value known"
+    },
+    "c2_koelman_n2": {
+      "kind": "value",
+      "value": 4.575125294633949,
+      "rtol": 0.001
+    },
+    "c2_koelman_n5": {
+      "kind": "value",
+      "value": 5.7438524689571135,
+      "rtol": 0.001
+    },
     "c3_pair2": {
       "kind": "bound",
       "value": 29.05868628141903,
@@ -713,12 +730,21 @@
     "x_jacobian": [
       "a leak of 1 % left out of the Jacobian"
     ],
+    "c2_koelman_off": [
+      "activation temperatures of N2 and N5 of Koelman et al. exchanged"
+    ],
+    "c2_koelman_n2": [
+      "activation temperatures of N2 and N5 of Koelman et al. exchanged"
+    ],
+    "c2_koelman_n5": [
+      "activation temperatures of N2 and N5 of Koelman et al. exchanged"
+    ],
     "x_kotov_units": [
       "GRI-Mech constants 1 % off"
     ]
   },
   "rows": {
-    "defined": 45,
-    "recorded": 45
+    "defined": 46,
+    "recorded": 46
   }
 }

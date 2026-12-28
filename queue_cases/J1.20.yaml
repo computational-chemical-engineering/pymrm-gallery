@@ -1,30 +1,26 @@
 id: J1.20
 section: J
-title: Non-isothermal CO2/N2 breakthrough on 13X
 catalog_reference: Wilkins & Rajendran, Adsorption 25 (2019)
-priority: P1
+status: published
+title: "N2 beside CO2 on zeolite 13X: the helium sweep of a desorption test as its flow meter"
+source_decision: 'DECIDED BY THE PLANNER 2026-12-28 FROM PAGE IMAGES (300 PPI) AND THE VECTOR PATHS OF FIGS. 5 TO 7. ORIGIN: ADSORPTION 25 (2019) 115-133 [PAGE = PDF + 114]. PRINTED: EQS 1-26,
+  TABLES 1-3, ACCURACIES P. 123. DIGITISED: FIG. 4A (3 N2/HE RUNS), FIG. 7 (4 RUNS, 16 SIMULATED LINES), 95 % INTERVALS OF FIG. 6. NOT PRINTED: OUTLET FLOWS, NEGATIVE LOADINGS, ORIGIN OF THE INTERVALS. SUPPLEMENT NOT ON DISK, NOT NEEDED.'
 tier: T2
-structures: S4+S5+S7
-status: needs-paper
+priority: P2
+structures: S4+S5+S10
 reference:
   authors:
   - Wilkins, N. S.
   - Rajendran, A.
   year: 2019
-  title: Measurement of competitive CO2 and N2 adsorption on Zeolite 13X for post-combustion
-    CO2 capture
+  title: 'Measurement of competitive CO2 and N2 adsorption on Zeolite 13X for post-combustion CO2 capture'
   container: Adsorption 25 115-133
   doi: 10.1007/s10450-018-00004-2
 paper:
-  on_disk: null
-  open_access: false
-  checked: '2026-12-13'
-blocker:
-  kind: paper
-  question: ''
-  detail: 'PDF not on disk; requested from zotero on 2026-12-13 (TR09 browser route).
-    Details and all references: docs/catalog-extension-2026-12.yaml.'
-  artifacts: []
-notes: 'Catalogue extension 2026-12-13. Data availability judged from abstracts: confirm
-  the paper prints its equations and data before building.'
-updated: '2026-12-13'
+  on_disk: Wilkins2019-measurement-competitive-CO2-N2-zeolite13X-Adsorption25-115.pdf
+  open_access: null
+  checked: '2026-12-28'
+blocker: null
+notes: 'The catalogue title "Non-isothermal dynamic column breakthrough of CO2/N2 on zeolite 13X" is a description, not the title of the paper. Published online 6 January 2019. Eq. 1 prints the convection term with a plus sign, Eqs. 2 and 3 with a minus sign;
+  Table 3 prints J/(mol K) for heat capacities per kg. Crossref searched 2026-12-28 before publication: no correction registered for 10.1007/s10450-018-00004-2. Supplement and Hefti et al. 2015 not on disk.'
+updated: '2026-12-28'

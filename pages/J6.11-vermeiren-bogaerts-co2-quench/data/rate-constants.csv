@@ -38,3 +38,5 @@ CK,1,r,CO+O(+M)=CO2(+M),.9640E+11,.000,3800.0,cal/mol,cm3/(mol s),high,,,,,"gas-
 CK,1,r,CO+O(+M)=CO2(+M),.2070E+27,-3.340,7610.0,cal/mol,cm6/(mol2 s),low,2.00,1.50,1,1,"gas-phase file of Ranzi, Debiagi and Frassoldati 2017 (Note II)"
 CK,2,r,O2+CO=CO2+O,.2530E+13,.000,47700.0,cal/mol,cm3/(mol s),,,,,,"gas-phase file of Ranzi, Debiagi and Frassoldati 2017 (Note II)"
 CK,3,f,O2+M=O+O+M,.1550E+15,.000,115120.0,cal/mol,cm3/(mol s),,3.80,1.90,1,1,"gas-phase file of Ranzi, Debiagi and Frassoldati 2017 (Note II)"
+KO,2,f,N2,2.8e-17,0,26500,K,m3/s,,,,,,Koelman et al. 2017 Table A3 p. 16 of 20
+KO,2,r,N5,4.2e-18,0,24000,K,m3/s,,,,,,Koelman et al. 2017 Table A3 p. 16 of 20
