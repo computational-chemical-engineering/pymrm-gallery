@@ -353,6 +353,41 @@
       "rtol": 0.001,
       "note": "effect of y_N2 5 % of the feed too low at half scale"
     },
+    "signal_zero_min": {
+      "kind": "value",
+      "value": 0.24038810710750158,
+      "rtol": 0.001,
+      "note": "error of y_N2 at half scale, over the feed, that removes the excess on N2 alone, smallest of three curves"
+    },
+    "signal_zero_max": {
+      "kind": "value",
+      "value": 0.3440783063637306,
+      "rtol": 0.001,
+      "note": "the same, largest"
+    },
+    "signal_out_1": {
+      "kind": "value",
+      "value": 0.08452268701789374,
+      "rtol": 0.001,
+      "note": "such an error at which this run, read as planned, leaves its interval"
+    },
+    "signal_out_2": {
+      "kind": "value",
+      "value": 0.05807427724789003,
+      "rtol": 0.001,
+      "note": "such an error at which this run, read as planned, leaves its interval"
+    },
+    "dead_min": {
+      "kind": "value",
+      "value": 0.018718082091769506,
+      "rtol": 0.001
+    },
+    "dead_max": {
+      "kind": "value",
+      "value": 0.036107065688707585,
+      "rtol": 0.001,
+      "note": "taken off the four readings of the range by the 0.6 mL outside the bed"
+    },
     "fill_min": {
       "kind": "value",
       "value": -0.02055988764341854,
@@ -460,7 +495,7 @@
       "kind": "value",
       "value": 0.299743804465206,
       "rtol": 0.001,
-      "note": "N2 missed with outlet flow = sweep flow; the page had asked for 0.30 to 0.75"
+      "note": "N2 missed with outlet flow = sweep flow; smallest of four runs"
     },
     "loss_max": {
       "kind": "bound",
@@ -1478,6 +1513,68 @@
       "times of all digitised curves 5 % longer"
     ],
     "mid_max": [
+      "balance: outlet flow = inlet flow, y_N2 in place of y_N2/y_He",
+      "balance: outlet flow of the column",
+      "balance: gas in the voids not subtracted",
+      "balance: helium in the pores left out",
+      "balance: measured desorption curves 0.3 bed volumes late, not corrected",
+      "balance: sweep flow 5 % too high",
+      "balance: storage term left out",
+      "storage term from the SSL-PN set",
+      "times of all digitised curves 5 % longer"
+    ],
+    "signal_zero_min": [
+      "printed N2 loadings 10 % higher",
+      "balance: outlet flow = inlet flow, y_N2 in place of y_N2/y_He",
+      "balance: gas in the voids not subtracted",
+      "balance: helium in the pores left out",
+      "N2 alone: warm-bed factor left out",
+      "times of the N2/He curves 15 % shorter",
+      "times of all digitised curves 5 % longer"
+    ],
+    "signal_zero_max": [
+      "printed N2 loadings 10 % higher",
+      "balance: outlet flow = inlet flow, y_N2 in place of y_N2/y_He",
+      "balance: gas in the voids not subtracted",
+      "balance: helium in the pores left out",
+      "N2 alone: warm-bed factor left out",
+      "times of the N2/He curves 15 % shorter",
+      "times of all digitised curves 5 % longer"
+    ],
+    "signal_out_1": [
+      "printed N2 loadings 10 % higher",
+      "balance: outlet flow = inlet flow, y_N2 in place of y_N2/y_He",
+      "balance: outlet flow of the column",
+      "balance: gas in the voids not subtracted",
+      "balance: helium in the pores left out",
+      "balance: measured desorption curves 0.3 bed volumes late, not corrected",
+      "balance: sweep flow 5 % too high",
+      "balance: storage term left out",
+      "times of all digitised curves 5 % longer"
+    ],
+    "signal_out_2": [
+      "printed N2 loadings 10 % higher",
+      "balance: outlet flow = inlet flow, y_N2 in place of y_N2/y_He",
+      "balance: outlet flow of the column",
+      "balance: gas in the voids not subtracted",
+      "balance: helium in the pores left out",
+      "balance: measured desorption curves 0.3 bed volumes late, not corrected",
+      "balance: sweep flow 5 % too high",
+      "balance: storage term left out",
+      "times of all digitised curves 5 % longer"
+    ],
+    "dead_min": [
+      "balance: outlet flow = inlet flow, y_N2 in place of y_N2/y_He",
+      "balance: outlet flow of the column",
+      "balance: gas in the voids not subtracted",
+      "balance: helium in the pores left out",
+      "balance: measured desorption curves 0.3 bed volumes late, not corrected",
+      "balance: sweep flow 5 % too high",
+      "balance: storage term left out",
+      "storage term from the SSL-PN set",
+      "times of all digitised curves 5 % longer"
+    ],
+    "dead_max": [
       "balance: outlet flow = inlet flow, y_N2 in place of y_N2/y_He",
       "balance: outlet flow of the column",
       "balance: gas in the voids not subtracted",

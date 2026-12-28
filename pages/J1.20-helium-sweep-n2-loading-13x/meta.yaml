@@ -50,7 +50,7 @@ validation:
   - "the helium balance on three measured breakthrough curves of N2 alone, against the printed loadings"
   - "a second route to the four loadings: the column fitted to the measured N2 curves"
   - "order in time on three levels, change with the grid, N2 balance of the column, Jacobian"
-  - "each claim has a break row that moves it"
+  - "each claim but the number of readings has a break row that moves it"
 
 adds: >
   The helium stored in the bed during the sweep, from a non-isothermal column with the gas flow as an unknown (ConvFluxTVD,
@@ -59,7 +59,7 @@ adds: >
 
 agreement: >
   Read as ranges, the N2 loadings of the four desorption runs with half helium are 1.1 to 1.8 times the printed ones in the two runs with
-  least CO2 and 0.5 to 0.7 times in the other two, inside the printed 95 % intervals. On three curves of N2 alone the balance
+  least CO2 and 0.5 to 0.7 times in the other two, inside the printed 95 % intervals with the pore volume of Table 3. On three curves of N2 alone the balance
   reads 11 to 23 % high. The column follows the drawn UES and EES lines closely if the simulated bed was filled at 1.0 bar; it does not redraw the
   breakthrough of the CO2/N2 mixtures. The values are printed on the page and checked by CI.
 

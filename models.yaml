@@ -9306,7 +9306,7 @@ models:
     slug: helium-sweep-n2-loading-13x
     title: "N2 beside CO2 on zeolite 13X: the helium sweep of a desorption test as its flow meter"
     description: >
-      Wilkins and Rajendran (2019) could not get the N2 loading of zeolite 13X from CO2/N2 breakthrough, traced this to accumulated flow errors and desorbed the bed into helium instead. The page
+      Wilkins and Rajendran (2019) could not get the N2 loading of zeolite 13X from CO2/N2 breakthrough, traced this to accumulated errors of flow and composition and desorbed the bed into helium instead. The page
       puts numbers on it: until the CO2 has filled the bed, the N2 held is one part in the selectivity of the N2 fed, with the printed loadings less than the accuracy of one flow
       controller in all nine mixed runs. It then reads the four published desorption curves with half helium in the feed by a helium balance, which replaces the outlet flow meter but needs the gas volume of the bed
       with its pores, tests that balance on the paper's simulated curves and on its three measured N2/He curves, where it reads 11 to 23 % high, and gives the loadings as ranges, 1.1 to 1.8 times the

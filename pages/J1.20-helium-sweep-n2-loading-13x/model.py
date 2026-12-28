@@ -13,7 +13,7 @@ import scipy.sparse as sps
 from pymrm import (ConvFluxTVD, NumJac, construct_convflux_upwind, construct_div, construct_grad, newton,
                    checks, vanleer)
 from scipy.interpolate import CubicSpline
-from scipy.optimize import minimize, minimize_scalar
+from scipy.optimize import brentq, minimize, minimize_scalar
 
 R_GAS = 8.314  # m3 Pa/(mol K), Table 3
 
@@ -729,12 +729,13 @@ class Lab:
 
     # -- the three N2/He curves of Fig. 4a --
 
-    def single_gas(self, series="experiment", scaled=True, cfg=Config(), row="EES", steps=250, h_factor=1.0):
+    def single_gas(self, series="experiment", scaled=True, cfg=Config(), row="EES", steps=250, h_factor=1.0, mid=0.0):
         """Helium balance on the adsorption of N2 from N2/He into a helium bed.
 
         q = u [y_in t_end - (1 - y_in) int y/(1 - y) dt - (1 + beta) s - y_in], t_end = 50. The column gives s (helium
         leaving the voids) and the factor for the bed that is still warm at t_end. beta: gas in the pores over gas in
-        the voids for the measured curves, 0 for the drawn lines.
+        the voids for the measured curves, 0 for the drawn lines. mid: as in ``Reading``, the part of the feed by which
+        y_N2 was recorded too low halfway up the curve.
         """
         pores = PORE_RATIO * cfg.pores if series == "experiment" else 0.0
         cases = [Case(row, T, P, 0.0, y, Q=Q, mode="ads", h_factor=h_factor) for Q, T, P, y, _ in self.single]
@@ -751,6 +752,7 @@ class Lab:
             if scaled:
                 y = y - y[t < 6].mean()
                 y = y * y0 / y[t > 35].mean()
+            y = y + mid * 4 * y * (1 - y / y0)
             u = gas_unit(self.single[k, 1], self.single[k, 2])
             base = y0 if cfg.baseline else 0.0
             A = y0 * 50 - (1 - y0) * np.trapezoid(y / (1 - y), t)
@@ -766,6 +768,30 @@ class Lab:
                    lag_row=(q * cold - iso) / (cold * u * y_in) * 50 / self.single[:, 0],
                    factor_table=(tab / (cold * u) + s + y_in) / A, factor_row=(iso / (cold * u) + s + y_in) / A)
         return out
+
+    def signal_error(self, cfg=Config()):
+        """Error of y_N2 halfway up the curve, over the feed, that a composition signal would need.
+
+        Returns two arrays: the error that brings each of the three curves of N2 alone down to its printed loading, and
+        the error at which desorption runs 1 and 2, read as planned, reach the upper end of their intervals. The error
+        has the shape 4 y (1 - y), so it is zero at both ends of the curve. It is sought between 0 and 0.6; without a root there the nearer end is returned.
+        """
+        def root(f):
+            a, b = f(0.0), f(0.6)
+            if a * b < 0:
+                return brentq(f, 0.0, 0.6, xtol=1e-7)
+            return 0.0 if abs(a) < abs(b) else 0.6
+
+        def excess(e, k):
+            o = self.single_gas(cfg=cfg, mid=e)
+            return o["warm"][k] - o["table"][k] * cfg.table_factor
+
+        def over(e, i):
+            q = self.loading(i, "experiment", Reading("signal", mid=e), cfg=cfg)["q"]
+            return q - self.table[i] * cfg.table_factor - self.ci[5 + i]
+
+        return (np.array([root(lambda e, k=k: excess(e, k)) for k in range(3)]),
+                np.array([root(lambda e, i=i: over(e, i)) for i in (0, 1)]))
 
     def single_equilibrium(self, k, row="EES"):
         """N2 loading of an isotherm row without CO2 at the conditions of N2/He run ``k``."""
@@ -1002,6 +1028,10 @@ def study_balance(lab, cfg, check):
     d["flow4_min"], d["flow4_max"] = (lambda x: (x.min(), x.max()))(res["sweep flow 4 % higher"]["q"] / base["q"] - 1)
     x = res["y_N2 5 % of the feed too low at half scale"]["q"] / base["q"] - 1
     d["mid_min"], d["mid_max"] = x.min(), x.max()
+    d["signal_out_1"], d["signal_out_2"] = lab.signal_error(cfg)[1]
+    voids = 1 + V_DEAD / V_VOID
+    dead = np.array([lab.measured(replace(some_reading(lab, k), voids=voids, source=cfg.storage_row), cfg)["q"] for k in RANGE])
+    d["dead_min"], d["dead_max"] = (1 - dead / some).min(), (1 - dead / some).max()
     fill = lab.measured(Reading("filled at the breakthrough pressures", source="filled"), cfg)["q"] / base["q"] - 1
     d["fill_min"], d["fill_max"] = fill.min(), fill.max()
     for i in (0, 1):
@@ -1099,6 +1129,8 @@ def study_single(lab, cfg):
         d[f"{tag}_min"], d[f"{tag}_max"] = (x / t).min(), (x / t).max()
     d["single_excess_min"], d["single_excess_max"] = d["single_min"] - 1, d["single_max"] - 1
     d["single_cold_excess_min"], d["single_cold_excess_max"] = d["single_cold_min"] - 1, d["single_cold_max"] - 1
+    need = lab.signal_error(cfg)[0]
+    d["signal_zero_min"], d["signal_zero_max"] = need.min(), need.max()
     fast = lab.single_gas(cfg=cfg, h_factor=3.0)["warm"] / t - 1
     d["single_3h_min"], d["single_3h_max"] = fast.min(), fast.max()
     d["lag_seconds"] = o["lag_table"].mean() * V_VOID / (50e-6 / 60)
