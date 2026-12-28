@@ -17,7 +17,7 @@
 # %% [markdown]
 # ---
 # title: "Stress-driven diffusion in electrode particles (O'Kane et al. 2022): when the modulus stops mattering"
-# description: "In the model of O'Kane et al. (2022) stress-driven diffusion makes the loss of active material of the positive electrode almost independent of the stiffness of its particles at the printed constants, which mean a volume change of 45 % and an ideal solution; without it the electrode is gone within four cycles."
+# description: "In the model of O'Kane et al. (2022) stress-driven diffusion makes the loss of active material of the positive electrode almost independent of the stiffness of its particles at the printed constants, which mean a volume change of 45 % and an ideal solution. With a time constant of one hour, which the paper does not print, the electrode without it is gone within four cycles."
 # categories: [sec:J, struct:S4, struct:S1, tier:T2, data:tier6]
 # date: 2026-12-28
 # ---
@@ -27,16 +27,16 @@
 # **Catalog ID:** `J3.50` · **Structures:** `S4`, `S1` · **Tier:** T2
 #
 # **Stress in a battery particle also moves lithium, and that limits the stress itself: at the constants of the ageing model of O'Kane et al. (2022) the stiffness of the positive electrode particles then hardly changes the computed loss of active material.**
-# The equations they print leave this coupling out; Ai et al. (2020), whom they cite for the stress model, print it, and the figures of O'Kane et al. follow the equation with it.
-# In their standard cycle at 25 °C the positive electrode would lose 12 % in the first cycle without the coupling; with it, it loses 0.26 % in 1000 cycles.
-# This holds for their constants, not for the material: they imply that the particles swell by 45 % where 4 to 6 % is reported, and with that smaller swelling and a non-ideal solution a tenfold stiffness multiplies the loss 14 to 37 times.
-# So compute the ratio θc of stress-driven to ordinary diffusion for your own constants before you decide what to measure; and if your diffusivity was fitted with Fick's law, as theirs was, leave the coupling out or fit again: without it the loss grows with the square of the stiffness.
+# The equations they print leave this coupling out; Ai et al. (2020), whom they cite for the stress model, print it, and the figures of O'Kane et al. follow the equation with it if the time constant of their loss law, which they do not print, is one hour.
+# In their standard cycle at 25 °C the positive electrode then loses 0.26 % in 1000 cycles; without the coupling it would lose 12 % in the first.
+# This rests on an ideal solution and on the printed partial molar volume, a swelling of 45 % per discharge: with the 4 to 6 % that Chen et al. (2020) report and the thermodynamic factor of their measured voltage, a tenfold stiffness multiplies the loss 14 to 37 times.
+# So before you decide what to measure, compute the ratio θc of stress-driven to ordinary diffusion for your own constants, divided by the thermodynamic factor of your material; and if your diffusivity was fitted with Fick's law, as theirs was, leave the coupling out or fit again: without it the computed loss grows with the square of the stiffness.
 #
 # **The words used above.** *Active material* is the part of an electrode that stores lithium; it consists of particles of a few micrometres.
 # *1C* is the current that would discharge the cell in one hour, here 5 A; the *standard cycle* is a discharge at 1C and a charge at 0.3C. The *stiffness* of the particle
 # material is its *modulus* (Young's modulus $E$). The ratio is $\theta c$ with $\theta = 2\Omega^2E/(9RT(1-\nu))$: $c$ is the lithium concentration, $\nu$ Poisson's ratio, and
-# $\Omega$ the *partial molar volume*, the volume by which the material swells per mole of lithium that enters. In a *non-ideal solution* the
-# ratio is divided by the thermodynamic factor, which follows from the measured open-circuit voltage (R4).
+# $\Omega$ the *partial molar volume*, the volume by which the material swells per mole of lithium that enters. The *thermodynamic
+# factor* corrects for a solution that is not ideal; it follows from the slope of the measured open-circuit voltage (R4).
 
 # %%
 # Bootstrap: the pymrm this page was checked with, and the gallery files it was
@@ -96,7 +96,7 @@ def say(text, **v):
 # active material: tension wears the particles, and what is cut off no longer stores lithium. They write that only the electrode which lithium leaves is
 # under tension, and that low temperatures "reduce the solid diffusion coefficients", which steepens the gradients and so raises the stress (pp. 7917 to 7919).
 # On the positive electrode they write that the modulus of NMC 811 "was set too high for the loss of active material to make a significant contribution to
-# overall capacity fade" (p. 7919). They give two more reasons for the small loss there: the critical stress is assumed to be over six times higher than in the negative electrode, and the charge is slower than the discharge (pp. 7917, 7918, 7920).
+# overall capacity fade" (p. 7919). They give two reasons why the loss there is smaller than in the negative electrode: the critical stress is assumed to be over six times higher than in the negative electrode, and the charge is slower than the discharge (pp. 7917, 7918, 7920).
 #
 # Stress acts back on diffusion. Lithium moves away from compressed and towards stretched material, which flattens the profile that caused the stress.
 # O'Kane et al. credit the stress model to Zhang, Shyy and Sastry (2007; not read for this page) and cite Ai et al. (2020), who put it into a cell model; W. Ai is an author of both papers and wrote the code for the loss of active material (p. 7920).
@@ -123,7 +123,7 @@ def say(text, **v):
 #
 # $$\frac{d\varepsilon}{dt} = -\frac{\beta}{t_0}\left(\frac{\sigma_h}{\sigma_c}\right)^{m_2} \quad\text{while } \sigma_h > 0.$$
 #
-# The paper prints the right-hand side without the minus sign. It defines $t_0$ as "the time for one cycle" (p. 7913) and gives no value.
+# The paper prints the right-hand side without the minus sign, and eq. 18 with a factor $1/(3r^3)$ before the integral, a ninth of the mean; with that factor the prefactors of eqs. 17a and 17b agree with those of Ai et al. It defines $t_0$ as "the time for one cycle" (p. 7913) and gives no value.
 #
 # **Where the factor $1+\theta c$ comes from.** In an ideal solution the chemical potential of lithium under stress is $\mu = \mu_0 + RT\ln c - \Omega\sigma_h$. The flux is
 # $N = -\frac{Dc}{RT}\frac{d\mu}{dr} = -D\left(\frac{dc}{dr} - \frac{\Omega c}{RT}\frac{d\sigma_h}{dr}\right)$. Eqs. 17 and 18 give
@@ -160,7 +160,7 @@ def say(text, **v):
 # electrode is LiCoO₂; the $\Omega$ of the positive electrode is credited to another paper (not read).
 #
 # **From public parameter files of PyBaMM** (Sulzer et al. 2021, the code used by O'Kane et al.), read and not run: release 22.12, `OKane2022.py`, has $\beta/t_0$ = 2.7778e-7 s⁻¹, which is 0.001 per hour; a stress-free reference concentration of zero; and an initial crack
-# length of 2e-8 m where Table S4 prints 2e-5 m (used in the third test only). Release 22.1 has the factor $1+\theta(c-c_{ref})$ in `base_fickian.py`, behind the option "stress-induced diffusion". Which release made the figures is not stated in what was read.
+# length of 2e-8 m and width of 1.5e-8 m where Table S4 prints 2e-5 m and 1.5e-5 m; Fig. S2 goes with the smaller values (used for the crack area only). Release 22.1 has the factor $1+\theta(c-c_{ref})$ in `base_fickian.py`, behind the option "stress-induced diffusion". Which release made the figures is not stated in what was read.
 #
 # **CHOSEN by the page.** $t_0$ = 1 h for all protocols and a reference concentration of zero, the values of that file; the paper prints neither. R1 gives the loss for other values. The current is uniform over the electrode. The concentration in a particle is uniform at the start of each half cycle. The charge ends at constant voltage, for which the
 # current falls exponentially to 50 mA; the length of this tail follows from the hours per A h in Fig. S4. The losses start at a throughput of 10 A h, the first cycle. No cell model is solved.
@@ -181,7 +181,7 @@ for name, pr in M.PROTOCOLS.items():
 #
 # **How the loss constants are read.** $\varepsilon^3 = \varepsilon_0^3[1-3K(Q-Q_0)]$ is fitted to each curve of Figs. 5c and 5d, with $K$ and the start value free.
 #
-# **How the hours per A h are read.** A cycle is longer than the current alone tells, because of the constant-voltage tail. The surface film (SEI) in Fig. S4 grows with the square root of time (eq. 6), so its curve is a clock. The growth law, eq. 6, prints half the rate that follows from eq. 5 with one lithium per unit of film; the page uses eq. 5.
+# **How the hours per A h are read.** A cycle is longer than the current alone tells, because of the constant-voltage tail. The surface film (SEI) in Fig. S4 grows with the square root of time (eq. 6), so its curve is a clock. Eq. 6 has a factor 1/2, which fits two lithium per unit of film. The page reads the hours per A h with eq. 5 and one lithium per unit.
 
 # %%
 F5, FS2, FS3, FS4 = (load_data(f"okane-2022-{k}.csv", page=PAGE) for k in ("fig5", "figS2", "figS3", "figS4"))
@@ -348,7 +348,7 @@ plt.show()
 
 # %%
 say("In the positive electrode at 0.3C and 25 °C the largest stress is <<a:.0f>> MPa without the coupling and <<b:.1f>> MPa with it. The loss grows with the square of the stress. Without the coupling the positive electrode loses <<c:.0f>> % of its active material in the first cycle and all of it after <<d:.1f>> cycles, "
-    "if current and charge per cycle stay the same. With it, 1000 cycles cost <<e:.2f>> %; Fig. 5d shows <<f:.2f>> %.",
+    "if current and charge per cycle stay the same. With $t_0$ = 1 h and the coupling, 1000 cycles cost <<e:.2f>> %; Fig. 5d shows <<f:.2f>> %.",
     a=B["r2_stress_uncoupled_MPa"], b=B["r2_stress_coupled_MPa"], c=B["c5_first_cycle_pct"], d=B["c5_cycles_to_zero"], e=B["c5_loss_computed_pct"], f=B["c5_loss_read_pct"])
 
 # %% [markdown]
@@ -375,7 +375,7 @@ plt.show()
 # %%
 say("**Positive electrode.** $\\theta c$ runs from <<a:.0f>> (charged) to <<b:.0f>> (discharged). At the printed constants a modulus ten times higher changes the loss by <<c:.1f>> %, one ten times lower by a factor <<d:.2f>>. There the partial molar volume and the diffusivity decide instead: ten times less $\\Omega$ gives <<e:.0f>> times the loss, half of it <<h:.1f>> times, twice the diffusivity <<g:.2f>> times. "
     "The <<c:.1f>> % holds for the ideal solution of the paper's model and a volume change of <<v:.0f>> %; with a thermodynamic factor alone it becomes <<m:.0f>> to <<k:.0f>> %, and with the reported volume change as well a tenfold modulus gives <<y1:.0f>> to <<y2:.0f>> times the loss (R4; 100 times without the coupling). The authors write that the modulus of NMC 811 was set too high for this loss to matter much. With the coupling and the critical stress as printed, even an infinitely stiff particle would lose <<rg:.1f>> % more than with the printed modulus (closed form), and a softer one loses less. "
-    "Their other two reasons hold: with the critical stress of the negative electrode the loss would be <<s:.0f>> times larger, and in Fig. 5d the charge at 1.2C gives <<q:.1f>> times the loss of the charge at 0.3C (computed <<q1:.1f>>). "
+    "The other two reasons in numbers: with the critical stress of the negative electrode the loss would be <<s:.0f>> times larger, and in Fig. 5d the charge at 1.2C gives <<q:.1f>> times the loss of the charge at 0.3C (computed <<q1:.1f>>). "
     "If the critical stress is lowered together with the modulus, as the printed pair suggests (one is a thousandth of the other), the loss does rise: both a tenth give <<x:.0f>> times the loss.",
     v=B["r4_volume_printed_pct"], y1=B["c18_both_E_x10_min"], y2=B["c18_both_E_x10_max"], s=B["r3_sigma_c_negative"], q=B["r3_fast_charge_read"], q1=B["r3_fast_charge"], x=B["r3_E_sigma_x0p1"],
     a=B["theta_c_pos_charged"], b=B["theta_c_pos_discharged"], c=B["c6_E_x10_change_pct"], d=B["r3_E_x0p1"], e=B["c8_Omega_x0p1"], h=B["r3_Omega_x0p5"], g=B["r3_D_x2"],
@@ -567,11 +567,11 @@ for literal, name in (("12", "c5_first_cycle_pct"), ("0.26", "c5_loss_computed_p
 # %% [markdown]
 # ## Reuse
 #
-# **In practice:** when $\theta c$, divided by the thermodynamic factor if that is known, is above about 10 during the whole half cycle in which the surface is pulled, knowing the modulus better hardly improves the predicted loss (half or twice the modulus then changes it by less than a fifth); measure the volume change and the diffusivity instead. At the constants of O'Kane et al. the ratio in the positive electrode is above 100 for an ideal solution; with the reported volume change and the thermodynamic factor it is below 0.6, and there a tenfold modulus gives 14 to 37 times the loss, against 100 times without the coupling. The rule holds for a spherical particle, elastic and small strains, and a loss that follows the square of the stress.
+# **In practice:** divide $\theta c$ by the thermodynamic factor, $\Gamma = -(F/RT)\,x\,dU/dx$ with $U$ the open-circuit voltage against lithium and $x$ the filled fraction. When $\theta c/\Gamma$ is above about 10 during the whole half cycle in which the surface is pulled, knowing the modulus better hardly improves the predicted loss (half or twice the modulus then changes it by less than a fifth); measure the volume change and the diffusivity instead. If $\Gamma$ is not known, a large $\theta c$ alone does not show that the modulus can be left out. At the constants of O'Kane et al. the ratio in the positive electrode is above 100 for an ideal solution; with the reported volume change and the thermodynamic factor it is below 0.6, and there a tenfold modulus gives 14 to 37 times the loss, against 100 times without the coupling. The rule holds for a spherical particle, elastic and small strains, and a loss that follows the square of the stress.
 #
 # 1. **Compute the ratio first.** `theta_c(E, nu, Omega, c, T)` returns the ratio at each concentration, the exponents of the loss for $E$ and $\Omega$, and which constants count.
-# 2. **If the thermodynamic factor is known, pass it** to `theta_c` as `gamma`, and compare $\theta c$ with it, not with 1. `loss_per_throughput` has no such argument: it holds for an ideal solution. For the positive electrode of O'Kane et al. at constant current, the loss with the factor $1+\theta c/\Gamma$ is 405 times as high as the function gives.
-# 3. **Count the coupling once.** If the diffusivity was fitted with Fick's law, call `loss_per_throughput(..., coupled=False)` or fit it again in the coupled model. With the coupling off the loss grows with the square of the modulus, so then the modulus counts in full.
+# 2. **Pass the thermodynamic factor** to `theta_c` as `gamma`, and compare $\theta c$ with it, not with 1. `loss_per_throughput` has no such argument: it holds for an ideal solution. For the positive electrode of O'Kane et al. at constant current, the loss with the factor $1+\theta c/\Gamma$ is 405 times as high as the function gives.
+# 3. **Count the coupling once.** If the diffusivity was fitted with Fick's law, call `loss_per_throughput(..., coupled=False)` or fit it again in the coupled model. With the coupling off the loss grows with the square of the modulus, so then the modulus counts in full. The fitted diffusivity belongs to particles of that stiffness; for a stiffer material it has to be fitted again.
 # 4. **Loss per A h:** `loss_per_throughput(material, c_start, c_end, duration, charge)` uses the closed form and warns when the start of the half cycle counts; `route="pymrm"` solves the particle.
 #
 # The next cell tries this on a particle that the page has not used: the LiCoO₂ of Ai et al. (Table III), discharged in one hour. Its partial molar volume is negative, so its surface is pulled when lithium *enters*. Its critical stress is CHOSEN; the ratios below do not depend on it.
