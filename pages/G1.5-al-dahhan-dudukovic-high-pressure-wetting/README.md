@@ -45,6 +45,13 @@ Each CSV has a `.meta.yaml` provenance sidecar beside it.
 - El-Hisnawi's eq. 1 lies above the low-pressure data (cases 2 and 3) at 16 <!-- claim: r5_above --> of
   17 <!-- claim: r5_n --> points, and "within the error margin of the correlation (± 10%)" at only
   9 <!-- claim: r5_within10 -->.
-- Table 2 and the liquid-filled lines of Table 1 of the paper write the tracer variance without the factor 2 of the second cumulant:
+- Table 2 and Table 1 of the paper write the tracer variance without the factor 2 of the second cumulant, except the two-phase `sigma^2` line of Table 1:
   an effective diffusivity recovered with them is 0.5 <!-- claim: r6_de_recovered_over_true --> of the
   true value, which cancels in eq. 8 only when both variances use the same form.
+
+## Corrections
+
+- 2026-12-27: named only "the liquid-filled lines of Table 1" (and Table 2) as lacking the factor 2. The two reduced
+  variance lines of the two-phase part of Table 1 (p. 2382) lack it too.
+- 2026-12-27: gave the pressure range of Table 3 as "0.31 to 4.93 MPa"; it prints 5.0 MPa (4.93 is the legend of
+  Fig. 5), and said that pymrm "enters only in the moment problem" (`find_roots` is used once in the wetting part).

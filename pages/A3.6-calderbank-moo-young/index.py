@@ -40,8 +40,8 @@
 # Eq. (1) is for bubbles below about 2½ mm, which "move in liquids as rigid
 # spheres under conditions of hindered flow in the boundary layer sense"; eq. (2)
 # is for bubbles above it, where "the conditions of unhindered flow envisaged by
-# HIGBIE obtained". **The entire content of the split is the exponent on the
-# Schmidt group**: $2/3$ against $1/2$, i.e. $k_L \propto D^{2/3}$ against
+# HIGBIE obtained". **The split is in the exponent on the
+# Schmidt group**, with a constant fitted to each (0.31 and 0.42): $2/3$ against $1/2$, i.e. $k_L \propto D^{2/3}$ against
 # $k_L \propto D^{1/2}$.
 #
 # A single evaluation point sits on one branch and can say nothing about the
@@ -261,7 +261,7 @@ T_START = time.time()
 # |---|---|---|---|
 # | Froessling's coefficient | 0.552 | Froessling (1938), the paper's ref. [4], **not printed in this article** | reproducing the printed 0.28 |
 # | Stokes' law denominator | 18 | $V = g\Delta\rho d^2/(18\mu_c)$ | reproducing the printed 0.34 |
-# | Allen's drag law | $C_D = 10\,N_{Re}^{-1/2}$ | Allen (1900), the paper's ref. [49] | *checking* the paper's printed ¼, not replacing it |
+# | Allen's drag law | $C_D = 10\,N_{Re}^{-1/2}$ | Allen (1900), the paper's ref. [49]; the paper names the power, **the 10 is not printed in this article** | *checking* the paper's printed ¼, not replacing it |
 # | gravity | 981 cm/s² | | every correlation |
 # | water | $\Delta\rho = 1$ g/cm³, $\mu = 1$ cP, $\rho = 1$ g/cm³ | room temperature | the Baird comparison |
 #
@@ -638,7 +638,7 @@ print(f"\nThe two predictions bracket the fitted constant: {A['c28_value']:.3f} 
 # %% [markdown]
 # ### 2. Where the two correlations cross, and where the data sit
 #
-# Eqs. (1) and (2) differ only in the Schmidt exponent, so they give the same
+# Eqs. (1) and (2) differ in the Schmidt exponent and in the constant, so they give the same
 # $k_L$ at exactly one Schmidt number, $N_{Sc}^\star = (0.42/0.31)^{6}$. The paper
 # notices the crossing in words ("the mass transfer coefficients for large and
 # small bubbles approach each other at low values of the Schmidt group") but never
@@ -1282,8 +1282,8 @@ print(f"\nThe large-bubble row of the Range of Variables table starts at d = "
 # to $1/2$, and the halfway point is a root. The paper's two correlations are the
 # two ends of that one curve. pymrm supplies the operators of the two linear
 # problems (the spherical shell and the marched layer) and the flux reads; the
-# rest of the page, the paper's own algebra, is NumPy and sympy and owes pymrm
-# nothing.
+# rest of the page, the paper's own algebra, is NumPy and sympy; from pymrm it uses
+# only `find_roots`, for the crossing of eq. (9) with Chilton-Colburn.
 #
 # **The boundary layer does not predict the constants.** It reproduces the
 # exponents and the interpolation between them, which is the mechanism claim. The
@@ -1302,7 +1302,12 @@ print(f"the scan falls at {claims['transition_steps_decreasing']} of {LAMS.size 
 # solver. The rule for choosing between them, in the paper's own terms: bubbles
 # below about 2½ mm, or any interface contaminated by surface-active material, or a
 # deep pool where a large bubble has had time to accumulate a skin: eq. (1); clean,
-# freshly formed bubbles above 2½ mm in a shallow pool: eq. (2). Both of the
+# freshly formed bubbles above 2½ mm in a shallow pool, at a gas rate that is not high: eq. (2). At the high
+# gas flow rates of sieve-plate columns large bubbles approach eq. (1) too (pp. 46 and 47).
+#
+# Just below 2½ mm neither equation holds for a clean bubble. In Fig. 3 (p. 45) $k_L$ leaves the small-bubble value at about
+# 0.5 to 0.9 mm and reaches the large-bubble value at about 2½ mm, and at a large gas hold-up the transition
+# lies at larger sizes (p. 46). Take eq. (1) for a clean bubble only below that region. Both of the
 # paper's data sets sit far above the crossover $N_{Sc}^\star$ (section 2), so in a
 # liquid the choice matters.
 #
@@ -1317,9 +1322,10 @@ print(f"the scan falls at {claims['transition_steps_decreasing']} of {LAMS.size 
 # than time, as `S2` does for a plug-flow reactor. A reacting solute makes the
 # problem nonlinear and needs `newton` per step.
 #
-# **Take the exponent diagnostic.** `d_ln_k_d_ln_D` tells which transport
-# mechanism a model is in: differentiate its output with respect to the
-# diffusivity and look at the number.
+# **Take the exponent diagnostic.** `d_ln_k_d_ln_D` differentiates the coefficient of this
+# page's layer with respect to the diffusivity at a fixed velocity profile; for another model take the
+# same difference at fixed flow. Near 1/2 the interface moves with the liquid, near 2/3 it is rigid, and above 2/3 a stagnant film or shell takes part. The number does not tell
+# what drives the flow: eq. (1) (gravity) and eq. (4) (turbulence) both have 2/3.
 #
 # **Related pages.** `A3.3` (Danckwerts surface renewal) solves the penetration
 # limit this page's mobile branch reduces to; the two are not independent

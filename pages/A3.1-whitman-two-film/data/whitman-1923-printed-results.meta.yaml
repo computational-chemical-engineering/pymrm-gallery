@@ -47,10 +47,14 @@ conditions:
     values, so the notebook's reproduction of 156, 412, 0.6, 224 and 24 is a
     prediction rather than a restatement.
   figure_axes: >
-    Reprint page 432, Figs 2 and 3. Only the printed AXIS TICK LABELS are stored:
+    Reprint page 432, Figs 2 and 3. The printed AXIS TICK LABELS are stored:
     Fig. 3's abscissa runs 180 to 460 g HCl/l and its ordinate, labelled "log
-    pressure of HCl, mm Hg", runs -1.0 to 2.8. No curve, marker or pixel position
-    from either figure is extracted, digitised or reproduced. Fig. 3 plots a
+    pressure of HCl, mm Hg", runs -1.0 to 2.8. From Fig. 3 two
+    readings of the drawn line are stored as well (role digitised_fig3), at the 180 and
+    460 g/l ticks of a 300 ppi render: a straight line fitted through the inked line,
+    read on the grid lines labelled -0.6 to 2.6 (66 px per 0.4), to about 0.03. The top
+    edge of the frame lies a full step of 0.4 above 2.6, so at 3.0 on that grid, although
+    the label there is 2.8; the right edge lies near 480 g/l. Fig. 3 plots a
     single straight dashed line together with data of Dolezalek (1898, crosses)
     and Bates & Kirschman (1919, circles); those authors' points are not
     transcribed.
@@ -61,7 +65,7 @@ conditions:
 
 acquisition:
   method: table
-  figure: "in-text worked example and prose, reprint pages 431-432; printed axis tick labels of Figs 2 and 3, reprint page 432"
+  figure: "in-text worked example and prose, reprint pages 431-432; printed axis tick labels of Figs 2 and 3 and two readings of the line of Fig. 3, reprint page 432"
   tool: "poppler pdftoppm -r 300 (the scan's native ppi), cropped per numeric and read visually"
   procedure: >
     Transcription of printed characters. The text layer of this PDF is an
@@ -90,10 +94,8 @@ validation:
     spanning 3.8 and it costs only 0.16 g/l in c2.
   axis_span: >
     The reconstructed log-linear relation, extrapolated to the printed abscissa
-    limits of Fig. 3, spans -0.83 to 2.81 in log10(p/mmHg) against the printed
-    ordinate limits of -1.0 and 2.8 - i.e. the reconstruction fills Whitman's
-    plot box, which is what a curve drawn to fill its axes must do. This uses
-    only printed tick labels; no pixel is measured.
+    limits of Fig. 3, spans -0.83 to 2.81 in log10(p/mmHg); the drawn line reads -0.76
+    and 2.78 there (digitised_fig3).
   negligible_backpressure: >
     Whitman's "negligible up to concentrations of approximately 250 g/l" puts
     the reconstructed back pressure at 250 g/l at 1.2 mmHg, i.e. 2.9 % of run 2's
@@ -104,7 +106,7 @@ columns:
   - {name: value, unit: "see unit column", description: "the number as printed"}
   - {name: unit, unit: "-", description: "unit of value, in Whitman's own units"}
   - {name: reprint_page, unit: "-", description: "page of the 1962 reprint on which it appears (429-433)"}
-  - {name: role, unit: "-", description: "derived_in_paper | read_from_fig3 | prediction | prose_claim | figure_axis"}
+  - {name: role, unit: "-", description: "derived_in_paper | read_from_fig3 | prediction | prose_claim | figure_axis | digitised_fig3"}
   - {name: note, unit: "-", description: "the surrounding statement, quoted where short"}
 
 redistribution_basis: >
@@ -113,7 +115,7 @@ redistribution_basis: >
   by a research organisation with lawful access is covered by Art. 15n
   Auteurswet (implementing DSM Directive (EU) 2019/790 Art. 3). No page image
   and no figure is reproduced. The four figure_axis rows are printed tick
-  labels, not digitised positions.
+  labels, not digitised positions; the two digitised_fig3 rows are readings of the drawn line.
 
 caveat: >
   TIER 6 for every row except rate_run2_predicted, whose comparison target is

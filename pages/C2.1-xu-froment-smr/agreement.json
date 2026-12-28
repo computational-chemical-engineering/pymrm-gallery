@@ -5,7 +5,7 @@
     "pymrm": "3.4.1",
     "numpy": "2.5.4",
     "scipy": "1.18.1",
-    "openblas_coretype": "default",
+    "openblas_coretype": "Haswell",
     "threads": "1"
   },
   "metrics": {
@@ -231,6 +231,18 @@
       "rtol": 0.05,
       "unit": "%"
     },
+    "mad_shift_factor2_KCO_KH2_max": {
+      "kind": "value",
+      "value": 0.0003134150126042263,
+      "rtol": 0.05,
+      "note": "largest change of the mean absolute deviation when K_CO or K_H2 is halved or doubled"
+    },
+    "mad_shift_factor2_others_min": {
+      "kind": "value",
+      "value": 0.0005474193959095026,
+      "rtol": 0.05,
+      "note": "smallest change for a halved or doubled k1, k2, k3, K_CH4 or K_H2O"
+    },
     "mad_activity_1p225": {
       "kind": "value",
       "value": 0.00628498053047186,
@@ -328,6 +340,78 @@
       "basis": "chosen",
       "note": "at 773 and 798 K the shift is under half the bias, so the argument fails"
     },
+    "K1_over_nist_min_pct": {
+      "kind": "value",
+      "value": 4.9801433121970495,
+      "rtol": 0.05,
+      "unit": "%"
+    },
+    "K1_over_nist_max_pct": {
+      "kind": "value",
+      "value": 5.331720475916035,
+      "rtol": 0.05,
+      "unit": "%"
+    },
+    "K2_over_nist_min_pct": {
+      "kind": "value",
+      "value": 1.9681027953684538,
+      "rtol": 0.05,
+      "unit": "%"
+    },
+    "K2_over_nist_max_pct": {
+      "kind": "value",
+      "value": 2.2415628333247506,
+      "rtol": 0.05,
+      "unit": "%"
+    },
+    "K1_below_nist_573K_pct": {
+      "kind": "value",
+      "value": 13.114006303015069,
+      "rtol": 0.05,
+      "unit": "%"
+    },
+    "K2_below_nist_573K_pct": {
+      "kind": "value",
+      "value": 6.879905128883368,
+      "rtol": 0.05,
+      "unit": "%"
+    },
+    "K1_over_nist_1000K_pct": {
+      "kind": "value",
+      "value": 1.5661647138191626,
+      "rtol": 0.05,
+      "unit": "%"
+    },
+    "mad_conversion_nist": {
+      "kind": "value",
+      "value": 0.00128635305971067,
+      "rtol": 0.05,
+      "note": "the law with K1, K2 from NIST data"
+    },
+    "bias_long_nist_773K": {
+      "kind": "value",
+      "value": 0.0023496851099323434,
+      "rtol": 0.05,
+      "note": "the law with K1, K2 from NIST data"
+    },
+    "bias_long_nist_798K": {
+      "kind": "value",
+      "value": 0.002625035846488516,
+      "rtol": 0.05,
+      "note": "the law with K1, K2 from NIST data"
+    },
+    "bias_long_nist_823K": {
+      "kind": "value",
+      "value": 0.0013017956233769927,
+      "rtol": 0.05,
+      "note": "the law with K1, K2 from NIST data"
+    },
+    "bias_long_nist_848K": {
+      "kind": "value",
+      "value": -0.0007760553678158172,
+      "rtol": 0.05,
+      "note": "the law with K1, K2 from NIST data"
+    },
     "tau90_crossings_in_bed": {
       "kind": "exact",
       "value": 6,
@@ -421,6 +505,33 @@
     ],
     "mad_rel_mean_pct": [
       "2.7"
+    ],
+    "mad_shift_factor2_KCO_KH2_max": [
+      "0.0003"
+    ],
+    "K1_over_nist_min_pct": [
+      "5"
+    ],
+    "K1_over_nist_max_pct": [
+      "5"
+    ],
+    "K2_over_nist_min_pct": [
+      "2"
+    ],
+    "K2_over_nist_max_pct": [
+      "2"
+    ],
+    "K1_below_nist_573K_pct": [
+      "13"
+    ],
+    "K2_below_nist_573K_pct": [
+      "7"
+    ],
+    "K1_over_nist_1000K_pct": [
+      "2"
+    ],
+    "mad_conversion_nist": [
+      "0.0013"
     ],
     "param_round_trip_rows_over_precision": [
       "5"
@@ -591,6 +702,12 @@
       "K1 intercept b1 30.114 -> 31.114 (XuFroment(eq=...))",
       "K2 intercept b2 -4.036 -> -3.036 (XuFroment(eq=...))"
     ],
+    "mad_shift_factor2_KCO_KH2_max": [
+      "K_CO x 10 instead of x 2 (kin.edited('K_CO', A=10 * A))"
+    ],
+    "mad_shift_factor2_others_min": [
+      "k2 x 1.2 instead of x 0.5 (kin.edited('k2', A=1.2 * A))"
+    ],
     "mad_activity_1p225": [
       "K1 intercept b1 30.114 -> 31.114 (XuFroment(eq=...))"
     ],
@@ -650,6 +767,42 @@
     ],
     "k_halfspan_ratio_cold_max": [
       "a 25 % shift in every K_i instead of 5 % (k_halfspan(k, shift=0.25))"
+    ],
+    "K1_over_nist_min_pct": [
+      "both intercepts one higher (XuFroment(eq=...))"
+    ],
+    "K1_over_nist_max_pct": [
+      "both intercepts one higher (XuFroment(eq=...))"
+    ],
+    "K2_over_nist_min_pct": [
+      "both intercepts one higher (XuFroment(eq=...))"
+    ],
+    "K2_over_nist_max_pct": [
+      "both intercepts one higher (XuFroment(eq=...))"
+    ],
+    "K1_below_nist_573K_pct": [
+      "both intercepts one higher (XuFroment(eq=...))"
+    ],
+    "K2_below_nist_573K_pct": [
+      "both intercepts one higher (XuFroment(eq=...))"
+    ],
+    "K1_over_nist_1000K_pct": [
+      "both intercepts one higher (XuFroment(eq=...))"
+    ],
+    "mad_conversion_nist": [
+      "NIST F of CH4 -76.84376 -> -78.64376"
+    ],
+    "bias_long_nist_773K": [
+      "NIST F of CH4 -76.84376 -> -78.64376"
+    ],
+    "bias_long_nist_798K": [
+      "NIST F of CH4 -76.84376 -> -78.64376"
+    ],
+    "bias_long_nist_823K": [
+      "NIST F of CH4 -76.84376 -> -78.64376"
+    ],
+    "bias_long_nist_848K": [
+      "NIST F of CH4 -76.84376 -> -78.64376"
     ],
     "beta90_fv_vs_radau_max": [
       "a tenth of the cells (n_tau = 100), crossings root-found on the finite-volume profile"

@@ -1,12 +1,15 @@
 # C2.1: Steam methane reforming, the Xu-Froment intrinsic kinetics
 
-Many steam-reformer models use the three rate equations of Xu and Froment (1989).
-This page rebuilds them from the printed tables and solves them for the isothermal
+Many steam-reformer models use the three rate equations of Xu and Froment (1989),
+which this page rebuilds from the printed tables and solves for the isothermal
 laboratory bed. **With nothing fitted here, they reproduce the paper's 61 <!-- claim: n_measurements --> plotted
-measurements of conversion at 773 to 848 K, 10 bar and H₂O/CH₄ = 3 to 0.0017 <!-- claim: mad_conversion --> on average, 2.7 <!-- claim: mad_rel_mean_pct --> % of
-the mean measured conversion.** These runs are among those the constants were estimated
-from, so the agreement tests the transcription and the solution, not the law beyond its
-data. The equilibrium constants are not printed in the paper and come from a correlation.
+measurements of conversion at 773 to 848 K, 10 bar, H₂O/CH₄ = 3 and H₂/CH₄ = 1.25 to
+0.0017 <!-- claim: mad_conversion --> on average, 2.7 <!-- claim: mad_rel_mean_pct --> % of the mean measured conversion.** These runs are among those
+the constants were estimated from, so the agreement tests the solution and would show a
+gross misreading of most constants; it does not test the law beyond its data. It hardly sees
+the adsorption constants of H₂ and CO: a factor of two in either changes the 0.0017 by about
+0.0003 <!-- claim: mad_shift_factor2_KCO_KH2_max --> or less. The equilibrium constants are not printed in the paper and come from a
+correlation.
 
 - **Structures:** `S1` (0D/1D reaction network), `S2` (plug flow with reaction)
 - **Reference:** Xu & Froment (1989), AIChE J 35(1) 88-96, doi:10.1002/aic.690350109
@@ -42,6 +45,13 @@ cause is not established. At 773 and 798 K the same shift moves them by only
 0.0028 <!-- claim: bias_long_773K --> and 0.0039 <!-- claim: bias_long_798K -->,
 so there a 5 % error is not enough.
 
+Against equilibrium constants from NIST data the correlation is
+5.0 <!-- claim: K1_over_nist_min_pct --> to 5.3 <!-- claim: K1_over_nist_max_pct --> % high in K1 and
+2.0 <!-- claim: K2_over_nist_min_pct --> to 2.2 <!-- claim: K2_over_nist_max_pct --> % high in K2 at 773 to 848 K. With the
+NIST constants the mean deviation is 0.0013 <!-- claim: mad_conversion_nist -->, and the bias at long space
+time is 0.0023 <!-- claim: bias_long_nist_773K -->, 0.0026 <!-- claim: bias_long_nist_798K -->,
+0.0013 <!-- claim: bias_long_nist_823K --> and -0.0008 <!-- claim: bias_long_nist_848K --> at 773, 798, 823 and 848 K.
+
 The computed approach to equilibrium of the water-gas shift, V(II), is a value of the
 law. At 798 to 848 K the measured conversions give a V(II) with median
 1.01 <!-- claim: v2_measured_median -->, the law
@@ -56,10 +66,11 @@ independent Radau integration of the same ODEs to
 
 ## Data
 
-Two datasets, both with provenance sidecars.
+Two datasets of this page, both with provenance sidecars, and the NIST Shomate coefficients of
+page `D3.8` (`nist-webbook-shomate.csv`).
 
 `xu-froment-1989-parameters.csv`: Tables 5 and 6. **The PDF text layer mangles
-every exponent** (`8.664 lo-'` for 8.664e-7), so these were read from a 600 dpi
+most exponents** (`8.664 lo-'` for 8.664e-7), so these were read from a 600 dpi
 render of journal page 94 and none was repaired by inference. The page reads the
 CSV a second time as text, so the round trip scores every entry against the
 precision it was printed with.
@@ -109,7 +120,7 @@ against the paper's own Table 7 reaction enthalpies (worst
 1.93 <!-- claim: equilibrium_vs_table7_worst_pct --> %). **That check compares
 slopes only.** A +1 slip in either intercept multiplies that K by e at every
 temperature and leaves it unchanged. What catches it is the comparison against
-the 61 measurements, where both slips fail every deviation claim.
+the 61 measurements, where both slips fail every deviation claim, and the comparison with NIST data.
 
 ## Rebuilding the page
 
@@ -179,3 +190,16 @@ and carbon-closure checks, exiting non-zero if any of them fails.
   temperature dependence. It multiplies K_CH4 and K_H2O by a constant factor.
 - 2026-12-23: the parameter sidecar said that the factor 2.246 comes from extrapolating
   Figure 1. The paper finds it by least squares on experiments with fresh catalyst (p. 94).
+- 2026-12-27: the opening said "so the agreement tests the transcription and the solution".
+  It hardly tests two of the transcribed constants: K_H2 or K_CO wrong by a factor of two changes
+  the mean deviation by about 0.0003 <!-- claim: mad_shift_factor2_KCO_KH2_max --> or less. It also gave the
+  conditions of the runs without the hydrogen in the feed, H₂/CH₄ = 1.25.
+- 2026-12-27: said "The equilibrium constants are the least tested ingredient" and compared
+  their values with no independent source. The comparison with NIST data is now on the page (see Agreement).
+- 2026-12-27: the advice for an industrial tube named temperature and pressure only. It
+  left out the pellets: the effectiveness factors calculated in Part II are about 0.02.
+- 2026-12-27: the advice for a non-isothermal tube left out that the class computes the rate and
+  adsorption constants once, at the constructor's temperature; for the pellet it pointed to
+  `D1.4`, whose effectiveness factor holds for one first-order reaction.
+- 2026-12-27: listed a related page `C2.6`, which does not exist, and said that the text layer
+  "mangles every exponent"; a few, such as that of K_CO, are right.

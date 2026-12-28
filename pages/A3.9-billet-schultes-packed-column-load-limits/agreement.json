@@ -480,6 +480,21 @@
       "value": 0.16320410556354847,
       "rtol": 0.001
     },
+    "c18_at80_a": {
+      "kind": "value",
+      "value": 0.06565119512800921,
+      "rtol": 0.001
+    },
+    "c18_at80_b": {
+      "kind": "value",
+      "value": 0.22634115206976646,
+      "rtol": 0.001
+    },
+    "c18_at80_c": {
+      "kind": "value",
+      "value": 0.11649916577599706,
+      "rtol": 0.001
+    },
     "ex_ubar": {
       "kind": "value",
       "value": 0.04573449370973596,
@@ -519,6 +534,12 @@
     ],
     "c15_window_b": [
       "1.89"
+    ],
+    "c18_at80_a": [
+      "7 %"
+    ],
+    "c18_at80_b": [
+      "23 %"
     ]
   },
   "breaks": {
@@ -860,6 +881,23 @@
       "drawn curves replaced by curves computed as printed"
     ],
     "c18_dev": [
+      "exponent 6 for 13 in Eqs. 12 and 14",
+      "loading and flooding velocities at the liquid load of the point in place of its flow ratio",
+      "reading: bracket of Eq. 16 on beta_L itself",
+      "coefficient 6 for 10.5 in Eq. 15"
+    ],
+    "c18_at80_a": [
+      "exponent 6 for 13 in Eqs. 12 and 14",
+      "reading: bracket of Eq. 16 on beta_L itself",
+      "coefficient 6 for 10.5 in Eq. 15"
+    ],
+    "c18_at80_b": [
+      "exponent 6 for 13 in Eqs. 12 and 14",
+      "loading and flooding velocities at the liquid load of the point in place of its flow ratio",
+      "reading: bracket of Eq. 16 on beta_L itself",
+      "coefficient 6 for 10.5 in Eq. 15"
+    ],
+    "c18_at80_c": [
       "exponent 6 for 13 in Eqs. 12 and 14",
       "loading and flooding velocities at the liquid load of the point in place of its flow ratio",
       "reading: bracket of Eq. 16 on beta_L itself",

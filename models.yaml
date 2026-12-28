@@ -1292,8 +1292,8 @@ models:
       argon in air follows the 55 points read from their figure to 11.75 % on average
       for beads of 0.0377 to 0.60 cm; for finer particles it holds only at very low
       Reynolds number, and another laboratory's curve for air gives a dispersion
-      coefficient 2 to 3 times larger at Re of 1 to 4. The
-      pulse experiment is simulated in pymrm and inverted with the paper's two-point
+      coefficient 2 to 3 times larger at Re of 1 to 4, while Gunn and Pryce's points
+      for argon lie much nearer. The pulse experiment is simulated in pymrm and inverted with the paper's two-point
       moment method, which shows how much of a fitted dispersion coefficient can be
       the grid.
     section: A
@@ -1345,12 +1345,10 @@ models:
       the 55 measured points do - and the recovery of beta = 8.98 against the
       printed 9.7 from a fresh reading of the figure, quoted with its own
       bootstrap interval and with no claim of a difference. Gunn's 1993 note
-      replots these data and is catalogued as A2.6; it is deliberately not merged
-      here, because it prints its Eq. (42) but not the p(Re) function that makes it
-      evaluable, which lives in Gunn 1969 (Trans. IChemE 47 351) and Gunn 1987
-      (Chem. Eng. Sci. 42 363). Gunn's "maximum at Re about 4" is for his Fig. 1's
-      combined gas-phase set, not for E&R's points alone. The figure review is
-      pending and non-blocking.
+      replots these data; his model, with p(Re) from Gunn 1987 (Chem. Eng. Sci. 42
+      363), is on page A2.6, which evaluates it on these points. Gunn's "maximum at Re
+      about 4" is for his Fig. 1's combined gas-phase set, not for E&R's points alone.
+      The figure review is pending and non-blocking.
 
   - id: A2.6
     slug: gunn-dispersion-correlations
@@ -2678,8 +2676,8 @@ models:
     title: "Billet and Schultes (1999): packed-column load limits as one film balance"
     description: >
       Loading, flooding, holdup, pressure drop and mass transfer of dumped and arranged packings from closed
-      equations and six packing-specific constant columns in Table 2. A film balance solved with pymrm returns the loading and
-      flooding equations: the flooding velocity and holdup follow from the film's turning point, the flooding condition of
+      equations and six packing-specific constant columns in Table 2. A film balance solved with pymrm, with a gas resistance that
+      does not depend on the holdup, returns the loading and flooding equations: the flooding velocity and holdup follow from the film's turning point, the flooding condition of
       the authors' 1995 paper, while the zero-gradient condition of the 1999 paper gives the velocity only if the gas
       pressure gradient also acts on the film. The film and its conditions are in the authors' 1993 and 1995 papers; the page
       solves the film, tests the condition of the 1999 paper and scores the method on the paper's own figures.
@@ -4798,13 +4796,13 @@ models:
     note: >
       Two datasets. The kinetic parameters are tier 2 (Tables 5 and 6) but had
       to be read from a 600 dpi page render because the scan's text layer
-      mangles every exponent; the validation measurements are tier 4, the
+      mangles most exponents; the validation measurements are tier 4, the
       experimental markers of Figures 2 and 3. The equilibrium constants are in
       neither - the paper does not tabulate them - so they come from a cited
       correlation whose van 't Hoff slopes are checked against the paper's own
       Table 7.
     page: pages/C2.1-xu-froment-smr/
-    related: [C2.2, C2.6, D3.1, B1.1, D1.4, C2.19, I1.22]
+    related: [C2.2, D3.1, B1.1, D1.4, C2.19, I1.22, D3.8]
 
   - id: C2.2
     slug: numaguchi-kikuchi-smr-effectiveness
@@ -6671,8 +6669,9 @@ models:
     slug: pugsley-berruti-core-annulus-riser
     title: "Pugsley–Berruti core–annulus riser model: the printed annulus velocity is met with the core-area flux average"
     description: >
-      Pugsley and Berruti predict a circulating fluidized bed riser from its inputs alone: a fully developed core-annulus
-      zone above an acceleration zone whose length is found by a search using an end-velocity tolerance. At the one case
+      Pugsley and Berruti's model is meant to predict a circulating fluidized bed riser from its operating conditions,
+      geometry and material properties: a fully developed core-annulus zone above an acceleration zone whose length is
+      found by a search using an end-velocity tolerance. The page takes the core radius as printed. At the one case
       whose annulus velocity the text prints, the tested readings reproduce the annulus particle velocity of "0.33 m/s"
       only when the core flux entering the annulus balance is averaged over the core area, as the text describes. On the
       mass-consistent riser-area basis the annulus moves at most 0.075 <!-- claim: c1a_max --> m/s over the rounding
@@ -6680,7 +6679,8 @@ models:
       solved as a free-length problem depends on the unprinted tolerance of the search: at a thousandth of a metre per
       second it is 87 <!-- claim: frac_literal_0.001 --> % (core-area basis) or 72 <!-- claim: frac_consistent_0.001 --> % (riser-area basis) of
       the length at exact continuity. The 1989 model at the same condition puts a thinner annulus carrying more downflow, and the
-      gas-tracer correlation the paper quotes places the core boundary well inside the printed radii.
+      gas-tracer correlation the paper quotes places the core boundary well inside the printed radii; the paper
+      itself says that this correlation underpredicts the radius of zero net particle velocity.
     section: E
     status: published
     page: pages/E2.7-pugsley-berruti-core-annulus-riser/

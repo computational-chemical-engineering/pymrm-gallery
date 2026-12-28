@@ -71,6 +71,11 @@ paper, which was not available: the page is built from the 2009 paper only.
 - The Schmidt number and the viscosity are assumptions, not the paper's.
 - Not covered: the six-component model, surface steps, sweep gas, counter-current permeate.
 
+## Corrections
+
+- 2026-12-27: the notebook listed the film relations under "Not pymrm" with "scipy root finding". Their roots
+  are found by `pymrm.checks.find_roots`.
+
 ## Contents
 
 | file | what it is |

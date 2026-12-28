@@ -9,11 +9,13 @@ deviation of 11.75 % <!-- claim: eq18_vs_fig9_mean_abs_dev -->, for beads of
 another laboratory's curve for air, drawn in the same paper, means a dispersion
 coefficient 2.1 <!-- claim: eq18_over_sinclair_potter_re35 --> to 3.3 <!-- claim: eq18_over_sinclair_potter_low_end -->
 times larger at Reynolds numbers
-of 3.5 to 1.1. For finer particles the formula holds only at very low Reynolds
+of 3.5 to 1.1, while Gunn and Pryce's points for argon, measured like that
+curve by frequency response, lie much nearer the formula there (Gunn 1993, Figure 1). For finer particles the formula holds only at very low Reynolds
 number; above that the measured coefficient is up to 4.0 <!-- claim: fig8_max_over_eq17 -->
 times larger. A simulation of the experiment can
-go wrong just as quietly: a first-order upwind scheme with implicit Euler on 400
-cells returns 4.5 <!-- claim: upwind_n400_over_true --> times the true coefficient
+go wrong just as quietly: for their run with 0.3 cm beads at a Reynolds number of
+24.6, a first-order upwind scheme with implicit Euler, on cells of 0.6 cm and with
+half a cell per time step, returns 4.5 <!-- claim: upwind_n400_over_true --> times the true coefficient
 from curves that look smooth.**
 
 `A2.1` takes the axial-dispersion reactor as given. `A2.3` derives a dispersion
@@ -70,7 +72,10 @@ digitises. What *is* independent:
 - the **location of the maximum**: Pe = 3.186 <!-- claim: eq18_pe_max --> at
   Re = 3.195 <!-- claim: eq18_re_at_pe_max -->, against the paper's own bound
   ("greater than 3"). Gunn (1993) puts a maximum at Re ≈ 4, but for his Figure 1's
-  *combined* gas-phase set, not for E&R's alone.
+  *combined* gas-phase set, not for E&R's alone. The second set in it, Gunn and
+  Pryce's, was measured by an independent method (frequency response) and also
+  rises above Pe = 2; Sinclair and Potter's curve, by the same method, shows no
+  maximum.
 
 ## What the page adds
 
@@ -138,8 +143,7 @@ the production route.
   by glyph, one row moved off a bare stretch of the dashed curve, one missed
   marker added, three glyphs still fused and listed in the sidecar with the
   measured effect of including the most nearly resolvable of them. The figure
-  review is **pending and non-blocking**; the overlay is
-  `queue_cases/A2.5/review/fig9-overlay.png` (git-ignored).
+  review is **pending and non-blocking**.
 - The solver diagnostics are complementary but **not jointly sufficient**:
   reading the voidage off the adjacent row of Table 1 moves `u` by 6.1 % <!-- claim: parameter_chain_u_shift -->
   and `D_L` by 6.9 % <!-- claim: parameter_chain_D_L_shift_unseen -->
@@ -162,12 +166,27 @@ jupyter nbconvert --to notebook --execute --inplace index.ipynb
 GALLERY_OFFLINE=1 python -m pytest -q test_model.py
 ```
 
-No PDF needed: the six datasets are committed CSVs. `review/extract-fig9.py`
-regenerates the Figure 9 dataset from a 600 dpi render of the page, which the
-repository deliberately does not carry.
+No PDF needed: the six datasets are committed CSVs. The script that read Figure 9
+from a render of the page is not in the repository.
 
 ## Corrections
 
+- 2026-12-27: the reuse section called `simulate_experiment` "a complete virtual tracer
+  experiment" without saying that its default time step was implicit Euler, which adds
+  `u²Δt/2` to the coefficient it returns. The default is now Crank-Nicolson, and the
+  condition on `D_L/u` is stated.
+- 2026-12-27: offered Gunn's maximum as "another reader of the same figure put the
+  maximum here" and denied that it is "an independent determination". His Figure 1 is his own plot, and he presents
+  the two sets in it as two independent methods, frequency response and pulse
+  response (p. 335).
+- 2026-12-27: the docstring of `simulate_experiment` presented one pulse with two
+  detectors as the experiment of the authors. Edwards and Richardson had one detector at the outlet and
+  used two lengths of bed (p. 110).
+- 2026-12-27: called page J1.5 "the same operator with adsorption". It solves one
+  sphere, without convection; J1.10 has the column.
+- 2026-12-27: stated that for an adsorbent "the fraction of the stagnant zone must
+  carry the capacity of the solid" in `TwoZoneBed`. Its constructor does not allow
+  that; the argument `capacity2` now does.
 - 2026-12-22: stated "Not answerable from the paper" of whether a discrepancy like that of its
   two-zone bed would have been visible to the authors, and that the page "reproduces the sign and the order of magnitude" of
   it. Figure 15 prints it: a lag of 0.21 <!-- claim: fig15_lag_over_width --> of the

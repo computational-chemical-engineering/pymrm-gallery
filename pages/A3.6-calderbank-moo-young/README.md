@@ -22,8 +22,8 @@ doi:[10.1016/0009-2509(61)87005-X](https://doi.org/10.1016/0009-2509(61)87005-X)
 ## What the page shows
 
 Two correlations for the continuous-phase mass-transfer coefficient in a
-dispersion whose particles move freely under gravity, differing only in the
-Schmidt exponent: `2/3` for rigid interfaces (hindered flow, Froessling) and `1/2`
+dispersion whose particles move freely under gravity, differing in the
+Schmidt exponent and in the constant (`0.31` and `0.42`). The exponent is `2/3` for rigid interfaces (hindered flow, Froessling) and `1/2`
 for mobile ones (unhindered flow, Higbie). The page
 
 1. **reproduces the paper's own two theoretical derivations** of eq. (1)'s
@@ -73,7 +73,8 @@ controls it, the exponent falls at every step of the scan from 2/3 to 1/2, it is
 halfway at `Λ` = 0.2721 <!-- claim: lambda_half --> and within `10 %` of the mobile end
 by `Λ` = 1.507 <!-- claim: lambda_within_10pct_mobile -->. The paper's two
 correlations are the two ends of one curve. The paper's algebra, which carries the
-rest of the page, is NumPy and sympy and owes pymrm nothing.
+rest of the page, is NumPy and sympy; from pymrm it uses only `pymrm.checks.find_roots`, for
+the crossing of eq. (9) with Chilton-Colburn.
 
 ## What this page does NOT do
 
@@ -96,6 +97,13 @@ rest of the page, is NumPy and sympy and owes pymrm nothing.
 
 ## Corrections
 
+- 2026-12-27: said that eqs. (1) and (2) differ "only in the" Schmidt exponent. Their constants differ too.
+- 2026-12-27: advised eq. (2) for clean large bubbles in a shallow pool without the paper's third condition, a
+  gas rate that is not high (pp. 46 and 47), and eq. (1) for every bubble below about 2½ mm, although `k_L` rises between
+  about 0.5 to 0.9 mm and 2½ mm (Fig. 3); and said that the exponent "tells which transport mechanism a model is in"; eqs. (1)
+  and (4) share 2/3 with different mechanisms.
+- 2026-12-27: said that the algebra "owes pymrm nothing" (one crossing uses `find_roots`), and that everything
+  attributed to the cited authors is printed in the paper (Froessling's 0.552 and Allen's 10 are not).
 - 2026-11-09: said Fallat's measured j-factor was compared "over three decades".
   The comparison runs from `N_Re = 100` to `10,000`, two decades; over that range
   eq. (7) is within 4.6 % <!-- claim: fallat_dev_printed_eq7 --> of Fallat, the

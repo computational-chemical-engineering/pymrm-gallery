@@ -2251,3 +2251,11 @@
   metric: pf_A_from_printed_cell
   date: 2026-12-27
   reason: "break row relabelled only: the printed Method-1 N_A of Example VI is now read as -0.194 instead of -0.104, so the row 'read as -0.1144' is now 'read as -0.2134'; it still fails the claim"
+- page: A3.1
+  metric: fig3_axis_top_dev_log10
+  date: 2026-12-27
+  reason: "claim withdrawn: the frame of Fig. 3 does not end at 460 g/l and 2.8, so this corner is none; fig3_line_gap_460 and fig3_line_gap_180 compare with the drawn line instead"
+- page: A3.1
+  metric: fig3_axis_bottom_identity
+  date: 2026-12-27
+  reason: "claim withdrawn: the frame of Fig. 3 does not end at 460 g/l and 2.8, so this corner is none; fig3_line_gap_460 and fig3_line_gap_180 compare with the drawn line instead"

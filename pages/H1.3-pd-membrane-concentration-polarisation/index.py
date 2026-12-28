@@ -956,8 +956,9 @@ print(f"\n{len(by_row)} rows; {len(_caught)} of {len(claims.metrics)} claims are
 # `pymrm.newton` solve per BDF2 step, `NumJac((1, 1))` for the Sieverts flux, and wall
 # values and gradients by `compute_boundary_values`. `pymrm.checks.find_roots` gives every
 # threshold and crossing (exactly one root each) and `pymrm.checks.observed_orders` every
-# order and extrapolated value. Not pymrm: the film relations and the 1-D module (scipy
-# root finding and DOP853), the Fig. 9 and Fig. 10 arithmetic.
+# order and extrapolated value. The film roots and
+# the pressure in the Fig. 10 arithmetic go through `find_roots` as well. The rest of the film relations, the 1-D module
+# (scipy's DOP853) and the Fig. 9 arithmetic are not pymrm.
 #
 # ### The finding
 #

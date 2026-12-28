@@ -897,3 +897,13 @@ rows and lists any that pymrm already cites as `(gl N)` while they are still ope
 | 870 | 2026-12-27 | `A3.3` | When an opening is changed to compare other things (gases in place of film and renewal), check every condition in the sentences after it again. |
 | 871 | 2026-12-27 | `C2.19` | After an inserted sentence, check what every "it" and "with it" now points to: the edit moved a number to the wrong gas constant. |
 | 872 | 2026-12-27 | `H1.8` | "One of these points" is a count: read the whole discussion of the source for the others. |
+| 873 | 2026-12-27 | `A3.9` | "Up to X %" that holds at the digitised points only is no statement about the range itself: compute the extreme over the range (16.3 % against 23 %). |
+| 874 | 2026-12-27 | `A3.9` | A list of what a user must change for another model is code: make exactly those changes and run it, before it is printed. |
+| 875 | 2026-12-27 | `F1.5` | A ratio in brackets belongs to the nearest noun: ratios of the pressure were read as ratios of the holdup. |
+| 876 | 2026-12-27 | `F1.5` | A prediction interval and a factor need the condition under which they were computed (the column, the spread that was assumed). |
+| 877 | 2026-12-27 | `C2.1` | A new check on a page makes old sentences false ("the only check that sees ..."): search for "only" after adding one. |
+| 878 | 2026-12-27 | `C2.1` | A fact that removes a residual is not its cause until the paper or a second route says so. |
+| 879 | 2026-12-27 | `A2.5` | A default argument is part of the advice: call the recommended function as the text says, without the arguments that the page itself always passes. |
+| 880 | 2026-12-27 | `A2.5` | When an opening names the measurement that disagrees, look in the same sources for the one that agrees. |
+| 881 | 2026-12-27 | `E2.7` | A check offered to the reader ("make sure that x lies below y") is tried on random states: count what passes and what still fails afterwards. |
+| 882 | 2026-12-27 | `E2.7` | An input that the source computes and the page takes as printed belongs in the first sentence of the message. |
