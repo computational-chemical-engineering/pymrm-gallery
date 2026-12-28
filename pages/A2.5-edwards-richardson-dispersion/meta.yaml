@@ -89,7 +89,7 @@ caveats: >
   The 11.75 % is a goodness of fit, not a prediction, and the scatter of one
   laboratory: in the paper's Figure 10 the curve of Sinclair and Potter, also for
   air, gives a Peclet number a factor 2.1 to 3.3 below Eq. (18) at Re of 3.5 to 1.1, so a larger D_L, and has no
-  maximum, while Gunn and Pryce's points for argon (Gunn 1993, Figure 1) lie near Eq. (18) there. The correlation holds for beads of 0.0377 to 0.60 cm; for the finer
+  maximum, while Gunn and Pryce's points for argon (Gunn 1993, Figure 1), by the same method, lie much nearer. The correlation holds for beads of 0.0377 to 0.60 cm; for the finer
   particles of Figure 8 it holds only at very low Re, and above that the measured D_L is up to 4.0 times larger. The page tests no
   particle-size dependence: Figure 9's five marker shapes were deliberately not
   extracted, because Eq. (18) contains no particle-size term. Only one gas pair

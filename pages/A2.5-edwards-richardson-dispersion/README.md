@@ -9,8 +9,8 @@ deviation of 11.75 % <!-- claim: eq18_vs_fig9_mean_abs_dev -->, for beads of
 another laboratory's curve for air, drawn in the same paper, means a dispersion
 coefficient 2.1 <!-- claim: eq18_over_sinclair_potter_re35 --> to 3.3 <!-- claim: eq18_over_sinclair_potter_low_end -->
 times larger at Reynolds numbers
-of 3.5 to 1.1, while Gunn and Pryce's points for argon, measured by another method,
-lie near the formula there (Gunn 1993, Figure 1). For finer particles the formula holds only at very low Reynolds
+of 3.5 to 1.1, while Gunn and Pryce's points for argon, measured like that
+curve by frequency response, lie much nearer the formula there (Gunn 1993, Figure 1). For finer particles the formula holds only at very low Reynolds
 number; above that the measured coefficient is up to 4.0 <!-- claim: fig8_max_over_eq17 -->
 times larger. A simulation of the experiment can
 go wrong just as quietly: for their run with 0.3 cm beads at a Reynolds number of
@@ -74,7 +74,8 @@ digitises. What *is* independent:
   ("greater than 3"). Gunn (1993) puts a maximum at Re ≈ 4, but for his Figure 1's
   *combined* gas-phase set, not for E&R's alone. The second set in it, Gunn and
   Pryce's, was measured by an independent method (frequency response) and also
-  rises above Pe = 2.
+  rises above Pe = 2; Sinclair and Potter's curve, by the same method, shows no
+  maximum.
 
 ## What the page adds
 
@@ -142,8 +143,7 @@ the production route.
   by glyph, one row moved off a bare stretch of the dashed curve, one missed
   marker added, three glyphs still fused and listed in the sidecar with the
   measured effect of including the most nearly resolvable of them. The figure
-  review is **pending and non-blocking**; the overlay is
-  `queue_cases/A2.5/review/fig9-overlay.png` (git-ignored).
+  review is **pending and non-blocking**.
 - The solver diagnostics are complementary but **not jointly sufficient**:
   reading the voidage off the adjacent row of Table 1 moves `u` by 6.1 % <!-- claim: parameter_chain_u_shift -->
   and `D_L` by 6.9 % <!-- claim: parameter_chain_D_L_shift_unseen -->
@@ -186,7 +186,7 @@ from a render of the page is not in the repository.
   sphere, without convection; J1.10 has the column.
 - 2026-12-27: stated that for an adsorbent "the fraction of the stagnant zone must
   carry the capacity of the solid" in `TwoZoneBed`. Its constructor does not allow
-  that; the capacity goes into the accumulation matrix `M`.
+  that; the argument `capacity2` now does.
 - 2026-12-22: stated "Not answerable from the paper" of whether a discrepancy like that of its
   two-zone bed would have been visible to the authors, and that the page "reproduces the sign and the order of magnitude" of
   it. Figure 15 prints it: a lag of 0.21 <!-- claim: fig15_lag_over_width --> of the

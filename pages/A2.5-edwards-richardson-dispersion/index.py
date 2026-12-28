@@ -17,7 +17,7 @@
 # %% [markdown]
 # ---
 # title: "Where the axial dispersion coefficient comes from: Edwards & Richardson's packed bed"
-# description: "Gas spreads along a packed bed by molecular diffusion at low Reynolds number and by mixing in the pores at high. Edwards and Richardson's correlation for argon in air follows the 55 points read from their figure to 11.75 % on average for beads of 0.0377 to 0.60 cm; for finer particles it holds only at very low Reynolds number, and another laboratory's curve for air gives a dispersion coefficient 2 to 3 times larger at Re of 1 to 4, while Gunn and Pryce's points for argon lie near it there. The pulse experiment is simulated in pymrm and inverted with the paper's two-point moment method."
+# description: "Gas spreads along a packed bed by molecular diffusion at low Reynolds number and by mixing in the pores at high. Edwards and Richardson's correlation for argon in air follows the 55 points read from their figure to 11.75 % on average for beads of 0.0377 to 0.60 cm; for finer particles it holds only at very low Reynolds number, and another laboratory's curve for air gives a dispersion coefficient 2 to 3 times larger at Re of 1 to 4, while Gunn and Pryce's points for argon lie much nearer. The pulse experiment is simulated in pymrm and inverted with the paper's two-point moment method."
 # categories: [sec:A, struct:S4, tier:T1, data:tier2, phase:gas]
 # date: 2026-08-02
 # ---
@@ -34,9 +34,9 @@
 # of "0.0377-0.60 cm". That is the scatter of one laboratory about its own fit:
 # another laboratory's curve for air, drawn in the same paper, means a dispersion
 # coefficient 2.1 to 3.3 times larger at Reynolds numbers of 3.5 to 1.1, while Gunn
-# and Pryce's points for argon, measured by another method, lie near the formula
-# there (Gunn 1993, Figure 1). For finer particles the formula holds only at very
-# low Reynolds number; above that the measured coefficient is up to 4.0 times
+# and Pryce's points for argon, measured like that curve by frequency response, lie
+# much nearer the formula there (Gunn 1993, Figure 1). For finer particles the
+# formula holds only at very low Reynolds number; above that the measured coefficient is up to 4.0 times
 # larger. A simulation of the experiment can go wrong just as quietly: for their
 # run with 0.3 cm beads at a Reynolds number of 24.6, a first-order upwind scheme
 # with implicit Euler, on cells of 0.6 cm and with half a cell per time step,
@@ -2284,10 +2284,10 @@ print("rows that do not fail their claim: " + (", ".join(f"{n} -> {m}" for n, m 
 #   assumes it. The paper's evidence for the assumption is its Figure 13
 #   comparison, whose response curves are not tabulated and are not reproduced.
 # - **It does not compare E&R with other gas data, and the paper does.** In its
-#   Figure 10 the curve of Sinclair and Potter, also for air through ballotini,
-#   lies well below Eq. (18) at the Reynolds numbers of the maximum, and it shows
+#   Figure 10 the curve of Sinclair and Potter, for air through ballotini by
+#   frequency response, lies well below Eq. (18) at the Reynolds numbers of the maximum, and it shows
 #   no maximum itself (the cell below prints the values). Gunn (1993, Figure 1)
-#   draws Gunn and Pryce's points for argon, measured by frequency response: read by
+#   draws Gunn and Pryce's points for argon, also by frequency response: read by
 #   eye, they lie near E&R's there. The mean deviation of the
 #   correlation is the scatter of one laboratory's data about its own fit.
 # - **It does not test the Reynolds-number definition.** Only one gas pair was
@@ -2381,8 +2381,10 @@ at $\mathrm{{Re}}$ = 1.1, and the line is used here.
 # `invert_two_point` in `model.py` is a virtual tracer experiment: give it a
 # velocity and a dispersion coefficient and it returns what a two-detector rig
 # would report. Its default time step is Crank-Nicolson; with `theta=1.0` (implicit
-# Euler) it adds $u^2\Delta t/2$ to the coefficient. The pulse starts 30 cm from the
-# inlet, so $D_L/u$ must stay small against that length: a few centimetres at most.
+# Euler) it adds $u^2\Delta t/2$ to the coefficient. The simulated bed ends 80 cm
+# behind the second detector and the record has a fixed length, so with the default
+# settings $D_L/u$ must be a few centimetres at most. For more, raise `l_tail`
+# (with `n`) and `t_end_mult`.
 # For another `S4` model (a reactor with reaction, an adsorbing bed, a membrane
 # module), inject a pulse, record its concentration at two positions until both
 # records are back at zero, and pass the two records to `invert_two_point`:
@@ -2390,18 +2392,19 @@ at $\mathrm{{Re}}$ = 1.1, and the line is used here.
 # "what apparent $D_L$ would a residence-time experiment assign to this?" The
 # apparent $D_L$ goes with the apparent velocity that the same call returns. With
 # linear equilibrium adsorption both are divided by the retardation factor, so a
-# model that contains the adsorption itself needs this $D_L$ times that factor.
+# model that contains the adsorption itself needs this $D_L$ times that factor. If
+# that model also has a finite exchange rate, the product counts the exchange twice.
 #
 # **`TwoZoneBed` generalises immediately.** Two mobile zones with lateral exchange
 # is also the structure of a mobile/stagnant adsorbent bed, of the bubble and
 # emulsion phases of a fluidised bed
 # ([`E2.1`](../E2.1-kunii-levenspiel-bubbling-bed/)), and of a trickle bed's
 # wetted and dry regions. The exchange coefficient, the velocity split and the
-# volume fractions change. The constructor sets the second fraction to `1 - th1`
-# and gives both zones the same `D0`. For an adsorbent, put the capacity of the
-# solid, per unit bed volume, as the second entry of the accumulation matrix `M`
-# before the first step, and give the stagnant zone a zero entry in `d_face`:
-# both are needed for the right apparent dispersion coefficient.
+# volume fractions change. For an adsorbent take `th1` as the bed voidage and
+# `u2=0`, and pass `capacity2`, the capacity of the solid per unit bed volume, and
+# `D2=0`: without them zone 2 holds `1 - th1` and has the dispersion coefficient of
+# zone 1. Step such a bed in your own loop and record zone 1 until the pulse has
+# passed, because `simulate_two_zone` stops too early for a retained pulse.
 # The exchange stays one `construct_coefficient_matrix` call with a
 # $2\times2$ block and the shapes `((n, 2, 1), (n, 1, 2))`. A zone with zero
 # velocity needs no change to the assembly, but its outflow face then carries
@@ -2446,7 +2449,10 @@ at $\mathrm{{Re}}$ = 1.1, and the line is used here.
 # methods, frequency response [6] and pulse response [7]" (p. 335). His figure
 # therefore supports a maximum in the Péclet number by a second method: Gunn and
 # Pryce's points also rise above 2 and fall back to about 2 at Reynolds numbers of
-# 100 to 250. It does not locate the maximum of E&R's points alone. The note prints
+# 100 to 250. The evidence from that
+# method is divided: Sinclair and Potter used it too (E&R, p. 116), and their curve
+# has no maximum. Nor does the figure locate the maximum of E&R's points alone. The
+# note prints
 # its Eq. (42) but not the function $p(\mathrm{Re})$ that makes it evaluable. Gunn's
 # 1987 paper prints it, and [`A2.6`](../A2.6-gunn-dispersion-correlations/)
 # evaluates the model with it and compares it with the 55 points of this page.
