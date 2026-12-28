@@ -112,7 +112,7 @@ class _ThetaTVD:
                                            axis=0)
         return np.asarray(self.div @ (self.v * dc_f).reshape(-1, 1)).ravel()
 
-    def step(self, c, dt, theta=1.0):
+    def step(self, c, dt, theta=0.5):
         """One theta-method step from the flattened state ``c``.
 
         Raises
@@ -242,10 +242,16 @@ class TwoZoneBed(_ThetaTVD):
         Multiplies ``kappa`` in the assembly only (a defect for the break table).
     mass : {"theta", "identity"}, optional
         ``"identity"`` drops the volume fractions from the accumulation (a defect).
+    capacity2 : float, optional
+        Accumulation per unit bed volume of zone 2, in place of ``1 - th1``: the
+        capacity of the solid when zone 2 is an adsorbent (then ``u2 = 0``).
+    D2 : float, optional
+        Dispersion coefficient inside zone 2, cm2/s; ``D0`` when not given.
     """
 
     def __init__(self, L, n, th1, u1, u2, D0, kappa, limiter=vanleer, tol=1e-9,
-                 max_corr=40, kappa_scale=1.0, mass="theta", method="deferred"):
+                 max_corr=40, kappa_scale=1.0, mass="theta", method="deferred",
+                 capacity2=None, D2=None):
         kappa = kappa * kappa_scale
         th = np.array([th1, 1.0 - th1])
         uu = np.array([u1, u2])
@@ -259,15 +265,17 @@ class TwoZoneBed(_ThetaTVD):
                                                             self.bc, v=self.v, axis=0)
         grad, grad_bc = construct_grad(self.shape, self.x_f, self.x_c, self.bc, axis=0)
         self.div = construct_div(self.shape, self.x_f, nu=0, axis=0)   # nu=0: Cartesian
-        # face dispersion th_i D0, constant per zone, so no face mean is needed
-        d_face = construct_coefficient_matrix(th * D0, shape=self.shape, axis=0)
+        # face dispersion th_i D_i, constant per zone, so no face mean is needed
+        d_zone = th * np.array([D0, D0 if D2 is None else D2])
+        d_face = construct_coefficient_matrix(d_zone, shape=self.shape, axis=0)
         # per-cell exchange: +kappa (c1 - c2) in zone 1, -kappa (c1 - c2) in zone 2
         exchange = construct_coefficient_matrix(kappa * np.array([[1.0, -1.0], [-1.0, 1.0]]),
                                                 shape=((n, 2, 1), (n, 1, 2)))
         self.A = self.div @ (self.conv - d_face @ grad) + exchange
         self.b0 = np.asarray((self.div @ (self.conv_bc - d_face @ grad_bc)).todense()).ravel()
         # accumulation carries th_i: the volume fraction multiplies dc_i/dt
-        self.M = (construct_coefficient_matrix(th, shape=self.shape) if mass == "theta"
+        cap = th if capacity2 is None else np.array([th1, capacity2])
+        self.M = (construct_coefficient_matrix(cap, shape=self.shape) if mass == "theta"
                   else eye_array(2 * n, format="csc"))
         self.limiter, self.tol, self.max_corr, self.method = limiter, tol, max_corr, method
         self._init_step()
@@ -319,16 +327,23 @@ def _record(t_end, dt):
     return ns, np.arange(ns + 1) * dt
 
 
-def simulate_experiment(u, D, dx_probe=100.0, n=1200, cfl=0.5, theta=1.0, limiter=vanleer,
+def simulate_experiment(u, D, dx_probe=100.0, n=1200, cfl=0.5, theta=0.5, limiter=vanleer,
                         sigma=SIGMA, tail=TAIL, n_spread=7.0, l_tail=L_TAIL, t_end_mult=1.0,
                         **bed_kw):
-    """Run E&R's experiment: one pulse, two detectors a distance ``dx_probe`` apart.
+    """Simulate the tracer experiment: one pulse, two detectors ``dx_probe`` apart.
 
+    E&R themselves had one detector, at the outlet, and used two lengths of bed
+    with identically injected pulses (p. 110).
+
+    ``theta=0.5`` is Crank-Nicolson; ``theta=1.0``, implicit Euler, adds
+    ``u**2 dt/2`` to the recovered coefficient. The bed ends ``l_tail`` behind
+    the second detector and the record is finite, so at the defaults ``D/u`` must
+    stay below a few cm; for more, raise ``l_tail`` (with ``n``) and ``t_end_mult``.
     The detectors read the cells whose centres are nearest ``X1`` and
     ``X1 + dx_probe``; the separation used in the inversion is that of those
     centres. ``t_end_mult`` scales how long the record runs and ``l_tail`` is
-    how far the bed continues past the second detector; both are defects
-    waiting to be injected. ``bed_kw`` goes to :class:`TracerBed`.
+    how far the bed continues past the second detector (the break table cuts
+    both short). ``bed_kw`` goes to :class:`TracerBed`.
 
     Returns
     -------

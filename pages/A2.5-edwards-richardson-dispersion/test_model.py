@@ -10,7 +10,7 @@ sys.path.insert(0, str(HERE))
 sys.path.insert(0, str(HERE.parents[1] / "shared"))
 
 from gallery_utils import load_claims  # noqa: E402
-from model import (D_two_zone, TwoZoneBed, appendix_b_experiment, invert_two_point,  # noqa: E402
+from model import (D_two_zone, TwoZoneBed, appendix_b_experiment, emg, invert_two_point,  # noqa: E402
                    simulate_experiment, simulate_two_zone)
 
 # Figure 13 conditions, as the page computes them from the printed values
@@ -41,6 +41,28 @@ def test_exchange_block_conserves_tracer():
     exch = bed.A - TwoZoneBed(50.0, 40, 0.15, 5.0, 2.0, 0.15, 0.0).A
     assert np.max(np.abs(exch.sum(axis=0))) < 1e-14
     assert exch.nnz == 4 * 40
+
+
+def test_adsorbent_bed_matches_exact_moments():
+    """TwoZoneBed with capacity2 and D2=0 returns the exact Laplace moments."""
+    th1, cap, kappa, u, D = 0.4, 3.0, 0.5, 1.0, 0.5
+    bed = TwoZoneBed(240.0, 480, th1, u, 0.0, D, kappa, capacity2=cap, D2=0.0)
+    c0 = emg(bed.x_c, 30.0, 4.0, 8.0)
+    c, dt = np.column_stack([c0, c0]).ravel(), bed.h / u
+    i1, i2 = (int(np.argmin(np.abs(bed.x_c - x))) for x in (60.0, 160.0))
+    rec = [c.reshape(-1, 2)[[i1, i2], 0]]
+    for _ in range(int(2400.0 / dt)):
+        c = bed.step(c, dt)
+        rec.append(c.reshape(-1, 2)[[i1, i2], 0])
+    rec = np.array(rec)
+    u_hat, D_hat, _, _ = invert_two_point(dt * np.arange(len(rec)), rec[:, 0], rec[:, 1],
+                                          bed.x_c[i2] - bed.x_c[i1])
+    # th1 D l^2 - th1 u l = th1 s + cap s kappa/(cap s + kappa), expanded to s^2
+    r = (th1 + cap) / th1
+    u_ex = u / r
+    D_ex = D / r + u ** 2 * cap ** 2 / (kappa * th1 * r ** 3)
+    assert abs(u_hat / u_ex - 1) < 1e-3
+    assert abs(D_hat / D_ex - 1) < 1e-2
 
 
 def test_stored_claim_reproduced():
