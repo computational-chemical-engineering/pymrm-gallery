@@ -1,0 +1,59 @@
+dataset_id: vermeiren-2020-thermal-bars
+title: 'Thermal case of Vermeiren and Bogaerts (2020), Figs. 12 to 15: conversion and maximum temperature'
+status: complete
+provenance_tier:
+  tier: 4
+  note: DIGITISED figure reads (vector coordinates), not data tables.
+source:
+  authors:
+  - Vermeiren, V.
+  - Bogaerts, A.
+  year: 2020
+  title: 'Plasma-Based CO2 Conversion: To Quench or Not to Quench?'
+  container: The Journal of Physical Chemistry C 124(34), 18401-18415
+  doi: 10.1021/acs.jpcc.0c04257
+  access: Archived author version (manuscript pages) and supporting information, held outside the repository (~/papers/pymrm-gallery/),
+    lawful access. No PDF and no page image is stored in this repository.
+  licence: all rights reserved (facts extracted; no figure or page image is reproduced)
+acquisition:
+  method: digitised
+  resolution: 'vector path coordinates, rounded to about 0.01 pt: below 0.05 % of an axis'
+  figure: Figs. 12, 13, 14 and 15, manuscript pp. 31, 32, 35 and 37
+  tool: poppler pdftocairo (SVG) + the planner's script digitise_vermeiren.py, kept in the build notes (gallery-p-notes/j611_data/),
+    not in the repository
+  procedure: The figures are drawn as paths in the PDF. The script takes the path coordinates from the SVG and scales
+    them with the frame lines of the same figure. No pixel was read by eye.
+  operator: planner (Claude Opus 5.6, assisted); sidecar brought to the repository schema by the builder, who compared
+    the bars of Fig. 12 with the page image
+  date: '2026-12-28'
+  estimated_error: 0.05 % of the axis range (0.05 points of conversion, 2.5 K)
+  completeness: all bars and markers of the thermal case; values within 0.01 of zero are empty bars
+conditions: 100 mbar, gas that is only heated. Fig. 13 is drawn as efficiency; X = efficiency * SEI / 2.93 eV (Eq. 7).
+  MODEL results of the paper, not measurements.
+columns:
+- name: figure
+  unit: '-'
+  description: figure number
+- name: SEI_eV
+  unit: eV per molecule
+  description: energy input
+- name: c
+  unit: '-'
+  description: cooling constant of Eq. 9 before the maximum
+- name: ionization_degree
+  unit: '-'
+  description: of the plasma whose power the thermal case takes
+- name: E_N_Td
+  unit: Td
+  description: reduced field of that plasma
+- name: X_no_quench_pct
+  unit: '%'
+  description: conversion without quench
+- name: X_quench_at_max_pct
+  unit: '%'
+  description: conversion after an instantaneous quench at the maximum
+- name: Tmax_K
+  unit: K
+  description: maximum gas temperature
+redistribution_basis: Numerical values are facts, not protected by copyright (Feist, 1991); extraction for scientific
+  research is covered by Art. 15n Auteurswet (DSM Art. 3). No figure, table image or page image is reproduced.

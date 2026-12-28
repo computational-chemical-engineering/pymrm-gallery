@@ -1,0 +1,40 @@
+# k = A T^b exp(-E/(R T)); pair 1: CO2 (+M) = CO + O (+M), 2: CO2 + O = CO + O2, 3: O2 (+M) = O + O (+M); f forward (dissociation), r reverse. x_*: factors of the collision partner M.
+set,pair,direction,label,A,b,E,E_unit,A_unit,limit,x_CO2,x_CO,x_O2,x_O,source
+S4,1,f,N1,6.06e-16,0,52525,K,m3/s,,1,1,1,1,Vermeiren and Bogaerts 2020 SI Table S4 p. S-5
+S4,1,r,N4,8.3e-46,0,1510,K,m6/s,,7,3,12,1,Vermeiren and Bogaerts 2020 SI Table S4 p. S-5 and footnote a; factor 1 for M = O is CHOSEN
+S4,2,f,N2,7.95e-18,0,18161,K,m3/s,,,,,,Vermeiren and Bogaerts 2020 SI Table S4 p. S-5
+S4,2,r,N5,3.99e-20,0,15275,K,m3/s,,,,,,Vermeiren and Bogaerts 2020 SI Table S4 p. S-5
+S4,3,f,N9,3.0e-16,-1,59380,K,m3/s,,1,1,1,1,Vermeiren and Bogaerts 2020 SI Table S4 p. S-5
+S4,3,r,N8,5.2e-47,0,-900,K,m6/s,,1,1,1,1,Vermeiren and Bogaerts 2020 SI Table S4 p. S-5
+B1,1,f,1,4.38e-13,0,5.58,eV,m3/s,,1,0,0,0,van den Bekerom et al. 2019 Table 1 p. 9
+B1,1,f,2,4.38e-13,0,5.58,eV,m3/s,,0,1,0,0,van den Bekerom et al. 2019 Table 1 p. 9
+B1,1,f,3,3.72e-16,0,5.19,eV,m3/s,,0,0,1,0,van den Bekerom et al. 2019 Table 1 p. 9
+B1,2,f,4,7.77e-18,0,1.57,eV,m3/s,,,,,,van den Bekerom et al. 2019 Table 1 p. 9
+B1,3,f,5,8.14e-15,0,5.14,eV,m3/s,,0,0,1,0,van den Bekerom et al. 2019 Table 1 p. 9
+B1,3,f,6,1.99e-14,0,4.98,eV,m3/s,,0,0,0,1,van den Bekerom et al. 2019 Table 1 p. 9
+B1,3,f,7,2.41e-15,0,5.12,eV,m3/s,,0,1,0,0,van den Bekerom et al. 2019 Table 1 p. 9
+B1,3,f,8,2.57e-15,0,5.14,eV,m3/s,,1,0,0,0,van den Bekerom et al. 2019 Table 1 p. 9
+B1,1,r,9,6.54e-45,0,0.19,eV,m6/s,,1,0,0,0,van den Bekerom et al. 2019 Table 1 p. 9
+B1,1,r,10,6.54e-45,0,0.19,eV,m6/s,,0,1,0,0,van den Bekerom et al. 2019 Table 1 p. 9
+B1,1,r,11,6.51e-48,0,-0.16,eV,m6/s,,0,0,1,0,van den Bekerom et al. 2019 Table 1 p. 9
+B1,2,r,12,1.23e-18,0,1.32,eV,m3/s,,,,,,van den Bekerom et al. 2019 Table 1 p. 9
+B1,3,r,13,6.81e-46,0,0.00,eV,m6/s,,0,0,1,0,van den Bekerom et al. 2019 Table 1 p. 9
+B1,3,r,14,2.19e-45,0,-0.20,eV,m6/s,,0,0,0,1,van den Bekerom et al. 2019 Table 1 p. 9
+B1,3,r,15,2.76e-46,0,0.00,eV,m6/s,,0,1,0,0,van den Bekerom et al. 2019 Table 1 p. 9
+B1,3,r,16,2.76e-46,0,0.00,eV,m6/s,,1,0,0,0,van den Bekerom et al. 2019 Table 1 p. 9
+KV,1,r,9,5.8101e-45,0,1510.7,K,m6/s,,1,0,0,0,"Kotov, Kiefer and Hecimovic 2023 Table 2 p. 7; Source column: GRI-Mech 3.0"
+KV,1,r,10,2.4900e-45,0,1510.7,K,m6/s,,0,1,0,0,"Kotov, Kiefer and Hecimovic 2023 Table 2 p. 7; Source column: GRI-Mech 3.0"
+KV,1,r,11,9.9602e-45,0,1510.7,K,m6/s,,0,0,1,0,"Kotov, Kiefer and Hecimovic 2023 Table 2 p. 7; Source column: GRI-Mech 3.0"
+KV,2,r,12,4.1514e-18,0,24070,K,m3/s,,,,,,"Kotov, Kiefer and Hecimovic 2023 Table 2 p. 7; Source column: GRI-Mech 3.0"
+KV,3,r,13,2.2e-40,-1.5,0,K,m6/s,,0,0,1,0,"Kotov, Kiefer and Hecimovic 2023 Table 2 p. 7; Source column: Tsang and Hampson 1986"
+KV,3,f,6,5.8120e-5,-2.5,59380,K,m3/s,,0,0,0,1,"Kotov, Kiefer and Hecimovic 2023 Table 2 p. 7; Source column: Baulch et al. 1976"
+KV,3,r,15,5.7908e-43,-1,0,K,m6/s,,0,1,0,0,"Kotov, Kiefer and Hecimovic 2023 Table 2 p. 7; Source column: GRI-Mech 3.0"
+KV,3,r,16,1.1912e-42,-1,0,K,m6/s,,1,0,0,0,"Kotov, Kiefer and Hecimovic 2023 Table 2 p. 7; Source column: GRI-Mech 3.0"
+GRI,1,r,O+CO(+M)=CO2(+M),1.800E+10,.000,2385.00,cal/mol,cm3/(mol s),high,,,,,GRI-Mech 3.0 file grimech30.dat
+GRI,1,r,O+CO(+M)=CO2(+M),6.020E+14,.000,3000.00,cal/mol,cm6/(mol2 s),low,3.50,1.50,6.00,1,GRI-Mech 3.0 file grimech30.dat
+GRI,2,r,O2+CO=O+CO2,2.500E+12,.000,47800.00,cal/mol,cm3/(mol s),,,,,,GRI-Mech 3.0 file grimech30.dat
+GRI,3,r,2O+M=O2+M,1.200E+17,-1.000,.00,cal/mol,cm6/(mol2 s),,3.60,1.75,1,1,GRI-Mech 3.0 file grimech30.dat
+CK,1,r,CO+O(+M)=CO2(+M),.9640E+11,.000,3800.0,cal/mol,cm3/(mol s),high,,,,,"gas-phase file of Ranzi, Debiagi and Frassoldati 2017 (Note II)"
+CK,1,r,CO+O(+M)=CO2(+M),.2070E+27,-3.340,7610.0,cal/mol,cm6/(mol2 s),low,2.00,1.50,1,1,"gas-phase file of Ranzi, Debiagi and Frassoldati 2017 (Note II)"
+CK,2,r,O2+CO=CO2+O,.2530E+13,.000,47700.0,cal/mol,cm3/(mol s),,,,,,"gas-phase file of Ranzi, Debiagi and Frassoldati 2017 (Note II)"
+CK,3,f,O2+M=O+O+M,.1550E+15,.000,115120.0,cal/mol,cm3/(mol s),,3.80,1.90,1,1,"gas-phase file of Ranzi, Debiagi and Frassoldati 2017 (Note II)"
