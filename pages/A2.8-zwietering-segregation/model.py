@@ -565,7 +565,10 @@ def rate_states(R, n, X=15.0):
     n : int
         Number of tanks.
     X : float, optional
-        End of the age and life-expectation ranges, in units of ``tau``.
+        End of the age and life-expectation ranges, in units of ``tau``. Above
+        about 60 tanks the default is too long (``1 - F`` underflows and the
+        integration fails or does not end): use 4, up to about 400 tanks. For few
+        tanks 4 is too short.
 
     Returns
     -------

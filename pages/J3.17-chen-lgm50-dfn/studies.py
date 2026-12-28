@@ -143,12 +143,12 @@ def step_end_edges(runs, coarse=2, dt=10.0, t_lo=300.0, t_hi=3300.0):
     return max(e for t, e in err.items() if t < t_lo), max(e for t, e in err.items() if t > t_hi)
 
 
-def sensitivity(P, crate, key, f=2, dt=None, step=0.1):
-    """S = dln Q_cut / dln p by central differences of +-``step`` in ln p, every other
+def step_pair(P, crate, key, f=2, dt=None, step=0.1):
+    """The two discharges to 2.5 V with +``step`` and -``step`` in ln p, every other
     parameter fixed and the coupled model re-solved; ``key="b"`` scales all three
     Bruggeman exponents together."""
     dt = 20.0 / crate if dt is None else dt
-    q = []
+    runs = []
     for sgn in (1.0, -1.0):
         fct = np.exp(step * sgn)
         Q = dict(P)
@@ -156,8 +156,27 @@ def sensitivity(P, crate, key, f=2, dt=None, step=0.1):
             Q.update(b_n=P["b_n"] * fct, b_s=P["b_s"] * fct, b_p=P["b_p"] * fct)
         else:
             Q[key] = P[key] * fct
-        q.append(discharge(Q, f, crate, dt)["Q"])
-    return (np.log(q[0]) - np.log(q[1])) / (2 * step)
+        runs.append(discharge(Q, f, crate, dt))
+    return runs
+
+
+def capacity_response(runs, step=0.1):
+    """S = dln Q_cut / dln p by central differences from the runs of :func:`step_pair`."""
+    return (np.log(runs[0]["Q"]) - np.log(runs[1]["Q"])) / (2 * step)
+
+
+def voltage_response(runs, crate, step=0.1):
+    """Root mean square of dV/dln p (V) at equal times, by central differences from the
+    runs of :func:`step_pair`, over 60 to 3300 s at 1C and the same share of the charge
+    at other rates."""
+    t = np.arange(60.0, 3301.0, 20.0) / crate
+    v = [np.interp(t, r["t"], r["V"]) for r in runs]
+    return float(np.sqrt(np.mean(((v[0] - v[1]) / (2 * step)) ** 2)))
+
+
+def sensitivity(P, crate, key, f=2, dt=None, step=0.1):
+    """:func:`capacity_response` of the discharges of :func:`step_pair`."""
+    return capacity_response(step_pair(P, crate, key, f, dt, step), step)
 
 
 def lowrate(P, crates=(0.05, 0.025, 0.0125), f=2, ocv_offset=0.0, run_as=None):

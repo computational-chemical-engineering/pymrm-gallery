@@ -890,3 +890,10 @@ rows and lists any that pymrm already cites as `(gl N)` while they are still ope
 | 863 | 2026-12-27 | `J5.4` | A stated limit names the terms that are kept, and what remains without them. |
 | 864 | 2026-12-27 | `J5.4` | An option that has no effect without another one must raise an error, not be ignored. |
 | 865 | 2026-12-27 | `H1.15` | A correction is itself a claim: the nine checks of the corrected text, each of two pages, found 11 must-fix items, in eight of the nine. Keep the fresh check after every correction. |
+| 866 | 2026-12-27 | `J3.17` | "The more sensitive one" says nothing without the quantity: the capacity depended more on one diffusivity, the voltage during the discharge up to nine times more on the other. |
+| 867 | 2026-12-27 | `H1.10` | "Gains less and less" needs its measure: per halving of the thickness the factor falls, per unit of thickness removed the gain grows. |
+| 868 | 2026-12-27 | `G1.7` | A figure that is given as a test for the user holds for its own liquid and packing: say which, and which way others differ. |
+| 869 | 2026-12-27 | `A3.11` | "Gives no message" is a statement about code: run it to the point of failure on several inputs before it is printed (it stopped with an error). |
+| 870 | 2026-12-27 | `A3.3` | When an opening is changed to compare other things (gases in place of film and renewal), check every condition in the sentences after it again. |
+| 871 | 2026-12-27 | `C2.19` | After an inserted sentence, check what every "it" and "with it" now points to: the edit moved a number to the wrong gas constant. |
+| 872 | 2026-12-27 | `H1.8` | "One of these points" is a count: read the whole discussion of the source for the others. |

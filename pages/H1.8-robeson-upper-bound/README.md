@@ -9,13 +9,14 @@ machine-read text of that paper; the 1994 paper was not consulted.
 
 **Robeson's 2008 upper bound, the line $P = k\alpha^n$ above which almost no
 homogeneous polymer membrane lies in a plot of selectivity against permeability,
-can be compared with his earlier one for nine gas pairs. Most of the rise sits in
-the front factor $k$ (median share 0.98 <!-- claim: front_factor_share_median -->
-at each pair's mean selectivity), but the share depends on where it is read: for
-H2/CO2 it is 0.56 <!-- claim: v2_kshare_h2co2_13a --> at one selectivity of his
-own Table 13 and 1.39 <!-- claim: h2co2_share_gm --> at the pair's mean
-selectivity. The
-three helium pairs he calls "significant" come out on top when the gain is
+can be compared with his earlier one for nine gas pairs. Between the two printed
+lines, most of the rise in permeability at fixed selectivity sits in the front factor $k$
+(median share 0.98 <!-- claim: front_factor_share_median --> at the geometric mean of each
+pair's tabulated selectivities), but the share depends on where it is read (for H2/CO2 it is
+0.56 <!-- claim: v2_kshare_h2co2_13a --> at one selectivity of his own Table 13 and
+1.39 <!-- claim: h2co2_share_gm --> at that mean) and on how the line is drawn (the median is
+0.43 <!-- claim: envelope_implied_share_median --> when this page replaces his 2008 line by one
+that just covers his tabulated points). The three helium pairs he calls "significant" come out on top when the gain is
 measured in selectivity at fixed permeability, a test that does not single out
 one measure. For H2/CO2 the two lines cross, at $\alpha =$
 37.5 <!-- claim: h2co2_crossing_alpha --> on the Table 12 constants, so above
@@ -102,13 +103,14 @@ higher selectivity than $\alpha^\star$; Fig. 10 shows
 4 <!-- claim: fig10_films_above_crossing --> (eye readings; a circle hidden behind
 another would add to them).
 
-**What "by eye" costs.** 19 <!-- claim: points_above_present_bound --> of the
+**Points above the line.** 19 <!-- claim: points_above_present_bound --> of the
 117 <!-- claim: points_total --> points tabulated as close to the present
 bound lie above it (16 <!-- claim: points_above_whatever_rounding --> whatever
 the rounding of the printed values), by up to a factor
 3.49 <!-- claim: excursion_max -->. The line has been redrawn since for some gas pairs (2015 and
 2019 papers, cited on the page, not consulted), so a point above it is not
-impossible.
+impossible. The excursions mix the position of a line drawn by eye with errors in the data; the page does
+not separate the two.
 
 **The prior constants.** The digits of all
 18 <!-- claim: prior_values_equal_1991_text --> values of $k$ and $n$ in the
@@ -188,6 +190,10 @@ from the 1994 paper, H2/CO2 and He/CO2, are not checked.
   He/H2 rows inside their literal printing bands; V1 detects misread glyphs,
   lost digits and dropped commas, and a last-digit error is caught only
   against the committed values.
+- 2026-12-27: the Reuse section spoke of nine pairs for "comparing 1991 with 2008". The prior bounds of two of the nine, H2/CO2 and He/CO2, are from the 1994 paper, so seven pairs compare 1991 with 2008.
+- 2026-12-27: the Reuse section said of the two data files that both "carry the caveats above in their sidecars". The sidecars do not carry cautions 2 to 4, nor the note on later lines.
+- 2026-12-27: the opening gave the share of the front factor "at each pair's mean selectivity" without saying that this is the geometric mean, and that the median share is smaller when the 2008 line is redrawn to cover the tabulated points.
+- 2026-12-27: the excursions above the line were called a measure of what "by eye" amounts to. They can also contain errors in the data; the paper itself doubts two of the points (pp. 392 and 395).
 
 ## Rebuilding the page
 

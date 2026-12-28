@@ -17,7 +17,7 @@
 # %% [markdown]
 # ---
 # title: "Danckwerts surface renewal: the age distribution, and what the √D exponent can and cannot settle"
-# description: "Replace the stagnant film with a surface that is continually torn up and replaced, and k_L becomes √(Ds). The square root survives any distribution of surface ages; a resistance in series, a reagent with its own diffusivity or a thin liquid layer changes it, and this paper contains no measurement that could test it."
+# description: "Replace the stagnant film with a surface that is renewed at random at a rate s, and k_L becomes √(Ds). In a given liquid and flow the square root survives any distribution of surface ages; a resistance in series, an instantaneous reaction with a reagent that has its own diffusivity or a thin liquid layer changes it. This paper contains no measurement that could test it."
 # categories: [sec:A, struct:S4, tier:T0, data:tier6, phase:gas-liquid]
 # date: 2026-08-05
 # ---
@@ -27,10 +27,11 @@
 # **Catalog ID:** `A3.3` · **Structure:** `S4` (1-D transient PDE) · **Tier:** T0
 #
 # **If the liquid at a gas-liquid surface is renewed at random, the absorption
-# coefficient grows as the square root of the gas's diffusivity, where a stagnant
-# film makes it proportional to the diffusivity itself. That square root holds for
-# any distribution of surface ages, and also with a first-order reaction, as long as
-# the liquid is deep and nothing else limits the uptake. A resistance in series, an
+# coefficients of different gases in the same liquid and the same flow grow as the
+# square root of their diffusivity in that liquid, where a stagnant film of fixed
+# thickness makes them proportional to the diffusivity itself. That square root holds for
+# any distribution of surface ages, and also with a first-order reaction of the same rate
+# constant, as long as the liquid is deep and nothing else limits the uptake. A resistance in series, an
 # instantaneous reaction with a reagent that has its own diffusivity, or a liquid
 # layer too thin for the renewal gives another exponent. Danckwerts' paper contains no
 # measurement that could test the square root: his one estimate of the renewal rate
@@ -39,9 +40,10 @@
 #
 # The conventional picture of a gas dissolving into an agitated liquid puts a
 # stagnant film at the interface and lets the solute diffuse across it at steady
-# state. Danckwerts' objection in 1951 was that the conditions for such a film are
-# simply absent: turbulence reaches the surface, and the surface of liquid running
-# over a packing does not keep its identity past the next discontinuity.
+# state. Danckwerts' objection in 1951 was that the conditions for such a film
+# appear to be lacking. He thought it more probable that turbulence reaches the surface,
+# and most unlikely that the surface layer of liquid running over a packing keeps its
+# identity through all the discontinuities of the flow (pp. 1460-1461).
 #
 # His replacement is one sentence of physics. **Elements of liquid are brought to
 # the surface, absorb for a while by unsteady diffusion, and are swept back into
@@ -1708,21 +1710,26 @@ print("rows that do not fail their claim: "
 # %% [markdown]
 # ## Reuse
 #
-# **What to copy this page for.** Any problem of the form *"a transient
-# one-dimensional process runs for a random duration, and I want the average"*.
-# The machinery is eq. 7, a Laplace transform of the transient response, and it
-# does not care what the transient is. `Element` is a general absorbing slab with
-# selectable surface and base conditions; `age_average` is the transform; the
-# $w=\sqrt{\theta}$ age grid makes a $\theta^{-1/2}$ response integrable without
-# any analytic input.
+# **What to copy this page for.** A transient one-dimensional process that is cut off at
+# random, with a chance per unit time that does not depend on how long it has run, when you
+# want its mean rate. The machinery is eq. 7, a Laplace transform of the transient response,
+# and it takes any transient. `age_average` holds only for this exponential distribution. For
+# other durations use eq. 19, with $\phi(\theta)$ the fraction of durations longer than
+# $\theta$ divided by the mean duration. `Element` is an absorbing slab with a constant
+# diffusivity and a first-order reaction. Its surface is saturated or has a resistance, and its
+# base has no flux or is held at $c_o$. The $w=\sqrt{\theta}$ age grid makes a
+# $\theta^{-1/2}$ response integrable without any analytic input.
 #
 # **Things to carry across, and one not to.**
 #
 # 1. **Step in $w = \sqrt\theta$.** $\theta_j = (j\Delta w)^2$ has one knob and
 #    halving it halves the step at every age, so a step ladder is a clean refinement.
-# 2. **Integrate the transform by parts onto the cumulative uptake.** $R = s^2\int
+# 2. **Integrate the transform by parts onto the cumulative uptake.** $R = s^2\int_0^\infty
 #    e^{-s\theta}Q\,d\theta$ with $Q(0) = 0$ removes the singularity at the origin
-#    and needs no small-age asymptote.
+#    and needs no small-age asymptote. March to a last age of at least $10/s$: `age_average`
+#    leaves out the absorption beyond the last age and gives no warning, and the default last
+#    age of 30 is meant for $s = 1$. The default depth is meant for $D = s = 1$ too; otherwise
+#    pass `depth=45 * sqrt(D / s)` for a deep liquid.
 # 3. **Close the far boundary, and put it out of reach.** For a semi-infinite
 #    element with a volumetric sink, a no-flux base lets the far field decay as it
 #    should; a Dirichlet base at the initial value holds it, which matters once the
@@ -1730,12 +1737,16 @@ print("rows that do not fail their claim: "
 # 4. **Read every boundary flux at the face** with `compute_boundary_values`; then
 #    the mass balance closes to the round-off of the linear solve, also at a
 #    Dirichlet base, where a two-point read from the last cell does not.
-# 5. **Extrapolate the step, then refine the grid.** After Richardson extrapolation
-#    in the age step the grid error is what is left, here and in the second-order
-#    solver, whose sharp reaction zone needs the grid extrapolated too.
-# 6. **Do not reuse $s$.** It is not a property of the fluid. Danckwerts says it
-#    must be measured per system, and the $k_L$ in cm/s on this page goes
-#    through it.
+# 5. **Extrapolate the step, refine the grid, and check which error is left.** For the deep
+#    element at 1600 and 3200 steps it is the grid error. For the thin layers at fewer steps the
+#    step error is not much smaller than the grid error. The second-order solver, with its sharp
+#    reaction zone, needs the grid extrapolated too.
+# 6. **Reuse $s$ only for the same packing, flow rate and kind of liquid.** It depends on the
+#    liquid, its flow and the packing, not on the gas (p. 1463). Danckwerts says that it must be
+#    determined by experiment for any given system, and that a value measured with one gas may
+#    then serve for another gas, or for a reacting solution of nearly the same density and
+#    viscosity (p. 1461). For a reacting solution, or with a resistance at the surface, this also
+#    needs the exponential distribution of surface ages (pp. 1461 and 1464). The $k_L$ in cm/s on this page rests on his $s \sim 5$ s⁻¹.
 #
 # **Related pages.** [`F3.1`](../F3.1-hatta-regimes/) solves the same
 # reaction-diffusion competition in a *steady film* and is the natural comparison
@@ -1744,11 +1755,12 @@ print("rows that do not fail their claim: "
 # [`F3.3`](../F3.3-decoursey-danckwerts-enhancement/) solves the second-order reaction
 # under this page's surface renewal and tests DeCoursey's explicit formula for it.
 # [`A2.1`](../A2.1-danckwerts-boundary-conditions/) is the other Danckwerts page and
-# is unrelated to this one. [`A3.1`](../A3.1-whitman-two-film/) (Whitman) and
-# [`A3.2`](../A3.2-higbie-penetration/) (Higbie) are the two competitors named in
-# the opening. `A3.2` is the page that takes the three-way comparison: on the one
+# is unrelated to this one. [`A3.1`](../A3.1-whitman-two-film/) (Whitman) is the page on the
+# two-film theory and [`A3.2`](../A3.2-higbie-penetration/) (Higbie) the page on penetration
+# theory. `A3.2` is the page that takes the three-way comparison: on the one
 # measured coefficient available there, film and surface renewal each fit it by
-# construction while penetration alone predicts it with no free constant. That does
+# construction while penetration theory alone makes a prediction without a free constant, which
+# lies below the measured value. That does
 # not touch this page's own negative result: the $\sqrt{D}$ exponent is still not
 # testable from anything Danckwerts prints, one measured $(k_L, D)$ pair being
 # unable to resolve an exponent regardless of which paper it comes from.

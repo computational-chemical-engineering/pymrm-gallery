@@ -1539,8 +1539,8 @@ models:
     phases:
       - liquid
     predicts:
-      - the lower bound on exit concentration for a given RTD (complete segregation)
-      - the upper bound on exit concentration for a given RTD (maximum mixedness)
+      - the exit concentration under complete segregation for a given RTD (the lower limit above order one, the upper limit below it)
+      - the exit concentration under maximum mixedness for a given RTD (the upper limit above order one, the lower limit below it)
       - conversion for n stirred tanks in series, each internally segregated
       - conversion for n stirred tanks in series, each ideally mixed
       - Danckwerts' degree of segregation J for each of those four states of mixing
@@ -1601,8 +1601,8 @@ models:
       and four as exact rationals. The eighth, maximum mixedness with
       a three-tank RTD, computes to 0.080296 <!-- claim: J_mm_3tank_computed --> against the printed 0.0831. The two-tank
       companion meets its closed form (2e E1(1) - 1)/7 and Appendix I's variance
-      identity closes, so the printed value is probably a slip, but the page does not
-      adjust either number.
+      identity closes. The cause is not established, and the page does not adjust either
+      number.
 
       THE DEVIATION OF ZWIETERING'S STEPWISE INTEGRATION is measured. Every
       algebraic row in both tables is inside one unit of his last decimal (0.001),
@@ -1621,7 +1621,7 @@ models:
       0.85 <!-- claim: bracket_mu_max --> of the band, and the closest either comes to an edge is
       0.15 <!-- claim: bracket_min_margin_of_interior --> of the bracket width, so a
       maximum-mixedness solve wrong by more than that in the wrong direction would put one
-      of them outside. Whether a real vessel can reach either edge is not tested. For
+      of them outside. Whether a real vessel with one of these two RTDs can reach either edge is not tested. For
       power-law rates the bracket closes at reaction order one (to below
       1e-12 <!-- claim: limit_first_order_bracket_width -->; the two routes share the RTD functions,
       so the anchor is the exact closed-form value, not route independence) and in the
@@ -2069,14 +2069,15 @@ models:
     title: "Danckwerts surface renewal"
     description: >
       Danckwerts' objection to the stagnant liquid film is that the conditions
-      for one are absent: turbulence reaches the surface, and liquid running over
-      a packing does not keep its identity past the next discontinuity. His
+      for one appear to be lacking: turbulence probably reaches the surface, and liquid
+      running over a packing is unlikely to keep its identity through all the
+      discontinuities of the flow. His
       replacement is one assumption, that the chance of a surface element being
       replaced does not depend on how long it has already been there, and that
       forces the age distribution phi = s exp(-s theta), whose average over the
       penetration flux gives k_L = sqrt(Ds). Film theory gives k_L proportional
-      to D, so the exponent on diffusivity is the falsifiable content, and this
-      page is built around what that exponent can and cannot settle. Six of the
+      to D, so the exponent on diffusivity is a difference that an experiment can test, and
+      this page is built around what that exponent can and cannot settle. Six of the
       numerical statements in the paper reproduce, three of them loosely enough
       to be worth reporting rather than rounding away. A pymrm transient element,
       marched by backward Euler on an age grid uniform in sqrt(theta), extrapolated
@@ -2106,8 +2107,8 @@ models:
       Eq. 13a, and the k = 0 case of Eq. 6.4.3-1 in Froment, De Wilde and Bischoff, 2011,
       credited there to Huang and Kuo), and whose two limits are Danckwerts' eq. 8 and the
       film eq. 1 with x_L = d: the exponent n = 1/2 + z/sinh(2z) interpolates,
-      and Danckwerts' own depth-of-penetration rule reads as z > 3.6, where
-      n = 0.5054. A printed defect in eq. 25 is proved from the paper's own
+      and Danckwerts' own depth-of-penetration rule, applied at the mean surface age 1/s,
+      reads as z > 3.6, where n = 0.5054. A printed defect in eq. 25 is proved from the paper's own
       eqs. 9 and 29 and reported, not repaired: the exponent needs H squared,
       settled parameter-independently (over a 15-point (H, kG/H) sweep the H^2
       form reproduces eq. 9 to round-off and the printed form nowhere, closest
@@ -5232,9 +5233,11 @@ models:
     description: >
       The dual-site rate equation of Franckaerts and Froment for ethanol dehydrogenation to acetaldehyde over a
       copper-cobalt-chromia catalyst, with its Arrhenius equations tested against the paper's own tables and Fig. 6.
-      The printed lines agree with a gas constant of 2.00 cal/(mol K), which the paper does not state. With it the mean
-      deviation of the initial rates is 7.1 to 8.1 % for the azeotropic feed, against 15.8 % in print; the cause of the
-      difference is not established.
+      The printed lines lie closer to those tables and to Fig. 6 with a gas constant of 2.00 cal/(mol K), which the paper
+      does not state, than with the usual 1.987. With 2.00 the mean deviation of the initial rates is 7.1 to 8.1 % for the
+      azeotropic feed. The paper prints 15.8 % and does not name the feeds. With rates rebuilt from Table 4 for the feeds
+      that contain acetaldehyde, at half of the weight, the deviation is 11.9 to 14.0 %. The cause of the difference from
+      15.8 % is not established.
       A plug-flow reactor recalculates 29 printed conversions, and the constants are restated free of the gas constant.
     section: C
     status: published
@@ -5250,7 +5253,7 @@ models:
       year: 1964
       container: "Chemical Engineering Science 19, 807-818"
       doi: 10.1016/0009-2509(64)85092-2
-    data: {tier: 2, method: table, status: partial, note: "Tables 1, 2, 4, 5, 6, the Arrhenius lines and 29 conversions are printed; Figs. 2 to 7 digitised by the planner"}
+    data: {tier: 2, method: table, status: partial, note: "Tables 1, 2, 4, 5, 6, the Arrhenius lines and 29 conversions are printed; Figs. 2 to 7 digitised"}
     note: >
       Read in full from the page images. The initial rates and most conversions are only plotted;
       29 conversions at 275 C and one equilibrium constant are printed in Froment, De Wilde and Bischoff (2011); the paper's own data tables are in a 1963 Ghent thesis that is not on disk. The regressions are scipy;
@@ -7669,12 +7672,12 @@ models:
     slug: wammes-high-pressure-trickle-bed
     title: "Wammes–Westerterp high-pressure trickle-bed hydrodynamics"
     description: >
-      Trickle-bed hydrodynamics at up to 7.5 MPa: the pressure-gradient
+      Trickle-bed hydrodynamics at elevated pressure: the pressure-gradient
       correlation contains the liquid hold-up and the hold-up correlation
-      contains the pressure gradient, so at high gas density they must be solved
-      as a pair - closed here against the paper's own figures, with
-      the size of the gas effect on the hold-up checked on one pair of series,
-      plus the plug-flow CO2-absorption model behind the paper's interfacial-area
+      contains the pressure gradient, so they are solved as a pair - closed here
+      against the paper's own figures, at gas densities up to 73 kg/m³ (nitrogen
+      at 6.3 MPa), with the size of the gas effect on the hold-up checked on one
+      pair of series at one gas velocity, plus the plug-flow CO2-absorption model behind the paper's interfacial-area
       measurements as a pymrm S3 solve.
     section: G
     status: published
@@ -7982,12 +7985,12 @@ models:
     description: >
       Robeson's 2008 upper bound for homogeneous polymer membranes, P_i = k*alpha^n, can be
       compared with his earlier one for nine gas pairs (H2/O2 and He/O2 have no present
-      bound, CO2/N2 and N2/CH4 no prior one). Most of the rise sits in the front factor k
-      (median share 0.98 at each pair's mean selectivity), but the share depends on where it
-      is read: for H2/CO2 it is 0.56 at one selectivity of his own Table 13 and 1.39 at the
-      pair's mean selectivity. The two lines are near-parallel for 6 of the nine pairs. The selectivity gain
-      at fixed permeability puts the paper's three "significant" pairs on top at every
-      evaluation point inside the permeability range all nine pairs share (third-to-fourth
+      bound, CO2/N2 and N2/CH4 no prior one). Between the two printed lines most of the
+      rise in permeability at fixed selectivity sits in the front factor k (median share 0.98 at the
+      geometric mean of each pair's tabulated selectivities), but the share depends on where it is
+      read: for H2/CO2 it is 0.56 at one selectivity of his own Table 13 and 1.39 at that mean. The two lines are near-parallel for 6 of the nine pairs. The selectivity gain
+      at fixed permeability puts the paper's three "significant" pairs on top at all
+      seven evaluation points tried, three common ones and four of each pair's own (third-to-fourth
       gap 0.011 to 0.111 decades), and dlog k does not. It does not reproduce the rest:
       H2/CO2, the only pair the Conclusions call "minor", comes between place 4 and place 9. The distance
       between the lines at right angles in the log-log plot (equal scales on both axes) gives the same top three, so the
@@ -8193,10 +8196,10 @@ models:
     title: "Surface exchange against Wagner diffusion in an oxide membrane (Bouwmeester, Kruidhof and Burggraaf 1994)"
     description: >
       The characteristic thickness L_c of a mixed-conducting oxide membrane is the small-gradient
-      limit of the thickness at which surface exchange halves the Wagner flux. At a pressure ratio of
-      about 10^4 that thickness depends on where the exchange rate is taken: 42 L_c with the rate at
-      the gas pressure of each face, 1.9 L_c at the pressure in the solid surface, and 3.5 L_c with
-      the rate averaged between the two (the page's choice, not the paper's). The thicknesses the
+      limit of the thickness at which surface exchange halves the Wagner flux. For erbia-stabilised bismuth
+      oxide (BE25) at a pressure ratio of about 10^4 that thickness depends on where the exchange rate is
+      taken: 42 L_c with the rate at the gas pressure of each face, 1.9 L_c at the pressure in the solid
+      surface, and 3.5 L_c with the rate averaged over ln P between the two (the page's choice, not the paper's). The thicknesses the
       paper estimated from experiments are 3.8 and 4.2 L_c (650 and 800 C), with L_c at the feed
       pressure of 1e5 Pa.
     section: H
@@ -10077,8 +10080,9 @@ models:
       to 1 % of its initial value within five minutes at 1C with the electrolyte diffusivity of eq. 23 as the
       coefficient of Fick's law, which supports one of the paper's reasons for replacing them; but Nyman et al.
       (2008) define that polynomial for the thermodynamic driving force, and with their apparent diffusion coefficient
-      and transport number with respect to the room the time is more than 20 <!-- claim: n3_tdep_min_min --> minutes. The negative-electrode diffusivity is the more sensitive one at all three
-      rates, also at 1C with the apparent electrolyte diffusivity. The tuned
+      and transport number with respect to the room the time is more than 20 <!-- claim: n3_tdep_min_min --> minutes. With the tuned values the discharged capacity depends more on the
+      negative-electrode diffusivity than on the positive one at all three rates, also at 1C with the apparent
+      electrolyte diffusivity. The voltage during most of the discharge depends more on the positive one. The tuned
       stoichiometric capacity window is close to the rated capacity, and in the model the per-rate diffusivity
       changes the fully relaxed voltage only through the discharged charge.
     section: J
@@ -11743,9 +11747,9 @@ models:
     description: >
       The two-dimensional model of Aillet et al. for a photoreaction in a thin channel: light that fades with
       depth, laminar flow and diffusion over the depth. In the paper's example, at ten times the light
-      flux that it advises as the maximum, 6.3 points of conversion are lost against a channel mixed over its
-      depth that receives the same light: 2.1 by the light gradient alone, 1.1 by the velocity profile alone,
-      and the rest because the slow liquid lies at the lit walls. If only the reactant absorbs and the
+      flux that it advises as the maximum, a channel that would reach 95 % if its depth were mixed loses 6.3
+      points of conversion with the same light: 2.1 by the light gradient alone, 1.1 by the velocity profile
+      alone, and the rest because the slow liquid lies at the lit walls. If only the reactant absorbs and the
       velocity is even, nothing is lost in this model.
     section: J
     status: published

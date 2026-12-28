@@ -1,7 +1,7 @@
 # A2.8: Zwietering's micromixing bounds
 
 **Catalog ID:** `A2.8` · **Section:** A · **Tier:** T0 · **Priority:** P2 ·
-**Structures:** `S1`, `S3`, `S5` · **Data tier:** 6 (no measurement exists)
+**Structures:** `S1`, `S3`, `S5` · **Data tier:** 6 (the paper contains no measurement)
 
 Reproduces Th. N. Zwietering, *The degree of mixing in continuous flow systems*,
 **Chemical Engineering Science 11(1) 1-15 (1959)**,
@@ -38,7 +38,7 @@ are 1 by definition. It then measures how wide the bracket is for his second-ord
 rate. The ratio of the two exit concentrations grows with reaction rate, while the gap
 in conversion passes a maximum. Both of Zwietering's *intermediate* reactors
 sit well inside the band, between 0.23 <!-- claim: bracket_mu_min --> and
-0.85 <!-- claim: bracket_mu_max --> of its width, so the bracketing check is a check
+0.85 <!-- claim: bracket_mu_max --> of its width for $kc_0\tau$ from `3` to `50`, so the bracketing check is a check
 that can fail.
 
 ## Two findings about the paper
@@ -136,6 +136,15 @@ insensitivity belongs to the domain length rather than to the check.
 
 ## Corrections
 
+- 2026-12-27: stated that whether a physical vessel can approach maximum mixedness "is not addressed here or
+  in the paper". For the RTD of one stirred tank it is: a tank that is ideally mixed on the molecular scale has the
+  conversion of maximum mixedness (Zwietering, p. 10; validation section 3 of the page).
+- 2026-12-27: stated that the related pages `A2.1`, `A2.3`, `A2.5` and `A2.6` "end with an RTD". `A2.4` treats
+  the RTD of tanks in series; the others treat axial dispersion.
+- 2026-12-27: the reuse advice called the bracket "the error bar on that prediction" and did not ask for constant
+  temperature. The bracket holds the unknown state of mixing only, not the errors in the RTD and the rate constant.
+- 2026-12-27: called the printed three-tank value of J "probably a slip" and the interchange of the tables "an inference about
+  typesetting". The numbers do not show a cause; none is established.
 - 2026-12-23: called the conservative form of eq. (31) this page's reformulation. It is
   Zwietering's own balance over a slice (p. 9), from which he derives eq. (31).
 - 2026-12-23: stated that the page reproduces all 44 conversions and all 8 degrees of
@@ -250,6 +259,7 @@ Runtime about 40 s.
 [`A2.1`](../A2.1-danckwerts-boundary-conditions/) (Danckwerts boundary
 conditions), [`A2.3`](../A2.3-taylor-aris-dispersion/) (Taylor-Aris),
 [`A2.5`](../A2.5-edwards-richardson-dispersion/) (measured dispersion),
-[`A2.6`](../A2.6-gunn-dispersion-correlations/) (dispersion correlations). These
-end with an RTD; this page is about what an RTD still leaves undetermined. No
+[`A2.6`](../A2.6-gunn-dispersion-correlations/) (dispersion correlations). `A2.4` treats
+the RTD of tanks in series and the others treat axial dispersion; this page is about what an RTD
+still leaves undetermined. No
 sibling page's dataset is loaded.

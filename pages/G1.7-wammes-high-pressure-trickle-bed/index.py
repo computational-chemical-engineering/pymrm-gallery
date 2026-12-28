@@ -17,7 +17,7 @@
 # %% [markdown]
 # ---
 # title: "High-pressure trickle-bed hydrodynamics"
-# description: "Two coupled correlations, a pressure gradient that needs the hold-up and a hold-up that needs the pressure gradient, solved as a pair: 2.9 % mean deviation on the hold-ups and 10 % on the pressure gradients of the paper's own figures, at up to 6.3 MPa."
+# description: "Two coupled correlations, a pressure gradient that needs the hold-up and a hold-up that needs the pressure gradient, solved as a pair: 2.9 % mean deviation on the hold-ups and 10 % on the pressure gradients of the paper's own figures, at gas densities up to 73 kg/m³, which is nitrogen at 6.3 MPa."
 # categories: [sec:G, struct:S3, tier:T1, data:tier4, phase:gas-liquid-solid]
 # date: 2026-07-31
 # ---
@@ -27,23 +27,25 @@
 # **Catalog ID:** `G1.7` · **Structures:** `S3` (1D steady plug-flow BVP) + algebraic
 # closure pair · **Tier:** T1
 #
-# **At elevated pressure the liquid hold-up and the pressure gradient of a trickle
-# bed have to be predicted together, because each of the two correlations of
-# Wammes and Westerterp contains the other quantity. Solved as a pair, with
-# nothing fitted, they reproduce the 16 dynamic hold-ups of the paper's Fig. 7 with
-# a mean deviation of 2.9 % and the 20 pressure gradients of its Fig. 6 with 10 %,
-# almost all of it overprediction. When the gas density falls from 52.2 to
-# 10.4 kg/m³ the measured hold-up rises by 9.2 % and the predicted one by 13.1 %;
-# that is the size of the gas effect, not a test of density against pressure. The
-# comparison covers trickle flow of water or ethanol over packings of about 3 mm at
-# up to 6.3 MPa, with points from the same experiments as the correlations, although
-# 11 of the 20 pressure gradients lie below the gas Reynolds number of 200 at which
-# the printed fitting range of their correlation starts. It therefore checks the
-# printed equations and constants, not how well they predict another bed.**
+# **The two trickle-bed correlations of Wammes and Westerterp each contain the quantity that the
+# other one predicts, so the liquid hold-up and the pressure gradient have to be solved as a pair.
+# Only where the pressure gradient is below about a tenth of the weight of the liquid per volume
+# does the gas hardly change the hold-up. Solved as a pair, with nothing fitted, the correlations
+# reproduce the 16 dynamic hold-ups of the paper's Fig. 7 (water on 3.2 mm cylinders) with a mean
+# deviation of 2.9 % and the 20 pressure gradients of its Fig. 6 (ethanol on 3 mm spheres) with
+# 10 %, almost all of it overprediction. The points come from the same experiments as the
+# correlations, although 11 of the 20 pressure gradients lie below the gas Reynolds number of 200
+# at which the printed fitting range of their correlation starts. The comparison therefore checks
+# the printed equations and constants, not how well they predict another bed.**
 #
-# Industrial trickle-bed reactors operate at pressures of up to 20 to 30 MPa; until
-# this work, essentially every published hydrodynamic correlation had been measured at
-# 1 bar. Wammes and Westerterp pressurised a laboratory trickle bed to 7.5 MPa,
+# At a gas velocity of 0.05 m/s the measured hold-up rises by 9.2 % and the predicted one by
+# 13.1 % when the gas density falls from 52.2 to 10.4 kg/m³. This is the size of the gas effect at
+# that velocity, not a test of density against pressure. The gas densities go up to 73 kg/m³,
+# which is nitrogen at 6.3 MPa.
+#
+# Industrial trickle-bed reactors operate at pressures of up to 20 to 30 MPa, while, the
+# paper says, the published hydrodynamic studies had mostly been made at atmospheric
+# pressure. Wammes and Westerterp pressurised a laboratory trickle bed to 7.5 MPa,
 # switched between nitrogen and helium to separate pressure from gas density, and
 # found that **the hydrodynamics depends on the gas density and not on the
 # reactor pressure**; their evidence is the trickle-to-pulse transition of Fig. 2,
@@ -986,6 +988,23 @@ GAS_SIDE_BAR = 18.0 / P["n2_density_per_bar"]     # p. 410: 18 kg/m3, aqueous DE
 print(f"gas-side resistance of the CO2 absorption can no longer be neglected above 18 kg/m3 (p. 410),")
 print(f"   which is nitrogen at {GAS_SIDE_BAR:.0f} bar")
 
+# %%
+# Inputs that an adaptation is likely to use: a hydrogenation, and a viscous liquid with almost no gas
+def reuse_cases(eps=EPS_S):
+    """Hydrogen at 7 MPa over the spheres, and 40 % ethylene glycol with almost no gas."""
+    h2 = OperatingPoints([0.1], [5e-3], [7e6 * 2.016e-3 / (R_GAS * 300.0)], [9.0e-6],    # ideal gas, 300 K
+                         P["ethanol_density"], P["ethanol_viscosity"], eps, DP_S, EPS_BR)
+    gly = OperatingPoints([1e-6], [14e-3], [N2[0]], [N2[1]], P["etg40_density"], P["etg40_viscosity"],
+                          eps, DP_S, EPS_BR)
+    return [HoldupPressureClosure(op).solve() for op in (h2, gly)]
+
+
+s_h2, s_gly = reuse_cases()
+RE_G_H2, BT_GLY, RE_L_GLY = (float(v[0]) for v in (s_h2["Re_g_hyd"], s_gly["beta_t"], s_gly["Re_l"]))
+print(f"hydrogen at 7 MPa, 300 K, 0.1 m/s with ethanol at 5 mm/s over 3 mm spheres: Re_g = {RE_G_H2:.0f} (the range starts at 200)")
+print(f"40 % ethylene glycol at 14 mm/s, almost no gas: beta_t = {BT_GLY:.4f} at Re_l = {RE_L_GLY:.0f}, "
+      f"Ga_l = {float(s_gly['Ga_l'][0]):.1e}: Re_l and Ga_l in range, Re_g not, bed full of liquid")
+
 # %% [markdown]
 # ### Claims: what each number is, and how it is checked
 #
@@ -1119,6 +1138,8 @@ claims.value("as_alt_coupled_rise_max_pct", (AS_RATIO.max() - 1) * 100)
 claims.value("as_alt_bias", AS_BIAS)
 # --- limits quoted in Reuse and in What pymrm adds ----------------------------------------
 claims.value("no_gas_beta_dyn", B_NO_GAS, rtol=0.01, note="v_g = 1e-6 m/s, water at 8 mm/s")
+claims.value("h2_re_g", RE_G_H2, rtol=1e-3, note="hydrogen, 7 MPa, 300 K, 0.1 m/s, 3 mm spheres")
+claims.value("glycol_beta_t_no_gas", BT_GLY, rtol=1e-4, note="v_g = 1e-6 m/s, v_l = 14 mm/s")
 claims.value("gas_side_limit_n2_bar", GAS_SIDE_BAR, rtol=1e-6, note="18 kg/m3 of nitrogen")
 
 # prose numbers
@@ -1144,6 +1165,8 @@ claims.says("11", "fig6_n_re_g_below_200")
 claims.says("135", "eq8_prefactor_zero_bias")                # meta.yaml agreement
 claims.says("3.8 %", "pgrad_mean_abs_dev_prefactor")
 claims.says("2.0 %", "holdup_mean_abs_dev_prefactor")
+claims.says("96", "h2_re_g")                                 # Reuse
+claims.says("0.999", "glycol_beta_t_no_gas")
 claims.says("3.5e4", "ga_l_table2_min")                      # Reuse
 claims.says("under 0.01", "eps_zero_shift")                  # printed and in meta.yaml
 claims.says("0.3987", "eps_zero_bias")
@@ -1200,7 +1223,9 @@ for metric, val in (("holdup_mean_abs_dev", np.abs(_d7).mean()), ("holdup_bias",
                      pair_gap(_s7, "open_circle", "filled_circle") * 100),
                     ("vg_011_024_ratio_discrepancy_pct",
                      pair_gap(_s7, "filled_circle", "open_square") * 100),
-                    ("no_gas_beta_dyn", no_gas_holdup(1e-6, eps=0.41))):
+                    ("no_gas_beta_dyn", no_gas_holdup(1e-6, eps=0.41)),
+                    ("h2_re_g", reuse_cases(0.41)[0]["Re_g_hyd"][0]),
+                    ("glycol_beta_t_no_gas", reuse_cases(0.41)[1]["beta_t"][0])):
     brk(ROW, metric, val)
 _f, _r, _b = as_reading(_op7)
 brk(ROW, "as_alt_factor", _f)
@@ -1357,7 +1382,7 @@ print(pd.DataFrame(BREAK).to_string(index=False, formatters={
 #
 # **To the correlations, honestly: a closure the paper states but never shows.**
 # Eqs. (8) and (9) are printed as separate correlations with a sentence saying
-# they "can be" combined. This page combines them (36 operating points solved
+# hold-up and pressure drop "can be determined" from them. This page combines them (36 operating points solved
 # simultaneously with `NumJac` and `newton`, checked point by point with
 # `brentq`) and shows the pair closes to 2.9 % on the hold-up figure and
 # 10 % on the pressure-gradient figure with nothing fitted. That the *coupled*
@@ -1381,7 +1406,7 @@ print(pd.DataFrame(BREAK).to_string(index=False, formatters={
 # **And a number for the gas effect on the hold-up.** The paper shows "density,
 # not pressure" with the transition lines of its Fig. 2; this page does not test
 # that. It measures the size of the gas effect on the hold-up: between 52.2 and
-# 10.4 kg/m³ the measured hold-up changes by 9.2 %, while routing the whole effect
+# 10.4 kg/m³, at a gas velocity of 0.05 m/s, the measured hold-up changes by 9.2 %, while routing the whole effect
 # through the pressure gradient, as Eq. (9) does, predicts 13.1 %, larger by a
 # factor of 1.4. On the ratio of the hold-ups that is 3.5 %, inside the 5 %
 # reproducibility the paper gives for a dynamic hold-up (p. 407). At constant
@@ -1397,8 +1422,11 @@ print(pd.DataFrame(BREAK).to_string(index=False, formatters={
 # properties and $(\varepsilon, d_p, \varepsilon\beta_r)$ in SI, and its
 # `solve()` returns hold-up, pressure gradient, and the dimensionless groups for
 # range checking; it raises when Newton does not converge. Use it as the
-# hydrodynamic closure of a trickle-bed reactor model inside the ranges below, for
-# example a high-pressure hydrogenation. A gas velocity of exactly zero raises, because
+# hydrodynamic closure of a trickle-bed reactor model inside the ranges below. A
+# hydrogenation can be outside them, because hydrogen is light: at 7 MPa, 300 K and
+# $v_g$ = 0.1 m/s with ethanol at 5 mm/s over the 3 mm spheres $Re_g$ is 96, and a hot liquid of low viscosity can
+# exceed the upper limit of $Ga_l$. Below $Re_g$ = 200 the pair still followed Fig. 6, with a mean
+# deviation of 12 %, for ethanol on one packing. A gas velocity of exactly zero raises, because
 # Eq. (8) contains $Re_g^{-0.37}$; pass a small one such as 1e-6 m/s instead (the cell
 # above the claims shows both). Without gas flow the paper lowers the exponent
 # on $Re_l$ from 0.55 to 0.36 as $Re_l$ falls from 15 to 11 (p. 412), which Eq. (9)
@@ -1410,16 +1438,24 @@ print(pd.DataFrame(BREAK).to_string(index=False, formatters={
 # $\beta_t = 0.25$ Eq. (8) *underestimates*, approaching the Ergun limits. For the
 # hold-up, $2 \le Re_l \le 55$, $3.2{\times}10^3 \le Ga_l \le
 # 0.32{\times}10^6$, $\Delta P/\rho_l g L \le 16$ (`Re_l`, `Ga_l`, `dP_grav`).
+# The paper names two packings, 3 mm spheres and 3.2 mm cylinders, with
+# porosities of 0.39 and 0.43 (pp. 406-407). Another particle size or porosity can pass every one of these
+# checks and is still an extrapolation.
 # The lowest $Ga_l$ of a Table 2 liquid on these packings is 3.5e4, above the
 # printed floor. Trickle-flow regime only: under stronger pulse flow the hold-up is overestimated and the
 # pressure drop underestimated (the paper says so). Non-foaming liquids; the
 # correlations carry no surface-tension term because none was observed on the
 # dynamic hold-up. `solve()` does not check these ranges; the returned groups
-# are there so that the caller can.
+# are there so that the caller can. They do not show the flow regime: 40 % ethylene glycol at
+# 14 mm/s with almost no gas has $Re_l$ and $Ga_l$ in range and returns $\beta_t$ = 0.999, a bed
+# full of liquid, without a warning. For this liquid on the 3 mm spheres
+# the paper's Fig. 3 gives the `beta_t` at which pulses start, for gas velocities of about 0.06 to
+# 0.31 m/s. Other liquids differ: with ethanol pulses start at lower hold-ups (p. 409).
 #
 # **Residual hold-up:** $\varepsilon\beta_r = 0.06$ for well-wetted packings (Van
 # Swaaij's Eötvös relation); poorly wetted surfaces can halve it: the paper's
-# antifoam-contaminated glass gave 0.03. Pass it as `eps_beta_r`.
+# antifoam-contaminated glass gave 0.03. Pass it as `eps_beta_r`. In that system the pressure
+# drop also showed hysteresis (p. 409), which one solution per operating point cannot give.
 #
 # **Convention traps.** $\beta$ values are per unit **void** volume (multiply by
 # $\varepsilon$ for per-bed); $a_s$ in Eq. (9) is per unit **bed** volume
