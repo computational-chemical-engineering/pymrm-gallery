@@ -9306,10 +9306,11 @@ models:
     slug: helium-sweep-n2-loading-13x
     title: "N2 beside CO2 on zeolite 13X: the helium sweep of a desorption test as its flow meter"
     description: >
-      Wilkins and Rajendran (2019) could not get the N2 loading of zeolite 13X from CO2/N2 breakthrough and desorbed the bed into helium instead. The page
-      shows why: until the CO2 has filled the bed, the N2 held is one part in the selectivity of the N2 fed, with the printed loadings less than the accuracy of the flow
-      controllers in all nine mixed runs. It then reads the four published desorption curves with half helium in the feed by a helium balance, which needs no outlet flow meter, tests that balance on the
-      paper's simulated curves and on its three measured N2/He curves, and compares the loadings with the printed ones and with four isotherms. A non-isothermal pymrm column supplies the helium stored in the bed.
+      Wilkins and Rajendran (2019) could not get the N2 loading of zeolite 13X from CO2/N2 breakthrough, traced this to accumulated flow errors and desorbed the bed into helium instead. The page
+      puts numbers on it: until the CO2 has filled the bed, the N2 held is one part in the selectivity of the N2 fed, with the printed loadings less than the accuracy of one flow
+      controller in all nine mixed runs. It then reads the four published desorption curves with half helium in the feed by a helium balance, which replaces the outlet flow meter but needs the gas volume of the bed
+      with its pores, tests that balance on the paper's simulated curves and on its three measured N2/He curves, where it reads 11 to 23 % high, and gives the loadings as ranges, 1.1 to 1.8 times the
+      printed ones in the two runs with least CO2 and 0.5 to 0.7 times in the other two, beside four isotherms. A non-isothermal pymrm column supplies the helium stored in the bed.
     section: J
     status: planned
     tier: T2
@@ -9318,7 +9319,7 @@ models:
     phases: [gas-solid]
     predicts:
       - the flow error that hides the loading of a weakly adsorbed gas in a breakthrough balance
-      - ranges of the N2 loading beside CO2 from outlet composition and sweep flow alone, with a bracket that needs no column model
+      - ranges of the N2 loading beside CO2 from outlet composition, sweep flow and gas volume of the bed, with a bracket that needs no column model
       - N2, CO2 and flow at the outlet of a non-isothermal bed desorbed into helium, for four isotherms
     pymrm_api: [ConvFluxTVD, construct_convflux_upwind, construct_grad, construct_div, NumJac, newton, checks.observed_orders, checks.check_jacobian]
     reference:

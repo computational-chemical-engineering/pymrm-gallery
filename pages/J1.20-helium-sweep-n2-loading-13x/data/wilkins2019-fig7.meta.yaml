@@ -23,11 +23,12 @@ acquisition:
     build notes, not in the repository
   procedure: 'The figure is a vector drawing. A cross is the centre of its two strokes; axes from the tick marks.
     Drawn lines are thinned to at most 400 points: straight lines between the points kept stay within 0.0002 (mole
-    fractions) and 0.004 C of every point left out. All crosses are kept.'
+    fractions) and 0.004 C of every point left out. No cross that was read is thinned out.'
   operator: planner (Claude Opus 5.6, assisted); sidecar and thinning by the builder (Claude Opus 5.6, assisted)
   date: '2026-12-28'
   estimated_error: 0.05 % of full scale; the first crosses read y_N2 = 0.4500, 0.3999, 0.2500 and 0.1000
-  completeness: all crosses and all sixteen lines per quantity up to tbar 25
+  completeness: all sixteen lines per quantity up to tbar 25; crosses up to tbar 23 for all quantities of runs 1 and 4 and
+    for CO2 and temperature of run 3 (the last eight of each are left out), up to tbar 25 for run 2 and the N2 of run 3
 conditions: Bed saturated with CO2/N2 and 50 % helium at 23.9 to 24.6 C and 0.95 to 0.97 bar, swept with 50 cm3/min
   helium.
 columns:

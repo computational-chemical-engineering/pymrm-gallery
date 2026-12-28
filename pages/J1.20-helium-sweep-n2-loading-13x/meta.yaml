@@ -21,9 +21,9 @@ reference:
   container: "Adsorption 25, 115-133"
   doi: "10.1007/s10450-018-00004-2"
   note: >
-    Read from the page images (journal page = PDF page + 114): Eqs. 1 to 7 (p. 119), 9 to 15 (p. 120), 18 (p. 121),
+    Read from the page images (journal page = PDF page + 114): Eqs. 1 to 7 (p. 119), 9 to 15 (p. 120), 17 and 18 (p. 121),
     19 to 21 (p. 126), 26 (p. 128); Table 1 and the accuracies (p. 123), Table 2 (p. 131), Table 3 (p. 132); Figs. 4a, 5a,
-    6 and 7 from the vector paths. The electronic supplement was not at hand. The flow worth of the N2, the helium balance
+    6 and 7 from the vector paths. The text layer served only to search the paper for a statement. The electronic supplement was not at hand. The flow worth of the N2, the helium balance
     and its bracket are the page's own. No PDF and no page image is stored in the repository.
 
 origin_not_consulted:
@@ -33,7 +33,7 @@ origin_not_consulted:
     note: "As cited by the paper, which finds that its N2 loadings compare well with these (p. 125). Not read."
 
 pymrm_min_version: "3.4.1"
-runtime_seconds: 170
+runtime_seconds: 140
 datasets:
   - wilkins2019-table1.csv
   - wilkins2019-table2.csv
@@ -45,6 +45,7 @@ datasets:
 
 validation:
   - "every row of the check table (numpy and scipy, not the page's code) agrees within its rtol before the first result; its column rows come from an independent finite-volume column"
+  - "the helium balance on beds of known loading with gas in the pores, simulated with the column"
   - "the helium balance on the paper's simulated lines, where the loading at the start is known"
   - "the helium balance on three measured breakthrough curves of N2 alone, against the printed loadings"
   - "a second route to the four loadings: the column fitted to the measured N2 curves"
@@ -57,12 +58,13 @@ adds: >
   worth, the ratio integral and the bracket need no column.
 
 agreement: >
-  Read as ranges, the N2 loadings of the four desorption runs with half helium lie above the printed ones in the two runs with
-  least CO2 and below them in the other two, inside the printed 95 % intervals. On three curves of N2 alone the balance
-  reads high. The column follows the drawn UES and EES lines closely if the simulated bed was filled at 1.0 bar; it does not redraw the
+  Read as ranges, the N2 loadings of the four desorption runs with half helium are 1.1 to 1.8 times the printed ones in the two runs with
+  least CO2 and 0.5 to 0.7 times in the other two, inside the printed 95 % intervals. On three curves of N2 alone the balance
+  reads 11 to 23 % high. The column follows the drawn UES and EES lines closely if the simulated bed was filled at 1.0 bar; it does not redraw the
   breakthrough of the CO2/N2 mixtures. The values are printed on the page and checked by CI.
 
 caveats: >
   The curves are digitised. The paper prints no outlet flows, no single particle radius, no way in which the intervals were made
   and no pressure at which its simulated beds were filled; the gas heat capacity per mole is CHOSEN. Time axis, void fraction and
-  a delay in the recorded composition limit the loadings more than the column does. The balance needs helium in the starting gas and a known sweep flow.
+  a delay in the recorded composition limit the loadings more than the column does. The gas in the pores rests on a particle void fraction that
+  the paper marks as assumed. The balance needs helium in the starting gas, a known sweep flow and the gas volume of the bed with its pores.

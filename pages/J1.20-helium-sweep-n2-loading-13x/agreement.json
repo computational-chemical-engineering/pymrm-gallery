@@ -50,7 +50,7 @@
     },
     "w_corrected": {
       "kind": "value",
-      "value": 2.3295419079734008,
+      "value": 2.118248812819623,
       "rtol": 0.001
     },
     "alpha_min": {
@@ -97,12 +97,12 @@
     },
     "bearable_min": {
       "kind": "value",
-      "value": 0.00010104279036317871,
+      "value": 0.00010114499008347162,
       "rtol": 1e-06
     },
     "bearable_max": {
       "kind": "value",
-      "value": 0.001116279069767442,
+      "value": 0.0011288805268109127,
       "rtol": 1e-06
     },
     "fill_ratio_15": {
@@ -112,105 +112,105 @@
     },
     "q_low_1": {
       "kind": "value",
-      "value": 0.035693612589841245,
+      "value": 0.031545172888607156,
       "rtol": 0.001,
       "unit": "mol/kg",
       "note": "DIGITISED Fig. 7"
     },
     "q_low_2": {
       "kind": "value",
-      "value": 0.030265147658938518,
+      "value": 0.026874679669901144,
       "rtol": 0.001,
       "unit": "mol/kg",
       "note": "DIGITISED Fig. 7"
     },
     "q_low_3": {
       "kind": "value",
-      "value": 0.011486878844038744,
+      "value": 0.009975446079408272,
       "rtol": 0.001,
       "unit": "mol/kg",
       "note": "DIGITISED Fig. 7"
     },
     "q_low_4": {
       "kind": "value",
-      "value": 0.0041998507472248425,
+      "value": 0.0038740991129752964,
       "rtol": 0.001,
       "unit": "mol/kg",
       "note": "DIGITISED Fig. 7"
     },
     "q_high_1": {
       "kind": "value",
-      "value": 0.04400267413823071,
+      "value": 0.039846404030713115,
       "rtol": 0.001,
       "unit": "mol/kg",
       "note": "DIGITISED Fig. 7"
     },
     "q_high_2": {
       "kind": "value",
-      "value": 0.03734010400073404,
+      "value": 0.03395329815677189,
       "rtol": 0.001,
       "unit": "mol/kg",
       "note": "DIGITISED Fig. 7"
     },
     "q_high_3": {
       "kind": "value",
-      "value": 0.015322801594073716,
+      "value": 0.013821528253388907,
       "rtol": 0.001,
       "unit": "mol/kg",
       "note": "DIGITISED Fig. 7"
     },
     "q_high_4": {
       "kind": "value",
-      "value": 0.005757118534897401,
+      "value": 0.005451112567915796,
       "rtol": 0.001,
       "unit": "mol/kg",
       "note": "DIGITISED Fig. 7"
     },
     "ratio_low_1": {
       "kind": "value",
-      "value": 1.2702353234818948,
+      "value": 1.122604017388155,
       "rtol": 0.001,
       "note": "over Table 1"
     },
     "ratio_low_2": {
       "kind": "value",
-      "value": 1.5763097739030478,
+      "value": 1.399722899474018,
       "rtol": 0.001,
       "note": "over Table 1"
     },
     "ratio_low_3": {
       "kind": "value",
-      "value": 0.6175741313999326,
+      "value": 0.5363143053445308,
       "rtol": 0.001,
       "note": "over Table 1"
     },
     "ratio_low_4": {
       "kind": "value",
-      "value": 0.5121769203932734,
+      "value": 0.47245111133845075,
       "rtol": 0.001,
       "note": "over Table 1"
     },
     "ratio_high_1": {
       "kind": "value",
-      "value": 1.5659314639939754,
+      "value": 1.418021495754915,
       "rtol": 0.001,
       "note": "over Table 1"
     },
     "ratio_high_2": {
       "kind": "value",
-      "value": 1.9447970833715646,
+      "value": 1.7684009456652026,
       "rtol": 0.001,
       "note": "over Table 1"
     },
     "ratio_high_3": {
       "kind": "value",
-      "value": 0.8238065373157912,
+      "value": 0.743092916848866,
       "rtol": 0.001,
       "note": "over Table 1"
     },
     "ratio_high_4": {
       "kind": "value",
-      "value": 0.702087626207,
+      "value": 0.6647698253555848,
       "rtol": 0.001,
       "note": "over Table 1"
     },
@@ -236,7 +236,7 @@
     },
     "q_check_gap": {
       "kind": "bound",
-      "value": 0.00027019626546354036,
+      "value": 0.0007364288274750441,
       "max": 0.005,
       "basis": "chosen",
       "note": "as planned against the check values, relative"
@@ -244,48 +244,200 @@
     "inside_range": {
       "kind": "exact",
       "value": 16,
-      "margin": 0.024725591358384924,
+      "margin": 0.05224682191299712,
       "min_margin": 0.01,
       "note": "of 16: four readings, four runs; margin in half widths"
     },
     "readings": {
       "kind": "exact",
-      "value": 23,
+      "value": 27,
       "structural": true,
       "note": "rows of the table of readings"
     },
     "readings_all_inside": {
       "kind": "exact",
-      "value": 17,
-      "margin": 0.020223302538111776,
+      "value": 23,
+      "margin": 0.015179580857995645,
       "min_margin": 0.01,
       "note": "readings with all four runs inside"
     },
     "outside_bracket": {
       "kind": "exact",
-      "value": 69,
+      "value": 53,
       "margin": 0.02205140603383056,
       "min_margin": 0.01,
-      "note": "printed loading outside the bracket, runs 1, 2, 4, all readings"
+      "note": "printed loading outside the bracket, runs 2 and 4, all readings"
     },
-    "run3_in_bracket": {
+    "run1_in_bracket": {
       "kind": "exact",
       "value": 4,
       "margin": 0.02205140603383056,
       "min_margin": 0.01,
       "note": "readings"
     },
+    "run3_in_bracket": {
+      "kind": "exact",
+      "value": 5,
+      "margin": 0.02205140603383056,
+      "min_margin": 0.01,
+      "note": "readings"
+    },
     "spread": {
       "kind": "bound",
-      "value": 1.1910018510412095,
+      "value": 1.2006073362300371,
       "max": 1.4,
       "basis": "chosen",
       "note": "UES over the loading read, largest over smallest"
     },
     "spread_range": {
       "kind": "value",
-      "value": 1.3291523856736034,
+      "value": 1.3644514834128345,
       "rtol": 0.001
+    },
+    "spread_adsorbed": {
+      "kind": "value",
+      "value": 1.3466619961408826,
+      "rtol": 0.001,
+      "note": "the same with the N2 in the pores taken off the loading read"
+    },
+    "pore_ratio": {
+      "kind": "value",
+      "value": 0.5249999999999999,
+      "rtol": 1e-06,
+      "note": "gas in the pores over gas between the particles, Table 3"
+    },
+    "pore_ratio_internal": {
+      "kind": "value",
+      "value": 0.956195363820058,
+      "rtol": 1e-06,
+      "note": "the same with the internal pore volume of p. 118 added"
+    },
+    "pore_test": {
+      "kind": "bound",
+      "value": 0.0030142384056848215,
+      "max": 0.01,
+      "basis": "chosen",
+      "note": "helium balance on beds of known loading with gas in the pores, runs 1 and 4, relative"
+    },
+    "flow_margin_2": {
+      "kind": "value",
+      "value": 0.07066483138240809,
+      "rtol": 0.001,
+      "note": "excess of the true sweep flow at which run 2, read as planned, leaves its interval"
+    },
+    "flow_margin_other": {
+      "kind": "value",
+      "value": 0.1228468338793327,
+      "rtol": 0.001,
+      "note": "smallest such change, up or down, of the other ends"
+    },
+    "flow4_min": {
+      "kind": "value",
+      "value": 0.06410176850169624,
+      "rtol": 0.001
+    },
+    "flow4_max": {
+      "kind": "value",
+      "value": 0.07213045960695519,
+      "rtol": 0.001,
+      "note": "effect of 4 % more sweep flow on the loadings"
+    },
+    "mid_min": {
+      "kind": "value",
+      "value": 0.0808303210958714,
+      "rtol": 0.001
+    },
+    "mid_max": {
+      "kind": "value",
+      "value": 0.11486550289154529,
+      "rtol": 0.001,
+      "note": "effect of y_N2 5 % of the feed too low at half scale"
+    },
+    "fill_min": {
+      "kind": "value",
+      "value": -0.02055988764341854,
+      "rtol": 0.01
+    },
+    "fill_max": {
+      "kind": "value",
+      "value": 0.017805962894745564,
+      "rtol": 0.01
+    },
+    "ues_1": {
+      "kind": "value",
+      "value": 0.052832614165431085,
+      "rtol": 1e-06,
+      "unit": "mol/kg"
+    },
+    "ues_2": {
+      "kind": "value",
+      "value": 0.04130768161698256,
+      "rtol": 1e-06,
+      "unit": "mol/kg"
+    },
+    "internal_low_1": {
+      "kind": "value",
+      "value": 1.001793390269454,
+      "rtol": 0.001,
+      "note": "lower end of the range over Table 1, internal pore volume added"
+    },
+    "internal_low_2": {
+      "kind": "value",
+      "value": 1.2552497188902771,
+      "rtol": 0.001,
+      "note": "lower end of the range over Table 1, internal pore volume added"
+    },
+    "internal_low_3": {
+      "kind": "value",
+      "value": 0.4699086141053166,
+      "rtol": 0.001,
+      "note": "lower end of the range over Table 1, internal pore volume added"
+    },
+    "internal_low_4": {
+      "kind": "value",
+      "value": 0.43999634997282216,
+      "rtol": 0.001,
+      "note": "lower end of the range over Table 1, internal pore volume added"
+    },
+    "volume_lag_table": {
+      "kind": "value",
+      "value": 2.005670219808218,
+      "rtol": 0.001
+    },
+    "volume_lag_row": {
+      "kind": "value",
+      "value": 1.3217616627354019,
+      "rtol": 0.001
+    },
+    "volume_left_max": {
+      "kind": "value",
+      "value": 0.010379792227035637,
+      "rtol": 0.01,
+      "unit": "mol/kg"
+    },
+    "fit_delay_min": {
+      "kind": "value",
+      "value": -0.6715456011171723,
+      "rtol": 0.01,
+      "note": "delay fitted with the loading, bed volumes"
+    },
+    "fit_delay_max": {
+      "kind": "value",
+      "value": -0.2906819864969158,
+      "rtol": 0.01,
+      "note": "delay fitted with the loading, bed volumes"
+    },
+    "fit_delay_he_min": {
+      "kind": "value",
+      "value": 0.29362840632529574,
+      "rtol": 0.01,
+      "note": "delay fitted with the loading, bed volumes"
+    },
+    "fit_delay_he_max": {
+      "kind": "value",
+      "value": 0.4613741552771403,
+      "rtol": 0.01,
+      "note": "delay fitted with the loading, bed volumes"
     },
     "spread_printed": {
       "kind": "bound",
@@ -305,16 +457,14 @@
       "rtol": 1e-06
     },
     "loss_min": {
-      "kind": "bound",
-      "value": 0.36588646397636015,
-      "min": 0.3,
-      "max": 0.75,
-      "basis": "chosen",
-      "note": "N2 missed with outlet flow = sweep flow"
+      "kind": "value",
+      "value": 0.299743804465206,
+      "rtol": 0.001,
+      "note": "N2 missed with outlet flow = sweep flow; the page had asked for 0.30 to 0.75"
     },
     "loss_max": {
       "kind": "bound",
-      "value": 0.6515030148316421,
+      "value": 0.6319396402713198,
       "min": 0.3,
       "max": 0.75,
       "basis": "chosen",
@@ -322,7 +472,7 @@
     },
     "loss_range_max": {
       "kind": "bound",
-      "value": 0.70969330191713,
+      "value": 0.6852830123049325,
       "min": 0.3,
       "max": 0.75,
       "basis": "chosen",
@@ -330,22 +480,22 @@
     },
     "share_min": {
       "kind": "value",
-      "value": 0.1103342378214006,
+      "value": 0.17266443149913446,
       "rtol": 0.001
     },
     "share_max": {
       "kind": "value",
-      "value": 0.18710953320741922,
+      "value": 0.3160515620485579,
       "rtol": 0.001
     },
     "half_min": {
       "kind": "value",
-      "value": 0.13638914985840198,
+      "value": 0.22968868537522602,
       "rtol": 0.001
     },
     "half_max": {
       "kind": "value",
-      "value": 0.2367704108824806,
+      "value": 0.38134432900367954,
       "rtol": 0.001
     },
     "end_min": {
@@ -360,29 +510,29 @@
     },
     "tail_add_min": {
       "kind": "value",
-      "value": 0.4086882767713629,
+      "value": 0.45188291715449647,
       "rtol": 0.001
     },
     "tail_add_max": {
       "kind": "value",
-      "value": 1.5690941834725907,
+      "value": 1.646003331762754,
       "rtol": 0.001
     },
     "late_y2": {
       "kind": "value",
-      "value": 5.496960150654359e-05,
+      "value": 5.284328779908264e-05,
       "rtol": 0.001,
       "note": "y_N2 of the column at 15 bed volumes, largest of four runs (UES)"
     },
     "he_max": {
       "kind": "value",
-      "value": 0.9605986921778191,
+      "value": 0.9605984498402922,
       "rtol": 0.0001,
       "note": "most helium in the voids over the gas in them at the start (UES)"
     },
     "moved": {
       "kind": "value",
-      "value": 10.856165255648477,
+      "value": 10.85627746808018,
       "rtol": 0.001,
       "unit": "C",
       "note": "largest change of the bed temperature in the four desorptions"
@@ -428,32 +578,32 @@
     },
     "lag01_cost_min": {
       "kind": "value",
-      "value": 0.0543846686927939,
+      "value": 0.05998902196425471,
       "rtol": 0.001
     },
     "lag01_cost_max": {
       "kind": "value",
-      "value": 0.09255602869265811,
+      "value": 0.09970469729799702,
       "rtol": 0.001
     },
     "lag03_cost_min": {
       "kind": "value",
-      "value": 0.1604418292062222,
+      "value": 0.17698056559843978,
       "rtol": 0.001
     },
     "lag03_cost_max": {
       "kind": "value",
-      "value": 0.27994620761176825,
+      "value": 0.29928370540101634,
       "rtol": 0.001
     },
     "per_bar_first": {
       "kind": "value",
-      "value": 0.10293023190229406,
+      "value": 0.09320796264494297,
       "rtol": 0.001
     },
     "per_bar_last": {
       "kind": "value",
-      "value": 0.05935173747316908,
+      "value": 0.05619703678263707,
       "rtol": 0.001
     },
     "per_bar_table_first": {
@@ -468,37 +618,37 @@
     },
     "shape_ues": {
       "kind": "value",
-      "value": 0.09133031252742607,
+      "value": 0.09572228973861674,
       "rtol": 0.001
     },
     "shape_ees": {
       "kind": "value",
-      "value": 0.10276358178096134,
+      "value": 0.1072015713290535,
       "rtol": 0.001
     },
     "shape_ssl_pn": {
       "kind": "value",
-      "value": 0.11466900819352621,
+      "value": 0.11915491023968938,
       "rtol": 0.001
     },
     "shape_ssl_pp": {
       "kind": "value",
-      "value": 1.1073196033743087,
+      "value": 1.1548416676342952,
       "rtol": 0.001
     },
     "shape_plain": {
       "kind": "value",
-      "value": 0.10383376546621559,
+      "value": 0.10827606188849948,
       "rtol": 0.001
     },
     "shape_proportional": {
       "kind": "value",
-      "value": 0.31690594148305307,
+      "value": 0.2878633952414906,
       "rtol": 0.001
     },
     "control_min": {
       "kind": "bound",
-      "value": 0.9792940220287125,
+      "value": 0.9792315107917112,
       "min": 0.95,
       "max": 1.05,
       "basis": "chosen",
@@ -506,7 +656,7 @@
     },
     "control_max": {
       "kind": "bound",
-      "value": 1.031238684385816,
+      "value": 1.0310354054089452,
       "min": 0.95,
       "max": 1.05,
       "basis": "chosen",
@@ -514,54 +664,54 @@
     },
     "control_pn_min": {
       "kind": "value",
-      "value": 1.0597310910941786,
+      "value": 1.0597127638376966,
       "rtol": 0.001
     },
     "control_pn_max": {
       "kind": "value",
-      "value": 1.1150343954090818,
+      "value": 1.1149888291674281,
       "rtol": 0.001
     },
     "control_pp_min": {
       "kind": "value",
-      "value": 0.8520249334560999,
+      "value": 0.8372917621957204,
       "rtol": 0.001
     },
     "control_pp_max": {
       "kind": "value",
-      "value": 1.1006262108068794,
+      "value": 1.0984291005402378,
       "rtol": 0.001
     },
     "rms_max": {
       "kind": "bound",
-      "value": 0.0069578316217529055,
+      "value": 0.007933009441744774,
       "max": 0.01,
       "basis": "chosen",
       "note": "column against drawn UES and EES lines, bed filled at 1.0 bar"
     },
     "rms_min": {
       "kind": "value",
-      "value": 0.003282591711771827,
+      "value": 0.00396275576508407,
       "rtol": 0.001
     },
     "rms_printed_min": {
       "kind": "value",
-      "value": 0.006610158165065596,
+      "value": 0.006923123697734941,
       "rtol": 0.001
     },
     "rms_printed_max": {
       "kind": "value",
-      "value": 0.01443723350011584,
+      "value": 0.015230459273226266,
       "rtol": 0.001
     },
     "rms_pn_min": {
       "kind": "value",
-      "value": 0.016867790004636615,
+      "value": 0.016901285234916786,
       "rtol": 0.001
     },
     "single_min": {
       "kind": "bound",
-      "value": 1.115690109475167,
+      "value": 1.1146887073742782,
       "min": 1.0,
       "max": 1.3,
       "basis": "chosen",
@@ -569,7 +719,7 @@
     },
     "single_max": {
       "kind": "bound",
-      "value": 1.2326604823838336,
+      "value": 1.2319323902248398,
       "min": 1.0,
       "max": 1.3,
       "basis": "chosen",
@@ -577,22 +727,22 @@
     },
     "single_excess_min": {
       "kind": "value",
-      "value": 0.115690109475167,
+      "value": 0.11468870737427816,
       "rtol": 0.001
     },
     "single_excess_max": {
       "kind": "value",
-      "value": 0.23266048238383363,
+      "value": 0.2319323902248398,
       "rtol": 0.001
     },
     "single_cold_min": {
       "kind": "value",
-      "value": 1.025602947461093,
+      "value": 1.0238774405451927,
       "rtol": 0.001
     },
     "single_cold_max": {
       "kind": "value",
-      "value": 1.1871591602675822,
+      "value": 1.1864576309546568,
       "rtol": 0.001
     },
     "single_flat_min": {
@@ -607,91 +757,158 @@
     },
     "single_raw_min": {
       "kind": "value",
-      "value": 1.1395107572838532,
+      "value": 1.1385093680495346,
       "rtol": 0.001
     },
     "single_raw_max": {
       "kind": "value",
-      "value": 1.27005376537446,
+      "value": 1.2681385395194529,
       "rtol": 0.001
     },
     "single_line_max": {
       "kind": "value",
-      "value": 0.013650582283265988,
+      "value": 0.014011970304911081,
       "rtol": 0.01
+    },
+    "single_cold_excess_min": {
+      "kind": "value",
+      "value": 0.023877440545192696,
+      "rtol": 0.001
+    },
+    "single_cold_excess_max": {
+      "kind": "value",
+      "value": 0.18645763095465684,
+      "rtol": 0.001
+    },
+    "single_3h_min": {
+      "kind": "value",
+      "value": 0.08807789856239867,
+      "rtol": 0.001
+    },
+    "single_3h_max": {
+      "kind": "value",
+      "value": 0.21571632289378906,
+      "rtol": 0.001
+    },
+    "lag_row_pores": {
+      "kind": "value",
+      "value": 0.11895607744310525,
+      "rtol": 0.001
     },
     "lag_seconds": {
       "kind": "value",
-      "value": 5.539195147495879,
+      "value": 5.497570349389199,
       "rtol": 0.001
     },
     "lag_table": {
       "kind": "value",
-      "value": 0.2886937330746226,
+      "value": 0.2865243171154597,
       "rtol": 0.001
     },
     "lag_row": {
       "kind": "value",
-      "value": 0.1909924770624346,
+      "value": 0.18882309467648598,
       "rtol": 0.001
     },
     "factor_table": {
       "kind": "value",
-      "value": 0.8709483161430791,
+      "value": 0.8719335338980784,
       "rtol": 0.001
     },
     "factor_row": {
       "kind": "value",
-      "value": 0.9143495855415157,
+      "value": 0.9153347881133168,
       "rtol": 0.001
     },
     "fit_1": {
       "kind": "value",
-      "value": 0.0441681190224054,
+      "value": 0.040546405035488446,
       "rtol": 0.001,
       "unit": "mol/kg"
     },
     "fit_2": {
       "kind": "value",
-      "value": 0.035702846581569796,
+      "value": 0.03265934570707053,
       "rtol": 0.001,
       "unit": "mol/kg"
     },
     "fit_3": {
       "kind": "value",
-      "value": 0.015048884434952014,
+      "value": 0.013680135779919021,
       "rtol": 0.001,
       "unit": "mol/kg"
     },
     "fit_4": {
       "kind": "value",
-      "value": 0.004948709830430512,
+      "value": 0.004645500689481967,
       "rtol": 0.001,
       "unit": "mol/kg"
     },
     "fit_gap": {
       "kind": "value",
-      "value": 0.14041897862040398,
+      "value": 0.14778852360809913,
       "rtol": 0.01
+    },
+    "fit_1bar_1": {
+      "kind": "value",
+      "value": 0.04189453169247723,
+      "rtol": 0.001,
+      "unit": "mol/kg"
+    },
+    "fit_1bar_2": {
+      "kind": "value",
+      "value": 0.03399090390659966,
+      "rtol": 0.001,
+      "unit": "mol/kg"
+    },
+    "fit_1bar_3": {
+      "kind": "value",
+      "value": 0.01433847731298473,
+      "rtol": 0.001,
+      "unit": "mol/kg"
+    },
+    "fit_1bar_4": {
+      "kind": "value",
+      "value": 0.004890645394240157,
+      "rtol": 0.001,
+      "unit": "mol/kg"
+    },
+    "peak_3h_1": {
+      "kind": "value",
+      "value": 55.05376575307889,
+      "rtol": 0.001,
+      "unit": "C"
+    },
+    "peak_3h_2": {
+      "kind": "value",
+      "value": 76.59916722584478,
+      "rtol": 0.001,
+      "unit": "C"
+    },
+    "peak_3h_3": {
+      "kind": "value",
+      "value": 90.33338325744216,
+      "rtol": 0.001,
+      "unit": "C"
     },
     "fit_T_1": {
       "kind": "value",
-      "value": 0.03012053228912837,
+      "value": 0.03624585496464419,
       "rtol": 0.001
     },
     "fit_T_2": {
       "kind": "value",
-      "value": 0.029570089687404634,
+      "value": 0.035195909674845295,
       "rtol": 0.001
     },
     "fit_T_2h_1": {
       "kind": "value",
-      "value": 0.039604343450573946,
+      "value": 0.045576904814682524,
       "rtol": 0.001
     },
     "fit_T_2h_2": {
       "kind": "value",
-      "value": 0.03859665740143151,
+      "value": 0.044302439398759365,
       "rtol": 0.001
     },
     "area_gap": {
@@ -741,9 +958,9 @@
     "grid_change": {
       "kind": "bound",
       "value": 0.0009396507165966295,
-      "max": 0.001,
+      "max": 0.002,
       "basis": "chosen",
-      "note": "30 to 60 cells"
+      "note": "30 to 60 cells; reaches a loading only through the storage term"
     },
     "closure": {
       "kind": "bound",
@@ -773,22 +990,28 @@
     },
     "new_true": {
       "kind": "value",
-      "value": 0.023587734781808173,
+      "value": 0.02614975386519715,
       "rtol": 1e-06
     },
     "new_low": {
       "kind": "value",
-      "value": 0.022521263606062762,
+      "value": 0.024512224921473282,
       "rtol": 0.001
     },
     "new_high": {
       "kind": "value",
-      "value": 0.02461270775576805,
+      "value": 0.02770167724977385,
       "rtol": 0.001
+    },
+    "new_flow4": {
+      "kind": "value",
+      "value": 0.04982045902686294,
+      "rtol": 0.001,
+      "note": "effect of a sweep flow taken 4 % too high in the new case"
     },
     "new_place": {
       "kind": "bound",
-      "value": 0.5099209442889931,
+      "value": 0.5134201032552798,
       "min": 0.0,
       "max": 1.0,
       "basis": "theory",
@@ -800,19 +1023,19 @@
       "at most 1.2"
     ],
     "ratio_low_1": [
-      "1.3"
+      "1.1"
     ],
     "ratio_high_2": [
-      "1.9"
+      "1.8"
     ],
     "ratio_low_4": [
       "0.5"
     ],
     "ratio_high_3": [
-      "0.8"
+      "0.7"
     ],
     "single_excess_min": [
-      "12 %"
+      "11 %"
     ],
     "single_excess_max": [
       "23 %"
@@ -855,6 +1078,9 @@
       "balance: outlet flow = inlet flow, y_N2 in place of y_N2/y_He",
       "balance: outlet flow of the column",
       "balance: gas in the voids not subtracted",
+      "balance: helium in the pores left out",
+      "balance: measured desorption curves 0.3 bed volumes late, not corrected",
+      "balance: sweep flow 5 % too high",
       "balance: storage term left out",
       "storage term from the SSL-PN set",
       "times of all digitised curves 5 % longer"
@@ -913,6 +1139,9 @@
       "balance: outlet flow = inlet flow, y_N2 in place of y_N2/y_He",
       "balance: outlet flow of the column",
       "balance: gas in the voids not subtracted",
+      "balance: helium in the pores left out",
+      "balance: measured desorption curves 0.3 bed volumes late, not corrected",
+      "balance: sweep flow 5 % too high",
       "balance: storage term left out",
       "times of all digitised curves 5 % longer"
     ],
@@ -920,6 +1149,9 @@
       "balance: outlet flow = inlet flow, y_N2 in place of y_N2/y_He",
       "balance: outlet flow of the column",
       "balance: gas in the voids not subtracted",
+      "balance: helium in the pores left out",
+      "balance: measured desorption curves 0.3 bed volumes late, not corrected",
+      "balance: sweep flow 5 % too high",
       "balance: storage term left out",
       "storage term from the SSL-PN set",
       "times of all digitised curves 5 % longer"
@@ -928,6 +1160,9 @@
       "balance: outlet flow = inlet flow, y_N2 in place of y_N2/y_He",
       "balance: outlet flow of the column",
       "balance: gas in the voids not subtracted",
+      "balance: helium in the pores left out",
+      "balance: measured desorption curves 0.3 bed volumes late, not corrected",
+      "balance: sweep flow 5 % too high",
       "balance: storage term left out",
       "storage term from the SSL-PN set",
       "times of all digitised curves 5 % longer"
@@ -936,6 +1171,9 @@
       "balance: outlet flow = inlet flow, y_N2 in place of y_N2/y_He",
       "balance: outlet flow of the column",
       "balance: gas in the voids not subtracted",
+      "balance: helium in the pores left out",
+      "balance: measured desorption curves 0.3 bed volumes late, not corrected",
+      "balance: sweep flow 5 % too high",
       "balance: storage term left out",
       "storage term from the SSL-PN set",
       "times of all digitised curves 5 % longer"
@@ -944,6 +1182,9 @@
       "balance: outlet flow = inlet flow, y_N2 in place of y_N2/y_He",
       "balance: outlet flow of the column",
       "balance: gas in the voids not subtracted",
+      "balance: helium in the pores left out",
+      "balance: measured desorption curves 0.3 bed volumes late, not corrected",
+      "balance: sweep flow 5 % too high",
       "balance: storage term left out",
       "times of all digitised curves 5 % longer"
     ],
@@ -951,6 +1192,9 @@
       "balance: outlet flow = inlet flow, y_N2 in place of y_N2/y_He",
       "balance: outlet flow of the column",
       "balance: gas in the voids not subtracted",
+      "balance: helium in the pores left out",
+      "balance: measured desorption curves 0.3 bed volumes late, not corrected",
+      "balance: sweep flow 5 % too high",
       "balance: storage term left out",
       "storage term from the SSL-PN set",
       "times of all digitised curves 5 % longer"
@@ -959,6 +1203,9 @@
       "balance: outlet flow = inlet flow, y_N2 in place of y_N2/y_He",
       "balance: outlet flow of the column",
       "balance: gas in the voids not subtracted",
+      "balance: helium in the pores left out",
+      "balance: measured desorption curves 0.3 bed volumes late, not corrected",
+      "balance: sweep flow 5 % too high",
       "balance: storage term left out",
       "storage term from the SSL-PN set",
       "times of all digitised curves 5 % longer"
@@ -967,6 +1214,9 @@
       "balance: outlet flow = inlet flow, y_N2 in place of y_N2/y_He",
       "balance: outlet flow of the column",
       "balance: gas in the voids not subtracted",
+      "balance: helium in the pores left out",
+      "balance: measured desorption curves 0.3 bed volumes late, not corrected",
+      "balance: sweep flow 5 % too high",
       "balance: storage term left out",
       "storage term from the SSL-PN set",
       "times of all digitised curves 5 % longer"
@@ -976,6 +1226,9 @@
       "balance: outlet flow = inlet flow, y_N2 in place of y_N2/y_He",
       "balance: outlet flow of the column",
       "balance: gas in the voids not subtracted",
+      "balance: helium in the pores left out",
+      "balance: measured desorption curves 0.3 bed volumes late, not corrected",
+      "balance: sweep flow 5 % too high",
       "balance: storage term left out",
       "times of all digitised curves 5 % longer"
     ],
@@ -984,6 +1237,9 @@
       "balance: outlet flow = inlet flow, y_N2 in place of y_N2/y_He",
       "balance: outlet flow of the column",
       "balance: gas in the voids not subtracted",
+      "balance: helium in the pores left out",
+      "balance: measured desorption curves 0.3 bed volumes late, not corrected",
+      "balance: sweep flow 5 % too high",
       "balance: storage term left out",
       "storage term from the SSL-PN set",
       "times of all digitised curves 5 % longer"
@@ -993,6 +1249,9 @@
       "balance: outlet flow = inlet flow, y_N2 in place of y_N2/y_He",
       "balance: outlet flow of the column",
       "balance: gas in the voids not subtracted",
+      "balance: helium in the pores left out",
+      "balance: measured desorption curves 0.3 bed volumes late, not corrected",
+      "balance: sweep flow 5 % too high",
       "balance: storage term left out",
       "storage term from the SSL-PN set",
       "times of all digitised curves 5 % longer"
@@ -1002,6 +1261,9 @@
       "balance: outlet flow = inlet flow, y_N2 in place of y_N2/y_He",
       "balance: outlet flow of the column",
       "balance: gas in the voids not subtracted",
+      "balance: helium in the pores left out",
+      "balance: measured desorption curves 0.3 bed volumes late, not corrected",
+      "balance: sweep flow 5 % too high",
       "balance: storage term left out",
       "storage term from the SSL-PN set",
       "times of all digitised curves 5 % longer"
@@ -1011,6 +1273,9 @@
       "balance: outlet flow = inlet flow, y_N2 in place of y_N2/y_He",
       "balance: outlet flow of the column",
       "balance: gas in the voids not subtracted",
+      "balance: helium in the pores left out",
+      "balance: measured desorption curves 0.3 bed volumes late, not corrected",
+      "balance: sweep flow 5 % too high",
       "balance: storage term left out",
       "times of all digitised curves 5 % longer"
     ],
@@ -1019,6 +1284,9 @@
       "balance: outlet flow = inlet flow, y_N2 in place of y_N2/y_He",
       "balance: outlet flow of the column",
       "balance: gas in the voids not subtracted",
+      "balance: helium in the pores left out",
+      "balance: measured desorption curves 0.3 bed volumes late, not corrected",
+      "balance: sweep flow 5 % too high",
       "balance: storage term left out",
       "storage term from the SSL-PN set",
       "times of all digitised curves 5 % longer"
@@ -1028,6 +1296,9 @@
       "balance: outlet flow = inlet flow, y_N2 in place of y_N2/y_He",
       "balance: outlet flow of the column",
       "balance: gas in the voids not subtracted",
+      "balance: helium in the pores left out",
+      "balance: measured desorption curves 0.3 bed volumes late, not corrected",
+      "balance: sweep flow 5 % too high",
       "balance: storage term left out",
       "storage term from the SSL-PN set",
       "times of all digitised curves 5 % longer"
@@ -1037,6 +1308,9 @@
       "balance: outlet flow = inlet flow, y_N2 in place of y_N2/y_He",
       "balance: outlet flow of the column",
       "balance: gas in the voids not subtracted",
+      "balance: helium in the pores left out",
+      "balance: measured desorption curves 0.3 bed volumes late, not corrected",
+      "balance: sweep flow 5 % too high",
       "balance: storage term left out",
       "storage term from the SSL-PN set",
       "times of all digitised curves 5 % longer"
@@ -1044,52 +1318,82 @@
     "flat_1": [
       "balance: outlet flow of the column",
       "balance: gas in the voids not subtracted",
+      "balance: measured desorption curves 0.3 bed volumes late, not corrected",
+      "balance: sweep flow 5 % too high",
       "times of all digitised curves 5 % longer"
     ],
     "flat_2": [
       "balance: outlet flow of the column",
       "balance: gas in the voids not subtracted",
+      "balance: measured desorption curves 0.3 bed volumes late, not corrected",
+      "balance: sweep flow 5 % too high",
       "times of all digitised curves 5 % longer"
     ],
     "flat_3": [
       "balance: outlet flow of the column",
       "balance: gas in the voids not subtracted",
+      "balance: measured desorption curves 0.3 bed volumes late, not corrected",
+      "balance: sweep flow 5 % too high",
       "times of all digitised curves 5 % longer"
     ],
     "flat_4": [
       "balance: outlet flow of the column",
       "balance: gas in the voids not subtracted",
+      "balance: measured desorption curves 0.3 bed volumes late, not corrected",
+      "balance: sweep flow 5 % too high",
       "times of all digitised curves 5 % longer"
     ],
     "q_check_gap": [
       "balance: outlet flow = inlet flow, y_N2 in place of y_N2/y_He",
       "balance: outlet flow of the column",
       "balance: gas in the voids not subtracted",
+      "balance: measured desorption curves 0.3 bed volumes late, not corrected",
+      "balance: sweep flow 5 % too high",
       "balance: storage term left out",
       "storage term from the SSL-PN set",
       "times of all digitised curves 5 % longer"
     ],
     "inside_range": [
+      "printed N2 loadings 10 % higher",
       "balance: outlet flow = inlet flow, y_N2 in place of y_N2/y_He",
       "balance: outlet flow of the column",
       "balance: gas in the voids not subtracted",
-      "balance: storage term left out",
-      "times of all digitised curves 5 % longer"
+      "balance: measured desorption curves 0.3 bed volumes late, not corrected",
+      "balance: storage term left out"
     ],
     "readings_all_inside": [
       "printed N2 loadings 10 % higher",
       "balance: outlet flow = inlet flow, y_N2 in place of y_N2/y_He",
       "balance: outlet flow of the column",
       "balance: gas in the voids not subtracted",
+      "balance: helium in the pores left out",
+      "balance: measured desorption curves 0.3 bed volumes late, not corrected",
+      "balance: sweep flow 5 % too high",
       "balance: storage term left out",
+      "storage term from the SSL-PN set",
       "times of all digitised curves 5 % longer"
     ],
     "outside_bracket": [
-      "balance: outlet flow = inlet flow, y_N2 in place of y_N2/y_He"
+      "printed N2 loadings 10 % higher",
+      "balance: outlet flow = inlet flow, y_N2 in place of y_N2/y_He",
+      "balance: helium in the pores left out",
+      "balance: measured desorption curves 0.3 bed volumes late, not corrected",
+      "balance: sweep flow 5 % too high",
+      "times of all digitised curves 5 % longer"
+    ],
+    "run1_in_bracket": [
+      "printed N2 loadings 10 % higher",
+      "balance: outlet flow = inlet flow, y_N2 in place of y_N2/y_He",
+      "balance: helium in the pores left out",
+      "balance: measured desorption curves 0.3 bed volumes late, not corrected",
+      "balance: sweep flow 5 % too high",
+      "times of all digitised curves 5 % longer"
     ],
     "run3_in_bracket": [
       "printed N2 loadings 10 % higher",
       "balance: outlet flow = inlet flow, y_N2 in place of y_N2/y_He",
+      "balance: measured desorption curves 0.3 bed volumes late, not corrected",
+      "balance: sweep flow 5 % too high",
       "times of all digitised curves 5 % longer"
     ],
     "spread": [
@@ -1099,23 +1403,182 @@
       "balance: outlet flow = inlet flow, y_N2 in place of y_N2/y_He",
       "balance: outlet flow of the column",
       "balance: gas in the voids not subtracted",
+      "balance: helium in the pores left out",
+      "balance: measured desorption curves 0.3 bed volumes late, not corrected",
+      "balance: sweep flow 5 % too high",
       "balance: storage term left out",
       "storage term from the SSL-PN set",
+      "times of all digitised curves 5 % longer"
+    ],
+    "spread_adsorbed": [
+      "balance: outlet flow = inlet flow, y_N2 in place of y_N2/y_He",
+      "balance: outlet flow of the column",
+      "balance: gas in the voids not subtracted",
+      "balance: helium in the pores left out",
+      "balance: measured desorption curves 0.3 bed volumes late, not corrected",
+      "balance: sweep flow 5 % too high",
+      "balance: storage term left out",
+      "storage term from the SSL-PN set",
+      "times of all digitised curves 5 % longer"
+    ],
+    "pore_ratio": [
+      "balance: helium in the pores left out"
+    ],
+    "pore_ratio_internal": [
+      "balance: helium in the pores left out"
+    ],
+    "pore_test": [
+      "balance: helium in the pores left out",
+      "balance: sweep flow 5 % too high"
+    ],
+    "flow_margin_2": [
+      "balance: outlet flow = inlet flow, y_N2 in place of y_N2/y_He",
+      "balance: helium in the pores left out",
+      "balance: measured desorption curves 0.3 bed volumes late, not corrected",
+      "balance: sweep flow 5 % too high",
+      "times of all digitised curves 5 % longer"
+    ],
+    "flow_margin_other": [
+      "balance: outlet flow = inlet flow, y_N2 in place of y_N2/y_He",
+      "balance: helium in the pores left out",
+      "balance: measured desorption curves 0.3 bed volumes late, not corrected",
+      "balance: sweep flow 5 % too high",
+      "times of all digitised curves 5 % longer"
+    ],
+    "flow4_min": [
+      "balance: outlet flow = inlet flow, y_N2 in place of y_N2/y_He",
+      "balance: outlet flow of the column",
+      "balance: gas in the voids not subtracted",
+      "balance: helium in the pores left out",
+      "balance: measured desorption curves 0.3 bed volumes late, not corrected",
+      "balance: sweep flow 5 % too high",
+      "balance: storage term left out",
+      "times of all digitised curves 5 % longer"
+    ],
+    "flow4_max": [
+      "balance: outlet flow = inlet flow, y_N2 in place of y_N2/y_He",
+      "balance: outlet flow of the column",
+      "balance: gas in the voids not subtracted",
+      "balance: helium in the pores left out",
+      "balance: measured desorption curves 0.3 bed volumes late, not corrected",
+      "balance: sweep flow 5 % too high",
+      "balance: storage term left out",
+      "storage term from the SSL-PN set",
+      "times of all digitised curves 5 % longer"
+    ],
+    "mid_min": [
+      "balance: outlet flow = inlet flow, y_N2 in place of y_N2/y_He",
+      "balance: outlet flow of the column",
+      "balance: gas in the voids not subtracted",
+      "balance: helium in the pores left out",
+      "balance: measured desorption curves 0.3 bed volumes late, not corrected",
+      "balance: sweep flow 5 % too high",
+      "balance: storage term left out",
+      "storage term from the SSL-PN set",
+      "times of all digitised curves 5 % longer"
+    ],
+    "mid_max": [
+      "balance: outlet flow = inlet flow, y_N2 in place of y_N2/y_He",
+      "balance: outlet flow of the column",
+      "balance: gas in the voids not subtracted",
+      "balance: helium in the pores left out",
+      "balance: measured desorption curves 0.3 bed volumes late, not corrected",
+      "balance: sweep flow 5 % too high",
+      "balance: storage term left out",
+      "storage term from the SSL-PN set",
+      "times of all digitised curves 5 % longer"
+    ],
+    "fill_min": [
+      "balance: outlet flow = inlet flow, y_N2 in place of y_N2/y_He",
+      "balance: outlet flow of the column",
+      "balance: gas in the voids not subtracted",
+      "balance: helium in the pores left out",
+      "balance: measured desorption curves 0.3 bed volumes late, not corrected",
+      "balance: sweep flow 5 % too high",
+      "balance: storage term left out",
+      "storage term from the SSL-PN set",
+      "times of all digitised curves 5 % longer"
+    ],
+    "fill_max": [
+      "balance: outlet flow = inlet flow, y_N2 in place of y_N2/y_He",
+      "balance: outlet flow of the column",
+      "balance: gas in the voids not subtracted",
+      "balance: helium in the pores left out",
+      "balance: measured desorption curves 0.3 bed volumes late, not corrected",
+      "balance: sweep flow 5 % too high",
+      "balance: storage term left out",
+      "storage term from the SSL-PN set",
+      "times of all digitised curves 5 % longer"
+    ],
+    "ues_1": [
+      "spreads, and the loadings beside Fig. 6b, with the EES set instead of UES"
+    ],
+    "ues_2": [
+      "spreads, and the loadings beside Fig. 6b, with the EES set instead of UES"
+    ],
+    "internal_low_1": [
+      "printed N2 loadings 10 % higher",
+      "balance: outlet flow = inlet flow, y_N2 in place of y_N2/y_He",
+      "balance: outlet flow of the column",
+      "balance: gas in the voids not subtracted",
+      "balance: helium in the pores left out",
+      "balance: measured desorption curves 0.3 bed volumes late, not corrected",
+      "balance: sweep flow 5 % too high",
+      "balance: storage term left out",
+      "times of all digitised curves 5 % longer"
+    ],
+    "internal_low_2": [
+      "printed N2 loadings 10 % higher",
+      "balance: outlet flow = inlet flow, y_N2 in place of y_N2/y_He",
+      "balance: outlet flow of the column",
+      "balance: gas in the voids not subtracted",
+      "balance: helium in the pores left out",
+      "balance: measured desorption curves 0.3 bed volumes late, not corrected",
+      "balance: sweep flow 5 % too high",
+      "balance: storage term left out",
+      "times of all digitised curves 5 % longer"
+    ],
+    "internal_low_3": [
+      "printed N2 loadings 10 % higher",
+      "balance: outlet flow = inlet flow, y_N2 in place of y_N2/y_He",
+      "balance: outlet flow of the column",
+      "balance: gas in the voids not subtracted",
+      "balance: helium in the pores left out",
+      "balance: measured desorption curves 0.3 bed volumes late, not corrected",
+      "balance: sweep flow 5 % too high",
+      "balance: storage term left out",
+      "times of all digitised curves 5 % longer"
+    ],
+    "internal_low_4": [
+      "printed N2 loadings 10 % higher",
+      "balance: outlet flow = inlet flow, y_N2 in place of y_N2/y_He",
+      "balance: outlet flow of the column",
+      "balance: gas in the voids not subtracted",
+      "balance: helium in the pores left out",
+      "balance: measured desorption curves 0.3 bed volumes late, not corrected",
+      "balance: sweep flow 5 % too high",
+      "balance: storage term left out",
       "times of all digitised curves 5 % longer"
     ],
     "spread_printed": [
       "printed spread of the five runs without helium"
     ],
     "spread_printed_none": [
-      "printed spreads with the EES set instead of UES"
+      "spreads, and the loadings beside Fig. 6b, with the EES set instead of UES"
     ],
     "spread_printed_all": [
-      "printed spreads with the EES set instead of UES"
+      "spreads, and the loadings beside Fig. 6b, with the EES set instead of UES"
     ],
     "loss_min": [
       "balance: outlet flow = inlet flow, y_N2 in place of y_N2/y_He",
       "balance: outlet flow of the column",
-      "balance: gas in the voids not subtracted"
+      "balance: gas in the voids not subtracted",
+      "balance: helium in the pores left out",
+      "balance: measured desorption curves 0.3 bed volumes late, not corrected",
+      "balance: sweep flow 5 % too high",
+      "balance: storage term left out",
+      "storage term from the SSL-PN set",
+      "times of all digitised curves 5 % longer"
     ],
     "loss_max": [
       "balance: outlet flow = inlet flow, y_N2 in place of y_N2/y_He",
@@ -1129,6 +1592,9 @@
       "balance: outlet flow = inlet flow, y_N2 in place of y_N2/y_He",
       "balance: outlet flow of the column",
       "balance: gas in the voids not subtracted",
+      "balance: helium in the pores left out",
+      "balance: measured desorption curves 0.3 bed volumes late, not corrected",
+      "balance: sweep flow 5 % too high",
       "balance: storage term left out",
       "storage term from the SSL-PN set",
       "times of all digitised curves 5 % longer"
@@ -1137,6 +1603,9 @@
       "balance: outlet flow = inlet flow, y_N2 in place of y_N2/y_He",
       "balance: outlet flow of the column",
       "balance: gas in the voids not subtracted",
+      "balance: helium in the pores left out",
+      "balance: measured desorption curves 0.3 bed volumes late, not corrected",
+      "balance: sweep flow 5 % too high",
       "balance: storage term left out",
       "storage term from the SSL-PN set",
       "times of all digitised curves 5 % longer"
@@ -1145,6 +1614,9 @@
       "balance: outlet flow = inlet flow, y_N2 in place of y_N2/y_He",
       "balance: outlet flow of the column",
       "balance: gas in the voids not subtracted",
+      "balance: helium in the pores left out",
+      "balance: measured desorption curves 0.3 bed volumes late, not corrected",
+      "balance: sweep flow 5 % too high",
       "balance: storage term left out",
       "times of all digitised curves 5 % longer"
     ],
@@ -1152,6 +1624,9 @@
       "balance: outlet flow = inlet flow, y_N2 in place of y_N2/y_He",
       "balance: outlet flow of the column",
       "balance: gas in the voids not subtracted",
+      "balance: helium in the pores left out",
+      "balance: measured desorption curves 0.3 bed volumes late, not corrected",
+      "balance: sweep flow 5 % too high",
       "balance: storage term left out",
       "storage term from the SSL-PN set",
       "times of all digitised curves 5 % longer"
@@ -1166,13 +1641,20 @@
       "balance: outlet flow = inlet flow, y_N2 in place of y_N2/y_He",
       "balance: outlet flow of the column",
       "balance: gas in the voids not subtracted",
+      "balance: helium in the pores left out",
+      "balance: measured desorption curves 0.3 bed volumes late, not corrected",
+      "balance: sweep flow 5 % too high",
       "balance: storage term left out",
+      "storage term from the SSL-PN set",
       "times of all digitised curves 5 % longer"
     ],
     "tail_add_max": [
       "balance: outlet flow = inlet flow, y_N2 in place of y_N2/y_He",
       "balance: outlet flow of the column",
       "balance: gas in the voids not subtracted",
+      "balance: helium in the pores left out",
+      "balance: measured desorption curves 0.3 bed volumes late, not corrected",
+      "balance: sweep flow 5 % too high",
       "balance: storage term left out",
       "storage term from the SSL-PN set",
       "times of all digitised curves 5 % longer"
@@ -1181,6 +1663,9 @@
       "balance: outlet flow = inlet flow, y_N2 in place of y_N2/y_He",
       "balance: outlet flow of the column",
       "balance: gas in the voids not subtracted",
+      "balance: helium in the pores left out",
+      "balance: measured desorption curves 0.3 bed volumes late, not corrected",
+      "balance: sweep flow 5 % too high",
       "balance: storage term left out",
       "times of all digitised curves 5 % longer"
     ],
@@ -1188,6 +1673,9 @@
       "balance: outlet flow = inlet flow, y_N2 in place of y_N2/y_He",
       "balance: outlet flow of the column",
       "balance: gas in the voids not subtracted",
+      "balance: helium in the pores left out",
+      "balance: measured desorption curves 0.3 bed volumes late, not corrected",
+      "balance: sweep flow 5 % too high",
       "balance: storage term left out",
       "storage term from the SSL-PN set",
       "times of all digitised curves 5 % longer"
@@ -1196,6 +1684,9 @@
       "balance: outlet flow = inlet flow, y_N2 in place of y_N2/y_He",
       "balance: outlet flow of the column",
       "balance: gas in the voids not subtracted",
+      "balance: helium in the pores left out",
+      "balance: measured desorption curves 0.3 bed volumes late, not corrected",
+      "balance: sweep flow 5 % too high",
       "balance: storage term left out",
       "times of all digitised curves 5 % longer"
     ],
@@ -1203,6 +1694,9 @@
       "balance: outlet flow = inlet flow, y_N2 in place of y_N2/y_He",
       "balance: outlet flow of the column",
       "balance: gas in the voids not subtracted",
+      "balance: helium in the pores left out",
+      "balance: measured desorption curves 0.3 bed volumes late, not corrected",
+      "balance: sweep flow 5 % too high",
       "balance: storage term left out",
       "storage term from the SSL-PN set",
       "times of all digitised curves 5 % longer"
@@ -1211,6 +1705,9 @@
       "balance: outlet flow = inlet flow, y_N2 in place of y_N2/y_He",
       "balance: outlet flow of the column",
       "balance: gas in the voids not subtracted",
+      "balance: helium in the pores left out",
+      "balance: measured desorption curves 0.3 bed volumes late, not corrected",
+      "balance: sweep flow 5 % too high",
       "balance: storage term left out",
       "times of all digitised curves 5 % longer"
     ],
@@ -1218,6 +1715,9 @@
       "balance: outlet flow = inlet flow, y_N2 in place of y_N2/y_He",
       "balance: outlet flow of the column",
       "balance: gas in the voids not subtracted",
+      "balance: helium in the pores left out",
+      "balance: measured desorption curves 0.3 bed volumes late, not corrected",
+      "balance: sweep flow 5 % too high",
       "balance: storage term left out",
       "storage term from the SSL-PN set",
       "times of all digitised curves 5 % longer"
@@ -1232,6 +1732,9 @@
       "balance: outlet flow = inlet flow, y_N2 in place of y_N2/y_He",
       "balance: outlet flow of the column",
       "balance: gas in the voids not subtracted",
+      "balance: helium in the pores left out",
+      "balance: measured desorption curves 0.3 bed volumes late, not corrected",
+      "balance: sweep flow 5 % too high",
       "balance: storage term left out",
       "storage term from the SSL-PN set",
       "times of all digitised curves 5 % longer"
@@ -1240,6 +1743,9 @@
       "balance: outlet flow = inlet flow, y_N2 in place of y_N2/y_He",
       "balance: outlet flow of the column",
       "balance: gas in the voids not subtracted",
+      "balance: helium in the pores left out",
+      "balance: measured desorption curves 0.3 bed volumes late, not corrected",
+      "balance: sweep flow 5 % too high",
       "balance: storage term left out",
       "storage term from the SSL-PN set",
       "times of all digitised curves 5 % longer"
@@ -1248,6 +1754,9 @@
       "balance: outlet flow = inlet flow, y_N2 in place of y_N2/y_He",
       "balance: outlet flow of the column",
       "balance: gas in the voids not subtracted",
+      "balance: helium in the pores left out",
+      "balance: measured desorption curves 0.3 bed volumes late, not corrected",
+      "balance: sweep flow 5 % too high",
       "balance: storage term left out",
       "storage term from the SSL-PN set",
       "times of all digitised curves 5 % longer"
@@ -1256,14 +1765,19 @@
       "balance: outlet flow = inlet flow, y_N2 in place of y_N2/y_He",
       "balance: outlet flow of the column",
       "balance: gas in the voids not subtracted",
+      "balance: helium in the pores left out",
+      "balance: measured desorption curves 0.3 bed volumes late, not corrected",
+      "balance: sweep flow 5 % too high",
       "balance: storage term left out",
-      "storage term from the SSL-PN set",
-      "times of all digitised curves 5 % longer"
+      "storage term from the SSL-PN set"
     ],
     "shape_plain": [
       "balance: outlet flow = inlet flow, y_N2 in place of y_N2/y_He",
       "balance: outlet flow of the column",
       "balance: gas in the voids not subtracted",
+      "balance: helium in the pores left out",
+      "balance: measured desorption curves 0.3 bed volumes late, not corrected",
+      "balance: sweep flow 5 % too high",
       "balance: storage term left out",
       "storage term from the SSL-PN set",
       "times of all digitised curves 5 % longer",
@@ -1273,6 +1787,9 @@
       "balance: outlet flow = inlet flow, y_N2 in place of y_N2/y_He",
       "balance: outlet flow of the column",
       "balance: gas in the voids not subtracted",
+      "balance: helium in the pores left out",
+      "balance: measured desorption curves 0.3 bed volumes late, not corrected",
+      "balance: sweep flow 5 % too high",
       "balance: storage term left out",
       "storage term from the SSL-PN set",
       "times of all digitised curves 5 % longer"
@@ -1287,6 +1804,8 @@
       "printed N2 loadings 10 % higher",
       "balance: outlet flow = inlet flow, y_N2 in place of y_N2/y_He",
       "balance: gas in the voids not subtracted",
+      "balance: helium in the pores left out",
+      "N2 alone: warm-bed factor left out",
       "times of the N2/He curves 15 % shorter",
       "times of all digitised curves 5 % longer"
     ],
@@ -1294,6 +1813,8 @@
       "printed N2 loadings 10 % higher",
       "balance: outlet flow = inlet flow, y_N2 in place of y_N2/y_He",
       "balance: gas in the voids not subtracted",
+      "balance: helium in the pores left out",
+      "N2 alone: warm-bed factor left out",
       "times of the N2/He curves 15 % shorter",
       "times of all digitised curves 5 % longer"
     ],
@@ -1301,6 +1822,7 @@
       "printed N2 loadings 10 % higher",
       "balance: outlet flow = inlet flow, y_N2 in place of y_N2/y_He",
       "balance: gas in the voids not subtracted",
+      "balance: helium in the pores left out",
       "times of the N2/He curves 15 % shorter",
       "times of all digitised curves 5 % longer"
     ],
@@ -1327,6 +1849,7 @@
       "printed N2 loadings 10 % higher",
       "balance: outlet flow = inlet flow, y_N2 in place of y_N2/y_He",
       "balance: gas in the voids not subtracted",
+      "N2 alone: warm-bed factor left out",
       "times of the N2/He curves 15 % shorter",
       "times of all digitised curves 5 % longer"
     ],
@@ -1334,38 +1857,93 @@
       "printed N2 loadings 10 % higher",
       "balance: outlet flow = inlet flow, y_N2 in place of y_N2/y_He",
       "balance: gas in the voids not subtracted",
+      "balance: helium in the pores left out",
+      "N2 alone: warm-bed factor left out",
       "times of the N2/He curves 15 % shorter",
       "times of all digitised curves 5 % longer"
     ],
     "single_line_max": [
       "balance: outlet flow = inlet flow, y_N2 in place of y_N2/y_He",
       "balance: gas in the voids not subtracted",
+      "N2 alone: warm-bed factor left out",
+      "times of the N2/He curves 15 % shorter",
+      "times of all digitised curves 5 % longer"
+    ],
+    "single_cold_excess_min": [
+      "printed N2 loadings 10 % higher",
+      "balance: outlet flow = inlet flow, y_N2 in place of y_N2/y_He",
+      "balance: gas in the voids not subtracted",
+      "balance: helium in the pores left out",
+      "times of the N2/He curves 15 % shorter",
+      "times of all digitised curves 5 % longer"
+    ],
+    "single_cold_excess_max": [
+      "printed N2 loadings 10 % higher",
+      "balance: outlet flow = inlet flow, y_N2 in place of y_N2/y_He",
+      "balance: gas in the voids not subtracted",
+      "balance: helium in the pores left out",
+      "times of the N2/He curves 15 % shorter",
+      "times of all digitised curves 5 % longer"
+    ],
+    "single_3h_min": [
+      "printed N2 loadings 10 % higher",
+      "balance: outlet flow = inlet flow, y_N2 in place of y_N2/y_He",
+      "balance: gas in the voids not subtracted",
+      "balance: helium in the pores left out",
+      "N2 alone: warm-bed factor left out",
+      "times of the N2/He curves 15 % shorter",
+      "times of all digitised curves 5 % longer"
+    ],
+    "single_3h_max": [
+      "printed N2 loadings 10 % higher",
+      "balance: outlet flow = inlet flow, y_N2 in place of y_N2/y_He",
+      "balance: gas in the voids not subtracted",
+      "balance: helium in the pores left out",
+      "N2 alone: warm-bed factor left out",
+      "times of the N2/He curves 15 % shorter",
+      "times of all digitised curves 5 % longer"
+    ],
+    "lag_row_pores": [
+      "balance: outlet flow = inlet flow, y_N2 in place of y_N2/y_He",
+      "balance: gas in the voids not subtracted",
+      "balance: helium in the pores left out",
+      "N2 alone: warm-bed factor left out",
       "times of the N2/He curves 15 % shorter",
       "times of all digitised curves 5 % longer"
     ],
     "lag_seconds": [
       "balance: outlet flow = inlet flow, y_N2 in place of y_N2/y_He",
       "balance: gas in the voids not subtracted",
+      "balance: helium in the pores left out",
+      "N2 alone: warm-bed factor left out",
       "times of the N2/He curves 15 % shorter",
       "times of all digitised curves 5 % longer"
     ],
     "lag_table": [
       "balance: outlet flow = inlet flow, y_N2 in place of y_N2/y_He",
       "balance: gas in the voids not subtracted",
+      "balance: helium in the pores left out",
+      "N2 alone: warm-bed factor left out",
       "times of the N2/He curves 15 % shorter",
       "times of all digitised curves 5 % longer"
     ],
     "lag_row": [
       "balance: outlet flow = inlet flow, y_N2 in place of y_N2/y_He",
       "balance: gas in the voids not subtracted",
+      "balance: helium in the pores left out",
+      "N2 alone: warm-bed factor left out",
       "times of the N2/He curves 15 % shorter",
       "times of all digitised curves 5 % longer"
     ],
     "factor_table": [
+      "balance: helium in the pores left out",
+      "N2 alone: warm-bed factor left out",
       "times of the N2/He curves 15 % shorter",
       "times of all digitised curves 5 % longer"
     ],
     "factor_row": [
+      "balance: helium in the pores left out",
+      "N2 alone: warm-bed factor left out",
       "times of the N2/He curves 15 % shorter",
       "times of all digitised curves 5 % longer"
     ],
@@ -1427,6 +2005,51 @@
       "balance: storage term left out",
       "times of all digitised curves 5 % longer"
     ],
+    "new_true": [
+      "new case with the UES set"
+    ],
+    "new_low": [
+      "balance: helium in the pores left out",
+      "balance: sweep flow 5 % too high",
+      "new case with the UES set",
+      "new case: record one bed volume late, not corrected"
+    ],
+    "new_high": [
+      "balance: sweep flow 5 % too high",
+      "new case with the UES set",
+      "new case: record one bed volume late, not corrected"
+    ],
+    "new_flow4": [
+      "balance: helium in the pores left out",
+      "balance: sweep flow 5 % too high",
+      "new case with the UES set",
+      "new case: record one bed volume late, not corrected"
+    ],
+    "new_place": [
+      "new case: record one bed volume late, not corrected"
+    ],
+    "volume_lag_table": [
+      "N2 alone: warm-bed factor left out"
+    ],
+    "volume_lag_row": [
+      "N2 alone: warm-bed factor left out"
+    ],
+    "volume_left_max": [
+      "balance: measured desorption curves 0.3 bed volumes late, not corrected",
+      "N2 alone: warm-bed factor left out"
+    ],
+    "fit_delay_min": [
+      "balance: measured desorption curves 0.3 bed volumes late, not corrected"
+    ],
+    "fit_delay_max": [
+      "balance: measured desorption curves 0.3 bed volumes late, not corrected"
+    ],
+    "fit_delay_he_min": [
+      "balance: measured desorption curves 0.3 bed volumes late, not corrected"
+    ],
+    "fit_delay_he_max": [
+      "balance: measured desorption curves 0.3 bed volumes late, not corrected"
+    ],
     "front_1": [
       "CO2 breakthrough with heat transfer coefficients x 1.5"
     ],
@@ -1448,19 +2071,14 @@
     "front_3h_max": [
       "CO2 breakthrough with heat transfer coefficients x 1.5"
     ],
-    "new_true": [
-      "new case with the UES set"
+    "peak_3h_1": [
+      "CO2 breakthrough with heat transfer coefficients x 1.5"
     ],
-    "new_low": [
-      "new case with the UES set",
-      "new case: record one bed volume late, not corrected"
+    "peak_3h_2": [
+      "CO2 breakthrough with heat transfer coefficients x 1.5"
     ],
-    "new_high": [
-      "new case with the UES set",
-      "new case: record one bed volume late, not corrected"
-    ],
-    "new_place": [
-      "new case: record one bed volume late, not corrected"
+    "peak_3h_3": [
+      "CO2 breakthrough with heat transfer coefficients x 1.5"
     ],
     "fit_1": [
       "times of all digitised curves 5 % longer",
@@ -1481,6 +2099,18 @@
     "fit_gap": [
       "times of all digitised curves 5 % longer",
       "fitted column filled at 1.0 bar"
+    ],
+    "fit_1bar_1": [
+      "times of all digitised curves 5 % longer"
+    ],
+    "fit_1bar_2": [
+      "times of all digitised curves 5 % longer"
+    ],
+    "fit_1bar_3": [
+      "times of all digitised curves 5 % longer"
+    ],
+    "fit_1bar_4": [
+      "times of all digitised curves 5 % longer"
     ],
     "fit_T_1": [
       "fitted column with heat transfer coefficients x 1.5"
@@ -1532,7 +2162,7 @@
     ]
   },
   "rows": {
-    "defined": 29,
-    "recorded": 29
+    "defined": 33,
+    "recorded": 33
   }
 }

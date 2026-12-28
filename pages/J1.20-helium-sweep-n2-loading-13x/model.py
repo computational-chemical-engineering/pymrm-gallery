@@ -13,7 +13,7 @@ import scipy.sparse as sps
 from pymrm import (ConvFluxTVD, NumJac, construct_convflux_upwind, construct_div, construct_grad, newton,
                    checks, vanleer)
 from scipy.interpolate import CubicSpline
-from scipy.optimize import minimize_scalar
+from scipy.optimize import minimize, minimize_scalar
 
 R_GAS = 8.314  # m3 Pa/(mol K), Table 3
 
@@ -49,6 +49,10 @@ DH_CO2 = (50.907e3, -5156.0)
 AREA = np.pi / 4 * TABLE3["d_in"] ** 2
 V_BED = AREA * TABLE3["L"]
 V_VOID = TABLE3["eps"] * V_BED
+# gas in the pores of the particles over the gas between them, with the particle void fraction of Table 3
+PORE_RATIO = TABLE3["eps_p"] * (1 - TABLE3["eps"]) / TABLE3["eps"]
+V_INTERNAL = 2.995e-4    # m3/kg, "internal pore volume" (p. 118)
+PORE_RATIO_INTERNAL = PORE_RATIO + V_INTERNAL * TABLE3["m_ads"] / V_VOID
 
 
 def isotherm_rows(table2):
@@ -106,6 +110,7 @@ class Case:
     Dm: float = TABLE3["Dm"]
     Cpg: float = CPG
     isothermal: bool = False
+    pore_ratio: float = 0.0  # gas in the pores over gas between the particles; 0 as in Eq. 1
     constant_flow: bool = False  # defect: the molar flow is held at its inlet value
 
 
@@ -137,6 +142,7 @@ class Column:
         self.T0, self.P = col(lambda c: c.T_C) + 273.15, col(lambda c: c.P_bar) * 1e5
         self.P0 = col(lambda c: c.P0 or c.P_bar) * 1e5
         self.y1, self.y2 = col(lambda c: c.y1), col(lambda c: c.y2)
+        self.gas = 1 + col(lambda c: c.pore_ratio)                            # gas stored over gas in the voids
         self.des = np.array([c.mode == "des" for c in self.cases])
         self.Dm, self.Cpg, h = col(lambda c: c.Dm), col(lambda c: c.Cpg), col(lambda c: c.h_factor)
         self.v = col(lambda c: c.Q) * 1e-6 / 60 / (AREA * p["eps"])           # interstitial, m/s
@@ -195,8 +201,11 @@ class Column:
             self.pins = sps.diags_array(1 - drop.ravel(), format="csc"), pin
 
     def hold(self, T, y1, y2, q1, q2):
-        """Content of a cell per m3 of void: CO2, N2, all gas (mol) and enthalpy above T_0 (J)."""
-        c = self.P / (R_GAS * T)
+        """Content of a cell per m3 of void: CO2, N2, all gas (mol) and enthalpy above T_0 (J).
+
+        The gas in the pores of the particles, if any, has the composition of the gas between them.
+        """
+        c = self.gas * self.P / (R_GAS * T)
         heat = (c * self.Cpg + self.S * (TABLE3["Cps"] + self.Cpg * (q1 + q2))) * (T - self.T0)
         heat = heat - self.S * (DH_CO2[0] * q1 + DH_CO2[1] / 2 * q1**2 + DH_N2 * q2)
         return np.stack([c * y1 + self.S * q1, c * y2 + self.S * q2, c + self.S * (q1 + q2), heat], -1)
@@ -300,9 +309,13 @@ class Column:
         return np.array([np.interp(Z_T, x, a) for a in 100 * v[..., 2]]) - 273.15
 
     def kappa(self, h):
-        """Helium-storage term of a desorption in units of y20^2/y_He0, from I = q/u + y20 + kappa y20^2/y_He0."""
-        y1, y2 = self.y1[:, 0], self.y2[:, 0]
-        return (h["I"] - y2 - self.q0 / self.u) * (1 - y1 - y2) / y2**2
+        """Helium-storage term of a desorption in units of y20^2/y_He0.
+
+        From I = q/u + g (y20 + kappa y20^2/y_He0), with q the adsorbed N2 and g the gas stored over the gas between
+        the particles (1 without gas in the pores).
+        """
+        y1, y2, g = self.y1[:, 0], self.y2[:, 0], self.gas[:, 0]
+        return (h["I"] - g * y2 - self.q0 / self.u) * (1 - y1 - y2) / y2**2 / g
 
 
 def ratio_integral(y1, y2, tbar_end=25.0, lag=0.0, points=5001):
@@ -321,14 +334,14 @@ def ratio_integral(y1, y2, tbar_end=25.0, lag=0.0, points=5001):
     return np.trapezoid(b / (1 - a - b), t), np.trapezoid(b, t)
 
 
-def helium_balance(I, y1, y2, u, kappa):
-    """N2 loading q = u (I - y20 - kappa y20^2/y_He0), in mol/kg."""
-    return u * (I - y2 - kappa * y2**2 / (1 - y1 - y2))
+def helium_balance(I, y1, y2, u, kappa, pore_ratio):
+    """N2 loading q = u (I - y20 - (1 + pore_ratio) kappa y20^2/y_He0), in mol/kg, N2 in the pores included."""
+    return u * (I - y2 - (1 + pore_ratio) * kappa * y2**2 / (1 - y1 - y2))
 
 
-def bracket(I, y1, y2, u):
+def bracket(I, y1, y2, u, pore_ratio):
     """Smallest and largest N2 loading without a column: the helium stored lies between 0 and all it can be."""
-    return u * (I - y2 - y2 * (y1 + y2) / (1 - y1 - y2)), u * (I - y2)
+    return u * (I - y2 - (1 + pore_ratio) * y2 * (y1 + y2) / (1 - y1 - y2)), u * (I - y2)
 
 
 # --- functions for reuse ---------------------------------------------------------------------------------------
@@ -336,27 +349,31 @@ def bracket(I, y1, y2, u):
 def bearable_flow_error(accuracy, selectivity, time_ratio=1.0):
     """Relative error of the outlet amount that an adsorption breakthrough may have.
 
+    When the strongly held gas has filled the bed, the weakly held gas that has left is (selectivity - 1) times the
+    amount held. For a longer balance the gas in the voids is neglected: the outlet amount is then larger by
+    (time_ratio - 1) times the weakly held gas in the voids, so the bearable error is a little smaller.
+
     Parameters
     ----------
     accuracy : float
         Wanted relative accuracy of the loading of the weakly held gas, between 0 and 1.
     selectivity : float
-        (q1/y1)/(q2/y2) at the feed, at least 1 (gas 1 is held more strongly).
+        (q1/y1)/(q2/y2) at the feed, above 1 (gas 1 is held more strongly).
     time_ratio : float
         Length of the integration over the time at which the strongly held gas has filled the bed, at least 1.
 
     Returns
     -------
     float
-        ``accuracy / (selectivity * time_ratio)``.
+        ``accuracy / (selectivity * time_ratio - 1)``.
     """
     if not 0 < accuracy < 1:
         raise ValueError("accuracy is a fraction between 0 and 1")
-    if not (np.isfinite(selectivity) and selectivity >= 1):
-        raise ValueError("selectivity must be 1 or more: gas 1 is the strongly held one")
+    if not (np.isfinite(selectivity) and selectivity > 1):
+        raise ValueError("selectivity must be above 1: gas 1 is the strongly held one")
     if not (np.isfinite(time_ratio) and time_ratio >= 1):
         raise ValueError("time_ratio must be 1 or more: the balance runs at least until the bed is full")
-    return accuracy / (selectivity * time_ratio)
+    return accuracy / (selectivity * time_ratio - 1)
 
 
 # the four runs behind the page's numbers: smallest and largest value of each input
@@ -364,7 +381,7 @@ TESTED = {"T_C": (23.9, 24.6), "P_bar": (0.95, 0.97), "sweep_ccm": (50.0, 50.0),
 
 
 def helium_sweep_loading(time_s, y_strong, y_weak, y_strong0, y_weak0, sweep_ccm, void_m3, mass_kg, T_C, P_bar,
-                         kappa=None, lag_s=0.0, end_fraction=0.02):
+                         pore_ratio, kappa=None, lag_s=0.0, end_fraction=0.02):
     """Loading of a weakly held gas from the outlet composition while the bed is swept with helium.
 
     Parameters
@@ -377,9 +394,13 @@ def helium_sweep_loading(time_s, y_strong, y_weak, y_strong0, y_weak0, sweep_ccm
     sweep_ccm : float
         Helium flow, cm3/min at ``T_C`` and ``P_bar``.
     void_m3, mass_kg : float
-        Void volume of the bed and mass of adsorbent.
+        Gas volume between the particles (m3) and mass of adsorbent (kg).
     T_C, P_bar : float
         Temperature and pressure of the bed.
+    pore_ratio : float
+        Gas in the pores of the particles over the gas between them, eps_p (1 - eps)/eps. There is no default: give 0
+        only for particles without pores. The loading counts the weakly held gas in the pores; for the adsorbed
+        amount alone subtract pore_ratio times that gas between the particles.
     kappa : float, optional
         Helium-storage term from a column model. Without it only the bracket is returned.
     lag_s : float
@@ -391,12 +412,16 @@ def helium_sweep_loading(time_s, y_strong, y_weak, y_strong0, y_weak0, sweep_ccm
     -------
     dict
         ``low`` and ``high`` (mol/kg), and ``value`` when ``kappa`` is given. ``low`` is not below zero. The
-        width of the bracket grows as y_weak0 (1 - y_He0)/y_He0: with little helium at the start it says nothing.
+        width of the bracket grows as (1 + pore_ratio) y_weak0 (1 - y_He0)/y_He0: with little helium at the start it says nothing.
     """
     t, y1, y2 = (np.asarray(a, float) for a in (time_s, y_strong, y_weak))
     he0 = 1 - y_strong0 - y_weak0
     if min(sweep_ccm, void_m3, mass_kg, P_bar) <= 0 or T_C <= -273.15:
         raise ValueError("flow, void volume, mass, pressure and absolute temperature must be positive")
+    if not 1e-5 <= void_m3 / mass_kg <= 1e-2:
+        raise ValueError(f"{void_m3 / mass_kg:.3g} m3 of voids per kg is not that of a packed bed: give m3 and kg")
+    if not (np.isfinite(pore_ratio) and pore_ratio >= 0):
+        raise ValueError("pore_ratio must be 0 or more")
     if y_weak0 <= 0 or y_strong0 < 0 or he0 <= 1e-9:
         raise ValueError("the starting gas needs the weakly held gas and some helium: without helium at the "
                          "start there is no flow standard")
@@ -421,10 +446,13 @@ def helium_sweep_loading(time_s, y_strong, y_weak, y_strong0, y_weak0, sweep_ccm
     I, _ = ratio_integral((t / per_bed, y1), (t / per_bed, y2), (t[-1] - lag_s) / per_bed, lag_s / per_bed,
                           20001)
     u = gas_unit(T_C, P_bar, void_m3, mass_kg)
-    low, high = bracket(I, y_strong0, y_weak0, u)
+    low, high = bracket(I, y_strong0, y_weak0, u, pore_ratio)
+    if high <= 0:
+        raise ValueError("less of the weakly held gas came out than the voids hold: check the units of time (s) and flow "
+                         "(cm3/min)")
     out = {"low": max(0.0, float(low)), "high": float(high)}
     if kappa is not None:
-        out["value"] = float(helium_balance(I, y_strong0, y_weak0, u, kappa))
+        out["value"] = float(helium_balance(I, y_strong0, y_weak0, u, kappa, pore_ratio))
     return out
 
 
@@ -469,6 +497,10 @@ class Config:
     ads_h: float = 1.0                 # factor on the heat transfer coefficients in the CO2 breakthroughs
     new_row: str = "EES"               # isotherm row of the reuse case
     new_case_lag: float = 0.0          # delay (bed volumes) left in the record of the reuse case
+    pores: float = 1.0                 # factor on the gas in the pores in the balance of measured curves (0: left out)
+    late: float = 0.0                  # delay (bed volumes) left in the measured desorption curves
+    sweep: float = 1.0                 # factor on the helium flow used in the balance of a desorption
+    warm: bool = True                  # correct the test on N2 alone for the bed that is still warm
 
 
 @dataclass(frozen=True)
@@ -483,6 +515,11 @@ class Reading:
     voids: float = 1.0            # factor on the gas volume in the baseline
     y_factor: float = 1.0
     source: str = "UES"           # column behind the storage term
+    pores: float = PORE_RATIO     # gas in the pores over the gas in the voids of Table 3
+    mid: float = 0.0              # y_N2 recorded too low halfway up the curve, by this part of the feed
+
+
+NO_PORES = Reading("no helium in the pores", pores=0.0)
 
 
 class Lab:
@@ -506,6 +543,7 @@ class Lab:
         self.half = fig5a.tbar_half.to_numpy(float)
         self.ci = fig6.ci95_half_width.to_numpy(float)
         self.runs = [tuple(r) for r in self.des[5:]]
+        self.P_fill = tuple(self.ads[5:, 2])  # bar, breakthrough runs with the same four gases
         self.names = [f"{r[2]:.2f}/{r[3]:.2f}" for r in self.runs]
         self.fig7 = {k: (g.tbar.to_numpy(float), g.value.to_numpy(float))
                      for k, g in fig7.groupby(["quantity", "run_yCO2_yN2", "series"])}
@@ -540,13 +578,22 @@ class Lab:
         return Case(row, T, P, y1, y2, **kw)
 
     def storage(self, source="UES", P0=None):
-        """Nodes (loading, kappa) per run, and the histories at the row's own constants."""
-        kw = {"isothermal": dict(isothermal=True), "helium pairs": dict(Dm=DM_HELIUM)}.get(source, {})
-        row = source if source in ROWS else "UES"
-        steps = 500 if source in ROWS else 250
-        cases = [self.case(i, row, P0=P0, scale=s, **kw) for i in range(4) for s in SCALES]
-        col, h = self.solve(cases, steps=steps)
-        return h["q0"].reshape(4, 3), col.kappa(h).reshape(4, 3), h
+        """Nodes (loading, kappa) per run, and the histories at the row's own constants (every third case from 1).
+
+        The four isotherm rows at one start pressure are one solve, the three other sources another.
+        """
+        other = {"isothermal": dict(isothermal=True), "helium pairs": dict(Dm=DM_HELIUM), "filled": {}}
+        if source in other:
+            cases = [self.case(i, scale=s, P0=self.P_fill[i] if name == "filled" else None, **kw)
+                     for name, kw in other.items() for i in range(4) for s in SCALES]
+            first = 12 * list(other).index(source)
+        else:
+            cases = [self.case(i, row, P0=P0, scale=s) for row in ROWS for i in range(4) for s in SCALES]
+            first = 12 * ROWS.index(source)
+        col, h = self.solve(cases, steps=250)
+        part = slice(first, first + 12)
+        h, k = {a: x if a == "tbar" else x[..., part] for a, x in h.items()}, col.kappa(h)[part]
+        return h["q0"].reshape(4, 3), k.reshape(4, 3), h
 
     def curve(self, i, series, quantity, factor=1.0):
         """Points of Fig. 7 for run ``i``."""
@@ -585,6 +632,21 @@ class Lab:
 
     # -- the helium balance --
 
+    def balance(self, i, I, pores, voids=1.0, base=None, source="UES", P0=None, storage=True):
+        """N2 loading of run ``i`` from the ratio integral ``I``, N2 in the pores included, and the kappa used.
+
+        ``pores`` and ``voids``: helium stored in the pores and between the particles, over the voids of Table 3.
+        ``base``: the N2 between the particles that is subtracted, in the same unit (default ``voids``). kappa comes
+        from the column without gas in the pores, at the adsorbed part of the loading.
+        """
+        y2, u, base = self.y2[i], self.u[i], voids if base is None else base
+        q_nodes, k_nodes, _ = self.storage(source, P0)
+        q, k = self.equilibrium(i, "UES"), 0.0
+        for _ in range(60):
+            k = float(np.interp(q - u * pores * y2, q_nodes[i], k_nodes[i])) if storage else 0.0
+            q = u * (I - base * y2 - (voids + pores) * k * y2**2 / self.y_he0[i])
+        return q, k
+
     def loading(self, i, series, reading=Reading("as planned"), P0=None, cfg=Config(), source=None):
         """N2 loading of run ``i`` from one curve of Fig. 7, with the bracket and the constant-flow value."""
         r, y1, y2, u = reading, self.y1[i], self.y2[i], self.u[i]
@@ -592,27 +654,52 @@ class Lab:
         t1, yc = self.curve(i, series, "yCO2", cfg.time_factor)
         end = self.end_offset(i) if (r.offset or r.tail) else 0.0
         yn = (yn - (end if r.offset else 0.0)) * r.y_factor
-        I, area = ratio_integral((t1, yc), (tn, yn), lag=r.lag)
-        I, area = I * r.stretch[i], area * r.stretch[i]
+        yn = yn + r.mid * 4 * yn * (1 - yn / y2)
+        I, area = ratio_integral((t1, yc), (tn, yn), lag=r.lag - cfg.late)
+        I, area = I * r.stretch[i] * cfg.sweep, area * r.stretch[i] * cfg.sweep
         if r.tail:
             I, area = I + 475 * end / (1 - end - yc[np.argmax(t1)]), area + 475 * end
         voids = r.voids if cfg.baseline else 0.0
+        pores = r.pores * cfg.pores
         flat = u * (area - voids * y2)
         if cfg.flow_out == "constant":
             I = area
-        q_nodes, k_nodes, h = self.storage(source or r.source, P0)
-        q, k = self.equilibrium(i, "UES"), 0.0
-        for _ in range(60):
-            k = float(np.interp(q, q_nodes[i], k_nodes[i])) if cfg.storage and cfg.flow_out == "helium" else 0.0
-            q = u * (I - voids * y2 - r.voids * k * y2**2 / self.y_he0[i])
+        source = source or r.source
+        q, k = self.balance(i, I, pores, r.voids, voids, source, P0, cfg.storage and cfg.flow_out == "helium")
         if cfg.flow_out == "column":
+            h = self.storage(source, P0)[2]
             t = np.linspace(0, 25, 5001)
             o = np.argsort(tn, kind="stable")
             q = flat = u * (np.trapezoid(np.interp(t, tn[o], yn[o]) * np.interp(t, h["tbar"], h["F"][:, 3 * i + 1]), t)
                             - y2)
         most = (y1 + y2) / self.y_he0[i] * y2
-        return {"q": q, "low": u * (I - r.voids * (y2 + most)), "high": u * (I - r.voids * y2), "flat": flat,
-                "I": I, "area": area, "kappa": k, "stored": u * k * y2**2 / self.y_he0[i]}
+        store = r.voids + pores
+        return {"q": q, "low": u * (I - r.voids * y2 - store * most), "high": u * (I - r.voids * y2), "flat": flat,
+                "I": I, "area": area, "kappa": k, "stored": u * store * k * y2**2 / self.y_he0[i]}
+
+    def flow_margin(self, cfg=Config()):
+        """Factor on the sweep flow at which each run, read as planned, reaches the (lower, upper) end of its interval."""
+        r = self.measured(cfg=cfg)
+        store = (1 + PORE_RATIO * cfg.pores) * self.y2**2 / self.y_he0
+        out = []
+        for end in (self.table - self.ci[5:], self.table + self.ci[5:]):
+            k = [np.interp(end[i] - self.u[i] * PORE_RATIO * cfg.pores * self.y2[i], *(x[i] for x in self.storage()[:2]))
+                 for i in range(4)]
+            out.append((end / self.u + self.y2 + store * np.array(k)) / r["I"])
+        return np.array(out)
+
+    def pore_test(self, cfg=Config(), runs=(0, 3)):
+        """The balance on beds of known loading with gas in the pores (column, UES): value over truth.
+
+        The truth is the loading of Eq. 15, the adsorbed N2 and the N2 in the pores. Returns two rows: with the pores in
+        the balance (times ``cfg.pores``) and without them.
+        """
+        _, h = self.solve([self.case(i, pore_ratio=PORE_RATIO) for i in runs], steps=250)
+        out = []
+        for j, i in enumerate(runs):
+            true = h["q0"][j] + self.u[i] * PORE_RATIO * self.y2[i]
+            out.append([self.balance(i, h["I"][j] * cfg.sweep, p)[0] / true for p in (PORE_RATIO * cfg.pores, 0.0)])
+        return np.array(out).T
 
     def measured(self, reading=Reading("as planned"), cfg=Config()):
         """The four measured curves under one reading."""
@@ -620,8 +707,8 @@ class Lab:
         return {k: np.array([r[k] for r in rows]) for k in rows[0]}
 
     def control(self, row, P0=None, cfg=Config()):
-        """Helium balance on the drawn line of an isotherm row over the loading of that row."""
-        return np.array([self.loading(i, row, P0=P0, cfg=cfg, source=row)["q"] / self.equilibrium(i, row, P0)
+        """Helium balance on the drawn line of an isotherm row over the loading of that row (no gas in the pores)."""
+        return np.array([self.loading(i, row, NO_PORES, P0=P0, cfg=cfg, source=row)["q"] / self.equilibrium(i, row, P0)
                          for i in range(4)])
 
     def line_rms(self, row, P0=None, constant_flow=False):
@@ -642,17 +729,19 @@ class Lab:
 
     # -- the three N2/He curves of Fig. 4a --
 
-    def single_gas(self, series="experiment", scaled=True, cfg=Config(), row="EES", steps=500):
+    def single_gas(self, series="experiment", scaled=True, cfg=Config(), row="EES", steps=250, h_factor=1.0):
         """Helium balance on the adsorption of N2 from N2/He into a helium bed.
 
-        q = u [y_in t_end - (1 - y_in) int y/(1 - y) dt - s - y_in], t_end = 50. The column gives s (helium leaving
-        the voids) and the factor for the bed that is still warm at t_end.
+        q = u [y_in t_end - (1 - y_in) int y/(1 - y) dt - (1 + beta) s - y_in], t_end = 50. The column gives s (helium
+        leaving the voids) and the factor for the bed that is still warm at t_end. beta: gas in the pores over gas in
+        the voids for the measured curves, 0 for the drawn lines.
         """
-        cases = [Case(row, T, P, 0.0, y, Q=Q, mode="ads") for Q, T, P, y, _ in self.single]
+        pores = PORE_RATIO * cfg.pores if series == "experiment" else 0.0
+        cases = [Case(row, T, P, 0.0, y, Q=Q, mode="ads", h_factor=h_factor) for Q, T, P, y, _ in self.single]
         _, h = self.solve(cases, steps=steps, tbar_end=50.0)
         y_in = self.single[:, 3]
-        s = h["n2_out"] - (1 - y_in) * h["I"]
-        cold = np.array([self.single_equilibrium(k, row) for k in range(3)]) / h["left"]
+        s = (1 + pores) * (h["n2_out"] - (1 - y_in) * h["I"])
+        cold = np.array([self.single_equilibrium(k, row) for k in range(3)]) / h["left"] if cfg.warm else np.ones(3)
         t, out = np.linspace(0, 50, 20001), {}
         rows = []
         for k, y0 in enumerate(y_in):
@@ -673,6 +762,7 @@ class Lab:
         iso = np.array([self.single_equilibrium(k, row) for k in range(3)])
         out.update(q=q, warm=q * cold, flat=flat, s=s, cold=cold, table=tab, row=iso,
                    lag_table=(q * cold - tab) / (cold * u * y_in) * 50 / self.single[:, 0],
+                   lag_row_pores=(q * cold - iso - u * pores * y_in) / (cold * u * y_in) * 50 / self.single[:, 0],
                    lag_row=(q * cold - iso) / (cold * u * y_in) * 50 / self.single[:, 0],
                    factor_table=(tab / (cold * u) + s + y_in) / A, factor_row=(iso / (cold * u) + s + y_in) / A)
         return out
@@ -684,24 +774,33 @@ class Lab:
 
     # -- the column fitted to the measured curves --
 
-    def fit(self, quantity, P0=None, h_factor=1.0, runs=(0, 1, 2, 3), time_factor=1.0):
+    def fit_curves(self, runs, h_quantity, **kw):
+        """Outlet histories of the column at the scan of N2 constants: loadings (Eq. 15 basis) and a spline per run."""
+        solved = runs if kw.get("h_factor", 1.0) != 1 else range(4)  # one solve serves all fits at the printed values
+        _, h = self.solve([self.case(i, scale=s, **kw) for i in solved for s in FIT_SCALES], steps=125)
+        m, out = len(FIT_SCALES), []
+        for i in runs:
+            a = list(solved).index(i)
+            part = slice(a * m, (a + 1) * m)
+            q = h["q0"][part] + self.u[i] * kw.get("pore_ratio", 0.0) * self.y2[i]
+            out.append((q, CubicSpline(q, h[h_quantity][:, part], axis=1)))
+        return h["tbar"], out
+
+    def fit(self, quantity, P0=None, h_factor=1.0, runs=(0, 1, 2, 3), time_factor=1.0, pore_ratio=PORE_RATIO):
         """N2 loading at which the column comes nearest to a measured curve of Fig. 7.
 
         Both N2 constants of the UES row get one factor. Least squares over the points between 0.5 and 25 bed
-        volumes; temperatures count from their own start. ``nan``: the best value lies at an end of the scan.
+        volumes; temperatures count from their own start. The loading is the adsorbed N2 and the N2 in the pores.
+        ``nan``: the best value lies at an end of the scan.
         """
-        cases = [self.case(i, P0=P0, scale=s, h_factor=h_factor) for i in runs for s in FIT_SCALES]
-        _, h = self.solve(cases, steps=125)
         key = {"yN2": "y2", "yCO2": "y1", "T": "T8"}[quantity]
-        out, m = [], len(FIT_SCALES)
-        for a, i in enumerate(runs):
+        tbar, curves = self.fit_curves(runs, key, P0=P0, h_factor=h_factor, pore_ratio=pore_ratio)
+        out = []
+        for i, (q, spline) in zip(runs, curves):
             t, y = self.curve(i, "experiment", quantity, time_factor)
             zero = y[np.argsort(t)[:4]].mean() - self.runs[i][0] if quantity == "T" else 0.0
             on = (t > 0.5) & (t < 25)
-            sim = np.array([np.interp(t[on], h["tbar"], h[key][:, a * m + j]) for j in range(m)])
-            q = h["q0"][a * m:(a + 1) * m]
-            spline = CubicSpline(q, sim, axis=0)
-            rms = lambda x: float(np.sqrt(np.mean((spline(x) - y[on] + zero) ** 2)))  # noqa: E731,B023
+            rms = lambda x: float(np.sqrt(np.mean((np.interp(t[on], tbar, spline(x)) - y[on] + zero) ** 2)))  # noqa: E731,B023
             grid = np.linspace(q[0], q[-1], 201)
             turn = np.diff(np.sign(np.diff([rms(x) for x in grid])))
             j = np.flatnonzero(turn)
@@ -711,6 +810,22 @@ class Lab:
             best = minimize_scalar(rms, bounds=(grid[j[0]], grid[j[0] + 2]), method="bounded",
                                    options={"xatol": 1e-9})
             out.append((best.x, best.fun))
+        return np.array(out).T
+
+    def fit_delay(self, Dm=TABLE3["Dm"], late=0.0):
+        """Loading and delay (bed volumes) that bring the column nearest to the measured y_N2, four runs."""
+        tbar, curves = self.fit_curves(range(4), "y2", Dm=Dm, pore_ratio=PORE_RATIO)
+        out = []
+        for i, (q, spline) in enumerate(curves):
+            t, y = self.curve(i, "experiment", "yN2")
+            on = (t > 0.5) & (t < 25)
+            t, y, mid = t[on] + late, y[on], np.interp(0.5, (0, 1), (q[0], q[-1]))
+            miss = lambda p: float(np.mean((np.interp(t - p[1], tbar, spline(p[0] * mid)) - y) ** 2)) / self.y2[i]**2  # noqa: E731,B023
+            best = min((minimize(miss, (0.6, x), method="Nelder-Mead", options=dict(xatol=1e-7, fatol=1e-14, maxiter=800))
+                        for x in (0.0, 0.4)), key=lambda b: b.fun)
+            if not (best.success and q[0] < best.x[0] * mid < q[-1]):
+                raise RuntimeError(f"fit of loading and delay failed for run {i + 1}")
+            out.append((best.x[0] * mid, best.x[1]))
         return np.array(out).T
 
     # -- numerics --
@@ -796,7 +911,7 @@ RANGE = ("as planned", "recorded 0.19 bed volumes late", "recorded 0.29 bed volu
 LINES = ("UES", "EES")
 
 
-def readings(lab, lags=(0.1, 0.19, 0.29, 0.3), factor=0.87):
+def readings(lab, lags=(0.1, 0.19, 0.29, 0.3, 0.4), factor=0.87):
     """The readings of the measured curves that the page prints."""
     same = lambda f: (f,) * 4  # noqa: E731
     # cm3/min at T and P of the run over 50, if the 50 cm3/min are counted at 21 C and 1 atm
@@ -808,6 +923,7 @@ def readings(lab, lags=(0.1, 0.19, 0.29, 0.3), factor=0.87):
         Reading("recorded 0.19 bed volumes late", lag=lags[1]),
         Reading("recorded 0.29 bed volumes late", lag=lags[2]),
         Reading("recorded 0.3 bed volumes late", lag=lags[3]),
+        Reading("recorded 0.40 bed volumes late", lag=lags[4]),
         Reading("times 13 % shorter", stretch=same(factor)),
         Reading("sweep flow 4 % higher", stretch=same(1.04)),
         Reading("sweep flow 4 % lower", stretch=same(0.96)),
@@ -818,6 +934,9 @@ def readings(lab, lags=(0.1, 0.19, 0.29, 0.3), factor=0.87):
         Reading("end value of y_N2 real up to 500 bed volumes", tail=True),
         Reading("y_N2 3 % higher", y_factor=1.03),
         Reading("y_N2 3 % lower", y_factor=0.97),
+        Reading("y_N2 5 % of the feed too low at half scale", mid=0.05),
+        NO_PORES,
+        Reading("helium also in the internal pore volume of p. 118", pores=PORE_RATIO_INTERNAL),
         Reading("0.6 mL outside the bed counted", voids=1 + V_DEAD / V_VOID),
         Reading("void fraction 0.44", voids=1.1),
         Reading("void fraction 0.48", voids=1.2),
@@ -830,7 +949,12 @@ def readings(lab, lags=(0.1, 0.19, 0.29, 0.3), factor=0.87):
 
 
 
-NEW_CASE = Case("EES", 35.0, 1.2, 0.15, 0.15, Q=80.0)  # CHOSEN: warmer, denser, more helium, faster sweep
+NEW_CASE = Case("EES", 35.0, 1.2, 0.15, 0.15, Q=80.0, pore_ratio=PORE_RATIO)  # CHOSEN: warmer, denser, more helium, faster sweep
+
+
+def some_reading(lab, label):
+    """The reading of the table with this label."""
+    return next(r for r in readings(lab) if r.label == label)
 
 
 def study_worth(lab, cfg):
@@ -861,17 +985,42 @@ def study_balance(lab, cfg, check):
         d[f"q_{i + 1}"], d[f"q_low_{i + 1}"], d[f"q_high_{i + 1}"] = base["q"][i], lo[i], hi[i]
         d[f"ratio_low_{i + 1}"], d[f"ratio_high_{i + 1}"] = lo[i] / tab[i], hi[i] / tab[i]
         d[f"flat_{i + 1}"] = base["flat"][i]
-    ref = np.array([check[f"q_he_{i}"] for i in (1, 2, 3, 4)])
-    d["q_check_gap"] = np.abs(base["q"] / ref - 1).max()
+    ref = np.array([check[f"q_he_{i}"] for i in (1, 2, 3, 4)])  # check values: no gas in the pores
+    d["q_check_gap"] = np.abs(res[NO_PORES.label]["q"] / ref - 1).max()
+    d["pore_ratio"], d["pore_ratio_internal"] = PORE_RATIO * cfg.pores, PORE_RATIO_INTERNAL * cfg.pores
+    test = lab.pore_test(cfg)
+    d["pore_test"] = np.abs(test[0] - 1).max()
+    d["pore_without_1"], d["pore_without_4"] = test[1] - 1
+    more = res["helium also in the internal pore volume of p. 118"]
+    late = lab.measured(replace(some_reading(lab, RANGE[2]), pores=PORE_RATIO_INTERNAL), cfg)["q"]
+    fast = lab.measured(replace(some_reading(lab, RANGE[3]), pores=PORE_RATIO_INTERNAL), cfg)["q"]
+    for i, (q, x) in enumerate(zip(more["q"], np.minimum(late, fast))):
+        d[f"internal_{i + 1}"], d[f"internal_low_{i + 1}"] = q / tab[i], x / tab[i]
+    margin = lab.flow_margin(cfg)
+    d["flow_margin_2"] = margin[1][1] - 1
+    d["flow_margin_other"] = min((margin[1][[0, 2, 3]] - 1).min(), (1 - margin[0]).min())
+    d["flow4_min"], d["flow4_max"] = (lambda x: (x.min(), x.max()))(res["sweep flow 4 % higher"]["q"] / base["q"] - 1)
+    x = res["y_N2 5 % of the feed too low at half scale"]["q"] / base["q"] - 1
+    d["mid_min"], d["mid_max"] = x.min(), x.max()
+    fill = lab.measured(Reading("filled at the breakthrough pressures", source="filled"), cfg)["q"] / base["q"] - 1
+    d["fill_min"], d["fill_max"] = fill.min(), fill.max()
+    for i in (0, 1):
+        d[f"ues_{i + 1}"] = lab.equilibrium(i, cfg.spread_row)
+    d["zero_error"] = 0.0005 * 475 * lab.u.max()  # mol/kg: an error of 0.0005 in the zero of y_N2 from 25 to 500
     margin = 1 - np.abs(some - tab) / ci
     d["inside_range"], d["inside_margin"] = int((margin > 0).sum()), np.abs(margin).min()
     every = np.array([1 - np.abs(r["q"] - tab) / ci for r in res.values()])
-    d["readings"], d["readings_all_inside"] = len(res), int((every > 0).all(1).sum())
-    d["inside_readings_margin"] = np.abs(every).min()
+    # a loading within 1 % of an end (of the half width, of the printed loading) is on the edge and in no count
+    edge = np.abs(every) < 0.01
+    d["readings"], d["readings_all_inside"] = len(res), int(((every > 0) & ~edge).all(1).sum())
+    d["inside_readings_margin"] = np.abs(every[~edge]).min()
     away = np.array([np.maximum(r["low"] - tab, tab - r["high"]) / tab for r in res.values()])
-    d["outside_bracket"], d["outside_margin"] = int((away[:, [0, 1, 3]] > 0).sum()), np.abs(away).min()
-    d["run3_in_bracket"] = int((away[:, 2] <= 0).sum())
+    edge = np.abs(away) < 0.01
+    d["outside_margin"], away[edge] = np.abs(away[~edge]).min(), np.nan
+    d["outside_bracket"] = int((away[:, [1, 3]] > 0).sum())
+    d["run1_in_bracket"], d["run3_in_bracket"] = (int((away[:, i] < 0).sum()) for i in (0, 2))
     d["spread"], d["spread_range"] = lab.spread(base["q"]), max(lab.spread(q) for q in some)
+    d["spread_adsorbed"] = lab.spread(base["q"] - lab.u * PORE_RATIO * cfg.pores * lab.y2)
     part = {"helium": slice(5, 9), "none": slice(0, 5), "all": slice(0, 9)}
     for which in part:
         d[f"spread_printed_{which}"] = lab.spread(lab.des[part[which], 4], which, cfg.spread_row)
@@ -897,6 +1046,22 @@ def study_balance(lab, cfg, check):
     d["per_bar_table_first"], d["per_bar_table_last"] = tab[0] / bar[0], tab[3] / bar[3]
     for k, v in lab.shapes(base["q"], cfg.langmuir).items():
         d["shape_" + {"y2/(1 + K y1)": "plain", "p_N2": "proportional"}.get(k, k.lower().replace("-", "_"))] = v
+    return d
+
+
+def study_delay(lab, cfg):
+    """The desorption curves with the delay of the N2 curves taken as a volume of gas, and fitted as an unknown."""
+    o, d, left = lab.single_gas(cfg=cfg), {}, []
+    for k in ("table", "row"):
+        d[f"volume_lag_{k}"] = o[f"lag_{k}"].mean() * lab.single[0, 0] / 50
+        left.append(lab.measured(Reading("late by a fixed volume", lag=d[f"volume_lag_{k}"]), cfg)["q"])
+    d["volume_left_max"] = np.max(left)
+    d["volume_left_1"], d["volume_left_2"], d["volume_left_3"], d["volume_left_4"] = np.max(left, axis=0)
+    for tag, Dm in (("", TABLE3["Dm"]), ("_he", DM_HELIUM)):
+        q, x = lab.fit_delay(Dm, cfg.late)
+        d[f"fit_delay{tag}_min"], d[f"fit_delay{tag}_max"] = x.min(), x.max()
+        for i in range(4):
+            d[f"fit_delay{tag}_q{i + 1}"] = q[i]
     return d
 
 
@@ -933,9 +1098,15 @@ def study_single(lab, cfg):
                    ("single_raw", raw["warm"])):
         d[f"{tag}_min"], d[f"{tag}_max"] = (x / t).min(), (x / t).max()
     d["single_excess_min"], d["single_excess_max"] = d["single_min"] - 1, d["single_max"] - 1
+    d["single_cold_excess_min"], d["single_cold_excess_max"] = d["single_cold_min"] - 1, d["single_cold_max"] - 1
+    fast = lab.single_gas(cfg=cfg, h_factor=3.0)["warm"] / t - 1
+    d["single_3h_min"], d["single_3h_max"] = fast.min(), fast.max()
     d["lag_seconds"] = o["lag_table"].mean() * V_VOID / (50e-6 / 60)
     d["single_line_max"] = np.abs(line["warm"] / o["row"] - 1).max()
     d["lag_table"], d["lag_row"] = o["lag_table"].mean(), o["lag_row"].mean()
+    d["lag_row_pores"] = o["lag_row_pores"].mean()
+    for k, x in enumerate(o["lag_table"]):
+        d[f"lag_seconds_{k + 1}"] = x * V_VOID / (50e-6 / 60)
     d["factor_table"], d["factor_row"] = o["factor_table"].mean(), o["factor_row"].mean()
     return d
 
@@ -944,6 +1115,8 @@ def study_fit(lab, cfg):
     """The column fitted to the measured curves of Fig. 7."""
     q = lab.fit("yN2", cfg.fit_P0, time_factor=cfg.time_factor)[0]
     d = {f"fit_{i + 1}": q[i] for i in range(4)}
+    for i, x in enumerate(lab.fit("yN2", 1.0, time_factor=cfg.time_factor)[0]):
+        d[f"fit_1bar_{i + 1}"] = x
     d["fit_gap"] = np.abs(q / lab.measured(cfg=cfg)["q"] - 1).max()
     for tag, h in (("fit_T", cfg.fit_h), ("fit_T_2h", 2 * cfg.fit_h)):
         d[f"{tag}_1"], d[f"{tag}_2"] = lab.fit("T", 1.0, h, (0, 1))[0]
@@ -987,7 +1160,8 @@ def study_breakthrough(lab, cfg):
         out.append(h["tbar"][a] - y[a] * (h["tbar"][a + 1] - h["tbar"][a]) / (y[a + 1] - y[a]))
     r = np.array(out).reshape(2, 3) / lab.half
     return dict(front_1=out[0], front_2=out[1], front_3=out[2], front_ratio_min=r[0].min(), front_ratio_max=r[0].max(),
-                front_3h_min=r[1].min(), front_3h_max=r[1].max())
+                front_3h_min=r[1].min(), front_3h_max=r[1].max(),
+                **{f"peak_3h_{k + 1}": x for k, x in enumerate(h["T8"].max(0)[3:])})
 
 
 def study_temperature(lab, cfg):
@@ -995,29 +1169,36 @@ def study_temperature(lab, cfg):
     return dict(T_rms_page=lab.temperature_rms(cfg.Cpg_page), T_rms_table3=lab.temperature_rms(cfg.Cpg_table))
 
 
-def new_case(lab, lag=0.0, row="EES"):
-    """The reuse function on a bed that the page has not used, with the record ``lag`` bed volumes late."""
+def new_case(lab, lag=0.0, row="EES", flow=1.0, pores=1.0):
+    """The reuse function on a bed that the page has not used.
+
+    The record is ``lag`` bed volumes late, the sweep flow given to the function is ``flow`` times the true one, and
+    ``pores`` times the gas in the pores is counted. ``value`` uses the kappa of the same column.
+    """
     c = replace(NEW_CASE, row=row)
-    _, h = lab.solve([c], tbar_end=40.0, steps=400)
+    col, h = lab.solve([c], tbar_end=40.0, steps=400)
     per_bed = V_VOID / (c.Q * 1e-6 / 60)
     with warnings.catch_warnings(record=True) as w:
         warnings.simplefilter("always")
         t = h["tbar"]
         rec = [np.interp(t - lag, t, h[k][:, 0]) for k in ("y1", "y2")]
-        out = helium_sweep_loading(t * per_bed, *rec, c.y1, c.y2, c.Q, V_VOID, TABLE3["m_ads"], c.T_C, c.P_bar)
-    out["true"], out["warnings"] = float(h["q0"][0]), [str(x.message) for x in w]
+        out = helium_sweep_loading(t * per_bed, *rec, c.y1, c.y2, c.Q * flow, V_VOID, TABLE3["m_ads"], c.T_C, c.P_bar,
+                                   c.pore_ratio * pores, kappa=float(col.kappa(h)[0]))
+    out["true"] = float(h["q0"][0] + h["u"][0] * c.pore_ratio * c.y2)
+    out["warnings"] = [str(x.message) for x in w]
     return out
 
 
 def study_reuse(lab, cfg):
     """Place of the true loading in the bracket of the new case (0: lower end, 1: upper end)."""
-    o = new_case(lab, cfg.new_case_lag, cfg.new_row)
+    o, high = (new_case(lab, cfg.new_case_lag, cfg.new_row, f * cfg.sweep, cfg.pores) for f in (1.0, 1.04))
     return dict(new_true=o["true"], new_low=o["low"], new_high=o["high"],
-                new_place=(o["true"] - o["low"]) / (o["high"] - o["low"]))
+                new_place=(o["true"] - o["low"]) / (o["high"] - o["low"]), new_flow4=high["value"] / o["true"] - 1,
+                new_flow4_place=(o["true"] - high["low"]) / (high["high"] - high["low"]))
 
 
 STUDIES = {"worth": study_worth, "balance": study_balance, "control": study_control, "lines": study_lines,
-           "single": study_single, "fit": study_fit, "numerics": study_numerics, "temperature": study_temperature, "breakthrough": study_breakthrough,
+           "single": study_single, "delay": study_delay, "fit": study_fit, "numerics": study_numerics, "temperature": study_temperature, "breakthrough": study_breakthrough,
            "reuse": study_reuse}
 
 
@@ -1038,7 +1219,7 @@ def check_table(lab):
         out[f"alg_alpha_{k + 1}"], out[f"alg_n2_worth_sccm_{k + 1}"] = alpha[k], ccm[k]
         out[f"alg_des_factor_{k + 1}"] = factor[k]
     lad = lab.ladder()
-    m = lab.measured()
+    m = lab.measured(NO_PORES)
     ctrl = {(row, P0): lab.control(row, P0) for row in LINES for P0 in (None, 1.0)}
     for i in range(4):
         j, (_, P, _, y2, tab) = i + 1, lab.runs[i]

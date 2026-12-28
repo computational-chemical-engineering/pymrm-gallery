@@ -46,7 +46,8 @@ def _sweep(h, lag_s=0.0, late=0.0, **kw):
     per_bed = M.V_VOID / (50e-6 / 60)
     t = h["tbar"]
     y1, y2 = (np.interp(t - late, t, h[k][:, 0]) for k in ("y1", "y2"))
-    arg = dict(y_strong0=0.05, y_weak0=0.45, sweep_ccm=50.0, void_m3=M.V_VOID, mass_kg=0.02302, T_C=24.4, P_bar=0.95)
+    arg = dict(y_strong0=0.05, y_weak0=0.45, sweep_ccm=50.0, void_m3=M.V_VOID, mass_kg=0.02302, T_C=24.4, P_bar=0.95,
+               pore_ratio=0.0)
     arg.update(kw)
     return M.helium_sweep_loading(t * per_bed, y1, y2, lag_s=lag_s, **arg)
 
@@ -61,8 +62,29 @@ def test_helium_sweep_returns_the_known_loading(lab, record):
     assert abs(late["value"] / true - 1) < 5e-3
 
 
+def test_gas_in_the_pores_counts(lab):
+    """A bed with gas in the pores: the loading with the N2 in the pores comes back, and not without pore_ratio."""
+    col, h = lab.solve([lab.case(0, pore_ratio=M.PORE_RATIO)], n=20, steps=200)
+    true = h["q0"][0] + lab.u[0] * M.PORE_RATIO * 0.45
+    kappa = float(col.kappa(h)[0])
+    assert abs(_sweep(h, kappa=kappa, pore_ratio=M.PORE_RATIO)["value"] / true - 1) < 2e-3
+    assert _sweep(h, kappa=kappa)["value"] / true - 1 > 0.05
+
+
+def test_pore_ratio_must_be_stated():
+    with pytest.raises(TypeError, match="pore_ratio"):
+        M.helium_sweep_loading([0, 1, 2], [0, 0, 0], [0, 0, 0], 0.05, 0.45, 50, M.V_VOID, 0.023, 24, 0.96)
+
+
+def test_refuses_wrong_units(record):
+    with pytest.raises(ValueError, match="packed bed"):
+        _sweep(record[1], void_m3=1e6 * M.V_VOID)
+    with pytest.raises(ValueError, match="units of time"):
+        _sweep(record[1], sweep_ccm=50.0 / 60)
+
+
 @pytest.mark.parametrize("kw", [dict(y_strong0=0.55), dict(sweep_ccm=-50.0), dict(y_weak0=0.0), dict(kappa=3.0),
-                                dict(lag_s=-1.0), dict(P_bar=0.0), dict(end_fraction=1e-9)])
+                                dict(lag_s=-1.0), dict(P_bar=0.0), dict(end_fraction=1e-9), dict(pore_ratio=-0.1)])
 def test_refusals(record, kw):
     with warnings.catch_warnings():
         warnings.simplefilter("ignore")
@@ -76,9 +98,10 @@ def test_warning_outside_the_runs(record):
 
 
 def test_bearable_flow_error():
-    assert M.bearable_flow_error(0.1, 20.0) == pytest.approx(0.005)
-    assert M.bearable_flow_error(0.1, 20.0, 2.0) == pytest.approx(0.0025)
-    for bad in ((0.0, 20.0), (1.0, 20.0), (0.1, 0.9), (0.1, 20.0, 0.5), (0.1, float("nan"))):
+    assert M.bearable_flow_error(0.1, 21.0) == pytest.approx(0.005)
+    assert M.bearable_flow_error(0.1, 1.5) == pytest.approx(0.2)
+    assert M.bearable_flow_error(0.1, 20.5, 2.0) == pytest.approx(0.0025)
+    for bad in ((0.0, 20.0), (1.0, 20.0), (0.1, 1.0), (0.1, 20.0, 0.5), (0.1, float("nan"))):
         with pytest.raises(ValueError):
             M.bearable_flow_error(*bad)
 
