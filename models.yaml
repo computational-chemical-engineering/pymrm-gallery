@@ -490,12 +490,12 @@ models:
     description: >
       Ergun's equation for the pressure drop of a packed bed, with its constants 150
       (viscous) and 1.75 (inertial), describes 172 measurements by Burke & Plummer
-      and by Morcom to 8.1 % rms, for a particle Reynolds number over solid
-      fraction between 7.4 and 1820, although by our reading of the 1952 paper it was not fitted
+      and by Morcom to 8.1 % rms (12.0 % for the 23 markers above 600), for a particle
+      Reynolds number over solid fraction between 7.4 and 1820, although by our reading of the 1952 paper it was not fitted
       to them. The markers are recovered from Ergun's Figure 7, together with 72 of
       his own runs, and refitting the two constants to the 172 gives 152.4 and 1.68.
-      Kozeny-Carman, Darcy-Forchheimer and the Eisfeld-Schnitzlein wall correction
-      are compared on the same axes. For spheres without a wall effect, Ergun and
+      Kozeny-Carman, Darcy-Forchheimer and the Eisfeld-Schnitzlein equation without a
+      wall are compared on the same axes; the wall correction is evaluated, not tested. For spheres without a wall effect, Ergun and
       Eisfeld differ by a quarter in the inertial constant and by 3 % in the viscous
       one; for cylinders it is the other way round.
     section: A
@@ -526,7 +526,7 @@ models:
     # against an independent quadrature.
     pymrm_api: []
     data: {tier: 4, method: digitised, status: complete}
-    related: [A1.5, A1.6, A1.8, A2.3, B1.1, E2.1]
+    related: [A1.5, A1.6, A1.8, A2.5, A2.6, B1.1, E2.1]
 
   - id: A1.5
     slug: richardson-zaki

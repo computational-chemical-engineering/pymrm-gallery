@@ -5,9 +5,10 @@ One page, four correlations, one dataset: the markers of Ergun's Figure 7.
 **Ergun's equation for the pressure drop of a packed bed, with its constants 150
 (viscous) and 1.75 (inertial), describes 172 <!-- claim: n_markers_not_fitted_panels --> measurements by Burke & Plummer and by
 Morcom to 8.1 % <!-- claim: ergun_rms_not_fitted_panels --> rms, although by our reading of the paper it was not fitted to them.
-This holds for N_Re/(1 − ε), the particle Reynolds number divided by the solid fraction, between 7.4 <!-- claim: not_fitted_panels_x_min --> and
-1820 <!-- claim: not_fitted_panels_x_max -->, and without the mixtures and the beds narrower than ten particle diameters that
-Ergun left out of Burke & Plummer's data. Refitting the two constants to those points
+This is the average for N_Re/(1 − ε), the particle Reynolds number divided by the solid fraction, between 7.4 <!-- claim: not_fitted_panels_x_min --> and
+1820 <!-- claim: not_fitted_panels_x_max -->, without the mixtures and the beds narrower than ten particle diameters that
+Ergun left out of Burke & Plummer's data; for the 23 <!-- claim: n_not_fitted_above_600 --> markers above 600 it is 12.0 % <!-- claim: ergun_rms_above_600 -->, and the equation lies on average
+7.4 % <!-- claim: ergun_bias_above_600 --> above them. Refitting the two constants to those points
 gives 152.4 <!-- claim: k1_refit_not_fitted_panels --> and 1.68 <!-- claim: k2_refit_not_fitted_panels -->. The Kozeny–Carman equation, which has no inertial term, is within
 10 % of Ergun's only for N_Re/(1 − ε) between 7.8 <!-- claim: kc_within_10pct_lo --> and 28.6 <!-- claim: kc_within_10pct_hi -->; at 1000 its difference is
 -90.5 % <!-- claim: kc_vs_ergun_x1000 -->. The Eisfeld–Schnitzlein equation, which adds the effect of the tube wall, has for
@@ -55,9 +56,7 @@ Every CSV has a `.meta.yaml` provenance sidecar. Read
 
 **The paper has no text layer at all.** `pdftotext` returns four bytes for four
 pages, and there are no tables anywhere in it. Every number on this page was read
-off a 600 dpi render, and the dataset was digitised from figures. The catalog's
-note that "Ergun's original data are tabulated in the 1952 paper" is wrong: it
-is not.
+off a 600 dpi render, and the dataset was digitised from figures.
 
 **The refit is not circular.** Ergun's constants were least-squares fitted to
 his own runs and to data he had presented earlier; of Figure 7 only the
@@ -100,6 +99,12 @@ N_Re = Re_dp = G dₚ / μ.
 
 ## Corrections
 
+- 2026-12-28: said that `bed_K` and `outlet_pressure` take "any $(A, B)$ pair, including a Forchheimer $(A,B)$ fitted to a
+  bed of your own". The fit described on the page gives 1/K and β, which are not A and B; passed as they are they gave `nan`, or a wrong pressure at a very small flow. The new
+  function `coeffs_from_permeability` converts them, and `outlet_pressure` raises an error when no outlet pressure exists.
+- 2026-12-28: the advice on which equation to use left out conditions: the kind of particle, the Reynolds range and the wall effect that is
+  left above D/dₚ = 10 for Ergun's equation, the constant for creeping flow, and the mean pressure and the kind of error for the
+  Darcy–Forchheimer fit. It gave the span of Eisfeld & Schnitzlein's whole database as "Valid for" for each set of constants.
 - 2026-12-22: said that "Ergun's constants were least-squares fitted to these very points".
   Only the 72 <!-- claim: n_markers_fitted_panel --> markers of his own runs belong to the data the paper says it fitted.
   The 172 <!-- claim: n_markers_not_fitted_panels --> of Burke & Plummer and Morcom were added to the figure after the fit
@@ -120,7 +125,9 @@ N_Re = Re_dp = G dₚ / μ.
 - 2026-12-22: said that "f_v spans two and a half decades" and that Eisfeld & Schnitzlein's database is
   "fifty times larger". f_v spans a factor of 20.5 <!-- claim: fv_range_factor -->, a little more than one decade, and their
   database is about ten times larger than the 244 <!-- claim: n_markers --> markers.
-
+- 2026-12-22: said that Ergun and Eisfeld & Schnitzlein, "the two most-used correlations in the field", disagree about "the turbulent constant, not the famous 150". That holds only for spheres in a bed without walls; at D/dₚ = 10 and for cylinders the viscous constants differ by a quarter as well. "Most-used" had no source.
+- 2026-12-22: said that Ergun dropped "exactly that range" from Burke & Plummer's data, and read the scatter of Morcom's panel as a wall effect. Ergun's cut is at ten particle diameters; the nodules, at 10.6 <!-- claim: morcom_noncyl_Dp_max -->, are above it and scatter most.
+- 2026-12-22: called the level of the "Kozeny–Carman" line in Figure 6 a "correction to the folklore". Ergun himself says that the figure shows the asymptotes of his curve (journal page 92).
 - 2026-11-02: said that at D/dₚ = 5 the wall "lowers the inertial coefficient by
   8 %" and that the wall's two effects nearly cancel in the compressible-bed
   example. The inertial coefficient rises by 10.3 % <!-- claim: wall_r5_inertial_coeff_change -->
@@ -162,6 +169,3 @@ EOF
 The extraction itself is not in this directory: it needs the source scan, which
 must never enter the repository. The method is described in full in the dataset
 sidecars, in enough detail to reproduce from the PDF.
-- 2026-12-22: said that Ergun and Eisfeld & Schnitzlein, "the two most-used correlations in the field", disagree about "the turbulent constant, not the famous 150". That holds only for spheres in a bed without walls; at D/dₚ = 10 and for cylinders the viscous constants differ by a quarter as well. "Most-used" had no source.
-- 2026-12-22: said that Ergun dropped "exactly that range" from Burke & Plummer's data, and read the scatter of Morcom's panel as a wall effect. Ergun's cut is at ten particle diameters; the nodules, at 10.6 <!-- claim: morcom_noncyl_Dp_max -->, are above it and scatter most.
-- 2026-12-22: called the level of the "Kozeny–Carman" line in Figure 6 a "correction to the folklore". Ergun himself says that the figure shows the asymptotes of his curve (journal page 92).
