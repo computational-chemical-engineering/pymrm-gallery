@@ -17,7 +17,7 @@
 # %% [markdown]
 # ---
 # title: "Four packed-bed pressure-drop correlations, on the data in Ergun's Figure 7"
-# description: "Ergun's equation describes 172 measurements by Burke & Plummer and by Morcom, which by our reading of his paper he did not fit, to 8.1 % rms. Kozeny-Carman, Darcy-Forchheimer and the Eisfeld-Schnitzlein wall correction are compared with it on the 244 markers recovered from his Figure 7."
+# description: "Ergun's equation describes 172 measurements by Burke & Plummer and by Morcom, which by our reading of his paper he did not fit, to 8.1 % rms. Kozeny-Carman, Darcy-Forchheimer and the Eisfeld-Schnitzlein equation without a wall are compared with it on the 244 markers recovered from his Figure 7. The wall correction is evaluated but not tested, because the markers carry no tube-to-particle ratio."
 # categories: [sec:A, struct:S3, tier:T0, data:tier4, phase:gas-solid]
 # date: 2026-07-30
 # ---
@@ -31,9 +31,10 @@
 # **Ergun's equation for the pressure drop of a packed bed, with its constants 150
 # (viscous) and 1.75 (inertial), describes 172 measurements by Burke & Plummer and by
 # Morcom to 8.1 % rms, although by our reading of the paper it was not fitted to them.
-# This holds for $N_{Re}/(1-\epsilon)$, the particle Reynolds number divided by the
-# solid fraction, between 7.4 and 1820, and without the mixtures and the beds narrower than ten
-# particle diameters that Ergun left out of Burke & Plummer's data. Refitting the two
+# This is the average for $N_{Re}/(1-\epsilon)$, the particle Reynolds number divided by the
+# solid fraction, between 7.4 and 1820, without the mixtures and the beds narrower than ten
+# particle diameters that Ergun left out of Burke & Plummer's data; for the 23 markers above 600 it is
+# 12.0 %, and the equation is on average 7.4 % too high there. Refitting the two
 # constants to those 172 points gives 152.4 and 1.68. The Kozeny–Carman equation, which
 # has no inertial term, is within 10 % of Ergun's only for $N_{Re}/(1-\epsilon)$ between
 # 7.8 and 28.6 and is 90.5 % below it at 1000. The Eisfeld–Schnitzlein equation, which
@@ -544,6 +545,9 @@ print(f"Above N_Re/(1-eps) = {X_TOP:g} the equation is on average {abs(bias_top)
 claims.exact("n_not_fitted_above_600", n_top)
 claims.value("ergun_bias_above_600", bias_top, rtol=0.05)
 claims.value("ergun_rms_above_600", rms_top, rtol=0.05)
+claims.says("23", "n_not_fitted_above_600")               # introduction
+claims.says("12.0 %", "ergun_rms_above_600")              # introduction
+claims.says("7.4 %", "ergun_bias_above_600")              # introduction
 brk("threshold 100 in place of 600", "n_not_fitted_above_600", top_of_range(100.0)[0])
 brk("Ergun's k2 = 1.5 in place of 1.75", "ergun_bias_above_600", top_of_range(k2=1.5)[1])
 brk("Ergun's k2 = 2 in place of 1.75", "ergun_rms_above_600", top_of_range(k2=2.0)[2])
@@ -874,7 +878,15 @@ def bed_K(A, B, G, **bed):
 def outlet_pressure(A, B, G, **bed):
     """Closed-form outlet pressure sqrt(p_in^2 - 2 K L)."""
     b = {**BED, **bed}
-    return np.sqrt(b["p_in"] ** 2 - 2 * bed_K(A, B, G, **bed) * b["L"])
+    p2 = b["p_in"] ** 2 - 2 * bed_K(A, B, G, **bed) * b["L"]
+    if np.any(p2 <= 0):
+        raise ValueError("the bed needs more than p_in: this flow is not possible, or A and B are 1/K and beta (convert them with coeffs_from_permeability)")
+    return np.sqrt(p2)
+
+
+def coeffs_from_permeability(K, beta, eps, dp):
+    """A and B of f_v = A + B x for a medium with permeability K (m2) and inertial coefficient beta (1/m)."""
+    return eps ** 3 * dp ** 2 / (K * (1 - eps) ** 2), beta * eps ** 3 * dp / (1 - eps)
 
 
 def outlet_pressure_ode(A, B, G, G_ode=None, rtol=1e-10, **bed):
@@ -1484,29 +1496,47 @@ equation (journal page 92), and the figure confirms it: it lies at $f_v$ = {KC_D
 # $$
 #
 # with $g_c = 1$ in SI. `bed_K` and `outlet_pressure` do the compressible-bed
-# integration for any $(A, B)$ pair, including a Forchheimer $(A,B)$ fitted to a
-# bed of your own.
+# integration (isothermal ideal gas, acceleration neglected) for the two coefficients of $f_v = A + Bx$. Pass `T`, `M`, `mu`, `dp`,
+# `eps`, `L` and `p_in` of your own bed: what you leave out keeps the value of the example above. A permeability $K$ and a
+# coefficient $\beta$ measured on a medium must be converted first, with `coeffs_from_permeability`:
+# $A = \epsilon^3 d_p^2/[K(1-\epsilon)^2]$ and $B = \beta\,\epsilon^3 d_p/(1-\epsilon)$. Pass the same $\epsilon$ and $d_p$ to both
+# functions. For a medium without particles any values of the two will do, because they cancel, as the next cell shows.
 
 # %%
+_own = dict(L=0.8, p_in=3.0e5)   # a medium with K = 2e-8 m2 and beta = 350 1/m, at 1.5 kg/(m2 s); T, M and mu as in the example
+for _eps, _dp in ((0.40, 3e-3), (0.90, 1e-3)):
+    _AB = coeffs_from_permeability(2e-8, 350.0, eps=_eps, dp=_dp)
+    print(f"eps = {_eps:.2f}, d_p = {1e3 * _dp:g} mm: A = {_AB[0]:.4g}, B = {_AB[1]:.4g}, "
+          f"pressure drop {_own['p_in'] - outlet_pressure(*_AB, 1.5, eps=_eps, dp=_dp, **_own):.2f} Pa")
+
+# %%
+WALL_10, WALL_40 = (float(eisfeld_fv(10.0, EPS, _r) / ergun_fv(10.0) - 1) for _r in (10.0, 40.0))
 display(Markdown(rf"""
 **Which one to use.**
 
-- $D/d_p > 10$ and you want one number: **Ergun**. Eisfeld & Schnitzlein find a relative rms of
+- $D/d_p > 10$, particles without holes, $x$ up to about 2300 (where the data in Ergun's Figure 6 end, read by eye), and you want
+  one number: **Ergun**, with $D_p = 6/S_v$. The wall effect does not stop at 10: for spheres at $\epsilon$ = {EPS:.2f} and $x$ = 10,
+  Eisfeld & Schnitzlein's equation is {WALL_10:.0%} above Ergun's at $D/d_p$ = 10 and still {WALL_40:.0%} above it at 40. They find a relative rms of
   {SIGMA_OTHERS*100:.0f} % for it on their sphere data and {SIGMA_ALL*100:.0f} % on all {N_ALL:.0f} points. That database includes beds
   down to $D/d_p$ = {R_SMALL:.1f} and part of the sources Ergun used or plotted, so it is an indication, not the error for a
   wide bed.
 - $D/d_p < 10$: **Eisfeld–Schnitzlein**, spheres coefficients
   $K_1=154,\,k_1=1.15,\,k_2=0.87$; cylinders ${EIS_CYL['K1']:g},\,{EIS_CYL['k1']:.2f},\,{EIS_CYL['k2']:.2f}$; mixed
-  ${E[('K1','all')]:g},\,{E[('k1','all')]:.2f},\,{E[('k2','all')]:.2f}$. Valid for
+  ${E[('K1','all')]:g},\,{E[('k1','all')]:.2f},\,{E[('k2','all')]:.2f}$. Their database, all shapes together, spans
   $0.01 \le Re_{{d_p}} \le 17635$, ${E[('D_over_dp_min','all')]:g} \le D/d_p \le {E[('D_over_dp_max','all')]:g}$,
-  ${E[('eps_min','all')]:g} \le \epsilon \le {E[('eps_max','all')]:g}$.
-- Creeping flow only: **Kozeny–Carman** has the right form and the wrong constant against Ergun's
-  equation: it is {kc0:+.0%} above it as $x \to 0$ and within 10 % only for $x$ between {KC_LO:.1f} and
-  {KC_HI:.1f}. Above that it degrades fast.
+  ${E[('eps_min','all')]:g} \le \epsilon \le {E[('eps_max','all')]:g}$; one shape may cover less.
+  This page cannot test the wall correction. On their sphere data, at all $D/d_p$, the authors find {E[('sigma_rel_rms','spheres')]*100:.0f} % rms
+  for it, against {SIGMA_OTHERS*100:.0f} % for Ergun's equation.
+- Creeping flow only: Ergun's viscous term alone, $f_v$ = {K1_ERGUN:g}. The inertial term is less than 10 % of it for $x$ below
+  {0.1 * K1_ERGUN / K2_ERGUN:.1f}. In Ergun's Figure 6 his own runs lie on this level at $x$ = 1 to 3 (read by eye). **Kozeny–Carman** has the same
+  form with Carman's constant {KC_FV:g}: it is {kc0:.0%} above Ergun's equation as $x \to 0$, and within 10 % of it only for $x$ between
+  {KC_LO:.1f} and {KC_HI:.1f}, where the missing inertial term makes up for the higher constant.
 - No particle diameter (foam, monolith, rock, fibre mat): **Darcy–Forchheimer**
   with $K$ and $\beta$ measured on the medium. Fit $(\Delta P/L)/(\mu U)$ against $\rho U/\mu$ with
-  `fit_forchheimer`: the intercept is $1/K$ and the slope is $\beta$. No $d_p$ or $\epsilon$ is needed. Keep
-  the relative weighting when the data span decades.
+  `fit_forchheimer`: the intercept is $1/K$ and the slope is $\beta$. No $d_p$ or $\epsilon$ is needed.
+  For a gas, take $\rho$ and $U$ at the mean of the inlet and outlet pressures. `fit_forchheimer` gives every point the same relative
+  weight, which suits an error that is a fixed percentage of the pressure drop. If the error is a fixed number of pascals, fit
+  $\Delta P/L = \mu U/K + \beta\rho U^2$ directly, without weights.
 
 **Measure the voidage.** The pressure drop carries $(1-\epsilon)^2/\epsilon^3$ in the viscous term; at
 $\epsilon = {EPS:g}$ a {EPS_SENS:.0%} error in $\epsilon$ moves that term by {VF_LOW:+.1%} (voidage low) or {VF_HIGH:+.1%}
@@ -1517,8 +1547,8 @@ Eisfeld's bed without walls ({INERT_EIS_ERGUN:+.1%}).
 # %% [markdown]
 # **Related pages.** `A1.5` Richardson–Zaki and `A1.6` Wen–Yu minimum
 # fluidisation take the same bed to the point where it lifts;
-# [`A2.3`](../A2.3-taylor-aris-dispersion/) is the dispersion counterpart of this
-# `S3` closure; `E2.1` needs $u_{mf}$, which needs this.
+# [`A2.5`](../A2.5-edwards-richardson-dispersion/) and [`A2.6`](../A2.6-gunn-dispersion-correlations/) give the dispersion
+# in a packed bed; `E2.1` needs $u_{mf}$, which needs this.
 #
 # **Cite the sources, not this page:** Ergun, S., *Fluid flow through packed
 # columns*, Chemical Engineering Progress **48**(2) 89–94 (1952). Eisfeld, B. and
