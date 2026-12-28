@@ -1,0 +1,37 @@
+dataset_id: okane-2022-fig5
+title: "O'Kane et al. (2022), Figs. 5c and 5d: active material fraction, six protocols"
+status: complete
+
+source:
+  authors: ["O'Kane, S. E. J.", "Ai, W.", "Madabattula, G.", "Alonso-Alvarez, D.", "Timms, R.", "Sulzer, V.", "Edge, J. S.", "Wu, B.", "Offer, G. J.", "Marinescu, M."]
+  year: 2022
+  title: "Lithium-ion battery degradation: how to model it"
+  container: "Physical Chemistry Chemical Physics 24, 7909-7922, p. 7917"
+  doi: "10.1039/d2cp00417h"
+  access: "publisher PDF (open access), embedded 300 ppi JPEG"
+  licence: "CC BY 3.0 Unported (article; the ESI belongs to it); points extracted, no figure image reproduced"
+
+conditions:
+  quantity: "5c and 5d averaged active material fraction, negative and positive electrode"
+  system: "simulated LG M50T cell (Doyle-Fuller-Newman model with degradation, PyBaMM), 1000 cycles; output of the paper's program, not a measurement"
+  figure: "Figs. 5c and 5d; 5a and 5b are not used"
+
+provenance_tier:
+  tier: 6
+  note: "DIGITISED curves of a model calculation, not a measurement."
+
+acquisition:
+  method: digitised
+  resolution: "300 ppi image; 1 pixel = 16.5 A h, 1.4e-4 in the fraction (5c), 1.4e-5 (5d)"
+  tool: "numpy: colour segmentation of the embedded image, mean row of each pixel column, legend masked, every second column kept"
+  operator: "Claude Opus 5.6 (plan agent); the script stays in the build notes (gallery-p-notes/j350_data), not in the repository"
+  date: 2026-12-28
+  calibration: "tick marks, residual 1.4 A h, 2.7e-5 (c), 3.2e-6 (d)"
+  estimated_error: "1 pixel = 16.5 A h; 1.4e-4 (c), 1.4e-5 (d); (i) and (ii) overlap in 5c, (i), (iii) and (iv) in 5d"
+
+columns:
+  - {name: panel, unit: "-", description: "panel of the figure"}
+  - {name: series, unit: "-", description: "protocol of Table 1"}
+  - {name: throughput_Ah, unit: A h, description: "total charge throughput, eq. 24"}
+  - {name: value, unit: "-", description: "5c and 5d averaged active material fraction, negative and positive electrode"}
+redistribution_basis: "CC BY 3.0 Unported, attributed; numerical values extracted and re-plotted, no figure image reproduced."

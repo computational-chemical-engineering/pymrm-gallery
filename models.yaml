@@ -10173,6 +10173,34 @@ models:
     data: {tier: 2, method: table, status: complete}
     related: [J3.5, J3.4, J3.17, B3.1, B3.2, J3.21, J4.10]
 
+  - id: J3.50
+    slug: okane-stress-driven-diffusion
+    title: "Stress-driven diffusion in electrode particles (O'Kane et al. 2022): when the modulus stops mattering"
+    description: >
+      O'Kane et al. (2022) compute the loss of active material that lithium gradients cause through stress in the particles of a lithium-ion cell. The page solves diffusion in a sphere with and without the drift of lithium along
+      the stress gradient, a term that Zhang et al. (2007) and Ai et al. (2020) print and O'Kane et al. do not. With it, the printed constants, a time constant of one hour and a reference concentration of zero (the paper prints neither) give the twelve loss rates of the paper's figures within 7 %; without it the positive electrode
+      is lost within four cycles. The ratio of stress-driven to ordinary diffusion tells which constants count: in the positive electrode a tenfold modulus changes the loss by 1 <!-- claim: c6_E_x10_change_pct --> % at the printed constants (a volume change of 45 <!-- claim: r4_volume_printed_pct --> %) and for an ideal solution; at the `4 to 6 %` reported for the material the modulus counts again. In the negative electrode a doubled modulus nearly
+      triples the loss. A diffusivity that was fitted with Fick's law may already contain the effect of stress, so the coupling is counted once; then the modulus counts in full. Model against model; no measured cell is compared.
+    section: J
+    status: planned
+    tier: T2
+    priority: P3
+    structures: [S4, S1]
+    phases: [liquid-solid]
+    predicts:
+      - loss of active material in both electrodes per ampere-hour of throughput, for six cycling protocols
+      - surface stress of a particle during charge and discharge, with and without stress-driven diffusion
+      - the sensitivity of the loss to the modulus, the partial molar volume and the diffusivity
+      - the limit of the stress when stress-driven diffusion dominates
+    pymrm_api: [construct_grad, construct_div, newton, checks.observed_orders]
+    reference:
+      authors: ["O'Kane, S. E. J.", "Ai, W.", "Madabattula, G.", "Alonso-Alvarez, D.", "Timms, R.", "Sulzer, V.", "Edge, J. S.", "Wu, B.", "Offer, G. J.", "Marinescu, M."]
+      year: 2022
+      container: "Physical Chemistry Chemical Physics 24, 7909-7922"
+      doi: 10.1039/d2cp00417h
+    data: {tier: 6, method: digitised, status: complete}
+    related: [J3.17, J3.4, J3.5, J3.18]
+
   - id: J3.21
     slug: tang-vanadium-crossover-capacity
     title: "Tang, Bao and Skyllas-Kazacos (2011): where vanadium crossover leaves the capacity of a flow battery"

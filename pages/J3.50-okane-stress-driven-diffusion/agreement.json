@@ -1,0 +1,1311 @@
+{
+  "page": "J3.50",
+  "format": 2,
+  "env": {
+    "pymrm": "3.4.1",
+    "numpy": "2.5.4",
+    "scipy": "1.18.1",
+    "openblas_coretype": "Haswell",
+    "threads": "1"
+  },
+  "metrics": {
+    "h_gap": {
+      "kind": "value",
+      "value": 0.0008303404394433,
+      "rtol": 0.05
+    },
+    "h_ii_second": {
+      "kind": "value",
+      "value": 0.2714537490364898,
+      "rtol": 0.002
+    },
+    "h_ii_misfit_first": {
+      "kind": "value",
+      "value": 0.0001174526354574823,
+      "rtol": 0.05
+    },
+    "h_ii_misfit_second": {
+      "kind": "value",
+      "value": 3.4236650481744846e-05,
+      "rtol": 0.05
+    },
+    "c1_ratio_min": {
+      "kind": "bound",
+      "value": 0.9384467519115408,
+      "min": 0.9,
+      "max": 1.05,
+      "basis": "chosen",
+      "note": "positive electrode, DIGITISED Fig. 5d; window set before this run, with planning values known"
+    },
+    "c1_ratio_max": {
+      "kind": "bound",
+      "value": 1.0060630405649438,
+      "min": 0.9,
+      "max": 1.05,
+      "basis": "chosen",
+      "note": "the same, largest of six"
+    },
+    "c1_one_factor_min": {
+      "kind": "value",
+      "value": 0.971097117164971,
+      "rtol": 0.002
+    },
+    "c1_one_factor_max": {
+      "kind": "value",
+      "value": 1.041065906391388,
+      "rtol": 0.002
+    },
+    "c3_S3b_min": {
+      "kind": "bound",
+      "value": 0.983801982232644,
+      "min": 0.95,
+      "max": 1.03,
+      "basis": "chosen",
+      "note": "DIGITISED Fig. S3b, three runs"
+    },
+    "c3_S3b_max": {
+      "kind": "bound",
+      "value": 0.9917006260696616,
+      "min": 0.95,
+      "max": 1.03,
+      "basis": "chosen",
+      "note": "the same, largest"
+    },
+    "c2_ratio_min": {
+      "kind": "bound",
+      "value": 0.9466092926315478,
+      "min": 0.92,
+      "max": 1.02,
+      "basis": "chosen",
+      "note": "negative electrode, DIGITISED Fig. 5c; window set before this run, with planning values known"
+    },
+    "c2_ratio_max": {
+      "kind": "bound",
+      "value": 0.9835594499985136,
+      "min": 0.92,
+      "max": 1.02,
+      "basis": "chosen",
+      "note": "the same, largest of six"
+    },
+    "c2_one_factor_min": {
+      "kind": "value",
+      "value": 0.9827789266546452,
+      "rtol": 0.002
+    },
+    "c2_one_factor_max": {
+      "kind": "value",
+      "value": 1.021140937549209,
+      "rtol": 0.002
+    },
+    "c3_S3a_min": {
+      "kind": "value",
+      "value": 0.9746150033235436,
+      "rtol": 0.002
+    },
+    "c3_S3a_max": {
+      "kind": "value",
+      "value": 0.9850072600135148,
+      "rtol": 0.002
+    },
+    "c1_ratio_ii_refit": {
+      "kind": "bound",
+      "value": 0.9815432052457678,
+      "min": 0.9,
+      "max": 1.05,
+      "basis": "chosen",
+      "note": "protocol (ii) with the second fit of the hours"
+    },
+    "c1_uncoupled_min": {
+      "kind": "value",
+      "value": 34404.26062259853,
+      "rtol": 0.002
+    },
+    "c1_uncoupled_max": {
+      "kind": "value",
+      "value": 45504.51830709065,
+      "rtol": 0.002
+    },
+    "c2_uncoupled_min": {
+      "kind": "value",
+      "value": 1.485005261891513,
+      "rtol": 0.002
+    },
+    "c2_uncoupled_max": {
+      "kind": "value",
+      "value": 1.6185486597215246,
+      "rtol": 0.002
+    },
+    "c5_first_cycle_pct": {
+      "kind": "value",
+      "value": 12.198709390613383,
+      "rtol": 0.002
+    },
+    "c5_cycles_to_zero": {
+      "kind": "value",
+      "value": 3.0946913639642246,
+      "rtol": 0.002
+    },
+    "r5_cycles_5pct_volume": {
+      "kind": "value",
+      "value": 246.4954394367902,
+      "rtol": 0.002
+    },
+    "c4_crack_uncoupled": {
+      "kind": "value",
+      "value": 1.5661746613612444,
+      "rtol": 0.002
+    },
+    "r2_stress_uncoupled_MPa": {
+      "kind": "value",
+      "value": 1781.374147318819,
+      "rtol": 0.002
+    },
+    "c5_loss_computed_pct": {
+      "kind": "bound",
+      "value": 0.2596817403057283,
+      "min": 0.24,
+      "max": 0.29,
+      "basis": "chosen",
+      "note": "1000 cycles of (i), positive electrode; window set before this run, with planning values known"
+    },
+    "c5_loss_read_pct": {
+      "kind": "bound",
+      "value": 0.26917293233084116,
+      "min": 0.24,
+      "max": 0.29,
+      "basis": "chosen",
+      "note": "the same, DIGITISED Fig. 5d"
+    },
+    "c4_crack_ratio": {
+      "kind": "bound",
+      "value": 0.9415120246785432,
+      "min": 0.9,
+      "max": 1.0,
+      "basis": "chosen",
+      "note": "DIGITISED Fig. S2, crack length 2e-8 m"
+    },
+    "r2_stress_coupled_MPa": {
+      "kind": "value",
+      "value": 14.45685673481023,
+      "rtol": 0.002
+    },
+    "theta_c_pos_charged": {
+      "kind": "value",
+      "value": 111.8723015796783,
+      "rtol": 0.01
+    },
+    "theta_c_pos_discharged": {
+      "kind": "value",
+      "value": 346.27344358080086,
+      "rtol": 0.01
+    },
+    "r3_rigid_pct": {
+      "kind": "value",
+      "value": 1.1852468374988767,
+      "rtol": 0.002
+    },
+    "r4_volume_printed_pct": {
+      "kind": "value",
+      "value": 44.62372053920216,
+      "rtol": 0.002
+    },
+    "theta_c_neg_charged": {
+      "kind": "value",
+      "value": 0.5513613509025519,
+      "rtol": 0.01
+    },
+    "r4_theta_c_4pct_low": {
+      "kind": "value",
+      "value": 0.898899215612853,
+      "rtol": 0.002
+    },
+    "r4_theta_c_6pct_high": {
+      "kind": "value",
+      "value": 6.260227736992327,
+      "rtol": 0.002
+    },
+    "r5_D_eff_low_1e13": {
+      "kind": "value",
+      "value": 4.5148920631871325,
+      "rtol": 0.002
+    },
+    "r5_D_eff_high_1e13": {
+      "kind": "value",
+      "value": 13.890937743232035,
+      "rtol": 0.002
+    },
+    "c6_E_x10": {
+      "kind": "bound",
+      "value": 1.0100702568033977,
+      "max": 1.02,
+      "basis": "chosen",
+      "note": "ideal solution; window set before this run, with planning values known"
+    },
+    "r3_E_x0p1": {
+      "kind": "value",
+      "value": 0.9074052780971872,
+      "rtol": 0.002
+    },
+    "r3_E_x0p01": {
+      "kind": "value",
+      "value": 0.4256357531182794,
+      "rtol": 0.002
+    },
+    "c7_Eneg_x2": {
+      "kind": "bound",
+      "value": 2.8649229592238594,
+      "min": 2.7,
+      "max": 3.0,
+      "basis": "chosen",
+      "note": "window set before this run, with planning values known"
+    },
+    "r3_Eneg_x10": {
+      "kind": "value",
+      "value": 18.55164978358733,
+      "rtol": 0.002
+    },
+    "c8_Omega_x0p1": {
+      "kind": "bound",
+      "value": 42.56357531186972,
+      "min": 35.0,
+      "max": 50.0,
+      "basis": "chosen",
+      "note": "window set before this run, with planning values known"
+    },
+    "r3_Omega_x0p5": {
+      "kind": "value",
+      "value": 3.87018719794994,
+      "rtol": 0.002
+    },
+    "r3_Omega_x2": {
+      "kind": "value",
+      "value": 0.25209539476818693,
+      "rtol": 0.002
+    },
+    "r3_D_x2": {
+      "kind": "value",
+      "value": 0.2499643753330223,
+      "rtol": 0.002
+    },
+    "c6_E_x10_change_pct": {
+      "kind": "value",
+      "value": 1.0070256803397681,
+      "rtol": 0.002
+    },
+    "r4_volume_4pct": {
+      "kind": "value",
+      "value": 45.11768432788694,
+      "rtol": 0.002
+    },
+    "r4_volume_4pct_E_x10": {
+      "kind": "value",
+      "value": 2.440018888931712,
+      "rtol": 0.002
+    },
+    "r4_volume_5pct": {
+      "kind": "value",
+      "value": 39.20224742473853,
+      "rtol": 0.002
+    },
+    "r4_volume_5pct_E_x10": {
+      "kind": "value",
+      "value": 1.883736761416552,
+      "rtol": 0.002
+    },
+    "r4_volume_6pct": {
+      "kind": "value",
+      "value": 32.94238056043753,
+      "rtol": 0.002
+    },
+    "r4_volume_6pct_E_x10": {
+      "kind": "value",
+      "value": 1.5978472666978913,
+      "rtol": 0.002
+    },
+    "c10_D_ED_largest": {
+      "kind": "bound",
+      "value": 1.1950775472425006,
+      "min": 1.15,
+      "basis": "chosen",
+      "note": "no coupling, D+ and its activation energy free, Fig. 5d"
+    },
+    "c10_D_factor": {
+      "kind": "value",
+      "value": 201.5962041135169,
+      "rtol": 0.002
+    },
+    "c10_ED_kJ": {
+      "kind": "value",
+      "value": 22.57261687350113,
+      "rtol": 0.002
+    },
+    "c10_m2_largest": {
+      "kind": "value",
+      "value": 1.0283120628885078,
+      "rtol": 0.002
+    },
+    "c10_m2": {
+      "kind": "value",
+      "value": 1.8485376481572637,
+      "rtol": 0.002
+    },
+    "c10_sigma_c_GPa": {
+      "kind": "value",
+      "value": 99.91060640082758,
+      "rtol": 0.002
+    },
+    "c10_sigma_c_factor": {
+      "kind": "value",
+      "value": 266.4282837355402,
+      "rtol": 0.002
+    },
+    "c10_level_min": {
+      "kind": "value",
+      "value": 0.8655990669562134,
+      "rtol": 0.002
+    },
+    "c10_level_max": {
+      "kind": "value",
+      "value": 1.1448790970647271,
+      "rtol": 0.002
+    },
+    "c10_neg_level_min": {
+      "kind": "value",
+      "value": 0.9666852623756588,
+      "rtol": 0.002
+    },
+    "c10_neg_level_max": {
+      "kind": "value",
+      "value": 1.0536168860134714,
+      "rtol": 0.002
+    },
+    "c10_neg_t0_h": {
+      "kind": "value",
+      "value": 1.536179094450067,
+      "rtol": 0.002
+    },
+    "c10_neg_exponent_min": {
+      "kind": "value",
+      "value": 0.8891048790471322,
+      "rtol": 0.002
+    },
+    "c10_neg_exponent_max": {
+      "kind": "value",
+      "value": 1.1186997804490268,
+      "rtol": 0.002
+    },
+    "c13_E_x10_mobility": {
+      "kind": "bound",
+      "value": 1.2035479097841242,
+      "min": 1.1,
+      "max": 1.35,
+      "basis": "chosen",
+      "note": "factor Gamma + theta c; window set before this run, with planning values known"
+    },
+    "c13_E_x0p1_mobility": {
+      "kind": "value",
+      "value": 0.3133118805842933,
+      "rtol": 0.002
+    },
+    "c13_loss_mobility": {
+      "kind": "value",
+      "value": 0.8217437949469892,
+      "rtol": 0.002
+    },
+    "c13_E_x10_chemical": {
+      "kind": "bound",
+      "value": 1.2328040605776407,
+      "min": 1.1,
+      "max": 1.35,
+      "basis": "chosen",
+      "note": "factor 1 + theta c/Gamma; window set before this run, with planning values known"
+    },
+    "c13_E_x0p1_chemical": {
+      "kind": "value",
+      "value": 0.26092404773872074,
+      "rtol": 0.002
+    },
+    "c13_loss_chemical": {
+      "kind": "value",
+      "value": 399.5807648489321,
+      "rtol": 0.002
+    },
+    "c13_gamma_charged": {
+      "kind": "value",
+      "value": 31.679930637109376,
+      "rtol": 0.002
+    },
+    "c13_gamma_discharged": {
+      "kind": "value",
+      "value": 26.319488471745434,
+      "rtol": 0.002
+    },
+    "c13_gamma_mean": {
+      "kind": "value",
+      "value": 23.48987505213138,
+      "rtol": 0.002
+    },
+    "c13_ratio_charged": {
+      "kind": "value",
+      "value": 3.5313303826692355,
+      "rtol": 0.002
+    },
+    "c13_ratio_discharged": {
+      "kind": "value",
+      "value": 13.156541547246757,
+      "rtol": 0.002
+    },
+    "c13_rule_E_x10": {
+      "kind": "value",
+      "value": 1.2175008328912016,
+      "rtol": 0.002
+    },
+    "c13_rule_E_x0p1": {
+      "kind": "value",
+      "value": 0.3043963254803283,
+      "rtol": 0.002
+    },
+    "c9_closed_min": {
+      "kind": "bound",
+      "value": 0.9990532520086491,
+      "min": 0.99,
+      "max": 1.03,
+      "basis": "chosen",
+      "note": "closed form over solution, 12 cases; window set before this run, with planning values known"
+    },
+    "c9_closed_max": {
+      "kind": "bound",
+      "value": 1.0188583129713762,
+      "min": 0.99,
+      "max": 1.03,
+      "basis": "chosen",
+      "note": "the same, largest"
+    },
+    "c9_changed_min": {
+      "kind": "value",
+      "value": 0.9989998098361562,
+      "rtol": 0.002
+    },
+    "c9_changed_max": {
+      "kind": "value",
+      "value": 1.013896132920656,
+      "rtol": 0.002
+    },
+    "c11_order_min": {
+      "kind": "bound",
+      "value": 1.969177123687062,
+      "min": 1.8,
+      "max": 2.2,
+      "basis": "theory",
+      "note": "second order in cells and steps, both definitions"
+    },
+    "c11_order_max": {
+      "kind": "bound",
+      "value": 2.006218754861147,
+      "min": 1.8,
+      "max": 2.2,
+      "basis": "theory",
+      "note": "the same, largest"
+    },
+    "c11_gap_scipy": {
+      "kind": "bound",
+      "value": 1.9042884598086118e-06,
+      "max": 1e-05,
+      "basis": "tolerance",
+      "note": "Richardson value against the independent route"
+    },
+    "c12_balance": {
+      "kind": "bound",
+      "value": 5.258016244624741e-13,
+      "max": 1e-10,
+      "basis": "identity",
+      "note": "lithium balance"
+    },
+    "c14_series_gap": {
+      "kind": "bound",
+      "value": 4.691389721145356e-09,
+      "max": 1e-06,
+      "basis": "tolerance",
+      "note": "constant diffusivity, end of 1C"
+    },
+    "c15_jacobian": {
+      "kind": "bound",
+      "value": 2.337015089652085e-10,
+      "max": 1e-06,
+      "basis": "tolerance",
+      "note": "central differences"
+    },
+    "u1_exponent_E": {
+      "kind": "value",
+      "value": 1.1595483184970787,
+      "rtol": 0.002
+    },
+    "u2_coupled_over_fick": {
+      "kind": "value",
+      "value": 0.3261113565758954,
+      "rtol": 0.002
+    },
+    "u2_converted_over_fick": {
+      "kind": "value",
+      "value": 1.0167907284125424,
+      "rtol": 0.002
+    },
+    "u3_closed_over_solution": {
+      "kind": "value",
+      "value": 1.0189899476942448,
+      "rtol": 0.002
+    },
+    "u1_theta_c_low": {
+      "kind": "value",
+      "value": 0.4838498100567322,
+      "rtol": 0.002
+    },
+    "u1_theta_c_high": {
+      "kind": "value",
+      "value": 1.0734791992775914,
+      "rtol": 0.002
+    },
+    "u1_exponent_rule": {
+      "kind": "value",
+      "value": 1.15620383500768,
+      "rtol": 0.002
+    },
+    "u2_nmc_converted_over_fick": {
+      "kind": "value",
+      "value": 1.3708942071729504,
+      "rtol": 0.002
+    },
+    "u5_half_E_at_10": {
+      "kind": "value",
+      "value": 0.893205075523438,
+      "rtol": 0.002
+    },
+    "u5_twice_E_at_10": {
+      "kind": "value",
+      "value": 1.0611217979198888,
+      "rtol": 0.002
+    },
+    "c18_both_E_x10_min": {
+      "kind": "value",
+      "value": 13.801276072945868,
+      "rtol": 0.002
+    },
+    "c18_both_E_x10_max": {
+      "kind": "value",
+      "value": 36.91560153349848,
+      "rtol": 0.002
+    },
+    "c18_both_ratio_max": {
+      "kind": "value",
+      "value": 0.562365965326924,
+      "rtol": 0.002
+    },
+    "c18_both_loss_mobility_min": {
+      "kind": "value",
+      "value": 0.9579641118306744,
+      "rtol": 0.002
+    },
+    "c18_both_loss_mobility_max": {
+      "kind": "value",
+      "value": 1.654390104138289,
+      "rtol": 0.002
+    },
+    "c18_both_loss_chemical_min": {
+      "kind": "value",
+      "value": 275.6573677708329,
+      "rtol": 0.002
+    },
+    "c18_both_loss_chemical_max": {
+      "kind": "value",
+      "value": 518.3225974253827,
+      "rtol": 0.002
+    },
+    "c18_both_readings_min": {
+      "kind": "value",
+      "value": 287.75333477164423,
+      "rtol": 0.002
+    },
+    "c18_both_readings_max": {
+      "kind": "value",
+      "value": 313.3013163756549,
+      "rtol": 0.002
+    },
+    "c16_t0_cycle_min": {
+      "kind": "value",
+      "value": 0.16958902775661427,
+      "rtol": 0.002
+    },
+    "c16_t0_cycle_max": {
+      "kind": "value",
+      "value": 0.3842603489402692,
+      "rtol": 0.002
+    },
+    "c16_t0_cycle_uncoupled_min": {
+      "kind": "value",
+      "value": 6879.625859905672,
+      "rtol": 0.002
+    },
+    "c16_reference_half": {
+      "kind": "value",
+      "value": 2.1977782942104596,
+      "rtol": 0.002
+    },
+    "c16_eq6_hours_min": {
+      "kind": "value",
+      "value": 1.9575478415360366,
+      "rtol": 0.002
+    },
+    "c16_eq6_hours_max": {
+      "kind": "value",
+      "value": 1.9865348663541638,
+      "rtol": 0.002
+    },
+    "c16_eq6_ratio_min": {
+      "kind": "value",
+      "value": 0.4448240706879854,
+      "rtol": 0.002
+    },
+    "c16_eq6_ratio_max": {
+      "kind": "value",
+      "value": 0.5322765249831887,
+      "rtol": 0.002
+    },
+    "c16_eq6_share_ii": {
+      "kind": "value",
+      "value": -0.07119159096406581,
+      "rtol": 0.002
+    },
+    "c16_tail_K_low_pct": {
+      "kind": "value",
+      "value": 0.6344486352817702,
+      "rtol": 0.002
+    },
+    "c16_tail_cycle_long_pct": {
+      "kind": "value",
+      "value": 0.7904381639948443,
+      "rtol": 0.002
+    },
+    "c17_common_coupled_spread": {
+      "kind": "value",
+      "value": 1.0720467155594493,
+      "rtol": 0.002
+    },
+    "c17_common_coupled_pct": {
+      "kind": "value",
+      "value": 4.2786504308607975,
+      "rtol": 0.002
+    },
+    "c17_common_uncoupled_spread": {
+      "kind": "value",
+      "value": 30642.687394609122,
+      "rtol": 0.002
+    },
+    "c10_coupled_D_factor": {
+      "kind": "value",
+      "value": 0.9832667166284835,
+      "rtol": 0.002
+    },
+    "c10_coupled_ED_kJ": {
+      "kind": "value",
+      "value": 25.330871649578693,
+      "rtol": 0.002
+    },
+    "r3_sigma_c_negative": {
+      "kind": "value",
+      "value": 39.06249999999999,
+      "rtol": 0.002
+    },
+    "r3_E_sigma_x0p1": {
+      "kind": "value",
+      "value": 90.73974044935098,
+      "rtol": 0.002
+    },
+    "r3_fast_charge_read": {
+      "kind": "value",
+      "value": 2.894500181657608,
+      "rtol": 0.002
+    },
+    "r3_fast_charge": {
+      "kind": "value",
+      "value": 3.0155518465685422,
+      "rtol": 0.002
+    },
+    "u6_gamma_over_function": {
+      "kind": "value",
+      "value": 404.87012809485844,
+      "rtol": 0.002
+    },
+    "c1_outside_reading": {
+      "kind": "exact",
+      "value": 11,
+      "margin": 0.19577509921275538,
+      "min_margin": 0.05,
+      "note": "of 12 ratios, deviation over one pixel of the DIGITISED curve"
+    },
+    "c1_low": {
+      "kind": "exact",
+      "value": 11,
+      "margin": 0.006063040564943778,
+      "min_margin": 0.003,
+      "note": "of 12 ratios below 1"
+    },
+    "u3_ends_min": {
+      "kind": "value",
+      "value": 1.0002876516577615,
+      "rtol": 0.0002
+    },
+    "u3_ends_max": {
+      "kind": "value",
+      "value": 1.0256263383002113,
+      "rtol": 0.002
+    },
+    "u3_ends_warned_max": {
+      "kind": "value",
+      "value": 1.0737666956789251,
+      "rtol": 0.002
+    },
+    "u3_ends_warned": {
+      "kind": "exact",
+      "value": 1,
+      "note": "of 12 ends of a range"
+    },
+    "u4_refused": {
+      "kind": "exact",
+      "value": 10,
+      "note": "of 10 inputs with a wrong unit or on the wrong side"
+    }
+  },
+  "quoted": {
+    "c5_first_cycle_pct": [
+      "12"
+    ],
+    "c5_loss_computed_pct": [
+      "0.26"
+    ],
+    "r4_volume_printed_pct": [
+      "45"
+    ],
+    "c18_both_E_x10_min": [
+      "14"
+    ],
+    "c18_both_E_x10_max": [
+      "37"
+    ],
+    "c5_cycles_to_zero": [
+      "below 4"
+    ],
+    "theta_c_pos_charged": [
+      "above 100"
+    ],
+    "c18_both_ratio_max": [
+      "below 0.6"
+    ],
+    "u6_gamma_over_function": [
+      "405"
+    ]
+  },
+  "breaks": {
+    "c1_ratio_min": [
+      "coupling off (the printed equations)",
+      "coupling constant halved",
+      "coupling constant without its 1/T",
+      "diffusivity 10 % higher"
+    ],
+    "c1_ratio_max": [
+      "coupling off (the printed equations)",
+      "coupling constant halved",
+      "coupling constant without its 1/T",
+      "charge without its tail",
+      "diffusivity 10 % higher"
+    ],
+    "c1_one_factor_min": [
+      "coupling off (the printed equations)",
+      "coupling constant without its 1/T",
+      "charge without its tail"
+    ],
+    "c1_one_factor_max": [
+      "coupling off (the printed equations)",
+      "coupling constant without its 1/T",
+      "charge without its tail"
+    ],
+    "c3_S3b_min": [
+      "coupling off (the printed equations)",
+      "coupling constant halved",
+      "charge without its tail",
+      "diffusivity 10 % higher"
+    ],
+    "c3_S3b_max": [
+      "coupling off (the printed equations)",
+      "coupling constant halved",
+      "charge without its tail",
+      "diffusivity 10 % higher"
+    ],
+    "c2_ratio_min": [
+      "coupling off (the printed equations)",
+      "coupling constant halved",
+      "diffusivity 10 % higher"
+    ],
+    "c2_ratio_max": [
+      "coupling off (the printed equations)",
+      "coupling constant halved",
+      "diffusivity 10 % higher"
+    ],
+    "c2_one_factor_min": [
+      "coupling off (the printed equations)",
+      "coupling constant without its 1/T"
+    ],
+    "c2_one_factor_max": [
+      "coupling off (the printed equations)",
+      "coupling constant halved",
+      "coupling constant without its 1/T"
+    ],
+    "c3_S3a_min": [
+      "coupling off (the printed equations)",
+      "coupling constant halved",
+      "diffusivity 10 % higher"
+    ],
+    "c3_S3a_max": [
+      "coupling off (the printed equations)",
+      "coupling constant halved",
+      "diffusivity 10 % higher"
+    ],
+    "c1_ratio_ii_refit": [
+      "coupling off (the printed equations)",
+      "coupling constant halved",
+      "charge without its tail",
+      "diffusivity 10 % higher"
+    ],
+    "c1_outside_reading": [
+      "coupling off (the printed equations)",
+      "coupling constant halved"
+    ],
+    "c1_low": [
+      "coupling off (the printed equations)",
+      "coupling constant halved"
+    ],
+    "c5_loss_computed_pct": [
+      "coupling off (the printed equations)",
+      "coupling constant halved"
+    ],
+    "c5_loss_read_pct": [
+      "protocol (ii) read instead of (i)"
+    ],
+    "c4_crack_ratio": [
+      "coupling off (the printed equations)",
+      "coupling constant halved"
+    ],
+    "r2_stress_coupled_MPa": [
+      "coupling off (the printed equations)",
+      "coupling constant halved"
+    ],
+    "c6_E_x10": [
+      "coupling off (the printed equations)",
+      "coupling constant halved"
+    ],
+    "r3_E_x0p1": [
+      "coupling off (the printed equations)",
+      "coupling constant halved"
+    ],
+    "r3_E_x0p01": [
+      "coupling off (the printed equations)",
+      "coupling constant halved"
+    ],
+    "c7_Eneg_x2": [
+      "coupling off (the printed equations)",
+      "coupling constant halved"
+    ],
+    "r3_Eneg_x10": [
+      "coupling off (the printed equations)",
+      "coupling constant halved"
+    ],
+    "c8_Omega_x0p1": [
+      "coupling off (the printed equations)",
+      "coupling constant halved"
+    ],
+    "r3_Omega_x0p5": [
+      "coupling off (the printed equations)",
+      "coupling constant halved"
+    ],
+    "r3_Omega_x2": [
+      "coupling off (the printed equations)",
+      "coupling constant halved"
+    ],
+    "r3_D_x2": [
+      "coupling off (the printed equations)"
+    ],
+    "c6_E_x10_change_pct": [
+      "coupling off (the printed equations)",
+      "coupling constant halved"
+    ],
+    "r4_volume_4pct": [
+      "coupling off (the printed equations)",
+      "coupling constant halved"
+    ],
+    "r4_volume_4pct_E_x10": [
+      "coupling off (the printed equations)",
+      "coupling constant halved"
+    ],
+    "r4_volume_5pct": [
+      "coupling off (the printed equations)",
+      "coupling constant halved"
+    ],
+    "r4_volume_5pct_E_x10": [
+      "coupling off (the printed equations)",
+      "coupling constant halved"
+    ],
+    "r4_volume_6pct": [
+      "coupling off (the printed equations)",
+      "coupling constant halved"
+    ],
+    "r4_volume_6pct_E_x10": [
+      "coupling off (the printed equations)",
+      "coupling constant halved"
+    ],
+    "c18_both_E_x10_min": [
+      "coupling constant halved",
+      "thermodynamic factor 1"
+    ],
+    "c18_both_E_x10_max": [
+      "coupling constant halved",
+      "thermodynamic factor 1"
+    ],
+    "c18_both_ratio_max": [
+      "thermodynamic factor 1"
+    ],
+    "c18_both_loss_mobility_min": [
+      "coupling constant halved",
+      "thermodynamic factor 1"
+    ],
+    "c18_both_loss_mobility_max": [
+      "coupling constant halved",
+      "thermodynamic factor 1"
+    ],
+    "c18_both_loss_chemical_min": [
+      "coupling constant halved",
+      "thermodynamic factor 1"
+    ],
+    "c18_both_loss_chemical_max": [
+      "coupling constant halved",
+      "thermodynamic factor 1"
+    ],
+    "c18_both_readings_min": [
+      "coupling constant halved",
+      "thermodynamic factor 1"
+    ],
+    "c18_both_readings_max": [
+      "coupling constant halved",
+      "thermodynamic factor 1"
+    ],
+    "c16_t0_cycle_min": [
+      "coupling constant halved",
+      "diffusivity 10 % higher"
+    ],
+    "c16_t0_cycle_max": [
+      "coupling constant halved",
+      "diffusivity 10 % higher"
+    ],
+    "c16_t0_cycle_uncoupled_min": [
+      "diffusivity 10 % higher"
+    ],
+    "c16_reference_half": [
+      "coupling constant halved",
+      "diffusivity 10 % higher"
+    ],
+    "c10_coupled_D_factor": [
+      "coupling constant halved"
+    ],
+    "c10_coupled_ED_kJ": [
+      "coupling constant without its 1/T"
+    ],
+    "c16_tail_K_low_pct": [
+      "charge without its tail"
+    ],
+    "c16_tail_cycle_long_pct": [
+      "charge without its tail"
+    ],
+    "c1_uncoupled_min": [
+      "diffusivity 10 % higher"
+    ],
+    "c1_uncoupled_max": [
+      "diffusivity 10 % higher"
+    ],
+    "c2_uncoupled_min": [
+      "diffusivity 10 % higher"
+    ],
+    "c2_uncoupled_max": [
+      "diffusivity 10 % higher"
+    ],
+    "c5_first_cycle_pct": [
+      "diffusivity 10 % higher"
+    ],
+    "c5_cycles_to_zero": [
+      "diffusivity 10 % higher"
+    ],
+    "r5_cycles_5pct_volume": [
+      "diffusivity 10 % higher"
+    ],
+    "c4_crack_uncoupled": [
+      "diffusivity 10 % higher"
+    ],
+    "r2_stress_uncoupled_MPa": [
+      "diffusivity 10 % higher"
+    ],
+    "theta_c_pos_charged": [
+      "coupling constant at 45 instead of 25 C"
+    ],
+    "theta_c_pos_discharged": [
+      "coupling constant at 45 instead of 25 C",
+      "charge of one discharge 10 % less"
+    ],
+    "r3_rigid_pct": [
+      "coupling constant at 45 instead of 25 C",
+      "charge of one discharge 10 % less"
+    ],
+    "r4_volume_printed_pct": [
+      "charge of one discharge 10 % less"
+    ],
+    "theta_c_neg_charged": [
+      "coupling constant at 45 instead of 25 C"
+    ],
+    "r4_theta_c_4pct_low": [
+      "coupling constant at 45 instead of 25 C"
+    ],
+    "r4_theta_c_6pct_high": [
+      "coupling constant at 45 instead of 25 C",
+      "charge of one discharge 10 % less"
+    ],
+    "r5_D_eff_low_1e13": [
+      "coupling constant at 45 instead of 25 C"
+    ],
+    "r5_D_eff_high_1e13": [
+      "coupling constant at 45 instead of 25 C",
+      "charge of one discharge 10 % less"
+    ],
+    "c9_closed_min": [
+      "closed form with one concentration for both ends",
+      "closed form without the coupling"
+    ],
+    "c9_closed_max": [
+      "closed form with one concentration for both ends",
+      "closed form without the coupling"
+    ],
+    "c9_changed_min": [
+      "closed form with one concentration for both ends",
+      "closed form without the coupling"
+    ],
+    "c9_changed_max": [
+      "closed form with one concentration for both ends",
+      "closed form without the coupling"
+    ],
+    "c10_D_ED_largest": [
+      "coupled equation, D and its activation energy free, scored as the rival"
+    ],
+    "c10_D_factor": [
+      "rivals without the tail; exponent 2 instead of 1.85 in Fig. 5c",
+      "coupled equation, D and its activation energy free, scored as the rival"
+    ],
+    "c10_ED_kJ": [
+      "rivals without the tail; exponent 2 instead of 1.85 in Fig. 5c",
+      "coupled equation, D and its activation energy free, scored as the rival"
+    ],
+    "c10_m2_largest": [
+      "rivals without the tail; exponent 2 instead of 1.85 in Fig. 5c"
+    ],
+    "c10_m2": [
+      "rivals without the tail; exponent 2 instead of 1.85 in Fig. 5c"
+    ],
+    "c10_sigma_c_GPa": [
+      "rivals without the tail; exponent 2 instead of 1.85 in Fig. 5c"
+    ],
+    "c10_sigma_c_factor": [
+      "rivals without the tail; exponent 2 instead of 1.85 in Fig. 5c"
+    ],
+    "c10_level_min": [
+      "rivals without the tail; exponent 2 instead of 1.85 in Fig. 5c"
+    ],
+    "c10_level_max": [
+      "rivals without the tail; exponent 2 instead of 1.85 in Fig. 5c"
+    ],
+    "c10_neg_level_min": [
+      "coupled equation scored as the uncoupled one in Fig. 5c"
+    ],
+    "c10_neg_level_max": [
+      "coupled equation scored as the uncoupled one in Fig. 5c"
+    ],
+    "c10_neg_t0_h": [
+      "coupled equation scored as the uncoupled one in Fig. 5c"
+    ],
+    "c10_neg_exponent_min": [
+      "rivals without the tail; exponent 2 instead of 1.85 in Fig. 5c"
+    ],
+    "c10_neg_exponent_max": [
+      "rivals without the tail; exponent 2 instead of 1.85 in Fig. 5c"
+    ],
+    "c17_common_coupled_spread": [
+      "equations with and without the coupling exchanged, one common factor"
+    ],
+    "c17_common_coupled_pct": [
+      "equations with and without the coupling exchanged, one common factor"
+    ],
+    "c17_common_uncoupled_spread": [
+      "equations with and without the coupling exchanged, one common factor"
+    ],
+    "c16_eq6_hours_min": [
+      "film growing at the rate of eq. 5 in the test of eq. 6"
+    ],
+    "c16_eq6_hours_max": [
+      "film growing at the rate of eq. 5 in the test of eq. 6"
+    ],
+    "c16_eq6_ratio_min": [
+      "film growing at the rate of eq. 5 in the test of eq. 6"
+    ],
+    "c16_eq6_ratio_max": [
+      "film growing at the rate of eq. 5 in the test of eq. 6"
+    ],
+    "c16_eq6_share_ii": [
+      "film growing at the rate of eq. 5 in the test of eq. 6"
+    ],
+    "r3_sigma_c_negative": [
+      "stress exponent 1.85 in the positive electrode"
+    ],
+    "r3_E_sigma_x0p1": [
+      "stress exponent 1.85 in the positive electrode"
+    ],
+    "r3_fast_charge_read": [
+      "protocol (iii) taken as the fast charge"
+    ],
+    "r3_fast_charge": [
+      "stress exponent 1.85 in the positive electrode",
+      "protocol (iii) taken as the fast charge"
+    ],
+    "c13_E_x10_mobility": [
+      "thermodynamic factor 1"
+    ],
+    "c13_E_x0p1_mobility": [
+      "thermodynamic factor 1"
+    ],
+    "c13_loss_mobility": [
+      "thermodynamic factor 1"
+    ],
+    "c13_E_x10_chemical": [
+      "thermodynamic factor 1"
+    ],
+    "c13_E_x0p1_chemical": [
+      "thermodynamic factor 1"
+    ],
+    "c13_loss_chemical": [
+      "thermodynamic factor 1"
+    ],
+    "c13_gamma_charged": [
+      "thermodynamic factor 1"
+    ],
+    "c13_gamma_discharged": [
+      "thermodynamic factor 1"
+    ],
+    "c13_gamma_mean": [
+      "thermodynamic factor 1"
+    ],
+    "c13_ratio_charged": [
+      "thermodynamic factor 1"
+    ],
+    "c13_ratio_discharged": [
+      "thermodynamic factor 1"
+    ],
+    "c13_rule_E_x10": [
+      "thermodynamic factor 1"
+    ],
+    "c13_rule_E_x0p1": [
+      "thermodynamic factor 1"
+    ],
+    "u6_gamma_over_function": [
+      "thermodynamic factor 1"
+    ],
+    "c11_order_min": [
+      "last cell taken as the surface"
+    ],
+    "c11_order_max": [
+      "last cell taken as the surface"
+    ],
+    "c11_gap_scipy": [
+      "last cell taken as the surface"
+    ],
+    "c12_balance": [
+      "no flux out of the last cell"
+    ],
+    "c14_series_gap": [
+      "last cell taken as the surface"
+    ],
+    "c15_jacobian": [
+      "Jacobian of Fick's law"
+    ],
+    "h_gap": [
+      "the two fits of the hours exchanged"
+    ],
+    "h_ii_second": [
+      "the two fits of the hours exchanged"
+    ],
+    "h_ii_misfit_first": [
+      "the two fits of the hours exchanged"
+    ],
+    "h_ii_misfit_second": [
+      "the two fits of the hours exchanged"
+    ],
+    "u1_exponent_E": [
+      "reuse: LiCoO2 particle without the coupling",
+      "reuse: LiCoO2 particle at 5C",
+      "reuse: LiCoO2 particle emptied to a tenth"
+    ],
+    "u2_coupled_over_fick": [
+      "reuse: LiCoO2 particle without the coupling",
+      "reuse: LiCoO2 particle at 5C",
+      "reuse: LiCoO2 particle emptied to a tenth"
+    ],
+    "u2_converted_over_fick": [
+      "reuse: LiCoO2 particle without the coupling",
+      "reuse: LiCoO2 particle at 5C",
+      "reuse: LiCoO2 particle emptied to a tenth"
+    ],
+    "u3_closed_over_solution": [
+      "reuse: LiCoO2 particle without the coupling",
+      "reuse: LiCoO2 particle at 5C",
+      "reuse: LiCoO2 particle emptied to a tenth"
+    ],
+    "u1_theta_c_low": [
+      "reuse: LiCoO2 particle emptied to a tenth"
+    ],
+    "u1_theta_c_high": [
+      "reuse: LiCoO2 particle emptied to a tenth"
+    ],
+    "u1_exponent_rule": [
+      "reuse: LiCoO2 particle emptied to a tenth"
+    ],
+    "u2_nmc_converted_over_fick": [
+      "reuse: LiCoO2 particle without the coupling"
+    ],
+    "u5_half_E_at_10": [
+      "reuse: LiCoO2 particle without the coupling"
+    ],
+    "u5_twice_E_at_10": [
+      "reuse: LiCoO2 particle without the coupling"
+    ],
+    "u3_ends_min": [
+      "reuse: ends of the range at 2C"
+    ],
+    "u3_ends_max": [
+      "reuse: ends of the range at 2C"
+    ],
+    "u3_ends_warned_max": [
+      "reuse: ends of the range at 2C"
+    ],
+    "u3_ends_warned": [
+      "reuse: ends of the range at 2C"
+    ],
+    "u4_refused": [
+      "reuse: a right radius among the wrong inputs"
+    ]
+  },
+  "rows": {
+    "defined": 27,
+    "recorded": 27
+  }
+}
