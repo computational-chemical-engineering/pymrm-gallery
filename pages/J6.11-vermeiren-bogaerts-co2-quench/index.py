@@ -29,13 +29,13 @@
 # Hot CO2 splits into CO and oxygen, and the CO burns back to CO2 unless the gas is cooled fast. For CO2 that is only heated, with 4 eV per molecule at 100 mbar and no plasma effect,
 # and cooled at once at its highest conversion, Vermeiren and Bogaerts (2020) calculate that 81 % stays split, where chemical equilibrium at that energy has 69 %.
 # **Most of the difference comes from one pair of their rate constants: those printed for CO2 + O → CO + O2 and for its reverse have a ratio more than twenty times the equilibrium
-# constant, and with that pair made to fit, or with published sets whose pairs fit, the same calculation gives 59 % to 68 %.** Their advice, to cool fast from the highest conversion,
+# constant, and this page's copy of the calculation falls from 77 % with the printed constants to between 59 % and 68 % with that pair made to fit or with published sets whose pairs fit.** Their advice, to cool fast from the highest conversion,
 # stands; the five sets tried here whose pairs fit all ask for faster cooling than the printed constants do, but they differ too much to give one cooling rate. The authors ask for caution with
 # their absolute values and rely on the trends, so use neither the conversion nor a single cooling rate as a design value.
 #
 # In these sentences *conversion* is the share of the CO2 that has been split; 4 eV per molecule is 386 kJ per mole of CO2; *cooled at once* means that the gas drops to 300 K so fast
 # that nothing reacts on the way (a *quench*). "Fit" means that the ratio of the two constants equals the equilibrium
-# constant, as it must when both describe the same reaction in both directions.
+# constant, as it must when both describe the same reaction in both directions (for the set of van den Bekerom et al. it does so within a factor of 2.5 at 1500 to 4000 K).
 
 # %%
 # Bootstrap: the pymrm this page was checked with, and the gallery files it was
@@ -106,17 +106,19 @@ COLOR = {"S4": "#D55E00", "S4_N5new": "#0072B2", "S4_N2new": "#56B4E9", "S4_rrr"
 #
 # The authors do not present the number as exact. They write that they "focus more on the overall trends, rather than on the absolute values"
 # (p. 7), because uncertainties in the neutral reactions "can lead to higher deviations at the higher temperatures considered here", above the 2000 K of the study they quote (p. 7), and
-# that their values "should thus be considered with caution" while the trends "should be reliable" (p. 33). Pages are those of the authors' manuscript.
+# that their values "should thus be considered with caution" while the trends "should be reliable" (p. 33). They find reasonable agreement with the model of Kotov and Koelman, with a maximum energy efficiency of about 40 % at 4 eV per molecule,
+# and quote measured efficiencies up to 48 %, and around 50 % with quenching, but call an exact comparison with experiments difficult (pp. 33 and 34). Their own 81 % is an efficiency of 59 % (p. 33). Pages are those of the authors' manuscript.
 #
 # **Others on the same question.** That the constants of a reaction and its reverse must have the equilibrium constant as ratio is textbook knowledge.
 # Van de Steeg et al. (2021) compared three sets used for hot CO2: Butylkin, GRI-Mech, and one derived from the NIST database, which Kozak et al., Koelman et al. and Pietanza et al. used (p. 2877).
 # They state that all three reasonably approach the equilibrium composition at long times (p. 2877), and that with the Kozak scheme the production of CO from CO2 + O exceeds that from the splitting
 # of CO2 at 120 mbar, which gives a negative O atom production rate that they call physically unfeasible (p. 2880). How Table S4 differs from these sets was not checked. Wolf et al. (2020, section on model accuracy) write of the
 # chemical mechanism they use that thermodynamic consistency is ensured while its characteristic time scales remain to be validated. Van den Bekerom et al. (2019, p. 8) already ran a parcel in which the plasma only heats the gas, with
-# 8 pairs of balanced reactions. Kotov and Koelman (2019, section 3.3 and the text after it) report that technical mistakes in the input file of the Kozak-Bogaerts-Koelman model had to be corrected; whether this touches Table S4 was not checked.
+# 8 pairs of balanced reactions. Kotov and Koelman (2019, section 3.3 and the text after it) report that technical mistakes in the input file of the Kozak-Bogaerts-Koelman model had to be corrected, in particular that the lowering of the activation energy of N1, N2 and N5
+# for vibrationally excited reactants was not taken into account. They found a negligible effect on a barrier discharge and expect a large one on conversion in microwave discharges. That example concerns excited gas; whether other corrections touch Table S4 was not checked.
 # Wolf et al. (2020, introduction) cite global kinetics models for a cooling rate of at
-# least $10^6$ K/s and model a hot core that mixes with colder gas; Kotov et al. (2023) do the latter for a microwave torch near
-# atmospheric pressure, without turbulence, and compare with measured conversions. The test of a rate set is therefore not new; its application
+# least $10^6$ K/s and model a hot core that mixes with colder gas; Kotov et al. (2023) do the latter for a microwave torch at
+# 0.2 to 0.9 bar, without turbulence, and find the calculated conversions in good agreement with experiment, the temperatures not. The test of a rate set is therefore not new; its application
 # to this table is what the page adds.
 
 # %% [markdown]
@@ -163,7 +165,7 @@ COLOR = {"S4": "#D55E00", "S4_N5new": "#0072B2", "S4_N2new": "#56B4E9", "S4_rrr"
 # - Slow cooling lasts 1000 s, the time at 300 K after a quench 100 s, "nine tenths of the CO" is the target for cooling.
 # - *Made to fit*: one constant of a pair is kept and the other is computed from it and $K(T)$. Which of the two is off is not established, so both ways are run.
 #
-# **The rate sets.** Beside Table S4: Van den Bekerom et al. (2019, Table 1), eight pairs with both constants printed, which they take from den Harder and Butylkin (van de Steeg et al. write that the rates obtained with the Butylkin data set "overestimate CO production consistently, even beyond the error margins", p. 2880); GRI-Mech 3.0, a
+# **The rate sets.** Beside Table S4: Van den Bekerom et al. (2019, Table 1), eight pairs with both constants printed, which they take from den Harder and Butylkin (van de Steeg et al. write that the rates obtained with the Butylkin data set "overestimate CO production consistently" and that at 120 mbar they show, "even beyond the error margins, a power consumption above 1000 W", p. 2880); GRI-Mech 3.0, a
 # combustion mechanism, read from its own file; the CO2 set of Kotov et al. (2023, Table 2), GRI-Mech for most rows and two other
 # compilations for two rows with O2 and O as partner (its rows with C atoms are left out, as for Table S4); the gas-phase file of Ranzi et al. (2017), made for biomass pyrolysis; and Table S4 with all three
 # pairs made to fit (recombination constants kept). GRI-Mech, Kotov and Ranzi print one direction and get the other from equilibrium, so they
@@ -525,9 +527,11 @@ KV_PAIR3 = lambda f: replace(NAMED["KV"], scale=(("3", f),))
 KV2_C = {share: lab.c90(KV_PAIR3(2.0), share=share) for share in (SHARE, 0.7)}
 KV_50 = lab.c90(NAMED["KV"], p=5e3)
 PAIR1 = lambda f: lab.c90(replace(NAMED["GRI"], scale=(("1", f),))) / C90["S4"]     # c for nine tenths over that of Table S4
-PAIR1_SLOW = PAIR1(0.01)
+PAIR1_SLOW, PAIR1_TENTH = PAIR1(0.01), PAIR1(0.1)
 PUBLISHED = ("GRI", "KV", "B1", "CK")
 KEPT_100 = {s: lab.slow(NAMED[s], c=100.0) / POINT[s]["X"] for s in PUBLISHED}
+C_HOT = [k / M.conductivity(3000.0) for k in (1.0, 3.0)]                             # effective conductivity of p. 11, W/(m K), over that of gas at 3000 K
+KEPT_HOT = [lab.slow(NAMED[s], c=c) / POINT[s]["X"] for s in PUBLISHED for c in C_HOT]
 O_LEFT = {s: 1 - POINT[s]["O"] / POINT[s]["X"] for s in SETS}
 print("\nGRI-Mech with pair 3 (2 O + M = O2 + M) multiplied:  " + ";  ".join(f"x {f:g}: {100 * lab.quenched(s):.1f} %, c = {OOM_C[f]:.3g}" for f, s in OOM.items()))
 
@@ -577,9 +581,11 @@ Nine tenths lies above that step, so a small change of the constants moves $c$ a
 One reason for the spread is pair 3. The sets of Kotov et al. and GRI-Mech share pairs 1 and 2 at low pressure, but in the first O atoms join faster when the partner is O2 or O, and then fewer O atoms are left to burn CO. Pair 3 of GRI-Mech
 times 2, 3 and 10 brings its $c$ from <<c:.0f>> to <<k:.0f>>, <<l:.0f>> and <<m:.1f>>. Van de Steeg et al. (2021, p. 2877) write that published rates of O2 recombination differ by up to four orders of magnitude. Pair 3 times 30 and 100, still inside that spread, gives <<k30:.2f>> and <<k100:.2f>>:
 so a smaller $c$ than the lowest of the five sets is possible. With pair 3 of Kotov et al. twice as fast, that set needs <<kv2:.1f>>, and at 50 mbar, with its constants unchanged, <<kv50:.1f>>.
-Nor must every set that fits ask for more than Table S4: GRI-Mech with pair 1 (CO2 + M = CO + O + M) a hundred times slower needs only <<p1:.2f>> times its $c$.
+A set that fits can also ask for less than Table S4: GRI-Mech with pair 1 (CO2 + M = CO + O + M) a hundred times slower needs <<p1:.2f>> times the $c$ of Table S4. That is outside the spread of an order of magnitude that van de Steeg et al. give for this constant (p. 2877);
+with pair 1 ten times slower the set needs <<p10:.0f>> times the $c$ of Table S4.
 
 The paper itself runs $c$ up to 1000 and calls a rise of the thermal conductivity by a factor 100 through turbulence ($c = 100$) "quite feasible for CO2 at room temperature" (p. 11); it expects $c = 1000$ only upon mixing with a cold gas. All the values above are below that. At $c = 100$ the four published sets keep <<t1:.0f>> to <<t2:.0f>> % of the CO.
+That factor rests on an effective conductivity of 1 to 3 W/(m K), estimated at 300 K (p. 11). The gas at 3000 K conducts <<lh:.2f>> W/(m K) by the formula of the paper, so there the same effective conductivity is only $c$ = <<h1:.0f>> to <<h2:.0f>>, and with a constant $c$ of that size the four sets keep <<w1:.0f>> to <<w2:.0f>> %.
 
 For a straight line in time to 300 K the five sets need <<n:.2f>> to <<o:.1f>> million K/s at 100 mbar, of the order of the $10^6$ K/s that Wolf et al. (2020) cite for cooling below 2000 K, for which they give no pressure. That number belongs to the straight line: cooling by Eq. 9 is fast first and slow later. As a guide, Eq. 9 with
 $c = 1$ cools the gas of 3000 K at <<q:.1f>> million K/s (no reaction). At 1 bar the straight line must be <<r:.0f>> to <<t:.0f>> times steeper than at 100 mbar, so that comparison holds at 100 mbar only.""",
@@ -587,7 +593,7 @@ $c = 1$ cools the gas of 3000 K at <<q:.1f>> million K/s (no reaction). At 1 bar
     k=OOM_C[2.0], l=OOM_C[3.0], m=OOM_C[10.0], n=min(B90[s] for s in SETS) / 1e6, o=max(B90[s] for s in SETS) / 1e6, q=EQ9 / 1e6, r=min(UP.values()), t=max(UP.values()),
     u=min(100 * lab.slow(NAMED[s], c=grid[4]) / POINT[s]["X"] for s in FLAT), v=max(100 * lab.slow(NAMED[s], c=grid[8]) / POINT[s]["X"] for s in FLAT),
     p7=min(C70[s] for s in SETS), q7=max(C70[s] for s in SETS), s7=C70["S4"], o1=min(POINT[s]["O"] for s in SETS), o2=max(POINT[s]["O"] for s in SETS), o3=POINT["S4"]["O"],
-    l1=100 * min(O_LEFT.values()), l2=100 * max(O_LEFT.values()), k30=OOM_C[30.0], k100=OOM_C[100.0], kv2=KV2_C[SHARE], kv50=KV_50, p1=PAIR1_SLOW, t1=100 * min(KEPT_100.values()), t2=100 * max(KEPT_100.values()))
+    l1=100 * min(O_LEFT.values()), l2=100 * max(O_LEFT.values()), k30=OOM_C[30.0], k100=OOM_C[100.0], kv2=KV2_C[SHARE], kv50=KV_50, p1=PAIR1_SLOW, p10=PAIR1_TENTH, lh=M.conductivity(3000.0), h1=C_HOT[0], h2=C_HOT[1], w1=100 * min(KEPT_HOT), w2=100 * max(KEPT_HOT), t1=100 * min(KEPT_100.values()), t2=100 * max(KEPT_100.values()))
 TIMES["cooling"] = time.time() - _s
 
 # %% [markdown]
@@ -814,7 +820,7 @@ TIMES["break table"] = time.time() - _s
 
 # %%
 # The numbers typed in the opening, tied to the claims behind them.
-for words, name in (("81 %", "c7_paper"), ("69 %", "c7_equilibrium"), ("59 %", "c7_low"), ("68 %", "c7_high")):
+for words, name in (("81 %", "c7_paper"), ("69 %", "c7_equilibrium"), ("77 %", "c7_S4"), ("59 %", "c7_low"), ("68 %", "c7_high")):
     claims.says(words, name)
 print(f"run time (here {time.time() - T_START:.0f} s: " + ", ".join(f"{k} {v:.0f}" for k, v in TIMES.items()) + ")")
 
