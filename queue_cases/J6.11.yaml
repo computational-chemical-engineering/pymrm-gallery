@@ -41,7 +41,8 @@ paper:
   open_access: true
   checked: '2026-12-28'
 blocker: null
-notes: 'The old case file named the SI, van den Bekerom, Wolf and the Ranzi files not at all and gave structures S2+S1. N9 prefactor 3.0e-16 is suspected to be 3.0e-12
-  (equilibrium within 17 % at 3000-4000 K); it moves the maximum by 0.7 point. Page 16 prints 20-25 % and pp. 32, 37, 38 print 27-28 % after slow cooling.
-  Follow-up when this page is public: the sentence in J6.10 that the reaction list was not read.'
+notes: 'The old case file named the SI, van den Bekerom, Wolf and the Ranzi files not at all and gave structures S2+S1. N9 prefactor is printed 3.0e-16; 3.0e-12 would
+  fit equilibrium within 17 % at 3000-4000 K (cause not established); it moves the maximum by 0.7 point. Page 16 prints 20-25 % and pp. 32, 37, 38 print 27-28 % after slow cooling.
+  Crossref searched 2026-12-28 11:41,
+  after publication: no correction registered for 10.1021/acs.jpcc.0c04257, 10.1088/1361-6595/aaf519 and 10.1002/ppap.201600155.'
 updated: '2026-12-28'
