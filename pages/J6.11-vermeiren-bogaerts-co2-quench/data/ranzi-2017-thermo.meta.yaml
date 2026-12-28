@@ -1,0 +1,40 @@
+dataset_id: ranzi-2017-thermo
+title: Seven-coefficient thermodynamic fits of CO2, CO, O2 and O, 300 to 4000 K
+status: complete
+provenance_tier:
+  tier: 2
+  note: Coefficients of a published CHEMKIN thermodynamic file.
+source:
+  authors:
+  - Ranzi, E.
+  - Debiagi, P. E. A.
+  - Frassoldati, A.
+  year: 2017
+  title: 'Mathematical Modeling of Fast Biomass Pyrolysis and Bio-oil Formation. Note II: Secondary Gas-Phase Reactions
+    and Bio-oil Formation'
+  container: ACS Sustainable Chemistry & Engineering 5, 2882
+  access: supporting information, thermodynamic file, held outside the repository
+  licence: all rights reserved (coefficients only)
+acquisition:
+  method: table
+  tool: builder script
+  procedure: A script copied the decimal literals of the four species; nothing was typed by hand.
+  operator: Claude Opus 5.6 (assisted; builder)
+  date: '2026-12-28'
+  estimated_error: none in the copy
+conditions: Used above 4000 K by extrapolation in a few check rows.
+columns:
+- name: species
+  unit: '-'
+  description: gas species
+- name: T_min_K
+  unit: K
+  description: lower end of the range
+- name: T_max_K
+  unit: K
+  description: upper end of the range
+- name: a1 to a7
+  unit: '-'
+  description: coefficients of cp/R, H/(RT) and S/R as in the header of the file
+redistribution_basis: Numerical values are facts, not protected by copyright (Feist, 1991); extraction for scientific
+  research is covered by Art. 15n Auteurswet (DSM Art. 3). No figure, table image or page image is reproduced.

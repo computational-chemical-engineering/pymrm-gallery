@@ -1,0 +1,40 @@
+dataset_id: check-values
+title: Independent check values for the page's functions (equilibrium, printed pairs, parcels, cooling, ring model)
+status: complete
+source:
+  authors:
+  - Vermeiren, V.
+  - Bogaerts, A.
+  year: 2020
+  title: 'Plasma-Based CO2 Conversion: To Quench or Not to Quench?'
+  container: The Journal of Physical Chemistry C 124(34), 18401-18415
+  doi: 10.1021/acs.jpcc.0c04257
+  access: The rate constants, Eq. 9 and the conditions are those of the paper; the closed parcel, the choices for steps
+    that are not printed and the ring model are those of the page. The values are computed from these equations by other
+    routes, not read from the paper.
+  licence: computed values (no text, figure or page image reproduced)
+acquisition:
+  method: computed by a second route, not by the page
+  resolution: 3 to 12 significant digits; each row's rtol is the agreement the page must reach
+  operator: 'Claude Opus 5.6 (assisted): plan agent''s script j611_check_values.py (171 rows: numpy and scipy, extents
+    of reaction and enthalpy, Radau; no pymrm, no page code) and j611_radial_route.py (20 rows *_core_*: method of lines,
+    LSODA, Richardson values); plan checker''s parcel code (12 rows GRI_*, KV_*, *_c90; BDF), 2026-12-28'
+  date: '2026-12-28'
+  estimated_error: 1e-6 or less for the parcel rows; about 1e-3 for the core rows; the last 12 rows are printed to 3
+    to 6 figures
+conditions: 100 mbar unless the name says 1 bar; heating at constant power for 0.9753, 2.1220, 3.4584 and 4.770 ms (2
+  to 5 eV); c = 0.001 unless named; NASA TM-4513 data. The last 12 rows (GRI_*, KV_*, *_c90) were computed with the thermodynamic
+  file of Ranzi et al. (ranzi-2017-thermo.csv). Cores start at the 4 eV equilibrium, tube radius 5 core radii, 100 s
+  in the mixed gas.
+notes: '203 rows; the script''s output, unchanged. The core rows solve the same equation as the page: they guard its
+  solution, not the equation.'
+columns:
+- name: name
+  unit: '-'
+  description: quantity; units as in the row name
+- name: value
+  unit: '-'
+  description: value computed by the second route
+- name: rtol
+  unit: '-'
+  description: relative tolerance the page must meet

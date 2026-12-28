@@ -1,0 +1,72 @@
+# Page metadata. Validated against models.yaml by scripts/check_metadata.py.
+# models.yaml is canonical; this file must not contradict it.
+id: J6.11
+slug: vermeiren-bogaerts-co2-quench
+title: "Vermeiren and Bogaerts (2020): why heated CO2 passes its equilibrium there, and how fast it must cool"
+section: J
+status: planned
+tier: T3
+priority: P2
+structures: [S1, S6]
+phases: [gas]
+
+authors:
+  - name: "PyMRM Gallery contributors"
+    orcid: null
+
+reference:
+  authors: ["Vermeiren, V.", "Bogaerts, A."]
+  year: 2020
+  title: "Plasma-Based CO2 Conversion: To Quench or Not to Quench?"
+  container: "The Journal of Physical Chemistry C 124(34), 18401-18415"
+  doi: "10.1021/acs.jpcc.0c04257"
+  note: >
+    Read from the authors' manuscript and the supporting information on page images: Eqs. 8 and 9 (p. 11), Table 1
+    (p. 8), Fig. 12 (p. 31), the statements on uncertainty (pp. 7 and 33), Table S4 (S-5). No PDF and no page image is
+    stored in the repository.
+
+reference_secondary:
+  authors: ["van den Bekerom, D. C. M.", "Palomares Linares, J. M.", "Verreycken, T.", "van Veldhuizen, E. M.", "Nijdam, S.", "Berden, G.", "Bongers, W. A.", "van de Sanden, M. C. M.", "van Rooij, G. J."]
+  year: 2019
+  title: "The importance of thermal dissociation in CO2 microwave discharges investigated by power pulsing and rotational Raman scattering"
+  container: "Plasma Sources Science and Technology 28, 055015"
+  doi: "10.1088/1361-6595/aaf519"
+  note: "Source of the second rate set (Table 1, 16 constants in 8 balanced pairs)."
+
+also_read:
+  - "Wolf et al. (2020), J. Phys. Chem. C 124, 16806-16819, manuscript: origin of the ring model"
+  - "van de Steeg et al. (2021), ACS Energy Lett. 6, 2876-2881, doi 10.1021/acsenergylett.1c01206: three other rate sets compared with equilibrium"
+  - "Kotov, Kiefer and Hecimovic (2023), arXiv 2312.08808: rate set of Table 2, and a model with radial transport compared with experiment"
+  - "Wolf et al. (2020), Plasma Sources Sci. Technol. 29, 025005, doi 10.1088/1361-6595/ab5eca: size of the hot filament (p. 5)"
+  - "GRI-Mech 3.0, mechanism file grimech30.dat"
+  - "Ranzi, Debiagi and Frassoldati (2017), ACS Sustainable Chem. Eng. 5, 2882, supporting information"
+
+pymrm_min_version: "3.4.1"
+runtime_seconds: 315
+datasets:
+  - rate-constants.csv
+  - ranzi-2017-thermo.csv
+  - vermeiren-2020-thermal-bars.csv
+  - vermeiren-2020-single-readings.csv
+  - vermeiren-2020-fig11-final.csv
+  - check_values.csv
+
+validation:
+  - "every row of the check table (other formulations and codes, no pymrm, no page code) agrees within its rtol before the first result"
+  - "equilibrium at 4 eV against the value of page J6.10; the main ratio with a second set of thermodynamic data"
+  - "ring model: orders in space and time, enthalpy and atom balances, response to pressure, a run without reactions"
+  - "GRI-Mech constants converted here against those printed in SI by Kotov et al."
+  - "each claim that is not structural has a break row that moves it"
+
+adds: >
+  To the finding, nothing: the parcel is an ordinary differential equation for SciPy and the test of the constants is a
+  formula. pymrm carries a short ring model of a hot core in cold gas, a reduced form of the model that Wolf et al. (2020) published.
+
+agreement: >
+  With the printed constants the four conversions of heated and quenched gas (DIGITISED) are met within the threshold of
+  the page, the maximum temperature at 3 and 4 eV within 2 %, at 5 eV just outside it and at 2 eV about a tenth too low; the
+  conversion after slow cooling is lower than in the paper. The values are printed on the page and checked by CI.
+
+caveats: >
+  The heating power, the heat capacities and the reaction heats of the paper are not printed: constant power and NASA data
+  are CHOSEN. Which constant of the pair is off is not established. The needed cooling depends strongly on the rate set.

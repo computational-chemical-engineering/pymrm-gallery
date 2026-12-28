@@ -1,0 +1,608 @@
+{
+  "page": "J6.11",
+  "format": 2,
+  "env": {
+    "pymrm": "3.4.1",
+    "numpy": "2.5.4",
+    "scipy": "1.18.1",
+    "openblas_coretype": "Haswell",
+    "threads": "1"
+  },
+  "metrics": {
+    "c1_rho2_3000": {
+      "kind": "value",
+      "value": 25.97755674276672,
+      "rtol": 0.001
+    },
+    "c1_rho2_min": {
+      "kind": "bound",
+      "value": 23.81383006038977,
+      "min": 20.0,
+      "basis": "chosen",
+      "note": "far from 1; threshold set with the planning value known"
+    },
+    "c2_pairs_min": {
+      "kind": "bound",
+      "value": 0.4514365142218395,
+      "min": 0.4,
+      "basis": "chosen",
+      "note": "the eight pairs of van den Bekerom et al. fit within a factor 2.5; set with the planning value known"
+    },
+    "c2_pairs_max": {
+      "kind": "bound",
+      "value": 0.9956354970523192,
+      "max": 1.1,
+      "basis": "chosen",
+      "note": "same"
+    },
+    "c3_pair2": {
+      "kind": "bound",
+      "value": 29.05868628141903,
+      "min": 20.0,
+      "basis": "chosen",
+      "note": "far from 1, DIGITISED; set with the planning value known"
+    },
+    "c3_pair3": {
+      "kind": "bound",
+      "value": 0.0037742093874931783,
+      "max": 0.01,
+      "basis": "chosen",
+      "note": "far from 1, DIGITISED; set with the planning value known"
+    },
+    "c3_drawn_rates": {
+      "kind": "bound",
+      "value": 1.0205391527599486,
+      "min": 0.95,
+      "max": 1.05,
+      "basis": "chosen",
+      "note": "the two rates drawn in Fig. S2 are equal within 5 %; set with the planning value known"
+    },
+    "c4_rms": {
+      "kind": "bound",
+      "value": 3.6607450905723784,
+      "max": 5.0,
+      "basis": "chosen",
+      "note": "points of conversion, four bars DIGITISED; set with the planning value known"
+    },
+    "c4_T_max": {
+      "kind": "exact",
+      "value": 2,
+      "margin": 0.06911782811234254,
+      "min_margin": 0.02,
+      "note": "of 3 (3, 4 and 5 eV) within 2 %, DIGITISED; the rule set before the run asked for all three"
+    },
+    "c4_T_miss_2eV": {
+      "kind": "value",
+      "value": -0.09720955037212786,
+      "rtol": 0.02
+    },
+    "c4_O": {
+      "kind": "bound",
+      "value": -0.13497673892026996,
+      "min": -0.2,
+      "max": 0.2,
+      "basis": "chosen",
+      "note": "O atoms at the maximum, DIGITISED; set with the planning value known"
+    },
+    "c5_printed": {
+      "kind": "bound",
+      "value": 0.10834306461928989,
+      "min": 0.05,
+      "basis": "chosen",
+      "note": "pair 2 as printed, the other pairs in all 6 combinations; set with the planning value known"
+    },
+    "c5_rebuilt": {
+      "kind": "bound",
+      "value": 0.0009631488244676856,
+      "max": 0.005,
+      "basis": "chosen",
+      "note": "pair 2 made to fit by either constant, 12 combinations; set with the planning value known"
+    },
+    "c5_converse": {
+      "kind": "bound",
+      "value": 0.13472132453043595,
+      "min": 0.1,
+      "basis": "chosen",
+      "note": "only pair 2 off by 26 in five sets that fit; set with the planning value known"
+    },
+    "c5_converse_rest": {
+      "kind": "bound",
+      "value": 0.03221033673523932,
+      "max": 0.05,
+      "basis": "chosen",
+      "note": "only pair 1 or pair 3 off by 26; set with the planning value known"
+    },
+    "c6_sets": {
+      "kind": "bound",
+      "value": -0.00017253566933417286,
+      "max": 0.005,
+      "basis": "chosen",
+      "note": "five sets whose pairs fit, 4 eV, 100 mbar; set with the planning value known"
+    },
+    "c6_wide": {
+      "kind": "bound",
+      "value": 0.0010029953169159445,
+      "max": 0.005,
+      "basis": "chosen",
+      "note": "the same at 2, 3, 5 eV and at 1 bar"
+    },
+    "c6_scaled": {
+      "kind": "bound",
+      "value": 0.00016726585802773197,
+      "max": 0.005,
+      "basis": "chosen",
+      "note": "27 sets: each pair of GRI-Mech times 0.01, 1 or 100"
+    },
+    "c7_paper": {
+      "kind": "value",
+      "value": 0.8073,
+      "rtol": 0.001
+    },
+    "c7_equilibrium": {
+      "kind": "value",
+      "value": 0.6863702743195106,
+      "rtol": 0.0001
+    },
+    "c7_J610_gap": {
+      "kind": "bound",
+      "value": 2.3395396731018536e-11,
+      "max": 1e-06,
+      "basis": "tolerance"
+    },
+    "c7_low": {
+      "kind": "value",
+      "value": 0.5905436164665999,
+      "rtol": 0.002
+    },
+    "c7_high": {
+      "kind": "value",
+      "value": 0.6786221911258955,
+      "rtol": 0.002
+    },
+    "c7_sets_min": {
+      "kind": "bound",
+      "value": 0.6507530929005675,
+      "min": 0.64,
+      "basis": "chosen",
+      "note": "window [0.64, 0.69] for three published sets; set with the planning value known"
+    },
+    "c7_sets_max": {
+      "kind": "bound",
+      "value": 0.6757025586666942,
+      "max": 0.69,
+      "basis": "chosen",
+      "note": "same window"
+    },
+    "c7_S4": {
+      "kind": "bound",
+      "value": 0.7670621890567353,
+      "min": 0.75,
+      "basis": "chosen",
+      "note": "Table S4 as printed stays near the 81 % of the paper; set with the planning value known"
+    },
+    "c5_readings_printed": {
+      "kind": "bound",
+      "value": 0.10822583549868325,
+      "min": 0.05,
+      "basis": "chosen",
+      "note": "the verdict on pair 2 under all 7 readings, printed constants"
+    },
+    "c5_readings_rebuilt": {
+      "kind": "bound",
+      "value": -0.01633519951157003,
+      "max": 0.005,
+      "basis": "chosen",
+      "note": "the same with pair 2 made to fit"
+    },
+    "c4_rms_less_heat": {
+      "kind": "value",
+      "value": 1.0261978483571226,
+      "rtol": 0.05
+    },
+    "c11_gain": {
+      "kind": "bound",
+      "value": 0.05528808252395112,
+      "min": 0.03,
+      "basis": "chosen",
+      "note": "quench at the maximum against the end of the heating, six sets; set with the planning value known"
+    },
+    "c11_slow": {
+      "kind": "bound",
+      "value": 0.10662012285309949,
+      "max": 0.12,
+      "basis": "chosen",
+      "note": "conversion left after slow cooling, five sets; set with the planning value known"
+    },
+    "c11_same_end": {
+      "kind": "bound",
+      "value": 2.5663657310381893e-10,
+      "max": 0.001,
+      "basis": "identity",
+      "note": "near equilibrium the gas forgets how much energy it got, for any such set of constants"
+    },
+    "c8_c_S4": {
+      "kind": "value",
+      "value": 0.026798915918301906,
+      "rtol": 0.01
+    },
+    "c8_c_min": {
+      "kind": "value",
+      "value": 3.081191751183371,
+      "rtol": 0.01
+    },
+    "c8_c_GRI": {
+      "kind": "value",
+      "value": 40.487436632883,
+      "rtol": 0.01
+    },
+    "c8_c_max": {
+      "kind": "value",
+      "value": 133.8844256031583,
+      "rtol": 0.01
+    },
+    "c8_ratio": {
+      "kind": "bound",
+      "value": 114.97449227336539,
+      "min": 50.0,
+      "basis": "chosen",
+      "note": "c of five sets that fit over c of Table S4; set with the planning value known"
+    },
+    "c9_min": {
+      "kind": "bound",
+      "value": 633171.042093024,
+      "min": 200000.0,
+      "basis": "chosen",
+      "note": "K/s, window [2e5, 2e6] for a straight line; set with the planning value known"
+    },
+    "c9_max": {
+      "kind": "bound",
+      "value": 1546314.9352349504,
+      "max": 2000000.0,
+      "basis": "chosen",
+      "note": "same window"
+    },
+    "c10_min": {
+      "kind": "bound",
+      "value": 47.88624520300554,
+      "min": 40.0,
+      "basis": "chosen",
+      "note": "rate at 1 bar over 100 mbar, window [40, 100]; set with the planning value known"
+    },
+    "c10_max": {
+      "kind": "bound",
+      "value": 91.94315870099251,
+      "max": 100.0,
+      "basis": "chosen",
+      "note": "same window"
+    },
+    "c8_OOM10": {
+      "kind": "value",
+      "value": 4.184626040464498,
+      "rtol": 0.02
+    },
+    "c12_min": {
+      "kind": "bound",
+      "value": 0.7443650501051601,
+      "min": 0.7,
+      "basis": "chosen",
+      "note": "12 runs, window [0.70, 0.95]; set with the planning value known"
+    },
+    "c12_max": {
+      "kind": "bound",
+      "value": 0.9117627550725854,
+      "max": 0.95,
+      "basis": "chosen",
+      "note": "same window"
+    },
+    "c12_pressure": {
+      "kind": "bound",
+      "value": 0.05677074147748329,
+      "min": 0.05,
+      "basis": "chosen",
+      "note": "share kept less at 1 bar, 3 mm, four sets; set with the planning value known"
+    },
+    "c13_fall": {
+      "kind": "bound",
+      "value": 22.587338636825066,
+      "min": 10.0,
+      "max": 40.0,
+      "basis": "chosen",
+      "note": "a slower diffusivity per volume at higher pressure must slow the cooling; catches a unit error of the ring equation"
+    },
+    "c12_fifth_B1": {
+      "kind": "value",
+      "value": 0.1383391331440262,
+      "rtol": 0.02
+    },
+    "c12_fifth_rest": {
+      "kind": "bound",
+      "value": 0.11670730180084221,
+      "max": 0.12,
+      "basis": "chosen",
+      "note": "share of the CO of 0.1 s lost by 10 s, four sets; set with the planning value known"
+    },
+    "c14_space_CK": {
+      "kind": "bound",
+      "value": 1.9373207595228645,
+      "min": 1.4,
+      "max": 2.4,
+      "basis": "theory",
+      "note": "second order"
+    },
+    "c14_time_CK": {
+      "kind": "bound",
+      "value": 1.8618903028523686,
+      "min": 1.7,
+      "max": 2.3,
+      "basis": "theory",
+      "note": "second order"
+    },
+    "c14_space_S4": {
+      "kind": "bound",
+      "value": 1.8110216626350106,
+      "min": 1.4,
+      "max": 2.4,
+      "basis": "theory",
+      "note": "second order"
+    },
+    "c14_time_S4": {
+      "kind": "bound",
+      "value": 1.9555582715110504,
+      "min": 1.7,
+      "max": 2.3,
+      "basis": "theory",
+      "note": "second order"
+    },
+    "c14_above_floor": {
+      "kind": "bound",
+      "value": 23.804273245886517,
+      "min": 10.0,
+      "basis": "tolerance",
+      "note": "smallest change of a ladder over the sum of all Newton tolerances"
+    },
+    "c15_gap": {
+      "kind": "bound",
+      "value": 0.0008742892421453874,
+      "max": 0.001,
+      "basis": "chosen",
+      "note": "ring model against the SciPy route, 17 rows, both without grid error"
+    },
+    "c17_heat": {
+      "kind": "bound",
+      "value": 0.0,
+      "max": 1e-10,
+      "basis": "identity",
+      "note": "enthalpy in the tube is constant in flux form"
+    },
+    "c17_atoms": {
+      "kind": "bound",
+      "value": 6.661338147750939e-16,
+      "max": 1e-10,
+      "basis": "identity",
+      "structural": true,
+      "note": "C and O are constant in every ring by construction (Lewis number 1), no row can move it"
+    },
+    "x_jacobian": {
+      "kind": "bound",
+      "value": 2.5285108087243176e-06,
+      "max": 0.0001,
+      "basis": "tolerance"
+    },
+    "x_kotov_units": {
+      "kind": "bound",
+      "value": 0.005370530157367881,
+      "max": 0.006,
+      "basis": "tolerance",
+      "note": "GRI-Mech constants converted here against those printed in SI by Kotov et al., at 3000 K; they rounded the activation temperatures"
+    }
+  },
+  "quoted": {
+    "c7_paper": [
+      "81 %"
+    ],
+    "c7_equilibrium": [
+      "69 %"
+    ],
+    "c1_rho2_3000": [
+      "26"
+    ],
+    "c7_low": [
+      "59 %"
+    ],
+    "c7_high": [
+      "68 %"
+    ],
+    "c8_c_min": [
+      "at least 3"
+    ],
+    "c8_c_GRI": [
+      "40"
+    ],
+    "c8_c_max": [
+      "134"
+    ],
+    "c8_c_S4": [
+      "0.03"
+    ]
+  },
+  "breaks": {
+    "c1_rho2_3000": [
+      "N5 with the prefactor of van den Bekerom et al. (1.23e-18)"
+    ],
+    "c1_rho2_min": [
+      "N5 with the prefactor of van den Bekerom et al. (1.23e-18)"
+    ],
+    "c7_low": [
+      "N5 with the prefactor of van den Bekerom et al. (1.23e-18)"
+    ],
+    "c7_sets_min": [
+      "N5 with the prefactor of van den Bekerom et al. (1.23e-18)"
+    ],
+    "c7_S4": [
+      "N5 with the prefactor of van den Bekerom et al. (1.23e-18)"
+    ],
+    "c2_pairs_min": [
+      "Table S4 in place of the table of van den Bekerom et al."
+    ],
+    "c2_pairs_max": [
+      "Table S4 in place of the table of van den Bekerom et al."
+    ],
+    "c3_pair2": [
+      "ten times more O atoms in the paper's state"
+    ],
+    "c3_pair3": [
+      "ten times more O atoms in the paper's state"
+    ],
+    "c3_drawn_rates": [
+      "drawn rate of N4 taken for that of N5"
+    ],
+    "c4_rms": [
+      "constants of van den Bekerom et al. for Table S4"
+    ],
+    "c4_T_max": [
+      "constants of van den Bekerom et al. for Table S4"
+    ],
+    "c4_O": [
+      "constants of van den Bekerom et al. for Table S4"
+    ],
+    "c4_T_miss_2eV": [
+      "CO2 that takes up less heat"
+    ],
+    "c4_rms_less_heat": [
+      "real heat of CO2 in the reading with less heat"
+    ],
+    "c5_printed": [
+      "GRI-Mech with N5 halved counted in both groups"
+    ],
+    "c5_rebuilt": [
+      "GRI-Mech with N5 halved counted in both groups"
+    ],
+    "c5_converse": [
+      "pair 2 off by 2 in place of 26"
+    ],
+    "c5_converse_rest": [
+      "pair 2 counted among the other pairs"
+    ],
+    "c5_readings_printed": [
+      "pair 2 made to fit in the readings called printed"
+    ],
+    "c5_readings_rebuilt": [
+      "pair 2 left as printed in the readings called made to fit"
+    ],
+    "c6_sets": [
+      "Table S4 counted among the sets whose pairs fit"
+    ],
+    "c6_wide": [
+      "Table S4 counted among the sets whose pairs fit"
+    ],
+    "c6_scaled": [
+      "Table S4 counted among the sets whose pairs fit"
+    ],
+    "c7_high": [
+      "Table S4 counted among the sets whose pairs fit"
+    ],
+    "c7_sets_max": [
+      "Table S4 counted among the sets whose pairs fit"
+    ],
+    "c8_ratio": [
+      "Table S4 counted among the sets whose pairs fit",
+      "only pair 1 of Table S4 made to fit"
+    ],
+    "c9_min": [
+      "Table S4 counted among the sets whose pairs fit"
+    ],
+    "c10_min": [
+      "Table S4 counted among the sets whose pairs fit",
+      "0.3 bar in place of 1 bar"
+    ],
+    "c11_slow": [
+      "Table S4 counted among the sets whose pairs fit",
+      "cooling with c = 0.01 called slow"
+    ],
+    "c7_paper": [
+      "bar at 5 eV read for 4 eV"
+    ],
+    "c7_equilibrium": [
+      "equilibrium at 1 bar in place of 100 mbar"
+    ],
+    "c7_J610_gap": [
+      "equilibrium at 1 bar in place of 100 mbar"
+    ],
+    "c8_c_S4": [
+      "eight tenths of the CO kept in place of nine"
+    ],
+    "c8_c_min": [
+      "eight tenths of the CO kept in place of nine"
+    ],
+    "c8_c_GRI": [
+      "eight tenths of the CO kept in place of nine"
+    ],
+    "c8_c_max": [
+      "eight tenths of the CO kept in place of nine"
+    ],
+    "c8_OOM10": [
+      "pair 3 of GRI-Mech times 3 in place of 10"
+    ],
+    "c9_max": [
+      "rates at 1 bar for those at 100 mbar"
+    ],
+    "c10_max": [
+      "2 bar in place of 1 bar"
+    ],
+    "c11_gain": [
+      "heating ten times slower"
+    ],
+    "c11_same_end": [
+      "cooling with c = 1 called slow"
+    ],
+    "c12_min": [
+      "slab in place of a cylinder"
+    ],
+    "c12_max": [
+      "Table S4 as printed in the ring model"
+    ],
+    "c12_pressure": [
+      "100 mbar called 1 bar in the ring model"
+    ],
+    "c13_fall": [
+      "dt = dZ / c_C in the ring equation"
+    ],
+    "c12_fifth_B1": [
+      "1/25 of the gas hot in place of a fifth"
+    ],
+    "c12_fifth_rest": [
+      "the set of van den Bekerom et al. counted with the other four"
+    ],
+    "c14_space_CK": [
+      "core one ring too small"
+    ],
+    "c14_space_S4": [
+      "core one ring too small"
+    ],
+    "c14_time_CK": [
+      "backward Euler"
+    ],
+    "c14_time_S4": [
+      "backward Euler"
+    ],
+    "c14_above_floor": [
+      "ladder of a run without reactions"
+    ],
+    "c15_gap": [
+      "diffusivity doubled in the pymrm route only"
+    ],
+    "c17_heat": [
+      "1 % of the flux lost at the edge of the core"
+    ],
+    "x_jacobian": [
+      "a leak of 1 % left out of the Jacobian"
+    ],
+    "x_kotov_units": [
+      "GRI-Mech constants 1 % off"
+    ]
+  },
+  "rows": {
+    "defined": 37,
+    "recorded": 37
+  }
+}
