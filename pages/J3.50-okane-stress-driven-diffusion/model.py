@@ -310,11 +310,12 @@ def discharge_segments(p, prot):
     return (Segment(3600 * prot.Q / current, p.flux(current)),)
 
 
-def charge_plan(prot, tail=True, hours_factor=1.0):
+def charge_plan(prot, tail=True, hours_factor=1.0, cut_charge=False):
     """Charge at constant current, then an exponential fall of the current to 50 mA (CHOSEN shape).
 
     Returns ``(share, t_cc, t_tail, decay)``: share of the charge at constant current, the two durations (h) and
-    the decay constant (1/h). The length follows from the hours per A h of throughput.
+    the decay constant (1/h). The length follows from the hours per A h of throughput. With ``cut_charge`` the 50 mA
+    at the end of the tail are counted in its charge, so that the cycle has exactly the length asked for.
     """
     current = ONE_C * prot.charge
     if not tail:
@@ -323,6 +324,9 @@ def charge_plan(prot, tail=True, hours_factor=1.0):
     log = np.log(current / I_CUT)
     # Q_cc/I + log (Q - Q_cc)/(I - I_cut) = t_charge, with the small I_cut of the tail neglected in its own charge
     q_cc = min((current * t_charge - prot.Q * log) / (1 - log), 0.9999 * prot.Q)
+    if cut_charge:
+        rate = log / (current - I_CUT)
+        q_cc = min((t_charge - prot.Q * rate) / (1 / current - rate), 0.9999 * prot.Q)
     decay = (current - I_CUT) / (prot.Q - q_cc)
     return q_cc / prot.Q, q_cc / current, log / decay, decay
 
@@ -335,19 +339,21 @@ def charge_segments(p, prot, **kw):
     return (first,) if t_tail == 0 else (first, Segment(3600 * t_tail, j, decay / 3600))
 
 
-def half_cycle(side, p, prot, n, *, theta=None, theta_T=None, theta_scale=1.0, D_scale=1.0, tail=True, hours_factor=1.0, **kw):
+def half_cycle(side, p, prot, n, *, theta=None, theta_T=None, theta_scale=1.0, D_scale=1.0, tail=True, hours_factor=1.0, cut_charge=False,
+               c_ref=0.0, **kw):
     """Trace of the half cycle in which lithium leaves the particles of ``side`` ("neg" or "pos").
 
     ``theta_T`` (K), ``theta_scale`` and ``D_scale`` change the temperature in the coupling constant, the constant
-    and the diffusivity: they are the defects of the break table.
+    and the diffusivity: they are the defects of the break table. ``c_ref`` (mol/m3) is the stress-free reference
+    concentration: the factor 1 + theta (c - c_ref) gives the same equation for c - c_ref.
     """
     th = theta_scale * (p.theta(theta_T or prot.T) if theta is None else theta)
     if side == "neg":
         segments, c0 = discharge_segments(p, prot), p.c_full
     else:
-        segments = charge_segments(p, prot, tail=tail, hours_factor=hours_factor)
+        segments = charge_segments(p, prot, tail=tail, hours_factor=hours_factor, cut_charge=cut_charge)
         c0 = p.c_full + p.swing(prot.Q)
-    return solve_particle(D_scale * p.diffusivity(prot.T), p.Rp, th, c0, segments, n, **kw)
+    return solve_particle(D_scale * p.diffusivity(prot.T), p.Rp, th, c0 - c_ref, segments, n, **kw)
 
 
 def loss_from_trace(trace, p, Q):
@@ -444,15 +450,16 @@ def read_constants(fig5, figS3):
     return out
 
 
-def fit_hours(Q, capacity, T, free_start=False):
+def fit_hours(Q, capacity, T, free_start=False, rate=1.0):
     """Hours per A h of throughput from a surface-SEI curve of Fig. S4: L dL/dt = c_sol D_sol V_SEI (eqs. 5, 7).
 
     One lithium per unit of SEI. The thickness at the first discharge is CHOSEN: 5 nm grown for 17.8 h at 25 C
     (rest, C/10 discharge and recharge); fitted are the hours per A h and an offset of the capacity axis.
     With ``free_start`` that thickness is fitted instead, and the curve passes through its first point.
+    ``rate`` multiplies the growth rate; eq. 6 prints 0.5.
     Returns the hours per A h and the largest misfit (A h).
     """
-    V, kappa_ref = 9.585e-5, 2 * 2636.0 * 2.5e-22 * 9.585e-5 * 3600 * 1e18      # m3/mol; nm2/h
+    V, kappa_ref = 9.585e-5, rate * 2 * 2636.0 * 2.5e-22 * 9.585e-5 * 3600 * 1e18      # m3/mol; nm2/h
     kappa = kappa_ref * np.exp(37000.0 / R * (1 / T_REF - 1 / T))
     per_nm = 1e-9 * F * AREA * NEGATIVE.a * NEGATIVE.delta / V / 3600           # A h per nm of SEI
     Q, capacity = np.asarray(Q, dtype=float), np.asarray(capacity, dtype=float)
@@ -503,12 +510,12 @@ def rival_level(read, side="pos", theta=0.0, n=40, **kw):
     return _spread(logs) + (float(np.exp(-np.mean(logs))),)
 
 
-def rival_diffusivity(read, n=20, **kw):
-    """Diffusivity and its activation energy free, no coupling. Returns factor, activation energy, ratios."""
+def rival_diffusivity(read, n=20, theta=0.0, **kw):
+    """Diffusivity and its activation energy free, by default without coupling. Returns factor, activation energy, ratios."""
     def logs(x):
         p = replace(POSITIVE, D=POSITIVE.D * np.exp(x[0]), E_D=1e4 * x[1])
-        return [np.log(loss_constant("pos", p, k, theta=0.0, n=n, **kw) / read["pos", k]) for k in PROTOCOLS]
-    fit = least_squares(logs, [5.3, 2.3], diff_step=1e-3)
+        return [np.log(loss_constant("pos", p, k, theta=theta, n=n, **kw) / read["pos", k]) for k in PROTOCOLS]
+    fit = least_squares(logs, [5.3, 2.3] if theta == 0.0 else [0.0, 2.5], diff_step=1e-3)
     return float(np.exp(fit.x[0])), float(1e4 * fit.x[1]), np.exp(fit.fun)
 
 
@@ -808,6 +815,100 @@ def study_gamma(kinds=("mobility", "chemical"), n=80):
     return out
 
 
+def study_both(n=40, kinds=("mobility", "chemical"), **kw):
+    """Reported volume change and thermodynamic factor together, positive electrode, protocol (i).
+
+    Returns the claims and the rows ``(kind, volume change, loss / printed case, E x 10, E x 2, largest ratio)``.
+    """
+    rows, printed = [], loss_constant("pos", n=n, **kw)
+    for kind in kinds:
+        for percent in (4, 5, 6):
+            p = with_volume_change(percent / 100)
+            k, ten, two = (loss_constant("pos", scaled(p, E=f), kind=kind, n=n, **kw) for f in (1.0, 10.0, 2.0))
+            c = np.linspace(p.c_full, p.c_full + p.swing(PROTOCOLS["i"].Q), 4001)
+            gamma = np.ones_like(c) if kind == "ideal" else thermodynamic_factor(c)
+            rows.append((kind, percent, k / printed, ten / k, two / k, float(np.max(p.theta(T_REF) * c / gamma))))
+    low, high = np.array([r[2] for r in rows[:3]]), np.array([r[2] for r in rows[3:]])
+    ten = [r[3] for r in rows]
+    return {"c18_both_E_x10_min": min(ten), "c18_both_E_x10_max": max(ten), "c18_both_ratio_max": max(r[5] for r in rows),
+            "c18_both_loss_mobility_min": low.min(), "c18_both_loss_mobility_max": low.max(),
+            "c18_both_loss_chemical_min": high.min(), "c18_both_loss_chemical_max": high.max(),
+            "c18_both_readings_min": (high / low).min(), "c18_both_readings_max": (high / low).max()}, rows
+
+
+def study_unprinted(read, n=40, t0_cycles=1.0, reference=0.5, **kw):
+    """The level with other values of the two constants that the paper does not print.
+
+    ``t0_cycles`` is the time constant in units of the duration of a cycle, ``reference`` the reference
+    concentration in units of the concentration of the charged positive electrode (protocol (i)).
+    """
+    def ratios(side, **more):
+        return [loss_constant(side, prot=name, n=n, **{**kw, **more}) / read[side, name] / (t0_cycles * 2 * pr.Q * pr.hours)
+                for name, pr in PROTOCOLS.items()]
+    coupled = ratios("pos") + ratios("neg")
+    return {"c16_t0_cycle_min": min(coupled), "c16_t0_cycle_max": max(coupled), "c16_t0_cycle_uncoupled_min": min(ratios("pos", theta=0.0)),
+            "c16_reference_half": loss_constant("pos", n=n, c_ref=reference * POSITIVE.c_full, **kw) / read["pos", "i"]}
+
+
+def study_eq6(figS4, read, rate=0.5, n=40, **kw):
+    """Hours per A h and level when the film grows at the rate of eq. 6 (half that of eq. 5), one lithium per unit of film."""
+    factor = {}
+    for name, pr in PROTOCOLS.items():
+        d = figS4[(figS4.panel == name) & (figS4.series == "sei")]
+        factor[name] = fit_hours(d.throughput_Ah, d.capacity_Ah.to_numpy(), pr.T, rate=rate)[0] / pr.hours
+    level = [loss_constant("pos", prot=name, n=n, hours_factor=f, **kw) / read["pos", name]
+             for name, f in factor.items() if name != "ii"]
+    return {"c16_eq6_hours_min": min(factor.values()), "c16_eq6_hours_max": max(factor.values()),
+            "c16_eq6_ratio_min": min(level), "c16_eq6_ratio_max": max(level),
+            "c16_eq6_share_ii": charge_plan(PROTOCOLS["ii"], hours_factor=factor["ii"])[0]}
+
+
+def study_tail(n=40, tail=True):
+    """What neglecting the 50 mA in the charge of the tail does: largest effect on K (positive) and on the cycle, in %."""
+    low, long = [], []
+    for name, pr in PROTOCOLS.items():
+        low.append(100 * (1 - loss_constant("pos", prot=name, n=n, tail=tail) / loss_constant("pos", prot=name, n=n, cut_charge=True)))
+        _, t_cc, t_tail, _ = charge_plan(pr, tail=tail)
+        long.append(100 * ((pr.Q / (ONE_C * pr.discharge) + t_cc + t_tail) / (2 * pr.Q * pr.hours) - 1))
+    return {"c16_tail_K_low_pct": max(low), "c16_tail_cycle_long_pct": max(long)}
+
+
+def study_common(read, n=40, thetas=(None, 0.0), **kw):
+    """One common factor (beta or t0) for the twelve rates of both electrodes: with the coupling, then without."""
+    out = {}
+    for tag, theta in zip(("coupled", "uncoupled"), thetas):
+        r = np.array([loss_constant(side, prot=name, n=n, theta=theta, **kw) / read[side, name] for side in ("pos", "neg") for name in PROTOCOLS])
+        low, high = _spread(np.log(r))
+        out[f"c17_common_{tag}_spread"] = high / low
+        if tag == "coupled":
+            out["c17_common_coupled_pct"] = 100 * max(high - 1, 1 - low)
+    return out
+
+
+def study_refit(read, theta=None, **kw):
+    """Diffusivity and activation energy free in the coupled equation: what Fig. 5d returns for them."""
+    factor, activation, _ = rival_diffusivity(read, theta=theta, **kw)
+    return {"c10_coupled_D_factor": factor, "c10_coupled_ED_kJ": activation / 1e3}
+
+
+def study_reasons(read, n=40, fast="ii", m2=2.0, **kw):
+    """The authors' reasons for the small loss of the positive electrode: critical stress, charge current, modulus."""
+    p = replace(POSITIVE, m2=m2)
+    base = loss_constant("pos", p, n=n, **kw)
+    return {"r3_sigma_c_negative": loss_constant("pos", replace(p, sigma_c=NEGATIVE.sigma_c), n=n, **kw) / base,
+            "r3_E_sigma_x0p1": loss_constant("pos", scaled(p, E=0.1, sigma_c=0.1), n=n, **kw) / base,
+            "r3_fast_charge_read": read["pos", fast] / read["pos", "i"],
+            "r3_fast_charge": loss_constant("pos", p, fast, n=n, **kw) / base}
+
+
+def study_reuse_gamma(kind="chemical", n=40):
+    """Loss with the factor 1 + theta c/Gamma over that of :func:`loss_per_throughput`, positive electrode, constant current."""
+    p, pr = POSITIVE, PROTOCOLS["i"]
+    m = Material(E=p.E, nu=p.nu, Omega=p.Omega, D=p.D, Rp=p.Rp, eps=p.eps, sigma_c=p.sigma_c)
+    ideal = loss_per_throughput(m, p.c_full + p.swing(pr.Q), p.c_full, 3600 * pr.Q / (ONE_C * pr.charge), pr.Q)
+    return {"u6_gamma_over_function": loss_constant("pos", kind=kind, n=n, tail=False) / ideal}
+
+
 def study_hours(figS4, swap=False):
     """Hours per A h from Fig. S4 by two recipes against the values of ``PROTOCOLS``; ``swap`` exchanges the recipes."""
     fits = {}
@@ -951,6 +1052,8 @@ class Material:
 
 def loss_per_throughput(m, c_start, c_end, duration, charge, T=T_REF, coupled=True, route="closed"):  # codehealth: allow params -- one half cycle
     """Relative loss of active material per A h of throughput, for one half cycle at constant current.
+
+    Ideal solution: no thermodynamic factor.
 
     Parameters
     ----------

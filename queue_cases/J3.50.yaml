@@ -12,5 +12,5 @@ source_decision: >
 reference: {authors: ["O'Kane, S. E. J.", "Ai, W.", "Madabattula, G.", "Alonso-Alvarez, D.", "Timms, R.", "Sulzer, V.", "Edge, J. S.", "Wu, B.", "Offer, G. J.", "Marinescu, M."], year: 2022, title: 'Lithium-ion battery degradation: how to model it', container: 'Physical Chemistry Chemical Physics 24, 7909-7922', doi: 10.1039/d2cp00417h}
 paper: {on_disk: OKane2022-lithium-ion-battery-degradation-how-PCCP24-7909.pdf, supplementary: OKane2022-lithium-ion-battery-degradation-how-PCCP24-7909-ESI.pdf, open_access: true, licence: CC BY 3.0, checked: '2026-12-28'}
 blocker: null
-notes: 'Model against model. Also read: Ai2020 (JES 167, 013512; eqs. 11, 12, Table III), Chen2020 (JES 167, 080534; p. 13, 20). Zhang et al. 2007 + erratum and Xu et al. 2019 would help, not needed.'
+notes: 'Model against model. Also read: Ai2020 (JES 167, 013512; eqs. 11, 12, Table III), Chen2020 (JES 167, 080534; p. 12, 17, 19). Zhang et al. 2007 + erratum and Xu et al. 2019 would help, not needed.'
 updated: '2026-12-28'

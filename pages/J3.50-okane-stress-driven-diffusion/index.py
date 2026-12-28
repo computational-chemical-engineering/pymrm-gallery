@@ -17,7 +17,7 @@
 # %% [markdown]
 # ---
 # title: "Stress-driven diffusion in electrode particles (O'Kane et al. 2022): when the modulus stops mattering"
-# description: "Lithium gradients stress the particles of a battery electrode, and stress drives diffusion. With that coupling the loss of active material of the positive electrode hardly depends on the stiffness of its particles; without it the electrode is gone in three cycles."
+# description: "In the model of O'Kane et al. (2022) stress-driven diffusion makes the loss of active material of the positive electrode almost independent of the stiffness of its particles at the printed constants, which mean a volume change of 45 % and an ideal solution; without it the electrode is gone within four cycles."
 # categories: [sec:J, struct:S4, struct:S1, tier:T2, data:tier6]
 # date: 2026-12-28
 # ---
@@ -26,17 +26,17 @@
 #
 # **Catalog ID:** `J3.50` · **Structures:** `S4`, `S1` · **Tier:** T2
 #
-# **In this battery model the stress in the positive electrode particles limits itself, because stress also drives diffusion: with that coupling the stiffness of the particles hardly matters, without it the electrode is gone in three cycles.**
-# O'Kane et al. (2022) compute how fast a lithium-ion cell loses active material when an uneven lithium content stresses its particles; the equations they print do not have the coupling, which is in the paper they take the stress model from (Ai et al. 2020), and their figures follow the equation with it.
-# With the printed constants (1C discharge, 0.3C charge, 25 °C) the positive electrode loses 12 % in the first cycle without the coupling and 0.26 % in 1000 cycles with it; their figure shows 0.27 %.
-# The ratio θc of stress-driven to ordinary diffusion tells which constants count: at 110 to 350 in the positive electrode a tenfold modulus changes the loss by 1 %, below 0.6 in the negative electrode a doubled modulus nearly triples it.
-# Compute θc before you tune such a model, and count the coupling once: a diffusivity that was fitted with Fick's law, as the printed one was, may already contain the effect of stress.
+# **Stress in a battery particle also moves lithium, and that limits the stress itself: at the constants of the ageing model of O'Kane et al. (2022) the stiffness of the positive electrode particles then hardly changes the computed loss of active material.**
+# The equations they print leave this coupling out; Ai et al. (2020), whom they cite for the stress model, print it, and the figures of O'Kane et al. follow the equation with it.
+# In their standard cycle at 25 °C the positive electrode would lose 12 % in the first cycle without the coupling; with it, it loses 0.26 % in 1000 cycles.
+# This holds for their constants, not for the material: they imply that the particles swell by 45 % where 4 to 6 % is reported, and with that smaller swelling and a non-ideal solution a tenfold stiffness multiplies the loss 14 to 37 times.
+# So compute the ratio θc of stress-driven to ordinary diffusion for your own constants before you decide what to measure; and if your diffusivity was fitted with Fick's law, as theirs was, leave the coupling out or fit again: without it the loss grows with the square of the stiffness.
 #
 # **The words used above.** *Active material* is the part of an electrode that stores lithium; it consists of particles of a few micrometres.
-# *1C* is the current that would discharge the cell in one hour, here 5 A. The *modulus* (Young's modulus $E$) is the stiffness of the particle
-# material. The ratio is $\theta c$ with $\theta = 2\Omega^2E/(9RT(1-\nu))$: $c$ is the lithium concentration, $\nu$ Poisson's ratio, and
-# $\Omega$ the *partial molar volume*, the volume by which the material swells per mole of lithium that enters. The 1 % holds for the ideal solution
-# that the model assumes; R4 gives the numbers for another assumption.
+# *1C* is the current that would discharge the cell in one hour, here 5 A; the *standard cycle* is a discharge at 1C and a charge at 0.3C. The *stiffness* of the particle
+# material is its *modulus* (Young's modulus $E$). The ratio is $\theta c$ with $\theta = 2\Omega^2E/(9RT(1-\nu))$: $c$ is the lithium concentration, $\nu$ Poisson's ratio, and
+# $\Omega$ the *partial molar volume*, the volume by which the material swells per mole of lithium that enters. In a *non-ideal solution* the
+# ratio is divided by the thermodynamic factor, which follows from the measured open-circuit voltage (R4).
 
 # %%
 # Bootstrap: the pymrm this page was checked with, and the gallery files it was
@@ -96,25 +96,26 @@ def say(text, **v):
 # active material: tension wears the particles, and what is cut off no longer stores lithium. They write that only the electrode which lithium leaves is
 # under tension, and that low temperatures "reduce the solid diffusion coefficients", which steepens the gradients and so raises the stress (pp. 7917 to 7919).
 # On the positive electrode they write that the modulus of NMC 811 "was set too high for the loss of active material to make a significant contribution to
-# overall capacity fade" (p. 7919).
+# overall capacity fade" (p. 7919). They give two more reasons for the small loss there: the critical stress is assumed to be over six times higher than in the negative electrode, and the charge is slower than the discharge (pp. 7917, 7918, 7920).
 #
-# Stress acts back on diffusion. Lithium moves away from compressed and towards stretched material, which flattens the profile that caused the stress. Ai et al. (2020), whose
-# stress model O'Kane et al. use, print this: stresses "accelerate the lithium diffusion in solid phases and reduce the concentration gradients", and the
+# Stress acts back on diffusion. Lithium moves away from compressed and towards stretched material, which flattens the profile that caused the stress.
+# O'Kane et al. credit the stress model to Zhang, Shyy and Sastry (2007; not read for this page) and cite Ai et al. (2020), who put it into a cell model; W. Ai is an author of both papers and wrote the code for the loss of active material (p. 7920).
+# Ai et al. print the effect: stresses "accelerate the lithium diffusion in solid phases and reduce the concentration gradients", and the
 # model without it overestimates the largest stress "by up to 50%" (their p. 5, for a cell with LiCoO₂ at high current). They credit the
-# coupled equation to Zhang, Shyy and Sastry (2007, cited there; not read for this page). This page asks how much the coupling matters for the loss of active material that O'Kane et al. compute, and which
+# coupled equation to Zhang et al. as well. This page asks how much the coupling matters for the loss of active material that O'Kane et al. compute, and which
 # constants then decide it.
 
 # %% [markdown]
 # ## The published model
 #
-# **Diffusion in a particle.** O'Kane et al. print Fick's law with a diffusivity that depends on temperature only (supplement, Table S1 and p. 2). Ai et al. print (eqs. 11 and 12)
+# **Diffusion in a particle.** O'Kane et al. print Fick's law with a diffusivity that depends on temperature only (supplement, Table S1 and p. 2). They add that the measured dependence of the diffusivity on concentration was not implemented (supplement p. 2, p. 7920). Ai et al. print (eqs. 11 and 12)
 #
 # $$\frac{\partial c}{\partial t} = \frac{1}{r^2}\frac{\partial}{\partial r}\left[r^2 D\,(1+\theta c)\frac{\partial c}{\partial r}\right],
 # \qquad \left.\frac{\partial c}{\partial r}\right|_{r=0}=0, \qquad -D(1+\theta c)\left.\frac{\partial c}{\partial r}\right|_{r=R_p} = j,$$
 #
 # with $c - c_{ref}$ for $c$ in the factor; $j > 0$ when lithium leaves. With $\theta = 0$ this is Fick's law.
 #
-# **Stress** (eqs. 17a, 17b, 18). At the surface the hydrostatic stress is
+# **Stress** (eqs. 17a, 17b, 18). The page takes the stress at the surface, where it is largest; the paper does not name the place. There the hydrostatic stress is
 #
 # $$\sigma_h = \frac{2\,\Omega E}{9(1-\nu)}\,(\bar c - c_s), \qquad \bar c \text{ the mean and } c_s \text{ the surface concentration.}$$
 #
@@ -142,7 +143,7 @@ def say(text, **v):
 #
 # For $\theta c \gg 1$ the stress tends to $\sigma_h = \dfrac{RT\,jR_p}{5D\,\Omega c}$: **the modulus has gone.** A stiffer particle would be stressed more by the same profile, but it also flattens
 # the profile more. The local exponents of the loss are $2/(1+\theta c)$ for $E$ and $2(1-\theta c)/(1+\theta c)$ for $\Omega$; the loss is largest near $\theta c = 1$.
-# These limits and exponents are not in Ai et al. or O'Kane et al.; no search of the wider literature was made.
+# These limits and exponents are not in Ai et al. or O'Kane et al.; no search of the wider literature was made. Ai et al. (introduction) refer to Purkayastha and McMeeking for maps of the particle stress against elastic properties, diffusivity and partial molar volume; not read.
 #
 # | symbol | meaning | code |
 # |---|---|---|
@@ -159,9 +160,9 @@ def say(text, **v):
 # electrode is LiCoO₂; the $\Omega$ of the positive electrode is credited to another paper (not read).
 #
 # **From public parameter files of PyBaMM** (Sulzer et al. 2021, the code used by O'Kane et al.), read and not run: release 22.12, `OKane2022.py`, has $\beta/t_0$ = 2.7778e-7 s⁻¹, which is 0.001 per hour; a stress-free reference concentration of zero; and an initial crack
-# length of 2e-8 m where Table S4 prints 2e-5 m (used in the third test only). Release 22.1 has the factor $1+\theta(c-c_{ref})$ in `base_fickian.py`. Which release made the figures is not stated in what was read.
+# length of 2e-8 m where Table S4 prints 2e-5 m (used in the third test only). Release 22.1 has the factor $1+\theta(c-c_{ref})$ in `base_fickian.py`, behind the option "stress-induced diffusion". Which release made the figures is not stated in what was read.
 #
-# **CHOSEN by the page.** $t_0$ = 1 h for all protocols, the value of that file. The current is uniform over the electrode. The concentration in a particle is uniform at the start of each half cycle. The charge ends at constant voltage, for which the
+# **CHOSEN by the page.** $t_0$ = 1 h for all protocols and a reference concentration of zero, the values of that file; the paper prints neither. R1 gives the loss for other values. The current is uniform over the electrode. The concentration in a particle is uniform at the start of each half cycle. The charge ends at constant voltage, for which the
 # current falls exponentially to 50 mA; the length of this tail follows from the hours per A h in Fig. S4. The losses start at a throughput of 10 A h, the first cycle. No cell model is solved.
 
 # %%
@@ -180,7 +181,7 @@ for name, pr in M.PROTOCOLS.items():
 #
 # **How the loss constants are read.** $\varepsilon^3 = \varepsilon_0^3[1-3K(Q-Q_0)]$ is fitted to each curve of Figs. 5c and 5d, with $K$ and the start value free.
 #
-# **How the hours per A h are read.** A cycle is longer than the current alone tells, because of the constant-voltage tail. The surface film (SEI) in Fig. S4 grows with the square root of time (eq. 5), so its curve is a clock.
+# **How the hours per A h are read.** A cycle is longer than the current alone tells, because of the constant-voltage tail. The surface film (SEI) in Fig. S4 grows with the square root of time (eq. 6), so its curve is a clock. The growth law, eq. 6, prints half the rate that follows from eq. 5 with one lithium per unit of film; the page uses eq. 5.
 
 # %%
 F5, FS2, FS3, FS4 = (load_data(f"okane-2022-{k}.csv", page=PAGE) for k in ("fig5", "figS2", "figS3", "figS4"))
@@ -233,6 +234,15 @@ B.update(M.study_gamma())
 B.update(M.study_closed_form())
 B.update(M.study_numerics(REFERENCE))
 B.update(M.study_reuse())
+BOTH, BOTH_ROWS = M.study_both()
+B.update(BOTH)
+B.update(M.study_unprinted(READ))
+B.update(M.study_eq6(FS4, READ))
+B.update(M.study_tail())
+B.update(M.study_common(READ))
+B.update(M.study_refit(READ))
+B.update(M.study_reasons(READ))
+B.update(M.study_reuse_gamma())
 OUTSIDE = M.outside_reading(RATIOS, F5)
 
 # %% [markdown]
@@ -240,7 +250,7 @@ OUTSIDE = M.outside_reading(RATIOS, F5)
 #
 # ### R1. The figures follow the coupled equation
 #
-# Left: circles are read from Fig. 5d, lines are computed with nothing fitted. Protocols (iii) and (iv) lie on (i) and are left out of the plot, not of the table below. Right: the loss when only the modulus changes.
+# Left: circles are read from Fig. 5d, lines are computed with the printed constants and a time constant $t_0$ of one hour, which the paper does not print; nothing is fitted. Protocols (iii) and (iv) lie on (i) and are left out of the plot, not of the table below. Right: the loss when only the modulus changes.
 
 # %%
 COL = {"i": "C0", "ii": "C1", "v": "C4", "vi": "C5"}
@@ -254,11 +264,11 @@ for name, c in COL.items():
                label=f"({name}) {pr.discharge:g}C / {pr.charge:g}C, {pr.T - 273.15:.0f} °C")
 k0 = M.loss_constant("pos", theta=0.0)
 ax[0].plot(M.Q_START + np.linspace(0, 40, 400), 100 * (1 - M.fraction_left(k0, np.linspace(0, 40, 400))), "k--", lw=2, label="(i) without the coupling")
-ax[0].annotate("without the coupling: 12 % after\none cycle, all of it after three", xy=(60, 0.88), xytext=(900, 0.86), va="center",
+ax[0].annotate("without the coupling: 12 % after\none cycle, all of it in the fourth cycle", xy=(60, 0.88), xytext=(900, 0.86), va="center",
                arrowprops={"arrowstyle": "<-"}, fontsize=9)
 ax[0].plot([], [], "o", mfc="none", color="0.4", label="read from Fig. 5d (DIGITISED)")
 ax[0].set(xlabel="throughput (A h); 1000 cycles are about 9700 A h", ylabel="loss of active material, positive electrode (%)", ylim=(0, 1), xlim=(-150, 9900),
-          title="Loss with the printed constants: coupled (lines)")
+          title="Printed constants and t0 = 1 h: coupled (lines)")
 ax[0].legend(fontsize=8, loc="center left", bbox_to_anchor=(0.02, 0.56))
 fE = np.geomspace(0.01, 100, 9)
 for side, p, c, lab in (("pos", M.POSITIVE, "C3", "positive electrode"), ("neg", M.NEGATIVE, "C0", "negative electrode")):
@@ -268,7 +278,7 @@ for side, p, st in (("pos", M.POSITIVE, "--"), ("neg", M.NEGATIVE, "x")):
     base = M.loss_constant(side, n=40, theta=0.0)
     ax[1].loglog(fE, [M.loss_constant(side, M.scaled(p, E=f), n=40, theta=0.0) / base for f in fE], st, color="k",
                  label=f"{'positive' if side == 'pos' else 'negative'} electrode, without the coupling")
-ax[1].set(xlabel="modulus / printed modulus", ylabel="loss / loss with the printed modulus", ylim=(1e-4, 1e4), title="What the modulus does, protocol (i)")
+ax[1].set(xlabel="modulus / printed modulus", ylabel="loss / loss with the printed modulus", ylim=(1e-4, 1e4), title="The modulus at the printed constants, protocol (i)")
 ax[1].legend(fontsize=8)
 fig.tight_layout()
 plt.show()
@@ -281,7 +291,7 @@ for i_, name in enumerate(M.PROTOCOLS):
     print(f"  {name:>3}              {RATIOS['pos'][i_]:.3f}    {UNC['pos'][i_]:8.0f}            {RATIOS['neg'][i_]:.3f}      {UNC['neg'][i_]:.3f}")
 N_OUT = int(np.sum(OUTSIDE > 1))
 N_LOW = int(np.sum(np.concatenate([RATIOS["pos"], RATIOS["neg"]]) < 1))
-say("**With the coupling and the printed constants, nothing fitted, the predicted loss constants are <<a:.2f>> to <<b:.2f>> times those read from Fig. 5d (positive electrode) and <<c:.2f>> to <<d:.2f>> times those of Fig. 5c (negative electrode).** "
+say("**With the coupling, the printed constants and a time constant of one hour, which the paper does not print, the predicted loss constants are <<a:.2f>> to <<b:.2f>> times those read from Fig. 5d (positive electrode) and <<c:.2f>> to <<d:.2f>> times those of Fig. 5c (negative electrode).** "
     "Without the coupling they are <<ua:.0f>> to <<ub:.0f>> times and <<uc:.2f>> to <<ud:.2f>> times the reading. With the second fit of the hours, protocol (ii) gives <<r:.2f>> instead of <<r1:.2f>>. "
     "The agreement is not exact: <<n:d>> of the 12 deviations are larger than the reading error (one pixel over the whole loss), and <<l:d>> of the 12 predictions are low. The cause was not established; the uniform current is one thing this reduction leaves out.",
     a=B["c1_ratio_min"], b=B["c1_ratio_max"], c=B["c2_ratio_min"], d=B["c2_ratio_max"], ua=B["c1_uncoupled_min"], ub=B["c1_uncoupled_max"],
@@ -291,14 +301,26 @@ say("Two other figures agree. The current density of Fig. S3, which rises as act
     a=B["c3_S3b_min"], b=B["c3_S3b_max"], c=B["c3_S3a_min"], d=B["c3_S3a_max"], e=B["c4_crack_ratio"], e0=B["c4_crack_uncoupled"])
 
 # %%
+say("**The level rests on two values that the paper does not print.** With $t_0$ equal to the duration of a cycle, as the paper defines it, the coupled ratios of both electrodes are <<a:.2f>> to <<b:.2f>>; with a reference concentration of half the charged value, protocol (i) gives <<c:.1f>> in the positive electrode. "
+    "Without the coupling and with $t_0$ equal to the duration of a cycle, the positive electrode is still more than three orders of magnitude too high (<<u:.0f>> times or more).",
+    a=B["c16_t0_cycle_min"], b=B["c16_t0_cycle_max"], c=B["c16_reference_half"], u=B["c16_t0_cycle_uncoupled_min"])
+say("**The clock.** With the rate that eq. 6 prints and one lithium per unit of film, the hours per A h become <<a:.2f>> to <<b:.2f>> times as long. The ratios of the positive electrode are then <<c:.2f>> to <<d:.2f>> for five protocols, and the fast charge (ii) would last longer than its charge allows with this tail (share at constant current <<e:.2f>>). "
+    "The tail neglects 50 mA in its own charge. That makes the loss constant of the positive electrode up to <<k:.1f>> % too low and the cycle up to <<l:.1f>> % too long.",
+    a=B["c16_eq6_hours_min"], b=B["c16_eq6_hours_max"], c=B["c16_eq6_ratio_min"], d=B["c16_eq6_ratio_max"], e=B["c16_eq6_share_ii"],
+    k=B["c16_tail_K_low_pct"], l=B["c16_tail_cycle_long_pct"])
+say("**Both electrodes together.** The two electrodes have the same $\\beta$ and $t_0$. One common factor leaves the twelve rates without the coupling a factor <<a:.0f>> apart, those with it <<b:.2f>>. Without the coupling no common value of $\\beta/t_0$ serves both electrodes; with it one value serves all twelve rates within <<c:.1f>> %.",
+    a=B["c17_common_uncoupled_spread"], b=B["c17_common_coupled_spread"], c=B["c17_common_coupled_pct"])
+
+# %%
 print("equations without the coupling, constants refitted to the six protocols of Fig. 5d: smallest and largest predicted/read after the fit")
 print(f"  one common factor (sigma_c, beta or t0)            {B['c10_level_min']:.3f} {B['c10_level_max']:.3f}")
 print(f"  D and its activation energy free                   largest residual {B['c10_D_ED_largest']:.3f}: D x {B['c10_D_factor']:.0f}, {B['c10_ED_kJ']:.1f} kJ/mol (printed 25)")
 print(f"  stress exponent and critical stress free           largest residual {B['c10_m2_largest']:.3f}: m2 = {B['c10_m2']:.3f} (printed 2), sigma_c = {B['c10_sigma_c_GPa']:.1f} GPa (printed 0.375)")
-print(f"with the coupling: nothing fitted {B['c1_ratio_min']:.3f} {B['c1_ratio_max']:.3f}; one common factor {B['c1_one_factor_min']:.3f} {B['c1_one_factor_max']:.3f}")
-say("**What decides is the level, not the pattern over the protocols.** With the stress exponent and the critical stress free, the equation without the coupling follows Fig. 5d within a factor <<r:.3f>>, which is no worse than the coupled equation with one free factor (<<a:.3f>> to <<b:.3f>>). "
+print(f"with the coupling, t0 = 1 h: nothing fitted {B['c1_ratio_min']:.3f} {B['c1_ratio_max']:.3f}; one common factor {B['c1_one_factor_min']:.3f} {B['c1_one_factor_max']:.3f}; "
+      f"D and its activation energy free: D x {B['c10_coupled_D_factor']:.2f}, {B['c10_coupled_ED_kJ']:.1f} kJ/mol")
+say("**What decides is the level, and that one $\\beta/t_0$ must serve both electrodes; the pattern over the six protocols alone does not decide.** With the stress exponent and the critical stress free, the equation without the coupling follows Fig. 5d within a factor <<r:.3f>>, which is no worse than the coupled equation with one free factor (<<a:.3f>> to <<b:.3f>>). "
     "That is no surprise: the charge current differs in one protocol only and the temperature in two, so the pattern holds few independent ratios and two free constants can follow them. But this fit needs a critical stress <<f:.0f>> times the printed one and an exponent of <<m:.2f>> where Table S4 prints 2 for both electrodes. "
-    "At the printed constants the level is off by more than four orders of magnitude without the coupling and by a few per cent with it.",
+    "At the printed constants and $t_0$ = 1 h the level in the positive electrode is off by more than four orders of magnitude without the coupling and by a few per cent with it.",
     r=B["c10_m2_largest"], a=B["c1_one_factor_min"], b=B["c1_one_factor_max"], f=B["c10_sigma_c_factor"], m=B["c10_m2"])
 say("The negative electrode, which is discharged at three currents, tells more about the exponent. In Fig. 5c an exponent of 1.85 leaves <<a:.2f>> to <<b:.2f>> after one common factor, and 2 leaves <<c:.2f>> to <<d:.2f>>, so that figure goes with 2. The table lists the exponent for each electrode, so this makes 1.85 in the positive electrode unlikely; it does not exclude it. "
     "The negative electrode does not decide on the coupling: without it, a $t_0$ of <<t:.2f>> h instead of 1 h leaves <<n1:.2f>> to <<n2:.2f>>.",
@@ -345,14 +367,17 @@ ax.loglog(fO * M.POSITIVE.Omega, kO, "o-", color="C3", label="with the coupling"
 ax.loglog(fO * M.POSITIVE.Omega, kO0, "k--", label="without")
 ax.axvline(M.POSITIVE.Omega, color="0.5", ls=":", label="printed value")
 ax.axvspan(M.with_volume_change(0.04).Omega, M.with_volume_change(0.06).Omega, color="C2", alpha=0.25, label="4 to 6 % volume change")
-ax.set(xlabel="partial molar volume of the positive electrode (m³/mol)", ylabel="loss constant K (1/(A h))", title="The largest loss lies near θc = 1")
+ax.set(xlabel="partial molar volume of the positive electrode (m³/mol)", ylabel="loss constant K (1/(A h))", title="Printed modulus, ideal solution: the largest loss lies near θc = 1")
 ax.legend(fontsize=8)
 fig.tight_layout()
 plt.show()
 
 # %%
-say("**Positive electrode.** $\\theta c$ runs from <<a:.0f>> (charged) to <<b:.0f>> (discharged). A modulus ten times higher changes the loss by <<c:.1f>> %, one ten times lower by a factor <<d:.2f>>. The partial molar volume and the diffusivity decide instead: ten times less $\\Omega$ gives <<e:.0f>> times the loss, half of it <<h:.1f>> times, twice the diffusivity <<g:.2f>> times. "
-    "The <<c:.1f>> % holds for the ideal solution of the paper's model; with a thermodynamic factor it becomes <<m:.0f>> to <<k:.0f>> % (R4). The authors write that the modulus of NMC 811 was set too high for this loss to matter much. In their model with the coupling, even an infinitely stiff particle would lose <<rg:.1f>> % more than with the printed modulus (closed form), and a softer one loses less.",
+say("**Positive electrode.** $\\theta c$ runs from <<a:.0f>> (charged) to <<b:.0f>> (discharged). At the printed constants a modulus ten times higher changes the loss by <<c:.1f>> %, one ten times lower by a factor <<d:.2f>>. There the partial molar volume and the diffusivity decide instead: ten times less $\\Omega$ gives <<e:.0f>> times the loss, half of it <<h:.1f>> times, twice the diffusivity <<g:.2f>> times. "
+    "The <<c:.1f>> % holds for the ideal solution of the paper's model and a volume change of <<v:.0f>> %; with a thermodynamic factor alone it becomes <<m:.0f>> to <<k:.0f>> %, and with the reported volume change as well a tenfold modulus gives <<y1:.0f>> to <<y2:.0f>> times the loss (R4; 100 times without the coupling). The authors write that the modulus of NMC 811 was set too high for this loss to matter much. With the coupling and the critical stress as printed, even an infinitely stiff particle would lose <<rg:.1f>> % more than with the printed modulus (closed form), and a softer one loses less. "
+    "Their other two reasons hold: with the critical stress of the negative electrode the loss would be <<s:.0f>> times larger, and in Fig. 5d the charge at 1.2C gives <<q:.1f>> times the loss of the charge at 0.3C (computed <<q1:.1f>>). "
+    "If the critical stress is lowered together with the modulus, as the printed pair suggests (one is a thousandth of the other), the loss does rise: both a tenth give <<x:.0f>> times the loss.",
+    v=B["r4_volume_printed_pct"], y1=B["c18_both_E_x10_min"], y2=B["c18_both_E_x10_max"], s=B["r3_sigma_c_negative"], q=B["r3_fast_charge_read"], q1=B["r3_fast_charge"], x=B["r3_E_sigma_x0p1"],
     a=B["theta_c_pos_charged"], b=B["theta_c_pos_discharged"], c=B["c6_E_x10_change_pct"], d=B["r3_E_x0p1"], e=B["c8_Omega_x0p1"], h=B["r3_Omega_x0p5"], g=B["r3_D_x2"],
     m=100 * (B["c13_E_x10_mobility"] - 1), k=100 * (B["c13_E_x10_chemical"] - 1), rg=B["r3_rigid_pct"])
 say("**Negative electrode.** $\\theta c$ is <<a:.2f>> in the charged state and falls during the discharge. The modulus counts: twice the modulus gives <<b:.2f>> times the loss, ten times gives <<c:.0f>> times (4 and 100 without the coupling).",
@@ -368,16 +393,24 @@ for s_ in (4, 5, 6):
 print("thermodynamic factor: loss / ideal,  E x 10,  E x 0.1")
 for kind, lab in (("mobility", "Gamma + theta c "), ("chemical", "1 + theta c/Gamma")):
     print(f"  {lab:<18} {B['c13_loss_' + kind]:8.3g}  {B['c13_E_x10_' + kind]:.3f}  {B['c13_E_x0p1_' + kind]:.3f}")
-say("**Volume change.** The printed partial molar volume of the positive electrode means a volume change of <<a:.0f>> % over the lithium that one 1C discharge moves. Chen et al. (2020), who measured the cell that the model represents, write that NMC changes by \"around 4%-6%\" (p. 20). With 4, 5 and 6 % the coupled loss is <<b:.0f>>, <<c:.0f>> and <<d:.0f>> times larger, "
+say("**Volume change.** The printed partial molar volume of the positive electrode means a volume change of <<a:.0f>> % over the lithium that one 1C discharge moves. Chen et al. (2020), who measured the cell that the model represents, write that the volume of NMC changes by \"around 4%-6%\" (p. 19; the pages of Chen et al. and of Ai et al. are counted without the cover page of the PDF). With 4, 5 and 6 % the coupled loss is <<b:.0f>>, <<c:.0f>> and <<d:.0f>> times larger, "
     "$\\theta c$ is <<e:.1f>> to <<f:.1f>>, and the modulus counts again.",
     a=B["r4_volume_printed_pct"], b=B["r4_volume_4pct"], c=B["r4_volume_5pct"], d=B["r4_volume_6pct"], e=B["r4_theta_c_4pct_low"], f=B["r4_theta_c_6pct_high"])
-say("**Thermodynamic factor.** The factor $1+\\theta c$ belongs to an ideal solution. The open-circuit voltage of Chen et al. (eq. 8, p. 13) gives the *thermodynamic factor* $\\Gamma = d\\ln a/d\\ln c$, with $a$ the activity of lithium: <<g1:.0f>> in the charged and <<g2:.0f>> in the discharged state, <<gm:.0f>> on average. "
+say("**Thermodynamic factor.** The factor $1+\\theta c$ belongs to an ideal solution. The open-circuit voltage of Chen et al. (eq. 8, p. 12) gives the *thermodynamic factor* $\\Gamma = d\\ln a/d\\ln c$, with $a$ the activity of lithium: <<g1:.0f>> in the charged and <<g2:.0f>> in the discharged state, <<gm:.0f>> on average. "
     "If the printed diffusivity is a mobility the factor becomes $\\Gamma+\\theta c$; if it is the diffusivity without stress it becomes $1+\\theta c/\\Gamma$. In both cases $\\theta c$ must be compared with $\\Gamma$: the ratio is <<r1:.1f>> to <<r2:.0f>> at the two ends. "
-    "A tenfold modulus then changes the loss by <<m:.0f>> and <<k:.0f>> %, not by 1 %. The loss itself is <<l1:.2f>> or <<l2:.0f>> times the ideal one, so **no absolute stress is claimed here.**",
+    "At the printed volume change a tenfold modulus then changes the loss by <<m:.0f>> and <<k:.0f>> %, not by 1 %. The loss itself is <<l1:.2f>> or <<l2:.0f>> times the ideal one, so **no absolute stress is claimed here.**",
     g1=B["c13_gamma_charged"], g2=B["c13_gamma_discharged"], gm=B["c13_gamma_mean"], r1=B["c13_ratio_charged"], r2=B["c13_ratio_discharged"],
     m=100 * (B["c13_E_x10_mobility"] - 1), k=100 * (B["c13_E_x10_chemical"] - 1), l1=B["c13_loss_mobility"], l2=B["c13_loss_chemical"])
-say("**One coupling, not two.** The printed 4e-15 m²/s is from Chen et al. They measured 1.48e-15 m²/s with current pulses, on the assumption of Fickian diffusion, and tuned it by trial and error to 4e-15 so that a model with a constant diffusivity followed the voltage of a 1C discharge (pp. 13, 20). A coefficient fitted in this way may already contain the effect of stress; a voltage curve does not separate the two. "
-    "In the coupled equation the same number acts as $D(1+\\theta c)$, which is <<a:.1f>>e-13 to <<b:.1f>>e-13 m²/s. Used as a Fick coefficient, the coupling must be off, and the printed constants no longer give Fig. 5d: the positive electrode would last three cycles, or about <<c:.0f>> with 5 % volume change. So the diffusivity, the coupling and the assumed constants $\\sigma_c$ and $\\beta$ belong together.",
+print("volume change and thermodynamic factor together, positive electrode, protocol (i)")
+print("volume change   factor               loss / printed case   E x 10   E x 2   largest theta c/Gamma")
+for kind, percent, loss, ten, two, ratio in BOTH_ROWS:
+    print(f"  {percent} %           {'Gamma + theta c' if kind == 'mobility' else '1 + theta c/Gamma':<18} {loss:12.3g}          {ten:6.1f}   {two:5.2f}   {ratio:.2f}")
+say("**Both together.** With a volume change of 4 to 6 % and the thermodynamic factor, $\\theta c/\\Gamma$ stays at or below <<r:.2f>> and a tenfold modulus gives <<a:.0f>> to <<b:.0f>> times the loss. So the modulus stops mattering at the printed constants, not at constants that go with the reported volume change and the measured open-circuit voltage. "
+    "The two readings of the printed diffusivity give <<l1:.2f>> to <<l2:.2f>> and <<h1:.0f>> to <<h2:.0f>> times the loss of the printed case, a factor <<f1:.0f>> to <<f2:.0f>> apart, so the level is open.",
+    r=B["c18_both_ratio_max"], a=B["c18_both_E_x10_min"], b=B["c18_both_E_x10_max"], l1=B["c18_both_loss_mobility_min"], l2=B["c18_both_loss_mobility_max"],
+    h1=B["c18_both_loss_chemical_min"], h2=B["c18_both_loss_chemical_max"], f1=B["c18_both_readings_min"], f2=B["c18_both_readings_max"])
+say("**One coupling, not two.** The printed 4e-15 m²/s is from Chen et al. They measured 1.48e-15 m²/s with current pulses, on the assumption of Fickian diffusion (pp. 12, 19). For their cell model they took a constant coefficient, which they call effective, and adjusted it by trial and error as one of eight parameters, on a 1C discharge and the rest after it, to 4e-15 (pp. 17, 19). Such a coefficient may already contain the effect of stress; this tuning does not separate the two. "
+    "In the coupled equation the same number acts as $D(1+\\theta c)$, which is <<a:.1f>>e-13 to <<b:.1f>>e-13 m²/s. Used as a Fick coefficient, the coupling must be off, and the printed constants no longer give Fig. 5d: the positive electrode would be gone within four cycles, or after about <<c:.0f>> with 5 % volume change. So the diffusivity, the coupling and the assumed constants $\\sigma_c$ and $\\beta$ belong together.",
     a=B["r5_D_eff_low_1e13"], b=B["r5_D_eff_high_1e13"], c=B["r5_cycles_5pct_volume"])
 
 # %% [markdown]
@@ -404,7 +437,7 @@ say("**The exponents with a thermodynamic factor.** The rule $\\sigma_h \\propto
 # %% [markdown]
 # ### Claims and break table
 #
-# The windows were set with the numbers of a planning calculation known. The break table injects one defect or one competing equation at a time and shows which claims fail. Its rows use 40 and 80 cells.
+# The windows were set with the numbers of a planning calculation known. The break table injects one defect or one competing equation at a time and shows which claims fail. Its rows use 40 and 80 cells. Claims c9, c11, c12, c14 and c15 test the numerics, not the paper.
 
 # %%
 CH = "chosen"
@@ -469,20 +502,27 @@ def rows_figures(**kw):
 
 ROWS = {
     "coupling off (the printed equations)": lambda: rows_figures(theta_scale=0.0),
-    "coupling constant halved": lambda: rows_figures(theta_scale=0.5),
-    "coupling constant without its 1/T": lambda: M.study_figures(READ, n_, theta_T=298.15)[0],
-    "charge without its tail": lambda: M.study_figures(READ, n_, tail=False)[0],
-    "diffusivity 10 % higher": lambda: {**M.study_figures(READ, n_, D_scale=1.1)[0], **M.study_uncoupled(READ, CRACK, n_, D_scale=1.1)},
+    "coupling constant halved": lambda: {**rows_figures(theta_scale=0.5), **M.study_both(n_, theta_scale=0.5)[0], **M.study_unprinted(READ, n_, theta_scale=0.5),
+                                         **M.study_refit(READ, theta_scale=0.5)},
+    "coupling constant without its 1/T": lambda: {**M.study_figures(READ, n_, theta_T=298.15)[0], **M.study_refit(READ, theta_T=298.15)},
+    "charge without its tail": lambda: {**M.study_figures(READ, n_, tail=False)[0], **M.study_tail(n_, tail=False)},
+    "diffusivity 10 % higher": lambda: {**M.study_figures(READ, n_, D_scale=1.1)[0], **M.study_uncoupled(READ, CRACK, n_, D_scale=1.1),
+                                       **M.study_unprinted(READ, n_, D_scale=1.1)},
     "protocol (ii) read instead of (i)": lambda: M.study_level(F5, CRACK, prot="ii", n=n_),
     "coupling constant at 45 instead of 25 C": lambda: M.study_ratio(318.15),
     "charge of one discharge 10 % less": lambda: M.study_ratio(charge=0.9 * 4.940),
     "closed form with one concentration for both ends": lambda: M.study_closed_form(n_, one_end=True),
     "closed form without the coupling": lambda: M.study_closed_form(n_, coupled=False),
     "rivals without the tail; exponent 2 instead of 1.85 in Fig. 5c": lambda: M.study_rivals(READ, 2.0, tail=False),
-    "coupled equation, nothing fitted, scored as the rival": lambda: {"c10_D_ED_largest": max(B["c1_ratio_max"], 1 / B["c1_ratio_min"])},
+    "coupled equation, D and its activation energy free, scored as the rival": lambda: (lambda r: {
+        "c10_D_ED_largest": max(r[2].max(), 1 / r[2].min()), "c10_D_factor": r[0], "c10_ED_kJ": r[1] / 1e3})(M.rival_diffusivity(READ, theta=None)),
+    "equations with and without the coupling exchanged, one common factor": lambda: M.study_common(READ, n_, thetas=(0.0, None)),
+    "film growing at the rate of eq. 5 in the test of eq. 6": lambda: M.study_eq6(FS4, READ, rate=1.0),
+    "stress exponent 1.85 in the positive electrode": lambda: M.study_reasons(READ, n_, m2=1.85),
+    "protocol (iii) taken as the fast charge": lambda: M.study_reasons(READ, n_, fast="iii"),
     "coupled equation scored as the uncoupled one in Fig. 5c": lambda: (lambda r: {
         "c10_neg_level_min": r[0], "c10_neg_level_max": r[1], "c10_neg_t0_h": 1 / r[2]})(M.rival_level(READ, "neg", theta=None)),
-    "thermodynamic factor 1": lambda: M.study_gamma(("ideal", "ideal"), n_),
+    "thermodynamic factor 1": lambda: {**M.study_gamma(("ideal", "ideal"), n_), **M.study_both(n_, ("ideal", "ideal"))[0], **M.study_reuse_gamma("ideal")},
     "last cell taken as the surface": lambda: M.study_numerics(REFERENCE, surface="cell"),
     "no flux out of the last cell": lambda: M.study_numerics(REFERENCE, omit_flux=True),
     "Jacobian of Fick's law": lambda: M.study_numerics(REFERENCE, frozen=True),
@@ -501,18 +541,18 @@ for row, study in ROWS.items():
     for name, v in study().items():
         if name in claims.metrics and claims.breaks(row, name, v if isinstance(v, (int, np.integer)) else float(v)):
             CAUGHT.setdefault(row, []).append((name, float(v)))
-print(f"{'injected defect or competing equation':<64} failed  examples (claim: value with the defect)")
+print(f"{'injected defect or competing equation':<72} failed  examples (claim: value with the defect)")
 for row in ROWS:
     hit = CAUGHT.get(row, [])
-    print(f"{row:<64} {len(hit):5d}   " + "; ".join(f"{a}: {v:.4g}" for a, v in hit[:3]))
+    print(f"{row:<72} {len(hit):5d}   " + "; ".join(f"{a}: {v:.4g}" for a, v in hit[:3]))
 _open = sorted(set(claims.metrics) - {a for h in CAUGHT.values() for a, _ in h})
 print(f"claims that no row fails: {', '.join(_open) or 'none'}")
 
 # %%
-# The numbers typed in the opening, each tied to its claim.
-for literal, name in (("3", "c5_cycles_to_zero"), ("12", "c5_first_cycle_pct"), ("0.26", "c5_loss_computed_pct"), ("0.27", "c5_loss_read_pct"),
-                      ("between 110 and 350", "theta_c_pos_charged"), ("between 110 and 350", "theta_c_pos_discharged"), ("1", "c6_E_x10_change_pct"),
-                      ("below 0.6", "theta_c_neg_charged"), ("below 3", "c7_Eneg_x2")):
+# The numbers typed in the opening, the description and Reuse, each tied to its claim.
+for literal, name in (("12", "c5_first_cycle_pct"), ("0.26", "c5_loss_computed_pct"), ("45", "r4_volume_printed_pct"), ("14", "c18_both_E_x10_min"),
+                      ("37", "c18_both_E_x10_max"), ("below 4", "c5_cycles_to_zero"), ("above 100", "theta_c_pos_charged"),
+                      ("below 0.6", "c18_both_ratio_max"), ("405", "u6_gamma_over_function")):
     print(f"{literal:<22} {name:<26} {'ok' if claims.says(literal, name) else 'DIFFERS'}")
 
 # %% [markdown]
@@ -521,17 +561,17 @@ for literal, name in (("3", "c5_cycles_to_zero"), ("12", "c5_first_cycle_pct"), 
 # %% [markdown]
 # ## What pymrm adds
 #
-# **The headline does not need pymrm: the closed form is within 2 % of the solution in every case of the page at constant current**, and a pocket calculator gives it. pymrm supplies what the closed form leaves out: the start of each half cycle, the tail of the charge (which matters for the fast charge) and
+# **The headline does not need pymrm: the closed form is within 2 % of the solution in all twelve cases of the paper at constant current**, and a pocket calculator gives it. pymrm supplies what the closed form leaves out: the start of each half cycle, the tail of the charge (which matters for the fast charge) and
 # the runs with a thermodynamic factor. With that it shows where the closed form may be used. O'Kane et al. and Ai et al. solve whole cells; this page solves particles only.
 
 # %% [markdown]
 # ## Reuse
 #
-# **In practice:** when $\theta c$, divided by the thermodynamic factor if that is known, is above about 10 during the whole half cycle in which the surface is pulled, knowing the modulus better hardly improves the predicted loss (half or twice the modulus then changes it by less than a fifth); measure the volume change and the diffusivity instead. This holds for a spherical particle, elastic and small strains, and a loss that follows the square of the stress.
+# **In practice:** when $\theta c$, divided by the thermodynamic factor if that is known, is above about 10 during the whole half cycle in which the surface is pulled, knowing the modulus better hardly improves the predicted loss (half or twice the modulus then changes it by less than a fifth); measure the volume change and the diffusivity instead. At the constants of O'Kane et al. the ratio in the positive electrode is above 100 for an ideal solution; with the reported volume change and the thermodynamic factor it is below 0.6, and there a tenfold modulus gives 14 to 37 times the loss, against 100 times without the coupling. The rule holds for a spherical particle, elastic and small strains, and a loss that follows the square of the stress.
 #
 # 1. **Compute the ratio first.** `theta_c(E, nu, Omega, c, T)` returns the ratio at each concentration, the exponents of the loss for $E$ and $\Omega$, and which constants count.
-# 2. **If the thermodynamic factor is known, pass it** as `gamma`. Compare $\theta c$ with it, not with 1.
-# 3. **Count the coupling once.** If the diffusivity was fitted with Fick's law, call `loss_per_throughput(..., coupled=False)` or fit it again in the coupled model.
+# 2. **If the thermodynamic factor is known, pass it** to `theta_c` as `gamma`, and compare $\theta c$ with it, not with 1. `loss_per_throughput` has no such argument: it holds for an ideal solution. For the positive electrode of O'Kane et al. at constant current, the loss with the factor $1+\theta c/\Gamma$ is 405 times as high as the function gives.
+# 3. **Count the coupling once.** If the diffusivity was fitted with Fick's law, call `loss_per_throughput(..., coupled=False)` or fit it again in the coupled model. With the coupling off the loss grows with the square of the modulus, so then the modulus counts in full.
 # 4. **Loss per A h:** `loss_per_throughput(material, c_start, c_end, duration, charge)` uses the closed form and warns when the start of the half cycle counts; `route="pymrm"` solves the particle.
 #
 # The next cell tries this on a particle that the page has not used: the LiCoO₂ of Ai et al. (Table III), discharged in one hour. Its partial molar volume is negative, so its surface is pulled when lithium *enters*. Its critical stress is CHOSEN; the ratios below do not depend on it.
@@ -552,13 +592,14 @@ say("**What the trial shows.** The rule gives an exponent of <<a:.2f>> for the m
     "All <<r:d>> wrong inputs are refused. At a ratio of 10 in the charged state (the positive electrode of O'Kane et al. with a smaller $\\Omega$) half the modulus gives <<h:.2f>> and twice the modulus <<w:.2f>> times the loss.",
     h=B["u5_half_E_at_10"], w=B["u5_twice_E_at_10"], a=B["u1_exponent_rule"], b=B["u1_exponent_E"], c=B["u3_closed_over_solution"], d=claims["u3_ends_min"], e=claims["u3_ends_max"], f=claims["u3_ends_warned_max"],
     n=claims["u3_ends_warned"], r=claims["u4_refused"])
+say("Not caught: a charge in mAh or C, and $t_0$ in hours. A diffusivity in cm²/s gives only the warning that it is outside the range of the sources.")
 say("**Counting the coupling twice** makes the loss of this particle <<a:.2f>> times that of its Fick coefficient. Dividing the diffusivity by $1+\\theta\\bar c$ at the middle of the half cycle repairs that within 2 % here (<<b:.3f>>), but for the positive electrode of O'Kane et al., where $\\theta c$ changes threefold, it leaves <<c:.2f>>. So switch the coupling off or refit; do not rescale.",
     a=B["u2_coupled_over_fick"], b=B["u2_converted_over_fick"], c=B["u2_nmc_converted_over_fick"])
 
 # %% [markdown]
-# **What this page does not know:** the thermodynamic factor of the material under stress, whether the particles stay elastic at the printed volume change (45 % is far from small strain), and how the loss law was measured.
+# **What this page does not know:** the thermodynamic factor of the material under stress, whether the particles stay elastic at the printed volume change (45 % is far from small strain), and whether the loss law with its assumed constants describes a real material.
 #
-# **Related pages:** `J3.17` has the same cell with the tuned diffusivities and no stress, and asks of the electrolyte what R4 asks of the solid: for which law was this coefficient defined? `J3.4` solves a whole cell with the partial molar volume set to zero. `J3.5` compares particle models. `J3.18` treats another ageing law, the growth of the surface film.
+# **Related pages:** `J3.17` has the same cell with the tuned diffusivities and no stress, and asks of the electrolyte what R4 asks of the solid: for which law was this coefficient defined? `J3.4` solves a whole cell without stress. `J3.5` compares particle models. `J3.18` treats another ageing law, the growth of the surface film.
 
 # %%
 # Claims: prints every registered number, writes agreement.json for CI, and

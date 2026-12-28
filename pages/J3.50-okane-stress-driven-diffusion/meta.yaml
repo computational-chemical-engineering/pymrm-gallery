@@ -22,7 +22,7 @@ reference:
   doi: 10.1039/d2cp00417h
   note: >
     Open access (CC BY 3.0), with a supplement. Read from the page images: eqs. 4 to 8 and 17a (p. 7912), eqs. 17b to 23 (p. 7913),
-    Table 1 and Fig. 5 (p. 7917); supplement Table S1 (p. 2) and Table S4 (p. 6). Tables S2, S3 and S5 and the discussion from the text layer.
+    Table 1 and Fig. 5 (p. 7917); supplement Table S1 (p. 2) and Table S4 (p. 6). Tables S2, S3 and S5 and pp. 7918 to 7920.
     No PDF and no page image is stored in the repository.
 
 also_read:
@@ -34,7 +34,7 @@ also_read:
   - authors: ["Chen, C.-H.", "Brosa Planella, F.", "O'Regan, K.", "Gastol, D.", "Widanage, W. D.", "Kendrick, E."]
     year: 2020
     container: "Journal of The Electrochemical Society 167, 080534"
-    note: "Eq. 8 (open-circuit voltage) and the diffusivity measurement, p. 13; volume change of NMC and Table IX, p. 20."
+    note: "Eq. 8 (open-circuit voltage) and the diffusivity measurement, p. 12; the tuning, p. 17; volume change of NMC and Table IX, p. 19 (pages counted without the cover page of the PDF)."
   - authors: ["Sulzer, V.", "Marquis, S. G.", "Timms, R.", "Robinson, M.", "Chapman, S. J."]
     year: 2021
     container: "Journal of Open Research Software 9, 14"
@@ -47,7 +47,7 @@ origin_not_consulted:
     note: "Not read; cited by Ai et al. for the coupled equation."
 
 pymrm_min_version: "3.4.1"
-runtime_seconds: 75
+runtime_seconds: 100
 datasets:
   - okane-2022-fig5.csv
   - okane-2022-figS2.csv
@@ -63,15 +63,17 @@ validation:
   - "each claim has a break row that moves it"
 
 adds: >
-  Little for the headline: a closed form is within 2 % of the solution at constant current. pymrm supplies the start of each half cycle, the
+  Little for the headline: a closed form is within 2 % of the solution in all twelve cases of the paper at constant current. pymrm supplies the start of each half cycle, the
   tail of the charge and the runs with a thermodynamic factor.
 
 agreement: >
-  With the coupling and the printed constants, nothing fitted, the twelve loss constants read from Figs. 5c and 5d come out within 7 %, most of them a few per cent
+  With the coupling, the printed constants and a time constant of one hour, which the paper does not print, the twelve loss constants read from Figs. 5c and 5d come out within 7 %, most of them a few per cent
   low; the cause was not established. Without the coupling the positive electrode is off by more than four orders of magnitude. The pattern over the six
   protocols alone does not decide, because two refitted constants can follow it without the coupling. The values are printed on the page and checked by CI.
 
 caveats: >
   Model against model: no measurement is used and nothing is said about a real cell. The particle model assumes a uniform current over the
-  electrode, an ideal solution and an exponential end of the charge (CHOSEN). The time constant of the loss law is not printed in the paper and is taken
+  electrode, an ideal solution and an exponential end of the charge (CHOSEN). The printed partial molar volume means a volume change of 45 <!-- claim: r4_volume_printed_pct --> %, where Chen et al. (2020)
+  write "around 4%-6%". That the modulus hardly changes the loss of the positive electrode holds for that volume change and an ideal solution only: with the reported volume change and the
+  thermodynamic factor a tenfold modulus gives 14 <!-- claim: c18_both_E_x10_min --> to 37 <!-- claim: c18_both_E_x10_max --> times the loss. The time constant of the loss law is not printed in the paper and is taken
   from a public parameter file. A diffusivity that was fitted with Fick's law may already contain the effect of stress.

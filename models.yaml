@@ -10178,9 +10178,9 @@ models:
     title: "Stress-driven diffusion in electrode particles (O'Kane et al. 2022): when the modulus stops mattering"
     description: >
       O'Kane et al. (2022) compute the loss of active material that lithium gradients cause through stress in the particles of a lithium-ion cell. The page solves diffusion in a sphere with and without the drift of lithium along
-      the stress gradient, a term that Ai et al. (2020) print and O'Kane et al. do not. With it, the printed constants give the twelve loss rates of the paper's figures within 7 % and nothing fitted; without it the positive electrode
-      is lost in three cycles. The ratio of stress-driven to ordinary diffusion tells which constants count: in the positive electrode a tenfold modulus changes the loss by 1 <!-- claim: c6_E_x10_change_pct --> % (ideal solution), in the negative electrode a doubled modulus nearly
-      triples it. A diffusivity that was fitted with Fick's law may already contain the effect of stress, so the coupling is counted once. Model against model; no measured cell is compared.
+      the stress gradient, a term that Ai et al. (2020) print and O'Kane et al. do not. With it, the printed constants and a time constant of one hour, which the paper does not print, give the twelve loss rates of the paper's figures within 7 %; without it the positive electrode
+      is lost within four cycles. The ratio of stress-driven to ordinary diffusion tells which constants count: in the positive electrode a tenfold modulus changes the loss by 1 <!-- claim: c6_E_x10_change_pct --> % at the printed constants, which mean an ideal solution and a volume change of 45 <!-- claim: r4_volume_printed_pct --> %; at the `4 to 6 %` reported for the material the modulus counts again. In the negative electrode a doubled modulus nearly
+      triples the loss. A diffusivity that was fitted with Fick's law may already contain the effect of stress, so the coupling is counted once. Model against model; no measured cell is compared.
     section: J
     status: planned
     tier: T2

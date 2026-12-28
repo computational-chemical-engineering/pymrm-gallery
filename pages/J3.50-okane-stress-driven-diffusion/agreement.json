@@ -585,6 +585,156 @@
       "value": 1.0611217979198888,
       "rtol": 0.002
     },
+    "c18_both_E_x10_min": {
+      "kind": "value",
+      "value": 13.801276072945868,
+      "rtol": 0.002
+    },
+    "c18_both_E_x10_max": {
+      "kind": "value",
+      "value": 36.91560153349848,
+      "rtol": 0.002
+    },
+    "c18_both_ratio_max": {
+      "kind": "value",
+      "value": 0.562365965326924,
+      "rtol": 0.002
+    },
+    "c18_both_loss_mobility_min": {
+      "kind": "value",
+      "value": 0.9579641118306744,
+      "rtol": 0.002
+    },
+    "c18_both_loss_mobility_max": {
+      "kind": "value",
+      "value": 1.654390104138289,
+      "rtol": 0.002
+    },
+    "c18_both_loss_chemical_min": {
+      "kind": "value",
+      "value": 275.6573677708329,
+      "rtol": 0.002
+    },
+    "c18_both_loss_chemical_max": {
+      "kind": "value",
+      "value": 518.3225974253827,
+      "rtol": 0.002
+    },
+    "c18_both_readings_min": {
+      "kind": "value",
+      "value": 287.75333477164423,
+      "rtol": 0.002
+    },
+    "c18_both_readings_max": {
+      "kind": "value",
+      "value": 313.3013163756549,
+      "rtol": 0.002
+    },
+    "c16_t0_cycle_min": {
+      "kind": "value",
+      "value": 0.16958902775661427,
+      "rtol": 0.002
+    },
+    "c16_t0_cycle_max": {
+      "kind": "value",
+      "value": 0.3842603489402692,
+      "rtol": 0.002
+    },
+    "c16_t0_cycle_uncoupled_min": {
+      "kind": "value",
+      "value": 6879.625859905672,
+      "rtol": 0.002
+    },
+    "c16_reference_half": {
+      "kind": "value",
+      "value": 2.1977782942104596,
+      "rtol": 0.002
+    },
+    "c16_eq6_hours_min": {
+      "kind": "value",
+      "value": 1.9575478415360366,
+      "rtol": 0.002
+    },
+    "c16_eq6_hours_max": {
+      "kind": "value",
+      "value": 1.9865348663541638,
+      "rtol": 0.002
+    },
+    "c16_eq6_ratio_min": {
+      "kind": "value",
+      "value": 0.4448240706879854,
+      "rtol": 0.002
+    },
+    "c16_eq6_ratio_max": {
+      "kind": "value",
+      "value": 0.5322765249831887,
+      "rtol": 0.002
+    },
+    "c16_eq6_share_ii": {
+      "kind": "value",
+      "value": -0.07119159096406581,
+      "rtol": 0.002
+    },
+    "c16_tail_K_low_pct": {
+      "kind": "value",
+      "value": 0.6344486352817702,
+      "rtol": 0.002
+    },
+    "c16_tail_cycle_long_pct": {
+      "kind": "value",
+      "value": 0.7904381639948443,
+      "rtol": 0.002
+    },
+    "c17_common_coupled_spread": {
+      "kind": "value",
+      "value": 1.0720467155594493,
+      "rtol": 0.002
+    },
+    "c17_common_coupled_pct": {
+      "kind": "value",
+      "value": 4.2786504308607975,
+      "rtol": 0.002
+    },
+    "c17_common_uncoupled_spread": {
+      "kind": "value",
+      "value": 30642.687394609122,
+      "rtol": 0.002
+    },
+    "c10_coupled_D_factor": {
+      "kind": "value",
+      "value": 0.9832667166284835,
+      "rtol": 0.002
+    },
+    "c10_coupled_ED_kJ": {
+      "kind": "value",
+      "value": 25.330871649578693,
+      "rtol": 0.002
+    },
+    "r3_sigma_c_negative": {
+      "kind": "value",
+      "value": 39.06249999999999,
+      "rtol": 0.002
+    },
+    "r3_E_sigma_x0p1": {
+      "kind": "value",
+      "value": 90.73974044935098,
+      "rtol": 0.002
+    },
+    "r3_fast_charge_read": {
+      "kind": "value",
+      "value": 2.894500181657608,
+      "rtol": 0.002
+    },
+    "r3_fast_charge": {
+      "kind": "value",
+      "value": 3.0155518465685422,
+      "rtol": 0.002
+    },
+    "u6_gamma_over_function": {
+      "kind": "value",
+      "value": 404.87012809485844,
+      "rtol": 0.002
+    },
     "c1_outside_reading": {
       "kind": "exact",
       "value": 11,
@@ -626,32 +776,32 @@
     }
   },
   "quoted": {
-    "c5_cycles_to_zero": [
-      "3"
-    ],
     "c5_first_cycle_pct": [
       "12"
     ],
     "c5_loss_computed_pct": [
       "0.26"
     ],
-    "c5_loss_read_pct": [
-      "0.27"
+    "r4_volume_printed_pct": [
+      "45"
+    ],
+    "c18_both_E_x10_min": [
+      "14"
+    ],
+    "c18_both_E_x10_max": [
+      "37"
+    ],
+    "c5_cycles_to_zero": [
+      "below 4"
     ],
     "theta_c_pos_charged": [
-      "between 110 and 350"
+      "above 100"
     ],
-    "theta_c_pos_discharged": [
-      "between 110 and 350"
-    ],
-    "c6_E_x10_change_pct": [
-      "1"
-    ],
-    "theta_c_neg_charged": [
+    "c18_both_ratio_max": [
       "below 0.6"
     ],
-    "c7_Eneg_x2": [
-      "below 3"
+    "u6_gamma_over_function": [
+      "405"
     ]
   },
   "breaks": {
@@ -811,6 +961,68 @@
       "coupling off (the printed equations)",
       "coupling constant halved"
     ],
+    "c18_both_E_x10_min": [
+      "coupling constant halved",
+      "thermodynamic factor 1"
+    ],
+    "c18_both_E_x10_max": [
+      "coupling constant halved",
+      "thermodynamic factor 1"
+    ],
+    "c18_both_ratio_max": [
+      "thermodynamic factor 1"
+    ],
+    "c18_both_loss_mobility_min": [
+      "coupling constant halved",
+      "thermodynamic factor 1"
+    ],
+    "c18_both_loss_mobility_max": [
+      "coupling constant halved",
+      "thermodynamic factor 1"
+    ],
+    "c18_both_loss_chemical_min": [
+      "coupling constant halved",
+      "thermodynamic factor 1"
+    ],
+    "c18_both_loss_chemical_max": [
+      "coupling constant halved",
+      "thermodynamic factor 1"
+    ],
+    "c18_both_readings_min": [
+      "coupling constant halved",
+      "thermodynamic factor 1"
+    ],
+    "c18_both_readings_max": [
+      "coupling constant halved",
+      "thermodynamic factor 1"
+    ],
+    "c16_t0_cycle_min": [
+      "coupling constant halved",
+      "diffusivity 10 % higher"
+    ],
+    "c16_t0_cycle_max": [
+      "coupling constant halved",
+      "diffusivity 10 % higher"
+    ],
+    "c16_t0_cycle_uncoupled_min": [
+      "diffusivity 10 % higher"
+    ],
+    "c16_reference_half": [
+      "coupling constant halved",
+      "diffusivity 10 % higher"
+    ],
+    "c10_coupled_D_factor": [
+      "coupling constant halved"
+    ],
+    "c10_coupled_ED_kJ": [
+      "coupling constant without its 1/T"
+    ],
+    "c16_tail_K_low_pct": [
+      "charge without its tail"
+    ],
+    "c16_tail_cycle_long_pct": [
+      "charge without its tail"
+    ],
     "c1_uncoupled_min": [
       "diffusivity 10 % higher"
     ],
@@ -886,13 +1098,15 @@
       "closed form without the coupling"
     ],
     "c10_D_ED_largest": [
-      "coupled equation, nothing fitted, scored as the rival"
+      "coupled equation, D and its activation energy free, scored as the rival"
     ],
     "c10_D_factor": [
-      "rivals without the tail; exponent 2 instead of 1.85 in Fig. 5c"
+      "rivals without the tail; exponent 2 instead of 1.85 in Fig. 5c",
+      "coupled equation, D and its activation energy free, scored as the rival"
     ],
     "c10_ED_kJ": [
-      "rivals without the tail; exponent 2 instead of 1.85 in Fig. 5c"
+      "rivals without the tail; exponent 2 instead of 1.85 in Fig. 5c",
+      "coupled equation, D and its activation energy free, scored as the rival"
     ],
     "c10_m2_largest": [
       "rivals without the tail; exponent 2 instead of 1.85 in Fig. 5c"
@@ -926,6 +1140,43 @@
     ],
     "c10_neg_exponent_max": [
       "rivals without the tail; exponent 2 instead of 1.85 in Fig. 5c"
+    ],
+    "c17_common_coupled_spread": [
+      "equations with and without the coupling exchanged, one common factor"
+    ],
+    "c17_common_coupled_pct": [
+      "equations with and without the coupling exchanged, one common factor"
+    ],
+    "c17_common_uncoupled_spread": [
+      "equations with and without the coupling exchanged, one common factor"
+    ],
+    "c16_eq6_hours_min": [
+      "film growing at the rate of eq. 5 in the test of eq. 6"
+    ],
+    "c16_eq6_hours_max": [
+      "film growing at the rate of eq. 5 in the test of eq. 6"
+    ],
+    "c16_eq6_ratio_min": [
+      "film growing at the rate of eq. 5 in the test of eq. 6"
+    ],
+    "c16_eq6_ratio_max": [
+      "film growing at the rate of eq. 5 in the test of eq. 6"
+    ],
+    "c16_eq6_share_ii": [
+      "film growing at the rate of eq. 5 in the test of eq. 6"
+    ],
+    "r3_sigma_c_negative": [
+      "stress exponent 1.85 in the positive electrode"
+    ],
+    "r3_E_sigma_x0p1": [
+      "stress exponent 1.85 in the positive electrode"
+    ],
+    "r3_fast_charge_read": [
+      "protocol (iii) taken as the fast charge"
+    ],
+    "r3_fast_charge": [
+      "stress exponent 1.85 in the positive electrode",
+      "protocol (iii) taken as the fast charge"
     ],
     "c13_E_x10_mobility": [
       "thermodynamic factor 1"
@@ -964,6 +1215,9 @@
       "thermodynamic factor 1"
     ],
     "c13_rule_E_x0p1": [
+      "thermodynamic factor 1"
+    ],
+    "u6_gamma_over_function": [
       "thermodynamic factor 1"
     ],
     "c11_order_min": [
@@ -1051,7 +1305,7 @@
     ]
   },
   "rows": {
-    "defined": 23,
-    "recorded": 23
+    "defined": 27,
+    "recorded": 27
   }
 }
