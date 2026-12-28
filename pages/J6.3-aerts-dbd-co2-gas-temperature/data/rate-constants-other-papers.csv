@@ -1,0 +1,13 @@
+# k = A (T/Tref)^n exp(-E/T) as printed; factor_CO2 multiplies it for CO2 as the third body where the source prints one (empty: none printed)
+set,constant,label,A,A_unit,n,Tref_K,E,E_unit,factor_CO2,place
+aerts2012,k13,77,1.27e-32,cm6/s,-1,300,170,K,,Aerts et al. 2012 Table 7 p. 23268
+aerts2012,k14,76,1.81e-33,cm6/s,-1.2,300,0,K,,Aerts et al. 2012 Table 7 p. 23268
+aerts2012,k15,74,3.1e-14,cm3/s,0.75,1,1575,K,,Aerts et al. 2012 Table 7 p. 23268
+aerts2012,k16,66,8.2e-34,cm6/s,0,1,1510,K,,Aerts et al. 2012 Table 7 p. 23268 (printed O + CO2 + M -> CO2 + M)
+koelman2017,k13,N15,5.2e-47,m6/s,0,1,-900,K,,Koelman et al. 2017 Table A3 p. 16
+koelman2017,k14,N14,5.51e-46,m6/s,-2.6,298,0,K,,Koelman et al. 2017 Table A3 p. 16
+koelman2017,k15,N12,8.0e-18,m3/s,0,1,2056,K,,Koelman et al. 2017 Table A3 p. 16
+koelman2017,k16,N4,8.2e-46,m6/s,0,1,1510,K,2,Koelman et al. 2017 Table A3 p. 16 and footnote a
+vermeiren2020,k16,N4,8.3e-46,m6/s,0,1,1510,K,7,Vermeiren and Bogaerts 2020 SI Table S4 p. S-5 and footnote a
+gri30,k16,O+CO(+M) LOW,6.02e14,cm6/mol2/s,0,1,3000,cal/mol,3.5,GRI-Mech 3.0 file grimech30.dat
+kotov2023,k16,9,5.8101e-45,m6/s,0,1,1510.7,K,1,Kotov et al. 2023 Table 2 p. 7 (row for CO2 as the partner)

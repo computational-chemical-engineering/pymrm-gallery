@@ -1,0 +1,49 @@
+dataset_id: aerts-2015-fig12a
+title: 'Fig. 12A of Aerts et al. (2015): densities of CO, O2 and O3, reduced model at 129 J/cm3'
+status: complete
+provenance_tier:
+  tier: 4
+  note: DIGITISED curves of a model drawn in the paper, not measurements and not a data table.
+source:
+  authors:
+  - Aerts, R.
+  - Somers, W.
+  - Bogaerts, A.
+  year: 2015
+  title: 'Carbon dioxide splitting in a dielectric barrier discharge plasma: A combined experimental and computational
+    study'
+  container: ChemSusChem 8(4), 702-716
+  doi: 10.1002/cssc.201402818
+  access: Authors' version (17 PDF pages, repository copy) held outside the repository (~/papers/pymrm-gallery/), lawful
+    access. No PDF and no page image is stored in this repository.
+  licence: all rights reserved (facts extracted; no figure or page image is reproduced)
+acquisition:
+  method: digitised
+  resolution: 180 ppi raster, logarithmic axis; 1 px is 8.5 % of a density
+  figure: Fig. 12(A), PDF page 10
+  tool: poppler pdfimages + numpy; the planner's digitise script dig12.py is kept in the build notes (gallery-p-notes/j63_scripts/),
+    not in the repository
+  procedure: Colour threshold on the embedded raster image (180 ppi, 587 px wide); axes calibrated on the frame and tick
+    marks to 0.3 px; curves read by column centroid.
+  operator: planner (Claude Opus 5.6, assisted); sidecar brought to the repository schema by the builder
+  date: '2026-12-28'
+  estimated_error: about 5 % (column centroids below one pixel)
+  completeness: 0.05 to 5 s
+conditions: 129 J/cm3 in the model over 5 s. Temperature and pressure not printed.
+columns:
+- name: t_s
+  unit: s
+  description: residence time
+- name: CO_cm3
+  unit: cm-3
+  description: density of CO
+- name: O2_cm3
+  unit: cm-3
+  description: density of O2
+- name: O3_cm3
+  unit: cm-3
+  description: density of O3
+use: 'DIGITISED READING of model curves: scores readings of the unprinted temperature; Fig. 11 also sets the dose of
+  the first 172 pulses.'
+redistribution_basis: Numerical values are facts, not protected by copyright (Feist, 1991); extraction for scientific
+  research is covered by Art. 15n Auteurswet (DSM Art. 3). No figure, table image or page image is reproduced.

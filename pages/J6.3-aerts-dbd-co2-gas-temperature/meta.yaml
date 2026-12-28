@@ -1,0 +1,64 @@
+# Page metadata. Validated against models.yaml by scripts/check_metadata.py.
+# models.yaml is canonical; this file must not contradict it.
+id: J6.3
+slug: aerts-dbd-co2-gas-temperature
+title: "Aerts et al. (2015): conversion in a reduced CO2 plasma chemistry depends on the gas temperature"
+section: J
+status: planned
+tier: T2
+priority: P2
+structures: [S1, S4]
+phases: [gas]
+
+authors:
+  - name: "PyMRM Gallery contributors"
+    orcid: null
+
+reference:
+  authors: ["Aerts, R.", "Somers, W.", "Bogaerts, A."]
+  year: 2015
+  title: "Carbon dioxide splitting in a dielectric barrier discharge plasma: A combined experimental and computational study"
+  container: "ChemSusChem 8(4), 702-716"
+  doi: "10.1002/cssc.201402818"
+  note: >
+    Read from the authors' version (17 PDF pages; pages are cited as PDF pages): Table 1 (p. 9), Figs. 9, 11 and 12
+    (pp. 8 to 10), the text of pp. 7 to 10, 14 and 16. The journal version was not read. No PDF and no page image is stored in the repository.
+
+also_read:
+  - "Aerts, Martens and Bogaerts (2012), J. Phys. Chem. C 116, 23257-23273, doi 10.1021/jp307525t: the gas temperature (p. 23258) and Table 7 (p. 23268); correction: J. Phys. Chem. C 118 (2014), 28330"
+  - "Koelman et al. (2017), Plasma Process. Polym. 14, 1600155, doi 10.1002/ppap.201600155: Table A3"
+  - "Vermeiren and Bogaerts (2020), J. Phys. Chem. C 124, 18401-18415, doi 10.1021/acs.jpcc.0c04257: supporting information, Table S4"
+  - "Kotov, Kiefer and Hecimovic (2023), arXiv 2312.08808v1: Table 2"
+  - "GRI-Mech 3.0, file grimech30.dat: O + CO (+M)"
+  - "Bird, Stewart and Lightfoot (2002), Transport Phenomena, 2nd ed., Table 9.1-2: conductivity and heat capacity of CO2"
+
+pymrm_min_version: "3.4.1"
+runtime_seconds: 95
+datasets:
+  - aerts-2015-fig9.csv
+  - aerts-2015-fig11.csv
+  - aerts-2015-fig12a.csv
+  - aerts-2015-co2-density.csv
+  - rate-constants-other-papers.csv
+  - check_values.csv
+
+validation:
+  - "every row of the check table (numpy and scipy, not the page's code) agrees within its rtol before the first claim; the rows of the pulsed runs share the page's pulse scheme, the others come from other routes"
+  - "a hand rule for the level at which the conversion stops against the full set"
+  - "LSODA against Radau for the pulses"
+  - "the steady gap temperature against a closed form; the planned window for the order of convergence is missed (the orders are higher) and the page says so"
+  - "each claim has a break row that moves it"
+
+adds: >
+  The chemistry is a set of ordinary differential equations solved with SciPy. pymrm (construct_grad, construct_div, NumJac,
+  newton) gives the gas temperature in the annular gap and how fast the gas loses it behind the electrode.
+
+agreement: >
+  With the printed constants, 1 atm and 400 K the page returns the curves of Figs. 11 and 12 within the chosen limit and the
+  right end of Fig. 9; at low energy it lies below Fig. 9. The values are printed on the page and checked by CI.
+
+caveats: >
+  The paper prints no gas temperature, pressure or dose per pulse for its model: each is CHOSEN or read from the figures.
+  Another pair of constants fits the figures at 300 K. The finding holds for the constants printed in 2015; with those
+  of the 2012 paper the temperature matters much less. The electron constants are held fixed. The gap model has conduction
+  only, uniform heat and walls at 300 K.

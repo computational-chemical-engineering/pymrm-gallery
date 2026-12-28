@@ -1,0 +1,556 @@
+{
+  "page": "J6.3",
+  "format": 2,
+  "env": {
+    "pymrm": "3.4.1",
+    "numpy": "2.5.4",
+    "scipy": "1.18.1",
+    "openblas_coretype": "Haswell",
+    "threads": "1"
+  },
+  "metrics": {
+    "c4_x300_129": {
+      "kind": "value",
+      "value": 11.620102845158039,
+      "rtol": 0.002
+    },
+    "c4_x400_129": {
+      "kind": "value",
+      "value": 8.844184047037093,
+      "rtol": 0.002
+    },
+    "c4_x300_990": {
+      "kind": "value",
+      "value": 46.20130739749826,
+      "rtol": 0.002
+    },
+    "c4_x400_990": {
+      "kind": "value",
+      "value": 20.710659747943318,
+      "rtol": 0.002
+    },
+    "c4_ratio_129": {
+      "kind": "bound",
+      "value": 1.3138694065339935,
+      "min": 1.2,
+      "basis": "chosen",
+      "note": "X at 300 K over X at 400 K, same energy per molecule"
+    },
+    "c4_ratio_990": {
+      "kind": "bound",
+      "value": 2.230798437123004,
+      "min": 1.9,
+      "basis": "chosen",
+      "note": "the same at 990 J/cm3"
+    },
+    "c4_ratio_15": {
+      "kind": "value",
+      "value": 1.537973967944822,
+      "rtol": 0.002
+    },
+    "c4_ratio_10": {
+      "kind": "value",
+      "value": 1.3464055622021525,
+      "rtol": 0.002
+    },
+    "c4_energy_factor": {
+      "kind": "value",
+      "value": 1.4572855717477702,
+      "rtol": 0.002
+    },
+    "c4_e15": {
+      "kind": "value",
+      "value": 289.7563768882369,
+      "rtol": 0.002
+    },
+    "c3_gap_fig9": {
+      "kind": "bound",
+      "value": -1.179340252056683,
+      "min": -3.0,
+      "max": 3.0,
+      "basis": "chosen",
+      "note": "points, page at 400 K minus DIGITISED Fig. 9 at 990 J/cm3"
+    },
+    "c3_shares_990": {
+      "kind": "value",
+      "value": 21.82255035767283,
+      "rtol": 0.002
+    },
+    "c6_x400_k16_2012_990": {
+      "kind": "value",
+      "value": 32.49004544144411,
+      "rtol": 0.002
+    },
+    "c6_x400_k16_co2_990": {
+      "kind": "value",
+      "value": 7.537678261291006,
+      "rtol": 0.002
+    },
+    "c6_all2012_ratio_129": {
+      "kind": "value",
+      "value": 1.0306387001547666,
+      "rtol": 0.002
+    },
+    "c6_all2012_ratio_990": {
+      "kind": "value",
+      "value": 1.1281862021314157,
+      "rtol": 0.002
+    },
+    "c6_k13_2012_990": {
+      "kind": "value",
+      "value": 26.471449489794768,
+      "rtol": 0.002
+    },
+    "c5_stop_300": {
+      "kind": "value",
+      "value": 53.99729700164042,
+      "rtol": 0.002
+    },
+    "c5_stop_400": {
+      "kind": "value",
+      "value": 20.98577180644147,
+      "rtol": 0.002
+    },
+    "c5_steady_300": {
+      "kind": "value",
+      "value": 53.673988801304894,
+      "rtol": 0.002
+    },
+    "c5_steady_400": {
+      "kind": "value",
+      "value": 20.379806689288273,
+      "rtol": 0.002
+    },
+    "c6_stop_400_k16_2012": {
+      "kind": "value",
+      "value": 34.386123919324156,
+      "rtol": 0.002
+    },
+    "c6_stop_400_k16_co2": {
+      "kind": "value",
+      "value": 7.538983636576141,
+      "rtol": 0.002
+    },
+    "c6_stop_400_k14_2012": {
+      "kind": "value",
+      "value": 53.14217356173281,
+      "rtol": 0.002
+    },
+    "c6_ratio": {
+      "kind": "bound",
+      "value": 4.709222553371407,
+      "min": 3.0,
+      "basis": "chosen",
+      "note": "stop at 400 K, k16 of 2012 over k16 for CO2, steady electrons"
+    },
+    "c1_T_12A": {
+      "kind": "bound",
+      "value": 392.45667782767106,
+      "min": 350.0,
+      "max": 450.0,
+      "basis": "chosen",
+      "note": "K at 1 atm, DIGITISED density; one pixel is 34 K"
+    },
+    "c1_T_12B": {
+      "kind": "bound",
+      "value": 409.996641082539,
+      "min": 350.0,
+      "max": 450.0,
+      "basis": "chosen",
+      "note": "the same for Fig. 12B"
+    },
+    "c2_rms_400": {
+      "kind": "bound",
+      "value": 1.324703586327421,
+      "max": 1.5,
+      "basis": "chosen",
+      "note": "rms factor on 13 DIGITISED numbers"
+    },
+    "c2_rms_300": {
+      "kind": "value",
+      "value": 2.9962370999748686,
+      "rtol": 0.002
+    },
+    "c2_rms_rival": {
+      "kind": "value",
+      "value": 1.1922969231829468,
+      "rtol": 0.002
+    },
+    "c2_rms_r15": {
+      "kind": "value",
+      "value": 10.821980050772089,
+      "rtol": 0.002
+    },
+    "c2_o3_ratio": {
+      "kind": "value",
+      "value": 133.84313745284757,
+      "rtol": 0.002
+    },
+    "c8_length_500": {
+      "kind": "bound",
+      "value": 1.2472556784270534,
+      "max": 5.0,
+      "basis": "chosen",
+      "note": "cm behind the electrode to within 1 K, 40 W, 500 ml/min"
+    },
+    "c8_t90": {
+      "kind": "value",
+      "value": 0.04437788752762474,
+      "rtol": 0.002
+    },
+    "c8_tcool": {
+      "kind": "value",
+      "value": 0.11192325200674455,
+      "rtol": 0.002
+    },
+    "c8_order_time": {
+      "kind": "bound",
+      "value": 0.9920123361450291,
+      "min": 0.9,
+      "max": 1.1,
+      "basis": "theory",
+      "note": "backward Euler, three time steps"
+    },
+    "c9_heat_gap": {
+      "kind": "bound",
+      "value": 8.611768238909666e-15,
+      "max": 1e-06,
+      "basis": "identity",
+      "note": "heat in minus heat out minus heat stored, by construction"
+    },
+    "c7_mean_40": {
+      "kind": "value",
+      "value": 370.8532709521146,
+      "rtol": 0.002
+    },
+    "c7_mean_77": {
+      "kind": "value",
+      "value": 421.5842407547576,
+      "rtol": 0.002
+    },
+    "c7_mean_133": {
+      "kind": "value",
+      "value": 484.50986548936504,
+      "rtol": 0.002
+    },
+    "c7_stop_40": {
+      "kind": "value",
+      "value": 28.19774177600239,
+      "rtol": 0.002
+    },
+    "c7_stop_77": {
+      "kind": "value",
+      "value": 15.896888128463587,
+      "rtol": 0.002
+    },
+    "c7_stop_133": {
+      "kind": "value",
+      "value": 7.714203594399664,
+      "rtol": 0.002
+    },
+    "c7_level": {
+      "kind": "bound",
+      "value": 0.0006230475970481208,
+      "max": 0.001,
+      "basis": "chosen",
+      "note": "largest relative error of T(r) on 40 cells, 40 and 133 W"
+    },
+    "c7_order_max": {
+      "kind": "value",
+      "value": 2.869521975675305,
+      "rtol": 0.002
+    },
+    "c7_order_mean": {
+      "kind": "value",
+      "value": 2.1477679672740786,
+      "rtol": 0.002
+    },
+    "c7_orders_in_window": {
+      "kind": "exact",
+      "value": 1,
+      "margin": 0.017322280398349488,
+      "min_margin": 0.005,
+      "note": "of 8 orders in the planned window 1.8 to 2.2: a miss"
+    },
+    "c5_rule_gap": {
+      "kind": "bound",
+      "value": 0.3651846202385798,
+      "max": 1.0,
+      "basis": "chosen",
+      "note": "points, hand rule minus steady state, 300, 350, 400, 450 K"
+    },
+    "c5_rule_gap_printed": {
+      "kind": "bound",
+      "value": 0.7290287315448563,
+      "max": 1.0,
+      "basis": "chosen",
+      "note": "points, over the sets of printed constants, 0.5 to 1 atm"
+    },
+    "c5_rule_gap_wide": {
+      "kind": "value",
+      "value": 1.9811799143496456,
+      "rtol": 0.002
+    },
+    "c5_new_case": {
+      "kind": "value",
+      "value": 14.15932615871493,
+      "rtol": 0.002
+    },
+    "c10_radau": {
+      "kind": "bound",
+      "value": 1.8003087909335136e-10,
+      "max": 1e-06,
+      "basis": "tolerance",
+      "note": "LSODA rtol 1e-9 against Radau rtol 1e-7, 35 pulses"
+    },
+    "c11_atoms": {
+      "kind": "bound",
+      "value": 6.916689443414725e-14,
+      "max": 1e-09,
+      "basis": "identity",
+      "note": "O atoms against twice the C atoms, by construction"
+    },
+    "c8_length_133": {
+      "kind": "value",
+      "value": 1.4231264714472074,
+      "rtol": 0.002
+    }
+  },
+  "quoted": {
+    "c4_x300_129": [
+      "11.6"
+    ],
+    "c4_x400_129": [
+      "8.8"
+    ],
+    "c4_x300_990": [
+      "46"
+    ],
+    "c4_x400_990": [
+      "21"
+    ],
+    "c5_stop_300": [
+      "54"
+    ],
+    "c5_stop_400": [
+      "21"
+    ],
+    "c6_stop_400_k16_2012": [
+      "34"
+    ],
+    "c6_stop_400_k16_co2": [
+      "8"
+    ],
+    "c4_ratio_15": [
+      "1.5"
+    ]
+  },
+  "breaks": {
+    "c4_x300_129": [
+      "all runs made at 400 K",
+      "same energy per volume instead of per molecule",
+      "300 K with k16 kept at its 400 K value"
+    ],
+    "c4_x400_129": [
+      "400 K with k16 kept at its 300 K value",
+      "k16 of 2012 in place of Table 1"
+    ],
+    "c4_x300_990": [
+      "all runs made at 400 K",
+      "same energy per volume instead of per molecule",
+      "300 K with k16 kept at its 400 K value"
+    ],
+    "c4_x400_990": [
+      "400 K with k16 kept at its 300 K value",
+      "k16 of 2012 in place of Table 1"
+    ],
+    "c4_ratio_129": [
+      "all runs made at 400 K",
+      "same energy per volume instead of per molecule",
+      "300 K with k16 kept at its 400 K value",
+      "400 K with k16 kept at its 300 K value",
+      "k16 of 2012 in place of Table 1"
+    ],
+    "c4_ratio_990": [
+      "all runs made at 400 K",
+      "300 K with k16 kept at its 400 K value",
+      "400 K with k16 kept at its 300 K value",
+      "k16 of 2012 in place of Table 1"
+    ],
+    "c4_ratio_15": [
+      "all runs made at 400 K",
+      "same energy per volume instead of per molecule",
+      "300 K with k16 kept at its 400 K value",
+      "400 K with k16 kept at its 300 K value",
+      "k16 of 2012 in place of Table 1"
+    ],
+    "c4_ratio_10": [
+      "all runs made at 400 K",
+      "same energy per volume instead of per molecule",
+      "300 K with k16 kept at its 400 K value",
+      "400 K with k16 kept at its 300 K value",
+      "k16 of 2012 in place of Table 1"
+    ],
+    "c4_energy_factor": [
+      "all runs made at 400 K",
+      "same energy per volume instead of per molecule",
+      "300 K with k16 kept at its 400 K value",
+      "400 K with k16 kept at its 300 K value",
+      "k16 of 2012 in place of Table 1"
+    ],
+    "c4_e15": [
+      "400 K with k16 kept at its 300 K value",
+      "k16 of 2012 in place of Table 1"
+    ],
+    "c3_gap_fig9": [
+      "400 K with k16 kept at its 300 K value",
+      "k16 of 2012 in place of Table 1"
+    ],
+    "c3_shares_990": [
+      "constants of Table 1 in every set"
+    ],
+    "c6_x400_k16_2012_990": [
+      "constants of Table 1 in every set"
+    ],
+    "c6_x400_k16_co2_990": [
+      "constants of Table 1 in every set"
+    ],
+    "c6_all2012_ratio_129": [
+      "all runs made at 400 K",
+      "constants of Table 1 in every set"
+    ],
+    "c6_all2012_ratio_990": [
+      "all runs made at 400 K",
+      "constants of Table 1 in every set"
+    ],
+    "c6_k13_2012_990": [
+      "constants of Table 1 in every set"
+    ],
+    "c5_stop_300": [
+      "all runs made at 400 K",
+      "k16 of 2012 in place of Table 1"
+    ],
+    "c5_stop_400": [
+      "k16 of 2012 in place of Table 1"
+    ],
+    "c5_steady_300": [
+      "all runs made at 400 K",
+      "k16 of 2012 in place of Table 1"
+    ],
+    "c5_steady_400": [
+      "k16 of 2012 in place of Table 1"
+    ],
+    "c6_stop_400_k16_2012": [
+      "constants of Table 1 in every set"
+    ],
+    "c6_stop_400_k16_co2": [
+      "constants of Table 1 in every set"
+    ],
+    "c6_stop_400_k14_2012": [
+      "constants of Table 1 in every set"
+    ],
+    "c6_ratio": [
+      "constants of Table 1 in every set"
+    ],
+    "c1_T_12A": [
+      "drawn density of a gas at 300 K"
+    ],
+    "c1_T_12B": [
+      "drawn density of a gas at 300 K"
+    ],
+    "c2_rms_400": [
+      "figures scored at 300 K",
+      "figures scored with R15 at 17.13 K",
+      "figures scored with k16 for CO2"
+    ],
+    "c2_rms_300": [
+      "constants of Table 1 in every set"
+    ],
+    "c2_rms_rival": [
+      "constants of Table 1 in every set"
+    ],
+    "c2_rms_r15": [
+      "constants of Table 1 in every set"
+    ],
+    "c2_o3_ratio": [
+      "constants of Table 1 in every set"
+    ],
+    "c5_rule_gap": [
+      "hand rule without R6",
+      "hand rule without R6 and e + O3"
+    ],
+    "c5_rule_gap_printed": [
+      "hand rule without R6"
+    ],
+    "c5_rule_gap_wide": [
+      "hand rule without R6 and e + O3"
+    ],
+    "c5_new_case": [
+      "new case with k16 of Table 1"
+    ],
+    "c7_level": [
+      "gap: flat geometry in the divergence",
+      "gap: 10 % less heat in the pymrm model only"
+    ],
+    "c7_order_max": [
+      "gap: flat geometry in the divergence",
+      "gap: 10 % less heat in the pymrm model only"
+    ],
+    "c7_order_mean": [
+      "gap: flat geometry in the divergence",
+      "gap: 10 % less heat in the pymrm model only"
+    ],
+    "c7_orders_in_window": [
+      "gap: flat geometry in the divergence",
+      "gap: 10 % less heat in the pymrm model only"
+    ],
+    "c7_mean_40": [
+      "gap: 10 % less power"
+    ],
+    "c7_mean_77": [
+      "gap: 10 % less power"
+    ],
+    "c7_mean_133": [
+      "gap: 10 % less power"
+    ],
+    "c7_stop_40": [
+      "gap: 10 % less power"
+    ],
+    "c7_stop_77": [
+      "gap: 10 % less power"
+    ],
+    "c7_stop_133": [
+      "gap: 10 % less power"
+    ],
+    "c8_length_500": [
+      "gap: conductivity divided by 10"
+    ],
+    "c8_t90": [
+      "gap: conductivity divided by 10",
+      "gap: last time step 0.4 instead of 0.25 ms"
+    ],
+    "c8_tcool": [
+      "gap: conductivity divided by 10",
+      "gap: last time step 0.4 instead of 0.25 ms"
+    ],
+    "c8_order_time": [
+      "gap: last time step 0.4 instead of 0.25 ms"
+    ],
+    "c9_heat_gap": [
+      "gap: heat to the rod left out of the balance"
+    ],
+    "c8_length_133": [
+      "gap: conductivity divided by 10"
+    ],
+    "c10_radau": [
+      "k16 1 % higher in the Radau run only"
+    ],
+    "c11_atoms": [
+      "R10 makes one O2 instead of two"
+    ]
+  },
+  "rows": {
+    "defined": 21,
+    "recorded": 21
+  }
+}
