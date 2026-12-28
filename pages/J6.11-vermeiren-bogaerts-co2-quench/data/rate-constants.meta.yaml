@@ -1,5 +1,5 @@
 dataset_id: rate-constants
-title: Rate constants of CO2, CO, O2 and O from five published sets, in their printed units
+title: Rate constants of CO2, CO, O2 and O from six published sets, in their printed units
 status: complete
 provenance_tier:
   tier: 2
@@ -24,21 +24,24 @@ other_sources:
   md5 e075606a084d47116cdfe32b4d454de8 (set GRI)'
 - 'Ranzi, Debiagi and Frassoldati 2017, Mathematical Modeling of Fast Biomass Pyrolysis and Bio-oil Formation, Note II,
   ACS Sustainable Chem. Eng. 5, 2882: gas-phase kinetics file of the supporting information (set CK)'
+- 'Koelman et al. 2017, Plasma Process. Polym. 14, 1600155, doi 10.1002/ppap.201600155: Table A3, p. 16 of 20 (set KO,
+  pair 2 only)'
 acquisition:
   method: table
   tool: builder script; the CHEMKIN rows were copied by the script from the two mechanism files, the other rows typed
     from page images
   procedure: SI Table S4 (S-5), Table 1 of van den Bekerom et al. and Table 2 of Kotov et al. read on page images. The
     page compares the GRI-Mech constants with those printed in SI by Kotov et al.
+    Table A3 of Koelman et al. read on a page image; its caption prints the units as m3s and m6s, taken as m3/s and m6/s.
   operator: Claude Opus 5.6 (assisted; builder)
   date: '2026-12-28'
-  estimated_error: none in the copy; the check values are a second transcription
+  estimated_error: none in the copy; the check values are a second transcription, except for the two rows of set KO, which have none
 conditions: Factor 1 for M = O in N4 of set S4 is CHOSEN (the footnote of the table gives 7, 3 and 12 for CO2, CO and
   O2). Factors not named in the mechanism files are 1.
 columns:
 - name: set
   unit: '-'
-  description: 'S4: Table S4 of Vermeiren and Bogaerts; B1, KV, GRI, CK: see other_sources'
+  description: 'S4: Table S4 of Vermeiren and Bogaerts; B1, KV, GRI, CK, KO: see other_sources'
 - name: pair
   unit: '-'
   description: '1: CO2 (+M) = CO + O (+M); 2: CO2 + O = CO + O2; 3: O2 (+M) = O + O (+M)'

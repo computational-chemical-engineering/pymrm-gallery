@@ -112,7 +112,7 @@ COLOR = {"S4": "#D55E00", "S4_N5new": "#0072B2", "S4_N2new": "#56B4E9", "S4_rrr"
 # **Others on the same question.** That the constants of a reaction and its reverse must have the equilibrium constant as ratio is textbook knowledge.
 # Van de Steeg et al. (2021) compared three sets used for hot CO2: Butylkin, GRI-Mech, and one derived from the NIST database, which Kozak et al., Koelman et al. and Pietanza et al. used (p. 2877).
 # They state that all three reasonably approach the equilibrium composition at long times (p. 2877), and that the Kozak and GRI-Mech schemes are similar in CO production and power, although with the Kozak scheme the production of CO from CO2 + O exceeds that from the splitting
-# of CO2 at 120 mbar, which gives a negative O atom production rate that they call physically unfeasible (p. 2880). How Table S4 differs from these sets was not checked. Wolf et al. (2020, section on model accuracy) write of the
+# of CO2 at 120 mbar, which gives a negative O atom production rate that they call physically unfeasible (p. 2880). R1 compares pair 2 of Table S4 with that of Koelman et al.; the rest of their set, and those of Kozak et al. and Pietanza et al., were not compared. Wolf et al. (2020, section on model accuracy) write of the
 # chemical mechanism they use that thermodynamic consistency is ensured while its characteristic time scales remain to be validated. Van den Bekerom et al. (2019, p. 8) already ran a parcel in which the plasma only heats the gas, with
 # 8 pairs of balanced reactions. Kotov and Koelman (2019, section 3.3 and the text after it) report that technical mistakes in the input file of the Kozak-Bogaerts-Koelman model had to be corrected, in particular that the lowering of the activation energy of N1, N2 and N5
 # for vibrationally excited reactants was not taken into account. They found a negligible effect on a barrier discharge and expect a large one on conversion in microwave discharges. That example concerns excited gas; whether other corrections touch Table S4 was not checked.
@@ -163,7 +163,7 @@ COLOR = {"S4": "#D55E00", "S4_N5new": "#0072B2", "S4_N2new": "#56B4E9", "S4_rrr"
 # - The factors of N4 are printed for CO2, CO and O2 (7, 3, 12). For M = O the factor 1 is taken.
 # - Heats and equilibrium constants come from the NASA data of page `J6.10`.
 # - Slow cooling lasts 1000 s, the time at 300 K after a quench 100 s, "nine tenths of the CO" is the target for cooling.
-# - *Made to fit*: one constant of a pair is kept and the other is computed from it and $K(T)$. Which of the two is off is not established, so both ways are run.
+# - *Made to fit*: one constant of a pair is kept and the other is computed from it and $K(T)$. Whether one or both are off is not established, so both ways are run.
 #
 # **The rate sets.** Beside Table S4: Van den Bekerom et al. (2019, Table 1), eight pairs with both constants printed, which they take from den Harder and Butylkin (van de Steeg et al. write that the rates obtained with the Butylkin data set "overestimate CO production consistently" and that at 120 mbar they show, "even beyond the error margins, a power consumption above 1000 W", p. 2880); GRI-Mech 3.0, a
 # combustion mechanism, read from its own file; the CO2 set of Kotov et al. (2023, Table 2), GRI-Mech for most rows and two other
@@ -273,18 +273,41 @@ claims.value("c1_rho2_3000", RHO["main"], rtol=1e-3)
 claims.bound("c1_rho2_min", min(RHO["low"], RHO["other"]), min=20, basis="chosen", note="far from 1; threshold set with the planning value known")
 claims.bound("c2_pairs_min", B1_PAIRS.min(), min=0.4, basis="chosen", note="the eight pairs of van den Bekerom et al. fit within a factor 2.5; set with the planning value known")
 claims.bound("c2_pairs_max", B1_PAIRS.max(), max=1.1, basis="chosen", note="same")
+
+
+def koelman(E_of=lambda d: d):
+    """Pair 2 of Koelman et al.: largest distance from equilibrium at 1500 to 4000 K; at three temperatures N2 of Table S4 over theirs and their N5 over that of Table S4."""
+    row = {r.direction: r for r in rates.itertuples() if r.set == "KO"}
+    k = {d: (lambda T, d=d: row[d].A * np.exp(-row[E_of(d)].E / T)) for d in "fr"}
+    T = np.linspace(1500, 4000, 251)
+    out = dict(off=np.abs(M.pair_ratio(k["f"], k["r"], T, lab.thermo) - 1).max())
+    for t in (2000.0, 3000.0, 4000.0):
+        f, b = (np.asarray(x)[1] for x in lab.kinetics("S4").constants(t, cold_gas)[:2])
+        out[f"n2_{t:.0f}"], out[f"n5_{t:.0f}"] = f / k["f"](t), k["r"](t) / b
+    return out
+
+
+KO = koelman()
+claims.bound("c2_koelman_off", KO["off"], max=0.10, basis="chosen", note="N2 and N5 of Koelman et al. fit equilibrium within a tenth; set with the value known")
+claims.value("c2_koelman_n2", KO["n2_3000"], rtol=1e-3)
+claims.value("c2_koelman_n5", KO["n5_3000"], rtol=1e-3)
 say("""**The two printed constants of pair 2 have a ratio about 26 times the equilibrium constant.** The factor is <<a:.1f>>, <<b:.1f>> and <<c:.1f>> at 2000, 3000 and 4000 K, and
 <<d:.1f>> at 3000 K with the second set of thermodynamic data. N2 and N5 are taken from two different papers (references S32 and S36 of the supporting information), so
 a fit is not built in. The authors state that uncertain constants of the neutral reactions can lead to larger deviations at their temperatures, above the 2000 K of the study they quote (p. 7).
-Which of the two constants is off is **not established**: at 3000 K, N2 is close to the value of van den Bekerom et al. (<<e:.2f>> times), and N5 is <<f:.1f>> times below theirs; against the
+Whether N2, N5 or both are off is **not established**: at 3000 K, N2 is close to the value of van den Bekerom et al. (<<e:.2f>> times), and N5 is <<f:.1f>> times below theirs; against the
 file of Ranzi et al. N2 is <<g:.1f>> times higher and N5 <<h:.1f>> times lower.
 
+Vermeiren and Bogaerts call their chemistry set a slightly reduced form of sets used earlier, one of them that of Koelman et al. (2017) (p. 6). That paper prints other constants for this pair (Table A3, p. 16; its gas is at 300 K).
+Their ratio is within <<ko:.0f>> % of the equilibrium constant from 1500 to 4000 K; N2 and N5 cite partly the same sources there, so the fit may be built in. At 3000 K the N2 of Table S4 is <<ko2:.1f>> times higher than theirs and
+its N5 <<ko5:.1f>> times lower; at 2000 K the factors are <<ko2a:.0f>> and <<ko5a:.1f>>, at 4000 K <<ko2b:.1f>> and <<ko5b:.0f>>.
+
 The other two pairs do not fit either: pair 1 is at <<i:.3f>> and pair 3 at <<j:.1e>> at 3000 K. R3 shows that they do not cause the high conversion. Pair 3 would fit within <<k:.0f>> % at 3000 to 4000 K if the prefactor of N9 were
-$3.0\\cdot10^{-12}$ in place of $3.0\\cdot10^{-16}$; a misprint is suspected, not shown.
+$3.0\\cdot10^{-12}$ in place of $3.0\\cdot10^{-16}$; why it does not fit is not established.
 
 The <<n:d>> pairs that van den Bekerom et al. print in both directions lie between <<l:.2f>> and <<m:.2f>> from 1500 to 4000 K. They write that their reactions "are 8 pairs of balanced reactions" (p. 8).""",
     a=rho_at[2000][1], b=RHO["main"], c=rho_at[4000][1], d=RHO["other"], e=k2["S4"] / k2["B1"], f=k5["B1"] / k5["S4"], g=k2["S4"] / k2["CK"], h=k5["CK"] / k5["S4"],
-    i=rho_at[3000][0], j=rho_at[3000][2], k=100 * (lab.kinetics(NAMED["S4_n9"]).ratios(np.linspace(3000, 4000, 21))[2].max() - 1), l=B1_PAIRS.min(), m=B1_PAIRS.max(), n=len(B1_PAIRS))
+    i=rho_at[3000][0], j=rho_at[3000][2], k=100 * (lab.kinetics(NAMED["S4_n9"]).ratios(np.linspace(3000, 4000, 21))[2].max() - 1), l=B1_PAIRS.min(), m=B1_PAIRS.max(), n=len(B1_PAIRS),
+    ko=np.ceil(100 * KO["off"]), ko2=KO["n2_3000"], ko5=KO["n5_3000"], ko2a=KO["n2_2000"], ko5a=KO["n5_2000"], ko2b=KO["n2_4000"], ko5b=KO["n5_4000"])
 
 # %% [markdown]
 # ### R2. The paper's own maximum in the same test
@@ -800,6 +823,8 @@ ROWS = [
     ("diffusivity doubled in the pymrm route only", {"c15_gap": lambda: core_gap(gamma=2.0)}),
     ("1 % of the flux lost at the edge of the core", {"c17_heat": lambda: abs(lab.core(NAMED["B1"], replace(WIDE_CORE, leak=0.01))["heat"])}),
     ("a leak of 1 % left out of the Jacobian", {"x_jacobian": lambda: jacobian_error(0.01)}),
+    ("activation temperatures of N2 and N5 of Koelman et al. exchanged", {
+        f"c2_koelman_{c}": (lambda k=k: koelman(E_of=lambda d: "r" if d == "f" else "f")[k]) for c, k in (("off", "off"), ("n2", "n2_3000"), ("n5", "n5_3000"))}),
     ("GRI-Mech constants 1 % off", {"x_kotov_units": lambda: max(abs(1.01 * v - 1) for v in conversion.values())}),
 ]
 
@@ -830,7 +855,7 @@ print(f"run time (here {time.time() - T_START:.0f} s: " + ", ".join(f"{k} {v:.0f
 # **How the thresholds were set.** All windows were fixed before this page was run, but by somebody who had planning values from an independent code. They mark how far a verdict
 # is from turning over; they are not blind predictions. One rule was missed as set: the highest temperature within 2 % at 3, 4 and 5 eV (the claim `c4_T_max` counts the ones that pass).
 #
-# **What the page does not claim.** That real CO2, or an experiment, ends at 65 to 68 %. Which of the constants N2 and N5 is off, or why. That the prefactor of N9 is a misprint. That one of the sets is right: at 3000 K their N5 differ by more than a
+# **What the page does not claim.** That real CO2, or an experiment, ends at 65 to 68 %. Whether N2, N5 or both are off, or why. Why pair 3 does not fit. That one of the sets is right: at 3000 K their N5 differ by more than a
 # factor of five. Whether heated gas and plasma behave alike. That oxygen atoms cannot add CO during cooling when the gas starts hotter or with excited vibrations. That a ring model without heating,
 # turbulence and wall is a reactor.
 

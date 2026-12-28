@@ -38,6 +38,7 @@ also_read:
   - "van de Steeg et al. (2021), ACS Energy Lett. 6, 2876-2881, doi 10.1021/acsenergylett.1c01206: three rate sets, one of them used by the group of Bogaerts, compared with measurements; all three reasonably approach equilibrium"
   - "Kotov, Kiefer and Hecimovic (2023), arXiv 2312.08808: rate set of Table 2, and a model with radial transport compared with experiment"
   - "Wolf et al. (2020), Plasma Sources Sci. Technol. 29, 025005, doi 10.1088/1361-6595/ab5eca: size of the hot filament (p. 5)"
+  - "Koelman et al. (2017), Plasma Process. Polym. 14, 1600155, doi 10.1002/ppap.201600155: the pair N2, N5 of an earlier model (Table A3)"
   - "GRI-Mech 3.0, mechanism file grimech30.dat"
   - "Ranzi, Debiagi and Frassoldati (2017), ACS Sustainable Chem. Eng. 5, 2882, supporting information"
 
@@ -69,4 +70,4 @@ agreement: >
 
 caveats: >
   The values of the heating power (the profile of the plasma, Eq. 4), the heat capacities and the reaction heats of the paper are not printed: constant power and NASA data
-  are CHOSEN. Which constant of the pair is off is not established. The needed cooling depends strongly on the rate set.
+  are CHOSEN. Whether one constant of the pair is off or both are is not established. The needed cooling depends strongly on the rate set.
