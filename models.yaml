@@ -4244,7 +4244,7 @@ models:
     note: >
       Read in full from the page images (300 ppi). The temperature histories, the particle size in micrometres and the
       coal density and thermal conductivity are not printed; the histories are recovered from Fig. 6, one heating time per curve.
-    related: [B3.9, B3.1, C1.5, B3.14, B3.12]
+    related: [B3.9, B3.1, C1.5, B3.14, B3.12, J6.11]
 
   - id: B3.9
     slug: competing-paths-wood-pyrolysis
@@ -11708,7 +11708,7 @@ models:
     note: >
       Read from the page images (300 ppi). The pressure and the species of the published limit are not printed; the
       printed conversions fit 0.91 <!-- claim: c3_lo --> to 1.02 <!-- claim: c3_hi --> atm with O atoms. The model of the spreading heat is the page's own choice.
-    related: [D3.8, I1.9, J6.9, A3.15]
+    related: [D3.8, I1.9, J6.9, A3.15, J6.11]
   - id: J6.11
     slug: vermeiren-bogaerts-co2-quench
     title: "Vermeiren and Bogaerts (2020): why heated CO2 passes its equilibrium there, and what that means for cooling"
@@ -11720,7 +11720,8 @@ models:
       than the printed ones, and how much of the spread between them is in the cooling constant and how little in K/s. A short pymrm ring model, after Wolf et al. (2020), follows a hot core that mixes
       with cold gas.
     section: J
-    status: planned
+    status: published
+    page: pages/J6.11-vermeiren-bogaerts-co2-quench/
     tier: T3
     priority: P2
     structures: [S1, S6]
@@ -11829,7 +11830,7 @@ models:
     note: >
       Read from the page images (300 ppi), Supporting Information included. The curves follow if RT in the whole exponent of
       SI Eq. 22 is taken at the reduction temperature; the equation is printed with the oxidation temperature.
-    related: [J1.12, J1.13, J1.9, I1.8, I1.9]
+    related: [J1.12, J1.13, J1.9, I1.8, I1.9, J6.11]
   - id: J8.1
     slug: velardi-barresi-vial-freeze-drying
     title: "Velardi and Barresi (2008): vial freeze-drying, and the heat that an effective shelf coefficient leaves out"

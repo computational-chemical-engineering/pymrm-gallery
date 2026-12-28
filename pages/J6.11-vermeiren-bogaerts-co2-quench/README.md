@@ -7,7 +7,7 @@ A published kinetic model of CO2 splitting in warm plasmas also runs a reference
 - **Rate sets:** D. C. M. van den Bekerom et al., Plasma Sources Sci. Technol. 28, 055015 (2019), doi `10.1088/1361-6595/aaf519`, Table 1; GRI-Mech 3.0 (mechanism file); V. Kotov, C. Kiefer and A. Hecimovic, arXiv 2312.08808 (2023), Table 2; E. Ranzi, P. E. A. Debiagi and A. Frassoldati, ACS Sustainable Chem. Eng. 5, 2882 (2017), supporting information
 - **Also read:** A. J. Wolf et al., J. Phys. Chem. C 124, 16806-16819 (2020), manuscript, whose ring model is the origin of the one used here; A. W. van de Steeg et al., ACS Energy Lett. 6, 2876-2881 (2021), doi `10.1021/acsenergylett.1c01206`, who compared three rate sets, one of them used by the group of Bogaerts, with measurements and note that all three reasonably approach equilibrium
 - **Data:** rate constants and thermodynamic coefficients (tier 2); values of Figs. 1, 3, 11 to 15, S2 and S4 DIGITISED from the vector drawings (tier 4, model results of the paper); independent check values. Each file has a provenance sidecar.
-- **Status:** planned in `models.yaml` (set to published at publication)
+- **Status:** published in `models.yaml`
 - **Runtime:** see `meta.yaml` `runtime_seconds`
 
 ## Finding
