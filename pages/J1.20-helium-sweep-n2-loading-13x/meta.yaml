@@ -65,6 +65,6 @@ agreement: >
 
 caveats: >
   The curves are digitised. The paper prints no outlet flows, no single particle radius, no way in which the intervals were made
-  and no pressure at which its simulated beds were filled; the gas heat capacity per mole is CHOSEN. Time axis, void fraction and
+  and does not say whether its simulated beds were filled at the pressure printed in Fig. 7; the gas heat capacity per mole is CHOSEN. Time axis, void fraction and
   a delay in the recorded composition limit the loadings more than the column does. The gas in the pores rests on a particle void fraction that
   the paper marks as assumed. The balance needs helium in the starting gas, a known sweep flow and the gas volume of the bed with its pores.

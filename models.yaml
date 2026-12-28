@@ -9310,7 +9310,7 @@ models:
       puts numbers on it: until the CO2 has filled the bed, the N2 held is one part in the selectivity of the N2 fed, with the printed loadings less than the accuracy of one flow
       controller in all nine mixed runs. It then reads the four published desorption curves with half helium in the feed by a helium balance, which replaces the outlet flow meter but needs the gas volume of the bed
       with its pores, tests that balance on the paper's simulated curves and on its three measured N2/He curves, where it reads 11 to 23 % high, and gives the loadings as ranges, 1.1 to 1.8 times the
-      printed ones in the two runs with least CO2 and 0.5 to 0.7 times in the other two, beside four isotherms. A non-isothermal pymrm column supplies the helium stored in the bed.
+      printed ones in the two runs with least CO2 and 0.5 to 0.7 times in the other two, inside the printed 95 % intervals with the pore volume of Table 3, beside four isotherms. A non-isothermal pymrm column supplies the helium stored in the bed.
     section: J
     status: planned
     tier: T2

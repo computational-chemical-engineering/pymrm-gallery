@@ -35,13 +35,13 @@
 # **When one gas is held much more strongly than the other, a breakthrough test weighs the weakly held gas badly: its
 # loading is the small difference between what went in and what came out.**
 # Wilkins and Rajendran (2019) explain this for CO2 and N2 on zeolite 13X and sweep the full bed with helium instead; with
-# the loadings they print, all the N2 held beside CO2 is worth at most 1.2 cm3/min (at 0 °C and 1 atm) until the
-# CO2 has filled the bed, and their flow controllers are good to 2.
+# the loadings they print, all the N2 held beside CO2, spread over the time in which the CO2 fills the bed, is worth a flow of
+# at most 1.2 cm3/min (at 0 °C and 1 atm), and each of their flow controllers is good to 2.
 # If the gas that filled the bed contains helium, the ratio of N2 to helium at the outlet can stand in for the outlet
 # flow meter, given the sweep flow, the gas volume of the bed with its pores and a model of the helium that stays in it.
 # Read this way, their four curves with half helium give 1.1 to 1.8 times the printed N2 loading in the two runs with
-# least CO2 and 0.5 to 0.7 times in the other two, inside the wide printed 95 % intervals, though not for every pore
-# volume and delay the paper leaves open.
+# least CO2 and 0.5 to 0.7 times in the other two, inside the wide printed 95 % intervals, though not for every reading
+# of the pore volume, the delay and the flow that the paper leaves open.
 # On three curves of N2 alone the same balance, corrected for a warm bed, reads 11 % to 23 % above the table, for a reason
 # not established, so these numbers are a rough check of the table, not better values.
 
@@ -222,7 +222,7 @@ def say(text, **v):
 # 95 % intervals of Fig. 6. How the intervals were made is not stated in the paper.
 #
 # Not used: the five desorption runs without helium in the starting gas have no curve in the paper (the paper refers to its
-# supplement, which was not at hand), and the helium balance could not read their start; their loadings are in Table 1. Of the CO2/N2 breakthrough curves of Fig. 5 only the times at which the three drawn CO2 lines reach half the feed are used. Of Fig. 5c only the three peak temperatures are used, read by eye (R5). The temperature curves of Fig. 4b and the CO2 curves of Fig. 4c and d are not used, and Figs. 2, 3, 8 and 9 hold no
+# supplement, which was not at hand), and the helium balance could not read their start; their loadings are in Table 1. Of the CO2/N2 breakthrough curves of Fig. 5 only the times at which the three drawn CO2 lines reach half the feed are used. Of Fig. 5c only the three peak temperatures are used, read by eye (R5). Of Fig. 4b only three temperatures are used, read by eye (R3). The curves of Fig. 4c and d are not used, and Figs. 2, 3, 8 and 9 hold no
 # curve of this kind.
 
 # %%
@@ -378,7 +378,7 @@ A delay by a fixed volume of gas would be <<volume_lag_row:.1f>> to <<volume_lag
     + ("less than nothing" if max(B["volume_left_3"], B["volume_left_4"]) < 0 else "<<volume_left_3:.4f>> and <<volume_left_4:.4f>> or less") + """. A composition signal that reads
 low halfway up the curve would also make the N2 curves read high, but correcting it raises the desorption loadings. An error of 5 % of the feed at half scale raises them by <<mid_min:.0%>> to <<mid_max:.0%>>
 and takes only """ + f"{100 * _gone.min():.0f} to {100 * _gone.max():.0f}" + """ points off the excess of <<single_excess_min:.0%>> to <<single_excess_max:.0%>> on N2 alone. An error that removed the whole excess would be <<signal_zero_min:.0%>> to <<signal_zero_max:.0%>> of the feed. Run 2 is above its
-interval from <<signal_out_2:.1%>> of the feed on and run 1 from <<signal_out_1:.1%>>, so an error of that size would not leave the table standing.
+interval from <<signal_out_2:.1%>> of the feed on and run 1 from <<signal_out_1:.1%>>, so with an error of that size both runs, read as planned, would lie above their printed intervals.
 The range is not a confidence interval: other readings of the flow, the zero and the time axis, listed above, go beyond it.
 
 | run | y_CO2/y_N2 | helium balance, mol/kg | over the printed loading | printed, mol/kg | 95 % interval |
@@ -388,7 +388,7 @@ The range is not a confidence interval: other readings of the flow, the zero and
 
 With the pore volume of Table 3 all <<inside_range:d>> values of these four readings lie inside the printed intervals, the nearest to an end is """ + _near + """. Of all <<readings:d>> readings in the table, <<readings_all_inside:d>> keep all four runs inside. Outside: """ + _leave
     + """. Within 1 % of an end (of the half width of the interval, or of the printed
-loading for the bracket below) a run is counted as neither, because the digitising could move it: """ + named(_edge_in) + """.
+loading for the bracket below) a run is counted as neither, because the digitising could move it (the table above counts it as it falls): """ + named(_edge_in) + """.
 The 0.6 mL outside the bed, which Eq. 15 also takes off, is left out of the range; counted, it lowers the four readings by <<dead_min:.0%>> to <<dead_max:.0%>>.
 
 **Helium in the pores.** Counted with $\\beta$ = <<pore_ratio:.3f>> it lowers every reading: compare "no helium in the pores". If the internal pore volume of p. 118 comes on top ($\\beta$ = <<pore_ratio_internal:.3f>>),
@@ -410,8 +410,8 @@ to <<per_bar_table_last:.3f>>. After one free factor the largest misfit to the f
 <<shape_ssl_pn:.1%>> for SSL-PN, and <<shape_plain:.1%>> for the plain form $y_2/(1 + 2 y_1)$, against <<shape_proportional:.0%>> for a loading proportional to the N2 pressure and
 <<shape_ssl_pp:.0%>> for SSL-PP. So the four curves say that N2 per bar falls as CO2 rises, by less than SSL-PP has it; they do not choose between the other sets.
 
-**The authors' figures show the same tension.** For runs 1 and 2 the UES loading (<<ues_1:.3f>> and <<ues_2:.3f>> mol/kg) lies above the printed interval (up to """ + f"{_tab[0] + _ci[0]:.3f} and {_tab[1] + _ci[1]:.3f}" + """; Fig. 6b), while
-the authors call the UES lines an "excellent prediction" of the desorption curves (p. 129).""", **B)
+**Fig. 6b shows the same difference.** For runs 1 and 2 the UES line (<<ues_1:.3f>> and <<ues_2:.3f>> mol/kg) lies above the printed interval (up to """ + f"{_tab[0] + _ci[0]:.3f} and {_tab[1] + _ci[1]:.3f}" + """), and of the four
+lines in Fig. 7 the UES line is the one closest to the measured N2 curve; the paper calls it an excellent prediction (p. 129).""", **B)
 
 # %%
 say("""**The sweep flow is not the outlet flow.** The authors used a flow meter calibrated for the composition; setting the outlet flow equal to
@@ -449,7 +449,7 @@ def draw_main():
     a.set_xticks(range(4), [f"run {i + 1}\n{n}" for i, n in enumerate(lab.names)])
     a.set_xlabel("y_CO2/y_N2 in the starting gas (rest helium)")
     a.set_ylabel("N2 loading over the printed one")
-    a.set_title("More N2 than printed in runs 1 and 2, less in 3 and 4")
+    a.set_title("Helium balance: above the table in runs 1 and 2, below it in 3 and 4")
     a.legend(fontsize=8, loc="upper right")
     t, y = lab.curve(0, "experiment", "yN2")
     t1, yc = lab.curve(0, "experiment", "yCO2")
@@ -510,12 +510,15 @@ and EES is a choice made after seeing all four. Simulated lines test the algebra
 
 # %%
 one, cold_line = lab.single_gas(), lab.single_gas("EES")
+T_FIG4B = (24.0, 25.2, 27.4)  # C, measured, 25, 50 and 85 % N2, read by eye from Fig. 4b at 50 bed volumes
+_warm = [lab.single_equilibrium(k) / M.equilibrium(0.0, y, T_, P, lab.co2, lab.n2["EES"])[1] for k, ((_, _, P, y, _), T_) in enumerate(zip(lab.single, T_FIG4B))]
 print(f"{'y_N2 fed':>9} {'printed':>8} {'balance':>8} {'ratio':>6} {'without the warm-bed factor':>28} {'F_out = F_in, without it':>25} {'over EES':>9} {'drawn EES line over EES':>24}")
 for k in range(3):
     print(f"{lab.single[k, 3]:9.2f} {one['table'][k]:8.4f} {one['warm'][k]:8.4f} {one['warm'][k] / one['table'][k]:6.2f} {one['q'][k] / one['table'][k]:28.2f} "
           f"{one['flat'][k] / one['table'][k]:25.2f} {one['warm'][k] / one['row'][k]:9.2f} {cold_line['warm'][k] / one['row'][k]:24.3f}")
 say("""The balance reads <<single_excess_min:.0%>> to <<single_excess_max:.0%>> above the printed loadings. The warm-bed factor (""" + ", ".join(f"{v:.3f}" for v in one["cold"]) + """)
-comes from a column and not from the measurement; without it the excess is <<single_cold_excess_min:.0%>> to <<single_cold_excess_max:.0%>>, and with three times the heat transfer
+comes from a column and not from the measurement, but the temperatures measured at 0.8 of the bed length agree with it: read by eye from Fig. 4b at 50 bed volumes (""" + ", ".join(f"{v:.1f}" for v in T_FIG4B) + """ °C)
+they give about """ + ", ".join(f"{v:.2f}" for v in _warm) + """ with the EES set. Without the factor the excess is <<single_cold_excess_min:.0%>> to <<single_cold_excess_max:.0%>>, and with three times the heat transfer
 coefficients <<single_3h_min:.0%>> to <<single_3h_max:.0%>>. With the raw points, neither zero nor plateau adjusted, the ratios
 are <<single_raw_min:.2f>> to <<single_raw_max:.2f>>. On the drawn EES lines the same recipe is within <<single_line_max:.1%>> of the EES loading.
 
@@ -786,7 +789,8 @@ say("""In numbers: the storage term takes <<share_min:.0%>> to <<share_max:.0%>>
 #
 # **In practice:** if the gas you want to weigh is held much more weakly than the other one, compute the error that a breakthrough may have before you run it. With an outlet amount known to
 # 0.5 %, a loading good to 10 % needs a selectivity of 21 at most, and lower still if the balance runs longer than $t_s$ (both percentages are examples). Above that, saturate the
-# bed with a mixture that contains helium, desorb into a known helium flow, and record the composition.
+# bed with a mixture that contains helium, desorb into a known helium flow, and record the composition. Keep the outlet flow meter as a second measurement: on
+# three curves of N2 alone this balance read 11 % to 23 % above the printed loadings, for a reason not established.
 #
 # - `bearable_flow_error(accuracy, selectivity, time_ratio)` gives the relative error that the outlet amount of a breakthrough may have.
 # - `helium_sweep_loading(...)` gives the bracket, and with a `kappa` from a column also the value, from times (s), compositions (fractions), sweep flow (cm³/min), gas volume
