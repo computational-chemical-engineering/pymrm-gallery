@@ -1,0 +1,37 @@
+dataset_id: okane-2022-figS4
+title: "O'Kane et al. (2022), Fig. S4: capacity and lithium lost to each mechanism"
+status: complete
+
+source:
+  authors: ["O'Kane, S. E. J.", "Ai, W.", "Madabattula, G.", "Alonso-Alvarez, D.", "Timms, R.", "Sulzer, V.", "Edge, J. S.", "Wu, B.", "Offer, G. J.", "Marinescu, M."]
+  year: 2022
+  title: "Lithium-ion battery degradation: how to model it"
+  container: "Physical Chemistry Chemical Physics 24, 7909-7922, supplementary information p. 9"
+  doi: "10.1039/d2cp00417h"
+  access: "electronic supplementary information, vector paths of the figure"
+  licence: "CC BY 3.0 Unported (article; the ESI belongs to it); points extracted, no figure image reproduced"
+
+conditions:
+  quantity: "capacity of the first cycle minus the lithium lost to the mechanism (capacity: the discharge capacity)"
+  system: "simulated LG M50T cell (Doyle-Fuller-Newman model with degradation, PyBaMM), 1000 cycles; output of the paper's program, not a measurement"
+  figure: "Fig. S4, protocols (i) to (vi); two of the five curves of each panel kept"
+
+provenance_tier:
+  tier: 6
+  note: "DIGITISED curves of a model calculation, not a measurement."
+
+acquisition:
+  method: digitised
+  resolution: "vector paths; 1e-4 A h (2.2e-4 A h in panel v)"
+  tool: "pdftocairo -svg; the vertices of the drawn polylines (matplotlib path simplification leaves only the vertices it needs, so the points are uneven and straight between them)"
+  operator: "Claude Opus 5.6 (plan agent); the script stays in the build notes (gallery-p-notes/j350_data), not in the repository"
+  date: 2026-12-28
+  calibration: "x and y tick marks, residual 0.1 A h and 5e-6 A h"
+  estimated_error: "1e-4 A h (2.2e-4 A h in panel v); the curves of one panel start up to 7e-4 A h apart, so only differences along a curve are used"
+
+columns:
+  - {name: panel, unit: "-", description: "panel of the figure"}
+  - {name: series, unit: "-", description: "capacity (discharge capacity) or sei (capacity minus the lithium lost to the surface SEI)"}
+  - {name: throughput_Ah, unit: A h, description: "total charge throughput, eq. 24"}
+  - {name: capacity_Ah, unit: "A h", description: "capacity of the first cycle minus the lithium lost to the mechanism (capacity: the discharge capacity)"}
+redistribution_basis: "CC BY 3.0 Unported, attributed; numerical values extracted and re-plotted, no figure image reproduced."

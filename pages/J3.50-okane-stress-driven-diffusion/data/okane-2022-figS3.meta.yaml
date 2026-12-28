@@ -1,0 +1,37 @@
+dataset_id: okane-2022-figS3
+title: "O'Kane et al. (2022), Fig. S3: averaged interfacial current density during discharge"
+status: complete
+
+source:
+  authors: ["O'Kane, S. E. J.", "Ai, W.", "Madabattula, G.", "Alonso-Alvarez, D.", "Timms, R.", "Sulzer, V.", "Edge, J. S.", "Wu, B.", "Offer, G. J.", "Marinescu, M."]
+  year: 2022
+  title: "Lithium-ion battery degradation: how to model it"
+  container: "Physical Chemistry Chemical Physics 24, 7909-7922, supplementary information p. 8"
+  doi: "10.1039/d2cp00417h"
+  access: "electronic supplementary information, vector paths of the figure"
+  licence: "CC BY 3.0 Unported (article; the ESI belongs to it); points extracted, no figure image reproduced"
+
+conditions:
+  quantity: "x-averaged interfacial current density during the discharge; S3a negative, S3b positive electrode"
+  system: "simulated LG M50T cell (Doyle-Fuller-Newman model with degradation, PyBaMM), 1000 cycles; output of the paper's program, not a measurement"
+  figure: "Fig. S3"
+
+provenance_tier:
+  tier: 6
+  note: "DIGITISED curves of a model calculation, not a measurement."
+
+acquisition:
+  method: digitised
+  resolution: "vector paths; 4e-4 A/m2 (S3a), 6e-5 A/m2 (S3b) and 4.5 A h"
+  tool: "pdftocairo -svg; the vertices of the drawn polylines (matplotlib path simplification leaves only the vertices it needs, so the points are uneven and straight between them)"
+  operator: "Claude Opus 5.6 (plan agent); the script stays in the build notes (gallery-p-notes/j350_data), not in the repository"
+  date: 2026-12-28
+  calibration: "x and y tick marks, residual 0.11 A h and 2e-6 A/m2"
+  estimated_error: "4e-4 A/m2 (S3a), 6e-5 A/m2 (S3b) and 4.5 A h"
+
+columns:
+  - {name: panel, unit: "-", description: "panel of the figure"}
+  - {name: series, unit: "-", description: "factors on beta, negative and positive electrode"}
+  - {name: throughput_Ah, unit: A h, description: "total charge throughput, eq. 24"}
+  - {name: current_density_A_m2, unit: "A/m2", description: "x-averaged interfacial current density during the discharge; S3a negative, S3b positive electrode"}
+redistribution_basis: "CC BY 3.0 Unported, attributed; numerical values extracted and re-plotted, no figure image reproduced."
