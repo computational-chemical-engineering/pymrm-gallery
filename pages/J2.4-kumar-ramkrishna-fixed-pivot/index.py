@@ -31,7 +31,7 @@
 # moments of the size distribution: of the number $M_0$, the mass $M_1$ and the sum of squared volumes $M_2$,
 # the one left out gets an error in each split, with a sign fixed by the chosen pair, and through it a kept
 # moment can drift too ($M_2$, when number and $M_2$ are kept). On the paper's coarse grid, each size twice the
-# one before, and from a start $n \propto v\,e^{-v/v_0}$, keeping number and mass over-predicts $M_2$
+# one before, here carried so far that practically no mass leaves it, and from a start $n \propto v\,e^{-v/v_0}$, keeping number and mass over-predicts $M_2$
 # 1.25 <!-- claim: k6_p01_M2_N0.074 -->-fold for a constant aggregation rate when 7.4 % of the particles are left, and
 # 14.7 <!-- claim: k8_ratio_0039 -->-fold for a rate proportional to the summed volume when 3.9 % are left.
 # Keeping mass and $M_2$ gives $M_2$ exactly for these two rates, and before gelation for a rate proportional to
@@ -129,7 +129,7 @@ def say(text, **v):
 #
 # The question here is what the exact preservation of two moments buys and what it gives up, measured
 # against the paper's own claims at the states it prints. The page derives where the error goes per
-# event, checks the reduction to Eq. 15 and the reprint of Batterham et al. (Eq. 14), and solves the
+# event, checks the reduction to Eq. 15, checks that the reprint of Batterham et al. (Eq. 14) keeps mass but not numbers, and solves the
 # paper's constant, sum and product aggregation problems from its Eq. 44 start with all three pairs at
 # selected states, and binary breakage with numbers and mass. The analytical references use the page's own
 # closed forms. The analytical papers the paper cites (Scott 1968, Ziff and McGrady 1985, Ziff 1991) were
@@ -958,19 +958,26 @@ print(f"\nrun time (here {time.time() - T_START:.1f} s; " + ", ".join(f"{k} {v:.
 # %% [markdown]
 # ## Reuse
 #
-# - Another kernel: add it to `model.kernel`; Eq. 42 takes any $Q(x_j, x_k)$. Before relying on the (1,2) pair,
-#   check whether $dM_2/dt$ closes in $M_1$ and $M_2$, as it does for the constant, sum and product kernels.
+# - Another kernel: add it to `model.kernel`; Eq. 42 takes any symmetric $Q(x_j, x_k)$. The (1,2) pair gives $M_2$ exactly only
+#   if $dM_2/dt$ closes in $M_1$ and $M_2$, as it does for the constant, sum and product kernels, only when the start has the right $M_1$ and $M_2$ (put it on
+#   the pivots with the weights of the pair itself, as `project_eq44` does), and only before gelation and while practically nothing leaves the grid (judge
+#   that by $M_2$ with a larger largest pivot, not by the mass); past the gel time the solver returns numbers without a warning. $M_0$ stays too high (R4, R5).
+#   If the rate does not close, compare $M_2$ on two grid ratios $s$.
 # - Another preserved pair: list its two exponents in `model.PAIRS` and add its weights to `model.weights`
 #   (or solve Eq. 21 there) and to `project_eq44` (for $v^3$ extend its integrals `I` to m = 3). The identity check (R1) loops over `PAIRS`, and `weights` refuses a
 #   pair that is not listed. The excess formulas of R2 hold for the three pairs of this page only, and `event_excess`
 #   refuses any other: derive the excess again for every moment outside the new pair (for numbers and $v^3$ both
 #   mass and $v^2$ are under-assigned).
-# - Another grid: `FixedPivotAggregation` takes any increasing pivots; R2's excess is then of order
+# - Another grid: `FixedPivotAggregation` takes any increasing positive pivots (a pivot at zero works with (0,1) and (0,2), not with (1,2), whose weights
+#   divide by it); R2's excess is then of order
 #   $(\ln s)^2$ relative to $v^2$, cell by cell. Relative to what the event adds to $M_2$, $2x_jx_k$, it is first order
 #   when the smaller partner is smaller than the local cell width, so do not count on second order in $M_2$
 #   where much of its growth comes from small particles joining much larger ones. R8 measures a lower order at its later sum-kernel states; whether this is the reason was
-#   not tested. The sum-kernel (0,1) tail needs a large largest pivot (R6); print the mass that
-#   leaves.
+#   not tested. The sum-kernel (0,1) tail needs a large largest pivot (R6). Raise it until
+#   $M_2$ itself stops changing. The mass that leaves is no measure of that: at the end of Fig. 9 a largest pivot of $2^{27}$ loses 0.07 % of the mass
+#   and gives an $M_2$ 22 % lower than $2^{44}$ does. This removes the effect of the cut-off only: at $s = 2$ the value it settles at there is 46.5 times
+#   the exact one, and only a finer grid or the pair (1,2) helps against that. For the product kernel with (0,1) $M_2$ need not settle, also before
+#   the gel time.
 # - Growth or nucleation terms are outside this page.
 # - Related: `J2.6` (Smoluchowski, constant kernel in closed form), `J2.7` (the (0,1) fixed pivot on a
 #   steady drop-size balance), `J2.1` (Hulburt and Katz).
