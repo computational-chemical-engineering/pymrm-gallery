@@ -1,0 +1,14 @@
+figure,quantity,value,unit
+Fig1a,time_of_1_eV,0.2216,ms
+Fig1a,time_of_2_eV,0.9753,ms
+Fig1a,time_of_3_eV,2.1220,ms
+Fig1a,time_of_4_eV,3.4584,ms
+Fig1a,time_of_5_eV,4.7703,"ms (where X = 84.6 %, the value printed for 5 eV)"
+Fig3b,X_max_4eV,80.92,%
+Fig3b,time_of_max_after_start,25.37,ms
+Fig3d,T_at_max,3049,K
+FigS4,O_density_over_beta_at_max,4.698e+16,cm-3
+FigS2,rate_N1_over_beta_at_max,1.591e+18,cm-3 s-1
+FigS2,rate_N2_over_beta_at_max,3.18e+19,cm-3 s-1
+FigS2,rate_N4_over_beta_at_max,2.208e+18,cm-3 s-1
+FigS2,rate_N5_over_beta_at_max,3.116e+19,cm-3 s-1

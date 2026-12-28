@@ -17,7 +17,7 @@ Snoeckx and Bogaerts (2017) compare plasma reactors that split CO2 into CO and o
 - **Heat that spreads.** In this page's simple model, with the gas always at equilibrium, the arc of the example falls to 23 <!-- claim: c13_eta_01 --> % efficiency at 5 <!-- claim: c13_X_01 --> % conversion once heat has spread over about a third of its radius.
 - **Results above the maximum.** 10 <!-- claim: c8_count --> gliding-arc markers of the review (DIGITISED) stand above it: 7 <!-- claim: c8_kim --> of one study and 3 <!-- claim: c8_sun --> calculated.
 - **Limits.** The numbers are for pure CO2 fed at `300 K`, ideal gases, no recovered heat and no reaction kinetics; the review gives no pressure for its limit. At lower pressure the maximum is higher: 50.9 <!-- claim: c9_low --> % at `0.05 atm`.
-- **Also in the notebook.** The review's printed limit recomputed (its text, p. 5808, has numbers that do not follow from each other), what moves the maximum (pressure, O atoms that react with CO2), and a kinetic model of Vermeiren and Bogaerts that ends above it, at `59 %`, for a reason that is not established.
+- **Also in the notebook.** The review's printed limit recomputed (its text, p. 5808, has numbers that do not follow from each other), what moves the maximum (pressure, O atoms that react with CO2), and a kinetic model of Vermeiren and Bogaerts that ends above it, at `59 %`; page `J6.11` traces most of the difference to one pair of its rate constants.
 
 ## Files
 

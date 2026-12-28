@@ -1,26 +1,47 @@
 id: J6.11
 section: J
-title: Thermal CO2 splitting in microwave plasma with quenching
 catalog_reference: Vermeiren & Bogaerts, The Journal of Physical Chemistry C 124 (2020)
 priority: P2
+status: published
+title: "Vermeiren and Bogaerts (2020): why heated CO2 passes its equilibrium there, and what that means for cooling"
+source_decision: 'DECIDED BY THE PLANNER 2026-12-28 FROM THE PAGE IMAGES (300 PPI). ORIGIN (AUTHOR VERSION, MANUSCRIPT PAGE = PDF - 1) AND ITS SI ON
+  DISK AND READ. RATE CONSTANTS N1-N9 PRINTED (SI TABLE S4). FIGURES ARE VECTOR GRAPHICS. NOT PRINTED: POWER PROFILE OF THE THERMAL CASE, GAMMA(T),
+  REACTION HEATS, FACTOR FOR M = O (SCORED, NO VERDICT DEPENDS ON THEM). SECOND RATE SET PRINTED IN VAN DEN BEKEROM 2019 TABLE 1; THIRD IN THE
+  CHEMKIN FILE OF RANZI 2017 NOTE II. SUN 2017 AND BERTHELOT 2017 SUPPLY NO NUMBER. WANTED BEFORE PUBLICATION FOR CREDIT: WOLF 2020 JPCC 124 16806,
+  VAN DE STEEG 2021 ACS ENERGY LETT 6 2876, KOTOV AND KOELMAN 2019 PSST 28 095002.'
+structures: [S1, S6]
 tier: T3
-structures: S2+S1
-status: unclaimed
 reference:
   authors:
   - Vermeiren, V.
   - Bogaerts, A.
   year: 2020
   title: 'Plasma-Based CO2 Conversion: To Quench or Not to Quench?'
-  container: The Journal of Physical Chemistry C 124 18401-18415
+  container: The Journal of Physical Chemistry C 124(34) 18401-18415
   doi: 10.1021/acs.jpcc.0c04257
+reference_secondary:
+  authors:
+  - van den Bekerom, D. C. M.
+  - Palomares Linares, J. M.
+  - Verreycken, T.
+  - van Veldhuizen, E. M.
+  - Nijdam, S.
+  - Berden, G.
+  - Bongers, W. A.
+  - van de Sanden, M. C. M.
+  - van Rooij, G. J.
+  year: 2019
+  title: 'The importance of thermal dissociation in CO2 microwave discharges investigated by power pulsing and rotational Raman scattering'
+  container: Plasma Sources Science and Technology 28, 055015
+  doi: 10.1088/1361-6595/aaf519
 paper:
-  on_disk: [Vermeiren2020-plasma-co2-conversion-quench-or-JPCC124-18401-repository-copy.pdf, Wang2017-gliding-arc-plasma-co2-conversion-ChemEngJ330-11-repository-copy.pdf, Sun2017-co-2-conversion-gliding-arc-JCO2Util17-220-repository-copy.pdf]
+  on_disk: [Vermeiren2020-plasma-co2-conversion-quench-or-JPCC124-18401-repository-copy.pdf, Vermeiren2020-plasma-co2-conversion-quench-or-JPCC124-18401-SI.pdf,
+    vandenBekerom2019-importance-thermal-dissociation-co2-microwave-PSST28-055015.pdf, Wolf2020-implications-thermo-chemical-instability-contracted-PSST29-025005.pdf,
+    Wang2017-gliding-arc-plasma-co2-conversion-ChemEngJ330-11-repository-copy.pdf, Ranzi2017-Note-II-SI-gas-phase-kinetics-chemkin.txt, Ranzi2017-Note-II-SI-thermo-chemkin.txt]
   open_access: true
-  checked: '2026-12-13'
-  identified_by: >
-    Title pages verified on 2026-12-13 (title, first author, journal); see docs/papers-inventory.yaml. 3 of 3 files are repository or preprint copies: check equations and data against the journal version when it arrives.
+  checked: '2026-12-28'
 blocker: null
-notes: 'Catalogue extension 2026-12-13. Data availability judged from abstracts: confirm
-  the paper prints its equations and data before building.'
-updated: '2026-12-13'
+notes: 'The old case file named the SI, van den Bekerom, Wolf and the Ranzi files not at all and gave structures S2+S1. N9 prefactor 3.0e-16 is suspected to be 3.0e-12
+  (equilibrium within 17 % at 3000-4000 K); it moves the maximum by 0.7 point. Page 16 prints 20-25 % and pp. 32, 37, 38 print 27-28 % after slow cooling.
+  Follow-up when this page is public: the sentence in J6.10 that the reaction list was not read.'
+updated: '2026-12-28'

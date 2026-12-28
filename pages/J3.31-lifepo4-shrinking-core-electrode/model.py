@@ -705,7 +705,7 @@ class Electrode:
         return x
 
     def step(self, hist, h, I, tol=1e-10):
-        """One implicit step of ``h`` seconds; ``hist`` = (new, old, h_prev, first) states."""
+        """One implicit step of ``h`` seconds at current density ``I`` in A/m2; ``hist`` = (new, old, h_prev, first) states."""
         P = self.P
         new, old, hp, first = hist
         r2 = self.rr ** 2 / P.D
@@ -750,7 +750,7 @@ class Electrode:
         return {"z": sol.x, "p": st, "theta": th}
 
     def start(self, I):
-        """State before the current is switched on: start shells, uniform salt."""
+        """State before the current ``I`` (A/m2) is switched on: start shells, uniform salt."""
         P, ix = self.P, self.ix
         z = np.zeros(self.layout.size)
         z[ix["j"]], z[ix["salt"]] = 1.0, 1.0
@@ -759,7 +759,7 @@ class Electrode:
         return {"z": z, "p": p, "theta": np.full(self.nx * self.K, P.delta)}
 
     def voltage(self, s, I):
-        """Cell potential in V: phi_s at the collector face minus the contact drop."""
+        """Cell potential in V at current density ``I`` in A/m2: phi_s at the collector face minus the contact drop."""
         v = s["z"][self.ix["phis"]][-1] - I * self.P.Rc
         if self.collector == "face":
             v -= 0.5 * self.dx[-1] * I / self.P.sigma_eff

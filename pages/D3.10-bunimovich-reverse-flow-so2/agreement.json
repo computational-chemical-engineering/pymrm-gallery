@@ -227,9 +227,9 @@
     "c3_rms_T": {
       "kind": "bound",
       "value": 54.1326780367328,
-      "min": 11.0,
+      "min": 50.0,
       "basis": "chosen",
-      "note": "C3: printed set, 200 cells"
+      "note": "C3: printed set, 200 cells; the value falls by a few K on finer grids"
     },
     "c3_rms_X_value": {
       "kind": "value",

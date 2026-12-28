@@ -907,3 +907,26 @@ rows and lists any that pymrm already cites as `(gl N)` while they are still ope
 | 880 | 2026-12-27 | `A2.5` | When an opening names the measurement that disagrees, look in the same sources for the one that agrees. |
 | 881 | 2026-12-27 | `E2.7` | A check offered to the reader ("make sure that x lies below y") is tried on random states: count what passes and what still fails afterwards. |
 | 882 | 2026-12-27 | `E2.7` | An input that the source computes and the page takes as printed belongs in the first sentence of the message. |
+| 883 | 2026-12-28 | `A1.1` | Advice in two steps (fit a pair, then call a function "for any (A, B) pair") gave nan with the constants of the page's own fit: run each step with the output of the step before it. |
+| 884 | 2026-12-28 | `A1.1` | "Right form, wrong constant" names no equation to use: advice against a constant says which one to take instead. |
+| 885 | 2026-12-28 | `A1.1` | A "valid for" range was the span of a whole database, not of the points the statement rests on. |
+| 886 | 2026-12-28 | `A1.1` | "Too high there", found on 23 markers, reads as a statement about the whole range: name the points. |
+| 887 | 2026-12-28 | `J3.31` | A function that takes A/m2 stands beside one that takes mA/cm2: the unit belongs in the advice and in the docstring. |
+| 888 | 2026-12-28 | `J3.31` | "Any other load" was wider than the function accepts: try the advice at both ends of the word any. |
+| 889 | 2026-12-28 | `J6.9` | Advice to set a property of a frozen dataclass cannot be followed: do in code what the sentence tells the reader to do. |
+| 890 | 2026-12-28 | `J6.9` | A warning threshold (absorbance 10) was tested on two grids, while the reader uses one: test it as the reader meets it. |
+| 891 | 2026-12-28 | `J2.4` | The mass that leaves a grid does not measure the error of the second moment (0.07 % against 22 %): test an indicator against the quantity it stands for. |
+| 892 | 2026-12-28 | `J2.4` | A value that stops changing with refinement of one parameter is not the exact value (46 times off): compare with a second route or refine the other parameter. |
+| 893 | 2026-12-28 | `J2.4` | A dated correction was placed under Finding because "## Files" stands before "## Corrections": check under which heading a new entry lands. |
+| 894 | 2026-12-28 | `J3.48` | A description that is read without the page needs the conditions of its number: step size and moment of reading. |
+| 895 | 2026-12-28 | `J3.48` | The error of a formula comes on top of the error the reader accepts for its input: advice names both. |
+| 896 | 2026-12-28 | `J3.48` | "The four series computed here" means nothing in an opening: say what they are and how they differ. |
+| 897 | 2026-12-28 | `D3.10` | A gain found at one cycle period has the other sign at short periods: name the period where the gain is stated. |
+| 898 | 2026-12-28 | `D3.10` | "Keep X above 0" was tried at the page's own values only: run such a rule at a half and at a tenth of them. |
+| 899 | 2026-12-28 | `D3.10` | Advice that names an alias of a module fails for the reader who has only the notebook, or only the files: say both names. |
+| 900 | 2026-12-28 | `J6.11` | "They differ too much to give one cooling rate" was true of a model constant (factor 43) and false of the rate in K/s (factor 2.4) printed in the same table: test a statement about a quantity in every unit or measure that the page prints for it. |
+| 901 | 2026-12-28 | `J6.11` | A needed value for a chosen target (nine tenths) was a factor 115 to 5000, at seven tenths 6 to 38, because the target lies above a step in the curve: run the target on both sides of every flat part. |
+| 902 | 2026-12-28 | `J6.11` | A gap claim filtered by rtol left out the one row (1.04e-3) that breaks its bound (1e-3): claim gap over rtol on all rows. |
+| 903 | 2026-12-28 | `J6.11` | A cause for a factor ("more gas to cool", 23) is tested by switching the other mechanism off: 11.6 without reactions. |
+| 904 | 2026-12-28 | `J6.11` | Two versions of "GRI" gave a needed cooling constant that differs by a factor of 13: take constants from the mechanism file, not from a paper that quotes it. |
+| 905 | 2026-12-28 | `J6.11` | A claim tag behind "a factor of 2.5" pointed at the value 0.45: print the computed number itself, not its rounded reciprocal, or CI fails after 18 min. |

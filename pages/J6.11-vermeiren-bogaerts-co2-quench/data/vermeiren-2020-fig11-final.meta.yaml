@@ -1,0 +1,41 @@
+dataset_id: vermeiren-2020-fig11-final
+title: Right end of the six curves of Fig. 11(a) of Vermeiren and Bogaerts (2020)
+status: complete
+provenance_tier:
+  tier: 4
+  note: DIGITISED figure reads (vector coordinates), not data tables.
+source:
+  authors:
+  - Vermeiren, V.
+  - Bogaerts, A.
+  year: 2020
+  title: 'Plasma-Based CO2 Conversion: To Quench or Not to Quench?'
+  container: The Journal of Physical Chemistry C 124(34), 18401-18415
+  doi: 10.1021/acs.jpcc.0c04257
+  access: Archived author version (manuscript pages) and supporting information, held outside the repository (~/papers/pymrm-gallery/),
+    lawful access. No PDF and no page image is stored in this repository.
+  licence: all rights reserved (facts extracted; no figure or page image is reproduced)
+acquisition:
+  method: digitised
+  resolution: 'vector path coordinates, rounded to about 0.01 pt: below 0.05 % of an axis'
+  figure: Fig. 11(a), manuscript p. 30
+  tool: poppler pdftocairo (SVG) + the planner's script digitise_vermeiren.py, kept in the build notes (gallery-p-notes/j611_data/),
+    not in the repository
+  procedure: The figures are drawn as paths in the PDF. The script takes the path coordinates from the SVG and scales
+    them with the frame lines of the same figure. No pixel was read by eye.
+  operator: planner (Claude Opus 5.6, assisted); sidecar brought to the repository schema by the builder, who compared
+    the bars of Fig. 12 with the page image
+  date: '2026-12-28'
+  estimated_error: 0.05 % of the axis range (0.05 points of conversion, 2.5 K)
+  completeness: all six curves, at 1e5 ms
+conditions: Plasma case, 4 eV per molecule, 100 mbar, cooled with c2 from the maximum. MODEL results of the paper, not
+  measurements.
+columns:
+- name: c2
+  unit: '-'
+  description: cooling constant after the maximum
+- name: X_final_pct
+  unit: '%'
+  description: conversion at 1e5 ms
+redistribution_basis: Numerical values are facts, not protected by copyright (Feist, 1991); extraction for scientific
+  research is covered by Art. 15n Auteurswet (DSM Art. 3). No figure, table image or page image is reproduced.

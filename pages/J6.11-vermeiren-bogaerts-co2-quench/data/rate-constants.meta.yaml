@@ -1,0 +1,76 @@
+dataset_id: rate-constants
+title: Rate constants of CO2, CO, O2 and O from five published sets, in their printed units
+status: complete
+provenance_tier:
+  tier: 2
+  note: Printed tables and mechanism files.
+source:
+  authors:
+  - Vermeiren, V.
+  - Bogaerts, A.
+  year: 2020
+  title: 'Plasma-Based CO2 Conversion: To Quench or Not to Quench?'
+  container: The Journal of Physical Chemistry C 124(34), 18401-18415
+  doi: 10.1021/acs.jpcc.0c04257
+  access: Archived author version (manuscript pages) and supporting information, held outside the repository (~/papers/pymrm-gallery/),
+    lawful access. No PDF and no page image is stored in this repository.
+  licence: all rights reserved (facts extracted; no figure or page image is reproduced)
+other_sources:
+- 'van den Bekerom et al. 2019, Plasma Sources Sci. Technol. 28, 055015, doi 10.1088/1361-6595/aaf519: Table 1, p. 9
+  (set B1)'
+- 'Kotov, Kiefer and Hecimovic 2023, arXiv 2312.08808v1: Table 2, p. 7 (set KV); rows 6 and 13 are from Baulch et al.
+  1976 and Tsang and Hampson 1986 as cited there'
+- 'Smith et al., GRI-Mech 3.0: file grimech30.dat from combustion.berkeley.edu/gri-mech, fetched over http on 2026-12-28,
+  md5 e075606a084d47116cdfe32b4d454de8 (set GRI)'
+- 'Ranzi, Debiagi and Frassoldati 2017, Mathematical Modeling of Fast Biomass Pyrolysis and Bio-oil Formation, Note II,
+  ACS Sustainable Chem. Eng. 5, 2882: gas-phase kinetics file of the supporting information (set CK)'
+acquisition:
+  method: table
+  tool: builder script; the CHEMKIN rows were copied by the script from the two mechanism files, the other rows typed
+    from page images
+  procedure: SI Table S4 (S-5), Table 1 of van den Bekerom et al. and Table 2 of Kotov et al. read on page images. The
+    page compares the GRI-Mech constants with those printed in SI by Kotov et al.
+  operator: Claude Opus 5.6 (assisted; builder)
+  date: '2026-12-28'
+  estimated_error: none in the copy; the check values are a second transcription
+conditions: Factor 1 for M = O in N4 of set S4 is CHOSEN (the footnote of the table gives 7, 3 and 12 for CO2, CO and
+  O2). Factors not named in the mechanism files are 1.
+columns:
+- name: set
+  unit: '-'
+  description: 'S4: Table S4 of Vermeiren and Bogaerts; B1, KV, GRI, CK: see other_sources'
+- name: pair
+  unit: '-'
+  description: '1: CO2 (+M) = CO + O (+M); 2: CO2 + O = CO + O2; 3: O2 (+M) = O + O (+M)'
+- name: direction
+  unit: '-'
+  description: f forward (dissociation), r reverse
+- name: label
+  unit: '-'
+  description: number or name of the reaction in the source
+- name: A
+  unit: A_unit
+  description: prefactor in k = A T^b exp(-E/RT)
+- name: b
+  unit: '-'
+  description: temperature exponent
+- name: E
+  unit: E_unit
+  description: 'activation energy (K: E/R)'
+- name: E_unit
+  unit: '-'
+  description: unit of E
+- name: A_unit
+  unit: '-'
+  description: unit of A
+- name: limit
+  unit: '-'
+  description: high or low pressure limit of a fall-off reaction (Lindemann)
+- name: x_CO2 to x_O
+  unit: '-'
+  description: factor of the collision partner; empty when there is none
+- name: source
+  unit: '-'
+  description: where it is printed
+redistribution_basis: Numerical values are facts, not protected by copyright (Feist, 1991); extraction for scientific
+  research is covered by Art. 15n Auteurswet (DSM Art. 3). No figure, table image or page image is reproduced.

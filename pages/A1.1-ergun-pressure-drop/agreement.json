@@ -574,6 +574,15 @@
     "not_fitted_panels_x_min": [
       "7.4"
     ],
+    "n_not_fitted_above_600": [
+      "23"
+    ],
+    "ergun_rms_above_600": [
+      "12.0 %"
+    ],
+    "ergun_bias_above_600": [
+      "7.4 %"
+    ],
     "eis_viscous_vs_ergun": [
       "2.7 %"
     ],
