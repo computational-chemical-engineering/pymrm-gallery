@@ -17,7 +17,7 @@
 # %% [markdown]
 # ---
 # title: "Maxwell–Stefan vs Fick for multicomponent mixtures"
-# description: "The Maxwell–Stefan equations and Fick's law with a full matrix of diffusivities are the same model. One effective diffusivity per species, from Wilke's formula, is another model, and for hydrogen, nitrogen and carbon dioxide in a closed cell it is further from the measurements."
+# description: "The Maxwell–Stefan equations and Fick's law with a full matrix of diffusivities that follows the composition are the same model. One effective diffusivity per species, from Wilke's formula, is another model, and for hydrogen, nitrogen and carbon dioxide in a closed cell it is further from the measurements."
 # categories: [sec:A, struct:S9, tier:T0, data:tier4, phase:gas]
 # date: 2026-07-31
 # ---
@@ -32,7 +32,8 @@
 # diffusivities that follows the composition are the same model. One effective
 # diffusivity per species, from Wilke's formula, is another model, and it is further from
 # the measurements.** The mean error in the nitrogen difference between the two bulbs,
-# over the start and the four later sampling times of Duncan and Toor's runs, is 1.4 % (mole %) for
+# over the start and the four later sampling times in Fig. 2 of Duncan and Toor, one of their five sets of
+# ternary runs, is 1.4 % (mole %) for
 # Maxwell–Stefan, with pair diffusivities from the literature and nothing fitted to these runs. With
 # Wilke's formula and the same pair diffusivities it is 9.1 % when nitrogen has its own
 # Fick law and carbon dioxide is taken by difference, 3.4 % with nitrogen by difference,
@@ -40,14 +41,15 @@
 # three forms nitrogen cannot move against its own gradient, which it does in the
 # measurements; in the other two it can.
 #
-# For a binary mixture there is one diffusion coefficient and everyone agrees
-# what it means. For three or more species there are three descriptions in
+# For a binary ideal gas there is one diffusion coefficient: the Maxwell–Stefan and the Fick value
+# are equal. In a non-ideal binary mixture they differ by the thermodynamic factor (review, p. 867).
+# For three or more species there are three descriptions in
 # circulation:
 #
-# 1. the **Maxwell–Stefan** formulation: one drag coefficient
+# 1. the **Maxwell–Stefan** formulation: one inverse drag coefficient
 #    $\mathrm{D}_{ij}$ per pair of species;
-# 2. the **generalized Fick matrix** $[D]$: $(n{-}1)^2$ coefficients with
-#    composition-dependent off-diagonal terms;
+# 2. the **generalized Fick matrix** $[D]$: $(n{-}1)^2$ coefficients, which
+#    in general all depend on the composition;
 # 3. the **scalar effective diffusivity** $D_{i,\mathrm{eff}}$: one number per
 #    species.
 #
@@ -85,8 +87,8 @@
 #
 # A parameter that must pass through $\pm\infty$, negative values and zero
 # during one closed-cell experiment is not a transport property. The review's
-# resolution is that the *pair* Maxwell–Stefan diffusivities stay positive,
-# composition-independent and predictable, and all of the strangeness lives in
+# resolution is that in an ideal gas mixture the *pair* Maxwell–Stefan diffusivities stay positive,
+# composition-independent and predictable (pp. 867 and 869), and all of the strangeness lives in
 # the transformation to Fick form. This page makes that statement quantitative.
 #
 # **Scope.** The source is a 51-page review of the entire Maxwell–Stefan
@@ -1527,10 +1529,10 @@ claims.report();   # the semicolon keeps the notebook from echoing the payload
 #
 # | Change | Where |
 # |---|---|
-# | Different species or more of them | `SPECIES`, `d_ms`, `n_c`, `n_i` $= n-1$, and `n_ind=n_c-1` in `model.build_operators`; the initial compositions with $n$ entries. `flux_ms`, `flux_ms_friction` and the Wilke closures then run as written; `fick_matrix` is a closed-form 2×2 inverse: replace it by `np.linalg.inv(build_b(...))` for $n>3$ |
-# | A different species order | free for Maxwell–Stefan, *not* for the scalar closure: `run_ordering` and the permutation table above show the cost. If you use `flux_wilke`, say which species is taken by difference; `flux_wilke_correction` needs no such choice |
-# | Non-ideal mixture | in `flux_ms`, multiply the gradient by $[\Gamma](x)$ first and then solve with $[B]$: $(J) = -c_t[B]^{-1}[\Gamma](\nabla x)$, in this order, with $[\Gamma]$ written for the same eliminated species as $[B]$ |
-# | Different geometry | `vol_1`, `vol_2` and `LA_EFF` for another straight capillary. Only $(L/A)$ acts on the mole fractions (`area` is `length / LA_EFF`): `length` alone changes only the capillary volume, which must stay small against the bulbs. The effective $(L/A)$ belongs to the cell: measure it again, as the paper did with binary runs. For a passage whose area $A(z)$ varies, a radial shell included, keep `nu = 0` and set `LA_EFF` to $\int \mathrm{d}z/A(z)$, which is $\ln(r_o/r_i)/(2\pi h)$ for a cylindrical shell of height $h$. Do not only change `nu`: `simulate` uses one `area` for both bulb balances and the grid starts at zero, so with `nu = 1` the cell loses mass without an error message |
+# | Different species or more of them | `SPECIES`, `d_ms`, `n_c`, `n_i` $= n-1$, and `n_ind=n_c-1` in `model.build_operators`; the initial compositions with $n$ entries. `flux_ms`, `flux_ms_friction` and the Wilke closures then run as written; `fick_matrix` is a closed-form 2×2 inverse: replace it by `np.linalg.inv(build_b(...))` for $n>3$. Give `d_ms` at your own temperature and pressure: `T` and `p` alone do not change the mole fractions, because $c_t$ cancels |
+# | A different species order | free for Maxwell–Stefan, *not* for the scalar closure: `run_ordering` and the permutation table above show the cost. If you use `flux_wilke`, say which species is taken by difference; `flux_wilke_correction` needs no such choice. The ranking of the scalar forms on this page belongs to runs in which nitrogen moves against its gradient; it can be another one when another species does |
+# | Non-ideal mixture | in `flux_ms`, multiply the gradient by $[\Gamma](x)$ first and then solve with $[B]$: $(J) = -c_t[B]^{-1}[\Gamma](\nabla x)$, in this order, with $[\Gamma]$ written for the same eliminated species as $[B]$. In a non-ideal liquid the $\mathrm{D}_{ij}$ depend on the composition too (review, p. 869): compute them in `flux_ms` from the face composition `xf`; `build_b` accepts them as an array of shape $(n, n, \text{faces})$ |
+# | Different geometry | `vol_1`, `vol_2` and `LA_EFF` for another straight capillary. Only $(L/A)$ acts on the mole fractions (`area` is `length / LA_EFF`): `length` alone changes only the capillary volume, which must stay small against the bulbs. Scale `t_end` with $V(L/A)/D$, because the time step is `t_end`/400: a step that is too long for a small cell gives a wrong course in time without an error message. The effective $(L/A)$ belongs to the cell: measure it again, as the paper did with binary runs. For a passage whose area $A(z)$ varies, a radial shell included, keep `nu = 0` and set `LA_EFF` to $\int \mathrm{d}z/A(z)$, which is $\ln(r_o/r_i)/(2\pi h)$ for a cylindrical shell of height $h$. Do not only change `nu`: `simulate` uses one `area` for both bulb balances and the grid starts at zero, so with `nu = 1` the cell loses mass without an error message |
 # | Porous medium | not a change of $[B]$: with wall friction the $n$ balances are independent, so all $n$ fluxes are unknowns, and in a closed cell the pressure gradient too: the dusty gas model, page `A4.3` |
 # | A quick screening decision | for your composition and composition differences $\Delta x$, compare $[D]\Delta x$ (`fick_matrix`, last species by the sum) with the fluxes of the scalar form you intend to use, species by species, at both ends and at the mean composition. If a species has another sign or an unacceptable error, use the matrix. The off-diagonal elements alone do not decide it: they depend on which species is eliminated |
 #

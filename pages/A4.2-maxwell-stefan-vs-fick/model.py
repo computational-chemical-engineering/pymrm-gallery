@@ -147,11 +147,12 @@ def build_b(x_ind, dms=None):
 
 
 def fick_matrix(x_ind, dms=None):
-    """[D](x) = [B]^-1 for the ideal gas, as explicit closed-form elements.
+    """[D](x) = [B]^-1 for a ternary ideal gas (n_i = 2 only), as explicit closed-form elements.
 
     Writing the four composition-dependent Fick coefficients out (adjugate over
     determinant) is the point: this is the 'generalized Fick' description as a
-    modeller would code it, with no linear solve anywhere.
+    modeller would code it, with no linear solve anywhere. For more species use
+    np.linalg.inv(build_b(x_ind, dms)).
 
     Parameters
     ----------
